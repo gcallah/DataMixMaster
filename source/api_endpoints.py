@@ -15,6 +15,13 @@ class Hello(Resource):
     def get(self):
         return "Hello, World!"
 
+# write an endpoint to get all endpoints:
+# @api.route('/endpoints')
+
+
+# write an endpoint to list all APIs available:
+# @api.route('/APIs')
+
 
 @api.route('/Home')
 class Home(Resource):
