@@ -16,7 +16,14 @@ class Hello(Resource):
         return "Hello, World!"
 
 # write an endpoint to get all endpoints:
-# @api.route('/endpoints')
+@api.route('/endpoints')
+class Endpoint(Resource):
+    def get(self):
+        """
+        List our endpoints.
+        """
+        endpoints = sorted(rule.rule for rule in api.app.url_map.iter_rules())
+        return {"Available endpoints": endpoints}
 
 
 # write an endpoint to list all APIs available:
