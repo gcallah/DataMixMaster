@@ -1,0 +1,9 @@
+{
+    "apis_database": [
+        {
+            "model ID": 0,
+            "name": "FRED",
+            "url": "https://api.stlouisfed.org/fred/"
+        }
+    ]
+}

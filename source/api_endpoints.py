@@ -1,4 +1,6 @@
 import logging
+import requests
+import json
 
 from flask import Flask, render_template
 from flask_cors import CORS
@@ -27,7 +29,36 @@ class Endpoint(Resource):
 
 
 # write an endpoint to list all APIs available:
-# @api.route('/APIs')
+@api.route('/APIs')
+class APIs(Resource):
+    def load(self):
+        api_file = "apis.json"
+        file = open(api_file, "r")
+        return json.loads(file.read())["apis_database"]
+
+    def get(self):
+        try:
+            apis_db = self.load()
+        except FileNotFoundError:  # noqa: F821
+            return {"Error": "API file not found"}
+
+        resp = []
+        for api in apis_db:
+            resp.append(api)
+        return resp
+
+
+@api.route('/FRED')
+class FRED(Resource):
+    def __init__(self):
+        self.api_key = "3215079bb8ced64bcc0c39eb380c8530"
+        self.root_url = "https://api.stlouisfed.org/fred/"
+
+    def get(self):
+        url = f"{self.root_url}series?series_id=UNRATE&api_key={self.api_key}"
+        url += "&file_type=json"
+        req = requests.get(url)
+        return {"JSON": req.json()}
 
 
 @api.route('/Home')
