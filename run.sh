@@ -4,8 +4,8 @@
 
 #source ./bin/activate
 
-export FLASK_APP=source
 export FLASK_ENV=development
+export API_DATA="data/apis.json"
 
-FLASK_APP=api_endpoints flask run --host=127.0.0.1 --port=8000
+FLASK_APP=source.api_endpoints flask run --host=127.0.0.1 --port=8000
 

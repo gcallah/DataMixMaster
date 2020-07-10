@@ -1,5 +1,6 @@
 import logging
 import requests
+import os
 import json
 
 from flask import Flask, render_template
@@ -9,6 +10,7 @@ from flask_restplus import Resource, Api
 app = Flask(__name__)
 CORS(app)
 api = Api(app)
+api_data = os.getenv("API_DATA")
 
 
 # a simple page that says hello
@@ -16,6 +18,7 @@ api = Api(app)
 class Hello(Resource):
     def get(self):
         return "Hello, World!"
+
 
 # write an endpoint to get all endpoints:
 @api.route('/endpoints')
@@ -32,8 +35,7 @@ class Endpoint(Resource):
 @api.route('/APIs')
 class APIs(Resource):
     def load(self):
-        api_file = "apis.json"
-        file = open(api_file, "r")
+        file = open(api_data, "r")
         return json.loads(file.read())["apis_database"]
 
     def get(self):
