@@ -5,7 +5,7 @@ import json
 
 from flask import Flask, render_template
 from flask_cors import CORS
-from flask_restplus import Resource, Api
+from flask_restx import Resource, Api
 
 app = Flask(__name__)
 CORS(app)

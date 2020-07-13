@@ -1,5 +1,5 @@
 from unittest import TestCase, main
-from flask_restplus import Resource
+from flask_restx import Resource
 
 from source.api_endpoints import Hello, Home
 
