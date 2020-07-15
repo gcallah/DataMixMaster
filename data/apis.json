@@ -3,7 +3,8 @@
         {
             "model ID": 0,
             "name": "FRED",
-            "url": "https://api.stlouisfed.org/fred/"
+            "url": "https://api.stlouisfed.org/fred/",
+            "api_key": "3215079bb8ced64bcc0c39eb380c8530"
         }
     ]
 }
