@@ -1,18 +1,15 @@
 import logging
 import requests
-import os
-import json
 
 from flask import Flask, render_template
 from flask_cors import CORS
 from flask_restx import Resource, Api
 
-from source.db import load_api_data
+from source.db import load_all, select_one
 
 app = Flask(__name__)
 CORS(app)
 api = Api(app)
-api_data = os.getenv("API_DATA")
 
 
 # a simple page that says hello
@@ -38,7 +35,7 @@ class Endpoint(Resource):
 class APIs(Resource):
     def get(self):
         try:
-            apis_db = load_api_data()
+            apis_db = load_all()
         except FileNotFoundError:  # noqa: F821
             return {"Error": "API file not found"}
 
@@ -49,22 +46,18 @@ class APIs(Resource):
 
 
 # base class for all external apis
-class ExternalResource(Resource):
+class ExternalAPI(Resource):
     def __init__(self, api):
         super().__init__(api)
 
-        apis_db = load_api_data()
-        api = [api for api in apis_db if self.name_matches(api)][0]
+        api_config = select_one(self)
 
-        self.root_url = api['url']
-        self.api_key = api['api_key']
-
-    def name_matches(self, api):
-        return api['name'] == type(self).__name__
+        self.root_url = api_config['url']
+        self.api_key = api_config['api_key']
 
 
 @api.route('/FRED')
-class FRED(ExternalResource):
+class FRED(ExternalAPI):
     def get(self):
         url = f"{self.root_url}series?series_id=UNRATE&api_key={self.api_key}"
         url += "&file_type=json"
