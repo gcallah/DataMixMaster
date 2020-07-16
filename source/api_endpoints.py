@@ -5,7 +5,8 @@ from flask import Flask, render_template
 from flask_cors import CORS
 from flask_restx import Resource, Api
 
-from source.db import load_all, select_one
+from source.api import call_endpoint
+from source.db import load_all_api_configs, get_api_config
 
 app = Flask(__name__)
 CORS(app)
@@ -35,7 +36,7 @@ class Endpoint(Resource):
 class APIs(Resource):
     def get(self):
         try:
-            apis_db = load_all()
+            apis_db = load_all_api_configs()
         except FileNotFoundError:  # noqa: F821
             return {"Error": "API file not found"}
 
@@ -45,19 +46,14 @@ class APIs(Resource):
         return resp
 
 
-# base class for all external apis
-class ExternalAPI(Resource):
-    def __init__(self, api):
-        super().__init__(api)
-
-        api_config = select_one(self)
-
-        self.root_url = api_config['url']
-        self.api_key = api_config['api_key']
+@api.route('/API/<int:api_id>')
+class API(Resource):
+    def get(self, api_id):
+        return call_endpoint(api_id)
 
 
 @api.route('/FRED')
-class FRED(ExternalAPI):
+class FRED(Resource):
     def get(self):
         url = f"{self.root_url}series?series_id=UNRATE&api_key={self.api_key}"
         url += "&file_type=json"
