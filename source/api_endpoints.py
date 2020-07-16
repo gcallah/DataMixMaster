@@ -1,12 +1,11 @@
 import logging
-import requests
 
 from flask import Flask, render_template
 from flask_cors import CORS
 from flask_restx import Resource, Api
 
 from source.api import call_endpoint
-from source.db import load_all_api_configs, get_api_config
+from source.db import load_api_db
 
 app = Flask(__name__)
 CORS(app)
@@ -36,29 +35,15 @@ class Endpoint(Resource):
 class APIs(Resource):
     def get(self):
         try:
-            apis_db = load_all_api_configs()
+            return load_api_db()
         except FileNotFoundError:  # noqa: F821
             return {"Error": "API file not found"}
-
-        resp = []
-        for api in apis_db:
-            resp.append(api)
-        return resp
 
 
 @api.route('/API/<int:api_id>')
 class API(Resource):
     def get(self, api_id):
         return call_endpoint(api_id)
-
-
-@api.route('/FRED')
-class FRED(Resource):
-    def get(self):
-        url = f"{self.root_url}series?series_id=UNRATE&api_key={self.api_key}"
-        url += "&file_type=json"
-        req = requests.get(url)
-        return {"JSON": req.json()}
 
 
 @api.route('/Home')
