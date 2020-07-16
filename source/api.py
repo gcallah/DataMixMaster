@@ -1,7 +1,10 @@
+import json
+import os
 # import importlib
 # import requests
 
-from source.db import get_api_data
+
+api_data = os.getenv("API_DATA")
 
 
 def call_endpoint(api_id):
@@ -11,3 +14,17 @@ def call_endpoint(api_id):
     # url += f"&file_type={api_data.file_type}"
     # req = requests.get(url)
     return {"Fake JSON": "Fake data"}
+
+
+def load_db():
+    file = open(api_data, "r")
+    return json.loads(file.read())
+
+
+def get_api_data(api_id: int) -> dict():
+    # we could keep apis_db open I believe...
+    apis_db = load_db()
+    if str(api_id) in apis_db:
+        return apis_db[str(api_id)]
+    else:
+        raise Exception(f"No api found with ID = {api_id}")

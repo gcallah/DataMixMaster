@@ -4,8 +4,7 @@ from flask import Flask, render_template
 from flask_cors import CORS
 from flask_restx import Resource, Api
 
-from source.api import call_endpoint
-from source.db import load_api_db
+from source.api import call_endpoint, load_db
 
 app = Flask(__name__)
 CORS(app)
@@ -35,7 +34,7 @@ class Endpoint(Resource):
 class APIs(Resource):
     def get(self):
         try:
-            return load_api_db()
+            return load_db()
         except FileNotFoundError:  # noqa: F821
             return {"Error": "API file not found"}
 
