@@ -1,7 +1,7 @@
 import json
 import os
 # import importlib
-# import requests
+import requests
 
 
 api_data = os.getenv("API_DATA")
@@ -10,10 +10,12 @@ api_data = os.getenv("API_DATA")
 def call_endpoint(api_id):
     api_data = get_api_data(api_id)
     print(api_data)
-    # url = f"{api_data.url}&api_key={api_data.api_key}"
-    # url += f"&file_type={api_data.file_type}"
-    # req = requests.get(url)
-    return {"Fake JSON": "Fake data"}
+    url = f"{api_data['url']}&api_key={api_data['api_key']}"
+    url += f"&file_type={api_data['file_type']}"
+    req = requests.get(url)
+    print(repr(req))
+    return req.json()
+    # return {"Fake JSON": "Fake data"}
 
 
 def load_db():
