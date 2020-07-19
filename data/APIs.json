@@ -5,5 +5,48 @@
         "url": "https://api.stlouisfed.org/fred/series?series_id=UNRATE",
         "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
         "file_type": "json"
+    },
+    "1":
+    {
+        "method": "GET",
+        "name": "BLS Time Series Data on Alabama Unemployment",
+        "url": "https://api.bls.gov/publicAPI/v1/timeseries/data/",
+        "payload": "LASST010000000000003",
+        "headers":
+        {
+            "Content-type": "application/json"
+        }
+    },
+    "2":
+    {
+        "method": "POST",
+        "name": "Civilian Labor Force Level & Participation Rate",
+        "url": "https://api.bls.gov/publicAPI/v1/timeseries/data/",
+        "payload":
+        {
+            "seriesid": ["LNS11000000", "LNS11300000"]
+        },
+        "headers":
+        {
+            "Content-type": "application/json"
+        }
+    },
+    "3":
+    {
+        "name": "2014 Housing Market Analysis Data by Zip Code",
+        "url": "https://data.austintexas.gov/resource/hcnj-rei3.json",
+        "headers":
+        {
+            "X-App-Token": "7rBEipF3uzGg9hQJTU3ovm7eY"
+        }
+    },
+    "4":
+    {
+        "name": "Contributions to Financial Intermediary Funds by Spain",
+        "url": "https://finances.worldbank.org/resource/yyub-va94.json",
+        "headers":
+        {
+            "X-App-Token": "7rBEipF3uzGg9hQJTU3ovm7eY"
+        }
     }
 }

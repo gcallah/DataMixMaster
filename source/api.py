@@ -10,12 +10,22 @@ api_data = os.getenv("API_DATA")
 def call_endpoint(api_id):
     api_data = get_api_data(api_id)
     print(api_data)
-    url = f"{api_data['url']}&api_key={api_data['api_key']}"
-    url += f"&file_type={api_data['file_type']}"
-    req = requests.get(url)
-    print(repr(req))
+    url = f"{api_data['url']}"
+
+    if 'api_key' in api_data:
+        url += f"&api_key={api_data['api_key']}"
+
+    if 'file_type' in api_data:
+        url += f"&file_type={api_data['file_type']}"
+
+    headers = api_data.get('headers')
+    data = json.dumps(api_data.get('payload'))
+    method = api_data.get('method', 'GET')
+
+    req = requests.request(method, url, headers=headers, data=data)
+
+    print(req.text)
     return req.json()
-    # return {"Fake JSON": "Fake data"}
 
 
 def load_db():
