@@ -1,6 +1,5 @@
 import json
 import os
-# import importlib
 import requests
 
 
@@ -15,9 +14,13 @@ def call_endpoint(api_id):
     headers = api.get('headers')
     data = json.dumps(api.get('payload'))
 
-    req = requests.request(method, url, headers=headers, data=data)
+    with requests.request(method, url, headers=headers, data=data) as req:
+        req.encoding = 'utf-8'
+        resp = ""
+        for line in req.iter_lines(decode_unicode=True):
+            resp += line
 
-    return req.json()
+    return json.loads(resp)
 
 
 def get_api(api_id: int) -> dict():
@@ -41,6 +44,8 @@ def burl(api):
     url = f"{api['url']}"
     if 'api_key' in api:
         url += f"&api_key={api['api_key']}"
+    if 'apikey' in api:
+        url += f"&apikey={api['apikey']}"
     if 'file_type' in api:
         url += f"&file_type={api['file_type']}"
     return url

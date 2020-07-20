@@ -48,5 +48,11 @@
         {
             "X-App-Token": "7rBEipF3uzGg9hQJTU3ovm7eY"
         }
+    },
+    "5":
+    {
+        "name": "Alpha Vantage Weekly Time Series for IBM over 20+ Years",
+        "url": "https://www.alphavantage.co/query?function=TIME_SERIES_WEEKLY&symbol=IBM",
+        "apikey": "CZNNQVHZWPZAJCNP"
     }
 }
