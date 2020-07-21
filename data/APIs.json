@@ -60,5 +60,11 @@
         "name": "Market Stack EOD History",
         "url": "http://api.marketstack.com/v1/eod?symbols=AAPL",
         "access_key": "7dde4c16a8e6108a8ca92e5ebe24e51f"
+    },
+    "7":
+    {
+        "name": "EOD Historical Data",
+        "url": "https://eodhistoricaldata.com/api/eod/IBM.US?fmt=json",
+        "api_token": "5f165690214c28.04966857"
     }
 }
