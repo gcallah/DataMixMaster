@@ -66,5 +66,11 @@
         "name": "EOD Historical Data",
         "url": "https://eodhistoricaldata.com/api/eod/IBM.US?fmt=json",
         "api_token": "5f165690214c28.04966857"
+    },
+    "8":
+    {
+        "name": "Bureau of Economic Analysis - 2018 Agriculture GDP Annual & Quarterly",
+        "url": "http://www.bea.gov/api/data/?&method=GetData&DataSetName=GDPbyIndustry&Year=2018&Industry=11&tableID=ALL&Frequency=A,Q&ResultFormat=json",
+        "UserID": "51FA2546-BCC2-4B07-B4FC-1891150AD02D"
     }
 }
