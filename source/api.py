@@ -48,4 +48,6 @@ def burl(api):
         url += f"&apikey={api['apikey']}"
     if 'file_type' in api:
         url += f"&file_type={api['file_type']}"
+    if 'access_key' in api:
+        url += f"&access_key={api['access_key']}"
     return url

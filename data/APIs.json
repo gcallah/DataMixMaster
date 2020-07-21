@@ -54,5 +54,11 @@
         "name": "Alpha Vantage Weekly Time Series for IBM over 20+ Years",
         "url": "https://www.alphavantage.co/query?function=TIME_SERIES_WEEKLY&symbol=IBM",
         "apikey": "CZNNQVHZWPZAJCNP"
+    },
+    "6":
+    {
+        "name": "Market Stack EOD History",
+        "url": "http://api.marketstack.com/v1/eod?symbols=AAPL",
+        "access_key": "7dde4c16a8e6108a8ca92e5ebe24e51f"
     }
 }
