@@ -83,5 +83,10 @@
         "name": "London Bullion Market Association Gold Prices Every Day Since Jan 2020",
         "url": "https://www.quandl.com/api/v3/datasets/LBMA/GOLD?start_date=2020-01-01",
         "api_key": "1xraoQ42iokcesu6HSi9"
+    },
+    "11":
+    {
+        "name": "Quarterly Iowa GDP for Agriculture, Forestry, Fishing and Hunting",
+        "url": "https://mydata.iowa.gov/resource/kpc8-jmed.json?industry=Agriculture, forestry, fishing and hunting"
     }
 }
