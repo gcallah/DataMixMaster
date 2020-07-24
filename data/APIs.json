@@ -77,5 +77,11 @@
     {
         "name": "US Census by Age 2012",
         "url": "https://api.census.gov/data/timeseries/idb/1year?get=NAME,AGE,POP&FIPS=US&time=2012"
+    },
+    "10":
+    {
+        "name": "London Bullion Market Association Gold Prices Every Day Since Jan 2020",
+        "url": "https://www.quandl.com/api/v3/datasets/LBMA/GOLD?start_date=2020-01-01",
+        "api_key": "1xraoQ42iokcesu6HSi9"
     }
 }
