@@ -51,9 +51,9 @@
     },
     "5":
     {
-        "name": "Alpha Vantage Weekly Time Series for IBM over 20+ Years",
-        "url": "https://www.alphavantage.co/query?function=TIME_SERIES_WEEKLY&symbol=IBM",
-        "apikey": "CZNNQVHZWPZAJCNP"
+        "name": "Intrinio IBM Closing Stock Price over twenty years",
+        "url": "https://api-v2.intrinio.com/companies/IBM/historical_data/close_price?",
+        "api_key": "Ojg3NWE2OTRjNDI3YzQ5MmM3NzE5MDVjMzE1ZTJjODhj"
     },
     "6":
     {
