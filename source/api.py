@@ -6,7 +6,7 @@ import requests
 api_data = os.getenv("API_DATA")
 
 
-def call_endpoint(api_id):
+def call(api_id):
     api = get_api(api_id)
 
     method = api.get('method', 'GET')

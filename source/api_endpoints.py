@@ -4,7 +4,7 @@ from flask import Flask, render_template
 from flask_cors import CORS
 from flask_restx import Resource, Api
 
-from source.api import call_endpoint, load_db
+from source.api import call, load_db
 
 app = Flask(__name__)
 CORS(app)
@@ -42,7 +42,7 @@ class APIs(Resource):
 @api.route('/API/<int:api_id>')
 class API(Resource):
     def get(self, api_id):
-        return call_endpoint(api_id)
+        return call(api_id)
 
 
 @api.route('/Home')
