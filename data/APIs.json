@@ -123,5 +123,16 @@
         "url": "https://api.stlouisfed.org/fred/series/observations?series_id=BOAAAHORUSQ156N",
         "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
         "file_type": "json"
+    },
+    "17":
+    {
+      "name": "S&P 500 Rating",
+      "url": "https://janesville.data.socrata.com/resource/r5es-5i8u.json",
+      "headers":
+        {
+            "X-App-Token": "5PBkc0fC5YkW8xhB80bP1UvY4"
+        }
     }
+
+
 }

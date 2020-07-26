@@ -54,4 +54,8 @@ def burl(api):
         url += f"&UserID={api['UserID']}"
     if 'api_token' in api:
         url += f"&api_token={api['api_token']}"
+    #
+    if '$$app_token' in api:
+        url += f"$$app_token={api['$$app_token']}"
+
     return url
