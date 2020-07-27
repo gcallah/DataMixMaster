@@ -16,7 +16,7 @@ def call(api_id):
 
     resp = requests.request(method, url, headers=headers, data=data)
 
-    return resp.json()
+    return bresp(api, resp)
 
 
 def get_api(api_id: int) -> dict():
@@ -52,3 +52,10 @@ def burl(api):
         url += f"&api_token={api['api_token']}"
 
     return url
+
+
+def bresp(api, resp):
+    return dict(
+        name=api.get('name'),
+        data=resp.json()
+    )
