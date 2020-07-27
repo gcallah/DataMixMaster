@@ -14,13 +14,9 @@ def call(api_id):
     headers = api.get('headers')
     data = json.dumps(api.get('payload'))
 
-    with requests.request(method, url, headers=headers, data=data) as req:
-        req.encoding = 'utf-8'
-        resp = ""
-        for line in req.iter_lines(decode_unicode=True):
-            resp += line
+    resp = requests.request(method, url, headers=headers, data=data)
 
-    return json.loads(resp)
+    return resp.json()
 
 
 def get_api(api_id: int) -> dict():
