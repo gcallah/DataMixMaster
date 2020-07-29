@@ -18,7 +18,7 @@ lint: FORCE
 	$(PYLINT) $(PYTHONFILES)
 
 pytests: $(PYTHONFILES)
-	./pytests.sh
+	source/pytests.sh
 
 tests: lint pytests
 

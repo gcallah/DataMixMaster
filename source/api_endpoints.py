@@ -11,6 +11,9 @@ CORS(app)
 api = Api(app)
 
 
+ENDPOINT_STR = "Available endpoints"
+
+
 # a simple page that says hello
 @api.route('/hello')
 class Hello(Resource):
@@ -26,7 +29,7 @@ class Endpoint(Resource):
         List our endpoints.
         """
         endpoints = sorted(rule.rule for rule in api.app.url_map.iter_rules())
-        return {"Available endpoints": endpoints}
+        return {ENDPOINT_STR: endpoints}
 
 
 # write an endpoint to list all APIs available:
