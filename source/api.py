@@ -57,5 +57,8 @@ def burl(api):
 def bresp(api, resp):
     return dict(
         name=api.get('name'),
+        descr=api.get('descr'),
+        dtype=api.get('dtype'),
+        dsub=api.get('stype'),
         data=resp.json()
     )
