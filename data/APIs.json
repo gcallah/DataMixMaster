@@ -2,9 +2,12 @@
     "0":
     {
         "name": "FRED Unemployment Rate",
+        "descr": "Monthly U.S. Unemployment rate since Jan 1st 1948",
         "url": "https://api.stlouisfed.org/fred/series/observations?series_id=UNRATE",
         "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
-        "file_type": "json"
+        "file_type": "json",
+        "dtype": "time series",
+        "stype": "monthly"
     },
     "1":
     {
