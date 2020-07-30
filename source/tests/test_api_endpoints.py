@@ -23,7 +23,8 @@ class Test(TestCase):
         See if Hello works.
         """
         endpoint = Endpoint(Resource)
-        self.assertTrue(endpoint.get().startswith(ENDPOINT_STR))
+        result = endpoint.get()
+        self.assertIn(ENDPOINT_STR, result)
 
     def test_home(self):
         '''

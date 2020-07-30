@@ -55,5 +55,5 @@ class Home(Resource):
 
 
 if __name__ == "__main__":
-    logging.warning("Warning: you should use api.sh to run the server.")
+    # logging.warning("Warning: you should use api.sh to run the server.")
     app.run(host="127.0.0.1", port=8000, debug=True)

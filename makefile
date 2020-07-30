@@ -14,15 +14,10 @@ FORCE:
 container: $(REQUIREMENTS_DIR)/Dockerfile  $(REQUIREMENTS_DIR)/requirements.txt
 	docker build -t utils docker
 
-lint: FORCE
-	$(PYLINT) $(PYTHONFILES)
+tests: $(PYTHONFILES)
+	cd source; make tests
 
-pytests: $(PYTHONFILES)
-	source/pytests.sh
-
-tests: lint pytests
-
-prod: $(INCS) lint tests
+prod: $(INCS) tests
 	-git commit -a 
 	git pull origin master
 	git push origin master
