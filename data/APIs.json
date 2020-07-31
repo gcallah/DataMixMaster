@@ -74,7 +74,10 @@
     },
     "6":
     {
-        "name": "Market Stack EOD History",
+        "name": "Market Stack AAPL EOD History",
+        "descr": "Previous 100 Market Days APPL EOD Stock Info",
+        "dtype": "time series",
+        "stype": "daily",
         "url": "http://api.marketstack.com/v1/eod?symbols=AAPL",
         "access_key": "7dde4c16a8e6108a8ca92e5ebe24e51f"
     },
