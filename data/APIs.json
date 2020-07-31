@@ -66,6 +66,9 @@
     "5":
     {
         "name": "Intrinio IBM Closing Stock Price over twenty years",
+        "descr": "Intrinio IBM Daily Closing Stock Price over twenty years (paginated)",
+        "dtype": "time series",
+        "stype": "daily",
         "url": "https://api-v2.intrinio.com/companies/IBM/historical_data/close_price?",
         "api_key": "Ojg3NWE2OTRjNDI3YzQ5MmM3NzE5MDVjMzE1ZTJjODhj"
     },
