@@ -41,7 +41,10 @@
     },
     "3":
     {
-        "name": "2014 Housing Market Analysis Data by Zip Code",
+        "name": "2014 Austin Housing Market Analysis Data by Zip Code",
+        "descr": "Various Statistics on the 2014 Austin Housing Market by Zip Code",
+        "dtype": "geographic",
+        "stype": "zipcode",
         "url": "https://data.austintexas.gov/resource/hcnj-rei3.json",
         "headers":
         {
