@@ -26,6 +26,9 @@
     {
         "method": "POST",
         "name": "Civilian Labor Force Level & Participation Rate",
+        "descr": "Jan 2018 to Now: BLS Monthly Civilian Labor Force Level (In Thousands) & Participation Rate",
+        "dtype": "time series",
+        "stype": "monthly",
         "url": "https://api.bls.gov/publicAPI/v1/timeseries/data/",
         "payload":
         {
