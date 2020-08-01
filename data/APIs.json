@@ -176,7 +176,10 @@
     },
     "17":
     {
-      "name": "S&P 500 Rating",
+      "name": "City of Janesville S&P 500 Credit Rating",
+      "descr": "City of Janesville S&P 500 Credit Rating Yearly Since 2000",
+      "dtype": "time series",
+      "stype": "yearly",
       "url": "https://janesville.data.socrata.com/resource/r5es-5i8u.json",
       "headers":
         {
