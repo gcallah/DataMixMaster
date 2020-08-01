@@ -118,7 +118,10 @@
     },
     "11":
     {
-        "name": "Quarterly Iowa GDP for Agriculture, Forestry, Fishing and Hunting",
+        "name": "Quarterly Iowa Agriculture GDP",
+        "descr": "Quarterly Iowa GDP (in millions of dollars) from Agriculture, Forestry, Fishing and Hunting",
+        "dtype": "time series",
+        "stype": "quarterly",
         "url": "https://mydata.iowa.gov/resource/kpc8-jmed.json?industry=Agriculture, forestry, fishing and hunting"
     },
     "12":
