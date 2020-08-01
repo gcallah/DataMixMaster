@@ -5,9 +5,13 @@
         "descr": "Monthly U.S. Unemployment rate since Jan 1st 1948",
         "dtype": "time series",
         "stype": "monthly",
-        "url": "https://api.stlouisfed.org/fred/series/observations?series_id=UNRATE",
-        "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
-        "file_type": "json"
+        "url": "https://api.stlouisfed.org/fred/series/observations",
+        "params":
+        {
+            "series_id": "UNRATE",
+            "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
+            "file_type": "json"
+        }
     },
     "1":
     {
@@ -69,8 +73,11 @@
         "descr": "Intrinio IBM Daily Closing Stock Price over twenty years (paginated)",
         "dtype": "time series",
         "stype": "daily",
-        "url": "https://api-v2.intrinio.com/companies/IBM/historical_data/close_price?",
-        "api_key": "Ojg3NWE2OTRjNDI3YzQ5MmM3NzE5MDVjMzE1ZTJjODhj"
+        "url": "https://api-v2.intrinio.com/companies/IBM/historical_data/close_price",
+        "params":
+        {
+            "api_key": "Ojg3NWE2OTRjNDI3YzQ5MmM3NzE5MDVjMzE1ZTJjODhj"
+        }
     },
     "6":
     {
@@ -78,8 +85,12 @@
         "descr": "Previous 100 Market Days APPL EOD Market Info",
         "dtype": "time series",
         "stype": "daily",
-        "url": "http://api.marketstack.com/v1/eod?symbols=AAPL",
-        "access_key": "7dde4c16a8e6108a8ca92e5ebe24e51f"
+        "url": "http://api.marketstack.com/v1/eod",
+        "params":
+        {
+            "symbols": "AAPL",
+            "access_key": "7dde4c16a8e6108a8ca92e5ebe24e51f"
+        }
     },
     "7":
     {
@@ -87,8 +98,12 @@
         "descr": "IBM Previous Year's EOD Market Info",
         "dtype": "time series",
         "stype": "daily",
-        "url": "https://eodhistoricaldata.com/api/eod/IBM.US?fmt=json",
-        "api_token": "5f165690214c28.04966857"
+        "url": "https://eodhistoricaldata.com/api/eod/IBM.US",
+        "params":
+        {
+            "fmt": "json",
+            "api_token": "5f165690214c28.04966857"
+        }
     },
     "8":
     {
@@ -96,8 +111,18 @@
         "descr": "Bureau of Economic Analysis - 2018 Agriculture, forestry, fishing, and hunting GDP Annual & Quarterly",
         "dtype": "time series",
         "stype": "annual and quarterly",
-        "url": "http://apps.bea.gov/api/data/?&method=GetData&DataSetName=GDPbyIndustry&Year=2018&Industry=11&tableID=ALL&Frequency=A,Q&ResultFormat=json",
-        "UserID": "51FA2546-BCC2-4B07-B4FC-1891150AD02D"
+        "url": "http://apps.bea.gov/api/data/",
+        "params":
+        {
+            "method": "GetData",
+            "DataSetName": "GDPbyIndustry",
+            "Year": "2018",
+            "Industry": "11",
+            "tableID": "ALL",
+            "Frequency": "A,Q",
+            "ResultFormat": "json",
+            "UserID": "51FA2546-BCC2-4B07-B4FC-1891150AD02D"
+        }
     },
     "9":
     {
@@ -105,7 +130,13 @@
         "descr": "US Census - 2012 US Population by Age (in years)",
         "dtype": "age",
         "stype": "year",
-        "url": "https://api.census.gov/data/timeseries/idb/1year?get=NAME,AGE,POP&FIPS=US&time=2012"
+        "url": "https://api.census.gov/data/timeseries/idb/1year",
+        "params":
+        {
+            "get": "NAME,AGE,POP",
+            "FIPS": "US",
+            "time": "2012"
+        }
     },
     "10":
     {
@@ -113,8 +144,12 @@
         "descr": "London Bullion Market Association Gold Prices (In USD, GBP, and Euros) Every Morning and Evening Since Jan 2020",
         "dtype": "time series",
         "stype": "bi-daily",
-        "url": "https://www.quandl.com/api/v3/datasets/LBMA/GOLD?start_date=2020-01-01",
-        "api_key": "1xraoQ42iokcesu6HSi9"
+        "url": "https://www.quandl.com/api/v3/datasets/LBMA/GOLD",
+        "params":
+        {
+            "start_date": "2020-01-01",
+            "api_key": "1xraoQ42iokcesu6HSi9"
+        }
     },
     "11":
     {
@@ -122,7 +157,11 @@
         "descr": "Quarterly Iowa GDP (in millions of dollars) from Agriculture, Forestry, Fishing and Hunting",
         "dtype": "time series",
         "stype": "quarterly",
-        "url": "https://mydata.iowa.gov/resource/kpc8-jmed.json?industry=Agriculture, forestry, fishing and hunting"
+        "url": "https://mydata.iowa.gov/resource/kpc8-jmed.json",
+        "params":
+        {
+            "industry": "Agriculture, forestry, fishing and hunting"
+        }
     },
     "12":
     {
@@ -130,9 +169,13 @@
         "descr": "FRED US 10-Year Breakeven Inflation Rate - Daily Since Jan 2003",
         "dtype": "time series",
         "stype": "daily",
-        "url": "https://api.stlouisfed.org/fred/series/observations?series_id=T10YIE",
-        "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
-        "file_type": "json"
+        "url": "https://api.stlouisfed.org/fred/series/observations",
+        "params":
+        {
+           "series_id": "T10YIE",
+           "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
+           "file_type": "json"
+        }
     },
     "13":
     {
@@ -140,9 +183,13 @@
         "descr": "FRED Texas Labor Force Participation Rate - Monthly Since Jan 1976",
         "dtype": "time series",
         "stype": "monthly",
-        "url": "https://api.stlouisfed.org/fred/series/observations?series_id=LBSSA48",
-        "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
-        "file_type": "json"
+        "url": "https://api.stlouisfed.org/fred/series/observations",
+        "params":
+        {
+            "series_id": "LBSSA48",
+            "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
+            "file_type": "json"
+        }
     },
     "14":
     {
@@ -150,9 +197,13 @@
         "descr": "FRED Travis County Home Price Index - Yearly Since 1975",
         "dtype": "time series",
         "stype": "yearly",
-        "url": "https://api.stlouisfed.org/fred/series/observations?series_id=ATNHPIUS48453A",
-        "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
-        "file_type": "json"
+        "url": "https://api.stlouisfed.org/fred/series/observations",
+        "params":
+        {
+            "series_id": "ATNHPIUS48453A",
+            "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
+            "file_type": "json"
+        }
     },
     "15":
     {
@@ -160,9 +211,13 @@
         "descr": "FRED Non-Hispanic White Homeownership Rate - Trimonthly Since Jan 1994",
         "dtype": "time series",
         "stype": "trimonthly",
-        "url": "https://api.stlouisfed.org/fred/series/observations?series_id=NHWAHORUSQ156N",
-        "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
-        "file_type": "json"
+        "url": "https://api.stlouisfed.org/fred/series/observations",
+        "params":
+        {
+            "series_id": "NHWAHORUSQ156N",
+            "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
+            "file_type": "json"
+        }
     },
     "16":
     {
@@ -170,9 +225,13 @@
         "descr": "FRED Black or African American Homeownership Rate - Trimonthly Since Jan 1994",
         "dtype": "time series",
         "stype": "trimonthly",
-        "url": "https://api.stlouisfed.org/fred/series/observations?series_id=BOAAAHORUSQ156N",
-        "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
-        "file_type": "json"
+        "url": "https://api.stlouisfed.org/fred/series/observations",
+        "params":
+        {
+            "series_id": "BOAAAHORUSQ156N",
+            "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
+            "file_type": "json"
+        }
     },
     "17":
     {

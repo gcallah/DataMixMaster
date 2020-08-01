@@ -37,19 +37,15 @@ def burl(api):
     """
     Build URL
     """
-    url = f"{api['url']}"
-    if 'api_key' in api:
-        url += f"&api_key={api['api_key']}"
-    if 'apikey' in api:
-        url += f"&apikey={api['apikey']}"
-    if 'file_type' in api:
-        url += f"&file_type={api['file_type']}"
-    if 'access_key' in api:
-        url += f"&access_key={api['access_key']}"
-    if 'UserID' in api:
-        url += f"&UserID={api['UserID']}"
-    if 'api_token' in api:
-        url += f"&api_token={api['api_token']}"
+    params = api.get('params', None)
+    url = api['url']
+
+    if not params:
+        return url
+
+    url += "?"
+    for k, v in params.items():
+        url += f"&{k}={v}"
 
     return url
 
