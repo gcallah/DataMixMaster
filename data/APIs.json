@@ -101,7 +101,10 @@
     },
     "9":
     {
-        "name": "US Census by Age 2012",
+        "name": "US Census - 2012 Age Stratification",
+        "descr": "US Census - 2012 US Population by Age (in years)",
+        "dtype": "age",
+        "stype": "year",
         "url": "https://api.census.gov/data/timeseries/idb/1year?get=NAME,AGE,POP&FIPS=US&time=2012"
     },
     "10":
