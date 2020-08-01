@@ -75,7 +75,7 @@
     "6":
     {
         "name": "Market Stack AAPL EOD History",
-        "descr": "Previous 100 Market Days APPL EOD Stock Info",
+        "descr": "Previous 100 Market Days APPL EOD Market Info",
         "dtype": "time series",
         "stype": "daily",
         "url": "http://api.marketstack.com/v1/eod?symbols=AAPL",
@@ -83,7 +83,10 @@
     },
     "7":
     {
-        "name": "EOD Historical Data",
+        "name": "IBM EOD Historical Data",
+        "descr": "IBM Previous Year's EOD Market Info",
+        "dtype": "time series",
+        "stype": "daily",
         "url": "https://eodhistoricaldata.com/api/eod/IBM.US?fmt=json",
         "api_token": "5f165690214c28.04966857"
     },
