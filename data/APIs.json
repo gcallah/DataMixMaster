@@ -110,6 +110,9 @@
     "10":
     {
         "name": "London Bullion Market Association Gold Prices Every Day Since Jan 2020",
+        "descr": "London Bullion Market Association Gold Prices (In USD, GBP, and Euros) Every Morning and Evening Since Jan 2020",
+        "dtype": "time series",
+        "stype": "bi-daily",
         "url": "https://www.quandl.com/api/v3/datasets/LBMA/GOLD?start_date=2020-01-01",
         "api_key": "1xraoQ42iokcesu6HSi9"
     },
