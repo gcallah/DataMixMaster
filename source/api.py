@@ -14,13 +14,13 @@ def call(api_id):
         return f"No api found with ID = {api_id}", NOT_FOUND
 
     method = api.get('method', 'GET')
-    url = burl(api)
+    url = bld_url(api)
     headers = api.get('headers')
     data = json.dumps(api.get('payload'))
 
     resp = requests.request(method, url, headers=headers, data=data)
 
-    return bresp(api, resp)
+    return bld_resp(api, resp)
 
 
 def get_api(api_id: int) -> dict():
@@ -34,7 +34,7 @@ def load_db():
     return json.loads(file.read())
 
 
-def burl(api):
+def bld_url(api):
     """
     Build URL
     """
@@ -51,7 +51,7 @@ def burl(api):
     return url
 
 
-def bresp(api, resp):
+def bld_resp(api, resp):
     resp = dict(
         name=api.get('name'),
         descr=api.get('descr'),
