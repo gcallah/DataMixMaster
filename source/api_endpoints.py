@@ -1,5 +1,3 @@
-import logging
-
 from flask import Flask, render_template
 from flask_cors import CORS
 from flask_restx import Resource, Api
@@ -44,7 +42,15 @@ class APIs(Resource):
 
 @api.route('/API/<int:api_id>')
 class API(Resource):
+    """
+    Our class to fetch an API and return it in our format.
+    """
     def get(self, api_id):
+        """
+        This should do:
+            1. fetch api into DataSet
+            2. return DataSet.to_json()
+        """
         return call(api_id)
 
 

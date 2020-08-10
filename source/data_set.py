@@ -9,6 +9,9 @@ class DataSet(object):
     """
 
     def __init__(self, api=None, resp=None):
+        """
+        We might be collecting the class members in a different way.
+        """
         if api is not None:
             self.name = api.get('name')
             self.descr = api.get('descr')
