@@ -2,19 +2,25 @@ import json
 
 
 class DataSet(object):
+    """
+    This class holds our representation of a data set,
+    which *may* be from an api, or might be constructed
+    by us.
+    """
 
-    def __init__(self, api, resp):
-        self.name = api.get('name')
-        self.descr = api.get('descr')
+    def __init__(self, api=None, resp=None):
+        if api is not None:
+            self.name = api.get('name')
+            self.descr = api.get('descr')
 
-        self.dtype = api.get('dtype')
-        self.stype = api.get('stype')
+            self.dtype = api.get('dtype')
+            self.stype = api.get('stype')
 
-        self.our_hdrs = None
-        self.api_resp_hdrs = None
+            self.our_hdrs = None
+            self.api_resp_hdrs = None
 
-        self.col_names = None
-        self.data = resp.json()
+            self.col_names = None
+            self.data = resp.json()
 
     def __repr__(self):
         return json.dumps(self.to_json(), indent=4)
