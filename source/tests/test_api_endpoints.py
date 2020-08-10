@@ -1,8 +1,7 @@
 from unittest import TestCase, main
 from flask_restx import Resource
 
-from source.api_endpoints import Hello, Endpoint, ENDPOINT_STR
-
+from source.api_endpoints import Hello, Endpoint, ENDPOINT_STR, API
 
 class Test(TestCase):
     def setUp(self):
@@ -31,6 +30,16 @@ class Test(TestCase):
         Check that home returns an html
         '''
         self.assertTrue(True)
+
+    def test_empty_api(self):
+        '''
+        check if user selected API that doesn't exist
+        and raise 404 Error
+        '''
+
+        api_endpoint = API(Resource)
+        result = api_endpoint.get(-1)
+        self.assertEqual(result[1], 404)
 
 
 if __name__ == "__main__":
