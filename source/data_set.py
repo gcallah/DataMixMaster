@@ -34,7 +34,7 @@ class DataSet(object):
             descr=self.descr,
 
             dtype=self.dtype,
-            dsub=self.stype,
+            stype=self.stype,
 
             api_resp_hdrs=self.api_resp_hdrs,
             our_hdrs=self.our_hdrs,
