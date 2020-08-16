@@ -42,6 +42,17 @@ class Test(TestCase):
         result = api_endpoint.get(-1)
         self.assertEqual(result[1], 404)
 
+    def test_name_api(self):
+        '''
+        check if name exists for a given API
+        '''
+        api_endpoint = API(Resource)
+        result = api_endpoint.get(0)
+        self.assertIn("name", result[0])
+        self.assertIn("descr", result[0])
+        self.assertIn("dtype", result[0])
+        self.assertIn("stype", result[0])
+
 
 if __name__ == "__main__":
     main()
