@@ -6,6 +6,7 @@
 
 export FLASK_ENV=development
 export API_DATA="data/apis.json"
+APIMM_HOST=${APIMM_HOST:-"127.0.0.1"}
 
-FLASK_APP=source.api_endpoints flask run --host=127.0.0.1 --port=8000
+FLASK_APP=source.api_endpoints flask run --host=$APIMM_HOST --port=8000
 

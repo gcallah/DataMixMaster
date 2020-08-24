@@ -3,6 +3,4 @@ flake8
 pytest
 flask-cors
 flask-restx
-coverage
-nose
-
+requests
