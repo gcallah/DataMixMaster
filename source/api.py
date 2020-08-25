@@ -3,7 +3,8 @@ import os
 import requests
 
 
-api_data = os.getenv("API_DATA")
+# This should be in env var, but we set a default just in case:
+api_data = os.getenv("API_DATA", default="../data/APIs.json")
 
 
 def call(api_id):

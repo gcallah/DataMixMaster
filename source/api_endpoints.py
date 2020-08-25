@@ -9,11 +9,14 @@ app = Flask(__name__)
 CORS(app)
 app_api = Api(app)
 
+DEF_PORT = 8000
+LOCAL_HOST = "127.0.0.1"
 
 ENDPOINT_STR = "Available endpoints"
 
 OK = 200
 NOT_FOUND = 404
+
 
 # a simple page that says hello
 @app_api.route('/hello')
@@ -29,8 +32,8 @@ class Endpoint(Resource):
         """
         List our endpoints.
         """
-        endpoints = sorted(rule.rule for rule in app_api.app.url_map.iter_rules())
-        return {ENDPOINT_STR: endpoints}
+        ep = sorted(rule.rule for rule in app_api.app.url_map.iter_rules())
+        return {ENDPOINT_STR: ep}
 
 
 # write an endpoint to list all APIs available:
@@ -50,9 +53,7 @@ class API(Resource):
     """
     def get(self, api_id):
         """
-        This should do:
-            1. fetch api into DataSet
-            2. return DataSet.to_json()
+        Fetch an API and return it as JSON.
         """
         try:
             api, resp = call(api_id)
@@ -69,5 +70,5 @@ class Home(Resource):
 
 
 if __name__ == "__main__":
-    # logging.warning("Warning: you should use api.sh to run the server.")
-    app.run(host="127.0.0.1", port=8000, debug=True)
+    print("Warning: you should use api.sh to run the server.")
+    app.run(host=LOCAL_HOST, port=DEF_PORT, debug=True)

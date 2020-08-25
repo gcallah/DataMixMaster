@@ -1,4 +1,4 @@
-# Need to export as ENV var
+export API_DATA = ../data/APIs.json
 PYLINT = flake8
 PYLINTFLAGS =
 PYTHONFILES = $(shell find . -name \*.py)
