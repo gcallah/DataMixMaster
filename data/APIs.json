@@ -6,6 +6,8 @@
         "dtype": "time series",
         "stype": "monthly",
         "url": "https://api.stlouisfed.org/fred/series/observations",
+        "col_hdr_path": ["observations"],
+        "col_hdr_kind": "key",
         "params":
         {
             "series_id": "UNRATE",
@@ -20,6 +22,8 @@
         "dtype": "time series",
         "stype": "monthly",
         "url": "https://api.bls.gov/publicAPI/v1/timeseries/data/",
+        "col_hdr_path": ["Results", "series", 0, "data"],
+        "col_hdr_kind": "key",
         "payload": "LASST010000000000003",
         "headers":
         {
@@ -50,6 +54,8 @@
         "dtype": "geographic",
         "stype": "zipcode",
         "url": "https://data.austintexas.gov/resource/hcnj-rei3.json",
+        "col_hdr_path": [],
+        "col_hdr_kind": "key",
         "headers":
         {
             "X-App-Token": "7rBEipF3uzGg9hQJTU3ovm7eY"
@@ -62,6 +68,8 @@
         "dtype": "time series",
         "stype": "yearly",
         "url": "https://finances.worldbank.org/resource/yyub-va94.json",
+        "col_hdr_path": [],
+        "col_hdr_kind": "key",
         "headers":
         {
             "X-App-Token": "7rBEipF3uzGg9hQJTU3ovm7eY"
@@ -73,6 +81,8 @@
         "descr": "Intrinio IBM Daily Closing Stock Price over twenty years (paginated)",
         "dtype": "time series",
         "stype": "daily",
+        "col_hdr_path": ["historical_data"],
+        "col_hdr_kind": "key",
         "url": "https://api-v2.intrinio.com/companies/IBM/historical_data/close_price",
         "params":
         {
@@ -85,6 +95,8 @@
         "descr": "Previous 100 Market Days APPL EOD Market Info",
         "dtype": "time series",
         "stype": "daily",
+        "col_hdr_path": ["data"],
+        "col_hdr_kind": "key",
         "url": "http://api.marketstack.com/v1/eod",
         "params":
         {
@@ -98,6 +110,8 @@
         "descr": "IBM Previous Year's EOD Market Info",
         "dtype": "time series",
         "stype": "daily",
+        "col_hdr_path": [],
+        "col_hdr_kind": "key",
         "url": "https://eodhistoricaldata.com/api/eod/IBM.US",
         "params":
         {
@@ -111,6 +125,8 @@
         "descr": "Bureau of Economic Analysis - 2018 Agriculture, forestry, fishing, and hunting GDP Annual & Quarterly",
         "dtype": "time series",
         "stype": "annual and quarterly",
+        "col_hdr_path": ["BEAAPI", "Results", "Data"],
+        "col_hdr_kind": "key",
         "url": "http://apps.bea.gov/api/data/",
         "params":
         {
@@ -130,6 +146,8 @@
         "descr": "US Census - 2012 US Population by Age (in years)",
         "dtype": "age",
         "stype": "year",
+        "col_hdr_path": [],
+        "col_hdr_kind": "first data element",
         "url": "https://api.census.gov/data/timeseries/idb/1year",
         "params":
         {
@@ -144,6 +162,8 @@
         "descr": "London Bullion Market Association Gold Prices (In USD, GBP, and Euros) Every Morning and Evening Since Jan 2020",
         "dtype": "time series",
         "stype": "bi-daily",
+        "col_hdr_path": ["dataset", "column_names"],
+        "col_hdr_kind": "separate list",
         "url": "https://www.quandl.com/api/v3/datasets/LBMA/GOLD",
         "params":
         {
@@ -157,6 +177,8 @@
         "descr": "Quarterly Iowa GDP (in millions of dollars) from Agriculture, Forestry, Fishing and Hunting",
         "dtype": "time series",
         "stype": "quarterly",
+        "col_hdr_path": [],
+        "col_hdr_kind": "key",
         "url": "https://mydata.iowa.gov/resource/kpc8-jmed.json",
         "params":
         {
@@ -169,6 +191,8 @@
         "descr": "FRED US 10-Year Breakeven Inflation Rate - Daily Since Jan 2003",
         "dtype": "time series",
         "stype": "daily",
+        "col_hdr_path": ["observations"],
+        "col_hdr_kind": "key",
         "url": "https://api.stlouisfed.org/fred/series/observations",
         "params":
         {
@@ -183,6 +207,8 @@
         "descr": "FRED Texas Labor Force Participation Rate - Monthly Since Jan 1976",
         "dtype": "time series",
         "stype": "monthly",
+        "col_hdr_path": ["observations"],
+        "col_hdr_kind": "key",
         "url": "https://api.stlouisfed.org/fred/series/observations",
         "params":
         {
@@ -197,6 +223,8 @@
         "descr": "FRED Travis County Home Price Index - Yearly Since 1975",
         "dtype": "time series",
         "stype": "yearly",
+        "col_hdr_path": ["observations"],
+        "col_hdr_kind": "key",
         "url": "https://api.stlouisfed.org/fred/series/observations",
         "params":
         {
@@ -211,6 +239,8 @@
         "descr": "FRED Non-Hispanic White Homeownership Rate - Trimonthly Since Jan 1994",
         "dtype": "time series",
         "stype": "trimonthly",
+        "col_hdr_path": ["observations"],
+        "col_hdr_kind": "key",
         "url": "https://api.stlouisfed.org/fred/series/observations",
         "params":
         {
@@ -225,6 +255,8 @@
         "descr": "FRED Black or African American Homeownership Rate - Trimonthly Since Jan 1994",
         "dtype": "time series",
         "stype": "trimonthly",
+        "col_hdr_path": ["observations"],
+        "col_hdr_kind": "key",
         "url": "https://api.stlouisfed.org/fred/series/observations",
         "params":
         {
@@ -235,12 +267,14 @@
     },
     "17":
     {
-      "name": "City of Janesville S&P 500 Credit Rating",
-      "descr": "City of Janesville S&P 500 Credit Rating Yearly Since 2000",
-      "dtype": "time series",
-      "stype": "yearly",
-      "url": "https://janesville.data.socrata.com/resource/r5es-5i8u.json",
-      "headers":
+        "name": "City of Janesville S&P 500 Credit Rating",
+        "descr": "City of Janesville S&P 500 Credit Rating Yearly Since 2000",
+        "dtype": "time series",
+        "stype": "yearly",
+        "col_hdr_path": [],
+        "col_hdr_kind": "key",
+        "url": "https://janesville.data.socrata.com/resource/r5es-5i8u.json",
+        "headers":
         {
             "X-App-Token": "5PBkc0fC5YkW8xhB80bP1UvY4"
         }

@@ -22,7 +22,7 @@ class DataSet(object):
             self.our_hdrs = None
             self.api_resp_hdrs = None
 
-            self.col_names = None
+            self.col_names = _get_col_names(api, resp)
             self.data = resp.json()
 
     def __repr__(self):
@@ -42,3 +42,36 @@ class DataSet(object):
             col_names=self.col_names,
             data=self.data
         )
+
+
+def _get_col_names(api, resp):
+    path = api.get('col_hdr_path')
+    kind = api.get('col_hdr_kind')
+    if path is None or kind is None:
+        return None
+
+    col_data = _traverse(resp.json(), path)
+
+    return _extract(col_data, kind)
+
+
+def _traverse(resp_json, path):
+    x = resp_json
+    for p in path:
+        x = x[p]
+    return x
+
+
+def _extract(col_data, kind):
+    col_names = []
+    if kind == 'separate list':
+        for element in col_data:
+            col_names.append(element)
+    elif kind in ('key', 'first data element'):
+        fst_entry = col_data[0]
+        for key in fst_entry:
+            col_names.append(key)
+    else:
+        raise Exception()
+
+    return col_names
