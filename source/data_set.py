@@ -72,6 +72,6 @@ def _extract(col_data, kind):
         for key in fst_entry:
             col_names.append(key)
     else:
-        raise Exception()
+        raise Exception(f"Unknown column header kind: {kind}.")
 
     return col_names
