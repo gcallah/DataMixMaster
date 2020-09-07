@@ -4,3 +4,4 @@ pytest
 flask-cors
 flask-restx
 requests
+pandas

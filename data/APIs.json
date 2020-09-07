@@ -8,6 +8,8 @@
         "url": "https://api.stlouisfed.org/fred/series/observations",
         "col_hdr_path": ["observations"],
         "col_hdr_kind": "key",
+        "data_path": ["observations"],
+        "data_kind": "value",
         "params":
         {
             "series_id": "UNRATE",
@@ -24,6 +26,8 @@
         "url": "https://api.bls.gov/publicAPI/v1/timeseries/data/",
         "col_hdr_path": ["Results", "series", 0, "data"],
         "col_hdr_kind": "key",
+        "data_path": ["Results", "series", 0, "data"],
+        "data_kind": "value",
         "payload": "LASST010000000000003",
         "headers":
         {
@@ -56,6 +60,8 @@
         "url": "https://data.austintexas.gov/resource/hcnj-rei3.json",
         "col_hdr_path": [],
         "col_hdr_kind": "key",
+        "data_path": [],
+        "data_kind": "value",
         "headers":
         {
             "X-App-Token": "7rBEipF3uzGg9hQJTU3ovm7eY"
@@ -70,6 +76,8 @@
         "url": "https://finances.worldbank.org/resource/yyub-va94.json",
         "col_hdr_path": [],
         "col_hdr_kind": "key",
+        "data_path": [],
+        "data_kind": "value",
         "headers":
         {
             "X-App-Token": "7rBEipF3uzGg9hQJTU3ovm7eY"
@@ -83,6 +91,8 @@
         "stype": "daily",
         "col_hdr_path": ["historical_data"],
         "col_hdr_kind": "key",
+        "data_path": ["historical_data"],
+        "data_kind": "value",
         "url": "https://api-v2.intrinio.com/companies/IBM/historical_data/close_price",
         "params":
         {
@@ -97,6 +107,8 @@
         "stype": "daily",
         "col_hdr_path": ["data"],
         "col_hdr_kind": "key",
+        "data_path": ["data"],
+        "data_kind": "value",
         "url": "http://api.marketstack.com/v1/eod",
         "params":
         {
@@ -112,6 +124,8 @@
         "stype": "daily",
         "col_hdr_path": [],
         "col_hdr_kind": "key",
+        "data_path": [],
+        "data_kind": "value",
         "url": "https://eodhistoricaldata.com/api/eod/IBM.US",
         "params":
         {
@@ -127,6 +141,8 @@
         "stype": "annual and quarterly",
         "col_hdr_path": ["BEAAPI", "Results", "Data"],
         "col_hdr_kind": "key",
+        "data_path": ["BEAAPI", "Results", "Data"],
+        "data_kind": "value",
         "url": "http://apps.bea.gov/api/data/",
         "params":
         {
@@ -148,6 +164,8 @@
         "stype": "year",
         "col_hdr_path": [],
         "col_hdr_kind": "first data element",
+        "data_path": [],
+        "data_kind": "subsequent data elements",
         "url": "https://api.census.gov/data/timeseries/idb/1year",
         "params":
         {
@@ -164,6 +182,8 @@
         "stype": "bi-daily",
         "col_hdr_path": ["dataset", "column_names"],
         "col_hdr_kind": "separate list",
+        "data_path": ["dataset", "data"],
+        "data_kind": "separate list",
         "url": "https://www.quandl.com/api/v3/datasets/LBMA/GOLD",
         "params":
         {
@@ -179,6 +199,8 @@
         "stype": "quarterly",
         "col_hdr_path": [],
         "col_hdr_kind": "key",
+        "data_path": [],
+        "data_kind": "value",
         "url": "https://mydata.iowa.gov/resource/kpc8-jmed.json",
         "params":
         {
@@ -193,6 +215,8 @@
         "stype": "daily",
         "col_hdr_path": ["observations"],
         "col_hdr_kind": "key",
+        "data_path": ["observations"],
+        "data_kind": "value",
         "url": "https://api.stlouisfed.org/fred/series/observations",
         "params":
         {
@@ -209,6 +233,8 @@
         "stype": "monthly",
         "col_hdr_path": ["observations"],
         "col_hdr_kind": "key",
+        "data_path": ["observations"],
+        "data_kind": "value",
         "url": "https://api.stlouisfed.org/fred/series/observations",
         "params":
         {
@@ -225,6 +251,8 @@
         "stype": "yearly",
         "col_hdr_path": ["observations"],
         "col_hdr_kind": "key",
+        "data_path": ["observations"],
+        "data_kind": "value",
         "url": "https://api.stlouisfed.org/fred/series/observations",
         "params":
         {
@@ -241,6 +269,8 @@
         "stype": "trimonthly",
         "col_hdr_path": ["observations"],
         "col_hdr_kind": "key",
+        "data_path": ["observations"],
+        "data_kind": "value",
         "url": "https://api.stlouisfed.org/fred/series/observations",
         "params":
         {
@@ -257,6 +287,8 @@
         "stype": "trimonthly",
         "col_hdr_path": ["observations"],
         "col_hdr_kind": "key",
+        "data_path": ["observations"],
+        "data_kind": "value",
         "url": "https://api.stlouisfed.org/fred/series/observations",
         "params":
         {
@@ -273,6 +305,8 @@
         "stype": "yearly",
         "col_hdr_path": [],
         "col_hdr_kind": "key",
+        "data_path": [],
+        "data_kind": "value",
         "url": "https://janesville.data.socrata.com/resource/r5es-5i8u.json",
         "headers":
         {
