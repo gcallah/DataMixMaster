@@ -1,20 +1,24 @@
 import json
 import pandas as pd
 
+NAME = 'name'
+
 
 class DataSet(object):
     """
     This class holds our representation of a data set,
-    which *may* be from an api, or might be conkinded
+    which *may* be from an api, or might be created
     by us.
     """
 
-    def __init__(self, api=None, resp=None):
+    def __init__(self, api=None, resp=None, name=None, descr=None):
         """
+        Init a DataSet with an api and a response.
         We might be collecting the class members in a different way.
+        (Please explain above comment.)
         """
         if api is not None:
-            self.name = api.get('name')
+            self.name = api.get(NAME)
             self.descr = api.get('descr')
 
             self.dtype = api.get('dtype')
@@ -25,6 +29,27 @@ class DataSet(object):
 
             self.col_names = ColGetter.get_col_names(api, resp)
             self.data = DataGetter.get(api, resp, self.col_names)
+        else:
+            self.name = name
+            self.descr = descr
+            self.dtype = None
+            self.stype = None
+            self.our_hdrs = None
+            self.api_resp_hdrs = None
+            self.col_names = None
+            self.data = None
+
+    def __len__(self):
+        """
+        This should return the len of our data.
+        """
+        if self.data is None:
+            return 0
+        else:
+            return len(self.data)
+
+    def __str__(self):
+        return self.name
 
     def __repr__(self):
         return json.dumps(self.to_json(), indent=4)
@@ -41,10 +66,13 @@ class DataSet(object):
             our_hdrs=self.our_hdrs,
 
             col_names=self.col_names,
-            data=self.jsonify_data(),
+            data=self.data_to_json(),
         )
 
-    def jsonify_data(self):
+    def data_to_json(self):
+        """
+        Turn our data field into JSON form.
+        """
         if isinstance(self.data, pd.DataFrame):
             return self.data.to_dict('list')
 

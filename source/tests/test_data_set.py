@@ -1,16 +1,30 @@
 from unittest import TestCase
 from unittest.mock import Mock
 
-from source.data_set import DataSet
+from source.data_set import DataSet, NAME
 
 
 class TestDataSet(TestCase):
 
+    def setUp(self):
+        self.api = dict()
+        self.resp = Mock()
+        self.resp.json = lambda: dict()
+
+    def tearDown(self):
+        self.api = None
+        self.resp = None
+
     def test_to_json(self):
-        api = dict()
-        resp = Mock()
-        resp.json = lambda: dict()
-
-        ds = DataSet(api=api, resp=resp)
-
+        """
+        Testing whether to_json() really creates a dictionary.
+        """
+        ds = DataSet(api=self.api, resp=self.resp)
         self.assertTrue(type(ds.to_json()) is dict)
+
+    def test_repr(self):
+        """
+        Make sure `__repr__()` returns a dictionary with NAME as a key.
+        """
+        ds = DataSet(api=self.api, resp=self.resp)
+        self.assertIn(NAME, repr(ds))
