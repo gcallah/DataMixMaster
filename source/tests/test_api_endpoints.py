@@ -2,6 +2,8 @@ from unittest import TestCase, main, skip
 from flask_restx import Resource
 
 from source.api_endpoints import Hello, Endpoint, ENDPOINT_STR, API
+from source.data_set import NAME, DESCR, DTYPE, STYPE, API_RESP_HDRS, \
+    OUR_HDRS, COL_NAMES, DATA
 
 
 class Test(TestCase):
@@ -47,10 +49,14 @@ class Test(TestCase):
         '''
         api_endpoint = API(Resource)
         result = api_endpoint.get(0)
-        self.assertIn("name", result[0])
-        self.assertIn("descr", result[0])
-        self.assertIn("dtype", result[0])
-        self.assertIn("stype", result[0])
+        self.assertIn(NAME, result[0])
+        self.assertIn(DESCR, result[0])
+        self.assertIn(DTYPE, result[0])
+        self.assertIn(STYPE, result[0])
+        self.assertIn(OUR_HDRS, result[0])
+        self.assertIn(API_RESP_HDRS, result[0])
+        self.assertIn(COL_NAMES, result[0])
+        self.assertIn(DATA, result[0])
 
 
 if __name__ == "__main__":

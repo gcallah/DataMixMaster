@@ -2,6 +2,12 @@ import json
 import os
 import requests
 
+METHOD = 'method'
+GET = 'GET'
+HEADERS = 'headers'
+PAYLOAD = 'payload'
+PARAMS = 'params'
+URL = 'url'
 
 # This should be in env var, but we set a default just in case:
 api_data = os.getenv("API_DATA", default="../data/APIs.json")
@@ -10,10 +16,10 @@ api_data = os.getenv("API_DATA", default="../data/APIs.json")
 def call(api_id):
     api = get_api(api_id)
 
-    method = api.get('method', 'GET')
+    method = api.get(METHOD, GET)
     url = bld_url(api)
-    headers = api.get('headers')
-    data = json.dumps(api.get('payload'))
+    headers = api.get(HEADERS)
+    data = json.dumps(api.get(PAYLOAD))
 
     return api, requests.request(method, url, headers=headers, data=data)
 
@@ -38,8 +44,8 @@ def bld_url(api):
     """
     Build URL
     """
-    params = api.get('params', None)
-    url = api['url']
+    params = api.get(PARAMS, None)
+    url = api[URL]
 
     if not params:
         return url
