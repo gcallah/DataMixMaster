@@ -6,6 +6,8 @@ from source.api import call, load_db, APINotFoundException
 from source.data_set import DataSet
 
 app = Flask(__name__)
+app.config['ERROR_404_HELP'] = False
+
 CORS(app)
 app_api = Api(app)
 
@@ -55,10 +57,7 @@ class API(Resource):
         """
         Fetch an API and return it as JSON.
         """
-        try:
-            api, resp = call(api_id)
-        except APINotFoundException:
-            return f"No api found with ID = {api_id}", NOT_FOUND
+        api, resp = call(api_id)
 
         return DataSet(api, resp).to_json(), OK
 
@@ -67,6 +66,11 @@ class API(Resource):
 class Home(Resource):
     def get(self):
         return render_template('index.html')
+
+
+@app_api.errorhandler(APINotFoundException)
+def handle_api_not_found(error):
+    return {'message': error.message}, NOT_FOUND
 
 
 if __name__ == "__main__":

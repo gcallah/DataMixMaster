@@ -30,7 +30,7 @@ def get_api(api_id: int) -> dict():
     api = apis_db.get(str(api_id))
 
     if not api:
-        raise APINotFoundException
+        raise APINotFoundException(f"No api found with ID = {api_id}")
 
     return api
 
@@ -58,4 +58,6 @@ def bld_url(api):
 
 
 class APINotFoundException(Exception):
-    pass
+    def __init__(self, message):
+        self.message = message
+        super().__init__(message)
