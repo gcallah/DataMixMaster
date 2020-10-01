@@ -3,37 +3,36 @@ from unittest import TestCase
 from source.api import bld_url
 
 
-class TestApi(TestCase):
+class TestAPI(TestCase):
 
-    def test_bld_url_with_no_param(self):
-        mock_api_3 = {
-            "url": "https://api.bls.gov/publicAPI/v1/timeseries/data/"
+    def test_bld_url_no_param(self):
+        api = {
+            "url": "https://url.com/data"
         }
 
-        bu3 = bld_url(api=mock_api_3)
-        self.assertEqual(bu3, "https://api.bls.gov/publicAPI/v1/timeseries/data/")
+        bu3 = bld_url(api)
+        self.assertEqual(bu3, "https://url.com/data")
 
-    def test_bld_url_with_single_param(self):
-        '''
+    def test_bld_url_single_param(self):
+        """
         Test if bld_url function in api.py is working for a specific api.
-        '''
+        """
 
-        mock_api_1 = {
-            "url": "https://api-v2.intrinio.com/companies/IBM/historical_data/close_price",
+        api = {
+            "url": "https://url.com/data",
             "params":
             {
-                "api_key": "Ojg3NWE2OTRjNDI3YzQ5MmM3NzE5MDVjMzE1ZTJjODhj"
+                "api_key": "Ojg3NWE2OTRj"
             }
         }
 
-        bu = bld_url(api=mock_api_1)
-        self.assertEqual(bu, "https://api-v2.intrinio.com/companies/IBM/historical_data/close_price"
-                             "?&api_key=Ojg3NWE2OTRjNDI3YzQ5MmM3NzE5MDVjMzE1ZTJjODhj")
+        bu = bld_url(api=api)
+        self.assertEqual(bu, "https://url.com/data?&api_key=Ojg3NWE2OTRj")
 
-    def test_bld_url_with_multi_param(self):
+    def test_bld_url_multi_param(self):
 
         mock_api_2 = {
-            "url": "http://apps.bea.gov/api/data/",
+            "url": "https://url.com/data",
             "params":
                 {
                     "method": "GetData",
@@ -43,12 +42,13 @@ class TestApi(TestCase):
                     "tableID": "ALL",
                     "Frequency": "A,Q",
                     "ResultFormat": "json",
-                    "UserID": "51FA2546-BCC2-4B07-B4FC-1891150AD02D"
+                    "UserID": "51FA2546"
                 }
         }
 
         bu2 = bld_url(api=mock_api_2)
-        self.assertEqual(bu2, "http://apps.bea.gov/api/data/"
-                              "?&method=GetData&DataSetName=GDPbyIndustry&Year=2018"
-                              "&Industry=11&tableID=ALL&Frequency=A,Q&ResultFormat=json"
-                              "&UserID=51FA2546-BCC2-4B07-B4FC-1891150AD02D")
+        self.assertEqual(bu2, "https://url.com/data"
+                              "?&method=GetData&DataSetName=GDPbyIndustry"
+                              "&Year=2018&Industry=11"
+                              "&tableID=ALL&Frequency=A,Q&ResultFormat=json"
+                              "&UserID=51FA2546")
