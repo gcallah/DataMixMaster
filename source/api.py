@@ -24,7 +24,7 @@ def call(api_id):
     return api, requests.request(method, url, headers=headers, data=data)
 
 
-def get_api(api_id: int) -> dict():
+def get_api(api_id: int) -> dict:
     # we could keep apis_db open I believe...
     apis_db = load_db()
     api = apis_db.get(str(api_id))
