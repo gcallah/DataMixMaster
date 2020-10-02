@@ -6,3 +6,4 @@ flask-restx
 requests
 coverage
 nose
+pandas
