@@ -60,10 +60,12 @@ class DataSet(object):
 
     def __len__(self):
         """
-        This should return the len of our data.
+        Returns the number of rows in the data
         """
         if self.data is None:
             return 0
+        elif isinstance(self.data, pd.DataFrame):
+            return len(self.data.index)
         else:
             return len(self.data)
 
