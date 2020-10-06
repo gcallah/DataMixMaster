@@ -3,12 +3,6 @@ import pandas as pd
 import numpy as np
 from requests.models import Response
 
-pd.set_option('display.max_rows', None)
-pd.set_option('display.max_columns', None)
-pd.set_option('display.width', None)
-pd.set_option('display.max_colwidth', None)
-
-
 NAME = 'name'
 DESCR = 'descr'
 DTYPE = 'dtype'
