@@ -1,5 +1,13 @@
 import json
 import pandas as pd
+import numpy as np
+from requests.models import Response
+
+pd.set_option('display.max_rows', None)
+pd.set_option('display.max_columns', None)
+pd.set_option('display.width', None)
+pd.set_option('display.max_colwidth', None)
+
 
 NAME = 'name'
 DESCR = 'descr'
@@ -22,6 +30,34 @@ SEPARATE_LIST = 'separate list'
 FIRST_DATA_ELEMENT = 'first data element'
 SUBSEQUENT_DATA_ELEMENT = 'subsequent data elements'
 
+# dtypes
+TIME_SERIES = 'time series'
+GEOGRAPHIC = 'geographic'
+AGE = 'age'
+
+# stypes
+DAILY = 'D'
+MONTHLY = 'M'
+YEARLY = 'Y'
+POSTAL_CODE = 'postal code'
+
+DATE = 'date'
+TYPE_TO_PRIMARY_KEY = {
+    (TIME_SERIES, DAILY): DATE,
+    (TIME_SERIES, MONTHLY): DATE,
+    (TIME_SERIES, YEARLY): DATE,
+    (GEOGRAPHIC, POSTAL_CODE): POSTAL_CODE,
+    (AGE, YEARLY): AGE
+}
+
+TYPE_TO_DATE_FORMAT = {
+    (TIME_SERIES, DAILY): '%Y-%m-%d',
+    (TIME_SERIES, MONTHLY): '%Y-%m',
+    (TIME_SERIES, YEARLY): '%Y'
+}
+
+TOLERANCE = 0.1
+
 
 class DataSet(object):
     """
@@ -30,33 +66,56 @@ class DataSet(object):
     by us.
     """
 
-    def __init__(self, api=None, resp=None, name=None, descr=None):
+    def __init__(self,
+                 name: str,
+                 descr: str,
+                 dtype: str = None,
+                 stype: str = None,
+                 df: pd.DataFrame = None):
         """
-        Init a DataSet with an api and a response.
-        We might be collecting the class members in a different way.
-        (Please explain above comment.)
         """
-        if api is not None:
-            self.name = api.get(NAME)
-            self.descr = api.get(DESCR)
+        self.name = name
+        self.descr = descr
 
-            self.dtype = api.get(DTYPE)
-            self.stype = api.get(STYPE)
+        self.col_names = list(df) if df is not None else None
+        self.data = df
 
-            self.our_hdrs = None
-            self.api_resp_hdrs = None
+        self.dtype = dtype
+        self.stype = stype
 
-            self.col_names = ColGetter.get_col_names(api, resp)
-            self.data = DataGetter.get(api, resp, self.col_names)
-        else:
-            self.name = name
-            self.descr = descr
-            self.dtype = None
-            self.stype = None
-            self.our_hdrs = None
-            self.api_resp_hdrs = None
-            self.col_names = None
-            self.data = None
+        self.our_hdrs = None
+        self.api_resp_hdrs = None
+
+    @classmethod
+    def from_api_resp(cls,
+                      api: dict,
+                      resp: Response):
+        """
+        Initialize a DataFrame from an API response
+        """
+        col_names = ColGetter.get_col_names(api, resp)
+        df = DataGetter.get(api, resp, col_names)
+        df = PrimaryKeyHelper(dtype=api.get(DTYPE),
+                              stype=api.get(STYPE)
+                              ).set_pk(df)
+
+        return cls(name=api.get(NAME),
+                   descr=api.get(DESCR),
+                   dtype=api.get(DTYPE),
+                   stype=api.get(STYPE),
+                   df=df)
+
+    @classmethod
+    def from_join(cls,
+                  name: str,
+                  descr: str,
+                  dtype: str,
+                  stype: str,
+                  df: pd.DataFrame):
+        """
+        Initialize a DataFrame from a join of DataSets
+        """
+        return cls(name, descr, dtype, stype, df)
 
     def __len__(self):
         """
@@ -95,7 +154,11 @@ class DataSet(object):
         Turn our data field into JSON form.
         """
         if isinstance(self.data, pd.DataFrame):
-            return self.data.to_dict('list')
+            df = self.data.copy(deep=True)
+            if self.dtype == TIME_SERIES:
+                date_format = TYPE_TO_DATE_FORMAT[(self.dtype, self.stype[1])]
+                df['date'] = df['date'].dt.strftime(date_format)
+            return df.to_dict('list')
 
         return self.data
 
@@ -137,7 +200,10 @@ class ColGetter:
 
 class DataGetter:
     @classmethod
-    def get(cls, api, resp, col_names):
+    def get(cls, api, resp, col_names) -> pd.DataFrame:
+        """
+        Returns API data as pandas DataFrame
+        """
         path = api.get(DATA_PATH)
         kind = api.get(DATA_KIND)
         if path is None or kind is None:
@@ -145,7 +211,9 @@ class DataGetter:
 
         data_stuff = cls._traverse(resp.json(), path)
 
-        return cls._build_df(data_stuff, kind, col_names)
+        df = cls._build_df(data_stuff, kind, col_names)
+
+        return df
 
     @classmethod
     def _traverse(cls, resp_json, path):
@@ -170,3 +238,168 @@ class DataGetter:
             raise Exception(f"Unknown data kind: {kind}.")
 
         return pd.DataFrame(df_dict)
+
+
+class PrimaryKeyHelper:
+    """
+    The purpose of this class is to find and format a DataSet's primary key.
+
+    The DataSet's data type and sub-type determines how to find and
+    format the primary key. Hence this class must be initialized with that
+    information.
+    """
+
+    def __init__(self,
+                 dtype: str,
+                 stype: str):
+        self.dtype = dtype
+        self.stype = stype
+
+    def set_pk(self,
+               df: pd.DataFrame) -> pd.DataFrame:
+        """
+        Find and format the DataFrame's primary key.
+        """
+        pk = self._find_pk(df)
+        return self._format_pk(df, pk)
+
+    def _find_pk(self,
+                 df: pd.DataFrame) -> str:
+        """
+        Among columns with unique values, look for the best fit for the
+        DataSet's dtype and stype.
+        """
+        # look at columns with only unique elements
+        cols = [(nm, col) for nm, col in df.items() if self._is_unique(col)]
+
+        # for each column measure distance from ideal primary key
+        dists = map(lambda col: (col[0], self._distance(col[1])), cols)
+
+        # remove null measurements
+        dists = filter(lambda dist: dist[1] is not None, dists)
+
+        # find the one with minimum dist
+        min_col_dist = min(dists,
+                           default=None,
+                           key=lambda dist: dist[1])
+
+        if not min_col_dist:
+            raise Exception("Could not find primary key for DataSet.")
+
+        # from that one, return col the column name
+        return min_col_dist[0]
+
+    def _is_unique(self,
+                   series: pd.Series):
+        """
+        If we can't determine if a series is unique, we'll just assume that it
+        is.
+        """
+        try:
+            return series.is_unique
+        except TypeError:
+            return True
+
+    def _distance(self,
+                  series: pd.Series) -> float or None:
+        """
+        """
+        if self.dtype == TIME_SERIES:
+            return self._time_series_dist(series)
+        elif self.dtype == GEOGRAPHIC:
+            return self._postal_code_dist(series)
+        elif self.dtype == AGE:
+            return self._age_dist(series)
+        else:
+            return None
+
+    def _time_series_dist(self,
+                          series: pd.Series) -> float or None:
+        """
+        Compute closeness to DataSet's period.
+
+        So if the period is "1 year" and the series' values are
+        [2018-01-01, 2019-01-01, 2020-01-01] then we should a number
+        close to 0. (In this case the value may not be exactly 0,
+        because the computation takes account for the fact that "365 days"
+        isn't exactly equal to "1 year.")
+
+        But if the period is "1 year" and the series values are
+        [1990-01-01, 2000-01-01, 2010-01-01], the return value will be
+        near 10.
+        """
+        try:
+            casted_series = series.astype('datetime64[ns]')
+        except (ValueError, TypeError):
+            # can't convert; therefore column probably isn't the primary key
+            return None
+
+        # from each element of the series subtract the next element
+        delta = casted_series.subtract(casted_series.shift(-1))
+
+        n = int(self.stype[0])
+        p = self.stype[1].upper()
+        period = np.timedelta64(n, p)
+
+        dists = abs(delta / period) - 1
+        return abs(dists.mean())
+
+    def _postal_code_dist(self,
+                          series: pd.Series) -> float or None:
+        """
+        U.S. Postal codes are either five digits or ten digits w/ dash.
+
+        If it matches this criterion, return 0. Else 1.
+        """
+        if series.apply(lambda x:
+                        x is None
+                        or len(x) == 5
+                        or (len(x) == 10 and '-' in x)).all():
+            return 0
+
+        return None
+
+    def _age_dist(self,
+                  series: pd.Series) -> float or None:
+        """
+        Currently this checks only if the ages are 1 unit apart.
+        """
+        try:
+            casted_series = series.astype('int64')
+        except (ValueError, TypeError):
+            # can't convert; therefore column probably isn't the primary key
+            return None
+
+        # from each element of the series subtract the next element
+        delta = casted_series.subtract(casted_series.shift(-1))
+        n = int(self.stype[0])
+        dists = delta - n
+
+        return dists.mean()
+
+    def _format_pk(self,
+                   df: pd.DataFrame,
+                   pk: str) -> pd.DataFrame:
+        """
+        We rename the primary key to a common name to easily
+        merge DataFrames later on.
+        """
+        if self.dtype in (TIME_SERIES, AGE):
+            common_pk_nm = TYPE_TO_PRIMARY_KEY[(self.dtype, self.stype[1])]
+        else:
+            common_pk_nm = TYPE_TO_PRIMARY_KEY[(self.dtype, self.stype)]
+
+        df = df.rename(columns={pk: common_pk_nm})
+
+        self._cast_pk_type(df, common_pk_nm)
+
+        return df
+
+    def _cast_pk_type(self,
+                      df: pd.DataFrame,
+                      common_pk_nm: str):
+        """
+        Some pks are most useful when typed.
+        """
+        if self.dtype == TIME_SERIES:
+            df[common_pk_nm] = df[common_pk_nm].astype('datetime64[ns]')

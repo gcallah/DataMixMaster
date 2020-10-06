@@ -1,9 +1,10 @@
-from flask import Flask, render_template
+from flask import Flask, render_template, request
 from flask_cors import CORS
 from flask_restx import Resource, Api
 
 from source.api import call, load_db, APINotFoundException
 from source.data_set import DataSet
+from source.join import Join
 
 app = Flask(__name__)
 app.config['ERROR_404_HELP'] = False
@@ -59,7 +60,25 @@ class API(Resource):
         """
         api, resp = call(api_id)
 
-        return DataSet(api, resp).to_json(), OK
+        return DataSet.from_api_resp(api, resp).to_json(), OK
+
+
+@app_api.route('/simplejoin')
+class SimpleJoin(Resource):
+    """
+    Join two APIs on a key.
+    """
+    def get(self):
+        api1_id = request.args.get('api1_id')
+        api1, resp1 = call(api1_id)
+        ds1 = DataSet.from_api_resp(api1, resp1)
+
+        api2_id = request.args.get('api2_id')
+        api2, resp2 = call(api2_id)
+        ds2 = DataSet.from_api_resp(api2, resp2)
+
+        joined_ds = Join.simple_join(ds1, ds2)
+        return joined_ds.to_json()
 
 
 @app_api.route('/Home')

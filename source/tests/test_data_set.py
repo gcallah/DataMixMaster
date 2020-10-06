@@ -19,19 +19,19 @@ class TestDataSet(TestCase):
         """
         Testing whether to_json() really creates a dictionary.
         """
-        ds = DataSet(api=self.api, resp=self.resp)
+        ds = DataSet(name="hello world", descr="I'm here for my test.")
         self.assertTrue(type(ds.to_json()) is dict)
 
     def test_repr(self):
         """
         Make sure `__repr__()` returns a dictionary with NAME as a key.
         """
-        ds = DataSet(api=self.api, resp=self.resp)
+        ds = DataSet(name="hello world", descr="I'm here for my test.")
         self.assertIn(NAME, repr(ds))
 
     def test_len_no_data(self):
         """
         Testing whether dataset's len method return number of rows
         """
-        ds = DataSet(api=self.api, resp=self.resp)
+        ds = DataSet(name="hello world", descr="I'm here for my test.")
         self.assertEqual(len(ds), 0)
