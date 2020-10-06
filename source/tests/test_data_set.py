@@ -28,3 +28,10 @@ class TestDataSet(TestCase):
         """
         ds = DataSet(api=self.api, resp=self.resp)
         self.assertIn(NAME, repr(ds))
+
+    def test_len_no_data(self):
+        """
+        Testing whether dataset's len method return number of rows
+        """
+        ds = DataSet(api=self.api, resp=self.resp)
+        self.assertEqual(len(ds), 0)
