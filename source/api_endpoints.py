@@ -1,13 +1,21 @@
 """
 This module contains all of our endpoints, and their documentation.
 """
+from http.client import OK, NOT_FOUND, FORBIDDEN
+
 from flask import Flask, render_template, request
 from flask_cors import CORS
 from flask_restx import Resource, Api
 
-from source.api import call, load_db, APINotFoundException
+from source.api import call, load_db
 from source.data_set import DataSet
-from source.join import Join, DTypeMismatchError, STypeMismatchError
+from source.join import Join
+
+from source.exceptions import \
+    APINotFoundException, \
+    DTypeMismatchError, \
+    STypeMismatchError,\
+    InactiveAPIException
 
 app = Flask(__name__)
 app.config['ERROR_404_HELP'] = False
@@ -19,10 +27,6 @@ DEF_PORT = 8000
 LOCAL_HOST = "127.0.0.1"
 
 ENDPOINT_STR = "Available endpoints"
-
-OK = 200
-FORBIDDEN = 403
-NOT_FOUND = 404
 
 
 @app_api.route('/hello')
@@ -115,6 +119,11 @@ def handle_dtype_mismatch(error):
 
 @app_api.errorhandler(STypeMismatchError)
 def handle_stype_mismatch(error):
+    return {'message': error.message}, FORBIDDEN
+
+
+@app_api.errorhandler(InactiveAPIException)
+def handle_inactive_api_exception(error):
     return {'message': error.message}, FORBIDDEN
 
 

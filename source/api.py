@@ -2,7 +2,7 @@ import json
 import os
 import requests
 
-from source.exceptions import APINotFoundException
+from source.exceptions import APINotFoundException, InactiveAPIException
 
 METHOD = 'method'
 GET = 'GET'
@@ -32,7 +32,10 @@ def get_api(api_id: int) -> dict:
     api = apis_db.get(str(api_id))
 
     if not api:
-        raise APINotFoundException(f"No api found with ID = {api_id}")
+        raise APINotFoundException(f"No API found with id = {api_id}.")
+
+    if not api['active']:
+        raise InactiveAPIException(f"API (id = {api_id}) is not active.")
 
     return api
 

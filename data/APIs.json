@@ -1,6 +1,7 @@
 {
     "0":
     {
+        "active": true,
         "name": "FRED Unemployment Rate",
         "descr": "Monthly U.S. Unemployment rate since Jan 1st 1948",
         "dtype": "time series",
@@ -19,6 +20,7 @@
     },
     "1":
     {
+        "active": false,
         "name": "BLS Alabama Unemployment",
         "descr": "BLS Monthly Alabama Unemployment Since Jan 2018",
         "dtype": "time series",
@@ -36,6 +38,7 @@
     },
     "2":
     {
+        "active": false,
         "method": "POST",
         "name": "Civilian Labor Force Level & Participation Rate",
         "descr": "Jan 2018 to Now: BLS Monthly Civilian Labor Force Level (In Thousands) & Participation Rate",
@@ -53,6 +56,7 @@
     },
     "3":
     {
+        "active": true,
         "name": "2014 Austin Housing Market Analysis Data by Zip Code",
         "descr": "Various Statistics on the 2014 Austin Housing Market by Zip Code",
         "dtype": "geographic",
@@ -69,6 +73,7 @@
     },
     "4":
     {
+        "active": true,
         "name": "Yearly Contributions to Financial Intermediary Funds by Spain",
         "descr": "Yearly Contributions to Financial Intermediary Funds by Spain from 1994 to 2013 (Excepting some years)",
         "dtype": "time series",
@@ -85,6 +90,7 @@
     },
     "5":
     {
+        "active": true,
         "name": "Intrinio IBM Closing Stock Price over twenty years",
         "descr": "Intrinio IBM Daily Closing Stock Price over twenty years (paginated)",
         "dtype": "time series",
@@ -101,6 +107,7 @@
     },
     "6":
     {
+        "active": true,
         "name": "Market Stack AAPL EOD History",
         "descr": "Previous 100 Market Days APPL EOD Market Info",
         "dtype": "time series",
@@ -118,6 +125,7 @@
     },
     "7":
     {
+        "active": true,
         "name": "IBM EOD Historical Data",
         "descr": "IBM Previous Year's EOD Market Info",
         "dtype": "time series",
@@ -135,6 +143,7 @@
     },
     "8":
     {
+        "active": false,
         "name": "Bureau of Economic Analysis - 2018 Agriculture, etc GDP Annual & Quarterly",
         "descr": "Bureau of Economic Analysis - 2018 Agriculture, forestry, fishing, and hunting GDP Annual & Quarterly",
         "dtype": "time series",
@@ -158,6 +167,7 @@
     },
     "9":
     {
+        "active": true,
         "name": "US Census - 2012 Age Stratification",
         "descr": "US Census - 2012 US Population by Age (in years)",
         "dtype": "age",
@@ -176,6 +186,7 @@
     },
     "10":
     {
+        "active": true,
         "name": "London Bullion Market Association Gold Prices Every Day Since Jan 2020",
         "descr": "London Bullion Market Association Gold Prices (In USD, GBP, and Euros) Every Morning and Evening Since Jan 2020",
         "dtype": "time series",
@@ -193,6 +204,7 @@
     },
     "11":
     {
+        "active": true,
         "name": "Quarterly Iowa Agriculture GDP",
         "descr": "Quarterly Iowa GDP (in millions of dollars) from Agriculture, Forestry, Fishing and Hunting",
         "dtype": "time series",
@@ -209,6 +221,7 @@
     },
     "12":
     {
+        "active": true,
         "name": "FRED US 10-Year Breakeven Inflation Rate",
         "descr": "FRED US 10-Year Breakeven Inflation Rate - Daily Since Jan 2003",
         "dtype": "time series",
@@ -227,6 +240,7 @@
     },
     "13":
     {
+        "active": true,
         "name": "FRED Texas Labor Force Participation Rate",
         "descr": "FRED Texas Labor Force Participation Rate - Monthly Since Jan 1976",
         "dtype": "time series",
@@ -245,6 +259,7 @@
     },
     "14":
     {
+        "active": true,
         "name": "FRED Travis County Home Price Index",
         "descr": "FRED Travis County Home Price Index - Yearly Since 1975",
         "dtype": "time series",
@@ -263,6 +278,7 @@
     },
     "15":
     {
+        "active": true,
         "name": "FRED Non-Hispanic White Homeownership Rate",
         "descr": "FRED Non-Hispanic White Homeownership Rate - Trimonthly Since Jan 1994",
         "dtype": "time series",
@@ -281,6 +297,7 @@
     },
     "16":
     {
+        "active": true,
         "name": "FRED Black or African American Homeownership Rate",
         "descr": "FRED Black or African American Homeownership Rate - Trimonthly Since Jan 1994",
         "dtype": "time series",
@@ -299,6 +316,7 @@
     },
     "17":
     {
+        "active": false,
         "name": "City of Janesville S&P 500 Credit Rating",
         "descr": "City of Janesville S&P 500 Credit Rating Yearly Since 2000",
         "dtype": "time series",

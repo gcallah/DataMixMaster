@@ -1,18 +1,22 @@
 
 
-class ExceptionWithMessage(Exception):
+class ExceptionWithMsg(Exception):
     def __init__(self, message):
         self.message = message
         super().__init__(message)
 
 
-class APINotFoundException(ExceptionWithMessage):
+class InactiveAPIException(ExceptionWithMsg):
     pass
 
 
-class DTypeMismatchError(ExceptionWithMessage):
+class APINotFoundException(ExceptionWithMsg):
     pass
 
 
-class STypeMismatchError(ExceptionWithMessage):
+class DTypeMismatchError(ExceptionWithMsg):
+    pass
+
+
+class STypeMismatchError(ExceptionWithMsg):
     pass
