@@ -2,6 +2,8 @@ import json
 import os
 import requests
 
+from source.exceptions import APINotFoundException
+
 METHOD = 'method'
 GET = 'GET'
 HEADERS = 'headers'
@@ -55,9 +57,3 @@ def bld_url(api):
         url += f"&{k}={v}"
 
     return url
-
-
-class APINotFoundException(Exception):
-    def __init__(self, message):
-        self.message = message
-        super().__init__(message)

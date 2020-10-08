@@ -1,6 +1,7 @@
 import pandas as pd
 
 from source.data_set import DataSet, TYPE_TO_PRIMARY_KEY
+from source.exceptions import DTypeMismatchError, STypeMismatchError
 
 
 class Join:
@@ -29,6 +30,10 @@ class Join:
     @classmethod
     def _validate(cls, ds1, ds2):
         if ds1.dtype != ds2.dtype:
-            raise Exception("The data sets' dtypes do not match.")
+            raise DTypeMismatchError(f"Could not join the APIs due to mismatch"
+                                     f" in dtypes:"
+                                     f" {ds1.dtype} and {ds2.dtype}.")
+
         if ds1.stype != ds2.stype:
-            raise Exception("The data sets' stypes do not match.")
+            raise STypeMismatchError(f"Could not join APIs due to mismatch in"
+                                     f" stypes: {ds1.stype} and {ds2.stype}.")

@@ -7,7 +7,7 @@ from flask_restx import Resource, Api
 
 from source.api import call, load_db, APINotFoundException
 from source.data_set import DataSet
-from source.join import Join
+from source.join import Join, DTypeMismatchError, STypeMismatchError
 
 app = Flask(__name__)
 app.config['ERROR_404_HELP'] = False
@@ -21,6 +21,7 @@ LOCAL_HOST = "127.0.0.1"
 ENDPOINT_STR = "Available endpoints"
 
 OK = 200
+FORBIDDEN = 403
 NOT_FOUND = 404
 
 
@@ -105,6 +106,16 @@ class Home(Resource):
 @app_api.errorhandler(APINotFoundException)
 def handle_api_not_found(error):
     return {'message': error.message}, NOT_FOUND
+
+
+@app_api.errorhandler(DTypeMismatchError)
+def handle_dtype_mismatch(error):
+    return {'message': error.message}, FORBIDDEN
+
+
+@app_api.errorhandler(STypeMismatchError)
+def handle_stype_mismatch(error):
+    return {'message': error.message}, FORBIDDEN
 
 
 if __name__ == "__main__":
