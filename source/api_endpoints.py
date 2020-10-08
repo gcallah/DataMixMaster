@@ -1,3 +1,6 @@
+"""
+This module contains all of our endpoints, and their documentation.
+"""
 from flask import Flask, render_template, request
 from flask_cors import CORS
 from flask_restx import Resource, Api
@@ -21,16 +24,20 @@ OK = 200
 NOT_FOUND = 404
 
 
-# a simple page that says hello
 @app_api.route('/hello')
 class Hello(Resource):
+    """
+    A simple endpoint to ping and see if the server is running.
+    """
     def get(self):
         return "Hello, World!"
 
 
-# write an endpoint to get all endpoints:
 @app_api.route('/endpoints')
 class Endpoint(Resource):
+    """
+    This endpoint lists all of our endpoints.
+    """
     def get(self):
         """
         List our endpoints.
@@ -39,9 +46,11 @@ class Endpoint(Resource):
         return {ENDPOINT_STR: ep}
 
 
-# write an endpoint to list all APIs available:
 @app_api.route('/APIs')
 class APIs(Resource):
+    """
+    This endpoint lists all available external APIs.
+    """
     def get(self):
         try:
             return load_db()
@@ -53,6 +62,7 @@ class APIs(Resource):
 class API(Resource):
     """
     Our class to fetch an API and return it in our format.
+    This serves as a simple "pass through" for external APIs.
     """
     def get(self, api_id):
         """
@@ -64,9 +74,11 @@ class API(Resource):
 
 
 @app_api.route('/simplejoin')
+@app_api.doc(params={'api1_id': 'An API ID', 'api2_id': 'Another API ID'})
 class SimpleJoin(Resource):
     """
     Join two APIs on a key.
+    Simple join should return message if they can't be so joined.
     """
     def get(self):
         api1_id = request.args.get('api1_id')
@@ -83,6 +95,9 @@ class SimpleJoin(Resource):
 
 @app_api.route('/Home')
 class Home(Resource):
+    """
+    This gets us our home page... should we have one?
+    """
     def get(self):
         return render_template('index.html')
 
