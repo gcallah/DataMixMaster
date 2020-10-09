@@ -33,6 +33,9 @@ def test_home(client):
 
 
 def test_apis_list(client):
+    """
+    We should give the client only active APIs.
+    """
     resp = client.get('/APIs')
     resp_json = resp.get_json()
 
