@@ -76,6 +76,9 @@ def test_api_fields(client):
 
 
 def test_api_join(client):
+    """
+    Test that we can request a join of two endpoints.
+    """
     resp = client.get('/simplejoin?api1_id=15&api2_id=16')
 
     assert resp.status_code == OK
