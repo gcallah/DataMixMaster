@@ -1,3 +1,6 @@
+"""
+This file contains all of our endpoints.
+"""
 import logging
 
 from flask import Flask, render_template
