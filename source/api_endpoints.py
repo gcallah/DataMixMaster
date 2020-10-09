@@ -39,7 +39,7 @@ class Hello(Resource):
 
 
 @app_api.route('/endpoints')
-class Endpoint(Resource):
+class Endpoints(Resource):
     """
     This endpoint lists all of our endpoints.
     """
@@ -47,8 +47,13 @@ class Endpoint(Resource):
         """
         List our endpoints.
         """
-        ep = sorted(rule.rule for rule in app_api.app.url_map.iter_rules())
-        return {ENDPOINT_STR: ep}
+        # app.url_map.iter_rules() gives us two "/"s urls
+        # so we get rid of the duplicated urls first
+        eps = set(rule.rule for rule in app.url_map.iter_rules())
+        eps = list(eps)
+        eps = sorted(eps)
+
+        return {ENDPOINT_STR: eps}
 
 
 @app_api.route('/APIs')

@@ -1,5 +1,5 @@
 from flask_restx import Resource
-from source.api_endpoints import Hello, Endpoint, ENDPOINT_STR, API
+from source.api_endpoints import Hello, ENDPOINT_STR, API
 from source.data_set import NAME, DESCR, DTYPE, STYPE, API_RESP_HDRS, \
     OUR_HDRS, COL_NAMES, DATA
 
@@ -12,13 +12,17 @@ def test_hello():
     assert hello.get() == "Hello, World!"
 
 
-def test_endpoint():
+def test_endpoints(client):
     """
-    See if Hello works.
+    Test that we can call the "endpoints" endpoint.
     """
-    endpoint = Endpoint(Resource)
-    result = endpoint.get()
-    assert ENDPOINT_STR in result
+    resp = client.get('/endpoints')
+    resp_json = resp.get_json()
+    endpoints = ['/', '/API/<int:api_id>', '/APIs', '/Home', '/endpoints',
+                 '/hello', '/simplejoin', '/static/<path:filename>',
+                 '/swagger.json', '/swaggerui/<path:filename>']
+
+    assert resp_json[ENDPOINT_STR] == endpoints
 
 
 def test_home(client):
