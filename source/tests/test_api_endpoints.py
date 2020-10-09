@@ -21,11 +21,12 @@ def test_endpoint():
     assert ENDPOINT_STR in result
 
 
-def test_home():
+def test_home(client):
     """
     Check that home returns an html page.
     """
-    assert True
+    result = client.get('/Home')
+    assert result.status_code == 200
 
 
 def test_api_not_found(client):
