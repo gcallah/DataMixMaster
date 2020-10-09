@@ -1,7 +1,7 @@
-from unittest import TestCase, main, skip
+from unittest import TestCase, main
 from flask_restx import Resource
 
-from source.api_endpoints import Hello, Endpoint, ENDPOINT_STR, API
+from source.api_endpoints import Hello, Endpoint, ENDPOINT_STR, API, app
 from source.data_set import NAME, DESCR, DTYPE, STYPE, API_RESP_HDRS, \
     OUR_HDRS, COL_NAMES, DATA
 
@@ -34,14 +34,13 @@ class Test(TestCase):
         '''
         self.assertTrue(True)
 
-    @skip("This test fails on bad return type: please debug")
-    def test_empty_api(self):
+    def test_api_not_found(self):
         '''
         Check if user selected API that doesn't exist raises a 404 Error.
         '''
-        api_endpoint = API(Resource)
-        result = api_endpoint.get(-1)
-        self.assertEqual(result[1], 404)
+        client = app.test_client()
+        result = client.get('/API/9876543210')
+        self.assertEqual(result.status_code, 404)
 
     def test_fields(self):
         '''
