@@ -73,3 +73,9 @@ def test_api_fields(client):
 
     for field in fields:
         assert field in resp_json
+
+
+def test_api_join(client):
+    resp = client.get('/simplejoin?api1_id=15&api2_id=16')
+
+    assert resp.status_code == OK
