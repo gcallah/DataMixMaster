@@ -58,7 +58,10 @@ class APIs(Resource):
     """
     def get(self):
         try:
-            return load_db()
+            apis = load_db()
+            active_apis = {id_: api for id_, api in apis.items()
+                           if api.get('active')}
+            return active_apis
         except FileNotFoundError:  # noqa: F821
             return {"Error": "API file not found"}
 
