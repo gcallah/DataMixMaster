@@ -32,6 +32,14 @@ def test_home(client):
     assert result.status_code == 200
 
 
+def test_apis_list(client):
+    resp = client.get('/APIs')
+    resp_json = resp.get_json()
+
+    for _, api in resp_json.items():
+        assert api['active']
+
+
 def test_api_not_found(client):
     """
     Check if user selected API that doesn't exist raises a 404 Error.
