@@ -9,7 +9,7 @@ from flask_restx import Resource, Api
 
 from source.api import call, load_db
 from source.data_set import DataSet
-from source.join import Join
+from source.join import simple_join
 
 from source.exceptions import \
     APINotFoundException, \
@@ -102,7 +102,7 @@ class SimpleJoin(Resource):
         api2, resp2 = call(api2_id)
         ds2 = DataSet.from_api_resp(api2, resp2)
 
-        joined_ds = Join.simple_join(ds1, ds2)
+        joined_ds = simple_join(ds1, ds2)
         return joined_ds.to_json()
 
 
