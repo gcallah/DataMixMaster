@@ -1,5 +1,4 @@
-from flask_restx import Resource
-from source.api_endpoints import ENDPOINT_STR, API
+from source.api_endpoints import ENDPOINT_STR
 from source.data_set import NAME, DESCR, DTYPE, STYPE, API_RESP_HDRS, \
     OUR_HDRS, COL_NAMES, DATA
 
@@ -41,18 +40,16 @@ def test_api_not_found(client):
     assert result.status_code == 404
 
 
-def test_fields():
+def test_api_fields(client):
     """
-    Check if required fields exist for a given API.
+    Check if required fields are returned for an API.
     """
-    api_endpoint = API(Resource)
-    result = api_endpoint.get(0)
+    fields = [NAME, DESCR, DTYPE,
+              STYPE, OUR_HDRS, API_RESP_HDRS,
+              COL_NAMES, DATA]
 
-    assert NAME in result[0]
-    assert DESCR in result[0]
-    assert DTYPE in result[0]
-    assert STYPE in result[0]
-    assert OUR_HDRS in result[0]
-    assert API_RESP_HDRS in result[0]
-    assert COL_NAMES in result[0]
-    assert DATA in result[0]
+    resp = client.get('/API/0')
+    resp_json = resp.get_json()
+
+    for field in fields:
+        assert field in resp_json
