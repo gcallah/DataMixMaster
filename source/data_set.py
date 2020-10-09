@@ -1,3 +1,8 @@
+
+"""
+data_set.py defines the DataSet class, as well as many constants involved
+in its use.
+"""
 import json
 import pandas as pd
 import numpy as np

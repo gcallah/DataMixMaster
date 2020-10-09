@@ -1,3 +1,6 @@
+"""
+This file contains the code involved in fetching from an API.
+"""
 import json
 import os
 import requests
