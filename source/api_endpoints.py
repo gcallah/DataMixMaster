@@ -35,7 +35,7 @@ class Hello(Resource):
     A simple endpoint to ping and see if the server is running.
     """
     def get(self):
-        return "Hello, World!"
+        return {"message": "Hello, World!"}
 
 
 @app_api.route('/endpoints')

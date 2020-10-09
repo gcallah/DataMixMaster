@@ -1,15 +1,15 @@
 from flask_restx import Resource
-from source.api_endpoints import Hello, ENDPOINT_STR, API
+from source.api_endpoints import ENDPOINT_STR, API
 from source.data_set import NAME, DESCR, DTYPE, STYPE, API_RESP_HDRS, \
     OUR_HDRS, COL_NAMES, DATA
 
 
-def test_hello():
+def test_hello(client):
     """
     See if Hello works.
     """
-    hello = Hello(Resource)
-    assert hello.get() == "Hello, World!"
+    resp_json = client.get('/hello').get_json()
+    assert resp_json['message'] == "Hello, World!"
 
 
 def test_endpoints(client):
