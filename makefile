@@ -3,7 +3,8 @@ export TEST_DIR = tests
 export TEST_DATA = test_data
 export CODE_DIR = ./source
 export HTML_DIR = ./source/template
-export REQUIREMENTS_DIR = .
+export DOCKER_DIR = ./docker
+export REQUIREMENTS_DIR = ./requirements
 PYLINT = flake8
 PYLINTFLAGS =
 PYTHONFILES = $(shell find source -name \*.py)
@@ -11,8 +12,8 @@ PYTHONFILES += $(shell find tests -name \*.py)
 
 FORCE:
 
-container: $(REQUIREMENTS_DIR)/Dockerfile  $(REQUIREMENTS_DIR)/requirements.txt
-	docker build -t utils docker
+dev_container: Dockerfile  $(REQUIREMENTS_DIR)/dev.txt
+	docker build -t apimm-dev .
 
 tests: $(PYTHONFILES)
 	cd source; make tests

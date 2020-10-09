@@ -1,62 +1,135 @@
 """
-This file contains all of our endpoints.
+This module contains all of our endpoints, and their documentation.
 """
-import logging
+from http.client import OK, NOT_FOUND, FORBIDDEN
 
-from flask import Flask, render_template
+from flask import Flask, render_template, request
 from flask_cors import CORS
 from flask_restx import Resource, Api
 
 from source.api import call, load_db
+from source.data_set import DataSet
+from source.join import Join
+
+from source.exceptions import \
+    APINotFoundException, \
+    DTypeMismatchError, \
+    STypeMismatchError,\
+    InactiveAPIException
 
 app = Flask(__name__)
-CORS(app)
-api = Api(app)
+app.config['ERROR_404_HELP'] = False
 
+CORS(app)
+app_api = Api(app)
+
+DEF_PORT = 8000
+LOCAL_HOST = "127.0.0.1"
 
 ENDPOINT_STR = "Available endpoints"
 
 
-# a simple page that says hello
-@api.route('/hello')
+@app_api.route('/hello')
 class Hello(Resource):
+    """
+    A simple endpoint to ping and see if the server is running.
+    """
     def get(self):
         return "Hello, World!"
 
 
-# write an endpoint to get all endpoints:
-@api.route('/endpoints')
+@app_api.route('/endpoints')
 class Endpoint(Resource):
+    """
+    This endpoint lists all of our endpoints.
+    """
     def get(self):
         """
         List our endpoints.
         """
-        endpoints = sorted(rule.rule for rule in api.app.url_map.iter_rules())
-        return {ENDPOINT_STR: endpoints}
+        ep = sorted(rule.rule for rule in app_api.app.url_map.iter_rules())
+        return {ENDPOINT_STR: ep}
 
 
-# write an endpoint to list all APIs available:
-@api.route('/APIs')
+@app_api.route('/APIs')
 class APIs(Resource):
+    """
+    This endpoint lists all available external APIs.
+    """
     def get(self):
         try:
-            return load_db()
+            apis = load_db()
+            active_apis = {id_: api for id_, api in apis.items()
+                           if api.get('active')}
+            return active_apis
         except FileNotFoundError:  # noqa: F821
             return {"Error": "API file not found"}
 
 
-@api.route('/API/<int:api_id>')
+@app_api.route('/API/<int:api_id>')
 class API(Resource):
+    """
+    Our class to fetch an API and return it in our format.
+    This serves as a simple "pass through" for external APIs.
+    """
     def get(self, api_id):
-        return call(api_id)
+        """
+        Fetch an API and return it as JSON.
+        """
+        api, resp = call(api_id)
+
+        return DataSet.from_api_resp(api, resp).to_json(), OK
 
 
-@api.route('/Home')
+@app_api.route('/simplejoin')
+@app_api.doc(params={'api1_id': 'An API ID', 'api2_id': 'Another API ID'})
+class SimpleJoin(Resource):
+    """
+    Join two APIs on a key.
+    Simple join should return message if they can't be so joined.
+    """
+    def get(self):
+        api1_id = request.args.get('api1_id')
+        api1, resp1 = call(api1_id)
+        ds1 = DataSet.from_api_resp(api1, resp1)
+
+        api2_id = request.args.get('api2_id')
+        api2, resp2 = call(api2_id)
+        ds2 = DataSet.from_api_resp(api2, resp2)
+
+        joined_ds = Join.simple_join(ds1, ds2)
+        return joined_ds.to_json()
+
+
+@app_api.route('/Home')
 class Home(Resource):
+    """
+    This gets us our home page... should we have one?
+    """
     def get(self):
         return render_template('index.html')
 
 
+@app_api.errorhandler(APINotFoundException)
+def handle_api_not_found(error):
+    return {'message': error.message}, NOT_FOUND
+
+
+@app_api.errorhandler(DTypeMismatchError)
+def handle_dtype_mismatch(error):
+    return {'message': error.message}, FORBIDDEN
+
+
+@app_api.errorhandler(STypeMismatchError)
+def handle_stype_mismatch(error):
+    return {'message': error.message}, FORBIDDEN
+
+
+@app_api.errorhandler(InactiveAPIException)
+def handle_inactive_api_exception(error):
+    return {'message': error.message}, FORBIDDEN
+
+
 if __name__ == "__main__":
-    # logging.warning("Warning: you should use api.sh to run the server.")
-    app.run(host="127.0.0.1", port=8000, debug=True)
+    print("Warning: you should use api.sh to run the server.")
+    app.run(host=LOCAL_HOST, port=DEF_PORT, debug=True)

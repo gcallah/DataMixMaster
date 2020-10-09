@@ -1,35 +1,46 @@
+"""
+This file contains the code involved in fetching from an API.
+"""
 import json
 import os
 import requests
 
-from source.data_set import DataSet
+from source.exceptions import APINotFoundException, InactiveAPIException
 
-api_data = os.getenv("API_DATA")
+METHOD = 'method'
+GET = 'GET'
+HEADERS = 'headers'
+PAYLOAD = 'payload'
+PARAMS = 'params'
+URL = 'url'
 
-OK = 200
-NOT_FOUND = 404
+# This should be in env var, but we set a default just in case:
+api_data = os.getenv("API_DATA", default="../data/APIs.json")
+
 
 def call(api_id):
     api = get_api(api_id)
 
-    if not api:
-        return f"No api found with ID = {api_id}", NOT_FOUND
-
-    method = api.get('method', 'GET')
+    method = api.get(METHOD, GET)
     url = bld_url(api)
-    headers = api.get('headers')
-    data = json.dumps(api.get('payload'))
+    headers = api.get(HEADERS)
+    data = json.dumps(api.get(PAYLOAD))
 
-    resp = requests.request(method, url, headers=headers, data=data)
-
-    ds = DataSet(api, resp)
-    return ds.to_json(), OK
+    return api, requests.request(method, url, headers=headers, data=data)
 
 
-def get_api(api_id: int) -> dict():
+def get_api(api_id: int) -> dict:
     # we could keep apis_db open I believe...
     apis_db = load_db()
-    return apis_db.get(str(api_id))
+    api = apis_db.get(str(api_id))
+
+    if not api:
+        raise APINotFoundException(f"No API found with id = {api_id}.")
+
+    if not api['active']:
+        raise InactiveAPIException(f"API (id = {api_id}) is not active.")
+
+    return api
 
 
 def load_db():
@@ -41,8 +52,8 @@ def bld_url(api):
     """
     Build URL
     """
-    params = api.get('params', None)
-    url = api['url']
+    params = api.get(PARAMS, None)
+    url = api[URL]
 
     if not params:
         return url
