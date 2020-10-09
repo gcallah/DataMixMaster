@@ -1,3 +1,4 @@
+from http.client import OK, NOT_FOUND, FORBIDDEN
 from source.api_endpoints import ENDPOINT_STR
 from source.data_set import NAME, DESCR, DTYPE, STYPE, API_RESP_HDRS, \
     OUR_HDRS, COL_NAMES, DATA
@@ -29,7 +30,7 @@ def test_home(client):
     Check that home returns an html page.
     """
     result = client.get('/Home')
-    assert result.status_code == 200
+    assert result.status_code == OK
 
 
 def test_apis_list(client):
@@ -48,7 +49,15 @@ def test_api_not_found(client):
     Check if user selected API that doesn't exist raises a 404 Error.
     """
     result = client.get('/API/9876543210')
-    assert result.status_code == 404
+    assert result.status_code == NOT_FOUND
+
+
+def test_call_inactive_api(client):
+    """
+    We should refuse to call apis marked as inactive in our DB.
+    """
+    result = client.get('/API/1')
+    assert result.status_code == FORBIDDEN
 
 
 def test_api_fields(client):
