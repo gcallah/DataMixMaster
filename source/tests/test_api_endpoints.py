@@ -36,7 +36,7 @@ def test_apis_list(client):
     resp = client.get('/APIs')
     resp_json = resp.get_json()
 
-    for _, api in resp_json.items():
+    for api in resp_json.values():
         assert api['active']
 
 
