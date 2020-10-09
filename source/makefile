@@ -8,7 +8,7 @@ FORCE:
 lint: $(patsubst %.py,%.pylint,$(PYTHONFILES))
 
 pytests: FORCE
-	nosetests --exe --verbose --with-coverage --cover-package=source
+	pytest --verbose --cov=source
 
 tests: pytests lint
 
@@ -18,7 +18,7 @@ tests: pytests lint
 # test a python file:
 %.py: FORCE
 	$(PYLINT) $(PYLINTFLAGS) $@
-	nosetests tests.test_$* --nocapture
+	pytest tests/test_$*.py
 
 nocrud:
 	-rm *~
