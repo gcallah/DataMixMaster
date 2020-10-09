@@ -29,23 +29,23 @@ class Test(TestCase):
         self.assertIn(ENDPOINT_STR, result)
 
     def test_home(self):
-        '''
+        """
         Check that home returns an html page.
-        '''
+        """
         self.assertTrue(True)
 
     def test_api_not_found(self):
-        '''
+        """
         Check if user selected API that doesn't exist raises a 404 Error.
-        '''
+        """
         client = app.test_client()
         result = client.get('/API/9876543210')
         self.assertEqual(result.status_code, 404)
 
     def test_fields(self):
-        '''
+        """
         Check if required fields exist for a given API.
-        '''
+        """
         api_endpoint = API(Resource)
         result = api_endpoint.get(0)
         self.assertIn(NAME, result[0])
