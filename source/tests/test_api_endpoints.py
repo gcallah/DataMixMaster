@@ -1,3 +1,7 @@
+"""
+This file contains the tests for our app's endpoints.
+"""
+
 from http.client import OK, NOT_FOUND, FORBIDDEN
 from source.api_endpoints import ENDPOINT_STR
 from source.data_set import NAME, DESCR, DTYPE, STYPE, API_RESP_HDRS, \

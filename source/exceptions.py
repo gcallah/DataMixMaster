@@ -1,3 +1,6 @@
+"""
+This module contains all of our custom exceptions.
+"""
 
 
 class ExceptionWithMsg(Exception):
