@@ -1,4 +1,3 @@
-
 """
 data_set.py defines the DataSet class, as well as many constants involved
 in its use.

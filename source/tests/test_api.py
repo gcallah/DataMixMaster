@@ -1,5 +1,9 @@
-from unittest import TestCase
+"""
+This file contains the tests for api.py.
+"""
 
+
+from unittest import TestCase
 from source.api import bld_url
 
 
