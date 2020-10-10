@@ -93,9 +93,10 @@ class DataSet(object):
         """
         col_names = ColGetter.get_col_names(api, resp)
         df = DataGetter.get(api, resp, col_names)
-        df = PrimaryKeyHelper(dtype=api.get(DTYPE),
-                              stype=api.get(STYPE)
-                              ).set_pk(df)
+        df = PrimaryKeyHelper(
+            dtype=api.get(DTYPE),
+            stype=api.get(STYPE)
+        ).set_pk(df)
 
         return cls(name=api.get(NAME),
                    descr=api.get(DESCR),
@@ -132,7 +133,7 @@ class DataSet(object):
     def __repr__(self):
         return json.dumps(self.to_json(), indent=4)
 
-    def to_json(self):
+    def to_json(self) -> dict:
         return {
             NAME: self.name,
             DESCR: self.descr,
@@ -163,7 +164,9 @@ class DataSet(object):
 
 class ColGetter:
     @classmethod
-    def get_col_names(cls, api, resp):
+    def get_col_names(cls,
+                      api: dict,
+                      resp: Response) -> list or None:
         path = api.get(COL_HDR_PATH)
         kind = api.get(COL_HDR_KIND)
         if path is None or kind is None:
@@ -174,14 +177,18 @@ class ColGetter:
         return cls._extract(col_stuff, kind)
 
     @classmethod
-    def _traverse(cls, resp_json, path):
+    def _traverse(cls,
+                  resp_json: dict,
+                  path: list) -> dict or list:
         x = resp_json
         for p in path:
             x = x[p]
         return x
 
     @classmethod
-    def _extract(cls, col_stuff, kind):
+    def _extract(cls,
+                 col_stuff: dict or list,
+                 kind: str) -> list:
         col_names = []
         if kind == SEPARATE_LIST:
             for element in col_stuff:
@@ -198,7 +205,10 @@ class ColGetter:
 
 class DataGetter:
     @classmethod
-    def get(cls, api, resp, col_names) -> pd.DataFrame:
+    def get(cls,
+            api: dict,
+            resp: Response,
+            col_names: list) -> pd.DataFrame:
         """
         Returns API data as pandas DataFrame
         """
@@ -214,14 +224,19 @@ class DataGetter:
         return df
 
     @classmethod
-    def _traverse(cls, resp_json, path):
+    def _traverse(cls,
+                  resp_json: dict,
+                  path: list) -> dict or list:
         x = resp_json
         for p in path:
             x = x[p]
         return x
 
     @classmethod
-    def _build_df(cls, data_stuff, kind, col_names):
+    def _build_df(cls,
+                  data_stuff: dict or list,
+                  kind: str,
+                  col_names: list) -> pd.DataFrame:
         df_dict = dict()
         if kind == VALUE:
             for key in col_names:
