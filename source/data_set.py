@@ -7,6 +7,8 @@ import pandas as pd
 import numpy as np
 from requests.models import Response
 
+from source.api import call
+
 NAME = 'name'
 DESCR = 'descr'
 DTYPE = 'dtype'
@@ -85,13 +87,14 @@ class DataSet(object):
         self.api_resp_hdrs = None
 
     @classmethod
-    def from_api_resp(cls,
-                      api: dict,
-                      resp: Response):
+    def from_api_call(cls, api_id: int):
         """
-        Initialize a DataFrame from an API response
+        Call an API and return a DataSet from the response.
         """
+        api, resp = call(api_id)
+
         col_names = ColGetter.get_col_names(api, resp)
+
         df = DataGetter.get(api, resp, col_names)
         df = PrimaryKeyHelper(
             dtype=api.get(DTYPE),
