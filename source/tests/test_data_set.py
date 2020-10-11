@@ -3,7 +3,8 @@ This file contains the tests for the DataSet class.
 """
 from unittest.mock import Mock
 
-from source.data_set import DataSet, NAME, ColGetter, VALUE, KEY, TIME_SERIES
+from source.data_set import DataSet, NAME, ColGetter, VALUE, KEY, \
+    TIME_SERIES, FIRST_DATA_ELEMENT, SUBSEQUENT_DATA_ELEMENTS
 
 
 def test_to_json():
@@ -71,4 +72,65 @@ def test_get_cols_from_keys():
     )
 
     col_nms = ColGetter.get_col_names(api, resp)
-    assert {'these', 'are', 'the', 'col', 'names'} == set(col_nms)
+    assert ['these', 'are', 'the', 'col', 'names'] == col_nms
+
+
+def test_get_cols_from_first_data_element():
+    """
+    Sometimes API responses have their data given as a list of lists,
+    and the first list contains the column names. This tests that we
+    can retrieve those.
+
+    Note: In this case, it is important we retain the order the column
+    names are given to us. If two column names swapped places, then
+    the data would be incorrectly labeled.
+    """
+    api = dict(
+        active=True,
+        name="a fake api",
+        descr="i help you test",
+        dtype=TIME_SERIES,
+        stype="1M",
+        url="https://test.col.get.url.com",
+        col_hdr_path=["to", 0, "data"],
+        col_hdr_kind=FIRST_DATA_ELEMENT,
+        data_path=["irrelevant", "path"],
+        data_kind=SUBSEQUENT_DATA_ELEMENTS,
+    )
+
+    mock_resp_json = {
+        "to": [
+            {
+                "data": [
+                    [
+                        "these",
+                        "are",
+                        "the",
+                        "col",
+                        "names"
+                    ],
+                    [
+                        "data point 1",
+                        0,
+                        1,
+                        2,
+                        3
+                    ],
+                    [
+                        "data point 2",
+                        0,
+                        1,
+                        2,
+                        3
+                    ]
+                ]
+            }
+        ]
+    }
+
+    resp = Mock(
+        json=lambda: mock_resp_json
+    )
+
+    col_nms = ColGetter.get_col_names(api, resp)
+    assert ['these', 'are', 'the', 'col', 'names'] == col_nms

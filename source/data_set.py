@@ -28,7 +28,7 @@ KEY = 'key'
 VALUE = 'value'
 SEPARATE_LIST = 'separate list'
 FIRST_DATA_ELEMENT = 'first data element'
-SUBSEQUENT_DATA_ELEMENT = 'subsequent data elements'
+SUBSEQUENT_DATA_ELEMENTS = 'subsequent data elements'
 
 # dtypes
 TIME_SERIES = 'time series'
@@ -244,7 +244,7 @@ class DataGetter:
         if kind == VALUE:
             for key in col_names:
                 df_dict[key] = [x.get(key) for x in data_stuff]
-        elif kind == SUBSEQUENT_DATA_ELEMENT:
+        elif kind == SUBSEQUENT_DATA_ELEMENTS:
             for i, cn in enumerate(col_names):
                 df_dict[cn] = [x[i] for x in data_stuff[1:]]
         elif kind == SEPARATE_LIST:
