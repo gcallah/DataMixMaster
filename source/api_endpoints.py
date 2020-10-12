@@ -1,7 +1,7 @@
 """
 This module contains all of our endpoints, and their documentation.
 """
-from http.client import OK, NOT_FOUND, FORBIDDEN
+from http.client import OK, NOT_FOUND, FORBIDDEN, INTERNAL_SERVER_ERROR
 
 from flask import Flask, render_template, request
 from flask_cors import CORS
@@ -14,8 +14,8 @@ from source.join import simple_join
 from source.exceptions import \
     APINotFoundException, \
     DTypeMismatchError, \
-    STypeMismatchError,\
-    InactiveAPIException
+    STypeMismatchError, \
+    InactiveAPIException, InsufficientAPIConfigurationException
 
 app = Flask(__name__)
 app.config['ERROR_404_HELP'] = False
@@ -131,6 +131,11 @@ def handle_stype_mismatch(error):
 @app_api.errorhandler(InactiveAPIException)
 def handle_inactive_api_exception(error):
     return {'message': error.message}, FORBIDDEN
+
+
+@app_api.errorhandler(InsufficientAPIConfigurationException)
+def handle_insufficient_api_configuration_excpetion(error):
+    return {'message': error.message}, INTERNAL_SERVER_ERROR
 
 
 if __name__ == "__main__":

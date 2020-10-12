@@ -8,6 +8,7 @@ import numpy as np
 from requests.models import Response
 
 from source.api import call
+from source.exceptions import InsufficientAPIConfigurationException
 
 NAME = 'name'
 DESCR = 'descr'
@@ -178,8 +179,6 @@ class ResponseHelper:
                  resp: Response):
         self.api_id = api_id
         self.api = api
-        self.col_hdr_path = api.get(COL_HDR_PATH)
-        self.col_hdr_kind = api.get(COL_HDR_KIND)
         self.data_path = api.get(DATA_PATH)
         self.data_kind = api.get(DATA_KIND)
         self.resp_json = resp.json()
@@ -191,7 +190,11 @@ class ResponseHelper:
         if self.data_path is None or self.data_kind is None:
             return self.resp_json
 
-        col_names = ColGetter.get_col_names(self.api, self.resp_json)
+        col_names = ColGetter(
+            api_id=self.api_id,
+            api=self.api,
+            resp_json=self.resp_json
+        ).get_col_names()
 
         data_stuff = self._traverse(self.data_path)
         df_dict = self._assemble_df_dict(data_stuff, col_names)
@@ -229,18 +232,34 @@ class ResponseHelper:
 
 
 class ColGetter:
-    @classmethod
-    def get_col_names(cls,
-                      api: dict,
-                      resp_json: dict) -> list or None:
-        path = api.get(COL_HDR_PATH)
-        kind = api.get(COL_HDR_KIND)
-        if path is None or kind is None:
-            return None
+    def __init__(self,
+                 api_id: int,
+                 api: dict,
+                 resp_json: dict):
+        self.api_id = api_id
+        self.col_hdr_path = api.get(COL_HDR_PATH)
+        self.col_hdr_kind = api.get(COL_HDR_KIND)
+        self.resp_json = resp_json
 
-        col_stuff = cls._traverse(resp_json, path)
+    def get_col_names(self) -> list:
 
-        return cls._extract(col_stuff, kind)
+        if self.col_hdr_path is None:
+            raise InsufficientAPIConfigurationException(
+                f"Could not build DataSet from "
+                f" call to API (id = {self.api_id}):"
+                f" no col_hrd_path specified."
+            )
+
+        if self.col_hdr_kind is None:
+            raise InsufficientAPIConfigurationException(
+                f"Could not build DataSet from "
+                f" call to API (id = {self.api_id}):"
+                f" no col_hrd_kind specified."
+            )
+
+        col_stuff = self._traverse(self.resp_json, self.col_hdr_path)
+
+        return self._extract(col_stuff)
 
     @classmethod
     def _traverse(cls,
@@ -251,20 +270,18 @@ class ColGetter:
             x = x[p]
         return x
 
-    @classmethod
-    def _extract(cls,
-                 col_stuff: dict or list,
-                 kind: str) -> list:
+    def _extract(self,
+                 col_stuff: dict or list) -> list:
         col_names = []
-        if kind == SEPARATE_LIST:
+        if self.col_hdr_kind == SEPARATE_LIST:
             for element in col_stuff:
                 col_names.append(element)
-        elif kind in (KEY, FIRST_DATA_ELEMENT):
+        elif self.col_hdr_kind in (KEY, FIRST_DATA_ELEMENT):
             fst_entry = col_stuff[0]
             for key in fst_entry:
                 col_names.append(key)
         else:
-            raise Exception(f"Unknown col_hdr_kind: {kind}.")
+            raise Exception(f"Unknown col_hdr_kind: {self.col_hdr_kind}.")
 
         return col_names
 

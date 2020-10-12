@@ -1,8 +1,11 @@
 """
 This file contains the tests for the DataSet class.
 """
+import pytest
+
 from source.data_set import DataSet, NAME, ColGetter, VALUE, KEY, \
     TIME_SERIES, FIRST_DATA_ELEMENT, SUBSEQUENT_DATA_ELEMENTS, SEPARATE_LIST
+from source.exceptions import InsufficientAPIConfigurationException
 
 
 def test_to_json():
@@ -35,6 +38,8 @@ def test_get_cols_from_keys():
     The keys of these dictionaries are the column names. Here, we test
     that we can collect these column names.
     """
+    api_id = 123456789
+
     api = dict(
         active=True,
         name="a fake api",
@@ -65,7 +70,12 @@ def test_get_cols_from_keys():
         ]
     }
 
-    col_nms = ColGetter.get_col_names(api, mock_resp_json)
+    col_nms = ColGetter(
+        api_id=api_id,
+        api=api,
+        resp_json=mock_resp_json
+    ).get_col_names()
+
     assert ['these', 'are', 'the', 'col', 'names'] == col_nms
 
 
@@ -79,6 +89,8 @@ def test_get_cols_from_first_data_element():
     names are given to us. If two column names swapped places, then
     the data would be incorrectly labeled.
     """
+    api_id = 123456789
+
     api = dict(
         active=True,
         name="a fake api",
@@ -122,7 +134,12 @@ def test_get_cols_from_first_data_element():
         ]
     }
 
-    col_nms = ColGetter.get_col_names(api, mock_resp_json)
+    col_nms = ColGetter(
+        api_id=api_id,
+        api=api,
+        resp_json=mock_resp_json
+    ).get_col_names()
+
     assert ['these', 'are', 'the', 'col', 'names'] == col_nms
 
 
@@ -136,6 +153,8 @@ def test_get_cols_from_separate_list():
     names are given to us. If two column names swapped places, then
     the data would be incorrectly labeled.
     """
+    api_id = 123456789
+
     api = dict(
         active=True,
         name="a fake api",
@@ -181,5 +200,122 @@ def test_get_cols_from_separate_list():
         ]
     }
 
-    col_nms = ColGetter.get_col_names(api, mock_resp_json)
+    col_nms = ColGetter(
+        api_id=api_id,
+        api=api,
+        resp_json=mock_resp_json
+    ).get_col_names()
+
     assert ['these', 'are', 'the', 'col', 'names'] == col_nms
+
+
+def test_no_col_hdr_path():
+    api_id = 123456789
+
+    api = dict(
+        active=True,
+        name="a fake api",
+        descr="i help you test",
+        dtype=TIME_SERIES,
+        stype="1M",
+        url="https://test.col.get.url.com",
+        # missing col_hdr_path
+        col_hdr_kind=SEPARATE_LIST,
+        data_path=["to", 1, "data"],
+        data_kind=SUBSEQUENT_DATA_ELEMENTS,
+    )
+
+    mock_resp_json = {
+        "to": [
+            {
+                "columns": [
+                        "these",
+                        "are",
+                        "the",
+                        "col",
+                        "names"
+                ]
+            },
+            {
+                "data": [
+                    [
+                        "data point 1",
+                        0,
+                        1,
+                        2,
+                        3
+                    ],
+                    [
+                        "data point 2",
+                        0,
+                        1,
+                        2,
+                        3
+                    ]
+                ]
+            }
+        ]
+    }
+
+    with pytest.raises(InsufficientAPIConfigurationException):
+        ColGetter(
+            api_id=api_id,
+            api=api,
+            resp_json=mock_resp_json
+        ).get_col_names()
+
+
+def test_no_col_hdr_kind():
+    api_id = 123456789
+
+    api = dict(
+        active=True,
+        name="a fake api",
+        descr="i help you test",
+        dtype=TIME_SERIES,
+        stype="1M",
+        url="https://test.col.get.url.com",
+        col_hdr_path=["to", 0, "columns"],
+        # missing col_hdr_kind
+        data_path=["to", 1, "data"],
+        data_kind=SUBSEQUENT_DATA_ELEMENTS,
+    )
+
+    mock_resp_json = {
+        "to": [
+            {
+                "columns": [
+                        "these",
+                        "are",
+                        "the",
+                        "col",
+                        "names"
+                ]
+            },
+            {
+                "data": [
+                    [
+                        "data point 1",
+                        0,
+                        1,
+                        2,
+                        3
+                    ],
+                    [
+                        "data point 2",
+                        0,
+                        1,
+                        2,
+                        3
+                    ]
+                ]
+            }
+        ]
+    }
+
+    with pytest.raises(InsufficientAPIConfigurationException):
+        ColGetter(
+            api_id=api_id,
+            api=api,
+            resp_json=mock_resp_json
+        ).get_col_names()

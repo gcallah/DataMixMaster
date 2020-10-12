@@ -23,3 +23,7 @@ class DTypeMismatchError(ExceptionWithMsg):
 
 class STypeMismatchError(ExceptionWithMsg):
     pass
+
+
+class InsufficientAPIConfigurationException(ExceptionWithMsg):
+    pass
