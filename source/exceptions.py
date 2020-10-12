@@ -25,5 +25,5 @@ class STypeMismatchError(ExceptionWithMsg):
     pass
 
 
-class InsufficientAPIConfigurationException(ExceptionWithMsg):
+class APIConfigurationException(ExceptionWithMsg):
     pass

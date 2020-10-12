@@ -8,7 +8,7 @@ import numpy as np
 from requests.models import Response
 
 from source.api import call
-from source.exceptions import InsufficientAPIConfigurationException
+from source.exceptions import APIConfigurationException
 
 NAME = 'name'
 DESCR = 'descr'
@@ -205,7 +205,14 @@ class ResponseHelper:
                   data_path: list) -> dict or list:
         x = self.resp_json
         for p in data_path:
-            x = x[p]
+            try:
+                x = x[p]
+
+            except KeyError:
+                raise APIConfigurationException(
+                    f"API (id = {self.api_id}) has invalid col_hdr_path."
+                )
+
         return x
 
     def _assemble_df_dict(self,
@@ -244,30 +251,35 @@ class ColGetter:
     def get_col_names(self) -> list:
 
         if self.col_hdr_path is None:
-            raise InsufficientAPIConfigurationException(
+            raise APIConfigurationException(
                 f"Could not build DataSet from "
                 f" call to API (id = {self.api_id}):"
                 f" no col_hrd_path specified."
             )
 
         if self.col_hdr_kind is None:
-            raise InsufficientAPIConfigurationException(
+            raise APIConfigurationException(
                 f"Could not build DataSet from "
                 f" call to API (id = {self.api_id}):"
                 f" no col_hrd_kind specified."
             )
 
-        col_stuff = self._traverse(self.resp_json, self.col_hdr_path)
+        col_stuff = self._traverse(self.col_hdr_path)
 
         return self._extract(col_stuff)
 
-    @classmethod
-    def _traverse(cls,
-                  resp_json: dict,
+    def _traverse(self,
                   path: list) -> dict or list:
-        x = resp_json
+        x = self.resp_json
         for p in path:
-            x = x[p]
+            try:
+                x = x[p]
+
+            except KeyError:
+                raise APIConfigurationException(
+                    f"API (id = {self.api_id}) has invalid col_hdr_path."
+                )
+
         return x
 
     def _extract(self,

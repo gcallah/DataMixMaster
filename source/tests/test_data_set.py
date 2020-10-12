@@ -1,11 +1,14 @@
 """
 This file contains the tests for the DataSet class.
 """
+from unittest.mock import Mock
+
 import pytest
 
 from source.data_set import DataSet, NAME, ColGetter, VALUE, KEY, \
-    TIME_SERIES, FIRST_DATA_ELEMENT, SUBSEQUENT_DATA_ELEMENTS, SEPARATE_LIST
-from source.exceptions import InsufficientAPIConfigurationException
+    TIME_SERIES, FIRST_DATA_ELEMENT, SUBSEQUENT_DATA_ELEMENTS, SEPARATE_LIST, \
+    ResponseHelper
+from source.exceptions import APIConfigurationException
 
 
 def test_to_json():
@@ -257,7 +260,7 @@ def test_no_col_hdr_path():
         ]
     }
 
-    with pytest.raises(InsufficientAPIConfigurationException):
+    with pytest.raises(APIConfigurationException):
         ColGetter(
             api_id=api_id,
             api=api,
@@ -313,9 +316,125 @@ def test_no_col_hdr_kind():
         ]
     }
 
-    with pytest.raises(InsufficientAPIConfigurationException):
+    with pytest.raises(APIConfigurationException):
         ColGetter(
             api_id=api_id,
             api=api,
             resp_json=mock_resp_json
         ).get_col_names()
+
+
+def test_bad_col_hdr_path():
+    api_id = 123456789
+
+    api = dict(
+        active=True,
+        name="a fake api",
+        descr="i help you test",
+        dtype=TIME_SERIES,
+        stype="1M",
+        url="https://test.col.get.url.com",
+        col_hdr_path=["bad", "path"],
+        col_hdr_kind=FIRST_DATA_ELEMENT,
+        data_path=["to", 1, "data"],
+        data_kind=SUBSEQUENT_DATA_ELEMENTS,
+    )
+
+    mock_resp_json = {
+        "to": [
+            {
+                "columns": [
+                        "these",
+                        "are",
+                        "the",
+                        "col",
+                        "names"
+                ]
+            },
+            {
+                "data": [
+                    [
+                        "data point 1",
+                        0,
+                        1,
+                        2,
+                        3
+                    ],
+                    [
+                        "data point 2",
+                        0,
+                        1,
+                        2,
+                        3
+                    ]
+                ]
+            }
+        ]
+    }
+
+    with pytest.raises(APIConfigurationException):
+        ColGetter(
+            api_id=api_id,
+            api=api,
+            resp_json=mock_resp_json
+        ).get_col_names()
+
+
+def test_bad_data_path():
+    api_id = 123456789
+
+    api = dict(
+        active=True,
+        name="a fake api",
+        descr="i help you test",
+        dtype=TIME_SERIES,
+        stype="1M",
+        url="https://test.col.get.url.com",
+        col_hdr_path=["to", 0, "columns"],
+        col_hdr_kind=FIRST_DATA_ELEMENT,
+        data_path=["bad", "path"],
+        data_kind=SUBSEQUENT_DATA_ELEMENTS,
+    )
+
+    mock_resp_json = {
+        "to": [
+            {
+                "columns": [
+                        "these",
+                        "are",
+                        "the",
+                        "col",
+                        "names"
+                ]
+            },
+            {
+                "data": [
+                    [
+                        "data point 1",
+                        0,
+                        1,
+                        2,
+                        3
+                    ],
+                    [
+                        "data point 2",
+                        0,
+                        1,
+                        2,
+                        3
+                    ]
+                ]
+            }
+        ]
+    }
+
+    mock_resp = Mock(
+        json=lambda: mock_resp_json
+    )
+
+    with pytest.raises(APIConfigurationException):
+        ResponseHelper(
+            api_id=api_id,
+            api=api,
+            resp=mock_resp
+        ).extract_df()

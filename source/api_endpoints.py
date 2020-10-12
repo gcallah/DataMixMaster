@@ -15,7 +15,7 @@ from source.exceptions import \
     APINotFoundException, \
     DTypeMismatchError, \
     STypeMismatchError, \
-    InactiveAPIException, InsufficientAPIConfigurationException
+    InactiveAPIException, APIConfigurationException
 
 app = Flask(__name__)
 app.config['ERROR_404_HELP'] = False
@@ -133,7 +133,7 @@ def handle_inactive_api_exception(error):
     return {'message': error.message}, FORBIDDEN
 
 
-@app_api.errorhandler(InsufficientAPIConfigurationException)
+@app_api.errorhandler(APIConfigurationException)
 def handle_insufficient_api_configuration_excpetion(error):
     return {'message': error.message}, INTERNAL_SERVER_ERROR
 
