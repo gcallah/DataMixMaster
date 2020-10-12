@@ -27,12 +27,23 @@ class ResponseParser:
         self.data_kind = api.get(DATA_KIND)
         self.resp_json = resp.json()
 
-    def extract_df(self) -> pd.DataFrame or dict:
+    def extract_df(self) -> pd.DataFrame:
         """
         Returns API data as pandas DataFrame
         """
-        if self.data_path is None or self.data_kind is None:
-            return self.resp_json
+        if self.data_path is None:
+            raise APIConfigurationException(
+                f"Could not build DataSet from "
+                f" call to API (id = {self.api_id}):"
+                f" no data_path specified."
+            )
+
+        if self.data_kind is None:
+            raise APIConfigurationException(
+                f"Could not build DataSet from "
+                f" call to API (id = {self.api_id}):"
+                f" no data_kind specified."
+            )
 
         col_names = _ColGetter(
             api_id=self.api_id,

@@ -353,6 +353,126 @@ def test_bad_col_hdr_path():
         ).get_col_names()
 
 
+def test_no_data_path():
+    api_id = 123456789
+
+    api = dict(
+        active=True,
+        name="a fake api",
+        descr="i help you test",
+        dtype=TIME_SERIES,
+        stype="1M",
+        url="https://test.col.get.url.com",
+        col_hdr_path=["to", 0, "columns"],
+        col_hdr_kind=FIRST_DATA_ELEMENT,
+        # missing data path
+        data_kind=SUBSEQUENT_DATA_ELEMENTS,
+    )
+
+    mock_resp_json = {
+        "to": [
+            {
+                "columns": [
+                        "these",
+                        "are",
+                        "the",
+                        "col",
+                        "names"
+                ]
+            },
+            {
+                "data": [
+                    [
+                        "data point 1",
+                        0,
+                        1,
+                        2,
+                        3
+                    ],
+                    [
+                        "data point 2",
+                        0,
+                        1,
+                        2,
+                        3
+                    ]
+                ]
+            }
+        ]
+    }
+
+    mock_resp = Mock(
+        json=lambda: mock_resp_json
+    )
+
+    with pytest.raises(APIConfigurationException):
+        ResponseParser(
+            api_id=api_id,
+            api=api,
+            resp=mock_resp
+        ).extract_df()
+
+
+def test_no_data_kind():
+    api_id = 123456789
+
+    api = dict(
+        active=True,
+        name="a fake api",
+        descr="i help you test",
+        dtype=TIME_SERIES,
+        stype="1M",
+        url="https://test.col.get.url.com",
+        col_hdr_path=["to", 0, "columns"],
+        col_hdr_kind=FIRST_DATA_ELEMENT,
+        data_path=["to", 0, "data"]
+        # missing data kind
+    )
+
+    mock_resp_json = {
+        "to": [
+            {
+                "columns": [
+                        "these",
+                        "are",
+                        "the",
+                        "col",
+                        "names"
+                ]
+            },
+            {
+                "data": [
+                    [
+                        "data point 1",
+                        0,
+                        1,
+                        2,
+                        3
+                    ],
+                    [
+                        "data point 2",
+                        0,
+                        1,
+                        2,
+                        3
+                    ]
+                ]
+            }
+        ]
+    }
+
+    mock_resp = Mock(
+        json=lambda: mock_resp_json
+    )
+
+    with pytest.raises(APIConfigurationException):
+        ResponseParser(
+            api_id=api_id,
+            api=api,
+            resp=mock_resp
+        ).extract_df()
+
+
 def test_bad_data_path():
     api_id = 123456789
 
