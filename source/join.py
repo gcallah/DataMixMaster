@@ -3,7 +3,8 @@ Methods for joining two datasets.
 """
 import pandas as pd
 
-from source.data_set import DataSet, TYPE_TO_PRIMARY_KEY
+from source.data_set import DataSet
+from source.constants import TYPE_TO_PRIMARY_KEY
 from source.exceptions import DTypeMismatchError, STypeMismatchError
 
 
