@@ -1,3 +1,5 @@
+from http.client import OK
+
 from source.api import load_db
 
 
@@ -9,4 +11,5 @@ def test_active_api_calls(client):
     active_api_ids = [i for i, api in apis_db.items() if api['active']]
 
     for api_id in active_api_ids:
-        client.get(f'/API/{api_id}')
+        resp = client.get(f'/API/{api_id}')
+        assert resp.status_code == OK

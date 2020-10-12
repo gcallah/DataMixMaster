@@ -204,7 +204,7 @@
     },
     "11":
     {
-        "active": true,
+        "active": false,
         "name": "Quarterly Iowa Agriculture GDP",
         "descr": "Quarterly Iowa GDP (in millions of dollars) from Agriculture, Forestry, Fishing and Hunting",
         "dtype": "time series",
