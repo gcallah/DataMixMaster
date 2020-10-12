@@ -93,9 +93,12 @@ class DataSet(object):
         """
         api, resp = call(api_id)
 
-        col_names = ColGetter.get_col_names(api, resp)
+        df = ResponseHelper(
+            api_id=api_id,
+            api=api,
+            resp=resp
+        ).extract_df()
 
-        df = DataGetter.get(api, resp, col_names)
         df = PrimaryKeyHelper(
             dtype=api.get(DTYPE),
             stype=api.get(STYPE)
@@ -165,17 +168,77 @@ class DataSet(object):
         return self.data
 
 
+class ResponseHelper:
+    """
+    For parsing an API's response into a pandas DataFrame
+    """
+    def __init__(self,
+                 api_id: int,
+                 api: dict,
+                 resp: Response):
+        self.api_id = api_id
+        self.api = api
+        self.col_hdr_path = api.get(COL_HDR_PATH)
+        self.col_hdr_kind = api.get(COL_HDR_KIND)
+        self.data_path = api.get(DATA_PATH)
+        self.data_kind = api.get(DATA_KIND)
+        self.resp_json = resp.json()
+
+    def extract_df(self) -> pd.DataFrame or dict:
+        """
+        Returns API data as pandas DataFrame
+        """
+        if self.data_path is None or self.data_kind is None:
+            return self.resp_json
+
+        col_names = ColGetter.get_col_names(self.api, self.resp_json)
+
+        data_stuff = self._traverse(self.data_path)
+        df_dict = self._assemble_df_dict(data_stuff, col_names)
+
+        return pd.DataFrame(df_dict)
+
+    def _traverse(self,
+                  data_path: list) -> dict or list:
+        x = self.resp_json
+        for p in data_path:
+            x = x[p]
+        return x
+
+    def _assemble_df_dict(self,
+                          data_stuff: dict or list,
+                          col_names: list) -> dict:
+
+        df_dict = dict()
+        if self.data_kind == VALUE:
+            for key in col_names:
+                df_dict[key] = [x.get(key) for x in data_stuff]
+
+        elif self.data_kind == SUBSEQUENT_DATA_ELEMENTS:
+            for i, cn in enumerate(col_names):
+                df_dict[cn] = [x[i] for x in data_stuff[1:]]
+
+        elif self.data_kind == SEPARATE_LIST:
+            for i, cn in enumerate(col_names):
+                df_dict[cn] = [x[i] for x in data_stuff[1:]]
+
+        else:
+            raise Exception(f"Unknown data kind: {self.data_kind}.")
+
+        return df_dict
+
+
 class ColGetter:
     @classmethod
     def get_col_names(cls,
                       api: dict,
-                      resp: Response) -> list or None:
+                      resp_json: dict) -> list or None:
         path = api.get(COL_HDR_PATH)
         kind = api.get(COL_HDR_KIND)
         if path is None or kind is None:
             return None
 
-        col_stuff = cls._traverse(resp.json(), path)
+        col_stuff = cls._traverse(resp_json, path)
 
         return cls._extract(col_stuff, kind)
 
@@ -204,56 +267,6 @@ class ColGetter:
             raise Exception(f"Unknown col_hdr_kind: {kind}.")
 
         return col_names
-
-
-class DataGetter:
-    @classmethod
-    def get(cls,
-            api: dict,
-            resp: Response,
-            col_names: list) -> pd.DataFrame:
-        """
-        Returns API data as pandas DataFrame
-        """
-        path = api.get(DATA_PATH)
-        kind = api.get(DATA_KIND)
-        if path is None or kind is None:
-            return resp.json()
-
-        data_stuff = cls._traverse(resp.json(), path)
-
-        df = cls._build_df(data_stuff, kind, col_names)
-
-        return df
-
-    @classmethod
-    def _traverse(cls,
-                  resp_json: dict,
-                  path: list) -> dict or list:
-        x = resp_json
-        for p in path:
-            x = x[p]
-        return x
-
-    @classmethod
-    def _build_df(cls,
-                  data_stuff: dict or list,
-                  kind: str,
-                  col_names: list) -> pd.DataFrame:
-        df_dict = dict()
-        if kind == VALUE:
-            for key in col_names:
-                df_dict[key] = [x.get(key) for x in data_stuff]
-        elif kind == SUBSEQUENT_DATA_ELEMENTS:
-            for i, cn in enumerate(col_names):
-                df_dict[cn] = [x[i] for x in data_stuff[1:]]
-        elif kind == SEPARATE_LIST:
-            for i, cn in enumerate(col_names):
-                df_dict[cn] = [x[i] for x in data_stuff[1:]]
-        else:
-            raise Exception(f"Unknown data kind: {kind}.")
-
-        return pd.DataFrame(df_dict)
 
 
 class PrimaryKeyHelper:

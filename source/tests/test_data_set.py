@@ -1,8 +1,6 @@
 """
 This file contains the tests for the DataSet class.
 """
-from unittest.mock import Mock
-
 from source.data_set import DataSet, NAME, ColGetter, VALUE, KEY, \
     TIME_SERIES, FIRST_DATA_ELEMENT, SUBSEQUENT_DATA_ELEMENTS, SEPARATE_LIST
 
@@ -67,11 +65,7 @@ def test_get_cols_from_keys():
         ]
     }
 
-    resp = Mock(
-        json=lambda: mock_resp_json
-    )
-
-    col_nms = ColGetter.get_col_names(api, resp)
+    col_nms = ColGetter.get_col_names(api, mock_resp_json)
     assert ['these', 'are', 'the', 'col', 'names'] == col_nms
 
 
@@ -128,11 +122,7 @@ def test_get_cols_from_first_data_element():
         ]
     }
 
-    resp = Mock(
-        json=lambda: mock_resp_json
-    )
-
-    col_nms = ColGetter.get_col_names(api, resp)
+    col_nms = ColGetter.get_col_names(api, mock_resp_json)
     assert ['these', 'are', 'the', 'col', 'names'] == col_nms
 
 
@@ -191,9 +181,5 @@ def test_get_cols_from_separate_list():
         ]
     }
 
-    resp = Mock(
-        json=lambda: mock_resp_json
-    )
-
-    col_nms = ColGetter.get_col_names(api, resp)
+    col_nms = ColGetter.get_col_names(api, mock_resp_json)
     assert ['these', 'are', 'the', 'col', 'names'] == col_nms
