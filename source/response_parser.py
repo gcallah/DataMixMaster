@@ -85,10 +85,12 @@ class ResponseParser:
 
         elif self.data_kind == SEPARATE_LIST:
             for i, cn in enumerate(col_names):
-                df_dict[cn] = [x[i] for x in data_stuff[0:]]
+                df_dict[cn] = [x[i] for x in data_stuff]
 
         else:
-            raise Exception(f"Unknown data kind: {self.data_kind}.")
+            raise APIConfigurationException(
+                f"Unknown data kind: {self.data_kind}."
+            )
 
         return df_dict
 
@@ -148,7 +150,9 @@ class _ColGetter:
             for key in fst_entry:
                 col_names.append(key)
         else:
-            raise Exception(f"Unknown col_hdr_kind: {self.col_hdr_kind}.")
+            raise APIConfigurationException(
+                f"Unknown col_hdr_kind: {self.col_hdr_kind}."
+            )
 
         return col_names
 
