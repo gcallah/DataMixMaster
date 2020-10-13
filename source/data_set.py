@@ -8,7 +8,8 @@ import pandas as pd
 from source.api import call
 from source.constants import NAME, DESCR, DTYPE, STYPE, API_RESP_HDRS, \
     OUR_HDRS, COL_NAMES, DATA, TIME_SERIES, TYPE_TO_DATE_FORMAT
-from source.response_parser import ResponseParser, PrimaryKeyHelper
+from source.response_parser import ResponseParser
+from source.key_maker import PrimaryKeyMaker
 
 
 class DataSet(object):
@@ -51,7 +52,7 @@ class DataSet(object):
             resp=resp
         ).extract_df()
 
-        df = PrimaryKeyHelper(
+        df = PrimaryKeyMaker(
             dtype=api.get(DTYPE),
             stype=api.get(STYPE)
         ).set_pk(df)
