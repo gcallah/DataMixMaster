@@ -13,6 +13,10 @@ class InactiveAPIException(ExceptionWithMsg):
     pass
 
 
+class UnknownDataSetFormatException(ExceptionWithMsg):
+    pass
+
+
 class APINotFoundException(ExceptionWithMsg):
     pass
 

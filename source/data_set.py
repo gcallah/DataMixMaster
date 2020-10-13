@@ -8,6 +8,7 @@ import pandas as pd
 from source.api import call
 from source.constants import NAME, DESCR, DTYPE, STYPE, API_RESP_HDRS, \
     OUR_HDRS, COL_NAMES, DATA, TIME_SERIES, TYPE_TO_DATE_FORMAT
+from source.exceptions import UnknownDataSetFormatException
 from source.response_parser import ResponseParser
 from source.key_maker import PrimaryKeyMaker
 
@@ -92,6 +93,17 @@ class DataSet(object):
     def __repr__(self):
         return json.dumps(self.to_json(), indent=4)
 
+    def convert(self, fmt):
+        if fmt == 'json':
+            return self.to_json()
+        elif fmt == 'csv':
+            return self.to_csv()
+        else:
+            raise UnknownDataSetFormatException(
+                f"Cannot convert DataSet:"
+                f" unknown format {fmt}."
+            )
+
     def to_json(self) -> dict:
         return {
             NAME: self.name,
@@ -104,10 +116,10 @@ class DataSet(object):
             OUR_HDRS: self.our_hdrs,
 
             COL_NAMES: self.col_names,
-            DATA: self.data_to_json(),
+            DATA: self._data_to_json(),
         }
 
-    def data_to_json(self):
+    def _data_to_json(self):
         """
         Turn our data field into JSON form.
         """
@@ -119,3 +131,9 @@ class DataSet(object):
             return df.to_dict('list')
 
         return self.data
+
+    def to_csv(self):
+        """
+        Return our DataSet's data as a csv-formatted string.
+        """
+        return self.data.to_csv()

@@ -1,9 +1,10 @@
 """
 This module contains all of our endpoints, and their documentation.
 """
-from http.client import OK, NOT_FOUND, FORBIDDEN, INTERNAL_SERVER_ERROR
+from http.client import OK, NOT_FOUND, FORBIDDEN, INTERNAL_SERVER_ERROR,\
+    BAD_REQUEST
 
-from flask import Flask, render_template, request
+from flask import Flask, render_template, request, Response
 from flask_cors import CORS
 from flask_restx import Resource, Api
 
@@ -11,11 +12,11 @@ from source.api import load_db
 from source.data_set import DataSet
 from source.join import simple_join
 
-from source.exceptions import \
-    APINotFoundException, \
-    DTypeMismatchError, \
-    STypeMismatchError, \
-    InactiveAPIException, APIConfigurationException
+from source.exceptions import (
+    APINotFoundException, DTypeMismatchError, STypeMismatchError,
+    InactiveAPIException, APIConfigurationException,
+    UnknownDataSetFormatException
+)
 
 app = Flask(__name__)
 app.config['ERROR_404_HELP'] = False
@@ -72,6 +73,7 @@ class APIs(Resource):
 
 
 @app_api.route('/API/<int:api_id>')
+@app_api.doc(params={'fmt': '"json" or "csv" (defaults to "json")'})
 class API(Resource):
     """
     Our class to fetch an API and return it in our format.
@@ -83,11 +85,23 @@ class API(Resource):
         """
         ds = DataSet.from_api_call(api_id)
 
-        return ds.to_json(), OK
+        fmt = request.args.get('fmt', 'json')
+        if fmt == 'json':
+            return ds.to_json(), OK
+
+        elif fmt == 'csv':
+            resp = Response(ds.to_csv(), OK, mimetype='text/csv')
+            resp.headers['Content-Disposition'] = \
+                f'attachment; filename={ds.name}.csv'
+            return resp
+
+        else:
+            return {"message": f"Unknown fmt: {fmt}"}, BAD_REQUEST
 
 
 @app_api.route('/simplejoin')
-@app_api.doc(params={'api1_id': 'An API ID', 'api2_id': 'Another API ID'})
+@app_api.doc(params={'api1_id': 'An API ID', 'api2_id': 'Another API ID',
+                     'fmt': '"json" or "csv" (defaults to "json")'})
 class SimpleJoin(Resource):
     """
     Join two APIs on a key.
@@ -95,13 +109,25 @@ class SimpleJoin(Resource):
     """
     def get(self):
         api1_id = request.args.get('api1_id')
-        ds1 = DataSet.from_api_call(api1_id)
-
         api2_id = request.args.get('api2_id')
+        fmt = request.args.get('fmt', 'json')
+
+        ds1 = DataSet.from_api_call(api1_id)
         ds2 = DataSet.from_api_call(api2_id)
 
         joined_ds = simple_join(ds1, ds2)
-        return joined_ds.to_json()
+
+        if fmt == 'json':
+            return joined_ds.to_json(), OK
+
+        elif fmt == 'csv':
+            resp = Response(joined_ds.to_csv(), OK, mimetype='text/csv')
+            resp.headers['Content-Disposition'] = \
+                f'attachment; filename={joined_ds.name}.csv'
+            return resp
+
+        else:
+            return {"message": f"Unknown fmt: {fmt}"}, BAD_REQUEST
 
 
 @app_api.route('/Home')
@@ -131,6 +157,11 @@ def handle_stype_mismatch(error):
 @app_api.errorhandler(InactiveAPIException)
 def handle_inactive_api_exception(error):
     return {'message': error.message}, FORBIDDEN
+
+
+@app_api.errorhandler(UnknownDataSetFormatException)
+def handle_unknown_data_set_format(error):
+    return {'message': error.message}, BAD_REQUEST
 
 
 @app_api.errorhandler(APIConfigurationException)
