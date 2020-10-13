@@ -1,6 +1,7 @@
 from unittest.mock import Mock
 
 import pytest
+import pandas as pd
 
 from source.constants import TIME_SERIES, KEY, VALUE, FIRST_DATA_ELEMENT, \
     SUBSEQUENT_DATA_ELEMENTS, SEPARATE_LIST
@@ -186,6 +187,10 @@ def test_get_cols_from_separate_list():
 
 
 def test_no_col_hdr_path():
+    """
+    We require that a path to the column names be given. If we don't have one,
+    we raise an exception.
+    """
     api_id = 123456789
 
     api = dict(
@@ -242,6 +247,10 @@ def test_no_col_hdr_path():
 
 
 def test_no_col_hdr_kind():
+    """
+    We require the structure of the column names in the response json be
+    specified. We test that we raise an exception if one is not given.
+    """
     api_id = 123456789
 
     api = dict(
@@ -298,6 +307,10 @@ def test_no_col_hdr_kind():
 
 
 def test_bad_col_hdr_path():
+    """
+    Test that we raise an exception if the given column header path isn't in
+    an API's json response.
+    """
     api_id = 123456789
 
     api = dict(
@@ -353,7 +366,211 @@ def test_bad_col_hdr_path():
         ).get_col_names()
 
 
+def test_get_data_from_values():
+    """
+    Sometimes API responses have their data given as a list of dictionaries.
+    The values of these dictionaries contain the data. Here, we test
+    that we can assemble a Dataframe for this case.
+    """
+    api_id = 123456789
+
+    api = dict(
+        active=True,
+        name="a fake api",
+        descr="i help you test",
+        dtype=TIME_SERIES,
+        stype="1M",
+        url="https://test.col.get.url.com",
+        col_hdr_path=["to", 0, "data"],
+        col_hdr_kind=KEY,
+        data_path=["to", 0, "data"],
+        data_kind=VALUE,
+    )
+
+    mock_resp_json = {
+        "to": [
+            {
+                "data":
+                [
+                    {
+                        "these": "data point 1",
+                        "are": 0,
+                        "the": 1,
+                        "col": 2,
+                        "names": 3
+                    },
+                    {
+                        "these": "data point 2",
+                        "are": 0,
+                        "the": 1,
+                        "col": 2,
+                        "names": 3
+                    }
+                ]
+            }
+        ]
+    }
+
+    mock_resp = Mock(
+        json=lambda: mock_resp_json
+    )
+
+    expected_df = pd.DataFrame(data=[["data point 1", 0, 1, 2, 3],
+                                     ["data point 2", 0, 1, 2, 3]],
+                               columns=["these", "are", "the", "col", "names"])
+
+    actual_df = ResponseParser(
+        api_id=api_id,
+        api=api,
+        resp=mock_resp
+    ).extract_df()
+
+    assert actual_df.equals(expected_df)
+
+
+def test_get_data_from_subsequent_elements():
+    """
+    Sometimes API responses have their data given as a list of lists.
+    The first list contains the column names, and the subsequent lists
+    contain the data points. This tests that we can assemble a DataFrame
+    from this kind of response.
+    """
+    api_id = 123456789
+
+    api = dict(
+        active=True,
+        name="a fake api",
+        descr="i help you test",
+        dtype=TIME_SERIES,
+        stype="1M",
+        url="https://test.col.get.url.com",
+        col_hdr_path=["to", 0, "data"],
+        col_hdr_kind=FIRST_DATA_ELEMENT,
+        data_path=["to", 0, "data"],
+        data_kind=SUBSEQUENT_DATA_ELEMENTS,
+    )
+
+    mock_resp_json = {
+        "to": [
+            {
+                "data": [
+                    [
+                        "these",
+                        "are",
+                        "the",
+                        "col",
+                        "names"
+                    ],
+                    [
+                        "data point 1",
+                        0,
+                        1,
+                        2,
+                        3
+                    ],
+                    [
+                        "data point 2",
+                        0,
+                        1,
+                        2,
+                        3
+                    ]
+                ]
+            }
+        ]
+    }
+
+    mock_resp = Mock(
+        json=lambda: mock_resp_json
+    )
+
+    expected_df = pd.DataFrame(data=[["data point 1", 0, 1, 2, 3],
+                                     ["data point 2", 0, 1, 2, 3]],
+                               columns=["these", "are", "the", "col", "names"])
+
+    actual_df = ResponseParser(
+        api_id=api_id,
+        api=api,
+        resp=mock_resp
+    ).extract_df()
+
+    assert actual_df.equals(expected_df)
+
+
+def test_get_data_from_separate_list():
+    """
+    Sometimes API responses have their data points given in a list
+    separate from the column names. We test that we can assemble a DataFrame
+    from such a response.
+    """
+    api_id = 123456789
+
+    api = dict(
+        active=True,
+        name="a fake api",
+        descr="i help you test",
+        dtype=TIME_SERIES,
+        stype="1M",
+        url="https://test.col.get.url.com",
+        col_hdr_path=["to", 0, "columns"],
+        col_hdr_kind=SEPARATE_LIST,
+        data_path=["to", 1, "data"],
+        data_kind=SEPARATE_LIST,
+    )
+
+    mock_resp_json = {
+        "to": [
+            {
+                "columns": [
+                        "these",
+                        "are",
+                        "the",
+                        "col",
+                        "names"
+                ]
+            },
+            {
+                "data": [
+                    [
+                        "data point 1",
+                        0,
+                        1,
+                        2,
+                        3
+                    ],
+                    [
+                        "data point 2",
+                        0,
+                        1,
+                        2,
+                        3
+                    ]
+                ]
+            }
+        ]
+    }
+
+    mock_resp = Mock(
+        json=lambda: mock_resp_json
+    )
+
+    expected_df = pd.DataFrame(data=[["data point 1", 0, 1, 2, 3],
+                                     ["data point 2", 0, 1, 2, 3]],
+                               columns=["these", "are", "the", "col", "names"])
+
+    actual_df = ResponseParser(
+        api_id=api_id,
+        api=api,
+        resp=mock_resp
+    ).extract_df()
+
+    assert actual_df.equals(expected_df)
+
+
 def test_no_data_path():
+    """
+    Test that if the API does not have a data path, we raise an exception.
+    """
     api_id = 123456789
 
     api = dict(
@@ -414,6 +631,10 @@ def test_no_data_path():
 
 
 def test_no_data_kind():
+    """
+    Test that if the API does not tell us the structure of the
+    data in the response, we raise an exception.
+    """
     api_id = 123456789
 
     api = dict(
@@ -474,6 +695,9 @@ def test_no_data_kind():
 
 
 def test_bad_data_path():
+    """
+    Test that we raise an exception if we're not given a bad path to the data.
+    """
     api_id = 123456789
 
     api = dict(

@@ -85,7 +85,7 @@ class ResponseParser:
 
         elif self.data_kind == SEPARATE_LIST:
             for i, cn in enumerate(col_names):
-                df_dict[cn] = [x[i] for x in data_stuff[1:]]
+                df_dict[cn] = [x[i] for x in data_stuff[0:]]
 
         else:
             raise Exception(f"Unknown data kind: {self.data_kind}.")
