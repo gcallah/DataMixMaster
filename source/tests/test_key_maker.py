@@ -67,7 +67,7 @@ def test_time_series_every_other_day_pk():
 
 def test_geographic_postal_code_pk():
     """
-    Test that we can correctly pick out an every-other-day time series from a
+    Test that we can correctly pick out a postal code column from a
     pandas DataFrame.
     """
     correct_series = pd.Series(
