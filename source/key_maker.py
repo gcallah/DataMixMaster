@@ -119,10 +119,17 @@ class PrimaryKeyMaker:
 
         If it matches this criterion, return 0. Else 1.
         """
-        if series.apply(lambda x:
-                        x is None
-                        or len(x) == 5
-                        or (len(x) == 10 and '-' in x)).all():
+        try:
+            matches_zip_pattern = series.apply(
+                lambda x:
+                x is None
+                or len(x) == 5
+                or (len(x) == 10 and '-' in x)).all()
+
+        except TypeError:  # raised if len(...) does not apply
+            return None
+
+        if matches_zip_pattern:
             return 0
 
         return None

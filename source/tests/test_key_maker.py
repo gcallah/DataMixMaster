@@ -3,7 +3,7 @@ Tests for the key_maker.py file.
 """
 import pandas as pd
 
-from source.constants import TIME_SERIES, DAILY
+from source.constants import TIME_SERIES, DAILY, GEOGRAPHIC, POSTAL_CODE, DATE
 from source.key_maker import PrimaryKeyMaker
 
 
@@ -33,7 +33,7 @@ def test_time_series_daily_pk():
         stype='1' + DAILY
     ).set_pk(df)
 
-    assert df['date'].equals(correct_series)
+    assert df[DATE].equals(correct_series)
 
 
 def test_time_series_every_other_day_pk():
@@ -62,4 +62,36 @@ def test_time_series_every_other_day_pk():
         stype='2' + DAILY
     ).set_pk(df)
 
-    assert df['date'].equals(correct_series)
+    assert df[DATE].equals(correct_series)
+
+
+def test_geographic_postal_code_pk():
+    """
+    Test that we can correctly pick out an every-other-day time series from a
+    pandas DataFrame.
+    """
+    correct_series = pd.Series(
+        ['11000', '11001', '11002', '11003', '11004',
+         '11005', '11006', '11007', '11008', '11010']
+    )
+
+    df = pd.DataFrame({
+        'A': pd.Timestamp('20200101'),
+        'B': pd.date_range(start='1/1/1992', periods=10, freq='2M'),
+        'C': pd.date_range(start='1/1/2020', periods=10, freq='2Y'),
+        'D': [i for i in range(0, 20, 2)],
+        'E': ['ann', 'brad', 'cloe', 'dan', 'erin',
+              'fred', 'gel', 'hermes', 'iseult', 'john'],
+        'F': None,
+        # The following has a repeated entry. So it cannot be a pk
+        'G': ['11000', '11000', '11002', '11003', '11004',
+              '11005', '11006', '11007', '11008', '11010'],
+        'H': correct_series
+    })
+
+    df = PrimaryKeyMaker(
+        dtype=GEOGRAPHIC,
+        stype=POSTAL_CODE
+    ).set_pk(df)
+
+    assert df[POSTAL_CODE].equals(correct_series)
