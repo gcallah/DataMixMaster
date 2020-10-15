@@ -1,0 +1,488 @@
+
+<!DOCTYPE html>
+
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>source package &#8212; API MixMaster  documentation</title>
+    <link rel="stylesheet" href="_static/alabaster.css" type="text/css" />
+    <link rel="stylesheet" href="_static/pygments.css" type="text/css" />
+    <script id="documentation_options" data-url_root="./" src="_static/documentation_options.js"></script>
+    <script src="_static/jquery.js"></script>
+    <script src="_static/underscore.js"></script>
+    <script src="_static/doctools.js"></script>
+    <script src="_static/language_data.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="prev" title="source" href="modules.html" />
+   
+  <link rel="stylesheet" href="_static/custom.css" type="text/css" />
+  
+  
+  <meta name="viewport" content="width=device-width, initial-scale=0.9, maximum-scale=0.9" />
+
+  </head><body>
+  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          
+
+          <div class="body" role="main">
+            
+  <div class="section" id="source-package">
+<h1>source package<a class="headerlink" href="#source-package" title="Permalink to this headline">¶</a></h1>
+<div class="section" id="submodules">
+<h2>Submodules<a class="headerlink" href="#submodules" title="Permalink to this headline">¶</a></h2>
+</div>
+<div class="section" id="module-source.api">
+<span id="source-api-module"></span><h2>source.api module<a class="headerlink" href="#module-source.api" title="Permalink to this headline">¶</a></h2>
+<p>This file contains the code involved in fetching from an API.</p>
+<dl class="py function">
+<dt id="source.api.bld_url">
+<code class="sig-prename descclassname">source.api.</code><code class="sig-name descname">bld_url</code><span class="sig-paren">(</span><em class="sig-param"><span class="n">api</span></em><span class="sig-paren">)</span><a class="headerlink" href="#source.api.bld_url" title="Permalink to this definition">¶</a></dt>
+<dd><p>Build URL</p>
+</dd></dl>
+
+<dl class="py function">
+<dt id="source.api.call">
+<code class="sig-prename descclassname">source.api.</code><code class="sig-name descname">call</code><span class="sig-paren">(</span><em class="sig-param"><span class="n">api_id</span></em><span class="sig-paren">)</span><a class="headerlink" href="#source.api.call" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt id="source.api.get_api">
+<code class="sig-prename descclassname">source.api.</code><code class="sig-name descname">get_api</code><span class="sig-paren">(</span><em class="sig-param"><span class="n">api_id</span><span class="p">:</span> <span class="n">int</span></em><span class="sig-paren">)</span> &#x2192; dict<a class="headerlink" href="#source.api.get_api" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt id="source.api.load_db">
+<code class="sig-prename descclassname">source.api.</code><code class="sig-name descname">load_db</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#source.api.load_db" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+</div>
+<div class="section" id="module-source.api_endpoints">
+<span id="source-api-endpoints-module"></span><h2>source.api_endpoints module<a class="headerlink" href="#module-source.api_endpoints" title="Permalink to this headline">¶</a></h2>
+<p>This module contains all of our endpoints, and their documentation.</p>
+<dl class="py class">
+<dt id="source.api_endpoints.API">
+<em class="property">class </em><code class="sig-prename descclassname">source.api_endpoints.</code><code class="sig-name descname">API</code><span class="sig-paren">(</span><em class="sig-param"><span class="n">api</span><span class="o">=</span><span class="default_value">None</span></em>, <em class="sig-param"><span class="o">*</span><span class="n">args</span></em>, <em class="sig-param"><span class="o">**</span><span class="n">kwargs</span></em><span class="sig-paren">)</span><a class="headerlink" href="#source.api_endpoints.API" title="Permalink to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">flask_restx.resource.Resource</span></code></p>
+<p>Our class to fetch an API and return it in our format.
+This serves as a simple “pass through” for external APIs.</p>
+<dl class="py attribute">
+<dt id="source.api_endpoints.API.endpoint">
+<code class="sig-name descname">endpoint</code><em class="property"> = 'api'</em><a class="headerlink" href="#source.api_endpoints.API.endpoint" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt id="source.api_endpoints.API.get">
+<code class="sig-name descname">get</code><span class="sig-paren">(</span><em class="sig-param"><span class="n">api_id</span></em><span class="sig-paren">)</span><a class="headerlink" href="#source.api_endpoints.API.get" title="Permalink to this definition">¶</a></dt>
+<dd><p>Fetch an API and return it as JSON.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt id="source.api_endpoints.API.mediatypes">
+<code class="sig-name descname">mediatypes</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#source.api_endpoints.API.mediatypes" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt id="source.api_endpoints.API.methods">
+<code class="sig-name descname">methods</code><em class="property"> = {'GET'}</em><a class="headerlink" href="#source.api_endpoints.API.methods" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt id="source.api_endpoints.APIs">
+<em class="property">class </em><code class="sig-prename descclassname">source.api_endpoints.</code><code class="sig-name descname">APIs</code><span class="sig-paren">(</span><em class="sig-param"><span class="n">api</span><span class="o">=</span><span class="default_value">None</span></em>, <em class="sig-param"><span class="o">*</span><span class="n">args</span></em>, <em class="sig-param"><span class="o">**</span><span class="n">kwargs</span></em><span class="sig-paren">)</span><a class="headerlink" href="#source.api_endpoints.APIs" title="Permalink to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">flask_restx.resource.Resource</span></code></p>
+<p>This endpoint lists all available external APIs.</p>
+<dl class="py attribute">
+<dt id="source.api_endpoints.APIs.endpoint">
+<code class="sig-name descname">endpoint</code><em class="property"> = 'ap_is'</em><a class="headerlink" href="#source.api_endpoints.APIs.endpoint" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt id="source.api_endpoints.APIs.get">
+<code class="sig-name descname">get</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#source.api_endpoints.APIs.get" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt id="source.api_endpoints.APIs.mediatypes">
+<code class="sig-name descname">mediatypes</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#source.api_endpoints.APIs.mediatypes" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt id="source.api_endpoints.APIs.methods">
+<code class="sig-name descname">methods</code><em class="property"> = {'GET'}</em><a class="headerlink" href="#source.api_endpoints.APIs.methods" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt id="source.api_endpoints.Endpoints">
+<em class="property">class </em><code class="sig-prename descclassname">source.api_endpoints.</code><code class="sig-name descname">Endpoints</code><span class="sig-paren">(</span><em class="sig-param"><span class="n">api</span><span class="o">=</span><span class="default_value">None</span></em>, <em class="sig-param"><span class="o">*</span><span class="n">args</span></em>, <em class="sig-param"><span class="o">**</span><span class="n">kwargs</span></em><span class="sig-paren">)</span><a class="headerlink" href="#source.api_endpoints.Endpoints" title="Permalink to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">flask_restx.resource.Resource</span></code></p>
+<p>This endpoint lists all of our endpoints.</p>
+<dl class="py attribute">
+<dt id="source.api_endpoints.Endpoints.endpoint">
+<code class="sig-name descname">endpoint</code><em class="property"> = 'endpoints'</em><a class="headerlink" href="#source.api_endpoints.Endpoints.endpoint" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt id="source.api_endpoints.Endpoints.get">
+<code class="sig-name descname">get</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#source.api_endpoints.Endpoints.get" title="Permalink to this definition">¶</a></dt>
+<dd><p>List our endpoints.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt id="source.api_endpoints.Endpoints.mediatypes">
+<code class="sig-name descname">mediatypes</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#source.api_endpoints.Endpoints.mediatypes" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt id="source.api_endpoints.Endpoints.methods">
+<code class="sig-name descname">methods</code><em class="property"> = {'GET'}</em><a class="headerlink" href="#source.api_endpoints.Endpoints.methods" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt id="source.api_endpoints.Hello">
+<em class="property">class </em><code class="sig-prename descclassname">source.api_endpoints.</code><code class="sig-name descname">Hello</code><span class="sig-paren">(</span><em class="sig-param"><span class="n">api</span><span class="o">=</span><span class="default_value">None</span></em>, <em class="sig-param"><span class="o">*</span><span class="n">args</span></em>, <em class="sig-param"><span class="o">**</span><span class="n">kwargs</span></em><span class="sig-paren">)</span><a class="headerlink" href="#source.api_endpoints.Hello" title="Permalink to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">flask_restx.resource.Resource</span></code></p>
+<p>A simple endpoint to ping and see if the server is running.</p>
+<dl class="py attribute">
+<dt id="source.api_endpoints.Hello.endpoint">
+<code class="sig-name descname">endpoint</code><em class="property"> = 'hello'</em><a class="headerlink" href="#source.api_endpoints.Hello.endpoint" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt id="source.api_endpoints.Hello.get">
+<code class="sig-name descname">get</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#source.api_endpoints.Hello.get" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt id="source.api_endpoints.Hello.mediatypes">
+<code class="sig-name descname">mediatypes</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#source.api_endpoints.Hello.mediatypes" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt id="source.api_endpoints.Hello.methods">
+<code class="sig-name descname">methods</code><em class="property"> = {'GET'}</em><a class="headerlink" href="#source.api_endpoints.Hello.methods" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt id="source.api_endpoints.Home">
+<em class="property">class </em><code class="sig-prename descclassname">source.api_endpoints.</code><code class="sig-name descname">Home</code><span class="sig-paren">(</span><em class="sig-param"><span class="n">api</span><span class="o">=</span><span class="default_value">None</span></em>, <em class="sig-param"><span class="o">*</span><span class="n">args</span></em>, <em class="sig-param"><span class="o">**</span><span class="n">kwargs</span></em><span class="sig-paren">)</span><a class="headerlink" href="#source.api_endpoints.Home" title="Permalink to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">flask_restx.resource.Resource</span></code></p>
+<p>This gets us our home page… should we have one?</p>
+<dl class="py attribute">
+<dt id="source.api_endpoints.Home.endpoint">
+<code class="sig-name descname">endpoint</code><em class="property"> = 'home'</em><a class="headerlink" href="#source.api_endpoints.Home.endpoint" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt id="source.api_endpoints.Home.get">
+<code class="sig-name descname">get</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#source.api_endpoints.Home.get" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt id="source.api_endpoints.Home.mediatypes">
+<code class="sig-name descname">mediatypes</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#source.api_endpoints.Home.mediatypes" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt id="source.api_endpoints.Home.methods">
+<code class="sig-name descname">methods</code><em class="property"> = {'GET'}</em><a class="headerlink" href="#source.api_endpoints.Home.methods" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt id="source.api_endpoints.SimpleJoin">
+<em class="property">class </em><code class="sig-prename descclassname">source.api_endpoints.</code><code class="sig-name descname">SimpleJoin</code><span class="sig-paren">(</span><em class="sig-param"><span class="n">api</span><span class="o">=</span><span class="default_value">None</span></em>, <em class="sig-param"><span class="o">*</span><span class="n">args</span></em>, <em class="sig-param"><span class="o">**</span><span class="n">kwargs</span></em><span class="sig-paren">)</span><a class="headerlink" href="#source.api_endpoints.SimpleJoin" title="Permalink to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">flask_restx.resource.Resource</span></code></p>
+<p>Join two APIs on a key.
+Simple join should return message if they can’t be so joined.</p>
+<dl class="py attribute">
+<dt id="source.api_endpoints.SimpleJoin.endpoint">
+<code class="sig-name descname">endpoint</code><em class="property"> = 'simple_join'</em><a class="headerlink" href="#source.api_endpoints.SimpleJoin.endpoint" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt id="source.api_endpoints.SimpleJoin.get">
+<code class="sig-name descname">get</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#source.api_endpoints.SimpleJoin.get" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt id="source.api_endpoints.SimpleJoin.mediatypes">
+<code class="sig-name descname">mediatypes</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#source.api_endpoints.SimpleJoin.mediatypes" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt id="source.api_endpoints.SimpleJoin.methods">
+<code class="sig-name descname">methods</code><em class="property"> = {'GET'}</em><a class="headerlink" href="#source.api_endpoints.SimpleJoin.methods" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
+<dt id="source.api_endpoints.handle_api_not_found">
+<code class="sig-prename descclassname">source.api_endpoints.</code><code class="sig-name descname">handle_api_not_found</code><span class="sig-paren">(</span><em class="sig-param"><span class="n">error</span></em><span class="sig-paren">)</span><a class="headerlink" href="#source.api_endpoints.handle_api_not_found" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt id="source.api_endpoints.handle_dtype_mismatch">
+<code class="sig-prename descclassname">source.api_endpoints.</code><code class="sig-name descname">handle_dtype_mismatch</code><span class="sig-paren">(</span><em class="sig-param"><span class="n">error</span></em><span class="sig-paren">)</span><a class="headerlink" href="#source.api_endpoints.handle_dtype_mismatch" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt id="source.api_endpoints.handle_inactive_api_exception">
+<code class="sig-prename descclassname">source.api_endpoints.</code><code class="sig-name descname">handle_inactive_api_exception</code><span class="sig-paren">(</span><em class="sig-param"><span class="n">error</span></em><span class="sig-paren">)</span><a class="headerlink" href="#source.api_endpoints.handle_inactive_api_exception" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt id="source.api_endpoints.handle_insufficient_api_configuration_excpetion">
+<code class="sig-prename descclassname">source.api_endpoints.</code><code class="sig-name descname">handle_insufficient_api_configuration_excpetion</code><span class="sig-paren">(</span><em class="sig-param"><span class="n">error</span></em><span class="sig-paren">)</span><a class="headerlink" href="#source.api_endpoints.handle_insufficient_api_configuration_excpetion" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt id="source.api_endpoints.handle_stype_mismatch">
+<code class="sig-prename descclassname">source.api_endpoints.</code><code class="sig-name descname">handle_stype_mismatch</code><span class="sig-paren">(</span><em class="sig-param"><span class="n">error</span></em><span class="sig-paren">)</span><a class="headerlink" href="#source.api_endpoints.handle_stype_mismatch" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt id="source.api_endpoints.handle_unknown_data_set_format">
+<code class="sig-prename descclassname">source.api_endpoints.</code><code class="sig-name descname">handle_unknown_data_set_format</code><span class="sig-paren">(</span><em class="sig-param"><span class="n">error</span></em><span class="sig-paren">)</span><a class="headerlink" href="#source.api_endpoints.handle_unknown_data_set_format" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+</div>
+<div class="section" id="module-source.constants">
+<span id="source-constants-module"></span><h2>source.constants module<a class="headerlink" href="#module-source.constants" title="Permalink to this headline">¶</a></h2>
+<p>Contains the program’s constants.</p>
+</div>
+<div class="section" id="module-source.data_set">
+<span id="source-data-set-module"></span><h2>source.data_set module<a class="headerlink" href="#module-source.data_set" title="Permalink to this headline">¶</a></h2>
+<p>data_set.py defines the DataSet class, as well as many constants involved
+in its use.</p>
+<dl class="py class">
+<dt id="source.data_set.DataSet">
+<em class="property">class </em><code class="sig-prename descclassname">source.data_set.</code><code class="sig-name descname">DataSet</code><span class="sig-paren">(</span><em class="sig-param"><span class="n">name</span><span class="p">:</span> <span class="n">str</span></em>, <em class="sig-param"><span class="n">descr</span><span class="p">:</span> <span class="n">str</span></em>, <em class="sig-param"><span class="n">dtype</span><span class="p">:</span> <span class="n">str</span> <span class="o">=</span> <span class="default_value">None</span></em>, <em class="sig-param"><span class="n">stype</span><span class="p">:</span> <span class="n">str</span> <span class="o">=</span> <span class="default_value">None</span></em>, <em class="sig-param"><span class="n">df</span><span class="p">:</span> <span class="n">pandas.core.frame.DataFrame</span> <span class="o">=</span> <span class="default_value">None</span></em><span class="sig-paren">)</span><a class="headerlink" href="#source.data_set.DataSet" title="Permalink to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>This class holds our representation of a data set,
+which <em>may</em> be from an api, or might be created
+by us.</p>
+<dl class="py method">
+<dt id="source.data_set.DataSet.convert">
+<code class="sig-name descname">convert</code><span class="sig-paren">(</span><em class="sig-param"><span class="n">fmt</span></em><span class="sig-paren">)</span><a class="headerlink" href="#source.data_set.DataSet.convert" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt id="source.data_set.DataSet.from_api_call">
+<em class="property">classmethod </em><code class="sig-name descname">from_api_call</code><span class="sig-paren">(</span><em class="sig-param"><span class="n">api_id</span><span class="p">:</span> <span class="n">int</span></em><span class="sig-paren">)</span><a class="headerlink" href="#source.data_set.DataSet.from_api_call" title="Permalink to this definition">¶</a></dt>
+<dd><p>Call an API and return a DataSet from the response.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt id="source.data_set.DataSet.from_join">
+<em class="property">classmethod </em><code class="sig-name descname">from_join</code><span class="sig-paren">(</span><em class="sig-param"><span class="n">name</span><span class="p">:</span> <span class="n">str</span></em>, <em class="sig-param"><span class="n">descr</span><span class="p">:</span> <span class="n">str</span></em>, <em class="sig-param"><span class="n">dtype</span><span class="p">:</span> <span class="n">str</span></em>, <em class="sig-param"><span class="n">stype</span><span class="p">:</span> <span class="n">str</span></em>, <em class="sig-param"><span class="n">df</span><span class="p">:</span> <span class="n">pandas.core.frame.DataFrame</span></em><span class="sig-paren">)</span><a class="headerlink" href="#source.data_set.DataSet.from_join" title="Permalink to this definition">¶</a></dt>
+<dd><p>Initialize a DataFrame from a join of DataSets</p>
+</dd></dl>
+
+<dl class="py method">
+<dt id="source.data_set.DataSet.to_csv">
+<code class="sig-name descname">to_csv</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#source.data_set.DataSet.to_csv" title="Permalink to this definition">¶</a></dt>
+<dd><p>Return our DataSet’s data as a csv-formatted string.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt id="source.data_set.DataSet.to_json">
+<code class="sig-name descname">to_json</code><span class="sig-paren">(</span><span class="sig-paren">)</span> &#x2192; dict<a class="headerlink" href="#source.data_set.DataSet.to_json" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+</div>
+<div class="section" id="module-source.db">
+<span id="source-db-module"></span><h2>source.db module<a class="headerlink" href="#module-source.db" title="Permalink to this headline">¶</a></h2>
+</div>
+<div class="section" id="module-source.exceptions">
+<span id="source-exceptions-module"></span><h2>source.exceptions module<a class="headerlink" href="#module-source.exceptions" title="Permalink to this headline">¶</a></h2>
+<p>This module contains all of our custom exceptions.</p>
+<dl class="py exception">
+<dt id="source.exceptions.APIConfigurationException">
+<em class="property">exception </em><code class="sig-prename descclassname">source.exceptions.</code><code class="sig-name descname">APIConfigurationException</code><span class="sig-paren">(</span><em class="sig-param"><span class="n">message</span></em><span class="sig-paren">)</span><a class="headerlink" href="#source.exceptions.APIConfigurationException" title="Permalink to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference internal" href="#source.exceptions.ExceptionWithMsg" title="source.exceptions.ExceptionWithMsg"><code class="xref py py-class docutils literal notranslate"><span class="pre">source.exceptions.ExceptionWithMsg</span></code></a></p>
+</dd></dl>
+
+<dl class="py exception">
+<dt id="source.exceptions.APINotFoundException">
+<em class="property">exception </em><code class="sig-prename descclassname">source.exceptions.</code><code class="sig-name descname">APINotFoundException</code><span class="sig-paren">(</span><em class="sig-param"><span class="n">message</span></em><span class="sig-paren">)</span><a class="headerlink" href="#source.exceptions.APINotFoundException" title="Permalink to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference internal" href="#source.exceptions.ExceptionWithMsg" title="source.exceptions.ExceptionWithMsg"><code class="xref py py-class docutils literal notranslate"><span class="pre">source.exceptions.ExceptionWithMsg</span></code></a></p>
+</dd></dl>
+
+<dl class="py exception">
+<dt id="source.exceptions.DTypeMismatchError">
+<em class="property">exception </em><code class="sig-prename descclassname">source.exceptions.</code><code class="sig-name descname">DTypeMismatchError</code><span class="sig-paren">(</span><em class="sig-param"><span class="n">message</span></em><span class="sig-paren">)</span><a class="headerlink" href="#source.exceptions.DTypeMismatchError" title="Permalink to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference internal" href="#source.exceptions.ExceptionWithMsg" title="source.exceptions.ExceptionWithMsg"><code class="xref py py-class docutils literal notranslate"><span class="pre">source.exceptions.ExceptionWithMsg</span></code></a></p>
+</dd></dl>
+
+<dl class="py exception">
+<dt id="source.exceptions.ExceptionWithMsg">
+<em class="property">exception </em><code class="sig-prename descclassname">source.exceptions.</code><code class="sig-name descname">ExceptionWithMsg</code><span class="sig-paren">(</span><em class="sig-param"><span class="n">message</span></em><span class="sig-paren">)</span><a class="headerlink" href="#source.exceptions.ExceptionWithMsg" title="Permalink to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">Exception</span></code></p>
+</dd></dl>
+
+<dl class="py exception">
+<dt id="source.exceptions.InactiveAPIException">
+<em class="property">exception </em><code class="sig-prename descclassname">source.exceptions.</code><code class="sig-name descname">InactiveAPIException</code><span class="sig-paren">(</span><em class="sig-param"><span class="n">message</span></em><span class="sig-paren">)</span><a class="headerlink" href="#source.exceptions.InactiveAPIException" title="Permalink to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference internal" href="#source.exceptions.ExceptionWithMsg" title="source.exceptions.ExceptionWithMsg"><code class="xref py py-class docutils literal notranslate"><span class="pre">source.exceptions.ExceptionWithMsg</span></code></a></p>
+</dd></dl>
+
+<dl class="py exception">
+<dt id="source.exceptions.STypeMismatchError">
+<em class="property">exception </em><code class="sig-prename descclassname">source.exceptions.</code><code class="sig-name descname">STypeMismatchError</code><span class="sig-paren">(</span><em class="sig-param"><span class="n">message</span></em><span class="sig-paren">)</span><a class="headerlink" href="#source.exceptions.STypeMismatchError" title="Permalink to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference internal" href="#source.exceptions.ExceptionWithMsg" title="source.exceptions.ExceptionWithMsg"><code class="xref py py-class docutils literal notranslate"><span class="pre">source.exceptions.ExceptionWithMsg</span></code></a></p>
+</dd></dl>
+
+<dl class="py exception">
+<dt id="source.exceptions.UnknownDataSetFormatException">
+<em class="property">exception </em><code class="sig-prename descclassname">source.exceptions.</code><code class="sig-name descname">UnknownDataSetFormatException</code><span class="sig-paren">(</span><em class="sig-param"><span class="n">message</span></em><span class="sig-paren">)</span><a class="headerlink" href="#source.exceptions.UnknownDataSetFormatException" title="Permalink to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference internal" href="#source.exceptions.ExceptionWithMsg" title="source.exceptions.ExceptionWithMsg"><code class="xref py py-class docutils literal notranslate"><span class="pre">source.exceptions.ExceptionWithMsg</span></code></a></p>
+</dd></dl>
+
+</div>
+<div class="section" id="module-source.join">
+<span id="source-join-module"></span><h2>source.join module<a class="headerlink" href="#module-source.join" title="Permalink to this headline">¶</a></h2>
+<p>Methods for joining two datasets.</p>
+<dl class="py function">
+<dt id="source.join.simple_join">
+<code class="sig-prename descclassname">source.join.</code><code class="sig-name descname">simple_join</code><span class="sig-paren">(</span><em class="sig-param"><span class="n">ds1</span><span class="p">:</span> <span class="n"><a class="reference internal" href="#source.data_set.DataSet" title="source.data_set.DataSet">source.data_set.DataSet</a></span></em>, <em class="sig-param"><span class="n">ds2</span><span class="p">:</span> <span class="n"><a class="reference internal" href="#source.data_set.DataSet" title="source.data_set.DataSet">source.data_set.DataSet</a></span></em><span class="sig-paren">)</span> &#x2192; <a class="reference internal" href="#source.data_set.DataSet" title="source.data_set.DataSet">source.data_set.DataSet</a><a class="headerlink" href="#source.join.simple_join" title="Permalink to this definition">¶</a></dt>
+<dd><p>Joins two datasets of like dtype and stype.</p>
+</dd></dl>
+
+</div>
+<div class="section" id="module-source.key_maker">
+<span id="source-key-maker-module"></span><h2>source.key_maker module<a class="headerlink" href="#module-source.key_maker" title="Permalink to this headline">¶</a></h2>
+<p>Provides the PrimaryKeyHelper class for discovering and applying
+primary keys to our pandas DataFrames.</p>
+<dl class="py class">
+<dt id="source.key_maker.PrimaryKeyMaker">
+<em class="property">class </em><code class="sig-prename descclassname">source.key_maker.</code><code class="sig-name descname">PrimaryKeyMaker</code><span class="sig-paren">(</span><em class="sig-param"><span class="n">dtype</span><span class="p">:</span> <span class="n">str</span></em>, <em class="sig-param"><span class="n">stype</span><span class="p">:</span> <span class="n">str</span></em><span class="sig-paren">)</span><a class="headerlink" href="#source.key_maker.PrimaryKeyMaker" title="Permalink to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>The purpose of this class is to find and format a DataSet’s primary key.</p>
+<p>The DataSet’s data type and sub-type determines how to find and
+format the primary key. Hence this class must be initialized with that
+information.</p>
+<dl class="py method">
+<dt id="source.key_maker.PrimaryKeyMaker.set_pk">
+<code class="sig-name descname">set_pk</code><span class="sig-paren">(</span><em class="sig-param"><span class="n">df</span><span class="p">:</span> <span class="n">pandas.core.frame.DataFrame</span></em><span class="sig-paren">)</span> &#x2192; pandas.core.frame.DataFrame<a class="headerlink" href="#source.key_maker.PrimaryKeyMaker.set_pk" title="Permalink to this definition">¶</a></dt>
+<dd><p>Find and format the DataFrame’s primary key.</p>
+</dd></dl>
+
+</dd></dl>
+
+</div>
+<div class="section" id="module-source.response_parser">
+<span id="source-response-parser-module"></span><h2>source.response_parser module<a class="headerlink" href="#module-source.response_parser" title="Permalink to this headline">¶</a></h2>
+<p>Provides the ResponseParser class for parsing API responses
+into pandas DataFrames.</p>
+<dl class="py class">
+<dt id="source.response_parser.ResponseParser">
+<em class="property">class </em><code class="sig-prename descclassname">source.response_parser.</code><code class="sig-name descname">ResponseParser</code><span class="sig-paren">(</span><em class="sig-param"><span class="n">api_id</span><span class="p">:</span> <span class="n">int</span></em>, <em class="sig-param"><span class="n">api</span><span class="p">:</span> <span class="n">dict</span></em>, <em class="sig-param"><span class="n">resp</span><span class="p">:</span> <span class="n">requests.models.Response</span></em><span class="sig-paren">)</span><a class="headerlink" href="#source.response_parser.ResponseParser" title="Permalink to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>For parsing an API’s response into a pandas DataFrame</p>
+<dl class="py method">
+<dt id="source.response_parser.ResponseParser.extract_df">
+<code class="sig-name descname">extract_df</code><span class="sig-paren">(</span><span class="sig-paren">)</span> &#x2192; pandas.core.frame.DataFrame<a class="headerlink" href="#source.response_parser.ResponseParser.extract_df" title="Permalink to this definition">¶</a></dt>
+<dd><p>Returns API data as pandas DataFrame</p>
+</dd></dl>
+
+</dd></dl>
+
+</div>
+<div class="section" id="module-source">
+<span id="module-contents"></span><h2>Module contents<a class="headerlink" href="#module-source" title="Permalink to this headline">¶</a></h2>
+</div>
+</div>
+
+
+          </div>
+          
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+        <div class="sphinxsidebarwrapper">
+<h1 class="logo"><a href="index.html">API MixMaster</a></h1>
+
+
+
+
+
+
+
+
+<h3>Navigation</h3>
+<p class="caption"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="README.html">APIMixMaster</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="modules.html">source</a><ul class="current">
+<li class="toctree-l2 current"><a class="current reference internal" href="#">source package</a></li>
+</ul>
+</li>
+</ul>
+
+<div class="relations">
+<h3>Related Topics</h3>
+<ul>
+  <li><a href="index.html">Documentation overview</a><ul>
+  <li><a href="modules.html">source</a><ul>
+      <li>Previous: <a href="modules.html" title="previous chapter">source</a></li>
+  </ul></li>
+  </ul></li>
+</ul>
+</div>
+<div id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" />
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</div>
+<script>$('#searchbox').show(0);</script>
+
+
+
+
+
+
+
+
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="footer">
+      
+      
+      
+      Powered by <a href="http://sphinx-doc.org/">Sphinx 3.2.1</a>
+      &amp; <a href="https://github.com/bitprophet/alabaster">Alabaster 0.7.12</a>
+      
+      |
+      <a href="_sources/source.rst.txt"
+          rel="nofollow">Page source</a>
+    </div>
+
+    
+
+    
+  </body>
+</html>
