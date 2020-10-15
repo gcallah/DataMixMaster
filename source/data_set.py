@@ -14,10 +14,30 @@ from source.key_maker import PrimaryKeyMaker
 
 
 class DataSet(object):
-    """
-    This class holds our representation of a data set,
-    which *may* be from an api, or might be created
-    by us.
+    """This class represents a distinct collection of data.
+
+    API responses, user-uploaded data, or merges of two DataSets all
+    are parsed and stored as a DataSet.
+
+    Parameters
+    ----------
+    name : str
+        The name of the DataSet.
+    descr : str
+        A description of the DataSet.
+    col_names : list
+        A list of the DataSet's column names.
+    data : pandas.DataFrame
+        A Pandas Dataframe
+    dtype : str
+        The datatype. Examples - "time series", "geographic", "age".
+    stype : str
+        The sub-type. Examples - "yearly", "postal code".
+    our_hdrs : dict
+        The API request headers (if the DataSet was made from an API response).
+    api_resp_hdrs : dict
+        The API response headers (if the DataSet was made from an API
+        response).
     """
 
     def __init__(self,
@@ -25,9 +45,9 @@ class DataSet(object):
                  descr: str,
                  dtype: str = None,
                  stype: str = None,
-                 df: pd.DataFrame = None):
-        """
-        """
+                 our_hdrs: dict = None,
+                 api_resp_hdrs: dict = None,
+                 df: pd.DataFrame or None = None):
         self.name = name
         self.descr = descr
 
@@ -37,13 +57,23 @@ class DataSet(object):
         self.dtype = dtype
         self.stype = stype
 
-        self.our_hdrs = None
-        self.api_resp_hdrs = None
+        self.our_hdrs = our_hdrs
+        self.api_resp_hdrs = api_resp_hdrs
 
     @classmethod
     def from_api_call(cls, api_id: int):
         """
         Call an API and return a DataSet from the response.
+
+        Parameters
+        ----------
+        api_id
+            The id of the api to be called.
+
+        Returns
+        -------
+        DataSet
+            Constructed from the API's configuration and API call's response.
         """
         api, resp = call(api_id)
 
@@ -58,10 +88,16 @@ class DataSet(object):
             stype=api.get(STYPE)
         ).set_pk(df)
 
-        return cls(name=api.get(NAME),
-                   descr=api.get(DESCR),
+        return cls(api.get(NAME),
+                   api.get(DESCR),
                    dtype=api.get(DTYPE),
                    stype=api.get(STYPE),
+                   our_hdrs=api.get('headers'),
+                   # the response headers have type "CaseInsensitiveDict"
+                   # defined in the requests library. For ease of use,
+                   # we translate that to a normal python dict here. Keys
+                   # are lower-cased.
+                   api_resp_hdrs=dict(resp.headers.lower_items()),
                    df=df)
 
     @classmethod
@@ -72,20 +108,41 @@ class DataSet(object):
                   stype: str,
                   df: pd.DataFrame):
         """
-        Initialize a DataFrame from a join of DataSets
+        Used to construct a DataSet after two DataSets' DataFrames have been
+        merged.
+
+        Parameters
+        ----------
+        name
+            The name of the resulting DataSet.
+        descr
+            A description of the resulting DataSet.
+        dtype
+            The data type of the resulting DataSet.
+        stype
+            The sub-type of the resulting DataSet.
+        df
+            The resulting DataSet's DataFrame.
+
+        Returns
+        -------
+        DataSet
         """
-        return cls(name, descr, dtype, stype, df)
+
+        return cls(name,
+                   descr,
+                   dtype=dtype,
+                   stype=stype,
+                   df=df)
 
     def __len__(self):
         """
-        Returns the number of rows in the data
+        Returns the number of rows in the data.
         """
         if self.data is None:
             return 0
-        elif isinstance(self.data, pd.DataFrame):
-            return len(self.data.index)
-        else:
-            return len(self.data)
+
+        return len(self.data.index)
 
     def __str__(self):
         return self.name
@@ -93,7 +150,20 @@ class DataSet(object):
     def __repr__(self):
         return json.dumps(self.to_json(), indent=4)
 
-    def convert(self, fmt):
+    def convert(self, fmt: str):
+        """
+        Returns a representation of our DataSet in the format specified.
+        Allowed formats are "json" and "csv".
+
+        Parameters
+        ----------
+        fmt
+            The format.
+        Returns
+        -------
+        dict or str
+            A representation of the DataSet in the specified format.
+        """
         if fmt == 'json':
             return self.to_json()
         elif fmt == 'csv':
@@ -105,6 +175,12 @@ class DataSet(object):
             )
 
     def to_json(self) -> dict:
+        """
+        Returns
+        -------
+        dict
+            The DataSet as a jsonifiable dict.
+        """
         return {
             NAME: self.name,
             DESCR: self.descr,
@@ -112,28 +188,31 @@ class DataSet(object):
             DTYPE: self.dtype,
             STYPE: self.stype,
 
-            API_RESP_HDRS: self.api_resp_hdrs,
             OUR_HDRS: self.our_hdrs,
+            API_RESP_HDRS: self.api_resp_hdrs,
 
             COL_NAMES: self.col_names,
             DATA: self._data_to_json(),
         }
 
-    def _data_to_json(self):
+    def _data_to_json(self) -> dict or None:
         """
-        Turn our data field into JSON form.
+        Turn our data field into a jsonifiable dict.
         """
-        if isinstance(self.data, pd.DataFrame):
-            df = self.data.copy(deep=True)
-            if self.dtype == TIME_SERIES:
-                date_format = TYPE_TO_DATE_FORMAT[(self.dtype, self.stype[1])]
-                df['date'] = df['date'].dt.strftime(date_format)
-            return df.to_dict('list')
+        if self.data is None:
+            return None
 
-        return self.data
+        df = self.data.copy(deep=True)
+        if self.dtype == TIME_SERIES:
+            date_format = TYPE_TO_DATE_FORMAT[(self.dtype, self.stype[1])]
+            df['date'] = df['date'].dt.strftime(date_format)
+        return df.to_dict('list')
 
-    def to_csv(self):
+    def to_csv(self) -> str:
         """
-        Return our DataSet's data as a csv-formatted string.
+        Returns
+        -------
+        str
+            Returns our DataSet's data as a csv-formatted string.
         """
         return self.data.to_csv()

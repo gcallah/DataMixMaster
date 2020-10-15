@@ -272,44 +272,118 @@ Simple join should return message if they can’t be so joined.</p>
 in its use.</p>
 <dl class="py class">
 <dt id="source.data_set.DataSet">
-<em class="property">class </em><code class="sig-prename descclassname">source.data_set.</code><code class="sig-name descname">DataSet</code><span class="sig-paren">(</span><em class="sig-param"><span class="n">name</span><span class="p">:</span> <span class="n">str</span></em>, <em class="sig-param"><span class="n">descr</span><span class="p">:</span> <span class="n">str</span></em>, <em class="sig-param"><span class="n">dtype</span><span class="p">:</span> <span class="n">str</span> <span class="o">=</span> <span class="default_value">None</span></em>, <em class="sig-param"><span class="n">stype</span><span class="p">:</span> <span class="n">str</span> <span class="o">=</span> <span class="default_value">None</span></em>, <em class="sig-param"><span class="n">df</span><span class="p">:</span> <span class="n">pandas.core.frame.DataFrame</span> <span class="o">=</span> <span class="default_value">None</span></em><span class="sig-paren">)</span><a class="headerlink" href="#source.data_set.DataSet" title="Permalink to this definition">¶</a></dt>
+<em class="property">class </em><code class="sig-prename descclassname">source.data_set.</code><code class="sig-name descname">DataSet</code><span class="sig-paren">(</span><em class="sig-param"><span class="n">name</span><span class="p">:</span> <span class="n">str</span></em>, <em class="sig-param"><span class="n">descr</span><span class="p">:</span> <span class="n">str</span></em>, <em class="sig-param"><span class="n">dtype</span><span class="p">:</span> <span class="n">str</span> <span class="o">=</span> <span class="default_value">None</span></em>, <em class="sig-param"><span class="n">stype</span><span class="p">:</span> <span class="n">str</span> <span class="o">=</span> <span class="default_value">None</span></em>, <em class="sig-param"><span class="n">our_hdrs</span><span class="p">:</span> <span class="n">dict</span> <span class="o">=</span> <span class="default_value">None</span></em>, <em class="sig-param"><span class="n">api_resp_hdrs</span><span class="p">:</span> <span class="n">dict</span> <span class="o">=</span> <span class="default_value">None</span></em>, <em class="sig-param"><span class="n">df</span><span class="p">:</span> <span class="n">pandas.core.frame.DataFrame</span> <span class="o">=</span> <span class="default_value">None</span></em><span class="sig-paren">)</span><a class="headerlink" href="#source.data_set.DataSet" title="Permalink to this definition">¶</a></dt>
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
-<p>This class holds our representation of a data set,
-which <em>may</em> be from an api, or might be created
-by us.</p>
+<p>This class represents a distinct collection of data.</p>
+<p>API responses, user-uploaded data, or merges of two DataSets all
+are parsed and stored as a DataSet.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters</dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>name</strong> (<em>str</em>) – The name of the DataSet.</p></li>
+<li><p><strong>descr</strong> (<em>str</em>) – A description of the DataSet.</p></li>
+<li><p><strong>col_names</strong> (<em>list</em>) – A list of the DataSet’s column names.</p></li>
+<li><p><strong>data</strong> (<em>pandas.DataFrame</em>) – A Pandas Dataframe</p></li>
+<li><p><strong>dtype</strong> (<em>str</em>) – The datatype. Examples - “time series”, “geographic”, “age”.</p></li>
+<li><p><strong>stype</strong> (<em>str</em>) – The sub-type. Examples - “yearly”, “postal code”.</p></li>
+<li><p><strong>our_hdrs</strong> (<em>dict</em>) – The API request headers (if the DataSet was made from an API response).</p></li>
+<li><p><strong>api_resp_hdrs</strong> (<em>dict</em>) – The API response headers (if the DataSet was made from an API
+response).</p></li>
+</ul>
+</dd>
+</dl>
 <dl class="py method">
 <dt id="source.data_set.DataSet.convert">
-<code class="sig-name descname">convert</code><span class="sig-paren">(</span><em class="sig-param"><span class="n">fmt</span></em><span class="sig-paren">)</span><a class="headerlink" href="#source.data_set.DataSet.convert" title="Permalink to this definition">¶</a></dt>
-<dd></dd></dl>
+<code class="sig-name descname">convert</code><span class="sig-paren">(</span><em class="sig-param"><span class="n">fmt</span><span class="p">:</span> <span class="n">str</span></em><span class="sig-paren">)</span><a class="headerlink" href="#source.data_set.DataSet.convert" title="Permalink to this definition">¶</a></dt>
+<dd><p>Returns a representation of our DataSet in the format specified.
+Allowed formats are “json” and “csv”.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters</dt>
+<dd class="field-odd"><p><strong>fmt</strong> – The format.</p>
+</dd>
+<dt class="field-even">Returns</dt>
+<dd class="field-even"><p>A representation of the DataSet in the specified format.</p>
+</dd>
+<dt class="field-odd">Return type</dt>
+<dd class="field-odd"><p>dict or str</p>
+</dd>
+</dl>
+</dd></dl>
 
 <dl class="py method">
 <dt id="source.data_set.DataSet.from_api_call">
 <em class="property">classmethod </em><code class="sig-name descname">from_api_call</code><span class="sig-paren">(</span><em class="sig-param"><span class="n">api_id</span><span class="p">:</span> <span class="n">int</span></em><span class="sig-paren">)</span><a class="headerlink" href="#source.data_set.DataSet.from_api_call" title="Permalink to this definition">¶</a></dt>
 <dd><p>Call an API and return a DataSet from the response.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters</dt>
+<dd class="field-odd"><p><strong>api_id</strong> – The id of the api to be called.</p>
+</dd>
+<dt class="field-even">Returns</dt>
+<dd class="field-even"><p>Constructed from the API’s configuration and API call’s response.</p>
+</dd>
+<dt class="field-odd">Return type</dt>
+<dd class="field-odd"><p><a class="reference internal" href="#source.data_set.DataSet" title="source.data_set.DataSet">DataSet</a></p>
+</dd>
+</dl>
 </dd></dl>
 
 <dl class="py method">
 <dt id="source.data_set.DataSet.from_join">
 <em class="property">classmethod </em><code class="sig-name descname">from_join</code><span class="sig-paren">(</span><em class="sig-param"><span class="n">name</span><span class="p">:</span> <span class="n">str</span></em>, <em class="sig-param"><span class="n">descr</span><span class="p">:</span> <span class="n">str</span></em>, <em class="sig-param"><span class="n">dtype</span><span class="p">:</span> <span class="n">str</span></em>, <em class="sig-param"><span class="n">stype</span><span class="p">:</span> <span class="n">str</span></em>, <em class="sig-param"><span class="n">df</span><span class="p">:</span> <span class="n">pandas.core.frame.DataFrame</span></em><span class="sig-paren">)</span><a class="headerlink" href="#source.data_set.DataSet.from_join" title="Permalink to this definition">¶</a></dt>
-<dd><p>Initialize a DataFrame from a join of DataSets</p>
+<dd><p>Used to construct a DataSet after two DataSets’ DataFrames have been
+merged.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters</dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>name</strong> – The name of the resulting DataSet.</p></li>
+<li><p><strong>descr</strong> – A description of the resulting DataSet.</p></li>
+<li><p><strong>dtype</strong> – The data type of the resulting DataSet.</p></li>
+<li><p><strong>stype</strong> – The sub-type of the resulting DataSet.</p></li>
+<li><p><strong>df</strong> – The resulting DataSet’s DataFrame.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns</dt>
+<dd class="field-even"><p></p>
+</dd>
+<dt class="field-odd">Return type</dt>
+<dd class="field-odd"><p><a class="reference internal" href="#source.data_set.DataSet" title="source.data_set.DataSet">DataSet</a></p>
+</dd>
+</dl>
 </dd></dl>
 
 <dl class="py method">
 <dt id="source.data_set.DataSet.to_csv">
-<code class="sig-name descname">to_csv</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#source.data_set.DataSet.to_csv" title="Permalink to this definition">¶</a></dt>
-<dd><p>Return our DataSet’s data as a csv-formatted string.</p>
+<code class="sig-name descname">to_csv</code><span class="sig-paren">(</span><span class="sig-paren">)</span> &#x2192; str<a class="headerlink" href="#source.data_set.DataSet.to_csv" title="Permalink to this definition">¶</a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Returns</dt>
+<dd class="field-odd"><p>Returns our DataSet’s data as a csv-formatted string.</p>
+</dd>
+<dt class="field-even">Return type</dt>
+<dd class="field-even"><p>str</p>
+</dd>
+</dl>
 </dd></dl>
 
 <dl class="py method">
 <dt id="source.data_set.DataSet.to_json">
 <code class="sig-name descname">to_json</code><span class="sig-paren">(</span><span class="sig-paren">)</span> &#x2192; dict<a class="headerlink" href="#source.data_set.DataSet.to_json" title="Permalink to this definition">¶</a></dt>
-<dd></dd></dl>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Returns</dt>
+<dd class="field-odd"><p>The DataSet as a jsonifiable dict.</p>
+</dd>
+<dt class="field-even">Return type</dt>
+<dd class="field-even"><p>dict</p>
+</dd>
+</dl>
+</dd></dl>
 
 </dd></dl>
 
 </div>
 <div class="section" id="module-source.db">
 <span id="source-db-module"></span><h2>source.db module<a class="headerlink" href="#module-source.db" title="Permalink to this headline">¶</a></h2>
+<p>This is currently an unused module, but we plan on having our db
+interface here.</p>
 </div>
 <div class="section" id="module-source.exceptions">
 <span id="source-exceptions-module"></span><h2>source.exceptions module<a class="headerlink" href="#module-source.exceptions" title="Permalink to this headline">¶</a></h2>
