@@ -268,8 +268,7 @@ Simple join should return message if they can’t be so joined.</p>
 </div>
 <div class="section" id="module-source.data_set">
 <span id="source-data-set-module"></span><h2>source.data_set module<a class="headerlink" href="#module-source.data_set" title="Permalink to this headline">¶</a></h2>
-<p>data_set.py defines the DataSet class, as well as many constants involved
-in its use.</p>
+<p>Defines the DataSet class.</p>
 <dl class="py class">
 <dt id="source.data_set.DataSet">
 <em class="property">class </em><code class="sig-prename descclassname">source.data_set.</code><code class="sig-name descname">DataSet</code><span class="sig-paren">(</span><em class="sig-param"><span class="n">name</span><span class="p">:</span> <span class="n">str</span></em>, <em class="sig-param"><span class="n">descr</span><span class="p">:</span> <span class="n">str</span></em>, <em class="sig-param"><span class="n">dtype</span><span class="p">:</span> <span class="n">str</span> <span class="o">=</span> <span class="default_value">None</span></em>, <em class="sig-param"><span class="n">stype</span><span class="p">:</span> <span class="n">str</span> <span class="o">=</span> <span class="default_value">None</span></em>, <em class="sig-param"><span class="n">our_hdrs</span><span class="p">:</span> <span class="n">dict</span> <span class="o">=</span> <span class="default_value">None</span></em>, <em class="sig-param"><span class="n">api_resp_hdrs</span><span class="p">:</span> <span class="n">dict</span> <span class="o">=</span> <span class="default_value">None</span></em>, <em class="sig-param"><span class="n">df</span><span class="p">:</span> <span class="n">pandas.core.frame.DataFrame</span> <span class="o">=</span> <span class="default_value">None</span></em><span class="sig-paren">)</span><a class="headerlink" href="#source.data_set.DataSet" title="Permalink to this definition">¶</a></dt>
@@ -387,47 +386,61 @@ interface here.</p>
 </div>
 <div class="section" id="module-source.exceptions">
 <span id="source-exceptions-module"></span><h2>source.exceptions module<a class="headerlink" href="#module-source.exceptions" title="Permalink to this headline">¶</a></h2>
-<p>This module contains all of our custom exceptions.</p>
+<p>Contains all of our custom exceptions.</p>
 <dl class="py exception">
 <dt id="source.exceptions.APIConfigurationException">
 <em class="property">exception </em><code class="sig-prename descclassname">source.exceptions.</code><code class="sig-name descname">APIConfigurationException</code><span class="sig-paren">(</span><em class="sig-param"><span class="n">message</span></em><span class="sig-paren">)</span><a class="headerlink" href="#source.exceptions.APIConfigurationException" title="Permalink to this definition">¶</a></dt>
 <dd><p>Bases: <a class="reference internal" href="#source.exceptions.ExceptionWithMsg" title="source.exceptions.ExceptionWithMsg"><code class="xref py py-class docutils literal notranslate"><span class="pre">source.exceptions.ExceptionWithMsg</span></code></a></p>
+<p>Used when the API configuration leads to some error.</p>
 </dd></dl>
 
 <dl class="py exception">
 <dt id="source.exceptions.APINotFoundException">
 <em class="property">exception </em><code class="sig-prename descclassname">source.exceptions.</code><code class="sig-name descname">APINotFoundException</code><span class="sig-paren">(</span><em class="sig-param"><span class="n">message</span></em><span class="sig-paren">)</span><a class="headerlink" href="#source.exceptions.APINotFoundException" title="Permalink to this definition">¶</a></dt>
 <dd><p>Bases: <a class="reference internal" href="#source.exceptions.ExceptionWithMsg" title="source.exceptions.ExceptionWithMsg"><code class="xref py py-class docutils literal notranslate"><span class="pre">source.exceptions.ExceptionWithMsg</span></code></a></p>
+<p>Raised when an API with the requested id is not in the DB.</p>
 </dd></dl>
 
 <dl class="py exception">
 <dt id="source.exceptions.DTypeMismatchError">
 <em class="property">exception </em><code class="sig-prename descclassname">source.exceptions.</code><code class="sig-name descname">DTypeMismatchError</code><span class="sig-paren">(</span><em class="sig-param"><span class="n">message</span></em><span class="sig-paren">)</span><a class="headerlink" href="#source.exceptions.DTypeMismatchError" title="Permalink to this definition">¶</a></dt>
 <dd><p>Bases: <a class="reference internal" href="#source.exceptions.ExceptionWithMsg" title="source.exceptions.ExceptionWithMsg"><code class="xref py py-class docutils literal notranslate"><span class="pre">source.exceptions.ExceptionWithMsg</span></code></a></p>
+<p>Raised when the requests a join for two DataSets of incompatible data type.</p>
 </dd></dl>
 
 <dl class="py exception">
 <dt id="source.exceptions.ExceptionWithMsg">
 <em class="property">exception </em><code class="sig-prename descclassname">source.exceptions.</code><code class="sig-name descname">ExceptionWithMsg</code><span class="sig-paren">(</span><em class="sig-param"><span class="n">message</span></em><span class="sig-paren">)</span><a class="headerlink" href="#source.exceptions.ExceptionWithMsg" title="Permalink to this definition">¶</a></dt>
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">Exception</span></code></p>
+<p>Exception class with message attribute.</p>
+<p>Helpful for logging or notifying the user when handling an error.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters</dt>
+<dd class="field-odd"><p><strong>message</strong> (<em>str</em>) – The message text.</p>
+</dd>
+</dl>
 </dd></dl>
 
 <dl class="py exception">
 <dt id="source.exceptions.InactiveAPIException">
 <em class="property">exception </em><code class="sig-prename descclassname">source.exceptions.</code><code class="sig-name descname">InactiveAPIException</code><span class="sig-paren">(</span><em class="sig-param"><span class="n">message</span></em><span class="sig-paren">)</span><a class="headerlink" href="#source.exceptions.InactiveAPIException" title="Permalink to this definition">¶</a></dt>
 <dd><p>Bases: <a class="reference internal" href="#source.exceptions.ExceptionWithMsg" title="source.exceptions.ExceptionWithMsg"><code class="xref py py-class docutils literal notranslate"><span class="pre">source.exceptions.ExceptionWithMsg</span></code></a></p>
+<p>Raised when an inactive API is called.</p>
 </dd></dl>
 
 <dl class="py exception">
 <dt id="source.exceptions.STypeMismatchError">
 <em class="property">exception </em><code class="sig-prename descclassname">source.exceptions.</code><code class="sig-name descname">STypeMismatchError</code><span class="sig-paren">(</span><em class="sig-param"><span class="n">message</span></em><span class="sig-paren">)</span><a class="headerlink" href="#source.exceptions.STypeMismatchError" title="Permalink to this definition">¶</a></dt>
 <dd><p>Bases: <a class="reference internal" href="#source.exceptions.ExceptionWithMsg" title="source.exceptions.ExceptionWithMsg"><code class="xref py py-class docutils literal notranslate"><span class="pre">source.exceptions.ExceptionWithMsg</span></code></a></p>
+<p>Raised when the requests a join for two DataSets of incompatible sub-type.</p>
 </dd></dl>
 
 <dl class="py exception">
 <dt id="source.exceptions.UnknownDataSetFormatException">
 <em class="property">exception </em><code class="sig-prename descclassname">source.exceptions.</code><code class="sig-name descname">UnknownDataSetFormatException</code><span class="sig-paren">(</span><em class="sig-param"><span class="n">message</span></em><span class="sig-paren">)</span><a class="headerlink" href="#source.exceptions.UnknownDataSetFormatException" title="Permalink to this definition">¶</a></dt>
 <dd><p>Bases: <a class="reference internal" href="#source.exceptions.ExceptionWithMsg" title="source.exceptions.ExceptionWithMsg"><code class="xref py py-class docutils literal notranslate"><span class="pre">source.exceptions.ExceptionWithMsg</span></code></a></p>
+<p>Raised when a user requests that a DataSet
+be converted into an unknown format.</p>
 </dd></dl>
 
 </div>

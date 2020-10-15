@@ -1,6 +1,5 @@
 """
-data_set.py defines the DataSet class, as well as many constants involved
-in its use.
+Defines the DataSet class.
 """
 import json
 import pandas as pd
