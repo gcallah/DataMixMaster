@@ -1,6 +1,4 @@
 flask 
-flake8
-pytest
 flask-cors
 flask-restx
 requests
