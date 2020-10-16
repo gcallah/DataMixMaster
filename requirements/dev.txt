@@ -4,3 +4,4 @@ flake8
 pytest
 pytest-cov
 jupyter
+sphinx_rtd_theme
