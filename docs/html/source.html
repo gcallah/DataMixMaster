@@ -39,27 +39,72 @@
 </div>
 <div class="section" id="module-source.api">
 <span id="source-api-module"></span><h2>source.api module<a class="headerlink" href="#module-source.api" title="Permalink to this headline">¶</a></h2>
-<p>This file contains the code involved in fetching from an API.</p>
+<p>This module contains the code involved in fetching from an API.</p>
 <dl class="py function">
 <dt id="source.api.bld_url">
-<code class="sig-prename descclassname">source.api.</code><code class="sig-name descname">bld_url</code><span class="sig-paren">(</span><em class="sig-param"><span class="n">api</span></em><span class="sig-paren">)</span><a class="headerlink" href="#source.api.bld_url" title="Permalink to this definition">¶</a></dt>
-<dd><p>Build URL</p>
+<code class="sig-prename descclassname">source.api.</code><code class="sig-name descname">bld_url</code><span class="sig-paren">(</span><em class="sig-param"><span class="n">api</span><span class="p">:</span> <span class="n">dict</span></em><span class="sig-paren">)</span> &#x2192; str<a class="headerlink" href="#source.api.bld_url" title="Permalink to this definition">¶</a></dt>
+<dd><p>Build the URL for the API.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters</dt>
+<dd class="field-odd"><p><strong>api</strong> (<em>dict</em>) – The API to be called.</p>
+</dd>
+<dt class="field-even">Returns</dt>
+<dd class="field-even"><p><strong>url</strong> – The URL to be called, complete with query string.</p>
+</dd>
+<dt class="field-odd">Return type</dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
 </dd></dl>
 
 <dl class="py function">
 <dt id="source.api.call">
-<code class="sig-prename descclassname">source.api.</code><code class="sig-name descname">call</code><span class="sig-paren">(</span><em class="sig-param"><span class="n">api_id</span></em><span class="sig-paren">)</span><a class="headerlink" href="#source.api.call" title="Permalink to this definition">¶</a></dt>
-<dd></dd></dl>
+<code class="sig-prename descclassname">source.api.</code><code class="sig-name descname">call</code><span class="sig-paren">(</span><em class="sig-param"><span class="n">api_id</span><span class="p">:</span> <span class="n">int</span></em><span class="sig-paren">)</span> &#x2192; Tuple<span class="p">[</span>dict<span class="p">, </span>requests.models.Response<span class="p">]</span><a class="headerlink" href="#source.api.call" title="Permalink to this definition">¶</a></dt>
+<dd><p>Sends a request to the specified API.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters</dt>
+<dd class="field-odd"><p><strong>api_id</strong> (<em>int</em>) – The id of the API to call.</p>
+</dd>
+<dt class="field-even">Returns</dt>
+<dd class="field-even"><p><ul class="simple">
+<li><p><strong>api</strong> (<em>dict</em>) – The API from the DB.</p></li>
+<li><p><strong>response</strong> (<em>requests.models.Response</em>) – The API call’s response.</p></li>
+</ul>
+</p>
+</dd>
+</dl>
+</dd></dl>
 
 <dl class="py function">
 <dt id="source.api.get_api">
 <code class="sig-prename descclassname">source.api.</code><code class="sig-name descname">get_api</code><span class="sig-paren">(</span><em class="sig-param"><span class="n">api_id</span><span class="p">:</span> <span class="n">int</span></em><span class="sig-paren">)</span> &#x2192; dict<a class="headerlink" href="#source.api.get_api" title="Permalink to this definition">¶</a></dt>
-<dd></dd></dl>
+<dd><p>Get the API from the DB.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters</dt>
+<dd class="field-odd"><p><strong>api_id</strong> (<em>int</em>) – The id of the API in the DB.</p>
+</dd>
+<dt class="field-even">Returns</dt>
+<dd class="field-even"><p><strong>api</strong> – The API object from the DB.</p>
+</dd>
+<dt class="field-odd">Return type</dt>
+<dd class="field-odd"><p>dict</p>
+</dd>
+</dl>
+</dd></dl>
 
 <dl class="py function">
 <dt id="source.api.load_db">
-<code class="sig-prename descclassname">source.api.</code><code class="sig-name descname">load_db</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#source.api.load_db" title="Permalink to this definition">¶</a></dt>
-<dd></dd></dl>
+<code class="sig-prename descclassname">source.api.</code><code class="sig-name descname">load_db</code><span class="sig-paren">(</span><span class="sig-paren">)</span> &#x2192; dict<a class="headerlink" href="#source.api.load_db" title="Permalink to this definition">¶</a></dt>
+<dd><p>Loads and returns all the APIs in the DB.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns</dt>
+<dd class="field-odd"><p><strong>apis_db</strong> – All the APIs in the DB.</p>
+</dd>
+<dt class="field-even">Return type</dt>
+<dd class="field-even"><p>dict</p>
+</dd>
+</dl>
+</dd></dl>
 
 </div>
 <div class="section" id="module-source.api_endpoints">

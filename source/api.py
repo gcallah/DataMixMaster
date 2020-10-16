@@ -1,9 +1,12 @@
 """
-This file contains the code involved in fetching from an API.
+This module contains the code involved in fetching from an API.
 """
 import json
 import os
+from typing import Tuple
+
 import requests
+from requests.models import Response
 
 from source.exceptions import APINotFoundException, InactiveAPIException
 
@@ -18,7 +21,21 @@ URL = 'url'
 api_data = os.getenv("API_DATA", default="../data/APIs.json")
 
 
-def call(api_id):
+def call(api_id: int) -> Tuple[dict, Response]:
+    """Sends a request to the specified API.
+
+    Parameters
+    ----------
+    api_id : int
+        The id of the API to call.
+
+    Returns
+    -------
+    api : dict
+        The API from the DB.
+    response : requests.models.Response
+        The API call's response.
+    """
     api = get_api(api_id)
 
     method = api.get(METHOD, GET)
@@ -30,6 +47,19 @@ def call(api_id):
 
 
 def get_api(api_id: int) -> dict:
+    """
+    Get the API from the DB.
+
+    Parameters
+    ----------
+    api_id: int
+        The id of the API in the DB.
+
+    Returns
+    -------
+    api : dict
+        The API object from the DB.
+    """
     # we could keep apis_db open I believe...
     apis_db = load_db()
     api = apis_db.get(str(api_id))
@@ -43,14 +73,32 @@ def get_api(api_id: int) -> dict:
     return api
 
 
-def load_db():
+def load_db() -> dict:
+    """
+    Loads and returns all the APIs in the DB.
+
+    Returns
+    -------
+    apis_db : dict
+        All the APIs in the DB.
+    """
     file = open(api_data, "r")
     return json.loads(file.read())
 
 
-def bld_url(api):
+def bld_url(api: dict) -> str:
     """
-    Build URL
+    Build the URL for the API.
+
+    Parameters
+    ----------
+    api : dict
+        The API to be called.
+
+    Returns
+    -------
+    url : str
+        The URL to be called, complete with query string.
     """
     params = api.get(PARAMS, None)
     url = api[URL]
