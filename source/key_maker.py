@@ -15,6 +15,13 @@ class PrimaryKeyMaker:
     The DataSet's data type and sub-type determines how to find and
     format the primary key. Hence this class must be initialized with that
     information.
+
+    Parameters
+    ----------
+    dtype : str
+        The DataSet's data type.
+    stype : str
+        The DataSet's sub type.
     """
 
     def __init__(self,
@@ -29,7 +36,8 @@ class PrimaryKeyMaker:
         Find and format the DataFrame's primary key.
         """
         pk = self._find_pk(df)
-        return self._format_pk(df, pk)
+        df = self._format_pk(df, pk)
+        return self._set_index(df)
 
     def _find_pk(self,
                  df: pd.DataFrame) -> str:
@@ -159,16 +167,20 @@ class PrimaryKeyMaker:
         We rename the primary key to a common name to easily
         merge DataFrames later on.
         """
-        if self.dtype in (TIME_SERIES, AGE):
-            common_pk_nm = TYPE_TO_PRIMARY_KEY[(self.dtype, self.stype[1])]
-        else:
-            common_pk_nm = TYPE_TO_PRIMARY_KEY[(self.dtype, self.stype)]
+        common_pk_nm = self._get_common_pk_nm()
 
         df = df.rename(columns={pk: common_pk_nm})
 
         self._cast_pk_type(df, common_pk_nm)
 
         return df
+
+    def _get_common_pk_nm(self):
+        if self.dtype in (TIME_SERIES, AGE):
+            common_pk_nm = TYPE_TO_PRIMARY_KEY[(self.dtype, self.stype[1])]
+        else:
+            common_pk_nm = TYPE_TO_PRIMARY_KEY[(self.dtype, self.stype)]
+        return common_pk_nm
 
     def _cast_pk_type(self,
                       df: pd.DataFrame,
@@ -178,3 +190,12 @@ class PrimaryKeyMaker:
         """
         if self.dtype == TIME_SERIES:
             df[common_pk_nm] = df[common_pk_nm].astype('datetime64[ns]')
+
+    def _set_index(self, df):
+        common_pk_nm = self._get_common_pk_nm()
+        df = df.set_index(common_pk_nm)
+
+        if self.dtype == TIME_SERIES:
+            df.index = pd.to_datetime(df.index)
+
+        return df

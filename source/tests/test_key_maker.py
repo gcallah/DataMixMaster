@@ -3,7 +3,7 @@ Tests for the key_maker.py file.
 """
 import pandas as pd
 
-from source.common import TIME_SERIES, DAILY, GEOGRAPHIC, POSTAL_CODE, DATE
+from source.common import TIME_SERIES, DAILY, GEOGRAPHIC, POSTAL_CODE
 from source.key_maker import PrimaryKeyMaker
 
 
@@ -12,9 +12,7 @@ def test_time_series_daily_pk():
     Test that we can correctly pick out a daily time series from a pandas
     DataFrame.
     """
-    correct_series = pd.Series(
-        pd.date_range(start='1/1/2020', periods=10, freq='D')
-    )
+    correct_index = pd.date_range(start='1/1/2020', periods=10, freq='D')
 
     df = pd.DataFrame({
         'A': pd.Timestamp('20200101'),
@@ -25,7 +23,7 @@ def test_time_series_daily_pk():
               'fred', 'gel', 'hermes', 'iseult', 'john'],
         'F': None,
         'G': pd.date_range(start='1/1/2020', periods=10, freq='2D'),
-        'H': correct_series
+        'H': pd.Series(correct_index)
     })
 
     df = PrimaryKeyMaker(
@@ -33,7 +31,9 @@ def test_time_series_daily_pk():
         stype='1' + DAILY
     ).set_pk(df)
 
-    assert df[DATE].equals(correct_series)
+    print(df.index)
+
+    assert df.index.equals(correct_index)
 
 
 def test_time_series_every_other_day_pk():
@@ -41,9 +41,7 @@ def test_time_series_every_other_day_pk():
     Test that we can correctly pick out an every-other-day time series from a
     pandas DataFrame.
     """
-    correct_series = pd.Series(
-        pd.date_range(start='1/1/2020', periods=10, freq='2D')
-    )
+    correct_index = pd.date_range(start='1/1/2020', periods=10, freq='2D')
 
     df = pd.DataFrame({
         'A': pd.Timestamp('20200101'),
@@ -54,7 +52,7 @@ def test_time_series_every_other_day_pk():
               'fred', 'gel', 'hermes', 'iseult', 'john'],
         'F': None,
         'G': pd.date_range(start='1/1/2020', periods=10, freq='D'),
-        'H': correct_series
+        'H': pd.Series(correct_index)
     })
 
     df = PrimaryKeyMaker(
@@ -62,7 +60,7 @@ def test_time_series_every_other_day_pk():
         stype='2' + DAILY
     ).set_pk(df)
 
-    assert df[DATE].equals(correct_series)
+    assert df.index.equals(correct_index)
 
 
 def test_geographic_postal_code_pk():
@@ -70,7 +68,7 @@ def test_geographic_postal_code_pk():
     Test that we can correctly pick out a postal code column from a
     pandas DataFrame.
     """
-    correct_series = pd.Series(
+    correct_index = pd.Index(
         ['11000', '11001', '11002', '11003', '11004',
          '11005', '11006', '11007', '11008', '11010']
     )
@@ -86,7 +84,7 @@ def test_geographic_postal_code_pk():
         # The following has a repeated entry. So it cannot be a pk
         'G': ['11000', '11000', '11002', '11003', '11004',
               '11005', '11006', '11007', '11008', '11010'],
-        'H': correct_series
+        'H': pd.Series(correct_index)
     })
 
     df = PrimaryKeyMaker(
@@ -94,4 +92,4 @@ def test_geographic_postal_code_pk():
         stype=POSTAL_CODE
     ).set_pk(df)
 
-    assert df[POSTAL_CODE].equals(correct_series)
+    assert df.index.equals(correct_index)

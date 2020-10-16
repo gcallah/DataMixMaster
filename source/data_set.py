@@ -221,7 +221,8 @@ class DataSet(object):
         df = self.data.copy(deep=True)
         if self.dtype == TIME_SERIES:
             date_format = TYPE_TO_DATE_FORMAT[(self.dtype, self.stype[1])]
-            df['date'] = df['date'].dt.strftime(date_format)
+            df.index = df.index.strftime(date_format)
+
         return df.to_dict('list')
 
     def to_csv(self) -> str:
@@ -231,4 +232,8 @@ class DataSet(object):
         str
             Returns our DataSet's data as a csv-formatted string.
         """
+        if self.dtype == TIME_SERIES:
+            date_format = TYPE_TO_DATE_FORMAT[(self.dtype, self.stype[1])]
+            self.data.index = self.data.index.strftime(date_format)
+
         return self.data.to_csv()
