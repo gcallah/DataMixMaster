@@ -307,9 +307,109 @@ Simple join should return message if they can’t be so joined.</p>
 <dd></dd></dl>
 
 </div>
-<div class="section" id="module-source.constants">
-<span id="source-constants-module"></span><h2>source.constants module<a class="headerlink" href="#module-source.constants" title="Permalink to this headline">¶</a></h2>
-<p>Contains the program’s constants.</p>
+<div class="section" id="module-source.common">
+<span id="source-common-module"></span><h2>source.common module<a class="headerlink" href="#module-source.common" title="Permalink to this headline">¶</a></h2>
+<p>Constants that are used throughout the program.</p>
+<dl class="py attribute">
+<dt id="source.common.TIME_SERIES">
+<code class="sig-prename descclassname">source.common.</code><code class="sig-name descname">TIME_SERIES</code><a class="headerlink" href="#source.common.TIME_SERIES" title="Permalink to this definition">¶</a></dt>
+<dd><p>A dtype.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type</dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt id="source.common.GEOGRAPHIC">
+<code class="sig-prename descclassname">source.common.</code><code class="sig-name descname">GEOGRAPHIC</code><a class="headerlink" href="#source.common.GEOGRAPHIC" title="Permalink to this definition">¶</a></dt>
+<dd><p>A dtype.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type</dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt id="source.common.AGE">
+<code class="sig-prename descclassname">source.common.</code><code class="sig-name descname">AGE</code><a class="headerlink" href="#source.common.AGE" title="Permalink to this definition">¶</a></dt>
+<dd><p>A dtype.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type</dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt id="source.common.DAILY">
+<code class="sig-prename descclassname">source.common.</code><code class="sig-name descname">DAILY</code><a class="headerlink" href="#source.common.DAILY" title="Permalink to this definition">¶</a></dt>
+<dd><p>A time series stype.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type</dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt id="source.common.MONTHLY">
+<code class="sig-prename descclassname">source.common.</code><code class="sig-name descname">MONTHLY</code><a class="headerlink" href="#source.common.MONTHLY" title="Permalink to this definition">¶</a></dt>
+<dd><p>A time series stype.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type</dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt id="source.common.YEARLY">
+<code class="sig-prename descclassname">source.common.</code><code class="sig-name descname">YEARLY</code><a class="headerlink" href="#source.common.YEARLY" title="Permalink to this definition">¶</a></dt>
+<dd><p>A time series stype.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type</dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt id="source.common.POSTAL_CODE">
+<code class="sig-prename descclassname">source.common.</code><code class="sig-name descname">POSTAL_CODE</code><a class="headerlink" href="#source.common.POSTAL_CODE" title="Permalink to this definition">¶</a></dt>
+<dd><p>A geographic stype. Also the standard primary key name for postal codes.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type</dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt id="source.common.DATE">
+<code class="sig-prename descclassname">source.common.</code><code class="sig-name descname">DATE</code><a class="headerlink" href="#source.common.DATE" title="Permalink to this definition">¶</a></dt>
+<dd><p>The standard primary key name for yearly, monthly, and daily time series.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type</dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt id="source.common.TYPE_TO_PRIMARY_KEY">
+<code class="sig-prename descclassname">source.common.</code><code class="sig-name descname">TYPE_TO_PRIMARY_KEY</code><a class="headerlink" href="#source.common.TYPE_TO_PRIMARY_KEY" title="Permalink to this definition">¶</a></dt>
+<dd><p>Maps a (dtype, stype) tuple to the standard primary key name
+for that dtype and stype</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type</dt>
+<dd class="field-odd"><p>dict</p>
+</dd>
+</dl>
+</dd></dl>
+
 </div>
 <div class="section" id="module-source.data_set">
 <span id="source-data-set-module"></span><h2>source.data_set module<a class="headerlink" href="#module-source.data_set" title="Permalink to this headline">¶</a></h2>

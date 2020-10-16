@@ -5,7 +5,7 @@ primary keys to our pandas DataFrames.
 import numpy as np
 import pandas as pd
 
-from source.constants import TIME_SERIES, GEOGRAPHIC, AGE, TYPE_TO_PRIMARY_KEY
+from source.common import TIME_SERIES, GEOGRAPHIC, AGE, TYPE_TO_PRIMARY_KEY
 
 
 class PrimaryKeyMaker:

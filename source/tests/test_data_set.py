@@ -2,8 +2,7 @@
 This file contains the tests for the DataSet class.
 """
 
-from source.data_set import DataSet
-from source.constants import NAME
+from source.data_set import DataSet, NAME
 
 
 def test_to_json():

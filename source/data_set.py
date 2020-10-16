@@ -5,11 +5,28 @@ import json
 import pandas as pd
 
 from source.api import call
-from source.constants import NAME, DESCR, DTYPE, STYPE, API_RESP_HDRS, \
-    OUR_HDRS, COL_NAMES, DATA, TIME_SERIES, TYPE_TO_DATE_FORMAT
+from source.common import TIME_SERIES, DAILY, MONTHLY, YEARLY
 from source.exceptions import UnknownDataSetFormatException
 from source.response_parser import ResponseParser
 from source.key_maker import PrimaryKeyMaker
+
+
+# DataSet fields
+NAME = 'name'
+DESCR = 'descr'
+DTYPE = 'dtype'
+STYPE = 'stype'
+API_RESP_HDRS = 'api_resp_hdrs'
+OUR_HDRS = 'our_hdrs'
+COL_NAMES = 'col_names'
+DATA = 'data'
+
+
+TYPE_TO_DATE_FORMAT = {
+    (TIME_SERIES, DAILY): '%Y-%m-%d',
+    (TIME_SERIES, MONTHLY): '%Y-%m',
+    (TIME_SERIES, YEARLY): '%Y'
+}
 
 
 class DataSet(object):

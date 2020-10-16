@@ -3,7 +3,7 @@ Tests for the key_maker.py file.
 """
 import pandas as pd
 
-from source.constants import TIME_SERIES, DAILY, GEOGRAPHIC, POSTAL_CODE, DATE
+from source.common import TIME_SERIES, DAILY, GEOGRAPHIC, POSTAL_CODE, DATE
 from source.key_maker import PrimaryKeyMaker
 
 

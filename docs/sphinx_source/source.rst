@@ -20,10 +20,10 @@ source.api\_endpoints module
    :undoc-members:
    :show-inheritance:
 
-source.constants module
------------------------
+source.common module
+--------------------
 
-.. automodule:: source.constants
+.. automodule:: source.common
    :members:
    :undoc-members:
    :show-inheritance:

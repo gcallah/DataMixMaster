@@ -6,10 +6,20 @@ into pandas DataFrames.
 import pandas as pd
 from requests.models import Response
 
-from source.constants import COL_HDR_PATH, COL_HDR_KIND, DATA_PATH,\
-    DATA_KIND, KEY, VALUE, SEPARATE_LIST, FIRST_DATA_ELEMENT,\
-    SUBSEQUENT_DATA_ELEMENTS
 from source.exceptions import APIConfigurationException
+
+
+# Labels indicating the structure of an API's response JSON.
+COL_HDR_PATH = 'col_hdr_path'
+COL_HDR_KIND = 'col_hdr_kind'
+DATA_PATH = 'data_path'
+DATA_KIND = 'data_kind'
+
+KEY = 'key'
+VALUE = 'value'
+SEPARATE_LIST = 'separate list'
+FIRST_DATA_ELEMENT = 'first data element'
+SUBSEQUENT_DATA_ELEMENTS = 'subsequent data elements'
 
 
 class ResponseParser:

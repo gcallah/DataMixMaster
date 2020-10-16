@@ -3,10 +3,10 @@ from unittest.mock import Mock
 import pytest
 import pandas as pd
 
-from source.constants import TIME_SERIES, KEY, VALUE, FIRST_DATA_ELEMENT, \
-    SUBSEQUENT_DATA_ELEMENTS, SEPARATE_LIST
+from source.common import TIME_SERIES
 from source.exceptions import APIConfigurationException
-from source.response_parser import _ColGetter, ResponseParser
+from source.response_parser import _ColGetter, ResponseParser, KEY, VALUE, \
+    SEPARATE_LIST, FIRST_DATA_ELEMENT, SUBSEQUENT_DATA_ELEMENTS
 
 
 def test_get_cols_from_keys():
