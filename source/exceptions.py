@@ -57,6 +57,13 @@ class STypeMismatchError(ExceptionWithMsg):
 
 class APIConfigurationException(ExceptionWithMsg):
     """
-    Used when the API configuration leads to some error.
+    Raised when the API configuration leads to some error.
+    """
+    pass
+
+
+class JoinSpecificationException(ExceptionWithMsg):
+    """
+    Raised when the join specification leads to some error.
     """
     pass

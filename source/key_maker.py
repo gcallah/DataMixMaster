@@ -5,7 +5,42 @@ primary keys to our pandas DataFrames.
 import numpy as np
 import pandas as pd
 
-from source.common import TIME_SERIES, GEOGRAPHIC, AGE, TYPE_TO_PRIMARY_KEY
+from source.common import TIME_SERIES, GEOGRAPHIC, AGE, DAILY, MONTHLY, \
+    YEARLY, POSTAL_CODE
+
+
+def get_common_pk_nm(dtype: str, stype: str) -> str:
+    """
+    Returns the common primary key name for a DataSet of the given type.
+
+    Parameters
+    ----------
+    dtype : str
+        the datatype
+    stype : str
+        the subtype
+
+    Returns
+    -------
+    str
+        The common name of the DataSet's primary key.
+    """
+    #  a dict mapping (dtype, stype) to the standard API primary key name
+    #   for that dtype and stype
+    type_to_primary_key = {
+        (TIME_SERIES, DAILY): 'date',
+        (TIME_SERIES, MONTHLY): 'date',
+        (TIME_SERIES, YEARLY): 'date',
+        (GEOGRAPHIC, POSTAL_CODE): POSTAL_CODE,
+        (AGE, YEARLY): AGE
+    }
+
+    if dtype in (TIME_SERIES, AGE):
+        common_pk_nm = type_to_primary_key[(dtype, stype[1])]
+    else:
+        common_pk_nm = type_to_primary_key[(dtype, stype)]
+
+    return common_pk_nm
 
 
 class PrimaryKeyMaker:
@@ -167,20 +202,13 @@ class PrimaryKeyMaker:
         We rename the primary key to a common name to easily
         merge DataFrames later on.
         """
-        common_pk_nm = self._get_common_pk_nm()
+        common_pk_nm = get_common_pk_nm(self.dtype, self.stype)
 
         df = df.rename(columns={pk: common_pk_nm})
 
         self._cast_pk_type(df, common_pk_nm)
 
         return df
-
-    def _get_common_pk_nm(self):
-        if self.dtype in (TIME_SERIES, AGE):
-            common_pk_nm = TYPE_TO_PRIMARY_KEY[(self.dtype, self.stype[1])]
-        else:
-            common_pk_nm = TYPE_TO_PRIMARY_KEY[(self.dtype, self.stype)]
-        return common_pk_nm
 
     def _cast_pk_type(self,
                       df: pd.DataFrame,
@@ -192,7 +220,7 @@ class PrimaryKeyMaker:
             df[common_pk_nm] = df[common_pk_nm].astype('datetime64[ns]')
 
     def _set_index(self, df):
-        common_pk_nm = self._get_common_pk_nm()
+        common_pk_nm = get_common_pk_nm(self.dtype, self.stype)
         df = df.set_index(common_pk_nm)
 
         if self.dtype == TIME_SERIES:

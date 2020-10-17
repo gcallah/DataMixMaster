@@ -5,3 +5,4 @@ pytest
 pytest-cov
 jupyter
 sphinx_rtd_theme
+pyyaml

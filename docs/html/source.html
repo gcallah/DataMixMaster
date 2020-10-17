@@ -361,7 +361,7 @@ This serves as a simple “pass through” for external APIs.</p>
 <dt id="source.api_endpoints.Home">
 <em class="property">class </em><code class="sig-prename descclassname">source.api_endpoints.</code><code class="sig-name descname">Home</code><span class="sig-paren">(</span><em class="sig-param"><span class="n">api</span><span class="o">=</span><span class="default_value">None</span></em>, <em class="sig-param"><span class="o">*</span><span class="n">args</span></em>, <em class="sig-param"><span class="o">**</span><span class="n">kwargs</span></em><span class="sig-paren">)</span><a class="headerlink" href="#source.api_endpoints.Home" title="Permalink to this definition">¶</a></dt>
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">flask_restx.resource.Resource</span></code></p>
-<p>This gets us our home page… should we have one?</p>
+<p>This gets us our home page.</p>
 <dl class="py attribute">
 <dt id="source.api_endpoints.Home.endpoint">
 <code class="sig-name descname">endpoint</code><em class="property"> = 'home'</em><a class="headerlink" href="#source.api_endpoints.Home.endpoint" title="Permalink to this definition">¶</a></dt>
@@ -411,36 +411,6 @@ Simple join should return message if they can’t be so joined.</p>
 <dd></dd></dl>
 
 </dd></dl>
-
-<dl class="py function">
-<dt id="source.api_endpoints.handle_api_not_found">
-<code class="sig-prename descclassname">source.api_endpoints.</code><code class="sig-name descname">handle_api_not_found</code><span class="sig-paren">(</span><em class="sig-param"><span class="n">error</span></em><span class="sig-paren">)</span><a class="headerlink" href="#source.api_endpoints.handle_api_not_found" title="Permalink to this definition">¶</a></dt>
-<dd></dd></dl>
-
-<dl class="py function">
-<dt id="source.api_endpoints.handle_dtype_mismatch">
-<code class="sig-prename descclassname">source.api_endpoints.</code><code class="sig-name descname">handle_dtype_mismatch</code><span class="sig-paren">(</span><em class="sig-param"><span class="n">error</span></em><span class="sig-paren">)</span><a class="headerlink" href="#source.api_endpoints.handle_dtype_mismatch" title="Permalink to this definition">¶</a></dt>
-<dd></dd></dl>
-
-<dl class="py function">
-<dt id="source.api_endpoints.handle_inactive_api_exception">
-<code class="sig-prename descclassname">source.api_endpoints.</code><code class="sig-name descname">handle_inactive_api_exception</code><span class="sig-paren">(</span><em class="sig-param"><span class="n">error</span></em><span class="sig-paren">)</span><a class="headerlink" href="#source.api_endpoints.handle_inactive_api_exception" title="Permalink to this definition">¶</a></dt>
-<dd></dd></dl>
-
-<dl class="py function">
-<dt id="source.api_endpoints.handle_insufficient_api_configuration_excpetion">
-<code class="sig-prename descclassname">source.api_endpoints.</code><code class="sig-name descname">handle_insufficient_api_configuration_excpetion</code><span class="sig-paren">(</span><em class="sig-param"><span class="n">error</span></em><span class="sig-paren">)</span><a class="headerlink" href="#source.api_endpoints.handle_insufficient_api_configuration_excpetion" title="Permalink to this definition">¶</a></dt>
-<dd></dd></dl>
-
-<dl class="py function">
-<dt id="source.api_endpoints.handle_stype_mismatch">
-<code class="sig-prename descclassname">source.api_endpoints.</code><code class="sig-name descname">handle_stype_mismatch</code><span class="sig-paren">(</span><em class="sig-param"><span class="n">error</span></em><span class="sig-paren">)</span><a class="headerlink" href="#source.api_endpoints.handle_stype_mismatch" title="Permalink to this definition">¶</a></dt>
-<dd></dd></dl>
-
-<dl class="py function">
-<dt id="source.api_endpoints.handle_unknown_data_set_format">
-<code class="sig-prename descclassname">source.api_endpoints.</code><code class="sig-name descname">handle_unknown_data_set_format</code><span class="sig-paren">(</span><em class="sig-param"><span class="n">error</span></em><span class="sig-paren">)</span><a class="headerlink" href="#source.api_endpoints.handle_unknown_data_set_format" title="Permalink to this definition">¶</a></dt>
-<dd></dd></dl>
 
 </div>
 <div class="section" id="module-source.common">
@@ -519,29 +489,6 @@ Simple join should return message if they can’t be so joined.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Type</dt>
 <dd class="field-odd"><p>str</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py attribute">
-<dt id="source.common.DATE">
-<code class="sig-prename descclassname">source.common.</code><code class="sig-name descname">DATE</code><a class="headerlink" href="#source.common.DATE" title="Permalink to this definition">¶</a></dt>
-<dd><p>The standard primary key name for yearly, monthly, and daily time series.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Type</dt>
-<dd class="field-odd"><p>str</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py attribute">
-<dt id="source.common.TYPE_TO_PRIMARY_KEY">
-<code class="sig-prename descclassname">source.common.</code><code class="sig-name descname">TYPE_TO_PRIMARY_KEY</code><a class="headerlink" href="#source.common.TYPE_TO_PRIMARY_KEY" title="Permalink to this definition">¶</a></dt>
-<dd><p>Maps a (dtype, stype) tuple to the standard primary key name
-for that dtype and stype</p>
-<dl class="field-list simple">
-<dt class="field-odd">Type</dt>
-<dd class="field-odd"><p>dict</p>
 </dd>
 </dl>
 </dd></dl>
@@ -672,7 +619,7 @@ interface here.</p>
 <dt id="source.exceptions.APIConfigurationException">
 <em class="property">exception </em><code class="sig-prename descclassname">source.exceptions.</code><code class="sig-name descname">APIConfigurationException</code><span class="sig-paren">(</span><em class="sig-param"><span class="n">message</span></em><span class="sig-paren">)</span><a class="headerlink" href="#source.exceptions.APIConfigurationException" title="Permalink to this definition">¶</a></dt>
 <dd><p>Bases: <a class="reference internal" href="#source.exceptions.ExceptionWithMsg" title="source.exceptions.ExceptionWithMsg"><code class="xref py py-class docutils literal notranslate"><span class="pre">source.exceptions.ExceptionWithMsg</span></code></a></p>
-<p>Used when the API configuration leads to some error.</p>
+<p>Raised when the API configuration leads to some error.</p>
 </dd></dl>
 
 <dl class="py exception">
@@ -710,6 +657,13 @@ interface here.</p>
 </dd></dl>
 
 <dl class="py exception">
+<dt id="source.exceptions.JoinSpecificationException">
+<em class="property">exception </em><code class="sig-prename descclassname">source.exceptions.</code><code class="sig-name descname">JoinSpecificationException</code><span class="sig-paren">(</span><em class="sig-param"><span class="n">message</span></em><span class="sig-paren">)</span><a class="headerlink" href="#source.exceptions.JoinSpecificationException" title="Permalink to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference internal" href="#source.exceptions.ExceptionWithMsg" title="source.exceptions.ExceptionWithMsg"><code class="xref py py-class docutils literal notranslate"><span class="pre">source.exceptions.ExceptionWithMsg</span></code></a></p>
+<p>Raised when the join specification leads to some error.</p>
+</dd></dl>
+
+<dl class="py exception">
 <dt id="source.exceptions.STypeMismatchError">
 <em class="property">exception </em><code class="sig-prename descclassname">source.exceptions.</code><code class="sig-name descname">STypeMismatchError</code><span class="sig-paren">(</span><em class="sig-param"><span class="n">message</span></em><span class="sig-paren">)</span><a class="headerlink" href="#source.exceptions.STypeMismatchError" title="Permalink to this definition">¶</a></dt>
 <dd><p>Bases: <a class="reference internal" href="#source.exceptions.ExceptionWithMsg" title="source.exceptions.ExceptionWithMsg"><code class="xref py py-class docutils literal notranslate"><span class="pre">source.exceptions.ExceptionWithMsg</span></code></a></p>
@@ -729,21 +683,38 @@ be converted into an unknown format.</p>
 <span id="source-join-module"></span><h2>source.join module<a class="headerlink" href="#module-source.join" title="Permalink to this headline">¶</a></h2>
 <p>Methods for joining two datasets.</p>
 <dl class="py function">
-<dt id="source.join.simple_join">
-<code class="sig-prename descclassname">source.join.</code><code class="sig-name descname">simple_join</code><span class="sig-paren">(</span><em class="sig-param"><span class="n">ds1</span><span class="p">:</span> <span class="n"><a class="reference internal" href="#source.data_set.DataSet" title="source.data_set.DataSet">source.data_set.DataSet</a></span></em>, <em class="sig-param"><span class="n">ds2</span><span class="p">:</span> <span class="n"><a class="reference internal" href="#source.data_set.DataSet" title="source.data_set.DataSet">source.data_set.DataSet</a></span></em><span class="sig-paren">)</span> &#x2192; <a class="reference internal" href="#source.data_set.DataSet" title="source.data_set.DataSet">source.data_set.DataSet</a><a class="headerlink" href="#source.join.simple_join" title="Permalink to this definition">¶</a></dt>
-<dd><p>Joins two datasets of like dtype and stype.</p>
+<dt id="source.join.join">
+<code class="sig-prename descclassname">source.join.</code><code class="sig-name descname">join</code><span class="sig-paren">(</span><em class="sig-param"><span class="n">yaml_spec</span><span class="p">:</span> <span class="n">str</span></em><span class="sig-paren">)</span> &#x2192; <a class="reference internal" href="#source.data_set.DataSet" title="source.data_set.DataSet">source.data_set.DataSet</a><a class="headerlink" href="#source.join.join" title="Permalink to this definition">¶</a></dt>
+<dd><p>Joins DataSets according to the yaml join specification.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters</dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>ds1</strong> (<a class="reference internal" href="#source.data_set.DataSet" title="source.data_set.DataSet"><em>DataSet</em></a>) – One of the DataSets to be joined.</p></li>
-<li><p><strong>ds2</strong> (<a class="reference internal" href="#source.data_set.DataSet" title="source.data_set.DataSet"><em>DataSet</em></a>) – The other DataSet to be joined.</p></li>
-</ul>
+<dd class="field-odd"><p><strong>yaml_spec</strong> – A yaml string that describes the join to take place.</p>
 </dd>
 <dt class="field-even">Returns</dt>
 <dd class="field-even"><p>A new DataSet resulting from the join.</p>
 </dd>
 <dt class="field-odd">Return type</dt>
 <dd class="field-odd"><p><a class="reference internal" href="#source.data_set.DataSet" title="source.data_set.DataSet">DataSet</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt id="source.join.simple_join_spec">
+<code class="sig-prename descclassname">source.join.</code><code class="sig-name descname">simple_join_spec</code><span class="sig-paren">(</span><em class="sig-param"><span class="n">api1_id</span><span class="p">:</span> <span class="n">int</span></em>, <em class="sig-param"><span class="n">api2_id</span><span class="p">:</span> <span class="n">int</span></em><span class="sig-paren">)</span> &#x2192; str<a class="headerlink" href="#source.join.simple_join_spec" title="Permalink to this definition">¶</a></dt>
+<dd><p>Returns a YAML string specifying how the simple join is to happen.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters</dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>api1_id</strong> – The id of an API to be joined.</p></li>
+<li><p><strong>api2_id</strong> – The id of another API to be joined.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns</dt>
+<dd class="field-even"><p>A string which contains the YAML-encoded join specification.</p>
+</dd>
+<dt class="field-odd">Return type</dt>
+<dd class="field-odd"><p>str</p>
 </dd>
 </dl>
 </dd></dl>
@@ -775,6 +746,26 @@ information.</p>
 <dd><p>Find and format the DataFrame’s primary key.</p>
 </dd></dl>
 
+</dd></dl>
+
+<dl class="py function">
+<dt id="source.key_maker.get_common_pk_nm">
+<code class="sig-prename descclassname">source.key_maker.</code><code class="sig-name descname">get_common_pk_nm</code><span class="sig-paren">(</span><em class="sig-param"><span class="n">dtype</span><span class="p">:</span> <span class="n">str</span></em>, <em class="sig-param"><span class="n">stype</span><span class="p">:</span> <span class="n">str</span></em><span class="sig-paren">)</span> &#x2192; str<a class="headerlink" href="#source.key_maker.get_common_pk_nm" title="Permalink to this definition">¶</a></dt>
+<dd><p>Returns the common primary key name for a DataSet of the given type.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters</dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>dtype</strong> (<em>str</em>) – the datatype</p></li>
+<li><p><strong>stype</strong> (<em>str</em>) – the subtype</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns</dt>
+<dd class="field-even"><p>The common name of the DataSet’s primary key.</p>
+</dd>
+<dt class="field-odd">Return type</dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
 </dd></dl>
 
 </div>
