@@ -7,6 +7,7 @@ from http.client import OK, NOT_FOUND, FORBIDDEN, INTERNAL_SERVER_ERROR,\
 from flask import Flask, render_template, request, Response
 from flask_cors import CORS
 from flask_restx import Resource, Api
+from werkzeug.routing import Rule
 
 from source.api import load_db
 from source.data_set import DataSet
@@ -36,6 +37,9 @@ class Hello(Resource):
     A simple endpoint to ping and see if the server is running.
     """
     def get(self):
+        """
+        Responds with {"message": "Hello, World!"}
+        """
         return {"message": "Hello, World!"}
 
 
@@ -44,17 +48,44 @@ class Endpoints(Resource):
     """
     This endpoint lists all of our endpoints.
     """
+
     def get(self):
         """
-        List our endpoints.
+        List our endpoints and their documentation.
         """
-        # app.url_map.iter_rules() gives us two "/"s urls
-        # so we get rid of the duplicated urls first
-        eps = set(rule.rule for rule in app.url_map.iter_rules())
-        eps = list(eps)
-        eps = sorted(eps)
+        invalid_rules = [
+            "/",
+            "/swagger.json",
+            "/swaggerui/<path:filename>",
+            "/static/<path:filename>"
+        ]
 
-        return {ENDPOINT_STR: eps}
+        rules = list(rule for rule in app.url_map.iter_rules())
+        rules = filter(lambda r: r.rule not in invalid_rules, rules)
+
+        endpoints = dict()
+        for rule in rules:
+            endpoints[rule.rule] = self._rule_docs(rule)
+
+        return {ENDPOINT_STR: endpoints}
+
+    @staticmethod
+    def _rule_docs(rule: Rule):
+        """
+        For the given rule, assemble all supported HTTP methods and their
+        documentation.
+        """
+        rule_class = app.view_functions[rule.endpoint].view_class
+        methods = list(app.view_functions[rule.endpoint].methods)
+        methods = map(lambda x: x.lower(), methods)
+
+        method_dict = {}
+        for m in methods:
+            rule_func = getattr(rule_class, m)
+            doc = rule_func.__doc__.strip() if rule_func.__doc__ else None
+            method_dict[m] = doc
+
+        return method_dict
 
 
 @app_api.route('/APIs')
@@ -63,6 +94,9 @@ class APIs(Resource):
     This endpoint lists all available external APIs.
     """
     def get(self):
+        """
+        Responds with information on all active APIs.
+        """
         try:
             apis = load_db()
             active_apis = {id_: api for id_, api in apis.items()
@@ -108,6 +142,9 @@ class SimpleJoin(Resource):
     Simple join should return message if they can't be so joined.
     """
     def get(self):
+        """
+        Joins two APIs of like dtype and stype and returns the result.
+        """
         api1_id = request.args.get('api1_id')
         api2_id = request.args.get('api2_id')
 
@@ -134,6 +171,9 @@ class Home(Resource):
     This gets us our home page.
     """
     def get(self):
+        """
+        Responds with our home page.
+        """
         return render_template('index.html')
 
 

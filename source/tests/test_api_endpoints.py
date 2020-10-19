@@ -22,11 +22,11 @@ def test_endpoints(client):
     """
     resp = client.get('/endpoints')
     resp_json = resp.get_json()
-    endpoints = ['/', '/API/<int:api_id>', '/APIs', '/Home', '/endpoints',
-                 '/hello', '/simplejoin', '/static/<path:filename>',
-                 '/swagger.json', '/swaggerui/<path:filename>']
+    endpoints = ['/API/<int:api_id>', '/APIs', '/Home', '/endpoints',
+                 '/hello', '/simplejoin']
 
-    assert resp_json[ENDPOINT_STR] == endpoints
+    for ep in endpoints:
+        assert ep in resp_json[ENDPOINT_STR]
 
 
 def test_home(client):
