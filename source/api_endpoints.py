@@ -11,13 +11,15 @@ from werkzeug.routing import Rule
 
 from source.api import load_db
 from source.data_set import DataSet
-from source.join import join, simple_join_spec
+from source.join import join
 
 from source.exceptions import (
     APINotFoundException, DTypeMismatchError, STypeMismatchError,
     InactiveAPIException, APIConfigurationException,
-    UnknownDataSetFormatException, JoinSpecificationException
+    UnknownDataSetFormatException, JoinSpecificationException,
+    JoinRequestException
 )
+from source.spec import add_apis_to_spec, get_spec_from_file
 
 app = Flask(__name__)
 app.config['ERROR_404_HELP'] = False
@@ -133,23 +135,35 @@ class API(Resource):
             return {"message": f"Unknown fmt: {fmt}"}, BAD_REQUEST
 
 
-@app_api.route('/simplejoin')
-@app_api.doc(params={'api1_id': 'An API ID', 'api2_id': 'Another API ID',
-                     'fmt': '"json" or "csv" (defaults to "json")'})
-class SimpleJoin(Resource):
+@app_api.route('/join')
+class Join(Resource):
     """
     Join two APIs on a key.
     Simple join should return message if they can't be so joined.
     """
+
+    @app_api.doc(params={'api1_id': 'An API ID', 'api2_id': 'Another API ID',
+                         'fmt': '"json" or "csv" (defaults to "json")',
+                         'spec': 'the name of the join spec yaml file'})
     def get(self):
         """
         Joins two APIs of like dtype and stype and returns the result.
         """
+        spec_file_nm = request.args.get('spec')
+        spec = get_spec_from_file(spec_file_nm)
+
         api1_id = request.args.get('api1_id')
         api2_id = request.args.get('api2_id')
 
-        join_spec = simple_join_spec(api1_id, api2_id)
-        joined_ds = join(join_spec)
+        if api1_id and api2_id:
+            spec = add_apis_to_spec(spec, api1_id, api2_id)
+        elif (api1_id and not api2_id) or (not api1_id and api2_id):
+            raise JoinRequestException(
+                "Must provide either two api ids "
+                "or both api ids need to be present "
+                "in the join specification yaml.")
+
+        joined_ds = join(spec)
 
         fmt = request.args.get('fmt', 'json')
         if fmt == 'json':
@@ -210,6 +224,11 @@ def _handle_insufficient_api_configuration_excpetion(error):
 @app_api.errorhandler(JoinSpecificationException)
 def _handle_join_specification_exception(error):
     return {'message': error.message}, INTERNAL_SERVER_ERROR
+
+
+@app_api.errorhandler(JoinRequestException)
+def _handle_join_request_exception(error):
+    return {'message': error.message}, BAD_REQUEST
 
 
 if __name__ == "__main__":

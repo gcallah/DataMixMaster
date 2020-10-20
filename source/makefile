@@ -1,4 +1,5 @@
 export API_DATA = ../data/APIs.json
+export JOIN_SPECS_DIR = ../join_specs
 PYLINT = flake8
 PYLINTFLAGS =
 PYTHONFILES = $(shell find . -name \*.py)

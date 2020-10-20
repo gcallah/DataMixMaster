@@ -4,3 +4,4 @@ flask-restx
 requests
 pandas
 numpy
+pyyaml

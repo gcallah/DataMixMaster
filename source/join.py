@@ -1,58 +1,26 @@
 """
 Methods for joining two datasets.
 """
-import yaml
 import pandas as pd
 
-from source.api import get_api
-from source.data_set import DataSet, DTYPE, STYPE
+from source.data_set import DataSet
 from source.exceptions import DTypeMismatchError, STypeMismatchError, \
     JoinSpecificationException
 from source.key_maker import get_common_pk_nm
+from source.spec import APIs
 
 
-APIS = 'APIs'
-SIMPLE = 'SIMPLE'
-JOIN_KEY = 'join_key'
-JOIN_METHOD = 'join_method'
+SIMPLE = 'simple'
+METHOD = 'method'
 
 
-def simple_join_spec(api1_id: int, api2_id: int) -> str:
-    """
-    Returns a YAML string specifying how the simple join is to happen.
-
-    Parameters
-    ----------
-    api1_id
-        The id of an API to be joined.
-    api2_id
-        The id of another API to be joined.
-
-    Returns
-    -------
-    str
-        A string which contains the YAML-encoded join specification.
-    """
-    api1 = get_api(api1_id)
-
-    pk = get_common_pk_nm(api1[DTYPE], api1[STYPE])
-
-    join_spec = {
-        APIS: [api1_id, api2_id],
-        JOIN_KEY: pk,
-        JOIN_METHOD: SIMPLE
-    }
-
-    return yaml.dump(join_spec)
-
-
-def join(yaml_spec: str) -> DataSet:
+def join(spec: dict) -> DataSet:
     """
     Joins DataSets according to the yaml join specification.
 
     Parameters
     ----------
-    yaml_spec
+    spec
         A yaml string that describes the join to take place.
 
     Returns
@@ -60,25 +28,22 @@ def join(yaml_spec: str) -> DataSet:
     DataSet
         A new DataSet resulting from the join.
     """
-    join_spec = yaml.load(yaml_spec)
-
-    api1_id = join_spec[APIS][0]
-    api2_id = join_spec[APIS][1]
+    api1_id = spec[APIs][0]
+    api2_id = spec[APIs][1]
 
     ds1 = DataSet.from_api_call(api1_id)
     ds2 = DataSet.from_api_call(api2_id)
 
-    if join_spec[JOIN_METHOD] == SIMPLE:
-        return _simple_join(ds1, ds2, join_key=join_spec[JOIN_KEY])
+    if spec[METHOD] == SIMPLE:
+        return _simple_join(ds1, ds2)
     else:
         raise JoinSpecificationException(
-            f"Unknown {JOIN_METHOD}: {join_spec[JOIN_METHOD]}"
+            f"Unknown {METHOD}: {spec[METHOD]}"
         )
 
 
 def _simple_join(ds1: DataSet,
-                 ds2: DataSet,
-                 join_key: str) -> DataSet:
+                 ds2: DataSet) -> DataSet:
     """
     Joins two datasets of like dtype and stype.
 
@@ -88,7 +53,6 @@ def _simple_join(ds1: DataSet,
         One of the DataSets to be joined.
     ds2 : DataSet
         The other DataSet to be joined.
-    join_key : str
 
     Returns
     -------
@@ -96,6 +60,8 @@ def _simple_join(ds1: DataSet,
         A new DataSet resulting from the join.
     """
     _validate_simple_join(ds1, ds2)
+
+    join_key = get_common_pk_nm(ds1.dtype, ds1.stype)
 
     merged_df = pd.merge(
         left=ds1.data,
@@ -112,7 +78,7 @@ def _simple_join(ds1: DataSet,
     return ds
 
 
-def _validate_simple_join(ds1, ds2):
+def _validate_simple_join(ds1: DataSet, ds2: DataSet):
     if ds1.dtype != ds2.dtype:
         raise DTypeMismatchError(f"Could not join the DataSets due to mismatch"
                                  f" in dtypes: {ds1.dtype} and {ds2.dtype}.")

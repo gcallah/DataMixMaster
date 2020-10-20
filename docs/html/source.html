@@ -96,6 +96,7 @@
 <li class="toctree-l3"><a class="reference internal" href="#module-source.join">source.join module</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#module-source.key_maker">source.key_maker module</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#module-source.response_parser">source.response_parser module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#module-source.spec">source.spec module</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#module-source">Module contents</a></li>
 </ul>
 </li>
@@ -388,30 +389,30 @@ This serves as a simple “pass through” for external APIs.</p>
 </dd></dl>
 
 <dl class="py class">
-<dt id="source.api_endpoints.SimpleJoin">
-<em class="property">class </em><code class="sig-prename descclassname">source.api_endpoints.</code><code class="sig-name descname">SimpleJoin</code><span class="sig-paren">(</span><em class="sig-param"><span class="n">api</span><span class="o">=</span><span class="default_value">None</span></em>, <em class="sig-param"><span class="o">*</span><span class="n">args</span></em>, <em class="sig-param"><span class="o">**</span><span class="n">kwargs</span></em><span class="sig-paren">)</span><a class="headerlink" href="#source.api_endpoints.SimpleJoin" title="Permalink to this definition">¶</a></dt>
+<dt id="source.api_endpoints.Join">
+<em class="property">class </em><code class="sig-prename descclassname">source.api_endpoints.</code><code class="sig-name descname">Join</code><span class="sig-paren">(</span><em class="sig-param"><span class="n">api</span><span class="o">=</span><span class="default_value">None</span></em>, <em class="sig-param"><span class="o">*</span><span class="n">args</span></em>, <em class="sig-param"><span class="o">**</span><span class="n">kwargs</span></em><span class="sig-paren">)</span><a class="headerlink" href="#source.api_endpoints.Join" title="Permalink to this definition">¶</a></dt>
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">flask_restx.resource.Resource</span></code></p>
 <p>Join two APIs on a key.
 Simple join should return message if they can’t be so joined.</p>
 <dl class="py attribute">
-<dt id="source.api_endpoints.SimpleJoin.endpoint">
-<code class="sig-name descname">endpoint</code><em class="property"> = 'simple_join'</em><a class="headerlink" href="#source.api_endpoints.SimpleJoin.endpoint" title="Permalink to this definition">¶</a></dt>
+<dt id="source.api_endpoints.Join.endpoint">
+<code class="sig-name descname">endpoint</code><em class="property"> = 'join'</em><a class="headerlink" href="#source.api_endpoints.Join.endpoint" title="Permalink to this definition">¶</a></dt>
 <dd></dd></dl>
 
 <dl class="py method">
-<dt id="source.api_endpoints.SimpleJoin.get">
-<code class="sig-name descname">get</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#source.api_endpoints.SimpleJoin.get" title="Permalink to this definition">¶</a></dt>
+<dt id="source.api_endpoints.Join.get">
+<code class="sig-name descname">get</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#source.api_endpoints.Join.get" title="Permalink to this definition">¶</a></dt>
 <dd><p>Joins two APIs of like dtype and stype and returns the result.</p>
 </dd></dl>
 
 <dl class="py method">
-<dt id="source.api_endpoints.SimpleJoin.mediatypes">
-<code class="sig-name descname">mediatypes</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#source.api_endpoints.SimpleJoin.mediatypes" title="Permalink to this definition">¶</a></dt>
+<dt id="source.api_endpoints.Join.mediatypes">
+<code class="sig-name descname">mediatypes</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#source.api_endpoints.Join.mediatypes" title="Permalink to this definition">¶</a></dt>
 <dd></dd></dl>
 
 <dl class="py attribute">
-<dt id="source.api_endpoints.SimpleJoin.methods">
-<code class="sig-name descname">methods</code><em class="property"> = {'GET'}</em><a class="headerlink" href="#source.api_endpoints.SimpleJoin.methods" title="Permalink to this definition">¶</a></dt>
+<dt id="source.api_endpoints.Join.methods">
+<code class="sig-name descname">methods</code><em class="property"> = {'GET'}</em><a class="headerlink" href="#source.api_endpoints.Join.methods" title="Permalink to this definition">¶</a></dt>
 <dd></dd></dl>
 
 </dd></dl>
@@ -661,6 +662,13 @@ interface here.</p>
 </dd></dl>
 
 <dl class="py exception">
+<dt id="source.exceptions.JoinRequestException">
+<em class="property">exception </em><code class="sig-prename descclassname">source.exceptions.</code><code class="sig-name descname">JoinRequestException</code><span class="sig-paren">(</span><em class="sig-param"><span class="n">message</span></em><span class="sig-paren">)</span><a class="headerlink" href="#source.exceptions.JoinRequestException" title="Permalink to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference internal" href="#source.exceptions.ExceptionWithMsg" title="source.exceptions.ExceptionWithMsg"><code class="xref py py-class docutils literal notranslate"><span class="pre">source.exceptions.ExceptionWithMsg</span></code></a></p>
+<p>Raised when the client sent a bad request.</p>
+</dd></dl>
+
+<dl class="py exception">
 <dt id="source.exceptions.JoinSpecificationException">
 <em class="property">exception </em><code class="sig-prename descclassname">source.exceptions.</code><code class="sig-name descname">JoinSpecificationException</code><span class="sig-paren">(</span><em class="sig-param"><span class="n">message</span></em><span class="sig-paren">)</span><a class="headerlink" href="#source.exceptions.JoinSpecificationException" title="Permalink to this definition">¶</a></dt>
 <dd><p>Bases: <a class="reference internal" href="#source.exceptions.ExceptionWithMsg" title="source.exceptions.ExceptionWithMsg"><code class="xref py py-class docutils literal notranslate"><span class="pre">source.exceptions.ExceptionWithMsg</span></code></a></p>
@@ -688,37 +696,17 @@ be converted into an unknown format.</p>
 <p>Methods for joining two datasets.</p>
 <dl class="py function">
 <dt id="source.join.join">
-<code class="sig-prename descclassname">source.join.</code><code class="sig-name descname">join</code><span class="sig-paren">(</span><em class="sig-param"><span class="n">yaml_spec</span><span class="p">:</span> <span class="n">str</span></em><span class="sig-paren">)</span> &#x2192; <a class="reference internal" href="#source.data_set.DataSet" title="source.data_set.DataSet">source.data_set.DataSet</a><a class="headerlink" href="#source.join.join" title="Permalink to this definition">¶</a></dt>
+<code class="sig-prename descclassname">source.join.</code><code class="sig-name descname">join</code><span class="sig-paren">(</span><em class="sig-param"><span class="n">spec</span><span class="p">:</span> <span class="n">dict</span></em><span class="sig-paren">)</span> &#x2192; <a class="reference internal" href="#source.data_set.DataSet" title="source.data_set.DataSet">source.data_set.DataSet</a><a class="headerlink" href="#source.join.join" title="Permalink to this definition">¶</a></dt>
 <dd><p>Joins DataSets according to the yaml join specification.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters</dt>
-<dd class="field-odd"><p><strong>yaml_spec</strong> – A yaml string that describes the join to take place.</p>
+<dd class="field-odd"><p><strong>spec</strong> – A yaml string that describes the join to take place.</p>
 </dd>
 <dt class="field-even">Returns</dt>
 <dd class="field-even"><p>A new DataSet resulting from the join.</p>
 </dd>
 <dt class="field-odd">Return type</dt>
 <dd class="field-odd"><p><a class="reference internal" href="#source.data_set.DataSet" title="source.data_set.DataSet">DataSet</a></p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py function">
-<dt id="source.join.simple_join_spec">
-<code class="sig-prename descclassname">source.join.</code><code class="sig-name descname">simple_join_spec</code><span class="sig-paren">(</span><em class="sig-param"><span class="n">api1_id</span><span class="p">:</span> <span class="n">int</span></em>, <em class="sig-param"><span class="n">api2_id</span><span class="p">:</span> <span class="n">int</span></em><span class="sig-paren">)</span> &#x2192; str<a class="headerlink" href="#source.join.simple_join_spec" title="Permalink to this definition">¶</a></dt>
-<dd><p>Returns a YAML string specifying how the simple join is to happen.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters</dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>api1_id</strong> – The id of an API to be joined.</p></li>
-<li><p><strong>api2_id</strong> – The id of another API to be joined.</p></li>
-</ul>
-</dd>
-<dt class="field-even">Returns</dt>
-<dd class="field-even"><p>A string which contains the YAML-encoded join specification.</p>
-</dd>
-<dt class="field-odd">Return type</dt>
-<dd class="field-odd"><p>str</p>
 </dd>
 </dl>
 </dd></dl>
@@ -788,6 +776,41 @@ into pandas DataFrames.</p>
 <dd><p>Returns API data as pandas DataFrame</p>
 </dd></dl>
 
+</dd></dl>
+
+</div>
+<div class="section" id="module-source.spec">
+<span id="source-spec-module"></span><h2>source.spec module<a class="headerlink" href="#module-source.spec" title="Permalink to this headline">¶</a></h2>
+<dl class="py function">
+<dt id="source.spec.add_apis_to_spec">
+<code class="sig-prename descclassname">source.spec.</code><code class="sig-name descname">add_apis_to_spec</code><span class="sig-paren">(</span><em class="sig-param"><span class="n">spec</span><span class="p">:</span> <span class="n">dict</span></em>, <em class="sig-param"><span class="n">api1_id</span><span class="p">:</span> <span class="n">str</span></em>, <em class="sig-param"><span class="n">api2_id</span><span class="p">:</span> <span class="n">str</span></em><span class="sig-paren">)</span> &#x2192; dict<a class="headerlink" href="#source.spec.add_apis_to_spec" title="Permalink to this definition">¶</a></dt>
+<dd><p>Adds APIs to a join specification without APIs already present</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters</dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>spec</strong> (<em>dict</em>) – </p></li>
+<li><p><strong>api1_id</strong> (<em>str</em>) – </p></li>
+<li><p><strong>api2_id</strong> (<em>str</em>) – </p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt id="source.spec.get_spec_from_file">
+<code class="sig-prename descclassname">source.spec.</code><code class="sig-name descname">get_spec_from_file</code><span class="sig-paren">(</span><em class="sig-param"><span class="n">file_nm</span><span class="p">:</span> <span class="n">str</span></em><span class="sig-paren">)</span> &#x2192; dict<a class="headerlink" href="#source.spec.get_spec_from_file" title="Permalink to this definition">¶</a></dt>
+<dd><p>Get a join specification from a file.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters</dt>
+<dd class="field-odd"><p><strong>file_nm</strong> – The name of the yaml spec file.</p>
+</dd>
+<dt class="field-even">Returns</dt>
+<dd class="field-even"><p>A dictionary representation of the yaml spec.</p>
+</dd>
+<dt class="field-odd">Return type</dt>
+<dd class="field-odd"><p>dict</p>
+</dd>
+</dl>
 </dd></dl>
 
 </div>

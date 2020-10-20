@@ -76,6 +76,14 @@ source.response\_parser module
    :undoc-members:
    :show-inheritance:
 
+source.spec module
+------------------
+
+.. automodule:: source.spec
+   :members:
+   :undoc-members:
+   :show-inheritance:
+
 Module contents
 ---------------
 

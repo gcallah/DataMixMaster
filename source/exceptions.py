@@ -67,3 +67,10 @@ class JoinSpecificationException(ExceptionWithMsg):
     Raised when the join specification leads to some error.
     """
     pass
+
+
+class JoinRequestException(ExceptionWithMsg):
+    """
+    Raised when the client sent a bad request.
+    """
+    pass

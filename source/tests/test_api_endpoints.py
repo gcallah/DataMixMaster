@@ -23,7 +23,7 @@ def test_endpoints(client):
     resp = client.get('/endpoints')
     resp_json = resp.get_json()
     endpoints = ['/API/<int:api_id>', '/APIs', '/Home', '/endpoints',
-                 '/hello', '/simplejoin']
+                 '/hello', '/join']
 
     for ep in endpoints:
         assert ep in resp_json[ENDPOINT_STR]
@@ -79,10 +79,10 @@ def test_api_fields(client):
         assert field in resp_json
 
 
-def test_api_join(client):
+def test_simple_join(client):
     """
     Test that we can request a join of two endpoints.
     """
-    resp = client.get('/simplejoin?api1_id=15&api2_id=16')
+    resp = client.get('/join?api1_id=15&api2_id=16&spec=simple.yaml')
 
     assert resp.status_code == OK
