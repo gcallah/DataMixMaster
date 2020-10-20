@@ -1,10 +1,11 @@
 """
 This module contains all of our endpoints, and their documentation.
 """
-from http.client import OK, NOT_FOUND, FORBIDDEN, INTERNAL_SERVER_ERROR,\
-    BAD_REQUEST
+from http.client import (
+    NOT_FOUND, FORBIDDEN, INTERNAL_SERVER_ERROR, BAD_REQUEST
+)
 
-from flask import Flask, render_template, request, Response
+from flask import Flask, render_template, request, Response, make_response
 from flask_cors import CORS
 from flask_restx import Resource, Api
 from werkzeug.routing import Rule
@@ -120,19 +121,8 @@ class API(Resource):
         Fetch an API and return it as JSON.
         """
         ds = DataSet.from_api_call(api_id)
-
         fmt = request.args.get('fmt', 'json')
-        if fmt == 'json':
-            return ds.to_json(), OK
-
-        elif fmt == 'csv':
-            resp = Response(ds.to_csv(), OK, mimetype='text/csv')
-            resp.headers['Content-Disposition'] = \
-                f'attachment; filename={ds.name}.csv'
-            return resp
-
-        else:
-            return {"message": f"Unknown fmt: {fmt}"}, BAD_REQUEST
+        return _fmt_ds_resp(ds, fmt)
 
 
 @app_api.route('/join')
@@ -166,17 +156,8 @@ class Join(Resource):
         joined_ds = join(spec)
 
         fmt = request.args.get('fmt', 'json')
-        if fmt == 'json':
-            return joined_ds.to_json(), OK
 
-        elif fmt == 'csv':
-            resp = Response(joined_ds.to_csv(), OK, mimetype='text/csv')
-            resp.headers['Content-Disposition'] = \
-                f'attachment; filename={joined_ds.name}.csv'
-            return resp
-
-        else:
-            return {"message": f"Unknown fmt: {fmt}"}, BAD_REQUEST
+        return _fmt_ds_resp(joined_ds, fmt)
 
 
 @app_api.route('/Home')
@@ -189,6 +170,25 @@ class Home(Resource):
         Responds with our home page.
         """
         return render_template('index.html')
+
+
+def _fmt_ds_resp(ds: DataSet, fmt: str) -> Response:
+    """
+    Returns DataSet in Flask Response according to the prescribed format.
+    """
+    fmt_ds = ds.convert(fmt)
+    resp = make_response(fmt_ds)
+    if fmt == 'json':
+        return resp
+
+    elif fmt == 'csv':
+        resp.mimetype = 'text/csv'
+        resp.headers['Content-Disposition'] = \
+            f'attachment; filename={ds.name}.csv'
+        return resp
+
+    else:
+        raise UnknownDataSetFormatException(f"Unknown DataSet format: {fmt}")
 
 
 @app_api.errorhandler(APINotFoundException)
