@@ -1,7 +1,6 @@
 -r prod.txt
-Sphinx
 flake8
 pytest
 pytest-cov
 jupyter
-sphinx_rtd_theme
+pdoc3

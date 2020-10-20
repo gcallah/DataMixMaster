@@ -1,7 +1,7 @@
 # Need to export as ENV var
 export SOURCE_DIR = ./source
 export DOCS_DIR = ./docs
-export SPHINX_DIR = $(DOCS_DIR)/sphinx_source
+export HTML_DOCS_DIR = $(DOCS_DIR)/source
 export TEST_DATA = test_data
 export CODE_DIR = ./source
 export HTML_DIR = ./source/template
@@ -19,10 +19,11 @@ dev_container: Dockerfile  $(REQUIREMENTS_DIR)/dev.txt
 tests: $(PYTHONFILES)
 	cd $(SOURCE_DIR); make tests
 
-docs: $(PYTHONFILES) $(DOCS_DIR)/makefile $(SPHINX_DIR)/conf.py $(SPHINX_DIR)/index.rst
-	cd $(DOCS_DIR); make html
+docs: $(PYTHONFILES)
+	rm -rf $(HTML_DOCS_DIR)
+	pdoc3 --force --html --output-dir $(DOCS_DIR) --config show_source_code=False $(SOURCE_DIR)
 
 prod: $(INCS) tests docs
-	-git commit -a 
+	-git commit -a
 	git pull origin master
 	git push origin master
