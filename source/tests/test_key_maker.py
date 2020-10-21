@@ -31,8 +31,6 @@ def test_time_series_daily_pk():
         stype='1' + DAILY
     ).set_pk(df)
 
-    print(df.index)
-
     assert df.index.equals(correct_index)
 
 

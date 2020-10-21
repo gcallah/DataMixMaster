@@ -30,36 +30,26 @@
 <section>
 <h2 class="section-title" id="header-functions">Functions</h2>
 <dl>
-<dt id="source.spec.add_apis_to_spec"><code class="name flex">
-<span>def <span class="ident">add_apis_to_spec</span></span>(<span>spec: dict, api1_id: str, api2_id: str) ‑> dict</span>
+<dt id="source.spec.assemble_spec_from_req"><code class="name flex">
+<span>def <span class="ident">assemble_spec_from_req</span></span>(<span>api1_id: str = None, api2_id: str = None, spec_str: str = None, spec_file_nm: str = None) ‑> dict</span>
 </code></dt>
 <dd>
-<div class="desc"><p>Adds APIs to a join specification without APIs already present</p>
+<div class="desc"><p>Assembles a join specification.</p>
 <h2 id="parameters">Parameters</h2>
 <dl>
-<dt><strong><code>spec</code></strong> :&ensp;<code>dict</code></dt>
-<dd>&nbsp;</dd>
-<dt><strong><code>api1_id</code></strong> :&ensp;<code>str</code></dt>
-<dd>&nbsp;</dd>
-<dt><strong><code>api2_id</code></strong> :&ensp;<code>str</code></dt>
-<dd>&nbsp;</dd>
-</dl>
-<h2 id="returns">Returns</h2></div>
-</dd>
-<dt id="source.spec.get_spec_from_file"><code class="name flex">
-<span>def <span class="ident">get_spec_from_file</span></span>(<span>file_nm: str) ‑> dict</span>
-</code></dt>
-<dd>
-<div class="desc"><p>Get a join specification from a file.</p>
-<h2 id="parameters">Parameters</h2>
-<dl>
-<dt><strong><code>file_nm</code></strong></dt>
-<dd>The name of the yaml spec file.</dd>
+<dt><strong><code>api1_id</code></strong></dt>
+<dd>One of the APIs to be joined. (If given, api2_id must also be given.)</dd>
+<dt><strong><code>api2_id</code></strong></dt>
+<dd>The other API to be joined. (If given, api1_id must also be given.)</dd>
+<dt><strong><code>spec_str</code></strong></dt>
+<dd>A yaml-format string with the join specification.</dd>
+<dt><strong><code>spec_file_nm</code></strong></dt>
+<dd>The name of a file with the desired join specification.</dd>
 </dl>
 <h2 id="returns">Returns</h2>
 <dl>
 <dt><code>dict</code></dt>
-<dd>A dictionary representation of the yaml spec.</dd>
+<dd>The join specification.</dd>
 </dl></div>
 </dd>
 </dl>
@@ -80,8 +70,7 @@
 </li>
 <li><h3><a href="#header-functions">Functions</a></h3>
 <ul class="">
-<li><code><a title="source.spec.add_apis_to_spec" href="#source.spec.add_apis_to_spec">add_apis_to_spec</a></code></li>
-<li><code><a title="source.spec.get_spec_from_file" href="#source.spec.get_spec_from_file">get_spec_from_file</a></code></li>
+<li><code><a title="source.spec.assemble_spec_from_req" href="#source.spec.assemble_spec_from_req">assemble_spec_from_req</a></code></li>
 </ul>
 </li>
 </ul>

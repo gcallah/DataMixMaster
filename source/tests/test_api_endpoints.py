@@ -3,9 +3,13 @@ This file contains the tests for our app's endpoints.
 """
 
 from http.client import OK, NOT_FOUND, FORBIDDEN
+
+import yaml
+
 from source.api_endpoints import ENDPOINT_STR
 from source.data_set import NAME, DESCR, DTYPE, STYPE, API_RESP_HDRS, \
     OUR_HDRS, COL_NAMES, DATA
+from source.join import SIMPLE
 
 
 def test_hello(client):
@@ -79,10 +83,23 @@ def test_api_fields(client):
         assert field in resp_json
 
 
-def test_simple_join(client):
+def test_simple_join_get(client):
     """
-    Test that we can request a join of two endpoints.
+    Test that we can request a simple join of two endpoints via GET.
     """
     resp = client.get('/join?api1_id=15&api2_id=16&spec=simple.yaml')
+
+    assert resp.status_code == OK
+
+
+def test_simple_join_post(client):
+    """
+    Test that we can request a simple join of two endpoints via POST.
+    """
+    spec = dict(APIs=[15, 16],
+                method=SIMPLE)
+
+    resp = client.post('/join',
+                       json=dict(spec=yaml.dump(spec)))
 
     assert resp.status_code == OK

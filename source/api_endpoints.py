@@ -7,7 +7,7 @@ from http.client import (
 
 from flask import Flask, render_template, request, Response, make_response
 from flask_cors import CORS
-from flask_restx import Resource, Api
+from flask_restx import Resource, Api, fields
 from werkzeug.routing import Rule
 
 from source.api import load_db
@@ -20,7 +20,7 @@ from source.exceptions import (
     UnknownDataSetFormatException, JoinSpecificationException,
     JoinRequestException
 )
-from source.spec import add_apis_to_spec, get_spec_from_file
+from source.spec import assemble_spec_from_req
 
 app = Flask(__name__)
 app.config['ERROR_404_HELP'] = False
@@ -139,25 +139,33 @@ class Join(Resource):
         """
         Joins two APIs of like dtype and stype and returns the result.
         """
-        spec_file_nm = request.args.get('spec')
-        spec = get_spec_from_file(spec_file_nm)
-
         api1_id = request.args.get('api1_id')
         api2_id = request.args.get('api2_id')
+        spec_file_nm = request.args.get('spec')
 
-        if api1_id and api2_id:
-            spec = add_apis_to_spec(spec, api1_id, api2_id)
-        elif (api1_id and not api2_id) or (not api1_id and api2_id):
-            raise JoinRequestException(
-                "Must provide either two api ids "
-                "or both api ids need to be present "
-                "in the join specification yaml.")
+        spec = assemble_spec_from_req(api1_id=api1_id,
+                                      api2_id=api2_id,
+                                      spec_file_nm=spec_file_nm)
 
         joined_ds = join(spec)
 
         fmt = request.args.get('fmt', 'json')
 
         return _fmt_ds_resp(joined_ds, fmt)
+
+    @app_api.expect(app_api.model('Resource', {
+        'spec': fields.String,
+        'fmt': fields.String
+    }))
+    def post(self):
+        """
+        Joins two APIs according to the spec given in the payload.
+        """
+        fmt = request.json.get('fmt', 'json')
+
+        spec = assemble_spec_from_req(spec_str=request.json.get('spec'))
+        ds = join(spec)
+        return _fmt_ds_resp(ds, fmt)
 
 
 @app_api.route('/Home')
