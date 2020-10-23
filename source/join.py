@@ -4,17 +4,15 @@ Methods for joining two datasets.
 import pandas as pd
 
 from source.data_set import DataSet
-from source.exceptions import DTypeMismatchError, STypeMismatchError, \
-    JoinSpecificationException
+from source.exceptions import DTypeMismatchError, STypeMismatchError
 from source.key_maker import get_common_pk_nm
-from source.spec import APIs
-
+from source.spec import JoinSpec, APISpec
 
 SIMPLE = 'simple'
 METHOD = 'method'
 
 
-def join(spec: dict) -> DataSet:
+def join(spec: JoinSpec) -> DataSet:
     """
     Joins DataSets according to the yaml join specification.
 
@@ -28,22 +26,59 @@ def join(spec: dict) -> DataSet:
     DataSet
         A new DataSet resulting from the join.
     """
-    api1_id = spec[APIs][0]
-    api2_id = spec[APIs][1]
+    api1_id = spec.api_specs[0].api_id
+    api2_id = spec.api_specs[1].api_id
 
     ds1 = DataSet.from_api_call(api1_id)
     ds2 = DataSet.from_api_call(api2_id)
 
-    if spec[METHOD] == SIMPLE:
-        return _simple_join(ds1, ds2)
-    else:
-        raise JoinSpecificationException(
-            f"Unknown {METHOD}: {spec[METHOD]}"
-        )
+    ds1 = _normalize_data_set(ds1, spec.api_specs[0])
+    ds2 = _normalize_data_set(ds2, spec.api_specs[0])
+
+    return _normalized_join(ds1, ds2)
 
 
-def _simple_join(ds1: DataSet,
-                 ds2: DataSet) -> DataSet:
+def _normalize_data_set(ds: DataSet,
+                        api_spec: APISpec) -> DataSet:
+    """
+    Prepare DataSet for join according to the api spec.
+
+    Parameters
+    ----------
+    ds: DataSet
+    api_spec : APISpec
+
+    Returns
+    -------
+
+    """
+    # no changes specified; therefore return DataSet as-is
+    if not api_spec.freq and not api_spec.by_col:
+        return ds
+
+    type_casters = dict()
+    ds.data = ds.data.astype({})
+    for col_spec in api_spec.by_col:
+        type_ = col_spec.type_
+        col_nms = col_spec.col_nms
+        type_casters.update({col_nm: type_ for col_nm in col_nms})
+
+    ds.data = ds.data.astype(type_casters)
+
+    converters = dict()
+    for col_spec in api_spec.by_col:
+        func = col_spec.func
+        col_nms = col_spec.col_nms
+        converters.update({col_nm: func for col_nm in col_nms})
+
+    ds.data = ds.data.resample(api_spec.freq).agg(converters)
+
+    ds.stype = api_spec.freq
+    return ds
+
+
+def _normalized_join(ds1: DataSet,
+                     ds2: DataSet) -> DataSet:
     """
     Joins two datasets of like dtype and stype.
 

@@ -2,27 +2,114 @@
 import os
 import yaml
 
-from source.exceptions import JoinRequestException
-
 APIs = 'APIs'
 
 # This should be in env var, but we set a default just in case:
 JOIN_SPECS_DIR = os.getenv("JOIN_SPECS_DIR", default="../join_specs")
 
 
-def assemble_spec_from_req(api1_id: str = None,
-                           api2_id: str = None,
-                           spec_str: str = None,
-                           spec_file_nm: str = None) -> dict:
+class JoinSpec:
     """
-    Assembles a join specification.
+    The specification for a join of an unlimited number of API responses
+    and DataSets.
+    """
+    def __init__(self, api_specs):
+        self.api_specs = [APISpec.from_dict(api_spec)
+                          for api_spec in api_specs]
+
+    @classmethod
+    def from_yaml_str(cls, yaml_str):
+        """
+        Creates a join spec from a yaml string.
+        """
+        yaml_spec = _load_yaml_string(yaml_str)
+        api_specs = yaml_spec[APIs]
+        return cls(api_specs)
+
+    @classmethod
+    def simple_join(cls, api1_id, api2_id):
+        """
+        Creates a join spec of two APIs that need no modification to be
+        joined.
+        """
+        api_specs = {api1_id: None, api2_id: None}
+        return cls(api_specs)
+
+
+class APISpec:
+    """
+    Specification for how an API needs to be transformed in order to be joined.
+
+    Attributes
+    ----------
+    api_id : str
+        The id of the API to be transformed.
+    freq : str
+        (for Time Series only) The frequency the DataSet is being transformed
+        into.
+    by_col : list
+        Transformation instructions for each column in the DataSet.
+    """
+
+    def __init__(self, api_id, freq, col_specs):
+        self.api_id = api_id
+        self.freq = freq
+        self.by_col = [ColSpec.from_dict(col_spec)
+                       for col_spec in col_specs] if col_specs else None
+
+    @classmethod
+    def from_dict(cls, d):
+        # the api id should be the only key in this dictionary
+        api_id = next(iter(d))
+        api_spec = d[api_id]
+        freq = api_spec.get('freq') if api_spec else None
+        col_specs = api_spec.get('col_specs') if api_spec else None
+        return cls(
+            api_id=api_id,
+            freq=freq,
+            col_specs=col_specs)
+
+
+class ColSpec:
+    """
+    Details how columns will be resampled for the Join.
+
+    Attributes
+    ----------
+    col_nms : list
+        The names of the columns affected by the specified tranformation
+    type_ : str
+        The datatype we cast the column into *before* the transformation is
+        applied.
+    func : str
+        The name of the function transforming the columns.
+    """
+
+    def __init__(self, col_nms, func, type_):
+        self.col_nms = col_nms
+        self.type_ = type_
+        self.func = func
+
+    @classmethod
+    def from_dict(cls, d):
+        return cls(d["cols"], d["func"], d["type"])
+
+
+def assemble_spec(api1_id: str = None,
+                  api2_id: str = None,
+                  spec_str: str = None,
+                  spec_file_nm: str = None) -> JoinSpec:
+    """
+    Assembles and returns a join specification dict.
 
     Parameters
     ----------
     api1_id
-        One of the APIs to be joined. (If given, api2_id must also be given.)
+        One of the APIs to be joined.
+        (If given, api2_id must also be given.)
     api2_id
-        The other API to be joined. (If given, api1_id must also be given.)
+        The other API to be joined.
+        (If given, api1_id must also be given.)
     spec_str
         A yaml-format string with the join specification.
     spec_file_nm
@@ -30,31 +117,22 @@ def assemble_spec_from_req(api1_id: str = None,
 
     Returns
     -------
-    dict
+    JoinSpec
         The join specification.
     """
-
     if spec_file_nm:
-        spec = _get_spec_from_file(spec_file_nm)
-    elif spec_str:
-        spec = _load_yaml_string(spec_str)
-    else:
-        raise JoinRequestException("No join spec given.")
+        spec_str = _get_spec_from_file(spec_file_nm)
 
-    # if we are going to add apis to the join spec, we require both to be
-    # present
-    if api1_id and api2_id:
+    if not spec_str and api1_id and api2_id:
+        spec = JoinSpec.simple_join(api1_id, api2_id)
+    else:
+        spec = JoinSpec.from_yaml_str(spec_str)
         _add_apis_to_spec(spec, api1_id, api2_id)
-    elif (api1_id and not api2_id) or (not api1_id and api2_id):
-        raise JoinRequestException(
-            "Must provide either two api ids "
-            "or both api ids need to be present "
-            "in the join specification yaml.")
 
     return spec
 
 
-def _get_spec_from_file(file_nm: str) -> dict:
+def _get_spec_from_file(file_nm: str) -> str:
     """
     Get a join specification from a file.
     """
@@ -62,18 +140,21 @@ def _get_spec_from_file(file_nm: str) -> dict:
     file = open(file_path, "r")
 
     yaml_str = file.read()
-    return _load_yaml_string(yaml_str)
+    return yaml_str
 
 
 def _add_apis_to_spec(
-        spec: dict,
+        spec: JoinSpec,
         api1_id: str,
-        api2_id: str) -> dict:
+        api2_id: str):
     """
     Set the join specification to use certain APIs.
     """
-    spec[APIs] = [api1_id, api2_id]
-    return spec
+    if api1_id:
+        spec.api_specs[0].api_id = api1_id
+
+    if api2_id:
+        spec.api_specs[1].api_id = api2_id
 
 
 def _load_yaml_string(yaml_str: str):

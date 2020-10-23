@@ -20,7 +20,7 @@ from source.exceptions import (
     UnknownDataSetFormatException, JoinSpecificationException,
     JoinRequestException
 )
-from source.spec import assemble_spec_from_req
+from source.spec import assemble_spec
 
 app = Flask(__name__)
 app.config['ERROR_404_HELP'] = False
@@ -143,9 +143,9 @@ class Join(Resource):
         api2_id = request.args.get('api2_id')
         spec_file_nm = request.args.get('spec')
 
-        spec = assemble_spec_from_req(api1_id=api1_id,
-                                      api2_id=api2_id,
-                                      spec_file_nm=spec_file_nm)
+        spec = assemble_spec(api1_id=api1_id,
+                             api2_id=api2_id,
+                             spec_file_nm=spec_file_nm)
 
         joined_ds = join(spec)
 
@@ -163,7 +163,7 @@ class Join(Resource):
         """
         fmt = request.json.get('fmt', 'json')
 
-        spec = assemble_spec_from_req(spec_str=request.json.get('spec'))
+        spec = assemble_spec(spec_str=request.json.get('spec'))
         ds = join(spec)
         return _fmt_ds_resp(ds, fmt)
 

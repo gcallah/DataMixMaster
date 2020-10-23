@@ -9,7 +9,6 @@ import yaml
 from source.api_endpoints import ENDPOINT_STR
 from source.data_set import NAME, DESCR, DTYPE, STYPE, API_RESP_HDRS, \
     OUR_HDRS, COL_NAMES, DATA
-from source.join import SIMPLE
 
 
 def test_hello(client):
@@ -96,10 +95,34 @@ def test_simple_join_post(client):
     """
     Test that we can request a simple join of two endpoints via POST.
     """
-    spec = dict(APIs=[15, 16],
-                method=SIMPLE)
+    spec = {'APIs': [{15: None}, {16: None}]}
 
     resp = client.post('/join',
                        json=dict(spec=yaml.dump(spec)))
+
+    assert resp.status_code == OK
+
+
+def test_complex_join_post(client):
+    """
+    Test that we can perform a join where one of the DataSets is transformed
+    into another stype.
+    """
+
+    yaml_spec = """
+    consts:
+      &NO_CHANGE null
+
+    APIs:
+      - "0":
+          freq: 1Y
+          col_specs:
+            - cols: [value]
+              type: float64
+              func: mean
+      - "14": *NO_CHANGE
+    """
+
+    resp = client.post('/join', json=dict(spec=yaml_spec))
 
     assert resp.status_code == OK

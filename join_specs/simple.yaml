@@ -1,2 +1,7 @@
 
-method: simple
+consts:
+  &NO_CHANGE null
+
+APIs:
+  - "5": *NO_CHANGE
+  - "6": *NO_CHANGE

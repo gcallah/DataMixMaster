@@ -1,8 +1,12 @@
 
-- "0":
-    freq: 1Y
-    col_specs:
-      - cols: [value]
-        type: float64
-        func: mean
-- "14": null
+consts:
+  &NO_CHANGE null
+
+APIs:
+  - "0":
+      freq: 1Y
+      col_specs:
+        - cols: [value]
+          type: float64
+          func: mean
+  - "14": *NO_CHANGE
