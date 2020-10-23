@@ -1,0 +1,8 @@
+
+- "0":
+    freq: 1Y
+    col_specs:
+      - cols: [value]
+        type: float64
+        func: mean
+- "14": null
