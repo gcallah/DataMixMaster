@@ -48,13 +48,13 @@
 </dl></div>
 </dd>
 <dt id="source.api.call"><code class="name flex">
-<span>def <span class="ident">call</span></span>(<span>api_id: int) ‑> Tuple[dict, requests.models.Response]</span>
+<span>def <span class="ident">call</span></span>(<span>api_id: str) ‑> Tuple[dict, requests.models.Response]</span>
 </code></dt>
 <dd>
 <div class="desc"><p>Sends a request to the specified API.</p>
 <h2 id="parameters">Parameters</h2>
 <dl>
-<dt><strong><code>api_id</code></strong> :&ensp;<code>int</code></dt>
+<dt><strong><code>api_id</code></strong> :&ensp;<code>str</code></dt>
 <dd>The id of the API to call.</dd>
 </dl>
 <h2 id="returns">Returns</h2>
@@ -66,7 +66,7 @@
 </dl></div>
 </dd>
 <dt id="source.api.get_api"><code class="name flex">
-<span>def <span class="ident">get_api</span></span>(<span>api_id: int) ‑> dict</span>
+<span>def <span class="ident">get_api</span></span>(<span>api_id: str) ‑> dict</span>
 </code></dt>
 <dd>
 <div class="desc"><p>Get the API from the DB.</p>

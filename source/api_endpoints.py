@@ -109,7 +109,7 @@ class APIs(Resource):
             return {"Error": "API file not found"}
 
 
-@app_api.route('/API/<int:api_id>')
+@app_api.route('/API/<string:api_id>')
 @app_api.doc(params={'fmt': '"json" or "csv" (defaults to "json")'})
 class API(Resource):
     """

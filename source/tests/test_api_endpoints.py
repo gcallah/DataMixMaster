@@ -25,7 +25,7 @@ def test_endpoints(client):
     """
     resp = client.get('/endpoints')
     resp_json = resp.get_json()
-    endpoints = ['/API/<int:api_id>', '/APIs', '/Home', '/endpoints',
+    endpoints = ['/API/<string:api_id>', '/APIs', '/Home', '/endpoints',
                  '/hello', '/join']
 
     for ep in endpoints:
@@ -95,7 +95,7 @@ def test_simple_join_post(client):
     """
     Test that we can request a simple join of two endpoints via POST.
     """
-    spec = {'APIs': [{15: None}, {16: None}]}
+    spec = {'APIs': [{'15': None}, {'16': None}]}
 
     resp = client.post('/join',
                        json=dict(spec=yaml.dump(spec)))

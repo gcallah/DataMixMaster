@@ -27,7 +27,7 @@ class ResponseParser:
     For parsing an API's response into a pandas DataFrame
     """
     def __init__(self,
-                 api_id: int,
+                 api_id: str,
                  api: dict,
                  resp: Response):
         self.api_id = api_id
@@ -106,7 +106,7 @@ class ResponseParser:
 
 class _ColGetter:
     def __init__(self,
-                 api_id: int,
+                 api_id: str,
                  api: dict,
                  resp_json: dict):
         self.api_id = api_id

@@ -77,7 +77,7 @@ class DataSet(object):
         self.api_resp_hdrs = api_resp_hdrs
 
     @classmethod
-    def from_api_call(cls, api_id: int):
+    def from_api_call(cls, api_id: str):
         """
         Call an API and return a DataSet from the response.
 

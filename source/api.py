@@ -21,12 +21,12 @@ URL = 'url'
 api_data = os.getenv("API_DATA", default="../data/APIs.json")
 
 
-def call(api_id: int) -> Tuple[dict, Response]:
+def call(api_id: str) -> Tuple[dict, Response]:
     """Sends a request to the specified API.
 
     Parameters
     ----------
-    api_id : int
+    api_id : str
         The id of the API to call.
 
     Returns
@@ -46,7 +46,7 @@ def call(api_id: int) -> Tuple[dict, Response]:
     return api, requests.request(method, url, headers=headers, data=data)
 
 
-def get_api(api_id: int) -> dict:
+def get_api(api_id: str) -> dict:
     """
     Get the API from the DB.
 
@@ -62,7 +62,7 @@ def get_api(api_id: int) -> dict:
     """
     # we could keep apis_db open I believe...
     apis_db = load_db()
-    api = apis_db.get(str(api_id))
+    api = apis_db.get(api_id)
 
     if not api:
         raise APINotFoundException(f"No API found with id = {api_id}.")
