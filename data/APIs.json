@@ -522,5 +522,176 @@
             "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
             "file_type": "json"
         }
+    },
+    "28":
+    {
+        "active": true,
+        "name": "FRED Future General Business Conditions; Diffusion Index for New York",
+        "descr": "SFA FRED Future General Business Conditions; Diffusion Index for New York",
+        "dtype": "time series",
+        "stype": "1M",
+        "col_hdr_path": ["observations"],
+        "col_hdr_kind": "key",
+        "data_path": ["observations"],
+        "data_kind": "value",
+        "url": "https://api.stlouisfed.org/fred/series/observations",
+        "params":
+        {
+            "series_id": "GAFDISA066MSFRBNY",
+            "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
+            "file_type": "json"
+        }
+    },
+    "29":
+    {
+        "active": true,
+        "name": "FRED Business Leaders Survey Current Employment Diffusion Index for FRB - New York District",
+        "descr": "SFA FRED Business Leaders Survey Current Employment Diffusion Index for FRB - New York District",
+        "dtype": "time series",
+        "stype": "1M",
+        "col_hdr_path": ["observations"],
+        "col_hdr_kind": "key",
+        "data_path": ["observations"],
+        "data_kind": "value",
+        "url": "https://api.stlouisfed.org/fred/series/observations",
+        "params":
+        {
+            "series_id": "EMCDINA066MNFRBNY",
+            "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
+            "file_type": "json"
+        }
+    },
+    "30":
+    {
+        "active": true,
+        "name": "FRED Empire State Manufacturing Survey Current Number of Employees Diffusion Index for New York",
+        "descr": "SFA FRED Empire State Manufacturing Survey Current Number of Employees Diffusion Index for New York",
+        "dtype": "time series",
+        "stype": "1M",
+        "col_hdr_path": ["observations"],
+        "col_hdr_kind": "key",
+        "data_path": ["observations"],
+        "data_kind": "value",
+        "url": "https://api.stlouisfed.org/fred/series/observations",
+        "params":
+        {
+            "series_id": "NECDISA066MSFRBNY",
+            "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
+            "file_type": "json"
+        }
+    },
+    "31":
+    {
+        "active": true,
+        "name": "FRED H.8 Assets and Liabilities of Commercial Banks: Loans and Leases in Bank Credit; All Commercial Banks",
+        "descr": "SFA FRED H.8 Assets and Liabilities of Commercial Banks: Loans and Leases in Bank Credit; All Commercial Banks",
+        "dtype": "time series",
+        "stype": "7D",
+        "col_hdr_path": ["observations"],
+        "col_hdr_kind": "key",
+        "data_path": ["observations"],
+        "data_kind": "value",
+        "url": "https://api.stlouisfed.org/fred/series/observations",
+        "params":
+        {
+            "series_id": "TOTLL",
+            "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
+            "file_type": "json"
+        }
+    },
+    "32":
+    {
+        "active": true,
+        "name": "FRED University of Michigan: Consumer Sentiment",
+        "descr": "SFA FRED University of Michigan: Consumer Sentiment",
+        "dtype": "time series",
+        "stype": "1M",
+        "col_hdr_path": ["observations"],
+        "col_hdr_kind": "key",
+        "data_path": ["observations"],
+        "data_kind": "value",
+        "url": "https://api.stlouisfed.org/fred/series/observations",
+        "params":
+        {
+            "series_id": "UMCSENT",
+            "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
+            "file_type": "json"
+        }
+    },
+    "33":
+    {
+        "active": true,
+        "name": "FRED Senior Loan Officer Survey: Net Percentage of Domestic Banks Tightening Standards on Consumer Loans, Credit Cards",
+        "descr": "SFA FRED Senior Loan Officer Survey: Net Percentage of Domestic Banks Tightening Standards on Consumer Loans, Credit Cards (Quarterly)",
+        "dtype": "time series",
+        "stype": "3M",
+        "col_hdr_path": ["observations"],
+        "col_hdr_kind": "key",
+        "data_path": ["observations"],
+        "data_kind": "value",
+        "url": "https://api.stlouisfed.org/fred/series/observations",
+        "params":
+        {
+            "series_id": "DRTSCLCC",
+            "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
+            "file_type": "json"
+        }
+    },
+    "34":
+    {
+        "active": true,
+        "name": "FRED Senior Loan Officer Survey: Net Percentage of Domestic Banks Tightening Standards for Auto Loans",
+        "descr": "SFA FRED Senior Loan Officer Survey: Net Percentage of Domestic Banks Tightening Standards for Auto Loans",
+        "dtype": "time series",
+        "stype": "3M",
+        "col_hdr_path": ["observations"],
+        "col_hdr_kind": "key",
+        "data_path": ["observations"],
+        "data_kind": "value",
+        "url": "https://api.stlouisfed.org/fred/series/observations",
+        "params":
+        {
+            "series_id": "STDSAUTO",
+            "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
+            "file_type": "json"
+        }
+    },
+    "35":
+    {
+        "active": true,
+        "name": "FRED Personal Saving Rate",
+        "descr": "SFA FRED Personal Saving Rate",
+        "dtype": "time series",
+        "stype": "1M",
+        "col_hdr_path": ["observations"],
+        "col_hdr_kind": "key",
+        "data_path": ["observations"],
+        "data_kind": "value",
+        "url": "https://api.stlouisfed.org/fred/series/observations",
+        "params":
+        {
+            "series_id": "PSAVERT",
+            "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
+            "file_type": "json"
+        }
+    },
+    "36":
+    {
+        "active": true,
+        "name": "FRED Personal Consumption Expenditures",
+        "descr": "SFA FRED Personal Consumption Expenditures",
+        "dtype": "time series",
+        "stype": "1M",
+        "col_hdr_path": ["observations"],
+        "col_hdr_kind": "key",
+        "data_path": ["observations"],
+        "data_kind": "value",
+        "url": "https://api.stlouisfed.org/fred/series/observations",
+        "params":
+        {
+            "series_id": "PCE",
+            "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
+            "file_type": "json"
+        }
     }
 }
