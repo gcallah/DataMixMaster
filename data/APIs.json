@@ -332,5 +332,195 @@
         {
             "X-App-Token": "5PBkc0fC5YkW8xhB80bP1UvY4"
         }
+    },
+    "18":
+    {
+        "active": true,
+        "name": "FRED Unemployment Rate",
+        "descr": "SFA FRED Unemployment Rate",
+        "dtype": "time series",
+        "stype": "1M",
+        "col_hdr_path": ["observations"],
+        "col_hdr_kind": "key",
+        "data_path": ["observations"],
+        "data_kind": "value",
+        "url": "https://api.stlouisfed.org/fred/series/observations",
+        "params":
+        {
+            "series_id": "UNRATE",
+            "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
+            "file_type": "json"
+        }
+    },
+    "19":
+    {
+        "active": true,
+        "name": "FRED 4-Week Moving Average of Continued Claims (Insured Unemployment)",
+        "descr": "SFA FRED 4-Week Moving Average of Continued Claims (Insured Unemployment)",
+        "dtype": "time series",
+        "stype": "7D",
+        "col_hdr_path": ["observations"],
+        "col_hdr_kind": "key",
+        "data_path": ["observations"],
+        "data_kind": "value",
+        "url": "https://api.stlouisfed.org/fred/series/observations",
+        "params":
+        {
+            "series_id": "CC4WSA",
+            "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
+            "file_type": "json"
+        }
+    },
+    "20":
+    {
+        "active": true,
+        "name": "FRED Total Vehicle Sales",
+        "descr": "SFA FRED Total Vehicle Sales",
+        "dtype": "time series",
+        "stype": "1M",
+        "col_hdr_path": ["observations"],
+        "col_hdr_kind": "key",
+        "data_path": ["observations"],
+        "data_kind": "value",
+        "url": "https://api.stlouisfed.org/fred/series/observations",
+        "params":
+        {
+            "series_id": "TOTALSA",
+            "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
+            "file_type": "json"
+        }
+    },
+    "21":
+    {
+        "active": true,
+        "name": "FRED Advance Real Retail and Food Services Sales",
+        "descr": "SFA FRED Advance Real Retail and Food Services Sales",
+        "dtype": "time series",
+        "stype": "1M",
+        "col_hdr_path": ["observations"],
+        "col_hdr_kind": "key",
+        "data_path": ["observations"],
+        "data_kind": "value",
+        "url": "https://api.stlouisfed.org/fred/series/observations",
+        "params":
+        {
+            "series_id": "RRSFS",
+            "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
+            "file_type": "json"
+        }
+    },
+    "22":
+    {
+        "active": true,
+        "name": "FRED 4-Week Moving Average of Initial Claims",
+        "descr": "SFA FRED 4-Week Moving Average of Initial Claims",
+        "dtype": "time series",
+        "stype": "7D",
+        "col_hdr_path": ["observations"],
+        "col_hdr_kind": "key",
+        "data_path": ["observations"],
+        "data_kind": "value",
+        "url": "https://api.stlouisfed.org/fred/series/observations",
+        "params":
+        {
+            "series_id": "IC4WSA",
+            "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
+            "file_type": "json"
+        }
+    },
+    "23":
+    {
+        "active": true,
+        "name": "FRED Initial Claims",
+        "descr": "SFA FRED Initial Claims",
+        "dtype": "time series",
+        "stype": "7D",
+        "col_hdr_path": ["observations"],
+        "col_hdr_kind": "key",
+        "data_path": ["observations"],
+        "data_kind": "value",
+        "url": "https://api.stlouisfed.org/fred/series/observations",
+        "params":
+        {
+            "series_id": "ICSA",
+            "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
+            "file_type": "json"
+        }
+    },
+    "24":
+    {
+        "active": true,
+        "name": "FRED Continued Claims (Insured Unemployment)",
+        "descr": "SFA FRED Continued Claims (Insured Unemployment)",
+        "dtype": "time series",
+        "stype": "7D",
+        "col_hdr_path": ["observations"],
+        "col_hdr_kind": "key",
+        "data_path": ["observations"],
+        "data_kind": "value",
+        "url": "https://api.stlouisfed.org/fred/series/observations",
+        "params":
+        {
+            "series_id": "CCSA",
+            "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
+            "file_type": "json"
+        }
+    },
+    "25":
+    {
+        "active": true,
+        "name": "FRED Households and Nonprofit Debt",
+        "descr": "SFA FRED Households and Nonprofit Debt (Quarterly)",
+        "dtype": "time series",
+        "stype": "3M",
+        "col_hdr_path": ["observations"],
+        "col_hdr_kind": "key",
+        "data_path": ["observations"],
+        "data_kind": "value",
+        "url": "https://api.stlouisfed.org/fred/series/observations",
+        "params":
+        {
+            "series_id": "CMDEBT",
+            "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
+            "file_type": "json"
+        }
+    },
+    "26":
+    {
+        "active": true,
+        "name": "FRED Nonfinancial Corporate Debt",
+        "descr": "SFA FRED Nonfinancial Corporate Debt (Quarterly)",
+        "dtype": "time series",
+        "stype": "3M",
+        "col_hdr_path": ["observations"],
+        "col_hdr_kind": "key",
+        "data_path": ["observations"],
+        "data_kind": "value",
+        "url": "https://api.stlouisfed.org/fred/series/observations",
+        "params":
+        {
+            "series_id": "BCNSDODNS",
+            "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
+            "file_type": "json"
+        }
+    },
+    "27":
+    {
+        "active": true,
+        "name": "FRED Current General Business Conditions; Diffusion Index for New York",
+        "descr": "SFA FRED Current General Business Conditions; Diffusion Index for New York",
+        "dtype": "time series",
+        "stype": "1M",
+        "col_hdr_path": ["observations"],
+        "col_hdr_kind": "key",
+        "data_path": ["observations"],
+        "data_kind": "value",
+        "url": "https://api.stlouisfed.org/fred/series/observations",
+        "params":
+        {
+            "series_id": "GACDISA066MSFRBNY",
+            "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
+            "file_type": "json"
+        }
     }
 }
