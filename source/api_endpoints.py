@@ -125,8 +125,8 @@ class API(Resource):
         return _fmt_ds_resp(ds, fmt)
 
 
-@app_api.route('/join')
-class Join(Resource):
+@app_api.route('/fetch_data')
+class FetchData(Resource):
     """
     Join two APIs on a key.
     Simple join should return message if they can't be so joined.

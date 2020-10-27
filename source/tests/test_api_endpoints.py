@@ -26,7 +26,7 @@ def test_endpoints(client):
     resp = client.get('/endpoints')
     resp_json = resp.get_json()
     endpoints = ['/API/<string:api_id>', '/APIs', '/Home', '/endpoints',
-                 '/hello', '/join']
+                 '/hello', '/fetch_data']
 
     for ep in endpoints:
         assert ep in resp_json[ENDPOINT_STR]
@@ -86,7 +86,7 @@ def test_simple_join_get(client):
     """
     Test that we can request a simple join of two endpoints via GET.
     """
-    resp = client.get('/join?api1_id=15&api2_id=16&spec=simple.yaml')
+    resp = client.get('/fetch_data?api1_id=15&api2_id=16&spec=simple.yaml')
 
     assert resp.status_code == OK
 
@@ -97,7 +97,7 @@ def test_simple_join_post(client):
     """
     spec = {'APIs': [{'15': None}, {'16': None}]}
 
-    resp = client.post('/join',
+    resp = client.post('/fetch_data',
                        json=dict(spec=yaml.dump(spec)))
 
     assert resp.status_code == OK
@@ -123,6 +123,6 @@ def test_complex_join_post(client):
       - "14": *NO_CHANGE
     """
 
-    resp = client.post('/join', json=dict(spec=yaml_spec))
+    resp = client.post('/fetch_data', json=dict(spec=yaml_spec))
 
     assert resp.status_code == OK

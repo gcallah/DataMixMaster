@@ -151,6 +151,52 @@ This serves as a simple "pass through" for external APIs.</p></div>
 </dd>
 </dl>
 </dd>
+<dt id="source.api_endpoints.FetchData"><code class="flex name class">
+<span>class <span class="ident">FetchData</span></span>
+<span>(</span><span>api=None, *args, **kwargs)</span>
+</code></dt>
+<dd>
+<div class="desc"><p>Join two APIs on a key.
+Simple join should return message if they can't be so joined.</p></div>
+<h3>Ancestors</h3>
+<ul class="hlist">
+<li>flask_restx.resource.Resource</li>
+<li>flask.views.MethodView</li>
+<li>flask.views.View</li>
+</ul>
+<h3>Class variables</h3>
+<dl>
+<dt id="source.api_endpoints.FetchData.endpoint"><code class="name">var <span class="ident">endpoint</span></code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+<dt id="source.api_endpoints.FetchData.methods"><code class="name">var <span class="ident">methods</span></code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+</dl>
+<h3>Methods</h3>
+<dl>
+<dt id="source.api_endpoints.FetchData.get"><code class="name flex">
+<span>def <span class="ident">get</span></span>(<span>self)</span>
+</code></dt>
+<dd>
+<div class="desc"><p>Joins two APIs of like dtype and stype and returns the result.</p></div>
+</dd>
+<dt id="source.api_endpoints.FetchData.mediatypes"><code class="name flex">
+<span>def <span class="ident">mediatypes</span></span>(<span>resource_cls)</span>
+</code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+<dt id="source.api_endpoints.FetchData.post"><code class="name flex">
+<span>def <span class="ident">post</span></span>(<span>self)</span>
+</code></dt>
+<dd>
+<div class="desc"><p>Joins two APIs according to the spec given in the payload.</p></div>
+</dd>
+</dl>
+</dd>
 <dt id="source.api_endpoints.Hello"><code class="flex name class">
 <span>class <span class="ident">Hello</span></span>
 <span>(</span><span>api=None, *args, **kwargs)</span>
@@ -229,52 +275,6 @@ This serves as a simple "pass through" for external APIs.</p></div>
 </dd>
 </dl>
 </dd>
-<dt id="source.api_endpoints.Join"><code class="flex name class">
-<span>class <span class="ident">Join</span></span>
-<span>(</span><span>api=None, *args, **kwargs)</span>
-</code></dt>
-<dd>
-<div class="desc"><p>Join two APIs on a key.
-Simple join should return message if they can't be so joined.</p></div>
-<h3>Ancestors</h3>
-<ul class="hlist">
-<li>flask_restx.resource.Resource</li>
-<li>flask.views.MethodView</li>
-<li>flask.views.View</li>
-</ul>
-<h3>Class variables</h3>
-<dl>
-<dt id="source.api_endpoints.Join.endpoint"><code class="name">var <span class="ident">endpoint</span></code></dt>
-<dd>
-<div class="desc"></div>
-</dd>
-<dt id="source.api_endpoints.Join.methods"><code class="name">var <span class="ident">methods</span></code></dt>
-<dd>
-<div class="desc"></div>
-</dd>
-</dl>
-<h3>Methods</h3>
-<dl>
-<dt id="source.api_endpoints.Join.get"><code class="name flex">
-<span>def <span class="ident">get</span></span>(<span>self)</span>
-</code></dt>
-<dd>
-<div class="desc"><p>Joins two APIs of like dtype and stype and returns the result.</p></div>
-</dd>
-<dt id="source.api_endpoints.Join.mediatypes"><code class="name flex">
-<span>def <span class="ident">mediatypes</span></span>(<span>resource_cls)</span>
-</code></dt>
-<dd>
-<div class="desc"></div>
-</dd>
-<dt id="source.api_endpoints.Join.post"><code class="name flex">
-<span>def <span class="ident">post</span></span>(<span>self)</span>
-</code></dt>
-<dd>
-<div class="desc"><p>Joins two APIs according to the spec given in the payload.</p></div>
-</dd>
-</dl>
-</dd>
 </dl>
 </section>
 </article>
@@ -319,6 +319,16 @@ Simple join should return message if they can't be so joined.</p></div>
 </ul>
 </li>
 <li>
+<h4><code><a title="source.api_endpoints.FetchData" href="#source.api_endpoints.FetchData">FetchData</a></code></h4>
+<ul class="">
+<li><code><a title="source.api_endpoints.FetchData.endpoint" href="#source.api_endpoints.FetchData.endpoint">endpoint</a></code></li>
+<li><code><a title="source.api_endpoints.FetchData.get" href="#source.api_endpoints.FetchData.get">get</a></code></li>
+<li><code><a title="source.api_endpoints.FetchData.mediatypes" href="#source.api_endpoints.FetchData.mediatypes">mediatypes</a></code></li>
+<li><code><a title="source.api_endpoints.FetchData.methods" href="#source.api_endpoints.FetchData.methods">methods</a></code></li>
+<li><code><a title="source.api_endpoints.FetchData.post" href="#source.api_endpoints.FetchData.post">post</a></code></li>
+</ul>
+</li>
+<li>
 <h4><code><a title="source.api_endpoints.Hello" href="#source.api_endpoints.Hello">Hello</a></code></h4>
 <ul class="">
 <li><code><a title="source.api_endpoints.Hello.endpoint" href="#source.api_endpoints.Hello.endpoint">endpoint</a></code></li>
@@ -334,16 +344,6 @@ Simple join should return message if they can't be so joined.</p></div>
 <li><code><a title="source.api_endpoints.Home.get" href="#source.api_endpoints.Home.get">get</a></code></li>
 <li><code><a title="source.api_endpoints.Home.mediatypes" href="#source.api_endpoints.Home.mediatypes">mediatypes</a></code></li>
 <li><code><a title="source.api_endpoints.Home.methods" href="#source.api_endpoints.Home.methods">methods</a></code></li>
-</ul>
-</li>
-<li>
-<h4><code><a title="source.api_endpoints.Join" href="#source.api_endpoints.Join">Join</a></code></h4>
-<ul class="">
-<li><code><a title="source.api_endpoints.Join.endpoint" href="#source.api_endpoints.Join.endpoint">endpoint</a></code></li>
-<li><code><a title="source.api_endpoints.Join.get" href="#source.api_endpoints.Join.get">get</a></code></li>
-<li><code><a title="source.api_endpoints.Join.mediatypes" href="#source.api_endpoints.Join.mediatypes">mediatypes</a></code></li>
-<li><code><a title="source.api_endpoints.Join.methods" href="#source.api_endpoints.Join.methods">methods</a></code></li>
-<li><code><a title="source.api_endpoints.Join.post" href="#source.api_endpoints.Join.post">post</a></code></li>
 </ul>
 </li>
 </ul>
