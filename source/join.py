@@ -33,7 +33,7 @@ def join(spec: JoinSpec) -> DataSet:
     ds2 = DataSet.from_api_call(api2_id)
 
     ds1 = _normalize_data_set(ds1, spec.api_specs[0])
-    ds2 = _normalize_data_set(ds2, spec.api_specs[0])
+    ds2 = _normalize_data_set(ds2, spec.api_specs[1])
 
     return _normalized_join(ds1, ds2)
 
