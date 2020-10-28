@@ -31,7 +31,7 @@
 <h2 class="section-title" id="header-functions">Functions</h2>
 <dl>
 <dt id="source.spec.assemble_spec"><code class="name flex">
-<span>def <span class="ident">assemble_spec</span></span>(<span>api1_id: str = None, api2_id: str = None, spec_str: str = None, spec_file_nm: str = None) ‑> <a title="source.spec.JoinSpec" href="#source.spec.JoinSpec">JoinSpec</a></span>
+<span>def <span class="ident">assemble_spec</span></span>(<span>api1_id: str = None, api2_id: str = None, spec_str: str = None, spec_file_nm: str = None) ‑> <a title="source.spec.Spec" href="#source.spec.Spec">Spec</a></span>
 </code></dt>
 <dd>
 <div class="desc"><p>Assembles and returns a join specification dict.</p>
@@ -50,7 +50,7 @@
 </dl>
 <h2 id="returns">Returns</h2>
 <dl>
-<dt><code><a title="source.spec.JoinSpec" href="#source.spec.JoinSpec">JoinSpec</a></code></dt>
+<dt><code><a title="source.spec.Spec" href="#source.spec.Spec">Spec</a></code></dt>
 <dd>The join specification.</dd>
 </dl></div>
 </dd>
@@ -111,22 +111,25 @@ applied.</dd>
 </dd>
 </dl>
 </dd>
-<dt id="source.spec.JoinSpec"><code class="flex name class">
-<span>class <span class="ident">JoinSpec</span></span>
+<dt id="source.spec.Spec"><code class="flex name class">
+<span>class <span class="ident">Spec</span></span>
 <span>(</span><span>api_specs)</span>
 </code></dt>
 <dd>
-<div class="desc"><p>The specification for a join of an unlimited number of API responses
-and DataSets.</p></div>
+<div class="desc"><p>The specification for the creation of a new DataSet based on other
+datasets.</p>
+<p>Each api_spec contains instructions for how an API response's DataSet
+will be transformed. If there is more than one api_spec, the results
+of all the DataSet transformations will be joined into a new DataSet.</p></div>
 <h3>Static methods</h3>
 <dl>
-<dt id="source.spec.JoinSpec.from_yaml_str"><code class="name flex">
+<dt id="source.spec.Spec.from_yaml_str"><code class="name flex">
 <span>def <span class="ident">from_yaml_str</span></span>(<span>yaml_str)</span>
 </code></dt>
 <dd>
 <div class="desc"><p>Creates a join spec from a yaml string.</p></div>
 </dd>
-<dt id="source.spec.JoinSpec.simple_join"><code class="name flex">
+<dt id="source.spec.Spec.simple_join"><code class="name flex">
 <span>def <span class="ident">simple_join</span></span>(<span>api1_id, api2_id)</span>
 </code></dt>
 <dd>
@@ -169,10 +172,10 @@ joined.</p></div>
 </ul>
 </li>
 <li>
-<h4><code><a title="source.spec.JoinSpec" href="#source.spec.JoinSpec">JoinSpec</a></code></h4>
+<h4><code><a title="source.spec.Spec" href="#source.spec.Spec">Spec</a></code></h4>
 <ul class="">
-<li><code><a title="source.spec.JoinSpec.from_yaml_str" href="#source.spec.JoinSpec.from_yaml_str">from_yaml_str</a></code></li>
-<li><code><a title="source.spec.JoinSpec.simple_join" href="#source.spec.JoinSpec.simple_join">simple_join</a></code></li>
+<li><code><a title="source.spec.Spec.from_yaml_str" href="#source.spec.Spec.from_yaml_str">from_yaml_str</a></code></li>
+<li><code><a title="source.spec.Spec.simple_join" href="#source.spec.Spec.simple_join">simple_join</a></code></li>
 </ul>
 </li>
 </ul>

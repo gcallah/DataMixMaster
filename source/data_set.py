@@ -64,6 +64,7 @@ class DataSet(object):
                  our_hdrs: dict = None,
                  api_resp_hdrs: dict = None,
                  df: pd.DataFrame or None = None):
+
         self.name = name
         self.descr = descr
 

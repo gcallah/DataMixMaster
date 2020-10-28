@@ -32,14 +32,14 @@
 <h2 class="section-title" id="header-functions">Functions</h2>
 <dl>
 <dt id="source.join.join"><code class="name flex">
-<span>def <span class="ident">join</span></span>(<span>spec: <a title="source.spec.JoinSpec" href="spec.html#source.spec.JoinSpec">JoinSpec</a>) ‑> <a title="source.data_set.DataSet" href="data_set.html#source.data_set.DataSet">DataSet</a></span>
+<span>def <span class="ident">join</span></span>(<span>data_sets: List[<a title="source.data_set.DataSet" href="data_set.html#source.data_set.DataSet">DataSet</a>]) ‑> <a title="source.data_set.DataSet" href="data_set.html#source.data_set.DataSet">DataSet</a></span>
 </code></dt>
 <dd>
-<div class="desc"><p>Joins DataSets according to the yaml join specification.</p>
+<div class="desc"><p>Joins any number datasets of like dtype and stype.</p>
 <h2 id="parameters">Parameters</h2>
 <dl>
-<dt><strong><code>spec</code></strong></dt>
-<dd>A yaml string that describes the join to take place.</dd>
+<dt><strong><code>data_sets</code></strong> :&ensp;<code>List[DataSet]</code></dt>
+<dd>One of the DataSets to be joined.</dd>
 </dl>
 <h2 id="returns">Returns</h2>
 <dl>

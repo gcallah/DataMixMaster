@@ -1,0 +1,49 @@
+from unittest.mock import Mock
+
+import pandas as pd
+
+from source.common import TIME_SERIES
+from source.data_set import DataSet
+from source.spec import ColSpec
+from source.transform import transform
+
+
+def test_transform_from_monthly_to_yearly():
+    """
+    Test transforming a monthly dataset that spans two years into
+    a yearly dataset. Since we have to choose a downsampling method,
+    we group the values per year by taking the mean.
+    """
+
+    index = pd.date_range(start='1/1/2020', periods=24, freq='1M')
+    data = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12,
+            13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24]
+    col_nms = ['val']
+
+    df = pd.DataFrame(data=data,
+                      index=index,
+                      columns=col_nms)
+
+    ds = DataSet(name='test',
+                 descr='test transform from monthly to yearly',
+                 dtype=TIME_SERIES,
+                 stype='1M',
+                 df=df)
+
+    api_spec = Mock(api_id=987654321,
+                    freq='1Y',
+                    by_col=[ColSpec(col_nms=col_nms,
+                                    func='mean',
+                                    type_='float64')])
+
+    ds = transform(ds, api_spec)
+
+    correct_index = pd.date_range(start='1/1/2020', periods=2, freq='1Y')
+    correct_data = [6.5, 18.5]
+    correct_col_nms = ['val']
+
+    correct_df = pd.DataFrame(data=correct_data,
+                              index=correct_index,
+                              columns=correct_col_nms)
+
+    assert ds.data.equals(correct_df)

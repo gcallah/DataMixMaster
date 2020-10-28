@@ -1,0 +1,61 @@
+
+import pandas as pd
+
+from source.common import TIME_SERIES
+from source.data_set import DataSet
+from source.join import join
+from source.key_maker import get_common_pk_nm
+
+
+def test_outer_join():
+    """
+    Test joining two DataSets whose primary key overlaps somewhat,
+    but not entirely.
+    """
+    common_pk_nm = get_common_pk_nm(TIME_SERIES, '1D')
+
+    index = pd.date_range(start='1/1/2020',
+                          periods=3,
+                          freq='1D',
+                          name=common_pk_nm)
+    data = [1, 2, 3]
+    col_nms = ['val_1']
+
+    df1 = pd.DataFrame(data=data,
+                       index=index,
+                       columns=col_nms)
+
+    ds1 = DataSet(name='test',
+                  descr='test ds that starts on jan 1st 2020',
+                  dtype=TIME_SERIES,
+                  stype='1D',
+                  df=df1)
+
+    index = pd.date_range(start='1/2/2020',
+                          periods=3,
+                          freq='1D',
+                          name=common_pk_nm)
+    data = ['a', 'b', 'c']
+    col_nms = ['val_2']
+
+    df2 = pd.DataFrame(data=data,
+                       index=index,
+                       columns=col_nms)
+
+    ds2 = DataSet(name='test',
+                  descr='test ds that starts on jan 2nd 2020',
+                  dtype=TIME_SERIES,
+                  stype='1D',
+                  df=df2)
+
+    joined_ds = join([ds1, ds2])
+
+    index = pd.date_range(start='1/1/2020', periods=4, freq='1D')
+    data = [[1, None], [2, 'a'], [3, 'b'], [None, 'c']]
+    col_nms = ['val_1', 'val_2']
+
+    correct_df = pd.DataFrame(data=data,
+                              index=index,
+                              columns=col_nms)
+
+    assert joined_ds.data.equals(correct_df)

@@ -12,7 +12,6 @@ from werkzeug.routing import Rule
 
 from source.api import load_db
 from source.data_set import DataSet
-from source.join import join
 
 from source.exceptions import (
     APINotFoundException, DTypeMismatchError, STypeMismatchError,
@@ -21,6 +20,7 @@ from source.exceptions import (
     JoinRequestException
 )
 from source.spec import assemble_spec
+from source.fetch import fetch
 
 app = Flask(__name__)
 app.config['ERROR_404_HELP'] = False
@@ -121,6 +121,7 @@ class API(Resource):
         Fetch an API and return it as JSON.
         """
         ds = DataSet.from_api_call(api_id)
+
         fmt = request.args.get('fmt', 'json')
         return _fmt_ds_resp(ds, fmt)
 
@@ -142,16 +143,15 @@ class FetchData(Resource):
         api1_id = request.args.get('api1_id')
         api2_id = request.args.get('api2_id')
         spec_file_nm = request.args.get('spec')
+        fmt = request.args.get('fmt', 'json')
 
         spec = assemble_spec(api1_id=api1_id,
                              api2_id=api2_id,
                              spec_file_nm=spec_file_nm)
 
-        joined_ds = join(spec)
+        ds = fetch(spec)
 
-        fmt = request.args.get('fmt', 'json')
-
-        return _fmt_ds_resp(joined_ds, fmt)
+        return _fmt_ds_resp(ds, fmt)
 
     @app_api.expect(app_api.model('Resource', {
         'spec': fields.String,
@@ -164,7 +164,7 @@ class FetchData(Resource):
         fmt = request.json.get('fmt', 'json')
 
         spec = assemble_spec(spec_str=request.json.get('spec'))
-        ds = join(spec)
+        ds = fetch(spec)
         return _fmt_ds_resp(ds, fmt)
 
 

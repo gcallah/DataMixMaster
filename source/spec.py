@@ -8,10 +8,14 @@ APIs = 'APIs'
 JOIN_SPECS_DIR = os.getenv("JOIN_SPECS_DIR", default="../join_specs")
 
 
-class JoinSpec:
+class Spec:
     """
-    The specification for a join of an unlimited number of API responses
-    and DataSets.
+    The specification for the creation of a new DataSet based on other
+    datasets.
+
+    Each api_spec contains instructions for how an API response's DataSet
+    will be transformed. If there is more than one api_spec, the results
+    of all the DataSet transformations will be joined into a new DataSet.
     """
     def __init__(self, api_specs):
         self.api_specs = [APISpec.from_dict(api_spec)
@@ -98,7 +102,7 @@ class ColSpec:
 def assemble_spec(api1_id: str = None,
                   api2_id: str = None,
                   spec_str: str = None,
-                  spec_file_nm: str = None) -> JoinSpec:
+                  spec_file_nm: str = None) -> Spec:
     """
     Assembles and returns a join specification dict.
 
@@ -117,16 +121,16 @@ def assemble_spec(api1_id: str = None,
 
     Returns
     -------
-    JoinSpec
+    Spec
         The join specification.
     """
     if spec_file_nm:
         spec_str = _get_spec_from_file(spec_file_nm)
 
     if not spec_str and api1_id and api2_id:
-        spec = JoinSpec.simple_join(api1_id, api2_id)
+        spec = Spec.simple_join(api1_id, api2_id)
     else:
-        spec = JoinSpec.from_yaml_str(spec_str)
+        spec = Spec.from_yaml_str(spec_str)
         _add_apis_to_spec(spec, api1_id, api2_id)
 
     return spec
@@ -144,7 +148,7 @@ def _get_spec_from_file(file_nm: str) -> str:
 
 
 def _add_apis_to_spec(
-        spec: JoinSpec,
+        spec: Spec,
         api1_id: str,
         api2_id: str):
     """
