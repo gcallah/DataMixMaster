@@ -1,6 +1,8 @@
 """
 This module contains all of our endpoints, and their documentation.
 """
+# import subprocess
+
 from http.client import (
     NOT_FOUND, FORBIDDEN, INTERNAL_SERVER_ERROR, BAD_REQUEST
 )
@@ -132,7 +134,7 @@ class API(Resource):
 @app_api.route('/fetch_data')
 class FetchData(Resource):
     """
-    Join two APIs on a key.
+    Fetch and format the data for one or more API keys.
     Simple join should return message if they can't be so joined.
     """
 
@@ -142,7 +144,7 @@ class FetchData(Resource):
                          'title': 'The title of the resulting DataSet'})
     def get(self):
         """
-        Joins two APIs of like dtype and stype and returns the result.
+        Fetch and format the data for one or more API keys.
         """
         api1_id = request.args.get('api1_id')
         api2_id = request.args.get('api2_id')
@@ -154,6 +156,11 @@ class FetchData(Resource):
                              api2_id=api2_id,
                              spec_file_nm=spec_file_nm)
 
+        # run proc_req and pass it spec.
+        # result = subprocess.run(['source/proc_req.py', str(spec)],
+        #                        stdout=subprocess.PIPE)
+        # print(result.stdout)
+        # print(spec)
         ds = fetch(spec)
 
         return _fmt_ds_resp(ds, fmt, title)
@@ -165,7 +172,7 @@ class FetchData(Resource):
     }))
     def post(self):
         """
-        Joins two APIs according to the spec given in the payload.
+        Fetch and format the data for one or more API keys.
         """
         fmt = request.json.get('fmt', 'json')
         title = request.json.get('title')

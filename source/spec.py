@@ -21,6 +21,12 @@ class Spec:
         self.api_specs = [APISpec.from_dict(api_spec)
                           for api_spec in api_specs]
 
+    def __str__(self):
+        ret_str = ""
+        for api_spec in self.api_specs:
+            ret_str += str(api_spec) + " "
+        return ret_str
+
     @classmethod
     def from_yaml_str(cls, yaml_str):
         """
@@ -60,6 +66,9 @@ class APISpec:
         self.freq = freq
         self.by_col = [ColSpec.from_dict(col_spec)
                        for col_spec in col_specs] if col_specs else None
+
+    def __str__(self):
+        return self.api_id  # + self.freq
 
     @classmethod
     def from_dict(cls, d):
