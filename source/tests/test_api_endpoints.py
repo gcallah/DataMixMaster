@@ -63,7 +63,7 @@ def test_call_inactive_api(client):
     """
     We should refuse to call apis marked as inactive in our DB.
     """
-    result = client.get('/API/1')
+    result = client.get('/API/2')
     assert result.status_code == FORBIDDEN
 
 
@@ -82,13 +82,48 @@ def test_api_fields(client):
         assert field in resp_json
 
 
-def test_simple_join_get(client):
+def test_change_api_ds_title(client):
     """
-    Test that we can request a simple join of two endpoints via GET.
+    Check if required fields are returned for an API.
+    """
+    new_title = "new_title"
+
+    resp = client.get(f'/API/0?title={new_title}')
+    resp_json = resp.get_json()
+
+    assert resp_json[NAME] == new_title
+
+
+def test_simple_join_get_w_yaml(client):
+    """
+    Test that we can request a simple join of two endpoints via GET with
+    a yaml join spec file provided.
     """
     resp = client.get('/fetch_data?api1_id=15&api2_id=16&spec=simple.yaml')
 
     assert resp.status_code == OK
+
+
+def test_simple_join_get_no_yaml(client):
+    """
+    Test that we can request a simple join of two endpoints via GET with
+    no yaml join spec file provided.
+    """
+    resp = client.get('/fetch_data?api1_id=15&api2_id=16')
+
+    assert resp.status_code == OK
+
+
+def test_change_joined_ds_title(client):
+    """
+    Check if required fields are returned for an API.
+    """
+    new_title = "new_title"
+
+    resp = client.get(f'/fetch_data?api1_id=15&api2_id=16&title={new_title}')
+    resp_json = resp.get_json()
+
+    assert resp_json[NAME] == new_title
 
 
 def test_simple_join_post(client):

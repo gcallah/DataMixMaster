@@ -36,7 +36,7 @@ class Spec:
         Creates a join spec of two APIs that need no modification to be
         joined.
         """
-        api_specs = {api1_id: None, api2_id: None}
+        api_specs = [{api1_id: None}, {api2_id: None}]
         return cls(api_specs)
 
 

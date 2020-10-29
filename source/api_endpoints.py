@@ -110,7 +110,8 @@ class APIs(Resource):
 
 
 @app_api.route('/API/<string:api_id>')
-@app_api.doc(params={'fmt': '"json" or "csv" (defaults to "json")'})
+@app_api.doc(params={'fmt': '"json" or "csv" (defaults to "json")',
+                     'title': 'The title of the resulting DataSet'})
 class API(Resource):
     """
     Our class to fetch an API and return it in our format.
@@ -120,10 +121,12 @@ class API(Resource):
         """
         Fetch an API and return it as JSON.
         """
+        title = request.args.get('title')
+        fmt = request.args.get('fmt', 'json')
+
         ds = DataSet.from_api_call(api_id)
 
-        fmt = request.args.get('fmt', 'json')
-        return _fmt_ds_resp(ds, fmt)
+        return _fmt_ds_resp(ds, fmt, title)
 
 
 @app_api.route('/fetch_data')
@@ -135,7 +138,8 @@ class FetchData(Resource):
 
     @app_api.doc(params={'api1_id': 'An API ID', 'api2_id': 'Another API ID',
                          'fmt': '"json" or "csv" (defaults to "json")',
-                         'spec': 'the name of the join spec yaml file'})
+                         'spec': 'the name of the join spec yaml file',
+                         'title': 'The title of the resulting DataSet'})
     def get(self):
         """
         Joins two APIs of like dtype and stype and returns the result.
@@ -144,6 +148,7 @@ class FetchData(Resource):
         api2_id = request.args.get('api2_id')
         spec_file_nm = request.args.get('spec')
         fmt = request.args.get('fmt', 'json')
+        title = request.args.get('title')
 
         spec = assemble_spec(api1_id=api1_id,
                              api2_id=api2_id,
@@ -151,21 +156,23 @@ class FetchData(Resource):
 
         ds = fetch(spec)
 
-        return _fmt_ds_resp(ds, fmt)
+        return _fmt_ds_resp(ds, fmt, title)
 
     @app_api.expect(app_api.model('Resource', {
         'spec': fields.String,
-        'fmt': fields.String
+        'fmt': fields.String,
+        'title': fields.String
     }))
     def post(self):
         """
         Joins two APIs according to the spec given in the payload.
         """
         fmt = request.json.get('fmt', 'json')
+        title = request.json.get('title')
 
         spec = assemble_spec(spec_str=request.json.get('spec'))
         ds = fetch(spec)
-        return _fmt_ds_resp(ds, fmt)
+        return _fmt_ds_resp(ds, fmt, title)
 
 
 @app_api.route('/Home')
@@ -180,10 +187,13 @@ class Home(Resource):
         return render_template('index.html')
 
 
-def _fmt_ds_resp(ds: DataSet, fmt: str) -> Response:
+def _fmt_ds_resp(ds: DataSet, fmt: str, title: str = None) -> Response:
     """
     Returns DataSet in Flask Response according to the prescribed format.
     """
+    if title is not None:
+        ds.name = title
+
     fmt_ds = ds.convert(fmt)
     resp = make_response(fmt_ds)
     if fmt == 'json':
