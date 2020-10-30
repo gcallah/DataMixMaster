@@ -1,11 +1,13 @@
 """
 This module contains all of our endpoints, and their documentation.
 """
-# import subprocess
+import os
+import subprocess
 
 from http.client import (
     NOT_FOUND, FORBIDDEN, INTERNAL_SERVER_ERROR, BAD_REQUEST
 )
+from pathlib import Path
 
 from flask import Flask, render_template, request, Response, make_response
 from flask_cors import CORS
@@ -34,6 +36,7 @@ DEF_PORT = 8000
 LOCAL_HOST = "127.0.0.1"
 
 ENDPOINT_STR = "Available endpoints"
+SOURCE_DIR = os.getenv("SOURCE_DIR", default=".")
 
 
 @app_api.route('/hello')
@@ -151,14 +154,14 @@ class FetchData(Resource):
         fmt = request.args.get('fmt', 'json')
         title = request.args.get('title')
 
+        source_dir = Path(SOURCE_DIR)
+        result = subprocess.run([source_dir / 'proc_req.py', *request.args],
+                                stdout=subprocess.PIPE)
+        print(result.stdout)
+
         spec = assemble_spec(api_ids=api_ids,
                              spec_file_nm=spec_file_nm)
 
-        # run proc_req and pass it spec.
-        # result = subprocess.run(['source/proc_req.py', str(spec)],
-        #                        stdout=subprocess.PIPE)
-        # print(result.stdout)
-        # print(spec)
         ds = fetch(spec)
 
         return _fmt_ds_resp(ds, fmt, title)
