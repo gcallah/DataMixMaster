@@ -1,6 +1,7 @@
 
 import os
 import yaml
+import re
 
 APIs = 'APIs'
 
@@ -174,6 +175,38 @@ def _load_yaml_string(yaml_str: str):
     """
     Safely load a yaml string.
     """
-    # per pyyaml's warning, we load yaml using the SafeLoader:
+    yaml_str = _load_env_vars(yaml_str)
+
+    # per pyyaml's warning, we load using safe_load:
     # https://github.com/yaml/pyyaml/wiki/PyYAML-yaml.load(input)-Deprecation
     return yaml.safe_load(yaml_str)
+
+
+def _load_env_vars(yaml_str):
+    """
+    Load env vars into yaml string.
+
+    Expressions of the form ${ENV_VAR} are replaced by the environment variable
+    ENV_VAR or None if ENV_VAR is not set.
+
+    Expressions of the form ${ENV_VAR:<default>} are replaced by the
+    environment variable ENV_VAR or <default> if ENV_VAR is not set.
+    """
+    pattern = re.compile(r'.*?\${(\w+)}.*?')
+    matches = pattern.findall(yaml_str)
+    for m in matches:
+        yaml_str = yaml_str.replace(
+            f'${{{m}}}', os.getenv(m)
+        )
+
+    pattern = re.compile(r'''.*?\${(\w+):(['"]\w+['"])}.*?''')
+    matches = pattern.findall(yaml_str)
+    for m in matches:
+        key = m[0]
+        default = m[1]
+        yaml_str = yaml_str.replace(
+            f'${{{key}:{default}}}', os.getenv(key, default)
+        )
+
+    print(f'yaml_str = {yaml_str}')
+    return yaml_str
