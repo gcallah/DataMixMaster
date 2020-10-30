@@ -1,3 +1,4 @@
+# Copyright © 2020 API MixMaster LLC. All rights reserved.
 from source.data_set import DataSet
 from source.join import join
 from source.spec import Spec

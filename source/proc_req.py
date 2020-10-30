@@ -1,4 +1,7 @@
 #!/usr/bin/python3
+
+# Copyright © 2020 API MixMaster LLC. All rights reserved.
+
 import sys
 
 

@@ -1,3 +1,4 @@
+# Copyright © 2020 API MixMaster LLC. All rights reserved.
 """
 Provides the ResponseParser class for parsing API responses
 into pandas DataFrames.

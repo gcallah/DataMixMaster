@@ -1,3 +1,5 @@
+# Copyright © 2020 API MixMaster LLC. All rights reserved.
+
 """
 This file contains commonly used pytest fixtures.
 """

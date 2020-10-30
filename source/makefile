@@ -1,3 +1,4 @@
+# Copyright © 2020 API MixMaster LLC. All rights reserved.
 export API_DATA = ../data/APIs.json
 export JOIN_SPECS_DIR = ../join_specs
 export SOURCE_DIR = ../source

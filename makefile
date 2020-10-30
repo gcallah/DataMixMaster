@@ -1,3 +1,4 @@
+# Copyright © 2020 API MixMaster LLC. All rights reserved.
 # Need to export as ENV var
 export SOURCE_DIR = ./source
 export DOCS_DIR = ./docs

@@ -1,3 +1,5 @@
+# Copyright © 2020 API MixMaster LLC. All rights reserved.
+
 import os
 from unittest import mock
 

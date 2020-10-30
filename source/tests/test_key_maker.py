@@ -1,3 +1,5 @@
+# Copyright © 2020 API MixMaster LLC. All rights reserved.
+
 """
 Tests for the key_maker.py file.
 """

@@ -1,3 +1,4 @@
+# Copyright © 2020 API MixMaster LLC. All rights reserved.
 """
 This module contains all of our endpoints, and their documentation.
 """

@@ -1,3 +1,5 @@
+# Copyright © 2020 API MixMaster LLC. All rights reserved.
+
 """
 This file contains the tests for the DataSet class.
 """

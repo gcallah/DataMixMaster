@@ -1,3 +1,4 @@
+# Copyright © 2020 API MixMaster LLC. All rights reserved.
 """
 Provides the PrimaryKeyHelper class for discovering and applying
 primary keys to our pandas DataFrames.

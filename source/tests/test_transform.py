@@ -1,3 +1,5 @@
+# Copyright © 2020 API MixMaster LLC. All rights reserved.
+
 from unittest.mock import Mock
 
 import pandas as pd
