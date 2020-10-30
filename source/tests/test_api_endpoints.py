@@ -98,7 +98,7 @@ def test_fetch_get_api_id(client):
     """
     Test that we can fetch from a single api from GET /fetch_data
     """
-    resp = client.get('/fetch_data?api1_id=15')
+    resp = client.get('/fetch_data?api_ids=15')
 
     assert resp.status_code == OK
 
@@ -108,7 +108,7 @@ def test_simple_join_get_w_yaml(client):
     Test that we can request a simple join of two endpoints via GET with
     a yaml join spec file provided.
     """
-    resp = client.get('/fetch_data?api1_id=15&api2_id=16&spec=simple.yaml')
+    resp = client.get('/fetch_data?api_ids=15,16&spec=simple.yaml')
 
     assert resp.status_code == OK
 
@@ -118,7 +118,7 @@ def test_simple_join_get_no_yaml(client):
     Test that we can request a simple join of two endpoints via GET with
     no yaml join spec file provided.
     """
-    resp = client.get('/fetch_data?api1_id=15&api2_id=16')
+    resp = client.get('/fetch_data?api_ids=15,16')
 
     assert resp.status_code == OK
 
@@ -129,7 +129,7 @@ def test_change_joined_ds_title(client):
     """
     new_title = "new_title"
 
-    resp = client.get(f'/fetch_data?api1_id=15&api2_id=16&title={new_title}')
+    resp = client.get(f'/fetch_data?api_ids=15,16&title={new_title}')
     resp_json = resp.get_json()
 
     assert resp_json[NAME] == new_title

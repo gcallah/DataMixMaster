@@ -1,5 +1,7 @@
 
 import os
+from typing import List
+
 import yaml
 import re
 
@@ -111,21 +113,16 @@ class ColSpec:
         return cls(d["cols"], d["func"], d["type"])
 
 
-def assemble_spec(api1_id: str = None,
-                  api2_id: str = None,
+def assemble_spec(api_ids: List[str] = None,
                   spec_str: str = None,
                   spec_file_nm: str = None) -> Spec:
     """
-    Assembles and returns a join specification dict.
+    Assembles and returns a Spec.
 
     Parameters
     ----------
-    api1_id
-        One of the APIs to be joined.
-        (If given, api2_id must also be given.)
-    api2_id
-        The other API to be joined.
-        (If given, api1_id must also be given.)
+    api_ids : List[str]
+        A list of API ids.
     spec_str
         A yaml-format string with the join specification.
     spec_file_nm
@@ -140,12 +137,6 @@ def assemble_spec(api1_id: str = None,
         spec_str = _get_spec_from_file(spec_file_nm)
 
     if not spec_str:
-        api_ids = []
-        if api1_id:
-            api_ids.append(api1_id)
-        if api2_id:
-            api_ids.append(api2_id)
-
         if not api_ids:
             raise FetchDataRequestException(
                 "Not enough data to build Spec. Please provide either an "
@@ -156,7 +147,7 @@ def assemble_spec(api1_id: str = None,
 
     else:
         spec = Spec.from_yaml_str(spec_str)
-        _add_apis_to_spec(spec, api1_id, api2_id)
+        _add_apis_to_spec(spec, api_ids)
 
     return spec
 
@@ -174,16 +165,18 @@ def _get_spec_from_file(file_nm: str) -> str:
 
 def _add_apis_to_spec(
         spec: Spec,
-        api1_id: str,
-        api2_id: str):
+        api_ids: List[str]):
     """
-    Set the join specification to use certain APIs.
+    Set the join specification to use the provided APIs.
     """
-    if api1_id:
-        spec.api_specs[0].api_id = api1_id
+    if not api_ids:
+        return
 
-    if api2_id:
-        spec.api_specs[1].api_id = api2_id
+    for i, api_id in enumerate(api_ids):
+        try:
+            spec.api_specs[i].api_id = api_id
+        except IndexError:
+            break
 
 
 def _load_yaml_string(yaml_str: str):

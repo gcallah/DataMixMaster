@@ -135,10 +135,10 @@ class API(Resource):
 class FetchData(Resource):
     """
     Fetch and format the data for one or more API keys.
-    Simple join should return message if they can't be so joined.
     """
 
-    @app_api.doc(params={'api1_id': 'An API ID', 'api2_id': 'Another API ID',
+    @app_api.doc(params={'api_ids': 'Comma separated list of API ids to be '
+                                    'called',
                          'fmt': '"json" or "csv" (defaults to "json")',
                          'spec': 'the name of the join spec yaml file',
                          'title': 'The title of the resulting DataSet'})
@@ -146,14 +146,12 @@ class FetchData(Resource):
         """
         Fetch and format the data for one or more API keys.
         """
-        api1_id = request.args.get('api1_id')
-        api2_id = request.args.get('api2_id')
+        api_ids = request.args.get('api_ids').split(',')
         spec_file_nm = request.args.get('spec')
         fmt = request.args.get('fmt', 'json')
         title = request.args.get('title')
 
-        spec = assemble_spec(api1_id=api1_id,
-                             api2_id=api2_id,
+        spec = assemble_spec(api_ids=api_ids,
                              spec_file_nm=spec_file_nm)
 
         # run proc_req and pass it spec.

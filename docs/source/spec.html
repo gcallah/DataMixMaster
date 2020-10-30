@@ -31,18 +31,14 @@
 <h2 class="section-title" id="header-functions">Functions</h2>
 <dl>
 <dt id="source.spec.assemble_spec"><code class="name flex">
-<span>def <span class="ident">assemble_spec</span></span>(<span>api1_id: str = None, api2_id: str = None, spec_str: str = None, spec_file_nm: str = None) ‑> <a title="source.spec.Spec" href="#source.spec.Spec">Spec</a></span>
+<span>def <span class="ident">assemble_spec</span></span>(<span>api_ids: List[str] = None, spec_str: str = None, spec_file_nm: str = None) ‑> <a title="source.spec.Spec" href="#source.spec.Spec">Spec</a></span>
 </code></dt>
 <dd>
-<div class="desc"><p>Assembles and returns a join specification dict.</p>
+<div class="desc"><p>Assembles and returns a Spec.</p>
 <h2 id="parameters">Parameters</h2>
 <dl>
-<dt><strong><code>api1_id</code></strong></dt>
-<dd>One of the APIs to be joined.
-(If given, api2_id must also be given.)</dd>
-<dt><strong><code>api2_id</code></strong></dt>
-<dd>The other API to be joined.
-(If given, api1_id must also be given.)</dd>
+<dt><strong><code>api_ids</code></strong> :&ensp;<code>List[str]</code></dt>
+<dd>A list of API ids.</dd>
 <dt><strong><code>spec_str</code></strong></dt>
 <dd>A yaml-format string with the join specification.</dd>
 <dt><strong><code>spec_file_nm</code></strong></dt>
