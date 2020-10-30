@@ -19,7 +19,7 @@ from source.exceptions import (
     APINotFoundException, DTypeMismatchError, STypeMismatchError,
     InactiveAPIException, APIConfigurationException,
     UnknownDataSetFormatException, JoinSpecificationException,
-    JoinRequestException
+    FetchDataRequestException
 )
 from source.spec import assemble_spec
 from source.fetch import fetch
@@ -251,8 +251,8 @@ def _handle_join_specification_exception(error):
     return {'message': error.message}, INTERNAL_SERVER_ERROR
 
 
-@app_api.errorhandler(JoinRequestException)
-def _handle_join_request_exception(error):
+@app_api.errorhandler(FetchDataRequestException)
+def _handle_fetch_data_request_exception(error):
     return {'message': error.message}, BAD_REQUEST
 
 

@@ -69,7 +69,7 @@ class JoinSpecificationException(ExceptionWithMsg):
     pass
 
 
-class JoinRequestException(ExceptionWithMsg):
+class FetchDataRequestException(ExceptionWithMsg):
     """
     Raised when the client sent a bad request.
     """

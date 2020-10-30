@@ -3,6 +3,8 @@ import os
 import yaml
 import re
 
+from source.exceptions import FetchDataRequestException
+
 APIs = 'APIs'
 
 # This should be in env var, but we set a default just in case:
@@ -38,12 +40,12 @@ class Spec:
         return cls(api_specs)
 
     @classmethod
-    def simple_join(cls, api1_id, api2_id):
+    def from_api_ids(cls, api_ids):
         """
         Creates a join spec of two APIs that need no modification to be
         joined.
         """
-        api_specs = [{api1_id: None}, {api2_id: None}]
+        api_specs = [{api_id: None} for api_id in api_ids]
         return cls(api_specs)
 
 
@@ -137,8 +139,21 @@ def assemble_spec(api1_id: str = None,
     if spec_file_nm:
         spec_str = _get_spec_from_file(spec_file_nm)
 
-    if not spec_str and api1_id and api2_id:
-        spec = Spec.simple_join(api1_id, api2_id)
+    if not spec_str:
+        api_ids = []
+        if api1_id:
+            api_ids.append(api1_id)
+        if api2_id:
+            api_ids.append(api2_id)
+
+        if not api_ids:
+            raise FetchDataRequestException(
+                "Not enough data to build Spec. Please provide either an "
+                "api_id, spec_file_name, or a spec string in the request."
+            )
+
+        spec = Spec.from_api_ids(api_ids)
+
     else:
         spec = Spec.from_yaml_str(spec_str)
         _add_apis_to_spec(spec, api1_id, api2_id)

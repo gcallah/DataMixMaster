@@ -94,11 +94,24 @@
 <li><a title="source.exceptions.APIConfigurationException" href="#source.exceptions.APIConfigurationException">APIConfigurationException</a></li>
 <li><a title="source.exceptions.APINotFoundException" href="#source.exceptions.APINotFoundException">APINotFoundException</a></li>
 <li><a title="source.exceptions.DTypeMismatchError" href="#source.exceptions.DTypeMismatchError">DTypeMismatchError</a></li>
+<li><a title="source.exceptions.FetchDataRequestException" href="#source.exceptions.FetchDataRequestException">FetchDataRequestException</a></li>
 <li><a title="source.exceptions.InactiveAPIException" href="#source.exceptions.InactiveAPIException">InactiveAPIException</a></li>
-<li><a title="source.exceptions.JoinRequestException" href="#source.exceptions.JoinRequestException">JoinRequestException</a></li>
 <li><a title="source.exceptions.JoinSpecificationException" href="#source.exceptions.JoinSpecificationException">JoinSpecificationException</a></li>
 <li><a title="source.exceptions.STypeMismatchError" href="#source.exceptions.STypeMismatchError">STypeMismatchError</a></li>
 <li><a title="source.exceptions.UnknownDataSetFormatException" href="#source.exceptions.UnknownDataSetFormatException">UnknownDataSetFormatException</a></li>
+</ul>
+</dd>
+<dt id="source.exceptions.FetchDataRequestException"><code class="flex name class">
+<span>class <span class="ident">FetchDataRequestException</span></span>
+<span>(</span><span>message)</span>
+</code></dt>
+<dd>
+<div class="desc"><p>Raised when the client sent a bad request.</p></div>
+<h3>Ancestors</h3>
+<ul class="hlist">
+<li><a title="source.exceptions.ExceptionWithMsg" href="#source.exceptions.ExceptionWithMsg">ExceptionWithMsg</a></li>
+<li>builtins.Exception</li>
+<li>builtins.BaseException</li>
 </ul>
 </dd>
 <dt id="source.exceptions.InactiveAPIException"><code class="flex name class">
@@ -107,19 +120,6 @@
 </code></dt>
 <dd>
 <div class="desc"><p>Raised when an inactive API is called.</p></div>
-<h3>Ancestors</h3>
-<ul class="hlist">
-<li><a title="source.exceptions.ExceptionWithMsg" href="#source.exceptions.ExceptionWithMsg">ExceptionWithMsg</a></li>
-<li>builtins.Exception</li>
-<li>builtins.BaseException</li>
-</ul>
-</dd>
-<dt id="source.exceptions.JoinRequestException"><code class="flex name class">
-<span>class <span class="ident">JoinRequestException</span></span>
-<span>(</span><span>message)</span>
-</code></dt>
-<dd>
-<div class="desc"><p>Raised when the client sent a bad request.</p></div>
 <h3>Ancestors</h3>
 <ul class="hlist">
 <li><a title="source.exceptions.ExceptionWithMsg" href="#source.exceptions.ExceptionWithMsg">ExceptionWithMsg</a></li>
@@ -196,10 +196,10 @@ be converted into an unknown format.</p></div>
 <h4><code><a title="source.exceptions.ExceptionWithMsg" href="#source.exceptions.ExceptionWithMsg">ExceptionWithMsg</a></code></h4>
 </li>
 <li>
-<h4><code><a title="source.exceptions.InactiveAPIException" href="#source.exceptions.InactiveAPIException">InactiveAPIException</a></code></h4>
+<h4><code><a title="source.exceptions.FetchDataRequestException" href="#source.exceptions.FetchDataRequestException">FetchDataRequestException</a></code></h4>
 </li>
 <li>
-<h4><code><a title="source.exceptions.JoinRequestException" href="#source.exceptions.JoinRequestException">JoinRequestException</a></code></h4>
+<h4><code><a title="source.exceptions.InactiveAPIException" href="#source.exceptions.InactiveAPIException">InactiveAPIException</a></code></h4>
 </li>
 <li>
 <h4><code><a title="source.exceptions.JoinSpecificationException" href="#source.exceptions.JoinSpecificationException">JoinSpecificationException</a></code></h4>

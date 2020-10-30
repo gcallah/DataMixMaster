@@ -94,6 +94,15 @@ def test_change_api_ds_title(client):
     assert resp_json[NAME] == new_title
 
 
+def test_fetch_get_api_id(client):
+    """
+    Test that we can fetch from a single api from GET /fetch_data
+    """
+    resp = client.get('/fetch_data?api1_id=15')
+
+    assert resp.status_code == OK
+
+
 def test_simple_join_get_w_yaml(client):
     """
     Test that we can request a simple join of two endpoints via GET with
