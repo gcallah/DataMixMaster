@@ -79,7 +79,7 @@ class APISpec:
         freq = api_spec.get('freq') if api_spec else None
         col_specs = api_spec.get('col_specs') if api_spec else None
         return cls(
-            api_id=api_id,
+            api_id=str(api_id),
             freq=freq,
             col_specs=col_specs)
 
@@ -196,10 +196,10 @@ def _load_env_vars(yaml_str):
     matches = pattern.findall(yaml_str)
     for m in matches:
         yaml_str = yaml_str.replace(
-            f'${{{m}}}', os.getenv(m)
+            f'${{{m}}}', os.getenv(m, 'null')
         )
 
-    pattern = re.compile(r'''.*?\${(\w+):(['"]\w+['"])}.*?''')
+    pattern = re.compile(r'''.*?\${(\w+):(['"]?\w+['"]?)}.*?''')
     matches = pattern.findall(yaml_str)
     for m in matches:
         key = m[0]
@@ -208,5 +208,4 @@ def _load_env_vars(yaml_str):
             f'${{{key}:{default}}}', os.getenv(key, default)
         )
 
-    print(f'yaml_str = {yaml_str}')
     return yaml_str
