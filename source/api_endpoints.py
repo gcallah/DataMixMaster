@@ -155,7 +155,6 @@ class FetchData(Resource):
         fmt = request.args.get('fmt', 'json')
         title = request.args.get('title')
 
-        print(f'current {os.getcwd()}')
         source_dir = Path(SOURCE_DIR)
 
         env = os.environ.copy()
