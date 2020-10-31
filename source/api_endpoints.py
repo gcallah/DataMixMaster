@@ -150,20 +150,28 @@ class FetchData(Resource):
         """
         Fetch and format the data for one or more API keys.
         """
-        api_ids = request.args.get('api_ids').split(',')
+        api_ids = request.args.get('api_ids')
         spec_file_nm = request.args.get('spec')
         fmt = request.args.get('fmt', 'json')
         title = request.args.get('title')
 
+        print(f'current {os.getcwd()}')
         source_dir = Path(SOURCE_DIR)
-        result = subprocess.run([source_dir / 'proc_req.py', *request.args],
-                                stdout=subprocess.PIPE)
-        print(result.stdout)
 
-        spec = assemble_spec(api_ids=api_ids,
+        env = os.environ.copy()
+        env['API_IDS'] = str(api_ids)
+        env['SPEC_FILE_NM'] = str(spec_file_nm)
+
+        result = subprocess.run([source_dir / 'proc_req.py'],
+                                stdout=subprocess.PIPE,
+                                env=env)
+
+        spec = assemble_spec(api_ids=api_ids.split(','),
                              spec_file_nm=spec_file_nm)
 
         ds = fetch(spec)
+
+        print(result.stdout)
 
         return _fmt_ds_resp(ds, fmt, title)
 
