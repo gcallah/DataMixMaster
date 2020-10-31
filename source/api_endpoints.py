@@ -2,6 +2,7 @@
 """
 This module contains all of our endpoints, and their documentation.
 """
+import json
 import os
 import subprocess
 
@@ -159,18 +160,16 @@ class FetchData(Resource):
 
         env = os.environ.copy()
         env['API_IDS'] = str(api_ids)
-        env['SPEC_FILE_NM'] = str(spec_file_nm)
+        if spec_file_nm:
+            env['SPEC_FILE_NM'] = str(spec_file_nm)
 
         result = subprocess.run([source_dir / 'proc_req.py'],
                                 stdout=subprocess.PIPE,
-                                env=env)
+                                env=env,
+                                text=True)
 
-        spec = assemble_spec(api_ids=api_ids.split(','),
-                             spec_file_nm=spec_file_nm)
-
-        ds = fetch(spec)
-
-        print(result.stdout)
+        ds_json = json.loads(result.stdout)
+        ds = DataSet.from_json(ds_json)
 
         return _fmt_ds_resp(ds, fmt, title)
 

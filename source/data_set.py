@@ -22,6 +22,7 @@ OUR_HDRS = 'our_hdrs'
 COL_NAMES = 'col_names'
 DATA = 'data'
 
+DEF_JSON_ORIENT = 'index'
 
 TYPE_TO_DATE_FORMAT = {
     (TIME_SERIES, DAILY): '%Y-%m-%d',
@@ -153,6 +154,15 @@ class DataSet(object):
                    stype=stype,
                    df=df)
 
+    @classmethod
+    def from_json(cls, ds_json):
+        df = pd.read_json(json.dumps(ds_json[DATA]), orient=DEF_JSON_ORIENT)
+        return cls(ds_json[NAME],
+                   ds_json[DESCR],
+                   dtype=ds_json[DTYPE],
+                   stype=ds_json[STYPE],
+                   df=df)
+
     def __len__(self):
         """
         Returns the number of rows in the data.
@@ -225,7 +235,7 @@ class DataSet(object):
             date_format = TYPE_TO_DATE_FORMAT[(self.dtype, self.stype[1])]
             df.index = df.index.strftime(date_format)
 
-        return df.to_dict('list')
+        return df.to_dict(DEF_JSON_ORIENT)
 
     def to_csv(self) -> str:
         """
