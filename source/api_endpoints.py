@@ -17,6 +17,7 @@ from flask_restx import Resource, Api, fields
 from werkzeug.routing import Rule
 
 from source.api import load_db
+from source.converters import CONVERTERS
 from source.data_set import DataSet
 
 from source.exceptions import (
@@ -209,7 +210,9 @@ def _fmt_ds_resp(ds: DataSet, fmt: str, title: str = None) -> Response:
     if title is not None:
         ds.name = title
 
-    fmt_ds = ds.convert(fmt)
+    converter = CONVERTERS[fmt]
+    fmt_ds = converter(ds)
+
     resp = make_response(fmt_ds)
     if fmt == 'json':
         return resp
