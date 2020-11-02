@@ -116,7 +116,8 @@ class ColSpec:
 
 def assemble_spec(api_ids: List[str] = None,
                   spec_str: str = None,
-                  spec_file_nm: str = None) -> Spec:
+                  spec_file_nm: str = None,
+                  **kwargs) -> Spec:
     """
     Assembles and returns a Spec.
 

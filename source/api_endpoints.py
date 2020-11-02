@@ -169,6 +169,8 @@ class FetchData(Resource):
                                 env=env,
                                 text=True)
 
+        print(result.stdout)
+
         ds_json = json.loads(result.stdout)
         ds = DataSet.from_json(ds_json)
 
