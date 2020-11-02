@@ -1,8 +1,5 @@
 # Copyright © 2020 API MixMaster LLC. All rights reserved.
 
-import os
-from unittest import mock
-
 from source.spec import Spec
 
 
@@ -36,7 +33,6 @@ def test_spec_from_yaml_str():
     assert api_0_spec.by_col is None
 
 
-@mock.patch.dict(os.environ, {'API_1': '999', 'FREQ': '1D'})
 def test_spec_from_yaml_str_with_params():
     """
     Test that we can load a yaml str whe
@@ -62,7 +58,8 @@ def test_spec_from_yaml_str_with_params():
               func: ${NO_VAL:mean}
       - "14": *NO_CHANGE
     '''
-    spec = Spec.from_yaml_str(yaml_str)
+    kwargs = {'API_1': '999', 'FREQ': '1D'}
+    spec = Spec.from_yaml_str(yaml_str, **kwargs)
 
     api_0_spec = [s for s in spec.api_specs if s.api_id == '999'][0]
     assert api_0_spec.freq == '1D'

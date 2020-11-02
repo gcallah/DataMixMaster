@@ -34,11 +34,11 @@ class Spec:
         return ret_str
 
     @classmethod
-    def from_yaml_str(cls, yaml_str):
+    def from_yaml_str(cls, yaml_str, **kwargs):
         """
         Creates a join spec from a yaml string.
         """
-        yaml_spec = _load_yaml_string(yaml_str)
+        yaml_spec = _load_yaml_string(yaml_str, **kwargs)
         api_specs = yaml_spec[APIs]
         return cls(api_specs)
 
@@ -148,7 +148,7 @@ def assemble_spec(api_ids: List[str] = None,
         spec = Spec.from_api_ids(api_ids)
 
     else:
-        spec = Spec.from_yaml_str(spec_str)
+        spec = Spec.from_yaml_str(spec_str, **kwargs)
         _add_apis_to_spec(spec, api_ids)
 
     return spec
@@ -181,18 +181,18 @@ def _add_apis_to_spec(
             break
 
 
-def _load_yaml_string(yaml_str: str):
+def _load_yaml_string(yaml_str: str, **kwargs):
     """
     Safely load a yaml string.
     """
-    yaml_str = _load_env_vars(yaml_str)
+    yaml_str = _load_env_vars(yaml_str, **kwargs)
 
     # per pyyaml's warning, we load using safe_load:
     # https://github.com/yaml/pyyaml/wiki/PyYAML-yaml.load(input)-Deprecation
     return yaml.safe_load(yaml_str)
 
 
-def _load_env_vars(yaml_str):
+def _load_env_vars(yaml_str, **kwargs):
     """
     Load env vars into yaml string.
 
@@ -206,7 +206,7 @@ def _load_env_vars(yaml_str):
     matches = pattern.findall(yaml_str)
     for m in matches:
         yaml_str = yaml_str.replace(
-            f'${{{m}}}', os.getenv(m, 'null')
+            f'${{{m}}}', kwargs.get(m, 'null')
         )
 
     pattern = re.compile(r'''.*?\${(\w+):(['"]?\w+['"]?)}.*?''')
@@ -215,7 +215,7 @@ def _load_env_vars(yaml_str):
         key = m[0]
         default = m[1]
         yaml_str = yaml_str.replace(
-            f'${{{key}:{default}}}', os.getenv(key, default)
+            f'${{{key}:{default}}}', kwargs.get(key, default)
         )
 
     return yaml_str
