@@ -28,10 +28,7 @@ class Spec:
                           for api_spec in api_specs]
 
     def __str__(self):
-        ret_str = ""
-        for api_spec in self.api_specs:
-            ret_str += str(api_spec) + " "
-        return ret_str
+        return '\n'.join([str(self.api_specs)])
 
     @classmethod
     def from_yaml_str(cls, yaml_str, **kwargs):
@@ -74,7 +71,10 @@ class APISpec:
                        for col_spec in col_specs] if col_specs else None
 
     def __str__(self):
-        return self.api_id  # + self.freq
+        ret = f"{self.api_id}: freq=({(self.freq or 'None')})"
+        if self.by_col:
+            ret += f"by_col=({([str(col_spec) for col_spec in self.by_col])})"
+        return ret
 
     @classmethod
     def from_dict(cls, d):
@@ -108,6 +108,11 @@ class ColSpec:
         self.col_nms = col_nms
         self.type_ = type_
         self.func = func
+
+    def __str__(self):
+        return f"col_nms=({str(self.col_nms)})" \
+               f" type_=({self.type_ if self.type_ else 'None'})" \
+               f" func=({self.func if self.func else 'None'})"
 
     @classmethod
     def from_dict(cls, d):
