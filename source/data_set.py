@@ -11,7 +11,6 @@ from source.exceptions import UnknownDataSetFormatException
 from source.response_parser import ResponseParser
 from source.key_maker import PrimaryKeyMaker
 
-
 # DataSet fields
 NAME = 'name'
 DESCR = 'descr'
@@ -155,12 +154,35 @@ class DataSet(object):
                    df=df)
 
     @classmethod
-    def from_json(cls, ds_json):
+    def from_json(cls, ds_json: str):
+        """
+        Constructs a DataSet from a JSON string.
+
+        Parameters
+        ----------
+        ds_json : str
+            A JSON string.
+
+        Returns
+        -------
+        DataSet
+        """
+        ds_json = json.loads(ds_json)
+        dtype = ds_json[DTYPE]
+        stype = ds_json[STYPE]
         df = pd.read_json(json.dumps(ds_json[DATA]), orient=DEF_JSON_ORIENT)
+        df.index = df.index.astype('string')
+        if dtype == TIME_SERIES:
+            df.index = pd.to_datetime(df.index)
+            df.index = df.index.to_period()
+
+        # TODO: the index doesn't get a name from the json
+        # find and use the common primary key name for it
+
         return cls(ds_json[NAME],
                    ds_json[DESCR],
-                   dtype=ds_json[DTYPE],
-                   stype=ds_json[STYPE],
+                   dtype=dtype,
+                   stype=stype,
                    df=df)
 
     def __len__(self):
@@ -231,6 +253,7 @@ class DataSet(object):
             return None
 
         df = self.data.copy(deep=True)
+
         if self.dtype == TIME_SERIES:
             date_format = TYPE_TO_DATE_FORMAT[(self.dtype, self.stype[1])]
             df.index = df.index.strftime(date_format)

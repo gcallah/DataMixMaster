@@ -172,3 +172,13 @@ def test_complex_join_post(client):
     resp = client.post('/fetch_data', json=dict(spec=yaml_spec))
 
     assert resp.status_code == OK
+
+
+def test_complex_join_file(client):
+    """
+    Tests that we can GET /fetch_data for a complex join when only
+    a spec file name is provided in the URL.
+    """
+    resp = client.get('/fetch_data?spec=monthly_to_yearly_example.yaml')
+
+    assert resp.status_code == OK

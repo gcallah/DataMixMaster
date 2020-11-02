@@ -14,8 +14,12 @@ def main():
     pa = PropArgs.create_props('props', prop_dict=prop_dict)
     kwargs = _pa_to_kwargs(pa)
 
+    api_ids = kwargs.get('API_IDS')
+    if api_ids:
+        api_ids = api_ids.split(',')
+
     spec = assemble_spec(
-        api_ids=kwargs.get('API_IDS').split(','),
+        api_ids=api_ids,
         spec_file_nm=kwargs.get('SPEC_FILE_NM'),
         spec_str=kwargs.get('SPEC_STR'),
         **kwargs

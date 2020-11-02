@@ -4,10 +4,10 @@ consts:
   &NO_CHANGE null
 
 APIs:
-  - ${API_1:"0"}:
+  - "0":
       freq: 1Y
       col_specs:
         - cols: [value]
           type: float64
           func: mean
-  - ${API_2:"14"}: *NO_CHANGE
+  - "14": *NO_CHANGE
