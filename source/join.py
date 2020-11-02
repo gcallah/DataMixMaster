@@ -69,9 +69,6 @@ def _merge(df1: pd.DataFrame,
     """
     Merge two DataFrames
     """
-    df1 = df1.to_period()
-    df2 = df2.to_period()
-
     return pd.merge(
         left=df1,
         right=df2,

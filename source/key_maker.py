@@ -226,5 +226,6 @@ class PrimaryKeyMaker:
 
         if self.dtype == TIME_SERIES:
             df.index = pd.to_datetime(df.index)
+            df.index = df.index.to_period(self.stype)
 
         return df

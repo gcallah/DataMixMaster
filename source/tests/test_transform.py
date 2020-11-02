@@ -49,3 +49,50 @@ def test_transform_from_monthly_to_yearly():
                               columns=correct_col_nms)
 
     assert ds.data.equals(correct_df)
+
+
+def test_transform_from_yearly_to_monthly():
+    """
+    Test transforming a yearly dataset that spans two years into
+    a monthly dataset. Since we have to choose a upsampling method,
+    we extrapolate the values to months by forward filling.
+    """
+
+    index = pd.date_range(
+        start='1/1/2020', periods=2, freq='1Y'
+    ).to_period('1Y')
+    data = [1, 2]
+    col_nms = ['val']
+
+    df = pd.DataFrame(data=data,
+                      index=index,
+                      columns=col_nms)
+
+    ds = DataSet(name='test',
+                 descr='test transform from yearly to monthly',
+                 dtype=TIME_SERIES,
+                 stype='1Y',
+                 df=df)
+
+    api_spec = Mock(api_id=987654321,
+                    freq='1M',
+                    by_col=[ColSpec(col_nms=col_nms,
+                                    func='ffill',
+                                    type_='float64')])
+
+    ds = transform(ds, api_spec)
+
+    correct_index = pd.date_range(
+        start='1/1/2020', periods=24, freq='1M'
+    ).to_period('1M')
+    correct_data = [1.0, 1.0, 1.0, 1.0, 1.0, 1.0,
+                    1.0, 1.0, 1.0, 1.0, 1.0, 1.0,
+                    2.0, 2.0, 2.0, 2.0, 2.0, 2.0,
+                    2.0, 2.0, 2.0, 2.0, 2.0, 2.0]
+    correct_col_nms = ['val']
+
+    correct_df = pd.DataFrame(data=correct_data,
+                              index=correct_index,
+                              columns=correct_col_nms)
+
+    assert ds.data.equals(correct_df)

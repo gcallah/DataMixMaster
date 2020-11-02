@@ -30,13 +30,62 @@ def transform(ds: DataSet, api_spec: APISpec) -> DataSet:
 
     ds.data = ds.data.astype(type_casters)
 
+    if _freq_diff(ds.stype, api_spec.freq) < 0:
+        _downsample(api_spec, ds)
+    elif _freq_diff(ds.stype, api_spec.freq) > 0:
+        _upsample(api_spec, ds)
+
+    ds.stype = api_spec.freq
+
+    return ds
+
+
+def _freq_diff(stype1: str, stype2: str) -> int:
+    """
+    Returns
+    -------
+    int
+        positive if stype1 is less detailed than stype2
+            (e.g. stype1 = '1M', stype2 = '1D')
+        negative if stype1 is more detailed than stype2
+            (e.g. stype1 = '1S', stype2 = '1Y')
+        0 if they are of equal detail
+    """
+    # TODO: consider creating a DataType object that has a __cmp__ method
+    # built in
+
+    period_size_1 = _period_size(stype1)
+    period_size_2 = _period_size(stype2)
+
+    return period_size_1 - period_size_2
+
+
+def _period_size(stype: str) -> int:
+    # TODO: find a more accurate way of comparing period sizes
+    period_size_map = \
+        {'S': 1,
+         'Min': 60,
+         'H': 360,
+         'D': 8640,     # D ~ 360*24
+         'M': 267840,   # M ~ 360*24*31
+         'Y': 3153600}  # Y ~ 360*24*365
+
+    n = int(stype[0])
+    key = stype[1]
+    return n * period_size_map[key]
+
+
+def _downsample(api_spec: APISpec, ds: DataSet):
     converters = dict()
     for col_spec in api_spec.by_col:
         func = col_spec.func
         col_nms = col_spec.col_nms
         converters.update({col_nm: func for col_nm in col_nms})
-
     ds.data = ds.data.resample(api_spec.freq).agg(converters)
-    ds.stype = api_spec.freq
 
-    return ds
+
+def _upsample(api_spec: APISpec, ds: DataSet):
+    if 'ffill' in [col_spec.func for col_spec in api_spec.by_col]:
+        ds.data = ds.data.resample(api_spec.freq).ffill()
+    else:
+        raise Exception('Method not implemented.')
