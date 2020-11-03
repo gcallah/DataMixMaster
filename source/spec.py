@@ -28,7 +28,7 @@ class Spec:
                           for api_spec in api_specs]
 
     def __str__(self):
-        return '\n'.join([str(self.api_specs)])
+        return '\n'.join([str(api_spec) for api_spec in self.api_specs])
 
     @classmethod
     def from_yaml_str(cls, yaml_str, **kwargs):
@@ -73,7 +73,7 @@ class APISpec:
     def __str__(self):
         ret = f"{self.api_id}: freq=({(self.freq or 'None')})"
         if self.by_col:
-            ret += f"by_col=({([str(col_spec) for col_spec in self.by_col])})"
+            ret += f" by_col=({([str(col_spec) for col_spec in self.by_col])})"
         return ret
 
     @classmethod
