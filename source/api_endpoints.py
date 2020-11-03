@@ -25,8 +25,6 @@ from source.exceptions import (
     UnknownDataSetFormatException, JoinSpecificationException,
     FetchDataRequestException
 )
-from source.spec import assemble_spec
-from source.fetch import fetch
 
 app = Flask(__name__)
 app.config['ERROR_404_HELP'] = False
@@ -188,9 +186,21 @@ class FetchData(Resource):
         """
         fmt = request.json.get('fmt', 'json')
         title = request.json.get('title')
+        spec_str = request.json.get('spec')
 
-        spec = assemble_spec(spec_str=request.json.get('spec'))
-        ds = fetch(spec)
+        env = os.environ.copy()
+        if spec_str:
+            env['SPEC_STR'] = spec_str
+
+        source_dir = Path(SOURCE_DIR)
+        result = subprocess.run([source_dir / 'proc_req.py'],
+                                stdout=subprocess.PIPE,
+                                env=env,
+                                text=True)
+
+        ds_json_str = result.stdout
+        ds = DataSet.from_json(ds_json_str)
+
         return _fmt_ds_resp(ds, fmt, title)
 
 
