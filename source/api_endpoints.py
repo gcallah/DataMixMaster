@@ -16,7 +16,7 @@ from flask_restx import Resource, Api, fields
 from werkzeug.routing import Rule
 
 from source.api import load_db
-from source.converters import CONVERTERS
+from source.converters import convert
 from source.data_set import DataSet
 
 from source.exceptions import (
@@ -223,10 +223,9 @@ def _fmt_ds_resp(ds: DataSet, fmt: str, title: str = None) -> Response:
     if title is not None:
         ds.name = title
 
-    converter = CONVERTERS[fmt]
-    fmt_ds = converter(ds)
+    f_ds = convert(ds, fmt)
 
-    resp = make_response(fmt_ds)
+    resp = make_response(f_ds)
     if fmt == 'json':
         return resp
 
@@ -234,6 +233,10 @@ def _fmt_ds_resp(ds: DataSet, fmt: str, title: str = None) -> Response:
         resp.mimetype = 'text/csv'
         resp.headers['Content-Disposition'] = \
             f'attachment; filename={ds.name}.csv'
+        return resp
+
+    elif fmt == 'html':
+        resp.mimetype = 'text/html'
         return resp
 
     else:

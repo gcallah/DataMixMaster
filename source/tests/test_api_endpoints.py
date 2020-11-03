@@ -182,3 +182,15 @@ def test_complex_join_file(client):
     resp = client.get('/fetch_data?spec=monthly_to_yearly_example.yaml')
 
     assert resp.status_code == OK
+
+
+def test_csv_fmt_data_fetch(client):
+    resp = client.get('/fetch_data?api_ids=15&fmt=csv')
+
+    assert resp.status_code == OK
+
+
+def test_html_fmt_data_fetch(client):
+    resp = client.get('/fetch_data?api_ids=15&fmt=html')
+
+    assert resp.status_code == OK
