@@ -1,4 +1,5 @@
 # Copyright © 2020 API MixMaster LLC. All rights reserved.
+
 from source.data_set import DataSet
 from source.join import join
 from source.spec import Spec
@@ -18,8 +19,11 @@ def fetch(spec: Spec) -> DataSet:
     -------
     DataSet
     """
-    dss = [transform(DataSet.from_api_call(api_spec.api_id), api_spec)
-           for api_spec in spec.api_specs]
+    dss = []
+    for api_spec in spec.api_specs:
+        ds = DataSet.from_api_call(api_spec.api_id)
+        ds = transform(ds, api_spec)
+        dss.append(ds)
 
     ds = join(dss)
 
