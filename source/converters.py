@@ -14,28 +14,27 @@ CONVERTERS : dict
     All methods take one argument only: the DataSet to be converted.
 """
 from source.data_set import DataSet
+from source.hmtl_formatter import to_html
 
 JSON = 'json'
 CSV = 'csv'
 HTML = 'html'
 
 
-def convert(ds: DataSet, fmt: str):
-    return _CONVERTERS[fmt](ds)
+def convert(ds: DataSet, fmt: str, **kwargs):
+    return _CONVERTERS[fmt](ds, **kwargs)
 
 
-def _to_json(ds: DataSet):
+def _to_json(ds: DataSet, **kwargs):
     return ds.to_json()
 
 
-def _to_csv(ds: DataSet):
+def _to_csv(ds: DataSet, **kwargs):
     return ds.to_csv()
 
 
-def _to_html(ds: DataSet):
-    html = f'<h1>{ds.name}</h1>\n'
-    html += ds.data.to_html()
-    return html
+def _to_html(ds: DataSet, page: bool = True, **kwargs):
+    return to_html(ds, page)
 
 
 _CONVERTERS = {
