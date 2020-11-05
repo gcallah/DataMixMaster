@@ -1,3 +1,4 @@
+# Copyright © 2020 API MixMaster LLC. All rights reserved.
 """
 Provides map of conversion formats to methods transforming a DataSet into
 that format.
