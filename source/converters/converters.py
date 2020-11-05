@@ -14,7 +14,7 @@ CONVERTERS : dict
     All methods take one argument only: the DataSet to be converted.
 """
 from source.data_set import DataSet
-from source.hmtl_formatter import to_html
+from source.converters.hmtl_conv import to_html
 
 JSON = 'json'
 CSV = 'csv'

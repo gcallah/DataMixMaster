@@ -16,7 +16,7 @@ from flask_restx import Resource, Api, fields
 from werkzeug.routing import Rule
 
 from source.api import load_db
-from source.converters import convert
+from source.converters.converters import convert
 from source.data_set import DataSet
 
 from source.exceptions import (
