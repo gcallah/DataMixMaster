@@ -16,7 +16,7 @@ from flask_restx import Resource, Api, fields
 from werkzeug.routing import Rule
 
 from source.api import load_db
-from source.converters import convert
+from source.converters.converters import convert
 from source.data_set import DataSet
 
 from source.exceptions import (
@@ -128,10 +128,11 @@ class API(Resource):
         """
         title = request.args.get('title')
         fmt = request.args.get('fmt', 'json')
+        page = _true_str(request.args.get('page', 'true').lower())
 
         ds = DataSet.from_api_call(api_id)
 
-        return _fmt_ds_resp(ds, fmt, title)
+        return _fmt_ds_resp(ds, fmt, page, title)
 
 
 @app_api.route('/fetch_data')
@@ -143,6 +144,8 @@ class FetchData(Resource):
     @app_api.doc(params={'api_ids': 'Comma separated list of API ids to be '
                                     'called',
                          'fmt': '"json" or "csv" (defaults to "json")',
+                         'page': 'whether we return full html page or just '
+                                 'table (applies only where fmt=html)',
                          'spec': 'the name of the join spec yaml file',
                          'title': 'The title of the resulting DataSet'})
     def get(self):
@@ -153,6 +156,7 @@ class FetchData(Resource):
         spec_file_nm = request.args.get('spec')
         fmt = request.args.get('fmt', 'json')
         title = request.args.get('title')
+        page = _true_str(request.args.get('page', 'true').lower())
 
         source_dir = Path(SOURCE_DIR)
 
@@ -173,11 +177,12 @@ class FetchData(Resource):
         ds_json = result.stdout
         ds = DataSet.from_json(ds_json)
 
-        return _fmt_ds_resp(ds, fmt, title)
+        return _fmt_ds_resp(ds, fmt, page, title)
 
     @app_api.expect(app_api.model('Resource', {
         'spec': fields.String,
         'fmt': fields.String,
+        'page': fields.String,
         'title': fields.String
     }))
     def post(self):
@@ -187,6 +192,7 @@ class FetchData(Resource):
         fmt = request.json.get('fmt', 'json')
         title = request.json.get('title')
         spec_str = request.json.get('spec')
+        page = _true_str(request.args.get('page', 'true').lower())
 
         env = os.environ.copy()
         if spec_str:
@@ -201,7 +207,7 @@ class FetchData(Resource):
         ds_json_str = result.stdout
         ds = DataSet.from_json(ds_json_str)
 
-        return _fmt_ds_resp(ds, fmt, title)
+        return _fmt_ds_resp(ds, fmt, page, title)
 
 
 @app_api.route('/Home')
@@ -216,14 +222,19 @@ class Home(Resource):
         return render_template('index.html')
 
 
-def _fmt_ds_resp(ds: DataSet, fmt: str, title: str = None) -> Response:
+def _fmt_ds_resp(ds: DataSet,
+                 fmt: str,
+                 page: bool,
+                 title: str = None) -> Response:
     """
     Returns DataSet in Flask Response according to the prescribed format.
     """
     if title is not None:
         ds.name = title
 
-    f_ds = convert(ds, fmt)
+    f_ds = convert(ds=ds,
+                   fmt=fmt,
+                   page=page)
 
     resp = make_response(f_ds)
     if fmt == 'json':
@@ -241,6 +252,10 @@ def _fmt_ds_resp(ds: DataSet, fmt: str, title: str = None) -> Response:
 
     else:
         raise UnknownDataSetFormatException(f"Unknown DataSet format: {fmt}")
+
+
+def _true_str(s: str):
+    return s.lower() == 'true'
 
 
 @app_api.errorhandler(APINotFoundException)

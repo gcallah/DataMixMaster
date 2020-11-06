@@ -7,7 +7,6 @@ import pandas as pd
 
 from source.api import call
 from source.common import TIME_SERIES, DAILY, MONTHLY, YEARLY
-from source.exceptions import UnknownDataSetFormatException
 from source.response_parser import ResponseParser
 from source.key_maker import PrimaryKeyMaker
 
@@ -199,30 +198,6 @@ class DataSet(object):
 
     def __repr__(self):
         return json.dumps(self.to_json(), indent=4)
-
-    def convert(self, fmt: str):
-        """
-        Returns a representation of our DataSet in the format specified.
-        Allowed formats are "json" and "csv".
-
-        Parameters
-        ----------
-        fmt
-            The format.
-        Returns
-        -------
-        dict or str
-            A representation of the DataSet in the specified format.
-        """
-        if fmt == 'json':
-            return self.to_json()
-        elif fmt == 'csv':
-            return self.to_csv()
-        else:
-            raise UnknownDataSetFormatException(
-                f"Cannot convert DataSet:"
-                f" unknown format {fmt}."
-            )
 
     def to_json(self) -> dict:
         """
