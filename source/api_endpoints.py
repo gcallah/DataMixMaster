@@ -115,7 +115,7 @@ class APIs(Resource):
 
 
 @app_api.route('/API/<string:api_id>')
-@app_api.doc(params={'fmt': '"json" or "csv" (defaults to "json")',
+@app_api.doc(params={'fmt': '"json", "csv", or "html" (defaults to "json")',
                      'title': 'The title of the resulting DataSet'})
 class API(Resource):
     """
@@ -143,7 +143,7 @@ class FetchData(Resource):
 
     @app_api.doc(params={'api_ids': 'Comma separated list of API ids to be '
                                     'called',
-                         'fmt': '"json" or "csv" (defaults to "json")',
+                         'fmt': '"json", "csv" or "html" (defaults to "json")',
                          'page': 'whether we return full html page or just '
                                  'table (applies only where fmt=html)',
                          'spec': 'the name of the join spec yaml file',
