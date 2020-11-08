@@ -141,6 +141,16 @@ class FetchData(Resource):
     Fetch and format the data for one or more API keys.
     """
 
+    def set_env(self, api_ids=None, spec_file_nm=None, spec_str=None):
+        env = os.environ.copy()
+        if api_ids is not None:
+            env['API_IDS'] = str(api_ids)
+        if spec_file_nm is not None:
+            env['SPEC_FILE_NM'] = str(spec_file_nm)
+        if spec_str is not None:
+            env['SPEC_STR'] = spec_str
+        return env
+
     @app_api.doc(params={'api_ids': 'Comma separated list of API ids to be '
                                     'called',
                          'fmt': '"json", "csv" or "html" (defaults to "json")',
@@ -157,15 +167,8 @@ class FetchData(Resource):
         fmt = request.args.get('fmt', 'json')
         title = request.args.get('title')
         page = _true_str(request.args.get('page', 'true').lower())
-
         source_dir = Path(SOURCE_DIR)
-
-        env = os.environ.copy()
-        if api_ids:
-            env['API_IDS'] = str(api_ids)
-        if spec_file_nm:
-            env['SPEC_FILE_NM'] = str(spec_file_nm)
-
+        env = self.set_env(api_ids=api_ids, spec_file_nm=spec_file_nm)
         result = subprocess.run([source_dir / 'proc_req.py'],
                                 stdout=subprocess.PIPE,
                                 env=env,
@@ -193,11 +196,7 @@ class FetchData(Resource):
         title = request.json.get('title')
         spec_str = request.json.get('spec')
         page = _true_str(request.args.get('page', 'true').lower())
-
-        env = os.environ.copy()
-        if spec_str:
-            env['SPEC_STR'] = spec_str
-
+        env = self.set_env(spec_str=spec_str)
         source_dir = Path(SOURCE_DIR)
         result = subprocess.run([source_dir / 'proc_req.py'],
                                 stdout=subprocess.PIPE,
