@@ -2,9 +2,11 @@
 """
 Contains all of our custom exceptions.
 """
+from http.client import FORBIDDEN, BAD_REQUEST, NOT_FOUND, \
+    INTERNAL_SERVER_ERROR
 
 
-class ExceptionWithMsg(Exception):
+class ExceptionWithCodeAndMsg(Exception):
     """
     Exception class with message attribute.
 
@@ -15,63 +17,71 @@ class ExceptionWithMsg(Exception):
     message : str
         The message text.
     """
-    def __init__(self, message):
+    def __init__(self, http_code, message):
+        self.http_code = http_code
         self.message = message
         super().__init__(message)
 
 
-class InactiveAPIException(ExceptionWithMsg):
+class InactiveAPIException(ExceptionWithCodeAndMsg):
     """
     Raised when an inactive API is called.
     """
-    pass
+    def __init__(self, message):
+        super().__init__(FORBIDDEN, message)
 
 
-class UnknownDataSetFormatException(ExceptionWithMsg):
+class UnknownDataSetFormatException(ExceptionWithCodeAndMsg):
     """
     Raised when a user requests that a DataSet
     be converted into an unknown format.
     """
-    pass
+    def __init__(self, message):
+        super().__init__(BAD_REQUEST, message)
 
 
-class APINotFoundException(ExceptionWithMsg):
+class APINotFoundException(ExceptionWithCodeAndMsg):
     """
     Raised when an API with the requested id is not in the DB.
     """
-    pass
+    def __init__(self, message):
+        super().__init__(NOT_FOUND, message)
 
 
-class DTypeMismatchError(ExceptionWithMsg):
+class DTypeMismatchError(ExceptionWithCodeAndMsg):
     """
     Raised when the requests a join for two DataSets of incompatible data type.
     """
-    pass
+    def __init__(self, message):
+        super().__init__(FORBIDDEN, message)
 
 
-class STypeMismatchError(ExceptionWithMsg):
+class STypeMismatchError(ExceptionWithCodeAndMsg):
     """
     Raised when the requests a join for two DataSets of incompatible sub-type.
     """
-    pass
+    def __init__(self, message):
+        super().__init__(FORBIDDEN, message)
 
 
-class APIConfigurationException(ExceptionWithMsg):
+class APIConfigurationException(ExceptionWithCodeAndMsg):
     """
     Raised when the API configuration leads to some error.
     """
-    pass
+    def __init__(self, message):
+        super().__init__(INTERNAL_SERVER_ERROR, message)
 
 
-class JoinSpecificationException(ExceptionWithMsg):
+class JoinSpecificationException(ExceptionWithCodeAndMsg):
     """
     Raised when the join specification leads to some error.
     """
     pass
 
 
-class FetchDataRequestException(ExceptionWithMsg):
+class FetchDataRequestException(ExceptionWithCodeAndMsg):
     """
     Raised when the client sent a bad request.
     """
-    pass
+    def __init__(self, message):
+        super().__init__(INTERNAL_SERVER_ERROR, message)

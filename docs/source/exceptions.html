@@ -41,7 +41,7 @@
 <div class="desc"><p>Raised when the API configuration leads to some error.</p></div>
 <h3>Ancestors</h3>
 <ul class="hlist">
-<li><a title="source.exceptions.ExceptionWithMsg" href="#source.exceptions.ExceptionWithMsg">ExceptionWithMsg</a></li>
+<li><a title="source.exceptions.ExceptionWithCodeAndMsg" href="#source.exceptions.ExceptionWithCodeAndMsg">ExceptionWithCodeAndMsg</a></li>
 <li>builtins.Exception</li>
 <li>builtins.BaseException</li>
 </ul>
@@ -54,7 +54,7 @@
 <div class="desc"><p>Raised when an API with the requested id is not in the DB.</p></div>
 <h3>Ancestors</h3>
 <ul class="hlist">
-<li><a title="source.exceptions.ExceptionWithMsg" href="#source.exceptions.ExceptionWithMsg">ExceptionWithMsg</a></li>
+<li><a title="source.exceptions.ExceptionWithCodeAndMsg" href="#source.exceptions.ExceptionWithCodeAndMsg">ExceptionWithCodeAndMsg</a></li>
 <li>builtins.Exception</li>
 <li>builtins.BaseException</li>
 </ul>
@@ -67,14 +67,14 @@
 <div class="desc"><p>Raised when the requests a join for two DataSets of incompatible data type.</p></div>
 <h3>Ancestors</h3>
 <ul class="hlist">
-<li><a title="source.exceptions.ExceptionWithMsg" href="#source.exceptions.ExceptionWithMsg">ExceptionWithMsg</a></li>
+<li><a title="source.exceptions.ExceptionWithCodeAndMsg" href="#source.exceptions.ExceptionWithCodeAndMsg">ExceptionWithCodeAndMsg</a></li>
 <li>builtins.Exception</li>
 <li>builtins.BaseException</li>
 </ul>
 </dd>
-<dt id="source.exceptions.ExceptionWithMsg"><code class="flex name class">
-<span>class <span class="ident">ExceptionWithMsg</span></span>
-<span>(</span><span>message)</span>
+<dt id="source.exceptions.ExceptionWithCodeAndMsg"><code class="flex name class">
+<span>class <span class="ident">ExceptionWithCodeAndMsg</span></span>
+<span>(</span><span>http_code, message)</span>
 </code></dt>
 <dd>
 <div class="desc"><p>Exception class with message attribute.</p>
@@ -109,7 +109,7 @@
 <div class="desc"><p>Raised when the client sent a bad request.</p></div>
 <h3>Ancestors</h3>
 <ul class="hlist">
-<li><a title="source.exceptions.ExceptionWithMsg" href="#source.exceptions.ExceptionWithMsg">ExceptionWithMsg</a></li>
+<li><a title="source.exceptions.ExceptionWithCodeAndMsg" href="#source.exceptions.ExceptionWithCodeAndMsg">ExceptionWithCodeAndMsg</a></li>
 <li>builtins.Exception</li>
 <li>builtins.BaseException</li>
 </ul>
@@ -122,20 +122,20 @@
 <div class="desc"><p>Raised when an inactive API is called.</p></div>
 <h3>Ancestors</h3>
 <ul class="hlist">
-<li><a title="source.exceptions.ExceptionWithMsg" href="#source.exceptions.ExceptionWithMsg">ExceptionWithMsg</a></li>
+<li><a title="source.exceptions.ExceptionWithCodeAndMsg" href="#source.exceptions.ExceptionWithCodeAndMsg">ExceptionWithCodeAndMsg</a></li>
 <li>builtins.Exception</li>
 <li>builtins.BaseException</li>
 </ul>
 </dd>
 <dt id="source.exceptions.JoinSpecificationException"><code class="flex name class">
 <span>class <span class="ident">JoinSpecificationException</span></span>
-<span>(</span><span>message)</span>
+<span>(</span><span>http_code, message)</span>
 </code></dt>
 <dd>
 <div class="desc"><p>Raised when the join specification leads to some error.</p></div>
 <h3>Ancestors</h3>
 <ul class="hlist">
-<li><a title="source.exceptions.ExceptionWithMsg" href="#source.exceptions.ExceptionWithMsg">ExceptionWithMsg</a></li>
+<li><a title="source.exceptions.ExceptionWithCodeAndMsg" href="#source.exceptions.ExceptionWithCodeAndMsg">ExceptionWithCodeAndMsg</a></li>
 <li>builtins.Exception</li>
 <li>builtins.BaseException</li>
 </ul>
@@ -148,7 +148,7 @@
 <div class="desc"><p>Raised when the requests a join for two DataSets of incompatible sub-type.</p></div>
 <h3>Ancestors</h3>
 <ul class="hlist">
-<li><a title="source.exceptions.ExceptionWithMsg" href="#source.exceptions.ExceptionWithMsg">ExceptionWithMsg</a></li>
+<li><a title="source.exceptions.ExceptionWithCodeAndMsg" href="#source.exceptions.ExceptionWithCodeAndMsg">ExceptionWithCodeAndMsg</a></li>
 <li>builtins.Exception</li>
 <li>builtins.BaseException</li>
 </ul>
@@ -162,7 +162,7 @@
 be converted into an unknown format.</p></div>
 <h3>Ancestors</h3>
 <ul class="hlist">
-<li><a title="source.exceptions.ExceptionWithMsg" href="#source.exceptions.ExceptionWithMsg">ExceptionWithMsg</a></li>
+<li><a title="source.exceptions.ExceptionWithCodeAndMsg" href="#source.exceptions.ExceptionWithCodeAndMsg">ExceptionWithCodeAndMsg</a></li>
 <li>builtins.Exception</li>
 <li>builtins.BaseException</li>
 </ul>
@@ -193,7 +193,7 @@ be converted into an unknown format.</p></div>
 <h4><code><a title="source.exceptions.DTypeMismatchError" href="#source.exceptions.DTypeMismatchError">DTypeMismatchError</a></code></h4>
 </li>
 <li>
-<h4><code><a title="source.exceptions.ExceptionWithMsg" href="#source.exceptions.ExceptionWithMsg">ExceptionWithMsg</a></code></h4>
+<h4><code><a title="source.exceptions.ExceptionWithCodeAndMsg" href="#source.exceptions.ExceptionWithCodeAndMsg">ExceptionWithCodeAndMsg</a></code></h4>
 </li>
 <li>
 <h4><code><a title="source.exceptions.FetchDataRequestException" href="#source.exceptions.FetchDataRequestException">FetchDataRequestException</a></code></h4>

@@ -19,6 +19,9 @@ YEARLY : str
     A time series stype.
 POSTAL_CODE : str
     A geographic stype. Also the standard primary key name for postal codes.
+
+SUB_PROC_RESP_SEP : str
+    Separates the subprocess's response code from the response content.
 """
 
 # dtypes
@@ -31,3 +34,6 @@ DAILY = 'D'
 MONTHLY = 'M'
 YEARLY = 'Y'
 POSTAL_CODE = 'postal code'
+
+# separates parts of subprocess response
+SUB_PROC_RESP_SEP = '|||'

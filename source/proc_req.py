@@ -3,32 +3,43 @@
 # Copyright © 2020 API MixMaster LLC. All rights reserved.
 import json
 import os
+from http.client import OK
+
 from propargs.propargs import PropArgs
 
+from source.common import SUB_PROC_RESP_SEP
+from source.exceptions import ExceptionWithCodeAndMsg
 from source.fetch import fetch
 from source.spec import assemble_spec
 
 
 def main():
-    prop_dict = _env_to_prop_dict()
-    pa = PropArgs.create_props('props', prop_dict=prop_dict)
-    kwargs = _pa_to_kwargs(pa)
+    try:
+        prop_dict = _env_to_prop_dict()
+        pa = PropArgs.create_props('props', prop_dict=prop_dict)
+        kwargs = _pa_to_kwargs(pa)
 
-    api_ids = kwargs.get('API_IDS')
-    if api_ids:
-        api_ids = api_ids.split(',')
+        api_ids = kwargs.get('API_IDS')
+        if api_ids:
+            api_ids = api_ids.split(',')
 
-    spec = assemble_spec(
-        api_ids=api_ids,
-        spec_file_nm=kwargs.get('SPEC_FILE_NM'),
-        spec_str=kwargs.get('SPEC_STR'),
-        **kwargs
-    )
+        spec = assemble_spec(
+            api_ids=api_ids,
+            spec_file_nm=kwargs.get('SPEC_FILE_NM'),
+            spec_str=kwargs.get('SPEC_STR'),
+            **kwargs
+        )
 
-    ds = fetch(spec)
+        ds = fetch(spec)
+    except ExceptionWithCodeAndMsg as ex:
+        http_code = ex.http_code
+        payload = ex.message
+    else:
+        # print double-quoted json to std-out
+        http_code = OK
+        payload = json.dumps(ds.to_json())
 
-    # print double-quoted json to std-out
-    print(json.dumps(ds.to_json()))
+    print(f'{http_code}{SUB_PROC_RESP_SEP}{payload}')
 
 
 def _env_to_prop_dict():

@@ -65,7 +65,7 @@ def test_call_inactive_api(client):
     """
     We should refuse to call apis marked as inactive in our DB.
     """
-    result = client.get('/API/2')
+    result = client.get('/fetch_data?api_ids=2')
     assert result.status_code == FORBIDDEN
 
 

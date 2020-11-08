@@ -5,9 +5,7 @@ This module contains all of our endpoints, and their documentation.
 import os
 import subprocess
 
-from http.client import (
-    NOT_FOUND, FORBIDDEN, INTERNAL_SERVER_ERROR, BAD_REQUEST
-)
+from http.client import OK
 from pathlib import Path
 
 from flask import Flask, render_template, request, Response, make_response
@@ -16,14 +14,12 @@ from flask_restx import Resource, Api, fields
 from werkzeug.routing import Rule
 
 from source.api import load_db
+from source.common import SUB_PROC_RESP_SEP
 from source.converters.converters import convert
 from source.data_set import DataSet
 
 from source.exceptions import (
-    APINotFoundException, DTypeMismatchError, STypeMismatchError,
-    InactiveAPIException, APIConfigurationException,
-    UnknownDataSetFormatException, JoinSpecificationException,
-    FetchDataRequestException
+    UnknownDataSetFormatException, ExceptionWithCodeAndMsg
 )
 
 app = Flask(__name__)
@@ -177,9 +173,11 @@ class FetchData(Resource):
         print(f'stdout: {result.stdout}')
         print(f'stderr: {result.stderr}')
 
-        ds_json = result.stdout
-        ds = DataSet.from_json(ds_json)
+        http_code, content = result.stdout.split('|||')
+        if int(http_code) != OK:
+            return content, int(http_code)
 
+        ds = DataSet.from_json(content)
         return _fmt_ds_resp(ds, fmt, page, title)
 
     @app_api.expect(app_api.model('Resource', {
@@ -203,8 +201,11 @@ class FetchData(Resource):
                                 env=env,
                                 text=True)
 
-        ds_json_str = result.stdout
-        ds = DataSet.from_json(ds_json_str)
+        http_code, content = result.stdout.split(SUB_PROC_RESP_SEP)
+        if int(http_code) != OK:
+            return content, int(http_code)
+
+        ds = DataSet.from_json(content)
 
         return _fmt_ds_resp(ds, fmt, page, title)
 
@@ -257,44 +258,9 @@ def _true_str(s: str):
     return s.lower() == 'true'
 
 
-@app_api.errorhandler(APINotFoundException)
-def _handle_api_not_found(error):
-    return {'message': error.message}, NOT_FOUND
-
-
-@app_api.errorhandler(DTypeMismatchError)
-def _handle_dtype_mismatch(error):
-    return {'message': error.message}, FORBIDDEN
-
-
-@app_api.errorhandler(STypeMismatchError)
-def _handle_stype_mismatch(error):
-    return {'message': error.message}, FORBIDDEN
-
-
-@app_api.errorhandler(InactiveAPIException)
-def _handle_inactive_api_exception(error):
-    return {'message': error.message}, FORBIDDEN
-
-
-@app_api.errorhandler(UnknownDataSetFormatException)
-def _handle_unknown_data_set_format(error):
-    return {'message': error.message}, BAD_REQUEST
-
-
-@app_api.errorhandler(APIConfigurationException)
-def _handle_insufficient_api_configuration_excpetion(error):
-    return {'message': error.message}, INTERNAL_SERVER_ERROR
-
-
-@app_api.errorhandler(JoinSpecificationException)
-def _handle_join_specification_exception(error):
-    return {'message': error.message}, INTERNAL_SERVER_ERROR
-
-
-@app_api.errorhandler(FetchDataRequestException)
-def _handle_fetch_data_request_exception(error):
-    return {'message': error.message}, BAD_REQUEST
+@app_api.errorhandler(ExceptionWithCodeAndMsg)
+def _handle_exception_with_code_and_msg(error):
+    return {'message': error.message}, int(error.http_code)
 
 
 if __name__ == "__main__":
