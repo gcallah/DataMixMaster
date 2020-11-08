@@ -86,11 +86,11 @@ def test_api_fields(client):
 
 def test_change_api_ds_title(client):
     """
-    Check if required fields are returned for an API.
+    Check if client can change the DataSet's title.
     """
     new_title = "new_title"
 
-    resp = client.get(f'/API/0?title={new_title}')
+    resp = client.get(f'/fetch_data?api_ids=0&title={new_title}')
     resp_json = resp.get_json()
 
     assert resp_json[NAME] == new_title
