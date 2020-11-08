@@ -693,5 +693,22 @@
             "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
             "file_type": "json"
         }
+    },
+    "37":
+    {
+        "active": true,
+        "name": "CDC - United States COVID-19 Cases and Deaths by State over Time",
+        "descr": "CDC - United States COVID-19 Cases and Deaths by State over Time",
+        "dtype": "time series",
+        "stype": "1D",
+        "col_hdr_path": [],
+        "col_hdr_kind": "key",
+        "data_path": [],
+        "data_kind": "value",
+        "url": "https://data.cdc.gov/resource/9mfq-cb36.json",
+        "params":
+        {
+            "state": "TX"
+        }
     }
 }
