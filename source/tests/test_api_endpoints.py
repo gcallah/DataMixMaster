@@ -77,7 +77,7 @@ def test_api_fields(client):
               STYPE, OUR_HDRS, API_RESP_HDRS,
               COL_NAMES, DATA]
 
-    resp = client.get('/API/0')
+    resp = client.get('/fetch_data?api_ids=0')
     resp_json = resp.get_json()
 
     for field in fields:
