@@ -27,8 +27,7 @@ def test_endpoints(client):
     """
     resp = client.get('/endpoints')
     resp_json = resp.get_json()
-    endpoints = ['/API/<string:api_id>', '/APIs', '/Home', '/endpoints',
-                 '/hello', '/fetch_data']
+    endpoints = ['/APIs', '/Home', '/endpoints', '/hello', '/fetch_data']
 
     for ep in endpoints:
         assert ep in resp_json[ENDPOINT_STR]
@@ -57,7 +56,7 @@ def test_api_not_found(client):
     """
     Check if user selected API that doesn't exist raises a 404 Error.
     """
-    result = client.get('/API/9876543210')
+    result = client.get('/fetch_data?api_ids=9876543210')
     assert result.status_code == NOT_FOUND
 
 

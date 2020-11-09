@@ -110,27 +110,6 @@ class APIs(Resource):
             return {"Error": "API file not found"}
 
 
-@app_api.route('/API/<string:api_id>')
-@app_api.doc(params={'fmt': '"json", "csv", or "html" (defaults to "json")',
-                     'title': 'The title of the resulting DataSet'})
-class API(Resource):
-    """
-    Our class to fetch an API and return it in our format.
-    This serves as a simple "pass through" for external APIs.
-    """
-    def get(self, api_id):
-        """
-        Fetch an API and return it as JSON.
-        """
-        title = request.args.get('title')
-        fmt = request.args.get('fmt', 'json')
-        page = _true_str(request.args.get('page', 'true').lower())
-
-        ds = DataSet.from_api_call(api_id)
-
-        return _fmt_ds_resp(ds, fmt, page, title)
-
-
 @app_api.route('/fetch_data')
 class FetchData(Resource):
     """

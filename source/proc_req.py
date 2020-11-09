@@ -31,11 +31,12 @@ def main():
         )
 
         ds = fetch(spec)
+
     except ExceptionWithCodeAndMsg as ex:
         http_code = ex.http_code
         payload = ex.message
+
     else:
-        # print double-quoted json to std-out
         http_code = OK
         payload = json.dumps(ds.to_json())
 

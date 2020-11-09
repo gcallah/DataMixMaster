@@ -19,5 +19,5 @@ def test_active_api_calls(client):
     active_api_ids = random.choices(active_api_ids, k=10)
 
     for api_id in active_api_ids:
-        resp = client.get(f'/API/{api_id}')
+        resp = client.get(f'/fetch_data?api_ids={api_id}')
         assert resp.status_code == OK

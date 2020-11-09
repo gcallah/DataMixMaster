@@ -173,7 +173,7 @@ class DataSet(object):
         df.index = df.index.astype('string')
         if dtype == TIME_SERIES:
             df.index = pd.to_datetime(df.index)
-            df.index = df.index.to_period()
+            df.index = df.index.to_period(freq=stype)
 
         # TODO: the index doesn't get a name from the json
         # find and use the common primary key name for it
