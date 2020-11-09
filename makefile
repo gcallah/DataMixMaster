@@ -14,6 +14,9 @@ PYTHONFILES = $(shell find source -name \*.py)
 
 FORCE:
 
+dev_env: FORCE
+	pip3 install -r requirements/dev.txt
+
 dev_container: Dockerfile  $(REQUIREMENTS_DIR)/dev.txt
 	docker build -t apimm-dev .
 
