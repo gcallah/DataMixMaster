@@ -96,3 +96,44 @@ def test_transform_from_yearly_to_monthly():
                               columns=correct_col_nms)
 
     assert ds.data.equals(correct_df)
+
+
+def test_downsample_origin():
+    """
+    Test adjusting the origin when downsampling.
+    """
+    index = pd.date_range(start='2020-01-01', periods=24, freq='1D')
+    data = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12,
+            13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24]
+    col_nms = ['val']
+
+    df = pd.DataFrame(data=data,
+                      index=index,
+                      columns=col_nms)
+
+    ds = DataSet(name='test',
+                 descr='test transform from monthly to yearly',
+                 dtype=TIME_SERIES,
+                 stype='1D',
+                 df=df)
+
+    api_spec = Mock(api_id=987654321,
+                    freq='7D',
+                    by_col=[ColSpec(col_nms=col_nms,
+                                    func='mean',
+                                    type_='float64')])
+
+    origin = '2020-01-02'
+    ds = transform(ds, api_spec, origin='2020-01-02')
+    print(ds.data)
+
+    correct_index = pd.to_datetime(['2019-12-26', origin, '2020-01-09',
+                                    '2020-01-16', '2020-01-23'])
+    correct_data = [1.0, 5.0, 12.0, 19.0, 23.5]
+    correct_col_nms = ['val']
+
+    correct_df = pd.DataFrame(data=correct_data,
+                              index=correct_index,
+                              columns=correct_col_nms)
+
+    assert ds.data.equals(correct_df)

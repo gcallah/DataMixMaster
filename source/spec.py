@@ -9,6 +9,7 @@ import re
 from source.exceptions import FetchDataRequestException
 
 APIs = 'APIs'
+ORIGIN = 'origin'
 
 # This should be in env var, but we set a default just in case:
 JOIN_SPECS_DIR = os.getenv("JOIN_SPECS_DIR", default="../join_specs")
@@ -23,12 +24,19 @@ class Spec:
     will be transformed. If there is more than one api_spec, the results
     of all the DataSet transformations will be joined into a new DataSet.
     """
-    def __init__(self, api_specs):
+    def __init__(self, api_specs, origin):
         self.api_specs = [APISpec.from_dict(api_spec)
                           for api_spec in api_specs]
+        self.origin = origin
 
     def __str__(self):
-        return '\n'.join([str(api_spec) for api_spec in self.api_specs])
+        api_specs = '\n'.join([str(api_spec)
+                               for api_spec in self.api_specs])
+
+        api_specs = f'APIs: {api_specs}\n'
+        origin = f'origin: {self.origin}\n'
+
+        return api_specs + origin
 
     @classmethod
     def from_yaml_str(cls, yaml_str, **kwargs):
@@ -37,7 +45,9 @@ class Spec:
         """
         yaml_spec = _load_yaml_string(yaml_str, **kwargs)
         api_specs = yaml_spec[APIs]
-        return cls(api_specs)
+        origin = yaml_spec.get(ORIGIN)
+        return cls(api_specs=api_specs,
+                   origin=origin)
 
     @classmethod
     def from_api_ids(cls, api_ids):
@@ -46,7 +56,7 @@ class Spec:
         joined.
         """
         api_specs = [{api_id: None} for api_id in api_ids]
-        return cls(api_specs)
+        return cls(api_specs, origin=None)
 
 
 class APISpec:

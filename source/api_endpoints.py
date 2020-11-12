@@ -142,6 +142,7 @@ class FetchData(Resource):
         fmt = request.args.get('fmt', 'json')
         title = request.args.get('title')
         page = _true_str(request.args.get('page', 'true').lower())
+
         source_dir = Path(SOURCE_DIR)
         env = self.set_env(api_ids=api_ids, spec_file_nm=spec_file_nm)
         result = subprocess.run([source_dir / 'proc_req.py'],
@@ -152,7 +153,7 @@ class FetchData(Resource):
         print(f'stdout: {result.stdout}')
         print(f'stderr: {result.stderr}')
 
-        http_code, content = result.stdout.split('|||')
+        http_code, content = result.stdout.split(SUB_PROC_RESP_SEP)
         if int(http_code) != OK:
             return content, int(http_code)
 
