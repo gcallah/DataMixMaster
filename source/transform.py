@@ -4,7 +4,10 @@ from source.data_set import DataSet
 from source.spec import APISpec
 
 
-def transform(ds: DataSet, api_spec: APISpec) -> DataSet:
+def transform(ds: DataSet,
+              api_spec: APISpec,
+              origin: str = None,
+              start: str = None) -> DataSet:
     """
     Transform a DataSet according to the api spec.
 
@@ -12,15 +15,33 @@ def transform(ds: DataSet, api_spec: APISpec) -> DataSet:
     ----------
     ds: DataSet
     api_spec : APISpec
+    origin : str
+    start : str
 
     Returns
     -------
     DataSet
     """
     # no changes specified; therefore return DataSet as-is
-    if not api_spec.freq and not api_spec.by_col:
-        return ds
+    if api_spec.freq and api_spec.by_col:
+        _prep_cols(api_spec, ds)
 
+        if _freq_diff(ds.stype, api_spec.freq) < 0:
+            _downsample(api_spec, ds, origin)
+        elif _freq_diff(ds.stype, api_spec.freq) > 0:
+            _upsample(api_spec, ds)
+
+        ds.stype = api_spec.freq
+
+    _filter(ds, start)
+
+    return ds
+
+
+def _prep_cols(api_spec, ds):
+    """
+    Select and type-cast columns
+    """
     type_casters = dict()
     ds.data = ds.data.astype({})
     for col_spec in api_spec.by_col:
@@ -29,15 +50,6 @@ def transform(ds: DataSet, api_spec: APISpec) -> DataSet:
         type_casters.update({col_nm: type_ for col_nm in col_nms})
 
     ds.data = ds.data.astype(type_casters)
-
-    if _freq_diff(ds.stype, api_spec.freq) < 0:
-        _downsample(api_spec, ds)
-    elif _freq_diff(ds.stype, api_spec.freq) > 0:
-        _upsample(api_spec, ds)
-
-    ds.stype = api_spec.freq
-
-    return ds
 
 
 def _freq_diff(stype1: str, stype2: str) -> int:
@@ -75,13 +87,18 @@ def _period_size(stype: str) -> int:
     return n * period_size_map[key]
 
 
-def _downsample(api_spec: APISpec, ds: DataSet):
+def _downsample(api_spec: APISpec, ds: DataSet, origin: str):
     converters = dict()
     for col_spec in api_spec.by_col:
         func = col_spec.func
         col_nms = col_spec.col_nms
         converters.update({col_nm: func for col_nm in col_nms})
-    ds.data = ds.data.resample(api_spec.freq).agg(converters)
+
+    if origin:
+        ds.data = ds.data.resample(api_spec.freq,
+                                   origin=origin).agg(converters)
+    else:
+        ds.data = ds.data.resample(api_spec.freq).agg(converters)
 
 
 def _upsample(api_spec: APISpec, ds: DataSet):
@@ -89,3 +106,11 @@ def _upsample(api_spec: APISpec, ds: DataSet):
         ds.data = ds.data.resample(api_spec.freq).ffill()
     else:
         raise Exception('Method not implemented.')
+
+
+def _filter(ds, start):
+    """
+    Filter DataSet's rows according to the spec.
+    """
+    if start:
+        ds.data = ds.data[ds.data.index >= start]
