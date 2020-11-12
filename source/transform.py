@@ -4,7 +4,10 @@ from source.data_set import DataSet
 from source.spec import APISpec
 
 
-def transform(ds: DataSet, api_spec: APISpec, origin: str = None) -> DataSet:
+def transform(ds: DataSet,
+              api_spec: APISpec,
+              origin: str = None,
+              start: str = None) -> DataSet:
     """
     Transform a DataSet according to the api spec.
 
@@ -13,23 +16,24 @@ def transform(ds: DataSet, api_spec: APISpec, origin: str = None) -> DataSet:
     ds: DataSet
     api_spec : APISpec
     origin : str
+    start : str
 
     Returns
     -------
     DataSet
     """
     # no changes specified; therefore return DataSet as-is
-    if not api_spec.freq and not api_spec.by_col:
-        return ds
+    if api_spec.freq and api_spec.by_col:
+        _prep_cols(api_spec, ds)
 
-    _prep_cols(api_spec, ds)
+        if _freq_diff(ds.stype, api_spec.freq) < 0:
+            _downsample(api_spec, ds, origin)
+        elif _freq_diff(ds.stype, api_spec.freq) > 0:
+            _upsample(api_spec, ds)
 
-    if _freq_diff(ds.stype, api_spec.freq) < 0:
-        _downsample(api_spec, ds, origin)
-    elif _freq_diff(ds.stype, api_spec.freq) > 0:
-        _upsample(api_spec, ds)
+        ds.stype = api_spec.freq
 
-    ds.stype = api_spec.freq
+    _filter(ds, start)
 
     return ds
 
@@ -102,3 +106,11 @@ def _upsample(api_spec: APISpec, ds: DataSet):
         ds.data = ds.data.resample(api_spec.freq).ffill()
     else:
         raise Exception('Method not implemented.')
+
+
+def _filter(ds, start):
+    """
+    Filter DataSet's rows according to the spec.
+    """
+    if start:
+        ds.data = ds.data[ds.data.index >= start]

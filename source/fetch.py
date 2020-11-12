@@ -22,7 +22,7 @@ def fetch(spec: Spec) -> DataSet:
     dss = []
     for api_spec in spec.api_specs:
         ds = DataSet.from_api_call(api_spec.api_id)
-        ds = transform(ds, api_spec, spec.origin)
+        ds = transform(ds, api_spec, spec.origin, spec.start)
         dss.append(ds)
 
     ds = join(dss)
