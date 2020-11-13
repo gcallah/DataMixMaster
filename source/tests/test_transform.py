@@ -140,7 +140,7 @@ def test_downsample_origin():
 
 def test_filter_by_start_date():
     """
-    Test adjusting the origin when downsampling.
+    Test that we can filter out rows earlier than the given start date.
     """
     index = pd.date_range(start='2020-01-01', periods=24, freq='1D')
     data = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12,
@@ -163,7 +163,6 @@ def test_filter_by_start_date():
 
     start = '2020-01-12'
     ds = transform(ds, api_spec, start=start)
-    print(ds.data)
 
     correct_index = pd.date_range(start='2020-01-12', periods=13, freq='1D')
     correct_data = [12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24]
@@ -172,6 +171,49 @@ def test_filter_by_start_date():
     correct_df = pd.DataFrame(data=correct_data,
                               index=correct_index,
                               columns=correct_col_nms)
-    print(f'correct_df {correct_df}')
+
+    assert ds.data.equals(correct_df)
+
+
+def test_select_columns():
+    """
+    Test that the Spec can select columns to keep in the DataSet and exclude
+    the others.
+    """
+
+    index = pd.date_range(start='1/1/2020', periods=3, freq='1D')
+    data = [[1, 2, 3],
+            [11, 22, 33],
+            [111, 222, 333]]
+
+    col_nms = ['a', 'b', 'c']
+
+    df = pd.DataFrame(data=data,
+                      index=index,
+                      columns=col_nms)
+
+    ds = DataSet(name='test',
+                 descr='test transform from monthly to yearly',
+                 dtype=TIME_SERIES,
+                 stype='1D',
+                 df=df)
+
+    api_spec = Mock(api_id=987654321,
+                    freq=None,
+                    by_col=[ColSpec(col_nms=['a', 'c'],
+                                    func=None,
+                                    type_=None)])
+
+    ds = transform(ds, api_spec)
+
+    correct_index = pd.date_range(start='1/1/2020', periods=3, freq='1D')
+    correct_data = [[1, 3],
+                    [11, 33],
+                    [111, 333]]
+    correct_col_nms = ['a', 'c']
+
+    correct_df = pd.DataFrame(data=correct_data,
+                              index=correct_index,
+                              columns=correct_col_nms)
 
     assert ds.data.equals(correct_df)

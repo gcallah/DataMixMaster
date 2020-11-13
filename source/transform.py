@@ -22,16 +22,13 @@ def transform(ds: DataSet,
     -------
     DataSet
     """
-    # no changes specified; therefore return DataSet as-is
-    if api_spec.freq and api_spec.by_col:
+    if api_spec.by_col:
         _prep_cols(api_spec, ds)
 
-        if _freq_diff(ds.stype, api_spec.freq) < 0:
-            _downsample(api_spec, ds, origin)
-        elif _freq_diff(ds.stype, api_spec.freq) > 0:
-            _upsample(api_spec, ds)
-
-        ds.stype = api_spec.freq
+        if api_spec.freq:
+            _update_freq(api_spec, ds, origin)
+        else:
+            _select_columns(api_spec, ds)
 
     _filter(ds, start)
 
@@ -46,10 +43,24 @@ def _prep_cols(api_spec, ds):
     ds.data = ds.data.astype({})
     for col_spec in api_spec.by_col:
         type_ = col_spec.type_
+        if type_ is None:
+            continue
         col_nms = col_spec.col_nms
         type_casters.update({col_nm: type_ for col_nm in col_nms})
 
     ds.data = ds.data.astype(type_casters)
+
+
+def _update_freq(api_spec, ds, origin):
+    """
+    Update the DataFrame's frequency.
+    """
+    diff = _freq_diff(ds.stype, api_spec.freq)
+    if diff < 0:
+        _downsample(api_spec, ds, origin)
+    elif diff > 0:
+        _upsample(api_spec, ds)
+    ds.stype = api_spec.freq
 
 
 def _freq_diff(stype1: str, stype2: str) -> int:
@@ -106,6 +117,17 @@ def _upsample(api_spec: APISpec, ds: DataSet):
         ds.data = ds.data.resample(api_spec.freq).ffill()
     else:
         raise Exception('Method not implemented.')
+
+
+def _select_columns(api_spec, ds):
+    """
+    Select columns for DataSet.
+    """
+    col_nms = list()
+    for col_spec in api_spec.by_col:
+        col_nms.extend(col_spec.col_nms)
+
+    ds.data = ds.data[col_nms]
 
 
 def _filter(ds, start):

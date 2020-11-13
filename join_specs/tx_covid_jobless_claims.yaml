@@ -10,7 +10,12 @@ APIs:
         - cols: [new_case, new_death]
           type: float64
           func: sum
-  - "38": *NO_CHANGE
+  - "38":
+      freq: *NO_CHANGE
+      col_specs:
+        - cols: [value]
+          type: *NO_CHANGE
+          func: *NO_CHANGE
 
 origin: '2020-02-01'
 start: '2020-02-01'
