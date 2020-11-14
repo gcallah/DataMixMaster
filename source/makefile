@@ -2,7 +2,7 @@
 export API_DATA = ../data/APIs.json
 export JOIN_SPECS_DIR = ../join_specs
 export SOURCE_DIR = ../source
-export CONV_DIR = ./converters
+export CONV_DIR = ../static/styles
 
 
 PYLINT = flake8
