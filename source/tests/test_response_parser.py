@@ -68,7 +68,7 @@ def test_get_cols_from_first_data_element():
     names are given to us. If two column names swapped places, then
     the data would be incorrectly labeled.
     """
-    api_id = 123456789
+    api_id = "123456789"
 
     api = dict(
         active=True,
@@ -132,7 +132,7 @@ def test_get_cols_from_separate_list():
     names are given to us. If two column names swapped places, then
     the data would be incorrectly labeled.
     """
-    api_id = 123456789
+    api_id = "123456789"
 
     api = dict(
         active=True,

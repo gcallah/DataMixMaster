@@ -1,0 +1,36 @@
+import pandas as pd
+
+from source.common import TIME_SERIES
+from source.data_set import DataSet
+from source.post_process import post_process
+
+
+def test_rename_columns():
+    """
+
+    """
+    index = pd.date_range(start='1/1/2020', periods=3, freq='1D')
+    data = [[1, 2, 3],
+            [11, 22, 33],
+            [111, 222, 333]]
+    col_nms = ['a', 'b', 'c']
+
+    df = pd.DataFrame(data=data,
+                      index=index,
+                      columns=col_nms)
+
+    ds = DataSet(
+        name="test ds",
+        descr="test ds",
+        dtype=TIME_SERIES,
+        stype="1M",
+        df=df
+    )
+
+    col_renames = {'a': 'Z', 'b': 'X', 'c': 'Y'}
+
+    ds = post_process(ds, col_renames)
+
+    actual_cols = list(ds.data)
+    expected_cols = list(col_renames.values())
+    assert actual_cols == expected_cols

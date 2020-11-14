@@ -2,6 +2,7 @@
 
 from source.data_set import DataSet
 from source.join import join
+from source.post_process import post_process
 from source.spec import Spec
 from source.transform import transform
 
@@ -26,5 +27,7 @@ def fetch(spec: Spec) -> DataSet:
         dss.append(ds)
 
     ds = join(dss)
+
+    ds = post_process(ds, spec.col_renames)
 
     return ds

@@ -154,4 +154,3 @@ def _filter(ds, start):
     """
     if start:
         ds.data = ds.data[ds.data.index >= start]
-        print(f'ds.data {ds.data}')
