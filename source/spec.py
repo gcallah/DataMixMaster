@@ -83,7 +83,7 @@ class APISpec:
         self.api_id = api_id
         self.freq = freq
         self.by_col = [ColSpec.from_dict(col_spec)
-                       for col_spec in col_specs] if col_specs else None
+                       for col_spec in col_specs] if col_specs else []
 
     def __str__(self):
         ret = f"{self.api_id}: freq=({(self.freq or 'None')})"

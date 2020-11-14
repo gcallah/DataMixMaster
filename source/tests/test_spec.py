@@ -30,12 +30,12 @@ def test_spec_from_yaml_str():
 
     api_0_spec = [s for s in spec.api_specs if s.api_id == '14'][0]
     assert api_0_spec.freq is None
-    assert api_0_spec.by_col is None
+    assert api_0_spec.by_col == []
 
 
 def test_spec_from_yaml_str_with_params():
     """
-    Test that we can load a yaml str whe
+    Test that we can load a yaml str with parameters.
 
     In particular we test four ways a parameter may be loaded:
     (1) A parameter (no default) is given. It is replaced by an ENV var.
@@ -69,4 +69,4 @@ def test_spec_from_yaml_str_with_params():
 
     api_0_spec = [s for s in spec.api_specs if s.api_id == '14'][0]
     assert api_0_spec.freq is None
-    assert api_0_spec.by_col is None
+    assert api_0_spec.by_col == []

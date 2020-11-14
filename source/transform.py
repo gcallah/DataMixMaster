@@ -1,7 +1,8 @@
 # Copyright © 2020 API MixMaster LLC. All rights reserved.
+from typing import List
 
 from source.data_set import DataSet
-from source.spec import APISpec
+from source.spec import APISpec, ColSpec
 
 
 def transform(ds: DataSet,
@@ -22,45 +23,48 @@ def transform(ds: DataSet,
     -------
     DataSet
     """
-    if api_spec.by_col:
-        _prep_cols(api_spec, ds)
+    col_specs = api_spec.by_col
 
-        if api_spec.freq:
-            _update_freq(api_spec, ds, origin)
-        else:
-            _select_columns(api_spec, ds)
+    _prep_cols(col_specs, ds)
+
+    freq = api_spec.freq
+    if freq:
+        _update_freq(col_specs, freq, ds, origin)
+    else:
+        _select_columns(col_specs, ds)
 
     _filter(ds, start)
 
     return ds
 
 
-def _prep_cols(api_spec, ds):
+def _prep_cols(col_specs, ds):
     """
     Select and type-cast columns
     """
     type_casters = dict()
-    ds.data = ds.data.astype({})
-    for col_spec in api_spec.by_col:
+    for col_spec in col_specs:
         type_ = col_spec.type_
-        if type_ is None:
-            continue
         col_nms = col_spec.col_nms
+        if type_ is None:
+            return
+
         type_casters.update({col_nm: type_ for col_nm in col_nms})
 
     ds.data = ds.data.astype(type_casters)
 
 
-def _update_freq(api_spec, ds, origin):
+def _update_freq(col_specs, freq, ds, origin):
     """
     Update the DataFrame's frequency.
     """
-    diff = _freq_diff(ds.stype, api_spec.freq)
+    diff = _freq_diff(ds.stype, freq)
     if diff < 0:
-        _downsample(api_spec, ds, origin)
+        _downsample(col_specs, ds, freq, origin)
     elif diff > 0:
-        _upsample(api_spec, ds)
-    ds.stype = api_spec.freq
+        _upsample(col_specs, ds, freq)
+
+    ds.stype = freq
 
 
 def _freq_diff(stype1: str, stype2: str) -> int:
@@ -98,33 +102,47 @@ def _period_size(stype: str) -> int:
     return n * period_size_map[key]
 
 
-def _downsample(api_spec: APISpec, ds: DataSet, origin: str):
+def _downsample(col_specs: List[ColSpec],
+                ds: DataSet,
+                freq: str,
+                origin: str):
+    """
+    Resample a DataSet from a higher frequency to a lower frequency.
+    """
     converters = dict()
-    for col_spec in api_spec.by_col:
+    for col_spec in col_specs:
         func = col_spec.func
         col_nms = col_spec.col_nms
         converters.update({col_nm: func for col_nm in col_nms})
 
     if origin:
-        ds.data = ds.data.resample(api_spec.freq,
+        ds.data = ds.data.resample(freq,
                                    origin=origin).agg(converters)
     else:
-        ds.data = ds.data.resample(api_spec.freq).agg(converters)
+        ds.data = ds.data.resample(freq).agg(converters)
 
 
-def _upsample(api_spec: APISpec, ds: DataSet):
-    if 'ffill' in [col_spec.func for col_spec in api_spec.by_col]:
-        ds.data = ds.data.resample(api_spec.freq).ffill()
+def _upsample(col_specs: List[ColSpec], ds: DataSet, freq: str):
+    """
+    Resample a DataSet from a lower frequency to a higher frequency.
+    """
+    func = col_specs[0].func
+    if 'ffill' in func:
+        ds.data = ds.data.resample(freq).ffill()
     else:
         raise Exception('Method not implemented.')
 
 
-def _select_columns(api_spec, ds):
+def _select_columns(col_specs, ds):
     """
     Select columns for DataSet.
     """
-    col_nms = list()
-    for col_spec in api_spec.by_col:
+    if not col_specs:
+        # if no col specs, keep all columns
+        return
+
+    col_nms = []
+    for col_spec in col_specs:
         col_nms.extend(col_spec.col_nms)
 
     ds.data = ds.data[col_nms]
@@ -136,3 +154,4 @@ def _filter(ds, start):
     """
     if start:
         ds.data = ds.data[ds.data.index >= start]
+        print(f'ds.data {ds.data}')
