@@ -7,7 +7,7 @@ from pathlib import Path
 
 from source.data_set import DataSet
 
-conv_dir = os.getenv("CONV_DIR", default="source/converters")
+conv_dir = os.getenv("CONV_DIR", default="static/styles")
 
 
 def to_html(ds: DataSet, page=True):

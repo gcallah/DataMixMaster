@@ -17,10 +17,9 @@ def test_transform_from_monthly_to_yearly():
     we group the values per year by taking the mean.
     """
 
-    index = pd.date_range(start='1/1/2020', periods=24, freq='1M')
-    data = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12,
-            13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24]
-    col_nms = ['val']
+    index = pd.date_range(start='1/1/2020', periods=4, freq='1D')
+    data = [[1, 1], [2, 2], [3, 3], [4, 4]]
+    col_nms = ['val', 'val2']
 
     df = pd.DataFrame(data=data,
                       index=index,
@@ -29,24 +28,30 @@ def test_transform_from_monthly_to_yearly():
     ds = DataSet(name='test',
                  descr='test transform from monthly to yearly',
                  dtype=TIME_SERIES,
-                 stype='1M',
+                 stype='1D',
                  df=df)
 
     api_spec = Mock(api_id=987654321,
-                    freq='1Y',
-                    by_col=[ColSpec(col_nms=col_nms,
+                    freq='2D',
+                    by_col=[ColSpec(col_nms=['val'],
                                     func='mean',
+                                    type_='float64'),
+                            ColSpec(col_nms=['val2'],
+                                    func='min',
                                     type_='float64')])
 
     ds = transform(ds, api_spec)
 
-    correct_index = pd.date_range(start='1/1/2020', periods=2, freq='1Y')
-    correct_data = [6.5, 18.5]
-    correct_col_nms = ['val']
+    correct_index = pd.date_range(start='1/1/2020', periods=2, freq='2D')
+    correct_data = [[1.5, 1.0], [3.5, 3.0]]
+    correct_col_nms = ['val', 'val2']
 
     correct_df = pd.DataFrame(data=correct_data,
                               index=correct_index,
                               columns=correct_col_nms)
+
+    print(f'data: {ds.data}')
+    print(f'correct df: {correct_df}')
 
     assert ds.data.equals(correct_df)
 
@@ -158,7 +163,7 @@ def test_filter_by_start_date():
                  df=df)
 
     api_spec = Mock(api_id=987654321,
-                    by_col=None,
+                    by_col=[],
                     freq=None)
 
     start = '2020-01-12'

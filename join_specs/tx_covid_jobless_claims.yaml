@@ -19,3 +19,7 @@ APIs:
 
 origin: '2020-02-01'
 start: '2020-02-01'
+col_renames:
+  new_case: "covid cases"
+  new_death: "covid deaths"
+  value: "initial jobless claims"
