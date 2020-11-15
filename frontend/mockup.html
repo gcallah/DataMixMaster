@@ -16,6 +16,15 @@
 
   <table>
       <tr>
+        <td>
+          What is the title for your data set?
+        </td>
+        <td>
+            <label for="title">Title:</label>
+            <input type="text" id="title">
+        </td>
+      </tr>
+      <tr>
           <td>
             Please select the APIs you wish to join:
           </td>
@@ -52,6 +61,89 @@
                   <option value="6">Many, many more!</option>
             </select>
           </td>
+      </tr>
+      <tr>
+        <td>
+            What format would you like to have for your data set?
+        </td>
+        <td>
+            <div>
+              <input type="radio" id="json" name="format" value="json" checked>
+              <label for="json">JSON</label>
+           </div>
+           <br>
+            <div>
+              <input type="radio" id="csv" name="format" value="csv">
+              <label for="csv">CSV</label>
+           </div>
+           <br>
+            <div>
+              <input type="radio" id="html" name="format" value="html">
+              <label for="html">HTML</label>
+           </div>
+        </td>
+      </tr>
+      <tr>
+        <td>
+            The default join is on date. Do you want
+            <br>
+            to join on a different column?
+        </td>
+        <td>
+            <label for="join_col">Join column:</label>
+            <input type="text" id="join_col">
+        </td>
+      </tr>
+      <tr>
+        <td>
+            If these are time series, please select
+            <br>
+            a time period for your data set:
+        </td>
+        <td>
+            <div>
+              <input type="radio" id="daily" name="period" value="daily">
+              <label for="daily">Daily</label>
+           </div>
+           <br>
+            <div>
+              <input type="radio" id="weekly" name="period" value="weekly">
+              <label for="weekly">Weekly</label>
+           </div>
+           <br>
+            <div>
+              <input type="radio" id="monthly" name="period" value="monthly" checked>
+              <label for="monthly">Monthly</label>
+           </div>
+           <br>
+            <div>
+              <input type="radio" id="quarterly" name="period" value="quarterly">
+              <label for="quarterly">Quarterly</label>
+           </div>
+           <br>
+            <div>
+              <input type="radio" id="semi-annual" name="period"
+              value="semi-annual">
+              <label for="semi-annual">Semi-annual</label>
+           </div>
+           <br>
+            <div>
+              <input type="radio" id="annual" name="period"
+              value="annual">
+              <label for="annual">Annual</label>
+           </div>
+        </td>
+      </tr>
+      <tr>
+        <td>
+            Are there columns you'd like to exclude from your dataset?
+            <br>
+            Please enter their names, separated by commas:
+        </td>
+        <td>
+            <label for="exclude_cols">Exclude columns:</label>
+            <input type="text" id="exclude_cols">
+        </td>
       </tr>
   </table>
 
