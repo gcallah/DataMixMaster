@@ -12,6 +12,7 @@ APIs = 'APIs'
 ORIGIN = 'origin'
 START = 'start'
 COL_RENAMES = 'col_renames'
+TITLE = 'title'
 
 # This should be in env var, but we set a default just in case:
 JOIN_SPECS_DIR = os.getenv("JOIN_SPECS_DIR", default="../join_specs")
@@ -26,12 +27,13 @@ class Spec:
     will be transformed. If there is more than one api_spec, the results
     of all the DataSet transformations will be joined into a new DataSet.
     """
-    def __init__(self, api_specs, origin, start, col_renames):
+    def __init__(self, api_specs, origin, start, col_renames, title):
         self.api_specs = [APISpec.from_dict(api_spec)
                           for api_spec in api_specs]
         self.origin = origin
         self.start = start
         self.col_renames = col_renames
+        self.title = title
 
     def __str__(self):
         api_specs = '\n'.join([str(api_spec)
@@ -40,8 +42,9 @@ class Spec:
         api_specs = f'APIs: {api_specs}\n'
         origin = f'origin: {self.origin}\n'
         start = f'start_date: {self.start}\n'
+        title = f'title: {self.title}\n'
 
-        return api_specs + origin + start
+        return api_specs + origin + start + title
 
     @classmethod
     def from_yaml_str(cls, yaml_str, **kwargs):
@@ -53,10 +56,12 @@ class Spec:
         origin = yaml_spec.get(ORIGIN)
         start = yaml_spec.get(START)
         col_renames = yaml_spec.get(COL_RENAMES)
+        title = yaml_spec.get(TITLE)
         return cls(api_specs=api_specs,
                    origin=origin,
                    start=start,
-                   col_renames=col_renames)
+                   col_renames=col_renames,
+                   title=title)
 
     @classmethod
     def from_api_ids(cls, api_ids):
@@ -65,7 +70,11 @@ class Spec:
         joined.
         """
         api_specs = [{api_id: None} for api_id in api_ids]
-        return cls(api_specs, origin=None, start=None, col_renames=None)
+        return cls(api_specs,
+                   origin=None,
+                   start=None,
+                   col_renames=None,
+                   title=None)
 
 
 class APISpec:

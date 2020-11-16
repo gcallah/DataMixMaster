@@ -1,3 +1,5 @@
+# Copyright © 2020 API MixMaster LLC. All rights reserved.
+
 import pandas as pd
 
 from source.common import TIME_SERIES
@@ -7,7 +9,7 @@ from source.post_process import post_process
 
 def test_rename_columns():
     """
-
+    Test that the AQL Spec can rename the joined DataSet's columns.
     """
     index = pd.date_range(start='1/1/2020', periods=3, freq='1D')
     data = [[1, 2, 3],
@@ -34,3 +36,32 @@ def test_rename_columns():
     actual_cols = list(ds.data)
     expected_cols = list(col_renames.values())
     assert actual_cols == expected_cols
+
+
+def test_rename_dataset():
+    """
+    Test that the AQL Spec can rename the joined DataSet's name.
+    """
+    index = pd.date_range(start='1/1/2020', periods=3, freq='1D')
+    data = [[1, 2, 3],
+            [11, 22, 33],
+            [111, 222, 333]]
+    col_nms = ['a', 'b', 'c']
+
+    df = pd.DataFrame(data=data,
+                      index=index,
+                      columns=col_nms)
+
+    ds = DataSet(
+        name="my name shouldn't end up being this",
+        descr="test ds",
+        dtype=TIME_SERIES,
+        stype="1M",
+        df=df
+    )
+
+    title = 'I expect that you call me this.'
+
+    ds = post_process(ds, title=title)
+
+    assert ds.name == title
