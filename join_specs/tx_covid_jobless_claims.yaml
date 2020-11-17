@@ -14,7 +14,7 @@ APIs:
       freq: *NO_CHANGE
       col_specs:
         - cols: [value]
-          type: *NO_CHANGE
+          type: float64
           func: *NO_CHANGE
 
 origin: '2020-02-01'

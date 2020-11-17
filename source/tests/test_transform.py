@@ -50,9 +50,6 @@ def test_transform_from_monthly_to_yearly():
                               index=correct_index,
                               columns=correct_col_nms)
 
-    print(f'data: {ds.data}')
-    print(f'correct df: {correct_df}')
-
     assert ds.data.equals(correct_df)
 
 
@@ -220,5 +217,53 @@ def test_select_columns():
     correct_df = pd.DataFrame(data=correct_data,
                               index=correct_index,
                               columns=correct_col_nms)
+
+    assert ds.data.equals(correct_df)
+
+
+def test_rows_with_uncastible_data():
+    """
+    Test that rows with data that can't be cast to the requested type are
+    removed from the result DataSet.
+    """
+    index = pd.date_range(start='1/1/2020', periods=3, freq='1D')
+    data = [['1', '2', '3'],
+            ['11', '.', '33'],
+            ['111', '222', '333']]
+
+    col_nms = ['a', 'b', 'c']
+
+    df = pd.DataFrame(data=data,
+                      index=index,
+                      columns=col_nms)
+
+    ds = DataSet(name='test',
+                 descr='test transform from monthly to yearly',
+                 dtype=TIME_SERIES,
+                 stype='1D',
+                 df=df)
+
+    api_spec = Mock(api_id=987654321,
+                    freq=None,
+                    by_col=[ColSpec(col_nms=['a'],
+                                    func=None,
+                                    type_='float64'),
+                            ColSpec(col_nms=['b'],
+                                    func=None,
+                                    type_='int64')])
+
+    ds = transform(ds, api_spec)
+
+    correct_index = pd.DatetimeIndex(['1/1/2020', '1/3/2020'])
+    correct_data = [[1.0, 2],
+                    [111.0, 222]]
+    correct_col_nms = ['a', 'b']
+
+    correct_df = pd.DataFrame(data=correct_data,
+                              index=correct_index,
+                              columns=correct_col_nms)
+
+    print(f'actual data {ds.data}')
+    print(f'expected data {correct_df}')
 
     assert ds.data.equals(correct_df)

@@ -1,8 +1,14 @@
 # Copyright © 2020 API MixMaster LLC. All rights reserved.
+import pandas as pd
+
 from typing import List
 
 from source.data_set import DataSet
 from source.spec import APISpec, ColSpec
+
+FLOAT64 = 'float64'
+INT64 = 'int64'
+PANDAS_INT64 = 'Int64'
 
 
 def transform(ds: DataSet,
@@ -51,7 +57,13 @@ def _prep_cols(col_specs, ds):
 
         type_casters.update({col_nm: type_ for col_nm in col_nms})
 
-    ds.data = ds.data.astype(type_casters)
+    for col_nm, type_ in type_casters.items():
+        if type_ in (FLOAT64, INT64, PANDAS_INT64):
+            # remove non-numeric entries in a column
+            ds.data = ds.data[pd.to_numeric(
+                ds.data[col_nm], errors='coerce'
+            ).notnull()]
+        ds.data[col_nm] = ds.data[col_nm].astype(type_)
 
 
 def _update_freq(col_specs, freq, ds, origin):
