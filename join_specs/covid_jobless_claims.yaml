@@ -20,7 +20,7 @@ APIs:
 origin: '2020-02-01'
 start: '2020-02-01'
 col_renames:
-  new_case: "covid cases"
-  new_death: "covid deaths"
-  value: "initial jobless claims"
-title: 'TX covid cases, deaths, and initial unemployment claims'
+  new_case: "Covid Cases"
+  new_death: "Covid Deaths"
+  value: "Initial Jobless Claims"
+title: 'TX Covid Cases, Deaths, and Initial Unemployment Claims'
