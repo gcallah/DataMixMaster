@@ -33,9 +33,34 @@
 <section>
 <h2 class="section-title" id="header-classes">Classes</h2>
 <dl>
+<dt id="source.data_set.Col"><code class="flex name class">
+<span>class <span class="ident">Col</span></span>
+<span>(</span><span>name)</span>
+</code></dt>
+<dd>
+<div class="desc"><p>Contains metadata about a DataSet's column.</p></div>
+<h3>Static methods</h3>
+<dl>
+<dt id="source.data_set.Col.from_json"><code class="name flex">
+<span>def <span class="ident">from_json</span></span>(<span>json_dict)</span>
+</code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+</dl>
+<h3>Methods</h3>
+<dl>
+<dt id="source.data_set.Col.to_json"><code class="name flex">
+<span>def <span class="ident">to_json</span></span>(<span>self) ‑> dict</span>
+</code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+</dl>
+</dd>
 <dt id="source.data_set.DataSet"><code class="flex name class">
 <span>class <span class="ident">DataSet</span></span>
-<span>(</span><span>name: str, descr: str, dtype: str = None, stype: str = None, our_hdrs: dict = None, api_resp_hdrs: dict = None, df: pandas.core.frame.DataFrame = None)</span>
+<span>(</span><span>name: str, descr: str, dtype: str = None, stype: str = None, our_hdrs: dict = None, api_resp_hdrs: dict = None, cols: List[<a title="source.data_set.Col" href="#source.data_set.Col">Col</a>] = None, df: pandas.core.frame.DataFrame = None)</span>
 </code></dt>
 <dd>
 <div class="desc"><p>This class represents a distinct collection of data.</p>
@@ -47,8 +72,8 @@ are parsed and stored as a DataSet.</p>
 <dd>The name of the DataSet.</dd>
 <dt><strong><code>descr</code></strong> :&ensp;<code>str</code></dt>
 <dd>A description of the DataSet.</dd>
-<dt><strong><code>col_names</code></strong> :&ensp;<code>list</code></dt>
-<dd>A list of the DataSet's column names.</dd>
+<dt><strong><code>cols</code></strong> :&ensp;<code>List[<a title="source.data_set.Col" href="#source.data_set.Col">Col</a>]</code></dt>
+<dd>A list of the DataSet's columns and metadata about the columns</dd>
 <dt><strong><code>data</code></strong> :&ensp;<code>pandas.DataFrame</code></dt>
 <dd>A Pandas Dataframe</dd>
 <dt><strong><code>dtype</code></strong> :&ensp;<code>str</code></dt>
@@ -80,7 +105,7 @@ response).</dd>
 </dl></div>
 </dd>
 <dt id="source.data_set.DataSet.from_join"><code class="name flex">
-<span>def <span class="ident">from_join</span></span>(<span>name: str, descr: str, dtype: str, stype: str, df: pandas.core.frame.DataFrame)</span>
+<span>def <span class="ident">from_join</span></span>(<span>name: str, descr: str, dtype: str, stype: str, cols: List[<a title="source.data_set.Col" href="#source.data_set.Col">Col</a>], df: pandas.core.frame.DataFrame)</span>
 </code></dt>
 <dd>
 <div class="desc"><p>Used to construct a DataSet after two DataSets' DataFrames have been
@@ -95,6 +120,8 @@ merged.</p>
 <dd>The data type of the resulting DataSet.</dd>
 <dt><strong><code>stype</code></strong></dt>
 <dd>The sub-type of the resulting DataSet.</dd>
+<dt><strong><code>cols</code></strong></dt>
+<dd>A list of DataSet Cols.</dd>
 <dt><strong><code>df</code></strong></dt>
 <dd>The resulting DataSet's DataFrame.</dd>
 </dl>
@@ -161,6 +188,13 @@ merged.</p>
 </li>
 <li><h3><a href="#header-classes">Classes</a></h3>
 <ul>
+<li>
+<h4><code><a title="source.data_set.Col" href="#source.data_set.Col">Col</a></code></h4>
+<ul class="">
+<li><code><a title="source.data_set.Col.from_json" href="#source.data_set.Col.from_json">from_json</a></code></li>
+<li><code><a title="source.data_set.Col.to_json" href="#source.data_set.Col.to_json">to_json</a></code></li>
+</ul>
+</li>
 <li>
 <h4><code><a title="source.data_set.DataSet" href="#source.data_set.DataSet">DataSet</a></code></h4>
 <ul class="">

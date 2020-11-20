@@ -10,7 +10,7 @@ import yaml
 
 from source.api_endpoints import ENDPOINT_STR
 from source.data_set import NAME, DESCR, DTYPE, STYPE, API_RESP_HDRS, \
-    OUR_HDRS, COL_NAMES, DATA
+    OUR_HDRS, COLS, DATA
 
 
 def test_hello(client):
@@ -74,7 +74,7 @@ def test_api_fields(client):
     """
     fields = [NAME, DESCR, DTYPE,
               STYPE, OUR_HDRS, API_RESP_HDRS,
-              COL_NAMES, DATA]
+              COLS, DATA]
 
     resp = client.get('/fetch_data?api_ids=0')
     resp_json = resp.get_json()

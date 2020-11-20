@@ -263,7 +263,4 @@ def test_rows_with_uncastible_data():
                               index=correct_index,
                               columns=correct_col_nms)
 
-    print(f'actual data {ds.data}')
-    print(f'expected data {correct_df}')
-
     assert ds.data.equals(correct_df)

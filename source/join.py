@@ -7,7 +7,7 @@ from typing import List
 
 import pandas as pd
 
-from source.data_set import DataSet
+from source.data_set import DataSet, Col
 from source.exceptions import DTypeMismatchError, STypeMismatchError
 from source.key_maker import get_common_pk_nm
 
@@ -44,6 +44,8 @@ def join(data_sets: List[DataSet]) -> DataSet:
                            descr=descr,
                            dtype=data_sets[0].dtype,
                            stype=data_sets[0].stype,
+                           cols=[Col(name=col_nm)
+                                 for col_nm in list(merged_df)],
                            df=merged_df)
 
     return ds

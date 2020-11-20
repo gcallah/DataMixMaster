@@ -3,6 +3,8 @@
 Defines the DataSet class.
 """
 import json
+from typing import List
+
 import pandas as pd
 
 from source.api import call
@@ -17,7 +19,7 @@ DTYPE = 'dtype'
 STYPE = 'stype'
 API_RESP_HDRS = 'api_resp_hdrs'
 OUR_HDRS = 'our_hdrs'
-COL_NAMES = 'col_names'
+COLS = 'cols'
 DATA = 'data'
 
 DEF_JSON_ORIENT = 'index'
@@ -27,6 +29,22 @@ TYPE_TO_DATE_FORMAT = {
     (TIME_SERIES, MONTHLY): '%Y-%m',
     (TIME_SERIES, YEARLY): '%Y'
 }
+
+
+class Col(object):
+    """
+    Contains metadata about a DataSet's column.
+    """
+
+    def __init__(self, name):
+        self.name = name
+
+    def to_json(self) -> dict:
+        return {NAME: self.name}
+
+    @classmethod
+    def from_json(cls, json_dict):
+        return cls(name=json_dict[NAME])
 
 
 class DataSet(object):
@@ -41,8 +59,8 @@ class DataSet(object):
         The name of the DataSet.
     descr : str
         A description of the DataSet.
-    col_names : list
-        A list of the DataSet's column names.
+    cols : List[Col]
+        A list of the DataSet's columns and metadata about the columns
     data : pandas.DataFrame
         A Pandas Dataframe
     dtype : str
@@ -63,12 +81,13 @@ class DataSet(object):
                  stype: str = None,
                  our_hdrs: dict = None,
                  api_resp_hdrs: dict = None,
+                 cols: List[Col] = None,
                  df: pd.DataFrame or None = None):
 
         self.name = name
         self.descr = descr
 
-        self.col_names = list(df) if df is not None else None
+        self.cols = cols
         self.data = df
 
         self.dtype = dtype
@@ -105,6 +124,9 @@ class DataSet(object):
             stype=api.get(STYPE)
         ).set_pk(df)
 
+        col_nms = list(df) if df is not None else None
+        cols = [Col(name=col_nm) for col_nm in col_nms]
+
         return cls(api.get(NAME),
                    api.get(DESCR),
                    dtype=api.get(DTYPE),
@@ -115,6 +137,7 @@ class DataSet(object):
                    # we translate that to a normal python dict here. Keys
                    # are lower-cased.
                    api_resp_hdrs=dict(resp.headers.lower_items()),
+                   cols=cols,
                    df=df)
 
     @classmethod
@@ -123,6 +146,7 @@ class DataSet(object):
                   descr: str,
                   dtype: str,
                   stype: str,
+                  cols: List[Col],
                   df: pd.DataFrame):
         """
         Used to construct a DataSet after two DataSets' DataFrames have been
@@ -138,6 +162,8 @@ class DataSet(object):
             The data type of the resulting DataSet.
         stype
             The sub-type of the resulting DataSet.
+        cols
+            A list of DataSet Cols.
         df
             The resulting DataSet's DataFrame.
 
@@ -150,6 +176,7 @@ class DataSet(object):
                    descr,
                    dtype=dtype,
                    stype=stype,
+                   cols=cols,
                    df=df)
 
     @classmethod
@@ -177,11 +204,13 @@ class DataSet(object):
 
         # TODO: the index doesn't get a name from the json
         # find and use the common primary key name for it
+        cols = [Col.from_json(col_json) for col_json in ds_json[COLS]]
 
         return cls(ds_json[NAME],
                    ds_json[DESCR],
                    dtype=dtype,
                    stype=stype,
+                   cols=cols,
                    df=df)
 
     def __len__(self):
@@ -216,13 +245,22 @@ class DataSet(object):
             OUR_HDRS: self.our_hdrs,
             API_RESP_HDRS: self.api_resp_hdrs,
 
-            COL_NAMES: self.col_names,
+            COLS: self._cols_to_json(),
             DATA: self._data_to_json(),
         }
 
+    def _cols_to_json(self) -> List[dict]:
+        """
+        Represent our Cols as a jsonifiable list.
+        """
+        if not self.cols:
+            return []
+
+        return [col.to_json() for col in self.cols]
+
     def _data_to_json(self) -> dict or None:
         """
-        Turn our data field into a jsonifiable dict.
+        Represent our data as a jsonifiable dict.
         """
         if self.data is None:
             return None
@@ -233,7 +271,8 @@ class DataSet(object):
             date_format = TYPE_TO_DATE_FORMAT[(self.dtype, self.stype[1])]
             df.index = df.index.strftime(date_format)
 
-        return df.to_dict(DEF_JSON_ORIENT)
+        json_str = df.to_json(orient=DEF_JSON_ORIENT)
+        return json.loads(json_str)
 
     def to_csv(self) -> str:
         """
