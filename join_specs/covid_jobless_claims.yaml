@@ -8,13 +8,13 @@ APIs:
       freq: 7D
       col_specs:
         - cols: [new_case, new_death]
-          type: float64
+          type: Int64
           func: sum
   - "38":
       freq: *NO_CHANGE
       col_specs:
         - cols: [value]
-          type: float64
+          type: Int64
           func: *NO_CHANGE
 
 origin: '2020-02-01'

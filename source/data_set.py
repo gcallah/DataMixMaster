@@ -21,6 +21,7 @@ API_RESP_HDRS = 'api_resp_hdrs'
 OUR_HDRS = 'our_hdrs'
 COLS = 'cols'
 DATA = 'data'
+COL_TYPE = 'type'
 
 DEF_JSON_ORIENT = 'index'
 
@@ -34,17 +35,35 @@ TYPE_TO_DATE_FORMAT = {
 class Col(object):
     """
     Contains metadata about a DataSet's column.
+
+    Attributes
+    ----------
+    name: str
+        The column's name.
+    type_: str
+        The column's datatype.
     """
 
-    def __init__(self, name):
+    def __init__(self,
+                 name: str,
+                 type_: str = None):
         self.name = name
+        self.type_ = type_
+
+    def __str__(self):
+        return repr(self)
+
+    def __repr__(self):
+        return json.dumps(self.to_json(), indent=4)
 
     def to_json(self) -> dict:
-        return {NAME: self.name}
+        return {NAME: self.name,
+                COL_TYPE: self.type_}
 
     @classmethod
     def from_json(cls, json_dict):
-        return cls(name=json_dict[NAME])
+        return cls(name=json_dict[NAME],
+                   type_=json_dict[COL_TYPE])
 
 
 class DataSet(object):
@@ -205,6 +224,12 @@ class DataSet(object):
         # TODO: the index doesn't get a name from the json
         # find and use the common primary key name for it
         cols = [Col.from_json(col_json) for col_json in ds_json[COLS]]
+
+        for col in cols:
+            if col.type_:
+                if col.type_ == 'Int64':
+                    df[col.name] = df[col.name].astype('float64')
+                df[col.name] = df[col.name].astype(col.type_)
 
         return cls(ds_json[NAME],
                    ds_json[DESCR],

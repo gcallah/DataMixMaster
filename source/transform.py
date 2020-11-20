@@ -63,6 +63,7 @@ def _prep_cols(col_specs, ds):
             ds.data = ds.data[pd.to_numeric(
                 ds.data[col_nm], errors='coerce'
             ).notnull()]
+        ds.data[col_nm] = ds.data[col_nm].astype(FLOAT64)
         ds.data[col_nm] = ds.data[col_nm].astype(type_)
 
 

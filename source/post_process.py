@@ -20,10 +20,25 @@ def post_process(ds: DataSet,
     -------
     DataSet
     """
-    if col_renames:
-        ds.data = ds.data.rename(columns=col_renames)
 
-    if title:
-        ds.name = title
+    _rename_columns(ds, col_renames)
+
+    _rename_title(ds, title)
 
     return ds
+
+
+def _rename_columns(ds, col_renames):
+    if not col_renames:
+        return
+
+    ds.data = ds.data.rename(columns=col_renames)
+
+    for col in ds.cols:
+        if col.name in col_renames:
+            col.name = col_renames[col.name]
+
+
+def _rename_title(ds, title):
+    if title:
+        ds.name = title

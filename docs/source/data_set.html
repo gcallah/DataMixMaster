@@ -35,10 +35,17 @@
 <dl>
 <dt id="source.data_set.Col"><code class="flex name class">
 <span>class <span class="ident">Col</span></span>
-<span>(</span><span>name)</span>
+<span>(</span><span>name: str, type_: str = None)</span>
 </code></dt>
 <dd>
-<div class="desc"><p>Contains metadata about a DataSet's column.</p></div>
+<div class="desc"><p>Contains metadata about a DataSet's column.</p>
+<h2 id="attributes">Attributes</h2>
+<dl>
+<dt><strong><code>name</code></strong> :&ensp;<code>str</code></dt>
+<dd>The column's name.</dd>
+<dt><strong><code>type_</code></strong> :&ensp;<code>str</code></dt>
+<dd>The column's datatype.</dd>
+</dl></div>
 <h3>Static methods</h3>
 <dl>
 <dt id="source.data_set.Col.from_json"><code class="name flex">

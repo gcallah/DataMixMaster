@@ -40,12 +40,14 @@ def join(data_sets: List[DataSet]) -> DataSet:
 
     name = " + ".join(ds.name for ds in data_sets)
     descr = " + ".join(ds.descr for ds in data_sets)
+    cols = [Col(name=col_nm,
+                type_=merged_df[col_nm].dtype.name)
+            for col_nm in list(merged_df)]
     ds = DataSet.from_join(name=name,
                            descr=descr,
                            dtype=data_sets[0].dtype,
                            stype=data_sets[0].stype,
-                           cols=[Col(name=col_nm)
-                                 for col_nm in list(merged_df)],
+                           cols=cols,
                            df=merged_df)
 
     return ds
