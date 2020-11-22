@@ -1,6 +1,8 @@
 # Copyright © 2020 API MixMaster LLC. All rights reserved.
+import pytest
 
-from source.spec import Spec
+from source.exceptions import FileNotFoundErrorWithMsg
+from source.spec import Spec, assemble_spec
 
 
 def test_spec_from_yaml_str():
@@ -70,3 +72,12 @@ def test_spec_from_yaml_str_with_params():
     api_0_spec = [s for s in spec.api_specs if s.api_id == '14'][0]
     assert api_0_spec.freq is None
     assert api_0_spec.by_col == []
+
+
+def test_open_non_existant_spec_file():
+    """
+    Test that we correctly handle a FileNotFoundError when opening a Spec file.
+    """
+    spec_file_nm = "hi i don't exist"
+    with pytest.raises(FileNotFoundErrorWithMsg):
+        assemble_spec(spec_file_nm=spec_file_nm)

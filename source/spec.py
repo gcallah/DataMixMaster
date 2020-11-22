@@ -1,12 +1,14 @@
 # Copyright © 2020 API MixMaster LLC. All rights reserved.
 
 import os
+from pathlib import Path
 from typing import List
 
 import yaml
 import re
 
-from source.exceptions import FetchDataRequestException
+from source.exceptions import FetchDataRequestException, \
+    FileNotFoundErrorWithMsg
 
 APIs = 'APIs'
 ORIGIN = 'origin'
@@ -57,6 +59,7 @@ class Spec:
         start = yaml_spec.get(START)
         col_renames = yaml_spec.get(COL_RENAMES)
         title = yaml_spec.get(TITLE)
+
         return cls(api_specs=api_specs,
                    origin=origin,
                    start=start,
@@ -191,10 +194,15 @@ def _get_spec_from_file(file_nm: str) -> str:
     """
     Get a join specification from a file.
     """
-    file_path = f'{JOIN_SPECS_DIR}/{file_nm}'
-    file = open(file_path, "r")
+    file_dir = Path(JOIN_SPECS_DIR)
+    file = file_dir / file_nm
+    try:
+        yaml_str = file.read_text()
+    except FileNotFoundError:
+        raise FileNotFoundErrorWithMsg(
+            f"Could not find an AQL file with the following name: {file_nm}"
+        )
 
-    yaml_str = file.read()
     return yaml_str
 
 
