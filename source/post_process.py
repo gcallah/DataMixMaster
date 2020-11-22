@@ -25,10 +25,16 @@ def post_process(ds: DataSet,
 
     _rename_title(ds, title)
 
+    _remove_nan_rows(ds)
+
     return ds
 
 
-def _rename_columns(ds, col_renames):
+def _rename_columns(ds: DataSet,
+                    col_renames: dict):
+    """
+    Rename the DataSet's columns.
+    """
     if not col_renames:
         return
 
@@ -39,6 +45,17 @@ def _rename_columns(ds, col_renames):
             col.name = col_renames[col.name]
 
 
-def _rename_title(ds, title):
+def _rename_title(ds: DataSet,
+                  title: str):
+    """
+    Rename the DataSet (if a title is given).
+    """
     if title:
         ds.name = title
+
+
+def _remove_nan_rows(ds: DataSet):
+    """
+    Remove rows with NaN entries.
+    """
+    ds.data = ds.data.dropna()
