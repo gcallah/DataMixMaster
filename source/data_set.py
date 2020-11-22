@@ -7,10 +7,14 @@ from typing import List
 
 import pandas as pd
 
-from source.api import call
+from source.api import call, URL
 from source.common import TIME_SERIES, DAILY, MONTHLY, YEARLY
 from source.response_parser import ResponseParser
 from source.key_maker import PrimaryKeyMaker
+
+# Col fields
+FOOTNOTES = 'footnotes'
+SOURCE = 'source'
 
 # DataSet fields
 NAME = 'name'
@@ -46,9 +50,11 @@ class Col(object):
 
     def __init__(self,
                  name: str,
-                 type_: str = None):
+                 type_: str = None,
+                 footnotes: dict = None):
         self.name = name
         self.type_ = type_
+        self.footnotes = footnotes if footnotes else []
 
     def __str__(self):
         return repr(self)
@@ -58,12 +64,14 @@ class Col(object):
 
     def to_json(self) -> dict:
         return {NAME: self.name,
-                COL_TYPE: self.type_}
+                COL_TYPE: self.type_,
+                FOOTNOTES: self.footnotes}
 
     @classmethod
     def from_json(cls, json_dict):
-        return cls(name=json_dict[NAME],
-                   type_=json_dict[COL_TYPE])
+        return cls(name=json_dict.get(NAME),
+                   type_=json_dict.get(COL_TYPE),
+                   footnotes=json_dict.get(FOOTNOTES))
 
 
 class DataSet(object):
@@ -144,7 +152,8 @@ class DataSet(object):
         ).set_pk(df)
 
         col_nms = list(df) if df is not None else None
-        cols = [Col(name=col_nm) for col_nm in col_nms]
+        footnotes = {SOURCE: api[URL]}
+        cols = [Col(name=col_nm, footnotes=footnotes) for col_nm in col_nms]
 
         return cls(api.get(NAME),
                    api.get(DESCR),
