@@ -10,87 +10,129 @@ from source.data_set import DataSet
 conv_dir = os.getenv("CONV_DIR", default="static/styles")
 
 
-def to_html(ds: DataSet, page=True):
-    table = _build_table(ds)
+class HTMLFormatter(object):
 
-    if page:
-        body = _build_body(ds, table)
-        ret = _style_page(body)
-        ret = _tag('html', ret)
-    else:
-        ret = table
+    def __init__(self,
+                 ds: DataSet,
+                 page: bool):
+        """
+        Returns an HTML representation of a DataSet.
 
-    return ret
+        Attributes
+        ----------
+        ds: DataSet
+        page: bool
+            If True, return an entire HTML page.
+            If False, return only an HTML table.
+        """
+        self.ds = ds
+        self.page = page
 
+    def format(self) -> str:
+        """
+        Returns
+        -------
+        str
+        """
+        self.ds.data.to_html()
+        table = self._build_table()
 
-def _build_table(ds: DataSet):
-    thead = _build_thead(ds)
-    tbody = _build_tbody(ds)
+        if not self.page:
+            return table
 
-    return _tag('table', thead + tbody)
+        body = self._build_body(table)
+        ret = self._style_page(body)
+        ret = self._tag('html', ret)
 
+        return ret
 
-def _build_thead(ds: DataSet):
-    thead = _tag('th', '')
-    for col in ds.cols:
-        thead += _tag('th', col.name)
+    def _build_table(self):
+        """
+        Builds an HTML table.
+        """
+        thead = self._build_thead()
+        tbody = self._build_tbody()
 
-    thead = _tag('tr', thead)
-    thead = _tag('thead', thead)
+        return self._tag('table', thead + tbody)
 
-    return thead
+    def _build_thead(self):
+        """
+        Builds HTML table head.
+        """
+        thead = self._tag('th', '')
+        for col in self.ds.cols:
+            thead += self._tag('th', col.name)
 
+        thead = self._tag('tr', thead)
+        thead = self._tag('thead', thead)
 
-def _build_tbody(ds: DataSet):
-    tbody = ""
-    for index, row in ds.data.iterrows():
-        trow = _tag('th', index)
-        for elem in row:
-            trow += _tag('td', elem)
-        trow = _tag('tr', trow)
-        tbody += trow
+        return thead
 
-    tbody = _tag('tbody', tbody)
-    return tbody
+    def _build_tbody(self):
+        """
+        Builds HTML table body.
+        """
+        tbody = ""
+        for index, row in self.ds.data.iterrows():
+            trow = self._tag('th', index)
+            for elem in row:
+                trow += self._tag('td', elem)
+            trow = self._tag('tr', trow)
+            tbody += trow
 
+        tbody = self._tag('tbody', tbody)
+        return tbody
 
-def _build_body(ds, table):
-    title = html.escape(ds.name)
-    txt = _header(level=1, txt=title) + table
-    return _tag('body', txt)
+    def _build_body(self, table):
+        """
+        Builds body for HTML page.
+        """
+        title = html.escape(self.ds.name)
+        txt = self._header(level=1, txt=title) + table
+        return self._tag('body', txt)
 
+    @staticmethod
+    def _header(level: int, txt: str):
+        """
+        Builds HTML page header.
+        """
+        return HTMLFormatter._tag(f'h{level}', txt)
 
-def _header(level: int, txt: str):
-    return _tag(tag=f'h{level}',
-                txt=txt)
+    @staticmethod
+    def _style_page(body, page_css: str = None):
+        """
+        Prepend a style tag to the body.
 
+        Attributes
+        ----------
+        body : str
+            The html page's body.
+        page_css : str
+            A css-formatted string. <style> tags should not be in it as they
+            are added in this method.
+        """
+        if not page_css:
+            path = Path(conv_dir) / 'def_conv.css'
+            page_css = path.read_text()
 
-def _style_page(body, page_css: str = None):
-    """
-    Prepend a style tag to the body.
+        page_css = HTMLFormatter._tag('style', page_css)
 
-    Attributes
-    ----------
-    body : str
-        The html page's body.
-    page_css : str
-        A css-formatted string. <style> tags should not be in it as they are
-        added in this method.
-    """
-    if not page_css:
-        path = Path(conv_dir) / 'def_conv.css'
-        page_css = path.read_text()
+        return page_css + body
 
-    page_css = _tag('style', page_css)
+    @staticmethod
+    def _tag(tag, txt, attributes: dict = None):
+        """
+        Surrounds txt with a tag.
 
-    return page_css + body
+        <tag>txt</tag>
 
+        """
+        if not attributes:
+            return f'<{tag}>{txt}</{tag}>'
 
-def _tag(tag, txt):
-    """
-    Surrounds txt with a tag.
+        attributes_str = ''
+        for k, v in attributes.items():
+            attributes_str += f'{k}="{v}" '
+        attributes_str.strip()
 
-    <tag>txt</tag>
-
-    """
-    return f'<{tag}>{txt}</{tag}>'
+        return f'<{tag} {attributes}>{txt}</{tag}>'

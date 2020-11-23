@@ -15,7 +15,7 @@ CONVERTERS : dict
     All methods take one argument only: the DataSet to be converted.
 """
 from source.data_set import DataSet
-from source.converters.hmtl_conv import to_html
+from source.converters.hmtl_conv import HTMLFormatter
 
 JSON = 'json'
 CSV = 'csv'
@@ -35,7 +35,7 @@ def _to_csv(ds: DataSet, **kwargs):
 
 
 def _to_html(ds: DataSet, page: bool = True, **kwargs):
-    return to_html(ds, page)
+    return HTMLFormatter(ds, page).format()
 
 
 _CONVERTERS = {

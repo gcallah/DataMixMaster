@@ -46,6 +46,7 @@ class Col(object):
         The column's name.
     type_: str
         The column's datatype.
+    footnotes: dict
     """
 
     def __init__(self,
@@ -54,7 +55,7 @@ class Col(object):
                  footnotes: dict = None):
         self.name = name
         self.type_ = type_
-        self.footnotes = footnotes if footnotes else []
+        self.footnotes = footnotes if footnotes else dict()
 
     def __str__(self):
         return repr(self)
