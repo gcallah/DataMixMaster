@@ -11,7 +11,8 @@ conv_dir = os.getenv("CONV_DIR", default="static/styles")
 
 
 def to_html(ds: DataSet, page=True):
-    table = ds.data.to_html()
+    table = _build_table(ds)
+
     if page:
         body = _build_body(ds, table)
         ret = _style_page(body)
@@ -20,6 +21,37 @@ def to_html(ds: DataSet, page=True):
         ret = table
 
     return ret
+
+
+def _build_table(ds: DataSet):
+    thead = _build_thead(ds)
+    tbody = _build_tbody(ds)
+
+    return _tag('table', thead + tbody)
+
+
+def _build_thead(ds: DataSet):
+    thead = _tag('th', '')
+    for col in ds.cols:
+        thead += _tag('th', col.name)
+
+    thead = _tag('tr', thead)
+    thead = _tag('thead', thead)
+
+    return thead
+
+
+def _build_tbody(ds: DataSet):
+    tbody = ""
+    for index, row in ds.data.iterrows():
+        trow = _tag('th', index)
+        for elem in row:
+            trow += _tag('td', elem)
+        trow = _tag('tr', trow)
+        tbody += trow
+
+    tbody = _tag('tbody', tbody)
+    return tbody
 
 
 def _build_body(ds, table):
