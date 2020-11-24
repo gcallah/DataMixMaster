@@ -126,6 +126,21 @@ class DataSet(object):
         self.our_hdrs = our_hdrs
         self.api_resp_hdrs = api_resp_hdrs
 
+    def __len__(self):
+        """
+        Returns the number of rows in the data.
+        """
+        if self.data is None:
+            return 0
+
+        return len(self.data.index)
+
+    def __str__(self):
+        return self.name
+
+    def __repr__(self):
+        return json.dumps(self.to_json(), indent=4)
+
     @classmethod
     def from_api_call(cls, api_id: str):
         """
@@ -174,45 +189,6 @@ class DataSet(object):
                    df=df)
 
     @classmethod
-    def from_join(cls,
-                  name: str,
-                  descr: str,
-                  dtype: str,
-                  stype: str,
-                  cols: List[Col],
-                  df: pd.DataFrame):
-        """
-        Used to construct a DataSet after two DataSets' DataFrames have been
-        merged.
-
-        Parameters
-        ----------
-        name
-            The name of the resulting DataSet.
-        descr
-            A description of the resulting DataSet.
-        dtype
-            The data type of the resulting DataSet.
-        stype
-            The sub-type of the resulting DataSet.
-        cols
-            A list of DataSet Cols.
-        df
-            The resulting DataSet's DataFrame.
-
-        Returns
-        -------
-        DataSet
-        """
-
-        return cls(name,
-                   descr,
-                   dtype=dtype,
-                   stype=stype,
-                   cols=cols,
-                   df=df)
-
-    @classmethod
     def from_json(cls, ds_json: str):
         """
         Constructs a DataSet from a JSON string.
@@ -251,21 +227,6 @@ class DataSet(object):
                    stype=stype,
                    cols=cols,
                    df=df)
-
-    def __len__(self):
-        """
-        Returns the number of rows in the data.
-        """
-        if self.data is None:
-            return 0
-
-        return len(self.data.index)
-
-    def __str__(self):
-        return self.name
-
-    def __repr__(self):
-        return json.dumps(self.to_json(), indent=4)
 
     def to_json(self) -> dict:
         """

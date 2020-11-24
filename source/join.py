@@ -46,12 +46,12 @@ def join(data_sets: List[DataSet]) -> DataSet:
                 footnotes={SOURCE: 'mock'})
             for col_nm in list(merged_df)]
 
-    ds = DataSet.from_join(name=name,
-                           descr=descr,
-                           dtype=data_sets[0].dtype,
-                           stype=data_sets[0].stype,
-                           cols=cols,
-                           df=merged_df)
+    ds = DataSet(name=name,
+                 descr=descr,
+                 dtype=data_sets[0].dtype,
+                 stype=data_sets[0].stype,
+                 cols=cols,
+                 df=merged_df)
 
     return ds
 

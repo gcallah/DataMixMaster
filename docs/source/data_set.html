@@ -113,33 +113,6 @@ response).</dd>
 <dd>Constructed from the API's configuration and API call's response.</dd>
 </dl></div>
 </dd>
-<dt id="source.data_set.DataSet.from_join"><code class="name flex">
-<span>def <span class="ident">from_join</span></span>(<span>name: str, descr: str, dtype: str, stype: str, cols: List[<a title="source.data_set.Col" href="#source.data_set.Col">Col</a>], df: pandas.core.frame.DataFrame)</span>
-</code></dt>
-<dd>
-<div class="desc"><p>Used to construct a DataSet after two DataSets' DataFrames have been
-merged.</p>
-<h2 id="parameters">Parameters</h2>
-<dl>
-<dt><strong><code>name</code></strong></dt>
-<dd>The name of the resulting DataSet.</dd>
-<dt><strong><code>descr</code></strong></dt>
-<dd>A description of the resulting DataSet.</dd>
-<dt><strong><code>dtype</code></strong></dt>
-<dd>The data type of the resulting DataSet.</dd>
-<dt><strong><code>stype</code></strong></dt>
-<dd>The sub-type of the resulting DataSet.</dd>
-<dt><strong><code>cols</code></strong></dt>
-<dd>A list of DataSet Cols.</dd>
-<dt><strong><code>df</code></strong></dt>
-<dd>The resulting DataSet's DataFrame.</dd>
-</dl>
-<h2 id="returns">Returns</h2>
-<dl>
-<dt><code><a title="source.data_set.DataSet" href="#source.data_set.DataSet">DataSet</a></code></dt>
-<dd>&nbsp;</dd>
-</dl></div>
-</dd>
 <dt id="source.data_set.DataSet.from_json"><code class="name flex">
 <span>def <span class="ident">from_json</span></span>(<span>ds_json: str)</span>
 </code></dt>
@@ -208,7 +181,6 @@ merged.</p>
 <h4><code><a title="source.data_set.DataSet" href="#source.data_set.DataSet">DataSet</a></code></h4>
 <ul class="">
 <li><code><a title="source.data_set.DataSet.from_api_call" href="#source.data_set.DataSet.from_api_call">from_api_call</a></code></li>
-<li><code><a title="source.data_set.DataSet.from_join" href="#source.data_set.DataSet.from_join">from_join</a></code></li>
 <li><code><a title="source.data_set.DataSet.from_json" href="#source.data_set.DataSet.from_json">from_json</a></code></li>
 <li><code><a title="source.data_set.DataSet.to_csv" href="#source.data_set.DataSet.to_csv">to_csv</a></code></li>
 <li><code><a title="source.data_set.DataSet.to_json" href="#source.data_set.DataSet.to_json">to_json</a></code></li>
