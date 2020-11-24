@@ -115,15 +115,19 @@ class FetchData(Resource):
     """
     Fetch and format the data for one or more API keys.
     """
+    @staticmethod
+    def set_env(api_ids=None, spec_file_nm=None, spec_str=None):
 
-    def set_env(self, api_ids=None, spec_file_nm=None, spec_str=None):
         env = os.environ.copy()
         if api_ids is not None:
             env['API_IDS'] = str(api_ids)
+
         if spec_file_nm is not None:
             env['SPEC_FILE_NM'] = str(spec_file_nm)
+
         if spec_str is not None:
             env['SPEC_STR'] = spec_str
+
         return env
 
     @app_api.doc(params={'api_ids': 'Comma separated list of API ids to be '

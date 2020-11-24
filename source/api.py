@@ -4,6 +4,7 @@ This module contains the code involved in fetching from an API.
 """
 import json
 import os
+from propargs.propargs import get_prop
 from typing import Tuple
 
 import requests
@@ -17,6 +18,7 @@ HEADERS = 'headers'
 PAYLOAD = 'payload'
 PARAMS = 'params'
 URL = 'url'
+VARIABLE_PARAMS = 'variable_params'
 
 # This should be in env var, but we set a default just in case:
 api_data = os.getenv("API_DATA", default="../data/APIs.json")
@@ -38,6 +40,8 @@ def call(api_id: str) -> Tuple[dict, Response]:
         The API call's response.
     """
     api = get_api(api_id)
+
+    _substitute_variable_params(api)
 
     method = api.get(METHOD, GET)
     url = bld_url(api)
@@ -85,6 +89,18 @@ def load_db() -> dict:
     """
     file = open(api_data, "r")
     return json.loads(file.read())
+
+
+def _substitute_variable_params(api):
+    """
+    Substitute variable_params and insert them into the api params.
+    """
+    for key in api.get(VARIABLE_PARAMS, []):
+        default = api[VARIABLE_PARAMS][key]
+        val = get_prop(key, default)
+        if PARAMS not in api:
+            api[PARAMS] = dict()
+        api[PARAMS][key] = val
 
 
 def bld_url(api: dict) -> str:
