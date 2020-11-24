@@ -4,6 +4,7 @@ import html
 import os
 
 from pathlib import Path
+from typing import List
 
 from source.data_set import DataSet
 
@@ -11,22 +12,29 @@ conv_dir = os.getenv("CONV_DIR", default="static/styles")
 
 
 class HTMLFormatter(object):
+    """
+    Returns an HTML representation of a DataSet.
+
+    Attributes
+    ----------
+    ds: DataSet
+    page: bool
+        If True, return an entire HTML page.
+        If False, return only an HTML table.
+    table: str
+        Plain HTML table.
+    full_page: str
+        HTML page with CSS.
+    """
 
     def __init__(self,
                  ds: DataSet,
                  page: bool):
-        """
-        Returns an HTML representation of a DataSet.
-
-        Attributes
-        ----------
-        ds: DataSet
-        page: bool
-            If True, return an entire HTML page.
-            If False, return only an HTML table.
-        """
         self.ds = ds
         self.page = page
+        self.footnotes = HTMLTableFootnotes()
+        self.table: str = ''
+        self.full_page: str = ''
 
     def format(self) -> str:
         """
@@ -34,17 +42,28 @@ class HTMLFormatter(object):
         -------
         str
         """
-        self.ds.data.to_html()
-        table = self._build_table()
+        self._build_footnotes()
+        self._build_table()
 
         if not self.page:
-            return table
+            return self.table
 
-        body = self._build_body(table)
-        ret = self._style_page(body)
-        ret = self._tag('html', ret)
+        self._build_full_page()
 
-        return ret
+        return self.full_page
+
+    def _build_footnotes(self):
+        cols = self.ds.cols
+        for col in cols:
+            text = self._get_footnote_text(col)
+            self.footnotes.update(col, text)
+
+    def _get_footnote_text(self, col):
+        footnotes = []
+        for k, v in col.footnotes.items():
+            footnotes.append(f'{k}: {v}')
+        text = ';'.join(footnotes)
+        return text
 
     def _build_table(self):
         """
@@ -53,7 +72,17 @@ class HTMLFormatter(object):
         thead = self._build_thead()
         tbody = self._build_tbody()
 
-        return self._tag('table', thead + tbody)
+        self.table = self._tag('table', thead + tbody)
+
+    def _build_fnote_text(self):
+        fnote_text = ""
+        for footnote in self.footnotes:
+            fnote_text += self._tag(
+                'p',
+                f'[{footnote.num}] ' + footnote.text,
+                attributes=dict(id=f'section{footnote.num}')
+            )
+        return fnote_text
 
     def _build_thead(self):
         """
@@ -61,7 +90,16 @@ class HTMLFormatter(object):
         """
         thead = self._tag('th', '')
         for col in self.ds.cols:
-            thead += self._tag('th', col.name)
+            col_nm = html.escape(col.name)
+            footnote = self.footnotes.get_by_col_nm(col.name)
+            if footnote:
+                fnote_link = self._tag(
+                    'a',
+                    f'[{footnote.num}]',
+                    attributes={'href': f'#section{footnote.num}'})
+                thead += self._tag('th', col_nm + ' ' + fnote_link)
+            else:
+                thead += self._tag('th', col_nm)
 
         thead = self._tag('tr', thead)
         thead = self._tag('thead', thead)
@@ -74,22 +112,30 @@ class HTMLFormatter(object):
         """
         tbody = ""
         for index, row in self.ds.data.iterrows():
+            index = html.escape(str(index))
             trow = self._tag('th', index)
+
             for elem in row:
-                trow += self._tag('td', elem)
+                elem = html.escape(str(elem))
+                trow += self._tag('td', str(elem))
+
             trow = self._tag('tr', trow)
             tbody += trow
 
         tbody = self._tag('tbody', tbody)
         return tbody
 
-    def _build_body(self, table):
+    def _build_full_page(self):
         """
-        Builds body for HTML page.
+        Builds full HTML page.
         """
-        title = html.escape(self.ds.name)
-        txt = self._header(level=1, txt=title) + table
-        return self._tag('body', txt)
+        table_w_header = self._header(level=1, txt=self.ds.name) + self.table
+        fnote_text = self._build_fnote_text()
+
+        body = self._tag('body', table_w_header + fnote_text)
+        styled_body = self._style_page(body)
+
+        self.full_page = self._tag('html', styled_body)
 
     @staticmethod
     def _header(level: int, txt: str):
@@ -123,9 +169,6 @@ class HTMLFormatter(object):
     def _tag(tag, txt, attributes: dict = None):
         """
         Surrounds txt with a tag.
-
-        <tag>txt</tag>
-
         """
         if not attributes:
             return f'<{tag}>{txt}</{tag}>'
@@ -135,4 +178,58 @@ class HTMLFormatter(object):
             attributes_str += f'{k}="{v}" '
         attributes_str.strip()
 
-        return f'<{tag} {attributes}>{txt}</{tag}>'
+        return f'<{tag} {attributes_str}>{txt}</{tag}>'
+
+
+class HTMLTableFootnotes(object):
+    """
+
+    """
+
+    def __init__(self):
+        self.footnotes: List[HTMLTableFootnote] = []
+
+    def __str__(self):
+        return " ".join([fnote.text for fnote in self.footnotes])
+
+    def __iter__(self):
+        for fnote in self.footnotes:
+            yield fnote
+
+    def update(self, col, col_text):
+        matching_footnotes = [fnote for fnote in self.footnotes
+                              if col_text in fnote.text]
+        if matching_footnotes:
+            matching_footnote = matching_footnotes[0]
+            matching_footnote.col_nms.append(col.name)
+            return
+
+        footnote = HTMLTableFootnote(
+            num=len(self.footnotes),
+            col_nms=[col.name],
+            text=col_text
+        )
+        self.footnotes.append(footnote)
+
+    def get_by_col_nm(self, col_nm):
+        matching_footnotes = [fnote for fnote in self.footnotes
+                              if col_nm in fnote.col_nms]
+
+        if not matching_footnotes:
+            return
+
+        return matching_footnotes[0]
+
+
+class HTMLTableFootnote(object):
+    """
+
+    """
+
+    def __init__(self,
+                 num: int,
+                 col_nms: List[str],
+                 text: str):
+        self.num = num
+        self.col_nms = col_nms
+        self.text = text

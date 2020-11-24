@@ -7,7 +7,7 @@ from typing import List
 
 import pandas as pd
 
-from source.data_set import DataSet, Col
+from source.data_set import DataSet, Col, SOURCE
 from source.exceptions import DTypeMismatchError, STypeMismatchError
 from source.key_maker import get_common_pk_nm
 
@@ -40,8 +40,10 @@ def join(data_sets: List[DataSet]) -> DataSet:
 
     name = " + ".join(ds.name for ds in data_sets)
     descr = " + ".join(ds.descr for ds in data_sets)
+
     cols = [Col(name=col_nm,
-                type_=merged_df[col_nm].dtype.name)
+                type_=merged_df[col_nm].dtype.name,
+                footnotes={SOURCE: 'mock'})
             for col_nm in list(merged_df)]
 
     ds = DataSet.from_join(name=name,
