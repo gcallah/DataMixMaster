@@ -72,13 +72,6 @@ class APIConfigurationException(ExceptionWithCodeAndMsg):
         super().__init__(INTERNAL_SERVER_ERROR, message)
 
 
-class JoinSpecificationException(ExceptionWithCodeAndMsg):
-    """
-    Raised when the join specification leads to some error.
-    """
-    pass
-
-
 class FetchDataRequestException(ExceptionWithCodeAndMsg):
     """
     Raised when the client sent a bad request.
