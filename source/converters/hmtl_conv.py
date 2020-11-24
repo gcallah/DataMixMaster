@@ -62,7 +62,7 @@ class HTMLFormatter(object):
         footnotes = []
         for k, v in col.footnotes.items():
             footnotes.append(f'{k}: {v}')
-        text = ';'.join(footnotes)
+        text = '<br>'.join(footnotes)
         return text
 
     def _build_table(self):

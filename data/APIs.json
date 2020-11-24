@@ -709,7 +709,9 @@
         "params":
         {
             "state": "TX"
-        }
+        },
+        "source": "Center for Disease Control",
+        "link": "https://data.cdc.gov/Case-Surveillance/United-States-COVID-19-Cases-and-Deaths-by-State-o/9mfq-cb36"
     },
     "38":
     {
@@ -728,6 +730,8 @@
             "series_id": "TXICLAIMS",
             "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
             "file_type": "json"
-        }
+        },
+        "source": "St. Louis Fed: FRED Economic Data",
+        "link": "https://fred.stlouisfed.org/series/TXICLAIMS"
     }
 }

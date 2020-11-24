@@ -15,6 +15,8 @@ from source.key_maker import PrimaryKeyMaker
 # Col fields
 FOOTNOTES = 'footnotes'
 SOURCE = 'source'
+LINK = 'link'
+DATA_DESCR = 'data description'
 
 # DataSet fields
 NAME = 'name'
@@ -153,7 +155,9 @@ class DataSet(object):
         ).set_pk(df)
 
         col_nms = list(df) if df is not None else None
-        footnotes = {SOURCE: api[URL]}
+        footnotes = {SOURCE: api.get(SOURCE) or api.get(NAME),
+                     LINK: api.get(LINK) or api.get(URL),
+                     DATA_DESCR: api.get(DATA_DESCR, 'unmodified')}
         cols = [Col(name=col_nm, footnotes=footnotes) for col_nm in col_nms]
 
         return cls(api.get(NAME),
