@@ -31,6 +31,16 @@
 <section>
 <h2 class="section-title" id="header-functions">Functions</h2>
 <dl>
+<dt id="source.tests.test_data_set.test_from_json_retains_types"><code class="name flex">
+<span>def <span class="ident">test_from_json_retains_types</span></span>(<span>)</span>
+</code></dt>
+<dd>
+<div class="desc"><p>Test that we correctly retain each column's datatype when constructing
+a dataset from json.</p>
+<p>One particular detail we test here is this. Pandas defaults integer columns
+to float if the column has a NaN entry. Even so, the column should be typed
+as an integer after all is said and done.</p></div>
+</dd>
 <dt id="source.tests.test_data_set.test_len_no_data"><code class="name flex">
 <span>def <span class="ident">test_len_no_data</span></span>(<span>)</span>
 </code></dt>
@@ -73,6 +83,7 @@
 </li>
 <li><h3><a href="#header-functions">Functions</a></h3>
 <ul class="">
+<li><code><a title="source.tests.test_data_set.test_from_json_retains_types" href="#source.tests.test_data_set.test_from_json_retains_types">test_from_json_retains_types</a></code></li>
 <li><code><a title="source.tests.test_data_set.test_len_no_data" href="#source.tests.test_data_set.test_len_no_data">test_len_no_data</a></code></li>
 <li><code><a title="source.tests.test_data_set.test_len_w_data" href="#source.tests.test_data_set.test_len_w_data">test_len_w_data</a></code></li>
 <li><code><a title="source.tests.test_data_set.test_repr" href="#source.tests.test_data_set.test_repr">test_repr</a></code></li>

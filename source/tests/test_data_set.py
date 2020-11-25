@@ -3,10 +3,13 @@
 """
 This file contains the tests for the DataSet class.
 """
+import json
+
 import pandas as pd
+import numpy as np
 
 from source.common import TIME_SERIES
-from source.data_set import DataSet, NAME
+from source.data_set import DataSet, NAME, Col
 from source.key_maker import get_common_pk_nm
 
 
@@ -58,3 +61,45 @@ def test_len_w_data():
                   df=df1)
 
     assert len(ds1) == len(data)
+
+
+def test_from_json_retains_types():
+    """
+    Test that we correctly retain each column's datatype when constructing
+    a dataset from json.
+
+    One particular detail we test here is this. Pandas defaults integer columns
+    to float if the column has a NaN entry. Even so, the column should be typed
+    as an integer after all is said and done.
+    """
+    index = pd.date_range(start='1/1/2020', periods=3, freq='1D')
+    data = [[np.nan, 2, 'val1', pd.Timestamp('20200101')],
+            [11.0, np.nan, 'val2', np.nan],
+            [111.0, 222, np.nan, pd.Timestamp('20200102')]]
+
+    col_nms = ['a', 'b', 'c', 'd']
+
+    df = pd.DataFrame(data=data,
+                      index=index,
+                      columns=col_nms)
+
+    cols = [Col(name='a', type_='float64'),
+            Col(name='b', type_='Int64'),
+            Col(name='c', type_='object'),
+            Col(name='d', type_='datetime64[ns]')]
+
+    ds = DataSet(name='test',
+                 descr='test transform from monthly to yearly',
+                 dtype=TIME_SERIES,
+                 stype='1D',
+                 cols=cols,
+                 df=df)
+
+    ds_json = json.dumps(ds.to_json())
+
+    ds = DataSet.from_json(ds_json)
+
+    assert ds.data['a'].dtype.name == 'float64'
+    assert ds.data['b'].dtype.name == 'Int64'
+    assert ds.data['c'].dtype.name == 'object'
+    assert ds.data['d'].dtype.name == 'datetime64[ns]'
