@@ -11,38 +11,59 @@ from time import sleep
 SOURCE_DIR = os.getenv("SOURCE_DIR", default="./source")
 OUTPUT_DIR = os.getenv("OUTPUT_DIR", default="./output")
 DATA_DIR = os.getenv("DATA_DIR", default="./data")
+CSS_DIR = os.getenv("CSS_DIR", default="./static/styles")
 
 
 def main():
-    source_dir = Path(SOURCE_DIR)
-
     states = _get_states()
     for state in states:
-        env = _get_env(state)
-        result = subprocess.run([source_dir / 'proc_req.py'],
-                                stdout=subprocess.PIPE,
-                                env=env,
-                                text=True)
+        fetch_for_state(state)
 
-        http_code, content = result.stdout.split(SUB_PROC_RESP_SEP)
-        if int(http_code) != OK:
-            return
+    write_index(states)
 
-        ds = DataSet.from_json(content)
 
-        f_ds = convert(ds=ds,
-                       fmt='html',
-                       page=True)
+def fetch_for_state(state):
+    source_dir = Path(SOURCE_DIR)
+    env = _get_env(state)
+    result = subprocess.run([source_dir / 'proc_req.py'],
+                            stdout=subprocess.PIPE,
+                            env=env,
+                            text=True)
 
-        output_dir = Path('scripts') / 'output'
-        if not os.path.isdir(output_dir):
-            os.mkdir(output_dir)
+    http_code, content = result.stdout.split(SUB_PROC_RESP_SEP)
 
-        output_file = output_dir / f'{state}_output.html'
-        output_file.write_text(f_ds)
+    if int(http_code) != OK:
+        return
 
-        # slow down API calls so we don't hit API rate limits
-        sleep(2)
+    ds = DataSet.from_json(content)
+
+    f_ds = convert(ds=ds,
+                   fmt='html',
+                   page=True)
+
+    output_dir = Path('scripts') / 'output'
+    if not os.path.isdir(output_dir):
+        os.mkdir(output_dir)
+
+    output_file = output_dir / f'{state}.html'
+    output_file.write_text(f_ds)
+
+    # slow down API calls so we don't hit API rate limits
+    sleep(2)
+
+
+def write_index(states):
+    html = "<h1>State Index</h1>"
+    for state in states:
+        state_link = f'<a href={state}.html>{state}</a>'
+        html += f'<p>{state_link}</p>'
+
+    path = Path(CSS_DIR) / 'styles.css'
+    page_css = f'<style>{path.read_text()}</style>'
+    html = page_css + html
+    html = f'<html>{html}</html>'
+    output_file = Path('scripts') / 'output' / 'index.html'
+    output_file.write_text(html)
 
 
 def _get_env(state):
