@@ -120,7 +120,7 @@ h1.chap-title {
 h2 {
     font-size: 1.8em;
     margin: 1.2em 1em .6em 1em;
-    color: #e24;
+    color: #e6a;
 }
 
 h2.subhead {
@@ -260,3 +260,26 @@ span.frac > sup {border-bottom: 0.08em solid;}
 span.frac > span {display: none;}
 
 .over { text-decoration: overline; }
+
+.center {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.wrapper{
+    margin: auto;
+    text-align: center;
+    /* display: inline-block; */
+    border: 2px solid cyan;
+}
+
+.menu {
+    color: #312;
+    font-size: .8em;
+    margin: 0em 12em 0em 12em;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    justify-content: space-between;
+}
