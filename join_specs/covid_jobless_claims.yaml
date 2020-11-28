@@ -23,4 +23,4 @@ col_renames:
   new_case: "Covid Cases"
   new_death: "Covid Deaths"
   value: "Initial Jobless Claims"
-title: '${state:TX} Covid Cases, Deaths, and Initial Unemployment Claims'
+title: '${full_state:TX} Covid Cases, Deaths, and Initial Unemployment Claims'
