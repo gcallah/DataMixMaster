@@ -55,7 +55,7 @@ def fetch_for_state(state):
 
 
 def write_index(states):
-    html = "<h1>State Index</h1>"
+    html = "<h1>Covid and Unemployment Data by State</h1>"
     for state in states:
         state_link = f'<a href={state}.html>{state}</a>'
         html += f'<p>{state_link}</p>'
