@@ -1,0 +1,13 @@
+language: python
+
+python:
+    - '3.9'
+
+install:
+    - pip install -r requirements/dev.txt
+
+env:
+    - PYTHONPATH=/home/travis/build/gcallah/APIMixMaster:$(pwd)
+
+script:
+    - make tests
