@@ -18,6 +18,7 @@ script:
     - make tests
 
 after_success:
+    - echo "Running after_success section."
     - ./deploy.sh $sfa_pwd $sfa_api
 
 notifications:
