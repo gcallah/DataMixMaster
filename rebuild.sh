@@ -1,6 +1,8 @@
 #!/bin/bash
 # This runs on the production server: fetches new code,
-# installs needed packages, and restarts the server.
+# Installs needed packages, and restarts the server.
+
+touch rebuild
 
 export project_name=APIMixMaster
 
