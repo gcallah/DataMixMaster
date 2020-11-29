@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 
 import os
+import csv
 import subprocess
 from http.client import OK
 from pathlib import Path
@@ -18,15 +19,15 @@ CSS_DIR = os.getenv("CSS_DIR", default="./static/styles")
 
 def main():
     states = _get_states()
-    for state in states:
-        fetch_for_state(state)
+    for state_code, state in states:
+        fetch_for_state(state_code, state)
 
     write_index(states)
 
 
-def fetch_for_state(state):
+def fetch_for_state(state_code, full_state):
     source_dir = Path(SOURCE_DIR)
-    env = _get_env(state)
+    env = _get_env(state_code, full_state)
     result = subprocess.run([source_dir / 'proc_req.py'],
                             stdout=subprocess.PIPE,
                             env=env,
@@ -47,7 +48,7 @@ def fetch_for_state(state):
     if not os.path.isdir(output_dir):
         os.mkdir(output_dir)
 
-    output_file = output_dir / f'{state}.html'
+    output_file = output_dir / f'{state_code}.html'
     output_file.write_text(f_ds)
 
     # slow down API calls so we don't hit API rate limits
@@ -55,9 +56,9 @@ def fetch_for_state(state):
 
 
 def write_index(states):
-    html = "<h1>State Index</h1>"
+    html = "<h1>Covid and Unemployment Data by State</h1>"
     for state in states:
-        state_link = f'<a href={state}.html>{state}</a>'
+        state_link = f'<a href={state[0]}.html>{state[1]}</a>'
         html += f'<p>{state_link}</p>'
 
     path = Path(CSS_DIR) / 'styles.css'
@@ -68,19 +69,23 @@ def write_index(states):
     output_file.write_text(html)
 
 
-def _get_env(state):
+def _get_env(state_code, full_state):
     env = os.environ.copy()
-    env['state'] = state
-    env['series_id'] = f'{state}ICLAIMS'
+    env['state'] = state_code
+    env['full_state'] = full_state
+    env['series_id'] = f'{state_code}ICLAIMS'
     env['SPEC_FILE_NM'] = 'covid_jobless_claims.yaml'
     return env
 
 
 def _get_states():
-    states_file = Path(DATA_DIR) / 'states.txt'
-    txt = states_file.read_text()
-    states = txt.split('\n')
-    states.remove('')
+    states_file = Path(DATA_DIR) / 'states.csv'
+    csv_reader = csv.reader(states_file.open())
+
+    states = []
+    for row in csv_reader:
+        states.append((row[0], row[1]))
+
     return states
 
 
