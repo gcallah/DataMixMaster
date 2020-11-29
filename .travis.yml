@@ -17,5 +17,8 @@ env:
 script:
     - make tests
 
+after_success:
+    - ./deploy.sh $sfa_pwd $sfa_api
+
 notifications:
     slack: apimixmaster:TC97BV0wfNKMFe5tr45keV2L
