@@ -13,4 +13,4 @@ script:
     - make tests
 
 notifications:
-    slack: apimixmaster:$slack_key
+    slack: apimixmaster:TC97BV0wfNKMFe5tr45keV2L
