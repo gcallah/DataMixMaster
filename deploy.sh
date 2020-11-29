@@ -2,7 +2,7 @@
 # This shell script deploys a new version to our server.
 
 export project_name=APIMixMaster
-export username=sfadashboard
+export user_name=sfadashboard
 
 echo "SSHing to PythonAnywhere."
 sshpass -p $1 ssh -o "StrictHostKeyChecking no" $user_name@ssh.pythonanywhere.com << EOF
