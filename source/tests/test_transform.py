@@ -5,7 +5,7 @@ from unittest.mock import Mock
 import pandas as pd
 
 from source.common import TIME_SERIES
-from source.data_set import DataSet
+from source.data_set import DataSet, Col
 from source.spec import ColSpec
 from source.transform import transform
 
@@ -21,6 +21,11 @@ def test_transform_from_monthly_to_yearly():
     data = [[1, 1], [2, 2], [3, 3], [4, 4]]
     col_nms = ['val', 'val2']
 
+    cols = [
+        Col(name='val'),
+        Col(name='val2')
+    ]
+
     df = pd.DataFrame(data=data,
                       index=index,
                       columns=col_nms)
@@ -29,6 +34,7 @@ def test_transform_from_monthly_to_yearly():
                  descr='test transform from monthly to yearly',
                  dtype=TIME_SERIES,
                  stype='1D',
+                 cols=cols,
                  df=df)
 
     api_spec = Mock(api_id=987654321,
@@ -66,6 +72,10 @@ def test_transform_from_yearly_to_monthly():
     data = [1, 2]
     col_nms = ['val']
 
+    cols = [
+        Col(name='val')
+    ]
+
     df = pd.DataFrame(data=data,
                       index=index,
                       columns=col_nms)
@@ -74,6 +84,7 @@ def test_transform_from_yearly_to_monthly():
                  descr='test transform from yearly to monthly',
                  dtype=TIME_SERIES,
                  stype='1Y',
+                 cols=cols,
                  df=df)
 
     api_spec = Mock(api_id=987654321,
@@ -95,7 +106,11 @@ def test_transform_from_yearly_to_monthly():
 
     correct_df = pd.DataFrame(data=correct_data,
                               index=correct_index,
-                              columns=correct_col_nms)
+                              columns=correct_col_nms,
+                              dtype='float64')
+
+    print(f'ds.data {ds.data}')
+    print(f'correct df {correct_df}')
 
     assert ds.data.equals(correct_df)
 
@@ -113,10 +128,15 @@ def test_downsample_origin():
                       index=index,
                       columns=col_nms)
 
+    cols = [
+        Col(name='val')
+    ]
+
     ds = DataSet(name='test',
                  descr='test transform from monthly to yearly',
                  dtype=TIME_SERIES,
                  stype='1D',
+                 cols=cols,
                  df=df)
 
     api_spec = Mock(api_id=987654321,
@@ -153,10 +173,15 @@ def test_filter_by_start_date():
                       index=index,
                       columns=col_nms)
 
+    cols = [
+        Col(name='val')
+    ]
+
     ds = DataSet(name='test',
                  descr='test transform from monthly to yearly',
                  dtype=TIME_SERIES,
                  stype='1D',
+                 cols=cols,
                  df=df)
 
     api_spec = Mock(api_id=987654321,
@@ -194,10 +219,17 @@ def test_select_columns():
                       index=index,
                       columns=col_nms)
 
+    cols = [
+        Col(name='a'),
+        Col(name='b'),
+        Col(name='c')
+    ]
+
     ds = DataSet(name='test',
                  descr='test transform from monthly to yearly',
                  dtype=TIME_SERIES,
                  stype='1D',
+                 cols=cols,
                  df=df)
 
     api_spec = Mock(api_id=987654321,
@@ -237,10 +269,17 @@ def test_rows_with_uncastible_data():
                       index=index,
                       columns=col_nms)
 
+    cols = [
+        Col(name='a'),
+        Col(name='b'),
+        Col(name='c')
+    ]
+
     ds = DataSet(name='test',
                  descr='test transform from monthly to yearly',
                  dtype=TIME_SERIES,
                  stype='1D',
+                 cols=cols,
                  df=df)
 
     api_spec = Mock(api_id=987654321,

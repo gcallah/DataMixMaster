@@ -90,7 +90,8 @@ class DataSet(object):
     descr : str
         A description of the DataSet.
     cols : List[Col]
-        A list of the DataSet's columns and metadata about the columns
+        A list of the DataSet's columns and metadata about the columns.
+        The column's name is unique per DataSet.
     data : pandas.DataFrame
         A Pandas Dataframe
     dtype : str
@@ -140,6 +141,17 @@ class DataSet(object):
 
     def __repr__(self):
         return json.dumps(self.to_json(), indent=4)
+
+    def get_col(self, nm: str):
+        """
+        Gets a column by name.
+        """
+        cols = [col for col in self.cols if col.name == nm]
+
+        if not cols:
+            return None
+
+        return cols[0]
 
     @classmethod
     def from_api_call(cls, api_id: str):

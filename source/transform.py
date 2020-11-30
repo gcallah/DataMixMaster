@@ -9,6 +9,7 @@ from source.spec import APISpec, ColSpec
 FLOAT64 = 'float64'
 INT64 = 'int64'
 PANDAS_INT64 = 'Int64'
+COL_AXIS = 1
 
 
 def transform(ds: DataSet,
@@ -134,19 +135,32 @@ def _downsample(col_specs: List[ColSpec],
     else:
         ds.data = ds.data.resample(freq).agg(converters)
 
+    ds.cols = [col for col in ds.cols if col.name in converters]
+
 
 def _upsample(col_specs: List[ColSpec], ds: DataSet, freq: str):
     """
     Resample a DataSet from a lower frequency to a higher frequency.
     """
-    func = col_specs[0].func
-    if 'ffill' in func:
-        ds.data = ds.data.resample(freq).ffill()
-    else:
-        raise Exception('Method not implemented.')
+    cols = []
+    series = []
+
+    for col_spec in col_specs:
+        func = col_spec.func
+        for col_nm in col_spec.col_nms:
+            if 'ffill' in func:
+                series.append(ds.data[col_nm].resample(freq).ffill())
+            else:
+                raise Exception(f'Upsample method "{func}" not implemented.')
+
+        cols.extend([col for col in ds.cols if col.name in col_spec.col_nms])
+
+    ds.data = pd.concat(series, axis=COL_AXIS)
+    ds.cols = cols
 
 
-def _select_columns(col_specs, ds):
+def _select_columns(col_specs: List[ColSpec],
+                    ds: DataSet):
     """
     Select columns for DataSet.
     """
@@ -158,6 +172,8 @@ def _select_columns(col_specs, ds):
     for col_spec in col_specs:
         col_nms.extend(col_spec.col_nms)
 
+    ds.cols = [col for col in ds.cols
+               if col.name in col_nms]
     ds.data = ds.data[col_nms]
 
 

@@ -7,7 +7,7 @@ from typing import List
 
 import pandas as pd
 
-from source.data_set import DataSet, Col, SOURCE
+from source.data_set import DataSet
 from source.exceptions import DTypeMismatchError, STypeMismatchError
 from source.key_maker import get_common_pk_nm
 
@@ -34,26 +34,7 @@ def join(data_sets: List[DataSet]) -> DataSet:
 
     _validate_join(data_sets)
 
-    data_frames = [ds.data for ds in data_sets]
-    join_key = get_common_pk_nm(data_sets[0].dtype, data_sets[0].stype)
-    merged_df = reduce(lambda l, r: _merge(l, r, join_key), data_frames)
-
-    name = " + ".join(ds.name for ds in data_sets)
-    descr = " + ".join(ds.descr for ds in data_sets)
-
-    cols = [Col(name=col_nm,
-                type_=merged_df[col_nm].dtype.name,
-                footnotes={SOURCE: 'mock'})
-            for col_nm in list(merged_df)]
-
-    ds = DataSet(name=name,
-                 descr=descr,
-                 dtype=data_sets[0].dtype,
-                 stype=data_sets[0].stype,
-                 cols=cols,
-                 df=merged_df)
-
-    return ds
+    return reduce(lambda l, r: _merge(l, r), data_sets)
 
 
 def _validate_join(data_sets: List[DataSet]):
@@ -70,15 +51,29 @@ def _validate_join(data_sets: List[DataSet]):
                                  f"mismatch in stypes.")
 
 
-def _merge(df1: pd.DataFrame,
-           df2: pd.DataFrame,
-           join_key: str) -> pd.DataFrame:
+def _merge(ds1: DataSet,
+           ds2: DataSet) -> DataSet:
     """
     Merge two DataFrames
     """
-    return pd.merge(
-        left=df1,
-        right=df2,
+    join_key = get_common_pk_nm(ds1.dtype, ds2.stype)
+
+    df = pd.merge(
+        left=ds1.data,
+        right=ds2.data,
         how='outer',
         on=join_key
+    )
+
+    cols = ds1.cols + ds2.cols
+
+    return DataSet(
+        name=f'{ds1.name} + {ds2.name}',
+        descr=f'{ds1.descr} + {ds2.descr}',
+        dtype=ds1.dtype,
+        stype=ds1.stype,
+        our_hdrs=None,
+        api_resp_hdrs=None,
+        cols=cols,
+        df=df
     )

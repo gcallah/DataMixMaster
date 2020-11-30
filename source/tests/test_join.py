@@ -3,7 +3,7 @@
 import pandas as pd
 
 from source.common import TIME_SERIES
-from source.data_set import DataSet
+from source.data_set import DataSet, Col
 from source.join import join
 from source.key_maker import get_common_pk_nm
 
@@ -25,11 +25,17 @@ def test_outer_join():
     df1 = pd.DataFrame(data=data,
                        index=index,
                        columns=col_nms)
+    cols = [
+        Col(name='a'),
+        Col(name='b'),
+        Col(name='c')
+    ]
 
     ds1 = DataSet(name='test',
                   descr='test ds that starts on jan 1st 2020',
                   dtype=TIME_SERIES,
                   stype='1D',
+                  cols=cols,
                   df=df1)
 
     index = pd.date_range(start='1/2/2020',
@@ -43,10 +49,17 @@ def test_outer_join():
                        index=index,
                        columns=col_nms)
 
+    cols = [
+        Col(name='a'),
+        Col(name='b'),
+        Col(name='c')
+    ]
+
     ds2 = DataSet(name='test',
                   descr='test ds that starts on jan 2nd 2020',
                   dtype=TIME_SERIES,
                   stype='1D',
+                  cols=cols,
                   df=df2)
 
     joined_ds = join([ds1, ds2])
