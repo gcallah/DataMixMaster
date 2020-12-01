@@ -165,8 +165,8 @@ class FetchData(Resource):
                                 env=env,
                                 text=True)
 
-        print(f'stdout: {result.stdout}')
-        print(f'stderr: {result.stderr}')
+        logger.info(f'stdout: {result.stdout}')
+        logger.info(f'stderr: {result.stderr}')
 
         http_code, content = result.stdout.split(SUB_PROC_RESP_SEP)
         if int(http_code) != OK:
