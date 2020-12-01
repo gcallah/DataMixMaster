@@ -1,6 +1,6 @@
 # Copyright © 2020 API MixMaster LLC. All rights reserved.
 
-FROM python:3.9
+FROM python:3.8
 
 RUN apt-get update && apt-get install -y vim
 
