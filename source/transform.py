@@ -3,7 +3,7 @@ import pandas as pd
 
 from typing import List
 
-from source.data_set import DataSet
+from source.data_set import DataSet, DATA_DESCR
 from source.spec import APISpec, ColSpec
 
 FLOAT64 = 'float64'
@@ -136,6 +136,10 @@ def _downsample(col_specs: List[ColSpec],
         ds.data = ds.data.resample(freq).agg(converters)
 
     ds.cols = [col for col in ds.cols if col.name in converters]
+
+    for k, v in converters.items():
+        col = ds.get_col(k)
+        col.footnotes[DATA_DESCR] = v
 
 
 def _upsample(col_specs: List[ColSpec], ds: DataSet, freq: str):
