@@ -4,6 +4,7 @@ This module contains all of our endpoints, and their documentation.
 """
 import os
 import subprocess
+import logging
 
 from http.client import OK
 from pathlib import Path
@@ -33,6 +34,8 @@ LOCAL_HOST = "127.0.0.1"
 
 ENDPOINT_STR = "Available endpoints"
 SOURCE_DIR = os.getenv("SOURCE_DIR", default=".")
+
+logger = logging.getLogger(__name__)
 
 
 @app_api.route('/hello')
@@ -149,7 +152,12 @@ class FetchData(Resource):
 
         source_dir = Path(SOURCE_DIR)
         env = self.set_env(api_ids=api_ids, spec_file_nm=spec_file_nm)
-        print(f'cwd {os.getcwd()}')
+
+        logger.info(f'cwd {os.getcwd()}')
+
+        import sys
+        paths = "\n".join(sys.path)
+        logger.info(f'sys.path {paths}')
 
         result = subprocess.run([source_dir / 'proc_req.py'],
                                 stdout=subprocess.PIPE,
