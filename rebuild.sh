@@ -9,7 +9,7 @@ export project_name=APIMixMaster
 # get new source code onto the server
 git pull origin master
 # activate our virtual env:
-# source /home/$project_name/.virtualenvs/$project_name/bin/activate
+source /home/$project_name/.virtualenvs/sfa/bin/activate
 # install all of our packages:
 pip install -r requirements/prod.txt
 echo "Going to reboot the webserver"
