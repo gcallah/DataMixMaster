@@ -151,6 +151,7 @@ class FetchData(Resource):
         page = _true_str(request.args.get('page', 'true').lower())
 
         source_dir = Path(SOURCE_DIR)
+        logger.info(f'source_dir {source_dir}')
         env = self.set_env(api_ids=api_ids, spec_file_nm=spec_file_nm)
 
         logger.info(f'cwd {os.getcwd()}')
