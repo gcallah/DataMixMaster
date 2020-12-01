@@ -149,6 +149,8 @@ class FetchData(Resource):
 
         source_dir = Path(SOURCE_DIR)
         env = self.set_env(api_ids=api_ids, spec_file_nm=spec_file_nm)
+        print(f'cwd {os.getcwd()}')
+
         result = subprocess.run([source_dir / 'proc_req.py'],
                                 stdout=subprocess.PIPE,
                                 env=env,
