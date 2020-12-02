@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 
 # Copyright © 2020 API MixMaster LLC. All rights reserved.
+import logging
 import json
 import os
 from http.client import OK
@@ -11,6 +12,9 @@ from source.common import SUB_PROC_RESP_SEP
 from source.exceptions import ExceptionWithCodeAndMsg
 from source.fetch import fetch
 from source.spec import assemble_spec
+
+
+logger = logging.getLogger(__name__)
 
 
 def main():
@@ -30,7 +34,11 @@ def main():
             **kwargs
         )
 
+        logger.info(f'AQL spec: {spec}')
+
         ds = fetch(spec)
+
+        logger.info(f'Resulting DataFrame: {ds.data}')
 
     except ExceptionWithCodeAndMsg as ex:
         http_code = ex.http_code
