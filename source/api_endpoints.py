@@ -5,6 +5,7 @@ This module contains all of our endpoints, and their documentation.
 import os
 import subprocess
 import logging
+import sys
 
 from http.client import OK
 from pathlib import Path
@@ -144,6 +145,8 @@ class FetchData(Resource):
 
         if spec_str is not None:
             env['SPEC_STR'] = spec_str
+
+        env['PYTHONPATH'] = ':'.join(sys.path)
 
         return env
 
