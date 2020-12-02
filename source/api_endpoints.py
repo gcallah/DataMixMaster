@@ -31,10 +31,11 @@ CORS(app)
 app_api = Api(app)
 
 DEF_PORT = 8000
-LOCAL_HOST = "127.0.0.1"
+LOCAL_HOST = '127.0.0.1'
 
 ENDPOINT_STR = "Available endpoints"
-SOURCE_DIR = os.getenv("SOURCE_DIR", default=".")
+SOURCE_DIR = os.getenv('SOURCE_DIR', default=Path(__file__).parent.absolute())
+PROJ_DIR = os.getenv('PROJ_DIR', default=Path(SOURCE_DIR) / '..')
 SFA_DIR = 'sfa'
 
 logger = logging.getLogger(__name__)
@@ -49,7 +50,7 @@ class SFAHome(Resource):
         """
         Return the SFA home page.
         """
-        sfa_home = Path(f'{SFA_DIR}/index.html')
+        sfa_home = Path(PROJ_DIR) / SFA_DIR / 'index.html'
         return make_response(sfa_home.read_text())
 
 
