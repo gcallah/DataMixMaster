@@ -11,7 +11,6 @@ from http.client import OK
 from pathlib import Path
 
 from flask import Flask, render_template, request, Response, make_response
-from flask import send_from_directory
 from flask_cors import CORS
 from flask_restx import Resource, Api, fields
 from werkzeug.routing import Rule
@@ -50,7 +49,8 @@ class SFAHome(Resource):
         """
         Return the SFA home page.
         """
-        return send_from_directory('../' + SFA_DIR, "index.html")
+        sfa_home = Path(f'{SFA_DIR}/index.html')
+        return make_response(sfa_home.read_text())
 
 
 @app_api.route('/hello')
