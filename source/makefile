@@ -2,6 +2,7 @@
 export API_DATA = ../data/APIs.json
 export JOIN_SPECS_DIR = ../join_specs
 export SOURCE_DIR = ../source
+export CSS_DIR = ../static/css
 
 PYLINT = flake8
 PYLINTFLAGS =

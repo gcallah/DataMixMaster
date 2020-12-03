@@ -4,8 +4,6 @@
 This file contains the tests for our app's endpoints.
 """
 
-from unittest import skip
-
 from http.client import OK, NOT_FOUND, FORBIDDEN
 
 import yaml
@@ -199,7 +197,6 @@ def test_csv_fetch(client):
     assert resp.status_code == OK
 
 
-@skip("New CSS location breaks this test.")
 def test_html_fetch(client):
     resp = client.get('/fetch_data?api_ids=15&fmt=html')
 

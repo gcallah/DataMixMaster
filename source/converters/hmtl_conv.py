@@ -8,7 +8,7 @@ from typing import List
 
 from source.data_set import DataSet
 
-CONV_DIR = os.getenv("CONV_DIR", default="static/styles")
+CSS_DIR = os.getenv("CSS_DIR", default="static/css")
 
 
 class HTMLFormatter(object):
@@ -158,7 +158,7 @@ class HTMLFormatter(object):
             are added in this method.
         """
         if not page_css:
-            path = Path(CONV_DIR) / 'def_conv.css'
+            path = Path(CSS_DIR) / 'def_conv.css'
             page_css = path.read_text()
 
         page_css = HTMLFormatter._tag('style', page_css)

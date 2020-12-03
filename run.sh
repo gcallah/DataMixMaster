@@ -9,7 +9,7 @@ export API_DATA="data/APIs.json"
 export JOIN_SPECS_DIR="join_specs"
 export SOURCE_DIR="source"
 export STATIC_DIR="static"
-export CONV_DIR="${STATIC_DIR}/css"
+export CSS_DIR="${STATIC_DIR}/css"
 APIMM_HOST=${APIMM_HOST:-"127.0.0.1"}
 
 FLASK_APP=source.api_endpoints flask run --host=$APIMM_HOST --port=8000
