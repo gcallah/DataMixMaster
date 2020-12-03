@@ -14,7 +14,7 @@ from time import sleep
 SOURCE_DIR = os.getenv("SOURCE_DIR", default="./source")
 OUTPUT_DIR = os.getenv("OUTPUT_DIR", default="./output")
 DATA_DIR = os.getenv("DATA_DIR", default="./data")
-CSS_DIR = os.getenv("CSS_DIR", default="./static/styles")
+CSS_DIR = os.getenv("CSS_DIR", default="./static/css")
 
 
 def main():
