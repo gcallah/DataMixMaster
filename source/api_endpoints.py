@@ -41,16 +41,25 @@ SFA_DIR = 'sfa'
 logger = logging.getLogger(__name__)
 
 
-@app_api.route('/' + SFA_DIR)
+@app_api.route(f'/{SFA_DIR}')
+@app_api.route(f'/{SFA_DIR}/<string:page>')
+@app_api.route(f'/{SFA_DIR}/<string:sub_dir>/<string:page>')
 class SFAHome(Resource):
     """
     Our class for handling static web pages served from our flaskrestx server.
     """
-    def get(self):
+    def get(self, sub_dir=None, page=None):
         """
         Return the SFA home page.
         """
-        sfa_home = Path(PROJ_DIR) / SFA_DIR / 'index.html'
+        if not page:
+            page = 'index.html'
+
+        if sub_dir:
+            sfa_home = Path(PROJ_DIR) / SFA_DIR / sub_dir / page
+        else:
+            sfa_home = Path(PROJ_DIR) / SFA_DIR / page
+
         return make_response(sfa_home.read_text())
 
 
