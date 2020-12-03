@@ -1,4 +1,8 @@
 # Copyright © 2020 API MixMaster LLC. All rights reserved.
+
+# typically, we initiate our makefile commands from the base project directory
+# that makefile may trigger this makefile, and so we need to readjust certain
+# paths defined as env vars.
 export API_DATA = ../data/APIs.json
 export JOIN_SPECS_DIR = ../join_specs
 export SOURCE_DIR = ../source
