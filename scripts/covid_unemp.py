@@ -12,7 +12,7 @@ from source.data_set import DataSet
 from time import sleep
 
 SOURCE_DIR = os.getenv("SOURCE_DIR", default="./source")
-OUTPUT_DIR = os.getenv("OUTPUT_DIR", default="./output")
+OUTPUT_DIR = os.getenv("OUTPUT_DIR", default="./sfa/covid_unemp")
 DATA_DIR = os.getenv("DATA_DIR", default="./data")
 CSS_DIR = os.getenv("CSS_DIR", default="./static/css")
 
@@ -33,6 +33,9 @@ def fetch_for_state(state_code, full_state):
                             env=env,
                             text=True)
 
+    print(f'stdout: {result.stdout}')
+    print(f'stderr: {result.stderr}')
+
     http_code, content = result.stdout.split(SUB_PROC_RESP_SEP)
 
     if int(http_code) != OK:
@@ -44,7 +47,7 @@ def fetch_for_state(state_code, full_state):
                    fmt='html',
                    page=True)
 
-    output_dir = Path('scripts') / 'output'
+    output_dir = Path(OUTPUT_DIR)
     if not os.path.isdir(output_dir):
         os.mkdir(output_dir)
 
@@ -65,7 +68,7 @@ def write_index(states):
     page_css = f'<style>{path.read_text()}</style>'
     html = page_css + html
     html = f'<html>{html}</html>'
-    output_file = Path('scripts') / 'output' / 'index.html'
+    output_file = Path(OUTPUT_DIR) / 'index.html'
     output_file.write_text(html)
 
 
