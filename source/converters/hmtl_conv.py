@@ -27,6 +27,8 @@ class HTMLFormatter(object):
         HTML page with CSS.
     menu: str
         HTML str for page menu bar.
+    css_path : str
+        Full path to css file (ex. ~/path/to/file.css)
     """
 
     def __init__(self,
@@ -38,6 +40,7 @@ class HTMLFormatter(object):
         self.table: str = ''
         self.full_page: str = ''
         self.menu = kwargs.get('menu', '')
+        self.css_path = kwargs.get('css_path', None)
 
     def format(self) -> str:
         """
@@ -147,8 +150,7 @@ class HTMLFormatter(object):
         """
         return HTMLFormatter._tag(f'h{level}', txt)
 
-    @staticmethod
-    def _style_page(body, page_css: str = None):
+    def _style_page(self, body):
         """
         Prepend a style tag to the body.
 
@@ -160,11 +162,17 @@ class HTMLFormatter(object):
             A css-formatted string. <style> tags should not be in it as they
             are added in this method.
         """
-        if not page_css:
+        if self.css_path:
+            page_css = self._tag('link',
+                                 txt='',
+                                 attributes=dict(href=self.css_path,
+                                                 rel='stylesheet',
+                                                 type='text/css'))
+
+        else:
             path = Path(CSS_DIR) / 'def_conv.css'
             page_css = path.read_text()
-
-        page_css = HTMLFormatter._tag('style', page_css)
+            page_css = HTMLFormatter._tag('style', page_css)
 
         return page_css + body
 

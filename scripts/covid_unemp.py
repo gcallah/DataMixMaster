@@ -63,10 +63,13 @@ def fetch_for_state(state_code, full_state):
 
     menu_path = Path(HTML_TEMPLATES) / 'menu.txt'
     menu = menu_path.read_text()
+
+    css_path = str(Path(CSS_DIR) / 'styles.css')
     f_ds = convert(ds=ds,
                    fmt='html',
                    page=True,
-                   menu=menu)
+                   menu=menu,
+                   css_path=css_path)
 
     output_dir = Path(OUTPUT_DIR)
     if not os.path.isdir(output_dir):
