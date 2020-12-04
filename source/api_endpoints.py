@@ -56,11 +56,12 @@ class SFAHome(Resource):
             page = 'index.html'
 
         if sub_dir:
-            sfa_home = Path(PROJ_DIR) / SFA_DIR / sub_dir / page
+            sfa_page = Path(PROJ_DIR) / SFA_DIR / sub_dir / page
         else:
-            sfa_home = Path(PROJ_DIR) / SFA_DIR / page
+            sfa_page = Path(PROJ_DIR) / SFA_DIR / page
 
-        return make_response(sfa_home.read_text())
+        print("Trying to retrieve:", sfa_page)
+        return make_response(sfa_page.read_text())
 
 
 @app_api.route('/hello')
