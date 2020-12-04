@@ -3,13 +3,14 @@
 import os
 import csv
 import subprocess
+import sys
 from http.client import OK
 from pathlib import Path
 
 
 PROJ_DIR = '/home/sfadashboard/APIMixMaster'
 os.chdir(PROJ_DIR)
-os.environ['PYTHONPATH'] = PROJ_DIR
+sys.path.insert(0, PROJ_DIR)
 
 
 from source.common import SUB_PROC_RESP_SEP  # noqa
