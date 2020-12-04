@@ -6,6 +6,8 @@ from http.client import OK
 from pathlib import Path
 
 
+# Kludge: Breaking PEP8's recommendation to have imports precede other
+# python statements to work with PythonAnywhere's scheduled tasks.
 PROJ_DIR = '/home/sfadashboard/APIMixMaster'
 os.chdir(PROJ_DIR)
 sys.path.insert(0, PROJ_DIR)
