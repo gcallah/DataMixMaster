@@ -92,6 +92,7 @@ def _get_env(state_code, full_state):
     env['full_state'] = full_state
     env['series_id'] = f'{state_code}ICLAIMS'
     env['SPEC_FILE_NM'] = 'covid_jobless_claims.yaml'
+    env['PYTHONPATH'] = PROJ_DIR
     return env
 
 
