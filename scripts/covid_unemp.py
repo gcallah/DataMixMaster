@@ -6,15 +6,17 @@ import subprocess
 from http.client import OK
 from pathlib import Path
 
-from source.common import SUB_PROC_RESP_SEP
-from source.converters.converters import convert
-from source.data_set import DataSet
-from time import sleep
 
 PROJ_DIR = '/home/sfadashboard/APIMixMaster'
-
 os.chdir(PROJ_DIR)
 os.environ['PYTHONPATH'] = PROJ_DIR
+
+
+from source.common import SUB_PROC_RESP_SEP  # noqa
+from source.converters.converters import convert  # noqa
+from source.data_set import DataSet  # noqa
+from time import sleep  # noqa
+
 
 os.environ['DATA_DIR'] = f'{PROJ_DIR}/data'
 os.environ['API_DATA'] = os.environ['DATA_DIR'] + '/APIs.json'
