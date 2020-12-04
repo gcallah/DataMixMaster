@@ -11,12 +11,16 @@ from source.converters.converters import convert
 from source.data_set import DataSet
 from time import sleep
 
-os.environ['DATA_DIR'] = '/home/sfadashboard/APIMixMaster/data'
+PROJ_DIR = '/home/sfadashboard/APIMixMaster'
+
+os.chdir(PROJ_DIR)
+
+os.environ['DATA_DIR'] = f'{PROJ_DIR}/data'
 os.environ['API_DATA'] = os.environ['DATA_DIR'] + '/APIs.json'
-os.environ['JOIN_SPECS_DIR'] = '/home/sfadashboard/APIMixMaster/join_specs'
-os.environ['SOURCE_DIR'] = '/home/sfadashboard/APIMixMaster/source'
-os.environ['OUTPUT_DIR'] = '/home/sfadashboard/APIMixMaster/sfa/covid_unemp'
-os.environ['CSS_DIR'] = '/home/sfadashboard/APIMixMaster/static_css'
+os.environ['JOIN_SPECS_DIR'] = f'{PROJ_DIR}/join_specs'
+os.environ['SOURCE_DIR'] = f'{PROJ_DIR}/source'
+os.environ['OUTPUT_DIR'] = f'{PROJ_DIR}/sfa/covid_unemp'
+os.environ['CSS_DIR'] = f'{PROJ_DIR}/static_css'
 
 
 SOURCE_DIR = os.getenv("SOURCE_DIR", default="./source")
