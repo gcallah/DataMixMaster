@@ -25,12 +25,14 @@ os.environ['JOIN_SPECS_DIR'] = f'{PROJ_DIR}/join_specs'
 os.environ['SOURCE_DIR'] = f'{PROJ_DIR}/source'
 os.environ['OUTPUT_DIR'] = f'{PROJ_DIR}/sfa/covid_unemp'
 os.environ['CSS_DIR'] = f'{PROJ_DIR}/static/css'
+os.environ['HTML_TEMPLATES'] = f'{PROJ_DIR}/sfa/templates'
 
 
 SOURCE_DIR = os.getenv("SOURCE_DIR", default="./source")
 OUTPUT_DIR = os.getenv("OUTPUT_DIR", default="./sfa/covid_unemp")
 DATA_DIR = os.getenv("DATA_DIR", default="./data")
 CSS_DIR = os.getenv("CSS_DIR", default="./static/css")
+HTML_TEMPLATES = os.getenv("HTML_TEMPLATES", default="./sfa/templates")
 
 
 def main():
@@ -59,9 +61,12 @@ def fetch_for_state(state_code, full_state):
 
     ds = DataSet.from_json(content)
 
+    menu_path = Path(HTML_TEMPLATES) / 'menu.txt'
+    menu = menu_path.read_text()
     f_ds = convert(ds=ds,
                    fmt='html',
-                   page=True)
+                   page=True,
+                   menu=menu)
 
     output_dir = Path(OUTPUT_DIR)
     if not os.path.isdir(output_dir):
@@ -75,7 +80,9 @@ def fetch_for_state(state_code, full_state):
 
 
 def write_index(states):
-    html = "<h1>Covid and Unemployment Data by State</h1>"
+    menu_path = Path(HTML_TEMPLATES) / 'menu.txt'
+    html = menu_path.read_text()
+    html += "<h1>Covid and Unemployment Data by State</h1>"
     for state in states:
         state_link = f'<a href={state[0]}.html>{state[1]}</a>'
         html += f'<p>{state_link}</p>'

@@ -25,16 +25,19 @@ class HTMLFormatter(object):
         Plain HTML table.
     full_page: str
         HTML page with CSS.
+    menu: str
+        HTML str for page menu bar.
     """
 
     def __init__(self,
                  ds: DataSet,
-                 page: bool):
+                 **kwargs):
         self.ds = ds
-        self.page = page
+        self.page = kwargs.get('page', False)
         self.footnotes = HTMLTableFootnotes()
         self.table: str = ''
         self.full_page: str = ''
+        self.menu = kwargs.get('menu', '')
 
     def format(self) -> str:
         """
@@ -132,7 +135,7 @@ class HTMLFormatter(object):
         table_w_header = self._header(level=1, txt=self.ds.name) + self.table
         fnote_text = self._build_fnote_text()
 
-        body = self._tag('body', table_w_header + fnote_text)
+        body = self._tag('body', self.menu + table_w_header + fnote_text)
         styled_body = self._style_page(body)
 
         self.full_page = self._tag('html', styled_body)
