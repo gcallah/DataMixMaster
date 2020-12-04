@@ -24,7 +24,7 @@ os.environ['API_DATA'] = os.environ['DATA_DIR'] + '/APIs.json'
 os.environ['JOIN_SPECS_DIR'] = f'{PROJ_DIR}/join_specs'
 os.environ['SOURCE_DIR'] = f'{PROJ_DIR}/source'
 os.environ['OUTPUT_DIR'] = f'{PROJ_DIR}/sfa/covid_unemp'
-os.environ['CSS_DIR'] = f'{PROJ_DIR}/static/css'
+os.environ['CSS_DIR'] = f'/static/css'
 os.environ['HTML_TEMPLATES'] = f'{PROJ_DIR}/sfa/templates'
 
 
