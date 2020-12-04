@@ -35,7 +35,7 @@ LOCAL_HOST = '127.0.0.1'
 
 ENDPOINT_STR = "Available endpoints"
 SOURCE_DIR = os.getenv('SOURCE_DIR', default=Path(__file__).parent.absolute())
-PROJ_DIR = os.getenv('PROJ_DIR', default=Path(SOURCE_DIR) / '..')
+PROJ_DIR = os.getenv('PROJ_DIR', default='')
 SFA_DIR = 'sfa'
 
 logger = logging.getLogger(__name__)
@@ -43,15 +43,16 @@ logger = logging.getLogger(__name__)
 
 @app_api.route(f'/{SFA_DIR}')
 @app_api.route(f'/{SFA_DIR}/<string:page>')
-@app_api.route(f'/{SFA_DIR}/<string:sub_dir>/<string:page>')
+# @app_api.route(f'/{SFA_DIR}/<string:sub_dir>/<string:page>')
 class SFAHome(Resource):
     """
     Our class for handling static web pages served from our flaskrestx server.
     """
-    def get(self, sub_dir=None, page=None):
+    def get(self, page=None):   # sub_dir=None, page=None):
         """
-        Return the SFA home page.
+        Return a page from the sfa dashboard
         """
+        sub_dir = None
         if not page:
             page = 'index.html'
 
@@ -60,7 +61,7 @@ class SFAHome(Resource):
         else:
             sfa_page = Path(PROJ_DIR) / SFA_DIR / page
 
-        print("Trying to retrieve:", sfa_page)
+        print("In SFAHome; trying to retrieve:", sfa_page)
         return make_response(sfa_page.read_text())
 
 
@@ -184,7 +185,6 @@ class FetchData(Resource):
 
         logger.info(f'cwd {os.getcwd()}')
 
-        import sys
         paths = "\n".join(sys.path)
         logger.info(f'sys.path {paths}')
 
