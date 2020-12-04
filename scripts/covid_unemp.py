@@ -35,10 +35,10 @@ CSS_DIR = os.getenv("CSS_DIR", default="./static/css")
 
 def main():
     states = _get_states()
-    for state_code, state in states:
-        fetch_for_state(state_code, state)
 
     write_index(states)
+    for state_code, state in states:
+        fetch_for_state(state_code, state)
 
 
 def fetch_for_state(state_code, full_state):
