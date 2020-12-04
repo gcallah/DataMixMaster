@@ -1,0 +1,11 @@
+  <ul class="menu">
+    <li>
+    <a href="https://sfadashboard.pythonanywhere.com/sfa/index.html" class="menu">HOME</a>
+    </li>
+    <li>
+    <a href="https://sfadashboard.pythonanywhere.com/sfa/contact.html" class="menu">CONTACT</a>
+    </li>
+    <li>
+    <a href="https://sfadashboard.pythonanywhere.com/sfa/about.html" class="menu">ABOUT</a>
+    </li>
+  </ul>
