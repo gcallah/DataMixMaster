@@ -14,6 +14,7 @@ from time import sleep
 PROJ_DIR = '/home/sfadashboard/APIMixMaster'
 
 os.chdir(PROJ_DIR)
+os.environ['PYTHONPATH'] = PROJ_DIR
 
 os.environ['DATA_DIR'] = f'{PROJ_DIR}/data'
 os.environ['API_DATA'] = os.environ['DATA_DIR'] + '/APIs.json'
