@@ -16,6 +16,11 @@ OUTPUT_DIR = os.getenv("OUTPUT_DIR", default="./sfa/covid_unemp")
 DATA_DIR = os.getenv("DATA_DIR", default="./data")
 CSS_DIR = os.getenv("CSS_DIR", default="./static/css")
 
+os.environ['DATA_DIR'] = DATA_DIR
+os.environ['API_DATA'] = 'data/APIs.json'
+os.environ['JOIN_SPECS_DIR'] = 'join_specs'
+os.environ['SOURCE_DIR'] = 'source'
+
 
 def main():
     states = _get_states()
