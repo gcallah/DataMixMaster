@@ -93,7 +93,7 @@ def write_index(states):
     body += _tag('h1', "Covid and Unemployment Data by State")
     for state in states:
         state_link = f'<a href={state[0]}.html>{state[1]}</a>'
-        body += f'<p>{state_link}</p>'
+        body += f'<p style="text-align:center">{state_link}</p>'
 
     html = head + f'<body>{body}</body>'
     html = f'<html>{html}</html>'
