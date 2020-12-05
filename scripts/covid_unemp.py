@@ -106,17 +106,18 @@ def _make_body(logo_path, menu_path, states):
 
 
 def _state_links(states):
-    button = _tag('button', 'State Menu', attributes={'class': 'dropbtn'})
+    button = _tag('button', 'Choose State', attrs={'class': 'dropbtn'})
 
     state_links = ''
     for state in states:
-        state_links += _tag('a', states[1], attributes={'href': state[0]})
+        attrs = {'href': f'{state[0]}.html'}
+        state_links += _tag('a', state[1], attrs=attrs)
 
     dropdown = _tag('div',
                     state_links,
-                    attributes={'class': 'dropdown-content'})
+                    attrs={'class': 'dropdown-content'})
 
-    return _tag('div', button + dropdown, attributes={'class': 'dropdown'})
+    return _tag('div', button + dropdown, attrs={'class': 'dropdown'})
 
 
 def _get_env(state_code, full_state):
@@ -140,15 +141,15 @@ def _get_states():
     return states
 
 
-def _tag(tag, txt, attributes: dict = None):
+def _tag(tag, txt, attrs: dict = None):
     """
     Surrounds txt with a tag.
     """
-    if not attributes:
+    if not attrs:
         return f'<{tag}>{txt}</{tag}>'
 
     attributes_str = ''
-    for k, v in attributes.items():
+    for k, v in attrs.items():
         attributes_str += f'{k}="{v}" '
     attributes_str.strip()
 
