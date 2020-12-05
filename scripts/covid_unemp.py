@@ -89,16 +89,34 @@ def write_index(states):
     menu_path = Path(HTML_TEMPLATES) / 'menu.txt'
 
     head = _tag('head', head_path.read_text())
-    body = logo_path.read_text() + menu_path.read_text()
-    body += _tag('h1', "Covid and Unemployment Data by State")
-    for state in states:
-        state_link = f'<a href={state[0]}.html>{state[1]}</a>'
-        body += f'<p style="text-align:center">{state_link}</p>'
+    body = _make_body(logo_path, menu_path, states)
+    html = _tag('html', head + body)
 
-    html = head + f'<body>{body}</body>'
-    html = f'<html>{html}</html>'
     output_file = Path(OUTPUT_DIR) / 'index.html'
     output_file.write_text(html)
+
+
+def _make_body(logo_path, menu_path, states):
+    body = logo_path.read_text()
+    body += menu_path.read_text()
+    body += _tag('h1', "Covid and Unemployment Data by State")
+    body += _state_links(states)
+    body = _tag('body', body)
+    return body
+
+
+def _state_links(states):
+    button = _tag('button', 'State Menu', attributes={'class': 'dropbtn'})
+
+    state_links = ''
+    for state in states:
+        state_links += _tag('a', states[1], attributes={'href': state[0]})
+
+    dropdown = _tag('div',
+                    state_links,
+                    attributes={'class': 'dropdown-content'})
+
+    return _tag('div', button + dropdown, attributes={'class': 'dropdown'})
 
 
 def _get_env(state_code, full_state):
@@ -122,8 +140,19 @@ def _get_states():
     return states
 
 
-def _tag(tag, txt):
-    return f'<{tag}>{txt}</{tag}>'
+def _tag(tag, txt, attributes: dict = None):
+    """
+    Surrounds txt with a tag.
+    """
+    if not attributes:
+        return f'<{tag}>{txt}</{tag}>'
+
+    attributes_str = ''
+    for k, v in attributes.items():
+        attributes_str += f'{k}="{v}" '
+    attributes_str.strip()
+
+    return f'<{tag} {attributes_str}>{txt}</{tag}>'
 
 
 if __name__ == '__main__':
