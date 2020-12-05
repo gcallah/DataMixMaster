@@ -61,15 +61,16 @@ def fetch_for_state(state_code, full_state):
 
     ds = DataSet.from_json(content)
 
+    head_path = Path(HTML_TEMPLATES) / 'head.txt'
+    logo_path = Path(HTML_TEMPLATES) / 'logo.txt'
     menu_path = Path(HTML_TEMPLATES) / 'menu.txt'
-    menu = menu_path.read_text()
 
-    css_path = str(Path(CSS_DIR) / 'styles.css')
     f_ds = convert(ds=ds,
                    fmt='html',
                    page=True,
-                   menu=menu,
-                   css_path=css_path)
+                   head=head_path.read_text(),
+                   logo=logo_path.read_text(),
+                   menu=menu_path.read_text())
 
     output_dir = Path(OUTPUT_DIR)
     if not os.path.isdir(output_dir):
@@ -83,16 +84,18 @@ def fetch_for_state(state_code, full_state):
 
 
 def write_index(states):
+    head_path = Path(HTML_TEMPLATES) / 'head.txt'
+    logo_path = Path(HTML_TEMPLATES) / 'logo.txt'
     menu_path = Path(HTML_TEMPLATES) / 'menu.txt'
-    html = menu_path.read_text()
-    html += "<h1>Covid and Unemployment Data by State</h1>"
+
+    head = _tag('head', head_path.read_text())
+    body = logo_path.read_text() + menu_path.read_text()
+    body += _tag('h1', "Covid and Unemployment Data by State")
     for state in states:
         state_link = f'<a href={state[0]}.html>{state[1]}</a>'
-        html += f'<p>{state_link}</p>'
+        body += f'<p>{state_link}</p>'
 
-    path = Path(CSS_DIR) / 'styles.css'
-    page_css = f'<style>{path.read_text()}</style>'
-    html = page_css + html
+    html = head + f'<body>{body}</body>'
     html = f'<html>{html}</html>'
     output_file = Path(OUTPUT_DIR) / 'index.html'
     output_file.write_text(html)
@@ -117,6 +120,10 @@ def _get_states():
         states.append((row[0], row[1]))
 
     return states
+
+
+def _tag(tag, txt):
+    return f'<{tag}>{txt}</{tag}>'
 
 
 if __name__ == '__main__':
