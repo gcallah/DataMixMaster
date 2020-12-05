@@ -18,7 +18,7 @@
       <h2>
           Please specify the data set you would like to retrieve:
       </h2>
-      <form>
+      <form action="sample_result.html">
       <table class="center">
           <tr>
             <td>

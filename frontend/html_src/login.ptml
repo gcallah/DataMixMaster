@@ -4,7 +4,7 @@
 <head>
 <!--include head.txt -->
   <title>
-    API MixMaster: Profile
+    API MixMaster: Login
   </title>
 </head>
 
@@ -12,11 +12,11 @@
 <!--include logo.txt -->
 <!--include menu.txt -->
   <h1>
-    API MixMaster: Profile
+    API MixMaster: Login
   </h1>
 
   <p>
-  User profile here.
+  Please enter your login information.
   </p>
 
 </body>
