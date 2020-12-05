@@ -34,7 +34,7 @@
 <dl>
 <dt id="source.converters.hmtl_conv.HTMLFormatter"><code class="flex name class">
 <span>class <span class="ident">HTMLFormatter</span></span>
-<span>(</span><span>ds: <a title="source.data_set.DataSet" href="../data_set.html#source.data_set.DataSet">DataSet</a>, page: bool)</span>
+<span>(</span><span>ds: <a title="source.data_set.DataSet" href="../data_set.html#source.data_set.DataSet">DataSet</a>, **kwargs)</span>
 </code></dt>
 <dd>
 <div class="desc"><p>Returns an HTML representation of a DataSet.</p>
@@ -49,6 +49,14 @@ If False, return only an HTML table.</dd>
 <dd>Plain HTML table.</dd>
 <dt><strong><code>full_page</code></strong> :&ensp;<code>str</code></dt>
 <dd>HTML page with CSS.</dd>
+<dt><strong><code>logo</code></strong> :&ensp;<code>str</code></dt>
+<dd>Optional Logo which goes at the top of the file.</dd>
+<dt><strong><code>menu</code></strong> :&ensp;<code>str</code></dt>
+<dd>HTML str for page menu bar.</dd>
+<dt><strong><code>head</code></strong> :&ensp;<code>str</code></dt>
+<dd>Optional HTML head. (If not present, we use our default head.)</dd>
+<dt><strong><code>css_path</code></strong> :&ensp;<code>str</code></dt>
+<dd>Full path to css file (ex. ~/path/to/file.css)</dd>
 </dl></div>
 <h3>Methods</h3>
 <dl>

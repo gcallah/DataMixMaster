@@ -34,8 +34,8 @@ def _to_csv(ds: DataSet, **kwargs):
     return ds.to_csv()
 
 
-def _to_html(ds: DataSet, page: bool = True, **kwargs):
-    return HTMLFormatter(ds, page).format()
+def _to_html(ds: DataSet, **kwargs):
+    return HTMLFormatter(ds, **kwargs).format()
 
 
 _CONVERTERS = {

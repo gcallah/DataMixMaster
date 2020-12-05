@@ -25,16 +25,28 @@ class HTMLFormatter(object):
         Plain HTML table.
     full_page: str
         HTML page with CSS.
+    logo: str
+        Optional Logo which goes at the top of the file.
+    menu: str
+        HTML str for page menu bar.
+    head: str
+        Optional HTML head. (If not present, we use our default head.)
+    css_path: str
+        Full path to css file (ex. ~/path/to/file.css)
     """
 
     def __init__(self,
                  ds: DataSet,
-                 page: bool):
+                 **kwargs):
         self.ds = ds
-        self.page = page
+        self.page = kwargs.get('page', False)
         self.footnotes = HTMLTableFootnotes()
         self.table: str = ''
         self.full_page: str = ''
+        self.logo = kwargs.get('logo', '')
+        self.menu = kwargs.get('menu', '')
+        self.head = kwargs.get('head', '')
+        self.css_path = kwargs.get('css_path', None)
 
     def format(self) -> str:
         """
@@ -132,10 +144,11 @@ class HTMLFormatter(object):
         table_w_header = self._header(level=1, txt=self.ds.name) + self.table
         fnote_text = self._build_fnote_text()
 
-        body = self._tag('body', table_w_header + fnote_text)
-        styled_body = self._style_page(body)
+        head = self._build_head()
+        body = self._tag('body',
+                         self.logo + self.menu + table_w_header + fnote_text)
 
-        self.full_page = self._tag('html', styled_body)
+        self.full_page = self._tag('html', head + body)
 
     @staticmethod
     def _header(level: int, txt: str):
@@ -144,8 +157,13 @@ class HTMLFormatter(object):
         """
         return HTMLFormatter._tag(f'h{level}', txt)
 
-    @staticmethod
-    def _style_page(body, page_css: str = None):
+    def _build_head(self):
+        if not self.head:
+            self.head = self._get_style()
+
+        return self._tag('head', self.head)
+
+    def _get_style(self):
         """
         Prepend a style tag to the body.
 
@@ -157,13 +175,19 @@ class HTMLFormatter(object):
             A css-formatted string. <style> tags should not be in it as they
             are added in this method.
         """
-        if not page_css:
+        if self.css_path:
+            page_css = self._tag('link',
+                                 txt='',
+                                 attributes=dict(href=self.css_path,
+                                                 rel='stylesheet',
+                                                 type='text/css'))
+
+        else:
             path = Path(CSS_DIR) / 'def_conv.css'
             page_css = path.read_text()
+            page_css = HTMLFormatter._tag('style', page_css)
 
-        page_css = HTMLFormatter._tag('style', page_css)
-
-        return page_css + body
+        return page_css
 
     @staticmethod
     def _tag(tag, txt, attributes: dict = None):

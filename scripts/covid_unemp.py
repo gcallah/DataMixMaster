@@ -6,6 +6,8 @@ from http.client import OK
 from pathlib import Path
 
 
+# Kludge: Breaking PEP8's recommendation to have imports precede other
+# python statements to work with PythonAnywhere's scheduled tasks.
 PROJ_DIR = '/home/sfadashboard/APIMixMaster'
 os.chdir(PROJ_DIR)
 sys.path.insert(0, PROJ_DIR)
@@ -22,21 +24,23 @@ os.environ['API_DATA'] = os.environ['DATA_DIR'] + '/APIs.json'
 os.environ['JOIN_SPECS_DIR'] = f'{PROJ_DIR}/join_specs'
 os.environ['SOURCE_DIR'] = f'{PROJ_DIR}/source'
 os.environ['OUTPUT_DIR'] = f'{PROJ_DIR}/sfa/covid_unemp'
-os.environ['CSS_DIR'] = f'{PROJ_DIR}/static_css'
+os.environ['CSS_DIR'] = f'/static/css'
+os.environ['HTML_TEMPLATES'] = f'{PROJ_DIR}/sfa/templates'
 
 
 SOURCE_DIR = os.getenv("SOURCE_DIR", default="./source")
 OUTPUT_DIR = os.getenv("OUTPUT_DIR", default="./sfa/covid_unemp")
 DATA_DIR = os.getenv("DATA_DIR", default="./data")
 CSS_DIR = os.getenv("CSS_DIR", default="./static/css")
+HTML_TEMPLATES = os.getenv("HTML_TEMPLATES", default="./sfa/templates")
 
 
 def main():
     states = _get_states()
-    for state_code, state in states:
-        fetch_for_state(state_code, state)
 
     write_index(states)
+    for state_code, state in states:
+        fetch_for_state(state_code, state)
 
 
 def fetch_for_state(state_code, full_state):
@@ -57,9 +61,16 @@ def fetch_for_state(state_code, full_state):
 
     ds = DataSet.from_json(content)
 
+    head_path = Path(HTML_TEMPLATES) / 'head.txt'
+    logo_path = Path(HTML_TEMPLATES) / 'logo.txt'
+    menu_path = Path(HTML_TEMPLATES) / 'menu.txt'
+
     f_ds = convert(ds=ds,
                    fmt='html',
-                   page=True)
+                   page=True,
+                   head=head_path.read_text(),
+                   logo=logo_path.read_text(),
+                   menu=menu_path.read_text())
 
     output_dir = Path(OUTPUT_DIR)
     if not os.path.isdir(output_dir):
@@ -73,17 +84,40 @@ def fetch_for_state(state_code, full_state):
 
 
 def write_index(states):
-    html = "<h1>Covid and Unemployment Data by State</h1>"
-    for state in states:
-        state_link = f'<a href={state[0]}.html>{state[1]}</a>'
-        html += f'<p>{state_link}</p>'
+    head_path = Path(HTML_TEMPLATES) / 'head.txt'
+    logo_path = Path(HTML_TEMPLATES) / 'logo.txt'
+    menu_path = Path(HTML_TEMPLATES) / 'menu.txt'
 
-    path = Path(CSS_DIR) / 'styles.css'
-    page_css = f'<style>{path.read_text()}</style>'
-    html = page_css + html
-    html = f'<html>{html}</html>'
+    head = _tag('head', head_path.read_text())
+    body = _make_body(logo_path, menu_path, states)
+    html = _tag('html', head + body)
+
     output_file = Path(OUTPUT_DIR) / 'index.html'
     output_file.write_text(html)
+
+
+def _make_body(logo_path, menu_path, states):
+    body = logo_path.read_text()
+    body += menu_path.read_text()
+    body += _tag('h1', "Covid and Unemployment Data by State")
+    body += _state_links(states)
+    body = _tag('body', body)
+    return body
+
+
+def _state_links(states):
+    button = _tag('button', 'Choose State', attrs={'class': 'dropbtn'})
+
+    state_links = ''
+    for state in states:
+        attrs = {'href': f'{state[0]}.html'}
+        state_links += _tag('a', state[1], attrs=attrs)
+
+    dropdown = _tag('div',
+                    state_links,
+                    attrs={'class': 'dropdown-content'})
+
+    return _tag('div', button + dropdown, attrs={'class': 'dropdown'})
 
 
 def _get_env(state_code, full_state):
@@ -105,6 +139,21 @@ def _get_states():
         states.append((row[0], row[1]))
 
     return states
+
+
+def _tag(tag, txt, attrs: dict = None):
+    """
+    Surrounds txt with a tag.
+    """
+    if not attrs:
+        return f'<{tag}>{txt}</{tag}>'
+
+    attributes_str = ''
+    for k, v in attrs.items():
+        attributes_str += f'{k}="{v}" '
+    attributes_str.strip()
+
+    return f'<{tag} {attributes_str}>{txt}</{tag}>'
 
 
 if __name__ == '__main__':
