@@ -9,12 +9,13 @@ from pathlib import Path
 # Kludge: Breaking PEP8's recommendation to have imports precede other
 # python statements to work with PythonAnywhere's scheduled tasks.
 
-PROJ_DIR = '/home/sfadashboard/APIMixMaster'
+PROJ_DIR = os.getenv("PROJ_DIR",
+                     default='/home/sfadashboard/APIMixMaster')
 os.chdir(PROJ_DIR)
 sys.path.insert(0, PROJ_DIR)
 
 
-from common.html_out import tag_wrap
+from common.html_out import tag_wrap, dropdown_div, link, drop_button
 from source.common import SUB_PROC_RESP_SEP  # noqa
 from source.converters.converters import convert  # noqa
 from source.data_set import DataSet  # noqa
@@ -108,20 +109,16 @@ def _make_body(logo_path, menu_path, states):
 
 
 def _state_links(states):
-    button = tag_wrap('button', 'Choose State', attrs={'class': 'dropbtn'})
-
+    button = drop_button('Choose State')
     state_links = ''
     for state in states:
-        attrs = {'href': f'{state[0]}.html'}
-        state_links += tag_wrap('a',
-                                state[1],
-                                attrs=attrs)
+        state_links += link(state[1], f'{state[0]}.html')
 
     dropdown = tag_wrap('div',
                         state_links,
                         attrs={'class': 'dropdown-content'})
 
-    return tag_wrap('div', button + dropdown, attrs={'class': 'dropdown'})
+    return dropdown_div(button + dropdown)
 
 
 def _get_env(state_code, full_state):

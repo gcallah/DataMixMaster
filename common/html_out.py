@@ -8,6 +8,47 @@ PAR = 'p'
 TD = 'td'
 TH = 'th'
 TR = 'tr'
+DIV = 'div'
+A = 'a'
+HREF = 'href'
+CLASS = 'class'
+BUTTON = 'button'
+DROPDOWN_CLS = 'dropdown'
+DROPDOWN_BTN_CLS = 'dropbtn'
+
+
+def _add_attr(attr, val, attrs):
+    """
+    Add `attr` to existing `attrs` or if `attrs` is None
+    create new dict with `attr` in it.
+    """
+    if attrs is None:
+        attrs = {}
+    attrs[attr] = val
+    return attrs
+
+
+def drop_button(text, attrs=None):
+    """
+    Our standard dropdown button.
+    """
+    return tag_wrap(BUTTON, text,
+                    attrs=_add_attr(CLASS, DROPDOWN_BTN_CLS, attrs))
+
+
+def link(text, dest, attrs=None):
+    """
+    Create an HTML link around `text` heading to `dest`.
+    """
+    return tag_wrap(A, text, attrs=_add_attr(HREF, dest, attrs))
+
+
+def dropdown_div(text, attrs=None):
+    """
+    Wrap text in a dropdown div.
+    """
+    return tag_wrap(DIV, text,
+                    attrs=_add_attr('class', DROPDOWN_CLS, attrs))
 
 
 def par(text, attrs=None):
@@ -38,12 +79,17 @@ def tr(text, attrs=None):
     return tag_wrap(TR, text, attrs=attrs)
 
 
-def tag_wrap(tag, text, attrs=None):
+def attrs_to_str(attrs):
     """
-    General routine for tagging some text with `tag` and
-    possibly including `attrs`.
+    Add arbitrary attributes to a tag. If there are none,
+    return an empty string.
     """
-    return open_tag(tag, attrs) + text + close_tag(tag)
+    if attrs is None:
+        return ''
+    attr_str = ' '
+    for k, v in attrs.items():
+        attr_str += f'{k}="{v}" '
+    return attr_str
 
 
 def open_tag(tag, attrs=None):
@@ -57,14 +103,9 @@ def close_tag(tag):
     return "</" + tag + ">"
 
 
-def attrs_to_str(attrs):
+def tag_wrap(tag, text, attrs=None):
     """
-    Add arbitrary attributes to a tag. If there are none,
-    return an empty string.
+    General routine for tagging some text with `tag` and
+    possibly including `attrs`.
     """
-    if attrs is None:
-        return ''
-    attr_str = ' '
-    for k, v in attrs.items():
-        attr_str += f'{k}="{v}" '
-    return attr_str
+    return open_tag(tag, attrs) + text + close_tag(tag)

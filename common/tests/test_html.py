@@ -4,10 +4,11 @@ This is the test suite for html.py.
 
 from unittest import TestCase, skip
 from common.html_out import par, tag_wrap, open_tag, th, TH
-from common.html_out import close_tag, PAR, td, TD
+from common.html_out import close_tag, PAR, td, TD, dropdown_div
+from common.html_out import DROPDOWN_CLS, HREF, link, _add_attr, CLASS
+from common.html_out import drop_button, BUTTON, DROPDOWN_BTN_CLS
 
 HELLO = "Hello world!"
-CLASS = "class"
 TEST_TAG = "test"
 
 
@@ -25,6 +26,26 @@ class HTMLTestCase(TestCase):
         might need it.
         """
         pass
+
+    def test_drop_button(self):
+        """
+        Test our dropdown button func.
+        """
+        btn = drop_button(HELLO)
+        self.assertIn(CLASS, btn)
+        self.assertIn(BUTTON, btn)
+        self.assertIn(DROPDOWN_BTN_CLS, btn)
+
+    def test_add_attr(self):
+        """
+        Test adding an attr to set of attrs.
+        """
+        attrs = _add_attr(CLASS, HELLO, None)
+        self.assertIn(CLASS, attrs)
+        attrs = _add_attr(HREF, HELLO, attrs)
+        # Make sure we didn't wipe out previous attrs!
+        self.assertIn(CLASS, attrs)
+        self.assertIn(HREF, attrs)
 
     def test_open_tag(self):
         """
@@ -47,6 +68,16 @@ class HTMLTestCase(TestCase):
         ret = tag_wrap(TEST_TAG, HELLO)
         self.assertIn(HELLO, ret)
         self.assertIn(TEST_TAG, ret)
+
+    def test_link(self):
+        self.assertIn(HREF, link(HELLO, "hello.html"))
+
+    def test_dropdown_div(self):
+        """
+        Test surrounding text in a dropdown div.
+        """
+        ret = dropdown_div(HELLO)
+        self.assertIn(DROPDOWN_CLS, ret)
 
     def test_td(self):
         """
