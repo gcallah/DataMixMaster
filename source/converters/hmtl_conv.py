@@ -7,6 +7,7 @@ from pathlib import Path
 from typing import List
 
 from source.data_set import DataSet
+from common.html_out import par
 
 CSS_DIR = os.getenv("CSS_DIR", default="static/css")
 
@@ -89,11 +90,8 @@ class HTMLFormatter(object):
     def _build_fnote_text(self):
         fnote_text = ""
         for footnote in self.footnotes:
-            fnote_text += self._tag(
-                'p',
-                f'[{footnote.num}] ' + footnote.text,
-                attributes=dict(id=f'section{footnote.num}')
-            )
+            fnote_text += par(f'[{footnote.num}] ' + footnote.text,
+                              attrs=dict(id=f'section{footnote.num}'))
         return fnote_text
 
     def _build_thead(self):
