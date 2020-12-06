@@ -1,6 +1,7 @@
 # Copyright © 2020 API MixMaster LLC. All rights reserved.
 # Need to export as ENV var
 export SOURCE_DIR = ./source
+export LIB_DIR = ./common
 export DOCS_DIR = ./docs
 export HTML_DOCS_DIR = $(DOCS_DIR)/source
 export TEST_DATA = test_data
@@ -22,6 +23,7 @@ dev_container: Dockerfile  $(REQUIREMENTS_DIR)/dev.txt
 
 tests: $(PYTHONFILES)
 	cd $(SOURCE_DIR); make tests
+	cd $(LIB_DIR); make tests
 
 docs: $(PYTHONFILES)
 	rm -rf $(HTML_DOCS_DIR)
