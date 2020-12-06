@@ -7,6 +7,7 @@ look-and-feel of our web pages in a single place.
 PAR = 'p'
 TD = 'td'
 TH = 'th'
+TR = 'tr'
 
 
 def par(text, attrs=None):
@@ -18,7 +19,7 @@ def par(text, attrs=None):
 
 def th(text, attrs=None):
     """
-    Return text tagged with TD, possibly including attrs.
+    Return text tagged with TH, possibly including attrs.
     """
     return tag_wrap(TH, text, attrs=attrs)
 
@@ -28,6 +29,13 @@ def td(text, attrs=None):
     Return text tagged with TD, possibly including attrs.
     """
     return tag_wrap(TD, text, attrs=attrs)
+
+
+def tr(text, attrs=None):
+    """
+    Return text tagged with TR, possibly including attrs.
+    """
+    return tag_wrap(TR, text, attrs=attrs)
 
 
 def tag_wrap(tag, text, attrs=None):

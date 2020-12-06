@@ -7,7 +7,7 @@ from pathlib import Path
 from typing import List
 
 from source.data_set import DataSet
-from common.html_out import par, td, th
+from common.html_out import par, td, th, tr
 
 CSS_DIR = os.getenv("CSS_DIR", default="static/css")
 
@@ -111,7 +111,7 @@ class HTMLFormatter(object):
             else:
                 thead += th(col_nm)
 
-        thead = self._tag('tr', thead)
+        thead = tr(thead)
         thead = self._tag('thead', thead)
 
         return thead
@@ -129,7 +129,7 @@ class HTMLFormatter(object):
                 elem = html.escape(str(elem))
                 trow += td(elem)
 
-            trow = self._tag('tr', trow)
+            trow = tr(trow)
             tbody += trow
 
         tbody = self._tag('tbody', tbody)
