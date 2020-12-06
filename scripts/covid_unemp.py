@@ -8,13 +8,13 @@ from pathlib import Path
 
 # Kludge: Breaking PEP8's recommendation to have imports precede other
 # python statements to work with PythonAnywhere's scheduled tasks.
-from common.html_out import tag_wrap
 
 PROJ_DIR = '/home/sfadashboard/APIMixMaster'
 os.chdir(PROJ_DIR)
 sys.path.insert(0, PROJ_DIR)
 
 
+from common.html_out import tag_wrap
 from source.common import SUB_PROC_RESP_SEP  # noqa
 from source.converters.converters import convert  # noqa
 from source.data_set import DataSet  # noqa
