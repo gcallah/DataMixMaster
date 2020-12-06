@@ -4,12 +4,33 @@ This module contains code to output html. It helps us create the
 look-and-feel of our web pages in a single place.
 """
 
-CLOSE_PAR = "</p>"
+PAR = 'p'
 
 
 def par(text, attrs=None):
-    open_tag = "<p" + attrs_to_str(attrs) + ">"
-    return open_tag + text + CLOSE_PAR
+    """
+    Return text tagged with p, possibly including attrs.
+    """
+    return tag_wrap(PAR, text, attrs=attrs)
+
+
+def tag_wrap(tag, text, attrs=None):
+    """
+    General routine for tagging some text with `tag` and
+    possibly including `attrs`.
+    """
+    return open_tag(tag, attrs) + text + close_tag(tag)
+
+
+def open_tag(tag, attrs=None):
+    return "<" + tag + attrs_to_str(attrs) + ">"
+
+
+def close_tag(tag):
+    """
+    Generate close tag.
+    """
+    return "</" + tag + ">"
 
 
 def attrs_to_str(attrs):

@@ -3,10 +3,12 @@ This is the test suite for html.py.
 """
 
 from unittest import TestCase, skip
-from common.html_out import par, CLOSE_PAR
+from common.html_out import par, tag_wrap, open_tag
+from common.html_out import close_tag, PAR
 
 HELLO = "Hello world!"
 CLASS = "class"
+TEST_TAG = "test"
 
 
 class HTMLTestCase(TestCase):
@@ -24,13 +26,29 @@ class HTMLTestCase(TestCase):
         """
         pass
 
+    def test_open_tag(self):
+        ret = open_tag(TEST_TAG)
+        self.assertEquals(ret, "<" + TEST_TAG + ">")
+
+    def test_close_tag(self):
+        ret = close_tag(TEST_TAG)
+        self.assertEquals(ret, "</" + TEST_TAG + ">")
+
+    def test_tag_wrap(self):
+        """
+        Test general routine for wrapping text with tag.
+        """
+        ret = tag_wrap(TEST_TAG, HELLO)
+        self.assertIn(HELLO, ret)
+        self.assertIn(TEST_TAG, ret)
+
     def test_par(self):
         """
         Test outputting a HTML paragraph.
         """
         ret = par(HELLO)
         self.assertIn(HELLO, ret)
-        self.assertIn(CLOSE_PAR, ret)
+        self.assertIn(close_tag(PAR), ret)
 
     def test_par_w_attrs(self):
         attrs = {CLASS: "normal"}
