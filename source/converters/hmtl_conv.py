@@ -7,7 +7,7 @@ from pathlib import Path
 from typing import List
 
 from source.data_set import DataSet
-from common.html_out import par, td
+from common.html_out import par, td, th
 
 CSS_DIR = os.getenv("CSS_DIR", default="static/css")
 
@@ -98,7 +98,7 @@ class HTMLFormatter(object):
         """
         Builds HTML table head.
         """
-        thead = self._tag('th', '')
+        thead = th('')
         for col in self.ds.cols:
             col_nm = html.escape(col.name)
             footnote = self.footnotes.get_by_col_nm(col.name)
@@ -107,9 +107,9 @@ class HTMLFormatter(object):
                     'a',
                     f'[{footnote.num}]',
                     attributes={'href': f'#section{footnote.num}'})
-                thead += self._tag('th', col_nm + ' ' + fnote_link)
+                thead += th(col_nm + ' ' + fnote_link)
             else:
-                thead += self._tag('th', col_nm)
+                thead += th(col_nm)
 
         thead = self._tag('tr', thead)
         thead = self._tag('thead', thead)
@@ -123,11 +123,11 @@ class HTMLFormatter(object):
         tbody = ""
         for index, row in self.ds.data.iterrows():
             index = html.escape(str(index))
-            trow = self._tag('th', index)
+            trow = th(index)
 
             for elem in row:
                 elem = html.escape(str(elem))
-                trow += td(str(elem))
+                trow += td(elem)
 
             trow = self._tag('tr', trow)
             tbody += trow

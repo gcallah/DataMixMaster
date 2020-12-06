@@ -3,7 +3,7 @@ This is the test suite for html.py.
 """
 
 from unittest import TestCase, skip
-from common.html_out import par, tag_wrap, open_tag
+from common.html_out import par, tag_wrap, open_tag, th, TH
 from common.html_out import close_tag, PAR, td, TD
 
 HELLO = "Hello world!"
@@ -55,6 +55,14 @@ class HTMLTestCase(TestCase):
         ret = td(HELLO)
         self.assertIn(HELLO, ret)
         self.assertIn(close_tag(TD), ret)
+
+    def test_th(self):
+        """
+        Test outputting a table data element.
+        """
+        ret = th(HELLO)
+        self.assertIn(HELLO, ret)
+        self.assertIn(close_tag(TH), ret)
 
     def test_par(self):
         """
