@@ -294,7 +294,8 @@ span.frac > span {display: none;}
 
 .dropdown {
   position: relative;
-  display: inline-block;
+  display: flex;
+  justify-content: center;
 }
 
 .dropdown-content {

@@ -8,6 +8,8 @@ from pathlib import Path
 
 # Kludge: Breaking PEP8's recommendation to have imports precede other
 # python statements to work with PythonAnywhere's scheduled tasks.
+from common.html_out import tag_wrap
+
 PROJ_DIR = '/home/sfadashboard/APIMixMaster'
 os.chdir(PROJ_DIR)
 sys.path.insert(0, PROJ_DIR)
@@ -88,9 +90,9 @@ def write_index(states):
     logo_path = Path(HTML_TEMPLATES) / 'logo.txt'
     menu_path = Path(HTML_TEMPLATES) / 'menu.txt'
 
-    head = _tag('head', head_path.read_text())
+    head = tag_wrap('head', head_path.read_text())
     body = _make_body(logo_path, menu_path, states)
-    html = _tag('html', head + body)
+    html = tag_wrap('html', head + body)
 
     output_file = Path(OUTPUT_DIR) / 'index.html'
     output_file.write_text(html)
@@ -99,25 +101,27 @@ def write_index(states):
 def _make_body(logo_path, menu_path, states):
     body = logo_path.read_text()
     body += menu_path.read_text()
-    body += _tag('h1', "Covid and Unemployment Data by State")
+    body += tag_wrap('h1', "Covid and Unemployment Data by State")
     body += _state_links(states)
-    body = _tag('body', body)
+    body = tag_wrap('body', body)
     return body
 
 
 def _state_links(states):
-    button = _tag('button', 'Choose State', attrs={'class': 'dropbtn'})
+    button = tag_wrap('button', 'Choose State', attrs={'class': 'dropbtn'})
 
     state_links = ''
     for state in states:
         attrs = {'href': f'{state[0]}.html'}
-        state_links += _tag('a', state[1], attrs=attrs)
+        state_links += tag_wrap('a',
+                                state[1],
+                                attrs=attrs)
 
-    dropdown = _tag('div',
-                    state_links,
-                    attrs={'class': 'dropdown-content'})
+    dropdown = tag_wrap('div',
+                        state_links,
+                        attrs={'class': 'dropdown-content'})
 
-    return _tag('div', button + dropdown, attrs={'class': 'dropdown'})
+    return tag_wrap('div', button + dropdown, attrs={'class': 'dropdown'})
 
 
 def _get_env(state_code, full_state):
@@ -139,21 +143,6 @@ def _get_states():
         states.append((row[0], row[1]))
 
     return states
-
-
-def _tag(tag, txt, attrs: dict = None):
-    """
-    Surrounds txt with a tag.
-    """
-    if not attrs:
-        return f'<{tag}>{txt}</{tag}>'
-
-    attributes_str = ''
-    for k, v in attrs.items():
-        attributes_str += f'{k}="{v}" '
-    attributes_str.strip()
-
-    return f'<{tag} {attributes_str}>{txt}</{tag}>'
 
 
 if __name__ == '__main__':
