@@ -5,13 +5,21 @@ look-and-feel of our web pages in a single place.
 """
 
 PAR = 'p'
+TD = 'td'
 
 
 def par(text, attrs=None):
     """
-    Return text tagged with p, possibly including attrs.
+    Return text tagged with PAR, possibly including attrs.
     """
     return tag_wrap(PAR, text, attrs=attrs)
+
+
+def td(text, attrs=None):
+    """
+    Return text tagged with TD, possibly including attrs.
+    """
+    return tag_wrap(TD, text, attrs=attrs)
 
 
 def tag_wrap(tag, text, attrs=None):
