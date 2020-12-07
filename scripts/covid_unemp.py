@@ -11,7 +11,6 @@ from pathlib import Path
 
 PROJ_DIR = os.getenv("PROJ_DIR",
                      default='/home/sfadashboard/APIMixMaster')
-os.chdir(PROJ_DIR)
 sys.path.insert(0, PROJ_DIR)
 
 
