@@ -56,6 +56,22 @@ def main():
         fetch_for_state(state_code, state)
 
 
+def get_includes(path):
+    """
+    Read in all of our includes... this should go in html_out
+    eventually!
+    Return the text of all of them in dict.
+    """
+    incl_path = Path(path)
+    head_path = incl_path / 'head.txt'
+    logo_path = incl_path / 'logo.txt'
+    menu_path = incl_path / 'menu.txt'
+    incl_texts = {}
+    incl_texts["head"] = '\n' + head_path.read_text() + '\n'
+    incl_texts["logo"] = '\n' + logo_path.read_text() + '\n'
+    incl_texts["menu"] = '\n' + menu_path.read_text() + '\n'
+    return incl_texts
+
 def fetch_for_state(state_code, full_state):
     source_dir = Path(SOURCE_DIR)
     env = _get_env(state_code, full_state)
@@ -73,17 +89,13 @@ def fetch_for_state(state_code, full_state):
         return
 
     ds = DataSet.from_json(content)
-
-    head_path = Path(HTML_TEMPLATES) / 'head.txt'
-    logo_path = Path(HTML_TEMPLATES) / 'logo.txt'
-    menu_path = Path(HTML_TEMPLATES) / 'menu.txt'
-
+    incl_text = get_includes(HTML_TEMPLATES)
     f_ds = convert(ds=ds,
                    fmt='html',
                    page=True,
-                   head=head_path.read_text(),
-                   logo=logo_path.read_text(),
-                   menu=menu_path.read_text())
+                   head=incl_text["head"],
+                   logo=incl_text["logo"],
+                   menu=incl_text["menu"])
 
     output_dir = Path(OUTPUT_DIR)
     if not os.path.isdir(output_dir):
@@ -97,21 +109,19 @@ def fetch_for_state(state_code, full_state):
 
 
 def write_index(states):
-    head_path = Path(HTML_TEMPLATES) / 'head.txt'
-    logo_path = Path(HTML_TEMPLATES) / 'logo.txt'
-    menu_path = Path(HTML_TEMPLATES) / 'menu.txt'
+    incl_text = get_includes(HTML_TEMPLATES)
 
-    head = tag_wrap('head', head_path.read_text())
-    body = _make_body(logo_path, menu_path, states)
+    head = tag_wrap('head', incl_text["head"])
+    body = _make_body(incl_text["logo"], incl_text["menu"], states)
     html = tag_wrap('html', head + body)
 
     output_file = Path(OUTPUT_DIR) / 'index.html'
     output_file.write_text(html)
 
 
-def _make_body(logo_path, menu_path, states):
-    body = logo_path.read_text()
-    body += menu_path.read_text()
+def _make_body(logo, menu, states):
+    body = logo
+    body += menu
     body += page_head("Covid and Unemployment Data by State")
     body += _state_links(states)
     body = tag_wrap('body', body)
