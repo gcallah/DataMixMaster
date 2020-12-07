@@ -181,7 +181,7 @@ class HTMLFormatter(object):
                                                  type='text/css'))
 
         else:
-            path = Path(CSS_DIR) / 'def_conv.css'
+            path = Path(CSS_DIR) / 'styles.css'
             page_css = path.read_text()
             page_css = HTMLFormatter._tag('style', page_css)
 
