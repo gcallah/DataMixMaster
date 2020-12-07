@@ -7,6 +7,7 @@ from common.html_out import par, tag_wrap, open_tag, th, TH
 from common.html_out import close_tag, PAR, td, TD, dropdown_div
 from common.html_out import DROPDOWN_CLS, HREF, link, _add_attr, CLASS
 from common.html_out import drop_button, BUTTON, DROPDOWN_BTN_CLS
+from common.html_out import drop_items, page_head
 
 HELLO = "Hello world!"
 TEST_TAG = "test"
@@ -26,6 +27,18 @@ class HTMLTestCase(TestCase):
         might need it.
         """
         pass
+
+    def test_page_head(self):
+        self.assertIn(HELLO, page_head(HELLO))
+
+    def test_drop_items(self):
+        """
+        Test our dropdown items func.
+        """
+        items = drop_items(HELLO)
+        # a print so we can eyeball the tag!
+        print(items)
+        self.assertIn(HELLO, items)
 
     def test_drop_button(self):
         """

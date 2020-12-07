@@ -16,6 +16,7 @@ sys.path.insert(0, PROJ_DIR)
 
 
 from common.html_out import tag_wrap, dropdown_div, link, drop_button
+from common.html_out import page_head, drop_items
 from source.common import SUB_PROC_RESP_SEP  # noqa
 from source.converters.converters import convert  # noqa
 from source.data_set import DataSet  # noqa
@@ -39,7 +40,16 @@ HTML_TEMPLATES = os.getenv("HTML_TEMPLATES", default="./sfa/templates")
 
 
 def main():
-    states = _get_states()
+    """
+    Read a states file. There is a default file in our DATA_DIR.
+    But you can pass a file (in this dir) in from command line for testing.
+    Then process each state to produce covid versus unemployment tables.
+    """
+    state_file = Path(DATA_DIR) / 'states.csv'
+    if len(sys.argv) >= 2:
+        print(list(Path('scripts').iterdir()))
+        state_file = Path('scripts') / sys.argv[1]
+    states = _get_states(state_file)
 
     write_index(states)
     for state_code, state in states:
@@ -102,23 +112,18 @@ def write_index(states):
 def _make_body(logo_path, menu_path, states):
     body = logo_path.read_text()
     body += menu_path.read_text()
-    body += tag_wrap('h1', "Covid and Unemployment Data by State")
+    body += page_head("Covid and Unemployment Data by State")
     body += _state_links(states)
     body = tag_wrap('body', body)
     return body
 
 
 def _state_links(states):
-    button = drop_button('Choose State')
+    # Set up pick list of states.
     state_links = ''
     for state in states:
         state_links += link(state[1], f'{state[0]}.html')
-
-    dropdown = tag_wrap('div',
-                        state_links,
-                        attrs={'class': 'dropdown-content'})
-
-    return dropdown_div(button + dropdown)
+    return dropdown_div(drop_button('Choose State') + drop_items(state_links))
 
 
 def _get_env(state_code, full_state):
@@ -131,14 +136,11 @@ def _get_env(state_code, full_state):
     return env
 
 
-def _get_states():
-    states_file = Path(DATA_DIR) / 'states.csv'
-    csv_reader = csv.reader(states_file.open())
-
+def _get_states(state_file):
+    csv_reader = csv.reader(state_file.open())
     states = []
     for row in csv_reader:
         states.append((row[0], row[1]))
-
     return states
 
 

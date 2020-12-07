@@ -11,10 +11,12 @@ TR = 'tr'
 DIV = 'div'
 A = 'a'
 HREF = 'href'
+H1 = 'h1'
 CLASS = 'class'
 BUTTON = 'button'
 DROPDOWN_CLS = 'dropdown'
 DROPDOWN_BTN_CLS = 'dropbtn'
+DROP_ITEMS_CLS = 'dropdown-content'
 
 
 def _add_attr(attr, val, attrs):
@@ -26,6 +28,21 @@ def _add_attr(attr, val, attrs):
         attrs = {}
     attrs[attr] = val
     return attrs
+
+
+def page_head(text):
+    """
+    What we put at the top of HTML pages.
+    """
+    return tag_wrap(H1, text)
+
+
+def drop_items(text, attrs=None):
+    """
+    Our standard dropdown button.
+    """
+    return tag_wrap(DIV, text,
+                    attrs=_add_attr(CLASS, DROP_ITEMS_CLS, attrs))
 
 
 def drop_button(text, attrs=None):
