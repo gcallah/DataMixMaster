@@ -73,13 +73,14 @@ def test_rename_dataset():
 
 def test_remove_nan_rows():
     """
-    Test that we remove rows with NaN entries when post-processing.
+    Test that we remove the head and tail rows with NaN entries
+    when post-processing.
     """
     index = pd.date_range(start='1/1/2020', periods=3, freq='1D')
 
     # make entries floats because pandas will convert the columns with NaNs
     # to floats anyway
-    data = [[1., 2., 3.],
+    data = [[1., np.nan, 3.],
             [11., 22., np.nan],
             [np.nan, 222., 333.]]
     col_nms = ['a', 'b', 'c']
@@ -98,15 +99,6 @@ def test_remove_nan_rows():
 
     ds = post_process(ds)
 
-    index = pd.date_range(start='1/1/2020', periods=1, freq='1D')
-    data = [[1., 2., 3.]]
-    col_nms = ['a', 'b', 'c']
-
-    correct_df = pd.DataFrame(data=data,
-                              index=index,
-                              columns=col_nms)
-
-    print(f'dat {ds.data}')
-    print(f'cor {correct_df}')
+    correct_df = df.copy()[1:-1]
 
     assert ds.data.equals(correct_df)

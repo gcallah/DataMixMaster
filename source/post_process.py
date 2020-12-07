@@ -58,4 +58,10 @@ def _remove_nan_rows(ds: DataSet):
     """
     Remove rows with NaN entries.
     """
-    ds.data = ds.data.dropna()
+    head_row = ds.data.head(1)
+    if head_row.isnull().values.any():
+        ds.data = ds.data.drop(head_row.index)
+
+    tail_row = ds.data.tail(1)
+    if tail_row.isnull().values.any():
+        ds.data = ds.data.drop(tail_row.index)
