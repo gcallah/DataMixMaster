@@ -32,6 +32,8 @@ class HTMLTestCase(TestCase):
         Test our dropdown button func.
         """
         btn = drop_button(HELLO)
+        # a print so we can eyeball the tag!
+        print(btn)
         self.assertIn(CLASS, btn)
         self.assertIn(BUTTON, btn)
         self.assertIn(DROPDOWN_BTN_CLS, btn)
@@ -92,6 +94,8 @@ class HTMLTestCase(TestCase):
         Test outputting a table data element.
         """
         ret = th(HELLO)
+        # a print so we can eyeball the tag!
+        print(ret)
         self.assertIn(HELLO, ret)
         self.assertIn(close_tag(TH), ret)
 
@@ -100,11 +104,15 @@ class HTMLTestCase(TestCase):
         Test outputting a HTML paragraph.
         """
         ret = par(HELLO)
+        # a print so we can eyeball the tag!
+        print(ret)
         self.assertIn(HELLO, ret)
         self.assertIn(close_tag(PAR), ret)
 
     def test_par_w_attrs(self):
         attrs = {CLASS: "normal"}
         ret = par(HELLO, attrs=attrs)
+        # a print so we can eyeball the tag!
+        print(ret)
         self.assertIn(CLASS, ret)
 

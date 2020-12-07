@@ -103,9 +103,10 @@ def close_tag(tag):
     return "</" + tag + ">"
 
 
-def tag_wrap(tag, text, attrs=None):
+def tag_wrap(tag, text, attrs=None, newline=True):
     """
     General routine for tagging some text with `tag` and
     possibly including `attrs`.
     """
-    return open_tag(tag, attrs) + text + close_tag(tag)
+    end = "\n" if newline else ""
+    return open_tag(tag, attrs) + text + close_tag(tag) + end
