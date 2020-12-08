@@ -8,11 +8,11 @@ body {
 }
 
 a:link {
-    color: #4C0099;
+    color: #acf;
 }
 
 a:visited {
-    color: #6600CC;
+    color: #cbf;
 }
 
 table, th, td {
@@ -37,6 +37,19 @@ th.table-head {
 
 td {
     background: #fff;
+}
+
+
+table a {
+    color: #4C0099;
+}
+
+table a:link {
+    color: #4C0099;
+}
+
+table a:visited {
+    color: #6600CC;
 }
 
 p {

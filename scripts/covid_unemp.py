@@ -39,24 +39,6 @@ def main():
         fetch_for_state(state_code, state)
 
 
-def get_includes(path):
-    """
-    Read in all of our includes... this should go in html_out
-    eventually!
-    Return the text of all of them in dict.
-    """
-    incl_path = Path(path)
-    head_path = incl_path / 'head.txt'
-    logo_path = incl_path / 'logo.txt'
-    menu_path = incl_path / 'menu.txt'
-
-    incl_texts = dict()
-    incl_texts["head"] = '\n' + head_path.read_text() + '\n'
-    incl_texts["logo"] = '\n' + logo_path.read_text() + '\n'
-    incl_texts["menu"] = '\n' + menu_path.read_text() + '\n'
-    return incl_texts
-
-
 def fetch_for_state(state_code, full_state):
     source_dir = Path(SOURCE_DIR)
     env = _get_env(state_code, full_state)
@@ -102,6 +84,24 @@ def write_index(states):
 
     output_file = Path(OUTPUT_DIR) / 'index.html'
     output_file.write_text(html)
+
+
+def get_includes(path):
+    """
+    Read in all of our includes... this should go in html_out
+    eventually!
+    Return the text of all of them in dict.
+    """
+    incl_path = Path(path)
+    head_path = incl_path / 'head.txt'
+    logo_path = incl_path / 'logo.txt'
+    menu_path = incl_path / 'menu.txt'
+
+    incl_texts = dict()
+    incl_texts["head"] = '\n' + head_path.read_text() + '\n'
+    incl_texts["logo"] = '\n' + logo_path.read_text() + '\n'
+    incl_texts["menu"] = '\n' + menu_path.read_text() + '\n'
+    return incl_texts
 
 
 def _make_body(logo, menu, states):
