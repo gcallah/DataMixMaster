@@ -3,27 +3,19 @@
 This module contains all of our endpoints, and their documentation.
 """
 import os
-import subprocess
 import logging
-import sys
 
-from http.client import OK
 from pathlib import Path
 
-from flask import Flask, render_template, request, Response, make_response
+from flask import Flask, render_template, request, make_response
 from flask_cors import CORS
 from flask_restx import Resource, Api, fields
 from werkzeug.routing import Rule
 
 from source.api import load_db
-from source.common import SUB_PROC_RESP_SEP
-from source.converters.converters import convert
-from source.data_set import DataSet
 
-from source.exceptions import (
-    UnknownDataSetFormatException, ExceptionWithCodeAndMsg
-)
-from source.req_handler import handle_req
+from source.exceptions import ExceptionWithCodeAndMsg
+from source.req_handler import handle_fetch_req
 
 app = Flask(__name__)
 app.config['ERROR_404_HELP'] = False
@@ -145,23 +137,6 @@ class FetchData(Resource):
     """
     Fetch and format the data for one or more API keys.
     """
-    @staticmethod
-    def set_env(api_ids=None, spec_file_nm=None, spec_str=None):
-
-        env = os.environ.copy()
-        if api_ids is not None:
-            env['API_IDS'] = str(api_ids)
-
-        if spec_file_nm is not None:
-            env['SPEC_FILE_NM'] = str(spec_file_nm)
-
-        if spec_str is not None:
-            env['SPEC_STR'] = spec_str
-
-        env['PYTHONPATH'] = ':'.join(sys.path)
-
-        return env
-
     @app_api.doc(params={'api_ids': 'Comma separated list of API ids to be '
                                     'called',
                          'fmt': '"json", "csv" or "html" (defaults to "json")',
@@ -173,7 +148,7 @@ class FetchData(Resource):
         """
         Fetch and format the data for one or more API keys.
         """
-        return handle_req(request)
+        return handle_fetch_req(request)
 
     @app_api.expect(app_api.model('Resource', {
         'spec': fields.String,
@@ -185,27 +160,7 @@ class FetchData(Resource):
         """
         Fetch and format the data for one or more API keys.
         """
-        fmt = request.json.get('fmt', 'json')
-        title = request.json.get('title')
-        spec_str = request.json.get('spec')
-        page = _true_str(request.args.get('page', 'true').lower())
-        env = self.set_env(spec_str=spec_str)
-        source_dir = Path(SOURCE_DIR)
-        result = subprocess.run([source_dir / 'proc_req.py'],
-                                stdout=subprocess.PIPE,
-                                env=env,
-                                text=True)
-
-        print(f'stdout: {result.stdout}')
-        print(f'stderr: {result.stderr}')
-
-        http_code, content = result.stdout.split(SUB_PROC_RESP_SEP)
-        if int(http_code) != OK:
-            return content, int(http_code)
-
-        ds = DataSet.from_json(content)
-
-        return _fmt_ds_resp(ds, fmt, page, title)
+        return handle_fetch_req(request)
 
 
 @app_api.route('/Home')
@@ -218,42 +173,6 @@ class Home(Resource):
         Responds with our home page.
         """
         return render_template('index.html')
-
-
-def _fmt_ds_resp(ds: DataSet,
-                 fmt: str,
-                 page: bool,
-                 title: str = None) -> Response:
-    """
-    Returns DataSet in Flask Response according to the prescribed format.
-    """
-    if title is not None:
-        ds.name = title
-
-    f_ds = convert(ds=ds,
-                   fmt=fmt,
-                   page=page)
-
-    resp = make_response(f_ds)
-    if fmt == 'json':
-        return resp
-
-    elif fmt == 'csv':
-        resp.mimetype = 'text/csv'
-        resp.headers['Content-Disposition'] = \
-            f'attachment; filename={ds.name}.csv'
-        return resp
-
-    elif fmt == 'html':
-        resp.mimetype = 'text/html'
-        return resp
-
-    else:
-        raise UnknownDataSetFormatException(f"Unknown DataSet format: {fmt}")
-
-
-def _true_str(s: str):
-    return s.lower() == 'true'
 
 
 @app_api.errorhandler(ExceptionWithCodeAndMsg)

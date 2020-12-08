@@ -5,7 +5,7 @@ import subprocess
 import sys
 from http.client import OK
 from pathlib import Path
-from flask import Response, make_response
+from flask import Response, make_response, Request
 
 from source.common import SUB_PROC_RESP_SEP
 from source.converters.converters import convert
@@ -16,16 +16,32 @@ logger = logging.getLogger(__name__)
 SOURCE_DIR = os.getenv('SOURCE_DIR', default=Path(__file__).parent.absolute())
 
 
-def handle_req(request):
-    api_ids = request.args.get('api_ids')
-    spec_file_nm = request.args.get('spec')
-    fmt = request.args.get('fmt', 'json')
-    title = request.args.get('title')
-    page = _is_true(request.args.get('page', 'true').lower())
+def handle_fetch_req(request: Request):
+    """
+
+    """
+    if request.method == 'GET':
+        api_ids = request.args.get('api_ids')
+        spec_file_nm = request.args.get('spec')
+        fmt = request.args.get('fmt', 'json')
+        title = request.args.get('title')
+        spec_str = None
+        page = _is_true(request.args.get('page', 'true').lower())
+    elif request.method == 'POST':
+        api_ids = request.json.get('api_ids')
+        fmt = request.json.get('fmt', 'json')
+        title = request.json.get('title')
+        spec_file_nm = None
+        spec_str = request.json.get('spec')
+        page = _is_true(request.args.get('page', 'true').lower())
+    else:
+        raise Exception()
 
     source_dir = Path(SOURCE_DIR)
     logger.info(f'source_dir {source_dir}')
-    env = _set_env(api_ids=api_ids, spec_file_nm=spec_file_nm)
+    env = _set_env(api_ids=api_ids,
+                   spec_file_nm=spec_file_nm,
+                   spec_str=spec_str)
 
     logger.info(f'cwd {os.getcwd()}')
 
