@@ -19,6 +19,8 @@ OUTPUT_DIR = os.getenv("OUTPUT_DIR", default="./sfa/covid_unemp")
 DATA_DIR = os.getenv("DATA_DIR", default="./data")
 HTML_TEMPLATES = os.getenv("HTML_TEMPLATES", default="./sfa/templates")
 
+STATE_FILE = sys.argv[1]
+
 
 def main():
     """
@@ -26,7 +28,7 @@ def main():
     But you can pass a file (in this dir) in from command line for testing.
     Then process each state to produce covid versus unemployment tables.
     """
-    state_file = Path(DATA_DIR) / 'states.csv'
+    state_file = Path(DATA_DIR) / STATE_FILE
     if len(sys.argv) >= 2:
         print(list(Path('scripts').iterdir()))
         state_file = Path('scripts') / sys.argv[1]
