@@ -1,4 +1,5 @@
 #!/bin/sh
 
-export PROJ_DIR="$(dirname "$PWD")"
-python3 covid_unemp.py test_states.csv
+export PROJ_DIR=${PROJ_DIR:-"/home/sfadashboard/APIMixMaster"}
+
+python3 "$PROJ_DIR/scripts/covid_unemp.py"
