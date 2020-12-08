@@ -23,6 +23,7 @@ from source.data_set import DataSet
 from source.exceptions import (
     UnknownDataSetFormatException, ExceptionWithCodeAndMsg
 )
+from source.req_handler import handle_req
 
 app = Flask(__name__)
 app.config['ERROR_404_HELP'] = False
@@ -172,35 +173,7 @@ class FetchData(Resource):
         """
         Fetch and format the data for one or more API keys.
         """
-        api_ids = request.args.get('api_ids')
-        spec_file_nm = request.args.get('spec')
-        fmt = request.args.get('fmt', 'json')
-        title = request.args.get('title')
-        page = _true_str(request.args.get('page', 'true').lower())
-
-        source_dir = Path(SOURCE_DIR)
-        logger.info(f'source_dir {source_dir}')
-        env = self.set_env(api_ids=api_ids, spec_file_nm=spec_file_nm)
-
-        logger.info(f'cwd {os.getcwd()}')
-
-        paths = "\n".join(sys.path)
-        logger.info(f'sys.path {paths}')
-
-        result = subprocess.run([source_dir / 'proc_req.py'],
-                                stdout=subprocess.PIPE,
-                                env=env,
-                                text=True)
-
-        logger.info(f'stdout: {result.stdout}')
-        logger.info(f'stderr: {result.stderr}')
-
-        http_code, content = result.stdout.split(SUB_PROC_RESP_SEP)
-        if int(http_code) != OK:
-            return content, int(http_code)
-
-        ds = DataSet.from_json(content)
-        return _fmt_ds_resp(ds, fmt, page, title)
+        return handle_req(request)
 
     @app_api.expect(app_api.model('Resource', {
         'spec': fields.String,
