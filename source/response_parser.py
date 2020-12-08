@@ -3,6 +3,8 @@
 Provides the ResponseParser class for parsing API responses
 into pandas DataFrames.
 """
+import logging
+from json import JSONDecodeError
 
 import pandas as pd
 from requests.models import Response
@@ -22,6 +24,8 @@ SEPARATE_LIST = 'separate list'
 FIRST_DATA_ELEMENT = 'first data element'
 SUBSEQUENT_DATA_ELEMENTS = 'subsequent data elements'
 
+logger = logging.getLogger(__name__)
+
 
 class ResponseParser:
     """
@@ -35,7 +39,10 @@ class ResponseParser:
         self.api = api
         self.data_path = api.get(DATA_PATH)
         self.data_kind = api.get(DATA_KIND)
-        self.resp_json = resp.json()
+        try:
+            self.resp_json = resp.json()
+        except JSONDecodeError:
+            logger.error(f"JSONDecodeError - raw response: {resp.text}")
 
     def extract_df(self) -> pd.DataFrame:
         """

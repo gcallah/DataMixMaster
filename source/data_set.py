@@ -170,6 +170,8 @@ class DataSet(object):
         """
         api, resp = call(api_id)
 
+        resp.json()
+
         df = ResponseParser(
             api_id=api_id,
             api=api,

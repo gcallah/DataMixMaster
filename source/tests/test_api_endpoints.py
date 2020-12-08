@@ -4,11 +4,8 @@
 This file contains the tests for our app's endpoints.
 """
 
-from unittest import skip
-
-from http.client import OK, NOT_FOUND, FORBIDDEN
-
 import yaml
+from http.client import OK, NOT_FOUND, FORBIDDEN
 
 from source.api_endpoints import ENDPOINT_STR
 from source.data_set import NAME, DESCR, DTYPE, STYPE, API_RESP_HDRS, \
@@ -114,7 +111,6 @@ def test_fetch_get_api_id(client):
     assert resp.status_code == OK
 
 
-@skip("Test passes locally; fails on travis.")
 def test_simple_join_get_w_yaml(client):
     """
     Test that we can request a simple join of two endpoints via GET with
@@ -125,7 +121,6 @@ def test_simple_join_get_w_yaml(client):
     assert resp.status_code == OK
 
 
-@skip("Test passes locally; fails on travis.")
 def test_simple_join_get_no_yaml(client):
     """
     Test that we can request a simple join of two endpoints via GET with
@@ -136,7 +131,6 @@ def test_simple_join_get_no_yaml(client):
     assert resp.status_code == OK
 
 
-@skip("Test passes locally; fails on travis.")
 def test_change_joined_ds_title(client):
     """
     Check if required fields are returned for an API.
