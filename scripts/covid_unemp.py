@@ -5,36 +5,18 @@ import sys
 from http.client import OK
 from pathlib import Path
 
-
-# Kludge: Breaking PEP8's recommendation to have imports precede other
-# python statements to work with PythonAnywhere's scheduled tasks.
-
-PROJ_DIR = os.getenv("PROJ_DIR",
-                     default='/home/sfadashboard/APIMixMaster')
-sys.path.insert(0, PROJ_DIR)
-
-
 from common.html_out import tag_wrap, dropdown_div, link, drop_button
 from common.html_out import page_head, drop_items
-from source.common import SUB_PROC_RESP_SEP  # noqa
-from source.converters.converters import convert  # noqa
-from source.data_set import DataSet  # noqa
-from time import sleep  # noqa
+from source.common import SUB_PROC_RESP_SEP
+from source.converters.converters import convert
+from source.data_set import DataSet
+from time import sleep
 
 
-os.environ['DATA_DIR'] = f'{PROJ_DIR}/data'
-os.environ['API_DATA'] = os.environ['DATA_DIR'] + '/APIs.json'
-os.environ['JOIN_SPECS_DIR'] = f'{PROJ_DIR}/join_specs'
-os.environ['SOURCE_DIR'] = f'{PROJ_DIR}/source'
-os.environ['OUTPUT_DIR'] = f'{PROJ_DIR}/sfa/covid_unemp'
-os.environ['CSS_DIR'] = f'/static/css'
-os.environ['HTML_TEMPLATES'] = f'{PROJ_DIR}/sfa/templates'
-
-
+PROJ_DIR = os.getenv("PROJ_DIR", default=".")
 SOURCE_DIR = os.getenv("SOURCE_DIR", default="./source")
 OUTPUT_DIR = os.getenv("OUTPUT_DIR", default="./sfa/covid_unemp")
 DATA_DIR = os.getenv("DATA_DIR", default="./data")
-CSS_DIR = os.getenv("CSS_DIR", default="./static/css")
 HTML_TEMPLATES = os.getenv("HTML_TEMPLATES", default="./sfa/templates")
 
 
@@ -65,11 +47,13 @@ def get_includes(path):
     head_path = incl_path / 'head.txt'
     logo_path = incl_path / 'logo.txt'
     menu_path = incl_path / 'menu.txt'
-    incl_texts = {}
+
+    incl_texts = dict()
     incl_texts["head"] = '\n' + head_path.read_text() + '\n'
     incl_texts["logo"] = '\n' + logo_path.read_text() + '\n'
     incl_texts["menu"] = '\n' + menu_path.read_text() + '\n'
     return incl_texts
+
 
 def fetch_for_state(state_code, full_state):
     source_dir = Path(SOURCE_DIR)
