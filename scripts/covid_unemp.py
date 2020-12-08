@@ -32,7 +32,7 @@ def main():
     if len(sys.argv) >= 2:
         print(list(Path('scripts').iterdir()))
         state_file = Path('scripts') / sys.argv[1]
-    states = _get_states(state_file)
+    states = get_states(state_file)
 
     write_index(states)
     for state_code, state in states:
@@ -131,7 +131,7 @@ def _get_env(state_code, full_state):
     return env
 
 
-def _get_states(state_file):
+def get_states(state_file):
     csv_reader = csv.reader(state_file.open())
     states = []
     for row in csv_reader:

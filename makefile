@@ -9,6 +9,7 @@ export CODE_DIR = ./source
 export HTML_DIR = ./source/template
 export DOCKER_DIR = ./docker
 export REQUIREMENTS_DIR = ./requirements
+export SCRIPTS_DIR = ./scripts
 PYLINT = flake8
 PYLINTFLAGS =
 PYTHONFILES = $(shell find source -name \*.py)
@@ -24,6 +25,7 @@ dev_container: Dockerfile  $(REQUIREMENTS_DIR)/dev.txt
 tests: $(PYTHONFILES)
 	cd $(SOURCE_DIR); make tests
 	cd $(LIB_DIR); make tests
+	cd $(SCRIPTS_DIR); make tests
 
 docs: $(PYTHONFILES)
 	rm -rf $(HTML_DOCS_DIR)
