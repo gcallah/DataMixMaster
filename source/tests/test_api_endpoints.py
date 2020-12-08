@@ -150,7 +150,7 @@ def test_simple_join_post(client):
     spec = {'APIs': [{'15': None}, {'16': None}]}
 
     resp = client.post('/fetch_data',
-                       json=dict(spec=yaml.dump(spec)))
+                       json=dict(spec_str=yaml.dump(spec)))
 
     assert resp.status_code == OK
 
@@ -175,7 +175,7 @@ def test_complex_join_post(client):
       - "14": *NO_CHANGE
     """
 
-    resp = client.post('/fetch_data', json=dict(spec=yaml_spec))
+    resp = client.post('/fetch_data', json=dict(spec_str=yaml_spec))
 
     assert resp.status_code == OK
 
@@ -185,7 +185,9 @@ def test_complex_join_file(client):
     Tests that we can GET /fetch_data for a complex join when only
     a spec file name is provided in the URL.
     """
-    resp = client.get('/fetch_data?spec=monthly_to_yearly_example.yaml')
+    resp = client.get(
+        '/fetch_data?spec_file_nm=monthly_to_yearly_example.yaml'
+    )
 
     assert resp.status_code == OK
 

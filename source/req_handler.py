@@ -1,3 +1,4 @@
+# Copyright © 2020 API MixMaster LLC. All rights reserved.
 
 import logging
 import os
@@ -5,49 +6,80 @@ import subprocess
 import sys
 from http.client import OK
 from pathlib import Path
+from typing import Tuple
+
 from flask import Response, make_response, Request
 
 from source.common import SUB_PROC_RESP_SEP
 from source.converters.converters import convert
 from source.data_set import DataSet
-from source.exceptions import UnknownDataSetFormatException
+from source.exceptions import UnknownDataSetFormatException, MethodNotAllowed
 
 logger = logging.getLogger(__name__)
 SOURCE_DIR = os.getenv('SOURCE_DIR', default=Path(__file__).parent.absolute())
 
+API_IDS = 'api_ids'
+FMT = 'fmt'
+PAGE = 'page'
+TITLE = 'title'
+SPEC_FILE_NM = 'spec_file_nm'
+SPEC_STR = 'spec_str'
+
 
 def handle_fetch_req(request: Request):
     """
+    Handle requests for /fetch_data.
+    """
+    args = _get_args(request)
 
+    content, http_code = _run_subprocess(args)
+
+    return _make_response(content, http_code, args)
+
+
+def _get_args(request) -> dict:
+    """
+    Gets the relevant args from the request.
+
+    If the request method is GET, we get the args from the url parameters.
+    If the request method is POST, we get the args from the request body.
     """
     if request.method == 'GET':
-        api_ids = request.args.get('api_ids')
-        spec_file_nm = request.args.get('spec')
-        fmt = request.args.get('fmt', 'json')
-        title = request.args.get('title')
-        spec_str = None
-        page = _is_true(request.args.get('page', 'true').lower())
+        args = request.args.to_dict()
+
     elif request.method == 'POST':
-        api_ids = request.json.get('api_ids')
-        fmt = request.json.get('fmt', 'json')
-        title = request.json.get('title')
-        spec_file_nm = None
-        spec_str = request.json.get('spec')
-        page = _is_true(request.args.get('page', 'true').lower())
+        args = request.json
+
     else:
-        raise Exception()
+        raise MethodNotAllowed(f"Method {request.method} not allowed.")
+
+    return args
+
+
+def _make_response(content, http_code, args):
+    """
+    Returns flask response as either tuple (content, http_code) or as a
+    Response object.
+    """
+    if http_code != OK:
+        return content, http_code
+
+    ds = DataSet.from_json(content)
+    return _fmt_ds_resp(ds,
+                        fmt=args.get(FMT, 'json'),
+                        page=_is_true(args.get(PAGE, 'true')),
+                        title=args.get(TITLE, 'title'))
+
+
+def _run_subprocess(args) -> Tuple[str, int]:
+    """
+    Fetches the requested data in a subprocess.
+    """
+    env = _get_subproc_env(api_ids=args.get(API_IDS),
+                           spec_file_nm=args.get(SPEC_FILE_NM),
+                           spec_str=args.get(SPEC_STR))
 
     source_dir = Path(SOURCE_DIR)
-    logger.info(f'source_dir {source_dir}')
-    env = _set_env(api_ids=api_ids,
-                   spec_file_nm=spec_file_nm,
-                   spec_str=spec_str)
-
-    logger.info(f'cwd {os.getcwd()}')
-
-    paths = "\n".join(sys.path)
-    logger.info(f'sys.path {paths}')
-
     result = subprocess.run([source_dir / 'proc_req.py'],
                             stdout=subprocess.PIPE,
                             env=env,
@@ -57,14 +89,13 @@ def handle_fetch_req(request: Request):
     logger.info(f'stderr: {result.stderr}')
 
     http_code, content = result.stdout.split(SUB_PROC_RESP_SEP)
-    if int(http_code) != OK:
-        return content, int(http_code)
-
-    ds = DataSet.from_json(content)
-    return _fmt_ds_resp(ds, fmt, page, title)
+    return content, int(http_code)
 
 
-def _set_env(api_ids=None, spec_file_nm=None, spec_str=None):
+def _get_subproc_env(api_ids=None, spec_file_nm=None, spec_str=None):
+    """
+    Returns dict with env for subprocess to run on.
+    """
 
     env = os.environ.copy()
     if api_ids is not None:

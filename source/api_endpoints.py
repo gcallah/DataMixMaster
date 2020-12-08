@@ -142,7 +142,7 @@ class FetchData(Resource):
                          'fmt': '"json", "csv" or "html" (defaults to "json")',
                          'page': 'whether we return full html page or just '
                                  'table (applies only where fmt=html)',
-                         'spec': 'the name of the join spec yaml file',
+                         'spec_file_nm': 'the name of the join spec yaml file',
                          'title': 'The title of the resulting DataSet'})
     def get(self):
         """
@@ -151,7 +151,7 @@ class FetchData(Resource):
         return handle_fetch_req(request)
 
     @app_api.expect(app_api.model('Resource', {
-        'spec': fields.String,
+        'spec_str': fields.String,
         'fmt': fields.String,
         'page': fields.String,
         'title': fields.String

@@ -3,7 +3,7 @@
 Contains all of our custom exceptions.
 """
 from http.client import FORBIDDEN, BAD_REQUEST, NOT_FOUND, \
-    INTERNAL_SERVER_ERROR
+    INTERNAL_SERVER_ERROR, METHOD_NOT_ALLOWED
 
 
 class ExceptionWithCodeAndMsg(Exception):
@@ -70,6 +70,14 @@ class APIConfigurationException(ExceptionWithCodeAndMsg):
     """
     def __init__(self, message):
         super().__init__(INTERNAL_SERVER_ERROR, message)
+
+
+class MethodNotAllowed(ExceptionWithCodeAndMsg):
+    """
+    Raised when the API configuration leads to some error.
+    """
+    def __init__(self, message):
+        super().__init__(METHOD_NOT_ALLOWED, message)
 
 
 class FetchDataRequestException(ExceptionWithCodeAndMsg):
