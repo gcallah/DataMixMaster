@@ -732,5 +732,15 @@
         {
             "series_id": "TXICLAIMS"
         }
+    },
+    "39":
+    {
+        "active": false,
+        "name": "Opportunity Insights Job Postings",
+        "descr": "Opportunity Insights Job Postings",
+        "format": "csv",
+        "dtype": "time series",
+        "stype": "7D",
+        "url": "https://raw.githubusercontent.com/OpportunityInsights/EconomicTracker/main/data/Burning%20Glass%20-%20State%20-%20Weekly.csv"
     }
 }

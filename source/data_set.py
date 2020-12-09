@@ -9,7 +9,7 @@ import pandas as pd
 
 from source.api import call, URL
 from source.common import TIME_SERIES, DAILY, MONTHLY, YEARLY
-from source.response_parser import ResponseParser
+from source.response_parser import extract_df
 from source.key_maker import PrimaryKeyMaker
 
 # Col fields
@@ -170,13 +170,7 @@ class DataSet(object):
         """
         api, resp = call(api_id)
 
-        resp.json()
-
-        df = ResponseParser(
-            api_id=api_id,
-            api=api,
-            resp=resp
-        ).extract_df()
+        df = extract_df(api_id, api, resp)
 
         df = PrimaryKeyMaker(
             dtype=api.get(DTYPE),

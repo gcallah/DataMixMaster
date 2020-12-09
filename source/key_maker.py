@@ -3,11 +3,15 @@
 Provides the PrimaryKeyHelper class for discovering and applying
 primary keys to our pandas DataFrames.
 """
+import logging
+
 import numpy as np
 import pandas as pd
 
 from source.common import TIME_SERIES, GEOGRAPHIC, AGE, DAILY, MONTHLY, \
     YEARLY, POSTAL_CODE
+
+logger = logging.getLogger(__name__)
 
 
 def get_common_pk_nm(dtype: str, stype: str) -> str:

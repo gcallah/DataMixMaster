@@ -5,6 +5,7 @@ into pandas DataFrames.
 """
 import logging
 from json import JSONDecodeError
+from io import StringIO
 
 import pandas as pd
 from requests.models import Response
@@ -13,6 +14,11 @@ from source.exceptions import APIConfigurationException
 
 
 # Labels indicating the structure of an API's response JSON.
+JSON = 'json'
+CSV = 'csv'
+FORMAT = 'format'
+DEF_FORMAT = JSON
+
 COL_HDR_PATH = 'col_hdr_path'
 COL_HDR_KIND = 'col_hdr_kind'
 DATA_PATH = 'data_path'
@@ -27,7 +33,27 @@ SUBSEQUENT_DATA_ELEMENTS = 'subsequent data elements'
 logger = logging.getLogger(__name__)
 
 
-class ResponseParser:
+def extract_df(api_id, api, resp):
+    """
+    Returns API data as pandas DataFrame
+    """
+    fmt = api.get(FORMAT, DEF_FORMAT)
+    if fmt == JSON:
+        return JSONResponseParser(
+            api_id,
+            api,
+            resp
+        ).extract_df()
+
+    if fmt == CSV:
+        return _extract_from_csv(resp)
+
+
+def _extract_from_csv(resp):
+    return pd.read_csv(StringIO(resp.text))
+
+
+class JSONResponseParser:
     """
     For parsing an API's response into a pandas DataFrame
     """
@@ -39,15 +65,13 @@ class ResponseParser:
         self.api = api
         self.data_path = api.get(DATA_PATH)
         self.data_kind = api.get(DATA_KIND)
+
         try:
             self.resp_json = resp.json()
         except JSONDecodeError:
             logger.error(f"JSONDecodeError - raw response: {resp.text}")
 
     def extract_df(self) -> pd.DataFrame:
-        """
-        Returns API data as pandas DataFrame
-        """
         if self.data_path is None:
             raise APIConfigurationException(
                 f"Could not build DataSet from "

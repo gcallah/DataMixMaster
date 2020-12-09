@@ -7,8 +7,8 @@ import pandas as pd
 
 from source.common import TIME_SERIES
 from source.exceptions import APIConfigurationException
-from source.response_parser import _ColGetter, ResponseParser, KEY, VALUE, \
-    SEPARATE_LIST, FIRST_DATA_ELEMENT, SUBSEQUENT_DATA_ELEMENTS
+from source.response_parser import _ColGetter, KEY, VALUE, \
+    SEPARATE_LIST, FIRST_DATA_ELEMENT, SUBSEQUENT_DATA_ELEMENTS, extract_df
 
 
 def test_get_cols_from_keys():
@@ -17,7 +17,7 @@ def test_get_cols_from_keys():
     The keys of these dictionaries are the column names. Here, we test
     that we can collect these column names.
     """
-    api_id = 123456789
+    api_id = '123456789'
 
     api = dict(
         active=True,
@@ -132,7 +132,7 @@ def test_get_cols_from_separate_list():
     names are given to us. If two column names swapped places, then
     the data would be incorrectly labeled.
     """
-    api_id = "123456789"
+    api_id = '123456789'
 
     api = dict(
         active=True,
@@ -193,7 +193,7 @@ def test_no_col_hdr_path():
     We require that a path to the column names be given. If we don't have one,
     we raise an exception.
     """
-    api_id = 123456789
+    api_id = '123456789'
 
     api = dict(
         active=True,
@@ -253,7 +253,7 @@ def test_no_col_hdr_kind():
     We require the structure of the column names in the response json be
     specified. We test that we raise an exception if one is not given.
     """
-    api_id = 123456789
+    api_id = '123456789'
 
     api = dict(
         active=True,
@@ -313,7 +313,7 @@ def test_bad_col_hdr_path():
     Test that we raise an exception if the given column header path isn't in
     an API's json response.
     """
-    api_id = 123456789
+    api_id = '123456789'
 
     api = dict(
         active=True,
@@ -421,11 +421,11 @@ def test_get_data_from_values():
                                      ["data point 2", 0, 1, 2, 3]],
                                columns=["these", "are", "the", "col", "names"])
 
-    actual_df = ResponseParser(
+    actual_df = extract_df(
         api_id=api_id,
         api=api,
         resp=mock_resp
-    ).extract_df()
+    )
 
     assert actual_df.equals(expected_df)
 
@@ -490,11 +490,11 @@ def test_get_data_from_subsequent_elements():
                                      ["data point 2", 0, 1, 2, 3]],
                                columns=["these", "are", "the", "col", "names"])
 
-    actual_df = ResponseParser(
+    actual_df = extract_df(
         api_id=api_id,
         api=api,
         resp=mock_resp
-    ).extract_df()
+    )
 
     assert actual_df.equals(expected_df)
 
@@ -560,11 +560,11 @@ def test_get_data_from_separate_list():
                                      ["data point 2", 0, 1, 2, 3]],
                                columns=["these", "are", "the", "col", "names"])
 
-    actual_df = ResponseParser(
+    actual_df = extract_df(
         api_id=api_id,
         api=api,
         resp=mock_resp
-    ).extract_df()
+    )
 
     assert actual_df.equals(expected_df)
 
@@ -625,11 +625,11 @@ def test_no_data_path():
     )
 
     with pytest.raises(APIConfigurationException):
-        ResponseParser(
+        extract_df(
             api_id=api_id,
             api=api,
             resp=mock_resp
-        ).extract_df()
+        )
 
 
 def test_no_data_kind():
@@ -689,11 +689,11 @@ def test_no_data_kind():
     )
 
     with pytest.raises(APIConfigurationException):
-        ResponseParser(
+        extract_df(
             api_id=api_id,
             api=api,
             resp=mock_resp
-        ).extract_df()
+        )
 
 
 def test_bad_data_path():
@@ -752,8 +752,41 @@ def test_bad_data_path():
     )
 
     with pytest.raises(APIConfigurationException):
-        ResponseParser(
+        extract_df(
             api_id=api_id,
             api=api,
             resp=mock_resp
-        ).extract_df()
+        )
+
+
+def test_csv():
+    csv_str = '''col_1,col_2
+    1,2
+    3,4
+    '''
+    api_id = 123456789
+
+    api = dict(
+        active=True,
+        name="a fake api",
+        descr="i help you test",
+        dtype=TIME_SERIES,
+        stype="1M",
+        format='csv',
+        url="https://test.col.get.url.com",
+        col_hdr_path=["to", 0, "columns"],
+        col_hdr_kind=FIRST_DATA_ELEMENT,
+        data_path=["bad", "path"],
+        data_kind=SUBSEQUENT_DATA_ELEMENTS,
+    )
+    mock_resp = Mock(
+        text=csv_str
+    )
+
+    df = extract_df(api_id, api, mock_resp)
+
+    expected_df = pd.DataFrame(data=[[1, 2],
+                                     [3, 4]],
+                               columns=['col_1', 'col_2'])
+
+    assert df.equals(expected_df)
