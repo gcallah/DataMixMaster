@@ -4,6 +4,8 @@ This module contains code to output html. It helps us create the
 look-and-feel of our web pages in a single place.
 """
 
+HTML_TAG = 'html'
+HEAD = 'head'
 BODY = 'body'
 PAR = 'p'
 TABLE = 'table'
@@ -32,6 +34,20 @@ def _add_attr(attr, val, attrs):
         attrs = {}
     attrs[attr] = val
     return attrs
+
+
+def html_tag(text, attrs=None):
+    """
+    Return text tagged with HTML, possibly including attrs.
+    """
+    return tag_wrap(HTML_TAG, text, attrs=attrs)
+
+
+def metadata(text, attrs=None):
+    """
+    Return text tagged with HEAD, possibly including attrs.
+    """
+    return tag_wrap(HEAD, text, attrs=attrs)
 
 
 def body(text, attrs=None):

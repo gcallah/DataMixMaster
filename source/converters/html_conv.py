@@ -7,7 +7,10 @@ from pathlib import Path
 from typing import List
 
 from source.data_set import DataSet
-from common.html_out import par, td, th, tr, link, thead, table, tbody, body
+from common.html_out import (
+    par, td, th, tr, link, thead, table, tbody, body, html_tag, page_head,
+    metadata
+)
 
 CSS_DIR = os.getenv("CSS_DIR", default="static/css")
 
@@ -134,45 +137,29 @@ class HTMLFormatter(object):
         """
         Builds full HTML page.
         """
-        table_w_header = self._header(level=1, txt=self.ds.name) + self.table
+        table_w_header = page_head(self.ds.name) + self.table
         fnote_text = self._build_fnote_text()
 
         head = self._build_head()
         bdy = body(self.logo + self.menu + table_w_header + fnote_text)
 
-        self.full_page = self._tag('html', head + bdy)
-
-    @staticmethod
-    def _header(level: int, txt: str):
-        """
-        Builds HTML page header.
-        """
-        return HTMLFormatter._tag(f'h{level}', txt)
+        self.full_page = html_tag(head + bdy)
 
     def _build_head(self):
         if not self.head:
             self.head = self._get_style()
 
-        return self._tag('head', self.head)
+        return metadata(self.head)
 
     def _get_style(self):
         """
         Prepend a style tag to the body.
-
-        Attributes
-        ----------
-        body : str
-            The html page's body.
-        page_css : str
-            A css-formatted string. <style> tags should not be in it as they
-            are added in this method.
         """
         if self.css_path:
-            page_css = self._tag('link',
-                                 txt='',
-                                 attributes=dict(href=self.css_path,
-                                                 rel='stylesheet',
-                                                 type='text/css'))
+            page_css = link('',
+                            dest=self.css_path,
+                            attrs=dict(rel='stylesheet',
+                                       type='text/css'))
 
         else:
             path = Path(CSS_DIR) / 'styles.css'
