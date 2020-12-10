@@ -9,7 +9,7 @@ from typing import List
 from source.data_set import DataSet
 from common.html_out import (
     par, td, th, tr, link, thead, table, tbody, body, html_tag, page_head,
-    metadata
+    metadata, style
 )
 
 CSS_DIR = os.getenv("CSS_DIR", default="static/css")
@@ -164,24 +164,9 @@ class HTMLFormatter(object):
         else:
             path = Path(CSS_DIR) / 'styles.css'
             page_css = path.read_text()
-            page_css = HTMLFormatter._tag('style', page_css)
+            page_css = style(page_css)
 
         return page_css
-
-    @staticmethod
-    def _tag(tag, txt, attributes: dict = None):
-        """
-        Surrounds txt with a tag.
-        """
-        if not attributes:
-            return f'<{tag}>{txt}</{tag}>'
-
-        attributes_str = ''
-        for k, v in attributes.items():
-            attributes_str += f'{k}="{v}" '
-        attributes_str.strip()
-
-        return f'<{tag} {attributes_str}>{txt}</{tag}>'
 
 
 class HTMLTableFootnotes(object):

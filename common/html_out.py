@@ -6,6 +6,7 @@ look-and-feel of our web pages in a single place.
 
 HTML_TAG = 'html'
 HEAD = 'head'
+STYLE = 'style'
 BODY = 'body'
 PAR = 'p'
 TABLE = 'table'
@@ -48,6 +49,13 @@ def metadata(text, attrs=None):
     Return text tagged with HEAD, possibly including attrs.
     """
     return tag_wrap(HEAD, text, attrs=attrs)
+
+
+def style(text, attrs=None):
+    """
+    Return text tagged with HEAD, possibly including attrs.
+    """
+    return tag_wrap(STYLE, text, attrs=attrs)
 
 
 def body(text, attrs=None):
