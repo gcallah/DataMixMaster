@@ -4,9 +4,11 @@ This module contains code to output html. It helps us create the
 look-and-feel of our web pages in a single place.
 """
 
+BODY = 'body'
 PAR = 'p'
 TABLE = 'table'
 THEAD = 'thead'
+TBODY = 'tbody'
 TH = 'th'
 TD = 'td'
 TR = 'tr'
@@ -30,6 +32,20 @@ def _add_attr(attr, val, attrs):
         attrs = {}
     attrs[attr] = val
     return attrs
+
+
+def body(text, attrs=None):
+    """
+    Return text tagged with THEAD, possibly including attrs.
+    """
+    return tag_wrap(BODY, text, attrs=attrs)
+
+
+def par(text, attrs=None):
+    """
+    Return text tagged with PAR, possibly including attrs.
+    """
+    return tag_wrap(PAR, text, attrs=attrs)
 
 
 def page_head(text):
@@ -70,13 +86,6 @@ def dropdown_div(text, attrs=None):
                     attrs=_add_attr('class', DROPDOWN_CLS, attrs))
 
 
-def par(text, attrs=None):
-    """
-    Return text tagged with PAR, possibly including attrs.
-    """
-    return tag_wrap(PAR, text, attrs=attrs)
-
-
 def table(text, attrs=None):
     """
     Return text tagged with TABLE, possibly including attrs.
@@ -89,6 +98,13 @@ def thead(text, attrs=None):
     Return text tagged with THEAD, possibly including attrs.
     """
     return tag_wrap(THEAD, text, attrs=attrs)
+
+
+def tbody(text, attrs=None):
+    """
+    Return text tagged with TBODY, possibly including attrs.
+    """
+    return tag_wrap(TBODY, text, attrs=attrs)
 
 
 def th(text, attrs=None):

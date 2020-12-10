@@ -4,7 +4,7 @@ This is the test suite for html.py.
 
 from unittest import TestCase
 from common.html_out import par, tag_wrap, open_tag, th, TH, TABLE, table, \
-    THEAD, thead
+    THEAD, thead, TBODY, BODY, body, tbody
 from common.html_out import close_tag, PAR, td, TD, dropdown_div
 from common.html_out import DROPDOWN_CLS, HREF, link, _add_attr, CLASS
 from common.html_out import drop_button, BUTTON, DROPDOWN_BTN_CLS
@@ -85,6 +85,15 @@ class HTMLTestCase(TestCase):
         self.assertIn(HELLO, ret)
         self.assertIn(TEST_TAG, ret)
 
+    def test_body(self):
+        """
+        Test outputting a HTML body.
+        """
+        ret = body(HELLO)
+        # a print so we can eyeball the tag!
+        self.assertIn(HELLO, ret)
+        self.assertIn(close_tag(BODY), ret)
+
     def test_link(self):
         self.assertIn(HREF, link(HELLO, "hello.html"))
 
@@ -111,6 +120,14 @@ class HTMLTestCase(TestCase):
         self.assertIn(THEAD, ret)
         self.assertIn(close_tag(THEAD), ret)
 
+    def test_tbody(self):
+        """
+        Test outputting a table data element.
+        """
+        ret = tbody(HELLO)
+        self.assertIn(TBODY, ret)
+        self.assertIn(close_tag(TBODY), ret)
+
     def test_td(self):
         """
         Test outputting a table data element.
@@ -128,16 +145,6 @@ class HTMLTestCase(TestCase):
         print(ret)
         self.assertIn(HELLO, ret)
         self.assertIn(close_tag(TH), ret)
-
-    def test_par(self):
-        """
-        Test outputting a HTML paragraph.
-        """
-        ret = par(HELLO)
-        # a print so we can eyeball the tag!
-        print(ret)
-        self.assertIn(HELLO, ret)
-        self.assertIn(close_tag(PAR), ret)
 
     def test_par_w_attrs(self):
         attrs = {CLASS: "normal"}

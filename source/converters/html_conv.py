@@ -7,7 +7,7 @@ from pathlib import Path
 from typing import List
 
 from source.data_set import DataSet
-from common.html_out import par, td, th, tr, link, thead, table
+from common.html_out import par, td, th, tr, link, thead, table, tbody, body
 
 CSS_DIR = os.getenv("CSS_DIR", default="static/css")
 
@@ -115,7 +115,7 @@ class HTMLFormatter(object):
         """
         Builds HTML table body.
         """
-        tbody = ""
+        txt = ""
         for index, row in self.ds.data.iterrows():
             index = html.escape(str(index))
             trow = th(index)
@@ -125,10 +125,10 @@ class HTMLFormatter(object):
                 trow += td(elem)
 
             trow = tr(trow)
-            tbody += trow
+            txt += trow
 
-        tbody = self._tag('tbody', tbody)
-        return tbody
+        txt = tbody(txt)
+        return txt
 
     def _build_full_page(self):
         """
@@ -138,10 +138,9 @@ class HTMLFormatter(object):
         fnote_text = self._build_fnote_text()
 
         head = self._build_head()
-        body = self._tag('body',
-                         self.logo + self.menu + table_w_header + fnote_text)
+        bdy = body(self.logo + self.menu + table_w_header + fnote_text)
 
-        self.full_page = self._tag('html', head + body)
+        self.full_page = self._tag('html', head + bdy)
 
     @staticmethod
     def _header(level: int, txt: str):
@@ -200,7 +199,7 @@ class HTMLFormatter(object):
 
 class HTMLTableFootnotes(object):
     """
-
+    Assists in adding footnotes to HTML table.
     """
 
     def __init__(self):
@@ -240,7 +239,10 @@ class HTMLTableFootnotes(object):
 
 class HTMLTableFootnote(object):
     """
+    DataSet column footnote.
 
+    Take note that a footnote may be assigned several columns. This is so that
+    columns with identical footnote text may share the same footnote number.
     """
 
     def __init__(self,
