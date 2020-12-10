@@ -1,12 +1,12 @@
 # Copyright © 2020 API MixMaster LLC. All rights reserved.
 
 """
-Tests for the key_maker.py file.
+Tests for the discover.py file.
 """
 import pandas as pd
 
 from source.common import TIME_SERIES, DAILY, GEOGRAPHIC, POSTAL_CODE
-from source.key_maker import PrimaryKeyMaker
+from source.key.discover import PrimaryKeyDiscover
 
 
 def test_time_series_daily_pk():
@@ -28,7 +28,7 @@ def test_time_series_daily_pk():
         'H': pd.Series(correct_index)
     })
 
-    df = PrimaryKeyMaker(
+    df = PrimaryKeyDiscover(
         dtype=TIME_SERIES,
         stype='1' + DAILY
     ).set_pk(df)
@@ -55,7 +55,7 @@ def test_time_series_every_other_day_pk():
         'H': pd.Series(correct_index)
     })
 
-    df = PrimaryKeyMaker(
+    df = PrimaryKeyDiscover(
         dtype=TIME_SERIES,
         stype='2' + DAILY
     ).set_pk(df)
@@ -87,7 +87,7 @@ def test_geographic_postal_code_pk():
         'H': pd.Series(correct_index)
     })
 
-    df = PrimaryKeyMaker(
+    df = PrimaryKeyDiscover(
         dtype=GEOGRAPHIC,
         stype=POSTAL_CODE
     ).set_pk(df)

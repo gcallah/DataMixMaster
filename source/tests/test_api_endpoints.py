@@ -8,8 +8,9 @@ import yaml
 from http.client import OK, NOT_FOUND, FORBIDDEN
 
 from source.api_endpoints import ENDPOINT_STR
-from source.data_set import NAME, DESCR, DTYPE, STYPE, API_RESP_HDRS, \
-    OUR_HDRS, COLS, DATA, COL_TYPE, FOOTNOTES
+from source.data_set import FOOTNOTES
+from source.common import NAME, DESCR, DTYPE, STYPE, API_RESP_HDRS, OUR_HDRS, \
+    COLS, DATA, COL_TYPE
 
 
 def test_hello(client):

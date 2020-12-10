@@ -8,26 +8,16 @@ from typing import List
 import pandas as pd
 
 from source.api import call, URL
-from source.common import TIME_SERIES, DAILY, MONTHLY, YEARLY
+from source.common import TIME_SERIES, DAILY, MONTHLY, YEARLY, NAME, DESCR, \
+    DTYPE, STYPE, API_RESP_HDRS, OUR_HDRS, COLS, DATA, COL_TYPE
+from source.key.make import make_pk
 from source.response_parser import extract_df
-from source.key_maker import PrimaryKeyMaker
 
 # Col fields
 FOOTNOTES = 'footnotes'
 SOURCE = 'source'
 LINK = 'link'
 DATA_DESCR = 'data description'
-
-# DataSet fields
-NAME = 'name'
-DESCR = 'descr'
-DTYPE = 'dtype'
-STYPE = 'stype'
-API_RESP_HDRS = 'api_resp_hdrs'
-OUR_HDRS = 'our_hdrs'
-COLS = 'cols'
-DATA = 'data'
-COL_TYPE = 'type'
 
 DEF_JSON_ORIENT = 'index'
 
@@ -172,10 +162,7 @@ class DataSet(object):
 
         df = extract_df(api_id, api, resp)
 
-        df = PrimaryKeyMaker(
-            dtype=api.get(DTYPE),
-            stype=api.get(STYPE)
-        ).set_pk(df)
+        df = make_pk(api, df)
 
         col_nms = list(df) if df is not None else None
         footnotes = {SOURCE: api.get(SOURCE) or api.get(NAME),

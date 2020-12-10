@@ -37,3 +37,14 @@ POSTAL_CODE = 'postal code'
 
 # separates parts of subprocess response
 SUB_PROC_RESP_SEP = '|||'
+
+# DataSet fields
+NAME = 'name'
+DESCR = 'descr'
+DTYPE = 'dtype'
+STYPE = 'stype'
+API_RESP_HDRS = 'api_resp_hdrs'
+OUR_HDRS = 'our_hdrs'
+COLS = 'cols'
+DATA = 'data'
+COL_TYPE = 'type'

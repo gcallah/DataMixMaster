@@ -8,9 +8,9 @@ import json
 import pandas as pd
 import numpy as np
 
-from source.common import TIME_SERIES
-from source.data_set import DataSet, NAME, Col
-from source.key_maker import get_common_pk_nm
+from source.common import TIME_SERIES, NAME
+from source.data_set import DataSet, Col
+from source.key.discover import get_common_pk_nm
 
 
 def test_to_json():
