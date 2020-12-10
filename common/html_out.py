@@ -5,8 +5,10 @@ look-and-feel of our web pages in a single place.
 """
 
 PAR = 'p'
-TD = 'td'
+TABLE = 'table'
+THEAD = 'thead'
 TH = 'th'
+TD = 'td'
 TR = 'tr'
 DIV = 'div'
 A = 'a'
@@ -75,6 +77,20 @@ def par(text, attrs=None):
     return tag_wrap(PAR, text, attrs=attrs)
 
 
+def table(text, attrs=None):
+    """
+    Return text tagged with TABLE, possibly including attrs.
+    """
+    return tag_wrap(TABLE, text, attrs=attrs)
+
+
+def thead(text, attrs=None):
+    """
+    Return text tagged with THEAD, possibly including attrs.
+    """
+    return tag_wrap(THEAD, text, attrs=attrs)
+
+
 def th(text, attrs=None):
     """
     Return text tagged with TH, possibly including attrs.
@@ -110,6 +126,9 @@ def attrs_to_str(attrs):
 
 
 def open_tag(tag, attrs=None):
+    """
+    Generate open tag.
+    """
     return "<" + tag + attrs_to_str(attrs) + ">"
 
 

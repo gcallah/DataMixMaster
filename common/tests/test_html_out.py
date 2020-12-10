@@ -2,8 +2,9 @@
 This is the test suite for html.py.
 """
 
-from unittest import TestCase, skip
-from common.html_out import par, tag_wrap, open_tag, th, TH
+from unittest import TestCase
+from common.html_out import par, tag_wrap, open_tag, th, TH, TABLE, table, \
+    THEAD, thead
 from common.html_out import close_tag, PAR, td, TD, dropdown_div
 from common.html_out import DROPDOWN_CLS, HREF, link, _add_attr, CLASS
 from common.html_out import drop_button, BUTTON, DROPDOWN_BTN_CLS
@@ -93,6 +94,22 @@ class HTMLTestCase(TestCase):
         """
         ret = dropdown_div(HELLO)
         self.assertIn(DROPDOWN_CLS, ret)
+
+    def test_table(self):
+        """
+        Test outputting a table data element.
+        """
+        ret = table(HELLO)
+        self.assertIn(TABLE, ret)
+        self.assertIn(close_tag(TABLE), ret)
+
+    def test_thead(self):
+        """
+        Test outputting a table data element.
+        """
+        ret = thead(HELLO)
+        self.assertIn(THEAD, ret)
+        self.assertIn(close_tag(THEAD), ret)
 
     def test_td(self):
         """

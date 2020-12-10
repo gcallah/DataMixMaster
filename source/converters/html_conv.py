@@ -7,7 +7,7 @@ from pathlib import Path
 from typing import List
 
 from source.data_set import DataSet
-from common.html_out import par, td, th, tr
+from common.html_out import par, td, th, tr, link, thead, table
 
 CSS_DIR = os.getenv("CSS_DIR", default="static/css")
 
@@ -82,10 +82,7 @@ class HTMLFormatter(object):
         """
         Builds an HTML table.
         """
-        thead = self._build_thead()
-        tbody = self._build_tbody()
-
-        self.table = self._tag('table', thead + tbody)
+        self.table = table(self._build_thead() + self._build_tbody())
 
     def _build_fnote_text(self):
         fnote_text = ""
@@ -98,23 +95,21 @@ class HTMLFormatter(object):
         """
         Builds HTML table head.
         """
-        thead = th('')
+        txt = th('')
         for col in self.ds.cols:
             col_nm = html.escape(col.name)
             footnote = self.footnotes.get_by_col_nm(col.name)
             if footnote:
-                fnote_link = self._tag(
-                    'a',
-                    f'[{footnote.num}]',
-                    attributes={'href': f'#section{footnote.num}'})
-                thead += th(col_nm + ' ' + fnote_link)
+                fnote_link = link(text=f'[{footnote.num}]',
+                                  dest=f'#section{footnote.num}')
+                txt += th(col_nm + ' ' + fnote_link)
             else:
-                thead += th(col_nm)
+                txt += th(col_nm)
 
-        thead = tr(thead)
-        thead = self._tag('thead', thead)
+        txt = tr(txt)
+        txt = thead(txt)
 
-        return thead
+        return txt
 
     def _build_tbody(self):
         """
