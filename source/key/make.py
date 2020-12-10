@@ -7,7 +7,8 @@ after an API call.
 import pandas as pd
 
 from source.common import DTYPE, STYPE
-from source.key.discover import PrimaryKeyDiscover
+from source.key.discover import PKDiscover
+from source.key.by_col_nm import pk_by_col_nm
 
 KEY_TYPE = 'key_type'
 DEF_KEY_TYPE = 1
@@ -27,12 +28,19 @@ def _discover(api: dict, df: pd.DataFrame) -> pd.DataFrame:
     Attempts to find and create a DataFrame's index using heuristics for the
     DataSet's dtype and stype.
     """
-    return PrimaryKeyDiscover(
+    return PKDiscover(
         api.get(DTYPE),
         api.get(STYPE)
     ).set_pk(df)
 
 
+def _by_column_name(api: dict, df: pd.DataFrame) -> pd.DataFrame:
+    return pk_by_col_nm(
+        api.get('name')
+    ).set_pk(df)
+
+
 _KEY_TYPE_METHOD = {
-    1: _discover
+    1: _discover,
+    2: _by_column_name
 }

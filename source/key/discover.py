@@ -48,7 +48,7 @@ def get_common_pk_nm(dtype: str, stype: str) -> str:
     return common_pk_nm
 
 
-class PrimaryKeyDiscover:
+class PKDiscover:
     """
     The purpose of this class is to find and format a DataSet's primary key.
 
