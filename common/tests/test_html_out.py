@@ -4,7 +4,7 @@ This is the test suite for html.py.
 
 from unittest import TestCase
 from common.html_out import par, tag_wrap, open_tag, th, TH, TABLE, table, \
-    THEAD, thead, TBODY, BODY, body, tbody, HTML_TAG, html_tag, metadata, HEAD, \
+    THEAD, thead, TBODY, BODY, body, tbody, HTML_TAG, html_doc, metadata, HEAD, \
     STYLE, style
 from common.html_out import close_tag, PAR, td, TD, dropdown_div
 from common.html_out import DROPDOWN_CLS, HREF, link, _add_attr, CLASS
@@ -105,11 +105,11 @@ class HTMLTestCase(TestCase):
         self.assertIn(HELLO, ret)
         self.assertIn(close_tag(STYLE), ret)
 
-    def test_html_tag(self):
+    def test_html_doc(self):
         """
         Test outputting a HTML page.
         """
-        ret = html_tag(HELLO)
+        ret = html_doc(HELLO)
         # a print so we can eyeball the tag!
         self.assertIn(HELLO, ret)
         self.assertIn(close_tag(HTML_TAG), ret)

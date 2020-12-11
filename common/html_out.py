@@ -37,7 +37,7 @@ def _add_attr(attr, val, attrs):
     return attrs
 
 
-def html_tag(text, attrs=None):
+def html_doc(text, attrs=None):
     """
     Return text tagged with HTML, possibly including attrs.
     """
