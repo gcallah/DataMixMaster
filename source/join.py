@@ -9,7 +9,7 @@ import pandas as pd
 
 from source.data_set import DataSet
 from source.exceptions import DTypeMismatchError, STypeMismatchError
-from source.key.discover import get_common_pk_nm
+from source.key.name import get_common_pk_nm
 
 SIMPLE = 'simple'
 METHOD = 'method'

@@ -8,44 +8,10 @@ import logging
 import numpy as np
 import pandas as pd
 
-from source.common import TIME_SERIES, GEOGRAPHIC, AGE, DAILY, MONTHLY, \
-    YEARLY, POSTAL_CODE
+from source.common import TIME_SERIES, GEOGRAPHIC, AGE
+from source.key.name import get_common_pk_nm
 
 logger = logging.getLogger(__name__)
-
-
-def get_common_pk_nm(dtype: str, stype: str) -> str:
-    """
-    Returns the common primary key name for a DataSet of the given type.
-
-    Parameters
-    ----------
-    dtype : str
-        the datatype
-    stype : str
-        the subtype
-
-    Returns
-    -------
-    str
-        The common name of the DataSet's primary key.
-    """
-    #  a dict mapping (dtype, stype) to the standard API primary key name
-    #   for that dtype and stype
-    type_to_primary_key = {
-        (TIME_SERIES, DAILY): 'date',
-        (TIME_SERIES, MONTHLY): 'date',
-        (TIME_SERIES, YEARLY): 'date',
-        (GEOGRAPHIC, POSTAL_CODE): POSTAL_CODE,
-        (AGE, YEARLY): AGE
-    }
-
-    if dtype in (TIME_SERIES, AGE):
-        common_pk_nm = type_to_primary_key[(dtype, stype[1])]
-    else:
-        common_pk_nm = type_to_primary_key[(dtype, stype)]
-
-    return common_pk_nm
 
 
 class PKDiscover:
