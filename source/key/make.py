@@ -9,6 +9,7 @@ import pandas as pd
 from source.common import DTYPE, STYPE
 from source.key.discover import PKDiscover
 from source.key.by_col_nm import pk_by_col_nm
+from source.key.multi_col_date import multi_col_date
 
 KEY_TYPE = 'key_type'
 DEF_KEY_TYPE = 1
@@ -36,11 +37,20 @@ def _discover(api: dict, df: pd.DataFrame) -> pd.DataFrame:
 
 def _by_column_name(api: dict, df: pd.DataFrame) -> pd.DataFrame:
     return pk_by_col_nm(
-        api.get('name')
-    ).set_pk(df)
+        col_nm=api.get('pk_nm'),
+        df=df
+    )
+
+
+def _multi_col_datetime(api: dict, df: pd.DataFrame) -> pd.DataFrame:
+    return multi_col_date(
+        api=api,
+        df=df
+    )
 
 
 _KEY_TYPE_METHOD = {
     1: _discover,
-    2: _by_column_name
+    2: _by_column_name,
+    3: _multi_col_datetime
 }
