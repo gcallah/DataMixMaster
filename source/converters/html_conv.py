@@ -8,7 +8,7 @@ from typing import List
 
 from source.data_set import DataSet
 from common.html_out import (
-    par, td, th, tr, link, thead, table, tbody, body, html_tag, page_head,
+    par, td, th, tr, link, thead, table, tbody, body, html_doc, page_head,
     metadata, style
 )
 
@@ -143,7 +143,7 @@ class HTMLFormatter(object):
         head = self._build_head()
         bdy = body(self.logo + self.menu + table_w_header + fnote_text)
 
-        self.full_page = html_tag(head + bdy)
+        self.full_page = html_doc(head + bdy)
 
     def _build_head(self):
         if not self.head:

@@ -5,8 +5,8 @@ import sys
 from http.client import OK
 from pathlib import Path
 
-from common.html_out import tag_wrap, dropdown_div, link, drop_button
-from common.html_out import page_head, drop_items
+from common.html_out import body, dropdown_div, link, drop_button
+from common.html_out import page_head, drop_items, metadata, html_doc
 from source.common import SUB_PROC_RESP_SEP
 from source.converters.converters import convert
 from source.data_set import DataSet
@@ -78,9 +78,9 @@ def fetch_for_state(state_code, full_state):
 def write_index(states):
     incl_text = get_includes(HTML_TEMPLATES)
 
-    head = tag_wrap('head', incl_text["head"])
+    head = metadata(incl_text["head"])
     body = _make_body(incl_text["logo"], incl_text["menu"], states)
-    html = tag_wrap('html', head + body)
+    html = html_doc(head + body)
 
     output_file = Path(OUTPUT_DIR) / 'index.html'
     output_file.write_text(html)
@@ -109,7 +109,7 @@ def _make_body(logo, menu, states):
     body += menu
     body += page_head("Covid and Unemployment Data by State")
     body += _state_links(states)
-    body = tag_wrap('body', body)
+    body = body(body)
     return body
 
 

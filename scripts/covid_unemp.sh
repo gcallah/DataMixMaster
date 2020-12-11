@@ -1,7 +1,7 @@
 #!/bin/sh
 
 if [ -z "$1" ]; then
-    echo "Usage: cu.sh [state csv]."
+    echo "Usage: covid_unemp.sh [state csv]."
     exit 1
 fi
 
