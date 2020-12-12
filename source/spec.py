@@ -168,19 +168,15 @@ class RowSpec:
 
     """
 
-    def __init__(self, cond, col, val):
+    def __init__(self, cond):
         self.cond = cond
-        self.col = col
-        self.val = val
 
     def __str__(self):
-        return f"cond=({self.cond})" \
-               f" col=({self.col})" \
-               f" val=({self.val})"
+        return f"cond=({self.cond})"
 
     @classmethod
     def from_dict(cls, d):
-        return cls(d["cond"], d["col"], d["val"])
+        return cls(d["cond"])
 
 
 def assemble_spec(api_ids: List[str] = None,

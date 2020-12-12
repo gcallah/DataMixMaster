@@ -6,7 +6,7 @@ import pandas as pd
 
 from source.common import TIME_SERIES
 from source.data_set import DataSet, Col
-from source.spec import ColSpec
+from source.spec import ColSpec, RowSpec
 from source.transform import transform
 
 
@@ -44,7 +44,8 @@ def test_transform_from_monthly_to_yearly():
                                        type_='float64'),
                                ColSpec(col_nms=['val2'],
                                        func='min',
-                                       type_='float64')])
+                                       type_='float64')],
+                    row_specs=[])
 
     ds = transform(ds, api_spec)
 
@@ -91,7 +92,8 @@ def test_transform_from_yearly_to_monthly():
                     freq='1M',
                     col_specs=[ColSpec(col_nms=col_nms,
                                        func='ffill',
-                                       type_='float64')])
+                                       type_='float64')],
+                    row_specs=[])
 
     ds = transform(ds, api_spec)
 
@@ -143,7 +145,8 @@ def test_downsample_origin():
                     freq='7D',
                     col_specs=[ColSpec(col_nms=col_nms,
                                        func='mean',
-                                       type_='float64')])
+                                       type_='float64')],
+                    row_specs=[])
 
     origin = '2020-01-02'
     ds = transform(ds, api_spec, origin='2020-01-02')
@@ -186,6 +189,7 @@ def test_filter_by_start_date():
 
     api_spec = Mock(api_id=987654321,
                     col_specs=[],
+                    row_specs=[],
                     freq=None)
 
     start = '2020-01-12'
@@ -236,7 +240,8 @@ def test_select_columns():
                     freq=None,
                     col_specs=[ColSpec(col_nms=['a', 'c'],
                                        func=None,
-                                       type_=None)])
+                                       type_=None)],
+                    row_specs=[])
 
     ds = transform(ds, api_spec)
 
@@ -289,7 +294,8 @@ def test_rows_with_uncastible_data():
                                        type_='float64'),
                                ColSpec(col_nms=['b'],
                                        func=None,
-                                       type_='int64')])
+                                       type_='int64')],
+                    row_specs=[])
 
     ds = transform(ds, api_spec)
 
@@ -297,6 +303,51 @@ def test_rows_with_uncastible_data():
     correct_data = [[1.0, 2],
                     [111.0, 222]]
     correct_col_nms = ['a', 'b']
+
+    correct_df = pd.DataFrame(data=correct_data,
+                              index=correct_index,
+                              columns=correct_col_nms)
+
+    assert ds.data.equals(correct_df)
+
+
+def test_row_filter():
+    """
+    """
+    index = pd.date_range(start='1/1/2020', periods=3, freq='1D')
+    data = [['1', '2', '3'],
+            ['11', '22', '33'],
+            ['111', '222', '333']]
+
+    col_nms = ['a', 'b', 'c']
+
+    df = pd.DataFrame(data=data,
+                      index=index,
+                      columns=col_nms)
+
+    cols = [
+        Col(name='a'),
+        Col(name='b'),
+        Col(name='c')
+    ]
+
+    ds = DataSet(name='test',
+                 descr='test transform from monthly to yearly',
+                 dtype=TIME_SERIES,
+                 stype='1D',
+                 cols=cols,
+                 df=df)
+
+    api_spec = Mock(api_id=987654321,
+                    freq=None,
+                    row_specs=[RowSpec(cond="b == '22'")],
+                    col_specs=[])
+
+    ds = transform(ds, api_spec)
+
+    correct_index = pd.DatetimeIndex(['1/2/2020'])
+    correct_data = [['11', '22', '33']]
+    correct_col_nms = ['a', 'b', 'c']
 
     correct_df = pd.DataFrame(data=correct_data,
                               index=correct_index,

@@ -18,14 +18,12 @@ APIs:
           func: *NO_CHANGE
   - "39":
       freq: *NO_CHANGE
+      row_specs:
+        - cond: "statefips == 48"
       col_specs:
-        - cols: [statefips, bg_posts]
+        - cols: [bg_posts]
           type: float64
           func: *NO_CHANGE
-      row_specs:
-        - cond: eq
-          col: statefips
-          func: ${state_fips:1}
 
 
 origin: '2020-02-01'

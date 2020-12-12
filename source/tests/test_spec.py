@@ -21,9 +21,7 @@ def test_spec_from_yaml_str():
               type: float64
               func: mean
           row_specs:
-            - cond: eq
-              col: col_2
-              val: 1
+            - cond: "col_2 == 1"
       - "14": *NO_CHANGE
     '''
     spec = Spec.from_yaml_str(yaml_str)
@@ -34,9 +32,7 @@ def test_spec_from_yaml_str():
     assert api_0_spec.col_specs[0].type_ == 'float64'
     assert api_0_spec.col_specs[0].func == 'mean'
 
-    assert api_0_spec.row_specs[0].cond == 'eq'
-    assert api_0_spec.row_specs[0].col == 'col_2'
-    assert api_0_spec.row_specs[0].val == 1
+    assert api_0_spec.row_specs[0].cond == 'col_2 == 1'
 
     api_0_spec = [s for s in spec.api_specs if s.api_id == '14'][0]
     assert api_0_spec.freq is None

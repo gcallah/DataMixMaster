@@ -26,10 +26,10 @@ def multi_col_date(api: dict, df: pd.DataFrame) -> pd.DataFrame:
     month = df[tokens[MONTH][COL]].apply(str)
     day = df[tokens[DAY][COL]].apply(str)
 
-    datetime = year + month + day
+    datetime = year + '-' + month + '-' + day
 
     datetime = pd.to_datetime(
         datetime,
-        format=f'{tokens[YEAR][FMT]}{tokens[MONTH][FMT]}{tokens[DAY][FMT]}'
+        format=f'{tokens[YEAR][FMT]}-{tokens[MONTH][FMT]}-{tokens[DAY][FMT]}'
     )
     return df.set_index(datetime).to_period(api.get(STYPE))

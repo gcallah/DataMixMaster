@@ -13,6 +13,13 @@ from source.common import TIME_SERIES, DAILY, MONTHLY, YEARLY, NAME, DESCR, \
 from source.key.make import make_pk
 from source.response_parser import extract_df
 
+# display entire dataframe
+pd.set_option('display.max_rows', None)
+pd.set_option('display.max_columns', None)
+pd.set_option('display.width', None)
+pd.set_option('display.max_colwidth', None)
+
+
 # Col fields
 FOOTNOTES = 'footnotes'
 SOURCE = 'source'

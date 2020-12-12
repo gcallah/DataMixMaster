@@ -30,19 +30,31 @@ def transform(ds: DataSet,
     -------
     DataSet
     """
+    _select_rows(api_spec, ds)
+
+    _transform_cols(api_spec, ds, origin)
+
+    _filter(ds, start)
+
+    return ds
+
+
+def _select_rows(api_spec, ds):
+    row_specs = api_spec.row_specs
+    for row_spec in row_specs:
+        ds.data = ds.data.query(row_spec.cond)
+
+    return ds
+
+
+def _transform_cols(api_spec, ds, origin):
     col_specs = api_spec.col_specs
-
     _prep_cols(col_specs, ds)
-
     freq = api_spec.freq
     if freq:
         _update_freq(col_specs, freq, ds, origin)
     else:
         _select_columns(col_specs, ds)
-
-    _filter(ds, start)
-
-    return ds
 
 
 def _prep_cols(col_specs, ds):
