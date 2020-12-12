@@ -3,7 +3,6 @@
 This module contains the code involved in fetching from an API.
 """
 import json
-import os
 from propargs.propargs import get_prop
 from typing import Tuple
 
@@ -11,6 +10,7 @@ import requests
 from requests.models import Response
 
 from source.exceptions import APINotFoundException, InactiveAPIException
+from source.api_db import get_APIs
 
 METHOD = 'method'
 GET = 'GET'
@@ -19,9 +19,6 @@ PAYLOAD = 'payload'
 PARAMS = 'params'
 URL = 'url'
 VARIABLE_PARAMS = 'variable_params'
-
-# This should be in env var, but we set a default just in case:
-api_data = os.getenv("API_DATA", default="../data/APIs.json")
 
 
 def call(api_id: str) -> Tuple[dict, Response]:
@@ -65,30 +62,12 @@ def get_api(api_id: str) -> dict:
     api : dict
         The API object from the DB.
     """
-    # we could keep apis_db open I believe...
-    apis_db = load_db()
-    api = apis_db.get(api_id)
-
+    api = get_APIs().get(api_id)
     if not api:
         raise APINotFoundException(f"No API found with id = {api_id}.")
-
     if not api['active']:
         raise InactiveAPIException(f"API (id = {api_id}) is not active.")
-
     return api
-
-
-def load_db() -> dict:
-    """
-    Loads and returns all the APIs in the DB.
-
-    Returns
-    -------
-    apis_db : dict
-        All the APIs in the DB.
-    """
-    file = open(api_data, "r")
-    return json.loads(file.read())
 
 
 def _substitute_variable_params(api):

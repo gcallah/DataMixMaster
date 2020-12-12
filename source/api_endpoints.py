@@ -12,10 +12,11 @@ from flask_cors import CORS
 from flask_restx import Resource, Api, fields
 from werkzeug.routing import Rule
 
-from source.api import load_db
+import clients.sfa as sfa
 
 from source.exceptions import ExceptionWithCodeAndMsg
 from source.req_handler import handle_fetch_req
+from source.api_db import get_active_APIs
 
 app = Flask(__name__)
 app.config['ERROR_404_HELP'] = False
@@ -29,32 +30,24 @@ LOCAL_HOST = '127.0.0.1'
 ENDPOINT_STR = "Available endpoints"
 SOURCE_DIR = os.getenv('SOURCE_DIR', default=Path(__file__).parent.absolute())
 PROJ_DIR = os.getenv('PROJ_DIR', default='')
-SFA_DIR = 'sfa'
 
 logger = logging.getLogger(__name__)
 
 
-@app_api.route(f'/{SFA_DIR}')
-@app_api.route(f'/{SFA_DIR}/<string:page>')
-@app_api.route(f'/{SFA_DIR}/<string:sub_dir>/<string:page>')
+@app_api.route(f'/{sfa.SFA_DIR}')
+@app_api.route(f'/{sfa.SFA_DIR}/<string:page>')
+@app_api.route(f'/{sfa.SFA_DIR}/<string:subdir>/<string:page>')
 class SFAHome(Resource):
     """
     Our class for handling static web pages served from our flaskrestx server.
     """
-    def get(self, sub_dir=None, page=None):
+    def get(self, subdir=None, page=sfa.DEF_PAGE):
         """
-        Return a page from the sfa dashboard
+        Return a page from the sfa dashboard.
         """
-        if not page:
-            page = 'index.html'
-
-        if sub_dir:
-            sfa_page = Path(PROJ_DIR) / SFA_DIR / sub_dir / page
-        else:
-            sfa_page = Path(PROJ_DIR) / SFA_DIR / page
-
-        print("In SFAHome; trying to retrieve:", sfa_page)
-        return make_response(sfa_page.read_text())
+        return make_response(sfa.get_page(PROJ_DIR,
+                                          subdir=subdir,
+                                          page=page).read_text())
 
 
 @app_api.route('/hello')
@@ -73,6 +66,8 @@ class Hello(Resource):
 class Endpoints(Resource):
     """
     This endpoint lists all of our endpoints.
+    For this endpoint only, it is OK to have lots of code in here, since
+    this endpoint deals with endpoints.
     """
 
     def get(self):
@@ -118,18 +113,13 @@ class Endpoints(Resource):
 class APIs(Resource):
     """
     This endpoint lists all available external APIs.
+    It will interact with our `api_db` to do this.
     """
     def get(self):
         """
         Responds with information on all active APIs.
         """
-        try:
-            apis = load_db()
-            active_apis = {id_: api for id_, api in apis.items()
-                           if api.get('active')}
-            return active_apis
-        except FileNotFoundError:  # noqa: F821
-            return {"Error": "API file not found"}
+        return get_active_APIs()
 
 
 @app_api.route('/fetch_data')

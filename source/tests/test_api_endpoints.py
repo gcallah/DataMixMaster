@@ -13,6 +13,9 @@ from source.common import NAME, DESCR, DTYPE, STYPE, API_RESP_HDRS, OUR_HDRS, \
     COLS, DATA, COL_TYPE
 
 
+NON_EXISTENT_API = -1
+
+
 def test_hello(client):
     """
     See if Hello works.
@@ -56,7 +59,7 @@ def test_api_not_found(client):
     """
     Check if user selected API that doesn't exist raises a 404 Error.
     """
-    result = client.get('/fetch_data?api_ids=9876543210')
+    result = client.get(f'/fetch_data?api_ids={NON_EXISTENT_API}')
     assert result.status_code == NOT_FOUND
 
 

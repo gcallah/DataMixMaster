@@ -19,7 +19,7 @@ lint: $(patsubst %.py,%.pylint,$(PYTHONFILES))
 pytests: FORCE
 	pytest --verbose --cov-config=.coveragerc --cov=source
 
-tests: pytests lint
+tests: lint pytests
 
 %.pylint:
 	$(PYLINT) $(PYLINTFLAGS) $*.py
