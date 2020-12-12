@@ -17,22 +17,30 @@ def test_spec_from_yaml_str():
       - "0":
           freq: 1Y
           col_specs:
-            - cols: [value]
+            - cols: [col_1]
               type: float64
               func: mean
+          row_specs:
+            - cond: eq
+              col: col_2
+              val: 1
       - "14": *NO_CHANGE
     '''
     spec = Spec.from_yaml_str(yaml_str)
 
     api_0_spec = [s for s in spec.api_specs if s.api_id == '0'][0]
     assert api_0_spec.freq == '1Y'
-    assert api_0_spec.by_col[0].col_nms == ['value']
-    assert api_0_spec.by_col[0].type_ == 'float64'
-    assert api_0_spec.by_col[0].func == 'mean'
+    assert api_0_spec.col_specs[0].col_nms == ['col_1']
+    assert api_0_spec.col_specs[0].type_ == 'float64'
+    assert api_0_spec.col_specs[0].func == 'mean'
+
+    assert api_0_spec.row_specs[0].cond == 'eq'
+    assert api_0_spec.row_specs[0].col == 'col_2'
+    assert api_0_spec.row_specs[0].val == 1
 
     api_0_spec = [s for s in spec.api_specs if s.api_id == '14'][0]
     assert api_0_spec.freq is None
-    assert api_0_spec.by_col == []
+    assert api_0_spec.col_specs == []
 
 
 def test_spec_from_yaml_str_with_params():
@@ -65,13 +73,13 @@ def test_spec_from_yaml_str_with_params():
 
     api_0_spec = [s for s in spec.api_specs if s.api_id == '999'][0]
     assert api_0_spec.freq == '1D'
-    assert api_0_spec.by_col[0].col_nms == ['value']
-    assert api_0_spec.by_col[0].type_ is None
-    assert api_0_spec.by_col[0].func == 'mean'
+    assert api_0_spec.col_specs[0].col_nms == ['value']
+    assert api_0_spec.col_specs[0].type_ is None
+    assert api_0_spec.col_specs[0].func == 'mean'
 
     api_0_spec = [s for s in spec.api_specs if s.api_id == '14'][0]
     assert api_0_spec.freq is None
-    assert api_0_spec.by_col == []
+    assert api_0_spec.col_specs == []
 
 
 def test_open_non_existant_spec_file():

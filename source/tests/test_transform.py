@@ -39,12 +39,12 @@ def test_transform_from_monthly_to_yearly():
 
     api_spec = Mock(api_id=987654321,
                     freq='2D',
-                    by_col=[ColSpec(col_nms=['val'],
-                                    func='mean',
-                                    type_='float64'),
-                            ColSpec(col_nms=['val2'],
-                                    func='min',
-                                    type_='float64')])
+                    col_specs=[ColSpec(col_nms=['val'],
+                                       func='mean',
+                                       type_='float64'),
+                               ColSpec(col_nms=['val2'],
+                                       func='min',
+                                       type_='float64')])
 
     ds = transform(ds, api_spec)
 
@@ -89,9 +89,9 @@ def test_transform_from_yearly_to_monthly():
 
     api_spec = Mock(api_id=987654321,
                     freq='1M',
-                    by_col=[ColSpec(col_nms=col_nms,
-                                    func='ffill',
-                                    type_='float64')])
+                    col_specs=[ColSpec(col_nms=col_nms,
+                                       func='ffill',
+                                       type_='float64')])
 
     ds = transform(ds, api_spec)
 
@@ -141,9 +141,9 @@ def test_downsample_origin():
 
     api_spec = Mock(api_id=987654321,
                     freq='7D',
-                    by_col=[ColSpec(col_nms=col_nms,
-                                    func='mean',
-                                    type_='float64')])
+                    col_specs=[ColSpec(col_nms=col_nms,
+                                       func='mean',
+                                       type_='float64')])
 
     origin = '2020-01-02'
     ds = transform(ds, api_spec, origin='2020-01-02')
@@ -185,7 +185,7 @@ def test_filter_by_start_date():
                  df=df)
 
     api_spec = Mock(api_id=987654321,
-                    by_col=[],
+                    col_specs=[],
                     freq=None)
 
     start = '2020-01-12'
@@ -234,9 +234,9 @@ def test_select_columns():
 
     api_spec = Mock(api_id=987654321,
                     freq=None,
-                    by_col=[ColSpec(col_nms=['a', 'c'],
-                                    func=None,
-                                    type_=None)])
+                    col_specs=[ColSpec(col_nms=['a', 'c'],
+                                       func=None,
+                                       type_=None)])
 
     ds = transform(ds, api_spec)
 
@@ -284,12 +284,12 @@ def test_rows_with_uncastible_data():
 
     api_spec = Mock(api_id=987654321,
                     freq=None,
-                    by_col=[ColSpec(col_nms=['a'],
-                                    func=None,
-                                    type_='float64'),
-                            ColSpec(col_nms=['b'],
-                                    func=None,
-                                    type_='int64')])
+                    col_specs=[ColSpec(col_nms=['a'],
+                                       func=None,
+                                       type_='float64'),
+                               ColSpec(col_nms=['b'],
+                                       func=None,
+                                       type_='int64')])
 
     ds = transform(ds, api_spec)
 

@@ -30,7 +30,7 @@ def transform(ds: DataSet,
     -------
     DataSet
     """
-    col_specs = api_spec.by_col
+    col_specs = api_spec.col_specs
 
     _prep_cols(col_specs, ds)
 

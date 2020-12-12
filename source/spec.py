@@ -91,20 +91,24 @@ class APISpec:
     freq : str
         (for Time Series only) The frequency the DataSet is being transformed
         into.
-    by_col : list
+    col_specs : list
         Transformation instructions for each column in the DataSet.
     """
 
-    def __init__(self, api_id, freq, col_specs):
+    def __init__(self, api_id, freq, col_specs, row_specs):
         self.api_id = api_id
         self.freq = freq
-        self.by_col = [ColSpec.from_dict(col_spec)
-                       for col_spec in col_specs] if col_specs else []
+        self.col_specs = [ColSpec.from_dict(col_spec)
+                          for col_spec in col_specs] if col_specs else []
+        self.row_specs = [RowSpec.from_dict(row_spec)
+                          for row_spec in row_specs] if row_specs else []
 
     def __str__(self):
         ret = f"{self.api_id}: freq=({(self.freq or 'None')})"
-        if self.by_col:
-            ret += f" by_col=({([str(col_spec) for col_spec in self.by_col])})"
+        if self.col_specs:
+            ret += f" col_specs=({([str(cs) for cs in self.col_specs])})"
+        if self.row_specs:
+            ret += f" row_specs=({([str(rs) for rs in self.row_specs])})"
         return ret
 
     @classmethod
@@ -114,10 +118,13 @@ class APISpec:
         api_spec = d[api_id]
         freq = api_spec.get('freq') if api_spec else None
         col_specs = api_spec.get('col_specs') if api_spec else None
+        row_specs = api_spec.get('row_specs') if api_spec else None
         return cls(
             api_id=str(api_id),
             freq=freq,
-            col_specs=col_specs)
+            col_specs=col_specs,
+            row_specs=row_specs
+        )
 
 
 class ColSpec:
@@ -148,6 +155,32 @@ class ColSpec:
     @classmethod
     def from_dict(cls, d):
         return cls(d["cols"], d["func"], d["type"])
+
+
+class RowSpec:
+    """
+    Details which rows will be selected in the DataSet.
+
+    Attributes
+    ----------
+    cond: str
+        The filter condition (e.g. "eq")
+
+    """
+
+    def __init__(self, cond, col, val):
+        self.cond = cond
+        self.col = col
+        self.val = val
+
+    def __str__(self):
+        return f"cond=({self.cond})" \
+               f" col=({self.col})" \
+               f" val=({self.val})"
+
+    @classmethod
+    def from_dict(cls, d):
+        return cls(d["cond"], d["col"], d["val"])
 
 
 def assemble_spec(api_ids: List[str] = None,
