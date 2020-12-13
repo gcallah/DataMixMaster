@@ -9,7 +9,6 @@ import numpy as np
 import pandas as pd
 
 from source.common import TIME_SERIES, GEOGRAPHIC, AGE
-from source.key.name import get_common_pk_nm
 
 logger = logging.getLogger(__name__)
 
@@ -42,8 +41,7 @@ class PKDiscover:
         Find and format the DataFrame's primary key.
         """
         pk = self._find_pk(df)
-        df = self._format_pk(df, pk)
-        return self._set_index(df)
+        return df.set_index(pk)
 
     def _find_pk(self,
                  df: pd.DataFrame) -> str:
@@ -165,37 +163,3 @@ class PKDiscover:
         dists = delta - n
 
         return dists.mean()
-
-    def _format_pk(self,
-                   df: pd.DataFrame,
-                   pk: str) -> pd.DataFrame:
-        """
-        We rename the primary key to a common name to easily
-        merge DataFrames later on.
-        """
-        common_pk_nm = get_common_pk_nm(self.dtype, self.stype)
-
-        df = df.rename(columns={pk: common_pk_nm})
-
-        self._cast_pk_type(df, common_pk_nm)
-
-        return df
-
-    def _cast_pk_type(self,
-                      df: pd.DataFrame,
-                      common_pk_nm: str):
-        """
-        Some pks are most useful when typed.
-        """
-        if self.dtype == TIME_SERIES:
-            df[common_pk_nm] = df[common_pk_nm].astype('datetime64[ns]')
-
-    def _set_index(self, df):
-        common_pk_nm = get_common_pk_nm(self.dtype, self.stype)
-        df = df.set_index(common_pk_nm)
-
-        if self.dtype == TIME_SERIES:
-            df.index = pd.to_datetime(df.index)
-            df.index = df.index.to_period(self.stype)
-
-        return df

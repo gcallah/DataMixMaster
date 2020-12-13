@@ -5,8 +5,6 @@ primary key is distributed among two or more columns.
 """
 import pandas as pd
 
-from source.common import STYPE
-
 PK_TOKENS = 'pk_tokens'
 COL = 'col'
 FMT = 'fmt'
@@ -32,4 +30,4 @@ def multi_col_date(api: dict, df: pd.DataFrame) -> pd.DataFrame:
         datetime,
         format=f'{tokens[YEAR][FMT]}-{tokens[MONTH][FMT]}-{tokens[DAY][FMT]}'
     )
-    return df.set_index(datetime).to_period(api.get(STYPE))
+    return df.set_index(datetime)
