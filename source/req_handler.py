@@ -68,7 +68,7 @@ def _make_response(content, http_code, args):
     return _fmt_ds_resp(ds,
                         fmt=args.get(FMT, 'json'),
                         page=_is_true(args.get(PAGE, 'true')),
-                        title=args.get(TITLE, 'title'))
+                        title=args.get(TITLE))
 
 
 def _run_subprocess(args) -> Tuple[str, int]:

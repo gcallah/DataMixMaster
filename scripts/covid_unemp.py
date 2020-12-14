@@ -2,6 +2,7 @@ import os
 import csv
 import subprocess
 import sys
+from collections import namedtuple
 from http.client import OK
 from pathlib import Path
 
@@ -22,6 +23,9 @@ HTML_TEMPLATES = os.getenv("HTML_TEMPLATES", default="./sfa/templates")
 STATE_FILE = sys.argv[1]
 
 
+State = namedtuple('State', ['abbr', 'full_nm', 'fips'])
+
+
 def main():
     """
     Read a states file. There is a default file in our DATA_DIR.
@@ -35,13 +39,16 @@ def main():
     states = get_states(state_file)
 
     write_index(states)
-    for state_code, state in states:
-        fetch_for_state(state_code, state)
+    for state in states:
+        fetch_for_state(state)
 
 
-def fetch_for_state(state_code, full_state):
+def fetch_for_state(state):
+    """
+    Fetches for a state and writes html file.
+    """
     source_dir = Path(SOURCE_DIR)
-    env = _get_env(state_code, full_state)
+    env = _get_env(state)
     result = subprocess.run([source_dir / 'proc_req.py'],
                             stdout=subprocess.PIPE,
                             env=env,
@@ -68,7 +75,7 @@ def fetch_for_state(state_code, full_state):
     if not os.path.isdir(output_dir):
         os.mkdir(output_dir)
 
-    output_file = output_dir / f'{state_code}.html'
+    output_file = output_dir / f'{state.abbr}.html'
     output_file.write_text(f_ds)
 
     # slow down API calls so we don't hit API rate limits
@@ -76,6 +83,9 @@ def fetch_for_state(state_code, full_state):
 
 
 def write_index(states):
+    """
+    Writes HTML page with a menu of states to choose from.
+    """
     incl_text = get_includes(HTML_TEMPLATES)
 
     head = metadata(incl_text["head"])
@@ -117,15 +127,16 @@ def _state_links(states):
     # Set up pick list of states.
     state_links = ''
     for state in states:
-        state_links += link(state[1], f'{state[0]}.html')
+        state_links += link(state.full_nm, f'{state.abbr}.html')
     return dropdown_div(drop_button('Choose State') + drop_items(state_links))
 
 
-def _get_env(state_code, full_state):
+def _get_env(state: State):
     env = os.environ.copy()
-    env['state'] = state_code
-    env['full_state'] = full_state
-    env['series_id'] = f'{state_code}ICLAIMS'
+    env['state'] = state.abbr
+    env['full_state'] = state.full_nm
+    env['FIPS'] = state.fips
+    env['series_id'] = f'{state.abbr}ICLAIMS'
     env['SPEC_FILE_NM'] = 'covid_jobless_claims.yaml'
     env['PYTHONPATH'] = PROJ_DIR
     return env
@@ -135,7 +146,9 @@ def get_states(state_file):
     csv_reader = csv.reader(state_file.open())
     states = []
     for row in csv_reader:
-        states.append((row[0], row[1]))
+        states.append(
+            State(abbr=row[0], full_nm=row[1], fips=row[2])
+        )
     return states
 
 

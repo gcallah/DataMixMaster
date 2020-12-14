@@ -16,6 +16,16 @@ APIs:
         - cols: [value]
           type: Int64
           func: *NO_CHANGE
+  - "39":
+      freq: *NO_CHANGE
+      row_specs:
+        - cond: "statefips == ${FIPS:48}"
+      col_specs:
+        - cols: [bg_posts]
+          type: float64
+          func: *NO_CHANGE
+      index:
+        shift: '1D'
 
 
 origin: '2020-02-01'

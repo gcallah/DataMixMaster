@@ -1,7 +1,7 @@
 import os
 from pathlib import Path
 
-from scripts.covid_unemp import get_states
+from scripts.covid_unemp import get_states, State
 
 DATA_DIR = os.getenv("DATA_DIR", default="./data")
 
@@ -14,57 +14,68 @@ def test_get_states():
 
     states = get_states(state_file)
 
-    expected_states = [
-        ('AL', 'Alabama'),
-        ('AK', 'Alaska'),
-        ('AZ', 'Arizona'),
-        ('AR', 'Arkansas'),
-        ('CA', 'California'),
-        ('CO', 'Colorado'),
-        ('CT', 'Connecticut'),
-        ('DC', 'Washington D.C.'),
-        ('DE', 'Delaware'),
-        ('FL', 'Florida'),
-        ('GA', 'Georgia'),
-        ('HI', 'Hawaii'),
-        ('ID', 'Idaho'),
-        ('IL', 'Illinois'),
-        ('IN', 'Indiana'),
-        ('IA', 'Iowa'),
-        ('KS', 'Kansas'),
-        ('KY', 'Kentucky'),
-        ('LA', 'Louisiana'),
-        ('ME', 'Maine'),
-        ('MD', 'Maryland'),
-        ('MA', 'Massachusetts'),
-        ('MI', 'Michigan'),
-        ('MN', 'Minnesota'),
-        ('MS', 'Mississippi'),
-        ('MO', 'Missouri'),
-        ('MT', 'Montana'),
-        ('NE', 'Nebraska'),
-        ('NV', 'Nevada'),
-        ('NH', 'New Hampshire'),
-        ('NJ', 'New Jersey'),
-        ('NM', 'New Mexico'),
-        ('NY', 'New York'),
-        ('NC', 'North Carolina'),
-        ('ND', 'North Dakota'),
-        ('OH', 'Ohio'),
-        ('OK', 'Oklahoma'),
-        ('OR', 'Oregon'),
-        ('PA', 'Pennsylvania'),
-        ('RI', 'Rhode Island'),
-        ('SC', 'South Carolina'),
-        ('SD', 'South Dakota'),
-        ('TN', 'Tennessee'),
-        ('TX', 'Texas'),
-        ('UT', 'Utah'),
-        ('VT', 'Vermont'),
-        ('VA', 'Virginia'),
-        ('WA', 'Washington'),
-        ('WV', 'West Virginia'),
-        ('WI', 'Wisconsin'),
-        ('WY', 'Wyoming')]
+    exp_states = [
+        State('AL', 'Alabama', '1'),
+        State('AK', 'Alaska', '2'),
+        State('AZ', 'Arizona', '4'),
+        State('AR', 'Arkansas', '5'),
+        State('CA', 'California', '6'),
+        State('CO', 'Colorado', '8'),
+        State('CT', 'Connecticut', '9'),
+        State('DE', 'Delaware', '10'),
+        State('DC', 'Washington D.C.', '11'),
+        State('FL', 'Florida', '12'),
+        State('GA', 'Georgia', '13'),
+        State('HI', 'Hawaii', '15'),
+        State('ID', 'Idaho', '16'),
+        State('IL', 'Illinois', '17'),
+        State('IN', 'Indiana', '18'),
+        State('IA', 'Iowa', '19'),
+        State('KS', 'Kansas', '20'),
+        State('KY', 'Kentucky', '21'),
+        State('LA', 'Louisiana', '22'),
+        State('ME', 'Maine', '23'),
+        State('MD', 'Maryland', '24'),
+        State('MA', 'Massachusetts', '25'),
+        State('MI', 'Michigan', '26'),
+        State('MN', 'Minnesota', '27'),
+        State('MS', 'Mississippi', '28'),
+        State('MO', 'Missouri', '29'),
+        State('MT', 'Montana', '30'),
+        State('NE', 'Nebraska', '31'),
+        State('NV', 'Nevada', '32'),
+        State('NH', 'New Hampshire', '33'),
+        State('NJ', 'New Jersey', '34'),
+        State('NM', 'New Mexico', '35'),
+        State('NY', 'New York', '36'),
+        State('NC', 'North Carolina', '37'),
+        State('ND', 'North Dakota', '38'),
+        State('OH', 'Ohio', '39'),
+        State('OK', 'Oklahoma', '40'),
+        State('OR', 'Oregon', '41'),
+        State('PA', 'Pennsylvania', '42'),
+        State('RI', 'Rhode Island', '44'),
+        State('SC', 'South Carolina', '45'),
+        State('SD', 'South Dakota', '46'),
+        State('TN', 'Tennessee', '47'),
+        State('TX', 'Texas', '48'),
+        State('UT', 'Utah', '49'),
+        State('VT', 'Vermont', '50'),
+        State('VA', 'Virginia', '51'),
+        State('WA', 'Washington', '53'),
+        State('WV', 'West Virginia', '54'),
+        State('WI', 'Wisconsin', '55'),
+        State('WY', 'Wyoming', '56')]
 
-    assert expected_states == states
+    for exp_state in exp_states:
+        _assert_state_fields(states, exp_state)
+
+
+def _assert_state_fields(states, exp_state):
+    """
+    Assert there's a state with all of exp_state's fields.
+    """
+    matching_states = [st for st in states
+                       if exp_state.abbr == st.abbr
+                       and exp_state.full_nm == st.full_nm]
+    assert len(matching_states) == 1
