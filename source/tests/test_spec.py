@@ -22,6 +22,8 @@ def test_spec_from_yaml_str():
               func: mean
           row_specs:
             - cond: "col_2 == 1"
+          index:
+            shift: "1D"
       - "14": *NO_CHANGE
     '''
     spec = Spec.from_yaml_str(yaml_str)
@@ -33,6 +35,8 @@ def test_spec_from_yaml_str():
     assert api_0_spec.col_specs[0].func == 'mean'
 
     assert api_0_spec.row_specs[0].cond == 'col_2 == 1'
+
+    assert api_0_spec.index.shift == "1D"
 
     api_0_spec = [s for s in spec.api_specs if s.api_id == '14'][0]
     assert api_0_spec.freq is None

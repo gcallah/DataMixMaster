@@ -45,7 +45,8 @@ def test_transform_from_monthly_to_yearly():
                                ColSpec(col_nms=['val2'],
                                        func='min',
                                        type_='float64')],
-                    row_specs=[])
+                    row_specs=[],
+                    index=None)
 
     ds = transform(ds, api_spec)
 
@@ -93,7 +94,8 @@ def test_transform_from_yearly_to_monthly():
                     col_specs=[ColSpec(col_nms=col_nms,
                                        func='ffill',
                                        type_='float64')],
-                    row_specs=[])
+                    row_specs=[],
+                    index=None)
 
     ds = transform(ds, api_spec)
 
@@ -146,7 +148,8 @@ def test_downsample_origin():
                     col_specs=[ColSpec(col_nms=col_nms,
                                        func='mean',
                                        type_='float64')],
-                    row_specs=[])
+                    row_specs=[],
+                    index=None)
 
     origin = '2020-01-02'
     ds = transform(ds, api_spec, origin='2020-01-02')
@@ -190,7 +193,8 @@ def test_filter_by_start_date():
     api_spec = Mock(api_id=987654321,
                     col_specs=[],
                     row_specs=[],
-                    freq=None)
+                    freq=None,
+                    index=None)
 
     start = '2020-01-12'
     ds = transform(ds, api_spec, start=start)
@@ -241,7 +245,8 @@ def test_select_columns():
                     col_specs=[ColSpec(col_nms=['a', 'c'],
                                        func=None,
                                        type_=None)],
-                    row_specs=[])
+                    row_specs=[],
+                    index=None)
 
     ds = transform(ds, api_spec)
 
@@ -295,7 +300,8 @@ def test_rows_with_uncastible_data():
                                ColSpec(col_nms=['b'],
                                        func=None,
                                        type_='int64')],
-                    row_specs=[])
+                    row_specs=[],
+                    index=None)
 
     ds = transform(ds, api_spec)
 
@@ -313,6 +319,8 @@ def test_rows_with_uncastible_data():
 
 def test_row_filter():
     """
+    Test that we can filter rows for the condition where the column equals
+    a specified value.
     """
     index = pd.date_range(start='1/1/2020', periods=3, freq='1D')
     data = [['1', '2', '3'],
@@ -341,12 +349,63 @@ def test_row_filter():
     api_spec = Mock(api_id=987654321,
                     freq=None,
                     row_specs=[RowSpec(cond="b == '22'")],
-                    col_specs=[])
+                    col_specs=[],
+                    index=None)
 
     ds = transform(ds, api_spec)
 
     correct_index = pd.DatetimeIndex(['1/2/2020'])
     correct_data = [['11', '22', '33']]
+    correct_col_nms = ['a', 'b', 'c']
+
+    correct_df = pd.DataFrame(data=correct_data,
+                              index=correct_index,
+                              columns=correct_col_nms)
+
+    assert ds.data.equals(correct_df)
+
+
+def test_index_shift():
+    """
+    Test adjusting the index by a timedelta.
+    """
+    index = pd.date_range(start='1/1/2020', periods=3, freq='1D')
+    data = [['1', '2', '3'],
+            ['11', '22', '33'],
+            ['111', '222', '333']]
+
+    col_nms = ['a', 'b', 'c']
+
+    df = pd.DataFrame(data=data,
+                      index=index,
+                      columns=col_nms)
+
+    cols = [
+        Col(name='a'),
+        Col(name='b'),
+        Col(name='c')
+    ]
+
+    ds = DataSet(name='test',
+                 descr='test transform from monthly to yearly',
+                 dtype=TIME_SERIES,
+                 stype='1D',
+                 cols=cols,
+                 df=df)
+
+    api_spec = Mock(api_id=987654321,
+                    freq=None,
+                    row_specs=[],
+                    col_specs=[],
+                    index=Mock(shift='1D'))
+
+    ds = transform(ds, api_spec)
+
+    correct_index = pd.date_range(start='1/2/2020', periods=3, freq='1D')
+    correct_data = [['1', '2', '3'],
+                    ['11', '22', '33'],
+                    ['111', '222', '333']]
+
     correct_col_nms = ['a', 'b', 'c']
 
     correct_df = pd.DataFrame(data=correct_data,

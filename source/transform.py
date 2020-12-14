@@ -30,6 +30,8 @@ def transform(ds: DataSet,
     -------
     DataSet
     """
+    _shift_index(api_spec, ds)
+
     _select_rows(api_spec, ds)
 
     _transform_cols(api_spec, ds, origin)
@@ -37,6 +39,13 @@ def transform(ds: DataSet,
     _filter(ds, start)
 
     return ds
+
+
+def _shift_index(api_spec, ds):
+    if api_spec.index:
+        shift = api_spec.index.shift
+        ds.data.index = ds.data.index + pd.Timedelta(value=int(shift[0]),
+                                                     unit=shift[1])
 
 
 def _select_rows(api_spec, ds):
