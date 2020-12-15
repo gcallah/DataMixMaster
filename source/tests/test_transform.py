@@ -413,3 +413,57 @@ def test_index_shift():
                               columns=correct_col_nms)
 
     assert ds.data.equals(correct_df)
+
+
+def test_diff():
+    """
+    Test adjusting the index by a timedelta.
+    """
+    index = pd.date_range(start='1/1/2020', periods=3, freq='1D')
+    data = [[1, 2, 3],
+            [11, 22, 33],
+            [111, 222, 333]]
+
+    col_nms = ['a', 'b', 'c']
+
+    df = pd.DataFrame(data=data,
+                      index=index,
+                      columns=col_nms)
+
+    cols = [
+        Col(name='a'),
+        Col(name='b'),
+        Col(name='c')
+    ]
+
+    ds = DataSet(name='test',
+                 descr='test transform from monthly to yearly',
+                 dtype=TIME_SERIES,
+                 stype='1D',
+                 cols=cols,
+                 df=df)
+
+    api_spec = Mock(api_id=987654321,
+                    freq=None,
+                    row_specs=[],
+                    col_specs=[ColSpec(
+                        col_nms=['a', 'b', 'c'],
+                        func='diff',
+                        type_='Int64'
+                    )],
+                    index=None)
+
+    ds = transform(ds, api_spec)
+
+    correct_index = pd.date_range(start='1/1/2020', periods=3, freq='1D')
+    correct_data = [[pd.NA, pd.NA, pd.NA],
+                    [10, 20, 30],
+                    [100, 200, 300]]
+
+    correct_col_nms = ['a', 'b', 'c']
+
+    correct_df = pd.DataFrame(data=correct_data,
+                              index=correct_index,
+                              columns=correct_col_nms).astype('Int64')
+
+    assert ds.data.equals(correct_df)

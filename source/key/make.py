@@ -22,7 +22,7 @@ def make_pk(api: dict, df: pd.DataFrame) -> pd.DataFrame:
     """
     key_type = api.get(KEY_TYPE, DEF_KEY_TYPE)
     method = _KEY_TYPE_METHOD[key_type]
-    return _format(api, method(api, df))
+    return _format(api, method(api, df)).sort_index()
 
 
 def _discover(api: dict, df: pd.DataFrame) -> pd.DataFrame:

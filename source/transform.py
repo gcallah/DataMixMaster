@@ -10,6 +10,7 @@ FLOAT64 = 'float64'
 INT64 = 'int64'
 PANDAS_INT64 = 'Int64'
 COL_AXIS = 1
+DIFF = 'diff'
 
 
 def transform(ds: DataSet,
@@ -63,7 +64,7 @@ def _transform_cols(api_spec, ds, origin):
     if freq:
         _update_freq(col_specs, freq, ds, origin)
     else:
-        _select_columns(col_specs, ds)
+        _update_no_freq(col_specs, ds)
 
 
 def _prep_cols(col_specs, ds):
@@ -184,22 +185,50 @@ def _upsample(col_specs: List[ColSpec], ds: DataSet, freq: str):
     ds.cols = cols
 
 
-def _select_columns(col_specs: List[ColSpec],
+def _update_no_freq(col_specs: List[ColSpec],
                     ds: DataSet):
     """
-    Select columns for DataSet.
+    Select columns for DataSet or modify columns without modifying freq.
     """
     if not col_specs:
         # if no col specs, keep all columns
         return
 
-    col_nms = []
-    for col_spec in col_specs:
-        col_nms.extend(col_spec.col_nms)
+    col_funcs = dict()
+    for cs in col_specs:
+        col_funcs.update({nm: _prep_func(cs.func) for nm in cs.col_nms})
 
     ds.cols = [col for col in ds.cols
-               if col.name in col_nms]
-    ds.data = ds.data[col_nms]
+               if col.name in col_funcs]
+
+    # drop columns not specified in col_funcs
+    ds.data = ds.data[list(col_funcs)]
+
+    # apply
+    ds.data = ds.data.apply(multi_func(col_funcs))
+
+
+def multi_func(functions):
+    def f(col):
+        return functions.get(col.name)(col)
+    return f
+
+
+def _prep_func(func: str):
+    if func == DIFF:
+        return _diff
+    return func or _id
+
+
+def _id(x):
+    """
+    Identity function.
+    """
+    return x
+
+
+def _diff(series: pd.Series):
+    return series - series.shift(periods=1)
 
 
 def _filter(ds, start):
