@@ -1,5 +1,6 @@
 
 export DATA_DIR = ../data
+export HTML_TEMPLATES = ../frontend/templates
 
 FORCE:
 

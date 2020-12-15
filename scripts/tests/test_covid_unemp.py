@@ -1,7 +1,10 @@
 import os
 from pathlib import Path
 
-from scripts.covid_unemp import get_states, State
+from scripts.covid_unemp import (
+    _get_states, State, _get_includes,
+    HTML_TEMPLATES, HEAD, LOGO, MENU
+)
 
 DATA_DIR = os.getenv("DATA_DIR", default="./data")
 
@@ -12,7 +15,7 @@ def test_get_states():
     """
     state_file = Path(DATA_DIR) / 'states.csv'
 
-    states = get_states(state_file)
+    states = _get_states(state_file)
 
     exp_states = [
         State('AL', 'Alabama', '1'),
@@ -79,3 +82,14 @@ def _assert_state_fields(states, exp_state):
                        if exp_state.abbr == st.abbr
                        and exp_state.full_nm == st.full_nm]
     assert len(matching_states) == 1
+
+
+def test_includes():
+    """
+    Test that certain includes are given in the script.
+    """
+    includes = _get_includes(path=HTML_TEMPLATES)
+
+    assert HEAD in includes
+    assert LOGO in includes
+    assert MENU in includes

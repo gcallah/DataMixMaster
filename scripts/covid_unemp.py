@@ -6,13 +6,16 @@ from collections import namedtuple
 from http.client import OK
 from pathlib import Path
 
-from common.html_out import body, dropdown_div, link, drop_button
+from common.html_out import dropdown_div, link, drop_button
 from common.html_out import page_head, drop_items, metadata, html_doc
 from source.common import SUB_PROC_RESP_SEP
 from source.converters.converters import convert
 from source.data_set import DataSet
 from time import sleep
 
+HEAD = 'head'
+LOGO = 'logo'
+MENU = 'menu'
 
 PROJ_DIR = os.getenv("PROJ_DIR", default=".")
 SOURCE_DIR = os.getenv("SOURCE_DIR", default="./source")
@@ -36,14 +39,14 @@ def main():
     if len(sys.argv) >= 2:
         print(list(Path('scripts').iterdir()))
         state_file = Path('scripts') / sys.argv[1]
-    states = get_states(state_file)
+    states = _get_states(state_file)
 
-    write_index(states)
+    _write_index(states)
     for state in states:
-        fetch_for_state(state)
+        _fetch_for_state(state)
 
 
-def fetch_for_state(state):
+def _fetch_for_state(state):
     """
     Fetches for a state and writes html file.
     """
@@ -63,7 +66,7 @@ def fetch_for_state(state):
         return
 
     ds = DataSet.from_json(content)
-    incl_text = get_includes(HTML_TEMPLATES)
+    incl_text = _get_includes(HTML_TEMPLATES)
     f_ds = convert(ds=ds,
                    fmt='html',
                    page=True,
@@ -82,11 +85,11 @@ def fetch_for_state(state):
     sleep(2)
 
 
-def write_index(states):
+def _write_index(states):
     """
     Writes HTML page with a menu of states to choose from.
     """
-    incl_text = get_includes(HTML_TEMPLATES)
+    incl_text = _get_includes(HTML_TEMPLATES)
 
     head = metadata(incl_text["head"])
     body = _make_body(incl_text["logo"], incl_text["menu"], states)
@@ -96,7 +99,7 @@ def write_index(states):
     output_file.write_text(html)
 
 
-def get_includes(path):
+def _get_includes(path):
     """
     Read in all of our includes... this should go in html_out
     eventually!
@@ -142,7 +145,7 @@ def _get_env(state: State):
     return env
 
 
-def get_states(state_file):
+def _get_states(state_file):
     csv_reader = csv.reader(state_file.open())
     states = []
     for row in csv_reader:
