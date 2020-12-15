@@ -2,11 +2,10 @@
 Perform operations on a joined dataset.
 """
 from source.data_set import DataSet
+from source.spec import Spec
 
 
-def post_process(ds: DataSet,
-                 col_renames: dict = None,
-                 title: str = None) -> DataSet:
+def post_process(ds: DataSet, spec: Spec) -> DataSet:
     """
     Perform operations on a joined dataset.
 
@@ -21,13 +20,26 @@ def post_process(ds: DataSet,
     DataSet
     """
 
-    _rename_columns(ds, col_renames)
+    _format_columns(ds, spec.col_formats)
 
-    _rename_title(ds, title)
+    _rename_columns(ds, spec.col_renames)
+
+    _rename_title(ds, spec.title)
 
     _remove_nan_rows(ds)
 
     return ds
+
+
+def _format_columns(ds, col_formats: dict):
+    """
+    Apply string formatting to columns.
+    """
+    if not col_formats:
+        return
+
+    for col_nm, fmt in col_formats.items():
+        ds.data[col_nm] = ds.data[col_nm].map(lambda x: f'{x:{fmt}}')
 
 
 def _rename_columns(ds: DataSet,

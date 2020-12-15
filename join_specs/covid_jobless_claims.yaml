@@ -23,16 +23,18 @@ APIs:
       col_specs:
         - cols: [bg_posts]
           type: float64
-          func: diff
+          func: *NO_CHANGE
       index:
         shift: '1D'
 
 
 origin: '2020-02-01'
 start: '2020-02-01'
+col_formats:
+  bg_posts: ".1%"
 col_renames:
   new_case: "Covid Cases"
   new_death: "Covid Deaths"
   value: "Initial Jobless Claims"
-  bg_posts: "Week-to-Week Percent Change in Job Postings"
+  bg_posts: "Percent Change in Job Postings Compared to Jan 2020"
 title: '${full_state:TX} Covid Cases, Deaths, and Initial Unemployment Claims'

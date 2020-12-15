@@ -28,6 +28,6 @@ def fetch(spec: Spec) -> DataSet:
 
     ds = join(dss)
 
-    ds = post_process(ds, spec.col_renames, spec.title)
+    ds = post_process(ds, spec)
 
     return ds

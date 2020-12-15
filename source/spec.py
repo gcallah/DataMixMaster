@@ -13,6 +13,7 @@ from source.exceptions import FetchDataRequestException, \
 APIs = 'APIs'
 ORIGIN = 'origin'
 START = 'start'
+COL_FORMATS = 'col_formats'
 COL_RENAMES = 'col_renames'
 TITLE = 'title'
 
@@ -29,11 +30,18 @@ class Spec:
     will be transformed. If there is more than one api_spec, the results
     of all the DataSet transformations will be joined into a new DataSet.
     """
-    def __init__(self, api_specs, origin, start, col_renames, title):
+    def __init__(self,
+                 api_specs,
+                 origin=None,
+                 start=None,
+                 col_formats=None,
+                 col_renames=None,
+                 title=None):
         self.api_specs = [APISpec.from_dict(api_spec)
                           for api_spec in api_specs]
         self.origin = origin
         self.start = start
+        self.col_formats = col_formats
         self.col_renames = col_renames
         self.title = title
 
@@ -45,8 +53,10 @@ class Spec:
         origin = f'origin: {self.origin}\n'
         start = f'start_date: {self.start}\n'
         title = f'title: {self.title}\n'
+        col_formats = f'col_formats: {self.col_formats}\n'
+        col_renames = f'col_renames: {self.col_renames}\n'
 
-        return api_specs + origin + start + title
+        return api_specs + origin + start + col_formats + col_renames + title
 
     @classmethod
     def from_yaml_str(cls, yaml_str, **kwargs):
@@ -57,12 +67,14 @@ class Spec:
         api_specs = yaml_spec[APIs]
         origin = yaml_spec.get(ORIGIN)
         start = yaml_spec.get(START)
+        col_formats = yaml_spec.get(COL_FORMATS)
         col_renames = yaml_spec.get(COL_RENAMES)
         title = yaml_spec.get(TITLE)
 
         return cls(api_specs=api_specs,
                    origin=origin,
                    start=start,
+                   col_formats=col_formats,
                    col_renames=col_renames,
                    title=title)
 
@@ -73,11 +85,7 @@ class Spec:
         joined.
         """
         api_specs = [{api_id: None} for api_id in api_ids]
-        return cls(api_specs,
-                   origin=None,
-                   start=None,
-                   col_renames=None,
-                   title=None)
+        return cls(api_specs)
 
 
 class APISpec:
