@@ -10,7 +10,7 @@ from common.html_out import dropdown_div, link, drop_button
 from common.html_out import page_head, drop_items, metadata, html_doc
 from source.common import SUB_PROC_RESP_SEP
 from source.converters.converters import convert
-from source.data_set import DataSet
+from source.data_set import DataSet, DATA_DESCR
 from time import sleep
 
 HEAD = 'head'
@@ -26,6 +26,28 @@ HTML_TEMPLATES = os.getenv("HTML_TEMPLATES", default="./sfa/templates")
 
 STATE_FILE = sys.argv[1]
 
+NEW_NAME = "new_name"
+
+# The following structure serves one purpose: to add
+# custom data description in the Data Set's footnotes.
+STATE_COL_INFO = {
+    'new_case': {
+        NEW_NAME: "Covid Cases",
+        DATA_DESCR: "Sum of entries through the week prior."
+    },
+    'new_death': {
+        NEW_NAME: "Covid Deaths",
+        DATA_DESCR: "Sum of entries through the week prior."
+    },
+    'value': {
+        NEW_NAME: "Initial Jobless Claims",
+        DATA_DESCR: "unmodified"
+    },
+    'bg_posts': {
+        NEW_NAME: "Percent Change in Job Postings Compared to Jan 2020",
+        DATA_DESCR: "Added one day to the index."
+    }
+}
 
 State = namedtuple('State', ['abbr', 'full_nm', 'fips'])
 
@@ -82,6 +104,9 @@ def _fetch_for_state(state):
 
     ds = DataSet.from_json(content)
     incl_text = _get_includes()
+
+    ds = _set_custom_footnotes(ds, STATE_COL_INFO)
+
     f_ds = convert(ds=ds,
                    fmt='html',
                    page=True,
@@ -98,6 +123,15 @@ def _fetch_for_state(state):
 
     # slow down API calls so we don't hit API rate limits
     sleep(2)
+
+
+def _set_custom_footnotes(ds: DataSet, state_col_info):
+    for col in ds.cols:
+        info = state_col_info.get(col.name)
+        if info:
+            col.footnotes[DATA_DESCR] = info[DATA_DESCR]
+
+    return ds
 
 
 def _write_index(states):
@@ -157,6 +191,10 @@ def _get_env(state: State):
     env['series_id'] = f'{state.abbr}ICLAIMS'
     env['SPEC_FILE_NM'] = 'covid_jobless_claims.yaml'
     env['PYTHONPATH'] = PROJ_DIR
+
+    for col_nm in STATE_COL_INFO:
+        env[col_nm] = STATE_COL_INFO[col_nm][NEW_NAME]
+
     return env
 
 

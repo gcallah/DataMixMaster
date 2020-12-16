@@ -33,8 +33,8 @@ start: '2020-02-01'
 col_formats:
   bg_posts: ".1%"
 col_renames:
-  new_case: "Covid Cases"
-  new_death: "Covid Deaths"
-  value: "Initial Jobless Claims"
-  bg_posts: "Percent Change in Job Postings Compared to Jan 2020"
+  new_case: ${new_case:Covid Cases}
+  new_death: ${new_death:Covid Deaths}
+  value: ${value:Initial Jobless Claims}
+  bg_posts: ${bg_posts:Percent Change in Job Postings Compared to Jan 2020}
 title: '${full_state:TX} Covid Cases, Deaths, and Initial Unemployment Claims'
