@@ -1,12 +1,11 @@
 import os
 import sys
-import pandas as pd
 from pathlib import Path
 from unittest import mock
 
 from scripts.covid_unemp import (
     _get_states, State, _get_includes, HEAD, LOGO, MENU, _get_state_file,
-    SCRIPTS_DIR, _set_custom_footnotes
+    SCRIPTS_DIR, _set_custom_footnotes, NEW_NAME
 )
 from source.data_set import DataSet, Col, DATA_DESCR
 
@@ -121,7 +120,7 @@ def test_custom_footnotes():
             Col(name='b', footnotes={DATA_DESCR: "i will stay :) "})
         ]
     )
-    state_col_info = {'a': {DATA_DESCR: 'new name'}}
+    state_col_info = {'a': {NEW_NAME: 'a', DATA_DESCR: 'new name'}}
 
     ds = _set_custom_footnotes(ds, state_col_info)
     assert ds.cols[0].footnotes[DATA_DESCR] == 'new name'

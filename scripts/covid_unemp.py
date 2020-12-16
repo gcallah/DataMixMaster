@@ -33,19 +33,19 @@ NEW_NAME = "new_name"
 STATE_COL_INFO = {
     'new_case': {
         NEW_NAME: "Covid Cases",
-        DATA_DESCR: "Sum of entries through the week prior."
+        DATA_DESCR: ""
     },
     'new_death': {
         NEW_NAME: "Covid Deaths",
-        DATA_DESCR: "Sum of entries through the week prior."
+        DATA_DESCR: ""
     },
     'value': {
         NEW_NAME: "Initial Jobless Claims",
-        DATA_DESCR: "unmodified"
+        DATA_DESCR: ""
     },
     'bg_posts': {
         NEW_NAME: "Percent Change in Job Postings Compared to Jan 2020",
-        DATA_DESCR: "Added one day to the index."
+        DATA_DESCR: ""
     }
 }
 
@@ -126,10 +126,11 @@ def _fetch_for_state(state):
 
 
 def _set_custom_footnotes(ds: DataSet, state_col_info):
-    for col in ds.cols:
-        info = state_col_info.get(col.name)
-        if info:
-            col.footnotes[DATA_DESCR] = info[DATA_DESCR]
+    for c, info in state_col_info.items():
+        col = ds.get_col(info[NEW_NAME])
+        data_descr = info[DATA_DESCR]
+        if data_descr:
+            col.footnotes[DATA_DESCR] = data_descr
 
     return ds
 
