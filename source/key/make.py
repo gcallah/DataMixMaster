@@ -66,14 +66,13 @@ def _format(api: dict, df: pd.DataFrame) -> pd.DataFrame:
 
     df.index = df.index.rename(common_pk_nm)
 
-    _type_index(api.get(DTYPE), api.get(STYPE), df)
+    _type_index(api.get(DTYPE), df)
 
     return df
 
 
-def _type_index(dtype, stype, df):
+def _type_index(dtype, df):
     if dtype == TIME_SERIES:
         df.index = pd.to_datetime(df.index)
-        df.index = df.index.to_period(stype)
 
     return df

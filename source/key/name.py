@@ -6,8 +6,8 @@ This file is for getting a common name for the DataSet's primary key.
 import pandas as pd
 
 from source.common import (
-    TIME_SERIES, DAILY, MONTHLY, YEARLY, GEOGRAPHIC,
-    POSTAL_CODE, AGE
+    TIME_SERIES, DAY, END_MONTH, END_YEAR, GEOGRAPHIC,
+    POSTAL_CODE, AGE, BEG_MONTH, BEG_YEAR
 )
 
 DATE = 'date'
@@ -15,11 +15,13 @@ DATE = 'date'
 #  a dict mapping (dtype, stype) to the standard API primary key name
 #   for that dtype and stype
 _TYPE_TO_PRIMARY_KEY = {
-    (TIME_SERIES, DAILY): DATE,
-    (TIME_SERIES, MONTHLY): DATE,
-    (TIME_SERIES, YEARLY): DATE,
+    (TIME_SERIES, DAY): DATE,
+    (TIME_SERIES, BEG_MONTH): DATE,
+    (TIME_SERIES, END_MONTH): DATE,
+    (TIME_SERIES, BEG_YEAR): DATE,
+    (TIME_SERIES, END_YEAR): DATE,
     (GEOGRAPHIC, POSTAL_CODE): POSTAL_CODE,
-    (AGE, YEARLY): AGE
+    (AGE, END_YEAR): AGE
 }
 
 
@@ -41,7 +43,7 @@ def get_common_pk_nm(dtype: str, stype: str) -> str:
     """
 
     if dtype in (TIME_SERIES, AGE):
-        common_pk_nm = _TYPE_TO_PRIMARY_KEY[(dtype, stype[1])]
+        common_pk_nm = _TYPE_TO_PRIMARY_KEY[(dtype, stype[1:])]
     else:
         common_pk_nm = _TYPE_TO_PRIMARY_KEY[(dtype, stype)]
 

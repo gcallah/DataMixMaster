@@ -11,11 +11,11 @@ GEOGRAPHIC : str
 AGE : str
     A dtype.
 
-DAILY : str
+DAY : str
     A time series stype.
-MONTHLY : str
+END_MONTH : str
     A time series stype.
-YEARLY : str
+END_YEAR : str
     A time series stype.
 POSTAL_CODE : str
     A geographic stype. Also the standard primary key name for postal codes.
@@ -30,9 +30,11 @@ GEOGRAPHIC = 'geographic'
 AGE = 'age'
 
 # stypes
-DAILY = 'D'
-MONTHLY = 'M'
-YEARLY = 'Y'
+DAY = 'D'
+BEG_MONTH = 'MS'
+END_MONTH = 'M'
+BEG_YEAR = 'YS'
+END_YEAR = 'Y'
 POSTAL_CODE = 'postal code'
 
 # separates parts of subprocess response

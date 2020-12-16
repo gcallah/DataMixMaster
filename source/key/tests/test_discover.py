@@ -5,7 +5,7 @@ Tests for the discover.py file.
 
 import pandas as pd
 
-from source.common import TIME_SERIES, DAILY, GEOGRAPHIC, POSTAL_CODE
+from source.common import TIME_SERIES, DAY, GEOGRAPHIC, POSTAL_CODE
 from source.key.discover import PKDiscover
 
 
@@ -30,7 +30,7 @@ def test_time_series_daily_pk():
 
     df = PKDiscover(
         dtype=TIME_SERIES,
-        stype='1' + DAILY
+        stype='1' + DAY
     ).set_pk(df)
 
     assert df.index.equals(correct_index)
@@ -57,7 +57,7 @@ def test_time_series_every_other_day_pk():
 
     df = PKDiscover(
         dtype=TIME_SERIES,
-        stype='2' + DAILY
+        stype='2' + DAY
     ).set_pk(df)
 
     assert df.index.equals(correct_index)

@@ -8,8 +8,11 @@ from typing import List
 import pandas as pd
 
 from source.api import call, URL
-from source.common import TIME_SERIES, DAILY, MONTHLY, YEARLY, NAME, DESCR, \
-    DTYPE, STYPE, API_RESP_HDRS, OUR_HDRS, COLS, DATA, COL_TYPE
+from source.common import (
+    TIME_SERIES, DAY, END_MONTH, END_YEAR, NAME, DESCR,
+    DTYPE, STYPE, API_RESP_HDRS, OUR_HDRS, COLS, DATA, COL_TYPE, BEG_MONTH,
+    BEG_YEAR
+)
 from source.key.make import make_pk
 from source.response_parser import extract_df
 
@@ -29,9 +32,11 @@ DATA_DESCR = 'data description'
 DEF_JSON_ORIENT = 'index'
 
 TYPE_TO_DATE_FORMAT = {
-    (TIME_SERIES, DAILY): '%Y-%m-%d',
-    (TIME_SERIES, MONTHLY): '%Y-%m',
-    (TIME_SERIES, YEARLY): '%Y'
+    (TIME_SERIES, DAY): '%Y-%m-%d',
+    (TIME_SERIES, BEG_MONTH): '%Y-%m',
+    (TIME_SERIES, END_MONTH): '%Y-%m',
+    (TIME_SERIES, BEG_YEAR): '%Y',
+    (TIME_SERIES, END_YEAR): '%Y'
 }
 
 
@@ -211,7 +216,6 @@ class DataSet(object):
         df.index = df.index.astype('string')
         if dtype == TIME_SERIES:
             df.index = pd.to_datetime(df.index)
-            df.index = df.index.to_period(freq=stype)
 
         # TODO: the index doesn't get a name from the json
         # find and use the common primary key name for it
@@ -270,7 +274,7 @@ class DataSet(object):
         df = self.data.copy(deep=True)
 
         if self.dtype == TIME_SERIES:
-            date_format = TYPE_TO_DATE_FORMAT[(self.dtype, self.stype[1])]
+            date_format = TYPE_TO_DATE_FORMAT[(self.dtype, self.stype[1:])]
             df.index = df.index.strftime(date_format)
 
         json_str = df.to_json(orient=DEF_JSON_ORIENT)
@@ -284,7 +288,7 @@ class DataSet(object):
             Returns our DataSet's data as a csv-formatted string.
         """
         if self.dtype == TIME_SERIES:
-            date_format = TYPE_TO_DATE_FORMAT[(self.dtype, self.stype[1])]
+            date_format = TYPE_TO_DATE_FORMAT[(self.dtype, self.stype[1:])]
             self.data.index = self.data.index.strftime(date_format)
 
         return self.data.to_csv()

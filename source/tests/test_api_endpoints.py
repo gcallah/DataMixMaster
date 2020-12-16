@@ -171,7 +171,7 @@ def test_complex_join_post(client):
 
     APIs:
       - "0":
-          freq: 1Y
+          freq: 1YS
           col_specs:
             - cols: [value]
               type: float64

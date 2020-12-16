@@ -55,8 +55,8 @@ def test_multi_col_date():
 
     correct_df = df.copy().set_index(
         pd.date_range(
-            start='1/1/2020', periods=3, freq='1M'
-        ).to_period(freq='1M')
+            start='1/1/2020', periods=3, freq='1MS'
+        )
     )
 
     df = make_pk(api, df)
