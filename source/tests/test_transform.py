@@ -1,8 +1,8 @@
 # Copyright © 2020 API MixMaster LLC. All rights reserved.
-from unittest import skip
 from unittest.mock import Mock
 
 import pandas as pd
+import pytest
 
 from source.common import TIME_SERIES
 from source.data_set import DataSet, Col
@@ -61,7 +61,7 @@ def test_transform_from_monthly_to_yearly():
     assert ds.data.equals(correct_df)
 
 
-@skip
+@pytest.mark.skip()
 def test_transform_from_yearly_to_monthly():
     """
     Test transforming a yearly dataset that spans two years into

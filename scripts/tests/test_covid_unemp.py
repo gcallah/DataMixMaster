@@ -120,7 +120,11 @@ def test_custom_footnotes():
             Col(name='b', footnotes={DATA_DESCR: "i will stay :) "})
         ]
     )
-    state_col_info = {'a': {NEW_NAME: 'a', DATA_DESCR: 'new name'}}
+
+    # only the NEW_NAME needs to match the column name. The assumption is
+    # the footnotes are modified *after* the NEW_NAME is assigned to the
+    # column
+    state_col_info = {'c': {NEW_NAME: 'a', DATA_DESCR: 'new name'}}
 
     ds = _set_custom_footnotes(ds, state_col_info)
     assert ds.cols[0].footnotes[DATA_DESCR] == 'new name'
