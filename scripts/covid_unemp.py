@@ -6,7 +6,7 @@ from collections import namedtuple
 from http.client import OK
 from pathlib import Path
 
-from common.html_out import dropdown_div, link, drop_button
+from common.html_out import dropdown_div, link, drop_button, body
 from common.html_out import page_head, drop_items, metadata, html_doc
 from source.common import SUB_PROC_RESP_SEP
 from source.converters.converters import convert
@@ -167,12 +167,12 @@ def _get_includes():
 
 
 def _make_body(logo, menu, states):
-    body = logo
-    body += menu
-    body += page_head("Covid and Unemployment Data by State")
-    body += _state_links(states)
-    body = body(body)
-    return body
+    body_str = logo
+    body_str += menu
+    body_str += page_head("Covid and Unemployment Data by State")
+    body_str += _state_links(states)
+    body_str = body(body_str)
+    return body_str
 
 
 def _state_links(states):
