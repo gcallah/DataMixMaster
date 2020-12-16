@@ -63,7 +63,7 @@ def test_spec_from_yaml_str_with_params():
       - ${API_1}:
           freq: ${FREQ:2Y}
           col_specs:
-            - cols: [value]
+            - cols: [${COL:col 1}]
               type: ${TYPE}
               func: ${NO_VAL:mean}
       - "14": *NO_CHANGE
@@ -73,7 +73,7 @@ def test_spec_from_yaml_str_with_params():
 
     api_0_spec = [s for s in spec.api_specs if s.api_id == '999'][0]
     assert api_0_spec.freq == '1D'
-    assert api_0_spec.col_specs[0].col_nms == ['value']
+    assert api_0_spec.col_specs[0].col_nms == ['col 1']
     assert api_0_spec.col_specs[0].type_ is None
     assert api_0_spec.col_specs[0].func == 'mean'
 

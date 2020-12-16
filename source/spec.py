@@ -306,7 +306,7 @@ def _load_env_vars(yaml_str, **kwargs):
             f'${{{m}}}', kwargs.get(m, 'null')
         )
 
-    pattern = re.compile(r'''.*?\${(\w+):(['"]?\w+['"]?)}.*?''')
+    pattern = re.compile(r'''.*?\${(\w+):(['"]?(\w|\s)+['"]?)}.*?''')
     matches = pattern.findall(yaml_str)
     for m in matches:
         key = m[0]
