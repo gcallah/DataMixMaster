@@ -3,7 +3,7 @@ import pandas as pd
 
 from typing import List
 
-from source.data_set import DataSet, DATA_DESCR
+from source.data_set import DataSet
 from source.spec import APISpec, ColSpec
 
 FLOAT64 = 'float64'
@@ -11,6 +11,7 @@ INT64 = 'int64'
 PANDAS_INT64 = 'Int64'
 COL_AXIS = 1
 DIFF = 'diff'
+DEF_ORIGIN = 'start_day'
 
 
 def transform(ds: DataSet,
@@ -145,23 +146,20 @@ def _downsample(col_specs: List[ColSpec],
     """
     Resample a DataSet from a higher frequency to a lower frequency.
     """
-    converters = dict()
-    for col_spec in col_specs:
-        func = col_spec.func
-        col_nms = col_spec.col_nms
-        converters.update({col_nm: func for col_nm in col_nms})
+    cols = []
+    series = []
 
-    if origin:
-        ds.data = ds.data.resample(freq,
-                                   origin=origin).agg(converters)
-    else:
-        ds.data = ds.data.resample(freq).agg(converters)
+    for cs in col_specs:
+        for col_nm in cs.col_nms:
+            if not origin:
+                origin = DEF_ORIGIN
+            series.append(ds.data[col_nm].resample(
+                freq, origin=origin, closed=cs.closed).agg(cs.func))
 
-    ds.cols = [col for col in ds.cols if col.name in converters]
+        cols.extend([col for col in ds.cols if col.name in cs.col_nms])
 
-    for k, v in converters.items():
-        col = ds.get_col(k)
-        col.footnotes[DATA_DESCR] = v
+    ds.data = pd.concat(series, axis=COL_AXIS)
+    ds.cols = cols
 
 
 def _upsample(col_specs: List[ColSpec], ds: DataSet, freq: str):

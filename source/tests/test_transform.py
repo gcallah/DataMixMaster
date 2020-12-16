@@ -467,3 +467,52 @@ def test_diff():
                               columns=correct_col_nms).astype('Int64')
 
     assert ds.data.equals(correct_df)
+
+
+def test_downsample_closure():
+    """
+    Test that we can adjust which end interval will be closed as we downsample.
+    """
+    index = pd.date_range(start='1/1/2020', periods=15, freq='1D')
+    data = [1, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 3]
+
+    df = pd.DataFrame(index=index,
+                      data=data,
+                      columns=['a'])
+
+    cols = [
+        Col(name='a')
+    ]
+
+    ds = DataSet(name='test',
+                 descr='test transform from monthly to yearly',
+                 dtype=TIME_SERIES,
+                 stype='1D',
+                 cols=cols,
+                 df=df)
+
+    api_spec = Mock(api_id=987654321,
+                    freq='7D',
+                    row_specs=[],
+                    col_specs=[ColSpec(
+                        col_nms=['a'],
+                        func='sum',
+                        type_='Int64',
+                        closed='right'
+                    )],
+                    index=None)
+
+    ds = transform(ds, api_spec)
+
+    print(ds.data)
+
+    index = pd.date_range(start='12/25/2019', periods=3, freq='7D')
+    data = [1, 2, 3]
+    df = pd.DataFrame(index=index,
+                      data=data,
+                      columns=['a'],
+                      dtype='Int64')
+
+    print(df)
+
+    assert ds.data.equals(df)

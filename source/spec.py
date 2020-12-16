@@ -156,10 +156,11 @@ class ColSpec:
         The name of the function transforming the columns.
     """
 
-    def __init__(self, col_nms, func, type_):
+    def __init__(self, col_nms, func=None, type_=None, closed=None):
         self.col_nms = col_nms
         self.type_ = type_
         self.func = func
+        self.closed = closed
 
     def __str__(self):
         return f"col_nms=({str(self.col_nms)})" \
@@ -168,7 +169,7 @@ class ColSpec:
 
     @classmethod
     def from_dict(cls, d):
-        return cls(d["cols"], d["func"], d["type"])
+        return cls(d["cols"], d["func"], d["type"], d.get("closed"))
 
 
 class RowSpec:
