@@ -17,6 +17,7 @@ HEAD = 'head'
 LOGO = 'logo'
 MENU = 'menu'
 
+SCRIPTS_DIR = os.getenv("SCRIPTS_DIR", default=".")
 PROJ_DIR = os.getenv("PROJ_DIR", default=".")
 SOURCE_DIR = os.getenv("SOURCE_DIR", default="./source")
 OUTPUT_DIR = os.getenv("OUTPUT_DIR", default="./sfa/covid_unemp")
@@ -35,15 +36,29 @@ def main():
     But you can pass a file (in this dir) in from command line for testing.
     Then process each state to produce covid versus unemployment tables.
     """
-    state_file = Path(DATA_DIR) / STATE_FILE
-    if len(sys.argv) >= 2:
-        print(list(Path('scripts').iterdir()))
-        state_file = Path('scripts') / sys.argv[1]
+    state_file = _get_state_file()
+
     states = _get_states(state_file)
 
     _write_index(states)
+
     for state in states:
         _fetch_for_state(state)
+
+
+def _get_state_file():
+    """
+    Gets the state file.
+
+    Uses file name given in command line arguments, unless none is provided,
+    then we use a default.
+    """
+    state_file = Path(DATA_DIR) / STATE_FILE
+    if len(sys.argv) >= 2:
+        print(list(Path(SCRIPTS_DIR).iterdir()))
+        state_file = Path(SCRIPTS_DIR) / sys.argv[1]
+
+    return state_file
 
 
 def _fetch_for_state(state):
@@ -66,13 +81,13 @@ def _fetch_for_state(state):
         return
 
     ds = DataSet.from_json(content)
-    incl_text = _get_includes(HTML_TEMPLATES)
+    incl_text = _get_includes()
     f_ds = convert(ds=ds,
                    fmt='html',
                    page=True,
-                   head=incl_text["head"],
-                   logo=incl_text["logo"],
-                   menu=incl_text["menu"])
+                   head=incl_text[HEAD],
+                   logo=incl_text[LOGO],
+                   menu=incl_text[MENU])
 
     output_dir = Path(OUTPUT_DIR)
     if not os.path.isdir(output_dir):
@@ -89,31 +104,31 @@ def _write_index(states):
     """
     Writes HTML page with a menu of states to choose from.
     """
-    incl_text = _get_includes(HTML_TEMPLATES)
+    incl_text = _get_includes()
 
-    head = metadata(incl_text["head"])
-    body = _make_body(incl_text["logo"], incl_text["menu"], states)
+    head = metadata(incl_text[HEAD])
+    body = _make_body(incl_text[LOGO], incl_text[MENU], states)
     html = html_doc(head + body)
 
     output_file = Path(OUTPUT_DIR) / 'index.html'
     output_file.write_text(html)
 
 
-def _get_includes(path):
+def _get_includes():
     """
     Read in all of our includes... this should go in html_out
     eventually!
     Return the text of all of them in dict.
     """
-    incl_path = Path(path)
+    incl_path = Path(HTML_TEMPLATES)
     head_path = incl_path / 'head.txt'
     logo_path = incl_path / 'logo.txt'
     menu_path = incl_path / 'menu.txt'
 
     incl_texts = dict()
-    incl_texts["head"] = '\n' + head_path.read_text() + '\n'
-    incl_texts["logo"] = '\n' + logo_path.read_text() + '\n'
-    incl_texts["menu"] = '\n' + menu_path.read_text() + '\n'
+    incl_texts[HEAD] = '\n' + head_path.read_text() + '\n'
+    incl_texts[LOGO] = '\n' + logo_path.read_text() + '\n'
+    incl_texts[MENU] = '\n' + menu_path.read_text() + '\n'
     return incl_texts
 
 

@@ -14,5 +14,6 @@ export SOURCE_DIR=${SOURCE_DIR:-"$PROJ_DIR/source"}
 export OUTPUT_DIR=${OUTPUT_DIR:-"$PROJ_DIR/sfa/covid_unemp"}
 export CSS_DIR=${CSS_DIR:-"/static/css"}
 export HTML_TEMPLATES=${HTML_TEMPLATES:-"$PROJ_DIR/sfa/templates"}
+export SCRIPTS_DIR=${SCRIPTS_DIR:-"$PROJ_DIR/scripts"}
 
 python3 "$PROJ_DIR/scripts/covid_unemp.py" "$DATA_DIR/$1"

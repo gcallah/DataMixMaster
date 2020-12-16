@@ -1,9 +1,11 @@
 import os
+import sys
 from pathlib import Path
+from unittest import mock
 
 from scripts.covid_unemp import (
-    _get_states, State, _get_includes,
-    HTML_TEMPLATES, HEAD, LOGO, MENU
+    _get_states, State, _get_includes, HEAD, LOGO, MENU, _get_state_file,
+    SCRIPTS_DIR, STATE_FILE
 )
 
 DATA_DIR = os.getenv("DATA_DIR", default="./data")
@@ -88,8 +90,21 @@ def test_includes():
     """
     Test that certain includes are given in the script.
     """
-    includes = _get_includes(path=HTML_TEMPLATES)
+    includes = _get_includes()
 
     assert HEAD in includes
     assert LOGO in includes
     assert MENU in includes
+
+
+def test_get_state_file():
+    """
+    Test that we can get the state file.
+    """
+    file_nm = 'states.csv'
+    exp_state_file = Path(SCRIPTS_DIR) / file_nm
+
+    with mock.patch.object(sys, 'argv', ['covid_unemp.py', file_nm]):
+        state_file = _get_state_file()
+
+    assert state_file == exp_state_file
