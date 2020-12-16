@@ -125,3 +125,4 @@ def test_custom_footnotes():
 
     ds = _set_custom_footnotes(ds, state_col_info)
     assert ds.cols[0].footnotes[DATA_DESCR] == 'new name'
+    assert ds.cols[1].footnotes[DATA_DESCR] == 'i will stay :) '
