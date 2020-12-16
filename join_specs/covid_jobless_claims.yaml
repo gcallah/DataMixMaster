@@ -10,6 +10,8 @@ APIs:
         - cols: [new_case, new_death]
           type: Int64
           func: sum
+          closed: right
+          label: right
   - "38":
       freq: *NO_CHANGE
       col_specs:

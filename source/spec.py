@@ -154,22 +154,35 @@ class ColSpec:
         applied.
     func : str
         The name of the function transforming the columns.
+    closed : str
+        Determines which end of a resampling interval will be closed.
+    label : str
+        Determines which end of a resampling interval will serve as the index
+        label.
     """
 
-    def __init__(self, col_nms, func=None, type_=None, closed=None):
+    def __init__(self, col_nms, func=None, type_=None, closed=None,
+                 label=None):
         self.col_nms = col_nms
         self.type_ = type_
         self.func = func
         self.closed = closed
+        self.label = label
 
     def __str__(self):
         return f"col_nms=({str(self.col_nms)})" \
                f" type_=({self.type_ if self.type_ else 'None'})" \
-               f" func=({self.func if self.func else 'None'})"
+               f" func=({self.func if self.func else 'None'})" \
+               f" closed=({self.closed})" \
+               f" label=({self.label})"
 
     @classmethod
     def from_dict(cls, d):
-        return cls(d["cols"], d["func"], d["type"], d.get("closed"))
+        return cls(d["cols"],
+                   d["func"],
+                   d["type"],
+                   d.get("closed"),
+                   d.get("label"))
 
 
 class RowSpec:

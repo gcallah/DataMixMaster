@@ -153,8 +153,13 @@ def _downsample(col_specs: List[ColSpec],
         for col_nm in cs.col_nms:
             if not origin:
                 origin = DEF_ORIGIN
+
             series.append(ds.data[col_nm].resample(
-                freq, origin=origin, closed=cs.closed).agg(cs.func))
+                freq,
+                origin=origin,
+                label=cs.label,
+                closed=cs.closed
+            ).agg(cs.func))
 
         cols.extend([col for col in ds.cols if col.name in cs.col_nms])
 

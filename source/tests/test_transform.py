@@ -513,3 +513,50 @@ def test_downsample_closure():
                               dtype='Int64')
 
     assert ds.data.equals(correct_df)
+
+
+def test_downsample_label():
+    """
+    Test that we can adjust which end of the interval will be serve to label
+    the index.
+    """
+    index = pd.date_range(start='1/1/2020', periods=15, freq='1D')
+    data = [1, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 3]
+
+    df = pd.DataFrame(index=index,
+                      data=data,
+                      columns=['a'])
+
+    cols = [
+        Col(name='a')
+    ]
+
+    ds = DataSet(name='test',
+                 descr='test transform from monthly to yearly',
+                 dtype=TIME_SERIES,
+                 stype='1D',
+                 cols=cols,
+                 df=df)
+
+    api_spec = Mock(api_id=987654321,
+                    freq='7D',
+                    row_specs=[],
+                    col_specs=[ColSpec(
+                        col_nms=['a'],
+                        func='sum',
+                        type_='Int64',
+                        closed='right',
+                        label='right'
+                    )],
+                    index=None)
+
+    ds = transform(ds, api_spec)
+
+    index = pd.date_range(start='01/01/2020', periods=3, freq='7D')
+    data = [1, 2, 3]
+    correct_df = pd.DataFrame(index=index,
+                              data=data,
+                              columns=['a'],
+                              dtype='Int64')
+
+    assert ds.data.equals(correct_df)
