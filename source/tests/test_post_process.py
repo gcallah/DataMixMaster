@@ -79,13 +79,16 @@ def test_remove_nan_rows():
     Test that we remove the head and tail rows with NaN entries
     when post-processing.
     """
-    index = pd.date_range(start='1/1/2020', periods=3, freq='1D')
+    index = pd.date_range(start='1/1/2020', periods=6, freq='1D')
 
     # make entries floats because pandas will convert the columns with NaNs
     # to floats anyway
     data = [[1., np.nan, 3.],
             [11., 22., np.nan],
-            [np.nan, 222., 333.]]
+            [111., 222., 333.],
+            [1111., 2222., 3333.],
+            [11111., np.nan, 33333.],
+            [np.nan, 222222., 333333.]]
     col_nms = ['a', 'b', 'c']
 
     df = pd.DataFrame(data=data,
@@ -105,7 +108,10 @@ def test_remove_nan_rows():
     spec = Spec(api_specs=[])
     ds = post_process(ds, spec)
 
-    correct_df = df.copy()[1:-1]
+    correct_df = df.copy()[2:-2]
+
+    print(ds.data)
+    print(correct_df)
 
     assert ds.data.equals(correct_df)
 

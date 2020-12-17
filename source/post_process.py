@@ -1,6 +1,8 @@
 """
 Perform operations on a joined dataset.
 """
+import pandas as pd
+
 from source.data_set import DataSet
 from source.spec import Spec
 
@@ -70,10 +72,20 @@ def _remove_nan_rows(ds: DataSet):
     """
     Remove rows with NaN entries.
     """
-    head_row = ds.data.head(1)
-    if head_row.isnull().values.any():
-        ds.data = ds.data.drop(head_row.index)
+    ds.data = _remove_nan_from_top(ds.data)
+    ds.data = _remove_nan_from_bottom(ds.data)
 
-    tail_row = ds.data.tail(1)
-    if tail_row.isnull().values.any():
-        ds.data = ds.data.drop(tail_row.index)
+
+def _remove_nan_from_top(df: pd.DataFrame) -> pd.DataFrame:
+    for index, row in df.iterrows():
+        if row.isnull().values.any():
+            df = df.drop(index)
+            continue
+
+        return df
+
+
+def _remove_nan_from_bottom(df: pd.DataFrame) -> pd.DataFrame:
+    reversed_df = df[::-1]
+    reversed_df = _remove_nan_from_top(reversed_df)
+    return reversed_df[::-1]
