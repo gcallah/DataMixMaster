@@ -120,7 +120,8 @@ class HTMLFormatter(object):
         """
         txt = ""
         for index, row in self.ds.data.iterrows():
-            date_format = TYPE_TO_DATE_FORMAT[(self.ds.dtype, self.ds.stype[1:])]
+            date_format = TYPE_TO_DATE_FORMAT[(self.ds.dtype,
+                                               self.ds.stype[1:])]
             index = index.strftime(date_format)
             index = html.escape(str(index))
             trow = th(index)
