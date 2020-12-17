@@ -6,7 +6,9 @@ from collections import namedtuple
 from http.client import OK
 from pathlib import Path
 
-from common.html_out import dropdown_div, link, drop_button, body
+from common.html_out import (
+    dropdown_div, link, drop_button, body, download
+)
 from common.html_out import page_head, drop_items, metadata, html_doc
 from source.common import SUB_PROC_RESP_SEP
 from source.converters.converters import convert
@@ -16,6 +18,7 @@ from time import sleep
 HEAD = 'head'
 LOGO = 'logo'
 MENU = 'menu'
+DOWNLOAD = 'download'
 
 SCRIPTS_DIR = os.getenv("SCRIPTS_DIR", default=".")
 PROJ_DIR = os.getenv("PROJ_DIR", default=".")
@@ -107,22 +110,29 @@ def _fetch_for_state(state):
 
     ds = _set_custom_footnotes(ds, STATE_COL_INFO)
 
-    f_ds = convert(ds=ds,
-                   fmt='html',
-                   page=True,
-                   head=incl_text[HEAD],
-                   logo=incl_text[LOGO],
-                   menu=incl_text[MENU])
-
-    output_dir = Path(OUTPUT_DIR)
-    if not os.path.isdir(output_dir):
-        os.mkdir(output_dir)
-
-    output_file = output_dir / f'{state.abbr}.html'
-    output_file.write_text(f_ds)
+    _write_state(ds, incl_text, state, 'html')
+    _write_state(ds, incl_text, state, 'csv')
 
     # slow down API calls so we don't hit API rate limits
     sleep(2)
+
+
+def _write_state(ds, incl_text, state, fmt):
+    output_dir = Path(OUTPUT_DIR)
+    output_file = output_dir / f'{state.abbr}.{fmt}'
+
+    f_ds = convert(ds=ds,
+                   fmt=fmt,
+                   page=True,
+                   head=incl_text[HEAD],
+                   logo=incl_text[LOGO],
+                   menu=incl_text[MENU],
+                   download_btn=download('download csv', f'{state.abbr}.csv'))
+
+    if not os.path.isdir(output_dir):
+        os.mkdir(output_dir)
+
+    output_file.write_text(f_ds)
 
 
 def _set_custom_footnotes(ds: DataSet, state_col_info):
@@ -133,6 +143,10 @@ def _set_custom_footnotes(ds: DataSet, state_col_info):
             col.footnotes[DATA_DESCR] = data_descr
 
     return ds
+
+
+def _link_to_csv():
+    return
 
 
 def _write_index(states):

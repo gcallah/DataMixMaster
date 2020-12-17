@@ -87,6 +87,13 @@ def drop_items(text, attrs=None):
                     attrs=_add_attr(CLASS, DROP_ITEMS_CLS, attrs))
 
 
+def button(text, attrs=None):
+    """
+
+    """
+    return tag_wrap(BUTTON, text, attrs=attrs)
+
+
 def drop_button(text, attrs=None):
     """
     Our standard dropdown button.
@@ -100,6 +107,24 @@ def link(text, dest, attrs=None):
     Create an HTML link around `text` heading to `dest`.
     """
     return tag_wrap(A, text, attrs=_add_attr(HREF, dest, attrs))
+
+
+def download(text, file, attrs=None):
+    """
+    Create a button to download a file.
+
+    Parameters
+    ----------
+    text : str
+        The button's text.
+    file : str
+        Path to the button.
+    attrs : dict
+        Additional download button link attributes.
+    """
+    return tag_wrap(A,
+                    button(text, attrs=dict(type='button')),
+                    attrs=_add_attr(HREF, file, attrs))
 
 
 def dropdown_div(text, attrs=None):

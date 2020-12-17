@@ -3,9 +3,11 @@ This is the test suite for html.py.
 """
 
 from unittest import TestCase
-from common.html_out import par, tag_wrap, open_tag, th, TH, TABLE, table, \
-    THEAD, thead, TBODY, BODY, body, tbody, HTML_TAG, html_doc, metadata, HEAD, \
-    STYLE, style
+from common.html_out import (
+    par, tag_wrap, open_tag, th, TH, TABLE, table,
+    THEAD, thead, TBODY, BODY, body, tbody, HTML_TAG, html_doc, metadata, HEAD,
+    STYLE, style, download, A
+)
 from common.html_out import close_tag, PAR, td, TD, dropdown_div
 from common.html_out import DROPDOWN_CLS, HREF, link, _add_attr, CLASS
 from common.html_out import drop_button, BUTTON, DROPDOWN_BTN_CLS
@@ -182,4 +184,12 @@ class HTMLTestCase(TestCase):
         print(ret)
         self.assertIn(CLASS, ret)
         self.assertIn(close_tag(PAR), ret)
+
+    def test_csv_button(self):
+        ret = download(HELLO, HELLO)
+        print(ret)
+        self.assertIn(A, ret)
+        self.assertIn(HREF, ret)
+        self.assertIn(BUTTON, ret)
+
 

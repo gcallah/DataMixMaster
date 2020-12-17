@@ -51,6 +51,7 @@ class HTMLFormatter(object):
         self.menu = kwargs.get('menu', '')
         self.head = kwargs.get('head', '')
         self.css_path = kwargs.get('css_path', None)
+        self.download_btn = kwargs.get('download_btn', '')
 
     def format(self) -> str:
         """
@@ -144,7 +145,11 @@ class HTMLFormatter(object):
         fnote_text = self._build_fnote_text()
 
         head = self._build_head()
-        bdy = body(self.logo + self.menu + table_w_header + fnote_text)
+        bdy = body(self.logo
+                   + self.menu
+                   + table_w_header
+                   + self.download_btn
+                   + fnote_text)
 
         self.full_page = html_doc(head + bdy)
 

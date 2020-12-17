@@ -61,7 +61,7 @@ def test_transform_from_monthly_to_yearly():
     assert ds.data.equals(correct_df)
 
 
-@pytest.mark.skip()
+@pytest.mark.skip("Expected behavior for the AQL query needs definition.")
 def test_transform_from_yearly_to_monthly():
     """
     Test transforming a yearly dataset that spans two years into
