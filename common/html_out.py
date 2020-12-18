@@ -126,7 +126,7 @@ def download(text, file, attrs=None):
     attrs : dict
         Additional download button link attributes.
     """
-    attrs = _add_attr(DOWNLOAD, None, attrs)
+    attrs = _add_attr(DOWNLOAD, file, attrs)
     attrs = _add_attr(HREF, file, attrs)
     return tag_wrap(A,
                     button(text, attrs={TYPE: BUTTON_TYPE,

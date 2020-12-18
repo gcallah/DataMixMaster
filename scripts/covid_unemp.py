@@ -127,7 +127,7 @@ def _write_state(ds, incl_text, state, fmt):
                    head=incl_text[HEAD],
                    logo=incl_text[LOGO],
                    menu=incl_text[MENU],
-                   download_btn=download('download csv', f'{state.abbr}.csv'))
+                   download_btn=download('Download CSV', f'{state.abbr}.csv'))
 
     if not os.path.isdir(output_dir):
         os.mkdir(output_dir)

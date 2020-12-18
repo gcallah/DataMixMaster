@@ -334,9 +334,9 @@ span.frac > span {display: none;}
 .dropdown:hover .dropbtn {background-color: #aad;}
 
 .download {
-  background-color: #c8102E;
+  background-color: #cbe;
   border: none;
-  color: white;
+  color: #933;
   padding: 12px 30px;
   cursor: pointer;
   font-size: 20px;
