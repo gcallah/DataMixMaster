@@ -24,6 +24,7 @@ BUTTON = 'button'
 DROPDOWN_CLS = 'dropdown'
 DROPDOWN_BTN_CLS = 'dropbtn'
 DROP_ITEMS_CLS = 'dropdown-content'
+DOWNLOAD = 'download'
 
 
 def _add_attr(attr, val, attrs):
@@ -122,9 +123,11 @@ def download(text, file, attrs=None):
     attrs : dict
         Additional download button link attributes.
     """
+    attrs = _add_attr(DOWNLOAD, None, attrs)
+    attrs = _add_attr(HREF, file, attrs)
     return tag_wrap(A,
-                    button(text, attrs=dict(type='button', download=None)),
-                    attrs=_add_attr(HREF, file, attrs))
+                    button(text, attrs=dict(type='button')),
+                    attrs=attrs)
 
 
 def dropdown_div(text, attrs=None):
