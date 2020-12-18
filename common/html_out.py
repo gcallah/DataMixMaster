@@ -21,10 +21,13 @@ HREF = 'href'
 H1 = 'h1'
 CLASS = 'class'
 BUTTON = 'button'
+BUTTON_TYPE = 'button'
 DROPDOWN_CLS = 'dropdown'
 DROPDOWN_BTN_CLS = 'dropbtn'
 DROP_ITEMS_CLS = 'dropdown-content'
 DOWNLOAD = 'download'
+DOWNLOAD_CLASS = 'download'
+TYPE = 'type'
 
 
 def _add_attr(attr, val, attrs):
@@ -126,7 +129,8 @@ def download(text, file, attrs=None):
     attrs = _add_attr(DOWNLOAD, None, attrs)
     attrs = _add_attr(HREF, file, attrs)
     return tag_wrap(A,
-                    button(text, attrs=dict(type='button')),
+                    button(text, attrs={TYPE: BUTTON_TYPE,
+                                        CLASS: DOWNLOAD_CLASS}),
                     attrs=attrs)
 
 

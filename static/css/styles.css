@@ -9,7 +9,6 @@ body {
 
 a:link {
     color: #acf;
-    margin: .4em 2.5em .4em 2.5em;
 }
 
 a:visited {
@@ -333,3 +332,16 @@ span.frac > span {display: none;}
 .dropdown:hover .dropdown-content {display: block;}
 
 .dropdown:hover .dropbtn {background-color: #aad;}
+
+.download {
+  background-color: #c8102E;
+  border: none;
+  color: white;
+  padding: 12px 30px;
+  cursor: pointer;
+  font-size: 20px;
+  margin: .4em 2.5em .4em 2.5em;
+}
+
+.download a {margin: .4em 2.5em .4em 2.5em;}
+.download a:hover {color: #cbf}
