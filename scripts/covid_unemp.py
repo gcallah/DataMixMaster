@@ -145,10 +145,6 @@ def _set_custom_footnotes(ds: DataSet, state_col_info):
     return ds
 
 
-def _link_to_csv():
-    return
-
-
 def _write_index(states):
     """
     Writes HTML page with a menu of states to choose from.

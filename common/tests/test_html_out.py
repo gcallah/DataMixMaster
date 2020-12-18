@@ -12,6 +12,7 @@ from common.html_out import close_tag, PAR, td, TD, dropdown_div
 from common.html_out import DROPDOWN_CLS, HREF, link, _add_attr, CLASS
 from common.html_out import drop_button, BUTTON, DROPDOWN_BTN_CLS
 from common.html_out import drop_items, page_head
+from scripts.covid_unemp import DOWNLOAD
 
 HELLO = "Hello world!"
 TEST_TAG = "test"
@@ -178,18 +179,24 @@ class HTMLTestCase(TestCase):
         self.assertIn(close_tag(TH), ret)
 
     def test_par_w_attrs(self):
-        attrs = {CLASS: "normal"}
+        attrs = {CLASS: "normal",
+                 DOWNLOAD: None}
+
         ret = par(HELLO, attrs=attrs)
+
         # a print so we can eyeball the tag!
         print(ret)
         self.assertIn(CLASS, ret)
+        self.assertIn(CLASS, ret)
+        self.assertNotIn("None", ret)
         self.assertIn(close_tag(PAR), ret)
 
-    def test_csv_button(self):
+    def test_download(self):
         ret = download(HELLO, HELLO)
         print(ret)
         self.assertIn(A, ret)
         self.assertIn(HREF, ret)
         self.assertIn(BUTTON, ret)
+        self.assertIn(DOWNLOAD, ret)
 
 

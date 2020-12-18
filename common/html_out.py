@@ -123,7 +123,7 @@ def download(text, file, attrs=None):
         Additional download button link attributes.
     """
     return tag_wrap(A,
-                    button(text, attrs=dict(type='button')),
+                    button(text, attrs=dict(type='button', download=None)),
                     attrs=_add_attr(HREF, file, attrs))
 
 
@@ -181,12 +181,22 @@ def attrs_to_str(attrs):
     """
     Add arbitrary attributes to a tag. If there are none,
     return an empty string.
+
+    Attributes
+    ----------
+    attrs : str
+        Attributes are added to the tag in the form "<key>=<value> ".
+        If attribute value is None, only "<key> " is added to the tag.
     """
     if attrs is None:
         return ''
+
     attr_str = ' '
     for k, v in attrs.items():
-        attr_str += f'{k}="{v}" '
+        if v:
+            attr_str += f'{k}="{v}" '
+        else:
+            attr_str += f'{k} '
     return attr_str
 
 
