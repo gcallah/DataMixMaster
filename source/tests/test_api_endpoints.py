@@ -7,6 +7,7 @@ This file contains the tests for our app's endpoints.
 import yaml
 from http.client import OK, NOT_FOUND, FORBIDDEN
 
+from source.api import get_api
 from source.api_endpoints import ENDPOINT_STR
 from source.data_set import FOOTNOTES
 from source.common import NAME, DESCR, DTYPE, STYPE, API_RESP_HDRS, OUR_HDRS, \
@@ -92,6 +93,19 @@ def test_api_fields(client):
     for col_json in resp_json[COLS]:
         for field in col_fields:
             assert field in col_json
+
+
+def test_default_title(client):
+    """
+    Test that if no title is explicitly given, we default the DataSet's name
+    to the API's name.
+    """
+    api = get_api('15')
+    resp = client.get('/fetch_data?api_ids=15')
+
+    resp_json = resp.json
+
+    assert resp_json[NAME] == api[NAME]
 
 
 def test_change_api_ds_title(client):
