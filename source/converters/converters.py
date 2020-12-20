@@ -8,11 +8,9 @@ Attributes
 JSON : str
     The JSON DataSet format.
 CSV : str
-    The CSV
-
-CONVERTERS : dict
-    Maps conversion formats to methods that convert a DataSet into that format.
-    All methods take one argument only: the DataSet to be converted.
+    The CSV DataSet format.
+HTML:
+    The HTML DataSet format.
 """
 from source.data_set import DataSet
 from source.converters.html_conv import HTMLFormatter

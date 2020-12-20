@@ -1,4 +1,5 @@
-# Top level makefile for OOP course.
+# Copyright © 2020 API MixMaster LLC. All rights reserved.
+
 export TEMPLATE_DIR = templates
 PTML_DIR = html_src
 UTILS_DIR = utils

@@ -1,3 +1,4 @@
+# Copyright © 2020 API MixMaster LLC. All rights reserved.
 """
 html_out.py
 This module contains code to output html. It helps us create the

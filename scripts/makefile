@@ -1,3 +1,4 @@
+# Copyright © 2020 API MixMaster LLC. All rights reserved.
 
 export DATA_DIR = ../data
 export HTML_TEMPLATES = ../frontend/templates

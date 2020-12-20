@@ -1,3 +1,5 @@
+# Copyright © 2020 API MixMaster LLC. All rights reserved.
+
 # just a dummy ignore we can change if we need to add somefin'
 export ignores="FOO"
 

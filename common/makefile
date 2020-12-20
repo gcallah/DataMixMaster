@@ -1,3 +1,4 @@
+# Copyright © 2020 API MixMaster LLC. All rights reserved.
 TESTDIR = tests
 PYLINT = flake8
 PYLINTFLAGS = --exclude=__main__.py
