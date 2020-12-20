@@ -12,13 +12,17 @@ from requests.models import Response
 from source.exceptions import APINotFoundException, InactiveAPIException
 from source.api_db import get_APIs
 
+# our API fields
+ACTIVE = 'active'
 METHOD = 'method'
-GET = 'GET'
 HEADERS = 'headers'
 PAYLOAD = 'payload'
 PARAMS = 'params'
 URL = 'url'
-VARIABLE_PARAMS = 'variable_params'
+VAR_PARAMS = 'variable_params'
+
+# other constants
+GET = 'GET'
 
 
 def call(api_id: str) -> Tuple[dict, Response]:
@@ -38,14 +42,11 @@ def call(api_id: str) -> Tuple[dict, Response]:
     """
     api = get_api(api_id)
 
-    _substitute_variable_params(api)
-
-    method = api.get(METHOD, GET)
-    url = bld_url(api)
-    headers = api.get(HEADERS)
-    data = json.dumps(api.get(PAYLOAD))
-
-    return api, requests.request(method, url, headers=headers, data=data)
+    return api, requests.request(
+        method=api.get(METHOD, GET),
+        url=_bld_url(api),
+        headers=api.get(HEADERS),
+        data=json.dumps(api.get(PAYLOAD)))
 
 
 def get_api(api_id: str) -> dict:
@@ -63,26 +64,24 @@ def get_api(api_id: str) -> dict:
         The API object from the DB.
     """
     api = get_APIs().get(api_id)
-    if not api:
-        raise APINotFoundException(f"No API found with id = {api_id}.")
-    if not api['active']:
-        raise InactiveAPIException(f"API (id = {api_id}) is not active.")
+
+    _validate_API(api, api_id)
+
     return api
 
 
-def _substitute_variable_params(api):
+def _validate_API(api: dict, api_id: str):
     """
-    Substitute variable_params and insert them into the api params.
+    Validate that this API exists and is active.
     """
-    for key in api.get(VARIABLE_PARAMS, []):
-        default = api[VARIABLE_PARAMS][key]
-        val = get_prop(key, default)
-        if PARAMS not in api:
-            api[PARAMS] = dict()
-        api[PARAMS][key] = val
+    if not api:
+        raise APINotFoundException(f"No API found with id = {api_id}.")
+
+    if not api[ACTIVE]:
+        raise InactiveAPIException(f"API (id = {api_id}) is not active.")
 
 
-def bld_url(api: dict) -> str:
+def _bld_url(api: dict) -> str:
     """
     Build the URL for the API.
 
@@ -96,14 +95,29 @@ def bld_url(api: dict) -> str:
     url : str
         The URL to be called, complete with query string.
     """
+    _sub_var_params(api)
+
     params = api.get(PARAMS, None)
     url = api[URL]
 
     if not params:
         return url
 
-    url += "?"
+    url += '?'
     for k, v in params.items():
-        url += f"&{k}={v}"
+        url += f'&{k}={v}'
 
     return url
+
+
+def _sub_var_params(api: dict):
+    """
+    Substitute variable_params and insert them into the api params.
+    """
+    for key in api.get(VAR_PARAMS, []):
+        default = api[VAR_PARAMS][key]
+        val = get_prop(key, default)
+        if PARAMS not in api:
+            api[PARAMS] = dict()
+
+        api[PARAMS][key] = val
