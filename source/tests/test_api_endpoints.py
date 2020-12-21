@@ -3,6 +3,7 @@
 """
 This file contains the tests for our app's endpoints.
 """
+from unittest.mock import patch
 
 import yaml
 from http.client import OK, NOT_FOUND, FORBIDDEN
@@ -12,7 +13,6 @@ from source.api_endpoints import ENDPOINT_STR
 from source.data_set import FOOTNOTES
 from source.common import NAME, DESCR, DTYPE, STYPE, API_RESP_HDRS, OUR_HDRS, \
     COLS, DATA, COL_TYPE
-
 
 NON_EXISTENT_API = -1
 
@@ -72,7 +72,8 @@ def test_call_inactive_api(client):
     assert result.status_code == FORBIDDEN
 
 
-def test_api_fields(client):
+@patch('requests.request')
+def test_api_fields(req, client):
     """
     Check if required fields are returned for an API.
     """
@@ -84,6 +85,8 @@ def test_api_fields(client):
         NAME, COL_TYPE, FOOTNOTES
     ]
 
+    req.return_value = {"2020-01-01": {"col1": "val1"},
+                        "2020-01-02": {"col2": "val2"}}
     resp = client.get('/fetch_data?api_ids=0')
     resp_json = resp.get_json()
 
