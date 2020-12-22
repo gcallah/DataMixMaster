@@ -14,6 +14,7 @@ from source.common import SUB_PROC_RESP_SEP
 from source.converters.converters import convert
 from source.data_set import DataSet
 from source.exceptions import UnknownDataSetFormatException, MethodNotAllowed
+from source.str_helpers import is_true
 
 logger = logging.getLogger(__name__)
 SOURCE_DIR = os.getenv('SOURCE_DIR', default=Path(__file__).parent.absolute())
@@ -67,7 +68,7 @@ def _make_response(content, http_code, args):
     ds = DataSet.from_json(content)
     return _fmt_ds_resp(ds,
                         fmt=args.get(FMT, 'json'),
-                        page=_is_true(args.get(PAGE, 'true')),
+                        page=is_true(args.get(PAGE, 'true')),
                         title=args.get(TITLE))
 
 
@@ -110,10 +111,6 @@ def _get_subproc_env(api_ids=None, spec_file_nm=None, spec_str=None):
     env['PYTHONPATH'] = ':'.join(sys.path)
 
     return env
-
-
-def _is_true(s: str):
-    return s.lower() == 'true'
 
 
 def _fmt_ds_resp(ds: DataSet,

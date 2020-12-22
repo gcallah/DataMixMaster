@@ -3,6 +3,8 @@
 This module contains the code involved in fetching from an API.
 """
 import json
+from http.client import OK
+
 from propargs.propargs import get_prop
 from typing import Tuple
 
@@ -13,6 +15,8 @@ from source.exceptions import APINotFoundException, InactiveAPIException
 from source.api_db import get_APIs
 
 # our API fields
+from source.str_helpers import is_true
+
 ACTIVE = 'active'
 METHOD = 'method'
 HEADERS = 'headers'
@@ -23,6 +27,22 @@ VAR_PARAMS = 'variable_params'
 
 # other constants
 GET = 'GET'
+
+# constants to be used for tests only
+TEST_REQ = 'TEST_REQ'
+TEST_RESP_CODE = OK
+TEST_RESP_DATA = bytes(json.dumps(
+            {"observations": [
+                {"date": "2020-01-01",
+                 "col1": 1,
+                 "col2": 2
+                 },
+                {"date": "2020-02-01",
+                 "col1": 3,
+                 "col2": 4
+                 }
+            ]}
+        ), 'UTF-8')
 
 
 def call(api_id: str) -> Tuple[dict, Response]:
@@ -42,7 +62,14 @@ def call(api_id: str) -> Tuple[dict, Response]:
     """
     api = get_api(api_id)
 
-    return api, requests.request(
+    return api, req(api)
+
+
+def req(api) -> Response:
+    if is_true(get_prop(TEST_REQ, "False")):
+        return _mk_test_resp()
+
+    return requests.request(
         method=api.get(METHOD, GET),
         url=_bld_url(api),
         headers=api.get(HEADERS),
@@ -121,3 +148,13 @@ def _sub_var_params(api: dict):
             api[PARAMS] = dict()
 
         api[PARAMS][key] = val
+
+
+def _mk_test_resp():
+    """
+    Make a default response for tests.
+    """
+    resp = Response()
+    resp.status_code = TEST_RESP_CODE
+    resp._content = TEST_RESP_DATA
+    return resp
