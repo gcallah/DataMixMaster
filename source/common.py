@@ -24,6 +24,10 @@ SUB_PROC_RESP_SEP : str
     Separates the subprocess's response code from the response content.
 """
 
+# request methods
+GET = 'GET'
+POST = 'POST'
+
 # dtypes
 TIME_SERIES = 'time series'
 GEOGRAPHIC = 'geographic'

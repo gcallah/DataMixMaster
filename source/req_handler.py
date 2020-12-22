@@ -13,7 +13,10 @@ from flask import Response, make_response, Request
 from source.common import SUB_PROC_RESP_SEP
 from source.converters.converters import convert
 from source.data_set import DataSet
-from source.exceptions import UnknownDataSetFormatException, MethodNotAllowed
+from source.exceptions import (
+    UnknownDataSetFormatException, MethodNotAllowed,
+    UnknownSubprocessException
+)
 from source.str_helpers import is_true
 
 logger = logging.getLogger(__name__)
@@ -89,7 +92,11 @@ def _run_subprocess(args) -> Tuple[str, int]:
     logger.info(f'stdout: {result.stdout}')
     logger.info(f'stderr: {result.stderr}')
 
-    http_code, content = result.stdout.split(SUB_PROC_RESP_SEP)
+    try:
+        http_code, content = result.stdout.split(SUB_PROC_RESP_SEP)
+    except ValueError:
+        raise UnknownSubprocessException(result.stderr)
+
     return content, int(http_code)
 
 
