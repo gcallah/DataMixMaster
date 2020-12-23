@@ -2,7 +2,7 @@
 
 import pandas as pd
 
-from source.common import TIME_SERIES
+from source.constants import TIME_SERIES
 from source.key.make import make_pk
 from source.key.multi_col_date import YEAR, MONTH, DAY
 

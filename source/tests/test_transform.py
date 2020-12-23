@@ -4,7 +4,7 @@ from unittest.mock import Mock
 import pandas as pd
 import pytest
 
-from source.common import TIME_SERIES
+from source.constants import TIME_SERIES
 from source.data_set import DataSet, Col
 from source.spec import ColSpec, RowSpec
 from source.transform import transform

@@ -2,7 +2,7 @@
 
 import pandas as pd
 
-from source.common import TIME_SERIES
+from source.constants import TIME_SERIES
 from source.data_set import DataSet, Col
 from source.join import join
 from source.key.name import get_common_pk_nm

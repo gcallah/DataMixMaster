@@ -1,6 +1,6 @@
 # Copyright © 2020 API MixMaster LLC. All rights reserved.
 
-from source.common import (
+from source.constants import (
     TIME_SERIES, END_YEAR, END_MONTH, DAY, GEOGRAPHIC,
     POSTAL_CODE, AGE
 )

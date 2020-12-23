@@ -5,7 +5,7 @@ This file is for getting a common name for the DataSet's primary key.
 
 import pandas as pd
 
-from source.common import (
+from source.constants import (
     TIME_SERIES, DAY, END_MONTH, END_YEAR, GEOGRAPHIC,
     POSTAL_CODE, AGE, BEG_MONTH, BEG_YEAR
 )

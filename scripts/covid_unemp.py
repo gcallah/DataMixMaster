@@ -12,7 +12,7 @@ from common.html_out import (
     dropdown_div, link, drop_button, body, download
 )
 from common.html_out import page_head, drop_items, metadata, html_doc
-from source.common import SUB_PROC_RESP_SEP
+from source.constants import SUB_PROC_RESP_SEP
 from source.converters.converters import convert
 from source.data_set import DataSet, DATA_DESCR
 from time import sleep

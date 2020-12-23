@@ -8,7 +8,7 @@ from typing import List
 import pandas as pd
 
 from source.api import call, URL
-from source.common import (
+from source.constants import (
     TIME_SERIES, DAY, END_MONTH, END_YEAR, NAME, DESCR,
     DTYPE, STYPE, API_RESP_HDRS, OUR_HDRS, COLS, DATA, COL_TYPE, BEG_MONTH,
     BEG_YEAR

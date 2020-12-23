@@ -13,7 +13,7 @@ logger = logging.getLogger(__name__)
 logger.info(f'subprocess python path: {sys.path}')
 logger.info(f'subprocess cwd: {os.getcwd()}')
 
-from source.common import SUB_PROC_RESP_SEP  # noqa
+from source.constants import SUB_PROC_RESP_SEP  # noqa
 from source.exceptions import ExceptionWithCodeAndMsg  # noqa
 from source.fetch import fetch  # noqa
 from source.spec import assemble_spec  # noqa

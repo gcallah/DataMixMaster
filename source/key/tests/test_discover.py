@@ -5,7 +5,7 @@ Tests for the discover.py file.
 
 import pandas as pd
 
-from source.common import TIME_SERIES, DAY, GEOGRAPHIC, POSTAL_CODE
+from source.constants import TIME_SERIES, DAY, GEOGRAPHIC, POSTAL_CODE
 from source.key.discover import PKDiscover
 
 

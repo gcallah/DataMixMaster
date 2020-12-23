@@ -10,7 +10,7 @@ from typing import Tuple
 
 from flask import Response, make_response, Request
 
-from source.common import SUB_PROC_RESP_SEP
+from source.constants import SUB_PROC_RESP_SEP
 from source.converters.converters import convert
 from source.data_set import DataSet
 from source.exceptions import (

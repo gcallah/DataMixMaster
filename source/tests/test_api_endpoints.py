@@ -10,8 +10,10 @@ from http.client import OK, NOT_FOUND, FORBIDDEN
 from source.api import get_api
 from source.api_endpoints import ENDPOINT_STR
 from source.data_set import FOOTNOTES
-from source.common import NAME, DESCR, DTYPE, STYPE, API_RESP_HDRS, OUR_HDRS, \
+from source.constants import (
+    NAME, DESCR, DTYPE, STYPE, API_RESP_HDRS, OUR_HDRS,
     COLS, DATA, COL_TYPE
+)
 
 NON_EXISTENT_API = -1
 

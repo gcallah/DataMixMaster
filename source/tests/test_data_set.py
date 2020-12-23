@@ -8,7 +8,7 @@ import json
 import pandas as pd
 import numpy as np
 
-from source.common import TIME_SERIES, NAME
+from source.constants import TIME_SERIES, NAME
 from source.data_set import DataSet, Col
 from source.key.name import get_common_pk_nm
 
