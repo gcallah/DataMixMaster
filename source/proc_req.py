@@ -21,8 +21,7 @@ from source.spec import assemble_spec  # noqa
 
 def main():
     try:
-        prop_dict = _env_to_prop_dict()
-        pa = PropArgs.create_props('props', prop_dict=prop_dict)
+        pa = PropArgs.create_props('props', prop_dict=_env_to_prop_dict())
         kwargs = _pa_to_kwargs(pa)
 
         api_ids = kwargs.get('API_IDS')
@@ -54,11 +53,17 @@ def main():
 
 
 def _env_to_prop_dict():
+    """
+    Assemble all environment variables into a dict that can initialize PropArgs
+    """
     env = os.environ
     return {k: dict(val=val) for k, val in env.items()}
 
 
 def _pa_to_kwargs(pa: PropArgs):
+    """
+    Return PropArgs as dict.
+    """
     return {k: pa.get(k) for k in pa}
 
 

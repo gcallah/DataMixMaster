@@ -16,8 +16,7 @@ def post_process(ds: DataSet, spec: Spec) -> DataSet:
     Parameters
     ----------
     ds : DataSet
-    col_renames : dict
-    title : str
+    spec : Spec
 
     Returns
     -------
@@ -79,6 +78,10 @@ def _remove_nan_rows(ds: DataSet):
 
 
 def _remove_nan_from_top(df: pd.DataFrame) -> pd.DataFrame:
+    """
+    Remove rows with NaN from the top of the DataFrame until a row
+    is reached without a NaN entry.
+    """
     for index, row in df.iterrows():
         if row.isnull().values.any():
             df = df.drop(index)
@@ -88,6 +91,10 @@ def _remove_nan_from_top(df: pd.DataFrame) -> pd.DataFrame:
 
 
 def _remove_nan_from_bottom(df: pd.DataFrame) -> pd.DataFrame:
+    """
+    Remove rows with NaN from the bottom of the DataFrame until a row
+    is reached without a NaN entry.
+    """
     reversed_df = df[::-1]
     reversed_df = _remove_nan_from_top(reversed_df)
     return reversed_df[::-1]

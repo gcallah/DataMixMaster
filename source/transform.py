@@ -44,6 +44,10 @@ def transform(ds: DataSet,
 
 
 def _shift_index(api_spec, ds):
+    """
+    Shifts the DataFrames' index forward or backward while keeping the rows
+    in-place.
+    """
     if api_spec.index:
         shift = api_spec.index.shift
         ds.data.index = ds.data.index + pd.Timedelta(value=int(shift[0]),
@@ -51,6 +55,9 @@ def _shift_index(api_spec, ds):
 
 
 def _select_rows(api_spec, ds):
+    """
+    Select rows meeting a query condition.
+    """
     row_specs = api_spec.row_specs
     for row_spec in row_specs:
         ds.data = ds.data.query(row_spec.cond)
@@ -59,6 +66,10 @@ def _select_rows(api_spec, ds):
 
 
 def _transform_cols(api_spec, ds, origin):
+    """
+    Selects a DataSet's columns and resamples a DataSet to a new frequency if
+    the api_spec so specifies.
+    """
     col_specs = api_spec.col_specs
     _prep_cols(col_specs, ds)
     freq = api_spec.freq
@@ -208,10 +219,19 @@ def _update_no_freq(col_specs: List[ColSpec],
     ds.data = ds.data[list(col_funcs)]
 
     # apply
-    ds.data = ds.data.apply(multi_func(col_funcs))
+    ds.data = ds.data.apply(_multi_func(col_funcs))
 
 
-def multi_func(functions):
+def _multi_func(functions: dict):
+    """
+    Returns a function that applies a function per column of a DataFrame.
+
+    Parameters
+    ----------
+    functions : dict
+        The key is the column name and the value is the function that will
+        apply to the column with that name.
+    """
     def f(col):
         return functions.get(col.name)(col)
     return f

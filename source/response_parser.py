@@ -6,6 +6,7 @@ into pandas DataFrames.
 import logging
 from json import JSONDecodeError
 from io import StringIO
+from typing import Union
 
 import pandas as pd
 from requests.models import Response
@@ -33,7 +34,9 @@ SUBSEQUENT_DATA_ELEMENTS = 'subsequent data elements'
 logger = logging.getLogger(__name__)
 
 
-def extract_df(api_id, api, resp):
+def extract_df(api_id: str,
+               api: dict,
+               resp: Response):
     """
     Returns API data as pandas DataFrame
     """
@@ -49,7 +52,7 @@ def extract_df(api_id, api, resp):
         return _extract_from_csv(resp)
 
 
-def _extract_from_csv(resp):
+def _extract_from_csv(resp: Response):
     return pd.read_csv(StringIO(resp.text))
 
 
@@ -72,6 +75,9 @@ class JSONResponseParser:
             logger.error(f"JSONDecodeError - raw response: {resp.text}")
 
     def extract_df(self) -> pd.DataFrame:
+        """
+        Builds a DataFrame from the API response JSON.
+        """
         if self.data_path is None:
             raise APIConfigurationException(
                 f"Could not build DataSet from "
@@ -98,7 +104,11 @@ class JSONResponseParser:
         return pd.DataFrame(df_dict)
 
     def _traverse(self,
-                  data_path: list) -> dict or list:
+                  data_path: list) -> Union[dict, list]:
+        """
+        Returns the dict or list in the json that is as close to the response's
+        data as possible.
+        """
         x = self.resp_json
         for p in data_path:
             try:
@@ -112,8 +122,12 @@ class JSONResponseParser:
         return x
 
     def _assemble_df_dict(self,
-                          data_stuff: dict or list,
+                          data_stuff: Union[dict, list],
                           col_names: list) -> dict:
+        """
+        Assembles a dataframe from the part of the json response that has the
+        data.
+        """
 
         df_dict = dict()
         if self.data_kind == VALUE:
@@ -137,6 +151,9 @@ class JSONResponseParser:
 
 
 class _ColGetter:
+    """
+    For parsing column names from a json API response.
+    """
     def __init__(self,
                  api_id: str,
                  api: dict,
@@ -147,6 +164,9 @@ class _ColGetter:
         self.resp_json = resp_json
 
     def get_col_names(self) -> list:
+        """
+        Gets the names of the DataSet's columns.
+        """
 
         if self.col_hdr_path is None:
             raise APIConfigurationException(
@@ -167,7 +187,12 @@ class _ColGetter:
         return self._extract(col_stuff)
 
     def _traverse(self,
-                  path: list) -> dict or list:
+                  path: list) -> Union[dict, list]:
+        """
+        Returns the dict or list in the json that is as close to the response's
+        column names as possible.
+        """
+
         x = self.resp_json
         for p in path:
             try:
@@ -182,6 +207,10 @@ class _ColGetter:
 
     def _extract(self,
                  col_stuff: dict or list) -> list:
+        """
+        Makes a list of column names from the part of the json response
+        that has the column information.
+        """
         col_names = []
         if self.col_hdr_kind == SEPARATE_LIST:
             for element in col_stuff:

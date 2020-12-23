@@ -124,7 +124,18 @@ class APISpec:
         return ret
 
     @classmethod
-    def from_dict(cls, d):
+    def from_dict(cls, d: dict):
+        """
+        Builds a AQL Spec from a dictionary.
+
+        Parameters
+        ----------
+        d : dict
+
+        Returns
+        -------
+        Spec
+        """
         # the api id should be the only key in this dictionary
         api_id = next(iter(d))
         api_spec = d[api_id]
@@ -177,7 +188,18 @@ class ColSpec:
                f" label=({self.label})"
 
     @classmethod
-    def from_dict(cls, d):
+    def from_dict(cls, d: dict):
+        """
+        Builds a AQL ColSpec from a dictionary.
+
+        Parameters
+        ----------
+        d : dict
+
+        Returns
+        -------
+        ColSpec
+        """
         return cls(d["cols"],
                    d["func"],
                    d["type"],
@@ -217,6 +239,17 @@ class IndexSpec:
 
     @classmethod
     def from_dict(cls, d):
+        """
+        Builds a AQL IndexSpec from a dictionary.
+
+        Parameters
+        ----------
+        d : dict
+
+        Returns
+        -------
+        IndexSpec
+        """
         return cls(d["shift"])
 
 

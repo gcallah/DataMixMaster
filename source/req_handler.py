@@ -17,7 +17,7 @@ from source.exceptions import (
     UnknownDataSetFormatException, MethodNotAllowed,
     UnknownSubprocessException
 )
-from source.str_helpers import is_true
+from source.str_utils import is_true
 
 logger = logging.getLogger(__name__)
 SOURCE_DIR = os.getenv('SOURCE_DIR', default=Path(__file__).parent.absolute())

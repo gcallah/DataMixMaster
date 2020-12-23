@@ -15,7 +15,7 @@ from source.exceptions import APINotFoundException, InactiveAPIException
 from source.api_db import get_APIs
 
 # our API fields
-from source.str_helpers import is_true
+from source.str_utils import is_true
 
 ACTIVE = 'active'
 METHOD = 'method'
@@ -62,18 +62,7 @@ def call(api_id: str) -> Tuple[dict, Response]:
     """
     api = get_api(api_id)
 
-    return api, req(api)
-
-
-def req(api) -> Response:
-    if is_true(get_prop(MOCK_REQ, "False")):
-        return _mk_test_resp()
-
-    return requests.request(
-        method=api.get(METHOD, GET),
-        url=_bld_url(api),
-        headers=api.get(HEADERS),
-        data=json.dumps(api.get(PAYLOAD)))
+    return api, _req(api)
 
 
 def get_api(api_id: str) -> dict:
@@ -95,6 +84,23 @@ def get_api(api_id: str) -> dict:
     _validate_API(api, api_id)
 
     return api
+
+
+def _req(api) -> Response:
+    """
+    Make an API request.
+
+    If MOCK_REQ is set to "True", then no external call will be made and
+    a stock response will be given.
+    """
+    if is_true(get_prop(MOCK_REQ, "False")):
+        return _mk_test_resp()
+
+    return requests.request(
+        method=api.get(METHOD, GET),
+        url=_bld_url(api),
+        headers=api.get(HEADERS),
+        data=json.dumps(api.get(PAYLOAD)))
 
 
 def _validate_API(api: dict, api_id: str):

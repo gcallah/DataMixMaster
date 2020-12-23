@@ -4,6 +4,11 @@ Constants that are used throughout the program.
 
 Attributes
 ----------
+GET : str
+    GET HTTP request.
+POST : str
+    POST HTTP request.
+
 TIME_SERIES : str
     A dtype.
 GEOGRAPHIC : str
@@ -13,7 +18,11 @@ AGE : str
 
 DAY : str
     A time series stype.
+BEG_MONTH : str
+    A time series stype.
 END_MONTH : str
+    A time series stype.
+BEG_YEAR : str
     A time series stype.
 END_YEAR : str
     A time series stype.
@@ -22,6 +31,25 @@ POSTAL_CODE : str
 
 SUB_PROC_RESP_SEP : str
     Separates the subprocess's response code from the response content.
+
+NAME : str
+    DataSet name field.
+DESCR : str
+    DataSet description field.
+DTYPE : str
+    DataSet dtype field.
+STYPE : str
+    DataSet stype field.
+API_RESP_HDRS : str
+    DataSet api response headers field.
+OUR_HDRS : str
+    DataSet our headers field.
+COLS : str
+    DataSet cols field.
+DATA : str
+    DataSet data field.
+COL_TYPE : str
+    DataSet column type field.
 """
 
 # request methods

@@ -85,7 +85,7 @@ class DataSet(object):
     API responses, user-uploaded data, or merges of two DataSets all
     are parsed and stored as a DataSet.
 
-    Parameters
+    Attributes
     ----------
     name : str
         The name of the DataSet.

@@ -38,6 +38,9 @@ def join(data_sets: List[DataSet]) -> DataSet:
 
 
 def _validate_join(data_sets: List[DataSet]):
+    """
+    Validate that all the to-be-joined data sets have like dtype and stype.
+    """
     dtype = data_sets[0].dtype
     stype = data_sets[0].stype
     if any(dtype != ds.dtype for ds in data_sets):
