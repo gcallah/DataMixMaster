@@ -29,9 +29,9 @@ VAR_PARAMS = 'variable_params'
 GET = 'GET'
 
 # constants to be used for tests only
-TEST_REQ = 'TEST_REQ'
-TEST_RESP_CODE = OK
-TEST_RESP_DATA = bytes(json.dumps(
+MOCK_REQ = 'MOCK_REQ'
+MOCK_RESP_CODE = OK
+MOCK_RESP_DATA = bytes(json.dumps(
             {"observations": [
                 {"date": "2020-01-01",
                  "col1": 1,
@@ -66,7 +66,7 @@ def call(api_id: str) -> Tuple[dict, Response]:
 
 
 def req(api) -> Response:
-    if is_true(get_prop(TEST_REQ, "False")):
+    if is_true(get_prop(MOCK_REQ, "False")):
         return _mk_test_resp()
 
     return requests.request(
@@ -155,6 +155,6 @@ def _mk_test_resp():
     Make a default response for tests.
     """
     resp = Response()
-    resp.status_code = TEST_RESP_CODE
-    resp._content = TEST_RESP_DATA
+    resp.status_code = MOCK_RESP_CODE
+    resp._content = MOCK_RESP_DATA
     return resp
