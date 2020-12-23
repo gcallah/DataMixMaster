@@ -15,7 +15,7 @@ def allow_external_calls(func):
     def wrapper(client):
         # save MOCK_REQ value so we can restore it after the test runs
         t = os.getenv(MOCK_REQ, "False")
-        os.environ[MOCK_REQ] = "True"
+        os.environ[MOCK_REQ] = "False"
 
         # run the function with
         func(client)
@@ -41,7 +41,5 @@ def test_active_api_calls(client):
     )
 
     for api_id in test_api_ids:
-        resp = client.get(f'/fetch_data?api_ids={api_id}')
-        if resp.status_code != OK:
+        if client.get(f'/fetch_data?api_ids={api_id}').status_code != OK:
             warnings.warn(f"API (id = {api_id}) call failed.")
-        print(f'json {resp.json}')
