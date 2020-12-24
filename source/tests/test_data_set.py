@@ -8,9 +8,65 @@ import json
 import pandas as pd
 import numpy as np
 
-from source.constants import TIME_SERIES, NAME
-from source.data_set import DataSet, Col
+from source.constants import TIME_SERIES, NAME, BEG_MONTH
+from source.data_set import DataSet, Col, DATA_DESCR
 from source.key.name import get_common_pk_nm
+
+
+def test_col_str():
+    footnotes = {DATA_DESCR: "unmodified"}
+    col = Col(name='a', type_='float64', footnotes=footnotes)
+    col_str = str(col)
+
+    assert 'a' in col_str
+    assert 'float64' in col_str
+    assert DATA_DESCR in col_str
+    assert "unmodified" in col_str
+
+
+def test_ds_str():
+    index = pd.date_range(start='1/1/2020', periods=3, freq='1D')
+    data = [[np.nan, 2, 'val1', pd.Timestamp('20200101')],
+            [11.0, np.nan, 'val2', np.nan],
+            [111.0, 222, np.nan, pd.Timestamp('20200102')]]
+
+    col_nms = ['a', 'b', 'c', 'd']
+
+    df = pd.DataFrame(data=data,
+                      index=index,
+                      columns=col_nms)
+
+    cols = [Col(name='a', type_='float64'),
+            Col(name='b', type_='Int64'),
+            Col(name='c', type_='object'),
+            Col(name='d', type_='datetime64[ns]')]
+
+    our_headers = dict(mimetype="application/json")
+    api_resp_headers = dict(mimetype="text/csv")
+
+    ds = DataSet(
+        name="hello world",
+        descr="I'm here for my test.",
+        dtype=TIME_SERIES,
+        stype=BEG_MONTH,
+        our_hdrs=our_headers,
+        api_resp_hdrs=api_resp_headers,
+        cols=cols,
+        df=df
+    )
+
+    ds_str = str(ds)
+
+    assert ds.name in ds_str
+    assert ds.descr in ds_str
+    assert ds.dtype in ds_str
+    assert ds.stype in ds_str
+    assert str(ds.our_hdrs) in ds_str
+    assert str(ds.api_resp_hdrs) in ds_str
+    assert str(ds.data) in ds_str
+
+    for col in ds.cols:
+        assert str(col) in ds_str
 
 
 def test_to_json():

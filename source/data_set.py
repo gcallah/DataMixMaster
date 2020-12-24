@@ -139,7 +139,16 @@ class DataSet(object):
         return len(self.data.index)
 
     def __str__(self):
-        return self.name
+        return "\n".join([
+            f'name = {self.name}',
+            f'descr = {self.descr}',
+            f'cols = {self.cols}',
+            f'data = {self.data}',
+            f'dtype = {self.dtype}',
+            f'stype = {self.stype}',
+            f'our_hdrs = {self.our_hdrs}',
+            f'api_resp_hdrs = {self.api_resp_hdrs}'
+        ])
 
     def __repr__(self):
         return json.dumps(self.to_json(), indent=4)
