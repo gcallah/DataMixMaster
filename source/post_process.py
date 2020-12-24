@@ -23,13 +23,13 @@ def post_process(ds: DataSet, spec: Spec) -> DataSet:
     DataSet
     """
 
+    _remove_nan_rows(ds)
+
     _format_columns(ds, spec.col_formats)
 
     _rename_columns(ds, spec.col_renames)
 
     _rename_title(ds, spec.title)
-
-    _remove_nan_rows(ds)
 
     return ds
 

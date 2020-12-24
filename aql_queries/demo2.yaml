@@ -1,0 +1,26 @@
+# Copyright © 2020 API MixMaster LLC. All rights reserved.
+
+consts:
+  &NO_CHANGE null
+
+APIs:
+  - "0":
+      freq: *NO_CHANGE
+      col_specs:
+        - cols: [value]
+          func: *NO_CHANGE
+          type: float64
+  - "10":
+      freq: 1MS
+      col_specs:
+        - cols: [USD (AM), USD (PM)]
+          func: mean
+          type: float64
+
+col_formats:
+  "USD (AM)": ".2f"
+  "USD (PM)": ".2f"
+col_renames:
+  value: "Unemployment Rate"
+  "USD (AM)": "Gold price in USD (AM)"
+  "USD (PM)": "Gold price in USD (PM)"
