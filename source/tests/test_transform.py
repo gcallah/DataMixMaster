@@ -38,7 +38,6 @@ def test_transform_from_monthly_to_yearly():
                  df=df)
 
     api_spec = Mock(api_id=987654321,
-                    freq='2D',
                     col_specs=[ColSpec(col_nms=['val'],
                                        func='mean',
                                        type_='float64'),
@@ -48,7 +47,7 @@ def test_transform_from_monthly_to_yearly():
                     row_specs=[],
                     index=None)
 
-    ds = transform(ds, api_spec)
+    ds = transform(ds, api_spec, freq='2D')
 
     correct_index = pd.date_range(start='1/1/2020', periods=2, freq='2D')
     correct_data = [[1.5, 1.0], [3.5, 3.0]]
@@ -91,14 +90,13 @@ def test_transform_from_yearly_to_monthly():
                  df=df)
 
     api_spec = Mock(api_id=987654321,
-                    freq='1MS',
                     col_specs=[ColSpec(col_nms=col_nms,
                                        func='ffill',
                                        type_='float64')],
                     row_specs=[],
                     index=None)
 
-    ds = transform(ds, api_spec)
+    ds = transform(ds, api_spec, '1MS')
 
     correct_index = pd.date_range(
         start='1/1/2020', periods=24, freq='1MS'
@@ -145,7 +143,6 @@ def test_downsample_origin():
                  df=df)
 
     api_spec = Mock(api_id=987654321,
-                    freq='7D',
                     col_specs=[ColSpec(col_nms=col_nms,
                                        func='mean',
                                        type_='float64')],
@@ -153,7 +150,7 @@ def test_downsample_origin():
                     index=None)
 
     origin = '2020-01-02'
-    ds = transform(ds, api_spec, origin='2020-01-02')
+    ds = transform(ds, api_spec, freq='7D', origin='2020-01-02')
 
     correct_index = pd.to_datetime(['2019-12-26', origin, '2020-01-09',
                                     '2020-01-16', '2020-01-23'])
@@ -194,7 +191,6 @@ def test_filter_by_start_date():
     api_spec = Mock(api_id=987654321,
                     col_specs=[],
                     row_specs=[],
-                    freq=None,
                     index=None)
 
     start = '2020-01-12'
@@ -242,7 +238,6 @@ def test_select_columns():
                  df=df)
 
     api_spec = Mock(api_id=987654321,
-                    freq=None,
                     col_specs=[ColSpec(col_nms=['a', 'c'],
                                        func=None,
                                        type_=None)],
@@ -294,7 +289,6 @@ def test_rows_with_uncastible_data():
                  df=df)
 
     api_spec = Mock(api_id=987654321,
-                    freq=None,
                     col_specs=[ColSpec(col_nms=['a'],
                                        func=None,
                                        type_='float64'),
@@ -348,7 +342,6 @@ def test_row_filter():
                  df=df)
 
     api_spec = Mock(api_id=987654321,
-                    freq=None,
                     row_specs=[RowSpec(cond="b == '22'")],
                     col_specs=[],
                     index=None)
@@ -395,7 +388,6 @@ def test_index_shift():
                  df=df)
 
     api_spec = Mock(api_id=987654321,
-                    freq=None,
                     row_specs=[],
                     col_specs=[],
                     index=Mock(shift='1D'))
@@ -445,7 +437,6 @@ def test_diff():
                  df=df)
 
     api_spec = Mock(api_id=987654321,
-                    freq=None,
                     row_specs=[],
                     col_specs=[ColSpec(
                         col_nms=['a', 'b', 'c'],
@@ -493,7 +484,6 @@ def test_downsample_closure():
                  df=df)
 
     api_spec = Mock(api_id=987654321,
-                    freq='7D',
                     row_specs=[],
                     col_specs=[ColSpec(
                         col_nms=['a'],
@@ -503,7 +493,7 @@ def test_downsample_closure():
                     )],
                     index=None)
 
-    ds = transform(ds, api_spec)
+    ds = transform(ds, api_spec, freq='7D')
 
     index = pd.date_range(start='12/25/2019', periods=3, freq='7D')
     data = [1, 2, 3]
@@ -539,7 +529,6 @@ def test_downsample_label():
                  df=df)
 
     api_spec = Mock(api_id=987654321,
-                    freq='7D',
                     row_specs=[],
                     col_specs=[ColSpec(
                         col_nms=['a'],
@@ -550,7 +539,7 @@ def test_downsample_label():
                     )],
                     index=None)
 
-    ds = transform(ds, api_spec)
+    ds = transform(ds, api_spec, freq='7D')
 
     index = pd.date_range(start='01/01/2020', periods=3, freq='7D')
     data = [1, 2, 3]

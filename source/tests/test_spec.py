@@ -13,9 +13,10 @@ def test_spec_from_yaml_str():
     consts:
       &NO_CHANGE null
 
+    freq: 1Y
+
     APIs:
       - "0":
-          freq: 1Y
           col_specs:
             - cols: [col_1]
               type: float64
@@ -28,8 +29,9 @@ def test_spec_from_yaml_str():
     '''
     spec = Spec.from_yaml_str(yaml_str)
 
+    assert spec.freq == '1Y'
+
     api_0_spec = [s for s in spec.api_specs if s.api_id == '0'][0]
-    assert api_0_spec.freq == '1Y'
     assert api_0_spec.col_specs[0].col_nms == ['col_1']
     assert api_0_spec.col_specs[0].type_ == 'float64'
     assert api_0_spec.col_specs[0].func == 'mean'
@@ -39,7 +41,6 @@ def test_spec_from_yaml_str():
     assert api_0_spec.index.shift == "1D"
 
     api_0_spec = [s for s in spec.api_specs if s.api_id == '14'][0]
-    assert api_0_spec.freq is None
     assert api_0_spec.col_specs == []
 
 
@@ -59,9 +60,10 @@ def test_spec_from_yaml_str_with_params():
     consts:
       &NO_CHANGE null
 
+    freq: ${FREQ:2Y}
+
     APIs:
       - ${API_1}:
-          freq: ${FREQ:2Y}
           col_specs:
             - cols: [${COL:col 1}]
               type: ${TYPE}
@@ -71,14 +73,14 @@ def test_spec_from_yaml_str_with_params():
     kwargs = {'API_1': '999', 'FREQ': '1D'}
     spec = Spec.from_yaml_str(yaml_str, **kwargs)
 
+    assert spec.freq == '1D'
+
     api_0_spec = [s for s in spec.api_specs if s.api_id == '999'][0]
-    assert api_0_spec.freq == '1D'
     assert api_0_spec.col_specs[0].col_nms == ['col 1']
     assert api_0_spec.col_specs[0].type_ is None
     assert api_0_spec.col_specs[0].func == 'mean'
 
     api_0_spec = [s for s in spec.api_specs if s.api_id == '14'][0]
-    assert api_0_spec.freq is None
     assert api_0_spec.col_specs == []
 
 

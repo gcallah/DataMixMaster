@@ -3,15 +3,15 @@
 consts:
   &NO_CHANGE null
 
+freq: 1MS
+
 APIs:
   - "0":
-      freq: *NO_CHANGE
       col_specs:
         - cols: [value]
           func: *NO_CHANGE
           type: float64
   - "10":
-      freq: 1MS
       col_specs:
         - cols: [USD (AM), USD (PM)]
           func: mean

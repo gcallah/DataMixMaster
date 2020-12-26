@@ -1,7 +1,7 @@
 # Copyright © 2020 API MixMaster LLC. All rights reserved.
 import pandas as pd
 
-from typing import List
+from typing import List, Optional
 
 from source.data_set import DataSet
 from source.spec import APISpec, ColSpec
@@ -16,14 +16,16 @@ DEF_ORIGIN = 'start_day'
 
 def transform(ds: DataSet,
               api_spec: APISpec,
-              origin: str = None,
-              start: str = None) -> DataSet:
+              freq: Optional[str] = None,
+              origin: Optional[str] = None,
+              start: Optional[str] = None) -> DataSet:
     """
     Transform a DataSet according to the api spec.
 
     Parameters
     ----------
-    ds: DataSet
+    ds : DataSet
+    freq : str
     api_spec : APISpec
     origin : str
     start : str
@@ -36,7 +38,7 @@ def transform(ds: DataSet,
 
     _select_rows(api_spec, ds)
 
-    _transform_cols(api_spec, ds, origin)
+    _transform_cols(api_spec, ds, freq, origin)
 
     _filter(ds, start)
 
@@ -65,14 +67,13 @@ def _select_rows(api_spec, ds):
     return ds
 
 
-def _transform_cols(api_spec, ds, origin):
+def _transform_cols(api_spec, ds, freq, origin):
     """
     Selects a DataSet's columns and resamples a DataSet to a new frequency if
     the api_spec so specifies.
     """
     col_specs = api_spec.col_specs
     _prep_cols(col_specs, ds)
-    freq = api_spec.freq
     if freq:
         _update_freq(col_specs, freq, ds, origin)
     else:

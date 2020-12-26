@@ -10,6 +10,7 @@ import re
 from source.exceptions import FetchDataRequestException, \
     FileNotFoundErrorWithMsg
 
+FREQ = 'freq'
 APIs = 'APIs'
 ORIGIN = 'origin'
 START = 'start'
@@ -32,13 +33,15 @@ class Spec:
     """
     def __init__(self,
                  api_specs,
-                 origin=None,
-                 start=None,
-                 col_formats=None,
-                 col_renames=None,
-                 title=None):
+                 freq: str = None,
+                 origin: str = None,
+                 start: str = None,
+                 col_formats: str = None,
+                 col_renames: str = None,
+                 title: str = None):
         self.api_specs = [APISpec.from_dict(api_spec)
                           for api_spec in api_specs]
+        self.freq = freq
         self.origin = origin
         self.start = start
         self.col_formats = col_formats
@@ -49,14 +52,13 @@ class Spec:
         api_specs = '\n'.join([str(api_spec)
                                for api_spec in self.api_specs])
 
-        api_specs = f'APIs: {api_specs}\n'
-        origin = f'origin: {self.origin}\n'
-        start = f'start_date: {self.start}\n'
-        title = f'title: {self.title}\n'
-        col_formats = f'col_formats: {self.col_formats}\n'
-        col_renames = f'col_renames: {self.col_renames}\n'
-
-        return api_specs + origin + start + col_formats + col_renames + title
+        return "\n".join([f'freq: {self.freq}',
+                          f'APIs: {api_specs}',
+                          f'origin: {self.origin}',
+                          f'start_date: {self.start}',
+                          f'col_formats: {self.col_formats}',
+                          f'col_renames: {self.col_renames}',
+                          f'title: {self.title}'])
 
     @classmethod
     def from_yaml_str(cls, yaml_str, **kwargs):
@@ -64,19 +66,14 @@ class Spec:
         Creates a join spec from a yaml string.
         """
         yaml_spec = _load_yaml_string(yaml_str, **kwargs)
-        api_specs = yaml_spec[APIs]
-        origin = yaml_spec.get(ORIGIN)
-        start = yaml_spec.get(START)
-        col_formats = yaml_spec.get(COL_FORMATS)
-        col_renames = yaml_spec.get(COL_RENAMES)
-        title = yaml_spec.get(TITLE)
 
-        return cls(api_specs=api_specs,
-                   origin=origin,
-                   start=start,
-                   col_formats=col_formats,
-                   col_renames=col_renames,
-                   title=title)
+        return cls(api_specs=yaml_spec[APIs],
+                   freq=yaml_spec.get(FREQ),
+                   origin=yaml_spec.get(ORIGIN),
+                   start=yaml_spec.get(START),
+                   col_formats=yaml_spec.get(COL_FORMATS),
+                   col_renames=yaml_spec.get(COL_RENAMES),
+                   title=yaml_spec.get(TITLE))
 
     @classmethod
     def from_api_ids(cls, api_ids):
@@ -85,7 +82,7 @@ class Spec:
         joined.
         """
         api_specs = [{api_id: None} for api_id in api_ids]
-        return cls(api_specs)
+        return cls(api_specs=api_specs)
 
 
 class APISpec:
@@ -96,16 +93,12 @@ class APISpec:
     ----------
     api_id : str
         The id of the API to be transformed.
-    freq : str
-        (for Time Series only) The frequency the DataSet is being transformed
-        into.
     col_specs : list
         Transformation instructions for each column in the DataSet.
     """
 
-    def __init__(self, api_id, freq, col_specs, row_specs, index):
+    def __init__(self, api_id, col_specs, row_specs, index):
         self.api_id = api_id
-        self.freq = freq
         self.col_specs = [ColSpec.from_dict(col_spec)
                           for col_spec in col_specs] if col_specs else []
         self.row_specs = [RowSpec.from_dict(row_spec)
@@ -113,7 +106,7 @@ class APISpec:
         self.index = IndexSpec.from_dict(index) if index else None
 
     def __str__(self):
-        ret = f"{self.api_id}: freq=({(self.freq or 'None')})"
+        ret = f"{self.api_id}: "
         if self.col_specs:
             ret += f" col_specs=({([str(cs) for cs in self.col_specs])})"
         if self.row_specs:
@@ -139,13 +132,11 @@ class APISpec:
         # the api id should be the only key in this dictionary
         api_id = next(iter(d))
         api_spec = d[api_id]
-        freq = api_spec.get('freq') if api_spec else None
         col_specs = api_spec.get('col_specs') if api_spec else None
         row_specs = api_spec.get('row_specs') if api_spec else None
         index = api_spec.get('index') if api_spec else None
         return cls(
             api_id=str(api_id),
-            freq=freq,
             col_specs=col_specs,
             row_specs=row_specs,
             index=index

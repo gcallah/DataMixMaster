@@ -3,9 +3,10 @@
 consts:
   &NO_CHANGE null
 
+freq: 7D
+
 APIs:
   - "37":
-      freq: 7D
       col_specs:
         - cols: [new_case, new_death]
           type: Int64
@@ -13,13 +14,11 @@ APIs:
           closed: right
           label: right
   - "38":
-      freq: *NO_CHANGE
       col_specs:
         - cols: [value]
           type: Int64
           func: *NO_CHANGE
   - "39":
-      freq: *NO_CHANGE
       row_specs:
         - cond: "statefips == ${FIPS:48}"
       col_specs:
