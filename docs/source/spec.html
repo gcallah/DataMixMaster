@@ -57,7 +57,7 @@
 <dl>
 <dt id="source.spec.APISpec"><code class="flex name class">
 <span>class <span class="ident">APISpec</span></span>
-<span>(</span><span>api_id, freq, col_specs, row_specs, index)</span>
+<span>(</span><span>api_id, cols, rows, index)</span>
 </code></dt>
 <dd>
 <div class="desc"><p>Specification for how an API needs to be transformed in order to be joined.</p>
@@ -65,11 +65,12 @@
 <dl>
 <dt><strong><code>api_id</code></strong> :&ensp;<code>str</code></dt>
 <dd>The id of the API to be transformed.</dd>
-<dt><strong><code>freq</code></strong> :&ensp;<code>str</code></dt>
-<dd>(for Time Series only) The frequency the DataSet is being transformed
-into.</dd>
 <dt><strong><code>col_specs</code></strong> :&ensp;<code>list</code></dt>
 <dd>Transformation instructions for each column in the DataSet.</dd>
+<dt><strong><code>row_specs</code></strong> :&ensp;<code>list</code></dt>
+<dd>Transformation instructions for the DataSet's rows.</dd>
+<dt><strong><code>index</code></strong> :&ensp;<code>list</code></dt>
+<dd>Transformation instructions for the DataSet's index.</dd>
 </dl></div>
 <h3>Static methods</h3>
 <dl>
@@ -181,7 +182,7 @@ label.</dd>
 </dd>
 <dt id="source.spec.Spec"><code class="flex name class">
 <span>class <span class="ident">Spec</span></span>
-<span>(</span><span>api_specs, origin=None, start=None, col_formats=None, col_renames=None, title=None)</span>
+<span>(</span><span>api_specs, freq: str = None, origin: str = None, start: str = None, col_formats: str = None, col_renames: str = None, title: str = None)</span>
 </code></dt>
 <dd>
 <div class="desc"><p>The specification for the creation of a new DataSet based on other

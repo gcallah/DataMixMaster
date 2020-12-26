@@ -17,11 +17,11 @@ def test_spec_from_yaml_str():
 
     APIs:
       - "0":
-          col_specs:
+          cols:
             - cols: [col_1]
               type: float64
               func: mean
-          row_specs:
+          rows:
             - cond: "col_2 == 1"
           index:
             shift: "1D"
@@ -64,7 +64,7 @@ def test_spec_from_yaml_str_with_params():
 
     APIs:
       - ${API_1}:
-          col_specs:
+          cols:
             - cols: [${COL:col 1}]
               type: ${TYPE}
               func: ${NO_VAL:mean}

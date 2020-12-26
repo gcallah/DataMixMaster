@@ -7,21 +7,21 @@ freq: 7D
 
 APIs:
   - "37":
-      col_specs:
+      cols:
         - cols: [new_case, new_death]
           type: Int64
           func: sum
           closed: right
           label: right
   - "38":
-      col_specs:
+      cols:
         - cols: [value]
           type: Int64
           func: *NO_CHANGE
   - "39":
-      row_specs:
+      rows:
         - cond: "statefips == ${FIPS:48}"
-      col_specs:
+      cols:
         - cols: [bg_posts]
           type: float64
           func: *NO_CHANGE

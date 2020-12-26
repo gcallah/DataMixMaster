@@ -7,7 +7,7 @@ freq: 1YS
 
 APIs:
   - "0":
-      col_specs:
+      cols:
         - cols: [value]
           type: float64
           func: mean

@@ -95,22 +95,24 @@ class APISpec:
         The id of the API to be transformed.
     col_specs : list
         Transformation instructions for each column in the DataSet.
+    row_specs : list
+        Transformation instructions for the DataSet's rows.
+    index : list
+        Transformation instructions for the DataSet's index.
     """
 
-    def __init__(self, api_id, col_specs, row_specs, index):
+    def __init__(self, api_id, cols, rows, index):
         self.api_id = api_id
-        self.col_specs = [ColSpec.from_dict(col_spec)
-                          for col_spec in col_specs] if col_specs else []
-        self.row_specs = [RowSpec.from_dict(row_spec)
-                          for row_spec in row_specs] if row_specs else []
+        self.col_specs = [ColSpec.from_dict(c) for c in cols] if cols else []
+        self.row_specs = [RowSpec.from_dict(r) for r in rows] if rows else []
         self.index = IndexSpec.from_dict(index) if index else None
 
     def __str__(self):
         ret = f"{self.api_id}: "
         if self.col_specs:
-            ret += f" col_specs=({([str(cs) for cs in self.col_specs])})"
+            ret += f" col_specs=({([str(c) for c in self.col_specs])})"
         if self.row_specs:
-            ret += f" row_specs=({([str(rs) for rs in self.row_specs])})"
+            ret += f" row_specs=({([str(r) for r in self.row_specs])})"
         if self.index:
             ret += f" index=({str(self.index)})"
 
@@ -132,13 +134,13 @@ class APISpec:
         # the api id should be the only key in this dictionary
         api_id = next(iter(d))
         api_spec = d[api_id]
-        col_specs = api_spec.get('col_specs') if api_spec else None
-        row_specs = api_spec.get('row_specs') if api_spec else None
+        cols = api_spec.get('cols') if api_spec else None
+        rows = api_spec.get('rows') if api_spec else None
         index = api_spec.get('index') if api_spec else None
         return cls(
             api_id=str(api_id),
-            col_specs=col_specs,
-            row_specs=row_specs,
+            cols=cols,
+            rows=rows,
             index=index
         )
 

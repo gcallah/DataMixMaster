@@ -7,12 +7,12 @@ freq: 1MS
 
 APIs:
   - "0":
-      col_specs:
+      cols:
         - cols: [value]
           func: *NO_CHANGE
           type: float64
   - "10":
-      col_specs:
+      cols:
         - cols: [USD (AM), USD (PM)]
           func: mean
           type: float64

@@ -60,8 +60,7 @@ def _select_rows(api_spec, ds):
     """
     Select rows meeting a query condition.
     """
-    row_specs = api_spec.row_specs
-    for row_spec in row_specs:
+    for row_spec in api_spec.row_specs:
         ds.data = ds.data.query(row_spec.cond)
 
     return ds
