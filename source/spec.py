@@ -193,7 +193,7 @@ class ColSpec:
         -------
         ColSpec
         """
-        return cls(d["cols"],
+        return cls(d["names"],
                    d["func"],
                    d["type"],
                    d.get("closed"),

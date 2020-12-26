@@ -8,7 +8,7 @@ freq: 1YS
 APIs:
   - "0":
       cols:
-        - cols: [value]
+        - names: [value]
           type: float64
           func: mean
   - "14": *NO_CHANGE

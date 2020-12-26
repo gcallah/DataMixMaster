@@ -8,11 +8,11 @@ freq: 1MS
 APIs:
   - "0":
       cols:
-        - cols: [value]
+        - names: [value]
           func: *NO_CHANGE
           type: float64
   - "10":
       cols:
-        - cols: [USD (AM), USD (PM)]
+        - names: [USD (AM), USD (PM)]
           func: mean
           type: float64
