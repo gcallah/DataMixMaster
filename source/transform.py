@@ -73,10 +73,14 @@ def _transform_cols(api_spec, ds, freq, origin):
     """
     col_specs = api_spec.col_specs
     _prep_cols(col_specs, ds)
-    if freq:
+    if _change_in_freq(ds, freq):
         _update_freq(col_specs, freq, ds, origin)
     else:
         _update_no_freq(col_specs, ds)
+
+
+def _change_in_freq(ds, freq):
+    return freq is not None and ds.stype != freq
 
 
 def _prep_cols(col_specs, ds):
