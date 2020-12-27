@@ -159,3 +159,57 @@ def test_from_json_retains_types():
     assert ds.data['b'].dtype.name == 'Int64'
     assert ds.data['c'].dtype.name == 'object'
     assert ds.data['d'].dtype.name == 'datetime64[ns]'
+
+
+def test_eq():
+    """
+    Test DataSet __eq__ method.
+    """
+    df1 = pd.DataFrame(data=[1, 2])
+    df2 = df1.copy(deep=True)
+    ds1 = DataSet(name="ds",
+                  descr="test",
+                  dtype=TIME_SERIES,
+                  stype='7D',
+                  cols=[Col(name='a', type_='float64', footnotes=dict())],
+                  df=df1)
+
+    ds2 = DataSet(name="ds",
+                  descr="test",
+                  dtype=TIME_SERIES,
+                  stype='7D',
+                  cols=[Col(name='a', type_='float64', footnotes=dict())],
+                  df=df2)
+
+    assert ds1 == ds2
+
+
+def test_not_eq():
+    """
+    Test DataSet __eq__ method where two DS don't ==.
+    """
+    df1 = pd.DataFrame(
+        columns=['a'],
+        data=[1, 2],
+        index=pd.date_range('2020-01-01', periods=2, freq='1M')
+    )
+    df2 = pd.DataFrame(
+        columns=['a'],
+        data=[3, 2],
+        index=pd.date_range('2020-01-01', periods=2, freq='1M')
+    )
+    ds1 = DataSet(name="ds",
+                  descr="test",
+                  dtype=TIME_SERIES,
+                  stype='7D',
+                  cols=[Col(name='a', type_='float64', footnotes=dict())],
+                  df=df1)
+
+    ds2 = DataSet(name="ds",
+                  descr="test",
+                  dtype=TIME_SERIES,
+                  stype='7D',
+                  cols=[Col(name='a', type_='float64', footnotes=dict())],
+                  df=df2)
+
+    assert ds1 != ds2

@@ -67,6 +67,11 @@ class Col(object):
     def __repr__(self):
         return json.dumps(self.to_json(), indent=4)
 
+    def __eq__(self, other):
+        return all([self.name == other.name,
+                    self.type_ == other.type_,
+                    self.footnotes == other.footnotes])
+
     def to_json(self) -> dict:
         return {NAME: self.name,
                 COL_TYPE: self.type_,
@@ -152,6 +157,21 @@ class DataSet(object):
 
     def __repr__(self):
         return json.dumps(self.to_json(), indent=4)
+
+    def __eq__(self, other):
+        """
+        True if all fields are equal between the two DataSets.
+        The header fields are not considered.
+        """
+        return all([self.name == other.name,
+                    self.descr == other.descr,
+                    self.cols == other.cols,
+                    self.data.equals(other.data),
+                    self.dtype == other.dtype,
+                    self.stype == other.stype,
+                    self.our_hdrs == other.our_hdrs,
+                    self.api_resp_hdrs == other.api_resp_hdrs
+                    ])
 
     def get_col(self, nm: str):
         """
