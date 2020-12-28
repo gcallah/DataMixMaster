@@ -59,16 +59,16 @@ def test_resample_one_select_another(from_api_call):
     freq: 7D
 
     APIs:
-      - "37":
-          cols:
-            - names: [a]
-              type: Int64
-              func: sum
-      - "38":
-          cols:
-            - names: [b]
-              type: Int64
-              func: *NO_CHANGE
+      "37":
+        cols:
+          - names: [a]
+            type: Int64
+            func: sum
+      "38":
+        cols:
+          - names: [b]
+            type: Int64
+            func: *NO_CHANGE
     """
 
     cor_cols = [Col(name='a', type_="Int64"), Col(name='b', type_="Int64")]

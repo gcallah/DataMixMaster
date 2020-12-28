@@ -6,27 +6,27 @@ consts:
 freq: 7D
 
 APIs:
-  - "37":
-      cols:
-        - names: [new_case, new_death]
-          type: Int64
-          func: sum
-          closed: right
-          label: right
-  - "38":
-      cols:
-        - names: [value]
-          type: Int64
-          func: *NO_CHANGE
-  - "39":
-      rows:
-        - cond: "statefips == ${FIPS:48}"
-      cols:
-        - names: [bg_posts]
-          type: float64
-          func: *NO_CHANGE
-      index:
-        shift: '1D'
+  "37":
+    cols:
+      - names: [new_case, new_death]
+        type: Int64
+        func: sum
+        closed: right
+        label: right
+  "38":
+    cols:
+      - names: [value]
+        type: Int64
+        func: *NO_CHANGE
+  "39":
+    rows:
+      - cond: "statefips == ${FIPS:48}"
+    cols:
+      - names: [bg_posts]
+        type: float64
+        func: *NO_CHANGE
+    index:
+      shift: '1D'
 
 
 origin: '2020-02-01'

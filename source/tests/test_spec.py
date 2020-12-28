@@ -16,16 +16,16 @@ def test_spec_from_yaml_str():
     freq: 1Y
 
     APIs:
-      - "0":
-          cols:
-            - names: [col_1]
-              type: float64
-              func: mean
-          rows:
-            - cond: "col_2 == 1"
-          index:
-            shift: "1D"
-      - "14": *NO_CHANGE
+      "0":
+        cols:
+          - names: [col_1]
+            type: float64
+            func: mean
+        rows:
+          - cond: "col_2 == 1"
+        index:
+          shift: "1D"
+      "14": *NO_CHANGE
     '''
     spec = Spec.from_yaml_str(yaml_str)
 
@@ -63,12 +63,12 @@ def test_spec_from_yaml_str_with_params():
     freq: ${FREQ:2Y}
 
     APIs:
-      - ${API_1}:
-          cols:
-            - names: [${COL:col 1}]
-              type: ${TYPE}
-              func: ${NO_VAL:mean}
-      - "14": *NO_CHANGE
+      ${API_1}:
+        cols:
+          - names: [${COL:col 1}]
+            type: ${TYPE}
+            func: ${NO_VAL:mean}
+      "14": *NO_CHANGE
     '''
     kwargs = {'API_1': '999', 'FREQ': '1D'}
     spec = Spec.from_yaml_str(yaml_str, **kwargs)

@@ -6,16 +6,16 @@ consts:
 freq: 1MS
 
 APIs:
-  - "0":
-      cols:
-        - names: [value]
-          func: *NO_CHANGE
-          type: float64
-  - "10":
-      cols:
-        - names: [USD (AM), USD (PM)]
-          func: mean
-          type: float64
+  "0":
+    cols:
+      - names: [value]
+        func: *NO_CHANGE
+        type: float64
+  "10":
+    cols:
+      - names: [USD (AM), USD (PM)]
+        func: mean
+        type: float64
 
 col_formats:
   "USD (AM)": ".2f"

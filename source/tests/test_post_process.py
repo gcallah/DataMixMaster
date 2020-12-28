@@ -36,7 +36,7 @@ def test_rename_columns():
 
     col_renames = {'a': 'Z', 'b': 'X', 'c': 'Y'}
 
-    spec = Spec(api_specs=[], col_renames=col_renames)
+    spec = Spec(apis=dict(), col_renames=col_renames)
     ds = post_process(ds, spec)
 
     actual_col_nms = [col.name for col in ds.cols]
@@ -68,7 +68,7 @@ def test_rename_dataset():
 
     title = 'I expect that you call me this.'
 
-    spec = Spec(api_specs=[], title=title)
+    spec = Spec(apis=dict(), title=title)
     ds = post_process(ds, spec)
 
     assert ds.name == title
@@ -105,7 +105,7 @@ def test_remove_nan_rows():
 
     # Spec doesn't ask for anything to be done.
     # We remove head and tail NaN rows by default.
-    spec = Spec(api_specs=[])
+    spec = Spec(apis=dict())
     ds = post_process(ds, spec)
 
     correct_df = df.copy()[2:-2]
@@ -143,7 +143,7 @@ def test_col_formats():
 
     col_formats = {'a': '.1%', 'b': '.1%', 'c': '.1%'}
 
-    spec = Spec(api_specs=[], col_formats=col_formats)
+    spec = Spec(apis=dict(), col_formats=col_formats)
     ds = post_process(ds, spec)
 
     correct_data = [

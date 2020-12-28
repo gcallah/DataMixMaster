@@ -32,15 +32,15 @@ class Spec:
     of all the DataSet transformations will be joined into a new DataSet.
     """
     def __init__(self,
-                 api_specs,
+                 apis: dict,
                  freq: str = None,
                  origin: str = None,
                  start: str = None,
-                 col_formats: str = None,
-                 col_renames: str = None,
+                 col_formats: dict = None,
+                 col_renames: dict = None,
                  title: str = None):
-        self.api_specs = [APISpec.from_dict(api_spec)
-                          for api_spec in api_specs]
+        self.api_specs = [APISpec.from_dict(str(api_id), api_spec)
+                          for api_id, api_spec in apis.items()]
         self.freq = freq
         self.origin = origin
         self.start = start
@@ -67,7 +67,7 @@ class Spec:
         """
         yaml_spec = _load_yaml_string(yaml_str, **kwargs)
 
-        return cls(api_specs=yaml_spec[APIs],
+        return cls(apis=yaml_spec[APIs],
                    freq=yaml_spec.get(FREQ),
                    origin=yaml_spec.get(ORIGIN),
                    start=yaml_spec.get(START),
@@ -81,8 +81,8 @@ class Spec:
         Creates a join spec of two APIs that need no modification to be
         joined.
         """
-        api_specs = [{api_id: None} for api_id in api_ids]
-        return cls(api_specs=api_specs)
+        apis = {api_id: None for api_id in api_ids}
+        return cls(apis=apis)
 
 
 class APISpec:
@@ -119,7 +119,7 @@ class APISpec:
         return ret
 
     @classmethod
-    def from_dict(cls, d: dict):
+    def from_dict(cls, api_id: str, api_spec: dict):
         """
         Builds a AQL Spec from a dictionary.
 
@@ -129,16 +129,14 @@ class APISpec:
 
         Returns
         -------
-        Spec
+        APISpec
         """
         # the api id should be the only key in this dictionary
-        api_id = next(iter(d))
-        api_spec = d[api_id]
         cols = api_spec.get('cols') if api_spec else None
         rows = api_spec.get('rows') if api_spec else None
         index = api_spec.get('index') if api_spec else None
         return cls(
-            api_id=str(api_id),
+            api_id=api_id,
             cols=cols,
             rows=rows,
             index=index
