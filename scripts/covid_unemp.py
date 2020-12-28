@@ -116,7 +116,7 @@ def _fetch_for_state(state):
     _write_state(ds, incl_text, state, 'csv')
 
     # slow down API calls so we don't hit API rate limits
-    sleep(2)
+    sleep(5)
 
 
 def _write_state(ds, incl_text, state, fmt):
