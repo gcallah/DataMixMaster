@@ -5,6 +5,36 @@ from source.exceptions import FileNotFoundErrorWithMsg
 from source.spec import Spec, assemble_spec
 
 
+def test_unwritten_optional_cols_fields():
+    """
+    Test that optional cols fields default to None if they aren't present in
+    the AQL query.
+    """
+    yaml_str = '''
+    APIs:
+      "0":
+        cols:
+          - names: [a, b]
+          - names: [c]
+    '''
+    spec = Spec.from_yaml_str(yaml_str)
+
+    assert spec.freq is None
+
+    api_0_spec = [s for s in spec.api_specs if s.api_id == '0'][0]
+    assert api_0_spec.col_specs[0].col_nms == ['a', 'b']
+    assert api_0_spec.col_specs[0].type_ is None
+    assert api_0_spec.col_specs[0].func is None
+    assert api_0_spec.col_specs[0].closed is None
+    assert api_0_spec.col_specs[0].label is None
+
+    assert api_0_spec.col_specs[1].col_nms == ['c']
+    assert api_0_spec.col_specs[1].type_ is None
+    assert api_0_spec.col_specs[1].func is None
+    assert api_0_spec.col_specs[1].closed is None
+    assert api_0_spec.col_specs[1].label is None
+
+
 def test_spec_from_yaml_str():
     """
     Test that we can build a Spec from a yaml str.
