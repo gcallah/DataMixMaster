@@ -9,9 +9,9 @@ import pandas as pd
 
 from source.api import call, URL
 from source.constants import (
-    TIME_SERIES, DAY, END_MONTH, END_YEAR, NAME, DESCR,
-    DTYPE, STYPE, API_RESP_HDRS, OUR_HDRS, COLS, DATA, COL_TYPE, BEG_MONTH,
-    BEG_YEAR
+    TIME_SERIES, NAME, DESCR,
+    DTYPE, STYPE, API_RESP_HDRS, OUR_HDRS, COLS, DATA, COL_TYPE,
+    TYPE_TO_DATE_FORMAT
 )
 from source.key.make import make_pk
 from source.response_parser import extract_df
@@ -30,14 +30,6 @@ LINK = 'link'
 DATA_DESCR = 'data description'
 
 DEF_JSON_ORIENT = 'index'
-
-TYPE_TO_DATE_FORMAT = {
-    (TIME_SERIES, DAY): '%Y-%m-%d',
-    (TIME_SERIES, BEG_MONTH): '%Y-%m',
-    (TIME_SERIES, END_MONTH): '%Y-%m',
-    (TIME_SERIES, BEG_YEAR): '%Y',
-    (TIME_SERIES, END_YEAR): '%Y'
-}
 
 
 class Col(object):

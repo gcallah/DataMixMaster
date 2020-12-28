@@ -6,7 +6,7 @@ after an API call.
 
 import pandas as pd
 
-from source.constants import DTYPE, STYPE, TIME_SERIES
+from source.constants import DTYPE, STYPE, TIME_SERIES, TYPE_TO_DATE_FORMAT
 from source.key.discover import PKDiscover
 from source.key.by_col_nm import pk_by_col_nm
 from source.key.multi_col_date import multi_col_date
@@ -66,13 +66,16 @@ def _format(api: dict, df: pd.DataFrame) -> pd.DataFrame:
 
     df.index = df.index.rename(common_pk_nm)
 
-    _type_index(api.get(DTYPE), df)
+    _type_index(api.get(DTYPE), api.get(STYPE), df)
 
     return df
 
 
-def _type_index(dtype, df):
+def _type_index(dtype, stype, df):
     if dtype == TIME_SERIES:
+        df.index = pd.to_datetime(df.index)
+        fmt = TYPE_TO_DATE_FORMAT[dtype, stype[1:]]
+        df.index = df.index.strftime(fmt)
         df.index = pd.to_datetime(df.index)
 
     return df

@@ -50,6 +50,12 @@ DATA : str
     DataSet data field.
 COL_TYPE : str
     DataSet column type field.
+
+TYPE_TO_DATE_FORMAT : dict
+    Dictionary mapping (dtype, period code) -> date format
+    - dtype is a string
+    - period code is a string such as "M" or "D"
+    - date format is a strftime-formatted string
 """
 
 # request methods
@@ -82,3 +88,12 @@ OUR_HDRS = 'our_hdrs'
 COLS = 'cols'
 DATA = 'data'
 COL_TYPE = 'type'
+
+
+TYPE_TO_DATE_FORMAT = {
+    (TIME_SERIES, DAY): '%Y-%m-%d',
+    (TIME_SERIES, BEG_MONTH): '%Y-%m',
+    (TIME_SERIES, END_MONTH): '%Y-%m',
+    (TIME_SERIES, BEG_YEAR): '%Y',
+    (TIME_SERIES, END_YEAR): '%Y'
+}
