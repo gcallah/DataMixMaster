@@ -7,9 +7,10 @@ from source.key.make import make_pk
 from source.key.name import get_common_pk_nm
 
 
-def test_make_date_from_datetime():
+def test_date_from_datetime():
     """
     Test that index column that comes to us in the format "YYYY-MM-DDTHH:mm:ss"
+    will be make into "YYY-MM-DD" if the STYPE is by days.
     """
     api = dict(
         dtype=TIME_SERIES,
