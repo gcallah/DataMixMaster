@@ -10,6 +10,7 @@ import re
 from source.exceptions import FetchDataRequestException, \
     FileNotFoundErrorWithMsg
 
+TARGET = 'target'
 FREQ = 'freq'
 APIs = 'APIs'
 ORIGIN = 'origin'
@@ -33,7 +34,7 @@ class Spec:
     """
     def __init__(self,
                  apis: dict,
-                 freq: str = None,
+                 target: dict = None,
                  origin: str = None,
                  start: str = None,
                  col_formats: dict = None,
@@ -41,7 +42,7 @@ class Spec:
                  title: str = None):
         self.api_specs = [APISpec.from_dict(str(api_id), api_spec)
                           for api_id, api_spec in apis.items()]
-        self.freq = freq
+        self.target = Target.from_dict(target)
         self.origin = origin
         self.start = start
         self.col_formats = col_formats
@@ -52,7 +53,7 @@ class Spec:
         api_specs = '\n'.join([str(api_spec)
                                for api_spec in self.api_specs])
 
-        return "\n".join([f'freq: {self.freq}',
+        return "\n".join([f'target: ({self.target})',
                           f'APIs: {api_specs}',
                           f'origin: {self.origin}',
                           f'start_date: {self.start}',
@@ -67,13 +68,15 @@ class Spec:
         """
         yaml_spec = _load_yaml_string(yaml_str, **kwargs)
 
-        return cls(apis=yaml_spec[APIs],
-                   freq=yaml_spec.get(FREQ),
-                   origin=yaml_spec.get(ORIGIN),
-                   start=yaml_spec.get(START),
-                   col_formats=yaml_spec.get(COL_FORMATS),
-                   col_renames=yaml_spec.get(COL_RENAMES),
-                   title=yaml_spec.get(TITLE))
+        return cls(
+            apis=yaml_spec[APIs],
+            target=yaml_spec.get(TARGET, dict()),
+            origin=yaml_spec.get(ORIGIN),
+            start=yaml_spec.get(START),
+            col_formats=yaml_spec.get(COL_FORMATS),
+            col_renames=yaml_spec.get(COL_RENAMES),
+            title=yaml_spec.get(TITLE)
+        )
 
     @classmethod
     def from_api_ids(cls, api_ids):
@@ -82,7 +85,28 @@ class Spec:
         joined.
         """
         apis = {api_id: None for api_id in api_ids}
-        return cls(apis=apis)
+        return cls(
+            apis=apis,
+            target=dict()
+        )
+
+
+class Target:
+    """
+    Attributes
+    ----------
+    freq : str
+        The frequency the API datasets should conform to.
+    """
+    def __init__(self, freq):
+        self.freq = freq
+
+    def __str__(self):
+        return f'freq: {self.freq}'
+
+    @classmethod
+    def from_dict(cls, d):
+        return cls(d.get(FREQ))
 
 
 class APISpec:

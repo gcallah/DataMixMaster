@@ -19,7 +19,7 @@ def test_unwritten_optional_cols_fields():
     '''
     spec = Spec.from_yaml_str(yaml_str)
 
-    assert spec.freq is None
+    assert spec.target.freq is None
 
     api_0_spec = [s for s in spec.api_specs if s.api_id == '0'][0]
     assert api_0_spec.col_specs[0].col_nms == ['a', 'b']
@@ -43,7 +43,8 @@ def test_spec_from_yaml_str():
     consts:
       &NO_CHANGE null
 
-    freq: 1Y
+    target:
+        freq: 1Y
 
     APIs:
       "0":
@@ -59,7 +60,7 @@ def test_spec_from_yaml_str():
     '''
     spec = Spec.from_yaml_str(yaml_str)
 
-    assert spec.freq == '1Y'
+    assert spec.target.freq == '1Y'
 
     api_0_spec = [s for s in spec.api_specs if s.api_id == '0'][0]
     assert api_0_spec.col_specs[0].col_nms == ['col_1']
@@ -90,7 +91,8 @@ def test_spec_from_yaml_str_with_params():
     consts:
       &NO_CHANGE null
 
-    freq: ${FREQ:2Y}
+    target:
+        freq: ${FREQ:2Y}
 
     APIs:
       ${API_1}:
@@ -103,7 +105,7 @@ def test_spec_from_yaml_str_with_params():
     kwargs = {'API_1': '999', 'FREQ': '1D'}
     spec = Spec.from_yaml_str(yaml_str, **kwargs)
 
-    assert spec.freq == '1D'
+    assert spec.target.freq == '1D'
 
     api_0_spec = [s for s in spec.api_specs if s.api_id == '999'][0]
     assert api_0_spec.col_specs[0].col_nms == ['col 1']

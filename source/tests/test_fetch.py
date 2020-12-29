@@ -56,7 +56,8 @@ def test_resample_one_select_another(from_api_call):
     consts:
       &NO_CHANGE null
 
-    freq: 7D
+    target:
+        freq: 7D
 
     APIs:
       "37":
