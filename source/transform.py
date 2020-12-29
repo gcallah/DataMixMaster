@@ -1,10 +1,10 @@
 # Copyright © 2020 API MixMaster LLC. All rights reserved.
 import pandas as pd
 
-from typing import List, Optional
+from typing import List
 
 from source.data_set import DataSet
-from source.spec import APISpec, ColSpec
+from source.spec import APISpec, ColSpec, Target
 
 FLOAT64 = 'float64'
 INT64 = 'int64'
@@ -16,19 +16,15 @@ DEF_ORIGIN = 'start_day'
 
 def transform(ds: DataSet,
               api_spec: APISpec,
-              freq: Optional[str] = None,
-              origin: Optional[str] = None,
-              start: Optional[str] = None) -> DataSet:
+              target: Target) -> DataSet:
     """
     Transform a DataSet according to the api spec.
 
     Parameters
     ----------
     ds : DataSet
-    freq : str
     api_spec : APISpec
-    origin : str
-    start : str
+    target : Target
 
     Returns
     -------
@@ -38,9 +34,9 @@ def transform(ds: DataSet,
 
     _select_rows(api_spec, ds)
 
-    _transform_cols(api_spec, ds, freq, origin)
+    _transform_cols(api_spec, ds, target.freq, target.origin)
 
-    _filter(ds, start)
+    _filter(ds, target.start)
 
     return ds
 

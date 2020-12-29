@@ -45,6 +45,8 @@ def test_spec_from_yaml_str():
 
     target:
         freq: 1Y
+        origin: '2020-02-01'
+        start: '1012-03-12'
 
     APIs:
       "0":
@@ -61,6 +63,8 @@ def test_spec_from_yaml_str():
     spec = Spec.from_yaml_str(yaml_str)
 
     assert spec.target.freq == '1Y'
+    assert spec.target.origin == '2020-02-01'
+    assert spec.target.start == '1012-03-12'
 
     api_0_spec = [s for s in spec.api_specs if s.api_id == '0'][0]
     assert api_0_spec.col_specs[0].col_nms == ['col_1']

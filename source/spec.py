@@ -35,16 +35,12 @@ class Spec:
     def __init__(self,
                  apis: dict,
                  target: dict = None,
-                 origin: str = None,
-                 start: str = None,
                  col_formats: dict = None,
                  col_renames: dict = None,
                  title: str = None):
         self.api_specs = [APISpec.from_dict(str(api_id), api_spec)
                           for api_id, api_spec in apis.items()]
         self.target = Target.from_dict(target)
-        self.origin = origin
-        self.start = start
         self.col_formats = col_formats
         self.col_renames = col_renames
         self.title = title
@@ -55,8 +51,6 @@ class Spec:
 
         return "\n".join([f'target: ({self.target})',
                           f'APIs: {api_specs}',
-                          f'origin: {self.origin}',
-                          f'start_date: {self.start}',
                           f'col_formats: {self.col_formats}',
                           f'col_renames: {self.col_renames}',
                           f'title: {self.title}'])
@@ -71,8 +65,6 @@ class Spec:
         return cls(
             apis=yaml_spec[APIs],
             target=yaml_spec.get(TARGET, dict()),
-            origin=yaml_spec.get(ORIGIN),
-            start=yaml_spec.get(START),
             col_formats=yaml_spec.get(COL_FORMATS),
             col_renames=yaml_spec.get(COL_RENAMES),
             title=yaml_spec.get(TITLE)
@@ -93,20 +85,38 @@ class Spec:
 
 class Target:
     """
+    Specifies target conditions for the resulting DataSet.
+
     Attributes
     ----------
     freq : str
         The frequency the API datasets should conform to.
+    origin : str
+        A point a time series should go through.
+    start : str
+        The lower bound of the time series. All times in the resulting DataSet
+        strictly less than it are discarded.
     """
-    def __init__(self, freq):
+    def __init__(self,
+                 freq: str = None,
+                 origin: str = None,
+                 start: str = None):
         self.freq = freq
+        self.origin = origin
+        self.start = start
 
     def __str__(self):
-        return f'freq: {self.freq}'
+        return "\n".join([f'freq: {self.freq}',
+                          f'origin: {self.origin}',
+                          f'start: {self.start}'])
 
     @classmethod
     def from_dict(cls, d):
-        return cls(d.get(FREQ))
+        return cls(
+            d.get(FREQ),
+            d.get(ORIGIN),
+            d.get(START)
+        )
 
 
 class APISpec:

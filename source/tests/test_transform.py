@@ -6,7 +6,7 @@ import pytest
 
 from source.constants import TIME_SERIES
 from source.data_set import DataSet, Col
-from source.spec import ColSpec, RowSpec
+from source.spec import ColSpec, RowSpec, Target
 from source.transform import transform
 
 
@@ -47,7 +47,9 @@ def test_transform_from_monthly_to_yearly():
                     row_specs=[],
                     index=None)
 
-    ds = transform(ds, api_spec, freq='2D')
+    target = Target(freq='2D')
+
+    ds = transform(ds, api_spec, target)
 
     correct_index = pd.date_range(start='1/1/2020', periods=2, freq='2D')
     correct_data = [[1.5, 1.0], [3.5, 3.0]]
@@ -96,7 +98,9 @@ def test_transform_from_yearly_to_monthly():
                     row_specs=[],
                     index=None)
 
-    ds = transform(ds, api_spec, '1MS')
+    target = Target(freq='1MS')
+
+    ds = transform(ds, api_spec, target)
 
     correct_index = pd.date_range(
         start='1/1/2020', periods=24, freq='1MS'
@@ -111,9 +115,6 @@ def test_transform_from_yearly_to_monthly():
                               index=correct_index,
                               columns=correct_col_nms,
                               dtype='float64')
-
-    print(f'ds.data {ds.data}')
-    print(f'correct df {correct_df}')
 
     assert ds.data.equals(correct_df)
 
@@ -149,10 +150,10 @@ def test_downsample_origin():
                     row_specs=[],
                     index=None)
 
-    origin = '2020-01-02'
-    ds = transform(ds, api_spec, freq='7D', origin='2020-01-02')
+    target = Target(freq='7D', origin='2020-01-02')
+    ds = transform(ds, api_spec, target)
 
-    correct_index = pd.to_datetime(['2019-12-26', origin, '2020-01-09',
+    correct_index = pd.to_datetime(['2019-12-26', target.origin, '2020-01-09',
                                     '2020-01-16', '2020-01-23'])
     correct_data = [1.0, 5.0, 12.0, 19.0, 23.5]
     correct_col_nms = ['val']
@@ -193,10 +194,10 @@ def test_filter_by_start_date():
                     row_specs=[],
                     index=None)
 
-    start = '2020-01-12'
-    ds = transform(ds, api_spec, start=start)
+    target = Target(start='2020-01-12')
+    ds = transform(ds, api_spec, target)
 
-    correct_index = pd.date_range(start='2020-01-12', periods=13, freq='1D')
+    correct_index = pd.date_range(start=target.start, periods=13, freq='1D')
     correct_data = [12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24]
     correct_col_nms = ['val']
 
@@ -244,7 +245,9 @@ def test_select_columns():
                     row_specs=[],
                     index=None)
 
-    ds = transform(ds, api_spec)
+    target = Target()
+
+    ds = transform(ds, api_spec, target)
 
     correct_index = pd.date_range(start='1/1/2020', periods=3, freq='1D')
     correct_data = [[1, 3],
@@ -298,7 +301,9 @@ def test_rows_with_uncastible_data():
                     row_specs=[],
                     index=None)
 
-    ds = transform(ds, api_spec)
+    target = Target()
+
+    ds = transform(ds, api_spec, target)
 
     correct_index = pd.DatetimeIndex(['1/1/2020', '1/3/2020'])
     correct_data = [[1.0, 2],
@@ -346,7 +351,9 @@ def test_row_filter():
                     col_specs=[],
                     index=None)
 
-    ds = transform(ds, api_spec)
+    target = Target()
+
+    ds = transform(ds, api_spec, target)
 
     correct_index = pd.DatetimeIndex(['1/2/2020'])
     correct_data = [['11', '22', '33']]
@@ -392,7 +399,9 @@ def test_index_shift():
                     col_specs=[],
                     index=Mock(shift='1D'))
 
-    ds = transform(ds, api_spec)
+    target = Target()
+
+    ds = transform(ds, api_spec, target)
 
     correct_index = pd.date_range(start='1/2/2020', periods=3, freq='1D')
     correct_data = [['1', '2', '3'],
@@ -445,7 +454,9 @@ def test_diff():
                     )],
                     index=None)
 
-    ds = transform(ds, api_spec)
+    target = Target()
+
+    ds = transform(ds, api_spec, target)
 
     correct_index = pd.date_range(start='1/1/2020', periods=3, freq='1D')
     correct_data = [[pd.NA, pd.NA, pd.NA],
@@ -493,7 +504,9 @@ def test_downsample_closure():
                     )],
                     index=None)
 
-    ds = transform(ds, api_spec, freq='7D')
+    target = Target(freq='7D')
+
+    ds = transform(ds, api_spec, target)
 
     index = pd.date_range(start='12/25/2019', periods=3, freq='7D')
     data = [1, 2, 3]
@@ -539,7 +552,9 @@ def test_downsample_label():
                     )],
                     index=None)
 
-    ds = transform(ds, api_spec, freq='7D')
+    target = Target(freq='7D')
+
+    ds = transform(ds, api_spec, target)
 
     index = pd.date_range(start='01/01/2020', periods=3, freq='7D')
     data = [1, 2, 3]

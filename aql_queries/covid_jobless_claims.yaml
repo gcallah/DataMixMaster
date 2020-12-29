@@ -3,7 +3,10 @@
 consts:
   &NO_CHANGE null
 
-freq: 7D
+target:
+  freq: 7D
+  origin: '2020-02-01'
+  start: '2020-02-01'
 
 APIs:
   "37":
@@ -29,8 +32,6 @@ APIs:
       shift: '1D'
 
 
-origin: '2020-02-01'
-start: '2020-02-01'
 col_formats:
   bg_posts: ".1%"
 col_renames:
