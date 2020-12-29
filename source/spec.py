@@ -20,7 +20,7 @@ COL_RENAMES = 'col_renames'
 TITLE = 'title'
 
 # This should be in env var, but we set a default just in case:
-AQL_QUERY_DIR = os.getenv("AQL_QUERY_DIR", default="../aql_queries")
+AQL_DIR = os.getenv("AQL_DIR", default="../aql_queries")
 
 
 class Spec:
@@ -322,7 +322,7 @@ def _get_spec_from_file(file_nm: str) -> str:
     """
     Get a join specification from a file.
     """
-    file_dir = Path(AQL_QUERY_DIR)
+    file_dir = Path(AQL_DIR)
     file = file_dir / file_nm
     try:
         yaml_str = file.read_text()

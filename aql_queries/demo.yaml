@@ -3,7 +3,8 @@
 consts:
   &NO_CHANGE null
 
-freq: 1MS
+target:
+  freq: 1MS
 
 APIs:
   "0":
