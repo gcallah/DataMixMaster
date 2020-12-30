@@ -2,10 +2,11 @@ import os
 import sys
 from pathlib import Path
 from unittest import mock
+from unittest.mock import patch
 
 from scripts.covid_unemp import (
     _get_states, State, _get_includes, HEAD, LOGO, MENU, _get_state_file,
-    SCRIPTS_DIR, _set_custom_footnotes, NEW_NAME
+    SCRIPTS_DIR, _set_custom_footnotes, NEW_NAME, _fetch, _fetch_retry
 )
 from source.data_set import DataSet, Col, DATA_DESCR
 
@@ -129,3 +130,17 @@ def test_custom_footnotes():
     ds = _set_custom_footnotes(ds, state_col_info)
     assert ds.cols[0].footnotes[DATA_DESCR] == 'new name'
     assert ds.cols[1].footnotes[DATA_DESCR] == 'i will stay :) '
+
+
+@patch('subprocess.run')
+@patch('time.sleep')
+def test_retry(sleep, run):
+    """
+    Test that we retry calling an API if it fails. We should retry several
+    times before giving up.
+    """
+    run.stdout.return_value = ''
+
+    _fetch_retry(State('TX', 'Texas', '48'))
+
+    assert sleep.called

@@ -7,6 +7,7 @@ import sys
 from collections import namedtuple
 from http.client import OK
 from pathlib import Path
+from typing import Optional
 
 from common.html_out import (
     dropdown_div, link, drop_button, body, download
@@ -15,7 +16,7 @@ from common.html_out import page_head, drop_items, metadata, html_doc
 from source.constants import SUB_PROC_RESP_SEP
 from source.converters.converters import convert
 from source.data_set import DataSet, DATA_DESCR
-from time import sleep
+import time
 
 HEAD = 'head'
 LOGO = 'logo'
@@ -32,6 +33,8 @@ HTML_TEMPLATES = os.getenv("HTML_TEMPLATES", default="./sfa/templates")
 STATE_FILE = sys.argv[1]
 
 NEW_NAME = "new_name"
+
+MAX_RETRY = 4
 
 # The following structure serves one purpose: to add
 # custom data description in the Data Set's footnotes.
@@ -56,7 +59,6 @@ STATE_COL_INFO = {
 
 State = namedtuple('State', ['abbr', 'full_nm', 'fips'])
 
-
 def main():
     """
     Read a states file. There is a default file in our DATA_DIR.
@@ -70,7 +72,14 @@ def main():
     _write_index(states)
 
     for state in states:
-        _fetch_for_state(state)
+        ds = _fetch_retry(state)
+        if not ds:
+            continue
+
+        _write(ds, state)
+
+        # slow down API calls so we don't hit API rate limits
+        time.sleep(5)
 
 
 def _get_state_file():
@@ -88,7 +97,29 @@ def _get_state_file():
     return state_file
 
 
-def _fetch_for_state(state):
+def _fetch_retry(state) -> Optional[DataSet]:
+    """
+    Tries to fetch the DataSet for the state. If that fetch fails, wait, then
+    try again. Each subsequent call, up to the max number of retries, we wait
+    longer.
+    """
+    ds = _fetch(state)
+    n = 1
+    while not ds:
+        if n > MAX_RETRY:
+            print(f'ERROR fetching for {state.full_nm}:'
+                  f'Exceeded maximum number of retries.')
+            return None
+
+        time.sleep(n ** 2 + 4)
+
+        ds = _fetch(state)
+        n += 1
+
+    return ds
+
+
+def _fetch(state) -> Optional[DataSet]:
     """
     Fetches for a state and writes html file.
     """
@@ -102,21 +133,22 @@ def _fetch_for_state(state):
     print(f'stdout: {result.stdout}')
     print(f'stderr: {result.stderr}')
 
-    http_code, content = result.stdout.split(SUB_PROC_RESP_SEP)
+    try:
+        http_code, content = result.stdout.split(SUB_PROC_RESP_SEP)
+    except ValueError:
+        return None
 
     if int(http_code) != OK:
-        return
+        return None
 
-    ds = DataSet.from_json(content)
+    return DataSet.from_json(content)
+
+
+def _write(ds, state):
     incl_text = _get_includes()
-
     ds = _set_custom_footnotes(ds, STATE_COL_INFO)
-
     _write_state(ds, incl_text, state, 'html')
     _write_state(ds, incl_text, state, 'csv')
-
-    # slow down API calls so we don't hit API rate limits
-    sleep(5)
 
 
 def _write_state(ds, incl_text, state, fmt):
