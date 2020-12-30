@@ -6,7 +6,8 @@ from unittest.mock import patch
 
 from scripts.covid_unemp import (
     _get_states, State, _get_includes, HEAD, LOGO, MENU, _get_state_file,
-    SCRIPTS_DIR, _set_custom_footnotes, NEW_NAME, _fetch, _fetch_retry
+    SCRIPTS_DIR, _set_custom_footnotes, NEW_NAME, _fetch, _fetch_retry,
+    _sleep_period, MAX_RETRY
 )
 from source.data_set import DataSet, Col, DATA_DESCR
 
@@ -143,4 +144,4 @@ def test_retry(sleep, run):
 
     _fetch_retry(State('TX', 'Texas', '48'))
 
-    assert sleep.called
+    sleep.assert_called_with(_sleep_period(MAX_RETRY))

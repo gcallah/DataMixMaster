@@ -111,12 +111,16 @@ def _fetch_retry(state) -> Optional[DataSet]:
                   f'Exceeded maximum number of retries.')
             return None
 
-        time.sleep(n ** 2 + 4)
+        time.sleep(_sleep_period(n))
 
         ds = _fetch(state)
         n += 1
 
     return ds
+
+
+def _sleep_period(n):
+    return n ** 2 + 4
 
 
 def _fetch(state) -> Optional[DataSet]:
