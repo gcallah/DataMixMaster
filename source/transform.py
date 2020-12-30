@@ -74,7 +74,18 @@ def _transform_cols(api_spec, ds, freq, origin):
     else:
         _update_no_freq(col_specs, ds)
 
+    _format(col_specs, ds)
     _rename(col_specs, ds)
+
+
+def _format(col_specs, ds):
+    """
+    Format columns.
+    """
+    col_format = {k: v for cs in col_specs for k, v in cs.format.items()}
+
+    for col_nm, fmt in col_format.items():
+        ds.data[col_nm] = ds.data[col_nm].map(lambda x: f'{x:{fmt}}')
 
 
 def _rename(col_specs, ds):

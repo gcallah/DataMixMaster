@@ -33,12 +33,12 @@ APIs:
       - names: [bg_posts]
         type: float64
         func: *NO_CHANGE
+        format:
+          bg_posts: ".1%"
         rename:
           bg_posts: "Percent Change in Job Postings Compared to Jan 2020"
     index:
       shift: '1D'
 
 
-col_formats:
-  bg_posts: ".1%"
 title: '${full_state:TX} Covid Cases, Deaths, and Initial Unemployment Claims'

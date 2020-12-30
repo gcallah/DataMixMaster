@@ -608,3 +608,54 @@ def test_rename_columns():
     actual_col_nms = [col.name for col in ds.cols]
     expected_cols = list(col_renames.values())
     assert actual_col_nms == expected_cols
+
+
+def test_col_formats():
+    """
+    Test that the AQL Spec can rename the joined DataSet's columns.
+    """
+    index = pd.date_range(start='1/1/2020', periods=3, freq='1D')
+    data = [[.1, .2, .3],
+            [.11, .22, .33],
+            [.111, .222, .333]]
+    col_nms = ['a', 'b', 'c']
+
+    df = pd.DataFrame(data=data,
+                      index=index,
+                      columns=col_nms)
+
+    cols = [Col(name=col_nm) for col_nm in col_nms]
+
+    ds = DataSet(
+        name="test ds",
+        descr="test ds",
+        dtype=TIME_SERIES,
+        stype="1M",
+        cols=cols,
+        df=df
+    )
+
+    spec = assemble_spec(spec_str="""
+    APIs:
+      "0":
+        cols:
+          - names: [a, b, c]
+            format:
+              a: ".1%"
+              b: ".1%"
+              c: ".1%"
+    """)
+
+    ds = transform(ds, spec.api_specs[0], spec.target)
+
+    correct_data = [
+        ['10.0%', '20.0%', '30.0%'],
+        ['11.0%', '22.0%', '33.0%'],
+        ['11.1%', '22.2%', '33.3%']
+    ]
+
+    correct_df = pd.DataFrame(data=correct_data,
+                              index=index,
+                              columns=col_nms)
+
+    assert ds.data.equals(correct_df)

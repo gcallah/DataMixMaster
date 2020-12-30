@@ -191,17 +191,20 @@ class ColSpec:
     label : str
         Determines which end of a resampling interval will serve as the index
         label.
+    format : dict
+        A map of column names to their column's desired formatting.
     rename : dict
         A map of column names to their desired names.
     """
 
     def __init__(self, col_nms, func=None, type_=None, closed=None,
-                 label=None, rename=None):
+                 label=None, format_=None, rename=None):
         self.col_nms = col_nms
         self.type_ = type_
         self.func = func
         self.closed = closed
         self.label = label
+        self.format = format_ or dict()
         self.rename = rename or dict()
 
     def __str__(self):
@@ -210,6 +213,7 @@ class ColSpec:
                f" func=({self.func if self.func else 'None'})" \
                f" closed=({self.closed})" \
                f" label=({self.label})" \
+               f" format=({self.format})" \
                f" rename=({self.rename})"
 
     @classmethod
@@ -230,6 +234,7 @@ class ColSpec:
                    d.get("type"),
                    d.get("closed"),
                    d.get("label"),
+                   d.get("format"),
                    d.get("rename"))
 
 

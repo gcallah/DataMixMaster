@@ -94,7 +94,7 @@
 </dd>
 <dt id="source.spec.ColSpec"><code class="flex name class">
 <span>class <span class="ident">ColSpec</span></span>
-<span>(</span><span>col_nms, func=None, type_=None, closed=None, label=None, rename=None)</span>
+<span>(</span><span>col_nms, func=None, type_=None, closed=None, label=None, format_=None, rename=None)</span>
 </code></dt>
 <dd>
 <div class="desc"><p>Details how columns will be resampled for the Join.</p>
@@ -112,6 +112,8 @@ applied.</dd>
 <dt><strong><code>label</code></strong> :&ensp;<code>str</code></dt>
 <dd>Determines which end of a resampling interval will serve as the index
 label.</dd>
+<dt><strong><code>format</code></strong> :&ensp;<code>dict</code></dt>
+<dd>A map of column names to their column's desired formatting.</dd>
 <dt><strong><code>rename</code></strong> :&ensp;<code>dict</code></dt>
 <dd>A map of column names to their desired names.</dd>
 </dl></div>

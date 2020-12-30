@@ -17,11 +17,10 @@ APIs:
       - names: [USD (AM), USD (PM)]
         func: mean
         type: float64
-
-col_formats:
-  "USD (AM)": ".2f"
-  "USD (PM)": ".2f"
-col_renames:
-  value: "Unemployment Rate"
-  "USD (AM)": "Gold price in USD (AM)"
-  "USD (PM)": "Gold price in USD (PM)"
+        format:
+          "USD (AM)": ".2f"
+          "USD (PM)": ".2f"
+        rename:
+          value: "Unemployment Rate"
+          "USD (AM)": "Gold price in USD (AM)"
+          "USD (PM)": "Gold price in USD (PM)"
