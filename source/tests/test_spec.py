@@ -54,6 +54,8 @@ def test_spec_from_yaml_str():
           - names: [col_1]
             type: float64
             func: mean
+            rename:
+              col_1: "new name"
         rows:
           - cond: "col_2 == 1"
         index:
@@ -70,6 +72,7 @@ def test_spec_from_yaml_str():
     assert api_0_spec.col_specs[0].col_nms == ['col_1']
     assert api_0_spec.col_specs[0].type_ == 'float64'
     assert api_0_spec.col_specs[0].func == 'mean'
+    assert api_0_spec.col_specs[0].rename == {'col_1': 'new name'}
 
     assert api_0_spec.row_specs[0].cond == 'col_2 == 1'
 

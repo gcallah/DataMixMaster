@@ -9,41 +9,6 @@ from source.post_process import post_process
 from source.spec import Spec
 
 
-def test_rename_columns():
-    """
-    Test that the AQL Spec can rename the joined DataSet's columns.
-    """
-    index = pd.date_range(start='1/1/2020', periods=3, freq='1D')
-    data = [[1, 2, 3],
-            [11, 22, 33],
-            [111, 222, 333]]
-    col_nms = ['a', 'b', 'c']
-
-    df = pd.DataFrame(data=data,
-                      index=index,
-                      columns=col_nms)
-
-    cols = [Col(name=col_nm) for col_nm in col_nms]
-
-    ds = DataSet(
-        name="test ds",
-        descr="test ds",
-        dtype=TIME_SERIES,
-        stype="1M",
-        cols=cols,
-        df=df
-    )
-
-    col_renames = {'a': 'Z', 'b': 'X', 'c': 'Y'}
-
-    spec = Spec(apis=dict(), target=dict(), col_renames=col_renames)
-    ds = post_process(ds, spec)
-
-    actual_col_nms = [col.name for col in ds.cols]
-    expected_cols = list(col_renames.values())
-    assert actual_col_nms == expected_cols
-
-
 def test_rename_dataset():
     """
     Test that the AQL Spec can rename the joined DataSet's name.

@@ -16,11 +16,16 @@ APIs:
         func: sum
         closed: right
         label: right
+        rename:
+          new_case: "Covid Cases"
+          new_death: "Covid Deaths"
   "38":
     cols:
       - names: [value]
         type: Int64
         func: *NO_CHANGE
+        rename:
+          value: "Initial Jobless Claims"
   "39":
     rows:
       - cond: "statefips == ${FIPS:48}"
@@ -28,15 +33,12 @@ APIs:
       - names: [bg_posts]
         type: float64
         func: *NO_CHANGE
+        rename:
+          bg_posts: "Percent Change in Job Postings Compared to Jan 2020"
     index:
       shift: '1D'
 
 
 col_formats:
   bg_posts: ".1%"
-col_renames:
-  new_case: ${new_case:Covid Cases}
-  new_death: ${new_death:Covid Deaths}
-  value: ${value:Initial Jobless Claims}
-  bg_posts: ${bg_posts:Percent Change in Job Postings Compared to Jan 2020}
 title: '${full_state:TX} Covid Cases, Deaths, and Initial Unemployment Claims'

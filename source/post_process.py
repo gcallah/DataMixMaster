@@ -27,8 +27,6 @@ def post_process(ds: DataSet, spec: Spec) -> DataSet:
 
     _format_columns(ds, spec.col_formats)
 
-    _rename_columns(ds, spec.col_renames)
-
     _rename_title(ds, spec.title)
 
     return ds
@@ -43,21 +41,6 @@ def _format_columns(ds, col_formats: dict):
 
     for col_nm, fmt in col_formats.items():
         ds.data[col_nm] = ds.data[col_nm].map(lambda x: f'{x:{fmt}}')
-
-
-def _rename_columns(ds: DataSet,
-                    col_renames: dict):
-    """
-    Rename the DataSet's columns.
-    """
-    if not col_renames:
-        return
-
-    ds.data = ds.data.rename(columns=col_renames)
-
-    for col in ds.cols:
-        if col.name in col_renames:
-            col.name = col_renames[col.name]
 
 
 def _rename_title(ds: DataSet,

@@ -74,6 +74,21 @@ def _transform_cols(api_spec, ds, freq, origin):
     else:
         _update_no_freq(col_specs, ds)
 
+    _rename(col_specs, ds)
+
+
+def _rename(col_specs, ds):
+    """
+    Rename the DataSet's columns.
+    """
+    col_rename = {k: v for cs in col_specs for k, v in cs.rename.items()}
+
+    ds.data = ds.data.rename(columns=col_rename)
+
+    for col in ds.cols:
+        if col.name in col_rename:
+            col.name = col_rename[col.name]
+
 
 def _change_in_freq(ds, freq):
     return freq is not None and ds.stype != freq

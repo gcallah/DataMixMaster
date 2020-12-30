@@ -36,13 +36,11 @@ class Spec:
                  apis: dict,
                  target: dict = None,
                  col_formats: dict = None,
-                 col_renames: dict = None,
                  title: str = None):
         self.api_specs = [APISpec.from_dict(str(api_id), api_spec)
                           for api_id, api_spec in apis.items()]
         self.target = Target.from_dict(target)
         self.col_formats = col_formats
-        self.col_renames = col_renames
         self.title = title
 
     def __str__(self):
@@ -52,7 +50,6 @@ class Spec:
         return "\n".join([f'target: ({self.target})',
                           f'APIs: {api_specs}',
                           f'col_formats: {self.col_formats}',
-                          f'col_renames: {self.col_renames}',
                           f'title: {self.title}'])
 
     @classmethod
@@ -66,7 +63,6 @@ class Spec:
             apis=yaml_spec[APIs],
             target=yaml_spec.get(TARGET, dict()),
             col_formats=yaml_spec.get(COL_FORMATS),
-            col_renames=yaml_spec.get(COL_RENAMES),
             title=yaml_spec.get(TITLE)
         )
 
@@ -195,22 +191,26 @@ class ColSpec:
     label : str
         Determines which end of a resampling interval will serve as the index
         label.
+    rename : dict
+        A map of column names to their desired names.
     """
 
     def __init__(self, col_nms, func=None, type_=None, closed=None,
-                 label=None):
+                 label=None, rename=None):
         self.col_nms = col_nms
         self.type_ = type_
         self.func = func
         self.closed = closed
         self.label = label
+        self.rename = rename or dict()
 
     def __str__(self):
         return f"col_nms=({str(self.col_nms)})" \
                f" type_=({self.type_ if self.type_ else 'None'})" \
                f" func=({self.func if self.func else 'None'})" \
                f" closed=({self.closed})" \
-               f" label=({self.label})"
+               f" label=({self.label})" \
+               f" rename=({self.rename})"
 
     @classmethod
     def from_dict(cls, d: dict):
@@ -229,7 +229,8 @@ class ColSpec:
                    d.get("func"),
                    d.get("type"),
                    d.get("closed"),
-                   d.get("label"))
+                   d.get("label"),
+                   d.get("rename"))
 
 
 class RowSpec:
