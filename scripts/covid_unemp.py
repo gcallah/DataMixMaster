@@ -59,6 +59,7 @@ STATE_COL_INFO = {
 
 State = namedtuple('State', ['abbr', 'full_nm', 'fips'])
 
+
 def main():
     """
     Read a states file. There is a default file in our DATA_DIR.
@@ -103,18 +104,14 @@ def _fetch_retry(state) -> Optional[DataSet]:
     try again. Each subsequent call, up to the max number of retries, we wait
     longer.
     """
-    ds = _fetch(state)
-    n = 1
-    while not ds:
-        if n > MAX_RETRY:
+    n = 0
+    while not (ds := _fetch(state)):
+        if (n := n + 1) > MAX_RETRY:
             print(f'ERROR fetching for {state.full_nm}:'
                   f'Exceeded maximum number of retries.')
             return None
 
         time.sleep(_sleep_period(n))
-
-        ds = _fetch(state)
-        n += 1
 
     return ds
 
