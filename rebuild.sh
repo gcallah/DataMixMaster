@@ -11,7 +11,7 @@ git pull origin master
 # activate our virtual env:
 source /home/$project_name/.virtualenvs/APIMM_venv/bin/activate
 # install all of our packages:
-pip install -r APIMixMaster/requirements/prod.txt
+pip install -r requirements/prod.txt
 echo "Going to reboot the webserver"
 API_TOKEN=$1 pa_reload_webapp.py $project_name.pythonanywhere.com
 touch reboot
