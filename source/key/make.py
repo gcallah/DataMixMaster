@@ -21,8 +21,10 @@ def make_pk(api: dict, df: pd.DataFrame) -> pd.DataFrame:
     Finds and creates a DataFrame's index from a DataFrame's columns.
     """
     key_type = api.get(KEY_TYPE, DEF_KEY_TYPE)
-    method = _KEY_TYPE_METHOD[key_type]
-    return _format(api, method(api, df)).sort_index()
+    ms = _KEY_TYPE_METHOD[key_type]
+    for m in ms:
+        df = m(api, df)
+    return df
 
 
 def _discover(api: dict, df: pd.DataFrame) -> pd.DataFrame:
@@ -50,13 +52,6 @@ def _multi_col_datetime(api: dict, df: pd.DataFrame) -> pd.DataFrame:
     )
 
 
-_KEY_TYPE_METHOD = {
-    1: _discover,
-    2: _by_column_name,
-    3: _multi_col_datetime
-}
-
-
 def _format(api: dict, df: pd.DataFrame) -> pd.DataFrame:
     """
     We rename the primary key to a common name to easily
@@ -72,6 +67,9 @@ def _format(api: dict, df: pd.DataFrame) -> pd.DataFrame:
 
 
 def _type_index(dtype, stype, df):
+    """
+    Type-casts DataFrame index.
+    """
     if dtype == TIME_SERIES:
         df.index = pd.to_datetime(df.index)
         fmt = TYPE_TO_DATE_FORMAT[dtype, stype[1:]]
@@ -79,3 +77,17 @@ def _type_index(dtype, stype, df):
         df.index = pd.to_datetime(df.index)
 
     return df
+
+
+def _sort(_: dict, df: pd.DataFrame):
+    """
+    Sorts DataFrame index.
+    """
+    return df.sort_index()
+
+
+_KEY_TYPE_METHOD = {
+    1: [_discover, _format, _sort],
+    2: [_by_column_name, _format, _sort],
+    3: [_multi_col_datetime, _format, _sort]
+}
