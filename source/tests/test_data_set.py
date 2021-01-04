@@ -4,13 +4,22 @@
 This file contains the tests for the DataSet class.
 """
 import json
+from unittest.mock import patch
 
 import pandas as pd
 import numpy as np
 
-from source.constants import TIME_SERIES, NAME, BEG_MONTH
+from source.constants import TIME_SERIES, NAME, BEG_MONTH, DTYPE, STYPE
 from source.data_set import DataSet, Col, DATA_DESCR
 from source.key.name import get_common_pk_nm
+from source.add_cols import ADD_COLS
+from source.response_parser import (
+    DATA_PATH, DATA_KIND, COL_HDR_PATH,
+    COL_HDR_KIND, VALUE, KEY
+)
+from source.tests.utils import custom_resp
+
+NON_EXISTENT_API = "-1"
 
 
 def test_col_str():
@@ -213,3 +222,39 @@ def test_not_eq():
                   df=df2)
 
     assert ds1 != ds2
+
+
+@patch('source.data_set.call')
+def test_user_supplied_column(call):
+    """
+    Test that the user can insert a column with a single, repeated entry.
+    """
+    api = {
+        ADD_COLS: {
+            "metal": "gold"
+        },
+        DTYPE: TIME_SERIES,
+        STYPE: '1MS',
+        COL_HDR_PATH: ['observations'],
+        COL_HDR_KIND: KEY,
+        DATA_PATH: ['observations'],
+        DATA_KIND: VALUE,
+    }
+    resp = custom_resp(
+        json_resp={"observations": [
+            {"date": "2020-01-01",
+             "col1": 1,
+             "col2": 2
+             },
+            {"date": "2020-02-01",
+             "col1": 3,
+             "col2": 4
+             }
+        ]
+        })
+
+    call.return_value = api, resp
+
+    ds = DataSet.from_api_call(NON_EXISTENT_API)
+
+    assert set(ds.data.columns) == {"metal", "col1", "col2"}

@@ -16,6 +16,7 @@ from source.api_db import get_APIs
 
 # our API fields
 from source.str_utils import is_true
+from source.tests.utils import custom_resp
 
 ACTIVE = 'active'
 METHOD = 'method'
@@ -31,8 +32,7 @@ GET = 'GET'
 # constants to be used for tests only
 MOCK_REQ = 'MOCK_REQ'
 MOCK_RESP_CODE = OK
-MOCK_RESP_DATA = bytes(json.dumps(
-            {"observations": [
+MOCK_RESP_DATA = {"observations": [
                 {"date": "2020-01-01",
                  "col1": 1,
                  "col2": 2
@@ -42,7 +42,6 @@ MOCK_RESP_DATA = bytes(json.dumps(
                  "col2": 4
                  }
             ]}
-        ), 'UTF-8')
 
 
 def call(api_id: str) -> Tuple[dict, Response]:
@@ -94,7 +93,7 @@ def _req(api) -> Response:
     a stock response will be given.
     """
     if is_true(get_prop(MOCK_REQ, "False")):
-        return _mk_test_resp()
+        return custom_resp(MOCK_RESP_DATA)
 
     return requests.request(
         method=api.get(METHOD, GET),
@@ -154,13 +153,3 @@ def _sub_var_params(api: dict):
             api[PARAMS] = dict()
 
         api[PARAMS][key] = val
-
-
-def _mk_test_resp():
-    """
-    Make a default response for tests.
-    """
-    resp = Response()
-    resp.status_code = MOCK_RESP_CODE
-    resp._content = MOCK_RESP_DATA
-    return resp

@@ -758,5 +758,27 @@
                 "fmt": "%d"
             }
         }
+    },
+    "40":
+    {
+        "active": false,
+        "name": "HMDA Agg",
+        "descr": "HMDA Agg",
+        "dtype": "time series",
+        "stype": "1Y",
+        "col_hdr_path": ["aggregations"],
+        "col_hdr_kind": "key",
+        "data_path": ["aggregations"],
+        "data_kind": "value",
+        "url": "https://ffiec.cfpb.gov/v2/data-browser-api/view/aggregations",
+        "key_type": 4,
+        "pks": ["sexes", "races"],
+        "params":
+        {
+            "years": "2018",
+            "states": "TX",
+            "actions_taken": "5,6",
+            "races": "White,Asian,Joint"
+        }
     }
 }

@@ -14,6 +14,7 @@ from source.constants import (
     TYPE_TO_DATE_FORMAT
 )
 from source.key.make import make_pk
+from source.add_cols import add_cols
 from source.response_parser import extract_df
 
 # display entire dataframe
@@ -194,6 +195,8 @@ class DataSet(object):
         api, resp = call(api_id)
 
         df = extract_df(api_id, api, resp)
+
+        df = add_cols(api, df)
 
         df = make_pk(api, df)
 
