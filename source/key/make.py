@@ -13,7 +13,11 @@ from source.key.multi_col_date import multi_col_date
 from source.key.name import get_common_pk_nm
 
 KEY_TYPE = 'key_type'
-DEF_KEY_TYPE = 1
+DISCOVER = 1
+BY_COL_NM = 2
+MULTI_COL_DATETIME = 3
+NO_OP = 4
+DEF_KEY_TYPE = DISCOVER
 
 
 def make_pk(api: dict, df: pd.DataFrame) -> pd.DataFrame:
@@ -21,7 +25,7 @@ def make_pk(api: dict, df: pd.DataFrame) -> pd.DataFrame:
     Finds and creates a DataFrame's index from a DataFrame's columns.
     """
     key_type = api.get(KEY_TYPE, DEF_KEY_TYPE)
-    ms = _KEY_TYPE_METHOD[key_type]
+    ms = _KEY_TYPE_METHODS[key_type]
     for m in ms:
         df = m(api, df)
     return df
@@ -86,8 +90,9 @@ def _sort(_: dict, df: pd.DataFrame):
     return df.sort_index()
 
 
-_KEY_TYPE_METHOD = {
-    1: [_discover, _format, _sort],
-    2: [_by_column_name, _format, _sort],
-    3: [_multi_col_datetime, _format, _sort]
+_KEY_TYPE_METHODS = {
+    DISCOVER: [_discover, _format, _sort],
+    BY_COL_NM: [_by_column_name, _format, _sort],
+    MULTI_COL_DATETIME: [_multi_col_datetime, _format, _sort],
+    NO_OP: []
 }
