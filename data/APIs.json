@@ -761,11 +761,11 @@
     },
     "40":
     {
-        "active": false,
+        "active": true,
         "name": "HMDA Agg",
         "descr": "HMDA Agg",
-        "dtype": "time series",
-        "stype": "1Y",
+        "dtype": null,
+        "stype": null,
         "col_hdr_path": ["aggregations"],
         "col_hdr_kind": "key",
         "data_path": ["aggregations"],
