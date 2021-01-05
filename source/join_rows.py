@@ -9,7 +9,6 @@ def join_rows(dss: List[DataSet], spec: Spec):
     for rj in spec.row_joins:
         rj_dss, dss = _split(dss, rj)
         rj_ds = _concat(rj_dss)
-        print(rj_ds)
         dss.append(rj_ds)
 
     return dss

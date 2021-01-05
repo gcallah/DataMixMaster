@@ -69,7 +69,7 @@
 </dd>
 <dt id="source.data_set.DataSet"><code class="flex name class">
 <span>class <span class="ident">DataSet</span></span>
-<span>(</span><span>name: str, descr: str, dtype: str = None, stype: str = None, our_hdrs: dict = None, api_resp_hdrs: dict = None, cols: List[<a title="source.data_set.Col" href="#source.data_set.Col">Col</a>] = None, df: pandas.core.frame.DataFrame = None)</span>
+<span>(</span><span>name: str, descr: str, tag: str = None, dtype: str = None, stype: str = None, our_hdrs: dict = None, api_resp_hdrs: dict = None, cols: List[<a title="source.data_set.Col" href="#source.data_set.Col">Col</a>] = None, df: pandas.core.frame.DataFrame = None)</span>
 </code></dt>
 <dd>
 <div class="desc"><p>This class represents a distinct collection of data.</p>
@@ -81,6 +81,8 @@ are parsed and stored as a DataSet.</p>
 <dd>The name of the DataSet.</dd>
 <dt><strong><code>descr</code></strong> :&ensp;<code>str</code></dt>
 <dd>A description of the DataSet.</dd>
+<dt><strong><code>tag</code></strong> :&ensp;<code>str</code></dt>
+<dd>An identifying tag used to refer to a DataSet in an AQL statement</dd>
 <dt><strong><code>cols</code></strong> :&ensp;<code>List[<a title="source.data_set.Col" href="#source.data_set.Col">Col</a>]</code></dt>
 <dd>A list of the DataSet's columns and metadata about the columns.
 The column's name is unique per DataSet.</dd>

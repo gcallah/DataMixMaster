@@ -1,7 +1,7 @@
 
 import pandas as pd
 
-ADD_COLS = 'label_col'
+ADD_COLS = 'add_cols'
 
 
 def add_cols(api: dict, df: pd.DataFrame):
