@@ -18,6 +18,7 @@ START = 'start'
 COL_FORMATS = 'col_formats'
 COL_RENAMES = 'col_renames'
 TITLE = 'title'
+ROW_JOINS = 'row_joins'
 
 # This should be in env var, but we set a default just in case:
 AQL_DIR = os.getenv("AQL_DIR", default="../aql_queries")
@@ -35,13 +36,13 @@ class Spec:
     def __init__(self,
                  apis: dict,
                  target: dict = None,
-                 col_formats: dict = None,
-                 title: str = None):
+                 title: str = None,
+                 row_joins: List[List[str]] = None):
         self.api_specs = [APISpec.from_dict(str(api_id), api_spec)
                           for api_id, api_spec in apis.items()]
         self.target = Target.from_dict(target)
-        self.col_formats = col_formats
         self.title = title
+        self.row_joins = row_joins or []
 
     def __str__(self):
         api_specs = '\n'.join([str(api_spec)
@@ -49,7 +50,6 @@ class Spec:
 
         return "\n".join([f'target: ({self.target})',
                           f'APIs: {api_specs}',
-                          f'col_formats: {self.col_formats}',
                           f'title: {self.title}'])
 
     @classmethod
@@ -62,8 +62,8 @@ class Spec:
         return cls(
             apis=yaml_spec[APIs],
             target=yaml_spec.get(TARGET, dict()),
-            col_formats=yaml_spec.get(COL_FORMATS),
-            title=yaml_spec.get(TITLE)
+            title=yaml_spec.get(TITLE),
+            row_joins=yaml_spec.get(ROW_JOINS)
         )
 
     @classmethod

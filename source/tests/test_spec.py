@@ -63,6 +63,9 @@ def test_spec_from_yaml_str():
         index:
           shift: "1D"
       "14": *NO_CHANGE
+
+    row_joins:
+        - ["0", "14"]
     '''
     spec = Spec.from_yaml_str(yaml_str)
 
@@ -83,6 +86,8 @@ def test_spec_from_yaml_str():
 
     api_0_spec = [s for s in spec.api_specs if s.api_id == '14'][0]
     assert api_0_spec.col_specs == []
+
+    assert spec.row_joins == [["0", "14"]]
 
 
 def test_spec_from_yaml_str_with_params():

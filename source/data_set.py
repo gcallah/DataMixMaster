@@ -89,6 +89,8 @@ class DataSet(object):
         The name of the DataSet.
     descr : str
         A description of the DataSet.
+    tag : str
+        An identifying tag used to refer to a DataSet in an AQL statement
     cols : List[Col]
         A list of the DataSet's columns and metadata about the columns.
         The column's name is unique per DataSet.
@@ -108,6 +110,7 @@ class DataSet(object):
     def __init__(self,
                  name: str,
                  descr: str,
+                 tag: str = None,
                  dtype: str = None,
                  stype: str = None,
                  our_hdrs: dict = None,
@@ -117,6 +120,8 @@ class DataSet(object):
 
         self.name = name
         self.descr = descr
+
+        self.tag = tag
 
         self.cols = cols
         self.data = df
@@ -208,6 +213,7 @@ class DataSet(object):
 
         return cls(api.get(NAME),
                    api.get(DESCR),
+                   tag=api_id,
                    dtype=api.get(DTYPE),
                    stype=api.get(STYPE),
                    our_hdrs=api.get('headers'),

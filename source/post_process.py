@@ -25,22 +25,9 @@ def post_process(ds: DataSet, spec: Spec) -> DataSet:
 
     _remove_nan_rows(ds)
 
-    _format_columns(ds, spec.col_formats)
-
     _rename_title(ds, spec.title)
 
     return ds
-
-
-def _format_columns(ds, col_formats: dict):
-    """
-    Apply string formatting to columns.
-    """
-    if not col_formats:
-        return
-
-    for col_nm, fmt in col_formats.items():
-        ds.data[col_nm] = ds.data[col_nm].map(lambda x: f'{x:{fmt}}')
 
 
 def _rename_title(ds: DataSet,

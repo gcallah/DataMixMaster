@@ -2,6 +2,7 @@
 
 from source.data_set import DataSet
 from source.join_cols import join_cols
+from source.join_rows import join_rows
 from source.post_process import post_process
 from source.spec import Spec
 from source.transform import transform
@@ -26,6 +27,7 @@ def fetch(spec: Spec) -> DataSet:
         ds = transform(ds, api_spec, spec.target)
         dss.append(ds)
 
+    dss = join_rows(dss, spec)
     ds = join_cols(dss)
 
     ds = post_process(ds, spec)
