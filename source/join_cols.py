@@ -15,7 +15,7 @@ SIMPLE = 'simple'
 METHOD = 'method'
 
 
-def join(data_sets: List[DataSet]) -> DataSet:
+def join_cols(data_sets: List[DataSet]) -> DataSet:
     """
     Joins any number datasets of like dtype and stype.
 
