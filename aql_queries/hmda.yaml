@@ -9,4 +9,4 @@ APIs:
 row_joins:
     - ["40", "41"]
 
-title: "${state:TX} HMDA by Sex and Race"
+title: "${states:TX} HMDA by Sex and Race"
