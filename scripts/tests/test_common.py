@@ -4,7 +4,7 @@ from pathlib import Path
 from unittest import mock
 from unittest.mock import patch
 
-from scripts.common import (
+from scripts.state_common import (
     get_state_file, State, get_states, fetch_retry,
     _sleep_period, _get_includes, HEAD, LOGO, MENU, SCRIPTS_DIR, MAX_RETRY
 )

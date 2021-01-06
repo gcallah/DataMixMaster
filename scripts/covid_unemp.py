@@ -2,7 +2,7 @@
 
 import os
 
-from scripts.common import (
+from scripts.state_common import (
     State, get_states, fetch_retry, write_state,
     _write_index
 )

@@ -781,7 +781,7 @@
             "sexes": "Male,Female,Joint,Sex Not Available",
             "races": "White,Asian,Joint,Native Hawaiian or Other Pacific Islander,Race Not Available,Free Form Text Only,American Indian or Alaska Native,Black or African American,2 or more minority races"
         },
-        "var_params":
+        "variable_params":
         {
             "states": "TX"
         }
@@ -808,7 +808,7 @@
             "sexes": "Male,Female,Joint,Sex Not Available",
             "races": "White,Asian,Joint,Native Hawaiian or Other Pacific Islander,Race Not Available,Free Form Text Only,American Indian or Alaska Native,Black or African American,2 or more minority races"
         },
-        "var_params":
+        "variable_params":
         {
             "states": "TX"
         }
