@@ -22,7 +22,7 @@ def main():
     """
     states = get_states()
 
-    _write_index("HMDA", states)
+    _write_index("HMDA by State, Sex, and Race", states)
 
     for state in states:
         env = _get_env(state)
