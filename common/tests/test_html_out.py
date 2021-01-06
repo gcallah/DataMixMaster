@@ -13,7 +13,7 @@ from common.html_out import close_tag, PAR, td, TD, dropdown_div
 from common.html_out import DROPDOWN_CLS, HREF, link, _add_attr, CLASS
 from common.html_out import drop_button, BUTTON, DROPDOWN_BTN_CLS
 from common.html_out import drop_items, page_head
-from scripts.covid_unemp import DOWNLOAD
+from scripts.common import DOWNLOAD
 
 HELLO = "Hello world!"
 TEST_TAG = "test"
