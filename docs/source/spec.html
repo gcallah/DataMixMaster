@@ -57,7 +57,7 @@
 <dl>
 <dt id="source.spec.APISpec"><code class="flex name class">
 <span>class <span class="ident">APISpec</span></span>
-<span>(</span><span>api_id, cols, rows, index)</span>
+<span>(</span><span>api_id, cols, rows, index, params)</span>
 </code></dt>
 <dd>
 <div class="desc"><p>Specification for how an API needs to be transformed in order to be joined.</p>
@@ -71,16 +71,20 @@
 <dd>Transformation instructions for the DataSet's rows.</dd>
 <dt><strong><code>index</code></strong> :&ensp;<code>list</code></dt>
 <dd>Transformation instructions for the DataSet's index.</dd>
+<dt><strong><code>params</code></strong> :&ensp;<code>dict</code></dt>
+<dd>Overwrites variable url parameters in API call.</dd>
 </dl></div>
 <h3>Static methods</h3>
 <dl>
 <dt id="source.spec.APISpec.from_dict"><code class="name flex">
-<span>def <span class="ident">from_dict</span></span>(<span>api_id: str, api_spec: dict)</span>
+<span>def <span class="ident">from_dict</span></span>(<span>api_id: str, d: dict)</span>
 </code></dt>
 <dd>
 <div class="desc"><p>Builds a AQL Spec from a dictionary.</p>
 <h2 id="parameters">Parameters</h2>
 <dl>
+<dt><strong><code>api_id</code></strong> :&ensp;<code>str</code></dt>
+<dd>&nbsp;</dd>
 <dt><strong><code>d</code></strong> :&ensp;<code>dict</code></dt>
 <dd>&nbsp;</dd>
 </dl>

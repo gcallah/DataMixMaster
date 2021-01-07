@@ -129,13 +129,16 @@ class APISpec:
         Transformation instructions for the DataSet's rows.
     index : list
         Transformation instructions for the DataSet's index.
+    params : dict
+        Overwrites variable url parameters in API call.
     """
 
-    def __init__(self, api_id, cols, rows, index):
+    def __init__(self, api_id, cols, rows, index, params):
         self.api_id = api_id
         self.col_specs = [ColSpec.from_dict(c) for c in cols] if cols else []
         self.row_specs = [RowSpec.from_dict(r) for r in rows] if rows else []
         self.index = IndexSpec.from_dict(index) if index else None
+        self.params = params
 
     def __str__(self):
         ret = f"{self.api_id}: "
@@ -145,31 +148,31 @@ class APISpec:
             ret += f" row_specs=({([str(r) for r in self.row_specs])})"
         if self.index:
             ret += f" index=({str(self.index)})"
+        if self.params:
+            ret += f" params=({str(self.params)})"
 
         return ret
 
     @classmethod
-    def from_dict(cls, api_id: str, api_spec: dict):
+    def from_dict(cls, api_id: str, d: dict):
         """
         Builds a AQL Spec from a dictionary.
 
         Parameters
         ----------
+        api_id : str
         d : dict
 
         Returns
         -------
         APISpec
         """
-        # the api id should be the only key in this dictionary
-        cols = api_spec.get('cols') if api_spec else None
-        rows = api_spec.get('rows') if api_spec else None
-        index = api_spec.get('index') if api_spec else None
         return cls(
             api_id=api_id,
-            cols=cols,
-            rows=rows,
-            index=index
+            cols=d.get('cols') if d else None,
+            rows=d.get('rows') if d else None,
+            index=d.get('index') if d else None,
+            params=d.get('params') if d else None
         )
 
 

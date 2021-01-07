@@ -62,6 +62,9 @@ def test_spec_from_yaml_str():
           - cond: "col_2 == 1"
         index:
           shift: "1D"
+        params:
+          key1: val1
+          key2: val2
       "14": *NO_CHANGE
 
     row_joins:
@@ -79,10 +82,9 @@ def test_spec_from_yaml_str():
     assert api_0_spec.col_specs[0].func == 'mean'
     assert api_0_spec.col_specs[0].format == {'col_1': '.1%'}
     assert api_0_spec.col_specs[0].rename == {'col_1': 'new name'}
-
     assert api_0_spec.row_specs[0].cond == 'col_2 == 1'
-
     assert api_0_spec.index.shift == "1D"
+    assert api_0_spec.params == dict(key1="val1", key2="val2")
 
     api_0_spec = [s for s in spec.api_specs if s.api_id == '14'][0]
     assert api_0_spec.col_specs == []
