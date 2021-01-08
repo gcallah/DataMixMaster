@@ -21,7 +21,7 @@ TITLE = 'title'
 ROW_JOINS = 'row_joins'
 
 # This should be in env var, but we set a default just in case:
-AQL_DIR = os.getenv("AQL_DIR", default="../aql_queries")
+AQL_DIR = os.getenv("AQL_DIR", default="../queries")
 
 
 class Spec:
