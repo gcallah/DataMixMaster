@@ -94,3 +94,11 @@ class FileNotFoundErrorWithMsg(ExceptionWithCodeAndMsg):
     """
     def __init__(self, message):
         super().__init__(BAD_REQUEST, message)
+
+
+class UnknownSubprocessException(ExceptionWithCodeAndMsg):
+    """
+    Used for unexpected exceptions raised in a subprocess.
+    """
+    def __init__(self, message):
+        super().__init__(BAD_REQUEST, message)

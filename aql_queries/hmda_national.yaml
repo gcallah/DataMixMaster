@@ -1,0 +1,13 @@
+
+consts:
+  &NO_CHANGE null
+
+APIs:
+  "40":
+    vars:
+      states: "TX"
+
+row_joins:
+    - ["40", "41"]
+
+title: "${states:TX} HMDA by Sex and Race"

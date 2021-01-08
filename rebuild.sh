@@ -4,12 +4,12 @@
 
 touch rebuild
 
-export project_name=APIMixMaster
+export project_name=sfadashboard
 
 # get new source code onto the server
 git pull origin master
 # activate our virtual env:
-source /home/$project_name/.virtualenvs/sfa/bin/activate
+source /home/$project_name/.virtualenvs/APIMM_venv/bin/activate
 # install all of our packages:
 pip install -r requirements/prod.txt
 echo "Going to reboot the webserver"

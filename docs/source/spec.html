@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1" />
-<meta name="generator" content="pdoc 0.9.1" />
+<meta name="generator" content="pdoc 0.9.2" />
 <title>source.spec API documentation</title>
 <meta name="description" content="" />
 <link rel="preload stylesheet" as="style" href="https://cdnjs.cloudflare.com/ajax/libs/10up-sanitize.css/11.0.1/sanitize.min.css" integrity="sha256-PK9q560IAAa6WVRRh76LtCaI8pjTJ2z11v0miyNNjrs=" crossorigin>
@@ -57,7 +57,7 @@
 <dl>
 <dt id="source.spec.APISpec"><code class="flex name class">
 <span>class <span class="ident">APISpec</span></span>
-<span>(</span><span>api_id, freq, col_specs, row_specs)</span>
+<span>(</span><span>api_id, cols, rows, index, params)</span>
 </code></dt>
 <dd>
 <div class="desc"><p>Specification for how an API needs to be transformed in order to be joined.</p>
@@ -65,25 +65,40 @@
 <dl>
 <dt><strong><code>api_id</code></strong> :&ensp;<code>str</code></dt>
 <dd>The id of the API to be transformed.</dd>
-<dt><strong><code>freq</code></strong> :&ensp;<code>str</code></dt>
-<dd>(for Time Series only) The frequency the DataSet is being transformed
-into.</dd>
 <dt><strong><code>col_specs</code></strong> :&ensp;<code>list</code></dt>
 <dd>Transformation instructions for each column in the DataSet.</dd>
+<dt><strong><code>row_specs</code></strong> :&ensp;<code>list</code></dt>
+<dd>Transformation instructions for the DataSet's rows.</dd>
+<dt><strong><code>index</code></strong> :&ensp;<code>list</code></dt>
+<dd>Transformation instructions for the DataSet's index.</dd>
+<dt><strong><code>params</code></strong> :&ensp;<code>dict</code></dt>
+<dd>Overwrites variable url parameters in API call.</dd>
 </dl></div>
 <h3>Static methods</h3>
 <dl>
 <dt id="source.spec.APISpec.from_dict"><code class="name flex">
-<span>def <span class="ident">from_dict</span></span>(<span>d)</span>
+<span>def <span class="ident">from_dict</span></span>(<span>api_id: str, d: dict)</span>
 </code></dt>
 <dd>
-<div class="desc"></div>
+<div class="desc"><p>Builds a AQL Spec from a dictionary.</p>
+<h2 id="parameters">Parameters</h2>
+<dl>
+<dt><strong><code>api_id</code></strong> :&ensp;<code>str</code></dt>
+<dd>&nbsp;</dd>
+<dt><strong><code>d</code></strong> :&ensp;<code>dict</code></dt>
+<dd>&nbsp;</dd>
+</dl>
+<h2 id="returns">Returns</h2>
+<dl>
+<dt><code><a title="source.spec.APISpec" href="#source.spec.APISpec">APISpec</a></code></dt>
+<dd>&nbsp;</dd>
+</dl></div>
 </dd>
 </dl>
 </dd>
 <dt id="source.spec.ColSpec"><code class="flex name class">
 <span>class <span class="ident">ColSpec</span></span>
-<span>(</span><span>col_nms, func, type_)</span>
+<span>(</span><span>col_nms, func=None, type_=None, closed=None, label=None, format_=None, rename=None)</span>
 </code></dt>
 <dd>
 <div class="desc"><p>Details how columns will be resampled for the Join.</p>
@@ -96,20 +111,65 @@ into.</dd>
 applied.</dd>
 <dt><strong><code>func</code></strong> :&ensp;<code>str</code></dt>
 <dd>The name of the function transforming the columns.</dd>
+<dt><strong><code>closed</code></strong> :&ensp;<code>str</code></dt>
+<dd>Determines which end of a resampling interval will be closed.</dd>
+<dt><strong><code>label</code></strong> :&ensp;<code>str</code></dt>
+<dd>Determines which end of a resampling interval will serve as the index
+label.</dd>
+<dt><strong><code>format</code></strong> :&ensp;<code>dict</code></dt>
+<dd>A map of column names to their column's desired formatting.</dd>
+<dt><strong><code>rename</code></strong> :&ensp;<code>dict</code></dt>
+<dd>A map of column names to their desired names.</dd>
 </dl></div>
 <h3>Static methods</h3>
 <dl>
 <dt id="source.spec.ColSpec.from_dict"><code class="name flex">
-<span>def <span class="ident">from_dict</span></span>(<span>d)</span>
+<span>def <span class="ident">from_dict</span></span>(<span>d: dict)</span>
+</code></dt>
+<dd>
+<div class="desc"><p>Builds a AQL ColSpec from a dictionary.</p>
+<h2 id="parameters">Parameters</h2>
+<dl>
+<dt><strong><code>d</code></strong> :&ensp;<code>dict</code></dt>
+<dd>&nbsp;</dd>
+</dl>
+<h2 id="returns">Returns</h2>
+<dl>
+<dt><code><a title="source.spec.ColSpec" href="#source.spec.ColSpec">ColSpec</a></code></dt>
+<dd>&nbsp;</dd>
+</dl></div>
+</dd>
+</dl>
+</dd>
+<dt id="source.spec.IndexSpec"><code class="flex name class">
+<span>class <span class="ident">IndexSpec</span></span>
+<span>(</span><span>shift)</span>
 </code></dt>
 <dd>
 <div class="desc"></div>
+<h3>Static methods</h3>
+<dl>
+<dt id="source.spec.IndexSpec.from_dict"><code class="name flex">
+<span>def <span class="ident">from_dict</span></span>(<span>d)</span>
+</code></dt>
+<dd>
+<div class="desc"><p>Builds a AQL IndexSpec from a dictionary.</p>
+<h2 id="parameters">Parameters</h2>
+<dl>
+<dt><strong><code>d</code></strong> :&ensp;<code>dict</code></dt>
+<dd>&nbsp;</dd>
+</dl>
+<h2 id="returns">Returns</h2>
+<dl>
+<dt><code><a title="source.spec.IndexSpec" href="#source.spec.IndexSpec">IndexSpec</a></code></dt>
+<dd>&nbsp;</dd>
+</dl></div>
 </dd>
 </dl>
 </dd>
 <dt id="source.spec.RowSpec"><code class="flex name class">
 <span>class <span class="ident">RowSpec</span></span>
-<span>(</span><span>cond, col, val)</span>
+<span>(</span><span>cond)</span>
 </code></dt>
 <dd>
 <div class="desc"><p>Details which rows will be selected in the DataSet.</p>
@@ -130,7 +190,7 @@ applied.</dd>
 </dd>
 <dt id="source.spec.Spec"><code class="flex name class">
 <span>class <span class="ident">Spec</span></span>
-<span>(</span><span>api_specs, origin, start, col_renames, title)</span>
+<span>(</span><span>apis: dict, target: dict = None, title: str = None, row_joins: List[List[str]] = None)</span>
 </code></dt>
 <dd>
 <div class="desc"><p>The specification for the creation of a new DataSet based on other
@@ -152,6 +212,32 @@ joined.</p></div>
 </code></dt>
 <dd>
 <div class="desc"><p>Creates a join spec from a yaml string.</p></div>
+</dd>
+</dl>
+</dd>
+<dt id="source.spec.Target"><code class="flex name class">
+<span>class <span class="ident">Target</span></span>
+<span>(</span><span>freq: str = None, origin: str = None, start: str = None)</span>
+</code></dt>
+<dd>
+<div class="desc"><p>Specifies target conditions for the resulting DataSet.</p>
+<h2 id="attributes">Attributes</h2>
+<dl>
+<dt><strong><code>freq</code></strong> :&ensp;<code>str</code></dt>
+<dd>The frequency the API datasets should conform to.</dd>
+<dt><strong><code>origin</code></strong> :&ensp;<code>str</code></dt>
+<dd>A point a time series should go through.</dd>
+<dt><strong><code>start</code></strong> :&ensp;<code>str</code></dt>
+<dd>The lower bound of the time series. All times in the resulting DataSet
+strictly less than it are discarded.</dd>
+</dl></div>
+<h3>Static methods</h3>
+<dl>
+<dt id="source.spec.Target.from_dict"><code class="name flex">
+<span>def <span class="ident">from_dict</span></span>(<span>d)</span>
+</code></dt>
+<dd>
+<div class="desc"></div>
 </dd>
 </dl>
 </dd>
@@ -189,6 +275,12 @@ joined.</p></div>
 </ul>
 </li>
 <li>
+<h4><code><a title="source.spec.IndexSpec" href="#source.spec.IndexSpec">IndexSpec</a></code></h4>
+<ul class="">
+<li><code><a title="source.spec.IndexSpec.from_dict" href="#source.spec.IndexSpec.from_dict">from_dict</a></code></li>
+</ul>
+</li>
+<li>
 <h4><code><a title="source.spec.RowSpec" href="#source.spec.RowSpec">RowSpec</a></code></h4>
 <ul class="">
 <li><code><a title="source.spec.RowSpec.from_dict" href="#source.spec.RowSpec.from_dict">from_dict</a></code></li>
@@ -201,13 +293,19 @@ joined.</p></div>
 <li><code><a title="source.spec.Spec.from_yaml_str" href="#source.spec.Spec.from_yaml_str">from_yaml_str</a></code></li>
 </ul>
 </li>
+<li>
+<h4><code><a title="source.spec.Target" href="#source.spec.Target">Target</a></code></h4>
+<ul class="">
+<li><code><a title="source.spec.Target.from_dict" href="#source.spec.Target.from_dict">from_dict</a></code></li>
+</ul>
+</li>
 </ul>
 </li>
 </ul>
 </nav>
 </main>
 <footer id="footer">
-<p>Generated by <a href="https://pdoc3.github.io/pdoc"><cite>pdoc</cite> 0.9.1</a>.</p>
+<p>Generated by <a href="https://pdoc3.github.io/pdoc"><cite>pdoc</cite> 0.9.2</a>.</p>
 </footer>
 </body>
 </html>

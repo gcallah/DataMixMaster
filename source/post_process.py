@@ -16,49 +16,18 @@ def post_process(ds: DataSet, spec: Spec) -> DataSet:
     Parameters
     ----------
     ds : DataSet
-    col_renames : dict
-    title : str
+    spec : Spec
 
     Returns
     -------
     DataSet
     """
 
-    _format_columns(ds, spec.col_formats)
-
-    _rename_columns(ds, spec.col_renames)
+    _remove_nan_rows(ds)
 
     _rename_title(ds, spec.title)
 
-    _remove_nan_rows(ds)
-
     return ds
-
-
-def _format_columns(ds, col_formats: dict):
-    """
-    Apply string formatting to columns.
-    """
-    if not col_formats:
-        return
-
-    for col_nm, fmt in col_formats.items():
-        ds.data[col_nm] = ds.data[col_nm].map(lambda x: f'{x:{fmt}}')
-
-
-def _rename_columns(ds: DataSet,
-                    col_renames: dict):
-    """
-    Rename the DataSet's columns.
-    """
-    if not col_renames:
-        return
-
-    ds.data = ds.data.rename(columns=col_renames)
-
-    for col in ds.cols:
-        if col.name in col_renames:
-            col.name = col_renames[col.name]
 
 
 def _rename_title(ds: DataSet,
@@ -79,6 +48,10 @@ def _remove_nan_rows(ds: DataSet):
 
 
 def _remove_nan_from_top(df: pd.DataFrame) -> pd.DataFrame:
+    """
+    Remove rows with NaN from the top of the DataFrame until a row
+    is reached without a NaN entry.
+    """
     for index, row in df.iterrows():
         if row.isnull().values.any():
             df = df.drop(index)
@@ -88,6 +61,10 @@ def _remove_nan_from_top(df: pd.DataFrame) -> pd.DataFrame:
 
 
 def _remove_nan_from_bottom(df: pd.DataFrame) -> pd.DataFrame:
+    """
+    Remove rows with NaN from the bottom of the DataFrame until a row
+    is reached without a NaN entry.
+    """
     reversed_df = df[::-1]
     reversed_df = _remove_nan_from_top(reversed_df)
     return reversed_df[::-1]

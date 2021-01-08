@@ -2,23 +2,24 @@ import os
 import sys
 from pathlib import Path
 from unittest import mock
+from unittest.mock import patch
 
+from scripts.state_common import (
+    get_state_file, State, get_states, fetch_retry,
+    _sleep_period, _get_includes, HEAD, LOGO, MENU, SCRIPTS_DIR, MAX_RETRY
+)
 from scripts.covid_unemp import (
-    _get_states, State, _get_includes, HEAD, LOGO, MENU, _get_state_file,
-    SCRIPTS_DIR, _set_custom_footnotes, NEW_NAME
+    _set_custom_footnotes, NEW_NAME
 )
 from source.data_set import DataSet, Col, DATA_DESCR
-
-DATA_DIR = os.getenv("DATA_DIR", default="./data")
 
 
 def test_get_states():
     """
     Test that all fifty states + D.C. come from the state file.
     """
-    state_file = Path(DATA_DIR) / 'states.csv'
-
-    states = _get_states(state_file)
+    with mock.patch.object(sys, 'argv', ['covid_unemp.py', 'states.csv']):
+        states = get_states()
 
     exp_states = [
         State('AL', 'Alabama', '1'),
@@ -98,19 +99,6 @@ def test_includes():
     assert MENU in includes
 
 
-def test_get_state_file():
-    """
-    Test that we can get the state file.
-    """
-    file_nm = 'states.csv'
-    exp_state_file = Path(SCRIPTS_DIR) / file_nm
-
-    with mock.patch.object(sys, 'argv', ['covid_unemp.py', file_nm]):
-        state_file = _get_state_file()
-
-    assert state_file == exp_state_file
-
-
 def test_custom_footnotes():
     ds = DataSet(
         name='test ds',
@@ -129,3 +117,17 @@ def test_custom_footnotes():
     ds = _set_custom_footnotes(ds, state_col_info)
     assert ds.cols[0].footnotes[DATA_DESCR] == 'new name'
     assert ds.cols[1].footnotes[DATA_DESCR] == 'i will stay :) '
+
+
+@patch('subprocess.run')
+@patch('time.sleep')
+def test_retry(sleep, run):
+    """
+    Test that we retry calling an API if it fails. We should retry several
+    times before giving up.
+    """
+    run.stdout.return_value = ''
+
+    fetch_retry(os.environ)
+
+    sleep.assert_called_with(_sleep_period(MAX_RETRY))

@@ -8,7 +8,7 @@ import logging
 import numpy as np
 import pandas as pd
 
-from source.common import TIME_SERIES, GEOGRAPHIC, AGE
+from source.constants import TIME_SERIES, GEOGRAPHIC, AGE
 
 logger = logging.getLogger(__name__)
 

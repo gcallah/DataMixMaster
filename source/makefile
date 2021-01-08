@@ -4,7 +4,7 @@
 # that makefile may trigger this makefile, and so we need to readjust certain
 # paths defined as env vars.
 export API_DATA = ../data/APIs.json
-export JOIN_SPECS_DIR = ../join_specs
+export AQL_DIR = ../aql_queries
 export SOURCE_DIR = ../source
 export CSS_DIR = ../static/css
 

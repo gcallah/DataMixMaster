@@ -6,14 +6,18 @@ after an API call.
 
 import pandas as pd
 
-from source.common import DTYPE, STYPE, TIME_SERIES
+from source.constants import DTYPE, STYPE, TIME_SERIES, TYPE_TO_DATE_FORMAT
 from source.key.discover import PKDiscover
 from source.key.by_col_nm import pk_by_col_nm
 from source.key.multi_col_date import multi_col_date
 from source.key.name import get_common_pk_nm
 
 KEY_TYPE = 'key_type'
-DEF_KEY_TYPE = 1
+DISCOVER = 1
+BY_COL_NM = 2
+MULTI_COL_DATETIME = 3
+NO_OP = 4
+DEF_KEY_TYPE = DISCOVER
 
 
 def make_pk(api: dict, df: pd.DataFrame) -> pd.DataFrame:
@@ -21,8 +25,10 @@ def make_pk(api: dict, df: pd.DataFrame) -> pd.DataFrame:
     Finds and creates a DataFrame's index from a DataFrame's columns.
     """
     key_type = api.get(KEY_TYPE, DEF_KEY_TYPE)
-    method = _KEY_TYPE_METHOD[key_type]
-    return _format(api, method(api, df)).sort_index()
+    ms = _KEY_TYPE_METHODS[key_type]
+    for m in ms:
+        df = m(api, df)
+    return df
 
 
 def _discover(api: dict, df: pd.DataFrame) -> pd.DataFrame:
@@ -50,13 +56,6 @@ def _multi_col_datetime(api: dict, df: pd.DataFrame) -> pd.DataFrame:
     )
 
 
-_KEY_TYPE_METHOD = {
-    1: _discover,
-    2: _by_column_name,
-    3: _multi_col_datetime
-}
-
-
 def _format(api: dict, df: pd.DataFrame) -> pd.DataFrame:
     """
     We rename the primary key to a common name to easily
@@ -66,13 +65,34 @@ def _format(api: dict, df: pd.DataFrame) -> pd.DataFrame:
 
     df.index = df.index.rename(common_pk_nm)
 
-    _type_index(api.get(DTYPE), df)
+    _type_index(api.get(DTYPE), api.get(STYPE), df)
 
     return df
 
 
-def _type_index(dtype, df):
+def _type_index(dtype, stype, df):
+    """
+    Type-casts DataFrame index.
+    """
     if dtype == TIME_SERIES:
+        df.index = pd.to_datetime(df.index)
+        fmt = TYPE_TO_DATE_FORMAT[dtype, stype[1:]]
+        df.index = df.index.strftime(fmt)
         df.index = pd.to_datetime(df.index)
 
     return df
+
+
+def _sort(_: dict, df: pd.DataFrame):
+    """
+    Sorts DataFrame index.
+    """
+    return df.sort_index()
+
+
+_KEY_TYPE_METHODS = {
+    DISCOVER: [_discover, _format, _sort],
+    BY_COL_NM: [_by_column_name, _format, _sort],
+    MULTI_COL_DATETIME: [_multi_col_datetime, _format, _sort],
+    NO_OP: []
+}

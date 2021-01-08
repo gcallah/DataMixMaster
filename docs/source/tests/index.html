@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1" />
-<meta name="generator" content="pdoc 0.9.1" />
+<meta name="generator" content="pdoc 0.9.2" />
 <title>source.tests API documentation</title>
 <meta name="description" content="" />
 <link rel="preload stylesheet" as="style" href="https://cdnjs.cloudflare.com/ajax/libs/10up-sanitize.css/11.0.1/sanitize.min.css" integrity="sha256-PK9q560IAAa6WVRRh76LtCaI8pjTJ2z11v0miyNNjrs=" crossorigin>
@@ -30,6 +30,10 @@
 <dd>
 <div class="desc"><p>This file contains commonly used pytest fixtures.</p></div>
 </dd>
+<dt><code class="name"><a title="source.tests.decorators" href="decorators.html">source.tests.decorators</a></code></dt>
+<dd>
+<div class="desc"><p>Contains helpful, common test decorators.</p></div>
+</dd>
 <dt><code class="name"><a title="source.tests.test_active_api_calls" href="test_active_api_calls.html">source.tests.test_active_api_calls</a></code></dt>
 <dd>
 <div class="desc"></div>
@@ -42,19 +46,35 @@
 <dd>
 <div class="desc"><p>This file contains the tests for our app's endpoints.</p></div>
 </dd>
+<dt><code class="name"><a title="source.tests.test_aql_queries" href="test_aql_queries.html">source.tests.test_aql_queries</a></code></dt>
+<dd>
+<div class="desc"><p>Test that calling our stored AQL queries don't raise errors.</p></div>
+</dd>
 <dt><code class="name"><a title="source.tests.test_data_set" href="test_data_set.html">source.tests.test_data_set</a></code></dt>
 <dd>
 <div class="desc"><p>This file contains the tests for the DataSet class.</p></div>
 </dd>
-<dt><code class="name"><a title="source.tests.test_join" href="test_join.html">source.tests.test_join</a></code></dt>
+<dt><code class="name"><a title="source.tests.test_fetch" href="test_fetch.html">source.tests.test_fetch</a></code></dt>
 <dd>
 <div class="desc"></div>
+</dd>
+<dt><code class="name"><a title="source.tests.test_join_cols" href="test_join_cols.html">source.tests.test_join_cols</a></code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+<dt><code class="name"><a title="source.tests.test_join_rows" href="test_join_rows.html">source.tests.test_join_rows</a></code></dt>
+<dd>
+<div class="desc"><p>Tests join_rows.py</p></div>
 </dd>
 <dt><code class="name"><a title="source.tests.test_post_process" href="test_post_process.html">source.tests.test_post_process</a></code></dt>
 <dd>
 <div class="desc"></div>
 </dd>
 <dt><code class="name"><a title="source.tests.test_proc_req" href="test_proc_req.html">source.tests.test_proc_req</a></code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+<dt><code class="name"><a title="source.tests.test_req_handler" href="test_req_handler.html">source.tests.test_req_handler</a></code></dt>
 <dd>
 <div class="desc"></div>
 </dd>
@@ -67,6 +87,10 @@
 <div class="desc"></div>
 </dd>
 <dt><code class="name"><a title="source.tests.test_transform" href="test_transform.html">source.tests.test_transform</a></code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+<dt><code class="name"><a title="source.tests.utils" href="utils.html">source.tests.utils</a></code></dt>
 <dd>
 <div class="desc"></div>
 </dd>
@@ -93,23 +117,29 @@
 <li><h3><a href="#header-submodules">Sub-modules</a></h3>
 <ul>
 <li><code><a title="source.tests.conftest" href="conftest.html">source.tests.conftest</a></code></li>
+<li><code><a title="source.tests.decorators" href="decorators.html">source.tests.decorators</a></code></li>
 <li><code><a title="source.tests.test_active_api_calls" href="test_active_api_calls.html">source.tests.test_active_api_calls</a></code></li>
 <li><code><a title="source.tests.test_api" href="test_api.html">source.tests.test_api</a></code></li>
 <li><code><a title="source.tests.test_api_endpoints" href="test_api_endpoints.html">source.tests.test_api_endpoints</a></code></li>
+<li><code><a title="source.tests.test_aql_queries" href="test_aql_queries.html">source.tests.test_aql_queries</a></code></li>
 <li><code><a title="source.tests.test_data_set" href="test_data_set.html">source.tests.test_data_set</a></code></li>
-<li><code><a title="source.tests.test_join" href="test_join.html">source.tests.test_join</a></code></li>
+<li><code><a title="source.tests.test_fetch" href="test_fetch.html">source.tests.test_fetch</a></code></li>
+<li><code><a title="source.tests.test_join_cols" href="test_join_cols.html">source.tests.test_join_cols</a></code></li>
+<li><code><a title="source.tests.test_join_rows" href="test_join_rows.html">source.tests.test_join_rows</a></code></li>
 <li><code><a title="source.tests.test_post_process" href="test_post_process.html">source.tests.test_post_process</a></code></li>
 <li><code><a title="source.tests.test_proc_req" href="test_proc_req.html">source.tests.test_proc_req</a></code></li>
+<li><code><a title="source.tests.test_req_handler" href="test_req_handler.html">source.tests.test_req_handler</a></code></li>
 <li><code><a title="source.tests.test_response_parser" href="test_response_parser.html">source.tests.test_response_parser</a></code></li>
 <li><code><a title="source.tests.test_spec" href="test_spec.html">source.tests.test_spec</a></code></li>
 <li><code><a title="source.tests.test_transform" href="test_transform.html">source.tests.test_transform</a></code></li>
+<li><code><a title="source.tests.utils" href="utils.html">source.tests.utils</a></code></li>
 </ul>
 </li>
 </ul>
 </nav>
 </main>
 <footer id="footer">
-<p>Generated by <a href="https://pdoc3.github.io/pdoc"><cite>pdoc</cite> 0.9.1</a>.</p>
+<p>Generated by <a href="https://pdoc3.github.io/pdoc"><cite>pdoc</cite> 0.9.2</a>.</p>
 </footer>
 </body>
 </html>

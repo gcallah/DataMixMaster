@@ -10,10 +10,14 @@ from typing import Tuple
 
 from flask import Response, make_response, Request
 
-from source.common import SUB_PROC_RESP_SEP
+from source.constants import SUB_PROC_RESP_SEP
 from source.converters.converters import convert
 from source.data_set import DataSet
-from source.exceptions import UnknownDataSetFormatException, MethodNotAllowed
+from source.exceptions import (
+    UnknownDataSetFormatException, MethodNotAllowed,
+    UnknownSubprocessException
+)
+from source.str_utils import is_true
 
 logger = logging.getLogger(__name__)
 SOURCE_DIR = os.getenv('SOURCE_DIR', default=Path(__file__).parent.absolute())
@@ -67,7 +71,7 @@ def _make_response(content, http_code, args):
     ds = DataSet.from_json(content)
     return _fmt_ds_resp(ds,
                         fmt=args.get(FMT, 'json'),
-                        page=_is_true(args.get(PAGE, 'true')),
+                        page=is_true(args.get(PAGE, 'true')),
                         title=args.get(TITLE))
 
 
@@ -88,7 +92,11 @@ def _run_subprocess(args) -> Tuple[str, int]:
     logger.info(f'stdout: {result.stdout}')
     logger.info(f'stderr: {result.stderr}')
 
-    http_code, content = result.stdout.split(SUB_PROC_RESP_SEP)
+    try:
+        http_code, content = result.stdout.split(SUB_PROC_RESP_SEP)
+    except ValueError:
+        raise UnknownSubprocessException(result.stderr)
+
     return content, int(http_code)
 
 
@@ -110,10 +118,6 @@ def _get_subproc_env(api_ids=None, spec_file_nm=None, spec_str=None):
     env['PYTHONPATH'] = ':'.join(sys.path)
 
     return env
-
-
-def _is_true(s: str):
-    return s.lower() == 'true'
 
 
 def _fmt_ds_resp(ds: DataSet,

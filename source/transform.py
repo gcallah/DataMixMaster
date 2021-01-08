@@ -4,7 +4,7 @@ import pandas as pd
 from typing import List
 
 from source.data_set import DataSet
-from source.spec import APISpec, ColSpec
+from source.spec import APISpec, ColSpec, Target
 
 FLOAT64 = 'float64'
 INT64 = 'int64'
@@ -16,17 +16,15 @@ DEF_ORIGIN = 'start_day'
 
 def transform(ds: DataSet,
               api_spec: APISpec,
-              origin: str = None,
-              start: str = None) -> DataSet:
+              target: Target) -> DataSet:
     """
     Transform a DataSet according to the api spec.
 
     Parameters
     ----------
-    ds: DataSet
+    ds : DataSet
     api_spec : APISpec
-    origin : str
-    start : str
+    target : Target
 
     Returns
     -------
@@ -36,14 +34,18 @@ def transform(ds: DataSet,
 
     _select_rows(api_spec, ds)
 
-    _transform_cols(api_spec, ds, origin)
+    _transform_cols(api_spec, ds, target.freq, target.origin)
 
-    _filter(ds, start)
+    _filter(ds, target.start)
 
     return ds
 
 
 def _shift_index(api_spec, ds):
+    """
+    Shifts the DataFrames' index forward or backward while keeping the rows
+    in-place.
+    """
     if api_spec.index:
         shift = api_spec.index.shift
         ds.data.index = ds.data.index + pd.Timedelta(value=int(shift[0]),
@@ -51,21 +53,56 @@ def _shift_index(api_spec, ds):
 
 
 def _select_rows(api_spec, ds):
-    row_specs = api_spec.row_specs
-    for row_spec in row_specs:
+    """
+    Select rows meeting a query condition.
+    """
+    for row_spec in api_spec.row_specs:
         ds.data = ds.data.query(row_spec.cond)
 
     return ds
 
 
-def _transform_cols(api_spec, ds, origin):
+def _transform_cols(api_spec, ds, freq, origin):
+    """
+    Selects a DataSet's columns and resamples a DataSet to a new frequency if
+    the api_spec so specifies.
+    """
     col_specs = api_spec.col_specs
     _prep_cols(col_specs, ds)
-    freq = api_spec.freq
-    if freq:
+    if _change_in_freq(ds, freq):
         _update_freq(col_specs, freq, ds, origin)
     else:
         _update_no_freq(col_specs, ds)
+
+    _format(col_specs, ds)
+    _rename(col_specs, ds)
+
+
+def _format(col_specs, ds):
+    """
+    Format columns.
+    """
+    col_format = {k: v for cs in col_specs for k, v in cs.format.items()}
+
+    for col_nm, fmt in col_format.items():
+        ds.data[col_nm] = ds.data[col_nm].map(lambda x: f'{x:{fmt}}')
+
+
+def _rename(col_specs, ds):
+    """
+    Rename the DataSet's columns.
+    """
+    col_rename = {k: v for cs in col_specs for k, v in cs.rename.items()}
+
+    ds.data = ds.data.rename(columns=col_rename)
+
+    for col in ds.cols:
+        if col.name in col_rename:
+            col.name = col_rename[col.name]
+
+
+def _change_in_freq(ds, freq):
+    return freq is not None and ds.stype != freq
 
 
 def _prep_cols(col_specs, ds):
@@ -208,10 +245,19 @@ def _update_no_freq(col_specs: List[ColSpec],
     ds.data = ds.data[list(col_funcs)]
 
     # apply
-    ds.data = ds.data.apply(multi_func(col_funcs))
+    ds.data = ds.data.apply(_multi_func(col_funcs))
 
 
-def multi_func(functions):
+def _multi_func(functions: dict):
+    """
+    Returns a function that applies a function per column of a DataFrame.
+
+    Parameters
+    ----------
+    functions : dict
+        The key is the column name and the value is the function that will
+        apply to the column with that name.
+    """
     def f(col):
         return functions.get(col.name)(col)
     return f

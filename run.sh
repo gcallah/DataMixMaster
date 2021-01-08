@@ -6,7 +6,7 @@
 
 export FLASK_ENV=development
 export API_DATA="data/APIs.json"
-export JOIN_SPECS_DIR="join_specs"
+export AQL_DIR="aql_queries"
 export SOURCE_DIR="source"
 export STATIC_DIR="static"
 export CSS_DIR="${STATIC_DIR}/css"

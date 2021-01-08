@@ -2,9 +2,9 @@
 
 import pandas as pd
 
-from source.common import TIME_SERIES
+from source.constants import TIME_SERIES
 from source.data_set import DataSet, Col
-from source.join import join
+from source.join_cols import join_cols
 from source.key.name import get_common_pk_nm
 
 
@@ -62,7 +62,7 @@ def test_outer_join():
                   cols=cols,
                   df=df2)
 
-    joined_ds = join([ds1, ds2])
+    joined_ds = join_cols([ds1, ds2])
 
     index = pd.date_range(start='1/1/2020', periods=4, freq='1D')
     data = [[1, None], [2, 'a'], [3, 'b'], [None, 'c']]

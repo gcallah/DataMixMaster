@@ -5,7 +5,7 @@
         "name": "FRED Unemployment Rate",
         "descr": "Monthly U.S. Unemployment rate since Jan 1st 1948",
         "dtype": "time series",
-        "stype": "1M",
+        "stype": "1MS",
         "url": "https://api.stlouisfed.org/fred/series/observations",
         "col_hdr_path": ["observations"],
         "col_hdr_kind": "key",
@@ -190,7 +190,7 @@
         "name": "London Bullion Market Association Gold Prices Every Day Since Jan 2020",
         "descr": "London Bullion Market Association Gold Prices (In USD, GBP, and Euros) Every Morning and Evening Since Jan 2020",
         "dtype": "time series",
-        "stype": "2D",
+        "stype": "1D",
         "col_hdr_path": ["dataset", "column_names"],
         "col_hdr_kind": "separate list",
         "data_path": ["dataset", "data"],
@@ -757,6 +757,60 @@
                 "col": "day_endofweek",
                 "fmt": "%d"
             }
+        }
+    },
+    "40":
+    {
+        "active": true,
+        "name": "HMDA Agg",
+        "descr": "HMDA Agg",
+        "dtype": null,
+        "stype": null,
+        "col_hdr_path": ["aggregations"],
+        "col_hdr_kind": "key",
+        "data_path": ["aggregations"],
+        "data_kind": "value",
+        "url": "https://ffiec.cfpb.gov/v2/data-browser-api/view/aggregations",
+        "key_type": 4,
+        "add_cols": {
+            "year": "2018"
+        },
+        "params":
+        {
+            "years": "2018",
+            "sexes": "Male,Female,Joint,Sex Not Available",
+            "races": "White,Asian,Joint,Native Hawaiian or Other Pacific Islander,Race Not Available,Free Form Text Only,American Indian or Alaska Native,Black or African American,2 or more minority races"
+        },
+        "variable_params":
+        {
+            "states": "TX"
+        }
+    },
+    "41":
+    {
+        "active": true,
+        "name": "HMDA Agg",
+        "descr": "HMDA Agg",
+        "dtype": null,
+        "stype": null,
+        "col_hdr_path": ["aggregations"],
+        "col_hdr_kind": "key",
+        "data_path": ["aggregations"],
+        "data_kind": "value",
+        "url": "https://ffiec.cfpb.gov/v2/data-browser-api/view/aggregations",
+        "key_type": 4,
+        "add_cols": {
+            "year": "2019"
+        },
+        "params":
+        {
+            "years": "2019",
+            "sexes": "Male,Female,Joint,Sex Not Available",
+            "races": "White,Asian,Joint,Native Hawaiian or Other Pacific Islander,Race Not Available,Free Form Text Only,American Indian or Alaska Native,Black or African American,2 or more minority races"
+        },
+        "variable_params":
+        {
+            "states": "TX"
         }
     }
 }

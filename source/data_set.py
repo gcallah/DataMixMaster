@@ -8,12 +8,13 @@ from typing import List
 import pandas as pd
 
 from source.api import call, URL
-from source.common import (
-    TIME_SERIES, DAY, END_MONTH, END_YEAR, NAME, DESCR,
-    DTYPE, STYPE, API_RESP_HDRS, OUR_HDRS, COLS, DATA, COL_TYPE, BEG_MONTH,
-    BEG_YEAR
+from source.constants import (
+    TIME_SERIES, NAME, DESCR,
+    DTYPE, STYPE, API_RESP_HDRS, OUR_HDRS, COLS, DATA, COL_TYPE,
+    TYPE_TO_DATE_FORMAT
 )
 from source.key.make import make_pk
+from source.add_cols import add_cols
 from source.response_parser import extract_df
 
 # display entire dataframe
@@ -30,14 +31,6 @@ LINK = 'link'
 DATA_DESCR = 'data description'
 
 DEF_JSON_ORIENT = 'index'
-
-TYPE_TO_DATE_FORMAT = {
-    (TIME_SERIES, DAY): '%Y-%m-%d',
-    (TIME_SERIES, BEG_MONTH): '%Y-%m',
-    (TIME_SERIES, END_MONTH): '%Y-%m',
-    (TIME_SERIES, BEG_YEAR): '%Y',
-    (TIME_SERIES, END_YEAR): '%Y'
-}
 
 
 class Col(object):
@@ -67,6 +60,11 @@ class Col(object):
     def __repr__(self):
         return json.dumps(self.to_json(), indent=4)
 
+    def __eq__(self, other):
+        return all([self.name == other.name,
+                    self.type_ == other.type_,
+                    self.footnotes == other.footnotes])
+
     def to_json(self) -> dict:
         return {NAME: self.name,
                 COL_TYPE: self.type_,
@@ -85,12 +83,14 @@ class DataSet(object):
     API responses, user-uploaded data, or merges of two DataSets all
     are parsed and stored as a DataSet.
 
-    Parameters
+    Attributes
     ----------
     name : str
         The name of the DataSet.
     descr : str
         A description of the DataSet.
+    tag : str
+        An identifying tag used to refer to a DataSet in an AQL statement
     cols : List[Col]
         A list of the DataSet's columns and metadata about the columns.
         The column's name is unique per DataSet.
@@ -110,6 +110,7 @@ class DataSet(object):
     def __init__(self,
                  name: str,
                  descr: str,
+                 tag: str = None,
                  dtype: str = None,
                  stype: str = None,
                  our_hdrs: dict = None,
@@ -119,6 +120,8 @@ class DataSet(object):
 
         self.name = name
         self.descr = descr
+
+        self.tag = tag
 
         self.cols = cols
         self.data = df
@@ -139,10 +142,34 @@ class DataSet(object):
         return len(self.data.index)
 
     def __str__(self):
-        return self.name
+        return "\n".join([
+            f'name = {self.name}',
+            f'descr = {self.descr}',
+            f'cols = {self.cols}',
+            f'data = {self.data}',
+            f'dtype = {self.dtype}',
+            f'stype = {self.stype}',
+            f'our_hdrs = {self.our_hdrs}',
+            f'api_resp_hdrs = {self.api_resp_hdrs}'
+        ])
 
     def __repr__(self):
         return json.dumps(self.to_json(), indent=4)
+
+    def __eq__(self, other):
+        """
+        True if all fields are equal between the two DataSets.
+        The header fields are not considered.
+        """
+        return all([self.name == other.name,
+                    self.descr == other.descr,
+                    self.cols == other.cols,
+                    self.data.equals(other.data),
+                    self.dtype == other.dtype,
+                    self.stype == other.stype,
+                    self.our_hdrs == other.our_hdrs,
+                    self.api_resp_hdrs == other.api_resp_hdrs
+                    ])
 
     def get_col(self, nm: str):
         """
@@ -174,6 +201,8 @@ class DataSet(object):
 
         df = extract_df(api_id, api, resp)
 
+        df = add_cols(api, df)
+
         df = make_pk(api, df)
 
         col_nms = list(df) if df is not None else None
@@ -184,6 +213,7 @@ class DataSet(object):
 
         return cls(api.get(NAME),
                    api.get(DESCR),
+                   tag=api_id,
                    dtype=api.get(DTYPE),
                    stype=api.get(STYPE),
                    our_hdrs=api.get('headers'),

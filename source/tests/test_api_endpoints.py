@@ -3,16 +3,17 @@
 """
 This file contains the tests for our app's endpoints.
 """
-
 import yaml
 from http.client import OK, NOT_FOUND, FORBIDDEN
+
 
 from source.api import get_api
 from source.api_endpoints import ENDPOINT_STR
 from source.data_set import FOOTNOTES
-from source.common import NAME, DESCR, DTYPE, STYPE, API_RESP_HDRS, OUR_HDRS, \
+from source.constants import (
+    NAME, DESCR, DTYPE, STYPE, API_RESP_HDRS, OUR_HDRS,
     COLS, DATA, COL_TYPE
-
+)
 
 NON_EXISTENT_API = -1
 
@@ -84,6 +85,7 @@ def test_api_fields(client):
         NAME, COL_TYPE, FOOTNOTES
     ]
 
+    # set up mock response for api request
     resp = client.get('/fetch_data?api_ids=0')
     resp_json = resp.get_json()
 
@@ -165,47 +167,10 @@ def test_simple_join_post(client):
     """
     Test that we can request a simple join of two endpoints via POST.
     """
-    spec = {'APIs': [{'15': None}, {'16': None}]}
+    spec = {'APIs': {'15': None, '16': None}}
 
     resp = client.post('/fetch_data',
                        json=dict(spec_str=yaml.dump(spec)))
-
-    assert resp.status_code == OK
-
-
-def test_complex_join_post(client):
-    """
-    Test that we can perform a join where one of the DataSets is transformed
-    into another stype.
-    """
-
-    yaml_spec = """
-    consts:
-      &NO_CHANGE null
-
-    APIs:
-      - "0":
-          freq: 1YS
-          col_specs:
-            - cols: [value]
-              type: float64
-              func: mean
-      - "14": *NO_CHANGE
-    """
-
-    resp = client.post('/fetch_data', json=dict(spec_str=yaml_spec))
-
-    assert resp.status_code == OK
-
-
-def test_complex_join_file(client):
-    """
-    Tests that we can GET /fetch_data for a complex join when only
-    a spec file name is provided in the URL.
-    """
-    resp = client.get(
-        '/fetch_data?spec_file_nm=monthly_to_yearly_example.yaml'
-    )
 
     assert resp.status_code == OK
 
