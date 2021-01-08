@@ -6,7 +6,7 @@ import pytest
 
 from source.constants import TIME_SERIES
 from source.data_set import DataSet, Col
-from source.spec import ColSpec, RowSpec, Target, assemble_spec
+from aql.spec import ColSpec, RowSpec, Target, assemble_spec
 from source.transform import transform
 
 

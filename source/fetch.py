@@ -4,7 +4,7 @@ from source.data_set import DataSet
 from source.join_cols import join_cols
 from source.join_rows import join_rows
 from source.post_process import post_process
-from source.spec import Spec
+from aql.spec import Spec
 from source.transform import transform
 
 

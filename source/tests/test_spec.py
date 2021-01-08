@@ -2,7 +2,7 @@
 import pytest
 
 from source.exceptions import FileNotFoundErrorWithMsg
-from source.spec import Spec, assemble_spec
+from aql.spec import Spec, assemble_spec
 
 
 def test_unwritten_optional_cols_fields():

@@ -4,7 +4,7 @@ from unittest.mock import patch
 from source.constants import TIME_SERIES
 from source.data_set import DataSet, Col
 from source.fetch import fetch
-from source.spec import assemble_spec
+from aql.spec import assemble_spec
 
 
 @patch("source.data_set.DataSet.from_api_call")

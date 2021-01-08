@@ -2,7 +2,7 @@ from typing import List
 import pandas as pd
 
 from source.data_set import DataSet
-from source.spec import Spec
+from aql.spec import Spec
 
 
 def join_rows(dss: List[DataSet], spec: Spec):

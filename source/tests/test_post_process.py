@@ -6,7 +6,7 @@ import numpy as np
 from source.constants import TIME_SERIES
 from source.data_set import DataSet
 from source.post_process import post_process
-from source.spec import Spec
+from aql.spec import Spec
 
 
 def test_rename_dataset():

@@ -6,7 +6,7 @@ Perform operations on a joined dataset.
 import pandas as pd
 
 from source.data_set import DataSet
-from source.spec import Spec
+from aql.spec import Spec
 
 
 def post_process(ds: DataSet, spec: Spec) -> DataSet:

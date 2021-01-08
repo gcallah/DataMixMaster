@@ -4,7 +4,7 @@ import pandas as pd
 from typing import List
 
 from source.data_set import DataSet
-from source.spec import APISpec, ColSpec, Target
+from aql.spec import APISpec, ColSpec, Target
 
 FLOAT64 = 'float64'
 INT64 = 'int64'
