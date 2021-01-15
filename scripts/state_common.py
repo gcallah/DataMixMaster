@@ -12,6 +12,7 @@ from common.html_out import (
 )
 from source.converters.converters import convert
 from source.data_set import DataSet
+from source.exceptions import SubprocessException, UnknownSubprocessException
 from source.req_handler import subproc_fetch
 
 HEAD = 'head'
@@ -66,7 +67,7 @@ def fetch_retry(env) -> Optional[DataSet]:
     longer.
     """
     n = 0
-    while not (ds := subproc_fetch(env)):
+    while not (ds := _fetch(env)):
         if (n := n + 1) > MAX_RETRY:
             return None
 
@@ -77,6 +78,17 @@ def fetch_retry(env) -> Optional[DataSet]:
 
 def _sleep_period(n):
     return n ** 2 + 4
+
+
+def _fetch(env):
+    """
+    Fetches DataSet. Logs and returns None if subprocess error is raised.
+    """
+    try:
+        return subproc_fetch(env)
+    except (SubprocessException, UnknownSubprocessException) as ex:
+        print(f'Exception: {ex.http_code} {ex.message=}.')
+        return None
 
 
 def write_state(ds, state):
