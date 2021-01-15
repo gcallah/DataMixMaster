@@ -119,14 +119,14 @@ def test_custom_footnotes():
     assert ds.cols[1].footnotes[DATA_DESCR] == 'i will stay :) '
 
 
-@patch('subprocess.run')
+@patch('scripts.state_common.subproc_fetch')
 @patch('time.sleep')
-def test_retry(sleep, run):
+def test_retry(sleep, subproc_fetch):
     """
     Test that we retry calling an API if it fails. We should retry several
     times before giving up.
     """
-    run.stdout.return_value = ''
+    subproc_fetch.return_value = None
 
     fetch_retry(os.environ)
 

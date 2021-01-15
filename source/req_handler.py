@@ -6,7 +6,6 @@ import subprocess
 import sys
 from http.client import OK
 from pathlib import Path
-from typing import Tuple
 
 from flask import Response, make_response, Request
 
@@ -15,7 +14,7 @@ from source.converters.converters import convert
 from source.data_set import DataSet
 from source.exceptions import (
     UnknownDataSetFormatException, MethodNotAllowed,
-    UnknownSubprocessException
+    UnknownSubprocessException, SubprocessException
 )
 from source.str_utils import is_true
 
@@ -36,9 +35,16 @@ def handle_fetch_req(request: Request):
     """
     args = _get_args(request)
 
-    content, http_code = _run_subprocess(args)
+    env = _get_subproc_env(args.get(API_IDS),
+                           args.get(SPEC_FILE_NM),
+                           args.get(SPEC_STR))
 
-    return _make_response(content, http_code, args)
+    ds = subproc_fetch(env)
+
+    return _fmt_ds_resp(ds,
+                        fmt=args.get(FMT, 'json'),
+                        page=is_true(args.get(PAGE, 'true')),
+                        title=args.get(TITLE))
 
 
 def _get_args(request) -> dict:
@@ -60,29 +66,10 @@ def _get_args(request) -> dict:
     return args
 
 
-def _make_response(content, http_code, args):
+def subproc_fetch(env) -> DataSet:
     """
-    Returns flask response as either tuple (content, http_code) or as a
-    Response object.
+    Fetches the requested data in a subprocess. Returns content as a string.
     """
-    if http_code != OK:
-        return content, http_code
-
-    ds = DataSet.from_json(content)
-    return _fmt_ds_resp(ds,
-                        fmt=args.get(FMT, 'json'),
-                        page=is_true(args.get(PAGE, 'true')),
-                        title=args.get(TITLE))
-
-
-def _run_subprocess(args) -> Tuple[str, int]:
-    """
-    Fetches the requested data in a subprocess.
-    """
-    env = _get_subproc_env(api_ids=args.get(API_IDS),
-                           spec_file_nm=args.get(SPEC_FILE_NM),
-                           spec_str=args.get(SPEC_STR))
-
     source_dir = Path(SOURCE_DIR)
     result = subprocess.run([source_dir / 'proc_req.py'],
                             stdout=subprocess.PIPE,
@@ -97,7 +84,10 @@ def _run_subprocess(args) -> Tuple[str, int]:
     except ValueError:
         raise UnknownSubprocessException(result.stderr)
 
-    return content, int(http_code)
+    if int(http_code) != OK:
+        raise SubprocessException(http_code, content)
+
+    return DataSet.from_json(content)
 
 
 def _get_subproc_env(api_ids=None, spec_file_nm=None, spec_str=None):

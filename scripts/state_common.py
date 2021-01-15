@@ -1,10 +1,8 @@
 import csv
 import os
-import subprocess
 import sys
 import time
 from collections import namedtuple
-from http.client import OK
 from pathlib import Path
 from typing import Optional
 
@@ -12,9 +10,9 @@ from common.html_out import (
     download, metadata, html_doc, page_head, body,
     link, dropdown_div, drop_button, drop_items
 )
-from source.constants import SUB_PROC_RESP_SEP
 from source.converters.converters import convert
 from source.data_set import DataSet
+from source.req_handler import subproc_fetch
 
 HEAD = 'head'
 LOGO = 'logo'
@@ -68,7 +66,7 @@ def fetch_retry(env) -> Optional[DataSet]:
     longer.
     """
     n = 0
-    while not (ds := _fetch(env)):
+    while not (ds := subproc_fetch(env)):
         if (n := n + 1) > MAX_RETRY:
             return None
 
@@ -79,30 +77,6 @@ def fetch_retry(env) -> Optional[DataSet]:
 
 def _sleep_period(n):
     return n ** 2 + 4
-
-
-def _fetch(env) -> Optional[DataSet]:
-    """
-    Fetches for a state and writes html file.
-    """
-    source_dir = Path(SOURCE_DIR)
-    result = subprocess.run([source_dir / 'proc_req.py'],
-                            stdout=subprocess.PIPE,
-                            env=env,
-                            text=True)
-
-    print(f'stdout: {result.stdout}')
-    print(f'stderr: {result.stderr}')
-
-    try:
-        http_code, content = result.stdout.split(SUB_PROC_RESP_SEP)
-    except ValueError:
-        return None
-
-    if int(http_code) != OK:
-        return None
-
-    return DataSet.from_json(content)
 
 
 def write_state(ds, state):
