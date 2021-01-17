@@ -5,21 +5,41 @@ export LIB_DIR = ./common
 export DOCS_DIR = ./docs
 export HTML_DOCS_DIR = $(DOCS_DIR)/source
 export TEST_DATA = test_data
-export CODE_DIR = ./source
 export HTML_DIR = ./source/template
 export DOCKER_DIR = ./docker
-export REQUIREMENTS_DIR = ./requirements
+export REQ_DIR = ./requirements
 export SCRIPTS_DIR = ./scripts
+export TEMPLATE_DIR = templates
+export MD_DIR = md
+export UTILS_DIR = utils
+export PANDOC = pandoc
+PTML_DIR = html_src
 PYLINT = flake8
 PYLINTFLAGS =
 PYTHONFILES = $(shell find source -name \*.py)
 
+INCS = $(TEMPLATE_DIR)/head.txt $(TEMPLATE_DIR)/logo.txt $(TEMPLATE_DIR)/menu.txt
+HTMLFILES = $(shell ls $(PTML_DIR)/*.ptml | sed -e 's/.ptml/.html/' | sed -e 's/$(PTML_DIR)\///')
+PTMLFILES = $(shell ls $(MD_DIR)/*.md | sed -e 's/.md/.ptml/' | sed -e 's/$(MD_DIR)/$(PTML_DIR)/')
+
 FORCE:
 
-dev_env: FORCE
-	pip3 install -r requirements/dev.txt
+%.html: $(PTML_DIR)/%.ptml $(PTMLFILES) $(INCS)
+	python3 $(UTILS_DIR)/html_checker.py $<
+	$(UTILS_DIR)/html_include.awk <$< >$@
+	git add $@
 
-dev_container: Dockerfile  $(REQUIREMENTS_DIR)/dev.txt
+local: $(HTMLFILES) $(INCS)
+
+$(PTML_DIR)/%.ptml: $(MD_DIR)/%.md
+	$(PANDOC) -t html5 <$< >$@
+
+ptml: $(PTMLFILES)
+
+dev_env: FORCE
+	pip3 install -r $(REQ_DIR)/dev.txt
+
+dev_container: Dockerfile  $(REQ_DIR)/dev.txt
 	docker build -t apimm-dev .
 
 tests: $(PYTHONFILES)
