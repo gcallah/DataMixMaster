@@ -10,7 +10,7 @@ from pathlib import Path
 from flask import Response, make_response, Request
 
 from source.constants import SUB_PROC_RESP_SEP
-from source.converters.converters import convert
+from source.converters.converters import convert, JSON, CSV, HTML
 from source.data_set import DataSet
 from source.exceptions import (
     UnknownDataSetFormatException, MethodNotAllowed,
@@ -41,10 +41,11 @@ def handle_fetch_req(request: Request):
 
     ds = subproc_fetch(env)
 
+    ds = _set_title(ds, args.get(TITLE))
+
     return _fmt_ds_resp(ds,
                         fmt=args.get(FMT, 'json'),
-                        page=is_true(args.get(PAGE, 'true')),
-                        title=args.get(TITLE))
+                        page=is_true(args.get(PAGE, 'true')))
 
 
 def _get_args(request) -> dict:
@@ -90,6 +91,13 @@ def subproc_fetch(env) -> DataSet:
     return DataSet.from_json(content)
 
 
+def _set_title(ds, title):
+    if title:
+        ds.name = title
+
+    return ds
+
+
 def _get_subproc_env(api_ids=None, spec_file_nm=None, spec_str=None):
     """
     Returns dict with env for subprocess to run on.
@@ -112,31 +120,40 @@ def _get_subproc_env(api_ids=None, spec_file_nm=None, spec_str=None):
 
 def _fmt_ds_resp(ds: DataSet,
                  fmt: str,
-                 page: bool,
-                 title: str = None) -> Response:
+                 page: bool) -> Response:
     """
     Returns DataSet in Flask Response according to the prescribed format.
     """
-    if title is not None:
-        ds.name = title
-
     f_ds = convert(ds=ds,
                    fmt=fmt,
                    page=page)
 
     resp = make_response(f_ds)
-    if fmt == 'json':
-        return resp
 
-    elif fmt == 'csv':
-        resp.mimetype = 'text/csv'
-        resp.headers['Content-Disposition'] = \
-            f'attachment; filename={ds.name}.csv'
-        return resp
-
-    elif fmt == 'html':
-        resp.mimetype = 'text/html'
-        return resp
-
-    else:
+    try:
+        return RESP_META[fmt](resp, ds)
+    except KeyError:
         raise UnknownDataSetFormatException(f"Unknown DataSet format: {fmt}")
+
+
+def json_resp(resp, ds) -> Response:
+    return resp
+
+
+def csv_resp(resp, ds) -> Response:
+    resp.mimetype = 'text/csv'
+    resp.headers['Content-Disposition'] = \
+        f'attachment; filename={ds.name}.csv'
+    return resp
+
+
+def html_resp(resp, ds) -> Response:
+    resp.mimetype = 'text/html'
+    return resp
+
+
+RESP_META = {
+    JSON: json_resp,
+    CSV: csv_resp,
+    HTML: html_resp
+}
