@@ -5,7 +5,7 @@ import pandas as pd
 
 from source.data_set import DataSet, Col
 from source.join_rows import join_rows
-from source.spec import assemble_spec
+from aql.spec import assemble_spec
 
 
 def test_row_join():

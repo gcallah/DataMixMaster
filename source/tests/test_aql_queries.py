@@ -10,11 +10,11 @@ from pathlib import Path
 
 from source.tests.decorators import force_external_calls
 
-AQL_DIR = os.getenv('AQL_DIR', default='../aql_queries')
+AQL_DIR = os.getenv('AQL_DIR', default='../queries')
 
 
 @force_external_calls
-def test_aql_queries(client):
+def test_queries(client):
     fs = Path(AQL_DIR).glob('*.yaml')
 
     for f in fs:

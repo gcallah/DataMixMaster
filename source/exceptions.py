@@ -96,9 +96,17 @@ class FileNotFoundErrorWithMsg(ExceptionWithCodeAndMsg):
         super().__init__(BAD_REQUEST, message)
 
 
+class SubprocessException(ExceptionWithCodeAndMsg):
+    """
+    Used when subprocess returns an unsuccessful status code.
+    """
+    def __init__(self, http_code, message):
+        super().__init__(http_code, message)
+
+
 class UnknownSubprocessException(ExceptionWithCodeAndMsg):
     """
-    Used for unexpected exceptions raised in a subprocess.
+    Used when subprocess does not return a status code.
     """
     def __init__(self, message):
         super().__init__(BAD_REQUEST, message)
