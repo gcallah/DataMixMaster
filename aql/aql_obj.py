@@ -1,4 +1,6 @@
 # Copyright © 2021 API MixMaster LLC. All rights reserved.
+from typing import List, Optional
+
 from source.data_set import DataSet
 from source.join_cols import join_cols
 
@@ -15,20 +17,47 @@ class AQLObj:
         raise NotImplementedError()
 
 
+class TIStmt(AQLObj):
+    """
+    Transformation Instruction Statement
+    """
+
+    def __init__(self, names):
+        super().__init__()
+        self.names = names
+
+    def __eq__(self, other):
+        return self.names == other.names
+
+    def exec(self):
+        raise NotImplementedError()
+
+
 class APIStmt(AQLObj):
     """
     Represents an API statement.
+
+    Attributes
+    ----------
+    api_id : str
+        id of API to call
+    tis : List[TIStmt]
+        transformation instructions
     """
 
-    def __init__(self, api_id):
+    def __init__(self, api_id: str, tis: List[TIStmt] = None):
         super().__init__()
         self.api_id = api_id
+        self.tis = tis or []
 
     def __eq__(self, other):
         if type(other) != type(self):
             return False
 
-        return self.api_id == other.api_id
+        if self.api_id != other.api_id:
+            return False
+
+        return self.tis == other.tis
 
     def exec(self) -> DataSet:
         return DataSet.from_api_call(self.api_id)
