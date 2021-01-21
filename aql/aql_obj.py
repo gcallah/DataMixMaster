@@ -1,5 +1,6 @@
 # Copyright © 2021 API MixMaster LLC. All rights reserved.
 from source.data_set import DataSet
+from source.join_cols import join_cols
 
 
 class AQLObj:
@@ -12,6 +13,20 @@ class AQLObj:
 
     def exec(self):
         raise NotImplementedError()
+
+
+class AQLProg(AQLObj):
+    """
+    Full AQL Program.
+    """
+
+    def __init__(self, sources):
+        super().__init__()
+        self.sources = sources
+
+    def exec(self):
+        dss = [s.exec() for s in self.sources]
+        return join_cols(dss)
 
 
 class APIStmt(AQLObj):

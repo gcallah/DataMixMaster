@@ -2,7 +2,7 @@
 
 import pytest
 
-from aql.aql_obj import AQLObj, APIStmt
+from aql.aql_obj import AQLObj, APIStmt, AQLProg
 from source.data_set import DataSet
 
 
@@ -21,6 +21,17 @@ def test_single_api_no_trans():
     with no transformation or joining and return a DataSet.
     """
     aql = APIStmt(api_id="0")
+    ds = aql.exec()
+
+    assert type(ds) is DataSet
+
+
+def test_aql_prog():
+    """
+    Test that we can run a simple AQL program: join two DataSets.
+    """
+    aql = AQLProg([APIStmt(api_id='0'),
+                   APIStmt(api_id='0')])
     ds = aql.exec()
 
     assert type(ds) is DataSet
