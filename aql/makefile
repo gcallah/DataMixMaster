@@ -2,6 +2,10 @@
 
 export DATA_DIR = ../data
 export HTML_TEMPLATES = ../frontend/templates
+export API_DATA = ../data/APIs.json
+export AQL_DIR = ../queries
+export SOURCE_DIR = ../source
+export CSS_DIR = ../static/css
 
 FORCE:
 
