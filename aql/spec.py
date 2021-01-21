@@ -57,7 +57,7 @@ class Spec:
         """
         Creates a join spec from a yaml string.
         """
-        yaml_spec = _load_yaml_string(yaml_str, **kwargs)
+        yaml_spec = load_yaml_string(yaml_str, **kwargs)
 
         return cls(
             apis=yaml_spec[APIs],
@@ -359,7 +359,7 @@ def _add_apis_to_spec(
             break
 
 
-def _load_yaml_string(yaml_str: str, **kwargs):
+def load_yaml_string(yaml_str: str, **kwargs):
     """
     Safely load a yaml string.
     """
