@@ -24,6 +24,12 @@ class AQLProg(AQLObj):
         super().__init__()
         self.sources = sources
 
+    def __eq__(self, other):
+        if type(other) != type(self):
+            return False
+
+        return self.sources == other.sources
+
     def exec(self):
         dss = [s.exec() for s in self.sources]
         return join_cols(dss)
@@ -37,6 +43,12 @@ class APIStmt(AQLObj):
     def __init__(self, api_id):
         super().__init__()
         self.api_id = api_id
+
+    def __eq__(self, other):
+        if type(other) != type(self):
+            return False
+
+        return self.api_id == other.api_id
 
     def exec(self) -> DataSet:
         return DataSet.from_api_call(self.api_id)
