@@ -1,4 +1,4 @@
-from aql.aql_obj import AQLProg, APIStmt
+from aql.aql_obj import AQLProg, APIStmt, JoinStmt
 from aql.parse import parse
 
 
@@ -13,4 +13,4 @@ def test_parse_single_API_call():
 
     aql = parse(query)
 
-    assert aql == AQLProg(sources=[APIStmt("0")])
+    assert aql == AQLProg(join=JoinStmt(sources=[APIStmt("0")]))

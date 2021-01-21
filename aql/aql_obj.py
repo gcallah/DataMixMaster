@@ -15,26 +15,6 @@ class AQLObj:
         raise NotImplementedError()
 
 
-class AQLProg(AQLObj):
-    """
-    Full AQL Program.
-    """
-
-    def __init__(self, sources):
-        super().__init__()
-        self.sources = sources
-
-    def __eq__(self, other):
-        if type(other) != type(self):
-            return False
-
-        return self.sources == other.sources
-
-    def exec(self):
-        dss = [s.exec() for s in self.sources]
-        return join_cols(dss)
-
-
 class APIStmt(AQLObj):
     """
     Represents an API statement.
@@ -52,3 +32,42 @@ class APIStmt(AQLObj):
 
     def exec(self) -> DataSet:
         return DataSet.from_api_call(self.api_id)
+
+
+class JoinStmt(AQLObj):
+    """
+    Join Statement
+    """
+
+    def __init__(self, sources):
+        super().__init__()
+        self.sources = sources
+
+    def __eq__(self, other):
+        if type(other) != type(self):
+            return False
+
+        return self.sources == other.sources
+
+    def exec(self):
+        dss = [s.exec() for s in self.sources]
+        return join_cols(dss)
+
+
+class AQLProg(AQLObj):
+    """
+    Full AQL Program.
+    """
+
+    def __init__(self, join: JoinStmt):
+        super().__init__()
+        self.join = join
+
+    def __eq__(self, other):
+        if type(other) != type(self):
+            return False
+
+        return self.join == other.join
+
+    def exec(self) -> DataSet:
+        return self.join.exec()
