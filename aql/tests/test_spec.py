@@ -1,4 +1,5 @@
-# Copyright © 2020 API MixMaster LLC. All rights reserved.
+# Copyright © 2021 API MixMaster LLC. All rights reserved.
+
 import pytest
 
 from source.exceptions import FileNotFoundErrorWithMsg
