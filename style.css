@@ -3,7 +3,7 @@ body {
     padding: 0;
     font-size: 100%;
     color: #333;
-    background: #dff;
+    background: #CBE2D9;
     font-family: initial;
 }
 
@@ -78,8 +78,8 @@ h1 {
     text-align: center;
     font-size: 2em;
     font-weight: 300;
-    background-color: #245;
-    color: #dff;
+    background-color: #BEBBFD;
+    color: #000;
 }
 
 h1.toc-head {
@@ -246,5 +246,5 @@ ul.centered {
     margin: 0;
     display: flex;
     justify-content: space-between;
-    background-color: #cee;
+    background-color: #C9D5FC;
 }

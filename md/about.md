@@ -2,7 +2,7 @@
 <head>
 <!--include head.txt -->
 <title>
-Data MixMaster
+Joinder
 </title>
 </head>
 
@@ -10,9 +10,9 @@ Data MixMaster
 <!--include logo.txt -->
 <!--include menu.txt -->
 
-# About the Data MixMaster
+# About the Athena Joinder
 
-This is a product of the APIMixMaster LLC.
+This is a product of the Athena Corporation.
 
 The partners are:
 

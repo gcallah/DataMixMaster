@@ -2,7 +2,7 @@
 <head>
 <!--include head.txt -->
 <title>
-Data MixMaster: Competitors
+Joinder: Competitors
 </title>
 </head>
 
@@ -10,13 +10,19 @@ Data MixMaster: Competitors
 <!--include logo.txt -->
 <!--include menu.txt -->
 
-# Data MixMaster: Competitors
+# Joinder: Competitors
 
 Our main competitors are:
 
 - Yappily
 - Parabola
 - WayScript
+
+Here is an analysis of why our product is distinct from each of our main
+competitors offerings:
+
+- point 1
+- point 2
 
 </body>
 </html>
