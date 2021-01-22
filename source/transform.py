@@ -1,7 +1,7 @@
 # Copyright © 2020 API MixMaster LLC. All rights reserved.
 import pandas as pd
 
-from typing import List
+from typing import List, Callable
 
 from source.data_set import DataSet
 from aql.spec import APISpec, ColSpec, Target
@@ -238,14 +238,25 @@ def _update_no_freq(col_specs: List[ColSpec],
     for cs in col_specs:
         col_funcs.update({nm: _prep_func(cs.func) for nm in cs.col_nms})
 
-    ds.cols = [col for col in ds.cols
-               if col.name in col_funcs]
-
-    # drop columns not specified in col_funcs
-    ds.data = ds.data[list(col_funcs)]
+    ds = select(col_funcs)(ds)
 
     # apply
     ds.data = ds.data.apply(_multi_func(col_funcs))
+
+
+def select(names) -> Callable[[DataSet], DataSet]:
+    """
+    Returns a function that selects columns from a DataSet.
+    """
+    def f(ds):
+        ds.cols = [col for col in ds.cols
+                   if col.name in names]
+
+        ds.data = ds.data[names]
+
+        return ds
+
+    return f
 
 
 def _multi_func(functions: dict):

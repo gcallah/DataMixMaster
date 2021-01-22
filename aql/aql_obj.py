@@ -1,8 +1,10 @@
 # Copyright © 2021 API MixMaster LLC. All rights reserved.
-from typing import List, Optional
+from typing import List, Callable
+import pandas as pd
 
 from source.data_set import DataSet
 from source.join_cols import join_cols
+from source.transform import select
 
 
 class AQLObj:
@@ -29,8 +31,8 @@ class TIStmt(AQLObj):
     def __eq__(self, other):
         return self.names == other.names
 
-    def exec(self):
-        raise NotImplementedError()
+    def exec(self) -> Callable[[DataSet], DataSet]:
+        return select(self.names)
 
 
 class APIStmt(AQLObj):
@@ -60,7 +62,12 @@ class APIStmt(AQLObj):
         return self.tis == other.tis
 
     def exec(self) -> DataSet:
-        return DataSet.from_api_call(self.api_id)
+        ds = DataSet.from_api_call(self.api_id)
+        if not self.tis:
+            return ds
+
+        fs = [ti.exec() for ti in self.tis]
+        return join_cols([f(ds) for f in fs])
 
 
 class JoinStmt(AQLObj):
@@ -78,7 +85,7 @@ class JoinStmt(AQLObj):
 
         return self.sources == other.sources
 
-    def exec(self):
+    def exec(self) -> DataSet:
         dss = [s.exec() for s in self.sources]
         return join_cols(dss)
 
