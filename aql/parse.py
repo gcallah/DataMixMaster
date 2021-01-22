@@ -25,4 +25,5 @@ def _get_tis(tis):
     if not tis:
         return None
 
-    return [TIStmt(ti.get('names')) for ti in tis]
+    return [TIStmt(ti.get('names'),
+                   ti.get('type')) for ti in tis]

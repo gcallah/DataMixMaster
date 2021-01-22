@@ -7,7 +7,7 @@ import pytest
 from source.constants import TIME_SERIES
 from source.data_set import DataSet, Col
 from aql.spec import ColSpec, RowSpec, Target, assemble_spec
-from source.transform import transform
+from source.transform import transform, type_
 
 
 def test_transform_from_monthly_to_yearly():
@@ -659,3 +659,58 @@ def test_col_formats():
                               columns=col_nms)
 
     assert ds.data.equals(correct_df)
+
+
+def test_type_cast():
+    index = pd.date_range(start='1/1/2020', periods=3, freq='1D')
+    data = [['1', '2', '3'],
+            ['11', '22', '33'],
+            ['111', '222', '333']]
+
+    col_nms = ['a', 'b', 'c']
+
+    df = pd.DataFrame(data=data,
+                      index=index,
+                      columns=col_nms)
+
+    ds = DataSet(
+        name='test',
+        descr='some descr',
+        dtype=TIME_SERIES,
+        stype='1D',
+        cols=[
+            Col(name='a'),
+            Col(name='b'),
+            Col(name='c')],
+        df=df
+    )
+
+    correct_index = pd.date_range(start='1/1/2020', periods=3, freq='1D')
+    correct_data = [
+        [1, 2, 3],
+        [11, 22, 33],
+        [111, 222, 333]
+    ]
+
+    df = pd.DataFrame(data=correct_data,
+                      index=correct_index,
+                      columns=col_nms)
+
+    correct_ds = DataSet(
+        name='test',
+        descr='some descr',
+        dtype=TIME_SERIES,
+        stype='1D',
+        cols=[
+            Col(name='a', type_='int64'),
+            Col(name='b', type_='int64'),
+            Col(name='c', type_='int64')],
+        df=df
+    )
+
+    print(f'{ds=}')
+    print(f'{correct_ds=}')
+
+    ds = type_('int64')(ds)
+
+    assert ds == correct_ds

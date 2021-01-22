@@ -262,6 +262,25 @@ def select(names) -> Callable[[DataSet], DataSet]:
     return f
 
 
+def type_(t: str) -> Callable:
+    """
+    Returns a function that type-casts all columns of a DataSet to a single
+    type.
+    """
+    def f(ds):
+        if not t:
+            return ds
+
+        for col in ds.cols:
+            col.type_ = t
+
+        ds.data = ds.data.astype(t)
+
+        return ds
+
+    return f
+
+
 def _multi_func(functions: dict):
     """
     Returns a function that applies a function per column of a DataFrame.

@@ -4,7 +4,7 @@ import pandas as pd
 
 from source.data_set import DataSet
 from source.join_cols import join_cols
-from source.transform import select
+from source.transform import select, type_
 from utils.func import compose
 
 
@@ -25,16 +25,18 @@ class TIStmt(AQLObj):
     Transformation Instruction Statement
     """
 
-    def __init__(self, names):
+    def __init__(self, names, type_=None):
         super().__init__()
         self.names = names
+        self.type_ = type_
 
     def __eq__(self, other):
         return self.names == other.names
 
     def exec(self) -> Callable[[DataSet], DataSet]:
         return compose(
-            [select(self.names)],
+            [select(self.names),
+             type_(self.type_)],
         )
 
 
