@@ -5,6 +5,7 @@ import pandas as pd
 from source.data_set import DataSet
 from source.join_cols import join_cols
 from source.transform import select
+from utils.func import compose
 
 
 class AQLObj:
@@ -32,7 +33,9 @@ class TIStmt(AQLObj):
         return self.names == other.names
 
     def exec(self) -> Callable[[DataSet], DataSet]:
-        return select(self.names)
+        return compose(
+            [select(self.names)],
+        )
 
 
 class APIStmt(AQLObj):

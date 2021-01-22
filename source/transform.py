@@ -249,6 +249,9 @@ def select(names) -> Callable[[DataSet], DataSet]:
     Returns a function that selects columns from a DataSet.
     """
     def f(ds):
+        if not names:
+            return ds
+
         ds.cols = [col for col in ds.cols
                    if col.name in names]
 

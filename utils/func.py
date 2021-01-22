@@ -7,7 +7,7 @@ from functools import reduce
 from typing import Callable, List
 
 
-def compose(fs: List[Callable]):
+def compose(fs) -> Callable:
     """
     Compose list of functions. Leftmost applies first.
     """
