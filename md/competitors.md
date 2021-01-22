@@ -17,6 +17,7 @@ Our main competitors are:
 - Yappily
 - Parabola
 - WayScript
+- MuleSoft
 
 Here is an analysis of why our product is distinct from each of our main
 competitors offerings:
