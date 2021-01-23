@@ -11,7 +11,7 @@ from typing import Union
 import pandas as pd
 from requests.models import Response
 
-from source.exceptions import APIConfigurationException
+from exceptions.exceptions import APIConfigurationException
 
 
 # Labels indicating the structure of an API's response JSON.

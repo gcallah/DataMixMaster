@@ -2,7 +2,7 @@
 
 import pytest
 
-from source.exceptions import FileNotFoundErrorWithMsg
+from exceptions.exceptions import FileNotFoundErrorWithMsg
 from aql.spec import Spec, assemble_spec
 
 

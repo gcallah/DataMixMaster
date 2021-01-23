@@ -6,7 +6,7 @@ import pytest
 import pandas as pd
 
 from source.constants import TIME_SERIES
-from source.exceptions import APIConfigurationException
+from exceptions.exceptions import APIConfigurationException
 from source.response_parser import _ColGetter, KEY, VALUE, \
     SEPARATE_LIST, FIRST_DATA_ELEMENT, SUBSEQUENT_DATA_ELEMENTS, extract_df
 

@@ -12,7 +12,7 @@ from flask import Response, make_response, Request
 from source.constants import SUB_PROC_RESP_SEP
 from source.converters.converters import convert, JSON, CSV, HTML
 from source.data_set import DataSet
-from source.exceptions import (
+from exceptions.exceptions import (
     UnknownDataSetFormatException, MethodNotAllowed,
     UnknownSubprocessException, SubprocessException
 )

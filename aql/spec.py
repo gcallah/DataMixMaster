@@ -7,7 +7,7 @@ from typing import List
 import yaml
 import re
 
-from source.exceptions import FetchDataRequestException, \
+from exceptions.exceptions import FetchDataRequestException, \
     FileNotFoundErrorWithMsg
 
 TARGET = 'target'

@@ -5,7 +5,7 @@ from unittest.mock import patch, Mock
 import pytest
 
 from source.constants import POST
-from source.exceptions import UnknownSubprocessException
+from exceptions.exceptions import UnknownSubprocessException
 from source.req_handler import handle_fetch_req
 
 

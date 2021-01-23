@@ -11,7 +11,7 @@ from typing import Tuple
 import requests
 from requests.models import Response
 
-from source.exceptions import APINotFoundException, InactiveAPIException
+from exceptions.exceptions import APINotFoundException, InactiveAPIException
 from source.api_db import get_APIs
 
 # our API fields

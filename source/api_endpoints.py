@@ -14,7 +14,7 @@ from werkzeug.routing import Rule
 
 import clients.sfa as sfa
 
-from source.exceptions import ExceptionWithCodeAndMsg
+from exceptions.exceptions import ExceptionWithCodeAndMsg
 from source.req_handler import handle_fetch_req
 from source.api_db import get_active_APIs
 
