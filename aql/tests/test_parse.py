@@ -13,7 +13,10 @@ def test_parse_single_API_call():
 
     aql = parse(query)
 
-    assert aql == AQLProg(join=JoinStmt(sources=[APIStmt("0")]))
+    assert aql == AQLProg(
+        sources=[APIStmt("0")],
+        join=JoinStmt()
+    )
 
 
 def test_parse_single_API_select_columns():
@@ -30,12 +33,11 @@ def test_parse_single_API_select_columns():
     aql = parse(query)
 
     assert aql == AQLProg(
-        join=JoinStmt(
-            sources=[APIStmt("0",
-                             tis=[TIStmt(names=['col_1', 'col_2']),
-                                  TIStmt(names=['col_1', 'col_3'])])
-                     ]
-        )
+        sources=[APIStmt("0",
+                         tis=[TIStmt(names=['col_1', 'col_2']),
+                              TIStmt(names=['col_1', 'col_3'])])
+                 ],
+        join=JoinStmt()
     )
 
 
@@ -53,10 +55,9 @@ def test_parse_type():
     aql = parse(query)
 
     assert aql == AQLProg(
-        join=JoinStmt(
-            sources=[APIStmt("0",
-                             tis=[TIStmt(names=['col_1', 'col_2'],
-                                         type_='int64')])
-                     ]
-        )
+        sources=[APIStmt("0",
+                         tis=[TIStmt(names=['col_1', 'col_2'],
+                                     type_='int64')])
+                 ],
+        join=JoinStmt()
     )

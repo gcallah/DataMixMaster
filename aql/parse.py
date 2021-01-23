@@ -4,8 +4,10 @@ from aql.spec import load_yaml_string
 
 def parse(query: str) -> AQLProg:
     d = load_yaml_string(query)
-    join = JoinStmt(sources=_get_sources(d))
-    return AQLProg(join)
+    return AQLProg(
+        sources=_get_sources(d),
+        join=JoinStmt()
+    )
 
 
 def _get_sources(d: dict):

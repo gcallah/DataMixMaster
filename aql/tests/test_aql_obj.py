@@ -30,8 +30,10 @@ def test_aql_prog():
     """
     Test that we can run a simple AQL program: join two DataSets.
     """
-    aql = AQLProg(JoinStmt([APIStmt(api_id='0'),
-                            APIStmt(api_id='0')]))
+    aql = AQLProg(
+        sources=[APIStmt(api_id='0'),
+                 APIStmt(api_id='0')],
+        join=JoinStmt())
     ds = aql.exec()
 
     assert type(ds) is DataSet

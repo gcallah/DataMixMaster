@@ -80,19 +80,17 @@ class JoinStmt(AQLObj):
     Join Statement
     """
 
-    def __init__(self, sources):
+    def __init__(self):
         super().__init__()
-        self.sources = sources
 
     def __eq__(self, other):
         if type(other) != type(self):
             return False
 
-        return self.sources == other.sources
+        return True
 
-    def exec(self) -> DataSet:
-        dss = [s.exec() for s in self.sources]
-        return join_cols(dss)
+    def exec(self) -> Callable[[List[DataSet]], DataSet]:
+        return join_cols
 
 
 class AQLProg(AQLObj):
@@ -100,8 +98,9 @@ class AQLProg(AQLObj):
     Full AQL Program.
     """
 
-    def __init__(self, join: JoinStmt):
+    def __init__(self, sources: List[APIStmt], join: JoinStmt):
         super().__init__()
+        self.sources = sources
         self.join = join
 
     def __eq__(self, other):
@@ -111,4 +110,5 @@ class AQLProg(AQLObj):
         return self.join == other.join
 
     def exec(self) -> DataSet:
-        return self.join.exec()
+        dss = [s.exec() for s in self.sources]
+        return self.join.exec()(dss)
