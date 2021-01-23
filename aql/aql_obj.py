@@ -25,10 +25,14 @@ class TIStmt(AQLObj):
     Transformation Instruction Statement
     """
 
-    def __init__(self, names, type_=None):
+    def __init__(self,
+                 names,
+                 typ: str = None,
+                 rename: dict = None):
         super().__init__()
         self.names = names
-        self.type_ = type_
+        self.type_ = typ
+        self.rename = rename
 
     def __eq__(self, other):
         return self.names == other.names

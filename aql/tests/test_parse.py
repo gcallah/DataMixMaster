@@ -86,7 +86,32 @@ def test_parse_type():
     assert aql == AQLProg(
         sources=[APIStmt("0",
                          tis=[TIStmt(names=['col_1', 'col_2'],
-                                     type_='int64')])
+                                     typ='int64')])
+                 ],
+        join=JoinStmt()
+    )
+
+
+def test_parse_rename():
+    query = """
+    consts:
+      &NO_CHANGE null
+
+    APIs:
+      "0":
+        - names: [col_1, col_2]
+          rename:
+            col_1: new_name_1
+            col_2: new_name_2
+    """
+
+    aql = parse(query)
+
+    assert aql == AQLProg(
+        sources=[APIStmt("0",
+                         tis=[TIStmt(names=['col_1', 'col_2'],
+                                     rename={'col_1': 'new_name_1',
+                                             'col_2': 'new_name_2'})])
                  ],
         join=JoinStmt()
     )

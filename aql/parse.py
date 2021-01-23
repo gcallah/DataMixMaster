@@ -4,6 +4,9 @@ from exceptions.exceptions import BadQueryException
 
 
 def parse(query: str) -> AQLProg:
+    """
+    Parses a AQL query string and returns an executable AQL program.
+    """
     d = load_yaml_string(query)
     if not d:
         raise BadQueryException("No AQL query to run.")
@@ -16,10 +19,9 @@ def parse(query: str) -> AQLProg:
 
 def _get_sources(d: dict):
     apis = d.get('APIs')
+
     if not apis:
         raise BadQueryException("No sources given in AQL query.")
-
-    print(apis.items())
 
     return [APIStmt(
         api_id=api_id,
@@ -32,5 +34,8 @@ def _get_tis(tis):
     if not tis:
         return None
 
-    return [TIStmt(ti.get('names'),
-                   ti.get('type')) for ti in tis]
+    return [TIStmt(
+        names=ti.get('names'),
+        typ=ti.get('type'),
+        rename=ti.get('rename')
+    ) for ti in tis]
