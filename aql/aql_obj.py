@@ -4,7 +4,7 @@ import pandas as pd
 
 from source.data_set import DataSet
 from source.join_cols import join_cols
-from source.transform import select, type_
+from source.transform import select, type_, rename
 from utils.func import compose
 
 
@@ -40,7 +40,8 @@ class TIStmt(AQLObj):
     def exec(self) -> Callable[[DataSet], DataSet]:
         return compose(
             [select(self.names),
-             type_(self.type_)],
+             type_(self.type_),
+             rename(self.rename)],
         )
 
 

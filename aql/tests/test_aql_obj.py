@@ -37,3 +37,15 @@ def test_aql_prog():
     ds = aql.exec()
 
     assert type(ds) is DataSet
+
+
+def test_renames():
+    """
+    Test that we can rename a DataSet's columns.
+    """
+    aql = AQLProg(
+        sources=[APIStmt(api_id='0')],
+        join=JoinStmt())
+    ds = aql.exec()
+
+    assert type(ds) is DataSet

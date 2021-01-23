@@ -92,13 +92,7 @@ def _rename(col_specs, ds):
     """
     Rename the DataSet's columns.
     """
-    col_rename = {k: v for cs in col_specs for k, v in cs.rename.items()}
-
-    ds.data = ds.data.rename(columns=col_rename)
-
-    for col in ds.cols:
-        if col.name in col_rename:
-            col.name = col_rename[col.name]
+    return rename({k: v for cs in col_specs for k, v in cs.rename.items()})(ds)
 
 
 def _change_in_freq(ds, freq):
@@ -275,6 +269,22 @@ def type_(t: str) -> Callable:
             col.type_ = t
 
         ds.data = ds.data.astype(t)
+
+        return ds
+
+    return f
+
+
+def rename(d: dict) -> Callable:
+    """
+    Returns a function that renames DataSet column names.
+    """
+    def f(ds):
+        ds.data = ds.data.rename(columns=d)
+
+        for col in ds.cols:
+            if col.name in d:
+                col.name = d[col.name]
 
         return ds
 
