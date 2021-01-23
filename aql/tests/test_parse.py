@@ -1,6 +1,9 @@
 import pytest
 
-from aql.aql_obj import AQLProg, APIStmt, JoinStmt, TIStmt
+from aql.aql_obj import (
+    AQLProg, APIStmt, JoinStmt, TIStmt, TargetStmt,
+    NO_CHANGE
+)
 from aql.parse import parse
 from exceptions.exceptions import BadQueryException
 
@@ -43,6 +46,7 @@ def test_parse_single_API_call():
     aql = parse(query)
 
     assert aql == AQLProg(
+        target=TargetStmt(freq=NO_CHANGE),
         sources=[APIStmt("0")],
         join=JoinStmt()
     )
@@ -62,6 +66,7 @@ def test_parse_single_API_select_columns():
     aql = parse(query)
 
     assert aql == AQLProg(
+        target=TargetStmt(NO_CHANGE),
         sources=[APIStmt("0",
                          tis=[TIStmt(names=['col_1', 'col_2']),
                               TIStmt(names=['col_1', 'col_3'])])
@@ -84,9 +89,10 @@ def test_parse_type():
     aql = parse(query)
 
     assert aql == AQLProg(
+        target=TargetStmt(freq=NO_CHANGE),
         sources=[APIStmt("0",
                          tis=[TIStmt(names=['col_1', 'col_2'],
-                                     typ='int64')])
+                                     type_='int64')])
                  ],
         join=JoinStmt()
     )
@@ -108,10 +114,32 @@ def test_parse_rename():
     aql = parse(query)
 
     assert aql == AQLProg(
+        target=TargetStmt(freq=NO_CHANGE),
         sources=[APIStmt("0",
                          tis=[TIStmt(names=['col_1', 'col_2'],
-                                     rename={'col_1': 'new_name_1',
-                                             'col_2': 'new_name_2'})])
+                                     rename_={'col_1': 'new_name_1',
+                                              'col_2': 'new_name_2'})])
                  ],
+        join=JoinStmt()
+    )
+
+
+def test_target():
+    query = """
+    consts:
+      &NO_CHANGE null
+
+    target:
+      freq: '1D'
+
+    APIs:
+      "0": *NO_CHANGE
+    """
+
+    aql = parse(query)
+
+    assert aql == AQLProg(
+        target=TargetStmt(freq='1D'),
+        sources=[APIStmt("0")],
         join=JoinStmt()
     )

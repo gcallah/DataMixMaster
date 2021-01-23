@@ -1,11 +1,13 @@
 # Copyright © 2021 API MixMaster LLC. All rights reserved.
 from typing import List, Callable
-import pandas as pd
 
 from source.data_set import DataSet
 from source.join_cols import join_cols
 from source.transform import select, type_, rename
 from utils.func import compose
+
+
+NO_CHANGE = None
 
 
 class AQLObj:
@@ -20,6 +22,19 @@ class AQLObj:
         raise NotImplementedError()
 
 
+class TargetStmt(AQLObj):
+    """
+
+    """
+
+    def __init__(self, freq):
+        super().__init__()
+        self.freq = freq
+
+    def exec(self):
+        return self
+
+
 class TIStmt(AQLObj):
     """
     Transformation Instruction Statement
@@ -27,12 +42,12 @@ class TIStmt(AQLObj):
 
     def __init__(self,
                  names,
-                 typ: str = None,
-                 rename: dict = None):
+                 type_: str = None,
+                 rename_: dict = None):
         super().__init__()
         self.names = names
-        self.type_ = typ
-        self.rename = rename
+        self.type_ = type_
+        self.rename = rename_
 
     def __eq__(self, other):
         return self.names == other.names
@@ -103,8 +118,12 @@ class AQLProg(AQLObj):
     Full AQL Program.
     """
 
-    def __init__(self, sources: List[APIStmt], join: JoinStmt):
+    def __init__(self,
+                 target: TargetStmt,
+                 sources: List[APIStmt],
+                 join: JoinStmt):
         super().__init__()
+        self.target = target
         self.sources = sources
         self.join = join
 

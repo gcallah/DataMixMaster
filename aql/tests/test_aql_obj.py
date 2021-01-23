@@ -2,7 +2,10 @@
 
 import pytest
 
-from aql.aql_obj import AQLObj, APIStmt, AQLProg, JoinStmt
+from aql.aql_obj import (
+    AQLObj, APIStmt, AQLProg, JoinStmt, TargetStmt,
+    NO_CHANGE
+)
 from source.data_set import DataSet
 
 
@@ -31,6 +34,7 @@ def test_aql_prog():
     Test that we can run a simple AQL program: join two DataSets.
     """
     aql = AQLProg(
+        target=TargetStmt(freq=NO_CHANGE),
         sources=[APIStmt(api_id='0'),
                  APIStmt(api_id='0')],
         join=JoinStmt())
@@ -44,6 +48,7 @@ def test_renames():
     Test that we can rename a DataSet's columns.
     """
     aql = AQLProg(
+        target=TargetStmt(freq=NO_CHANGE),
         sources=[APIStmt(api_id='0')],
         join=JoinStmt())
     ds = aql.exec()
