@@ -1,5 +1,34 @@
+import pytest
+
 from aql.aql_obj import AQLProg, APIStmt, JoinStmt, TIStmt
 from aql.parse import parse
+from exceptions.exceptions import BadQueryException
+
+
+def test_empty_query():
+    """
+    If the submitted query is empty, we should throw an exception.
+    """
+    query = ""
+
+    with pytest.raises(BadQueryException):
+        parse(query)
+
+
+def test_no_sources():
+    """
+    If the submitted query has no data sources, we should throw an exception.
+    """
+    query = """
+    consts:
+      &NO_CHANGE null
+      
+    target:
+        freq: '1D'
+    """
+
+    with pytest.raises(BadQueryException):
+        parse(query)
 
 
 def test_parse_single_API_call():

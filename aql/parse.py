@@ -1,9 +1,13 @@
 from aql.aql_obj import AQLProg, APIStmt, JoinStmt, TIStmt
 from aql.spec import load_yaml_string
+from exceptions.exceptions import BadQueryException
 
 
 def parse(query: str) -> AQLProg:
     d = load_yaml_string(query)
+    if not d:
+        raise BadQueryException("No AQL query to run.")
+
     return AQLProg(
         sources=_get_sources(d),
         join=JoinStmt()
@@ -12,7 +16,8 @@ def parse(query: str) -> AQLProg:
 
 def _get_sources(d: dict):
     apis = d.get('APIs')
-    # TODO raise exception if no sources
+    if not apis:
+        raise BadQueryException("No sources given in AQL query.")
 
     print(apis.items())
 
