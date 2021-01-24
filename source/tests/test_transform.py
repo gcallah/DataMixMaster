@@ -7,7 +7,7 @@ import pytest
 from source.constants import TIME_SERIES
 from source.data_set import DataSet, Col
 from aql.spec import ColSpec, RowSpec, Target, assemble_spec
-from source.transform import transform, type_
+from source.transform import transform, type_ds
 
 
 def test_transform_from_monthly_to_yearly():
@@ -711,6 +711,6 @@ def test_type_cast():
     print(f'{ds=}')
     print(f'{correct_ds=}')
 
-    ds = type_('int64')(ds)
+    ds = type_ds('int64')(ds)
 
     assert ds == correct_ds

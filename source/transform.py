@@ -256,7 +256,7 @@ def select(names) -> Callable[[DataSet], DataSet]:
     return f
 
 
-def type_(t: str) -> Callable:
+def type_ds(t: str) -> Callable:
     """
     Returns a function that type-casts all columns of a DataSet to a single
     type.

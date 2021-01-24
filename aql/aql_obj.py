@@ -3,7 +3,7 @@ from typing import List, Callable
 
 from source.data_set import DataSet
 from source.join_cols import join_cols
-from source.transform import select, type_, rename
+from source.transform import select, type_ds, rename
 from utils.func import compose
 
 
