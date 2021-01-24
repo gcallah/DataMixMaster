@@ -238,6 +238,52 @@ def _update_no_freq(col_specs: List[ColSpec],
     ds.data = ds.data.apply(_multi_func(col_funcs))
 
 
+def update_freq(freq, func, origin=None):
+    """
+    Returns a method that updates a DataSet's frequency.
+    """
+    def f(ds: DataSet) -> DataSet:
+        diff = _freq_diff(ds.stype, freq)
+
+        if diff < 0:
+            ds = _downsample2(ds, freq, func, origin)
+        elif diff > 0:
+            ds = _upsample2(ds, freq, func)
+
+        ds.freq = freq
+
+        return ds
+
+    return f
+
+
+def _downsample2(ds: DataSet,
+                 freq: str,
+                 func: str,
+                 origin: str = None,
+                 label: str = None,
+                 closed: str = None) -> DataSet:
+    """
+    Resample a DataSet from a higher frequency to a lower frequency. One
+    function is applied across all columns of the DataSet.
+    """
+    ds.data = ds.data.resample(
+        freq,
+        origin=origin,
+        label=label,
+        closed=closed
+    ).agg(func)
+
+    return ds
+
+
+def _upsample2(ds, freq, func) -> DataSet:
+    if 'ffill' == func:
+        ds.data.resample(freq).ffill()
+
+    return ds
+
+
 def select(names) -> Callable[[DataSet], DataSet]:
     """
     Returns a function that selects columns from a DataSet.

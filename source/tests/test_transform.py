@@ -7,7 +7,7 @@ import pytest
 from source.constants import TIME_SERIES
 from source.data_set import DataSet, Col
 from aql.spec import ColSpec, RowSpec, Target, assemble_spec
-from source.transform import transform, type_ds
+from source.transform import transform, type_ds, update_freq
 
 
 def test_transform_from_monthly_to_yearly():
@@ -708,9 +708,91 @@ def test_type_cast():
         df=df
     )
 
-    print(f'{ds=}')
-    print(f'{correct_ds=}')
-
     ds = type_ds('int64')(ds)
 
     assert ds == correct_ds
+
+
+def test_downsample():
+    """
+    Test that we can downsample a DataSet.
+    """
+    index = pd.date_range(start='1/1/2020', periods=4, freq='1D')
+    data = [[1, 1], [2, 2], [3, 3], [4, 4]]
+    col_nms = ['val', 'val2']
+
+    cols = [
+        Col(name='val'),
+        Col(name='val2')
+    ]
+
+    df = pd.DataFrame(data=data,
+                      index=index,
+                      columns=col_nms)
+
+    ds = DataSet(name='test',
+                 descr='test transform from monthly to yearly',
+                 dtype=TIME_SERIES,
+                 stype='1D',
+                 cols=cols,
+                 df=df)
+
+    ds = update_freq('2D', 'mean')(ds)
+
+    correct_index = pd.date_range(start='1/1/2020', periods=2, freq='2D')
+    correct_data = [[1.5, 1.5], [3.5, 3.5]]
+    correct_col_nms = ['val', 'val2']
+
+    correct_df = pd.DataFrame(data=correct_data,
+                              index=correct_index,
+                              columns=correct_col_nms)
+
+    assert ds.data.equals(correct_df)
+
+
+@pytest.mark.skip("Expected behavior for the AQL query needs definition.")
+def test_upsample():
+    """
+    Test that we can upsample a dataset.
+    """
+
+    index = pd.date_range(
+        start='1/1/2020', periods=2, freq='1YS'
+    )
+    data = [1, 2]
+    col_nms = ['val']
+
+    cols = [
+        Col(name='val')
+    ]
+
+    df = pd.DataFrame(data=data,
+                      index=index,
+                      columns=col_nms)
+
+    ds = DataSet(name='test',
+                 descr='test transform from yearly to monthly',
+                 dtype=TIME_SERIES,
+                 stype='1YS',
+                 cols=cols,
+                 df=df)
+
+    ds = update_freq('1MS', 'ffill')(ds)
+
+    print(f'{ds=}')
+
+    correct_index = pd.date_range(
+        start='1/1/2020', periods=24, freq='1MS'
+    )
+    correct_data = [1, 1, 1, 1, 1, 1,
+                    1, 1, 1, 1, 1, 1,
+                    2, 2, 2, 2, 2, 2,
+                    2, 2, 2, 2, 2, 2]
+    correct_col_nms = ['val']
+
+    correct_df = pd.DataFrame(data=correct_data,
+                              index=correct_index,
+                              columns=correct_col_nms,
+                              dtype='float64')
+
+    assert ds.data.equals(correct_df)
