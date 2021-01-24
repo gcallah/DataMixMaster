@@ -57,7 +57,7 @@ class TIStmt(AQLObj):
     def exec(self) -> Callable[[DataSet], DataSet]:
         return compose(
             [select(self.names),
-             type_(self.type_),
+             type_ds(self.type_),
              rename(self.rename)],
         )
 
