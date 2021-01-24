@@ -45,6 +45,7 @@ def _get_tis(tis):
     return [TIStmt(
         names=ti.get('names'),
         type_=ti.get('type'),
+        func=ti.get('func'),
         rename_=ti.get('rename')
     ) for ti in tis]
 

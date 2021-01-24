@@ -42,11 +42,13 @@ class TIStmt(AQLObj):
 
     def __init__(self,
                  names,
+                 func: str = None,
                  type_: str = None,
                  rename_: dict = None):
         super().__init__()
         self.names = names
         self.type_ = type_
+        self.func = func
         self.rename = rename_
 
     def __eq__(self, other):

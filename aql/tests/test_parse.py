@@ -143,3 +143,33 @@ def test_target():
         sources=[APIStmt("0")],
         join=JoinStmt()
     )
+
+
+def test_func():
+    """
+    Test that the resampling func is picked up by the parser.
+    """
+
+    query = """
+    consts:
+      &NO_CHANGE null
+
+    target:
+      freq: '1D'
+
+    APIs:
+      "0":
+        - names: [col_1]
+          func: sum
+    """
+
+    aql = parse(query)
+
+    assert aql == AQLProg(
+        target=TargetStmt(freq='1D'),
+        sources=[APIStmt("0",
+                         tis=[TIStmt(names=['col_1'],
+                                     func='sum')
+                              ])],
+        join=JoinStmt()
+    )
