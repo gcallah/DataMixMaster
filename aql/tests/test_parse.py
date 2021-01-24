@@ -1,10 +1,9 @@
 import pytest
 
 from aql.aql_obj import (
-    AQLProg, APIStmt, JoinStmt, TIStmt, TargetStmt,
-    NO_CHANGE
+    AQLProg, APIStmt, JoinStmt, TIStmt, TargetStmt
 )
-from aql.parse import parse
+from aql.parse import Parser
 from exceptions.exceptions import BadQueryException
 
 
@@ -15,7 +14,7 @@ def test_empty_query():
     query = ""
 
     with pytest.raises(BadQueryException):
-        parse(query)
+        Parser(query).parse()
 
 
 def test_no_sources():
@@ -31,7 +30,7 @@ def test_no_sources():
     """
 
     with pytest.raises(BadQueryException):
-        parse(query)
+        Parser(query).parse()
 
 
 def test_parse_single_API_call():
@@ -43,10 +42,9 @@ def test_parse_single_API_call():
       "0": *NO_CHANGE
     """
 
-    aql = parse(query)
+    aql = Parser(query).parse()
 
     assert aql == AQLProg(
-        target=TargetStmt(freq=NO_CHANGE),
         sources=[APIStmt("0")],
         join=JoinStmt()
     )
@@ -63,10 +61,9 @@ def test_parse_single_API_select_columns():
         - names: [col_1, col_3]
     """
 
-    aql = parse(query)
+    aql = Parser(query).parse()
 
     assert aql == AQLProg(
-        target=TargetStmt(NO_CHANGE),
         sources=[APIStmt("0",
                          tis=[TIStmt(names=['col_1', 'col_2']),
                               TIStmt(names=['col_1', 'col_3'])])
@@ -86,10 +83,9 @@ def test_parse_type():
           type: int64
     """
 
-    aql = parse(query)
+    aql = Parser(query).parse()
 
     assert aql == AQLProg(
-        target=TargetStmt(freq=NO_CHANGE),
         sources=[APIStmt("0",
                          tis=[TIStmt(names=['col_1', 'col_2'],
                                      type_='int64')])
@@ -111,10 +107,9 @@ def test_parse_rename():
             col_2: new_name_2
     """
 
-    aql = parse(query)
+    aql = Parser(query).parse()
 
     assert aql == AQLProg(
-        target=TargetStmt(freq=NO_CHANGE),
         sources=[APIStmt("0",
                          tis=[TIStmt(names=['col_1', 'col_2'],
                                      rename_={'col_1': 'new_name_1',
@@ -135,14 +130,9 @@ def test_target():
     APIs:
       "0": *NO_CHANGE
     """
-
-    aql = parse(query)
-
-    assert aql == AQLProg(
-        target=TargetStmt(freq='1D'),
-        sources=[APIStmt("0")],
-        join=JoinStmt()
-    )
+    parser = Parser(query)
+    parser.parse()
+    assert parser.context['target'] == TargetStmt(freq='1D')
 
 
 def test_func():
@@ -163,10 +153,9 @@ def test_func():
           func: sum
     """
 
-    aql = parse(query)
+    aql = Parser(query).parse()
 
     assert aql == AQLProg(
-        target=TargetStmt(freq='1D'),
         sources=[APIStmt("0",
                          tis=[TIStmt(names=['col_1'],
                                      func='sum')

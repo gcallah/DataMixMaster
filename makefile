@@ -42,10 +42,10 @@ dev_container: Dockerfile  $(REQ_DIR)/dev.txt
 	docker build -t apimm-dev .
 
 tests: $(PYTHONFILES)
+	cd $(AQL_DIR); make tests
 	cd $(SOURCE_DIR); make tests
 	cd $(LIB_DIR); make tests
 	cd $(SCRIPTS_DIR); make tests
-	cd $(AQL_DIR); make tests
 
 docs: $(PYTHONFILES)
 	rm -rf $(HTML_DOCS_DIR)

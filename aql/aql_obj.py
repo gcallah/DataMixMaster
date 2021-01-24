@@ -22,17 +22,25 @@ class AQLObj:
         raise NotImplementedError()
 
 
-class TargetStmt(AQLObj):
+class TargetStmt:
+    """
+    Target Statement
+
+    Describes character of result DataSet: its frequency, origin, etc.
     """
 
-    """
-
-    def __init__(self, freq):
+    def __init__(self, freq=None):
         super().__init__()
         self.freq = freq
 
-    def exec(self):
-        return self
+    def __str__(self):
+        return str({'freq': self.freq})
+
+    def __eq__(self, other):
+        if type(self) != type(other):
+            return False
+
+        return self.freq == other.freq
 
 
 class TIStmt(AQLObj):
@@ -121,11 +129,9 @@ class AQLProg(AQLObj):
     """
 
     def __init__(self,
-                 target: TargetStmt,
                  sources: List[APIStmt],
                  join: JoinStmt):
         super().__init__()
-        self.target = target
         self.sources = sources
         self.join = join
 

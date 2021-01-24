@@ -6,49 +6,66 @@ from aql.spec import load_yaml_string
 from exceptions.exceptions import BadQueryException
 
 
-def parse(query: str) -> AQLProg:
+class Parser:
     """
-    Parses a AQL query string and returns an executable AQL program.
+    Class to assist parsing an AQL string into an executable AQL program.
+
+    Attributes
+    ----------
+    yaml : dict
+        The AQL represented as a  Python object.
+    context : dict
+
     """
-    d = load_yaml_string(query)
-    if not d:
-        raise BadQueryException("No AQL query to run.")
+    def __init__(self, query: str):
+        self.yaml = load_yaml_string(query)
+        self.context = dict()
 
-    return AQLProg(
-        target=_get_target(d),
-        sources=_get_sources(d),
-        join=JoinStmt()
-    )
+    def parse(self) -> AQLProg:
+        """
+        Parses a AQL query string and returns an executable AQL program.
+        """
+        if not self.yaml:
+            raise BadQueryException("No AQL query to run.")
 
+        self.context['target'] = self._get_target()
 
-def _get_target(d: dict):
-    return TargetStmt(freq=d.get('freq', NO_CHANGE))
+        return AQLProg(
+            sources=self._get_sources(),
+            join=JoinStmt()
+        )
 
+    def _get_target(self):
+        target = self.yaml.get('target', NO_CHANGE)
+        if not target:
+            return TargetStmt()
 
-def _get_sources(d: dict):
-    apis = d.get('APIs')
+        return TargetStmt(freq=target.get('freq', NO_CHANGE))
 
-    if not apis:
-        raise BadQueryException("No sources given in AQL query.")
+    def _get_sources(self):
+        apis = self.yaml.get('APIs')
 
-    return [APIStmt(
-        api_id=api_id,
-        tis=_get_tis(tis))
-        for api_id, tis in apis.items()
-    ]
+        if not apis:
+            raise BadQueryException("No sources given in AQL query.")
 
+        return [APIStmt(
+            api_id=api_id,
+            tis=self._get_tis(tis))
+            for api_id, tis in apis.items()
+        ]
 
-def _get_tis(tis):
-    if not tis:
-        return None
+    @staticmethod
+    def _get_tis(tis):
+        if not tis:
+            return None
 
-    return [TIStmt(
-        names=ti.get('names'),
-        type_=ti.get('type'),
-        func=ti.get('func'),
-        rename_=ti.get('rename')
-    ) for ti in tis]
+        return [TIStmt(
+            names=ti.get('names'),
+            type_=ti.get('type'),
+            func=ti.get('func'),
+            rename_=ti.get('rename')
+        ) for ti in tis]
 
-
-def _get_join():
-    return JoinStmt()
+    @staticmethod
+    def _get_join():
+        return JoinStmt()
