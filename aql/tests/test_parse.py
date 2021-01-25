@@ -158,7 +158,8 @@ def test_func():
     assert aql == AQLProg(
         sources=[APIStmt("0",
                          tis=[TIStmt(names=['col_1'],
-                                     func='sum')
+                                     func='sum',
+                                     target=TargetStmt(freq='1D'))
                               ])],
         join=JoinStmt()
     )

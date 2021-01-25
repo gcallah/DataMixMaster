@@ -3,7 +3,7 @@ from typing import List, Callable
 
 from source.data_set import DataSet
 from source.join_cols import join_cols
-from source.transform import select, type_ds, rename
+from source.transform import select, type_ds, rename, update_freq
 from utils.func import compose
 
 
@@ -50,14 +50,16 @@ class TIStmt(AQLObj):
 
     def __init__(self,
                  names,
-                 func: str = None,
                  type_: str = None,
-                 rename_: dict = None):
+                 func: str = None,
+                 rename_: dict = None,
+                 target: TargetStmt = None):
         super().__init__()
         self.names = names
         self.type_ = type_
         self.func = func
         self.rename = rename_
+        self.target = target
 
     def __eq__(self, other):
         if type(self) != type(other):
@@ -66,12 +68,14 @@ class TIStmt(AQLObj):
         return all([self.names == other.names,
                     self.type_ == other.type_,
                     self.func == other.func,
-                    self.rename == other.rename])
+                    self.rename == other.rename,
+                    self.target == other.target])
 
     def exec(self) -> Callable[[DataSet], DataSet]:
         return compose(
             [select(self.names),
              type_ds(self.type_),
+             update_freq(self.target.freq, self.func),
              rename(self.rename)],
         )
 
@@ -145,7 +149,7 @@ class AQLProg(AQLObj):
         if type(other) != type(self):
             return False
 
-        return self.join == other.join
+        return self.join == other.join and self.sources == other.sources
 
     def exec(self) -> DataSet:
         dss = [s.exec() for s in self.sources]

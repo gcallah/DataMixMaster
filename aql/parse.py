@@ -15,7 +15,6 @@ class Parser:
     yaml : dict
         The AQL represented as a  Python object.
     context : dict
-
     """
     def __init__(self, query: str):
         self.yaml = load_yaml_string(query)
@@ -38,7 +37,7 @@ class Parser:
     def _get_target(self):
         target = self.yaml.get('target', NO_CHANGE)
         if not target:
-            return TargetStmt()
+            return None
 
         return TargetStmt(freq=target.get('freq', NO_CHANGE))
 
@@ -54,8 +53,7 @@ class Parser:
             for api_id, tis in apis.items()
         ]
 
-    @staticmethod
-    def _get_tis(tis):
+    def _get_tis(self, tis):
         if not tis:
             return None
 
@@ -63,7 +61,8 @@ class Parser:
             names=ti.get('names'),
             type_=ti.get('type'),
             func=ti.get('func'),
-            rename_=ti.get('rename')
+            rename_=ti.get('rename'),
+            target=self.context['target']
         ) for ti in tis]
 
     @staticmethod
