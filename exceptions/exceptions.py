@@ -112,7 +112,7 @@ class UnknownSubprocessException(ExceptionWithCodeAndMsg):
         super().__init__(BAD_REQUEST, message)
 
 
-class BadQueryException(ExceptionWithCodeAndMsg):
+class BadQueryError(ExceptionWithCodeAndMsg):
     """
     Raised when we try to process a bad AQL query.
     """

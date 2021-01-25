@@ -1,0 +1,15 @@
+# Copyright © 2020 API MixMaster LLC. All rights reserved.
+
+consts:
+  &NO_CHANGE null
+
+target:
+  freq: 1YS
+
+APIs:
+  "0":
+    cols:
+      - names: [value]
+        type: float64
+        func: mean
+  "14": *NO_CHANGE
