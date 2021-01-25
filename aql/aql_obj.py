@@ -60,7 +60,13 @@ class TIStmt(AQLObj):
         self.rename = rename_
 
     def __eq__(self, other):
-        return self.names == other.names
+        if type(self) != type(other):
+            return False
+
+        return all([self.names == other.names,
+                    self.type_ == other.type_,
+                    self.func == other.func,
+                    self.rename == other.rename])
 
     def exec(self) -> Callable[[DataSet], DataSet]:
         return compose(
