@@ -6,6 +6,15 @@ from aql.spec import load_yaml_string
 from exceptions.exceptions import BadQueryException
 
 
+TARGET = 'target'
+FREQ = 'freq'
+APIS = 'APIs'
+NAMES = 'names'
+TYPE = 'type'
+FUNC = 'func'
+RENAME = 'rename'
+
+
 class Parser:
     """
     Class to assist parsing an AQL string into an executable AQL program.
@@ -27,7 +36,7 @@ class Parser:
         if not self.yaml:
             raise BadQueryException("No AQL query to run.")
 
-        self.context['target'] = self._get_target()
+        self.context[TARGET] = self._get_target()
 
         return AQLProg(
             sources=self._get_sources(),
@@ -35,14 +44,14 @@ class Parser:
         )
 
     def _get_target(self):
-        target = self.yaml.get('target', NO_CHANGE)
+        target = self.yaml.get(TARGET, NO_CHANGE)
         if not target:
             return None
 
-        return TargetStmt(freq=target.get('freq', NO_CHANGE))
+        return TargetStmt(freq=target.get(FREQ, NO_CHANGE))
 
     def _get_sources(self):
-        apis = self.yaml.get('APIs')
+        apis = self.yaml.get(APIS)
 
         if not apis:
             raise BadQueryException("No sources given in AQL query.")
@@ -58,11 +67,11 @@ class Parser:
             return None
 
         return [TIStmt(
-            names=ti.get('names'),
-            type_=ti.get('type'),
-            func=ti.get('func'),
-            rename_=ti.get('rename'),
-            target=self.context['target']
+            names=ti.get(NAMES),
+            type_=ti.get(TYPE),
+            func=ti.get(FUNC),
+            rename_=ti.get(RENAME),
+            target=self.context[TARGET]
         ) for ti in tis]
 
     @staticmethod
