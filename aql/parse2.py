@@ -1,0 +1,150 @@
+#!/usr/bin/python3
+
+import sys
+import re
+import yaml
+
+from aql.aql_obj import (
+    AQLProg, APIStmt, JoinStmt, TIStmt, TargetStmt,
+    NO_CHANGE
+)
+from exceptions.exceptions import BadQueryError
+
+TARGET = 'target'
+FREQ = 'freq'
+COLS = 'cols'
+APIS = 'APIs'
+CONSTS = 'consts'
+NAMES = 'names'
+TYPE = 'type'
+FUNC = 'func'
+RENAME = 'rename'
+
+
+def no_op(section):
+    print("In no_op")
+    pass
+
+
+TIS = {
+    COLS: no_op,
+}
+
+
+def parse_TIs(ti_dict):
+    """
+    Transformation instructions consist of:
+    """
+    TIs = []
+    if ti_dict:
+        for ti_name in ti_dict:
+            if ti_name not in TIS:
+                raise BadQueryError(f"Invalid transformation: {ti_name}")
+            TIs.append("This will be a TI object!")
+    return TIs
+
+
+def parse_target(section):
+    """
+    A target section consists of:
+    """
+    print("In parse_target")
+    return None
+    # return AQLTarget()
+
+
+def parse_api(section):
+    """
+    An API section consists of zero or more:
+        API_ID: [transformation instruction... transformation instruction]
+    """
+    print("In proc_api")
+    api_section = None  # APIStmt()
+    for api_id in section:
+        # api_section += 
+        parse_TIs(section[api_id])
+    return api_section
+
+
+SECTIONS = {
+    APIS: parse_api,
+    TARGET: parse_target,
+    CONSTS: no_op,
+}
+
+
+def _load_env_vars(yaml_str, **kwargs):
+    """
+    Load env vars into yaml string.
+
+    Expressions of the form ${ENV_VAR} are replaced by the environment variable
+    ENV_VAR or None if ENV_VAR is not set.
+
+    Expressions of the form ${ENV_VAR:<default>} are replaced by the
+    environment variable ENV_VAR or <default> if ENV_VAR is not set.
+    """
+    pattern = re.compile(r'.*?\${(\w+)}.*?')
+    matches = pattern.findall(yaml_str)
+    for m in matches:
+        yaml_str = yaml_str.replace(
+            f'${{{m}}}', kwargs.get(m, 'null')
+        )
+
+    pattern = re.compile(r'''.*?\${(\w+):(['"]?(\w|\s)+['"]?)}.*?''')
+    matches = pattern.findall(yaml_str)
+    for m in matches:
+        key = m[0]
+        default = m[1]
+        yaml_str = yaml_str.replace(
+            f'${{{key}:{default}}}', kwargs.get(key, default)
+        )
+
+    return yaml_str
+
+
+def load_yaml(yaml_str: str, **kwargs):
+    """
+    Safely load a yaml program from str param.
+    """
+    yaml_str = _load_env_vars(yaml_str, **kwargs)
+
+    # per pyyaml's warning, we load using safe_load:
+    # https://github.com/yaml/pyyaml/wiki/PyYAML-yaml.load(input)-Deprecation
+    return yaml.safe_load(yaml_str)
+
+
+def parse_aql(yaml_text):
+    """
+    An AQL program consists of zero or more instances of:
+        Section
+    """
+    # aql_exe = AQLProg()
+    yaml_prog = load_yaml(yaml_text)
+    for section_name in yaml_prog:
+        # aql_exe += 
+        parse_section(section_name, yaml_prog[section_name])
+
+
+def parse_section(name, section):
+    """
+    An AQL section consists of:
+        SectionName:
+            SectionBody
+    """
+    if name not in SECTIONS:
+        raise BadQueryError(f"Unknown section name: {name}")
+    else:
+        print(f"Recognized section {name}")
+        return SECTIONS[name](section)
+
+
+def main():
+    if len(sys.argv) < 2:
+        print(f"Usage: {sys.argv[0]} [yaml_file]")
+    yaml_file = open(sys.argv[1], "r")
+    yaml_text = yaml_file.read()
+    parse_aql(yaml_text)
+
+
+if __name__ == "__main__":
+    main()
