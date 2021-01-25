@@ -4,7 +4,7 @@ from typing import List, Callable
 from source.data_set import DataSet
 from source.join_cols import join_cols
 from source.transform import select, type_ds, rename, update_freq
-from utils.func import compose
+from apimm_utils.func import compose
 
 
 NO_CHANGE = None

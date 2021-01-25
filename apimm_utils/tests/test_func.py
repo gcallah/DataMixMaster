@@ -2,7 +2,7 @@
 """
 Tests func.py.
 """
-from utils.func import compose
+from apimm_utils.func import compose
 
 
 def test_compose():
