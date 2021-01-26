@@ -6,7 +6,7 @@ import sys
 import re
 import yaml
 
-from aql.aql_obj import AQLProg, APISec
+from aql.aql_obj import AQLProg, APISec, JoinSec
 from exceptions.exceptions import BadQueryError
 
 TARGET = 'target'
@@ -119,7 +119,11 @@ def parse_aql(yaml_text):
     An AQL program consists of zero or more instances of:
         Section
     """
-    aql_exe = AQLProg()
+    # initialize no_op program
+    aql_exe = AQLProg(
+        sources=[],
+        join=JoinSec()
+    )
     yaml_prog = load_yaml(yaml_text)
     for section_name in yaml_prog:
         if section_name == APIS:
