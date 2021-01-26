@@ -2,7 +2,7 @@
 
 from aql.aql_obj import (
     AQLProg, APISec, JoinSec, TransInstSec, TargetSec,
-    NO_CHANGE
+    NO_CHANGE, ColSec
 )
 from aql.spec import load_yaml_string
 from exceptions.exceptions import BadQueryError
@@ -55,7 +55,7 @@ class Parser:
             raise BadQueryError("No sources given in AQL query.")
         return [APISec(
             api_id=api_id,
-            tis=self._get_tis(tis))
+            col_sec=ColSec(tis=self._get_tis(tis)))
             for api_id, tis in apis.items()
         ]
 

@@ -1,7 +1,7 @@
 import pytest
 
 from aql.aql_obj import (
-    AQLProg, APISec, JoinSec, TransInstSec, TargetSec
+    AQLProg, APISec, JoinSec, TransInstSec, TargetSec, ColSec
 )
 from aql.parse import Parser
 from exceptions.exceptions import BadQueryError
@@ -45,7 +45,7 @@ def test_parse_single_API_call():
     aql = Parser(query).parse()
 
     assert aql == AQLProg(
-        sources=[APISec("0")],
+        sources=[APISec("0", ColSec())],
         join=JoinSec()
     )
 
@@ -65,8 +65,8 @@ def test_parse_single_API_select_columns():
 
     assert aql == AQLProg(
         sources=[APISec("0",
-                        tis=[TransInstSec(names=['col_1', 'col_2']),
-                             TransInstSec(names=['col_1', 'col_3'])])
+                        ColSec(tis=[TransInstSec(names=['col_1', 'col_2']),
+                                    TransInstSec(names=['col_1', 'col_3'])]))
                  ],
         join=JoinSec()
     )
@@ -87,8 +87,8 @@ def test_parse_type():
 
     assert aql == AQLProg(
         sources=[APISec("0",
-                        tis=[TransInstSec(names=['col_1', 'col_2'],
-                                          type_='int64')])
+                        ColSec(tis=[TransInstSec(names=['col_1', 'col_2'],
+                                                 type_='int64')]))
                  ],
         join=JoinSec()
     )
@@ -111,9 +111,10 @@ def test_parse_rename():
 
     assert aql == AQLProg(
         sources=[APISec("0",
-                        tis=[TransInstSec(names=['col_1', 'col_2'],
-                                          rename_={'col_1': 'new_name_1',
-                                              'col_2': 'new_name_2'})])
+                        ColSec(tis=[
+                            TransInstSec(names=['col_1', 'col_2'],
+                                         rename_={'col_1': 'new_name_1',
+                                                  'col_2': 'new_name_2'})]))
                  ],
         join=JoinSec()
     )
@@ -157,9 +158,9 @@ def test_func():
 
     assert aql == AQLProg(
         sources=[APISec("0",
-                        tis=[TransInstSec(names=['col_1'],
-                                          func='sum',
-                                          target=TargetSec(freq='1D'))
-                             ])],
+                        ColSec(tis=[TransInstSec(names=['col_1'],
+                                                 func='sum',
+                                                 target=TargetSec(freq='1D'))
+                                    ]))],
         join=JoinSec()
     )
