@@ -23,7 +23,7 @@ JOIN = 'join'
 
 def no_op(section):
     print("In no_op")
-    pass
+    return
 
 
 TIS = {
@@ -33,7 +33,16 @@ TIS = {
 
 def parse_TIs(ti_dict):
     """
-    Transformation instructions consist of:
+    Transformation instructions come as either as None or as a dictionary:
+
+    If None, that signifies nothing should be done to transform the DataSet's
+    columns
+
+    If not None, the dictionary may have the following keys and values:
+        names: (required) <a list of the names of columns to transform>
+        [type: <the datatype of the columns to be transformed>]
+        [func: <the function applied when resampling a DataSet>]
+        [rename: <a map that defines which columns should be renamed to what>]
     """
     TIs = []
     if ti_dict:
@@ -46,7 +55,14 @@ def parse_TIs(ti_dict):
 
 def parse_target(section):
     """
-    A target section consists of:
+    A target section is either None or a dictionary. If None, the result
+    DataSets will not be changed to conform to any of the fields the target
+    describes.
+
+    If not None, the dictionary may have the following keys anv values:
+      freq: the frequency the result DataSet must have
+      [origin: a point the result DataSet must have Data for]
+      [start: the (inclusive) lower bound for the DataSet's primary key]
     """
     print("In parse_target")
     return TargetSec(section.get('freq'))
@@ -55,7 +71,10 @@ def parse_target(section):
 def parse_api(section):
     """
     An API section consists of zero or more:
-        API_ID: [transformation instruction... transformation instruction]
+        API_ID:
+          [RowSec]
+          [ColSec]
+          [IndexSec]
     """
     print("In proc_api")
     api_secs = []
@@ -115,6 +134,9 @@ def load_yaml(yaml_str: str, **kwargs):
 
 
 def add_sec(aql_exe, sec_nm, sec):
+    """
+    Add a section to the appropriate field in the AQL program.
+    """
     if sec_nm == APIS:
         aql_exe.sources = sec
     elif sec_nm == TARGET:

@@ -165,6 +165,12 @@ class JoinSec:
 class AQLProg:
     """
     Full AQL Program.
+
+    Attributes
+    ----------
+    target: TargetSec
+    sources: List[APISec]
+    join: JoinSec
     """
 
     def __init__(self,
@@ -187,11 +193,14 @@ class AQLProg:
 
     def __str__(self):
         """
-        Returns query str.
+        Returns an AQL query.
         """
-        return yaml.dump(self.as_yaml())
+        return yaml.dump(self.to_dict())
 
-    def as_yaml(self):
+    def to_dict(self) -> dict:
+        """
+        Returns a dictionary representation of the AQL program.
+        """
         prog = dict()
         prog.update(self.target.as_yaml())
         srcs = dict()
@@ -201,6 +210,9 @@ class AQLProg:
         return prog
 
     def exec(self) -> DataSet:
+        """
+        Executes the AQL program.
+        """
         if not self.sources:
             return DataSet(name=DEF_DS_NAME,
                            descr=DEF_DS_DESCR)
