@@ -157,10 +157,10 @@ def test_func():
     aql = Parser(query).parse()
 
     assert aql == AQLProg(
+        target=TargetSec(freq='1D'),
         sources=[APISec("0",
                         ColSec(tis=[TransInstSec(names=['col_1'],
-                                                 func='sum',
-                                                 target=TargetSec(freq='1D'))
+                                                 func='sum')
                                     ]))],
         join=JoinSec()
     )

@@ -4,7 +4,7 @@ from unittest.mock import patch
 import pytest
 
 from aql.aql_obj import (
-    APISec, AQLProg, JoinSec, ColSec
+    APISec, AQLProg, JoinSec, ColSec, TargetSec
 )
 from aql.parse import Parser
 from source.constants import TIME_SERIES
@@ -17,7 +17,7 @@ def test_single_api_no_trans():
     with no transformation or joining and return a DataSet.
     """
     aql = APISec(api_id="0", col_sec=ColSec())
-    ds = aql.exec()
+    ds = aql.exec(target=TargetSec())
 
     assert type(ds) is DataSet
 

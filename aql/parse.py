@@ -39,6 +39,7 @@ class Parser:
             raise BadQueryError("No AQL query to run.")
         self.context[TARGET] = self._get_target()
         return AQLProg(
+            target=self.context[TARGET],
             sources=self._get_sources(),
             join=JoinSec()
         )
@@ -66,8 +67,7 @@ class Parser:
             names=ti.get(NAMES),
             type_=ti.get(TYPE),
             func=ti.get(FUNC),
-            rename_=ti.get(RENAME),
-            target=self.context[TARGET]
+            rename_=ti.get(RENAME)
         ) for ti in tis]
 
     @staticmethod

@@ -6,7 +6,7 @@ import sys
 import re
 import yaml
 
-from aql.aql_obj import AQLProg, APISec, JoinSec
+from aql.aql_obj import AQLProg, APISec, JoinSec, TargetSec
 from exceptions.exceptions import BadQueryError
 
 TARGET = 'target'
@@ -48,8 +48,7 @@ def parse_target(section):
     A target section consists of:
     """
     print("In parse_target")
-    return None
-    # return AQLTarget()
+    return TargetSec(section.get('freq'))
 
 
 def parse_api(section):
@@ -126,9 +125,12 @@ def parse_aql(yaml_text):
     )
     yaml_prog = load_yaml(yaml_text)
     for section_name in yaml_prog:
+        sec = parse_section(section_name,
+                            yaml_prog[section_name])
         if section_name == APIS:
-            aql_exe.sources = parse_section(section_name,
-                                            yaml_prog[section_name])
+            aql_exe.sources = sec
+        elif section_name == TARGET:
+            aql_exe.target = sec
     return aql_exe
 
 
@@ -140,14 +142,14 @@ def parse_section(name, section):
     """
     if name not in SECTIONS:
         raise BadQueryError(f"Unknown section name: {name}")
-    else:
-        print(f"Recognized section {name}")
-        return SECTIONS[name](section)
+    print(f"Recognized section {name}")
+    return SECTIONS[name](section)
 
 
 def main():
     if len(sys.argv) < 2:
         print(f"Usage: {sys.argv[0]} [yaml_file]")
+        return
     yaml_file = open(sys.argv[1], "r")
     yaml_text = yaml_file.read()
     parse_aql(yaml_text)

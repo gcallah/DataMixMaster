@@ -40,14 +40,12 @@ class TransInstSec:
                  names,
                  type_: str = None,
                  func: str = None,
-                 rename_: dict = None,
-                 target: TargetSec = None):
+                 rename_: dict = None):
         super().__init__()
         self.names = names
         self.type_ = type_
         self.func = func
         self.rename = rename_
-        self.target = target
 
     def __eq__(self, other):
         if type(self) != type(other):
@@ -55,14 +53,13 @@ class TransInstSec:
         return all([self.names == other.names,
                     self.type_ == other.type_,
                     self.func == other.func,
-                    self.rename == other.rename,
-                    self.target == other.target])
+                    self.rename == other.rename])
 
-    def exec(self, ds) -> DataSet:
+    def exec(self, ds: DataSet, target: TargetSec) -> DataSet:
         f = compose(
             [select(self.names),
              type_ds(self.type_),
-             update_freq(self.target.freq, self.func),
+             update_freq(target.freq, self.func),
              rename(self.rename)],
         )
         return f(ds)
@@ -82,10 +79,10 @@ class ColSec:
             return False
         return self.tis == other.tis
 
-    def exec(self, ds) -> DataSet:
+    def exec(self, ds: DataSet, target: TargetSec) -> DataSet:
         if not self.tis:
             return ds
-        dss = [ti.exec(ds) for ti in self.tis]
+        dss = [ti.exec(ds, target) for ti in self.tis]
         return join_cols(dss)
 
 
@@ -115,10 +112,10 @@ class APISec:
             return False
         return self.col_sec == other.col_sec
 
-    def exec(self) -> DataSet:
+    def exec(self, target: TargetSec) -> DataSet:
         # todo: case where no api_id or no col_spec
         ds = DataSet.from_api_call(self.api_id)
-        return self.col_sec.exec(ds)
+        return self.col_sec.exec(ds, target)
 
 
 class JoinSec:
@@ -144,18 +141,24 @@ class AQLProg:
     """
 
     def __init__(self,
+                 target: TargetSec = None,
                  sources: Optional[List[APISec]] = None,
                  join: Optional[JoinSec] = None):
         super().__init__()
+        self.target = target or TargetSec()
         self.sources = sources or []
         self.join = join
 
     def __eq__(self, other):
         if type(other) != type(self):
             return False
-        return self.join == other.join and self.sources == other.sources
+        ret = True
+        ret = ret and self.join == other.join
+        ret = ret and self.sources == other.sources
+        ret = ret and self.target == other.target
+        return ret
 
     def exec(self) -> DataSet:
         # todo: case where no sources and/or no join
-        dss = [s.exec() for s in self.sources]
+        dss = [s.exec(self.target) for s in self.sources]
         return self.join.exec(dss)
