@@ -31,6 +31,8 @@ LINK = 'Link'
 DATA_DESCR = 'Data Description'
 
 DEF_JSON_ORIENT = 'index'
+DEF_DS_NAME = 'Data Set'
+DEF_DS_DESCR = 'Default Data Set'
 
 
 class Col(object):
@@ -117,18 +119,13 @@ class DataSet(object):
                  api_resp_hdrs: dict = None,
                  cols: List[Col] = None,
                  df: pd.DataFrame or None = None):
-
         self.name = name
         self.descr = descr
-
         self.tag = tag
-
         self.cols = cols
         self.data = df
-
         self.dtype = dtype
         self.stype = stype
-
         self.our_hdrs = our_hdrs
         self.api_resp_hdrs = api_resp_hdrs
 
@@ -161,15 +158,16 @@ class DataSet(object):
         True if all fields are equal between the two DataSets.
         The header fields are not considered.
         """
-        return all([self.name == other.name,
-                    self.descr == other.descr,
-                    self.cols == other.cols,
-                    self.data.equals(other.data),
-                    self.dtype == other.dtype,
-                    self.stype == other.stype,
-                    self.our_hdrs == other.our_hdrs,
-                    self.api_resp_hdrs == other.api_resp_hdrs
-                    ])
+        ret = True
+        ret = ret and self.name == other.name
+        ret = ret and self.cols == other.cols
+        if self.data is None:
+            ret = ret and self.data is None and other.data is None
+        else:
+            ret = ret and self.data.equals(other.data)
+        ret = ret and self.dtype == other.dtype
+        ret = ret and self.stype == other.stype
+        return ret
 
     def get_col(self, nm: str):
         """

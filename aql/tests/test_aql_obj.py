@@ -8,7 +8,18 @@ from aql.aql_obj import (
 )
 from aql.parse import Parser
 from source.constants import TIME_SERIES
-from source.data_set import DataSet, Col
+from source.data_set import DataSet, Col, DEF_DS_NAME, DEF_DS_DESCR
+
+
+def test_empty_program():
+    """
+    An empty AQL program should, when executed, return a DataSet without
+    any data.
+    """
+    aql = AQLProg()
+    ds = aql.exec()
+
+    assert ds == DataSet(name=DEF_DS_NAME, descr=DEF_DS_DESCR)
 
 
 def test_single_api_no_trans():

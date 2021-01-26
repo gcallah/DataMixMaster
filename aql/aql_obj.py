@@ -4,7 +4,7 @@ from typing import List, Optional
 
 import yaml
 
-from source.data_set import DataSet
+from source.data_set import DataSet, DEF_DS_NAME, DEF_DS_DESCR
 from source.join_cols import join_cols
 from source.transform import select, type_ds, rename, update_freq
 from apimm_utils.func import compose
@@ -201,6 +201,8 @@ class AQLProg:
         return prog
 
     def exec(self) -> DataSet:
-        # todo: case where no sources and/or no join
+        if not self.sources:
+            return DataSet(name=DEF_DS_NAME,
+                           descr=DEF_DS_DESCR)
         dss = [s.exec(self.target) for s in self.sources]
         return self.join.exec(dss)
