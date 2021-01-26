@@ -1,6 +1,6 @@
 # Copyright © 2021 API MixMaster LLC. All rights reserved.
 
-from typing import List, Callable
+from typing import List, Callable, Optional
 
 from source.data_set import DataSet
 from source.join_cols import join_cols
@@ -97,11 +97,13 @@ class APISec:
     ----------
     api_id : str
         id of API to call
-    tis : List[TransInstSec]
-        transformation instructions
+    col_sec: ColSec
+        column section
     """
 
-    def __init__(self, api_id: str, col_sec: ColSec):
+    def __init__(self,
+                 api_id: Optional[str] = None,
+                 col_sec: Optional[ColSec] = None):
         super().__init__()
         self.api_id = api_id
         self.col_sec = col_sec
@@ -114,6 +116,7 @@ class APISec:
         return self.col_sec == other.col_sec
 
     def exec(self) -> DataSet:
+        # todo: case where no api_id or no col_spec
         ds = DataSet.from_api_call(self.api_id)
         return self.col_sec.exec(ds)
 
@@ -141,10 +144,10 @@ class AQLProg:
     """
 
     def __init__(self,
-                 sources: List[APISec],
-                 join: JoinSec):
+                 sources: Optional[List[APISec]] = None,
+                 join: Optional[JoinSec] = None):
         super().__init__()
-        self.sources = sources
+        self.sources = sources or []
         self.join = join
 
     def __eq__(self, other):
@@ -153,5 +156,6 @@ class AQLProg:
         return self.join == other.join and self.sources == other.sources
 
     def exec(self) -> DataSet:
+        # todo: case where no sources and/or no join
         dss = [s.exec() for s in self.sources]
         return self.join.exec(dss)

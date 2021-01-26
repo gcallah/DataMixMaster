@@ -1,9 +1,12 @@
 #!/usr/bin/python3
 
+# Copyright © 2021 API MixMaster LLC. All rights reserved.
+
 import sys
 import re
 import yaml
 
+from aql.aql_obj import AQLProg, APISec
 from exceptions.exceptions import BadQueryError
 
 TARGET = 'target'
@@ -55,11 +58,13 @@ def parse_api(section):
         API_ID: [transformation instruction... transformation instruction]
     """
     print("In proc_api")
-    api_section = None  # APISec()
+    api_secs = []
     for api_id in section:
+        api_sec = APISec(api_id)
         # api_section += 
         parse_TIs(section[api_id])
-    return api_section
+        api_secs.append(api_sec)
+    return api_secs
 
 
 SECTIONS = {
@@ -114,11 +119,13 @@ def parse_aql(yaml_text):
     An AQL program consists of zero or more instances of:
         Section
     """
-    # aql_exe = AQLProg()
+    aql_exe = AQLProg()
     yaml_prog = load_yaml(yaml_text)
     for section_name in yaml_prog:
-        # aql_exe += 
-        parse_section(section_name, yaml_prog[section_name])
+        if section_name == APIS:
+            aql_exe.sources = parse_section(section_name,
+                                            yaml_prog[section_name])
+    return aql_exe
 
 
 def parse_section(name, section):
