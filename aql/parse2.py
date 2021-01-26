@@ -18,6 +18,7 @@ NAMES = 'names'
 TYPE = 'type'
 FUNC = 'func'
 RENAME = 'rename'
+JOIN = 'join'
 
 
 def no_op(section):
@@ -60,7 +61,7 @@ def parse_api(section):
     api_secs = []
     for api_id in section:
         api_sec = APISec(api_id)
-        # api_section += 
+        # api_section +=
         parse_TIs(section[api_id])
         api_secs.append(api_sec)
     return api_secs
@@ -113,6 +114,13 @@ def load_yaml(yaml_str: str, **kwargs):
     return yaml.safe_load(yaml_str)
 
 
+def add_sec(aql_exe, sec_nm, sec):
+    if sec_nm == APIS:
+        aql_exe.sources = sec
+    elif sec_nm == TARGET:
+        aql_exe.target = sec
+
+
 def parse_aql(yaml_text):
     """
     An AQL program consists of zero or more instances of:
@@ -124,13 +132,9 @@ def parse_aql(yaml_text):
         join=JoinSec()
     )
     yaml_prog = load_yaml(yaml_text)
-    for section_name in yaml_prog:
-        sec = parse_section(section_name,
-                            yaml_prog[section_name])
-        if section_name == APIS:
-            aql_exe.sources = sec
-        elif section_name == TARGET:
-            aql_exe.target = sec
+    for sec_nm, sec in yaml_prog.items():
+        parsed_sec = parse_section(sec_nm, sec)
+        add_sec(aql_exe, sec_nm, parsed_sec)
     return aql_exe
 
 

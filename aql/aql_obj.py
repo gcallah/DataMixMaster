@@ -1,6 +1,8 @@
 # Copyright © 2021 API MixMaster LLC. All rights reserved.
 
-from typing import List, Callable, Optional
+from typing import List, Optional
+
+import yaml
 
 from source.data_set import DataSet
 from source.join_cols import join_cols
@@ -30,6 +32,9 @@ class TargetSec:
             return False
         return self.freq == other.freq
 
+    def as_yaml(self):
+        return {'target': self.freq}
+
 
 class TransInstSec:
     """
@@ -55,6 +60,14 @@ class TransInstSec:
                     self.func == other.func,
                     self.rename == other.rename])
 
+    def as_yaml(self):
+        return {
+            'names': self.names,
+            'type': self.type_,
+            'func': self.func,
+            'rename': self.rename
+        }
+
     def exec(self, ds: DataSet, target: TargetSec) -> DataSet:
         f = compose(
             [select(self.names),
@@ -78,6 +91,9 @@ class ColSec:
         if type(other) != type(self):
             return False
         return self.tis == other.tis
+
+    def as_yaml(self):
+        return {'cols': [t.as_yaml() for t in self.tis]}
 
     def exec(self, ds: DataSet, target: TargetSec) -> DataSet:
         if not self.tis:
@@ -111,6 +127,17 @@ class APISec:
         if self.api_id != other.api_id:
             return False
         return self.col_sec == other.col_sec
+
+    def __str__(self):
+        """
+        Returns query str.
+        """
+        return yaml.dump(self.as_yaml())
+
+    def as_yaml(self):
+        if self.col_sec:
+            return {self.api_id: self.col_sec.as_yaml()}
+        return {self.api_id: None}
 
     def exec(self, target: TargetSec) -> DataSet:
         # todo: case where no api_id or no col_spec
@@ -157,6 +184,21 @@ class AQLProg:
         ret = ret and self.sources == other.sources
         ret = ret and self.target == other.target
         return ret
+
+    def __str__(self):
+        """
+        Returns query str.
+        """
+        return yaml.dump(self.as_yaml())
+
+    def as_yaml(self):
+        prog = dict()
+        prog.update(self.target.as_yaml())
+        srcs = dict()
+        for s in self.sources:
+            srcs.update(s.as_yaml())
+        prog.update({'APIs': srcs})
+        return prog
 
     def exec(self) -> DataSet:
         # todo: case where no sources and/or no join

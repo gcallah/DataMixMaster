@@ -18,6 +18,8 @@ def test_no_change_sources():
 
     aql_prog = parse_aql(query)
 
+    print(f'{str(aql_prog)}')
+
     assert aql_prog == AQLProg(
         sources=[APISec("0"),
                  APISec("1")],
