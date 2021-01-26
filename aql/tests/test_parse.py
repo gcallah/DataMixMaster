@@ -1,10 +1,10 @@
 import pytest
 
 from aql.aql_obj import (
-    AQLProg, APIStmt, JoinStmt, TIStmt, TargetStmt
+    AQLProg, APISec, JoinSec, TransInstSec, TargetSec
 )
 from aql.parse import Parser
-from exceptions.exceptions import BadQueryException
+from exceptions.exceptions import BadQueryError
 
 
 def test_empty_query():
@@ -13,7 +13,7 @@ def test_empty_query():
     """
     query = ""
 
-    with pytest.raises(BadQueryException):
+    with pytest.raises(BadQueryError):
         Parser(query).parse()
 
 
@@ -29,7 +29,7 @@ def test_no_sources():
         freq: '1D'
     """
 
-    with pytest.raises(BadQueryException):
+    with pytest.raises(BadQueryError):
         Parser(query).parse()
 
 
@@ -45,8 +45,8 @@ def test_parse_single_API_call():
     aql = Parser(query).parse()
 
     assert aql == AQLProg(
-        sources=[APIStmt("0")],
-        join=JoinStmt()
+        sources=[APISec("0")],
+        join=JoinSec()
     )
 
 
@@ -64,11 +64,11 @@ def test_parse_single_API_select_columns():
     aql = Parser(query).parse()
 
     assert aql == AQLProg(
-        sources=[APIStmt("0",
-                         tis=[TIStmt(names=['col_1', 'col_2']),
-                              TIStmt(names=['col_1', 'col_3'])])
+        sources=[APISec("0",
+                        tis=[TransInstSec(names=['col_1', 'col_2']),
+                             TransInstSec(names=['col_1', 'col_3'])])
                  ],
-        join=JoinStmt()
+        join=JoinSec()
     )
 
 
@@ -86,11 +86,11 @@ def test_parse_type():
     aql = Parser(query).parse()
 
     assert aql == AQLProg(
-        sources=[APIStmt("0",
-                         tis=[TIStmt(names=['col_1', 'col_2'],
-                                     type_='int64')])
+        sources=[APISec("0",
+                        tis=[TransInstSec(names=['col_1', 'col_2'],
+                                          type_='int64')])
                  ],
-        join=JoinStmt()
+        join=JoinSec()
     )
 
 
@@ -110,12 +110,12 @@ def test_parse_rename():
     aql = Parser(query).parse()
 
     assert aql == AQLProg(
-        sources=[APIStmt("0",
-                         tis=[TIStmt(names=['col_1', 'col_2'],
-                                     rename_={'col_1': 'new_name_1',
+        sources=[APISec("0",
+                        tis=[TransInstSec(names=['col_1', 'col_2'],
+                                          rename_={'col_1': 'new_name_1',
                                               'col_2': 'new_name_2'})])
                  ],
-        join=JoinStmt()
+        join=JoinSec()
     )
 
 
@@ -132,7 +132,7 @@ def test_target():
     """
     parser = Parser(query)
     parser.parse()
-    assert parser.context['target'] == TargetStmt(freq='1D')
+    assert parser.context['target'] == TargetSec(freq='1D')
 
 
 def test_func():
@@ -156,10 +156,10 @@ def test_func():
     aql = Parser(query).parse()
 
     assert aql == AQLProg(
-        sources=[APIStmt("0",
-                         tis=[TIStmt(names=['col_1'],
-                                     func='sum',
-                                     target=TargetStmt(freq='1D'))
-                              ])],
-        join=JoinStmt()
+        sources=[APISec("0",
+                        tis=[TransInstSec(names=['col_1'],
+                                          func='sum',
+                                          target=TargetSec(freq='1D'))
+                             ])],
+        join=JoinSec()
     )

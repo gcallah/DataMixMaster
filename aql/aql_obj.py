@@ -1,4 +1,5 @@
 # Copyright © 2021 API MixMaster LLC. All rights reserved.
+
 from typing import List, Callable
 
 from source.data_set import DataSet
@@ -22,9 +23,9 @@ class AQLObj:
         raise NotImplementedError()
 
 
-class TargetStmt:
+class TargetSec:
     """
-    Target Statement
+    Target Section
 
     Describes character of result DataSet: its frequency, origin, etc.
     """
@@ -39,13 +40,12 @@ class TargetStmt:
     def __eq__(self, other):
         if type(self) != type(other):
             return False
-
         return self.freq == other.freq
 
 
-class TIStmt(AQLObj):
+class TransInstSec(AQLObj):
     """
-    Transformation Instruction Statement
+    Transformation Instruction Section
     """
 
     def __init__(self,
@@ -53,7 +53,7 @@ class TIStmt(AQLObj):
                  type_: str = None,
                  func: str = None,
                  rename_: dict = None,
-                 target: TargetStmt = None):
+                 target: TargetSec = None):
         super().__init__()
         self.names = names
         self.type_ = type_
@@ -80,19 +80,19 @@ class TIStmt(AQLObj):
         )
 
 
-class APIStmt(AQLObj):
+class APISec(AQLObj):
     """
-    Represents an API statement.
+    Represents an API section.
 
     Attributes
     ----------
     api_id : str
         id of API to call
-    tis : List[TIStmt]
+    tis : List[TransInstSec]
         transformation instructions
     """
 
-    def __init__(self, api_id: str, tis: List[TIStmt] = None):
+    def __init__(self, api_id: str, tis: List[TransInstSec] = None):
         super().__init__()
         self.api_id = api_id
         self.tis = tis or []
@@ -100,24 +100,21 @@ class APIStmt(AQLObj):
     def __eq__(self, other):
         if type(other) != type(self):
             return False
-
         if self.api_id != other.api_id:
             return False
-
         return self.tis == other.tis
 
     def exec(self) -> DataSet:
         ds = DataSet.from_api_call(self.api_id)
         if not self.tis:
             return ds
-
         fs = [ti.exec() for ti in self.tis]
         return join_cols([f(ds) for f in fs])
 
 
-class JoinStmt(AQLObj):
+class JoinSec(AQLObj):
     """
-    Join Statement
+    Join Section
     """
 
     def __init__(self):
@@ -126,7 +123,6 @@ class JoinStmt(AQLObj):
     def __eq__(self, other):
         if type(other) != type(self):
             return False
-
         return True
 
     def exec(self) -> Callable[[List[DataSet]], DataSet]:
@@ -139,8 +135,8 @@ class AQLProg(AQLObj):
     """
 
     def __init__(self,
-                 sources: List[APIStmt],
-                 join: JoinStmt):
+                 sources: List[APISec],
+                 join: JoinSec):
         super().__init__()
         self.sources = sources
         self.join = join
@@ -148,7 +144,6 @@ class AQLProg(AQLObj):
     def __eq__(self, other):
         if type(other) != type(self):
             return False
-
         return self.join == other.join and self.sources == other.sources
 
     def exec(self) -> DataSet:

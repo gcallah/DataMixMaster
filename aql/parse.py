@@ -1,9 +1,11 @@
+# Copyright © 2021 API MixMaster LLC. All rights reserved.
+
 from aql.aql_obj import (
-    AQLProg, APIStmt, JoinStmt, TIStmt, TargetStmt,
+    AQLProg, APISec, JoinSec, TransInstSec, TargetSec,
     NO_CHANGE
 )
 from aql.spec import load_yaml_string
-from exceptions.exceptions import BadQueryException
+from exceptions.exceptions import BadQueryError
 
 
 TARGET = 'target'
@@ -34,29 +36,24 @@ class Parser:
         Parses a AQL query string and returns an executable AQL program.
         """
         if not self.yaml:
-            raise BadQueryException("No AQL query to run.")
-
+            raise BadQueryError("No AQL query to run.")
         self.context[TARGET] = self._get_target()
-
         return AQLProg(
             sources=self._get_sources(),
-            join=JoinStmt()
+            join=JoinSec()
         )
 
     def _get_target(self):
         target = self.yaml.get(TARGET, NO_CHANGE)
         if not target:
             return None
-
-        return TargetStmt(freq=target.get(FREQ, NO_CHANGE))
+        return TargetSec(freq=target.get(FREQ, NO_CHANGE))
 
     def _get_sources(self):
         apis = self.yaml.get(APIS)
-
         if not apis:
-            raise BadQueryException("No sources given in AQL query.")
-
-        return [APIStmt(
+            raise BadQueryError("No sources given in AQL query.")
+        return [APISec(
             api_id=api_id,
             tis=self._get_tis(tis))
             for api_id, tis in apis.items()
@@ -65,8 +62,7 @@ class Parser:
     def _get_tis(self, tis):
         if not tis:
             return None
-
-        return [TIStmt(
+        return [TransInstSec(
             names=ti.get(NAMES),
             type_=ti.get(TYPE),
             func=ti.get(FUNC),
@@ -76,4 +72,4 @@ class Parser:
 
     @staticmethod
     def _get_join():
-        return JoinStmt()
+        return JoinSec()

@@ -3,7 +3,7 @@
 import pytest
 
 from aql.aql_obj import (
-    AQLObj, APIStmt, AQLProg, JoinStmt
+    AQLObj, APISec, AQLProg, JoinSec
 )
 from source.data_set import DataSet
 
@@ -22,7 +22,7 @@ def test_single_api_no_trans():
     Test that the execution of an AQL statement can merely call an API
     with no transformation or joining and return a DataSet.
     """
-    aql = APIStmt(api_id="0")
+    aql = APISec(api_id="0")
     ds = aql.exec()
 
     assert type(ds) is DataSet
@@ -33,9 +33,9 @@ def test_aql_prog():
     Test that we can run a simple AQL program: join two DataSets.
     """
     aql = AQLProg(
-        sources=[APIStmt(api_id='0'),
-                 APIStmt(api_id='0')],
-        join=JoinStmt())
+        sources=[APISec(api_id='0'),
+                 APISec(api_id='0')],
+        join=JoinSec())
     ds = aql.exec()
 
     assert type(ds) is DataSet
@@ -46,8 +46,8 @@ def test_renames():
     Test that we can rename a DataSet's columns.
     """
     aql = AQLProg(
-        sources=[APIStmt(api_id='0')],
-        join=JoinStmt())
+        sources=[APISec(api_id='0')],
+        join=JoinSec())
     ds = aql.exec()
 
     assert type(ds) is DataSet

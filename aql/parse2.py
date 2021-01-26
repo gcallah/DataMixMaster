@@ -4,10 +4,6 @@ import sys
 import re
 import yaml
 
-from aql.aql_obj import (
-    AQLProg, APIStmt, JoinStmt, TIStmt, TargetStmt,
-    NO_CHANGE
-)
 from exceptions.exceptions import BadQueryError
 
 TARGET = 'target'
@@ -59,7 +55,7 @@ def parse_api(section):
         API_ID: [transformation instruction... transformation instruction]
     """
     print("In proc_api")
-    api_section = None  # APIStmt()
+    api_section = None  # APISec()
     for api_id in section:
         # api_section += 
         parse_TIs(section[api_id])
