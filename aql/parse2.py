@@ -53,6 +53,20 @@ def parse_TIs(ti_dict):
     return TIs
 
 
+TARGETS = {
+    FREQ: no_op,
+}
+
+
+def parse_feature(name, section):
+    """
+    A feature is a name and its associated value.
+    """
+    print("In parse_target")
+    if name not in TARGETS:
+        raise BadQueryError(f"Unknown feature name: {name}")
+
+
 def parse_target(section):
     """
     A target section is either None or a dictionary. If None, the result
@@ -65,6 +79,8 @@ def parse_target(section):
       [start: the (inclusive) lower bound for the DataSet's primary key]
     """
     print("In parse_target")
+    for feature in section:
+        parse_feature(feature, section[feature])
     return TargetSec(section.get('freq'))
 
 
