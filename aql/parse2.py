@@ -1,4 +1,4 @@
-#!/usr/bin/python3
+#!/usr/bin/env python3
 
 # Copyright © 2021 API MixMaster LLC. All rights reserved.
 
@@ -6,12 +6,16 @@ import sys
 import re
 import yaml
 
-from aql.aql_obj import AQLProg, APISec, JoinSec, TargetSec
+from aql.aql_obj2 import AQLObject, AQLDict, AQLList
 from exceptions.exceptions import BadQueryError
 
+AQL_PROG = 'AQL program'
+NO_CHANGE = 'NO_CHANGE'
 TARGET = 'target'
 FREQ = 'freq'
 COLS = 'cols'
+ROWS = 'rows'
+INDEX = 'index'
 APIS = 'APIs'
 CONSTS = 'consts'
 NAMES = 'names'
@@ -21,9 +25,49 @@ RENAME = 'rename'
 JOIN = 'join'
 
 
+def _load_env_vars(yaml_str, **kwargs):
+    """
+    Load env vars into yaml string.
+
+    Expressions of the form ${ENV_VAR} are replaced by the environment variable
+    ENV_VAR or None if ENV_VAR is not set.
+
+    Expressions of the form ${ENV_VAR:<default>} are replaced by the
+    environment variable ENV_VAR or <default> if ENV_VAR is not set.
+    """
+    pattern = re.compile(r'.*?\${(\w+)}.*?')
+    matches = pattern.findall(yaml_str)
+    for m in matches:
+        yaml_str = yaml_str.replace(
+            f'${{{m}}}', kwargs.get(m, 'null')
+        )
+
+    pattern = re.compile(r'''.*?\${(\w+):(['"]?(\w|\s)+['"]?)}.*?''')
+    matches = pattern.findall(yaml_str)
+    for m in matches:
+        key = m[0]
+        default = m[1]
+        yaml_str = yaml_str.replace(
+            f'${{{key}:{default}}}', kwargs.get(key, default)
+        )
+
+    return yaml_str
+
+
+def load_yaml(yaml_str: str, **kwargs):
+    """
+    Safely load a yaml program from str param.
+    """
+    yaml_str = _load_env_vars(yaml_str, **kwargs)
+
+    # per pyyaml's warning, we load using safe_load:
+    # https://github.com/yaml/pyyaml/wiki/PyYAML-yaml.load(input)-Deprecation
+    return yaml.safe_load(yaml_str)
+
+
 def no_op(section):
     print("In no_op")
-    return
+    pass
 
 
 TIS = {
@@ -79,101 +123,60 @@ def parse_target(section):
       [start: the (inclusive) lower bound for the DataSet's primary key]
     """
     print("In parse_target")
-    for feature in section:
-        parse_feature(feature, section[feature])
-    return TargetSec(section.get('freq'))
+    # for feature in section:
+    #     parse_feature(feature, section[feature])
+    # return TargetSec(section.get('freq'))
 
 
-def parse_api(section):
-    """
-    An API section consists of zero or more:
-        API_ID:
-          [RowSec]
-          [ColSec]
-          [IndexSec]
-    """
-    print("In proc_api")
-    api_secs = []
-    for api_id in section:
-        api_sec = APISec(api_id)
-        # api_section +=
-        parse_TIs(section[api_id])
-        api_secs.append(api_sec)
-    return api_secs
+def parse_cols(section):
+    print("In parse_cols")
+    pass
 
 
-SECTIONS = {
-    APIS: parse_api,
-    TARGET: parse_target,
-    CONSTS: no_op,
+def parse_rows(section):
+    print("In parse_rows")
+    pass
+
+
+def parse_index(section):
+    print("In parse_index")
+    pass
+
+
+API_SPECS = {
+    COLS: parse_cols,
+    ROWS: parse_rows,
+    INDEX: parse_index
 }
 
 
-def _load_env_vars(yaml_str, **kwargs):
+def parse_apis(section) -> AQLDict:
     """
-    Load env vars into yaml string.
-
-    Expressions of the form ${ENV_VAR} are replaced by the environment variable
-    ENV_VAR or None if ENV_VAR is not set.
-
-    Expressions of the form ${ENV_VAR:<default>} are replaced by the
-    environment variable ENV_VAR or <default> if ENV_VAR is not set.
+    An API section consists of zero or more:
+        API_ID: [API_Specification... API Specification]
     """
-    pattern = re.compile(r'.*?\${(\w+)}.*?')
-    matches = pattern.findall(yaml_str)
-    for m in matches:
-        yaml_str = yaml_str.replace(
-            f'${{{m}}}', kwargs.get(m, 'null')
-        )
-
-    pattern = re.compile(r'''.*?\${(\w+):(['"]?(\w|\s)+['"]?)}.*?''')
-    matches = pattern.findall(yaml_str)
-    for m in matches:
-        key = m[0]
-        default = m[1]
-        yaml_str = yaml_str.replace(
-            f'${{{key}:{default}}}', kwargs.get(key, default)
-        )
-
-    return yaml_str
-
-
-def load_yaml(yaml_str: str, **kwargs):
-    """
-    Safely load a yaml program from str param.
-    """
-    yaml_str = _load_env_vars(yaml_str, **kwargs)
-
-    # per pyyaml's warning, we load using safe_load:
-    # https://github.com/yaml/pyyaml/wiki/PyYAML-yaml.load(input)-Deprecation
-    return yaml.safe_load(yaml_str)
-
-
-def add_sec(aql_exe, sec_nm, sec):
-    """
-    Add a section to the appropriate field in the AQL program.
-    """
-    if sec_nm == APIS:
-        aql_exe.sources = sec
-    elif sec_nm == TARGET:
-        aql_exe.target = sec
-
-
-def parse_aql(yaml_text):
-    """
-    An AQL program consists of zero or more instances of:
-        Section
-    """
-    # initialize no_op program
-    aql_exe = AQLProg(
-        sources=[],
-        join=JoinSec()
+    print("In proc_api")
+    api_secs = dict()
+    for api_id in section:
+        api_sec = AQLDict(api_id,
+                          dct={api_id: AQLObject(None)})
+        # parse_TIs(section[api_id])
+        api_secs[api_id] = api_sec
+    return AQLDict(
+        name=APIS,
+        dct=api_secs
     )
-    yaml_prog = load_yaml(yaml_text)
-    for sec_nm, sec in yaml_prog.items():
-        parsed_sec = parse_section(sec_nm, sec)
-        add_sec(aql_exe, sec_nm, parsed_sec)
-    return aql_exe
+
+
+def parse_consts(section):
+    return AQLDict(CONSTS, {CONSTS: AQLObject(None)})
+
+
+SECTIONS = {
+    APIS: parse_apis,
+    TARGET: parse_target,
+    CONSTS: parse_consts,
+}
 
 
 def parse_section(name, section):
@@ -188,13 +191,29 @@ def parse_section(name, section):
     return SECTIONS[name](section)
 
 
+def parse_aql(yaml_text: str) -> AQLDict:
+    """
+    An AQL program consists of zero or more instances of:
+        Section
+    """
+    yaml_prog = load_yaml(yaml_text)
+    dct = dict()
+    for sec_nm, sec in yaml_prog.items():
+        dct[sec_nm] = parse_section(sec_nm, sec)
+    return AQLDict(
+        name=AQL_PROG,
+        dct=dct
+    )
+
+
 def main():
     if len(sys.argv) < 2:
         print(f"Usage: {sys.argv[0]} [yaml_file]")
         return
     yaml_file = open(sys.argv[1], "r")
     yaml_text = yaml_file.read()
-    parse_aql(yaml_text)
+    aql = parse_aql(yaml_text)
+    aql.pretty_print()
 
 
 if __name__ == "__main__":
