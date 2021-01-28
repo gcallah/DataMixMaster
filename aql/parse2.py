@@ -24,6 +24,7 @@ FUNC = 'func'
 RENAME = 'rename'
 JOIN = 'join'
 COND = 'cond'
+SHIFT = 'shift'
 
 
 def load_yaml(yaml_str: str, **kwargs):
@@ -108,7 +109,7 @@ def parse_col_TIs(ti: dict) -> AQLDict:
     dct = dict()
     for key in ti:
         if key not in COL_TIS:
-            raise BadQueryError(f"Invalid transformation: {key}")
+            raise BadQueryError(f"Invalid column transformation: {key}")
         dct[key] = COL_TIS[key](ti[key])
     return AQLDict('col trans inst', dct)
 
@@ -142,7 +143,7 @@ def parse_row_TIs(ti: dict):
     dct = dict()
     for key in ti:
         if key not in ROW_TIS:
-            raise BadQueryError(f"Invalid transformation: {key}")
+            raise BadQueryError(f"Invalid row transformation: {key}")
         dct[key] = ROW_TIS[key](ti[key])
     return AQLDict('row trans inst', dct)
 
@@ -155,9 +156,24 @@ def parse_rows(section):
     return AQLList(ROWS, lst)
 
 
+def parse_shift(ti):
+    print(f"In parse_shift {ti}")
+    return AQLDict(SHIFT, {SHIFT: AQLObject(ti)})
+
+
+INDEX_TIS = {
+    SHIFT: parse_shift
+}
+
+
 def parse_index(section):
-    print("In parse_index")
-    return AQLObject('index')
+    print(f"In parse_index {section}")
+    dct = dict()
+    for nm, ti in section.items():
+        if nm not in INDEX_TIS:
+            raise BadQueryError(f"Invalid index transformation: {nm}")
+        dct[nm] = INDEX_TIS[nm](ti)
+    return AQLDict('index', dct)
 
 
 API_SPECS = {
