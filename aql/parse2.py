@@ -23,6 +23,7 @@ TYPE = 'type'
 FUNC = 'func'
 RENAME = 'rename'
 JOIN = 'join'
+COND = 'cond'
 
 
 def load_yaml(yaml_str: str, **kwargs):
@@ -91,7 +92,7 @@ def parse_func(ti):
     return AQLDict(FUNC, {FUNC: AQLObject(ti)})
 
 
-TIS = {
+COL_TIS = {
     NAMES: parse_names,
     TYPE: parse_type,
     FUNC: parse_func,
@@ -99,16 +100,17 @@ TIS = {
 }
 
 
-def parse_TIs(ti: dict) -> AQLDict:
+def parse_col_TIs(ti: dict) -> AQLDict:
     """
     Transformation instructions come as either as None or as a dictionary:
     """
+    print("In parse_col_TIs")
     dct = dict()
     for key in ti:
-        if key not in TIS:
+        if key not in COL_TIS:
             raise BadQueryError(f"Invalid transformation: {key}")
-        dct[key] = TIS[key](ti[key])
-    return AQLDict('trans inst', dct)
+        dct[key] = COL_TIS[key](ti[key])
+    return AQLDict('col trans inst', dct)
 
 
 def parse_cols(section: dict) -> AQLList:
@@ -118,13 +120,39 @@ def parse_cols(section: dict) -> AQLList:
     print("In parse_cols")
     lst = []
     for elm in section:
-        lst.append(parse_TIs(elm))
+        lst.append(parse_col_TIs(elm))
     return AQLList('cols', lst)
+
+
+def parse_cond(ti: str) -> AQLDict:
+    """
+    A condition is a string.
+    """
+    print("In cond")
+    return AQLDict(COND, {COND: AQLObject(ti)})
+
+
+ROW_TIS = {
+    COND: parse_cond
+}
+
+
+def parse_row_TIs(ti: dict):
+    print("In parse_row_TIs")
+    dct = dict()
+    for key in ti:
+        if key not in ROW_TIS:
+            raise BadQueryError(f"Invalid transformation: {key}")
+        dct[key] = ROW_TIS[key](ti[key])
+    return AQLDict('row trans inst', dct)
 
 
 def parse_rows(section):
     print("In parse_rows")
-    return AQLObject('rows')
+    lst = []
+    for elm in section:
+        lst.append(parse_row_TIs(elm))
+    return AQLList(ROWS, lst)
 
 
 def parse_index(section):
