@@ -67,40 +67,59 @@ def _load_env_vars(yaml_str, **kwargs):
 
 def no_op(section):
     print("In no_op")
-    pass
+    return AQLObject(None)
+
+
+def parse_names(ti) -> AQLList:
+    """
+    A list of strings.
+    """
+    return AQLList(NAMES, [AQLObject(nm) for nm in ti])
+
+
+def parse_type(ti):
+    """
+    A string.
+    """
+    return AQLDict(TYPE, {TYPE: AQLObject(ti)})
+
+
+def parse_func(ti):
+    """
+    A string.
+    """
+    return AQLDict(FUNC, {FUNC: AQLObject(ti)})
 
 
 TIS = {
-    COLS: no_op,
+    NAMES: parse_names,
+    TYPE: parse_type,
+    FUNC: parse_func,
+    RENAME: no_op
 }
 
 
-def parse_TIs(ti_dict):
+def parse_TIs(ti: dict) -> AQLDict:
     """
     Transformation instructions come as either as None or as a dictionary:
-
-    If None, that signifies nothing should be done to transform the DataSet's
-    columns
-
-    If not None, the dictionary may have the following keys and values:
-        names: (required) <a list of the names of columns to transform>
-        [type: <the datatype of the columns to be transformed>]
-        [func: <the function applied when resampling a DataSet>]
-        [rename: <a map that defines which columns should be renamed to what>]
     """
-    TIs = []
-    if ti_dict:
-        for ti_name in ti_dict:
-            if ti_name not in TIS:
-                raise BadQueryError(f"Invalid transformation: {ti_name}")
-            TIs.append("This will be a TI object!")
-    return TIs
+    dct = dict()
+    for key in ti:
+        if key not in TIS:
+            raise BadQueryError(f"Invalid transformation: {key}")
+        dct[key] = TIS[key](ti[key])
+    return AQLDict('trans inst', dct)
 
 
-def parse_cols(section):
+def parse_cols(section: dict) -> AQLList:
+    """
+    The column spec contains a list of transformation instructions.
+    """
     print("In parse_cols")
-    # parse_TIs(section[api_id])
-    return AQLObject('cols')
+    lst = []
+    for elm in section:
+        lst.append(parse_TIs(elm))
+    return AQLList('cols', lst)
 
 
 def parse_rows(section):
@@ -128,15 +147,12 @@ def parse_api_spec(spec_nm, spec):
     return API_SPECS[spec_nm](spec)
 
 
-def parse_api(api_id, api_spec) -> AQLDict:
+def parse_api_sec(api_id, api_spec) -> AQLDict:
     """
-    An API is comprised of either
+    An API Section is comprised of either
     (1) API_ID: None
     or
-    (2) API_ID:
-          [ROW_SPEC]
-          [COL_SPEC]
-          [INDEX_SPEC]
+    (2) API_ID: API_SPEC+
     """
     print(f"In parse_api")
     if not api_spec:
@@ -157,7 +173,7 @@ def parse_apis(section) -> AQLDict:
         return AQLDict(APIS, {APIS: AQLObject(None)})
     api_secs = dict()
     for api_id, api_spec in section.items():
-        api_secs[api_id] = parse_api(api_id, api_spec)
+        api_secs[api_id] = parse_api_sec(api_id, api_spec)
     return AQLDict(
         name=APIS,
         dct=api_secs
@@ -165,10 +181,13 @@ def parse_apis(section) -> AQLDict:
 
 
 def parse_freq(nm, feature):
+    """
+    The target frequency is a name and its associated value.
+    """
     return AQLDict(nm, {nm: AQLObject(feature)})
 
 
-TARGETS = {
+FEATURES = {
     FREQ: parse_freq,
 }
 
@@ -178,23 +197,19 @@ def parse_feature(name, feature):
     A feature is a name and its associated value.
     """
     print("In parse_target")
-    if name not in TARGETS:
+    if name not in FEATURES:
         raise BadQueryError(f"Unknown feature name: {name}")
-    return TARGETS[name](name, feature)
+    return FEATURES[name](name, feature)
 
 
 def parse_target(section):
     """
-    A target section is either None or a dictionary. If None, the result
-    DataSets will not be changed to conform to any of the fields the target
-    describes.
-
-    If not None, the dictionary may have the following keys anv values:
-      freq: the frequency the result DataSet must have
-      [origin: a point the result DataSet must have Data for]
-      [start: the (inclusive) lower bound for the DataSet's primary key]
+    An AQL section consists of one or more of:
+        FeatureName: FeatureBody
     """
     print("In parse_target")
+    if not section:
+        return AQLDict(TARGET, {TARGET: NO_CHANGE})
     dct = dict()
     for nm, feature in section.items():
         dct[nm] = parse_feature(nm, feature)
@@ -214,9 +229,8 @@ SECTIONS = {
 
 def parse_section(name, section):
     """
-    An AQL section consists of:
-        SectionName:
-            SectionBody
+    An AQL section consists of one or more of:
+        SectionName: SectionBody
     """
     if name not in SECTIONS:
         raise BadQueryError(f"Unknown section name: {name}")
@@ -231,8 +245,8 @@ def parse_aql(yaml_text: str) -> AQLDict:
     """
     yaml_prog = load_yaml(yaml_text)
     dct = dict()
-    for sec_nm, sec in yaml_prog.items():
-        dct[sec_nm] = parse_section(sec_nm, sec)
+    for nm, sec in yaml_prog.items():
+        dct[nm] = parse_section(nm, sec)
     return AQLDict(
         name=AQL_PROG,
         dct=dct
