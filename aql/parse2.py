@@ -25,6 +25,17 @@ RENAME = 'rename'
 JOIN = 'join'
 
 
+def load_yaml(yaml_str: str, **kwargs):
+    """
+    Safely load a yaml program from str param.
+    """
+    yaml_str = _load_env_vars(yaml_str, **kwargs)
+
+    # per pyyaml's warning, we load using safe_load:
+    # https://github.com/yaml/pyyaml/wiki/PyYAML-yaml.load(input)-Deprecation
+    return yaml.safe_load(yaml_str)
+
+
 def _load_env_vars(yaml_str, **kwargs):
     """
     Load env vars into yaml string.
@@ -52,17 +63,6 @@ def _load_env_vars(yaml_str, **kwargs):
         )
 
     return yaml_str
-
-
-def load_yaml(yaml_str: str, **kwargs):
-    """
-    Safely load a yaml program from str param.
-    """
-    yaml_str = _load_env_vars(yaml_str, **kwargs)
-
-    # per pyyaml's warning, we load using safe_load:
-    # https://github.com/yaml/pyyaml/wiki/PyYAML-yaml.load(input)-Deprecation
-    return yaml.safe_load(yaml_str)
 
 
 def no_op(section):
@@ -97,38 +97,6 @@ def parse_TIs(ti_dict):
     return TIs
 
 
-TARGETS = {
-    FREQ: no_op,
-}
-
-
-def parse_feature(name, section):
-    """
-    A feature is a name and its associated value.
-    """
-    print("In parse_target")
-    if name not in TARGETS:
-        raise BadQueryError(f"Unknown feature name: {name}")
-
-
-def parse_target(section):
-    """
-    A target section is either None or a dictionary. If None, the result
-    DataSets will not be changed to conform to any of the fields the target
-    describes.
-
-    If not None, the dictionary may have the following keys anv values:
-      freq: the frequency the result DataSet must have
-      [origin: a point the result DataSet must have Data for]
-      [start: the (inclusive) lower bound for the DataSet's primary key]
-    """
-    print("In parse_target")
-    # for feature in section:
-    #     parse_feature(feature, section[feature])
-    # return TargetSec(section.get('freq'))
-    return AQLObject('target section')
-
-
 def parse_cols(section):
     print("In parse_cols")
     # parse_TIs(section[api_id])
@@ -153,7 +121,7 @@ API_SPECS = {
 
 
 def parse_api_spec(spec_nm, spec):
-    print(f"In parse_api_spec {spec}")
+    print(f"In parse_api_spec")
     if spec_nm not in API_SPECS:
         raise BadQueryError(f"Unknown api spec name: {spec_nm}")
     print(f"Recognized api spec {spec_nm}")
@@ -170,7 +138,7 @@ def parse_api(api_id, api_spec) -> AQLDict:
           [COL_SPEC]
           [INDEX_SPEC]
     """
-    print(f"In parse_api {api_id} {api_spec}")
+    print(f"In parse_api")
     if not api_spec:
         return AQLDict(api_id, {api_id: AQLObject(None)})
     dct = dict()
@@ -194,6 +162,43 @@ def parse_apis(section) -> AQLDict:
         name=APIS,
         dct=api_secs
     )
+
+
+def parse_freq(nm, feature):
+    return AQLDict(nm, {nm: AQLObject(feature)})
+
+
+TARGETS = {
+    FREQ: parse_freq,
+}
+
+
+def parse_feature(name, feature):
+    """
+    A feature is a name and its associated value.
+    """
+    print("In parse_target")
+    if name not in TARGETS:
+        raise BadQueryError(f"Unknown feature name: {name}")
+    return TARGETS[name](name, feature)
+
+
+def parse_target(section):
+    """
+    A target section is either None or a dictionary. If None, the result
+    DataSets will not be changed to conform to any of the fields the target
+    describes.
+
+    If not None, the dictionary may have the following keys anv values:
+      freq: the frequency the result DataSet must have
+      [origin: a point the result DataSet must have Data for]
+      [start: the (inclusive) lower bound for the DataSet's primary key]
+    """
+    print("In parse_target")
+    dct = dict()
+    for nm, feature in section.items():
+        dct[nm] = parse_feature(nm, feature)
+    return AQLDict(TARGET, dct)
 
 
 def parse_consts(section):
