@@ -25,6 +25,8 @@ RENAME = 'rename'
 JOIN = 'join'
 COND = 'cond'
 SHIFT = 'shift'
+ORIGIN = 'origin'
+START = 'start'
 
 
 def load_yaml(yaml_str: str, **kwargs):
@@ -228,11 +230,27 @@ def parse_freq(nm, feature):
     """
     The target frequency is a name and its associated value.
     """
-    return AQLDict(nm, {nm: AQLObject(feature)})
+    return AQLDict(FREQ, {nm: AQLObject(feature)})
+
+
+def parse_origin(nm, feature):
+    """
+    The target origin is a num and its associated value.
+    """
+    return AQLDict(ORIGIN, {nm: AQLObject(feature)})
+
+
+def parse_start(nm, feature):
+    """
+    The target start is a num and its associated value.
+    """
+    return AQLDict(START, {nm: AQLObject(feature)})
 
 
 FEATURES = {
     FREQ: parse_freq,
+    ORIGIN: parse_origin,
+    START: parse_start
 }
 
 

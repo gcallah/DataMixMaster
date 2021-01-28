@@ -5,8 +5,8 @@ consts:
 
 target:
   freq: 7D
-#  origin: '2020-02-01'
-#  start: '2020-02-01'
+  origin: '2020-02-01'
+  start: '2020-02-01'
 
 APIs:
   "37":
