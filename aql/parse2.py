@@ -126,21 +126,23 @@ def parse_target(section):
     # for feature in section:
     #     parse_feature(feature, section[feature])
     # return TargetSec(section.get('freq'))
+    return AQLObject('target section')
 
 
 def parse_cols(section):
     print("In parse_cols")
-    pass
+    # parse_TIs(section[api_id])
+    return AQLObject('cols')
 
 
 def parse_rows(section):
     print("In parse_rows")
-    pass
+    return AQLObject('rows')
 
 
 def parse_index(section):
     print("In parse_index")
-    pass
+    return AQLObject('index')
 
 
 API_SPECS = {
@@ -150,18 +152,44 @@ API_SPECS = {
 }
 
 
+def parse_api_spec(spec_nm, spec):
+    print(f"In parse_api_spec {spec}")
+    if spec_nm not in API_SPECS:
+        raise BadQueryError(f"Unknown api spec name: {spec_nm}")
+    print(f"Recognized api spec {spec_nm}")
+    return API_SPECS[spec_nm](spec)
+
+
+def parse_api(api_id, api_spec) -> AQLDict:
+    """
+    An API is comprised of either
+    (1) API_ID: None
+    or
+    (2) API_ID:
+          [ROW_SPEC]
+          [COL_SPEC]
+          [INDEX_SPEC]
+    """
+    print(f"In parse_api {api_id} {api_spec}")
+    if not api_spec:
+        return AQLDict(api_id, {api_id: AQLObject(None)})
+    dct = dict()
+    for spec_nm, spec in api_spec.items():
+        dct[spec_nm] = parse_api_spec(spec_nm, spec)
+    return AQLDict(api_id, dct)
+
+
 def parse_apis(section) -> AQLDict:
     """
     An API section consists of zero or more:
         API_ID: [API_Specification... API Specification]
     """
-    print("In proc_api")
+    print(f"In parse_apis {section}")
+    if not section:
+        return AQLDict(APIS, {APIS: AQLObject(None)})
     api_secs = dict()
-    for api_id in section:
-        api_sec = AQLDict(api_id,
-                          dct={api_id: AQLObject(None)})
-        # parse_TIs(section[api_id])
-        api_secs[api_id] = api_sec
+    for api_id, api_spec in section.items():
+        api_secs[api_id] = parse_api(api_id, api_spec)
     return AQLDict(
         name=APIS,
         dct=api_secs

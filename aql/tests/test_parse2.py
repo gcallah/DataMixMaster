@@ -1,8 +1,8 @@
 # Copyright © 2021 API MixMaster LLC. All rights reserved.
 import pytest
 
-from aql.aql_obj2 import AQLDict
-from aql.parse2 import parse_aql, AQL_PROG
+from aql.aql_obj2 import AQLDict, AQLObject
+from aql.parse2 import parse_aql, AQL_PROG, NO_CHANGE
 
 """
 Module is for testing our parsing of AQL queries into AQL Programs.
@@ -25,6 +25,7 @@ def test_no_change_sources():
     assert aql_prog == AQLDict(
         name=AQL_PROG,
         dct=dict(
+            consts=AQLDict(NO_CHANGE, AQLObject(None)),
             apis=[AQLDict("API 0", dct=dict()),
                   AQLDict("API 1", dct=dict())],
         )
