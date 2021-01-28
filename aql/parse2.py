@@ -4,6 +4,8 @@
 
 import sys
 import re
+from typing import Union, Optional
+
 import yaml
 
 from aql.aql_obj2 import AQLObject, AQLDict, AQLList
@@ -29,6 +31,8 @@ ORIGIN = 'origin'
 START = 'start'
 CLOSED = 'closed'
 LABEL = 'label'
+COL_TI = 'col trans inst'
+ROW_TI = 'row trans inst'
 
 
 def load_yaml(yaml_str: str, **kwargs):
@@ -42,7 +46,7 @@ def load_yaml(yaml_str: str, **kwargs):
     return yaml.safe_load(yaml_str)
 
 
-def _load_env_vars(yaml_str, **kwargs):
+def _load_env_vars(yaml_str: str, **kwargs):
     """
     Load env vars into yaml string.
 
@@ -71,42 +75,42 @@ def _load_env_vars(yaml_str, **kwargs):
     return yaml_str
 
 
-def no_op(section):
+def no_op(section) -> AQLObject:
     print("In no_op")
     return AQLObject(None)
 
 
-def parse_names(ti) -> AQLList:
+def parse_names(ti: list[str]) -> AQLList:
     """
-    A list of strings.
+    A names TI is a list of strings.
     """
     return AQLList(NAMES, [AQLObject(nm) for nm in ti])
 
 
-def parse_type(ti):
+def parse_type(ti: str) -> AQLDict:
     """
-    A string.
+    A type TI is a string.
     """
     return AQLDict(TYPE, {TYPE: AQLObject(ti)})
 
 
-def parse_func(ti):
+def parse_func(ti: str) -> AQLDict:
     """
-    A string.
+    A func TI is a string.
     """
     return AQLDict(FUNC, {FUNC: AQLObject(ti)})
 
 
-def parse_closed(ti):
+def parse_closed(ti: str) -> AQLDict:
     """
-    A string.
+    A closed TI is a string.
     """
     return AQLDict(CLOSED, {CLOSED: AQLObject(ti)})
 
 
-def parse_label(ti):
+def parse_label(ti: str) -> AQLDict:
     """
-    A string.
+    A label TI is a string.
     """
     return AQLDict(LABEL, {LABEL: AQLObject(ti)})
 
@@ -123,7 +127,8 @@ COL_TIS = {
 
 def parse_col_TIs(ti: dict) -> AQLDict:
     """
-    Transformation instructions come as either as None or as a dictionary:
+    Row Transformation Instructions are a dictionary of row instructions. So:
+        COL_TIS_NAME: COL_TIS_BODY
     """
     print("In parse_col_TIs")
     dct = dict()
@@ -131,79 +136,98 @@ def parse_col_TIs(ti: dict) -> AQLDict:
         if key not in COL_TIS:
             raise BadQueryError(f"Invalid column transformation: {key}")
         dct[key] = COL_TIS[key](ti[key])
-    return AQLDict('col trans inst', dct)
+    return AQLDict(COL_TI, dct)
 
 
-def parse_cols(section: dict) -> AQLList:
+def parse_col_spec(col_spec: dict) -> AQLList:
     """
-    The column spec contains a list of transformation instructions.
+    The column spec is a list of column transformation instructions.
     """
     print("In parse_cols")
     lst = []
-    for elm in section:
+    for elm in col_spec:
         lst.append(parse_col_TIs(elm))
-    return AQLList('cols', lst)
+    return AQLList(COLS, lst)
 
 
-def parse_cond(ti: str) -> AQLDict:
+def parse_row_cond(ti: str) -> AQLDict:
     """
-    A condition is a string.
+    A row condition is a string.
     """
     print("In cond")
     return AQLDict(COND, {COND: AQLObject(ti)})
 
 
 ROW_TIS = {
-    COND: parse_cond
+    COND: parse_row_cond
 }
 
 
-def parse_row_TIs(ti: dict):
+def parse_row_TIs(ti: dict) -> AQLDict:
+    """
+    Row Transformation Instructions are a dictionary of row instructions. So:
+        ROW_TIS_NAME: ROW_TIS_BODY
+    """
     print("In parse_row_TIs")
     dct = dict()
     for key in ti:
         if key not in ROW_TIS:
             raise BadQueryError(f"Invalid row transformation: {key}")
         dct[key] = ROW_TIS[key](ti[key])
-    return AQLDict('row trans inst', dct)
+    return AQLDict(ROW_TI, dct)
 
 
-def parse_rows(section):
+def parse_row_spec(row_spec: list) -> AQLList:
+    """
+    The row spec is a list of row transformation instructions.
+    """
     print("In parse_rows")
     lst = []
-    for elm in section:
+    for elm in row_spec:
         lst.append(parse_row_TIs(elm))
     return AQLList(ROWS, lst)
 
 
-def parse_shift(ti):
+def parse_index_shift(ti: str) -> AQLDict:
+    """
+    An index shift is a string.
+    """
     print(f"In parse_shift {ti}")
     return AQLDict(SHIFT, {SHIFT: AQLObject(ti)})
 
 
 INDEX_TIS = {
-    SHIFT: parse_shift
+    SHIFT: parse_index_shift
 }
 
 
-def parse_index(section):
+def parse_index(section: dict) -> AQLDict:
+    """
+    The index spec is a dictionary of index transformation instructions.
+    So one or more of
+        INDEX_TRANS_NAME: INDEX_TRANS_BODY
+    """
     print(f"In parse_index {section}")
     dct = dict()
     for nm, ti in section.items():
         if nm not in INDEX_TIS:
             raise BadQueryError(f"Invalid index transformation: {nm}")
         dct[nm] = INDEX_TIS[nm](ti)
-    return AQLDict('index', dct)
+    return AQLDict(INDEX, dct)
 
 
 API_SPECS = {
-    COLS: parse_cols,
-    ROWS: parse_rows,
+    COLS: parse_col_spec,
+    ROWS: parse_row_spec,
     INDEX: parse_index
 }
 
 
-def parse_api_spec(spec_nm, spec):
+def parse_api_spec(spec_nm: str, spec: dict) -> AQLObject:
+    """
+    An API SPEC is dictionary with one or more of
+        SPEC_NAME: SPEC_BODY
+    """
     print(f"In parse_api_spec")
     if spec_nm not in API_SPECS:
         raise BadQueryError(f"Unknown api spec name: {spec_nm}")
@@ -211,7 +235,7 @@ def parse_api_spec(spec_nm, spec):
     return API_SPECS[spec_nm](spec)
 
 
-def parse_api_sec(api_id, api_spec) -> AQLDict:
+def parse_api_sec(api_id: str, api_spec: dict) -> Optional[AQLDict]:
     """
     An API Section is comprised of either
     (1) API_ID: None
@@ -220,17 +244,16 @@ def parse_api_sec(api_id, api_spec) -> AQLDict:
     """
     print(f"In parse_api")
     if not api_spec:
-        return AQLDict(api_id, {api_id: AQLObject(None)})
+        return AQLDict(api_id, {api_id: AQLObject(NO_CHANGE)})
     dct = dict()
     for spec_nm, spec in api_spec.items():
         dct[spec_nm] = parse_api_spec(spec_nm, spec)
     return AQLDict(api_id, dct)
 
 
-def parse_apis(section) -> AQLDict:
+def parse_apis(section: dict) -> AQLDict:
     """
-    An API section consists of zero or more:
-        API_ID: [API_Specification... API Specification]
+    An APIs section consists of zero or more API sections.
     """
     print(f"In parse_apis {section}")
     if not section:
@@ -244,23 +267,26 @@ def parse_apis(section) -> AQLDict:
     )
 
 
-def parse_freq(nm, feature):
+def parse_freq(nm: str, feature: str) -> AQLDict:
     """
-    The target frequency is a name and its associated value.
+    The target frequency is
+        "target": string
     """
     return AQLDict(FREQ, {nm: AQLObject(feature)})
 
 
-def parse_origin(nm, feature):
+def parse_origin(nm: str, feature: str) -> AQLDict:
     """
-    The target origin is a num and its associated value.
+    The target origin is
+        "origin": string
     """
     return AQLDict(ORIGIN, {nm: AQLObject(feature)})
 
 
-def parse_start(nm, feature):
+def parse_start(nm: str, feature: str) -> AQLDict:
     """
-    The target start is a num and its associated value.
+    The target start is
+        "start": string
     """
     return AQLDict(START, {nm: AQLObject(feature)})
 
@@ -272,9 +298,9 @@ FEATURES = {
 }
 
 
-def parse_feature(name, feature):
+def parse_feature(name: str, feature: Union[str, dict]) -> AQLObject:
     """
-    A feature is a name and its associated value.
+    A feature is a string name and its associated value.
     """
     print("In parse_target")
     if name not in FEATURES:
@@ -282,10 +308,14 @@ def parse_feature(name, feature):
     return FEATURES[name](name, feature)
 
 
-def parse_target(section):
+def parse_target(section: dict) -> AQLDict:
     """
-    An AQL section consists of one or more of:
-        FeatureName: FeatureBody
+    An AQL section consists of
+    target:
+        (1) None
+        or
+        (2) One or more of:
+            FeatureName: FeatureBody
     """
     print("In parse_target")
     if not section:
@@ -296,8 +326,12 @@ def parse_target(section):
     return AQLDict(TARGET, dct)
 
 
-def parse_consts(section):
-    return AQLDict(CONSTS, {CONSTS: AQLObject(None)})
+def parse_consts(section: None) -> AQLDict:
+    """
+    The consts section merely defines the NO_CHANGE const. So the section
+    is merely a null value.
+    """
+    return AQLDict(CONSTS, {CONSTS: AQLObject(section)})
 
 
 SECTIONS = {
@@ -307,7 +341,7 @@ SECTIONS = {
 }
 
 
-def parse_section(name, section):
+def parse_section(name: str, section: dict) -> AQLObject:
     """
     An AQL section consists of one or more of:
         SectionName: SectionBody
