@@ -27,6 +27,8 @@ COND = 'cond'
 SHIFT = 'shift'
 ORIGIN = 'origin'
 START = 'start'
+CLOSED = 'closed'
+LABEL = 'label'
 
 
 def load_yaml(yaml_str: str, **kwargs):
@@ -95,10 +97,26 @@ def parse_func(ti):
     return AQLDict(FUNC, {FUNC: AQLObject(ti)})
 
 
+def parse_closed(ti):
+    """
+    A string.
+    """
+    return AQLDict(CLOSED, {CLOSED: AQLObject(ti)})
+
+
+def parse_label(ti):
+    """
+    A string.
+    """
+    return AQLDict(LABEL, {LABEL: AQLObject(ti)})
+
+
 COL_TIS = {
     NAMES: parse_names,
     TYPE: parse_type,
     FUNC: parse_func,
+    CLOSED: parse_closed,
+    LABEL: parse_label,
     RENAME: no_op
 }
 

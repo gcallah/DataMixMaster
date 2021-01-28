@@ -14,8 +14,8 @@ APIs:
       - names: [new_case, new_death]
         type: Int64
         func: sum
-#        closed: right
-#        label: right
+        closed: right
+        label: right
 #        rename:
 #          new_case: "Covid Cases"
 #          new_death: "Covid Deaths"
