@@ -11,7 +11,12 @@ target:
 APIs:
   "37":
     cols:
-      - names: [new_case, new_death]
+      - name: new_case
+        type: Int64
+        func: sum
+        closed: right
+        label: right
+      - name: new_death
         type: Int64
         func: sum
         closed: right
@@ -21,7 +26,7 @@ APIs:
 #          new_death: "Covid Deaths"
   "38":
     cols:
-      - names: [value]
+      - name: value
         type: Int64
         func: *NO_CHANGE
 #        rename:
@@ -30,7 +35,7 @@ APIs:
     rows:
       - cond: "statefips == ${FIPS:48}"
     cols:
-      - names: [bg_posts]
+      - name: bg_posts
         type: float64
         func: *NO_CHANGE
 #        format:

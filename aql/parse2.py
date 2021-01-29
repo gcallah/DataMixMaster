@@ -20,7 +20,7 @@ ROWS = 'rows'
 INDEX = 'index'
 APIS = 'APIs'
 CONSTS = 'consts'
-NAMES = 'names'
+NAME = 'name'
 TYPE = 'type'
 FUNC = 'func'
 RENAME = 'rename'
@@ -80,11 +80,11 @@ def no_op(section) -> AQLObject:
     return AQLObject(None)
 
 
-def parse_names(ti: list[str]) -> AQLList:
+def parse_name(ti: str) -> AQLDict:
     """
-    A names TI is a list of strings.
+    A name TI is a string.
     """
-    return AQLList(NAMES, [AQLObject(nm) for nm in ti])
+    return AQLDict(NAME, {NAME: AQLObject(ti)})
 
 
 def parse_type(ti: str) -> AQLDict:
@@ -116,7 +116,7 @@ def parse_label(ti: str) -> AQLDict:
 
 
 COL_TIS = {
-    NAMES: parse_names,
+    NAME: parse_name,
     TYPE: parse_type,
     FUNC: parse_func,
     CLOSED: parse_closed,
@@ -127,7 +127,7 @@ COL_TIS = {
 
 def parse_col_TIs(ti: dict) -> AQLDict:
     """
-    Row Transformation Instructions are a dictionary of row instructions. So:
+    Col Transformation Instructions are a dictionary of col instructions. So:
         COL_TIS_NAME: COL_TIS_BODY
     """
     print("In parse_col_TIs")
