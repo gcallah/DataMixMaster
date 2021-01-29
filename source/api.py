@@ -11,7 +11,7 @@ from typing import Tuple
 import requests
 from requests.models import Response
 
-from exceptions.exceptions import APINotFoundException, InactiveAPIException
+from exceptions.exceptions import APINotFoundError, InactiveAPIError
 from source.api_db import get_APIs
 
 # our API fields
@@ -107,10 +107,10 @@ def _validate_API(api: dict, api_id: str):
     Validate that this API exists and is active.
     """
     if not api:
-        raise APINotFoundException(f"No API found with id = {api_id}.")
+        raise APINotFoundError(f"No API found with id = {api_id}.")
 
     if not api[ACTIVE]:
-        raise InactiveAPIException(f"API (id = {api_id}) is not active.")
+        raise InactiveAPIError(f"API (id = {api_id}) is not active.")
 
 
 def _bld_url(api: dict) -> str:

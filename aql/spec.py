@@ -7,7 +7,7 @@ from typing import List
 import yaml
 import re
 
-from exceptions.exceptions import FetchDataRequestException, \
+from exceptions.exceptions import FetchDataRequestError, \
     FileNotFoundErrorWithMsg
 
 TARGET = 'target'
@@ -313,7 +313,7 @@ def assemble_spec(api_ids: List[str] = None,
 
     if not spec_str:
         if not api_ids:
-            raise FetchDataRequestException(
+            raise FetchDataRequestError(
                 "Not enough data to build Spec. Please provide either an "
                 "api_id, spec_file_name, or a spec string in the request."
             )

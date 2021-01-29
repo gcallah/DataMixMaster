@@ -6,7 +6,7 @@ import pytest
 import pandas as pd
 
 from source.constants import TIME_SERIES
-from exceptions.exceptions import APIConfigurationException
+from exceptions.exceptions import APIConfigurationError
 from source.response_parser import _ColGetter, KEY, VALUE, \
     SEPARATE_LIST, FIRST_DATA_ELEMENT, SUBSEQUENT_DATA_ELEMENTS, extract_df
 
@@ -240,7 +240,7 @@ def test_no_col_hdr_path():
         ]
     }
 
-    with pytest.raises(APIConfigurationException):
+    with pytest.raises(APIConfigurationError):
         _ColGetter(
             api_id=api_id,
             api=api,
@@ -300,7 +300,7 @@ def test_no_col_hdr_kind():
         ]
     }
 
-    with pytest.raises(APIConfigurationException):
+    with pytest.raises(APIConfigurationError):
         _ColGetter(
             api_id=api_id,
             api=api,
@@ -360,7 +360,7 @@ def test_bad_col_hdr_path():
         ]
     }
 
-    with pytest.raises(APIConfigurationException):
+    with pytest.raises(APIConfigurationError):
         _ColGetter(
             api_id=api_id,
             api=api,
@@ -624,7 +624,7 @@ def test_no_data_path():
         json=lambda: mock_resp_json
     )
 
-    with pytest.raises(APIConfigurationException):
+    with pytest.raises(APIConfigurationError):
         extract_df(
             api_id=api_id,
             api=api,
@@ -688,7 +688,7 @@ def test_no_data_kind():
         json=lambda: mock_resp_json
     )
 
-    with pytest.raises(APIConfigurationException):
+    with pytest.raises(APIConfigurationError):
         extract_df(
             api_id=api_id,
             api=api,
@@ -751,7 +751,7 @@ def test_bad_data_path():
         json=lambda: mock_resp_json
     )
 
-    with pytest.raises(APIConfigurationException):
+    with pytest.raises(APIConfigurationError):
         extract_df(
             api_id=api_id,
             api=api,
