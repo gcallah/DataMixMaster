@@ -33,6 +33,7 @@ CLOSED = 'closed'
 LABEL = 'label'
 COL_TI = 'col trans inst'
 ROW_TI = 'row trans inst'
+FORMAT = 'format'
 
 
 def load_yaml(yaml_str: str, **kwargs):
@@ -115,13 +116,28 @@ def parse_label(ti: str) -> AQLDict:
     return AQLDict(LABEL, {LABEL: AQLObject(ti)})
 
 
+def parse_format(ti: str) -> AQLDict:
+    """
+    A label TI is a string.
+    """
+    return AQLDict(FORMAT, {FORMAT: AQLObject(ti)})
+
+
+def parse_rename(ti: str) -> AQLDict:
+    """
+    A label TI is a string.
+    """
+    return AQLDict(RENAME, {RENAME: AQLObject(ti)})
+
+
 COL_TIS = {
     NAME: parse_name,
     TYPE: parse_type,
     FUNC: parse_func,
     CLOSED: parse_closed,
     LABEL: parse_label,
-    RENAME: no_op
+    FORMAT: parse_format,
+    RENAME: parse_rename
 }
 
 
