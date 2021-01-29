@@ -42,4 +42,4 @@ APIs:
       shift: '1D'
 
 
-#title: '${full_state:TX} Covid Cases, Deaths, and Initial Unemployment Claims'
+title: '${full_state:TX} Covid Cases, Deaths, and Initial Unemployment Claims'

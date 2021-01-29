@@ -34,6 +34,9 @@ LABEL = 'label'
 COL_TI = 'col trans inst'
 ROW_TI = 'row trans inst'
 FORMAT = 'format'
+TITLE = 'title'
+ROW_JOINS = 'row_joins'
+ROW_JOIN = 'row_join'
 
 
 def load_yaml(yaml_str: str, **kwargs):
@@ -118,14 +121,14 @@ def parse_label(ti: str) -> AQLDict:
 
 def parse_format(ti: str) -> AQLDict:
     """
-    A label TI is a string.
+    A format TI is a string.
     """
     return AQLDict(FORMAT, {FORMAT: AQLObject(ti)})
 
 
 def parse_rename(ti: str) -> AQLDict:
     """
-    A label TI is a string.
+    A rename TI is a string.
     """
     return AQLDict(RENAME, {RENAME: AQLObject(ti)})
 
@@ -260,7 +263,7 @@ def parse_api_sec(api_id: str, api_spec: dict) -> Optional[AQLDict]:
     """
     print(f"In parse_api")
     if not api_spec:
-        return AQLDict(api_id, {api_id: AQLObject(NO_CHANGE)})
+        return AQLDict(api_id, {api_id: AQLObject(None)})
     dct = dict()
     for spec_nm, spec in api_spec.items():
         dct[spec_nm] = parse_api_spec(spec_nm, spec)
@@ -335,7 +338,7 @@ def parse_target(section: dict) -> AQLDict:
     """
     print("In parse_target")
     if not section:
-        return AQLDict(TARGET, {TARGET: NO_CHANGE})
+        return AQLDict(TARGET, {TARGET: None})
     dct = dict()
     for nm, feature in section.items():
         dct[nm] = parse_feature(nm, feature)
@@ -350,10 +353,36 @@ def parse_consts(section: None) -> AQLDict:
     return AQLDict(CONSTS, {CONSTS: AQLObject(section)})
 
 
+def parse_title(section: str) -> AQLDict:
+    """
+    The title section is a string.
+    """
+    return AQLDict(TITLE, {TITLE: AQLObject(section)})
+
+
+def parse_row_join(lst):
+    """
+    A row join section is a list of API_IDs.
+    """
+    return AQLList(ROW_JOIN, [AQLObject(o) for o in lst])
+
+
+def parse_row_joins(section: list) -> AQLList:
+    """
+    A row joins section is a list of "row join"s.
+    """
+    lst = []
+    for elm in section:
+        lst.append(parse_row_join(elm))
+    return AQLList(ROW_JOINS, lst)
+
+
 SECTIONS = {
     APIS: parse_apis,
     TARGET: parse_target,
     CONSTS: parse_consts,
+    ROW_JOINS: parse_row_joins,
+    TITLE: parse_title
 }
 
 

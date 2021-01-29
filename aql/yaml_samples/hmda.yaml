@@ -1,0 +1,15 @@
+
+consts:
+  &NO_CHANGE null
+
+APIs:
+  "40": *NO_CHANGE
+  "41": *NO_CHANGE
+  "42": *NO_CHANGE
+  "43": *NO_CHANGE
+
+row_joins:
+    - ["40", "41"]
+    - ["42", "43"]
+
+title: "${states:TX} HMDA by Sex and Race"
