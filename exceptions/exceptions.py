@@ -23,7 +23,7 @@ class ExceptionWithCodeAndMsg(Exception):
         super().__init__(message)
 
 
-class InactiveAPIException(ExceptionWithCodeAndMsg):
+class InactiveAPIError(ExceptionWithCodeAndMsg):
     """
     Raised when an inactive API is called.
     """
@@ -31,7 +31,7 @@ class InactiveAPIException(ExceptionWithCodeAndMsg):
         super().__init__(FORBIDDEN, message)
 
 
-class UnknownDataSetFormatException(ExceptionWithCodeAndMsg):
+class UnknownDataSetFormatError(ExceptionWithCodeAndMsg):
     """
     Raised when a user requests that a DataSet
     be converted into an unknown format.
@@ -40,7 +40,7 @@ class UnknownDataSetFormatException(ExceptionWithCodeAndMsg):
         super().__init__(BAD_REQUEST, message)
 
 
-class APINotFoundException(ExceptionWithCodeAndMsg):
+class APINotFoundError(ExceptionWithCodeAndMsg):
     """
     Raised when an API with the requested id is not in the DB.
     """
@@ -64,7 +64,7 @@ class STypeMismatchError(ExceptionWithCodeAndMsg):
         super().__init__(FORBIDDEN, message)
 
 
-class APIConfigurationException(ExceptionWithCodeAndMsg):
+class APIConfigurationError(ExceptionWithCodeAndMsg):
     """
     Raised when the API configuration leads to some error.
     """
@@ -72,7 +72,7 @@ class APIConfigurationException(ExceptionWithCodeAndMsg):
         super().__init__(INTERNAL_SERVER_ERROR, message)
 
 
-class MethodNotAllowed(ExceptionWithCodeAndMsg):
+class MethodNotAllowedError(ExceptionWithCodeAndMsg):
     """
     Raised when the API configuration leads to some error.
     """
@@ -80,7 +80,7 @@ class MethodNotAllowed(ExceptionWithCodeAndMsg):
         super().__init__(METHOD_NOT_ALLOWED, message)
 
 
-class FetchDataRequestException(ExceptionWithCodeAndMsg):
+class FetchDataRequestError(ExceptionWithCodeAndMsg):
     """
     Raised when the client sent a bad request.
     """
@@ -96,7 +96,7 @@ class FileNotFoundErrorWithMsg(ExceptionWithCodeAndMsg):
         super().__init__(BAD_REQUEST, message)
 
 
-class SubprocessException(ExceptionWithCodeAndMsg):
+class SubprocessError(ExceptionWithCodeAndMsg):
     """
     Used when subprocess returns an unsuccessful status code.
     """
@@ -104,7 +104,7 @@ class SubprocessException(ExceptionWithCodeAndMsg):
         super().__init__(http_code, message)
 
 
-class UnknownSubprocessException(ExceptionWithCodeAndMsg):
+class UnknownSubprocessError(ExceptionWithCodeAndMsg):
     """
     Used when subprocess does not return a status code.
     """

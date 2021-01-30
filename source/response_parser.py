@@ -11,7 +11,7 @@ from typing import Union
 import pandas as pd
 from requests.models import Response
 
-from exceptions.exceptions import APIConfigurationException
+from exceptions.exceptions import APIConfigurationError
 
 
 # Labels indicating the structure of an API's response JSON.
@@ -79,14 +79,14 @@ class JSONResponseParser:
         Builds a DataFrame from the API response JSON.
         """
         if self.data_path is None:
-            raise APIConfigurationException(
+            raise APIConfigurationError(
                 f"Could not build DataSet from "
                 f" call to API (id = {self.api_id}):"
                 f" no data_path specified."
             )
 
         if self.data_kind is None:
-            raise APIConfigurationException(
+            raise APIConfigurationError(
                 f"Could not build DataSet from "
                 f" call to API (id = {self.api_id}):"
                 f" no data_kind specified."
@@ -115,7 +115,7 @@ class JSONResponseParser:
                 x = x[p]
 
             except KeyError:
-                raise APIConfigurationException(
+                raise APIConfigurationError(
                     f"API (id = {self.api_id}) has invalid col_hdr_path."
                 )
 
@@ -143,7 +143,7 @@ class JSONResponseParser:
                 df_dict[cn] = [x[i] for x in data_stuff]
 
         else:
-            raise APIConfigurationException(
+            raise APIConfigurationError(
                 f"Unknown data kind: {self.data_kind}."
             )
 
@@ -169,14 +169,14 @@ class _ColGetter:
         """
 
         if self.col_hdr_path is None:
-            raise APIConfigurationException(
+            raise APIConfigurationError(
                 f"Could not build DataSet from "
                 f" call to API (id = {self.api_id}):"
                 f" no col_hrd_path specified."
             )
 
         if self.col_hdr_kind is None:
-            raise APIConfigurationException(
+            raise APIConfigurationError(
                 f"Could not build DataSet from "
                 f" call to API (id = {self.api_id}):"
                 f" no col_hrd_kind specified."
@@ -199,7 +199,7 @@ class _ColGetter:
                 x = x[p]
 
             except KeyError:
-                raise APIConfigurationException(
+                raise APIConfigurationError(
                     f"API (id = {self.api_id}) has invalid col_hdr_path."
                 )
 
@@ -220,7 +220,7 @@ class _ColGetter:
             for key in fst_entry:
                 col_names.append(key)
         else:
-            raise APIConfigurationException(
+            raise APIConfigurationError(
                 f"Unknown col_hdr_kind: {self.col_hdr_kind}."
             )
 

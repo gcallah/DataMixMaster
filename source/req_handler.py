@@ -13,8 +13,8 @@ from source.constants import SUB_PROC_RESP_SEP
 from source.converters.converters import convert, JSON, CSV, HTML
 from source.data_set import DataSet
 from exceptions.exceptions import (
-    UnknownDataSetFormatException, MethodNotAllowed,
-    UnknownSubprocessException, SubprocessException
+    UnknownDataSetFormatError, MethodNotAllowedError,
+    UnknownSubprocessError, SubprocessError
 )
 from source.str_utils import is_true
 
@@ -62,7 +62,7 @@ def _get_args(request) -> dict:
         args = request.json
 
     else:
-        raise MethodNotAllowed(f"Method {request.method} not allowed.")
+        raise MethodNotAllowedError(f"Method {request.method} not allowed.")
 
     return args
 
@@ -83,10 +83,10 @@ def subproc_fetch(env) -> DataSet:
     try:
         http_code, content = result.stdout.split(SUB_PROC_RESP_SEP)
     except ValueError:
-        raise UnknownSubprocessException(result.stderr)
+        raise UnknownSubprocessError(result.stderr)
 
     if int(http_code) != OK:
-        raise SubprocessException(http_code, content)
+        raise SubprocessError(http_code, content)
 
     return DataSet.from_json(content)
 
@@ -133,7 +133,7 @@ def _fmt_ds_resp(ds: DataSet,
     try:
         return RESP_META[fmt](resp, ds)
     except KeyError:
-        raise UnknownDataSetFormatException(f"Unknown DataSet format: {fmt}")
+        raise UnknownDataSetFormatError(f"Unknown DataSet format: {fmt}")
 
 
 def json_resp(resp, ds) -> Response:

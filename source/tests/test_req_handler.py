@@ -5,7 +5,7 @@ from unittest.mock import patch, Mock
 import pytest
 
 from source.constants import POST
-from exceptions.exceptions import UnknownSubprocessException
+from exceptions.exceptions import UnknownSubprocessError
 from source.req_handler import handle_fetch_req
 
 
@@ -19,5 +19,5 @@ def test_unexpected_subprocess_exception(run):
     # mock stdout so we cannot parse the response
     # all subprocess output should be nonzero-length
     run.stdout = ''
-    with pytest.raises(UnknownSubprocessException):
+    with pytest.raises(UnknownSubprocessError):
         handle_fetch_req(request=Mock(method=POST, json={}))

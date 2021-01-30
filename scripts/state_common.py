@@ -12,7 +12,7 @@ from common.html_out import (
 )
 from source.converters.converters import convert
 from source.data_set import DataSet
-from exceptions.exceptions import SubprocessException, UnknownSubprocessException
+from exceptions.exceptions import SubprocessError, UnknownSubprocessError
 from source.req_handler import subproc_fetch
 
 HEAD = 'head'
@@ -86,7 +86,7 @@ def _fetch(env):
     """
     try:
         return subproc_fetch(env)
-    except (SubprocessException, UnknownSubprocessException) as ex:
+    except (SubprocessError, UnknownSubprocessError) as ex:
         print(f'Exception: {ex.http_code} {ex.message=}.')
         return None
 

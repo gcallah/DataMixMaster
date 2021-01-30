@@ -9,7 +9,7 @@ target:
 APIs:
   "0":
     cols:
-      - names: [value]
+      - name: value
         type: float64
         func: mean
   "14": *NO_CHANGE
