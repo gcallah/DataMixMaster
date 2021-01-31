@@ -1,166 +1,54 @@
+# Copyright © 2021 API MixMaster LLC. All rights reserved.
 import pytest
 
-from aql.aql_obj import (
-    AQLProg, APISec, JoinSec, TransInstSec, TargetSec, ColSec
-)
-from aql.parse import Parser
-from exceptions.exceptions import BadQueryError
+from aql.aql_obj2 import AQLDict, AQLObject
+from aql.parse import parse_aql, AQL_PROG, NO_CHANGE
+
+"""
+Module is for testing our parsing of AQL queries into AQL Programs.
+"""
 
 
-def test_empty_query():
+@pytest.mark.skip("Skip this test until AQLObjs have __eq__ defined.")
+def test_no_change_sources():
+    query = """
+    consts:
+      &NO_CHANGE null
+
+    APIs:
+      "0": *NO_CHANGE
+      "1": *NO_CHANGE
     """
-    If the submitted query is empty, we should throw an exception.
-    """
-    query = ""
 
-    with pytest.raises(BadQueryError):
-        Parser(query).parse()
+    aql_prog = parse_aql(query)
+
+    assert aql_prog == AQLDict(
+        name=AQL_PROG,
+        dct=dict(
+            consts=AQLDict(NO_CHANGE, AQLObject(None)),
+            apis=[AQLDict("API 0", dct=dict()),
+                  AQLDict("API 1", dct=dict())],
+        )
+    )
 
 
-def test_no_sources():
-    """
-    If the submitted query has no data sources, we should throw an exception.
-    """
+@pytest.mark.skip("Skip this test until parse2 is ready for it.")
+def test_freq():
     query = """
     consts:
       &NO_CHANGE null
       
     target:
-        freq: '1D'
-    """
-
-    with pytest.raises(BadQueryError):
-        Parser(query).parse()
-
-
-def test_parse_single_API_call():
-    query = """
-    consts:
-      &NO_CHANGE null
-    
-    APIs:
-      "0": *NO_CHANGE
-    """
-
-    aql = Parser(query).parse()
-
-    assert aql == AQLProg(
-        sources=[APISec("0", ColSec())],
-        join=JoinSec()
-    )
-
-
-def test_parse_single_API_select_columns():
-    query = """
-    consts:
-      &NO_CHANGE null
-    
-    APIs:
-      "0":
-        - names: [col_1, col_2]
-        - names: [col_1, col_3]
-    """
-
-    aql = Parser(query).parse()
-
-    assert aql == AQLProg(
-        sources=[APISec("0",
-                        ColSec(tis=[TransInstSec(names=['col_1', 'col_2']),
-                                    TransInstSec(names=['col_1', 'col_3'])]))
-                 ],
-        join=JoinSec()
-    )
-
-
-def test_parse_type():
-    query = """
-    consts:
-      &NO_CHANGE null
+      freq: 1D
 
     APIs:
-      "0":
-        - names: [col_1, col_2]
-          type: int64
+        "0": *NO_CHANGE
     """
 
-    aql = Parser(query).parse()
+    aql_prog = parse_aql(query)
 
-    assert aql == AQLProg(
-        sources=[APISec("0",
-                        ColSec(tis=[TransInstSec(names=['col_1', 'col_2'],
-                                                 type_='int64')]))
-                 ],
-        join=JoinSec()
-    )
-
-
-def test_parse_rename():
-    query = """
-    consts:
-      &NO_CHANGE null
-
-    APIs:
-      "0":
-        - names: [col_1, col_2]
-          rename:
-            col_1: new_name_1
-            col_2: new_name_2
-    """
-
-    aql = Parser(query).parse()
-
-    assert aql == AQLProg(
-        sources=[APISec("0",
-                        ColSec(tis=[
-                            TransInstSec(names=['col_1', 'col_2'],
-                                         rename_={'col_1': 'new_name_1',
-                                                  'col_2': 'new_name_2'})]))
-                 ],
-        join=JoinSec()
-    )
-
-
-def test_target():
-    query = """
-    consts:
-      &NO_CHANGE null
-
-    target:
-      freq: '1D'
-
-    APIs:
-      "0": *NO_CHANGE
-    """
-    parser = Parser(query)
-    parser.parse()
-    assert parser.context['target'] == TargetSec(freq='1D')
-
-
-def test_func():
-    """
-    Test that the resampling func is picked up by the parser.
-    """
-
-    query = """
-    consts:
-      &NO_CHANGE null
-
-    target:
-      freq: '1D'
-
-    APIs:
-      "0":
-        - names: [col_1]
-          func: sum
-    """
-
-    aql = Parser(query).parse()
-
-    assert aql == AQLProg(
-        target=TargetSec(freq='1D'),
-        sources=[APISec("0",
-                        ColSec(tis=[TransInstSec(names=['col_1'],
-                                                 func='sum')
-                                    ]))],
-        join=JoinSec()
-    )
+    # assert aql_prog == AQLProg(
+    #     target=TargetSec(freq='1D'),
+    #     sources=[APISec("0")],
+    #     join=JoinSec()
+    # )
