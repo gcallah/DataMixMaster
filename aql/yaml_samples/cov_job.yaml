@@ -9,7 +9,7 @@ target:
   start: '2020-02-01'
 
 APIs:
-  "37":
+  - id: 37
     cols:
       - name: new_case
         type: Int64
@@ -23,13 +23,13 @@ APIs:
         closed: right
         label: right
         rename: "Covid Deaths"
-  "38":
+  - id: 38
     cols:
       - name: value
         type: Int64
         func: *NO_CHANGE
         rename: "Initial Jobless Claims"
-  "39":
+  - id: 39
     rows:
       - cond: "statefips == ${FIPS:48}"
     cols:

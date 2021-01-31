@@ -7,9 +7,9 @@ target:
   freq: 1YS
 
 APIs:
-  "0":
+  - id: 0
     cols:
       - name: value
         type: float64
         func: mean
-  "14": *NO_CHANGE
+  - id: 14

@@ -19,6 +19,8 @@ COLS = 'cols'
 ROWS = 'rows'
 INDEX = 'index'
 APIS = 'APIs'
+API = 'API'
+ID = 'id'
 CONSTS = 'consts'
 NAME = 'name'
 TYPE = 'type'
@@ -220,25 +222,33 @@ INDEX_TIS = {
 }
 
 
-def parse_index(section: dict) -> AQLDict:
+def parse_index(index_spec: dict) -> AQLDict:
     """
     The index spec is a dictionary of index transformation instructions.
     So one or more of
         INDEX_TRANS_NAME: INDEX_TRANS_BODY
     """
-    print(f"In parse_index {section}")
+    print(f"In parse_index {index_spec}")
     dct = dict()
-    for nm, ti in section.items():
+    for nm, ti in index_spec.items():
         if nm not in INDEX_TIS:
             raise BadQueryError(f"Invalid index transformation: {nm}")
         dct[nm] = INDEX_TIS[nm](ti)
     return AQLDict(INDEX, dct)
 
 
+def parse_api_id(id_spec: str) -> AQLDict:
+    """
+    The api id section is a map "id": <id>.
+    """
+    return AQLDict(ID, {ID: AQLObject(id_spec)})
+
+
 API_SPECS = {
     COLS: parse_col_spec,
     ROWS: parse_row_spec,
-    INDEX: parse_index
+    INDEX: parse_index,
+    ID: parse_api_id
 }
 
 
@@ -254,35 +264,32 @@ def parse_api_spec(spec_nm: str, spec: dict) -> AQLObject:
     return API_SPECS[spec_nm](spec)
 
 
-def parse_api_sec(api_id: str, api_spec: dict) -> Optional[AQLDict]:
+def parse_api_sec(api_spec: dict) -> AQLDict:
     """
-    An API Section is comprised of either
-    (1) API_ID: None
-    or
-    (2) API_ID: API_SPEC+
+    An API Section is comprised of one or more API_SPEC
     """
     print(f"In parse_api")
     if not api_spec:
-        return AQLDict(api_id, {api_id: AQLObject(None)})
+        raise BadQueryError("Query contains API with no specs.")
     dct = dict()
     for spec_nm, spec in api_spec.items():
         dct[spec_nm] = parse_api_spec(spec_nm, spec)
-    return AQLDict(api_id, dct)
+    return AQLDict(API, dct)
 
 
-def parse_apis(section: dict) -> AQLDict:
+def parse_apis(section: list) -> AQLList:
     """
-    An APIs section consists of zero or more API sections.
+    An APIs section is a list of of zero or more API sections.
     """
     print(f"In parse_apis {section}")
     if not section:
-        return AQLDict(APIS, {APIS: AQLObject(None)})
-    api_secs = dict()
-    for api_id, api_spec in section.items():
-        api_secs[api_id] = parse_api_sec(api_id, api_spec)
-    return AQLDict(
+        return AQLList(APIS, [AQLObject(None)])
+    api_secs = []
+    for api_spec in section:
+        api_secs.append(parse_api_sec(api_spec))
+    return AQLList(
         name=APIS,
-        dct=api_secs
+        lst=api_secs
     )
 
 
