@@ -1,7 +1,7 @@
 # Copyright © 2021 API MixMaster LLC. All rights reserved.
 import pytest
 
-from aql.aql_obj2 import AQLDict, AQLObject
+from aql.aql_obj import AQLDict, AQLObject
 from aql.parse import parse_aql, AQL_PROG, NO_CHANGE
 
 """

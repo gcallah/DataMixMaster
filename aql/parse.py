@@ -8,7 +8,7 @@ from typing import Union, Optional
 
 import yaml
 
-from aql.aql_obj2 import AQLObject, AQLDict, AQLList
+from aql.aql_obj import AQLObject, AQLDict, AQLList
 from exceptions.exceptions import BadQueryError
 
 AQL_PROG = 'AQL program'

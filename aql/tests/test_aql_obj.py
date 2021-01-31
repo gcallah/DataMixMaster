@@ -3,7 +3,7 @@ from unittest.mock import patch
 
 import pytest
 
-from aql.aql_obj import (
+from aql.old_aql_obj import (
     APISec, AQLProg, JoinSec, ColSec, TargetSec
 )
 from source.constants import TIME_SERIES
