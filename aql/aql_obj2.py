@@ -3,6 +3,7 @@
 """
 The AQL target language.
 """
+import sys
 from typing import List
 
 TAB_STOP = 4
@@ -31,7 +32,7 @@ class AQLObject:
 
 class AQLDict(AQLObject):
     """
-    An AQLObject dat got parts.
+    An dict AQLObject.
     """
     def __init__(self, name, dct, order=None):
         super().__init__(name)
@@ -39,6 +40,7 @@ class AQLDict(AQLObject):
         self.order = order
 
     def exec(self):
+        print("Exec'ing ", self.name)
         key_list = list(self.components.keys())
         if self.order is not None:
             key_list = self.order
@@ -62,6 +64,7 @@ class AQLList(AQLObject):
         self.lst = lst
 
     def exec(self):
+        print("Exec'ing ", self.name)
         for elm in self.lst:
             elm.exec()
 
@@ -73,19 +76,14 @@ class AQLList(AQLObject):
 
 
 def main():
-    inner_dict = {}
-    for i in range(0, 10):
-        inner_dict[i] = AQLObject(str(i))
-    inner_list = []
-    for i in range(0, 10):
-        inner_list.append(AQLObject(str(i)))
-    outer_dict = {
-        "out1": AQLDict("Out 1", inner_dict),
-        "out2": AQLDict("Out 2", inner_dict),
-        "out3": AQLList("Out 3", inner_list)
-    }
-    prog = AQLDict("The program", outer_dict)
-    prog.pretty_print()
+    if len(sys.argv) < 2:
+        print(f"Usage: {sys.argv[0]} [yaml_file]")
+        return
+    yaml_file = open(sys.argv[1], "r")
+    yaml_text = yaml_file.read()
+    from aql.parse import parse_aql
+    aql = parse_aql(yaml_text)
+    aql.exec()
 
 
 if __name__ == "__main__":
