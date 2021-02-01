@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
 
+# Copyright © 2021 API MixMaster LLC. All rights reserved.
+
 """
 The AQL target language.
 """

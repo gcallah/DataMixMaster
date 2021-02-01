@@ -386,6 +386,7 @@ def parse_row_joins(section: list) -> AQLList:
 
 JOIN_INSTR = {
     APIS: parse_apis,
+    ROWS: parse_row_joins
 }
 
 
@@ -412,7 +413,6 @@ SECTIONS = {
     JOIN: parse_join,
     TARGET: parse_target,
     CONSTS: parse_consts,
-    ROW_JOINS: parse_row_joins,
     TITLE: parse_title
 }
 
