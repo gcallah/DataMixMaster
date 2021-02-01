@@ -1,13 +1,14 @@
 # Copyright © 2020 API MixMaster LLC. All rights reserved.
 # Need to export as ENV var
-export AQL_DIR = ./aql
-export SOURCE_DIR = ./source
-export LIB_DIR = ./common
-export DOCS_DIR = ./docs
+export PROJ_DIR = .
+export AQL_DIR = $(PROJ_DIR)/aql
+export SOURCE_DIR = $(PROJ_DIR)/source
+export LIB_DIR = $(PROJ_DIR)/common
+export DOCS_DIR = $(PROJ_DIR)/docs
 export HTML_DOCS_DIR = $(DOCS_DIR)/source
 export TEST_DATA = test_data
-export REQ_DIR = ./requirements
-export SCRIPTS_DIR = ./scripts
+export REQ_DIR = $(PROJ_DIR)/requirements
+export SCRIPTS_DIR = $(PROJ_DIR)/scripts
 export TEMPLATE_DIR = templates
 export MD_DIR = md
 export UTILS_DIR = utils
@@ -15,7 +16,7 @@ export PANDOC = pandoc
 PTML_DIR = html_src
 PYLINT = flake8
 PYLINTFLAGS =
-PYTHONFILES = $(shell find source -name \*.py)
+PYTHONFILES = $(shell find . -name \*.py)
 
 INCS = $(TEMPLATE_DIR)/head.txt $(TEMPLATE_DIR)/logo.txt $(TEMPLATE_DIR)/menu.txt
 HTMLFILES = $(shell ls $(PTML_DIR)/*.ptml | sed -e 's/.ptml/.html/' | sed -e 's/$(PTML_DIR)\///')
@@ -39,7 +40,7 @@ dev_env: FORCE
 	pip3 install --user -r $(REQ_DIR)/dev.txt
 
 dev_container: Dockerfile  $(REQ_DIR)/dev.txt
-	docker build -t apimm-dev .
+	docker build -t apimm-dev $(PROJ_DIR)
 
 tests: $(PYTHONFILES)
 	cd $(AQL_DIR); make tests
@@ -49,7 +50,7 @@ tests: $(PYTHONFILES)
 
 docs: $(PYTHONFILES)
 	rm -rf $(HTML_DOCS_DIR)
-	pdoc3 --force --html --output-dir $(DOCS_DIR) --config show_source_code=False $(SOURCE_DIR)
+	pdoc3 -f --html -o $(DOCS_DIR) -c show_source_code=False --skip-errors $(AQL_DIR) $(SOURCE_DIR) $(LIB_DIR) $(REQ_DIR) $(SCRIPTS_DIR)
 
 prod: $(INCS) tests docs
 	-git commit -a
