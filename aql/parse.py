@@ -384,8 +384,32 @@ def parse_row_joins(section: list) -> AQLList:
     return AQLList(ROW_JOINS, lst)
 
 
-SECTIONS = {
+JOIN_INSTR = {
     APIS: parse_apis,
+}
+
+
+def parse_join_instr(nm, join_instr):
+    if nm not in JOIN_INSTR:
+        raise BadQueryError(f"Unknown join instruction: {nm}")
+    return JOIN_INSTR[nm](join_instr)
+
+
+def parse_join(section) -> AQLDict:
+    """
+    A join section is a dictionary of join instructions.
+    """
+    print("In parse_join")
+    if not section:
+        return AQLDict(JOIN, {JOIN: None})
+    dct = dict()
+    for nm, feature in section.items():
+        dct[nm] = parse_join_instr(nm, feature)
+    return AQLDict(JOIN, dct)
+
+
+SECTIONS = {
+    JOIN: parse_join,
     TARGET: parse_target,
     CONSTS: parse_consts,
     ROW_JOINS: parse_row_joins,

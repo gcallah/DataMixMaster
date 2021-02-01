@@ -2,11 +2,12 @@
 consts:
   &NO_CHANGE null
 
-APIs:
-  - id: 40
-  - id: 41
-  - id: 42
-  - id: 43
+join:
+  APIs:
+    - id: 40
+    - id: 41
+    - id: 42
+    - id: 43
 
 row_joins:
     - ["40", "41"]
