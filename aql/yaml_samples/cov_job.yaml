@@ -3,12 +3,12 @@
 consts:
   &NO_CHANGE null
 
-target:
+before-queries:
   freq: 7D
   origin: '2020-02-01'
   start: '2020-02-01'
 
-APIs:
+queries:
   - id: 37
     cols:
       - name: new_case

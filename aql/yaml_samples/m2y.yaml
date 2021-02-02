@@ -3,10 +3,10 @@
 consts:
   &NO_CHANGE null
 
-target:
+before-queries:
   freq: 1YS
 
-APIs:
+queries:
   - id: 0
     cols:
       - name: value

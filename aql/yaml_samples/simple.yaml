@@ -3,6 +3,6 @@
 consts:
   &NO_CHANGE null
 
-APIs:
+queries:
   - "id": 5
   - "id": 6

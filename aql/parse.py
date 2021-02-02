@@ -13,12 +13,13 @@ from exceptions.exceptions import BadQueryError
 
 AQL_PROG = 'AQL program'
 NO_CHANGE = 'NO_CHANGE'
-TARGET = 'target'
+BEFORE_QUERIES = 'before-queries'
 FREQ = 'freq'
 COLS = 'cols'
 ROWS = 'rows'
 INDEX = 'index'
-APIS = 'APIs'
+QUERIES = 'queries'
+QUERY = 'query'
 API = 'API'
 ID = 'id'
 CONSTS = 'consts'
@@ -244,7 +245,7 @@ def parse_api_id(id_spec: str) -> AQLDict:
     return AQLDict(ID, {ID: AQLObject(id_spec)})
 
 
-API_SPECS = {
+QUERY_SPECS = {
     COLS: parse_col_spec,
     ROWS: parse_row_spec,
     INDEX: parse_index,
@@ -252,67 +253,67 @@ API_SPECS = {
 }
 
 
-def parse_api_spec(spec_nm: str, spec: dict) -> AQLObject:
+def parse_query_spec(spec_nm: str, spec: dict) -> AQLObject:
     """
-    An API SPEC is dictionary with one or more of
+    An Query Specification is dictionary with one or more of
         SPEC_NAME: SPEC_BODY
     """
-    print(f"In parse_api_spec")
-    if spec_nm not in API_SPECS:
-        raise BadQueryError(f"Unknown api spec name: {spec_nm}")
-    print(f"Recognized api spec {spec_nm}")
-    return API_SPECS[spec_nm](spec)
+    print(f"In parse_query_spec")
+    if spec_nm not in QUERY_SPECS:
+        raise BadQueryError(f"Unknown query spec name: {spec_nm}")
+    print(f"Recognized query spec {spec_nm}")
+    return QUERY_SPECS[spec_nm](spec)
 
 
-def parse_api_sec(api_spec: dict) -> AQLDict:
+def parse_query_sec(query_specs: dict) -> AQLDict:
     """
-    An API Section is comprised of one or more API_SPEC
+    An Query Section is comprised of one or more Query Specifications
     """
-    print(f"In parse_api")
-    if not api_spec:
-        raise BadQueryError("Query contains API with no specs.")
+    print(f"In parse_query_sec")
+    if not query_specs:
+        raise BadQueryError("Query contains no query specs.")
     dct = dict()
-    for spec_nm, spec in api_spec.items():
-        dct[spec_nm] = parse_api_spec(spec_nm, spec)
-    return AQLDict(API, dct)
+    for spec_nm, spec in query_specs.items():
+        dct[spec_nm] = parse_query_spec(spec_nm, spec)
+    return AQLDict(QUERY, dct)
 
 
-def parse_apis(section: list) -> AQLList:
+def parse_queries(section: list) -> AQLList:
     """
-    An APIs section is a list of of zero or more API sections.
+    The Queries Section is a list of of zero or more Query Sections.
     """
-    print(f"In parse_apis {section}")
+    print(f"In parse_queries {section}")
     if not section:
-        return AQLList(APIS, [AQLObject(None)])
-    api_secs = []
-    for api_spec in section:
-        api_secs.append(parse_api_sec(api_spec))
+        return AQLList(QUERIES, [AQLObject(None)])
+    query_secs = []
+    for spec in section:
+        query_secs.append(parse_query_sec(spec))
     return AQLList(
-        name=APIS,
-        lst=api_secs
+        name=QUERIES,
+        lst=query_secs
     )
 
 
 def parse_freq(nm: str, feature: str) -> AQLDict:
     """
-    The target frequency is
-        "target": string
+    The frequency is
+        "freq": STRING
     """
     return AQLDict(FREQ, {nm: AQLObject(feature)})
 
 
 def parse_origin(nm: str, feature: str) -> AQLDict:
     """
-    The target origin is
-        "origin": string
+    The origin is
+        "origin": STRING
     """
     return AQLDict(ORIGIN, {nm: AQLObject(feature)})
 
 
 def parse_start(nm: str, feature: str) -> AQLDict:
     """
-    The target start is
-        "start": string
+    The start is
+        "start": STRING
     """
     return AQLDict(START, {nm: AQLObject(feature)})
 
@@ -328,28 +329,27 @@ def parse_feature(name: str, feature: Union[str, dict]) -> AQLObject:
     """
     A feature is a string name and its associated value.
     """
-    print("In parse_target")
+    print("In parse_feature")
     if name not in FEATURES:
         raise BadQueryError(f"Unknown feature name: {name}")
     return FEATURES[name](name, feature)
 
 
-def parse_target(section: dict) -> AQLDict:
+def parse_before_queries(section: dict) -> AQLDict:
     """
-    An AQL section consists of
-    target:
+    The before-queries section consists of either
         (1) None
         or
         (2) One or more of:
             FeatureName: FeatureBody
     """
-    print("In parse_target")
+    print("In parse_before_queries")
     if not section:
-        return AQLDict(TARGET, {TARGET: None})
+        return AQLDict(BEFORE_QUERIES, {BEFORE_QUERIES: None})
     dct = dict()
     for nm, feature in section.items():
         dct[nm] = parse_feature(nm, feature)
-    return AQLDict(TARGET, dct)
+    return AQLDict(BEFORE_QUERIES, dct)
 
 
 def parse_consts(section: None) -> AQLDict:
@@ -369,7 +369,7 @@ def parse_title(section: str) -> AQLDict:
 
 def parse_row_join(lst):
     """
-    A row join section is a list of API_IDs.
+    A row join section is a list of QUERY_IDs.
     """
     return AQLList(ROW_JOIN, [AQLObject(o) for o in lst])
 
@@ -385,7 +385,7 @@ def parse_row_joins(section: list) -> AQLList:
 
 
 JOIN_INSTR = {
-    APIS: parse_apis,
+    QUERIES: parse_queries,
     ROWS: parse_row_joins
 }
 
@@ -410,9 +410,9 @@ def parse_join(section) -> AQLDict:
 
 
 SECTIONS = {
-    APIS: parse_apis,
+    BEFORE_QUERIES: parse_before_queries,
+    QUERIES: parse_queries,
     ROW_JOINS: parse_row_joins,
-    TARGET: parse_target,
     CONSTS: parse_consts,
     TITLE: parse_title
 }

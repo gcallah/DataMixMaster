@@ -54,31 +54,22 @@
 <dd>
 <div class="desc"><p>The api id section is a map "id": <id>.</p></div>
 </dd>
-<dt id="aql.parse.parse_api_sec"><code class="name flex">
-<span>def <span class="ident">parse_api_sec</span></span>(<span>api_spec: dict) ‑> <a title="aql.aql_obj.AQLDict" href="aql_obj.html#aql.aql_obj.AQLDict">AQLDict</a></span>
-</code></dt>
-<dd>
-<div class="desc"><p>An API Section is comprised of one or more API_SPEC</p></div>
-</dd>
-<dt id="aql.parse.parse_api_spec"><code class="name flex">
-<span>def <span class="ident">parse_api_spec</span></span>(<span>spec_nm: str, spec: dict) ‑> <a title="aql.aql_obj.AQLObject" href="aql_obj.html#aql.aql_obj.AQLObject">AQLObject</a></span>
-</code></dt>
-<dd>
-<div class="desc"><p>An API SPEC is dictionary with one or more of
-SPEC_NAME: SPEC_BODY</p></div>
-</dd>
-<dt id="aql.parse.parse_apis"><code class="name flex">
-<span>def <span class="ident">parse_apis</span></span>(<span>section: list) ‑> <a title="aql.aql_obj.AQLList" href="aql_obj.html#aql.aql_obj.AQLList">AQLList</a></span>
-</code></dt>
-<dd>
-<div class="desc"><p>An APIs section is a list of of zero or more API sections.</p></div>
-</dd>
 <dt id="aql.parse.parse_aql"><code class="name flex">
 <span>def <span class="ident">parse_aql</span></span>(<span>yaml_text: str) ‑> <a title="aql.aql_obj.AQLDict" href="aql_obj.html#aql.aql_obj.AQLDict">AQLDict</a></span>
 </code></dt>
 <dd>
 <div class="desc"><p>An AQL program consists of zero or more instances of:
 Section</p></div>
+</dd>
+<dt id="aql.parse.parse_before_queries"><code class="name flex">
+<span>def <span class="ident">parse_before_queries</span></span>(<span>section: dict) ‑> <a title="aql.aql_obj.AQLDict" href="aql_obj.html#aql.aql_obj.AQLDict">AQLDict</a></span>
+</code></dt>
+<dd>
+<div class="desc"><p>The before-queries section consists of either
+(1) None
+or
+(2) One or more of:
+FeatureName: FeatureBody</p></div>
 </dd>
 <dt id="aql.parse.parse_closed"><code class="name flex">
 <span>def <span class="ident">parse_closed</span></span>(<span>ti: str) ‑> <a title="aql.aql_obj.AQLDict" href="aql_obj.html#aql.aql_obj.AQLDict">AQLDict</a></span>
@@ -122,8 +113,8 @@ is merely a null value.</p></div>
 <span>def <span class="ident">parse_freq</span></span>(<span>nm: str, feature: str) ‑> <a title="aql.aql_obj.AQLDict" href="aql_obj.html#aql.aql_obj.AQLDict">AQLDict</a></span>
 </code></dt>
 <dd>
-<div class="desc"><p>The target frequency is
-"target": string</p></div>
+<div class="desc"><p>The frequency is
+"freq": STRING</p></div>
 </dd>
 <dt id="aql.parse.parse_func"><code class="name flex">
 <span>def <span class="ident">parse_func</span></span>(<span>ti: str) ‑> <a title="aql.aql_obj.AQLDict" href="aql_obj.html#aql.aql_obj.AQLDict">AQLDict</a></span>
@@ -173,8 +164,27 @@ INDEX_TRANS_NAME: INDEX_TRANS_BODY</p></div>
 <span>def <span class="ident">parse_origin</span></span>(<span>nm: str, feature: str) ‑> <a title="aql.aql_obj.AQLDict" href="aql_obj.html#aql.aql_obj.AQLDict">AQLDict</a></span>
 </code></dt>
 <dd>
-<div class="desc"><p>The target origin is
-"origin": string</p></div>
+<div class="desc"><p>The origin is
+"origin": STRING</p></div>
+</dd>
+<dt id="aql.parse.parse_queries"><code class="name flex">
+<span>def <span class="ident">parse_queries</span></span>(<span>section: list) ‑> <a title="aql.aql_obj.AQLList" href="aql_obj.html#aql.aql_obj.AQLList">AQLList</a></span>
+</code></dt>
+<dd>
+<div class="desc"><p>The Queries Section is a list of of zero or more Query Sections.</p></div>
+</dd>
+<dt id="aql.parse.parse_query_sec"><code class="name flex">
+<span>def <span class="ident">parse_query_sec</span></span>(<span>query_specs: dict) ‑> <a title="aql.aql_obj.AQLDict" href="aql_obj.html#aql.aql_obj.AQLDict">AQLDict</a></span>
+</code></dt>
+<dd>
+<div class="desc"><p>An Query Section is comprised of one or more Query Specifications</p></div>
+</dd>
+<dt id="aql.parse.parse_query_spec"><code class="name flex">
+<span>def <span class="ident">parse_query_spec</span></span>(<span>spec_nm: str, spec: dict) ‑> <a title="aql.aql_obj.AQLObject" href="aql_obj.html#aql.aql_obj.AQLObject">AQLObject</a></span>
+</code></dt>
+<dd>
+<div class="desc"><p>An Query Specification is dictionary with one or more of
+SPEC_NAME: SPEC_BODY</p></div>
 </dd>
 <dt id="aql.parse.parse_rename"><code class="name flex">
 <span>def <span class="ident">parse_rename</span></span>(<span>ti: str) ‑> <a title="aql.aql_obj.AQLDict" href="aql_obj.html#aql.aql_obj.AQLDict">AQLDict</a></span>
@@ -199,7 +209,7 @@ ROW_TIS_NAME: ROW_TIS_BODY</p></div>
 <span>def <span class="ident">parse_row_join</span></span>(<span>lst)</span>
 </code></dt>
 <dd>
-<div class="desc"><p>A row join section is a list of API_IDs.</p></div>
+<div class="desc"><p>A row join section is a list of QUERY_IDs.</p></div>
 </dd>
 <dt id="aql.parse.parse_row_joins"><code class="name flex">
 <span>def <span class="ident">parse_row_joins</span></span>(<span>section: list) ‑> <a title="aql.aql_obj.AQLList" href="aql_obj.html#aql.aql_obj.AQLList">AQLList</a></span>
@@ -224,19 +234,8 @@ SectionName: SectionBody</p></div>
 <span>def <span class="ident">parse_start</span></span>(<span>nm: str, feature: str) ‑> <a title="aql.aql_obj.AQLDict" href="aql_obj.html#aql.aql_obj.AQLDict">AQLDict</a></span>
 </code></dt>
 <dd>
-<div class="desc"><p>The target start is
-"start": string</p></div>
-</dd>
-<dt id="aql.parse.parse_target"><code class="name flex">
-<span>def <span class="ident">parse_target</span></span>(<span>section: dict) ‑> <a title="aql.aql_obj.AQLDict" href="aql_obj.html#aql.aql_obj.AQLDict">AQLDict</a></span>
-</code></dt>
-<dd>
-<div class="desc"><p>An AQL section consists of
-target:
-(1) None
-or
-(2) One or more of:
-FeatureName: FeatureBody</p></div>
+<div class="desc"><p>The start is
+"start": STRING</p></div>
 </dd>
 <dt id="aql.parse.parse_title"><code class="name flex">
 <span>def <span class="ident">parse_title</span></span>(<span>section: str) ‑> <a title="aql.aql_obj.AQLDict" href="aql_obj.html#aql.aql_obj.AQLDict">AQLDict</a></span>
@@ -267,15 +266,13 @@ FeatureName: FeatureBody</p></div>
 </ul>
 </li>
 <li><h3><a href="#header-functions">Functions</a></h3>
-<ul class="two-column">
+<ul class="">
 <li><code><a title="aql.parse.load_yaml" href="#aql.parse.load_yaml">load_yaml</a></code></li>
 <li><code><a title="aql.parse.main" href="#aql.parse.main">main</a></code></li>
 <li><code><a title="aql.parse.no_op" href="#aql.parse.no_op">no_op</a></code></li>
 <li><code><a title="aql.parse.parse_api_id" href="#aql.parse.parse_api_id">parse_api_id</a></code></li>
-<li><code><a title="aql.parse.parse_api_sec" href="#aql.parse.parse_api_sec">parse_api_sec</a></code></li>
-<li><code><a title="aql.parse.parse_api_spec" href="#aql.parse.parse_api_spec">parse_api_spec</a></code></li>
-<li><code><a title="aql.parse.parse_apis" href="#aql.parse.parse_apis">parse_apis</a></code></li>
 <li><code><a title="aql.parse.parse_aql" href="#aql.parse.parse_aql">parse_aql</a></code></li>
+<li><code><a title="aql.parse.parse_before_queries" href="#aql.parse.parse_before_queries">parse_before_queries</a></code></li>
 <li><code><a title="aql.parse.parse_closed" href="#aql.parse.parse_closed">parse_closed</a></code></li>
 <li><code><a title="aql.parse.parse_col_TIs" href="#aql.parse.parse_col_TIs">parse_col_TIs</a></code></li>
 <li><code><a title="aql.parse.parse_col_spec" href="#aql.parse.parse_col_spec">parse_col_spec</a></code></li>
@@ -291,6 +288,9 @@ FeatureName: FeatureBody</p></div>
 <li><code><a title="aql.parse.parse_label" href="#aql.parse.parse_label">parse_label</a></code></li>
 <li><code><a title="aql.parse.parse_name" href="#aql.parse.parse_name">parse_name</a></code></li>
 <li><code><a title="aql.parse.parse_origin" href="#aql.parse.parse_origin">parse_origin</a></code></li>
+<li><code><a title="aql.parse.parse_queries" href="#aql.parse.parse_queries">parse_queries</a></code></li>
+<li><code><a title="aql.parse.parse_query_sec" href="#aql.parse.parse_query_sec">parse_query_sec</a></code></li>
+<li><code><a title="aql.parse.parse_query_spec" href="#aql.parse.parse_query_spec">parse_query_spec</a></code></li>
 <li><code><a title="aql.parse.parse_rename" href="#aql.parse.parse_rename">parse_rename</a></code></li>
 <li><code><a title="aql.parse.parse_row_TIs" href="#aql.parse.parse_row_TIs">parse_row_TIs</a></code></li>
 <li><code><a title="aql.parse.parse_row_cond" href="#aql.parse.parse_row_cond">parse_row_cond</a></code></li>
@@ -299,7 +299,6 @@ FeatureName: FeatureBody</p></div>
 <li><code><a title="aql.parse.parse_row_spec" href="#aql.parse.parse_row_spec">parse_row_spec</a></code></li>
 <li><code><a title="aql.parse.parse_section" href="#aql.parse.parse_section">parse_section</a></code></li>
 <li><code><a title="aql.parse.parse_start" href="#aql.parse.parse_start">parse_start</a></code></li>
-<li><code><a title="aql.parse.parse_target" href="#aql.parse.parse_target">parse_target</a></code></li>
 <li><code><a title="aql.parse.parse_title" href="#aql.parse.parse_title">parse_title</a></code></li>
 <li><code><a title="aql.parse.parse_type" href="#aql.parse.parse_type">parse_type</a></code></li>
 </ul>
