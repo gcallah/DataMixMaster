@@ -410,7 +410,8 @@ def parse_join(section) -> AQLDict:
 
 
 SECTIONS = {
-    JOIN: parse_join,
+    APIS: parse_apis,
+    ROW_JOINS: parse_row_joins,
     TARGET: parse_target,
     CONSTS: parse_consts,
     TITLE: parse_title

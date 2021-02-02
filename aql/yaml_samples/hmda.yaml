@@ -2,14 +2,14 @@
 consts:
   &NO_CHANGE null
 
-join:
-  APIs:
-    - id: 40
-    - id: 41
-    - id: 42
-    - id: 43
-  rows:
-      - ["40", "41"]
-      - ["42", "43"]
+APIs:
+  - id: 40
+  - id: 41
+  - id: 42
+  - id: 43
+
+row_joins:
+    - ["40", "41"]
+    - ["42", "43"]
 
 title: "${states:TX} HMDA by Sex and Race"

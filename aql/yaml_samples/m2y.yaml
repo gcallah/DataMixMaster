@@ -6,11 +6,10 @@ consts:
 target:
   freq: 1YS
 
-join:
-  APIs:
-    - id: 0
-      cols:
-        - name: value
-          type: float64
-          func: mean
-    - id: 14
+APIs:
+  - id: 0
+    cols:
+      - name: value
+        type: float64
+        func: mean
+  - id: 14

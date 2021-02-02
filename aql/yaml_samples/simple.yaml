@@ -3,7 +3,6 @@
 consts:
   &NO_CHANGE null
 
-join:
-  APIs:
-    - "id": 5
-    - "id": 6
+APIs:
+  - "id": 5
+  - "id": 6
