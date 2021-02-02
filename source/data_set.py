@@ -3,7 +3,7 @@
 Defines the DataSet class.
 """
 import json
-from typing import List
+from typing import List, Union
 
 import pandas as pd
 
@@ -181,7 +181,7 @@ class DataSet(object):
         return cols[0]
 
     @classmethod
-    def from_api_call(cls, api_id: str):
+    def from_api_call(cls, api_id: Union[str, int]):
         """
         Call an API and return a DataSet from the response.
 

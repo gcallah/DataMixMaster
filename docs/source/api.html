@@ -32,7 +32,7 @@
 <h2 class="section-title" id="header-functions">Functions</h2>
 <dl>
 <dt id="source.api.call"><code class="name flex">
-<span>def <span class="ident">call</span></span>(<span>api_id: str) ‑> Tuple[dict, requests.models.Response]</span>
+<span>def <span class="ident">call</span></span>(<span>api_id: Union[str, int]) ‑> Tuple[dict, requests.models.Response]</span>
 </code></dt>
 <dd>
 <div class="desc"><p>Sends a request to the specified API.</p>
@@ -50,7 +50,7 @@
 </dl></div>
 </dd>
 <dt id="source.api.get_api"><code class="name flex">
-<span>def <span class="ident">get_api</span></span>(<span>api_id: str) ‑> dict</span>
+<span>def <span class="ident">get_api</span></span>(<span>api_id: Union[str, int]) ‑> dict</span>
 </code></dt>
 <dd>
 <div class="desc"><p>Get the API from the DB.</p>

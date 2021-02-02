@@ -6,7 +6,7 @@ import json
 from http.client import OK
 
 from propargs.propargs import get_prop
-from typing import Tuple
+from typing import Tuple, Union
 
 import requests
 from requests.models import Response
@@ -44,7 +44,7 @@ MOCK_RESP_DATA = {"observations": [
             ]}
 
 
-def call(api_id: str) -> Tuple[dict, Response]:
+def call(api_id: Union[str, int]) -> Tuple[dict, Response]:
     """Sends a request to the specified API.
 
     Parameters
@@ -64,7 +64,7 @@ def call(api_id: str) -> Tuple[dict, Response]:
     return api, _req(api)
 
 
-def get_api(api_id: str) -> dict:
+def get_api(api_id: Union[str, int]) -> dict:
     """
     Get the API from the DB.
 
@@ -78,7 +78,7 @@ def get_api(api_id: str) -> dict:
     api : dict
         The API object from the DB.
     """
-    api = get_APIs().get(api_id)
+    api = get_APIs().get(str(api_id))
 
     _validate_API(api, api_id)
 

@@ -8,7 +8,7 @@ from typing import Union, Optional
 
 import yaml
 
-from aql.aql_obj import AQLObject, AQLDict, AQLList
+from aql.aql_obj import AQLObject, AQLDict, AQLList, AQLSourceID
 from exceptions.exceptions import BadQueryError
 
 AQL_PROG = 'AQL program'
@@ -40,6 +40,8 @@ FORMAT = 'format'
 TITLE = 'title'
 ROW_JOINS = 'row_joins'
 ROW_JOIN = 'row_join'
+
+DEFAULT_PROG_EXEC_ORDER = [BEFORE_QUERIES, QUERIES, ROW_JOINS, TITLE]
 
 
 def load_yaml(yaml_str: str, **kwargs):
@@ -240,9 +242,9 @@ def parse_index(index_spec: dict) -> AQLDict:
 
 def parse_api_id(id_spec: str) -> AQLDict:
     """
-    The api id section is a map "id": <id>.
+    The api id is a map "id": string.
     """
-    return AQLDict(ID, {ID: AQLObject(id_spec)})
+    return AQLDict(ID, {ID: AQLSourceID(id_spec)})
 
 
 QUERY_SPECS = {
@@ -410,10 +412,10 @@ def parse_join(section) -> AQLDict:
 
 
 SECTIONS = {
+    CONSTS: parse_consts,
     BEFORE_QUERIES: parse_before_queries,
     QUERIES: parse_queries,
     ROW_JOINS: parse_row_joins,
-    CONSTS: parse_consts,
     TITLE: parse_title
 }
 
@@ -440,7 +442,8 @@ def parse_aql(yaml_text: str) -> AQLDict:
         dct[nm] = parse_section(nm, sec)
     return AQLDict(
         name=AQL_PROG,
-        dct=dct
+        dct=dct,
+        order=DEFAULT_PROG_EXEC_ORDER
     )
 
 

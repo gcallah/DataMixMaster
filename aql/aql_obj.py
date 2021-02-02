@@ -8,6 +8,8 @@ The AQL target language.
 import sys
 from typing import List
 
+from source.data_set import DataSet
+
 TAB_STOP = 4
 
 
@@ -28,8 +30,8 @@ class AQLObject:
     def pretty_print(self, indent=0):
         self._indent_print(indent)
 
-    def exec(self):
-        print("Exec'ing ", self.name)
+    def exec(self, **kwargs):
+        return self.name
 
 
 class AQLDict(AQLObject):
@@ -38,21 +40,21 @@ class AQLDict(AQLObject):
     """
     def __init__(self, name, dct, order=None):
         super().__init__(name)
-        self.components = dct
+        self.dct = dct
         self.order = order
 
-    def exec(self):
+    def exec(self, **kwargs) -> dict:
         print("Exec'ing ", self.name)
-        key_list = list(self.components.keys())
-        if self.order is not None:
-            key_list = self.order
-        for key in key_list:
-            self.components[key].exec()
+        keys = self.order or list(self.dct)
+        ret = kwargs.copy()
+        for key in keys:
+            ret[key] = self.dct[key].exec(**ret)
+        return ret
 
     def pretty_print(self, indent=0):
         self._indent_print(indent)
         indent += TAB_STOP
-        for comp in self.components.values():
+        for comp in self.dct.values():
             comp.pretty_print(indent)
 
 
@@ -65,16 +67,25 @@ class AQLList(AQLObject):
         super().__init__(name)
         self.lst = lst
 
-    def exec(self):
+    def exec(self) -> list:
         print("Exec'ing ", self.name)
+        ret = []
         for elm in self.lst:
-            elm.exec()
+            ret.append(elm.exec())
+        return ret
 
     def pretty_print(self, indent=0):
         self._indent_print(indent)
         indent += TAB_STOP
         for elm in self.lst:
             elm.pretty_print(indent)
+
+
+class AQLSourceID(AQLObject):
+
+    def exec(self) -> DataSet:
+        print("Exec'ing ", self.name)
+        return DataSet.from_api_call(self.name)
 
 
 def main():
