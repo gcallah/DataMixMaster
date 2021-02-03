@@ -8,6 +8,7 @@ The AQL target language.
 import sys
 from typing import List
 
+from aql.common import NAME
 from source.data_set import DataSet
 
 TAB_STOP = 4
@@ -91,7 +92,7 @@ class AQLList(AQLObject):
         print("Exec'ing ", self.name)
         ret = []
         for elm in self.lst:
-            ret.append(elm.exec())
+            ret.append(elm.exec(**kwargs))
         return ret
 
     def pretty_print(self, indent=0):
@@ -106,7 +107,7 @@ class AQLSourceID(AQLObject):
     Holds the ID of the API to call.
     """
 
-    def exec(self) -> DataSet:
+    def exec(self, **kwargs) -> DataSet:
         """
         Calls API and returns DataSet.
         """
@@ -139,7 +140,6 @@ class AQLRowSpec(AQLList):
         # ds = kwargs[ID]
         # ds = shift_index(self.name, ds)
         print(f"Filter rows.")
-        super().exec(**kwargs)
         # return ds
 
 
@@ -149,10 +149,41 @@ class AQLCond(AQLObject):
         print(f"Filter rows by condition: {self.name}")
 
 
-class ColNameTI(AQLObject):
+class NameColTI(AQLObject):
 
     def exec(self, **kwargs):
         print(f"Select column named {self.name}")
+
+
+class TypeColTI(AQLObject):
+    def exec(self, **kwargs):
+        print(f"Type-cast to {self.name}")
+
+
+class LabelColTI(AQLObject):
+    def exec(self, **kwargs):
+        print(f"Return value of 'label' for the resample instr to use later.")
+
+
+class ClosedColTI(AQLObject):
+    def exec(self, **kwargs):
+        print(f"Return value of 'closed' for the resample instr to use later.")
+
+
+class FuncColTI(AQLObject):
+    def exec(self, **kwargs):
+        print(f"Apply resample func {self.name} to DataSet.")
+
+
+class FormatColTI(AQLObject):
+    def exec(self, **kwargs):
+        print(f"Apply format {self.name} to DataSet")
+
+
+class RenameColTI(AQLObject):
+    def exec(self, **kwargs):
+        current_name = kwargs.get(NAME)
+        print(f"Rename DataSet col {current_name} to {self.name}")
 
 
 def main():
@@ -161,8 +192,9 @@ def main():
         return
     yaml_file = open(sys.argv[1], "r")
     yaml_text = yaml_file.read()
-    from aql.parse import parse_aql
+    from aql.parse.parse_prog import parse_aql
     aql = parse_aql(yaml_text)
+    print(f"{aql.pretty_print()=}")
     aql.exec()
 
 

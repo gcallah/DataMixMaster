@@ -155,7 +155,13 @@
 <li><a title="aql.aql_obj.AQLIndexShift" href="#aql.aql_obj.AQLIndexShift">AQLIndexShift</a></li>
 <li><a title="aql.aql_obj.AQLList" href="#aql.aql_obj.AQLList">AQLList</a></li>
 <li><a title="aql.aql_obj.AQLSourceID" href="#aql.aql_obj.AQLSourceID">AQLSourceID</a></li>
-<li><a title="aql.aql_obj.ColNameTI" href="#aql.aql_obj.ColNameTI">ColNameTI</a></li>
+<li><a title="aql.aql_obj.ClosedColTI" href="#aql.aql_obj.ClosedColTI">ClosedColTI</a></li>
+<li><a title="aql.aql_obj.FormatColTI" href="#aql.aql_obj.FormatColTI">FormatColTI</a></li>
+<li><a title="aql.aql_obj.FuncColTI" href="#aql.aql_obj.FuncColTI">FuncColTI</a></li>
+<li><a title="aql.aql_obj.LabelColTI" href="#aql.aql_obj.LabelColTI">LabelColTI</a></li>
+<li><a title="aql.aql_obj.NameColTI" href="#aql.aql_obj.NameColTI">NameColTI</a></li>
+<li><a title="aql.aql_obj.RenameColTI" href="#aql.aql_obj.RenameColTI">RenameColTI</a></li>
+<li><a title="aql.aql_obj.TypeColTI" href="#aql.aql_obj.TypeColTI">TypeColTI</a></li>
 </ul>
 <h3>Methods</h3>
 <dl>
@@ -207,15 +213,15 @@
 <h3>Methods</h3>
 <dl>
 <dt id="aql.aql_obj.AQLSourceID.exec"><code class="name flex">
-<span>def <span class="ident">exec</span></span>(<span>self) ‑> <a title="source.data_set.DataSet" href="../source/data_set.html#source.data_set.DataSet">DataSet</a></span>
+<span>def <span class="ident">exec</span></span>(<span>self, **kwargs) ‑> <a title="source.data_set.DataSet" href="../source/data_set.html#source.data_set.DataSet">DataSet</a></span>
 </code></dt>
 <dd>
 <div class="desc"><p>Calls API and returns DataSet.</p></div>
 </dd>
 </dl>
 </dd>
-<dt id="aql.aql_obj.ColNameTI"><code class="flex name class">
-<span>class <span class="ident">ColNameTI</span></span>
+<dt id="aql.aql_obj.ClosedColTI"><code class="flex name class">
+<span>class <span class="ident">ClosedColTI</span></span>
 <span>(</span><span>name)</span>
 </code></dt>
 <dd>
@@ -226,7 +232,87 @@
 </ul>
 <h3>Methods</h3>
 <dl>
-<dt id="aql.aql_obj.ColNameTI.exec"><code class="name flex">
+<dt id="aql.aql_obj.ClosedColTI.exec"><code class="name flex">
+<span>def <span class="ident">exec</span></span>(<span>self, **kwargs)</span>
+</code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+</dl>
+</dd>
+<dt id="aql.aql_obj.FormatColTI"><code class="flex name class">
+<span>class <span class="ident">FormatColTI</span></span>
+<span>(</span><span>name)</span>
+</code></dt>
+<dd>
+<div class="desc"><p>A simple AQLObject with no parts.</p></div>
+<h3>Ancestors</h3>
+<ul class="hlist">
+<li><a title="aql.aql_obj.AQLObject" href="#aql.aql_obj.AQLObject">AQLObject</a></li>
+</ul>
+<h3>Methods</h3>
+<dl>
+<dt id="aql.aql_obj.FormatColTI.exec"><code class="name flex">
+<span>def <span class="ident">exec</span></span>(<span>self, **kwargs)</span>
+</code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+</dl>
+</dd>
+<dt id="aql.aql_obj.FuncColTI"><code class="flex name class">
+<span>class <span class="ident">FuncColTI</span></span>
+<span>(</span><span>name)</span>
+</code></dt>
+<dd>
+<div class="desc"><p>A simple AQLObject with no parts.</p></div>
+<h3>Ancestors</h3>
+<ul class="hlist">
+<li><a title="aql.aql_obj.AQLObject" href="#aql.aql_obj.AQLObject">AQLObject</a></li>
+</ul>
+<h3>Methods</h3>
+<dl>
+<dt id="aql.aql_obj.FuncColTI.exec"><code class="name flex">
+<span>def <span class="ident">exec</span></span>(<span>self, **kwargs)</span>
+</code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+</dl>
+</dd>
+<dt id="aql.aql_obj.LabelColTI"><code class="flex name class">
+<span>class <span class="ident">LabelColTI</span></span>
+<span>(</span><span>name)</span>
+</code></dt>
+<dd>
+<div class="desc"><p>A simple AQLObject with no parts.</p></div>
+<h3>Ancestors</h3>
+<ul class="hlist">
+<li><a title="aql.aql_obj.AQLObject" href="#aql.aql_obj.AQLObject">AQLObject</a></li>
+</ul>
+<h3>Methods</h3>
+<dl>
+<dt id="aql.aql_obj.LabelColTI.exec"><code class="name flex">
+<span>def <span class="ident">exec</span></span>(<span>self, **kwargs)</span>
+</code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+</dl>
+</dd>
+<dt id="aql.aql_obj.NameColTI"><code class="flex name class">
+<span>class <span class="ident">NameColTI</span></span>
+<span>(</span><span>name)</span>
+</code></dt>
+<dd>
+<div class="desc"><p>A simple AQLObject with no parts.</p></div>
+<h3>Ancestors</h3>
+<ul class="hlist">
+<li><a title="aql.aql_obj.AQLObject" href="#aql.aql_obj.AQLObject">AQLObject</a></li>
+</ul>
+<h3>Methods</h3>
+<dl>
+<dt id="aql.aql_obj.NameColTI.exec"><code class="name flex">
 <span>def <span class="ident">exec</span></span>(<span>self, **kwargs)</span>
 </code></dt>
 <dd>
@@ -250,6 +336,46 @@ the dict.</p></div>
 <h3>Methods</h3>
 <dl>
 <dt id="aql.aql_obj.OrderedAQLDict.exec"><code class="name flex">
+<span>def <span class="ident">exec</span></span>(<span>self, **kwargs)</span>
+</code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+</dl>
+</dd>
+<dt id="aql.aql_obj.RenameColTI"><code class="flex name class">
+<span>class <span class="ident">RenameColTI</span></span>
+<span>(</span><span>name)</span>
+</code></dt>
+<dd>
+<div class="desc"><p>A simple AQLObject with no parts.</p></div>
+<h3>Ancestors</h3>
+<ul class="hlist">
+<li><a title="aql.aql_obj.AQLObject" href="#aql.aql_obj.AQLObject">AQLObject</a></li>
+</ul>
+<h3>Methods</h3>
+<dl>
+<dt id="aql.aql_obj.RenameColTI.exec"><code class="name flex">
+<span>def <span class="ident">exec</span></span>(<span>self, **kwargs)</span>
+</code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+</dl>
+</dd>
+<dt id="aql.aql_obj.TypeColTI"><code class="flex name class">
+<span>class <span class="ident">TypeColTI</span></span>
+<span>(</span><span>name)</span>
+</code></dt>
+<dd>
+<div class="desc"><p>A simple AQLObject with no parts.</p></div>
+<h3>Ancestors</h3>
+<ul class="hlist">
+<li><a title="aql.aql_obj.AQLObject" href="#aql.aql_obj.AQLObject">AQLObject</a></li>
+</ul>
+<h3>Methods</h3>
+<dl>
+<dt id="aql.aql_obj.TypeColTI.exec"><code class="name flex">
 <span>def <span class="ident">exec</span></span>(<span>self, **kwargs)</span>
 </code></dt>
 <dd>
@@ -324,15 +450,51 @@ the dict.</p></div>
 </ul>
 </li>
 <li>
-<h4><code><a title="aql.aql_obj.ColNameTI" href="#aql.aql_obj.ColNameTI">ColNameTI</a></code></h4>
+<h4><code><a title="aql.aql_obj.ClosedColTI" href="#aql.aql_obj.ClosedColTI">ClosedColTI</a></code></h4>
 <ul class="">
-<li><code><a title="aql.aql_obj.ColNameTI.exec" href="#aql.aql_obj.ColNameTI.exec">exec</a></code></li>
+<li><code><a title="aql.aql_obj.ClosedColTI.exec" href="#aql.aql_obj.ClosedColTI.exec">exec</a></code></li>
+</ul>
+</li>
+<li>
+<h4><code><a title="aql.aql_obj.FormatColTI" href="#aql.aql_obj.FormatColTI">FormatColTI</a></code></h4>
+<ul class="">
+<li><code><a title="aql.aql_obj.FormatColTI.exec" href="#aql.aql_obj.FormatColTI.exec">exec</a></code></li>
+</ul>
+</li>
+<li>
+<h4><code><a title="aql.aql_obj.FuncColTI" href="#aql.aql_obj.FuncColTI">FuncColTI</a></code></h4>
+<ul class="">
+<li><code><a title="aql.aql_obj.FuncColTI.exec" href="#aql.aql_obj.FuncColTI.exec">exec</a></code></li>
+</ul>
+</li>
+<li>
+<h4><code><a title="aql.aql_obj.LabelColTI" href="#aql.aql_obj.LabelColTI">LabelColTI</a></code></h4>
+<ul class="">
+<li><code><a title="aql.aql_obj.LabelColTI.exec" href="#aql.aql_obj.LabelColTI.exec">exec</a></code></li>
+</ul>
+</li>
+<li>
+<h4><code><a title="aql.aql_obj.NameColTI" href="#aql.aql_obj.NameColTI">NameColTI</a></code></h4>
+<ul class="">
+<li><code><a title="aql.aql_obj.NameColTI.exec" href="#aql.aql_obj.NameColTI.exec">exec</a></code></li>
 </ul>
 </li>
 <li>
 <h4><code><a title="aql.aql_obj.OrderedAQLDict" href="#aql.aql_obj.OrderedAQLDict">OrderedAQLDict</a></code></h4>
 <ul class="">
 <li><code><a title="aql.aql_obj.OrderedAQLDict.exec" href="#aql.aql_obj.OrderedAQLDict.exec">exec</a></code></li>
+</ul>
+</li>
+<li>
+<h4><code><a title="aql.aql_obj.RenameColTI" href="#aql.aql_obj.RenameColTI">RenameColTI</a></code></h4>
+<ul class="">
+<li><code><a title="aql.aql_obj.RenameColTI.exec" href="#aql.aql_obj.RenameColTI.exec">exec</a></code></li>
+</ul>
+</li>
+<li>
+<h4><code><a title="aql.aql_obj.TypeColTI" href="#aql.aql_obj.TypeColTI">TypeColTI</a></code></h4>
+<ul class="">
+<li><code><a title="aql.aql_obj.TypeColTI.exec" href="#aql.aql_obj.TypeColTI.exec">exec</a></code></li>
 </ul>
 </li>
 </ul>

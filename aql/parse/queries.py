@@ -6,7 +6,8 @@ Module for parsing the queries section of an AQL query.
 
 from aql.aql_obj import (
     AQLList, AQLObject, OrderedAQLDict, AQLDict,
-    AQLSourceID, AQLIndexShift, AQLRowSpec, AQLCond, ColNameTI
+    AQLSourceID, AQLIndexShift, AQLRowSpec, AQLCond, NameColTI, TypeColTI,
+    FuncColTI, ClosedColTI, LabelColTI, FormatColTI, RenameColTI
 )
 from aql.common import (
     COLS, ROWS, INDEX, QUERIES, QUERY, ID, NAME, TYPE, FUNC,
@@ -24,49 +25,49 @@ def parse_name(ti: str) -> AQLDict:
     """
     A name TI is a string.
     """
-    return AQLDict(NAME, {NAME: ColNameTI(ti)})
+    return AQLDict(NAME, {NAME: NameColTI(ti)})
 
 
 def parse_type(ti: str) -> AQLDict:
     """
     A type TI is a string.
     """
-    return AQLDict(TYPE, {TYPE: AQLObject(ti)})
+    return AQLDict(TYPE, {TYPE: TypeColTI(ti)})
 
 
 def parse_func(ti: str) -> AQLDict:
     """
     A func TI is a string.
     """
-    return AQLDict(FUNC, {FUNC: AQLObject(ti)})
+    return AQLDict(FUNC, {FUNC: FuncColTI(ti)})
 
 
 def parse_closed(ti: str) -> AQLDict:
     """
     A closed TI is a string.
     """
-    return AQLDict(CLOSED, {CLOSED: AQLObject(ti)})
+    return AQLDict(CLOSED, {CLOSED: ClosedColTI(ti)})
 
 
 def parse_label(ti: str) -> AQLDict:
     """
     A label TI is a string.
     """
-    return AQLDict(LABEL, {LABEL: AQLObject(ti)})
+    return AQLDict(LABEL, {LABEL: LabelColTI(ti)})
 
 
 def parse_format(ti: str) -> AQLDict:
     """
     A format TI is a string.
     """
-    return AQLDict(FORMAT, {FORMAT: AQLObject(ti)})
+    return AQLDict(FORMAT, {FORMAT: FormatColTI(ti)})
 
 
 def parse_rename(ti: str) -> AQLDict:
     """
     A rename TI is a string.
     """
-    return AQLDict(RENAME, {RENAME: AQLObject(ti)})
+    return AQLDict(RENAME, {RENAME: RenameColTI(ti)})
 
 
 COL_TIS = {
