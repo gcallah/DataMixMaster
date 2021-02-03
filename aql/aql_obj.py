@@ -106,13 +106,53 @@ class AQLSourceID(AQLObject):
     Holds the ID of the API to call.
     """
 
-    def exec(self):
+    def exec(self) -> DataSet:
         """
         Calls API and returns DataSet.
         """
         print(f"Exec'ing {self.__class__.__name__}. "
               f"Returning the DataSet for API={self.name}")
-        return DataSet.from_api_call(self.name)
+        ds = DataSet.from_api_call(self.name)
+        return ds
+
+
+class AQLIndexShift(AQLObject):
+
+    def exec(self, **kwargs):
+        """
+        Shifts a DataSet's index.
+        """
+        # from aql.parse import ID
+        # ds = kwargs[ID]
+        # ds = shift_index(self.name, ds)
+        print(f"Shift DataSet index.")
+        # return ds
+
+
+class AQLRowSpec(AQLList):
+    """
+    A list of criteria to filter out a DataSet's rows.
+    """
+
+    def exec(self, **kwargs):
+        # from aql.parse import ID
+        # ds = kwargs[ID]
+        # ds = shift_index(self.name, ds)
+        print(f"Filter rows.")
+        super().exec(**kwargs)
+        # return ds
+
+
+class AQLCond(AQLObject):
+
+    def exec(self, **kwargs):
+        print(f"Filter rows by condition: {self.name}")
+
+
+class ColNameTI(AQLObject):
+
+    def exec(self, **kwargs):
+        print(f"Select column named {self.name}")
 
 
 def main():

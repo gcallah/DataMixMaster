@@ -10,7 +10,7 @@ import yaml
 
 from aql.aql_obj import (
     AQLObject, AQLDict, AQLList, AQLSourceID,
-    OrderedAQLDict
+    OrderedAQLDict, AQLIndexShift, AQLCond, AQLRowSpec, ColNameTI
 )
 from exceptions.exceptions import BadQueryError
 
@@ -43,8 +43,6 @@ FORMAT = 'format'
 TITLE = 'title'
 ROW_JOINS = 'row_joins'
 ROW_JOIN = 'row_join'
-
-DEFAULT_PROG_EXEC_ORDER = [BEFORE_QUERIES, QUERIES, ROW_JOINS, TITLE]
 
 
 def load_yaml(yaml_str: str, **kwargs):
@@ -96,7 +94,7 @@ def parse_name(ti: str) -> AQLDict:
     """
     A name TI is a string.
     """
-    return AQLDict(NAME, {NAME: AQLObject(ti)})
+    return AQLDict(NAME, {NAME: ColNameTI(ti)})
 
 
 def parse_type(ti: str) -> AQLDict:
@@ -182,7 +180,7 @@ def parse_row_cond(ti: str) -> AQLDict:
     A row condition is a string.
     """
     print("In cond")
-    return AQLDict(COND, {COND: AQLObject(ti)})
+    return AQLDict(COND, {COND: AQLCond(ti)})
 
 
 ROW_TIS = {
@@ -212,7 +210,7 @@ def parse_row_spec(row_spec: list) -> AQLList:
     lst = []
     for elm in row_spec:
         lst.append(parse_row_TIs(elm))
-    return AQLList(ROWS, lst)
+    return AQLRowSpec(ROWS, lst)
 
 
 def parse_index_shift(ti: str) -> AQLDict:
@@ -220,7 +218,7 @@ def parse_index_shift(ti: str) -> AQLDict:
     An index shift is a string.
     """
     print(f"In parse_shift {ti}")
-    return AQLDict(SHIFT, {SHIFT: AQLObject(ti)})
+    return AQLDict(SHIFT, {SHIFT: AQLIndexShift(ti)})
 
 
 INDEX_TIS = {
@@ -250,11 +248,13 @@ def parse_api_id(id_spec: str) -> AQLDict:
     return AQLDict(ID, {ID: AQLSourceID(id_spec)})
 
 
+DEF_QUERY_SPEC_ORDER = [ID, INDEX, ROWS, COLS]
+
 QUERY_SPECS = {
-    COLS: parse_col_spec,
-    ROWS: parse_row_spec,
+    ID: parse_api_id,
     INDEX: parse_index,
-    ID: parse_api_id
+    ROWS: parse_row_spec,
+    COLS: parse_col_spec,
 }
 
 
@@ -280,7 +280,7 @@ def parse_query_sec(query_specs: dict) -> AQLDict:
     dct = dict()
     for spec_nm, spec in query_specs.items():
         dct[spec_nm] = parse_query_spec(spec_nm, spec)
-    return AQLDict(QUERY, dct)
+    return OrderedAQLDict(QUERY, dct, order=DEF_QUERY_SPEC_ORDER)
 
 
 def parse_queries(section: list) -> AQLList:
@@ -413,6 +413,8 @@ def parse_join(section) -> AQLDict:
         dct[nm] = parse_join_instr(nm, feature)
     return AQLDict(JOIN, dct)
 
+
+DEFAULT_PROG_EXEC_ORDER = [BEFORE_QUERIES, QUERIES, ROW_JOINS, TITLE]
 
 SECTIONS = {
     CONSTS: parse_consts,
