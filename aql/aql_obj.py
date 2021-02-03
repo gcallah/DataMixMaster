@@ -36,19 +36,18 @@ class AQLObject:
 
 class AQLDict(AQLObject):
     """
-    An dict AQLObject.
+    An dict AQLObject. Each value executes independently of the rest.
     """
-    def __init__(self, name, dct, order=None):
+
+    def __init__(self, name, dct):
         super().__init__(name)
         self.dct = dct
-        self.order = order
 
     def exec(self, **kwargs) -> dict:
         print("Exec'ing ", self.name)
-        keys = self.order or list(self.dct)
-        ret = kwargs.copy()
-        for key in keys:
-            ret[key] = self.dct[key].exec(**ret)
+        ret = dict()
+        for key in self.dct:
+            ret[key] = self.dct[key].exec(**kwargs)
         return ret
 
     def pretty_print(self, indent=0):
@@ -56,6 +55,27 @@ class AQLDict(AQLObject):
         indent += TAB_STOP
         for comp in self.dct.values():
             comp.pretty_print(indent)
+
+
+class OrderedAQLDict(AQLDict):
+    """
+    An dict AQLObject. Each value in the dict executes in a specific order. The
+    return of each execution is used in the input for the next executable in
+    the dict.
+    """
+
+    def __init__(self, name, dct, order):
+        super().__init__(name, dct)
+        self.dct = dct
+        self.order = order
+
+    def exec(self, **kwargs):
+        keys = [k for k in self.order if k in self.dct]
+        print(f"Exec'ing {self.name} in this order: {keys}")
+        ret = kwargs.copy()
+        for key in keys:
+            ret[key] = self.dct[key].exec(**ret)
+        return ret
 
 
 class AQLList(AQLObject):
@@ -67,7 +87,7 @@ class AQLList(AQLObject):
         super().__init__(name)
         self.lst = lst
 
-    def exec(self) -> list:
+    def exec(self, **kwargs) -> list:
         print("Exec'ing ", self.name)
         ret = []
         for elm in self.lst:
@@ -82,9 +102,16 @@ class AQLList(AQLObject):
 
 
 class AQLSourceID(AQLObject):
+    """
+    Holds the ID of the API to call.
+    """
 
-    def exec(self) -> DataSet:
-        print("Exec'ing ", self.name)
+    def exec(self):
+        """
+        Calls API and returns DataSet.
+        """
+        print(f"Exec'ing {self.__class__.__name__}. "
+              f"Returning the DataSet for API={self.name}")
         return DataSet.from_api_call(self.name)
 
 

@@ -8,7 +8,10 @@ from typing import Union, Optional
 
 import yaml
 
-from aql.aql_obj import AQLObject, AQLDict, AQLList, AQLSourceID
+from aql.aql_obj import (
+    AQLObject, AQLDict, AQLList, AQLSourceID,
+    OrderedAQLDict
+)
 from exceptions.exceptions import BadQueryError
 
 AQL_PROG = 'AQL program'
@@ -440,7 +443,7 @@ def parse_aql(yaml_text: str) -> AQLDict:
     dct = dict()
     for nm, sec in yaml_prog.items():
         dct[nm] = parse_section(nm, sec)
-    return AQLDict(
+    return OrderedAQLDict(
         name=AQL_PROG,
         dct=dct,
         order=DEFAULT_PROG_EXEC_ORDER
