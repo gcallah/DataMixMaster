@@ -31,6 +31,22 @@
 <section>
 <h2 class="section-title" id="header-functions">Functions</h2>
 <dl>
+<dt id="aql.parse.join.parse_join_queries"><code class="name flex">
+<span>def <span class="ident">parse_join_queries</span></span>(<span>section: dict)</span>
+</code></dt>
+<dd>
+<div class="desc"><p>A join query is
+"join-queries"
+followed by one or more
+JOIN_SPEC_NM: JOIN_SPEC</p></div>
+</dd>
+<dt id="aql.parse.join.parse_join_spec"><code class="name flex">
+<span>def <span class="ident">parse_join_spec</span></span>(<span>nm: str, spec)</span>
+</code></dt>
+<dd>
+<div class="desc"><p>A join spec is
+JOIN_SPEC_NM: JOIN_SPEC</p></div>
+</dd>
 <dt id="aql.parse.join.parse_row_join"><code class="name flex">
 <span>def <span class="ident">parse_row_join</span></span>(<span>lst)</span>
 </code></dt>
@@ -38,7 +54,7 @@
 <div class="desc"><p>A row join section is a list of QUERY_IDs.</p></div>
 </dd>
 <dt id="aql.parse.join.parse_row_joins"><code class="name flex">
-<span>def <span class="ident">parse_row_joins</span></span>(<span>section: list) ‑> <a title="aql.aql_obj.AQLList" href="../aql_obj.html#aql.aql_obj.AQLList">AQLList</a></span>
+<span>def <span class="ident">parse_row_joins</span></span>(<span>spec: list) ‑> <a title="aql.aql_obj.AQLList" href="../aql_obj.html#aql.aql_obj.AQLList">AQLList</a></span>
 </code></dt>
 <dd>
 <div class="desc"><p>A row joins section is a list of "row join"s.</p></div>
@@ -61,6 +77,8 @@
 </li>
 <li><h3><a href="#header-functions">Functions</a></h3>
 <ul class="">
+<li><code><a title="aql.parse.join.parse_join_queries" href="#aql.parse.join.parse_join_queries">parse_join_queries</a></code></li>
+<li><code><a title="aql.parse.join.parse_join_spec" href="#aql.parse.join.parse_join_spec">parse_join_spec</a></code></li>
 <li><code><a title="aql.parse.join.parse_row_join" href="#aql.parse.join.parse_row_join">parse_row_join</a></code></li>
 <li><code><a title="aql.parse.join.parse_row_joins" href="#aql.parse.join.parse_row_joins">parse_row_joins</a></code></li>
 </ul>

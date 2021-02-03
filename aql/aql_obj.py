@@ -8,7 +8,7 @@ The AQL target language.
 import sys
 from typing import List
 
-from aql.common import NAME
+from aql.common import NAME, JOIN_QUERIES
 from source.data_set import DataSet
 
 TAB_STOP = 4
@@ -102,6 +102,24 @@ class AQLList(AQLObject):
             elm.pretty_print(indent)
 
 
+class AQLProg(OrderedAQLDict):
+
+    def __init__(self, name, dct, order):
+        super().__init__(name, dct, order)
+        if JOIN_QUERIES not in self.dct:
+            from aql.parse.join import DEF_JOIN_QUERIES_ORD
+            self.dct[JOIN_QUERIES] = AQLJoin(JOIN_QUERIES,
+                                             dct=dict(),
+                                             order=DEF_JOIN_QUERIES_ORD)
+
+
+class AQLJoin(OrderedAQLDict):
+
+    def exec(self, **kwargs):
+        super().exec(**kwargs)
+        print("join cols")
+
+
 class AQLSourceID(AQLObject):
     """
     Holds the ID of the API to call.
@@ -144,13 +162,11 @@ class AQLRowSpec(AQLList):
 
 
 class AQLCond(AQLObject):
-
     def exec(self, **kwargs):
         print(f"Filter rows by condition: {self.name}")
 
 
 class NameColTI(AQLObject):
-
     def exec(self, **kwargs):
         print(f"Select column named {self.name}")
 

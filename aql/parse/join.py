@@ -4,22 +4,62 @@
 Module for parsing the join section of an AQL query.
 """
 
-from aql.aql_obj import AQLList, AQLObject
-from aql.common import ROWS, ROW_JOINS, ROW_JOIN
+from aql.aql_obj import AQLList, AQLObject, AQLJoin
+from aql.common import ROW_JOINS, ROW_JOIN, JOIN_QUERIES
+from exceptions.exceptions import BadQueryError
+
+DEF_JOIN_QUERIES_ORD = [ROW_JOINS]
 
 
 def parse_row_join(lst):
     """
     A row join section is a list of QUERY_IDs.
     """
+    print("In parse_row_join")
     return AQLList(ROW_JOIN, [AQLObject(o) for o in lst])
 
 
-def parse_row_joins(section: list) -> AQLList:
+def parse_row_joins(spec: list) -> AQLList:
     """
     A row joins section is a list of "row join"s.
     """
+    print("In parse_row_joins")
     lst = []
-    for elm in section:
+    for elm in spec:
         lst.append(parse_row_join(elm))
     return AQLList(ROW_JOINS, lst)
+
+
+JOIN_SPECS = {
+    ROW_JOINS: parse_row_joins
+}
+
+
+def parse_join_spec(nm: str, spec):
+    """
+    A join spec is
+        JOIN_SPEC_NM: JOIN_SPEC
+    """
+    if nm not in JOIN_SPECS:
+        raise BadQueryError(f"Unknown join spec name: {nm}")
+    return JOIN_SPECS[nm](spec)
+
+
+def parse_join_queries(section: dict):
+    """
+    A join query is
+        "join-queries"
+    followed by one or more
+        JOIN_SPEC_NM: JOIN_SPEC
+    """
+    print("In parse_join_queries")
+    if not section:
+        raise BadQueryError("")
+    dct = dict()
+    for nm, spec in section.items():
+        dct[nm] = parse_join_spec(nm, spec)
+    return AQLJoin(
+        JOIN_QUERIES,
+        dct=dct,
+        order=DEF_JOIN_QUERIES_ORD
+    )

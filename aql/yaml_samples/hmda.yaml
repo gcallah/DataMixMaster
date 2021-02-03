@@ -8,8 +8,9 @@ queries:
   - id: 42
   - id: 43
 
-row_joins:
-    - ["40", "41"]
-    - ["42", "43"]
+join-queries:
+  row_joins:
+      - ["40", "41"]
+      - ["42", "43"]
 
 title: "${states:TX} HMDA by Sex and Race"

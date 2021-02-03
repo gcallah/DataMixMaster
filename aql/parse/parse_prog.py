@@ -12,11 +12,11 @@ from aql.aql_obj import (
     AQLObject, AQLDict, OrderedAQLDict
 )
 from aql.common import (
-    AQL_PROG, BEFORE_QUERIES, QUERIES, CONSTS, TITLE, ROW_JOINS
+    AQL_PROG, BEFORE_QUERIES, QUERIES, CONSTS, TITLE, ROW_JOINS, JOIN_QUERIES
 )
 from aql.parse.before_queries import parse_before_queries
 from aql.parse.consts import parse_consts
-from aql.parse.join import parse_row_joins
+from aql.parse.join import parse_join_queries
 from aql.parse.load_yaml import load_yaml
 from aql.parse.queries import parse_queries
 from exceptions.exceptions import BadQueryError
@@ -35,7 +35,7 @@ SECTIONS = {
     CONSTS: parse_consts,
     BEFORE_QUERIES: parse_before_queries,
     QUERIES: parse_queries,
-    ROW_JOINS: parse_row_joins,
+    JOIN_QUERIES: parse_join_queries,
     TITLE: parse_title
 }
 
