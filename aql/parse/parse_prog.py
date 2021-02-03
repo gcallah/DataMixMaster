@@ -9,7 +9,7 @@ Module for parsing a string representation of an AQL query.
 import sys
 
 from aql.aql_obj import (
-    AQLObject, AQLDict, OrderedAQLDict
+    AQLObject, AQLDict, AQLProg
 )
 from aql.common import (
     AQL_PROG, BEFORE_QUERIES, QUERIES, CONSTS, ROW_JOINS, JOIN_QUERIES,
@@ -23,7 +23,7 @@ from aql.parse.post_join import parse_post_join
 from aql.parse.queries import parse_queries
 from exceptions.exceptions import BadQueryError
 
-DEFAULT_PROG_EXEC_ORDER = [BEFORE_QUERIES, QUERIES, ROW_JOINS, POST_JOIN]
+DEF_PROG_EXEC_ORD = [BEFORE_QUERIES, QUERIES, ROW_JOINS, POST_JOIN]
 
 SECTIONS = {
     CONSTS: parse_consts,
@@ -54,10 +54,10 @@ def parse_aql(yaml_text: str) -> AQLDict:
     dct = dict()
     for nm, sec in yaml_prog.items():
         dct[nm] = parse_section(nm, sec)
-    return OrderedAQLDict(
+    return AQLProg(
         name=AQL_PROG,
         dct=dct,
-        order=DEFAULT_PROG_EXEC_ORDER
+        order=DEF_PROG_EXEC_ORD
     )
 
 

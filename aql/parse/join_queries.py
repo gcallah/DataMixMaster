@@ -8,8 +8,6 @@ from aql.aql_obj import AQLList, AQLObject, AQLJoin
 from aql.common import ROW_JOINS, ROW_JOIN, JOIN_QUERIES
 from exceptions.exceptions import BadQueryError
 
-DEF_JOIN_QUERIES_ORD = [ROW_JOINS]
-
 
 def parse_row_join(lst):
     """
@@ -29,6 +27,8 @@ def parse_row_joins(spec: list) -> AQLList:
         lst.append(parse_row_join(elm))
     return AQLList(ROW_JOINS, lst)
 
+
+DEF_JOIN_QUERIES_ORD = [ROW_JOINS]
 
 JOIN_SPECS = {
     ROW_JOINS: parse_row_joins

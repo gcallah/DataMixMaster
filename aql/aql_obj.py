@@ -10,6 +10,7 @@ from typing import List
 
 from aql.common import NAME, JOIN_QUERIES
 from source.data_set import DataSet
+from source.join_cols import join_cols
 
 TAB_STOP = 4
 
@@ -103,6 +104,9 @@ class AQLList(AQLObject):
 
 
 class AQLProg(OrderedAQLDict):
+    """
+    Root of program tree.
+    """
 
     def __init__(self, name, dct, order):
         super().__init__(name, dct, order)
@@ -114,6 +118,9 @@ class AQLProg(OrderedAQLDict):
 
 
 class AQLJoin(OrderedAQLDict):
+    """
+    Holds join instructions.
+    """
 
     def exec(self, **kwargs):
         super().exec(**kwargs)
@@ -136,6 +143,9 @@ class AQLSourceID(AQLObject):
 
 
 class AQLIndexShift(AQLObject):
+    """
+    Holds index shift value.
+    """
 
     def exec(self, **kwargs):
         """
@@ -157,47 +167,108 @@ class AQLRowSpec(AQLList):
         # from aql.parse import ID
         # ds = kwargs[ID]
         # ds = shift_index(self.name, ds)
+        super().exec(**kwargs)
         print(f"Filter rows.")
         # return ds
 
 
-class AQLCond(AQLObject):
+class AQLRowCond(AQLObject):
+    """
+    Holds row filter condition.
+    """
+
     def exec(self, **kwargs):
+        """
+        Filters rows by condition.
+        """
         print(f"Filter rows by condition: {self.name}")
 
 
-class NameColTI(AQLObject):
+class AQLColSpec(AQLList):
+    """
+    Holds a list of Column Transformation Instructions.
+    """
+
     def exec(self, **kwargs):
+        """
+        Transforms columns one-by-one then joins them.
+        """
+        print("Transform each column separately.")
+        cols = super().exec(**kwargs)
+        print("Join transformed columns.")
+        # return join_cols(cols)
+
+
+class NameColTI(AQLObject):
+    """
+    Holds a column name.
+    """
+
+    def exec(self, **kwargs):
+        """
+        Picks a column out by name.
+        """
         print(f"Select column named {self.name}")
+        return self.name
 
 
 class TypeColTI(AQLObject):
+    """
+    Holds a type for type-casting
+    """
     def exec(self, **kwargs):
+        """
+        Type-casts a DataSet column.
+        """
         print(f"Type-cast to {self.name}")
 
 
 class LabelColTI(AQLObject):
+    """
+    Holds value for "label" instruction. Used by resample function.
+    """
     def exec(self, **kwargs):
         print(f"Return value of 'label' for the resample instr to use later.")
 
 
 class ClosedColTI(AQLObject):
+    """
+    Holds value for "closed" instruction. Used by resample function.
+    """
     def exec(self, **kwargs):
         print(f"Return value of 'closed' for the resample instr to use later.")
 
 
 class FuncColTI(AQLObject):
+    """
+    Holds name of func that will resample a DataSet.
+    """
     def exec(self, **kwargs):
+        """
+        Resamples a DataSet column.
+        """
         print(f"Apply resample func {self.name} to DataSet.")
 
 
 class FormatColTI(AQLObject):
+    """
+    Holds name of string format to apply to a DataSet.
+    """
     def exec(self, **kwargs):
+        """
+        Applies string format to a DataSet column.
+        """
         print(f"Apply format {self.name} to DataSet")
 
 
 class RenameColTI(AQLObject):
+    """
+    Holds the name a DataSet's column should be transformed into.
+    """
     def exec(self, **kwargs):
+        """
+        Rename a DataSet's column.
+        """
         current_name = kwargs.get(NAME)
         print(f"Rename DataSet col {current_name} to {self.name}")
 
@@ -210,7 +281,7 @@ def main():
     yaml_text = yaml_file.read()
     from aql.parse.parse_prog import parse_aql
     aql = parse_aql(yaml_text)
-    print(f"{aql.pretty_print()=}")
+    aql.pretty_print()
     aql.exec()
 
 

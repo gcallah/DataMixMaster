@@ -42,23 +42,24 @@
 <section>
 <h2 class="section-title" id="header-classes">Classes</h2>
 <dl>
-<dt id="aql.aql_obj.AQLCond"><code class="flex name class">
-<span>class <span class="ident">AQLCond</span></span>
-<span>(</span><span>name)</span>
+<dt id="aql.aql_obj.AQLColSpec"><code class="flex name class">
+<span>class <span class="ident">AQLColSpec</span></span>
+<span>(</span><span>name: str, lst: List[<a title="aql.aql_obj.AQLObject" href="#aql.aql_obj.AQLObject">AQLObject</a>])</span>
 </code></dt>
 <dd>
-<div class="desc"><p>A simple AQLObject with no parts.</p></div>
+<div class="desc"><p>Holds a list of Column Transformation Instructions.</p></div>
 <h3>Ancestors</h3>
 <ul class="hlist">
+<li><a title="aql.aql_obj.AQLList" href="#aql.aql_obj.AQLList">AQLList</a></li>
 <li><a title="aql.aql_obj.AQLObject" href="#aql.aql_obj.AQLObject">AQLObject</a></li>
 </ul>
 <h3>Methods</h3>
 <dl>
-<dt id="aql.aql_obj.AQLCond.exec"><code class="name flex">
+<dt id="aql.aql_obj.AQLColSpec.exec"><code class="name flex">
 <span>def <span class="ident">exec</span></span>(<span>self, **kwargs)</span>
 </code></dt>
 <dd>
-<div class="desc"></div>
+<div class="desc"><p>Transforms columns one-by-one then joins them.</p></div>
 </dd>
 </dl>
 </dd>
@@ -97,7 +98,7 @@
 <span>(</span><span>name)</span>
 </code></dt>
 <dd>
-<div class="desc"><p>A simple AQLObject with no parts.</p></div>
+<div class="desc"><p>Holds index shift value.</p></div>
 <h3>Ancestors</h3>
 <ul class="hlist">
 <li><a title="aql.aql_obj.AQLObject" href="#aql.aql_obj.AQLObject">AQLObject</a></li>
@@ -117,9 +118,7 @@
 <span>(</span><span>name, dct, order)</span>
 </code></dt>
 <dd>
-<div class="desc"><p>An dict AQLObject. Each value in the dict executes in a specific order. The
-return of each execution is used in the input for the next executable in
-the dict.</p></div>
+<div class="desc"><p>Holds join instructions.</p></div>
 <h3>Ancestors</h3>
 <ul class="hlist">
 <li><a title="aql.aql_obj.OrderedAQLDict" href="#aql.aql_obj.OrderedAQLDict">OrderedAQLDict</a></li>
@@ -148,6 +147,7 @@ the dict.</p></div>
 </ul>
 <h3>Subclasses</h3>
 <ul class="hlist">
+<li><a title="aql.aql_obj.AQLColSpec" href="#aql.aql_obj.AQLColSpec">AQLColSpec</a></li>
 <li><a title="aql.aql_obj.AQLRowSpec" href="#aql.aql_obj.AQLRowSpec">AQLRowSpec</a></li>
 </ul>
 <h3>Methods</h3>
@@ -174,10 +174,10 @@ the dict.</p></div>
 <div class="desc"><p>A simple AQLObject with no parts.</p></div>
 <h3>Subclasses</h3>
 <ul class="hlist">
-<li><a title="aql.aql_obj.AQLCond" href="#aql.aql_obj.AQLCond">AQLCond</a></li>
 <li><a title="aql.aql_obj.AQLDict" href="#aql.aql_obj.AQLDict">AQLDict</a></li>
 <li><a title="aql.aql_obj.AQLIndexShift" href="#aql.aql_obj.AQLIndexShift">AQLIndexShift</a></li>
 <li><a title="aql.aql_obj.AQLList" href="#aql.aql_obj.AQLList">AQLList</a></li>
+<li><a title="aql.aql_obj.AQLRowCond" href="#aql.aql_obj.AQLRowCond">AQLRowCond</a></li>
 <li><a title="aql.aql_obj.AQLSourceID" href="#aql.aql_obj.AQLSourceID">AQLSourceID</a></li>
 <li><a title="aql.aql_obj.ClosedColTI" href="#aql.aql_obj.ClosedColTI">ClosedColTI</a></li>
 <li><a title="aql.aql_obj.FormatColTI" href="#aql.aql_obj.FormatColTI">FormatColTI</a></li>
@@ -208,15 +208,33 @@ the dict.</p></div>
 <span>(</span><span>name, dct, order)</span>
 </code></dt>
 <dd>
-<div class="desc"><p>An dict AQLObject. Each value in the dict executes in a specific order. The
-return of each execution is used in the input for the next executable in
-the dict.</p></div>
+<div class="desc"><p>Root of program tree.</p></div>
 <h3>Ancestors</h3>
 <ul class="hlist">
 <li><a title="aql.aql_obj.OrderedAQLDict" href="#aql.aql_obj.OrderedAQLDict">OrderedAQLDict</a></li>
 <li><a title="aql.aql_obj.AQLDict" href="#aql.aql_obj.AQLDict">AQLDict</a></li>
 <li><a title="aql.aql_obj.AQLObject" href="#aql.aql_obj.AQLObject">AQLObject</a></li>
 </ul>
+</dd>
+<dt id="aql.aql_obj.AQLRowCond"><code class="flex name class">
+<span>class <span class="ident">AQLRowCond</span></span>
+<span>(</span><span>name)</span>
+</code></dt>
+<dd>
+<div class="desc"><p>Holds row filter condition.</p></div>
+<h3>Ancestors</h3>
+<ul class="hlist">
+<li><a title="aql.aql_obj.AQLObject" href="#aql.aql_obj.AQLObject">AQLObject</a></li>
+</ul>
+<h3>Methods</h3>
+<dl>
+<dt id="aql.aql_obj.AQLRowCond.exec"><code class="name flex">
+<span>def <span class="ident">exec</span></span>(<span>self, **kwargs)</span>
+</code></dt>
+<dd>
+<div class="desc"><p>Filters rows by condition.</p></div>
+</dd>
+</dl>
 </dd>
 <dt id="aql.aql_obj.AQLRowSpec"><code class="flex name class">
 <span>class <span class="ident">AQLRowSpec</span></span>
@@ -264,7 +282,7 @@ the dict.</p></div>
 <span>(</span><span>name)</span>
 </code></dt>
 <dd>
-<div class="desc"><p>A simple AQLObject with no parts.</p></div>
+<div class="desc"><p>Holds value for "closed" instruction. Used by resample function.</p></div>
 <h3>Ancestors</h3>
 <ul class="hlist">
 <li><a title="aql.aql_obj.AQLObject" href="#aql.aql_obj.AQLObject">AQLObject</a></li>
@@ -284,7 +302,7 @@ the dict.</p></div>
 <span>(</span><span>name)</span>
 </code></dt>
 <dd>
-<div class="desc"><p>A simple AQLObject with no parts.</p></div>
+<div class="desc"><p>Holds name of string format to apply to a DataSet.</p></div>
 <h3>Ancestors</h3>
 <ul class="hlist">
 <li><a title="aql.aql_obj.AQLObject" href="#aql.aql_obj.AQLObject">AQLObject</a></li>
@@ -295,7 +313,7 @@ the dict.</p></div>
 <span>def <span class="ident">exec</span></span>(<span>self, **kwargs)</span>
 </code></dt>
 <dd>
-<div class="desc"></div>
+<div class="desc"><p>Applies string format to a DataSet column.</p></div>
 </dd>
 </dl>
 </dd>
@@ -304,7 +322,7 @@ the dict.</p></div>
 <span>(</span><span>name)</span>
 </code></dt>
 <dd>
-<div class="desc"><p>A simple AQLObject with no parts.</p></div>
+<div class="desc"><p>Holds name of func that will resample a DataSet.</p></div>
 <h3>Ancestors</h3>
 <ul class="hlist">
 <li><a title="aql.aql_obj.AQLObject" href="#aql.aql_obj.AQLObject">AQLObject</a></li>
@@ -315,7 +333,7 @@ the dict.</p></div>
 <span>def <span class="ident">exec</span></span>(<span>self, **kwargs)</span>
 </code></dt>
 <dd>
-<div class="desc"></div>
+<div class="desc"><p>Resamples a DataSet column.</p></div>
 </dd>
 </dl>
 </dd>
@@ -324,7 +342,7 @@ the dict.</p></div>
 <span>(</span><span>name)</span>
 </code></dt>
 <dd>
-<div class="desc"><p>A simple AQLObject with no parts.</p></div>
+<div class="desc"><p>Holds value for "label" instruction. Used by resample function.</p></div>
 <h3>Ancestors</h3>
 <ul class="hlist">
 <li><a title="aql.aql_obj.AQLObject" href="#aql.aql_obj.AQLObject">AQLObject</a></li>
@@ -344,7 +362,7 @@ the dict.</p></div>
 <span>(</span><span>name)</span>
 </code></dt>
 <dd>
-<div class="desc"><p>A simple AQLObject with no parts.</p></div>
+<div class="desc"><p>Holds a column name.</p></div>
 <h3>Ancestors</h3>
 <ul class="hlist">
 <li><a title="aql.aql_obj.AQLObject" href="#aql.aql_obj.AQLObject">AQLObject</a></li>
@@ -355,7 +373,7 @@ the dict.</p></div>
 <span>def <span class="ident">exec</span></span>(<span>self, **kwargs)</span>
 </code></dt>
 <dd>
-<div class="desc"></div>
+<div class="desc"><p>Picks a column out by name.</p></div>
 </dd>
 </dl>
 </dd>
@@ -392,7 +410,7 @@ the dict.</p></div>
 <span>(</span><span>name)</span>
 </code></dt>
 <dd>
-<div class="desc"><p>A simple AQLObject with no parts.</p></div>
+<div class="desc"><p>Holds the name a DataSet's column should be transformed into.</p></div>
 <h3>Ancestors</h3>
 <ul class="hlist">
 <li><a title="aql.aql_obj.AQLObject" href="#aql.aql_obj.AQLObject">AQLObject</a></li>
@@ -403,7 +421,7 @@ the dict.</p></div>
 <span>def <span class="ident">exec</span></span>(<span>self, **kwargs)</span>
 </code></dt>
 <dd>
-<div class="desc"></div>
+<div class="desc"><p>Rename a DataSet's column.</p></div>
 </dd>
 </dl>
 </dd>
@@ -412,7 +430,7 @@ the dict.</p></div>
 <span>(</span><span>name)</span>
 </code></dt>
 <dd>
-<div class="desc"><p>A simple AQLObject with no parts.</p></div>
+<div class="desc"><p>Holds a type for type-casting</p></div>
 <h3>Ancestors</h3>
 <ul class="hlist">
 <li><a title="aql.aql_obj.AQLObject" href="#aql.aql_obj.AQLObject">AQLObject</a></li>
@@ -423,7 +441,7 @@ the dict.</p></div>
 <span>def <span class="ident">exec</span></span>(<span>self, **kwargs)</span>
 </code></dt>
 <dd>
-<div class="desc"></div>
+<div class="desc"><p>Type-casts a DataSet column.</p></div>
 </dd>
 </dl>
 </dd>
@@ -449,9 +467,9 @@ the dict.</p></div>
 <li><h3><a href="#header-classes">Classes</a></h3>
 <ul>
 <li>
-<h4><code><a title="aql.aql_obj.AQLCond" href="#aql.aql_obj.AQLCond">AQLCond</a></code></h4>
+<h4><code><a title="aql.aql_obj.AQLColSpec" href="#aql.aql_obj.AQLColSpec">AQLColSpec</a></code></h4>
 <ul class="">
-<li><code><a title="aql.aql_obj.AQLCond.exec" href="#aql.aql_obj.AQLCond.exec">exec</a></code></li>
+<li><code><a title="aql.aql_obj.AQLColSpec.exec" href="#aql.aql_obj.AQLColSpec.exec">exec</a></code></li>
 </ul>
 </li>
 <li>
@@ -489,6 +507,12 @@ the dict.</p></div>
 </li>
 <li>
 <h4><code><a title="aql.aql_obj.AQLProg" href="#aql.aql_obj.AQLProg">AQLProg</a></code></h4>
+</li>
+<li>
+<h4><code><a title="aql.aql_obj.AQLRowCond" href="#aql.aql_obj.AQLRowCond">AQLRowCond</a></code></h4>
+<ul class="">
+<li><code><a title="aql.aql_obj.AQLRowCond.exec" href="#aql.aql_obj.AQLRowCond.exec">exec</a></code></li>
+</ul>
 </li>
 <li>
 <h4><code><a title="aql.aql_obj.AQLRowSpec" href="#aql.aql_obj.AQLRowSpec">AQLRowSpec</a></code></h4>

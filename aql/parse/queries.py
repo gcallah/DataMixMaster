@@ -6,8 +6,8 @@ Module for parsing the queries section of an AQL query.
 
 from aql.aql_obj import (
     AQLList, AQLObject, OrderedAQLDict, AQLDict,
-    AQLSourceID, AQLIndexShift, AQLRowSpec, AQLCond, NameColTI, TypeColTI,
-    FuncColTI, ClosedColTI, LabelColTI, FormatColTI, RenameColTI
+    AQLSourceID, AQLIndexShift, AQLRowSpec, AQLRowCond, NameColTI, TypeColTI,
+    FuncColTI, ClosedColTI, LabelColTI, FormatColTI, RenameColTI, AQLColSpec
 )
 from aql.common import (
     COLS, ROWS, INDEX, QUERIES, QUERY, ID, NAME, TYPE, FUNC,
@@ -95,7 +95,7 @@ def parse_col_TIs(ti: dict) -> AQLDict:
     return AQLDict(COL_TI, dct)
 
 
-def parse_col_spec(col_spec: dict) -> AQLList:
+def parse_col_spec(col_spec: dict) -> AQLColSpec:
     """
     The column spec is a list of column transformation instructions.
     """
@@ -103,7 +103,7 @@ def parse_col_spec(col_spec: dict) -> AQLList:
     lst = []
     for elm in col_spec:
         lst.append(parse_col_TIs(elm))
-    return AQLList(COLS, lst)
+    return AQLColSpec(COLS, lst)
 
 
 def parse_row_cond(ti: str) -> AQLDict:
@@ -111,7 +111,7 @@ def parse_row_cond(ti: str) -> AQLDict:
     A row condition is a string.
     """
     print("In cond")
-    return AQLDict(COND, {COND: AQLCond(ti)})
+    return AQLDict(COND, {COND: AQLRowCond(ti)})
 
 
 ROW_TIS = {
@@ -179,7 +179,7 @@ def parse_api_id(id_spec: str) -> AQLDict:
     return AQLDict(ID, {ID: AQLSourceID(id_spec)})
 
 
-DEF_QUERY_SPEC_ORDER = [ID, INDEX, ROWS, COLS]
+DEF_QUERY_SPEC_ORD = [ID, INDEX, ROWS, COLS]
 
 QUERY_SPECS = {
     ID: parse_api_id,
@@ -211,7 +211,7 @@ def parse_query_sec(query_specs: dict) -> AQLDict:
     dct = dict()
     for spec_nm, spec in query_specs.items():
         dct[spec_nm] = parse_query_spec(spec_nm, spec)
-    return OrderedAQLDict(QUERY, dct, order=DEF_QUERY_SPEC_ORDER)
+    return OrderedAQLDict(QUERY, dct, order=DEF_QUERY_SPEC_ORD)
 
 
 def parse_queries(section: list) -> AQLList:
