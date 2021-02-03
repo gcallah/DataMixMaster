@@ -5,7 +5,8 @@ from pathlib import Path
 import pytest
 
 from aql.aql_obj import AQLDict, AQLObject
-from aql.parse import parse_aql, AQL_PROG, NO_CHANGE
+from aql.parse.parse import parse_aql
+from aql.common import AQL_PROG, NO_CHANGE
 
 """
 Module is for testing our parsing of AQL queries into AQL Programs.

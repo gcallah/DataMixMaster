@@ -13,21 +13,23 @@ queries:
     cols:
       - name: new_case
         type: Int64
-        func: sum
-        closed: right
-        label: right
+        resample:
+          func: sum
+          closed: right
+          label: right
         rename: "Covid Cases"
       - name: new_death
         type: Int64
-        func: sum
-        closed: right
-        label: right
+        resample:
+          func: sum
+          closed: right
+          label: right
         rename: "Covid Deaths"
   - id: 38
     cols:
       - name: value
         type: Int64
-        func: *NO_CHANGE
+        resample: *NO_CHANGE
         rename: "Initial Jobless Claims"
   - id: 39
     rows:
@@ -35,7 +37,7 @@ queries:
     cols:
       - name: bg_posts
         type: float64
-        func: *NO_CHANGE
+        resample: *NO_CHANGE
         format: ".1%"
         rename: "Percent Change in Job Postings Compared to Jan 2020"
     index:
