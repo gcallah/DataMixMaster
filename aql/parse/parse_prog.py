@@ -12,31 +12,25 @@ from aql.aql_obj import (
     AQLObject, AQLDict, OrderedAQLDict
 )
 from aql.common import (
-    AQL_PROG, BEFORE_QUERIES, QUERIES, CONSTS, TITLE, ROW_JOINS, JOIN_QUERIES
+    AQL_PROG, BEFORE_QUERIES, QUERIES, CONSTS, ROW_JOINS, JOIN_QUERIES,
+    POST_JOIN
 )
 from aql.parse.before_queries import parse_before_queries
 from aql.parse.consts import parse_consts
-from aql.parse.join import parse_join_queries
+from aql.parse.join_queries import parse_join_queries
 from aql.parse.load_yaml import load_yaml
+from aql.parse.post_join import parse_post_join
 from aql.parse.queries import parse_queries
 from exceptions.exceptions import BadQueryError
 
-
-def parse_title(section: str) -> AQLDict:
-    """
-    The title section is a string.
-    """
-    return AQLDict(TITLE, {TITLE: AQLObject(section)})
-
-
-DEFAULT_PROG_EXEC_ORDER = [BEFORE_QUERIES, QUERIES, ROW_JOINS, TITLE]
+DEFAULT_PROG_EXEC_ORDER = [BEFORE_QUERIES, QUERIES, ROW_JOINS, POST_JOIN]
 
 SECTIONS = {
     CONSTS: parse_consts,
     BEFORE_QUERIES: parse_before_queries,
     QUERIES: parse_queries,
     JOIN_QUERIES: parse_join_queries,
-    TITLE: parse_title
+    POST_JOIN: parse_post_join
 }
 
 

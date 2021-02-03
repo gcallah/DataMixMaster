@@ -107,7 +107,7 @@ class AQLProg(OrderedAQLDict):
     def __init__(self, name, dct, order):
         super().__init__(name, dct, order)
         if JOIN_QUERIES not in self.dct:
-            from aql.parse.join import DEF_JOIN_QUERIES_ORD
+            from aql.parse.join_queries import DEF_JOIN_QUERIES_ORD
             self.dct[JOIN_QUERIES] = AQLJoin(JOIN_QUERIES,
                                              dct=dict(),
                                              order=DEF_JOIN_QUERIES_ORD)

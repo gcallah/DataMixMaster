@@ -1,0 +1,39 @@
+from aql.aql_obj import AQLDict, AQLObject
+from aql.common import TITLE, POST_JOIN
+from exceptions.exceptions import BadQueryError
+
+"""
+Module for parsing the post-join section of an AQL query.
+"""
+
+
+def parse_title(instr: str) -> AQLDict:
+    """
+    The title section is a string.
+    """
+    return AQLDict(TITLE, {TITLE: AQLObject(instr)})
+
+
+POST_JOIN_INSTR = {
+    TITLE: parse_title
+}
+
+
+def parse_post_join_instr(nm, instr):
+    if nm not in POST_JOIN_INSTR:
+        raise BadQueryError(f"Unknown post join instr: {nm}")
+    print(f"Recognized section {nm}")
+    return POST_JOIN_INSTR[nm](instr)
+
+
+def parse_post_join(section: dict) -> AQLDict:
+    print("In parse_join_queries")
+    if not section:
+        raise BadQueryError(f"Post-join contains no join instr.")
+    dct = dict()
+    for nm, spec in section.items():
+        dct[nm] = parse_post_join_instr(nm, spec)
+    return AQLDict(
+        POST_JOIN,
+        dct=dct
+    )

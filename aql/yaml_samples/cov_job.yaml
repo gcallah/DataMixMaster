@@ -41,5 +41,5 @@ queries:
     index:
       shift: '1D'
 
-
-title: '${full_state:TX} Covid Cases, Deaths, and Initial Unemployment Claims'
+post-join:
+  title: '${full_state:TX} Covid Cases, Deaths, and Initial Unemployment Claims'

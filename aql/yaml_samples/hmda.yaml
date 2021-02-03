@@ -13,4 +13,5 @@ join-queries:
       - ["40", "41"]
       - ["42", "43"]
 
-title: "${states:TX} HMDA by Sex and Race"
+post-join:
+  title: "${states:TX} HMDA by Sex and Race"

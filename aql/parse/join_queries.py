@@ -54,7 +54,7 @@ def parse_join_queries(section: dict):
     """
     print("In parse_join_queries")
     if not section:
-        raise BadQueryError("")
+        raise BadQueryError(f"join-queries contains no join spec.")
     dct = dict()
     for nm, spec in section.items():
         dct[nm] = parse_join_spec(nm, spec)
