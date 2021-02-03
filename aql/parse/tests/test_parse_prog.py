@@ -5,11 +5,11 @@ from pathlib import Path
 import pytest
 
 from aql.aql_obj import AQLDict, AQLObject
-from aql.parse.parse import parse_aql
+from aql.parse.parse_prog import parse_aql
 from aql.common import AQL_PROG, NO_CHANGE
 
 """
-Module is for testing our parsing of AQL queries into AQL Programs.
+Module is for testing parse_prog.py
 """
 
 AQL_DIR = os.getenv("AQL_DIR", default="aql")

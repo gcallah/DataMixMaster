@@ -1,3 +1,9 @@
+# Copyright © 2021 API MixMaster LLC. All rights reserved.
+
+"""
+Module for parsing the queries section of an AQL query.
+"""
+
 from aql.aql_obj import (
     AQLList, AQLObject, OrderedAQLDict, AQLDict,
     AQLSourceID, AQLIndexShift, AQLRowSpec, AQLCond, ColNameTI

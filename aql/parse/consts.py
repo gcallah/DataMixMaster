@@ -1,3 +1,9 @@
+# Copyright © 2021 API MixMaster LLC. All rights reserved.
+
+"""
+Module for parsing the consts section of an AQL query.
+"""
+
 from aql.aql_obj import AQLDict, AQLObject
 from aql.common import CONSTS
 

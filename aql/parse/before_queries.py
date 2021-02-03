@@ -1,3 +1,9 @@
+# Copyright © 2021 API MixMaster LLC. All rights reserved.
+
+"""
+Module for parsing the before-queries section of an AQL query.
+"""
+
 from typing import Union
 
 from aql.aql_obj import AQLDict, AQLObject

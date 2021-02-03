@@ -1,3 +1,9 @@
+# Copyright © 2021 API MixMaster LLC. All rights reserved.
+
+"""
+Module for parsing the join section of an AQL query.
+"""
+
 from aql.aql_obj import AQLList, AQLObject
 from aql.common import ROWS, ROW_JOINS, ROW_JOIN
 
@@ -17,8 +23,3 @@ def parse_row_joins(section: list) -> AQLList:
     for elm in section:
         lst.append(parse_row_join(elm))
     return AQLList(ROW_JOINS, lst)
-
-
-JOIN_INSTR = {
-    ROWS: parse_row_joins
-}

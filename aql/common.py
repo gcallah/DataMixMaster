@@ -1,3 +1,9 @@
+# Copyright © 2021 API MixMaster LLC. All rights reserved.
+
+"""
+Defines constants used throughout the AQL module.
+"""
+
 AQL_PROG = 'AQL program'
 NO_CHANGE = 'NO_CHANGE'
 BEFORE_QUERIES = 'before-queries'
