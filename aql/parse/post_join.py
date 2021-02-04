@@ -7,11 +7,11 @@ Module for parsing the post-join section of an AQL query.
 """
 
 
-def parse_title(instr: str) -> AQLDict:
+def parse_title(instr: str) -> AQLObject:
     """
     The title section is a string.
     """
-    return AQLDict(TITLE, {TITLE: AQLObject(instr)})
+    return AQLObject(instr)
 
 
 POST_JOIN_INSTR = {

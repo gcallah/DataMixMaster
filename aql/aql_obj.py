@@ -8,9 +8,8 @@ The AQL target language.
 import sys
 from typing import List
 
-from aql.common import NAME, JOIN_QUERIES
+from aql.common import NAME, JOIN_QUERIES, ID
 from source.data_set import DataSet
-from source.join_cols import join_cols
 
 TAB_STOP = 4
 
@@ -61,7 +60,7 @@ class AQLDict(AQLObject):
 
 class OrderedAQLDict(AQLDict):
     """
-    An dict AQLObject. Each value in the dict executes in a specific order. The
+    A dict AQLObject. Each value in the dict executes in a specific order. The
     return of each execution is used in the input for the next executable in
     the dict.
     """
@@ -152,7 +151,8 @@ class AQLIndexShift(AQLObject):
         Shifts a DataSet's index.
         """
         # from aql.parse import ID
-        # ds = kwargs[ID]
+        ds = kwargs[ID]
+        print(f"{ds.name=}")
         # ds = shift_index(self.name, ds)
         print(f"Shift DataSet index.")
         # return ds

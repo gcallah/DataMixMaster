@@ -16,58 +16,53 @@ from aql.common import (
 from exceptions.exceptions import BadQueryError
 
 
-def no_op(section) -> AQLObject:
-    print("In no_op")
-    return AQLObject(None)
-
-
-def parse_name(ti: str) -> AQLDict:
+def parse_name(ti: str) -> NameColTI:
     """
     A name TI is a string.
     """
-    return AQLDict(NAME, {NAME: NameColTI(ti)})
+    return NameColTI(ti)
 
 
-def parse_type(ti: str) -> AQLDict:
+def parse_type(ti: str) -> TypeColTI:
     """
     A type TI is a string.
     """
-    return AQLDict(TYPE, {TYPE: TypeColTI(ti)})
+    return TypeColTI(ti)
 
 
-def parse_func(ti: str) -> AQLDict:
+def parse_func(ti: str) -> FuncColTI:
     """
     A func TI is a string.
     """
-    return AQLDict(FUNC, {FUNC: FuncColTI(ti)})
+    return FuncColTI(ti)
 
 
-def parse_closed(ti: str) -> AQLDict:
+def parse_closed(ti: str) -> ClosedColTI:
     """
     A closed TI is a string.
     """
-    return AQLDict(CLOSED, {CLOSED: ClosedColTI(ti)})
+    return ClosedColTI(ti)
 
 
-def parse_label(ti: str) -> AQLDict:
+def parse_label(ti: str) -> LabelColTI:
     """
     A label TI is a string.
     """
-    return AQLDict(LABEL, {LABEL: LabelColTI(ti)})
+    return LabelColTI(ti)
 
 
-def parse_format(ti: str) -> AQLDict:
+def parse_format(ti: str) -> FormatColTI:
     """
     A format TI is a string.
     """
-    return AQLDict(FORMAT, {FORMAT: FormatColTI(ti)})
+    return FormatColTI(ti)
 
 
-def parse_rename(ti: str) -> AQLDict:
+def parse_rename(ti: str) -> RenameColTI:
     """
     A rename TI is a string.
     """
-    return AQLDict(RENAME, {RENAME: RenameColTI(ti)})
+    return RenameColTI(ti)
 
 
 COL_TIS = {
@@ -106,12 +101,12 @@ def parse_col_spec(col_spec: dict) -> AQLColSpec:
     return AQLColSpec(COLS, lst)
 
 
-def parse_row_cond(ti: str) -> AQLDict:
+def parse_row_cond(ti: str) -> AQLRowCond:
     """
     A row condition is a string.
     """
     print("In cond")
-    return AQLDict(COND, {COND: AQLRowCond(ti)})
+    return AQLRowCond(ti)
 
 
 ROW_TIS = {
@@ -133,7 +128,7 @@ def parse_row_TIs(ti: dict) -> AQLDict:
     return AQLDict(ROW_TI, dct)
 
 
-def parse_row_spec(row_spec: list) -> AQLList:
+def parse_row_spec(row_spec: list) -> AQLRowSpec:
     """
     The row spec is a list of row transformation instructions.
     """
@@ -144,12 +139,12 @@ def parse_row_spec(row_spec: list) -> AQLList:
     return AQLRowSpec(ROWS, lst)
 
 
-def parse_index_shift(ti: str) -> AQLDict:
+def parse_index_shift(ti: str) -> AQLIndexShift:
     """
     An index shift is a string.
     """
     print(f"In parse_shift {ti}")
-    return AQLDict(SHIFT, {SHIFT: AQLIndexShift(ti)})
+    return AQLIndexShift(ti)
 
 
 INDEX_TIS = {
@@ -172,17 +167,17 @@ def parse_index(index_spec: dict) -> AQLDict:
     return AQLDict(INDEX, dct)
 
 
-def parse_api_id(id_spec: str) -> AQLDict:
+def parse_source_id(id_spec: str) -> AQLSourceID:
     """
-    The api id is a map "id": string.
+    The api id is a string
     """
-    return AQLDict(ID, {ID: AQLSourceID(id_spec)})
+    return AQLSourceID(id_spec)
 
 
 DEF_QUERY_SPEC_ORD = [ID, INDEX, ROWS, COLS]
 
 QUERY_SPECS = {
-    ID: parse_api_id,
+    ID: parse_source_id,
     INDEX: parse_index,
     ROWS: parse_row_spec,
     COLS: parse_col_spec,

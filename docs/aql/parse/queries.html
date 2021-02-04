@@ -31,20 +31,8 @@
 <section>
 <h2 class="section-title" id="header-functions">Functions</h2>
 <dl>
-<dt id="aql.parse.queries.no_op"><code class="name flex">
-<span>def <span class="ident">no_op</span></span>(<span>section) ‑> <a title="aql.aql_obj.AQLObject" href="../aql_obj.html#aql.aql_obj.AQLObject">AQLObject</a></span>
-</code></dt>
-<dd>
-<div class="desc"></div>
-</dd>
-<dt id="aql.parse.queries.parse_api_id"><code class="name flex">
-<span>def <span class="ident">parse_api_id</span></span>(<span>id_spec: str) ‑> <a title="aql.aql_obj.AQLDict" href="../aql_obj.html#aql.aql_obj.AQLDict">AQLDict</a></span>
-</code></dt>
-<dd>
-<div class="desc"><p>The api id is a map "id": string.</p></div>
-</dd>
 <dt id="aql.parse.queries.parse_closed"><code class="name flex">
-<span>def <span class="ident">parse_closed</span></span>(<span>ti: str) ‑> <a title="aql.aql_obj.AQLDict" href="../aql_obj.html#aql.aql_obj.AQLDict">AQLDict</a></span>
+<span>def <span class="ident">parse_closed</span></span>(<span>ti: str) ‑> <a title="aql.aql_obj.ClosedColTI" href="../aql_obj.html#aql.aql_obj.ClosedColTI">ClosedColTI</a></span>
 </code></dt>
 <dd>
 <div class="desc"><p>A closed TI is a string.</p></div>
@@ -63,13 +51,13 @@ COL_TIS_NAME: COL_TIS_BODY</p></div>
 <div class="desc"><p>The column spec is a list of column transformation instructions.</p></div>
 </dd>
 <dt id="aql.parse.queries.parse_format"><code class="name flex">
-<span>def <span class="ident">parse_format</span></span>(<span>ti: str) ‑> <a title="aql.aql_obj.AQLDict" href="../aql_obj.html#aql.aql_obj.AQLDict">AQLDict</a></span>
+<span>def <span class="ident">parse_format</span></span>(<span>ti: str) ‑> <a title="aql.aql_obj.FormatColTI" href="../aql_obj.html#aql.aql_obj.FormatColTI">FormatColTI</a></span>
 </code></dt>
 <dd>
 <div class="desc"><p>A format TI is a string.</p></div>
 </dd>
 <dt id="aql.parse.queries.parse_func"><code class="name flex">
-<span>def <span class="ident">parse_func</span></span>(<span>ti: str) ‑> <a title="aql.aql_obj.AQLDict" href="../aql_obj.html#aql.aql_obj.AQLDict">AQLDict</a></span>
+<span>def <span class="ident">parse_func</span></span>(<span>ti: str) ‑> <a title="aql.aql_obj.FuncColTI" href="../aql_obj.html#aql.aql_obj.FuncColTI">FuncColTI</a></span>
 </code></dt>
 <dd>
 <div class="desc"><p>A func TI is a string.</p></div>
@@ -83,19 +71,19 @@ So one or more of
 INDEX_TRANS_NAME: INDEX_TRANS_BODY</p></div>
 </dd>
 <dt id="aql.parse.queries.parse_index_shift"><code class="name flex">
-<span>def <span class="ident">parse_index_shift</span></span>(<span>ti: str) ‑> <a title="aql.aql_obj.AQLDict" href="../aql_obj.html#aql.aql_obj.AQLDict">AQLDict</a></span>
+<span>def <span class="ident">parse_index_shift</span></span>(<span>ti: str) ‑> <a title="aql.aql_obj.AQLIndexShift" href="../aql_obj.html#aql.aql_obj.AQLIndexShift">AQLIndexShift</a></span>
 </code></dt>
 <dd>
 <div class="desc"><p>An index shift is a string.</p></div>
 </dd>
 <dt id="aql.parse.queries.parse_label"><code class="name flex">
-<span>def <span class="ident">parse_label</span></span>(<span>ti: str) ‑> <a title="aql.aql_obj.AQLDict" href="../aql_obj.html#aql.aql_obj.AQLDict">AQLDict</a></span>
+<span>def <span class="ident">parse_label</span></span>(<span>ti: str) ‑> <a title="aql.aql_obj.LabelColTI" href="../aql_obj.html#aql.aql_obj.LabelColTI">LabelColTI</a></span>
 </code></dt>
 <dd>
 <div class="desc"><p>A label TI is a string.</p></div>
 </dd>
 <dt id="aql.parse.queries.parse_name"><code class="name flex">
-<span>def <span class="ident">parse_name</span></span>(<span>ti: str) ‑> <a title="aql.aql_obj.AQLDict" href="../aql_obj.html#aql.aql_obj.AQLDict">AQLDict</a></span>
+<span>def <span class="ident">parse_name</span></span>(<span>ti: str) ‑> <a title="aql.aql_obj.NameColTI" href="../aql_obj.html#aql.aql_obj.NameColTI">NameColTI</a></span>
 </code></dt>
 <dd>
 <div class="desc"><p>A name TI is a string.</p></div>
@@ -120,7 +108,7 @@ INDEX_TRANS_NAME: INDEX_TRANS_BODY</p></div>
 SPEC_NAME: SPEC_BODY</p></div>
 </dd>
 <dt id="aql.parse.queries.parse_rename"><code class="name flex">
-<span>def <span class="ident">parse_rename</span></span>(<span>ti: str) ‑> <a title="aql.aql_obj.AQLDict" href="../aql_obj.html#aql.aql_obj.AQLDict">AQLDict</a></span>
+<span>def <span class="ident">parse_rename</span></span>(<span>ti: str) ‑> <a title="aql.aql_obj.RenameColTI" href="../aql_obj.html#aql.aql_obj.RenameColTI">RenameColTI</a></span>
 </code></dt>
 <dd>
 <div class="desc"><p>A rename TI is a string.</p></div>
@@ -133,19 +121,25 @@ SPEC_NAME: SPEC_BODY</p></div>
 ROW_TIS_NAME: ROW_TIS_BODY</p></div>
 </dd>
 <dt id="aql.parse.queries.parse_row_cond"><code class="name flex">
-<span>def <span class="ident">parse_row_cond</span></span>(<span>ti: str) ‑> <a title="aql.aql_obj.AQLDict" href="../aql_obj.html#aql.aql_obj.AQLDict">AQLDict</a></span>
+<span>def <span class="ident">parse_row_cond</span></span>(<span>ti: str) ‑> <a title="aql.aql_obj.AQLRowCond" href="../aql_obj.html#aql.aql_obj.AQLRowCond">AQLRowCond</a></span>
 </code></dt>
 <dd>
 <div class="desc"><p>A row condition is a string.</p></div>
 </dd>
 <dt id="aql.parse.queries.parse_row_spec"><code class="name flex">
-<span>def <span class="ident">parse_row_spec</span></span>(<span>row_spec: list) ‑> <a title="aql.aql_obj.AQLList" href="../aql_obj.html#aql.aql_obj.AQLList">AQLList</a></span>
+<span>def <span class="ident">parse_row_spec</span></span>(<span>row_spec: list) ‑> <a title="aql.aql_obj.AQLRowSpec" href="../aql_obj.html#aql.aql_obj.AQLRowSpec">AQLRowSpec</a></span>
 </code></dt>
 <dd>
 <div class="desc"><p>The row spec is a list of row transformation instructions.</p></div>
 </dd>
+<dt id="aql.parse.queries.parse_source_id"><code class="name flex">
+<span>def <span class="ident">parse_source_id</span></span>(<span>id_spec: str) ‑> <a title="aql.aql_obj.AQLSourceID" href="../aql_obj.html#aql.aql_obj.AQLSourceID">AQLSourceID</a></span>
+</code></dt>
+<dd>
+<div class="desc"><p>The api id is a string</p></div>
+</dd>
 <dt id="aql.parse.queries.parse_type"><code class="name flex">
-<span>def <span class="ident">parse_type</span></span>(<span>ti: str) ‑> <a title="aql.aql_obj.AQLDict" href="../aql_obj.html#aql.aql_obj.AQLDict">AQLDict</a></span>
+<span>def <span class="ident">parse_type</span></span>(<span>ti: str) ‑> <a title="aql.aql_obj.TypeColTI" href="../aql_obj.html#aql.aql_obj.TypeColTI">TypeColTI</a></span>
 </code></dt>
 <dd>
 <div class="desc"><p>A type TI is a string.</p></div>
@@ -168,8 +162,6 @@ ROW_TIS_NAME: ROW_TIS_BODY</p></div>
 </li>
 <li><h3><a href="#header-functions">Functions</a></h3>
 <ul class="two-column">
-<li><code><a title="aql.parse.queries.no_op" href="#aql.parse.queries.no_op">no_op</a></code></li>
-<li><code><a title="aql.parse.queries.parse_api_id" href="#aql.parse.queries.parse_api_id">parse_api_id</a></code></li>
 <li><code><a title="aql.parse.queries.parse_closed" href="#aql.parse.queries.parse_closed">parse_closed</a></code></li>
 <li><code><a title="aql.parse.queries.parse_col_TIs" href="#aql.parse.queries.parse_col_TIs">parse_col_TIs</a></code></li>
 <li><code><a title="aql.parse.queries.parse_col_spec" href="#aql.parse.queries.parse_col_spec">parse_col_spec</a></code></li>
@@ -186,6 +178,7 @@ ROW_TIS_NAME: ROW_TIS_BODY</p></div>
 <li><code><a title="aql.parse.queries.parse_row_TIs" href="#aql.parse.queries.parse_row_TIs">parse_row_TIs</a></code></li>
 <li><code><a title="aql.parse.queries.parse_row_cond" href="#aql.parse.queries.parse_row_cond">parse_row_cond</a></code></li>
 <li><code><a title="aql.parse.queries.parse_row_spec" href="#aql.parse.queries.parse_row_spec">parse_row_spec</a></code></li>
+<li><code><a title="aql.parse.queries.parse_source_id" href="#aql.parse.queries.parse_source_id">parse_source_id</a></code></li>
 <li><code><a title="aql.parse.queries.parse_type" href="#aql.parse.queries.parse_type">parse_type</a></code></li>
 </ul>
 </li>

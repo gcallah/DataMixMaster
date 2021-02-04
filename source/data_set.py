@@ -151,7 +151,7 @@ class DataSet(object):
         ])
 
     def __repr__(self):
-        return json.dumps(self.to_json(), indent=4)
+        return f"<DataSet {json.dumps(self.to_json(), indent=4)}>"
 
     def __eq__(self, other):
         """

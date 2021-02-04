@@ -11,28 +11,25 @@ from aql.common import BEFORE_QUERIES, FREQ, ORIGIN, START
 from exceptions.exceptions import BadQueryError
 
 
-def parse_freq(nm: str, feature: str) -> AQLDict:
+def parse_freq(feature: str) -> AQLObject:
     """
-    The frequency is
-        "freq": STRING
+    The frequency is a string.
     """
-    return AQLDict(FREQ, {nm: AQLObject(feature)})
+    return AQLObject(feature)
 
 
-def parse_origin(nm: str, feature: str) -> AQLDict:
+def parse_origin(feature: str) -> AQLObject:
     """
-    The origin is
-        "origin": STRING
+    The origin is a string.
     """
-    return AQLDict(ORIGIN, {nm: AQLObject(feature)})
+    return AQLObject(feature)
 
 
-def parse_start(nm: str, feature: str) -> AQLDict:
+def parse_start(feature: str) -> AQLObject:
     """
-    The start is
-        "start": STRING
+    The start is a string.
     """
-    return AQLDict(START, {nm: AQLObject(feature)})
+    return AQLObject(feature)
 
 
 FEATURES = {
@@ -49,7 +46,7 @@ def parse_feature(name: str, feature: Union[str, dict]) -> AQLObject:
     print("In parse_feature")
     if name not in FEATURES:
         raise BadQueryError(f"Unknown feature name: {name}")
-    return FEATURES[name](name, feature)
+    return FEATURES[name](feature)
 
 
 def parse_before_queries(section: dict) -> AQLDict:
