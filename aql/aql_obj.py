@@ -223,23 +223,7 @@ class TypeColTI(AQLObject):
         print(f"Type-cast to {self.name}")
 
 
-class LabelColTI(AQLObject):
-    """
-    Holds value for "label" instruction. Used by resample function.
-    """
-    def exec(self, **kwargs):
-        print(f"Return value of 'label' for the resample instr to use later.")
-
-
-class ClosedColTI(AQLObject):
-    """
-    Holds value for "closed" instruction. Used by resample function.
-    """
-    def exec(self, **kwargs):
-        print(f"Return value of 'closed' for the resample instr to use later.")
-
-
-class FuncColTI(AQLObject):
+class ResampleColTI(AQLDict):
     """
     Holds name of func that will resample a DataSet.
     """
@@ -247,7 +231,7 @@ class FuncColTI(AQLObject):
         """
         Resamples a DataSet column.
         """
-        print(f"Apply resample func {self.name} to DataSet.")
+        print(f"Apply resample {self.dct} to DataSet.")
 
 
 class FormatColTI(AQLObject):

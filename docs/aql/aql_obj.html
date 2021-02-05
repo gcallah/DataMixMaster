@@ -76,6 +76,7 @@
 <h3>Subclasses</h3>
 <ul class="hlist">
 <li><a title="aql.aql_obj.OrderedAQLDict" href="#aql.aql_obj.OrderedAQLDict">OrderedAQLDict</a></li>
+<li><a title="aql.aql_obj.ResampleColTI" href="#aql.aql_obj.ResampleColTI">ResampleColTI</a></li>
 </ul>
 <h3>Methods</h3>
 <dl>
@@ -179,10 +180,7 @@
 <li><a title="aql.aql_obj.AQLList" href="#aql.aql_obj.AQLList">AQLList</a></li>
 <li><a title="aql.aql_obj.AQLRowCond" href="#aql.aql_obj.AQLRowCond">AQLRowCond</a></li>
 <li><a title="aql.aql_obj.AQLSourceID" href="#aql.aql_obj.AQLSourceID">AQLSourceID</a></li>
-<li><a title="aql.aql_obj.ClosedColTI" href="#aql.aql_obj.ClosedColTI">ClosedColTI</a></li>
 <li><a title="aql.aql_obj.FormatColTI" href="#aql.aql_obj.FormatColTI">FormatColTI</a></li>
-<li><a title="aql.aql_obj.FuncColTI" href="#aql.aql_obj.FuncColTI">FuncColTI</a></li>
-<li><a title="aql.aql_obj.LabelColTI" href="#aql.aql_obj.LabelColTI">LabelColTI</a></li>
 <li><a title="aql.aql_obj.NameColTI" href="#aql.aql_obj.NameColTI">NameColTI</a></li>
 <li><a title="aql.aql_obj.RenameColTI" href="#aql.aql_obj.RenameColTI">RenameColTI</a></li>
 <li><a title="aql.aql_obj.TypeColTI" href="#aql.aql_obj.TypeColTI">TypeColTI</a></li>
@@ -277,26 +275,6 @@
 </dd>
 </dl>
 </dd>
-<dt id="aql.aql_obj.ClosedColTI"><code class="flex name class">
-<span>class <span class="ident">ClosedColTI</span></span>
-<span>(</span><span>name)</span>
-</code></dt>
-<dd>
-<div class="desc"><p>Holds value for "closed" instruction. Used by resample function.</p></div>
-<h3>Ancestors</h3>
-<ul class="hlist">
-<li><a title="aql.aql_obj.AQLObject" href="#aql.aql_obj.AQLObject">AQLObject</a></li>
-</ul>
-<h3>Methods</h3>
-<dl>
-<dt id="aql.aql_obj.ClosedColTI.exec"><code class="name flex">
-<span>def <span class="ident">exec</span></span>(<span>self, **kwargs)</span>
-</code></dt>
-<dd>
-<div class="desc"></div>
-</dd>
-</dl>
-</dd>
 <dt id="aql.aql_obj.FormatColTI"><code class="flex name class">
 <span>class <span class="ident">FormatColTI</span></span>
 <span>(</span><span>name)</span>
@@ -314,46 +292,6 @@
 </code></dt>
 <dd>
 <div class="desc"><p>Applies string format to a DataSet column.</p></div>
-</dd>
-</dl>
-</dd>
-<dt id="aql.aql_obj.FuncColTI"><code class="flex name class">
-<span>class <span class="ident">FuncColTI</span></span>
-<span>(</span><span>name)</span>
-</code></dt>
-<dd>
-<div class="desc"><p>Holds name of func that will resample a DataSet.</p></div>
-<h3>Ancestors</h3>
-<ul class="hlist">
-<li><a title="aql.aql_obj.AQLObject" href="#aql.aql_obj.AQLObject">AQLObject</a></li>
-</ul>
-<h3>Methods</h3>
-<dl>
-<dt id="aql.aql_obj.FuncColTI.exec"><code class="name flex">
-<span>def <span class="ident">exec</span></span>(<span>self, **kwargs)</span>
-</code></dt>
-<dd>
-<div class="desc"><p>Resamples a DataSet column.</p></div>
-</dd>
-</dl>
-</dd>
-<dt id="aql.aql_obj.LabelColTI"><code class="flex name class">
-<span>class <span class="ident">LabelColTI</span></span>
-<span>(</span><span>name)</span>
-</code></dt>
-<dd>
-<div class="desc"><p>Holds value for "label" instruction. Used by resample function.</p></div>
-<h3>Ancestors</h3>
-<ul class="hlist">
-<li><a title="aql.aql_obj.AQLObject" href="#aql.aql_obj.AQLObject">AQLObject</a></li>
-</ul>
-<h3>Methods</h3>
-<dl>
-<dt id="aql.aql_obj.LabelColTI.exec"><code class="name flex">
-<span>def <span class="ident">exec</span></span>(<span>self, **kwargs)</span>
-</code></dt>
-<dd>
-<div class="desc"></div>
 </dd>
 </dl>
 </dd>
@@ -422,6 +360,27 @@ the dict.</p></div>
 </code></dt>
 <dd>
 <div class="desc"><p>Rename a DataSet's column.</p></div>
+</dd>
+</dl>
+</dd>
+<dt id="aql.aql_obj.ResampleColTI"><code class="flex name class">
+<span>class <span class="ident">ResampleColTI</span></span>
+<span>(</span><span>name, dct)</span>
+</code></dt>
+<dd>
+<div class="desc"><p>Holds name of func that will resample a DataSet.</p></div>
+<h3>Ancestors</h3>
+<ul class="hlist">
+<li><a title="aql.aql_obj.AQLDict" href="#aql.aql_obj.AQLDict">AQLDict</a></li>
+<li><a title="aql.aql_obj.AQLObject" href="#aql.aql_obj.AQLObject">AQLObject</a></li>
+</ul>
+<h3>Methods</h3>
+<dl>
+<dt id="aql.aql_obj.ResampleColTI.exec"><code class="name flex">
+<span>def <span class="ident">exec</span></span>(<span>self, **kwargs)</span>
+</code></dt>
+<dd>
+<div class="desc"><p>Resamples a DataSet column.</p></div>
 </dd>
 </dl>
 </dd>
@@ -527,27 +486,9 @@ the dict.</p></div>
 </ul>
 </li>
 <li>
-<h4><code><a title="aql.aql_obj.ClosedColTI" href="#aql.aql_obj.ClosedColTI">ClosedColTI</a></code></h4>
-<ul class="">
-<li><code><a title="aql.aql_obj.ClosedColTI.exec" href="#aql.aql_obj.ClosedColTI.exec">exec</a></code></li>
-</ul>
-</li>
-<li>
 <h4><code><a title="aql.aql_obj.FormatColTI" href="#aql.aql_obj.FormatColTI">FormatColTI</a></code></h4>
 <ul class="">
 <li><code><a title="aql.aql_obj.FormatColTI.exec" href="#aql.aql_obj.FormatColTI.exec">exec</a></code></li>
-</ul>
-</li>
-<li>
-<h4><code><a title="aql.aql_obj.FuncColTI" href="#aql.aql_obj.FuncColTI">FuncColTI</a></code></h4>
-<ul class="">
-<li><code><a title="aql.aql_obj.FuncColTI.exec" href="#aql.aql_obj.FuncColTI.exec">exec</a></code></li>
-</ul>
-</li>
-<li>
-<h4><code><a title="aql.aql_obj.LabelColTI" href="#aql.aql_obj.LabelColTI">LabelColTI</a></code></h4>
-<ul class="">
-<li><code><a title="aql.aql_obj.LabelColTI.exec" href="#aql.aql_obj.LabelColTI.exec">exec</a></code></li>
 </ul>
 </li>
 <li>
@@ -566,6 +507,12 @@ the dict.</p></div>
 <h4><code><a title="aql.aql_obj.RenameColTI" href="#aql.aql_obj.RenameColTI">RenameColTI</a></code></h4>
 <ul class="">
 <li><code><a title="aql.aql_obj.RenameColTI.exec" href="#aql.aql_obj.RenameColTI.exec">exec</a></code></li>
+</ul>
+</li>
+<li>
+<h4><code><a title="aql.aql_obj.ResampleColTI" href="#aql.aql_obj.ResampleColTI">ResampleColTI</a></code></h4>
+<ul class="">
+<li><code><a title="aql.aql_obj.ResampleColTI.exec" href="#aql.aql_obj.ResampleColTI.exec">exec</a></code></li>
 </ul>
 </li>
 <li>

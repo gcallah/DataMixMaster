@@ -32,10 +32,10 @@
 <h2 class="section-title" id="header-functions">Functions</h2>
 <dl>
 <dt id="aql.parse.queries.parse_closed"><code class="name flex">
-<span>def <span class="ident">parse_closed</span></span>(<span>ti: str) ‑> <a title="aql.aql_obj.ClosedColTI" href="../aql_obj.html#aql.aql_obj.ClosedColTI">ClosedColTI</a></span>
+<span>def <span class="ident">parse_closed</span></span>(<span>ti: str) ‑> <a title="aql.aql_obj.AQLObject" href="../aql_obj.html#aql.aql_obj.AQLObject">AQLObject</a></span>
 </code></dt>
 <dd>
-<div class="desc"><p>A closed TI is a string.</p></div>
+<div class="desc"><p>A closed resample param is a string.</p></div>
 </dd>
 <dt id="aql.parse.queries.parse_col_TIs"><code class="name flex">
 <span>def <span class="ident">parse_col_TIs</span></span>(<span>ti: dict) ‑> <a title="aql.aql_obj.AQLDict" href="../aql_obj.html#aql.aql_obj.AQLDict">AQLDict</a></span>
@@ -57,10 +57,10 @@ COL_TIS_NAME: COL_TIS_BODY</p></div>
 <div class="desc"><p>A format TI is a string.</p></div>
 </dd>
 <dt id="aql.parse.queries.parse_func"><code class="name flex">
-<span>def <span class="ident">parse_func</span></span>(<span>ti: str) ‑> <a title="aql.aql_obj.FuncColTI" href="../aql_obj.html#aql.aql_obj.FuncColTI">FuncColTI</a></span>
+<span>def <span class="ident">parse_func</span></span>(<span>ti: str) ‑> <a title="aql.aql_obj.AQLObject" href="../aql_obj.html#aql.aql_obj.AQLObject">AQLObject</a></span>
 </code></dt>
 <dd>
-<div class="desc"><p>A func TI is a string.</p></div>
+<div class="desc"><p>A func resample param is a string.</p></div>
 </dd>
 <dt id="aql.parse.queries.parse_index"><code class="name flex">
 <span>def <span class="ident">parse_index</span></span>(<span>index_spec: dict) ‑> <a title="aql.aql_obj.AQLDict" href="../aql_obj.html#aql.aql_obj.AQLDict">AQLDict</a></span>
@@ -77,10 +77,10 @@ INDEX_TRANS_NAME: INDEX_TRANS_BODY</p></div>
 <div class="desc"><p>An index shift is a string.</p></div>
 </dd>
 <dt id="aql.parse.queries.parse_label"><code class="name flex">
-<span>def <span class="ident">parse_label</span></span>(<span>ti: str) ‑> <a title="aql.aql_obj.LabelColTI" href="../aql_obj.html#aql.aql_obj.LabelColTI">LabelColTI</a></span>
+<span>def <span class="ident">parse_label</span></span>(<span>ti: str) ‑> <a title="aql.aql_obj.AQLObject" href="../aql_obj.html#aql.aql_obj.AQLObject">AQLObject</a></span>
 </code></dt>
 <dd>
-<div class="desc"><p>A label TI is a string.</p></div>
+<div class="desc"><p>A label resample param is a string.</p></div>
 </dd>
 <dt id="aql.parse.queries.parse_name"><code class="name flex">
 <span>def <span class="ident">parse_name</span></span>(<span>ti: str) ‑> <a title="aql.aql_obj.NameColTI" href="../aql_obj.html#aql.aql_obj.NameColTI">NameColTI</a></span>
@@ -114,17 +114,17 @@ SPEC_NAME: SPEC_BODY</p></div>
 <div class="desc"><p>A rename TI is a string.</p></div>
 </dd>
 <dt id="aql.parse.queries.parse_resample"><code class="name flex">
-<span>def <span class="ident">parse_resample</span></span>(<span>resample: dict)</span>
+<span>def <span class="ident">parse_resample</span></span>(<span>ti: dict)</span>
 </code></dt>
 <dd>
 <div class="desc"><p>A resample spec is one or more of
-RESAMPLE_TIS_NAME: RESAMPLE TI</p></div>
+RESAMPLE_PARAM_NAME: RESAMPLE PARAM</p></div>
 </dd>
 <dt id="aql.parse.queries.parse_resample_ti"><code class="name flex">
-<span>def <span class="ident">parse_resample_ti</span></span>(<span>nm, ti)</span>
+<span>def <span class="ident">parse_resample_ti</span></span>(<span>nm, param)</span>
 </code></dt>
 <dd>
-<div class="desc"><p>RESAMPLE TIS NAME and RESAMPLE TI</p></div>
+<div class="desc"><p>RESAMPLE PARAM NAME and RESAMPLE PARAM</p></div>
 </dd>
 <dt id="aql.parse.queries.parse_row_TIs"><code class="name flex">
 <span>def <span class="ident">parse_row_TIs</span></span>(<span>ti: dict) ‑> <a title="aql.aql_obj.AQLDict" href="../aql_obj.html#aql.aql_obj.AQLDict">AQLDict</a></span>

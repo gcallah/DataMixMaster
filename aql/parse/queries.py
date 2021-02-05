@@ -3,12 +3,10 @@
 """
 Module for parsing the queries section of an AQL query.
 """
-from typing import Optional
-
 from aql.aql_obj import (
     AQLList, AQLObject, OrderedAQLDict, AQLDict,
     AQLSourceID, AQLIndexShift, AQLRowSpec, AQLRowCond, NameColTI, TypeColTI,
-    FuncColTI, ClosedColTI, LabelColTI, FormatColTI, RenameColTI, AQLColSpec
+    FormatColTI, RenameColTI, AQLColSpec, ResampleColTI
 )
 from aql.common import (
     COLS, ROWS, INDEX, QUERIES, QUERY, ID, NAME, TYPE, FUNC,
@@ -17,55 +15,55 @@ from aql.common import (
 from exceptions.exceptions import BadQueryError
 
 
-def parse_func(ti: str) -> FuncColTI:
+def parse_func(ti: str) -> AQLObject:
     """
-    A func TI is a string.
+    A func resample param is a string.
     """
-    return FuncColTI(ti)
+    return AQLObject(ti)
 
 
-def parse_closed(ti: str) -> ClosedColTI:
+def parse_closed(ti: str) -> AQLObject:
     """
-    A closed TI is a string.
+    A closed resample param is a string.
     """
-    return ClosedColTI(ti)
+    return AQLObject(ti)
 
 
-def parse_label(ti: str) -> LabelColTI:
+def parse_label(ti: str) -> AQLObject:
     """
-    A label TI is a string.
+    A label resample param is a string.
     """
-    return LabelColTI(ti)
+    return AQLObject(ti)
 
 
-RESAMPLE_TIS = {
+RESAMPLE_PARAM = {
     FUNC: parse_func,
     CLOSED: parse_closed,
     LABEL: parse_label,
 }
 
 
-def parse_resample_ti(nm, ti):
+def parse_resample_ti(nm, param):
     """
-    RESAMPLE TIS NAME and RESAMPLE TI
+    RESAMPLE PARAM NAME and RESAMPLE PARAM
     """
-    if nm not in RESAMPLE_TIS:
+    if nm not in RESAMPLE_PARAM:
         raise BadQueryError(f"Unknown resample TI {nm}")
-    return RESAMPLE_TIS[nm](ti)
+    return RESAMPLE_PARAM[nm](param)
 
 
-def parse_resample(resample: dict):
+def parse_resample(ti: dict):
     """
     A resample spec is one or more of
-        RESAMPLE_TIS_NAME: RESAMPLE TI
+        RESAMPLE_PARAM_NAME: RESAMPLE PARAM
     """
     print(f"In parse_query_sec")
-    if not resample:
+    if not ti:
         raise BadQueryError("Resample has no instructions.")
     dct = dict()
-    for nm, ti in resample.items():
-        dct[nm] = parse_resample_ti(nm, ti)
-    return OrderedAQLDict(QUERY, dct, order=DEF_QUERY_SPEC_ORD)
+    for nm, param in ti.items():
+        dct[nm] = parse_resample_ti(nm, param)
+    return ResampleColTI(RESAMPLE, dct)
 
 
 def parse_name(ti: str) -> NameColTI:
