@@ -3,6 +3,7 @@
 """
 Module for parsing the queries section of an AQL query.
 """
+from typing import Optional
 
 from aql.aql_obj import (
     AQLList, AQLObject, OrderedAQLDict, AQLDict,
@@ -11,23 +12,9 @@ from aql.aql_obj import (
 )
 from aql.common import (
     COLS, ROWS, INDEX, QUERIES, QUERY, ID, NAME, TYPE, FUNC,
-    RENAME, COND, SHIFT, CLOSED, LABEL, COL_TI, ROW_TI, FORMAT
+    RENAME, COND, SHIFT, CLOSED, LABEL, COL_TI, ROW_TI, FORMAT, RESAMPLE
 )
 from exceptions.exceptions import BadQueryError
-
-
-def parse_name(ti: str) -> NameColTI:
-    """
-    A name TI is a string.
-    """
-    return NameColTI(ti)
-
-
-def parse_type(ti: str) -> TypeColTI:
-    """
-    A type TI is a string.
-    """
-    return TypeColTI(ti)
 
 
 def parse_func(ti: str) -> FuncColTI:
@@ -51,6 +38,50 @@ def parse_label(ti: str) -> LabelColTI:
     return LabelColTI(ti)
 
 
+RESAMPLE_TIS = {
+    FUNC: parse_func,
+    CLOSED: parse_closed,
+    LABEL: parse_label,
+}
+
+
+def parse_resample_ti(nm, ti):
+    """
+    RESAMPLE TIS NAME and RESAMPLE TI
+    """
+    if nm not in RESAMPLE_TIS:
+        raise BadQueryError(f"Unknown resample TI {nm}")
+    return RESAMPLE_TIS[nm](ti)
+
+
+def parse_resample(resample: dict):
+    """
+    A resample spec is one or more of
+        RESAMPLE_TIS_NAME: RESAMPLE TI
+    """
+    print(f"In parse_query_sec")
+    if not resample:
+        raise BadQueryError("Resample has no instructions.")
+    dct = dict()
+    for nm, ti in resample.items():
+        dct[nm] = parse_resample_ti(nm, ti)
+    return OrderedAQLDict(QUERY, dct, order=DEF_QUERY_SPEC_ORD)
+
+
+def parse_name(ti: str) -> NameColTI:
+    """
+    A name TI is a string.
+    """
+    return NameColTI(ti)
+
+
+def parse_type(ti: str) -> TypeColTI:
+    """
+    A type TI is a string.
+    """
+    return TypeColTI(ti)
+
+
 def parse_format(ti: str) -> FormatColTI:
     """
     A format TI is a string.
@@ -68,9 +99,7 @@ def parse_rename(ti: str) -> RenameColTI:
 COL_TIS = {
     NAME: parse_name,
     TYPE: parse_type,
-    FUNC: parse_func,
-    CLOSED: parse_closed,
-    LABEL: parse_label,
+    RESAMPLE: parse_resample,
     FORMAT: parse_format,
     RENAME: parse_rename
 }

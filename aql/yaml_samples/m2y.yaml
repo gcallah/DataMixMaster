@@ -11,5 +11,6 @@ queries:
     cols:
       - name: value
         type: float64
-        func: mean
+        resample:
+          func: mean
   - id: 14

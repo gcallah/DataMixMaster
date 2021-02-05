@@ -113,6 +113,19 @@ SPEC_NAME: SPEC_BODY</p></div>
 <dd>
 <div class="desc"><p>A rename TI is a string.</p></div>
 </dd>
+<dt id="aql.parse.queries.parse_resample"><code class="name flex">
+<span>def <span class="ident">parse_resample</span></span>(<span>resample: dict)</span>
+</code></dt>
+<dd>
+<div class="desc"><p>A resample spec is one or more of
+RESAMPLE_TIS_NAME: RESAMPLE TI</p></div>
+</dd>
+<dt id="aql.parse.queries.parse_resample_ti"><code class="name flex">
+<span>def <span class="ident">parse_resample_ti</span></span>(<span>nm, ti)</span>
+</code></dt>
+<dd>
+<div class="desc"><p>RESAMPLE TIS NAME and RESAMPLE TI</p></div>
+</dd>
 <dt id="aql.parse.queries.parse_row_TIs"><code class="name flex">
 <span>def <span class="ident">parse_row_TIs</span></span>(<span>ti: dict) ‑> <a title="aql.aql_obj.AQLDict" href="../aql_obj.html#aql.aql_obj.AQLDict">AQLDict</a></span>
 </code></dt>
@@ -175,6 +188,8 @@ ROW_TIS_NAME: ROW_TIS_BODY</p></div>
 <li><code><a title="aql.parse.queries.parse_query_sec" href="#aql.parse.queries.parse_query_sec">parse_query_sec</a></code></li>
 <li><code><a title="aql.parse.queries.parse_query_spec" href="#aql.parse.queries.parse_query_spec">parse_query_spec</a></code></li>
 <li><code><a title="aql.parse.queries.parse_rename" href="#aql.parse.queries.parse_rename">parse_rename</a></code></li>
+<li><code><a title="aql.parse.queries.parse_resample" href="#aql.parse.queries.parse_resample">parse_resample</a></code></li>
+<li><code><a title="aql.parse.queries.parse_resample_ti" href="#aql.parse.queries.parse_resample_ti">parse_resample_ti</a></code></li>
 <li><code><a title="aql.parse.queries.parse_row_TIs" href="#aql.parse.queries.parse_row_TIs">parse_row_TIs</a></code></li>
 <li><code><a title="aql.parse.queries.parse_row_cond" href="#aql.parse.queries.parse_row_cond">parse_row_cond</a></code></li>
 <li><code><a title="aql.parse.queries.parse_row_spec" href="#aql.parse.queries.parse_row_spec">parse_row_spec</a></code></li>
