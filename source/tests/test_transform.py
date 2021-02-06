@@ -7,7 +7,10 @@ import pytest
 from source.constants import TIME_SERIES
 from source.data_set import DataSet, Col
 from aql.spec import ColSpec, RowSpec, Target, assemble_spec
-from source.transform import transform, type_ds, update_freq
+from source.transform import (
+    transform, update_freq, select_col,
+    type_ds
+)
 
 
 def test_transform_from_monthly_to_yearly():
@@ -661,58 +664,6 @@ def test_col_formats():
     assert ds.data.equals(correct_df)
 
 
-def test_type_cast():
-    index = pd.date_range(start='1/1/2020', periods=3, freq='1D')
-    data = [['1', '2', '3'],
-            ['11', '22', '33'],
-            ['111', '222', '333']]
-
-    col_nms = ['a', 'b', 'c']
-
-    df = pd.DataFrame(data=data,
-                      index=index,
-                      columns=col_nms)
-
-    ds = DataSet(
-        name='test',
-        descr='some descr',
-        dtype=TIME_SERIES,
-        stype='1D',
-        cols=[
-            Col(name='a'),
-            Col(name='b'),
-            Col(name='c')],
-        df=df
-    )
-
-    correct_index = pd.date_range(start='1/1/2020', periods=3, freq='1D')
-    correct_data = [
-        [1, 2, 3],
-        [11, 22, 33],
-        [111, 222, 333]
-    ]
-
-    df = pd.DataFrame(data=correct_data,
-                      index=correct_index,
-                      columns=col_nms)
-
-    correct_ds = DataSet(
-        name='test',
-        descr='some descr',
-        dtype=TIME_SERIES,
-        stype='1D',
-        cols=[
-            Col(name='a', type_='int64'),
-            Col(name='b', type_='int64'),
-            Col(name='c', type_='int64')],
-        df=df
-    )
-
-    ds = type_ds('int64')(ds)
-
-    assert ds == correct_ds
-
-
 def test_downsample():
     """
     Test that we can downsample a DataSet.
@@ -796,3 +747,104 @@ def test_upsample():
                               dtype='float64')
 
     assert ds.data.equals(correct_df)
+
+
+def test_select_col():
+    """
+    Test that we can select one column from a DataSet.
+    """
+    index = pd.date_range(start='1/1/2020', periods=3, freq='1D')
+    data = [['1', '2', '3'],
+            ['11', '22', '33'],
+            ['111', '222', '333']]
+
+    col_nms = ['a', 'b', 'c']
+
+    df = pd.DataFrame(data=data,
+                      index=index,
+                      columns=col_nms)
+
+    ds = DataSet(
+        name='test',
+        descr='some descr',
+        dtype=TIME_SERIES,
+        stype='1D',
+        cols=[
+            Col(name='a'),
+            Col(name='b'),
+            Col(name='c')],
+        df=df
+    )
+
+    correct_index = pd.date_range(start='1/1/2020', periods=3, freq='1D')
+    df = pd.DataFrame(data=['3', '33', '333'],
+                      index=correct_index,
+                      columns=['c'])
+
+    correct_ds = DataSet(
+        name='test',
+        descr='some descr',
+        dtype=TIME_SERIES,
+        stype='1D',
+        cols=[Col(name='c')],
+        df=df
+    )
+
+    select_col(ds, 'c')
+
+    assert ds == correct_ds
+
+
+def test_type_col():
+    """
+    Test that we can type all the columns of a DataSet to one type.
+    """
+    index = pd.date_range(start='1/1/2020', periods=3, freq='1D')
+    data = [['1', '2', '3'],
+            ['11', '22', '33'],
+            ['111', '222', '333']]
+
+    col_nms = ['a', 'b', 'c']
+
+    df = pd.DataFrame(data=data,
+                      index=index,
+                      columns=col_nms)
+
+    ds = DataSet(
+        name='test',
+        descr='some descr',
+        dtype=TIME_SERIES,
+        stype='1D',
+        cols=[
+            Col(name='a'),
+            Col(name='b'),
+            Col(name='c')],
+        df=df
+    )
+
+    correct_index = pd.date_range(start='1/1/2020', periods=3, freq='1D')
+    correct_data = [
+        [1, 2, 3],
+        [11, 22, 33],
+        [111, 222, 333]
+    ]
+
+    df = pd.DataFrame(data=correct_data,
+                      index=correct_index,
+                      columns=col_nms)
+
+    correct_ds = DataSet(
+        name='test',
+        descr='some descr',
+        dtype=TIME_SERIES,
+        stype='1D',
+        cols=[
+            Col(name='a', type_='int64'),
+            Col(name='b', type_='int64'),
+            Col(name='c', type_='int64')],
+        df=df
+    )
+
+    type_ds(ds, 'int64')
+
+    assert ds == correct_ds

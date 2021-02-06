@@ -78,6 +78,13 @@ class Col(object):
                    type_=json_dict.get(COL_TYPE),
                    footnotes=json_dict.get(FOOTNOTES))
 
+    def copy(self):
+        return Col(
+            name=self.name,
+            type_=self.type_,
+            footnotes=self.footnotes.copy()
+        )
+
 
 class DataSet(object):
     """This class represents a distinct collection of data.
@@ -320,3 +327,16 @@ class DataSet(object):
             self.data.index = self.data.index.strftime(date_format)
 
         return self.data.to_csv()
+
+    def copy(self):
+        return DataSet(
+            name=self.name,
+            descr=self.descr,
+            tag=self.tag,
+            dtype=self.dtype,
+            stype=self.stype,
+            our_hdrs=self.our_hdrs,
+            api_resp_hdrs=self.api_resp_hdrs,
+            cols=[col.copy() for col in self.cols],
+            df=self.data.copy()
+        )

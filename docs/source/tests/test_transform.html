@@ -99,6 +99,12 @@ a specified value.</p></div>
 <div class="desc"><p>Test that rows with data that can't be cast to the requested type are
 removed from the result DataSet.</p></div>
 </dd>
+<dt id="source.tests.test_transform.test_select_col"><code class="name flex">
+<span>def <span class="ident">test_select_col</span></span>(<span>)</span>
+</code></dt>
+<dd>
+<div class="desc"><p>Test that we can select one column from a DataSet.</p></div>
+</dd>
 <dt id="source.tests.test_transform.test_select_columns"><code class="name flex">
 <span>def <span class="ident">test_select_columns</span></span>(<span>)</span>
 </code></dt>
@@ -122,11 +128,11 @@ we group the values per year by taking the mean.</p></div>
 a monthly dataset. Since we have to choose a upsampling method,
 we extrapolate the values to months by forward filling.</p></div>
 </dd>
-<dt id="source.tests.test_transform.test_type_cast"><code class="name flex">
-<span>def <span class="ident">test_type_cast</span></span>(<span>)</span>
+<dt id="source.tests.test_transform.test_type_col"><code class="name flex">
+<span>def <span class="ident">test_type_col</span></span>(<span>)</span>
 </code></dt>
 <dd>
-<div class="desc"></div>
+<div class="desc"><p>Test that we can type all the columns of a DataSet to one type.</p></div>
 </dd>
 <dt id="source.tests.test_transform.test_upsample"><code class="name flex">
 <span>def <span class="ident">test_upsample</span></span>(<span>)</span>
@@ -163,10 +169,11 @@ we extrapolate the values to months by forward filling.</p></div>
 <li><code><a title="source.tests.test_transform.test_rename_columns" href="#source.tests.test_transform.test_rename_columns">test_rename_columns</a></code></li>
 <li><code><a title="source.tests.test_transform.test_row_filter" href="#source.tests.test_transform.test_row_filter">test_row_filter</a></code></li>
 <li><code><a title="source.tests.test_transform.test_rows_with_uncastible_data" href="#source.tests.test_transform.test_rows_with_uncastible_data">test_rows_with_uncastible_data</a></code></li>
+<li><code><a title="source.tests.test_transform.test_select_col" href="#source.tests.test_transform.test_select_col">test_select_col</a></code></li>
 <li><code><a title="source.tests.test_transform.test_select_columns" href="#source.tests.test_transform.test_select_columns">test_select_columns</a></code></li>
 <li><code><a title="source.tests.test_transform.test_transform_from_monthly_to_yearly" href="#source.tests.test_transform.test_transform_from_monthly_to_yearly">test_transform_from_monthly_to_yearly</a></code></li>
 <li><code><a title="source.tests.test_transform.test_transform_from_yearly_to_monthly" href="#source.tests.test_transform.test_transform_from_yearly_to_monthly">test_transform_from_yearly_to_monthly</a></code></li>
-<li><code><a title="source.tests.test_transform.test_type_cast" href="#source.tests.test_transform.test_type_cast">test_type_cast</a></code></li>
+<li><code><a title="source.tests.test_transform.test_type_col" href="#source.tests.test_transform.test_type_col">test_type_col</a></code></li>
 <li><code><a title="source.tests.test_transform.test_upsample" href="#source.tests.test_transform.test_upsample">test_upsample</a></code></li>
 </ul>
 </li>

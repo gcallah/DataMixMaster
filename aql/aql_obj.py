@@ -9,8 +9,10 @@ import sys
 from typing import List
 
 from aql.common import NAME, JOIN_QUERIES, ID, BEFORE_QUERIES, QUERIES
+from exceptions.exceptions import BadQueryError
 from source.data_set import DataSet
 from source.join_cols import join_cols
+from source.transform import select_col, type_ds
 
 DS = 'DataSet'
 TAB_STOP = 4
@@ -206,7 +208,7 @@ class AQLRowCond(AQLObject):
         print(f"Filter rows by condition: {self.name}")
 
 
-class AQLColSpec(AQLList):
+class AQLColSpecs(AQLList):
     """
     Holds a list of Column Transformation Instructions.
     """
@@ -217,7 +219,28 @@ class AQLColSpec(AQLList):
         print("Transform each column separately.")
         cols = super().exec(**kwargs)
         print("Join transformed columns.")
-        # return join_cols(cols)
+        return join_cols(cols)
+
+
+class AQLColSpec(OrderedAQLDict):
+    """
+    Column Transformation Instructions for just one DataSet column.
+    """
+    def __init__(self, name, dct, order):
+        if NAME not in dct:
+            raise BadQueryError(f"Col Spec missing required field: {NAME}.")
+        super().__init__(name, dct, order)
+
+    def exec(self, **kwargs):
+        """
+        Copies DataSet, selects one column from it, and applies transformations
+        to it.
+        """
+        ret = kwargs.copy()
+        ret[DS] = ret[DS].copy()
+        for k in self.order:
+            ret[DS] = self.dct[k].exec(**ret)
+        return ret[DS]
 
 
 class NameColTI(AQLObject):
@@ -229,7 +252,7 @@ class NameColTI(AQLObject):
         Picks a column out by name.
         """
         print(f"Select column named {self.name}")
-        return self.name
+        return select_col(kwargs[DS], self.name)
 
 
 class TypeColTI(AQLObject):
@@ -241,6 +264,7 @@ class TypeColTI(AQLObject):
         Type-casts a DataSet column.
         """
         print(f"Type-cast to {self.name}")
+        return type_ds(kwargs[DS], self.name)
 
 
 class ResampleColTI(AQLDict):
@@ -287,7 +311,7 @@ def main():
     aql = parse_aql(yaml_text)
     aql.pretty_print()
     ds = aql.exec()
-    print(ds.data)
+    print(ds)
 
 
 if __name__ == "__main__":

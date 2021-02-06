@@ -14,6 +14,27 @@ DIFF = 'diff'
 DEF_ORIGIN = 'start_day'
 
 
+def select_col(ds: DataSet, name: str) -> DataSet:
+    """
+    Returns a function that selects columns from a DataSet.
+    """
+    ds.cols = [col for col in ds.cols if col.name == name]
+    # TODO: custom exception when not one matching col
+    ds.data = ds.data[[name]]
+    return ds
+
+
+def type_ds(ds: DataSet, type_: str) -> DataSet:
+    """
+    Casts all columns of a DataSet to a single type.
+    """
+    for col in ds.cols:
+        col.type_ = type_
+    # TODO: handle uncastable rows (see old way of casting columns).
+    ds.data = ds.data.astype(type_)
+    return ds
+
+
 def transform(ds: DataSet,
               api_spec: APISpec,
               target: Target) -> DataSet:
@@ -296,25 +317,6 @@ def select(names) -> Callable[[DataSet], DataSet]:
                    if col.name in names]
 
         ds.data = ds.data[names]
-
-        return ds
-
-    return f
-
-
-def type_ds(t: str) -> Callable:
-    """
-    Returns a function that type-casts all columns of a DataSet to a single
-    type.
-    """
-    def f(ds):
-        if not t:
-            return ds
-
-        for col in ds.cols:
-            col.type_ = t
-
-        ds.data = ds.data.astype(t)
 
         return ds
 

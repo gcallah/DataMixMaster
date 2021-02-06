@@ -5,8 +5,8 @@ Module for parsing the queries section of an AQL query.
 """
 from aql.aql_obj import (
     AQLList, AQLObject, AQLDict, AQLSourceID, AQLIndexShift, AQLRowSpec,
-    AQLRowCond, NameColTI, TypeColTI, FormatColTI, RenameColTI, AQLColSpec,
-    ResampleColTI, AQLQuery
+    AQLRowCond, NameColTI, TypeColTI, FormatColTI, RenameColTI, AQLColSpecs,
+    ResampleColTI, AQLQuery, AQLColSpec
 )
 from aql.common import (
     COLS, ROWS, INDEX, QUERIES, QUERY, ID, NAME, TYPE, FUNC,
@@ -94,6 +94,7 @@ def parse_rename(ti: str) -> RenameColTI:
     return RenameColTI(ti)
 
 
+DEF_COL_TIS_ORDER = [NAME, TYPE, RESAMPLE, FORMAT, RENAME]
 COL_TIS = {
     NAME: parse_name,
     TYPE: parse_type,
@@ -114,10 +115,10 @@ def parse_col_TIs(ti: dict) -> AQLDict:
         if key not in COL_TIS:
             raise BadQueryError(f"Invalid column transformation: {key}")
         dct[key] = COL_TIS[key](ti[key])
-    return AQLDict(COL_TI, dct)
+    return AQLColSpec(COL_TI, dct, DEF_COL_TIS_ORDER)
 
 
-def parse_col_spec(col_spec: dict) -> AQLColSpec:
+def parse_col_spec(col_spec: dict) -> AQLColSpecs:
     """
     The column spec is a list of column transformation instructions.
     """
@@ -125,7 +126,7 @@ def parse_col_spec(col_spec: dict) -> AQLColSpec:
     lst = []
     for elm in col_spec:
         lst.append(parse_col_TIs(elm))
-    return AQLColSpec(COLS, lst)
+    return AQLColSpecs(COLS, lst)
 
 
 def parse_row_cond(ti: str) -> AQLRowCond:

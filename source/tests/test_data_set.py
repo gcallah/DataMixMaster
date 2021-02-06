@@ -258,3 +258,37 @@ def test_user_supplied_column(call):
     ds = DataSet.from_api_call(NON_EXISTENT_API)
 
     assert set(ds.data.columns) == {"metal", "col1", "col2"}
+
+
+def test_data_set_copy():
+    """
+    Test that we can deep copy DataSets.
+    """
+    ds1 = DataSet(
+        name='test',
+        descr='test descr',
+        tag='tag',
+        dtype=TIME_SERIES,
+        stype='1D',
+        our_hdrs=dict(hdr='val'),
+        api_resp_hdrs=dict(resp_code='things went well!'),
+        cols=[Col(name='a'), Col(name='b')],
+        df=pd.DataFrame(
+            columns=['a', 'b'],
+            index=pd.date_range(start='1/1/2020', periods=3, freq='1D'),
+            data=[
+                [1, 2],
+                [3, 4],
+                [5, 6]
+            ]
+        )
+    )
+
+    ds2 = ds1.copy()
+
+    assert ds1 == ds2
+    assert id(ds1) != id(ds2)
+    assert id(ds1.data) != id(ds2.data)
+    for ds1_col in ds1.cols:
+        ds2_col = ds2.get_col(ds1_col.name)
+        assert id(ds1_col) != id(ds2_col)
