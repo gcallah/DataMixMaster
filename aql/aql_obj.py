@@ -8,11 +8,14 @@ The AQL target language.
 import sys
 from typing import List
 
-from aql.common import NAME, JOIN_QUERIES, ID, BEFORE_QUERIES, QUERIES
+from aql.common import (
+    NAME, JOIN_QUERIES, ID, BEFORE_QUERIES, QUERIES, FREQ,
+    FUNC, ORIGIN
+)
 from exceptions.exceptions import BadQueryError
 from source.data_set import DataSet
 from source.join_cols import join_cols
-from source.transform import select_col, type_ds
+from source.transform import select_col, type_ds, update_freq
 
 DS = 'DataSet'
 TAB_STOP = 4
@@ -275,7 +278,16 @@ class ResampleColTI(AQLDict):
         """
         Resamples a DataSet column.
         """
-        print(f"Apply resample {self.dct} to DataSet.")
+        kwargs.copy()
+        resample_params = super().exec(**kwargs)
+        kwargs.update(resample_params)
+        ds = kwargs[DS]
+        print(f"Apply resample {self.dct} to DataSet (name={ds.name}).")
+        return update_freq(
+            ds=ds,
+            freq=kwargs.get(FREQ),
+            func=kwargs.get(FUNC),
+            origin=kwargs.get(ORIGIN))
 
 
 class FormatColTI(AQLObject):

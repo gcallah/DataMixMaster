@@ -688,7 +688,7 @@ def test_downsample():
                  cols=cols,
                  df=df)
 
-    ds = update_freq('2D', 'mean')(ds)
+    ds = update_freq(ds, '2D', 'mean')
 
     correct_index = pd.date_range(start='1/1/2020', periods=2, freq='2D')
     correct_data = [[1.5, 1.5], [3.5, 3.5]]
@@ -728,7 +728,7 @@ def test_upsample():
                  cols=cols,
                  df=df)
 
-    ds = update_freq('1MS', 'ffill')(ds)
+    ds = update_freq(ds, '1MS', 'ffill')
 
     print(f'{ds=}')
 

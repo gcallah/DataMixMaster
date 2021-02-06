@@ -35,6 +35,22 @@ def type_ds(ds: DataSet, type_: str) -> DataSet:
     return ds
 
 
+def update_freq(ds, freq, func, origin=None):
+    """
+    Returns a method that updates a DataSet's frequency.
+    """
+    diff = _freq_diff(ds.stype, freq)
+
+    if diff < 0:
+        ds = _downsample2(ds, freq, func, origin)
+    elif diff > 0:
+        ds = _upsample2(ds, freq, func)
+
+    ds.freq = freq
+
+    return ds
+
+
 def transform(ds: DataSet,
               api_spec: APISpec,
               target: Target) -> DataSet:
@@ -257,25 +273,6 @@ def _update_no_freq(col_specs: List[ColSpec],
 
     # apply
     ds.data = ds.data.apply(_multi_func(col_funcs))
-
-
-def update_freq(freq, func, origin=None):
-    """
-    Returns a method that updates a DataSet's frequency.
-    """
-    def f(ds: DataSet) -> DataSet:
-        diff = _freq_diff(ds.stype, freq)
-
-        if diff < 0:
-            ds = _downsample2(ds, freq, func, origin)
-        elif diff > 0:
-            ds = _upsample2(ds, freq, func)
-
-        ds.freq = freq
-
-        return ds
-
-    return f
 
 
 def _downsample2(ds: DataSet,
