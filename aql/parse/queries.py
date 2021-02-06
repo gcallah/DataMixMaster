@@ -4,9 +4,9 @@
 Module for parsing the queries section of an AQL query.
 """
 from aql.aql_obj import (
-    AQLList, AQLObject, OrderedAQLDict, AQLDict,
-    AQLSourceID, AQLIndexShift, AQLRowSpec, AQLRowCond, NameColTI, TypeColTI,
-    FormatColTI, RenameColTI, AQLColSpec, ResampleColTI
+    AQLList, AQLObject, AQLDict, AQLSourceID, AQLIndexShift, AQLRowSpec,
+    AQLRowCond, NameColTI, TypeColTI, FormatColTI, RenameColTI, AQLColSpec,
+    ResampleColTI, AQLQuery
 )
 from aql.common import (
     COLS, ROWS, INDEX, QUERIES, QUERY, ID, NAME, TYPE, FUNC,
@@ -233,7 +233,7 @@ def parse_query_sec(query_specs: dict) -> AQLDict:
     dct = dict()
     for spec_nm, spec in query_specs.items():
         dct[spec_nm] = parse_query_spec(spec_nm, spec)
-    return OrderedAQLDict(QUERY, dct, order=DEF_QUERY_SPEC_ORD)
+    return AQLQuery(QUERY, dct, order=DEF_QUERY_SPEC_ORD)
 
 
 def parse_queries(section: list) -> AQLList:

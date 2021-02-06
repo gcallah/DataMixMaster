@@ -8,9 +8,11 @@ The AQL target language.
 import sys
 from typing import List
 
-from aql.common import NAME, JOIN_QUERIES, ID
+from aql.common import NAME, JOIN_QUERIES, ID, BEFORE_QUERIES, QUERIES
 from source.data_set import DataSet
+from source.join_cols import join_cols
 
+DS = 'DataSet'
 TAB_STOP = 4
 
 
@@ -39,7 +41,6 @@ class AQLDict(AQLObject):
     """
     An dict AQLObject. Each value executes independently of the rest.
     """
-
     def __init__(self, name, dct):
         super().__init__(name)
         self.dct = dct
@@ -64,11 +65,10 @@ class OrderedAQLDict(AQLDict):
     return of each execution is used in the input for the next executable in
     the dict.
     """
-
     def __init__(self, name, dct, order):
         super().__init__(name, dct)
         self.dct = dct
-        self.order = order
+        self.order = [k for k in order if k in dct]
 
     def exec(self, **kwargs):
         keys = [k for k in self.order if k in self.dct]
@@ -83,7 +83,6 @@ class AQLList(AQLObject):
     """
     A List of AQL Objects.
     """
-
     def __init__(self, name: str, lst: List[AQLObject]):
         super().__init__(name)
         self.lst = lst
@@ -106,31 +105,57 @@ class AQLProg(OrderedAQLDict):
     """
     Root of program tree.
     """
-
     def __init__(self, name, dct, order):
-        super().__init__(name, dct, order)
-        if JOIN_QUERIES not in self.dct:
+        if JOIN_QUERIES not in dct:
             from aql.parse.join_queries import DEF_JOIN_QUERIES_ORD
-            self.dct[JOIN_QUERIES] = AQLJoin(JOIN_QUERIES,
-                                             dct=dict(),
-                                             order=DEF_JOIN_QUERIES_ORD)
+            dct[JOIN_QUERIES] = AQLJoin(JOIN_QUERIES,
+                                        dct=dict(),
+                                        order=DEF_JOIN_QUERIES_ORD)
+        super().__init__(name, dct, order)
+
+    def exec(self) -> DataSet:
+        kwargs = self.before_queries()
+        dss = self.queries(**kwargs)
+        ds = self.join(dss)
+        # todo: ds = self.post_join(ds)
+        return ds
+
+    def before_queries(self) -> dict:
+        target = self.dct.get(BEFORE_QUERIES)
+        return target.exec() if target else dict()
+
+    def queries(self, **kwargs) -> List[DataSet]:
+        queries = self.dct.get(QUERIES)
+        return queries.exec(**kwargs) if queries else list()
+
+    def join(self, dss: List[DataSet]) -> DataSet:
+        join = self.dct.get(JOIN_QUERIES)
+        return join.exec(dss)
+
+
+class AQLQuery(OrderedAQLDict):
+    """
+    Holds query to fetch and transform a DataSet from a single source.
+    """
+    def exec(self, **kwargs) -> DataSet:
+        ret = kwargs.copy()
+        for k in self.order:
+            ret[DS] = self.dct[k].exec(**ret)
+        return ret[DS]
 
 
 class AQLJoin(OrderedAQLDict):
     """
     Holds join instructions.
     """
-
-    def exec(self, **kwargs):
-        super().exec(**kwargs)
-        print("join cols")
+    def exec(self, dss) -> DataSet:
+        return join_cols(dss)
 
 
 class AQLSourceID(AQLObject):
     """
     Holds the ID of the API to call.
     """
-
     def exec(self, **kwargs) -> DataSet:
         """
         Calls API and returns DataSet.
@@ -145,7 +170,6 @@ class AQLIndexShift(AQLObject):
     """
     Holds index shift value.
     """
-
     def exec(self, **kwargs):
         """
         Shifts a DataSet's index.
@@ -162,7 +186,6 @@ class AQLRowSpec(AQLList):
     """
     A list of criteria to filter out a DataSet's rows.
     """
-
     def exec(self, **kwargs):
         # from aql.parse import ID
         # ds = kwargs[ID]
@@ -176,7 +199,6 @@ class AQLRowCond(AQLObject):
     """
     Holds row filter condition.
     """
-
     def exec(self, **kwargs):
         """
         Filters rows by condition.
@@ -188,7 +210,6 @@ class AQLColSpec(AQLList):
     """
     Holds a list of Column Transformation Instructions.
     """
-
     def exec(self, **kwargs):
         """
         Transforms columns one-by-one then joins them.
@@ -203,7 +224,6 @@ class NameColTI(AQLObject):
     """
     Holds a column name.
     """
-
     def exec(self, **kwargs):
         """
         Picks a column out by name.
@@ -266,7 +286,8 @@ def main():
     from aql.parse.parse_prog import parse_aql
     aql = parse_aql(yaml_text)
     aql.pretty_print()
-    aql.exec()
+    ds = aql.exec()
+    print(ds.data)
 
 
 if __name__ == "__main__":

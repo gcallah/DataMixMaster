@@ -45,7 +45,7 @@ def parse_section(name: str, section: dict) -> AQLObject:
     return SECTIONS[name](section)
 
 
-def parse_aql(yaml_text: str) -> AQLDict:
+def parse_aql(yaml_text: str) -> AQLProg:
     """
     An AQL program consists of zero or more instances of:
         Section

@@ -5,5 +5,3 @@ consts:
 
 queries:
   - "id": 15
-    "index":
-      shift: '1M'
