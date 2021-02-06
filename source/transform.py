@@ -37,7 +37,7 @@ def type_ds(ds: DataSet, type_: str) -> DataSet:
 
 def resample(ds, freq, func, origin=None):
     """
-    Resample
+    Resample DataSet.
     """
     diff = _freq_diff(ds.stype, freq)
 
@@ -46,7 +46,7 @@ def resample(ds, freq, func, origin=None):
     elif diff > 0:
         ds = _upsample2(ds, freq, func)
 
-    ds.freq = freq
+    ds.stype = freq
 
     return ds
 

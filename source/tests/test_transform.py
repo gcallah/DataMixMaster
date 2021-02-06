@@ -738,7 +738,15 @@ def test_downsample():
                               index=correct_index,
                               columns=correct_col_nms)
 
-    assert ds.data.equals(correct_df)
+    correct_ds = DataSet(name='test',
+                         descr='test transform from yearly to monthly',
+                         dtype=TIME_SERIES,
+                         stype='2D',
+                         cols=[Col(name='val'), Col('val2')],
+                         df=correct_df
+                         )
+
+    assert ds == correct_ds
 
 
 @pytest.mark.skip("Expected behavior for the AQL query needs definition.")
@@ -786,7 +794,15 @@ def test_upsample():
                               columns=correct_col_nms,
                               dtype='float64')
 
-    assert ds.data.equals(correct_df)
+    correct_ds = DataSet(name='test',
+                         descr='test transform from yearly to monthly',
+                         dtype=TIME_SERIES,
+                         stype='1YS',
+                         cols=[Col(name='val')],
+                         df=correct_df
+                         )
+
+    assert ds == correct_ds
 
 
 def test_select_col():
