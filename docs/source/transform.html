@@ -30,11 +30,23 @@
 <section>
 <h2 class="section-title" id="header-functions">Functions</h2>
 <dl>
+<dt id="source.transform.format_ds"><code class="name flex">
+<span>def <span class="ident">format_ds</span></span>(<span>ds, fmt)</span>
+</code></dt>
+<dd>
+<div class="desc"><p>Applies a format to all columns in a DataSet.</p></div>
+</dd>
 <dt id="source.transform.rename"><code class="name flex">
 <span>def <span class="ident">rename</span></span>(<span>d: dict) ‑> Callable</span>
 </code></dt>
 <dd>
 <div class="desc"><p>Returns a function that renames DataSet column names.</p></div>
+</dd>
+<dt id="source.transform.resample"><code class="name flex">
+<span>def <span class="ident">resample</span></span>(<span>ds, freq, func, origin=None)</span>
+</code></dt>
+<dd>
+<div class="desc"><p>Resample</p></div>
 </dd>
 <dt id="source.transform.select"><code class="name flex">
 <span>def <span class="ident">select</span></span>(<span>names) ‑> Callable[[<a title="source.data_set.DataSet" href="data_set.html#source.data_set.DataSet">DataSet</a>], <a title="source.data_set.DataSet" href="data_set.html#source.data_set.DataSet">DataSet</a>]</span>
@@ -74,12 +86,6 @@
 <dd>
 <div class="desc"><p>Casts all columns of a DataSet to a single type.</p></div>
 </dd>
-<dt id="source.transform.update_freq"><code class="name flex">
-<span>def <span class="ident">update_freq</span></span>(<span>ds, freq, func, origin=None)</span>
-</code></dt>
-<dd>
-<div class="desc"><p>Returns a method that updates a DataSet's frequency.</p></div>
-</dd>
 </dl>
 </section>
 <section>
@@ -98,12 +104,13 @@
 </li>
 <li><h3><a href="#header-functions">Functions</a></h3>
 <ul class="two-column">
+<li><code><a title="source.transform.format_ds" href="#source.transform.format_ds">format_ds</a></code></li>
 <li><code><a title="source.transform.rename" href="#source.transform.rename">rename</a></code></li>
+<li><code><a title="source.transform.resample" href="#source.transform.resample">resample</a></code></li>
 <li><code><a title="source.transform.select" href="#source.transform.select">select</a></code></li>
 <li><code><a title="source.transform.select_col" href="#source.transform.select_col">select_col</a></code></li>
 <li><code><a title="source.transform.transform" href="#source.transform.transform">transform</a></code></li>
 <li><code><a title="source.transform.type_ds" href="#source.transform.type_ds">type_ds</a></code></li>
-<li><code><a title="source.transform.update_freq" href="#source.transform.update_freq">update_freq</a></code></li>
 </ul>
 </li>
 </ul>

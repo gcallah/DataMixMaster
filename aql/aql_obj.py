@@ -10,12 +10,12 @@ from typing import List
 
 from aql.common import (
     NAME, JOIN_QUERIES, ID, BEFORE_QUERIES, QUERIES, FREQ,
-    FUNC, ORIGIN
+    FUNC, ORIGIN, FORMAT
 )
 from exceptions.exceptions import BadQueryError
 from source.data_set import DataSet
 from source.join_cols import join_cols
-from source.transform import select_col, type_ds, update_freq
+from source.transform import select_col, type_ds, resample, format_ds
 
 DS = 'DataSet'
 TAB_STOP = 4
@@ -283,7 +283,7 @@ class ResampleColTI(AQLDict):
         kwargs.update(resample_params)
         ds = kwargs[DS]
         print(f"Apply resample {self.dct} to DataSet (name={ds.name}).")
-        return update_freq(
+        return resample(
             ds=ds,
             freq=kwargs.get(FREQ),
             func=kwargs.get(FUNC),
@@ -299,6 +299,7 @@ class FormatColTI(AQLObject):
         Applies string format to a DataSet column.
         """
         print(f"Apply format {self.name} to DataSet")
+        return format_ds(kwargs[DS], self.name)
 
 
 class RenameColTI(AQLObject):

@@ -35,9 +35,9 @@ def type_ds(ds: DataSet, type_: str) -> DataSet:
     return ds
 
 
-def update_freq(ds, freq, func, origin=None):
+def resample(ds, freq, func, origin=None):
     """
-    Returns a method that updates a DataSet's frequency.
+    Resample
     """
     diff = _freq_diff(ds.stype, freq)
 
@@ -48,6 +48,15 @@ def update_freq(ds, freq, func, origin=None):
 
     ds.freq = freq
 
+    return ds
+
+
+def format_ds(ds, fmt):
+    """
+    Applies a format to all columns in a DataSet.
+    """
+    for col_nm in ds.data:
+        ds.data[col_nm] = ds.data[col_nm].map(lambda x: f'{x:{fmt}}')
     return ds
 
 

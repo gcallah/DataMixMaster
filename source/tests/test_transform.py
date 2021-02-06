@@ -8,8 +8,8 @@ from source.constants import TIME_SERIES
 from source.data_set import DataSet, Col
 from aql.spec import ColSpec, RowSpec, Target, assemble_spec
 from source.transform import (
-    transform, update_freq, select_col,
-    type_ds
+    transform, resample, select_col,
+    type_ds, format_ds
 )
 
 
@@ -664,6 +664,46 @@ def test_col_formats():
     assert ds.data.equals(correct_df)
 
 
+def test_format():
+    """
+    Test format_ds.
+    """
+    index = pd.date_range(start='1/1/2020', periods=3, freq='1D')
+    data = [[.1, .2, .3],
+            [.11, .22, .33],
+            [.111, .222, .333]]
+    col_nms = ['a', 'b', 'c']
+
+    df = pd.DataFrame(data=data,
+                      index=index,
+                      columns=col_nms)
+
+    cols = [Col(name=col_nm) for col_nm in col_nms]
+
+    ds = DataSet(
+        name="test ds",
+        descr="test ds",
+        dtype=TIME_SERIES,
+        stype="1M",
+        cols=cols,
+        df=df
+    )
+
+    format_ds(ds, ".1%")
+
+    correct_data = [
+        ['10.0%', '20.0%', '30.0%'],
+        ['11.0%', '22.0%', '33.0%'],
+        ['11.1%', '22.2%', '33.3%']
+    ]
+
+    correct_df = pd.DataFrame(data=correct_data,
+                              index=index,
+                              columns=col_nms)
+
+    assert ds.data.equals(correct_df)
+
+
 def test_downsample():
     """
     Test that we can downsample a DataSet.
@@ -688,7 +728,7 @@ def test_downsample():
                  cols=cols,
                  df=df)
 
-    ds = update_freq(ds, '2D', 'mean')
+    ds = resample(ds, '2D', 'mean')
 
     correct_index = pd.date_range(start='1/1/2020', periods=2, freq='2D')
     correct_data = [[1.5, 1.5], [3.5, 3.5]]
@@ -728,7 +768,7 @@ def test_upsample():
                  cols=cols,
                  df=df)
 
-    ds = update_freq(ds, '1MS', 'ffill')
+    ds = resample(ds, '1MS', 'ffill')
 
     print(f'{ds=}')
 
