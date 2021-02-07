@@ -32,7 +32,7 @@ queries:
         rename: "Initial Jobless Claims"
   - id: 39
     rows:
-      - cond: "statefips == ${FIPS:48}"
+      - "statefips == ${FIPS:48}"
     cols:
       - name: bg_posts
         type: float64

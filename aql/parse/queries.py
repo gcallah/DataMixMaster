@@ -137,33 +137,14 @@ def parse_row_cond(ti: str) -> AQLRowCond:
     return AQLRowCond(ti)
 
 
-ROW_TIS = {
-    COND: parse_row_cond
-}
-
-
-def parse_row_TIs(ti: dict) -> AQLDict:
-    """
-    Row Transformation Instructions are a dictionary of row instructions. So:
-        ROW_TIS_NAME: ROW_TIS_BODY
-    """
-    print("In parse_row_TIs")
-    dct = dict()
-    for key in ti:
-        if key not in ROW_TIS:
-            raise BadQueryError(f"Invalid row transformation: {key}")
-        dct[key] = ROW_TIS[key](ti[key])
-    return AQLDict(ROW_TI, dct)
-
-
 def parse_row_spec(row_spec: list) -> AQLRowSpec:
     """
-    The row spec is a list of row transformation instructions.
+    The row spec is a list of row conditions.
     """
     print("In parse_rows")
     lst = []
     for elm in row_spec:
-        lst.append(parse_row_TIs(elm))
+        lst.append(parse_row_cond(elm))
     return AQLRowSpec(ROWS, lst)
 
 

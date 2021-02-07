@@ -14,6 +14,14 @@ DIFF = 'diff'
 DEF_ORIGIN = 'start_day'
 
 
+def select_rows(ds: DataSet, cond: str) -> DataSet:
+    """
+    Selects a DataSet's rows meeting a condition.
+    """
+    ds.data = ds.data.query(cond)
+    return ds
+
+
 def select_col(ds: DataSet, name: str) -> DataSet:
     """
     Returns a function that selects columns from a DataSet.
@@ -142,7 +150,7 @@ def _select_rows(api_spec, ds):
     Select rows meeting a query condition.
     """
     for row_spec in api_spec.row_specs:
-        ds.data = ds.data.query(row_spec.cond)
+        ds = select_rows(ds, row_spec.cond)
 
     return ds
 

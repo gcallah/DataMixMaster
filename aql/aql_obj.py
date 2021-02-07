@@ -17,7 +17,7 @@ from source.data_set import DataSet
 from source.join_cols import join_cols
 from source.transform import (
     select_col, type_ds, resample, format_ds,
-    rename_col, shift_index
+    rename_col, shift_index, select_rows
 )
 
 DS = 'DataSet'
@@ -209,9 +209,11 @@ class AQLRowSpec(AQLList):
         # from aql.parse import ID
         # ds = kwargs[ID]
         # ds = shift_index(self.name, ds)
-        super().exec(**kwargs)
         print(f"Filter rows.")
-        # return ds
+        kwargs = kwargs.copy()
+        for row_cond in self.lst:
+            kwargs[DS] = row_cond.exec(**kwargs)
+        return kwargs[DS]
 
 
 class AQLRowCond(AQLObject):
@@ -223,6 +225,7 @@ class AQLRowCond(AQLObject):
         Filters rows by condition.
         """
         print(f"Filter rows by condition: {self.name}")
+        return select_rows(kwargs[DS], self.name)
 
 
 class AQLColSpecs(AQLList):

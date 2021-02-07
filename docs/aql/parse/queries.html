@@ -126,13 +126,6 @@ RESAMPLE_PARAM_NAME: RESAMPLE PARAM</p></div>
 <dd>
 <div class="desc"><p>RESAMPLE PARAM NAME and RESAMPLE PARAM</p></div>
 </dd>
-<dt id="aql.parse.queries.parse_row_TIs"><code class="name flex">
-<span>def <span class="ident">parse_row_TIs</span></span>(<span>ti: dict) ‑> <a title="aql.aql_obj.AQLDict" href="../aql_obj.html#aql.aql_obj.AQLDict">AQLDict</a></span>
-</code></dt>
-<dd>
-<div class="desc"><p>Row Transformation Instructions are a dictionary of row instructions. So:
-ROW_TIS_NAME: ROW_TIS_BODY</p></div>
-</dd>
 <dt id="aql.parse.queries.parse_row_cond"><code class="name flex">
 <span>def <span class="ident">parse_row_cond</span></span>(<span>ti: str) ‑> <a title="aql.aql_obj.AQLRowCond" href="../aql_obj.html#aql.aql_obj.AQLRowCond">AQLRowCond</a></span>
 </code></dt>
@@ -143,7 +136,7 @@ ROW_TIS_NAME: ROW_TIS_BODY</p></div>
 <span>def <span class="ident">parse_row_spec</span></span>(<span>row_spec: list) ‑> <a title="aql.aql_obj.AQLRowSpec" href="../aql_obj.html#aql.aql_obj.AQLRowSpec">AQLRowSpec</a></span>
 </code></dt>
 <dd>
-<div class="desc"><p>The row spec is a list of row transformation instructions.</p></div>
+<div class="desc"><p>The row spec is a list of row conditions.</p></div>
 </dd>
 <dt id="aql.parse.queries.parse_source_id"><code class="name flex">
 <span>def <span class="ident">parse_source_id</span></span>(<span>id_spec: str) ‑> <a title="aql.aql_obj.AQLSourceID" href="../aql_obj.html#aql.aql_obj.AQLSourceID">AQLSourceID</a></span>
@@ -190,7 +183,6 @@ ROW_TIS_NAME: ROW_TIS_BODY</p></div>
 <li><code><a title="aql.parse.queries.parse_rename" href="#aql.parse.queries.parse_rename">parse_rename</a></code></li>
 <li><code><a title="aql.parse.queries.parse_resample" href="#aql.parse.queries.parse_resample">parse_resample</a></code></li>
 <li><code><a title="aql.parse.queries.parse_resample_ti" href="#aql.parse.queries.parse_resample_ti">parse_resample_ti</a></code></li>
-<li><code><a title="aql.parse.queries.parse_row_TIs" href="#aql.parse.queries.parse_row_TIs">parse_row_TIs</a></code></li>
 <li><code><a title="aql.parse.queries.parse_row_cond" href="#aql.parse.queries.parse_row_cond">parse_row_cond</a></code></li>
 <li><code><a title="aql.parse.queries.parse_row_spec" href="#aql.parse.queries.parse_row_spec">parse_row_spec</a></code></li>
 <li><code><a title="aql.parse.queries.parse_source_id" href="#aql.parse.queries.parse_source_id">parse_source_id</a></code></li>
