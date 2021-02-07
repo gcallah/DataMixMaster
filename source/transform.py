@@ -60,14 +60,16 @@ def type_ds(ds: DataSet, type_: str) -> DataSet:
 def resample(ds: DataSet,
              freq: str,
              func: str,
-             origin: str = None) -> DataSet:
+             origin: str = None,
+             label: str = None,
+             closed: str = None) -> DataSet:
     """
     Resample DataSet.
     """
     diff = _freq_diff(ds.stype, freq)
 
     if diff < 0:
-        ds = _downsample2(ds, freq, func, origin)
+        ds = _downsample2(ds, freq, func, origin, label, closed)
     elif diff > 0:
         ds = _upsample2(ds, freq, func)
 

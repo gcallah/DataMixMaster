@@ -10,7 +10,7 @@ from typing import List
 
 from aql.common import (
     NAME, JOIN_QUERIES, ID, BEFORE_QUERIES, QUERIES, FREQ,
-    FUNC, ORIGIN, FORMAT
+    FUNC, ORIGIN, FORMAT, LABEL, CLOSED
 )
 from exceptions.exceptions import BadQueryError
 from source.data_set import DataSet
@@ -300,11 +300,17 @@ class ResampleColTI(AQLDict):
         kwargs.update(resample_params)
         ds = kwargs[DS]
         print(f"Apply resample {self.dct} to DataSet (name={ds.name}).")
+        print(f"{kwargs.get(FREQ)=}")
+        print(f"{kwargs.get(FUNC)=}")
+        print(f"{kwargs.get(ORIGIN)=}")
         return resample(
             ds=ds,
             freq=kwargs.get(FREQ),
             func=kwargs.get(FUNC),
-            origin=kwargs.get(ORIGIN))
+            origin=kwargs.get(ORIGIN),
+            label=kwargs.get(LABEL),
+            closed=kwargs.get(CLOSED)
+        )
 
 
 class FormatColTI(AQLObject):
