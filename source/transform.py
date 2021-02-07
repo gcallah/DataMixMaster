@@ -30,7 +30,21 @@ def type_ds(ds: DataSet, type_: str) -> DataSet:
     """
     for col in ds.cols:
         col.type_ = type_
-    # TODO: handle uncastable rows (see old way of casting columns).
+
+    if type_ in (FLOAT64, INT64, PANDAS_INT64):
+        # remove non-numeric entries in a column
+        # Q: should this removal be an AQL option?
+        # Q: should this removal be added to Column footnotes?
+        for col_nm in ds.data:
+            ds.data = ds.data[pd.to_numeric(
+                ds.data[col_nm], errors='coerce'
+            ).notnull()]
+        # There is a Pandas bug with converting strings to Int64.
+        # The workaround we use here was suggested in this StackOverflow answer
+        # https://stackoverflow.com/a/60024263/9725898
+        # which has links to more information on the bug.
+        # TODO: seek less kludgy work-around and/or check if pandas fixed this
+        ds.data = ds.data.astype(FLOAT64)
     ds.data = ds.data.astype(type_)
     return ds
 

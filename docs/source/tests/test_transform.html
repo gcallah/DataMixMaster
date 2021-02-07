@@ -146,6 +146,13 @@ we extrapolate the values to months by forward filling.</p></div>
 <dd>
 <div class="desc"><p>Test that we can type all the columns of a DataSet to one type.</p></div>
 </dd>
+<dt id="source.tests.test_transform.test_type_col_some_non_int_data"><code class="name flex">
+<span>def <span class="ident">test_type_col_some_non_int_data</span></span>(<span>)</span>
+</code></dt>
+<dd>
+<div class="desc"><p>Test that rows with data that can't be cast to the requested type are
+removed from the result DataSet.</p></div>
+</dd>
 <dt id="source.tests.test_transform.test_upsample"><code class="name flex">
 <span>def <span class="ident">test_upsample</span></span>(<span>)</span>
 </code></dt>
@@ -188,6 +195,7 @@ we extrapolate the values to months by forward filling.</p></div>
 <li><code><a title="source.tests.test_transform.test_transform_from_monthly_to_yearly" href="#source.tests.test_transform.test_transform_from_monthly_to_yearly">test_transform_from_monthly_to_yearly</a></code></li>
 <li><code><a title="source.tests.test_transform.test_transform_from_yearly_to_monthly" href="#source.tests.test_transform.test_transform_from_yearly_to_monthly">test_transform_from_yearly_to_monthly</a></code></li>
 <li><code><a title="source.tests.test_transform.test_type_col" href="#source.tests.test_transform.test_type_col">test_type_col</a></code></li>
+<li><code><a title="source.tests.test_transform.test_type_col_some_non_int_data" href="#source.tests.test_transform.test_type_col_some_non_int_data">test_type_col_some_non_int_data</a></code></li>
 <li><code><a title="source.tests.test_transform.test_upsample" href="#source.tests.test_transform.test_upsample">test_upsample</a></code></li>
 </ul>
 </li>

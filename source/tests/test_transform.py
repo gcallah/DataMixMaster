@@ -950,3 +950,46 @@ def test_type_col():
     type_ds(ds, 'int64')
 
     assert ds == correct_ds
+
+
+def test_type_col_some_non_int_data():
+    """
+    Test that rows with data that can't be cast to the requested type are
+    removed from the result DataSet.
+    """
+    index = pd.date_range(start='1/1/2020', periods=3, freq='1D')
+    data = [['1', '2', '3'],
+            ['11', '.', '33'],
+            ['111', '222', '333']]
+
+    col_nms = ['a', 'b', 'c']
+
+    df = pd.DataFrame(data=data,
+                      index=index,
+                      columns=col_nms)
+
+    cols = [
+        Col(name='a'),
+        Col(name='b'),
+        Col(name='c')
+    ]
+
+    ds = DataSet(name='test',
+                 descr='test transform from monthly to yearly',
+                 dtype=TIME_SERIES,
+                 stype='1D',
+                 cols=cols,
+                 df=df)
+
+    ds = type_ds(ds, 'int64')
+
+    correct_index = pd.DatetimeIndex(['1/1/2020', '1/3/2020'])
+    correct_data = [[1, 2, 3],
+                    [111, 222, 333]]
+    correct_col_nms = ['a', 'b', 'c']
+
+    correct_df = pd.DataFrame(data=correct_data,
+                              index=correct_index,
+                              columns=correct_col_nms)
+
+    assert ds.data.equals(correct_df)
