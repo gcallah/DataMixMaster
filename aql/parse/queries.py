@@ -6,7 +6,7 @@ Module for parsing the queries section of an AQL query.
 from aql.aql_obj import (
     AQLList, AQLObject, AQLDict, AQLSourceID, AQLIndexShift, AQLRowSpec,
     AQLRowCond, NameColTI, TypeColTI, FormatColTI, RenameColTI, AQLColSpecs,
-    ResampleColTI, AQLQuery, AQLColSpec
+    ResampleColTI, AQLQuery, AQLColSpec, AQLIndexSpec
 )
 from aql.common import (
     COLS, ROWS, INDEX, QUERIES, QUERY, ID, NAME, TYPE, FUNC,
@@ -192,7 +192,7 @@ def parse_index(index_spec: dict) -> AQLDict:
         if nm not in INDEX_TIS:
             raise BadQueryError(f"Invalid index transformation: {nm}")
         dct[nm] = INDEX_TIS[nm](ti)
-    return AQLDict(INDEX, dct)
+    return AQLIndexSpec(INDEX, dct)
 
 
 def parse_source_id(id_spec: str) -> AQLSourceID:

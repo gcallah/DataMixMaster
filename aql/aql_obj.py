@@ -17,7 +17,7 @@ from source.data_set import DataSet
 from source.join_cols import join_cols
 from source.transform import (
     select_col, type_ds, resample, format_ds,
-    rename_col
+    rename_col, shift_index
 )
 
 DS = 'DataSet'
@@ -174,6 +174,17 @@ class AQLSourceID(AQLObject):
         return ds
 
 
+class AQLIndexSpec(AQLDict):
+    """
+    Holds Index Spec. Details transformations to be done on a DataSet.
+    """
+    def exec(self, **kwargs) -> DataSet:
+        ret = kwargs.copy()
+        for k in self.dct:
+            ret[DS] = self.dct[k].exec(**ret)
+        return ret[DS]
+
+
 class AQLIndexShift(AQLObject):
     """
     Holds index shift value.
@@ -183,11 +194,11 @@ class AQLIndexShift(AQLObject):
         Shifts a DataSet's index.
         """
         # from aql.parse import ID
-        ds = kwargs[ID]
-        print(f"{ds.name=}")
         # ds = shift_index(self.name, ds)
         print(f"Shift DataSet index.")
-        # return ds
+        ds = kwargs[DS]
+        ds = shift_index(ds, self.name)
+        return ds
 
 
 class AQLRowSpec(AQLList):

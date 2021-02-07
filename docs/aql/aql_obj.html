@@ -98,6 +98,7 @@ to it.</p></div>
 </ul>
 <h3>Subclasses</h3>
 <ul class="hlist">
+<li><a title="aql.aql_obj.AQLIndexSpec" href="#aql.aql_obj.AQLIndexSpec">AQLIndexSpec</a></li>
 <li><a title="aql.aql_obj.OrderedAQLDict" href="#aql.aql_obj.OrderedAQLDict">OrderedAQLDict</a></li>
 <li><a title="aql.aql_obj.ResampleColTI" href="#aql.aql_obj.ResampleColTI">ResampleColTI</a></li>
 </ul>
@@ -134,6 +135,27 @@ to it.</p></div>
 </code></dt>
 <dd>
 <div class="desc"><p>Shifts a DataSet's index.</p></div>
+</dd>
+</dl>
+</dd>
+<dt id="aql.aql_obj.AQLIndexSpec"><code class="flex name class">
+<span>class <span class="ident">AQLIndexSpec</span></span>
+<span>(</span><span>name, dct)</span>
+</code></dt>
+<dd>
+<div class="desc"><p>Holds Index Spec. Details transformations to be done on a DataSet.</p></div>
+<h3>Ancestors</h3>
+<ul class="hlist">
+<li><a title="aql.aql_obj.AQLDict" href="#aql.aql_obj.AQLDict">AQLDict</a></li>
+<li><a title="aql.aql_obj.AQLObject" href="#aql.aql_obj.AQLObject">AQLObject</a></li>
+</ul>
+<h3>Methods</h3>
+<dl>
+<dt id="aql.aql_obj.AQLIndexSpec.exec"><code class="name flex">
+<span>def <span class="ident">exec</span></span>(<span>self, **kwargs) ‑> <a title="source.data_set.DataSet" href="../source/data_set.html#source.data_set.DataSet">DataSet</a></span>
+</code></dt>
+<dd>
+<div class="desc"></div>
 </dd>
 </dl>
 </dd>
@@ -522,6 +544,12 @@ the dict.</p></div>
 <h4><code><a title="aql.aql_obj.AQLIndexShift" href="#aql.aql_obj.AQLIndexShift">AQLIndexShift</a></code></h4>
 <ul class="">
 <li><code><a title="aql.aql_obj.AQLIndexShift.exec" href="#aql.aql_obj.AQLIndexShift.exec">exec</a></code></li>
+</ul>
+</li>
+<li>
+<h4><code><a title="aql.aql_obj.AQLIndexSpec" href="#aql.aql_obj.AQLIndexSpec">AQLIndexSpec</a></code></h4>
+<ul class="">
+<li><code><a title="aql.aql_obj.AQLIndexSpec.exec" href="#aql.aql_obj.AQLIndexSpec.exec">exec</a></code></li>
 </ul>
 </li>
 <li>

@@ -91,6 +91,15 @@ def rename_col(ds: DataSet,
     return ds
 
 
+def shift_index(ds: DataSet, shift: str) -> DataSet:
+    """
+    Adds shift amount to index.
+    """
+    ds.data.index = ds.data.index + pd.Timedelta(value=int(shift[0]),
+                                                 unit=shift[1])
+    return ds
+
+
 def transform(ds: DataSet,
               api_spec: APISpec,
               target: Target) -> DataSet:
@@ -125,8 +134,7 @@ def _shift_index(api_spec, ds):
     """
     if api_spec.index:
         shift = api_spec.index.shift
-        ds.data.index = ds.data.index + pd.Timedelta(value=int(shift[0]),
-                                                     unit=shift[1])
+        shift_index(ds, shift)
 
 
 def _select_rows(api_spec, ds):
@@ -238,8 +246,8 @@ def _period_size(stype: str) -> int:
         {'S': 1,
          'Min': 60,
          'H': 360,
-         'D': 8640,     # D ~ 360*24
-         'M': 267840,   # M ~ 360*24*31
+         'D': 8640,  # D ~ 360*24
+         'M': 267840,  # M ~ 360*24*31
          'Y': 3153600}  # Y ~ 360*24*365
 
     n = int(stype[0])
