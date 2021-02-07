@@ -42,8 +42,14 @@
 <dd>
 <div class="desc"><p>Returns a function that renames DataSet column names.</p></div>
 </dd>
+<dt id="source.transform.rename_col"><code class="name flex">
+<span>def <span class="ident">rename_col</span></span>(<span>ds: <a title="source.data_set.DataSet" href="data_set.html#source.data_set.DataSet">DataSet</a>, col_nm: str, new_nm: str) ‑> <a title="source.data_set.DataSet" href="data_set.html#source.data_set.DataSet">DataSet</a></span>
+</code></dt>
+<dd>
+<div class="desc"><p>Rename a DataSet column.</p></div>
+</dd>
 <dt id="source.transform.resample"><code class="name flex">
-<span>def <span class="ident">resample</span></span>(<span>ds, freq, func, origin=None)</span>
+<span>def <span class="ident">resample</span></span>(<span>ds: <a title="source.data_set.DataSet" href="data_set.html#source.data_set.DataSet">DataSet</a>, freq: str, func: str, origin: str = None) ‑> <a title="source.data_set.DataSet" href="data_set.html#source.data_set.DataSet">DataSet</a></span>
 </code></dt>
 <dd>
 <div class="desc"><p>Resample DataSet.</p></div>
@@ -106,6 +112,7 @@
 <ul class="two-column">
 <li><code><a title="source.transform.format_ds" href="#source.transform.format_ds">format_ds</a></code></li>
 <li><code><a title="source.transform.rename" href="#source.transform.rename">rename</a></code></li>
+<li><code><a title="source.transform.rename_col" href="#source.transform.rename_col">rename_col</a></code></li>
 <li><code><a title="source.transform.resample" href="#source.transform.resample">resample</a></code></li>
 <li><code><a title="source.transform.select" href="#source.transform.select">select</a></code></li>
 <li><code><a title="source.transform.select_col" href="#source.transform.select_col">select_col</a></code></li>

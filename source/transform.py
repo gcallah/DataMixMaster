@@ -35,7 +35,10 @@ def type_ds(ds: DataSet, type_: str) -> DataSet:
     return ds
 
 
-def resample(ds, freq, func, origin=None):
+def resample(ds: DataSet,
+             freq: str,
+             func: str,
+             origin: str = None) -> DataSet:
     """
     Resample DataSet.
     """
@@ -57,6 +60,20 @@ def format_ds(ds, fmt):
     """
     for col_nm in ds.data:
         ds.data[col_nm] = ds.data[col_nm].map(lambda x: f'{x:{fmt}}')
+    return ds
+
+
+def rename_col(ds: DataSet,
+               col_nm: str,
+               new_nm: str) -> DataSet:
+    """
+    Rename a DataSet column.
+    """
+    col = ds.get_col(col_nm)
+    col.name = new_nm
+
+    ds.data = ds.data.rename(columns={col_nm: new_nm})
+
     return ds
 
 

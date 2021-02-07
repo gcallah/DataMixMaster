@@ -15,7 +15,10 @@ from aql.common import (
 from exceptions.exceptions import BadQueryError
 from source.data_set import DataSet
 from source.join_cols import join_cols
-from source.transform import select_col, type_ds, resample, format_ds
+from source.transform import (
+    select_col, type_ds, resample, format_ds,
+    rename_col
+)
 
 DS = 'DataSet'
 TAB_STOP = 4
@@ -310,8 +313,9 @@ class RenameColTI(AQLObject):
         """
         Rename a DataSet's column.
         """
-        current_name = kwargs.get(NAME)
-        print(f"Rename DataSet col {current_name} to {self.name}")
+        ds = kwargs[DS]
+        print(f"Rename DataSet col {ds.cols[0].name} to {self.name}")
+        return rename_col(kwargs[DS], ds.cols[0].name, self.name)
 
 
 def main():

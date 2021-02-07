@@ -14,4 +14,5 @@ queries:
         resample:
           func: mean
         format: ".1"
+        rename: new_name
   - id: 14
