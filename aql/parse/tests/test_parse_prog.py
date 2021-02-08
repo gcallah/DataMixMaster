@@ -4,7 +4,7 @@ from pathlib import Path
 
 import pytest
 
-from aql.aql_obj import AQLDict, AQLObject
+from aql.obj.base import AQLObject, AQLDict
 from aql.parse.parse_prog import parse_aql
 from aql.common import AQL_PROG, NO_CHANGE
 

@@ -8,9 +8,8 @@ Module for parsing a string representation of an AQL query.
 
 import sys
 
-from aql.aql_obj import (
-    AQLObject, AQLDict, AQLProg
-)
+from aql.obj.aql_prog import AQLProg
+from aql.obj.base import AQLObject
 from aql.common import (
     AQL_PROG, BEFORE_QUERIES, QUERIES, CONSTS, ROW_JOINS, JOIN_QUERIES,
     POST_JOIN

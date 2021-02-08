@@ -3,14 +3,15 @@
 """
 Module for parsing the queries section of an AQL query.
 """
-from aql.aql_obj import (
-    AQLList, AQLObject, AQLDict, AQLSourceID, AQLIndexShift, AQLRowSpec,
+from aql.obj.query import (
+    AQLSourceID, AQLIndexShift, AQLRowSpec,
     AQLRowCond, NameColTI, TypeColTI, FormatColTI, RenameColTI, AQLColSpecs,
-    ResampleColTI, AQLQuery, AQLColSpec, AQLIndexSpec
+    ResampleColTI, AQLColSpec, AQLIndexSpec, AQLQuery
 )
+from aql.obj.base import AQLObject, AQLDict, AQLList
 from aql.common import (
     COLS, ROWS, INDEX, QUERIES, QUERY, ID, NAME, TYPE, FUNC,
-    RENAME, COND, SHIFT, CLOSED, LABEL, COL_TI, ROW_TI, FORMAT, RESAMPLE
+    RENAME, SHIFT, CLOSED, LABEL, COL_TI, FORMAT, RESAMPLE
 )
 from exceptions.exceptions import BadQueryError
 

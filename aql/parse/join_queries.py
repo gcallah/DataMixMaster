@@ -4,7 +4,8 @@
 Module for parsing the join section of an AQL query.
 """
 
-from aql.aql_obj import AQLList, AQLObject, AQLJoin, AQLRowJoin, AQLRowJoins
+from aql.obj.join_queries import AQLJoin, AQLRowJoins, AQLRowJoin
+from aql.obj.base import AQLObject, AQLList
 from aql.common import ROW_JOINS, ROW_JOIN, JOIN_QUERIES
 from exceptions.exceptions import BadQueryError
 

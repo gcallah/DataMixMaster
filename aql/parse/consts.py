@@ -4,7 +4,7 @@
 Module for parsing the consts section of an AQL query.
 """
 
-from aql.aql_obj import AQLDict, AQLObject
+from aql.obj.base import AQLObject, AQLDict
 from aql.common import CONSTS
 
 
