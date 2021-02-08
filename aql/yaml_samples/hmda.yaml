@@ -5,13 +5,10 @@ consts:
 queries:
   - id: 40
   - id: 41
-  - id: 42
-  - id: 43
 
 join-queries:
-  row_joins:
-      - ["40", "41"]
-      - ["42", "43"]
+  row-joins:
+      - [40, 41]
 
 post-join:
   title: "${states:TX} HMDA by Sex and Race"

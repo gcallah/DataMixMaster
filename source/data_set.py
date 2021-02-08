@@ -149,6 +149,7 @@ class DataSet(object):
         return "\n".join([
             f'name = {self.name}',
             f'descr = {self.descr}',
+            f'tag = {self.tag}',
             f'cols = {self.cols}',
             f'data = {self.data}',
             f'dtype = {self.dtype}',

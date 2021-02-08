@@ -4,7 +4,7 @@ Tests join_rows.py
 import pandas as pd
 
 from source.data_set import DataSet, Col
-from source.join_rows import join_rows
+from source.join_rows import perform_row_joins
 from aql.spec import assemble_spec
 
 
@@ -42,7 +42,7 @@ def test_row_join():
         )
     )
 
-    dss = join_rows([ds1, ds2], spec)
+    dss = perform_row_joins([ds1, ds2], spec)
 
     correct_ds = DataSet(
         name="ds1 + ds2",

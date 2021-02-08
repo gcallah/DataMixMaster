@@ -15,12 +15,14 @@ from aql.common import (
 from exceptions.exceptions import BadQueryError
 from source.data_set import DataSet
 from source.join_cols import join_cols
+from source.join_rows import join_rows
 from source.transform import (
     select_col, type_ds, resample, format_ds,
     rename_col, shift_index, select_rows, filter_start, post_filter
 )
 
 DS = 'DataSet'
+DSS = 'DataSets'
 TAB_STOP = 4
 
 
@@ -123,9 +125,9 @@ class AQLProg(OrderedAQLDict):
 
     def exec(self) -> DataSet:
         kwargs = self.before_queries()
-        dss = self.queries(**kwargs)
-        ds = self.join(dss)
-        todo: ds = self.post_join(ds)
+        kwargs[DSS] = self.queries(**kwargs)
+        ds = self.join(**kwargs)
+        ds = self.post_join(ds)
         return ds
 
     def before_queries(self) -> dict:
@@ -136,9 +138,9 @@ class AQLProg(OrderedAQLDict):
         queries = self.dct.get(QUERIES)
         return queries.exec(**kwargs) if queries else list()
 
-    def join(self, dss: List[DataSet]) -> DataSet:
+    def join(self, **kwargs) -> DataSet:
         join = self.dct.get(JOIN_QUERIES)
-        return join.exec(dss)
+        return join.exec(**kwargs)
 
     def post_join(self, ds):
         post_join = self.dct.get(POST_JOIN)
@@ -162,8 +164,33 @@ class AQLJoin(OrderedAQLDict):
     """
     Holds join instructions.
     """
-    def exec(self, dss) -> DataSet:
-        return join_cols(dss)
+    def exec(self, **kwargs) -> DataSet:
+        for k in self.order:
+            kwargs[DSS] = self.dct[k].exec(**kwargs)
+        ds = join_cols(kwargs[DSS])
+        return ds
+
+
+class AQLRowJoins(AQLList):
+    """
+    Holds list of row joins.
+    """
+    def exec(self, **kwargs) -> DataSet:
+        print("Exec'ing row joins")
+        for ent in self.lst:
+            kwargs[DSS] = ent.exec(**kwargs)
+        return kwargs[DSS]
+
+
+class AQLRowJoin(AQLList):
+    """
+    Holds list of API IDs to join vertically.
+    """
+    def exec(self, **kwargs) -> List[DataSet]:
+        dss = kwargs[DSS]
+        lst = super().exec(**kwargs)
+        print(f'Vertically joining dss from APIS in {lst}')
+        return join_rows(dss, lst)
 
 
 class AQLSourceID(AQLObject):

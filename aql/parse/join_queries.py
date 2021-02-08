@@ -4,7 +4,7 @@
 Module for parsing the join section of an AQL query.
 """
 
-from aql.aql_obj import AQLList, AQLObject, AQLJoin
+from aql.aql_obj import AQLList, AQLObject, AQLJoin, AQLRowJoin, AQLRowJoins
 from aql.common import ROW_JOINS, ROW_JOIN, JOIN_QUERIES
 from exceptions.exceptions import BadQueryError
 
@@ -14,7 +14,7 @@ def parse_row_join(lst):
     A row join section is a list of QUERY_IDs.
     """
     print("In parse_row_join")
-    return AQLList(ROW_JOIN, [AQLObject(o) for o in lst])
+    return AQLRowJoin(ROW_JOIN, [AQLObject(o) for o in lst])
 
 
 def parse_row_joins(spec: list) -> AQLList:
@@ -25,7 +25,7 @@ def parse_row_joins(spec: list) -> AQLList:
     lst = []
     for elm in spec:
         lst.append(parse_row_join(elm))
-    return AQLList(ROW_JOINS, lst)
+    return AQLRowJoins(ROW_JOINS, lst)
 
 
 DEF_JOIN_QUERIES_ORD = [ROW_JOINS]

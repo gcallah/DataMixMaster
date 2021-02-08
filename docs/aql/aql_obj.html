@@ -195,7 +195,7 @@ to it.</p></div>
 <h3>Methods</h3>
 <dl>
 <dt id="aql.aql_obj.AQLJoin.exec"><code class="name flex">
-<span>def <span class="ident">exec</span></span>(<span>self, dss) ‑> <a title="source.data_set.DataSet" href="../source/data_set.html#source.data_set.DataSet">DataSet</a></span>
+<span>def <span class="ident">exec</span></span>(<span>self, **kwargs) ‑> <a title="source.data_set.DataSet" href="../source/data_set.html#source.data_set.DataSet">DataSet</a></span>
 </code></dt>
 <dd>
 <div class="desc"></div>
@@ -215,6 +215,8 @@ to it.</p></div>
 <h3>Subclasses</h3>
 <ul class="hlist">
 <li><a title="aql.aql_obj.AQLColSpecs" href="#aql.aql_obj.AQLColSpecs">AQLColSpecs</a></li>
+<li><a title="aql.aql_obj.AQLRowJoin" href="#aql.aql_obj.AQLRowJoin">AQLRowJoin</a></li>
+<li><a title="aql.aql_obj.AQLRowJoins" href="#aql.aql_obj.AQLRowJoins">AQLRowJoins</a></li>
 <li><a title="aql.aql_obj.AQLRowSpec" href="#aql.aql_obj.AQLRowSpec">AQLRowSpec</a></li>
 </ul>
 <h3>Methods</h3>
@@ -318,7 +320,7 @@ to it.</p></div>
 <div class="desc"></div>
 </dd>
 <dt id="aql.aql_obj.AQLProg.join"><code class="name flex">
-<span>def <span class="ident">join</span></span>(<span>self, dss: List[<a title="source.data_set.DataSet" href="../source/data_set.html#source.data_set.DataSet">DataSet</a>]) ‑> <a title="source.data_set.DataSet" href="../source/data_set.html#source.data_set.DataSet">DataSet</a></span>
+<span>def <span class="ident">join</span></span>(<span>self, **kwargs) ‑> <a title="source.data_set.DataSet" href="../source/data_set.html#source.data_set.DataSet">DataSet</a></span>
 </code></dt>
 <dd>
 <div class="desc"></div>
@@ -376,6 +378,48 @@ to it.</p></div>
 </code></dt>
 <dd>
 <div class="desc"><p>Filters rows by condition.</p></div>
+</dd>
+</dl>
+</dd>
+<dt id="aql.aql_obj.AQLRowJoin"><code class="flex name class">
+<span>class <span class="ident">AQLRowJoin</span></span>
+<span>(</span><span>name: str, lst: List[<a title="aql.aql_obj.AQLObject" href="#aql.aql_obj.AQLObject">AQLObject</a>])</span>
+</code></dt>
+<dd>
+<div class="desc"><p>Holds list of API IDs to join vertically.</p></div>
+<h3>Ancestors</h3>
+<ul class="hlist">
+<li><a title="aql.aql_obj.AQLList" href="#aql.aql_obj.AQLList">AQLList</a></li>
+<li><a title="aql.aql_obj.AQLObject" href="#aql.aql_obj.AQLObject">AQLObject</a></li>
+</ul>
+<h3>Methods</h3>
+<dl>
+<dt id="aql.aql_obj.AQLRowJoin.exec"><code class="name flex">
+<span>def <span class="ident">exec</span></span>(<span>self, **kwargs) ‑> List[<a title="source.data_set.DataSet" href="../source/data_set.html#source.data_set.DataSet">DataSet</a>]</span>
+</code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+</dl>
+</dd>
+<dt id="aql.aql_obj.AQLRowJoins"><code class="flex name class">
+<span>class <span class="ident">AQLRowJoins</span></span>
+<span>(</span><span>name: str, lst: List[<a title="aql.aql_obj.AQLObject" href="#aql.aql_obj.AQLObject">AQLObject</a>])</span>
+</code></dt>
+<dd>
+<div class="desc"><p>Holds list of row joins.</p></div>
+<h3>Ancestors</h3>
+<ul class="hlist">
+<li><a title="aql.aql_obj.AQLList" href="#aql.aql_obj.AQLList">AQLList</a></li>
+<li><a title="aql.aql_obj.AQLObject" href="#aql.aql_obj.AQLObject">AQLObject</a></li>
+</ul>
+<h3>Methods</h3>
+<dl>
+<dt id="aql.aql_obj.AQLRowJoins.exec"><code class="name flex">
+<span>def <span class="ident">exec</span></span>(<span>self, **kwargs) ‑> <a title="source.data_set.DataSet" href="../source/data_set.html#source.data_set.DataSet">DataSet</a></span>
+</code></dt>
+<dd>
+<div class="desc"></div>
 </dd>
 </dl>
 </dd>
@@ -695,6 +739,18 @@ the dict.</p></div>
 <h4><code><a title="aql.aql_obj.AQLRowCond" href="#aql.aql_obj.AQLRowCond">AQLRowCond</a></code></h4>
 <ul class="">
 <li><code><a title="aql.aql_obj.AQLRowCond.exec" href="#aql.aql_obj.AQLRowCond.exec">exec</a></code></li>
+</ul>
+</li>
+<li>
+<h4><code><a title="aql.aql_obj.AQLRowJoin" href="#aql.aql_obj.AQLRowJoin">AQLRowJoin</a></code></h4>
+<ul class="">
+<li><code><a title="aql.aql_obj.AQLRowJoin.exec" href="#aql.aql_obj.AQLRowJoin.exec">exec</a></code></li>
+</ul>
+</li>
+<li>
+<h4><code><a title="aql.aql_obj.AQLRowJoins" href="#aql.aql_obj.AQLRowJoins">AQLRowJoins</a></code></h4>
+<ul class="">
+<li><code><a title="aql.aql_obj.AQLRowJoins.exec" href="#aql.aql_obj.AQLRowJoins.exec">exec</a></code></li>
 </ul>
 </li>
 <li>
