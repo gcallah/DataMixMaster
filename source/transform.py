@@ -3,6 +3,7 @@ import pandas as pd
 
 from typing import List, Callable
 
+from source.constants import STRIP_NAN
 from source.data_set import DataSet
 from aql.spec import APISpec, ColSpec, Target
 
@@ -432,3 +433,50 @@ def filter_start(ds, start):
     """
     if start:
         ds.data = ds.data[ds.data.index >= start]
+    return ds
+
+
+def strip_nan(ds: DataSet):
+    """
+    Remove rows with NaN entries from top and bottom.
+    """
+    ds.data = _remove_nan_from_top(ds.data)
+    ds.data = _remove_nan_from_bottom(ds.data)
+
+
+def _remove_nan_from_top(df: pd.DataFrame) -> pd.DataFrame:
+    """
+    Remove rows with NaN from the top of the DataFrame until a row
+    is reached without a NaN entry.
+    """
+    for index, row in df.iterrows():
+        if row.isnull().values.any():
+            df = df.drop(index)
+            continue
+
+        return df
+
+
+def _remove_nan_from_bottom(df: pd.DataFrame) -> pd.DataFrame:
+    """
+    Remove rows with NaN from the bottom of the DataFrame until a row
+    is reached without a NaN entry.
+    """
+    reversed_df = df[::-1]
+    reversed_df = _remove_nan_from_top(reversed_df)
+    return reversed_df[::-1]
+
+
+FILTER_KINDS = {
+    STRIP_NAN: strip_nan
+}
+
+
+def post_filter(ds: DataSet, kind: str):
+    """
+    Filters out DataSet rows post join.
+    """
+    if kind not in FILTER_KINDS:
+        # todo: custom execption
+        raise Exception()
+    return FILTER_KINDS[kind](ds)

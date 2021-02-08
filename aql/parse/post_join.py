@@ -1,5 +1,8 @@
-from aql.aql_obj import AQLDict, AQLObject, AQLPostJoin, AQLTitle, AQLStart
-from aql.common import TITLE, POST_JOIN, START
+from aql.aql_obj import (
+    AQLDict, AQLObject, AQLPostJoin, AQLTitle, AQLStart,
+    AQLFilter
+)
+from aql.common import TITLE, POST_JOIN, START, FILTER
 from exceptions.exceptions import BadQueryError
 
 """
@@ -21,9 +24,17 @@ def parse_start(instr: str) -> AQLStart:
     return AQLStart(instr)
 
 
+def parse_filter(instr: str) -> AQLFilter:
+    """
+    The filter instr is a string.
+    """
+    return AQLFilter(instr)
+
+
 POST_JOIN_INSTR = {
     TITLE: parse_title,
-    START: parse_start
+    START: parse_start,
+    FILTER: parse_filter
 }
 
 

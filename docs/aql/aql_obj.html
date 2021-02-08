@@ -119,6 +119,26 @@ to it.</p></div>
 </dd>
 </dl>
 </dd>
+<dt id="aql.aql_obj.AQLFilter"><code class="flex name class">
+<span>class <span class="ident">AQLFilter</span></span>
+<span>(</span><span>name)</span>
+</code></dt>
+<dd>
+<div class="desc"><p>Holds the DataSet's filter kind.</p></div>
+<h3>Ancestors</h3>
+<ul class="hlist">
+<li><a title="aql.aql_obj.AQLObject" href="#aql.aql_obj.AQLObject">AQLObject</a></li>
+</ul>
+<h3>Methods</h3>
+<dl>
+<dt id="aql.aql_obj.AQLFilter.exec"><code class="name flex">
+<span>def <span class="ident">exec</span></span>(<span>self, ds: <a title="source.data_set.DataSet" href="../source/data_set.html#source.data_set.DataSet">DataSet</a>)</span>
+</code></dt>
+<dd>
+<div class="desc"><p>Filter's the DataSet's according to the filter kind.</p></div>
+</dd>
+</dl>
+</dd>
 <dt id="aql.aql_obj.AQLIndexShift"><code class="flex name class">
 <span>class <span class="ident">AQLIndexShift</span></span>
 <span>(</span><span>name)</span>
@@ -222,6 +242,7 @@ to it.</p></div>
 <h3>Subclasses</h3>
 <ul class="hlist">
 <li><a title="aql.aql_obj.AQLDict" href="#aql.aql_obj.AQLDict">AQLDict</a></li>
+<li><a title="aql.aql_obj.AQLFilter" href="#aql.aql_obj.AQLFilter">AQLFilter</a></li>
 <li><a title="aql.aql_obj.AQLIndexShift" href="#aql.aql_obj.AQLIndexShift">AQLIndexShift</a></li>
 <li><a title="aql.aql_obj.AQLList" href="#aql.aql_obj.AQLList">AQLList</a></li>
 <li><a title="aql.aql_obj.AQLRowCond" href="#aql.aql_obj.AQLRowCond">AQLRowCond</a></li>
@@ -412,7 +433,7 @@ to it.</p></div>
 <h3>Methods</h3>
 <dl>
 <dt id="aql.aql_obj.AQLStart.exec"><code class="name flex">
-<span>def <span class="ident">exec</span></span>(<span>self, ds)</span>
+<span>def <span class="ident">exec</span></span>(<span>self, ds: <a title="source.data_set.DataSet" href="../source/data_set.html#source.data_set.DataSet">DataSet</a>)</span>
 </code></dt>
 <dd>
 <div class="desc"><p>Filters out rows before the start datetime.</p></div>
@@ -432,7 +453,7 @@ to it.</p></div>
 <h3>Methods</h3>
 <dl>
 <dt id="aql.aql_obj.AQLTitle.exec"><code class="name flex">
-<span>def <span class="ident">exec</span></span>(<span>self, ds)</span>
+<span>def <span class="ident">exec</span></span>(<span>self, ds: <a title="source.data_set.DataSet" href="../source/data_set.html#source.data_set.DataSet">DataSet</a>)</span>
 </code></dt>
 <dd>
 <div class="desc"><p>Gives the DataSet a new title.</p></div>
@@ -608,6 +629,12 @@ the dict.</p></div>
 <ul class="">
 <li><code><a title="aql.aql_obj.AQLDict.exec" href="#aql.aql_obj.AQLDict.exec">exec</a></code></li>
 <li><code><a title="aql.aql_obj.AQLDict.pretty_print" href="#aql.aql_obj.AQLDict.pretty_print">pretty_print</a></code></li>
+</ul>
+</li>
+<li>
+<h4><code><a title="aql.aql_obj.AQLFilter" href="#aql.aql_obj.AQLFilter">AQLFilter</a></code></h4>
+<ul class="">
+<li><code><a title="aql.aql_obj.AQLFilter.exec" href="#aql.aql_obj.AQLFilter.exec">exec</a></code></li>
 </ul>
 </li>
 <li>

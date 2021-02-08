@@ -42,6 +42,12 @@
 <dd>
 <div class="desc"><p>Applies a format to all columns in a DataSet.</p></div>
 </dd>
+<dt id="source.transform.post_filter"><code class="name flex">
+<span>def <span class="ident">post_filter</span></span>(<span>ds: <a title="source.data_set.DataSet" href="data_set.html#source.data_set.DataSet">DataSet</a>, kind: str)</span>
+</code></dt>
+<dd>
+<div class="desc"><p>Filters out DataSet rows post join.</p></div>
+</dd>
 <dt id="source.transform.rename"><code class="name flex">
 <span>def <span class="ident">rename</span></span>(<span>d: dict) ‑> Callable</span>
 </code></dt>
@@ -83,6 +89,12 @@
 </code></dt>
 <dd>
 <div class="desc"><p>Adds shift amount to index.</p></div>
+</dd>
+<dt id="source.transform.strip_nan"><code class="name flex">
+<span>def <span class="ident">strip_nan</span></span>(<span>ds: <a title="source.data_set.DataSet" href="data_set.html#source.data_set.DataSet">DataSet</a>)</span>
+</code></dt>
+<dd>
+<div class="desc"><p>Remove rows with NaN entries from top and bottom.</p></div>
 </dd>
 <dt id="source.transform.transform"><code class="name flex">
 <span>def <span class="ident">transform</span></span>(<span>ds: <a title="source.data_set.DataSet" href="data_set.html#source.data_set.DataSet">DataSet</a>, api_spec: <a title="aql.spec.APISpec" href="../aql/spec.html#aql.spec.APISpec">APISpec</a>, target: <a title="aql.spec.Target" href="../aql/spec.html#aql.spec.Target">Target</a>) ‑> <a title="source.data_set.DataSet" href="data_set.html#source.data_set.DataSet">DataSet</a></span>
@@ -130,6 +142,7 @@
 <ul class="two-column">
 <li><code><a title="source.transform.filter_start" href="#source.transform.filter_start">filter_start</a></code></li>
 <li><code><a title="source.transform.format_ds" href="#source.transform.format_ds">format_ds</a></code></li>
+<li><code><a title="source.transform.post_filter" href="#source.transform.post_filter">post_filter</a></code></li>
 <li><code><a title="source.transform.rename" href="#source.transform.rename">rename</a></code></li>
 <li><code><a title="source.transform.rename_col" href="#source.transform.rename_col">rename_col</a></code></li>
 <li><code><a title="source.transform.resample" href="#source.transform.resample">resample</a></code></li>
@@ -137,6 +150,7 @@
 <li><code><a title="source.transform.select_col" href="#source.transform.select_col">select_col</a></code></li>
 <li><code><a title="source.transform.select_rows" href="#source.transform.select_rows">select_rows</a></code></li>
 <li><code><a title="source.transform.shift_index" href="#source.transform.shift_index">shift_index</a></code></li>
+<li><code><a title="source.transform.strip_nan" href="#source.transform.strip_nan">strip_nan</a></code></li>
 <li><code><a title="source.transform.transform" href="#source.transform.transform">transform</a></code></li>
 <li><code><a title="source.transform.type_ds" href="#source.transform.type_ds">type_ds</a></code></li>
 </ul>

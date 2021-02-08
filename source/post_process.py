@@ -3,10 +3,9 @@
 """
 Perform operations on a joined dataset.
 """
-import pandas as pd
-
 from source.data_set import DataSet
 from aql.spec import Spec
+from source.transform import strip_nan
 
 
 def post_process(ds: DataSet, spec: Spec) -> DataSet:
@@ -23,7 +22,7 @@ def post_process(ds: DataSet, spec: Spec) -> DataSet:
     DataSet
     """
 
-    _remove_nan_rows(ds)
+    strip_nan(ds)
 
     _rename_title(ds, spec.title)
 
@@ -37,34 +36,3 @@ def _rename_title(ds: DataSet,
     """
     if title:
         ds.name = title
-
-
-def _remove_nan_rows(ds: DataSet):
-    """
-    Remove rows with NaN entries.
-    """
-    ds.data = _remove_nan_from_top(ds.data)
-    ds.data = _remove_nan_from_bottom(ds.data)
-
-
-def _remove_nan_from_top(df: pd.DataFrame) -> pd.DataFrame:
-    """
-    Remove rows with NaN from the top of the DataFrame until a row
-    is reached without a NaN entry.
-    """
-    for index, row in df.iterrows():
-        if row.isnull().values.any():
-            df = df.drop(index)
-            continue
-
-        return df
-
-
-def _remove_nan_from_bottom(df: pd.DataFrame) -> pd.DataFrame:
-    """
-    Remove rows with NaN from the bottom of the DataFrame until a row
-    is reached without a NaN entry.
-    """
-    reversed_df = df[::-1]
-    reversed_df = _remove_nan_from_top(reversed_df)
-    return reversed_df[::-1]

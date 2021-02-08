@@ -89,6 +89,8 @@ COLS = 'cols'
 DATA = 'data'
 COL_TYPE = 'type'
 
+STRIP_NAN = 'strip_nan'
+
 
 TYPE_TO_DATE_FORMAT = {
     (TIME_SERIES, DAY): '%Y-%m-%d',
