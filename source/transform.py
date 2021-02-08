@@ -442,6 +442,7 @@ def strip_nan(ds: DataSet):
     """
     ds.data = _remove_nan_from_top(ds.data)
     ds.data = _remove_nan_from_bottom(ds.data)
+    return ds
 
 
 def _remove_nan_from_top(df: pd.DataFrame) -> pd.DataFrame:
@@ -454,7 +455,7 @@ def _remove_nan_from_top(df: pd.DataFrame) -> pd.DataFrame:
             df = df.drop(index)
             continue
 
-        return df
+    return df
 
 
 def _remove_nan_from_bottom(df: pd.DataFrame) -> pd.DataFrame:
