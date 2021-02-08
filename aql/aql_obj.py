@@ -9,8 +9,8 @@ import sys
 from typing import List
 
 from aql.common import (
-    NAME, JOIN_QUERIES, ID, BEFORE_QUERIES, QUERIES, FREQ,
-    FUNC, ORIGIN, FORMAT, LABEL, CLOSED
+    NAME, JOIN_QUERIES, BEFORE_QUERIES, QUERIES, FREQ,
+    FUNC, ORIGIN, LABEL, CLOSED, POST_JOIN
 )
 from exceptions.exceptions import BadQueryError
 from source.data_set import DataSet
@@ -125,7 +125,7 @@ class AQLProg(OrderedAQLDict):
         kwargs = self.before_queries()
         dss = self.queries(**kwargs)
         ds = self.join(dss)
-        # todo: ds = self.post_join(ds)
+        todo: ds = self.post_join(ds)
         return ds
 
     def before_queries(self) -> dict:
@@ -139,6 +139,12 @@ class AQLProg(OrderedAQLDict):
     def join(self, dss: List[DataSet]) -> DataSet:
         join = self.dct.get(JOIN_QUERIES)
         return join.exec(dss)
+
+    def post_join(self, ds):
+        post_join = self.dct.get(POST_JOIN)
+        if post_join:
+            ds = post_join.exec(ds)
+        return ds
 
 
 class AQLQuery(OrderedAQLDict):
@@ -336,6 +342,32 @@ class RenameColTI(AQLObject):
         ds = kwargs[DS]
         print(f"Rename DataSet col {ds.cols[0].name} to {self.name}")
         return rename_col(kwargs[DS], ds.cols[0].name, self.name)
+
+
+class AQLPostJoin(AQLDict):
+    """
+    Holds instructions for post-join DataSet modifications.
+    """
+    def exec(self, ds):
+        """
+        Modifies a DataSet after it's been joined.
+        """
+        print(f"Perform post join operations.")
+        for k in self.dct:
+            ds = self.dct[k].exec(ds)
+        return ds
+
+
+class AQLTitle(AQLObject):
+    """
+    Holds final name of DataSet.
+    """
+    def exec(self, ds):
+        """
+        Gives the DataSet a new title.
+        """
+        ds.name = self.name
+        return ds
 
 
 def main():

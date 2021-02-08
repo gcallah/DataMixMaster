@@ -1,4 +1,4 @@
-from aql.aql_obj import AQLDict, AQLObject
+from aql.aql_obj import AQLDict, AQLObject, AQLPostJoin, AQLTitle
 from aql.common import TITLE, POST_JOIN
 from exceptions.exceptions import BadQueryError
 
@@ -11,7 +11,7 @@ def parse_title(instr: str) -> AQLObject:
     """
     The title section is a string.
     """
-    return AQLObject(instr)
+    return AQLTitle(instr)
 
 
 POST_JOIN_INSTR = {
@@ -33,7 +33,7 @@ def parse_post_join(section: dict) -> AQLDict:
     dct = dict()
     for nm, spec in section.items():
         dct[nm] = parse_post_join_instr(nm, spec)
-    return AQLDict(
+    return AQLPostJoin(
         POST_JOIN,
         dct=dct
     )

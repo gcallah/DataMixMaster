@@ -99,6 +99,7 @@ to it.</p></div>
 <h3>Subclasses</h3>
 <ul class="hlist">
 <li><a title="aql.aql_obj.AQLIndexSpec" href="#aql.aql_obj.AQLIndexSpec">AQLIndexSpec</a></li>
+<li><a title="aql.aql_obj.AQLPostJoin" href="#aql.aql_obj.AQLPostJoin">AQLPostJoin</a></li>
 <li><a title="aql.aql_obj.OrderedAQLDict" href="#aql.aql_obj.OrderedAQLDict">OrderedAQLDict</a></li>
 <li><a title="aql.aql_obj.ResampleColTI" href="#aql.aql_obj.ResampleColTI">ResampleColTI</a></li>
 </ul>
@@ -225,6 +226,7 @@ to it.</p></div>
 <li><a title="aql.aql_obj.AQLList" href="#aql.aql_obj.AQLList">AQLList</a></li>
 <li><a title="aql.aql_obj.AQLRowCond" href="#aql.aql_obj.AQLRowCond">AQLRowCond</a></li>
 <li><a title="aql.aql_obj.AQLSourceID" href="#aql.aql_obj.AQLSourceID">AQLSourceID</a></li>
+<li><a title="aql.aql_obj.AQLTitle" href="#aql.aql_obj.AQLTitle">AQLTitle</a></li>
 <li><a title="aql.aql_obj.FormatColTI" href="#aql.aql_obj.FormatColTI">FormatColTI</a></li>
 <li><a title="aql.aql_obj.NameColTI" href="#aql.aql_obj.NameColTI">NameColTI</a></li>
 <li><a title="aql.aql_obj.RenameColTI" href="#aql.aql_obj.RenameColTI">RenameColTI</a></li>
@@ -243,6 +245,27 @@ to it.</p></div>
 </code></dt>
 <dd>
 <div class="desc"></div>
+</dd>
+</dl>
+</dd>
+<dt id="aql.aql_obj.AQLPostJoin"><code class="flex name class">
+<span>class <span class="ident">AQLPostJoin</span></span>
+<span>(</span><span>name, dct)</span>
+</code></dt>
+<dd>
+<div class="desc"><p>Holds instructions for post-join DataSet modifications.</p></div>
+<h3>Ancestors</h3>
+<ul class="hlist">
+<li><a title="aql.aql_obj.AQLDict" href="#aql.aql_obj.AQLDict">AQLDict</a></li>
+<li><a title="aql.aql_obj.AQLObject" href="#aql.aql_obj.AQLObject">AQLObject</a></li>
+</ul>
+<h3>Methods</h3>
+<dl>
+<dt id="aql.aql_obj.AQLPostJoin.exec"><code class="name flex">
+<span>def <span class="ident">exec</span></span>(<span>self, ds)</span>
+</code></dt>
+<dd>
+<div class="desc"><p>Modifies a DataSet after it's been joined.</p></div>
 </dd>
 </dl>
 </dd>
@@ -274,6 +297,12 @@ to it.</p></div>
 </dd>
 <dt id="aql.aql_obj.AQLProg.join"><code class="name flex">
 <span>def <span class="ident">join</span></span>(<span>self, dss: List[<a title="source.data_set.DataSet" href="../source/data_set.html#source.data_set.DataSet">DataSet</a>]) ‑> <a title="source.data_set.DataSet" href="../source/data_set.html#source.data_set.DataSet">DataSet</a></span>
+</code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+<dt id="aql.aql_obj.AQLProg.post_join"><code class="name flex">
+<span>def <span class="ident">post_join</span></span>(<span>self, ds)</span>
 </code></dt>
 <dd>
 <div class="desc"></div>
@@ -366,6 +395,26 @@ to it.</p></div>
 </code></dt>
 <dd>
 <div class="desc"><p>Calls API and returns DataSet.</p></div>
+</dd>
+</dl>
+</dd>
+<dt id="aql.aql_obj.AQLTitle"><code class="flex name class">
+<span>class <span class="ident">AQLTitle</span></span>
+<span>(</span><span>name)</span>
+</code></dt>
+<dd>
+<div class="desc"><p>Holds final name of DataSet.</p></div>
+<h3>Ancestors</h3>
+<ul class="hlist">
+<li><a title="aql.aql_obj.AQLObject" href="#aql.aql_obj.AQLObject">AQLObject</a></li>
+</ul>
+<h3>Methods</h3>
+<dl>
+<dt id="aql.aql_obj.AQLTitle.exec"><code class="name flex">
+<span>def <span class="ident">exec</span></span>(<span>self, ds)</span>
+</code></dt>
+<dd>
+<div class="desc"><p>Gives the DataSet a new title.</p></div>
 </dd>
 </dl>
 </dd>
@@ -573,11 +622,18 @@ the dict.</p></div>
 </ul>
 </li>
 <li>
+<h4><code><a title="aql.aql_obj.AQLPostJoin" href="#aql.aql_obj.AQLPostJoin">AQLPostJoin</a></code></h4>
+<ul class="">
+<li><code><a title="aql.aql_obj.AQLPostJoin.exec" href="#aql.aql_obj.AQLPostJoin.exec">exec</a></code></li>
+</ul>
+</li>
+<li>
 <h4><code><a title="aql.aql_obj.AQLProg" href="#aql.aql_obj.AQLProg">AQLProg</a></code></h4>
 <ul class="">
 <li><code><a title="aql.aql_obj.AQLProg.before_queries" href="#aql.aql_obj.AQLProg.before_queries">before_queries</a></code></li>
 <li><code><a title="aql.aql_obj.AQLProg.exec" href="#aql.aql_obj.AQLProg.exec">exec</a></code></li>
 <li><code><a title="aql.aql_obj.AQLProg.join" href="#aql.aql_obj.AQLProg.join">join</a></code></li>
+<li><code><a title="aql.aql_obj.AQLProg.post_join" href="#aql.aql_obj.AQLProg.post_join">post_join</a></code></li>
 <li><code><a title="aql.aql_obj.AQLProg.queries" href="#aql.aql_obj.AQLProg.queries">queries</a></code></li>
 </ul>
 </li>
@@ -603,6 +659,12 @@ the dict.</p></div>
 <h4><code><a title="aql.aql_obj.AQLSourceID" href="#aql.aql_obj.AQLSourceID">AQLSourceID</a></code></h4>
 <ul class="">
 <li><code><a title="aql.aql_obj.AQLSourceID.exec" href="#aql.aql_obj.AQLSourceID.exec">exec</a></code></li>
+</ul>
+</li>
+<li>
+<h4><code><a title="aql.aql_obj.AQLTitle" href="#aql.aql_obj.AQLTitle">AQLTitle</a></code></h4>
+<ul class="">
+<li><code><a title="aql.aql_obj.AQLTitle.exec" href="#aql.aql_obj.AQLTitle.exec">exec</a></code></li>
 </ul>
 </li>
 <li>
