@@ -6,7 +6,6 @@ consts:
 before-queries:
   freq: 7D
   origin: '2020-02-01'
-  start: '2020-02-01'
 
 queries:
   - id: 37
@@ -43,3 +42,4 @@ queries:
 
 post-join:
   title: '${full_state:TX} Covid Cases, Deaths, and Initial Unemployment Claims'
+  start: '2020-02-01'

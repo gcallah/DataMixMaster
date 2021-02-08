@@ -132,7 +132,7 @@ def transform(ds: DataSet,
 
     _transform_cols(api_spec, ds, target.freq, target.origin)
 
-    _filter(ds, target.start)
+    filter_start(ds, target.start)
 
     return ds
 
@@ -426,7 +426,7 @@ def _diff(series: pd.Series):
     return series - series.shift(periods=1)
 
 
-def _filter(ds, start):
+def filter_start(ds, start):
     """
     Filter DataSet's rows according to the spec.
     """

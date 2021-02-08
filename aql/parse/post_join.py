@@ -1,5 +1,5 @@
-from aql.aql_obj import AQLDict, AQLObject, AQLPostJoin, AQLTitle
-from aql.common import TITLE, POST_JOIN
+from aql.aql_obj import AQLDict, AQLObject, AQLPostJoin, AQLTitle, AQLStart
+from aql.common import TITLE, POST_JOIN, START
 from exceptions.exceptions import BadQueryError
 
 """
@@ -7,15 +7,23 @@ Module for parsing the post-join section of an AQL query.
 """
 
 
-def parse_title(instr: str) -> AQLObject:
+def parse_title(instr: str) -> AQLTitle:
     """
-    The title section is a string.
+    The title instr is a string.
     """
     return AQLTitle(instr)
 
 
+def parse_start(instr: str) -> AQLStart:
+    """
+    The start instr is a string.
+    """
+    return AQLStart(instr)
+
+
 POST_JOIN_INSTR = {
-    TITLE: parse_title
+    TITLE: parse_title,
+    START: parse_start
 }
 
 

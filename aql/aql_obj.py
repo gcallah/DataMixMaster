@@ -17,7 +17,7 @@ from source.data_set import DataSet
 from source.join_cols import join_cols
 from source.transform import (
     select_col, type_ds, resample, format_ds,
-    rename_col, shift_index, select_rows
+    rename_col, shift_index, select_rows, filter_start
 )
 
 DS = 'DataSet'
@@ -368,6 +368,17 @@ class AQLTitle(AQLObject):
         """
         ds.name = self.name
         return ds
+
+
+class AQLStart(AQLObject):
+    """
+    Holds the DataSet's desired start datetime.
+    """
+    def exec(self, ds):
+        """
+        Filters out rows before the start datetime.
+        """
+        return filter_start(ds, self.name)
 
 
 def main():
