@@ -118,3 +118,12 @@ class BadQueryError(ExceptionWithCodeAndMsg):
     """
     def __init__(self, message):
         super().__init__(BAD_REQUEST, message)
+
+
+class UnknownPostFilterKind(ExceptionWithCodeAndMsg):
+    """
+    Raised there's a request to filter a post-join dataset using an unknown
+    filter kind.
+    """
+    def __init__(self, message):
+        super().__init__(BAD_REQUEST, message)

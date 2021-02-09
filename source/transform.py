@@ -3,6 +3,7 @@ import pandas as pd
 
 from typing import List, Callable
 
+from exceptions.exceptions import UnknownPostFilterKind
 from source.constants import STRIP_NAN
 from source.data_set import DataSet
 from aql.spec import APISpec, ColSpec, Target
@@ -478,6 +479,8 @@ def post_filter(ds: DataSet, kind: str):
     Filters out DataSet rows post join.
     """
     if kind not in FILTER_KINDS:
-        # todo: custom execption
-        raise Exception()
+        raise UnknownPostFilterKind(
+            f"Unknown filter kind: {kind}. "
+            f"Could not filter DataSet (ds={ds.name})."
+        )
     return FILTER_KINDS[kind](ds)

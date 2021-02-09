@@ -4,12 +4,13 @@ from unittest.mock import Mock
 import pandas as pd
 import pytest
 
+from exceptions.exceptions import UnknownPostFilterKind
 from source.constants import TIME_SERIES
 from source.data_set import DataSet, Col
 from aql.spec import ColSpec, RowSpec, Target, assemble_spec
 from source.transform import (
     transform, resample, select_col,
-    type_ds, format_ds, rename_col
+    type_ds, format_ds, rename_col, post_filter
 )
 
 
@@ -993,3 +994,9 @@ def test_type_col_some_non_int_data():
                               columns=correct_col_nms)
 
     assert ds.data.equals(correct_df)
+
+
+def test_unknown_filter_kind():
+    ds = DataSet(name='test', descr='test descr')
+    with pytest.raises(UnknownPostFilterKind):
+        post_filter(ds, 'unknown filter kind')
