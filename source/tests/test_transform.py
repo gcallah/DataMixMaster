@@ -997,6 +997,10 @@ def test_type_col_some_non_int_data():
 
 
 def test_unknown_filter_kind():
+    """
+    Tests that we raise exception when we try to filter a DataSet using an
+    unknown filter kind.
+    """
     ds = DataSet(name='test', descr='test descr')
     with pytest.raises(UnknownPostFilterKind):
         post_filter(ds, 'unknown filter kind')
