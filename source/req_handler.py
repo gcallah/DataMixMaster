@@ -16,6 +16,7 @@ from exceptions.exceptions import (
     UnknownDataSetFormatError, MethodNotAllowedError,
     UnknownSubprocessError, SubprocessError
 )
+from source.post_process import retitle
 from source.str_utils import is_true
 
 logger = logging.getLogger(__name__)
@@ -41,7 +42,7 @@ def handle_fetch_req(request: Request):
 
     ds = subproc_fetch(env)
 
-    ds = _set_title(ds, args.get(TITLE))
+    ds = retitle(ds, args.get(TITLE))
 
     return _fmt_ds_resp(ds,
                         fmt=args.get(FMT, 'json'),
@@ -89,13 +90,6 @@ def subproc_fetch(env) -> DataSet:
         raise SubprocessError(http_code, content)
 
     return DataSet.from_json(content)
-
-
-def _set_title(ds, title):
-    if title:
-        ds.name = title
-
-    return ds
 
 
 def _get_subproc_env(api_ids=None, spec_file_nm=None, spec_str=None):

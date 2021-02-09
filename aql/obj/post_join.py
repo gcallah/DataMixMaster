@@ -2,6 +2,7 @@
 
 from aql.obj.base import AQLObject, AQLDict
 from source.data_set import DataSet
+from source.post_process import retitle
 from source.transform import filter_start, post_filter
 
 """
@@ -18,9 +19,8 @@ class AQLTitle(AQLObject):
         """
         Gives the DataSet a new title.
         """
-        print(f"Changing result DataSet name to {self.name}")
-        ds.name = self.name
-        return ds
+        print(f"Changing result DataSet name from {ds.name} to {self.name}")
+        return retitle(ds, self.name)
 
 
 class AQLStart(AQLObject):

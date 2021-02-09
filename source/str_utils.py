@@ -5,7 +5,7 @@ Contains helpful methods on strings.
 from typing import Optional
 
 
-def is_true(s: Optional[str]):
+def is_true(s: Optional[str]) -> bool:
     """
     Returns True if the input can be lower-cased as "true".
 
@@ -15,7 +15,7 @@ def is_true(s: Optional[str]):
 
     Returns
     -------
-
+    bool
     """
     if not s:
         return False

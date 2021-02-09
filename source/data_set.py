@@ -1,4 +1,4 @@
-# Copyright © 2020 API MixMaster LLC. All rights reserved.
+# Copyright © 2020-2021 API MixMaster LLC. All rights reserved.
 """
 Defines the DataSet class.
 """
@@ -47,7 +47,6 @@ class Col(object):
         The column's datatype.
     footnotes: dict
     """
-
     def __init__(self,
                  name: str,
                  type_: str = None,
@@ -115,7 +114,6 @@ class DataSet(object):
         The API response headers (if the DataSet was made from an API
         response).
     """
-
     def __init__(self,
                  name: str,
                  descr: str,

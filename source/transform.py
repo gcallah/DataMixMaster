@@ -80,7 +80,7 @@ def resample(ds: DataSet,
     return ds
 
 
-def format_ds(ds, fmt):
+def format_ds(ds, fmt) -> DataSet:
     """
     Applies a format to all columns in a DataSet.
     """

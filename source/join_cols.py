@@ -1,6 +1,6 @@
-# Copyright © 2020 API MixMaster LLC. All rights reserved.
+# Copyright © 2020-2021 API MixMaster LLC. All rights reserved.
 """
-Methods for joining two datasets.
+Methods for horizontally joining two datasets.
 """
 from functools import reduce
 from typing import List

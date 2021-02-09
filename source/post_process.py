@@ -1,4 +1,4 @@
-# Copyright © 2020 API MixMaster LLC. All rights reserved.
+# Copyright © 2020-2021 API MixMaster LLC. All rights reserved.
 
 """
 Perform operations on a joined dataset.
@@ -21,18 +21,18 @@ def post_process(ds: DataSet, spec: Spec) -> DataSet:
     -------
     DataSet
     """
-
     strip_nan(ds)
 
-    _rename_title(ds, spec.title)
+    retitle(ds, spec.title)
 
     return ds
 
 
-def _rename_title(ds: DataSet,
-                  title: str):
+def retitle(ds: DataSet,
+            title: str):
     """
     Rename the DataSet (if a title is given).
     """
     if title:
         ds.name = title
+    return ds
