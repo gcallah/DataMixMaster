@@ -5,7 +5,7 @@ Module for parsing the consts section of an AQL query.
 """
 
 from aql.obj.base import AQLObject, AQLDict
-from aql.common import CONSTS
+from aql.constants import CONSTS
 
 
 def parse_consts(section: None) -> AQLDict:

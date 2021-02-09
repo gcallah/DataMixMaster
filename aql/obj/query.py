@@ -4,7 +4,7 @@
 File contains objects related to AQL queries.
 """
 
-from aql.common import (
+from aql.constants import (
     NAME, FREQ,
     FUNC, ORIGIN, LABEL, CLOSED
 )

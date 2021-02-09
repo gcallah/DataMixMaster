@@ -1,4 +1,8 @@
 # Copyright © 2021 API MixMaster LLC. All rights reserved.
+import os
+import traceback
+import warnings
+from pathlib import Path
 from unittest.mock import patch
 
 import pandas as pd
@@ -8,6 +12,25 @@ from aql.parse.parse_prog import parse_aql
 from source.constants import TIME_SERIES
 from source.data_set import DataSet, Col
 from source.key.name import get_common_pk_nm
+from source.tests.decorators import force_external_calls
+
+AQL_DIR = os.getenv("AQL_DIR", default="aql")
+SAMPLES_DIR = "yaml_samples"
+
+
+@force_external_calls
+def test_yaml_samples(client):
+    """
+    Parse and execute yaml sample files. Warn about any that fail.
+    """
+    dir_path = Path(AQL_DIR) / SAMPLES_DIR
+    for file in dir_path.glob('*.yaml'):
+        aql_prog = parse_aql(file.read_text())
+        try:
+            aql_prog.exec()
+        except:  # noqa
+            warnings.warn(f"AQL query {file.name} failed to execute: "
+                          f"{traceback.print_exc()}")
 
 
 @patch.object(DataSet, 'from_api_call')

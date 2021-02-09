@@ -9,7 +9,7 @@ from aql.obj.query import (
     ResampleColTI, AQLColSpec, AQLIndexSpec, AQLQuery
 )
 from aql.obj.base import AQLObject, AQLDict, AQLList
-from aql.common import (
+from aql.constants import (
     COLS, ROWS, INDEX, QUERIES, QUERY, ID, NAME, TYPE, FUNC,
     RENAME, SHIFT, CLOSED, LABEL, COL_TI, FORMAT, RESAMPLE
 )

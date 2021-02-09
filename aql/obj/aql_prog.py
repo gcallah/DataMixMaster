@@ -5,7 +5,7 @@
 import sys
 from typing import List
 
-from aql.common import JOIN_QUERIES, BEFORE_QUERIES, QUERIES, POST_JOIN
+from aql.constants import JOIN_QUERIES, BEFORE_QUERIES, QUERIES, POST_JOIN
 from aql.obj.join_queries import AQLJoin
 from aql.obj.common import DSS
 from aql.obj.base import OrderedAQLDict

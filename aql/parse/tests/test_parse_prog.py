@@ -6,7 +6,7 @@ import pytest
 
 from aql.obj.base import AQLObject, AQLDict
 from aql.parse.parse_prog import parse_aql
-from aql.common import AQL_PROG, NO_CHANGE
+from aql.constants import AQL_PROG, NO_CHANGE
 
 """
 Module is for testing parse_prog.py

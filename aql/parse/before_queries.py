@@ -7,7 +7,7 @@ Module for parsing the before-queries section of an AQL query.
 from typing import Union
 
 from aql.obj.base import AQLObject, AQLDict
-from aql.common import BEFORE_QUERIES, FREQ, ORIGIN, START
+from aql.constants import BEFORE_QUERIES, FREQ, ORIGIN, START
 from exceptions.exceptions import BadQueryError
 
 

@@ -1,6 +1,6 @@
 from aql.obj.post_join import AQLTitle, AQLStart, AQLFilter, AQLPostJoin
 from aql.obj.base import AQLDict
-from aql.common import TITLE, POST_JOIN, START, FILTER
+from aql.constants import TITLE, POST_JOIN, START, FILTER
 from exceptions.exceptions import BadQueryError
 
 """

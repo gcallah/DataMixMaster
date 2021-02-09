@@ -10,7 +10,7 @@ import sys
 
 from aql.obj.aql_prog import AQLProg
 from aql.obj.base import AQLObject
-from aql.common import (
+from aql.constants import (
     AQL_PROG, BEFORE_QUERIES, QUERIES, CONSTS, ROW_JOINS, JOIN_QUERIES,
     POST_JOIN
 )
