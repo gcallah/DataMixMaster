@@ -44,14 +44,14 @@
 <div class="desc"></div>
 </dd>
 <dt id="aql.parse.parse_aql"><code class="name flex">
-<span>def <span class="ident">parse_aql</span></span>(<span>yaml_text: str) ‑> <a title="aql.obj.aql_prog.AQLProg" href="obj/aql_prog.html#aql.obj.aql_prog.AQLProg">AQLProg</a></span>
+<span>def <span class="ident">parse_aql</span></span>(<span>yaml_text: str) ‑> <a title="aql.obj.AQLProg" href="obj.html#aql.obj.AQLProg">AQLProg</a></span>
 </code></dt>
 <dd>
 <div class="desc"><p>An AQL program consists of zero or more instances of:
 Section</p></div>
 </dd>
 <dt id="aql.parse.parse_before_queries"><code class="name flex">
-<span>def <span class="ident">parse_before_queries</span></span>(<span>section: dict) ‑> <a title="aql.obj.base.AQLDict" href="obj/base.html#aql.obj.base.AQLDict">AQLDict</a></span>
+<span>def <span class="ident">parse_before_queries</span></span>(<span>section: dict) ‑> <a title="aql.obj.AQLDict" href="obj.html#aql.obj.AQLDict">AQLDict</a></span>
 </code></dt>
 <dd>
 <div class="desc"><p>The before-queries section consists of either
@@ -61,63 +61,63 @@ or
 FeatureName: FeatureBody</p></div>
 </dd>
 <dt id="aql.parse.parse_closed"><code class="name flex">
-<span>def <span class="ident">parse_closed</span></span>(<span>ti: str) ‑> <a title="aql.obj.base.AQLObject" href="obj/base.html#aql.obj.base.AQLObject">AQLObject</a></span>
+<span>def <span class="ident">parse_closed</span></span>(<span>ti: str) ‑> <a title="aql.obj.AQLObject" href="obj.html#aql.obj.AQLObject">AQLObject</a></span>
 </code></dt>
 <dd>
 <div class="desc"><p>A closed resample param is a string.</p></div>
 </dd>
 <dt id="aql.parse.parse_col_TIs"><code class="name flex">
-<span>def <span class="ident">parse_col_TIs</span></span>(<span>ti: dict) ‑> <a title="aql.obj.base.AQLDict" href="obj/base.html#aql.obj.base.AQLDict">AQLDict</a></span>
+<span>def <span class="ident">parse_col_TIs</span></span>(<span>ti: dict) ‑> <a title="aql.obj.AQLDict" href="obj.html#aql.obj.AQLDict">AQLDict</a></span>
 </code></dt>
 <dd>
 <div class="desc"><p>Col Transformation Instructions are a dictionary of col instructions. So:
 COL_TIS_NAME: COL_TIS_BODY</p></div>
 </dd>
 <dt id="aql.parse.parse_col_spec"><code class="name flex">
-<span>def <span class="ident">parse_col_spec</span></span>(<span>col_spec: dict) ‑> <a title="aql.obj.query.AQLColSpecs" href="obj/query.html#aql.obj.query.AQLColSpecs">AQLColSpecs</a></span>
+<span>def <span class="ident">parse_col_spec</span></span>(<span>col_spec: dict) ‑> <a title="aql.obj.AQLColSpecs" href="obj.html#aql.obj.AQLColSpecs">AQLColSpecs</a></span>
 </code></dt>
 <dd>
 <div class="desc"><p>The column spec is a list of column transformation instructions.</p></div>
 </dd>
 <dt id="aql.parse.parse_consts"><code class="name flex">
-<span>def <span class="ident">parse_consts</span></span>(<span>section: None) ‑> <a title="aql.obj.base.AQLDict" href="obj/base.html#aql.obj.base.AQLDict">AQLDict</a></span>
+<span>def <span class="ident">parse_consts</span></span>(<span>section: None) ‑> <a title="aql.obj.AQLDict" href="obj.html#aql.obj.AQLDict">AQLDict</a></span>
 </code></dt>
 <dd>
 <div class="desc"><p>The consts section merely defines the NO_CHANGE const. So the section
 is merely a null value.</p></div>
 </dd>
 <dt id="aql.parse.parse_feature"><code class="name flex">
-<span>def <span class="ident">parse_feature</span></span>(<span>name: str, feature: Union[str, dict]) ‑> <a title="aql.obj.base.AQLObject" href="obj/base.html#aql.obj.base.AQLObject">AQLObject</a></span>
+<span>def <span class="ident">parse_feature</span></span>(<span>name: str, feature: Union[str, dict]) ‑> <a title="aql.obj.AQLObject" href="obj.html#aql.obj.AQLObject">AQLObject</a></span>
 </code></dt>
 <dd>
 <div class="desc"><p>A feature is a string name and its associated value.</p></div>
 </dd>
 <dt id="aql.parse.parse_filter"><code class="name flex">
-<span>def <span class="ident">parse_filter</span></span>(<span>instr: str) ‑> <a title="aql.obj.post_join.AQLFilter" href="obj/post_join.html#aql.obj.post_join.AQLFilter">AQLFilter</a></span>
+<span>def <span class="ident">parse_filter</span></span>(<span>instr: str) ‑> <a title="aql.obj.AQLFilter" href="obj.html#aql.obj.AQLFilter">AQLFilter</a></span>
 </code></dt>
 <dd>
 <div class="desc"><p>The filter instr is a string.</p></div>
 </dd>
 <dt id="aql.parse.parse_format"><code class="name flex">
-<span>def <span class="ident">parse_format</span></span>(<span>ti: str) ‑> <a title="aql.obj.query.FormatColTI" href="obj/query.html#aql.obj.query.FormatColTI">FormatColTI</a></span>
+<span>def <span class="ident">parse_format</span></span>(<span>ti: str) ‑> <a title="aql.obj.FormatColTI" href="obj.html#aql.obj.FormatColTI">FormatColTI</a></span>
 </code></dt>
 <dd>
 <div class="desc"><p>A format TI is a string.</p></div>
 </dd>
 <dt id="aql.parse.parse_freq"><code class="name flex">
-<span>def <span class="ident">parse_freq</span></span>(<span>feature: str) ‑> <a title="aql.obj.base.AQLObject" href="obj/base.html#aql.obj.base.AQLObject">AQLObject</a></span>
+<span>def <span class="ident">parse_freq</span></span>(<span>feature: str) ‑> <a title="aql.obj.AQLObject" href="obj.html#aql.obj.AQLObject">AQLObject</a></span>
 </code></dt>
 <dd>
 <div class="desc"><p>The frequency is a string.</p></div>
 </dd>
 <dt id="aql.parse.parse_func"><code class="name flex">
-<span>def <span class="ident">parse_func</span></span>(<span>ti: str) ‑> <a title="aql.obj.base.AQLObject" href="obj/base.html#aql.obj.base.AQLObject">AQLObject</a></span>
+<span>def <span class="ident">parse_func</span></span>(<span>ti: str) ‑> <a title="aql.obj.AQLObject" href="obj.html#aql.obj.AQLObject">AQLObject</a></span>
 </code></dt>
 <dd>
 <div class="desc"><p>A func resample param is a string.</p></div>
 </dd>
 <dt id="aql.parse.parse_index"><code class="name flex">
-<span>def <span class="ident">parse_index</span></span>(<span>index_spec: dict) ‑> <a title="aql.obj.base.AQLDict" href="obj/base.html#aql.obj.base.AQLDict">AQLDict</a></span>
+<span>def <span class="ident">parse_index</span></span>(<span>index_spec: dict) ‑> <a title="aql.obj.AQLDict" href="obj.html#aql.obj.AQLDict">AQLDict</a></span>
 </code></dt>
 <dd>
 <div class="desc"><p>The index spec is a dictionary of index transformation instructions.
@@ -125,7 +125,7 @@ So one or more of
 INDEX_TRANS_NAME: INDEX_TRANS_BODY</p></div>
 </dd>
 <dt id="aql.parse.parse_index_shift"><code class="name flex">
-<span>def <span class="ident">parse_index_shift</span></span>(<span>ti: str) ‑> <a title="aql.obj.query.AQLIndexShift" href="obj/query.html#aql.obj.query.AQLIndexShift">AQLIndexShift</a></span>
+<span>def <span class="ident">parse_index_shift</span></span>(<span>ti: str) ‑> <a title="aql.obj.AQLIndexShift" href="obj.html#aql.obj.AQLIndexShift">AQLIndexShift</a></span>
 </code></dt>
 <dd>
 <div class="desc"><p>An index shift is a string.</p></div>
@@ -147,25 +147,25 @@ JOIN_SPEC_NM: JOIN_SPEC</p></div>
 JOIN_SPEC_NM: JOIN_SPEC</p></div>
 </dd>
 <dt id="aql.parse.parse_label"><code class="name flex">
-<span>def <span class="ident">parse_label</span></span>(<span>ti: str) ‑> <a title="aql.obj.base.AQLObject" href="obj/base.html#aql.obj.base.AQLObject">AQLObject</a></span>
+<span>def <span class="ident">parse_label</span></span>(<span>ti: str) ‑> <a title="aql.obj.AQLObject" href="obj.html#aql.obj.AQLObject">AQLObject</a></span>
 </code></dt>
 <dd>
 <div class="desc"><p>A label resample param is a string.</p></div>
 </dd>
 <dt id="aql.parse.parse_name"><code class="name flex">
-<span>def <span class="ident">parse_name</span></span>(<span>ti: str) ‑> <a title="aql.obj.query.NameColTI" href="obj/query.html#aql.obj.query.NameColTI">NameColTI</a></span>
+<span>def <span class="ident">parse_name</span></span>(<span>ti: str) ‑> <a title="aql.obj.NameColTI" href="obj.html#aql.obj.NameColTI">NameColTI</a></span>
 </code></dt>
 <dd>
 <div class="desc"><p>A name TI is a string.</p></div>
 </dd>
 <dt id="aql.parse.parse_origin"><code class="name flex">
-<span>def <span class="ident">parse_origin</span></span>(<span>feature: str) ‑> <a title="aql.obj.base.AQLObject" href="obj/base.html#aql.obj.base.AQLObject">AQLObject</a></span>
+<span>def <span class="ident">parse_origin</span></span>(<span>feature: str) ‑> <a title="aql.obj.AQLObject" href="obj.html#aql.obj.AQLObject">AQLObject</a></span>
 </code></dt>
 <dd>
 <div class="desc"><p>The origin is a string.</p></div>
 </dd>
 <dt id="aql.parse.parse_post_join"><code class="name flex">
-<span>def <span class="ident">parse_post_join</span></span>(<span>section: dict) ‑> <a title="aql.obj.base.AQLDict" href="obj/base.html#aql.obj.base.AQLDict">AQLDict</a></span>
+<span>def <span class="ident">parse_post_join</span></span>(<span>section: dict) ‑> <a title="aql.obj.AQLDict" href="obj.html#aql.obj.AQLDict">AQLDict</a></span>
 </code></dt>
 <dd>
 <div class="desc"></div>
@@ -177,26 +177,26 @@ JOIN_SPEC_NM: JOIN_SPEC</p></div>
 <div class="desc"></div>
 </dd>
 <dt id="aql.parse.parse_queries"><code class="name flex">
-<span>def <span class="ident">parse_queries</span></span>(<span>section: list) ‑> <a title="aql.obj.base.AQLList" href="obj/base.html#aql.obj.base.AQLList">AQLList</a></span>
+<span>def <span class="ident">parse_queries</span></span>(<span>section: list) ‑> <a title="aql.obj.AQLList" href="obj.html#aql.obj.AQLList">AQLList</a></span>
 </code></dt>
 <dd>
 <div class="desc"><p>The Queries Section is a list of of zero or more Query Sections.</p></div>
 </dd>
 <dt id="aql.parse.parse_query_sec"><code class="name flex">
-<span>def <span class="ident">parse_query_sec</span></span>(<span>query_specs: dict) ‑> <a title="aql.obj.base.AQLDict" href="obj/base.html#aql.obj.base.AQLDict">AQLDict</a></span>
+<span>def <span class="ident">parse_query_sec</span></span>(<span>query_specs: dict) ‑> <a title="aql.obj.AQLDict" href="obj.html#aql.obj.AQLDict">AQLDict</a></span>
 </code></dt>
 <dd>
 <div class="desc"><p>An Query Section is comprised of one or more Query Specifications</p></div>
 </dd>
 <dt id="aql.parse.parse_query_spec"><code class="name flex">
-<span>def <span class="ident">parse_query_spec</span></span>(<span>spec_nm: str, spec: dict) ‑> <a title="aql.obj.base.AQLObject" href="obj/base.html#aql.obj.base.AQLObject">AQLObject</a></span>
+<span>def <span class="ident">parse_query_spec</span></span>(<span>spec_nm: str, spec: dict) ‑> <a title="aql.obj.AQLObject" href="obj.html#aql.obj.AQLObject">AQLObject</a></span>
 </code></dt>
 <dd>
 <div class="desc"><p>An Query Specification is dictionary with one or more of
 SPEC_NAME: SPEC_BODY</p></div>
 </dd>
 <dt id="aql.parse.parse_rename"><code class="name flex">
-<span>def <span class="ident">parse_rename</span></span>(<span>ti: str) ‑> <a title="aql.obj.query.RenameColTI" href="obj/query.html#aql.obj.query.RenameColTI">RenameColTI</a></span>
+<span>def <span class="ident">parse_rename</span></span>(<span>ti: str) ‑> <a title="aql.obj.RenameColTI" href="obj.html#aql.obj.RenameColTI">RenameColTI</a></span>
 </code></dt>
 <dd>
 <div class="desc"><p>A rename TI is a string.</p></div>
@@ -215,7 +215,7 @@ RESAMPLE_PARAM_NAME: RESAMPLE PARAM</p></div>
 <div class="desc"><p>RESAMPLE PARAM NAME and RESAMPLE PARAM</p></div>
 </dd>
 <dt id="aql.parse.parse_row_cond"><code class="name flex">
-<span>def <span class="ident">parse_row_cond</span></span>(<span>ti: str) ‑> <a title="aql.obj.query.AQLRowCond" href="obj/query.html#aql.obj.query.AQLRowCond">AQLRowCond</a></span>
+<span>def <span class="ident">parse_row_cond</span></span>(<span>ti: str) ‑> <a title="aql.obj.AQLRowCond" href="obj.html#aql.obj.AQLRowCond">AQLRowCond</a></span>
 </code></dt>
 <dd>
 <div class="desc"><p>A row condition is a string.</p></div>
@@ -227,44 +227,44 @@ RESAMPLE_PARAM_NAME: RESAMPLE PARAM</p></div>
 <div class="desc"><p>A row join section is a list of QUERY_IDs.</p></div>
 </dd>
 <dt id="aql.parse.parse_row_joins"><code class="name flex">
-<span>def <span class="ident">parse_row_joins</span></span>(<span>spec: list) ‑> <a title="aql.obj.base.AQLList" href="obj/base.html#aql.obj.base.AQLList">AQLList</a></span>
+<span>def <span class="ident">parse_row_joins</span></span>(<span>spec: list) ‑> <a title="aql.obj.AQLList" href="obj.html#aql.obj.AQLList">AQLList</a></span>
 </code></dt>
 <dd>
 <div class="desc"><p>A row joins section is a list of "row join"s.</p></div>
 </dd>
 <dt id="aql.parse.parse_row_spec"><code class="name flex">
-<span>def <span class="ident">parse_row_spec</span></span>(<span>row_spec: list) ‑> <a title="aql.obj.query.AQLRowSpec" href="obj/query.html#aql.obj.query.AQLRowSpec">AQLRowSpec</a></span>
+<span>def <span class="ident">parse_row_spec</span></span>(<span>row_spec: list) ‑> <a title="aql.obj.AQLRowSpec" href="obj.html#aql.obj.AQLRowSpec">AQLRowSpec</a></span>
 </code></dt>
 <dd>
 <div class="desc"><p>The row spec is a list of row conditions.</p></div>
 </dd>
 <dt id="aql.parse.parse_section"><code class="name flex">
-<span>def <span class="ident">parse_section</span></span>(<span>name: str, section: dict) ‑> <a title="aql.obj.base.AQLObject" href="obj/base.html#aql.obj.base.AQLObject">AQLObject</a></span>
+<span>def <span class="ident">parse_section</span></span>(<span>name: str, section: dict) ‑> <a title="aql.obj.AQLObject" href="obj.html#aql.obj.AQLObject">AQLObject</a></span>
 </code></dt>
 <dd>
 <div class="desc"><p>An AQL section consists of one or more of:
 SectionName: SectionBody</p></div>
 </dd>
 <dt id="aql.parse.parse_source_id"><code class="name flex">
-<span>def <span class="ident">parse_source_id</span></span>(<span>id_spec: str) ‑> <a title="aql.obj.query.AQLSourceID" href="obj/query.html#aql.obj.query.AQLSourceID">AQLSourceID</a></span>
+<span>def <span class="ident">parse_source_id</span></span>(<span>id_spec: str) ‑> <a title="aql.obj.AQLSourceID" href="obj.html#aql.obj.AQLSourceID">AQLSourceID</a></span>
 </code></dt>
 <dd>
 <div class="desc"><p>The api id is a string</p></div>
 </dd>
 <dt id="aql.parse.parse_start"><code class="name flex">
-<span>def <span class="ident">parse_start</span></span>(<span>instr: str) ‑> <a title="aql.obj.post_join.AQLStart" href="obj/post_join.html#aql.obj.post_join.AQLStart">AQLStart</a></span>
+<span>def <span class="ident">parse_start</span></span>(<span>instr: str) ‑> <a title="aql.obj.AQLStart" href="obj.html#aql.obj.AQLStart">AQLStart</a></span>
 </code></dt>
 <dd>
 <div class="desc"><p>The start instr is a string.</p></div>
 </dd>
 <dt id="aql.parse.parse_title"><code class="name flex">
-<span>def <span class="ident">parse_title</span></span>(<span>instr: str) ‑> <a title="aql.obj.post_join.AQLTitle" href="obj/post_join.html#aql.obj.post_join.AQLTitle">AQLTitle</a></span>
+<span>def <span class="ident">parse_title</span></span>(<span>instr: str) ‑> <a title="aql.obj.AQLTitle" href="obj.html#aql.obj.AQLTitle">AQLTitle</a></span>
 </code></dt>
 <dd>
 <div class="desc"><p>The title instr is a string.</p></div>
 </dd>
 <dt id="aql.parse.parse_type"><code class="name flex">
-<span>def <span class="ident">parse_type</span></span>(<span>ti: str) ‑> <a title="aql.obj.query.TypeColTI" href="obj/query.html#aql.obj.query.TypeColTI">TypeColTI</a></span>
+<span>def <span class="ident">parse_type</span></span>(<span>ti: str) ‑> <a title="aql.obj.TypeColTI" href="obj.html#aql.obj.TypeColTI">TypeColTI</a></span>
 </code></dt>
 <dd>
 <div class="desc"><p>A type TI is a string.</p></div>

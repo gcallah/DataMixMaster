@@ -1,4 +1,5 @@
 # Copyright © 2021 API MixMaster LLC. All rights reserved.
+
 import os
 import traceback
 import warnings
@@ -7,7 +8,7 @@ from unittest.mock import patch
 
 import pandas as pd
 
-from aql.obj.query import AQLSourceID
+from aql.obj import AQLSourceID
 from aql.parse import parse_aql
 from source.constants import TIME_SERIES
 from source.data_set import DataSet, Col
@@ -139,3 +140,4 @@ def test_join_two(mock_api_call):
         )
     )
     assert ds == correct_ds
+

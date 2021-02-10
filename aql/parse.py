@@ -9,14 +9,11 @@ import sys
 from typing import Union
 
 import yaml
-from aql.obj.aql_prog import AQLProg
-from aql.obj.base import AQLObject, AQLDict, AQLList
-from aql.obj.join_queries import AQLRowJoin, AQLRowJoins, AQLJoin
-from aql.obj.post_join import AQLTitle, AQLStart, AQLFilter, AQLPostJoin
-from aql.obj.query import (
-    ResampleColTI, NameColTI, TypeColTI, FormatColTI,
-    RenameColTI, AQLColSpec, AQLColSpecs, AQLRowCond, AQLRowSpec,
-    AQLIndexShift, AQLIndexSpec, AQLSourceID, AQLQuery
+from aql.obj import (
+    AQLProg, AQLObject, AQLDict, AQLList, AQLRowJoin, AQLRowJoins, AQLJoin,
+    ResampleColTI, NameColTI, TypeColTI, FormatColTI, AQLTitle, AQLStart,
+    AQLFilter, AQLPostJoin, RenameColTI, AQLColSpec, AQLColSpecs, AQLRowCond,
+    AQLRowSpec, AQLIndexShift, AQLIndexSpec, AQLSourceID, AQLQuery
 )
 from exceptions.exceptions import BadQueryError
 

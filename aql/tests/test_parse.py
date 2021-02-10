@@ -5,7 +5,7 @@ from pathlib import Path
 
 import pytest
 
-from aql.obj.base import AQLDict, AQLObject
+from aql.obj import AQLDict, AQLObject
 from aql.parse import (
     parse_aql, load_yaml, parse_before_queries,
     BEFORE_QUERIES, FREQ, COLS, QUERIES, ID, CONSTS, NAME, TYPE, FUNC
