@@ -19,6 +19,9 @@ class AQLObject:
     def __str__(self):
         return str(self.name)
 
+    def __eq__(self, other):
+        return self.name == other.name
+
     def _indent_print(self, indent):
         spaces = " "*indent
         print(spaces, str(self))
@@ -37,6 +40,13 @@ class AQLDict(AQLObject):
     def __init__(self, name, dct):
         super().__init__(name)
         self.dct = dct
+
+    def __eq__(self, other):
+        ret = super().__eq__(other)
+        ret = ret and set(self.dct) == set(other.dct)
+        for k in self.dct:
+            ret = ret and self.dct[k] == other.dct[k]
+        return ret
 
     def exec(self, **kwargs) -> dict:
         print("Exec'ing ", self.name)
@@ -79,6 +89,11 @@ class AQLList(AQLObject):
     def __init__(self, name: str, lst: List[AQLObject]):
         super().__init__(name)
         self.lst = lst
+
+    def __eq__(self, other):
+        ret = super().__eq__(other)
+        ret = ret and set(self.lst) == set(other.lst)
+        return ret
 
     def exec(self, **kwargs) -> list:
         """

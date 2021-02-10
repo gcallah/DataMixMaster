@@ -25,17 +25,9 @@ def parse_origin(feature: str) -> AQLObject:
     return AQLObject(feature)
 
 
-def parse_start(feature: str) -> AQLObject:
-    """
-    The start is a string.
-    """
-    return AQLObject(feature)
-
-
 FEATURES = {
     FREQ: parse_freq,
-    ORIGIN: parse_origin,
-    START: parse_start
+    ORIGIN: parse_origin
 }
 
 
