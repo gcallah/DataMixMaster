@@ -8,7 +8,7 @@ from unittest.mock import patch
 import pandas as pd
 
 from aql.obj.query import AQLSourceID
-from aql.parse.parse_prog import parse_aql
+from aql.parse import parse_aql
 from source.constants import TIME_SERIES
 from source.data_set import DataSet, Col
 from source.key.name import get_common_pk_nm

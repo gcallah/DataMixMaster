@@ -4,10 +4,6 @@
 File contains objects related to AQL queries.
 """
 
-from aql.constants import (
-    NAME, FREQ,
-    FUNC, ORIGIN, LABEL, CLOSED
-)
 from aql.obj.base import AQLObject, AQLDict, OrderedAQLDict, AQLList
 from aql.obj.common import DS
 from exceptions.exceptions import BadQueryError
@@ -106,6 +102,7 @@ class AQLColSpec(OrderedAQLDict):
     Column Transformation Instructions for just one DataSet column.
     """
     def __init__(self, name, dct, order):
+        from aql.parse import NAME
         if NAME not in dct:
             raise BadQueryError(f"Col Spec missing required field: {NAME}.")
         super().__init__(name, dct, order)
@@ -154,6 +151,7 @@ class ResampleColTI(AQLDict):
         """
         Resamples a DataSet column.
         """
+        from aql.parse import FREQ, FUNC, ORIGIN, CLOSED, LABEL
         kwargs.copy()
         resample_params = super().exec(**kwargs)
         kwargs.update(resample_params)
