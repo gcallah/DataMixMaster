@@ -87,10 +87,9 @@ class OrderedAQLDict(AQLDict):
         self.order = [k for k in order if k in dct]
 
     def exec(self, **kwargs):
-        keys = [k for k in self.order if k in self.dct]
-        print(f"Exec'ing {self.name} in this order: {keys}")
+        print(f"Exec'ing {self.name} in this order: {self.order}")
         ret = kwargs.copy()
-        for key in keys:
+        for key in self.order:
             ret[key] = self.dct[key].exec(**ret)
         return ret
 
@@ -156,33 +155,19 @@ class AQLProg(OrderedAQLDict):
         super().__init__(name, dct, order)
 
     def exec(self) -> DataSet:
-        kwargs = self.before_queries()
-        kwargs[DSS] = self.queries(**kwargs)
-        ds = self.join(**kwargs)
-        ds = self.post_join(ds)
-        return ds
+        kwargs = dict()
+        for k in self.order:
+            kwargs.update(self.dct[k].exec(**kwargs))
+        return kwargs.get(DS)
 
-    def before_queries(self) -> dict:
-        from aql.parse import BEFORE_QUERIES
-        target = self.dct.get(BEFORE_QUERIES)
-        return target.exec() if target else dict()
 
-    def queries(self, **kwargs) -> List[DataSet]:
-        from aql.parse import QUERIES
-        queries = self.dct.get(QUERIES)
-        return queries.exec(**kwargs) if queries else list()
-
-    def join(self, **kwargs) -> DataSet:
-        from aql.parse import JOIN_QUERIES
-        join = self.dct.get(JOIN_QUERIES)
-        return join.exec(**kwargs)
-
-    def post_join(self, ds):
-        from aql.parse import POST_JOIN
-        post_join = self.dct.get(POST_JOIN)
-        if post_join:
-            ds = post_join.exec(ds)
-        return ds
+class AQLQueries(AQLList):
+    """
+    List of AQL queries.
+    """
+    def exec(self, **kwargs):
+        kwargs[DSS] = super().exec(**kwargs)
+        return kwargs
 
 
 class AQLQuery(OrderedAQLDict):
@@ -374,11 +359,12 @@ class AQLJoin(OrderedAQLDict):
     """
     Holds join instructions.
     """
-    def exec(self, **kwargs) -> DataSet:
+    def exec(self, **kwargs):
+        print("Exec'ing join")
         for k in self.order:
             kwargs[DSS] = self.dct[k].exec(**kwargs)
-        ds = join_cols(kwargs[DSS])
-        return ds
+        kwargs[DS] = join_cols(kwargs[DSS])
+        return kwargs
 
 
 class AQLRowJoins(AQLList):
@@ -407,36 +393,38 @@ class AQLPostJoin(AQLDict):
     """
     Holds instructions for post-join DataSet modifications.
     """
-    def exec(self, ds):
+    def exec(self, **kwargs):
         """
         Modifies a DataSet after it's been joined.
         """
         print(f"Perform post join operations.")
         for k in self.dct:
-            ds = self.dct[k].exec(ds)
-        return ds
+            kwargs[DS] = self.dct[k].exec(**kwargs)
+        return kwargs
 
 
 class AQLTitle(AQLField):
     """
     Holds final name of DataSet.
     """
-    def exec(self, ds: DataSet):
+    def exec(self, **kwargs):
         """
         Gives the DataSet a new title.
         """
+        ds = kwargs[DS]
         print(f"Changing result DataSet name from {ds.name} to {self.name}")
-        return retitle(ds, self.name)
+        return retitle(kwargs[DS], self.name)
 
 
 class AQLStart(AQLField):
     """
     Holds the DataSet's desired start datetime.
     """
-    def exec(self, ds: DataSet):
+    def exec(self, **kwargs):
         """
         Filters out rows before the start datetime.
         """
+        ds = kwargs[DS]
         print(f"Filtering for start datetime of {self.value}")
         return filter_start(ds, self.value)
 
@@ -445,10 +433,11 @@ class AQLFilter(AQLField):
     """
     Holds the DataSet's filter kind.
     """
-    def exec(self, ds: DataSet):
+    def exec(self, **kwargs):
         """
         Filter's the DataSet's according to the filter kind.
         """
+        ds = kwargs[DS]
         print(f"Filtering out rows using filter kind = {self.value}")
         return post_filter(ds, self.value)
 

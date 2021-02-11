@@ -13,7 +13,8 @@ from aql.obj import (
     AQLProg, AQLObject, AQLDict, AQLList, AQLRowJoin, AQLRowJoins, AQLJoin,
     ResampleColTI, NameColTI, TypeColTI, FormatColTI, AQLTitle, AQLStart,
     AQLFilter, AQLPostJoin, RenameColTI, AQLColSpec, AQLColSpecs, AQLRowCond,
-    AQLRowSpec, AQLIndexShift, AQLIndexSpec, AQLSourceID, AQLQuery, AQLField
+    AQLRowSpec, AQLIndexShift, AQLIndexSpec, AQLSourceID, AQLQuery, AQLField,
+    AQLQueries
 )
 from exceptions.exceptions import BadQueryError
 
@@ -350,11 +351,11 @@ def parse_queries(section: list) -> AQLList:
     """
     print(f"In parse_queries {section}")
     if not section:
-        return AQLList(QUERIES, [AQLObject(None)])
+        return AQLQueries(QUERIES, [AQLObject(None)])
     query_secs = []
     for spec in section:
         query_secs.append(parse_query_sec(spec))
-    return AQLList(
+    return AQLQueries(
         name=QUERIES,
         lst=query_secs
     )
