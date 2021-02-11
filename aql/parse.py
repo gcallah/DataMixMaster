@@ -13,7 +13,7 @@ from aql.obj import (
     AQLProg, AQLObject, AQLDict, AQLList, AQLRowJoin, AQLRowJoins, AQLJoin,
     ResampleColTI, NameColTI, TypeColTI, FormatColTI, AQLTitle, AQLStart,
     AQLFilter, AQLPostJoin, RenameColTI, AQLColSpec, AQLColSpecs, AQLRowCond,
-    AQLRowSpec, AQLIndexShift, AQLIndexSpec, AQLSourceID, AQLQuery
+    AQLRowSpec, AQLIndexShift, AQLIndexSpec, AQLSourceID, AQLQuery, AQLField
 )
 from exceptions.exceptions import BadQueryError
 
@@ -22,21 +22,21 @@ def parse_filter(instr: str) -> AQLFilter:
     """
     The filter instr is a string.
     """
-    return AQLFilter(instr)
+    return AQLFilter(FILTER, instr)
 
 
 def parse_start(instr: str) -> AQLStart:
     """
     The start instr is a string.
     """
-    return AQLStart(instr)
+    return AQLStart(START, instr)
 
 
 def parse_title(instr: str) -> AQLTitle:
     """
     The title instr is a string.
     """
-    return AQLTitle(instr)
+    return AQLTitle(TITLE, instr)
 
 
 ROW_JOIN = 'row_join'
@@ -130,35 +130,35 @@ def parse_rename(ti: str) -> RenameColTI:
     """
     A rename TI is a string.
     """
-    return RenameColTI(ti)
+    return RenameColTI(RENAME, ti)
 
 
 def parse_format(ti: str) -> FormatColTI:
     """
     A format TI is a string.
     """
-    return FormatColTI(ti)
+    return FormatColTI(FORMAT, ti)
 
 
 def parse_label(ti: str) -> AQLObject:
     """
     A label resample param is a string.
     """
-    return AQLObject(ti)
+    return AQLField(LABEL, ti)
 
 
 def parse_closed(ti: str) -> AQLObject:
     """
     A closed resample param is a string.
     """
-    return AQLObject(ti)
+    return AQLField(CLOSED, ti)
 
 
 def parse_func(ti: str) -> AQLObject:
     """
     A func resample param is a string.
     """
-    return AQLObject(ti)
+    return AQLField(FUNC, ti)
 
 
 FUNC = 'func'
@@ -198,14 +198,14 @@ def parse_type(ti: str) -> TypeColTI:
     """
     A type TI is a string.
     """
-    return TypeColTI(ti)
+    return TypeColTI(TYPE, ti)
 
 
 def parse_name(ti: str) -> NameColTI:
     """
     A name TI is a string.
     """
-    return NameColTI(ti)
+    return NameColTI(NAME, ti)
 
 
 COL_TI = 'col trans inst'
@@ -254,7 +254,7 @@ def parse_row_cond(ti: str) -> AQLRowCond:
     A row condition is a string.
     """
     print("In cond")
-    return AQLRowCond(ti)
+    return AQLRowCond(ROW_COND, ti)
 
 
 def parse_row_spec(row_spec: list) -> AQLRowSpec:
@@ -273,7 +273,7 @@ def parse_index_shift(ti: str) -> AQLIndexShift:
     An index shift is a string.
     """
     print(f"In parse_shift {ti}")
-    return AQLIndexShift(ti)
+    return AQLIndexShift(SHIFT, ti)
 
 
 SHIFT = 'shift'
@@ -301,7 +301,7 @@ def parse_source_id(id_spec: str) -> AQLSourceID:
     """
     The api id is a string
     """
-    return AQLSourceID(id_spec)
+    return AQLSourceID(ID, id_spec)
 
 
 QUERY = 'query'
@@ -309,6 +309,7 @@ COLS = 'cols'
 ROWS = 'rows'
 INDEX = 'index'
 ID = 'id'
+ROW_COND = 'row_cond'
 DEF_QUERY_SPEC_ORD = [ID, INDEX, ROWS, COLS]
 QUERY_SPECS = {
     ID: parse_source_id,

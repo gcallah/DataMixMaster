@@ -9,7 +9,7 @@ from unittest.mock import patch
 import pandas as pd
 
 from aql.obj import AQLSourceID
-from aql.parse import parse_aql
+from aql.parse import parse_aql, ID
 from source.constants import TIME_SERIES
 from source.data_set import DataSet, Col
 from source.key.name import get_common_pk_nm
@@ -40,7 +40,7 @@ def test_aqi_source_id(mock_api_call):
     An empty AQL program should, when executed, return a DataSet without
     any data.
     """
-    aql = AQLSourceID(name=0)
+    aql = AQLSourceID(ID, 0)
     aql.exec()
     mock_api_call.assert_called_once_with(0)
 

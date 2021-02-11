@@ -95,6 +95,22 @@ class OrderedAQLDict(AQLDict):
         return ret
 
 
+class AQLField(AQLObject):
+    """
+    Holds a key-value pair. "name" is the key. "value" is the value
+    """
+    def __init__(self, name, value):
+        super().__init__(name)
+        self.value = value
+
+    def exec(self, **kwargs):
+        return self.value
+
+    def pretty_print(self, indent=0):
+        self._indent_print(indent)
+        print(" "*(indent+TAB_STOP), self.value)
+
+
 class AQLList(AQLObject):
     """
     A List of AQL Objects.
@@ -180,7 +196,7 @@ class AQLQuery(OrderedAQLDict):
         return ret[DS]
 
 
-class AQLSourceID(AQLObject):
+class AQLSourceID(AQLField):
     """
     Holds the ID of the API to call.
     """
@@ -189,8 +205,8 @@ class AQLSourceID(AQLObject):
         Calls API and returns DataSet.
         """
         print(f"Exec'ing {self.__class__.__name__}. "
-              f"Returning the DataSet for API={self.name}")
-        ds = DataSet.from_api_call(self.name)
+              f"Returning the DataSet for API={self.value}")
+        ds = DataSet.from_api_call(self.value)
         return ds
 
 
@@ -205,7 +221,7 @@ class AQLIndexSpec(AQLDict):
         return ret[DS]
 
 
-class AQLIndexShift(AQLObject):
+class AQLIndexShift(AQLField):
     """
     Holds index shift value.
     """
@@ -217,7 +233,7 @@ class AQLIndexShift(AQLObject):
         # ds = shift_index(self.name, ds)
         print(f"Shift DataSet index.")
         ds = kwargs[DS]
-        ds = shift_index(ds, self.name)
+        ds = shift_index(ds, self.value)
         return ds
 
 
@@ -226,9 +242,6 @@ class AQLRowSpec(AQLList):
     A list of criteria to filter out a DataSet's rows.
     """
     def exec(self, **kwargs):
-        # from aql.parse import ID
-        # ds = kwargs[ID]
-        # ds = shift_index(self.name, ds)
         print(f"Filter rows.")
         kwargs = kwargs.copy()
         for row_cond in self.lst:
@@ -236,7 +249,7 @@ class AQLRowSpec(AQLList):
         return kwargs[DS]
 
 
-class AQLRowCond(AQLObject):
+class AQLRowCond(AQLField):
     """
     Holds row filter condition.
     """
@@ -244,8 +257,8 @@ class AQLRowCond(AQLObject):
         """
         Filters rows by condition.
         """
-        print(f"Filter rows by condition: {self.name}")
-        return select_rows(kwargs[DS], self.name)
+        print(f"Filter rows by condition: {self.value}")
+        return select_rows(kwargs[DS], self.value)
 
 
 class AQLColSpecs(AQLList):
@@ -284,7 +297,7 @@ class AQLColSpec(OrderedAQLDict):
         return ret[DS]
 
 
-class NameColTI(AQLObject):
+class NameColTI(AQLField):
     """
     Holds a column name.
     """
@@ -292,11 +305,11 @@ class NameColTI(AQLObject):
         """
         Picks a column out by name.
         """
-        print(f"Select column named {self.name}")
-        return select_col(kwargs[DS], self.name)
+        print(f"Select column named {self.value}")
+        return select_col(kwargs[DS], self.value)
 
 
-class TypeColTI(AQLObject):
+class TypeColTI(AQLField):
     """
     Holds a type for type-casting
     """
@@ -304,8 +317,8 @@ class TypeColTI(AQLObject):
         """
         Type-casts a DataSet column.
         """
-        print(f"Type-cast to {self.name}")
-        return type_ds(kwargs[DS], self.name)
+        print(f"Type-cast to {self.value}")
+        return type_ds(kwargs[DS], self.value)
 
 
 class ResampleColTI(AQLDict):
@@ -332,7 +345,7 @@ class ResampleColTI(AQLDict):
         )
 
 
-class FormatColTI(AQLObject):
+class FormatColTI(AQLField):
     """
     Holds name of string format to apply to a DataSet.
     """
@@ -340,11 +353,11 @@ class FormatColTI(AQLObject):
         """
         Applies string format to a DataSet column.
         """
-        print(f"Apply format {self.name} to DataSet")
-        return format_ds(kwargs[DS], self.name)
+        print(f"Apply format {self.value} to DataSet")
+        return format_ds(kwargs[DS], self.value)
 
 
-class RenameColTI(AQLObject):
+class RenameColTI(AQLField):
     """
     Holds the name a DataSet's column should be transformed into.
     """
@@ -353,8 +366,8 @@ class RenameColTI(AQLObject):
         Rename a DataSet's column.
         """
         ds = kwargs[DS]
-        print(f"Rename DataSet col {ds.cols[0].name} to {self.name}")
-        return rename_col(kwargs[DS], ds.cols[0].name, self.name)
+        print(f"Rename DataSet col {ds.cols[0].name} to {self.value}")
+        return rename_col(kwargs[DS], ds.cols[0].name, self.value)
 
 
 class AQLJoin(OrderedAQLDict):
@@ -404,7 +417,7 @@ class AQLPostJoin(AQLDict):
         return ds
 
 
-class AQLTitle(AQLObject):
+class AQLTitle(AQLField):
     """
     Holds final name of DataSet.
     """
@@ -416,7 +429,7 @@ class AQLTitle(AQLObject):
         return retitle(ds, self.name)
 
 
-class AQLStart(AQLObject):
+class AQLStart(AQLField):
     """
     Holds the DataSet's desired start datetime.
     """
@@ -424,11 +437,11 @@ class AQLStart(AQLObject):
         """
         Filters out rows before the start datetime.
         """
-        print(f"Filtering for start datetime of {self.name}")
-        return filter_start(ds, self.name)
+        print(f"Filtering for start datetime of {self.value}")
+        return filter_start(ds, self.value)
 
 
-class AQLFilter(AQLObject):
+class AQLFilter(AQLField):
     """
     Holds the DataSet's filter kind.
     """
@@ -436,8 +449,8 @@ class AQLFilter(AQLObject):
         """
         Filter's the DataSet's according to the filter kind.
         """
-        print(f"Filtering out rows using filter kind = {self.name}")
-        return post_filter(ds, self.name)
+        print(f"Filtering out rows using filter kind = {self.value}")
+        return post_filter(ds, self.value)
 
 
 def main():
