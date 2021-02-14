@@ -209,6 +209,15 @@ def parse_name(ti: str) -> NameColTI:
     return NameColTI(NAME, ti)
 
 
+def get_dict_mbrs(section: str, cmnds: dict, valid_cmnds: dict) -> AQLDict:
+    dct = dict()
+    for key in cmnds:
+        if key not in valid_cmnds:
+            raise BadQueryError(f"Invalid command in {section}: {key}")
+        dct[key] = valid_cmnds[key](cmnds[key])
+    return dct
+
+
 COL_TI = 'col trans inst'
 NAME = 'name'
 TYPE = 'type'
@@ -231,11 +240,7 @@ def parse_col_TIs(ti: dict) -> AQLDict:
         COL_TIS_NAME: COL_TIS_BODY
     """
     print("In parse_col_TIs")
-    dct = dict()
-    for key in ti:
-        if key not in COL_TIS:
-            raise BadQueryError(f"Invalid column transformation: {key}")
-        dct[key] = COL_TIS[key](ti[key])
+    dct = get_dict_mbrs("Column transforms", ti, COL_TIS)
     return AQLColSpec(COL_TI, dct, DEF_COL_TIS_ORDER)
 
 
@@ -290,11 +295,7 @@ def parse_index(index_spec: dict) -> AQLDict:
         INDEX_TRANS_NAME: INDEX_TRANS_BODY
     """
     print(f"In parse_index {index_spec}")
-    dct = dict()
-    for nm, ti in index_spec.items():
-        if nm not in INDEX_TIS:
-            raise BadQueryError(f"Invalid index transformation: {nm}")
-        dct[nm] = INDEX_TIS[nm](ti)
+    dct = get_dict_mbrs("Index section", index_spec, INDEX_TIS)
     return AQLIndexSpec(INDEX, dct)
 
 
@@ -423,8 +424,6 @@ def parse_section(name: str, section: dict) -> AQLObject:
     An AQL section consists of one or more of:
         SectionName: SectionBody
     """
-    if name not in SECTIONS:
-        raise BadQueryError(f"Unknown section name: {name}")
     print(f"Recognized section {name}")
     return SECTIONS[name](section)
 
@@ -489,9 +488,7 @@ def parse_aql(yaml_text: str) -> AQLProg:
         Section
     """
     yaml_prog = load_yaml(yaml_text)
-    dct = dict()
-    for nm, sec in yaml_prog.items():
-        dct[nm] = parse_section(nm, sec)
+    dct = get_dict_mbrs("Section parsing", yaml_prog, SECTIONS)
     return AQLProg(
         name=AQL_PROG,
         dct=dct,
