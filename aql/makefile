@@ -10,4 +10,4 @@ export CSS_DIR = ../static/css
 FORCE:
 
 tests: FORCE
-	pytest --verbose --cov-config=.coveragerc --cov=scripts
+	pytest --verbose --cov-config=.coveragerc --cov=aql

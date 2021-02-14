@@ -214,8 +214,6 @@ class AQLIndexShift(AQLField):
         """
         Shifts a DataSet's index.
         """
-        # from aql.parse import ID
-        # ds = shift_index(self.name, ds)
         print(f"Shift DataSet index.")
         ds = kwargs[DS]
         ds = shift_index(ds, self.value)
