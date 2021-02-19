@@ -812,5 +812,24 @@
         {
             "states": "TX"
         }
+    },
+    "42":
+    {
+        "active": true,
+        "name": "Net Percentage of Domestic Banks Tightening Standards for Commercial and Industrial Loans to Large and Middle-Market Firms",
+        "descr": "FRED Net Percentage of Domestic Banks Tightening Standards for Commercial and Industrial Loans to Large and Middle-Market Firms",
+        "dtype": "time series",
+        "stype": "3M",
+        "col_hdr_path": ["observations"],
+        "col_hdr_kind": "key",
+        "data_path": ["observations"],
+        "data_kind": "value",
+        "url": "https://api.stlouisfed.org/fred/series/observations",
+        "params":
+        {
+            "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
+            "file_type": "json",
+            "series_id": "DRTSCILM"
+        }
     }
 }
