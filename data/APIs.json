@@ -831,5 +831,81 @@
             "file_type": "json",
             "series_id": "DRTSCILM"
         }
+    },
+    "43":
+    {
+        "active": true,
+        "name": "Net Percentage of Domestic Banks Tightening Standards for Commercial and Industrial Loans to Small Firms",
+        "descr": "FRED Net Percentage of Domestic Banks Tightening Standards for Commercial and Industrial Loans to Small Firms",
+        "dtype": "time series",
+        "stype": "3M",
+        "col_hdr_path": ["observations"],
+        "col_hdr_kind": "key",
+        "data_path": ["observations"],
+        "data_kind": "value",
+        "url": "https://api.stlouisfed.org/fred/series/observations",
+        "params":
+        {
+            "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
+            "file_type": "json",
+            "series_id": "DRTSCIS"
+        }
+    },
+    "44":
+    {
+        "active": true,
+        "name": "Total Unemployed, Plus All Persons Marginally Attached to the Labor Force, Plus Total Employed Part Time for Economic Reasons, as a Percent of the Civilian Labor Force Plus All Persons Marginally Attached to the Labor Force (U-6)",
+        "descr": "FRED Total Unemployed, Plus All Persons Marginally Attached to the Labor Force, Plus Total Employed Part Time for Economic Reasons, as a Percent of the Civilian Labor Force Plus All Persons Marginally Attached to the Labor Force (U-6)",
+        "dtype": "time series",
+        "stype": "1M",
+        "col_hdr_path": ["observations"],
+        "col_hdr_kind": "key",
+        "data_path": ["observations"],
+        "data_kind": "value",
+        "url": "https://api.stlouisfed.org/fred/series/observations",
+        "params":
+        {
+            "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
+            "file_type": "json",
+            "series_id": "U6RATE"
+        }
+    },
+    "46":
+    {
+        "active": true,
+        "name": "Commercial and Industrial Loans, All Commercial Banks",
+        "descr": "FRED Commercial and Industrial Loans, All Commercial Banks",
+        "dtype": "time series",
+        "stype": "7D",
+        "col_hdr_path": ["observations"],
+        "col_hdr_kind": "key",
+        "data_path": ["observations"],
+        "data_kind": "value",
+        "url": "https://api.stlouisfed.org/fred/series/observations",
+        "params":
+        {
+            "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
+            "file_type": "json",
+            "series_id": "TOTCI"
+        }
+    },
+    "47":
+    {
+        "active": true,
+        "name": "Housing Starts: Total: New Privately Owned Housing Units Started",
+        "descr": "FRED Housing Starts: Total: New Privately Owned Housing Units Started",
+        "dtype": "time series",
+        "stype": "1M",
+        "col_hdr_path": ["observations"],
+        "col_hdr_kind": "key",
+        "data_path": ["observations"],
+        "data_kind": "value",
+        "url": "https://api.stlouisfed.org/fred/series/observations",
+        "params":
+        {
+            "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
+            "file_type": "json",
+            "series_id": "HOUST"
+        }
     }
 }
