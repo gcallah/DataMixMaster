@@ -3,16 +3,22 @@ body {
     padding: 0;
     font-size: 100%;
     color: #ddd;
-    background: #444;
-    font-family: Arial, Helvetica, sans-serif
+    background: rgb(242, 242, 242);
+    font-family: Calibri
 }
 
 a:link {
-    color: #acf;
+    color: rgb(17,15,57);
+    text-decoration: none;
 }
 
 a:visited {
-    color: #cbf;
+    color: rgb(17,15,57);
+    text-decoration: none;
+}
+
+a:active {
+    color: rgb(17,15,57);
 }
 
 table, th, td {
@@ -41,15 +47,15 @@ td {
 
 
 table a {
-    color: #4C0099;
+    color: rgb(17,15,57);
 }
 
 table a:link {
-    color: #4C0099;
+    color: rgb(17,15,57);
 }
 
 table a:visited {
-    color: #6600CC;
+    color: rgb(17,15,57);
 }
 
 p {
@@ -57,6 +63,7 @@ p {
     font-size: 1.4em;
     padding: 0;
     line-height: 140%;
+    color: rgb(17,15,57);
 }
 
 hr {
@@ -95,7 +102,7 @@ dt {
     padding: .5em 2em;
     line-height: 2em;
     background-color: #9fb;
-    color: #448;
+    color: rgb(17,15,57);
     overflow: hidden;
 }
 
@@ -116,10 +123,10 @@ h1 {
     padding-bottom: .8em;
     padding-top: .8em;
     text-align: center;
-    font-weight: 300;
+    font-weight: 700;
     font-size: 2.2em;
-    color: #933;
-    background-color: #cbe;
+    color: rgb(242,242,242);
+    background-color: rgb(239,93,78);
 }
 
 h1#course-title {
@@ -133,7 +140,7 @@ h1.chap-title {
 h2 {
     font-size: 1.8em;
     margin: 1.2em 1em .6em 1em;
-    color: #e6a;
+    color: rgb(17,15,57);
 }
 
 h2.subhead {
@@ -287,8 +294,10 @@ span.frac > span {display: none;}
 }
 
 .menu {
-    color: #312;
-    font-size: .8em;
+    color: rgb(17,15,57);
+    font-size: 1em;
+    font-family: Calibri;
+    font-weight: 700;
     margin: 0em 12em 0em 12em;
     list-style: none;
     padding: 0;
