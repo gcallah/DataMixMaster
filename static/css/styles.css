@@ -370,3 +370,8 @@ span.frac > span {display: none;}
 .section{
     color: white !important;
 }
+
+.logo{
+    margin: 10px 0px 10px 80px;
+    width: 180px;
+}
