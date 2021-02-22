@@ -15,6 +15,10 @@
     SFA Dashboard
   </h1>
 
+<h1>
+    SFA Dashboard
+  </h1>
+
       <h2>
           Welcome to the SFA Dashboard
       </h2>
@@ -22,12 +26,22 @@
       <p>
         Here are some datasets we provide:
       </p>
-
+      <div class="row">
+      <div class="column">
       <p>
-          <a href="https://sfadashboard.pythonanywhere.com/sfa/covid_unemp/index.html">
+          <a class="section" href="https://sfadashboard.pythonanywhere.com/sfa/covid_unemp/index.html">
               Covid Unemployment Data by State
           </a>
       </p>
+      </div>
+      <div class="column" >
+      <p>
+          <a class="section" href="https://sfadashboard.pythonanywhere.com/sfa/hmda/index.html">
+              HMDA by State, Sex, and Race
+          </a>
+      </p>
+      </div>
+      </div>
 
 </body>
 
