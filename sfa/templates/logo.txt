@@ -1,1 +1,1 @@
-<img class="logo" src="sfa_logo.png">
+<img class="logo" src="/static/sfa_logo.png">
