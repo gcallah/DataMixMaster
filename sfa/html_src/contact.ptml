@@ -8,13 +8,14 @@
 </head>
 
 <body>
+  <div class="upper-body">
 <!--include logo.txt -->
 <!--include menu.txt -->
-
+  </div>
   <h1>
     SFA Dashboard: Contact
   </h1>
-
+  <div class="main-body">
       <h2>
           SFA Dashboard: Contact Information
       </h2>
@@ -27,7 +28,7 @@
       <p>
         <a href="mailto:Elen.Callahan@StructuredFinance.org">Send email</a>
       </p>
-
+  </div>
 </body>
 
 </html>

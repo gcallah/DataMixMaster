@@ -1,9 +1,10 @@
 body {
+    height: 100%;
     margin: 0;
     padding: 0;
     font-size: 100%;
     color: #ddd;
-    background: rgb(242, 242, 242);
+    background: #eae6de;
     font-family: Calibri
 }
 
@@ -61,9 +62,11 @@ table a:visited {
 p {
     margin: .4em 1.5em .4em 1.5em;
     font-size: 1.4em;
+    font-family: Calibri, Candara, Segoe, Segoe UI, Optima, Arial, sans-serif;
     padding: 0;
     line-height: 140%;
     color: rgb(17,15,57);
+    text-align: center;
 }
 
 hr {
@@ -119,14 +122,14 @@ h1,h2,h3,h4,h5 {
 }
 
 h1 {
-    margin: 0em 0em 1em 0em;
+    margin: 0em 0em 0em 0em;
     padding-bottom: .8em;
     padding-top: .8em;
     text-align: center;
     font-weight: 700;
-    font-size: 2.2em;
+    font-size: 2em;
     color: rgb(242,242,242);
-    background-color: rgb(239,93,78);
+    background-color: rgb(224,102,85);
 }
 
 h1#course-title {
@@ -138,8 +141,9 @@ h1.chap-title {
 }
 
 h2 {
+    font-weight: 700;
     font-size: 1.8em;
-    margin: 1.2em 1em .6em 1em;
+    margin: 0em 1em .6em 1em;
     color: rgb(17,15,57);
 }
 
@@ -364,7 +368,6 @@ span.frac > span {display: none;}
     margin: 10px;
     padding: 30px;
     background-color: rgb(17,15,57);
-    height: 60px;
 }
 
 .section{
@@ -374,4 +377,12 @@ span.frac > span {display: none;}
 .logo{
     margin: 10px 0px 10px 80px;
     width: 180px;
+}
+
+.main-body{
+    padding: 1em;
+}
+
+.upper-body{
+    background-color: rgb(242,242,242);
 }

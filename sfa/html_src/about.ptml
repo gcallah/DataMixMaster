@@ -8,13 +8,14 @@
 </head>
 
 <body>
+  <div class="upper-body">
 <!--include logo.txt -->
 <!--include menu.txt -->
-
+  </div>
   <h1>
     About the SFA Dashboard
   </h1>
-
+  <div class="main-body">
       <h2>
           About the SFA Dashboard
       </h2>
@@ -23,7 +24,7 @@
           This data is provided by the Structured Finance Association as a
           service to its members.
       </p>
-
+  </div>
 </body>
 
 </html>

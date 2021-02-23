@@ -8,17 +8,14 @@
 </head>
 
 <body>
+  <div class="upper-body">
 <!--include logo.txt -->
 <!--include menu.txt -->
-
+  </div>
   <h1>
     SFA Dashboard
   </h1>
-
-<h1>
-    SFA Dashboard
-  </h1>
-
+  <div class="main-body">
       <h2>
           Welcome to the SFA Dashboard
       </h2>
@@ -42,7 +39,7 @@
       </p>
       </div>
       </div>
-
+  </div>
 </body>
 
 </html>
