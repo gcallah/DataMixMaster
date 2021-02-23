@@ -88,7 +88,7 @@ def drop_items(text, attrs=None):
     """
     Our standard dropdown button.
     """
-    return div(text, attrs=_add_attr(CLASS, DROP_ITEMS_CLS, attrs))
+    return div(text, class_=DROP_ITEMS_CLS, attrs=attrs)
 
 
 def button(text, attrs=None):
@@ -138,14 +138,14 @@ def dropdown_div(text, attrs=None):
     """
     Wrap text in a dropdown div.
     """
-    return div(text, attrs=_add_attr('class', DROPDOWN_CLS, attrs))
+    return div(text, class_=DROPDOWN_CLS, attrs=attrs)
 
 
-def div(text, attrs=None):
+def div(text, class_, attrs=None):
     """
     Wrap text in a div tag.
     """
-    return tag_wrap(DIV, text, attrs=attrs)
+    return tag_wrap(DIV, text, attrs=_add_attr(CLASS, class_, attrs))
 
 
 def table(text, attrs=None):
