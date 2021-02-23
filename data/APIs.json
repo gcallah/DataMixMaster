@@ -945,5 +945,15 @@
             "file_type": "json",
             "series_id": "INDPRO"
         }
+    },
+    "50":
+    {
+        "active": true,
+        "name": "TSA checkpoint travel data",
+        "descr": "TSA checkpoint travel data",
+        "dtype": "time series",
+        "stype": "1D",
+        "format": "html",
+        "url": "https://www.tsa.gov/coronavirus/passenger-throughput"
     }
 }
