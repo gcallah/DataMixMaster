@@ -201,6 +201,7 @@ class HTMLTestCase(TestCase):
         self.assertIn(DOWNLOAD, ret)
 
     def test_div(self):
-        ret = div(HELLO)
+        ret = div(HELLO, class_="test")
         self.assertIn(DIV, ret)
         self.assertIn(HELLO, ret)
+        self.assertIn("test", ret)
