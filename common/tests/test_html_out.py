@@ -7,7 +7,7 @@ from unittest import TestCase
 from common.html_out import (
     par, tag_wrap, open_tag, th, TH, TABLE, table,
     THEAD, thead, TBODY, BODY, body, tbody, HTML_TAG, html_doc, metadata, HEAD,
-    STYLE, style, download, A
+    STYLE, style, download, A, div, DIV
 )
 from common.html_out import close_tag, PAR, td, TD, dropdown_div
 from common.html_out import DROPDOWN_CLS, HREF, link, _add_attr, CLASS
@@ -200,4 +200,7 @@ class HTMLTestCase(TestCase):
         self.assertIn(BUTTON, ret)
         self.assertIn(DOWNLOAD, ret)
 
-
+    def test_div(self):
+        ret = div(HELLO)
+        self.assertIn(DIV, ret)
+        self.assertIn(HELLO, ret)
