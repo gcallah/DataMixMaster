@@ -790,3 +790,59 @@ def test_csv():
                                columns=['col_1', 'col_2'])
 
     assert df.equals(expected_df)
+
+
+def test_html():
+    html_str = '''
+    <html>
+    <body>
+        <table>
+            <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>2021</th>
+                    <th>2020</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>2/21/2021  </td>
+                    <td>1</td>
+                    <td>2</td>
+                </tr>
+                <tr>
+                    <td>  2/20/2021  </td>
+                    <td> 3 </td>
+                    <td>4 </td>
+                </tr>
+            </tbody>
+        </table>
+    </body>
+    </html>
+    '''
+    api_id = 123456789
+
+    api = dict(
+        active=True,
+        name="a fake api",
+        descr="i help you test",
+        dtype=TIME_SERIES,
+        stype="1M",
+        format='html',
+        url="https://test.col.get.url.com",
+        col_hdr_path=["to", 0, "columns"],
+        col_hdr_kind=FIRST_DATA_ELEMENT,
+        data_path=["bad", "path"],
+        data_kind=SUBSEQUENT_DATA_ELEMENTS,
+    )
+    mock_resp = Mock(
+        text=html_str
+    )
+
+    df = extract_df(api_id, api, mock_resp)
+
+    expected_df = pd.DataFrame(data=[['2/21/2021', 1, 2],
+                                     ['2/20/2021', 3, 4]],
+                               columns=['Date', '2021', '2020'])
+
+    assert df.equals(expected_df)

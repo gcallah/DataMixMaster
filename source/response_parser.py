@@ -15,8 +15,10 @@ from exceptions.exceptions import APIConfigurationError
 
 
 # Labels indicating the structure of an API's response JSON.
+PARSER = 'lxml'
 JSON = 'json'
 CSV = 'csv'
+HTML = 'html'
 FORMAT = 'format'
 DEF_FORMAT = JSON
 
@@ -36,7 +38,7 @@ logger = logging.getLogger(__name__)
 
 def extract_df(api_id: str,
                api: dict,
-               resp: Response):
+               resp: Response) -> pd.DataFrame:
     """
     Returns API data as pandas DataFrame
     """
@@ -47,13 +49,18 @@ def extract_df(api_id: str,
             api,
             resp
         ).extract_df()
-
-    if fmt == CSV:
+    elif fmt == CSV:
         return _extract_from_csv(resp)
+    elif fmt == HTML:
+        return _extract_from_html(resp)
 
 
-def _extract_from_csv(resp: Response):
+def _extract_from_csv(resp: Response) -> pd.DataFrame:
     return pd.read_csv(StringIO(resp.text))
+
+
+def _extract_from_html(resp: Response) -> pd.DataFrame:
+    return pd.read_html(resp.text)[0]
 
 
 class JSONResponseParser:
@@ -68,7 +75,6 @@ class JSONResponseParser:
         self.api = api
         self.data_path = api.get(DATA_PATH)
         self.data_kind = api.get(DATA_KIND)
-
         try:
             self.resp_json = resp.json()
         except JSONDecodeError:
@@ -84,23 +90,19 @@ class JSONResponseParser:
                 f" call to API (id = {self.api_id}):"
                 f" no data_path specified."
             )
-
         if self.data_kind is None:
             raise APIConfigurationError(
                 f"Could not build DataSet from "
                 f" call to API (id = {self.api_id}):"
                 f" no data_kind specified."
             )
-
         col_names = _ColGetter(
             api_id=self.api_id,
             api=self.api,
             resp_json=self.resp_json
         ).get_col_names()
-
         data_stuff = self._traverse(self.data_path)
         df_dict = self._assemble_df_dict(data_stuff, col_names)
-
         return pd.DataFrame(df_dict)
 
     def _traverse(self,
@@ -113,12 +115,10 @@ class JSONResponseParser:
         for p in data_path:
             try:
                 x = x[p]
-
             except KeyError:
                 raise APIConfigurationError(
                     f"API (id = {self.api_id}) has invalid col_hdr_path."
                 )
-
         return x
 
     def _assemble_df_dict(self,
@@ -133,20 +133,16 @@ class JSONResponseParser:
         if self.data_kind == VALUE:
             for key in col_names:
                 df_dict[key] = [x.get(key) for x in data_stuff]
-
         elif self.data_kind == SUBSEQUENT_DATA_ELEMENTS:
             for i, cn in enumerate(col_names):
                 df_dict[cn] = [x[i] for x in data_stuff[1:]]
-
         elif self.data_kind == SEPARATE_LIST:
             for i, cn in enumerate(col_names):
                 df_dict[cn] = [x[i] for x in data_stuff]
-
         else:
             raise APIConfigurationError(
                 f"Unknown data kind: {self.data_kind}."
             )
-
         return df_dict
 
 
@@ -167,23 +163,19 @@ class _ColGetter:
         """
         Gets the names of the DataSet's columns.
         """
-
         if self.col_hdr_path is None:
             raise APIConfigurationError(
                 f"Could not build DataSet from "
                 f" call to API (id = {self.api_id}):"
                 f" no col_hrd_path specified."
             )
-
         if self.col_hdr_kind is None:
             raise APIConfigurationError(
                 f"Could not build DataSet from "
                 f" call to API (id = {self.api_id}):"
                 f" no col_hrd_kind specified."
             )
-
         col_stuff = self._traverse(self.col_hdr_path)
-
         return self._extract(col_stuff)
 
     def _traverse(self,
@@ -192,17 +184,14 @@ class _ColGetter:
         Returns the dict or list in the json that is as close to the response's
         column names as possible.
         """
-
         x = self.resp_json
         for p in path:
             try:
                 x = x[p]
-
             except KeyError:
                 raise APIConfigurationError(
                     f"API (id = {self.api_id}) has invalid col_hdr_path."
                 )
-
         return x
 
     def _extract(self,
