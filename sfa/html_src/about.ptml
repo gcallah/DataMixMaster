@@ -9,8 +9,14 @@
 
 <body>
   <div class="upper-body">
+  <div class="row">
+  <div class="column-20">
 <!--include logo.txt -->
+  </div>
+  <div class="column-80">
 <!--include menu.txt -->
+  </div>
+  </div>
   </div>
   <h1>
     About the SFA Dashboard
