@@ -29,6 +29,11 @@ FORCE:
 	$(UTILS_DIR)/html_include.awk <$< >$@
 	git add $@
 
+nightly_sfa_build: local sfa_data
+
+sfa_data: FORCE
+	$(SCRIPTS_DIR)/sfa.sh
+
 local: $(HTMLFILES) $(INCS)
 
 $(PTML_DIR)/%.ptml: $(MD_DIR)/%.md

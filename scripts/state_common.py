@@ -120,12 +120,15 @@ def _write_index(title, states):
     Writes HTML page with a menu of states to choose from.
     """
     incl_text = _get_includes()
-
     head = metadata(incl_text[HEAD])
-    body = _make_index_body(title, incl_text[LOGO], incl_text[MENU], states)
-    html = html_doc(head + body)
-
-    output_file = Path(OUTPUT_DIR) / 'index.html'
+    body_ = _make_index_body(title, incl_text[LOGO], incl_text[MENU], states)
+    html = html_doc(head + body_)
+    output_dir = Path(OUTPUT_DIR)
+    try:
+        output_dir.mkdir()
+    except FileExistsError:
+        pass
+    output_file = output_dir / 'index.html'
     output_file.write_text(html)
 
 
