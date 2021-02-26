@@ -13,4 +13,4 @@ tests: FORCE
 	pytest --verbose --cov-config=.coveragerc --cov=scripts
 
 sfa_data:
-	sh sfa.sh
+	python3 sfa_main.py
