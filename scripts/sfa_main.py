@@ -1,0 +1,139 @@
+# Copyright © 2021 API MixMaster LLC. All rights reserved.
+"""
+Writes all pages for the Structured Finance Association.
+
+Attributes
+----------
+Page: namedtuple
+    Contains data about the page to be generated:
+        url_path - the name of the page's url
+        descr_nm - the page link's text
+        dir - if the page serves as a directory of other pages, this will be
+              a list of pages.
+        f_out - if not null, the path to the output file
+        script - if not null, the name of the shell script to call to generate
+                  the page
+"""
+import os
+import subprocess
+
+from bs4 import BeautifulSoup
+from collections import namedtuple
+from pathlib import Path
+
+from common.html_out import div, link, par
+
+SFA_DIR = os.getenv("SFA_DIR", default="../sfa")
+TEMPLATES_DIR = os.getenv("TEMPLATES_DIR", default="../sfa/templates")
+Page = namedtuple('Page', ['url_path', 'descr_nm', 'dir', 'f_out', 'script'])
+
+
+COVID_UNEMP = 'covid_unemp/index.html'
+COM_LOANS = 'commercial_loans.html'
+HMDA = 'hmda/index.html'
+DRTSCILM = 'drtscilm.html'
+SL_LIB = [
+    Page(url_path=COVID_UNEMP,
+         descr_nm='Covid Unemployment Data by State',
+         dir=None,
+         f_out=None,
+         script=Path('covid_unemp.sh')),
+    Page(url_path=HMDA,
+         descr_nm='HMDA by State, Sex, and Race',
+         dir=None,
+         f_out=None,
+         script=Path('hmda.sh'))
+]
+NL_MM_LIB = [
+    Page(url_path=DRTSCILM,
+         descr_nm='Net Percentage of Domestic Banks Tightening Standards for '
+                  'Commercial and Industrial Loans to Large and Middle-Market '
+                  'Firms',
+         dir=None,
+         f_out=None,
+         script='drtscilm.py')
+]
+NL_RtN_LIB = [
+]
+
+
+MAIN_PAGE_DIR = [
+    Page(url_path='state_level/index.html',
+         descr_nm='State Level',
+         dir=SL_LIB,
+         f_out=Path(TEMPLATES_DIR) / 'sl_links.txt',
+         script=None),
+    # Page(url_path='nl_mm',
+    #      descr_nm='National Level - Macro Metrics',
+    #      dir=NL_MM_LIB,
+    #      f_out=Path(TEMPLATES_DIR) / 'main_links.txt',
+    #      script=None),
+    # Page(url_path='nl_rtn',
+    #      descr_nm='National Level - Return to Normalcy',
+    #      dir=NL_RtN_LIB,
+    #      f_out=Path(TEMPLATES_DIR) / 'main_links.txt',
+    #      script=None)
+]
+
+MAIN_PAGE = Page(
+    url_path='index.html',
+    descr_nm=None,
+    dir=MAIN_PAGE_DIR,
+    f_out=Path(TEMPLATES_DIR) / 'main_links.txt',
+    script=None
+)
+
+
+def main():
+    """
+    Fetches data for and writes all sfa pages.
+    """
+    make_dir_incls(MAIN_PAGE)
+
+
+def make_dir_incls(page):
+    """
+    Writes include file with links to child pages. Then do the same for the
+    child pages.
+    """
+    if page.script:
+        call_script(page)
+    elif page.dir:
+        write_dir(page)
+
+
+def write_dir(page):
+    write_links(page)
+    for page in page.dir:
+        make_dir_incls(page)
+
+
+def write_links(page):
+    txt = get_links(page)
+    page.f_out.write_text(txt)
+
+
+def get_links(page):
+    """
+    Makes the HTML to link to the child pages.
+    """
+    txt = ''
+    for p in page.dir:
+        txt += get_link(p)
+    txt = div(txt, class_='row')
+    return BeautifulSoup(txt, 'lxml').prettify()
+
+
+def get_link(page: Page):
+    txt = page.descr_nm
+    txt = link(txt, dest=page.url_path, attrs={'class': 'section'})
+    txt = par(txt)
+    return div(txt, class_='column')
+
+
+def call_script(page: Page):
+    subprocess.run([page.script.absolute(), 'states.csv'])
+
+
+if __name__ == '__main__':
+    main()

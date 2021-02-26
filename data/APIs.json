@@ -955,5 +955,16 @@
         "stype": "1D",
         "format": "html",
         "url": "https://www.tsa.gov/coronavirus/passenger-throughput"
+    },
+    "51":
+    {
+        "active": true,
+        "name": "TSA checkpoint travel data",
+        "descr": "TSA checkpoint travel data",
+        "dtype": null,
+        "stype": null,
+        "format": "html",
+        "key_type": 4,
+        "url": "https://www.opentable.com/state-of-industry"
     }
 }

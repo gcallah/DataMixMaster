@@ -3,6 +3,7 @@
 export PROJ_DIR = .
 export AQL_DIR = $(PROJ_DIR)/aql
 export SOURCE_DIR = $(PROJ_DIR)/source
+export SFA_DIR = $(PROJ_DIR)/sfa
 export LIB_DIR = $(PROJ_DIR)/common
 export DOCS_DIR = $(PROJ_DIR)/docs
 export HTML_DOCS_DIR = $(DOCS_DIR)/source
@@ -29,10 +30,11 @@ FORCE:
 	$(UTILS_DIR)/html_include.awk <$< >$@
 	git add $@
 
-nightly_sfa_build: local sfa_data
+nightly_sfa_build: sfa_data local
 
 sfa_data: FORCE
-	$(SCRIPTS_DIR)/sfa.sh
+	cd $(SCRIPTS_DIR); make sfa_data
+	cd $(SFA_DIR); make local
 
 local: $(HTMLFILES) $(INCS)
 

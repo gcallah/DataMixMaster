@@ -1,3 +1,3 @@
+#!/bin/sh
 
-sh scripts/covid_unemp.sh states.csv
-sh scripts/hmda.sh states.csv
+python3 sfa_main.py

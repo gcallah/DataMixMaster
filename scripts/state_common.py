@@ -20,10 +20,10 @@ LOGO = 'logo'
 MENU = 'menu'
 DOWNLOAD = 'download'
 
-OUTPUT_DIR = os.getenv("OUTPUT_DIR", default="./sfa/covid_unemp")
+OUTPUT_DIR = os.getenv("OUTPUT_DIR", default="./sfa/state_level/covid_unemp")
 SOURCE_DIR = os.getenv("SOURCE_DIR", default="./source")
 SCRIPTS_DIR = os.getenv("SCRIPTS_DIR", default=".")
-DATA_DIR = os.getenv("DATA_DIR", default="../data")
+DATA_DIR = os.getenv("DATA_DIR", default="data")
 HTML_TEMPLATES = os.getenv("HTML_TEMPLATES", default="./sfa/templates")
 STATE_FILE = sys.argv[1]
 
@@ -50,7 +50,6 @@ State = namedtuple('State', ['abbr', 'full_nm', 'fips'])
 
 def get_states():
     state_file = get_state_file()
-    print(state_file.absolute())
     csv_reader = csv.reader(state_file.open())
     states = []
     for row in csv_reader:
