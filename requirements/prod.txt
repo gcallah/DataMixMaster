@@ -7,3 +7,4 @@ pandas
 pyyaml
 propargs
 lxml
+bs4
