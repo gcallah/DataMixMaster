@@ -3,17 +3,24 @@
 consts:
   &NO_CHANGE null
 
-target:
+before-queries:
   freq: 1MS
 
-APIs:
-  "0":
+queries:
+  - id: "0"
     cols:
-      - names: [value]
-        func: *NO_CHANGE
+      - name: value
         type: float64
-  "10":
+  - id: "10"
     cols:
-      - names: [USD (AM), USD (PM)]
-        func: mean
+      - name: "USD (AM)"
         type: float64
+        resample:
+          func: mean
+      - name: "USD (PM)"
+        type: float64
+        resample:
+          func: mean
+
+post-join:
+  filter: strip_nan

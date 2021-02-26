@@ -167,7 +167,7 @@ def test_simple_join_post(client):
     """
     Test that we can request a simple join of two endpoints via POST.
     """
-    spec = {'APIs': {'15': None, '16': None}}
+    spec = {'queries': [{'id': '15'}, {'id': '16'}]}
 
     resp = client.post('/fetch_data',
                        json=dict(spec_str=yaml.dump(spec)))

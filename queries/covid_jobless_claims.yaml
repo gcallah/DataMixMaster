@@ -1,44 +1,46 @@
-# Copyright © 2020 API MixMaster LLC. All rights reserved.
+# Copyright © 2021 API MixMaster LLC. All rights reserved.
 
 consts:
   &NO_CHANGE null
 
-target:
+before-queries:
   freq: 7D
   origin: '2020-02-01'
-  start: '2020-02-01'
 
-APIs:
-  "37":
+queries:
+  - id: 37
     cols:
-      - names: [new_case, new_death]
+      - name: new_case
         type: Int64
-        func: sum
-        closed: right
-        label: right
-        rename:
-          new_case: "Covid Cases"
-          new_death: "Covid Deaths"
-  "38":
+        resample:
+          func: sum
+          closed: right
+          label: right
+        rename: "Covid Cases"
+      - name: new_death
+        type: Int64
+        resample:
+          func: sum
+          closed: right
+          label: right
+        rename: "Covid Deaths"
+  - id: 38
     cols:
-      - names: [value]
+      - name: value
         type: Int64
-        func: *NO_CHANGE
-        rename:
-          value: "Initial Jobless Claims"
-  "39":
+        rename: "Initial Jobless Claims"
+  - id: 39
     rows:
-      - cond: "statefips == ${FIPS:48}"
+      - "statefips == ${FIPS:48}"
     cols:
-      - names: [bg_posts]
+      - name: bg_posts
         type: float64
-        func: *NO_CHANGE
-        format:
-          bg_posts: ".1%"
-        rename:
-          bg_posts: "Percent Change in Job Postings Compared to Jan 2020"
+        format: ".1%"
+        rename: "Percent Change in Job Postings Compared to Jan 2020"
     index:
       shift: '1D'
 
-
-title: '${full_state:TX} Covid Cases, Deaths, and Initial Unemployment Claims'
+post-join:
+  title: '${full_state:TX} Covid Cases, Deaths, and Initial Unemployment Claims'
+  start: '2020-02-01'
+  filter: strip_nan

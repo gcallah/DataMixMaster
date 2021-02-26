@@ -3,24 +3,28 @@
 consts:
   &NO_CHANGE null
 
-target:
+before-queries:
   freq: 1MS
 
-APIs:
-  "0":
+queries:
+  - id: "0"
     cols:
-      - names: [value]
-        func: *NO_CHANGE
+      - name: value
         type: float64
-  "10":
+  - id: "10"
     cols:
-      - names: [USD (AM), USD (PM)]
-        func: mean
+      - name: USD (AM)
         type: float64
-        format:
-          "USD (AM)": ".2f"
-          "USD (PM)": ".2f"
-        rename:
-          value: "Unemployment Rate"
-          "USD (AM)": "Gold price in USD (AM)"
-          "USD (PM)": "Gold price in USD (PM)"
+        resample:
+          func: mean
+        format: ".2f"
+        rename: "Gold price in USD (AM)"
+      - name: USD (PM)
+        type: float64
+        resample:
+          func: mean
+        format: ".2f"
+        rename: "Gold price in USD (PM)"
+
+post-join:
+  filter: strip_nan

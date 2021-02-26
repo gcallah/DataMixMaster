@@ -3,13 +3,18 @@
 consts:
   &NO_CHANGE null
 
-target:
+before-queries:
   freq: 1YS
 
-APIs:
-  "0":
+queries:
+  - id: 0
     cols:
-      - names: [value]
+      - name: value
         type: float64
-        func: mean
-  "14": *NO_CHANGE
+        resample:
+          func: mean
+        rename: new_name
+  - id: 14
+
+post-join:
+  filter: strip_nan

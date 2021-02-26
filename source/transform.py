@@ -80,12 +80,14 @@ def resample(ds: DataSet,
     return ds
 
 
-def format_ds(ds, fmt) -> DataSet:
+def format_ds(ds: DataSet, fmt: str) -> DataSet:
     """
     Applies a format to all columns in a DataSet.
     """
     for col_nm in ds.data:
         ds.data[col_nm] = ds.data[col_nm].map(lambda x: f'{x:{fmt}}')
+        col = ds.get_col(col_nm)
+        col.type_ = 'object'
     return ds
 
 

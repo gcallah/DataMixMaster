@@ -6,17 +6,26 @@ import json
 import os
 import sys
 from http.client import OK
+from pathlib import Path
+from typing import Optional, List
 
+import yaml
 from propargs.propargs import PropArgs
+
+from aql.parse import parse_aql
+from source.constants import SUB_PROC_RESP_SEP  # noqa
+from exceptions.exceptions import (
+    ExceptionWithCodeAndMsg,
+    FileNotFoundErrorWithMsg  # noqa
+)
+from source.fetch import fetch  # noqa
 
 logger = logging.getLogger(__name__)
 logger.info(f'subprocess python path: {sys.path}')
 logger.info(f'subprocess cwd: {os.getcwd()}')
 
-from source.constants import SUB_PROC_RESP_SEP  # noqa
-from exceptions.exceptions import ExceptionWithCodeAndMsg  # noqa
-from source.fetch import fetch  # noqa
-from aql.spec import assemble_spec  # noqa
+
+AQL_DIR = os.getenv("AQL_DIR", default="../queries")
 
 
 def main():
@@ -25,19 +34,18 @@ def main():
         kwargs = _pa_to_kwargs(pa)
 
         api_ids = kwargs.get('API_IDS')
-        if api_ids:
-            api_ids = api_ids.split(',')
 
-        spec = assemble_spec(
-            api_ids=api_ids,
+        query_str = _get_query_str(
+            api_ids=api_ids.split(',') if api_ids else None,
             spec_file_nm=kwargs.get('SPEC_FILE_NM'),
-            spec_str=kwargs.get('SPEC_STR'),
-            **kwargs
+            spec_str=kwargs.get('SPEC_STR')
         )
 
-        logger.info(f'AQL spec: {spec}')
+        aql = parse_aql(query_str, **kwargs)
 
-        ds = fetch(spec)
+        logger.info(f'AQL query: {aql}')
+
+        ds = aql.exec()
 
         logger.info(f'Resulting DataFrame: {ds.data}')
 
@@ -50,6 +58,37 @@ def main():
         payload = json.dumps(ds.to_json())
 
     print(f'{http_code}{SUB_PROC_RESP_SEP}{payload}')
+
+
+def _get_query_str(api_ids: List[str],
+                   spec_file_nm: Optional[str],
+                   spec_str: Optional[str]) -> str:
+    if spec_str:
+        return spec_str
+    elif spec_file_nm:
+        return _get_from_file(spec_file_nm)
+    elif api_ids:
+        return _make_query_str(api_ids)
+
+
+def _get_from_file(file_nm):
+    file_dir = Path(AQL_DIR)
+    file = file_dir / file_nm
+    try:
+        query_str = file.read_text()
+    except FileNotFoundError:
+        raise FileNotFoundErrorWithMsg(
+            f"Could not find an AQL file with the following name: {file_nm}"
+        )
+    return query_str
+
+
+def _make_query_str(api_ids):
+    return yaml.dump({
+        'queries': [
+            {'id': id_ for id_ in api_ids}
+        ]
+    })
 
 
 def _env_to_prop_dict():
