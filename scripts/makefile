@@ -1,6 +1,7 @@
 # Copyright © 2020 API MixMaster LLC. All rights reserved.
 
 export PROJ_DIR = ..
+export PYTHONPATH = $(PROJ_DIR)
 export DATA_DIR = $(PROJ_DIR)/data
 export HTML_TEMPLATES = $(PROJ_DIR)/frontend/templates
 export SCRIPTS_DIR = .
