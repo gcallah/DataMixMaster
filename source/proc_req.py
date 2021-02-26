@@ -60,9 +60,9 @@ def main():
     print(f'{http_code}{SUB_PROC_RESP_SEP}{payload}')
 
 
-def _get_query_str(api_ids: List[str],
-                   spec_file_nm: Optional[str],
-                   spec_str: Optional[str]) -> str:
+def _get_query_str(api_ids: List[str] = None,
+                   spec_file_nm: Optional[str] = None,
+                   spec_str: Optional[str] = None) -> str:
     if spec_str:
         return spec_str
     elif spec_file_nm:

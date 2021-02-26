@@ -20,6 +20,7 @@ from source.transform import (
 
 DS = 'DataSet'
 DSS = 'DataSets'
+DEF_ORIGIN = 'start_day'
 TAB_STOP = 4
 
 
@@ -326,7 +327,7 @@ class ResampleColTI(AQLDict):
             ds=ds,
             freq=kwargs.get(FREQ),
             func=kwargs.get(FUNC),
-            origin=kwargs.get(ORIGIN),
+            origin=kwargs.get(ORIGIN, DEF_ORIGIN),
             label=kwargs.get(LABEL),
             closed=kwargs.get(CLOSED)
         )

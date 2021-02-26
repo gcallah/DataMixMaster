@@ -1,10 +1,9 @@
 import pandas as pd
 from unittest.mock import patch
 
+from aql.parse import parse_aql
 from source.constants import TIME_SERIES
 from source.data_set import DataSet, Col
-from source.fetch import fetch
-from aql.spec import assemble_spec
 
 
 @patch("source.data_set.DataSet.from_api_call")
@@ -15,14 +14,12 @@ def test_resample_one_select_another(from_api_call):
     """
     cols1 = [Col(name='a', type_='Int64'),
              Col(name='z', type_='float64')]
-
     df1 = pd.DataFrame(columns=['a'],
                        data=range(14),
                        index=pd.date_range('2020-01-01',
                                            periods=14,
                                            freq='1D'))
     df1.index.name = 'date'
-
     cols2 = [Col(name='b', type_='Int64'),
              Col(name='c', type_='Int64')]
     df2 = pd.DataFrame(columns=['b', 'c'],
@@ -32,7 +29,6 @@ def test_resample_one_select_another(from_api_call):
                                            periods=2,
                                            freq='7D'))
     df2.index.name = 'date'
-
     # first call to DataSet.from_api_call will result in the first element of
     # this array. The second call will result in the second DataSet.
     from_api_call.side_effect = [
@@ -51,27 +47,25 @@ def test_resample_one_select_another(from_api_call):
                 df=df2
                 )
     ]
-
     spec_str = """
     consts:
       &NO_CHANGE null
 
-    target:
+    before-queries:
         freq: 7D
 
-    APIs:
-      "37":
+    queries:
+      - id: 37
         cols:
-          - names: [a]
+          - name: a
             type: Int64
-            func: sum
-      "38":
+            resample:
+              func: sum
+      - id: 38
         cols:
-          - names: [b]
+          - name: b
             type: Int64
-            func: *NO_CHANGE
     """
-
     cor_cols = [Col(name='a', type_="Int64"), Col(name='b', type_="Int64")]
     cor_df = pd.DataFrame(columns=['a', 'b'],
                           data=[[21, 1],
@@ -79,7 +73,6 @@ def test_resample_one_select_another(from_api_call):
                           index=pd.date_range('2020-01-01',
                                               periods=2,
                                               freq='7D')).astype('Int64')
-
     cor_df.index.name = 'date'
     exp_ds = DataSet(
         name="hello + world",
@@ -89,7 +82,5 @@ def test_resample_one_select_another(from_api_call):
         cols=cor_cols,
         df=cor_df
     )
-
-    act_ds = fetch(assemble_spec(spec_str=spec_str))
-
+    act_ds = parse_aql(spec_str).exec()
     assert exp_ds == act_ds
