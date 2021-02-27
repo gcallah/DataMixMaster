@@ -30,14 +30,6 @@
 <section>
 <h2 class="section-title" id="header-functions">Functions</h2>
 <dl>
-<dt id="scripts.state_common.fetch_retry"><code class="name flex">
-<span>def <span class="ident">fetch_retry</span></span>(<span>env) ‑> Optional[<a title="source.data_set.DataSet" href="../source/data_set.html#source.data_set.DataSet">DataSet</a>]</span>
-</code></dt>
-<dd>
-<div class="desc"><p>Tries to fetch the DataSet for the state. If that fetch fails, wait, then
-try again. Each subsequent call, up to the max number of retries, we wait
-longer.</p></div>
-</dd>
 <dt id="scripts.state_common.get_state_file"><code class="name flex">
 <span>def <span class="ident">get_state_file</span></span>(<span>)</span>
 </code></dt>
@@ -48,12 +40,6 @@ then we use a default.</p></div>
 </dd>
 <dt id="scripts.state_common.get_states"><code class="name flex">
 <span>def <span class="ident">get_states</span></span>(<span>)</span>
-</code></dt>
-<dd>
-<div class="desc"></div>
-</dd>
-<dt id="scripts.state_common.write_state"><code class="name flex">
-<span>def <span class="ident">write_state</span></span>(<span>ds, state)</span>
 </code></dt>
 <dd>
 <div class="desc"></div>
@@ -105,10 +91,8 @@ then we use a default.</p></div>
 </li>
 <li><h3><a href="#header-functions">Functions</a></h3>
 <ul class="">
-<li><code><a title="scripts.state_common.fetch_retry" href="#scripts.state_common.fetch_retry">fetch_retry</a></code></li>
 <li><code><a title="scripts.state_common.get_state_file" href="#scripts.state_common.get_state_file">get_state_file</a></code></li>
 <li><code><a title="scripts.state_common.get_states" href="#scripts.state_common.get_states">get_states</a></code></li>
-<li><code><a title="scripts.state_common.write_state" href="#scripts.state_common.write_state">write_state</a></code></li>
 </ul>
 </li>
 <li><h3><a href="#header-classes">Classes</a></h3>

@@ -51,7 +51,7 @@ NL_MM_LIB = [
                   'Firms',
          dir=None,
          f_out=None,
-         script='drtscilm.py')
+         script=Path('drtscilm.sh'))
 ]
 NL_RtN_LIB = [
 ]
@@ -63,11 +63,11 @@ MAIN_PAGE_DIR = [
          dir=SL_LIB,
          f_out=Path(TEMPLATES_DIR) / 'sl_links.txt',
          script=None),
-    # Page(url_path='nl_mm',
-    #      descr_nm='National Level - Macro Metrics',
-    #      dir=NL_MM_LIB,
-    #      f_out=Path(TEMPLATES_DIR) / 'main_links.txt',
-    #      script=None),
+    Page(url_path='nl_mm',
+         descr_nm='National Level - Macro Metrics',
+         dir=NL_MM_LIB,
+         f_out=Path(TEMPLATES_DIR) / 'nl_mm_links.txt',
+         script=None),
     # Page(url_path='nl_rtn',
     #      descr_nm='National Level - Return to Normalcy',
     #      dir=NL_RtN_LIB,

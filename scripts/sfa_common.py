@@ -1,0 +1,93 @@
+import os
+import time
+from pathlib import Path
+from typing import Optional
+
+from common.html_out import download
+from exceptions.exceptions import SubprocessError, UnknownSubprocessError
+from source.converters.converters import convert
+from source.data_set import DataSet
+from source.req_handler import subproc_fetch
+
+
+OUTPUT_DIR = os.getenv("OUTPUT_DIR")
+HTML_TEMPLATES = os.getenv("HTML_TEMPLATES", default="./sfa/templates")
+
+HEAD = 'head'
+LOGO = 'logo'
+MENU = 'menu'
+DOWNLOAD = 'download'
+MAX_RETRY = 4
+
+
+def fetch_retry(env) -> Optional[DataSet]:
+    """
+    Tries to fetch the DataSet for the state. If that fetch fails, wait, then
+    try again. Each subsequent call, up to the max number of retries, we wait
+    longer.
+    """
+    n = 0
+    while not (ds := _fetch(env)):
+        if (n := n + 1) > MAX_RETRY:
+            return None
+
+        time.sleep(_sleep_period(n))
+
+    return ds
+
+
+def _sleep_period(n):
+    return n ** 2 + 4
+
+
+def _fetch(env):
+    """
+    Fetches DataSet. Logs and returns None if subprocess error is raised.
+    """
+    try:
+        return subproc_fetch(env)
+    except (SubprocessError, UnknownSubprocessError) as ex:
+        print(f'Exception: {ex.http_code} {ex.message=}.')
+        return None
+
+
+def get_includes():
+    """
+    Read in all of our includes... this should go in html_out
+    eventually!
+    Return the text of all of them in dict.
+    """
+    incl_path = Path(HTML_TEMPLATES)
+    head_path = incl_path / 'head.txt'
+    logo_path = incl_path / 'logo.txt'
+    menu_path = incl_path / 'menu.txt'
+
+    incl_texts = dict()
+    incl_texts[HEAD] = '\n' + head_path.read_text() + '\n'
+    incl_texts[LOGO] = '\n' + logo_path.read_text() + '\n'
+    incl_texts[MENU] = '\n' + menu_path.read_text() + '\n'
+    return incl_texts
+
+
+def write_ds(ds, nm):
+    incl_text = get_includes()
+    _write_ds_fmt(ds, incl_text, nm, 'html')
+    _write_ds_fmt(ds, incl_text, nm, 'csv')
+
+
+def _write_ds_fmt(ds, incl_text, nm, fmt):
+    output_dir = Path(OUTPUT_DIR)
+    output_file = output_dir / f'{nm}.{fmt}'
+
+    f_ds = convert(ds=ds,
+                   fmt=fmt,
+                   page=True,
+                   head=incl_text[HEAD],
+                   logo=incl_text[LOGO],
+                   menu=incl_text[MENU],
+                   download_btn=download('Download CSV', f'{nm}.csv'))
+
+    if not os.path.isdir(output_dir):
+        os.mkdir(output_dir)
+
+    output_file.write_text(f_ds)

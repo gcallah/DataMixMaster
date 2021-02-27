@@ -3,9 +3,9 @@
 import os
 
 from scripts.state_common import (
-    State, get_states, fetch_retry, write_state,
-    _write_index
+    State, get_states, _write_index
 )
+from scripts.sfa_common import write_ds, fetch_retry
 from source.data_set import DataSet, DATA_DESCR
 import time
 
@@ -55,7 +55,7 @@ def main():
 
         ds = _set_custom_footnotes(ds, STATE_COL_INFO)
 
-        write_state(ds, state)
+        write_ds(ds, state.abbr)
 
         # slow down API calls so we don't hit API rate limits
         time.sleep(5)

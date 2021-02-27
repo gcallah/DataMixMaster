@@ -3,10 +3,9 @@
 import os
 
 from scripts.state_common import (
-    State, get_states, fetch_retry, write_state,
-    _write_index
+    State, get_states, _write_index
 )
-from source.data_set import DataSet, DATA_DESCR
+from scripts.sfa_common import write_ds, fetch_retry
 import time
 
 PROJ_DIR = os.getenv("PROJ_DIR", default=".")
@@ -32,7 +31,7 @@ def main():
                   f'Exceeded maximum number of retries.')
             continue
 
-        write_state(ds, state)
+        write_ds(ds, state.abbr)
 
         # slow down API calls so we don't hit API rate limits
         time.sleep(5)

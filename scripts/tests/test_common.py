@@ -1,12 +1,14 @@
 import os
 import sys
-from pathlib import Path
 from unittest import mock
 from unittest.mock import patch
 
 from scripts.state_common import (
-    get_state_file, State, get_states, fetch_retry,
-    _sleep_period, _get_includes, HEAD, LOGO, MENU, SCRIPTS_DIR, MAX_RETRY
+    State, get_states, HEAD, LOGO, MENU
+)
+from scripts.sfa_common import (
+    get_includes, fetch_retry, _sleep_period,
+    MAX_RETRY
 )
 from scripts.covid_unemp import (
     _set_custom_footnotes, NEW_NAME
@@ -92,7 +94,7 @@ def test_includes():
     """
     Test that certain includes are given in the script.
     """
-    includes = _get_includes()
+    includes = get_includes()
 
     assert HEAD in includes
     assert LOGO in includes
@@ -119,7 +121,7 @@ def test_custom_footnotes():
     assert ds.cols[1].footnotes[DATA_DESCR] == 'i will stay :) '
 
 
-@patch('scripts.state_common.subproc_fetch')
+@patch('scripts.sfa_common.subproc_fetch')
 @patch('time.sleep')
 def test_retry(sleep, subproc_fetch):
     """
