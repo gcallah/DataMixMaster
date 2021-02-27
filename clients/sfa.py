@@ -8,12 +8,8 @@ SFA_DIR = 'sfa'
 DEF_PAGE = 'index.html'
 
 
-def get_page(topdir, subdir=None, page=DEF_PAGE):
+def get_page(topdir, path=DEF_PAGE):
     """
     Retrieve a page for the SFA web site.
     """
-    if subdir is not None:
-        sfa_page = Path(topdir) / SFA_DIR / subdir / page
-    else:
-        sfa_page = Path(topdir) / SFA_DIR / page
-    return sfa_page
+    return Path(topdir) / SFA_DIR / path

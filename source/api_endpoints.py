@@ -35,19 +35,17 @@ logger = logging.getLogger(__name__)
 
 
 @app_api.route(f'/{sfa.SFA_DIR}')
-@app_api.route(f'/{sfa.SFA_DIR}/<string:page>')
-@app_api.route(f'/{sfa.SFA_DIR}/<string:subdir>/<string:page>')
+@app_api.route(f'/{sfa.SFA_DIR}/<path:path>')
 class SFAHome(Resource):
     """
     Our class for handling static web pages served from our flaskrestx server.
     """
-    def get(self, subdir=None, page=sfa.DEF_PAGE):
+    def get(self, path=sfa.DEF_PAGE):
         """
         Return a page from the sfa dashboard.
         """
         return make_response(sfa.get_page(PROJ_DIR,
-                                          subdir=subdir,
-                                          page=page).read_text())
+                                          path=path).read_text())
 
 
 @app_api.route('/hello')
