@@ -10,9 +10,11 @@ Page: namedtuple
         descr_nm - the page link's text
         dir - if the page serves as a directory of other pages, this will be
               a list of pages.
-        f_out - if not null, the path to the output file
+        dir_links_file - if not null, the path to the include file with links
+                         to other pages
         script - if not null, the name of the shell script to call to generate
-                  the page
+                 the page
+        add_env - dict of vars to add to script's env
 """
 import os
 import subprocess
@@ -25,33 +27,46 @@ from common.html_out import div, link, par
 
 SFA_DIR = os.getenv("SFA_DIR", default="../sfa")
 TEMPLATES_DIR = os.getenv("TEMPLATES_DIR", default="../sfa/templates")
-Page = namedtuple('Page', ['url_path', 'descr_nm', 'dir', 'f_out', 'script'])
+Page = namedtuple('Page', ['url_path',
+                           'descr_nm',
+                           'dir',
+                           'dir_links_file',
+                           'script',
+                           'add_env'])
 
 
-COVID_UNEMP = 'covid_unemp/index.html'
-COM_LOANS = 'commercial_loans.html'
-HMDA = 'hmda/index.html'
-DRTSCILM = 'drtscilm.html'
 SL_LIB = [
-    Page(url_path=COVID_UNEMP,
+    Page(url_path='covid_unemp/index.html',
          descr_nm='Covid Unemployment Data by State',
          dir=None,
-         f_out=None,
-         script=Path('covid_unemp.sh')),
-    Page(url_path=HMDA,
+         dir_links_file=None,
+         script=Path('covid_unemp.sh'),
+         add_env=None),
+    Page(url_path='hmda/index.html',
          descr_nm='HMDA by State, Sex, and Race',
          dir=None,
-         f_out=None,
-         script=Path('hmda.sh'))
+         dir_links_file=None,
+         script=Path('hmda.sh'),
+         add_env=None)
 ]
 NL_MM_LIB = [
-    Page(url_path=DRTSCILM,
+    Page(url_path='drtscilm.html',
          descr_nm='Net Percentage of Domestic Banks Tightening Standards for '
                   'Commercial and Industrial Loans to Large and Middle-Market '
                   'Firms',
          dir=None,
-         f_out=None,
-         script=Path('drtscilm.sh'))
+         dir_links_file=None,
+         script=Path('standard.sh'),
+         add_env={'API_IDS': '42',
+                  'file_nm': 'drtscilm'}),
+    Page(url_path='drtscis.html',
+         descr_nm='Net Percentage of Domestic Banks Tightening Standards for '
+                  'Commercial and Industrial Loans to Small Firms',
+         dir=None,
+         dir_links_file=None,
+         script=Path('standard.sh'),
+         add_env={'API_IDS': '43',
+                  'file_nm': 'drtscis'}),
 ]
 NL_RtN_LIB = [
 ]
@@ -61,17 +76,19 @@ MAIN_PAGE_DIR = [
     Page(url_path='state_level/index.html',
          descr_nm='State Level',
          dir=SL_LIB,
-         f_out=Path(TEMPLATES_DIR) / 'sl_links.txt',
-         script=None),
+         dir_links_file=Path(TEMPLATES_DIR) / 'sl_links.txt',
+         script=None,
+         add_env=None),
     Page(url_path='nl_mm/index.html',
          descr_nm='National Level - Macro Metrics',
          dir=NL_MM_LIB,
-         f_out=Path(TEMPLATES_DIR) / 'nl_mm_links.txt',
-         script=None),
-    # Page(url_path='nl_rtn',
+         dir_links_file=Path(TEMPLATES_DIR) / 'nl_mm_links.txt',
+         script=None,
+         add_env=None),
+    # Page(url_path='nl_rtn/index.html',
     #      descr_nm='National Level - Return to Normalcy',
     #      dir=NL_RtN_LIB,
-    #      f_out=Path(TEMPLATES_DIR) / 'main_links.txt',
+    #      dir_links_file=Path(TEMPLATES_DIR) / 'main_links.txt',
     #      script=None)
 ]
 
@@ -79,8 +96,9 @@ MAIN_PAGE = Page(
     url_path='index.html',
     descr_nm=None,
     dir=MAIN_PAGE_DIR,
-    f_out=Path(TEMPLATES_DIR) / 'main_links.txt',
-    script=None
+    dir_links_file=Path(TEMPLATES_DIR) / 'main_links.txt',
+    script=None,
+    add_env=None
 )
 
 
@@ -110,7 +128,7 @@ def write_dir(page):
 
 def write_links(page):
     txt = get_links(page)
-    page.f_out.write_text(txt)
+    page.dir_links_file.write_text(txt)
 
 
 def get_links(page):
@@ -132,7 +150,12 @@ def get_link(page: Page):
 
 
 def call_script(page: Page):
-    subprocess.run([page.script.absolute(), 'states.csv'])
+    env = os.environ.copy()
+    if page.add_env:
+        env.update(page.add_env)
+    subprocess.run([page.script.absolute(),
+                    'states.csv'],
+                   env=env)
 
 
 if __name__ == '__main__':
