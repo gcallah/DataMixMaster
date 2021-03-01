@@ -199,7 +199,7 @@ def get_links(page):
     for p in page.dir:
         txt += get_link(p)
     txt = div(txt, class_='row')
-    return BeautifulSoup(txt, 'lxml').prettify()
+    return txt
 
 
 def get_link(page: Page):
