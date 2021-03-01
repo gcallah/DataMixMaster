@@ -23,7 +23,9 @@ a:active {
 }
 
 table, th, td {
-    margin: .8em 2.5em .8em 2.5em;
+    margin-left: auto;
+    margin-right: auto;
+    margin-top: 25px;
     font-size: 1em;
     border-collapse: collapse;
     border: 1px solid black;
@@ -391,9 +393,9 @@ span.frac > span {display: none;}
 }
 
 .column-80{
-    flex: 80%;
+    flex: 60%;
     justify-content: space-between;
-    padding: 50px 100px 0px 100px;
+    padding: 50px 100px 0px 50px;
 }
 
 .section{
