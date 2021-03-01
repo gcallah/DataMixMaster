@@ -362,10 +362,14 @@ span.frac > span {display: none;}
 
 .row {
     display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+
 }
 
 .column {
-    flex: 50%;
+    width: 24%;
     margin: 15px;
     padding: 30px;
     background-color: rgb(17,15,57);
