@@ -130,3 +130,7 @@ dmypy.json
 
 # vim files:
 *~
+
+# client html output files
+sfa/**/*.html
+sfa/**/*.csv
