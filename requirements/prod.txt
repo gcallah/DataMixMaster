@@ -8,3 +8,4 @@ pyyaml
 propargs
 lxml
 bs4
+gunicorn
