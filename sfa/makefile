@@ -13,6 +13,7 @@ FORCE:
 local: $(HTMLFILES) $(INCS)
 	cd state_level; make local
 	cd nl_mm; make local
+	cd nl_rtn; make local
 
 %.html: $(PTML_DIR)/%.ptml $(INCS)
 	python3 $(UTILS_DIR)/html_checker.py $< 

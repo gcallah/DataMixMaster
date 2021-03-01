@@ -966,5 +966,62 @@
         "format": "html",
         "key_type": 4,
         "url": "https://www.opentable.com/state-of-industry"
+    },
+    "52":
+    {
+        "active": true,
+        "name": "Existing Home Sales",
+        "descr": "FRED Existing Home Sales",
+        "dtype": "time series",
+        "stype": "1M",
+        "col_hdr_path": ["observations"],
+        "col_hdr_kind": "key",
+        "data_path": ["observations"],
+        "data_kind": "value",
+        "url": "https://api.stlouisfed.org/fred/series/observations",
+        "params":
+        {
+            "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
+            "file_type": "json",
+            "series_id": "EXHOSLUSM495S"
+        }
+    },
+    "53":
+    {
+        "active": true,
+        "name": "Total Vehicle Sales",
+        "descr": "FRED Total Vehicle Sales",
+        "dtype": "time series",
+        "stype": "1M",
+        "col_hdr_path": ["observations"],
+        "col_hdr_kind": "key",
+        "data_path": ["observations"],
+        "data_kind": "value",
+        "url": "https://api.stlouisfed.org/fred/series/observations",
+        "params":
+        {
+            "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
+            "file_type": "json",
+            "series_id": "TOTALSA"
+        }
+    },
+    "54":
+    {
+        "active": true,
+        "name": "Retail Sales: Retail and Food Services, Total",
+        "descr": "FRED Retail Sales: Retail and Food Services, Total",
+        "dtype": "time series",
+        "stype": "1M",
+        "col_hdr_path": ["observations"],
+        "col_hdr_kind": "key",
+        "data_path": ["observations"],
+        "data_kind": "value",
+        "url": "https://api.stlouisfed.org/fred/series/observations",
+        "params":
+        {
+            "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
+            "file_type": "json",
+            "series_id": "MRTSSM44X72USS"
+        }
     }
 }

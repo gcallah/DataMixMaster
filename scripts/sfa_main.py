@@ -19,13 +19,13 @@ Page: namedtuple
 import os
 import subprocess
 
-from bs4 import BeautifulSoup
 from collections import namedtuple
 from pathlib import Path
 
 from common.html_out import div, link, par
 
-SFA_DIR = os.getenv("SFA_DIR", default="../sfa")
+SFA_DIR = Path(os.getenv("SFA_DIR"))
+print(f'{SFA_DIR.absolute()=}')
 TEMPLATES_DIR = os.getenv("TEMPLATES_DIR", default="../sfa/templates")
 Page = namedtuple('Page', ['url_path',
                            'descr_nm',
@@ -49,6 +49,8 @@ SL_LIB = [
          script=Path('hmda.sh'),
          add_env=None)
 ]
+NL_MM = 'nl_mm'
+NL_MM_OUT_DIR = SFA_DIR / NL_MM
 NL_MM_LIB = [
     Page(url_path='drtscilm.html',
          descr_nm='Net Percentage of Domestic Banks Tightening Standards for '
@@ -58,7 +60,8 @@ NL_MM_LIB = [
          dir_links_file=None,
          script=Path('standard.sh'),
          add_env={'API_IDS': '42',
-                  'file_nm': 'drtscilm'}),
+                  'file_nm': 'drtscilm',
+                  'OUTPUT_DIR': NL_MM_OUT_DIR}),
     Page(url_path='drtscis.html',
          descr_nm='Net Percentage of Domestic Banks Tightening Standards for '
                   'Commercial and Industrial Loans to Small Firms',
@@ -66,7 +69,8 @@ NL_MM_LIB = [
          dir_links_file=None,
          script=Path('standard.sh'),
          add_env={'API_IDS': '43',
-                  'file_nm': 'drtscis'}),
+                  'file_nm': 'drtscis',
+                  'OUTPUT_DIR': NL_MM_OUT_DIR}),
     Page(url_path='drtsclcc.html',
          descr_nm='Senior Loan Officer Survey: Net Percentage of Domestic '
                   'Banks Tightening Standards on Consumer Loans, Credit Cards',
@@ -74,35 +78,40 @@ NL_MM_LIB = [
          dir_links_file=None,
          script=Path('standard.sh'),
          add_env={'API_IDS': '33',
-                  'file_nm': 'drtsclcc'}),
+                  'file_nm': 'drtsclcc',
+                  'OUTPUT_DIR': NL_MM_OUT_DIR}),
     Page(url_path='unrate.html',
          descr_nm='Unemployment Rate',
          dir=None,
          dir_links_file=None,
          script=Path('standard.sh'),
          add_env={'API_IDS': '18',
-                  'file_nm': 'unrate'}),
+                  'file_nm': 'unrate',
+                  'OUTPUT_DIR': NL_MM_OUT_DIR}),
     Page(url_path='u6rate.html',
          descr_nm='Total Unemployed',
          dir=None,
          dir_links_file=None,
          script=Path('standard.sh'),
          add_env={'API_IDS': '44',
-                  'file_nm': 'u6rate'}),
+                  'file_nm': 'u6rate',
+                  'OUTPUT_DIR': NL_MM_OUT_DIR}),
     Page(url_path='ic4wsa.html',
          descr_nm='4-Week Moving Average of Initial Claims',
          dir=None,
          dir_links_file=None,
          script=Path('standard.sh'),
          add_env={'API_IDS': '22',
-                  'file_nm': 'ic4wsa'}),
+                  'file_nm': 'ic4wsa',
+                  'OUTPUT_DIR': NL_MM_OUT_DIR}),
     Page(url_path='totci.html',
-         descr_nm='4-Week Moving Average of Initial Claims',
+         descr_nm='Commercial and Industrial Loans, All Commercial Banks',
          dir=None,
          dir_links_file=None,
          script=Path('standard.sh'),
          add_env={'API_IDS': '46',
-                  'file_nm': 'totci'}),
+                  'file_nm': 'totci',
+                  'OUTPUT_DIR': NL_MM_OUT_DIR}),
     Page(url_path='houst.html',
          descr_nm='Housing Starts: Total: New Privately Owned Housing'
                   'Units Started',
@@ -110,46 +119,74 @@ NL_MM_LIB = [
          dir_links_file=None,
          script=Path('standard.sh'),
          add_env={'API_IDS': '47',
-                  'file_nm': 'houst'}),
+                  'file_nm': 'houst',
+                  'OUTPUT_DIR': NL_MM_OUT_DIR}),
     Page(url_path='ppiaco.html',
-         descr_nm='Producer Price Index by Commodity: All Commodities'
-                  'Units Started',
+         descr_nm='Producer Price Index by Commodity: All Commodities',
          dir=None,
          dir_links_file=None,
          script=Path('standard.sh'),
          add_env={'API_IDS': '48',
-                  'file_nm': 'ppiaco'}),
+                  'file_nm': 'ppiaco',
+                  'OUTPUT_DIR': NL_MM_OUT_DIR}),
     Page(url_path='indpro.html',
-         descr_nm='Producer Price Index by Commodity: All Commodities'
-                  'Units Started',
+         descr_nm='Industrial Production: Total Index',
          dir=None,
          dir_links_file=None,
          script=Path('standard.sh'),
          add_env={'API_IDS': '49',
-                  'file_nm': 'indpro'}),
+                  'file_nm': 'indpro',
+                  'OUTPUT_DIR': NL_MM_OUT_DIR}),
 ]
+NL_RtN = 'nl_rtn'
+NL_RtN_OUT_DIR = SFA_DIR / NL_RtN
 NL_RtN_LIB = [
+    Page(url_path='tsa.html',
+         descr_nm='TSA checkpoint travel data',
+         dir=None,
+         dir_links_file=None,
+         script=Path('standard.sh'),
+         add_env={'API_IDS': '50',
+                  'file_nm': 'tsa',
+                  'OUTPUT_DIR': NL_RtN_OUT_DIR}),
+    Page(url_path='exhoslusm495s.html',
+         descr_nm='Existing Home Sales',
+         dir=None,
+         dir_links_file=None,
+         script=Path('standard.sh'),
+         add_env={'API_IDS': '52',
+                  'file_nm': 'exhoslusm495s',
+                  'OUTPUT_DIR': NL_RtN_OUT_DIR}),
+    Page(url_path='mrtssm44x72uss.html',
+         descr_nm='Retail Sales',
+         dir=None,
+         dir_links_file=None,
+         script=Path('standard.sh'),
+         add_env={'API_IDS': '54',
+                  'file_nm': 'mrtssm44x72uss',
+                  'OUTPUT_DIR': NL_RtN_OUT_DIR}),
 ]
 
 
 MAIN_PAGE_DIR = [
-    Page(url_path='state_level/index.html',
-         descr_nm='State Level',
-         dir=SL_LIB,
-         dir_links_file=Path(TEMPLATES_DIR) / 'sl_links.txt',
-         script=None,
-         add_env=None),
+    # Page(url_path='state_level/index.html',
+    #      descr_nm='State Level',
+    #      dir=SL_LIB,
+    #      dir_links_file=Path(TEMPLATES_DIR) / 'sl_links.txt',
+    #      script=None,
+    #      add_env=None),
     Page(url_path='nl_mm/index.html',
          descr_nm='National Level - Macro Metrics',
          dir=NL_MM_LIB,
          dir_links_file=Path(TEMPLATES_DIR) / 'nl_mm_links.txt',
          script=None,
          add_env=None),
-    # Page(url_path='nl_rtn/index.html',
-    #      descr_nm='National Level - Return to Normalcy',
-    #      dir=NL_RtN_LIB,
-    #      dir_links_file=Path(TEMPLATES_DIR) / 'main_links.txt',
-    #      script=None)
+    Page(url_path='nl_rtn/index.html',
+         descr_nm='National Level - Return to Normalcy',
+         dir=NL_RtN_LIB,
+         dir_links_file=Path(TEMPLATES_DIR) / 'nl_rtn_links.txt',
+         script=None,
+         add_env=None)
 ]
 
 MAIN_PAGE = Page(
