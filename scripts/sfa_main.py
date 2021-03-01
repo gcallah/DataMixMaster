@@ -25,7 +25,6 @@ from pathlib import Path
 from common.html_out import div, link, par
 
 SFA_DIR = Path(os.getenv("SFA_DIR"))
-print(f'{SFA_DIR.absolute()=}')
 TEMPLATES_DIR = os.getenv("TEMPLATES_DIR", default="../sfa/templates")
 Page = namedtuple('Page', ['url_path',
                            'descr_nm',
@@ -59,7 +58,7 @@ NL_MM_LIB = [
          dir=None,
          dir_links_file=None,
          script=Path('standard.sh'),
-         add_env={'API_IDS': '42',
+         add_env={'spec_file_nm': 'drtscilm.yaml',
                   'file_nm': 'drtscilm',
                   'OUTPUT_DIR': NL_MM_OUT_DIR}),
     Page(url_path='drtscis.html',
@@ -68,7 +67,7 @@ NL_MM_LIB = [
          dir=None,
          dir_links_file=None,
          script=Path('standard.sh'),
-         add_env={'API_IDS': '43',
+         add_env={'spec_file_nm': 'drtscis.yaml',
                   'file_nm': 'drtscis',
                   'OUTPUT_DIR': NL_MM_OUT_DIR}),
     Page(url_path='drtsclcc.html',
@@ -156,6 +155,14 @@ NL_RtN_LIB = [
          script=Path('standard.sh'),
          add_env={'API_IDS': '52',
                   'file_nm': 'exhoslusm495s',
+                  'OUTPUT_DIR': NL_RtN_OUT_DIR}),
+    Page(url_path='totalsa.html',
+         descr_nm='Total Vehicle Sales',
+         dir=None,
+         dir_links_file=None,
+         script=Path('standard.sh'),
+         add_env={'API_IDS': '53',
+                  'file_nm': 'totalsa',
                   'OUTPUT_DIR': NL_RtN_OUT_DIR}),
     Page(url_path='mrtssm44x72uss.html',
          descr_nm='Retail Sales',

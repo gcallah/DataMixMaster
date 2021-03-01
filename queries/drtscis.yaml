@@ -1,0 +1,7 @@
+
+
+queries:
+  - id: '43'
+    cols:
+      - name: value
+        rename: percent
