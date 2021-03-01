@@ -143,14 +143,13 @@ class HTMLFormatter(object):
         """
         Builds full HTML page.
         """
-        table_w_header = page_head(self.ds.name) + self.table
+        table_w_header = page_head(self.ds.name) + self.download_btn+ self.table
         fnote_text = self._build_fnote_text()
 
         head = self._build_head()
         bdy = body(self.logo
                    + self.menu
                    + table_w_header
-                   + self.download_btn
                    + fnote_text)
 
         self.full_page = html_doc(head + bdy)
