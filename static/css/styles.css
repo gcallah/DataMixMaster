@@ -60,13 +60,14 @@ table a:visited {
 }
 
 p {
-    margin: .4em 1.5em .4em 1.5em;
+    margin: 0;
     font-size: 1.4em;
     font-family: Calibri, Candara, Segoe, Segoe UI, Optima, Arial, sans-serif;
-    padding: 0;
-    line-height: 140%;
     color: rgb(17,15,57);
     text-align: center;
+    position: relative;
+    top: 50%;
+    transform: translate(0, -50%);
 }
 
 hr {
@@ -123,11 +124,11 @@ h1,h2,h3,h4,h5 {
 
 h1 {
     margin: 0em 0em 0em 0em;
-    padding-bottom: .8em;
-    padding-top: .8em;
+    padding-bottom: .5em;
+    padding-top: .5em;
     text-align: center;
     font-weight: 700;
-    font-size: 2em;
+    font-size: 1.8em;
     color: rgb(242,242,242);
     background-color: rgb(224,102,85);
 }
@@ -365,7 +366,7 @@ span.frac > span {display: none;}
 
 .column {
     flex: 50%;
-    margin: 10px;
+    margin: 15px;
     padding: 30px;
     background-color: rgb(17,15,57);
 }
@@ -391,6 +392,8 @@ span.frac > span {display: none;}
 
 .main-body{
     padding: 1em;
+    margin-left: 7.5%;
+    margin-right: 7.5%;
 }
 
 .upper-body{
