@@ -169,12 +169,12 @@ NL_RtN_LIB = [
 
 
 MAIN_PAGE_DIR = [
-    # Page(url_path='state_level/index.html',
-    #      descr_nm='State Level',
-    #      dir=SL_LIB,
-    #      dir_links_file=Path(TEMPLATES_DIR) / 'sl_links.txt',
-    #      script=None,
-    #      add_env=None),
+    Page(url_path='state_level/index.html',
+         descr_nm='State Level',
+         dir=SL_LIB,
+         dir_links_file=Path(TEMPLATES_DIR) / 'sl_links.txt',
+         script=None,
+         add_env=None),
     Page(url_path='nl_mm/index.html',
          descr_nm='National Level - Macro Metrics',
          dir=NL_MM_LIB,
