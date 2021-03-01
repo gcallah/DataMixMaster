@@ -7,7 +7,7 @@ import logging
 
 from pathlib import Path
 
-from flask import Flask, render_template, request, make_response
+from flask import Flask, render_template, request, make_response, redirect
 from flask_cors import CORS
 from flask_restx import Resource, Api, fields
 from werkzeug.routing import Rule
@@ -40,10 +40,12 @@ class SFAHome(Resource):
     """
     Our class for handling static web pages served from our flaskrestx server.
     """
-    def get(self, path=sfa.DEF_PAGE):
+    def get(self, path=None):
         """
         Return a page from the sfa dashboard.
         """
+        if not path:
+            return redirect(f'/{sfa.SFA_DIR}/{sfa.DEF_PAGE}')
         return make_response(sfa.get_page(PROJ_DIR,
                                           path=path).read_text())
 
