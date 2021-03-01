@@ -362,7 +362,7 @@ span.frac > span {display: none;}
   background-color: rgb(234,230,222);
   color: rgb(17,15,57);
   padding: 16px;
-  margin: 10px;
+  margin: auto;
   font-size: 16px;
   border: 1px solid;
 }
