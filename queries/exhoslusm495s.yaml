@@ -1,0 +1,8 @@
+
+
+queries:
+  - id: 52
+    cols:
+      - name: value
+        type: Int64
+        rename: Thousands of Units
