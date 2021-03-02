@@ -16,14 +16,14 @@ queries:
           func: sum
           closed: right
           label: right
-        rename: "Covid Cases"
+        rename: New Covid Cases
       - name: new_death
         type: Int64
         resample:
           func: sum
           closed: right
           label: right
-        rename: "Covid Deaths"
+        rename: New Covid Deaths
   - id: 38
     cols:
       - name: value
