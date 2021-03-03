@@ -196,6 +196,15 @@ NL_RtN_LIB = [
                   'col_nm': 'Millions of Dollars',
                   'file_nm': 'mrtssm44x72uss',
                   'OUTPUT_DIR': NL_RtN_OUT_DIR}),
+    Page(url_path='vacc_doses.html',
+         descr_nm='Vaccine Doses Administered',
+         dir=None,
+         dir_links_file=None,
+         script=Path('standard.sh'),
+         add_env={'SPEC_FILE_NM': 'vacc_doses.yaml',
+                  'api_id': '54',
+                  'file_nm': 'vacc_doses',
+                  'OUTPUT_DIR': NL_RtN_OUT_DIR}),
 ]
 
 

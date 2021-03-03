@@ -1023,5 +1023,17 @@
             "file_type": "json",
             "series_id": "MRTSSM44X72USS"
         }
+    },
+    "55":
+    {
+        "active": true,
+        "name": "U.S. Vaccine Doses Administered",
+        "descr": "Bloomberg U.S. Vaccine Doses Administered",
+        "format": "csv",
+        "dtype": "time series",
+        "stype": "1D",
+        "url": "https://raw.githubusercontent.com/BloombergGraphics/covid-vaccine-tracker-data/master/data/historical-global-doses-administered.csv",
+        "key_type": 2,
+        "pk_nm": "date"
     }
 }

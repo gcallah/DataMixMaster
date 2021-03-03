@@ -1,0 +1,8 @@
+
+queries:
+  - id: 55
+    rows:
+      - "id == 'USA'"
+    cols:
+      - name: value
+        rename: Cumulative Number of Doses Administered

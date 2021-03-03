@@ -15,7 +15,6 @@ local: $(HTMLFILES) $(INCS)
 %.html: $(PTML_DIR)/%.ptml $(INCS)
 	python3 $(UTILS_DIR)/html_checker.py $<
 	$(UTILS_DIR)/html_include.awk <$< >$@
-	git add $@
 
 nocrud:
 	rm *~
