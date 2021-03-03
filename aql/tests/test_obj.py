@@ -155,7 +155,7 @@ def test_row_join(from_api_call):
       - id: 0
       - id: 1
 
-    join-queries:
+    join:
       row-joins:
         - [0, 1]
     """)

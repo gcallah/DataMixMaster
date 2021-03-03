@@ -9,7 +9,7 @@ import pandas as pd
 
 from source.api import call, URL
 from source.constants import (
-    TIME_SERIES, NAME, DESCR,
+    TIME_SERIES, NAME, DESCR, TAG,
     DTYPE, STYPE, API_RESP_HDRS, OUR_HDRS, COLS, DATA, COL_TYPE,
     TYPE_TO_DATE_FORMAT
 )
@@ -217,7 +217,7 @@ class DataSet(object):
 
         return cls(api.get(NAME),
                    api.get(DESCR),
-                   tag=api_id,
+                   tag=str(api_id),
                    dtype=api.get(DTYPE),
                    stype=api.get(STYPE),
                    our_hdrs=api.get('headers'),
@@ -278,6 +278,7 @@ class DataSet(object):
         return {
             NAME: self.name,
             DESCR: self.descr,
+            TAG: self.tag,
 
             DTYPE: self.dtype,
             STYPE: self.stype,

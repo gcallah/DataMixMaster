@@ -151,12 +151,12 @@ class AQLProg(OrderedAQLDict):
     Root of program tree.
     """
     def __init__(self, name, dct, order):
-        from aql.parse import JOIN_QUERIES
-        if JOIN_QUERIES not in dct:
-            from aql.parse import DEF_JOIN_QUERIES_ORD
-            dct[JOIN_QUERIES] = AQLJoin(JOIN_QUERIES,
-                                        dct=dict(),
-                                        order=DEF_JOIN_QUERIES_ORD)
+        from aql.parse import JOIN
+        if JOIN not in dct:
+            from aql.parse import DEF_JOIN_ORD
+            dct[JOIN] = AQLJoin(JOIN,
+                                dct=dict(),
+                                order=DEF_JOIN_ORD)
         super().__init__(name, dct, order)
 
     def exec(self) -> DataSet:

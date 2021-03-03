@@ -36,6 +36,8 @@ NAME : str
     DataSet name field.
 DESCR : str
     DataSet description field.
+TAG: str
+    An identifier (perhaps one day to be unique per request) for a DataSet.
 DTYPE : str
     DataSet dtype field.
 STYPE : str
@@ -81,6 +83,7 @@ SUB_PROC_RESP_SEP = '|||'
 # DataSet fields
 NAME = 'name'
 DESCR = 'descr'
+TAG = 'tag'
 DTYPE = 'dtype'
 STYPE = 'stype'
 API_RESP_HDRS = 'api_resp_hdrs'
