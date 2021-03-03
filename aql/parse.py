@@ -81,7 +81,7 @@ def parse_row_join(lst):
     A row join section is a list of QUERY_IDs.
     """
     logger.info("In parse_row_join")
-    return AQLRowJoin(ROW_JOIN, [AQLObject(o) for o in lst])
+    return AQLRowJoin(ROW_JOIN, [AQLObject(str(o)) for o in lst])
 
 
 def parse_row_joins(spec: list) -> AQLList:

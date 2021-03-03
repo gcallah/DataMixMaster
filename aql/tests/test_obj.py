@@ -141,3 +141,61 @@ def test_join_two(mock_api_call):
     )
     assert ds == correct_ds
 
+
+@patch.object(DataSet, "from_api_call")
+def test_row_join(from_api_call):
+    """
+    Test that we can perform a row join.
+    """
+    aql = parse_aql("""
+    consts:
+      &NO_CHANGE null
+
+    queries:
+      - id: 0
+      - id: 1
+
+    join-queries:
+      row-joins:
+        - [0, 1]
+    """)
+
+    ds1 = DataSet(
+        name="ds1",
+        descr="first ds",
+        tag="0",
+        cols=[Col(name='a'), Col(name='b')],
+        df=pd.DataFrame(
+            columns=['a', 'b'],
+            data=[[1, 2], [3, 4]]
+        )
+    )
+    ds2 = DataSet(
+        name="ds2",
+        descr="second ds",
+        tag="1",
+        cols=[Col(name='a'), Col(name='b')],
+        df=pd.DataFrame(
+            columns=['a', 'b'],
+            data=[[5, 6], [7, 8]]
+        )
+    )
+    # first call to DataSet.from_api_call will result in the first element of
+    # this array. The second call will result in the second DataSet.
+    from_api_call.side_effect = [
+        ds1, ds2
+    ]
+    ds = aql.exec()
+
+    correct_ds = DataSet(
+        name="ds1 + ds2",
+        descr="first ds + second ds",
+        cols=[Col(name='a'), Col(name='b')],
+        df=pd.DataFrame(
+            columns=['a', 'b'],
+            data=[[1, 2], [3, 4], [5, 6], [7, 8]]
+        )
+    )
+
+    assert ds == correct_ds
+
