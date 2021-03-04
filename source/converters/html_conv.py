@@ -34,6 +34,7 @@ class HTMLFormatter(object):
         Optional Logo which goes at the top of the file.
     menu: str
         HTML str for page menu bar.
+    logo-menu: combo logo-menu section at top of page
     head: str
         Optional HTML head. (If not present, we use our default head.)
     css_path: str
@@ -48,8 +49,7 @@ class HTMLFormatter(object):
         self.footnotes = HTMLTableFootnotes()
         self.table: str = ''
         self.full_page: str = ''
-        self.logo = kwargs.get('logo', '')
-        self.menu = kwargs.get('menu', '')
+        self.logo_menu = kwargs.get('logo_menu', '')
         self.head = kwargs.get('head', '')
         self.css_path = kwargs.get('css_path', None)
         self.download_btn = kwargs.get('download_btn', '')
@@ -148,8 +148,7 @@ class HTMLFormatter(object):
         fnote_text = self._build_fnote_text()
 
         head = self._build_head()
-        bdy = body(self.logo
-                   + self.menu
+        bdy = body(self.logo_menu
                    + table_w_header
                    + fnote_text)
 
