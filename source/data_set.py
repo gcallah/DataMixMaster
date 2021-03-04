@@ -26,8 +26,8 @@ pd.set_option('display.max_colwidth', None)
 
 # Col fields
 FOOTNOTES = 'footnotes'
-SOURCE = 'Source'
-LINK = 'Link'
+SOURCE = 'source'
+LINK = 'link'
 DATA_DESCR = 'Data Description'
 
 DEF_JSON_ORIENT = 'index'

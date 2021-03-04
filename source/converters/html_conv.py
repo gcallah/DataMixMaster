@@ -12,6 +12,7 @@ from common.html_out import (
     par, td, th, tr, link, thead, table, tbody, body, html_doc, page_head,
     metadata, style
 )
+from source.str_utils import cap_words
 
 CSS_DIR = os.getenv("CSS_DIR", default="static/css")
 
@@ -79,7 +80,7 @@ class HTMLFormatter(object):
     def _get_footnote_text(self, col):
         footnotes = []
         for k, v in col.footnotes.items():
-            footnotes.append(f'{k}: {v}')
+            footnotes.append(f'{cap_words(k)}: {v}')
         text = '<br>'.join(footnotes)
         return text
 
