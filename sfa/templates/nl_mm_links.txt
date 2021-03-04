@@ -1,0 +1,31 @@
+<div class="row" ><div class="column" ><p><a class="section" href="drtscilm.html" >Net Percentage of Domestic Banks Tightening Standards for Commercial and Industrial Loans to Large and Middle-Market Firms</a>
+</p>
+</div>
+<div class="column" ><p><a class="section" href="drtscis.html" >Net Percentage of Domestic Banks Tightening Standards for Commercial and Industrial Loans to Small Firms</a>
+</p>
+</div>
+<div class="column" ><p><a class="section" href="drtsclcc.html" >Senior Loan Officer Survey: Net Percentage of Domestic Banks Tightening Standards on Consumer Loans, Credit Cards</a>
+</p>
+</div>
+<div class="column" ><p><a class="section" href="unrate.html" >Unemployment Rate</a>
+</p>
+</div>
+<div class="column" ><p><a class="section" href="u6rate.html" >Total Unemployed</a>
+</p>
+</div>
+<div class="column" ><p><a class="section" href="ic4wsa.html" >4-Week Moving Average of Initial Claims</a>
+</p>
+</div>
+<div class="column" ><p><a class="section" href="totci.html" >Commercial and Industrial Loans, All Commercial Banks</a>
+</p>
+</div>
+<div class="column" ><p><a class="section" href="houst.html" >Housing Starts: Total: New Privately Owned HousingUnits Started</a>
+</p>
+</div>
+<div class="column" ><p><a class="section" href="ppiaco.html" >Producer Price Index by Commodity: All Commodities</a>
+</p>
+</div>
+<div class="column" ><p><a class="section" href="indpro.html" >Industrial Production: Total Index</a>
+</p>
+</div>
+</div>
