@@ -6,7 +6,7 @@ queries:
   - id: 40
   - id: 41
 
-join-queries:
+join:
   row-joins:
       - [40, 41]
 

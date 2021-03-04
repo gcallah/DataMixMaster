@@ -4,7 +4,7 @@ from unittest import mock
 from unittest.mock import patch
 
 from scripts.state_common import (
-    State, get_states, HEAD, LOGO, MENU
+    State, get_states, HEAD, LOGO_MENU
 )
 from scripts.sfa_common import (
     get_includes, fetch_retry, _sleep_period,
@@ -97,8 +97,7 @@ def test_includes():
     includes = get_includes()
 
     assert HEAD in includes
-    assert LOGO in includes
-    assert MENU in includes
+    assert LOGO_MENU in includes
 
 
 def test_custom_footnotes():

@@ -31,9 +31,11 @@ url_path - the name of the page's url
 descr_nm - the page link's text
 dir - if the page serves as a directory of other pages, this will be
 a list of pages.
-f_out - if not null, the path to the output file
+dir_links_file - if not null, the path to the include file with links
+to other pages
 script - if not null, the name of the shell script to call to generate
-the page</dd>
+the page
+add_env - dict of vars to add to script's env</dd>
 </dl>
 </section>
 <section>
@@ -93,16 +95,20 @@ child pages.</p></div>
 <dl>
 <dt id="scripts.sfa_main.Page"><code class="flex name class">
 <span>class <span class="ident">Page</span></span>
-<span>(</span><span>url_path, descr_nm, dir, f_out, script)</span>
+<span>(</span><span>url_path, descr_nm, dir, dir_links_file, script, add_env)</span>
 </code></dt>
 <dd>
-<div class="desc"><p>Page(url_path, descr_nm, dir, f_out, script)</p></div>
+<div class="desc"><p>Page(url_path, descr_nm, dir, dir_links_file, script, add_env)</p></div>
 <h3>Ancestors</h3>
 <ul class="hlist">
 <li>builtins.tuple</li>
 </ul>
 <h3>Instance variables</h3>
 <dl>
+<dt id="scripts.sfa_main.Page.add_env"><code class="name">var <span class="ident">add_env</span></code></dt>
+<dd>
+<div class="desc"><p>Alias for field number 5</p></div>
+</dd>
 <dt id="scripts.sfa_main.Page.descr_nm"><code class="name">var <span class="ident">descr_nm</span></code></dt>
 <dd>
 <div class="desc"><p>Alias for field number 1</p></div>
@@ -111,7 +117,7 @@ child pages.</p></div>
 <dd>
 <div class="desc"><p>Alias for field number 2</p></div>
 </dd>
-<dt id="scripts.sfa_main.Page.f_out"><code class="name">var <span class="ident">f_out</span></code></dt>
+<dt id="scripts.sfa_main.Page.dir_links_file"><code class="name">var <span class="ident">dir_links_file</span></code></dt>
 <dd>
 <div class="desc"><p>Alias for field number 3</p></div>
 </dd>
@@ -156,10 +162,11 @@ child pages.</p></div>
 <ul>
 <li>
 <h4><code><a title="scripts.sfa_main.Page" href="#scripts.sfa_main.Page">Page</a></code></h4>
-<ul class="">
+<ul class="two-column">
+<li><code><a title="scripts.sfa_main.Page.add_env" href="#scripts.sfa_main.Page.add_env">add_env</a></code></li>
 <li><code><a title="scripts.sfa_main.Page.descr_nm" href="#scripts.sfa_main.Page.descr_nm">descr_nm</a></code></li>
 <li><code><a title="scripts.sfa_main.Page.dir" href="#scripts.sfa_main.Page.dir">dir</a></code></li>
-<li><code><a title="scripts.sfa_main.Page.f_out" href="#scripts.sfa_main.Page.f_out">f_out</a></code></li>
+<li><code><a title="scripts.sfa_main.Page.dir_links_file" href="#scripts.sfa_main.Page.dir_links_file">dir_links_file</a></code></li>
 <li><code><a title="scripts.sfa_main.Page.script" href="#scripts.sfa_main.Page.script">script</a></code></li>
 <li><code><a title="scripts.sfa_main.Page.url_path" href="#scripts.sfa_main.Page.url_path">url_path</a></code></li>
 </ul>

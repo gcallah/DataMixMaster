@@ -14,8 +14,7 @@ OUTPUT_DIR = os.getenv("OUTPUT_DIR")
 HTML_TEMPLATES = os.getenv("HTML_TEMPLATES", default="./sfa/templates")
 
 HEAD = 'head'
-LOGO = 'logo'
-MENU = 'menu'
+LOGO_MENU = 'logo_menu'
 DOWNLOAD = 'download'
 MAX_RETRY = 4
 
@@ -59,13 +58,11 @@ def get_includes():
     """
     incl_path = Path(HTML_TEMPLATES)
     head_path = incl_path / 'head.txt'
-    logo_path = incl_path / 'logo.txt'
-    menu_path = incl_path / 'menu.txt'
+    logo_menu_path = incl_path / 'logo-menu.txt'
 
     incl_texts = dict()
     incl_texts[HEAD] = '\n' + head_path.read_text() + '\n'
-    incl_texts[LOGO] = '\n' + logo_path.read_text() + '\n'
-    incl_texts[MENU] = '\n' + menu_path.read_text() + '\n'
+    incl_texts[LOGO_MENU] = '\n' + logo_menu_path.read_text() + '\n'
     return incl_texts
 
 
@@ -83,8 +80,7 @@ def _write_ds_fmt(ds, incl_text, nm, fmt):
                    fmt=fmt,
                    page=True,
                    head=incl_text[HEAD],
-                   logo=incl_text[LOGO],
-                   menu=incl_text[MENU],
+                   logo_menu=incl_text[LOGO_MENU],
                    download_btn=download('Download CSV', f'{nm}.csv'))
 
     if not os.path.isdir(output_dir):

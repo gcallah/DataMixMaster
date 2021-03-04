@@ -1,0 +1,7 @@
+
+
+queries:
+  - id: '${api_id}'
+    cols:
+      - name: value
+        rename: '${col_nm}'

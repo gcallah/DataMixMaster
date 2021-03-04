@@ -18,11 +18,11 @@ NEW_NAME = "new_name"
 STATE_COL_INFO = {
     'new_case': {
         NEW_NAME: "Covid Cases",
-        DATA_DESCR: "Sum of data points in the last week, ending Saturday."
+        DATA_DESCR: "Sum of cases each week. Each week ends on Saturday."
     },
     'new_death': {
         NEW_NAME: "Covid Deaths",
-        DATA_DESCR: "Sum of data points in the last week, ending Saturday."
+        DATA_DESCR: "Sum of cases each week. Each week ends on Saturday."
     },
     'value': {
         NEW_NAME: "Initial Jobless Claims",

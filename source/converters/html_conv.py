@@ -12,6 +12,7 @@ from common.html_out import (
     par, td, th, tr, link, thead, table, tbody, body, html_doc, page_head,
     metadata, style
 )
+from source.str_utils import cap_words
 
 CSS_DIR = os.getenv("CSS_DIR", default="static/css")
 
@@ -34,6 +35,7 @@ class HTMLFormatter(object):
         Optional Logo which goes at the top of the file.
     menu: str
         HTML str for page menu bar.
+    logo-menu: combo logo-menu section at top of page
     head: str
         Optional HTML head. (If not present, we use our default head.)
     css_path: str
@@ -48,8 +50,7 @@ class HTMLFormatter(object):
         self.footnotes = HTMLTableFootnotes()
         self.table: str = ''
         self.full_page: str = ''
-        self.logo = kwargs.get('logo', '')
-        self.menu = kwargs.get('menu', '')
+        self.logo_menu = kwargs.get('logo_menu', '')
         self.head = kwargs.get('head', '')
         self.css_path = kwargs.get('css_path', None)
         self.download_btn = kwargs.get('download_btn', '')
@@ -79,7 +80,7 @@ class HTMLFormatter(object):
     def _get_footnote_text(self, col):
         footnotes = []
         for k, v in col.footnotes.items():
-            footnotes.append(f'{k}: {v}')
+            footnotes.append(f'{cap_words(k)}: {v}')
         text = '<br>'.join(footnotes)
         return text
 
@@ -143,14 +144,13 @@ class HTMLFormatter(object):
         """
         Builds full HTML page.
         """
-        table_w_header = page_head(self.ds.name) + self.table
+        table_w_header = (page_head(self.ds.name)
+                          + self.download_btn + self.table)
         fnote_text = self._build_fnote_text()
 
         head = self._build_head()
-        bdy = body(self.logo
-                   + self.menu
+        bdy = body(self.logo_menu
                    + table_w_header
-                   + self.download_btn
                    + fnote_text)
 
         self.full_page = html_doc(head + bdy)

@@ -8,7 +8,7 @@ from common.html_out import (
     metadata, html_doc, page_head, body,
     link, dropdown_div, drop_button, drop_items
 )
-from scripts.sfa_common import get_includes, HEAD, LOGO, MENU
+from scripts.sfa_common import get_includes, HEAD, LOGO_MENU
 
 OUTPUT_DIR = os.getenv("OUTPUT_DIR")
 SOURCE_DIR = os.getenv("SOURCE_DIR", default="./source")
@@ -52,7 +52,7 @@ def _write_index(title, states):
     """
     incl_text = get_includes()
     head = metadata(incl_text[HEAD])
-    body_ = _make_index_body(title, incl_text[LOGO], incl_text[MENU], states)
+    body_ = _make_index_body(title, incl_text[LOGO_MENU], states)
     html = html_doc(head + body_)
     output_dir = Path(OUTPUT_DIR)
     try:
@@ -63,9 +63,8 @@ def _write_index(title, states):
     output_file.write_text(html)
 
 
-def _make_index_body(title, logo, menu, states):
-    body_str = logo
-    body_str += menu
+def _make_index_body(title, logo_menu, states):
+    body_str = logo_menu
     body_str += page_head(title)
     body_str += _state_links(states)
     body_str = body(body_str)

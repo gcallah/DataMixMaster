@@ -64,7 +64,7 @@ def parse_post_join_instr(nm, instr):
 
 
 def parse_post_join(section: dict) -> AQLDict:
-    logger.info(f"In parse_join_queries - section is {section}")
+    logger.info(f"In parse_post_join - section is {section}")
     if not section:
         raise BadQueryError(f"Post-join contains no join instr.")
     dct = dict()
@@ -81,7 +81,7 @@ def parse_row_join(lst):
     A row join section is a list of QUERY_IDs.
     """
     logger.info("In parse_row_join")
-    return AQLRowJoin(ROW_JOIN, [AQLObject(o) for o in lst])
+    return AQLRowJoin(ROW_JOIN, [AQLObject(str(o)) for o in lst])
 
 
 def parse_row_joins(spec: list) -> AQLList:
@@ -96,7 +96,7 @@ def parse_row_joins(spec: list) -> AQLList:
 
 
 ROW_JOINS = 'row-joins'
-DEF_JOIN_QUERIES_ORD = [ROW_JOINS]
+DEF_JOIN_ORD = [ROW_JOINS]
 JOIN_SPECS = {
     ROW_JOINS: parse_row_joins
 }
@@ -112,23 +112,23 @@ def parse_join_spec(nm: str, spec):
     return JOIN_SPECS[nm](spec)
 
 
-def parse_join_queries(section: dict):
+def parse_join(section: dict):
     """
     A join query is
-        "join-queries"
+        "join"
     followed by one or more
         JOIN_SPEC_NM: JOIN_SPEC
     """
-    logger.info("In parse_join_queries")
+    logger.info("In parse_join")
     if not section:
-        raise BadQueryError(f"join-queries contains no join spec.")
+        raise BadQueryError(f"join contains no join spec.")
     dct = dict()
     for nm, spec in section.items():
         dct[nm] = parse_join_spec(nm, spec)
     return AQLJoin(
-        JOIN_QUERIES,
+        JOIN,
         dct=dct,
-        order=DEF_JOIN_QUERIES_ORD
+        order=DEF_JOIN_ORD
     )
 
 
@@ -475,14 +475,14 @@ AQL_PROG = 'AQL program'
 CONSTS = 'consts'
 BEFORE_QUERIES = 'before-queries'
 QUERIES = 'queries'
-JOIN_QUERIES = 'join-queries'
+JOIN = 'join'
 POST_JOIN = 'post-join'
-DEF_PROG_EXEC_ORD = [BEFORE_QUERIES, QUERIES, JOIN_QUERIES, POST_JOIN]
+DEF_PROG_EXEC_ORD = [BEFORE_QUERIES, QUERIES, JOIN, POST_JOIN]
 SECTIONS = {
     CONSTS: parse_consts,
     BEFORE_QUERIES: parse_before_queries,
     QUERIES: parse_queries,
-    JOIN_QUERIES: parse_join_queries,
+    JOIN: parse_join,
     POST_JOIN: parse_post_join
 }
 
