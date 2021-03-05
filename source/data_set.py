@@ -66,6 +66,13 @@ class Col(object):
                     self.type_ == other.type_,
                     self.footnotes == other.footnotes])
 
+    def __hash__(self):
+        return hash(
+            (self.name,
+             self.type_ or "",
+             str(self.footnotes) or "")
+        )
+
     def to_json(self) -> dict:
         return {NAME: self.name,
                 COL_TYPE: self.type_,

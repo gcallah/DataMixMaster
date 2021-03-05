@@ -292,3 +292,24 @@ def test_data_set_copy():
     for ds1_col in ds1.cols:
         ds2_col = ds2.get_col(ds1_col.name)
         assert id(ds1_col) != id(ds2_col)
+
+
+def test_col_set():
+    """
+    Tests that sets of Columns behave in the expected manner.
+    """
+    col1 = Col(name='a',
+               type_="object",
+               footnotes={'fn1': 'squirrel',
+                          'fn2': 'turtle'})
+    col2 = Col(name='b',
+               type_="int64",
+               footnotes={'fn1': 'squirrel',
+                          'fn2': 'turtle'})
+    col3 = Col(name='a',
+               type_="object",
+               footnotes={'fn1': 'squirrel',
+                          'fn2': 'turtle'})
+    assert {col1, col2, col3} == {col1, col2}
+    assert {col1, col2}.union({col3}) == {col1, col2}
+    assert {col1, col2}.difference({col3}) == {col2}
