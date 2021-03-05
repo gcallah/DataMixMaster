@@ -33,6 +33,10 @@ SEPARATE_LIST = 'separate list'
 FIRST_DATA_ELEMENT = 'first data element'
 SUBSEQUENT_DATA_ELEMENTS = 'subsequent data elements'
 
+ORIENTATION = 'orientation'
+HORIZONTAL = 'horizontal'
+VERTICAL = 'vertical'
+
 logger = logging.getLogger(__name__)
 
 
@@ -41,6 +45,16 @@ def extract_df(api_id: str,
                resp: Response) -> pd.DataFrame:
     """
     Returns API data as pandas DataFrame
+    """
+    df = _extract_fmt(api_id, api, resp)
+    return _orient(df, api)
+
+
+def _extract_fmt(api_id: str,
+                 api: dict,
+                 resp: Response) -> pd.DataFrame:
+    """
+    Extracts a DataFrame from a format.
     """
     fmt = api.get(FORMAT, DEF_FORMAT)
     if fmt == JSON:
@@ -53,6 +67,19 @@ def extract_df(api_id: str,
         return _extract_from_csv(resp)
     elif fmt == HTML:
         return _extract_from_html(resp)
+
+
+def _orient(df: pd.DataFrame, api: dict):
+    """
+    Orients a DataSet so that it's vertical.
+    """
+    if api.get(ORIENTATION) == HORIZONTAL:
+        df = df.T
+        # assume that after having transposed the matrix,
+        # the first row has the column names
+        df = df.rename(columns=df.iloc[0])
+        return df.iloc[1:]
+    return df
 
 
 def _extract_from_csv(resp: Response) -> pd.DataFrame:

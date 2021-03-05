@@ -103,7 +103,7 @@ class HTMLFormatter(object):
         """
         txt = th('')
         for col in self.ds.cols:
-            col_nm = html.escape(col.name)
+            col_nm = html.escape(str(col.name))
             footnote = self.footnotes.get_by_col_nm(col.name)
             if footnote:
                 fnote_link = link(text=f'[{footnote.num}]',

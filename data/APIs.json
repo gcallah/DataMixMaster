@@ -959,8 +959,9 @@
     "51":
     {
         "active": true,
-        "name": "TSA checkpoint travel data",
-        "descr": "TSA checkpoint travel data",
+        "name": "OpenTable Seated diners from online, phone, and walk-in reservations (compared to previous year)",
+        "descr": "OpenTable Seated diners from online, phone, and walk-in reservations",
+        "orientation": "horizontal",
         "dtype": null,
         "stype": null,
         "format": "html",

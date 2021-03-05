@@ -7,8 +7,11 @@ import pandas as pd
 
 from source.constants import TIME_SERIES
 from exceptions.exceptions import APIConfigurationError
-from source.response_parser import _ColGetter, KEY, VALUE, \
-    SEPARATE_LIST, FIRST_DATA_ELEMENT, SUBSEQUENT_DATA_ELEMENTS, extract_df
+from source.response_parser import (
+    _ColGetter, KEY, VALUE,
+    SEPARATE_LIST, FIRST_DATA_ELEMENT, SUBSEQUENT_DATA_ELEMENTS, extract_df,
+    HORIZONTAL
+)
 
 
 def test_get_cols_from_keys():
@@ -700,7 +703,7 @@ def test_bad_data_path():
     """
     Test that we raise an exception if we're not given a bad path to the data.
     """
-    api_id = 123456789
+    api_id = '123456789'
 
     api = dict(
         active=True,
@@ -820,7 +823,7 @@ def test_html():
     </body>
     </html>
     '''
-    api_id = 123456789
+    api_id = '123456789'
 
     api = dict(
         active=True,
@@ -830,10 +833,6 @@ def test_html():
         stype="1M",
         format='html',
         url="https://test.col.get.url.com",
-        col_hdr_path=["to", 0, "columns"],
-        col_hdr_kind=FIRST_DATA_ELEMENT,
-        data_path=["bad", "path"],
-        data_kind=SUBSEQUENT_DATA_ELEMENTS,
     )
     mock_resp = Mock(
         text=html_str
@@ -845,4 +844,63 @@ def test_html():
                                      ['2/20/2021', 3, 4]],
                                columns=['Date', '2021', '2020'])
 
+    assert df.equals(expected_df)
+
+
+def test_horizontal_html():
+    html_str = '''
+    <html>
+    <body>
+        <table>
+            <thead>
+                <tr>
+                    <th>Country</th>
+                    <th>2019</th>
+                    <th>2020</th>
+                    <th>2021</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>US</td>
+                    <td>1</td>
+                    <td>2</td>
+                    <td>3</td>
+                </tr>
+                <tr>
+                    <td>Canada</td>
+                    <td>4</td>
+                    <td>5</td>
+                    <td>6</td>
+                </tr>
+            </tbody>
+        </table>
+    </body>
+    </html>
+    '''
+    api_id = '123456789'
+    api = dict(
+        active=True,
+        name="a fake api",
+        descr="i help you test",
+        dtype=TIME_SERIES,
+        stype="1Y",
+        format='html',
+        orientation=HORIZONTAL,
+        url="https://test.col.get.url.com",
+    )
+    mock_resp = Mock(
+        text=html_str
+    )
+    df = extract_df(api_id, api, mock_resp)
+    # todo: should the horizontal header automatically serve as the index like
+    #  this?
+    expected_df = pd.DataFrame(
+        index=['2019', '2020', '2021'],
+        data=[[1, 4],
+              [2, 5],
+              [3, 6]],
+        columns=['US', 'Canada'],
+        dtype='object'
+    )
     assert df.equals(expected_df)
