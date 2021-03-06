@@ -173,7 +173,7 @@ class DataSet(object):
         """
         ret = True
         ret = ret and self.name == other.name
-        ret = ret and self.cols == other.cols
+        ret = ret and set(self.cols) == set(other.cols)
         if self.data is None:
             ret = ret and self.data is None and other.data is None
         else:
