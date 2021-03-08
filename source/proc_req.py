@@ -18,7 +18,6 @@ from exceptions.exceptions import (
     ExceptionWithCodeAndMsg,
     FileNotFoundErrorWithMsg  # noqa
 )
-from source.fetch import fetch  # noqa
 
 logger = logging.getLogger(__name__)
 logger.info(f'subprocess python path: {sys.path}')
