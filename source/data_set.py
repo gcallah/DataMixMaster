@@ -147,7 +147,6 @@ class DataSet(object):
         """
         if self.data is None:
             return 0
-
         return len(self.data.index)
 
     def __str__(self):
@@ -187,10 +186,8 @@ class DataSet(object):
         Gets a column by name.
         """
         cols = [col for col in self.cols if col.name == nm]
-
         if not cols:
             return None
-
         return cols[0]
 
     @classmethod
@@ -209,19 +206,14 @@ class DataSet(object):
             Constructed from the API's configuration and API call's response.
         """
         api, resp = call(api_id)
-
         df = extract_df(api_id, api, resp)
-
         df = add_cols(api, df)
-
         df = make_pk(api, df)
-
         col_nms = list(df) if df is not None else None
         footnotes = {SOURCE: api.get(SOURCE) or api.get(NAME),
                      LINK: api.get(LINK) or api.get(URL),
                      DATA_DESCR: api.get(DATA_DESCR, 'unmodified')}
         cols = [Col(name=col_nm, footnotes=footnotes) for col_nm in col_nms]
-
         return cls(api.get(NAME),
                    api.get(DESCR),
                    tag=str(api_id),
@@ -257,17 +249,14 @@ class DataSet(object):
         df.index = df.index.astype('string')
         if dtype == TIME_SERIES:
             df.index = pd.to_datetime(df.index)
-
         # TODO: the index doesn't get a name from the json
         # find and use the common primary key name for it
         cols = [Col.from_json(col_json) for col_json in ds_json[COLS]]
-
         for col in cols:
             if col.type_:
                 if col.type_ == 'Int64':
                     df[col.name] = df[col.name].astype('float64')
                 df[col.name] = df[col.name].astype(col.type_)
-
         return cls(ds_json[NAME],
                    ds_json[DESCR],
                    dtype=dtype,
@@ -286,13 +275,10 @@ class DataSet(object):
             NAME: self.name,
             DESCR: self.descr,
             TAG: self.tag,
-
             DTYPE: self.dtype,
             STYPE: self.stype,
-
             OUR_HDRS: self.our_hdrs,
             API_RESP_HDRS: self.api_resp_hdrs,
-
             COLS: self._cols_to_json(),
             DATA: self._data_to_json(),
         }
@@ -303,7 +289,6 @@ class DataSet(object):
         """
         if not self.cols:
             return []
-
         return [col.to_json() for col in self.cols]
 
     def _data_to_json(self) -> dict or None:
@@ -312,13 +297,10 @@ class DataSet(object):
         """
         if self.data is None:
             return None
-
         df = self.data.copy(deep=True)
-
         if self.dtype == TIME_SERIES:
             date_format = TYPE_TO_DATE_FORMAT[(self.dtype, self.stype[1:])]
             df.index = df.index.strftime(date_format)
-
         json_str = df.to_json(orient=DEF_JSON_ORIENT)
         return json.loads(json_str)
 
@@ -332,7 +314,6 @@ class DataSet(object):
         if self.dtype == TIME_SERIES:
             date_format = TYPE_TO_DATE_FORMAT[(self.dtype, self.stype[1:])]
             self.data.index = self.data.index.strftime(date_format)
-
         return self.data.to_csv()
 
     def copy(self):
