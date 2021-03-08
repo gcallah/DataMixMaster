@@ -17,11 +17,11 @@ NEW_NAME = "new_name"
 # custom data description in the Data Set's footnotes.
 STATE_COL_INFO = {
     'new_case': {
-        NEW_NAME: "Covid Cases",
+        NEW_NAME: "New Covid Cases",
         DATA_DESCR: "Sum of cases each week. Each week ends on Saturday."
     },
     'new_death': {
-        NEW_NAME: "Covid Deaths",
+        NEW_NAME: "New Covid Deaths",
         DATA_DESCR: "Sum of cases each week. Each week ends on Saturday."
     },
     'value': {
@@ -42,9 +42,7 @@ def main():
     Then process each state to produce covid versus unemployment tables.
     """
     states = get_states()
-
     _write_index("Covid and Unemployment Data by State", states)
-
     for state in states:
         env = _get_env(state)
         ds = fetch_retry(env)
@@ -52,11 +50,8 @@ def main():
             print(f'ERROR fetching for {state.full_nm}:'
                   f'Exceeded maximum number of retries.')
             continue
-
         ds = _set_custom_footnotes(ds, STATE_COL_INFO)
-
         write_ds(ds, state.abbr)
-
         # slow down API calls so we don't hit API rate limits
         time.sleep(5)
 
@@ -67,7 +62,6 @@ def _set_custom_footnotes(ds: DataSet, state_col_info):
         data_descr = info[DATA_DESCR]
         if data_descr:
             col.footnotes[DATA_DESCR] = data_descr
-
     return ds
 
 
@@ -79,10 +73,8 @@ def _get_env(state: State):
     env['series_id'] = f'{state.abbr}ICLAIMS'
     env['SPEC_FILE_NM'] = 'covid_jobless_claims.yaml'
     env['PYTHONPATH'] = PROJ_DIR
-
     for col_nm in STATE_COL_INFO:
         env[col_nm] = STATE_COL_INFO[col_nm][NEW_NAME]
-
     return env
 
 

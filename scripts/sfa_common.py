@@ -1,3 +1,5 @@
+# Copyright © 2021 API MixMaster LLC. All rights reserved.
+
 import os
 import time
 from pathlib import Path
@@ -29,9 +31,7 @@ def fetch_retry(env) -> Optional[DataSet]:
     while not (ds := _fetch(env)):
         if (n := n + 1) > MAX_RETRY:
             return None
-
         time.sleep(_sleep_period(n))
-
     return ds
 
 
@@ -59,7 +59,6 @@ def get_includes():
     incl_path = Path(HTML_TEMPLATES)
     head_path = incl_path / 'head.txt'
     logo_menu_path = incl_path / 'logo-menu.txt'
-
     incl_texts = dict()
     incl_texts[HEAD] = '\n' + head_path.read_text() + '\n'
     incl_texts[LOGO_MENU] = '\n' + logo_menu_path.read_text() + '\n'
@@ -75,15 +74,12 @@ def write_ds(ds, nm):
 def _write_ds_fmt(ds, incl_text, nm, fmt):
     output_dir = Path(OUTPUT_DIR)
     output_file = output_dir / f'{nm}.{fmt}'
-
     f_ds = convert(ds=ds,
                    fmt=fmt,
                    page=True,
                    head=incl_text[HEAD],
                    logo_menu=incl_text[LOGO_MENU],
                    download_btn=download('Download CSV', f'{nm}.csv'))
-
     if not os.path.isdir(output_dir):
         os.mkdir(output_dir)
-
     output_file.write_text(f_ds)
