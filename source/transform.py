@@ -45,6 +45,8 @@ def type_ds(ds: DataSet, type_: str) -> DataSet:
         # remove non-numeric entries in a column
         # Q: should this removal be an AQL option?
         # Q: should this removal be added to Column footnotes?
+        # TODO: removal doesn't entirely work. Since typing is done by column,
+        #   and we
         for col_nm in ds.data:
             ds.data = ds.data[pd.to_numeric(
                 ds.data[col_nm], errors='coerce'

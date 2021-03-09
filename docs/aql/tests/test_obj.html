@@ -49,6 +49,12 @@ any data.</p></div>
 <dd>
 <div class="desc"><p>Test adjusting the origin when downsampling.</p></div>
 </dd>
+<dt id="aql.tests.test_obj.test_filter_by_start_date"><code class="name flex">
+<span>def <span class="ident">test_filter_by_start_date</span></span>(<span>from_api_call)</span>
+</code></dt>
+<dd>
+<div class="desc"><p>Test that we can filter out rows earlier than the given start date.</p></div>
+</dd>
 <dt id="aql.tests.test_obj.test_join_two"><code class="name flex">
 <span>def <span class="ident">test_join_two</span></span>(<span>mock_api_call)</span>
 </code></dt>
@@ -60,6 +66,20 @@ any data.</p></div>
 </code></dt>
 <dd>
 <div class="desc"><p>Test that we can perform a row join.</p></div>
+</dd>
+<dt id="aql.tests.test_obj.test_rows_with_uncastible_data"><code class="name flex">
+<span>def <span class="ident">test_rows_with_uncastible_data</span></span>(<span>from_api_call)</span>
+</code></dt>
+<dd>
+<div class="desc"><p>Test that rows with data that can't be cast to the requested type are
+removed from the result DataSet.</p></div>
+</dd>
+<dt id="aql.tests.test_obj.test_select_columns"><code class="name flex">
+<span>def <span class="ident">test_select_columns</span></span>(<span>from_api_call)</span>
+</code></dt>
+<dd>
+<div class="desc"><p>Test that the Spec can select columns to keep in the DataSet and exclude
+the others.</p></div>
 </dd>
 <dt id="aql.tests.test_obj.test_transform_from_monthly_to_yearly"><code class="name flex">
 <span>def <span class="ident">test_transform_from_monthly_to_yearly</span></span>(<span>from_api_call)</span>
@@ -90,8 +110,11 @@ we group the values per year by taking the mean.</p></div>
 <li><code><a title="aql.tests.test_obj.test_aqi_source_id" href="#aql.tests.test_obj.test_aqi_source_id">test_aqi_source_id</a></code></li>
 <li><code><a title="aql.tests.test_obj.test_call_one" href="#aql.tests.test_obj.test_call_one">test_call_one</a></code></li>
 <li><code><a title="aql.tests.test_obj.test_downsample_origin" href="#aql.tests.test_obj.test_downsample_origin">test_downsample_origin</a></code></li>
+<li><code><a title="aql.tests.test_obj.test_filter_by_start_date" href="#aql.tests.test_obj.test_filter_by_start_date">test_filter_by_start_date</a></code></li>
 <li><code><a title="aql.tests.test_obj.test_join_two" href="#aql.tests.test_obj.test_join_two">test_join_two</a></code></li>
 <li><code><a title="aql.tests.test_obj.test_row_join" href="#aql.tests.test_obj.test_row_join">test_row_join</a></code></li>
+<li><code><a title="aql.tests.test_obj.test_rows_with_uncastible_data" href="#aql.tests.test_obj.test_rows_with_uncastible_data">test_rows_with_uncastible_data</a></code></li>
+<li><code><a title="aql.tests.test_obj.test_select_columns" href="#aql.tests.test_obj.test_select_columns">test_select_columns</a></code></li>
 <li><code><a title="aql.tests.test_obj.test_transform_from_monthly_to_yearly" href="#aql.tests.test_obj.test_transform_from_monthly_to_yearly">test_transform_from_monthly_to_yearly</a></code></li>
 </ul>
 </li>

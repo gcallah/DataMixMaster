@@ -7,6 +7,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 import pandas as pd
+import pytest
 
 from aql.obj import AQLSourceID
 from aql.parse import parse_aql, ID
@@ -17,6 +18,147 @@ from source.tests.decorators import force_external_calls
 
 AQL_DIR = os.getenv("AQL_DIR", default="aql")
 SAMPLES_DIR = "yaml_samples"
+
+
+# It doesn't work for DataSets with more than one column since moving to AQL
+# executable. This is because we type each column separately then rejoin them.
+# A typed column will lose an entry with untypeable data, but it will come
+# back when joined to other columns in the DataSet have an entry for that date.
+@pytest.mark.skip("This behavior needs reconsideration.")
+@patch.object(DataSet, 'from_api_call')
+def test_rows_with_uncastible_data(from_api_call):
+    """
+    Test that rows with data that can't be cast to the requested type are
+    removed from the result DataSet.
+    """
+    index = pd.date_range(start='1/1/2020', periods=3, freq='1D')
+    index.name = get_common_pk_nm(TIME_SERIES, '1D')
+    data = [['1', '2', '3'],
+            ['11', '.', '33'],
+            ['111', '222', '333']]
+    col_nms = ['a', 'b', 'c']
+    df = pd.DataFrame(data=data,
+                      index=index,
+                      columns=col_nms)
+    cols = [
+        Col(name='a'),
+        Col(name='b'),
+        Col(name='c')
+    ]
+    ds = DataSet(name='test',
+                 descr='test transform from monthly to yearly',
+                 dtype=TIME_SERIES,
+                 stype='1D',
+                 cols=cols,
+                 df=df)
+    from_api_call.return_value = ds
+    yaml_text = f"""
+    queries:
+      - id: 987654321
+        cols:
+          - name: a
+            type: float64
+          - name: b
+            type: int64
+    """
+    ds = parse_aql(yaml_text).exec()
+    correct_index = pd.DatetimeIndex(['1/1/2020', '1/3/2020'])
+    correct_data = [[1.0, 2],
+                    [111.0, 222]]
+    correct_col_nms = ['a', 'b']
+    correct_df = pd.DataFrame(data=correct_data,
+                              index=correct_index,
+                              columns=correct_col_nms)
+    print(f'{ds.data=}')
+    print(f'{correct_df=}')
+    assert ds.data.equals(correct_df)
+
+
+@patch.object(DataSet, 'from_api_call')
+def test_select_columns(from_api_call):
+    """
+    Test that the Spec can select columns to keep in the DataSet and exclude
+    the others.
+    """
+    index = pd.date_range(start='1/1/2020', periods=3, freq='1D')
+    index.name = get_common_pk_nm(TIME_SERIES, '1D')
+    data = [[1, 2, 3],
+            [11, 22, 33],
+            [111, 222, 333]]
+    col_nms = ['a', 'b', 'c']
+    df = pd.DataFrame(data=data,
+                      index=index,
+                      columns=col_nms)
+    cols = [
+        Col(name='a'),
+        Col(name='b'),
+        Col(name='c')
+    ]
+    ds = DataSet(name='test',
+                 descr='test transform from monthly to yearly',
+                 dtype=TIME_SERIES,
+                 stype='1D',
+                 cols=cols,
+                 df=df)
+    from_api_call.return_value = ds
+    yaml_text = f"""
+    queries:
+      - id: 987654321
+        cols:
+          - name: a
+          - name: c
+    """
+    ds = parse_aql(yaml_text).exec()
+    correct_index = pd.date_range(start='1/1/2020', periods=3, freq='1D')
+    correct_data = [[1, 3],
+                    [11, 33],
+                    [111, 333]]
+    correct_col_nms = ['a', 'c']
+    correct_df = pd.DataFrame(data=correct_data,
+                              index=correct_index,
+                              columns=correct_col_nms)
+    assert ds.data.equals(correct_df)
+
+
+@patch.object(DataSet, 'from_api_call')
+def test_filter_by_start_date(from_api_call):
+    """
+    Test that we can filter out rows earlier than the given start date.
+    """
+    index = pd.date_range(start='2020-01-01', periods=24, freq='1D')
+    index.name = get_common_pk_nm(TIME_SERIES, '1D')
+    data = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12,
+            13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24]
+    col_nms = ['val']
+    df = pd.DataFrame(data=data,
+                      index=index,
+                      columns=col_nms)
+    cols = [
+        Col(name='val')
+    ]
+    ds = DataSet(name='test',
+                 descr='test transform from monthly to yearly',
+                 dtype=TIME_SERIES,
+                 stype='1D',
+                 cols=cols,
+                 df=df)
+    from_api_call.return_value = ds
+    start = '2020-01-12'
+    yaml_text = f"""
+    queries:
+      - id: 987654321
+
+    post-join:
+      start: '{start}'
+    """
+    ds = parse_aql(yaml_text).exec()
+    correct_index = pd.date_range(start=start, periods=13, freq='1D')
+    correct_data = [12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24]
+    correct_col_nms = ['val']
+    correct_df = pd.DataFrame(data=correct_data,
+                              index=correct_index,
+                              columns=correct_col_nms)
+    assert ds.data.equals(correct_df)
 
 
 @patch.object(DataSet, 'from_api_call')
