@@ -20,6 +20,54 @@ SAMPLES_DIR = "yaml_samples"
 
 
 @patch.object(DataSet, 'from_api_call')
+def test_downsample_origin(from_api_call):
+    """
+    Test adjusting the origin when downsampling.
+    """
+    index = pd.date_range(start='2020-01-01', periods=24, freq='1D')
+    index.name = get_common_pk_nm(TIME_SERIES, '1D')
+    data = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12,
+            13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24]
+    col_nms = ['val']
+    df = pd.DataFrame(data=data,
+                      index=index,
+                      columns=col_nms)
+    cols = [
+        Col(name='val')
+    ]
+    ds = DataSet(name='test',
+                 descr='test transform from monthly to yearly',
+                 dtype=TIME_SERIES,
+                 stype='1D',
+                 cols=cols,
+                 df=df)
+    from_api_call.return_value = ds
+    origin = '2020-01-02'
+    yaml_text = f"""
+    before-queries:
+      freq: 7D
+      origin: '{origin}'
+
+    queries:
+      - id: 987654321
+        cols:
+          - name: val
+            type: float64
+            resample:
+              func: mean
+    """
+    ds = parse_aql(yaml_text).exec()
+    correct_index = pd.to_datetime(['2019-12-26', origin, '2020-01-09',
+                                    '2020-01-16', '2020-01-23'])
+    correct_data = [1.0, 5.0, 12.0, 19.0, 23.5]
+    correct_col_nms = ['val']
+    correct_df = pd.DataFrame(data=correct_data,
+                              index=correct_index,
+                              columns=correct_col_nms)
+    assert ds.data.equals(correct_df)
+
+
+@patch.object(DataSet, 'from_api_call')
 def test_transform_from_monthly_to_yearly(from_api_call):
     """
     Test transforming a monthly dataset that spans two years into
