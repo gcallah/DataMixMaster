@@ -19,6 +19,59 @@ AQL_DIR = os.getenv("AQL_DIR", default="aql")
 SAMPLES_DIR = "yaml_samples"
 
 
+@patch.object(DataSet, 'from_api_call')
+def test_transform_from_monthly_to_yearly(from_api_call):
+    """
+    Test transforming a monthly dataset that spans two years into
+    a yearly dataset. Since we have to choose a downsampling method,
+    we group the values per year by taking the mean.
+    """
+
+    index = pd.date_range(start='1/1/2020', periods=4, freq='1D')
+    data = [[1, 1], [2, 2], [3, 3], [4, 4]]
+    col_nms = ['val', 'val2']
+    cols = [
+        Col(name='val'),
+        Col(name='val2')
+    ]
+    df = pd.DataFrame(data=data,
+                      index=index,
+                      columns=col_nms)
+    df.index.name = get_common_pk_nm(TIME_SERIES, '1D')
+    ds = DataSet(name='test',
+                 descr='test transform from monthly to yearly',
+                 dtype=TIME_SERIES,
+                 stype='1D',
+                 cols=cols,
+                 df=df)
+    from_api_call.return_value = ds
+    yaml_text = """
+    before-queries:
+      freq: 2D
+    
+    queries:
+      - id: 987654321
+        cols:
+          - name: val
+            type: float64
+            resample:
+              func: mean
+          - name: val2
+            type: float64
+            resample:
+              func: min
+    """
+    aql = parse_aql(yaml_text)
+    ds = aql.exec()
+    correct_index = pd.date_range(start='1/1/2020', periods=2, freq='2D')
+    correct_data = [[1.5, 1.0], [3.5, 3.0]]
+    correct_col_nms = ['val', 'val2']
+    correct_df = pd.DataFrame(data=correct_data,
+                              index=correct_index,
+                              columns=correct_col_nms)
+    assert ds.data.equals(correct_df)
+
+
 @force_external_calls
 def test_yaml_samples(client):
     """

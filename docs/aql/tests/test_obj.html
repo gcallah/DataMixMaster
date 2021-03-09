@@ -55,6 +55,14 @@ any data.</p></div>
 <dd>
 <div class="desc"><p>Test that we can perform a row join.</p></div>
 </dd>
+<dt id="aql.tests.test_obj.test_transform_from_monthly_to_yearly"><code class="name flex">
+<span>def <span class="ident">test_transform_from_monthly_to_yearly</span></span>(<span>from_api_call)</span>
+</code></dt>
+<dd>
+<div class="desc"><p>Test transforming a monthly dataset that spans two years into
+a yearly dataset. Since we have to choose a downsampling method,
+we group the values per year by taking the mean.</p></div>
+</dd>
 </dl>
 </section>
 <section>
@@ -77,6 +85,7 @@ any data.</p></div>
 <li><code><a title="aql.tests.test_obj.test_call_one" href="#aql.tests.test_obj.test_call_one">test_call_one</a></code></li>
 <li><code><a title="aql.tests.test_obj.test_join_two" href="#aql.tests.test_obj.test_join_two">test_join_two</a></code></li>
 <li><code><a title="aql.tests.test_obj.test_row_join" href="#aql.tests.test_obj.test_row_join">test_row_join</a></code></li>
+<li><code><a title="aql.tests.test_obj.test_transform_from_monthly_to_yearly" href="#aql.tests.test_obj.test_transform_from_monthly_to_yearly">test_transform_from_monthly_to_yearly</a></code></li>
 </ul>
 </li>
 </ul>
