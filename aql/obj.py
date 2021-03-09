@@ -5,13 +5,13 @@
 File contains classes AQL program.
 """
 import sys
-import logging
 from typing import List
 
 from exceptions.exceptions import BadQueryError
 from source.data_set import DataSet
 from source.join_cols import join_cols
 from source.join_rows import join_rows
+from source.log import log_info
 from source.post_process import retitle
 from source.transform import (
     shift_index, select_rows, select_col, type_ds,
@@ -22,9 +22,6 @@ DS = 'DataSet'
 DSS = 'DataSets'
 DEF_ORIGIN = 'start_day'
 TAB_STOP = 4
-
-
-logger = logging.getLogger(__name__)
 
 
 class AQLObject:
@@ -42,7 +39,7 @@ class AQLObject:
 
     def _indent_print(self, indent):
         spaces = " "*indent
-        logger.info(spaces, str(self))
+        log_info(spaces, str(self))
 
     def pretty_print(self, indent=0):
         self._indent_print(indent)
@@ -67,7 +64,7 @@ class AQLDict(AQLObject):
         return ret
 
     def exec(self, **kwargs) -> dict:
-        logger.info("Exec'ing ", self.name)
+        # print("Exec'ing ", self.name)
         ret = dict()
         for key in self.dct:
             ret[key] = self.dct[key].exec(**kwargs)
@@ -92,7 +89,7 @@ class OrderedAQLDict(AQLDict):
         self.order = [k for k in order if k in dct]
 
     def exec(self, **kwargs):
-        logger.info(f"Exec'ing {self.name} in this order: {self.order}")
+        # print(f"Exec'ing {self.name} in this order: {self.order}")
         ret = kwargs.copy()
         for key in self.order:
             ret[key] = self.dct[key].exec(**ret)
@@ -112,7 +109,7 @@ class AQLField(AQLObject):
 
     def pretty_print(self, indent=0):
         self._indent_print(indent)
-        logger.info(" "*(indent+TAB_STOP), self.value)
+        log_info(" "*(indent+TAB_STOP) + self.value)
 
 
 class AQLList(AQLObject):
@@ -133,7 +130,7 @@ class AQLList(AQLObject):
         Executes each element of the list independently of the others. Returns
         list of results.
         """
-        logger.info("Exec'ing ", self.name)
+        # print("Exec'ing ", self.name)
         ret = []
         for elm in self.lst:
             ret.append(elm.exec(**kwargs))
@@ -194,8 +191,8 @@ class AQLSourceID(AQLField):
         """
         Calls API and returns DataSet.
         """
-        logger.info(f"Exec'ing {self.__class__.__name__}. "
-              f"Returning the DataSet for API={self.value}")
+        # print(f"Exec'ing {self.__class__.__name__}. "
+        #       f"Returning the DataSet for API={self.value}")
         ds = DataSet.from_api_call(self.value)
         return ds
 
@@ -219,7 +216,7 @@ class AQLIndexShift(AQLField):
         """
         Shifts a DataSet's index.
         """
-        logger.info(f"Shift DataSet index.")
+        # print(f"Shift DataSet index.")
         ds = kwargs[DS]
         ds = shift_index(ds, self.value)
         return ds
@@ -230,7 +227,7 @@ class AQLRowSpec(AQLList):
     A list of criteria to filter out a DataSet's rows.
     """
     def exec(self, **kwargs):
-        logger.info(f"Filter rows.")
+        # print(f"Filter rows.")
         kwargs = kwargs.copy()
         for row_cond in self.lst:
             kwargs[DS] = row_cond.exec(**kwargs)
@@ -245,7 +242,7 @@ class AQLRowCond(AQLField):
         """
         Filters rows by condition.
         """
-        logger.info(f"Filter rows by condition: {self.value}")
+        # print(f"Filter rows by condition: {self.value}")
         return select_rows(kwargs[DS], self.value)
 
 
@@ -257,9 +254,9 @@ class AQLColSpecs(AQLList):
         """
         Transforms columns one-by-one then joins them.
         """
-        logger.info("Transform each column separately.")
+        # print("Transform each column separately.")
         cols = super().exec(**kwargs)
-        logger.info("Join transformed columns.")
+        # print("Join transformed columns.")
         return join_cols(cols)
 
 
@@ -293,7 +290,7 @@ class NameColTI(AQLField):
         """
         Picks a column out by name.
         """
-        logger.info(f"Select column named {self.value}")
+        # print(f"Select column named {self.value}")
         return select_col(kwargs[DS], self.value)
 
 
@@ -305,7 +302,7 @@ class TypeColTI(AQLField):
         """
         Type-casts a DataSet column.
         """
-        logger.info(f"Type-cast to {self.value}")
+        # print(f"Type-cast to {self.value}")
         return type_ds(kwargs[DS], self.value)
 
 
@@ -322,7 +319,7 @@ class ResampleColTI(AQLDict):
         resample_params = super().exec(**kwargs)
         kwargs.update(resample_params)
         ds = kwargs[DS]
-        logger.info(f"Apply resample {self.dct} to DataSet (name={ds.name}).")
+        # print(f"Apply resample {self.dct} to DataSet (name={ds.name}).")
         return resample(
             ds=ds,
             freq=kwargs.get(FREQ),
@@ -341,7 +338,7 @@ class FormatColTI(AQLField):
         """
         Applies string format to a DataSet column.
         """
-        logger.info(f"Apply format {self.value} to DataSet")
+        # print(f"Apply format {self.value} to DataSet")
         return format_ds(kwargs[DS], self.value)
 
 
@@ -354,7 +351,7 @@ class RenameColTI(AQLField):
         Rename a DataSet's column.
         """
         ds = kwargs[DS]
-        logger.info(f"Rename DataSet col {ds.cols[0].name} to {self.value}")
+        # print(f"Rename DataSet col {ds.cols[0].name} to {self.value}")
         return rename_col(kwargs[DS], ds.cols[0].name, self.value)
 
 
@@ -363,7 +360,7 @@ class AQLJoin(OrderedAQLDict):
     Holds join instructions.
     """
     def exec(self, **kwargs):
-        logger.info("Exec'ing join")
+        # print("Exec'ing join")
         for k in self.order:
             kwargs[DSS] = self.dct[k].exec(**kwargs)
         kwargs[DS] = join_cols(kwargs[DSS])
@@ -375,7 +372,7 @@ class AQLRowJoins(AQLList):
     Holds list of row joins.
     """
     def exec(self, **kwargs) -> DataSet:
-        logger.info("Exec'ing row joins")
+        # print("Exec'ing row joins")
         for ent in self.lst:
             kwargs[DSS] = ent.exec(**kwargs)
         return kwargs[DSS]
@@ -388,7 +385,7 @@ class AQLRowJoin(AQLList):
     def exec(self, **kwargs) -> List[DataSet]:
         dss = kwargs[DSS]
         lst = super().exec(**kwargs)
-        logger.info(f'Vertically joining dss from APIS in {lst}')
+        # print(f'Vertically joining dss from APIS in {lst}')
         return join_rows(dss, lst)
 
 
@@ -400,7 +397,7 @@ class AQLPostJoin(AQLDict):
         """
         Modifies a DataSet after it's been joined.
         """
-        logger.info(f"Perform post join operations.")
+        # print(f"Perform post join operations.")
         for k in self.dct:
             kwargs[DS] = self.dct[k].exec(**kwargs)
         return kwargs
@@ -414,8 +411,7 @@ class AQLTitle(AQLField):
         """
         Gives the DataSet a new title.
         """
-        ds = kwargs[DS]
-        logger.info(f"Changing result DataSet name from {ds.name} to {self.value}")
+        # print(f"Changing result DataSet name from {ds.name} to {self.value}")
         return retitle(kwargs[DS], self.value)
 
 
@@ -428,7 +424,7 @@ class AQLStart(AQLField):
         Filters out rows before the start datetime.
         """
         ds = kwargs[DS]
-        logger.info(f"Filtering for start datetime of {self.value}")
+        # print(f"Filtering for start datetime of {self.value}")
         return filter_start(ds, self.value)
 
 
@@ -441,13 +437,13 @@ class AQLFilter(AQLField):
         Filter's the DataSet's according to the filter kind.
         """
         ds = kwargs[DS]
-        logger.info(f"Filtering out rows using filter kind = {self.value}")
+        # print(f"Filtering out rows using filter kind = {self.value}")
         return post_filter(ds, self.value)
 
 
 def main():
     if len(sys.argv) < 2:
-        print(f"Usage: {sys.argv[0]} [yaml_file]")
+        log_info(f"Usage: {sys.argv[0]} [yaml_file]")
         return
     yaml_file = open(sys.argv[1], "r")
     yaml_text = yaml_file.read()
@@ -455,7 +451,7 @@ def main():
     aql = parse_aql(yaml_text)
     aql.pretty_print()
     ds = aql.exec()
-    print(ds)
+    log_info(ds)
 
 
 if __name__ == "__main__":

@@ -6,7 +6,6 @@ Module for parsing an AQL string into an AQL Program.
 """
 import re
 import sys
-import logging
 from typing import Union
 
 import yaml
@@ -18,9 +17,7 @@ from aql.obj import (
     AQLQueries
 )
 from exceptions.exceptions import BadQueryError
-
-
-logger = logging.getLogger(__name__)
+from source.log import log_info
 
 
 def parse_filter(instr: str) -> AQLFilter:
@@ -41,7 +38,7 @@ def parse_title(instr: str) -> AQLTitle:
     """
     The title instr is a string.
     """
-    logger.info(f"In parse_title - instr is {instr}")
+    # print(f"In parse_title - instr is {instr}")
     return AQLTitle(TITLE, instr)
 
 
@@ -59,12 +56,12 @@ POST_JOIN_INSTR = {
 def parse_post_join_instr(nm, instr):
     if nm not in POST_JOIN_INSTR:
         raise BadQueryError(f"Unknown post join instr: {nm}")
-    logger.info(f"Recognized section {nm}")
+    # print(f"Recognized section {nm}")
     return POST_JOIN_INSTR[nm](instr)
 
 
 def parse_post_join(section: dict) -> AQLDict:
-    logger.info(f"In parse_post_join - section is {section}")
+    # print(f"In parse_post_join - section is {section}")
     if not section:
         raise BadQueryError(f"Post-join contains no join instr.")
     dct = dict()
@@ -80,7 +77,7 @@ def parse_row_join(lst):
     """
     A row join section is a list of QUERY_IDs.
     """
-    logger.info("In parse_row_join")
+    # print("In parse_row_join")
     return AQLRowJoin(ROW_JOIN, [AQLObject(str(o)) for o in lst])
 
 
@@ -88,7 +85,7 @@ def parse_row_joins(spec: list) -> AQLList:
     """
     A row joins section is a list of "row join"s.
     """
-    logger.info("In parse_row_joins")
+    # print("In parse_row_joins")
     lst = []
     for elm in spec:
         lst.append(parse_row_join(elm))
@@ -119,7 +116,7 @@ def parse_join(section: dict):
     followed by one or more
         JOIN_SPEC_NM: JOIN_SPEC
     """
-    logger.info("In parse_join")
+    # print("In parse_join")
     if not section:
         raise BadQueryError(f"join contains no join spec.")
     dct = dict()
@@ -191,7 +188,7 @@ def parse_resample(ti: dict):
     A resample spec is one or more of
         RESAMPLE_PARAM_NAME: RESAMPLE PARAM
     """
-    logger.info(f"In parse_query_sec")
+    # print(f"In parse_query_sec")
     if not ti:
         raise BadQueryError("Resample has no instructions.")
     dct = dict()
@@ -244,7 +241,7 @@ def parse_col_TIs(ti: dict) -> AQLDict:
     Col Transformation Instructions are a dictionary of col instructions. So:
         COL_TIS_NAME: COL_TIS_BODY
     """
-    logger.info("In parse_col_TIs")
+    # print("In parse_col_TIs")
     dct = get_dict_mbrs("Column transforms", ti, COL_TIS)
     return AQLColSpec(COL_TI, dct, DEF_COL_TIS_ORDER)
 
@@ -253,7 +250,7 @@ def parse_col_spec(col_spec: dict) -> AQLColSpecs:
     """
     The column spec is a list of column transformation instructions.
     """
-    logger.info("In parse_cols")
+    # print("In parse_cols")
     lst = []
     for elm in col_spec:
         lst.append(parse_col_TIs(elm))
@@ -264,7 +261,7 @@ def parse_row_cond(ti: str) -> AQLRowCond:
     """
     A row condition is a string.
     """
-    logger.info("In cond")
+    # print("In cond")
     return AQLRowCond(ROW_COND, ti)
 
 
@@ -272,7 +269,7 @@ def parse_row_spec(row_spec: list) -> AQLRowSpec:
     """
     The row spec is a list of row conditions.
     """
-    logger.info("In parse_rows")
+    # print("In parse_rows")
     lst = []
     for elm in row_spec:
         lst.append(parse_row_cond(elm))
@@ -283,7 +280,7 @@ def parse_index_shift(ti: str) -> AQLIndexShift:
     """
     An index shift is a string.
     """
-    logger.info(f"In parse_shift {ti}")
+    # print(f"In parse_shift {ti}")
     return AQLIndexShift(SHIFT, ti)
 
 
@@ -299,7 +296,7 @@ def parse_index(index_spec: dict) -> AQLDict:
     So one or more of
         INDEX_TRANS_NAME: INDEX_TRANS_BODY
     """
-    logger.info(f"In parse_index {index_spec}")
+    # print(f"In parse_index {index_spec}")
     dct = get_dict_mbrs("Index section", index_spec, INDEX_TIS)
     return AQLIndexSpec(INDEX, dct)
 
@@ -331,10 +328,10 @@ def parse_query_spec(spec_nm: str, spec: dict) -> AQLObject:
     An Query Specification is dictionary with one or more of
         SPEC_NAME: SPEC_BODY
     """
-    logger.info(f"In parse_query_spec")
+    # print(f"In parse_query_spec")
     if spec_nm not in QUERY_SPECS:
         raise BadQueryError(f"Unknown query spec name: {spec_nm}")
-    logger.info(f"Recognized query spec {spec_nm}")
+    # print(f"Recognized query spec {spec_nm}")
     return QUERY_SPECS[spec_nm](spec)
 
 
@@ -342,7 +339,7 @@ def parse_query_sec(query_specs: dict) -> AQLDict:
     """
     An Query Section is comprised of one or more Query Specifications
     """
-    logger.info(f"In parse_query_sec")
+    # print(f"In parse_query_sec")
     if not query_specs:
         raise BadQueryError("Query contains no query specs.")
     dct = dict()
@@ -355,7 +352,7 @@ def parse_queries(section: list) -> AQLList:
     """
     The Queries Section is a list of of zero or more Query Sections.
     """
-    logger.info(f"In parse_queries {section}")
+    # print(f"In parse_queries {section}")
     if not section:
         return AQLQueries(QUERIES, [AQLObject(None)])
     query_secs = []
@@ -393,7 +390,7 @@ def parse_feature(name: str, feature: Union[str, dict]) -> AQLObject:
     """
     A feature is a string name and its associated value.
     """
-    logger.info("In parse_feature")
+    # print("In parse_feature")
     if name not in FEATURES:
         raise BadQueryError(f"Unknown feature name: {name}")
     return FEATURES[name](feature)
@@ -407,7 +404,7 @@ def parse_before_queries(section: dict) -> AQLDict:
         (2) One or more of:
             FeatureName: FeatureBody
     """
-    logger.info("In parse_before_queries")
+    # print("In parse_before_queries")
     if not section:
         return AQLDict(BEFORE_QUERIES, {BEFORE_QUERIES: None})
     dct = dict()
@@ -429,7 +426,7 @@ def parse_section(name: str, section: dict) -> AQLObject:
     An AQL section consists of one or more of:
         SectionName: SectionBody
     """
-    logger.info(f"Recognized section {name}")
+    # print(f"Recognized section {name}")
     return SECTIONS[name](section)
 
 
@@ -503,7 +500,7 @@ def parse_aql(yaml_text: str, **kwargs) -> AQLProg:
 
 def main():
     if len(sys.argv) < 2:
-        logger.info(f"Usage: {sys.argv[0]} [yaml_file]")
+        log_info(f"Usage: {sys.argv[0]} [yaml_file]")
         return
     yaml_file = open(sys.argv[1], "r")
     yaml_text = yaml_file.read()

@@ -1,10 +1,8 @@
 #!/usr/bin/env python3
 
 # Copyright © 2020-2021 API MixMaster LLC. All rights reserved.
-import logging
 import json
 import os
-import sys
 from http.client import OK
 from pathlib import Path
 from typing import Optional, List
@@ -18,11 +16,6 @@ from exceptions.exceptions import (
     ExceptionWithCodeAndMsg,
     FileNotFoundErrorWithMsg  # noqa
 )
-
-logger = logging.getLogger(__name__)
-logger.info(f'subprocess python path: {sys.path}')
-logger.info(f'subprocess cwd: {os.getcwd()}')
-
 
 AQL_DIR = os.getenv("AQL_DIR", default="../queries")
 
@@ -41,12 +34,7 @@ def main():
         )
 
         aql = parse_aql(query_str, **kwargs)
-
-        logger.info(f'AQL query: {aql}')
-
         ds = aql.exec()
-
-        logger.info(f'Resulting DataFrame: {ds.data}')
 
     except ExceptionWithCodeAndMsg as ex:
         http_code = ex.http_code

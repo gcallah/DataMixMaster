@@ -3,7 +3,6 @@
 This module contains all of our endpoints, and their documentation.
 """
 import os
-import logging
 
 from pathlib import Path
 
@@ -15,6 +14,7 @@ from werkzeug.routing import Rule
 import clients.sfa as sfa
 
 from exceptions.exceptions import ExceptionWithCodeAndMsg
+from source.log import log_info
 from source.req_handler import handle_fetch_req
 from source.api_db import get_active_APIs
 
@@ -30,8 +30,6 @@ LOCAL_HOST = '127.0.0.1'
 ENDPOINT_STR = "Available endpoints"
 SOURCE_DIR = os.getenv('SOURCE_DIR', default=Path(__file__).parent.absolute())
 PROJ_DIR = os.getenv('PROJ_DIR', default='')
-
-logger = logging.getLogger(__name__)
 
 
 @app_api.route(f'/{sfa.SFA_DIR}')
@@ -171,5 +169,5 @@ def _handle_exception_with_code_and_msg(error):
 
 
 if __name__ == "__main__":
-    print("Warning: you should use api.sh to run the server.")
+    log_info("Warning: you should use api.sh to run the server.")
     app.run(host=LOCAL_HOST, port=DEF_PORT, debug=True)

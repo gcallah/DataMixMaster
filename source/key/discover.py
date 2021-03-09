@@ -3,14 +3,10 @@
 Provides the PrimaryKeyHelper class for discovering and applying
 primary keys to our pandas DataFrames.
 """
-import logging
-
 import numpy as np
 import pandas as pd
 
 from source.constants import TIME_SERIES, GEOGRAPHIC, AGE
-
-logger = logging.getLogger(__name__)
 
 
 class PKDiscover:

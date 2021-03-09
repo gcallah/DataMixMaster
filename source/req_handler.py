@@ -1,6 +1,5 @@
 # Copyright © 2020 API MixMaster LLC. All rights reserved.
 
-import logging
 import os
 import subprocess
 import sys
@@ -16,10 +15,10 @@ from exceptions.exceptions import (
     UnknownDataSetFormatError, MethodNotAllowedError,
     UnknownSubprocessError, SubprocessError
 )
+from source.log import log_info, log_error
 from source.post_process import retitle
 from source.str_utils import is_true
 
-logger = logging.getLogger(__name__)
 SOURCE_DIR = os.getenv('SOURCE_DIR', default=Path(__file__).parent.absolute())
 
 API_IDS = 'api_ids'
@@ -78,8 +77,9 @@ def subproc_fetch(env) -> DataSet:
                             env=env,
                             text=True)
 
-    logger.info(f'stdout: {result.stdout}')
-    logger.info(f'stderr: {result.stderr}')
+    log_info(f'Exited subprocess. stdout: {result.stdout}')
+    if result.stderr:
+        log_error(f'Exited subprocess. stdout: {result.stderr}')
 
     try:
         http_code, content = result.stdout.split(SUB_PROC_RESP_SEP)
