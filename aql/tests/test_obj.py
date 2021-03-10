@@ -20,6 +20,333 @@ AQL_DIR = os.getenv("AQL_DIR", default="aql")
 SAMPLES_DIR = "yaml_samples"
 
 
+@pytest.mark.skip("Expected behavior for the AQL query needs definition.")
+@patch.object(DataSet, 'from_api_call')
+def test_transform_from_yearly_to_monthly(from_api_call):
+    """
+    Test transforming a yearly dataset that spans two years into
+    a monthly dataset. Since we have to choose a upsampling method,
+    we extrapolate the values to months by forward filling.
+    """
+    index = pd.date_range(
+        start='1/1/2020', periods=2, freq='1YS'
+    )
+    data = [1, 2]
+    col_nms = ['val']
+    cols = [
+        Col(name='val')
+    ]
+    df = pd.DataFrame(data=data,
+                      index=index,
+                      columns=col_nms)
+    ds = DataSet(name='test',
+                 descr='test transform from yearly to monthly',
+                 dtype=TIME_SERIES,
+                 stype='1YS',
+                 cols=cols,
+                 df=df)
+    from_api_call.return_value = ds
+    yaml_text = """
+    before-queries:
+      freq: 1MS
+
+    queries:
+      - id: 987654321
+        cols:
+          - name: val
+            type: float64
+            resample:
+              func: ffill
+            format: ".1%"
+    """
+    ds = parse_aql(yaml_text).exec()
+    correct_index = pd.date_range(
+        start='1/1/2020', periods=24, freq='1MS'
+    )
+    correct_data = [1.0, 1.0, 1.0, 1.0, 1.0, 1.0,
+                    1.0, 1.0, 1.0, 1.0, 1.0, 1.0,
+                    2.0, 2.0, 2.0, 2.0, 2.0, 2.0,
+                    2.0, 2.0, 2.0, 2.0, 2.0, 2.0]
+    correct_col_nms = ['val']
+    correct_df = pd.DataFrame(data=correct_data,
+                              index=correct_index,
+                              columns=correct_col_nms,
+                              dtype='float64')
+    assert ds.data.equals(correct_df)
+
+
+@patch.object(DataSet, 'from_api_call')
+def test_col_formats(from_api_call):
+    """
+    Test that the AQL Spec can rename the joined DataSet's columns.
+    """
+    index = pd.date_range(start='1/1/2020', periods=3, freq='1D')
+    index.name = get_common_pk_nm(TIME_SERIES, '1D')
+    data = [[.1, .2, .3],
+            [.11, .22, .33],
+            [.111, .222, .333]]
+    col_nms = ['a', 'b', 'c']
+    df = pd.DataFrame(data=data,
+                      index=index,
+                      columns=col_nms)
+    cols = [Col(name=col_nm) for col_nm in col_nms]
+    ds = DataSet(
+        name="test ds",
+        descr="test ds",
+        dtype=TIME_SERIES,
+        stype="1M",
+        cols=cols,
+        df=df
+    )
+    from_api_call.return_value = ds
+    yaml_text = """
+    before-queries:
+      freq: 7D
+
+    queries:
+      - id: 987654321
+        cols:
+          - name: a
+            format: ".1%"
+          - name: b
+            format: ".1%"
+          - name: c
+            format: ".1%"
+    """
+    ds = parse_aql(yaml_text).exec()
+    correct_data = [
+        ['10.0%', '20.0%', '30.0%'],
+        ['11.0%', '22.0%', '33.0%'],
+        ['11.1%', '22.2%', '33.3%']
+    ]
+    correct_df = pd.DataFrame(data=correct_data,
+                              index=index,
+                              columns=col_nms)
+    assert ds.data.equals(correct_df)
+
+
+@patch.object(DataSet, 'from_api_call')
+def test_rename_columns(from_api_call):
+    """
+    Test that the AQL Spec can rename the joined DataSet's columns.
+    """
+    index = pd.date_range(start='1/1/2020', periods=3, freq='1D')
+    index.name = get_common_pk_nm(TIME_SERIES, '1D')
+    data = [[1, 2, 3],
+            [11, 22, 33],
+            [111, 222, 333]]
+    col_nms = ['a', 'b', 'c']
+    df = pd.DataFrame(data=data,
+                      index=index,
+                      columns=col_nms)
+    cols = [Col(name=col_nm) for col_nm in col_nms]
+    ds = DataSet(
+        name="test ds",
+        descr="test ds",
+        dtype=TIME_SERIES,
+        stype="1M",
+        cols=cols,
+        df=df
+    )
+    from_api_call.return_value = ds
+    col_renames = {'a': 'Z', 'b': 'Y', 'c': 'X'}
+    yaml_text = """
+    before-queries:
+      freq: 7D
+
+    queries:
+      - id: 987654321
+        cols:
+          - name: a
+            rename: Z
+          - name: b
+            rename: Y
+          - name: c
+            rename: X
+    """
+    ds = parse_aql(yaml_text).exec()
+    actual_col_nms = [col.name for col in ds.cols]
+    expected_cols = list(col_renames.values())
+    assert actual_col_nms == expected_cols
+
+
+@patch.object(DataSet, 'from_api_call')
+def test_downsample_label(from_api_call):
+    """
+    Test that we can adjust which end of the interval will be serve to label
+    the index.
+    """
+    index = pd.date_range(start='1/1/2020', periods=15, freq='1D')
+    index.name = get_common_pk_nm(TIME_SERIES, '1D')
+    data = [1, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 3]
+    df = pd.DataFrame(index=index,
+                      data=data,
+                      columns=['a'])
+    cols = [
+        Col(name='a')
+    ]
+    ds = DataSet(name='test',
+                 descr='test transform from monthly to yearly',
+                 dtype=TIME_SERIES,
+                 stype='1D',
+                 cols=cols,
+                 df=df)
+    from_api_call.return_value = ds
+    yaml_text = """
+    before-queries:
+      freq: 7D
+
+    queries:
+      - id: 987654321
+        cols:
+          - name: a
+            type: Int64
+            resample:
+              func: sum
+              label: right
+              closed: right
+    """
+    ds = parse_aql(yaml_text).exec()
+    index = pd.date_range(start='01/01/2020', periods=3, freq='7D')
+    data = [1, 2, 3]
+    correct_df = pd.DataFrame(index=index,
+                              data=data,
+                              columns=['a'],
+                              dtype='Int64')
+    assert ds.data.equals(correct_df)
+
+
+@patch.object(DataSet, 'from_api_call')
+def test_downsample_closure(from_api_call):
+    """
+    Test that we can adjust which end interval will be closed as we downsample.
+    """
+    index = pd.date_range(start='1/1/2020', periods=15, freq='1D')
+    index.name = get_common_pk_nm(TIME_SERIES, '1D')
+    data = [1, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 3]
+    df = pd.DataFrame(index=index,
+                      data=data,
+                      columns=['a'])
+    cols = [
+        Col(name='a')
+    ]
+    ds = DataSet(name='test',
+                 descr='test transform from monthly to yearly',
+                 dtype=TIME_SERIES,
+                 stype='1D',
+                 cols=cols,
+                 df=df)
+    from_api_call.return_value = ds
+    yaml_text = """
+    before-queries:
+      freq: 7D
+    
+    queries:
+      - id: 987654321
+        cols:
+          - name: a
+            type: Int64
+            resample:
+              func: sum
+              closed: right
+    """
+    ds = parse_aql(yaml_text).exec()
+    index = pd.date_range(start='12/25/2019', periods=3, freq='7D')
+    data = [1, 2, 3]
+    correct_df = pd.DataFrame(index=index,
+                              data=data,
+                              columns=['a'],
+                              dtype='Int64')
+    assert ds.data.equals(correct_df)
+
+
+@patch.object(DataSet, 'from_api_call')
+def test_index_shift(from_api_call):
+    """
+    Test adjusting the index by a timedelta.
+    """
+    index = pd.date_range(start='1/1/2020', periods=3, freq='1D')
+    index.name = get_common_pk_nm(TIME_SERIES, '1D')
+    data = [['1', '2', '3'],
+            ['11', '22', '33'],
+            ['111', '222', '333']]
+    col_nms = ['a', 'b', 'c']
+    df = pd.DataFrame(data=data,
+                      index=index,
+                      columns=col_nms)
+    cols = [
+        Col(name='a'),
+        Col(name='b'),
+        Col(name='c')
+    ]
+    ds = DataSet(name='test',
+                 descr='test transform from monthly to yearly',
+                 dtype=TIME_SERIES,
+                 stype='1D',
+                 cols=cols,
+                 df=df)
+    from_api_call.return_value = ds
+    yaml_text = f"""
+    queries:
+      - id: 987654321
+        index: 
+          shift: 1D
+    """
+    ds = parse_aql(yaml_text).exec()
+    correct_index = pd.date_range(start='1/2/2020', periods=3, freq='1D')
+    correct_data = [['1', '2', '3'],
+                    ['11', '22', '33'],
+                    ['111', '222', '333']]
+    correct_col_nms = ['a', 'b', 'c']
+    correct_df = pd.DataFrame(data=correct_data,
+                              index=correct_index,
+                              columns=correct_col_nms)
+    assert ds.data.equals(correct_df)
+
+
+@patch.object(DataSet, 'from_api_call')
+def test_row_filter(from_api_call):
+    """
+    Test that we can filter rows for the condition where the column equals
+    a specified value.
+    """
+    index = pd.date_range(start='1/1/2020', periods=3, freq='1D')
+    index.name = get_common_pk_nm(TIME_SERIES, '1D')
+    data = [['1', '2', '3'],
+            ['11', '22', '33'],
+            ['111', '222', '333']]
+    col_nms = ['a', 'b', 'c']
+    df = pd.DataFrame(data=data,
+                      index=index,
+                      columns=col_nms)
+    cols = [
+        Col(name='a'),
+        Col(name='b'),
+        Col(name='c')
+    ]
+    ds = DataSet(name='test',
+                 descr='test transform from monthly to yearly',
+                 dtype=TIME_SERIES,
+                 stype='1D',
+                 cols=cols,
+                 df=df)
+    from_api_call.return_value = ds
+    yaml_text = f"""
+    queries:
+      - id: 987654321
+        rows:
+          - "b == '22'"
+    """
+    ds = parse_aql(yaml_text).exec()
+    correct_index = pd.DatetimeIndex(['1/2/2020'])
+    correct_data = [['11', '22', '33']]
+    correct_col_nms = ['a', 'b', 'c']
+    correct_df = pd.DataFrame(data=correct_data,
+                              index=correct_index,
+                              columns=correct_col_nms)
+    assert ds.data.equals(correct_df)
+
+
 # It doesn't work for DataSets with more than one column since moving to AQL
 # executable. This is because we type each column separately then rejoin them.
 # A typed column will lose an entry with untypeable data, but it will come

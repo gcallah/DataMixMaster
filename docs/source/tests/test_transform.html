@@ -30,36 +30,11 @@
 <section>
 <h2 class="section-title" id="header-functions">Functions</h2>
 <dl>
-<dt id="source.tests.test_transform.test_col_formats"><code class="name flex">
-<span>def <span class="ident">test_col_formats</span></span>(<span>)</span>
-</code></dt>
-<dd>
-<div class="desc"><p>Test that the AQL Spec can rename the joined DataSet's columns.</p></div>
-</dd>
-<dt id="source.tests.test_transform.test_diff"><code class="name flex">
-<span>def <span class="ident">test_diff</span></span>(<span>)</span>
-</code></dt>
-<dd>
-<div class="desc"><p>Test adjusting the index by a timedelta.</p></div>
-</dd>
 <dt id="source.tests.test_transform.test_downsample"><code class="name flex">
 <span>def <span class="ident">test_downsample</span></span>(<span>)</span>
 </code></dt>
 <dd>
 <div class="desc"><p>Test that we can downsample a DataSet.</p></div>
-</dd>
-<dt id="source.tests.test_transform.test_downsample_closure"><code class="name flex">
-<span>def <span class="ident">test_downsample_closure</span></span>(<span>)</span>
-</code></dt>
-<dd>
-<div class="desc"><p>Test that we can adjust which end interval will be closed as we downsample.</p></div>
-</dd>
-<dt id="source.tests.test_transform.test_downsample_label"><code class="name flex">
-<span>def <span class="ident">test_downsample_label</span></span>(<span>)</span>
-</code></dt>
-<dd>
-<div class="desc"><p>Test that we can adjust which end of the interval will be serve to label
-the index.</p></div>
 </dd>
 <dt id="source.tests.test_transform.test_format"><code class="name flex">
 <span>def <span class="ident">test_format</span></span>(<span>)</span>
@@ -67,44 +42,17 @@ the index.</p></div>
 <dd>
 <div class="desc"><p>Test format_ds.</p></div>
 </dd>
-<dt id="source.tests.test_transform.test_index_shift"><code class="name flex">
-<span>def <span class="ident">test_index_shift</span></span>(<span>)</span>
-</code></dt>
-<dd>
-<div class="desc"><p>Test adjusting the index by a timedelta.</p></div>
-</dd>
 <dt id="source.tests.test_transform.test_rename_col"><code class="name flex">
 <span>def <span class="ident">test_rename_col</span></span>(<span>)</span>
 </code></dt>
 <dd>
 <div class="desc"><p>Test that we can rename a DataSet's columns.</p></div>
 </dd>
-<dt id="source.tests.test_transform.test_rename_columns"><code class="name flex">
-<span>def <span class="ident">test_rename_columns</span></span>(<span>)</span>
-</code></dt>
-<dd>
-<div class="desc"><p>Test that the AQL Spec can rename the joined DataSet's columns.</p></div>
-</dd>
-<dt id="source.tests.test_transform.test_row_filter"><code class="name flex">
-<span>def <span class="ident">test_row_filter</span></span>(<span>)</span>
-</code></dt>
-<dd>
-<div class="desc"><p>Test that we can filter rows for the condition where the column equals
-a specified value.</p></div>
-</dd>
 <dt id="source.tests.test_transform.test_select_col"><code class="name flex">
 <span>def <span class="ident">test_select_col</span></span>(<span>)</span>
 </code></dt>
 <dd>
 <div class="desc"><p>Test that we can select one column from a DataSet.</p></div>
-</dd>
-<dt id="source.tests.test_transform.test_transform_from_yearly_to_monthly"><code class="name flex">
-<span>def <span class="ident">test_transform_from_yearly_to_monthly</span></span>(<span>)</span>
-</code></dt>
-<dd>
-<div class="desc"><p>Test transforming a yearly dataset that spans two years into
-a monthly dataset. Since we have to choose a upsampling method,
-we extrapolate the values to months by forward filling.</p></div>
 </dd>
 <dt id="source.tests.test_transform.test_type_col"><code class="name flex">
 <span>def <span class="ident">test_type_col</span></span>(<span>)</span>
@@ -150,18 +98,10 @@ unknown filter kind.</p></div>
 </li>
 <li><h3><a href="#header-functions">Functions</a></h3>
 <ul class="">
-<li><code><a title="source.tests.test_transform.test_col_formats" href="#source.tests.test_transform.test_col_formats">test_col_formats</a></code></li>
-<li><code><a title="source.tests.test_transform.test_diff" href="#source.tests.test_transform.test_diff">test_diff</a></code></li>
 <li><code><a title="source.tests.test_transform.test_downsample" href="#source.tests.test_transform.test_downsample">test_downsample</a></code></li>
-<li><code><a title="source.tests.test_transform.test_downsample_closure" href="#source.tests.test_transform.test_downsample_closure">test_downsample_closure</a></code></li>
-<li><code><a title="source.tests.test_transform.test_downsample_label" href="#source.tests.test_transform.test_downsample_label">test_downsample_label</a></code></li>
 <li><code><a title="source.tests.test_transform.test_format" href="#source.tests.test_transform.test_format">test_format</a></code></li>
-<li><code><a title="source.tests.test_transform.test_index_shift" href="#source.tests.test_transform.test_index_shift">test_index_shift</a></code></li>
 <li><code><a title="source.tests.test_transform.test_rename_col" href="#source.tests.test_transform.test_rename_col">test_rename_col</a></code></li>
-<li><code><a title="source.tests.test_transform.test_rename_columns" href="#source.tests.test_transform.test_rename_columns">test_rename_columns</a></code></li>
-<li><code><a title="source.tests.test_transform.test_row_filter" href="#source.tests.test_transform.test_row_filter">test_row_filter</a></code></li>
 <li><code><a title="source.tests.test_transform.test_select_col" href="#source.tests.test_transform.test_select_col">test_select_col</a></code></li>
-<li><code><a title="source.tests.test_transform.test_transform_from_yearly_to_monthly" href="#source.tests.test_transform.test_transform_from_yearly_to_monthly">test_transform_from_yearly_to_monthly</a></code></li>
 <li><code><a title="source.tests.test_transform.test_type_col" href="#source.tests.test_transform.test_type_col">test_type_col</a></code></li>
 <li><code><a title="source.tests.test_transform.test_type_col_some_non_int_data" href="#source.tests.test_transform.test_type_col_some_non_int_data">test_type_col_some_non_int_data</a></code></li>
 <li><code><a title="source.tests.test_transform.test_unknown_filter_kind" href="#source.tests.test_transform.test_unknown_filter_kind">test_unknown_filter_kind</a></code></li>
