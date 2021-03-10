@@ -7,17 +7,6 @@ from typing import List
 import pandas as pd
 
 from source.data_set import DataSet
-from aql.spec import Spec
-
-
-def perform_row_joins(dss: List[DataSet], spec: Spec):
-    """
-    Vertically joins DataSets according to the AQL spec.
-    """
-    for rj in spec.row_joins:
-        dss = join_rows(dss, rj)
-
-    return dss
 
 
 def join_rows(dss: List[DataSet], tags: List[str]) -> List[DataSet]:

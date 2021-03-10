@@ -12,10 +12,10 @@ from source.data_set import DataSet
 from source.join_cols import join_cols
 from source.join_rows import join_rows
 from source.log import log_info
-from source.post_process import retitle
 from source.transform import (
     shift_index, select_rows, select_col, type_ds,
-    resample, format_ds, rename_col, filter_start, post_filter
+    resample, format_ds, rename_col, filter_start, post_filter,
+    retitle
 )
 
 DS = 'DataSet'

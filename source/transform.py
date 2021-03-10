@@ -248,3 +248,13 @@ def post_filter(ds: DataSet, kind: str):
             f"Could not filter DataSet (ds={ds.name})."
         )
     return FILTER_KINDS[kind](ds)
+
+
+def retitle(ds: DataSet,
+            title: str):
+    """
+    Rename the DataSet (if a title is given).
+    """
+    if title:
+        ds.name = title
+    return ds

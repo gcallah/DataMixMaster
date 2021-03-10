@@ -16,7 +16,7 @@ from exceptions.exceptions import (
     UnknownSubprocessError, SubprocessError
 )
 from source.log import log_info, log_error
-from source.post_process import retitle
+from source.transform import retitle
 from source.str_utils import is_true
 
 SOURCE_DIR = os.getenv('SOURCE_DIR', default=Path(__file__).parent.absolute())

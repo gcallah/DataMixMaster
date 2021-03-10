@@ -6,6 +6,7 @@ import warnings
 from pathlib import Path
 from unittest.mock import patch
 
+import numpy as np
 import pandas as pd
 import pytest
 
@@ -18,6 +19,86 @@ from source.tests.decorators import force_external_calls
 
 AQL_DIR = os.getenv("AQL_DIR", default="aql")
 SAMPLES_DIR = "yaml_samples"
+
+
+@patch.object(DataSet, 'from_api_call')
+def test_remove_nan_rows(from_api_call):
+    """
+    Test that we remove the head and tail rows with NaN entries
+    when post-processing.
+    """
+    index = pd.date_range(start='1/1/2020', periods=6, freq='1D')
+    # make entries floats because pandas will convert the columns with NaNs
+    # to floats anyway
+    data = [[1., np.nan, 3.],
+            [11., 22., np.nan],
+            [111., 222., 333.],
+            [1111., 2222., 3333.],
+            [11111., np.nan, 33333.],
+            [np.nan, 222222., 333333.]]
+    col_nms = ['a', 'b', 'c']
+    df = pd.DataFrame(data=data,
+                      index=index,
+                      columns=col_nms)
+    ds = DataSet(
+        name="test ds",
+        descr="test ds",
+        dtype=TIME_SERIES,
+        stype="1M",
+        df=df
+    )
+    from_api_call.return_value = ds
+    yaml_text = """
+    before-queries:
+      freq: 1MS
+
+    queries:
+      - id: 987654321
+
+    post-join:
+      filter: strip_nan
+    """
+    # Spec doesn't ask for anything to be done.
+    # We remove head and tail NaN rows by default.
+    ds = parse_aql(yaml_text).exec()
+    correct_df = df.copy()[2:-2]
+    assert ds.data.equals(correct_df)
+
+
+@patch.object(DataSet, 'from_api_call')
+def test_rename_dataset(from_api_call):
+    """
+    Test that the AQL Spec can rename the joined DataSet's name.
+    """
+    index = pd.date_range(start='1/1/2020', periods=3, freq='1D')
+    data = [[1, 2, 3],
+            [11, 22, 33],
+            [111, 222, 333]]
+    col_nms = ['a', 'b', 'c']
+    df = pd.DataFrame(data=data,
+                      index=index,
+                      columns=col_nms)
+    ds = DataSet(
+        name="my name shouldn't end up being this",
+        descr="test ds",
+        dtype=TIME_SERIES,
+        stype="1M",
+        df=df
+    )
+    from_api_call.return_value = ds
+    title = 'I expect that you call me this.'
+    yaml_text = f"""
+    before-queries:
+      freq: 1MS
+
+    queries:
+      - id: 987654321
+
+    post-join:
+      title: {title}
+    """
+    ds = parse_aql(yaml_text).exec()
+    assert ds.name == title
 
 
 @pytest.mark.skip("Expected behavior for the AQL query needs definition.")

@@ -86,11 +86,24 @@ the index.</p></div>
 <dd>
 <div class="desc"><p>Test that AQL program can join two DataSets w/ no transformation.</p></div>
 </dd>
+<dt id="aql.tests.test_obj.test_remove_nan_rows"><code class="name flex">
+<span>def <span class="ident">test_remove_nan_rows</span></span>(<span>from_api_call)</span>
+</code></dt>
+<dd>
+<div class="desc"><p>Test that we remove the head and tail rows with NaN entries
+when post-processing.</p></div>
+</dd>
 <dt id="aql.tests.test_obj.test_rename_columns"><code class="name flex">
 <span>def <span class="ident">test_rename_columns</span></span>(<span>from_api_call)</span>
 </code></dt>
 <dd>
 <div class="desc"><p>Test that the AQL Spec can rename the joined DataSet's columns.</p></div>
+</dd>
+<dt id="aql.tests.test_obj.test_rename_dataset"><code class="name flex">
+<span>def <span class="ident">test_rename_dataset</span></span>(<span>from_api_call)</span>
+</code></dt>
+<dd>
+<div class="desc"><p>Test that the AQL Spec can rename the joined DataSet's name.</p></div>
 </dd>
 <dt id="aql.tests.test_obj.test_row_filter"><code class="name flex">
 <span>def <span class="ident">test_row_filter</span></span>(<span>from_api_call)</span>
@@ -162,7 +175,9 @@ we extrapolate the values to months by forward filling.</p></div>
 <li><code><a title="aql.tests.test_obj.test_filter_by_start_date" href="#aql.tests.test_obj.test_filter_by_start_date">test_filter_by_start_date</a></code></li>
 <li><code><a title="aql.tests.test_obj.test_index_shift" href="#aql.tests.test_obj.test_index_shift">test_index_shift</a></code></li>
 <li><code><a title="aql.tests.test_obj.test_join_two" href="#aql.tests.test_obj.test_join_two">test_join_two</a></code></li>
+<li><code><a title="aql.tests.test_obj.test_remove_nan_rows" href="#aql.tests.test_obj.test_remove_nan_rows">test_remove_nan_rows</a></code></li>
 <li><code><a title="aql.tests.test_obj.test_rename_columns" href="#aql.tests.test_obj.test_rename_columns">test_rename_columns</a></code></li>
+<li><code><a title="aql.tests.test_obj.test_rename_dataset" href="#aql.tests.test_obj.test_rename_dataset">test_rename_dataset</a></code></li>
 <li><code><a title="aql.tests.test_obj.test_row_filter" href="#aql.tests.test_obj.test_row_filter">test_row_filter</a></code></li>
 <li><code><a title="aql.tests.test_obj.test_row_join" href="#aql.tests.test_obj.test_row_join">test_row_join</a></code></li>
 <li><code><a title="aql.tests.test_obj.test_rows_with_uncastible_data" href="#aql.tests.test_obj.test_rows_with_uncastible_data">test_rows_with_uncastible_data</a></code></li>
