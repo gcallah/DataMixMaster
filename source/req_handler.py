@@ -79,7 +79,7 @@ def subproc_fetch(env) -> DataSet:
 
     log_info(f'Exited subprocess. stdout: {result.stdout}')
     if result.stderr:
-        log_error(f'Exited subprocess. stdout: {result.stderr}')
+        log_error(f'Exited subprocess. stderr: {result.stderr}')
 
     try:
         http_code, content = result.stdout.split(SUB_PROC_RESP_SEP)
