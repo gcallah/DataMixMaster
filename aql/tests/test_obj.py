@@ -15,10 +15,45 @@ from aql.parse import parse_aql, ID
 from source.constants import TIME_SERIES
 from source.data_set import DataSet, Col
 from source.key.name import get_common_pk_nm
+from source.response_parser import HORIZONTAL, VERTICAL
 from source.tests.decorators import force_external_calls
 
 AQL_DIR = os.getenv("AQL_DIR", default="aql")
 SAMPLES_DIR = "yaml_samples"
+
+
+@patch.object(DataSet, 'from_api_call')
+def test_reorient(from_api_call):
+    """
+    Test that we remove the head and tail rows with NaN entries
+    when post-processing.
+    """
+    index = pd.date_range(start='1/1/2020', periods=3, freq='1D')
+    data = [[1, 2, 3],
+            [11, 22, 33],
+            [111, 222, 333]]
+    col_nms = ['a', 'b', 'c']
+    df = pd.DataFrame(data=data,
+                      index=index,
+                      columns=col_nms)
+    ds = DataSet(
+        name="test ds",
+        descr="test ds",
+        dtype=TIME_SERIES,
+        stype="1M",
+        df=df,
+        orientation=HORIZONTAL
+    )
+    from_api_call.return_value = ds
+    yaml_text = """
+    queries:
+      - id: 987654321
+
+    post-join:
+      orient: vertical
+    """
+    ds = parse_aql(yaml_text).exec()
+    assert ds.orientation == VERTICAL
 
 
 @patch.object(DataSet, 'from_api_call')
@@ -58,8 +93,6 @@ def test_remove_nan_rows(from_api_call):
     post-join:
       filter: strip_nan
     """
-    # Spec doesn't ask for anything to be done.
-    # We remove head and tail NaN rows by default.
     ds = parse_aql(yaml_text).exec()
     correct_df = df.copy()[2:-2]
     assert ds.data.equals(correct_df)
@@ -68,7 +101,7 @@ def test_remove_nan_rows(from_api_call):
 @patch.object(DataSet, 'from_api_call')
 def test_rename_dataset(from_api_call):
     """
-    Test that the AQL Spec can rename the joined DataSet's name.
+    Test that the AQL query can rename the joined DataSet's name.
     """
     index = pd.date_range(start='1/1/2020', periods=3, freq='1D')
     data = [[1, 2, 3],
@@ -159,7 +192,7 @@ def test_transform_from_yearly_to_monthly(from_api_call):
 @patch.object(DataSet, 'from_api_call')
 def test_col_formats(from_api_call):
     """
-    Test that the AQL Spec can rename the joined DataSet's columns.
+    Test that the AQL query can format the DataSet's columns.
     """
     index = pd.date_range(start='1/1/2020', periods=3, freq='1D')
     index.name = get_common_pk_nm(TIME_SERIES, '1D')
@@ -209,7 +242,7 @@ def test_col_formats(from_api_call):
 @patch.object(DataSet, 'from_api_call')
 def test_rename_columns(from_api_call):
     """
-    Test that the AQL Spec can rename the joined DataSet's columns.
+    Test that the AQL auery can rename the joined DataSet's columns.
     """
     index = pd.date_range(start='1/1/2020', periods=3, freq='1D')
     index.name = get_common_pk_nm(TIME_SERIES, '1D')
@@ -485,8 +518,8 @@ def test_rows_with_uncastible_data(from_api_call):
 @patch.object(DataSet, 'from_api_call')
 def test_select_columns(from_api_call):
     """
-    Test that the Spec can select columns to keep in the DataSet and exclude
-    the others.
+    Test that the AQL query can select columns to keep in the DataSet
+    and exclude the others.
     """
     index = pd.date_range(start='1/1/2020', periods=3, freq='1D')
     index.name = get_common_pk_nm(TIME_SERIES, '1D')

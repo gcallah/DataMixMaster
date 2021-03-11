@@ -36,6 +36,7 @@ SUBSEQUENT_DATA_ELEMENTS = 'subsequent data elements'
 ORIENTATION = 'orientation'
 HORIZONTAL = 'horizontal'
 VERTICAL = 'vertical'
+DEF_ORIENTATION = HORIZONTAL
 
 
 def extract_df(api_id: str,
@@ -71,6 +72,7 @@ def _orient(df: pd.DataFrame, api: dict):
     """
     Orients a DataSet so that it's vertical.
     """
+    # todo should this be in it's own module next to transform.orient?
     if api.get(ORIENTATION) == HORIZONTAL:
         df = df.T
         # assume that after having transposed the matrix,

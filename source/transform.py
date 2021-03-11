@@ -258,3 +258,11 @@ def retitle(ds: DataSet,
     if title:
         ds.name = title
     return ds
+
+
+def orient(ds: DataSet, orientation: str):
+    """
+    Orient the DataSet.
+    """
+    ds.orientation = orientation
+    return ds

@@ -15,7 +15,7 @@ from source.log import log_info
 from source.transform import (
     shift_index, select_rows, select_col, type_ds,
     resample, format_ds, rename_col, filter_start, post_filter,
-    retitle
+    retitle, orient
 )
 
 DS = 'DataSet'
@@ -413,6 +413,19 @@ class AQLTitle(AQLField):
         """
         # print(f"Changing result DataSet name from {ds.name} to {self.value}")
         return retitle(kwargs[DS], self.value)
+
+
+class AQLOrient(AQLField):
+    """
+    Reorients a DataSet
+    """
+    def exec(self, **kwargs):
+        """
+        Gives the DataSet a new title.
+        """
+        # print(f"Changing DataSet orientation
+        # from {ds.orientation} to {self.value}")
+        return orient(kwargs[DS], self.value)
 
 
 class AQLStart(AQLField):

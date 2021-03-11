@@ -15,7 +15,7 @@ from source.constants import (
 )
 from source.key.make import make_pk
 from source.add_cols import add_cols
-from source.response_parser import extract_df
+from source.response_parser import extract_df, ORIENTATION, DEF_ORIENTATION
 
 # display entire dataframe
 pd.set_option('display.max_rows', None)
@@ -130,7 +130,8 @@ class DataSet(object):
                  our_hdrs: dict = None,
                  api_resp_hdrs: dict = None,
                  cols: List[Col] = None,
-                 df: pd.DataFrame or None = None):
+                 df: pd.DataFrame or None = None,
+                 orientation: str = None):
         self.name = name
         self.descr = descr
         self.tag = tag
@@ -140,6 +141,7 @@ class DataSet(object):
         self.stype = stype
         self.our_hdrs = our_hdrs
         self.api_resp_hdrs = api_resp_hdrs
+        self.orientation = orientation or DEF_ORIENTATION
 
     def __len__(self):
         """
@@ -156,6 +158,7 @@ class DataSet(object):
             f'tag = {self.tag}',
             f'cols = {self.cols}',
             f'data = {self.data}',
+            f'orientation = {self.orientation}',
             f'dtype = {self.dtype}',
             f'stype = {self.stype}',
             f'our_hdrs = {self.our_hdrs}',
@@ -179,6 +182,7 @@ class DataSet(object):
             ret = ret and self.data.equals(other.data)
         ret = ret and self.dtype == other.dtype
         ret = ret and self.stype == other.stype
+        ret = ret and self.orientation == other.orientation
         return ret
 
     def get_col(self, nm: str):
@@ -226,7 +230,8 @@ class DataSet(object):
                    # are lower-cased.
                    api_resp_hdrs=dict(resp.headers.lower_items()),
                    cols=cols,
-                   df=df)
+                   df=df,
+                   orientation=api.get(ORIENTATION))
 
     @classmethod
     def from_json(cls, ds_json: str):
@@ -262,7 +267,8 @@ class DataSet(object):
                    dtype=dtype,
                    stype=stype,
                    cols=cols,
-                   df=df)
+                   df=df,
+                   orientation=ds_json.get(ORIENTATION))
 
     def to_json(self) -> dict:
         """
@@ -281,6 +287,7 @@ class DataSet(object):
             API_RESP_HDRS: self.api_resp_hdrs,
             COLS: self._cols_to_json(),
             DATA: self._data_to_json(),
+            ORIENTATION: self.orientation
         }
 
     def _cols_to_json(self) -> List[dict]:
