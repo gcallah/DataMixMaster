@@ -37,6 +37,6 @@ def _concat(dss: List[DataSet]) -> DataSet:
     return DataSet(
         name=" + ".join(ds.name for ds in dss),
         descr=" + ".join(ds.descr for ds in dss),
-        cols=dss[0].cols,
+        cols=dss[0].cols,  # todo: reduce columns here
         df=pd.concat([ds.data for ds in dss], ignore_index=True)
     )

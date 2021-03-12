@@ -180,7 +180,7 @@ JOIN_SPEC_NM: JOIN_SPEC</p></div>
 <span>def <span class="ident">parse_post_join</span></span>(<span>section: dict) ‑> <a title="aql.obj.AQLDict" href="obj.html#aql.obj.AQLDict">AQLDict</a></span>
 </code></dt>
 <dd>
-<div class="desc"></div>
+<div class="desc"><p>A post-join section is a dict of post-join instructions.</p></div>
 </dd>
 <dt id="aql.parse.parse_post_join_instr"><code class="name flex">
 <span>def <span class="ident">parse_post_join_instr</span></span>(<span>nm, instr)</span>
@@ -206,6 +206,30 @@ JOIN_SPEC_NM: JOIN_SPEC</p></div>
 <dd>
 <div class="desc"><p>An Query Specification is dictionary with one or more of
 SPEC_NAME: SPEC_BODY</p></div>
+</dd>
+<dt id="aql.parse.parse_reduce"><code class="name flex">
+<span>def <span class="ident">parse_reduce</span></span>(<span>section: dict) ‑> <a title="aql.obj.AQLReduce" href="obj.html#aql.obj.AQLReduce">AQLReduce</a></span>
+</code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+<dt id="aql.parse.parse_reduce_func"><code class="name flex">
+<span>def <span class="ident">parse_reduce_func</span></span>(<span>nm: str, instr: str)</span>
+</code></dt>
+<dd>
+<div class="desc"><p>A reduce instruction is a string.</p></div>
+</dd>
+<dt id="aql.parse.parse_reduce_ids"><code class="name flex">
+<span>def <span class="ident">parse_reduce_ids</span></span>(<span>nm: str, instr: List[str])</span>
+</code></dt>
+<dd>
+<div class="desc"><p>Reduce ids are a list of strings.</p></div>
+</dd>
+<dt id="aql.parse.parse_reduce_instr"><code class="name flex">
+<span>def <span class="ident">parse_reduce_instr</span></span>(<span>nm, instr)</span>
+</code></dt>
+<dd>
+<div class="desc"></div>
 </dd>
 <dt id="aql.parse.parse_rename"><code class="name flex">
 <span>def <span class="ident">parse_rename</span></span>(<span>ti: str) ‑> <a title="aql.obj.RenameColTI" href="obj.html#aql.obj.RenameColTI">RenameColTI</a></span>
@@ -326,6 +350,10 @@ SectionName: SectionBody</p></div>
 <li><code><a title="aql.parse.parse_queries" href="#aql.parse.parse_queries">parse_queries</a></code></li>
 <li><code><a title="aql.parse.parse_query_sec" href="#aql.parse.parse_query_sec">parse_query_sec</a></code></li>
 <li><code><a title="aql.parse.parse_query_spec" href="#aql.parse.parse_query_spec">parse_query_spec</a></code></li>
+<li><code><a title="aql.parse.parse_reduce" href="#aql.parse.parse_reduce">parse_reduce</a></code></li>
+<li><code><a title="aql.parse.parse_reduce_func" href="#aql.parse.parse_reduce_func">parse_reduce_func</a></code></li>
+<li><code><a title="aql.parse.parse_reduce_ids" href="#aql.parse.parse_reduce_ids">parse_reduce_ids</a></code></li>
+<li><code><a title="aql.parse.parse_reduce_instr" href="#aql.parse.parse_reduce_instr">parse_reduce_instr</a></code></li>
 <li><code><a title="aql.parse.parse_rename" href="#aql.parse.parse_rename">parse_rename</a></code></li>
 <li><code><a title="aql.parse.parse_resample" href="#aql.parse.parse_resample">parse_resample</a></code></li>
 <li><code><a title="aql.parse.parse_resample_ti" href="#aql.parse.parse_resample_ti">parse_resample_ti</a></code></li>

@@ -15,12 +15,14 @@ from exceptions.exceptions import (
 from source.data_set import DataSet, Col
 
 
-def reduce(dss: List[DataSet], func: str):
+def reduce(dss: List[DataSet], tags: List[str], func: str):
     """
-    Performs an reducing operation across tables resulting in a single DataSet.
+    Performs a reducing operation across tables resulting in a single DataSet.
     """
     _validate(dss)
-    return functools.reduce(_reduce2(func), dss)
+    rd_dss, dss = _split(dss, tags)
+    dss.append(functools.reduce(_reduce2(func), rd_dss))
+    return dss
 
 
 def _validate(data_sets: List[DataSet]):
@@ -37,6 +39,16 @@ def _validate(data_sets: List[DataSet]):
         names = [ds.name for ds in data_sets]
         raise STypeMismatchError(f"Could not join DataSets {names} due to "
                                  f"mismatch in stypes.")
+
+
+def _split(dss: List[DataSet],
+           tags: List[str]) -> (List[DataSet], List[DataSet]):
+    """
+    Takes a list of DataSets. Sorts them into two lists: the left list contains
+    those with tags in the tags parameter.
+    """
+    return ([ds for ds in dss if ds.tag in tags],
+            [ds for ds in dss if ds.tag not in tags])
 
 
 def _reduce2(func):
@@ -91,10 +103,10 @@ def _dedup_group(group: List[Col]) -> Col:
     """
     Deduplicates a list of columns with the same name.
     """
-    return functools.reduce(lambda x, y: _dedup_two(x, y), group)
+    return functools.reduce(lambda x, y: _dedup2(x, y), group)
 
 
-def _dedup_two(x: Col, y: Col) -> Col:
+def _dedup2(x: Col, y: Col) -> Col:
     """
     Deduplicates a two of columns with the same name.
     """

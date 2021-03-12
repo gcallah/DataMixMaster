@@ -28,7 +28,7 @@ def test_reduce_mismatched_dtypes():
                   descr='ds2',
                   dtype=GEOGRAPHIC)
     with pytest.raises(DTypeMismatchError):
-        reduce([ds1, ds2], ADD)
+        reduce([ds1, ds2], ['1', '2'], ADD)
 
 
 def test_reduce_mismatched_stypes():
@@ -38,14 +38,16 @@ def test_reduce_mismatched_stypes():
     """
     ds1 = DataSet(name='ds1',
                   descr='ds1',
+                  tag='1',
                   dtype=TIME_SERIES,
                   stype='1D')
-    ds3 = DataSet(name='ds3',
-                  descr='ds3',
+    ds3 = DataSet(name='ds2',
+                  descr='ds2',
+                  tag='2',
                   dtype=TIME_SERIES,
                   stype='2D')
     with pytest.raises(STypeMismatchError):
-        reduce([ds1, ds3], ADD)
+        reduce([ds1, ds3], ['1', '2'], ADD)
 
 
 def test_reduce():
@@ -87,8 +89,7 @@ def test_reduce():
                                             freq='2D'),
                         columns=col_nms)
     )
-    ds = reduce([ds1, ds2], func=ADD)
-    # TODO: get the return to be int here
+    ds = reduce([ds1, ds2], tags=['1', '2'], func=ADD)[0]
     correct_ds = DataSet(
         name='ds1 + ds2',
         descr='ds1 + ds2',

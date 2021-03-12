@@ -23,12 +23,85 @@ SAMPLES_DIR = "yaml_samples"
 
 
 @patch.object(DataSet, 'from_api_call')
+def test_reduce(from_api_call):
+    index = pd.date_range(start='1/1/2020', periods=3, freq='1M')
+    index.name = get_common_pk_nm(TIME_SERIES, '1M')
+    data = [[1, 2, 3],
+            [11, 22, 33],
+            [111, 222, 333]]
+    col_nms = ['a', 'b', 'c']
+    df = pd.DataFrame(data=data,
+                      index=index,
+                      columns=col_nms)
+    ds1 = DataSet(
+        name="test ds",
+        descr="test ds",
+        tag="987654321",
+        dtype=TIME_SERIES,
+        stype="1M",
+        cols=[Col(name='a'), Col(name='b'), Col(name='c')],
+        df=df
+    )
+    index2 = pd.date_range(start='1/1/2020', periods=3, freq='1M')
+    index2.name = get_common_pk_nm(TIME_SERIES, '1M')
+    data2 = [[1, 2, 3],
+             [11, 22, 33],
+             [111, 222, 333]]
+    col_nms2 = ['a', 'b', 'c']
+    df2 = pd.DataFrame(data=data2,
+                       index=index2,
+                       columns=col_nms2)
+    ds2 = DataSet(
+        name="test ds",
+        descr="test ds",
+        tag="123456789",
+        dtype=TIME_SERIES,
+        stype="1M",
+        cols=[Col(name='a'), Col(name='b'), Col(name='c')],
+        df=df2
+    )
+    from_api_call.side_effect = [
+        ds1,
+        ds2
+    ]
+    yaml_text = """
+    queries:
+      - id: 987654321
+      - id: 123456789
+
+    reduce:
+      ids: [987654321, 123456789]
+      func: add
+    """
+    res_ds = parse_aql(yaml_text).exec()
+    crt_index = pd.date_range(start='1/1/2020', periods=3, freq='1M')
+    crt_index.name = get_common_pk_nm(TIME_SERIES, '1M')
+    crt_data = [[2, 4, 6],
+                [22, 44, 66],
+                [222, 444, 666]]
+    crt_col_nms = ['a', 'b', 'c']
+    crt_df = pd.DataFrame(data=crt_data,
+                          index=crt_index,
+                          columns=crt_col_nms)
+    crt_ds = DataSet(
+        name="test ds + test ds",
+        descr="test ds + test ds",
+        tag="987654321",
+        dtype=TIME_SERIES,
+        stype="1M",
+        cols=[Col(name='a'), Col(name='b'), Col(name='c')],
+        df=crt_df
+    )
+    assert res_ds == crt_ds
+
+
+@patch.object(DataSet, 'from_api_call')
 def test_reorient(from_api_call):
     """
     Test that we remove the head and tail rows with NaN entries
     when post-processing.
     """
-    index = pd.date_range(start='1/1/2020', periods=3, freq='1D')
+    index = pd.date_range(start='1/1/2020', periods=3, freq='1M')
     data = [[1, 2, 3],
             [11, 22, 33],
             [111, 222, 333]]
@@ -62,7 +135,7 @@ def test_remove_nan_rows(from_api_call):
     Test that we remove the head and tail rows with NaN entries
     when post-processing.
     """
-    index = pd.date_range(start='1/1/2020', periods=6, freq='1D')
+    index = pd.date_range(start='1/1/2020', periods=6, freq='1M')
     # make entries floats because pandas will convert the columns with NaNs
     # to floats anyway
     data = [[1., np.nan, 3.],
@@ -103,7 +176,7 @@ def test_rename_dataset(from_api_call):
     """
     Test that the AQL query can rename the joined DataSet's name.
     """
-    index = pd.date_range(start='1/1/2020', periods=3, freq='1D')
+    index = pd.date_range(start='1/1/2020', periods=3, freq='1M')
     data = [[1, 2, 3],
             [11, 22, 33],
             [111, 222, 333]]
@@ -882,4 +955,3 @@ def test_row_join(from_api_call):
     )
 
     assert ds == correct_ds
-

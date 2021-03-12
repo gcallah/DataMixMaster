@@ -12,6 +12,7 @@ from source.data_set import DataSet
 from source.join_cols import join_cols
 from source.join_rows import join_rows
 from source.log import log_info
+from source.reduce import reduce
 from source.transform import (
     shift_index, select_rows, select_col, type_ds,
     resample, format_ds, rename_col, filter_start, post_filter,
@@ -159,6 +160,7 @@ class AQLProg(OrderedAQLDict):
     def exec(self) -> DataSet:
         kwargs = dict()
         for k in self.order:
+            # print(f'step {k} {kwargs=}')
             kwargs.update(self.dct[k].exec(**kwargs))
         return kwargs.get(DS)
 
@@ -353,6 +355,18 @@ class RenameColTI(AQLField):
         ds = kwargs[DS]
         # print(f"Rename DataSet col {ds.cols[0].name} to {self.value}")
         return rename_col(kwargs[DS], ds.cols[0].name, self.value)
+
+
+class AQLReduce(AQLDict):
+    """
+    Holds reduce instructions
+    """
+    def exec(self, **kwargs):
+        from aql.parse import IDS, REDUCE_FUNC
+        # print("Exec'ing reduce")
+        kwargs.update({k: v.exec(**kwargs) for k, v in self.dct.items()})
+        kwargs[DSS] = reduce(kwargs[DSS], kwargs[IDS], kwargs[REDUCE_FUNC])
+        return kwargs
 
 
 class AQLJoin(OrderedAQLDict):
