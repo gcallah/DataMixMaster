@@ -5,6 +5,7 @@ Contains methods for reducing DataSets.
 
 import functools
 
+from itertools import groupby
 from typing import List
 
 from exceptions.exceptions import DTypeMismatchError, STypeMismatchError
@@ -45,7 +46,7 @@ def _reduce2(func):
             descr=" + ".join([ds1.descr, ds2.descr]),
             dtype=ds1.dtype,
             stype=ds1.stype,
-            cols=merge_cols(ds1.cols + ds2.cols),
+            cols=reduce_cols(ds1.cols + ds2.cols),
             df=REDUCE_FUNC[func](ds1, ds2)
         )
     return inner
@@ -64,10 +65,39 @@ REDUCE_FUNC = {
 }
 
 
-def merge_cols(cols: List[Col]):
+def reduce_cols(cols: List[Col]) -> List[Col]:
     """
     Deduplicates columns with the same name.
-    TODO: handle columns with the same name,
-     but different type (should probably error), footnotes, etc.
+
+    For columns with the same name, but with different footnotes, there will be
+    a single result column of that name and all unique footnotes will be
+    preserved.
     """
-    return list(set(cols))
+    return [_dedup_group(g) for g in _group_cols_by_nm(cols)]
+
+
+def _group_cols_by_nm(cols: List[Col]) -> List[List[Col]]:
+    """
+    Groups columns by name into a list of lists.
+    """
+    cols = sorted(cols, key=lambda col: col.name)
+    return [list(g) for k, g in groupby(cols, key=lambda col: col.name)]
+
+
+def _dedup_group(group: List[Col]) -> Col:
+    """
+    Deduplicates a list of columns with the same name.
+    """
+    return functools.reduce(lambda x, y: _dedup_two(x, y), group)
+
+
+def _dedup_two(x: Col, y: Col) -> Col:
+    """
+    Deduplicates a two of columns with the same name.
+    """
+    for k in {**x.footnotes, **y.footnotes}:
+        vals = filter(lambda v: v is not None,
+                      [x.footnotes.get(k), y.footnotes.get(k)])
+        val = " + ".join(vals)
+        x.footnotes[k] = val
+    return x

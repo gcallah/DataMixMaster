@@ -7,9 +7,9 @@ import pytest
 
 from exceptions.exceptions import DTypeMismatchError, STypeMismatchError
 from source.constants import TIME_SERIES, GEOGRAPHIC
-from source.data_set import DataSet, Col
+from source.data_set import DataSet, Col, SOURCE, DATA_DESCR
 from source.key.name import get_common_pk_nm
-from source.reduce import reduce, ADD
+from source.reduce import reduce, ADD, reduce_cols
 
 
 def test_reduce_mismatched_dtypes():
@@ -99,3 +99,21 @@ def test_reduce():
                         columns=col_nms)
     )
     assert ds == correct_ds
+
+
+def test_merge_cols():
+    """
+    Tests that we can merge columns so that columns with the same name are
+    de-duplicated and their footnotes are merged.
+    """
+    cols = [
+        Col(name='a', footnotes={SOURCE: 'source 1'}),
+        Col(name='b', footnotes={SOURCE: 'source 2'}),
+        Col(name='a', footnotes={SOURCE: 'source 3'}),
+        Col(name='a'),
+        Col(name='b', footnotes={DATA_DESCR: 'descr 1'})
+    ]
+    assert reduce_cols(cols) == [
+        Col(name='a', footnotes={SOURCE: 'source 1 + source 3'}),
+        Col(name='b', footnotes={SOURCE: 'source 2', DATA_DESCR: 'descr 1'}),
+    ]

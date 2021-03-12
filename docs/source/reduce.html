@@ -31,19 +31,20 @@
 <section>
 <h2 class="section-title" id="header-functions">Functions</h2>
 <dl>
-<dt id="source.reduce.merge_cols"><code class="name flex">
-<span>def <span class="ident">merge_cols</span></span>(<span>cols: List[<a title="source.data_set.Col" href="data_set.html#source.data_set.Col">Col</a>])</span>
-</code></dt>
-<dd>
-<div class="desc"><p>Deduplicates columns with the same name.
-TODO: handle columns with the same name,
-but different type (should probably error), footnotes, etc.</p></div>
-</dd>
 <dt id="source.reduce.reduce"><code class="name flex">
 <span>def <span class="ident">reduce</span></span>(<span>dss: List[<a title="source.data_set.DataSet" href="data_set.html#source.data_set.DataSet">DataSet</a>], func: str)</span>
 </code></dt>
 <dd>
 <div class="desc"><p>Performs an reducing operation across tables resulting in a single DataSet.</p></div>
+</dd>
+<dt id="source.reduce.reduce_cols"><code class="name flex">
+<span>def <span class="ident">reduce_cols</span></span>(<span>cols: List[<a title="source.data_set.Col" href="data_set.html#source.data_set.Col">Col</a>]) ‑> List[<a title="source.data_set.Col" href="data_set.html#source.data_set.Col">Col</a>]</span>
+</code></dt>
+<dd>
+<div class="desc"><p>Deduplicates columns with the same name.</p>
+<p>For columns with the same name, but with different footnotes, there will be
+a single result column of that name and all unique footnotes will be
+preserved.</p></div>
 </dd>
 </dl>
 </section>
@@ -63,8 +64,8 @@ but different type (should probably error), footnotes, etc.</p></div>
 </li>
 <li><h3><a href="#header-functions">Functions</a></h3>
 <ul class="">
-<li><code><a title="source.reduce.merge_cols" href="#source.reduce.merge_cols">merge_cols</a></code></li>
 <li><code><a title="source.reduce.reduce" href="#source.reduce.reduce">reduce</a></code></li>
+<li><code><a title="source.reduce.reduce_cols" href="#source.reduce.reduce_cols">reduce_cols</a></code></li>
 </ul>
 </li>
 </ul>
