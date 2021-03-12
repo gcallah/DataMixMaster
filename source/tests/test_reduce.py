@@ -5,7 +5,10 @@ Tests reduce.py
 import pandas as pd
 import pytest
 
-from exceptions.exceptions import DTypeMismatchError, STypeMismatchError
+from exceptions.exceptions import (
+    DTypeMismatchError, STypeMismatchError,
+    BadQueryError
+)
 from source.constants import TIME_SERIES, GEOGRAPHIC
 from source.data_set import DataSet, Col, SOURCE, DATA_DESCR
 from source.key.name import get_common_pk_nm
@@ -101,9 +104,9 @@ def test_reduce():
     assert ds == correct_ds
 
 
-def test_merge_cols():
+def test_reduce_cols():
     """
-    Tests that we can merge columns so that columns with the same name are
+    Tests that we can reduce columns so that columns with the same name are
     de-duplicated and their footnotes are merged.
     """
     cols = [
@@ -117,3 +120,17 @@ def test_merge_cols():
         Col(name='a', footnotes={SOURCE: 'source 1 + source 3'}),
         Col(name='b', footnotes={SOURCE: 'source 2', DATA_DESCR: 'descr 1'}),
     ]
+
+
+def test_reduce_cols_diff_type():
+    """
+    Tests that reducing columns of different type throws an error.
+    TODO: make pythonic automatic typecasting possible for some types
+      (e.g.) float + int == float
+    """
+    cols = [
+        Col(name='a', type_='int64'),
+        Col(name='a', type_='float64')
+    ]
+    with pytest.raises(BadQueryError):
+        reduce_cols(cols)

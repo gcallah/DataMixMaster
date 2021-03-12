@@ -31,19 +31,27 @@
 <section>
 <h2 class="section-title" id="header-functions">Functions</h2>
 <dl>
-<dt id="source.tests.test_reduce.test_merge_cols"><code class="name flex">
-<span>def <span class="ident">test_merge_cols</span></span>(<span>)</span>
-</code></dt>
-<dd>
-<div class="desc"><p>Tests that we can merge columns so that columns with the same name are
-de-duplicated and their footnotes are merged.</p></div>
-</dd>
 <dt id="source.tests.test_reduce.test_reduce"><code class="name flex">
 <span>def <span class="ident">test_reduce</span></span>(<span>)</span>
 </code></dt>
 <dd>
 <div class="desc"><p>Tests that we can take several DataSets, group rows from each DataSet on a
 key, and perform a reduce operation on each group</p></div>
+</dd>
+<dt id="source.tests.test_reduce.test_reduce_cols"><code class="name flex">
+<span>def <span class="ident">test_reduce_cols</span></span>(<span>)</span>
+</code></dt>
+<dd>
+<div class="desc"><p>Tests that we can reduce columns so that columns with the same name are
+de-duplicated and their footnotes are merged.</p></div>
+</dd>
+<dt id="source.tests.test_reduce.test_reduce_cols_diff_type"><code class="name flex">
+<span>def <span class="ident">test_reduce_cols_diff_type</span></span>(<span>)</span>
+</code></dt>
+<dd>
+<div class="desc"><p>Tests that reducing columns of different type throws an error.
+TODO: make pythonic automatic typecasting possible for some types
+(e.g.) float + int == float</p></div>
 </dd>
 <dt id="source.tests.test_reduce.test_reduce_mismatched_dtypes"><code class="name flex">
 <span>def <span class="ident">test_reduce_mismatched_dtypes</span></span>(<span>)</span>
@@ -77,8 +85,9 @@ stypes.</p></div>
 </li>
 <li><h3><a href="#header-functions">Functions</a></h3>
 <ul class="">
-<li><code><a title="source.tests.test_reduce.test_merge_cols" href="#source.tests.test_reduce.test_merge_cols">test_merge_cols</a></code></li>
 <li><code><a title="source.tests.test_reduce.test_reduce" href="#source.tests.test_reduce.test_reduce">test_reduce</a></code></li>
+<li><code><a title="source.tests.test_reduce.test_reduce_cols" href="#source.tests.test_reduce.test_reduce_cols">test_reduce_cols</a></code></li>
+<li><code><a title="source.tests.test_reduce.test_reduce_cols_diff_type" href="#source.tests.test_reduce.test_reduce_cols_diff_type">test_reduce_cols_diff_type</a></code></li>
 <li><code><a title="source.tests.test_reduce.test_reduce_mismatched_dtypes" href="#source.tests.test_reduce.test_reduce_mismatched_dtypes">test_reduce_mismatched_dtypes</a></code></li>
 <li><code><a title="source.tests.test_reduce.test_reduce_mismatched_stypes" href="#source.tests.test_reduce.test_reduce_mismatched_stypes">test_reduce_mismatched_stypes</a></code></li>
 </ul>

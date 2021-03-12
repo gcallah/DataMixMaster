@@ -8,7 +8,10 @@ import functools
 from itertools import groupby
 from typing import List
 
-from exceptions.exceptions import DTypeMismatchError, STypeMismatchError
+from exceptions.exceptions import (
+    DTypeMismatchError, STypeMismatchError,
+    BadQueryError
+)
 from source.data_set import DataSet, Col
 
 
@@ -95,6 +98,9 @@ def _dedup_two(x: Col, y: Col) -> Col:
     """
     Deduplicates a two of columns with the same name.
     """
+    if x.type_ != y.type_:
+        raise BadQueryError(f"Columns named {x.name} can't be reduced:"
+                            f"incompatible data types {x.type_} and {y.type_}")
     for k in {**x.footnotes, **y.footnotes}:
         vals = filter(lambda v: v is not None,
                       [x.footnotes.get(k), y.footnotes.get(k)])
