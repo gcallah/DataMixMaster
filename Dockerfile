@@ -4,11 +4,11 @@ FROM python:3.8
 
 RUN apt-get update && apt-get install -y vim
 
-COPY requirements/prod.txt /requirements/
-COPY requirements/dev.txt /requirements/
+COPY requirements/requirements.txt /requirements/requirements.txt
+COPY requirements/requirements-dev.txt /requirements/requirements-dev.txt
 
 RUN pip install --upgrade pip
-RUN pip install -r --upgrade requirements/dev.txt
+RUN pip install --upgrade -r /requirements/requirements-dev.txt
 
 ENV project APIMixMaster
 ENV PYTHONPATH "/home/${project}:${PYTHONPATH}"

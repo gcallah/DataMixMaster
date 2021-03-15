@@ -9,7 +9,7 @@ addons:
 install:
     - sudo apt-get update
     - sudo apt-get install sshpass
-    - pip install -r requirements/dev.txt
+    - pip install -r requirements/requirements-dev.txt
 
 env:
     - PYTHONPATH=/home/travis/build/gcallah/APIMixMaster:$(pwd)

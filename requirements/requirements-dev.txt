@@ -1,4 +1,4 @@
--r prod.txt
+-r requirements.txt
 flake8
 pytest
 pytest-cov

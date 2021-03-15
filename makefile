@@ -44,9 +44,9 @@ $(PTML_DIR)/%.ptml: $(MD_DIR)/%.md
 ptml: $(PTMLFILES)
 
 dev_env: FORCE
-	pip3 install --user -r $(REQ_DIR)/dev.txt
+	pip3 install --user -r $(REQ_DIR)/requirements-dev.txt
 
-dev_container: Dockerfile  $(REQ_DIR)/dev.txt
+dev_container: Dockerfile  $(REQ_DIR)/requirements-dev.txt
 	docker build -t apimm-dev $(PROJ_DIR)
 
 tests: $(PYTHONFILES)
