@@ -60,7 +60,6 @@ def call(api_id: Union[str, int]) -> Tuple[dict, Response]:
         The API call's response.
     """
     api = get_api(api_id)
-
     return api, _req(api)
 
 
@@ -79,9 +78,7 @@ def get_api(api_id: Union[str, int]) -> dict:
         The API object from the DB.
     """
     api = get_APIs().get(str(api_id))
-
     _validate_API(api, api_id)
-
     return api
 
 
@@ -94,7 +91,6 @@ def _req(api) -> Response:
     """
     if is_true(get_prop(MOCK_REQ, "False")):
         return custom_resp(MOCK_RESP_DATA)
-
     return requests.request(
         method=api.get(METHOD, GET),
         url=_bld_url(api),
@@ -108,7 +104,6 @@ def _validate_API(api: dict, api_id: str):
     """
     if not api:
         raise APINotFoundError(f"No API found with id = {api_id}.")
-
     if not api[ACTIVE]:
         raise InactiveAPIError(f"API (id = {api_id}) is not active.")
 
@@ -128,17 +123,13 @@ def _bld_url(api: dict) -> str:
         The URL to be called, complete with query string.
     """
     _sub_var_params(api)
-
     params = api.get(PARAMS, None)
     url = api[URL]
-
     if not params:
         return url
-
     url += '?'
     for k, v in params.items():
         url += f'&{k}={v}'
-
     return url
 
 
@@ -151,5 +142,4 @@ def _sub_var_params(api: dict):
         val = get_prop(key, default)
         if PARAMS not in api:
             api[PARAMS] = dict()
-
         api[PARAMS][key] = val
