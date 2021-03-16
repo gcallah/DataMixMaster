@@ -160,9 +160,14 @@ def _downsample(ds: DataSet,
     return ds
 
 
-def _upsample(ds, freq, func) -> DataSet:
+def _upsample(ds: DataSet, freq: str, func: str) -> DataSet:
+    """
+    Convert a DataSet with lower sampling freq. to higher sampling freq.
+    """
     if 'ffill' == func:
-        ds.data.resample(freq).ffill()
+        ds.data = ds.data.to_period(freq=ds.stype)
+        ds.data = ds.data.resample(freq).ffill()
+        ds.data.index = ds.data.index.to_timestamp()
     return ds
 
 

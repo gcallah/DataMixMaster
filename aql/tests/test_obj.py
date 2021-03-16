@@ -207,16 +207,18 @@ def test_rename_dataset(from_api_call):
     assert ds.name == title
 
 
-@pytest.mark.skip("Expected behavior for the AQL query needs definition.")
 @patch.object(DataSet, 'from_api_call')
 def test_transform_from_yearly_to_monthly(from_api_call):
     """
     Test transforming a yearly dataset that spans two years into
     a monthly dataset. Since we have to choose a upsampling method,
     we extrapolate the values to months by forward filling.
+
+    # TODO: Start-Of-Month frequencies (e.g. '1YS') cause errors with
+        upsampling. Need to fix.
     """
     index = pd.date_range(
-        start='1/1/2020', periods=2, freq='1YS'
+        start='1/1/2020', periods=2, freq='1Y'
     )
     data = [1, 2]
     col_nms = ['val']
@@ -229,14 +231,13 @@ def test_transform_from_yearly_to_monthly(from_api_call):
     ds = DataSet(name='test',
                  descr='test transform from yearly to monthly',
                  dtype=TIME_SERIES,
-                 stype='1YS',
+                 stype='1Y',
                  cols=cols,
                  df=df)
     from_api_call.return_value = ds
     yaml_text = """
     before-queries:
-      freq: 1MS
-
+      freq: 1M
     queries:
       - id: 987654321
         cols:
@@ -244,7 +245,6 @@ def test_transform_from_yearly_to_monthly(from_api_call):
             type: float64
             resample:
               func: ffill
-            format: ".1%"
     """
     ds = parse_aql(yaml_text).exec()
     correct_index = pd.date_range(
