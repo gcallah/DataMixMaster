@@ -34,15 +34,11 @@ def handle_fetch_req(request: Request):
     Handle requests for /fetch_data.
     """
     args = _get_args(request)
-
     env = _get_subproc_env(args.get(API_IDS),
                            args.get(SPEC_FILE_NM),
                            args.get(SPEC_STR))
-
     ds = subproc_fetch(env)
-
     ds = retitle(ds, args.get(TITLE))
-
     return _fmt_ds_resp(ds,
                         fmt=args.get(FMT, 'json'),
                         page=is_true(args.get(PAGE, 'true')))
@@ -57,13 +53,10 @@ def _get_args(request) -> dict:
     """
     if request.method == 'GET':
         args = request.args.to_dict()
-
     elif request.method == 'POST':
         args = request.json
-
     else:
         raise MethodNotAllowedError(f"Method {request.method} not allowed.")
-
     return args
 
 
@@ -76,19 +69,15 @@ def subproc_fetch(env) -> DataSet:
                             stdout=subprocess.PIPE,
                             env=env,
                             text=True)
-
     log_info(f'Exited subprocess. stdout: {result.stdout}')
     if result.stderr:
         log_error(f'Exited subprocess. stderr: {result.stderr}')
-
     try:
         http_code, content = result.stdout.split(SUB_PROC_RESP_SEP)
     except ValueError:
         raise UnknownSubprocessError(result.stderr)
-
     if int(http_code) != OK:
         raise SubprocessError(http_code, content)
-
     return DataSet.from_json(content)
 
 
@@ -96,19 +85,14 @@ def _get_subproc_env(api_ids=None, spec_file_nm=None, spec_str=None):
     """
     Returns dict with env for subprocess to run on.
     """
-
     env = os.environ.copy()
     if api_ids is not None:
         env['API_IDS'] = str(api_ids)
-
     if spec_file_nm is not None:
         env['SPEC_FILE_NM'] = str(spec_file_nm)
-
     if spec_str is not None:
         env['SPEC_STR'] = spec_str
-
     env['PYTHONPATH'] = ':'.join(sys.path)
-
     return env
 
 
@@ -121,9 +105,7 @@ def _fmt_ds_resp(ds: DataSet,
     f_ds = convert(ds=ds,
                    fmt=fmt,
                    page=page)
-
     resp = make_response(f_ds)
-
     try:
         return RESP_META[fmt](resp, ds)
     except KeyError:

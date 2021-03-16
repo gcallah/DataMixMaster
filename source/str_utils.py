@@ -19,7 +19,6 @@ def is_true(s: Optional[str]) -> bool:
     """
     if not s:
         return False
-
     return s.lower() == 'true'
 
 

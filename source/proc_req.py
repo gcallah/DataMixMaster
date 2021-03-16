@@ -16,35 +16,35 @@ from exceptions.exceptions import (
     ExceptionWithCodeAndMsg,
     FileNotFoundErrorWithMsg  # noqa
 )
+from source.data_set import DataSet
 
 AQL_DIR = os.getenv("AQL_DIR", default="../queries")
 
 
 def main():
     try:
-        pa = PropArgs.create_props('props', prop_dict=_env_to_prop_dict())
-        kwargs = _pa_to_kwargs(pa)
-
-        api_ids = kwargs.get('API_IDS')
-
-        query_str = _get_query_str(
-            api_ids=api_ids.split(',') if api_ids else None,
-            spec_file_nm=kwargs.get('SPEC_FILE_NM'),
-            spec_str=kwargs.get('SPEC_STR')
-        )
-
-        aql = parse_aql(query_str, **kwargs)
-        ds = aql.exec()
-
+        ds = _fetch_ds()
     except ExceptionWithCodeAndMsg as ex:
         http_code = ex.http_code
         payload = ex.message
-
     else:
         http_code = OK
         payload = json.dumps(ds.to_json())
-
     print(f'{http_code}{SUB_PROC_RESP_SEP}{payload}')
+
+
+def _fetch_ds() -> DataSet:
+    pa = PropArgs.create_props('props', prop_dict=_env_to_prop_dict())
+    kwargs = _pa_to_kwargs(pa)
+    api_ids = kwargs.get('API_IDS')
+    query_str = _get_query_str(
+        api_ids=api_ids.split(',') if api_ids else None,
+        spec_file_nm=kwargs.get('SPEC_FILE_NM'),
+        spec_str=kwargs.get('SPEC_STR')
+    )
+    aql = parse_aql(query_str, **kwargs)
+    ds = aql.exec()
+    return ds
 
 
 def _get_query_str(api_ids: List[str] = None,
