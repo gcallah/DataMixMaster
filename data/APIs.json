@@ -744,20 +744,20 @@
         "url": "https://raw.githubusercontent.com/OpportunityInsights/EconomicTracker/main/data/Burning%20Glass%20-%20State%20-%20Weekly.csv",
         "key_type": 3,
         "pk_tokens":
-        {
-            "year": {
+        [
+            {
                 "col": "year",
                 "fmt": "%Y"
             },
-            "month": {
+            {
                 "col": "month",
                 "fmt": "%m"
             },
-            "day": {
+            {
                 "col": "day_endofweek",
                 "fmt": "%d"
             }
-        }
+        ]
     },
     "40":
     {

@@ -79,7 +79,6 @@ def _type_index(dtype, stype, df):
         fmt = TYPE_TO_DATE_FORMAT[dtype, stype[1:]]
         df.index = df.index.strftime(fmt)
         df.index = pd.to_datetime(df.index)
-
     return df
 
 
