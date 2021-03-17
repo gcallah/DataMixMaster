@@ -4,6 +4,7 @@ This file is for setting the primary key for time series DataSets where the
 primary key is distributed among two or more columns.
 """
 import pandas as pd
+import time
 
 from datetime import datetime
 
@@ -21,21 +22,23 @@ FMT_DATE_PART = {
     "%d": DAY
 }
 
+ISO_DATE_FMT = '%Y-%m-%d'
+
 
 def multi_col_date(api: dict, df: pd.DataFrame) -> pd.DataFrame:
     """
     Sets DataFrame index for Time Series DataSets where the index is spread
     over multiple columns.
     """
-    tokens = api.get(PK_TOKENS)
+    pk_toks = api.get(PK_TOKENS)
     dt = pd.to_datetime(
-        _dt_str(df, tokens),
-        format='%Y-%m-%d'
+        _dt_str(df, pk_toks),
+        format=ISO_DATE_FMT
     )
     return df.set_index(dt)
 
 
-def _dt_str(df: pd.DataFrame, tokens: dict) -> str:
+def _dt_str(df: pd.DataFrame, pk_toks: dict) -> str:
     """
     Extract a string column that will serve as the DataFrame's index.
 
@@ -43,11 +46,56 @@ def _dt_str(df: pd.DataFrame, tokens: dict) -> str:
     We return the column in the ISO standard format for datetimes.
     """
     date_parts = {}
-    for token in tokens:
-        _extract_date_parts(df, token, date_parts)
+    for pk_tok in pk_toks:
+        for dp in _dps(pk_tok):
+            date_parts[dp] = _extract_date_part(
+                df, pk_tok[COL], pk_tok[FMT], dp
+            )
     return date_parts[YEAR] + '-' + date_parts[MONTH] + '-' + date_parts[DAY]
 
 
-def _extract_date_parts(df: pd.DataFrame, token: dict, date_parts: dict):
-    date_part = FMT_DATE_PART[token[FMT]]
-    date_parts[date_part] = df[token[COL]].apply(str)
+def _dps(pk_tok) -> list:
+    """
+    Return list of date parts in this pk token.
+    """
+    return [FMT_DATE_PART[fmt] for fmt in FMT_DATE_PART if fmt in pk_tok[FMT]]
+
+
+def _extract_date_part(df: pd.DataFrame,
+                       col_nm: str,
+                       fmt: str,
+                       date_part: str):
+    """
+    Extract date part from DataFrame.
+    """
+    return df[col_nm].apply(
+        lambda x: STRP[date_part](x, fmt)
+    )
+
+
+def _strpyear(x: str, fmt: str):
+    """
+    Get year from string.
+    """
+    return str(time.strptime(str(x), fmt).tm_year).zfill(4)
+
+
+def _strpmonth(x: str, fmt: str):
+    """
+    Get month from string.
+    """
+    return str(time.strptime(str(x), fmt).tm_mon).zfill(2)
+
+
+def _strpday(x: str, fmt: str):
+    """
+    Get day from string.
+    """
+    return str(time.strptime(str(x), fmt).tm_mday).zfill(2)
+
+
+STRP = {
+    YEAR: _strpyear,
+    MONTH: _strpmonth,
+    DAY: _strpday
+}
