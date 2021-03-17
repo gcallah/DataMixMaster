@@ -7,7 +7,6 @@
 export FLASK_ENV=development
 export API_DATA="data/APIs.json"
 export AQL_DIR="queries"
-export SOURCE_DIR="source"
 export CSS_DIR="frontend"
 export PROJ_DIR=$PWD
 APIMM_HOST=${APIMM_HOST:-"127.0.0.1"}
