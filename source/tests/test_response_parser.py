@@ -848,6 +848,13 @@ def test_html():
 
 
 def test_horizontal_html():
+    """
+    Test that we can read an html table like this:
+
+    Country     2019    2020    2021
+    US             1       2       3
+    Canada         4       5       6
+    """
     html_str = '''
     <html>
     <body>
@@ -893,14 +900,13 @@ def test_horizontal_html():
         text=html_str
     )
     df = extract_df(api_id, api, mock_resp)
-    # todo: should the horizontal header automatically serve as the index like
-    #  this?
+    # todo: Consider how the top left corner becomes the column name.
+    #   Is there a better way?
     expected_df = pd.DataFrame(
-        index=['2019', '2020', '2021'],
-        data=[[1, 4],
-              [2, 5],
-              [3, 6]],
-        columns=['US', 'Canada'],
+        data=[['2019', 1, 4],
+              ['2020', 2, 5],
+              ['2021', 3, 6]],
+        columns=['Country', 'US', 'Canada'],
         dtype='object'
     )
     assert df.equals(expected_df)

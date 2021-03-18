@@ -7,6 +7,7 @@ from json import JSONDecodeError
 from io import StringIO
 from typing import Union
 
+import numpy as np
 import pandas as pd
 from requests.models import Response
 
@@ -72,13 +73,23 @@ def _orient(df: pd.DataFrame, api: dict):
     """
     Orients a DataSet so that it's vertical.
     """
-    # todo should this be in it's own module next to transform.orient?
+    # TODO should this be in it's own module next to transform.orient?
     if api.get(ORIENTATION) == HORIZONTAL:
         df = df.T
+        # Transposing the index might have made the top
+        # row of the original table into the index - which
+        # may not be what we want. Rather, we'll let primary
+        # key maker determine which column(s) should serve as
+        # the index.
+        df = df.reset_index()
         # assume that after having transposed the matrix,
         # the first row has the column names
         df = df.rename(columns=df.iloc[0])
-        return df.iloc[1:]
+        df = df.iloc[1:]
+        # reset the index so it starts at 0, since that's what we expect to
+        # have right after a response is parsed.
+        df.index = np.arange(len(df))
+        return df
     return df
 
 

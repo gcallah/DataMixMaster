@@ -962,10 +962,17 @@
         "name": "OpenTable Seated diners from online, phone, and walk-in reservations (compared to previous year)",
         "descr": "OpenTable Seated diners from online, phone, and walk-in reservations",
         "orientation": "horizontal",
-        "dtype": null,
-        "stype": null,
+        "dtype": "time series",
+        "stype": "1D",
         "format": "html",
-        "key_type": 4,
+        "key_type": 3,
+        "pk_tokens":
+        [
+            {
+                "col": "Name",
+                "fmt": "%m/%d"
+            }
+        ],
         "url": "https://www.opentable.com/state-of-industry"
     },
     "52":
