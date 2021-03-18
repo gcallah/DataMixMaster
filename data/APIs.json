@@ -959,7 +959,7 @@
     "51":
     {
         "active": true,
-        "name": "OpenTable Seated diners from online, phone, and walk-in reservations (compared to previous year)",
+        "name": "OpenTable Seated diners from online, phone, and walk-in reservations (compared to 2019)",
         "descr": "OpenTable Seated diners from online, phone, and walk-in reservations",
         "orientation": "horizontal",
         "dtype": "time series",

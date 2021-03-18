@@ -202,6 +202,15 @@ NL_RtN_LIB = [
                   'api_id': '54',
                   'file_nm': 'vacc_doses',
                   'OUTPUT_DIR': NL_RtN_OUT_DIR}),
+    Page(url_path='opentable.html',
+         descr_nm='Open Table seated diners data series',
+         dir=None,
+         dir_links_file=None,
+         script=Path('standard.sh'),
+         add_env={'SPEC_FILE_NM': 'opentable.yaml',
+                  'api_id': '51',
+                  'file_nm': 'opentable',
+                  'OUTPUT_DIR': NL_RtN_OUT_DIR})
 ]
 
 
