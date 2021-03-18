@@ -14,7 +14,6 @@ FMT = 'fmt'
 YEAR = 'year'
 MONTH = 'month'
 DAY = 'day'
-DEFAULT_YEAR = str(datetime.today().year)
 
 FMT_DATE_PART = {
     "%Y": YEAR,
@@ -51,6 +50,7 @@ def _dt_str(df: pd.DataFrame, pk_toks: dict) -> str:
             date_parts[dp] = _extract_date_part(
                 df, pk_tok[COL], pk_tok[FMT], dp
             )
+    _set_defaults(date_parts)
     return date_parts[YEAR] + '-' + date_parts[MONTH] + '-' + date_parts[DAY]
 
 
@@ -99,3 +99,13 @@ STRP = {
     MONTH: _strpmonth,
     DAY: _strpday
 }
+
+
+def _set_defaults(date_parts: dict):
+    """
+    If a date part wasn't specified, use current datetime to set default.
+
+    # todo: consider if using "now" for months, days, etc is appropriate
+    """
+    if YEAR not in date_parts:
+        date_parts[YEAR] = str(datetime.today().year)
