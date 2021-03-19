@@ -14,6 +14,7 @@ from werkzeug.routing import Rule
 import clients.sfa as sfa
 
 from exceptions.exceptions import ExceptionWithCodeAndMsg
+from source.client import get_menubar
 from source.log import log_info
 from source.req_handler import handle_fetch_req
 from source.api_db import get_active_APIs
@@ -58,6 +59,18 @@ class Hello(Resource):
         Responds with {"message": "Hello, World!"}
         """
         return {"message": "Hello, World!"}
+
+
+@app_api.route('/menubar')
+class MenuBar(Resource):
+    """
+    Returns information to clients about the menu bar.
+    """
+    def get(self):
+        """
+        Returns menu bar options, their descriptions, their links, etc.
+        """
+        return get_menubar()
 
 
 @app_api.route('/endpoints')

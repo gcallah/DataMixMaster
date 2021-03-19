@@ -9,6 +9,10 @@ from http.client import OK, NOT_FOUND, FORBIDDEN
 
 from source.api import get_api
 from source.api_endpoints import ENDPOINT_STR
+from source.client import (
+    TYPE, MENU, TITLE, DEF, CHOICES, URL, METHOD, TEXT,
+    DEF_CHOICE, MAIN_MENU
+)
 from source.data_set import FOOTNOTES
 from source.constants import (
     NAME, DESCR, DTYPE, STYPE, API_RESP_HDRS, OUR_HDRS,
@@ -33,7 +37,6 @@ def test_endpoints(client):
     resp = client.get('/endpoints')
     resp_json = resp.get_json()
     endpoints = ['/APIs', '/Home', '/endpoints', '/hello', '/fetch_data']
-
     for ep in endpoints:
         assert ep in resp_json[ENDPOINT_STR]
 
@@ -52,7 +55,6 @@ def test_apis_list(client):
     """
     resp = client.get('/APIs')
     resp_json = resp.get_json()
-
     for api in resp_json.values():
         assert api['active']
 
@@ -80,18 +82,14 @@ def test_api_fields(client):
     fields = [NAME, DESCR, DTYPE,
               STYPE, OUR_HDRS, API_RESP_HDRS,
               COLS, DATA]
-
     col_fields = [
         NAME, COL_TYPE, FOOTNOTES
     ]
-
     # set up mock response for api request
     resp = client.get('/fetch_data?api_ids=0')
     resp_json = resp.get_json()
-
     for field in fields:
         assert field in resp_json
-
     for col_json in resp_json[COLS]:
         for field in col_fields:
             assert field in col_json
@@ -104,9 +102,7 @@ def test_default_title(client):
     """
     api = get_api('15')
     resp = client.get('/fetch_data?api_ids=15')
-
     resp_json = resp.json
-
     assert resp_json[NAME] == api[NAME]
 
 
@@ -115,10 +111,8 @@ def test_change_api_ds_title(client):
     Check if client can change the DataSet's title.
     """
     new_title = "new_title"
-
     resp = client.get(f'/fetch_data?api_ids=0&title={new_title}')
     resp_json = resp.get_json()
-
     assert resp_json[NAME] == new_title
 
 
@@ -127,7 +121,6 @@ def test_fetch_get_api_id(client):
     Test that we can fetch from a single api from GET /fetch_data
     """
     resp = client.get('/fetch_data?api_ids=15')
-
     assert resp.status_code == OK
 
 
@@ -137,7 +130,6 @@ def test_simple_join_get_w_yaml(client):
     a yaml join spec file provided.
     """
     resp = client.get('/fetch_data?api_ids=15,16&spec=simple.yaml')
-
     assert resp.status_code == OK
 
 
@@ -147,7 +139,6 @@ def test_simple_join_get_no_yaml(client):
     no yaml join spec file provided.
     """
     resp = client.get('/fetch_data?api_ids=15,16')
-
     assert resp.status_code == OK
 
 
@@ -156,10 +147,8 @@ def test_change_joined_ds_title(client):
     Check if required fields are returned for an API.
     """
     new_title = "new_title"
-
     resp = client.get(f'/fetch_data?api_ids=15,16&title={new_title}')
     resp_json = resp.get_json()
-
     assert resp_json[NAME] == new_title
 
 
@@ -168,20 +157,28 @@ def test_simple_join_post(client):
     Test that we can request a simple join of two endpoints via POST.
     """
     spec = {'queries': [{'id': '15'}, {'id': '16'}]}
-
     resp = client.post('/fetch_data',
                        json=dict(spec_str=yaml.dump(spec)))
-
     assert resp.status_code == OK
 
 
 def test_csv_fetch(client):
     resp = client.get('/fetch_data?api_ids=15&fmt=csv')
-
     assert resp.status_code == OK
 
 
 def test_html_fetch(client):
     resp = client.get('/fetch_data?api_ids=15&fmt=html')
-
     assert resp.status_code == OK
+
+
+def test_menubar(client):
+    resp = client.get('/menubar')
+    assert resp.json[TYPE] == MENU
+    assert resp.json[TITLE] == MAIN_MENU
+    assert resp.json[DEF] == DEF_CHOICE
+    first_choice = resp.json[CHOICES]["0"]
+    assert URL in first_choice
+    assert METHOD in first_choice
+    assert TEXT in first_choice
+    assert DESCR in first_choice
