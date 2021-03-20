@@ -72,7 +72,6 @@ def _extract_date_part(df: pd.DataFrame,
     """
     Extract date part from DataFrame.
     """
-    print(f'{col_nm=}')
     return df[col_nm].apply(
         lambda x: STRP[date_part](x, fmt)
     )
