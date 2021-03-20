@@ -74,9 +74,13 @@ def subproc_fetch(env) -> DataSet:
         log_error(f'Exited subprocess. stderr: {result.stderr}')
     try:
         http_code, content = result.stdout.split(SUB_PROC_RESP_SEP)
-    except ValueError:
-        raise UnknownSubprocessError(result.stderr)
-    if int(http_code) != OK:
+        http_code = int(http_code)
+    except ValueError as err:
+        raise UnknownSubprocessError(
+            f'\nsubprocess stderr: {result.stderr}'
+            f'\ncalling process error: {str(err)}'
+        )
+    if http_code != OK:
         raise SubprocessError(http_code, content)
     return DataSet.from_json(content)
 

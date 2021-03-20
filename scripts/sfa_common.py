@@ -9,6 +9,7 @@ from common.html_out import download
 from exceptions.exceptions import SubprocessError, UnknownSubprocessError
 from source.converters.converters import convert
 from source.data_set import DataSet
+from source.log import log_error
 from source.req_handler import subproc_fetch
 
 
@@ -46,7 +47,7 @@ def _fetch(env):
     try:
         return subproc_fetch(env)
     except (SubprocessError, UnknownSubprocessError) as ex:
-        print(f'Exception: {ex.http_code} {ex.message=}.')
+        log_error(f'Exception: {ex.http_code} {ex.message=}.')
         return None
 
 
