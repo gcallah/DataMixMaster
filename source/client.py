@@ -21,22 +21,25 @@ MAIN_MENU_CHOICES = {
         METHOD: GET,
         TEXT: "Solutions",
         DESCR: "See how we can make the world your DataBase!"
-    }, "1": {
+    },
+    "1": {
         URL: "/about",
         METHOD: GET,
         TEXT: "Company",
         DESCR: "Read about our company."
-    }, "2": {
+    },
+    "2": {
         URL: "/query",
         METHOD: GET,
         TEXT: "Queries",
         DESCR: "Experiment with KouKou!"
-    }, "3": {
+    },
+    "3": {
         URL: "/pricing",
         METHOD: GET,
         TEXT: "Pricing",
         DESCR: "Explore our pricing options."
-    }
+    },
 }
 
 
@@ -45,5 +48,5 @@ def get_menubar():
         TYPE: MENU,
         TITLE: MAIN_MENU,
         DEF: DEF_CHOICE,
-        CHOICES: MAIN_MENU_CHOICES
+        CHOICES: MAIN_MENU_CHOICES,
     }
