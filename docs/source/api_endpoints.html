@@ -73,6 +73,45 @@ It will interact with our <code>api_db</code> to do this.</p></div>
 </dd>
 </dl>
 </dd>
+<dt id="source.api_endpoints.ClientPage"><code class="flex name class">
+<span>class <span class="ident">ClientPage</span></span>
+<span>(</span><span>api=None, *args, **kwargs)</span>
+</code></dt>
+<dd>
+<div class="desc"><p>Returns information to clients about the menu bar.</p></div>
+<h3>Ancestors</h3>
+<ul class="hlist">
+<li>flask_restx.resource.Resource</li>
+<li>flask.views.MethodView</li>
+<li>flask.views.View</li>
+</ul>
+<h3>Class variables</h3>
+<dl>
+<dt id="source.api_endpoints.ClientPage.endpoint"><code class="name">var <span class="ident">endpoint</span></code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+<dt id="source.api_endpoints.ClientPage.methods"><code class="name">var <span class="ident">methods</span></code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+</dl>
+<h3>Methods</h3>
+<dl>
+<dt id="source.api_endpoints.ClientPage.get"><code class="name flex">
+<span>def <span class="ident">get</span></span>(<span>self, path=None)</span>
+</code></dt>
+<dd>
+<div class="desc"><p>Returns menu bar options, their descriptions, their links, etc.</p></div>
+</dd>
+<dt id="source.api_endpoints.ClientPage.mediatypes"><code class="name flex">
+<span>def <span class="ident">mediatypes</span></span>(<span>resource_cls)</span>
+</code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+</dl>
+</dd>
 <dt id="source.api_endpoints.Endpoints"><code class="flex name class">
 <span>class <span class="ident">Endpoints</span></span>
 <span>(</span><span>api=None, *args, **kwargs)</span>
@@ -237,45 +276,6 @@ this endpoint deals with endpoints.</p></div>
 </dd>
 </dl>
 </dd>
-<dt id="source.api_endpoints.MenuBar"><code class="flex name class">
-<span>class <span class="ident">MenuBar</span></span>
-<span>(</span><span>api=None, *args, **kwargs)</span>
-</code></dt>
-<dd>
-<div class="desc"><p>Returns information to clients about the menu bar.</p></div>
-<h3>Ancestors</h3>
-<ul class="hlist">
-<li>flask_restx.resource.Resource</li>
-<li>flask.views.MethodView</li>
-<li>flask.views.View</li>
-</ul>
-<h3>Class variables</h3>
-<dl>
-<dt id="source.api_endpoints.MenuBar.endpoint"><code class="name">var <span class="ident">endpoint</span></code></dt>
-<dd>
-<div class="desc"></div>
-</dd>
-<dt id="source.api_endpoints.MenuBar.methods"><code class="name">var <span class="ident">methods</span></code></dt>
-<dd>
-<div class="desc"></div>
-</dd>
-</dl>
-<h3>Methods</h3>
-<dl>
-<dt id="source.api_endpoints.MenuBar.get"><code class="name flex">
-<span>def <span class="ident">get</span></span>(<span>self)</span>
-</code></dt>
-<dd>
-<div class="desc"><p>Returns menu bar options, their descriptions, their links, etc.</p></div>
-</dd>
-<dt id="source.api_endpoints.MenuBar.mediatypes"><code class="name flex">
-<span>def <span class="ident">mediatypes</span></span>(<span>resource_cls)</span>
-</code></dt>
-<dd>
-<div class="desc"></div>
-</dd>
-</dl>
-</dd>
 <dt id="source.api_endpoints.SFAHome"><code class="flex name class">
 <span>class <span class="ident">SFAHome</span></span>
 <span>(</span><span>api=None, *args, **kwargs)</span>
@@ -341,6 +341,15 @@ this endpoint deals with endpoints.</p></div>
 </ul>
 </li>
 <li>
+<h4><code><a title="source.api_endpoints.ClientPage" href="#source.api_endpoints.ClientPage">ClientPage</a></code></h4>
+<ul class="">
+<li><code><a title="source.api_endpoints.ClientPage.endpoint" href="#source.api_endpoints.ClientPage.endpoint">endpoint</a></code></li>
+<li><code><a title="source.api_endpoints.ClientPage.get" href="#source.api_endpoints.ClientPage.get">get</a></code></li>
+<li><code><a title="source.api_endpoints.ClientPage.mediatypes" href="#source.api_endpoints.ClientPage.mediatypes">mediatypes</a></code></li>
+<li><code><a title="source.api_endpoints.ClientPage.methods" href="#source.api_endpoints.ClientPage.methods">methods</a></code></li>
+</ul>
+</li>
+<li>
 <h4><code><a title="source.api_endpoints.Endpoints" href="#source.api_endpoints.Endpoints">Endpoints</a></code></h4>
 <ul class="">
 <li><code><a title="source.api_endpoints.Endpoints.endpoint" href="#source.api_endpoints.Endpoints.endpoint">endpoint</a></code></li>
@@ -375,15 +384,6 @@ this endpoint deals with endpoints.</p></div>
 <li><code><a title="source.api_endpoints.Home.get" href="#source.api_endpoints.Home.get">get</a></code></li>
 <li><code><a title="source.api_endpoints.Home.mediatypes" href="#source.api_endpoints.Home.mediatypes">mediatypes</a></code></li>
 <li><code><a title="source.api_endpoints.Home.methods" href="#source.api_endpoints.Home.methods">methods</a></code></li>
-</ul>
-</li>
-<li>
-<h4><code><a title="source.api_endpoints.MenuBar" href="#source.api_endpoints.MenuBar">MenuBar</a></code></h4>
-<ul class="">
-<li><code><a title="source.api_endpoints.MenuBar.endpoint" href="#source.api_endpoints.MenuBar.endpoint">endpoint</a></code></li>
-<li><code><a title="source.api_endpoints.MenuBar.get" href="#source.api_endpoints.MenuBar.get">get</a></code></li>
-<li><code><a title="source.api_endpoints.MenuBar.mediatypes" href="#source.api_endpoints.MenuBar.mediatypes">mediatypes</a></code></li>
-<li><code><a title="source.api_endpoints.MenuBar.methods" href="#source.api_endpoints.MenuBar.methods">methods</a></code></li>
 </ul>
 </li>
 <li>

@@ -182,3 +182,12 @@ def test_menubar(client):
     assert METHOD in first_choice
     assert TEXT in first_choice
     assert DESCR in first_choice
+
+
+def test_404(client):
+    """
+    Tests that we properly return a 404 status code if a url we don't support
+    was called.
+    """
+    resp = client.get('/aCrazyURLWeWouldNeverUseForOurSite')
+    assert resp.status_code == NOT_FOUND
