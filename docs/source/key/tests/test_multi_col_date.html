@@ -30,12 +30,35 @@
 <section>
 <h2 class="section-title" id="header-functions">Functions</h2>
 <dl>
-<dt id="source.key.tests.test_multi_col_date.test_multi_col_date"><code class="name flex">
-<span>def <span class="ident">test_multi_col_date</span></span>(<span>)</span>
+<dt id="source.key.tests.test_multi_col_date.test_Ymd"><code class="name flex">
+<span>def <span class="ident">test_Ymd</span></span>(<span>)</span>
 </code></dt>
 <dd>
 <div class="desc"><p>Test creating a date index from separate year, month, and day-of-month
-columns.</p></div>
+columns, respectively using python's inbuilt %Y, %m, and %d formats.</p>
+<p>(c.f. <a href="https://docs.python.org/3/library/datetime.html#strftime-and-strptime-format-codes">https://docs.python.org/3/library/datetime.html#strftime-and-strptime-format-codes</a>)
+# noqa</p></div>
+</dd>
+<dt id="source.key.tests.test_multi_col_date.test_default_year"><code class="name flex">
+<span>def <span class="ident">test_default_year</span></span>(<span>)</span>
+</code></dt>
+<dd>
+<div class="desc"><p>Test that the default year (if none is provided) is the current year.</p></div>
+</dd>
+<dt id="source.key.tests.test_multi_col_date.test_two_date_parts_one_col"><code class="name flex">
+<span>def <span class="ident">test_two_date_parts_one_col</span></span>(<span>)</span>
+</code></dt>
+<dd>
+<div class="desc"><p>Test case where two date parts are in one column.</p></div>
+</dd>
+<dt id="source.key.tests.test_multi_col_date.test_yBj"><code class="name flex">
+<span>def <span class="ident">test_yBj</span></span>(<span>)</span>
+</code></dt>
+<dd>
+<div class="desc"><p>Test creating a date index from separate year, month, and day-of-year
+columns, respectively using python's inbuilt %y, %B, and %j formats.</p>
+<p>(c.f. <a href="https://docs.python.org/3/library/datetime.html#strftime-and-strptime-format-codes">https://docs.python.org/3/library/datetime.html#strftime-and-strptime-format-codes</a>)
+# noqa</p></div>
 </dd>
 </dl>
 </section>
@@ -55,7 +78,10 @@ columns.</p></div>
 </li>
 <li><h3><a href="#header-functions">Functions</a></h3>
 <ul class="">
-<li><code><a title="source.key.tests.test_multi_col_date.test_multi_col_date" href="#source.key.tests.test_multi_col_date.test_multi_col_date">test_multi_col_date</a></code></li>
+<li><code><a title="source.key.tests.test_multi_col_date.test_Ymd" href="#source.key.tests.test_multi_col_date.test_Ymd">test_Ymd</a></code></li>
+<li><code><a title="source.key.tests.test_multi_col_date.test_default_year" href="#source.key.tests.test_multi_col_date.test_default_year">test_default_year</a></code></li>
+<li><code><a title="source.key.tests.test_multi_col_date.test_two_date_parts_one_col" href="#source.key.tests.test_multi_col_date.test_two_date_parts_one_col">test_two_date_parts_one_col</a></code></li>
+<li><code><a title="source.key.tests.test_multi_col_date.test_yBj" href="#source.key.tests.test_multi_col_date.test_yBj">test_yBj</a></code></li>
 </ul>
 </li>
 </ul>

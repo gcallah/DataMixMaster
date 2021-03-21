@@ -57,7 +57,7 @@ tests: $(PYTHONFILES)
 
 docs: $(PYTHONFILES)
 	rm -rf $(HTML_DOCS_DIR)
-	pdoc3 -f --html -o $(DOCS_DIR) -c show_source_code=False --skip-errors $(AQL_DIR) $(SOURCE_DIR) $(LIB_DIR) $(REQ_DIR) $(SCRIPTS_DIR)
+	pdoc3 -f --html -o $(DOCS_DIR) -c show_source_code=False --skip-errors $(AQL_DIR) $(SOURCE_DIR) $(LIB_DIR) $(SCRIPTS_DIR)
 
 prod: $(INCS) tests docs
 	-git commit -a
