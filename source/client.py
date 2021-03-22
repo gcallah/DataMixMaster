@@ -17,27 +17,32 @@ BODY = 'body'
 DEF = 'default'
 DEF_CHOICE = "0"
 CHOICES = 'choices'
+
+SOLUTIONS = 'solutions'
+ABOUT = 'about'
+QUERY = 'query'
+PRICING = 'pricing'
 MAIN_MENU_CHOICES = {
     "0": {
-        URL: "/solutions",
+        URL: SOLUTIONS,
         METHOD: GET,
         TEXT: "Solutions",
         DESCR: "See how we can make the world your DataBase!"
     },
     "1": {
-        URL: "/about",
+        URL: ABOUT,
         METHOD: GET,
         TEXT: "Company",
         DESCR: "Read about our company."
     },
     "2": {
-        URL: "/query",
+        URL: QUERY,
         METHOD: GET,
         TEXT: "Queries",
         DESCR: "Experiment with KouKou!"
     },
     "3": {
-        URL: "/pricing",
+        URL: PRICING,
         METHOD: GET,
         TEXT: "Pricing",
         DESCR: "Explore our pricing options."
@@ -51,10 +56,6 @@ MENUBAR_PAGE = {
         DEF: DEF_CHOICE,
         CHOICES: MAIN_MENU_CHOICES
     }
-
-SOLUTIONS = 'solutions'
-ABOUT = 'about'
-QUERY = 'query'
 TO_BE_BUILT = 'This feature coming soon!'
 COMING_SOON_PAGE = {
     TYPE: TEXT,
@@ -65,7 +66,8 @@ PAGES = {
     MENUBAR: MENUBAR_PAGE,
     SOLUTIONS: COMING_SOON_PAGE,
     ABOUT: COMING_SOON_PAGE,
-    QUERY: COMING_SOON_PAGE
+    QUERY: COMING_SOON_PAGE,
+    PRICING: COMING_SOON_PAGE
 }
 NOT_FOUND_MSG = "I'm sorry, this page does not exist."
 
