@@ -17,7 +17,7 @@ FORCE:
 lint: $(patsubst %.py,%.pylint,$(PYTHONFILES))
 
 pytests: FORCE
-	pytest --verbose --cov-config=.coveragerc --cov=source
+	export PYTHONPATH="../:$(PYTHONPATH)"; pytest --verbose --cov-config=.coveragerc --cov=source
 
 tests: lint pytests
 
