@@ -56,6 +56,16 @@ MENUBAR_PAGE = {
         DEF: DEF_CHOICE,
         CHOICES: MAIN_MENU_CHOICES
     }
+ABOUT_PAGE = {
+    TYPE: TEXT,
+    TITLE: "Our Founders",
+    BODY: """
+- President: Gene Callahan
+- CEO: Sean Callahan
+- Head of Software Development: Nathan Conroy
+- COO and VP of Marketing: Syed Maudud-E-Rabbi
+"""
+}
 TO_BE_BUILT = 'This feature coming soon!'
 COMING_SOON_PAGE = {
     TYPE: TEXT,
@@ -65,7 +75,7 @@ COMING_SOON_PAGE = {
 PAGES = {
     MENUBAR: MENUBAR_PAGE,
     SOLUTIONS: COMING_SOON_PAGE,
-    ABOUT: COMING_SOON_PAGE,
+    ABOUT: ABOUT_PAGE,
     QUERY: COMING_SOON_PAGE,
     PRICING: COMING_SOON_PAGE
 }
