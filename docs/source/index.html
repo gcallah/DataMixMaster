@@ -26,18 +26,80 @@
 <section>
 <h2 class="section-title" id="header-submodules">Sub-modules</h2>
 <dl>
-<dt><code class="name"><a title="source.db" href="db.html">source.db</a></code></dt>
+<dt><code class="name"><a title="source.add_cols" href="add_cols.html">source.add_cols</a></code></dt>
 <dd>
-<div class="desc"><p>This file will manage interactions with our data store.
-At first, it will just contain stubs that return fake data.
-Gradually, we will fill in actual …</p></div>
+<div class="desc"></div>
 </dd>
-<dt><code class="name"><a title="source.endpoints" href="endpoints.html">source.endpoints</a></code></dt>
+<dt><code class="name"><a title="source.api" href="api.html">source.api</a></code></dt>
 <dd>
-<div class="desc"><p>This is the file containing all of the endpoints for our flask app.
-The endpoint called <code><a title="source.endpoints" href="endpoints.html">source.endpoints</a></code> will return all available endpoints.</p></div>
+<div class="desc"><p>This module contains the code involved in fetching from an API.</p></div>
+</dd>
+<dt><code class="name"><a title="source.api_db" href="api_db.html">source.api_db</a></code></dt>
+<dd>
+<div class="desc"><p>This module will encapsulate the interface to our api database.</p></div>
+</dd>
+<dt><code class="name"><a title="source.api_endpoints" href="api_endpoints.html">source.api_endpoints</a></code></dt>
+<dd>
+<div class="desc"><p>This module contains all of our endpoints, and their documentation.</p></div>
+</dd>
+<dt><code class="name"><a title="source.client" href="client.html">source.client</a></code></dt>
+<dd>
+<div class="desc"><p>Module for driving the client's user interface.</p></div>
+</dd>
+<dt><code class="name"><a title="source.constants" href="constants.html">source.constants</a></code></dt>
+<dd>
+<div class="desc"><p>Constants that are used throughout the program …</p></div>
+</dd>
+<dt><code class="name"><a title="source.converters" href="converters/index.html">source.converters</a></code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+<dt><code class="name"><a title="source.data_set" href="data_set.html">source.data_set</a></code></dt>
+<dd>
+<div class="desc"><p>Defines the DataSet class.</p></div>
+</dd>
+<dt><code class="name"><a title="source.join_cols" href="join_cols.html">source.join_cols</a></code></dt>
+<dd>
+<div class="desc"><p>Methods for horizontally joining two datasets.</p></div>
+</dd>
+<dt><code class="name"><a title="source.join_rows" href="join_rows.html">source.join_rows</a></code></dt>
+<dd>
+<div class="desc"><p>Contains methods used in vertically joining DataSets.</p></div>
+</dd>
+<dt><code class="name"><a title="source.key" href="key/index.html">source.key</a></code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+<dt><code class="name"><a title="source.log" href="log.html">source.log</a></code></dt>
+<dd>
+<div class="desc"><p>Module for logging.</p></div>
+</dd>
+<dt><code class="name"><a title="source.proc_req" href="proc_req.html">source.proc_req</a></code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+<dt><code class="name"><a title="source.reduce" href="reduce.html">source.reduce</a></code></dt>
+<dd>
+<div class="desc"><p>Contains methods for reducing DataSets.</p></div>
+</dd>
+<dt><code class="name"><a title="source.req_handler" href="req_handler.html">source.req_handler</a></code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+<dt><code class="name"><a title="source.response_parser" href="response_parser.html">source.response_parser</a></code></dt>
+<dd>
+<div class="desc"><p>Provides the ResponseParser class for parsing API responses
+into pandas DataFrames.</p></div>
+</dd>
+<dt><code class="name"><a title="source.str_utils" href="str_utils.html">source.str_utils</a></code></dt>
+<dd>
+<div class="desc"><p>Contains helpful methods on strings.</p></div>
 </dd>
 <dt><code class="name"><a title="source.tests" href="tests/index.html">source.tests</a></code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+<dt><code class="name"><a title="source.transform" href="transform.html">source.transform</a></code></dt>
 <dd>
 <div class="desc"></div>
 </dd>
@@ -58,9 +120,25 @@ The endpoint called <code><a title="source.endpoints" href="endpoints.html">sour
 <ul id="index">
 <li><h3><a href="#header-submodules">Sub-modules</a></h3>
 <ul>
-<li><code><a title="source.db" href="db.html">source.db</a></code></li>
-<li><code><a title="source.endpoints" href="endpoints.html">source.endpoints</a></code></li>
+<li><code><a title="source.add_cols" href="add_cols.html">source.add_cols</a></code></li>
+<li><code><a title="source.api" href="api.html">source.api</a></code></li>
+<li><code><a title="source.api_db" href="api_db.html">source.api_db</a></code></li>
+<li><code><a title="source.api_endpoints" href="api_endpoints.html">source.api_endpoints</a></code></li>
+<li><code><a title="source.client" href="client.html">source.client</a></code></li>
+<li><code><a title="source.constants" href="constants.html">source.constants</a></code></li>
+<li><code><a title="source.converters" href="converters/index.html">source.converters</a></code></li>
+<li><code><a title="source.data_set" href="data_set.html">source.data_set</a></code></li>
+<li><code><a title="source.join_cols" href="join_cols.html">source.join_cols</a></code></li>
+<li><code><a title="source.join_rows" href="join_rows.html">source.join_rows</a></code></li>
+<li><code><a title="source.key" href="key/index.html">source.key</a></code></li>
+<li><code><a title="source.log" href="log.html">source.log</a></code></li>
+<li><code><a title="source.proc_req" href="proc_req.html">source.proc_req</a></code></li>
+<li><code><a title="source.reduce" href="reduce.html">source.reduce</a></code></li>
+<li><code><a title="source.req_handler" href="req_handler.html">source.req_handler</a></code></li>
+<li><code><a title="source.response_parser" href="response_parser.html">source.response_parser</a></code></li>
+<li><code><a title="source.str_utils" href="str_utils.html">source.str_utils</a></code></li>
 <li><code><a title="source.tests" href="tests/index.html">source.tests</a></code></li>
+<li><code><a title="source.transform" href="transform.html">source.transform</a></code></li>
 </ul>
 </li>
 </ul>
