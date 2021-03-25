@@ -14,7 +14,7 @@ from aql.obj import (
     ResampleColTI, NameColTI, TypeColTI, FormatColTI, AQLTitle, AQLStart,
     AQLFilter, AQLPostJoin, RenameColTI, AQLColSpec, AQLColSpecs, AQLRowCond,
     AQLRowSpec, AQLIndexShift, AQLIndexSpec, AQLSourceID, AQLQuery, AQLField,
-    AQLQueries, AQLOrient, AQLReduce
+    AQLQueries, AQLOrient, AQLReduce, AQLSort
 )
 from exceptions.exceptions import BadQueryError
 from source.log import log_info
@@ -49,16 +49,25 @@ def parse_orient(instr: str) -> AQLOrient:
     return AQLOrient(ORIENT, instr)
 
 
+def parse_sort(instr: str) -> AQLSort:
+    """
+
+    """
+    return AQLSort(SORT, instr.lower())
+
+
 ROW_JOIN = 'row_join'
 START = 'start'
 TITLE = 'title'
 FILTER = 'filter'
 ORIENT = 'orient'
+SORT = 'sort'
 POST_JOIN_INSTR = {
     TITLE: parse_title,
     START: parse_start,
     FILTER: parse_filter,
-    ORIENT: parse_orient
+    ORIENT: parse_orient,
+    SORT: parse_sort
 }
 
 

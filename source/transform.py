@@ -271,3 +271,11 @@ def orient(ds: DataSet, orientation: str):
     """
     ds.orientation = orientation
     return ds
+
+
+def sort(ds: DataSet, srt_order: str):
+    """
+    Sort a DataSet.
+    """
+    ds.data = ds.data.sort_index(ascending=(srt_order.lower() == 'asc'))
+    return ds

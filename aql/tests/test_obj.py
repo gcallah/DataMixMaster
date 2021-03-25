@@ -130,6 +130,56 @@ def test_reorient(from_api_call):
 
 
 @patch.object(DataSet, 'from_api_call')
+def test_sort(from_api_call):
+    """
+    Test that we can sort a DataSet.
+    """
+    index = pd.date_range(start='1/1/2020', periods=3, freq='1M')
+    data = [[1, 2, 3],
+            [11, 22, 33],
+            [111, 222, 333]]
+    col_nms = ['a', 'b', 'c']
+    df = pd.DataFrame(data=data,
+                      index=index,
+                      columns=col_nms)
+    ds = DataSet(
+        name="test ds",
+        descr="test ds",
+        dtype=TIME_SERIES,
+        stype="1M",
+        df=df,
+        cols=[Col(nm) for nm in col_nms]
+    )
+    from_api_call.return_value = ds
+    yaml_text = """
+    queries:
+      - id: 987654321
+
+    post-join:
+      sort: desc
+    """
+    ds = parse_aql(yaml_text).exec()
+    correct_index = pd.date_range(start='1/1/2020', periods=3, freq='1M')
+    correct_data = [[1, 2, 3],
+            [11, 22, 33],
+            [111, 222, 333]]
+    correct_col_nms = ['a', 'b', 'c']
+    correct_df = pd.DataFrame(data=correct_data,
+                              index=correct_index,
+                              columns=correct_col_nms
+                              ).sort_index(ascending=False)
+    correct_ds = DataSet(
+        name="test ds",
+        descr="test ds",
+        dtype=TIME_SERIES,
+        stype="1M",
+        df=correct_df,
+        cols=[Col(nm) for nm in correct_col_nms]
+    )
+    assert ds == correct_ds
+
+
+@patch.object(DataSet, 'from_api_call')
 def test_remove_nan_rows(from_api_call):
     """
     Test that we remove the head and tail rows with NaN entries

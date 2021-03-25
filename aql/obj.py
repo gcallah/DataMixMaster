@@ -16,7 +16,7 @@ from source.reduce import reduce
 from source.transform import (
     shift_index, select_rows, select_col, type_ds,
     resample, format_ds, rename_col, filter_start, post_filter,
-    retitle, orient
+    retitle, orient, sort
 )
 
 DS = 'DataSet'
@@ -40,7 +40,7 @@ class AQLObject:
 
     def _indent_print(self, indent):
         spaces = " "*indent
-        log_info(spaces, str(self))
+        log_info(spaces + str(self))
 
     def pretty_print(self, indent=0):
         self._indent_print(indent)
@@ -440,6 +440,17 @@ class AQLOrient(AQLField):
         # print(f"Changing DataSet orientation
         # from {ds.orientation} to {self.value}")
         return orient(kwargs[DS], self.value)
+
+
+class AQLSort(AQLField):
+    """
+    Sorts a DataSet
+    """
+    def exec(self, **kwargs):
+        """
+        Returns a sorted DataSet.
+        """
+        return sort(kwargs[DS], self.value)
 
 
 class AQLStart(AQLField):
