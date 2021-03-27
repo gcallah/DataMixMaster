@@ -127,8 +127,8 @@ h1,h2,h3,h4,h5 {
 
 h1 {
     margin: 0em 0em 0em 0em;
-    padding-bottom: .5em;
-    padding-top: .5em;
+    padding-bottom: .55em;
+    padding-top: .55em;
     text-align: center;
     font-weight: 700;
     font-size: 1.8em;
@@ -406,8 +406,8 @@ span.frac > span {display: none;}
 }
 
 .logo{
-    margin: 20px 0px 20px 80px;
-    width: 160px;
+    margin: 20px 0px 20px 50px;
+    max-width: 145px;
 }
 
 .main-body{
@@ -417,5 +417,6 @@ span.frac > span {display: none;}
 }
 
 .upper-body{
-    background-color: rgb(242,242,242);
+    padding: 4px 0px 4px 0px;
+    background-color: rgb(252,252,252);
 }
