@@ -5,7 +5,7 @@ from typing import Callable
 
 from exceptions.exceptions import UnknownPostFilterKind
 from source.constants import STRIP_NAN
-from source.data_set import DataSet
+from source.data_set import DataSet, ASC
 
 FLOAT64 = 'float64'
 INT64 = 'int64'
@@ -277,5 +277,6 @@ def sort(ds: DataSet, srt_order: str):
     """
     Sort a DataSet.
     """
-    ds.data = ds.data.sort_index(ascending=(srt_order.lower() == 'asc'))
+    ds.data = ds.data.sort_index(ascending=(srt_order.lower() == ASC))
+    ds.order = srt_order
     return ds

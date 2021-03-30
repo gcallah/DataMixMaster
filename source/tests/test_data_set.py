@@ -10,7 +10,7 @@ import pandas as pd
 import numpy as np
 
 from source.constants import TIME_SERIES, NAME, BEG_MONTH, DTYPE, STYPE
-from source.data_set import DataSet, Col, DATA_DESCR
+from source.data_set import DataSet, Col, DATA_DESCR, DEF_ORDER
 from source.key.name import get_common_pk_nm
 from source.add_cols import ADD_COLS
 from source.response_parser import (
@@ -313,3 +313,12 @@ def test_col_set():
     assert {col1, col2, col3} == {col1, col2}
     assert {col1, col2}.union({col3}) == {col1, col2}
     assert {col1, col2}.difference({col3}) == {col2}
+
+
+def test_def_sort_order():
+    """
+    Test that a DataSet's default sort order.
+    """
+    ds = DataSet(name='test',
+                 descr='test')
+    assert ds.order == DEF_ORDER

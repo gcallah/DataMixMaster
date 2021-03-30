@@ -13,7 +13,7 @@ import pytest
 from aql.obj import AQLSourceID
 from aql.parse import parse_aql, ID
 from source.constants import TIME_SERIES
-from source.data_set import DataSet, Col
+from source.data_set import DataSet, Col, DESC
 from source.key.name import get_common_pk_nm
 from source.response_parser import HORIZONTAL, VERTICAL
 from source.tests.decorators import force_external_calls
@@ -151,12 +151,12 @@ def test_sort(from_api_call):
         cols=[Col(nm) for nm in col_nms]
     )
     from_api_call.return_value = ds
-    yaml_text = """
+    yaml_text = f"""
     queries:
       - id: 987654321
 
     post-join:
-      sort: desc
+      sort: {DESC}
     """
     ds = parse_aql(yaml_text).exec()
     correct_index = pd.date_range(start='1/1/2020', periods=3, freq='1M')
@@ -174,7 +174,8 @@ def test_sort(from_api_call):
         dtype=TIME_SERIES,
         stype="1M",
         df=correct_df,
-        cols=[Col(nm) for nm in correct_col_nms]
+        cols=[Col(nm) for nm in correct_col_nms],
+        order=DESC
     )
     assert ds == correct_ds
 

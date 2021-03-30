@@ -3,7 +3,7 @@
 Defines the DataSet class.
 """
 import json
-from typing import List, Union
+from typing import List, Union, Optional
 
 import pandas as pd
 
@@ -23,16 +23,21 @@ pd.set_option('display.max_columns', None)
 pd.set_option('display.width', None)
 pd.set_option('display.max_colwidth', None)
 
-
 # Col fields
 FOOTNOTES = 'footnotes'
 SOURCE = 'source'
 LINK = 'link'
 DATA_DESCR = 'Data Description'
 
+# sort orders
+ASC = 'asc'
+DESC = 'desc'
+
+ORDER = 'order'
 DEF_JSON_ORIENT = 'index'
 DEF_DS_NAME = 'Data Set'
 DEF_DS_DESCR = 'Default Data Set'
+DEF_ORDER = ASC
 
 
 class Col(object):
@@ -47,6 +52,7 @@ class Col(object):
         The column's datatype.
     footnotes: dict
     """
+
     def __init__(self,
                  name: str,
                  type_: str = None,
@@ -120,7 +126,10 @@ class DataSet(object):
     api_resp_hdrs : dict
         The API response headers (if the DataSet was made from an API
         response).
+    order : str
+        The intended sort order.
     """
+
     def __init__(self,
                  name: str,
                  descr: str,
@@ -130,18 +139,21 @@ class DataSet(object):
                  our_hdrs: dict = None,
                  api_resp_hdrs: dict = None,
                  cols: List[Col] = None,
-                 df: pd.DataFrame or None = None,
-                 orientation: str = None):
+                 df: Optional[pd.DataFrame] = None,
+                 orientation: str = None,
+                 order: str = None):
         self.name = name
         self.descr = descr
         self.tag = tag
         self.cols = cols
-        self.data = df
         self.dtype = dtype
         self.stype = stype
         self.our_hdrs = our_hdrs
         self.api_resp_hdrs = api_resp_hdrs
         self.orientation = orientation or DEF_ORIENTATION
+        self.order = order or DEF_ORDER
+        self.data = df.sort_index(ascending=(self.order.lower() == ASC)) \
+            if (df is not None) else None
 
     def __len__(self):
         """
@@ -162,7 +174,8 @@ class DataSet(object):
             f'dtype = {self.dtype}',
             f'stype = {self.stype}',
             f'our_hdrs = {self.our_hdrs}',
-            f'api_resp_hdrs = {self.api_resp_hdrs}'
+            f'api_resp_hdrs = {self.api_resp_hdrs}',
+            f'order = {self.order}'
         ])
 
     def __repr__(self):
@@ -183,6 +196,7 @@ class DataSet(object):
         ret = ret and self.dtype == other.dtype
         ret = ret and self.stype == other.stype
         ret = ret and self.orientation == other.orientation
+        ret = ret and self.order == other.order
         return ret
 
     def get_col(self, nm: str):
@@ -268,7 +282,8 @@ class DataSet(object):
                    stype=stype,
                    cols=cols,
                    df=df,
-                   orientation=ds_json.get(ORIENTATION))
+                   orientation=ds_json.get(ORIENTATION),
+                   order=ds_json.get(ORDER))
 
     def to_json(self) -> dict:
         """
@@ -287,7 +302,8 @@ class DataSet(object):
             API_RESP_HDRS: self.api_resp_hdrs,
             COLS: self._cols_to_json(),
             DATA: self._data_to_json(),
-            ORIENTATION: self.orientation
+            ORIENTATION: self.orientation,
+            ORDER: self.order
         }
 
     def _cols_to_json(self) -> List[dict]:
