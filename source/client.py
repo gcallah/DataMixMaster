@@ -6,6 +6,10 @@ from http.client import NOT_FOUND
 
 TYPE = 'type'
 MENU = 'menu'
+FORM = 'form'
+NAME = 'name'
+VAL = 'val'
+LOWVAL = 'lowval'
 MAIN_MENU = 'Main Menu'
 METHOD = 'method'
 DESCR = 'descr'
@@ -17,7 +21,6 @@ BODY = 'body'
 DEF = 'default'
 DEF_CHOICE = "0"
 CHOICES = 'choices'
-
 SOLUTIONS = 'solutions'
 ABOUT = 'about'
 QUERY = 'query'
@@ -66,6 +69,21 @@ ABOUT_PAGE = {
 - COO and VP of Marketing: Syed Maudud-E-Rabbi
 """
 }
+QUERY_FORM = 'query/form'
+QUERY_FORM_PAGE = {
+    TYPE: FORM,
+    TITLE: 'Query an API!',
+    FORM: [
+        {
+            NAME: "api_id",
+            TYPE: "int",
+            VAL: None,
+            LOWVAL: 0
+         }
+    ],
+    URL: "/fetch_data",
+    METHOD: "POST"
+}
 TO_BE_BUILT = 'This feature coming soon!'
 COMING_SOON_PAGE = {
     TYPE: TEXT,
@@ -77,6 +95,7 @@ PAGES = {
     SOLUTIONS: COMING_SOON_PAGE,
     ABOUT: ABOUT_PAGE,
     QUERY: COMING_SOON_PAGE,
+    QUERY_FORM: QUERY_FORM_PAGE,
     PRICING: COMING_SOON_PAGE
 }
 NOT_FOUND_MSG = "I'm sorry, this page does not exist."
