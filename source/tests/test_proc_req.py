@@ -6,6 +6,7 @@ import subprocess
 import pytest
 
 from exceptions.exceptions import FileNotFoundErrorWithMsg
+from source.constants import API_IDS
 from source.proc_req import _get_query_str
 
 PROC_REQ = './proc_req.py'
@@ -16,7 +17,7 @@ def test_proc_req():
     Run our process request process and make sure it exits with 0.
     """
     env = os.environ.copy()
-    env['API_IDS'] = '1'
+    env[API_IDS] = '1'
     result = subprocess.run(PROC_REQ,
                             stdout=subprocess.PIPE,
                             env=env,

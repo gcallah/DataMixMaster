@@ -77,6 +77,10 @@ BEG_YEAR = 'YS'
 END_YEAR = 'Y'
 POSTAL_CODE = 'postal code'
 
+# Data Fetch Request Fields
+API_ID = 'api_id'
+API_IDS = 'api_ids'
+
 # separates parts of subprocess response
 SUB_PROC_RESP_SEP = '|||'
 

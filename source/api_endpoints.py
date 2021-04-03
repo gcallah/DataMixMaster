@@ -15,6 +15,7 @@ import clients.sfa as sfa
 
 from exceptions.exceptions import ExceptionWithCodeAndMsg
 from source.client import get_page
+from source.constants import API_IDS, API_ID
 from source.log import log_info
 from source.req_handler import handle_fetch_req
 from source.api_db import get_active_APIs
@@ -126,8 +127,8 @@ class FetchData(Resource):
     """
     Fetch and format the data for one or more API keys.
     """
-    @app_api.doc(params={'api_ids': 'Comma separated list of API ids to be '
-                                    'called',
+    @app_api.doc(params={API_IDS: 'Comma separated list of API ids to be '
+                                  'called',
                          'fmt': '"json", "csv" or "html" (defaults to "json")',
                          'page': 'whether we return full html page or just '
                                  'table (applies only where fmt=html)',
@@ -140,6 +141,8 @@ class FetchData(Resource):
         return handle_fetch_req(request)
 
     @app_api.expect(app_api.model('Resource', {
+        API_ID: fields.Integer,
+        API_IDS: fields.String,
         'spec_str': fields.String,
         'fmt': fields.String,
         'page': fields.String,

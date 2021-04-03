@@ -8,7 +8,7 @@ from pathlib import Path
 
 from flask import Response, make_response, Request
 
-from source.constants import SUB_PROC_RESP_SEP
+from source.constants import SUB_PROC_RESP_SEP, API_IDS, API_ID
 from source.converters.converters import convert, JSON, CSV, HTML
 from source.data_set import DataSet
 from exceptions.exceptions import (
@@ -21,7 +21,6 @@ from source.str_utils import is_true
 
 SOURCE_DIR = os.getenv('SOURCE_DIR', default=Path(__file__).parent.absolute())
 
-API_IDS = 'api_ids'
 FMT = 'fmt'
 PAGE = 'page'
 TITLE = 'title'
@@ -34,9 +33,12 @@ def handle_fetch_req(request: Request):
     Handle requests for /fetch_data.
     """
     args = _get_args(request)
-    env = _get_subproc_env(args.get(API_IDS),
-                           args.get(SPEC_FILE_NM),
-                           args.get(SPEC_STR))
+    env = _get_subproc_env(
+        args.get(API_ID),
+        args.get(API_IDS),
+        args.get(SPEC_FILE_NM),
+        args.get(SPEC_STR)
+    )
     ds = subproc_fetch(env)
     ds = retitle(ds, args.get(TITLE))
     return _fmt_ds_resp(ds,
@@ -85,13 +87,18 @@ def subproc_fetch(env) -> DataSet:
     return DataSet.from_json(content)
 
 
-def _get_subproc_env(api_ids=None, spec_file_nm=None, spec_str=None):
+def _get_subproc_env(api_id=None,
+                     api_ids=None,
+                     spec_file_nm=None,
+                     spec_str=None):
     """
     Returns dict with env for subprocess to run on.
     """
     env = os.environ.copy()
+    if api_id is not None:
+        env[API_ID] = str(api_id)
     if api_ids is not None:
-        env['API_IDS'] = str(api_ids)
+        env[API_IDS] = str(api_ids)
     if spec_file_nm is not None:
         env['SPEC_FILE_NM'] = str(spec_file_nm)
     if spec_str is not None:

@@ -11,7 +11,7 @@ import yaml
 from propargs.propargs import PropArgs
 
 from aql.parse import parse_aql
-from source.constants import SUB_PROC_RESP_SEP  # noqa
+from source.constants import SUB_PROC_RESP_SEP, API_IDS, API_ID  # noqa
 from exceptions.exceptions import (
     ExceptionWithCodeAndMsg,
     FileNotFoundErrorWithMsg  # noqa
@@ -36,8 +36,9 @@ def main():
 def _fetch_ds() -> DataSet:
     pa = PropArgs.create_props('props', prop_dict=_env_to_prop_dict())
     kwargs = _pa_to_kwargs(pa)
-    api_ids = kwargs.get('API_IDS')
+    api_ids = kwargs.get(API_IDS)
     query_str = _get_query_str(
+        api_id=kwargs.get(API_ID),
         api_ids=api_ids.split(',') if api_ids else None,
         spec_file_nm=kwargs.get('SPEC_FILE_NM'),
         spec_str=kwargs.get('SPEC_STR')
@@ -47,15 +48,20 @@ def _fetch_ds() -> DataSet:
     return ds
 
 
-def _get_query_str(api_ids: List[str] = None,
-                   spec_file_nm: Optional[str] = None,
-                   spec_str: Optional[str] = None) -> str:
+def _get_query_str(
+        api_id: str = None,
+        api_ids: List[str] = None,
+        spec_file_nm: Optional[str] = None,
+        spec_str: Optional[str] = None
+) -> str:
     if spec_str:
         return spec_str
     elif spec_file_nm:
         return _get_from_file(spec_file_nm)
     elif api_ids:
         return _make_query_str(api_ids)
+    elif api_id:
+        return _make_query_str([api_id])
 
 
 def _get_from_file(file_nm):
