@@ -75,8 +75,8 @@ QUERY_FORM_PAGE = {
     TITLE: 'Query an API!',
     FORM: [
         {
-            NAME: "api_id",
-            TYPE: "int",
+            NAME: "api_ids",
+            TYPE: "list",
             VAL: None,
             LOWVAL: 0
          }
