@@ -82,7 +82,7 @@ QUERY_FORM_PAGE = {
          }
     ],
     URL: "/fetch_data",
-    METHOD: "POST"
+    METHOD: "GET"
 }
 TO_BE_BUILT = 'This feature coming soon!'
 COMING_SOON_PAGE = {

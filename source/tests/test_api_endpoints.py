@@ -3,7 +3,6 @@
 """
 This file contains the tests for our app's endpoints.
 """
-import yaml
 from http.client import OK, NOT_FOUND, FORBIDDEN
 
 
@@ -16,7 +15,7 @@ from source.client import (
 from source.data_set import FOOTNOTES
 from source.constants import (
     NAME, DESCR, DTYPE, STYPE, API_RESP_HDRS, OUR_HDRS,
-    COLS, DATA, COL_TYPE, API_IDS, API_ID
+    COLS, DATA, COL_TYPE, API_IDS
 )
 
 NON_EXISTENT_API = -1
@@ -116,7 +115,7 @@ def test_change_api_ds_title(client):
     assert resp_json[NAME] == new_title
 
 
-def test_fetch_get_api_id(client):
+def test_fetch_get_api_ids(client):
     """
     Test that we can fetch from a single api from GET /fetch_data
     """
@@ -150,25 +149,6 @@ def test_change_joined_ds_title(client):
     resp = client.get(f'/fetch_data?{API_IDS}=15,16&title={new_title}')
     resp_json = resp.get_json()
     assert resp_json[NAME] == new_title
-
-
-def test_call_one_post(client):
-    """
-    Test that we can request a simple join of two endpoints via POST.
-    """
-    resp = client.post('/fetch_data',
-                       json={API_ID: 0})
-    assert resp.status_code == OK
-
-
-def test_simple_join_post(client):
-    """
-    Test that we can request a simple join of two endpoints via POST.
-    """
-    spec = {'queries': [{'id': '15'}, {'id': '16'}]}
-    resp = client.post('/fetch_data',
-                       json=dict(spec_str=yaml.dump(spec)))
-    assert resp.status_code == OK
 
 
 def test_csv_fetch(client):
