@@ -9,3 +9,4 @@ propargs
 lxml
 bs4
 gunicorn
+virtualenvwrapper
