@@ -2,7 +2,6 @@
 
 import os
 import subprocess
-import sys
 from http.client import OK
 from pathlib import Path
 
@@ -103,7 +102,6 @@ def _get_subproc_env(api_id=None,
         env['SPEC_FILE_NM'] = str(spec_file_nm)
     if spec_str is not None:
         env['SPEC_STR'] = spec_str
-    env['PYTHONPATH'] = ':'.join(sys.path)
     return env
 
 
