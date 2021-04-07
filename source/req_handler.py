@@ -20,6 +20,9 @@ from source.str_utils import is_true
 
 SOURCE_DIR = os.getenv('SOURCE_DIR', default=Path(__file__).parent.absolute())
 
+# python executable
+PY_EXEC = os.getenv('PY_EXEC', default='python')
+
 FMT = 'fmt'
 PAGE = 'page'
 TITLE = 'title'
@@ -66,7 +69,7 @@ def subproc_fetch(env) -> DataSet:
     Fetches the requested data in a subprocess. Returns content as a string.
     """
     source_dir = Path(SOURCE_DIR)
-    result = subprocess.run([source_dir / 'proc_req.py'],
+    result = subprocess.run([PY_EXEC, source_dir / 'proc_req.py'],
                             stdout=subprocess.PIPE,
                             env=env,
                             text=True)
