@@ -25,6 +25,11 @@ SOLUTIONS = 'solutions'
 ABOUT = 'about'
 QUERY = 'query'
 PRICING = 'pricing'
+LIST = 'list'
+STR = 'str'
+PAGE = 'page'
+BOOL = 'bool'
+
 MAIN_MENU_CHOICES = {
     "0": {
         URL: SOLUTIONS,
@@ -75,11 +80,22 @@ QUERY_FORM_PAGE = {
     TITLE: 'Query an API!',
     FORM: [
         {
-            NAME: "api_ids",
-            TYPE: "list",
+            NAME: 'api_ids',
+            TYPE: 'int',
+            LIST: True,
             VAL: None,
             LOWVAL: 0
-         }
+        },
+        {
+            NAME: 'fmt',
+            TYPE: STR,
+            VAL: 'html'
+        },
+        {
+            PAGE: 'page',
+            TYPE: BOOL,
+            VAL: False
+        }
     ],
     URL: "/fetch_data",
     METHOD: "GET"
