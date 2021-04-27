@@ -83,7 +83,7 @@ QUERY_FORM_PAGE = {
             NAME: 'api_ids',
             TYPE: 'int',
             LIST: True,
-            VAL: None,
+            VAL: [],
             LOWVAL: 0
         },
         {
