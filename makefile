@@ -63,3 +63,10 @@ prod: $(INCS) tests docs
 	-git commit -a
 	git pull origin master
 	git push origin master
+
+heroku: FORCE
+	# set up heroku env vars:
+	heroku config:set API_DATA="data/APIs.json"
+	heroku config:set AQL_DIR="queries"
+	heroku config:set CSS_DIR="frontend"
+	heroku config:set PROJ_DIR="/app"
