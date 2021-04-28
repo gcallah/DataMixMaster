@@ -92,7 +92,7 @@ QUERY_FORM_PAGE = {
             VAL: 'html'
         },
         {
-            PAGE: 'page',
+            NAME: 'page',
             TYPE: BOOL,
             VAL: False
         }
