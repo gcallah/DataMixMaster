@@ -79,8 +79,8 @@ def _get_from_file(file_nm):
 def _make_query_str(api_ids):
     return yaml.dump({
         'queries': [
-            {'id': id_ for id_ in api_ids}
-        ]
+            {'id': id_}
+            for id_ in api_ids]
     })
 
 
