@@ -7,8 +7,8 @@ from http.client import OK
 from source.api_db import get_active_APIs
 from source.tests.decorators import force_external_calls
 
-NUM_TEST_CALLS = "NUM_TEST_CALLS"
-DEF_TEST_CALLS = "4"
+NUM_API_TEST_CALLS = "NUM_TEST_CALLS"
+DEF_NUM_API_TEST_CALLS = "4"
 
 
 @force_external_calls
@@ -22,7 +22,7 @@ def test_active_api_calls(client):
 
     test_api_ids = random.sample(
         list(active_api_ids.keys()),
-        k=int(os.getenv(NUM_TEST_CALLS, DEF_TEST_CALLS))
+        k=int(os.getenv(NUM_API_TEST_CALLS, DEF_NUM_API_TEST_CALLS))
     )
 
     for api_id in test_api_ids:
