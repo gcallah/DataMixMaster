@@ -14,6 +14,7 @@ export TEMPLATE_DIR = templates
 export MD_DIR = md
 export UTILS_DIR = utils
 export PANDOC = pandoc
+HEROKU_APP = kou-kou
 PTML_DIR = html_src
 PYLINT = flake8
 PYLINTFLAGS =
@@ -64,7 +65,12 @@ prod: $(INCS) tests docs
 	git pull origin master
 	git push origin master
 
-heroku: FORCE
+heroku:
+	git push heroku master
+
+create_heroku: FORCE
+	heroku login
+	heroku git:remote -a $(HEROKU_APP)
 	# set up heroku env vars:
 	heroku config:set API_DATA="data/APIs.json"
 	heroku config:set AQL_DIR="queries"
