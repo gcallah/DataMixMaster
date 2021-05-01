@@ -60,10 +60,10 @@ docs: $(PYTHONFILES)
 	rm -rf $(HTML_DOCS_DIR)
 	pdoc3 -f --html -o $(DOCS_DIR) -c show_source_code=False --skip-errors $(AQL_DIR) $(SOURCE_DIR) $(LIB_DIR) $(SCRIPTS_DIR)
 
-prod: $(INCS) tests docs
+staging: $(INCS) tests docs
 	-git commit -a
-	git pull origin master
-	git push origin master
+	git pull origin staging
+	git push origin staging
 
 heroku:
 	git push heroku master

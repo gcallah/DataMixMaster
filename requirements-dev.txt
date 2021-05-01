@@ -5,3 +5,4 @@ pytest-cov
 jupyter
 pdoc3
 nose
+PyGithub
