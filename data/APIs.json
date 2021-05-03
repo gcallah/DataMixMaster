@@ -1043,5 +1043,62 @@
         "url": "https://raw.githubusercontent.com/BloombergGraphics/covid-vaccine-tracker-data/master/data/historical-global-doses-administered.csv",
         "key_type": 2,
         "pk_nm": "date"
+    },
+    "56":
+    {
+        "active": true,
+        "name": "Real Gross Domestic Product",
+        "descr": "FRED Real Gross Domestic Product",
+        "dtype": "time series",
+        "stype": "3M",
+        "col_hdr_path": ["observations"],
+        "col_hdr_kind": "key",
+        "data_path": ["observations"],
+        "data_kind": "value",
+        "url": "https://api.stlouisfed.org/fred/series/observations",
+        "params":
+        {
+            "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
+            "file_type": "json",
+            "series_id": "A191RL1Q225SBEA"
+        }
+    },
+    "57":
+    {
+        "active": true,
+        "name": "Real Personal Consumption Expenditures",
+        "descr": "FRED Real Personal Consumption Expenditures",
+        "dtype": "time series",
+        "stype": "3M",
+        "col_hdr_path": ["observations"],
+        "col_hdr_kind": "key",
+        "data_path": ["observations"],
+        "data_kind": "value",
+        "url": "https://api.stlouisfed.org/fred/series/observations",
+        "params":
+        {
+            "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
+            "file_type": "json",
+            "series_id": "DPCERL1Q225SBEA"
+        }
+    },
+    "58":
+    {
+        "active": true,
+        "name": "Real Personal Consumption Expenditures: Goods",
+        "descr": "FRED Real Personal Consumption Expenditures: Goods",
+        "dtype": "time series",
+        "stype": "3M",
+        "col_hdr_path": ["observations"],
+        "col_hdr_kind": "key",
+        "data_path": ["observations"],
+        "data_kind": "value",
+        "url": "https://api.stlouisfed.org/fred/series/observations",
+        "params":
+        {
+            "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
+            "file_type": "json",
+            "series_id": "DGDSRL1Q225SBEA"
+        }
     }
 }
