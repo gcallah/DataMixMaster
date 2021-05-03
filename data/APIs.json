@@ -1157,5 +1157,62 @@
             "file_type": "json",
             "series_id": "DSERRL1Q225SBEA"
         }
+    },
+    "62":
+    {
+        "active": true,
+        "name": "Real Gross Private Domestic Investment",
+        "descr": "FRED Real Gross Private Domestic Investment",
+        "dtype": "time series",
+        "stype": "3M",
+        "col_hdr_path": ["observations"],
+        "col_hdr_kind": "key",
+        "data_path": ["observations"],
+        "data_kind": "value",
+        "url": "https://api.stlouisfed.org/fred/series/observations",
+        "params":
+        {
+            "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
+            "file_type": "json",
+            "series_id": "A006RL1Q225SBEA"
+        }
+    },
+    "63":
+    {
+        "active": true,
+        "name": "Real Gross Private Domestic Investment: Fixed Investment",
+        "descr": "FRED Real Gross Private Domestic Investment: Fixed Investment",
+        "dtype": "time series",
+        "stype": "3M",
+        "col_hdr_path": ["observations"],
+        "col_hdr_kind": "key",
+        "data_path": ["observations"],
+        "data_kind": "value",
+        "url": "https://api.stlouisfed.org/fred/series/observations",
+        "params":
+        {
+            "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
+            "file_type": "json",
+            "series_id": "A007RL1Q225SBEA"
+        }
+    },
+    "64":
+    {
+        "active": true,
+        "name": "Real Gross Private Domestic Investment: Fixed Investment: Nonresidential",
+        "descr": "FRED Real Gross Private Domestic Investment: Fixed Investment: Nonresidential",
+        "dtype": "time series",
+        "stype": "3M",
+        "col_hdr_path": ["observations"],
+        "col_hdr_kind": "key",
+        "data_path": ["observations"],
+        "data_kind": "value",
+        "url": "https://api.stlouisfed.org/fred/series/observations",
+        "params":
+        {
+            "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
+            "file_type": "json",
+            "series_id": "A008RL1Q225SBEA"
+        }
     }
 }
