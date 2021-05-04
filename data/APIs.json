@@ -1328,5 +1328,62 @@
             "file_type": "json",
             "series_id": "A253RL1Q225SBEA"
         }
+    },
+    "71":
+    {
+        "active": true,
+        "name": "Real Exports of Services",
+        "descr": "FRED Real Exports of Services",
+        "dtype": "time series",
+        "stype": "3M",
+        "col_hdr_path": ["observations"],
+        "col_hdr_kind": "key",
+        "data_path": ["observations"],
+        "data_kind": "value",
+        "url": "https://api.stlouisfed.org/fred/series/observations",
+        "params":
+        {
+            "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
+            "file_type": "json",
+            "series_id": "A646RL1Q225SBEA"
+        }
+    },
+    "72":
+    {
+        "active": true,
+        "name": "Real Imports of Goods and Services",
+        "descr": "FRED Real Imports of Goods and Services",
+        "dtype": "time series",
+        "stype": "3M",
+        "col_hdr_path": ["observations"],
+        "col_hdr_kind": "key",
+        "data_path": ["observations"],
+        "data_kind": "value",
+        "url": "https://api.stlouisfed.org/fred/series/observations",
+        "params":
+        {
+            "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
+            "file_type": "json",
+            "series_id": "A021RL1Q158SBEA"
+        }
+    },
+    "73":
+    {
+        "active": true,
+        "name": "Real Imports of Goods",
+        "descr": "FRED Real Imports of Goods",
+        "dtype": "time series",
+        "stype": "3M",
+        "col_hdr_path": ["observations"],
+        "col_hdr_kind": "key",
+        "data_path": ["observations"],
+        "data_kind": "value",
+        "url": "https://api.stlouisfed.org/fred/series/observations",
+        "params":
+        {
+            "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
+            "file_type": "json",
+            "series_id": "A255RL1Q225SBEA"
+        }
     }
 }
