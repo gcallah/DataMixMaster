@@ -356,6 +356,41 @@ NL_MM_LIB = [
                             'Seasonally Adjusted Annual Rate',
                   'file_nm': 'a255rl1q225sbea',
                   'OUTPUT_DIR': NL_MM_OUT_DIR}),
+    Page(url_path='a656rl1q225sbea.html',
+         descr_nm='Real Imports of Services',
+         dir=None,
+         dir_links_file=None,
+         script=Path('standard.sh'),
+         add_env={'SPEC_FILE_NM': 'sfa_standard_fred.yaml',
+                  'api_id': '74',
+                  'col_nm': 'Percent Change from Preceding Period, '
+                            'Seasonally Adjusted Annual Rate',
+                  'file_nm': 'a656rl1q225sbea',
+                  'OUTPUT_DIR': NL_MM_OUT_DIR}),
+    Page(url_path='a822rl1q225sbea.html',
+         descr_nm='Real Government Consumption Expenditures and Gross '
+                  'Investment',
+         dir=None,
+         dir_links_file=None,
+         script=Path('standard.sh'),
+         add_env={'SPEC_FILE_NM': 'sfa_standard_fred.yaml',
+                  'api_id': '75',
+                  'col_nm': 'Percent Change from Preceding Period, '
+                            'Seasonally Adjusted Annual Rate',
+                  'file_nm': 'a822rl1q225sbea',
+                  'OUTPUT_DIR': NL_MM_OUT_DIR}),
+    Page(url_path='a823rl1q225sbea.html',
+         descr_nm='Real Government Consumption Expenditures and Gross '
+                  'Investment: Federal',
+         dir=None,
+         dir_links_file=None,
+         script=Path('standard.sh'),
+         add_env={'SPEC_FILE_NM': 'sfa_standard_fred.yaml',
+                  'api_id': '76',
+                  'col_nm': 'Percent Change from Preceding Period, '
+                            'Seasonally Adjusted Annual Rate',
+                  'file_nm': 'a823rl1q225sbea',
+                  'OUTPUT_DIR': NL_MM_OUT_DIR}),
 ]
 NL_RtN = 'nl_rtn'
 NL_RtN_OUT_DIR = SFA_DIR / NL_RtN
