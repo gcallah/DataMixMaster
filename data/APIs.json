@@ -1214,5 +1214,62 @@
             "file_type": "json",
             "series_id": "A008RL1Q225SBEA"
         }
+    },
+    "65":
+    {
+        "active": true,
+        "name": "Real Gross Private Domestic Investment: Fixed Investment: Nonresidential: Structures",
+        "descr": "FRED Real Gross Private Domestic Investment: Fixed Investment: Nonresidential: Structures",
+        "dtype": "time series",
+        "stype": "3M",
+        "col_hdr_path": ["observations"],
+        "col_hdr_kind": "key",
+        "data_path": ["observations"],
+        "data_kind": "value",
+        "url": "https://api.stlouisfed.org/fred/series/observations",
+        "params":
+        {
+            "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
+            "file_type": "json",
+            "series_id": "A009RL1Q225SBEA"
+        }
+    },
+    "66":
+    {
+        "active": true,
+        "name": "Real Gross Private Domestic Investment: Fixed Investment: Nonresidential: Equipment",
+        "descr": "FRED Real Gross Private Domestic Investment: Fixed Investment: Nonresidential: Equipment",
+        "dtype": "time series",
+        "stype": "3M",
+        "col_hdr_path": ["observations"],
+        "col_hdr_kind": "key",
+        "data_path": ["observations"],
+        "data_kind": "value",
+        "url": "https://api.stlouisfed.org/fred/series/observations",
+        "params":
+        {
+            "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
+            "file_type": "json",
+            "series_id": "Y033RL1Q225SBEA"
+        }
+    },
+    "67":
+    {
+        "active": true,
+        "name": "Real Gross Private Domestic Investment: Fixed Investment: Nonresidential: Intellectual Property Products",
+        "descr": "FRED Real Gross Private Domestic Investment: Fixed Investment: Nonresidential: Intellectual Property Products",
+        "dtype": "time series",
+        "stype": "3M",
+        "col_hdr_path": ["observations"],
+        "col_hdr_kind": "key",
+        "data_path": ["observations"],
+        "data_kind": "value",
+        "url": "https://api.stlouisfed.org/fred/series/observations",
+        "params":
+        {
+            "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
+            "file_type": "json",
+            "series_id": "Y001RL1Q225SBEA"
+        }
     }
 }
