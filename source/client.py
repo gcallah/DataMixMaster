@@ -77,7 +77,7 @@ ABOUT_PAGE = {
 QUERY_FORM = 'query/form'
 QUERY_FORM_PAGE = {
     TYPE: FORM,
-    TITLE: 'Query an API!',
+    TITLE: 'Enter title',
     FORM: [
         {
             NAME: 'api_ids',
