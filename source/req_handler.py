@@ -14,7 +14,7 @@ from exceptions.exceptions import (
     UnknownDataSetFormatError, MethodNotAllowedError,
     UnknownSubprocessError, SubprocessError
 )
-from source.log import log_info, log_error
+from source.log import log_error
 from source.transform import retitle
 from source.str_utils import is_true
 
@@ -73,7 +73,7 @@ def subproc_fetch(env) -> DataSet:
                             stdout=subprocess.PIPE,
                             env=env,
                             text=True)
-    log_info(f'Exited subprocess. stdout: {result.stdout}')
+    # log_info(f'Exited subprocess. stdout: {result.stdout}')
     if result.stderr:
         log_error(f'Exited subprocess. stderr: {result.stderr}')
     try:
