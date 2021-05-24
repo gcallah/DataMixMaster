@@ -495,7 +495,16 @@ NL_RtN_LIB = [
          add_env={'SPEC_FILE_NM': 'opentable.yaml',
                   'api_id': '51',
                   'file_nm': 'opentable',
-                  'OUTPUT_DIR': NL_RtN_OUT_DIR})
+                  'OUTPUT_DIR': NL_RtN_OUT_DIR}),
+    Page(url_path='employment.html',
+         descr_nm='Employment levels relative to Jan 4-31 2020',
+         dir=None,
+         dir_links_file=None,
+         script=Path('standard.sh'),
+         add_env={'SPEC_FILE_NM': 'employment.yaml',
+                  'api_id': '81',
+                  'file_nm': 'employment',
+                  'OUTPUT_DIR': NL_RtN_OUT_DIR}),
 ]
 
 

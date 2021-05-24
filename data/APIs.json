@@ -1518,5 +1518,31 @@
             "file_type": "json",
             "series_id": "A191RP1Q027SBEA"
         }
+    },
+    "81":
+    {
+        "active": true,
+        "name": "Employment levels relative to Jan 4-31 2020",
+        "descr": "TrackTheRecovery: Employment levels relative to Jan 4-31 2020 from Paychex, Intuit, Earnin and Kronos",
+        "dtype": "time series",
+        "stype": "1D",
+        "format": "csv",
+        "url": "https://raw.githubusercontent.com/OpportunityInsights/EconomicTracker/main/data/Employment%20-%20National%20-%20Daily.csv",
+        "key_type": 3,
+        "pk_tokens":
+        [
+            {
+                "col": "year",
+                "fmt": "%Y"
+            },
+            {
+                "col": "month",
+                "fmt": "%m"
+            },
+            {
+                "col": "day",
+                "fmt": "%d"
+            }
+        ]
     }
 }

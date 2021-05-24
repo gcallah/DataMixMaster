@@ -228,7 +228,7 @@ class DataSet(object):
         df = add_cols(api, df)
         df = make_pk(api, df)
         col_nms = list(df) if df is not None else None
-        footnotes = {SOURCE: api.get(SOURCE) or api.get(NAME),
+        footnotes = {SOURCE: api.get(SOURCE) or api.get(DESCR),
                      LINK: api.get(LINK) or api.get(URL),
                      DATA_DESCR: api.get(DATA_DESCR, 'unmodified')}
         cols = [Col(name=col_nm, footnotes=footnotes) for col_nm in col_nms]
