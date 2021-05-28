@@ -14,6 +14,7 @@ COL_AXIS = 1
 DIFF = 'diff'
 DEF_ORIGIN = 'start_day'
 DEF_DOWNSAMPLE = 'mean'
+DEF_DOWNSAMPLE_FALLBACK = 'first'
 
 
 def select_rows(ds: DataSet, cond: str) -> DataSet:
@@ -44,8 +45,6 @@ def type_ds(ds: DataSet, type_: str) -> DataSet:
         # remove non-numeric entries in a column
         # Q: should this removal be an AQL option?
         # Q: should this removal be added to Column footnotes?
-        # TODO: removal doesn't entirely work. Since typing is done by column,
-        #   and we
         for col_nm in ds.data:
             ds.data = ds.data[pd.to_numeric(
                 ds.data[col_nm], errors='coerce'
@@ -164,10 +163,12 @@ def _downsample(ds: DataSet,
 
 
 def _default_downsample(ds: DataSet, freq: str) -> DataSet:
-    ds.data = ds.data.astype(FLOAT64)
-    ds.data = ds.data.astype(INT64)
-    ds.data = ds.data.resample(freq).agg(DEF_DOWNSAMPLE)
-    # todo: handle cases we don't apply the default downsample to
+    try:
+        ds.data = ds.data.astype(FLOAT64)
+        ds.data = ds.data.astype(INT64)
+        ds.data = ds.data.resample(freq).agg(DEF_DOWNSAMPLE)
+    except ValueError:
+        ds.data = ds.data.resample(freq).agg(DEF_DOWNSAMPLE_FALLBACK)
     return ds
 
 

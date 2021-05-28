@@ -31,21 +31,17 @@ def test_default_column_specs_resample(from_api_call):
     """
     index = pd.date_range(start='2020-01-01', periods=24, freq='1D')
     index.name = get_common_pk_nm(TIME_SERIES, '1D')
-    data = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12',
-            '13', '14', '15', '16', '17', '18', '19', '20', '21', '22',
-            '23', '24']
-    col_nms = ['val']
-    df = pd.DataFrame(data=data,
-                      index=index,
-                      columns=col_nms)
-    cols = [
-        Col(name='val')
-    ]
+    data = {'val': ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11',
+                    '12', '13', '14', '15', '16', '17', '18', '19', '20', '21',
+                    '22', '23', '24'],
+            'fetch_date': '2021-01-01'}
+    df = pd.DataFrame(data,
+                      index=index)
     ds = DataSet(name='test',
                  descr='test transform from monthly to yearly',
                  dtype=TIME_SERIES,
                  stype='1D',
-                 cols=cols,
+                 cols=[Col(col_nm) for col_nm in data],
                  df=df)
     from_api_call.return_value = ds
     yaml_text = f"""
@@ -60,12 +56,10 @@ def test_default_column_specs_resample(from_api_call):
     ds = aql.exec()
     correct_index = pd.to_datetime(['2020-01-01', '2020-01-08', '2020-01-15',
                                     '2020-01-22'])
-    correct_data = [4, 11, 18, 23]
-    correct_col_nms = ['val']
+    correct_data = {'val': [4, 11, 18, 23],
+                    'fetch_date': '2021-01-01'}
     correct_df = pd.DataFrame(data=correct_data,
-                              index=correct_index,
-                              columns=correct_col_nms)
-    print(f'{ds.data=}')
+                              index=correct_index)
     assert ds.data.equals(correct_df)
 
 
