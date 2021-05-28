@@ -13,6 +13,7 @@ PANDAS_INT64 = 'Int64'
 COL_AXIS = 1
 DIFF = 'diff'
 DEF_ORIGIN = 'start_day'
+DEF_DOWNSAMPLE = 'mean'
 
 
 def select_rows(ds: DataSet, cond: str) -> DataSet:
@@ -61,7 +62,7 @@ def type_ds(ds: DataSet, type_: str) -> DataSet:
 
 def resample(ds: DataSet,
              freq: str,
-             func: str,
+             func: str = None,
              origin: str = None,
              label: str = None,
              closed: str = None) -> DataSet:
@@ -151,12 +152,22 @@ def _downsample(ds: DataSet,
     Resample a DataSet from a higher frequency to a lower frequency. One
     function is applied across all columns of the DataSet.
     """
+    if not func:
+        return _default_downsample(ds, freq)
     ds.data = ds.data.resample(
         freq,
         origin=origin,
         label=label,
         closed=closed
     ).agg(func)
+    return ds
+
+
+def _default_downsample(ds: DataSet, freq: str) -> DataSet:
+    ds.data = ds.data.astype(FLOAT64)
+    ds.data = ds.data.astype(INT64)
+    ds.data = ds.data.resample(freq).agg(DEF_DOWNSAMPLE)
+    # todo: handle cases we don't apply the default downsample to
     return ds
 
 

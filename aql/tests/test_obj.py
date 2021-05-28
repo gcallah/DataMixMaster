@@ -23,6 +23,53 @@ SAMPLES_DIR = "yaml_samples"
 
 
 @patch.object(DataSet, 'from_api_call')
+def test_default_column_specs_resample(from_api_call):
+    """
+    Test that if the DataSet's frequency does not match the target frequency
+    and if the aql does not provide a resampling function, that we use our
+    own resampling function.
+    """
+    index = pd.date_range(start='2020-01-01', periods=24, freq='1D')
+    index.name = get_common_pk_nm(TIME_SERIES, '1D')
+    data = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12',
+            '13', '14', '15', '16', '17', '18', '19', '20', '21', '22',
+            '23', '24']
+    col_nms = ['val']
+    df = pd.DataFrame(data=data,
+                      index=index,
+                      columns=col_nms)
+    cols = [
+        Col(name='val')
+    ]
+    ds = DataSet(name='test',
+                 descr='test transform from monthly to yearly',
+                 dtype=TIME_SERIES,
+                 stype='1D',
+                 cols=cols,
+                 df=df)
+    from_api_call.return_value = ds
+    yaml_text = f"""
+     before-queries:
+       freq: 7D
+
+     queries:
+       - id: 987654321
+    """
+    aql = parse_aql(yaml_text)
+    aql.pretty_print()
+    ds = aql.exec()
+    correct_index = pd.to_datetime(['2020-01-01', '2020-01-08', '2020-01-15',
+                                    '2020-01-22'])
+    correct_data = [4, 11, 18, 23]
+    correct_col_nms = ['val']
+    correct_df = pd.DataFrame(data=correct_data,
+                              index=correct_index,
+                              columns=correct_col_nms)
+    print(f'{ds.data=}')
+    assert ds.data.equals(correct_df)
+
+
+@patch.object(DataSet, 'from_api_call')
 def test_reduce(from_api_call):
     index = pd.date_range(start='1/1/2020', periods=3, freq='1M')
     index.name = get_common_pk_nm(TIME_SERIES, '1M')
@@ -115,7 +162,8 @@ def test_reorient(from_api_call):
         dtype=TIME_SERIES,
         stype="1M",
         df=df,
-        orientation=HORIZONTAL
+        orientation=HORIZONTAL,
+        cols=[Col(name=nm) for nm in col_nms],
     )
     from_api_call.return_value = ds
     yaml_text = """
@@ -204,13 +252,11 @@ def test_remove_nan_rows(from_api_call):
         descr="test ds",
         dtype=TIME_SERIES,
         stype="1M",
-        df=df
+        df=df,
+        cols=[Col(name=nm) for nm in col_nms],
     )
     from_api_call.return_value = ds
     yaml_text = """
-    before-queries:
-      freq: 1MS
-
     queries:
       - id: 987654321
 
@@ -240,14 +286,12 @@ def test_rename_dataset(from_api_call):
         descr="test ds",
         dtype=TIME_SERIES,
         stype="1M",
-        df=df
+        df=df,
+        cols=[Col(name=nm) for nm in col_nms],
     )
     from_api_call.return_value = ds
     title = 'I expect that you call me this.'
     yaml_text = f"""
-    before-queries:
-      freq: 1MS
-
     queries:
       - id: 987654321
 
