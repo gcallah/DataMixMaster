@@ -15,6 +15,8 @@ DIFF = 'diff'
 DEF_ORIGIN = 'start_day'
 DEF_DOWNSAMPLE = 'mean'
 DEF_DOWNSAMPLE_FALLBACK = 'first'
+FFILL = 'ffill'
+DEF_UPSAMPLE = FFILL
 
 
 def select_rows(ds: DataSet, cond: str) -> DataSet:
@@ -176,7 +178,9 @@ def _upsample(ds: DataSet, freq: str, func: str) -> DataSet:
     """
     Convert a DataSet with lower sampling freq. to higher sampling freq.
     """
-    if 'ffill' == func:
+    if not func:
+        return _upsample(ds, freq, DEF_UPSAMPLE)
+    if FFILL == func:
         ds.data = ds.data.to_period(freq=ds.stype)
         ds.data = ds.data.resample(freq).ffill()
         ds.data.index = ds.data.index.to_timestamp()
