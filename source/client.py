@@ -95,6 +95,11 @@ QUERY_FORM_PAGE = {
             NAME: 'page',
             TYPE: BOOL,
             VAL: False
+        },
+        {
+            NAME: 'freq',
+            TYPE: STR,
+            VAL: None
         }
     ],
     URL: "/fetch_data",
