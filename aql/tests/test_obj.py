@@ -54,7 +54,7 @@ def test_default_column_specs_downsample(from_api_call):
     ds = parse_aql(yaml_text).exec()
     correct_index = pd.to_datetime(['2020-01-01', '2020-01-08', '2020-01-15',
                                     '2020-01-22'])
-    correct_data = {'val': [4, 11, 18, 23],
+    correct_data = {'val': [4.0, 11.0, 18.0, 23.0],
                     'fetch_date': '2021-01-01'}
     correct_df = pd.DataFrame(data=correct_data,
                               index=correct_index)

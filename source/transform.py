@@ -167,7 +167,6 @@ def _downsample(ds: DataSet,
 def _default_downsample(ds: DataSet, freq: str) -> DataSet:
     try:
         ds.data = ds.data.astype(FLOAT64)
-        ds.data = ds.data.astype(INT64)
         ds.data = ds.data.resample(freq).agg(DEF_DOWNSAMPLE)
     except ValueError:
         ds.data = ds.data.resample(freq).agg(DEF_DOWNSAMPLE_FALLBACK)
