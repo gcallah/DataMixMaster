@@ -1506,7 +1506,7 @@
         "name": "Gross Domestic Product",
         "descr": "FRED Gross Domestic Product",
         "dtype": "time series",
-        "stype": "3M",
+        "stype": "3MS",
         "col_hdr_path": ["observations"],
         "col_hdr_kind": "key",
         "data_path": ["observations"],
