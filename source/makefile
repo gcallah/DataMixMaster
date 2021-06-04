@@ -5,6 +5,7 @@ include ../common.mk
 export PROJ_DIR = ..
 export PYTHONPATH = $(PROJ_DIR)
 export SOURCE_DIR = $(PROJ_DIR)/source
+export CSS_DIR = ../static/css
 
 # test a python file:
 %.py: FORCE
