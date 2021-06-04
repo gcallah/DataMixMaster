@@ -262,7 +262,8 @@ class DefaultColSpecs(AQLObject):
     """
     def exec(self, **kwargs):
         """
-        Selects all the DataSet's columns. If the target frequency differs from the
+        Selects all the DataSet's columns.
+        If the target frequency differs from the
         DataSet's frequency, then applies a default transformation.
         """
         from aql.parse import FREQ
