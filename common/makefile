@@ -1,25 +1,11 @@
 # Copyright © 2020 API MixMaster LLC. All rights reserved.
-TESTDIR = tests
-PYLINT = flake8
-PYLINTFLAGS = --exclude=__main__.py
-PYTHONFILES = $(shell ls *.py)
-TEST_FILES = $(shell ls $(TESTDIR)/test_*.py)
+include ../common.mk
 
 FORCE:
 
-prod: tests
-	-git commit -a
-	git push origin master
-
-lint: $(patsubst %.py,%.pylint,$(PYTHONFILES))
-
 pytests: FORCE
-	./pytests.sh capture
 
 tests: pytests lint
-
-%.pylint:
-	$(PYLINT) $(PYLINTFLAGS) $*.py
 
 # test a python file:
 %.py: FORCE

@@ -591,7 +591,7 @@ def test_row_filter(from_api_call):
 # back when joined to other columns in the DataSet have an entry for that date.
 @pytest.mark.skip("This behavior needs reconsideration.")
 @patch.object(DataSet, 'from_api_call')
-def test_rows_with_uncastible_data(from_api_call):
+def test_rows_with_uncastable_data(from_api_call):
     """
     Test that rows with data that can't be cast to the requested type are
     removed from the result DataSet.

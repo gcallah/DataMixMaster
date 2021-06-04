@@ -10,9 +10,9 @@ export HTML_DOCS_DIR = $(DOCS_DIR)/source
 export TEST_DATA = test_data
 export REQ_DIR = $(PROJ_DIR)
 export SCRIPTS_DIR = $(PROJ_DIR)/scripts
-export TEMPLATE_DIR = templates
-export MD_DIR = md
-export UTILS_DIR = utils
+export TEMPLATE_DIR = $(PROJ_DIR)/templates
+export MD_DIR = $(PROJ_DIR)/md
+export UTILS_DIR = $(PROJ_DIR)/utils
 export PANDOC = pandoc
 HEROKU_APP = kou-kou-api
 PTML_DIR = html_src
@@ -62,7 +62,6 @@ docs: $(PYTHONFILES)
 
 staging: $(INCS) tests docs
 	-git commit -a
-	git pull origin staging
 	git push origin staging
 
 heroku:
