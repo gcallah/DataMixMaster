@@ -23,6 +23,7 @@ DS = 'DataSet'
 DSS = 'DataSets'
 DEF_ORIGIN = 'start_day'
 TAB_STOP = 4
+DEF_COL_SPECS_NM = "def_column_specs"
 
 
 class AQLObject:
@@ -110,7 +111,7 @@ class AQLField(AQLObject):
 
     def pretty_print(self, indent=0):
         self._indent_print(indent)
-        log_info(" "*(indent+TAB_STOP) + self.value)
+        log_info(" "*(indent+TAB_STOP) + str(self.value))
 
 
 class AQLList(AQLObject):
@@ -178,6 +179,13 @@ class AQLQuery(OrderedAQLDict):
     """
     Holds query to fetch and transform a DataSet from a single source.
     """
+    def __init__(self, name, dct, order):
+        super().__init__(name, dct, order)
+        from aql.parse import COLS
+        if COLS not in self.dct:
+            self.dct[COLS] = DefaultColSpecs(DEF_COL_SPECS_NM)
+            self.order.append(COLS)
+
     def exec(self, **kwargs) -> DataSet:
         ret = kwargs.copy()
         for k in self.order:
@@ -246,6 +254,39 @@ class AQLRowCond(AQLField):
         """
         # print(f"Filter rows by condition: {self.value}")
         return select_rows(kwargs[DS], self.value)
+
+
+class DefaultColSpecs(AQLObject):
+    """
+    A default column specification for when one isn't given in the AQL.
+    """
+    def exec(self, **kwargs):
+        """
+        Selects all the DataSet's columns. If the target frequency differs from the
+        DataSet's frequency, then applies a default transformation.
+        """
+        from aql.parse import FREQ
+        ds = kwargs[DS].copy()
+        if not (freq := kwargs.get(FREQ)):
+            return ds
+        return join_cols(self.resample_all(ds, freq))
+
+    @classmethod
+    def resample_all(cls, ds: DataSet, freq: str) -> List[DataSet]:
+        """
+        Resample all columns.
+        """
+        return [cls.resample_one(ds, col_nm, freq) for col_nm in ds.data]
+
+    @staticmethod
+    def resample_one(ds: DataSet, col_nm, freq: str) -> DataSet:
+        """
+        Resample one column.
+        """
+        return resample(
+            ds=select_col(ds.copy(), col_nm),
+            freq=freq,
+        )
 
 
 class AQLColSpecs(AQLList):

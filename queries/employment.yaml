@@ -1,0 +1,48 @@
+# Copyright © 2021 API MixMaster LLC. All rights reserved.
+
+consts:
+  &NO_CHANGE null
+
+queries:
+  - id: 81
+    cols:
+      - name: emp_combined
+        type: float64
+        format: ".2%"
+      - name: emp_combined_inclow
+        type: float64
+        format: ".2%"
+      - name: emp_combined_incmiddle
+        type: float64
+        format: ".2%"
+      - name: emp_combined_inchigh
+        type: float64
+        format: ".2%"
+      - name: emp_combined_ss40
+        type: float64
+        format: ".2%"
+      - name: emp_combined_ss60
+        type: float64
+        format: ".2%"
+      - name: emp_combined_ss65
+        type: float64
+        format: ".2%"
+      - name: emp_combined_ss70
+        type: float64
+        format: ".2%"
+      - name: emp_combined_retail
+        type: float64
+        format: ".2%"
+      - name: emp_combined_retail_inclow
+        type: float64
+        format: ".2%"
+      - name: emp_combined_retail_incmiddle
+        type: float64
+        format: ".2%"
+      - name: emp_combined_retail_inchigh
+        type: float64
+        format: ".2%"
+      - name: emp_combined_advance
+
+post-join:
+  title: "Employment levels relative to Jan 4-31 2020"

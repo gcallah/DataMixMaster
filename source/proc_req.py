@@ -10,7 +10,7 @@ from typing import Optional, List
 import yaml
 from propargs.propargs import PropArgs
 
-from aql.parse import parse_aql
+from aql.parse import parse_aql, QUERIES, BEFORE_QUERIES, FREQ, ID
 from source.constants import SUB_PROC_RESP_SEP, API_IDS, API_ID  # noqa
 from exceptions.exceptions import (
     ExceptionWithCodeAndMsg,
@@ -41,7 +41,8 @@ def _fetch_ds() -> DataSet:
         api_id=kwargs.get(API_ID),
         api_ids=api_ids.split(',') if api_ids else None,
         spec_file_nm=kwargs.get('SPEC_FILE_NM'),
-        spec_str=kwargs.get('SPEC_STR')
+        spec_str=kwargs.get('SPEC_STR'),
+        freq=kwargs.get(FREQ)
     )
     aql = parse_aql(query_str, **kwargs)
     ds = aql.exec()
@@ -52,16 +53,17 @@ def _get_query_str(
         api_id: str = None,
         api_ids: List[str] = None,
         spec_file_nm: Optional[str] = None,
-        spec_str: Optional[str] = None
+        spec_str: Optional[str] = None,
+        freq: Optional[str] = None,
 ) -> str:
     if spec_str:
         return spec_str
     elif spec_file_nm:
         return _get_from_file(spec_file_nm)
     elif api_ids:
-        return _make_query_str(api_ids)
+        return _make_query_str(api_ids, freq)
     elif api_id:
-        return _make_query_str([api_id])
+        return _make_query_str([api_id], freq)
 
 
 def _get_from_file(file_nm):
@@ -76,12 +78,12 @@ def _get_from_file(file_nm):
     return query_str
 
 
-def _make_query_str(api_ids):
-    return yaml.dump({
-        'queries': [
-            {'id': id_}
-            for id_ in api_ids]
-    })
+def _make_query_str(api_ids, freq: Optional[str] = None):
+    aql_dct = {}
+    if freq:
+        aql_dct[BEFORE_QUERIES] = {FREQ: freq}
+    aql_dct[QUERIES] = [{ID: id_} for id_ in api_ids]
+    return yaml.dump(aql_dct)
 
 
 def _env_to_prop_dict():

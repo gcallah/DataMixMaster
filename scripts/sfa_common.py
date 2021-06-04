@@ -29,6 +29,7 @@ def fetch_retry(env) -> Optional[DataSet]:
     longer.
     """
     n = 0
+    print(f'Fetching DataSet: {env=}')
     while not (ds := _fetch(env)):
         if (n := n + 1) > MAX_RETRY:
             return None

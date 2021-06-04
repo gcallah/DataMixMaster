@@ -11,7 +11,7 @@ BASE_BRANCH = 'master'
 ORGANIZATION = 'AthenaKouKou'
 REPO_NAME = 'APIMixMaster'
 TOKEN = os.getenv('GITHUB_TOKEN')
-REVIEWERS = ['gcallah', 'seanckaneohe', 'NathanConroy', 'mthrndr']
+REVIEWERS = ['gcallah', 'mthrndr']
 
 
 def get_prs():

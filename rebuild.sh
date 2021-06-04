@@ -7,7 +7,7 @@ touch rebuild
 export project_name=sfadashboard
 
 # get new source code onto the server
-git pull origin master
+git pull origin staging
 # activate our virtual env:
 source /home/$project_name/.virtualenvs/APIMM_venv/bin/activate
 # install all of our packages:

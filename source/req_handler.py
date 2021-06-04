@@ -7,6 +7,7 @@ from pathlib import Path
 
 from flask import Response, make_response, Request
 
+from aql.parse import FREQ
 from source.constants import SUB_PROC_RESP_SEP, API_IDS, API_ID
 from source.converters.converters import convert, JSON, CSV, HTML
 from source.data_set import DataSet
@@ -14,7 +15,7 @@ from exceptions.exceptions import (
     UnknownDataSetFormatError, MethodNotAllowedError,
     UnknownSubprocessError, SubprocessError
 )
-from source.log import log_info, log_error
+from source.log import log_error
 from source.transform import retitle
 from source.str_utils import is_true
 
@@ -39,7 +40,8 @@ def handle_fetch_req(request: Request):
         args.get(API_ID),
         args.get(API_IDS),
         args.get(SPEC_FILE_NM),
-        args.get(SPEC_STR)
+        args.get(SPEC_STR),
+        args.get(FREQ)
     )
     ds = subproc_fetch(env)
     ds = retitle(ds, args.get(TITLE))
@@ -73,7 +75,7 @@ def subproc_fetch(env) -> DataSet:
                             stdout=subprocess.PIPE,
                             env=env,
                             text=True)
-    log_info(f'Exited subprocess. stdout: {result.stdout}')
+    # log_info(f'Exited subprocess. stdout: {result.stdout}')
     if result.stderr:
         log_error(f'Exited subprocess. stderr: {result.stderr}')
     try:
@@ -92,7 +94,8 @@ def subproc_fetch(env) -> DataSet:
 def _get_subproc_env(api_id=None,
                      api_ids=None,
                      spec_file_nm=None,
-                     spec_str=None):
+                     spec_str=None,
+                     freq=None):
     """
     Returns dict with env for subprocess to run on.
     """
@@ -105,6 +108,8 @@ def _get_subproc_env(api_id=None,
         env['SPEC_FILE_NM'] = str(spec_file_nm)
     if spec_str is not None:
         env['SPEC_STR'] = spec_str
+    if freq is not None:
+        env[FREQ] = freq
     return env
 
 

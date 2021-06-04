@@ -13,6 +13,10 @@ PANDAS_INT64 = 'Int64'
 COL_AXIS = 1
 DIFF = 'diff'
 DEF_ORIGIN = 'start_day'
+DEF_DOWNSAMPLE = 'mean'
+DEF_DOWNSAMPLE_FALLBACK = 'first'
+FFILL = 'ffill'
+DEF_UPSAMPLE = FFILL
 
 
 def select_rows(ds: DataSet, cond: str) -> DataSet:
@@ -43,8 +47,6 @@ def type_ds(ds: DataSet, type_: str) -> DataSet:
         # remove non-numeric entries in a column
         # Q: should this removal be an AQL option?
         # Q: should this removal be added to Column footnotes?
-        # TODO: removal doesn't entirely work. Since typing is done by column,
-        #   and we
         for col_nm in ds.data:
             ds.data = ds.data[pd.to_numeric(
                 ds.data[col_nm], errors='coerce'
@@ -61,7 +63,7 @@ def type_ds(ds: DataSet, type_: str) -> DataSet:
 
 def resample(ds: DataSet,
              freq: str,
-             func: str,
+             func: str = None,
              origin: str = None,
              label: str = None,
              closed: str = None) -> DataSet:
@@ -151,6 +153,8 @@ def _downsample(ds: DataSet,
     Resample a DataSet from a higher frequency to a lower frequency. One
     function is applied across all columns of the DataSet.
     """
+    if not func:
+        return _default_downsample(ds, freq)
     ds.data = ds.data.resample(
         freq,
         origin=origin,
@@ -160,11 +164,22 @@ def _downsample(ds: DataSet,
     return ds
 
 
+def _default_downsample(ds: DataSet, freq: str) -> DataSet:
+    try:
+        ds.data = ds.data.astype(FLOAT64)
+        ds.data = ds.data.resample(freq).agg(DEF_DOWNSAMPLE)
+    except ValueError:
+        ds.data = ds.data.resample(freq).agg(DEF_DOWNSAMPLE_FALLBACK)
+    return ds
+
+
 def _upsample(ds: DataSet, freq: str, func: str) -> DataSet:
     """
     Convert a DataSet with lower sampling freq. to higher sampling freq.
     """
-    if 'ffill' == func:
+    if not func:
+        return _upsample(ds, freq, DEF_UPSAMPLE)
+    if FFILL == func:
         ds.data = ds.data.to_period(freq=ds.stype)
         ds.data = ds.data.resample(freq).ffill()
         ds.data.index = ds.data.index.to_timestamp()

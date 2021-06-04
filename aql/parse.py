@@ -397,7 +397,7 @@ def parse_query_spec(spec_nm: str, spec: dict) -> AQLObject:
     return QUERY_SPECS[spec_nm](spec)
 
 
-def parse_query_sec(query_specs: dict) -> AQLDict:
+def parse_query_sec(query_specs: dict) -> AQLQuery:
     """
     An Query Section is comprised of one or more Query Specifications
     """

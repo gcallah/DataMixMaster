@@ -49,6 +49,22 @@ any data.</p></div>
 <dd>
 <div class="desc"><p>Test that the AQL query can format the DataSet's columns.</p></div>
 </dd>
+<dt id="aql.tests.test_obj.test_default_column_specs_downsample"><code class="name flex">
+<span>def <span class="ident">test_default_column_specs_downsample</span></span>(<span>from_api_call)</span>
+</code></dt>
+<dd>
+<div class="desc"><p>Test that if the DataSet's frequency does not match the target frequency
+and if the aql does not provide a downsampling function, that we use our
+own downsampling function.</p></div>
+</dd>
+<dt id="aql.tests.test_obj.test_default_column_specs_upsample"><code class="name flex">
+<span>def <span class="ident">test_default_column_specs_upsample</span></span>(<span>from_api_call)</span>
+</code></dt>
+<dd>
+<div class="desc"><p>Test that if the DataSet's frequency does not match the target frequency
+and if the aql does not provide a upsampling function, that we use our
+own upsampling function.</p></div>
+</dd>
 <dt id="aql.tests.test_obj.test_downsample_closure"><code class="name flex">
 <span>def <span class="ident">test_downsample_closure</span></span>(<span>from_api_call)</span>
 </code></dt>
@@ -191,6 +207,8 @@ we extrapolate the values to months by forward filling.</p>
 <li><code><a title="aql.tests.test_obj.test_aqi_source_id" href="#aql.tests.test_obj.test_aqi_source_id">test_aqi_source_id</a></code></li>
 <li><code><a title="aql.tests.test_obj.test_call_one" href="#aql.tests.test_obj.test_call_one">test_call_one</a></code></li>
 <li><code><a title="aql.tests.test_obj.test_col_formats" href="#aql.tests.test_obj.test_col_formats">test_col_formats</a></code></li>
+<li><code><a title="aql.tests.test_obj.test_default_column_specs_downsample" href="#aql.tests.test_obj.test_default_column_specs_downsample">test_default_column_specs_downsample</a></code></li>
+<li><code><a title="aql.tests.test_obj.test_default_column_specs_upsample" href="#aql.tests.test_obj.test_default_column_specs_upsample">test_default_column_specs_upsample</a></code></li>
 <li><code><a title="aql.tests.test_obj.test_downsample_closure" href="#aql.tests.test_obj.test_downsample_closure">test_downsample_closure</a></code></li>
 <li><code><a title="aql.tests.test_obj.test_downsample_label" href="#aql.tests.test_obj.test_downsample_label">test_downsample_label</a></code></li>
 <li><code><a title="aql.tests.test_obj.test_downsample_origin" href="#aql.tests.test_obj.test_downsample_origin">test_downsample_origin</a></code></li>
