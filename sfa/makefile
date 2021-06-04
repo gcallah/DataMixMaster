@@ -19,11 +19,5 @@ local: $(HTMLFILES) $(INCS)
 	python3 $(UTILS_DIR)/html_checker.py $< 
 	$(UTILS_DIR)/html_include.awk <$< >$@
 
-nocrud:
-	rm *~
-	rm .*swp
-	rm $(PTML_DIR)/*~
-	rm $(PTML_DIR)/.*swp
-
 clean:
 	touch $(PTML_DIR)/*.ptml; make local

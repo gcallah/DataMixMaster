@@ -5,6 +5,8 @@ PYTHONFILES = $(shell ls *.py)
 
 FORCE:
 
+tests: lint pytests
+
 lint: $(patsubst %.py,%.pylint,$(PYTHONFILES))
 
 %.pylint:
@@ -12,6 +14,11 @@ lint: $(patsubst %.py,%.pylint,$(PYTHONFILES))
 
 pytests: FORCE
 	export PYTHONPATH="../:$(PYTHONPATH)"; pytest --verbose --cov-config=.coveragerc --cov=$(PKG)
+
+# test a python file:
+%.py: FORCE
+	$(PYLINT) $(PYLINTFLAGS) $@
+	nosetests tests.test_$* --nocapture
 
 nocrud:
 	-rm *~
