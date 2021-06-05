@@ -4,7 +4,7 @@ import pandas as pd
 from typing import Callable
 
 from exceptions.exceptions import UnknownPostFilterKind
-from source.constants import STRIP_NAN
+from source.constants import STRIP_NAN, TIME_SERIES
 from source.data_set import DataSet, ASC
 
 FLOAT64 = 'float64'
@@ -161,16 +161,47 @@ def _downsample(ds: DataSet,
         label=label,
         closed=closed
     ).agg(func)
+    # print(f'{ds.name} {ds.data=}', file=sys.stderr)
+    return _floor(ds, freq)
+
+
+def _floor_month(ds):
+    ds.data.index = ds.data.index - pd.to_timedelta(ds.data.index.day - 1,
+                                                    unit='d')
     return ds
+
+
+_FLOOR_METHODS = {
+    (TIME_SERIES, 'M'): _floor_month
+}
+
+
+def _floor(ds, freq):
+    """
+    A DataSet's index should be only as precise as its frequency. This method
+    floors the index values up to the precision of the DataSet.
+
+    For instance, the day does not matter for a Monthly dataset. But Pandas
+    requires the year, month, and day to be specified. So for ease
+    of joining two DataSets after transformation, we pick the first date we can
+    without changing the important date parts. For example, if '2020-01-21' is
+    in the index, it will be normalized to `2020-01-01'.
+    """
+    if (ds.dtype, freq[1]) not in _FLOOR_METHODS:
+        return ds
+    return _FLOOR_METHODS[(ds.dtype, freq[1])](ds)
 
 
 def _default_downsample(ds: DataSet, freq: str) -> DataSet:
+    """
+    Apply default downsample function to DataSet.
+    """
     try:
         ds.data = ds.data.astype(FLOAT64)
-        ds.data = ds.data.resample(freq).agg(DEF_DOWNSAMPLE)
+        return _downsample(ds, freq, DEF_DOWNSAMPLE, origin=DEF_ORIGIN)
     except ValueError:
-        ds.data = ds.data.resample(freq).agg(DEF_DOWNSAMPLE_FALLBACK)
-    return ds
+        return _downsample(ds, freq, DEF_DOWNSAMPLE_FALLBACK,
+                           origin=DEF_ORIGIN)
 
 
 def _upsample(ds: DataSet, freq: str, func: str) -> DataSet:

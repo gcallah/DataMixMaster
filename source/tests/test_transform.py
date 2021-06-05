@@ -141,6 +141,57 @@ def test_downsample():
     assert ds == correct_ds
 
 
+def test_downsample_days_to_months():
+    """
+    Test that we can downsample a daily dataset to a monthly dataset. Ensure
+    that the resulting index uses the first of the month for every month.
+    """
+    # Make dates cover Jan, Feb, and first day of march.
+    periods = 60
+    index = pd.date_range(
+        start='1/1/2021', periods=periods, freq='1D'
+    )
+    data = [1] * periods
+    col_nms = ['val']
+
+    cols = [
+        Col(name='val')
+    ]
+
+    df = pd.DataFrame(data=data,
+                      index=index,
+                      columns=col_nms)
+
+    ds = DataSet(name='test',
+                 descr='test transform from daily to monthly',
+                 dtype=TIME_SERIES,
+                 stype='1D',
+                 cols=cols,
+                 df=df)
+
+    ds = resample(ds, '1M', 'sum')
+
+    correct_index = pd.date_range(
+        start='1/1/2021', periods=3, freq='1MS'
+    )
+    correct_data = [31, 28, 1]
+    correct_col_nms = ['val']
+
+    correct_df = pd.DataFrame(data=correct_data,
+                              index=correct_index,
+                              columns=correct_col_nms)
+
+    correct_ds = DataSet(name='test',
+                         descr='test transform from daily to monthly',
+                         dtype=TIME_SERIES,
+                         stype='1M',
+                         cols=[Col(name='val')],
+                         df=correct_df
+                         )
+
+    assert ds == correct_ds
+
+
 @pytest.mark.skip("Expected behavior for the AQL query needs definition.")
 def test_upsample():
     """
