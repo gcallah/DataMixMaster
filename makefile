@@ -15,36 +15,25 @@ export MD_DIR = $(PROJ_DIR)/md
 export UTILS_DIR = $(PROJ_DIR)/utils
 export PANDOC = pandoc
 HEROKU_APP = kou-kou-api
-PTML_DIR = html_src
 PYLINT = flake8
 PYLINTFLAGS =
 PYTHONFILES = $(shell find . -name \*.py)
 
-INCS = $(TEMPLATE_DIR)/head.txt $(TEMPLATE_DIR)/logo.txt $(TEMPLATE_DIR)/menu.txt
-HTMLFILES = $(shell ls $(PTML_DIR)/*.ptml | sed -e 's/.ptml/.html/' | sed -e 's/$(PTML_DIR)\///')
-PTMLFILES = $(shell ls $(MD_DIR)/*.md | sed -e 's/.md/.ptml/' | sed -e 's/$(MD_DIR)/$(PTML_DIR)/')
-
 FORCE:
 
-%.html: $(PTML_DIR)/%.ptml $(PTMLFILES) $(INCS)
-	python3 $(UTILS_DIR)/html_checker.py $<
-	$(UTILS_DIR)/html_include.awk <$< >$@
-	git add $@
-
-nightly_sfa_build: sfa_data local
+# "nightly" should be removed from target name:
+nightly_sfa_build: sfa_data
 
 sfa_data: FORCE
 	cd $(SCRIPTS_DIR); make sfa_data
 	cd $(SFA_DIR); make local
-
-local: $(HTMLFILES) $(INCS)
 
 $(PTML_DIR)/%.ptml: $(MD_DIR)/%.md
 	$(PANDOC) -t html5 <$< >$@
 
 ptml: $(PTMLFILES)
 
-dev_env: FORCE
+dev_env: nightly_sfa_build
 	pip3 install --user -r $(REQ_DIR)/requirements-dev.txt
 
 dev_container: Dockerfile  $(REQ_DIR)/requirements-dev.txt

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 
-# Copyright © 2020-2021 API MixMaster LLC. All rights reserved.
+# Copyright 2020-2021 API MixMaster LLC. All rights reserved.
 import json
 import os
 from http.client import OK
