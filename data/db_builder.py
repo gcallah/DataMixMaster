@@ -80,7 +80,58 @@ def add_user(email, password, first_name, last_name):
         return False
 
 
-if __name__ == "__main__":
-    create_db()
-    print(add_user("leo@gmail.com", "totallySecurePassword", "Leo", "Liu"))
-    print(add_user("leo@gmail.com", "totallyLegitPassword", "Leo", "Liu2"))
+def authenticate_user(email, password):
+    """
+    Attempts to authenticate a email password pair
+
+    Returns:
+        True on successful auth
+        False on unsuccessful auth
+    """
+    db = sqlite3.connect(f)
+    c = db.cursor()
+
+    result = c.execute("""
+    SELECT salt, password FROM users WHERE email = {0}
+    """.format(email)).fetchone()
+    if result is not None:
+        salt = result[0]
+        actual_password = result[1]
+
+        salted_password = password + salt
+        entered_password = sha256(salted_password.encode('utf-8')).hexdigest()
+
+        return actual_password == entered_password
+    return False
+
+
+def remove_user(email, password):
+    """
+    Attempts to remove a user from the user table
+
+    Returns:
+        True on successful removal
+        False otherwise
+    """
+    db = sqlite3.connect(f)
+    c = db.cursor()
+
+    result = c.execute("""
+    SELECT salt, password FROM users WHERE email='{0}'
+    """.format(email)).fetchone()
+    if result is not None:
+        salt = result[0]
+        actual_password = result[1]
+
+        salted_password = password + salt
+        entered_password = sha256(salted_password.encode('utf-8')).hexdigest()
+        if actual_password == entered_password:
+            c.execute("""
+            DELETE FROM users WHERE email='{0}'
+            """.format(email))
+
+            db.commit()
+            db.close()
+            return True
+    db.close()
+    return False
