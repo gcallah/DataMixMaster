@@ -13,6 +13,7 @@ export SCRIPTS_DIR = $(PROJ_DIR)/scripts
 export TEMPLATE_DIR = $(PROJ_DIR)/templates
 export MD_DIR = $(PROJ_DIR)/md
 export UTILS_DIR = $(PROJ_DIR)/utils
+export DATA_DIR = $(PROJ_DIR)/data
 export PANDOC = pandoc
 HEROKU_APP = kou-kou-api
 PYLINT = flake8
@@ -44,6 +45,7 @@ tests: $(PYTHONFILES)
 	cd $(SOURCE_DIR); make tests
 	cd $(LIB_DIR); make tests
 	cd $(SCRIPTS_DIR); make tests
+	cd $(DATA_DIR); make tests
 
 docs: $(PYTHONFILES)
 	rm -rf $(HTML_DOCS_DIR)
