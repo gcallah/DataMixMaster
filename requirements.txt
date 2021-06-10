@@ -1,5 +1,5 @@
 python-dotenv
-flask 
+flask==1.1.4
 flask-cors
 flask-restx
 requests

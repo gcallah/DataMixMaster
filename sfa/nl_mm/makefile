@@ -1,4 +1,5 @@
 # Copyright © 2021 API MixMaster LLC. All rights reserved.
+include ../../common.mk
 
 export TEMPLATE_DIR = ../templates
 PTML_DIR = html_src
@@ -16,12 +17,6 @@ local: $(HTMLFILES) $(INCS)
 	python3 $(UTILS_DIR)/html_checker.py $<
 	$(UTILS_DIR)/html_include.awk <$< >$@
 	git add $@
-
-nocrud:
-	rm *~
-	rm .*swp
-	rm $(PTML_DIR)/*~
-	rm $(PTML_DIR)/.*swp
 
 clean:
 	touch $(PTML_DIR)/*.ptml; make local

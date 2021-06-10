@@ -4,7 +4,7 @@ import pandas as pd
 from typing import Callable
 
 from exceptions.exceptions import UnknownPostFilterKind
-from source.constants import STRIP_NAN
+from source.constants import STRIP_NAN, TIME_SERIES
 from source.data_set import DataSet, ASC
 
 FLOAT64 = 'float64'
@@ -13,6 +13,10 @@ PANDAS_INT64 = 'Int64'
 COL_AXIS = 1
 DIFF = 'diff'
 DEF_ORIGIN = 'start_day'
+DEF_DOWNSAMPLE = 'mean'
+DEF_DOWNSAMPLE_FALLBACK = 'first'
+FFILL = 'ffill'
+DEF_UPSAMPLE = FFILL
 
 
 def select_rows(ds: DataSet, cond: str) -> DataSet:
@@ -43,8 +47,6 @@ def type_ds(ds: DataSet, type_: str) -> DataSet:
         # remove non-numeric entries in a column
         # Q: should this removal be an AQL option?
         # Q: should this removal be added to Column footnotes?
-        # TODO: removal doesn't entirely work. Since typing is done by column,
-        #   and we
         for col_nm in ds.data:
             ds.data = ds.data[pd.to_numeric(
                 ds.data[col_nm], errors='coerce'
@@ -61,7 +63,7 @@ def type_ds(ds: DataSet, type_: str) -> DataSet:
 
 def resample(ds: DataSet,
              freq: str,
-             func: str,
+             func: str = None,
              origin: str = None,
              label: str = None,
              closed: str = None) -> DataSet:
@@ -151,20 +153,64 @@ def _downsample(ds: DataSet,
     Resample a DataSet from a higher frequency to a lower frequency. One
     function is applied across all columns of the DataSet.
     """
+    if not func:
+        return _default_downsample(ds, freq)
     ds.data = ds.data.resample(
         freq,
         origin=origin,
         label=label,
         closed=closed
     ).agg(func)
+    # print(f'{ds.name} {ds.data=}', file=sys.stderr)
+    return _floor(ds, freq)
+
+
+def _floor_month(ds):
+    ds.data.index = ds.data.index - pd.to_timedelta(ds.data.index.day - 1,
+                                                    unit='d')
     return ds
+
+
+_FLOOR_METHODS = {
+    (TIME_SERIES, 'M'): _floor_month
+}
+
+
+def _floor(ds, freq):
+    """
+    A DataSet's index should be only as precise as its frequency. This method
+    floors the index values up to the precision of the DataSet.
+
+    For instance, the day does not matter for a Monthly dataset. But Pandas
+    requires the year, month, and day to be specified. So for ease
+    of joining two DataSets after transformation, we pick the first date we can
+    without changing the important date parts. For example, if '2020-01-21' is
+    in the index, it will be normalized to `2020-01-01'.
+    """
+    if (ds.dtype, freq[1]) not in _FLOOR_METHODS:
+        return ds
+    return _FLOOR_METHODS[(ds.dtype, freq[1])](ds)
+
+
+def _default_downsample(ds: DataSet, freq: str) -> DataSet:
+    """
+    Apply default downsample function to DataSet.
+    """
+    try:
+        ds.data = ds.data.astype(FLOAT64)
+        return _downsample(ds, freq, DEF_DOWNSAMPLE, origin=DEF_ORIGIN)
+    except ValueError:
+        return _downsample(ds, freq, DEF_DOWNSAMPLE_FALLBACK,
+                           origin=DEF_ORIGIN)
 
 
 def _upsample(ds: DataSet, freq: str, func: str) -> DataSet:
     """
     Convert a DataSet with lower sampling freq. to higher sampling freq.
     """
-    if 'ffill' == func:
+    if not func:
+        return _upsample(ds, freq, DEF_UPSAMPLE)
+    if FFILL == func:
         ds.data = ds.data.to_period(freq=ds.stype)
         ds.data = ds.data.resample(freq).ffill()
         ds.data.index = ds.data.index.to_timestamp()

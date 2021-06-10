@@ -84,7 +84,7 @@ def parse_post_join(section: dict) -> AQLDict:
     """
     # print(f"In parse_post_join - section is {section}")
     if not section:
-        raise BadQueryError(f"Post-join contains no post-join instr.")
+        raise BadQueryError("Post-join contains no post-join instr.")
     dct = dict()
     for nm, instr in section.items():
         dct[nm] = parse_post_join_instr(nm, instr)
@@ -125,7 +125,7 @@ def parse_reduce_instr(nm, instr):
 
 def parse_reduce(section: dict) -> AQLReduce:
     if not section:
-        raise BadQueryError(f"Reduce section contains no reduce instr.")
+        raise BadQueryError("Reduce section contains no reduce instr.")
     dct = dict()
     for nm, instr in section.items():
         dct[nm] = parse_reduce_instr(nm, instr)
@@ -180,7 +180,7 @@ def parse_join(section: dict):
     """
     # print("In parse_join")
     if not section:
-        raise BadQueryError(f"join contains no join spec.")
+        raise BadQueryError("join contains no join spec.")
     dct = dict()
     for nm, spec in section.items():
         dct[nm] = parse_join_spec(nm, spec)
@@ -397,7 +397,7 @@ def parse_query_spec(spec_nm: str, spec: dict) -> AQLObject:
     return QUERY_SPECS[spec_nm](spec)
 
 
-def parse_query_sec(query_specs: dict) -> AQLDict:
+def parse_query_sec(query_specs: dict) -> AQLQuery:
     """
     An Query Section is comprised of one or more Query Specifications
     """

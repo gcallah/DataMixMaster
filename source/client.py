@@ -77,7 +77,7 @@ ABOUT_PAGE = {
 QUERY_FORM = 'query/form'
 QUERY_FORM_PAGE = {
     TYPE: FORM,
-    TITLE: 'Query an API!',
+    TITLE: '',
     FORM: [
         {
             NAME: 'api_ids',
@@ -95,6 +95,11 @@ QUERY_FORM_PAGE = {
             NAME: 'page',
             TYPE: BOOL,
             VAL: False
+        },
+        {
+            NAME: 'freq',
+            TYPE: STR,
+            VAL: None
         }
     ],
     URL: "/fetch_data",

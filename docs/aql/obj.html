@@ -292,6 +292,7 @@ list of results.</p></div>
 <li><a title="aql.obj.AQLDict" href="#aql.obj.AQLDict">AQLDict</a></li>
 <li><a title="aql.obj.AQLField" href="#aql.obj.AQLField">AQLField</a></li>
 <li><a title="aql.obj.AQLList" href="#aql.obj.AQLList">AQLList</a></li>
+<li><a title="aql.obj.DefaultColSpecs" href="#aql.obj.DefaultColSpecs">DefaultColSpecs</a></li>
 </ul>
 <h3>Methods</h3>
 <dl>
@@ -601,6 +602,43 @@ list of results.</p></div>
 </dd>
 </dl>
 </dd>
+<dt id="aql.obj.DefaultColSpecs"><code class="flex name class">
+<span>class <span class="ident">DefaultColSpecs</span></span>
+<span>(</span><span>name)</span>
+</code></dt>
+<dd>
+<div class="desc"><p>A default column specification for when one isn't given in the AQL.</p></div>
+<h3>Ancestors</h3>
+<ul class="hlist">
+<li><a title="aql.obj.AQLObject" href="#aql.obj.AQLObject">AQLObject</a></li>
+</ul>
+<h3>Static methods</h3>
+<dl>
+<dt id="aql.obj.DefaultColSpecs.resample_all"><code class="name flex">
+<span>def <span class="ident">resample_all</span></span>(<span>ds: <a title="source.data_set.DataSet" href="../source/data_set.html#source.data_set.DataSet">DataSet</a>, freq: str) ‑> List[<a title="source.data_set.DataSet" href="../source/data_set.html#source.data_set.DataSet">DataSet</a>]</span>
+</code></dt>
+<dd>
+<div class="desc"><p>Resample all columns.</p></div>
+</dd>
+<dt id="aql.obj.DefaultColSpecs.resample_one"><code class="name flex">
+<span>def <span class="ident">resample_one</span></span>(<span>ds: <a title="source.data_set.DataSet" href="../source/data_set.html#source.data_set.DataSet">DataSet</a>, col_nm, freq: str) ‑> <a title="source.data_set.DataSet" href="../source/data_set.html#source.data_set.DataSet">DataSet</a></span>
+</code></dt>
+<dd>
+<div class="desc"><p>Resample one column.</p></div>
+</dd>
+</dl>
+<h3>Methods</h3>
+<dl>
+<dt id="aql.obj.DefaultColSpecs.exec"><code class="name flex">
+<span>def <span class="ident">exec</span></span>(<span>self, **kwargs)</span>
+</code></dt>
+<dd>
+<div class="desc"><p>Selects all the DataSet's columns.
+If the target frequency differs from the
+DataSet's frequency, then applies a default transformation.</p></div>
+</dd>
+</dl>
+</dd>
 <dt id="aql.obj.FormatColTI"><code class="flex name class">
 <span>class <span class="ident">FormatColTI</span></span>
 <span>(</span><span>name, value)</span>
@@ -891,6 +929,14 @@ the dict.</p></div>
 <h4><code><a title="aql.obj.AQLTitle" href="#aql.obj.AQLTitle">AQLTitle</a></code></h4>
 <ul class="">
 <li><code><a title="aql.obj.AQLTitle.exec" href="#aql.obj.AQLTitle.exec">exec</a></code></li>
+</ul>
+</li>
+<li>
+<h4><code><a title="aql.obj.DefaultColSpecs" href="#aql.obj.DefaultColSpecs">DefaultColSpecs</a></code></h4>
+<ul class="">
+<li><code><a title="aql.obj.DefaultColSpecs.exec" href="#aql.obj.DefaultColSpecs.exec">exec</a></code></li>
+<li><code><a title="aql.obj.DefaultColSpecs.resample_all" href="#aql.obj.DefaultColSpecs.resample_all">resample_all</a></code></li>
+<li><code><a title="aql.obj.DefaultColSpecs.resample_one" href="#aql.obj.DefaultColSpecs.resample_one">resample_one</a></code></li>
 </ul>
 </li>
 <li>
