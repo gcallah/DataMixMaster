@@ -92,7 +92,7 @@ def authenticate_user(email, password):
     c = db.cursor()
 
     result = c.execute("""
-    SELECT salt, password FROM users WHERE email = {0}
+    SELECT salt, password FROM users WHERE email='{0}'
     """.format(email)).fetchone()
     if result is not None:
         salt = result[0]
