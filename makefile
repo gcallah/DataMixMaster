@@ -41,6 +41,7 @@ dev_container: Dockerfile  $(REQ_DIR)/requirements-dev.txt
 	docker build -t apimm-dev $(PROJ_DIR)
 
 tests: $(PYTHONFILES)
+	python $(DATA_DIR)/db_builder.py
 	cd $(AQL_DIR); make tests
 	cd $(SOURCE_DIR); make tests
 	cd $(LIB_DIR); make tests

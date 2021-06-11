@@ -13,13 +13,6 @@ def test_path():
     pass
 
 
-def test_create_db():
-    """
-    Tests the create_db function in db_builder
-    """
-    assert db_builder.create_db()
-
-
 def test_add_user_not_exists():
     """
     Tests the add_user function in db_builder
