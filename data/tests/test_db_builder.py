@@ -163,7 +163,6 @@ def test_generate_new_key_fail():
                            "totallySecurePassword")
 
 
-@pytest.mark.skip("Test fails to remove user")
 def test_auth_key_success():
     """
     Tests the auth_key function in db_builder
@@ -180,7 +179,6 @@ def test_auth_key_success():
                            "totallySecurePassword")
 
 
-@pytest.mark.skip("Test passes erraneougly")
 def test_auth_key_not_exist():
     """
     Tests the auth_key function in db_builder

@@ -84,6 +84,7 @@ def add_user(email, password, first_name, last_name):
         """.format(email, first_name, last_name, hash, salt, "", ""))
         db.commit()
         db.close()
+
         return True
     db.close()
     return False
@@ -105,6 +106,9 @@ def authenticate_user(email, password):
     FROM users
     WHERE email='{}'
     """.format(email)).fetchone()
+
+    db.close()
+
     if result is not None:
         salt = result[0]
         actual_password = result[1]
@@ -124,7 +128,6 @@ def auth_key(key):
         True on success
         False otherwise
     """
-    print("auth key: " + key)
     db = sqlite3.connect(DB_FILE)
     c = db.cursor()
 
@@ -134,16 +137,15 @@ def auth_key(key):
     WHERE key='{}'
     """.format(key)).fetchone()
 
+    db.close()
+
     if result is not None:
         # TODO
         # use email to track last visit and frequency of visits
         # email = result[0]
         time = datetime.fromisoformat(result[1])
-        print("time: " + time)
-        print("time passed: " + (datetime.now() - time))
         if datetime.now() - time < TIME_TO_LIVE:
             return True
-    print("???")
     return False
 
 
@@ -155,10 +157,10 @@ def generate_new_key(email, password):
         str new key on success
         None otherwise
     """
-    db = sqlite3.connect(DB_FILE)
-    c = db.cursor()
-
     if authenticate_user(email, password):
+        db = sqlite3.connect(DB_FILE)
+        c = db.cursor()
+
         new_uuid = uuid.uuid4()
         key = str(new_uuid)
         time = datetime.now().isoformat()
@@ -171,7 +173,9 @@ def generate_new_key(email, password):
         WHERE email='{}'
         """.format(key, time, email))
 
-        print("gen key:  " + key)
+        db.commit()
+        db.close()
+
         return key
     return None
 
