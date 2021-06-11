@@ -2,6 +2,8 @@
 
 from data import db_builder
 import pytest
+from unittest.mock import patch
+from datetime import timedelta, datetime
 
 
 # TODO
@@ -185,4 +187,24 @@ def test_auth_key_not_exist():
                                 "totallySecurePassword")
     assert not db_builder.auth_key("Lorem ipsum")
     db_builder.remove_user("test_auth_key_not_exist@gmail.com",
+                           "totallySecurePassword")
+
+
+@patch('data.db_builder.now')
+def test_auth_key_expired(mock_now):
+    """
+    Tests the auth_key function in db_builder
+    with an expired key
+    """
+    mock_now.return_value = datetime.utcnow()
+    db_builder.add_user("test_auth_key_success@gmail.com",
+                        "totallySecurePassword",
+                        "Leo",
+                        "Liu")
+    key = db_builder.generate_new_key("test_auth_key_success@gmail.com",
+                                      "totallySecurePassword")
+    mock_now.return_value = datetime.utcnow() + \
+        db_builder.TIME_TO_LIVE + timedelta(days=1)
+    assert not db_builder.auth_key(key)
+    db_builder.remove_user("test_auth_key_success@gmail.com",
                            "totallySecurePassword")

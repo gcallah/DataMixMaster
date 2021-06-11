@@ -16,6 +16,10 @@ UUID_TIME = 6
 TIME_TO_LIVE = timedelta(days=30)
 
 
+def now():
+    return datetime.utcnow()
+
+
 def create_db():
     """
     Initializes tables in database
@@ -144,7 +148,7 @@ def auth_key(key):
         # use email to track last visit and frequency of visits
         # email = result[0]
         time = datetime.fromisoformat(result[1])
-        if datetime.now() - time < TIME_TO_LIVE:
+        if now() - time < TIME_TO_LIVE:
             return True
     return False
 
@@ -163,10 +167,7 @@ def generate_new_key(email, password):
 
         new_uuid = uuid.uuid4()
         key = str(new_uuid)
-        time = datetime.now().isoformat()
-        print(key)
-        print(time)
-        print(email)
+        time = now().isoformat()
         c.execute("""
         UPDATE users
         SET key='{}', issue_time='{}'
