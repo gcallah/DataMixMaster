@@ -14,6 +14,17 @@ install:
 env:
     - PYTHONPATH=/home/travis/build/gcallah/APIMixMaster:$(pwd)
 
+deploy:
+    - provider: heroku
+      skip_cleanup: true
+      api_key:
+        main: $HEROKU_API_TOKEN
+      app:
+        main: kou-kou-api
+      on:
+        branch: master
+      run:
+        - "python data/db_builder.py"
 script:
     - echo "Running script section ..."
     - make tests

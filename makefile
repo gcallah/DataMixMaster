@@ -55,9 +55,6 @@ staging: $(INCS) tests docs
 	-git commit -a
 	git push origin staging
 
-heroku:
-	git push heroku master
-
 create_heroku: FORCE
 	heroku login
 	heroku git:remote -a $(HEROKU_APP)
