@@ -5,7 +5,7 @@ import pytest
 
 
 # TODO
-@pytest.mark.skip("Database location undecided")
+@pytest.mark.skip("Database location TBD")
 def test_path():
     """
     Tests the path of the database
@@ -25,11 +25,11 @@ def test_add_user_not_exists():
     Tests the add_user function in db_builder
     with a user that does not already exist
     """
-    assert db_builder.add_user("leo@gmail.com",
+    assert db_builder.add_user("test_add_user_not_exists@gmail.com",
                                "totallySecurePassword",
                                "Leo",
                                "Liu")
-    db_builder.remove_user("leo@gmail.com",
+    db_builder.remove_user("test_add_user_not_exists@gmail.com",
                            "totallySecurePassword")
 
 
@@ -38,15 +38,16 @@ def test_add_user_alredy_exists():
     Tests the add_user function in db_builder
     with a user email that already exists
     """
-    db_builder.add_user("leo2@gmail.com",
+    db_builder.add_user("test_add_user_alredy_exists@gmail.com",
                         "totallyLegitPassword",
                         "Leo",
                         "Liu II")
-    assert not db_builder.add_user("leo2@gmail.com",
-                                   "totallyLegitPassword",
-                                   "Leo",
-                                   "Liu II")
-    db_builder.remove_user("leo2@gmail.com",
+    assert not db_builder.add_user(
+        "test_add_user_alredy_exists@gmail.com",
+        "totallyLegitPassword",
+        "Leo",
+        "Liu II")
+    db_builder.remove_user("test_add_user_alredy_exists@gmail.com",
                            "totallyLegitPassword")
 
 
@@ -55,13 +56,14 @@ def test_auth_user_alredy_exist_success():
     Tests the auth_user function in db_builder
     with a correct email/password pair
     """
-    db_builder.add_user("leo@gmail.com",
+    db_builder.add_user("test_auth_user_alredy_exist_success@gmail.com",
                         "totallySecurePassword",
                         "Leo",
                         "Liu")
-    assert db_builder.authenticate_user("leo@gmail.com",
-                                        "totallySecurePassword")
-    db_builder.remove_user("leo@gmail.com",
+    assert db_builder.authenticate_user(
+        "test_auth_user_alredy_exist_success@gmail.com",
+        "totallySecurePassword")
+    db_builder.remove_user("test_auth_user_alredy_exist_success@gmail.com",
                            "totallySecurePassword")
 
 
@@ -70,13 +72,14 @@ def test_auth_user_alredy_exist_fail():
     Tests the auth_user function in db_builder
     with an incorrect email/password pair
     """
-    db_builder.add_user("leo@gmail.com",
+    db_builder.add_user("test_auth_user_alredy_exist_fail@gmail.com",
                         "totallySecurePassword",
                         "Leo",
                         "Liu")
-    assert not db_builder.authenticate_user("leo@gmail.com",
-                                            "theWrongPassword")
-    db_builder.remove_user("leo@gmail.com",
+    assert not db_builder.authenticate_user(
+        "test_auth_user_alredy_exist_fail@gmail.com",
+        "theWrongPassword")
+    db_builder.remove_user("test_auth_user_alredy_exist_fail@gmail.com",
                            "totallySecurePassword")
 
 
@@ -85,8 +88,9 @@ def test_auth_user_not_exist():
     Tests the auth_user function in db_builder
     with an unregistered user email
     """
-    assert not db_builder.authenticate_user("not_leo@gmail.com",
-                                            "imNotReal")
+    assert not db_builder.authenticate_user(
+        "test_auth_user_not_exist@gmail.com",
+        "imNotReal")
 
 
 def test_remove_user_already_exist_success():
@@ -94,12 +98,13 @@ def test_remove_user_already_exist_success():
     Tests the remove_user function in db_builder
     with a correct email/password pair
     """
-    db_builder.add_user("leo@gmail.com",
+    db_builder.add_user("test_remove_user_already_exist_success@gmail.com",
                         "totallySecurePassword",
                         "Leo",
                         "Liu")
-    assert db_builder.remove_user("leo@gmail.com",
-                                  "totallySecurePassword")
+    assert db_builder.remove_user(
+        "test_remove_user_already_exist_success@gmail.com",
+        "totallySecurePassword")
 
 
 def test_remove_user_already_exist_fail():
@@ -107,13 +112,14 @@ def test_remove_user_already_exist_fail():
     Tests the remove_user function in db_builder
     with an incorrect email/password pair
     """
-    db_builder.add_user("leo@gmail.com",
+    db_builder.add_user("test_remove_user_already_exist_fail@gmail.com",
                         "totallySecurePassword",
                         "Leo",
                         "Liu")
-    assert not db_builder.remove_user("leo@gmail.com",
-                                      "theWrongPassword")
-    db_builder.remove_user("leo@gmail.com",
+    assert not db_builder.remove_user(
+        "test_remove_user_already_exist_fail@gmail.com",
+        "theWrongPassword")
+    db_builder.remove_user("test_remove_user_already_exist_fail@gmail.com",
                            "totallySecurePassword")
 
 
@@ -122,5 +128,70 @@ def test_remove_user():
     Tests the remove_user function in db_builder
     with an unregistered user email
     """
-    assert not db_builder.remove_user("not_leo@gmail.com",
+    assert not db_builder.remove_user("test_remove_user@gmail.com",
                                       "imNotReal")
+
+
+def test_generate_new_key_success():
+    """
+    Tests the generate_new_key function in db_builder
+    with a correct email/password pair
+    """
+    db_builder.add_user("test_generate_new_key_success@gmail.com",
+                        "totallySecurePassword",
+                        "Leo",
+                        "Liu")
+    assert db_builder.generate_new_key(
+        "test_generate_new_key_success@gmail.com",
+        "totallySecurePassword") is not None
+    db_builder.remove_user("test_generate_new_key_success@gmail.com",
+                           "totallySecurePassword")
+
+
+def test_generate_new_key_fail():
+    """
+    Tests the generate_new_key function in db_builder
+    with an incorrect email/password pair
+    """
+    db_builder.add_user("test_generate_new_key_fail@gmail.com",
+                        "totallySecurePassword",
+                        "Leo",
+                        "Liu")
+    assert db_builder.generate_new_key("test_generate_new_key_fail@gmail.com",
+                                       "theWrongPassword") is None
+    db_builder.remove_user("test_generate_new_key_fail@gmail.com",
+                           "totallySecurePassword")
+
+
+@pytest.mark.skip("Test fails to remove user")
+def test_auth_key_success():
+    """
+    Tests the auth_key function in db_builder
+    with an existing, unexpired key
+    """
+    db_builder.add_user("test_auth_key_success@gmail.com",
+                        "totallySecurePassword",
+                        "Leo",
+                        "Liu")
+    key = db_builder.generate_new_key("test_auth_key_success@gmail.com",
+                                      "totallySecurePassword")
+    assert db_builder.auth_key(key)
+    db_builder.remove_user("test_auth_key_success@gmail.com",
+                           "totallySecurePassword")
+
+
+@pytest.mark.skip("Test passes erraneougly")
+def test_auth_key_not_exist():
+    """
+    Tests the auth_key function in db_builder
+    with an nonexistant key
+    """
+    db_builder.add_user("test_auth_key_not_exist@gmail.com",
+                        "totallySecurePassword",
+                        "Leo",
+                        "Liu")
+    db_builder.generate_new_key("test_auth_key_not_exist@gmail.com",
+                                "totallySecurePassword")
+    assert not db_builder.auth_key("Lorem ipsum")
+    db_builder.remove_user("test_auth_key_not_exist@gmail.com",
+                           "totallySecurePassword")
