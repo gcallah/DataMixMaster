@@ -212,3 +212,7 @@ def remove_user(email, password):
             return True
     db.close()
     return False
+
+
+if __name__ == "__main__":
+    create_db()
