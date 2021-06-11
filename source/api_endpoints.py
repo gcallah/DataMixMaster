@@ -33,6 +33,29 @@ ENDPOINT_STR = "Available endpoints"
 SOURCE_DIR = os.getenv('SOURCE_DIR', default=Path(__file__).parent.absolute())
 PROJ_DIR = os.getenv('PROJ_DIR', default='')
 
+# user_resource_fields = app_api.model('UserResource', {
+#     EMAIL: fields.String,
+#     PASSWORD: fields.String,
+#     FIRST_NAME: fields.String,
+#     LAST_NAME: fields.String,
+# })
+
+
+# todo: uncomment when staging and prod have DBs
+# @app_api.route(f'/signup')
+# class SignUp(Resource):
+#     """
+#     For user signup.
+#
+# todo: write tests
+# """
+# @app_api.expect(user_resource_fields)
+# def post(self):
+#     """
+#     Create user.
+#     """
+#     return handle_signup_req(request)
+
 
 @app_api.route(f'/{sfa.SFA_DIR}')
 @app_api.route(f'/{sfa.SFA_DIR}/<path:path>')
