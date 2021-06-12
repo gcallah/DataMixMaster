@@ -36,3 +36,8 @@ after_success:
 
 notifications:
     slack: apimixmaster:TC97BV0wfNKMFe5tr45keV2L
+    email:
+        recipients:
+            - gcallah@mac.com
+            - nathan.conroy@protonmail.com
+        on_failure: always
