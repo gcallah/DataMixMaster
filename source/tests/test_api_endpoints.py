@@ -5,7 +5,6 @@ This file contains the tests for our app's endpoints.
 """
 from http.client import OK, NOT_FOUND, FORBIDDEN, BAD_REQUEST
 
-from data.db_builder import remove_user
 from source.api import get_api
 from source.api_endpoints import ENDPOINT_STR
 from source.client import (
@@ -17,7 +16,6 @@ from source.constants import (
     NAME, DESCR, DTYPE, STYPE, API_RESP_HDRS, OUR_HDRS,
     COLS, DATA, COL_TYPE, API_IDS
 )
-from user_auth.signup import API_TOKEN, EMAIL, PASSWORD, FIRST_NAME, LAST_NAME
 
 NON_EXISTENT_API = -1
 
@@ -181,41 +179,3 @@ def test_404(client):
     """
     resp = client.get('/aCrazyURLWeWouldNeverUseForOurSite')
     assert resp.status_code == NOT_FOUND
-
-
-def test_signup(client):
-    """
-    Tests correct signup.
-    """
-    email = 'hello@world.com'
-    pw = 'pw'
-    resp = client.post('/signup',
-                       json={
-                           EMAIL: email,
-                           PASSWORD: pw,
-                           FIRST_NAME: 'hello',
-                           LAST_NAME: 'world',
-                       })
-    assert resp.status_code == OK
-    assert resp.json[API_TOKEN] is not None
-    # todo: do we really need to import from the user auth logic? look into
-    # running a cleanup method after every test.
-    remove_user(email, pw)
-
-
-def test_bad_signup(client):
-    """
-    Tests that signup fails without required field (in this case email).
-    """
-    email = 'hello@world.com'
-    pw = 'pw'
-    resp = client.post('/signup',
-                       json={
-                           PASSWORD: pw,
-                           FIRST_NAME: 'hello',
-                           LAST_NAME: 'world',
-                       })
-    assert resp.status_code == BAD_REQUEST
-    # todo: do we really need to import from the user auth logic? look into
-    # running a cleanup method after every test.
-    remove_user(email, pw)
