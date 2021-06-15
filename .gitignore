@@ -137,4 +137,4 @@ sfa/**/*.csv
 sfa/**/*_links.txt
 
 # database
-*.db
+**/prod.db
