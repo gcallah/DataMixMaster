@@ -19,7 +19,7 @@ def test_insert_and_select():
     Test inserting a row into the User table and selecting it.
     """
     email = gen_email()
-    new_user = User(email=email)
+    new_user = User(email=email, first_name="g", last_name="c")
     with Session(engine) as session:
         session.add(new_user)
         session.flush()

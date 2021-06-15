@@ -16,8 +16,8 @@ class User(Base):
 
     id = Column(Integer, primary_key=True, nullable=False)
     email = Column(Integer, unique=True, nullable=False)
-    first_name = Column(String)
-    last_name = Column(String)
+    first_name = Column(String, nullable=False)
+    last_name = Column(String, nullable=False)
 
     def __repr__(self):
         return f"""
