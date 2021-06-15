@@ -127,3 +127,11 @@ class UnknownPostFilterKind(ExceptionWithCodeAndMsg):
     """
     def __init__(self, message):
         super().__init__(BAD_REQUEST, message)
+
+
+class InvalidSignupException(ExceptionWithCodeAndMsg):
+    """
+    Raised if the user tries to signup with incomplete or bad information.
+    """
+    def __init__(self, message):
+        super().__init__(BAD_REQUEST, message)

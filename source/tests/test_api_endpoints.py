@@ -3,8 +3,7 @@
 """
 This file contains the tests for our app's endpoints.
 """
-from http.client import OK, NOT_FOUND, FORBIDDEN
-
+from http.client import OK, NOT_FOUND, FORBIDDEN, BAD_REQUEST
 
 from source.api import get_api
 from source.api_endpoints import ENDPOINT_STR

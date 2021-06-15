@@ -1,4 +1,4 @@
-# Copyright © 2020 API MixMaster LLC. All rights reserved.
+# Copyright 2020 API MixMaster LLC. All rights reserved.
 """
 This module contains all of our endpoints, and their documentation.
 """
@@ -8,7 +8,7 @@ from pathlib import Path
 
 from flask import Flask, render_template, request, make_response, redirect
 from flask_cors import CORS
-from flask_restx import Resource, Api
+from flask_restx import Resource, Api  # , fields
 from werkzeug.routing import Rule
 
 import clients.sfa as sfa
@@ -21,7 +21,7 @@ from source.req_handler import handle_fetch_req
 from source.api_db import get_active_APIs
 
 app = Flask(__name__)
-app.config['ERROR_404_HELP'] = False
+app.config['RESTX_ERROR_404_HELP'] = False
 
 CORS(app)
 app_api = Api(app)
@@ -32,6 +32,29 @@ LOCAL_HOST = '127.0.0.1'
 ENDPOINT_STR = "Available endpoints"
 SOURCE_DIR = os.getenv('SOURCE_DIR', default=Path(__file__).parent.absolute())
 PROJ_DIR = os.getenv('PROJ_DIR', default='')
+
+'''
+user_resource_fields = app_api.model('UserResource', {
+    EMAIL: fields.String,
+    PASSWORD: fields.String,
+    FIRST_NAME: fields.String,
+    LAST_NAME: fields.String,
+})
+'''
+
+
+@app_api.route('/signup')
+class SignUp(Resource):
+    """
+    For user signup.
+    # todo: write tests
+    """
+    # @app_api.expect(user_resource_fields)
+    def post(self):
+        """
+        Create user.
+        """
+        return True
 
 
 @app_api.route(f'/{sfa.SFA_DIR}')

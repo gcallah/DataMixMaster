@@ -3,6 +3,7 @@
 export PROJ_DIR = .
 export AQL_DIR = $(PROJ_DIR)/aql
 export SOURCE_DIR = $(PROJ_DIR)/source
+export USER_AUTH_DIR = $(PROJ_DIR)/user_auth
 export SFA_DIR = $(PROJ_DIR)/sfa
 export LIB_DIR = $(PROJ_DIR)/common
 export DOCS_DIR = $(PROJ_DIR)/docs
@@ -18,7 +19,6 @@ export PANDOC = pandoc
 HEROKU_APP = kou-kou-api
 PYLINT = flake8
 PYLINTFLAGS =
-PYTHONFILES = $(shell find . -name \*.py)
 
 FORCE:
 
@@ -40,12 +40,12 @@ dev_env: nightly_sfa_build
 dev_container: Dockerfile  $(REQ_DIR)/requirements-dev.txt
 	docker build -t apimm-dev $(PROJ_DIR)
 
-tests: $(PYTHONFILES)
+tests: FORCE
 	cd $(AQL_DIR); make tests
 	cd $(SOURCE_DIR); make tests
+	cd $(USER_AUTH_DIR); make tests
 	cd $(LIB_DIR); make tests
 	cd $(SCRIPTS_DIR); make tests
-	cd $(DATA_DIR); make tests
 
 docs: $(PYTHONFILES)
 	rm -rf $(HTML_DOCS_DIR)
@@ -54,9 +54,6 @@ docs: $(PYTHONFILES)
 staging: $(INCS) tests docs
 	-git commit -a
 	git push origin staging
-
-heroku:
-	git push heroku master
 
 create_heroku: FORCE
 	heroku login

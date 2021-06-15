@@ -134,6 +134,7 @@ dmypy.json
 # client html output files
 sfa/**/*.html
 sfa/**/*.csv
+sfa/**/*_links.txt
 
 # database
-*.db
+**/prod.db
