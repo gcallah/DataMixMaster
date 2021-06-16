@@ -23,6 +23,7 @@ deploy:
         main: kou-kou-api
       on:
         branch: master
+      run: "cd auth_user; USER_DB_FILE=user_prod.db make db_upgrade"
 script:
     - echo "Running script section ..."
     - make tests
