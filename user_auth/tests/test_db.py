@@ -11,7 +11,11 @@ def test_insert_and_select(session):
     Test inserting a row into the User table and selecting it.
     """
     email = gen_email()
-    new_user = User(email=email, first_name="g", last_name="c")
+    new_user = User(email=email,
+                    first_name="g",
+                    last_name="c",
+                    password='pw',
+                    salt='salt90891')
     session.add(new_user)
     session.commit()
 

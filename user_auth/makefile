@@ -7,3 +7,6 @@ db_revision:
 
 db_upgrade:
 	alembic upgrade head
+
+db_downgrade:
+	alembic downgrade -1

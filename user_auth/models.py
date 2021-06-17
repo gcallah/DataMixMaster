@@ -2,7 +2,7 @@
 File contains all the models for our User Auth service.
 """
 
-from sqlalchemy import Column, Integer, String
+from sqlalchemy import Column, Integer, String, DateTime
 from sqlalchemy.orm import declarative_base
 
 Base = declarative_base()
@@ -18,6 +18,10 @@ class User(Base):
     email = Column(Integer, unique=True, nullable=False)
     first_name = Column(String, nullable=False)
     last_name = Column(String, nullable=False)
+    password = Column(String, nullable=False)
+    salt = Column(String, nullable=False)
+    key = Column(String)
+    issue_time = Column(DateTime)
 
     def __repr__(self):
         return f"""
