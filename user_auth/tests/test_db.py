@@ -1,9 +1,11 @@
-import random
-import string
-
+# Copyright 2021 API MixMaster LLC. All rights reserved.
+"""
+Tests user_auth/db.py.
+"""
 from sqlalchemy import select
 
 from user_auth.models import User
+from user_auth.tests.helpers import gen_email
 
 
 def test_insert_and_select(session):
@@ -23,8 +25,3 @@ def test_insert_and_select(session):
     res = session.execute(stmt).all()
     assert len(res[0]) == 1
     assert res[0].User.email == email
-
-
-def gen_email():
-    uname = ''.join([random.choice(string.ascii_letters) for i in range(6)])
-    return f'{uname}@somedomain.com'

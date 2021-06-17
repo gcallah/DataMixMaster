@@ -1,11 +1,16 @@
+# Copyright 2021 API MixMaster LLC. All rights reserved.
 """
 File contains all the models for our User Auth service.
 """
 
-from sqlalchemy import Column, Integer, String, DateTime
-from sqlalchemy.orm import declarative_base
+from sqlalchemy import Column, Integer, String, DateTime, select
+from sqlalchemy.exc import NoResultFound
+from sqlalchemy.orm import declarative_base, sessionmaker
+
+from user_auth.db import engine
 
 Base = declarative_base()
+Session = sessionmaker(bind=engine)
 
 
 class User(Base):
@@ -30,3 +35,16 @@ class User(Base):
                 first_name={self.first_name},
                 last_name={self.last_name})
         """
+
+    @classmethod
+    def get(cls, email: str):
+        """
+        Gets a user by email.
+        """
+        session = Session()
+        stmt = select(cls).where(cls.email == email)
+        try:
+            res = session.execute(stmt).one()
+        except NoResultFound:
+            return None
+        return res.User
