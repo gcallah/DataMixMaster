@@ -27,11 +27,7 @@ def session(connection, tables):
     """
     Session fixture. Rolls back all DB changes - even committed ones.
     """
-    # todo: migrate away from this subtransaction pattern:
-    # see the sqlalchemy docs:
-    # https://docs.sqlalchemy.org/en/14/orm/session_transaction.html#migrating-from-the-subtransaction-pattern
-    transaction = connection.begin()
+    # todo: find a way to rollback db changes every test
     session = Session(bind=connection)
     yield session
     session.close()
-    transaction.rollback()

@@ -4,13 +4,11 @@ File contains all the models for our User Auth service.
 """
 
 from sqlalchemy import Column, Integer, String, DateTime, select
-from sqlalchemy.exc import NoResultFound
-from sqlalchemy.orm import declarative_base, sessionmaker
+from sqlalchemy.orm import declarative_base
 
-from user_auth.db import engine
+from user_auth.db import Session
 
 Base = declarative_base()
-Session = sessionmaker(bind=engine)
 
 
 class User(Base):
@@ -36,15 +34,34 @@ class User(Base):
                 last_name={self.last_name})
         """
 
+    def save(self):
+        """
+        Inserts/Updates User in DB.
+
+        Returns
+        -------
+        user: User
+            The user object.
+        """
+        # todo: test update
+        with Session() as session:
+            session.add(self)
+            session.commit()
+            session.expunge(self)
+        return self
+
     @classmethod
     def get(cls, email: str):
         """
-        Gets a user by email.
+        Gets a user by email. Returns it outside of a SQLAlchemy session.
         """
-        session = Session()
-        stmt = select(cls).where(cls.email == email)
-        try:
-            res = session.execute(stmt).one()
-        except NoResultFound:
-            return None
-        return res.User
+        email = email.lower()
+        with Session() as session:
+            stmt = select(cls).where(cls.email == email)
+            res = session.execute(stmt).fetchone()
+            if res:
+                ret = res.User
+                session.expunge(ret)
+            else:
+                ret = None
+        return ret
