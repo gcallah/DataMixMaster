@@ -3,6 +3,7 @@
 export PROJ_DIR = .
 export AQL_DIR = $(PROJ_DIR)/aql
 export SOURCE_DIR = $(PROJ_DIR)/source
+export USER_AUTH_DIR = $(PROJ_DIR)/user_auth
 export SFA_DIR = $(PROJ_DIR)/sfa
 export LIB_DIR = $(PROJ_DIR)/common
 export DOCS_DIR = $(PROJ_DIR)/docs
@@ -42,6 +43,7 @@ dev_container: Dockerfile  $(REQ_DIR)/requirements-dev.txt
 tests: FORCE
 	cd $(AQL_DIR); make tests
 	cd $(SOURCE_DIR); make tests
+	cd $(USER_AUTH_DIR); make tests
 	cd $(LIB_DIR); make tests
 	cd $(SCRIPTS_DIR); make tests
 

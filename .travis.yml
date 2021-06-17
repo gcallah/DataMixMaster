@@ -21,8 +21,7 @@ deploy:
       app: kou-kou-api
       on:
         branch: master
-      run:
-        - "python data/db_builder.py"
+      run: "cd auth_user; USER_DB_FILE=user_prod.db make db_upgrade"
 
 script:
     - echo "Running script section ..."

@@ -10,3 +10,5 @@ lxml
 bs4
 gunicorn
 virtualenvwrapper
+SQLAlchemy
+alembic
