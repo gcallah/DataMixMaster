@@ -1,17 +1,17 @@
-import os
+# Copyright 2021 API MixMaster LLC. All rights reserved.
+"""
+Initializes the DB engine. Provides DB helper methods & classes.
+"""
 
 from sqlalchemy import create_engine
+from sqlalchemy.orm import sessionmaker
 
-from user_auth.models import Base
-
-DB_FILE = os.getenv('USER_DB_FILE', ':memory:')
-DB_ECHO = os.getenv('USER_DB_ECHO', default='true').lower() == 'true'
+from user_auth.settings import DB_URI, DB_ECHO
 
 engine = create_engine(
-    f'sqlite:///{DB_FILE}',
+    DB_URI,
     echo=DB_ECHO,
     future=True
 )
 
-engine.connect()
-Base.metadata.create_all(engine)
+Session = sessionmaker(bind=engine)

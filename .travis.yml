@@ -18,13 +18,12 @@ deploy:
     - provider: heroku
       skip_cleanup: true
       api_key:
-        main: $HEROKU_API_TOKEN
+        master: $HEROKU_API_TOKEN
       app:
         main: kou-kou-api
       on:
         branch: master
-      run:
-        - "python data/db_builder.py"
+      run: "cd auth_user; USER_DB_FILE=user_prod.db make db_upgrade"
 script:
     - echo "Running script section ..."
     - make tests

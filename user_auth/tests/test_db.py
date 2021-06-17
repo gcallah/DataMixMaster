@@ -1,37 +1,27 @@
-import random
-import string
+# Copyright 2021 API MixMaster LLC. All rights reserved.
+"""
+Tests user_auth/db.py.
+"""
+from sqlalchemy import select
 
-from sqlalchemy import text, select
-from sqlalchemy.orm import Session
-
-from user_auth.db import engine
 from user_auth.models import User
+from user_auth.tests.helpers import gen_email
 
 
-def test_connection():
-    with engine.connect() as conn:
-        result = conn.execute(text("SELECT 'hello world'"))
-        assert result.all() == [('hello world',)]
-
-
-def test_insert_and_select():
+def test_insert_and_select(session):
     """
     Test inserting a row into the User table and selecting it.
     """
     email = gen_email()
-    new_user = User(email=email)
-    with Session(engine) as session:
-        session.add(new_user)
-        session.flush()
-        session.commit()
+    new_user = User(email=email,
+                    first_name="g",
+                    last_name="c",
+                    password='pw',
+                    salt='salt90891')
+    session.add(new_user)
+    session.commit()
 
-    with Session(engine) as session:
-        stmt = select(User).where(User.email == email)
-        res = session.execute(stmt).all()
-        assert len(res[0]) == 1
-        assert res[0].User.email == email
-
-
-def gen_email():
-    uname = ''.join([random.choice(string.ascii_letters) for i in range(6)])
-    return f'{uname}@somedomain.com'
+    stmt = select(User)
+    res = session.execute(stmt).all()
+    assert len(res[0]) == 1
+    assert res[0].User.email == email

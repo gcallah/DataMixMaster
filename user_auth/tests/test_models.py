@@ -1,0 +1,52 @@
+# Copyright 2021 API MixMaster LLC. All rights reserved.
+"""
+Tests user_auth/models.py.
+"""
+
+from user_auth.models import User
+from user_auth.tests.helpers import gen_email
+
+
+def test_get_user(session):
+    """
+    Test that we can get a User with User's getter.
+    """
+    email = gen_email()
+    session.add(User(email=email,
+                     first_name='user',
+                     last_name='name',
+                     password='pw',
+                     salt='salt'))
+    session.commit()
+    user = User.get(email)
+    assert user.email == email
+
+
+def test_get_non_extant_user(session):
+    """
+    Test case where we try to get a user who is not in the DB.
+    """
+    user = User.get(gen_email())
+    assert user is None
+
+
+def test_user_save(tables):
+    """
+    Test that the User save method can insert and update.
+    """
+    email = gen_email()
+    user_attrs = {
+        'email': email,
+        'first_name': 'user',
+        'last_name': 'name',
+        'password': 'pw',
+        'salt': 'salt'
+    }
+    User(**user_attrs).save()
+    user = User.get(email)
+    for attr in user_attrs:
+        assert getattr(user, attr) == user_attrs[attr]
+    user.first_name = 'new name'
+    user.save()
+    updated_user = User.get(email)
+    assert updated_user.first_name == 'new name'

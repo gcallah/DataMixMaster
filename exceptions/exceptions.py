@@ -2,8 +2,10 @@
 """
 Contains all of our custom exceptions.
 """
-from http.client import FORBIDDEN, BAD_REQUEST, NOT_FOUND, \
-    INTERNAL_SERVER_ERROR, METHOD_NOT_ALLOWED
+from http.client import (
+    FORBIDDEN, BAD_REQUEST, NOT_FOUND,
+    INTERNAL_SERVER_ERROR, METHOD_NOT_ALLOWED, CONFLICT
+)
 
 
 class ExceptionWithCodeAndMsg(Exception):
@@ -135,3 +137,11 @@ class InvalidSignupException(ExceptionWithCodeAndMsg):
     """
     def __init__(self, message):
         super().__init__(BAD_REQUEST, message)
+
+
+class UserAlreadyExists(ExceptionWithCodeAndMsg):
+    """
+    Raised if client tries to sign-up a user that already exists.
+    """
+    def __init__(self, message):
+        super().__init__(CONFLICT, message)
