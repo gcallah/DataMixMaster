@@ -17,13 +17,12 @@ env:
 deploy:
     - provider: heroku
       skip_cleanup: true
-      api_key:
-        master: $HEROKU_API_TOKEN
-      app:
-        main: kou-kou-api
+      api_key: $HEROKU_API_TOKEN
+      app: kou-kou-api
       on:
         branch: master
       run: "cd auth_user; USER_DB_FILE=user_prod.db make db_upgrade"
+
 script:
     - echo "Running script section ..."
     - make tests
@@ -34,7 +33,7 @@ after_success:
     - test $TRAVIS_BRANCH = "staging" && python gen_pr_req.py
 
 notifications:
-    slack: apimixmaster:TC97BV0wfNKMFe5tr45keV2L
+    slack: apimixmaster:$SLACK_TOKEN
     email:
         recipients:
             - gcallah@mac.com
