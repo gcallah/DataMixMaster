@@ -3,19 +3,35 @@
 Authorization key methods.
 """
 import uuid
-from typing import Optional
+from datetime import datetime
 
 from user_auth.models import User
 from user_auth.password import validate_pw
 
 
-def gen_auth_key(email: str, password: str) -> Optional[str]:
+def now() -> datetime:
     """
-    Generate a new API user auth key.
+    Generates "now" in UTC.
+    """
+    return datetime.utcnow()
+
+
+def gen_auth_key(email: str, password: str):
+    """
+    Generates a new API user auth key and saves it to the user.
     """
     user = User.get(email)
     validate_pw(user, password)
-    key = str(uuid.uuid4())
-    user.key = key
-    user.save()
+    key = _gen_auth_key()
+    _add_key_to_user(user, key)
     return key
+
+
+def _gen_auth_key():
+    return str(uuid.uuid4())
+
+
+def _add_key_to_user(user, key):
+    user.key = key
+    user.issue_time = now()
+    user.save()

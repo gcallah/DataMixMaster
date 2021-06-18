@@ -2,6 +2,9 @@
 """
 Tests auth_key.py
 """
+from datetime import datetime
+from unittest import mock
+
 import pytest
 
 from exceptions.exceptions import InvalidPassword
@@ -11,13 +14,22 @@ from user_auth.signup import signup
 from user_auth.tests.helpers import gen_email
 
 
-def test_gen_auth_key(tables):
+@mock.patch("user_auth.auth_key.now")
+def test_gen_auth_key(mock_now, tables):
+    """
+    Test our auth key generation adds the key and issue time fields to the
+    user.
+    """
+    expected_issue_time = datetime.utcnow()
+    mock_now.return_value = expected_issue_time
     email = gen_email()
     signup(email, 'pw', fname='fn', lname='ln')
     key = gen_auth_key(email, 'pw')
     user = User.get(email)
     assert isinstance(key, str)
     assert user.key == key
+    assert user.issue_time == expected_issue_time
+    assert isinstance(user.issue_time, datetime)
 
 
 def test_gen_auth_key_invalid_pw(tables):
