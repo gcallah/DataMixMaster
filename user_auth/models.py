@@ -43,7 +43,6 @@ class User(Base):
         user: User
             The user object.
         """
-        # todo: test update
         with Session() as session:
             session.add(self)
             session.commit()

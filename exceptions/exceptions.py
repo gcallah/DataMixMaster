@@ -4,7 +4,7 @@ Contains all of our custom exceptions.
 """
 from http.client import (
     FORBIDDEN, BAD_REQUEST, NOT_FOUND,
-    INTERNAL_SERVER_ERROR, METHOD_NOT_ALLOWED, CONFLICT
+    INTERNAL_SERVER_ERROR, METHOD_NOT_ALLOWED, CONFLICT, UNAUTHORIZED
 )
 
 
@@ -145,3 +145,11 @@ class UserAlreadyExists(ExceptionWithCodeAndMsg):
     """
     def __init__(self, message):
         super().__init__(CONFLICT, message)
+
+
+class InvalidPassword(ExceptionWithCodeAndMsg):
+    """
+    Raised if client tries to login with an invalid password.
+    """
+    def __init__(self, message):
+        super().__init__(UNAUTHORIZED, message)

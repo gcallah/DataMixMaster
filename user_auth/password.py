@@ -3,6 +3,7 @@ Contains user password utilities.
 """
 from hashlib import sha256
 
+from exceptions.exceptions import InvalidPassword
 from user_auth.models import User
 
 
@@ -14,8 +15,14 @@ def hash_pw(salt: str, pw: str) -> str:
     return sha256(salted_password.encode('utf-8')).hexdigest()
 
 
-def valid_pw(user: User, pw: str) -> bool:
+def validate_pw(user: User, pw: str) -> True:
     """
-    Checks that the user's entered password is valid.
+    Checks that the user's entered password is valid. Raises an error if
+    the password is invalid.
+
+    Raises
+    ------
+    InvalidPassword
     """
-    return user.password == hash_pw(user.salt, pw)
+    if user.password != hash_pw(user.salt, pw):
+        raise InvalidPassword("Invalid password.")

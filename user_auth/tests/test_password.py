@@ -2,7 +2,10 @@
 """
 Tests password.py
 """
-from user_auth.password import valid_pw
+import pytest
+
+from exceptions.exceptions import InvalidPassword
+from user_auth.password import validate_pw
 
 from user_auth.models import User
 from user_auth.signup import signup
@@ -17,5 +20,6 @@ def test_check_password(tables):
     pw = 'password'
     signup(email=email, pw=pw, fname='first', lname='last')
     user = User.get(email)
-    assert valid_pw(user, pw)
-    assert not valid_pw(user, 'bad password')
+    validate_pw(user, pw)
+    with pytest.raises(InvalidPassword):
+        validate_pw(user, 'bad password')
