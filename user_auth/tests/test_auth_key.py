@@ -7,8 +7,8 @@ from unittest import mock
 
 import pytest
 
-from exceptions.exceptions import InvalidPassword
-from user_auth.auth_key import gen_auth_key
+from exceptions.exceptions import InvalidPassword, InvalidAuthKey
+from user_auth.auth_key import gen_auth_key, valid_key
 from user_auth.models import User
 from user_auth.signup import signup
 from user_auth.tests.helpers import gen_email
@@ -41,3 +41,22 @@ def test_gen_auth_key_invalid_pw(tables):
     signup(email, 'pw', fname='fn', lname='ln')
     with pytest.raises(InvalidPassword):
         gen_auth_key(email, 'wrong_pw')
+
+
+def test_valid_key(tables):
+    """
+    Test that we can see if a User with a given key is in the table.
+    """
+    email = gen_email()
+    signup(email, 'pw', fname='fn', lname='ln')
+    key = gen_auth_key(email, 'pw')
+    valid_key(key)
+
+
+def test_invalid_key(tables):
+    """
+    Test that we raise an error if we test that a key is valid and no row
+    matches the key.
+    """
+    with pytest.raises(InvalidAuthKey):
+        assert not valid_key("invalid key")

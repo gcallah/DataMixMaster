@@ -153,3 +153,11 @@ class InvalidPassword(ExceptionWithCodeAndMsg):
     """
     def __init__(self, message):
         super().__init__(UNAUTHORIZED, message)
+
+
+class InvalidAuthKey(ExceptionWithCodeAndMsg):
+    """
+    Raised if client provides an invalid authorization key.
+    """
+    def __init__(self, message):
+        super().__init__(UNAUTHORIZED, message)

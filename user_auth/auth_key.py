@@ -5,6 +5,7 @@ Authorization key methods.
 import uuid
 from datetime import datetime
 
+from exceptions.exceptions import InvalidAuthKey
 from user_auth.models import User
 from user_auth.password import validate_pw
 
@@ -35,3 +36,11 @@ def _add_key_to_user(user, key):
     user.key = key
     user.issue_time = now()
     user.save()
+
+
+def valid_key(key):
+    """
+    Raises error if provided auth key is invalid.
+    """
+    if User.get(key=key) is None:
+        raise InvalidAuthKey("Invalid authorization key.")

@@ -2,6 +2,7 @@
 """
 File contains all the models for our User Auth service.
 """
+from typing import Optional
 
 from sqlalchemy import Column, Integer, String, DateTime, select
 from sqlalchemy.orm import declarative_base
@@ -50,13 +51,14 @@ class User(Base):
         return self
 
     @classmethod
-    def get(cls, email: str):
+    def get(cls,
+            email: Optional[str] = None,
+            key: Optional[str] = None):
         """
         Gets a user by email. Returns it outside of a SQLAlchemy session.
         """
-        email = email.lower()
         with Session() as session:
-            stmt = select(cls).where(cls.email == email)
+            stmt = cls._get_select_stmt(email, key)
             res = session.execute(stmt).fetchone()
             if res:
                 ret = res.User
@@ -64,3 +66,21 @@ class User(Base):
             else:
                 ret = None
         return ret
+
+    @classmethod
+    def _get_select_stmt(cls, email: Optional[str], key: Optional[str]):
+        if email:
+            return cls._select_by_email_stmt(email)
+        elif key:
+            return cls._select_by_key_stmt(key)
+        else:
+            raise Exception("Expected email or key when getting a user."
+                            "Received neither.")
+
+    @classmethod
+    def _select_by_email_stmt(cls, email):
+        return select(cls).where(cls.email == email.lower())
+
+    @classmethod
+    def _select_by_key_stmt(cls, key):
+        return select(cls).where(cls.key == key)
