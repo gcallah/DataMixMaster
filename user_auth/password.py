@@ -15,7 +15,7 @@ def hash_pw(salt: str, pw: str) -> str:
     return sha256(salted_password.encode('utf-8')).hexdigest()
 
 
-def validate_pw(user: User, pw: str) -> True:
+def valid_pw(email: str, pw: str) -> True:
     """
     Checks that the user's entered password is valid. Raises an error if
     the password is invalid.
@@ -24,5 +24,6 @@ def validate_pw(user: User, pw: str) -> True:
     ------
     InvalidPassword
     """
+    user = User.get(email)
     if user.password != hash_pw(user.salt, pw):
         raise InvalidPassword("Invalid password.")

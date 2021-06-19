@@ -7,7 +7,7 @@ from datetime import datetime
 
 from exceptions.exceptions import InvalidAuthKey
 from user_auth.models import User
-from user_auth.password import validate_pw
+from user_auth.password import valid_pw
 from user_auth.settings import AUTH_KEY_TTL
 
 
@@ -18,12 +18,12 @@ def now() -> datetime:
     return datetime.utcnow()
 
 
-def gen_auth_key(email: str, password: str):
+def gen_auth_key(email: str, pw: str):
     """
     Generates a new API user auth key and saves it to the user.
     """
     user = User.get(email)
-    validate_pw(user, password)
+    valid_pw(email, pw)
     key = _gen_auth_key()
     _add_key_to_user(user, key)
     return key
