@@ -7,7 +7,6 @@ from datetime import datetime
 
 from exceptions.exceptions import InvalidAuthKey
 from user_auth.models import User
-from user_auth.password import valid_pw
 from user_auth.settings import AUTH_KEY_TTL
 
 
@@ -18,13 +17,12 @@ def now() -> datetime:
     return datetime.utcnow()
 
 
-def gen_auth_key(email: str, pw: str):
+def set_auth_key(email: str):
     """
     Generates a new API user auth key and saves it to the user.
     """
-    user = User.get(email)
-    valid_pw(email, pw)
     key = _gen_auth_key()
+    user = User.get(email)
     _add_key_to_user(user, key)
     return key
 
@@ -67,5 +65,4 @@ def _key_expired(key):
     Returns true iff the key has expired.
     """
     user = User.get(key=key)
-    print(now() - user.issue_time)
     return now() - user.issue_time > AUTH_KEY_TTL

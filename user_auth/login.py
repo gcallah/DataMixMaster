@@ -1,0 +1,31 @@
+# Copyright 2021 API MixMaster LLC. All rights reserved.
+"""
+Contains login methods.
+"""
+from exceptions.exceptions import NoSuchUser
+from user_auth.auth_key import set_auth_key
+from user_auth.models import User
+from user_auth.password import valid_pw
+
+
+def login(email, password):
+    """
+
+    Parameters
+    ----------
+    email: str
+    password: str
+
+    Returns
+    -------
+
+    """
+    _user_exists(email)
+    valid_pw(email, password)
+    return set_auth_key(email)
+
+
+def _user_exists(email):
+    user = User.get(email)
+    if not user:
+        raise NoSuchUser("No user found with given email.")

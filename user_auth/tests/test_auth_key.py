@@ -7,8 +7,8 @@ from unittest import mock
 
 import pytest
 
-from exceptions.exceptions import InvalidPassword, InvalidAuthKey
-from user_auth.auth_key import gen_auth_key, valid_key
+from exceptions.exceptions import InvalidAuthKey
+from user_auth.auth_key import set_auth_key, valid_key
 from user_auth.models import User
 from user_auth.settings import AUTH_KEY_TTL
 from user_auth.signup import signup
@@ -25,23 +25,12 @@ def test_gen_auth_key(mock_now, tables):
     mock_now.return_value = expected_issue_time
     email = gen_email()
     signup(email, 'pw', fname='fn', lname='ln')
-    key = gen_auth_key(email, 'pw')
+    key = set_auth_key(email)
     user = User.get(email)
     assert isinstance(key, str)
     assert user.key == key
     assert user.issue_time == expected_issue_time
     assert isinstance(user.issue_time, datetime)
-
-
-def test_gen_auth_key_invalid_pw(tables):
-    """
-    Test request to generate a new auth key, but the request has the wrong
-    password.
-    """
-    email = gen_email()
-    signup(email, 'pw', fname='fn', lname='ln')
-    with pytest.raises(InvalidPassword):
-        gen_auth_key(email, 'wrong_pw')
 
 
 @mock.patch('user_auth.auth_key.now')
@@ -52,7 +41,7 @@ def test_valid_key(mock_now, tables):
     email = gen_email()
     mock_now.return_value = datetime.utcnow()
     signup(email, 'pw', fname='fn', lname='ln')
-    key = gen_auth_key(email, 'pw')
+    key = set_auth_key(email)
     user = User.get(email)
     mock_now.return_value = user.issue_time + AUTH_KEY_TTL - timedelta(
         minutes=1
@@ -77,7 +66,7 @@ def test_expired_key(mock_now, tables):
     email = gen_email()
     mock_now.return_value = datetime.utcnow()
     signup(email, 'pw', fname='fn', lname='ln')
-    key = gen_auth_key(email, 'pw')
+    key = set_auth_key(email)
     user = User.get(email)
     mock_now.return_value = user.issue_time + AUTH_KEY_TTL + timedelta(
         minutes=1
