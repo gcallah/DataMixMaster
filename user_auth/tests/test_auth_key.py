@@ -2,7 +2,7 @@
 """
 Tests auth_key.py
 """
-from datetime import datetime
+from datetime import datetime, timedelta
 from unittest import mock
 
 import pytest
@@ -10,11 +10,12 @@ import pytest
 from exceptions.exceptions import InvalidPassword, InvalidAuthKey
 from user_auth.auth_key import gen_auth_key, valid_key
 from user_auth.models import User
+from user_auth.settings import AUTH_KEY_TTL
 from user_auth.signup import signup
 from user_auth.tests.helpers import gen_email
 
 
-@mock.patch("user_auth.auth_key.now")
+@mock.patch('user_auth.auth_key.now')
 def test_gen_auth_key(mock_now, tables):
     """
     Test our auth key generation adds the key and issue time fields to the
@@ -43,13 +44,19 @@ def test_gen_auth_key_invalid_pw(tables):
         gen_auth_key(email, 'wrong_pw')
 
 
-def test_valid_key(tables):
+@mock.patch('user_auth.auth_key.now')
+def test_valid_key(mock_now, tables):
     """
     Test that we can see if a User with a given key is in the table.
     """
     email = gen_email()
+    mock_now.return_value = datetime.utcnow()
     signup(email, 'pw', fname='fn', lname='ln')
     key = gen_auth_key(email, 'pw')
+    user = User.get(email)
+    mock_now.return_value = user.issue_time + AUTH_KEY_TTL - timedelta(
+        minutes=1
+    )
     valid_key(key)
 
 
@@ -59,4 +66,21 @@ def test_invalid_key(tables):
     matches the key.
     """
     with pytest.raises(InvalidAuthKey):
-        assert not valid_key("invalid key")
+        valid_key("invalid key")
+
+
+@mock.patch('user_auth.auth_key.now')
+def test_expired_key(mock_now, tables):
+    """
+    Test that we raise an error if the user's key has expired.
+    """
+    email = gen_email()
+    mock_now.return_value = datetime.utcnow()
+    signup(email, 'pw', fname='fn', lname='ln')
+    key = gen_auth_key(email, 'pw')
+    user = User.get(email)
+    mock_now.return_value = user.issue_time + AUTH_KEY_TTL + timedelta(
+        minutes=1
+    )
+    with pytest.raises(InvalidAuthKey):
+        valid_key(key)
