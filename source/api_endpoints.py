@@ -8,10 +8,11 @@ from pathlib import Path
 
 from flask import Flask, render_template, request, make_response, redirect
 from flask_cors import CORS
-from flask_restx import Resource, Api  # , fields
+from flask_restx import Resource, Api, fields  # , fields
 from werkzeug.routing import Rule
 
 import clients.sfa as sfa
+import user_auth
 
 from exceptions.exceptions import ExceptionWithCodeAndMsg
 from source.client import get_page
@@ -19,6 +20,7 @@ from source.constants import API_IDS
 from source.log import log_info
 from source.req_handler import handle_fetch_req
 from source.api_db import get_active_APIs
+from user_auth.req_handler import signup_req
 
 app = Flask(__name__)
 app.config['RESTX_ERROR_404_HELP'] = False
@@ -33,28 +35,25 @@ ENDPOINT_STR = "Available endpoints"
 SOURCE_DIR = os.getenv('SOURCE_DIR', default=Path(__file__).parent.absolute())
 PROJ_DIR = os.getenv('PROJ_DIR', default='')
 
-'''
-user_resource_fields = app_api.model('UserResource', {
-    EMAIL: fields.String,
-    PASSWORD: fields.String,
-    FIRST_NAME: fields.String,
-    LAST_NAME: fields.String,
+signup_fields = app_api.model('SignUp', {
+    user_auth.EMAIL: fields.String,
+    user_auth.PASSWORD: fields.String,
+    user_auth.FIRST_NAME: fields.String,
+    user_auth.LAST_NAME: fields.String,
 })
-'''
 
 
 @app_api.route('/signup')
 class SignUp(Resource):
     """
     For user signup.
-    # todo: write tests
     """
-    # @app_api.expect(user_resource_fields)
+    @app_api.expect(signup_fields)
     def post(self):
         """
         Create user.
         """
-        return True
+        return signup_req(request)
 
 
 @app_api.route(f'/{sfa.SFA_DIR}')
