@@ -16,7 +16,7 @@ AUTH_KEY = 'auth_key'
 
 def signup_req(request: Request):
     """
-    Processes a user signup request.
+    Processes a signup request.
     """
     args = request.json
     auth_key = signup(
