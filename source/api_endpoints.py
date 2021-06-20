@@ -20,7 +20,7 @@ from source.constants import API_IDS
 from source.log import log_info
 from source.req_handler import handle_fetch_req
 from source.api_db import get_active_APIs
-from user_auth.req_handler import signup_req
+from user_auth.req_handler import signup_req, login_req
 
 app = Flask(__name__)
 app.config['RESTX_ERROR_404_HELP'] = False
@@ -42,6 +42,11 @@ signup_fields = app_api.model('SignUp', {
     user_auth.LAST_NAME: fields.String,
 })
 
+login_fields = app_api.model('Login', {
+    user_auth.EMAIL: fields.String,
+    user_auth.PASSWORD: fields.String
+})
+
 
 @app_api.route('/signup')
 class SignUp(Resource):
@@ -51,9 +56,22 @@ class SignUp(Resource):
     @app_api.expect(signup_fields)
     def post(self):
         """
-        Create user.
+        Create user and return an auth key.
         """
         return signup_req(request)
+
+
+@app_api.route('/login')
+class Login(Resource):
+    """
+    For user login.
+    """
+    @app_api.expect(login_fields)
+    def post(self):
+        """
+        Login and return an auth key.
+        """
+        return login_req(request)
 
 
 @app_api.route(f'/{sfa.SFA_DIR}')
