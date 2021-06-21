@@ -1,4 +1,4 @@
-from http.client import OK
+from http.client import OK, NOT_IMPLEMENTED
 
 from user_auth import PASSWORD, EMAIL, FIRST_NAME, LAST_NAME, AUTH_KEY
 from user_auth.signup import signup
@@ -34,3 +34,13 @@ def test_login(client, tables):
     assert resp.status_code == OK
     assert AUTH_KEY in resp.json
     assert isinstance(resp.json[AUTH_KEY], str)
+
+
+def test_valid_key(client, tables):
+    """
+    Test that we raise an error when we login a user with a invalid password.
+    """
+    resp = client.post('/valid_key', json={
+        AUTH_KEY: 'some_auth_key'
+    })
+    assert resp.status_code == NOT_IMPLEMENTED

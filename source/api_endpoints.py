@@ -3,6 +3,7 @@
 This module contains all of our endpoints, and their documentation.
 """
 import os
+from http.client import NOT_IMPLEMENTED
 
 from pathlib import Path
 
@@ -47,6 +48,10 @@ login_fields = app_api.model('Login', {
     user_auth.PASSWORD: fields.String
 })
 
+valid_key_fields = app_api.model('ValidKey', {
+    user_auth.AUTH_KEY: fields.String,
+})
+
 
 @app_api.route('/signup')
 class SignUp(Resource):
@@ -72,6 +77,19 @@ class Login(Resource):
         Login and return an auth key.
         """
         return login_req(request)
+
+
+@app_api.route('/valid_key')
+class ValidKey(Resource):
+    """
+    Indicates whether the provided auth key is valid.
+    """
+    @app_api.expect(valid_key_fields)
+    def post(self):
+        """
+        Login and return an auth key.
+        """
+        return "Not yet implemented.", NOT_IMPLEMENTED
 
 
 @app_api.route(f'/{sfa.SFA_DIR}')
