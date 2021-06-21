@@ -2,13 +2,14 @@ import secrets
 import string
 
 from exceptions.exceptions import UserAlreadyExists
+from user_auth.login import login
 from user_auth.models import User
 from user_auth.password import hash_pw
 
 SALT_LEN = 256
 
 
-def signup(email: str, pw: str, fname: str, lname: str) -> None:
+def signup(email: str, pw: str, fname: str, lname: str) -> str:
     """
 
     Parameters
@@ -23,7 +24,8 @@ def signup(email: str, pw: str, fname: str, lname: str) -> None:
         User's last name
     Returns
     -------
-    None
+    auth_key: str
+        The user's new authorization key.
 
     Raises
     -------
@@ -31,6 +33,7 @@ def signup(email: str, pw: str, fname: str, lname: str) -> None:
     """
     _check_if_exists(email)
     _create_user(email, pw, fname, lname)
+    return login(email, pw)
 
 
 def _check_if_exists(email: str) -> None:
