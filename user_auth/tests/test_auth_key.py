@@ -7,7 +7,7 @@ from unittest import mock
 
 import pytest
 
-from exceptions.exceptions import InvalidAuthKey
+from exceptions.exceptions import Unauthorized
 from user_auth.auth_key import set_auth_key, valid_key
 from user_auth.models import User
 from user_auth.settings import AUTH_KEY_TTL
@@ -54,7 +54,7 @@ def test_invalid_key(tables):
     Test that we raise an error if we test that a key is valid and no row
     matches the key.
     """
-    with pytest.raises(InvalidAuthKey):
+    with pytest.raises(Unauthorized):
         valid_key("invalid key")
 
 
@@ -71,5 +71,5 @@ def test_expired_key(mock_now, tables):
     mock_now.return_value = user.issue_time + AUTH_KEY_TTL + timedelta(
         minutes=1
     )
-    with pytest.raises(InvalidAuthKey):
+    with pytest.raises(Unauthorized):
         valid_key(key)

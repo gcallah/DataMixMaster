@@ -5,7 +5,7 @@ Authorization key methods.
 import uuid
 from datetime import datetime
 
-from exceptions.exceptions import InvalidAuthKey
+from exceptions.exceptions import Unauthorized
 from user_auth.models import User
 from user_auth.settings import AUTH_KEY_TTL
 
@@ -50,7 +50,7 @@ def valid_key(key):
     InvalidAuthKey
     """
     if _no_user_with_key(key) or _key_expired(key):
-        raise InvalidAuthKey("Invalid authorization key.")
+        raise Unauthorized("Invalid authorization key.")
 
 
 def _no_user_with_key(key):

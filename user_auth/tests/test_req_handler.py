@@ -1,4 +1,4 @@
-from http.client import OK, NOT_IMPLEMENTED
+from http.client import OK, UNAUTHORIZED
 
 from user_auth import PASSWORD, EMAIL, FIRST_NAME, LAST_NAME, AUTH_KEY
 from user_auth.signup import signup
@@ -38,9 +38,32 @@ def test_login(client, tables):
 
 def test_valid_key(client, tables):
     """
-    Test that we raise an error when we login a user with a invalid password.
+    Test that the /valid_key endpoint accepts a valid key.
     """
-    resp = client.post('/valid_key', json={
-        AUTH_KEY: 'some_auth_key'
+    email = gen_email()
+    pw = 'pw'
+    key = signup(email, pw, fname='fn', lname='ln')
+    resp = client.get('/valid_key', headers={
+        AUTH_KEY: key
     })
-    assert resp.status_code == NOT_IMPLEMENTED
+    assert resp.status_code == OK
+
+
+def test_invalid_key(client, tables):
+    """
+    Test that the /valid_key endpoint returns an unauthorized response
+    for a request that has an invalid authorization key.
+    """
+    resp = client.get('/valid_key', headers={
+        AUTH_KEY: 'invalid key'
+    })
+    assert resp.status_code == UNAUTHORIZED
+
+
+def test_no_key(client, tables):
+    """
+    Test that the /valid_key endpoint returns an unauthorized response
+    for a request that has no authorization key.
+    """
+    resp = client.get('/valid_key')
+    assert resp.status_code == UNAUTHORIZED

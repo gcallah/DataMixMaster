@@ -3,7 +3,6 @@
 This module contains all of our endpoints, and their documentation.
 """
 import os
-from http.client import NOT_IMPLEMENTED
 
 from pathlib import Path
 
@@ -21,7 +20,7 @@ from source.constants import API_IDS
 from source.log import log_info
 from source.req_handler import handle_fetch_req
 from source.api_db import get_active_APIs
-from user_auth.req_handler import signup_req, login_req
+from user_auth.req_handler import signup_req, login_req, valid_key_req
 
 app = Flask(__name__)
 app.config['RESTX_ERROR_404_HELP'] = False
@@ -46,10 +45,6 @@ signup_fields = app_api.model('SignUp', {
 login_fields = app_api.model('Login', {
     user_auth.EMAIL: fields.String,
     user_auth.PASSWORD: fields.String
-})
-
-valid_key_fields = app_api.model('ValidKey', {
-    user_auth.AUTH_KEY: fields.String,
 })
 
 
@@ -84,12 +79,12 @@ class ValidKey(Resource):
     """
     Indicates whether the provided auth key is valid.
     """
-    @app_api.expect(valid_key_fields)
-    def post(self):
+    def get(self):
         """
-        Login and return an auth key.
+        If the headers contain a valid key, responds with 200-OK;
+        401-unauthorized otherwise.
         """
-        return "Not yet implemented.", NOT_IMPLEMENTED
+        return valid_key_req(request)
 
 
 @app_api.route(f'/{sfa.SFA_DIR}')
