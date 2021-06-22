@@ -362,7 +362,8 @@ def _drop_cols(api: dict, df: pd.DataFrame) -> pd.DataFrame:
     """
     Remove specified columns from the DataFrame.
     """
+    col_nms = set(api.get(DROP_COLS, [])).intersection(set(df.columns))
     return df.drop(
-        labels=api.get(DROP_COLS, []),
+        labels=list(col_nms),
         axis=PANDAS_COL_AXIS
     )

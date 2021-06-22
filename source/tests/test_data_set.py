@@ -266,7 +266,7 @@ def test_drop_cols(call):
     Test that the user can insert a column with a single, repeated entry.
     """
     api = {
-        DROP_COLS: ['realtime_start', 'realtime_end'],
+        DROP_COLS: ['realtime_start', 'realtime_end', 'not-a-col-in-the-data'],
         DTYPE: TIME_SERIES,
         STYPE: '1MS',
         COL_HDR_PATH: ['observations'],
