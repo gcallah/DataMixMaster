@@ -30,6 +30,8 @@ TITLE = 'title'
 SPEC_FILE_NM = 'spec_file_nm'
 SPEC_STR = 'spec_str'
 
+CLIENT_REQ = 'client_req'
+
 
 def handle_fetch_req(request: Request):
     """
@@ -43,6 +45,7 @@ def handle_fetch_req(request: Request):
         args.get(SPEC_STR),
         args.get(FREQ)
     )
+    env[CLIENT_REQ] = 'True'
     ds = subproc_fetch(env)
     ds = retitle(ds, args.get(TITLE))
     return _fmt_ds_resp(ds,
