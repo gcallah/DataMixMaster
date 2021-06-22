@@ -152,7 +152,7 @@ class NoSuchUser(ExceptionWithCodeAndMsg):
     Raised if client tries to login as a user who doesn't exist.
     """
     def __init__(self, message):
-        super().__init__(NOT_FOUND, message)
+        super().__init__(UNAUTHORIZED, message)
 
 
 class InvalidPassword(ExceptionWithCodeAndMsg):
