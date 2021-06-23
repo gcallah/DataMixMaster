@@ -20,7 +20,7 @@ from source.constants import API_IDS
 from source.log import log_info
 from source.req_handler import handle_fetch_req
 from source.api_db import get_active_APIs
-from user_auth.req_handler import signup_req, login_req
+from user_auth.req_handler import signup_req, login_req, valid_key_req
 
 app = Flask(__name__)
 app.config['RESTX_ERROR_404_HELP'] = False
@@ -72,6 +72,19 @@ class Login(Resource):
         Login and return an auth key.
         """
         return login_req(request)
+
+
+@app_api.route('/valid_key')
+class ValidKey(Resource):
+    """
+    Indicates whether the provided auth key is valid.
+    """
+    def get(self):
+        """
+        If the headers contain a valid key, responds with 200-OK;
+        401-unauthorized otherwise.
+        """
+        return valid_key_req(request)
 
 
 @app_api.route(f'/{sfa.SFA_DIR}')

@@ -16,7 +16,8 @@
             "series_id": "UNRATE",
             "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
             "file_type": "json"
-        }
+        },
+        "drop_cols": ["realtime_start", "realtime_end"]
     },
     "1":
     {
@@ -238,7 +239,8 @@
            "series_id": "T10YIE",
            "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
            "file_type": "json"
-        }
+        },
+        "drop_cols": ["realtime_start", "realtime_end"]
     },
     "13":
     {
@@ -257,7 +259,8 @@
             "series_id": "LBSSA48",
             "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
             "file_type": "json"
-        }
+        },
+        "drop_cols": ["realtime_start", "realtime_end"]
     },
     "14":
     {
@@ -276,7 +279,8 @@
             "series_id": "ATNHPIUS48453A",
             "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
             "file_type": "json"
-        }
+        },
+        "drop_cols": ["realtime_start", "realtime_end"]
     },
     "15":
     {
@@ -295,7 +299,8 @@
             "series_id": "NHWAHORUSQ156N",
             "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
             "file_type": "json"
-        }
+        },
+        "drop_cols": ["realtime_start", "realtime_end"]
     },
     "16":
     {
@@ -314,7 +319,8 @@
             "series_id": "BOAAAHORUSQ156N",
             "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
             "file_type": "json"
-        }
+        },
+        "drop_cols": ["realtime_start", "realtime_end"]
     },
     "17":
     {
@@ -350,7 +356,8 @@
             "series_id": "UNRATE",
             "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
             "file_type": "json"
-        }
+        },
+        "drop_cols": ["realtime_start", "realtime_end"]
     },
     "19":
     {
@@ -369,7 +376,8 @@
             "series_id": "CC4WSA",
             "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
             "file_type": "json"
-        }
+        },
+        "drop_cols": ["realtime_start", "realtime_end"]
     },
     "20":
     {
@@ -388,7 +396,8 @@
             "series_id": "TOTALSA",
             "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
             "file_type": "json"
-        }
+        },
+        "drop_cols": ["realtime_start", "realtime_end"]
     },
     "21":
     {
@@ -407,7 +416,8 @@
             "series_id": "RRSFS",
             "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
             "file_type": "json"
-        }
+        },
+        "drop_cols": ["realtime_start", "realtime_end"]
     },
     "22":
     {
@@ -426,7 +436,8 @@
             "series_id": "IC4WSA",
             "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
             "file_type": "json"
-        }
+        },
+        "drop_cols": ["realtime_start", "realtime_end"]
     },
     "23":
     {
@@ -445,7 +456,8 @@
             "series_id": "ICSA",
             "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
             "file_type": "json"
-        }
+        },
+        "drop_cols": ["realtime_start", "realtime_end"]
     },
     "24":
     {
@@ -464,7 +476,8 @@
             "series_id": "CCSA",
             "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
             "file_type": "json"
-        }
+        },
+        "drop_cols": ["realtime_start", "realtime_end"]
     },
     "25":
     {
@@ -483,7 +496,8 @@
             "series_id": "CMDEBT",
             "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
             "file_type": "json"
-        }
+        },
+        "drop_cols": ["realtime_start", "realtime_end"]
     },
     "26":
     {
@@ -502,7 +516,8 @@
             "series_id": "BCNSDODNS",
             "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
             "file_type": "json"
-        }
+        },
+        "drop_cols": ["realtime_start", "realtime_end"]
     },
     "27":
     {
@@ -521,7 +536,8 @@
             "series_id": "GACDISA066MSFRBNY",
             "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
             "file_type": "json"
-        }
+        },
+        "drop_cols": ["realtime_start", "realtime_end"]
     },
     "28":
     {
@@ -540,7 +556,8 @@
             "series_id": "GAFDISA066MSFRBNY",
             "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
             "file_type": "json"
-        }
+        },
+        "drop_cols": ["realtime_start", "realtime_end"]
     },
     "29":
     {
@@ -559,7 +576,8 @@
             "series_id": "EMCDINA066MNFRBNY",
             "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
             "file_type": "json"
-        }
+        },
+        "drop_cols": ["realtime_start", "realtime_end"]
     },
     "30":
     {
@@ -578,7 +596,8 @@
             "series_id": "NECDISA066MSFRBNY",
             "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
             "file_type": "json"
-        }
+        },
+        "drop_cols": ["realtime_start", "realtime_end"]
     },
     "31":
     {
@@ -597,7 +616,8 @@
             "series_id": "TOTLL",
             "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
             "file_type": "json"
-        }
+        },
+        "drop_cols": ["realtime_start", "realtime_end"]
     },
     "32":
     {
@@ -616,7 +636,8 @@
             "series_id": "UMCSENT",
             "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
             "file_type": "json"
-        }
+        },
+        "drop_cols": ["realtime_start", "realtime_end"]
     },
     "33":
     {
@@ -635,7 +656,8 @@
             "series_id": "DRTSCLCC",
             "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
             "file_type": "json"
-        }
+        },
+        "drop_cols": ["realtime_start", "realtime_end"]
     },
     "34":
     {
@@ -654,7 +676,8 @@
             "series_id": "STDSAUTO",
             "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
             "file_type": "json"
-        }
+        },
+        "drop_cols": ["realtime_start", "realtime_end"]
     },
     "35":
     {
@@ -673,7 +696,8 @@
             "series_id": "PSAVERT",
             "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
             "file_type": "json"
-        }
+        },
+        "drop_cols": ["realtime_start", "realtime_end"]
     },
     "36":
     {
@@ -692,7 +716,8 @@
             "series_id": "PCE",
             "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
             "file_type": "json"
-        }
+        },
+        "drop_cols": ["realtime_start", "realtime_end"]
     },
     "37":
     {
@@ -731,7 +756,8 @@
         "variable_params":
         {
             "series_id": "TXICLAIMS"
-        }
+        },
+        "drop_cols": ["realtime_start", "realtime_end"]
     },
     "39":
     {
@@ -830,7 +856,8 @@
             "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
             "file_type": "json",
             "series_id": "DRTSCILM"
-        }
+        },
+        "drop_cols": ["realtime_start", "realtime_end"]
     },
     "43":
     {
@@ -849,7 +876,8 @@
             "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
             "file_type": "json",
             "series_id": "DRTSCIS"
-        }
+        },
+        "drop_cols": ["realtime_start", "realtime_end"]
     },
     "44":
     {
@@ -868,7 +896,8 @@
             "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
             "file_type": "json",
             "series_id": "U6RATE"
-        }
+        },
+        "drop_cols": ["realtime_start", "realtime_end"]
     },
     "46":
     {
@@ -887,7 +916,8 @@
             "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
             "file_type": "json",
             "series_id": "TOTCI"
-        }
+        },
+        "drop_cols": ["realtime_start", "realtime_end"]
     },
     "47":
     {
@@ -906,7 +936,8 @@
             "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
             "file_type": "json",
             "series_id": "HOUST"
-        }
+        },
+        "drop_cols": ["realtime_start", "realtime_end"]
     },
     "48":
     {
@@ -925,7 +956,8 @@
             "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
             "file_type": "json",
             "series_id": "PPIACO"
-        }
+        },
+        "drop_cols": ["realtime_start", "realtime_end"]
     },
     "49":
     {
@@ -944,7 +976,8 @@
             "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
             "file_type": "json",
             "series_id": "INDPRO"
-        }
+        },
+        "drop_cols": ["realtime_start", "realtime_end"]
     },
     "50":
     {
@@ -992,7 +1025,8 @@
             "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
             "file_type": "json",
             "series_id": "EXHOSLUSM495S"
-        }
+        },
+        "drop_cols": ["realtime_start", "realtime_end"]
     },
     "53":
     {
@@ -1011,7 +1045,8 @@
             "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
             "file_type": "json",
             "series_id": "TOTALSA"
-        }
+        },
+        "drop_cols": ["realtime_start", "realtime_end"]
     },
     "54":
     {
@@ -1030,7 +1065,8 @@
             "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
             "file_type": "json",
             "series_id": "MRTSSM44X72USS"
-        }
+        },
+        "drop_cols": ["realtime_start", "realtime_end"]
     },
     "55":
     {
@@ -1061,7 +1097,8 @@
             "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
             "file_type": "json",
             "series_id": "A191RL1Q225SBEA"
-        }
+        },
+        "drop_cols": ["realtime_start", "realtime_end"]
     },
     "57":
     {
@@ -1080,7 +1117,8 @@
             "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
             "file_type": "json",
             "series_id": "DPCERL1Q225SBEA"
-        }
+        },
+        "drop_cols": ["realtime_start", "realtime_end"]
     },
     "58":
     {
@@ -1099,7 +1137,8 @@
             "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
             "file_type": "json",
             "series_id": "DGDSRL1Q225SBEA"
-        }
+        },
+        "drop_cols": ["realtime_start", "realtime_end"]
     },
     "59":
     {
@@ -1118,7 +1157,8 @@
             "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
             "file_type": "json",
             "series_id": "DDURRL1Q225SBEA"
-        }
+        },
+        "drop_cols": ["realtime_start", "realtime_end"]
     },
     "60":
     {
@@ -1137,7 +1177,8 @@
             "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
             "file_type": "json",
             "series_id": "DNDGRL1Q225SBEA"
-        }
+        },
+        "drop_cols": ["realtime_start", "realtime_end"]
     },
     "61":
     {
@@ -1156,7 +1197,8 @@
             "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
             "file_type": "json",
             "series_id": "DSERRL1Q225SBEA"
-        }
+        },
+        "drop_cols": ["realtime_start", "realtime_end"]
     },
     "62":
     {
@@ -1175,7 +1217,8 @@
             "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
             "file_type": "json",
             "series_id": "A006RL1Q225SBEA"
-        }
+        },
+        "drop_cols": ["realtime_start", "realtime_end"]
     },
     "63":
     {
@@ -1194,7 +1237,8 @@
             "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
             "file_type": "json",
             "series_id": "A007RL1Q225SBEA"
-        }
+        },
+        "drop_cols": ["realtime_start", "realtime_end"]
     },
     "64":
     {
@@ -1213,7 +1257,8 @@
             "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
             "file_type": "json",
             "series_id": "A008RL1Q225SBEA"
-        }
+        },
+        "drop_cols": ["realtime_start", "realtime_end"]
     },
     "65":
     {
@@ -1232,7 +1277,8 @@
             "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
             "file_type": "json",
             "series_id": "A009RL1Q225SBEA"
-        }
+        },
+        "drop_cols": ["realtime_start", "realtime_end"]
     },
     "66":
     {
@@ -1251,7 +1297,8 @@
             "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
             "file_type": "json",
             "series_id": "Y033RL1Q225SBEA"
-        }
+        },
+        "drop_cols": ["realtime_start", "realtime_end"]
     },
     "67":
     {
@@ -1270,7 +1317,8 @@
             "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
             "file_type": "json",
             "series_id": "Y001RL1Q225SBEA"
-        }
+        },
+        "drop_cols": ["realtime_start", "realtime_end"]
     },
     "68":
     {
@@ -1289,7 +1337,8 @@
             "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
             "file_type": "json",
             "series_id": "A011RL1Q225SBEA"
-        }
+        },
+        "drop_cols": ["realtime_start", "realtime_end"]
     },
     "69":
     {
@@ -1308,7 +1357,8 @@
             "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
             "file_type": "json",
             "series_id": "A020RL1Q158SBEA"
-        }
+        },
+        "drop_cols": ["realtime_start", "realtime_end"]
     },
     "70":
     {
@@ -1327,7 +1377,8 @@
             "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
             "file_type": "json",
             "series_id": "A253RL1Q225SBEA"
-        }
+        },
+        "drop_cols": ["realtime_start", "realtime_end"]
     },
     "71":
     {
@@ -1346,7 +1397,8 @@
             "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
             "file_type": "json",
             "series_id": "A646RL1Q225SBEA"
-        }
+        },
+        "drop_cols": ["realtime_start", "realtime_end"]
     },
     "72":
     {
@@ -1365,7 +1417,8 @@
             "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
             "file_type": "json",
             "series_id": "A021RL1Q158SBEA"
-        }
+        },
+        "drop_cols": ["realtime_start", "realtime_end"]
     },
     "73":
     {
@@ -1384,7 +1437,8 @@
             "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
             "file_type": "json",
             "series_id": "A255RL1Q225SBEA"
-        }
+        },
+        "drop_cols": ["realtime_start", "realtime_end"]
     },
     "74":
     {
@@ -1403,7 +1457,8 @@
             "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
             "file_type": "json",
             "series_id": "A656RL1Q225SBEA"
-        }
+        },
+        "drop_cols": ["realtime_start", "realtime_end"]
     },
     "75":
     {
@@ -1422,7 +1477,8 @@
             "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
             "file_type": "json",
             "series_id": "A822RL1Q225SBEA"
-        }
+        },
+        "drop_cols": ["realtime_start", "realtime_end"]
     },
     "76":
     {
@@ -1441,7 +1497,8 @@
             "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
             "file_type": "json",
             "series_id": "A823RL1Q225SBEA"
-        }
+        },
+        "drop_cols": ["realtime_start", "realtime_end"]
     },
     "77":
     {
@@ -1460,7 +1517,8 @@
             "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
             "file_type": "json",
             "series_id": "A824RL1Q225SBEA"
-        }
+        },
+        "drop_cols": ["realtime_start", "realtime_end"]
     },
     "78":
     {
@@ -1479,7 +1537,8 @@
             "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
             "file_type": "json",
             "series_id": "A825RL1Q225SBEA"
-        }
+        },
+        "drop_cols": ["realtime_start", "realtime_end"]
     },
     "79":
     {
@@ -1498,7 +1557,8 @@
             "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
             "file_type": "json",
             "series_id": "A829RL1Q225SBEA"
-        }
+        },
+        "drop_cols": ["realtime_start", "realtime_end"]
     },
     "80":
     {
@@ -1517,7 +1577,8 @@
             "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
             "file_type": "json",
             "series_id": "A191RP1Q027SBEA"
-        }
+        },
+        "drop_cols": ["realtime_start", "realtime_end"]
     },
     "81":
     {

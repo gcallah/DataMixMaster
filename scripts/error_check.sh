@@ -2,10 +2,10 @@
 
 cd /var/log/
 
-lines=$(ls -t /var/log/ \
-| grep .*tasklog.*make_sfa.*log \
+lines=$(ls -t  \
+| grep .*schedule.*log.*log \
 | head -1 \
-| xargs grep "ERROR")                                                                                                                                         
+| xargs grep "ERROR")
 
 if [ ! -z "$lines" ]
 then

@@ -30,6 +30,8 @@ TITLE = 'title'
 SPEC_FILE_NM = 'spec_file_nm'
 SPEC_STR = 'spec_str'
 
+CLIENT_REQ = 'client_req'
+
 
 def handle_fetch_req(request: Request):
     """
@@ -43,6 +45,7 @@ def handle_fetch_req(request: Request):
         args.get(SPEC_STR),
         args.get(FREQ)
     )
+    env[CLIENT_REQ] = 'True'
     ds = subproc_fetch(env)
     ds = retitle(ds, args.get(TITLE))
     return _fmt_ds_resp(ds,
@@ -70,11 +73,7 @@ def subproc_fetch(env) -> DataSet:
     """
     Fetches the requested data in a subprocess. Returns content as a string.
     """
-    source_dir = Path(SOURCE_DIR)
-    result = subprocess.run([PY_EXEC, source_dir / 'proc_req.py'],
-                            stdout=subprocess.PIPE,
-                            env=env,
-                            text=True)
+    result = _run_subproc(env)
     # log_info(f'Exited subprocess. stdout: {result.stdout}')
     if result.stderr:
         log_error(f'Exited subprocess. stderr: {result.stderr}')
@@ -89,6 +88,15 @@ def subproc_fetch(env) -> DataSet:
     if http_code != OK:
         raise SubprocessError(http_code, content)
     return DataSet.from_json(content)
+
+
+def _run_subproc(env: dict) -> subprocess.CompletedProcess:
+    source_dir = Path(SOURCE_DIR)
+    return subprocess.run([PY_EXEC, source_dir / 'proc_req.py'],
+                          stdout=subprocess.PIPE,
+                          stderr=subprocess.PIPE,
+                          env=env,
+                          text=True)
 
 
 def _get_subproc_env(api_id=None,

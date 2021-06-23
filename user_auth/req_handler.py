@@ -4,6 +4,8 @@ Contains methods for parsing HTTP requests and returning responses.
 """
 from flask import Request
 
+from exceptions.exceptions import Unauthorized
+from user_auth.auth_key import valid_key
 from user_auth.login import login
 from user_auth.signup import signup
 
@@ -39,3 +41,12 @@ def login_req(request: Request):
     return {
         AUTH_KEY: auth_key
     }
+
+
+def valid_key_req(request: Request):
+    """
+    Processes a request to see if an authorizaiton key is valid.
+    """
+    if AUTH_KEY not in request.headers:
+        raise Unauthorized("No authentication key provided.")
+    valid_key(request.headers[AUTH_KEY])

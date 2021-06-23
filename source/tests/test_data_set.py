@@ -10,7 +10,7 @@ import pandas as pd
 import numpy as np
 
 from source.constants import TIME_SERIES, NAME, BEG_MONTH, DTYPE, STYPE
-from source.data_set import DataSet, Col, DATA_DESCR, DEF_ORDER
+from source.data_set import DataSet, Col, DATA_DESCR, DEF_ORDER, DROP_COLS
 from source.key.name import get_common_pk_nm
 from source.add_cols import ADD_COLS
 from source.response_parser import (
@@ -251,13 +251,51 @@ def test_user_supplied_column(call):
              "col2": 4
              }
         ]
-        })
+    })
 
     call.return_value = api, resp
 
     ds = DataSet.from_api_call(NON_EXISTENT_API)
 
     assert set(ds.data.columns) == {"metal", "col1", "col2"}
+
+
+@patch('source.data_set.call')
+def test_drop_cols(call):
+    """
+    Test that the user can insert a column with a single, repeated entry.
+    """
+    api = {
+        DROP_COLS: ['realtime_start', 'realtime_end', 'not-a-col-in-the-data'],
+        DTYPE: TIME_SERIES,
+        STYPE: '1MS',
+        COL_HDR_PATH: ['observations'],
+        COL_HDR_KIND: KEY,
+        DATA_PATH: ['observations'],
+        DATA_KIND: VALUE,
+    }
+    resp = custom_resp(
+        json_resp={"observations": [
+            {"date": "2020-01-01",
+             "col1": 1,
+             "col2": 2,
+             "realtime_start": "2021-12-12",
+             "realtime_end": "2021-12-12",
+             },
+            {"date": "2020-02-01",
+             "col1": 3,
+             "col2": 4,
+             "realtime_start": "2021-12-12",
+             "realtime_end": "2021-12-12",
+             }
+        ]
+    })
+
+    call.return_value = api, resp
+
+    ds = DataSet.from_api_call(NON_EXISTENT_API)
+
+    assert set(ds.data.columns) == {"col1", "col2"}
 
 
 def test_data_set_copy():
