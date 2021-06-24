@@ -4,7 +4,10 @@ import pandas as pd
 from typing import Callable
 
 from exceptions.exceptions import UnknownPostFilterKind
-from source.constants import STRIP_NAN, TIME_SERIES, QUARTER
+from source.constants import (
+    STRIP_NAN, TIME_SERIES, QUARTER, END_MONTH, DAY,
+    HOUR, MINUTE, SECOND, END_YEAR
+)
 from source.data_set import DataSet, ASC
 
 FLOAT64 = 'float64'
@@ -131,13 +134,13 @@ def _freq_diff(stype1: str, stype2: str) -> int:
 def _period_size(stype: str) -> int:
     # TODO: find a more accurate way of comparing period sizes
     period_size_map = \
-        {'S': 1,
-         'Min': 60,
-         'H': 360,
-         'D': 8640,  # D ~ 360*24
-         'M': 267840,  # M ~ 360*24*31
+        {SECOND: 1,
+         MINUTE: 60,
+         HOUR: 360,
+         DAY: 8640,  # D ~ 360*24
+         END_MONTH: 267840,  # M ~ 360*24*31
          QUARTER: 803520,  # Q ~ 360*24*31*3
-         'Y': 3153600}  # Y ~ 360*24*365
+         END_YEAR: 3153600}  # Y ~ 360*24*365
     n = int(stype[0])
     key = stype[1]
     return n * period_size_map[key]

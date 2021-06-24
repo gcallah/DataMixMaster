@@ -70,6 +70,9 @@ GEOGRAPHIC = 'geographic'
 AGE = 'age'
 
 # stypes
+SECOND = 'S'
+MINUTE = 'Min'
+HOUR = 'H'
 DAY = 'D'
 BEG_MONTH = 'MS'
 END_MONTH = 'M'
