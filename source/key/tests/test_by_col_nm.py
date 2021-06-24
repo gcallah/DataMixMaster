@@ -2,6 +2,7 @@
 
 import pandas as pd
 
+from source.constants import PANDAS_COL_AXIS
 from source.key.by_col_nm import pk_by_col_nm
 
 
@@ -25,7 +26,12 @@ def test_by_col_nm():
         'H': pd.Series(correct_index)
     })
 
-    df = pk_by_col_nm('H', df)
+    correct_df = df.copy().set_index(
+        correct_index
+    ).drop(
+        labels=['H'],
+        axis=PANDAS_COL_AXIS
+    )
 
-    assert df.index.name == 'H'
-    assert df.index.equals(correct_index)
+    df = pk_by_col_nm('H', df)
+    assert df.equals(correct_df)
