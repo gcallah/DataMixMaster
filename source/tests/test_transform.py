@@ -3,7 +3,7 @@ import pandas as pd
 import pytest
 
 from exceptions.exceptions import UnknownPostFilterKind
-from source.constants import TIME_SERIES
+from source.constants import TIME_SERIES, QUARTER
 from source.data_set import DataSet, Col
 from source.transform import (
     resample, select_col, type_ds, format_ds, rename_col, post_filter
@@ -185,6 +185,57 @@ def test_downsample_days_to_months():
                          descr='test transform from daily to monthly',
                          dtype=TIME_SERIES,
                          stype='1M',
+                         cols=[Col(name='val')],
+                         df=correct_df
+                         )
+
+    assert ds == correct_ds
+
+
+def test_downsample_months_to_quarters():
+    """
+    Test that we can downsample a monthly to a quarterly dataset.
+    """
+    # Make dates cover Jan, Feb, and first day of march.
+    periods = 24
+    index = pd.date_range(
+        start='1/1/2021', periods=periods, freq='1M'
+    )
+    data = [1] * periods
+    col_nms = ['val']
+
+    cols = [
+        Col(name='val')
+    ]
+
+    df = pd.DataFrame(data=data,
+                      index=index,
+                      columns=col_nms)
+
+    ds = DataSet(name='test',
+                 descr='test transform from daily to monthly',
+                 dtype=TIME_SERIES,
+                 stype='1D',
+                 cols=cols,
+                 df=df)
+
+    ds = resample(ds, '1Q', 'sum')
+
+    correct_num_quarters = int(periods/3)
+    correct_index = pd.date_range(
+        start='1/1/2021', periods=correct_num_quarters, freq='1Q'
+    )
+    correct_data = [3] * correct_num_quarters
+    correct_col_nms = ['val']
+
+    correct_df = pd.DataFrame(data=correct_data,
+                              index=correct_index,
+                              columns=correct_col_nms)
+
+    correct_ds = DataSet(name='test',
+                         descr='test transform from daily to monthly',
+                         dtype=TIME_SERIES,
+                         stype=f'1{QUARTER}',
                          cols=[Col(name='val')],
                          df=correct_df
                          )

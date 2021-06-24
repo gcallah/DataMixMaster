@@ -4,7 +4,7 @@ import pandas as pd
 from typing import Callable
 
 from exceptions.exceptions import UnknownPostFilterKind
-from source.constants import STRIP_NAN, TIME_SERIES
+from source.constants import STRIP_NAN, TIME_SERIES, QUARTER
 from source.data_set import DataSet, ASC
 
 FLOAT64 = 'float64'
@@ -136,6 +136,7 @@ def _period_size(stype: str) -> int:
          'H': 360,
          'D': 8640,  # D ~ 360*24
          'M': 267840,  # M ~ 360*24*31
+         QUARTER: 803520,  # Q ~ 360*24*31*3
          'Y': 3153600}  # Y ~ 360*24*365
     n = int(stype[0])
     key = stype[1]
