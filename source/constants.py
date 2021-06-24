@@ -107,6 +107,7 @@ TYPE_TO_DATE_FORMAT = {
     (TIME_SERIES, DAY): '%Y-%m-%d',
     (TIME_SERIES, BEG_MONTH): '%Y-%m',
     (TIME_SERIES, END_MONTH): '%Y-%m',
+    (TIME_SERIES, QUARTER): '%Y-%m',
     (TIME_SERIES, BEG_YEAR): '%Y',
     (TIME_SERIES, END_YEAR): '%Y'
 }
