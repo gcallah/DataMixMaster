@@ -106,3 +106,6 @@ TYPE_TO_DATE_FORMAT = {
     (TIME_SERIES, BEG_YEAR): '%Y',
     (TIME_SERIES, END_YEAR): '%Y'
 }
+
+# Pandas constants
+PANDAS_COL_AXIS = 1

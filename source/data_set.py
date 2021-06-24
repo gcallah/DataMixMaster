@@ -11,7 +11,7 @@ from source.api import call, URL
 from source.constants import (
     TIME_SERIES, NAME, DESCR, TAG,
     DTYPE, STYPE, API_RESP_HDRS, OUR_HDRS, COLS, DATA, COL_TYPE,
-    TYPE_TO_DATE_FORMAT
+    TYPE_TO_DATE_FORMAT, PANDAS_COL_AXIS
 )
 from source.key.make import make_pk
 from source.add_cols import add_cols
@@ -355,7 +355,6 @@ class DataSet(object):
 
 
 DROP_COLS = 'drop_cols'
-PANDAS_COL_AXIS = 1
 
 
 def _drop_cols(api: dict, df: pd.DataFrame) -> pd.DataFrame:

@@ -3,8 +3,10 @@ from datetime import datetime
 
 import pandas as pd
 
-from source.constants import TIME_SERIES
+from source.constants import TIME_SERIES, PANDAS_COL_AXIS
 from source.key.make import make_pk
+from source.key import multi_col_date
+from source.key import make as make_key
 
 
 def test_Ymd():
@@ -22,20 +24,20 @@ def test_Ymd():
         "dtype": TIME_SERIES,
         "stype": "1M",
         "url": "dummy url",
-        "key_type": 3,
-        "pk_tokens":
+        make_key.KEY_TYPE: 3,
+        multi_col_date.PK_TOKENS:
         [
             {
-                "col": "y",
-                "fmt": "%Y"
+                multi_col_date.COL: "y",
+                multi_col_date.FMT: "%Y"
             },
             {
-                "col": "m",
-                "fmt": "%m"
+                multi_col_date.COL: "m",
+                multi_col_date.FMT: "%m"
             },
             {
-                "col": "day_of_month",
-                "fmt": "%d"
+                multi_col_date.COL: "day_of_month",
+                multi_col_date.FMT: "%d"
             }
         ]
     }
@@ -56,6 +58,12 @@ def test_Ymd():
         pd.date_range(
             start='1/1/2020', periods=3, freq='1MS'
         )
+    ).drop(
+        labels=[
+            token[multi_col_date.COL]
+            for token in api[multi_col_date.PK_TOKENS]
+        ],
+        axis=PANDAS_COL_AXIS
     )
     df = make_pk(api, df)
     assert df.equals(correct_df)
@@ -76,20 +84,20 @@ def test_yBj():
         "dtype": TIME_SERIES,
         "stype": "1M",
         "url": "dummy url",
-        "key_type": 3,
-        "pk_tokens":
+        make_key.KEY_TYPE: 3,
+        multi_col_date.PK_TOKENS:
         [
             {
-                "col": "y",
-                "fmt": "%y"
+                multi_col_date.COL: "y",
+                multi_col_date.FMT: "%y"
             },
             {
-                "col": "m",
-                "fmt": "%B"
+                multi_col_date.COL: "m",
+                multi_col_date.FMT: "%B"
             },
             {
-                "col": "day_of_year",
-                "fmt": "%j"
+                multi_col_date.COL: "day_of_year",
+                multi_col_date.FMT: "%j"
             }
         ]
     }
@@ -110,6 +118,12 @@ def test_yBj():
         pd.date_range(
             start='1/1/1999', periods=3, freq='1MS'
         )
+    ).drop(
+        labels=[
+            token[multi_col_date.COL]
+            for token in api[multi_col_date.PK_TOKENS]
+        ],
+        axis=PANDAS_COL_AXIS
     )
     df = make_pk(api, df)
     assert df.equals(correct_df)
@@ -127,16 +141,16 @@ def test_two_date_parts_one_col():
         "dtype": TIME_SERIES,
         "stype": "1M",
         "url": "dummy url",
-        "key_type": 3,
-        "pk_tokens":
+        make_key.KEY_TYPE: 3,
+        multi_col_date.PK_TOKENS:
         [
             {
-                "col": "y",
-                "fmt": "%Y"
+                multi_col_date.COL: "y",
+                multi_col_date.FMT: "%Y"
             },
             {
-                "col": "month & day",
-                "fmt": "%m/%d"
+                multi_col_date.COL: "month & day",
+                multi_col_date.FMT: "%m/%d"
             }
         ]
     }
@@ -156,6 +170,12 @@ def test_two_date_parts_one_col():
         pd.date_range(
             start='1/1/2020', periods=3, freq='1MS'
         )
+    ).drop(
+        labels=[
+            token[multi_col_date.COL]
+            for token in api[multi_col_date.PK_TOKENS]
+        ],
+        axis=PANDAS_COL_AXIS
     )
     df = make_pk(api, df)
     assert df.equals(correct_df)
@@ -173,12 +193,12 @@ def test_default_year():
         "dtype": TIME_SERIES,
         "stype": "1M",
         "url": "dummy url",
-        "key_type": 3,
-        "pk_tokens":
+        make_key.KEY_TYPE: 3,
+        multi_col_date.PK_TOKENS:
         [
             {
-                "col": "month & day",
-                "fmt": "%m/%d"
+                multi_col_date.COL: "month & day",
+                multi_col_date.FMT: "%m/%d"
             }
         ]
     }
@@ -198,6 +218,12 @@ def test_default_year():
         pd.date_range(
             start=f'1/1/{datetime.today().year}', periods=3, freq='1MS'
         )
+    ).drop(
+        labels=[
+            token[multi_col_date.COL]
+            for token in api[multi_col_date.PK_TOKENS]
+        ],
+        axis=PANDAS_COL_AXIS
     )
     df = make_pk(api, df)
     assert df.equals(correct_df)

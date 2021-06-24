@@ -10,7 +10,6 @@ from source.data_set import DataSet, ASC
 FLOAT64 = 'float64'
 INT64 = 'int64'
 PANDAS_INT64 = 'Int64'
-COL_AXIS = 1
 DIFF = 'diff'
 DEF_ORIGIN = 'start_day'
 DEF_DOWNSAMPLE = 'mean'
