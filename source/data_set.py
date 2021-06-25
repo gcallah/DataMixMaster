@@ -11,8 +11,9 @@ from source.api import call, URL
 from source.constants import (
     TIME_SERIES, NAME, DESCR, TAG,
     DTYPE, STYPE, API_RESP_HDRS, OUR_HDRS, COLS, DATA, COL_TYPE,
-    TYPE_TO_DATE_FORMAT, PANDAS_COL_AXIS
+    PANDAS_COL_AXIS
 )
+from source.time_fmt import TYPE_TO_DATE_FORMAT
 from source.key.make import make_pk
 from source.add_cols import add_cols
 from source.response_parser import extract_df, ORIENTATION, DEF_ORIENTATION
