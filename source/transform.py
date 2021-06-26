@@ -124,8 +124,6 @@ def _freq_diff(stype1: str, stype2: str) -> int:
             (e.g. stype1 = '1S', stype2 = '1Y')
         0 if they are of equal detail
     """
-    # TODO: consider creating a DataType object that has a __cmp__ method
-    # built in
     period_size_1 = _period_size(stype1)
     period_size_2 = _period_size(stype2)
     return period_size_1 - period_size_2
