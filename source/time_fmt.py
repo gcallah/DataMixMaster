@@ -12,11 +12,12 @@ TYPE_TO_DATE_FORMAT : dict
 """
 from source.constants import (
     TIME_SERIES, DAY, BEG_MONTH, END_MONTH, QUARTER,
-    BEG_YEAR, END_YEAR
+    BEG_YEAR, END_YEAR, WEEK
 )
 
 TYPE_TO_DATE_FORMAT = {
     (TIME_SERIES, DAY): '%Y-%m-%d',
+    (TIME_SERIES, WEEK): '%Y-%m-%d',
     (TIME_SERIES, BEG_MONTH): '%Y-%m',
     (TIME_SERIES, END_MONTH): '%Y-%m',
     (TIME_SERIES, QUARTER): '%Y-%m',

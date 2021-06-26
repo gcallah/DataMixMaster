@@ -6,7 +6,7 @@ from typing import Callable
 from exceptions.exceptions import UnknownPostFilterKind
 from source.constants import (
     STRIP_NAN, TIME_SERIES, QUARTER, END_MONTH, DAY,
-    HOUR, MINUTE, SECOND, END_YEAR
+    HOUR, MINUTE, SECOND, END_YEAR, WEEK
 )
 from source.data_set import DataSet, ASC
 
@@ -138,6 +138,7 @@ def _period_size(stype: str) -> int:
          MINUTE: 60,
          HOUR: 360,
          DAY: 8640,  # D ~ 360*24
+         WEEK: 60480,  # W ~ 360*24*7
          END_MONTH: 267840,  # M ~ 360*24*31
          QUARTER: 803520,  # Q ~ 360*24*31*3
          END_YEAR: 3153600}  # Y ~ 360*24*365
