@@ -293,14 +293,13 @@ def test_downsample_months_to_quarters():
     assert ds == correct_ds
 
 
-@pytest.mark.skip("Expected behavior for the AQL query needs definition.")
 def test_upsample():
     """
     Test that we can upsample a dataset.
     """
 
     index = pd.date_range(
-        start='1/1/2020', periods=2, freq='1YS'
+        start='1/1/2020', periods=2, freq='1Y'
     )
     data = [1, 2]
     col_nms = ['val']
@@ -316,17 +315,16 @@ def test_upsample():
     ds = DataSet(name='test',
                  descr='test transform from yearly to monthly',
                  dtype=TIME_SERIES,
-                 stype='1YS',
+                 stype='1Y',
                  cols=cols,
                  df=df)
 
-    ds = resample(ds, '1MS', 'ffill')
-
-    print(f'{ds=}')
+    ds = resample(ds, '1M', 'ffill')
 
     correct_index = pd.date_range(
         start='1/1/2020', periods=24, freq='1MS'
     )
+    print(f'{correct_index=}')
     correct_data = [1, 1, 1, 1, 1, 1,
                     1, 1, 1, 1, 1, 1,
                     2, 2, 2, 2, 2, 2,
@@ -336,12 +334,12 @@ def test_upsample():
     correct_df = pd.DataFrame(data=correct_data,
                               index=correct_index,
                               columns=correct_col_nms,
-                              dtype='float64')
+                              dtype='int64')
 
     correct_ds = DataSet(name='test',
                          descr='test transform from yearly to monthly',
                          dtype=TIME_SERIES,
-                         stype='1YS',
+                         stype='1M',
                          cols=[Col(name='val')],
                          df=correct_df
                          )
