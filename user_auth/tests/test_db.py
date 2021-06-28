@@ -20,8 +20,7 @@ def test_insert_and_select(session):
                     salt='salt90891')
     session.add(new_user)
     session.commit()
-
-    stmt = select(User)
+    stmt = select(User).where(User.email == email)
     res = session.execute(stmt).all()
     assert len(res[0]) == 1
     assert res[0].User.email == email

@@ -8,6 +8,8 @@ import time
 
 from datetime import datetime
 
+from source.constants import PANDAS_COL_AXIS
+
 PK_TOKENS = 'pk_tokens'
 COL = 'col'
 FMT = 'fmt'
@@ -38,7 +40,15 @@ def multi_col_date(api: dict, df: pd.DataFrame) -> pd.DataFrame:
         _dt_str(df, pk_toks),
         format=ISO_DATE_FMT
     )
-    return df.set_index(dt)
+    df = df.set_index(dt)
+    return _drop_date_cols(pk_toks, df)
+
+
+def _drop_date_cols(pk_toks: dict, df: pd.DataFrame) -> pd.DataFrame:
+    """
+    Drops columns that were used to build the primary key.
+    """
+    return df.drop([token[COL] for token in pk_toks], axis=PANDAS_COL_AXIS)
 
 
 def _dt_str(df: pd.DataFrame, pk_toks: dict) -> str:

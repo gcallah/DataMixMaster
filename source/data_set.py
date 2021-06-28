@@ -11,8 +11,9 @@ from source.api import call, URL
 from source.constants import (
     TIME_SERIES, NAME, DESCR, TAG,
     DTYPE, STYPE, API_RESP_HDRS, OUR_HDRS, COLS, DATA, COL_TYPE,
-    TYPE_TO_DATE_FORMAT
+    PANDAS_COL_AXIS
 )
+from source.time_fmt import TYPE_TO_DATE_FORMAT
 from source.key.make import make_pk
 from source.add_cols import add_cols
 from source.response_parser import extract_df, ORIENTATION, DEF_ORIENTATION
@@ -226,6 +227,7 @@ class DataSet(object):
         api, resp = call(api_id)
         df = extract_df(api_id, api, resp)
         df = add_cols(api, df)
+        df = _drop_cols(api, df)
         df = make_pk(api, df)
         col_nms = list(df) if df is not None else None
         footnotes = {SOURCE: api.get(SOURCE) or api.get(DESCR),
@@ -351,3 +353,17 @@ class DataSet(object):
             cols=[col.copy() for col in self.cols],
             df=self.data.copy()
         )
+
+
+DROP_COLS = 'drop_cols'
+
+
+def _drop_cols(api: dict, df: pd.DataFrame) -> pd.DataFrame:
+    """
+    Remove specified columns from the DataFrame.
+    """
+    col_nms = set(api.get(DROP_COLS, [])).intersection(set(df.columns))
+    return df.drop(
+        labels=list(col_nms),
+        axis=PANDAS_COL_AXIS
+    )

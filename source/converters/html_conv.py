@@ -7,7 +7,8 @@ from pathlib import Path
 from typing import List
 
 from source.data_set import DataSet
-from source.constants import TYPE_TO_DATE_FORMAT, TIME_SERIES
+from source.constants import TIME_SERIES
+from source.time_fmt import TYPE_TO_DATE_FORMAT
 from common.html_out import (
     par, td, th, tr, link, thead, table, tbody, body, html_doc, page_head,
     metadata, style

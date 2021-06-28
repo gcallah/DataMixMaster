@@ -23,6 +23,7 @@ from collections import namedtuple
 from pathlib import Path
 
 from common.html_out import div, link, par
+from source.constants import API_IDS
 
 SFA_DIR = Path(os.getenv("SFA_DIR"))
 TEMPLATES_DIR = os.getenv("TEMPLATES_DIR", default="../sfa/templates")
@@ -447,7 +448,7 @@ NL_RtN_LIB = [
          dir=None,
          dir_links_file=None,
          script=Path('standard.sh'),
-         add_env={'API_IDS': '50',
+         add_env={API_IDS: '50',
                   'file_nm': 'tsa',
                   'OUTPUT_DIR': NL_RtN_OUT_DIR}),
     Page(url_path='exhoslusm495s.html',

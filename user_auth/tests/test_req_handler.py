@@ -1,0 +1,69 @@
+from http.client import OK, UNAUTHORIZED
+
+from user_auth import PASSWORD, EMAIL, FIRST_NAME, LAST_NAME, AUTH_KEY
+from user_auth.signup import signup
+from user_auth.tests.helpers import gen_email
+
+
+def test_signup(client, tables):
+    """
+    Test a signup request.
+    """
+    resp = client.post('/signup', json={
+        EMAIL: gen_email(),
+        PASSWORD: 'pw',
+        FIRST_NAME: 'fn',
+        LAST_NAME: 'ln'
+    })
+    assert resp.status_code == OK
+    assert AUTH_KEY in resp.json
+    assert isinstance(resp.json[AUTH_KEY], str)
+
+
+def test_login(client, tables):
+    """
+    Test a login request.
+    """
+    email = gen_email()
+    pw = 'pw'
+    signup(email, pw, fname='fn', lname='ln')
+    resp = client.post('/login', json={
+        EMAIL: email,
+        PASSWORD: pw
+    })
+    assert resp.status_code == OK
+    assert AUTH_KEY in resp.json
+    assert isinstance(resp.json[AUTH_KEY], str)
+
+
+def test_valid_key(client, tables):
+    """
+    Test that the /valid_key endpoint accepts a valid key.
+    """
+    email = gen_email()
+    pw = 'pw'
+    key = signup(email, pw, fname='fn', lname='ln')
+    resp = client.get('/valid_key', headers={
+        AUTH_KEY: key
+    })
+    assert resp.status_code == OK
+
+
+def test_invalid_key(client, tables):
+    """
+    Test that the /valid_key endpoint returns an unauthorized response
+    for a request that has an invalid authorization key.
+    """
+    resp = client.get('/valid_key', headers={
+        AUTH_KEY: 'invalid key'
+    })
+    assert resp.status_code == UNAUTHORIZED
+
+
+def test_no_key(client, tables):
+    """
+    Test that the /valid_key endpoint returns an unauthorized response
+    for a request that has no authorization key.
+    """
+    resp = client.get('/valid_key')
+    assert resp.status_code == UNAUTHORIZED

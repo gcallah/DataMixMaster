@@ -3,10 +3,12 @@
 Provides the PrimaryKeyHelper class for discovering and applying
 primary keys to our pandas DataFrames.
 """
+from typing import Tuple
+
 import numpy as np
 import pandas as pd
 
-from source.constants import TIME_SERIES, GEOGRAPHIC, AGE
+from source.constants import TIME_SERIES, GEOGRAPHIC, AGE, QUARTER, END_MONTH
 
 
 class PKDiscover:
@@ -113,12 +115,19 @@ class PKDiscover:
         # from each element of the series subtract the next element
         delta = casted_series.subtract(casted_series.shift(-1))
 
-        n = int(self.stype[0])
-        p = self.stype[1].upper()
+        n, p = self._parse_period_code()
         period = np.timedelta64(n, p)
 
         dists = abs(delta / period) - 1
         return abs(dists.mean())
+
+    def _parse_period_code(self) -> Tuple[int, str]:
+        n = int(self.stype[0])
+        p = self.stype[1].upper()
+        if p == QUARTER:
+            n *= 3
+            p = END_MONTH
+        return n, p
 
     def _postal_code_dist(self,
                           series: pd.Series) -> float or None:

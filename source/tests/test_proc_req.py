@@ -6,10 +6,10 @@ import subprocess
 import pytest
 import yaml
 
-from aql.parse import BEFORE_QUERIES, FREQ, QUERIES, ID
+from aql.parse import BEFORE_QUERIES, FREQ, QUERIES, ID, POST_JOIN, FILTER
 from exceptions.exceptions import FileNotFoundErrorWithMsg
 import common.utils as utl
-from source.constants import API_IDS
+from source.constants import API_IDS, STRIP_NAN
 from source.proc_req import _get_query_str
 
 PROC_REQ = f"{utl.get_home_dir()}/{utl.get_proc_req_dir()}/proc_req.py"
@@ -39,9 +39,9 @@ def test_open_non_existant_spec_file():
         )
 
 
-def test_get_query_str_from_api_ids():
+def test_query_str_from_api_ids():
     """
-    Test that we correctly handle a FileNotFoundError when opening a Spec file.
+    Test how we build an aql query given only api_ids and frequency.
     """
     query_str = _get_query_str(
         api_ids=['1', '2'],
@@ -52,4 +52,23 @@ def test_get_query_str_from_api_ids():
             FREQ: '1D'
         },
         QUERIES: [{ID: '1'}, {ID: '2'}]
+    }
+
+
+def test_query_str_from_client_req():
+    """
+    Test how we build an aql query given only api_ids and frequency and that
+    the request originates from a client.
+    """
+    query_str = _get_query_str(
+        api_ids=['1', '2'],
+        client_req=True,
+        freq='1D',
+    )
+    assert yaml.load(query_str) == {
+        BEFORE_QUERIES: {
+            FREQ: '1D'
+        },
+        QUERIES: [{ID: '1'}, {ID: '2'}],
+        POST_JOIN: {FILTER: STRIP_NAN}
     }
