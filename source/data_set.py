@@ -29,6 +29,7 @@ FOOTNOTES = 'footnotes'
 SOURCE = 'source'
 LINK = 'link'
 DATA_DESCR = 'Data Description'
+DEF_DATA_DESCR = 'unmodified'
 
 # sort orders
 ASC = 'asc'
@@ -233,7 +234,7 @@ class DataSet(object):
         col_nms = list(df) if df is not None else None
         footnotes = {SOURCE: api.get(SOURCE) or api.get(DESCR),
                      LINK: api.get(LINK) or api.get(URL),
-                     DATA_DESCR: api.get(DATA_DESCR, 'unmodified')}
+                     DATA_DESCR: api.get(DATA_DESCR, DEF_DATA_DESCR)}
         cols = [Col(name=col_nm, footnotes=footnotes) for col_nm in col_nms]
         return cls(api.get(NAME),
                    api.get(DESCR),

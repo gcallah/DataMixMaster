@@ -14,7 +14,7 @@ from source.constants import (
 )
 from source.data_set import (
     DataSet, Col, DATA_DESCR, DEF_ORDER, DROP_COLS,
-    RENAME_COLS
+    RENAME_COLS, DEF_DATA_DESCR
 )
 from source.key.name import get_common_pk_nm
 from source.add_cols import ADD_COLS
@@ -28,14 +28,14 @@ NON_EXISTENT_API = "-1"
 
 
 def test_col_str():
-    footnotes = {DATA_DESCR: "unmodified"}
+    footnotes = {DATA_DESCR: DEF_DATA_DESCR}
     col = Col(name='a', type_='float64', footnotes=footnotes)
     col_str = str(col)
 
     assert 'a' in col_str
     assert 'float64' in col_str
     assert DATA_DESCR in col_str
-    assert "unmodified" in col_str
+    assert DEF_DATA_DESCR in col_str
 
 
 def test_ds_str():
