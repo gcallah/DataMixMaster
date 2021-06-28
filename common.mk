@@ -1,6 +1,23 @@
 # common make vars and targets:
-PYLINT = flake8
-PYLINTFLAGS = --exclude=__main__.py
+export PROJ_DIR = $(KOUKOU_HOME)
+export REQ_DIR = $(PROJ_DIR)
+export AQL_DIR = $(PROJ_DIR)/aql
+export SOURCE_DIR = $(PROJ_DIR)/source
+export USER_AUTH_DIR = $(PROJ_DIR)/user_auth
+export SFA_DIR = $(PROJ_DIR)/sfa
+export LIB_DIR = $(PROJ_DIR)/common
+export DOCS_DIR = $(PROJ_DIR)/docs
+export HTML_DOCS_DIR = $(DOCS_DIR)/source
+export SCRIPTS_DIR = $(PROJ_DIR)/scripts
+export TEMPLATE_DIR = $(PROJ_DIR)/templates
+export MD_DIR = $(PROJ_DIR)/md
+export DATA_DIR = $(PROJ_DIR)/data
+export API_DATA = $(DATA_DIR)/APIs.json
+export CSS_DIR = $(PROJ_DIR)/static/css
+export PANDOC = pandoc
+export HEROKU_APP = kou-kou-api
+export PYLINT = flake8
+export PYLINTFLAGS = --exclude=__main__.py
 PYTHONFILES = $(shell ls *.py)
 
 FORCE:
@@ -13,12 +30,12 @@ lint: $(patsubst %.py,%.pylint,$(PYTHONFILES))
 	$(PYLINT) $(PYLINTFLAGS) $*.py
 
 pytests: FORCE
-	export PYTHONPATH="../:$(PYTHONPATH)"; pytest --verbose --cov-config=.coveragerc --cov=$(PKG)
+	pytest --verbose --cov-config=.coveragerc --cov=$(PKG)
 
 # test a python file:
 %.py: FORCE
 	$(PYLINT) $(PYLINTFLAGS) $@
-	nosetests tests.test_$* --nocapture
+	pytest tests/test_$*.py
 
 nocrud:
 	-rm *~

@@ -1,26 +1,5 @@
-# Copyright © 2020 API MixMaster LLC. All rights reserved.
-# Need to export as ENV var
-export PROJ_DIR = .
-export AQL_DIR = $(PROJ_DIR)/aql
-export SOURCE_DIR = $(PROJ_DIR)/source
-export USER_AUTH_DIR = $(PROJ_DIR)/user_auth
-export SFA_DIR = $(PROJ_DIR)/sfa
-export LIB_DIR = $(PROJ_DIR)/common
-export DOCS_DIR = $(PROJ_DIR)/docs
-export HTML_DOCS_DIR = $(DOCS_DIR)/source
-export TEST_DATA = test_data
-export REQ_DIR = $(PROJ_DIR)
-export SCRIPTS_DIR = $(PROJ_DIR)/scripts
-export TEMPLATE_DIR = $(PROJ_DIR)/templates
-export MD_DIR = $(PROJ_DIR)/md
-export UTILS_DIR = $(PROJ_DIR)/utils
-export DATA_DIR = $(PROJ_DIR)/data
-export PANDOC = pandoc
-HEROKU_APP = kou-kou-api
-PYLINT = flake8
-PYLINTFLAGS =
-
-FORCE:
+# Copyright 2020 API MixMaster LLC. All rights reserved.
+include common.mk
 
 # "nightly" should be removed from target name:
 nightly_sfa_build: sfa_data
@@ -34,24 +13,28 @@ $(PTML_DIR)/%.ptml: $(MD_DIR)/%.md
 
 ptml: $(PTMLFILES)
 
-dev_env: nightly_sfa_build
+# we MIGHT need sfa_data dependency: test on next guinea pig
+dev_env:  # sfa_data
 	pip3 install --user -r $(REQ_DIR)/requirements-dev.txt
 
 dev_container: Dockerfile  $(REQ_DIR)/requirements-dev.txt
 	docker build -t apimm-dev $(PROJ_DIR)
 
-tests: FORCE
+all_tests: FORCE
 	cd $(AQL_DIR); make tests
 	cd $(SOURCE_DIR); make tests
 	cd $(USER_AUTH_DIR); make tests
 	cd $(LIB_DIR); make tests
 	cd $(SCRIPTS_DIR); make tests
 
+tests: FORCE
+	echo "Run make all_tests from top level dir."
+
 docs: $(PYTHONFILES)
 	rm -rf $(HTML_DOCS_DIR)
 	pdoc3 -f --html -o $(DOCS_DIR) -c show_source_code=False --skip-errors $(AQL_DIR) $(SOURCE_DIR) $(LIB_DIR) $(SCRIPTS_DIR)
 
-staging: $(INCS) tests docs
+staging: all_tests
 	-git commit -a
 	git push origin staging
 
@@ -59,7 +42,4 @@ create_heroku: FORCE
 	heroku login
 	heroku git:remote -a $(HEROKU_APP)
 	# set up heroku env vars:
-	heroku config:set API_DATA="data/APIs.json"
-	heroku config:set AQL_DIR="queries"
-	heroku config:set CSS_DIR="frontend"
-	heroku config:set PROJ_DIR="/app"
+	heroku config:set KOUKOU_HOME="/app"
