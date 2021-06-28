@@ -25,7 +25,7 @@ deploy:
 
 script:
     - echo "Running script section ..."
-    - make tests
+    - make all_tests
 
 after_success:
     - echo "Running after_success section ..."
