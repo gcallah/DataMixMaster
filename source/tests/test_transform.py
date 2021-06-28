@@ -324,7 +324,7 @@ def test_upsample():
     correct_index = pd.date_range(
         start='1/1/2020', periods=24, freq='1MS'
     )
-    print(f'{correct_index=}')
+
     correct_data = [1, 1, 1, 1, 1, 1,
                     1, 1, 1, 1, 1, 1,
                     2, 2, 2, 2, 2, 2,
