@@ -10,10 +10,12 @@ import pandas as pd
 import numpy as np
 
 from source.constants import (
-    TIME_SERIES, NAME, BEG_MONTH, DTYPE, STYPE, DESCR,
-    TAG, OUR_HDRS, API_RESP_HDRS, DATA, QUARTER, WEEK
+    TIME_SERIES, NAME, BEG_MONTH, DTYPE, STYPE, DATA, QUARTER, WEEK
 )
-from source.data_set import DataSet, Col, DATA_DESCR, DEF_ORDER, DROP_COLS
+from source.data_set import (
+    DataSet, Col, DATA_DESCR, DEF_ORDER, DROP_COLS,
+    RENAME_COLS
+)
 from source.key.name import get_common_pk_nm
 from source.add_cols import ADD_COLS
 from source.response_parser import (
@@ -254,7 +256,7 @@ def test_user_supplied_column(call):
              "col2": 4
              }
         ]
-    })
+        })
 
     call.return_value = api, resp
 
@@ -324,7 +326,7 @@ def test_quarterly_json(call):
              "col2": 4
              }
         ]
-    })
+        })
 
     call.return_value = api, resp
 
@@ -365,13 +367,50 @@ def test_drop_cols(call):
              "realtime_end": "2021-12-12",
              }
         ]
-    })
+        })
 
     call.return_value = api, resp
 
     ds = DataSet.from_api_call(NON_EXISTENT_API)
 
     assert set(ds.data.columns) == {"col1", "col2"}
+
+
+@patch('source.data_set.call')
+def test_rename_cols(call):
+    """
+    Test that the user can rename columns in the API DB.
+    """
+    api = {
+        RENAME_COLS: {
+            'col1': 'new name 1',
+            'col2': 'new name 2'
+        },
+        DTYPE: TIME_SERIES,
+        STYPE: '1M',
+        COL_HDR_PATH: ['observations'],
+        COL_HDR_KIND: KEY,
+        DATA_PATH: ['observations'],
+        DATA_KIND: VALUE,
+    }
+    resp = custom_resp(
+        json_resp={"observations": [
+            {"date": "2020-01-01",
+             "col1": 1,
+             "col2": 2,
+             },
+            {"date": "2020-02-01",
+             "col1": 3,
+             "col2": 4,
+             }
+        ]
+        })
+
+    call.return_value = api, resp
+
+    ds = DataSet.from_api_call(NON_EXISTENT_API)
+
+    assert set(ds.data.columns) == {"new name 1", "new name 2"}
 
 
 def test_data_set_copy():

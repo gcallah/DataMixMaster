@@ -228,6 +228,7 @@ class DataSet(object):
         df = extract_df(api_id, api, resp)
         df = add_cols(api, df)
         df = _drop_cols(api, df)
+        df = _rename_cols(api, df)
         df = make_pk(api, df)
         col_nms = list(df) if df is not None else None
         footnotes = {SOURCE: api.get(SOURCE) or api.get(DESCR),
@@ -356,6 +357,7 @@ class DataSet(object):
 
 
 DROP_COLS = 'drop_cols'
+RENAME_COLS = 'rename_cols'
 
 
 def _drop_cols(api: dict, df: pd.DataFrame) -> pd.DataFrame:
@@ -367,3 +369,10 @@ def _drop_cols(api: dict, df: pd.DataFrame) -> pd.DataFrame:
         labels=list(col_nms),
         axis=PANDAS_COL_AXIS
     )
+
+
+def _rename_cols(api: dict, df: pd.DataFrame) -> pd.DataFrame:
+    """
+    Rename DataFrame columns.
+    """
+    return df.rename(columns=api.get(RENAME_COLS, {}))
