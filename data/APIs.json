@@ -1590,6 +1590,9 @@
         "data_path": ["observations"],
         "data_kind": "value",
         "url": "https://api.stlouisfed.org/fred/series/observations",
+        "rename_cols": {
+            "value": "Real Gross Domestic Product (percent change from preceding period)"
+        },
         "params":
         {
             "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
