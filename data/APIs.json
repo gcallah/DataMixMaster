@@ -260,6 +260,9 @@
         "data_path": ["observations"],
         "data_kind": "value",
         "url": "https://api.stlouisfed.org/fred/series/observations",
+        "rename_cols": {
+            "value": "Labor Force Participation Rate for Texas"
+        },
         "params":
         {
             "series_id": "LBSSA48",
@@ -280,6 +283,9 @@
         "data_path": ["observations"],
         "data_kind": "value",
         "url": "https://api.stlouisfed.org/fred/series/observations",
+        "rename_cols": {
+            "value": "All-Transactions House Price Index for Travis County, TX"
+        },
         "params":
         {
             "series_id": "ATNHPIUS48453A",
@@ -300,6 +306,9 @@
         "data_path": ["observations"],
         "data_kind": "value",
         "url": "https://api.stlouisfed.org/fred/series/observations",
+        "rename_cols": {
+            "value": "Homeownership Rate for the United States: Non-Hispanic White Alone"
+        },
         "params":
         {
             "series_id": "NHWAHORUSQ156N",
@@ -320,6 +329,9 @@
         "data_path": ["observations"],
         "data_kind": "value",
         "url": "https://api.stlouisfed.org/fred/series/observations",
+        "rename_cols": {
+            "value": "Homeownership Rate for the United States: Black or African American Alone"
+        },
         "params":
         {
             "series_id": "BOAAAHORUSQ156N",
