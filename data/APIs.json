@@ -11,6 +11,9 @@
         "col_hdr_kind": "key",
         "data_path": ["observations"],
         "data_kind": "value",
+        "rename_cols": {
+            "value": "Unemployment Rate"
+        },
         "params":
         {
             "series_id": "UNRATE",
@@ -234,6 +237,9 @@
         "data_path": ["observations"],
         "data_kind": "value",
         "url": "https://api.stlouisfed.org/fred/series/observations",
+        "rename_cols": {
+            "value": "10-Year Breakeven Inflation Rate"
+        },
         "params":
         {
            "series_id": "T10YIE",
