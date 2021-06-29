@@ -1551,7 +1551,7 @@
         "data_kind": "value",
         "url": "https://api.stlouisfed.org/fred/series/observations",
         "rename_cols": {
-            "value": "Real Government Consumption Expenditures and Gross Investment: Federal: Nondefense (Percent Change from Preceding Period)"
+            "value": "Real Government Consumption Expenditures and Gross Investment: Federal: Nondefense"
         },
         "params":
         {
@@ -1574,7 +1574,7 @@
         "data_kind": "value",
         "url": "https://api.stlouisfed.org/fred/series/observations",
         "rename_cols": {
-            "value": "Real Government Consumption Expenditures and Gross Investment: State and Local (Percent Change from Preceding Period)"
+            "value": "Real Government Consumption Expenditures and Gross Investment: State and Local"
         },
         "params":
         {
@@ -1597,7 +1597,7 @@
         "data_kind": "value",
         "url": "https://api.stlouisfed.org/fred/series/observations",
         "rename_cols": {
-            "value": "Real Gross Domestic Product (percent change from preceding period)"
+            "value": "Real Gross Domestic Product"
         },
         "params":
         {
