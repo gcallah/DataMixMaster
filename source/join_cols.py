@@ -2,10 +2,11 @@
 """
 Methods for horizontally joining two datasets.
 """
-from functools import reduce
+import functools
 from typing import List
 
 import pandas as pd
+import werkzeug.exceptions as wz
 
 from source.data_set import DataSet
 from exceptions.exceptions import DTypeMismatchError, STypeMismatchError
@@ -32,7 +33,7 @@ def join_cols(data_sets: List[DataSet]) -> DataSet:
     if len(data_sets) == 1:
         return data_sets[0]
     _validate_join(data_sets)
-    return reduce(lambda l, r: _merge(l, r), data_sets)
+    return functools.reduce(lambda l, r: _merge(l, r), data_sets)
 
 
 def _validate_join(data_sets: List[DataSet]):
@@ -49,6 +50,8 @@ def _validate_join(data_sets: List[DataSet]):
         names = [ds.name for ds in data_sets]
         raise STypeMismatchError(f"Could not join DataSets {names} due to "
                                  f"mismatch in stypes.")
+    if _no_common_index(data_sets):
+        raise wz.NotImplemented("This join is not yet implemented.")
 
 
 def _merge(ds1: DataSet,
@@ -74,3 +77,12 @@ def _merge(ds1: DataSet,
         cols=cols,
         df=df
     )
+
+
+def _no_common_index(dss: List[DataSet]) -> bool:
+    indices = [ds.data.index for ds in dss]
+    shared_idx = functools.reduce(
+        lambda idx, other_idx: idx.intersection(other_idx),
+        indices
+    )
+    return len(shared_idx) == 0
