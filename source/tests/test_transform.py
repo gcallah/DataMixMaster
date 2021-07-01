@@ -3,7 +3,7 @@ import pandas as pd
 import pytest
 
 from exceptions.exceptions import UnknownPostFilterKind
-from source.constants import TIME_SERIES
+from source.constants import TIME_SERIES, QUARTER, WEEK, DAY, END_MONTH
 from source.data_set import DataSet, Col
 from source.transform import (
     resample, select_col, type_ds, format_ds, rename_col, post_filter
@@ -165,7 +165,7 @@ def test_downsample_days_to_months():
     ds = DataSet(name='test',
                  descr='test transform from daily to monthly',
                  dtype=TIME_SERIES,
-                 stype='1D',
+                 stype=f'1{DAY}',
                  cols=cols,
                  df=df)
 
@@ -184,7 +184,7 @@ def test_downsample_days_to_months():
     correct_ds = DataSet(name='test',
                          descr='test transform from daily to monthly',
                          dtype=TIME_SERIES,
-                         stype='1M',
+                         stype=f'1{END_MONTH}',
                          cols=[Col(name='val')],
                          df=correct_df
                          )
@@ -192,14 +192,114 @@ def test_downsample_days_to_months():
     assert ds == correct_ds
 
 
-@pytest.mark.skip("Expected behavior for the AQL query needs definition.")
+def test_downsample_days_to_weeks():
+    """
+    Test that we can downsample a daily to a weekly dataset (in Pandas,
+    the 1W freq defaults to occur on Sundays).
+    """
+    periods = 26
+    index = pd.date_range(
+        start='1/1/2021', periods=periods, freq=f'1{DAY}'
+    )
+    data = [1] * periods
+    col_nms = ['val']
+
+    cols = [
+        Col(name='val')
+    ]
+
+    df = pd.DataFrame(data=data,
+                      index=index,
+                      columns=col_nms)
+
+    ds = DataSet(name='test',
+                 descr='test transform from daily to monthly',
+                 dtype=TIME_SERIES,
+                 stype=f'1{DAY}',
+                 cols=cols,
+                 df=df)
+
+    ds = resample(ds, f'1{WEEK}', 'sum')
+
+    correct_index = pd.date_range(
+        start='2021-01-03', end='2021-01-31', freq=f'1{WEEK}'
+    )
+    correct_data = [3, 7, 7, 7, 2]
+    correct_col_nms = ['val']
+
+    correct_df = pd.DataFrame(data=correct_data,
+                              index=correct_index,
+                              columns=correct_col_nms)
+
+    correct_ds = DataSet(name='test',
+                         descr='test transform from daily to monthly',
+                         dtype=TIME_SERIES,
+                         stype=f'1{WEEK}',
+                         cols=[Col(name='val')],
+                         df=correct_df
+                         )
+
+    assert ds == correct_ds
+
+
+def test_downsample_months_to_quarters():
+    """
+    Test that we can downsample a monthly to a quarterly dataset.
+    """
+    # Make dates cover Jan, Feb, and first day of march.
+    periods = 24
+    index = pd.date_range(
+        start='1/1/2021', periods=periods, freq='1M'
+    )
+    data = [1] * periods
+    col_nms = ['val']
+
+    cols = [
+        Col(name='val')
+    ]
+
+    df = pd.DataFrame(data=data,
+                      index=index,
+                      columns=col_nms)
+
+    ds = DataSet(name='test',
+                 descr='test transform from daily to monthly',
+                 dtype=TIME_SERIES,
+                 stype='1D',
+                 cols=cols,
+                 df=df)
+
+    ds = resample(ds, '1Q', 'sum')
+
+    correct_num_quarters = int(periods/3)
+    correct_index = pd.date_range(
+        start='1/1/2021', periods=correct_num_quarters, freq='1Q'
+    )
+    correct_data = [3] * correct_num_quarters
+    correct_col_nms = ['val']
+
+    correct_df = pd.DataFrame(data=correct_data,
+                              index=correct_index,
+                              columns=correct_col_nms)
+
+    correct_ds = DataSet(name='test',
+                         descr='test transform from daily to monthly',
+                         dtype=TIME_SERIES,
+                         stype=f'1{QUARTER}',
+                         cols=[Col(name='val')],
+                         df=correct_df
+                         )
+
+    assert ds == correct_ds
+
+
 def test_upsample():
     """
     Test that we can upsample a dataset.
     """
 
     index = pd.date_range(
-        start='1/1/2020', periods=2, freq='1YS'
+        start='1/1/2020', periods=2, freq='1Y'
     )
     data = [1, 2]
     col_nms = ['val']
@@ -215,17 +315,16 @@ def test_upsample():
     ds = DataSet(name='test',
                  descr='test transform from yearly to monthly',
                  dtype=TIME_SERIES,
-                 stype='1YS',
+                 stype='1Y',
                  cols=cols,
                  df=df)
 
-    ds = resample(ds, '1MS', 'ffill')
-
-    print(f'{ds=}')
+    ds = resample(ds, '1M', 'ffill')
 
     correct_index = pd.date_range(
         start='1/1/2020', periods=24, freq='1MS'
     )
+
     correct_data = [1, 1, 1, 1, 1, 1,
                     1, 1, 1, 1, 1, 1,
                     2, 2, 2, 2, 2, 2,
@@ -235,12 +334,12 @@ def test_upsample():
     correct_df = pd.DataFrame(data=correct_data,
                               index=correct_index,
                               columns=correct_col_nms,
-                              dtype='float64')
+                              dtype='int64')
 
     correct_ds = DataSet(name='test',
                          descr='test transform from yearly to monthly',
                          dtype=TIME_SERIES,
-                         stype='1YS',
+                         stype='1M',
                          cols=[Col(name='val')],
                          df=correct_df
                          )

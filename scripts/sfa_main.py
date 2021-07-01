@@ -23,7 +23,9 @@ from collections import namedtuple
 from pathlib import Path
 
 from common.html_out import div, link, par
+from source.api_db import get_active_APIs
 from source.constants import API_IDS
+from source.data_set import RENAME_COLS
 
 SFA_DIR = Path(os.getenv("SFA_DIR"))
 TEMPLATES_DIR = os.getenv("TEMPLATES_DIR", default="../sfa/templates")
@@ -33,6 +35,7 @@ Page = namedtuple('Page', ['url_path',
                            'dir_links_file',
                            'script',
                            'add_env'])
+APIs = get_active_APIs()
 
 
 SL_LIB = [
@@ -410,10 +413,11 @@ NL_MM_LIB = [
          dir=None,
          dir_links_file=None,
          script=Path('standard.sh'),
-         add_env={'SPEC_FILE_NM': 'sfa_standard_fred.yaml',
+         add_env={'SPEC_FILE_NM': 'sfa_fred.yaml',
                   'api_id': '78',
-                  'col_nm': 'Percent Change from Preceding Period, '
-                            'Seasonally Adjusted Annual Rate',
+                  'old_col_nm': APIs['78'][RENAME_COLS]['value'],
+                  'new_col_nm': 'Percent Change from Preceding Period, '
+                                'Seasonally Adjusted Annual Rate',
                   'file_nm': 'a825rl1q225sbea',
                   'OUTPUT_DIR': NL_MM_OUT_DIR}),
     Page(url_path='a829rl1q225sbea.html',
@@ -422,10 +426,11 @@ NL_MM_LIB = [
          dir=None,
          dir_links_file=None,
          script=Path('standard.sh'),
-         add_env={'SPEC_FILE_NM': 'sfa_standard_fred.yaml',
+         add_env={'SPEC_FILE_NM': 'sfa_fred.yaml',
                   'api_id': '79',
-                  'col_nm': 'Percent Change from Preceding Period, '
-                            'Seasonally Adjusted Annual Rate',
+                  'old_col_nm': APIs['79'][RENAME_COLS]['value'],
+                  'new_col_nm': 'Percent Change from Preceding Period, '
+                                'Seasonally Adjusted Annual Rate',
                   'file_nm': 'a829rl1q225sbea',
                   'OUTPUT_DIR': NL_MM_OUT_DIR}),
     Page(url_path='a191rp1q027sbea.html',
@@ -433,10 +438,11 @@ NL_MM_LIB = [
          dir=None,
          dir_links_file=None,
          script=Path('standard.sh'),
-         add_env={'SPEC_FILE_NM': 'sfa_standard_fred.yaml',
+         add_env={'SPEC_FILE_NM': 'sfa_fred.yaml',
                   'api_id': '80',
-                  'col_nm': 'Percent Change from Preceding Period, '
-                            'Seasonally Adjusted Annual Rate',
+                  'old_col_nm': APIs['80'][RENAME_COLS]['value'],
+                  'new_col_nm': 'Percent Change from Preceding Period, '
+                                'Seasonally Adjusted Annual Rate',
                   'file_nm': 'a191rp1q027sbea',
                   'OUTPUT_DIR': NL_MM_OUT_DIR}),
 ]

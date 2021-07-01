@@ -1,6 +1,6 @@
 #!/bin/sh
 
-export PROJ_DIR=${PROJ_DIR:-"/home/sfadashboard/APIMixMaster"}
+export PROJ_DIR=${KOUKOU_HOME:-"/home/sfadashboard/APIMixMaster"}
 export PYTHONPATH=${PYTHONPATH:-$PROJ_DIR}
 export DATA_DIR="$PROJ_DIR/data"
 export API_DATA="$DATA_DIR/APIs.json"

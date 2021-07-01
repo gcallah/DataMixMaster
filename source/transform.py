@@ -4,13 +4,15 @@ import pandas as pd
 from typing import Callable
 
 from exceptions.exceptions import UnknownPostFilterKind
-from source.constants import STRIP_NAN, TIME_SERIES
+from source.constants import (
+    STRIP_NAN, TIME_SERIES, QUARTER, END_MONTH, DAY,
+    HOUR, MINUTE, SECOND, END_YEAR, WEEK
+)
 from source.data_set import DataSet, ASC
 
 FLOAT64 = 'float64'
 INT64 = 'int64'
 PANDAS_INT64 = 'Int64'
-COL_AXIS = 1
 DIFF = 'diff'
 DEF_ORIGIN = 'start_day'
 DEF_DOWNSAMPLE = 'mean'
@@ -122,8 +124,6 @@ def _freq_diff(stype1: str, stype2: str) -> int:
             (e.g. stype1 = '1S', stype2 = '1Y')
         0 if they are of equal detail
     """
-    # TODO: consider creating a DataType object that has a __cmp__ method
-    # built in
     period_size_1 = _period_size(stype1)
     period_size_2 = _period_size(stype2)
     return period_size_1 - period_size_2
@@ -132,12 +132,14 @@ def _freq_diff(stype1: str, stype2: str) -> int:
 def _period_size(stype: str) -> int:
     # TODO: find a more accurate way of comparing period sizes
     period_size_map = \
-        {'S': 1,
-         'Min': 60,
-         'H': 360,
-         'D': 8640,  # D ~ 360*24
-         'M': 267840,  # M ~ 360*24*31
-         'Y': 3153600}  # Y ~ 360*24*365
+        {SECOND: 1,
+         MINUTE: 60,
+         HOUR: 360,
+         DAY: 8640,  # D ~ 360*24
+         WEEK: 60480,  # W ~ 360*24*7
+         END_MONTH: 267840,  # M ~ 360*24*31
+         QUARTER: 803520,  # Q ~ 360*24*31*3
+         END_YEAR: 3153600}  # Y ~ 360*24*365
     n = int(stype[0])
     key = stype[1]
     return n * period_size_map[key]

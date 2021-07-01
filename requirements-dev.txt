@@ -1,10 +1,11 @@
 -r requirements.txt
 flake8
+flake8-functions
+mypy_extensions
+typing_extensions
 pytest
 pytest-cov
 jupyter
 pdoc3
 nose
 PyGithub
-sqlalchemy
-

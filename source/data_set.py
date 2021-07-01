@@ -11,8 +11,9 @@ from source.api import call, URL
 from source.constants import (
     TIME_SERIES, NAME, DESCR, TAG,
     DTYPE, STYPE, API_RESP_HDRS, OUR_HDRS, COLS, DATA, COL_TYPE,
-    TYPE_TO_DATE_FORMAT
+    PANDAS_COL_AXIS
 )
+from source.time_fmt import TYPE_TO_DATE_FORMAT
 from source.key.make import make_pk
 from source.add_cols import add_cols
 from source.response_parser import extract_df, ORIENTATION, DEF_ORIENTATION
@@ -28,6 +29,7 @@ FOOTNOTES = 'footnotes'
 SOURCE = 'source'
 LINK = 'link'
 DATA_DESCR = 'Data Description'
+DEF_DATA_DESCR = 'unmodified'
 
 # sort orders
 ASC = 'asc'
@@ -227,11 +229,12 @@ class DataSet(object):
         df = extract_df(api_id, api, resp)
         df = add_cols(api, df)
         df = _drop_cols(api, df)
+        df = _rename_cols(api, df)
         df = make_pk(api, df)
         col_nms = list(df) if df is not None else None
         footnotes = {SOURCE: api.get(SOURCE) or api.get(DESCR),
                      LINK: api.get(LINK) or api.get(URL),
-                     DATA_DESCR: api.get(DATA_DESCR, 'unmodified')}
+                     DATA_DESCR: api.get(DATA_DESCR, DEF_DATA_DESCR)}
         cols = [Col(name=col_nm, footnotes=footnotes) for col_nm in col_nms]
         return cls(api.get(NAME),
                    api.get(DESCR),
@@ -355,7 +358,7 @@ class DataSet(object):
 
 
 DROP_COLS = 'drop_cols'
-PANDAS_COL_AXIS = 1
+RENAME_COLS = 'rename_cols'
 
 
 def _drop_cols(api: dict, df: pd.DataFrame) -> pd.DataFrame:
@@ -367,3 +370,10 @@ def _drop_cols(api: dict, df: pd.DataFrame) -> pd.DataFrame:
         labels=list(col_nms),
         axis=PANDAS_COL_AXIS
     )
+
+
+def _rename_cols(api: dict, df: pd.DataFrame) -> pd.DataFrame:
+    """
+    Rename DataFrame columns.
+    """
+    return df.rename(columns=api.get(RENAME_COLS, {}))

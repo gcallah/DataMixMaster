@@ -73,7 +73,6 @@ def _orient(df: pd.DataFrame, api: dict):
     """
     Orients a DataSet so that it's vertical.
     """
-    # TODO should this be in it's own module next to transform.orient?
     if api.get(ORIENTATION) == HORIZONTAL:
         df = df.T
         # Transposing the index might have made the top

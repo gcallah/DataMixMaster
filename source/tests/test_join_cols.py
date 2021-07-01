@@ -1,6 +1,8 @@
 # Copyright © 2020 API MixMaster LLC. All rights reserved.
 
 import pandas as pd
+import werkzeug.exceptions as wz
+import pytest
 
 from source.constants import TIME_SERIES
 from source.data_set import DataSet, Col
@@ -73,3 +75,61 @@ def test_outer_join():
                               columns=col_nms)
 
     assert joined_ds.data.equals(correct_df)
+
+
+def test_join_cols_no_common_index():
+    """
+    Test case where we join two data sets' columns but they have no
+    index value in common.
+    """
+    common_pk_nm = get_common_pk_nm(TIME_SERIES, '1D')
+
+    index = pd.date_range(start='1/1/2020',
+                          periods=3,
+                          freq='1D',
+                          name=common_pk_nm)
+    data = [1, 2, 3]
+    col_nms = ['val_1']
+
+    df1 = pd.DataFrame(data=data,
+                       index=index,
+                       columns=col_nms)
+    cols = [
+        Col(name='a'),
+        Col(name='b'),
+        Col(name='c')
+    ]
+
+    ds1 = DataSet(name='test',
+                  descr='test ds that starts on jan 1st 2020',
+                  dtype=TIME_SERIES,
+                  stype='1D',
+                  cols=cols,
+                  df=df1)
+
+    index = pd.date_range(start='1/2/2021',
+                          periods=3,
+                          freq='1D',
+                          name=common_pk_nm)
+    data = ['a', 'b', 'c']
+    col_nms = ['val_2']
+
+    df2 = pd.DataFrame(data=data,
+                       index=index,
+                       columns=col_nms)
+
+    cols = [
+        Col(name='a'),
+        Col(name='b'),
+        Col(name='c')
+    ]
+
+    ds2 = DataSet(name='test',
+                  descr='test ds that starts on jan 2nd 2020',
+                  dtype=TIME_SERIES,
+                  stype='1D',
+                  cols=cols,
+                  df=df2)
+
+    with pytest.raises(wz.NotImplemented):
+        join_cols(data_sets=[ds1, ds2])

@@ -8,10 +8,11 @@ import yaml
 
 from aql.parse import BEFORE_QUERIES, FREQ, QUERIES, ID, POST_JOIN, FILTER
 from exceptions.exceptions import FileNotFoundErrorWithMsg
+import common.utils as utl
 from source.constants import API_IDS, STRIP_NAN
 from source.proc_req import _get_query_str
 
-PROC_REQ = './proc_req.py'
+PROC_REQ = f"{utl.get_home_dir()}/{utl.get_proc_req_dir()}/proc_req.py"
 
 
 def test_proc_req():

@@ -6,7 +6,8 @@ after an API call.
 
 import pandas as pd
 
-from source.constants import DTYPE, STYPE, TIME_SERIES, TYPE_TO_DATE_FORMAT
+from source.constants import DTYPE, STYPE, TIME_SERIES
+from source.time_fmt import TYPE_TO_DATE_FORMAT
 from source.key.discover import PKDiscover
 from source.key.by_col_nm import pk_by_col_nm
 from source.key.multi_col_date import multi_col_date

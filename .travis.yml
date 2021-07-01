@@ -21,11 +21,11 @@ deploy:
       app: kou-kou-api
       on:
         branch: master
-      run: "cd auth_user; USER_DB_FILE=user_prod.db make db_upgrade"
+      run: "cd user_auth; USER_DB_FILE=user_prod.db make db_upgrade"
 
 script:
     - echo "Running script section ..."
-    - make tests
+    - make all_tests
 
 after_success:
     - echo "Running after_success section ..."

@@ -3,6 +3,7 @@
 # Copyright 2020-2021 API MixMaster LLC. All rights reserved.
 import json
 import os
+from werkzeug.exceptions import HTTPException
 from http.client import OK
 from pathlib import Path
 from typing import Optional, List
@@ -35,6 +36,9 @@ def main():
     except ExceptionWithCodeAndMsg as ex:
         http_code = ex.http_code
         payload = ex.message
+    except HTTPException as ex:
+        http_code = ex.code
+        payload = ex.description
     else:
         http_code = OK
         payload = json.dumps(ds.to_json())

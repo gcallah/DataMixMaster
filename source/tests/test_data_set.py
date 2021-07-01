@@ -9,8 +9,13 @@ from unittest.mock import patch
 import pandas as pd
 import numpy as np
 
-from source.constants import TIME_SERIES, NAME, BEG_MONTH, DTYPE, STYPE
-from source.data_set import DataSet, Col, DATA_DESCR, DEF_ORDER, DROP_COLS
+from source.constants import (
+    TIME_SERIES, NAME, BEG_MONTH, DTYPE, STYPE, DATA, QUARTER, WEEK
+)
+from source.data_set import (
+    DataSet, Col, DATA_DESCR, DEF_ORDER, DROP_COLS,
+    RENAME_COLS, DEF_DATA_DESCR
+)
 from source.key.name import get_common_pk_nm
 from source.add_cols import ADD_COLS
 from source.response_parser import (
@@ -23,14 +28,14 @@ NON_EXISTENT_API = "-1"
 
 
 def test_col_str():
-    footnotes = {DATA_DESCR: "unmodified"}
+    footnotes = {DATA_DESCR: DEF_DATA_DESCR}
     col = Col(name='a', type_='float64', footnotes=footnotes)
     col_str = str(col)
 
     assert 'a' in col_str
     assert 'float64' in col_str
     assert DATA_DESCR in col_str
-    assert "unmodified" in col_str
+    assert DEF_DATA_DESCR in col_str
 
 
 def test_ds_str():
@@ -251,13 +256,86 @@ def test_user_supplied_column(call):
              "col2": 4
              }
         ]
-    })
+        })
 
     call.return_value = api, resp
 
     ds = DataSet.from_api_call(NON_EXISTENT_API)
 
     assert set(ds.data.columns) == {"metal", "col1", "col2"}
+
+
+@patch('source.data_set.call')
+def test_weekly_json(call):
+    """
+    Test getting a quarterly time series json response.
+    """
+    api = {
+        DTYPE: TIME_SERIES,
+        STYPE: f'1{WEEK}',
+        COL_HDR_PATH: ['observations'],
+        COL_HDR_KIND: KEY,
+        DATA_PATH: ['observations'],
+        DATA_KIND: VALUE,
+    }
+    resp = custom_resp(
+        json_resp=
+        {"observations": [
+            {"date": "2021-01-03",
+             "col1": 1,
+             "col2": 2
+             },
+            {"date": "2021-01-10",
+             "col1": 3,
+             "col2": 4
+             }
+        ]}
+    )
+
+    call.return_value = api, resp
+
+    ds_json = DataSet.from_api_call(NON_EXISTENT_API).to_json()
+
+    assert ds_json[DATA] == {
+        '2021-01-03': {'col1': 1, 'col2': 2},
+        '2021-01-10': {'col1': 3, 'col2': 4},
+    }
+
+
+@patch('source.data_set.call')
+def test_quarterly_json(call):
+    """
+    Test getting a quarterly time series json response.
+    """
+    api = {
+        DTYPE: TIME_SERIES,
+        STYPE: f'1{QUARTER}',
+        COL_HDR_PATH: ['observations'],
+        COL_HDR_KIND: KEY,
+        DATA_PATH: ['observations'],
+        DATA_KIND: VALUE,
+    }
+    resp = custom_resp(
+        json_resp={"observations": [
+            {"date": "2020-01-01",
+             "col1": 1,
+             "col2": 2
+             },
+            {"date": "2020-04-01",
+             "col1": 3,
+             "col2": 4
+             }
+        ]
+        })
+
+    call.return_value = api, resp
+
+    ds_json = DataSet.from_api_call(NON_EXISTENT_API).to_json()
+
+    assert ds_json[DATA] == {
+        '2020-01': {'col1': 1, 'col2': 2},
+        '2020-04': {'col1': 3, 'col2': 4},
+    }
 
 
 @patch('source.data_set.call')
@@ -289,13 +367,50 @@ def test_drop_cols(call):
              "realtime_end": "2021-12-12",
              }
         ]
-    })
+        })
 
     call.return_value = api, resp
 
     ds = DataSet.from_api_call(NON_EXISTENT_API)
 
     assert set(ds.data.columns) == {"col1", "col2"}
+
+
+@patch('source.data_set.call')
+def test_rename_cols(call):
+    """
+    Test that the user can rename columns in the API DB.
+    """
+    api = {
+        RENAME_COLS: {
+            'col1': 'new name 1',
+            'col2': 'new name 2'
+        },
+        DTYPE: TIME_SERIES,
+        STYPE: '1M',
+        COL_HDR_PATH: ['observations'],
+        COL_HDR_KIND: KEY,
+        DATA_PATH: ['observations'],
+        DATA_KIND: VALUE,
+    }
+    resp = custom_resp(
+        json_resp={"observations": [
+            {"date": "2020-01-01",
+             "col1": 1,
+             "col2": 2,
+             },
+            {"date": "2020-02-01",
+             "col1": 3,
+             "col2": 4,
+             }
+        ]
+        })
+
+    call.return_value = api, resp
+
+    ds = DataSet.from_api_call(NON_EXISTENT_API)
+
+    assert set(ds.data.columns) == {"new name 1", "new name 2"}
 
 
 def test_data_set_copy():

@@ -1,5 +1,5 @@
-export PROJ_DIR=${PROJ_DIR:-"/home/sfadashboard/APIMixMaster"}
+export KOUKOU_HOME=${KOUKOU_HOME:-"/home/sfadashboard/APIMixMaster"}
 
-cd $PROJ_DIR
+cd $KOUKOU_HOME
 
 make nightly_sfa_build
