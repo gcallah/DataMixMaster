@@ -1607,6 +1607,23 @@
         "data_path": ["data"],
         "data_kind": "value",
         "url": "http://api.marketstack.com/v1/eod",
+        "drop_cols": [
+            "high",
+            "low",
+            "volume",
+            "adj_high",
+            "adj_low",
+            "adj_close",
+            "adj_open",
+            "adj_volume",
+            "split_factor",
+            "symbol",
+            "exchange"
+        ],
+        "rename_cols": {
+            "open": "APPL open price",
+            "close": "APPL close price"
+        },
         "params":
         {
             "symbols": "AAPL",
@@ -1616,8 +1633,8 @@
     "112":
     {
         "active": true,
-        "name": "FRED Total U.S. Vehicle Sales (millions of units)",
-        "descr": "FRED Total U.S. Vehicle Sales (millions of units)",
+        "name": "FRED Total U.S. Vehicle Sales (in millions of units)",
+        "descr": "FRED Total U.S. Vehicle Sales (in millions of units)",
         "dtype": "time series",
         "stype": "1M",
         "col_hdr_path": ["observations"],
@@ -1625,6 +1642,9 @@
         "data_path": ["observations"],
         "data_kind": "value",
         "url": "https://api.stlouisfed.org/fred/series/observations",
+        "rename_cols": {
+            "value": "Total U.S. Vehicle Sales (in millions of units)"
+        },
         "params":
         {
             "series_id": "TOTALSA",
