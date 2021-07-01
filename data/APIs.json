@@ -361,26 +361,6 @@
         },
         "drop_cols": ["realtime_start", "realtime_end"]
     },
-    "20":
-    {
-        "active": true,
-        "name": "FRED Total Vehicle Sales",
-        "descr": "SFA FRED Total Vehicle Sales",
-        "dtype": "time series",
-        "stype": "1M",
-        "col_hdr_path": ["observations"],
-        "col_hdr_kind": "key",
-        "data_path": ["observations"],
-        "data_kind": "value",
-        "url": "https://api.stlouisfed.org/fred/series/observations",
-        "params":
-        {
-            "series_id": "TOTALSA",
-            "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
-            "file_type": "json"
-        },
-        "drop_cols": ["realtime_start", "realtime_end"]
-    },
     "21":
     {
         "active": true,
@@ -1632,5 +1612,25 @@
             "symbols": "AAPL",
             "access_key": "7dde4c16a8e6108a8ca92e5ebe24e51f"
         }
+    },
+    "112":
+    {
+        "active": true,
+        "name": "FRED Total U.S. Vehicle Sales (millions of units)",
+        "descr": "FRED Total U.S. Vehicle Sales (millions of units)",
+        "dtype": "time series",
+        "stype": "1M",
+        "col_hdr_path": ["observations"],
+        "col_hdr_kind": "key",
+        "data_path": ["observations"],
+        "data_kind": "value",
+        "url": "https://api.stlouisfed.org/fred/series/observations",
+        "params":
+        {
+            "series_id": "TOTALSA",
+            "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
+            "file_type": "json"
+        },
+        "drop_cols": ["realtime_start", "realtime_end"]
     }
 }
