@@ -1656,8 +1656,8 @@
     "113":
     {
         "active": true,
-        "name": "Civilian Labor Force Level (in thousands of persons)",
-        "descr": "Civilian Labor Force Level (in thousands of persons)",
+        "name": "U.S. Civilian Labor Force Level (in thousands of persons)",
+        "descr": "U.S. Civilian Labor Force Level (in thousands of persons)",
         "dtype": "time series",
         "stype": "1M",
         "col_hdr_path": ["observations"],
@@ -1666,7 +1666,7 @@
         "data_kind": "value",
         "url": "https://api.stlouisfed.org/fred/series/observations",
         "rename_cols": {
-            "value": "Civilian Labor Force Level (in thousands of persons)"
+            "value": "U.S. Civilian Labor Force Level (in thousands of persons)"
         },
         "params":
         {
@@ -1679,8 +1679,8 @@
     "114":
     {
         "active": true,
-        "name": "Employment Level (in thousands of persons)",
-        "descr": "Employment Level (in thousands of persons)",
+        "name": "U.S. Employment Level (in thousands of persons)",
+        "descr": "U.S. Employment Level (in thousands of persons)",
         "dtype": "time series",
         "stype": "1M",
         "col_hdr_path": ["observations"],
@@ -1689,7 +1689,7 @@
         "data_kind": "value",
         "url": "https://api.stlouisfed.org/fred/series/observations",
         "rename_cols": {
-            "value": "Employment Level (in thousands of persons)"
+            "value": "U.S. Employment Level (in thousands of persons)"
         },
         "params":
         {
