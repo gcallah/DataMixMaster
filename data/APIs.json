@@ -1652,5 +1652,28 @@
             "file_type": "json"
         },
         "drop_cols": ["realtime_start", "realtime_end"]
+    },
+    "113":
+    {
+        "active": true,
+        "name": "Civilian Labor Force Level (in thousands of persons)",
+        "descr": "Civilian Labor Force Level (in thousands of persons)",
+        "dtype": "time series",
+        "stype": "1M",
+        "col_hdr_path": ["observations"],
+        "col_hdr_kind": "key",
+        "data_path": ["observations"],
+        "data_kind": "value",
+        "url": "https://api.stlouisfed.org/fred/series/observations",
+        "rename_cols": {
+            "value": "Civilian Labor Force Level (in thousands of persons)"
+        },
+        "params":
+        {
+            "series_id": "CLF16OV",
+            "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
+            "file_type": "json"
+        },
+        "drop_cols": ["realtime_start", "realtime_end"]
     }
 }
