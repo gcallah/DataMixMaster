@@ -109,24 +109,6 @@
             "api_key": "Ojg3NWE2OTRjNDI3YzQ5MmM3NzE5MDVjMzE1ZTJjODhj"
         }
     },
-    "6":
-    {
-        "active": true,
-        "name": "Market Stack AAPL EOD History",
-        "descr": "Previous 100 Market Days APPL EOD Market Info",
-        "dtype": "time series",
-        "stype": "1D",
-        "col_hdr_path": ["data"],
-        "col_hdr_kind": "key",
-        "data_path": ["data"],
-        "data_kind": "value",
-        "url": "http://api.marketstack.com/v1/eod",
-        "params":
-        {
-            "symbols": "AAPL",
-            "access_key": "7dde4c16a8e6108a8ca92e5ebe24e51f"
-        }
-    },
     "7":
     {
         "active": false,
@@ -186,24 +168,6 @@
             "get": "NAME,AGE,POP",
             "FIPS": "US",
             "time": "2012"
-        }
-    },
-    "10":
-    {
-        "active": true,
-        "name": "London Bullion Market Association Gold Prices Every Day Since Jan 2020",
-        "descr": "London Bullion Market Association Gold Prices (In USD, GBP, and Euros) Every Morning and Evening Since Jan 2020",
-        "dtype": "time series",
-        "stype": "1D",
-        "col_hdr_path": ["dataset", "column_names"],
-        "col_hdr_kind": "separate list",
-        "data_path": ["dataset", "data"],
-        "data_kind": "separate list",
-        "url": "https://www.quandl.com/api/v3/datasets/LBMA/GOLD",
-        "params":
-        {
-            "start_date": "2020-01-01",
-            "api_key": "1xraoQ42iokcesu6HSi9"
         }
     },
     "11":
@@ -392,26 +356,6 @@
         "params":
         {
             "series_id": "CC4WSA",
-            "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
-            "file_type": "json"
-        },
-        "drop_cols": ["realtime_start", "realtime_end"]
-    },
-    "20":
-    {
-        "active": true,
-        "name": "FRED Total Vehicle Sales",
-        "descr": "SFA FRED Total Vehicle Sales",
-        "dtype": "time series",
-        "stype": "1M",
-        "col_hdr_path": ["observations"],
-        "col_hdr_kind": "key",
-        "data_path": ["observations"],
-        "data_kind": "value",
-        "url": "https://api.stlouisfed.org/fred/series/observations",
-        "params":
-        {
-            "series_id": "TOTALSA",
             "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
             "file_type": "json"
         },
@@ -1632,5 +1576,196 @@
                 "fmt": "%d"
             }
         ]
+    },
+    "110":
+    {
+        "active": true,
+        "name": "London Bullion Market Association Gold Prices Every Day Since Jan 2020",
+        "descr": "London Bullion Market Association Gold Prices (In USD, GBP, and Euros) Every Morning and Evening Since Jan 2020",
+        "dtype": "time series",
+        "stype": "1D",
+        "col_hdr_path": ["dataset", "column_names"],
+        "col_hdr_kind": "separate list",
+        "data_path": ["dataset", "data"],
+        "data_kind": "separate list",
+        "url": "https://www.quandl.com/api/v3/datasets/LBMA/GOLD",
+        "params":
+        {
+            "start_date": "2020-01-01",
+            "api_key": "1xraoQ42iokcesu6HSi9"
+        }
+    },
+    "111":
+    {
+        "active": true,
+        "name": "Market Stack AAPL EOD History",
+        "descr": "Previous 100 Market Days APPL EOD Market Info",
+        "dtype": "time series",
+        "stype": "1D",
+        "col_hdr_path": ["data"],
+        "col_hdr_kind": "key",
+        "data_path": ["data"],
+        "data_kind": "value",
+        "url": "http://api.marketstack.com/v1/eod",
+        "drop_cols": [
+            "high",
+            "low",
+            "volume",
+            "adj_high",
+            "adj_low",
+            "adj_close",
+            "adj_open",
+            "adj_volume",
+            "split_factor",
+            "symbol",
+            "exchange"
+        ],
+        "rename_cols": {
+            "open": "APPL open price",
+            "close": "APPL close price"
+        },
+        "params":
+        {
+            "symbols": "AAPL",
+            "access_key": "7dde4c16a8e6108a8ca92e5ebe24e51f"
+        }
+    },
+    "112":
+    {
+        "active": true,
+        "name": "FRED Total U.S. Vehicle Sales (in millions of units)",
+        "descr": "FRED Total U.S. Vehicle Sales (in millions of units)",
+        "dtype": "time series",
+        "stype": "1M",
+        "col_hdr_path": ["observations"],
+        "col_hdr_kind": "key",
+        "data_path": ["observations"],
+        "data_kind": "value",
+        "url": "https://api.stlouisfed.org/fred/series/observations",
+        "rename_cols": {
+            "value": "Total U.S. Vehicle Sales (in millions of units)"
+        },
+        "params":
+        {
+            "series_id": "TOTALSA",
+            "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
+            "file_type": "json"
+        },
+        "drop_cols": ["realtime_start", "realtime_end"]
+    },
+    "113":
+    {
+        "active": true,
+        "name": "U.S. Civilian Labor Force Level (in thousands of persons)",
+        "descr": "U.S. Civilian Labor Force Level (in thousands of persons)",
+        "dtype": "time series",
+        "stype": "1M",
+        "col_hdr_path": ["observations"],
+        "col_hdr_kind": "key",
+        "data_path": ["observations"],
+        "data_kind": "value",
+        "url": "https://api.stlouisfed.org/fred/series/observations",
+        "rename_cols": {
+            "value": "U.S. Civilian Labor Force Level (in thousands of persons)"
+        },
+        "params":
+        {
+            "series_id": "CLF16OV",
+            "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
+            "file_type": "json"
+        },
+        "drop_cols": ["realtime_start", "realtime_end"]
+    },
+    "114":
+    {
+        "active": true,
+        "name": "U.S. Employment Level (in thousands of persons)",
+        "descr": "U.S. Employment Level (in thousands of persons)",
+        "dtype": "time series",
+        "stype": "1M",
+        "col_hdr_path": ["observations"],
+        "col_hdr_kind": "key",
+        "data_path": ["observations"],
+        "data_kind": "value",
+        "url": "https://api.stlouisfed.org/fred/series/observations",
+        "rename_cols": {
+            "value": "U.S. Employment Level (in thousands of persons)"
+        },
+        "params":
+        {
+            "series_id": "CE16OV",
+            "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
+            "file_type": "json"
+        },
+        "drop_cols": ["realtime_start", "realtime_end"]
+    },
+    "115":
+    {
+        "active": true,
+        "name": "U.S. Number Not in Labor Force (in thousands of persons)",
+        "descr": "U.S. Number Not in Labor Force (in thousands of persons)",
+        "dtype": "time series",
+        "stype": "1M",
+        "col_hdr_path": ["observations"],
+        "col_hdr_kind": "key",
+        "data_path": ["observations"],
+        "data_kind": "value",
+        "url": "https://api.stlouisfed.org/fred/series/observations",
+        "rename_cols": {
+            "value": "U.S. Number Not in Labor Force (in thousands of persons)"
+        },
+        "params":
+        {
+            "series_id": "LNU05000000",
+            "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
+            "file_type": "json"
+        },
+        "drop_cols": ["realtime_start", "realtime_end"]
+    },
+    "116":
+    {
+        "active": true,
+        "name": "Coinbase Bitcoin (in U.S. Dollars)",
+        "descr": "Coinbase Bitcoin (in U.S. Dollars)",
+        "dtype": "time series",
+        "stype": "1D",
+        "col_hdr_path": ["observations"],
+        "col_hdr_kind": "key",
+        "data_path": ["observations"],
+        "data_kind": "value",
+        "url": "https://api.stlouisfed.org/fred/series/observations",
+        "rename_cols": {
+            "value": "Coinbase Bitcoin (in U.S. Dollars)"
+        },
+        "params":
+        {
+            "series_id": "CBBTCUSD",
+            "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
+            "file_type": "json"
+        },
+        "drop_cols": ["realtime_start", "realtime_end"]
+    },
+    "117":
+    {
+        "active": true,
+        "name": "US Regular Conventional Gas Price (Dollars per Gallon, Not Seasonally Adjusted)",
+        "descr": "US Regular Conventional Gas Price (Dollars per Gallon, Not Seasonally Adjusted)",
+        "dtype": "time series",
+        "stype": "1Y",
+        "col_hdr_path": ["observations"],
+        "col_hdr_kind": "key",
+        "data_path": ["observations"],
+        "data_kind": "value",
+        "url": "https://api.stlouisfed.org/fred/series/observations",
+        "rename_cols": {
+            "value": "US Regular Conventional Gas Price (Dollars per Gallon, Not Seasonally Adjusted)"
+        },
+        "params":
+        {
+            "series_id": "GASREGCOVA",
+            "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
+            "file_type": "json"
+        },
+        "drop_cols": ["realtime_start", "realtime_end"]
     }
 }
