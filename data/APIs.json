@@ -1033,8 +1033,8 @@
     "55":
     {
         "active": true,
-        "name": "U.S. Vaccine Doses Administered",
-        "descr": "Bloomberg U.S. Vaccine Doses Administered",
+        "name": "USA Vaccine Doses Administered",
+        "descr": "Bloomberg USA Vaccine Doses Administered",
         "format": "csv",
         "dtype": "time series",
         "stype": "1D",
@@ -1633,8 +1633,8 @@
     "112":
     {
         "active": true,
-        "name": "FRED Total U.S. Vehicle Sales (in millions of units)",
-        "descr": "FRED Total U.S. Vehicle Sales (in millions of units)",
+        "name": "FRED Total USA Vehicle Sales (in millions of units)",
+        "descr": "FRED Total USA Vehicle Sales (in millions of units)",
         "dtype": "time series",
         "stype": "1M",
         "col_hdr_path": ["observations"],
@@ -1643,7 +1643,7 @@
         "data_kind": "value",
         "url": "https://api.stlouisfed.org/fred/series/observations",
         "rename_cols": {
-            "value": "Total U.S. Vehicle Sales (in millions of units)"
+            "value": "Total USA Vehicle Sales (in millions of units)"
         },
         "params":
         {
@@ -1656,8 +1656,8 @@
     "113":
     {
         "active": true,
-        "name": "U.S. Civilian Labor Force Level (in thousands of persons)",
-        "descr": "U.S. Civilian Labor Force Level (in thousands of persons)",
+        "name": "USA Civilian Labor Force Level (in thousands of persons)",
+        "descr": "USA Civilian Labor Force Level (in thousands of persons)",
         "dtype": "time series",
         "stype": "1M",
         "col_hdr_path": ["observations"],
@@ -1666,7 +1666,7 @@
         "data_kind": "value",
         "url": "https://api.stlouisfed.org/fred/series/observations",
         "rename_cols": {
-            "value": "U.S. Civilian Labor Force Level (in thousands of persons)"
+            "value": "USA Civilian Labor Force Level (in thousands of persons)"
         },
         "params":
         {
@@ -1679,8 +1679,8 @@
     "114":
     {
         "active": true,
-        "name": "U.S. Employment Level (in thousands of persons)",
-        "descr": "U.S. Employment Level (in thousands of persons)",
+        "name": "USA Employment Level (in thousands of persons)",
+        "descr": "USA Employment Level (in thousands of persons)",
         "dtype": "time series",
         "stype": "1M",
         "col_hdr_path": ["observations"],
@@ -1689,7 +1689,7 @@
         "data_kind": "value",
         "url": "https://api.stlouisfed.org/fred/series/observations",
         "rename_cols": {
-            "value": "U.S. Employment Level (in thousands of persons)"
+            "value": "USA Employment Level (in thousands of persons)"
         },
         "params":
         {
@@ -1702,8 +1702,8 @@
     "115":
     {
         "active": true,
-        "name": "U.S. Number Not in Labor Force (in thousands of persons)",
-        "descr": "U.S. Number Not in Labor Force (in thousands of persons)",
+        "name": "USA Number Not in Labor Force (in thousands of persons)",
+        "descr": "USA Number Not in Labor Force (in thousands of persons)",
         "dtype": "time series",
         "stype": "1M",
         "col_hdr_path": ["observations"],
@@ -1712,7 +1712,7 @@
         "data_kind": "value",
         "url": "https://api.stlouisfed.org/fred/series/observations",
         "rename_cols": {
-            "value": "U.S. Number Not in Labor Force (in thousands of persons)"
+            "value": "USA Number Not in Labor Force (in thousands of persons)"
         },
         "params":
         {
