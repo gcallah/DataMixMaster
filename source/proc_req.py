@@ -15,6 +15,7 @@ from aql.parse import (
     parse_aql, QUERIES, BEFORE_QUERIES, FREQ, ID, POST_JOIN,
     FILTER
 )
+import aql.implemented as impl
 from source import str_utils
 from source.constants import (
     SUB_PROC_RESP_SEP, API_IDS, API_ID,
@@ -57,9 +58,13 @@ def _fetch_ds() -> DataSet:
         client_req=str_utils.is_true(kwargs.get(CLIENT_REQ)),
         freq=kwargs.get(FREQ)
     )
-    aql = parse_aql(query_str, **kwargs)
-    ds = aql.exec()
-    return ds
+    prog = parse_aql(query_str, **kwargs)
+    if impl.implemented(prog):
+        ds = prog.exec()
+        return ds
+    else:
+        print("Not implemented!")
+        # raise(NotImplemented)
 
 
 def _get_query_str(
