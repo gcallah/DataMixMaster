@@ -1747,7 +1747,7 @@
     },
     "117":
     {
-        "active": true,
+        "active": false,
         "name": "US Regular Conventional Gas Price (Dollars per Gallon, Not Seasonally Adjusted)",
         "descr": "US Regular Conventional Gas Price (Dollars per Gallon, Not Seasonally Adjusted)",
         "dtype": "time series",
