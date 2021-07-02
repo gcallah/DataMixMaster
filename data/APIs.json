@@ -1725,8 +1725,8 @@
     "116":
     {
         "active": true,
-        "name": "Coinbase Bitcoin (in U.S. Dollars)",
-        "descr": "Coinbase Bitcoin (in U.S. Dollars)",
+        "name": "Coinbase Bitcoin (in US Dollars)",
+        "descr": "Coinbase Bitcoin (in US Dollars)",
         "dtype": "time series",
         "stype": "1D",
         "col_hdr_path": ["observations"],
@@ -1735,7 +1735,7 @@
         "data_kind": "value",
         "url": "https://api.stlouisfed.org/fred/series/observations",
         "rename_cols": {
-            "value": "Coinbase Bitcoin (in U.S. Dollars)"
+            "value": "Coinbase Bitcoin (in US Dollars)"
         },
         "params":
         {
