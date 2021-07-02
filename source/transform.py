@@ -19,6 +19,7 @@ DEF_DOWNSAMPLE = 'mean'
 DEF_DOWNSAMPLE_FALLBACK = 'first'
 FFILL = 'ffill'
 DEF_UPSAMPLE = FFILL
+YEAR_BEGIN_OFFSET = pd.tseries.offsets.YearBegin(1)
 
 
 def select_rows(ds: DataSet, cond: str) -> DataSet:
@@ -163,7 +164,6 @@ def _downsample(ds: DataSet,
         label=label,
         closed=closed
     ).agg(func)
-    # print(f'{ds.name} {ds.data=}', file=sys.stderr)
     return _floor(ds, freq)
 
 
@@ -173,8 +173,14 @@ def _floor_month(ds):
     return ds
 
 
+def _floor_year(ds):
+    ds.data.index = ds.data.index - YEAR_BEGIN_OFFSET
+    return ds
+
+
 _FLOOR_METHODS = {
-    (TIME_SERIES, 'M'): _floor_month
+    (TIME_SERIES, 'M'): _floor_month,
+    (TIME_SERIES, 'Y'): _floor_year
 }
 
 

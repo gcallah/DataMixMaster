@@ -3,7 +3,10 @@ import pandas as pd
 import pytest
 
 from exceptions.exceptions import UnknownPostFilterKind
-from source.constants import TIME_SERIES, QUARTER, WEEK, DAY, END_MONTH
+from source.constants import (
+    TIME_SERIES, QUARTER, WEEK, DAY, END_MONTH,
+    END_YEAR
+)
 from source.data_set import DataSet, Col
 from source.transform import (
     resample, select_col, type_ds, format_ds, rename_col, post_filter
@@ -185,6 +188,57 @@ def test_downsample_days_to_months():
                          descr='test transform from daily to monthly',
                          dtype=TIME_SERIES,
                          stype=f'1{END_MONTH}',
+                         cols=[Col(name='val')],
+                         df=correct_df
+                         )
+
+    assert ds == correct_ds
+
+
+def test_downsample_months_to_years():
+    """
+    Test that we can downsample a monthly dataset to a yearly dataset. Ensure
+    that the resulting index uses the first of the date for every year.
+    """
+    # Make months cover 2021, 2022, and half of 2023
+    periods = 30
+    index = pd.date_range(
+        start='1/1/2021', periods=periods, freq='1M'
+    )
+    data = [1] * periods
+    col_nms = ['val']
+
+    cols = [
+        Col(name='val')
+    ]
+
+    df = pd.DataFrame(data=data,
+                      index=index,
+                      columns=col_nms)
+
+    ds = DataSet(name='test',
+                 descr='test transform from daily to monthly',
+                 dtype=TIME_SERIES,
+                 stype='1M',
+                 cols=cols,
+                 df=df)
+
+    ds = resample(ds, f'1{END_YEAR}', 'sum')
+
+    correct_index = pd.date_range(
+        start='1/1/2021', periods=3, freq='1YS'
+    )
+    correct_data = [12, 12, 6]
+    correct_col_nms = ['val']
+
+    correct_df = pd.DataFrame(data=correct_data,
+                              index=correct_index,
+                              columns=correct_col_nms)
+
+    correct_ds = DataSet(name='test',
+                         descr='test transform from daily to monthly',
+                         dtype=TIME_SERIES,
+                         stype=f'1{END_YEAR}',
                          cols=[Col(name='val')],
                          df=correct_df
                          )
