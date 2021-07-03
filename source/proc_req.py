@@ -9,7 +9,7 @@ from pathlib import Path
 from typing import Optional, List
 
 import yaml
-from propargs.propargs import PropArgs
+from propargs.propargs import PropArgs, get_prop
 
 from aql.parse import (
     parse_aql, QUERIES, BEFORE_QUERIES, FREQ, ID, POST_JOIN,
@@ -48,17 +48,16 @@ def main():
 
 def _fetch_ds() -> DataSet:
     pa = PropArgs.create_props('props', prop_dict=_env_to_prop_dict())
-    kwargs = _pa_to_kwargs(pa)
-    api_ids = kwargs.get(API_IDS)
+    api_ids = get_prop(API_IDS)
     query_str = _get_query_str(
-        api_id=kwargs.get(API_ID),
+        api_id=get_prop(API_ID),
         api_ids=api_ids.split(',') if api_ids else None,
-        spec_file_nm=kwargs.get('SPEC_FILE_NM'),
-        spec_str=kwargs.get('SPEC_STR'),
-        client_req=str_utils.is_true(kwargs.get(CLIENT_REQ)),
-        freq=kwargs.get(FREQ)
+        spec_file_nm=get_prop('SPEC_FILE_NM'),
+        spec_str=get_prop('SPEC_STR'),
+        client_req=str_utils.is_true(get_prop(CLIENT_REQ)),
+        freq=get_prop(FREQ)
     )
-    prog = parse_aql(query_str, **kwargs)
+    prog = parse_aql(query_str, **_pa_to_kwargs(pa))
     if impl.implemented(prog):
         ds = prog.exec()
         return ds
