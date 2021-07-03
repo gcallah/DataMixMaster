@@ -9,7 +9,7 @@ before-queries:
 queries:
   - id: 0
     cols:
-      - name: value
+      - name: "Unemployment Rate"
         type: float64
         resample:
           func: mean
