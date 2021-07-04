@@ -2,13 +2,13 @@
 
 # Copyright 2020-2021 API MixMaster LLC. All rights reserved.
 import json
+import yaml
 import os
-from werkzeug.exceptions import HTTPException
+import werkzeug.exceptions as wz
 from http.client import OK
 from pathlib import Path
 from typing import Optional, List
 
-import yaml
 from propargs.propargs import PropArgs, get_prop
 
 from aql.parse import (
@@ -29,6 +29,8 @@ from source.data_set import DataSet
 from source.req_handler import CLIENT_REQ
 
 AQL_DIR = os.getenv("AQL_DIR", default="../queries")
+DEF_NOT_IMPL_MSG = "This join is not yet implemented."
+SPEC_STR = 'SPEC_STR'
 
 
 def main():
@@ -37,12 +39,16 @@ def main():
     except ExceptionWithCodeAndMsg as ex:
         http_code = ex.http_code
         payload = ex.message
-    except HTTPException as ex:
+    except wz.HTTPException as ex:
         http_code = ex.code
         payload = ex.description
     else:
         http_code = OK
         payload = json.dumps(ds.to_json())
+    print_response(http_code, payload)
+
+
+def print_response(http_code, payload):
     print(f'{http_code}{SUB_PROC_RESP_SEP}{payload}')
 
 
@@ -53,7 +59,7 @@ def _fetch_ds() -> DataSet:
         api_id=get_prop(API_ID),
         api_ids=api_ids.split(',') if api_ids else None,
         spec_file_nm=get_prop('SPEC_FILE_NM'),
-        spec_str=get_prop('SPEC_STR'),
+        spec_str=get_prop(SPEC_STR),
         client_req=str_utils.is_true(get_prop(CLIENT_REQ)),
         freq=get_prop(FREQ)
     )
@@ -62,8 +68,8 @@ def _fetch_ds() -> DataSet:
         ds = prog.exec()
         return ds
     else:
-        print("Not implemented!")
-        # raise(NotImplemented)
+        # todo: write test where this is raised
+        raise wz.NotImplemented(DEF_NOT_IMPL_MSG)
 
 
 def _get_query_str(
