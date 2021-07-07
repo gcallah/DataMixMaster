@@ -87,6 +87,8 @@ class OrderedAQLDict(AQLDict):
     """
     def __init__(self, name, dct, order):
         super().__init__(name, dct)
+        assert isinstance(dct, dict)
+        assert isinstance(order, list)
         self.dct = dct
         self.order = [k for k in order if k in dct]
 
@@ -528,9 +530,9 @@ def main():
     yaml_file = open(sys.argv[1], "r")
     yaml_text = yaml_file.read()
     from aql.parse import parse_aql
-    aql = parse_aql(yaml_text)
-    aql.pretty_print()
-    ds = aql.exec()
+    prog = parse_aql(yaml_text)
+    prog.pretty_print()
+    ds = prog.exec()
     log_info(ds)
 
 

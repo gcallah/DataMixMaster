@@ -917,6 +917,8 @@ def test_yaml_samples(client):
     dir_path = Path(AQL_DIR) / SAMPLES_DIR
     for file in dir_path.glob('*.yaml'):
         aql_prog = parse_aql(file.read_text())
+        # TODO: warn if external call fails, fail when our internal logic
+        # raises an exception
         try:
             aql_prog.exec()
         except:  # noqa

@@ -1747,9 +1747,9 @@
     },
     "117":
     {
-        "active": false,
-        "name": "US Regular Conventional Gas Price (Dollars per Gallon, Not Seasonally Adjusted)",
-        "descr": "US Regular Conventional Gas Price (Dollars per Gallon, Not Seasonally Adjusted)",
+        "active": true,
+        "name": "Homeownership Rate for the United States",
+        "descr": "Homeownership Rate for the United States",
         "dtype": "time series",
         "stype": "1Y",
         "col_hdr_path": ["observations"],
@@ -1758,11 +1758,11 @@
         "data_kind": "value",
         "url": "https://api.stlouisfed.org/fred/series/observations",
         "rename_cols": {
-            "value": "US Regular Conventional Gas Price (Dollars per Gallon, Not Seasonally Adjusted)"
+            "value": "Homeownership Rate for the United States (Percent)"
         },
         "params":
         {
-            "series_id": "GASREGCOVA",
+            "series_id": "USHOWN",
             "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
             "file_type": "json"
         },
