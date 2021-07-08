@@ -21,7 +21,7 @@ deploy:
       app: kou-kou-api
       on:
         branch: master
-      run: "sleep 120; cd user_auth; USER_DB_FILE=user_prod.db make db_upgrade"
+      run: "./user_auth/migrate_prod_db.sh"
 
 script:
     - echo "Running script section ..."
