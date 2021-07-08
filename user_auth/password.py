@@ -3,8 +3,11 @@ Contains user password utilities.
 """
 from hashlib import sha256
 
-from exceptions.exceptions import InvalidPassword
+import werkzeug.exceptions as wz
+
 from user_auth.models import User
+
+INVALID_PW_MSG = "Invalid password."
 
 
 def hash_pw(salt: str, pw: str) -> str:
@@ -26,4 +29,4 @@ def valid_pw(email: str, pw: str) -> True:
     """
     user = User.get(email)
     if user.password != hash_pw(user.salt, pw):
-        raise InvalidPassword("Invalid password.")
+        raise wz.Unauthorized(INVALID_PW_MSG)

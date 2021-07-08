@@ -4,7 +4,8 @@ Tests login.py
 """
 import pytest
 
-from exceptions.exceptions import NoSuchUser, InvalidPassword
+import werkzeug.exceptions as wz
+from exceptions.exceptions import NoSuchUser
 from user_auth.login import login
 from user_auth.models import User
 from user_auth.signup import signup
@@ -39,5 +40,5 @@ def test_login_bad_pw(tables):
     email = gen_email()
     pw = 'password'
     signup(email=email, pw=pw, fname='first', lname='last')
-    with pytest.raises(InvalidPassword):
+    with pytest.raises(wz.Unauthorized):
         login(email, 'wrong password')
