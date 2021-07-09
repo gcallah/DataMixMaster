@@ -36,4 +36,5 @@ def get_date_fmt(date_code):
     We will (at present) just use date_code[PERIOD_CHAR] to
     return a date format... but that may change!
     """
+    assert len(date_code) > PERIOD_CHAR
     return TYPE_TO_DATE_FORMAT.get(date_code[PERIOD_CHAR], None)
