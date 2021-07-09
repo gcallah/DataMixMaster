@@ -15,6 +15,7 @@ MONTH = 'M'
 QUARTER = 'Q'
 YEAR = 'Y'
 
+# VALID_PERIODS is used for testing:
 VALID_PERIODS = [DAY, WEEK, MONTH, QUARTER, YEAR]
 
 TYPE_TO_DATE_FORMAT = {
@@ -32,7 +33,7 @@ def get_date_fmt(date_code):
     """
     The date code should be a pandas date code like
     '7D' or '3M'.
-    We will (at present) just use date_code[1] to
+    We will (at present) just use date_code[PERIOD_CHAR] to
     return a date format... but that may change!
     """
     return TYPE_TO_DATE_FORMAT.get(date_code[PERIOD_CHAR], None)
