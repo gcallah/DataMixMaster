@@ -6,9 +6,10 @@ import os
 from pathlib import Path
 from typing import List
 
+import common.time_fmts as tfmt
+
 from source.data_set import DataSet
 from source.constants import TIME_SERIES
-from source.time_fmt import TYPE_TO_DATE_FORMAT
 from common.html_out import (
     par, td, th, tr, link, thead, table, tbody, body, html_doc, page_head,
     metadata, style
@@ -124,10 +125,8 @@ class HTMLFormatter(object):
         txt = ""
         for index, row in self.ds.data.iterrows():
             if self.ds.dtype == TIME_SERIES:
-                date_format = TYPE_TO_DATE_FORMAT[(self.ds.dtype,
-                                                   self.ds.stype[1:])]
+                date_format = tfmt.get_date_fmt(self.ds.stype)
                 index = index.strftime(date_format)
-
             index = html.escape(str(index))
             trow = th(index)
             for elem in row:
