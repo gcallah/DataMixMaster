@@ -1,14 +1,14 @@
-# Copyright © 2020-2021 API MixMaster LLC. All rights reserved.
+# Copyright 2020-2021 API MixMaster LLC. All rights reserved.
 """
 Defines the DataSet class.
 """
 import json
-from typing import List, Union, Optional
+from typing import List, Optional
 
 import pandas as pd
 
 from lib.time_fmt import TYPE_TO_DATE_FORMAT
-from source.response_parser import extract_df, ORIENTATION, DEF_ORIENTATION
+from source.response_parser import ORIENTATION, DEF_ORIENTATION
 
 # dtypes
 TIME_SERIES = 'time series'
@@ -245,7 +245,7 @@ class DataSet(object):
             Returns our DataSet's data as a csv-formatted string.
         """
         if self.dtype == TIME_SERIES:
-            date_format = TYPE_TO_DATE_FORMAT[self.stype[1:])]
+            date_format = TYPE_TO_DATE_FORMAT[self.stype[1:]]
             self.data.index = self.data.index.strftime(date_format)
         return self.data.to_csv()
 

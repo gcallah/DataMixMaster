@@ -1,4 +1,4 @@
-# Copyright © 2020-2021 API MixMaster LLC. All rights reserved.
+# Copyright 2020-2021 API MixMaster LLC. All rights reserved.
 
 import pandas as pd
 

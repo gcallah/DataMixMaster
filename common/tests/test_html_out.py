@@ -72,14 +72,14 @@ class HTMLTestCase(TestCase):
         Test generating an open tag.
         """
         ret = open_tag(TEST_TAG)
-        self.assertEquals(ret, "<" + TEST_TAG + ">")
+        self.assertEqual(ret, "<" + TEST_TAG + ">")
 
     def test_close_tag(self):
         """
         Test generating a close tag.
         """
         ret = close_tag(TEST_TAG)
-        self.assertEquals(ret, "</" + TEST_TAG + ">")
+        self.assertEqual(ret, "</" + TEST_TAG + ">")
 
     def test_tag_wrap(self):
         """
