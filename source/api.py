@@ -15,7 +15,7 @@ from exceptions.exceptions import APINotFoundError, InactiveAPIError
 from source.api_db import get_APIs
 
 # our API fields
-from source.str_utils import is_true
+from common.str_utils import is_true
 from source.tests.utils import custom_resp
 
 ACTIVE = 'active'

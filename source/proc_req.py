@@ -16,7 +16,7 @@ from aql.parse import (
     FILTER
 )
 import aql.implemented as impl
-from source import str_utils
+import common.str_utils as sutl
 from source.constants import (
     SUB_PROC_RESP_SEP, API_IDS, API_ID,
     STRIP_NAN  # noqa
@@ -60,7 +60,7 @@ def _fetch_ds() -> DataSet:
         api_ids=api_ids.split(',') if api_ids else None,
         spec_file_nm=get_prop('SPEC_FILE_NM'),
         spec_str=get_prop(SPEC_STR),
-        client_req=str_utils.is_true(get_prop(CLIENT_REQ)),
+        client_req=sutl.is_true(get_prop(CLIENT_REQ)),
         freq=get_prop(FREQ)
     )
     prog = parse_aql(query_str, **_pa_to_kwargs(pa))
