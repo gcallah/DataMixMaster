@@ -7,13 +7,14 @@ from typing import List, Union, Optional
 
 import pandas as pd
 
+import common.time_fmts as tfmt
+
 from source.api import call, URL
 from source.constants import (
     TIME_SERIES, NAME, DESCR, TAG,
     DTYPE, STYPE, API_RESP_HDRS, OUR_HDRS, COLS, DATA, COL_TYPE,
     PANDAS_COL_AXIS
 )
-from source.time_fmt import TYPE_TO_DATE_FORMAT
 from source.key.make import make_pk
 from source.add_cols import add_cols
 from source.response_parser import extract_df, ORIENTATION, DEF_ORIENTATION
@@ -326,7 +327,8 @@ class DataSet(object):
             return None
         df = self.data.copy(deep=True)
         if self.dtype == TIME_SERIES:
-            date_format = TYPE_TO_DATE_FORMAT[(self.dtype, self.stype[1:])]
+            # date_format = TYPE_TO_DATE_FORMAT[(self.dtype, self.stype[1:])]
+            date_format = tfmt.get_date_fmt(self.stype)
             df.index = df.index.strftime(date_format)
         json_str = df.to_json(orient=DEF_JSON_ORIENT)
         return json.loads(json_str)
@@ -339,7 +341,8 @@ class DataSet(object):
             Returns our DataSet's data as a csv-formatted string.
         """
         if self.dtype == TIME_SERIES:
-            date_format = TYPE_TO_DATE_FORMAT[(self.dtype, self.stype[1:])]
+            # date_format = TYPE_TO_DATE_FORMAT[(self.dtype, self.stype[1:])]
+            date_format = tfmt.get_date_fmt(self.stype)
             self.data.index = self.data.index.strftime(date_format)
         return self.data.to_csv()
 

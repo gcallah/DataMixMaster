@@ -7,7 +7,7 @@ from typing import List, Optional
 
 import pandas as pd
 
-from lib.time_fmt import TYPE_TO_DATE_FORMAT
+import common.time_fmts as tfmt
 from source.response_parser import ORIENTATION, DEF_ORIENTATION
 
 # dtypes
@@ -232,7 +232,7 @@ class DataSet(object):
             return None
         df = self.data.copy(deep=True)
         if self.dtype == TIME_SERIES:
-            date_format = TYPE_TO_DATE_FORMAT[self.stype[1:]]
+            date_format = tfmt.get_date_fmt(self.stype)
             df.index = df.index.strftime(date_format)
         json_str = df.to_json(orient=DEF_JSON_ORIENT)
         return json.loads(json_str)
@@ -245,7 +245,7 @@ class DataSet(object):
             Returns our DataSet's data as a csv-formatted string.
         """
         if self.dtype == TIME_SERIES:
-            date_format = TYPE_TO_DATE_FORMAT[self.stype[1:]]
+            date_format = tfmt.get_date_fmt(self.stype)
             self.data.index = self.data.index.strftime(date_format)
         return self.data.to_csv()
 
