@@ -35,6 +35,9 @@ def get_date_fmt(date_code):
     '7D' or '3M'.
     We will (at present) just use date_code[PERIOD_CHAR] to
     return a date format... but that may change!
+    Pre-condition: input is a string > PERIOD_CHARs long.
+    Post-condition: return will be a valid Python format string,
+        or None if date_code is not valid.
     """
     assert len(date_code) > PERIOD_CHAR
     return TYPE_TO_DATE_FORMAT.get(date_code[PERIOD_CHAR], None)
