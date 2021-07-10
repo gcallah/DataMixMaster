@@ -12,7 +12,7 @@ import pandas as pd
 from requests.models import Response
 
 from exceptions.exceptions import APIConfigurationError
-from source.log import log_error
+from common.log import log_error
 
 
 # Labels indicating the structure of an API's response JSON.

@@ -6,10 +6,11 @@ from pathlib import Path
 from typing import Optional
 
 from common.html_out import download
+from common.log import log_error
+
 from exceptions.exceptions import SubprocessError, UnknownSubprocessError
 from source.converters.converters import convert
 from source.data_set import DataSet
-from source.log import log_error
 from source.req_handler import subproc_fetch
 
 

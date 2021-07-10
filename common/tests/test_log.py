@@ -3,12 +3,12 @@ Tests log.py
 """
 from unittest.mock import call, patch
 
-from source.log import _chunk_print
+from common.log import _chunk_print
 
 TEST_MSG = "0123456789987654321001234"
 
 
-@patch('source.log._get_max_len')
+@patch('common.log._get_max_len')
 @patch('builtins.print')
 def test_chunk_print(mock_print, mock_get_max_len):
     """
@@ -21,7 +21,7 @@ def test_chunk_print(mock_print, mock_get_max_len):
                                 call(TEST_MSG[20:25])])
 
 
-@patch('source.log._get_max_len')
+@patch('common.log._get_max_len')
 @patch('builtins.print')
 def test_chunk_print_no_log_len(mock_print, mock_get_max_len):
     """
