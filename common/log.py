@@ -3,46 +3,35 @@
 Module for logging.
 """
 
-import os
+INFO = "INFO"
+WARN = "WARN"
+ERROR = "ERROR"
 
-LOG_LEN = 'LOG_LEN'
-_MAX_LEN = int(os.getenv(LOG_LEN, 0))  # 0 means "no maximum log length"
+
+def _log_action(msg):
+    """
+    Message is already formatted.
+    """
+    print(msg)
+    return msg
 
 
 def log_info(msg):
     """
-    Prints info-level log to stdout.
+    Does info-level logging.
     """
-    _chunk_print(f'INFO: {msg}')
+    return _log_action(f'{INFO}: {msg}')
 
 
 def log_warn(msg):
     """
-    Prints warn-level log to stdout.
+    Does warning level logging.
     """
-    _chunk_print(f'WARN: {msg}')
+    return _log_action(f'{WARN}: {msg}')
 
 
 def log_error(msg):
     """
-    Prints error-level log to stdout.
+    Does error-level logging.
     """
-    _chunk_print(f'ERROR: {msg}')
-
-
-def _chunk_print(msg):
-    """
-    Print in chunks.
-    """
-    if max_len := _get_max_len():
-        for i in range(0, len(msg), max_len):
-            print(msg[i:i + max_len])
-    else:
-        print(msg)
-
-
-def _get_max_len():
-    """
-    We wrap the _MAX_LEN constant in a getter for unit testing purposes.
-    """
-    return _MAX_LEN
+    return _log_action(f'{ERROR}: {msg}')
