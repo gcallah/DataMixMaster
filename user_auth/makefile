@@ -6,6 +6,7 @@ db_revision:
 	alembic revision --autogenerate -m "$$MSG";
 
 db_upgrade:
+	@echo "USER_DB_FILE=${USER_DB_FILE}"
 	alembic upgrade head
 
 db_downgrade:

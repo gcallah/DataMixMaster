@@ -9,6 +9,8 @@ import sys
 from typing import Union, List
 
 import yaml
+
+from common.log import log_info
 from aql.obj import (
     AQLProg, AQLObject, AQLDict, AQLList, AQLRowJoin, AQLRowJoins, AQLJoin,
     ResampleColTI, NameColTI, TypeColTI, FormatColTI, AQLTitle, AQLStart,
@@ -17,7 +19,6 @@ from aql.obj import (
     AQLQueries, AQLOrient, AQLReduce, AQLSort
 )
 from exceptions.exceptions import BadQueryError
-from source.log import log_info
 
 
 def parse_filter(instr: str) -> AQLFilter:

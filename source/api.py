@@ -1,4 +1,4 @@
-# Copyright © 2020 API MixMaster LLC. All rights reserved.
+# Copyright 2020 API MixMaster LLC. All rights reserved.
 """
 This module contains the code involved in fetching from an API.
 """
@@ -15,7 +15,7 @@ from exceptions.exceptions import APINotFoundError, InactiveAPIError
 from source.api_db import get_APIs
 
 # our API fields
-from source.str_utils import is_true
+from common.str_utils import is_true
 from source.tests.utils import custom_resp
 
 ACTIVE = 'active'

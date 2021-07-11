@@ -19,7 +19,7 @@ export HEROKU_APP = kou-kou-api
 export PYLINT = flake8
 export PYLINTFLAGS = --exclude=__main__.py
 PYTHONFILES = $(shell ls *.py)
-PYLINTFLAGS = --max-returns-amount=4 --max-parameters-amount=12
+PYLINTFLAGS = --max-returns-amount=4 --max-parameters-amount=12 --max-function-length=40
 
 FORCE:
 

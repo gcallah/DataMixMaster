@@ -20,20 +20,3 @@ def is_true(s: Optional[str]) -> bool:
     if not s:
         return False
     return s.lower() == 'true'
-
-
-def cap_words(s: str):
-    """
-    Capitalizes all words in a string.
-
-    Parameters
-    ----------
-    s: str
-
-    Returns
-    -------
-    str
-    """
-    ss = s.split(sep=" ")
-    ss = map(lambda s: s.capitalize(), ss)
-    return " ".join(ss)

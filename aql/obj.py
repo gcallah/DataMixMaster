@@ -8,10 +8,11 @@ import sys
 from typing import List
 
 from exceptions.exceptions import BadQueryError
+from common.log import log_info
+
 from source.data_set import DataSet
 from source.join_cols import join_cols
 from source.join_rows import join_rows
-from source.log import log_info
 from source.reduce import reduce
 from source.transform import (
     shift_index, select_rows, select_col, type_ds,
