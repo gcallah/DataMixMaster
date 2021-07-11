@@ -2,7 +2,8 @@
 
 import pandas as pd
 
-from source.constants import TIME_SERIES, STYPE, DTYPE
+import source.data_set as ds
+from source.constants import TIME_SERIES
 from source.key.make import make_pk
 from source.key.name import get_common_pk_nm
 
@@ -32,7 +33,7 @@ def test_date_from_datetime():
         columns=['a']
     )
     correct_df.index = correct_df.index.rename(
-        get_common_pk_nm(api[DTYPE], api[STYPE])
+        get_common_pk_nm(api[ds.DTYPE], api[ds.STYPE])
     )
 
     assert df.equals(correct_df)

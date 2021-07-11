@@ -7,7 +7,9 @@ after an API call.
 import pandas as pd
 
 import common.time_fmts as tfmt
-from source.constants import DTYPE, STYPE, TIME_SERIES
+import source.data_set as ds
+
+from source.constants import TIME_SERIES
 from source.key.discover import PKDiscover
 from source.key.by_col_nm import pk_by_col_nm
 from source.key.multi_col_date import multi_col_date
@@ -38,8 +40,8 @@ def _discover(api: dict, df: pd.DataFrame) -> pd.DataFrame:
     DataSet's dtype and stype.
     """
     return PKDiscover(
-        api.get(DTYPE),
-        api.get(STYPE)
+        api.get(ds.DTYPE),
+        api.get(ds.STYPE)
     ).set_pk(df)
 
 
@@ -62,11 +64,12 @@ def _format(api: dict, df: pd.DataFrame) -> pd.DataFrame:
     We rename the primary key to a common name to easily
     merge DataFrames later on.
     """
-    common_pk_nm = get_common_pk_nm(api.get(DTYPE), api.get(STYPE))
+    common_pk_nm = get_common_pk_nm(api.get(ds.DTYPE),
+                                    api.get(ds.STYPE))
 
     df.index = df.index.rename(common_pk_nm)
 
-    _type_index(api.get(DTYPE), api.get(STYPE), df)
+    _type_index(api.get(ds.DTYPE), api.get(ds.STYPE), df)
 
     return df
 

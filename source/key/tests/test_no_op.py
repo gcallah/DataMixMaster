@@ -1,6 +1,6 @@
 import pandas as pd
 
-from source.constants import DTYPE, STYPE
+import source.data_set as ds
 from source.key.make import KEY_TYPE, make_pk, NO_OP
 
 
@@ -10,8 +10,8 @@ def test_no_op():
     """
     api = {
         KEY_TYPE: NO_OP,
-        DTYPE: None,
-        STYPE: None
+        ds.DTYPE: None,
+        ds.STYPE: None
     }
 
     df = pd.DataFrame(columns=['a', 'b', 'c'],

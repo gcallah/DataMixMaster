@@ -9,8 +9,13 @@ from unittest.mock import patch
 import pandas as pd
 import numpy as np
 
+import source.data_set as ds
+
+# don't know why we need to do:
+from source.data_set import DTYPE, STYPE
+
 from source.constants import (
-    TIME_SERIES, NAME, BEG_MONTH, DTYPE, STYPE, DATA, QUARTER, WEEK
+    TIME_SERIES, BEG_MONTH, QUARTER, WEEK
 )
 from source.data_set import (
     DataSet, Col, DATA_DESCR, DEF_ORDER, DROP_COLS,
@@ -25,6 +30,9 @@ from source.response_parser import (
 from source.tests.utils import custom_resp
 
 NON_EXISTENT_API = "-1"
+
+COL1 = "col1"
+COL2 = "col2"
 
 
 def test_col_str():
@@ -58,7 +66,7 @@ def test_ds_str():
     our_headers = dict(mimetype="application/json")
     api_resp_headers = dict(mimetype="text/csv")
 
-    ds = DataSet(
+    dset = DataSet(
         name="hello world",
         descr="I'm here for my test.",
         dtype=TIME_SERIES,
@@ -69,17 +77,17 @@ def test_ds_str():
         df=df
     )
 
-    ds_str = str(ds)
+    ds_str = str(dset)
 
-    assert ds.name in ds_str
-    assert ds.descr in ds_str
-    assert ds.dtype in ds_str
-    assert ds.stype in ds_str
-    assert str(ds.our_hdrs) in ds_str
-    assert str(ds.api_resp_hdrs) in ds_str
-    assert str(ds.data) in ds_str
+    assert dset.name in ds_str
+    assert dset.descr in ds_str
+    assert dset.dtype in ds_str
+    assert dset.stype in ds_str
+    assert str(dset.our_hdrs) in ds_str
+    assert str(dset.api_resp_hdrs) in ds_str
+    assert str(dset.data) in ds_str
 
-    for col in ds.cols:
+    for col in dset.cols:
         assert str(col) in ds_str
 
 
@@ -87,24 +95,24 @@ def test_to_json():
     """
     Testing whether to_json() really creates a dictionary.
     """
-    ds = DataSet(name="hello world", descr="I'm here for my test.")
-    assert type(ds.to_json()) is dict
+    dset = DataSet(name="hello world", descr="I'm here for my test.")
+    assert type(dset.to_json()) is dict
 
 
 def test_repr():
     """
     Make sure `__repr__()` returns a dictionary with NAME as a key.
     """
-    ds = DataSet(name="hello world", descr="I'm here for my test.")
-    assert NAME in repr(ds)
+    dset = DataSet(name="hello world", descr="I'm here for my test.")
+    assert ds.NAME in repr(dset)
 
 
 def test_len_no_data():
     """
     Testing whether DataSet's len works when it has no data at all.
     """
-    ds = DataSet(name="hello world", descr="I'm here for my test.")
-    assert len(ds) == 0
+    dset = DataSet(name="hello world", descr="I'm here for my test.")
+    assert len(dset) == 0
 
 
 def test_len_w_data():
@@ -158,21 +166,21 @@ def test_from_json_retains_types():
             Col(name='c', type_='object'),
             Col(name='d', type_='datetime64[ns]')]
 
-    ds = DataSet(name='test',
-                 descr='test transform from monthly to yearly',
-                 dtype=TIME_SERIES,
-                 stype='1D',
-                 cols=cols,
-                 df=df)
+    dset = DataSet(name='test',
+                   descr='test transform from monthly to yearly',
+                   dtype=TIME_SERIES,
+                   stype='1D',
+                   cols=cols,
+                   df=df)
 
-    ds_json = json.dumps(ds.to_json())
+    ds_json = json.dumps(dset.to_json())
 
-    ds = DataSet.from_json(ds_json)
+    dset = DataSet.from_json(ds_json)
 
-    assert ds.data['a'].dtype.name == 'float64'
-    assert ds.data['b'].dtype.name == 'Int64'
-    assert ds.data['c'].dtype.name == 'object'
-    assert ds.data['d'].dtype.name == 'datetime64[ns]'
+    assert dset.data['a'].dtype.name == 'float64'
+    assert dset.data['b'].dtype.name == 'Int64'
+    assert dset.data['c'].dtype.name == 'object'
+    assert dset.data['d'].dtype.name == 'datetime64[ns]'
 
 
 def test_eq():
@@ -180,7 +188,7 @@ def test_eq():
     Test DataSet __eq__ method.
     """
     df1 = pd.DataFrame(data=[1, 2])
-    df2 = df1.copy(deep=True)
+    df2 = df1
     ds1 = DataSet(name="ds",
                   descr="test",
                   dtype=TIME_SERIES,
@@ -248,12 +256,12 @@ def test_user_supplied_column(call):
     resp = custom_resp(
         json_resp={"observations": [
             {"date": "2020-01-01",
-             "col1": 1,
-             "col2": 2
+             COL1: 1,
+             COL2: 2
              },
             {"date": "2020-02-01",
-             "col1": 3,
-             "col2": 4
+             COL1: 3,
+             COL2: 4
              }
         ]
         })
@@ -262,7 +270,7 @@ def test_user_supplied_column(call):
 
     ds = DataSet.from_api_call(NON_EXISTENT_API)
 
-    assert set(ds.data.columns) == {"metal", "col1", "col2"}
+    assert set(ds.data.columns) == {"metal", COL1, COL2}
 
 
 @patch('source.data_set.call')
@@ -282,12 +290,12 @@ def test_weekly_json(call):
         json_resp=
         {"observations": [
             {"date": "2021-01-03",
-             "col1": 1,
-             "col2": 2
+             COL1: 1,
+             COL2: 2
              },
             {"date": "2021-01-10",
-             "col1": 3,
-             "col2": 4
+             COL1: 3,
+             COL2: 4
              }
         ]}
     )
@@ -296,9 +304,9 @@ def test_weekly_json(call):
 
     ds_json = DataSet.from_api_call(NON_EXISTENT_API).to_json()
 
-    assert ds_json[DATA] == {
-        '2021-01-03': {'col1': 1, 'col2': 2},
-        '2021-01-10': {'col1': 3, 'col2': 4},
+    assert ds_json[ds.DATA] == {
+        '2021-01-03': {COL1: 1, COL2: 2},
+        '2021-01-10': {COL1: 3, COL2: 4},
     }
 
 
@@ -318,12 +326,12 @@ def test_quarterly_json(call):
     resp = custom_resp(
         json_resp={"observations": [
             {"date": "2020-01-01",
-             "col1": 1,
-             "col2": 2
+             COL1: 1,
+             COL2: 2
              },
             {"date": "2020-04-01",
-             "col1": 3,
-             "col2": 4
+             COL1: 3,
+             COL2: 4
              }
         ]
         })
@@ -332,9 +340,9 @@ def test_quarterly_json(call):
 
     ds_json = DataSet.from_api_call(NON_EXISTENT_API).to_json()
 
-    assert ds_json[DATA] == {
-        '2020-01': {'col1': 1, 'col2': 2},
-        '2020-04': {'col1': 3, 'col2': 4},
+    assert ds_json[ds.DATA] == {
+        '2020-01': {COL1: 1, COL2: 2},
+        '2020-04': {COL1: 3, COL2: 4},
     }
 
 
@@ -355,14 +363,14 @@ def test_drop_cols(call):
     resp = custom_resp(
         json_resp={"observations": [
             {"date": "2020-01-01",
-             "col1": 1,
-             "col2": 2,
+             COL1: 1,
+             COL2: 2,
              "realtime_start": "2021-12-12",
              "realtime_end": "2021-12-12",
              },
             {"date": "2020-02-01",
-             "col1": 3,
-             "col2": 4,
+             COL1: 3,
+             COL2: 4,
              "realtime_start": "2021-12-12",
              "realtime_end": "2021-12-12",
              }
@@ -371,9 +379,9 @@ def test_drop_cols(call):
 
     call.return_value = api, resp
 
-    ds = DataSet.from_api_call(NON_EXISTENT_API)
+    dset = DataSet.from_api_call(NON_EXISTENT_API)
 
-    assert set(ds.data.columns) == {"col1", "col2"}
+    assert set(dset.data.columns) == {COL1, COL2}
 
 
 @patch('source.data_set.call')
@@ -383,8 +391,8 @@ def test_rename_cols(call):
     """
     api = {
         RENAME_COLS: {
-            'col1': 'new name 1',
-            'col2': 'new name 2'
+            COL1: 'new name 1',
+            COL2: 'new name 2'
         },
         DTYPE: TIME_SERIES,
         STYPE: '1M',
@@ -396,21 +404,21 @@ def test_rename_cols(call):
     resp = custom_resp(
         json_resp={"observations": [
             {"date": "2020-01-01",
-             "col1": 1,
-             "col2": 2,
+             COL1: 1,
+             COL2: 2,
              },
             {"date": "2020-02-01",
-             "col1": 3,
-             "col2": 4,
+             COL1: 3,
+             COL2: 4,
              }
         ]
         })
 
     call.return_value = api, resp
 
-    ds = DataSet.from_api_call(NON_EXISTENT_API)
+    dset = DataSet.from_api_call(NON_EXISTENT_API)
 
-    assert set(ds.data.columns) == {"new name 1", "new name 2"}
+    assert set(dset.data.columns) == {"new name 1", "new name 2"}
 
 
 def test_data_set_copy():
@@ -472,6 +480,6 @@ def test_def_sort_order():
     """
     Test that a DataSet's default sort order.
     """
-    ds = DataSet(name='test',
+    dset = DataSet(name='test',
                  descr='test')
-    assert ds.order == DEF_ORDER
+    assert dset.order == DEF_ORDER

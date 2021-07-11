@@ -5,17 +5,14 @@ This file contains the tests for our app's endpoints.
 """
 from http.client import OK, NOT_FOUND, FORBIDDEN
 
+import source.data_set as ds
 from source.api import get_api
 from source.api_endpoints import ENDPOINT_STR
 from source.client import (
     TYPE, MENU, TITLE, DEF, CHOICES, URL, METHOD, TEXT,
     DEF_CHOICE, MAIN_MENU
 )
-from source.data_set import FOOTNOTES
-from source.constants import (
-    NAME, DESCR, DTYPE, STYPE, API_RESP_HDRS, OUR_HDRS,
-    COLS, DATA, COL_TYPE, API_IDS
-)
+from source.constants import API_IDS
 
 NON_EXISTENT_API = -1
 
@@ -25,7 +22,7 @@ def test_hello(client):
     See if Hello works.
     """
     resp_json = client.get('/hello').get_json()
-    assert resp_json['message'] == "Hello, World!"
+    assert isinstance(resp_json['message'], str)
 
 
 def test_endpoints(client):
@@ -77,18 +74,18 @@ def test_api_fields(client):
     """
     Check if required fields are returned for an API.
     """
-    fields = [NAME, DESCR, DTYPE,
-              STYPE, OUR_HDRS, API_RESP_HDRS,
-              COLS, DATA]
+    fields = [ds.NAME, ds.DESCR, ds.DTYPE,
+              ds.STYPE, ds.OUR_HDRS, ds.API_RESP_HDRS,
+              ds.COLS, ds.DATA]
     col_fields = [
-        NAME, COL_TYPE, FOOTNOTES
+        ds.NAME, ds.COL_TYPE, ds.FOOTNOTES
     ]
     # set up mock response for api request
     resp = client.get(f'/fetch_data?{API_IDS}=0')
     resp_json = resp.get_json()
     for field in fields:
         assert field in resp_json
-    for col_json in resp_json[COLS]:
+    for col_json in resp_json[ds.COLS]:
         for field in col_fields:
             assert field in col_json
 
@@ -101,7 +98,7 @@ def test_default_title(client):
     api = get_api('15')
     resp = client.get(f'/fetch_data?{API_IDS}=15')
     resp_json = resp.json
-    assert resp_json[NAME] == api[NAME]
+    assert resp_json[ds.NAME] == api[ds.NAME]
 
 
 def test_change_api_ds_title(client):
@@ -111,7 +108,7 @@ def test_change_api_ds_title(client):
     new_title = "new_title"
     resp = client.get(f'/fetch_data?{API_IDS}=0&title={new_title}')
     resp_json = resp.get_json()
-    assert resp_json[NAME] == new_title
+    assert resp_json[ds.NAME] == new_title
 
 
 def test_fetch_get_api_ids(client):
@@ -147,7 +144,7 @@ def test_change_joined_ds_title(client):
     new_title = "new_title"
     resp = client.get(f'/fetch_data?{API_IDS}=15,16&title={new_title}')
     resp_json = resp.get_json()
-    assert resp_json[NAME] == new_title
+    assert resp_json[ds.NAME] == new_title
 
 
 def test_csv_fetch(client):
@@ -169,7 +166,7 @@ def test_menubar(client):
     assert URL in first_choice
     assert METHOD in first_choice
     assert TEXT in first_choice
-    assert DESCR in first_choice
+    assert ds.DESCR in first_choice
 
 
 def test_404(client):
