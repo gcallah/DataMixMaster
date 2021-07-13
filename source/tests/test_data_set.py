@@ -21,7 +21,6 @@ from source.data_set import (
     DataSet, Col, DATA_DESCR, DEF_ORDER, DROP_COLS,
     RENAME_COLS, DEF_DATA_DESCR
 )
-from source.key.name import get_common_pk_nm
 from source.add_cols import ADD_COLS
 from source.response_parser import (
     DATA_PATH, DATA_KIND, COL_HDR_PATH,
@@ -33,6 +32,14 @@ NON_EXISTENT_API = "-1"
 
 COL1 = "col1"
 COL2 = "col2"
+
+
+def test_get_common_pk_nm():
+    """
+    WEEK needs a number before it to be a valid stype.
+    """
+    assert isinstance(ds.get_common_pk_nm(TIME_SERIES, f"1{WEEK}"),
+                                          str)
 
 
 def test_col_str():
@@ -119,7 +126,7 @@ def test_len_w_data():
     """
     Test len method works when the DataSet has data.
     """
-    common_pk_nm = get_common_pk_nm(TIME_SERIES, '1D')
+    common_pk_nm = ds.get_common_pk_nm(TIME_SERIES, '1D')
 
     index = pd.date_range(start='1/1/2020',
                           periods=3,

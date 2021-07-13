@@ -13,7 +13,6 @@ from source.constants import TIME_SERIES
 from source.key.discover import PKDiscover
 from source.key.by_col_nm import pk_by_col_nm
 from source.key.multi_col_date import multi_col_date
-from source.key.name import get_common_pk_nm
 
 KEY_TYPE = 'key_type'
 DISCOVER = 1
@@ -64,13 +63,10 @@ def _format(api: dict, df: pd.DataFrame) -> pd.DataFrame:
     We rename the primary key to a common name to easily
     merge DataFrames later on.
     """
-    common_pk_nm = get_common_pk_nm(api.get(ds.DTYPE),
-                                    api.get(ds.STYPE))
-
+    common_pk_nm = ds.get_common_pk_nm(api.get(ds.DTYPE),
+                                       api.get(ds.STYPE))
     df.index = df.index.rename(common_pk_nm)
-
     _type_index(api.get(ds.DTYPE), api.get(ds.STYPE), df)
-
     return df
 
 

@@ -31,27 +31,6 @@ POSTAL_CODE : str
 
 SUB_PROC_RESP_SEP : str
     Separates the subprocess's response code from the response content.
-
-NAME : str
-    DataSet name field.
-DESCR : str
-    DataSet description field.
-TAG: str
-    An identifier (perhaps one day to be unique per request) for a DataSet.
-DTYPE : str
-    DataSet dtype field.
-STYPE : str
-    DataSet stype field.
-API_RESP_HDRS : str
-    DataSet api response headers field.
-OUR_HDRS : str
-    DataSet our headers field.
-COLS : str
-    DataSet cols field.
-DATA : str
-    DataSet data field.
-COL_TYPE : str
-    DataSet column type field.
 """
 
 # request methods

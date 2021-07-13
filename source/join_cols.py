@@ -8,21 +8,20 @@ from typing import List
 import pandas as pd
 import werkzeug.exceptions as wz
 
-from source.data_set import DataSet
+import source.data_set as ds
 from exceptions.exceptions import DTypeMismatchError, STypeMismatchError
-from source.key.name import get_common_pk_nm
 
 SIMPLE = 'simple'
 METHOD = 'method'
 
 
-def join_cols(data_sets: List[DataSet]) -> DataSet:
+def join_cols(data_sets: List[ds.DataSet]) -> ds.DataSet:
     """
     Joins any number datasets of like dtype and stype.
 
     Parameters
     ----------
-    data_sets : List[DataSet]
+    data_sets : List[ds.DataSet]
         One of the DataSets to be joined.
 
     Returns
@@ -36,7 +35,7 @@ def join_cols(data_sets: List[DataSet]) -> DataSet:
     return functools.reduce(lambda l, r: _merge(l, r), data_sets)
 
 
-def _validate_join(data_sets: List[DataSet]):
+def _validate_join(data_sets: List[ds.DataSet]):
     """
     Validate that all the to-be-joined data sets have like dtype and stype.
     """
@@ -54,12 +53,12 @@ def _validate_join(data_sets: List[DataSet]):
         raise wz.NotImplemented("This join is not yet implemented.")
 
 
-def _merge(ds1: DataSet,
-           ds2: DataSet) -> DataSet:
+def _merge(ds1: ds.DataSet,
+           ds2: ds.DataSet) -> ds.DataSet:
     """
     Merge two DataFrames
     """
-    join_key = get_common_pk_nm(ds1.dtype, ds2.stype)
+    join_key = ds.get_common_pk_nm(ds1.dtype, ds2.stype)
     df = pd.merge(
         left=ds1.data,
         right=ds2.data,
@@ -67,7 +66,7 @@ def _merge(ds1: DataSet,
         on=join_key
     )
     cols = ds1.cols + ds2.cols
-    return DataSet(
+    return ds.DataSet(
         name=f'{ds1.name} + {ds2.name}',
         descr=f'{ds1.descr} + {ds2.descr}',
         dtype=ds1.dtype,
@@ -79,7 +78,7 @@ def _merge(ds1: DataSet,
     )
 
 
-def _no_common_index(dss: List[DataSet]) -> bool:
+def _no_common_index(dss: List[ds.DataSet]) -> bool:
     indices = [ds.data.index for ds in dss]
     shared_idx = functools.reduce(
         lambda idx, other_idx: idx.intersection(other_idx),

@@ -12,7 +12,9 @@ import common.time_fmts as tfmt
 from source.api import call, URL
 from source.constants import (
     TIME_SERIES,
-    PANDAS_COL_AXIS
+    PANDAS_COL_AXIS,
+    DAY, END_MONTH, END_YEAR, GEOGRAPHIC,
+    POSTAL_CODE, AGE, BEG_MONTH, BEG_YEAR, QUARTER, WEEK
 )
 from source.key.make import make_pk
 from source.add_cols import add_cols
@@ -52,6 +54,51 @@ DEF_JSON_ORIENT = 'index'
 DEF_DS_NAME = 'Data Set'
 DEF_DS_DESCR = 'Default Data Set'
 DEF_ORDER = ASC
+
+DATE = 'date'
+
+#  a dict mapping (dtype, stype) to the standard API primary key name
+#   for that dtype and stype
+_TYPE_TO_PRIMARY_KEY = {
+    (TIME_SERIES, DAY): DATE,
+    (TIME_SERIES, WEEK): DATE,
+    (TIME_SERIES, BEG_MONTH): DATE,
+    (TIME_SERIES, END_MONTH): DATE,
+    (TIME_SERIES, QUARTER): DATE,
+    (TIME_SERIES, BEG_YEAR): DATE,
+    (TIME_SERIES, END_YEAR): DATE,
+    (GEOGRAPHIC, POSTAL_CODE): POSTAL_CODE,
+    (AGE, END_YEAR): AGE
+}
+
+
+def get_common_pk_nm(dtype: str, stype: str) -> str:
+    """
+    Returns the common primary key name for a DataSet of the given type.
+
+    Parameters
+    ----------
+    dtype : str
+        the datatype
+    stype : str
+        the subtype
+
+    Returns
+    -------
+    str
+        The common name of the DataSet's primary key.
+    """
+    if dtype in (TIME_SERIES, AGE):
+        return _TYPE_TO_PRIMARY_KEY[(dtype, stype[1:])]
+        # return tfmt.get_date_fmt(stype)
+    else:
+        # should make this a call also
+        return _TYPE_TO_PRIMARY_KEY[(dtype, stype)]
+
+
+def name_index(dtype: str, stype: str, df: pd.DataFrame):
+    nm = get_common_pk_nm(dtype, stype)
+    return df.index.rename(nm)
 
 
 class Col(object):

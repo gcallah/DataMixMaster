@@ -14,7 +14,7 @@ from aql.obj import AQLSourceID
 from aql.parse import parse_aql, ID
 from source.constants import TIME_SERIES
 from source.data_set import DataSet, Col, DESC
-from source.key.name import get_common_pk_nm
+from source.data_set import get_common_pk_nm
 from source.response_parser import HORIZONTAL, VERTICAL
 from source.tests.decorators import force_external_calls
 
