@@ -29,7 +29,7 @@ deploy:
 
 after_success:
     - echo "Running after_success section ..."
-    - test $TRAVIS_BRANCH = "staging" && ./deploy.sh $sfa_pwd $sfa_api
+    - test $TRAVIS_BRANCH = "staging" && ./staging_deploy.sh $sfa_pwd $sfa_api
     - test $TRAVIS_BRANCH = "staging" && python gen_pr_req.py
 
 notifications:
