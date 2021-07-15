@@ -11,7 +11,6 @@ import source.data_set as ds
 
 from source.constants import TIME_SERIES
 from source.key.discover import PKDiscover
-from source.key.by_col_nm import pk_by_col_nm
 from source.key.multi_col_date import multi_col_date
 
 KEY_TYPE = 'key_type'
@@ -45,7 +44,7 @@ def _discover(api: dict, df: pd.DataFrame) -> pd.DataFrame:
 
 
 def _by_column_name(api: dict, df: pd.DataFrame) -> pd.DataFrame:
-    return pk_by_col_nm(
+    return ds.pk_by_col_nm(
         col_nm=api.get('pk_nm'),
         df=df
     )

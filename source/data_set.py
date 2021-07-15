@@ -90,15 +90,18 @@ def get_common_pk_nm(dtype: str, stype: str) -> str:
     """
     if dtype in (TIME_SERIES, AGE):
         return _TYPE_TO_PRIMARY_KEY[(dtype, stype[1:])]
+        # the following doesn't work but why?
         # return tfmt.get_date_fmt(stype)
     else:
         # should make this a call also
         return _TYPE_TO_PRIMARY_KEY[(dtype, stype)]
 
 
-def name_index(dtype: str, stype: str, df: pd.DataFrame):
-    nm = get_common_pk_nm(dtype, stype)
-    return df.index.rename(nm)
+def pk_by_col_nm(col_nm: str, df: pd.DataFrame):
+    """
+    Set col with col_nm as the DataFrame's index.
+    """
+    return df.set_index(col_nm)
 
 
 class Col(object):
