@@ -33,6 +33,21 @@ NON_EXISTENT_API = "-1"
 COL1 = "col1"
 COL2 = "col2"
 
+TEST_COL_NM = 'a'
+TEST_DF1 = pd.DataFrame(columns=[TEST_COL_NM],
+                        data=[1, 2],
+                        index=pd.date_range('2020-01-01',
+                                            periods=2, freq='1M'))
+TEST_DF2 = pd.DataFrame(columns=[TEST_COL_NM],
+                        data=[3, 2],
+                        index=pd.date_range('2020-01-01',
+                                            periods=2, freq='1M'))
+
+
+def test_pk_by_col_nm():
+    assert isinstance(ds.pk_by_col_nm(TEST_COL_NM, TEST_DF1),
+                      pd.DataFrame)
+
 
 def test_get_common_pk_nm():
     """
@@ -194,22 +209,18 @@ def test_eq():
     """
     Test DataSet __eq__ method.
     """
-    df1 = pd.DataFrame(data=[1, 2])
-    df2 = df1
     ds1 = DataSet(name="ds",
                   descr="test",
                   dtype=TIME_SERIES,
                   stype='7D',
                   cols=[Col(name='a', type_='float64', footnotes=dict())],
-                  df=df1)
-
+                  df=TEST_DF1)
     ds2 = DataSet(name="ds",
                   descr="test",
                   dtype=TIME_SERIES,
                   stype='7D',
                   cols=[Col(name='a', type_='float64', footnotes=dict())],
-                  df=df2)
-
+                  df=TEST_DF1)
     assert ds1 == ds2
 
 
@@ -217,30 +228,19 @@ def test_not_eq():
     """
     Test DataSet __eq__ method where two DS don't ==.
     """
-    df1 = pd.DataFrame(
-        columns=['a'],
-        data=[1, 2],
-        index=pd.date_range('2020-01-01', periods=2, freq='1M')
-    )
-    df2 = pd.DataFrame(
-        columns=['a'],
-        data=[3, 2],
-        index=pd.date_range('2020-01-01', periods=2, freq='1M')
-    )
     ds1 = DataSet(name="ds",
                   descr="test",
                   dtype=TIME_SERIES,
                   stype='7D',
                   cols=[Col(name='a', type_='float64', footnotes=dict())],
-                  df=df1)
+                  df=TEST_DF1)
 
     ds2 = DataSet(name="ds",
                   descr="test",
                   dtype=TIME_SERIES,
                   stype='7D',
                   cols=[Col(name='a', type_='float64', footnotes=dict())],
-                  df=df2)
-
+                  df=TEST_DF2)
     assert ds1 != ds2
 
 
@@ -441,17 +441,8 @@ def test_data_set_copy():
         our_hdrs=dict(hdr='val'),
         api_resp_hdrs=dict(resp_code='things went well!'),
         cols=[Col(name='a'), Col(name='b')],
-        df=pd.DataFrame(
-            columns=['a', 'b'],
-            index=pd.date_range(start='1/1/2020', periods=3, freq='1D'),
-            data=[
-                [1, 2],
-                [3, 4],
-                [5, 6]
-            ]
-        )
+        df=TEST_DF1
     )
-
     ds2 = ds1.copy()
 
     assert ds1 == ds2
