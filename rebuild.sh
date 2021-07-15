@@ -4,12 +4,13 @@
 
 touch rebuild
 
-export project_name=sfadashboard
+export project_name=athenakoukou
+export virtual_env=$2
 
 # get new source code onto the server
 git pull origin staging
 # activate our virtual env:
-source /home/$project_name/.virtualenvs/APIMM_venv/bin/activate
+source /home/$project_name/.virtualenvs/$virtual_env/bin/activate
 # install all of our packages:
 pip install --upgrade -r requirements.txt
 echo "Going to reboot the webserver"
