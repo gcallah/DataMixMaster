@@ -25,3 +25,14 @@ def select_rows(dset: ds.DataSet, cond: str) -> ds.DataSet:
     dset = _new_ds(dset)
     dset.select_rows(cond)
     return dset
+
+
+def select_col(dset: ds.DataSet, name: str) -> ds.DataSet:
+    """
+    Generates a new DataSet from an old one, where the
+    new one has only the cols of the old one that have
+    name `name`.
+    """
+    dset = _new_ds(dset)
+    dset.select_col(name)
+    return dset

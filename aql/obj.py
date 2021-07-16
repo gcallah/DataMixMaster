@@ -15,7 +15,7 @@ from source.join_cols import join_cols
 from source.join_rows import join_rows
 from source.reduce import reduce
 from source.transform import (
-    shift_index, select_col, type_ds,
+    shift_index, type_ds,
     resample, format_ds, rename_col, filter_start, post_filter,
     retitle, orient, sort
 )
@@ -290,7 +290,7 @@ class DefaultColSpecs(AQLObject):
         Resample one column.
         """
         return resample(
-            ds=select_col(ds.copy(), col_nm),
+            ds=newds.select_col(ds.copy(), col_nm),
             freq=freq,
         )
 
@@ -340,7 +340,7 @@ class NameColTI(AQLField):
         Picks a column out by name.
         """
         # print(f"Select column named {self.value}")
-        return select_col(kwargs[DS], self.value)
+        return newds.select_col(kwargs[DS], self.value)
 
 
 class TypeColTI(AQLField):

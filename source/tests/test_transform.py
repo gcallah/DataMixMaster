@@ -9,7 +9,7 @@ from source.constants import (
 )
 from source.data_set import DataSet, Col
 from source.transform import (
-    resample, select_col, type_ds, format_ds, rename_col, post_filter
+    resample, type_ds, format_ds, rename_col, post_filter
 )
 
 
@@ -397,52 +397,6 @@ def test_upsample():
                          cols=[Col(name='val')],
                          df=correct_df
                          )
-
-    assert ds == correct_ds
-
-
-def test_select_col():
-    """
-    Test that we can select one column from a DataSet.
-    """
-    index = pd.date_range(start='1/1/2020', periods=3, freq='1D')
-    data = [['1', '2', '3'],
-            ['11', '22', '33'],
-            ['111', '222', '333']]
-
-    col_nms = ['a', 'b', 'c']
-
-    df = pd.DataFrame(data=data,
-                      index=index,
-                      columns=col_nms)
-
-    ds = DataSet(
-        name='test',
-        descr='some descr',
-        dtype=TIME_SERIES,
-        stype='1D',
-        cols=[
-            Col(name='a'),
-            Col(name='b'),
-            Col(name='c')],
-        df=df
-    )
-
-    correct_index = pd.date_range(start='1/1/2020', periods=3, freq='1D')
-    df = pd.DataFrame(data=['3', '33', '333'],
-                      index=correct_index,
-                      columns=['c'])
-
-    correct_ds = DataSet(
-        name='test',
-        descr='some descr',
-        dtype=TIME_SERIES,
-        stype='1D',
-        cols=[Col(name='c')],
-        df=df
-    )
-
-    select_col(ds, 'c')
 
     assert ds == correct_ds
 

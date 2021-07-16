@@ -22,16 +22,6 @@ DEF_UPSAMPLE = FFILL
 YEAR_BEGIN_OFFSET = pd.tseries.offsets.YearBegin(1)
 
 
-def select_col(ds: DataSet, name: str) -> DataSet:
-    """
-    Returns a function that selects columns from a DataSet.
-    """
-    ds.cols = [col for col in ds.cols if col.name == name]
-    # TODO: custom exception when not one matching col
-    ds.data = ds.data[[name]]
-    return ds
-
-
 def type_ds(ds: DataSet, type_: str) -> DataSet:
     """
     Casts all columns of a DataSet to a single type.

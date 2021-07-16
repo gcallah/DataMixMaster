@@ -416,6 +416,11 @@ class DataSet(object):
         """
         self.data.query(cond, inplace=True)
 
+    def select_col(self, name):
+        self.cols = [col for col in self.cols if col.name == name]
+        # TODO: custom exception when not one matching col
+        self.data = self.data[[name]]
+
     def copy(self):
         return DataSet(
             name=self.name,
