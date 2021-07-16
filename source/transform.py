@@ -22,14 +22,6 @@ DEF_UPSAMPLE = FFILL
 YEAR_BEGIN_OFFSET = pd.tseries.offsets.YearBegin(1)
 
 
-def select_rows(ds: DataSet, cond: str) -> DataSet:
-    """
-    Selects a DataSet's rows meeting a condition.
-    """
-    ds.data = ds.data.query(cond)
-    return ds
-
-
 def select_col(ds: DataSet, name: str) -> DataSet:
     """
     Returns a function that selects columns from a DataSet.
