@@ -1,0 +1,27 @@
+# Copyright 2020 API MixMaster LLC. All rights reserved.
+"""
+This module is used by AQL to generate new DataSets from existing
+DataSets based upon AQL's needs.
+We always want a "brand new" DataSet back... for now, a deepcopy.
+"""
+from copy import deepcopy
+
+import source.data_set as ds
+
+
+def _new_ds(dset: ds.DataSet):
+    """
+    Just in case we don't use deepcopy one day...
+    """
+    return deepcopy(dset)
+
+
+def select_rows(dset: ds.DataSet, cond: str) -> ds.DataSet:
+    """
+    Generates a new DataSet from an old one, where the
+    new one has only the rows of the old one that meet
+    `cond`.
+    """
+    dset = _new_ds(dset)
+    ds.select_rows(cond)
+    return ds

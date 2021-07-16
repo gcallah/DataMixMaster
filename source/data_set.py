@@ -11,7 +11,6 @@ import common.time_fmts as tfmt
 
 from source.api import call, URL
 from source.constants import (
-    TIME_SERIES,
     PANDAS_COL_AXIS,
     DAY, END_MONTH, END_YEAR, GEOGRAPHIC,
     POSTAL_CODE, AGE, BEG_MONTH, BEG_YEAR, QUARTER, WEEK
@@ -25,6 +24,9 @@ from source.response_parser import extract_df, ORIENTATION, DEF_ORIENTATION
 # pd.set_option('display.max_columns', None)
 # pd.set_option('display.width', None)
 # pd.set_option('display.max_colwidth', None)
+
+# types of DataSets:
+TIME_SERIES = 'time series'  # being cut over from constants
 
 # DataSet fields
 NAME = 'name'
@@ -404,6 +406,15 @@ class DataSet(object):
             date_format = tfmt.get_date_fmt(self.stype)
             self.data.index = self.data.index.strftime(date_format)
         return self.data.to_csv()
+
+    def set_title(self, new_title):
+        self.name = new_title
+
+    def select_rows(self, cond):
+        """
+        Alters this DataSet to contain only data rows meeting cond.
+        """
+        self.data.query(cond, inplace=True)
 
     def copy(self):
         return DataSet(

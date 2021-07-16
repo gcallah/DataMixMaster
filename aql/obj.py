@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 
-# Copyright © 2021 API MixMaster LLC. All rights reserved.
+# Copyright 2021 API MixMaster LLC. All rights reserved.
 """
 File contains classes AQL program.
 """
