@@ -29,7 +29,8 @@ deploy:
 
 after_success:
     - echo "Running after_success section ..."
-    - test $TRAVIS_BRANCH = "staging" && ./deploy.sh $PA_PWD $PA_API_TOKEN $PA_USER $PA_STAGING_VENV
+    - test $TRAVIS_BRANCH = "staging" && PA_PWD=$PA_PWD API_TOKEN=$PA_API_TOKEN PA_USER=$PA_USER VENV=$PA_STAGING_VENV SUBDOMAIN=$PA_STAGING_SUBDOMAIN PROJ_DIR=$PA_STAGING_PROJ_DIR ./deploy.sh
+    - test $TRAVIS_BRANCH = "master" && PA_PWD=$PA_PWD API_TOKEN=$PA_API_TOKEN PA_USER=$PA_USER VENV=$PA_PROD_VENV SUBDOMAIN=$PA_PROD_SUBDOMAIN PROJ_DIR=$PA_PROD_PROJ_DIR ./deploy.sh
     - test $TRAVIS_BRANCH = "staging" && python gen_pr_req.py
 
 notifications:
