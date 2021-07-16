@@ -23,5 +23,5 @@ def select_rows(dset: ds.DataSet, cond: str) -> ds.DataSet:
     `cond`.
     """
     dset = _new_ds(dset)
-    ds.select_rows(cond)
-    return ds
+    dset.select_rows(cond)
+    return dset

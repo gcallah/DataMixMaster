@@ -15,10 +15,12 @@ from source.join_cols import join_cols
 from source.join_rows import join_rows
 from source.reduce import reduce
 from source.transform import (
-    shift_index, select_rows, select_col, type_ds,
+    shift_index, select_col, type_ds,
     resample, format_ds, rename_col, filter_start, post_filter,
     retitle, orient, sort
 )
+
+import aql.new_ds_from_old as newds
 
 DS = 'DataSet'
 DSS = 'DataSets'
@@ -256,7 +258,7 @@ class AQLRowCond(AQLField):
         Filters rows by condition.
         """
         # print(f"Filter rows by condition: {self.value}")
-        return select_rows(kwargs[DS], self.value)
+        return newds.select_rows(kwargs[DS], self.value)
 
 
 class DefaultColSpecs(AQLObject):
