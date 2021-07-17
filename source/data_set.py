@@ -417,6 +417,8 @@ class DataSet(object):
         self.data.query(cond, inplace=True)
 
     def select_col(self, name):
+        # why a list comprehension? do we have > 1 col with same
+        # name ever?
         self.cols = [col for col in self.cols if col.name == name]
         # TODO: custom exception when not one matching col
         self.data = self.data[[name]]
@@ -455,3 +457,33 @@ def _rename_cols(api: dict, df: pd.DataFrame) -> pd.DataFrame:
     Rename DataFrame columns.
     """
     return df.rename(columns=api.get(RENAME_COLS, {}))
+
+
+# to make it east for other modules to create a DataSet for
+# testing, we are going to build some scaffolding here:
+TEST_COL_NM = 'a'
+TEST_DF1 = pd.DataFrame(columns=[TEST_COL_NM],
+                        data=[1, 2],
+                        index=pd.date_range('2020-01-01',
+                                            periods=2, freq='1M'))
+TEST_DF2 = pd.DataFrame(columns=[TEST_COL_NM],
+                        data=[3, 2],
+                        index=pd.date_range('2020-01-01',
+                                            periods=2, freq='1M'))
+
+TEST_DS1 = DataSet(name="test ds 1",
+                   descr="test",
+                   dtype=TIME_SERIES,
+                   stype='7D',
+                   cols=[Col(name=TEST_COL_NM,
+                             type_='float64',
+                             footnotes=dict())],
+                   df=TEST_DF1)
+TEST_DS2 = DataSet(name="test ds 2",
+                   descr="test",
+                   dtype=TIME_SERIES,
+                   stype='7D',
+                   cols=[Col(name=TEST_COL_NM,
+                             type_='float64',
+                             footnotes=dict())],
+                   df=TEST_DF2)

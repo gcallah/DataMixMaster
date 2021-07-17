@@ -4,6 +4,7 @@
 This file contains the tests for the DataSet class.
 """
 import json
+from copy import deepcopy
 from unittest.mock import patch
 
 import pandas as pd
@@ -33,19 +34,9 @@ NON_EXISTENT_API = "-1"
 COL1 = "col1"
 COL2 = "col2"
 
-TEST_COL_NM = 'a'
-TEST_DF1 = pd.DataFrame(columns=[TEST_COL_NM],
-                        data=[1, 2],
-                        index=pd.date_range('2020-01-01',
-                                            periods=2, freq='1M'))
-TEST_DF2 = pd.DataFrame(columns=[TEST_COL_NM],
-                        data=[3, 2],
-                        index=pd.date_range('2020-01-01',
-                                            periods=2, freq='1M'))
-
 
 def test_pk_by_col_nm():
-    assert isinstance(ds.pk_by_col_nm(TEST_COL_NM, TEST_DF1),
+    assert isinstance(ds.pk_by_col_nm(ds.TEST_COL_NM, ds.TEST_DF1),
                       pd.DataFrame)
 
 
@@ -59,10 +50,10 @@ def test_get_common_pk_nm():
 
 def test_col_str():
     footnotes = {DATA_DESCR: DEF_DATA_DESCR}
-    col = Col(name='a', type_='float64', footnotes=footnotes)
+    col = Col(name=ds.TEST_COL_NM, type_='float64', footnotes=footnotes)
     col_str = str(col)
 
-    assert 'a' in col_str
+    assert ds.TEST_COL_NM in col_str
     assert 'float64' in col_str
     assert DATA_DESCR in col_str
     assert DEF_DATA_DESCR in col_str
@@ -74,13 +65,13 @@ def test_ds_str():
             [11.0, np.nan, 'val2', np.nan],
             [111.0, 222, np.nan, pd.Timestamp('20200102')]]
 
-    col_nms = ['a', 'b', 'c', 'd']
+    col_nms = [ds.TEST_COL_NM, 'b', 'c', 'd']
 
     df = pd.DataFrame(data=data,
                       index=index,
                       columns=col_nms)
 
-    cols = [Col(name='a', type_='float64'),
+    cols = [Col(name=ds.TEST_COL_NM, type_='float64'),
             Col(name='b', type_='Int64'),
             Col(name='c', type_='object'),
             Col(name='d', type_='datetime64[ns]')]
@@ -177,13 +168,14 @@ def test_from_json_retains_types():
             [11.0, np.nan, 'val2', np.nan],
             [111.0, 222, np.nan, pd.Timestamp('20200102')]]
 
-    col_nms = ['a', 'b', 'c', 'd']
+    # b, c, and d should also be named constants
+    col_nms = [ds.TEST_COL_NM, 'b', 'c', 'd']
 
     df = pd.DataFrame(data=data,
                       index=index,
                       columns=col_nms)
 
-    cols = [Col(name='a', type_='float64'),
+    cols = [Col(name=ds.TEST_COL_NM, type_='float64'),
             Col(name='b', type_='Int64'),
             Col(name='c', type_='object'),
             Col(name='d', type_='datetime64[ns]')]
@@ -199,7 +191,7 @@ def test_from_json_retains_types():
 
     dset = DataSet.from_json(ds_json)
 
-    assert dset.data['a'].dtype.name == 'float64'
+    assert dset.data[ds.TEST_COL_NM].dtype.name == 'float64'
     assert dset.data['b'].dtype.name == 'Int64'
     assert dset.data['c'].dtype.name == 'object'
     assert dset.data['d'].dtype.name == 'datetime64[ns]'
@@ -209,39 +201,14 @@ def test_eq():
     """
     Test DataSet __eq__ method.
     """
-    ds1 = DataSet(name="ds",
-                  descr="test",
-                  dtype=TIME_SERIES,
-                  stype='7D',
-                  cols=[Col(name='a', type_='float64', footnotes=dict())],
-                  df=TEST_DF1)
-    ds2 = DataSet(name="ds",
-                  descr="test",
-                  dtype=TIME_SERIES,
-                  stype='7D',
-                  cols=[Col(name='a', type_='float64', footnotes=dict())],
-                  df=TEST_DF1)
-    assert ds1 == ds2
+    assert ds.TEST_DS1 == deepcopy(ds.TEST_DS1)
 
 
 def test_not_eq():
     """
     Test DataSet __eq__ method where two DS don't ==.
     """
-    ds1 = DataSet(name="ds",
-                  descr="test",
-                  dtype=TIME_SERIES,
-                  stype='7D',
-                  cols=[Col(name='a', type_='float64', footnotes=dict())],
-                  df=TEST_DF1)
-
-    ds2 = DataSet(name="ds",
-                  descr="test",
-                  dtype=TIME_SERIES,
-                  stype='7D',
-                  cols=[Col(name='a', type_='float64', footnotes=dict())],
-                  df=TEST_DF2)
-    assert ds1 != ds2
+    assert ds.TEST_DS1 != ds.TEST_DS2
 
 
 @patch('source.data_set.call')
@@ -440,8 +407,8 @@ def test_data_set_copy():
         stype='1D',
         our_hdrs=dict(hdr='val'),
         api_resp_hdrs=dict(resp_code='things went well!'),
-        cols=[Col(name='a'), Col(name='b')],
-        df=TEST_DF1
+        cols=[Col(name=ds.TEST_COL_NM), Col(name='b')],
+        df=ds.TEST_DF1
     )
     ds2 = ds1.copy()
 
@@ -457,7 +424,7 @@ def test_col_set():
     """
     Tests that sets of Columns behave in the expected manner.
     """
-    col1 = Col(name='a',
+    col1 = Col(name=ds.TEST_COL_NM,
                type_="object",
                footnotes={'fn1': 'squirrel',
                           'fn2': 'turtle'})
@@ -465,7 +432,7 @@ def test_col_set():
                type_="int64",
                footnotes={'fn1': 'squirrel',
                           'fn2': 'turtle'})
-    col3 = Col(name='a',
+    col3 = Col(name=ds.TEST_COL_NM,
                type_="object",
                footnotes={'fn1': 'squirrel',
                           'fn2': 'turtle'})
