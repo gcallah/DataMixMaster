@@ -221,6 +221,12 @@ class DataSet(object):
         self.data = df.sort_index(ascending=(self.order.lower() == ASC)) \
             if (df is not None) else None
 
+    def __contains__(self, col_nm):
+        """
+        Does this DataSet contain a column named col_nm?
+        """
+        return col_nm in [col.name for col in self.cols]
+
     def __len__(self):
         """
         Returns the number of rows in the data.
@@ -422,6 +428,11 @@ class DataSet(object):
         self.cols = [col for col in self.cols if col.name == name]
         # TODO: custom exception when not one matching col
         self.data = self.data[[name]]
+
+    def rename_col(self, old_nm, new_nm):
+        col = self.get_col(old_nm)
+        col.name = new_nm
+        self.data = self.data.rename(columns={old_nm: new_nm})
 
     def copy(self):
         return DataSet(

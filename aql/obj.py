@@ -16,7 +16,7 @@ from source.join_rows import join_rows
 from source.reduce import reduce
 from source.transform import (
     shift_index, type_ds,
-    resample, format_ds, rename_col, filter_start, post_filter,
+    resample, format_ds, filter_start, post_filter,
     retitle, orient, sort
 )
 
@@ -401,7 +401,7 @@ class RenameColTI(AQLField):
         """
         ds = kwargs[DS]
         # print(f"Rename DataSet col {ds.cols[0].name} to {self.value}")
-        return rename_col(kwargs[DS], ds.cols[0].name, self.value)
+        return newds.rename_col(kwargs[DS], ds.cols[0].name, self.value)
 
 
 class AQLReduce(AQLDict):

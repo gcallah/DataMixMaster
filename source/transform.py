@@ -75,18 +75,6 @@ def format_ds(ds: DataSet, fmt: str) -> DataSet:
     return ds
 
 
-def rename_col(ds: DataSet,
-               col_nm: str,
-               new_nm: str) -> DataSet:
-    """
-    Rename a DataSet column.
-    """
-    col = ds.get_col(col_nm)
-    col.name = new_nm
-    ds.data = ds.data.rename(columns={col_nm: new_nm})
-    return ds
-
-
 def shift_index(ds: DataSet, shift: str) -> DataSet:
     """
     Adds shift amount to index.

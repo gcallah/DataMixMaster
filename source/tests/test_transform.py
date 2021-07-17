@@ -9,54 +9,8 @@ from source.constants import (
 )
 from source.data_set import DataSet, Col
 from source.transform import (
-    resample, type_ds, format_ds, rename_col, post_filter
+    resample, type_ds, format_ds, post_filter
 )
-
-
-def test_rename_col():
-    """
-    Test that we can rename a DataSet's columns.
-    """
-    index = pd.date_range(start='1/1/2020', periods=3, freq='1D')
-    data = [[1, 2, 3],
-            [11, 22, 33],
-            [111, 222, 333]]
-    col_nms = ['a', 'b', 'c']
-
-    df = pd.DataFrame(data=data,
-                      index=index,
-                      columns=col_nms)
-
-    cols = [Col(name=col_nm) for col_nm in col_nms]
-
-    ds = DataSet(
-        name="test ds",
-        descr="test ds",
-        dtype=TIME_SERIES,
-        stype="1M",
-        cols=cols,
-        df=df
-    )
-
-    rename_col(ds, 'a', 'z')
-
-    correct_col_nms = ['z', 'b', 'c']
-    correct_df = pd.DataFrame(data=data,
-                              index=index,
-                              columns=correct_col_nms)
-
-    correct_cols = [Col(name=col_nm) for col_nm in correct_col_nms]
-
-    correct_ds = DataSet(
-        name="test ds",
-        descr="test ds",
-        dtype=TIME_SERIES,
-        stype="1M",
-        cols=correct_cols,
-        df=correct_df
-    )
-
-    assert ds == correct_ds
 
 
 def test_format():

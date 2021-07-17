@@ -36,3 +36,12 @@ def select_col(dset: ds.DataSet, name: str) -> ds.DataSet:
     dset = _new_ds(dset)
     dset.select_col(name)
     return dset
+
+
+def rename_col(dset: ds.DataSet, old_nm: str, new_nm: str) -> ds.DataSet:
+    """
+    Rename a DataSet column.
+    """
+    dset = _new_ds(dset)
+    dset.rename_col(old_nm, new_nm)
+    return dset
