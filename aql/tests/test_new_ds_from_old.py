@@ -10,6 +10,8 @@ def test_select_rows():
     """
     new_dset = newds.select_rows(ds.TEST_DS1, f"{ds.TEST_COL_NM} < 2")
     assert len(new_dset) <= len(ds.TEST_DS1)
+    newer_dset = newds.select_rows(ds.TEST_DS1, f"{ds.TEST_COL_NM} > 2")
+    assert len(newer_dset) == 0
 
 
 def test_rename_col():
