@@ -1,4 +1,4 @@
-# Copyright © 2020 API MixMaster LLC. All rights reserved.
+# Copyright 2020 API MixMaster LLC. All rights reserved.
 import pandas as pd
 
 from typing import Callable
@@ -20,24 +20,6 @@ DEF_DOWNSAMPLE_FALLBACK = 'first'
 FFILL = 'ffill'
 DEF_UPSAMPLE = FFILL
 YEAR_BEGIN_OFFSET = pd.tseries.offsets.YearBegin(1)
-
-
-def select_rows(ds: DataSet, cond: str) -> DataSet:
-    """
-    Selects a DataSet's rows meeting a condition.
-    """
-    ds.data = ds.data.query(cond)
-    return ds
-
-
-def select_col(ds: DataSet, name: str) -> DataSet:
-    """
-    Returns a function that selects columns from a DataSet.
-    """
-    ds.cols = [col for col in ds.cols if col.name == name]
-    # TODO: custom exception when not one matching col
-    ds.data = ds.data[[name]]
-    return ds
 
 
 def type_ds(ds: DataSet, type_: str) -> DataSet:
@@ -93,27 +75,6 @@ def format_ds(ds: DataSet, fmt: str) -> DataSet:
     return ds
 
 
-def rename_col(ds: DataSet,
-               col_nm: str,
-               new_nm: str) -> DataSet:
-    """
-    Rename a DataSet column.
-    """
-    col = ds.get_col(col_nm)
-    col.name = new_nm
-    ds.data = ds.data.rename(columns={col_nm: new_nm})
-    return ds
-
-
-def shift_index(ds: DataSet, shift: str) -> DataSet:
-    """
-    Adds shift amount to index.
-    """
-    ds.data.index = ds.data.index + pd.Timedelta(value=int(shift[0]),
-                                                 unit=shift[1])
-    return ds
-
-
 def _freq_diff(stype1: str, stype2: str) -> int:
     """
     Returns
@@ -130,20 +91,30 @@ def _freq_diff(stype1: str, stype2: str) -> int:
     return period_size_1 - period_size_2
 
 
+SECS = 1
+MINS = 60
+HRS = MINS * 60
+DAYS = HRS * 24
+WEEKS = DAYS * 7
+MONS = int(DAYS * 30.4)
+QTRS = MONS * 3
+YRS = DAYS * 365
+
+PERIOD_SIZES = {
+     SECOND: SECS,
+     MINUTE: MINS,
+     HOUR: HRS,
+     DAY: DAYS,
+     WEEK: WEEKS,
+     END_MONTH: MONS,
+     QUARTER: QTRS,
+     END_YEAR: YRS
+}
+
+
 def _period_size(stype: str) -> int:
     # TODO: find a more accurate way of comparing period sizes
-    period_size_map = \
-        {SECOND: 1,
-         MINUTE: 60,
-         HOUR: 360,
-         DAY: 8640,  # D ~ 360*24
-         WEEK: 60480,  # W ~ 360*24*7
-         END_MONTH: 267840,  # M ~ 360*24*31
-         QUARTER: 803520,  # Q ~ 360*24*31*3
-         END_YEAR: 3153600}  # Y ~ 360*24*365
-    n = int(stype[0])
-    key = stype[1]
-    return n * period_size_map[key]
+    return int(stype[0]) * PERIOD_SIZES[stype[1]]
 
 
 def _downsample(ds: DataSet,

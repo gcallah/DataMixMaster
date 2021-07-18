@@ -11,9 +11,9 @@ import common.time_fmts as tfmt
 
 from source.api import call, URL
 from source.constants import (
-    TIME_SERIES, NAME, DESCR, TAG,
-    DTYPE, STYPE, API_RESP_HDRS, OUR_HDRS, COLS, DATA, COL_TYPE,
-    PANDAS_COL_AXIS
+    PANDAS_COL_AXIS,
+    DAY, END_MONTH, END_YEAR, GEOGRAPHIC,
+    POSTAL_CODE, AGE, BEG_MONTH, BEG_YEAR, QUARTER, WEEK
 )
 from source.key.make import make_pk
 from source.add_cols import add_cols
@@ -24,6 +24,21 @@ from source.response_parser import extract_df, ORIENTATION, DEF_ORIENTATION
 # pd.set_option('display.max_columns', None)
 # pd.set_option('display.width', None)
 # pd.set_option('display.max_colwidth', None)
+
+# types of DataSets:
+TIME_SERIES = 'time series'  # being cut over from constants
+
+# DataSet fields
+NAME = 'name'
+DESCR = 'descr'
+TAG = 'tag'
+DTYPE = 'dtype'
+STYPE = 'stype'
+API_RESP_HDRS = 'api_resp_hdrs'
+OUR_HDRS = 'our_hdrs'
+COLS = 'cols'
+DATA = 'data'
+COL_TYPE = 'type'
 
 # Col fields
 FOOTNOTES = 'footnotes'
@@ -41,6 +56,54 @@ DEF_JSON_ORIENT = 'index'
 DEF_DS_NAME = 'Data Set'
 DEF_DS_DESCR = 'Default Data Set'
 DEF_ORDER = ASC
+
+DATE = 'date'
+
+#  a dict mapping (dtype, stype) to the standard API primary key name
+#   for that dtype and stype
+_TYPE_TO_PRIMARY_KEY = {
+    (TIME_SERIES, DAY): DATE,
+    (TIME_SERIES, WEEK): DATE,
+    (TIME_SERIES, BEG_MONTH): DATE,
+    (TIME_SERIES, END_MONTH): DATE,
+    (TIME_SERIES, QUARTER): DATE,
+    (TIME_SERIES, BEG_YEAR): DATE,
+    (TIME_SERIES, END_YEAR): DATE,
+    (GEOGRAPHIC, POSTAL_CODE): POSTAL_CODE,
+    (AGE, END_YEAR): AGE
+}
+
+
+def get_common_pk_nm(dtype: str, stype: str) -> str:
+    """
+    Returns the common primary key name for a DataSet of the given type.
+
+    Parameters
+    ----------
+    dtype : str
+        the datatype
+    stype : str
+        the subtype
+
+    Returns
+    -------
+    str
+        The common name of the DataSet's primary key.
+    """
+    if dtype in (TIME_SERIES, AGE):
+        return _TYPE_TO_PRIMARY_KEY[(dtype, stype[1:])]
+        # the following doesn't work but why?
+        # return tfmt.get_date_fmt(stype)
+    else:
+        # should make this a call also
+        return _TYPE_TO_PRIMARY_KEY[(dtype, stype)]
+
+
+def pk_by_col_nm(col_nm: str, df: pd.DataFrame):
+    """
+    Set col with col_nm as the DataFrame's index.
+    """
+    return df.set_index(col_nm)
 
 
 class Col(object):
@@ -157,6 +220,12 @@ class DataSet(object):
         self.order = order or DEF_ORDER
         self.data = df.sort_index(ascending=(self.order.lower() == ASC)) \
             if (df is not None) else None
+
+    def __contains__(self, col_nm):
+        """
+        Does this DataSet contain a column named col_nm?
+        """
+        return col_nm in [col.name for col in self.cols]
 
     def __len__(self):
         """
@@ -327,7 +396,6 @@ class DataSet(object):
             return None
         df = self.data.copy(deep=True)
         if self.dtype == TIME_SERIES:
-            # date_format = TYPE_TO_DATE_FORMAT[(self.dtype, self.stype[1:])]
             date_format = tfmt.get_date_fmt(self.stype)
             df.index = df.index.strftime(date_format)
         json_str = df.to_json(orient=DEF_JSON_ORIENT)
@@ -341,10 +409,38 @@ class DataSet(object):
             Returns our DataSet's data as a csv-formatted string.
         """
         if self.dtype == TIME_SERIES:
-            # date_format = TYPE_TO_DATE_FORMAT[(self.dtype, self.stype[1:])]
             date_format = tfmt.get_date_fmt(self.stype)
             self.data.index = self.data.index.strftime(date_format)
         return self.data.to_csv()
+
+    def set_title(self, new_title):
+        self.name = new_title
+
+    def select_rows(self, cond):
+        """
+        Alters this DataSet to contain only data rows meeting cond.
+        """
+        self.data.query(cond, inplace=True)
+
+    def select_col(self, name):
+        # why a list comprehension? do we have > 1 col with same
+        # name ever?
+        self.cols = [col for col in self.cols if col.name == name]
+        # TODO: custom exception when not one matching col
+        self.data = self.data[[name]]
+
+    def rename_col(self, old_nm, new_nm):
+        col = self.get_col(old_nm)
+        col.name = new_nm
+        self.data = self.data.rename(columns={old_nm: new_nm})
+
+    def shift_index(self, shift: str):
+        """
+        Adds shift amount to index.
+        """
+        self.data.index = (self.data.index
+                           + pd.Timedelta(value=int(shift[0]),
+                                          unit=shift[1]))
 
     def copy(self):
         return DataSet(
@@ -380,3 +476,33 @@ def _rename_cols(api: dict, df: pd.DataFrame) -> pd.DataFrame:
     Rename DataFrame columns.
     """
     return df.rename(columns=api.get(RENAME_COLS, {}))
+
+
+# to make it east for other modules to create a DataSet for
+# testing, we are going to build some scaffolding here:
+TEST_COL_NM = 'a'
+TEST_DF1 = pd.DataFrame(columns=[TEST_COL_NM],
+                        data=[1, 2],
+                        index=pd.date_range('2020-01-01',
+                                            periods=2, freq='1M'))
+TEST_DF2 = pd.DataFrame(columns=[TEST_COL_NM],
+                        data=[3, 2],
+                        index=pd.date_range('2020-01-01',
+                                            periods=2, freq='1M'))
+
+TEST_DS1 = DataSet(name="test ds 1",
+                   descr="test",
+                   dtype=TIME_SERIES,
+                   stype='7D',
+                   cols=[Col(name=TEST_COL_NM,
+                             type_='float64',
+                             footnotes=dict())],
+                   df=TEST_DF1)
+TEST_DS2 = DataSet(name="test ds 2",
+                   descr="test",
+                   dtype=TIME_SERIES,
+                   stype='7D',
+                   cols=[Col(name=TEST_COL_NM,
+                             type_='float64',
+                             footnotes=dict())],
+                   df=TEST_DF2)

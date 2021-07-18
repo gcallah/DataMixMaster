@@ -8,9 +8,9 @@ from typing import List
 import pandas as pd
 import werkzeug.exceptions as wz
 
-from source.data_set import DataSet
+from source.data_set import DataSet, get_common_pk_nm
+
 from exceptions.exceptions import DTypeMismatchError, STypeMismatchError
-from source.key.name import get_common_pk_nm
 
 SIMPLE = 'simple'
 METHOD = 'method'
@@ -42,12 +42,12 @@ def _validate_join(data_sets: List[DataSet]):
     """
     dtype = data_sets[0].dtype
     stype = data_sets[0].stype
-    if any(dtype != ds.dtype for ds in data_sets):
-        names = [ds.name for ds in data_sets]
+    if any(dtype != dset.dtype for dset in data_sets):
+        names = [dset.name for dset in data_sets]
         raise DTypeMismatchError(f"Could not join the DataSets {names} due to"
                                  f"mismatch in dtypes.")
-    if any(stype != ds.stype for ds in data_sets):
-        names = [ds.name for ds in data_sets]
+    if any(stype != dset.stype for dset in data_sets):
+        names = [dset.name for dset in data_sets]
         raise STypeMismatchError(f"Could not join DataSets {names} due to "
                                  f"mismatch in stypes.")
     if _no_common_index(data_sets):
@@ -80,7 +80,7 @@ def _merge(ds1: DataSet,
 
 
 def _no_common_index(dss: List[DataSet]) -> bool:
-    indices = [ds.data.index for ds in dss]
+    indices = [dset.data.index for dset in dss]
     shared_idx = functools.reduce(
         lambda idx, other_idx: idx.intersection(other_idx),
         indices

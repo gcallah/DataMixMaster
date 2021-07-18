@@ -1,4 +1,4 @@
-# Copyright © 2020 API MixMaster LLC. All rights reserved.
+# Copyright 2020 API MixMaster LLC. All rights reserved.
 
 import os
 import subprocess
@@ -16,7 +16,6 @@ from exceptions.exceptions import (
     UnknownDataSetFormatError, MethodNotAllowedError,
     UnknownSubprocessError, SubprocessError
 )
-from source.transform import retitle
 from common.str_utils import is_true
 
 SOURCE_DIR = os.getenv('SOURCE_DIR', default=Path(__file__).parent.absolute())
@@ -47,7 +46,9 @@ def handle_fetch_req(request: Request):
     )
     env[CLIENT_REQ] = 'True'
     ds = subproc_fetch(env)
-    ds = retitle(ds, args.get(TITLE))
+    title = args.get(TITLE)
+    if title is not None:
+        ds.set_title(args.get(TITLE))
     return _fmt_ds_resp(ds,
                         fmt=args.get(FMT, 'json'),
                         page=is_true(args.get(PAGE, 'true')))

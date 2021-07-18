@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 
-# Copyright © 2021 API MixMaster LLC. All rights reserved.
+# Copyright 2021 API MixMaster LLC. All rights reserved.
 """
 File contains classes AQL program.
 """
@@ -15,10 +15,12 @@ from source.join_cols import join_cols
 from source.join_rows import join_rows
 from source.reduce import reduce
 from source.transform import (
-    shift_index, select_rows, select_col, type_ds,
-    resample, format_ds, rename_col, filter_start, post_filter,
+    type_ds,
+    resample, format_ds, filter_start, post_filter,
     retitle, orient, sort
 )
+
+import aql.new_ds_from_old as newds
 
 DS = 'DataSet'
 DSS = 'DataSets'
@@ -231,7 +233,7 @@ class AQLIndexShift(AQLField):
         """
         # print(f"Shift DataSet index.")
         ds = kwargs[DS]
-        ds = shift_index(ds, self.value)
+        ds.shift_index(self.value)
         return ds
 
 
@@ -256,7 +258,7 @@ class AQLRowCond(AQLField):
         Filters rows by condition.
         """
         # print(f"Filter rows by condition: {self.value}")
-        return select_rows(kwargs[DS], self.value)
+        return newds.select_rows(kwargs[DS], self.value)
 
 
 class DefaultColSpecs(AQLObject):
@@ -288,7 +290,7 @@ class DefaultColSpecs(AQLObject):
         Resample one column.
         """
         return resample(
-            ds=select_col(ds.copy(), col_nm),
+            ds=newds.select_col(ds.copy(), col_nm),
             freq=freq,
         )
 
@@ -338,7 +340,7 @@ class NameColTI(AQLField):
         Picks a column out by name.
         """
         # print(f"Select column named {self.value}")
-        return select_col(kwargs[DS], self.value)
+        return newds.select_col(kwargs[DS], self.value)
 
 
 class TypeColTI(AQLField):
@@ -399,7 +401,7 @@ class RenameColTI(AQLField):
         """
         ds = kwargs[DS]
         # print(f"Rename DataSet col {ds.cols[0].name} to {self.value}")
-        return rename_col(kwargs[DS], ds.cols[0].name, self.value)
+        return newds.rename_col(kwargs[DS], ds.cols[0].name, self.value)
 
 
 class AQLReduce(AQLDict):

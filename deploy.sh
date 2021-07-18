@@ -2,9 +2,8 @@
 # This shell script deploys a new version to our server.
 
 export project_name=APIMixMaster
-export user_name=sfadashboard
 
 echo "SSHing to PythonAnywhere."
-sshpass -p $1 ssh -o "StrictHostKeyChecking no" $user_name@ssh.pythonanywhere.com << EOF
-    cd ~/$project_name; ~/$project_name/rebuild.sh $2
+sshpass -p $PA_PWD ssh -o "StrictHostKeyChecking no" $PA_USER@ssh.pythonanywhere.com << EOF
+    cd ~/$project_name; API_TOKEN=$PA_API_TOKEN VIRTUAL_ENV=$VENV PROJECT_NAME=$PA_USER SUBDOMAIN=$SUBDOMAIN ~/$PROJ_DIR/rebuild.sh
 EOF

@@ -4,14 +4,14 @@
 
 touch rebuild
 
-export project_name=sfadashboard
-
 # get new source code onto the server
 git pull origin staging
+# install pythonanywhere requirements outside of virtual env
+pip install --user --upgrade -r pa_requirements.txt
 # activate our virtual env:
-source /home/$project_name/.virtualenvs/APIMM_venv/bin/activate
+source /home/$PROJECT_NAME/.virtualenvs/$VIRTUAL_ENV/bin/activate
 # install all of our packages:
 pip install --upgrade -r requirements.txt
 echo "Going to reboot the webserver"
-API_TOKEN=$1 pa_reload_webapp.py $project_name.pythonanywhere.com
+API_TOKEN=$API_TOKEN pa_reload_webapp.py $SUBDOMAIN.pythonanywhere.com
 touch reboot

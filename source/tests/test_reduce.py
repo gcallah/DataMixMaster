@@ -11,7 +11,7 @@ from exceptions.exceptions import (
 )
 from source.constants import TIME_SERIES, GEOGRAPHIC
 from source.data_set import DataSet, Col, SOURCE, DATA_DESCR
-from source.key.name import get_common_pk_nm
+from source.data_set import get_common_pk_nm
 from source.reduce import reduce, ADD, reduce_cols
 
 

@@ -1,13 +1,12 @@
-# Copyright © 2020 API MixMaster LLC. All rights reserved.
+# Copyright 2020 API MixMaster LLC. All rights reserved.
 
 import pandas as pd
 import werkzeug.exceptions as wz
 import pytest
 
+import source.data_set as ds
 from source.constants import TIME_SERIES
-from source.data_set import DataSet, Col
 from source.join_cols import join_cols
-from source.key.name import get_common_pk_nm
 
 
 def test_outer_join():
@@ -15,7 +14,7 @@ def test_outer_join():
     Test joining two DataSets whose primary key overlaps somewhat,
     but not entirely.
     """
-    common_pk_nm = get_common_pk_nm(TIME_SERIES, '1D')
+    common_pk_nm = ds.get_common_pk_nm(TIME_SERIES, '1D')
 
     index = pd.date_range(start='1/1/2020',
                           periods=3,
@@ -28,17 +27,17 @@ def test_outer_join():
                        index=index,
                        columns=col_nms)
     cols = [
-        Col(name='a'),
-        Col(name='b'),
-        Col(name='c')
+        ds.Col(name='a'),
+        ds.Col(name='b'),
+        ds.Col(name='c')
     ]
 
-    ds1 = DataSet(name='test',
-                  descr='test ds that starts on jan 1st 2020',
-                  dtype=TIME_SERIES,
-                  stype='1D',
-                  cols=cols,
-                  df=df1)
+    ds1 = ds.DataSet(name='test',
+                     descr='test ds that starts on jan 1st 2020',
+                     dtype=TIME_SERIES,
+                     stype='1D',
+                     cols=cols,
+                     df=df1)
 
     index = pd.date_range(start='1/2/2020',
                           periods=3,
@@ -52,17 +51,17 @@ def test_outer_join():
                        columns=col_nms)
 
     cols = [
-        Col(name='a'),
-        Col(name='b'),
-        Col(name='c')
+        ds.Col(name='a'),
+        ds.Col(name='b'),
+        ds.Col(name='c')
     ]
 
-    ds2 = DataSet(name='test',
-                  descr='test ds that starts on jan 2nd 2020',
-                  dtype=TIME_SERIES,
-                  stype='1D',
-                  cols=cols,
-                  df=df2)
+    ds2 = ds.DataSet(name='test',
+                     descr='test ds that starts on jan 2nd 2020',
+                     dtype=TIME_SERIES,
+                     stype='1D',
+                     cols=cols,
+                     df=df2)
 
     joined_ds = join_cols([ds1, ds2])
 
@@ -82,7 +81,7 @@ def test_join_cols_no_common_index():
     Test case where we join two data sets' columns but they have no
     index value in common.
     """
-    common_pk_nm = get_common_pk_nm(TIME_SERIES, '1D')
+    common_pk_nm = ds.get_common_pk_nm(TIME_SERIES, '1D')
 
     index = pd.date_range(start='1/1/2020',
                           periods=3,
@@ -95,17 +94,17 @@ def test_join_cols_no_common_index():
                        index=index,
                        columns=col_nms)
     cols = [
-        Col(name='a'),
-        Col(name='b'),
-        Col(name='c')
+        ds.Col(name='a'),
+        ds.Col(name='b'),
+        ds.Col(name='c')
     ]
 
-    ds1 = DataSet(name='test',
-                  descr='test ds that starts on jan 1st 2020',
-                  dtype=TIME_SERIES,
-                  stype='1D',
-                  cols=cols,
-                  df=df1)
+    ds1 = ds.DataSet(name='test',
+                     descr='test ds that starts on jan 1st 2020',
+                     dtype=TIME_SERIES,
+                     stype='1D',
+                     cols=cols,
+                     df=df1)
 
     index = pd.date_range(start='1/2/2021',
                           periods=3,
@@ -119,17 +118,17 @@ def test_join_cols_no_common_index():
                        columns=col_nms)
 
     cols = [
-        Col(name='a'),
-        Col(name='b'),
-        Col(name='c')
+        ds.Col(name='a'),
+        ds.Col(name='b'),
+        ds.Col(name='c')
     ]
 
-    ds2 = DataSet(name='test',
-                  descr='test ds that starts on jan 2nd 2020',
-                  dtype=TIME_SERIES,
-                  stype='1D',
-                  cols=cols,
-                  df=df2)
+    ds2 = ds.DataSet(name='test',
+                     descr='test ds that starts on jan 2nd 2020',
+                     dtype=TIME_SERIES,
+                     stype='1D',
+                     cols=cols,
+                     df=df2)
 
     with pytest.raises(wz.NotImplemented):
         join_cols(data_sets=[ds1, ds2])
