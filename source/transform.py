@@ -91,20 +91,30 @@ def _freq_diff(stype1: str, stype2: str) -> int:
     return period_size_1 - period_size_2
 
 
+SECS = 1
+MINS = 60
+HRS = MINS * 60
+DAYS = HRS * 24
+WEEKS = DAYS * 7
+MONS = int(DAYS * 30.4)
+QTRS = MONS * 3
+YRS = DAYS * 365
+
+PERIOD_SIZES = {
+     SECOND: SECS,
+     MINUTE: MINS,
+     HOUR: HRS,
+     DAY: DAYS,
+     WEEK: WEEKS,
+     END_MONTH: MONS,
+     QUARTER: QTRS,
+     END_YEAR: YRS
+}
+
+
 def _period_size(stype: str) -> int:
     # TODO: find a more accurate way of comparing period sizes
-    period_size_map = \
-        {SECOND: 1,
-         MINUTE: 60,
-         HOUR: 360,
-         DAY: 8640,  # D ~ 360*24
-         WEEK: 60480,  # W ~ 360*24*7
-         END_MONTH: 267840,  # M ~ 360*24*31
-         QUARTER: 803520,  # Q ~ 360*24*31*3
-         END_YEAR: 3153600}  # Y ~ 360*24*365
-    n = int(stype[0])
-    key = stype[1]
-    return n * period_size_map[key]
+    return int(stype[0]) * PERIOD_SIZES[stype[1]]
 
 
 def _downsample(ds: DataSet,
