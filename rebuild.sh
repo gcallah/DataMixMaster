@@ -5,7 +5,7 @@
 touch rebuild
 
 # get new source code onto the server
-git pull origin staging
+git pull origin $ORIG_BRANCH
 # install pythonanywhere requirements outside of virtual env
 pip install --user --upgrade -r pa_requirements.txt
 # activate our virtual env:
