@@ -75,15 +75,6 @@ def format_ds(ds: DataSet, fmt: str) -> DataSet:
     return ds
 
 
-def shift_index(ds: DataSet, shift: str) -> DataSet:
-    """
-    Adds shift amount to index.
-    """
-    ds.data.index = ds.data.index + pd.Timedelta(value=int(shift[0]),
-                                                 unit=shift[1])
-    return ds
-
-
 def _freq_diff(stype1: str, stype2: str) -> int:
     """
     Returns

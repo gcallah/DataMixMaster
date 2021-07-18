@@ -15,7 +15,7 @@ from source.join_cols import join_cols
 from source.join_rows import join_rows
 from source.reduce import reduce
 from source.transform import (
-    shift_index, type_ds,
+    type_ds,
     resample, format_ds, filter_start, post_filter,
     retitle, orient, sort
 )
@@ -233,7 +233,7 @@ class AQLIndexShift(AQLField):
         """
         # print(f"Shift DataSet index.")
         ds = kwargs[DS]
-        ds = shift_index(ds, self.value)
+        ds.shift_index(self.value)
         return ds
 
 

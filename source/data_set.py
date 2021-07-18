@@ -434,6 +434,14 @@ class DataSet(object):
         col.name = new_nm
         self.data = self.data.rename(columns={old_nm: new_nm})
 
+    def shift_index(self, shift: str):
+        """
+        Adds shift amount to index.
+        """
+        self.data.index = (self.data.index
+                           + pd.Timedelta(value=int(shift[0]),
+                                          unit=shift[1]))
+
     def copy(self):
         return DataSet(
             name=self.name,
