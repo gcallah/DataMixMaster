@@ -5,11 +5,11 @@
 touch rebuild
 
 # get new source code onto the server
-git pull origin staging
+git pull origin $ORIG_BRANCH
 # install pythonanywhere requirements outside of virtual env
 pip install --user --upgrade -r pa_requirements.txt
 # activate our virtual env:
-source /home/$PROJECT_NAME/.virtualenvs/$VIRTUAL_ENV/bin/activate
+source /home/$PA_USER/.virtualenvs/$VENV/bin/activate
 # install all of our packages:
 pip install --upgrade -r requirements.txt
 echo "Going to reboot the webserver"
