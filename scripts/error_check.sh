@@ -3,7 +3,7 @@
 cd /var/log/
 
 lines=$(ls -t  \
-| grep .*schedule.*log.*log \
+| grep schedule-log-208662.log \
 | head -1 \
 | xargs grep "ERROR")
 
