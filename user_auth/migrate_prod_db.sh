@@ -1,9 +1,10 @@
 # Migrates the Prod DB to the newest alembic version.
 # Run by Travis-CI
 
-# sleep long enough for travis to finish deploy
+export KOUKOU_HOME=${KOUKOU_HOME:-"/home/athenakoukou/APIMixMasterProd"}
+
 cd user_auth
 
 echo $PWD
 
-USER_DB_FILE=user_prod.db make db_upgrade
+PYTHONPATH=$KOUKOU_HOME USER_DB_FILE=user_prod.db make db_upgrade
