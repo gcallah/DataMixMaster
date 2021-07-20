@@ -1,7 +1,6 @@
 # Copyright 2020 API MixMaster LLC. All rights reserved.
 import pandas as pd
 
-from typing import Callable
 
 from exceptions.exceptions import UnknownPostFilterKind
 from source.constants import (
@@ -54,6 +53,7 @@ def resample(ds: DataSet,
              closed: str = None) -> DataSet:
     """
     Resample DataSet.
+    New DS
     """
     diff = _freq_diff(ds.stype, freq)
     if diff < 0:
@@ -67,6 +67,7 @@ def resample(ds: DataSet,
 def format_ds(ds: DataSet, fmt: str) -> DataSet:
     """
     Applies a format to all columns in a DataSet.
+    New DS
     """
     for col_nm in ds.data:
         ds.data[col_nm] = ds.data[col_nm].map(lambda x: f'{x:{fmt}}')
@@ -196,36 +197,10 @@ def _upsample(ds: DataSet, freq: str, func: str) -> DataSet:
     return ds
 
 
-def select(names) -> Callable[[DataSet], DataSet]:
-    """
-    Returns a function that selects columns from a DataSet.
-    """
-    def f(ds):
-        if not names:
-            return ds
-        ds.cols = [col for col in ds.cols
-                   if col.name in names]
-        ds.data = ds.data[names]
-        return ds
-    return f
-
-
-def rename(d: dict) -> Callable:
-    """
-    Returns a function that renames DataSet column names.
-    """
-    def f(ds):
-        ds.data = ds.data.rename(columns=d)
-        for col in ds.cols:
-            if col.name in d:
-                col.name = d[col.name]
-        return ds
-    return f
-
-
 def filter_start(ds, start):
     """
     Filter DataSet's rows according to the spec.
+    In place
     """
     if start:
         ds.data = ds.data[ds.data.index >= start]
@@ -235,6 +210,7 @@ def filter_start(ds, start):
 def strip_nan(ds: DataSet):
     """
     Remove rows with NaN entries from top and bottom.
+    In place
     """
     ds.data = _remove_nan_from_top(ds.data)
     ds.data = _remove_nan_from_bottom(ds.data)
