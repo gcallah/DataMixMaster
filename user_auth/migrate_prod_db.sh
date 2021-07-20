@@ -2,8 +2,6 @@
 # Run by Travis-CI
 
 # sleep long enough for travis to finish deploy
-sleep 120
-
 cd user_auth
 
 echo $PWD

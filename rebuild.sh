@@ -6,12 +6,14 @@ touch rebuild
 
 # get new source code onto the server
 git pull origin $ORIG_BRANCH
-# install pythonanywhere requirements outside of virtual env
-pip install --user --upgrade -r pa_requirements.txt
 # activate our virtual env:
 source /home/$PA_USER/.virtualenvs/$VENV/bin/activate
 # install all of our packages:
 pip install --upgrade -r requirements.txt
+if [[ ! -z ${DB_UPGRADE_SCRIPT} ]]; then
+  echo "Migrating the DB"
+  source $DB_UPGRADE_SCRIPT
+fi
 echo "Going to reboot the webserver"
-API_TOKEN=$API_TOKEN pa_reload_webapp.py $SUBDOMAIN.pythonanywhere.com
+API_TOKEN=$API_TOKEN pa_reload_webapp.py $PA_DOMAIN
 touch reboot
