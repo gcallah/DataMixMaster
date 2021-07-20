@@ -31,8 +31,7 @@ after_success:
     - echo "Running after_success section ..."
     - test $TRAVIS_BRANCH = "staging" && ORIG_BRANCH=$TRAVIS_BRANCH PA_PWD=$PA_PWD API_TOKEN=$PA_API_TOKEN PA_USER=$PA_USER VENV=$PA_STAGING_VENV PA_DOMAIN=$PA_STAGING_DOMAIN PROJ_DIR=$PA_STAGING_PROJ_DIR ./deploy.sh
     - test $TRAVIS_BRANCH = "staging" && python gen_pr_req.py
-    - test $TRAVIS_BRANCH = "master" && ORIG_BRANCH=$TRAVIS_BRANCH PA_PWD=$PA_PWD API_TOKEN=$PA_API_TOKEN PA_USER=$PA_USER VENV=$PA_PROD_VENV PA_DOMAIN=$PA_PROD_DOMAIN PROJ_DIR=$PA_PROD_PROJ_DIR ./deploy.sh
-    - test $TRAVIS_BRANCH = "master" && ./user_auth/migrate_prod_db.sh
+    - test $TRAVIS_BRANCH = "master" && ORIG_BRANCH=$TRAVIS_BRANCH PA_PWD=$PA_PWD API_TOKEN=$PA_API_TOKEN PA_USER=$PA_USER VENV=$PA_PROD_VENV PA_DOMAIN=$PA_PROD_DOMAIN PROJ_DIR=$PA_PROD_PROJ_DIR DB_UPGRADE_SCRIPT=PROD_DB_UPGRADE_SCRIPT ./deploy.sh
 
 notifications:
     slack: apimixmaster:$SLACK_TOKEN
