@@ -256,16 +256,6 @@ def post_filter(ds: DataSet, kind: str):
     return FILTER_KINDS[kind](ds)
 
 
-def retitle(ds: DataSet,
-            title: str):
-    """
-    Rename the DataSet (if a title is given).
-    """
-    if title:
-        ds.name = title
-    return ds
-
-
 def orient(ds: DataSet, orientation: str):
     """
     Orient the DataSet.

@@ -415,6 +415,7 @@ class DataSet(object):
 
     def set_title(self, new_title):
         self.name = new_title
+        return self
 
     def select_rows(self, cond):
         """
@@ -454,6 +455,38 @@ class DataSet(object):
             cols=[col.copy() for col in self.cols],
             df=self.data.copy()
         )
+
+    def strip_nan(self):
+        """
+        Remove rows with NaN entries from top and bottom.
+        Rows with NaNs "in the middle" will remain.
+        We must return self to use this as a filter!
+        """
+        self._remove_nan_from_top()
+        self._remove_nan_from_bottom()
+        return self
+
+    def _remove_nan_from_top(self) -> pd.DataFrame:
+        """
+        Support for strip_nan().
+        Remove rows with NaN from the top of the DataFrame until a row
+        is reached without a NaN entry.
+        """
+        for index, row in self.data.iterrows():
+            if row.isnull().values.any():
+                self.data.drop(index, inplace=True)
+                continue
+
+    def _remove_nan_from_bottom(self) -> pd.DataFrame:
+        """
+        Support for strip_nan().
+        Remove rows with NaN from the bottom of the DataFrame until a row
+        is reached without a NaN entry.
+        Q: Are these two reversals expensive?
+        """
+        reversed_df = self.data[::-1]
+        reversed_df = self._remove_nan_from_top(reversed_df)
+        self.data = reversed_df[::-1]
 
 
 DROP_COLS = 'drop_cols'
