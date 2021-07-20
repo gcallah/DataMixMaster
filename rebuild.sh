@@ -10,6 +10,10 @@ git pull origin $ORIG_BRANCH
 source /home/$PA_USER/.virtualenvs/$VENV/bin/activate
 # install all of our packages:
 pip install --upgrade -r requirements.txt
+if [[ ! -z ${DB_UPGRADE_SCRIPT} ]]; then
+  echo "Migrating the DB"
+  source $DB_UPGRADE_SCRIPT
+fi
 echo "Going to reboot the webserver"
-API_TOKEN=$API_TOKEN pa_reload_webapp.py $SUBDOMAIN.pythonanywhere.com
+API_TOKEN=$API_TOKEN pa_reload_webapp.py $PA_DOMAIN
 touch reboot
