@@ -197,16 +197,6 @@ def _upsample(ds: DataSet, freq: str, func: str) -> DataSet:
     return ds
 
 
-def filter_start(ds, start):
-    """
-    Filter DataSet's rows according to the spec.
-    In place
-    """
-    if start:
-        ds.data = ds.data[ds.data.index >= start]
-    return ds
-
-
 def strip_nan(ds: DataSet):
     """
     Remove rows with NaN entries from top and bottom.

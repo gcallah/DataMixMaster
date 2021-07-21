@@ -456,6 +456,15 @@ class DataSet(object):
             df=self.data.copy()
         )
 
+    def filter_start(self, start):
+        """
+        Filter DataSet's rows where index >= start.
+        We must return self to use this as a filter!
+        """
+        assert start is not None
+        self.data = self.data[self.data.index >= start]
+        return self
+
     def strip_nan(self):
         """
         Remove rows with NaN entries from top and bottom.

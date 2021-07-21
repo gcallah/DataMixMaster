@@ -16,7 +16,7 @@ from source.join_rows import join_rows
 from source.reduce import reduce
 from source.transform import (
     type_ds,
-    resample, format_ds, filter_start, post_filter,
+    resample, format_ds, post_filter,
     orient, sort
 )
 
@@ -508,9 +508,7 @@ class AQLStart(AQLField):
         """
         Filters out rows before the start datetime.
         """
-        ds = kwargs[DS]
-        # print(f"Filtering for start datetime of {self.value}")
-        return filter_start(ds, self.value)
+        return kwargs[DS].filter_start(self.value)
 
 
 class AQLFilter(AQLField):
