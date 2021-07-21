@@ -17,7 +17,7 @@ from source.reduce import reduce
 from source.transform import (
     type_ds,
     resample, format_ds, filter_start, post_filter,
-    retitle, orient, sort
+    orient, sort
 )
 
 import aql.new_ds_from_old as newds
@@ -473,7 +473,7 @@ class AQLTitle(AQLField):
         Gives the DataSet a new title.
         """
         # print(f"Changing result DataSet name from {ds.name} to {self.value}")
-        return retitle(kwargs[DS], self.value)
+        return kwargs[DS].set_title(self.value)
 
 
 class AQLOrient(AQLField):
