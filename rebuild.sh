@@ -4,6 +4,8 @@
 
 touch rebuild
 
+# Revert any changes made to the staging DB.
+git checkout user_auth/user_staging.db
 # get new source code onto the server
 git pull origin $ORIG_BRANCH
 # activate our virtual env:
