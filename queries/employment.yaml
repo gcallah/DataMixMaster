@@ -6,43 +6,79 @@ consts:
 queries:
   - id: 81
     cols:
-      - name: emp_combined
+      - name: emp
         type: float64
         format: ".2%"
-      - name: emp_combined_inclow
+      - name: emp_incq1
         type: float64
         format: ".2%"
-      - name: emp_combined_incmiddle
+      - name: emp_incq2
         type: float64
         format: ".2%"
-      - name: emp_combined_inchigh
+      - name: emp_incmiddle
         type: float64
         format: ".2%"
-      - name: emp_combined_ss40
+      - name: emp_incq3
         type: float64
         format: ".2%"
-      - name: emp_combined_ss60
+      - name: emp_incq4
         type: float64
         format: ".2%"
-      - name: emp_combined_ss65
+      - name: emp_incbelowmed
         type: float64
         format: ".2%"
-      - name: emp_combined_ss70
+      - name: emp_incabovemed
         type: float64
         format: ".2%"
-      - name: emp_combined_retail
+      - name: emp_ss40
         type: float64
         format: ".2%"
-      - name: emp_combined_retail_inclow
+      - name: emp_ss60
         type: float64
         format: ".2%"
-      - name: emp_combined_retail_incmiddle
+      - name: emp_ss65
         type: float64
         format: ".2%"
-      - name: emp_combined_retail_inchigh
+      - name: emp_ss70
         type: float64
         format: ".2%"
-      - name: emp_combined_advance
+      - name: emp_s72
+        type: float64
+        format: ".2%"
+      - name: emp_retail
+        type: float64
+        format: ".2%"
+      - name: emp_retail_inclow
+        type: float64
+        format: ".2%"
+      - name: emp_retail_incmiddle
+        type: float64
+        format: ".2%"
+      - name: emp_retail_inchigh
+        type: float64
+        format: ".2%"
+      - name: emp_subset_unweighted_q1
+        type: float64
+        format: ".2%"
+      - name: emp_subset_unweighted_q2
+        type: float64
+        format: ".2%"
+      - name: emp_subset_unweighted_q3
+        type: float64
+        format: ".2%"
+      - name: emp_subset_unweighted_q4
+        type: float64
+        format: ".2%"
+      - name: emp_subset_reweighted_q1
+        type: float64
+        format: ".2%"
+      - name: emp_subset_reweighted_q2
+        type: float64
+        format: ".2%"
+      - name: emp_subset_reweighted_q3
+        type: float64
+        format: ".2%"
+      - name: emp_advance
 
 post-join:
   title: "Employment levels relative to Jan 4-31 2020"

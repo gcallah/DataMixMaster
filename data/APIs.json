@@ -1575,7 +1575,8 @@
                 "col": "day",
                 "fmt": "%d"
             }
-        ]
+        ],
+        "Data Description": "On June 30th 2021, the employment data was revised retroactively due to methodological updates, which have improved the accuracy of the posted data. Click <a href=\"https://www.tracktherecovery.org/\">here</a> for a detailed description of the revisions."
     },
     "110":
     {
