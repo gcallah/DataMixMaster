@@ -474,7 +474,7 @@ class DataSet(object):
         self._remove_nan_from_top()
         self._remove_nan_from_bottom()
 
-    def _remove_nan_from_top(self) -> pd.DataFrame:
+    def _remove_nan_from_top(self):
         """
         Support for strip_nan().
         Remove rows with NaN from the top of the DataFrame until a row
@@ -485,16 +485,22 @@ class DataSet(object):
                 self.data.drop(index, inplace=True)
                 continue
 
-    def _remove_nan_from_bottom(self) -> pd.DataFrame:
+    def _remove_nan_from_bottom(self):
         """
         Support for strip_nan().
         Remove rows with NaN from the bottom of the DataFrame until a row
-        is reached without a NaN entry.
+        without a NaN entry is reached.
         Q: Are these two reversals expensive?
         """
         self.data = self.data[::-1]
         self._remove_nan_from_top()
         self.data = self.data[::-1]
+
+    def orient(self, orientation: str):
+        """
+        Orient the DataSet.
+        """
+        self.orientation = orientation
 
 
 DROP_COLS = 'drop_cols'

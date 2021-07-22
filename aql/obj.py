@@ -15,9 +15,7 @@ from source.join_cols import join_cols
 from source.join_rows import join_rows
 from source.reduce import reduce
 from source.transform import (
-    type_ds,
-    resample, format_ds,
-    orient, sort
+    type_ds, resample, format_ds, sort
 )
 
 import aql.new_ds_from_old as newds
@@ -472,7 +470,6 @@ class AQLTitle(AQLField):
         """
         Gives the DataSet a new title.
         """
-        # print(f"Changing result DataSet name from {ds.name} to {self.value}")
         return kwargs[DS].set_title(self.value)
 
 
@@ -484,9 +481,8 @@ class AQLOrient(AQLField):
         """
         Gives the DataSet a new title.
         """
-        # print(f"Changing DataSet orientation
-        # from {ds.orientation} to {self.value}")
-        return orient(kwargs[DS], self.value)
+        kwargs[DS].orient(self.value)
+        return kwargs[DS]
 
 
 class AQLSort(AQLField):

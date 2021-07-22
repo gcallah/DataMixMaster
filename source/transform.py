@@ -196,14 +196,6 @@ def _upsample(ds: DataSet, freq: str, func: str) -> DataSet:
     return ds
 
 
-def orient(ds: DataSet, orientation: str):
-    """
-    Orient the DataSet.
-    """
-    ds.orientation = orientation
-    return ds
-
-
 def sort(ds: DataSet, srt_order: str):
     """
     Sort a DataSet.
