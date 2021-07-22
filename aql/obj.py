@@ -15,7 +15,7 @@ from source.join_cols import join_cols
 from source.join_rows import join_rows
 from source.reduce import reduce
 from source.transform import (
-    type_ds, resample, format_ds, sort
+    type_ds, resample, format_ds
 )
 
 import aql.new_ds_from_old as newds
@@ -103,7 +103,7 @@ class OrderedAQLDict(AQLDict):
 
 class AQLField(AQLObject):
     """
-    Holds a key-value pair. "name" is the key. "value" is the value
+    Holds a key-value pair. "name" is the key.
     """
     def __init__(self, name, value):
         super().__init__(name)
@@ -493,7 +493,7 @@ class AQLSort(AQLField):
         """
         Returns a sorted DataSet.
         """
-        return sort(kwargs[DS], self.value)
+        return newds.sort(kwargs[DS], self.value)
 
 
 class AQLStart(AQLField):

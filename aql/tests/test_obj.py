@@ -10,6 +10,10 @@ import numpy as np
 import pandas as pd
 import pytest
 
+import source.data_set as ds
+import aql.parse as prs
+import aql.obj as obj
+
 from aql.obj import AQLSourceID
 from aql.parse import parse_aql, ID
 from source.constants import TIME_SERIES
@@ -215,55 +219,25 @@ def test_reorient(from_api_call):
     assert ds.orientation == VERTICAL
 
 
-@patch.object(DataSet, 'from_api_call')
-def test_sort(from_api_call):
+def test_sort():
     """
     Test that we can sort a DataSet.
+    Our test doesn't care if test data starts ASC or DESC,
+    because we will run 3 tests, which guarantee we re-arrange
+    the data at least twice.
     """
-    index = pd.date_range(start='1/1/2020', periods=3, freq='1M')
-    data = [[1, 2, 3],
-            [11, 22, 33],
-            [111, 222, 333]]
-    col_nms = ['a', 'b', 'c']
-    df = pd.DataFrame(data=data,
-                      index=index,
-                      columns=col_nms)
-    ds = DataSet(
-        name="test ds",
-        descr="test ds",
-        dtype=TIME_SERIES,
-        stype="1M",
-        df=df,
-        cols=[Col(nm) for nm in col_nms]
-    )
-    from_api_call.return_value = ds
-    yaml_text = f"""
-    queries:
-      - id: 987654321
-
-    post-join:
-      sort: {DESC}
-    """
-    ds = parse_aql(yaml_text).exec()
-    correct_index = pd.date_range(start='1/1/2020', periods=3, freq='1M')
-    correct_data = [[1, 2, 3],
-            [11, 22, 33],
-            [111, 222, 333]]
-    correct_col_nms = ['a', 'b', 'c']
-    correct_df = pd.DataFrame(data=correct_data,
-                              index=correct_index,
-                              columns=correct_col_nms
-                              ).sort_index(ascending=False)
-    correct_ds = DataSet(
-        name="test ds",
-        descr="test ds",
-        dtype=TIME_SERIES,
-        stype="1M",
-        df=correct_df,
-        cols=[Col(nm) for nm in correct_col_nms],
-        order=DESC
-    )
-    assert ds == correct_ds
+    asorter = obj.AQLSort(prs.SORT, ds.ASC)
+    print(f"{ds.TEST_DS1=}")
+    new_ds = asorter.exec(**{obj.DS: ds.TEST_DS1})
+    print(f"1. {new_ds=}")
+    assert new_ds.is_sorted(order=ds.ASC)
+    dsorter = obj.AQLSort(prs.SORT, ds.DESC)
+    new_ds = dsorter.exec(**{obj.DS: new_ds})
+    print(f"2. {new_ds=}")
+    assert new_ds.is_sorted(order=ds.DESC)
+    new_ds = asorter.exec(**{obj.DS: new_ds})
+    print(f"3. {new_ds=}")
+    assert new_ds.is_sorted(order=ds.ASC)
 
 
 @patch.object(DataSet, 'from_api_call')

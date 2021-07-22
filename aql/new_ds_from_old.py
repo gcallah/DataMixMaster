@@ -40,6 +40,15 @@ def select_col(dset: ds.DataSet, name: str) -> ds.DataSet:
     return dset
 
 
+def sort(dset: ds.DataSet, order: str):
+    """
+    Sort a DataSet.
+    """
+    dset = _new_ds(dset)
+    dset.sort(order)
+    return dset
+
+
 def rename_col(dset: ds.DataSet, old_nm: str, new_nm: str) -> ds.DataSet:
     """
     Rename a DataSet column.

@@ -74,6 +74,10 @@ _TYPE_TO_PRIMARY_KEY = {
 }
 
 
+def is_ascend(order):
+    return order.lower() == ASC
+
+
 def get_common_pk_nm(dtype: str, stype: str) -> str:
     """
     Returns the common primary key name for a DataSet of the given type.
@@ -501,6 +505,22 @@ class DataSet(object):
         Orient the DataSet.
         """
         self.orientation = orientation
+
+    def sort(self, order: str):
+        """
+        Sort this DataSet.
+        """
+        self.data.sort_index(ascending=is_ascend(order),
+                             inplace=True)
+        self.order = order
+
+    def is_sorted(self, order=ASC):
+        """
+        Returns True if `self` is sorted in `order`.
+        False otherwise.
+        """
+        df = self.data
+        return df.equals(df.sort_index(ascending=is_ascend(order)))
 
 
 DROP_COLS = 'drop_cols'
