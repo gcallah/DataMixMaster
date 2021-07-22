@@ -16,7 +16,7 @@ from source.join_rows import join_rows
 from source.reduce import reduce
 from source.transform import (
     type_ds,
-    resample, format_ds, post_filter,
+    resample, format_ds,
     orient, sort
 )
 
@@ -517,11 +517,10 @@ class AQLFilter(AQLField):
     """
     def exec(self, **kwargs):
         """
-        Filter's the DataSet's according to the filter kind.
+        Filters the DataSet with the filter passed
+        in AQLField.
         """
-        ds = kwargs[DS]
-        # print(f"Filtering out rows using filter kind = {self.value}")
-        return post_filter(ds, self.value)
+        return newds.post_filter(kwargs[DS], self.value)
 
 
 def main():

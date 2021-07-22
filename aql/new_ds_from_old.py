@@ -1,12 +1,14 @@
 # Copyright 2020 API MixMaster LLC. All rights reserved.
 """
 This module is used by AQL to generate new DataSets from existing
-DataSets based upon AQL's needs.
+DataSets based upon executing AQL commands.
 We always want a "brand new" DataSet back... for now, a deepcopy.
 """
 from copy import deepcopy
 
 import source.data_set as ds
+
+FILTER_NAN = 'strip_nan'
 
 
 def _new_ds(dset: ds.DataSet):
@@ -45,3 +47,28 @@ def rename_col(dset: ds.DataSet, old_nm: str, new_nm: str) -> ds.DataSet:
     dset = _new_ds(dset)
     dset.rename_col(old_nm, new_nm)
     return dset
+
+
+"""
+The filter functions do *not* need to generate a new dataset, since they are
+used by post_filter() which does.
+"""
+
+
+def _filter_nan(dset: ds.DataSet):
+    dset.strip_nan()
+    return dset
+
+
+FILTERS = {
+    FILTER_NAN: _filter_nan
+}
+
+
+def post_filter(dset: ds.DataSet, filt: str):
+    """
+    Filters out DataSet rows post join.
+    """
+    assert filt in FILTERS
+    dset = _new_ds(dset)
+    return FILTERS[filt](dset)

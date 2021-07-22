@@ -473,7 +473,6 @@ class DataSet(object):
         """
         self._remove_nan_from_top()
         self._remove_nan_from_bottom()
-        return self
 
     def _remove_nan_from_top(self) -> pd.DataFrame:
         """
@@ -493,9 +492,9 @@ class DataSet(object):
         is reached without a NaN entry.
         Q: Are these two reversals expensive?
         """
-        reversed_df = self.data[::-1]
-        reversed_df = self._remove_nan_from_top(reversed_df)
-        self.data = reversed_df[::-1]
+        self.data = self.data[::-1]
+        self._remove_nan_from_top()
+        self.data = self.data[::-1]
 
 
 DROP_COLS = 'drop_cols'
