@@ -7,6 +7,7 @@ File contains classes AQL program.
 import sys
 from typing import List
 
+import source.transform as trans
 from exceptions.exceptions import BadQueryError
 from common.log import log_info
 
@@ -25,6 +26,7 @@ DSS = 'DataSets'
 DEF_ORIGIN = 'start_day'
 TAB_STOP = 4
 DEF_COL_SPECS_NM = "def_column_specs"
+DEF_COL_TYPE_TI_NM = "def_column_type_TI"
 
 
 class AQLObject:
@@ -291,6 +293,18 @@ class DefaultColSpecs(AQLObject):
             ds=newds.select_col(ds.copy(), col_nm),
             freq=freq,
         )
+
+
+class DefTypeColTI(AQLObject):
+    """
+    Holds a type for type-casting
+    """
+    def exec(self, **kwargs):
+        """
+        Type-casts a DataSet column.
+        """
+        # print(f"Type-cast to {trans.DEF_DOWNSAMPLE_TYPE=}")
+        return type_ds(kwargs[DS], trans.DEF_DOWNSAMPLE_TYPE)
 
 
 class AQLColSpecs(AQLList):

@@ -15,6 +15,7 @@ DIFF = 'diff'
 DEF_ORIGIN = 'start_day'
 DEF_DOWNSAMPLE = 'mean'
 DEF_DOWNSAMPLE_FALLBACK = 'first'
+DEF_DOWNSAMPLE_TYPE = FLOAT64
 FFILL = 'ffill'
 DEF_UPSAMPLE = FFILL
 YEAR_BEGIN_OFFSET = pd.tseries.offsets.YearBegin(1)

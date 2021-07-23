@@ -1,9 +1,9 @@
 # Copyright © 2021 API MixMaster LLC. All rights reserved.
 
 import os
+import pathlib
 import traceback
 import warnings
-from pathlib import Path
 from unittest.mock import patch
 
 import numpy as np
@@ -23,8 +23,9 @@ from source.response_parser import HORIZONTAL, VERTICAL
 from source.tests.decorators import force_external_calls
 
 AQL_DIR = os.getenv("AQL_DIR", default="aql")
+TEST_DATA_DIR = pathlib.Path(os.getenv('TEST_DATA_DIR', '../test_data'))
 SAMPLES_DIR = "yaml_samples"
-
+DS_MIX_STR_INT_CSV = 'ds_mix_str_int.csv'
 
 @patch.object(DataSet, 'from_api_call')
 def test_default_column_specs_downsample(from_api_call):
@@ -63,6 +64,15 @@ def test_default_column_specs_downsample(from_api_call):
     correct_df = pd.DataFrame(data=correct_data,
                               index=correct_index)
     assert ds.data.equals(correct_df)
+
+
+def test_default_column_typing_mixed_str_int():
+    dset = ds.from_csv_file(TEST_DATA_DIR / DS_MIX_STR_INT_CSV)
+    n_rows = len(dset)
+    exec_kwargs = {obj.DS: dset}
+    dset = obj.DefTypeColTI(name='test').exec(**exec_kwargs)
+    assert len(dset) < n_rows
+    assert len(dset) > 0
 
 
 @patch.object(DataSet, 'from_api_call')
@@ -855,7 +865,7 @@ def test_yaml_samples(client):
     """
     Parse and execute yaml sample files. Warn about any that fail.
     """
-    dir_path = Path(AQL_DIR) / SAMPLES_DIR
+    dir_path = pathlib.Path(AQL_DIR) / SAMPLES_DIR
     for file in dir_path.glob('*.yaml'):
         aql_prog = parse_aql(file.read_text())
         # TODO: warn if external call fails, fail when our internal logic
