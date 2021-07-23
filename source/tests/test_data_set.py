@@ -459,3 +459,4 @@ def test_from_csv_file():
     """
     dset = ds.from_csv_file(TEST_DATA_DIR / 'ds.csv')
     assert isinstance(dset, ds.DataSet)
+    assert len(dset.cols) > 0
