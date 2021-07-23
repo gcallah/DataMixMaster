@@ -219,24 +219,27 @@ def test_reorient(from_api_call):
     assert ds.orientation == VERTICAL
 
 
-def test_sort():
+def test_sort_desc():
     """
-    Test that we can sort a DataSet.
-    Our test doesn't care if test data starts ASC or DESC,
-    because we will run 3 tests, which guarantee we re-arrange
-    the data at least twice.
+    Test that we can sort a DataSet in descending order.
+    We will first put it in ascending order.
     """
     asorter = obj.AQLSort(prs.SORT, ds.ASC)
-    print(f"{ds.TEST_DS1=}")
     new_ds = asorter.exec(**{obj.DS: ds.TEST_DS1})
-    print(f"1. {new_ds=}")
-    assert new_ds.is_sorted(order=ds.ASC)
     dsorter = obj.AQLSort(prs.SORT, ds.DESC)
     new_ds = dsorter.exec(**{obj.DS: new_ds})
-    print(f"2. {new_ds=}")
     assert new_ds.is_sorted(order=ds.DESC)
+
+
+def test_sort_asc():
+    """
+    Test that we can sort a DataSet in ascending order.
+    We will first put it in descending order.
+    """
+    dsorter = obj.AQLSort(prs.SORT, ds.DESC)
+    new_ds = dsorter.exec(**{obj.DS: ds.TEST_DS1})
+    asorter = obj.AQLSort(prs.SORT, ds.ASC)
     new_ds = asorter.exec(**{obj.DS: new_ds})
-    print(f"3. {new_ds=}")
     assert new_ds.is_sorted(order=ds.ASC)
 
 
