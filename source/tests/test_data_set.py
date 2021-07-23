@@ -3,11 +3,13 @@
 """
 This file contains the tests for the DataSet class.
 """
+import os
 import json
 from copy import deepcopy
 from unittest.mock import patch
 
 import pandas as pd
+import pathlib
 import numpy as np
 
 import source.data_set as ds
@@ -29,6 +31,7 @@ from source.response_parser import (
 )
 from source.tests.utils import custom_resp
 
+TEST_DATA_DIR = pathlib.Path(os.getenv('TEST_DATA_DIR', '../test_data'))
 NON_EXISTENT_API = "-1"
 
 COL1 = "col1"
@@ -446,5 +449,13 @@ def test_def_sort_order():
     Test that a DataSet's default sort order.
     """
     dset = DataSet(name='test',
-                 descr='test')
+                   descr='test')
     assert dset.order == DEF_ORDER
+
+
+def test_from_csv_file():
+    """
+    Test creating a DataSet from a CSV file.
+    """
+    dset = ds.from_csv_file(TEST_DATA_DIR / 'ds.csv')
+    assert isinstance(dset, ds.DataSet)

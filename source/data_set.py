@@ -3,9 +3,11 @@
 Defines the DataSet class.
 """
 import json
+import pathlib
 from typing import List, Union, Optional
 
 import pandas as pd
+import typing
 
 import common.time_fmts as tfmt
 
@@ -573,3 +575,14 @@ TEST_DS2 = DataSet(name="test ds 2",
                              type_='float64',
                              footnotes=dict())],
                    df=TEST_DF2)
+
+
+def from_csv_file(file_path: typing.Union[str, pathlib.Path]) -> DataSet:
+    """
+    Creates a DataSet from a CSV file.
+    """
+    return DataSet(
+        name=file_path,
+        descr=file_path,
+        df=pd.read_csv(file_path)
+    )
