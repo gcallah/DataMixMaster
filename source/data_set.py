@@ -581,10 +581,22 @@ def from_csv_file(file_path: typing.Union[str, pathlib.Path]) -> DataSet:
     """
     Creates a DataSet from a CSV file.
     """
-    df = pd.read_csv(file_path)
+    df = pd.read_csv(file_path, index_col='date')
     return DataSet(
         name=file_path,
         descr=file_path,
+        dtype=TIME_SERIES,
+        stype=_infer_stype(df),
         df=df,
         cols=[Col(name=col_nm) for col_nm in df]
     )
+
+
+def _infer_stype(df):
+    stype = pd.infer_freq(df.index)
+    # If the inferred frequency is '1X' where X is the frequency unit,
+    # pandas omits the '1' and returns just 'X'. We add the '1' back
+    # in this case.
+    if not stype[0].isdigit():
+        stype = '1' + stype
+    return stype
