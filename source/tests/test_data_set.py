@@ -77,7 +77,7 @@ def test_ds_str():
     cols = [Col(name=ds.TEST_COL_NM, type_='float64'),
             Col(name='b', type_='Int64'),
             Col(name='c', type_='object'),
-            Col(name='d', type_='datetime64[ns]')]
+            Col(name='d', type_=ds.DATE_TIME_PD_TYPE)]
 
     our_headers = dict(mimetype="application/json")
     api_resp_headers = dict(mimetype="text/csv")
@@ -181,7 +181,7 @@ def test_from_json_retains_types():
     cols = [Col(name=ds.TEST_COL_NM, type_='float64'),
             Col(name='b', type_='Int64'),
             Col(name='c', type_='object'),
-            Col(name='d', type_='datetime64[ns]')]
+            Col(name='d', type_=ds.DATE_TIME_PD_TYPE)]
 
     dset = DataSet(name='test',
                    descr='test transform from monthly to yearly',
@@ -197,7 +197,7 @@ def test_from_json_retains_types():
     assert dset.data[ds.TEST_COL_NM].dtype.name == 'float64'
     assert dset.data['b'].dtype.name == 'Int64'
     assert dset.data['c'].dtype.name == 'object'
-    assert dset.data['d'].dtype.name == 'datetime64[ns]'
+    assert dset.data['d'].dtype.name == ds.DATE_TIME_PD_TYPE
 
 
 def test_eq():

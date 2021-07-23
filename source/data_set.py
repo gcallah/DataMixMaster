@@ -60,6 +60,8 @@ DEF_DS_DESCR = 'Default Data Set'
 DEF_ORDER = ASC
 
 DATE = 'date'
+# pandas
+DATE_TIME_PD_TYPE = 'datetime64[ns]'
 
 #  a dict mapping (dtype, stype) to the standard API primary key name
 #   for that dtype and stype
