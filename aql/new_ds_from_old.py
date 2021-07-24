@@ -6,6 +6,7 @@ We always want a "brand new" DataSet back... for now, a deepcopy.
 """
 from copy import deepcopy
 
+import common.time_fmts as tfmt
 import source.data_set as ds
 
 FILTER_NAN = 'strip_nan'
@@ -58,8 +59,34 @@ def rename_col(dset: ds.DataSet, old_nm: str, new_nm: str) -> ds.DataSet:
     return dset
 
 
+def resample(dset: ds.DataSet,
+             period: str,
+             func: str = None,
+             origin: str = None,
+             label: str = None,
+             closed: str = None) -> ds.DataSet:
+    """
+    Resample DataSet.
+    New DS
+    """
+    dset = _new_ds(dset)
+    diff = tfmt.freq_diff(tfmt.get_unit(ds.stype),
+                          tfmt.get_freq(ds.stype),
+                          tfmt.get_unit(period),
+                          tfmt.get_freq(period))
+    print(diff)
+    '''
+    if diff < 0:
+        ds = _downsample(ds, freq, func, origin, label, closed)
+    elif diff > 0:
+        ds = _upsample(ds, freq, func)
+    ds.stype = freq
+    '''
+    return dset
+
+
 """
-The filter functions do *not* need to generate a new dataset, since they are
+The _filter functions do *not* need to generate a new dataset, since they are
 used by post_filter() which does.
 """
 

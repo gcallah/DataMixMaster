@@ -6,7 +6,7 @@ from source.constants import (
     TIME_SERIES, QUARTER, END_MONTH, DAY,
     HOUR, MINUTE, SECOND, END_YEAR, WEEK
 )
-from source.data_set import DataSet, ASC
+from source.data_set import DataSet
 
 FLOAT64 = 'float64'
 INT64 = 'int64'
@@ -194,13 +194,4 @@ def _upsample(ds: DataSet, freq: str, func: str) -> DataSet:
         ds.data = ds.data.to_period(freq=ds.stype)
         ds.data = ds.data.resample(freq).ffill()
         ds.data.index = ds.data.index.to_timestamp()
-    return ds
-
-
-def sort(ds: DataSet, srt_order: str):
-    """
-    Sort a DataSet.
-    """
-    ds.data = ds.data.sort_index(ascending=(srt_order.lower() == ASC))
-    ds.order = srt_order
     return ds

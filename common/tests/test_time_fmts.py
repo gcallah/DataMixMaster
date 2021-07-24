@@ -13,11 +13,56 @@ BIG_ENOUGH = 2
 RAND_CHARS = ['a', 'v', '4', 'y', 'D', '#', '!', '0', 'W', 'A', 'm', '@', '3']
 
 
+def test_get_unit():
+    assert tfmt.get_unit('7D') == 'D'
+    assert tfmt.get_unit('3M') == 'M'
+
+
+def test_get_freq():
+    assert tfmt.get_freq('7D') == 7
+    assert tfmt.get_freq('3M') == 3
+
+
+def test_period_seconds():
+    assert (tfmt.period_seconds(tfmt.MONTH, 1)
+            > tfmt.period_seconds(tfmt.DAY, 1))
+    assert (tfmt.period_seconds(tfmt.WEEK, 1)
+            < tfmt.period_seconds(tfmt.YEAR, 1))
+    assert (tfmt.period_seconds(tfmt.WEEK, 8)
+            > tfmt.period_seconds(tfmt.MONTH, 1))
+    assert (tfmt.period_seconds(tfmt.QUARTER, 1)
+            < tfmt.period_seconds(tfmt.MONTH, 6))
+
+
+def test_freq_diff_pos():
+    """
+    Longer per 1 than 2 should return > 0.
+    """
+    assert tfmt.freq_diff(tfmt.MONTH, 1, tfmt.DAY, 1) > 0
+    assert tfmt.freq_diff(tfmt.QUARTER, 1, tfmt.WEEK, 1) > 0
+
+
+def test_freq_diff_neg():
+    """
+    Shorter per 1 than 2 should return < 0.
+    """
+    assert tfmt.freq_diff(tfmt.WEEK, 1, tfmt.YEAR, 1) < 0
+    assert tfmt.freq_diff(tfmt.MONTH, 1, tfmt.QUARTER, 1) < 0
+
+
+def test_freq_diff_eq():
+    """
+    Equal per 1 to 2 should return 0.
+    """
+    assert tfmt.freq_diff(tfmt.WEEK, 1, tfmt.DAY, 7) == 0
+    assert tfmt.freq_diff(tfmt.MONTH, 3, tfmt.QUARTER, 1) == 0
+
+
 def test_good_date_code():
     for valid_char in tfmt.VALID_PERIODS:
         good_code = ''
-        for i in range(tfmt.PERIOD_CHAR + BIG_ENOUGH):
-            if i == tfmt.PERIOD_CHAR:
+        for i in range(tfmt.UNIT_LOC + BIG_ENOUGH):
+            if i == tfmt.UNIT_LOC:
                 next_char = valid_char
             else:
                 next_char = choice(RAND_CHARS)
@@ -32,7 +77,7 @@ def test_bad_date_code():
     for i in range(TEST_RUNS):
         bad_code = ''
         for rand_char in RAND_CHARS:
-            while len(bad_code) < tfmt.PERIOD_CHAR + BIG_ENOUGH:
+            while len(bad_code) < tfmt.UNIT_LOC + BIG_ENOUGH:
                 next_char = choice(RAND_CHARS)
                 if next_char in tfmt.VALID_PERIODS:
                     continue
