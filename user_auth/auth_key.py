@@ -5,6 +5,7 @@ Authorization key methods.
 import uuid
 from datetime import datetime
 
+from common import log
 from exceptions.exceptions import Unauthorized
 from user_auth.models import User
 from user_auth.settings import AUTH_KEY_TTL
@@ -57,7 +58,9 @@ def _no_user_with_key(key):
     """
     Returns true iff no user with the given key exists.
     """
-    return User.get(key=key) is None
+    user_exists = User.get(key=key) is None
+    log.log_info(f"User exists with key {key}: {user_exists}")
+    return user_exists
 
 
 def _key_expired(key):
@@ -65,4 +68,12 @@ def _key_expired(key):
     Returns true iff the key has expired.
     """
     user = User.get(key=key)
+    log.log_info(f"""
+        Checking if key {key} has expired ...
+        {now()=}
+        {user.issue_time=}
+        {(now() - user.issue_time)=}
+        {AUTH_KEY_TTL=}
+        {(now() - user.issue_time > AUTH_KEY_TTL)=}
+    """)
     return now() - user.issue_time > AUTH_KEY_TTL
