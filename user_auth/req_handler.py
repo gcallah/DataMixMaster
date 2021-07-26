@@ -14,7 +14,7 @@ PASSWORD = 'password'
 FIRST_NAME = 'first_name'
 LAST_NAME = 'last_name'
 
-AUTH_KEY = 'auth_key'
+AUTH_KEY = 'Auth-Key'
 
 
 def signup_req(request: Request):
