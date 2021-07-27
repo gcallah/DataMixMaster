@@ -1,5 +1,5 @@
 # Copyright © 2021 API MixMaster LLC. All rights reserved.
-
+import copy
 import os
 import pathlib
 import traceback
@@ -445,7 +445,8 @@ def test_label_right():
     Test that we can adjust which end of the interval will be serve to label
     the index.
     """
-    ds.TEST_DS_MONTHLY.shorter_time_to_longer('1Q', label='right')
+    dset = copy.deepcopy(ds.TEST_DS_MONTHLY)
+    dset.shorter_time_to_longer('1Q', label='right')
     assert '2020-03-31' in str(ds.TEST_DS_MONTHLY)
     assert '2020-06-30' in str(ds.TEST_DS_MONTHLY)
 
@@ -455,25 +456,31 @@ def test_label_left():
     Test that we can adjust which end of the interval will be serve to label
     the index.
     """
-    ds.TEST_DS_MONTHLY.shorter_time_to_longer('1Q', label='left')
-    assert '2019-12-31' in str(ds.TEST_DS_MONTHLY)
-    assert '2020-03-31' in str(ds.TEST_DS_MONTHLY)
+    dset = copy.deepcopy(ds.TEST_DS_MONTHLY)
+    dset.shorter_time_to_longer('1Q', label='left')
+    assert '2019-12-31' in str(dset)
+    assert '2020-03-31' in str(dset)
 
 
 def test_closed_right():
     """
     Test that we can adjust which end interval will be closed as we downsample.
     """
-    ds.TEST_DS_MONTHLY.shorter_time_to_longer('1Q', func=ds.SUM, closed='right')
-    assert True  # Can't tell what difference this setting makes!
+    dset = copy.deepcopy(ds.TEST_DS_MONTHLY)
+    dset.shorter_time_to_longer('1Q', func=ds.SUM, closed='right')
+    assert '2020-03-31' in str(dset)
+    assert '2020-06-30' in str(dset)
 
 
 def test_closed_left():
     """
     Test that we can adjust which end interval will be closed as we downsample.
     """
-    ds.TEST_DS_MONTHLY.shorter_time_to_longer('1Q', closed='left')
-    assert True  # Can't tell what difference this setting makes!
+    dset = copy.deepcopy(ds.TEST_DS_MONTHLY)
+    dset.shorter_time_to_longer('1Q', func=ds.SUM, closed='left')
+    assert '2020-03-31' in str(dset)
+    assert '2020-06-30' in str(dset)
+    assert '2020-09-30' in str(dset)
 
 
 @patch.object(DataSet, 'from_api_call')
