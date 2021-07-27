@@ -277,12 +277,15 @@ class DefaultColSpecs(AQLObject):
             return ds
         return join_cols(self.resample_all(ds, freq))
 
-    @classmethod
-    def resample_all(cls, ds: DataSet, freq: str) -> List[DataSet]:
+    @staticmethod
+    def resample_all(ds: DataSet, freq: str) -> List[DataSet]:
         """
         Resample all columns.
         """
-        return [cls.resample_one(ds, col_nm, freq) for col_nm in ds.data]
+        return [
+            DefaultColSpecs.resample_one(ds, col_nm, freq)
+            for col_nm in ds.data
+        ]
 
     @staticmethod
     def resample_one(ds: DataSet, col_nm, freq: str) -> DataSet:
@@ -297,7 +300,9 @@ class DefaultColSpecs(AQLObject):
 
 class DefTypeColTI(AQLObject):
     """
-    Holds a type for type-casting
+    Applies a default type-casting option.
+
+    ** IN DEVELOPMENT ** NOT CURRENTLY USED in AQL Programs **
     """
     def exec(self, **kwargs):
         """
