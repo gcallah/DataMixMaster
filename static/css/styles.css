@@ -408,6 +408,7 @@ span.frac > span {display: none;}
 
 .section{
     color: white !important;
+    text-decoration: none !important;
 }
 
 .logo{
