@@ -62,7 +62,7 @@ def rename_col(dset: ds.DataSet, old_nm: str, new_nm: str) -> ds.DataSet:
 def resample(dset: ds.DataSet,
              period: str,
              func: str = None,
-             origin: str = None,
+             origin: str = ds.DEF_ORIGIN,
              label: str = None,
              closed: str = None) -> ds.DataSet:
     """
@@ -70,18 +70,16 @@ def resample(dset: ds.DataSet,
     New DS
     """
     dset = _new_ds(dset)
-    diff = tfmt.freq_diff(tfmt.get_unit(ds.stype),
-                          tfmt.get_freq(ds.stype),
+    diff = tfmt.freq_diff(tfmt.get_unit(dset.stype),
+                          tfmt.get_freq(dset.stype),
                           tfmt.get_unit(period),
                           tfmt.get_freq(period))
-    print(diff)
-    '''
     if diff < 0:
-        ds = _downsample(ds, freq, func, origin, label, closed)
+        # customers requested more features for s2l
+        dset.shorter_time_to_longer(period, func, origin, label, closed)
     elif diff > 0:
-        ds = _upsample(ds, freq, func)
-    ds.stype = freq
-    '''
+        # than they have for l2s, thus fewer params here:
+        dset.longer_time_to_shorter(period, func)
     return dset
 
 

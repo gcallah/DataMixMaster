@@ -16,7 +16,7 @@ from source.join_cols import join_cols
 from source.join_rows import join_rows
 from source.reduce import reduce
 from source.transform import (
-    type_ds, resample, format_ds
+    type_ds, format_ds
 )
 
 import aql.new_ds_from_old as newds
@@ -289,9 +289,9 @@ class DefaultColSpecs(AQLObject):
         """
         Resample one column.
         """
-        return resample(
-            ds=newds.select_col(ds.copy(), col_nm),
-            freq=freq,
+        return newds.resample(
+            newds.select_col(ds.copy(), col_nm),
+            period=freq,
         )
 
 
@@ -379,11 +379,9 @@ class ResampleColTI(AQLDict):
         kwargs.copy()
         resample_params = super().exec(**kwargs)
         kwargs.update(resample_params)
-        ds = kwargs[DS]
-        # print(f"Apply resample {self.dct} to DataSet (name={ds.name}).")
-        return resample(
-            ds=ds,
-            freq=kwargs.get(FREQ),
+        return newds.resample(
+            kwargs[DS],
+            period=kwargs.get(FREQ),
             func=kwargs.get(FUNC),
             origin=kwargs.get(ORIGIN, DEF_ORIGIN),
             label=kwargs.get(LABEL),
@@ -399,7 +397,6 @@ class FormatColTI(AQLField):
         """
         Applies string format to a DataSet column.
         """
-        # print(f"Apply format {self.value} to DataSet")
         return format_ds(kwargs[DS], self.value)
 
 
