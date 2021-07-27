@@ -47,8 +47,7 @@ def test_get_common_pk_nm():
     """
     WEEK needs a number before it to be a valid stype.
     """
-    assert isinstance(ds.get_common_pk_nm(TIME_SERIES, f"1{WEEK}"),
-                                          str)
+    assert isinstance(ds.get_common_pk_nm(TIME_SERIES, f"1{WEEK}"), str)
 
 
 def test_col_str():
@@ -60,6 +59,7 @@ def test_col_str():
     assert 'float64' in col_str
     assert DATA_DESCR in col_str
     assert DEF_DATA_DESCR in col_str
+    assert ds.DOMAIN_TYPE in col_str
 
 
 def test_ds_str():

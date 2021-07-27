@@ -38,6 +38,7 @@ OUR_HDRS = 'our_hdrs'
 COLS = 'cols'
 DATA = 'data'
 COL_TYPE = 'type'
+DOMAIN_TYPE = 'domain_type'
 
 # Col fields
 FOOTNOTES = 'footnotes'
@@ -132,15 +133,19 @@ class Col(object):
     name: str
         The column's name.
     type_: str
-        The column's datatype.
+        The column's computer type. (e.g. 'float64', 'int64', 'obj', etc.)
+    domain_type: str
+        The column's domain type. (e.g. 'total', 'percent', 'dollar', etc.)
     footnotes: dict
     """
     def __init__(self,
                  name: str,
                  type_: str = None,
+                 domain_type: str = None,
                  footnotes: dict = None):
         self.name = name
         self.type_ = type_
+        self.domain_type = domain_type
         self.footnotes = footnotes if footnotes else dict()
 
     def __str__(self):
@@ -152,30 +157,35 @@ class Col(object):
     def __eq__(self, other):
         return all([self.name == other.name,
                     self.type_ == other.type_,
+                    self.domain_type == other.domain_type,
                     self.footnotes == other.footnotes])
 
     def __hash__(self):
         return hash(
             (self.name,
              self.type_ or "",
+             self.domain_type or "",
              str(self.footnotes) or "")
         )
 
     def to_json(self) -> dict:
         return {NAME: self.name,
                 COL_TYPE: self.type_,
+                DOMAIN_TYPE: self.domain_type,
                 FOOTNOTES: self.footnotes}
 
     @classmethod
     def from_json(cls, json_dict):
         return cls(name=json_dict.get(NAME),
                    type_=json_dict.get(COL_TYPE),
+                   domain_type=json_dict.get(DOMAIN_TYPE),
                    footnotes=json_dict.get(FOOTNOTES))
 
     def copy(self):
         return Col(
             name=self.name,
             type_=self.type_,
+            domain_type=self.domain_type,
             footnotes=self.footnotes.copy()
         )
 
