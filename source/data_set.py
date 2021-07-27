@@ -1,6 +1,9 @@
-# Copyright © 2020-2021 API MixMaster LLC. All rights reserved.
 """
-Defines the DataSet class.
+Copyright 2020-2021 API MixMaster LLC. All rights reserved.
+This file has the DataSet class and its auxilliaries.
+This is our fundamental class for representing the data
+we get from an API, as well as the new data sets we
+get from combining APIs.
 """
 import json
 import pathlib
@@ -14,18 +17,12 @@ import common.time_fmts as tfmt
 from source.api import call, URL
 from source.constants import (
     PANDAS_COL_AXIS,
-    DAY, END_MONTH, END_YEAR, GEOGRAPHIC,
-    POSTAL_CODE, AGE, BEG_MONTH, BEG_YEAR, QUARTER, WEEK
+    GEOGRAPHIC,
+    POSTAL_CODE, AGE,
 )
 from source.key.make import make_pk
 from source.add_cols import add_cols
 from source.response_parser import extract_df, ORIENTATION, DEF_ORIENTATION
-
-# display entire dataframe
-# pd.set_option('display.max_rows', None)
-# pd.set_option('display.max_columns', None)
-# pd.set_option('display.width', None)
-# pd.set_option('display.max_colwidth', None)
 
 # types of DataSets:
 TIME_SERIES = 'time series'  # being cut over from constants
@@ -60,21 +57,33 @@ DEF_DS_DESCR = 'Default Data Set'
 DEF_ORDER = ASC
 
 DATE = 'date'
+
 # pandas
+YEAR_BEGIN_OFFSET = pd.tseries.offsets.YearBegin(1)
 DATE_TIME_PD_TYPE = 'datetime64[ns]'
+FLOAT64 = 'float64'
+VALID_LABELS = ['right', 'left']
+VALID_CLOSED = ['right', 'left']
+
+# Sampling functions:
+FWD_FILL = 'ffill'  # forward fill!
+MEAN = 'mean'
+FIRST = 'first'
+SUM = 'sum'
+DEF_ORIGIN = 'start_day'
 
 #  a dict mapping (dtype, stype) to the standard API primary key name
 #   for that dtype and stype
 _TYPE_TO_PRIMARY_KEY = {
-    (TIME_SERIES, DAY): DATE,
-    (TIME_SERIES, WEEK): DATE,
-    (TIME_SERIES, BEG_MONTH): DATE,
-    (TIME_SERIES, END_MONTH): DATE,
-    (TIME_SERIES, QUARTER): DATE,
-    (TIME_SERIES, BEG_YEAR): DATE,
-    (TIME_SERIES, END_YEAR): DATE,
+    (TIME_SERIES, tfmt.DAY): DATE,
+    (TIME_SERIES, tfmt.WEEK): DATE,
+    (TIME_SERIES, tfmt.BEG_MONTH): DATE,
+    (TIME_SERIES, tfmt.END_MONTH): DATE,
+    (TIME_SERIES, tfmt.QUARTER): DATE,
+    (TIME_SERIES, tfmt.BEG_YEAR): DATE,
+    (TIME_SERIES, tfmt.END_YEAR): DATE,
     (GEOGRAPHIC, POSTAL_CODE): POSTAL_CODE,
-    (AGE, END_YEAR): AGE
+    (AGE, tfmt.END_YEAR): AGE
 }
 
 
@@ -126,7 +135,6 @@ class Col(object):
         The column's datatype.
     footnotes: dict
     """
-
     def __init__(self,
                  name: str,
                  type_: str = None,
@@ -203,7 +211,6 @@ class DataSet(object):
     order : str
         The intended sort order.
     """
-
     def __init__(self,
                  name: str,
                  descr: str,
@@ -228,6 +235,10 @@ class DataSet(object):
         self.order = order or DEF_ORDER
         self.data = df.sort_index(ascending=(self.order.lower() == ASC)) \
             if (df is not None) else None
+        self._FLOOR_METHODS = {
+            (TIME_SERIES, 'M'): self._floor_month,
+            (TIME_SERIES, 'Y'): self._floor_year
+        }
 
     def __contains__(self, col_nm):
         """
@@ -292,7 +303,7 @@ class DataSet(object):
     def from_api_call(cls, api_id: Union[str, int]):
         """
         Call an API and return a DataSet from the response.
-
+        The call to the API should NOT be in here!
         Parameters
         ----------
         api_id
@@ -526,6 +537,78 @@ class DataSet(object):
         df = self.data
         return df.equals(df.sort_index(ascending=is_ascend(order)))
 
+    def longer_time_to_shorter(self, freq: str, func: str = FWD_FILL):
+        """
+        Breakout data to fit a shorter time frame.
+        Right now, FWD_FILL is our only func!
+        """
+        if func is None or func == FWD_FILL:
+            # convert date index to period index in pandas:
+            self.data = self.data.to_period(freq=self.stype)
+            # because we need a period index to do this:
+            self.data = self.data.resample(freq).ffill()
+            # convert period index back to date index in pandas:
+            self.data.index = self.data.index.to_timestamp()
+            self.stype = freq
+
+    def shorter_time_to_longer(self,
+                               freq: str,
+                               func: str = MEAN,
+                               origin: str = DEF_ORIGIN,
+                               label: str = None,
+                               closed: str = None):
+        """
+        Combine data to fit a longer time frame.
+        """
+        if label is not None:
+            assert label in VALID_LABELS
+        if closed is not None:
+            assert closed in VALID_CLOSED
+        if not func:
+            func = MEAN
+
+        try:
+            self.data = self.data.astype(FLOAT64)
+        except ValueError:
+            print("Resampling with FIRST.")
+            self.data = self.data.resample(freq,
+                                           origin=DEF_ORIGIN).agg(FIRST)
+        else:
+            self.data = self.data.resample(
+                freq,
+                origin=origin,
+                label=label,
+                closed=closed
+            ).agg(func)
+        self.stype = freq
+        self._floor()
+
+    def get_time_unit(self):
+        return self.stype[tfmt.UNIT_LOC]
+
+    def _floor_month(self):
+        self.data.index = (self.data.index
+                           - pd.to_timedelta(self.data.index.day - 1,
+                                             unit='d'))
+
+    def _floor_year(self):
+        self.data.index = self.data.index - YEAR_BEGIN_OFFSET
+
+    def _floor(self):
+        """
+        This changes a dataset's start date to the beginning
+        of the new period. This might cause problems!
+
+        For instance, the day does not matter for a Monthly dataset.
+        But Pandas requires the year, month, and day to be specified.
+        So for ease of joining two DataSets after transformation,
+        we pick the first date we can without changing the important
+        date parts. For example, if '2020-01-21' is in the index,
+        it will be normalized to `2020-01-01'.
+        """
+        if (self.dtype, self.get_time_unit()) in self._FLOOR_METHODS:
+            self.FLOOR_METHODS[(self.dtype, self.get_time_unit())]()
+
 
 DROP_COLS = 'drop_cols'
 RENAME_COLS = 'rename_cols'
@@ -560,6 +643,10 @@ TEST_DF2 = pd.DataFrame(columns=[TEST_COL_NM],
                         data=[3, 2],
                         index=pd.date_range('2020-01-01',
                                             periods=2, freq='1M'))
+TEST_DF3 = pd.DataFrame(columns=[TEST_COL_NM],
+                        data=[24, 20, 16, 8, 4, 0],
+                        index=pd.date_range('2020-01-01',
+                                            periods=6, freq='1M'))
 
 TEST_DS1 = DataSet(name="test ds 1",
                    descr="test",
@@ -577,6 +664,14 @@ TEST_DS2 = DataSet(name="test ds 2",
                              type_='float64',
                              footnotes=dict())],
                    df=TEST_DF2)
+TEST_DS_MONTHLY = DataSet(name="test ds monthly",
+                          descr="test",
+                          dtype=TIME_SERIES,
+                          stype='1M',
+                          cols=[Col(name=TEST_COL_NM,
+                                    type_='float64',
+                                    footnotes=dict())],
+                          df=TEST_DF3)
 
 
 def from_csv_file(file_path: typing.Union[str, pathlib.Path]) -> DataSet:

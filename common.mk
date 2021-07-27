@@ -20,6 +20,7 @@ export PYLINT = flake8
 export PYLINTFLAGS = --exclude=__main__.py
 PYTHONFILES = $(shell ls *.py)
 PYLINTFLAGS = --max-returns-amount=4 --max-parameters-amount=12 --max-function-length=40
+PYTESTFLAGS = --verbose --cov-config=.coveragerc --tb=short
 
 FORCE:
 
@@ -31,7 +32,7 @@ lint: $(patsubst %.py,%.pylint,$(PYTHONFILES))
 	$(PYLINT) $(PYLINTFLAGS) $*.py
 
 pytests: FORCE
-	pytest --verbose --cov-config=.coveragerc --cov=$(PKG)
+	pytest $(PYTESTFLAGS) --cov=$(PKG)
 
 # test a python file:
 %.py: FORCE
