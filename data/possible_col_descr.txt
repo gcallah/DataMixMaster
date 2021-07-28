@@ -1,0 +1,5 @@
+"cols": {"value": {"drop": true},
+         "whiskey": {"rename": "Uisge Breatha"}
+		 "gin": {"domain type": "total"}
+         "vodka": {"rename": "potato vodka", "domain type": "total"}
+		 }

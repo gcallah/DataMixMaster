@@ -600,12 +600,21 @@ class DataSet(object):
     def get_time_unit(self):
         return self.stype[tfmt.UNIT_LOC]
 
+    def get_time_freq(self):
+        return self.stype[tfmt.FREQ_LOC]
+
     def _floor_month(self):
+        """
+        Adjust index dates back to the first of the month.
+        """
         self.data.index = (self.data.index
                            - pd.to_timedelta(self.data.index.day - 1,
                                              unit='d'))
 
     def _floor_year(self):
+        """
+        Adjust index dates back to the first of the year.
+        """
         self.data.index = self.data.index - YEAR_BEGIN_OFFSET
 
     def _floor(self):
@@ -723,6 +732,14 @@ TEST_DF3 = pd.DataFrame(columns=[TEST_COL_NM],
                         data=[24, 20, 16, 8, 4, 0],
                         index=pd.date_range('2020-01-01',
                                             periods=6, freq='1M'))
+TEST_DF1M = pd.DataFrame(columns=[TEST_COL_NM],
+                         data=[24],
+                         index=pd.date_range('2020-02-15',
+                                             periods=1, freq='1M'))
+TEST_DF1Y = pd.DataFrame(columns=[TEST_COL_NM],
+                         data=[24],
+                         index=pd.date_range('2020-03-15',
+                                             periods=1, freq='1Y'))
 
 TEST_DS1 = DataSet(name="test ds 1",
                    descr="test",
@@ -748,6 +765,22 @@ TEST_DS_MONTHLY = DataSet(name="test ds monthly",
                                     type_='float64',
                                     footnotes=dict())],
                           df=TEST_DF3)
+TEST_DS_1MON = DataSet(name="test ds 1 month",
+                       descr="test",
+                       dtype=TIME_SERIES,
+                       stype='1M',
+                       cols=[Col(name=TEST_COL_NM,
+                                 type_='float64',
+                                 footnotes=dict())],
+                       df=TEST_DF1M)
+TEST_DS_1YR = DataSet(name="test ds 1 year",
+                      descr="test",
+                      dtype=TIME_SERIES,
+                      stype='1Y',
+                      cols=[Col(name=TEST_COL_NM,
+                                type_='float64',
+                                footnotes=dict())],
+                      df=TEST_DF1Y)
 
 
 def from_csv_file(file_path: typing.Union[str, pathlib.Path]) -> DataSet:
