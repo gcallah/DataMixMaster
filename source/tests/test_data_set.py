@@ -12,6 +12,7 @@ from unittest.mock import patch
 import pandas as pd
 import pathlib
 import numpy as np
+import pytest
 
 import source.data_set as ds
 
@@ -493,6 +494,29 @@ def test_col_domain_types(call):
         DATA_PATH: ['observations'],
         DATA_KIND: VALUE,
 
+    }
+    resp = custom_resp(json_resp=ds.TEST_RESP_JSON)
+    call.return_value = api, resp
+    dset = DataSet.from_api_call(NON_EXISTENT_API)
+    assert dset.get_col(ds.TEST_COL_NM).domain_type == ds.TOTAL
+
+
+@pytest.mark.skip("Test under development")
+@patch('source.data_set.call')
+def test_reading_cols_from_apis_db(call):
+    api = {
+        ds.API_COLS: {
+            ds.TEST_COL_NM: {
+                ds.API_RENAME: 'new_column',
+                ds.DOMAIN_TYPE: ds.TOTAL
+            },
+        },
+        DTYPE: TIME_SERIES,
+        STYPE: '1M',
+        COL_HDR_PATH: ['observations'],
+        COL_HDR_KIND: KEY,
+        DATA_PATH: ['observations'],
+        DATA_KIND: VALUE,
     }
     resp = custom_resp(json_resp=ds.TEST_RESP_JSON)
     call.return_value = api, resp

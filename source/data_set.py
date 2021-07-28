@@ -40,6 +40,8 @@ DATA = 'data'
 COL_TYPE = 'type'
 
 # API Fields
+API_COLS = 'cols'
+API_RENAME = 'rename'
 COL_DOMAIN_TYPES = 'col_domain_types'
 
 # domain types
@@ -332,9 +334,13 @@ class DataSet(object):
         """
         api, resp = call(api_id)
         df = extract_df(api_id, api, resp)
-        df = add_cols(api, df)
-        df = _drop_cols(api, df)
-        df = _rename_cols(api, df)
+        if api.get(API_COLS):
+            pass
+        else:
+            df = add_cols(api, df)
+            df = _drop_cols(api, df)
+            df = _rename_cols(api, df)
+            cols = _cols_from_api_call(api, df)
         df = make_pk(api, df)
         return cls(api.get(NAME),
                    api.get(DESCR),
@@ -347,7 +353,7 @@ class DataSet(object):
                    # we translate that to a normal python dict here. Keys
                    # are lower-cased.
                    api_resp_hdrs=dict(resp.headers.lower_items()),
-                   cols=_cols_from_api_call(api, df),
+                   cols=cols,
                    df=df,
                    orientation=api.get(ORIENTATION))
 
