@@ -617,7 +617,7 @@ class DataSet(object):
         it will be normalized to `2020-01-01'.
         """
         if (self.dtype, self.get_time_unit()) in self._FLOOR_METHODS:
-            self.FLOOR_METHODS[(self.dtype, self.get_time_unit())]()
+            self._FLOOR_METHODS[(self.dtype, self.get_time_unit())]()
 
 
 DROP_COLS = 'drop_cols'
