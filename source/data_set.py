@@ -38,12 +38,15 @@ OUR_HDRS = 'our_hdrs'
 COLS = 'cols'
 DATA = 'data'
 COL_TYPE = 'type'
-DOMAIN_TYPE = 'domain_type'
+
+# API Fields
+COL_DOMAIN_TYPES = 'col_domain_types'
 
 # domain types
 TOTAL = 'total'
 
 # Col fields
+DOMAIN_TYPE = 'domain_type'
 FOOTNOTES = 'footnotes'
 SOURCE = 'source'
 LINK = 'link'
@@ -333,11 +336,6 @@ class DataSet(object):
         df = _drop_cols(api, df)
         df = _rename_cols(api, df)
         df = make_pk(api, df)
-        col_nms = list(df) if df is not None else None
-        footnotes = {SOURCE: api.get(SOURCE) or api.get(DESCR),
-                     LINK: api.get(LINK) or api.get(URL),
-                     DATA_DESCR: api.get(DATA_DESCR, DEF_DATA_DESCR)}
-        cols = [Col(name=col_nm, footnotes=footnotes) for col_nm in col_nms]
         return cls(api.get(NAME),
                    api.get(DESCR),
                    tag=str(api_id),
@@ -349,7 +347,7 @@ class DataSet(object):
                    # we translate that to a normal python dict here. Keys
                    # are lower-cased.
                    api_resp_hdrs=dict(resp.headers.lower_items()),
-                   cols=cols,
+                   cols=_cols_from_api_call(api, df),
                    df=df,
                    orientation=api.get(ORIENTATION))
 
@@ -620,6 +618,24 @@ class DataSet(object):
             self._FLOOR_METHODS[(self.dtype, self.get_time_unit())]()
 
 
+def _cols_from_api_call(api: dict, df: pd.DataFrame):
+    col_nms = list(df) if df is not None else None
+    footnotes = {SOURCE: api.get(SOURCE) or api.get(DESCR),
+                 LINK: api.get(LINK) or api.get(URL),
+                 DATA_DESCR: api.get(DATA_DESCR, DEF_DATA_DESCR)}
+    col_domain_types = api.get(COL_DOMAIN_TYPES, {})
+    return [
+        Col(
+            name=col_nm,
+            domain_type=col_domain_types.get(col_nm),
+            footnotes=footnotes
+        )
+        for col_nm in col_nms
+    ]
+
+
+# maps domain types to the default method used to transform
+# a dataset from a shorter time to a longer one.
 DOMAIN_TYPE_TO_STTL_METHOD = {
     TOTAL: SUM,
     None: MEAN
@@ -681,6 +697,16 @@ def _rename_cols(api: dict, df: pd.DataFrame) -> pd.DataFrame:
 # to make it east for other modules to create a DataSet for
 # testing, we are going to build some scaffolding here:
 TEST_COL_NM = 'a'
+TEST_RESP_JSON = {
+    "observations": [
+        {"date": "2020-01-01",
+         TEST_COL_NM: 1,
+         },
+        {"date": "2020-02-01",
+         TEST_COL_NM: 2,
+         }
+    ]
+}
 TEST_DF1 = pd.DataFrame(columns=[TEST_COL_NM],
                         data=[1, 2],
                         index=pd.date_range('2020-01-01',
