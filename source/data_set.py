@@ -574,22 +574,19 @@ class DataSet(object):
             assert label in VALID_LABELS
         if closed is not None:
             assert closed in VALID_CLOSED
-        if not func:
-            func = MEAN
 
-        try:
-            self.data = self.data.astype(FLOAT64)
-        except ValueError:
-            print("Resampling with FIRST.")
-            self.data = self.data.resample(freq,
-                                           origin=DEF_ORIGIN).agg(FIRST)
-        else:
-            self.data = self.data.resample(
+        self.data = pd.concat([
+            _sttl_col(
+                self.get_col(col_nm),
+                self.data[col_nm],
                 freq,
-                origin=origin,
-                label=label,
-                closed=closed
-            ).agg(func)
+                func,
+                origin,
+                label,
+                closed
+            )
+            for col_nm in self.data
+        ], axis=PANDAS_COL_AXIS)
         self.stype = freq
         self._floor()
 
@@ -618,6 +615,34 @@ class DataSet(object):
         """
         if (self.dtype, self.get_time_unit()) in self._FLOOR_METHODS:
             self._FLOOR_METHODS[(self.dtype, self.get_time_unit())]()
+
+
+def _sttl_col(col: Col,
+              series: pd.Series,
+              freq: str,
+              func: str = MEAN,
+              origin: str = DEF_ORIGIN,
+              label: str = None,
+              closed: str = None):
+    """
+    Convert column from shorter to longer period column.
+    """
+    if not func:
+        func = MEAN
+    try:
+        series = series.astype(FLOAT64)
+        col.type_ = FLOAT64
+    except ValueError:
+        series = series.resample(freq,
+                                 origin=DEF_ORIGIN).agg(FIRST)
+    else:
+        series = series.resample(
+            freq,
+            origin=origin,
+            label=label,
+            closed=closed
+        ).agg(func)
+    return series
 
 
 DROP_COLS = 'drop_cols'
