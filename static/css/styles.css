@@ -10,12 +10,11 @@ body {
 
 a:link {
     color: rgb(17,15,57);
-    text-decoration: none;
+    text-decoration: underline;
 }
 
 a:visited {
     color: rgb(17,15,57);
-    text-decoration: none;
 }
 
 a:active {
@@ -52,14 +51,16 @@ td {
 
 table a {
     color: rgb(17,15,57);
+    text-decoration: none;
 }
 
 table a:link {
     color: rgb(242,242,242);
+    text-decoration: none;
 }
 
 table a:visited {
-    color: rgb(17,15,57);
+    color: rgb(242,242,242);
 }
 
 p {
@@ -370,7 +371,11 @@ span.frac > span {display: none;}
   border: 1px solid;
 }
 
-.download a {margin: .4em 2.5em .4em 2.5em;}
+.download_link:link {
+    margin: .4em 2.5em .4em 2.5em;
+    text-decoration: none;
+}
+
 .download:hover {
     background-color: rgb(224,102,85);
     color: rgb(242,242,242);
@@ -403,6 +408,7 @@ span.frac > span {display: none;}
 
 .section{
     color: white !important;
+    text-decoration: none !important;
 }
 
 .logo{

@@ -7,6 +7,7 @@ File contains classes AQL program.
 import sys
 from typing import List
 
+import source.transform as trans
 from exceptions.exceptions import BadQueryError
 from common.log import log_info
 
@@ -15,9 +16,7 @@ from source.join_cols import join_cols
 from source.join_rows import join_rows
 from source.reduce import reduce
 from source.transform import (
-    type_ds,
-    resample, format_ds, filter_start, post_filter,
-    orient, sort
+    type_ds, format_ds
 )
 
 import aql.new_ds_from_old as newds
@@ -27,6 +26,7 @@ DSS = 'DataSets'
 DEF_ORIGIN = 'start_day'
 TAB_STOP = 4
 DEF_COL_SPECS_NM = "def_column_specs"
+DEF_COL_TYPE_TI_NM = "def_column_type_TI"
 
 
 class AQLObject:
@@ -105,7 +105,7 @@ class OrderedAQLDict(AQLDict):
 
 class AQLField(AQLObject):
     """
-    Holds a key-value pair. "name" is the key. "value" is the value
+    Holds a key-value pair. "name" is the key.
     """
     def __init__(self, name, value):
         super().__init__(name)
@@ -277,22 +277,39 @@ class DefaultColSpecs(AQLObject):
             return ds
         return join_cols(self.resample_all(ds, freq))
 
-    @classmethod
-    def resample_all(cls, ds: DataSet, freq: str) -> List[DataSet]:
+    @staticmethod
+    def resample_all(ds: DataSet, freq: str) -> List[DataSet]:
         """
         Resample all columns.
         """
-        return [cls.resample_one(ds, col_nm, freq) for col_nm in ds.data]
+        return [
+            DefaultColSpecs.resample_one(ds, col_nm, freq)
+            for col_nm in ds.data
+        ]
 
     @staticmethod
     def resample_one(ds: DataSet, col_nm, freq: str) -> DataSet:
         """
         Resample one column.
         """
-        return resample(
-            ds=newds.select_col(ds.copy(), col_nm),
-            freq=freq,
+        return newds.resample(
+            newds.select_col(ds.copy(), col_nm),
+            period=freq,
         )
+
+
+class DefTypeColTI(AQLObject):
+    """
+    Applies a default type-casting option.
+
+    ** IN DEVELOPMENT ** NOT CURRENTLY USED in AQL Programs **
+    """
+    def exec(self, **kwargs):
+        """
+        Type-casts a DataSet column.
+        """
+        # print(f"Type-cast to {trans.DEF_DOWNSAMPLE_TYPE=}")
+        return type_ds(kwargs[DS], trans.DEF_DOWNSAMPLE_TYPE)
 
 
 class AQLColSpecs(AQLList):
@@ -367,11 +384,9 @@ class ResampleColTI(AQLDict):
         kwargs.copy()
         resample_params = super().exec(**kwargs)
         kwargs.update(resample_params)
-        ds = kwargs[DS]
-        # print(f"Apply resample {self.dct} to DataSet (name={ds.name}).")
-        return resample(
-            ds=ds,
-            freq=kwargs.get(FREQ),
+        return newds.resample(
+            kwargs[DS],
+            period=kwargs.get(FREQ),
             func=kwargs.get(FUNC),
             origin=kwargs.get(ORIGIN, DEF_ORIGIN),
             label=kwargs.get(LABEL),
@@ -387,7 +402,6 @@ class FormatColTI(AQLField):
         """
         Applies string format to a DataSet column.
         """
-        # print(f"Apply format {self.value} to DataSet")
         return format_ds(kwargs[DS], self.value)
 
 
@@ -472,7 +486,6 @@ class AQLTitle(AQLField):
         """
         Gives the DataSet a new title.
         """
-        # print(f"Changing result DataSet name from {ds.name} to {self.value}")
         return kwargs[DS].set_title(self.value)
 
 
@@ -484,9 +497,8 @@ class AQLOrient(AQLField):
         """
         Gives the DataSet a new title.
         """
-        # print(f"Changing DataSet orientation
-        # from {ds.orientation} to {self.value}")
-        return orient(kwargs[DS], self.value)
+        kwargs[DS].orient(self.value)
+        return kwargs[DS]
 
 
 class AQLSort(AQLField):
@@ -497,7 +509,7 @@ class AQLSort(AQLField):
         """
         Returns a sorted DataSet.
         """
-        return sort(kwargs[DS], self.value)
+        return newds.sort(kwargs[DS], self.value)
 
 
 class AQLStart(AQLField):
@@ -508,9 +520,7 @@ class AQLStart(AQLField):
         """
         Filters out rows before the start datetime.
         """
-        ds = kwargs[DS]
-        # print(f"Filtering for start datetime of {self.value}")
-        return filter_start(ds, self.value)
+        return kwargs[DS].filter_start(self.value)
 
 
 class AQLFilter(AQLField):
@@ -519,11 +529,10 @@ class AQLFilter(AQLField):
     """
     def exec(self, **kwargs):
         """
-        Filter's the DataSet's according to the filter kind.
+        Filters the DataSet with the filter passed
+        in AQLField.
         """
-        ds = kwargs[DS]
-        # print(f"Filtering out rows using filter kind = {self.value}")
-        return post_filter(ds, self.value)
+        return newds.post_filter(kwargs[DS], self.value)
 
 
 def main():

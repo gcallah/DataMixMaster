@@ -7,8 +7,11 @@ from typing import Tuple
 
 import numpy as np
 import pandas as pd
+import source.data_set as ds
 
-from source.constants import TIME_SERIES, GEOGRAPHIC, AGE, QUARTER, END_MONTH
+from source.constants import (
+    TIME_SERIES, GEOGRAPHIC, AGE, QUARTER, END_MONTH,
+)
 
 
 class PKDiscover:
@@ -107,7 +110,7 @@ class PKDiscover:
         near 10.
         """
         try:
-            casted_series = series.astype('datetime64[ns]')
+            casted_series = series.astype(ds.DATE_TIME_PD_TYPE)
         except (ValueError, TypeError):
             # can't convert; therefore column probably isn't the primary key
             return None

@@ -1,14 +1,18 @@
 # Copyright © 2021 API MixMaster LLC. All rights reserved.
-
+import copy
 import os
+import pathlib
 import traceback
 import warnings
-from pathlib import Path
 from unittest.mock import patch
 
 import numpy as np
 import pandas as pd
 import pytest
+
+import source.data_set as ds
+import aql.parse as prs
+import aql.obj as obj
 
 from aql.obj import AQLSourceID
 from aql.parse import parse_aql, ID
@@ -19,8 +23,9 @@ from source.response_parser import HORIZONTAL, VERTICAL
 from source.tests.decorators import force_external_calls
 
 AQL_DIR = os.getenv("AQL_DIR", default="aql")
+TEST_DATA_DIR = pathlib.Path(os.getenv('TEST_DATA_DIR', '../test_data'))
 SAMPLES_DIR = "yaml_samples"
-
+DS_MIX_STR_INT_CSV = 'ds_mix_str_int.csv'
 
 @patch.object(DataSet, 'from_api_call')
 def test_default_column_specs_downsample(from_api_call):
@@ -59,6 +64,15 @@ def test_default_column_specs_downsample(from_api_call):
     correct_df = pd.DataFrame(data=correct_data,
                               index=correct_index)
     assert ds.data.equals(correct_df)
+
+
+def test_default_column_typing_mixed_str_int():
+    dset = ds.from_csv_file(TEST_DATA_DIR / DS_MIX_STR_INT_CSV)
+    n_rows = len(dset)
+    exec_kwargs = {obj.DS: dset}
+    dset = obj.DefTypeColTI(name='test').exec(**exec_kwargs)
+    assert len(dset) < n_rows
+    assert len(dset) > 0
 
 
 @patch.object(DataSet, 'from_api_call')
@@ -215,55 +229,28 @@ def test_reorient(from_api_call):
     assert ds.orientation == VERTICAL
 
 
-@patch.object(DataSet, 'from_api_call')
-def test_sort(from_api_call):
+def test_sort_desc():
     """
-    Test that we can sort a DataSet.
+    Test that we can sort a DataSet in descending order.
+    We will first put it in ascending order.
     """
-    index = pd.date_range(start='1/1/2020', periods=3, freq='1M')
-    data = [[1, 2, 3],
-            [11, 22, 33],
-            [111, 222, 333]]
-    col_nms = ['a', 'b', 'c']
-    df = pd.DataFrame(data=data,
-                      index=index,
-                      columns=col_nms)
-    ds = DataSet(
-        name="test ds",
-        descr="test ds",
-        dtype=TIME_SERIES,
-        stype="1M",
-        df=df,
-        cols=[Col(nm) for nm in col_nms]
-    )
-    from_api_call.return_value = ds
-    yaml_text = f"""
-    queries:
-      - id: 987654321
+    asorter = obj.AQLSort(prs.SORT, ds.ASC)
+    new_ds = asorter.exec(**{obj.DS: ds.TEST_DS1})
+    dsorter = obj.AQLSort(prs.SORT, ds.DESC)
+    new_ds = dsorter.exec(**{obj.DS: new_ds})
+    assert new_ds.is_sorted(order=ds.DESC)
 
-    post-join:
-      sort: {DESC}
+
+def test_sort_asc():
     """
-    ds = parse_aql(yaml_text).exec()
-    correct_index = pd.date_range(start='1/1/2020', periods=3, freq='1M')
-    correct_data = [[1, 2, 3],
-            [11, 22, 33],
-            [111, 222, 333]]
-    correct_col_nms = ['a', 'b', 'c']
-    correct_df = pd.DataFrame(data=correct_data,
-                              index=correct_index,
-                              columns=correct_col_nms
-                              ).sort_index(ascending=False)
-    correct_ds = DataSet(
-        name="test ds",
-        descr="test ds",
-        dtype=TIME_SERIES,
-        stype="1M",
-        df=correct_df,
-        cols=[Col(nm) for nm in correct_col_nms],
-        order=DESC
-    )
-    assert ds == correct_ds
+    Test that we can sort a DataSet in ascending order.
+    We will first put it in descending order.
+    """
+    dsorter = obj.AQLSort(prs.SORT, ds.DESC)
+    new_ds = dsorter.exec(**{obj.DS: ds.TEST_DS1})
+    asorter = obj.AQLSort(prs.SORT, ds.ASC)
+    new_ds = asorter.exec(**{obj.DS: new_ds})
+    assert new_ds.is_sorted(order=ds.ASC)
 
 
 @patch.object(DataSet, 'from_api_call')
@@ -445,103 +432,55 @@ def test_col_formats(from_api_call):
     assert ds.data.equals(correct_df)
 
 
-@patch.object(DataSet, 'from_api_call')
-def test_rename_columns(from_api_call):
+def test_rename_columns():
     """
     OK, this test was way too complicated! It needs to be reduced to
-    5 or 10 lines.
+    5 or fewer lines.
     """
     assert True
 
 
-@patch.object(DataSet, 'from_api_call')
-def test_downsample_label(from_api_call):
+def test_label_right():
     """
     Test that we can adjust which end of the interval will be serve to label
     the index.
     """
-    index = pd.date_range(start='1/1/2020', periods=15, freq='1D')
-    index.name = get_common_pk_nm(TIME_SERIES, '1D')
-    data = [1, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 3]
-    df = pd.DataFrame(index=index,
-                      data=data,
-                      columns=['a'])
-    cols = [
-        Col(name='a')
-    ]
-    ds = DataSet(name='test',
-                 descr='test transform from monthly to yearly',
-                 dtype=TIME_SERIES,
-                 stype='1D',
-                 cols=cols,
-                 df=df)
-    from_api_call.return_value = ds
-    yaml_text = """
-    before-queries:
-      freq: 7D
+    dset = copy.deepcopy(ds.TEST_DS_MONTHLY)
+    dset.shorter_time_to_longer('1Q', label='right')
+    assert '2020-03-31' in str(ds.TEST_DS_MONTHLY)
+    assert '2020-06-30' in str(ds.TEST_DS_MONTHLY)
 
-    queries:
-      - id: 987654321
-        cols:
-          - name: a
-            type: Int64
-            resample:
-              func: sum
-              label: right
-              closed: right
+
+def test_label_left():
     """
-    ds = parse_aql(yaml_text).exec()
-    index = pd.date_range(start='01/01/2020', periods=3, freq='7D')
-    data = [1, 2, 3]
-    correct_df = pd.DataFrame(index=index,
-                              data=data,
-                              columns=['a'],
-                              dtype='Int64')
-    assert ds.data.equals(correct_df)
+    Test that we can adjust which end of the interval will be serve to label
+    the index.
+    """
+    dset = copy.deepcopy(ds.TEST_DS_MONTHLY)
+    dset.shorter_time_to_longer('1Q', label='left')
+    assert '2019-12-31' in str(dset)
+    assert '2020-03-31' in str(dset)
 
 
-@patch.object(DataSet, 'from_api_call')
-def test_downsample_closure(from_api_call):
+def test_closed_right():
     """
     Test that we can adjust which end interval will be closed as we downsample.
     """
-    index = pd.date_range(start='1/1/2020', periods=15, freq='1D')
-    index.name = get_common_pk_nm(TIME_SERIES, '1D')
-    data = [1, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 3]
-    df = pd.DataFrame(index=index,
-                      data=data,
-                      columns=['a'])
-    cols = [
-        Col(name='a')
-    ]
-    ds = DataSet(name='test',
-                 descr='test transform from monthly to yearly',
-                 dtype=TIME_SERIES,
-                 stype='1D',
-                 cols=cols,
-                 df=df)
-    from_api_call.return_value = ds
-    yaml_text = """
-    before-queries:
-      freq: 7D
-    
-    queries:
-      - id: 987654321
-        cols:
-          - name: a
-            type: Int64
-            resample:
-              func: sum
-              closed: right
+    dset = copy.deepcopy(ds.TEST_DS_MONTHLY)
+    dset.shorter_time_to_longer('1Q', func=ds.SUM, closed='right')
+    assert '2020-03-31' in str(dset)
+    assert '2020-06-30' in str(dset)
+
+
+def test_closed_left():
     """
-    ds = parse_aql(yaml_text).exec()
-    index = pd.date_range(start='12/25/2019', periods=3, freq='7D')
-    data = [1, 2, 3]
-    correct_df = pd.DataFrame(index=index,
-                              data=data,
-                              columns=['a'],
-                              dtype='Int64')
-    assert ds.data.equals(correct_df)
+    Test that we can adjust which end interval will be closed as we downsample.
+    """
+    dset = copy.deepcopy(ds.TEST_DS_MONTHLY)
+    dset.shorter_time_to_longer('1Q', func=ds.SUM, closed='left')
+    assert '2020-03-31' in str(dset)
+    assert '2020-06-30' in str(dset)
+    assert '2020-09-30' in str(dset)
 
 
 @patch.object(DataSet, 'from_api_call')
@@ -878,7 +817,7 @@ def test_yaml_samples(client):
     """
     Parse and execute yaml sample files. Warn about any that fail.
     """
-    dir_path = Path(AQL_DIR) / SAMPLES_DIR
+    dir_path = pathlib.Path(AQL_DIR) / SAMPLES_DIR
     for file in dir_path.glob('*.yaml'):
         aql_prog = parse_aql(file.read_text())
         # TODO: warn if external call fails, fail when our internal logic

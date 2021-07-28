@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 
-# Copyright © 2021 API MixMaster LLC. All rights reserved.
+# Copyright 2021 API MixMaster LLC. All rights reserved.
 """
 Module for parsing an AQL string into an AQL Program.
 """
@@ -9,6 +9,8 @@ import sys
 from typing import Union, List
 
 import yaml
+
+import source.data_set as ds
 
 from common.log import log_info
 from aql.obj import (
@@ -50,11 +52,16 @@ def parse_orient(instr: str) -> AQLOrient:
     return AQLOrient(ORIENT, instr)
 
 
+VALID_SORTS = [ds.ASC, ds.DESC]
+
+
 def parse_sort(instr: str) -> AQLSort:
     """
-
+    `instr` must be in VALID_SORTS
     """
-    return AQLSort(SORT, instr.lower())
+    lower_instr = instr.lower()
+    assert lower_instr in VALID_SORTS
+    return AQLSort(SORT, lower_instr)
 
 
 ROW_JOIN = 'row_join'

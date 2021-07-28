@@ -4,6 +4,14 @@ import source.data_set as ds
 NEW_COL_NM = "q"
 
 
+def test_new_ds():
+    """
+    Test copying a dataset makes a true duplicate.
+    """
+    new_dset = newds._new_ds(ds.TEST_DS1)
+    assert new_dset == ds.TEST_DS1
+
+
 def test_select_rows():
     """
     Test whether are select rows func returns a subset of the original.
@@ -15,5 +23,8 @@ def test_select_rows():
 
 
 def test_rename_col():
+    """
+    Test renaming a column.
+    """
     new_dset = newds.rename_col(ds.TEST_DS1, ds.TEST_COL_NM, NEW_COL_NM)
     assert NEW_COL_NM in new_dset

@@ -1,29 +1,28 @@
-# Copyright © 2020-2021 API MixMaster LLC. All rights reserved.
 """
-Defines the DataSet class.
+Copyright 2020-2021 API MixMaster LLC. All rights reserved.
+This file has the DataSet class and its auxilliaries.
+This is our fundamental class for representing the data
+we get from an API, as well as the new data sets we
+get from combining APIs.
 """
 import json
+import pathlib
 from typing import List, Union, Optional
 
 import pandas as pd
+import typing
 
 import common.time_fmts as tfmt
 
 from source.api import call, URL
 from source.constants import (
     PANDAS_COL_AXIS,
-    DAY, END_MONTH, END_YEAR, GEOGRAPHIC,
-    POSTAL_CODE, AGE, BEG_MONTH, BEG_YEAR, QUARTER, WEEK
+    GEOGRAPHIC,
+    POSTAL_CODE, AGE,
 )
 from source.key.make import make_pk
 from source.add_cols import add_cols
 from source.response_parser import extract_df, ORIENTATION, DEF_ORIENTATION
-
-# display entire dataframe
-# pd.set_option('display.max_rows', None)
-# pd.set_option('display.max_columns', None)
-# pd.set_option('display.width', None)
-# pd.set_option('display.max_colwidth', None)
 
 # types of DataSets:
 TIME_SERIES = 'time series'  # being cut over from constants
@@ -39,6 +38,7 @@ OUR_HDRS = 'our_hdrs'
 COLS = 'cols'
 DATA = 'data'
 COL_TYPE = 'type'
+DOMAIN_TYPE = 'domain_type'
 
 # Col fields
 FOOTNOTES = 'footnotes'
@@ -59,19 +59,37 @@ DEF_ORDER = ASC
 
 DATE = 'date'
 
+# pandas
+YEAR_BEGIN_OFFSET = pd.tseries.offsets.YearBegin(1)
+DATE_TIME_PD_TYPE = 'datetime64[ns]'
+FLOAT64 = 'float64'
+VALID_LABELS = ['right', 'left']
+VALID_CLOSED = ['right', 'left']
+
+# Sampling functions:
+FWD_FILL = 'ffill'  # forward fill!
+MEAN = 'mean'
+FIRST = 'first'
+SUM = 'sum'
+DEF_ORIGIN = 'start_day'
+
 #  a dict mapping (dtype, stype) to the standard API primary key name
 #   for that dtype and stype
 _TYPE_TO_PRIMARY_KEY = {
-    (TIME_SERIES, DAY): DATE,
-    (TIME_SERIES, WEEK): DATE,
-    (TIME_SERIES, BEG_MONTH): DATE,
-    (TIME_SERIES, END_MONTH): DATE,
-    (TIME_SERIES, QUARTER): DATE,
-    (TIME_SERIES, BEG_YEAR): DATE,
-    (TIME_SERIES, END_YEAR): DATE,
+    (TIME_SERIES, tfmt.DAY): DATE,
+    (TIME_SERIES, tfmt.WEEK): DATE,
+    (TIME_SERIES, tfmt.BEG_MONTH): DATE,
+    (TIME_SERIES, tfmt.END_MONTH): DATE,
+    (TIME_SERIES, tfmt.QUARTER): DATE,
+    (TIME_SERIES, tfmt.BEG_YEAR): DATE,
+    (TIME_SERIES, tfmt.END_YEAR): DATE,
     (GEOGRAPHIC, POSTAL_CODE): POSTAL_CODE,
-    (AGE, END_YEAR): AGE
+    (AGE, tfmt.END_YEAR): AGE
 }
+
+
+def is_ascend(order):
+    return order.lower() == ASC
 
 
 def get_common_pk_nm(dtype: str, stype: str) -> str:
@@ -115,16 +133,19 @@ class Col(object):
     name: str
         The column's name.
     type_: str
-        The column's datatype.
+        The column's computer type. (e.g. 'float64', 'int64', 'obj', etc.)
+    domain_type: str
+        The column's domain type. (e.g. 'total', 'percent', 'dollar', etc.)
     footnotes: dict
     """
-
     def __init__(self,
                  name: str,
                  type_: str = None,
+                 domain_type: str = None,
                  footnotes: dict = None):
         self.name = name
         self.type_ = type_
+        self.domain_type = domain_type
         self.footnotes = footnotes if footnotes else dict()
 
     def __str__(self):
@@ -136,30 +157,35 @@ class Col(object):
     def __eq__(self, other):
         return all([self.name == other.name,
                     self.type_ == other.type_,
+                    self.domain_type == other.domain_type,
                     self.footnotes == other.footnotes])
 
     def __hash__(self):
         return hash(
             (self.name,
              self.type_ or "",
+             self.domain_type or "",
              str(self.footnotes) or "")
         )
 
     def to_json(self) -> dict:
         return {NAME: self.name,
                 COL_TYPE: self.type_,
+                DOMAIN_TYPE: self.domain_type,
                 FOOTNOTES: self.footnotes}
 
     @classmethod
     def from_json(cls, json_dict):
         return cls(name=json_dict.get(NAME),
                    type_=json_dict.get(COL_TYPE),
+                   domain_type=json_dict.get(DOMAIN_TYPE),
                    footnotes=json_dict.get(FOOTNOTES))
 
     def copy(self):
         return Col(
             name=self.name,
             type_=self.type_,
+            domain_type=self.domain_type,
             footnotes=self.footnotes.copy()
         )
 
@@ -195,7 +221,6 @@ class DataSet(object):
     order : str
         The intended sort order.
     """
-
     def __init__(self,
                  name: str,
                  descr: str,
@@ -220,6 +245,10 @@ class DataSet(object):
         self.order = order or DEF_ORDER
         self.data = df.sort_index(ascending=(self.order.lower() == ASC)) \
             if (df is not None) else None
+        self._FLOOR_METHODS = {
+            (TIME_SERIES, 'M'): self._floor_month,
+            (TIME_SERIES, 'Y'): self._floor_year
+        }
 
     def __contains__(self, col_nm):
         """
@@ -284,7 +313,7 @@ class DataSet(object):
     def from_api_call(cls, api_id: Union[str, int]):
         """
         Call an API and return a DataSet from the response.
-
+        The call to the API should NOT be in here!
         Parameters
         ----------
         api_id
@@ -456,6 +485,15 @@ class DataSet(object):
             df=self.data.copy()
         )
 
+    def filter_start(self, start):
+        """
+        Filter DataSet's rows where index >= start.
+        We must return self to use this as a filter!
+        """
+        assert start is not None
+        self.data = self.data[self.data.index >= start]
+        return self
+
     def strip_nan(self):
         """
         Remove rows with NaN entries from top and bottom.
@@ -464,9 +502,8 @@ class DataSet(object):
         """
         self._remove_nan_from_top()
         self._remove_nan_from_bottom()
-        return self
 
-    def _remove_nan_from_top(self) -> pd.DataFrame:
+    def _remove_nan_from_top(self):
         """
         Support for strip_nan().
         Remove rows with NaN from the top of the DataFrame until a row
@@ -477,16 +514,135 @@ class DataSet(object):
                 self.data.drop(index, inplace=True)
                 continue
 
-    def _remove_nan_from_bottom(self) -> pd.DataFrame:
+    def _remove_nan_from_bottom(self):
         """
         Support for strip_nan().
         Remove rows with NaN from the bottom of the DataFrame until a row
-        is reached without a NaN entry.
+        without a NaN entry is reached.
         Q: Are these two reversals expensive?
         """
-        reversed_df = self.data[::-1]
-        reversed_df = self._remove_nan_from_top(reversed_df)
-        self.data = reversed_df[::-1]
+        self.data = self.data[::-1]
+        self._remove_nan_from_top()
+        self.data = self.data[::-1]
+
+    def orient(self, orientation: str):
+        """
+        Orient the DataSet.
+        """
+        self.orientation = orientation
+
+    def sort(self, order: str):
+        """
+        Sort this DataSet.
+        """
+        self.data.sort_index(ascending=is_ascend(order),
+                             inplace=True)
+        self.order = order
+
+    def is_sorted(self, order=ASC):
+        """
+        Returns True if `self` is sorted in `order`.
+        False otherwise.
+        """
+        df = self.data
+        return df.equals(df.sort_index(ascending=is_ascend(order)))
+
+    def longer_time_to_shorter(self, freq: str, func: str = FWD_FILL):
+        """
+        Breakout data to fit a shorter time frame.
+        Right now, FWD_FILL is our only func!
+        """
+        if func is None or func == FWD_FILL:
+            # convert date index to period index in pandas:
+            self.data = self.data.to_period(freq=self.stype)
+            # because we need a period index to do this:
+            self.data = self.data.resample(freq).ffill()
+            # convert period index back to date index in pandas:
+            self.data.index = self.data.index.to_timestamp()
+            self.stype = freq
+
+    def shorter_time_to_longer(self,
+                               freq: str,
+                               func: str = MEAN,
+                               origin: str = DEF_ORIGIN,
+                               label: str = None,
+                               closed: str = None):
+        """
+        Combine data to fit a longer time frame.
+        """
+        if label is not None:
+            assert label in VALID_LABELS
+        if closed is not None:
+            assert closed in VALID_CLOSED
+
+        self.data = pd.concat([
+            _sttl_col(
+                self.get_col(col_nm),
+                self.data[col_nm],
+                freq,
+                func,
+                origin,
+                label,
+                closed
+            )
+            for col_nm in self.data
+        ], axis=PANDAS_COL_AXIS)
+        self.stype = freq
+        self._floor()
+
+    def get_time_unit(self):
+        return self.stype[tfmt.UNIT_LOC]
+
+    def _floor_month(self):
+        self.data.index = (self.data.index
+                           - pd.to_timedelta(self.data.index.day - 1,
+                                             unit='d'))
+
+    def _floor_year(self):
+        self.data.index = self.data.index - YEAR_BEGIN_OFFSET
+
+    def _floor(self):
+        """
+        This changes a dataset's start date to the beginning
+        of the new period. This might cause problems!
+
+        For instance, the day does not matter for a Monthly dataset.
+        But Pandas requires the year, month, and day to be specified.
+        So for ease of joining two DataSets after transformation,
+        we pick the first date we can without changing the important
+        date parts. For example, if '2020-01-21' is in the index,
+        it will be normalized to `2020-01-01'.
+        """
+        if (self.dtype, self.get_time_unit()) in self._FLOOR_METHODS:
+            self._FLOOR_METHODS[(self.dtype, self.get_time_unit())]()
+
+
+def _sttl_col(col: Col,
+              series: pd.Series,
+              freq: str,
+              func: str = MEAN,
+              origin: str = DEF_ORIGIN,
+              label: str = None,
+              closed: str = None):
+    """
+    Convert column from shorter to longer period column.
+    """
+    if not func:
+        func = MEAN
+    try:
+        series = series.astype(FLOAT64)
+        col.type_ = FLOAT64
+    except ValueError:
+        series = series.resample(freq,
+                                 origin=DEF_ORIGIN).agg(FIRST)
+    else:
+        series = series.resample(
+            freq,
+            origin=origin,
+            label=label,
+            closed=closed
+        ).agg(func)
+    return series
 
 
 DROP_COLS = 'drop_cols'
@@ -522,6 +678,10 @@ TEST_DF2 = pd.DataFrame(columns=[TEST_COL_NM],
                         data=[3, 2],
                         index=pd.date_range('2020-01-01',
                                             periods=2, freq='1M'))
+TEST_DF3 = pd.DataFrame(columns=[TEST_COL_NM],
+                        data=[24, 20, 16, 8, 4, 0],
+                        index=pd.date_range('2020-01-01',
+                                            periods=6, freq='1M'))
 
 TEST_DS1 = DataSet(name="test ds 1",
                    descr="test",
@@ -539,3 +699,37 @@ TEST_DS2 = DataSet(name="test ds 2",
                              type_='float64',
                              footnotes=dict())],
                    df=TEST_DF2)
+TEST_DS_MONTHLY = DataSet(name="test ds monthly",
+                          descr="test",
+                          dtype=TIME_SERIES,
+                          stype='1M',
+                          cols=[Col(name=TEST_COL_NM,
+                                    type_='float64',
+                                    footnotes=dict())],
+                          df=TEST_DF3)
+
+
+def from_csv_file(file_path: typing.Union[str, pathlib.Path]) -> DataSet:
+    """
+    Creates a DataSet from a CSV file.
+    """
+    df = pd.read_csv(file_path, index_col='date')
+    df.index = pd.to_datetime(df.index)
+    return DataSet(
+        name=file_path,
+        descr=file_path,
+        dtype=TIME_SERIES,
+        stype=_infer_stype(df),
+        df=df,
+        cols=[Col(name=col_nm) for col_nm in df]
+    )
+
+
+def _infer_stype(df):
+    stype = pd.infer_freq(df.index)
+    # If the inferred frequency is '1X' where X is the frequency unit,
+    # pandas omits the '1' and returns just 'X'. We add the '1' back
+    # in this case.
+    if not stype[0].isdigit():
+        stype = '1' + stype
+    return stype

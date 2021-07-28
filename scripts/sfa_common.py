@@ -5,7 +5,7 @@ import time
 from pathlib import Path
 from typing import Optional
 
-from common.html_out import download
+import common.html_out as html_out
 from common.log import log_error
 
 from exceptions.exceptions import SubprocessError, UnknownSubprocessError
@@ -20,6 +20,7 @@ HTML_TEMPLATES = os.getenv("HTML_TEMPLATES", default="./sfa/templates")
 HEAD = 'head'
 LOGO_MENU = 'logo_menu'
 DOWNLOAD = 'download'
+DOWNLOAD_LINK_CLASS = "download_link"
 MAX_RETRY = 4
 
 
@@ -82,7 +83,10 @@ def _write_ds_fmt(ds, incl_text, nm, fmt):
                    page=True,
                    head=incl_text[HEAD],
                    logo_menu=incl_text[LOGO_MENU],
-                   download_btn=download('Download CSV', f'{nm}.csv'))
+                   download_btn=html_out.download(
+                       'Download CSV', f'{nm}.csv',
+                       attrs={html_out.CLASS: DOWNLOAD_LINK_CLASS}
+                   ))
     if not os.path.isdir(output_dir):
         os.mkdir(output_dir)
     output_file.write_text(f_ds)

@@ -2,12 +2,11 @@
 import pandas as pd
 
 
-from exceptions.exceptions import UnknownPostFilterKind
 from source.constants import (
-    STRIP_NAN, TIME_SERIES, QUARTER, END_MONTH, DAY,
+    TIME_SERIES, QUARTER, END_MONTH, DAY,
     HOUR, MINUTE, SECOND, END_YEAR, WEEK
 )
-from source.data_set import DataSet, ASC
+from source.data_set import DataSet
 
 FLOAT64 = 'float64'
 INT64 = 'int64'
@@ -16,6 +15,7 @@ DIFF = 'diff'
 DEF_ORIGIN = 'start_day'
 DEF_DOWNSAMPLE = 'mean'
 DEF_DOWNSAMPLE_FALLBACK = 'first'
+DEF_DOWNSAMPLE_TYPE = FLOAT64
 FFILL = 'ffill'
 DEF_UPSAMPLE = FFILL
 YEAR_BEGIN_OFFSET = pd.tseries.offsets.YearBegin(1)
@@ -194,80 +194,4 @@ def _upsample(ds: DataSet, freq: str, func: str) -> DataSet:
         ds.data = ds.data.to_period(freq=ds.stype)
         ds.data = ds.data.resample(freq).ffill()
         ds.data.index = ds.data.index.to_timestamp()
-    return ds
-
-
-def filter_start(ds, start):
-    """
-    Filter DataSet's rows according to the spec.
-    In place
-    """
-    if start:
-        ds.data = ds.data[ds.data.index >= start]
-    return ds
-
-
-def strip_nan(ds: DataSet):
-    """
-    Remove rows with NaN entries from top and bottom.
-    In place
-    """
-    ds.data = _remove_nan_from_top(ds.data)
-    ds.data = _remove_nan_from_bottom(ds.data)
-    return ds
-
-
-def _remove_nan_from_top(df: pd.DataFrame) -> pd.DataFrame:
-    """
-    Remove rows with NaN from the top of the DataFrame until a row
-    is reached without a NaN entry.
-    """
-    for index, row in df.iterrows():
-        if row.isnull().values.any():
-            df = df.drop(index)
-            continue
-    return df
-
-
-def _remove_nan_from_bottom(df: pd.DataFrame) -> pd.DataFrame:
-    """
-    Remove rows with NaN from the bottom of the DataFrame until a row
-    is reached without a NaN entry.
-    """
-    reversed_df = df[::-1]
-    reversed_df = _remove_nan_from_top(reversed_df)
-    return reversed_df[::-1]
-
-
-FILTER_KINDS = {
-    STRIP_NAN: strip_nan
-}
-
-
-def post_filter(ds: DataSet, kind: str):
-    """
-    Filters out DataSet rows post join.
-    """
-    if kind not in FILTER_KINDS:
-        raise UnknownPostFilterKind(
-            f"Unknown filter kind: {kind}. "
-            f"Could not filter DataSet (ds={ds.name})."
-        )
-    return FILTER_KINDS[kind](ds)
-
-
-def orient(ds: DataSet, orientation: str):
-    """
-    Orient the DataSet.
-    """
-    ds.orientation = orientation
-    return ds
-
-
-def sort(ds: DataSet, srt_order: str):
-    """
-    Sort a DataSet.
-    """
-    ds.data = ds.data.sort_index(ascending=(srt_order.lower() == ASC))
-    ds.order = srt_order
     return ds

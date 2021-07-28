@@ -9,11 +9,23 @@ TYPE_TO_DATE_FORMAT : dict
     - period code is a string such as "M" or "D"
     - date format is a strftime-formatted string
 """
+SECOND = 'S'
+MINUTE = 'Min'
+HOUR = 'H'
 DAY = 'D'
 WEEK = 'W'
 MONTH = 'M'
+BEG_MONTH = 'MS'
+END_MONTH = 'M'
 QUARTER = 'Q'
 YEAR = 'Y'
+BEG_YEAR = 'YS'
+END_YEAR = 'Y'
+
+# this is awkward but an improvement on using raw constants;
+# the string will be like '7D' or '3M'
+FREQ_LOC = 0
+UNIT_LOC = 1
 
 # VALID_PERIODS is used for testing:
 VALID_PERIODS = [DAY, WEEK, MONTH, QUARTER, YEAR]
@@ -26,18 +38,60 @@ TYPE_TO_DATE_FORMAT = {
     YEAR: '%Y'
 }
 
-PERIOD_CHAR = 1
+MINS = 60
+HRS = MINS * 60
+DAYS = HRS * 24
+WEEKS = DAYS * 7
+AVG_DAYS_PER_MON = 365.25 / 12
+MONS = int(DAYS * AVG_DAYS_PER_MON)
+QTRS = MONS * 3
+YRS = DAYS * 365
+
+PERIOD_SECS = {
+     SECOND: 1,
+     MINUTE: MINS,
+     HOUR: HRS,
+     DAY: DAYS,
+     WEEK: WEEKS,
+     END_MONTH: MONS,
+     QUARTER: QTRS,
+     END_YEAR: YRS
+}
+
+
+def period_seconds(unit: str, freq: int) -> int:
+    return freq * PERIOD_SECS[unit]
+
+
+def get_unit(freq_unit):
+    return freq_unit[UNIT_LOC]
+
+
+def get_freq(freq_unit):
+    return int(freq_unit[FREQ_LOC])
+
+
+def freq_diff(unit1: str, freq1: int, unit2: str, freq2: str) -> int:
+    """
+    Returns
+    -------
+    int
+        positive if period 1 is longer than period 2
+        negative if period 1 is shorter than period 2
+        0 if they are of equal
+    """
+    return (period_seconds(unit1, freq1) - period_seconds(unit2, freq2))
 
 
 def get_date_fmt(date_code):
     """
     The date code should be a pandas date code like
     '7D' or '3M'.
-    We will (at present) just use date_code[PERIOD_CHAR] to
+    We will (at present) just use date_code[UNIT_LOC] to
     return a date format... but that may change!
-    Pre-condition: input is a string > PERIOD_CHARs long.
+    Pre-condition: input is a string > UNIT_LOC long.
     Post-condition: return will be a valid Python format string,
         or None if date_code is not valid.
     """
-    assert len(date_code) > PERIOD_CHAR
-    return TYPE_TO_DATE_FORMAT.get(date_code[PERIOD_CHAR], None)
+    assert len(date_code) > UNIT_LOC
+    return TYPE_TO_DATE_FORMAT.get(date_code[UNIT_LOC], None)

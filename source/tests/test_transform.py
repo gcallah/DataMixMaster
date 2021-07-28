@@ -9,7 +9,7 @@ from source.constants import (
 )
 from source.data_set import DataSet, Col
 from source.transform import (
-    resample, type_ds, format_ds, post_filter
+    resample, type_ds, format_ds
 )
 
 
@@ -451,13 +451,3 @@ def test_type_col_some_non_int_data():
                               columns=correct_col_nms)
 
     assert ds.data.equals(correct_df)
-
-
-def test_unknown_filter_kind():
-    """
-    Tests that we raise exception when we try to filter a DataSet using an
-    unknown filter kind.
-    """
-    ds = DataSet(name='test', descr='test descr')
-    with pytest.raises(UnknownPostFilterKind):
-        post_filter(ds, 'unknown filter kind')

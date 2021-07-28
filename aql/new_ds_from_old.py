@@ -1,12 +1,15 @@
 # Copyright 2020 API MixMaster LLC. All rights reserved.
 """
 This module is used by AQL to generate new DataSets from existing
-DataSets based upon AQL's needs.
+DataSets based upon executing AQL commands.
 We always want a "brand new" DataSet back... for now, a deepcopy.
 """
 from copy import deepcopy
 
+import common.time_fmts as tfmt
 import source.data_set as ds
+
+FILTER_NAN = 'strip_nan'
 
 
 def _new_ds(dset: ds.DataSet):
@@ -38,6 +41,15 @@ def select_col(dset: ds.DataSet, name: str) -> ds.DataSet:
     return dset
 
 
+def sort(dset: ds.DataSet, order: str):
+    """
+    Sort a DataSet.
+    """
+    dset = _new_ds(dset)
+    dset.sort(order)
+    return dset
+
+
 def rename_col(dset: ds.DataSet, old_nm: str, new_nm: str) -> ds.DataSet:
     """
     Rename a DataSet column.
@@ -45,3 +57,52 @@ def rename_col(dset: ds.DataSet, old_nm: str, new_nm: str) -> ds.DataSet:
     dset = _new_ds(dset)
     dset.rename_col(old_nm, new_nm)
     return dset
+
+
+def resample(dset: ds.DataSet,
+             period: str,
+             func: str = None,
+             origin: str = ds.DEF_ORIGIN,
+             label: str = None,
+             closed: str = None) -> ds.DataSet:
+    """
+    Resample DataSet.
+    New DS
+    """
+    dset = _new_ds(dset)
+    diff = tfmt.freq_diff(tfmt.get_unit(dset.stype),
+                          tfmt.get_freq(dset.stype),
+                          tfmt.get_unit(period),
+                          tfmt.get_freq(period))
+    if diff < 0:
+        # customers requested more features for s2l
+        dset.shorter_time_to_longer(period, func, origin, label, closed)
+    elif diff > 0:
+        # than they have for l2s, thus fewer params here:
+        dset.longer_time_to_shorter(period, func)
+    return dset
+
+
+"""
+The _filter functions do *not* need to generate a new dataset, since they are
+used by post_filter() which does.
+"""
+
+
+def _filter_nan(dset: ds.DataSet):
+    dset.strip_nan()
+    return dset
+
+
+FILTERS = {
+    FILTER_NAN: _filter_nan
+}
+
+
+def post_filter(dset: ds.DataSet, filt: str):
+    """
+    Filters out DataSet rows post join.
+    """
+    assert filt in FILTERS
+    dset = _new_ds(dset)
+    return FILTERS[filt](dset)
