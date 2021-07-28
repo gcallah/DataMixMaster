@@ -40,6 +40,9 @@ DATA = 'data'
 COL_TYPE = 'type'
 DOMAIN_TYPE = 'domain_type'
 
+# domain types
+TOTAL = 'total'
+
 # Col fields
 FOOTNOTES = 'footnotes'
 SOURCE = 'source'
@@ -563,7 +566,7 @@ class DataSet(object):
 
     def shorter_time_to_longer(self,
                                freq: str,
-                               func: str = MEAN,
+                               func: str = None,
                                origin: str = DEF_ORIGIN,
                                label: str = None,
                                closed: str = None):
@@ -617,10 +620,16 @@ class DataSet(object):
             self._FLOOR_METHODS[(self.dtype, self.get_time_unit())]()
 
 
+DOMAIN_TYPE_TO_STTL_METHOD = {
+    TOTAL: SUM,
+    None: MEAN
+}
+
+
 def _sttl_col(col: Col,
               series: pd.Series,
               freq: str,
-              func: str = MEAN,
+              func: str = None,
               origin: str = DEF_ORIGIN,
               label: str = None,
               closed: str = None):
@@ -628,7 +637,9 @@ def _sttl_col(col: Col,
     Convert column from shorter to longer period column.
     """
     if not func:
-        func = MEAN
+        print(f'{col.domain_type=}')
+        func = DOMAIN_TYPE_TO_STTL_METHOD[col.domain_type]
+        print(f'{func=}')
     try:
         series = series.astype(FLOAT64)
         col.type_ = FLOAT64
@@ -686,7 +697,7 @@ TEST_DF3 = pd.DataFrame(columns=[TEST_COL_NM],
 TEST_DS1 = DataSet(name="test ds 1",
                    descr="test",
                    dtype=TIME_SERIES,
-                   stype='7D',
+                   stype='1M',
                    cols=[Col(name=TEST_COL_NM,
                              type_='float64',
                              footnotes=dict())],
@@ -694,7 +705,7 @@ TEST_DS1 = DataSet(name="test ds 1",
 TEST_DS2 = DataSet(name="test ds 2",
                    descr="test",
                    dtype=TIME_SERIES,
-                   stype='7D',
+                   stype='1M',
                    cols=[Col(name=TEST_COL_NM,
                              type_='float64',
                              footnotes=dict())],
