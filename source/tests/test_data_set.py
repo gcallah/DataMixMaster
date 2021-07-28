@@ -50,6 +50,19 @@ def test_get_common_pk_nm():
     assert isinstance(ds.get_common_pk_nm(TIME_SERIES, f"1{WEEK}"), str)
 
 
+def test_floor_month():
+    ds.TEST_DS_1MON._floor()
+    assert '2020-02-01' in str(ds.TEST_DS_1MON)
+
+
+def test_floor_year():
+    """
+    See if we bring year to its `floor` properly.
+    """
+    ds.TEST_DS_1YR._floor()
+    assert '2020-01-01' in str(ds.TEST_DS_1YR)
+
+
 def test_col_str():
     footnotes = {DATA_DESCR: DEF_DATA_DESCR}
     col = Col(name=ds.TEST_COL_NM, type_='float64', footnotes=footnotes)
