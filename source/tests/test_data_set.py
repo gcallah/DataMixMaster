@@ -3,6 +3,7 @@
 """
 This file contains the tests for the DataSet class.
 """
+import copy
 import os
 import json
 from copy import deepcopy
@@ -475,3 +476,38 @@ def test_from_csv_file():
     assert len(dset.cols) > 0
     assert len(dset.stype) is not None
     assert len(dset.dtype) is not None
+
+
+def test_shorter_time_to_longer_for_total():
+    """
+    Assert that columns with "total" domain type, by default, sum
+    column entries when converting from a shorter time period to a
+    longer one.
+    """
+    dset = copy.deepcopy(ds.TEST_DS1)
+    dset.get_col(ds.TEST_COL_NM).domain_type = ds.TOTAL
+    dset.shorter_time_to_longer(freq='1Y')
+    assert dset.data[ds.TEST_COL_NM]['2020-01-01'] == 3
+
+
+@patch('source.data_set.call')
+def test_col_domain_types(call):
+    """
+    Test that a DataSet puts domain type information in its Columns.
+    """
+    api = {
+        ds.COL_DOMAIN_TYPES: {
+            ds.TEST_COL_NM: ds.TOTAL
+        },
+        DTYPE: TIME_SERIES,
+        STYPE: '1M',
+        COL_HDR_PATH: ['observations'],
+        COL_HDR_KIND: KEY,
+        DATA_PATH: ['observations'],
+        DATA_KIND: VALUE,
+
+    }
+    resp = custom_resp(json_resp=ds.TEST_RESP_JSON)
+    call.return_value = api, resp
+    dset = DataSet.from_api_call(NON_EXISTENT_API)
+    assert dset.get_col(ds.TEST_COL_NM).domain_type == ds.TOTAL
