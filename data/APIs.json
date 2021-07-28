@@ -1715,6 +1715,10 @@
         "rename_cols": {
             "value": "USA Number Not in Labor Force (in thousands of persons)"
         },
+        "col_domain_types":
+        {
+            "USA Number Not in Labor Force (in thousands of persons)": "total"
+        },
         "params":
         {
             "series_id": "LNU05000000",

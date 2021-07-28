@@ -653,9 +653,7 @@ def _sttl_col(col: Col,
     Convert column from shorter to longer period column.
     """
     if not func:
-        print(f'{col.domain_type=}')
         func = DOMAIN_TYPE_TO_STTL_METHOD[col.domain_type]
-        print(f'{func=}')
     try:
         series = series.astype(FLOAT64)
         col.type_ = FLOAT64
