@@ -503,6 +503,9 @@ def test_reading_cols_from_apis_db(call):
                 ds.API_RENAME: new_col_nm,
                 ds.DOMAIN_TYPE: ds.TOTAL
             },
+            ds.TEST_COL2_NM: {
+                ds.DROP: True
+            }
         },
         DTYPE: TIME_SERIES,
         STYPE: '1M',
@@ -516,3 +519,4 @@ def test_reading_cols_from_apis_db(call):
     dset = DataSet.from_api_call(NON_EXISTENT_API)
     assert dset.get_col(new_col_nm)
     assert dset.get_col(new_col_nm).domain_type == ds.TOTAL
+    assert not dset.get_col(ds.TEST_COL2_NM)

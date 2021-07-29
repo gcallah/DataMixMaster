@@ -43,6 +43,7 @@ COL_TYPE = 'type'
 API_COLS = 'cols'
 API_RENAME = 'rename'
 COL_DOMAIN_TYPES = 'col_domain_types'
+DROP = 'drop'
 
 # domain types
 TOTAL = 'total'
@@ -334,12 +335,13 @@ class DataSet(object):
         """
         api, resp = call(api_id)
         df = extract_df(api_id, api, resp)
-        df = _drop_cols(api, df)
         if api.get(API_COLS):
+            _drop_cols(api, df)
             df = make_pk(api, df)
             cols = _cols_from_api_call(api, df)
             _rename_cols(api, df, cols)
         else:
+            df = _drop_cols_deprecated(api, df)
             df = add_cols(api, df)
             df = _rename_cols_deprecated(api, df)
             df = make_pk(api, df)
@@ -715,7 +717,25 @@ DROP_COLS = 'drop_cols'
 RENAME_COLS = 'rename_cols'
 
 
-def _drop_cols(api: dict, df: pd.DataFrame) -> pd.DataFrame:
+def _drop_cols(api: dict, df: pd.DataFrame):
+    """
+    Remove specified columns from the DataFrame.
+    """
+    api_cols = api.get(API_COLS, {})
+    cols_to_drop = [
+        col_nm for col_nm in api_cols
+        if api_cols[col_nm].get(DROP)
+    ]
+    cols_to_drop = set(cols_to_drop).intersection(set(df.columns))
+    if cols_to_drop:
+        df.drop(
+            labels=list(cols_to_drop),
+            axis=PANDAS_COL_AXIS,
+            inplace=True
+        )
+
+
+def _drop_cols_deprecated(api: dict, df: pd.DataFrame) -> pd.DataFrame:
     """
     Remove specified columns from the DataFrame.
     """
@@ -757,13 +777,16 @@ def _rename_cols_deprecated(
 # to make it east for other modules to create a DataSet for
 # testing, we are going to build some scaffolding here:
 TEST_COL_NM = 'a'
+TEST_COL2_NM = 'b'
 TEST_RESP_JSON = {
     "observations": [
         {"date": "2020-01-01",
          TEST_COL_NM: 1,
+         TEST_COL2_NM: 3,
          },
         {"date": "2020-02-01",
          TEST_COL_NM: 2,
+         TEST_COL2_NM: 4,
          }
     ]
 }
