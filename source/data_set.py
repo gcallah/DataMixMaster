@@ -340,8 +340,8 @@ class DataSet(object):
             df = add_cols(api, df)
             df = _drop_cols(api, df)
             df = _rename_cols(api, df)
+            df = make_pk(api, df)
             cols = _cols_from_api_call_deprecated(api, df)
-        df = make_pk(api, df)
         return cls(api.get(NAME),
                    api.get(DESCR),
                    tag=str(api_id),
