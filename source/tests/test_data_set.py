@@ -496,10 +496,11 @@ def test_reading_cols_from_apis_db(call):
     """
     Test that we can read column information from "cols" in API db.
     """
+    new_col_nm = 'new_column'
     api = {
         ds.API_COLS: {
             ds.TEST_COL_NM: {
-                ds.API_RENAME: 'new_column',
+                ds.API_RENAME: new_col_nm,
                 ds.DOMAIN_TYPE: ds.TOTAL
             },
         },
@@ -513,4 +514,5 @@ def test_reading_cols_from_apis_db(call):
     resp = custom_resp(json_resp=ds.TEST_RESP_JSON)
     call.return_value = api, resp
     dset = DataSet.from_api_call(NON_EXISTENT_API)
-    assert dset.get_col(ds.TEST_COL_NM).domain_type == ds.TOTAL
+    assert dset.get_col(new_col_nm)
+    assert dset.get_col(new_col_nm).domain_type == ds.TOTAL

@@ -335,11 +335,13 @@ class DataSet(object):
         api, resp = call(api_id)
         df = extract_df(api_id, api, resp)
         if api.get(API_COLS):
+            df = make_pk(api, df)
             cols = _cols_from_api_call(api, df)
+            _rename_cols(api, df, cols)
         else:
             df = add_cols(api, df)
             df = _drop_cols(api, df)
-            df = _rename_cols(api, df)
+            df = _rename_cols_deprecated(api, df)
             df = make_pk(api, df)
             cols = _cols_from_api_call_deprecated(api, df)
         return cls(api.get(NAME),
@@ -724,7 +726,28 @@ def _drop_cols(api: dict, df: pd.DataFrame) -> pd.DataFrame:
     )
 
 
-def _rename_cols(api: dict, df: pd.DataFrame) -> pd.DataFrame:
+def _rename_cols(
+        api: dict,
+        df: pd.DataFrame,
+        cols: typing.List[Col]
+):
+    """
+    Rename a Dataframe's columns and a DataSet's columns.
+    """
+    api_cols = api.get(API_COLS)
+    for col in cols:
+        if col.name in api_cols and API_RENAME in api_cols[col.name]:
+            new_name = api_cols[col.name][API_RENAME]
+            df.rename(
+                columns={col.name: new_name},
+                inplace=True
+            )
+            col.name = new_name
+
+
+def _rename_cols_deprecated(
+        api: dict,
+        df: pd.DataFrame) -> pd.DataFrame:
     """
     Rename DataFrame columns.
     """
