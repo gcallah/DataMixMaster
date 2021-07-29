@@ -860,8 +860,8 @@ def from_csv_file(file_path: typing.Union[str, pathlib.Path]) -> DataSet:
     df = pd.read_csv(file_path, index_col='date')
     df.index = pd.to_datetime(df.index)
     return DataSet(
-        name=file_path,
-        descr=file_path,
+        name=str(file_path),
+        descr=str(file_path),
         dtype=TIME_SERIES,
         stype=_infer_stype(df),
         df=df,

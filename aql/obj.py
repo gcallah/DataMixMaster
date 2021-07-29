@@ -4,6 +4,7 @@
 """
 File contains classes AQL program.
 """
+import copy
 import sys
 from typing import List
 
@@ -309,7 +310,10 @@ class DefTypeColTI(AQLObject):
         Type-casts a DataSet column.
         """
         # print(f"Type-cast to {trans.DEF_DOWNSAMPLE_TYPE=}")
-        return type_ds(kwargs[DS], trans.DEF_DOWNSAMPLE_TYPE)
+        ds = type_ds(copy.deepcopy(kwargs[DS]), trans.DEF_TYPE)
+        if len(ds) >= 1:
+            return ds
+        return kwargs[DS]
 
 
 class AQLColSpecs(AQLList):
