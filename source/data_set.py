@@ -698,6 +698,8 @@ def _sttl_col(col: Col,
     if not func:
         func = DOMAIN_TYPE_TO_STTL_METHOD[col.domain_type]
     try:
+        import sys
+        print(f'{series=}', file=sys.stderr)
         series = series.astype(FLOAT64)
         col.type_ = FLOAT64
     except ValueError:

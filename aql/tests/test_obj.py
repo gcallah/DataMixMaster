@@ -120,10 +120,10 @@ def test_default_column_specs_upsample(from_api_call):
     correct_index = pd.date_range(
         start='1/1/2020', periods=24, freq='1MS'
     )
-    correct_data = ['1', '1', '1', '1', '1', '1',
-                    '1', '1', '1', '1', '1', '1',
-                    '2', '2', '2', '2', '2', '2',
-                    '2', '2', '2', '2', '2', '2',]
+    correct_data = [1.0, 1.0, 1.0, 1.0, 1.0, 1.0,
+                    1.0, 1.0, 1.0, 1.0, 1.0, 1.0,
+                    2.0, 2.0, 2.0, 2.0, 2.0, 2.0,
+                    2.0, 2.0, 2.0, 2.0, 2.0, 2.0]
     correct_col_nms = ['val']
     correct_df = pd.DataFrame(data=correct_data,
                               index=correct_index,
