@@ -38,6 +38,11 @@ def _add_key_to_user(user, key):
     user.save()
 
 
+def increment_key_use_counter(key):
+    user = User.get(key=key)
+    user.num_logins += 1
+
+
 def valid_key(key):
     """
     Raises error if provided auth key is invalid.
@@ -52,6 +57,7 @@ def valid_key(key):
     """
     if _no_user_with_key(key) or _key_expired(key):
         raise Unauthorized("Invalid authorization key.")
+    increment_key_use_counter(key)
 
 
 def _no_user_with_key(key):
