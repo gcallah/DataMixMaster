@@ -1712,12 +1712,11 @@
         "data_path": ["observations"],
         "data_kind": "value",
         "url": "https://api.stlouisfed.org/fred/series/observations",
-        "rename_cols": {
-            "value": "USA Number Not in Labor Force (in thousands of persons)"
-        },
-        "col_domain_types":
-        {
-            "USA Number Not in Labor Force (in thousands of persons)": "total"
+        "cols": {
+            "value": {
+                "rename": "USA Number Not in Labor Force (in thousands of persons)",
+                "domain_type": "total"
+            }
         },
         "params":
         {
