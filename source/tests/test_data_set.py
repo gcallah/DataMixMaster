@@ -492,31 +492,10 @@ def test_shorter_time_to_longer_for_total():
 
 
 @patch('source.data_set.call')
-def test_col_domain_types(call):
-    """
-    Test that a DataSet puts domain type information in its Columns.
-    """
-    api = {
-        ds.COL_DOMAIN_TYPES: {
-            ds.TEST_COL_NM: ds.TOTAL
-        },
-        DTYPE: TIME_SERIES,
-        STYPE: '1M',
-        COL_HDR_PATH: ['observations'],
-        COL_HDR_KIND: KEY,
-        DATA_PATH: ['observations'],
-        DATA_KIND: VALUE,
-
-    }
-    resp = custom_resp(json_resp=ds.TEST_RESP_JSON)
-    call.return_value = api, resp
-    dset = DataSet.from_api_call(NON_EXISTENT_API)
-    assert dset.get_col(ds.TEST_COL_NM).domain_type == ds.TOTAL
-
-
-@pytest.mark.skip("Test under development")
-@patch('source.data_set.call')
 def test_reading_cols_from_apis_db(call):
+    """
+    Test that we can read column information from "cols" in API db.
+    """
     api = {
         ds.API_COLS: {
             ds.TEST_COL_NM: {

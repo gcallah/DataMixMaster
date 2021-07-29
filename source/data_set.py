@@ -335,12 +335,12 @@ class DataSet(object):
         api, resp = call(api_id)
         df = extract_df(api_id, api, resp)
         if api.get(API_COLS):
-            pass
+            cols = _cols_from_api_call(api, df)
         else:
             df = add_cols(api, df)
             df = _drop_cols(api, df)
             df = _rename_cols(api, df)
-            cols = _cols_from_api_call(api, df)
+            cols = _cols_from_api_call_deprecated(api, df)
         df = make_pk(api, df)
         return cls(api.get(NAME),
                    api.get(DESCR),
@@ -633,16 +633,40 @@ class DataSet(object):
             self._FLOOR_METHODS[(self.dtype, self.get_time_unit())]()
 
 
-def _cols_from_api_call(api: dict, df: pd.DataFrame):
+def _cols_from_api_call(api: dict,
+                        df: pd.DataFrame) -> typing.List[Col]:
+    col_nms = list(df) if df is not None else []
+    footnotes = {
+        SOURCE: api.get(SOURCE) or api.get(DESCR),
+        LINK: api.get(LINK) or api.get(URL),
+        DATA_DESCR: api.get(DATA_DESCR, DEF_DATA_DESCR)
+    }
+    cols = [
+        Col(
+            name=col_nm,
+            domain_type=_get_domain_type(col_nm, api.get(API_COLS, {})),
+            footnotes=footnotes
+        )
+        for col_nm in col_nms
+    ]
+    return cols
+
+
+def _get_domain_type(col_nm: str, api_cols: dict):
+    if col_nm in api_cols and DOMAIN_TYPE in api_cols[col_nm]:
+        return api_cols[col_nm][DOMAIN_TYPE]
+    return None
+
+
+def _cols_from_api_call_deprecated(api: dict,
+                                   df: pd.DataFrame) -> typing.List[Col]:
     col_nms = list(df) if df is not None else None
     footnotes = {SOURCE: api.get(SOURCE) or api.get(DESCR),
                  LINK: api.get(LINK) or api.get(URL),
                  DATA_DESCR: api.get(DATA_DESCR, DEF_DATA_DESCR)}
-    col_domain_types = api.get(COL_DOMAIN_TYPES, {})
     return [
         Col(
             name=col_nm,
-            domain_type=col_domain_types.get(col_nm),
             footnotes=footnotes
         )
         for col_nm in col_nms
