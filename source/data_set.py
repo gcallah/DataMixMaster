@@ -72,11 +72,13 @@ DATE = 'date'
 YEAR_BEGIN_OFFSET = pd.tseries.offsets.YearBegin(1)
 DATE_TIME_PD_TYPE = 'datetime64[ns]'
 FLOAT64 = 'float64'
+INT64 = 'int64'
+PANDAS_INT64 = 'Int64'
 VALID_LABELS = ['right', 'left']
 VALID_CLOSED = ['right', 'left']
 
 # Sampling functions:
-FWD_FILL = 'ffill'  # forward fill!
+FWD_FILL = 'ffill'  # forward fill
 MEAN = 'mean'
 FIRST = 'first'
 SUM = 'sum'
@@ -557,6 +559,26 @@ class DataSet(object):
         """
         df = self.data
         return df.equals(df.sort_index(ascending=is_ascend(order)))
+
+    def convert_cols(self, new_type):
+        for col in self.cols:
+            col.type_ = new_type
+        if new_type in (FLOAT64, INT64, PANDAS_INT64):
+            # remove non-numeric entries in a column
+            # Q: should this removal be an AQL option?
+            # Q: should this removal be added to Column footnotes?
+            for col_nm in self.data:
+                self.data = self.data[pd.to_numeric(
+                    self.data[col_nm], errors='coerce'
+                ).notnull()]
+            # There is a Pandas bug with converting strings to Int64.
+            # The workaround we use here is from StackOverflow answer
+            # https://stackoverflow.com/a/60024263/9725898
+            # which has links to more information on the bug.
+            # TODO: seek less kludgy work-around;
+            # check if pandas fixed this
+            self.data = self.data.astype(FLOAT64)
+        self.data = self.data.astype(new_type)
 
     def longer_time_to_shorter(self, freq: str, func: str = FWD_FILL):
         """

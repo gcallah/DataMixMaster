@@ -4,7 +4,6 @@
 """
 File contains classes AQL program.
 """
-import copy
 import sys
 from typing import List
 
@@ -17,7 +16,7 @@ from source.join_cols import join_cols
 from source.join_rows import join_rows
 from source.reduce import reduce
 from source.transform import (
-    type_ds, format_ds
+    format_ds
 )
 
 import aql.new_ds_from_old as newds
@@ -323,10 +322,9 @@ class DefTypeColTI(AQLObject):
         """
         Type-casts a DataSet column.
         """
-        # print(f"Type-cast to {trans.DEF_DOWNSAMPLE_TYPE=}")
-        ds = type_ds(copy.deepcopy(kwargs[DS]), trans.DEF_TYPE)
-        if len(ds) >= 1:
-            return ds
+        dset = newds.retype_cols(kwargs[DS], trans.DEF_TYPE)
+        if len(dset) >= 1:
+            return dset
         return kwargs[DS]
 
 
@@ -387,7 +385,7 @@ class TypeColTI(AQLField):
         Type-casts a DataSet column.
         """
         # print(f"Type-cast to {self.value}")
-        return type_ds(kwargs[DS], self.value)
+        return newds.retype_cols(kwargs[DS], self.value)
 
 
 class ResampleColTI(AQLDict):

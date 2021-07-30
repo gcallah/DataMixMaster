@@ -19,6 +19,16 @@ def _new_ds(dset: ds.DataSet):
     return deepcopy(dset)
 
 
+def retype_cols(dset: ds.DataSet, new_type: str) -> ds.DataSet:
+    """
+    Casts all columns of a DataSet to a single type.
+    New DS
+    """
+    dset = _new_ds(dset)
+    dset.convert_cols(new_type)
+    return dset
+
+
 def select_rows(dset: ds.DataSet, cond: str) -> ds.DataSet:
     """
     Generates a new DataSet from an old one, where the
