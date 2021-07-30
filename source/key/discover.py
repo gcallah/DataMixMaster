@@ -8,9 +8,10 @@ from typing import Tuple
 import numpy as np
 import pandas as pd
 import source.data_set as ds
+import common.time_fmts as tfmt
 
 from source.constants import (
-    TIME_SERIES, GEOGRAPHIC, AGE, QUARTER, END_MONTH,
+    TIME_SERIES, GEOGRAPHIC, AGE,
 )
 
 
@@ -127,9 +128,9 @@ class PKDiscover:
     def _parse_period_code(self) -> Tuple[int, str]:
         n = int(self.stype[0])
         p = self.stype[1].upper()
-        if p == QUARTER:
+        if p == tfmt.QUARTER:
             n *= 3
-            p = END_MONTH
+            p = tfmt.END_MONTH
         return n, p
 
     def _postal_code_dist(self,

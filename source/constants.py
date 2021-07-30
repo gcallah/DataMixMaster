@@ -16,16 +16,6 @@ GEOGRAPHIC : str
 AGE : str
     A dtype.
 
-DAY : str
-    A time series stype.
-BEG_MONTH : str
-    A time series stype.
-END_MONTH : str
-    A time series stype.
-BEG_YEAR : str
-    A time series stype.
-END_YEAR : str
-    A time series stype.
 POSTAL_CODE : str
     A geographic stype. Also the standard primary key name for postal codes.
 
@@ -43,16 +33,6 @@ GEOGRAPHIC = 'geographic'
 AGE = 'age'
 
 # stypes
-SECOND = 'S'
-MINUTE = 'Min'
-HOUR = 'H'
-DAY = 'D'
-WEEK = 'W'
-BEG_MONTH = 'MS'
-END_MONTH = 'M'
-QUARTER = 'Q'
-BEG_YEAR = 'YS'
-END_YEAR = 'Y'
 POSTAL_CODE = 'postal code'
 
 # Data Fetch Request Fields

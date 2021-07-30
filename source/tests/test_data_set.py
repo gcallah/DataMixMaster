@@ -8,19 +8,19 @@ import os
 import json
 from copy import deepcopy
 from unittest.mock import patch
-
 import pandas as pd
 import pathlib
 import numpy as np
 import pytest
 
+import common.time_fmts as tfmt
 import source.data_set as ds
 
 # don't know why we need to do:
 from source.data_set import DTYPE, STYPE
 
 from source.constants import (
-    TIME_SERIES, BEG_MONTH, QUARTER, WEEK
+    TIME_SERIES,
 )
 from source.data_set import (
     DataSet, Col, DATA_DESCR, DEF_ORDER, DROP_COLS,
@@ -49,7 +49,7 @@ def test_get_common_pk_nm():
     """
     WEEK needs a number before it to be a valid stype.
     """
-    assert isinstance(ds.get_common_pk_nm(TIME_SERIES, f"1{WEEK}"), str)
+    assert isinstance(ds.get_common_pk_nm(TIME_SERIES, f"1{tfmt.WEEK}"), str)
 
 
 def test_floor_month():
@@ -101,7 +101,7 @@ def test_ds_str():
         name="hello world",
         descr="I'm here for my test.",
         dtype=TIME_SERIES,
-        stype=BEG_MONTH,
+        stype=tfmt.BEG_MONTH,
         our_hdrs=our_headers,
         api_resp_hdrs=api_resp_headers,
         cols=cols,
@@ -272,7 +272,7 @@ def test_weekly_json(call):
     """
     api = {
         DTYPE: TIME_SERIES,
-        STYPE: f'1{WEEK}',
+        STYPE: f'1{tfmt.WEEK}',
         COL_HDR_PATH: ['observations'],
         COL_HDR_KIND: KEY,
         DATA_PATH: ['observations'],
@@ -309,7 +309,7 @@ def test_quarterly_json(call):
     """
     api = {
         DTYPE: TIME_SERIES,
-        STYPE: f'1{QUARTER}',
+        STYPE: f'1{tfmt.QUARTER}',
         COL_HDR_PATH: ['observations'],
         COL_HDR_KIND: KEY,
         DATA_PATH: ['observations'],
