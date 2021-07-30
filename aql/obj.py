@@ -7,19 +7,15 @@ File contains classes AQL program.
 import sys
 from typing import List
 
-import source.transform as trans
+import aql.new_ds_from_old as newds
+import source.data_set as ds
+
 from exceptions.exceptions import BadQueryError
 from common.log import log_info
 
-from source.data_set import DataSet
 from source.join_cols import join_cols
 from source.join_rows import join_rows
 from source.reduce import reduce
-from source.transform import (
-    format_ds
-)
-
-import aql.new_ds_from_old as newds
 
 DS = 'DataSet'
 DSS = 'DataSets'
@@ -163,7 +159,7 @@ class AQLProg(OrderedAQLDict):
                                 order=DEF_JOIN_ORD)
         super().__init__(name, dct, order)
 
-    def exec(self) -> DataSet:
+    def exec(self) -> ds.DataSet:
         kwargs = dict()
         for k in self.order:
             # print(f'step {k} {kwargs=}')
@@ -191,7 +187,7 @@ class AQLQuery(OrderedAQLDict):
             self.dct[COLS] = DefaultColSpecs(DEF_COL_SPECS_NM)
             self.order.append(COLS)
 
-    def exec(self, **kwargs) -> DataSet:
+    def exec(self, **kwargs) -> ds.DataSet:
         ret = kwargs.copy()
         for k in self.order:
             ret[DS] = self.dct[k].exec(**ret)
@@ -202,21 +198,21 @@ class AQLSourceID(AQLField):
     """
     Holds the ID of the API to call.
     """
-    def exec(self, **kwargs) -> DataSet:
+    def exec(self, **kwargs) -> ds.DataSet:
         """
         Calls API and returns DataSet.
         """
         # print(f"Exec'ing {self.__class__.__name__}. "
         #       f"Returning the DataSet for API={self.value}")
-        ds = DataSet.from_api_call(self.value)
-        return ds
+        dset = ds.DataSet.from_api_call(self.value)
+        return dset
 
 
 class AQLIndexSpec(AQLDict):
     """
     Holds Index Spec. Details transformations to be done on a DataSet.
     """
-    def exec(self, **kwargs) -> DataSet:
+    def exec(self, **kwargs) -> ds.DataSet:
         ret = kwargs.copy()
         for k in self.dct:
             ret[DS] = self.dct[k].exec(**ret)
@@ -279,20 +275,20 @@ class DefaultColSpecs(AQLObject):
         return self.resample_all(ds, freq)
 
     @staticmethod
-    def type_all(ds: DataSet) -> DataSet:
+    def type_all(ds: ds.DataSet) -> ds.DataSet:
         return join_cols([
             DefaultColSpecs.type_one(ds, col_nm)
             for col_nm in ds.data
         ])
 
     @staticmethod
-    def type_one(ds: DataSet, col_nm: str) -> DataSet:
+    def type_one(ds: ds.DataSet, col_nm: str) -> ds.DataSet:
         return DefTypeColTI(
             name=DEF_COL_TYPE_TI_NM
         ).exec(**{DS: newds.select_col(ds, col_nm)})
 
     @staticmethod
-    def resample_all(ds: DataSet, freq: str) -> DataSet:
+    def resample_all(ds: ds.DataSet, freq: str) -> ds.DataSet:
         """
         Resample all columns.
         """
@@ -302,7 +298,7 @@ class DefaultColSpecs(AQLObject):
         ])
 
     @staticmethod
-    def resample_one(ds: DataSet, col_nm, freq: str) -> DataSet:
+    def resample_one(ds: ds.DataSet, col_nm, freq: str) -> ds.DataSet:
         """
         Resample one column.
         """
@@ -322,7 +318,7 @@ class DefTypeColTI(AQLObject):
         """
         Type-casts a DataSet column.
         """
-        dset = newds.retype_cols(kwargs[DS], trans.DEF_TYPE)
+        dset = newds.retype_cols(kwargs[DS], ds.DEF_TYPE)
         if len(dset) >= 1:
             return dset
         return kwargs[DS]
@@ -418,7 +414,7 @@ class FormatColTI(AQLField):
         """
         Applies string format to a DataSet column.
         """
-        return format_ds(kwargs[DS], self.value)
+        return newds.format_cols(kwargs[DS], self.value)
 
 
 class RenameColTI(AQLField):
@@ -462,7 +458,7 @@ class AQLRowJoins(AQLList):
     """
     Holds list of row joins.
     """
-    def exec(self, **kwargs) -> DataSet:
+    def exec(self, **kwargs) -> ds.DataSet:
         # print("Exec'ing row joins")
         for ent in self.lst:
             kwargs[DSS] = ent.exec(**kwargs)
@@ -473,7 +469,7 @@ class AQLRowJoin(AQLList):
     """
     Holds list of API IDs to join vertically.
     """
-    def exec(self, **kwargs) -> List[DataSet]:
+    def exec(self, **kwargs) -> List[ds.DataSet]:
         dss = kwargs[DSS]
         lst = super().exec(**kwargs)
         # print(f'Vertically joining dss from APIS in {lst}')

@@ -72,6 +72,7 @@ DATE = 'date'
 YEAR_BEGIN_OFFSET = pd.tseries.offsets.YearBegin(1)
 DATE_TIME_PD_TYPE = 'datetime64[ns]'
 FLOAT64 = 'float64'
+DEF_TYPE = FLOAT64
 INT64 = 'int64'
 PANDAS_INT64 = 'Int64'
 VALID_LABELS = ['right', 'left']
@@ -579,6 +580,13 @@ class DataSet(object):
             # check if pandas fixed this
             self.data = self.data.astype(FLOAT64)
         self.data = self.data.astype(new_type)
+
+    def format_cols(self, fmt):
+        for col_nm in self.data:
+            self.data[col_nm] = self.data[col_nm].map(lambda x: f'{x:{fmt}}')
+            col = self.get_col(col_nm)
+            # why do we make the new type 'object'?
+            col.type_ = 'object'
 
     def longer_time_to_shorter(self, freq: str, func: str = FWD_FILL):
         """
