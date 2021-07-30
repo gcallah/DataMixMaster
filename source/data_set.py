@@ -598,10 +598,10 @@ class DataSet(object):
         self.data = pd.concat([
             _ltts_col(
                 self.get_col(col_nm),
-                self.stype,
                 self.data[col_nm],
+                func,
                 freq,
-                func
+                self.stype,
             )
             for col_nm in self.data
         ], axis=PANDAS_COL_AXIS)
@@ -729,10 +729,10 @@ DOMAIN_TYPE_TO_STTL_METHOD = {
 
 
 def _ltts_col(col: Col,
-              stype: str,
               series: pd.Series,
+              func: str,
               freq: str,
-              func: str = None) -> pd.Series:
+              stype: str) -> pd.Series:
     """
     Convert column from a longer to a shorter period column.
     """
@@ -742,12 +742,17 @@ def _ltts_col(col: Col,
     if not func:
         func = DOMAIN_TYPE_TO_LTTS_METHOD[col.domain_type]
     if func == FWD_FILL:
-        # convert date index to period index in pandas:
-        series = series.to_period(freq=stype)
-        # because we need a period index to do this:
-        series = series.resample(freq).ffill()
-        # convert period index back to date index in pandas:
-        series.index = series.index.to_timestamp()
+        series = _fwd_fill(series, freq, stype)
+    return series
+
+
+def _fwd_fill(series: pd.Series, freq: str, stype: str) -> pd.Series:
+    # convert date index to period index in pandas:
+    series = series.to_period(freq=stype)
+    # because we need a period index to do this:
+    series = series.resample(freq).ffill()
+    # convert period index back to date index in pandas:
+    series.index = series.index.to_timestamp()
     return series
 
 
