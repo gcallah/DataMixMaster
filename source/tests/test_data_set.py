@@ -491,6 +491,18 @@ def test_shorter_time_to_longer_for_total():
     assert dset.data[ds.TEST_COL_NM]['2020-01-01'] == 3
 
 
+@pytest.mark.skip("Feature under development.")
+def test_longer_time_to_shorter_for_total():
+    """
+    Assert that columns with "total" domain type, by default, divide out
+    evenly into the shorter time intervals.
+    """
+    dset = copy.deepcopy(ds.TEST_DS_1YR)
+    dset.get_col(ds.TEST_COL_NM).domain_type = ds.TOTAL
+    dset.longer_time_to_shorter(freq='1M')
+    assert dset.data[ds.TEST_COL_NM]['2020-01-01'] == 2
+
+
 @patch('source.data_set.call')
 def test_reading_cols_from_apis_db(call):
     """

@@ -5,6 +5,7 @@ This is our fundamental class for representing the data
 we get from an API, as well as the new data sets we
 get from combining APIs.
 """
+import copy
 import json
 import pathlib
 from typing import List, Union, Optional
@@ -82,6 +83,7 @@ VALID_CLOSED = ['right', 'left']
 FWD_FILL = 'ffill'  # forward fill
 MEAN = 'mean'
 FIRST = 'first'
+DIV = 'div'
 SUM = 'sum'
 DEF_ORIGIN = 'start_day'
 
@@ -588,19 +590,22 @@ class DataSet(object):
             # why do we make the new type 'object'?
             col.type_ = 'object'
 
-    def longer_time_to_shorter(self, freq: str, func: str = FWD_FILL):
+    def longer_time_to_shorter(self, freq: str, func: str = None):
         """
         Breakout data to fit a shorter time frame.
         Right now, FWD_FILL is our only func!
         """
-        if func is None or func == FWD_FILL:
-            # convert date index to period index in pandas:
-            self.data = self.data.to_period(freq=self.stype)
-            # because we need a period index to do this:
-            self.data = self.data.resample(freq).ffill()
-            # convert period index back to date index in pandas:
-            self.data.index = self.data.index.to_timestamp()
-            self.stype = freq
+        self.data = pd.concat([
+            _ltts_col(
+                self.get_col(col_nm),
+                self.stype,
+                self.data[col_nm],
+                freq,
+                func
+            )
+            for col_nm in self.data
+        ], axis=PANDAS_COL_AXIS)
+        self.stype = freq
 
     def shorter_time_to_longer(self,
                                freq: str,
@@ -709,10 +714,41 @@ def _cols_from_api_call_deprecated(api: dict,
 
 # maps domain types to the default method used to transform
 # a dataset from a shorter time to a longer one.
+DOMAIN_TYPE_TO_LTTS_METHOD = {
+    TOTAL: FWD_FILL,
+    None: FWD_FILL
+}
+
+
+# maps domain types to the default method used to transform
+# a dataset from a shorter time to a longer one.
 DOMAIN_TYPE_TO_STTL_METHOD = {
     TOTAL: SUM,
     None: MEAN
 }
+
+
+def _ltts_col(col: Col,
+              stype: str,
+              series: pd.Series,
+              freq: str,
+              func: str = None) -> pd.Series:
+    """
+    Convert column from a longer to a shorter period column.
+    """
+    # out of caution, make a deep copy.
+    # todo: determine if this is really necessary
+    series = copy.deepcopy(series)
+    if not func:
+        func = DOMAIN_TYPE_TO_LTTS_METHOD[col.domain_type]
+    if func == FWD_FILL:
+        # convert date index to period index in pandas:
+        series = series.to_period(freq=stype)
+        # because we need a period index to do this:
+        series = series.resample(freq).ffill()
+        # convert period index back to date index in pandas:
+        series.index = series.index.to_timestamp()
+    return series
 
 
 def _sttl_col(col: Col,
@@ -723,13 +759,11 @@ def _sttl_col(col: Col,
               label: str = None,
               closed: str = None):
     """
-    Convert column from shorter to longer period column.
+    Convert column from a shorter to a longer period column.
     """
     if not func:
         func = DOMAIN_TYPE_TO_STTL_METHOD[col.domain_type]
     try:
-        import sys
-        print(f'{series=}', file=sys.stderr)
         series = series.astype(FLOAT64)
         col.type_ = FLOAT64
     except ValueError:
