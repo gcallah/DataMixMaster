@@ -26,6 +26,8 @@ AQL_DIR = os.getenv("AQL_DIR", default="aql")
 TEST_DATA_DIR = pathlib.Path(os.getenv('TEST_DATA_DIR', '../test_data'))
 SAMPLES_DIR = "yaml_samples"
 DS_MIX_STR_INT_CSV = 'ds_mix_str_int.csv'
+DS_ALL_STR_CSV = 'ds_all_str.csv'
+
 
 @patch.object(DataSet, 'from_api_call')
 def test_default_column_specs_downsample(from_api_call):
@@ -75,6 +77,14 @@ def test_default_column_typing_mixed_str_int():
     assert len(dset) > 0
 
 
+def test_default_column_typing_all_str():
+    dset = ds.from_csv_file(TEST_DATA_DIR / DS_ALL_STR_CSV)
+    orig_dset = copy.deepcopy(dset)
+    exec_kwargs = {obj.DS: dset}
+    dset = obj.DefTypeColTI(name='test').exec(**exec_kwargs)
+    assert dset == orig_dset
+
+
 @patch.object(DataSet, 'from_api_call')
 def test_default_column_specs_upsample(from_api_call):
     """
@@ -110,10 +120,10 @@ def test_default_column_specs_upsample(from_api_call):
     correct_index = pd.date_range(
         start='1/1/2020', periods=24, freq='1MS'
     )
-    correct_data = ['1', '1', '1', '1', '1', '1',
-                    '1', '1', '1', '1', '1', '1',
-                    '2', '2', '2', '2', '2', '2',
-                    '2', '2', '2', '2', '2', '2',]
+    correct_data = [1.0, 1.0, 1.0, 1.0, 1.0, 1.0,
+                    1.0, 1.0, 1.0, 1.0, 1.0, 1.0,
+                    2.0, 2.0, 2.0, 2.0, 2.0, 2.0,
+                    2.0, 2.0, 2.0, 2.0, 2.0, 2.0]
     correct_col_nms = ['val']
     correct_df = pd.DataFrame(data=correct_data,
                               index=correct_index,

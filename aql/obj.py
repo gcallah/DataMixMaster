@@ -4,6 +4,7 @@
 """
 File contains classes AQL program.
 """
+import copy
 import sys
 from typing import List
 
@@ -275,17 +276,31 @@ class DefaultColSpecs(AQLObject):
         ds = kwargs[DS].copy()
         if not (freq := kwargs.get(FREQ)):
             return ds
-        return join_cols(self.resample_all(ds, freq))
+        ds = self.type_all(ds)
+        return self.resample_all(ds, freq)
 
     @staticmethod
-    def resample_all(ds: DataSet, freq: str) -> List[DataSet]:
+    def type_all(ds: DataSet) -> DataSet:
+        return join_cols([
+            DefaultColSpecs.type_one(ds, col_nm)
+            for col_nm in ds.data
+        ])
+
+    @staticmethod
+    def type_one(ds: DataSet, col_nm: str) -> DataSet:
+        return DefTypeColTI(
+            name=DEF_COL_TYPE_TI_NM
+        ).exec(**{DS: newds.select_col(ds, col_nm)})
+
+    @staticmethod
+    def resample_all(ds: DataSet, freq: str) -> DataSet:
         """
         Resample all columns.
         """
-        return [
+        return join_cols([
             DefaultColSpecs.resample_one(ds, col_nm, freq)
             for col_nm in ds.data
-        ]
+        ])
 
     @staticmethod
     def resample_one(ds: DataSet, col_nm, freq: str) -> DataSet:
@@ -309,7 +324,10 @@ class DefTypeColTI(AQLObject):
         Type-casts a DataSet column.
         """
         # print(f"Type-cast to {trans.DEF_DOWNSAMPLE_TYPE=}")
-        return type_ds(kwargs[DS], trans.DEF_DOWNSAMPLE_TYPE)
+        ds = type_ds(copy.deepcopy(kwargs[DS]), trans.DEF_TYPE)
+        if len(ds) >= 1:
+            return ds
+        return kwargs[DS]
 
 
 class AQLColSpecs(AQLList):
