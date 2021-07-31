@@ -68,8 +68,8 @@ def _merge(ds1: DataSet,
     )
     cols = ds1.cols + ds2.cols
     return DataSet(
-        name=f'{ds1.name} + {ds2.name}',
-        descr=f'{ds1.descr} + {ds2.descr}',
+        name=_get_merge_name(ds1, ds2),
+        descr=_get_merge_descr(ds1, ds2),
         dtype=ds1.dtype,
         stype=ds1.stype,
         our_hdrs=None,
@@ -77,6 +77,18 @@ def _merge(ds1: DataSet,
         cols=cols,
         df=df
     )
+
+
+def _get_merge_name(ds1: DataSet, ds2: DataSet):
+    if ds1.name != ds2.name:
+        return f'{ds1.name} + {ds2.name}'
+    return ds1.name
+
+
+def _get_merge_descr(ds1: DataSet, ds2: DataSet):
+    if ds1.descr != ds2.descr:
+        return f'{ds1.descr} + {ds2.descr}'
+    return ds1.descr
 
 
 def _no_common_index(dss: List[DataSet]) -> bool:

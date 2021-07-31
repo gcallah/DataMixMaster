@@ -713,7 +713,7 @@ def _cols_from_api_call_deprecated(api: dict,
 
 
 # maps domain types to the default method used to transform
-# a dataset from a shorter time to a longer one.
+# a dataset from a longer time to a shorter one.
 DOMAIN_TYPE_TO_LTTS_METHOD = {
     TOTAL: FWD_FILL,
     None: FWD_FILL
