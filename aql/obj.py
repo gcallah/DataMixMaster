@@ -7,11 +7,11 @@ File contains classes AQL program.
 import sys
 from typing import List
 
+import common.log as lg
 import aql.new_ds_from_old as newds
 import source.data_set as ds
 
 from exceptions.exceptions import BadQueryError
-from common.log import log_info
 
 from source.join_cols import join_cols
 from source.join_rows import join_rows
@@ -40,7 +40,7 @@ class AQLObject:
 
     def _indent_print(self, indent):
         spaces = " "*indent
-        log_info(spaces + str(self))
+        lg.log_info(spaces + str(self))
 
     def pretty_print(self, indent=0):
         self._indent_print(indent)
@@ -65,7 +65,7 @@ class AQLDict(AQLObject):
         return ret
 
     def exec(self, **kwargs) -> dict:
-        # print("Exec'ing ", self.name)
+        lg.log_debug(f"Execing {self.name}")
         ret = dict()
         for key in self.dct:
             ret[key] = self.dct[key].exec(**kwargs)
@@ -92,7 +92,7 @@ class OrderedAQLDict(AQLDict):
         self.order = [k for k in order if k in dct]
 
     def exec(self, **kwargs):
-        # print(f"Exec'ing {self.name} in this order: {self.order}")
+        lg.log_debug(f"Exec'ing {self.name} in this order: {self.order}")
         ret = kwargs.copy()
         for key in self.order:
             ret[key] = self.dct[key].exec(**ret)
@@ -108,11 +108,12 @@ class AQLField(AQLObject):
         self.value = value
 
     def exec(self, **kwargs):
+        lg.log_debug(f"Execing {self.name}")
         return self.value
 
     def pretty_print(self, indent=0):
         self._indent_print(indent)
-        log_info(" "*(indent+TAB_STOP) + str(self.value))
+        lg.log_info(" "*(indent+TAB_STOP) + str(self.value))
 
 
 class AQLList(AQLObject):
@@ -133,7 +134,7 @@ class AQLList(AQLObject):
         Executes each element of the list independently of the others. Returns
         list of results.
         """
-        # print("Exec'ing ", self.name)
+        lg.log_debug(f"Execing {self.name}")
         ret = []
         for elm in self.lst:
             ret.append(elm.exec(**kwargs))
@@ -237,7 +238,6 @@ class AQLRowSpec(AQLList):
     A list of criteria to filter out a DataSet's rows.
     """
     def exec(self, **kwargs):
-        # print(f"Filter rows.")
         kwargs = kwargs.copy()
         for row_cond in self.lst:
             kwargs[DS] = row_cond.exec(**kwargs)
@@ -252,7 +252,7 @@ class AQLRowCond(AQLField):
         """
         Filters rows by condition.
         """
-        # print(f"Filter rows by condition: {self.value}")
+        lg.log_debug(f"Filter rows by condition: {self.value}")
         return newds.select_rows(kwargs[DS], self.value)
 
 
@@ -496,6 +496,7 @@ class AQLTitle(AQLField):
         """
         Gives the DataSet a new title.
         """
+        lg.log_debug(f"Execing {self.name}")
         return kwargs[DS].set_title(self.value)
 
 
@@ -507,6 +508,7 @@ class AQLOrient(AQLField):
         """
         Gives the DataSet a new title.
         """
+        lg.log_debug(f"Execing {self.name}")
         kwargs[DS].orient(self.value)
         return kwargs[DS]
 
@@ -519,6 +521,7 @@ class AQLSort(AQLField):
         """
         Returns a sorted DataSet.
         """
+        lg.log_debug(f"Execing {self.name}")
         return newds.sort(kwargs[DS], self.value)
 
 
@@ -530,6 +533,7 @@ class AQLStart(AQLField):
         """
         Filters out rows before the start datetime.
         """
+        lg.log_debug(f"Execing {self.name}")
         return kwargs[DS].filter_start(self.value)
 
 
@@ -542,12 +546,14 @@ class AQLFilter(AQLField):
         Filters the DataSet with the filter passed
         in AQLField.
         """
-        return newds.post_filter(kwargs[DS], self.value)
+        lg.log_debug(f"Execing {self.name} with {self.value}")
+        dset = newds.post_filter(kwargs[DS], self.value)
+        return dset
 
 
 def main():
     if len(sys.argv) < 2:
-        log_info(f"Usage: {sys.argv[0]} [yaml_file]")
+        lg.log_info(f"Usage: {sys.argv[0]} [yaml_file]")
         return
     yaml_file = open(sys.argv[1], "r")
     yaml_text = yaml_file.read()
@@ -555,7 +561,7 @@ def main():
     prog = parse_aql(yaml_text)
     prog.pretty_print()
     dset = prog.exec()
-    log_info(dset)
+    lg.log_info(dset)
 
 
 if __name__ == "__main__":

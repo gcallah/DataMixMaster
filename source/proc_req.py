@@ -11,12 +11,13 @@ from typing import Optional, List
 
 from propargs.propargs import PropArgs, get_prop
 
+import common.str_utils as sutl
+import common.log as lg
 from aql.parse import (
     parse_aql, QUERIES, BEFORE_QUERIES, FREQ, ID, POST_JOIN,
     FILTER
 )
 import aql.implemented as impl
-import common.str_utils as sutl
 from source.constants import (
     SUB_PROC_RESP_SEP, API_IDS, API_ID,
     STRIP_NAN  # noqa
@@ -35,6 +36,7 @@ SPEC_STR = 'SPEC_STR'
 
 def main():
     try:
+        lg.log_debug("In sub-process; fetching data set.")
         ds = _fetch_ds()
     except ExceptionWithCodeAndMsg as ex:
         http_code = ex.http_code
@@ -63,10 +65,11 @@ def _fetch_ds() -> DataSet:
         client_req=sutl.is_true(get_prop(CLIENT_REQ)),
         freq=get_prop(FREQ)
     )
+    lg.log_debug(f"In sub-process; {query_str=}")
     prog = parse_aql(query_str, **_pa_to_kwargs(pa))
     if impl.implemented(prog):
-        ds = prog.exec()
-        return ds
+        lg.log_debug(f"In sub-process; prog={str(prog)}")
+        return prog.exec()
     else:
         # todo: write test where this is raised
         raise wz.NotImplemented(DEF_NOT_IMPL_MSG)
