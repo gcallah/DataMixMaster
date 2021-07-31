@@ -28,12 +28,8 @@ GET = 'GET'
 POST = 'POST'
 
 # dtypes
-TIME_SERIES = 'time series'
-GEOGRAPHIC = 'geographic'
-AGE = 'age'
 
 # stypes
-POSTAL_CODE = 'postal code'
 
 # Data Fetch Request Fields
 API_ID = 'api_id'

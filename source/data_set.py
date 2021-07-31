@@ -15,19 +15,17 @@ import typing
 import common.time_fmts as tfmt
 
 from source.api import call, URL
-from source.constants import (
-    PANDAS_COL_AXIS,
-    GEOGRAPHIC,
-    POSTAL_CODE, AGE,
-)
 from source.key.make import make_pk
 from source.add_cols import add_cols
 from source.response_parser import extract_df, ORIENTATION, DEF_ORIENTATION
 
 # types of DataSets:
+GEOGRAPHIC = 'geographic'
+AGE = 'age'
 TIME_SERIES = 'time series'  # being cut over from constants
 
 # DataSet fields
+POSTAL_CODE = 'postal code'
 NAME = 'name'
 DESCR = 'descr'
 TAG = 'tag'
@@ -69,6 +67,7 @@ DEF_ORDER = ASC
 DATE = 'date'
 
 # pandas
+PANDAS_COL_AXIS = 1
 YEAR_BEGIN_OFFSET = pd.tseries.offsets.YearBegin(1)
 DATE_TIME_PD_TYPE = 'datetime64[ns]'
 FLOAT64 = 'float64'

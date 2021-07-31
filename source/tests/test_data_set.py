@@ -19,9 +19,6 @@ import source.data_set as ds
 # don't know why we need to do:
 from source.data_set import DTYPE, STYPE
 
-from source.constants import (
-    TIME_SERIES,
-)
 from source.data_set import (
     DataSet, Col, DATA_DESCR, DEF_ORDER, DROP_COLS,
     RENAME_COLS, DEF_DATA_DESCR
@@ -49,7 +46,7 @@ def test_get_common_pk_nm():
     """
     WEEK needs a number before it to be a valid stype.
     """
-    assert isinstance(ds.get_common_pk_nm(TIME_SERIES, f"1{tfmt.WEEK}"), str)
+    assert isinstance(ds.get_common_pk_nm(ds.TIME_SERIES, f"1{tfmt.WEEK}"), str)
 
 
 def test_floor_month():
@@ -100,7 +97,7 @@ def test_ds_str():
     dset = DataSet(
         name="hello world",
         descr="I'm here for my test.",
-        dtype=TIME_SERIES,
+        dtype=ds.TIME_SERIES,
         stype=tfmt.BEG_MONTH,
         our_hdrs=our_headers,
         api_resp_hdrs=api_resp_headers,
@@ -150,7 +147,7 @@ def test_len_w_data():
     """
     Test len method works when the DataSet has data.
     """
-    common_pk_nm = ds.get_common_pk_nm(TIME_SERIES, '1D')
+    common_pk_nm = ds.get_common_pk_nm(ds.TIME_SERIES, '1D')
 
     index = pd.date_range(start='1/1/2020',
                           periods=3,
@@ -165,7 +162,7 @@ def test_len_w_data():
 
     ds1 = DataSet(name='test',
                   descr='test ds that starts on jan 1st 2020',
-                  dtype=TIME_SERIES,
+                  dtype=ds.TIME_SERIES,
                   stype='1D',
                   df=df1)
 
@@ -200,7 +197,7 @@ def test_from_json_retains_types():
 
     dset = DataSet(name='test',
                    descr='test transform from monthly to yearly',
-                   dtype=TIME_SERIES,
+                   dtype=ds.TIME_SERIES,
                    stype='1D',
                    cols=cols,
                    df=df)
@@ -238,7 +235,7 @@ def test_user_supplied_column(call):
         ADD_COLS: {
             "metal": "gold"
         },
-        DTYPE: TIME_SERIES,
+        DTYPE: ds.TIME_SERIES,
         STYPE: '1MS',
         COL_HDR_PATH: ['observations'],
         COL_HDR_KIND: KEY,
@@ -260,9 +257,9 @@ def test_user_supplied_column(call):
 
     call.return_value = api, resp
 
-    ds = DataSet.from_api_call(NON_EXISTENT_API)
+    dset = DataSet.from_api_call(NON_EXISTENT_API)
 
-    assert set(ds.data.columns) == {"metal", COL1, COL2}
+    assert set(dset.data.columns) == {"metal", COL1, COL2}
 
 
 @patch('source.data_set.call')
@@ -271,7 +268,7 @@ def test_weekly_json(call):
     Test getting a quarterly time series json response.
     """
     api = {
-        DTYPE: TIME_SERIES,
+        DTYPE: ds.TIME_SERIES,
         STYPE: f'1{tfmt.WEEK}',
         COL_HDR_PATH: ['observations'],
         COL_HDR_KIND: KEY,
@@ -308,7 +305,7 @@ def test_quarterly_json(call):
     Test getting a quarterly time series json response.
     """
     api = {
-        DTYPE: TIME_SERIES,
+        DTYPE: ds.TIME_SERIES,
         STYPE: f'1{tfmt.QUARTER}',
         COL_HDR_PATH: ['observations'],
         COL_HDR_KIND: KEY,
@@ -345,7 +342,7 @@ def test_drop_cols(call):
     """
     api = {
         DROP_COLS: ['realtime_start', 'realtime_end', 'not-a-col-in-the-data'],
-        DTYPE: TIME_SERIES,
+        DTYPE: ds.TIME_SERIES,
         STYPE: '1MS',
         COL_HDR_PATH: ['observations'],
         COL_HDR_KIND: KEY,
@@ -386,7 +383,7 @@ def test_rename_cols(call):
             COL1: 'new name 1',
             COL2: 'new name 2'
         },
-        DTYPE: TIME_SERIES,
+        DTYPE: ds.TIME_SERIES,
         STYPE: '1M',
         COL_HDR_PATH: ['observations'],
         COL_HDR_KIND: KEY,
@@ -421,7 +418,7 @@ def test_data_set_copy():
         name='test',
         descr='test descr',
         tag='tag',
-        dtype=TIME_SERIES,
+        dtype=ds.TIME_SERIES,
         stype='1D',
         our_hdrs=dict(hdr='val'),
         api_resp_hdrs=dict(resp_code='things went well!'),
@@ -507,7 +504,7 @@ def test_reading_cols_from_apis_db(call):
                 ds.DROP: True
             }
         },
-        DTYPE: TIME_SERIES,
+        DTYPE: ds.TIME_SERIES,
         STYPE: '1M',
         COL_HDR_PATH: ['observations'],
         COL_HDR_KIND: KEY,

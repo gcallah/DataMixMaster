@@ -9,7 +9,6 @@ import pandas as pd
 import common.time_fmts as tfmt
 import source.data_set as ds
 
-from source.constants import TIME_SERIES
 from source.key.discover import PKDiscover
 from source.key.multi_col_date import multi_col_date
 
@@ -73,7 +72,7 @@ def _type_index(dtype, stype, df):
     """
     Type-casts DataFrame index.
     """
-    if dtype == TIME_SERIES:
+    if dtype == ds.TIME_SERIES:
         df.index = pd.to_datetime(df.index)
         fmt = tfmt.get_date_fmt(stype)
         df.index = df.index.strftime(fmt)

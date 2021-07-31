@@ -3,7 +3,7 @@ from datetime import datetime
 
 import pandas as pd
 
-from source.constants import TIME_SERIES, PANDAS_COL_AXIS
+import source.data_set as ds
 from source.key.make import make_pk
 from source.key import multi_col_date
 from source.key import make as make_key
@@ -21,7 +21,7 @@ def test_Ymd():
         "name": "Opportunity Insights Job Postings",
         "descr": "Opportunity Insights Job Postings",
         "format": "csv",
-        "dtype": TIME_SERIES,
+        "dtype": ds.TIME_SERIES,
         "stype": "1M",
         "url": "dummy url",
         make_key.KEY_TYPE: 3,
@@ -63,7 +63,7 @@ def test_Ymd():
             token[multi_col_date.COL]
             for token in api[multi_col_date.PK_TOKENS]
         ],
-        axis=PANDAS_COL_AXIS
+        axis=ds.PANDAS_COL_AXIS
     )
     df = make_pk(api, df)
     assert df.equals(correct_df)
@@ -81,7 +81,7 @@ def test_yBj():
         "name": "Opportunity Insights Job Postings",
         "descr": "Opportunity Insights Job Postings",
         "format": "csv",
-        "dtype": TIME_SERIES,
+        "dtype": ds.TIME_SERIES,
         "stype": "1M",
         "url": "dummy url",
         make_key.KEY_TYPE: 3,
@@ -123,7 +123,7 @@ def test_yBj():
             token[multi_col_date.COL]
             for token in api[multi_col_date.PK_TOKENS]
         ],
-        axis=PANDAS_COL_AXIS
+        axis=ds.PANDAS_COL_AXIS
     )
     df = make_pk(api, df)
     assert df.equals(correct_df)
@@ -138,7 +138,7 @@ def test_two_date_parts_one_col():
         "name": "Opportunity Insights Job Postings",
         "descr": "Opportunity Insights Job Postings",
         "format": "csv",
-        "dtype": TIME_SERIES,
+        "dtype": ds.TIME_SERIES,
         "stype": "1M",
         "url": "dummy url",
         make_key.KEY_TYPE: 3,
@@ -175,7 +175,7 @@ def test_two_date_parts_one_col():
             token[multi_col_date.COL]
             for token in api[multi_col_date.PK_TOKENS]
         ],
-        axis=PANDAS_COL_AXIS
+        axis=ds.PANDAS_COL_AXIS
     )
     df = make_pk(api, df)
     assert df.equals(correct_df)
@@ -190,7 +190,7 @@ def test_default_year():
         "name": "Opportunity Insights Job Postings",
         "descr": "Opportunity Insights Job Postings",
         "format": "csv",
-        "dtype": TIME_SERIES,
+        "dtype": ds.TIME_SERIES,
         "stype": "1M",
         "url": "dummy url",
         make_key.KEY_TYPE: 3,
@@ -223,7 +223,7 @@ def test_default_year():
             token[multi_col_date.COL]
             for token in api[multi_col_date.PK_TOKENS]
         ],
-        axis=PANDAS_COL_AXIS
+        axis=ds.PANDAS_COL_AXIS
     )
     df = make_pk(api, df)
     assert df.equals(correct_df)

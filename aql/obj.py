@@ -162,7 +162,6 @@ class AQLProg(OrderedAQLDict):
     def exec(self) -> ds.DataSet:
         kwargs = dict()
         for k in self.order:
-            # print(f'step {k} {kwargs=}')
             kwargs.update(self.dct[k].exec(**kwargs))
         return kwargs.get(DS)
 
@@ -228,9 +227,9 @@ class AQLIndexShift(AQLField):
         Shifts a DataSet's index.
         """
         # print(f"Shift DataSet index.")
-        ds = kwargs[DS]
-        ds.shift_index(self.value)
-        return ds
+        dset = kwargs[DS]
+        dset.shift_index(self.value)
+        return dset
 
 
 class AQLRowSpec(AQLList):
@@ -268,42 +267,42 @@ class DefaultColSpecs(AQLObject):
         DataSet's frequency, then applies a default transformation.
         """
         from aql.parse import FREQ
-        ds = kwargs[DS].copy()
+        dset = kwargs[DS].copy()
         if not (freq := kwargs.get(FREQ)):
-            return ds
-        ds = self.type_all(ds)
-        return self.resample_all(ds, freq)
+            return dset
+        dset = self.type_all(dset)
+        return self.resample_all(dset, freq)
 
     @staticmethod
-    def type_all(ds: ds.DataSet) -> ds.DataSet:
+    def type_all(dset: ds.DataSet) -> ds.DataSet:
         return join_cols([
-            DefaultColSpecs.type_one(ds, col_nm)
-            for col_nm in ds.data
+            DefaultColSpecs.type_one(dset, col_nm)
+            for col_nm in dset.data
         ])
 
     @staticmethod
-    def type_one(ds: ds.DataSet, col_nm: str) -> ds.DataSet:
+    def type_one(dset: ds.DataSet, col_nm: str) -> ds.DataSet:
         return DefTypeColTI(
             name=DEF_COL_TYPE_TI_NM
-        ).exec(**{DS: newds.select_col(ds, col_nm)})
+        ).exec(**{DS: newds.select_col(dset, col_nm)})
 
     @staticmethod
-    def resample_all(ds: ds.DataSet, freq: str) -> ds.DataSet:
+    def resample_all(dset: ds.DataSet, freq: str) -> ds.DataSet:
         """
         Resample all columns.
         """
         return join_cols([
-            DefaultColSpecs.resample_one(ds, col_nm, freq)
-            for col_nm in ds.data
+            DefaultColSpecs.resample_one(dset, col_nm, freq)
+            for col_nm in dset.data
         ])
 
     @staticmethod
-    def resample_one(ds: ds.DataSet, col_nm, freq: str) -> ds.DataSet:
+    def resample_one(dset: ds.DataSet, col_nm, freq: str) -> ds.DataSet:
         """
         Resample one column.
         """
         return newds.resample(
-            newds.select_col(ds.copy(), col_nm),
+            newds.select_col(dset.copy(), col_nm),
             period=freq,
         )
 
@@ -425,9 +424,8 @@ class RenameColTI(AQLField):
         """
         Rename a DataSet's column.
         """
-        ds = kwargs[DS]
-        # print(f"Rename DataSet col {ds.cols[0].name} to {self.value}")
-        return newds.rename_col(kwargs[DS], ds.cols[0].name, self.value)
+        dset = kwargs[DS]
+        return newds.rename_col(dset, dset.cols[0].name, self.value)
 
 
 class AQLReduce(AQLDict):
@@ -556,8 +554,8 @@ def main():
     from aql.parse import parse_aql
     prog = parse_aql(yaml_text)
     prog.pretty_print()
-    ds = prog.exec()
-    log_info(ds)
+    dset = prog.exec()
+    log_info(dset)
 
 
 if __name__ == "__main__":
