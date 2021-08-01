@@ -3,8 +3,6 @@
 """
 This file contains the tests for api.py.
 """
-from propargs.propargs import PropArgs
-
 from source.api import _bld_url, PARAMS, URL, VAR_PARAMS
 
 
@@ -12,7 +10,6 @@ def test_bld_url_no_param():
     """
     Test that we can build a url with no parameters.
     """
-
     api = {
         "url": "https://url.com/data"
     }
@@ -25,7 +22,6 @@ def test_bld_url_single_param():
     """
     Test that we can build a url with one parameter.
     """
-
     api = {
         "url": "https://url.com/data",
         "params":
@@ -42,7 +38,6 @@ def test_bld_url_multi_param():
     """
     Test that we can build a url with more than one paramter.
     """
-
     mock_api_2 = {
         "url": "https://url.com/data",
         "params":
@@ -57,7 +52,6 @@ def test_bld_url_multi_param():
                 "UserID": "51FA2546"
             }
     }
-
     url = _bld_url(api=mock_api_2)
     assert url == "https://url.com/data"\
                   "?&method=GetData&DataSetName=GDPbyIndustry"\

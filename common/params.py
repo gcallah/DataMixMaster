@@ -3,9 +3,9 @@
 This module contains all knowledge about outside params (or props)
 we need in our programs.
 Currently we use the prop_args pypi package to manage these.
-But the main developer of that package is pretty unreliable, so
-we have no idea if he will continue to maintain it.
-Wrap it all here!
+But the main developer of that package is VERY unreliable,
+and liable to fits of madness, so let's not count on it elsewhere:
+Wrap all calls to it here!
 """
 
 import propargs.propargs as pa
@@ -14,5 +14,16 @@ API_ID = 'api_id'
 API_IDS = 'api_ids'
 
 
+def create_props(name, contents=None):
+    return pa.PropArgs.create_props('props', prop_dict=contents)
+
+
 def get_prop(prop_nm, default=None):
     return pa.get_prop(prop_nm, default_val=default)
+
+
+def to_dict(props):
+    """
+    Return properties as dict.
+    """
+    return {k: props.get(k) for k in props}

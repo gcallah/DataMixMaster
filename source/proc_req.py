@@ -9,8 +9,6 @@ from http.client import OK
 from pathlib import Path
 from typing import Optional, List
 
-from propargs.propargs import PropArgs, get_prop
-
 import common.str_utils as sutl
 import common.log as lg
 import common.params as prms
@@ -54,18 +52,18 @@ def print_response(http_code, payload):
 
 
 def _fetch_ds() -> DataSet:
-    pa = PropArgs.create_props('props', prop_dict=_env_to_prop_dict())
-    api_ids = get_prop(prms.API_IDS)
+    props = prms.create_props('props', contents=_env_to_prop_dict())
+    api_ids = prms.get_prop(prms.API_IDS)
     query_str = _get_query_str(
-        api_id=get_prop(prms.API_ID),
+        api_id=prms.get_prop(prms.API_ID),
         api_ids=api_ids.split(',') if api_ids else None,
-        spec_file_nm=get_prop('SPEC_FILE_NM'),
-        spec_str=get_prop(SPEC_STR),
-        client_req=sutl.is_true(get_prop(CLIENT_REQ)),
-        freq=get_prop(FREQ)
+        spec_file_nm=prms.get_prop('SPEC_FILE_NM'),
+        spec_str=prms.get_prop(SPEC_STR),
+        client_req=sutl.is_true(prms.get_prop(CLIENT_REQ)),
+        freq=prms.get_prop(FREQ)
     )
     lg.log_debug(f"In sub-process; {query_str=}")
-    prog = parse_aql(query_str, **_pa_to_kwargs(pa))
+    prog = parse_aql(query_str, **prms.to_dict(props))
     if impl.implemented(prog):
         lg.log_debug(f"In sub-process; prog={str(prog)}")
         return prog.exec()
@@ -120,17 +118,10 @@ def _make_query_str(
 
 def _env_to_prop_dict():
     """
-    Assemble all environment variables into a dict that can initialize PropArgs
+    Assemble all environment variables into a dict that can initialize props.
     """
     env = os.environ
     return {k: dict(val=val) for k, val in env.items()}
-
-
-def _pa_to_kwargs(pa: PropArgs):
-    """
-    Return PropArgs as dict.
-    """
-    return {k: pa.get(k) for k in pa}
 
 
 if __name__ == "__main__":
