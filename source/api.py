@@ -5,12 +5,12 @@ This module contains the code involved in fetching from an API.
 import json
 from http.client import OK
 
-from propargs.propargs import get_prop
 from typing import Tuple, Union
 
 import requests
 from requests.models import Response
 
+import common.params as prms
 from exceptions.exceptions import APINotFoundError, InactiveAPIError
 from source.api_db import get_APIs
 
