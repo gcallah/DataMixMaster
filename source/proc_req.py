@@ -52,7 +52,8 @@ def print_response(http_code, payload):
 
 
 def _fetch_ds() -> DataSet:
-    props = prms.create_props('props', contents=_env_to_prop_dict())
+    props = prms.create_props('props',
+                              contents=prms.dict2params(os.environ))
     api_ids = prms.get_prop(prms.API_IDS)
     query_str = _get_query_str(
         api_id=prms.get_prop(prms.API_ID),
@@ -114,14 +115,6 @@ def _make_query_str(
     if client_req:
         aql_dct[POST_JOIN] = {FILTER: STRIP_NAN}
     return yaml.dump(aql_dct)
-
-
-def _env_to_prop_dict():
-    """
-    Assemble all environment variables into a dict that can initialize props.
-    """
-    env = os.environ
-    return {k: dict(val=val) for k, val in env.items()}
 
 
 if __name__ == "__main__":

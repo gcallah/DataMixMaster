@@ -27,3 +27,11 @@ def to_dict(props):
     Return properties as dict.
     """
     return {k: props.get(k) for k in props}
+
+
+def dict2params(dct):
+    """
+    Convert an "ordinary" dict into one suitable for initing
+    props.
+    """
+    return {k: dict(val=val) for k, val in dct.items()}
