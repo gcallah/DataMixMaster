@@ -19,7 +19,7 @@ from aql.parse import (
 )
 import aql.implemented as impl
 from source.constants import (
-    SUB_PROC_RESP_SEP, API_IDS, API_ID,
+    API_IDS, API_ID,
     STRIP_NAN  # noqa
 )
 from exceptions.exceptions import (
@@ -27,7 +27,7 @@ from exceptions.exceptions import (
     FileNotFoundErrorWithMsg  # noqa
 )
 from source.data_set import DataSet
-from source.req_handler import CLIENT_REQ
+from source.req_handler import CLIENT_REQ, SUB_PROC_RESP_SEP
 
 AQL_DIR = os.getenv("AQL_DIR", default="../queries")
 DEF_NOT_IMPL_MSG = "This join is not yet implemented."

@@ -35,9 +35,6 @@ POST = 'POST'
 API_ID = 'api_id'
 API_IDS = 'api_ids'
 
-# separates parts of subprocess response
-SUB_PROC_RESP_SEP = '|||'
-
 STRIP_NAN = 'strip_nan'
 
 # Pandas constants

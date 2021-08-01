@@ -9,7 +9,7 @@ from flask import Response, make_response, Request
 
 from common.log import log_error
 from aql.parse import FREQ
-from source.constants import SUB_PROC_RESP_SEP, API_IDS, API_ID
+from source.constants import API_IDS, API_ID
 from source.converters.converters import convert, JSON, CSV, HTML
 from source.data_set import DataSet
 from exceptions.exceptions import (
@@ -22,6 +22,9 @@ SOURCE_DIR = os.getenv('SOURCE_DIR', default=Path(__file__).parent.absolute())
 
 # python executable
 PY_EXEC = os.getenv('PY_EXEC', default='python')
+
+# separates parts of subprocess response
+SUB_PROC_RESP_SEP = '|||'
 
 FMT = 'fmt'
 PAGE = 'page'
