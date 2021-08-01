@@ -8,5 +8,11 @@ we have no idea if he will continue to maintain it.
 Wrap it all here!
 """
 
+import propargs.propargs as pa
+
 API_ID = 'api_id'
 API_IDS = 'api_ids'
+
+
+def get_prop(prop_nm, default=None):
+    return pa.get_prop(prop_nm, default_val=default)
