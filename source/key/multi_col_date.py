@@ -1,14 +1,13 @@
-# Copyright © 2020 API MixMaster LLC. All rights reserved.
+# Copyright 2020 API MixMaster LLC. All rights reserved.
 """
 This file is for setting the primary key for time series DataSets where the
 primary key is distributed among two or more columns.
+All references to DataFrames must be eliminated from this module!
 """
 import pandas as pd
 import time
 
 from datetime import datetime
-
-from source.constants import PANDAS_COL_AXIS
 
 PK_TOKENS = 'pk_tokens'
 COL = 'col'
@@ -48,6 +47,9 @@ def _drop_date_cols(pk_toks: dict, df: pd.DataFrame) -> pd.DataFrame:
     """
     Drops columns that were used to build the primary key.
     """
+    # temporarily, in order to avoid circular import:
+    from source.data_set import PANDAS_COL_AXIS
+    # ultimately, re-org code to avoid the above
     return df.drop([token[COL] for token in pk_toks], axis=PANDAS_COL_AXIS)
 
 

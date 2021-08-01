@@ -7,19 +7,15 @@ File contains classes AQL program.
 import sys
 from typing import List
 
-import source.transform as trans
-from exceptions.exceptions import BadQueryError
-from common.log import log_info
+import common.log as lg
+import aql.new_ds_from_old as newds
+import source.data_set as ds
 
-from source.data_set import DataSet
+from exceptions.exceptions import BadQueryError
+
 from source.join_cols import join_cols
 from source.join_rows import join_rows
 from source.reduce import reduce
-from source.transform import (
-    type_ds, format_ds
-)
-
-import aql.new_ds_from_old as newds
 
 DS = 'DataSet'
 DSS = 'DataSets'
@@ -44,7 +40,7 @@ class AQLObject:
 
     def _indent_print(self, indent):
         spaces = " "*indent
-        log_info(spaces + str(self))
+        lg.log_info(spaces + str(self))
 
     def pretty_print(self, indent=0):
         self._indent_print(indent)
@@ -69,7 +65,7 @@ class AQLDict(AQLObject):
         return ret
 
     def exec(self, **kwargs) -> dict:
-        # print("Exec'ing ", self.name)
+        lg.log_debug(f"Execing {self.name}")
         ret = dict()
         for key in self.dct:
             ret[key] = self.dct[key].exec(**kwargs)
@@ -96,7 +92,7 @@ class OrderedAQLDict(AQLDict):
         self.order = [k for k in order if k in dct]
 
     def exec(self, **kwargs):
-        # print(f"Exec'ing {self.name} in this order: {self.order}")
+        lg.log_debug(f"Exec'ing {self.name} in this order: {self.order}")
         ret = kwargs.copy()
         for key in self.order:
             ret[key] = self.dct[key].exec(**ret)
@@ -112,11 +108,12 @@ class AQLField(AQLObject):
         self.value = value
 
     def exec(self, **kwargs):
+        lg.log_debug(f"Execing {self.name}")
         return self.value
 
     def pretty_print(self, indent=0):
         self._indent_print(indent)
-        log_info(" "*(indent+TAB_STOP) + str(self.value))
+        lg.log_info(" "*(indent+TAB_STOP) + str(self.value))
 
 
 class AQLList(AQLObject):
@@ -137,7 +134,7 @@ class AQLList(AQLObject):
         Executes each element of the list independently of the others. Returns
         list of results.
         """
-        # print("Exec'ing ", self.name)
+        lg.log_debug(f"Execing {self.name}")
         ret = []
         for elm in self.lst:
             ret.append(elm.exec(**kwargs))
@@ -163,10 +160,9 @@ class AQLProg(OrderedAQLDict):
                                 order=DEF_JOIN_ORD)
         super().__init__(name, dct, order)
 
-    def exec(self) -> DataSet:
+    def exec(self) -> ds.DataSet:
         kwargs = dict()
         for k in self.order:
-            # print(f'step {k} {kwargs=}')
             kwargs.update(self.dct[k].exec(**kwargs))
         return kwargs.get(DS)
 
@@ -191,7 +187,7 @@ class AQLQuery(OrderedAQLDict):
             self.dct[COLS] = DefaultColSpecs(DEF_COL_SPECS_NM)
             self.order.append(COLS)
 
-    def exec(self, **kwargs) -> DataSet:
+    def exec(self, **kwargs) -> ds.DataSet:
         ret = kwargs.copy()
         for k in self.order:
             ret[DS] = self.dct[k].exec(**ret)
@@ -202,21 +198,21 @@ class AQLSourceID(AQLField):
     """
     Holds the ID of the API to call.
     """
-    def exec(self, **kwargs) -> DataSet:
+    def exec(self, **kwargs) -> ds.DataSet:
         """
         Calls API and returns DataSet.
         """
         # print(f"Exec'ing {self.__class__.__name__}. "
         #       f"Returning the DataSet for API={self.value}")
-        ds = DataSet.from_api_call(self.value)
-        return ds
+        dset = ds.DataSet.from_api_call(self.value)
+        return dset
 
 
 class AQLIndexSpec(AQLDict):
     """
     Holds Index Spec. Details transformations to be done on a DataSet.
     """
-    def exec(self, **kwargs) -> DataSet:
+    def exec(self, **kwargs) -> ds.DataSet:
         ret = kwargs.copy()
         for k in self.dct:
             ret[DS] = self.dct[k].exec(**ret)
@@ -232,9 +228,9 @@ class AQLIndexShift(AQLField):
         Shifts a DataSet's index.
         """
         # print(f"Shift DataSet index.")
-        ds = kwargs[DS]
-        ds.shift_index(self.value)
-        return ds
+        dset = kwargs[DS]
+        dset.shift_index(self.value)
+        return dset
 
 
 class AQLRowSpec(AQLList):
@@ -242,7 +238,6 @@ class AQLRowSpec(AQLList):
     A list of criteria to filter out a DataSet's rows.
     """
     def exec(self, **kwargs):
-        # print(f"Filter rows.")
         kwargs = kwargs.copy()
         for row_cond in self.lst:
             kwargs[DS] = row_cond.exec(**kwargs)
@@ -257,7 +252,7 @@ class AQLRowCond(AQLField):
         """
         Filters rows by condition.
         """
-        # print(f"Filter rows by condition: {self.value}")
+        lg.log_debug(f"Filter rows by condition: {self.value}")
         return newds.select_rows(kwargs[DS], self.value)
 
 
@@ -272,28 +267,42 @@ class DefaultColSpecs(AQLObject):
         DataSet's frequency, then applies a default transformation.
         """
         from aql.parse import FREQ
-        ds = kwargs[DS].copy()
+        dset = kwargs[DS].copy()
         if not (freq := kwargs.get(FREQ)):
-            return ds
-        return join_cols(self.resample_all(ds, freq))
+            return dset
+        dset = self.type_all(dset)
+        return self.resample_all(dset, freq)
 
     @staticmethod
-    def resample_all(ds: DataSet, freq: str) -> List[DataSet]:
+    def type_all(dset: ds.DataSet) -> ds.DataSet:
+        return join_cols([
+            DefaultColSpecs.type_one(dset, col_nm)
+            for col_nm in dset.data
+        ])
+
+    @staticmethod
+    def type_one(dset: ds.DataSet, col_nm: str) -> ds.DataSet:
+        return DefTypeColTI(
+            name=DEF_COL_TYPE_TI_NM
+        ).exec(**{DS: newds.select_col(dset, col_nm)})
+
+    @staticmethod
+    def resample_all(dset: ds.DataSet, freq: str) -> ds.DataSet:
         """
         Resample all columns.
         """
-        return [
-            DefaultColSpecs.resample_one(ds, col_nm, freq)
-            for col_nm in ds.data
-        ]
+        return join_cols([
+            DefaultColSpecs.resample_one(dset, col_nm, freq)
+            for col_nm in dset.data
+        ])
 
     @staticmethod
-    def resample_one(ds: DataSet, col_nm, freq: str) -> DataSet:
+    def resample_one(dset: ds.DataSet, col_nm, freq: str) -> ds.DataSet:
         """
         Resample one column.
         """
         return newds.resample(
-            newds.select_col(ds.copy(), col_nm),
+            newds.select_col(dset.copy(), col_nm),
             period=freq,
         )
 
@@ -308,8 +317,10 @@ class DefTypeColTI(AQLObject):
         """
         Type-casts a DataSet column.
         """
-        # print(f"Type-cast to {trans.DEF_DOWNSAMPLE_TYPE=}")
-        return type_ds(kwargs[DS], trans.DEF_DOWNSAMPLE_TYPE)
+        dset = newds.retype_cols(kwargs[DS], ds.DEF_TYPE)
+        if len(dset) >= 1:
+            return dset
+        return kwargs[DS]
 
 
 class AQLColSpecs(AQLList):
@@ -369,7 +380,7 @@ class TypeColTI(AQLField):
         Type-casts a DataSet column.
         """
         # print(f"Type-cast to {self.value}")
-        return type_ds(kwargs[DS], self.value)
+        return newds.retype_cols(kwargs[DS], self.value)
 
 
 class ResampleColTI(AQLDict):
@@ -402,7 +413,7 @@ class FormatColTI(AQLField):
         """
         Applies string format to a DataSet column.
         """
-        return format_ds(kwargs[DS], self.value)
+        return newds.format_cols(kwargs[DS], self.value)
 
 
 class RenameColTI(AQLField):
@@ -413,9 +424,8 @@ class RenameColTI(AQLField):
         """
         Rename a DataSet's column.
         """
-        ds = kwargs[DS]
-        # print(f"Rename DataSet col {ds.cols[0].name} to {self.value}")
-        return newds.rename_col(kwargs[DS], ds.cols[0].name, self.value)
+        dset = kwargs[DS]
+        return newds.rename_col(dset, dset.cols[0].name, self.value)
 
 
 class AQLReduce(AQLDict):
@@ -446,7 +456,7 @@ class AQLRowJoins(AQLList):
     """
     Holds list of row joins.
     """
-    def exec(self, **kwargs) -> DataSet:
+    def exec(self, **kwargs) -> ds.DataSet:
         # print("Exec'ing row joins")
         for ent in self.lst:
             kwargs[DSS] = ent.exec(**kwargs)
@@ -457,7 +467,7 @@ class AQLRowJoin(AQLList):
     """
     Holds list of API IDs to join vertically.
     """
-    def exec(self, **kwargs) -> List[DataSet]:
+    def exec(self, **kwargs) -> List[ds.DataSet]:
         dss = kwargs[DSS]
         lst = super().exec(**kwargs)
         # print(f'Vertically joining dss from APIS in {lst}')
@@ -486,6 +496,7 @@ class AQLTitle(AQLField):
         """
         Gives the DataSet a new title.
         """
+        lg.log_debug(f"Execing {self.name}")
         return kwargs[DS].set_title(self.value)
 
 
@@ -497,6 +508,7 @@ class AQLOrient(AQLField):
         """
         Gives the DataSet a new title.
         """
+        lg.log_debug(f"Execing {self.name}")
         kwargs[DS].orient(self.value)
         return kwargs[DS]
 
@@ -509,6 +521,7 @@ class AQLSort(AQLField):
         """
         Returns a sorted DataSet.
         """
+        lg.log_debug(f"Execing {self.name}")
         return newds.sort(kwargs[DS], self.value)
 
 
@@ -520,6 +533,7 @@ class AQLStart(AQLField):
         """
         Filters out rows before the start datetime.
         """
+        lg.log_debug(f"Execing {self.name}")
         return kwargs[DS].filter_start(self.value)
 
 
@@ -532,20 +546,22 @@ class AQLFilter(AQLField):
         Filters the DataSet with the filter passed
         in AQLField.
         """
-        return newds.post_filter(kwargs[DS], self.value)
+        lg.log_debug(f"Execing {self.name} with {self.value}")
+        dset = newds.post_filter(kwargs[DS], self.value)
+        return dset
 
 
 def main():
     if len(sys.argv) < 2:
-        log_info(f"Usage: {sys.argv[0]} [yaml_file]")
+        lg.log_info(f"Usage: {sys.argv[0]} [yaml_file]")
         return
     yaml_file = open(sys.argv[1], "r")
     yaml_text = yaml_file.read()
     from aql.parse import parse_aql
     prog = parse_aql(yaml_text)
     prog.pretty_print()
-    ds = prog.exec()
-    log_info(ds)
+    dset = prog.exec()
+    lg.log_info(dset)
 
 
 if __name__ == "__main__":

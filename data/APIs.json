@@ -153,7 +153,7 @@
     },
     "9":
     {
-        "active": true,
+        "active": false,
         "name": "US Census - 2012 Age Stratification",
         "descr": "US Census - 2012 US Population by Age (in years)",
         "dtype": "age",
@@ -1643,16 +1643,24 @@
         "data_path": ["observations"],
         "data_kind": "value",
         "url": "https://api.stlouisfed.org/fred/series/observations",
-        "rename_cols": {
-            "value": "Total USA Vehicle Sales (in millions of units)"
+        "cols": {
+            "value": {
+                "rename": "Total USA Vehicle Sales (in millions of units)",
+                "domain_type": "total"
+            },
+            "realtime_start": {
+                "drop": true
+            },
+            "realtime_end": {
+                "drop": true
+            }
         },
         "params":
         {
             "series_id": "TOTALSA",
             "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
             "file_type": "json"
-        },
-        "drop_cols": ["realtime_start", "realtime_end"]
+        }
     },
     "113":
     {
@@ -1712,16 +1720,23 @@
         "data_path": ["observations"],
         "data_kind": "value",
         "url": "https://api.stlouisfed.org/fred/series/observations",
-        "rename_cols": {
-            "value": "USA Number Not in Labor Force (in thousands of persons)"
+        "cols": {
+            "value": {
+                "rename": "USA Number Not in Labor Force (in thousands of persons)"
+            },
+            "realtime_start": {
+                "drop": true
+            },
+            "realtime_end": {
+                "drop": true
+            }
         },
         "params":
         {
             "series_id": "LNU05000000",
             "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
             "file_type": "json"
-        },
-        "drop_cols": ["realtime_start", "realtime_end"]
+        }
     },
     "116":
     {

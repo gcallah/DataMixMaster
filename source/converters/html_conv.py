@@ -8,8 +8,7 @@ from typing import List
 
 import common.time_fmts as tfmt
 
-from source.data_set import DataSet
-from source.constants import TIME_SERIES
+import source.data_set as ds
 from common.html_out import (
     par, td, th, tr, link, thead, table, tbody, body, html_doc, page_head,
     metadata, style
@@ -44,9 +43,9 @@ class HTMLFormatter(object):
     """
 
     def __init__(self,
-                 ds: DataSet,
+                 dset: ds.DataSet,
                  **kwargs):
-        self.ds = ds
+        self.dset = dset
         self.page = kwargs.get('page', False)
         self.footnotes = HTMLTableFootnotes()
         self.table: str = ''
@@ -73,7 +72,7 @@ class HTMLFormatter(object):
         return self.full_page
 
     def _build_footnotes(self):
-        cols = self.ds.cols
+        cols = self.dset.cols
         for col in cols:
             text = self._get_footnote_text(col)
             self.footnotes.update(col, text)
@@ -103,7 +102,7 @@ class HTMLFormatter(object):
         Builds HTML table head.
         """
         txt = th('')
-        for col in self.ds.cols:
+        for col in self.dset.cols:
             col_nm = html.escape(str(col.name))
             footnote = self.footnotes.get_by_col_nm(col.name)
             if footnote:
@@ -123,9 +122,9 @@ class HTMLFormatter(object):
         Builds HTML table body.
         """
         txt = ""
-        for index, row in self.ds.data.iterrows():
-            if self.ds.dtype == TIME_SERIES:
-                date_format = tfmt.get_date_fmt(self.ds.stype)
+        for index, row in self.dset.data.iterrows():
+            if self.dset.dtype == ds.TIME_SERIES:
+                date_format = tfmt.get_date_fmt(self.dset.stype)
                 index = index.strftime(date_format)
             index = html.escape(str(index))
             trow = th(index)
@@ -143,7 +142,7 @@ class HTMLFormatter(object):
         """
         Builds full HTML page.
         """
-        table_w_header = (page_head(self.ds.name)
+        table_w_header = (page_head(self.dset.name)
                           + self.download_btn + self.table)
         fnote_text = self._build_fnote_text()
 

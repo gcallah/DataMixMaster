@@ -3,23 +3,22 @@
 """
 This file contains the tests for the DataSet class.
 """
+import copy
 import os
 import json
 from copy import deepcopy
 from unittest.mock import patch
-
 import pandas as pd
 import pathlib
 import numpy as np
+import pytest
 
+import common.time_fmts as tfmt
 import source.data_set as ds
 
 # don't know why we need to do:
 from source.data_set import DTYPE, STYPE
 
-from source.constants import (
-    TIME_SERIES, BEG_MONTH, QUARTER, WEEK
-)
 from source.data_set import (
     DataSet, Col, DATA_DESCR, DEF_ORDER, DROP_COLS,
     RENAME_COLS, DEF_DATA_DESCR
@@ -47,7 +46,20 @@ def test_get_common_pk_nm():
     """
     WEEK needs a number before it to be a valid stype.
     """
-    assert isinstance(ds.get_common_pk_nm(TIME_SERIES, f"1{WEEK}"), str)
+    assert isinstance(ds.get_common_pk_nm(ds.TIME_SERIES, f"1{tfmt.WEEK}"), str)
+
+
+def test_floor_month():
+    ds.TEST_DS_1MON._floor()
+    assert '2020-02-01' in str(ds.TEST_DS_1MON)
+
+
+def test_floor_year():
+    """
+    See if we bring year to its `floor` properly.
+    """
+    ds.TEST_DS_1YR._floor()
+    assert '2020-01-01' in str(ds.TEST_DS_1YR)
 
 
 def test_col_str():
@@ -85,8 +97,8 @@ def test_ds_str():
     dset = DataSet(
         name="hello world",
         descr="I'm here for my test.",
-        dtype=TIME_SERIES,
-        stype=BEG_MONTH,
+        dtype=ds.TIME_SERIES,
+        stype=tfmt.BEG_MONTH,
         our_hdrs=our_headers,
         api_resp_hdrs=api_resp_headers,
         cols=cols,
@@ -135,7 +147,7 @@ def test_len_w_data():
     """
     Test len method works when the DataSet has data.
     """
-    common_pk_nm = ds.get_common_pk_nm(TIME_SERIES, '1D')
+    common_pk_nm = ds.get_common_pk_nm(ds.TIME_SERIES, '1D')
 
     index = pd.date_range(start='1/1/2020',
                           periods=3,
@@ -150,7 +162,7 @@ def test_len_w_data():
 
     ds1 = DataSet(name='test',
                   descr='test ds that starts on jan 1st 2020',
-                  dtype=TIME_SERIES,
+                  dtype=ds.TIME_SERIES,
                   stype='1D',
                   df=df1)
 
@@ -185,7 +197,7 @@ def test_from_json_retains_types():
 
     dset = DataSet(name='test',
                    descr='test transform from monthly to yearly',
-                   dtype=TIME_SERIES,
+                   dtype=ds.TIME_SERIES,
                    stype='1D',
                    cols=cols,
                    df=df)
@@ -223,7 +235,7 @@ def test_user_supplied_column(call):
         ADD_COLS: {
             "metal": "gold"
         },
-        DTYPE: TIME_SERIES,
+        DTYPE: ds.TIME_SERIES,
         STYPE: '1MS',
         COL_HDR_PATH: ['observations'],
         COL_HDR_KIND: KEY,
@@ -245,9 +257,9 @@ def test_user_supplied_column(call):
 
     call.return_value = api, resp
 
-    ds = DataSet.from_api_call(NON_EXISTENT_API)
+    dset = DataSet.from_api_call(NON_EXISTENT_API)
 
-    assert set(ds.data.columns) == {"metal", COL1, COL2}
+    assert set(dset.data.columns) == {"metal", COL1, COL2}
 
 
 @patch('source.data_set.call')
@@ -256,8 +268,8 @@ def test_weekly_json(call):
     Test getting a quarterly time series json response.
     """
     api = {
-        DTYPE: TIME_SERIES,
-        STYPE: f'1{WEEK}',
+        DTYPE: ds.TIME_SERIES,
+        STYPE: f'1{tfmt.WEEK}',
         COL_HDR_PATH: ['observations'],
         COL_HDR_KIND: KEY,
         DATA_PATH: ['observations'],
@@ -293,8 +305,8 @@ def test_quarterly_json(call):
     Test getting a quarterly time series json response.
     """
     api = {
-        DTYPE: TIME_SERIES,
-        STYPE: f'1{QUARTER}',
+        DTYPE: ds.TIME_SERIES,
+        STYPE: f'1{tfmt.QUARTER}',
         COL_HDR_PATH: ['observations'],
         COL_HDR_KIND: KEY,
         DATA_PATH: ['observations'],
@@ -330,7 +342,7 @@ def test_drop_cols(call):
     """
     api = {
         DROP_COLS: ['realtime_start', 'realtime_end', 'not-a-col-in-the-data'],
-        DTYPE: TIME_SERIES,
+        DTYPE: ds.TIME_SERIES,
         STYPE: '1MS',
         COL_HDR_PATH: ['observations'],
         COL_HDR_KIND: KEY,
@@ -371,7 +383,7 @@ def test_rename_cols(call):
             COL1: 'new name 1',
             COL2: 'new name 2'
         },
-        DTYPE: TIME_SERIES,
+        DTYPE: ds.TIME_SERIES,
         STYPE: '1M',
         COL_HDR_PATH: ['observations'],
         COL_HDR_KIND: KEY,
@@ -406,7 +418,7 @@ def test_data_set_copy():
         name='test',
         descr='test descr',
         tag='tag',
-        dtype=TIME_SERIES,
+        dtype=ds.TIME_SERIES,
         stype='1D',
         our_hdrs=dict(hdr='val'),
         api_resp_hdrs=dict(resp_code='things went well!'),
@@ -462,3 +474,58 @@ def test_from_csv_file():
     assert len(dset.cols) > 0
     assert len(dset.stype) is not None
     assert len(dset.dtype) is not None
+
+
+def test_shorter_time_to_longer_for_total():
+    """
+    Assert that columns with "total" domain type, by default, sum
+    column entries when converting from a shorter time period to a
+    longer one.
+    """
+    dset = copy.deepcopy(ds.TEST_DS1)
+    dset.get_col(ds.TEST_COL_NM).domain_type = ds.TOTAL
+    dset.shorter_time_to_longer(freq='1Y')
+    assert dset.data[ds.TEST_COL_NM]['2020-01-01'] == 3
+
+
+@pytest.mark.skip("Feature under development.")
+def test_longer_time_to_shorter_for_total():
+    """
+    Assert that columns with "total" domain type, by default, divide out
+    evenly into the shorter time intervals.
+    """
+    dset = copy.deepcopy(ds.TEST_DS_1YR)
+    dset.get_col(ds.TEST_COL_NM).domain_type = ds.TOTAL
+    dset.longer_time_to_shorter(freq='1M')
+    assert dset.data[ds.TEST_COL_NM]['2020-01-01'] == 2
+
+
+@patch('source.data_set.call')
+def test_reading_cols_from_apis_db(call):
+    """
+    Test that we can read column information from "cols" in API db.
+    """
+    new_col_nm = 'new_column'
+    api = {
+        ds.API_COLS: {
+            ds.TEST_COL_NM: {
+                ds.API_RENAME: new_col_nm,
+                ds.DOMAIN_TYPE: ds.TOTAL
+            },
+            ds.TEST_COL2_NM: {
+                ds.DROP: True
+            }
+        },
+        DTYPE: ds.TIME_SERIES,
+        STYPE: '1M',
+        COL_HDR_PATH: ['observations'],
+        COL_HDR_KIND: KEY,
+        DATA_PATH: ['observations'],
+        DATA_KIND: VALUE,
+    }
+    resp = custom_resp(json_resp=ds.TEST_RESP_JSON)
+    call.return_value = api, resp
+    dset = DataSet.from_api_call(NON_EXISTENT_API)
+    assert dset.get_col(new_col_nm)
+    assert dset.get_col(new_col_nm).domain_type == ds.TOTAL
+    assert not dset.get_col(ds.TEST_COL2_NM)

@@ -5,6 +5,7 @@ This is our fundamental class for representing the data
 we get from an API, as well as the new data sets we
 get from combining APIs.
 """
+import copy
 import json
 import pathlib
 from typing import List, Union, Optional
@@ -15,19 +16,17 @@ import typing
 import common.time_fmts as tfmt
 
 from source.api import call, URL
-from source.constants import (
-    PANDAS_COL_AXIS,
-    GEOGRAPHIC,
-    POSTAL_CODE, AGE,
-)
 from source.key.make import make_pk
 from source.add_cols import add_cols
 from source.response_parser import extract_df, ORIENTATION, DEF_ORIENTATION
 
 # types of DataSets:
+GEOGRAPHIC = 'geographic'
+AGE = 'age'
 TIME_SERIES = 'time series'  # being cut over from constants
 
 # DataSet fields
+POSTAL_CODE = 'postal code'
 NAME = 'name'
 DESCR = 'descr'
 TAG = 'tag'
@@ -38,9 +37,18 @@ OUR_HDRS = 'our_hdrs'
 COLS = 'cols'
 DATA = 'data'
 COL_TYPE = 'type'
-DOMAIN_TYPE = 'domain_type'
+
+# API Fields
+API_COLS = 'cols'
+API_RENAME = 'rename'
+COL_DOMAIN_TYPES = 'col_domain_types'
+DROP = 'drop'
+
+# domain types
+TOTAL = 'total'
 
 # Col fields
+DOMAIN_TYPE = 'domain_type'
 FOOTNOTES = 'footnotes'
 SOURCE = 'source'
 LINK = 'link'
@@ -60,16 +68,21 @@ DEF_ORDER = ASC
 DATE = 'date'
 
 # pandas
+PANDAS_COL_AXIS = 1
 YEAR_BEGIN_OFFSET = pd.tseries.offsets.YearBegin(1)
 DATE_TIME_PD_TYPE = 'datetime64[ns]'
 FLOAT64 = 'float64'
+DEF_TYPE = FLOAT64
+INT64 = 'int64'
+PANDAS_INT64 = 'Int64'
 VALID_LABELS = ['right', 'left']
 VALID_CLOSED = ['right', 'left']
 
 # Sampling functions:
-FWD_FILL = 'ffill'  # forward fill!
+FWD_FILL = 'ffill'  # forward fill
 MEAN = 'mean'
 FIRST = 'first'
+DIV = 'div'
 SUM = 'sum'
 DEF_ORIGIN = 'start_day'
 
@@ -326,15 +339,17 @@ class DataSet(object):
         """
         api, resp = call(api_id)
         df = extract_df(api_id, api, resp)
-        df = add_cols(api, df)
-        df = _drop_cols(api, df)
-        df = _rename_cols(api, df)
-        df = make_pk(api, df)
-        col_nms = list(df) if df is not None else None
-        footnotes = {SOURCE: api.get(SOURCE) or api.get(DESCR),
-                     LINK: api.get(LINK) or api.get(URL),
-                     DATA_DESCR: api.get(DATA_DESCR, DEF_DATA_DESCR)}
-        cols = [Col(name=col_nm, footnotes=footnotes) for col_nm in col_nms]
+        if api.get(API_COLS):
+            _drop_cols(api, df)
+            df = make_pk(api, df)
+            cols = _cols_from_api_call(api, df)
+            _rename_cols(api, df, cols)
+        else:
+            df = _drop_cols_deprecated(api, df)
+            df = add_cols(api, df)
+            df = _rename_cols_deprecated(api, df)
+            df = make_pk(api, df)
+            cols = _cols_from_api_call_deprecated(api, df)
         return cls(api.get(NAME),
                    api.get(DESCR),
                    tag=str(api_id),
@@ -547,23 +562,53 @@ class DataSet(object):
         df = self.data
         return df.equals(df.sort_index(ascending=is_ascend(order)))
 
-    def longer_time_to_shorter(self, freq: str, func: str = FWD_FILL):
+    def convert_cols(self, new_type):
+        for col in self.cols:
+            col.type_ = new_type
+        if new_type in (FLOAT64, INT64, PANDAS_INT64):
+            # remove non-numeric entries in a column
+            # Q: should this removal be an AQL option?
+            # Q: should this removal be added to Column footnotes?
+            for col_nm in self.data:
+                self.data = self.data[pd.to_numeric(
+                    self.data[col_nm], errors='coerce'
+                ).notnull()]
+            # There is a Pandas bug with converting strings to Int64.
+            # The workaround we use here is from StackOverflow answer
+            # https://stackoverflow.com/a/60024263/9725898
+            # which has links to more information on the bug.
+            # TODO: seek less kludgy work-around;
+            # check if pandas fixed this
+            self.data = self.data.astype(FLOAT64)
+        self.data = self.data.astype(new_type)
+
+    def format_cols(self, fmt):
+        for col_nm in self.data:
+            self.data[col_nm] = self.data[col_nm].map(lambda x: f'{x:{fmt}}')
+            col = self.get_col(col_nm)
+            # why do we make the new type 'object'?
+            col.type_ = 'object'
+
+    def longer_time_to_shorter(self, freq: str, func: str = None):
         """
         Breakout data to fit a shorter time frame.
         Right now, FWD_FILL is our only func!
         """
-        if func is None or func == FWD_FILL:
-            # convert date index to period index in pandas:
-            self.data = self.data.to_period(freq=self.stype)
-            # because we need a period index to do this:
-            self.data = self.data.resample(freq).ffill()
-            # convert period index back to date index in pandas:
-            self.data.index = self.data.index.to_timestamp()
-            self.stype = freq
+        self.data = pd.concat([
+            _ltts_col(
+                self.get_col(col_nm),
+                self.data[col_nm],
+                func,
+                freq,
+                self.stype,
+            )
+            for col_nm in self.data
+        ], axis=PANDAS_COL_AXIS)
+        self.stype = freq
 
     def shorter_time_to_longer(self,
                                freq: str,
-                               func: str = MEAN,
+                               func: str = None,
                                origin: str = DEF_ORIGIN,
                                label: str = None,
                                closed: str = None):
@@ -593,12 +638,21 @@ class DataSet(object):
     def get_time_unit(self):
         return self.stype[tfmt.UNIT_LOC]
 
+    def get_time_freq(self):
+        return self.stype[tfmt.FREQ_LOC]
+
     def _floor_month(self):
+        """
+        Adjust index dates back to the first of the month.
+        """
         self.data.index = (self.data.index
                            - pd.to_timedelta(self.data.index.day - 1,
                                              unit='d'))
 
     def _floor_year(self):
+        """
+        Adjust index dates back to the first of the year.
+        """
         self.data.index = self.data.index - YEAR_BEGIN_OFFSET
 
     def _floor(self):
@@ -617,18 +671,102 @@ class DataSet(object):
             self._FLOOR_METHODS[(self.dtype, self.get_time_unit())]()
 
 
+def _cols_from_api_call(api: dict,
+                        df: pd.DataFrame) -> typing.List[Col]:
+    col_nms = list(df) if df is not None else []
+    footnotes = {
+        SOURCE: api.get(SOURCE) or api.get(DESCR),
+        LINK: api.get(LINK) or api.get(URL),
+        DATA_DESCR: api.get(DATA_DESCR, DEF_DATA_DESCR)
+    }
+    cols = [
+        Col(
+            name=col_nm,
+            domain_type=_get_domain_type(col_nm, api.get(API_COLS, {})),
+            footnotes=footnotes
+        )
+        for col_nm in col_nms
+    ]
+    return cols
+
+
+def _get_domain_type(col_nm: str, api_cols: dict):
+    if col_nm in api_cols and DOMAIN_TYPE in api_cols[col_nm]:
+        return api_cols[col_nm][DOMAIN_TYPE]
+    return None
+
+
+def _cols_from_api_call_deprecated(api: dict,
+                                   df: pd.DataFrame) -> typing.List[Col]:
+    col_nms = list(df) if df is not None else None
+    footnotes = {SOURCE: api.get(SOURCE) or api.get(DESCR),
+                 LINK: api.get(LINK) or api.get(URL),
+                 DATA_DESCR: api.get(DATA_DESCR, DEF_DATA_DESCR)}
+    return [
+        Col(
+            name=col_nm,
+            footnotes=footnotes
+        )
+        for col_nm in col_nms
+    ]
+
+
+# maps domain types to the default method used to transform
+# a dataset from a longer time to a shorter one.
+DOMAIN_TYPE_TO_LTTS_METHOD = {
+    TOTAL: FWD_FILL,
+    None: FWD_FILL
+}
+
+
+# maps domain types to the default method used to transform
+# a dataset from a shorter time to a longer one.
+DOMAIN_TYPE_TO_STTL_METHOD = {
+    TOTAL: SUM,
+    None: MEAN
+}
+
+
+def _ltts_col(col: Col,
+              series: pd.Series,
+              func: str,
+              freq: str,
+              stype: str) -> pd.Series:
+    """
+    Convert column from a longer to a shorter period column.
+    """
+    # out of caution, make a deep copy.
+    # todo: determine if this is really necessary
+    series = copy.deepcopy(series)
+    if not func:
+        func = DOMAIN_TYPE_TO_LTTS_METHOD[col.domain_type]
+    if func == FWD_FILL:
+        series = _fwd_fill(series, freq, stype)
+    return series
+
+
+def _fwd_fill(series: pd.Series, freq: str, stype: str) -> pd.Series:
+    # convert date index to period index in pandas:
+    series = series.to_period(freq=stype)
+    # because we need a period index to do this:
+    series = series.resample(freq).ffill()
+    # convert period index back to date index in pandas:
+    series.index = series.index.to_timestamp()
+    return series
+
+
 def _sttl_col(col: Col,
               series: pd.Series,
               freq: str,
-              func: str = MEAN,
+              func: str = None,
               origin: str = DEF_ORIGIN,
               label: str = None,
               closed: str = None):
     """
-    Convert column from shorter to longer period column.
+    Convert column from a shorter to a longer period column.
     """
     if not func:
-        func = MEAN
+        func = DOMAIN_TYPE_TO_STTL_METHOD[col.domain_type]
     try:
         series = series.astype(FLOAT64)
         col.type_ = FLOAT64
@@ -649,7 +787,25 @@ DROP_COLS = 'drop_cols'
 RENAME_COLS = 'rename_cols'
 
 
-def _drop_cols(api: dict, df: pd.DataFrame) -> pd.DataFrame:
+def _drop_cols(api: dict, df: pd.DataFrame):
+    """
+    Remove specified columns from the DataFrame.
+    """
+    api_cols = api.get(API_COLS, {})
+    cols_to_drop = [
+        col_nm for col_nm in api_cols
+        if api_cols[col_nm].get(DROP)
+    ]
+    cols_to_drop = set(cols_to_drop).intersection(set(df.columns))
+    if cols_to_drop:
+        df.drop(
+            labels=list(cols_to_drop),
+            axis=PANDAS_COL_AXIS,
+            inplace=True
+        )
+
+
+def _drop_cols_deprecated(api: dict, df: pd.DataFrame) -> pd.DataFrame:
     """
     Remove specified columns from the DataFrame.
     """
@@ -660,7 +816,28 @@ def _drop_cols(api: dict, df: pd.DataFrame) -> pd.DataFrame:
     )
 
 
-def _rename_cols(api: dict, df: pd.DataFrame) -> pd.DataFrame:
+def _rename_cols(
+        api: dict,
+        df: pd.DataFrame,
+        cols: typing.List[Col]
+):
+    """
+    Rename a Dataframe's columns and a DataSet's columns.
+    """
+    api_cols = api.get(API_COLS)
+    for col in cols:
+        if col.name in api_cols and API_RENAME in api_cols[col.name]:
+            new_name = api_cols[col.name][API_RENAME]
+            df.rename(
+                columns={col.name: new_name},
+                inplace=True
+            )
+            col.name = new_name
+
+
+def _rename_cols_deprecated(
+        api: dict,
+        df: pd.DataFrame) -> pd.DataFrame:
     """
     Rename DataFrame columns.
     """
@@ -670,6 +847,19 @@ def _rename_cols(api: dict, df: pd.DataFrame) -> pd.DataFrame:
 # to make it east for other modules to create a DataSet for
 # testing, we are going to build some scaffolding here:
 TEST_COL_NM = 'a'
+TEST_COL2_NM = 'b'
+TEST_RESP_JSON = {
+    "observations": [
+        {"date": "2020-01-01",
+         TEST_COL_NM: 1,
+         TEST_COL2_NM: 3,
+         },
+        {"date": "2020-02-01",
+         TEST_COL_NM: 2,
+         TEST_COL2_NM: 4,
+         }
+    ]
+}
 TEST_DF1 = pd.DataFrame(columns=[TEST_COL_NM],
                         data=[1, 2],
                         index=pd.date_range('2020-01-01',
@@ -682,11 +872,19 @@ TEST_DF3 = pd.DataFrame(columns=[TEST_COL_NM],
                         data=[24, 20, 16, 8, 4, 0],
                         index=pd.date_range('2020-01-01',
                                             periods=6, freq='1M'))
+TEST_DF1M = pd.DataFrame(columns=[TEST_COL_NM],
+                         data=[24],
+                         index=pd.date_range('2020-02-15',
+                                             periods=1, freq='1M'))
+TEST_DF1Y = pd.DataFrame(columns=[TEST_COL_NM],
+                         data=[24],
+                         index=pd.date_range('2020-03-15',
+                                             periods=1, freq='1Y'))
 
 TEST_DS1 = DataSet(name="test ds 1",
                    descr="test",
                    dtype=TIME_SERIES,
-                   stype='7D',
+                   stype='1M',
                    cols=[Col(name=TEST_COL_NM,
                              type_='float64',
                              footnotes=dict())],
@@ -694,7 +892,7 @@ TEST_DS1 = DataSet(name="test ds 1",
 TEST_DS2 = DataSet(name="test ds 2",
                    descr="test",
                    dtype=TIME_SERIES,
-                   stype='7D',
+                   stype='1M',
                    cols=[Col(name=TEST_COL_NM,
                              type_='float64',
                              footnotes=dict())],
@@ -707,6 +905,22 @@ TEST_DS_MONTHLY = DataSet(name="test ds monthly",
                                     type_='float64',
                                     footnotes=dict())],
                           df=TEST_DF3)
+TEST_DS_1MON = DataSet(name="test ds 1 month",
+                       descr="test",
+                       dtype=TIME_SERIES,
+                       stype='1M',
+                       cols=[Col(name=TEST_COL_NM,
+                                 type_='float64',
+                                 footnotes=dict())],
+                       df=TEST_DF1M)
+TEST_DS_1YR = DataSet(name="test ds 1 year",
+                      descr="test",
+                      dtype=TIME_SERIES,
+                      stype='1Y',
+                      cols=[Col(name=TEST_COL_NM,
+                                type_='float64',
+                                footnotes=dict())],
+                      df=TEST_DF1Y)
 
 
 def from_csv_file(file_path: typing.Union[str, pathlib.Path]) -> DataSet:
@@ -716,8 +930,8 @@ def from_csv_file(file_path: typing.Union[str, pathlib.Path]) -> DataSet:
     df = pd.read_csv(file_path, index_col='date')
     df.index = pd.to_datetime(df.index)
     return DataSet(
-        name=file_path,
-        descr=file_path,
+        name=str(file_path),
+        descr=str(file_path),
         dtype=TIME_SERIES,
         stype=_infer_stype(df),
         df=df,
