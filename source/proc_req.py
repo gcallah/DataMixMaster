@@ -13,15 +13,13 @@ from propargs.propargs import PropArgs, get_prop
 
 import common.str_utils as sutl
 import common.log as lg
+import common.params as prms
+
 from aql.parse import (
     parse_aql, QUERIES, BEFORE_QUERIES, FREQ, ID, POST_JOIN,
     FILTER
 )
 import aql.implemented as impl
-from source.constants import (
-    API_IDS, API_ID,
-    STRIP_NAN  # noqa
-)
 from exceptions.exceptions import (
     ExceptionWithCodeAndMsg,
     FileNotFoundErrorWithMsg  # noqa
@@ -29,6 +27,7 @@ from exceptions.exceptions import (
 from source.data_set import DataSet
 from source.req_handler import CLIENT_REQ, SUB_PROC_RESP_SEP
 
+STRIP_NAN = 'strip_nan'
 AQL_DIR = os.getenv("AQL_DIR", default="../queries")
 DEF_NOT_IMPL_MSG = "This join is not yet implemented."
 SPEC_STR = 'SPEC_STR'
@@ -37,7 +36,7 @@ SPEC_STR = 'SPEC_STR'
 def main():
     try:
         lg.log_debug("In sub-process; fetching data set.")
-        ds = _fetch_ds()
+        dset = _fetch_ds()
     except ExceptionWithCodeAndMsg as ex:
         http_code = ex.http_code
         payload = ex.message
@@ -46,7 +45,7 @@ def main():
         payload = ex.description
     else:
         http_code = OK
-        payload = json.dumps(ds.to_json())
+        payload = json.dumps(dset.to_json())
     print_response(http_code, payload)
 
 
@@ -56,9 +55,9 @@ def print_response(http_code, payload):
 
 def _fetch_ds() -> DataSet:
     pa = PropArgs.create_props('props', prop_dict=_env_to_prop_dict())
-    api_ids = get_prop(API_IDS)
+    api_ids = get_prop(prms.API_IDS)
     query_str = _get_query_str(
-        api_id=get_prop(API_ID),
+        api_id=get_prop(prms.API_ID),
         api_ids=api_ids.split(',') if api_ids else None,
         spec_file_nm=get_prop('SPEC_FILE_NM'),
         spec_str=get_prop(SPEC_STR),

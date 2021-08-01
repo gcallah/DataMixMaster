@@ -12,7 +12,7 @@ from source.client import (
     TYPE, MENU, TITLE, DEF, CHOICES, URL, METHOD, TEXT,
     DEF_CHOICE, MAIN_MENU
 )
-from source.constants import API_IDS
+from common.params import API_IDS
 
 NON_EXISTENT_API = -1
 
