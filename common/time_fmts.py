@@ -59,6 +59,19 @@ PERIOD_SECS = {
 }
 
 
+def period_conv_factor(new_unit: str,
+                       new_freq: int,
+                       old_unit: str,
+                       old_freq: int):
+    """
+    Factor used to proportionally convert values from one time period to
+    another.
+    """
+    np_sec = period_seconds(new_unit, new_freq)
+    op_sec = period_seconds(old_unit, old_freq)
+    return np_sec / op_sec
+
+
 def period_seconds(unit: str, freq: int) -> int:
     return freq * PERIOD_SECS[unit]
 

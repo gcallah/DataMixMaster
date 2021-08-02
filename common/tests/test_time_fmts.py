@@ -23,6 +23,13 @@ def test_get_freq():
     assert tfmt.get_freq('3M') == 3
 
 
+def test_period_conv_factor():
+    year_to_day = tfmt.period_conv_factor(tfmt.YEAR, 1, tfmt.DAY, 1)
+    day_to_year = tfmt.period_conv_factor(tfmt.DAY, 1, tfmt.YEAR, 1)
+    assert year_to_day != 1
+    assert year_to_day * day_to_year == 1
+
+
 def test_period_seconds():
     assert (tfmt.period_seconds(tfmt.MONTH, 1)
             > tfmt.period_seconds(tfmt.DAY, 1))

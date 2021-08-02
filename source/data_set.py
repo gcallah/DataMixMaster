@@ -743,6 +743,8 @@ def _ltts_col(col: Col,
         func = DOMAIN_TYPE_TO_LTTS_METHOD[col.domain_type]
     if func == FWD_FILL:
         series = _fwd_fill(series, freq, stype)
+    elif func == DIV:
+        series = _ltts_div(series, freq, stype)
     return series
 
 
@@ -753,6 +755,15 @@ def _fwd_fill(series: pd.Series, freq: str, stype: str) -> pd.Series:
     series = series.resample(freq).ffill()
     # convert period index back to date index in pandas:
     series.index = series.index.to_timestamp()
+    return series
+
+
+def _ltts_div(series: pd.Series, freq: str, stype: str) -> pd.Series:
+    """
+    *** UNDER DEVELOPMENT ***
+    """
+    series = _fwd_fill(series, freq, stype)
+    series /= 12
     return series
 
 

@@ -501,6 +501,7 @@ def test_longer_time_to_shorter_for_total():
     dset.get_col(ds.TEST_COL_NM).domain_type = ds.TOTAL
     dset.longer_time_to_shorter(freq='1M')
     assert dset.data[ds.TEST_COL_NM]['2020-01-01'] == 2
+    assert False
 
 
 @patch('source.data_set.call')
