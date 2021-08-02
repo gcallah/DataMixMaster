@@ -595,7 +595,7 @@ class DataSet(object):
         Right now, FWD_FILL is our only func!
         """
         self.data = pd.concat([
-            _ltts_col(
+            _l2s_col(
                 self.get_col(col_nm),
                 self.data[col_nm],
                 func,
@@ -621,7 +621,7 @@ class DataSet(object):
             assert closed in VALID_CLOSED
 
         self.data = pd.concat([
-            _sttl_col(
+            _s2l_col(
                 self.get_col(col_nm),
                 self.data[col_nm],
                 freq,
@@ -716,7 +716,7 @@ def _cols_from_api_call_deprecated(api: dict,
 
 # maps domain types to the default method used to transform
 # a dataset from a longer time to a shorter one.
-DOMAIN_TYPE_TO_LTTS_METHOD = {
+DOMAIN_TYPE_TO_L2S_METHOD = {
     TOTAL: DIV,
     None: FWD_FILL
 }
@@ -724,17 +724,17 @@ DOMAIN_TYPE_TO_LTTS_METHOD = {
 
 # maps domain types to the default method used to transform
 # a dataset from a shorter time to a longer one.
-DOMAIN_TYPE_TO_STTL_METHOD = {
+DOMAIN_TYPE_TO_S2L_METHOD = {
     TOTAL: SUM,
     None: MEAN
 }
 
 
-def _ltts_col(col: Col,
-              series: pd.Series,
-              func: str,
-              freq: str,
-              stype: str) -> pd.Series:
+def _l2s_col(col: Col,
+             series: pd.Series,
+             func: str,
+             freq: str,
+             stype: str) -> pd.Series:
     """
     Convert column from a longer to a shorter period column.
     """
@@ -742,11 +742,11 @@ def _ltts_col(col: Col,
     # todo: determine if this is really necessary
     series = copy.deepcopy(series)
     if not func:
-        func = DOMAIN_TYPE_TO_LTTS_METHOD[col.domain_type]
+        func = DOMAIN_TYPE_TO_L2S_METHOD[col.domain_type]
     if func == FWD_FILL:
         series = _fwd_fill(series, freq, stype)
     elif func == DIV:
-        series = _ltts_div(series, freq, stype)
+        series = _l2s_div(series, freq, stype)
     return series
 
 
@@ -760,7 +760,7 @@ def _fwd_fill(series: pd.Series, freq: str, stype: str) -> pd.Series:
     return series
 
 
-def _ltts_div(series: pd.Series, freq: str, stype: str) -> pd.Series:
+def _l2s_div(series: pd.Series, freq: str, stype: str) -> pd.Series:
     """
     Evenly divide's the longer period's value into the smaller periods.
     """
@@ -775,18 +775,18 @@ def _ltts_div(series: pd.Series, freq: str, stype: str) -> pd.Series:
     return series
 
 
-def _sttl_col(col: Col,
-              series: pd.Series,
-              freq: str,
-              func: str = None,
-              origin: str = DEF_ORIGIN,
-              label: str = None,
-              closed: str = None):
+def _s2l_col(col: Col,
+             series: pd.Series,
+             freq: str,
+             func: str = None,
+             origin: str = DEF_ORIGIN,
+             label: str = None,
+             closed: str = None):
     """
     Convert column from a shorter to a longer period column.
     """
     if not func:
-        func = DOMAIN_TYPE_TO_STTL_METHOD[col.domain_type]
+        func = DOMAIN_TYPE_TO_S2L_METHOD[col.domain_type]
     try:
         series = series.astype(FLOAT64)
         col.type_ = FLOAT64
