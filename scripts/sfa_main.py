@@ -24,7 +24,7 @@ from pathlib import Path
 
 from common.html_out import div, link, par
 from source.api_db import get_active_APIs
-from source.constants import API_IDS
+from common.params import API_IDS
 from source.data_set import RENAME_COLS
 
 SFA_DIR = Path(os.getenv("SFA_DIR"))

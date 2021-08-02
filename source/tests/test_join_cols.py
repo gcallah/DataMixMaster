@@ -7,7 +7,6 @@ import werkzeug.exceptions as wz
 import pytest
 
 import source.data_set as ds
-from source.constants import TIME_SERIES
 from source.join_cols import join_cols
 
 TEST_DATA_DIR = pathlib.Path(os.getenv('TEST_DATA_DIR', '../test_data'))
@@ -18,7 +17,7 @@ def test_outer_join():
     Test joining two DataSets whose primary key overlaps somewhat,
     but not entirely.
     """
-    common_pk_nm = ds.get_common_pk_nm(TIME_SERIES, '1D')
+    common_pk_nm = ds.get_common_pk_nm(ds.TIME_SERIES, '1D')
 
     index = pd.date_range(start='1/1/2020',
                           periods=3,
@@ -38,7 +37,7 @@ def test_outer_join():
 
     ds1 = ds.DataSet(name='test',
                      descr='test ds that starts on jan 1st 2020',
-                     dtype=TIME_SERIES,
+                     dtype=ds.TIME_SERIES,
                      stype='1D',
                      cols=cols,
                      df=df1)
@@ -62,7 +61,7 @@ def test_outer_join():
 
     ds2 = ds.DataSet(name='test',
                      descr='test ds that starts on jan 2nd 2020',
-                     dtype=TIME_SERIES,
+                     dtype=ds.TIME_SERIES,
                      stype='1D',
                      cols=cols,
                      df=df2)
@@ -85,7 +84,7 @@ def test_join_cols_no_common_index():
     Test case where we join two data sets' columns but they have no
     index value in common.
     """
-    common_pk_nm = ds.get_common_pk_nm(TIME_SERIES, '1D')
+    common_pk_nm = ds.get_common_pk_nm(ds.TIME_SERIES, '1D')
 
     index = pd.date_range(start='1/1/2020',
                           periods=3,
@@ -105,7 +104,7 @@ def test_join_cols_no_common_index():
 
     ds1 = ds.DataSet(name='test',
                      descr='test ds that starts on jan 1st 2020',
-                     dtype=TIME_SERIES,
+                     dtype=ds.TIME_SERIES,
                      stype='1D',
                      cols=cols,
                      df=df1)
@@ -129,7 +128,7 @@ def test_join_cols_no_common_index():
 
     ds2 = ds.DataSet(name='test',
                      descr='test ds that starts on jan 2nd 2020',
-                     dtype=TIME_SERIES,
+                     dtype=ds.TIME_SERIES,
                      stype='1D',
                      cols=cols,
                      df=df2)

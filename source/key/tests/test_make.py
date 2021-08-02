@@ -3,7 +3,6 @@
 import pandas as pd
 
 import source.data_set as ds
-from source.constants import TIME_SERIES
 from source.key.make import make_pk
 
 

@@ -10,10 +10,6 @@ import pandas as pd
 import source.data_set as ds
 import common.time_fmts as tfmt
 
-from source.constants import (
-    TIME_SERIES, GEOGRAPHIC, AGE,
-)
-
 
 class PKDiscover:
     """
@@ -86,11 +82,11 @@ class PKDiscover:
                   series: pd.Series) -> float or None:
         """
         """
-        if self.dtype == TIME_SERIES:
+        if self.dtype == ds.TIME_SERIES:
             return self._time_series_dist(series)
-        elif self.dtype == GEOGRAPHIC:
+        elif self.dtype == ds.GEOGRAPHIC:
             return self._postal_code_dist(series)
-        elif self.dtype == AGE:
+        elif self.dtype == ds.AGE:
             return self._age_dist(series)
         else:
             return None

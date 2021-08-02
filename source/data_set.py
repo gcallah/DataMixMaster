@@ -16,19 +16,17 @@ import typing
 import common.time_fmts as tfmt
 
 from source.api import call, URL
-from source.constants import (
-    PANDAS_COL_AXIS,
-    GEOGRAPHIC,
-    POSTAL_CODE, AGE,
-)
 from source.key.make import make_pk
 from source.add_cols import add_cols
 from source.response_parser import extract_df, ORIENTATION, DEF_ORIENTATION
 
 # types of DataSets:
+GEOGRAPHIC = 'geographic'
+AGE = 'age'
 TIME_SERIES = 'time series'  # being cut over from constants
 
 # DataSet fields
+POSTAL_CODE = 'postal code'
 NAME = 'name'
 DESCR = 'descr'
 TAG = 'tag'
@@ -70,6 +68,7 @@ DEF_ORDER = ASC
 DATE = 'date'
 
 # pandas
+PANDAS_COL_AXIS = 1
 YEAR_BEGIN_OFFSET = pd.tseries.offsets.YearBegin(1)
 DATE_TIME_PD_TYPE = 'datetime64[ns]'
 FLOAT64 = 'float64'
@@ -636,11 +635,14 @@ class DataSet(object):
         self.stype = freq
         self._floor()
 
+    def set_period(self, unit: str, freq: int):
+        self.stype = str(freq) + unit
+
     def get_time_unit(self):
         return self.stype[tfmt.UNIT_LOC]
 
     def get_time_freq(self):
-        return self.stype[tfmt.FREQ_LOC]
+        return int(self.stype[tfmt.FREQ_LOC])
 
     def _floor_month(self):
         """
@@ -872,6 +874,7 @@ TEST_RESP_JSON = {
          }
     ]
 }
+
 TEST_DF1 = pd.DataFrame(columns=[TEST_COL_NM],
                         data=[1, 2],
                         index=pd.date_range('2020-01-01',
@@ -893,7 +896,7 @@ TEST_DF1Y = pd.DataFrame(columns=[TEST_COL_NM],
                          index=pd.date_range('2020-03-15',
                                              periods=1, freq='1Y'))
 
-TEST_DS1 = DataSet(name="test ds 1",
+TEST_DS1 = DataSet(name="test dataset 1",
                    descr="test",
                    dtype=TIME_SERIES,
                    stype='1M',

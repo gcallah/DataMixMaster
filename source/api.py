@@ -5,12 +5,12 @@ This module contains the code involved in fetching from an API.
 import json
 from http.client import OK
 
-from propargs.propargs import get_prop
 from typing import Tuple, Union
 
 import requests
 from requests.models import Response
 
+import common.params as prms
 from exceptions.exceptions import APINotFoundError, InactiveAPIError
 from source.api_db import get_APIs
 
@@ -89,7 +89,7 @@ def _req(api) -> Response:
     If MOCK_REQ is set to "True", then no external call will be made and
     a stock response will be given.
     """
-    if is_true(get_prop(MOCK_REQ, "False")):
+    if is_true(prms.get_prop(MOCK_REQ, "False")):
         return custom_resp(MOCK_RESP_DATA)
     return requests.request(
         method=api.get(METHOD, GET),
@@ -139,7 +139,7 @@ def _sub_var_params(api: dict):
     """
     for key in api.get(VAR_PARAMS, []):
         default = api[VAR_PARAMS][key]
-        val = get_prop(key, default)
+        val = prms.get_prop(key, default)
         if PARAMS not in api:
             api[PARAMS] = dict()
         api[PARAMS][key] = val

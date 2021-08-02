@@ -14,10 +14,11 @@ from werkzeug.routing import Rule
 import clients.sfa as sfa
 import user_auth
 
+import common.params as prms
+
 from exceptions.exceptions import ExceptionWithCodeAndMsg
 from common.log import log_info
 from source.client import get_page
-from source.constants import API_IDS
 from source.req_handler import handle_fetch_req
 from source.api_db import get_active_APIs
 from user_auth.req_handler import signup_req, login_req, valid_key_req
@@ -180,8 +181,7 @@ class FetchData(Resource):
     """
     Fetch and format the data for one or more API keys.
     """
-    @app_api.doc(params={API_IDS: 'Comma separated list of API IDs to be '
-                                  'called',
+    @app_api.doc(params={prms.API_IDS: 'Comma separated list of API IDs',
                          'fmt': '"json", "csv" or "html" (defaults to "json")',
                          'page': 'whether we return full html page or just '
                                  'table (applies only where fmt=html)',
