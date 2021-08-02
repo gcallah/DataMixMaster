@@ -59,10 +59,10 @@ PERIOD_SECS = {
 }
 
 
-def period_conv_factor(new_unit: str,
-                       new_freq: int,
-                       old_unit: str,
-                       old_freq: int):
+def period_conv_factor(old_unit: str,
+                       old_freq: int,
+                       new_unit: str,
+                       new_freq: int):
     """
     Factor used to proportionally convert values from one time period to
     another.

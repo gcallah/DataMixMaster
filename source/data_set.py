@@ -717,7 +717,7 @@ def _cols_from_api_call_deprecated(api: dict,
 # maps domain types to the default method used to transform
 # a dataset from a longer time to a shorter one.
 DOMAIN_TYPE_TO_LTTS_METHOD = {
-    TOTAL: FWD_FILL,
+    TOTAL: DIV,
     None: FWD_FILL
 }
 
@@ -762,10 +762,16 @@ def _fwd_fill(series: pd.Series, freq: str, stype: str) -> pd.Series:
 
 def _ltts_div(series: pd.Series, freq: str, stype: str) -> pd.Series:
     """
-    *** UNDER DEVELOPMENT ***
+    Evenly divide's the longer period's value into the smaller periods.
     """
     series = _fwd_fill(series, freq, stype)
-    series /= 12
+    pcf = tfmt.period_conv_factor(
+        old_unit=tfmt.get_unit(stype),
+        old_freq=tfmt.get_freq(stype),
+        new_unit=tfmt.get_unit(freq),
+        new_freq=tfmt.get_freq(freq)
+    )
+    series *= pcf
     return series
 
 
