@@ -500,6 +500,12 @@ def test_longer_time_to_shorter_for_total():
     assert dset.data[ds.TEST_COL_NM]['2020-01-01'] == 2
 
 
+def test_set_period():
+    ds.TEST_DS1.set_period('M', 3)
+    assert ds.TEST_DS1.get_time_unit() == 'M'
+    assert ds.TEST_DS1.get_time_freq() == 3
+
+
 @patch('source.data_set.call')
 def test_reading_cols_from_apis_db(call):
     """
