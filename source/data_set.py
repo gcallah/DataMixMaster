@@ -79,10 +79,8 @@ VALID_LABELS = ['right', 'left']
 VALID_CLOSED = ['right', 'left']
 
 # Sampling functions:
-FWD_FILL = 'ffill'  # forward fill
 MEAN = 'mean'
 FIRST = 'first'
-DIV = 'div'
 SUM = 'sum'
 DEF_ORIGIN = 'start_day'
 
@@ -714,42 +712,6 @@ def _cols_from_api_call_deprecated(api: dict,
     ]
 
 
-# maps domain types to the default method used to transform
-# a dataset from a longer time to a shorter one.
-DOMAIN_TYPE_TO_L2S_METHOD = {
-    TOTAL: DIV,
-    None: FWD_FILL
-}
-
-
-# maps domain types to the default method used to transform
-# a dataset from a shorter time to a longer one.
-DOMAIN_TYPE_TO_S2L_METHOD = {
-    TOTAL: SUM,
-    None: MEAN
-}
-
-
-def _l2s_col(col: Col,
-             series: pd.Series,
-             func: str,
-             freq: str,
-             stype: str) -> pd.Series:
-    """
-    Convert column from a longer to a shorter period column.
-    """
-    # out of caution, make a deep copy.
-    # todo: determine if this is really necessary
-    series = copy.deepcopy(series)
-    if not func:
-        func = DOMAIN_TYPE_TO_L2S_METHOD[col.domain_type]
-    if func == FWD_FILL:
-        series = _fwd_fill(series, freq, stype)
-    elif func == DIV:
-        series = _l2s_div(series, freq, stype)
-    return series
-
-
 def _fwd_fill(series: pd.Series, freq: str, stype: str) -> pd.Series:
     # convert date index to period index in pandas:
     series = series.to_period(freq=stype)
@@ -773,6 +735,37 @@ def _l2s_div(series: pd.Series, freq: str, stype: str) -> pd.Series:
     )
     series *= pcf
     return series
+
+
+# maps domain types to the default method used to transform
+# a dataset from a longer time to a shorter one.
+DOMAIN_TYPE_TO_L2S_METHOD = {
+    TOTAL: _l2s_div,
+    None: _fwd_fill
+}
+
+
+# maps domain types to the default method used to transform
+# a dataset from a shorter time to a longer one.
+DOMAIN_TYPE_TO_S2L_METHOD = {
+    TOTAL: SUM,
+    None: MEAN
+}
+
+
+def _l2s_col(col: Col,
+             series: pd.Series,
+             func: str,
+             freq: str,
+             stype: str) -> pd.Series:
+    """
+    Convert column from a longer to a shorter period column.
+    """
+    # out of caution, make a deep copy.
+    # todo: determine if this is really necessary
+    series = copy.deepcopy(series)
+    func = DOMAIN_TYPE_TO_L2S_METHOD[col.domain_type]
+    return func(series, freq, stype)
 
 
 def _s2l_col(col: Col,
