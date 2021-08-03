@@ -1,13 +1,12 @@
 # Copyright © 2020 API MixMaster LLC. All rights reserved.
 """
-Tests for the discover.py file.
+Tests for key discovery file.
 """
 
 import pandas as pd
 
 import common.time_fmts as tfmt
 import source.data_set as ds
-from source.key.discover import PKDiscover
 
 
 def test_time_series_daily_pk():
@@ -29,10 +28,7 @@ def test_time_series_daily_pk():
         'H': pd.Series(correct_index)
     })
 
-    df = PKDiscover(
-        dtype=ds.TIME_SERIES,
-        stype='1' + tfmt.DAY
-    ).set_pk(df)
+    df = ds.PKDiscover(dtype=ds.TIME_SERIES, stype='1' + tfmt.DAY).set_pk(df)
 
     assert df.index.equals(correct_index)
 
@@ -56,10 +52,7 @@ def test_time_series_every_other_day_pk():
         'H': pd.Series(correct_index)
     })
 
-    df = PKDiscover(
-        dtype=ds.TIME_SERIES,
-        stype='2' + tfmt.DAY
-    ).set_pk(df)
+    df = ds.PKDiscover(dtype=ds.TIME_SERIES, stype='2' + tfmt.DAY).set_pk(df)
 
     assert df.index.equals(correct_index)
 
@@ -88,9 +81,6 @@ def test_geographic_postal_code_pk():
         'H': pd.Series(correct_index)
     })
 
-    df = PKDiscover(
-        dtype=ds.GEOGRAPHIC,
-        stype=ds.POSTAL_CODE
-    ).set_pk(df)
+    df = ds.PKDiscover(dtype=ds.GEOGRAPHIC, stype=ds.POSTAL_CODE).set_pk(df)
 
     assert df.index.equals(correct_index)
