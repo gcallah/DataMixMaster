@@ -138,11 +138,15 @@ def get_date_fmt(date_code):
 
 def beg_current_period(unit: str, freq: int) -> dt.datetime:
     """
-    *** UNDER DEVELOPMENT ***
-
     Return the date beginning now's period.
 
     For example, If the period is "1M" and today is Feb 27th 2020, we return
     the date for Feb 1st, 2020
     """
-    return dt.datetime(dt.date.today().year, 1, 1, 0, 0, 0)
+    today = now().today()
+    if unit == YEAR:
+        return dt.datetime(today.year, 1, 1)
+    if unit == MONTH:
+        return dt.datetime(today.year, today.month, 1)
+    if unit == DAY:
+        return dt.datetime(today.year, today.month, today.day)
