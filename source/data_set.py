@@ -730,7 +730,7 @@ def _l2s_div(series: pd.Series, freq: str, stype: str) -> pd.Series:
     series = _fwd_fill(series, freq, stype)
     return pd.concat(
         [_l2s_div_beg(series, freq, stype),
-         _l2s_div_end(series, freq, stype)],
+         _l2s_div_current(series, freq, stype)],
         axis=PANDAS_IDX_AXIS
     )
 
@@ -743,20 +743,20 @@ def _l2s_div_beg(series: pd.Series, freq: str, stype: str) -> pd.Series:
         new_unit=tfmt.get_unit(freq),
         new_freq=tfmt.get_freq(freq)
     )
-    beg = tfmt.beg_of_current_period(old_unit)
-    return series[:beg] * pcf
+    beg = tfmt.beg_current_period(tfmt.get_unit(stype), tfmt.get_freq(stype))
+    return series[series.index < str(beg)] * pcf
 
 
-def _l2s_div_end(series: pd.Series, freq: str, stype: str) -> pd.Series:
+def _l2s_div_current(series: pd.Series, freq: str, stype: str) -> pd.Series:
     old_unit = tfmt.get_unit(stype)
-    pcf = tfmt.period_conv_factor(
-        old_unit=old_unit,
-        old_freq=tfmt.get_freq(stype),
-        new_unit=tfmt.get_unit(freq),
-        new_freq=tfmt.get_freq(freq)
+    old_freq = tfmt.get_freq(stype)
+    pcf = tfmt.pcnt_through_period(
+        unit=old_unit,
+        freq=old_freq,
     )
-    beg = tfmt.beg_of_current_period(old_unit)
-    return series[beg:] * pcf
+    beg = tfmt.beg_current_period(old_unit, old_freq)
+    series = series[series.index < str(tfmt.now())]
+    return series[series.index >= str(beg)] * pcf
 
 
 # maps domain types to the default method used to transform

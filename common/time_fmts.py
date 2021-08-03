@@ -74,6 +74,24 @@ def period_conv_factor(old_unit: str,
     return np_sec / op_sec
 
 
+def now() -> dt.datetime:
+    return dt.datetime.utcnow()
+
+
+def pcnt_through_period(unit: str,
+                        freq: int):
+    """
+    Returns the percent "now" is through the time period.
+
+    For example, if "now" is halfway through the year, return 0.5.
+
+    Currently applies only to units "Y", "M" and "D".
+    TODO: raise a "Not Implemented" exception when the unit code does not apply
+    """
+    secs = (now() - beg_current_period(unit, freq)).total_seconds()
+    return secs / period_seconds(unit, freq)
+
+
 def period_seconds(unit: str, freq: int) -> int:
     return freq * PERIOD_SECS[unit]
 
@@ -92,7 +110,7 @@ def get_freq(freq_unit):
     return int(freq_unit[FREQ_LOC])
 
 
-def freq_diff(unit1: str, freq1: int, unit2: str, freq2: str) -> int:
+def freq_diff(unit1: str, freq1: int, unit2: str, freq2: int) -> int:
     """
     Returns
     -------
@@ -101,7 +119,7 @@ def freq_diff(unit1: str, freq1: int, unit2: str, freq2: str) -> int:
         negative if period 1 is shorter than period 2
         0 if they are of equal
     """
-    return (period_seconds(unit1, freq1) - period_seconds(unit2, freq2))
+    return period_seconds(unit1, freq1) - period_seconds(unit2, freq2)
 
 
 def get_date_fmt(date_code):
@@ -118,7 +136,7 @@ def get_date_fmt(date_code):
     return TYPE_TO_DATE_FORMAT.get(date_code[UNIT_LOC], None)
 
 
-def beg_of_current_period(stype: str) -> str:
+def beg_current_period(unit: str, freq: int) -> dt.datetime:
     """
     *** UNDER DEVELOPMENT ***
 
@@ -127,4 +145,4 @@ def beg_of_current_period(stype: str) -> str:
     For example, If the period is "1M" and today is Feb 27th 2020, we return
     the date for Feb 1st, 2020
     """
-    return str(dt.date(dt.date.today().year, 1, 1))
+    return dt.datetime(dt.date.today().year, 1, 1, 0, 0, 0)
