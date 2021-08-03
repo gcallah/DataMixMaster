@@ -500,16 +500,15 @@ def test_l2s_for_total():
     assert pytest.approx(dset.data[ds.TEST_COL_NM]['2020-12-01'], 2)
 
 
-@pytest.mark.skip("Test under development.")
 def test_l2s_for_total_current_year():
     """
-    Assert that columns with "total" domain type, by default, divide out
-    evenly into the shorter time intervals.
+    Assert that we can l2s a dataset with a "total" column.
     """
     dset = copy.deepcopy(ds.TEST_DS_CURRENT_YR)
     dset.get_col(ds.TEST_COL_NM).domain_type = ds.TOTAL
     dset.longer_time_to_shorter(freq='1M')
-    assert '2021-01-01' in dset.data[ds.TEST_COL_NM]
+    today = tfmt.now().today()
+    assert f'{today.year}-{today.month}-01' in dset.data.index
 
 
 def test_set_period():
