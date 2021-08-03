@@ -87,6 +87,9 @@
         "col_hdr_kind": "key",
         "data_path": [],
         "data_kind": "value",
+        "rename_cols": {
+            "amount_in_usd": "Intermediary Funds- Spain"
+        },
         "headers":
         {
             "X-App-Token": "7rBEipF3uzGg9hQJTU3ovm7eY"
