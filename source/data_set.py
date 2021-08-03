@@ -68,6 +68,7 @@ DEF_ORDER = ASC
 DATE = 'date'
 
 # pandas
+PANDAS_IDX_AXIS = 0
 PANDAS_COL_AXIS = 1
 YEAR_BEGIN_OFFSET = pd.tseries.offsets.YearBegin(1)
 DATE_TIME_PD_TYPE = 'datetime64[ns]'
@@ -727,14 +728,33 @@ def _l2s_div(series: pd.Series, freq: str, stype: str) -> pd.Series:
     Evenly divide's the longer period's value into the smaller periods.
     """
     series = _fwd_fill(series, freq, stype)
+    return pd.concat(
+        [_l2s_div_beg(series, freq, stype),
+         _l2s_div_end(series, freq, stype)],
+        axis=PANDAS_IDX_AXIS
+    )
+
+
+def _l2s_div_beg(series: pd.Series, freq: str, stype: str) -> pd.Series:
     pcf = tfmt.period_conv_factor(
         old_unit=tfmt.get_unit(stype),
         old_freq=tfmt.get_freq(stype),
         new_unit=tfmt.get_unit(freq),
         new_freq=tfmt.get_freq(freq)
     )
-    series *= pcf
-    return series
+    beg = tfmt.beg_of_current_period(stype)
+    return series[:beg] * pcf
+
+
+def _l2s_div_end(series: pd.Series, freq: str, stype: str) -> pd.Series:
+    pcf = tfmt.period_conv_factor(
+        old_unit=tfmt.get_unit(stype),
+        old_freq=tfmt.get_freq(stype),
+        new_unit=tfmt.get_unit(freq),
+        new_freq=tfmt.get_freq(freq)
+    )
+    beg = tfmt.beg_of_current_period(stype)
+    return series[beg:] * pcf
 
 
 # maps domain types to the default method used to transform

@@ -9,6 +9,8 @@ TYPE_TO_DATE_FORMAT : dict
     - period code is a string such as "M" or "D"
     - date format is a strftime-formatted string
 """
+import datetime as dt
+
 SECOND = 'S'
 MINUTE = 'Min'
 HOUR = 'H'
@@ -108,3 +110,15 @@ def get_date_fmt(date_code):
     """
     assert len(date_code) > UNIT_LOC
     return TYPE_TO_DATE_FORMAT.get(date_code[UNIT_LOC], None)
+
+
+def beg_of_current_period(stype: str) -> str:
+    """
+    *** UNDER DEVELOPMENT ***
+
+    Return the date beginning now's period.
+
+    For example, If the period is "1M" and today is Feb 27th 2020, we return
+    the date for Feb 1st, 2020
+    """
+    return str(dt.date(dt.date.today().year, 1, 1))
