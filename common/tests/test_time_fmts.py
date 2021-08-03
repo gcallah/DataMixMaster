@@ -3,7 +3,11 @@ Copyright 2021 API MixMaster LLC. All rights reserved.
 
 Test module for time_fmts.py.
 """
+import unittest.mock as mock
+import datetime as dt
 from random import choice
+
+import pytest
 
 import common.time_fmts as tfmt
 
@@ -28,6 +32,12 @@ def test_period_conv_factor():
     day_to_year = tfmt.period_conv_factor(tfmt.YEAR, 1, tfmt.DAY, 1)
     assert year_to_day != 1
     assert year_to_day * day_to_year == 1
+
+
+@mock.patch('common.time_fmts.now')
+def test_pcnt_through_period(mock_now):
+    mock_now.return_value = dt.datetime(dt.datetime.now().year, 6, 1)
+    assert pytest.approx(tfmt.pcnt_through_period('Y', 1), 6/12)
 
 
 def test_period_seconds():

@@ -974,7 +974,7 @@ def _l2s_div(series: pd.Series, freq: str, stype: str) -> pd.Series:
     series = _fwd_fill(series, freq, stype)
     return pd.concat(
         [_l2s_div_beg(series, freq, stype),
-         _l2s_div_end(series, freq, stype)],
+         _l2s_div_current(series, freq, stype)],
         axis=PANDAS_IDX_AXIS
     )
 
@@ -987,20 +987,20 @@ def _l2s_div_beg(series: pd.Series, freq: str, stype: str) -> pd.Series:
         new_unit=tfmt.get_unit(freq),
         new_freq=tfmt.get_freq(freq)
     )
-    beg = tfmt.beg_of_current_period(old_unit)
-    return series[:beg] * pcf
+    beg = tfmt.beg_current_period(tfmt.get_unit(stype), tfmt.get_freq(stype))
+    return series[series.index < str(beg)] * pcf
 
 
-def _l2s_div_end(series: pd.Series, freq: str, stype: str) -> pd.Series:
+def _l2s_div_current(series: pd.Series, freq: str, stype: str) -> pd.Series:
     old_unit = tfmt.get_unit(stype)
-    pcf = tfmt.period_conv_factor(
-        old_unit=old_unit,
-        old_freq=tfmt.get_freq(stype),
-        new_unit=tfmt.get_unit(freq),
-        new_freq=tfmt.get_freq(freq)
+    old_freq = tfmt.get_freq(stype)
+    pcf = tfmt.pcnt_through_period(
+        unit=old_unit,
+        freq=old_freq,
     )
-    beg = tfmt.beg_of_current_period(old_unit)
-    return series[beg:] * pcf
+    beg = tfmt.beg_current_period(old_unit, old_freq)
+    series = series[series.index < str(tfmt.now())]
+    return series[series.index >= str(beg)] * pcf
 
 
 # maps domain types to the default method used to transform
@@ -1160,6 +1160,11 @@ TEST_DF1Y = pd.DataFrame(columns=[TEST_COL_NM],
                          data=[24],
                          index=pd.date_range('2020-03-15',
                                              periods=1, freq='1Y'))
+TEST_DF_CURRENT_YR = pd.DataFrame(
+    columns=[TEST_COL_NM],
+    data=[24],
+    index=pd.date_range(f'{tfmt.now().year}-03-15',
+                        periods=1, freq='1Y'))
 
 TEST_DS1 = DataSet(name="test dataset 1",
                    descr="test",
@@ -1201,6 +1206,14 @@ TEST_DS_1YR = DataSet(name="test ds 1 year",
                                 type_='float64',
                                 footnotes=dict())],
                       df=TEST_DF1Y)
+TEST_DS_CURRENT_YR = DataSet(name="test ds 1 year",
+                             descr="test",
+                             dtype=TIME_SERIES,
+                             stype='1Y',
+                             cols=[Col(name=TEST_COL_NM,
+                                       type_='float64',
+                                       footnotes=dict())],
+                             df=TEST_DF_CURRENT_YR)
 
 
 def from_csv_file(file_path: typing.Union[str, pathlib.Path]) -> DataSet:
