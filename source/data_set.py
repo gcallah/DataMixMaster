@@ -736,24 +736,26 @@ def _l2s_div(series: pd.Series, freq: str, stype: str) -> pd.Series:
 
 
 def _l2s_div_beg(series: pd.Series, freq: str, stype: str) -> pd.Series:
+    old_unit = tfmt.get_unit(stype)
     pcf = tfmt.period_conv_factor(
-        old_unit=tfmt.get_unit(stype),
+        old_unit=old_unit,
         old_freq=tfmt.get_freq(stype),
         new_unit=tfmt.get_unit(freq),
         new_freq=tfmt.get_freq(freq)
     )
-    beg = tfmt.beg_of_current_period(stype)
+    beg = tfmt.beg_of_current_period(old_unit)
     return series[:beg] * pcf
 
 
 def _l2s_div_end(series: pd.Series, freq: str, stype: str) -> pd.Series:
+    old_unit = tfmt.get_unit(stype)
     pcf = tfmt.period_conv_factor(
-        old_unit=tfmt.get_unit(stype),
+        old_unit=old_unit,
         old_freq=tfmt.get_freq(stype),
         new_unit=tfmt.get_unit(freq),
         new_freq=tfmt.get_freq(freq)
     )
-    beg = tfmt.beg_of_current_period(stype)
+    beg = tfmt.beg_of_current_period(old_unit)
     return series[beg:] * pcf
 
 

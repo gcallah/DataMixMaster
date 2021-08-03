@@ -79,10 +79,16 @@ def period_seconds(unit: str, freq: int) -> int:
 
 
 def get_unit(freq_unit):
+    """
+    This is just temporary, until we get stypes contained inside data_set.
+    """
     return freq_unit[UNIT_LOC]
 
 
 def get_freq(freq_unit):
+    """
+    This is just temporary, until we get stypes contained inside data_set.
+    """
     return int(freq_unit[FREQ_LOC])
 
 
