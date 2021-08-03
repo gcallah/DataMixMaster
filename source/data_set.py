@@ -1001,6 +1001,11 @@ TEST_DF1Y = pd.DataFrame(columns=[TEST_COL_NM],
                          data=[24],
                          index=pd.date_range('2020-03-15',
                                              periods=1, freq='1Y'))
+TEST_DF_CURRENT_YR = pd.DataFrame(
+    columns=[TEST_COL_NM],
+    data=[24],
+    index=pd.date_range(f'{tfmt.now().year}-03-15',
+                        periods=1, freq='1Y'))
 
 TEST_DS1 = DataSet(name="test dataset 1",
                    descr="test",
@@ -1042,6 +1047,14 @@ TEST_DS_1YR = DataSet(name="test ds 1 year",
                                 type_='float64',
                                 footnotes=dict())],
                       df=TEST_DF1Y)
+TEST_DS_CURRENT_YR = DataSet(name="test ds 1 year",
+                             descr="test",
+                             dtype=TIME_SERIES,
+                             stype='1Y',
+                             cols=[Col(name=TEST_COL_NM,
+                                       type_='float64',
+                                       footnotes=dict())],
+                             df=TEST_DF_CURRENT_YR)
 
 
 def from_csv_file(file_path: typing.Union[str, pathlib.Path]) -> DataSet:
