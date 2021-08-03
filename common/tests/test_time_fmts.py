@@ -27,7 +27,21 @@ def test_get_freq():
     assert tfmt.get_freq('3M') == 3
 
 
+@mock.patch('common.time_fmts.now')
+def test_beg_current_period(mock_now):
+    """
+    Test that we can get the beginning of the current period.
+    """
+    today = dt.date.today()
+    mock_now.return_value = dt.datetime(today.year, 6, 1)
+    beg_year = dt.datetime(2021, 1, 1)
+    assert tfmt.beg_current_period('Y', 1) == beg_year
+
+
 def test_period_conv_factor():
+    """
+    Test the period conversion factor function.
+    """
     year_to_day = tfmt.period_conv_factor(tfmt.DAY, 1, tfmt.YEAR, 1)
     day_to_year = tfmt.period_conv_factor(tfmt.YEAR, 1, tfmt.DAY, 1)
     assert year_to_day != 1
@@ -36,8 +50,11 @@ def test_period_conv_factor():
 
 @mock.patch('common.time_fmts.now')
 def test_pcnt_through_period(mock_now):
-    mock_now.return_value = dt.datetime(dt.datetime.now().year, 6, 1)
+    today = dt.date.today()
+    mock_now.return_value = dt.datetime(today.year, 6, 1)
     assert pytest.approx(tfmt.pcnt_through_period('Y', 1), 6/12)
+    mock_now.return_value = dt.datetime(today.year, today.month, 10)
+    assert pytest.approx(tfmt.pcnt_through_period('M', 1), 10/30)
 
 
 def test_period_seconds():
