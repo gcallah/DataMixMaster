@@ -78,7 +78,7 @@ def write_ds(ds, nm):
 def _write_ds_fmt(ds, incl_text, nm, fmt):
     output_dir = Path(OUTPUT_DIR)
     output_file = output_dir / f'{nm}.{fmt}'
-    f_ds = convert(ds=ds,
+    f_ds = convert(dset=ds,
                    fmt=fmt,
                    page=True,
                    head=incl_text[HEAD],

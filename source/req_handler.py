@@ -131,7 +131,7 @@ def _fmt_ds_resp(ds: DataSet,
     """
     Returns DataSet in Flask Response according to the prescribed format.
     """
-    f_ds = convert(ds=ds,
+    f_ds = convert(dset=ds,
                    fmt=fmt,
                    page=page)
     resp = make_response(f_ds)
