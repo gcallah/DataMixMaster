@@ -206,3 +206,7 @@ def day_of_week_origin(weekday: str, ref_date: str) -> str:
     while ref_date.isoweekday() != weekday_code:
         ref_date += dt.timedelta(days=1)
     return str(ref_date)
+
+
+def is_weekly(freq: str) -> bool:
+    return freq == f'7{DAY}'
