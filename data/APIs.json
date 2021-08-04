@@ -208,7 +208,7 @@
         "data_kind": "value",
         "url": "https://api.stlouisfed.org/fred/series/observations",
         "rename_cols": {
-            "value": "10-Year Breakeven Inflation Rate"
+            "10-Year Breakeven Inflation Rate": "10-Year Breakeven Inflation Rate(%)"
         },
         "params":
         {
