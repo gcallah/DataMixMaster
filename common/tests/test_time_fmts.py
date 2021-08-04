@@ -129,3 +129,8 @@ def test_bad_date_code():
                 bad_code += next_char
             print(f"{bad_code=}")
             assert tfmt.get_date_fmt(bad_code) is None
+
+
+def test_day_of_week_origin():
+    date = tfmt.day_of_week_origin(weekday='Monday', ref_date='2021-08-04')
+    assert date == '2021-08-09'

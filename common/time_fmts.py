@@ -32,8 +32,10 @@ UNIT_LOC = 1
 # VALID_PERIODS is used for testing:
 VALID_PERIODS = [DAY, WEEK, MONTH, QUARTER, YEAR]
 
+FULL_DATE_FMT = '%Y-%m-%d'
+
 TYPE_TO_DATE_FORMAT = {
-    DAY: '%Y-%m-%d',
+    DAY: FULL_DATE_FMT,
     WEEK: '%Y-%m-%d',
     MONTH: '%Y-%m',
     QUARTER: '%Y-%m',
@@ -171,3 +173,34 @@ def beg_current_period(unit: str, freq: int) -> dt.datetime:
         return dt.datetime(today.year, today.month, 1)
     if unit == DAY:
         return dt.datetime(today.year, today.month, today.day)
+
+
+DOW_TO_ISO_CODE = {
+    'monday': 1,
+    'tuesday': 2,
+    'wednesday': 3,
+    'thursday': 4,
+    'friday': 5,
+    'saturday': 6,
+    'sunday': 7
+}
+
+
+def day_of_week_origin(weekday: str, ref_date: str) -> str:
+    """
+    Find the next date after the reference date that falls on the specified
+    weekday.
+
+    Parameters
+    ----------
+    weekday: str
+      The non-abbreviated name of the weekday (e.g. "Monday", "Tuesday", etc)
+      Title, lower, and upper cases are all accepted.
+    ref_date: str
+      Formatted YYYY-MM-DD
+    """
+    weekday_code = DOW_TO_ISO_CODE[weekday.lower()]
+    ref_date = dt.datetime.strptime(ref_date, FULL_DATE_FMT).date()
+    while ref_date.isoweekday() != weekday_code:
+        ref_date += dt.timedelta(days=1)
+    return str(ref_date)

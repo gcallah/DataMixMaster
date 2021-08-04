@@ -2,7 +2,7 @@
 Test our dataset conversion code.
 """
 
-import converters.converters as conv
+import converters.convert as conv
 import source.data_set as ds
 
 
