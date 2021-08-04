@@ -10,7 +10,7 @@ from flask import Response, make_response, Request
 from common.log import log_error
 from aql.parse import FREQ
 from common.params import API_IDS, API_ID
-from source.converters.converters import convert, JSON, CSV, HTML
+from converters.converters import convert, JSON, CSV, HTML
 from source.data_set import DataSet
 from exceptions.exceptions import (
     UnknownDataSetFormatError, MethodNotAllowedError,

@@ -13,7 +13,7 @@ HTML:
     The HTML DataSet format.
 """
 from source.data_set import DataSet
-from source.converters.html_conv import HTMLFormatter
+from converters.html_conv import HTMLFormatter
 
 JSON = 'json'
 CSV = 'csv'

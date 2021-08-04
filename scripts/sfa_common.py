@@ -9,7 +9,7 @@ import common.html_out as html_out
 from common.log import log_error
 
 from exceptions.exceptions import SubprocessError, UnknownSubprocessError
-from source.converters.converters import convert
+from converters.converters import convert
 from source.data_set import DataSet
 from source.req_handler import subproc_fetch
 
