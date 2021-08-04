@@ -106,6 +106,9 @@
         "col_hdr_kind": "key",
         "data_path": ["historical_data"],
         "data_kind": "value",
+        "rename_cols": {
+            "value": "IBM closing stock price"
+        },
         "url": "https://api-v2.intrinio.com/companies/IBM/historical_data/close_price",
         "params":
         {
