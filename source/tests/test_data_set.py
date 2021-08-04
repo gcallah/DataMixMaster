@@ -488,6 +488,17 @@ def test_shorter_time_to_longer_for_total():
     assert dset.data[ds.TEST_COL_NM]['2020-01-01'] == 3
 
 
+def test_s2l_week_origin():
+    """
+    Assert that columns with "total" domain type, by default, sum
+    column entries when converting from a shorter time period to a
+    longer one.
+    """
+    dset = copy.deepcopy(ds.TEST_DS_DAILY)
+    dset.shorter_time_to_longer(freq='7D', origin='Friday')
+    assert '2020-01-03' in dset.data.index
+
+
 def test_l2s_for_total():
     """
     Assert that columns with "total" domain type, by default, divide out

@@ -165,6 +165,8 @@ def beg_current_period(unit: str, freq: int) -> dt.datetime:
 
     For example, If the period is "1M" and today is Feb 27th 2020, we return
     the date for Feb 1st, 2020
+
+    TODO: determine what to do with periods with freq > 1
     """
     today = now().today()
     if unit == YEAR:
@@ -197,7 +199,7 @@ def day_of_week_origin(weekday: str, ref_date: str) -> str:
       The non-abbreviated name of the weekday (e.g. "Monday", "Tuesday", etc)
       Title, lower, and upper cases are all accepted.
     ref_date: str
-      Formatted YYYY-MM-DD
+      Expected format is YYYY-MM-DD.
     """
     weekday_code = DOW_TO_ISO_CODE[weekday.lower()]
     ref_date = dt.datetime.strptime(ref_date, FULL_DATE_FMT).date()

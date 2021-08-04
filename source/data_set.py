@@ -981,6 +981,7 @@ class DataSet(object):
         if closed is not None:
             assert closed in VALID_CLOSED
 
+        origin = _prepare_origin(self, freq, origin)
         self.data = pd.concat([
             _s2l_col(
                 self.get_col(col_nm),
@@ -1270,6 +1271,10 @@ TEST_DF3 = pd.DataFrame(columns=[TEST_COL_NM],
                         data=[24, 20, 16, 8, 4, 0],
                         index=pd.date_range('2020-01-01',
                                             periods=6, freq='1M'))
+TEST_DF4 = pd.DataFrame(columns=[TEST_COL_NM],
+                        data=[1] * 24,
+                        index=pd.date_range('2020-01-01',
+                                            periods=24, freq='1D'))
 TEST_DF1M = pd.DataFrame(columns=[TEST_COL_NM],
                          data=[24],
                          index=pd.date_range('2020-02-15',
@@ -1308,6 +1313,14 @@ TEST_DS_MONTHLY = DataSet(name="test ds monthly",
                                     type_='float64',
                                     footnotes=dict())],
                           df=TEST_DF3)
+TEST_DS_DAILY = DataSet(name="test ds daily",
+                        descr="test",
+                        dtype=TIME_SERIES,
+                        stype='1D',
+                        cols=[Col(name=TEST_COL_NM,
+                                  type_='float64',
+                                  footnotes=dict())],
+                        df=TEST_DF4)
 TEST_DS_1MON = DataSet(name="test ds 1 month",
                        descr="test",
                        dtype=TIME_SERIES,
@@ -1358,3 +1371,18 @@ def _infer_stype(df):
     if not stype[0].isdigit():
         stype = '1' + stype
     return stype
+
+
+def _prepare_origin(ds: DataSet, freq: str, origin: str):
+    """
+    In order to resample, the origin should be a datetime.
+
+    Sometimes the client may pass a non-datetime origin, such as "Tuesday".
+    Here we translate those kinds of inputs to datetimes.
+    """
+    if freq == '7D' and origin.lower() in tfmt.DOW_TO_ISO_CODE:
+        fmt = tfmt.get_date_fmt(freq)
+        first_date = ds.data.index[0].strftime(fmt)
+        origin = tfmt.day_of_week_origin(weekday=origin,
+                                         ref_date=first_date)
+    return origin
