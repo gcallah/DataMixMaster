@@ -1607,8 +1607,7 @@
             "emp_subset_unweighted_q1": "bottom quartile inc distr for county & industry with nonzero employment for all four income quartiles",
             "emp_subset_unweighted_q2": "2nd quartile inc distr for county & industry with nonzero employment for all four income quartiles",
             "emp_subset_unweighted_q3": "3rd quartile inc distr for county & industry with nonzero employment for all four income quartiles",
-            "emp_subset_unweighted_q4": "4th quartile inc distr for county & industry with nonzero employment for all four income quartiles",
-            
+            "emp_subset_unweighted_q4": "4th quartile inc distr for county & industry with nonzero employment for all four income quartiles"
         },
         "Data Description": "On June 30th 2021, the employment data was revised retroactively due to methodological updates, which have improved the accuracy of the posted data. Click <a href=\"https://www.tracktherecovery.org/\">here</a> for a detailed description of the revisions."
     },
