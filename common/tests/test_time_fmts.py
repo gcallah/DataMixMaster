@@ -17,6 +17,17 @@ BIG_ENOUGH = 2
 RAND_CHARS = ['a', 'v', '4', 'y', 'D', '#', '!', '0', 'W', 'A', 'm', '@', '3']
 
 
+def test_two_dig_yr_to_4():
+    """
+    Should take '99' -> '1999' and '02' -> 2002, etc.
+    xx <= current + 1 do '20xx'
+    xx > current + 1 do '19xx'
+    As written, these tests will fail about 80 years from now!
+    """
+    assert tfmt.two_dig_yr_to_4('99') == '1999'  # tonight we're gonna party like it's...
+    assert tfmt.two_dig_yr_to_4('01') == '2001'
+
+
 def test_get_unit():
     assert tfmt.get_unit('7D') == 'D'
     assert tfmt.get_unit('3M') == 'M'

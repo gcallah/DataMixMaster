@@ -60,6 +60,31 @@ PERIOD_SECS = {
      END_YEAR: YRS
 }
 
+FUTURE_DATA_YRS = 1  # just a guess! adjust based on data.
+
+
+def now() -> dt.datetime:
+    return dt.datetime.utcnow()
+
+
+def two_dig_yr_to_4(yr2: str) -> str:
+    """
+    Guess what 4 digit year should correspond to a 2-digit year.
+    xx <= current + N do '20xx'
+    xx > current + N do '19xx'
+    We judge it slighlty more likely we get 2022
+    data in 2021 than 1922 data... can adjust N as
+    we find misguesses.
+    This code only has a 79-year lifespan!
+    """
+    last2 = int(yr2)
+    cutoff_yr = (now().year + FUTURE_DATA_YRS) % 100
+    if last2 > cutoff_yr:
+        return '19' + str(last2)
+    else:
+        # zfill() in case last2 < 10
+        return '20' + str(last2).zfill(2)
+
 
 def period_conv_factor(old_unit: str,
                        old_freq: int,
@@ -72,10 +97,6 @@ def period_conv_factor(old_unit: str,
     np_sec = period_seconds(new_unit, new_freq)
     op_sec = period_seconds(old_unit, old_freq)
     return np_sec / op_sec
-
-
-def now() -> dt.datetime:
-    return dt.datetime.utcnow()
 
 
 def pcnt_through_period(unit: str,
