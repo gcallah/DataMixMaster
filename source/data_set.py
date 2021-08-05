@@ -1380,7 +1380,8 @@ def _prepare_origin(ds: DataSet, freq: str, origin: str):
     Sometimes the client may pass a non-datetime origin, such as "Tuesday".
     Here we translate those kinds of inputs to datetimes.
     """
-    if tfmt.is_weekly(freq) and origin.lower() in tfmt.DOW_TO_ISO_CODE:
+    if tfmt.is_weekly(tfmt.get_unit(freq), tfmt.get_freq(freq)) \
+            and origin.lower() in tfmt.DOW_TO_ISO_CODE:
         fmt = tfmt.get_date_fmt(freq)
         first_date = ds.data.index[0].strftime(fmt)
         origin = tfmt.day_of_week_origin(weekday=origin,

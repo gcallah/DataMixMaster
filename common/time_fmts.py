@@ -208,5 +208,5 @@ def day_of_week_origin(weekday: str, ref_date: str) -> str:
     return str(ref_date)
 
 
-def is_weekly(freq: str) -> bool:
-    return freq == f'7{DAY}'
+def is_weekly(unit: str, freq: int) -> bool:
+    return f'{freq}{unit}' == f'7{DAY}'
