@@ -1262,32 +1262,32 @@ TEST_RESP_JSON = {
 TEST_DF1 = pd.DataFrame(columns=[TEST_COL_NM],
                         data=[1, 2],
                         index=pd.date_range('2020-01-01',
-                                            periods=2, freq='1M'))
+                                            periods=2, freq='1M', name=DATE))
 TEST_DF2 = pd.DataFrame(columns=[TEST_COL_NM],
                         data=[3, 2],
                         index=pd.date_range('2020-01-01',
-                                            periods=2, freq='1M'))
+                                            periods=2, freq='1M', name=DATE))
 TEST_DF3 = pd.DataFrame(columns=[TEST_COL_NM],
                         data=[24, 20, 16, 8, 4, 0],
                         index=pd.date_range('2020-01-01',
-                                            periods=6, freq='1M'))
+                                            periods=6, freq='1M', name=DATE))
 TEST_DF4 = pd.DataFrame(columns=[TEST_COL_NM],
                         data=[1] * 24,
                         index=pd.date_range('2020-01-01',
-                                            periods=24, freq='1D'))
+                                            periods=24, freq='1D', name=DATE))
 TEST_DF1M = pd.DataFrame(columns=[TEST_COL_NM],
                          data=[24],
                          index=pd.date_range('2020-02-15',
-                                             periods=1, freq='1M'))
+                                             periods=1, freq='1M', name=DATE))
 TEST_DF1Y = pd.DataFrame(columns=[TEST_COL_NM],
                          data=[24],
                          index=pd.date_range('2020-03-15',
-                                             periods=1, freq='1Y'))
+                                             periods=1, freq='1Y', name=DATE))
 TEST_DF_CURRENT_YR = pd.DataFrame(
     columns=[TEST_COL_NM],
     data=[24],
     index=pd.date_range(f'{tfmt.now().year}-03-15',
-                        periods=1, freq='1Y'))
+                        periods=1, freq='1Y', name=DATE))
 
 TEST_DS1 = DataSet(name="test dataset 1",
                    descr="test",

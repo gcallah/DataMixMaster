@@ -60,6 +60,7 @@ def _merge(ds1: DataSet,
     Merge two DataFrames
     """
     join_key = get_common_pk_nm(ds1.dtype, ds2.stype)
+    _disamb_col_names(ds1, ds2)
     df = pd.merge(
         left=ds1.data,
         right=ds2.data,
@@ -77,6 +78,23 @@ def _merge(ds1: DataSet,
         cols=cols,
         df=df
     )
+
+
+def _disamb_col_names(ds1: DataSet, ds2: DataSet):
+    """
+    Disambiguate column names.
+    ----------
+    ds1
+    ds2
+
+    Returns
+    -------
+
+    """
+    for col in ds1.cols:
+        if col.name in ds2.data:
+            # TODO: assign a better name
+            ds1.rename_col(col.name, col.name + "x")
 
 
 def _get_merge_name(ds1: DataSet, ds2: DataSet):

@@ -1,6 +1,7 @@
 # Copyright 2020 API MixMaster LLC. All rights reserved.
 import os
 import pathlib
+import copy
 
 import pandas as pd
 import werkzeug.exceptions as wz
@@ -147,3 +148,15 @@ def test_join_cols_dont_repeat_title():
     dset = join_cols([dset1, dset2])
     assert dset1.name not in dset.name.replace(dset1.name, "", 1)
     assert dset1.descr not in dset.name.replace(dset1.descr, "", 1)
+
+
+def test_join_cols_with_repeat_names():
+    """
+    When we join columns, if two columns have the same name, make sure
+    we rename these columns so they don't conflict and make sure the new
+    names are updated wherever the column names are stored.
+    """
+    dset1 = copy.deepcopy(ds.TEST_DS1)
+    dset2 = copy.deepcopy(ds.TEST_DS1)
+    dset = join_cols([dset1, dset2])
+    assert dset.cols[0].name != dset.cols[1].name

@@ -7,7 +7,7 @@ from pathlib import Path
 
 from flask import Response, make_response, Request
 
-from common.log import log_error
+import common.log as lg
 from aql.parse import FREQ
 from common.params import API_IDS, API_ID
 from converters.convert import convert, JSON, CSV, HTML
@@ -80,9 +80,9 @@ def subproc_fetch(env) -> DataSet:
     Fetches the requested data in a subprocess. Returns content as a string.
     """
     result = _run_subproc(env)
-    # log_info(f'Exited subprocess. stdout: {result.stdout}')
+    # lg.log_info(f'Exited subprocess. stdout: {result.stdout}')
     if result.stderr:
-        log_error(f'Exited subprocess. stderr: {result.stderr}')
+        lg.log_error(f'Exited subprocess. stderr: {result.stderr}')
     try:
         http_code, content = result.stdout.split(SUB_PROC_RESP_SEP)
         http_code = int(http_code)
