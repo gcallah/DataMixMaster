@@ -23,6 +23,7 @@ class User(Base):
     first_name = Column(String, nullable=False)
     last_name = Column(String, nullable=False)
     password = Column(String, nullable=False)
+    org = Column(String, nullable=True)
     salt = Column(String, nullable=False)
     key = Column(String)
     issue_time = Column(DateTime)
