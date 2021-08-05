@@ -22,6 +22,7 @@ import subprocess
 from collections import namedtuple
 from pathlib import Path
 
+import source.api as api
 from common.html_out import div, link, par
 from source.api_db import get_active_APIs
 from common.params import API_IDS
@@ -44,7 +45,7 @@ SL_LIB = [
          dir=None,
          dir_links_file=None,
          script=Path('covid_unemp.sh'),
-         add_env=None),
+         add_env={api.NO_INACT_APIS_STR: False}),
     Page(url_path='hmda/index.html',
          descr_nm='HMDA by State, Sex, and Race',
          dir=None,
