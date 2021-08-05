@@ -8,6 +8,7 @@ from typing import List
 import pandas as pd
 import werkzeug.exceptions as wz
 
+import source.data_set as ds
 from source.data_set import DataSet, get_common_pk_nm
 
 from exceptions.exceptions import DTypeMismatchError, STypeMismatchError
@@ -93,8 +94,13 @@ def _disamb_col_names(ds1: DataSet, ds2: DataSet):
     """
     for col in ds1.cols:
         if col.name in ds2.data:
-            # TODO: assign a better name
-            ds1.rename_col(col.name, col.name + "x")
+            repeat_col_nm = col.name
+            _rename_col(ds1, repeat_col_nm)
+            _rename_col(ds2, repeat_col_nm)
+
+
+def _rename_col(ds: ds.DataSet, col_nm: str):
+    ds.rename_col(col_nm, col_nm + f" (from {ds.name})")
 
 
 def _get_merge_name(ds1: DataSet, ds2: DataSet):

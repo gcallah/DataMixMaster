@@ -523,9 +523,10 @@ def test_l2s_for_total_current_year():
 
 
 def test_set_period():
-    ds.TEST_DS1.set_period('M', 3)
-    assert ds.TEST_DS1.get_time_unit() == 'M'
-    assert ds.TEST_DS1.get_time_freq() == 3
+    dset = copy.deepcopy(ds.TEST_DS1)
+    dset.set_period('M', 3)
+    assert dset.get_time_unit() == 'M'
+    assert dset.get_time_freq() == 3
 
 
 @patch('source.data_set.call')

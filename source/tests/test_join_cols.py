@@ -157,6 +157,7 @@ def test_join_cols_with_repeat_names():
     names are updated wherever the column names are stored.
     """
     dset1 = copy.deepcopy(ds.TEST_DS1)
-    dset2 = copy.deepcopy(ds.TEST_DS1)
+    dset2 = copy.deepcopy(ds.TEST_DS2)
+    assert dset1.cols[0].name == dset2.cols[0].name
     dset = join_cols([dset1, dset2])
     assert dset.cols[0].name != dset.cols[1].name
