@@ -41,6 +41,7 @@ signup_fields = app_api.model('SignUp', {
     user_auth.PASSWORD: fields.String,
     user_auth.FIRST_NAME: fields.String,
     user_auth.LAST_NAME: fields.String,
+    user_auth.ORG: fields.String
 })
 
 login_fields = app_api.model('Login', {
