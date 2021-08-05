@@ -729,7 +729,7 @@
     },
     "39":
     {
-        "active": true,
+        "active": false,
         "name": "Opportunity Insights Job Postings",
         "descr": "Opportunity Insights Job Postings",
         "format": "csv",

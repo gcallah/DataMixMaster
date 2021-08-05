@@ -319,8 +319,6 @@ class DefaultColSpecs(AQLObject):
 class DefTypeColTI(AQLObject):
     """
     Applies a default type-casting option.
-
-    ** IN DEVELOPMENT ** NOT CURRENTLY USED in AQL Programs **
     """
     def exec(self, **kwargs):
         """
