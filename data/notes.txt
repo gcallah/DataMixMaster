@@ -47,10 +47,10 @@
 36: total (?)       What's the data I'm looking at? Is this a moving sum, because the data is showing 15771.6
                     for June 2021.
 					UNIT: What is the unit and who is getting $15K to spend each month?
-37: tot_cases:  end of year
+37: tot_cases:  end of year (cumulative)
     new_case:   total
     pnew_case:  total
-    tot_death:  end of year
+    tot_death:  end of year (cumulative)
     new_death:  total
     pnew_death: total
 		    column renaming seems necessary, suggested column headings, in order, are as follows:
