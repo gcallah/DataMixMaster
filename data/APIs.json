@@ -379,13 +379,23 @@
         "data_path": ["observations"],
         "data_kind": "value",
         "url": "https://api.stlouisfed.org/fred/series/observations",
+        "cols": {
+            "value": {
+                "domain_type": "total"
+            },
+            "realtime_start": {
+                "drop": true
+            },
+            "realtime_end": {
+                "drop": true
+            }
+        },
         "params":
         {
             "series_id": "RRSFS",
             "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
             "file_type": "json"
-        },
-        "drop_cols": ["realtime_start", "realtime_end"]
+        }
     },
     "22":
     {
@@ -690,8 +700,8 @@
     "37":
     {
         "active": true,
-        "name": "CDC - United States COVID-19 Cases and Deaths by State over Time",
-        "descr": "CDC - United States COVID-19 Cases and Deaths by State over Time",
+        "name": "CDC - Texas COVID-19 Cases and Deaths by State over Time",
+        "descr": "CDC - Texas COVID-19 Cases and Deaths by State over Time",
         "dtype": "time series",
         "stype": "1D",
         "col_hdr_path": [],
@@ -699,6 +709,42 @@
         "data_path": [],
         "data_kind": "value",
         "url": "https://data.cdc.gov/resource/9mfq-cb36.json",
+        "cols": {
+            "state": {
+                "rename": "State"
+            },
+            "tot_cases": {
+                "rename": "Total Cases"
+            },
+            "new_case": {
+                "rename": "New Cases",
+                "domain_type": "total"
+            },
+            "pnew_case": {
+                "rename": "New Probable Cases",
+                "domain_type": "total"
+            },
+            "tot_death": {
+                "rename": "Total Deaths"
+            },
+            "new_death": {
+                "rename": "New Deaths",
+                "domain_type": "total"
+            },
+            "pnew_death": {
+                "rename": "New Probable Deaths",
+                "domain_type": "total"
+            },
+            "created_at": {
+                "drop": true
+            },
+            "consent_cases": {
+                "drop": true
+            },
+            "consent_deaths": {
+                "drop": true
+            }
+        },
         "variable_params":
         {
             "state": "TX"
