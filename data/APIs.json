@@ -942,6 +942,18 @@
             "file_type": "json",
             "series_id": "TOTCI"
         },
+        "cols": {
+            "value": {
+                "rename": "Commercial and Industrial Loans (Billions of USD)",
+                "domain_type": "total"
+            },
+            "realtime_start": {
+                "drop": true
+            },
+            "realtime_end": {
+                "drop": true
+            }
+        },
         "drop_cols": ["realtime_start", "realtime_end"]
     },
     "47":
