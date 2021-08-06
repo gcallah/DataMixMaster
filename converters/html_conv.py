@@ -31,7 +31,25 @@ def build_thead(dset: ds.DataSet, fnotes):
             txt += th(col_nm + ' ' + fnote_link)
         else:
             txt += th(col_nm)
-    return tr(txt) + thead(txt)
+    return thead(tr(txt))
+
+
+def build_tbody(dset: ds.DataSet):
+    """
+    Builds HTML table body.
+    """
+    txt = ""
+    for index, row in dset.data.iterrows():
+        if dset.dtype == ds.TIME_SERIES:
+            date_format = tfmt.get_date_fmt(dset.stype)
+            index = index.strftime(date_format)
+        index = html.escape(str(index))
+        trow = th(index)
+        for elem in row:
+            elem = html.escape(str(elem))
+            trow += td(elem)
+        txt += tr(trow)
+    return tbody(txt)
 
 
 def get_fnote_text(col):
@@ -115,28 +133,7 @@ class HTMLFormatter(object):
         Builds an HTML table.
         """
         self.table = table(build_thead(self.dset, self.fnotes)
-                           + self._build_tbody())
-
-    def _build_tbody(self):
-        """
-        Builds HTML table body.
-        """
-        txt = ""
-        for index, row in self.dset.data.iterrows():
-            if self.dset.dtype == ds.TIME_SERIES:
-                date_format = tfmt.get_date_fmt(self.dset.stype)
-                index = index.strftime(date_format)
-            index = html.escape(str(index))
-            trow = th(index)
-            for elem in row:
-                elem = html.escape(str(elem))
-                trow += td(elem)
-
-            trow = tr(trow)
-            txt += trow
-
-        txt = tbody(txt)
-        return txt
+                           + build_tbody(self.dset))
 
     def _build_full_page(self):
         """
