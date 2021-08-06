@@ -78,12 +78,13 @@
                     Rows correspond to dates, column to years.
 					Likely done by TSA to compare seasonal travel patterns.
 51: mean            
-52: total           
+52: total
 53: total           UNIT: What's the unit here, thousands?
 54: total           What is this data actually counting, number of sales made?
 55: total           ERROR raised when attempting to view data
 56: total           Assuming this is change in RGDP,
-                    only interpretation for Q2, Q3 2020 data to make sense to me
+                    only interpretation for Q2, Q3 2020 data to make sense to me 
+                    [Nathan: I don't think "total" makes sense here. In general, x(p_1) + x(p_1)(p_2) != x(p_1 + p_2) ]
 57: total           UNIT: Assuming this is percent change in RPCE, for same reason as 56
 58: total           ^Ditto
 59: total           ^Ditto

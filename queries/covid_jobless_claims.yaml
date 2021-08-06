@@ -10,14 +10,14 @@ before-queries:
 queries:
   - id: 37
     cols:
-      - name: new_case
+      - name: "New Cases"
         type: Int64
         resample:
           func: sum
           closed: right
           label: right
         rename: New Covid Cases
-      - name: new_death
+      - name: "New Deaths"
         type: Int64
         resample:
           func: sum
@@ -26,7 +26,7 @@ queries:
         rename: New Covid Deaths
   - id: 38
     cols:
-      - name: value
+      - name: "Initial Claims in Texas"
         type: Int64
         rename: "Initial Jobless Claims"
   - id: 39
