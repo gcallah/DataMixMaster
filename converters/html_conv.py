@@ -75,6 +75,12 @@ def build_fnote_text(fnotes):
     return fnote_text
 
 
+def build_fnotes(dset: ds.DataSet, fnotes):
+    for col in dset.cols:
+        text = get_fnote_text(col)
+        fnotes.update(col, text)
+
+
 class HTMLFormatter(object):
     """
     Returns an HTML representation of a DataSet.
@@ -120,7 +126,7 @@ class HTMLFormatter(object):
         -------
         str
         """
-        self._build_fnotes()
+        build_fnotes(self.dset, self.fnotes)
         self.table = build_table(self.dset, self.fnotes)
 
         if not self.page:
@@ -129,11 +135,6 @@ class HTMLFormatter(object):
         self._build_full_page()
 
         return self.full_page
-
-    def _build_fnotes(self):
-        for col in self.dset.cols:
-            text = get_fnote_text(col)
-            self.fnotes.update(col, text)
 
     def _build_full_page(self):
         """
