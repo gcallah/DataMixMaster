@@ -1118,8 +1118,7 @@
             "realtime_end": {
                 "drop": true
             }
-        },
-        "drop_cols": ["realtime_start", "realtime_end"]
+        }
     },
     "54":
     {
@@ -1139,7 +1138,18 @@
             "file_type": "json",
             "series_id": "MRTSSM44X72USS"
         },
-        "drop_cols": ["realtime_start", "realtime_end"]
+        "cols": {
+            "value": {
+                "rename": "Retail Trade and Food Services Sales (In Millions)",
+                "domain_type": "total"
+            },
+            "realtime_start": {
+                "drop": true
+            },
+            "realtime_end": {
+                "drop": true
+            }
+        }
     },
     "55":
     {
