@@ -44,9 +44,7 @@
 		    Sum does not always work here, but might be the best approximator.
 34: total (?)       Same as 33
 35: geom mean       
-36: total (?)       What's the data I'm looking at? Is this a moving sum, because the data is showing 15771.6
-                    for June 2021.
-					UNIT: What is the unit and who is getting $15K to spend each month?
+36: total
 37: tot_cases:  end of year (cumulative)
     new_case:   total
     pnew_case:  total
