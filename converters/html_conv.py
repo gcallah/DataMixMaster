@@ -52,6 +52,13 @@ def build_tbody(dset: ds.DataSet):
     return tbody(txt)
 
 
+def build_table(dset: ds.DataSet, fnotes):
+    """
+    Builds an HTML table.
+    """
+    return table(build_thead(dset, fnotes) + build_tbody(dset))
+
+
 def get_fnote_text(col):
     fnotes = []
     for k, v in col.footnotes.items():
@@ -114,7 +121,7 @@ class HTMLFormatter(object):
         str
         """
         self._build_fnotes()
-        self._build_table()
+        self.table = build_table(self.dset, self.fnotes)
 
         if not self.page:
             return self.table
@@ -127,13 +134,6 @@ class HTMLFormatter(object):
         for col in self.dset.cols:
             text = get_fnote_text(col)
             self.fnotes.update(col, text)
-
-    def _build_table(self):
-        """
-        Builds an HTML table.
-        """
-        self.table = table(build_thead(self.dset, self.fnotes)
-                           + build_tbody(self.dset))
 
     def _build_full_page(self):
         """
