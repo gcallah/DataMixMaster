@@ -771,7 +771,18 @@
         {
             "series_id": "TXICLAIMS"
         },
-        "drop_cols": ["realtime_start", "realtime_end"]
+        "cols": {
+            "value": {
+                "domain_type": "total",
+                "rename": "Initial Claims in Texas"
+            },
+            "realtime_start": {
+                "drop": true
+            },
+            "realtime_end": {
+                "drop": true
+            }
+        }
     },
     "39":
     {
