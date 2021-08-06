@@ -193,6 +193,36 @@
             "industry": "Agriculture, forestry, fishing and hunting",
             "period_type": "quarter",
             "variable_unit": "Millions of current dollars"
+        },
+        "cols": {
+            "row_id": {
+                "drop": true
+            },
+            "table_name": {
+                "drop": true
+            },
+            "table_code": {
+                "drop": true
+            },
+            "variable_code": {
+                "drop": true
+            },
+            "variable": {
+                "drop": true
+            },
+            "industry": {
+                "drop": true
+            },
+            "value": {
+                "rename": "Iowa GDP: Agriculture, Forestry, Fishing, and Hunting (In Millions of USD)",
+                "domain_type": "total"
+            },
+            "variable_unit": {
+                "drop": true
+            },
+            "period_type": {
+                "drop": true
+            }
         }
     },
     "12":
