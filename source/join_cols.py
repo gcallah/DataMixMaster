@@ -8,7 +8,7 @@ from typing import List
 import pandas as pd
 import werkzeug.exceptions as wz
 
-from source.data_set import DataSet, get_common_pk_nm
+import source.data_set as ds
 
 from exceptions.exceptions import DTypeMismatchError, STypeMismatchError
 
@@ -16,7 +16,7 @@ SIMPLE = 'simple'
 METHOD = 'method'
 
 
-def join_cols(data_sets: List[DataSet]) -> DataSet:
+def join_cols(data_sets: List[ds.DataSet]) -> ds.DataSet:
     """
     Joins any number datasets of like dtype and stype.
 
@@ -36,7 +36,7 @@ def join_cols(data_sets: List[DataSet]) -> DataSet:
     return functools.reduce(lambda l, r: _merge(l, r), data_sets)
 
 
-def _validate_join(data_sets: List[DataSet]):
+def _validate_join(data_sets: List[ds.DataSet]):
     """
     Validate that all the to-be-joined data sets have like dtype and stype.
     """
@@ -54,12 +54,13 @@ def _validate_join(data_sets: List[DataSet]):
         raise wz.NotImplemented("This join is not yet implemented.")
 
 
-def _merge(ds1: DataSet,
-           ds2: DataSet) -> DataSet:
+def _merge(ds1: ds.DataSet,
+           ds2: ds.DataSet) -> ds.DataSet:
     """
     Merge two DataFrames
     """
-    join_key = get_common_pk_nm(ds1.dtype, ds2.stype)
+    join_key = ds.get_common_pk_nm(ds1.dtype, ds2.stype)
+    _disamb_col_names(ds1, ds2)
     df = pd.merge(
         left=ds1.data,
         right=ds2.data,
@@ -67,7 +68,7 @@ def _merge(ds1: DataSet,
         on=join_key
     )
     cols = ds1.cols + ds2.cols
-    return DataSet(
+    return ds.DataSet(
         name=_get_merge_name(ds1, ds2),
         descr=_get_merge_descr(ds1, ds2),
         dtype=ds1.dtype,
@@ -79,19 +80,41 @@ def _merge(ds1: DataSet,
     )
 
 
-def _get_merge_name(ds1: DataSet, ds2: DataSet):
+def _disamb_col_names(ds1: ds.DataSet, ds2: ds.DataSet):
+    """
+    Disambiguate column names.
+    ----------
+    ds1
+    ds2
+
+    Returns
+    -------
+
+    """
+    for col in ds1.cols:
+        if col.name in ds2.data:
+            repeat_nm = col.name
+            _rename_col(ds1, repeat_nm)
+            _rename_col(ds2, repeat_nm)
+
+
+def _rename_col(ds: ds.DataSet, old_col_nm: str):
+    ds.rename_col(old_col_nm, old_col_nm + f" (from {ds.name})")
+
+
+def _get_merge_name(ds1: ds.DataSet, ds2: ds.DataSet):
     if ds1.name != ds2.name:
         return f'{ds1.name} + {ds2.name}'
     return ds1.name
 
 
-def _get_merge_descr(ds1: DataSet, ds2: DataSet):
+def _get_merge_descr(ds1: ds.DataSet, ds2: ds.DataSet):
     if ds1.descr != ds2.descr:
         return f'{ds1.descr} + {ds2.descr}'
     return ds1.descr
 
 
-def _no_common_index(dss: List[DataSet]) -> bool:
+def _no_common_index(dss: List[ds.DataSet]) -> bool:
     indices = [dset.data.index for dset in dss]
     shared_idx = functools.reduce(
         lambda idx, other_idx: idx.intersection(other_idx),

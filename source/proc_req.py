@@ -15,7 +15,7 @@ import common.params as prms
 
 from aql.parse import (
     parse_aql, QUERIES, BEFORE_QUERIES, FREQ, ID, POST_JOIN,
-    FILTER
+    FILTER, ORIGIN
 )
 import aql.implemented as impl
 from exceptions.exceptions import (
@@ -52,7 +52,8 @@ def print_response(http_code, payload):
 
 
 def _fetch_ds() -> DataSet:
-    props = prms.create_props('props', contents=_env_to_prop_dict())
+    props = prms.create_props('props',
+                              contents=prms.dict2params(os.environ))
     api_ids = prms.get_prop(prms.API_IDS)
     query_str = _get_query_str(
         api_id=prms.get_prop(prms.API_ID),
@@ -60,7 +61,8 @@ def _fetch_ds() -> DataSet:
         spec_file_nm=prms.get_prop('SPEC_FILE_NM'),
         spec_str=prms.get_prop(SPEC_STR),
         client_req=sutl.is_true(prms.get_prop(CLIENT_REQ)),
-        freq=prms.get_prop(FREQ)
+        freq=prms.get_prop(FREQ),
+        origin=prms.get_prop(ORIGIN)
     )
     lg.log_debug(f"In sub-process; {query_str=}")
     prog = parse_aql(query_str, **prms.to_dict(props))
@@ -79,15 +81,16 @@ def _get_query_str(
         spec_str: Optional[str] = None,
         client_req: Optional[bool] = False,
         freq: Optional[str] = None,
+        origin: Optional[str] = None
 ) -> str:
     if spec_str:
         return spec_str
     elif spec_file_nm:
         return _get_from_file(spec_file_nm)
     elif api_ids:
-        return _make_query_str(api_ids, client_req, freq)
+        return _make_query_str(api_ids, client_req, freq, origin)
     elif api_id:
-        return _make_query_str([api_id], client_req, freq)
+        return _make_query_str([api_id], client_req, freq, origin)
 
 
 def _get_from_file(file_nm):
@@ -105,23 +108,18 @@ def _get_from_file(file_nm):
 def _make_query_str(
         api_ids: list,
         client_req: Optional[bool] = None,
-        freq: Optional[str] = None
+        freq: Optional[str] = None,
+        origin: Optional[str] = None,
 ):
     aql_dct = {}
     if freq:
         aql_dct[BEFORE_QUERIES] = {FREQ: freq}
+    if origin:
+        aql_dct[BEFORE_QUERIES][ORIGIN] = origin
     aql_dct[QUERIES] = [{ID: id_} for id_ in api_ids]
     if client_req:
         aql_dct[POST_JOIN] = {FILTER: STRIP_NAN}
     return yaml.dump(aql_dct)
-
-
-def _env_to_prop_dict():
-    """
-    Assemble all environment variables into a dict that can initialize props.
-    """
-    env = os.environ
-    return {k: dict(val=val) for k, val in env.items()}
 
 
 if __name__ == "__main__":

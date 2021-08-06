@@ -7,23 +7,25 @@ get from combining APIs.
 """
 import copy
 import json
+import time
 import pathlib
+from datetime import datetime
 from typing import List, Union, Optional
 
+import numpy as np
 import pandas as pd
 import typing
 
 import common.time_fmts as tfmt
 
 from source.api import call, URL
-from source.key.make import make_pk
 from source.add_cols import add_cols
 from source.response_parser import extract_df, ORIENTATION, DEF_ORIENTATION
 
 # types of DataSets:
 GEOGRAPHIC = 'geographic'
 AGE = 'age'
-TIME_SERIES = 'time series'  # being cut over from constants
+TIME_SERIES = 'time series'
 
 # DataSet fields
 POSTAL_CODE = 'postal code'
@@ -68,6 +70,7 @@ DEF_ORDER = ASC
 DATE = 'date'
 
 # pandas
+PANDAS_IDX_AXIS = 0
 PANDAS_COL_AXIS = 1
 YEAR_BEGIN_OFFSET = pd.tseries.offsets.YearBegin(1)
 DATE_TIME_PD_TYPE = 'datetime64[ns]'
@@ -79,10 +82,8 @@ VALID_LABELS = ['right', 'left']
 VALID_CLOSED = ['right', 'left']
 
 # Sampling functions:
-FWD_FILL = 'ffill'  # forward fill
 MEAN = 'mean'
 FIRST = 'first'
-DIV = 'div'
 SUM = 'sum'
 DEF_ORIGIN = 'start_day'
 
@@ -99,6 +100,14 @@ _TYPE_TO_PRIMARY_KEY = {
     (GEOGRAPHIC, POSTAL_CODE): POSTAL_CODE,
     (AGE, tfmt.END_YEAR): AGE
 }
+
+# constants dealing with keys:
+KEY_TYPE = 'key_type'
+DISCOVER = 1
+BY_COL_NM = 2
+MULTI_COL_DATETIME = 3
+NO_OP = 4
+DEF_KEY_TYPE = DISCOVER
 
 
 def is_ascend(order):
@@ -135,6 +144,358 @@ def pk_by_col_nm(col_nm: str, df: pd.DataFrame):
     Set col with col_nm as the DataFrame's index.
     """
     return df.set_index(col_nm)
+
+
+def make_pk(api: dict, df: pd.DataFrame) -> pd.DataFrame:
+    """
+    Finds and creates a DataFrame's index from a DataFrame's columns.
+    """
+    key_type = api.get(KEY_TYPE, DEF_KEY_TYPE)
+    ms = _KEY_TYPE_METHODS[key_type]
+    for m in ms:
+        df = m(api, df)
+    return df
+
+
+def _discover(api: dict, df: pd.DataFrame) -> pd.DataFrame:
+    """
+    Attempts to find and create a DataFrame's index using heuristics for the
+    DataSet's dtype and stype.
+    """
+    return PKDiscover(
+        api.get(DTYPE),
+        api.get(STYPE)
+    ).set_pk(df)
+
+
+def _by_column_name(api: dict, df: pd.DataFrame) -> pd.DataFrame:
+    return pk_by_col_nm(
+        col_nm=api.get('pk_nm'),
+        df=df
+    )
+
+
+def _multi_col_datetime(api: dict, df: pd.DataFrame) -> pd.DataFrame:
+    return multi_col_date(
+        api=api,
+        df=df
+    )
+
+
+def _format(api: dict, df: pd.DataFrame) -> pd.DataFrame:
+    """
+    We rename the primary key to a common name to easily
+    merge DataFrames later on.
+    """
+    common_pk_nm = get_common_pk_nm(api.get(DTYPE),
+                                    api.get(STYPE))
+    df.index = df.index.rename(common_pk_nm)
+    _type_index(api.get(DTYPE), api.get(STYPE), df)
+    return df
+
+
+def _type_index(dtype, stype, df):
+    """
+    Type-casts DataFrame index.
+    """
+    if dtype == TIME_SERIES:
+        df.index = pd.to_datetime(df.index)
+        fmt = tfmt.get_date_fmt(stype)
+        df.index = df.index.strftime(fmt)
+        df.index = pd.to_datetime(df.index)
+    return df
+
+
+def _sort(_: dict, df: pd.DataFrame):
+    """
+    Sorts DataFrame index.
+    """
+    return df.sort_index()
+
+
+_KEY_TYPE_METHODS = {
+    DISCOVER: [_discover, _format, _sort],
+    BY_COL_NM: [_by_column_name, _format, _sort],
+    MULTI_COL_DATETIME: [_multi_col_datetime, _format, _sort],
+    NO_OP: []
+}
+
+
+class PKDiscover:
+    """
+    The purpose of this class is to find and format a DataSet's primary key.
+
+    The DataSet's data type and sub-type determines how to find and
+    format the primary key. Hence this class must be initialized with that
+    information.
+
+    Parameters
+    ----------
+    dtype : str
+        The DataSet's data type.
+    stype : str
+        The DataSet's sub type.
+    """
+
+    def __init__(self,
+                 dtype: str,
+                 stype: str):
+        self.dtype = dtype
+        self.stype = stype
+
+    def set_pk(self,
+               df: pd.DataFrame) -> pd.DataFrame:
+        """
+        Find and format the DataFrame's primary key.
+        """
+        pk = self._find_pk(df)
+        return df.set_index(pk)
+
+    def _find_pk(self,
+                 df: pd.DataFrame) -> str:
+        """
+        Among columns with unique values, look for the best fit for the
+        DataSet's dtype and stype.
+        """
+        # look at columns with only unique elements
+        cols = [(nm, col) for nm, col in df.items() if self._is_unique(col)]
+
+        # for each column measure distance from ideal primary key
+        dists = map(lambda col: (col[0], self._distance(col[1])), cols)
+
+        # remove null measurements
+        dists = filter(lambda dist: dist[1] is not None, dists)
+
+        # find the one with minimum dist
+        min_col_dist = min(dists,
+                           default=None,
+                           key=lambda dist: dist[1])
+
+        if not min_col_dist:
+            raise Exception("Could not find primary key for DataSet.")
+
+        # from that one, return col the column name
+        return min_col_dist[0]
+
+    def _is_unique(self,
+                   series: pd.Series):
+        """
+        If we can't determine if a series is unique, we'll just assume that it
+        is.
+        """
+        try:
+            return series.is_unique
+        except TypeError:
+            return True
+
+    def _distance(self,
+                  series: pd.Series) -> float or None:
+        """
+        """
+        if self.dtype == TIME_SERIES:
+            return self._time_series_dist(series)
+        elif self.dtype == GEOGRAPHIC:
+            return self._postal_code_dist(series)
+        elif self.dtype == AGE:
+            return self._age_dist(series)
+        else:
+            return None
+
+    def _time_series_dist(self,
+                          series: pd.Series) -> float or None:
+        """
+        Compute closeness to DataSet's period.
+
+        So if the period is "1 year" and the series' values are
+        [2018-01-01, 2019-01-01, 2020-01-01] then we should a number
+        close to 0. (In this case the value may not be exactly 0,
+        because the computation takes account for the fact that "365 days"
+        isn't exactly equal to "1 year.")
+
+        But if the period is "1 year" and the series values are
+        [1990-01-01, 2000-01-01, 2010-01-01], the return value will be
+        near 10.
+        """
+        try:
+            casted_series = series.astype(DATE_TIME_PD_TYPE)
+        except (ValueError, TypeError):
+            # can't convert; therefore column probably isn't the primary key
+            return None
+
+        # from each element of the series subtract the next element
+        delta = casted_series.subtract(casted_series.shift(-1))
+
+        n, p = self._parse_period_code()
+        period = np.timedelta64(n, p)
+
+        dists = abs(delta / period) - 1
+        return abs(dists.mean())
+
+    def _parse_period_code(self) -> typing.Tuple[int, str]:
+        n = int(self.stype[0])
+        p = self.stype[1].upper()
+        if p == tfmt.QUARTER:
+            n *= 3
+            p = tfmt.END_MONTH
+        return n, p
+
+    def _postal_code_dist(self,
+                          series: pd.Series) -> float or None:
+        """
+        U.S. Postal codes are either five digits or ten digits w/ dash.
+
+        If it matches this criterion, return 0. Else 1.
+        """
+        try:
+            matches_zip_pattern = series.apply(
+                lambda x:
+                x is None
+                or len(x) == 5
+                or (len(x) == 10 and '-' in x)).all()
+
+        except TypeError:  # raised if len(...) does not apply
+            return None
+
+        if matches_zip_pattern:
+            return 0
+
+        return None
+
+    def _age_dist(self,
+                  series: pd.Series) -> float or None:
+        """
+        Currently this checks only if the ages are 1 unit apart.
+        """
+        try:
+            casted_series = series.astype('int64')
+        except (ValueError, TypeError):
+            # can't convert; therefore column probably isn't the primary key
+            return None
+
+        # from each element of the series subtract the next element
+        delta = casted_series.subtract(casted_series.shift(-1))
+        n = int(self.stype[0])
+        dists = delta - n
+
+        return dists.mean()
+
+
+PK_TOKENS = 'pk_tokens'
+COL = 'col'
+FMT = 'fmt'
+Y = 'year'
+M = 'month'
+D = 'day'
+
+FMT_DATE_PART = {
+    '%Y': Y,
+    '%y': Y,
+    '%m': M,
+    '%B': M,
+    '%b': M,
+    '%d': D,
+    '%j': D
+}
+
+ISO_DATE_FMT = '%Y-%m-%d'
+
+
+def multi_col_date(api: dict, df: pd.DataFrame) -> pd.DataFrame:
+    """
+    Sets DataFrame index for Time Series DataSets where the index is spread
+    over multiple columns.
+    """
+    pk_toks = api.get(PK_TOKENS)
+    dt = pd.to_datetime(
+        _dt_str(df, pk_toks),
+        format=ISO_DATE_FMT
+    )
+    df = df.set_index(dt)
+    return _drop_date_cols(pk_toks, df)
+
+
+def _drop_date_cols(pk_toks: dict, df: pd.DataFrame) -> pd.DataFrame:
+    """
+    Drops columns that were used to build the primary key.
+    """
+    # temporarily, in order to avoid circular import:
+    from source.data_set import PANDAS_COL_AXIS
+    # ultimately, re-org code to avoid the above
+    return df.drop([token[COL] for token in pk_toks], axis=PANDAS_COL_AXIS)
+
+
+def _dt_str(df: pd.DataFrame, pk_toks: dict) -> str:
+    """
+    Extract a string column that will serve as the DataFrame's index.
+
+    The tokens tell us where to find the date parts in the DataFrame.
+    We return the column in the ISO standard format for datetimes.
+    """
+    date_parts = {}
+    for pk_tok in pk_toks:
+        for dp in _dps(pk_tok):
+            date_parts[dp] = _extract_date_part(
+                df, pk_tok[COL], pk_tok[FMT], dp
+            )
+    _set_defaults(date_parts)
+    return date_parts[Y] + '-' + date_parts[M] + '-' + date_parts[D]
+
+
+def _dps(pk_tok) -> list:
+    """
+    Return list of date parts in this pk token.
+    """
+    return [FMT_DATE_PART[fmt] for fmt in FMT_DATE_PART if fmt in pk_tok[FMT]]
+
+
+def _extract_date_part(df: pd.DataFrame,
+                       col_nm: str,
+                       fmt: str,
+                       date_part: str):
+    """
+    Extract date part from DataFrame.
+    """
+    return df[col_nm].apply(
+        lambda x: STRP[date_part](x, fmt)
+    )
+
+
+def _strpyear(x: str, fmt: str):
+    """
+    Get year from string.
+    """
+    return str(time.strptime(str(x), fmt).tm_year).zfill(4)
+
+
+def _strpmonth(x: str, fmt: str):
+    """
+    Get month from string.
+    """
+    return str(time.strptime(str(x), fmt).tm_mon).zfill(2)
+
+
+def _strpday(x: str, fmt: str):
+    """
+    Get day from string.
+    """
+    return str(time.strptime(str(x), fmt).tm_mday).zfill(2)
+
+
+STRP = {
+    Y: _strpyear,
+    M: _strpmonth,
+    D: _strpday
+}
+
+
+def _set_defaults(date_parts: dict):
+    """
+    If a date part wasn't specified, use current datetime to set default.
+
+    # todo: consider if using "now" for months, days, etc is appropriate
+    """
+    if Y not in date_parts:
+        date_parts[Y] = str(datetime.today().year)
 
 
 class Col(object):
@@ -595,7 +956,7 @@ class DataSet(object):
         Right now, FWD_FILL is our only func!
         """
         self.data = pd.concat([
-            _ltts_col(
+            _l2s_col(
                 self.get_col(col_nm),
                 self.data[col_nm],
                 func,
@@ -620,8 +981,9 @@ class DataSet(object):
         if closed is not None:
             assert closed in VALID_CLOSED
 
+        origin = _prepare_origin(self, freq, origin)
         self.data = pd.concat([
-            _sttl_col(
+            _s2l_col(
                 self.get_col(col_nm),
                 self.data[col_nm],
                 freq,
@@ -635,11 +997,14 @@ class DataSet(object):
         self.stype = freq
         self._floor()
 
+    def set_period(self, unit: str, freq: int):
+        self.stype = str(freq) + unit
+
     def get_time_unit(self):
         return self.stype[tfmt.UNIT_LOC]
 
     def get_time_freq(self):
-        return self.stype[tfmt.FREQ_LOC]
+        return int(self.stype[tfmt.FREQ_LOC])
 
     def _floor_month(self):
         """
@@ -711,40 +1076,6 @@ def _cols_from_api_call_deprecated(api: dict,
     ]
 
 
-# maps domain types to the default method used to transform
-# a dataset from a longer time to a shorter one.
-DOMAIN_TYPE_TO_LTTS_METHOD = {
-    TOTAL: FWD_FILL,
-    None: FWD_FILL
-}
-
-
-# maps domain types to the default method used to transform
-# a dataset from a shorter time to a longer one.
-DOMAIN_TYPE_TO_STTL_METHOD = {
-    TOTAL: SUM,
-    None: MEAN
-}
-
-
-def _ltts_col(col: Col,
-              series: pd.Series,
-              func: str,
-              freq: str,
-              stype: str) -> pd.Series:
-    """
-    Convert column from a longer to a shorter period column.
-    """
-    # out of caution, make a deep copy.
-    # todo: determine if this is really necessary
-    series = copy.deepcopy(series)
-    if not func:
-        func = DOMAIN_TYPE_TO_LTTS_METHOD[col.domain_type]
-    if func == FWD_FILL:
-        series = _fwd_fill(series, freq, stype)
-    return series
-
-
 def _fwd_fill(series: pd.Series, freq: str, stype: str) -> pd.Series:
     # convert date index to period index in pandas:
     series = series.to_period(freq=stype)
@@ -755,18 +1086,85 @@ def _fwd_fill(series: pd.Series, freq: str, stype: str) -> pd.Series:
     return series
 
 
-def _sttl_col(col: Col,
-              series: pd.Series,
-              freq: str,
-              func: str = None,
-              origin: str = DEF_ORIGIN,
-              label: str = None,
-              closed: str = None):
+def _l2s_div(series: pd.Series, freq: str, stype: str) -> pd.Series:
+    """
+    Evenly divide's the longer period's value into the smaller periods.
+    """
+    series = _fwd_fill(series, freq, stype)
+    return pd.concat(
+        [_l2s_div_beg(series, freq, stype),
+         _l2s_div_current(series, freq, stype)],
+        axis=PANDAS_IDX_AXIS
+    )
+
+
+def _l2s_div_beg(series: pd.Series, freq: str, stype: str) -> pd.Series:
+    old_unit = tfmt.get_unit(stype)
+    pcf = tfmt.period_conv_factor(
+        old_unit=old_unit,
+        old_freq=tfmt.get_freq(stype),
+        new_unit=tfmt.get_unit(freq),
+        new_freq=tfmt.get_freq(freq)
+    )
+    beg = tfmt.beg_current_period(tfmt.get_unit(stype), tfmt.get_freq(stype))
+    return series[series.index < str(beg)] * pcf
+
+
+def _l2s_div_current(series: pd.Series, freq: str, stype: str) -> pd.Series:
+    old_unit = tfmt.get_unit(stype)
+    old_freq = tfmt.get_freq(stype)
+    pcf = tfmt.pcnt_through_period(
+        unit=old_unit,
+        freq=old_freq,
+    )
+    beg = tfmt.beg_current_period(old_unit, old_freq)
+    series = series[series.index < str(tfmt.now())]
+    return series[series.index >= str(beg)] * pcf
+
+
+# maps domain types to the default method used to transform
+# a dataset from a longer time to a shorter one.
+DOMAIN_TYPE_TO_L2S_METHOD = {
+    TOTAL: _l2s_div,
+    None: _fwd_fill
+}
+
+
+# maps domain types to the default method used to transform
+# a dataset from a shorter time to a longer one.
+DOMAIN_TYPE_TO_S2L_METHOD = {
+    TOTAL: SUM,
+    None: MEAN
+}
+
+
+def _l2s_col(col: Col,
+             series: pd.Series,
+             func: str,
+             freq: str,
+             stype: str) -> pd.Series:
+    """
+    Convert column from a longer to a shorter period column.
+    """
+    # out of caution, make a deep copy.
+    # todo: determine if this is really necessary
+    series = copy.deepcopy(series)
+    func = DOMAIN_TYPE_TO_L2S_METHOD[col.domain_type]
+    return func(series, freq, stype)
+
+
+def _s2l_col(col: Col,
+             series: pd.Series,
+             freq: str,
+             func: str = None,
+             origin: str = DEF_ORIGIN,
+             label: str = None,
+             closed: str = None):
     """
     Convert column from a shorter to a longer period column.
     """
     if not func:
-        func = DOMAIN_TYPE_TO_STTL_METHOD[col.domain_type]
+        func = DOMAIN_TYPE_TO_S2L_METHOD[col.domain_type]
     try:
         series = series.astype(FLOAT64)
         col.type_ = FLOAT64
@@ -860,28 +1258,38 @@ TEST_RESP_JSON = {
          }
     ]
 }
+
 TEST_DF1 = pd.DataFrame(columns=[TEST_COL_NM],
                         data=[1, 2],
                         index=pd.date_range('2020-01-01',
-                                            periods=2, freq='1M'))
+                                            periods=2, freq='1M', name=DATE))
 TEST_DF2 = pd.DataFrame(columns=[TEST_COL_NM],
                         data=[3, 2],
                         index=pd.date_range('2020-01-01',
-                                            periods=2, freq='1M'))
+                                            periods=2, freq='1M', name=DATE))
 TEST_DF3 = pd.DataFrame(columns=[TEST_COL_NM],
                         data=[24, 20, 16, 8, 4, 0],
                         index=pd.date_range('2020-01-01',
-                                            periods=6, freq='1M'))
+                                            periods=6, freq='1M', name=DATE))
+TEST_DF4 = pd.DataFrame(columns=[TEST_COL_NM],
+                        data=[1] * 24,
+                        index=pd.date_range('2020-01-01',
+                                            periods=24, freq='1D', name=DATE))
 TEST_DF1M = pd.DataFrame(columns=[TEST_COL_NM],
                          data=[24],
                          index=pd.date_range('2020-02-15',
-                                             periods=1, freq='1M'))
+                                             periods=1, freq='1M', name=DATE))
 TEST_DF1Y = pd.DataFrame(columns=[TEST_COL_NM],
                          data=[24],
                          index=pd.date_range('2020-03-15',
-                                             periods=1, freq='1Y'))
+                                             periods=1, freq='1Y', name=DATE))
+TEST_DF_CURRENT_YR = pd.DataFrame(
+    columns=[TEST_COL_NM],
+    data=[24],
+    index=pd.date_range(f'{tfmt.now().year}-03-15',
+                        periods=1, freq='1Y', name=DATE))
 
-TEST_DS1 = DataSet(name="test ds 1",
+TEST_DS1 = DataSet(name="test dataset 1",
                    descr="test",
                    dtype=TIME_SERIES,
                    stype='1M',
@@ -905,6 +1313,14 @@ TEST_DS_MONTHLY = DataSet(name="test ds monthly",
                                     type_='float64',
                                     footnotes=dict())],
                           df=TEST_DF3)
+TEST_DS_DAILY = DataSet(name="test ds daily",
+                        descr="test",
+                        dtype=TIME_SERIES,
+                        stype='1D',
+                        cols=[Col(name=TEST_COL_NM,
+                                  type_='float64',
+                                  footnotes=dict())],
+                        df=TEST_DF4)
 TEST_DS_1MON = DataSet(name="test ds 1 month",
                        descr="test",
                        dtype=TIME_SERIES,
@@ -921,6 +1337,14 @@ TEST_DS_1YR = DataSet(name="test ds 1 year",
                                 type_='float64',
                                 footnotes=dict())],
                       df=TEST_DF1Y)
+TEST_DS_CURRENT_YR = DataSet(name="test ds 1 year",
+                             descr="test",
+                             dtype=TIME_SERIES,
+                             stype='1Y',
+                             cols=[Col(name=TEST_COL_NM,
+                                       type_='float64',
+                                       footnotes=dict())],
+                             df=TEST_DF_CURRENT_YR)
 
 
 def from_csv_file(file_path: typing.Union[str, pathlib.Path]) -> DataSet:
@@ -947,3 +1371,19 @@ def _infer_stype(df):
     if not stype[0].isdigit():
         stype = '1' + stype
     return stype
+
+
+def _prepare_origin(ds: DataSet, freq: str, origin: str):
+    """
+    In order to resample, the origin should be a datetime.
+
+    Sometimes the client may pass a non-datetime origin, such as "Tuesday".
+    Here we translate those kinds of inputs to datetimes.
+    """
+    if tfmt.is_weekly(tfmt.get_unit(freq), tfmt.get_freq(freq)) \
+            and origin.lower() in tfmt.DOW_TO_ISO_CODE:
+        fmt = tfmt.get_date_fmt(freq)
+        first_date = ds.data.index[0].strftime(fmt)
+        origin = tfmt.day_of_week_origin(weekday=origin,
+                                         ref_date=first_date)
+    return origin

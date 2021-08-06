@@ -13,6 +13,7 @@ EMAIL = 'email'
 PASSWORD = 'password'
 FIRST_NAME = 'first_name'
 LAST_NAME = 'last_name'
+ORG = 'org'
 
 AUTH_KEY = 'Auth-Key'
 
@@ -23,7 +24,11 @@ def signup_req(request: Request):
     """
     args = request.json
     auth_key = signup(
-        args[EMAIL], args[PASSWORD], args[FIRST_NAME], args[LAST_NAME]
+        args[EMAIL],
+        args[PASSWORD],
+        args[FIRST_NAME],
+        args[LAST_NAME],
+        args.get(ORG)
     )
     return {
         AUTH_KEY: auth_key

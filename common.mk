@@ -5,6 +5,7 @@ export AQL_DIR = $(PROJ_DIR)/aql
 export SOURCE_DIR = $(PROJ_DIR)/source
 export USER_AUTH_DIR = $(PROJ_DIR)/user_auth
 export SFA_DIR = $(PROJ_DIR)/sfa
+export CONV_DIR = $(PROJ_DIR)/converters
 export LIB_DIR = $(PROJ_DIR)/common
 export DOCS_DIR = $(PROJ_DIR)/docs
 export HTML_DOCS_DIR = $(DOCS_DIR)/source

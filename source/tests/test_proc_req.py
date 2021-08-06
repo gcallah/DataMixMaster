@@ -6,7 +6,8 @@ import subprocess
 import pytest
 import yaml
 
-from aql.parse import BEFORE_QUERIES, FREQ, QUERIES, ID, POST_JOIN, FILTER
+from aql.parse import BEFORE_QUERIES, FREQ, QUERIES, ID, POST_JOIN, FILTER, \
+    ORIGIN
 from exceptions.exceptions import FileNotFoundErrorWithMsg
 import common.params as prms
 import common.utils as utl
@@ -46,10 +47,12 @@ def test_query_str_from_api_ids():
     query_str = _get_query_str(
         api_ids=['1', '2'],
         freq='1D',
+        origin='Monday'
     )
     assert yaml.load(query_str) == {
         BEFORE_QUERIES: {
-            FREQ: '1D'
+            FREQ: '1D',
+            ORIGIN: 'Monday'
         },
         QUERIES: [{ID: '1'}, {ID: '2'}]
     }

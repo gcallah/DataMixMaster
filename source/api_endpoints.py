@@ -41,6 +41,7 @@ signup_fields = app_api.model('SignUp', {
     user_auth.PASSWORD: fields.String,
     user_auth.FIRST_NAME: fields.String,
     user_auth.LAST_NAME: fields.String,
+    user_auth.ORG: fields.String
 })
 
 login_fields = app_api.model('Login', {
@@ -188,7 +189,8 @@ class FetchData(Resource):
                          'spec_file_nm': 'the name of the join spec yaml file',
                          'title': 'The title of the resulting DataSet',
                          'freq': 'The desired result frequency of the result '
-                                 'dataset.'})
+                                 'dataset.',
+                         'origin': 'A date the data should pass through.'})
     def get(self):
         """
         Fetch and format the data for one or more API keys.

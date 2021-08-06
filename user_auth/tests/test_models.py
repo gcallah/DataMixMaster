@@ -40,7 +40,8 @@ def test_user_save(tables):
         'first_name': 'user',
         'last_name': 'name',
         'password': 'pw',
-        'salt': 'salt'
+        'salt': 'salt',
+        'org': 'some organization'
     }
     User(**user_attrs).save()
     user = User.get(email)
@@ -50,6 +51,7 @@ def test_user_save(tables):
     user.save()
     updated_user = User.get(email)
     assert updated_user.first_name == 'new name'
+
 
 def test_user_default_num_logins():
     """

@@ -1,15 +1,15 @@
 import pandas as pd
 
 import source.data_set as ds
-from source.key.make import KEY_TYPE, make_pk, NO_OP
 
 
 def test_no_op():
     """
     Test that we can do nothing to change the DataFrame's primary key.
+    We should not be testing DataFrames!
     """
     api = {
-        KEY_TYPE: NO_OP,
+        ds.KEY_TYPE: ds.NO_OP,
         ds.DTYPE: None,
         ds.STYPE: None
     }
@@ -19,7 +19,7 @@ def test_no_op():
                             [4, 5, 6],
                             [7, 8, 9]])
 
-    df = make_pk(api, df)
+    df = ds.make_pk(api, df)
 
     correct_df = pd.DataFrame(columns=['a', 'b', 'c'],
                               data=[[1, 2, 3],

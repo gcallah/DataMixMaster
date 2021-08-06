@@ -87,6 +87,9 @@
         "col_hdr_kind": "key",
         "data_path": [],
         "data_kind": "value",
+        "rename_cols": {
+            "amount_in_usd": "Intermediary Funds- Spain"
+        },
         "headers":
         {
             "X-App-Token": "7rBEipF3uzGg9hQJTU3ovm7eY"
@@ -103,6 +106,9 @@
         "col_hdr_kind": "key",
         "data_path": ["historical_data"],
         "data_kind": "value",
+        "rename_cols": {
+            "value": "IBM closing stock price"
+        },
         "url": "https://api-v2.intrinio.com/companies/IBM/historical_data/close_price",
         "params":
         {
@@ -187,6 +193,36 @@
             "industry": "Agriculture, forestry, fishing and hunting",
             "period_type": "quarter",
             "variable_unit": "Millions of current dollars"
+        },
+        "cols": {
+            "row_id": {
+                "drop": true
+            },
+            "table_name": {
+                "drop": true
+            },
+            "table_code": {
+                "drop": true
+            },
+            "variable_code": {
+                "drop": true
+            },
+            "variable": {
+                "drop": true
+            },
+            "industry": {
+                "drop": true
+            },
+            "value": {
+                "rename": "Iowa GDP: Agriculture, Forestry, Fishing, and Hunting (In Millions of USD)",
+                "domain_type": "total"
+            },
+            "variable_unit": {
+                "drop": true
+            },
+            "period_type": {
+                "drop": true
+            }
         }
     },
     "12":
@@ -202,7 +238,7 @@
         "data_kind": "value",
         "url": "https://api.stlouisfed.org/fred/series/observations",
         "rename_cols": {
-            "value": "10-Year Breakeven Inflation Rate"
+            "10-Year Breakeven Inflation Rate": "10-Year Breakeven Inflation Rate(%)"
         },
         "params":
         {
@@ -373,13 +409,23 @@
         "data_path": ["observations"],
         "data_kind": "value",
         "url": "https://api.stlouisfed.org/fred/series/observations",
+        "cols": {
+            "value": {
+                "domain_type": "total"
+            },
+            "realtime_start": {
+                "drop": true
+            },
+            "realtime_end": {
+                "drop": true
+            }
+        },
         "params":
         {
             "series_id": "RRSFS",
             "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
             "file_type": "json"
-        },
-        "drop_cols": ["realtime_start", "realtime_end"]
+        }
     },
     "22":
     {
@@ -679,13 +725,24 @@
             "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
             "file_type": "json"
         },
-        "drop_cols": ["realtime_start", "realtime_end"]
+        "cols": {
+            "value": {
+                "rename": "Personal Consumption Expenditures (In Billions of Dollars)",
+                "domain_type": "total"
+            },
+            "realtime_start": {
+                "drop": true
+            },
+            "realtime_end": {
+                "drop": true
+            }
+        }
     },
     "37":
     {
         "active": true,
-        "name": "CDC - United States COVID-19 Cases and Deaths by State over Time",
-        "descr": "CDC - United States COVID-19 Cases and Deaths by State over Time",
+        "name": "CDC - Texas COVID-19 Cases and Deaths by State over Time",
+        "descr": "CDC - Texas COVID-19 Cases and Deaths by State over Time",
         "dtype": "time series",
         "stype": "1D",
         "col_hdr_path": [],
@@ -693,6 +750,42 @@
         "data_path": [],
         "data_kind": "value",
         "url": "https://data.cdc.gov/resource/9mfq-cb36.json",
+        "cols": {
+            "state": {
+                "rename": "State"
+            },
+            "tot_cases": {
+                "rename": "Total Cases"
+            },
+            "new_case": {
+                "rename": "New Cases",
+                "domain_type": "total"
+            },
+            "pnew_case": {
+                "rename": "New Probable Cases",
+                "domain_type": "total"
+            },
+            "tot_death": {
+                "rename": "Total Deaths"
+            },
+            "new_death": {
+                "rename": "New Deaths",
+                "domain_type": "total"
+            },
+            "pnew_death": {
+                "rename": "New Probable Deaths",
+                "domain_type": "total"
+            },
+            "created_at": {
+                "drop": true
+            },
+            "consent_cases": {
+                "drop": true
+            },
+            "consent_deaths": {
+                "drop": true
+            }
+        },
         "variable_params":
         {
             "state": "TX"
@@ -719,11 +812,22 @@
         {
             "series_id": "TXICLAIMS"
         },
-        "drop_cols": ["realtime_start", "realtime_end"]
+        "cols": {
+            "value": {
+                "domain_type": "total",
+                "rename": "Initial Claims in Texas"
+            },
+            "realtime_start": {
+                "drop": true
+            },
+            "realtime_end": {
+                "drop": true
+            }
+        }
     },
     "39":
     {
-        "active": true,
+        "active": false,
         "name": "Opportunity Insights Job Postings",
         "descr": "Opportunity Insights Job Postings",
         "format": "csv",
@@ -879,6 +983,18 @@
             "file_type": "json",
             "series_id": "TOTCI"
         },
+        "cols": {
+            "value": {
+                "rename": "Commercial and Industrial Loans (Billions of USD)",
+                "domain_type": "total"
+            },
+            "realtime_start": {
+                "drop": true
+            },
+            "realtime_end": {
+                "drop": true
+            }
+        },
         "drop_cols": ["realtime_start", "realtime_end"]
     },
     "47":
@@ -898,6 +1014,18 @@
             "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
             "file_type": "json",
             "series_id": "HOUST"
+        },
+        "cols": {
+            "value": {
+                "rename": "New Housing Units (In Thousands)",
+                "domain_type": "total"
+            },
+            "realtime_start": {
+                "drop": true
+            },
+            "realtime_end": {
+                "drop": true
+            }
         },
         "drop_cols": ["realtime_start", "realtime_end"]
     },
@@ -943,7 +1071,7 @@
     },
     "50":
     {
-        "active": true,
+        "active": false,
         "name": "TSA checkpoint travel data",
         "descr": "TSA checkpoint travel data",
         "dtype": "time series",
@@ -988,6 +1116,18 @@
             "file_type": "json",
             "series_id": "EXHOSLUSM495S"
         },
+        "cols": {
+            "value": {
+                "rename": "Number of Home Sales",
+                "domain_type": "total"
+            },
+            "realtime_start": {
+                "drop": true
+            },
+            "realtime_end": {
+                "drop": true
+            }
+        },
         "drop_cols": ["realtime_start", "realtime_end"]
     },
     "53":
@@ -1008,7 +1148,18 @@
             "file_type": "json",
             "series_id": "TOTALSA"
         },
-        "drop_cols": ["realtime_start", "realtime_end"]
+        "cols": {
+            "value": {
+                "rename": "Number of Vehicle Sales (In Millions)",
+                "domain_type": "total"
+            },
+            "realtime_start": {
+                "drop": true
+            },
+            "realtime_end": {
+                "drop": true
+            }
+        }
     },
     "54":
     {
@@ -1028,11 +1179,22 @@
             "file_type": "json",
             "series_id": "MRTSSM44X72USS"
         },
-        "drop_cols": ["realtime_start", "realtime_end"]
+        "cols": {
+            "value": {
+                "rename": "Retail Trade and Food Services Sales (In Millions)",
+                "domain_type": "total"
+            },
+            "realtime_start": {
+                "drop": true
+            },
+            "realtime_end": {
+                "drop": true
+            }
+        }
     },
     "55":
     {
-        "active": true,
+        "active": false,
         "name": "USA Vaccine Doses Administered",
         "descr": "Bloomberg USA Vaccine Doses Administered",
         "format": "csv",
@@ -1576,6 +1738,33 @@
                 "fmt": "%d"
             }
         ],
+        "rename_cols": {
+            "emp": "Employment level-all workers",
+            "emp_advance": "forecasted empl level (0 or 1)",
+            "emp_incabovemed": "empl level - top 1/2 income distr",
+            "emp_incbelowmed": "empl level - bottom 1/2 income distr",
+            "emp_incmiddle": "empl level - mid 2 quartiles income distr",
+            "emp_incq1": "empl level - bottom quartile income distr",
+            "emp_incq2": "empl level - 2nd quartile income distr",
+            "emp_incq3": "empl level - 3rd quartile income distr",
+            "emp_incq4": "empl level - 4th quartile income distr",
+            "emp_retail": "empl level - retail",
+            "emp_retail_inchigh": "empl level - retail - top quartile inc distr",
+            "emp_retail_inclow": "empl level - retail - bottom quartile inc distr",
+            "emp_retail_incmiddle": "empl level - retail - mid 2 quartiles inc distr",
+            "emp_s72": "empl level - accomodation and food service",
+            "emp_ss40": "empl level - trade, transportation and utilities",
+            "emp_ss60": "empl level - professional and business services",
+            "emp_ss65": "empl level - education and health services",
+            "emp_ss70": "empl level - leisure and hospitality",
+            "emp_subset_reweighted_q1": "bottom quartile inc distr reweight for county & industry of workers in top quartile of income distr",
+            "emp_subset_reweighted_q2": "emp_subset_reweighted_q2",
+            "emp_subset_reweighted_q3": "bottom quartile inc distr for county & industry of workers with nonzero employment for all four income quartiles, reweighting for county & industry of workers in the top quartile of the inc distr",
+            "emp_subset_unweighted_q1": "bottom quartile inc distr for county & industry with nonzero employment for all four income quartiles",
+            "emp_subset_unweighted_q2": "2nd quartile inc distr for county & industry with nonzero employment for all four income quartiles",
+            "emp_subset_unweighted_q3": "3rd quartile inc distr for county & industry with nonzero employment for all four income quartiles",
+            "emp_subset_unweighted_q4": "4th quartile inc distr for county & industry with nonzero employment for all four income quartiles"
+        },
         "Data Description": "On June 30th 2021, the employment data was revised retroactively due to methodological updates, which have improved the accuracy of the posted data. Click <a href=\"https://www.tracktherecovery.org/\">here</a> for a detailed description of the revisions."
     },
     "110":

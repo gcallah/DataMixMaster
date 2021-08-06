@@ -488,8 +488,18 @@ def test_shorter_time_to_longer_for_total():
     assert dset.data[ds.TEST_COL_NM]['2020-01-01'] == 3
 
 
-@pytest.mark.skip("Feature under development.")
-def test_longer_time_to_shorter_for_total():
+def test_s2l_week_origin():
+    """
+    Assert that columns with "total" domain type, by default, sum
+    column entries when converting from a shorter time period to a
+    longer one.
+    """
+    dset = copy.deepcopy(ds.TEST_DS_DAILY)
+    dset.shorter_time_to_longer(freq='7D', origin='Friday')
+    assert '2020-01-03' in dset.data.index
+
+
+def test_l2s_for_total():
     """
     Assert that columns with "total" domain type, by default, divide out
     evenly into the shorter time intervals.
@@ -497,7 +507,26 @@ def test_longer_time_to_shorter_for_total():
     dset = copy.deepcopy(ds.TEST_DS_1YR)
     dset.get_col(ds.TEST_COL_NM).domain_type = ds.TOTAL
     dset.longer_time_to_shorter(freq='1M')
-    assert dset.data[ds.TEST_COL_NM]['2020-01-01'] == 2
+    assert pytest.approx(dset.data[ds.TEST_COL_NM]['2020-01-01'], 2)
+    assert pytest.approx(dset.data[ds.TEST_COL_NM]['2020-12-01'], 2)
+
+
+def test_l2s_for_total_current_year():
+    """
+    Assert that we can l2s a dataset with a "total" column.
+    """
+    dset = copy.deepcopy(ds.TEST_DS_CURRENT_YR)
+    dset.get_col(ds.TEST_COL_NM).domain_type = ds.TOTAL
+    dset.longer_time_to_shorter(freq='1M')
+    today = tfmt.now().today()
+    assert f'{today.year}-{today.month}-01' in dset.data.index
+
+
+def test_set_period():
+    dset = copy.deepcopy(ds.TEST_DS1)
+    dset.set_period('M', 3)
+    assert dset.get_time_unit() == 'M'
+    assert dset.get_time_freq() == 3
 
 
 @patch('source.data_set.call')

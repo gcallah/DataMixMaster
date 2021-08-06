@@ -9,6 +9,8 @@ TYPE_TO_DATE_FORMAT : dict
     - period code is a string such as "M" or "D"
     - date format is a strftime-formatted string
 """
+import datetime as dt
+
 SECOND = 'S'
 MINUTE = 'Min'
 HOUR = 'H'
@@ -30,8 +32,10 @@ UNIT_LOC = 1
 # VALID_PERIODS is used for testing:
 VALID_PERIODS = [DAY, WEEK, MONTH, QUARTER, YEAR]
 
+FULL_DATE_FMT = '%Y-%m-%d'
+
 TYPE_TO_DATE_FORMAT = {
-    DAY: '%Y-%m-%d',
+    DAY: FULL_DATE_FMT,
     WEEK: '%Y-%m-%d',
     MONTH: '%Y-%m',
     QUARTER: '%Y-%m',
@@ -58,20 +62,78 @@ PERIOD_SECS = {
      END_YEAR: YRS
 }
 
+FUTURE_DATA_YRS = 1  # just a guess! adjust based on data.
+
+
+def now() -> dt.datetime:
+    return dt.datetime.utcnow()
+
+
+def two_dig_yr_to_4(yr2: str) -> str:
+    """
+    Guess what 4 digit year should correspond to a 2-digit year.
+    xx <= current + N do '20xx'
+    xx > current + N do '19xx'
+    We judge it slighlty more likely we get 2022
+    data in 2021 than 1922 data... can adjust N as
+    we find misguesses.
+    This code only has a 79-year lifespan!
+    """
+    last2 = int(yr2)
+    cutoff_yr = (now().year + FUTURE_DATA_YRS) % 100
+    if last2 > cutoff_yr:
+        return '19' + str(last2)
+    else:
+        # zfill() in case last2 < 10
+        return '20' + str(last2).zfill(2)
+
+
+def period_conv_factor(old_unit: str,
+                       old_freq: int,
+                       new_unit: str,
+                       new_freq: int):
+    """
+    Factor used to proportionally convert values from one time period to
+    another.
+    """
+    np_sec = period_seconds(new_unit, new_freq)
+    op_sec = period_seconds(old_unit, old_freq)
+    return np_sec / op_sec
+
+
+def pcnt_through_period(unit: str,
+                        freq: int):
+    """
+    Returns the percent "now" is through the time period.
+
+    For example, if "now" is halfway through the year, return 0.5.
+
+    Currently applies only to units "Y", "M" and "D".
+    TODO: raise a "Not Implemented" exception when the unit code does not apply
+    """
+    secs = (now() - beg_current_period(unit, freq)).total_seconds()
+    return secs / period_seconds(unit, freq)
+
 
 def period_seconds(unit: str, freq: int) -> int:
     return freq * PERIOD_SECS[unit]
 
 
 def get_unit(freq_unit):
+    """
+    This is just temporary, until we get stypes contained inside data_set.
+    """
     return freq_unit[UNIT_LOC]
 
 
 def get_freq(freq_unit):
+    """
+    This is just temporary, until we get stypes contained inside data_set.
+    """
     return int(freq_unit[FREQ_LOC])
 
 
-def freq_diff(unit1: str, freq1: int, unit2: str, freq2: str) -> int:
+def freq_diff(unit1: str, freq1: int, unit2: str, freq2: int) -> int:
     """
     Returns
     -------
@@ -80,7 +142,7 @@ def freq_diff(unit1: str, freq1: int, unit2: str, freq2: str) -> int:
         negative if period 1 is shorter than period 2
         0 if they are of equal
     """
-    return (period_seconds(unit1, freq1) - period_seconds(unit2, freq2))
+    return period_seconds(unit1, freq1) - period_seconds(unit2, freq2)
 
 
 def get_date_fmt(date_code):
@@ -95,3 +157,56 @@ def get_date_fmt(date_code):
     """
     assert len(date_code) > UNIT_LOC
     return TYPE_TO_DATE_FORMAT.get(date_code[UNIT_LOC], None)
+
+
+def beg_current_period(unit: str, freq: int) -> dt.datetime:
+    """
+    Return the date beginning now's period.
+
+    For example, If the period is "1M" and today is Feb 27th 2020, we return
+    the date for Feb 1st, 2020
+
+    TODO: determine what to do with periods with freq > 1
+    """
+    today = now().today()
+    if unit == YEAR:
+        return dt.datetime(today.year, 1, 1)
+    if unit == MONTH:
+        return dt.datetime(today.year, today.month, 1)
+    if unit == DAY:
+        return dt.datetime(today.year, today.month, today.day)
+
+
+DOW_TO_ISO_CODE = {
+    'monday': 1,
+    'tuesday': 2,
+    'wednesday': 3,
+    'thursday': 4,
+    'friday': 5,
+    'saturday': 6,
+    'sunday': 7
+}
+
+
+def day_of_week_origin(weekday: str, ref_date: str) -> str:
+    """
+    Find the next date after the reference date that falls on the specified
+    weekday.
+
+    Parameters
+    ----------
+    weekday: str
+      The non-abbreviated name of the weekday (e.g. "Monday", "Tuesday", etc)
+      Title, lower, and upper cases are all accepted.
+    ref_date: str
+      Expected format is YYYY-MM-DD.
+    """
+    weekday_code = DOW_TO_ISO_CODE[weekday.lower()]
+    ref_date = dt.datetime.strptime(ref_date, FULL_DATE_FMT).date()
+    while ref_date.isoweekday() != weekday_code:
+        ref_date += dt.timedelta(days=1)
+    return str(ref_date)
+
+
+def is_weekly(unit: str, freq: int) -> bool:
+    return f'{freq}{unit}' == f'7{DAY}'

@@ -100,6 +100,11 @@ QUERY_FORM_PAGE = {
             NAME: 'freq',
             TYPE: STR,
             VAL: None
+        },
+        {
+            NAME: 'origin',
+            TYPE: STR,
+            VAL: None
         }
     ],
     URL: "/fetch_data",

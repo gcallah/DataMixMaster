@@ -1,6 +1,6 @@
 from http.client import OK, UNAUTHORIZED
 
-from user_auth import PASSWORD, EMAIL, FIRST_NAME, LAST_NAME, AUTH_KEY
+from user_auth import PASSWORD, EMAIL, FIRST_NAME, LAST_NAME, AUTH_KEY, ORG
 from user_auth.signup import signup
 from user_auth.tests.helpers import gen_email
 
@@ -13,7 +13,8 @@ def test_signup(client, tables):
         EMAIL: gen_email(),
         PASSWORD: 'pw',
         FIRST_NAME: 'fn',
-        LAST_NAME: 'ln'
+        LAST_NAME: 'ln',
+        ORG: 'org'
     })
     assert resp.status_code == OK
     assert AUTH_KEY in resp.json

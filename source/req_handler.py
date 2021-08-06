@@ -7,10 +7,10 @@ from pathlib import Path
 
 from flask import Response, make_response, Request
 
-from common.log import log_error
+import common.log as lg
 from aql.parse import FREQ
 from common.params import API_IDS, API_ID
-from source.converters.converters import convert, JSON, CSV, HTML
+from converters.convert import convert, JSON, CSV, HTML
 from source.data_set import DataSet
 from exceptions.exceptions import (
     UnknownDataSetFormatError, MethodNotAllowedError,
@@ -30,6 +30,7 @@ FMT = 'fmt'
 PAGE = 'page'
 TITLE = 'title'
 SPEC_FILE_NM = 'spec_file_nm'
+ORIGIN = 'origin'
 SPEC_STR = 'spec_str'
 
 CLIENT_REQ = 'client_req'
@@ -45,7 +46,8 @@ def handle_fetch_req(request: Request):
         args.get(API_IDS),
         args.get(SPEC_FILE_NM),
         args.get(SPEC_STR),
-        args.get(FREQ)
+        args.get(FREQ),
+        args.get(ORIGIN)
     )
     env[CLIENT_REQ] = 'True'
     ds = subproc_fetch(env)
@@ -78,9 +80,9 @@ def subproc_fetch(env) -> DataSet:
     Fetches the requested data in a subprocess. Returns content as a string.
     """
     result = _run_subproc(env)
-    # log_info(f'Exited subprocess. stdout: {result.stdout}')
+    # lg.log_info(f'Exited subprocess. stdout: {result.stdout}')
     if result.stderr:
-        log_error(f'Exited subprocess. stderr: {result.stderr}')
+        lg.log_error(f'Exited subprocess. stderr: {result.stderr}')
     try:
         http_code, content = result.stdout.split(SUB_PROC_RESP_SEP)
         http_code = int(http_code)
@@ -107,7 +109,8 @@ def _get_subproc_env(api_id=None,
                      api_ids=None,
                      spec_file_nm=None,
                      spec_str=None,
-                     freq=None):
+                     freq=None,
+                     origin=None):
     """
     Returns dict with env for subprocess to run on.
     """
@@ -122,6 +125,8 @@ def _get_subproc_env(api_id=None,
         env['SPEC_STR'] = spec_str
     if freq is not None:
         env[FREQ] = freq
+    if origin is not None:
+        env[ORIGIN] = origin
     return env
 
 
@@ -131,7 +136,7 @@ def _fmt_ds_resp(ds: DataSet,
     """
     Returns DataSet in Flask Response according to the prescribed format.
     """
-    f_ds = convert(ds=ds,
+    f_ds = convert(dset=ds,
                    fmt=fmt,
                    page=page)
     resp = make_response(f_ds)

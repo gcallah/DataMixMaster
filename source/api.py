@@ -3,6 +3,7 @@
 This module contains the code involved in fetching from an API.
 """
 import json
+import os
 from http.client import OK
 
 from typing import Tuple, Union
@@ -42,6 +43,10 @@ MOCK_RESP_DATA = {"observations": [
                  "col2": 4
                  }
             ]}
+
+# disallows inactive APIs from being called
+NO_INACT_APIS_STR = 'NO_INACT_APIS'
+NO_INACT_APIS = os.getenv(NO_INACT_APIS_STR, True)
 
 
 def call(api_id: Union[str, int]) -> Tuple[dict, Response]:
@@ -104,7 +109,7 @@ def _validate_API(api: dict, api_id: str):
     """
     if not api:
         raise APINotFoundError(f"No API found with id = {api_id}.")
-    if not api[ACTIVE]:
+    if NO_INACT_APIS and not api[ACTIVE]:
         raise InactiveAPIError(f"API (id = {api_id}) is not active.")
 
 

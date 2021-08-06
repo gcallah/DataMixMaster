@@ -8,8 +8,8 @@ import sys
 from typing import List
 
 import common.log as lg
-import aql.new_ds_from_old as newds
 import source.data_set as ds
+import aql.new_ds_from_old as newds
 
 from exceptions.exceptions import BadQueryError
 
@@ -266,12 +266,15 @@ class DefaultColSpecs(AQLObject):
         If the target frequency differs from the
         DataSet's frequency, then applies a default transformation.
         """
-        from aql.parse import FREQ
+        lg.log_debug("Exec'ing default column specs")
+        from aql.parse import FREQ, ORIGIN
         dset = kwargs[DS].copy()
         if not (freq := kwargs.get(FREQ)):
             return dset
         dset = self.type_all(dset)
-        return self.resample_all(dset, freq)
+        return self.resample_all(
+            dset, freq, origin=kwargs.get(ORIGIN, DEF_ORIGIN)
+        )
 
     @staticmethod
     def type_all(dset: ds.DataSet) -> ds.DataSet:
@@ -287,31 +290,35 @@ class DefaultColSpecs(AQLObject):
         ).exec(**{DS: newds.select_col(dset, col_nm)})
 
     @staticmethod
-    def resample_all(dset: ds.DataSet, freq: str) -> ds.DataSet:
+    def resample_all(dset: ds.DataSet,
+                     freq: str,
+                     origin: str) -> ds.DataSet:
         """
         Resample all columns.
         """
         return join_cols([
-            DefaultColSpecs.resample_one(dset, col_nm, freq)
+            DefaultColSpecs.resample_one(dset, col_nm, freq, origin)
             for col_nm in dset.data
         ])
 
     @staticmethod
-    def resample_one(dset: ds.DataSet, col_nm, freq: str) -> ds.DataSet:
+    def resample_one(dset: ds.DataSet,
+                     col_nm,
+                     freq: str,
+                     origin: str) -> ds.DataSet:
         """
         Resample one column.
         """
         return newds.resample(
             newds.select_col(dset.copy(), col_nm),
             period=freq,
+            origin=origin,
         )
 
 
 class DefTypeColTI(AQLObject):
     """
     Applies a default type-casting option.
-
-    ** IN DEVELOPMENT ** NOT CURRENTLY USED in AQL Programs **
     """
     def exec(self, **kwargs):
         """

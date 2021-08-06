@@ -26,6 +26,7 @@ all_tests: FORCE
 	cd $(USER_AUTH_DIR); make tests
 	cd $(LIB_DIR); make tests
 	cd $(SCRIPTS_DIR); make tests
+	cd $(CONV_DIR); make tests
 
 tests: FORCE
 	echo "Run make all_tests from top level dir."
