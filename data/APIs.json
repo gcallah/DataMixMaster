@@ -974,6 +974,18 @@
             "file_type": "json",
             "series_id": "HOUST"
         },
+        "cols": {
+            "value": {
+                "rename": "New Housing Units (In Thousands)",
+                "domain_type": "total"
+            },
+            "realtime_start": {
+                "drop": true
+            },
+            "realtime_end": {
+                "drop": true
+            }
+        },
         "drop_cols": ["realtime_start", "realtime_end"]
     },
     "48":
