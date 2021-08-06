@@ -1071,7 +1071,7 @@
     },
     "50":
     {
-        "active": true,
+        "active": false,
         "name": "TSA checkpoint travel data",
         "descr": "TSA checkpoint travel data",
         "dtype": "time series",
