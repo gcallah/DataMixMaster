@@ -942,6 +942,18 @@
             "file_type": "json",
             "series_id": "TOTCI"
         },
+        "cols": {
+            "value": {
+                "rename": "Commercial and Industrial Loans (Billions of USD)",
+                "domain_type": "total"
+            },
+            "realtime_start": {
+                "drop": true
+            },
+            "realtime_end": {
+                "drop": true
+            }
+        },
         "drop_cols": ["realtime_start", "realtime_end"]
     },
     "47":
@@ -961,6 +973,18 @@
             "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
             "file_type": "json",
             "series_id": "HOUST"
+        },
+        "cols": {
+            "value": {
+                "rename": "New Housing Units (In Thousands)",
+                "domain_type": "total"
+            },
+            "realtime_start": {
+                "drop": true
+            },
+            "realtime_end": {
+                "drop": true
+            }
         },
         "drop_cols": ["realtime_start", "realtime_end"]
     },
