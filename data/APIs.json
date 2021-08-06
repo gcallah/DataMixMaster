@@ -379,13 +379,23 @@
         "data_path": ["observations"],
         "data_kind": "value",
         "url": "https://api.stlouisfed.org/fred/series/observations",
+        "cols": {
+            "value": {
+                "domain_type": "total"
+            },
+            "realtime_start": {
+                "drop": true
+            },
+            "realtime_end": {
+                "drop": true
+            }
+        },
         "params":
         {
             "series_id": "RRSFS",
             "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
             "file_type": "json"
-        },
-        "drop_cols": ["realtime_start", "realtime_end"]
+        }
     },
     "22":
     {
