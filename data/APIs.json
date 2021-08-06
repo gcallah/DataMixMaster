@@ -1183,7 +1183,7 @@
     },
     "55":
     {
-        "active": true,
+        "active": false,
         "name": "USA Vaccine Doses Administered",
         "descr": "Bloomberg USA Vaccine Doses Administered",
         "format": "csv",
