@@ -1107,6 +1107,18 @@
             "file_type": "json",
             "series_id": "TOTALSA"
         },
+        "cols": {
+            "value": {
+                "rename": "Number of Vehicle Sales (In Millions)",
+                "domain_type": "total"
+            },
+            "realtime_start": {
+                "drop": true
+            },
+            "realtime_end": {
+                "drop": true
+            }
+        },
         "drop_cols": ["realtime_start", "realtime_end"]
     },
     "54":
