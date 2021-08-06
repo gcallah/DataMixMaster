@@ -81,6 +81,29 @@ def build_fnotes(dset: ds.DataSet, fnotes):
         fnotes.update(col, text)
 
 
+def create_style(css_path):
+    """
+    Generate the page's style tag.
+    """
+    if css_path:
+        page_css = link('',
+                        dest=css_path,
+                        attrs=dict(rel='stylesheet',
+                                   type='text/css'))
+
+    else:
+        path = Path(CSS_DIR) / 'styles.css'
+        page_css = path.read_text()
+        page_css = style(page_css)
+    return page_css
+
+
+def build_head(head, css_path):
+    if not head:
+        head = create_style(css_path)
+    return metadata(head)
+
+
 class HTMLFormatter(object):
     """
     Returns an HTML representation of a DataSet.
@@ -144,35 +167,12 @@ class HTMLFormatter(object):
                           + self.download_btn + self.table)
         fnote_text = build_fnote_text(self.fnotes)
 
-        head = self._build_head()
+        head = build_head(self.head, self.css_path)
         bdy = body(self.logo_menu
                    + table_w_header
                    + fnote_text)
 
         self.full_page = html_doc(head + bdy)
-
-    def _build_head(self):
-        if not self.head:
-            self.head = self._get_style()
-
-        return metadata(self.head)
-
-    def _get_style(self):
-        """
-        Prepend a style tag to the body.
-        """
-        if self.css_path:
-            page_css = link('',
-                            dest=self.css_path,
-                            attrs=dict(rel='stylesheet',
-                                       type='text/css'))
-
-        else:
-            path = Path(CSS_DIR) / 'styles.css'
-            page_css = path.read_text()
-            page_css = style(page_css)
-
-        return page_css
 
 
 class HTMLTableFootnotes(object):
