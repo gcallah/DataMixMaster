@@ -80,9 +80,8 @@ def subproc_fetch(env) -> DataSet:
     Fetches the requested data in a subprocess. Returns content as a string.
     """
     result = _run_subproc(env)
-    # lg.log_info(f'Exited subprocess. stdout: {result.stdout}')
     if result.stderr:
-        lg.log_error(f'Exited subprocess. stderr: {result.stderr}')
+        lg.log_debug(f'Ran subprocess with result:\n{result.stderr}')
     try:
         http_code, content = result.stdout.split(SUB_PROC_RESP_SEP)
         http_code = int(http_code)
