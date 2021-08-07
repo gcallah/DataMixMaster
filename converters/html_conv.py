@@ -93,8 +93,7 @@ def create_style(css_path):
                                    type='text/css'))
     else:
         path = Path(CSS_DIR) / 'styles.css'
-        page_css = path.read_text()
-        page_css = style(page_css)
+        page_css = style(path.read_text())
     return page_css
 
 
@@ -112,10 +111,9 @@ def build_page(dset: ds.DataSet, head, fnotes, menu, table_w_hdr, css_path):
     """
     Builds and returns an HTML page.
     """
-    head = build_head(head, css_path)
-    fnote_text = build_fnote_text(fnotes)
-    bdy = body(menu + table_w_hdr + fnote_text)
-    return html_doc(head + bdy)
+    return html_doc(build_head(head, css_path)
+                    + body(menu + table_w_hdr
+                           + build_fnote_text(fnotes)))
 
 
 def dset_to_html(dset: ds.DataSet, **kwargs) -> str:
@@ -123,8 +121,7 @@ def dset_to_html(dset: ds.DataSet, **kwargs) -> str:
     Takes a dataset and returns an html table (maybe in a page)
     containing its data.
     """
-    fnotes = HTMLTableFootnotes()
-    fnotes = build_fnotes(dset, fnotes)
+    fnotes = build_fnotes(dset, HTMLTableFootnotes())
     table = build_table(dset, fnotes)
     if not kwargs.get('page', False):
         return table
