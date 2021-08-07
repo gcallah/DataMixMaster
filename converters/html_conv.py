@@ -104,6 +104,21 @@ def build_head(head, css_path):
     return metadata(head)
 
 
+def build_table_w_hdr(title, table, btn=None):
+    return (page_head(title) + btn + table)
+
+
+def build_page(dset: ds.DataSet, head, fnotes, menu, table_w_hdr, css_path):
+    """
+    Builds and returns an HTML page.
+    """
+    head = build_head(head, css_path)
+    fnote_text = build_fnote_text(fnotes)
+    bdy = body(menu + table_w_hdr + fnote_text)
+    print(f"Returning in build_page w {head=}")
+    return html_doc(head + bdy)
+
+
 class HTMLFormatter(object):
     """
     Returns an HTML representation of a DataSet.
@@ -117,8 +132,6 @@ class HTMLFormatter(object):
         If False, return only an HTML table.
     table: str
         Plain HTML table.
-    full_page: str
-        HTML page with CSS.
     logo: str
         Optional Logo which goes at the top of the file.
     menu: str
@@ -135,10 +148,10 @@ class HTMLFormatter(object):
                  **kwargs):
         self.dset = dset
         self.page = kwargs.get('page', False)
+        print(f"{self.page=}")
         self.fnotes = HTMLTableFootnotes()
         self.table: str = ''
-        self.full_page: str = ''
-        self.logo_menu = kwargs.get('logo_menu', '')
+        self.menu = kwargs.get('logo_menu', '')
         self.head = kwargs.get('head', '')
         self.css_path = kwargs.get('css_path', None)
         self.download_btn = kwargs.get('download_btn', '')
@@ -151,28 +164,12 @@ class HTMLFormatter(object):
         """
         build_fnotes(self.dset, self.fnotes)
         self.table = build_table(self.dset, self.fnotes)
-
         if not self.page:
             return self.table
-
-        self._build_full_page()
-
-        return self.full_page
-
-    def _build_full_page(self):
-        """
-        Builds full HTML page.
-        """
-        table_w_header = (page_head(self.dset.name)
-                          + self.download_btn + self.table)
-        fnote_text = build_fnote_text(self.fnotes)
-
-        head = build_head(self.head, self.css_path)
-        bdy = body(self.logo_menu
-                   + table_w_header
-                   + fnote_text)
-
-        self.full_page = html_doc(head + bdy)
+        table_w_hdr = build_table_w_hdr(self.dset.name, self.table,
+                                        self.download_btn)
+        return build_page(self.dset, self.head, self.fnotes, self.menu,
+                          table_w_hdr, self.css_path)
 
 
 class HTMLTableFootnotes(object):
