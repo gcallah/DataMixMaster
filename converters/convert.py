@@ -15,20 +15,20 @@ def convert(dset: ds.DataSet, fmt: str, **kwargs):
     return _CONVERTERS[fmt](dset, **kwargs)
 
 
-def _to_json(dset: ds.DataSet, **kwargs):
+def to_json(dset: ds.DataSet, **kwargs):
     return dset.to_json()
 
 
-def _to_csv(dset: ds.DataSet, **kwargs):
+def to_csv(dset: ds.DataSet, **kwargs):
     return dset.to_csv()
 
 
-def _to_html(dset: ds.DataSet, **kwargs):
-    return hconv.HTMLFormatter(dset, **kwargs).format()
+def to_html(dset: ds.DataSet, **kwargs):
+    return hconv.dset_to_html(dset, **kwargs)
 
 
 _CONVERTERS = {
-    JSON: _to_json,
-    CSV: _to_csv,
-    HTML: _to_html
+    JSON: to_json,
+    CSV: to_csv,
+    HTML: to_html
 }
