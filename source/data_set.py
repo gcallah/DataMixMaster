@@ -1155,7 +1155,7 @@ def _l2s_div_current(series: pd.Series, freq: str, stype: str) -> pd.Series:
 # a dataset from a longer time to a shorter one.
 DOMAIN_TYPE_TO_L2S_METHOD = {
     TOTAL: _l2s_div,
-    CUMULATIVE: _fwd_fill,  # todo: write test
+    CUMULATIVE: _fwd_fill,
     None: _fwd_fill
 }
 

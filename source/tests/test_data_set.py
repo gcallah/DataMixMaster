@@ -523,6 +523,19 @@ def test_l2s_for_total():
     assert pytest.approx(dset.data[ds.TEST_COL_NM]['2020-12-01'], 2)
 
 
+def test_ls2_cumulative():
+    """
+    Assert that columns with "cumulative" domain type, by default, when
+    transforming from shorter time periods to longer ones, we pick
+    the last shorter period's value to represent the longer periods value.
+    """
+    dset = copy.deepcopy(ds.TEST_DS_1YR)
+    dset.get_col(ds.TEST_COL_NM).domain_type = ds.CUMULATIVE
+    dset.longer_time_to_shorter(freq='1M')
+    assert dset.data[ds.TEST_COL_NM]['2020-01-01'] == 24
+    assert dset.data[ds.TEST_COL_NM]['2020-12-01'] == 24
+
+
 def test_l2s_for_total_current_year():
     """
     Assert that we can l2s a dataset with a "total" column.
