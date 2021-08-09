@@ -48,6 +48,7 @@ DROP = 'drop'
 
 # domain types
 TOTAL = 'total'
+CUMULATIVE = 'cumulative'
 
 # Col fields
 DOMAIN_TYPE = 'domain_type'
@@ -83,6 +84,7 @@ VALID_CLOSED = ['right', 'left']
 
 # Sampling functions:
 MEAN = 'mean'
+LAST = 'last'
 FIRST = 'first'
 SUM = 'sum'
 DEF_ORIGIN = 'start_day'
@@ -1132,6 +1134,7 @@ def _l2s_div_current(series: pd.Series, freq: str, stype: str) -> pd.Series:
 # a dataset from a longer time to a shorter one.
 DOMAIN_TYPE_TO_L2S_METHOD = {
     TOTAL: _l2s_div,
+    CUMULATIVE: _fwd_fill,  # todo: write test
     None: _fwd_fill
 }
 
@@ -1140,6 +1143,7 @@ DOMAIN_TYPE_TO_L2S_METHOD = {
 # a dataset from a shorter time to a longer one.
 DOMAIN_TYPE_TO_S2L_METHOD = {
     TOTAL: SUM,
+    CUMULATIVE: LAST,
     None: MEAN
 }
 

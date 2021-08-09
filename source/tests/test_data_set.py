@@ -488,6 +488,18 @@ def test_shorter_time_to_longer_for_total():
     assert dset.data[ds.TEST_COL_NM]['2020-01-01'] == 3
 
 
+def test_s2l_cumulative():
+    """
+    Assert that columns with "cumulative" domain type, by default, when
+    transforming from shorter time periods to longer ones, we pick
+    the last shorter period's value to represent the longer periods value.
+    """
+    dset = copy.deepcopy(ds.TEST_DS1)
+    dset.get_col(ds.TEST_COL_NM).domain_type = ds.CUMULATIVE
+    dset.shorter_time_to_longer(freq='1Y')
+    assert dset.data[ds.TEST_COL_NM]['2020-01-01'] == 2
+
+
 def test_s2l_week_origin():
     """
     Assert that columns with "total" domain type, by default, sum
