@@ -755,7 +755,8 @@
                 "rename": "State"
             },
             "tot_cases": {
-                "rename": "Total Cases"
+                "rename": "Total Cases",
+                "domain_type": "cumulative"
             },
             "new_case": {
                 "rename": "New Cases",
@@ -766,7 +767,8 @@
                 "domain_type": "total"
             },
             "tot_death": {
-                "rename": "Total Deaths"
+                "rename": "Total Deaths",
+                "domain_type": "cumulative"
             },
             "new_death": {
                 "rename": "New Deaths",
