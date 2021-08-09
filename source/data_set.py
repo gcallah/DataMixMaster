@@ -48,6 +48,7 @@ DROP = 'drop'
 
 # domain types
 TOTAL = 'total'
+CUMULATIVE = 'cumulative'
 
 # Col fields
 DOMAIN_TYPE = 'domain_type'
@@ -83,6 +84,7 @@ VALID_CLOSED = ['right', 'left']
 
 # Sampling functions:
 MEAN = 'mean'
+LAST = 'last'
 FIRST = 'first'
 SUM = 'sum'
 DEF_ORIGIN = 'start_day'
@@ -927,13 +929,7 @@ class DataSet(object):
         for col in self.cols:
             col.type_ = new_type
         if new_type in (FLOAT64, INT64, PANDAS_INT64):
-            # remove non-numeric entries in a column
-            # Q: should this removal be an AQL option?
-            # Q: should this removal be added to Column footnotes?
-            for col_nm in self.data:
-                self.data = self.data[pd.to_numeric(
-                    self.data[col_nm], errors='coerce'
-                ).notnull()]
+            self.rm_non_num_rows()
             # There is a Pandas bug with converting strings to Int64.
             # The workaround we use here is from StackOverflow answer
             # https://stackoverflow.com/a/60024263/9725898
@@ -942,6 +938,18 @@ class DataSet(object):
             # check if pandas fixed this
             self.data = self.data.astype(FLOAT64)
         self.data = self.data.astype(new_type)
+
+    def rm_non_num_rows(self):
+        """
+        Removes all rows with non-numeric entries.
+        """
+        # Q: should this removal be an AQL option?
+        # Q: should this removal be added to Column footnotes?
+        for col_nm in self.data:
+            self.data[col_nm] = pd.to_numeric(
+                self.data[col_nm], errors='coerce'
+            )
+        self.data = self.data.dropna()
 
     def format_cols(self, fmt):
         for col_nm in self.data:
@@ -1100,20 +1108,41 @@ def _l2s_div(series: pd.Series, freq: str, stype: str) -> pd.Series:
 
 def _l2s_div_beg(series: pd.Series, freq: str, stype: str) -> pd.Series:
     old_unit = tfmt.get_unit(stype)
+    old_freq = tfmt.get_freq(stype)
+    new_unit = tfmt.get_unit(freq)
+    new_freq = tfmt.get_freq(freq)
     pcf = tfmt.period_conv_factor(
         old_unit=old_unit,
-        old_freq=tfmt.get_freq(stype),
-        new_unit=tfmt.get_unit(freq),
-        new_freq=tfmt.get_freq(freq)
+        old_freq=old_freq,
+        new_unit=new_unit,
+        new_freq=new_freq
     )
     beg = tfmt.beg_current_period(tfmt.get_unit(stype), tfmt.get_freq(stype))
     return series[series.index < str(beg)] * pcf
 
 
 def _l2s_div_current(series: pd.Series, freq: str, stype: str) -> pd.Series:
+    """
+    ** DEVELOPMENT IN PROGRESS **
+
+    If we are part-way through a period, evenly divide into shorter component
+    periods up to "now."
+
+    So for example, suppose "now" is August 9th, 2021, and we're transforming
+    a 1Y time series to a 1M. We should not divide year's value into 12 equal
+    portions. Rather, we should divide them into seven equal parts ending in
+    July.
+    """
     old_unit = tfmt.get_unit(stype)
     old_freq = tfmt.get_freq(stype)
-    pcf = tfmt.pcnt_through_period(
+    new_unit = tfmt.get_unit(freq)
+    new_freq = tfmt.get_freq(freq)
+    pcf = tfmt.period_conv_factor(
+        old_unit=old_unit,
+        old_freq=old_freq,
+        new_unit=new_unit,
+        new_freq=new_freq
+    ) / tfmt.pcnt_through_period(
         unit=old_unit,
         freq=old_freq,
     )
@@ -1126,6 +1155,7 @@ def _l2s_div_current(series: pd.Series, freq: str, stype: str) -> pd.Series:
 # a dataset from a longer time to a shorter one.
 DOMAIN_TYPE_TO_L2S_METHOD = {
     TOTAL: _l2s_div,
+    CUMULATIVE: _fwd_fill,
     None: _fwd_fill
 }
 
@@ -1134,6 +1164,7 @@ DOMAIN_TYPE_TO_L2S_METHOD = {
 # a dataset from a shorter time to a longer one.
 DOMAIN_TYPE_TO_S2L_METHOD = {
     TOTAL: SUM,
+    CUMULATIVE: LAST,
     None: MEAN
 }
 

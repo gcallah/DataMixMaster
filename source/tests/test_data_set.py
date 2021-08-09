@@ -488,6 +488,18 @@ def test_shorter_time_to_longer_for_total():
     assert dset.data[ds.TEST_COL_NM]['2020-01-01'] == 3
 
 
+def test_s2l_cumulative():
+    """
+    Assert that columns with "cumulative" domain type, by default, when
+    transforming from shorter time periods to longer ones, we pick
+    the last shorter period's value to represent the longer periods value.
+    """
+    dset = copy.deepcopy(ds.TEST_DS1)
+    dset.get_col(ds.TEST_COL_NM).domain_type = ds.CUMULATIVE
+    dset.shorter_time_to_longer(freq='1Y')
+    assert dset.data[ds.TEST_COL_NM]['2020-01-01'] == 2
+
+
 def test_s2l_week_origin():
     """
     Assert that columns with "total" domain type, by default, sum
@@ -511,6 +523,19 @@ def test_l2s_for_total():
     assert pytest.approx(dset.data[ds.TEST_COL_NM]['2020-12-01'], 2)
 
 
+def test_ls2_cumulative():
+    """
+    Assert that columns with "cumulative" domain type, by default, when
+    transforming from shorter time periods to longer ones, we pick
+    the last shorter period's value to represent the longer periods value.
+    """
+    dset = copy.deepcopy(ds.TEST_DS_1YR)
+    dset.get_col(ds.TEST_COL_NM).domain_type = ds.CUMULATIVE
+    dset.longer_time_to_shorter(freq='1M')
+    assert dset.data[ds.TEST_COL_NM]['2020-01-01'] == 24
+    assert dset.data[ds.TEST_COL_NM]['2020-12-01'] == 24
+
+
 def test_l2s_for_total_current_year():
     """
     Assert that we can l2s a dataset with a "total" column.
@@ -520,6 +545,7 @@ def test_l2s_for_total_current_year():
     dset.longer_time_to_shorter(freq='1M')
     today = tfmt.now().today()
     assert f'{today.year}-{today.month}-01' in dset.data.index
+    assert f'{today.year}-{today.month + 1}-01' not in dset.data.index
 
 
 def test_set_period():
