@@ -532,6 +532,7 @@ def test_l2s_for_total_current_year():
     dset.longer_time_to_shorter(freq='1M')
     today = tfmt.now().today()
     assert f'{today.year}-{today.month}-01' in dset.data.index
+    assert f'{today.year}-{today.month + 1}-01' not in dset.data.index
 
 
 def test_set_period():

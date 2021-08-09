@@ -1108,20 +1108,41 @@ def _l2s_div(series: pd.Series, freq: str, stype: str) -> pd.Series:
 
 def _l2s_div_beg(series: pd.Series, freq: str, stype: str) -> pd.Series:
     old_unit = tfmt.get_unit(stype)
+    old_freq = tfmt.get_freq(stype)
+    new_unit = tfmt.get_unit(freq)
+    new_freq = tfmt.get_freq(freq)
     pcf = tfmt.period_conv_factor(
         old_unit=old_unit,
-        old_freq=tfmt.get_freq(stype),
-        new_unit=tfmt.get_unit(freq),
-        new_freq=tfmt.get_freq(freq)
+        old_freq=old_freq,
+        new_unit=new_unit,
+        new_freq=new_freq
     )
     beg = tfmt.beg_current_period(tfmt.get_unit(stype), tfmt.get_freq(stype))
     return series[series.index < str(beg)] * pcf
 
 
 def _l2s_div_current(series: pd.Series, freq: str, stype: str) -> pd.Series:
+    """
+    ** DEVELOPMENT IN PROGRESS **
+
+    If we are part-way through a period, evenly divide into shorter component
+    periods up to "now."
+
+    So for example, suppose "now" is August 9th, 2021, and we're transforming
+    a 1Y time series to a 1M. We should not divide year's value into 12 equal
+    portions. Rather, we should divide them into seven equal parts ending in
+    July.
+    """
     old_unit = tfmt.get_unit(stype)
     old_freq = tfmt.get_freq(stype)
-    pcf = tfmt.pcnt_through_period(
+    new_unit = tfmt.get_unit(freq)
+    new_freq = tfmt.get_freq(freq)
+    pcf = tfmt.period_conv_factor(
+        old_unit=old_unit,
+        old_freq=old_freq,
+        new_unit=new_unit,
+        new_freq=new_freq
+    ) / tfmt.pcnt_through_period(
         unit=old_unit,
         freq=old_freq,
     )
