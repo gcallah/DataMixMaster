@@ -46,7 +46,7 @@ MOCK_RESP_DATA = {"observations": [
 
 # disallows inactive APIs from being called
 NO_INACT_APIS_STR = 'NO_INACT_APIS'
-NO_INACT_APIS = os.getenv(NO_INACT_APIS_STR, True)
+NO_INACT_APIS = is_true(os.getenv(NO_INACT_APIS_STR, 'True'))
 
 
 def call(api_id: Union[str, int]) -> Tuple[dict, Response]:
