@@ -927,13 +927,7 @@ class DataSet(object):
         for col in self.cols:
             col.type_ = new_type
         if new_type in (FLOAT64, INT64, PANDAS_INT64):
-            # remove non-numeric entries in a column
-            # Q: should this removal be an AQL option?
-            # Q: should this removal be added to Column footnotes?
-            for col_nm in self.data:
-                self.data = self.data[pd.to_numeric(
-                    self.data[col_nm], errors='coerce'
-                ).notnull()]
+            self.rm_non_num_rows()
             # There is a Pandas bug with converting strings to Int64.
             # The workaround we use here is from StackOverflow answer
             # https://stackoverflow.com/a/60024263/9725898
@@ -942,6 +936,18 @@ class DataSet(object):
             # check if pandas fixed this
             self.data = self.data.astype(FLOAT64)
         self.data = self.data.astype(new_type)
+
+    def rm_non_num_rows(self):
+        """
+        Removes all rows with non-numeric entries.
+        """
+        # Q: should this removal be an AQL option?
+        # Q: should this removal be added to Column footnotes?
+        for col_nm in self.data:
+            self.data[col_nm] = pd.to_numeric(
+                self.data[col_nm], errors='coerce'
+            )
+        self.data = self.data.dropna()
 
     def format_cols(self, fmt):
         for col_nm in self.data:
