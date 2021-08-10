@@ -964,15 +964,29 @@ class DataSet(object):
         Right now, FWD_FILL is our only func!
         """
         self.data = pd.concat([
-            _l2s_col(
+            self._l2s_col(
                 col_nm,
-                self,
                 func,
                 freq,
             )
             for col_nm in self.data
         ], axis=PANDAS_COL_AXIS)
         self.stype = freq
+
+    def _l2s_col(self,
+                 col_nm: str,
+                 func: str,
+                 freq: str) -> pd.Series:
+        """
+        Convert column from a longer to a shorter period column.
+        """
+        col = self.get_col(col_nm)
+        # out of caution, make a deep copy of the series
+        # todo: determine if this is really necessary
+        series = copy.deepcopy(self.data[col_nm])
+        # todo: use the func arg if given one
+        func = DOMAIN_TYPE_TO_L2S_METHOD[col.domain_type]
+        return func(series, freq, self.stype)
 
     def shorter_time_to_longer(self,
                                freq: str,
@@ -1200,22 +1214,6 @@ DOMAIN_TYPE_TO_S2L_METHOD = {
     CUMULATIVE: LAST,
     None: MEAN
 }
-
-
-def _l2s_col(col_nm: str,
-             dset: DataSet,
-             func: str,
-             freq: str) -> pd.Series:
-    """
-    Convert column from a longer to a shorter period column.
-    """
-    col = dset.get_col(col_nm)
-    # out of caution, make a deep copy of the series
-    # todo: determine if this is really necessary
-    series = copy.deepcopy(dset.data[col_nm])
-    # todo: use the func arg if given one
-    func = DOMAIN_TYPE_TO_L2S_METHOD[col.domain_type]
-    return func(series, freq, dset.stype)
 
 
 def _s2l_col(col: Col,
