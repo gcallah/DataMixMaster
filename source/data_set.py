@@ -625,6 +625,13 @@ class DataSet(object):
             (TIME_SERIES, 'M'): DataSet._floor_month,
             (TIME_SERIES, 'Y'): DataSet._floor_year
         }
+        # maps domain types to the default method used to transform
+        # a dataset from a longer time to a shorter one.
+        self._L2S_METHODS = {
+            TOTAL: _l2s_div,
+            CUMULATIVE: _linear,
+            None: _fwd_fill
+        }
 
     def __contains__(self, col_nm):
         """
@@ -985,7 +992,7 @@ class DataSet(object):
         # todo: determine if this is really necessary
         series = copy.deepcopy(self.data[col_nm])
         # todo: use the func arg if given one
-        func = DOMAIN_TYPE_TO_L2S_METHOD[col.domain_type]
+        func = self._L2S_METHODS[col.domain_type]
         return func(series, freq, self.stype)
 
     def shorter_time_to_longer(self,
@@ -1196,15 +1203,6 @@ def _linear(series: pd.Series, freq: str, stype: str) -> pd.Series:
     series.iloc[0] = 0
     series = series.interpolate('linear')
     return series
-
-
-# maps domain types to the default method used to transform
-# a dataset from a longer time to a shorter one.
-DOMAIN_TYPE_TO_L2S_METHOD = {
-    TOTAL: _l2s_div,
-    CUMULATIVE: _linear,
-    None: _fwd_fill
-}
 
 
 # maps domain types to the default method used to transform
