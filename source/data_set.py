@@ -629,8 +629,8 @@ class DataSet(object):
         # a dataset from a longer time to a shorter one.
         self._L2S_METHODS = {
             TOTAL: self._l2s_div,
-            CUMULATIVE: _linear,
-            None: _fwd_fill
+            CUMULATIVE: self._linear,
+            None: self._fwd_fill
         }
 
     def __contains__(self, col_nm):
@@ -981,6 +981,14 @@ class DataSet(object):
         self.stype = freq
 
     @staticmethod
+    def _linear(series: pd.Series, freq: str, stype: str) -> pd.Series:
+        series = DataSet._reindex(series, freq, stype)
+        series.index -= pd.to_timedelta(series.index.day - 1, unit='d')
+        series.iloc[0] = 0
+        series = series.interpolate('linear')
+        return series
+
+    @staticmethod
     def _l2s_div_beg(series: pd.Series, freq: str, stype: str) -> pd.Series:
         old_unit = tfmt.get_unit(stype)
         old_freq = tfmt.get_freq(stype)
@@ -1027,11 +1035,32 @@ class DataSet(object):
         return series[series.index >= str(beg)] * pcf
 
     @staticmethod
+    def _fwd_fill(series: pd.Series, freq: str, stype: str) -> pd.Series:
+        # convert date index to period index in pandas:
+        series = series.to_period(freq=stype)
+        # because we need a period index to do this:
+        series = series.resample(freq).ffill()
+        # convert period index back to date index in pandas:
+        series.index = series.index.to_timestamp()
+        return series
+
+    @staticmethod
+    def _reindex(series: pd.Series, freq: str, stype: str) -> pd.Series:
+        """
+        Reindexes a *series* to the new freq.
+        """
+        end = series.index[-1].to_pydatetime()
+        start = tfmt.beg_period(tfmt.get_unit(stype), tfmt.get_freq(stype),
+                                end)
+        new_index = pd.date_range(start, end, freq=freq)
+        return series.reindex(new_index)
+
+    @staticmethod
     def _l2s_div(series: pd.Series, freq: str, stype: str) -> pd.Series:
         """
         Evenly divide's the longer period's value into the smaller periods.
         """
-        series = _fwd_fill(series, freq, stype)
+        series = DataSet._fwd_fill(series, freq, stype)
         return pd.concat(
             [DataSet._l2s_div_beg(series, freq, stype),
              DataSet._l2s_div_current(series, freq, stype)],
@@ -1179,31 +1208,6 @@ def _cols_from_api_call_deprecated(api: dict,
         )
         for col_nm in col_nms
     ]
-
-
-def _fwd_fill(series: pd.Series, freq: str, stype: str) -> pd.Series:
-    # convert date index to period index in pandas:
-    series = series.to_period(freq=stype)
-    # because we need a period index to do this:
-    series = series.resample(freq).ffill()
-    # convert period index back to date index in pandas:
-    series.index = series.index.to_timestamp()
-    return series
-
-
-def _reindex(series: pd.Series, freq: str, stype: str) -> pd.Series:
-    end = series.index[-1].to_pydatetime()
-    start = tfmt.beg_period(tfmt.get_unit(stype), tfmt.get_freq(stype), end)
-    new_index = pd.date_range(start, end, freq=freq)
-    return series.reindex(new_index)
-
-
-def _linear(series: pd.Series, freq: str, stype: str) -> pd.Series:
-    series = _reindex(series, freq, stype)
-    series.index -= pd.to_timedelta(series.index.day - 1, unit='d')
-    series.iloc[0] = 0
-    series = series.interpolate('linear')
-    return series
 
 
 # maps domain types to the default method used to transform
