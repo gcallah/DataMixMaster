@@ -622,8 +622,8 @@ class DataSet(object):
         self.data = df.sort_index(ascending=(self.order.lower() == ASC)) \
             if (df is not None) else None
         self._FLOOR_METHODS = {
-            (TIME_SERIES, 'M'): self._floor_month,
-            (TIME_SERIES, 'Y'): self._floor_year
+            (TIME_SERIES, 'M'): DataSet._floor_month,
+            (TIME_SERIES, 'Y'): DataSet._floor_year
         }
 
     def __contains__(self, col_nm):
@@ -1014,15 +1014,17 @@ class DataSet(object):
     def get_time_freq(self):
         return int(self.stype[tfmt.FREQ_LOC])
 
-    def _floor_month(self, indexable: typing.Union[pd.DataFrame, pd.Series]):
+    @staticmethod
+    def _floor_month(indexable: typing.Union[pd.DataFrame, pd.Series]):
         """
         Adjust index dates back to the first of the month.
         """
         indexable.index = (indexable.index
-                           - pd.to_timedelta(self.data.index.day - 1,
+                           - pd.to_timedelta(indexable.index.day - 1,
                                              unit='d'))
 
-    def _floor_year(self, indexable: typing.Union[pd.DataFrame, pd.Series]):
+    @staticmethod
+    def _floor_year(indexable: typing.Union[pd.DataFrame, pd.Series]):
         """
         Adjust index dates back to the first of the year.
         """
@@ -1041,7 +1043,24 @@ class DataSet(object):
         it will be normalized to `2020-01-01'.
         """
         if (self.dtype, self.get_time_unit()) in self._FLOOR_METHODS:
-            self._FLOOR_METHODS[(self.dtype, self.get_time_unit())](self.data)
+            func = self._FLOOR_METHODS[(self.dtype, self.get_time_unit())]
+            func(self.data)
+
+    def floor_col(self, col_nm: str):
+        """
+        This changes a dataset's start date to the beginning
+        of the new period. This might cause problems!
+
+        For instance, the day does not matter for a Monthly dataset.
+        But Pandas requires the year, month, and day to be specified.
+        So for ease of joining two DataSets after transformation,
+        we pick the first date we can without changing the important
+        date parts. For example, if '2020-01-21' is in the index,
+        it will be normalized to `2020-01-01'.
+        """
+        if (self.dtype, self.get_time_unit()) in self._FLOOR_METHODS:
+            func = self._FLOOR_METHODS[(self.dtype, self.get_time_unit())]
+            func(self.data[col_nm])
 
 
 def _cols_from_api_call(api: dict,
