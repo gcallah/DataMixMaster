@@ -1014,19 +1014,19 @@ class DataSet(object):
     def get_time_freq(self):
         return int(self.stype[tfmt.FREQ_LOC])
 
-    def _floor_month(self):
+    def _floor_month(self, indexable: typing.Union[pd.DataFrame, pd.Series]):
         """
         Adjust index dates back to the first of the month.
         """
-        self.data.index = (self.data.index
+        indexable.index = (indexable.index
                            - pd.to_timedelta(self.data.index.day - 1,
                                              unit='d'))
 
-    def _floor_year(self):
+    def _floor_year(self, indexable: typing.Union[pd.DataFrame, pd.Series]):
         """
         Adjust index dates back to the first of the year.
         """
-        self.data.index = self.data.index - YEAR_BEGIN_OFFSET
+        indexable.index = indexable.index - YEAR_BEGIN_OFFSET
 
     def _floor(self):
         """
@@ -1041,7 +1041,7 @@ class DataSet(object):
         it will be normalized to `2020-01-01'.
         """
         if (self.dtype, self.get_time_unit()) in self._FLOOR_METHODS:
-            self._FLOOR_METHODS[(self.dtype, self.get_time_unit())]()
+            self._FLOOR_METHODS[(self.dtype, self.get_time_unit())](self.data)
 
 
 def _cols_from_api_call(api: dict,
@@ -1151,11 +1151,15 @@ def _l2s_div_current(series: pd.Series, freq: str, stype: str) -> pd.Series:
     return series[series.index >= str(beg)] * pcf
 
 
-def _interpolate(series: pd.Series, freq: str, stype: str) -> pd.Series:
+def _reindex(series: pd.Series, freq: str, stype: str) -> pd.Series:
     end = series.index[-1].to_pydatetime()
     start = tfmt.beg_period(tfmt.get_unit(stype), tfmt.get_freq(stype), end)
     new_index = pd.date_range(start, end, freq=freq)
-    series = series.reindex(new_index)
+    return series.reindex(new_index)
+
+
+def _linear(series: pd.Series, freq: str, stype: str) -> pd.Series:
+    series = _reindex(series, freq, stype)
     series.index -= pd.to_timedelta(series.index.day - 1, unit='d')
     series.iloc[0] = 0
     series = series.interpolate('linear')
@@ -1166,7 +1170,7 @@ def _interpolate(series: pd.Series, freq: str, stype: str) -> pd.Series:
 # a dataset from a longer time to a shorter one.
 DOMAIN_TYPE_TO_L2S_METHOD = {
     TOTAL: _l2s_div,
-    CUMULATIVE: _interpolate,
+    CUMULATIVE: _linear,
     None: _fwd_fill
 }
 
