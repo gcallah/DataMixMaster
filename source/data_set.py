@@ -965,11 +965,10 @@ class DataSet(object):
         """
         self.data = pd.concat([
             _l2s_col(
-                self.get_col(col_nm),
-                self.data[col_nm],
+                col_nm,
+                self,
                 func,
                 freq,
-                self.stype,
             )
             for col_nm in self.data
         ], axis=PANDAS_COL_AXIS)
@@ -1203,19 +1202,20 @@ DOMAIN_TYPE_TO_S2L_METHOD = {
 }
 
 
-def _l2s_col(col: Col,
-             series: pd.Series,
+def _l2s_col(col_nm: str,
+             dset: DataSet,
              func: str,
-             freq: str,
-             stype: str) -> pd.Series:
+             freq: str) -> pd.Series:
     """
     Convert column from a longer to a shorter period column.
     """
-    # out of caution, make a deep copy.
+    col = dset.get_col(col_nm)
+    # out of caution, make a deep copy of the series
     # todo: determine if this is really necessary
-    series = copy.deepcopy(series)
+    series = copy.deepcopy(dset.data[col_nm])
+    # todo: use the func arg if given one
     func = DOMAIN_TYPE_TO_L2S_METHOD[col.domain_type]
-    return func(series, freq, stype)
+    return func(series, freq, dset.stype)
 
 
 def _s2l_col(col: Col,
