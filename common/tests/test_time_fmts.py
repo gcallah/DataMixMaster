@@ -46,7 +46,7 @@ def test_beg_current_period(mock_now):
     today = dt.date.today()
     mock_now.return_value = dt.datetime(today.year, 6, 1)
     beg_year = dt.datetime(2021, 1, 1)
-    assert tfmt.beg_current_period('Y', 1) == beg_year
+    assert tfmt.beg_period('Y', 1) == beg_year
 
 
 def test_period_conv_factor():

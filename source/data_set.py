@@ -1117,7 +1117,7 @@ def _l2s_div_beg(series: pd.Series, freq: str, stype: str) -> pd.Series:
         new_unit=new_unit,
         new_freq=new_freq
     )
-    beg = tfmt.beg_current_period(tfmt.get_unit(stype), tfmt.get_freq(stype))
+    beg = tfmt.beg_period(tfmt.get_unit(stype), tfmt.get_freq(stype))
     return series[series.index < str(beg)] * pcf
 
 
@@ -1146,9 +1146,20 @@ def _l2s_div_current(series: pd.Series, freq: str, stype: str) -> pd.Series:
         unit=old_unit,
         freq=old_freq,
     )
-    beg = tfmt.beg_current_period(old_unit, old_freq)
+    beg = tfmt.beg_period(old_unit, old_freq)
     series = series[series.index < str(tfmt.now())]
     return series[series.index >= str(beg)] * pcf
+
+
+def _interpolate(series: pd.Series, freq: str, stype: str) -> pd.Series:
+    end = series.index[-1].to_pydatetime()
+    start = tfmt.beg_period(tfmt.get_unit(stype), tfmt.get_freq(stype), end)
+    new_index = pd.date_range(start, end, freq=freq)
+    series = series.reindex(new_index)
+    series.iloc[0] = 0
+    series = series.resample(freq).interpolate('linear')
+    print(f'{series=}')
+    return series
 
 
 # maps domain types to the default method used to transform

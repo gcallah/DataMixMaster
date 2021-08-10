@@ -11,6 +11,8 @@ TYPE_TO_DATE_FORMAT : dict
 """
 import datetime as dt
 
+import typing
+
 SECOND = 'S'
 MINUTE = 'Min'
 HOUR = 'H'
@@ -111,7 +113,7 @@ def pcnt_through_period(unit: str,
     Currently applies only to units "Y", "M" and "D".
     TODO: raise a "Not Implemented" exception when the unit code does not apply
     """
-    secs = (now() - beg_current_period(unit, freq)).total_seconds()
+    secs = (now() - beg_period(unit, freq)).total_seconds()
     return secs / period_seconds(unit, freq)
 
 
@@ -159,22 +161,27 @@ def get_date_fmt(date_code):
     return TYPE_TO_DATE_FORMAT.get(date_code[UNIT_LOC], None)
 
 
-def beg_current_period(unit: str, freq: int) -> dt.datetime:
+def beg_period(
+        unit: str,
+        freq: int,
+        date: typing.Optional[dt.datetime] = None
+) -> dt.datetime:
     """
-    Return the date beginning now's period.
+    Return the date beginning the period that "date" belongs to.
 
     For example, If the period is "1M" and today is Feb 27th 2020, we return
     the date for Feb 1st, 2020
 
     TODO: determine what to do with periods with freq > 1
     """
-    today = now().today()
+    if not date:
+        date = now().today()
     if unit == YEAR:
-        return dt.datetime(today.year, 1, 1)
+        return dt.datetime(date.year, 1, 1)
     if unit == MONTH:
-        return dt.datetime(today.year, today.month, 1)
+        return dt.datetime(date.year, date.month, 1)
     if unit == DAY:
-        return dt.datetime(today.year, today.month, today.day)
+        return dt.datetime(date.year, date.month, date.day)
 
 
 DOW_TO_ISO_CODE = {
