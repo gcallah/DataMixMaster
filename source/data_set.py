@@ -980,10 +980,9 @@ class DataSet(object):
         ], axis=PANDAS_COL_AXIS)
         self.stype = freq
 
-    @staticmethod
-    def _linear(series: pd.Series, freq: str, stype: str) -> pd.Series:
+    def _linear(self, series: pd.Series, freq: str, stype: str) -> pd.Series:
         series = DataSet._reindex(series, freq, stype)
-        series.index -= pd.to_timedelta(series.index.day - 1, unit='d')
+        DataSet._floor_series(self, series, freq)
         series.iloc[0] = 0
         series = series.interpolate('linear')
         return series
@@ -1153,9 +1152,9 @@ class DataSet(object):
             func = self._FLOOR_METHODS[(self.dtype, self.get_time_unit())]
             func(self.data)
 
-    def floor_col(self, col_nm: str):
+    def _floor_series(self, series: pd.Series, freq: str):
         """
-        This changes a dataset's start date to the beginning
+        This changes a DataSet's series's start date to the beginning
         of the new period. This might cause problems!
 
         For instance, the day does not matter for a Monthly dataset.
@@ -1165,9 +1164,9 @@ class DataSet(object):
         date parts. For example, if '2020-01-21' is in the index,
         it will be normalized to `2020-01-01'.
         """
-        if (self.dtype, self.get_time_unit()) in self._FLOOR_METHODS:
-            func = self._FLOOR_METHODS[(self.dtype, self.get_time_unit())]
-            func(self.data[col_nm])
+        if (self.dtype, tfmt.get_unit(freq)) in self._FLOOR_METHODS:
+            func = self._FLOOR_METHODS[(self.dtype, tfmt.get_unit(freq))]
+            func(series)
 
 
 def _cols_from_api_call(api: dict,
