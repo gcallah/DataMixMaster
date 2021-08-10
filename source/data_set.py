@@ -1156,9 +1156,9 @@ def _interpolate(series: pd.Series, freq: str, stype: str) -> pd.Series:
     start = tfmt.beg_period(tfmt.get_unit(stype), tfmt.get_freq(stype), end)
     new_index = pd.date_range(start, end, freq=freq)
     series = series.reindex(new_index)
+    series.index -= pd.to_timedelta(series.index.day - 1, unit='d')
     series.iloc[0] = 0
-    series = series.resample(freq).interpolate('linear')
-    print(f'{series=}')
+    series = series.interpolate('linear')
     return series
 
 
@@ -1166,7 +1166,7 @@ def _interpolate(series: pd.Series, freq: str, stype: str) -> pd.Series:
 # a dataset from a longer time to a shorter one.
 DOMAIN_TYPE_TO_L2S_METHOD = {
     TOTAL: _l2s_div,
-    CUMULATIVE: _fwd_fill,
+    CUMULATIVE: _interpolate,
     None: _fwd_fill
 }
 

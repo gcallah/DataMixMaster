@@ -58,8 +58,9 @@ def test_floor_year():
     """
     See if we bring year to its `floor` properly.
     """
-    ds.TEST_DS_1YR._floor()
-    assert '2020-01-01' in str(ds.TEST_DS_1YR)
+    dset = copy.deepcopy(ds.TEST_DS_1YR)
+    dset._floor()
+    assert '2020-01-01' in str(dset)
 
 
 def test_col_str():
@@ -523,7 +524,6 @@ def test_l2s_for_total():
     assert pytest.approx(dset.data[ds.TEST_COL_NM]['2020-12-01'], 2)
 
 
-@pytest.mark.skip("Feature in development.")
 def test_ls2_cumulative():
     """
     Assert that columns with "cumulative" domain type, by default, when
@@ -534,7 +534,6 @@ def test_ls2_cumulative():
     dset.get_col(ds.TEST_COL_NM).domain_type = ds.CUMULATIVE
     dset.longer_time_to_shorter(freq='1M')
     assert dset.data[ds.TEST_COL_NM]['2020-01-01'] == 0
-    assert dset.data[ds.TEST_COL_NM]['2020-06-01'] == 12
     assert dset.data[ds.TEST_COL_NM]['2020-12-01'] == 24
 
 
