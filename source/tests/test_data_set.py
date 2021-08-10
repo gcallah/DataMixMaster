@@ -542,6 +542,9 @@ def test_ls2_cumulative_2():
     Assert that columns with "cumulative" domain type, by default, when
     transforming from longer time periods to shorter ones, we linearly
     interpolate.
+
+    When there's more than one data point in the original dataset,
+    extrapolate a value for the first data point of the result dataset.
     """
     dset = copy.deepcopy(ds.TEST_DS_2YR)
     dset.get_col(ds.TEST_COL_NM).domain_type = ds.CUMULATIVE

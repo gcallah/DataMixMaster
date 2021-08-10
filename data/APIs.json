@@ -1824,7 +1824,7 @@
     },
     "112":
     {
-        "active": true,
+        "active": false,
         "name": "FRED Total USA Vehicle Sales (in millions of units)",
         "descr": "FRED Total USA Vehicle Sales (in millions of units)",
         "dtype": "time series",
