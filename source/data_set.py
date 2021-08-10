@@ -81,6 +81,7 @@ INT64 = 'int64'
 PANDAS_INT64 = 'Int64'
 VALID_LABELS = ['right', 'left']
 VALID_CLOSED = ['right', 'left']
+LINEAR = 'linear'
 
 # Sampling functions:
 MEAN = 'mean'
@@ -981,10 +982,12 @@ class DataSet(object):
         self.stype = freq
 
     def _linear(self, series: pd.Series, freq: str, stype: str) -> pd.Series:
+        diff = series.iloc[1] - series.iloc[0] if len(series) > 1 else 0
         series = DataSet._reindex(series, freq, stype)
         DataSet._floor_series(self, series, freq)
-        series.iloc[0] = 0
-        series = series.interpolate('linear')
+        series.iloc[0] = diff
+        series = series.interpolate(LINEAR)
+        print(f'{series=}')
         return series
 
     @staticmethod
@@ -1050,7 +1053,7 @@ class DataSet(object):
         """
         end = series.index[-1].to_pydatetime()
         start = tfmt.beg_period(tfmt.get_unit(stype), tfmt.get_freq(stype),
-                                end)
+                                series.index[0].to_pydatetime())
         new_index = pd.date_range(start, end, freq=freq)
         return series.reindex(new_index)
 
@@ -1348,6 +1351,10 @@ TEST_DF1Y = pd.DataFrame(columns=[TEST_COL_NM],
                          data=[24],
                          index=pd.date_range('2020-03-15',
                                              periods=1, freq='1Y', name=DATE))
+TEST_DF2Y = pd.DataFrame(columns=[TEST_COL_NM],
+                         data=[24, 36],
+                         index=pd.date_range('2020-03-15',
+                                             periods=2, freq='1Y', name=DATE))
 TEST_DF_CURRENT_YR = pd.DataFrame(
     columns=[TEST_COL_NM],
     data=[24],
@@ -1402,6 +1409,14 @@ TEST_DS_1YR = DataSet(name="test ds 1 year",
                                 type_='float64',
                                 footnotes=dict())],
                       df=TEST_DF1Y)
+TEST_DS_2YR = DataSet(name="test ds 2 years",
+                      descr="test",
+                      dtype=TIME_SERIES,
+                      stype='1Y',
+                      cols=[Col(name=TEST_COL_NM,
+                                type_='float64',
+                                footnotes=dict())],
+                      df=TEST_DF2Y)
 TEST_DS_CURRENT_YR = DataSet(name="test ds 1 year",
                              descr="test",
                              dtype=TIME_SERIES,
