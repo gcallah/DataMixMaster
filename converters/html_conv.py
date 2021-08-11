@@ -40,7 +40,6 @@ def build_tbody(dset: ds.DataSet):
     """
     txt = ""
     for index, row in dset.iterrows():
-        print(f"{type(index)=}; {index=}")
         if dset.is_time_series():
             index = ds.fmt_date_index(dset, index)
         index = html.escape(str(index))

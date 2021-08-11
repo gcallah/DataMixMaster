@@ -993,7 +993,6 @@ class DataSet(object):
         DataSet._floor_series(self, series, freq)
         series.iloc[0] = diff
         series = series.interpolate(LINEAR)
-        print(f'{series=}')
         return series
 
     @staticmethod
@@ -1449,6 +1448,10 @@ TEST_DS_CURRENT_YR = DataSet(name="test ds 1 year",
                                        type_='float64',
                                        footnotes=dict())],
                              df=TEST_DF_CURRENT_YR)
+
+
+def get_test_dset(dset: DataSet):
+    return copy.deepcopy(dset)
 
 
 def from_csv_file(file_path: typing.Union[str, pathlib.Path]) -> DataSet:
