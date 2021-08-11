@@ -501,6 +501,19 @@ def test_s2l_cumulative():
     assert dset.data[ds.TEST_COL_NM]['2020-01-01'] == 2
 
 
+def test_s2l_pcnt_change():
+    """
+    Assert that columns with "percent change" domain type, by default, when
+    transforming from shorter time periods to longer ones, we correctly
+    aggregate the net percent change over the period.
+    """
+    dset = copy.deepcopy(ds.TEST_DS_PCNT_CHANGE)
+    dset.get_col(ds.TEST_COL_NM).domain_type = ds.PCNT_CHANGE
+    dset.shorter_time_to_longer(freq='1Q')
+    assert pytest.approx(dset.data[ds.TEST_COL_NM]['2020-03-31'], 0.495)
+    assert pytest.approx(dset.data[ds.TEST_COL_NM]['2020-06-30'], 1.680)
+
+
 def test_s2l_week_origin():
     """
     Assert that columns with "total" domain type, by default, sum

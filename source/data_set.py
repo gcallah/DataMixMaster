@@ -8,6 +8,7 @@ get from combining APIs.
 import copy
 import json
 import time
+import functools
 import pathlib
 from datetime import datetime
 from typing import List, Union, Optional
@@ -50,6 +51,7 @@ DROP = 'drop'
 # domain types
 TOTAL = 'total'
 CUMULATIVE = 'cumulative'
+PCNT_CHANGE = 'percent change'
 
 # Col fields
 DOMAIN_TYPE = 'domain_type'
@@ -1216,12 +1218,17 @@ def _cols_from_api_call_deprecated(api: dict,
     ]
 
 
+def _agg_pcnt_change(series: pd.Series):
+    return functools.reduce(lambda x, y: x + y*x, series, 1)
+
+
 # maps domain types to the default method used to transform
 # a dataset from a shorter time to a longer one.
 DOMAIN_TYPE_TO_S2L_METHOD = {
     TOTAL: SUM,
     CUMULATIVE: LAST,
-    None: MEAN
+    PCNT_CHANGE: _agg_pcnt_change,
+    None: MEAN,
 }
 
 
@@ -1347,6 +1354,11 @@ TEST_DF4 = pd.DataFrame(columns=[TEST_COL_NM],
                         data=[1] * 24,
                         index=pd.date_range('2020-01-01',
                                             periods=24, freq='1D', name=DATE))
+TEST_DF_PCNT_CHANGE = pd.DataFrame(
+    columns=[TEST_COL_NM],
+    data=[0.1, 0.5, -0.7, 0.0, 1.1, -0.2],
+    index=pd.date_range('2020-01-01',
+                        periods=6, freq='1M', name=DATE))
 TEST_DF1M = pd.DataFrame(columns=[TEST_COL_NM],
                          data=[24],
                          index=pd.date_range('2020-02-15',
@@ -1381,6 +1393,14 @@ TEST_DS2 = DataSet(name="test ds 2",
                              type_='float64',
                              footnotes=dict())],
                    df=TEST_DF2)
+TEST_DS_PCNT_CHANGE = DataSet(name="test ds pcnt change",
+                              descr="test",
+                              dtype=TIME_SERIES,
+                              stype='1M',
+                              cols=[Col(name=TEST_COL_NM,
+                                        type_='float64',
+                                        footnotes=dict())],
+                              df=TEST_DF_PCNT_CHANGE)
 TEST_DS_MONTHLY = DataSet(name="test ds monthly",
                           descr="test",
                           dtype=TIME_SERIES,
