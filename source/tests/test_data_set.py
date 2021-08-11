@@ -512,8 +512,11 @@ def test_s2l_pcnt_change():
     dset = copy.deepcopy(ds.TEST_DS_PCNT_CHANGE)
     dset.get_col(ds.TEST_COL_NM).domain_type = ds.PCNT_CHANGE
     dset.shorter_time_to_longer(freq='1Q')
-    assert pytest.approx(dset.data[ds.TEST_COL_NM]['2020-03-31'], 0.495)
-    assert pytest.approx(dset.data[ds.TEST_COL_NM]['2020-06-30'], 1.680)
+    assert 0.495 == pytest.approx(dset.data[ds.TEST_COL_NM]['2020-03-31'],
+                                  ABS_ERROR_TOL)
+    assert 1.680 == pytest.approx(
+        dset.data[ds.TEST_COL_NM]['2020-06-30'], ABS_ERROR_TOL
+    )
 
 
 def test_s2l_week_origin():
@@ -535,8 +538,10 @@ def test_l2s_for_total():
     dset = copy.deepcopy(ds.TEST_DS_1YR)
     dset.get_col(ds.TEST_COL_NM).domain_type = ds.TOTAL
     dset.longer_time_to_shorter(freq='1M')
-    assert pytest.approx(dset.data[ds.TEST_COL_NM]['2020-01-01'], 2)
-    assert pytest.approx(dset.data[ds.TEST_COL_NM]['2020-12-01'], 2)
+    assert 2 == pytest.approx(dset.data[ds.TEST_COL_NM]['2020-01-01'],
+                              ABS_ERROR_TOL)
+    assert 2 == pytest.approx(dset.data[ds.TEST_COL_NM]['2020-12-01'],
+                              ABS_ERROR_TOL)
 
 
 def test_ls2_cumulative():
