@@ -17,6 +17,7 @@ import pandas as pd
 import typing
 
 import common.time_fmts as tfmt
+import dataset.discover_key as dkey
 
 from source.api import call, URL
 from source.add_cols import add_cols
@@ -266,7 +267,7 @@ class PKDiscover:
         DataSet's dtype and stype.
         """
         # look at columns with only unique elements
-        cols = [(nm, col) for nm, col in df.items() if self._is_unique(col)]
+        cols = [(nm, col) for nm, col in df.items() if dkey.is_unique(col)]
 
         # for each column measure distance from ideal primary key
         dists = map(lambda col: (col[0], self._distance(col[1])), cols)
@@ -284,17 +285,6 @@ class PKDiscover:
 
         # from that one, return col the column name
         return min_col_dist[0]
-
-    def _is_unique(self,
-                   series: pd.Series):
-        """
-        If we can't determine if a series is unique, we'll just assume that it
-        is.
-        """
-        try:
-            return series.is_unique
-        except TypeError:
-            return True
 
     def _distance(self,
                   series: pd.Series) -> float or None:
@@ -333,19 +323,11 @@ class PKDiscover:
         # from each element of the series subtract the next element
         delta = casted_series.subtract(casted_series.shift(-1))
 
-        n, p = self._parse_period_code()
+        n, p = dkey.parse_period_code(self.stype)
         period = np.timedelta64(n, p)
 
         dists = abs(delta / period) - 1
         return abs(dists.mean())
-
-    def _parse_period_code(self) -> typing.Tuple[int, str]:
-        n = int(self.stype[0])
-        p = self.stype[1].upper()
-        if p == tfmt.QUARTER:
-            n *= 3
-            p = tfmt.END_MONTH
-        return n, p
 
     def _postal_code_dist(self,
                           series: pd.Series) -> float or None:

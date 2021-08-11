@@ -40,6 +40,7 @@ def build_tbody(dset: ds.DataSet):
     """
     txt = ""
     for index, row in dset.iterrows():
+        print(f"{type(index)=}; {index=}")
         if dset.is_time_series():
             index = ds.fmt_date_index(dset, index)
         index = html.escape(str(index))
@@ -51,7 +52,7 @@ def build_tbody(dset: ds.DataSet):
     return tbody(txt)
 
 
-def build_table(dset: ds.DataSet, fnotes):
+def build_table(dset: ds.DataSet, fnotes=None):
     """
     Builds an HTML table.
     """
@@ -81,19 +82,18 @@ def build_fnotes(dset: ds.DataSet, fnotes):
     return fnotes
 
 
-def create_style(css_path):
+def create_style(css_path=None):
     """
     Generate the page's style tag.
     """
     if css_path:
-        page_css = link('',
-                        dest=css_path,
-                        attrs=dict(rel='stylesheet',
-                                   type='text/css'))
+        return link('',
+                    dest=css_path,
+                    attrs=dict(rel='stylesheet',
+                               type='text/css'))
     else:
         path = Path(CSS_DIR) / 'styles.css'
-        page_css = style(path.read_text())
-    return page_css
+        return style(path.read_text())
 
 
 def build_head(head, css_path):
