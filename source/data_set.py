@@ -117,6 +117,11 @@ def is_ascend(order):
     return order.lower() == ASC
 
 
+def fmt_date_index(dset, index):
+    date_format = tfmt.get_date_fmt(dset.stype)
+    return index.strftime(date_format)
+
+
 def get_common_pk_nm(dtype: str, stype: str) -> str:
     """
     Returns the common primary key name for a DataSet of the given type.
@@ -841,6 +846,9 @@ class DataSet(object):
             date_format = tfmt.get_date_fmt(self.stype)
             self.data.index = self.data.index.strftime(date_format)
         return self.data.to_csv()
+
+    def iterrows(self):
+        return self.data.iterrows()
 
     def set_title(self, new_title):
         self.name = new_title

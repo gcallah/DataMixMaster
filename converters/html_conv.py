@@ -6,7 +6,6 @@ import os
 from pathlib import Path
 from typing import List
 
-import common.time_fmts as tfmt
 from common.html_out import (
     par, td, th, tr, link, thead, table, tbody, body, html_doc, page_head,
     metadata, style
@@ -40,10 +39,9 @@ def build_tbody(dset: ds.DataSet):
     Builds HTML table body.
     """
     txt = ""
-    for index, row in dset.data.iterrows():
+    for index, row in dset.iterrows():
         if dset.is_time_series():
-            date_format = tfmt.get_date_fmt(dset.stype)
-            index = index.strftime(date_format)
+            index = ds.fmt_date_index(dset, index)
         index = html.escape(str(index))
         trow = th(index)
         for elem in row:
