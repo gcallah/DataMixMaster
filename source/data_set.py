@@ -567,6 +567,17 @@ class Col(object):
         )
 
 
+class DataSeries(object):
+    """
+    Our wrapper around a pandas (for now) Series.
+    """
+    def __init__(self, series):
+        self.series = series
+
+    def interpolate(self, method=LINEAR):
+        self.series.interpolate(LINEAR)
+
+
 class DataSet(object):
     """This class represents a distinct collection of data.
 
