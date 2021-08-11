@@ -1,4 +1,4 @@
-# Copyright © 2020 API MixMaster LLC. All rights reserved.
+# Copyright 2020 API MixMaster LLC. All rights reserved.
 
 import html
 import os
@@ -17,20 +17,21 @@ import source.data_set as ds
 CSS_DIR = os.getenv("CSS_DIR", default="static/css")
 
 
-def build_thead(dset: ds.DataSet, fnotes):
+def build_thead(dset: ds.DataSet, fnotes=None):
     """
     Builds HTML table head.
+    Include footnotes if present.
     """
-    txt = th('')
+    txt = th('')  # 1 empty TH to start!
     for col in dset.cols:
-        col_nm = html.escape(col.name)
-        fnote = fnotes.get_by_col_nm(col.name)
-        if fnote:
-            fnote_link = link(text=f'[{fnote.num}]',
-                              dest=f'#section{fnote.num}')
-            txt += th(col_nm + ' ' + fnote_link)
-        else:
-            txt += th(col_nm)
+        col_head = html.escape(col.name)
+        if fnotes is not None:
+            fnote = fnotes.get_by_col_nm(col.name)
+            if fnote:
+                fnote_link = link(text=f'[{fnote.num}]',
+                                  dest=f'#section{fnote.num}')
+                col_head += ' ' + fnote_link
+        txt += th(col_head)
     return thead(tr(txt))
 
 
@@ -40,7 +41,7 @@ def build_tbody(dset: ds.DataSet):
     """
     txt = ""
     for index, row in dset.data.iterrows():
-        if dset.dtype == ds.TIME_SERIES:
+        if dset.is_time_series():
             date_format = tfmt.get_date_fmt(dset.stype)
             index = index.strftime(date_format)
         index = html.escape(str(index))

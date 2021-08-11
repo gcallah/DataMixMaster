@@ -695,6 +695,9 @@ class DataSet(object):
         ret = ret and self.order == other.order
         return ret
 
+    def is_time_series(self):
+        return self.dtype == TIME_SERIES
+
     def get_col(self, nm: str):
         """
         Gets a column by name.
