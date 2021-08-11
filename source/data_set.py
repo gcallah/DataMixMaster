@@ -631,6 +631,7 @@ class DataSet(object):
         self._L2S_METHODS = {
             TOTAL: self._l2s_div,
             CUMULATIVE: self._linear,
+            PCNT_CHANGE: self._l2s_div,
             None: self._fwd_fill
         }
 
@@ -1217,8 +1218,18 @@ def _cols_from_api_call_deprecated(api: dict,
     ]
 
 
+AGG_PCNT_CHANGE_INITIAL = 1
+
+
 def _agg_pcnt_change(series: pd.Series):
-    return functools.reduce(lambda x, y: x + y*x, series, 1)
+    """
+    Aggregates the net percent change over a time series.
+    """
+    return functools.reduce(
+        lambda x, y: x + x*y,
+        series,
+        AGG_PCNT_CHANGE_INITIAL
+    )
 
 
 # maps domain types to the default method used to transform

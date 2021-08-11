@@ -36,6 +36,8 @@ NON_EXISTENT_API = "-1"
 COL1 = "col1"
 COL2 = "col2"
 
+ABS_ERROR_TOL = .001
+
 
 def test_pk_by_col_nm():
     assert isinstance(ds.pk_by_col_nm(ds.TEST_COL_NM, ds.TEST_DF1),
@@ -548,6 +550,20 @@ def test_ls2_cumulative():
     dset.longer_time_to_shorter(freq='1M')
     assert dset.data[ds.TEST_COL_NM]['2020-01-01'] == 0
     assert dset.data[ds.TEST_COL_NM]['2020-12-01'] == 24
+
+
+def test_ls2_pcnt_change():
+    """
+    Assert that columns with "percent change" domain type, by default, when
+    transforming from longer time periods to shorter ones, we find a
+    """
+    dset = copy.deepcopy(ds.TEST_DS_PCNT_CHANGE)
+    dset.get_col(ds.TEST_COL_NM).domain_type = ds.PCNT_CHANGE
+    dset.longer_time_to_shorter(freq='1D')
+    assert 0.003 == pytest.approx(dset.data[ds.TEST_COL_NM]['2020-01-01'],
+                                  abs=ABS_ERROR_TOL)
+    assert 0.016 == pytest.approx(dset.data[ds.TEST_COL_NM]['2020-02-01'],
+                                  abs=ABS_ERROR_TOL)
 
 
 def test_ls2_cumulative_2():
