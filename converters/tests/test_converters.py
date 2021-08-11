@@ -10,11 +10,11 @@ def test_json():
     """
     Our JSON return should be a dictionary:
     """
-    assert isinstance(conv.convert(ds.TEST_DS1, conv.JSON), dict)
+    assert isinstance(conv.convert(ds.get_test_dset(ds.TEST_DS1), conv.JSON), dict)
 
 
 def test_csv():
     """
     Our CSV return should be a string:
     """
-    assert isinstance(conv.convert(ds.TEST_DS1, conv.CSV), str)
+    assert isinstance(conv.convert(ds.get_test_dset(ds.TEST_DS1), conv.CSV), str)
