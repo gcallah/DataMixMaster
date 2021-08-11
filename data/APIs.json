@@ -525,6 +525,17 @@
             "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
             "file_type": "json"
         },
+        "cols": {
+            "value": {
+                "rename": "US Nonfinancial Corporate Business Debt (In Billions)"
+            },
+            "realtime_start": {
+                "drop": true
+            },
+            "realtime_end": {
+                "drop": true
+            }
+        },
         "drop_cols": ["realtime_start", "realtime_end"]
     },
     "27":
