@@ -1,4 +1,4 @@
-# Copyright © 2020 API MixMaster LLC. All rights reserved.
+# Copyright 2020 API MixMaster LLC. All rights reserved.
 
 import html
 import os
@@ -6,7 +6,6 @@ import os
 from pathlib import Path
 from typing import List
 
-import common.time_fmts as tfmt
 from common.html_out import (
     par, td, th, tr, link, thead, table, tbody, body, html_doc, page_head,
     metadata, style
@@ -17,20 +16,21 @@ import source.data_set as ds
 CSS_DIR = os.getenv("CSS_DIR", default="static/css")
 
 
-def build_thead(dset: ds.DataSet, fnotes):
+def build_thead(dset: ds.DataSet, fnotes=None):
     """
     Builds HTML table head.
+    Include footnotes if present.
     """
-    txt = th('')
+    txt = th('')  # 1 empty TH to start!
     for col in dset.cols:
-        col_nm = html.escape(col.name)
-        fnote = fnotes.get_by_col_nm(col.name)
-        if fnote:
-            fnote_link = link(text=f'[{fnote.num}]',
-                              dest=f'#section{fnote.num}')
-            txt += th(col_nm + ' ' + fnote_link)
-        else:
-            txt += th(col_nm)
+        col_head = html.escape(col.name)
+        if fnotes is not None:
+            fnote = fnotes.get_by_col_nm(col.name)
+            if fnote:
+                fnote_link = link(text=f'[{fnote.num}]',
+                                  dest=f'#section{fnote.num}')
+                col_head += ' ' + fnote_link
+        txt += th(col_head)
     return thead(tr(txt))
 
 
@@ -39,10 +39,9 @@ def build_tbody(dset: ds.DataSet):
     Builds HTML table body.
     """
     txt = ""
-    for index, row in dset.data.iterrows():
-        if dset.dtype == ds.TIME_SERIES:
-            date_format = tfmt.get_date_fmt(dset.stype)
-            index = index.strftime(date_format)
+    for index, row in dset.iterrows():
+        if dset.is_time_series():
+            index = ds.fmt_date_index(dset, index)
         index = html.escape(str(index))
         trow = th(index)
         for elem in row:
@@ -52,7 +51,7 @@ def build_tbody(dset: ds.DataSet):
     return tbody(txt)
 
 
-def build_table(dset: ds.DataSet, fnotes):
+def build_table(dset: ds.DataSet, fnotes=None):
     """
     Builds an HTML table.
     """
@@ -82,19 +81,18 @@ def build_fnotes(dset: ds.DataSet, fnotes):
     return fnotes
 
 
-def create_style(css_path):
+def create_style(css_path=None):
     """
     Generate the page's style tag.
     """
     if css_path:
-        page_css = link('',
-                        dest=css_path,
-                        attrs=dict(rel='stylesheet',
-                                   type='text/css'))
+        return link('',
+                    dest=css_path,
+                    attrs=dict(rel='stylesheet',
+                               type='text/css'))
     else:
         path = Path(CSS_DIR) / 'styles.css'
-        page_css = style(path.read_text())
-    return page_css
+        return style(path.read_text())
 
 
 def build_head(head, css_path):

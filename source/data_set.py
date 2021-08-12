@@ -8,6 +8,7 @@ get from combining APIs.
 import copy
 import json
 import time
+import functools
 import pathlib
 from datetime import datetime
 from typing import List, Union, Optional
@@ -17,6 +18,7 @@ import pandas as pd
 import typing
 
 import common.time_fmts as tfmt
+import dataset.discover_key as dkey
 
 from source.api import call, URL
 from source.add_cols import add_cols
@@ -49,6 +51,7 @@ DROP = 'drop'
 # domain types
 TOTAL = 'total'
 CUMULATIVE = 'cumulative'
+PCNT_CHANGE = 'percent change'
 
 # Col fields
 DOMAIN_TYPE = 'domain_type'
@@ -81,6 +84,7 @@ INT64 = 'int64'
 PANDAS_INT64 = 'Int64'
 VALID_LABELS = ['right', 'left']
 VALID_CLOSED = ['right', 'left']
+LINEAR = 'linear'
 
 # Sampling functions:
 MEAN = 'mean'
@@ -114,6 +118,11 @@ DEF_KEY_TYPE = DISCOVER
 
 def is_ascend(order):
     return order.lower() == ASC
+
+
+def fmt_date_index(dset, index):
+    date_format = tfmt.get_date_fmt(dset.stype)
+    return index.strftime(date_format)
 
 
 def get_common_pk_nm(dtype: str, stype: str) -> str:
@@ -260,7 +269,7 @@ class PKDiscover:
         DataSet's dtype and stype.
         """
         # look at columns with only unique elements
-        cols = [(nm, col) for nm, col in df.items() if self._is_unique(col)]
+        cols = [(nm, col) for nm, col in df.items() if dkey.is_unique(col)]
 
         # for each column measure distance from ideal primary key
         dists = map(lambda col: (col[0], self._distance(col[1])), cols)
@@ -278,17 +287,6 @@ class PKDiscover:
 
         # from that one, return col the column name
         return min_col_dist[0]
-
-    def _is_unique(self,
-                   series: pd.Series):
-        """
-        If we can't determine if a series is unique, we'll just assume that it
-        is.
-        """
-        try:
-            return series.is_unique
-        except TypeError:
-            return True
 
     def _distance(self,
                   series: pd.Series) -> float or None:
@@ -327,19 +325,11 @@ class PKDiscover:
         # from each element of the series subtract the next element
         delta = casted_series.subtract(casted_series.shift(-1))
 
-        n, p = self._parse_period_code()
+        n, p = dkey.parse_period_code(self.stype)
         period = np.timedelta64(n, p)
 
         dists = abs(delta / period) - 1
         return abs(dists.mean())
-
-    def _parse_period_code(self) -> typing.Tuple[int, str]:
-        n = int(self.stype[0])
-        p = self.stype[1].upper()
-        if p == tfmt.QUARTER:
-            n *= 3
-            p = tfmt.END_MONTH
-        return n, p
 
     def _postal_code_dist(self,
                           series: pd.Series) -> float or None:
@@ -566,6 +556,17 @@ class Col(object):
         )
 
 
+class DataSeries(object):
+    """
+    Our wrapper around a pandas (for now) Series.
+    """
+    def __init__(self, series):
+        self.series = series
+
+    def interpolate(self, method=LINEAR):
+        self.series.interpolate(LINEAR)
+
+
 class DataSet(object):
     """This class represents a distinct collection of data.
 
@@ -622,8 +623,16 @@ class DataSet(object):
         self.data = df.sort_index(ascending=(self.order.lower() == ASC)) \
             if (df is not None) else None
         self._FLOOR_METHODS = {
-            (TIME_SERIES, 'M'): self._floor_month,
-            (TIME_SERIES, 'Y'): self._floor_year
+            (TIME_SERIES, 'M'): DataSet._floor_month,
+            (TIME_SERIES, 'Y'): DataSet._floor_year
+        }
+        # maps domain types to the default method used to transform
+        # a dataset from a longer time to a shorter one.
+        self._L2S_METHODS = {
+            TOTAL: self._l2s_div,
+            CUMULATIVE: self._linear,
+            PCNT_CHANGE: self._l2s_div,
+            None: self._fwd_fill
         }
 
     def __contains__(self, col_nm):
@@ -675,6 +684,9 @@ class DataSet(object):
         ret = ret and self.orientation == other.orientation
         ret = ret and self.order == other.order
         return ret
+
+    def is_time_series(self):
+        return self.dtype == TIME_SERIES
 
     def get_col(self, nm: str):
         """
@@ -820,6 +832,9 @@ class DataSet(object):
             self.data.index = self.data.index.strftime(date_format)
         return self.data.to_csv()
 
+    def iterrows(self):
+        return self.data.iterrows()
+
     def set_title(self, new_title):
         self.name = new_title
         return self
@@ -964,16 +979,116 @@ class DataSet(object):
         Right now, FWD_FILL is our only func!
         """
         self.data = pd.concat([
-            _l2s_col(
-                self.get_col(col_nm),
-                self.data[col_nm],
+            self._l2s_col(
+                col_nm,
                 func,
                 freq,
-                self.stype,
             )
             for col_nm in self.data
         ], axis=PANDAS_COL_AXIS)
         self.stype = freq
+
+    def _linear(self, series: pd.Series, freq: str, stype: str) -> pd.Series:
+        diff = series.iloc[1] - series.iloc[0] if len(series) > 1 else 0
+        series = DataSet._reindex(series, freq, stype)
+        DataSet._floor_series(self, series, freq)
+        series.iloc[0] = diff
+        series = series.interpolate(LINEAR)
+        return series
+
+    @staticmethod
+    def _l2s_div_beg(series: pd.Series, freq: str, stype: str) -> pd.Series:
+        old_unit = tfmt.get_unit(stype)
+        old_freq = tfmt.get_freq(stype)
+        new_unit = tfmt.get_unit(freq)
+        new_freq = tfmt.get_freq(freq)
+        pcf = tfmt.period_conv_factor(
+            old_unit=old_unit,
+            old_freq=old_freq,
+            new_unit=new_unit,
+            new_freq=new_freq
+        )
+        beg = tfmt.beg_period(tfmt.get_unit(stype), tfmt.get_freq(stype))
+        return series[series.index < str(beg)] * pcf
+
+    @staticmethod
+    def _l2s_div_current(series: pd.Series, freq: str,
+                         stype: str) -> pd.Series:
+        """
+        ** DEVELOPMENT IN PROGRESS **
+
+        If we are part-way through a period, evenly divide into shorter
+        component periods up to "now."
+
+        So for example, suppose "now" is August 9th, 2021, and we're
+        transforming a 1Y time series to a 1M. We should not divide year's
+        value into 12 equal portions. Rather, we should divide them into seven
+        equal parts ending in July.
+        """
+        old_unit = tfmt.get_unit(stype)
+        old_freq = tfmt.get_freq(stype)
+        new_unit = tfmt.get_unit(freq)
+        new_freq = tfmt.get_freq(freq)
+        pcf = tfmt.period_conv_factor(
+            old_unit=old_unit,
+            old_freq=old_freq,
+            new_unit=new_unit,
+            new_freq=new_freq
+        ) / tfmt.pcnt_through_period(
+            unit=old_unit,
+            freq=old_freq,
+        )
+        beg = tfmt.beg_period(old_unit, old_freq)
+        series = series[series.index < str(tfmt.now())]
+        return series[series.index >= str(beg)] * pcf
+
+    @staticmethod
+    def _fwd_fill(series: pd.Series, freq: str, stype: str) -> pd.Series:
+        # convert date index to period index in pandas:
+        series = series.to_period(freq=stype)
+        # because we need a period index to do this:
+        series = series.resample(freq).ffill()
+        # convert period index back to date index in pandas:
+        series.index = series.index.to_timestamp()
+        return series
+
+    @staticmethod
+    def _reindex(series: pd.Series, freq: str, stype: str) -> pd.Series:
+        """
+        Reindexes a *series* to the new freq.
+        """
+        end = series.index[-1].to_pydatetime()
+        start = tfmt.beg_period(tfmt.get_unit(stype), tfmt.get_freq(stype),
+                                series.index[0].to_pydatetime())
+        new_index = pd.date_range(start, end, freq=freq)
+        return series.reindex(new_index)
+
+    @staticmethod
+    def _l2s_div(series: pd.Series, freq: str, stype: str) -> pd.Series:
+        """
+        Evenly divide's the longer period's value into the smaller periods.
+        """
+        series = DataSet._fwd_fill(series, freq, stype)
+        return pd.concat(
+            [DataSet._l2s_div_beg(series, freq, stype),
+             DataSet._l2s_div_current(series, freq, stype)],
+            axis=PANDAS_IDX_AXIS
+        )
+
+    def _l2s_col(self,
+                 col_nm: str,
+                 func: str,
+                 freq: str) -> pd.Series:
+        """
+        Convert column from a longer to a shorter period column.
+        """
+        col = self.get_col(col_nm)
+        # out of caution, make a deep copy of the series
+        # todo: determine if this is really necessary
+        series = copy.deepcopy(self.data[col_nm])
+        # todo: use the func arg if given one
+        func = self._L2S_METHODS[col.domain_type]
+        return func(series, freq, self.stype)
 
     def shorter_time_to_longer(self,
                                freq: str,
@@ -1014,19 +1129,21 @@ class DataSet(object):
     def get_time_freq(self):
         return int(self.stype[tfmt.FREQ_LOC])
 
-    def _floor_month(self):
+    @staticmethod
+    def _floor_month(indexable: typing.Union[pd.DataFrame, pd.Series]):
         """
         Adjust index dates back to the first of the month.
         """
-        self.data.index = (self.data.index
-                           - pd.to_timedelta(self.data.index.day - 1,
+        indexable.index = (indexable.index
+                           - pd.to_timedelta(indexable.index.day - 1,
                                              unit='d'))
 
-    def _floor_year(self):
+    @staticmethod
+    def _floor_year(indexable: typing.Union[pd.DataFrame, pd.Series]):
         """
         Adjust index dates back to the first of the year.
         """
-        self.data.index = self.data.index - YEAR_BEGIN_OFFSET
+        indexable.index = indexable.index - YEAR_BEGIN_OFFSET
 
     def _floor(self):
         """
@@ -1041,7 +1158,24 @@ class DataSet(object):
         it will be normalized to `2020-01-01'.
         """
         if (self.dtype, self.get_time_unit()) in self._FLOOR_METHODS:
-            self._FLOOR_METHODS[(self.dtype, self.get_time_unit())]()
+            func = self._FLOOR_METHODS[(self.dtype, self.get_time_unit())]
+            func(self.data)
+
+    def _floor_series(self, series: pd.Series, freq: str):
+        """
+        This changes a DataSet's series's start date to the beginning
+        of the new period. This might cause problems!
+
+        For instance, the day does not matter for a Monthly dataset.
+        But Pandas requires the year, month, and day to be specified.
+        So for ease of joining two DataSets after transformation,
+        we pick the first date we can without changing the important
+        date parts. For example, if '2020-01-21' is in the index,
+        it will be normalized to `2020-01-01'.
+        """
+        if (self.dtype, tfmt.get_unit(freq)) in self._FLOOR_METHODS:
+            func = self._FLOOR_METHODS[(self.dtype, tfmt.get_unit(freq))]
+            func(series)
 
 
 def _cols_from_api_call(api: dict,
@@ -1084,80 +1218,18 @@ def _cols_from_api_call_deprecated(api: dict,
     ]
 
 
-def _fwd_fill(series: pd.Series, freq: str, stype: str) -> pd.Series:
-    # convert date index to period index in pandas:
-    series = series.to_period(freq=stype)
-    # because we need a period index to do this:
-    series = series.resample(freq).ffill()
-    # convert period index back to date index in pandas:
-    series.index = series.index.to_timestamp()
-    return series
+AGG_PCNT_CHANGE_INITIAL = 1
 
 
-def _l2s_div(series: pd.Series, freq: str, stype: str) -> pd.Series:
+def _agg_pcnt_change(series: pd.Series):
     """
-    Evenly divide's the longer period's value into the smaller periods.
+    Aggregates the net percent change over a time series.
     """
-    series = _fwd_fill(series, freq, stype)
-    return pd.concat(
-        [_l2s_div_beg(series, freq, stype),
-         _l2s_div_current(series, freq, stype)],
-        axis=PANDAS_IDX_AXIS
+    return functools.reduce(
+        lambda x, y: x + x*y,
+        series,
+        AGG_PCNT_CHANGE_INITIAL
     )
-
-
-def _l2s_div_beg(series: pd.Series, freq: str, stype: str) -> pd.Series:
-    old_unit = tfmt.get_unit(stype)
-    old_freq = tfmt.get_freq(stype)
-    new_unit = tfmt.get_unit(freq)
-    new_freq = tfmt.get_freq(freq)
-    pcf = tfmt.period_conv_factor(
-        old_unit=old_unit,
-        old_freq=old_freq,
-        new_unit=new_unit,
-        new_freq=new_freq
-    )
-    beg = tfmt.beg_current_period(tfmt.get_unit(stype), tfmt.get_freq(stype))
-    return series[series.index < str(beg)] * pcf
-
-
-def _l2s_div_current(series: pd.Series, freq: str, stype: str) -> pd.Series:
-    """
-    ** DEVELOPMENT IN PROGRESS **
-
-    If we are part-way through a period, evenly divide into shorter component
-    periods up to "now."
-
-    So for example, suppose "now" is August 9th, 2021, and we're transforming
-    a 1Y time series to a 1M. We should not divide year's value into 12 equal
-    portions. Rather, we should divide them into seven equal parts ending in
-    July.
-    """
-    old_unit = tfmt.get_unit(stype)
-    old_freq = tfmt.get_freq(stype)
-    new_unit = tfmt.get_unit(freq)
-    new_freq = tfmt.get_freq(freq)
-    pcf = tfmt.period_conv_factor(
-        old_unit=old_unit,
-        old_freq=old_freq,
-        new_unit=new_unit,
-        new_freq=new_freq
-    ) / tfmt.pcnt_through_period(
-        unit=old_unit,
-        freq=old_freq,
-    )
-    beg = tfmt.beg_current_period(old_unit, old_freq)
-    series = series[series.index < str(tfmt.now())]
-    return series[series.index >= str(beg)] * pcf
-
-
-# maps domain types to the default method used to transform
-# a dataset from a longer time to a shorter one.
-DOMAIN_TYPE_TO_L2S_METHOD = {
-    TOTAL: _l2s_div,
-    CUMULATIVE: _fwd_fill,
-    None: _fwd_fill
-}
 
 
 # maps domain types to the default method used to transform
@@ -1165,23 +1237,9 @@ DOMAIN_TYPE_TO_L2S_METHOD = {
 DOMAIN_TYPE_TO_S2L_METHOD = {
     TOTAL: SUM,
     CUMULATIVE: LAST,
-    None: MEAN
+    PCNT_CHANGE: _agg_pcnt_change,
+    None: MEAN,
 }
-
-
-def _l2s_col(col: Col,
-             series: pd.Series,
-             func: str,
-             freq: str,
-             stype: str) -> pd.Series:
-    """
-    Convert column from a longer to a shorter period column.
-    """
-    # out of caution, make a deep copy.
-    # todo: determine if this is really necessary
-    series = copy.deepcopy(series)
-    func = DOMAIN_TYPE_TO_L2S_METHOD[col.domain_type]
-    return func(series, freq, stype)
 
 
 def _s2l_col(col: Col,
@@ -1306,6 +1364,11 @@ TEST_DF4 = pd.DataFrame(columns=[TEST_COL_NM],
                         data=[1] * 24,
                         index=pd.date_range('2020-01-01',
                                             periods=24, freq='1D', name=DATE))
+TEST_DF_PCNT_CHANGE = pd.DataFrame(
+    columns=[TEST_COL_NM],
+    data=[0.1, 0.5, -0.7, 0.0, 1.1, -0.2],
+    index=pd.date_range('2020-01-01',
+                        periods=6, freq='1M', name=DATE))
 TEST_DF1M = pd.DataFrame(columns=[TEST_COL_NM],
                          data=[24],
                          index=pd.date_range('2020-02-15',
@@ -1314,6 +1377,10 @@ TEST_DF1Y = pd.DataFrame(columns=[TEST_COL_NM],
                          data=[24],
                          index=pd.date_range('2020-03-15',
                                              periods=1, freq='1Y', name=DATE))
+TEST_DF2Y = pd.DataFrame(columns=[TEST_COL_NM],
+                         data=[24, 36],
+                         index=pd.date_range('2020-03-15',
+                                             periods=2, freq='1Y', name=DATE))
 TEST_DF_CURRENT_YR = pd.DataFrame(
     columns=[TEST_COL_NM],
     data=[24],
@@ -1336,6 +1403,14 @@ TEST_DS2 = DataSet(name="test ds 2",
                              type_='float64',
                              footnotes=dict())],
                    df=TEST_DF2)
+TEST_DS_PCNT_CHANGE = DataSet(name="test ds pcnt change",
+                              descr="test",
+                              dtype=TIME_SERIES,
+                              stype='1M',
+                              cols=[Col(name=TEST_COL_NM,
+                                        type_='float64',
+                                        footnotes=dict())],
+                              df=TEST_DF_PCNT_CHANGE)
 TEST_DS_MONTHLY = DataSet(name="test ds monthly",
                           descr="test",
                           dtype=TIME_SERIES,
@@ -1368,6 +1443,14 @@ TEST_DS_1YR = DataSet(name="test ds 1 year",
                                 type_='float64',
                                 footnotes=dict())],
                       df=TEST_DF1Y)
+TEST_DS_2YR = DataSet(name="test ds 2 years",
+                      descr="test",
+                      dtype=TIME_SERIES,
+                      stype='1Y',
+                      cols=[Col(name=TEST_COL_NM,
+                                type_='float64',
+                                footnotes=dict())],
+                      df=TEST_DF2Y)
 TEST_DS_CURRENT_YR = DataSet(name="test ds 1 year",
                              descr="test",
                              dtype=TIME_SERIES,
@@ -1376,6 +1459,10 @@ TEST_DS_CURRENT_YR = DataSet(name="test ds 1 year",
                                        type_='float64',
                                        footnotes=dict())],
                              df=TEST_DF_CURRENT_YR)
+
+
+def get_test_dset(dset: DataSet):
+    return copy.deepcopy(dset)
 
 
 def from_csv_file(file_path: typing.Union[str, pathlib.Path]) -> DataSet:

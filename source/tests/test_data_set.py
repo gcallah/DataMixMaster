@@ -36,6 +36,8 @@ NON_EXISTENT_API = "-1"
 COL1 = "col1"
 COL2 = "col2"
 
+ABS_ERROR_TOL = .001
+
 
 def test_pk_by_col_nm():
     assert isinstance(ds.pk_by_col_nm(ds.TEST_COL_NM, ds.TEST_DF1),
@@ -58,8 +60,9 @@ def test_floor_year():
     """
     See if we bring year to its `floor` properly.
     """
-    ds.TEST_DS_1YR._floor()
-    assert '2020-01-01' in str(ds.TEST_DS_1YR)
+    dset = copy.deepcopy(ds.TEST_DS_1YR)
+    dset._floor()
+    assert '2020-01-01' in str(dset)
 
 
 def test_col_str():
@@ -500,6 +503,22 @@ def test_s2l_cumulative():
     assert dset.data[ds.TEST_COL_NM]['2020-01-01'] == 2
 
 
+def test_s2l_pcnt_change():
+    """
+    Assert that columns with "percent change" domain type, by default, when
+    transforming from shorter time periods to longer ones, we correctly
+    aggregate the net percent change over the period.
+    """
+    dset = copy.deepcopy(ds.TEST_DS_PCNT_CHANGE)
+    dset.get_col(ds.TEST_COL_NM).domain_type = ds.PCNT_CHANGE
+    dset.shorter_time_to_longer(freq='1Q')
+    assert 0.495 == pytest.approx(dset.data[ds.TEST_COL_NM]['2020-03-31'],
+                                  ABS_ERROR_TOL)
+    assert 1.680 == pytest.approx(
+        dset.data[ds.TEST_COL_NM]['2020-06-30'], ABS_ERROR_TOL
+    )
+
+
 def test_s2l_week_origin():
     """
     Assert that columns with "total" domain type, by default, sum
@@ -519,21 +538,54 @@ def test_l2s_for_total():
     dset = copy.deepcopy(ds.TEST_DS_1YR)
     dset.get_col(ds.TEST_COL_NM).domain_type = ds.TOTAL
     dset.longer_time_to_shorter(freq='1M')
-    assert pytest.approx(dset.data[ds.TEST_COL_NM]['2020-01-01'], 2)
-    assert pytest.approx(dset.data[ds.TEST_COL_NM]['2020-12-01'], 2)
+    assert 2 == pytest.approx(dset.data[ds.TEST_COL_NM]['2020-01-01'],
+                              ABS_ERROR_TOL)
+    assert 2 == pytest.approx(dset.data[ds.TEST_COL_NM]['2020-12-01'],
+                              ABS_ERROR_TOL)
 
 
 def test_ls2_cumulative():
     """
     Assert that columns with "cumulative" domain type, by default, when
-    transforming from shorter time periods to longer ones, we pick
-    the last shorter period's value to represent the longer periods value.
+    transforming from longer time periods to shorter ones, we linearly
+    interpolate.
     """
     dset = copy.deepcopy(ds.TEST_DS_1YR)
     dset.get_col(ds.TEST_COL_NM).domain_type = ds.CUMULATIVE
     dset.longer_time_to_shorter(freq='1M')
-    assert dset.data[ds.TEST_COL_NM]['2020-01-01'] == 24
+    assert dset.data[ds.TEST_COL_NM]['2020-01-01'] == 0
     assert dset.data[ds.TEST_COL_NM]['2020-12-01'] == 24
+
+
+def test_ls2_pcnt_change():
+    """
+    Assert that columns with "percent change" domain type, by default, when
+    transforming from longer time periods to shorter ones, we find a
+    """
+    dset = copy.deepcopy(ds.TEST_DS_PCNT_CHANGE)
+    dset.get_col(ds.TEST_COL_NM).domain_type = ds.PCNT_CHANGE
+    dset.longer_time_to_shorter(freq='1D')
+    assert 0.003 == pytest.approx(dset.data[ds.TEST_COL_NM]['2020-01-01'],
+                                  abs=ABS_ERROR_TOL)
+    assert 0.016 == pytest.approx(dset.data[ds.TEST_COL_NM]['2020-02-01'],
+                                  abs=ABS_ERROR_TOL)
+
+
+def test_ls2_cumulative_2():
+    """
+    Assert that columns with "cumulative" domain type, by default, when
+    transforming from longer time periods to shorter ones, we linearly
+    interpolate.
+
+    When there's more than one data point in the original dataset,
+    extrapolate a value for the first data point of the result dataset.
+    """
+    dset = copy.deepcopy(ds.TEST_DS_2YR)
+    dset.get_col(ds.TEST_COL_NM).domain_type = ds.CUMULATIVE
+    dset.longer_time_to_shorter(freq='1M')
+    assert dset.data[ds.TEST_COL_NM]['2020-01-01'] == 12
+    assert dset.data[ds.TEST_COL_NM]['2020-12-01'] == 24
+    assert dset.data[ds.TEST_COL_NM]['2021-12-01'] == 36
 
 
 def test_l2s_for_total_current_year():
