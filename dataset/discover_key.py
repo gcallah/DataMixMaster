@@ -8,6 +8,9 @@ DATE_TIME_PD_TYPE = 'datetime64[ns]'
 
 
 def parse_period_code(stype) -> typing.Tuple[int, str]:
+    """
+    Need to document what this quarter code means.
+    """
     n = int(stype[tfmt.FREQ_LOC])
     p = stype[tfmt.UNIT_LOC].upper()
     if p == tfmt.QUARTER:
