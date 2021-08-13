@@ -4,7 +4,39 @@ import pandas as pd
 
 import common.time_fmts as tfmt
 
+COL_NM_IDX = 0
+SERIES_IDX = 1
+DIST_IDX = 1
 DATE_TIME_PD_TYPE = 'datetime64[ns]'
+
+
+def set_pk(dtype, stype, df: pd.DataFrame) -> pd.DataFrame:
+    """
+    Find and format the DataFrame's primary key.
+    """
+    return df.set_index(find_pk(dtype, stype, df))
+
+
+def find_pk(dtype, stype, df: pd.DataFrame) -> str:
+    """
+    Among columns with unique values, look for the best fit for the
+    DataSet's dtype and stype.
+    """
+    # look at columns with only unique elements
+    cols = [(nm, col) for nm, col in df.items() if is_unique(col)]
+    # for each column measure distance from ideal primary key
+    dists = map(lambda col: (col[COL_NM_IDX],
+                             distance(dtype, stype, col[SERIES_IDX])), cols)
+    # remove null measurements
+    dists = filter(lambda dist: dist[DIST_IDX] is not None, dists)
+    # find the one with minimum distance
+    min_col_dist = min(dists,
+                       default=None,
+                       key=lambda dist: dist[DIST_IDX])
+    if not min_col_dist:
+        raise Exception("Could not find primary key for DataSet.")
+    # from that one, return the column name:
+    return min_col_dist[COL_NM_IDX]
 
 
 def parse_period_code(stype) -> typing.Tuple[int, str]:

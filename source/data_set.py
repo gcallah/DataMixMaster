@@ -171,10 +171,7 @@ def _discover(api: dict, df: pd.DataFrame) -> pd.DataFrame:
     Attempts to find and create a DataFrame's index using heuristics for the
     DataSet's dtype and stype.
     """
-    return PKDiscover(
-        api.get(DTYPE),
-        api.get(STYPE)
-    ).set_pk(df)
+    return dkey.set_pk(api.get(DTYPE), api.get(STYPE), df)
 
 
 def _by_column_name(api: dict, df: pd.DataFrame) -> pd.DataFrame:
@@ -228,65 +225,6 @@ _KEY_TYPE_METHODS = {
     MULTI_COL_DATETIME: [_multi_col_datetime, _format, _sort],
     NO_OP: []
 }
-
-
-class PKDiscover:
-    """
-    The purpose of this class is to find and format a DataSet's primary key.
-
-    The DataSet's data type and sub-type determines how to find and
-    format the primary key. Hence this class must be initialized with that
-    information.
-
-    Parameters
-    ----------
-    dtype : str
-        The DataSet's data type.
-    stype : str
-        The DataSet's sub type.
-    """
-
-    def __init__(self,
-                 dtype: str,
-                 stype: str):
-        self.dtype = dtype
-        self.stype = stype
-
-    def set_pk(self,
-               df: pd.DataFrame) -> pd.DataFrame:
-        """
-        Find and format the DataFrame's primary key.
-        """
-        pk = self._find_pk(df)
-        return df.set_index(pk)
-
-    def _find_pk(self,
-                 df: pd.DataFrame) -> str:
-        """
-        Among columns with unique values, look for the best fit for the
-        DataSet's dtype and stype.
-        """
-        # look at columns with only unique elements
-        cols = [(nm, col) for nm, col in df.items() if dkey.is_unique(col)]
-
-        # for each column measure distance from ideal primary key
-        dists = map(lambda col: (col[0],
-                                 dkey.distance(self.dtype,
-                                               self.stype,
-                                               col[1])),
-                    cols)
-
-        # remove null measurements
-        dists = filter(lambda dist: dist[1] is not None, dists)
-
-        # find the one with minimum distance
-        min_col_dist = min(dists,
-                           default=None,
-                           key=lambda dist: dist[1])
-        if not min_col_dist:
-            raise Exception("Could not find primary key for DataSet.")
-        # from that one, return col the column name
-        return min_col_dist[0]
 
 
 PK_TOKENS = 'pk_tokens'
