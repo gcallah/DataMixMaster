@@ -15,6 +15,7 @@ TEST_RUNS = 20
 BIG_ENOUGH = 2
 
 RAND_CHARS = ['a', 'v', '4', 'y', 'D', '#', '!', '0', 'W', 'A', 'm', '@', '3']
+ABS_ERROR_TOL = 1
 
 
 def test_two_dig_yr_to_4():
@@ -63,9 +64,11 @@ def test_period_conv_factor():
 def test_pcnt_through_period(mock_now):
     today = dt.date.today()
     mock_now.return_value = dt.datetime(today.year, 6, 1)
-    assert pytest.approx(tfmt.pcnt_through_period('Y', 1), 6/12)
+    assert 6/12 == pytest.approx(tfmt.pcnt_through_period('Y', 1),
+                                 ABS_ERROR_TOL)
     mock_now.return_value = dt.datetime(today.year, today.month, 10)
-    assert pytest.approx(tfmt.pcnt_through_period('M', 1), 10/30)
+    assert 10/30 == pytest.approx(tfmt.pcnt_through_period('M', 1),
+                                  ABS_ERROR_TOL)
 
 
 def test_period_seconds():

@@ -36,6 +36,8 @@ NON_EXISTENT_API = "-1"
 COL1 = "col1"
 COL2 = "col2"
 
+ABS_ERROR_TOL = .001
+
 
 def test_pk_by_col_nm():
     assert isinstance(ds.pk_by_col_nm(ds.TEST_COL_NM, ds.TEST_DF1),
@@ -429,6 +431,22 @@ def test_s2l_cumulative():
     assert dset.data[ds.TEST_COL_NM]['2020-01-01'] == 2
 
 
+def test_s2l_pcnt_change():
+    """
+    Assert that columns with "percent change" domain type, by default, when
+    transforming from shorter time periods to longer ones, we correctly
+    aggregate the net percent change over the period.
+    """
+    dset = copy.deepcopy(ds.TEST_DS_PCNT_CHANGE)
+    dset.get_col(ds.TEST_COL_NM).domain_type = ds.PCNT_CHANGE
+    dset.shorter_time_to_longer(freq='1Q')
+    assert 0.495 == pytest.approx(dset.data[ds.TEST_COL_NM]['2020-03-31'],
+                                  ABS_ERROR_TOL)
+    assert 1.680 == pytest.approx(
+        dset.data[ds.TEST_COL_NM]['2020-06-30'], ABS_ERROR_TOL
+    )
+
+
 def test_s2l_week_origin():
     """
     Assert that columns with "total" domain type, by default, sum
@@ -448,8 +466,10 @@ def test_l2s_for_total():
     dset = copy.deepcopy(ds.TEST_DS_1YR)
     dset.get_col(ds.TEST_COL_NM).domain_type = ds.TOTAL
     dset.longer_time_to_shorter(freq='1M')
-    assert pytest.approx(dset.data[ds.TEST_COL_NM]['2020-01-01'], 2)
-    assert pytest.approx(dset.data[ds.TEST_COL_NM]['2020-12-01'], 2)
+    assert 2 == pytest.approx(dset.data[ds.TEST_COL_NM]['2020-01-01'],
+                              ABS_ERROR_TOL)
+    assert 2 == pytest.approx(dset.data[ds.TEST_COL_NM]['2020-12-01'],
+                              ABS_ERROR_TOL)
 
 
 def test_ls2_cumulative():
@@ -463,6 +483,20 @@ def test_ls2_cumulative():
     dset.longer_time_to_shorter(freq='1M')
     assert dset.data[ds.TEST_COL_NM]['2020-01-01'] == 0
     assert dset.data[ds.TEST_COL_NM]['2020-12-01'] == 24
+
+
+def test_ls2_pcnt_change():
+    """
+    Assert that columns with "percent change" domain type, by default, when
+    transforming from longer time periods to shorter ones, we find a
+    """
+    dset = copy.deepcopy(ds.TEST_DS_PCNT_CHANGE)
+    dset.get_col(ds.TEST_COL_NM).domain_type = ds.PCNT_CHANGE
+    dset.longer_time_to_shorter(freq='1D')
+    assert 0.003 == pytest.approx(dset.data[ds.TEST_COL_NM]['2020-01-01'],
+                                  abs=ABS_ERROR_TOL)
+    assert 0.016 == pytest.approx(dset.data[ds.TEST_COL_NM]['2020-02-01'],
+                                  abs=ABS_ERROR_TOL)
 
 
 def test_ls2_cumulative_2():

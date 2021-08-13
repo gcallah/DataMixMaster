@@ -256,6 +256,45 @@ class AQLRowCond(AQLField):
         return newds.select_rows(kwargs[DS], self.value)
 
 
+def _resample_one(dset: ds.DataSet,
+                  col_nm,
+                  freq: str,
+                  origin: str) -> ds.DataSet:
+    """
+    Resample one column.
+    """
+    return newds.resample(
+        newds.select_col(dset.copy(), col_nm),
+        period=freq,
+        origin=origin,
+    )
+
+
+def _resample_all(dset: ds.DataSet,
+                  freq: str,
+                  origin: str) -> ds.DataSet:
+    """
+    Resample all columns.
+    """
+    return join_cols([
+        _resample_one(dset, col_nm, freq, origin)
+        for col_nm in dset.data
+    ])
+
+
+def _type_one(dset: ds.DataSet, col_nm: str) -> ds.DataSet:
+    return DefTypeColTI(
+        name=DEF_COL_TYPE_TI_NM
+    ).exec(**{DS: newds.select_col(dset, col_nm)})
+
+
+def _type_all(dset: ds.DataSet) -> ds.DataSet:
+    return join_cols([
+        _type_one(dset, col_nm)
+        for col_nm in dset.data
+    ])
+
+
 class DefaultColSpecs(AQLObject):
     """
     A default column specification for when one isn't given in the AQL.
@@ -271,48 +310,9 @@ class DefaultColSpecs(AQLObject):
         dset = kwargs[DS].copy()
         if not (freq := kwargs.get(FREQ)):
             return dset
-        dset = self.type_all(dset)
-        return self.resample_all(
+        dset = _type_all(dset)
+        return _resample_all(
             dset, freq, origin=kwargs.get(ORIGIN, DEF_ORIGIN)
-        )
-
-    @staticmethod
-    def type_all(dset: ds.DataSet) -> ds.DataSet:
-        return join_cols([
-            DefaultColSpecs.type_one(dset, col_nm)
-            for col_nm in dset.data
-        ])
-
-    @staticmethod
-    def type_one(dset: ds.DataSet, col_nm: str) -> ds.DataSet:
-        return DefTypeColTI(
-            name=DEF_COL_TYPE_TI_NM
-        ).exec(**{DS: newds.select_col(dset, col_nm)})
-
-    @staticmethod
-    def resample_all(dset: ds.DataSet,
-                     freq: str,
-                     origin: str) -> ds.DataSet:
-        """
-        Resample all columns.
-        """
-        return join_cols([
-            DefaultColSpecs.resample_one(dset, col_nm, freq, origin)
-            for col_nm in dset.data
-        ])
-
-    @staticmethod
-    def resample_one(dset: ds.DataSet,
-                     col_nm,
-                     freq: str,
-                     origin: str) -> ds.DataSet:
-        """
-        Resample one column.
-        """
-        return newds.resample(
-            newds.select_col(dset.copy(), col_nm),
-            period=freq,
-            origin=origin,
         )
 
 
