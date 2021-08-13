@@ -6,7 +6,7 @@ nightly_sfa_build: sfa_data
 
 sfa_data: FORCE
 	cd $(SCRIPTS_DIR); make sfa_data
-	cd $(SFA_DIR); make local
+	cd $(SFA_DIR); make all_local
 
 $(PTML_DIR)/%.ptml: $(MD_DIR)/%.md
 	$(PANDOC) -t html5 <$< >$@
