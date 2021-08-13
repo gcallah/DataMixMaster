@@ -65,6 +65,12 @@ def test_floor_year():
     assert '2020-01-01' in str(dset)
 
 
+def test_floor_quarter():
+    dset = copy.deepcopy(ds.TEST_DS_QUARTER)
+    dset._floor()
+    assert '2020-01-01' in str(dset)
+
+
 def test_col_str():
     footnotes = {DATA_DESCR: DEF_DATA_DESCR}
     col = Col(name=ds.TEST_COL_NM, type_='float64', footnotes=footnotes)
@@ -440,10 +446,10 @@ def test_s2l_pcnt_change():
     dset = copy.deepcopy(ds.TEST_DS_PCNT_CHANGE)
     dset.get_col(ds.TEST_COL_NM).domain_type = ds.PCNT_CHANGE
     dset.shorter_time_to_longer(freq='1Q')
-    assert 0.495 == pytest.approx(dset.data[ds.TEST_COL_NM]['2020-03-31'],
+    assert 0.495 == pytest.approx(dset.data[ds.TEST_COL_NM]['2020-01-01'],
                                   ABS_ERROR_TOL)
     assert 1.680 == pytest.approx(
-        dset.data[ds.TEST_COL_NM]['2020-06-30'], ABS_ERROR_TOL
+        dset.data[ds.TEST_COL_NM]['2020-04-01'], ABS_ERROR_TOL
     )
 
 

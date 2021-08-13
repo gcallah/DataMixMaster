@@ -463,8 +463,8 @@ def test_label_left():
     """
     dset = copy.deepcopy(ds.TEST_DS_MONTHLY)
     dset.shorter_time_to_longer('1Q', label='left')
-    assert '2019-12-31' in str(dset)
-    assert '2020-03-31' in str(dset)
+    assert '2019-10-01' in str(dset)
+    assert '2020-01-01' in str(dset)
 
 
 def test_closed_right():
@@ -473,8 +473,8 @@ def test_closed_right():
     """
     dset = copy.deepcopy(ds.TEST_DS_MONTHLY)
     dset.shorter_time_to_longer('1Q', func=ds.SUM, closed='right')
-    assert '2020-03-31' in str(dset)
-    assert '2020-06-30' in str(dset)
+    assert '2020-01-01' in str(dset)
+    assert '2020-04-01' in str(dset)
 
 
 def test_closed_left():
@@ -483,9 +483,9 @@ def test_closed_left():
     """
     dset = copy.deepcopy(ds.TEST_DS_MONTHLY)
     dset.shorter_time_to_longer('1Q', func=ds.SUM, closed='left')
-    assert '2020-03-31' in str(dset)
-    assert '2020-06-30' in str(dset)
-    assert '2020-09-30' in str(dset)
+    assert '2020-01-01' in str(dset)
+    assert '2020-04-01' in str(dset)
+    assert '2020-07-01' in str(dset)
 
 
 @patch.object(ds.DataSet, 'from_api_call')

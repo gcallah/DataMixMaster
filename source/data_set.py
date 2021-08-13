@@ -579,8 +579,9 @@ class DataSet(object):
         self.data = df.sort_index(ascending=(self.order.lower() == ASC)) \
             if (df is not None) else None
         self._FLOOR_METHODS = {
-            (TIME_SERIES, 'M'): DataSet._floor_month,
-            (TIME_SERIES, 'Y'): DataSet._floor_year
+            (TIME_SERIES, tfmt.MONTH): DataSet._floor_month,
+            (TIME_SERIES, tfmt.YEAR): DataSet._floor_year,
+            (TIME_SERIES, tfmt.QUARTER): DataSet._floor_quarter,
         }
         # maps domain types to the default method used to transform
         # a dataset from a longer time to a shorter one.
@@ -1111,21 +1112,26 @@ class DataSet(object):
     def get_time_freq(self):
         return int(self.stype[tfmt.FREQ_LOC])
 
-    @staticmethod
-    def _floor_month(indexable: typing.Union[pd.DataFrame, pd.Series]):
+    def _floor_month(self):
         """
         Adjust index dates back to the first of the month.
         """
-        indexable.index = (indexable.index
-                           - pd.to_timedelta(indexable.index.day - 1,
+        self.data.index = (self.data.index
+                           - pd.to_timedelta(self.data.index.day - 1,
                                              unit='d'))
 
-    @staticmethod
-    def _floor_year(indexable: typing.Union[pd.DataFrame, pd.Series]):
+    def _floor_year(self):
         """
         Adjust index dates back to the first of the year.
         """
-        indexable.index = indexable.index - YEAR_BEGIN_OFFSET
+        self.data.index = self.data.index - YEAR_BEGIN_OFFSET
+
+    def _floor_quarter(self):
+        """
+        Adjust index dates back to first day of each quarter.
+        """
+        self.data.index = self.data.index.to_period(f'1{tfmt.QUARTER}')
+        self.data.index = self.data.index.to_timestamp()
 
     def _floor(self):
         """
@@ -1141,7 +1147,7 @@ class DataSet(object):
         """
         if (self.dtype, self.get_time_unit()) in self._FLOOR_METHODS:
             func = self._FLOOR_METHODS[(self.dtype, self.get_time_unit())]
-            func(self.data)
+            func(self)
 
 
 def _cols_from_api_call(api: dict,
@@ -1339,6 +1345,10 @@ TEST_DF1M = pd.DataFrame(columns=[TEST_COL_NM],
                          data=[24],
                          index=pd.date_range('2020-02-15',
                                              periods=1, freq='1M', name=DATE))
+TEST_DF1Q = pd.DataFrame(columns=[TEST_COL_NM],
+                         data=[3],
+                         index=pd.date_range('2020-02-15',
+                                             periods=1, freq='1Q', name=DATE))
 TEST_DF1Y = pd.DataFrame(columns=[TEST_COL_NM],
                          data=[24],
                          index=pd.date_range('2020-03-15',
@@ -1401,6 +1411,14 @@ TEST_DS_1MON = DataSet(name="test ds 1 month",
                                  type_='float64',
                                  footnotes=dict())],
                        df=TEST_DF1M)
+TEST_DS_QUARTER = DataSet(name="test ds 1 month",
+                          descr="test",
+                          dtype=TIME_SERIES,
+                          stype='1Q',
+                          cols=[Col(name=TEST_COL_NM,
+                                    type_='float64',
+                                    footnotes=dict())],
+                          df=TEST_DF1Q)
 TEST_DS_1YR = DataSet(name="test ds 1 year",
                       descr="test",
                       dtype=TIME_SERIES,
