@@ -12,7 +12,6 @@ import pathlib
 from datetime import datetime
 from typing import List, Union, Optional
 
-import numpy as np
 import pandas as pd
 import typing
 
@@ -75,7 +74,6 @@ DATE = 'date'
 PANDAS_IDX_AXIS = 0
 PANDAS_COL_AXIS = 1
 YEAR_BEGIN_OFFSET = pd.tseries.offsets.YearBegin(1)
-DATE_TIME_PD_TYPE = 'datetime64[ns]'
 FLOAT64 = 'float64'
 DEF_TYPE = FLOAT64
 INT64 = 'int64'
@@ -275,14 +273,12 @@ class PKDiscover:
         # remove null measurements
         dists = filter(lambda dist: dist[1] is not None, dists)
 
-        # find the one with minimum dist
+        # find the one with minimum distance
         min_col_dist = min(dists,
                            default=None,
                            key=lambda dist: dist[1])
-
         if not min_col_dist:
             raise Exception("Could not find primary key for DataSet.")
-
         # from that one, return col the column name
         return min_col_dist[0]
 
@@ -291,65 +287,13 @@ class PKDiscover:
         """
         """
         if self.dtype == TIME_SERIES:
-            return self._time_series_dist(series)
+            return dkey.time_series_dist(self.stype, series)
         elif self.dtype == GEOGRAPHIC:
-            return self._postal_code_dist(series)
+            return dkey.postal_code_dist(series)
         elif self.dtype == AGE:
             return self._age_dist(series)
         else:
             return None
-
-    def _time_series_dist(self,
-                          series: pd.Series) -> float or None:
-        """
-        Compute closeness to DataSet's period.
-
-        So if the period is "1 year" and the series' values are
-        [2018-01-01, 2019-01-01, 2020-01-01] then we should a number
-        close to 0. (In this case the value may not be exactly 0,
-        because the computation takes account for the fact that "365 days"
-        isn't exactly equal to "1 year.")
-
-        But if the period is "1 year" and the series values are
-        [1990-01-01, 2000-01-01, 2010-01-01], the return value will be
-        near 10.
-        """
-        try:
-            casted_series = series.astype(DATE_TIME_PD_TYPE)
-        except (ValueError, TypeError):
-            # can't convert; therefore column probably isn't the primary key
-            return None
-
-        # from each element of the series subtract the next element
-        delta = casted_series.subtract(casted_series.shift(-1))
-
-        n, p = dkey.parse_period_code(self.stype)
-        period = np.timedelta64(n, p)
-
-        dists = abs(delta / period) - 1
-        return abs(dists.mean())
-
-    def _postal_code_dist(self,
-                          series: pd.Series) -> float or None:
-        """
-        U.S. Postal codes are either five digits or ten digits w/ dash.
-
-        If it matches this criterion, return 0. Else 1.
-        """
-        try:
-            matches_zip_pattern = series.apply(
-                lambda x:
-                x is None
-                or len(x) == 5
-                or (len(x) == 10 and '-' in x)).all()
-
-        except TypeError:  # raised if len(...) does not apply
-            return None
-
-        if matches_zip_pattern:
-            return 0
-
-        return None
 
     def _age_dist(self,
                   series: pd.Series) -> float or None:
