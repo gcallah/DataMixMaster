@@ -30,6 +30,23 @@ def is_unique(series: pd.Series):
         return True
 
 
+def distance(dtype, stype, series: pd.Series) -> float or None:
+    """
+    Determine how "far away" some column is from matching what we want for
+    a key.
+    """
+    # for now a local import! must fix!
+    import source.data_set as ds
+    if dtype == ds.TIME_SERIES:
+        return time_series_dist(stype, series)
+    elif dtype == ds.GEOGRAPHIC:
+        return postal_code_dist(series)
+    elif dtype == ds.AGE:
+        return age_dist(series)
+    else:
+        return None
+
+
 def time_series_dist(stype: str, series: pd.Series) -> float or None:
     """
     MUST REWRITE THIS COMMENT.
@@ -71,3 +88,18 @@ def postal_code_dist(series: pd.Series):
     if is_zip:
         return 0
     return None
+
+
+def age_dist(stype: int, series: pd.Series) -> float or None:
+    """
+    Currently this checks only if the ages are 1 unit apart.
+    """
+    try:
+        int_series = series.astype('int64')
+    except (ValueError, TypeError):
+        # can't convert; therefore column probably isn't the primary key
+        return None
+    # from each element of the series subtract the next element
+    delta = int_series.subtract(int_series.shift(-1))
+    dists = delta - int(stype[tfmt.FREQ_LOC])
+    return dists.mean()

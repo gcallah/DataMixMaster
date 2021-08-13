@@ -270,7 +270,11 @@ class PKDiscover:
         cols = [(nm, col) for nm, col in df.items() if dkey.is_unique(col)]
 
         # for each column measure distance from ideal primary key
-        dists = map(lambda col: (col[0], self._distance(col[1])), cols)
+        dists = map(lambda col: (col[0],
+                                 dkey.distance(self.dtype,
+                                               self.stype,
+                                               col[1])),
+                    cols)
 
         # remove null measurements
         dists = filter(lambda dist: dist[1] is not None, dists)
@@ -283,37 +287,6 @@ class PKDiscover:
             raise Exception("Could not find primary key for DataSet.")
         # from that one, return col the column name
         return min_col_dist[0]
-
-    def _distance(self,
-                  series: pd.Series) -> float or None:
-        """
-        """
-        if self.dtype == TIME_SERIES:
-            return dkey.time_series_dist(self.stype, series)
-        elif self.dtype == GEOGRAPHIC:
-            return dkey.postal_code_dist(series)
-        elif self.dtype == AGE:
-            return self._age_dist(series)
-        else:
-            return None
-
-    def _age_dist(self,
-                  series: pd.Series) -> float or None:
-        """
-        Currently this checks only if the ages are 1 unit apart.
-        """
-        try:
-            casted_series = series.astype('int64')
-        except (ValueError, TypeError):
-            # can't convert; therefore column probably isn't the primary key
-            return None
-
-        # from each element of the series subtract the next element
-        delta = casted_series.subtract(casted_series.shift(-1))
-        n = int(self.stype[0])
-        dists = delta - n
-
-        return dists.mean()
 
 
 PK_TOKENS = 'pk_tokens'
@@ -504,7 +477,7 @@ class DataSeries(object):
     """
     Our wrapper around a pandas (for now) Series.
     """
-    def __init__(self, series):
+    def __init__(self, series: pd.Series):
         self.series = series
         self._FLOOR_METHODS = {
             (TIME_SERIES, 'M'): self._floor_month,
@@ -513,6 +486,9 @@ class DataSeries(object):
 
     def interpolate(self, method=LINEAR):
         self.series.interpolate(LINEAR)
+
+    def is_unique(self):
+        return self.series.is_unique
 
     def floor(self, dtype, freq: str):
         """
