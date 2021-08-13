@@ -3,6 +3,7 @@ export PROJ_DIR = $(KOUKOU_HOME)
 export REQ_DIR = $(PROJ_DIR)
 export AQL_DIR = $(PROJ_DIR)/aql
 export SOURCE_DIR = $(PROJ_DIR)/source
+export DATASET_DIR = $(PROJ_DIR)/dataset
 export USER_AUTH_DIR = $(PROJ_DIR)/user_auth
 export SFA_DIR = $(PROJ_DIR)/sfa
 export CONV_DIR = $(PROJ_DIR)/converters
