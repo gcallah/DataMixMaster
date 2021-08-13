@@ -13,7 +13,6 @@ import pathlib
 from datetime import datetime
 from typing import List, Union, Optional
 
-import numpy as np
 import pandas as pd
 import typing
 
@@ -77,7 +76,6 @@ DATE = 'date'
 PANDAS_IDX_AXIS = 0
 PANDAS_COL_AXIS = 1
 YEAR_BEGIN_OFFSET = pd.tseries.offsets.YearBegin(1)
-DATE_TIME_PD_TYPE = 'datetime64[ns]'
 FLOAT64 = 'float64'
 DEF_TYPE = FLOAT64
 INT64 = 'int64'
@@ -272,104 +270,23 @@ class PKDiscover:
         cols = [(nm, col) for nm, col in df.items() if dkey.is_unique(col)]
 
         # for each column measure distance from ideal primary key
-        dists = map(lambda col: (col[0], self._distance(col[1])), cols)
+        dists = map(lambda col: (col[0],
+                                 dkey.distance(self.dtype,
+                                               self.stype,
+                                               col[1])),
+                    cols)
 
         # remove null measurements
         dists = filter(lambda dist: dist[1] is not None, dists)
 
-        # find the one with minimum dist
+        # find the one with minimum distance
         min_col_dist = min(dists,
                            default=None,
                            key=lambda dist: dist[1])
-
         if not min_col_dist:
             raise Exception("Could not find primary key for DataSet.")
-
         # from that one, return col the column name
         return min_col_dist[0]
-
-    def _distance(self,
-                  series: pd.Series) -> float or None:
-        """
-        """
-        if self.dtype == TIME_SERIES:
-            return self._time_series_dist(series)
-        elif self.dtype == GEOGRAPHIC:
-            return self._postal_code_dist(series)
-        elif self.dtype == AGE:
-            return self._age_dist(series)
-        else:
-            return None
-
-    def _time_series_dist(self,
-                          series: pd.Series) -> float or None:
-        """
-        Compute closeness to DataSet's period.
-
-        So if the period is "1 year" and the series' values are
-        [2018-01-01, 2019-01-01, 2020-01-01] then we should a number
-        close to 0. (In this case the value may not be exactly 0,
-        because the computation takes account for the fact that "365 days"
-        isn't exactly equal to "1 year.")
-
-        But if the period is "1 year" and the series values are
-        [1990-01-01, 2000-01-01, 2010-01-01], the return value will be
-        near 10.
-        """
-        try:
-            casted_series = series.astype(DATE_TIME_PD_TYPE)
-        except (ValueError, TypeError):
-            # can't convert; therefore column probably isn't the primary key
-            return None
-
-        # from each element of the series subtract the next element
-        delta = casted_series.subtract(casted_series.shift(-1))
-
-        n, p = dkey.parse_period_code(self.stype)
-        period = np.timedelta64(n, p)
-
-        dists = abs(delta / period) - 1
-        return abs(dists.mean())
-
-    def _postal_code_dist(self,
-                          series: pd.Series) -> float or None:
-        """
-        U.S. Postal codes are either five digits or ten digits w/ dash.
-
-        If it matches this criterion, return 0. Else 1.
-        """
-        try:
-            matches_zip_pattern = series.apply(
-                lambda x:
-                x is None
-                or len(x) == 5
-                or (len(x) == 10 and '-' in x)).all()
-
-        except TypeError:  # raised if len(...) does not apply
-            return None
-
-        if matches_zip_pattern:
-            return 0
-
-        return None
-
-    def _age_dist(self,
-                  series: pd.Series) -> float or None:
-        """
-        Currently this checks only if the ages are 1 unit apart.
-        """
-        try:
-            casted_series = series.astype('int64')
-        except (ValueError, TypeError):
-            # can't convert; therefore column probably isn't the primary key
-            return None
-
-        # from each element of the series subtract the next element
-        delta = casted_series.subtract(casted_series.shift(-1))
-        n = int(self.stype[0])
-        dists = delta - n
-
-        return dists.mean()
 
 
 PK_TOKENS = 'pk_tokens'
@@ -560,11 +477,50 @@ class DataSeries(object):
     """
     Our wrapper around a pandas (for now) Series.
     """
-    def __init__(self, series):
+    def __init__(self, series: pd.Series):
         self.series = series
+        self._FLOOR_METHODS = {
+            (TIME_SERIES, 'M'): self._floor_month,
+            (TIME_SERIES, 'Y'): self._floor_year
+        }
 
     def interpolate(self, method=LINEAR):
         self.series.interpolate(LINEAR)
+
+    def is_unique(self):
+        return self.series.is_unique
+
+    def floor(self, dtype, freq: str):
+        """
+        This changes a DataSeries's start date to the beginning
+        of the new period. This might cause problems!
+
+        For instance, the day does not matter for a Monthly dataset.
+        But Pandas requires the year, month, and day to be specified.
+        So for ease of joining two DataSets after transformation,
+        we pick the first date we can without changing the important
+        date parts. For example, if '2020-01-21' is in the index,
+        it will be normalized to `2020-01-01'.
+
+        # TODO: add tests
+        """
+        if (dtype, tfmt.get_unit(freq)) in self._FLOOR_METHODS:
+            func = self._FLOOR_METHODS[(dtype, tfmt.get_unit(freq))]
+            func()
+
+    def _floor_month(self):
+        """
+        Adjust index dates back to the first of the month.
+        """
+        self.series.index = (self.series.index
+                             - pd.to_timedelta(self.series.index.day - 1,
+                                               unit='d'))
+
+    def _floor_year(self):
+        """
+        Adjust index dates back to the first of the year.
+        """
+        self.series.index = self.series.index - YEAR_BEGIN_OFFSET
 
 
 class DataSet(object):
@@ -623,8 +579,9 @@ class DataSet(object):
         self.data = df.sort_index(ascending=(self.order.lower() == ASC)) \
             if (df is not None) else None
         self._FLOOR_METHODS = {
-            (TIME_SERIES, 'M'): DataSet._floor_month,
-            (TIME_SERIES, 'Y'): DataSet._floor_year
+            (TIME_SERIES, tfmt.MONTH): DataSet._floor_month,
+            (TIME_SERIES, tfmt.YEAR): DataSet._floor_year,
+            (TIME_SERIES, tfmt.QUARTER): DataSet._floor_quarter,
         }
         # maps domain types to the default method used to transform
         # a dataset from a longer time to a shorter one.
@@ -981,6 +938,7 @@ class DataSet(object):
         self.data = pd.concat([
             self._l2s_col(
                 col_nm,
+                self.dtype,
                 func,
                 freq,
             )
@@ -988,10 +946,16 @@ class DataSet(object):
         ], axis=PANDAS_COL_AXIS)
         self.stype = freq
 
-    def _linear(self, series: pd.Series, freq: str, stype: str) -> pd.Series:
+    def _linear(self,
+                series: pd.Series,
+                dtype: str,
+                freq: str,
+                stype: str) -> pd.Series:
         diff = series.iloc[1] - series.iloc[0] if len(series) > 1 else 0
         series = DataSet._reindex(series, freq, stype)
-        DataSet._floor_series(self, series, freq)
+        dsers = DataSeries(series=series)
+        dsers.floor(dtype, freq)
+        series = dsers.series
         series.iloc[0] = diff
         series = series.interpolate(LINEAR)
         return series
@@ -1043,7 +1007,10 @@ class DataSet(object):
         return series[series.index >= str(beg)] * pcf
 
     @staticmethod
-    def _fwd_fill(series: pd.Series, freq: str, stype: str) -> pd.Series:
+    def _fwd_fill(series: pd.Series,
+                  dtype: str,
+                  freq: str,
+                  stype: str) -> pd.Series:
         # convert date index to period index in pandas:
         series = series.to_period(freq=stype)
         # because we need a period index to do this:
@@ -1064,11 +1031,14 @@ class DataSet(object):
         return series.reindex(new_index)
 
     @staticmethod
-    def _l2s_div(series: pd.Series, freq: str, stype: str) -> pd.Series:
+    def _l2s_div(series: pd.Series,
+                 dtype: str,
+                 freq: str,
+                 stype: str) -> pd.Series:
         """
         Evenly divide's the longer period's value into the smaller periods.
         """
-        series = DataSet._fwd_fill(series, freq, stype)
+        series = DataSet._fwd_fill(series, dtype, freq, stype)
         return pd.concat(
             [DataSet._l2s_div_beg(series, freq, stype),
              DataSet._l2s_div_current(series, freq, stype)],
@@ -1077,10 +1047,23 @@ class DataSet(object):
 
     def _l2s_col(self,
                  col_nm: str,
+                 dtype: str,
                  func: str,
                  freq: str) -> pd.Series:
         """
         Convert column from a longer to a shorter period column.
+
+        Parameters
+        ----------
+        col_nm: str
+            the name of the column we are converting
+        dtype: str
+            the DataSet's dtype
+        func: str
+            the name of the func we wish to use to resample (if none is given
+            we try to apply an appropriate default.)
+        freq: str
+            the desired frequency
         """
         col = self.get_col(col_nm)
         # out of caution, make a deep copy of the series
@@ -1088,7 +1071,7 @@ class DataSet(object):
         series = copy.deepcopy(self.data[col_nm])
         # todo: use the func arg if given one
         func = self._L2S_METHODS[col.domain_type]
-        return func(series, freq, self.stype)
+        return func(series, dtype, freq, self.stype)
 
     def shorter_time_to_longer(self,
                                freq: str,
@@ -1129,21 +1112,26 @@ class DataSet(object):
     def get_time_freq(self):
         return int(self.stype[tfmt.FREQ_LOC])
 
-    @staticmethod
-    def _floor_month(indexable: typing.Union[pd.DataFrame, pd.Series]):
+    def _floor_month(self):
         """
         Adjust index dates back to the first of the month.
         """
-        indexable.index = (indexable.index
-                           - pd.to_timedelta(indexable.index.day - 1,
+        self.data.index = (self.data.index
+                           - pd.to_timedelta(self.data.index.day - 1,
                                              unit='d'))
 
-    @staticmethod
-    def _floor_year(indexable: typing.Union[pd.DataFrame, pd.Series]):
+    def _floor_year(self):
         """
         Adjust index dates back to the first of the year.
         """
-        indexable.index = indexable.index - YEAR_BEGIN_OFFSET
+        self.data.index = self.data.index - YEAR_BEGIN_OFFSET
+
+    def _floor_quarter(self):
+        """
+        Adjust index dates back to first day of each quarter.
+        """
+        self.data.index = self.data.index.to_period(f'1{tfmt.QUARTER}')
+        self.data.index = self.data.index.to_timestamp()
 
     def _floor(self):
         """
@@ -1159,23 +1147,7 @@ class DataSet(object):
         """
         if (self.dtype, self.get_time_unit()) in self._FLOOR_METHODS:
             func = self._FLOOR_METHODS[(self.dtype, self.get_time_unit())]
-            func(self.data)
-
-    def _floor_series(self, series: pd.Series, freq: str):
-        """
-        This changes a DataSet's series's start date to the beginning
-        of the new period. This might cause problems!
-
-        For instance, the day does not matter for a Monthly dataset.
-        But Pandas requires the year, month, and day to be specified.
-        So for ease of joining two DataSets after transformation,
-        we pick the first date we can without changing the important
-        date parts. For example, if '2020-01-21' is in the index,
-        it will be normalized to `2020-01-01'.
-        """
-        if (self.dtype, tfmt.get_unit(freq)) in self._FLOOR_METHODS:
-            func = self._FLOOR_METHODS[(self.dtype, tfmt.get_unit(freq))]
-            func(series)
+            func(self)
 
 
 def _cols_from_api_call(api: dict,
@@ -1373,6 +1345,10 @@ TEST_DF1M = pd.DataFrame(columns=[TEST_COL_NM],
                          data=[24],
                          index=pd.date_range('2020-02-15',
                                              periods=1, freq='1M', name=DATE))
+TEST_DF1Q = pd.DataFrame(columns=[TEST_COL_NM],
+                         data=[3],
+                         index=pd.date_range('2020-02-15',
+                                             periods=1, freq='1Q', name=DATE))
 TEST_DF1Y = pd.DataFrame(columns=[TEST_COL_NM],
                          data=[24],
                          index=pd.date_range('2020-03-15',
@@ -1435,6 +1411,14 @@ TEST_DS_1MON = DataSet(name="test ds 1 month",
                                  type_='float64',
                                  footnotes=dict())],
                        df=TEST_DF1M)
+TEST_DS_QUARTER = DataSet(name="test ds 1 month",
+                          descr="test",
+                          dtype=TIME_SERIES,
+                          stype='1Q',
+                          cols=[Col(name=TEST_COL_NM,
+                                    type_='float64',
+                                    footnotes=dict())],
+                          df=TEST_DF1Q)
 TEST_DS_1YR = DataSet(name="test ds 1 year",
                       descr="test",
                       dtype=TIME_SERIES,
