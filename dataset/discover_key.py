@@ -78,7 +78,7 @@ def time_series_dist(stype: str, series: pd.Series) -> float or None:
 def postal_code_dist(series: pd.Series):
     """
     U.S. Postal codes are either five digits or ten digits w/ dash.
-    If it matches this criterion, return 0.
+    If it matches this criterion, return 0, else None.
     """
     try:
         is_zip = series.apply(lambda x: x is None or len(x) == 5
@@ -92,7 +92,8 @@ def postal_code_dist(series: pd.Series):
 
 def age_dist(stype: int, series: pd.Series) -> float or None:
     """
-    Currently this checks only if the ages are 1 unit apart.
+    This calculates how far the data series is from the ideal age series
+    which has each unit 1 apart.
     """
     try:
         int_series = series.astype('int64')
