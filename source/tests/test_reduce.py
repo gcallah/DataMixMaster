@@ -9,6 +9,7 @@ from exceptions.exceptions import (
     DTypeMismatchError, STypeMismatchError,
     BadQueryError
 )
+import dataset.constants as dsc
 import source.data_set as ds
 from source.data_set import DataSet, Col, SOURCE, DATA_DESCR
 from source.data_set import get_common_pk_nm
@@ -22,11 +23,11 @@ def test_reduce_mismatched_dtypes():
     """
     ds1 = DataSet(name='ds1',
                   descr='ds1',
-                  dtype=ds.TIME_SERIES,
+                  dtype=dsc.TIME_SERIES,
                   stype='1D')
     ds2 = DataSet(name='ds2',
                   descr='ds2',
-                  dtype=ds.GEOGRAPHIC)
+                  dtype=dsc.GEOGRAPHIC)
     with pytest.raises(DTypeMismatchError):
         reduce([ds1, ds2], ['1', '2'], ADD)
 
@@ -39,12 +40,12 @@ def test_reduce_mismatched_stypes():
     ds1 = DataSet(name='ds1',
                   descr='ds1',
                   tag='1',
-                  dtype=ds.TIME_SERIES,
+                  dtype=dsc.TIME_SERIES,
                   stype='1D')
     ds3 = DataSet(name='ds2',
                   descr='ds2',
                   tag='2',
-                  dtype=ds.TIME_SERIES,
+                  dtype=dsc.TIME_SERIES,
                   stype='2D')
     with pytest.raises(STypeMismatchError):
         reduce([ds1, ds3], ['1', '2'], ADD)
@@ -56,7 +57,7 @@ def test_reduce():
     key, and perform a reduce operation on each group
     """
     index = pd.date_range(start='1/1/2020', periods=3, freq='1D')
-    index.name = get_common_pk_nm(ds.TIME_SERIES, '1D')
+    index.name = get_common_pk_nm(dsc.TIME_SERIES, '1D')
     data1 = [[1, 2],
              [1, 2],
              [1, 2]]
@@ -65,7 +66,7 @@ def test_reduce():
         name='ds1',
         descr='ds1',
         tag='1',
-        dtype=ds.TIME_SERIES,
+        dtype=dsc.TIME_SERIES,
         stype='1D',
         cols=[Col(name='a'), Col(name='b')],
         df=pd.DataFrame(data=data1,
@@ -80,7 +81,7 @@ def test_reduce():
         name='ds2',
         descr='ds2',
         tag='2',
-        dtype=ds.TIME_SERIES,
+        dtype=dsc.TIME_SERIES,
         stype='1D',
         cols=[Col(name='a'), Col(name='b')],
         df=pd.DataFrame(data=data2,
@@ -93,7 +94,7 @@ def test_reduce():
     correct_ds = DataSet(
         name='ds1 + ds2',
         descr='ds1 + ds2',
-        dtype=ds.TIME_SERIES,
+        dtype=dsc.TIME_SERIES,
         stype='1D',
         cols=[Col(name='a'), Col(name='b')],
         df=pd.DataFrame(data=[[8.0, 3.0],
