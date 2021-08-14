@@ -162,14 +162,6 @@ def make_pk(api: dict, df: pd.DataFrame) -> pd.DataFrame:
     return df
 
 
-def _discover(api: dict, df: pd.DataFrame) -> pd.DataFrame:
-    """
-    Attempts to find and create a DataFrame's index using heuristics for the
-    DataSet's dtype and stype.
-    """
-    return dkey.set_pk(api.get(DTYPE), api.get(STYPE), df)
-
-
 def _by_column_name(api: dict, df: pd.DataFrame) -> pd.DataFrame:
     return pk_by_col_nm(
         col_nm=api.get('pk_nm'),
@@ -216,7 +208,7 @@ def _sort(_: dict, df: pd.DataFrame):
 
 
 _KEY_TYPE_METHODS = {
-    DISCOVER: [_discover, _format, _sort],
+    DISCOVER: [dkey.discover, _format, _sort],
     BY_COL_NM: [_by_column_name, _format, _sort],
     MULTI_COL_DATETIME: [_multi_col_datetime, _format, _sort],
     NO_OP: []

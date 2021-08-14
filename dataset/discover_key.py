@@ -11,6 +11,14 @@ DIST_IDX = 1
 DATE_TIME_PD_TYPE = 'datetime64[ns]'
 
 
+def discover(metadata: dict, df: pd.DataFrame) -> pd.DataFrame:
+    """
+    Attempts to find and create a DataFrame's index using heuristics for the
+    DataSet's dtype and stype.
+    """
+    return set_pk(metadata.get(dsc.DTYPE), metadata.get(dsc.STYPE), df)
+
+
 def set_pk(dtype, stype, df: pd.DataFrame) -> pd.DataFrame:
     """
     Find and format the DataFrame's primary key.

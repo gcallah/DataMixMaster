@@ -16,6 +16,7 @@ import user_auth
 
 import common.params as prms
 
+import source.data_set as ds
 from exceptions.exceptions import ExceptionWithCodeAndMsg
 from common.log import log_info
 from source.client import get_page
@@ -35,6 +36,9 @@ LOCAL_HOST = '127.0.0.1'
 ENDPOINT_STR = "Available endpoints"
 SOURCE_DIR = os.getenv('SOURCE_DIR', default=Path(__file__).parent.absolute())
 PROJ_DIR = os.getenv('PROJ_DIR', default='')
+
+REQ_API_FLDS = [ds.NAME, ds.DESCR, ds.DTYPE, ds.STYPE, ds.OUR_HDRS,
+                ds.API_RESP_HDRS, ds.COLS, ds.DATA]
 
 signup_fields = app_api.model('SignUp', {
     user_auth.EMAIL: fields.String,
