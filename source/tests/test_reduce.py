@@ -10,9 +10,9 @@ from exceptions.exceptions import (
     BadQueryError
 )
 import dataset.constants as dsc
+import dataset.primary_key as pk
 import source.data_set as ds
 from source.data_set import DataSet, Col, SOURCE, DATA_DESCR
-from source.data_set import get_common_pk_nm
 from source.reduce import reduce, ADD, reduce_cols
 
 
@@ -57,7 +57,7 @@ def test_reduce():
     key, and perform a reduce operation on each group
     """
     index = pd.date_range(start='1/1/2020', periods=3, freq='1D')
-    index.name = get_common_pk_nm(dsc.TIME_SERIES, '1D')
+    index.name = pk.get_common_pk_nm(dsc.TIME_SERIES, '1D')
     data1 = [[1, 2],
              [1, 2],
              [1, 2]]

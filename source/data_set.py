@@ -19,6 +19,7 @@ import typing
 import common.time_fmts as tfmt
 import dataset.constants as dsc
 import dataset.discover_key as dkey
+import dataset.primary_key as pk
 
 from source.api import call, URL
 from source.add_cols import add_cols
@@ -66,8 +67,6 @@ DEF_DS_NAME = 'Data Set'
 DEF_DS_DESCR = 'Default Data Set'
 DEF_ORDER = ASC
 
-DATE = 'date'
-
 # pandas
 PANDAS_IDX_AXIS = 0
 PANDAS_COL_AXIS = 1
@@ -87,20 +86,6 @@ FIRST = 'first'
 SUM = 'sum'
 DEF_ORIGIN = 'start_day'
 
-#  a dict mapping (dtype, stype) to the standard API primary key name
-#   for that dtype and stype
-_TYPE_TO_PRIMARY_KEY = {
-    (dsc.TIME_SERIES, tfmt.DAY): DATE,
-    (dsc.TIME_SERIES, tfmt.WEEK): DATE,
-    (dsc.TIME_SERIES, tfmt.BEG_MONTH): DATE,
-    (dsc.TIME_SERIES, tfmt.END_MONTH): DATE,
-    (dsc.TIME_SERIES, tfmt.QUARTER): DATE,
-    (dsc.TIME_SERIES, tfmt.BEG_YEAR): DATE,
-    (dsc.TIME_SERIES, tfmt.END_YEAR): DATE,
-    (dsc.GEOGRAPHIC, POSTAL_CODE): POSTAL_CODE,
-    (dsc.AGE, tfmt.END_YEAR): dsc.AGE
-}
-
 # constants dealing with keys:
 KEY_TYPE = 'key_type'
 DISCOVER = 1
@@ -119,38 +104,6 @@ def fmt_date_index(dset, index):
     return index.strftime(date_format)
 
 
-def get_common_pk_nm(dtype: str, stype: str) -> str:
-    """
-    Returns the common primary key name for a DataSet of the given type.
-
-    Parameters
-    ----------
-    dtype : str
-        the datatype
-    stype : str
-        the subtype
-
-    Returns
-    -------
-    str
-        The common name of the DataSet's primary key.
-    """
-    if dtype in (dsc.TIME_SERIES, dsc.AGE):
-        return _TYPE_TO_PRIMARY_KEY[(dtype, stype[1:])]
-        # the following doesn't work but why?
-        # return tfmt.get_date_fmt(stype)
-    else:
-        # should make this a call also
-        return _TYPE_TO_PRIMARY_KEY[(dtype, stype)]
-
-
-def pk_by_col_nm(col_nm: str, df: pd.DataFrame):
-    """
-    Set col with col_nm as the DataFrame's index.
-    """
-    return df.set_index(col_nm)
-
-
 def make_pk(metadata: dict, df: pd.DataFrame) -> pd.DataFrame:
     """
     Finds and creates a DataFrame's index from a DataFrame's columns.
@@ -163,10 +116,7 @@ def make_pk(metadata: dict, df: pd.DataFrame) -> pd.DataFrame:
 
 
 def _by_column_name(metadata: dict, df: pd.DataFrame) -> pd.DataFrame:
-    return pk_by_col_nm(
-        col_nm=metadata.get('pk_nm'),
-        df=df
-    )
+    return pk.pk_by_col_nm(col_nm=metadata.get('pk_nm'), df=df)
 
 
 def _multi_col_datetime(metadata: dict, df: pd.DataFrame) -> pd.DataFrame:
@@ -181,8 +131,8 @@ def _format(metadata: dict, df: pd.DataFrame) -> pd.DataFrame:
     We rename the primary key to a common name to easily
     merge DataFrames later on.
     """
-    common_pk_nm = get_common_pk_nm(metadata.get(DTYPE),
-                                    metadata.get(STYPE))
+    common_pk_nm = pk.get_common_pk_nm(metadata.get(DTYPE),
+                                       metadata.get(STYPE))
     df.index = df.index.rename(common_pk_nm)
     _type_index(metadata.get(DTYPE), metadata.get(STYPE), df)
     return df
@@ -1252,45 +1202,53 @@ TEST_RESP_JSON = {
 TEST_DF1 = pd.DataFrame(columns=[TEST_COL_NM],
                         data=[1, 2],
                         index=pd.date_range('2020-01-01',
-                                            periods=2, freq='1M', name=DATE))
+                                            periods=2, freq='1M',
+                                            name=dsc.DATE))
 TEST_DF2 = pd.DataFrame(columns=[TEST_COL_NM],
                         data=[3, 2],
                         index=pd.date_range('2020-01-01',
-                                            periods=2, freq='1M', name=DATE))
+                                            periods=2, freq='1M',
+                                            name=dsc.DATE))
 TEST_DF3 = pd.DataFrame(columns=[TEST_COL_NM],
                         data=[24, 20, 16, 8, 4, 0],
                         index=pd.date_range('2020-01-01',
-                                            periods=6, freq='1M', name=DATE))
+                                            periods=6, freq='1M',
+                                            name=dsc.DATE))
 TEST_DF4 = pd.DataFrame(columns=[TEST_COL_NM],
                         data=[1] * 24,
                         index=pd.date_range('2020-01-01',
-                                            periods=24, freq='1D', name=DATE))
+                                            periods=24, freq='1D',
+                                            name=dsc.DATE))
 TEST_DF_PCNT_CHANGE = pd.DataFrame(
     columns=[TEST_COL_NM],
     data=[0.1, 0.5, -0.7, 0.0, 1.1, -0.2],
     index=pd.date_range('2020-01-01',
-                        periods=6, freq='1M', name=DATE))
+                        periods=6, freq='1M', name=dsc.DATE))
 TEST_DF1M = pd.DataFrame(columns=[TEST_COL_NM],
                          data=[24],
                          index=pd.date_range('2020-02-15',
-                                             periods=1, freq='1M', name=DATE))
+                                             periods=1, freq='1M',
+                                             name=dsc.DATE))
 TEST_DF1Q = pd.DataFrame(columns=[TEST_COL_NM],
                          data=[3],
                          index=pd.date_range('2020-02-15',
-                                             periods=1, freq='1Q', name=DATE))
+                                             periods=1, freq='1Q',
+                                             name=dsc.DATE))
 TEST_DF1Y = pd.DataFrame(columns=[TEST_COL_NM],
                          data=[24],
                          index=pd.date_range('2020-03-15',
-                                             periods=1, freq='1Y', name=DATE))
+                                             periods=1, freq='1Y',
+                                             name=dsc.DATE))
 TEST_DF2Y = pd.DataFrame(columns=[TEST_COL_NM],
                          data=[24, 36],
                          index=pd.date_range('2020-03-15',
-                                             periods=2, freq='1Y', name=DATE))
+                                             periods=2, freq='1Y',
+                                             name=dsc.DATE))
 TEST_DF_CURRENT_YR = pd.DataFrame(
     columns=[TEST_COL_NM],
     data=[24],
     index=pd.date_range(f'{tfmt.now().year}-03-15',
-                        periods=1, freq='1Y', name=DATE))
+                        periods=1, freq='1Y', name=dsc.DATE))
 
 TEST_DS1 = DataSet(name="test dataset 1",
                    descr="test",

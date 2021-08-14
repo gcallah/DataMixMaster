@@ -10,6 +10,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
+import dataset.primary_key as pk
 import dataset.constants as dsc
 import source.data_set as ds
 import aql.parse as prs
@@ -18,7 +19,6 @@ import aql.obj as obj
 from aql.obj import AQLSourceID
 from aql.parse import parse_aql, ID
 from source.data_set import Col, DESC
-from source.data_set import get_common_pk_nm
 from source.response_parser import HORIZONTAL, VERTICAL
 from source.tests.decorators import force_external_calls
 
@@ -37,7 +37,7 @@ def test_default_column_specs_downsample(from_api_call):
     own downsampling function.
     """
     index = pd.date_range(start='2020-01-01', periods=24, freq='1D')
-    index.name = get_common_pk_nm(dsc.TIME_SERIES, '1D')
+    index.name = pk.get_common_pk_nm(dsc.TIME_SERIES, '1D')
     data = {'val': ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11',
                     '12', '13', '14', '15', '16', '17', '18', '19', '20', '21',
                     '22', '23', '24'],
@@ -134,7 +134,7 @@ def test_default_column_specs_upsample(from_api_call):
 @patch.object(ds.DataSet, 'from_api_call')
 def test_reduce(from_api_call):
     index = pd.date_range(start='1/1/2020', periods=3, freq='1M')
-    index.name = get_common_pk_nm(dsc.TIME_SERIES, '1M')
+    index.name = pk.get_common_pk_nm(dsc.TIME_SERIES, '1M')
     data = [[1, 2, 3],
             [11, 22, 33],
             [111, 222, 333]]
@@ -152,7 +152,7 @@ def test_reduce(from_api_call):
         df=df
     )
     index2 = pd.date_range(start='1/1/2020', periods=3, freq='1M')
-    index2.name = get_common_pk_nm(dsc.TIME_SERIES, '1M')
+    index2.name = pk.get_common_pk_nm(dsc.TIME_SERIES, '1M')
     data2 = [[1, 2, 3],
              [11, 22, 33],
              [111, 222, 333]]
@@ -184,7 +184,7 @@ def test_reduce(from_api_call):
     """
     res_ds = parse_aql(yaml_text).exec()
     crt_index = pd.date_range(start='1/1/2020', periods=3, freq='1M')
-    crt_index.name = get_common_pk_nm(dsc.TIME_SERIES, '1M')
+    crt_index.name = pk.get_common_pk_nm(dsc.TIME_SERIES, '1M')
     crt_data = [[2, 4, 6],
                 [22, 44, 66],
                 [222, 444, 666]]
@@ -395,7 +395,7 @@ def test_col_formats(from_api_call):
     Test that the AQL query can format the DataSet's columns.
     """
     index = pd.date_range(start='1/1/2020', periods=3, freq='1D')
-    index.name = get_common_pk_nm(dsc.TIME_SERIES, '1D')
+    index.name = pk.get_common_pk_nm(dsc.TIME_SERIES, '1D')
     data = [[.1, .2, .3],
             [.11, .22, .33],
             [.111, .222, .333]]
@@ -495,7 +495,7 @@ def test_index_shift(from_api_call):
     Test adjusting the index by a timedelta.
     """
     index = pd.date_range(start='1/1/2020', periods=3, freq='1D')
-    index.name = get_common_pk_nm(dsc.TIME_SERIES, '1D')
+    index.name = pk.get_common_pk_nm(dsc.TIME_SERIES, '1D')
     data = [['1', '2', '3'],
             ['11', '22', '33'],
             ['111', '222', '333']]
@@ -540,7 +540,7 @@ def test_row_filter(from_api_call):
     a specified value.
     """
     index = pd.date_range(start='1/1/2020', periods=3, freq='1D')
-    index.name = get_common_pk_nm(dsc.TIME_SERIES, '1D')
+    index.name = pk.get_common_pk_nm(dsc.TIME_SERIES, '1D')
     data = [['1', '2', '3'],
             ['11', '22', '33'],
             ['111', '222', '333']]
@@ -583,7 +583,7 @@ def test_select_columns(from_api_call):
     and exclude the others.
     """
     index = pd.date_range(start='1/1/2020', periods=3, freq='1D')
-    index.name = get_common_pk_nm(dsc.TIME_SERIES, '1D')
+    index.name = pk.get_common_pk_nm(dsc.TIME_SERIES, '1D')
     data = [[1, 2, 3],
             [11, 22, 33],
             [111, 222, 333]]
@@ -628,7 +628,7 @@ def test_filter_by_start_date(from_api_call):
     Test that we can filter out rows earlier than the given start date.
     """
     index = pd.date_range(start='2020-01-01', periods=24, freq='1D')
-    index.name = get_common_pk_nm(dsc.TIME_SERIES, '1D')
+    index.name = pk.get_common_pk_nm(dsc.TIME_SERIES, '1D')
     data = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12,
             13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24]
     col_nms = ['val']
@@ -669,7 +669,7 @@ def test_downsample_origin(from_api_call):
     Test adjusting the origin when downsampling.
     """
     index = pd.date_range(start='2020-01-01', periods=24, freq='1D')
-    index.name = get_common_pk_nm(dsc.TIME_SERIES, '1D')
+    index.name = pk.get_common_pk_nm(dsc.TIME_SERIES, '1D')
     data = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12,
             13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24]
     col_nms = ['val']
@@ -729,7 +729,7 @@ def test_transform_from_monthly_to_yearly(from_api_call):
     df = pd.DataFrame(data=data,
                       index=index,
                       columns=col_nms)
-    df.index.name = get_common_pk_nm(dsc.TIME_SERIES, '1D')
+    df.index.name = pk.get_common_pk_nm(dsc.TIME_SERIES, '1D')
     dset = ds.DataSet(name='test',
                    descr='test transform from monthly to yearly',
                    dtype=dsc.TIME_SERIES,
@@ -841,7 +841,7 @@ def test_join_two(mock_api_call):
                   [3, 4]]
         )
     )
-    ds1.data.index.name = get_common_pk_nm(ds1.dtype, ds1.stype)
+    ds1.data.index.name = pk.get_common_pk_nm(ds1.dtype, ds1.stype)
 
     ds2 = ds.DataSet(
         name='ds2',
@@ -856,7 +856,7 @@ def test_join_two(mock_api_call):
                   ['y', 'z']]
         )
     )
-    ds2.data.index.name = get_common_pk_nm(ds2.dtype, ds2.stype)
+    ds2.data.index.name = pk.get_common_pk_nm(ds2.dtype, ds2.stype)
     mock_api_call.side_effect = [ds1, ds2]
 
     aql_yaml = """

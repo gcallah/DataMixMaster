@@ -11,3 +11,6 @@ STYPE = "stype"
 GEOGRAPHIC = 'geographic'
 AGE = 'age'
 TIME_SERIES = 'time series'
+
+DATE = 'date'
+POSTAL_CODE = 'postal code'
