@@ -151,40 +151,40 @@ def pk_by_col_nm(col_nm: str, df: pd.DataFrame):
     return df.set_index(col_nm)
 
 
-def make_pk(api: dict, df: pd.DataFrame) -> pd.DataFrame:
+def make_pk(metadata: dict, df: pd.DataFrame) -> pd.DataFrame:
     """
     Finds and creates a DataFrame's index from a DataFrame's columns.
     """
-    key_type = api.get(KEY_TYPE, DEF_KEY_TYPE)
+    key_type = metadata.get(KEY_TYPE, DEF_KEY_TYPE)
     ms = _KEY_TYPE_METHODS[key_type]
     for m in ms:
-        df = m(api, df)
+        df = m(metadata, df)
     return df
 
 
-def _by_column_name(api: dict, df: pd.DataFrame) -> pd.DataFrame:
+def _by_column_name(metadata: dict, df: pd.DataFrame) -> pd.DataFrame:
     return pk_by_col_nm(
-        col_nm=api.get('pk_nm'),
+        col_nm=metadata.get('pk_nm'),
         df=df
     )
 
 
-def _multi_col_datetime(api: dict, df: pd.DataFrame) -> pd.DataFrame:
+def _multi_col_datetime(metadata: dict, df: pd.DataFrame) -> pd.DataFrame:
     return multi_col_date(
-        api=api,
+        metadata=metadata,
         df=df
     )
 
 
-def _format(api: dict, df: pd.DataFrame) -> pd.DataFrame:
+def _format(metadata: dict, df: pd.DataFrame) -> pd.DataFrame:
     """
     We rename the primary key to a common name to easily
     merge DataFrames later on.
     """
-    common_pk_nm = get_common_pk_nm(api.get(DTYPE),
-                                    api.get(STYPE))
+    common_pk_nm = get_common_pk_nm(metadata.get(DTYPE),
+                                    metadata.get(STYPE))
     df.index = df.index.rename(common_pk_nm)
-    _type_index(api.get(DTYPE), api.get(STYPE), df)
+    _type_index(metadata.get(DTYPE), metadata.get(STYPE), df)
     return df
 
 
@@ -235,12 +235,12 @@ FMT_DATE_PART = {
 ISO_DATE_FMT = '%Y-%m-%d'
 
 
-def multi_col_date(api: dict, df: pd.DataFrame) -> pd.DataFrame:
+def multi_col_date(metadata: dict, df: pd.DataFrame) -> pd.DataFrame:
     """
     Sets DataFrame index for Time Series DataSets where the index is spread
     over multiple columns.
     """
-    pk_toks = api.get(PK_TOKENS)
+    pk_toks = metadata.get(PK_TOKENS)
     dt = pd.to_datetime(
         _dt_str(df, pk_toks),
         format=ISO_DATE_FMT
@@ -567,6 +567,9 @@ class DataSet(object):
         ret = ret and self.orientation == other.orientation
         ret = ret and self.order == other.order
         return ret
+
+    def set_index(self, new_index: str):
+        return self.data.set_index(new_index)
 
     def is_time_series(self):
         return self.dtype == dsc.TIME_SERIES
