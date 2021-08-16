@@ -38,7 +38,7 @@ CLIENT_REQ = 'client_req'
 
 def handle_fetch_req(request: Request):
     """
-    Handle requests for /fetch_data.
+    Handle requests to fetch data.
     """
     args = _get_args(request)
     env = _get_subproc_env(

@@ -16,6 +16,7 @@ import user_auth
 
 import common.params as prms
 
+import source.data_set as ds
 from exceptions.exceptions import ExceptionWithCodeAndMsg
 from common.log import log_info
 from source.client import get_page
@@ -36,6 +37,9 @@ ENDPOINT_STR = "Available endpoints"
 SOURCE_DIR = os.getenv('SOURCE_DIR', default=Path(__file__).parent.absolute())
 PROJ_DIR = os.getenv('PROJ_DIR', default='')
 
+REQ_API_FLDS = [ds.NAME, ds.DESCR, ds.DTYPE, ds.STYPE, ds.OUR_HDRS,
+                ds.API_RESP_HDRS, ds.COLS, ds.DATA]
+
 signup_fields = app_api.model('SignUp', {
     user_auth.EMAIL: fields.String,
     user_auth.PASSWORD: fields.String,
@@ -49,8 +53,22 @@ login_fields = app_api.model('Login', {
     user_auth.PASSWORD: fields.String
 })
 
+# Endpoint constants
+SIGNUP = '/signup'
+LOGIN = '/login'
+VALID_KEY = '/valid_key'
+ENDPOINTS = '/endpoints'
+APIS = '/APIs'
+FETCH_DATA = '/fetch_data'
+HOME = '/Home'
+HELLO = '/hello'
 
-@app_api.route('/signup')
+# The following is for our tests:
+VALID_ENDPOINTS = [SIGNUP, LOGIN, VALID_KEY, APIS, HOME, ENDPOINTS,
+                   HELLO, FETCH_DATA]
+
+
+@app_api.route(SIGNUP)
 class SignUp(Resource):
     """
     For user signup.
@@ -63,7 +81,7 @@ class SignUp(Resource):
         return signup_req(request)
 
 
-@app_api.route('/login')
+@app_api.route(LOGIN)
 class Login(Resource):
     """
     For user login.
@@ -76,7 +94,7 @@ class Login(Resource):
         return login_req(request)
 
 
-@app_api.route('/valid_key')
+@app_api.route(VALID_KEY)
 class ValidKey(Resource):
     """
     Indicates whether the provided auth key is valid.
@@ -105,7 +123,7 @@ class SFAHome(Resource):
                                           path=path).read_text())
 
 
-@app_api.route('/hello')
+@app_api.route(HELLO)
 class Hello(Resource):
     """
     A simple endpoint to ping and see if the server is running.
@@ -117,7 +135,7 @@ class Hello(Resource):
         return {"message": "Hello, World!"}
 
 
-@app_api.route('/endpoints')
+@app_api.route(ENDPOINTS)
 class Endpoints(Resource):
     """
     This endpoint lists all of our endpoints.
@@ -164,7 +182,7 @@ class Endpoints(Resource):
         return method_dict
 
 
-@app_api.route('/APIs')
+@app_api.route(APIS)
 class APIs(Resource):
     """
     This endpoint lists all available external APIs.
@@ -177,7 +195,7 @@ class APIs(Resource):
         return get_active_APIs()
 
 
-@app_api.route('/fetch_data')
+@app_api.route(FETCH_DATA)
 class FetchData(Resource):
     """
     Fetch and format the data for one or more API keys.
@@ -198,7 +216,7 @@ class FetchData(Resource):
         return handle_fetch_req(request)
 
 
-@app_api.route('/Home')
+@app_api.route(HOME)
 class Home(Resource):
     """
     This gets us our home page.

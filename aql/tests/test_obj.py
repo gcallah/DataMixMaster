@@ -1,4 +1,4 @@
-# Copyright © 2021 API MixMaster LLC. All rights reserved.
+# Copyright 2021 API MixMaster LLC. All rights reserved.
 import copy
 import os
 import pathlib
@@ -10,6 +10,8 @@ import numpy as np
 import pandas as pd
 import pytest
 
+import dataset.primary_key as pk
+import dataset.constants as dsc
 import source.data_set as ds
 import aql.parse as prs
 import aql.obj as obj
@@ -17,7 +19,6 @@ import aql.obj as obj
 from aql.obj import AQLSourceID
 from aql.parse import parse_aql, ID
 from source.data_set import Col, DESC
-from source.data_set import get_common_pk_nm
 from source.response_parser import HORIZONTAL, VERTICAL
 from source.tests.decorators import force_external_calls
 
@@ -36,7 +37,7 @@ def test_default_column_specs_downsample(from_api_call):
     own downsampling function.
     """
     index = pd.date_range(start='2020-01-01', periods=24, freq='1D')
-    index.name = get_common_pk_nm(ds.TIME_SERIES, '1D')
+    index.name = pk.get_common_pk_nm(dsc.TIME_SERIES, '1D')
     data = {'val': ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11',
                     '12', '13', '14', '15', '16', '17', '18', '19', '20', '21',
                     '22', '23', '24'],
@@ -45,7 +46,7 @@ def test_default_column_specs_downsample(from_api_call):
                       index=index)
     dset = ds.DataSet(name='test',
                    descr='test transform from monthly to yearly',
-                   dtype=ds.TIME_SERIES,
+                   dtype=dsc.TIME_SERIES,
                    stype='1D',
                    cols=[Col(col_nm) for col_nm in data],
                    df=df)
@@ -104,7 +105,7 @@ def test_default_column_specs_upsample(from_api_call):
                       columns=col_nms)
     dset = ds.DataSet(name='test',
                    descr='test transform from yearly to monthly',
-                   dtype=ds.TIME_SERIES,
+                   dtype=dsc.TIME_SERIES,
                    stype='1Y',
                    cols=cols,
                    df=df)
@@ -133,7 +134,7 @@ def test_default_column_specs_upsample(from_api_call):
 @patch.object(ds.DataSet, 'from_api_call')
 def test_reduce(from_api_call):
     index = pd.date_range(start='1/1/2020', periods=3, freq='1M')
-    index.name = get_common_pk_nm(ds.TIME_SERIES, '1M')
+    index.name = pk.get_common_pk_nm(dsc.TIME_SERIES, '1M')
     data = [[1, 2, 3],
             [11, 22, 33],
             [111, 222, 333]]
@@ -145,13 +146,13 @@ def test_reduce(from_api_call):
         name="test ds",
         descr="test ds",
         tag="987654321",
-        dtype=ds.TIME_SERIES,
+        dtype=dsc.TIME_SERIES,
         stype="1M",
         cols=[Col(name='a'), Col(name='b'), Col(name='c')],
         df=df
     )
     index2 = pd.date_range(start='1/1/2020', periods=3, freq='1M')
-    index2.name = get_common_pk_nm(ds.TIME_SERIES, '1M')
+    index2.name = pk.get_common_pk_nm(dsc.TIME_SERIES, '1M')
     data2 = [[1, 2, 3],
              [11, 22, 33],
              [111, 222, 333]]
@@ -163,7 +164,7 @@ def test_reduce(from_api_call):
         name="test ds",
         descr="test ds",
         tag="123456789",
-        dtype=ds.TIME_SERIES,
+        dtype=dsc.TIME_SERIES,
         stype="1M",
         cols=[Col(name='a'), Col(name='b'), Col(name='c')],
         df=df2
@@ -183,7 +184,7 @@ def test_reduce(from_api_call):
     """
     res_ds = parse_aql(yaml_text).exec()
     crt_index = pd.date_range(start='1/1/2020', periods=3, freq='1M')
-    crt_index.name = get_common_pk_nm(ds.TIME_SERIES, '1M')
+    crt_index.name = pk.get_common_pk_nm(dsc.TIME_SERIES, '1M')
     crt_data = [[2, 4, 6],
                 [22, 44, 66],
                 [222, 444, 666]]
@@ -195,7 +196,7 @@ def test_reduce(from_api_call):
         name="test ds + test ds",
         descr="test ds + test ds",
         tag="987654321",
-        dtype=ds.TIME_SERIES,
+        dtype=dsc.TIME_SERIES,
         stype="1M",
         cols=[Col(name='a'), Col(name='b'), Col(name='c')],
         df=crt_df
@@ -219,7 +220,7 @@ def test_reorient(from_api_call):
                       columns=col_nms)
     dset = ds.DataSet(name="test ds",
                       descr="test ds",
-                      dtype=ds.TIME_SERIES,
+                      dtype=dsc.TIME_SERIES,
                       stype="1M",
                       df=df,
                       orientation=HORIZONTAL,
@@ -282,7 +283,7 @@ def test_remove_nan_rows(from_api_call):
                       columns=col_nms)
     dset = ds.DataSet(name="test ds",
                       descr="test ds",
-                      dtype=ds.TIME_SERIES,
+                      dtype=dsc.TIME_SERIES,
                       stype="1M",
                       df=df,
                       cols=[Col(name=nm) for nm in col_nms],
@@ -315,7 +316,7 @@ def test_rename_dataset(from_api_call):
                       columns=col_nms)
     dset = ds.DataSet(name="my name shouldn't end up being this",
                       descr="test ds",
-                      dtype=ds.TIME_SERIES,
+                      dtype=dsc.TIME_SERIES,
                       stype="1M",
                       df=df,
                       cols=[Col(name=nm) for nm in col_nms],
@@ -356,7 +357,7 @@ def test_transform_from_yearly_to_monthly(from_api_call):
                       columns=col_nms)
     dset = ds.DataSet(name='test',
                       descr='test transform from yearly to monthly',
-                      dtype=ds.TIME_SERIES,
+                      dtype=dsc.TIME_SERIES,
                       stype='1Y',
                       cols=cols,
                       df=df)
@@ -394,7 +395,7 @@ def test_col_formats(from_api_call):
     Test that the AQL query can format the DataSet's columns.
     """
     index = pd.date_range(start='1/1/2020', periods=3, freq='1D')
-    index.name = get_common_pk_nm(ds.TIME_SERIES, '1D')
+    index.name = pk.get_common_pk_nm(dsc.TIME_SERIES, '1D')
     data = [[.1, .2, .3],
             [.11, .22, .33],
             [.111, .222, .333]]
@@ -405,7 +406,7 @@ def test_col_formats(from_api_call):
     cols = [Col(name=col_nm) for col_nm in col_nms]
     dset = ds.DataSet(name="test ds",
                       descr="test ds",
-                      dtype=ds.TIME_SERIES,
+                      dtype=dsc.TIME_SERIES,
                       stype="1M",
                       cols=cols,
                       df=df
@@ -494,7 +495,7 @@ def test_index_shift(from_api_call):
     Test adjusting the index by a timedelta.
     """
     index = pd.date_range(start='1/1/2020', periods=3, freq='1D')
-    index.name = get_common_pk_nm(ds.TIME_SERIES, '1D')
+    index.name = pk.get_common_pk_nm(dsc.TIME_SERIES, '1D')
     data = [['1', '2', '3'],
             ['11', '22', '33'],
             ['111', '222', '333']]
@@ -509,7 +510,7 @@ def test_index_shift(from_api_call):
     ]
     dset = ds.DataSet(name='test',
                       descr='test transform from monthly to yearly',
-                      dtype=ds.TIME_SERIES,
+                      dtype=dsc.TIME_SERIES,
                       stype='1D',
                       cols=cols,
                       df=df)
@@ -539,7 +540,7 @@ def test_row_filter(from_api_call):
     a specified value.
     """
     index = pd.date_range(start='1/1/2020', periods=3, freq='1D')
-    index.name = get_common_pk_nm(ds.TIME_SERIES, '1D')
+    index.name = pk.get_common_pk_nm(dsc.TIME_SERIES, '1D')
     data = [['1', '2', '3'],
             ['11', '22', '33'],
             ['111', '222', '333']]
@@ -554,7 +555,7 @@ def test_row_filter(from_api_call):
     ]
     dset = ds.DataSet(name='test',
                       descr='test transform from monthly to yearly',
-                      dtype=ds.TIME_SERIES,
+                      dtype=dsc.TIME_SERIES,
                       stype='1D',
                       cols=cols,
                       df=df)
@@ -575,60 +576,6 @@ def test_row_filter(from_api_call):
     assert dset.data.equals(correct_df)
 
 
-# It doesn't work for DataSets with more than one column since moving to AQL
-# executable. This is because we type each column separately then rejoin them.
-# A typed column will lose an entry with untypeable data, but it will come
-# back when joined to other columns in the DataSet have an entry for that date.
-@pytest.mark.skip("This behavior needs reconsideration.")
-@patch.object(ds.DataSet, 'from_api_call')
-def test_rows_with_uncastable_data(from_api_call):
-    """
-    Test that rows with data that can't be cast to the requested type are
-    removed from the result DataSet.
-    """
-    index = pd.date_range(start='1/1/2020', periods=3, freq='1D')
-    index.name = get_common_pk_nm(ds.TIME_SERIES, '1D')
-    data = [['1', '2', '3'],
-            ['11', '.', '33'],
-            ['111', '222', '333']]
-    col_nms = ['a', 'b', 'c']
-    df = pd.DataFrame(data=data,
-                      index=index,
-                      columns=col_nms)
-    cols = [
-        Col(name='a'),
-        Col(name='b'),
-        Col(name='c')
-    ]
-    dset = ds.DataSet(name='test',
-                      descr='test transform from monthly to yearly',
-                      dtype=ds.TIME_SERIES,
-                      stype='1D',
-                      cols=cols,
-                      df=df)
-    from_api_call.return_value = dset
-    yaml_text = f"""
-    queries:
-      - id: 987654321
-        cols:
-          - name: a
-            type: float64
-          - name: b
-            type: int64
-    """
-    dset = parse_aql(yaml_text).exec()
-    correct_index = pd.DatetimeIndex(['1/1/2020', '1/3/2020'])
-    correct_data = [[1.0, 2],
-                    [111.0, 222]]
-    correct_col_nms = ['a', 'b']
-    correct_df = pd.DataFrame(data=correct_data,
-                              index=correct_index,
-                              columns=correct_col_nms)
-    print(f'{dset.data=}')
-    print(f'{correct_df=}')
-    assert dset.data.equals(correct_df)
-
-
 @patch.object(ds.DataSet, 'from_api_call')
 def test_select_columns(from_api_call):
     """
@@ -636,7 +583,7 @@ def test_select_columns(from_api_call):
     and exclude the others.
     """
     index = pd.date_range(start='1/1/2020', periods=3, freq='1D')
-    index.name = get_common_pk_nm(ds.TIME_SERIES, '1D')
+    index.name = pk.get_common_pk_nm(dsc.TIME_SERIES, '1D')
     data = [[1, 2, 3],
             [11, 22, 33],
             [111, 222, 333]]
@@ -651,7 +598,7 @@ def test_select_columns(from_api_call):
     ]
     dset = ds.DataSet(name='test',
                       descr='test transform from monthly to yearly',
-                      dtype=ds.TIME_SERIES,
+                      dtype=dsc.TIME_SERIES,
                       stype='1D',
                       cols=cols,
                       df=df)
@@ -681,7 +628,7 @@ def test_filter_by_start_date(from_api_call):
     Test that we can filter out rows earlier than the given start date.
     """
     index = pd.date_range(start='2020-01-01', periods=24, freq='1D')
-    index.name = get_common_pk_nm(ds.TIME_SERIES, '1D')
+    index.name = pk.get_common_pk_nm(dsc.TIME_SERIES, '1D')
     data = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12,
             13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24]
     col_nms = ['val']
@@ -693,7 +640,7 @@ def test_filter_by_start_date(from_api_call):
     ]
     dset = ds.DataSet(name='test',
                       descr='test transform from monthly to yearly',
-                      dtype=ds.TIME_SERIES,
+                      dtype=dsc.TIME_SERIES,
                       stype='1D',
                       cols=cols,
                       df=df)
@@ -722,7 +669,7 @@ def test_downsample_origin(from_api_call):
     Test adjusting the origin when downsampling.
     """
     index = pd.date_range(start='2020-01-01', periods=24, freq='1D')
-    index.name = get_common_pk_nm(ds.TIME_SERIES, '1D')
+    index.name = pk.get_common_pk_nm(dsc.TIME_SERIES, '1D')
     data = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12,
             13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24]
     col_nms = ['val']
@@ -734,7 +681,7 @@ def test_downsample_origin(from_api_call):
     ]
     dset = ds.DataSet(name='test',
                  descr='test transform from monthly to yearly',
-                 dtype=ds.TIME_SERIES,
+                 dtype=dsc.TIME_SERIES,
                  stype='1D',
                  cols=cols,
                  df=df)
@@ -782,10 +729,10 @@ def test_transform_from_monthly_to_yearly(from_api_call):
     df = pd.DataFrame(data=data,
                       index=index,
                       columns=col_nms)
-    df.index.name = get_common_pk_nm(ds.TIME_SERIES, '1D')
+    df.index.name = pk.get_common_pk_nm(dsc.TIME_SERIES, '1D')
     dset = ds.DataSet(name='test',
                    descr='test transform from monthly to yearly',
-                   dtype=ds.TIME_SERIES,
+                   dtype=dsc.TIME_SERIES,
                    stype='1D',
                    cols=cols,
                    df=df)
@@ -884,7 +831,7 @@ def test_join_two(mock_api_call):
     ds1 = ds.DataSet(
         name='ds1',
         descr='ds1',
-        dtype=ds.TIME_SERIES,
+        dtype=dsc.TIME_SERIES,
         stype='1YS',
         cols=[Col(name='a'), Col(name='b')],
         df=pd.DataFrame(
@@ -894,12 +841,12 @@ def test_join_two(mock_api_call):
                   [3, 4]]
         )
     )
-    ds1.data.index.name = get_common_pk_nm(ds1.dtype, ds1.stype)
+    ds1.data.index.name = pk.get_common_pk_nm(ds1.dtype, ds1.stype)
 
     ds2 = ds.DataSet(
         name='ds2',
         descr='ds2',
-        dtype=ds.TIME_SERIES,
+        dtype=dsc.TIME_SERIES,
         stype='1YS',
         cols=[Col(name='c'), Col(name='d')],
         df=pd.DataFrame(
@@ -909,7 +856,7 @@ def test_join_two(mock_api_call):
                   ['y', 'z']]
         )
     )
-    ds2.data.index.name = get_common_pk_nm(ds2.dtype, ds2.stype)
+    ds2.data.index.name = pk.get_common_pk_nm(ds2.dtype, ds2.stype)
     mock_api_call.side_effect = [ds1, ds2]
 
     aql_yaml = """
@@ -925,7 +872,7 @@ def test_join_two(mock_api_call):
     correct_ds = ds.DataSet(
         name='ds1 + ds2',
         descr='ds1 + ds2',
-        dtype=ds.TIME_SERIES,
+        dtype=dsc.TIME_SERIES,
         stype='1YS',
         cols=[Col(name='a'), Col(name='b'), Col(name='c'), Col(name='d')],
         df=pd.DataFrame(

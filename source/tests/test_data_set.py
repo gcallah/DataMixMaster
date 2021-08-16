@@ -14,6 +14,8 @@ import numpy as np
 import pytest
 
 import common.time_fmts as tfmt
+import dataset.constants as dsc
+import dataset.primary_key as pk
 import source.data_set as ds
 
 # don't know why we need to do:
@@ -40,7 +42,7 @@ ABS_ERROR_TOL = .001
 
 
 def test_pk_by_col_nm():
-    assert isinstance(ds.pk_by_col_nm(ds.TEST_COL_NM, ds.TEST_DF1),
+    assert isinstance(pk.pk_by_col_nm(ds.TEST_COL_NM, ds.TEST_DF1),
                       pd.DataFrame)
 
 
@@ -48,7 +50,7 @@ def test_get_common_pk_nm():
     """
     WEEK needs a number before it to be a valid stype.
     """
-    assert isinstance(ds.get_common_pk_nm(ds.TIME_SERIES, f"1{tfmt.WEEK}"), str)
+    assert isinstance(pk.get_common_pk_nm(dsc.TIME_SERIES, f"1{tfmt.WEEK}"), str)
 
 
 def test_floor_month():
@@ -118,7 +120,7 @@ def test_len_w_data():
     """
     Test len method works when the DataSet has data.
     """
-    common_pk_nm = ds.get_common_pk_nm(ds.TIME_SERIES, '1D')
+    common_pk_nm = pk.get_common_pk_nm(dsc.TIME_SERIES, '1D')
 
     index = pd.date_range(start='1/1/2020',
                           periods=3,
@@ -133,7 +135,7 @@ def test_len_w_data():
 
     ds1 = DataSet(name='test',
                   descr='test ds that starts on jan 1st 2020',
-                  dtype=ds.TIME_SERIES,
+                  dtype=dsc.TIME_SERIES,
                   stype='1D',
                   df=df1)
 
@@ -172,7 +174,7 @@ def test_user_supplied_column(call):
         ADD_COLS: {
             "metal": "gold"
         },
-        DTYPE: ds.TIME_SERIES,
+        DTYPE: dsc.TIME_SERIES,
         STYPE: '1MS',
         COL_HDR_PATH: ['observations'],
         COL_HDR_KIND: KEY,
@@ -205,7 +207,7 @@ def test_weekly_json(call):
     Test getting a quarterly time series json response.
     """
     api = {
-        DTYPE: ds.TIME_SERIES,
+        DTYPE: dsc.TIME_SERIES,
         STYPE: f'1{tfmt.WEEK}',
         COL_HDR_PATH: ['observations'],
         COL_HDR_KIND: KEY,
@@ -242,7 +244,7 @@ def test_quarterly_json(call):
     Test getting a quarterly time series json response.
     """
     api = {
-        DTYPE: ds.TIME_SERIES,
+        DTYPE: dsc.TIME_SERIES,
         STYPE: f'1{tfmt.QUARTER}',
         COL_HDR_PATH: ['observations'],
         COL_HDR_KIND: KEY,
@@ -279,7 +281,7 @@ def test_drop_cols(call):
     """
     api = {
         DROP_COLS: ['realtime_start', 'realtime_end', 'not-a-col-in-the-data'],
-        DTYPE: ds.TIME_SERIES,
+        DTYPE: dsc.TIME_SERIES,
         STYPE: '1MS',
         COL_HDR_PATH: ['observations'],
         COL_HDR_KIND: KEY,
@@ -320,7 +322,7 @@ def test_rename_cols(call):
             COL1: 'new name 1',
             COL2: 'new name 2'
         },
-        DTYPE: ds.TIME_SERIES,
+        DTYPE: dsc.TIME_SERIES,
         STYPE: '1M',
         COL_HDR_PATH: ['observations'],
         COL_HDR_KIND: KEY,
@@ -355,7 +357,7 @@ def test_data_set_copy():
         name='test',
         descr='test descr',
         tag='tag',
-        dtype=ds.TIME_SERIES,
+        dtype=dsc.TIME_SERIES,
         stype='1D',
         our_hdrs=dict(hdr='val'),
         api_resp_hdrs=dict(resp_code='things went well!'),
@@ -557,7 +559,7 @@ def test_reading_cols_from_apis_db(call):
                 ds.DROP: True
             }
         },
-        DTYPE: ds.TIME_SERIES,
+        DTYPE: dsc.TIME_SERIES,
         STYPE: '1M',
         COL_HDR_PATH: ['observations'],
         COL_HDR_KIND: KEY,

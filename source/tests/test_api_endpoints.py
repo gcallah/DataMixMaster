@@ -6,6 +6,7 @@ This file contains the tests for our app's endpoints.
 from http.client import OK, NOT_FOUND, FORBIDDEN
 
 import source.data_set as ds
+import source.api_endpoints as endp
 from source.api import get_api
 from source.api_endpoints import ENDPOINT_STR
 from source.client import (
@@ -21,7 +22,7 @@ def test_hello(client):
     """
     See if Hello works.
     """
-    resp_json = client.get('/hello').get_json()
+    resp_json = client.get(endp.HELLO).get_json()
     assert isinstance(resp_json['message'], str)
 
 
@@ -29,10 +30,9 @@ def test_endpoints(client):
     """
     Test that we can call the "endpoints" endpoint.
     """
-    resp = client.get('/endpoints')
+    resp = client.get(endp.ENDPOINTS)
     resp_json = resp.get_json()
-    endpoints = ['/APIs', '/Home', '/endpoints', '/hello', '/fetch_data']
-    for ep in endpoints:
+    for ep in endp.VALID_ENDPOINTS:
         assert ep in resp_json[ENDPOINT_STR]
 
 
@@ -40,7 +40,7 @@ def test_home(client):
     """
     Check that home returns an html page.
     """
-    result = client.get('/Home')
+    result = client.get(endp.HOME)
     assert result.status_code == OK
 
 
@@ -48,7 +48,7 @@ def test_apis_list(client):
     """
     We should give the client only active APIs.
     """
-    resp = client.get('/APIs')
+    resp = client.get(endp.APIS)
     resp_json = resp.get_json()
     for api in resp_json.values():
         assert api['active']
@@ -58,7 +58,7 @@ def test_api_not_found(client):
     """
     Check if user selected API that doesn't exist raises a 404 Error.
     """
-    result = client.get(f'/fetch_data?{API_IDS}={NON_EXISTENT_API}')
+    result = client.get(f'{endp.FETCH_DATA}?{API_IDS}={NON_EXISTENT_API}')
     assert result.status_code == NOT_FOUND
 
 
@@ -66,7 +66,7 @@ def test_call_inactive_api(client):
     """
     We should refuse to call apis marked as inactive in our DB.
     """
-    result = client.get(f'/fetch_data?{API_IDS}=2')
+    result = client.get(f'{endp.FETCH_DATA}?{API_IDS}=2')
     assert result.status_code == FORBIDDEN
 
 
@@ -74,16 +74,13 @@ def test_api_fields(client):
     """
     Check if required fields are returned for an API.
     """
-    fields = [ds.NAME, ds.DESCR, ds.DTYPE,
-              ds.STYPE, ds.OUR_HDRS, ds.API_RESP_HDRS,
-              ds.COLS, ds.DATA]
     col_fields = [
         ds.NAME, ds.COL_TYPE, ds.FOOTNOTES
     ]
     # set up mock response for api request
-    resp = client.get(f'/fetch_data?{API_IDS}=0')
+    resp = client.get(f'{endp.FETCH_DATA}?{API_IDS}=0')
     resp_json = resp.get_json()
-    for field in fields:
+    for field in endp.REQ_API_FLDS:
         assert field in resp_json
     for col_json in resp_json[ds.COLS]:
         for field in col_fields:
@@ -96,7 +93,7 @@ def test_default_title(client):
     to the API's name.
     """
     api = get_api('15')
-    resp = client.get(f'/fetch_data?{API_IDS}=15')
+    resp = client.get(f'{endp.FETCH_DATA}?{API_IDS}=15')
     resp_json = resp.json
     assert resp_json[ds.NAME] == api[ds.NAME]
 
@@ -106,7 +103,7 @@ def test_change_api_ds_title(client):
     Check if client can change the DataSet's title.
     """
     new_title = "new_title"
-    resp = client.get(f'/fetch_data?{API_IDS}=0&title={new_title}')
+    resp = client.get(f'{endp.FETCH_DATA}?{API_IDS}=0&title={new_title}')
     resp_json = resp.get_json()
     assert resp_json[ds.NAME] == new_title
 
@@ -115,7 +112,7 @@ def test_fetch_get_api_ids(client):
     """
     Test that we can fetch from a single api from GET /fetch_data
     """
-    resp = client.get(f'/fetch_data?{API_IDS}=0')
+    resp = client.get(f'{endp.FETCH_DATA}?{API_IDS}=0')
     assert resp.status_code == OK
 
 
@@ -124,7 +121,7 @@ def test_simple_join_get_w_yaml(client):
     Test that we can request a simple join of two endpoints via GET with
     a yaml join spec file provided.
     """
-    resp = client.get(f'/fetch_data?{API_IDS}=15,16&spec=simple.yaml')
+    resp = client.get(f'{endp.FETCH_DATA}?{API_IDS}=15,16&spec=simple.yaml')
     assert resp.status_code == OK
 
 
@@ -133,7 +130,7 @@ def test_simple_join_get_no_yaml(client):
     Test that we can request a simple join of two endpoints via GET with
     no yaml join spec file provided.
     """
-    resp = client.get(f'/fetch_data?{API_IDS}=15,16')
+    resp = client.get(f'{endp.FETCH_DATA}?{API_IDS}=15,16')
     assert resp.status_code == OK
 
 
@@ -142,18 +139,18 @@ def test_change_joined_ds_title(client):
     Check if required fields are returned for an API.
     """
     new_title = "new_title"
-    resp = client.get(f'/fetch_data?{API_IDS}=15,16&title={new_title}')
+    resp = client.get(f'{endp.FETCH_DATA}?{API_IDS}=15,16&title={new_title}')
     resp_json = resp.get_json()
     assert resp_json[ds.NAME] == new_title
 
 
 def test_csv_fetch(client):
-    resp = client.get(f'/fetch_data?{API_IDS}=15&fmt=csv')
+    resp = client.get(f'{endp.FETCH_DATA}?{API_IDS}=15&fmt=csv')
     assert resp.status_code == OK
 
 
 def test_html_fetch(client):
-    resp = client.get(f'/fetch_data?{API_IDS}=15&fmt=html')
+    resp = client.get(f'{endp.FETCH_DATA}?{API_IDS}=15&fmt=html')
     assert resp.status_code == OK
 
 

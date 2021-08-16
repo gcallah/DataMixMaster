@@ -3,11 +3,20 @@ import numpy as np
 import pandas as pd
 
 import common.time_fmts as tfmt
+import dataset.constants as dsc
 
 COL_NM_IDX = 0
 SERIES_IDX = 1
 DIST_IDX = 1
 DATE_TIME_PD_TYPE = 'datetime64[ns]'
+
+
+def discover(metadata: dict, df: pd.DataFrame) -> pd.DataFrame:
+    """
+    Attempts to find and create a DataFrame's index using heuristics for the
+    DataSet's dtype and stype.
+    """
+    return set_pk(metadata.get(dsc.DTYPE), metadata.get(dsc.STYPE), df)
 
 
 def set_pk(dtype, stype, df: pd.DataFrame) -> pd.DataFrame:
@@ -67,13 +76,11 @@ def distance(dtype, stype, series: pd.Series) -> float or None:
     Determine how "far away" some column is from matching what we want for
     a key.
     """
-    # for now a local import! must fix!
-    import source.data_set as ds
-    if dtype == ds.TIME_SERIES:
+    if dtype == dsc.TIME_SERIES:
         return time_series_dist(stype, series)
-    elif dtype == ds.GEOGRAPHIC:
+    elif dtype == dsc.GEOGRAPHIC:
         return postal_code_dist(series)
-    elif dtype == ds.AGE:
+    elif dtype == dsc.AGE:
         return age_dist(series)
     else:
         return None
