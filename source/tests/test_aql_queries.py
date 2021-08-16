@@ -1,4 +1,4 @@
-# Copyright © 2020 API MixMaster LLC. All rights reserved.
+# Copyright 2020 API MixMaster LLC. All rights reserved.
 
 """
 Test that calling our stored AQL queries don't raise errors.
@@ -8,6 +8,7 @@ import warnings
 from http.client import OK
 from pathlib import Path
 
+import source.api_endpoints as endp
 from source.tests.decorators import force_external_calls
 
 AQL_DIR = os.getenv('AQL_DIR', default='../queries')
@@ -17,7 +18,7 @@ AQL_DIR = os.getenv('AQL_DIR', default='../queries')
 def test_queries(client):
     fs = Path(AQL_DIR).glob('*.yaml')
     for f in fs:
-        resp = client.get(f'/fetch_data?spec_file_nm={f.name}')
+        resp = client.get(f'{endp.FETCH_DATA}?spec_file_nm={f.name}')
         if resp.status_code != OK:
             warnings.warn(f"AQL query (file nm = {f.name}) failed: "
                           f"{resp.data}")
