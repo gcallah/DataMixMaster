@@ -11,9 +11,10 @@ from aql.parse import (
     ORIGIN, SORT
 )
 from exceptions.exceptions import FileNotFoundErrorWithMsg
+import source.data_set as ds
 import common.params as prms
 import common.utils as utl
-from source.proc_req import _get_query_str, STRIP_NAN, DEF_SORT
+from source.proc_req import _get_query_str, STRIP_NAN
 
 PROC_REQ = f"{utl.get_home_dir()}/{utl.get_proc_req_dir()}/proc_req.py"
 
@@ -69,7 +70,7 @@ def test_query_str_from_client_req():
         api_ids=['1', '2'],
         client_req=True,
         freq='1D',
-        sort=DEF_SORT
+        sort=ds.ASC
     )
     assert yaml.load(query_str) == {
         BEFORE_QUERIES: {
@@ -77,5 +78,5 @@ def test_query_str_from_client_req():
         },
         QUERIES: [{ID: '1'}, {ID: '2'}],
         POST_JOIN: {FILTER: STRIP_NAN,
-                    SORT: DEF_SORT}
+                    SORT: ds.ASC}
     }

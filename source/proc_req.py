@@ -30,8 +30,6 @@ AQL_DIR = os.getenv("AQL_DIR", default="../queries")
 DEF_NOT_IMPL_MSG = "This join is not yet implemented."
 SPEC_STR = 'SPEC_STR'
 
-DEF_SORT = ds.DESC
-
 
 def main():
     try:
@@ -65,7 +63,7 @@ def _fetch_ds() -> ds.DataSet:
         client_req=sutl.is_true(prms.get_prop(CLIENT_REQ)),
         freq=prms.get_prop(FREQ),
         origin=prms.get_prop(ORIGIN),
-        sort=prms.get_prop(SORT, DEF_SORT)
+        sort=prms.get_prop(SORT)
     )
     lg.log_debug(f"In sub-process; {query_str=}")
     prog = parse_aql(query_str, **prms.to_dict(props))
@@ -123,7 +121,9 @@ def _make_query_str(
         aql_dct[BEFORE_QUERIES][ORIGIN] = origin
     aql_dct[QUERIES] = [{ID: id_} for id_ in api_ids]
     if client_req:
-        aql_dct[POST_JOIN] = {FILTER: STRIP_NAN, SORT: sort}
+        aql_dct[POST_JOIN] = {FILTER: STRIP_NAN}
+        if sort:
+            aql_dct[POST_JOIN][SORT] = sort
     return yaml.dump(aql_dct)
 
 
