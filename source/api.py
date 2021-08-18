@@ -45,8 +45,8 @@ MOCK_RESP_DATA = {"observations": [
             ]}
 
 # disallows inactive APIs from being called
-NO_INACT_APIS_STR = 'NO_INACT_APIS'
-NO_INACT_APIS = is_true(os.getenv(NO_INACT_APIS_STR, 'True'))
+USE_INACT_APIS_STR = 'USE_INACT_APIS'
+USE_INACT_APIS = is_true(os.getenv(USE_INACT_APIS_STR, 'False'))
 
 
 def call(api_id: Union[str, int]) -> Tuple[dict, Response]:
@@ -109,7 +109,7 @@ def _validate_API(api: dict, api_id: str):
     """
     if not api:
         raise APINotFoundError(f"No API found with id = {api_id}.")
-    if NO_INACT_APIS and not api[ACTIVE]:
+    if not USE_INACT_APIS and not api[ACTIVE]:
         raise InactiveAPIError(f"API (id = {api_id}) is not active.")
 
 
