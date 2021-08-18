@@ -15,20 +15,22 @@ import common.params as prms
 
 from aql.parse import (
     parse_aql, QUERIES, BEFORE_QUERIES, FREQ, ID, POST_JOIN,
-    FILTER, ORIGIN
+    FILTER, ORIGIN, SORT
 )
 import aql.implemented as impl
 from exceptions.exceptions import (
     ExceptionWithCodeAndMsg,
     FileNotFoundErrorWithMsg  # noqa
 )
-from source.data_set import DataSet
+import source.data_set as ds
 from source.req_handler import CLIENT_REQ, SUB_PROC_RESP_SEP
 
 STRIP_NAN = 'strip_nan'
 AQL_DIR = os.getenv("AQL_DIR", default="../queries")
 DEF_NOT_IMPL_MSG = "This join is not yet implemented."
 SPEC_STR = 'SPEC_STR'
+
+DEF_SORT = ds.DESC
 
 
 def main():
@@ -51,7 +53,7 @@ def print_response(http_code, payload):
     print(f'{http_code}{SUB_PROC_RESP_SEP}{payload}')
 
 
-def _fetch_ds() -> DataSet:
+def _fetch_ds() -> ds.DataSet:
     props = prms.create_props('props',
                               contents=prms.dict2params(os.environ))
     api_ids = prms.get_prop(prms.API_IDS)
@@ -62,7 +64,8 @@ def _fetch_ds() -> DataSet:
         spec_str=prms.get_prop(SPEC_STR),
         client_req=sutl.is_true(prms.get_prop(CLIENT_REQ)),
         freq=prms.get_prop(FREQ),
-        origin=prms.get_prop(ORIGIN)
+        origin=prms.get_prop(ORIGIN),
+        sort=prms.get_prop(SORT, DEF_SORT)
     )
     lg.log_debug(f"In sub-process; {query_str=}")
     prog = parse_aql(query_str, **prms.to_dict(props))
@@ -81,16 +84,17 @@ def _get_query_str(
         spec_str: Optional[str] = None,
         client_req: Optional[bool] = False,
         freq: Optional[str] = None,
-        origin: Optional[str] = None
+        origin: Optional[str] = None,
+        sort: Optional[str] = None,
 ) -> str:
     if spec_str:
         return spec_str
     elif spec_file_nm:
         return _get_from_file(spec_file_nm)
     elif api_ids:
-        return _make_query_str(api_ids, client_req, freq, origin)
+        return _make_query_str(api_ids, client_req, freq, origin, sort)
     elif api_id:
-        return _make_query_str([api_id], client_req, freq, origin)
+        return _make_query_str([api_id], client_req, freq, origin, sort)
 
 
 def _get_from_file(file_nm):
@@ -110,6 +114,7 @@ def _make_query_str(
         client_req: Optional[bool] = None,
         freq: Optional[str] = None,
         origin: Optional[str] = None,
+        sort: Optional[str] = None,
 ):
     aql_dct = {}
     if freq:
@@ -118,7 +123,7 @@ def _make_query_str(
         aql_dct[BEFORE_QUERIES][ORIGIN] = origin
     aql_dct[QUERIES] = [{ID: id_} for id_ in api_ids]
     if client_req:
-        aql_dct[POST_JOIN] = {FILTER: STRIP_NAN}
+        aql_dct[POST_JOIN] = {FILTER: STRIP_NAN, SORT: sort}
     return yaml.dump(aql_dct)
 
 

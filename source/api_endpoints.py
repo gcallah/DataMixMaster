@@ -20,7 +20,7 @@ import source.data_set as ds
 from exceptions.exceptions import ExceptionWithCodeAndMsg
 from common.log import log_info
 from source.client import get_page
-from source.req_handler import handle_fetch_req
+import source.req_handler as rh
 from source.api_db import get_active_APIs
 from user_auth.req_handler import signup_req, login_req, valid_key_req
 
@@ -208,12 +208,13 @@ class FetchData(Resource):
                          'title': 'The title of the resulting DataSet',
                          'freq': 'The desired result frequency of the result '
                                  'dataset.',
-                         'origin': 'A date the data should pass through.'})
+                         rh.ORIGIN: 'A date the data should pass through.',
+                         rh.SORT: "The index's sort order."})
     def get(self):
         """
         Fetch and format the data for one or more API keys.
         """
-        return handle_fetch_req(request)
+        return rh.handle_fetch_req(request)
 
 
 @app_api.route(HOME)
