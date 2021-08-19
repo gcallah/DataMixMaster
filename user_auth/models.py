@@ -52,6 +52,15 @@ class User(Base):
             session.expunge(self)
         return self
 
+    def incr_login(self):
+        """
+        Increments login count by one.
+
+        TODO: concurrency safety
+        """
+        self.num_logins += 1
+        self.save()
+
     @classmethod
     def get(cls,
             email: Optional[str] = None,

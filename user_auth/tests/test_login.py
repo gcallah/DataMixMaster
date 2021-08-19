@@ -5,6 +5,8 @@ Tests login.py
 import pytest
 
 import werkzeug.exceptions as wz
+
+import user_auth.tests.helpers as thlp
 from exceptions.exceptions import NoSuchUser
 from user_auth.login import login
 from user_auth.models import User
@@ -17,9 +19,8 @@ def test_login_success(tables):
     Test that a successful login returns the user's auth key.
     """
     email = gen_email()
-    pw = 'password'
-    signup(email=email, pw=pw, fname='first', lname='last')
-    key = login(email, pw)
+    signup(email=email, pw=thlp.TEST_PW, fname='first', lname='last')
+    key = login(email, thlp.TEST_PW)
     user = User.get(email)
     assert user.key == key
 
@@ -38,7 +39,16 @@ def test_login_bad_pw(tables):
     Test that we raise an error when we login a user with a invalid password.
     """
     email = gen_email()
-    pw = 'password'
-    signup(email=email, pw=pw, fname='first', lname='last')
+    signup(email=email, pw=thlp.TEST_PW, fname='first', lname='last')
     with pytest.raises(wz.Unauthorized):
         login(email, 'wrong password')
+
+
+def test_incr_num_logins(user, tables):
+    """
+    Test that when a user logs-in, we increase his login count.
+    """
+    orig_count = user.num_logins
+    login(user.email, thlp.TEST_PW)
+    # get the user again so the model is up-to-date
+    assert User.get(user.email).num_logins == orig_count + 1

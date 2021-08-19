@@ -22,10 +22,16 @@ def login(email, password):
     """
     _user_exists(email)
     valid_pw(email, password)
+    incr_login(email)
     return set_auth_key(email)
 
 
-def _user_exists(email):
+def incr_login(email: str):
+    user = User.get(email)
+    user.incr_login()
+
+
+def _user_exists(email: str):
     user = User.get(email)
     if not user:
         raise NoSuchUser("No user found with given email.")
