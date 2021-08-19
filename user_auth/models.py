@@ -27,7 +27,7 @@ class User(Base):
     salt = Column(String, nullable=False)
     key = Column(String)
     issue_time = Column(DateTime)
-    num_logins = Column(Integer, default=1, server_default='1', nullable=False)
+    num_logins = Column(Integer, default=0, server_default='0', nullable=False)
 
     def __repr__(self):
         return f"""

@@ -21,7 +21,8 @@ def test_signup_happy_path(tables):
         fname='g',
         lname='c'
     )
-    assert User.get(email) is not None
+    user = User.get(email)
+    assert user.num_logins == 1
 
 
 def test_singup_already_exists(session):

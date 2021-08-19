@@ -51,21 +51,3 @@ def test_user_save(tables):
     user.save()
     updated_user = User.get(email)
     assert updated_user.first_name == 'new name'
-
-
-def test_user_default_num_logins():
-    """
-    Test that the User gets 1 login by default.
-    """
-    email = gen_email()
-    user_attrs = {
-        'email': email,
-        'first_name': 'user',
-        'last_name': 'name',
-        'password': 'pw',
-        'salt': 'salt'
-    }
-    User(**user_attrs).save()
-    user = User.get(email)
-    assert user.num_logins == 1
-
