@@ -1,9 +1,7 @@
 # Copyright 2021 API MixMaster LLC. All rights reserved.
 """
-Contains methods for parsing HTTP requests and returning responses.
+The interface for the user_auth package.
 """
-from flask import Request
-
 from exceptions.exceptions import Unauthorized
 from user_auth.auth_key import valid_key
 from user_auth.login import login
@@ -18,11 +16,10 @@ ORG = 'org'
 AUTH_KEY = 'Auth-Key'
 
 
-def signup_req(request: Request):
+def signup_req(args: dict):
     """
-    Processes a signup request.
+    Signs up a user. Returns authorization key.
     """
-    args = request.json
     auth_key = signup(
         args[EMAIL],
         args[PASSWORD],
@@ -35,11 +32,10 @@ def signup_req(request: Request):
     }
 
 
-def login_req(request: Request):
+def login_req(args: dict):
     """
-    Process a login request.
+    Logins in a user. Returns authorization key.
     """
-    args = request.json
     auth_key = login(
         args[EMAIL], args[PASSWORD]
     )
@@ -48,10 +44,11 @@ def login_req(request: Request):
     }
 
 
-def valid_key_req(request: Request):
+def valid_key_req(headers: dict):
     """
-    Processes a request to see if an authorizaiton key is valid.
+    Validates an authorization key. Raises "Unauthorized" exception if
+    the key is missing or invalid.
     """
-    if AUTH_KEY not in request.headers:
+    if AUTH_KEY not in headers:
         raise Unauthorized("No authentication key provided.")
-    valid_key(request.headers[AUTH_KEY])
+    valid_key(headers[AUTH_KEY])

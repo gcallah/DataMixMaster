@@ -78,7 +78,7 @@ class SignUp(Resource):
         """
         Create user and return an auth key.
         """
-        return signup_req(request)
+        return signup_req(request.json)
 
 
 @app_api.route(LOGIN)
@@ -91,7 +91,7 @@ class Login(Resource):
         """
         Login and return an auth key.
         """
-        return login_req(request)
+        return login_req(request.json)
 
 
 @app_api.route(VALID_KEY)
@@ -104,7 +104,7 @@ class ValidKey(Resource):
         If the headers contain a valid key, responds with 200-OK;
         401-unauthorized otherwise.
         """
-        return valid_key_req(request)
+        return valid_key_req(dict(request.headers))
 
 
 @app_api.route(f'/{sfa.SFA_DIR}')
