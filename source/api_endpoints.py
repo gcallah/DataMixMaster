@@ -12,7 +12,7 @@ from flask_restx import Resource, Api, fields  # , fields
 from werkzeug.routing import Rule
 
 import clients.sfa as sfa
-import user_auth
+import user_auth as ua
 
 import common.params as prms
 
@@ -22,7 +22,6 @@ from common.log import log_info
 from source.client import get_page
 import source.req_handler as rh
 from source.api_db import get_active_APIs
-from user_auth.interface import signup, login, valid_key
 
 app = Flask(__name__)
 app.config['RESTX_ERROR_404_HELP'] = False
@@ -41,16 +40,16 @@ REQ_API_FLDS = [ds.NAME, ds.DESCR, ds.DTYPE, ds.STYPE, ds.OUR_HDRS,
                 ds.API_RESP_HDRS, ds.COLS, ds.DATA]
 
 signup_fields = app_api.model('SignUp', {
-    user_auth.EMAIL: fields.String,
-    user_auth.PASSWORD: fields.String,
-    user_auth.FIRST_NAME: fields.String,
-    user_auth.LAST_NAME: fields.String,
-    user_auth.ORG: fields.String
+    ua.EMAIL: fields.String,
+    ua.PASSWORD: fields.String,
+    ua.FIRST_NAME: fields.String,
+    ua.LAST_NAME: fields.String,
+    ua.ORG: fields.String
 })
 
 login_fields = app_api.model('Login', {
-    user_auth.EMAIL: fields.String,
-    user_auth.PASSWORD: fields.String
+    ua.EMAIL: fields.String,
+    ua.PASSWORD: fields.String
 })
 
 # Endpoint constants
@@ -78,7 +77,7 @@ class SignUp(Resource):
         """
         Create user and return an auth key.
         """
-        return signup(request.json)
+        return ua.signup(request.json)
 
 
 @app_api.route(LOGIN)
@@ -91,7 +90,7 @@ class Login(Resource):
         """
         Login and return an auth key.
         """
-        return login(request.json)
+        return ua.login(request.json)
 
 
 @app_api.route(VALID_KEY)
@@ -104,7 +103,7 @@ class ValidKey(Resource):
         If the headers contain a valid key, responds with 200-OK;
         401-unauthorized otherwise.
         """
-        return valid_key(dict(request.headers))
+        return ua.valid_key(dict(request.headers))
 
 
 @app_api.route(f'/{sfa.SFA_DIR}')
