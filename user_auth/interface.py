@@ -2,10 +2,11 @@
 """
 The interface for the user_auth package.
 """
+import user_auth.auth_key as ak
+import user_auth.login as lgn
+import user_auth.signup as sgn
+
 from exceptions.exceptions import Unauthorized
-from user_auth.auth_key import valid_key
-from user_auth.login import login
-from user_auth.signup import signup
 
 EMAIL = 'email'
 PASSWORD = 'password'
@@ -16,11 +17,11 @@ ORG = 'org'
 AUTH_KEY = 'Auth-Key'
 
 
-def signup_req(args: dict):
+def signup(args: dict):
     """
     Signs up a user. Returns authorization key.
     """
-    auth_key = signup(
+    auth_key = sgn.signup(
         args[EMAIL],
         args[PASSWORD],
         args[FIRST_NAME],
@@ -32,11 +33,11 @@ def signup_req(args: dict):
     }
 
 
-def login_req(args: dict):
+def login(args: dict):
     """
     Logins in a user. Returns authorization key.
     """
-    auth_key = login(
+    auth_key = lgn.login(
         args[EMAIL], args[PASSWORD]
     )
     return {
@@ -44,11 +45,11 @@ def login_req(args: dict):
     }
 
 
-def valid_key_req(headers: dict):
+def valid_key(headers: dict):
     """
     Validates an authorization key. Raises "Unauthorized" exception if
     the key is missing or invalid.
     """
     if AUTH_KEY not in headers:
         raise Unauthorized("No authentication key provided.")
-    valid_key(headers[AUTH_KEY])
+    ak.valid_key(headers[AUTH_KEY])

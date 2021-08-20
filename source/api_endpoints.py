@@ -22,7 +22,7 @@ from common.log import log_info
 from source.client import get_page
 import source.req_handler as rh
 from source.api_db import get_active_APIs
-from user_auth.req_handler import signup_req, login_req, valid_key_req
+from user_auth.interface import signup, login, valid_key
 
 app = Flask(__name__)
 app.config['RESTX_ERROR_404_HELP'] = False
@@ -78,7 +78,7 @@ class SignUp(Resource):
         """
         Create user and return an auth key.
         """
-        return signup_req(request.json)
+        return signup(request.json)
 
 
 @app_api.route(LOGIN)
@@ -91,7 +91,7 @@ class Login(Resource):
         """
         Login and return an auth key.
         """
-        return login_req(request.json)
+        return login(request.json)
 
 
 @app_api.route(VALID_KEY)
@@ -104,7 +104,7 @@ class ValidKey(Resource):
         If the headers contain a valid key, responds with 200-OK;
         401-unauthorized otherwise.
         """
-        return valid_key_req(dict(request.headers))
+        return valid_key(dict(request.headers))
 
 
 @app_api.route(f'/{sfa.SFA_DIR}')
