@@ -6,8 +6,9 @@ Report on signed-up users.
 import smtplib
 import ssl
 import os
-
 from contextlib import contextmanager
+
+import common.log as lg
 
 
 SMTP_SERV_HOST = os.getenv('SMTP_SERV_HOST')
@@ -41,6 +42,7 @@ def _login(smtp):
 
 
 def _send_mail(smtp, msg):
+    lg.log_info(f'Sending user info report to {RECEIVER}')
     smtp.sendmail(SENDER, RECEIVER, msg)
 
 
@@ -49,11 +51,14 @@ def _stmp_conn():
     # TODO: turn into a context
     smtp = _open_connection()
     _login(smtp)
-    yield smtp
-    _close_connection(smtp)
+    try:
+        yield smtp
+    finally:
+        _close_connection(smtp)
 
 
 def _open_connection():
+    lg.log_info('Opening SMTP connection')
     smtp = smtplib.SMTP(
         SMTP_SERV_HOST,
         SMTP_SERV_PORT,
@@ -65,6 +70,7 @@ def _open_connection():
 
 
 def _close_connection(smtp):
+    lg.log_info('Closing SMTP connection.')
     smtp.quit()
 
 
