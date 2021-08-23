@@ -11,12 +11,10 @@ SMTP_SERV_HOST = os.getenv('SMTP_SERV_HOST')
 SMTP_SERV_PORT = 587
 
 SENDER = os.getenv('SENDER')
-RECEIVER = SENDER
+RECEIVER = os.getenv('RECEIVER')
 SENDER_PW = os.getenv('SENDER_PW')
 
-TEST_MESSAGE = f"""From: From Person <{SENDER}>
-To: To Person <{RECEIVER}>
-Subject: SMTP e-mail test
+TEST_MESSAGE = f"""Subject: SMTP e-mail test
 
 This is a test e-mail message.
 """
@@ -42,14 +40,21 @@ def _send_mail(smtp, msg):
 
 
 def _establish_connection():
-    smtp = smtplib.SMTP(SMTP_SERV_HOST, SMTP_SERV_PORT)
-    smtp.starttls()
+    # TODO: turn into a context
+    smtp = smtplib.SMTP(
+        SMTP_SERV_HOST,
+        SMTP_SERV_PORT,
+    )
+    smtp.starttls(
+        context=ssl.create_default_context()
+    )
     _login(smtp)
     return smtp
 
 
 def _close_connection(smtp):
     smtp.quit()
+
 
 if __name__ == '__main__':
     run()
