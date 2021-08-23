@@ -14,24 +14,27 @@ SMTP_SERV_HOST = os.getenv('SMTP_SERV_HOST')
 SMTP_SERV_PORT = 587
 
 
-def send_report(report):
+def send_report(report, report_nm):
     with _stmp_conn() as smtp:
-        _send_mail(smtp, report)
+        _send_mail(smtp, report, report_nm)
 
 
 def _login(smtp):
     smtp.login(SENDER, SENDER_PW)
 
 
-def _send_mail(smtp, report):
+def _send_mail(smtp, report, report_nm):
     lg.log_info(f'Sending user info report to {RECEIVER} ...')
+    smtp.sendmail(SENDER, RECEIVER, _build_message(report, report_nm))
+
+
+def _build_message(report, report_nm):
     msg = email.message.EmailMessage()
     msg['Subject'] = "User Report"
     msg['From'] = SENDER
     msg['To'] = RECEIVER
-    msg.add_attachment(report)
-    smtp.sendmail(SENDER, RECEIVER, msg.as_string())
-
+    msg.add_attachment(report, filename=report_nm)
+    return msg.as_string()
 
 @contextmanager
 def _stmp_conn():

@@ -3,6 +3,7 @@ Report on signed-up users.
 
 *** UNDER DEVELOPMENT -- NOT READY FOR PRODUCTION USE ***
 """
+from datetime import date
 import sys
 
 import common.log as lg
@@ -10,13 +11,22 @@ import user_auth as ua
 import reports.email_report as email_rep
 
 FAILED_EXT_STATUS = 1
+DATE_SLUG_FMT = '%Y_%m_%d'
 
 
 def run():
-    email_rep.send_report(report=get_report())
+    email_rep.send_report(
+        report=_get_report(),
+        report_nm=f'user_report_{_todays_date_slug()}.csv'
+    )
 
 
-def get_report():
+def _todays_date_slug():
+    # todo: put in time format module
+    return date.today().strftime(DATE_SLUG_FMT)
+
+
+def _get_report():
     lg.log_info("Assembling user info report ...")
     user_json = ua.get_all_users_json()
     if len(user_json) == 0:
