@@ -7,6 +7,9 @@ import smtplib
 import ssl
 import os
 
+from contextlib import contextmanager
+
+
 SMTP_SERV_HOST = os.getenv('SMTP_SERV_HOST')
 SMTP_SERV_PORT = 587
 
@@ -25,10 +28,8 @@ def run():
 
 
 def send_report(msg=None):
-    smtp = _establish_connection()
-    _send_mail(smtp, msg)
-    _close_connection(smtp)
-    print("Done!")
+    with _stmp_conn() as smtp:
+        _send_mail(smtp, msg)
 
 
 def _login(smtp):
@@ -39,8 +40,16 @@ def _send_mail(smtp, msg):
     smtp.sendmail(SENDER, RECEIVER, msg)
 
 
-def _establish_connection():
+@contextmanager
+def _stmp_conn():
     # TODO: turn into a context
+    smtp = _open_connection()
+    _login(smtp)
+    yield smtp
+    _close_connection(smtp)
+
+
+def _open_connection():
     smtp = smtplib.SMTP(
         SMTP_SERV_HOST,
         SMTP_SERV_PORT,
@@ -48,7 +57,6 @@ def _establish_connection():
     smtp.starttls(
         context=ssl.create_default_context()
     )
-    _login(smtp)
     return smtp
 
 
