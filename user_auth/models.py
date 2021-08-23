@@ -12,6 +12,22 @@ from user_auth.db import Session
 Base = declarative_base()
 
 
+def get_all_users_json() -> list:
+    """
+    Returns all users as a JSON list.
+    """
+    with Session() as session:
+        return [
+            {
+                'first_name': res.User.first_name,
+                'last_name': res.User.last_name,
+                'email': res.User.email,
+                'num_logins': res.User.num_logins
+            }
+            for res in list(session.execute(select(User)).fetchall())
+        ]
+
+
 class User(Base):
     """
     Table of our client users.
