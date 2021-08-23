@@ -6,9 +6,11 @@ Report on signed-up users.
 import smtplib
 import ssl
 import os
+import sys
 from contextlib import contextmanager
 
 import common.log as lg
+import user_auth as ua
 
 
 SMTP_SERV_HOST = os.getenv('SMTP_SERV_HOST')
@@ -17,6 +19,8 @@ SMTP_SERV_PORT = 587
 SENDER = os.getenv('SENDER')
 RECEIVER = os.getenv('RECEIVER')
 SENDER_PW = os.getenv('SENDER_PW')
+
+FAILED_EXT_STATUS = 1
 
 TEST_MESSAGE = """Subject: SMTP e-mail test
 
@@ -29,7 +33,23 @@ def run():
 
 
 def get_report():
-    return TEST_MESSAGE
+    lg.log_info("Assembling user info report ...")
+    user_json = ua.get_all_users_json()
+    if len(user_json) == 0:
+        lg.log_error("No users found.")
+        sys.exit(FAILED_EXT_STATUS)
+    return _col_headers(user_json) + _body(user_json)
+
+
+def _col_headers(user_json) -> str:
+    return ",".join([col for col in user_json[0].keys()]) + "\n"
+
+
+def _body(user_json) -> str:
+    ret = ""
+    for row in user_json:
+        ret += ",".join([str(val) for val in row.values()]) + "\n"
+    return ret
 
 
 def send_report(msg=None):
@@ -42,7 +62,7 @@ def _login(smtp):
 
 
 def _send_mail(smtp, msg):
-    lg.log_info(f'Sending user info report to {RECEIVER}')
+    lg.log_info(f'Sending user info report to {RECEIVER} ...')
     smtp.sendmail(SENDER, RECEIVER, msg)
 
 
@@ -58,7 +78,7 @@ def _stmp_conn():
 
 
 def _open_connection():
-    lg.log_info('Opening SMTP connection')
+    lg.log_info('Opening SMTP connection ...')
     smtp = smtplib.SMTP(
         SMTP_SERV_HOST,
         SMTP_SERV_PORT,
@@ -70,7 +90,7 @@ def _open_connection():
 
 
 def _close_connection(smtp):
-    lg.log_info('Closing SMTP connection.')
+    lg.log_info('Closing SMTP connection ...')
     smtp.quit()
 
 
