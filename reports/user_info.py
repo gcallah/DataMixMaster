@@ -17,14 +17,18 @@ SENDER = os.getenv('SENDER')
 RECEIVER = os.getenv('RECEIVER')
 SENDER_PW = os.getenv('SENDER_PW')
 
-TEST_MESSAGE = f"""Subject: SMTP e-mail test
+TEST_MESSAGE = """Subject: SMTP e-mail test
 
 This is a test e-mail message.
 """
 
 
 def run():
-    send_report(msg=TEST_MESSAGE)
+    send_report(msg=get_report())
+
+
+def get_report():
+    return TEST_MESSAGE
 
 
 def send_report(msg=None):
