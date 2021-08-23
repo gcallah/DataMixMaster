@@ -7,6 +7,7 @@ import smtplib
 import ssl
 import os
 import sys
+import email
 from contextlib import contextmanager
 
 import common.log as lg
@@ -22,14 +23,9 @@ SENDER_PW = os.getenv('SENDER_PW')
 
 FAILED_EXT_STATUS = 1
 
-TEST_MESSAGE = """Subject: SMTP e-mail test
-
-This is a test e-mail message.
-"""
-
 
 def run():
-    send_report(msg=get_report())
+    send_report(report=get_report())
 
 
 def get_report():
@@ -52,18 +48,23 @@ def _body(user_json) -> str:
     return ret
 
 
-def send_report(msg=None):
+def send_report(report):
     with _stmp_conn() as smtp:
-        _send_mail(smtp, msg)
+        _send_mail(smtp, report)
 
 
 def _login(smtp):
     smtp.login(SENDER, SENDER_PW)
 
 
-def _send_mail(smtp, msg):
+def _send_mail(smtp, report):
     lg.log_info(f'Sending user info report to {RECEIVER} ...')
-    smtp.sendmail(SENDER, RECEIVER, msg)
+    msg = email.message.EmailMessage()
+    msg['Subject'] = "User Report"
+    msg['From'] = SENDER
+    msg['To'] = RECEIVER
+    msg.add_attachment(report)
+    smtp.sendmail(SENDER, RECEIVER, msg.as_string())
 
 
 @contextmanager
