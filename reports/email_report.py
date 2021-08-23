@@ -11,6 +11,7 @@ SENDER = os.getenv('SENDER')
 RECEIVER = os.getenv('RECEIVER')
 SENDER_PW = os.getenv('SENDER_PW')
 SMTP_SERV_HOST = os.getenv('SMTP_SERV_HOST')
+CSV_EXT = '.csv'
 SMTP_SERV_PORT = 587
 
 
@@ -30,11 +31,22 @@ def _send_mail(smtp, report, report_nm):
 
 def _build_message(report, report_nm):
     msg = email.message.EmailMessage()
-    msg['Subject'] = "User Report"
+    msg['Subject'] = report_nm
     msg['From'] = SENDER
     msg['To'] = RECEIVER
-    msg.add_attachment(report, filename=report_nm)
+    msg.add_attachment(report, filename=_slugify(report_nm) + CSV_EXT)
     return msg.as_string()
+
+
+def _slugify(s: str):
+    """
+    Lower-cases string and converts spaces and dashes to underscores.
+    """
+    s = s.lower()
+    s = s.replace(" ", "_")
+    s = s.replace("-", "_")
+    return s
+
 
 @contextmanager
 def _stmp_conn():

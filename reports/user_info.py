@@ -11,19 +11,22 @@ import user_auth as ua
 import reports.email_report as email_rep
 
 FAILED_EXT_STATUS = 1
-DATE_SLUG_FMT = '%Y_%m_%d'
+DATE_FMT = '%Y-%m-%d'
 
 
 def run():
+    """
+    Generates report on user stats. Emails to recipient list.
+    """
     email_rep.send_report(
         report=_get_report(),
-        report_nm=f'user_report_{_todays_date_slug()}.csv'
+        report_nm=f'User Report {_todays_date_fmt()}'
     )
 
 
-def _todays_date_slug():
+def _todays_date_fmt():
     # todo: put in time format module
-    return date.today().strftime(DATE_SLUG_FMT)
+    return date.today().strftime(DATE_FMT)
 
 
 def _get_report():
