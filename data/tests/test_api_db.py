@@ -4,6 +4,26 @@ Tests for our category database code.
 import data.api_db as adb
 
 
+def test_get_all_apis():
+    """
+    Testing fetching APIs.
+    Should be a dictionary, with len > 1.
+    """
+    assert isinstance(adb.get_apis(), dict)
+    assert len(adb.get_apis()) > 1
+
+
+def test_get_active_apis():
+    """
+    Testing fetching active APIs.
+    Should be a dictionary, with len <= get all APIs.
+    """
+    active_apis = adb.get_apis(active_only=True)
+    all_apis = adb.get_apis()
+    assert isinstance(active_apis, dict)
+    assert len(active_apis) <= len(all_apis)
+
+
 def test_get_cats():
     """
     The categories must be a dictionary.

@@ -17,29 +17,41 @@ CAT_DB = 'categories.json'
 CAT_PATH = DATA_DIR / CAT_DB
 
 
-def load_db(which_db):
+def load_table(which_table):
     """
     A loader for all other functions in this module.
     This should be made generic across all JSON DBs.
     """
-    with open(which_db, 'r') as fh:
+    with open(which_table, 'r') as fh:
         return json.load(fh)
 
 
-def get_cats():
+def get_cats() -> dict:
     """
     Return the category database as a dictionary.
     """
-    return load_db(CAT_PATH)
+    return load_table(CAT_PATH)
 
 
-def get_apis_by_cat(cat_code):
+def get_apis(active_only=True) -> dict:
     """
-    Get all APIs in a given category.
+    Return a dict of all APIs -- default is all ACTIVE APIs.
     """
+    api_data = load_table(API_PATH)
+    if not active_only:
+        return api_data
+    else:
+        return {id_: api for id_, api in api_data.items() if api['active']}
+
+
+def get_apis_by_cat(cat_code) -> list:
+    """
+    Return a list of all APIs in a given category.
+    Q: Is there a reason we should return a dict instead?
+    """
+    api_data = load_table(API_PATH)
     apis = []
-    api_db = load_db(API_PATH)
-    for api_id, api_details in api_db.items():
+    for api_id, api_details in api_data.items():
         if CAT_KEY in api_details:
             if api_details[CAT_KEY] == cat_code:
                 apis.append((api_id, api_details))
