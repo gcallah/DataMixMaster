@@ -12,7 +12,6 @@ install:
     - pip install -r requirements-dev.txt
 
 env:
-    - KOUKOU_HOME=/home/travis/build/AthenaKouKou/APIMixMaster
     - PYTHONPATH=/home/travis/build/gcallah/APIMixMaster:$(pwd)
 
 script:
