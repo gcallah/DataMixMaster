@@ -4,6 +4,7 @@
         "active": true,
         "name": "FRED Unemployment Rate",
         "descr": "Monthly U.S. Unemployment rate since Jan 1st 1948",
+        "cat": "MACRO",
         "dtype": "time series",
         "stype": "1MS",
         "url": "https://api.stlouisfed.org/fred/series/observations",
