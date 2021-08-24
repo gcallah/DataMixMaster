@@ -1,0 +1,13 @@
+{
+    "CLIMA": "Climate Data",
+    "COMMO": "Commodity Markets",
+    "CONSU": "Consumer Data",
+    "DEMOG": "Demographic Data",
+    "EQUIT": "Equity Markets",
+    "FIXED": "Fixed Income Markets",
+    "GOVER": "Governance Data",
+    "HEALT": "Health Data",
+    "MACRO": "Macroeconomic Data",
+    "PRODU": "Producer Data",
+    "SOVER": "Sovereign Debt Markets"
+}
