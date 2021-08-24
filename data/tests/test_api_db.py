@@ -1,7 +1,7 @@
 """
 Tests for our category database code.
 """
-import data.cat_db as cdb
+import data.api_db as adb
 
 
 def test_get_cats():
@@ -9,5 +9,5 @@ def test_get_cats():
     The categories must be a dictionary.
     We can assume there is more than 1, else why have them?
     """
-    assert isinstance(cdb.get_cats(), dict)
-    assert len(cdb.get_cats()) > 1
+    assert isinstance(adb.get_cats(), dict)
+    assert len(adb.get_cats()) > 1
