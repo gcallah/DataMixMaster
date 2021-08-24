@@ -2,38 +2,40 @@ import smtplib
 import ssl
 import os
 import email
+import typing
 from contextlib import contextmanager
 
 import common.log as lg
 
 
 SENDER = os.getenv('SENDER')
-RECEIVER = os.getenv('RECEIVER')
 SENDER_PW = os.getenv('SENDER_PW')
 SMTP_SERV_HOST = os.getenv('SMTP_SERV_HOST')
 CSV_EXT = '.csv'
 SMTP_SERV_PORT = 587
 
 
-def send_report(report, report_nm):
+def send_report(report: str, report_nm: str, recipients: typing.List[str]):
     with _stmp_conn() as smtp:
-        _send_mail(smtp, report, report_nm)
+        _send_mail(smtp, report, report_nm, recipients)
 
 
 def _login(smtp):
     smtp.login(SENDER, SENDER_PW)
 
 
-def _send_mail(smtp, report, report_nm):
-    lg.log_info(f'Sending user info report to {RECEIVER} ...')
-    smtp.sendmail(SENDER, RECEIVER, _build_message(report, report_nm))
+def _send_mail(smtp, report, report_nm, recipients):
+    lg.log_info(f'Sending user info report to {recipients} ...')
+    smtp.sendmail(SENDER, recipients, _build_message(report,
+                                                     report_nm,
+                                                     recipients))
 
 
-def _build_message(report, report_nm):
+def _build_message(report, report_nm, recipients):
     msg = email.message.EmailMessage()
     msg['Subject'] = report_nm
     msg['From'] = SENDER
-    msg['To'] = RECEIVER
+    msg['To'] = ",".join(recipients)
     msg.add_attachment(report, filename=_slugify(report_nm) + CSV_EXT)
     return msg.as_string()
 

@@ -9,6 +9,7 @@ import sys
 import common.log as lg
 import user_auth as ua
 import reports.email_report as email_rep
+import data.email_notify_db as en
 
 FAILED_EXT_STATUS = 1
 DATE_FMT = '%Y-%m-%d'
@@ -20,8 +21,13 @@ def run():
     """
     email_rep.send_report(
         report=_get_report(),
-        report_nm=f'User Report {_todays_date_fmt()}'
+        report_nm=f'User Report {_todays_date_fmt()}',
+        recipients=_get_recipients(),
     )
+
+
+def _get_recipients():
+    return en.get_user_info_recipients()
 
 
 def _todays_date_fmt():
