@@ -52,7 +52,6 @@ def _slugify(s: str):
 
 @contextmanager
 def _stmp_conn():
-    # TODO: turn into a context
     smtp = _open_connection()
     _login(smtp)
     try:
@@ -63,6 +62,8 @@ def _stmp_conn():
 
 def _open_connection():
     lg.log_info('Opening SMTP connection ...')
+    lg.log_info(f'{SMTP_SERV_HOST=}')
+    lg.log_info(f'{SMTP_SERV_PORT=}')
     smtp = smtplib.SMTP(
         SMTP_SERV_HOST,
         SMTP_SERV_PORT,

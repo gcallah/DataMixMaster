@@ -982,8 +982,7 @@
     "44":
     {
         "active": true,
-        "name": "Total Unemployed, Plus All Persons Marginally Attached to the
-        Labor Force, Plus Total Employed Part Time for Economic Reasons, as a % of the Civilian Labor Force Plus All Persons Marginally Attached to the Labor Force (U-6)",
+        "name": "Total Unemployed, Plus All Persons Marginally Attached to the Labor Force, Plus Total Employed Part Time for Economic Reasons, as a % of the Civilian Labor Force Plus All Persons Marginally Attached to the Labor Force (U-6)",
         "descr": "FRED Total Unemployed, Plus All Persons Marginally Attached to the Labor Force, Plus Total Employed Part Time for Economic Reasons, as a % of the Civilian Labor Force Plus All Persons Marginally Attached to the Labor Force (U-6)",
         "cat": "MACRO",
         "dtype": "time series",
