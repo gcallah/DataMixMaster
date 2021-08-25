@@ -12,7 +12,9 @@ install:
     - pip install -r requirements-dev.txt
 
 env:
-    - PYTHONPATH=/home/travis/build/gcallah/APIMixMaster:$(pwd)
+    global:
+        - KOUKOU_HOME=/home/travis/build/gcallah/APIMixMaster/
+        - PYTHONPATH=$KOUKOU_HOME:$(pwd)
 
 script:
     - echo "Running script section ..."
