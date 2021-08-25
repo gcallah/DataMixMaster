@@ -8,6 +8,9 @@ sfa_data: FORCE
 	cd $(SCRIPTS_DIR); make sfa_data
 	cd $(SFA_DIR); make all_local
 
+user_report: FORCE
+	cd $(REPORTS_DIR); make user_report
+
 $(PTML_DIR)/%.ptml: $(MD_DIR)/%.md
 	$(PANDOC) -t html5 <$< >$@
 
