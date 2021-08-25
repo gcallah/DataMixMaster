@@ -12,16 +12,16 @@ from flask_restx import Resource, Api, fields  # , fields
 from werkzeug.routing import Rule
 
 import clients.sfa as sfa
-import user_auth
+import user_auth as ua
 
 import common.params as prms
 
+import source.data_set as ds
 from exceptions.exceptions import ExceptionWithCodeAndMsg
 from common.log import log_info
 from source.client import get_page
-from source.req_handler import handle_fetch_req
+import source.req_handler as rh
 from source.api_db import get_active_APIs
-from user_auth.req_handler import signup_req, login_req, valid_key_req
 
 app = Flask(__name__)
 app.config['RESTX_ERROR_404_HELP'] = False
@@ -36,21 +36,38 @@ ENDPOINT_STR = "Available endpoints"
 SOURCE_DIR = os.getenv('SOURCE_DIR', default=Path(__file__).parent.absolute())
 PROJ_DIR = os.getenv('PROJ_DIR', default='')
 
+REQ_API_FLDS = [ds.NAME, ds.DESCR, ds.DTYPE, ds.STYPE, ds.OUR_HDRS,
+                ds.API_RESP_HDRS, ds.COLS, ds.DATA]
+
 signup_fields = app_api.model('SignUp', {
-    user_auth.EMAIL: fields.String,
-    user_auth.PASSWORD: fields.String,
-    user_auth.FIRST_NAME: fields.String,
-    user_auth.LAST_NAME: fields.String,
-    user_auth.ORG: fields.String
+    ua.EMAIL: fields.String,
+    ua.PASSWORD: fields.String,
+    ua.FIRST_NAME: fields.String,
+    ua.LAST_NAME: fields.String,
+    ua.ORG: fields.String
 })
 
 login_fields = app_api.model('Login', {
-    user_auth.EMAIL: fields.String,
-    user_auth.PASSWORD: fields.String
+    ua.EMAIL: fields.String,
+    ua.PASSWORD: fields.String
 })
 
+# Endpoint constants
+SIGNUP = '/signup'
+LOGIN = '/login'
+VALID_KEY = '/valid_key'
+ENDPOINTS = '/endpoints'
+APIS = '/APIs'
+FETCH_DATA = '/fetch_data'
+HOME = '/Home'
+HELLO = '/hello'
 
-@app_api.route('/signup')
+# The following is for our tests:
+VALID_ENDPOINTS = [SIGNUP, LOGIN, VALID_KEY, APIS, HOME, ENDPOINTS,
+                   HELLO, FETCH_DATA]
+
+
+@app_api.route(SIGNUP)
 class SignUp(Resource):
     """
     For user signup.
@@ -60,10 +77,10 @@ class SignUp(Resource):
         """
         Create user and return an auth key.
         """
-        return signup_req(request)
+        return ua.signup(request.json)
 
 
-@app_api.route('/login')
+@app_api.route(LOGIN)
 class Login(Resource):
     """
     For user login.
@@ -73,10 +90,10 @@ class Login(Resource):
         """
         Login and return an auth key.
         """
-        return login_req(request)
+        return ua.login(request.json)
 
 
-@app_api.route('/valid_key')
+@app_api.route(VALID_KEY)
 class ValidKey(Resource):
     """
     Indicates whether the provided auth key is valid.
@@ -86,7 +103,7 @@ class ValidKey(Resource):
         If the headers contain a valid key, responds with 200-OK;
         401-unauthorized otherwise.
         """
-        return valid_key_req(request)
+        return ua.valid_key(dict(request.headers))
 
 
 @app_api.route(f'/{sfa.SFA_DIR}')
@@ -105,7 +122,7 @@ class SFAHome(Resource):
                                           path=path).read_text())
 
 
-@app_api.route('/hello')
+@app_api.route(HELLO)
 class Hello(Resource):
     """
     A simple endpoint to ping and see if the server is running.
@@ -117,7 +134,7 @@ class Hello(Resource):
         return {"message": "Hello, World!"}
 
 
-@app_api.route('/endpoints')
+@app_api.route(ENDPOINTS)
 class Endpoints(Resource):
     """
     This endpoint lists all of our endpoints.
@@ -164,7 +181,7 @@ class Endpoints(Resource):
         return method_dict
 
 
-@app_api.route('/APIs')
+@app_api.route(APIS)
 class APIs(Resource):
     """
     This endpoint lists all available external APIs.
@@ -177,7 +194,7 @@ class APIs(Resource):
         return get_active_APIs()
 
 
-@app_api.route('/fetch_data')
+@app_api.route(FETCH_DATA)
 class FetchData(Resource):
     """
     Fetch and format the data for one or more API keys.
@@ -190,15 +207,16 @@ class FetchData(Resource):
                          'title': 'The title of the resulting DataSet',
                          'freq': 'The desired result frequency of the result '
                                  'dataset.',
-                         'origin': 'A date the data should pass through.'})
+                         rh.ORIGIN: 'A date the data should pass through.',
+                         rh.SORT: "The index's sort order."})
     def get(self):
         """
         Fetch and format the data for one or more API keys.
         """
-        return handle_fetch_req(request)
+        return rh.handle_fetch_req(request)
 
 
-@app_api.route('/Home')
+@app_api.route(HOME)
 class Home(Resource):
     """
     This gets us our home page.

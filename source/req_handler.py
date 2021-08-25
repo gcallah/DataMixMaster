@@ -31,6 +31,7 @@ PAGE = 'page'
 TITLE = 'title'
 SPEC_FILE_NM = 'spec_file_nm'
 ORIGIN = 'origin'
+SORT = 'sort'
 SPEC_STR = 'spec_str'
 
 CLIENT_REQ = 'client_req'
@@ -38,7 +39,7 @@ CLIENT_REQ = 'client_req'
 
 def handle_fetch_req(request: Request):
     """
-    Handle requests for /fetch_data.
+    Handle requests to fetch data.
     """
     args = _get_args(request)
     env = _get_subproc_env(
@@ -47,7 +48,8 @@ def handle_fetch_req(request: Request):
         args.get(SPEC_FILE_NM),
         args.get(SPEC_STR),
         args.get(FREQ),
-        args.get(ORIGIN)
+        args.get(ORIGIN),
+        args.get(SORT)
     )
     env[CLIENT_REQ] = 'True'
     ds = subproc_fetch(env)
@@ -109,7 +111,8 @@ def _get_subproc_env(api_id=None,
                      spec_file_nm=None,
                      spec_str=None,
                      freq=None,
-                     origin=None):
+                     origin=None,
+                     sort=None):
     """
     Returns dict with env for subprocess to run on.
     """
@@ -126,6 +129,8 @@ def _get_subproc_env(api_id=None,
         env[FREQ] = freq
     if origin is not None:
         env[ORIGIN] = origin
+    if sort is not None:
+        env[SORT] = sort
     return env
 
 

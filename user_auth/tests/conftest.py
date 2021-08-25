@@ -1,8 +1,10 @@
 import pytest
+import user_auth.tests.helpers as thlp
 
 from sqlalchemy.orm import Session
 from user_auth.db import engine
-from user_auth.models import Base
+from user_auth.models import Base, User
+from user_auth.signup import signup
 
 
 @pytest.fixture(scope='module')
@@ -31,3 +33,10 @@ def session(connection, tables):
     session = Session(bind=connection)
     yield session
     session.close()
+
+
+@pytest.fixture(scope='function')
+def user():
+    email = thlp.gen_email()
+    signup(email=email, pw=thlp.TEST_PW, fname='first', lname='last')
+    return User.get(email)

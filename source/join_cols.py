@@ -8,6 +8,7 @@ from typing import List
 import pandas as pd
 import werkzeug.exceptions as wz
 
+import dataset.primary_key as pk
 import source.data_set as ds
 
 from exceptions.exceptions import DTypeMismatchError, STypeMismatchError
@@ -59,7 +60,7 @@ def _merge(ds1: ds.DataSet,
     """
     Merge two DataFrames
     """
-    join_key = ds.get_common_pk_nm(ds1.dtype, ds2.stype)
+    join_key = pk.get_common_pk_nm(ds1.dtype, ds2.stype)
     _disamb_col_names(ds1, ds2)
     df = pd.merge(
         left=ds1.data,

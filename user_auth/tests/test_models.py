@@ -3,7 +3,7 @@
 Tests user_auth/models.py.
 """
 
-from user_auth.models import User
+from user_auth.models import User, get_all_users_json
 from user_auth.tests.helpers import gen_email
 
 
@@ -53,19 +53,5 @@ def test_user_save(tables):
     assert updated_user.first_name == 'new name'
 
 
-def test_user_default_num_logins():
-    """
-    Test that the User gets 1 login by default.
-    """
-    email = gen_email()
-    user_attrs = {
-        'email': email,
-        'first_name': 'user',
-        'last_name': 'name',
-        'password': 'pw',
-        'salt': 'salt'
-    }
-    User(**user_attrs).save()
-    user = User.get(email)
-    assert user.num_logins == 1
-
+def test_get_all_users(tables):
+    assert isinstance(get_all_users_json(), list)

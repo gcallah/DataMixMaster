@@ -6,9 +6,12 @@ import subprocess
 import pytest
 import yaml
 
-from aql.parse import BEFORE_QUERIES, FREQ, QUERIES, ID, POST_JOIN, FILTER, \
-    ORIGIN
+from aql.parse import (
+    BEFORE_QUERIES, FREQ, QUERIES, ID, POST_JOIN, FILTER,
+    ORIGIN, SORT
+)
 from exceptions.exceptions import FileNotFoundErrorWithMsg
+import source.data_set as ds
 import common.params as prms
 import common.utils as utl
 from source.proc_req import _get_query_str, STRIP_NAN
@@ -40,9 +43,9 @@ def test_open_non_existant_spec_file():
         )
 
 
-def test_query_str_from_api_ids():
+def test_query_str():
     """
-    Test how we build an aql query given only api_ids and frequency.
+    Test how we build an aql query.
     """
     query_str = _get_query_str(
         api_ids=['1', '2'],
@@ -67,11 +70,13 @@ def test_query_str_from_client_req():
         api_ids=['1', '2'],
         client_req=True,
         freq='1D',
+        sort=ds.ASC
     )
     assert yaml.load(query_str) == {
         BEFORE_QUERIES: {
             FREQ: '1D'
         },
         QUERIES: [{ID: '1'}, {ID: '2'}],
-        POST_JOIN: {FILTER: STRIP_NAN}
+        POST_JOIN: {FILTER: STRIP_NAN,
+                    SORT: ds.ASC}
     }

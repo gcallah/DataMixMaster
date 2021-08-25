@@ -12,6 +12,22 @@ from user_auth.db import Session
 Base = declarative_base()
 
 
+def get_all_users_json() -> list:
+    """
+    Returns all users as a JSON list.
+    """
+    with Session() as session:
+        return [
+            {
+                'first_name': res.User.first_name,
+                'last_name': res.User.last_name,
+                'email': res.User.email,
+                'num_logins': res.User.num_logins
+            }
+            for res in list(session.execute(select(User)).fetchall())
+        ]
+
+
 class User(Base):
     """
     Table of our client users.
@@ -27,7 +43,7 @@ class User(Base):
     salt = Column(String, nullable=False)
     key = Column(String)
     issue_time = Column(DateTime)
-    num_logins = Column(Integer, default=1, server_default='1', nullable=False)
+    num_logins = Column(Integer, default=0, server_default='0', nullable=False)
 
     def __repr__(self):
         return f"""
@@ -51,6 +67,15 @@ class User(Base):
             session.commit()
             session.expunge(self)
         return self
+
+    def incr_login(self):
+        """
+        Increments login count by one.
+
+        TODO: concurrency safety
+        """
+        self.num_logins += 1
+        self.save()
 
     @classmethod
     def get(cls,

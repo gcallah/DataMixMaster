@@ -6,6 +6,8 @@ Tests for key discovery file.
 import pandas as pd
 
 import common.time_fmts as tfmt
+import dataset.discover_key as dkey
+import dataset.constants as dsc
 import source.data_set as ds
 
 
@@ -28,7 +30,7 @@ def test_time_series_daily_pk():
         'H': pd.Series(correct_index)
     })
 
-    df = ds.PKDiscover(dtype=ds.TIME_SERIES, stype='1' + tfmt.DAY).set_pk(df)
+    df = dkey.set_pk(dsc.TIME_SERIES, '1' + tfmt.DAY, df)
 
     assert df.index.equals(correct_index)
 
@@ -52,7 +54,7 @@ def test_time_series_every_other_day_pk():
         'H': pd.Series(correct_index)
     })
 
-    df = ds.PKDiscover(dtype=ds.TIME_SERIES, stype='2' + tfmt.DAY).set_pk(df)
+    df = dkey.set_pk(dsc.TIME_SERIES, '2' + tfmt.DAY, df)
 
     assert df.index.equals(correct_index)
 
@@ -81,6 +83,6 @@ def test_geographic_postal_code_pk():
         'H': pd.Series(correct_index)
     })
 
-    df = ds.PKDiscover(dtype=ds.GEOGRAPHIC, stype=ds.POSTAL_CODE).set_pk(df)
+    df = dkey.set_pk(dsc.GEOGRAPHIC, ds.POSTAL_CODE, df)
 
     assert df.index.equals(correct_index)

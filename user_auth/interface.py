@@ -1,13 +1,12 @@
 # Copyright 2021 API MixMaster LLC. All rights reserved.
 """
-Contains methods for parsing HTTP requests and returning responses.
+The interface for the user_auth package.
 """
-from flask import Request
+import user_auth.auth_key as ak
+import user_auth.login as lgn
+import user_auth.signup as sgn
 
 from exceptions.exceptions import Unauthorized
-from user_auth.auth_key import valid_key
-from user_auth.login import login
-from user_auth.signup import signup
 
 EMAIL = 'email'
 PASSWORD = 'password'
@@ -18,12 +17,11 @@ ORG = 'org'
 AUTH_KEY = 'Auth-Key'
 
 
-def signup_req(request: Request):
+def signup(args: dict):
     """
-    Processes a signup request.
+    Signs up a user. Returns authorization key.
     """
-    args = request.json
-    auth_key = signup(
+    auth_key = sgn.signup(
         args[EMAIL],
         args[PASSWORD],
         args[FIRST_NAME],
@@ -35,12 +33,11 @@ def signup_req(request: Request):
     }
 
 
-def login_req(request: Request):
+def login(args: dict):
     """
-    Process a login request.
+    Logins in a user. Returns authorization key.
     """
-    args = request.json
-    auth_key = login(
+    auth_key = lgn.login(
         args[EMAIL], args[PASSWORD]
     )
     return {
@@ -48,10 +45,11 @@ def login_req(request: Request):
     }
 
 
-def valid_key_req(request: Request):
+def valid_key(headers: dict):
     """
-    Processes a request to see if an authorizaiton key is valid.
+    Validates an authorization key. Raises "Unauthorized" exception if
+    the key is missing or invalid.
     """
-    if AUTH_KEY not in request.headers:
+    if AUTH_KEY not in headers:
         raise Unauthorized("No authentication key provided.")
-    valid_key(request.headers[AUTH_KEY])
+    ak.valid_key(headers[AUTH_KEY])

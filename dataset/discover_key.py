@@ -3,8 +3,49 @@ import numpy as np
 import pandas as pd
 
 import common.time_fmts as tfmt
+import dataset.constants as dsc
 
+COL_NM_IDX = 0
+SERIES_IDX = 1
+DIST_IDX = 1
 DATE_TIME_PD_TYPE = 'datetime64[ns]'
+
+
+def discover(metadata: dict, df: pd.DataFrame) -> pd.DataFrame:
+    """
+    Attempts to find and create a DataFrame's index using heuristics for the
+    DataSet's dtype and stype.
+    """
+    return set_pk(metadata.get(dsc.DTYPE), metadata.get(dsc.STYPE), df)
+
+
+def set_pk(dtype, stype, df: pd.DataFrame) -> pd.DataFrame:
+    """
+    Find and format the DataFrame's primary key.
+    """
+    return df.set_index(find_pk(dtype, stype, df))
+
+
+def find_pk(dtype, stype, df: pd.DataFrame) -> str:
+    """
+    Among columns with unique values, look for the best fit for the
+    DataSet's dtype and stype.
+    """
+    # look at columns with only unique elements
+    cols = [(nm, col) for nm, col in df.items() if is_unique(col)]
+    # for each column measure distance from ideal primary key
+    dists = map(lambda col: (col[COL_NM_IDX],
+                             distance(dtype, stype, col[SERIES_IDX])), cols)
+    # remove null measurements
+    dists = filter(lambda dist: dist[DIST_IDX] is not None, dists)
+    # find the one with minimum distance
+    min_col_dist = min(dists,
+                       default=None,
+                       key=lambda dist: dist[DIST_IDX])
+    if not min_col_dist:
+        raise Exception("Could not find primary key for DataSet.")
+    # from that one, return the column name:
+    return min_col_dist[COL_NM_IDX]
 
 
 def parse_period_code(stype) -> typing.Tuple[int, str]:
@@ -35,13 +76,11 @@ def distance(dtype, stype, series: pd.Series) -> float or None:
     Determine how "far away" some column is from matching what we want for
     a key.
     """
-    # for now a local import! must fix!
-    import source.data_set as ds
-    if dtype == ds.TIME_SERIES:
+    if dtype == dsc.TIME_SERIES:
         return time_series_dist(stype, series)
-    elif dtype == ds.GEOGRAPHIC:
+    elif dtype == dsc.GEOGRAPHIC:
         return postal_code_dist(series)
-    elif dtype == ds.AGE:
+    elif dtype == dsc.AGE:
         return age_dist(series)
     else:
         return None
@@ -78,7 +117,7 @@ def time_series_dist(stype: str, series: pd.Series) -> float or None:
 def postal_code_dist(series: pd.Series):
     """
     U.S. Postal codes are either five digits or ten digits w/ dash.
-    If it matches this criterion, return 0.
+    If it matches this criterion, return 0, else None.
     """
     try:
         is_zip = series.apply(lambda x: x is None or len(x) == 5
@@ -92,7 +131,8 @@ def postal_code_dist(series: pd.Series):
 
 def age_dist(stype: int, series: pd.Series) -> float or None:
     """
-    Currently this checks only if the ages are 1 unit apart.
+    This calculates how far the data series is from the ideal age series
+    which has each unit 1 apart.
     """
     try:
         int_series = series.astype('int64')

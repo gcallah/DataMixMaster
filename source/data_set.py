@@ -17,16 +17,13 @@ import pandas as pd
 import typing
 
 import common.time_fmts as tfmt
+import dataset.constants as dsc
 import dataset.discover_key as dkey
+import dataset.primary_key as pk
 
 from source.api import call, URL
 from source.add_cols import add_cols
 from source.response_parser import extract_df, ORIENTATION, DEF_ORIENTATION
-
-# types of DataSets:
-GEOGRAPHIC = 'geographic'
-AGE = 'age'
-TIME_SERIES = 'time series'
 
 # DataSet fields
 POSTAL_CODE = 'postal code'
@@ -70,8 +67,6 @@ DEF_DS_NAME = 'Data Set'
 DEF_DS_DESCR = 'Default Data Set'
 DEF_ORDER = ASC
 
-DATE = 'date'
-
 # pandas
 PANDAS_IDX_AXIS = 0
 PANDAS_COL_AXIS = 1
@@ -91,20 +86,6 @@ FIRST = 'first'
 SUM = 'sum'
 DEF_ORIGIN = 'start_day'
 
-#  a dict mapping (dtype, stype) to the standard API primary key name
-#   for that dtype and stype
-_TYPE_TO_PRIMARY_KEY = {
-    (TIME_SERIES, tfmt.DAY): DATE,
-    (TIME_SERIES, tfmt.WEEK): DATE,
-    (TIME_SERIES, tfmt.BEG_MONTH): DATE,
-    (TIME_SERIES, tfmt.END_MONTH): DATE,
-    (TIME_SERIES, tfmt.QUARTER): DATE,
-    (TIME_SERIES, tfmt.BEG_YEAR): DATE,
-    (TIME_SERIES, tfmt.END_YEAR): DATE,
-    (GEOGRAPHIC, POSTAL_CODE): POSTAL_CODE,
-    (AGE, tfmt.END_YEAR): AGE
-}
-
 # constants dealing with keys:
 KEY_TYPE = 'key_type'
 DISCOVER = 1
@@ -123,83 +104,37 @@ def fmt_date_index(dset, index):
     return index.strftime(date_format)
 
 
-def get_common_pk_nm(dtype: str, stype: str) -> str:
-    """
-    Returns the common primary key name for a DataSet of the given type.
-
-    Parameters
-    ----------
-    dtype : str
-        the datatype
-    stype : str
-        the subtype
-
-    Returns
-    -------
-    str
-        The common name of the DataSet's primary key.
-    """
-    if dtype in (TIME_SERIES, AGE):
-        return _TYPE_TO_PRIMARY_KEY[(dtype, stype[1:])]
-        # the following doesn't work but why?
-        # return tfmt.get_date_fmt(stype)
-    else:
-        # should make this a call also
-        return _TYPE_TO_PRIMARY_KEY[(dtype, stype)]
-
-
-def pk_by_col_nm(col_nm: str, df: pd.DataFrame):
-    """
-    Set col with col_nm as the DataFrame's index.
-    """
-    return df.set_index(col_nm)
-
-
-def make_pk(api: dict, df: pd.DataFrame) -> pd.DataFrame:
+def make_pk(metadata: dict, df: pd.DataFrame) -> pd.DataFrame:
     """
     Finds and creates a DataFrame's index from a DataFrame's columns.
     """
-    key_type = api.get(KEY_TYPE, DEF_KEY_TYPE)
+    key_type = metadata.get(KEY_TYPE, DEF_KEY_TYPE)
     ms = _KEY_TYPE_METHODS[key_type]
     for m in ms:
-        df = m(api, df)
+        df = m(metadata, df)
     return df
 
 
-def _discover(api: dict, df: pd.DataFrame) -> pd.DataFrame:
-    """
-    Attempts to find and create a DataFrame's index using heuristics for the
-    DataSet's dtype and stype.
-    """
-    return PKDiscover(
-        api.get(DTYPE),
-        api.get(STYPE)
-    ).set_pk(df)
+def _by_column_name(metadata: dict, df: pd.DataFrame) -> pd.DataFrame:
+    return pk.pk_by_col_nm(col_nm=metadata.get('pk_nm'), df=df)
 
 
-def _by_column_name(api: dict, df: pd.DataFrame) -> pd.DataFrame:
-    return pk_by_col_nm(
-        col_nm=api.get('pk_nm'),
-        df=df
-    )
-
-
-def _multi_col_datetime(api: dict, df: pd.DataFrame) -> pd.DataFrame:
+def _multi_col_datetime(metadata: dict, df: pd.DataFrame) -> pd.DataFrame:
     return multi_col_date(
-        api=api,
+        metadata=metadata,
         df=df
     )
 
 
-def _format(api: dict, df: pd.DataFrame) -> pd.DataFrame:
+def _format(metadata: dict, df: pd.DataFrame) -> pd.DataFrame:
     """
     We rename the primary key to a common name to easily
     merge DataFrames later on.
     """
-    common_pk_nm = get_common_pk_nm(api.get(DTYPE),
-                                    api.get(STYPE))
+    common_pk_nm = pk.get_common_pk_nm(metadata.get(DTYPE),
+                                       metadata.get(STYPE))
     df.index = df.index.rename(common_pk_nm)
-    _type_index(api.get(DTYPE), api.get(STYPE), df)
+    _type_index(metadata.get(DTYPE), metadata.get(STYPE), df)
     return df
 
 
@@ -207,7 +142,7 @@ def _type_index(dtype, stype, df):
     """
     Type-casts DataFrame index.
     """
-    if dtype == TIME_SERIES:
+    if dtype == dsc.TIME_SERIES:
         df.index = pd.to_datetime(df.index)
         fmt = tfmt.get_date_fmt(stype)
         df.index = df.index.strftime(fmt)
@@ -223,70 +158,11 @@ def _sort(_: dict, df: pd.DataFrame):
 
 
 _KEY_TYPE_METHODS = {
-    DISCOVER: [_discover, _format, _sort],
+    DISCOVER: [dkey.discover, _format, _sort],
     BY_COL_NM: [_by_column_name, _format, _sort],
     MULTI_COL_DATETIME: [_multi_col_datetime, _format, _sort],
     NO_OP: []
 }
-
-
-class PKDiscover:
-    """
-    The purpose of this class is to find and format a DataSet's primary key.
-
-    The DataSet's data type and sub-type determines how to find and
-    format the primary key. Hence this class must be initialized with that
-    information.
-
-    Parameters
-    ----------
-    dtype : str
-        The DataSet's data type.
-    stype : str
-        The DataSet's sub type.
-    """
-
-    def __init__(self,
-                 dtype: str,
-                 stype: str):
-        self.dtype = dtype
-        self.stype = stype
-
-    def set_pk(self,
-               df: pd.DataFrame) -> pd.DataFrame:
-        """
-        Find and format the DataFrame's primary key.
-        """
-        pk = self._find_pk(df)
-        return df.set_index(pk)
-
-    def _find_pk(self,
-                 df: pd.DataFrame) -> str:
-        """
-        Among columns with unique values, look for the best fit for the
-        DataSet's dtype and stype.
-        """
-        # look at columns with only unique elements
-        cols = [(nm, col) for nm, col in df.items() if dkey.is_unique(col)]
-
-        # for each column measure distance from ideal primary key
-        dists = map(lambda col: (col[0],
-                                 dkey.distance(self.dtype,
-                                               self.stype,
-                                               col[1])),
-                    cols)
-
-        # remove null measurements
-        dists = filter(lambda dist: dist[1] is not None, dists)
-
-        # find the one with minimum distance
-        min_col_dist = min(dists,
-                           default=None,
-                           key=lambda dist: dist[1])
-        if not min_col_dist:
-            raise Exception("Could not find primary key for DataSet.")
-        # from that one, return col the column name
-        return min_col_dist[0]
 
 
 PK_TOKENS = 'pk_tokens'
@@ -309,12 +185,12 @@ FMT_DATE_PART = {
 ISO_DATE_FMT = '%Y-%m-%d'
 
 
-def multi_col_date(api: dict, df: pd.DataFrame) -> pd.DataFrame:
+def multi_col_date(metadata: dict, df: pd.DataFrame) -> pd.DataFrame:
     """
     Sets DataFrame index for Time Series DataSets where the index is spread
     over multiple columns.
     """
-    pk_toks = api.get(PK_TOKENS)
+    pk_toks = metadata.get(PK_TOKENS)
     dt = pd.to_datetime(
         _dt_str(df, pk_toks),
         format=ISO_DATE_FMT
@@ -480,8 +356,8 @@ class DataSeries(object):
     def __init__(self, series: pd.Series):
         self.series = series
         self._FLOOR_METHODS = {
-            (TIME_SERIES, 'M'): self._floor_month,
-            (TIME_SERIES, 'Y'): self._floor_year
+            (dsc.TIME_SERIES, 'M'): self._floor_month,
+            (dsc.TIME_SERIES, 'Y'): self._floor_year
         }
 
     def interpolate(self, method=LINEAR):
@@ -579,9 +455,9 @@ class DataSet(object):
         self.data = df.sort_index(ascending=(self.order.lower() == ASC)) \
             if (df is not None) else None
         self._FLOOR_METHODS = {
-            (TIME_SERIES, tfmt.MONTH): DataSet._floor_month,
-            (TIME_SERIES, tfmt.YEAR): DataSet._floor_year,
-            (TIME_SERIES, tfmt.QUARTER): DataSet._floor_quarter,
+            (dsc.TIME_SERIES, tfmt.MONTH): DataSet._floor_month,
+            (dsc.TIME_SERIES, tfmt.YEAR): DataSet._floor_year,
+            (dsc.TIME_SERIES, tfmt.QUARTER): DataSet._floor_quarter,
         }
         # maps domain types to the default method used to transform
         # a dataset from a longer time to a shorter one.
@@ -642,8 +518,11 @@ class DataSet(object):
         ret = ret and self.order == other.order
         return ret
 
+    def set_index(self, new_index: str):
+        return self.data.set_index(new_index)
+
     def is_time_series(self):
-        return self.dtype == TIME_SERIES
+        return self.dtype == dsc.TIME_SERIES
 
     def get_col(self, nm: str):
         """
@@ -716,7 +595,7 @@ class DataSet(object):
         stype = ds_json[STYPE]
         df = pd.read_json(json.dumps(ds_json[DATA]), orient=DEF_JSON_ORIENT)
         df.index = df.index.astype('string')
-        if dtype == TIME_SERIES:
+        if dtype == dsc.TIME_SERIES:
             df.index = pd.to_datetime(df.index)
         # TODO: the index doesn't get a name from the json
         # find and use the common primary key name for it
@@ -771,7 +650,7 @@ class DataSet(object):
         if self.data is None:
             return None
         df = self.data.copy(deep=True)
-        if self.dtype == TIME_SERIES:
+        if self.is_time_series():
             date_format = tfmt.get_date_fmt(self.stype)
             df.index = df.index.strftime(date_format)
         json_str = df.to_json(orient=DEF_JSON_ORIENT)
@@ -784,7 +663,7 @@ class DataSet(object):
         str
             Returns our DataSet's data as a csv-formatted string.
         """
-        if self.dtype == TIME_SERIES:
+        if self.is_time_series():
             date_format = tfmt.get_date_fmt(self.stype)
             self.data.index = self.data.index.strftime(date_format)
         return self.data.to_csv()
@@ -1323,49 +1202,57 @@ TEST_RESP_JSON = {
 TEST_DF1 = pd.DataFrame(columns=[TEST_COL_NM],
                         data=[1, 2],
                         index=pd.date_range('2020-01-01',
-                                            periods=2, freq='1M', name=DATE))
+                                            periods=2, freq='1M',
+                                            name=dsc.DATE))
 TEST_DF2 = pd.DataFrame(columns=[TEST_COL_NM],
                         data=[3, 2],
                         index=pd.date_range('2020-01-01',
-                                            periods=2, freq='1M', name=DATE))
+                                            periods=2, freq='1M',
+                                            name=dsc.DATE))
 TEST_DF3 = pd.DataFrame(columns=[TEST_COL_NM],
                         data=[24, 20, 16, 8, 4, 0],
                         index=pd.date_range('2020-01-01',
-                                            periods=6, freq='1M', name=DATE))
+                                            periods=6, freq='1M',
+                                            name=dsc.DATE))
 TEST_DF4 = pd.DataFrame(columns=[TEST_COL_NM],
                         data=[1] * 24,
                         index=pd.date_range('2020-01-01',
-                                            periods=24, freq='1D', name=DATE))
+                                            periods=24, freq='1D',
+                                            name=dsc.DATE))
 TEST_DF_PCNT_CHANGE = pd.DataFrame(
     columns=[TEST_COL_NM],
     data=[0.1, 0.5, -0.7, 0.0, 1.1, -0.2],
     index=pd.date_range('2020-01-01',
-                        periods=6, freq='1M', name=DATE))
+                        periods=6, freq='1M', name=dsc.DATE))
 TEST_DF1M = pd.DataFrame(columns=[TEST_COL_NM],
                          data=[24],
                          index=pd.date_range('2020-02-15',
-                                             periods=1, freq='1M', name=DATE))
+                                             periods=1, freq='1M',
+                                             name=dsc.DATE))
 TEST_DF1Q = pd.DataFrame(columns=[TEST_COL_NM],
                          data=[3],
                          index=pd.date_range('2020-02-15',
-                                             periods=1, freq='1Q', name=DATE))
+                                             periods=1, freq='1Q',
+                                             name=dsc.DATE))
 TEST_DF1Y = pd.DataFrame(columns=[TEST_COL_NM],
                          data=[24],
                          index=pd.date_range('2020-03-15',
-                                             periods=1, freq='1Y', name=DATE))
+                                             periods=1, freq='1Y',
+                                             name=dsc.DATE))
 TEST_DF2Y = pd.DataFrame(columns=[TEST_COL_NM],
                          data=[24, 36],
                          index=pd.date_range('2020-03-15',
-                                             periods=2, freq='1Y', name=DATE))
+                                             periods=2, freq='1Y',
+                                             name=dsc.DATE))
 TEST_DF_CURRENT_YR = pd.DataFrame(
     columns=[TEST_COL_NM],
     data=[24],
     index=pd.date_range(f'{tfmt.now().year}-03-15',
-                        periods=1, freq='1Y', name=DATE))
+                        periods=1, freq='1Y', name=dsc.DATE))
 
 TEST_DS1 = DataSet(name="test dataset 1",
                    descr="test",
-                   dtype=TIME_SERIES,
+                   dtype=dsc.TIME_SERIES,
                    stype='1M',
                    cols=[Col(name=TEST_COL_NM,
                              type_='float64',
@@ -1373,7 +1260,7 @@ TEST_DS1 = DataSet(name="test dataset 1",
                    df=TEST_DF1)
 TEST_DS2 = DataSet(name="test ds 2",
                    descr="test",
-                   dtype=TIME_SERIES,
+                   dtype=dsc.TIME_SERIES,
                    stype='1M',
                    cols=[Col(name=TEST_COL_NM,
                              type_='float64',
@@ -1381,7 +1268,7 @@ TEST_DS2 = DataSet(name="test ds 2",
                    df=TEST_DF2)
 TEST_DS_PCNT_CHANGE = DataSet(name="test ds pcnt change",
                               descr="test",
-                              dtype=TIME_SERIES,
+                              dtype=dsc.TIME_SERIES,
                               stype='1M',
                               cols=[Col(name=TEST_COL_NM,
                                         type_='float64',
@@ -1389,7 +1276,7 @@ TEST_DS_PCNT_CHANGE = DataSet(name="test ds pcnt change",
                               df=TEST_DF_PCNT_CHANGE)
 TEST_DS_MONTHLY = DataSet(name="test ds monthly",
                           descr="test",
-                          dtype=TIME_SERIES,
+                          dtype=dsc.TIME_SERIES,
                           stype='1M',
                           cols=[Col(name=TEST_COL_NM,
                                     type_='float64',
@@ -1397,7 +1284,7 @@ TEST_DS_MONTHLY = DataSet(name="test ds monthly",
                           df=TEST_DF3)
 TEST_DS_DAILY = DataSet(name="test ds daily",
                         descr="test",
-                        dtype=TIME_SERIES,
+                        dtype=dsc.TIME_SERIES,
                         stype='1D',
                         cols=[Col(name=TEST_COL_NM,
                                   type_='float64',
@@ -1405,7 +1292,7 @@ TEST_DS_DAILY = DataSet(name="test ds daily",
                         df=TEST_DF4)
 TEST_DS_1MON = DataSet(name="test ds 1 month",
                        descr="test",
-                       dtype=TIME_SERIES,
+                       dtype=dsc.TIME_SERIES,
                        stype='1M',
                        cols=[Col(name=TEST_COL_NM,
                                  type_='float64',
@@ -1413,7 +1300,7 @@ TEST_DS_1MON = DataSet(name="test ds 1 month",
                        df=TEST_DF1M)
 TEST_DS_QUARTER = DataSet(name="test ds 1 month",
                           descr="test",
-                          dtype=TIME_SERIES,
+                          dtype=dsc.TIME_SERIES,
                           stype='1Q',
                           cols=[Col(name=TEST_COL_NM,
                                     type_='float64',
@@ -1421,7 +1308,7 @@ TEST_DS_QUARTER = DataSet(name="test ds 1 month",
                           df=TEST_DF1Q)
 TEST_DS_1YR = DataSet(name="test ds 1 year",
                       descr="test",
-                      dtype=TIME_SERIES,
+                      dtype=dsc.TIME_SERIES,
                       stype='1Y',
                       cols=[Col(name=TEST_COL_NM,
                                 type_='float64',
@@ -1429,7 +1316,7 @@ TEST_DS_1YR = DataSet(name="test ds 1 year",
                       df=TEST_DF1Y)
 TEST_DS_2YR = DataSet(name="test ds 2 years",
                       descr="test",
-                      dtype=TIME_SERIES,
+                      dtype=dsc.TIME_SERIES,
                       stype='1Y',
                       cols=[Col(name=TEST_COL_NM,
                                 type_='float64',
@@ -1437,7 +1324,7 @@ TEST_DS_2YR = DataSet(name="test ds 2 years",
                       df=TEST_DF2Y)
 TEST_DS_CURRENT_YR = DataSet(name="test ds 1 year",
                              descr="test",
-                             dtype=TIME_SERIES,
+                             dtype=dsc.TIME_SERIES,
                              stype='1Y',
                              cols=[Col(name=TEST_COL_NM,
                                        type_='float64',
@@ -1458,7 +1345,7 @@ def from_csv_file(file_path: typing.Union[str, pathlib.Path]) -> DataSet:
     return DataSet(
         name=str(file_path),
         descr=str(file_path),
-        dtype=TIME_SERIES,
+        dtype=dsc.TIME_SERIES,
         stype=_infer_stype(df),
         df=df,
         cols=[Col(name=col_nm) for col_nm in df]

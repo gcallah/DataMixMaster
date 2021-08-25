@@ -4,6 +4,7 @@
 
 touch rebuild
 
+cd $PROJ_DIR
 # Revert any changes made to the staging DB.
 git checkout user_auth/user_staging.db
 # get new source code onto the server
@@ -18,4 +19,6 @@ if [[ ! -z ${DB_UPGRADE_SCRIPT} ]]; then
 fi
 echo "Going to reboot the webserver"
 API_TOKEN=$API_TOKEN pa_reload_webapp.py $PA_DOMAIN
+# go back to root project dir
+cd $PROJ_DIR
 touch reboot

@@ -4,6 +4,8 @@ Test helpers.
 import random
 import string
 
+TEST_PW = 'password'
+
 
 def gen_email():
     """
