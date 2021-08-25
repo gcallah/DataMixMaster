@@ -16,12 +16,13 @@ import user_auth as ua
 
 import common.params as prms
 
+import data.api_db as adb
+
 import source.data_set as ds
 from exceptions.exceptions import ExceptionWithCodeAndMsg
 from common.log import log_info
 from source.client import get_page
 import source.req_handler as rh
-from source.api_db import get_active_APIs
 
 app = Flask(__name__)
 app.config['RESTX_ERROR_404_HELP'] = False
@@ -191,7 +192,7 @@ class APIs(Resource):
         """
         Responds with information on all active APIs.
         """
-        return get_active_APIs()
+        return adb.get_apis(active_only=True)
 
 
 @app_api.route(FETCH_DATA)
