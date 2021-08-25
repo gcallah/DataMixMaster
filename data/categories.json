@@ -10,7 +10,7 @@
     "HEALT": "Health Data",
     "MACRO": "Macroeconomic Data",
     "PRODU": "Producer Data",
-    "REALE": "Real Estate Markets"
-    "SOVER": "Sovereign Debt Markets"
+    "REALE": "Real Estate Markets",
+    "SOVER": "Sovereign Debt Markets",
     "TRADE": "International Trade"
 }
