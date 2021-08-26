@@ -59,6 +59,7 @@ LOGIN = '/login'
 VALID_KEY = '/valid_key'
 ENDPOINTS = '/endpoints'
 APIS = '/APIs'
+CATS = '/Categories'
 FETCH_DATA = '/fetch_data'
 HOME = '/Home'
 HELLO = '/hello'
@@ -142,7 +143,6 @@ class Endpoints(Resource):
     For this endpoint only, it is OK to have lots of code in here, since
     this endpoint deals with endpoints.
     """
-
     def get(self):
         """
         List our endpoints and their documentation.
@@ -182,11 +182,22 @@ class Endpoints(Resource):
         return method_dict
 
 
+@app_api.route(CATS)
+class Cats(Resource):
+    """
+    This endpoint lists all available APIs.
+    """
+    def get(self):
+        """
+        Returns our API categories as a dictionary.
+        """
+        return adb.get_cats()
+
+
 @app_api.route(APIS)
 class APIs(Resource):
     """
     This endpoint lists all available external APIs.
-    It will interact with our `api_db` to do this.
     """
     def get(self):
         """

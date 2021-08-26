@@ -154,6 +154,16 @@ def test_html_fetch(client):
     assert resp.status_code == OK
 
 
+def test_get_cats(client):
+    """
+    Our categories have to be a dictionary.
+    And there had better be more than one of them!
+    """
+    cats = client.get(endp.CATS)
+    assert isinstance(cats.json, dict)
+    assert len(cats.json) > 1
+
+
 def test_menubar(client):
     resp = client.get('/menubar')
     assert resp.json[TYPE] == MENU
