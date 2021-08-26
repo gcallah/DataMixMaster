@@ -4,6 +4,8 @@ Module for driving the client's user interface.
 """
 from http.client import NOT_FOUND
 
+import source.req_handler as rh
+
 TYPE = 'type'
 MENU = 'menu'
 FORM = 'form'
@@ -103,6 +105,11 @@ QUERY_FORM_PAGE = {
         },
         {
             NAME: 'origin',
+            TYPE: STR,
+            VAL: None
+        },
+        {
+            NAME: rh.SORT,
             TYPE: STR,
             VAL: None
         }
