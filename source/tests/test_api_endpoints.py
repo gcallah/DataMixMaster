@@ -160,8 +160,8 @@ def test_get_cats(client):
     And there had better be more than one of them!
     """
     cats = client.get(endp.CATS)
-    assert isinstance(cats, dict)
-    assert len(cats) > 1
+    assert isinstance(cats.json, dict)
+    assert len(cats.json) > 1
 
 
 def test_menubar(client):
