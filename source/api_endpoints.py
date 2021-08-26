@@ -16,6 +16,7 @@ import clients.sfa as sfa
 import user_auth as ua
 
 import common.params as prms
+import common.str_utils as su
 
 import data.api_db as adb
 
@@ -28,6 +29,9 @@ import source.req_handler as rh
 
 app = Flask(__name__)
 app.config['RESTX_ERROR_404_HELP'] = False
+app.config['JSON_SORT_KEYS'] = su.is_true(
+    os.getenv('FLASK_JSON_SORT_KEYS', 'False')
+)
 
 CORS(app)
 api = Api(app)
