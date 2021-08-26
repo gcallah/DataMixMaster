@@ -5,6 +5,7 @@
 touch rebuild
 
 cd $PROJ_DIR
+echo "Rebuilding in $PWD ..."
 # Revert any changes made to the staging DB.
 git checkout user_auth/user_staging.db
 # get new source code onto the server
