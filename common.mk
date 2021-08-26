@@ -7,6 +7,7 @@ export DATASET_DIR = $(PROJ_DIR)/dataset
 export USER_AUTH_DIR = $(PROJ_DIR)/user_auth
 export SFA_DIR = $(PROJ_DIR)/sfa
 export CONV_DIR = $(PROJ_DIR)/converters
+export REPORTS_DIR = $(PROJ_DIR)/reports
 export LIB_DIR = $(PROJ_DIR)/common
 export DOCS_DIR = $(PROJ_DIR)/docs
 export HTML_DOCS_DIR = $(DOCS_DIR)/source

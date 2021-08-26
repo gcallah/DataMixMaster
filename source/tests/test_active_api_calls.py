@@ -4,7 +4,7 @@ import random
 import warnings
 from http.client import OK
 
-from source.api_db import get_active_APIs
+from data.api_db import get_apis
 from source.tests.decorators import force_external_calls
 
 NUM_API_TEST_CALLS = "NUM_TEST_CALLS"
@@ -18,13 +18,11 @@ def test_active_api_calls(client):
     When run locally, this will test only DEF_TEST_CALLS
     randomly-chosen active apis.
     """
-    active_api_ids = get_active_APIs()
-
+    active_api_ids = get_apis(active_only=False)
     test_api_ids = random.sample(
         list(active_api_ids.keys()),
         k=int(os.getenv(NUM_API_TEST_CALLS, DEF_NUM_API_TEST_CALLS))
     )
-
     for api_id in test_api_ids:
         if client.get(f'/fetch_data?api_ids={api_id}').status_code != OK:
             warnings.warn(f"API (id = {api_id}) call failed.")

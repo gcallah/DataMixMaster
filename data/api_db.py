@@ -10,7 +10,8 @@ CAT_KEY = 'cat'
 TEST_CAT_KEY = 'MACRO'
 NONSENSE_CAT_KEY = 'WACKY!'
 
-DATA_DIR = pathlib.Path(os.getenv('DATA_DIR', '.'))
+KOUKOU_DIR = pathlib.Path(os.getenv('KOUKOU_HOME', '.'))
+DATA_DIR = KOUKOU_DIR / 'data'
 API_DB = 'APIs.json'
 API_PATH = DATA_DIR / API_DB
 CAT_DB = 'categories.json'
