@@ -4,7 +4,9 @@
 This file contains the tests for our app's endpoints.
 """
 from http.client import OK, NOT_FOUND, FORBIDDEN
+import sys
 
+import data.api_db as adb
 import source.data_set as ds
 import source.api_endpoints as endp
 from source.api import get_api
@@ -162,6 +164,17 @@ def test_get_cats(client):
     cats = client.get(endp.CATS)
     assert isinstance(cats.json, dict)
     assert len(cats.json) > 1
+
+
+def test_get_apis_by_cat(client):
+    """
+    Should return the APIs for just one category.
+    """
+    resp = client.get(f'{endp.APIS}?{endp.CAT}={adb.TEST_CAT_KEY}')
+    apis = resp.get_json()
+    print(apis, file=sys.stderr)
+    for api in apis:
+        assert apis[api][endp.CAT] == adb.TEST_CAT_KEY
 
 
 def test_menubar(client):
