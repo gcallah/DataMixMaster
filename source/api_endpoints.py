@@ -3,6 +3,7 @@
 This module contains all of our endpoints, and their documentation.
 """
 import os
+from http import HTTPStatus
 
 from pathlib import Path
 
@@ -15,9 +16,11 @@ import clients.sfa as sfa
 import user_auth as ua
 
 import common.params as prms
+import common.str_utils as su
 
 import data.api_db as adb
 
+import source.api_common as acmn
 import source.data_set as ds
 from exceptions.exceptions import ExceptionWithCodeAndMsg
 from common.log import log_info
@@ -26,9 +29,12 @@ import source.req_handler as rh
 
 app = Flask(__name__)
 app.config['RESTX_ERROR_404_HELP'] = False
+app.config['JSON_SORT_KEYS'] = su.is_true(
+    os.getenv('FLASK_JSON_SORT_KEYS', 'False')
+)
 
 CORS(app)
-app_api = Api(app)
+api = Api(app)
 
 DEF_PORT = 8000
 LOCAL_HOST = '127.0.0.1'
@@ -40,7 +46,7 @@ PROJ_DIR = os.getenv('PROJ_DIR', default='')
 REQ_API_FLDS = [ds.NAME, ds.DESCR, ds.DTYPE, ds.STYPE, ds.OUR_HDRS,
                 ds.API_RESP_HDRS, ds.COLS, ds.DATA]
 
-signup_fields = app_api.model('SignUp', {
+signup_fields = api.model('SignUp', {
     ua.EMAIL: fields.String,
     ua.PASSWORD: fields.String,
     ua.FIRST_NAME: fields.String,
@@ -48,7 +54,7 @@ signup_fields = app_api.model('SignUp', {
     ua.ORG: fields.String
 })
 
-login_fields = app_api.model('Login', {
+login_fields = api.model('Login', {
     ua.EMAIL: fields.String,
     ua.PASSWORD: fields.String
 })
@@ -66,15 +72,15 @@ HELLO = '/hello'
 
 # The following is for our tests:
 VALID_ENDPOINTS = [SIGNUP, LOGIN, VALID_KEY, APIS, HOME, ENDPOINTS,
-                   HELLO, FETCH_DATA]
+                   HELLO, FETCH_DATA, CATS]
 
 
-@app_api.route(SIGNUP)
+@api.route(SIGNUP)
 class SignUp(Resource):
     """
     For user signup.
     """
-    @app_api.expect(signup_fields)
+    @api.expect(signup_fields)
     def post(self):
         """
         Create user and return an auth key.
@@ -82,12 +88,12 @@ class SignUp(Resource):
         return ua.signup(request.json)
 
 
-@app_api.route(LOGIN)
+@api.route(LOGIN)
 class Login(Resource):
     """
     For user login.
     """
-    @app_api.expect(login_fields)
+    @api.expect(login_fields)
     def post(self):
         """
         Login and return an auth key.
@@ -95,7 +101,7 @@ class Login(Resource):
         return ua.login(request.json)
 
 
-@app_api.route(VALID_KEY)
+@api.route(VALID_KEY)
 class ValidKey(Resource):
     """
     Indicates whether the provided auth key is valid.
@@ -108,8 +114,8 @@ class ValidKey(Resource):
         return ua.valid_key(dict(request.headers))
 
 
-@app_api.route(f'/{sfa.SFA_DIR}')
-@app_api.route(f'/{sfa.SFA_DIR}/<path:path>')
+@api.route(f'/{sfa.SFA_DIR}')
+@api.route(f'/{sfa.SFA_DIR}/<path:path>')
 class SFAHome(Resource):
     """
     Our class for handling static web pages served from our flaskrestx server.
@@ -124,7 +130,7 @@ class SFAHome(Resource):
                                           path=path).read_text())
 
 
-@app_api.route(HELLO)
+@api.route(HELLO)
 class Hello(Resource):
     """
     A simple endpoint to ping and see if the server is running.
@@ -136,7 +142,7 @@ class Hello(Resource):
         return {"message": "Hello, World!"}
 
 
-@app_api.route(ENDPOINTS)
+@api.route(ENDPOINTS)
 class Endpoints(Resource):
     """
     This endpoint lists all of our endpoints.
@@ -182,7 +188,7 @@ class Endpoints(Resource):
         return method_dict
 
 
-@app_api.route(CATS)
+@api.route(CATS)
 class Cats(Resource):
     """
     This endpoint lists all available APIs.
@@ -194,33 +200,43 @@ class Cats(Resource):
         return adb.get_cats()
 
 
-@app_api.route(APIS)
+CAT = 'cat'
+
+
+@api.route(APIS)
 class APIs(Resource):
     """
     This endpoint lists all available external APIs.
+    If `cat` is filled in get only APIs for that category.
     """
+    @api.doc(params={CAT: "If not None, get just this category."})
+    @api.response(HTTPStatus.OK, 'Success')
     def get(self):
         """
         Responds with information on all active APIs.
         """
-        return adb.get_apis(active_only=True)
+        args = acmn.get_args(request)
+        if args.get(CAT) is None:
+            return adb.get_apis(active_only=True)
+        else:
+            return adb.get_apis_by_cat(args[CAT])
 
 
-@app_api.route(FETCH_DATA)
+@api.route(FETCH_DATA)
 class FetchData(Resource):
     """
     Fetch and format the data for one or more API keys.
     """
-    @app_api.doc(params={prms.API_IDS: 'Comma separated list of API IDs',
-                         'fmt': '"json", "csv" or "html" (defaults to "json")',
-                         'page': 'whether we return full html page or just '
-                                 'table (applies only where fmt=html)',
-                         'spec_file_nm': 'the name of the join spec yaml file',
-                         'title': 'The title of the resulting DataSet',
-                         'freq': 'The desired result frequency of the result '
-                                 'dataset.',
-                         rh.ORIGIN: 'A date the data should pass through.',
-                         rh.SORT: "The index's sort order."})
+    @api.doc(params={prms.API_IDS: 'Comma separated list of API IDs',
+                     'fmt': '"json", "csv" or "html" (defaults to "json")',
+                     'page': 'whether we return full html page or just '
+                             'table (applies only where fmt=html)',
+                     'spec_file_nm': 'the name of the join spec yaml file',
+                     'title': 'The title of the resulting DataSet',
+                     'freq': 'The desired result frequency of the result '
+                             'dataset.',
+                     rh.ORIGIN: 'A date the data should pass through.',
+                     rh.SORT: "The index's sort order."})
     def get(self):
         """
         Fetch and format the data for one or more API keys.
@@ -228,7 +244,7 @@ class FetchData(Resource):
         return rh.handle_fetch_req(request)
 
 
-@app_api.route(HOME)
+@api.route(HOME)
 class Home(Resource):
     """
     This gets us our home page.
@@ -240,7 +256,7 @@ class Home(Resource):
         return render_template('index.html')
 
 
-@app_api.route('/<path:path>')
+@api.route('/<path:path>')
 class ClientPage(Resource):
     """
     Returns information to clients about the menu bar.
@@ -252,7 +268,7 @@ class ClientPage(Resource):
         return get_page(path)
 
 
-@app_api.errorhandler(ExceptionWithCodeAndMsg)
+@api.errorhandler(ExceptionWithCodeAndMsg)
 def _handle_exception_with_code_and_msg(error):
     return {'message': error.message}, int(error.http_code)
 

@@ -10,13 +10,13 @@ from flask import Response, make_response, Request
 import common.log as lg
 from aql.parse import FREQ
 from common.params import API_IDS, API_ID
-from converters.convert import convert, JSON, CSV, HTML
+from converters.convert import convert, SORTED_JSON, JSON, CSV, HTML
 from source.data_set import DataSet
 from exceptions.exceptions import (
-    UnknownDataSetFormatError, MethodNotAllowedError,
-    UnknownSubprocessError, SubprocessError
-)
+    UnknownDataSetFormatError, UnknownSubprocessError, SubprocessError
+    )
 from common.str_utils import is_true
+import source.api_common as acmn
 
 SOURCE_DIR = os.getenv('SOURCE_DIR', default=Path(__file__).parent.absolute())
 
@@ -41,7 +41,7 @@ def handle_fetch_req(request: Request):
     """
     Handle requests to fetch data.
     """
-    args = _get_args(request)
+    args = acmn.get_args(request)
     env = _get_subproc_env(
         args.get(API_ID),
         args.get(API_IDS),
@@ -57,24 +57,15 @@ def handle_fetch_req(request: Request):
     if title is not None:
         ds.set_title(args.get(TITLE))
     return _fmt_ds_resp(ds,
-                        fmt=args.get(FMT, 'json'),
+                        fmt=_get_resp_format(args),
                         page=is_true(args.get(PAGE, 'true')))
 
 
-def _get_args(request) -> dict:
-    """
-    Gets the relevant args from the request.
-
-    If the request method is GET, we get the args from the url parameters.
-    If the request method is POST, we get the args from the request body.
-    """
-    if request.method == 'GET':
-        args = request.args.to_dict()
-    elif request.method == 'POST':
-        args = request.json
-    else:
-        raise MethodNotAllowedError(f"Method {request.method} not allowed.")
-    return args
+def _get_resp_format(args):
+    fmt = args.get(FMT, JSON)
+    if fmt == JSON and args.get(SORT):
+        return SORTED_JSON
+    return fmt
 
 
 def subproc_fetch(env) -> DataSet:
@@ -169,5 +160,6 @@ def html_resp(resp, ds) -> Response:
 RESP_META = {
     JSON: json_resp,
     CSV: csv_resp,
-    HTML: html_resp
+    HTML: html_resp,
+    SORTED_JSON: json_resp,
 }

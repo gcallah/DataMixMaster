@@ -39,7 +39,7 @@ def test_get_apis_by_cat():
     and the NONSENSE_CAT_KEY will return 0.
     """
     apis = adb.get_apis_by_cat(adb.TEST_CAT_KEY)
-    assert isinstance(apis, list)
+    assert isinstance(apis, dict)
     assert len(apis) >= 1
     no_apis = adb.get_apis_by_cat(adb.NONSENSE_CAT_KEY)
     assert len(no_apis) == 0

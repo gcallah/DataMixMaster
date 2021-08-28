@@ -45,15 +45,14 @@ def get_apis(active_only=True) -> dict:
         return {id_: api for id_, api in api_data.items() if api['active']}
 
 
-def get_apis_by_cat(cat_code) -> list:
+def get_apis_by_cat(cat_code) -> dict:
     """
-    Return a list of all APIs in a given category.
-    Q: Is there a reason we should return a dict instead?
+    Return a dict of all APIs in a given category.
     """
     api_data = load_table(API_PATH)
-    apis = []
+    apis = {}
     for api_id, api_details in api_data.items():
         if CAT_KEY in api_details:
             if api_details[CAT_KEY] == cat_code:
-                apis.append((api_id, api_details))
+                apis[api_id] = api_details
     return apis
