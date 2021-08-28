@@ -679,9 +679,9 @@ class DataSet(object):
         json_str = df.to_json(orient=orient)
         return json.loads(json_str)
 
-    def _data_to_sorted_json(self) -> dict or None:
+    def _data_to_sorted_json(self) -> List[dict] or None:
         """
-        Represent our data as a jsonifiable dict.
+        Represent our data as a jsonifiable array.
         """
         return self._data_to_json(SORTED_JSON_ORIENT)
 

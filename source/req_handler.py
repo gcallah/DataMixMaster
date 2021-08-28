@@ -10,7 +10,7 @@ from flask import Response, make_response, Request
 import common.log as lg
 from aql.parse import FREQ
 from common.params import API_IDS, API_ID
-from converters.convert import convert, JSON, CSV, HTML
+from converters.convert import convert, SORTED_JSON, JSON, CSV, HTML
 from source.data_set import DataSet
 from exceptions.exceptions import (
     UnknownDataSetFormatError, UnknownSubprocessError, SubprocessError
@@ -57,8 +57,15 @@ def handle_fetch_req(request: Request):
     if title is not None:
         ds.set_title(args.get(TITLE))
     return _fmt_ds_resp(ds,
-                        fmt=args.get(FMT, 'json'),
+                        fmt=_get_resp_format(args),
                         page=is_true(args.get(PAGE, 'true')))
+
+
+def _get_resp_format(args):
+    fmt = args.get(FMT, JSON)
+    if fmt == JSON and args.get(SORT):
+        return SORTED_JSON
+    return fmt
 
 
 def subproc_fetch(env) -> DataSet:
@@ -153,5 +160,6 @@ def html_resp(resp, ds) -> Response:
 RESP_META = {
     JSON: json_resp,
     CSV: csv_resp,
-    HTML: html_resp
+    HTML: html_resp,
+    SORTED_JSON: json_resp,
 }
