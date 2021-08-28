@@ -666,7 +666,7 @@ class DataSet(object):
             return []
         return [col.to_json() for col in self.cols]
 
-    def _data_to_json(self) -> dict or None:
+    def _data_to_json(self, orient=DEF_JSON_ORIENT) -> dict or None:
         """
         Represent our data as a jsonifiable dict.
         """
@@ -676,21 +676,14 @@ class DataSet(object):
         if self.is_time_series():
             date_format = tfmt.get_date_fmt(self.stype)
             df.index = df.index.strftime(date_format)
-        json_str = df.to_json(orient=DEF_JSON_ORIENT)
+        json_str = df.to_json(orient=orient)
         return json.loads(json_str)
 
     def _data_to_sorted_json(self) -> dict or None:
         """
         Represent our data as a jsonifiable dict.
         """
-        if self.data is None:
-            return None
-        df = self.data.copy(deep=True)
-        if self.is_time_series():
-            date_format = tfmt.get_date_fmt(self.stype)
-            df.index = df.index.strftime(date_format)
-        json_str = df.to_json(orient=SORTED_JSON_ORIENT)
-        return json.loads(json_str)
+        return self._data_to_json(SORTED_JSON_ORIENT)
 
     def to_csv(self) -> str:
         """
