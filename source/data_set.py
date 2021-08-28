@@ -63,6 +63,7 @@ DESC = 'desc'
 
 ORDER = 'order'
 DEF_JSON_ORIENT = 'index'
+SORTED_JSON_ORIENT = 'table'
 DEF_DS_NAME = 'Data Set'
 DEF_DS_DESCR = 'Default Data Set'
 DEF_ORDER = ASC
@@ -635,6 +636,28 @@ class DataSet(object):
             ORDER: self.order
         }
 
+    def to_sorted_json(self):
+        """
+        Returns
+        -------
+        dict
+            The DataSet as a jsonifiable dict whose data is presented
+            as an array.
+        """
+        return {
+            NAME: self.name,
+            DESCR: self.descr,
+            TAG: self.tag,
+            DTYPE: self.dtype,
+            STYPE: self.stype,
+            OUR_HDRS: self.our_hdrs,
+            API_RESP_HDRS: self.api_resp_hdrs,
+            COLS: self._cols_to_json(),
+            DATA: self._data_to_sorted_json(),
+            ORIENTATION: self.orientation,
+            ORDER: self.order
+        }
+
     def _cols_to_json(self) -> List[dict]:
         """
         Represent our Cols as a jsonifiable list.
@@ -654,6 +677,19 @@ class DataSet(object):
             date_format = tfmt.get_date_fmt(self.stype)
             df.index = df.index.strftime(date_format)
         json_str = df.to_json(orient=DEF_JSON_ORIENT)
+        return json.loads(json_str)
+
+    def _data_to_sorted_json(self) -> dict or None:
+        """
+        Represent our data as a jsonifiable dict.
+        """
+        if self.data is None:
+            return None
+        df = self.data.copy(deep=True)
+        if self.is_time_series():
+            date_format = tfmt.get_date_fmt(self.stype)
+            df.index = df.index.strftime(date_format)
+        json_str = df.to_json(orient=SORTED_JSON_ORIENT)
         return json.loads(json_str)
 
     def to_csv(self) -> str:

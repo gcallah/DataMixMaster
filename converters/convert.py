@@ -7,6 +7,7 @@ import source.data_set as ds
 import converters.html_conv as hconv
 
 JSON = 'json'
+SORTED_JSON = 'sorted_json'
 CSV = 'csv'
 HTML = 'html'
 
@@ -17,6 +18,10 @@ def convert(dset: ds.DataSet, fmt: str, **kwargs):
 
 def to_json(dset: ds.DataSet, **kwargs):
     return dset.to_json()
+
+
+def to_sorted_json(dset: ds.DataSet, **kwargs):
+    return dset.to_sorted_json()
 
 
 def to_csv(dset: ds.DataSet, **kwargs):
@@ -30,5 +35,6 @@ def to_html(dset: ds.DataSet, **kwargs):
 _CONVERTERS = {
     JSON: to_json,
     CSV: to_csv,
-    HTML: to_html
+    HTML: to_html,
+    SORTED_JSON: to_sorted_json
 }
