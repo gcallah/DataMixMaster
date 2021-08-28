@@ -10,7 +10,7 @@ from flask import Response, make_response, Request
 import common.log as lg
 from aql.parse import FREQ
 from common.params import API_IDS, API_ID
-from converters.convert import convert, SORTED_JSON, JSON, CSV, HTML
+import converters.convert as conv
 from source.data_set import DataSet
 from exceptions.exceptions import (
     UnknownDataSetFormatError, UnknownSubprocessError, SubprocessError
@@ -62,9 +62,9 @@ def handle_fetch_req(request: Request):
 
 
 def _get_resp_format(args):
-    fmt = args.get(FMT, JSON)
-    if fmt == JSON and args.get(SORT):
-        return SORTED_JSON
+    fmt = args.get(FMT, conv.JSON)
+    if fmt == conv.JSON and args.get(SORT):
+        return conv.SORTED_JSON
     return fmt
 
 
@@ -131,9 +131,9 @@ def _fmt_ds_resp(ds: DataSet,
     """
     Returns DataSet in Flask Response according to the prescribed format.
     """
-    f_ds = convert(dset=ds,
-                   fmt=fmt,
-                   page=page)
+    f_ds = conv.convert(dset=ds,
+                        fmt=fmt,
+                        page=page)
     resp = make_response(f_ds)
     try:
         return RESP_META[fmt](resp, ds)
@@ -158,8 +158,8 @@ def html_resp(resp, ds) -> Response:
 
 
 RESP_META = {
-    JSON: json_resp,
-    CSV: csv_resp,
-    HTML: html_resp,
-    SORTED_JSON: json_resp,
+    conv.JSON: json_resp,
+    conv.CSV: csv_resp,
+    conv.HTML: html_resp,
+    conv.SORTED_JSON: json_resp,
 }
