@@ -149,6 +149,10 @@ def freq_diff(unit1: str, freq1: int, unit2: str, freq2: int) -> int:
     return period_seconds(unit1, freq1) - period_seconds(unit2, freq2)
 
 
+def fmt_dt(d: dt.datetime, fmt: str):
+    return d.strftime(fmt)
+
+
 def get_date_fmt(date_code):
     """
     The date code should be a pandas date code like

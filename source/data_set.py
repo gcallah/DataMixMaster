@@ -685,12 +685,16 @@ class DataSet(object):
         Represent our data as a jsonifiable array.
         """
         return [
-            [index] + self._sorted_row(row, cols_json)
+            self._sorted_row(index, row, cols_json)
             for index, row in self.iterrows()
         ]
 
-    def _sorted_row(self, row, cols_json):
-        return [row[col[NAME]] for col in cols_json]
+    def _sorted_row(self, index, row, cols_json):
+        index_str = tfmt.fmt_dt(
+            index.to_pydatetime(),
+            tfmt.get_date_fmt(self.stype)
+        )
+        return [index_str] + [row[col[NAME]] for col in cols_json]
 
     def to_csv(self) -> str:
         """
