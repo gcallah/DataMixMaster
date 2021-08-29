@@ -63,7 +63,7 @@ DESC = 'desc'
 
 ORDER = 'order'
 DEF_JSON_ORIENT = 'index'
-SORTED_JSON_ORIENT = 'table'
+PANDAS_TABLE_ORIENT_DATA = 'data'
 DEF_DS_NAME = 'Data Set'
 DEF_DS_DESCR = 'Default Data Set'
 DEF_ORDER = ASC
@@ -644,6 +644,7 @@ class DataSet(object):
             The DataSet as a jsonifiable dict whose data is presented
             as an array.
         """
+        cols_json = self._cols_to_json()
         return {
             NAME: self.name,
             DESCR: self.descr,
@@ -652,8 +653,8 @@ class DataSet(object):
             STYPE: self.stype,
             OUR_HDRS: self.our_hdrs,
             API_RESP_HDRS: self.api_resp_hdrs,
-            COLS: self._cols_to_json(),
-            DATA: self._data_to_sorted_json(),
+            COLS: cols_json,
+            DATA: self._data_to_sorted_json(cols_json),
             ORIENTATION: self.orientation,
             ORDER: self.order
         }
@@ -679,11 +680,17 @@ class DataSet(object):
         json_str = df.to_json(orient=orient)
         return json.loads(json_str)
 
-    def _data_to_sorted_json(self) -> List[dict] or None:
+    def _data_to_sorted_json(self, cols_json) -> List[dict] or None:
         """
         Represent our data as a jsonifiable array.
         """
-        return self._data_to_json(SORTED_JSON_ORIENT)
+        return [
+            [index] + self._sorted_row(row, cols_json)
+            for index, row in self.iterrows()
+        ]
+
+    def _sorted_row(self, row, cols_json):
+        return [row[col[NAME]] for col in cols_json]
 
     def to_csv(self) -> str:
         """
