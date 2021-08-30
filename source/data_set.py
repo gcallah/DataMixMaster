@@ -67,6 +67,7 @@ PANDAS_TABLE_ORIENT_DATA = 'data'
 DEF_DS_NAME = 'Data Set'
 DEF_DS_DESCR = 'Default Data Set'
 DEF_ORDER = ASC
+IDX_COL_POSITION = 0
 
 # pandas
 PANDAS_IDX_AXIS = 0
@@ -644,7 +645,7 @@ class DataSet(object):
             The DataSet as a jsonifiable dict whose data is presented
             as an array.
         """
-        cols_json = self._cols_to_json()
+        cols_json = self._cols_to_sorted_json()
         return {
             NAME: self.name,
             DESCR: self.descr,
@@ -666,6 +667,17 @@ class DataSet(object):
         if not self.cols:
             return []
         return [col.to_json() for col in self.cols]
+
+    def _cols_to_sorted_json(self) -> List[dict]:
+        """
+        Represent our Cols as a jsonifiable list.
+        """
+        if not self.cols:
+            return []
+        index_col = Col(
+            name=pk.get_common_pk_nm(self.dtype, self.stype)
+        ).to_json()
+        return [index_col] + [col.to_json() for col in self.cols]
 
     def _data_to_json(self, orient=DEF_JSON_ORIENT) -> dict or None:
         """
@@ -690,11 +702,18 @@ class DataSet(object):
         ]
 
     def _sorted_row(self, index, row, cols_json):
+        return self._sorted_row_index(index) \
+               + self._sorted_row_values(row, cols_json)
+
+    def _sorted_row_index(self, index) -> List:
         index_str = tfmt.fmt_dt(
             index.to_pydatetime(),
             tfmt.get_date_fmt(self.stype)
         )
-        return [index_str] + [row[col[NAME]] for col in cols_json]
+        return [index_str]
+
+    def _sorted_row_values(self, row, cols_json) -> List:
+        return [row[col[NAME]] for col in cols_json[IDX_COL_POSITION + 1:]]
 
     def to_csv(self) -> str:
         """
