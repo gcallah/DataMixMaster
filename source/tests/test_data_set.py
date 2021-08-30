@@ -5,12 +5,10 @@ This file contains the tests for the DataSet class.
 """
 import copy
 import os
-import json
 from copy import deepcopy
 from unittest.mock import patch
 import pandas as pd
 import pathlib
-import numpy as np
 import pytest
 
 import common.time_fmts as tfmt
@@ -572,3 +570,10 @@ def test_reading_cols_from_apis_db(call):
     assert dset.get_col(new_col_nm)
     assert dset.get_col(new_col_nm).domain_type == ds.TOTAL
     assert not dset.get_col(ds.TEST_COL2_NM)
+
+
+def test_to_sorted_json():
+    dset = ds.get_test_dset(ds.TEST_DS1)
+    ds_json = dset.to_sorted_json()
+    assert isinstance(ds_json[ds.COLS], list)
+    assert isinstance(ds_json[ds.DATA], list)

@@ -643,7 +643,8 @@ class DataSet(object):
         -------
         dict
             The DataSet as a jsonifiable dict whose data is presented
-            as an array.
+            as an array. The order of the cols matches the order of the
+            data.
         """
         cols_json = self._cols_to_sorted_json()
         return {
