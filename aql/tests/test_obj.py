@@ -52,28 +52,35 @@ def test_default_column_specs_downsample(from_api_call):
                    df=df)
     from_api_call.return_value = dset
     yaml_text = f"""
-     before-queries:
-       freq: 7D
+    before-queries:
+      freq: 7D
 
-     queries:
-       - id: 987654321
+    queries:
+      - id: 987654321
+
+    post-join:
+      filter: strip_nan
     """
     dset = parse_aql(yaml_text).exec()
     correct_index = pd.to_datetime(['2020-01-01', '2020-01-08', '2020-01-15',
                                     '2020-01-22'])
     correct_data = {'val': [4.0, 11.0, 18.0, 23.0],
                     'fetch_date': '2021-01-01'}
+    print(f'{dset.data=}')
     correct_df = pd.DataFrame(data=correct_data,
                               index=correct_index)
     assert dset.data.equals(correct_df)
 
 
-def test_default_column_typing_mixed_str_int():
+def test_default_column_mixed_str_int():
+    """
+    Tests that we can apply default column specs to a dataset of mixed string
+    and integer columns.
+    """
     dset = ds.from_csv_file(TEST_DATA_DIR / DS_MIX_STR_INT_CSV)
-    n_rows = len(dset)
     exec_kwargs = {obj.DS: dset}
     dset = obj.DefTypeColTI(name='test').exec(**exec_kwargs)
-    assert len(dset) < n_rows
+    # todo: improve test by asserting non-numeric entries are cast to NaN
     assert len(dset) > 0
 
 
