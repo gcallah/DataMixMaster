@@ -288,7 +288,7 @@
         "descr": "FRED Travis County Home Price Index - Yearly Since 1975",
         "cat": "REALE",
         "dtype": "time series",
-        "stype": "1YS",
+        "stype": "1Y",
         "col_hdr_path": ["observations"],
         "col_hdr_kind": "key",
         "data_path": ["observations"],
