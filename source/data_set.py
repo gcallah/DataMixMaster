@@ -14,6 +14,7 @@ from datetime import datetime
 from typing import List, Union, Optional
 
 import pandas as pd
+import numpy as np
 import typing
 
 import common.time_fmts as tfmt
@@ -714,7 +715,15 @@ class DataSet(object):
         return [index_str]
 
     def _sorted_row_values(self, row, cols_json) -> List:
-        return [row[col[NAME]] for col in cols_json[IDX_COL_POSITION + 1:]]
+        return [self._fmt_pd_entry_for_json(row[col[NAME]])
+                for col in cols_json[IDX_COL_POSITION + 1:]]
+
+    def _fmt_pd_entry_for_json(self, entry):
+        if isinstance(entry, np.int64):
+            return int(entry)
+        if isinstance(entry, np.float64):
+            return float(entry)
+        return str(entry)
 
     def to_csv(self) -> str:
         """
