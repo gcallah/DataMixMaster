@@ -14,6 +14,7 @@ from datetime import datetime
 from typing import List, Union, Optional
 
 import pandas as pd
+import numpy as np
 import typing
 
 import common.time_fmts as tfmt
@@ -63,10 +64,11 @@ DESC = 'desc'
 
 ORDER = 'order'
 DEF_JSON_ORIENT = 'index'
-SORTED_JSON_ORIENT = 'table'
+PANDAS_TABLE_ORIENT_DATA = 'data'
 DEF_DS_NAME = 'Data Set'
 DEF_DS_DESCR = 'Default Data Set'
 DEF_ORDER = ASC
+IDX_COL_POSITION = 0
 
 # pandas
 PANDAS_IDX_AXIS = 0
@@ -642,8 +644,10 @@ class DataSet(object):
         -------
         dict
             The DataSet as a jsonifiable dict whose data is presented
-            as an array.
+            as an array. The order of the cols matches the order of the
+            data.
         """
+        cols_json = self._cols_to_sorted_json()
         return {
             NAME: self.name,
             DESCR: self.descr,
@@ -652,8 +656,8 @@ class DataSet(object):
             STYPE: self.stype,
             OUR_HDRS: self.our_hdrs,
             API_RESP_HDRS: self.api_resp_hdrs,
-            COLS: self._cols_to_json(),
-            DATA: self._data_to_sorted_json(),
+            COLS: cols_json,
+            DATA: self._data_to_sorted_json(cols_json),
             ORIENTATION: self.orientation,
             ORDER: self.order
         }
@@ -665,6 +669,17 @@ class DataSet(object):
         if not self.cols:
             return []
         return [col.to_json() for col in self.cols]
+
+    def _cols_to_sorted_json(self) -> List[dict]:
+        """
+        Represent our Cols as a jsonifiable list.
+        """
+        if not self.cols:
+            return []
+        index_col = Col(
+            name=pk.get_common_pk_nm(self.dtype, self.stype)
+        ).to_json()
+        return [index_col] + [col.to_json() for col in self.cols]
 
     def _data_to_json(self, orient=DEF_JSON_ORIENT) -> dict or None:
         """
@@ -679,11 +694,36 @@ class DataSet(object):
         json_str = df.to_json(orient=orient)
         return json.loads(json_str)
 
-    def _data_to_sorted_json(self) -> List[dict] or None:
+    def _data_to_sorted_json(self, cols_json) -> List[dict] or None:
         """
         Represent our data as a jsonifiable array.
         """
-        return self._data_to_json(SORTED_JSON_ORIENT)
+        return [
+            self._sorted_row(index, row, cols_json)
+            for index, row in self.iterrows()
+        ]
+
+    def _sorted_row(self, index, row, cols_json):
+        return self._sorted_row_index(index) \
+               + self._sorted_row_values(row, cols_json)
+
+    def _sorted_row_index(self, index) -> List:
+        index_str = tfmt.fmt_dt(
+            index.to_pydatetime(),
+            tfmt.get_date_fmt(self.stype)
+        )
+        return [index_str]
+
+    def _sorted_row_values(self, row, cols_json) -> List:
+        return [self._fmt_pd_entry_for_json(row[col[NAME]])
+                for col in cols_json[IDX_COL_POSITION + 1:]]
+
+    def _fmt_pd_entry_for_json(self, entry):
+        if isinstance(entry, np.int64):
+            return int(entry)
+        if isinstance(entry, np.float64):
+            return float(entry)
+        return str(entry)
 
     def to_csv(self) -> str:
         """
@@ -809,7 +849,7 @@ class DataSet(object):
         for col in self.cols:
             col.type_ = new_type
         if new_type in (FLOAT64, INT64, PANDAS_INT64):
-            self.rm_non_num_rows()
+            self._cast_cols_to_numeric()
             # There is a Pandas bug with converting strings to Int64.
             # The workaround we use here is from StackOverflow answer
             # https://stackoverflow.com/a/60024263/9725898
@@ -819,9 +859,9 @@ class DataSet(object):
             self.data = self.data.astype(FLOAT64)
         self.data = self.data.astype(new_type)
 
-    def rm_non_num_rows(self):
+    def _cast_cols_to_numeric(self):
         """
-        Removes all rows with non-numeric entries.
+        Casts columns to numeric. Non-numeric entries are changed to NaN.
         """
         # Q: should this removal be an AQL option?
         # Q: should this removal be added to Column footnotes?
@@ -829,7 +869,6 @@ class DataSet(object):
             self.data[col_nm] = pd.to_numeric(
                 self.data[col_nm], errors='coerce'
             )
-        self.data = self.data.dropna()
 
     def format_cols(self, fmt):
         for col_nm in self.data:
