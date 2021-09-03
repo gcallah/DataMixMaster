@@ -2050,5 +2050,36 @@
             "file_type": "json"
         },
         "drop_cols": ["realtime_start", "realtime_end"]
+    },
+    "118":
+    {
+        "active": true,
+        "name": "Crude oil, Dubai Fateh 32° API | Dubai",
+        "descr": "Crude oil price by barrel since 1960-01-31",
+        "cat": "COMMO",
+        "dtype": "time series",
+        "stype": "1M",
+        "col_hdr_path": ["data", "request", "column_names"],
+        "col_hdr_kind": "separate list",
+        "data_path": ["data", "request", "dataseries"],
+        "data_kind": "separate list",
+        "url": "https://api.commoprices.com/v2/dataseries/RFW9X/data",
+        "params":
+        {
+            "lang": "en",
+            "start_date": "1960-01-31",
+            "currency": "USD"
+        },
+        "headers":
+        {
+            "Authorization": "Bearer kaZBeb8Q5fKX7jMJGXM7YSFGh0SAyBkkFJJ3HI3TgITzCj9VhofyY53ld3nM",
+            "Accept": "application/json"
+        },
+        "cols":
+        {
+            "value": {
+                "rename": "Price per barrel (in USD)"
+            }
+        }
     }
 }
