@@ -15,6 +15,8 @@ from exceptions.exceptions import APIConfigurationError
 from common.log import log_error
 
 
+TEMP_IDX_NM = "temporary index"
+
 # Labels indicating the structure of an API's response JSON.
 PARSER = 'lxml'
 JSON = 'json'
@@ -189,7 +191,7 @@ class JSONResponseParser:
 
 def _extract_df_index_keyed(data_stuff: dict, col_names: list):
     df_dict = dict()
-    df_dict[""] = list(data_stuff)
+    df_dict[TEMP_IDX_NM] = list(data_stuff)
     data_stuff_vals = [val for _, val in data_stuff.items()]
     for col_nm in col_names:
         df_dict[col_nm] = [x.get(col_nm) for x in data_stuff_vals]

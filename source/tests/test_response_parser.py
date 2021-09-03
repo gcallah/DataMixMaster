@@ -441,7 +441,7 @@ def test_get_data_from_index_keyed():
 
     expected_df = pd.DataFrame(data=[["2020-01-01", 1, 2],
                                      ["2020-01-02", 0, 3]],
-                               columns=["", "col a", "col b"])
+                               columns=[rp.TEMP_IDX_NM, "col a", "col b"])
 
     actual_df = extract_df(
         api_id=api_id,
