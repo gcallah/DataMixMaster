@@ -239,18 +239,12 @@ class _ColGetter:
         Makes a list of column names from the part of the json response
         that has the column information.
         """
-        if self.col_hdr_kind == SEPARATE_LIST:
-            return _COL_HDR_KIND_EXTRACTOR[SEPARATE_LIST](col_stuff)
-        elif self.col_hdr_kind in KEY:
-            return _COL_HDR_KIND_EXTRACTOR[KEY](col_stuff)
-        elif self.col_hdr_kind == FIRST_DATA_ELEMENT:
-            return _COL_HDR_KIND_EXTRACTOR[FIRST_DATA_ELEMENT](col_stuff)
-        elif self.col_hdr_kind == FIRST_INDEX_KEYED_DICT:
-            return _COL_HDR_KIND_EXTRACTOR[FIRST_INDEX_KEYED_DICT](col_stuff)
-        else:
+        if self.col_hdr_kind not in _COL_HDR_KIND_EXTRACTOR:
             raise APIConfigurationError(
                 f"Unknown col_hdr_kind: {self.col_hdr_kind}."
             )
+        extractor = _COL_HDR_KIND_EXTRACTOR[self.col_hdr_kind]
+        return extractor(col_stuff)
 
 
 def _extract_key_cols(col_stuff: Union[dict, list]):
