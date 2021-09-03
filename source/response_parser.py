@@ -175,6 +175,8 @@ class JSONResponseParser:
         elif self.data_kind == SUBSEQUENT_DATA_ELEMENTS:
             for i, cn in enumerate(col_names):
                 df_dict[cn] = [x[i] for x in data_stuff[1:]]
+        elif self.data_kind == INDEX_KEYED:
+            return _extract_df_index_keyed(data_stuff, col_names)
         elif self.data_kind == SEPARATE_LIST:
             for i, cn in enumerate(col_names):
                 df_dict[cn] = [x[i] for x in data_stuff]
@@ -183,6 +185,15 @@ class JSONResponseParser:
                 f"Unknown data kind: {self.data_kind}."
             )
         return df_dict
+
+
+def _extract_df_index_keyed(data_stuff: dict, col_names: list):
+    df_dict = dict()
+    df_dict[""] = list(data_stuff)
+    data_stuff_vals = [val for _, val in data_stuff.items()]
+    for col_nm in col_names:
+        df_dict[col_nm] = [x.get(col_nm) for x in data_stuff_vals]
+    return df_dict
 
 
 class _ColGetter:

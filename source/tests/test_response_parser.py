@@ -416,7 +416,6 @@ def test_bad_col_hdr_path():
         ).get_col_names()
 
 
-@pytest.mark.skip("Feature under development.")
 def test_get_data_from_index_keyed():
     """
     Test that we can extract a dataframe from an index-keyed response.
@@ -432,7 +431,7 @@ def test_get_data_from_index_keyed():
         url="https://test.col.get.url.com",
         col_hdr_path=[],
         col_hdr_kind=rp.FIRST_INDEX_KEYED_DICT,
-        data_path=["irrelevant", "path"],
+        data_path=[],
         data_kind=rp.INDEX_KEYED,
     )
 
