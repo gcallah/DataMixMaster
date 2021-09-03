@@ -2081,5 +2081,26 @@
                 "rename": "Price per barrel (in USD)"
             }
         }
+    },
+    "119":
+    {
+        "active": false,
+        "name": "Monthly Prices of Euro to USD",
+        "descr": "Historical monthly prices of Euro to USD since 2002-08-30",
+        "cat": "CURRE",
+        "dtype": "time series",
+        "stype": "1M",
+        "col_hdr_path": [],
+        "col_hdr_kind": "key",
+        "data_path": [],
+        "data_kind": "separate list",
+        "url": "https://www.alphavantage.co/query",
+        "params":
+        {
+            "function": "FX_MONTHLY",
+            "from_symbol": "EUR",
+            "to_symbol": "USD",
+            "apikey": "CZNNQVHZWPZAJCNP"
+        }
     }
 }
