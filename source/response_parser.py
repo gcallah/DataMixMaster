@@ -239,17 +239,12 @@ class _ColGetter:
         Makes a list of column names from the part of the json response
         that has the column information.
         """
-        col_names = []
         if self.col_hdr_kind == SEPARATE_LIST:
             return _COL_HDR_KIND_EXTRACTOR[SEPARATE_LIST](col_stuff)
         elif self.col_hdr_kind in KEY:
-            fst_entry = col_stuff[0]
-            for key in fst_entry:
-                col_names.append(key)
+            return _COL_HDR_KIND_EXTRACTOR[KEY](col_stuff)
         elif self.col_hdr_kind == FIRST_DATA_ELEMENT:
-            fst_entry = col_stuff[0]
-            for key in fst_entry:
-                col_names.append(key)
+            return _COL_HDR_KIND_EXTRACTOR[FIRST_DATA_ELEMENT](col_stuff)
         elif self.col_hdr_kind == FIRST_INDEX_KEYED_DICT:
             return _COL_HDR_KIND_EXTRACTOR[FIRST_INDEX_KEYED_DICT](col_stuff)
         else:
@@ -257,7 +252,21 @@ class _ColGetter:
                 f"Unknown col_hdr_kind: {self.col_hdr_kind}."
             )
 
-        return col_names
+
+def _extract_key_cols(col_stuff: Union[dict, list]):
+    col_names = []
+    fst_entry = col_stuff[0]
+    for key in fst_entry:
+        col_names.append(key)
+    return col_names
+
+
+def _extract_first_data_element_cols(col_stuff: Union[dict, list]):
+    col_names = []
+    fst_entry = col_stuff[0]
+    for key in fst_entry:
+        col_names.append(key)
+    return col_names
 
 
 def _extract_sep_list_cols(col_stuff: Union[dict, list]):
@@ -275,5 +284,7 @@ def _extract_index_keyed_dict_cols(col_stuff: Union[dict, list]):
 
 _COL_HDR_KIND_EXTRACTOR = {
     SEPARATE_LIST: _extract_sep_list_cols,
+    KEY: _extract_key_cols,
+    FIRST_DATA_ELEMENT: _extract_first_data_element_cols,
     FIRST_INDEX_KEYED_DICT: _extract_index_keyed_dict_cols
 }
