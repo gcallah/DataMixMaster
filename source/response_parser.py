@@ -241,8 +241,7 @@ class _ColGetter:
         """
         col_names = []
         if self.col_hdr_kind == SEPARATE_LIST:
-            for element in col_stuff:
-                col_names.append(element)
+            return _extract_sep_list_cols(col_stuff)
         elif self.col_hdr_kind in (KEY, FIRST_DATA_ELEMENT):
             fst_entry = col_stuff[0]
             for key in fst_entry:
@@ -257,3 +256,15 @@ class _ColGetter:
             )
 
         return col_names
+
+
+def _extract_sep_list_cols(col_stuff: Union[dict, list]):
+    col_names = []
+    for element in col_stuff:
+        col_names.append(element)
+    return col_names
+
+
+_COL_HDR_KIND_EXTRACTOR = {
+    SEPARATE_LIST: _extract_sep_list_cols
+}
