@@ -241,15 +241,17 @@ class _ColGetter:
         """
         col_names = []
         if self.col_hdr_kind == SEPARATE_LIST:
-            return _extract_sep_list_cols(col_stuff)
-        elif self.col_hdr_kind in (KEY, FIRST_DATA_ELEMENT):
+            return _COL_HDR_KIND_EXTRACTOR[SEPARATE_LIST](col_stuff)
+        elif self.col_hdr_kind in KEY:
+            fst_entry = col_stuff[0]
+            for key in fst_entry:
+                col_names.append(key)
+        elif self.col_hdr_kind == FIRST_DATA_ELEMENT:
             fst_entry = col_stuff[0]
             for key in fst_entry:
                 col_names.append(key)
         elif self.col_hdr_kind == FIRST_INDEX_KEYED_DICT:
-            fst_idx = list(col_stuff)[0]
-            fst_entry = col_stuff[fst_idx]
-            return [key for key in fst_entry]
+            return _COL_HDR_KIND_EXTRACTOR[FIRST_INDEX_KEYED_DICT](col_stuff)
         else:
             raise APIConfigurationError(
                 f"Unknown col_hdr_kind: {self.col_hdr_kind}."
@@ -265,6 +267,13 @@ def _extract_sep_list_cols(col_stuff: Union[dict, list]):
     return col_names
 
 
+def _extract_index_keyed_dict_cols(col_stuff: Union[dict, list]):
+    fst_idx = list(col_stuff)[0]
+    fst_entry = col_stuff[fst_idx]
+    return [key for key in fst_entry]
+
+
 _COL_HDR_KIND_EXTRACTOR = {
-    SEPARATE_LIST: _extract_sep_list_cols
+    SEPARATE_LIST: _extract_sep_list_cols,
+    FIRST_INDEX_KEYED_DICT: _extract_index_keyed_dict_cols
 }
