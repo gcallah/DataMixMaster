@@ -33,6 +33,8 @@ VALUE = 'value'
 SEPARATE_LIST = 'separate list'
 FIRST_DATA_ELEMENT = 'first data element'
 SUBSEQUENT_DATA_ELEMENTS = 'subsequent data elements'
+FIRST_INDEX_KEYED_DICT = 'first index keyed dict'
+INDEX_KEYED = 'index keyed'
 
 ORIENTATION = 'orientation'
 HORIZONTAL = 'horizontal'
@@ -245,6 +247,10 @@ class _ColGetter:
             fst_entry = col_stuff[0]
             for key in fst_entry:
                 col_names.append(key)
+        elif self.col_hdr_kind == FIRST_INDEX_KEYED_DICT:
+            fst_idx = list(col_stuff)[0]
+            fst_entry = col_stuff[fst_idx]
+            return [key for key in fst_entry]
         else:
             raise APIConfigurationError(
                 f"Unknown col_hdr_kind: {self.col_hdr_kind}."

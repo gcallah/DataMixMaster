@@ -7,12 +7,55 @@ import pandas as pd
 
 from exceptions.exceptions import APIConfigurationError
 import dataset.constants as dsc
-import source.data_set as ds
+import source.response_parser as rp
 from source.response_parser import (
     _ColGetter, KEY, VALUE,
     SEPARATE_LIST, FIRST_DATA_ELEMENT, SUBSEQUENT_DATA_ELEMENTS, extract_df,
     HORIZONTAL
 )
+
+INDEX_KEYED_JSON = {
+    "2020-01-01": {
+        "col a": 1,
+        "col b": 2,
+    },
+    "2020-01-02": {
+        "col a": 0,
+        "col b": 3,
+    }
+}
+
+
+def test_get_cols_from_index_key():
+    """
+    
+    """
+    api_id = '123456789'
+
+    api = dict(
+        active=True,
+        name="a fake api",
+        descr="i help you test",
+        dtype=dsc.TIME_SERIES,
+        stype="1M",
+        url="https://test.col.get.url.com",
+        col_hdr_path=[],
+        col_hdr_kind=rp.FIRST_INDEX_KEYED_DICT,
+        data_path=["irrelevant", "path"],
+        data_kind=rp.INDEX_KEYED,
+    )
+
+    mock_resp_json = INDEX_KEYED_JSON
+
+    col_nms = _ColGetter(
+        api_id=api_id,
+        api=api,
+        resp_json=mock_resp_json
+    ).get_col_names()
+
+    assert 'col a' in col_nms
+    assert 'col b' in col_nms
+    assert len(col_nms) == 2
 
 
 def test_get_cols_from_keys():
