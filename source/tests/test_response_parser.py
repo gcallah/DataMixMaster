@@ -26,9 +26,10 @@ INDEX_KEYED_JSON = {
 }
 
 
-def test_get_cols_from_index_key():
+def test_get_cols_from_first_index_keyed_dict():
     """
-    
+    Test that we can get columns from the response's first
+    index keyed dict.
     """
     api_id = '123456789'
 
@@ -413,6 +414,43 @@ def test_bad_col_hdr_path():
             api=api,
             resp_json=mock_resp_json
         ).get_col_names()
+
+
+@pytest.mark.skip("Feature under development.")
+def test_get_data_from_index_keyed():
+    """
+    Test that we can extract a dataframe from an index-keyed response.
+    """
+    api_id = '123456789'
+
+    api = dict(
+        active=True,
+        name="a fake api",
+        descr="i help you test",
+        dtype=dsc.TIME_SERIES,
+        stype="1M",
+        url="https://test.col.get.url.com",
+        col_hdr_path=[],
+        col_hdr_kind=rp.FIRST_INDEX_KEYED_DICT,
+        data_path=["irrelevant", "path"],
+        data_kind=rp.INDEX_KEYED,
+    )
+
+    mock_resp = Mock(
+        json=lambda: INDEX_KEYED_JSON
+    )
+
+    expected_df = pd.DataFrame(data=[["2020-01-01", 1, 2],
+                                     ["2020-01-02", 0, 3]],
+                               columns=["", "col a", "col b"])
+
+    actual_df = extract_df(
+        api_id=api_id,
+        api=api,
+        resp=mock_resp
+    )
+
+    assert actual_df.equals(expected_df)
 
 
 def test_get_data_from_values():
