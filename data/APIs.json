@@ -121,7 +121,7 @@
     },
     "7":
     {
-        "active": false,
+        "active": true,
         "name": "IBM EOD Historical Data",
         "descr": "IBM Previous Year's End-of-Day Market Info",
         "cat": "EQUIT",
@@ -2129,6 +2129,53 @@
             "GBP":
             {
                 "rename": "GBP per 1 USD"
+            }
+        }
+    },
+    "121":
+    {
+        "active": true,
+        "name": "Daily Price of Google Over the Past Year",
+        "descr": "Historical price of GOOG in the last year.",
+        "cat": "EQUIT",
+        "dtype": "time series",
+        "stype": "1D",
+        "col_hdr_path": [],
+        "col_hdr_kind": "key",
+        "data_path": [],
+        "data_kind": "value",
+        "url": "https://eodhistoricaldata.com/api/eod/GOOG.US",
+        "params":
+        {
+            "fmt": "json",
+            "api_token": "5f165690214c28.04966857",
+            "period": "d"
+        },
+        "cols":
+        {
+            "open":
+            {
+                "rename": "GOOG Open"
+            },
+            "high":
+            {
+                "rename": "GOOG High"
+            },
+            "low":
+            {
+                "rename": "GOOG Low"
+            },
+            "close":
+            {
+                "rename": "GOOG Close"
+            },
+            "adjusted_close":
+            {
+                "rename": "GOOG Adjusted Close"
+            },
+            "volume":
+            {
+                "rename": "GOOG Volume"
             }
         }
     }
