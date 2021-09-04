@@ -2090,10 +2090,10 @@
         "cat": "CURRE",
         "dtype": "time series",
         "stype": "1M",
-        "col_hdr_path": [],
-        "col_hdr_kind": "key",
-        "data_path": [],
-        "data_kind": "separate list",
+        "col_hdr_path": ["Time Series FX (Monthly)"],
+        "col_hdr_kind": "first index keyed dict",
+        "data_path": ["Time Series FX (Monthly)"],
+        "data_kind": "index keyed",
         "url": "https://www.alphavantage.co/query",
         "params":
         {
@@ -2101,6 +2101,7 @@
             "from_symbol": "EUR",
             "to_symbol": "USD",
             "apikey": "CZNNQVHZWPZAJCNP"
-        }
+        },
+        "comment": "Requests to this API fail due to a connection problem. TODO: investigate."
     }
 }
