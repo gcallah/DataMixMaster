@@ -15,6 +15,8 @@ from exceptions.exceptions import APIConfigurationError
 from common.log import log_error
 
 
+TEMP_IDX_NM = "temporary index"
+
 # Labels indicating the structure of an API's response JSON.
 PARSER = 'lxml'
 JSON = 'json'
@@ -33,6 +35,8 @@ VALUE = 'value'
 SEPARATE_LIST = 'separate list'
 FIRST_DATA_ELEMENT = 'first data element'
 SUBSEQUENT_DATA_ELEMENTS = 'subsequent data elements'
+FIRST_INDEX_KEYED_DICT = 'first index keyed dict'
+INDEX_KEYED = 'index keyed'
 
 ORIENTATION = 'orientation'
 HORIZONTAL = 'horizontal'
@@ -173,6 +177,8 @@ class JSONResponseParser:
         elif self.data_kind == SUBSEQUENT_DATA_ELEMENTS:
             for i, cn in enumerate(col_names):
                 df_dict[cn] = [x[i] for x in data_stuff[1:]]
+        elif self.data_kind == INDEX_KEYED:
+            return _extract_df_index_keyed(data_stuff, col_names)
         elif self.data_kind == SEPARATE_LIST:
             for i, cn in enumerate(col_names):
                 df_dict[cn] = [x[i] for x in data_stuff]
@@ -181,6 +187,15 @@ class JSONResponseParser:
                 f"Unknown data kind: {self.data_kind}."
             )
         return df_dict
+
+
+def _extract_df_index_keyed(data_stuff: dict, col_names: list):
+    df_dict = dict()
+    df_dict[TEMP_IDX_NM] = list(data_stuff)
+    data_stuff_vals = [val for _, val in data_stuff.items()]
+    for col_nm in col_names:
+        df_dict[col_nm] = [x.get(col_nm) for x in data_stuff_vals]
+    return df_dict
 
 
 class _ColGetter:
@@ -237,17 +252,46 @@ class _ColGetter:
         Makes a list of column names from the part of the json response
         that has the column information.
         """
-        col_names = []
-        if self.col_hdr_kind == SEPARATE_LIST:
-            for element in col_stuff:
-                col_names.append(element)
-        elif self.col_hdr_kind in (KEY, FIRST_DATA_ELEMENT):
-            fst_entry = col_stuff[0]
-            for key in fst_entry:
-                col_names.append(key)
-        else:
+        if self.col_hdr_kind not in _COL_HDR_KIND_EXTRACTOR:
             raise APIConfigurationError(
                 f"Unknown col_hdr_kind: {self.col_hdr_kind}."
             )
+        extractor = _COL_HDR_KIND_EXTRACTOR[self.col_hdr_kind]
+        return extractor(col_stuff)
 
-        return col_names
+
+def _extract_key_cols(col_stuff: Union[dict, list]):
+    col_names = []
+    fst_entry = col_stuff[0]
+    for key in fst_entry:
+        col_names.append(key)
+    return col_names
+
+
+def _extract_first_data_element_cols(col_stuff: Union[dict, list]):
+    col_names = []
+    fst_entry = col_stuff[0]
+    for key in fst_entry:
+        col_names.append(key)
+    return col_names
+
+
+def _extract_sep_list_cols(col_stuff: Union[dict, list]):
+    col_names = []
+    for element in col_stuff:
+        col_names.append(element)
+    return col_names
+
+
+def _extract_index_keyed_dict_cols(col_stuff: Union[dict, list]):
+    fst_idx = list(col_stuff)[0]
+    fst_entry = col_stuff[fst_idx]
+    return [key for key in fst_entry]
+
+
+_COL_HDR_KIND_EXTRACTOR = {
+    SEPARATE_LIST: _extract_sep_list_cols,
+    KEY: _extract_key_cols,
+    FIRST_DATA_ELEMENT: _extract_first_data_element_cols,
+    FIRST_INDEX_KEYED_DICT: _extract_index_keyed_dict_cols
+}

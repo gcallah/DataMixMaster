@@ -121,7 +121,7 @@
     },
     "7":
     {
-        "active": false,
+        "active": true,
         "name": "IBM EOD Historical Data",
         "descr": "IBM Previous Year's End-of-Day Market Info",
         "cat": "EQUIT",
@@ -2050,5 +2050,133 @@
             "file_type": "json"
         },
         "drop_cols": ["realtime_start", "realtime_end"]
+    },
+    "118":
+    {
+        "active": true,
+        "name": "Crude oil, Dubai Fateh 32° API | Dubai",
+        "descr": "Crude oil price by barrel since 1960-01-31",
+        "cat": "COMMO",
+        "dtype": "time series",
+        "stype": "1M",
+        "col_hdr_path": ["data", "request", "column_names"],
+        "col_hdr_kind": "separate list",
+        "data_path": ["data", "request", "dataseries"],
+        "data_kind": "separate list",
+        "url": "https://api.commoprices.com/v2/dataseries/RFW9X/data",
+        "params":
+        {
+            "lang": "en",
+            "start_date": "1960-01-31",
+            "currency": "USD"
+        },
+        "headers":
+        {
+            "Authorization": "Bearer kaZBeb8Q5fKX7jMJGXM7YSFGh0SAyBkkFJJ3HI3TgITzCj9VhofyY53ld3nM",
+            "Accept": "application/json"
+        },
+        "cols":
+        {
+            "value": {
+                "rename": "Price per barrel (in USD)"
+            }
+        }
+    },
+    "119":
+    {
+        "active": false,
+        "name": "Monthly Prices of Euro to USD",
+        "descr": "Historical monthly prices of Euro to USD since 2002-08-30",
+        "cat": "CURRE",
+        "dtype": "time series",
+        "stype": "1M",
+        "col_hdr_path": ["Time Series FX (Monthly)"],
+        "col_hdr_kind": "first index keyed dict",
+        "data_path": ["Time Series FX (Monthly)"],
+        "data_kind": "index keyed",
+        "url": "https://www.alphavantage.co/query",
+        "params":
+        {
+            "function": "FX_MONTHLY",
+            "from_symbol": "EUR",
+            "to_symbol": "USD",
+            "apikey": "CZNNQVHZWPZAJCNP"
+        },
+        "comment": "Requests to this API fail due to a connection problem. TODO: investigate."
+    },
+    "120":
+    {
+        "active": true,
+        "name": "Daily Price Conversion of GBP to USD for 2020",
+        "descr": "Daily Price Conversion of GBP to USD for 2020",
+        "cat": "CURRE",
+        "dtype": "time series",
+        "stype": "1D",
+        "col_hdr_path": ["rates"],
+        "col_hdr_kind": "first index keyed dict",
+        "data_path": ["rates"],
+        "data_kind": "index keyed",
+        "url": "https://api.exchangerate.host/timeseries",
+        "params":
+        {
+            "start_date": "2020-01-01",
+            "end_date": "2020-12-31",
+            "base": "USD",
+            "symbols": "GBP"
+        },
+        "cols":
+        {
+            "GBP":
+            {
+                "rename": "GBP per 1 USD"
+            }
+        }
+    },
+    "121":
+    {
+        "active": true,
+        "name": "Daily Price of Google Over the Past Year",
+        "descr": "Historical price of GOOG in the last year.",
+        "cat": "EQUIT",
+        "dtype": "time series",
+        "stype": "1D",
+        "col_hdr_path": [],
+        "col_hdr_kind": "key",
+        "data_path": [],
+        "data_kind": "value",
+        "url": "https://eodhistoricaldata.com/api/eod/GOOG.US",
+        "params":
+        {
+            "fmt": "json",
+            "api_token": "5f165690214c28.04966857",
+            "period": "d"
+        },
+        "cols":
+        {
+            "open":
+            {
+                "rename": "GOOG Open"
+            },
+            "high":
+            {
+                "rename": "GOOG High"
+            },
+            "low":
+            {
+                "rename": "GOOG Low"
+            },
+            "close":
+            {
+                "rename": "GOOG Close"
+            },
+            "adjusted_close":
+            {
+                "rename": "GOOG Adjusted Close"
+            },
+            "volume":
+            {
+                "rename": "GOOG Volume"
+            }
+        }
     }
 }
