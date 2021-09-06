@@ -40,18 +40,18 @@ APIs = adb.get_apis(active_only=True)
 
 
 SL_LIB = [
-    Page(url_path='covid_unemp/index.html',
-         descr_nm='Covid Unemployment Data by State',
-         dir=None,
-         dir_links_file=None,
-         script=Path('covid_unemp.sh'),
-         add_env={api.USE_INACT_APIS_STR: 'True'}),
+    # Page(url_path='covid_unemp/index.html',
+    #      descr_nm='Covid Unemployment Data by State',
+    #      dir=None,
+    #      dir_links_file=None,
+    #      script=Path('covid_unemp.sh'),
+    #      add_env={api.USE_INACT_APIS_STR: 'True'}),
     Page(url_path='hmda/index.html',
          descr_nm='HMDA by State, Sex, and Race',
          dir=None,
          dir_links_file=None,
          script=Path('hmda.sh'),
-         add_env=None)
+         add_env={api.USE_INACT_APIS_STR: 'True'})
 ]
 NL_MM = 'nl_mm'
 NL_MM_OUT_DIR = SFA_DIR / NL_MM
