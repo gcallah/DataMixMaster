@@ -1840,8 +1840,8 @@
     "110":
     {
         "active": true,
-        "name": "London Bullion Market Association Gold Prices Every Day Since Jan 2020",
-        "descr": "London Bullion Market Association Gold Prices (In USD, GBP, and Euros) Every Morning and Evening Since Jan 2020",
+        "name": "Gold, London A.M. Fixing prices since 1999",
+        "descr": "Prices of gold in the London Bullion Market since 1999",
         "cat": "COMMO",
         "dtype": "time series",
         "stype": "1D",
@@ -1852,8 +1852,35 @@
         "url": "https://www.quandl.com/api/v3/datasets/LBMA/GOLD",
         "params":
         {
-            "start_date": "2020-01-01",
+            "start_date": "1999-01-01",
             "api_key": "1xraoQ42iokcesu6HSi9"
+        },
+        "cols":
+        {
+            "USD (AM)":
+            {
+                "rename": "Gold USD"
+            },
+            "GBP (AM)":
+            {
+                "rename": "Gold GBP"
+            },
+            "EURO (AM)":
+            {
+                "rename": "Gold EURO"
+            },
+            "USD (PM)":
+            {
+                "drop": true
+            },
+            "GBP (PM)":
+            {
+                "drop": true
+            },
+            "EURO (PM)":
+            {
+                "drop": true
+            }
         }
     },
     "111":
