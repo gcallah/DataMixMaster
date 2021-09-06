@@ -121,7 +121,7 @@
     },
     "7":
     {
-        "active": true,
+        "active": false,
         "name": "IBM EOD Historical Data",
         "descr": "IBM Previous Year's End-of-Day Market Info",
         "cat": "EQUIT",
@@ -136,7 +136,8 @@
         {
             "fmt": "json",
             "api_token": "5f165690214c28.04966857"
-        }
+        },
+        "comment": "contact eodhistoricaldata before activating"
     },
     "8":
     {
@@ -2161,7 +2162,7 @@
     },
     "121":
     {
-        "active": true,
+        "active": false,
         "name": "Daily Price of Google Over the Past Year",
         "descr": "Historical price of GOOG in the last year.",
         "cat": "EQUIT",
@@ -2204,6 +2205,7 @@
             {
                 "rename": "GOOG Volume"
             }
-        }
+        },
+        "comment": "contact eodhistoricaldata before activating"
     }
 }
