@@ -24,7 +24,7 @@ from pathlib import Path
 
 import source.api as api
 from common.html_out import div, link, par
-from source.api_db import get_active_APIs
+from data import api_db as adb
 from common.params import API_IDS
 from source.data_set import RENAME_COLS
 
@@ -36,7 +36,7 @@ Page = namedtuple('Page', ['url_path',
                            'dir_links_file',
                            'script',
                            'add_env'])
-APIs = get_active_APIs()
+APIs = adb.get_apis(active_only=True)
 
 
 SL_LIB = [
