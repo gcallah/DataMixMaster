@@ -121,7 +121,7 @@
     },
     "7":
     {
-        "active": true,
+        "active": false,
         "name": "IBM EOD Historical Data",
         "descr": "IBM Previous Year's End-of-Day Market Info",
         "cat": "EQUIT",
@@ -136,7 +136,8 @@
         {
             "fmt": "json",
             "api_token": "5f165690214c28.04966857"
-        }
+        },
+        "comment": "contact eodhistoricaldata before activating"
     },
     "8":
     {
@@ -1840,8 +1841,8 @@
     "110":
     {
         "active": true,
-        "name": "London Bullion Market Association Gold Prices Every Day Since Jan 2020",
-        "descr": "London Bullion Market Association Gold Prices (In USD, GBP, and Euros) Every Morning and Evening Since Jan 2020",
+        "name": "Gold, London A.M. Fixing prices since 1999",
+        "descr": "Prices of gold in the London Bullion Market since 1999",
         "cat": "COMMO",
         "dtype": "time series",
         "stype": "1D",
@@ -1852,8 +1853,35 @@
         "url": "https://www.quandl.com/api/v3/datasets/LBMA/GOLD",
         "params":
         {
-            "start_date": "2020-01-01",
+            "start_date": "1999-01-01",
             "api_key": "1xraoQ42iokcesu6HSi9"
+        },
+        "cols":
+        {
+            "USD (AM)":
+            {
+                "rename": "Gold USD"
+            },
+            "GBP (AM)":
+            {
+                "rename": "Gold GBP"
+            },
+            "EURO (AM)":
+            {
+                "rename": "Gold EURO"
+            },
+            "USD (PM)":
+            {
+                "drop": true
+            },
+            "GBP (PM)":
+            {
+                "drop": true
+            },
+            "EURO (PM)":
+            {
+                "drop": true
+            }
         }
     },
     "111":
@@ -2134,7 +2162,7 @@
     },
     "121":
     {
-        "active": true,
+        "active": false,
         "name": "Daily Price of Google Over the Past Year",
         "descr": "Historical price of GOOG in the last year.",
         "cat": "EQUIT",
@@ -2177,6 +2205,7 @@
             {
                 "rename": "GOOG Volume"
             }
-        }
+        },
+        "comment": "contact eodhistoricaldata before activating"
     }
 }
