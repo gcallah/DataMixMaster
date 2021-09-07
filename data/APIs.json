@@ -2225,12 +2225,12 @@
         {
             "start_date": "2020-01-01",
             "end_date": "2020-12-31",
-            "base": "EUR",
-            "symbols": "USD"
+            "base": "USD",
+            "symbols": "EUR"
         },
         "cols":
         {
-            "CHF":
+            "EUR":
             {
                 "rename": "EUR per 1 USD"
             }
@@ -2253,14 +2253,42 @@
         {
             "start_date": "2020-01-01",
             "end_date": "2020-12-31",
-            "base": "CHF",
-            "symbols": "USD"
+            "base": "USD",
+            "symbols": "CHF"
         },
         "cols":
         {
             "CHF":
             {
                 "rename": "CHF per 1 USD"
+            }
+        }
+    },
+    "124":
+    {
+        "active": true,
+        "name": "JPY to USD 2020",
+        "descr": "Daily Price Conversion of JPY to USD for 2020",
+        "cat": "CURRE",
+        "dtype": "time series",
+        "stype": "1D",
+        "col_hdr_path": ["rates"],
+        "col_hdr_kind": "first index keyed dict",
+        "data_path": ["rates"],
+        "data_kind": "index keyed",
+        "url": "https://api.exchangerate.host/timeseries",
+        "params":
+        {
+            "start_date": "2020-01-01",
+            "end_date": "2020-12-31",
+            "base": "USD",
+            "symbols": "JPY"
+        },
+        "cols":
+        {
+            "JPY":
+            {
+                "rename": "JPY per 1 USD"
             }
         }
     }
