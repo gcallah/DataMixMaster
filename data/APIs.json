@@ -2235,5 +2235,33 @@
                 "rename": "EUR per 1 USD"
             }
         }
+    },
+    "123":
+    {
+        "active": true,
+        "name": "CHF to USD 2020",
+        "descr": "Daily Price Conversion of CHF to USD for 2020",
+        "cat": "CURRE",
+        "dtype": "time series",
+        "stype": "1D",
+        "col_hdr_path": ["rates"],
+        "col_hdr_kind": "first index keyed dict",
+        "data_path": ["rates"],
+        "data_kind": "index keyed",
+        "url": "https://api.exchangerate.host/timeseries",
+        "params":
+        {
+            "start_date": "2020-01-01",
+            "end_date": "2020-12-31",
+            "base": "CHF",
+            "symbols": "USD"
+        },
+        "cols":
+        {
+            "CHF":
+            {
+                "rename": "CHF per 1 USD"
+            }
+        }
     }
 }
