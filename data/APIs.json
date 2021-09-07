@@ -2322,5 +2322,36 @@
                 "rename": "$ per Metric Ton"
             }
         }
+    },
+    "126":
+    {
+        "active": true,
+        "name": "Silver, 99.9% Refined",
+        "descr": "Refined Silver Price Since 1960",
+        "cat": "COMMO",
+        "dtype": "time series",
+        "stype": "1M",
+        "col_hdr_path": ["data", "request", "column_names"],
+        "col_hdr_kind": "separate list",
+        "data_path": ["data", "request", "dataseries"],
+        "data_kind": "separate list",
+        "url": "https://api.commoprices.com/v2/dataseries/VDN72/data",
+        "params":
+        {
+            "lang": "en",
+            "start_date": "1960-01-31",
+            "currency": "USD"
+        },
+        "headers":
+        {
+            "Authorization": "Bearer kaZBeb8Q5fKX7jMJGXM7YSFGh0SAyBkkFJJ3HI3TgITzCj9VhofyY53ld3nM",
+            "Accept": "application/json"
+        },
+        "cols":
+        {
+            "value": {
+                "rename": "$ per Troy Ounce"
+            }
+        }
     }
 }
