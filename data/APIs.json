@@ -2319,7 +2319,7 @@
         "cols":
         {
             "value": {
-                "rename": "$ per Metric Ton"
+                "rename": "$ per Metric Ton of Copper"
             }
         }
     },
@@ -2350,7 +2350,7 @@
         "cols":
         {
             "value": {
-                "rename": "$ per Troy Ounce"
+                "rename": "$ per Troy Ounce of Silver"
             }
         }
     }
