@@ -3,7 +3,6 @@
 # Installs needed packages, and restarts the server.
 
 touch rebuild
-
 echo "Rebuilding in $PWD ..."
 
 echo "Reverting changes made to the staging DB"

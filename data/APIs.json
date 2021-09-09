@@ -2384,5 +2384,58 @@
                 "rename": "$ per MMBTU Natural Gas"
             }
         }
+    },
+    "128":
+    {
+        "active": true,
+        "name": "Corn, CBOT Corn Futures",
+        "descr": "Price of Corn since 1968",
+        "cat": "COMMO",
+        "dtype": "time series",
+        "stype": "1D",
+        "col_hdr_path": ["dataset_data", "column_names"],
+        "col_hdr_kind": "separate list",
+        "data_path": ["dataset_data", "data"],
+        "data_kind": "separate list",
+        "url": "https://www.quandl.com/api/v3/datasets/CHRIS/CME_C1/data.json",
+        "params":
+        {
+            "api_key": "1xraoQ42iokcesu6HSi9"
+        },
+        "cols":
+        {
+            "Open":
+            {
+                "rename": "Corn Open in Cents"
+            },
+            "High":
+            {
+                "rename": "Corn High in Cents"
+            },
+            "Low":
+            {
+                "rename": "Corn Low in Cents"
+            },
+            "Last":
+            {
+                "rename": "Corn Last in Cents"
+            },
+            "Change":
+            {
+                "drop": true
+            },
+            "Previous Day Open Interest":
+            {
+                "drop": true
+            },
+            "Volume":
+            {
+                "rename": "Corn Volume"
+            },
+            "Settle":
+            {
+                "rename": "Corn Settle"
+            }
+        }
     }
 }
