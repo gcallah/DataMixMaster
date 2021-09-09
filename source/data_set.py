@@ -967,6 +967,22 @@ class DataSet(object):
         return series
 
     @staticmethod
+    def _bck_fill(series: pd.Series,
+                  dtype: str,
+                  freq: str,
+                  stype: str) -> pd.Series:
+        """
+        *** IN DEVELOPENT: NOT READY FOR PRODUCTION ***
+        """
+        # convert date index to period index in pandas:
+        series = series.to_period(freq=stype)
+        # because we need a period index to do this:
+        series = series.resample(freq).bfill()
+        # convert period index back to date index in pandas:
+        series.index = series.index.to_timestamp()
+        return series
+
+    @staticmethod
     def _reindex(series: pd.Series, freq: str, stype: str) -> pd.Series:
         """
         Reindexes a *series* to the new freq.
