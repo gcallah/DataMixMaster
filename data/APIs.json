@@ -2441,8 +2441,8 @@
     "129":
     {
         "active": true,
-        "name": "Soybeans (US) | CIF Rotterdam (Netherlands)",
-        "descr": "US Soybeans price since 1960",
+        "name": "Soybean Price (USD)",
+        "descr": "Soybeans (US) | CIF Rotterdam (Netherlands)",
         "cat": "COMMO",
         "dtype": "time series",
         "stype": "1M",
@@ -2472,7 +2472,7 @@
     "130":
     {
         "active": true,
-        "name": "Robustas Coffee price",
+        "name": "Robustas Coffee Price",
         "descr": "Coffee, Robustas, average New York and Le Havre/Marseilles markets, ex-dock",
         "cat": "COMMO",
         "dtype": "time series",
@@ -2497,6 +2497,99 @@
         {
             "value": {
                 "rename": "Coffee - USD per kg"
+            }
+        }
+    },
+    "131":
+    {
+        "active": true,
+        "name": "Wheat Price (USD)",
+        "descr": "Wheat (US), no. 1, hard red winter, ordinary protein",
+        "cat": "COMMO",
+        "dtype": "time series",
+        "stype": "1M",
+        "col_hdr_path": ["data", "request", "column_names"],
+        "col_hdr_kind": "separate list",
+        "data_path": ["data", "request", "dataseries"],
+        "data_kind": "separate list",
+        "url": "https://api.commoprices.com/v2/dataseries/FK36G/data",
+        "params":
+        {
+            "lang": "en",
+            "start_date": "1960-01-31",
+            "currency": "USD"
+        },
+        "headers":
+        {
+            "Authorization": "Bearer kaZBeb8Q5fKX7jMJGXM7YSFGh0SAyBkkFJJ3HI3TgITzCj9VhofyY53ld3nM",
+            "Accept": "application/json"
+        },
+        "cols":
+        {
+            "value": {
+                "rename": "Wheat - USD per metric ton"
+            }
+        }
+    },
+    "132":
+    {
+        "active": true,
+        "name": "Cotton Price (USD)",
+        "descr": "Coffee, Robustas, average New York and Le Havre/Marseilles markets, ex-dock",
+        "cat": "COMMO",
+        "dtype": "time series",
+        "stype": "1M",
+        "col_hdr_path": ["data", "request", "column_names"],
+        "col_hdr_kind": "separate list",
+        "data_path": ["data", "request", "dataseries"],
+        "data_kind": "separate list",
+        "url": "https://api.commoprices.com/v2/dataseries/UGNZX/data",
+        "params":
+        {
+            "lang": "en",
+            "start_date": "1960-01-31",
+            "currency": "USD"
+        },
+        "headers":
+        {
+            "Authorization": "Bearer kaZBeb8Q5fKX7jMJGXM7YSFGh0SAyBkkFJJ3HI3TgITzCj9VhofyY53ld3nM",
+            "Accept": "application/json"
+        },
+        "cols":
+        {
+            "value": {
+                "rename": "Cotton - USD per kg"
+            }
+        }
+    },
+    "133":
+    {
+        "active": true,
+        "name": "Sugar Price (USD)",
+        "descr": "Sugar (world), International Sugar Agreement (ISA) daily price, raw",
+        "cat": "COMMO",
+        "dtype": "time series",
+        "stype": "1M",
+        "col_hdr_path": ["data", "request", "column_names"],
+        "col_hdr_kind": "separate list",
+        "data_path": ["data", "request", "dataseries"],
+        "data_kind": "separate list",
+        "url": "https://api.commoprices.com/v2/dataseries/E397H/data",
+        "params":
+        {
+            "lang": "en",
+            "start_date": "1960-01-31",
+            "currency": "USD"
+        },
+        "headers":
+        {
+            "Authorization": "Bearer kaZBeb8Q5fKX7jMJGXM7YSFGh0SAyBkkFJJ3HI3TgITzCj9VhofyY53ld3nM",
+            "Accept": "application/json"
+        },
+        "cols":
+        {
+            "value": {
+                "rename": "Sugar - USD per kg"
             }
         }
     }
