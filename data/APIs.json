@@ -2468,5 +2468,36 @@
                 "rename": "Soybeans - USD per metric ton"
             }
         }
+    },
+    "130":
+    {
+        "active": true,
+        "name": "Robustas Coffee price",
+        "descr": "Coffee, Robustas, average New York and Le Havre/Marseilles markets, ex-dock",
+        "cat": "COMMO",
+        "dtype": "time series",
+        "stype": "1M",
+        "col_hdr_path": ["data", "request", "column_names"],
+        "col_hdr_kind": "separate list",
+        "data_path": ["data", "request", "dataseries"],
+        "data_kind": "separate list",
+        "url": "https://api.commoprices.com/v2/dataseries/INQJK/data",
+        "params":
+        {
+            "lang": "en",
+            "start_date": "1960-01-31",
+            "currency": "USD"
+        },
+        "headers":
+        {
+            "Authorization": "Bearer kaZBeb8Q5fKX7jMJGXM7YSFGh0SAyBkkFJJ3HI3TgITzCj9VhofyY53ld3nM",
+            "Accept": "application/json"
+        },
+        "cols":
+        {
+            "value": {
+                "rename": "Coffee - USD per kg"
+            }
+        }
     }
 }
