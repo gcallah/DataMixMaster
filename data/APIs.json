@@ -2,7 +2,7 @@
     "0":
     {
         "active": true,
-        "name": "FRED Unemployment Rate",
+        "name": "Unemployment Rate",
         "descr": "Monthly U.S. Unemployment rate since Jan 1st 1948",
         "cat": "MACRO",
         "dtype": "time series",
@@ -237,7 +237,7 @@
     "12":
     {
         "active": true,
-        "name": "FRED US 10-Year Breakeven Inflation Rate",
+        "name": "US 10-Year Breakeven Inflation Rate",
         "descr": "FRED US 10-Year Breakeven Inflation Rate - Daily Since Jan 2003",
         "cat": "MACRO",
         "dtype": "time series",
@@ -261,7 +261,7 @@
     "13":
     {
         "active": true,
-        "name": "FRED Texas Labor Force Participation Rate",
+        "name": "Texas Labor Force Participation Rate",
         "descr": "FRED Texas Labor Force Participation Rate - Monthly Since Jan 1976",
         "cat": "MACRO",
         "dtype": "time series",
@@ -285,7 +285,7 @@
     "14":
     {
         "active": true,
-        "name": "FRED Travis County Home Price Index",
+        "name": "Travis County Home Price Index",
         "descr": "FRED Travis County Home Price Index - Yearly Since 1975",
         "cat": "REALE",
         "dtype": "time series",
@@ -309,7 +309,7 @@
     "15":
     {
         "active": true,
-        "name": "FRED Non-Hispanic White Homeownership Rate",
+        "name": "Non-Hispanic White Homeownership Rate",
         "descr": "FRED Non-Hispanic White Homeownership Rate - Trimonthly Since Jan 1994",
         "cat": "REALE",
         "dtype": "time series",
@@ -333,7 +333,7 @@
     "16":
     {
         "active": true,
-        "name": "FRED Black or African American Homeownership Rate",
+        "name": "Black or African American Homeownership Rate",
         "descr": "FRED Black or African American Homeownership Rate - Trimonthly Since Jan 1994",
         "cat": "REALE",
         "dtype": "time series",
@@ -356,8 +356,8 @@
     },
     "18":
     {
-        "active": true,
-        "name": "FRED Unemployment Rate",
+        "active": false,
+        "name": "Unemployment Rate",
         "descr": "FRED Unemployment Rate",
         "cat": "MACRO",
         "dtype": "time series",
@@ -373,12 +373,13 @@
             "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
             "file_type": "json"
         },
-        "drop_cols": ["realtime_start", "realtime_end"]
+        "drop_cols": ["realtime_start", "realtime_end"],
+        "comment": "repeat of API 0"
     },
     "19":
     {
         "active": true,
-        "name": "FRED 4-Week Moving Average of Continued Claims (Insured Unemployment)",
+        "name": "4-Week Moving Average of Continued Claims (Insured Unemployment)",
         "descr": "FRED 4-Week Moving Average of Continued Claims (Insured Unemployment)",
         "cat": "MACRO",
         "dtype": "time series",
@@ -399,7 +400,7 @@
     "21":
     {
         "active": true,
-        "name": "FRED Advance Real Retail and Food Services Sales",
+        "name": "Advance Real Retail and Food Services Sales",
         "descr": "FRED Advance Real Retail and Food Services Sales",
         "cat": "MACRO",
         "dtype": "time series",
@@ -430,7 +431,7 @@
     "22":
     {
         "active": true,
-        "name": "FRED 4-Week Moving Average of Initial Claims",
+        "name": "4-Week Moving Average of Initial Claims",
         "descr": "FRED 4-Week Moving Average of Initial Claims",
         "cat": "MACRO",
         "dtype": "time series",
@@ -451,7 +452,7 @@
     "23":
     {
         "active": true,
-        "name": "FRED Initial Claims",
+        "name": "Initial Claims",
         "descr": "FRED Initial Claims",
         "cat": "MACRO",
         "dtype": "time series",
@@ -472,7 +473,7 @@
     "24":
     {
         "active": true,
-        "name": "FRED Continued Claims (Insured Unemployment)",
+        "name": "Continued Claims (Insured Unemployment)",
         "descr": "FRED Continued Claims (Insured Unemployment)",
         "cat": "MACRO",
         "dtype": "time series",
@@ -493,7 +494,7 @@
     "25":
     {
         "active": true,
-        "name": "FRED Households and Nonprofit Debt",
+        "name": "Households and Nonprofit Debt",
         "descr": "FRED Households and Nonprofit Debt (Quarterly)",
         "cat": "CONSU",
         "dtype": "time series",
@@ -514,7 +515,7 @@
     "26":
     {
         "active": true,
-        "name": "FRED Nonfinancial Corporate Debt",
+        "name": "Nonfinancial Corporate Debt",
         "descr": "FRED Nonfinancial Corporate Debt (Quarterly)",
         "cat": "MACRO",
         "dtype": "time series",
@@ -546,7 +547,7 @@
     "27":
     {
         "active": true,
-        "name": "FRED Current General Business Conditions; Diffusion Index for New York",
+        "name": "Current General Business Conditions; Diffusion Index for New York",
         "descr": "FRED Current General Business Conditions; Diffusion Index for New York",
         "cat": "PRODU",
         "dtype": "time series",
@@ -567,7 +568,7 @@
     "28":
     {
         "active": true,
-        "name": "FRED Future General Business Conditions; Diffusion Index for New York",
+        "name": "Future General Business Conditions; Diffusion Index for New York",
         "descr": "FRED Future General Business Conditions; Diffusion Index for New York",
         "cat": "PRODU",
         "dtype": "time series",
@@ -588,7 +589,7 @@
     "29":
     {
         "active": true,
-        "name": "FRED Business Leaders Survey Current Employment Diffusion Index for FRB - NY District",
+        "name": "Business Leaders Survey Current Employment Diffusion Index for FRB - NY District",
         "descr": "FRED Business Leaders Survey Current Employment Diffusion Index for FRB - NY District",
         "cat": "MACRO",
         "dtype": "time series",
@@ -609,7 +610,7 @@
     "30":
     {
         "active": true,
-        "name": "FRED Empire State Manufacturing Survey Current Number of Employees Diffusion Index for New York",
+        "name": "Empire State Manufacturing Survey Current Number of Employees Diffusion Index for New York",
         "descr": "FRED Empire State Manufacturing Survey Current Number of Employees Diffusion Index for New York",
         "cat": "MACRO",
         "dtype": "time series",
@@ -630,7 +631,7 @@
     "31":
     {
         "active": true,
-        "name": "FRED H.8 Assets and Liabilities of Commercial Banks: Loans and Leases in Bank Credit; All Commercial Banks",
+        "name": "H.8 Assets and Liabilities of Commercial Banks: Loans and Leases in Bank Credit; All Commercial Banks",
         "descr": "FRED H.8 Assets and Liabilities of Commercial Banks: Loans and Leases in Bank Credit; All Commercial Banks",
         "cat": "MACRO",
         "dtype": "time series",
@@ -651,7 +652,7 @@
     "32":
     {
         "active": true,
-        "name": "FRED University of Michigan: Consumer Sentiment",
+        "name": "University of Michigan: Consumer Sentiment",
         "descr": "FRED University of Michigan: Consumer Sentiment",
         "cat": "CONSU",
         "dtype": "time series",
@@ -672,7 +673,7 @@
     "33":
     {
         "active": true,
-        "name": "FRED Senior Loan Officer Survey: Net % of Domestic Banks Tightening Standards on Consumer Loans, Credit Cards",
+        "name": "Senior Loan Officer Survey: Net % of Domestic Banks Tightening Standards on Consumer Loans, Credit Cards",
         "descr": "FRED Senior Loan Officer Survey: Net % of Domestic Banks Tightening Standards on Consumer Loans, Credit Cards (Quarterly)",
         "cat": "MACRO",
         "dtype": "time series",
@@ -693,7 +694,7 @@
     "34":
     {
         "active": true,
-        "name": "FRED Senior Loan Officer Survey: Net % of Domestic Banks Tightening Standards for Auto Loans",
+        "name": "Senior Loan Officer Survey: Net % of Domestic Banks Tightening Standards for Auto Loans",
         "descr": "FRED Senior Loan Officer Survey: Net % of Domestic Banks Tightening Standards for Auto Loans",
         "cat": "MACRO",
         "dtype": "time series",
@@ -714,7 +715,7 @@
     "35":
     {
         "active": true,
-        "name": "FRED Personal Saving Rate",
+        "name": "Personal Saving Rate",
         "descr": "FRED Personal Saving Rate",
         "cat": "MACRO",
         "dtype": "time series",
@@ -735,7 +736,7 @@
     "36":
     {
         "active": true,
-        "name": "FRED Personal Consumption Expenditures",
+        "name": "Personal Consumption Expenditures",
         "descr": "FRED Personal Consumption Expenditures",
         "cat": "CONSU",
         "dtype": "time series",
@@ -823,7 +824,7 @@
     "38":
     {
         "active": true,
-        "name": "FRED Initial Claims in Texas",
+        "name": "Initial Claims in Texas",
         "descr": "FRED Initial Claims in Texas",
         "cat": "MACRO",
         "dtype": "time series",
@@ -2590,6 +2591,99 @@
         {
             "value": {
                 "rename": "Sugar - USD per kg"
+            }
+        }
+    },
+    "134":
+    {
+        "active": true,
+        "name": "S&P 500",
+        "descr": "S&P 500 FRED - 10 years daily history",
+        "cat": "EQUIT",
+        "dtype": "time series",
+        "stype": "1D",
+        "url": "https://api.stlouisfed.org/fred/series/observations",
+        "col_hdr_path": ["observations"],
+        "col_hdr_kind": "key",
+        "data_path": ["observations"],
+        "data_kind": "value",
+        "params":
+        {
+            "series_id": "SP500",
+            "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
+            "file_type": "json"
+        },
+        "cols": {
+            "value": {
+                "rename": "S&P 500"
+            },
+            "realtime_start": {
+                "drop": true
+            },
+            "realtime_end": {
+                "drop": true
+            }
+        }
+    },
+    "135":
+    {
+        "active": true,
+        "name": "Dow Jones Industrial Average",
+        "descr": "Dow Jones Industrial Average FRED",
+        "cat": "EQUIT",
+        "dtype": "time series",
+        "stype": "1D",
+        "url": "https://api.stlouisfed.org/fred/series/observations",
+        "col_hdr_path": ["observations"],
+        "col_hdr_kind": "key",
+        "data_path": ["observations"],
+        "data_kind": "value",
+        "params":
+        {
+            "series_id": "DJIA",
+            "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
+            "file_type": "json"
+        },
+        "cols": {
+            "value": {
+                "rename": "DJIA"
+            },
+            "realtime_start": {
+                "drop": true
+            },
+            "realtime_end": {
+                "drop": true
+            }
+        }
+    },
+    "136":
+    {
+        "active": true,
+        "name": "NASDAQ Composite Index",
+        "descr": "NASDAQ Composite Index FRED",
+        "cat": "EQUIT",
+        "dtype": "time series",
+        "stype": "1D",
+        "url": "https://api.stlouisfed.org/fred/series/observations",
+        "col_hdr_path": ["observations"],
+        "col_hdr_kind": "key",
+        "data_path": ["observations"],
+        "data_kind": "value",
+        "params":
+        {
+            "series_id": "NASDAQCOM",
+            "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
+            "file_type": "json"
+        },
+        "cols": {
+            "value": {
+                "rename": "NASDAQ Composite Index"
+            },
+            "realtime_start": {
+                "drop": true
+            },
+            "realtime_end": {
+                "drop": true
             }
         }
     }
