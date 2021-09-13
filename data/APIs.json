@@ -2592,5 +2592,39 @@
                 "rename": "Sugar - USD per kg"
             }
         }
+    },
+    "134":
+    {
+        "active": true,
+        "name": "S&P 500",
+        "descr": "S&P 500 FRED - 10 years daily history",
+        "cat": "EQUIT",
+        "dtype": "time series",
+        "stype": "1D",
+        "url": "https://api.stlouisfed.org/fred/series/observations",
+        "col_hdr_path": ["observations"],
+        "col_hdr_kind": "key",
+        "data_path": ["observations"],
+        "data_kind": "value",
+        "rename_cols": {
+            "value": "Unemployment Rate"
+        },
+        "params":
+        {
+            "series_id": "SP500",
+            "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
+            "file_type": "json"
+        },
+        "cols": {
+            "value": {
+                "rename": "S&P 500"
+            },
+            "realtime_start": {
+                "drop": true
+            },
+            "realtime_end": {
+                "drop": true
+            }
+        }
     }
 }
