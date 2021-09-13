@@ -2655,5 +2655,36 @@
                 "drop": true
             }
         }
+    },
+    "136":
+    {
+        "active": true,
+        "name": "NASDAQ Composite Index",
+        "descr": "NASDAQ Composite Index FRED",
+        "cat": "EQUIT",
+        "dtype": "time series",
+        "stype": "1D",
+        "url": "https://api.stlouisfed.org/fred/series/observations",
+        "col_hdr_path": ["observations"],
+        "col_hdr_kind": "key",
+        "data_path": ["observations"],
+        "data_kind": "value",
+        "params":
+        {
+            "series_id": "NASDAQCOM",
+            "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
+            "file_type": "json"
+        },
+        "cols": {
+            "value": {
+                "rename": "NASDAQ Composite Index"
+            },
+            "realtime_start": {
+                "drop": true
+            },
+            "realtime_end": {
+                "drop": true
+            }
+        }
     }
 }
