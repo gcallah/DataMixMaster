@@ -2689,15 +2689,25 @@
     },
     "137":
     {
-        "active": false,
-        "name": "Sea Ice",
-        "descr": "Sea Ice",
+        "active": true,
+        "name": "Global Sea Ice Extent",
+        "descr": "Global Sea Ice Extent",
         "cat": "MACRO",
         "format": "csv",
+        "header_line_no": 3,
         "dtype": "time series",
         "stype": "1Y",
-        "url": "https://www.ncdc.noaa.gov/snow-and-ice/extent/sea-ice/S/7/data.csv",
-        "key_type": 1,
-        "pk_nm": "Date"
+        "url": "https://www.ncdc.noaa.gov/snow-and-ice/extent/sea-ice/G/3/data.csv",
+        "key_type": 2,
+        "pk_nm": "Date",
+        "pk_fmt": "%Y",
+        "cols": {
+            "Value": {
+                "rename": "Global March Ice Extent - MM km²"
+            },
+            "Anomaly": {
+                "rename": "Global March Ice Anomaly (rel. 1981-2010 avg.) - MM km²"
+            }
+        }
     }
 }
