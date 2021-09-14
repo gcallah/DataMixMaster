@@ -2761,5 +2761,36 @@
            "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
            "file_type": "json"
         }
+    },
+    "140":
+    {
+        "active": true,
+        "name": "US Population Count",
+        "descr": "FRED US Population Count",
+        "cat": "DEMOG",
+        "dtype": "time series",
+        "stype": "1Y",
+        "col_hdr_path": ["observations"],
+        "col_hdr_kind": "key",
+        "data_path": ["observations"],
+        "data_kind": "value",
+        "url": "https://api.stlouisfed.org/fred/series/observations",
+        "cols": {
+            "value": {
+                "rename": "US Population Count"
+            },
+            "realtime_start": {
+                "drop": true
+            },
+            "realtime_end": {
+                "drop": true
+            }
+        },
+        "params":
+        {
+           "series_id": "POPTOTUSA647NWDB",
+           "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
+           "file_type": "json"
+        }
     }
 }
