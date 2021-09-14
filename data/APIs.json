@@ -2686,5 +2686,18 @@
                 "drop": true
             }
         }
+    },
+    "137":
+    {
+        "active": false,
+        "name": "Sea Ice",
+        "descr": "Sea Ice",
+        "cat": "MACRO",
+        "format": "csv",
+        "dtype": "time series",
+        "stype": "1Y",
+        "url": "https://www.ncdc.noaa.gov/snow-and-ice/extent/sea-ice/S/7/data.csv",
+        "key_type": 1,
+        "pk_nm": "Date"
     }
 }
