@@ -2728,6 +2728,7 @@
             "Value": {
                 "rename": "Global Surface Temp. Anomaly (ºC) [rel 20th century avg]"
             }
-        }
+        },
+        "comment": "Source: https://www.ncdc.noaa.gov/monitoring-references/faq/anomalies.php#anomalies"
     }
 }
