@@ -2709,5 +2709,25 @@
                 "rename": "Global March Ice Anomaly (rel. 1981-2010 avg.) - MM km²"
             }
         }
+    },
+    "138":
+    {
+        "active": true,
+        "name": "Global Surface Temperature Anomalies",
+        "descr": "Global Surface Temperature Anomalies",
+        "cat": "MACRO",
+        "format": "csv",
+        "header_line_no": 4,
+        "dtype": "time series",
+        "stype": "1M",
+        "url": "https://www.ncdc.noaa.gov/cag/time-series/global/globe/land_ocean/all/12/1880-2021.csv",
+        "key_type": 2,
+        "pk_nm": "Year",
+        "pk_fmt": "%Y%m",
+        "cols": {
+            "Value": {
+                "rename": "Global Surface Temp. Anomaly (ºC) [rel 20th century avg]"
+            }
+        }
     }
 }
