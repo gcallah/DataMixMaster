@@ -2777,8 +2777,7 @@
         "url": "https://api.stlouisfed.org/fred/series/observations",
         "cols": {
             "value": {
-                "rename": "US Population Count",
-                "domain_type": "total"
+                "rename": "US Population Count"
             },
             "realtime_start": {
                 "drop": true
