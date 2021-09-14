@@ -2686,5 +2686,80 @@
                 "drop": true
             }
         }
+    },
+    "137":
+    {
+        "active": true,
+        "name": "Global Sea Ice Extent",
+        "descr": "Global Sea Ice Extent",
+        "cat": "CLIMA",
+        "format": "csv",
+        "header_line_no": 3,
+        "dtype": "time series",
+        "stype": "1Y",
+        "url": "https://www.ncdc.noaa.gov/snow-and-ice/extent/sea-ice/G/3/data.csv",
+        "key_type": 2,
+        "pk_nm": "Date",
+        "pk_fmt": "%Y",
+        "cols": {
+            "Value": {
+                "rename": "Global March Ice Extent - MM km²"
+            },
+            "Anomaly": {
+                "rename": "Global March Ice Anomaly (rel. 1981-2010 avg.) - MM km²"
+            }
+        }
+    },
+    "138":
+    {
+        "active": true,
+        "name": "Global Surface Temperature Anomalies",
+        "descr": "Global Surface Temperature Anomalies",
+        "cat": "CLIMA",
+        "format": "csv",
+        "header_line_no": 4,
+        "dtype": "time series",
+        "stype": "1M",
+        "url": "https://www.ncdc.noaa.gov/cag/time-series/global/globe/land_ocean/all/12/1880-2021.csv",
+        "key_type": 2,
+        "pk_nm": "Year",
+        "pk_fmt": "%Y%m",
+        "cols": {
+            "Value": {
+                "rename": "Global Surface Temp. Anomaly (ºC) [rel 20th century avg]"
+            }
+        },
+        "comment": "Source: https://www.ncdc.noaa.gov/monitoring-references/faq/anomalies.php#anomalies"
+    },
+    "139":
+    {
+        "active": true,
+        "name": "US Infant Mortality Rate",
+        "descr": "FRED US Infant Mortality Rate",
+        "cat": "GOVER",
+        "dtype": "time series",
+        "stype": "1Y",
+        "col_hdr_path": ["observations"],
+        "col_hdr_kind": "key",
+        "data_path": ["observations"],
+        "data_kind": "value",
+        "url": "https://api.stlouisfed.org/fred/series/observations",
+        "cols": {
+            "value": {
+                "rename": "US Infant Mortality Rate"
+            },
+            "realtime_start": {
+                "drop": true
+            },
+            "realtime_end": {
+                "drop": true
+            }
+        },
+        "params":
+        {
+           "series_id": "SPDYNIMRTINUSA",
+           "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
+           "file_type": "json"
+        }
     }
 }

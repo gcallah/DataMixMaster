@@ -96,6 +96,7 @@ BY_COL_NM = 2
 MULTI_COL_DATETIME = 3
 NO_OP = 4
 DEF_KEY_TYPE = DISCOVER
+PK_FMT = 'pk_fmt'
 
 
 def is_ascend(order):
@@ -137,16 +138,19 @@ def _format(metadata: dict, df: pd.DataFrame) -> pd.DataFrame:
     common_pk_nm = pk.get_common_pk_nm(metadata.get(DTYPE),
                                        metadata.get(STYPE))
     df.index = df.index.rename(common_pk_nm)
-    _type_index(metadata.get(DTYPE), metadata.get(STYPE), df)
+    _type_index(metadata.get(DTYPE),
+                metadata.get(STYPE),
+                df,
+                metadata.get(PK_FMT))
     return df
 
 
-def _type_index(dtype, stype, df):
+def _type_index(dtype, stype, df, pk_fmt):
     """
     Type-casts DataFrame index.
     """
     if dtype == dsc.TIME_SERIES:
-        df.index = pd.to_datetime(df.index)
+        df.index = pd.to_datetime(df.index, format=pk_fmt)
         fmt = tfmt.get_date_fmt(stype)
         df.index = df.index.strftime(fmt)
         df.index = pd.to_datetime(df.index)

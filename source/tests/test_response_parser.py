@@ -876,6 +876,48 @@ def test_csv():
     assert df.equals(expected_df)
 
 
+def test_csv_header_line_no():
+    """
+    Test that we can read the csv table when the header line isn't the first
+    one.
+    """
+    csv_str = '''
+some lines that
+describe the data
+but aren't relevant to it
+col_1,col_2
+1,2
+3,4
+    '''
+    api_id = 123456789
+
+    api = dict(
+        active=True,
+        name="a fake api",
+        descr="i help you test",
+        dtype=dsc.TIME_SERIES,
+        stype="1M",
+        format='csv',
+        header_line_no=3,
+        url="https://test.col.get.url.com",
+        col_hdr_path=["to", 0, "columns"],
+        col_hdr_kind=FIRST_DATA_ELEMENT,
+        data_path=["bad", "path"],
+        data_kind=SUBSEQUENT_DATA_ELEMENTS,
+    )
+    mock_resp = Mock(
+        text=csv_str
+    )
+
+    df = extract_df(api_id, api, mock_resp)
+
+    expected_df = pd.DataFrame(data=[[1, 2],
+                                     [3, 4]],
+                               columns=['col_1', 'col_2'])
+
+    assert df.equals(expected_df)
+
+
 def test_html():
     html_str = '''
     <html>

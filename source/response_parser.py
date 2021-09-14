@@ -43,6 +43,9 @@ HORIZONTAL = 'horizontal'
 VERTICAL = 'vertical'
 DEF_ORIENTATION = HORIZONTAL
 
+# csv fields
+HEADER_LINE_NO = 'header_line_no'
+
 
 def extract_df(api_id: str,
                api: dict,
@@ -68,7 +71,7 @@ def _extract_fmt(api_id: str,
             resp
         ).extract_df()
     elif fmt == CSV:
-        return _extract_from_csv(resp)
+        return _extract_from_csv(resp, api)
     elif fmt == HTML:
         return _extract_from_html(resp)
 
@@ -96,7 +99,9 @@ def _orient(df: pd.DataFrame, api: dict):
     return df
 
 
-def _extract_from_csv(resp: Response) -> pd.DataFrame:
+def _extract_from_csv(resp: Response, api: dict) -> pd.DataFrame:
+    if header_line_no := api.get(HEADER_LINE_NO):
+        return pd.read_csv(StringIO(resp.text), header=header_line_no)
     return pd.read_csv(StringIO(resp.text))
 
 
