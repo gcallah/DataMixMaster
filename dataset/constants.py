@@ -12,5 +12,5 @@ GEOGRAPHIC = 'geographic'
 AGE = 'age'
 TIME_SERIES = 'time series'
 
-DATE = 'date'
+DATE = 'Date'
 POSTAL_CODE = 'postal code'
