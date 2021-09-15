@@ -1428,7 +1428,7 @@ def from_csv_file(file_path: typing.Union[str, pathlib.Path]) -> DataSet:
     """
     Creates a DataSet from a CSV file.
     """
-    df = pd.read_csv(file_path, index_col='date')
+    df = pd.read_csv(file_path, index_col=dsc.DATE)
     df.index = pd.to_datetime(df.index)
     return DataSet(
         name=str(file_path),
