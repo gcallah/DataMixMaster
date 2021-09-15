@@ -2792,5 +2792,34 @@
            "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
            "file_type": "json"
         }
+    },
+    "141":
+    {
+        "active": true,
+        "name": "Singapore Incarceration Rate",
+        "descr": "Singapore Incarceration Rate",
+        "cat": "GOVER",
+        "dtype": "time series",
+        "stype": "1Y",
+        "col_hdr_path": ["result", "records"],
+        "col_hdr_kind": "key",
+        "data_path": ["result", "records"],
+        "data_kind": "value",
+        "url": "https://data.gov.sg/api/action/datastore_search",
+        "params":
+        {
+            "resource_id": "76085429-a8d1-4fcf-8949-3749ebeb9e18"
+        },
+        "cols":
+        {
+            "_id":
+            {
+                "drop": true
+            },
+            "incarceration_rate_per_100000_inmates":
+            {
+                "rename": "Singapore Incarceration Rate per 100000 Inmates"
+            }
+        }
     }
 }
