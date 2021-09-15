@@ -2850,5 +2850,33 @@
                 "rename": "Total Public Debt Outstanding (US)"
             }
         }
+    },
+    "143":
+    {
+        "active": true,
+        "name": "UK Debt as % of GDP (from UK's ONS)",
+        "descr": "UK Debt as % of GDP (from UK's ONS)",
+        "cat": "SOVER",
+        "format": "csv",
+        "header_line_no": 6,
+        "dtype": "time series",
+        "stype": "1Y",
+        "url": "https://www.ons.gov.uk/generator",
+        "key_type": 2,
+        "pk_nm": "Period",
+        "pk_fmt": "%Y/%y",
+        "params":
+        {
+            "uri": "/economy/governmentpublicsectorandtaxes/publicspending/bulletins/ukgovernmentdebtanddeficitforeurostatmaast/march2021/137a2818",
+            "format": "csv"
+        },
+        "cols":
+        {
+            "Percentage of GDP":
+            {
+                "rename": "UK Debt as % of GDP"
+            }
+        },
+        "comment": "Source: https://www.ncdc.noaa.gov/monitoring-references/faq/anomalies.php#anomalies"
     }
 }
