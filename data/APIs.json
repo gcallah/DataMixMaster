@@ -2878,5 +2878,72 @@
             }
         },
         "comment": "Source: https://www.ncdc.noaa.gov/monitoring-references/faq/anomalies.php#anomalies"
+    },
+    "144":
+    {
+        "active": true,
+        "name": "CDC - US COVID-19 Vaccination Trends",
+        "descr": "CDC - US COVID-19 Vaccination Trends",
+        "cat": "HEALT",
+        "dtype": "time series",
+        "stype": "1D",
+        "col_hdr_path": [],
+        "col_hdr_kind": "key",
+        "data_path": [],
+        "data_kind": "value",
+        "url": "https://data.cdc.gov/resource/rh2h-3yt2.json",
+        "pk_nm": "date",
+        "key_type": 2,
+        "params":
+        {
+            "location": "US",
+            "date_type": "Admin"
+        },
+        "cols": {
+            "location": {
+                "drop": true
+            },
+            "mmwr_week": {
+                "drop": true
+            },
+            "series_complete_day_rolling": {
+                "drop": true
+            },
+            "series_complete_daily": {
+                "rename": "C19 Daily Total Count Fully Vaccinated",
+                "domain_type": "total"
+            },
+            "series_complete_cumulative": {
+                "rename": "C19 Cumulative Fully Vaccinated",
+                "domain_type": "cumulative"
+            },
+            "administered_daily": {
+                "drop": true
+            },
+            "administered_cumulative": {
+                "drop": true
+            },
+            "administered_7_day_rolling": {
+                "drop": true
+            },
+            "admin_dose_1_daily": {
+                "drop": true
+            },
+            "admin_dose_1_cumulative": {
+                "drop": true
+            },
+            "admin_dose_1_day_rolling": {
+                "drop": true
+            },
+            "date_type": {
+                "drop": true
+            },
+            "administered_daily_change": {
+                "drop": true
+            },
+            "administered_daily_change_1": {
+                "drop": true
+            }
+        }
     }
 }
