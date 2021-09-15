@@ -2821,5 +2821,34 @@
                 "rename": "Singapore Incarceration Rate per 100000 Inmates"
             }
         }
+    },
+    "142":
+    {
+        "active": true,
+        "name": "US Outstanding Public Debt",
+        "descr": "US Outstanding Public Debt",
+        "cat": "SOVER",
+        "dtype": "time series",
+        "stype": "1D",
+        "col_hdr_path": ["data"],
+        "col_hdr_kind": "key",
+        "data_path": ["data"],
+        "data_kind": "value",
+        "url": "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v2/accounting/od/debt_to_penny",
+        "key_type": 2,
+        "pk_nm": "record_date",
+        "params":
+        {
+            "page[size]": 3650,
+            "sort": "-record_date",
+            "fields": "record_date,tot_pub_debt_out_amt"
+        },
+        "cols":
+        {
+            "tot_pub_debt_out_amt":
+            {
+                "rename": "Total Public Debt Outstanding (US)"
+            }
+        }
     }
 }
