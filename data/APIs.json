@@ -2945,5 +2945,93 @@
                 "drop": true
             }
         }
+    },
+    "145":
+    {
+        "active": true,
+        "name": "CDC BRFSS - US Obesity Rate",
+        "descr": "CDC BRFSS - US Obesity Rate",
+        "cat": "HEALT",
+        "dtype": "time series",
+        "stype": "1Y",
+        "col_hdr_path": [],
+        "col_hdr_kind": "key",
+        "data_path": [],
+        "data_kind": "value",
+        "url": "https://data.cdc.gov/resource/fqb7-mgjf.json",
+        "pk_nm": "year",
+        "pk_fmt": "%Y",
+        "key_type": 2,
+        "params":
+        {
+            "locationabbr": "US",
+            "break_out_category": "Overall",
+            "response": "Overweight (BMI 25.0-29.9)"
+        },
+        "cols": {
+            "locationabbr": {
+                "drop": true
+            },
+            "locationdesc": {
+                "drop": true
+            },
+            "class": {
+                "drop": true
+            },
+            "topic": {
+                "drop": true
+            },
+            "question": {
+                "drop": true
+            },
+            "response": {
+                "drop": true
+            },
+            "break_out": {
+                "drop": true
+            },
+            "break_out_category": {
+                "drop": true
+            },
+            "responseid": {
+                "drop": true
+            },
+            "breakoutid": {
+                "drop": true
+            },
+            "breakoutcategoryid": {
+                "drop": true
+            },
+            "datasource": {
+                "drop": true
+            },
+            "data_value_unit": {
+                "drop": true
+            },
+            "locationid": {
+                "drop": true
+            },
+            "display_order": {
+                "drop": true
+            },
+            "questionid": {
+                "drop": true
+            },
+            "classid": {
+                "drop": true
+            },
+            "data_value_type": {
+                "drop": true
+            },
+            "topicid": {
+                "drop": true
+            },
+            "sample_size": {
+                "drop": true
+            },
+            "data_value": {
+                "rename": "US % Obese"
+            }
+        }
     }
 }
