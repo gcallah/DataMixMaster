@@ -3033,5 +3033,29 @@
                 "rename": "US % Obese"
             }
         }
+    },
+    "146":
+    {
+        "active": true,
+        "name": "ICE BofA BBB US Corporate Index Effective Yield [Ice Data Indices, FRED]",
+        "descr": "ICE BofA BBB US Corporate Index Effective Yield [Ice Data Indices, FRED]",
+        "cat": "FIXED",
+        "dtype": "time series",
+        "stype": "1D",
+        "url": "https://api.stlouisfed.org/fred/series/observations",
+        "col_hdr_path": ["observations"],
+        "col_hdr_kind": "key",
+        "data_path": ["observations"],
+        "data_kind": "value",
+        "rename_cols": {
+            "value": "ICE BofA BBB US Corporate Index Effective Yield (%)"
+        },
+        "params":
+        {
+            "series_id": "BAMLC0A4CBBBEY",
+            "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
+            "file_type": "json"
+        },
+        "drop_cols": ["realtime_start", "realtime_end"]
     }
 }
