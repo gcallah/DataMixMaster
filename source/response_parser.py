@@ -65,11 +65,7 @@ def _extract_fmt(api_id: str,
     """
     fmt = api.get(FORMAT, DEF_FORMAT)
     if fmt == JSON:
-        return JSONResponseParser(
-            api_id,
-            api,
-            resp
-        ).extract_df()
+        return _extract_df(api_id, api, resp)
     elif fmt == CSV:
         return _extract_from_csv(resp, api)
     elif fmt == HTML:
@@ -109,89 +105,79 @@ def _extract_from_html(resp: Response) -> pd.DataFrame:
     return pd.read_html(resp.text)[0]
 
 
-class JSONResponseParser:
+def _traverse(resp_json, api_id,
+              data_path: list) -> Union[dict, list]:
     """
-    For parsing an API's response into a pandas DataFrame
+    Returns the dict or list in the json that is as close to the response's
+    data as possible.
     """
-    def __init__(self,
-                 api_id: str,
-                 api: dict,
-                 resp: Response):
-        self.api_id = api_id
-        self.api = api
-        self.data_path = api.get(DATA_PATH)
-        self.data_kind = api.get(DATA_KIND)
+    resp_data = resp_json
+    for p in data_path:
         try:
-            self.resp_json = resp.json()
-        except JSONDecodeError:
-            log_error(f"JSONDecodeError - raw response: {resp.text}")
-
-    def extract_df(self) -> pd.DataFrame:
-        """
-        Builds a DataFrame from the API response JSON.
-        """
-        if self.data_path is None:
+            resp_data = resp_data[p]
+        except KeyError:
             raise APIConfigurationError(
-                f"Could not build DataSet from "
-                f" call to API (id = {self.api_id}):"
-                f" no data_path specified."
+                f"API (id = {api_id}) has invalid col_hdr_path."
             )
-        if self.data_kind is None:
-            raise APIConfigurationError(
-                f"Could not build DataSet from "
-                f" call to API (id = {self.api_id}):"
-                f" no data_kind specified."
-            )
-        col_names = _ColGetter(
-            api_id=self.api_id,
-            api=self.api,
-            resp_json=self.resp_json
-        ).get_col_names()
-        data_stuff = self._traverse(self.data_path)
-        df_dict = self._assemble_df_dict(data_stuff, col_names)
-        return pd.DataFrame(df_dict)
+    return resp_data
 
-    def _traverse(self,
-                  data_path: list) -> Union[dict, list]:
-        """
-        Returns the dict or list in the json that is as close to the response's
-        data as possible.
-        """
-        x = self.resp_json
-        for p in data_path:
-            try:
-                x = x[p]
-            except KeyError:
-                raise APIConfigurationError(
-                    f"API (id = {self.api_id}) has invalid col_hdr_path."
-                )
-        return x
 
-    def _assemble_df_dict(self,
-                          data_stuff: Union[dict, list],
-                          col_names: list) -> dict:
-        """
-        Assembles a dataframe from the part of the json response that has the
-        data.
-        """
+def _assemble_df_dict(data_kind,
+                      data_stuff: Union[dict, list],
+                      col_names: list) -> dict:
+    """
+    Assembles a dataframe from the part of the json response that has the
+    data.
+    """
+    df_dict = dict()
+    if data_kind == VALUE:
+        for key in col_names:
+            df_dict[key] = [x.get(key) for x in data_stuff]
+    elif data_kind == SUBSEQUENT_DATA_ELEMENTS:
+        for i, cn in enumerate(col_names):
+            df_dict[cn] = [x[i] for x in data_stuff[1:]]
+    elif data_kind == INDEX_KEYED:
+        return _extract_df_index_keyed(data_stuff, col_names)
+    elif data_kind == SEPARATE_LIST:
+        for i, cn in enumerate(col_names):
+            df_dict[cn] = [x[i] for x in data_stuff]
+    else:
+        raise APIConfigurationError(
+            f"Unknown data kind: {data_kind}."
+        )
+    return df_dict
 
-        df_dict = dict()
-        if self.data_kind == VALUE:
-            for key in col_names:
-                df_dict[key] = [x.get(key) for x in data_stuff]
-        elif self.data_kind == SUBSEQUENT_DATA_ELEMENTS:
-            for i, cn in enumerate(col_names):
-                df_dict[cn] = [x[i] for x in data_stuff[1:]]
-        elif self.data_kind == INDEX_KEYED:
-            return _extract_df_index_keyed(data_stuff, col_names)
-        elif self.data_kind == SEPARATE_LIST:
-            for i, cn in enumerate(col_names):
-                df_dict[cn] = [x[i] for x in data_stuff]
-        else:
-            raise APIConfigurationError(
-                f"Unknown data kind: {self.data_kind}."
-            )
-        return df_dict
+
+def _extract_df(api_id, api, resp) -> pd.DataFrame:
+    """
+    Builds a DataFrame from the API response JSON.
+    """
+    data_path = api.get(DATA_PATH)
+    data_kind = api.get(DATA_KIND)
+    try:
+        resp_json = resp.json()
+    except JSONDecodeError:
+        log_error(f"JSONDecodeError - raw response: {resp.text}")
+    if data_path is None:
+        raise APIConfigurationError(
+            f"Could not build DataSet from "
+            f" call to API (id = {api_id}):"
+            f" no data_path specified."
+        )
+    if data_kind is None:
+        raise APIConfigurationError(
+            f"Could not build DataSet from "
+            f" call to API (id = {api_id}):"
+            f" no data_kind specified."
+        )
+    col_names = _ColGetter(
+        api_id=api_id,
+        api=api,
+        resp_json=resp_json
+    ).get_col_names()
+    data_stuff = _traverse(resp_json, api_id, data_path)
+    df_dict = _assemble_df_dict(data_kind, data_stuff, col_names)
+    return pd.DataFrame(df_dict)
 
 
 def _extract_df_index_keyed(data_stuff: dict, col_names: list):
