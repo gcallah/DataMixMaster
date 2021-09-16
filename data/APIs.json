@@ -3057,5 +3057,29 @@
             "file_type": "json"
         },
         "drop_cols": ["realtime_start", "realtime_end"]
+    },
+    "147":
+    {
+        "active": true,
+        "name": "State and Local Governments; Municipal Bond Offering for Refunding; Liability, Transactions [FRED]",
+        "descr": "State and Local Governments; Municipal Bond Offering for Refunding; Liability, Transactions [FRED]",
+        "cat": "SOVER",
+        "dtype": "time series",
+        "stype": "1D",
+        "url": "https://api.stlouisfed.org/fred/series/observations",
+        "col_hdr_path": ["observations"],
+        "col_hdr_kind": "key",
+        "data_path": ["observations"],
+        "data_kind": "value",
+        "rename_cols": {
+            "value": "State and Local Govs; Mun. Bond Offering (MM $)"
+        },
+        "params":
+        {
+            "series_id": "BOGZ1FA213162703Q",
+            "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
+            "file_type": "json"
+        },
+        "drop_cols": ["realtime_start", "realtime_end"]
     }
 }
