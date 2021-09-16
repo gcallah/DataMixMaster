@@ -50,6 +50,16 @@ def test_valid_key(client, tables):
     assert resp.status_code == OK
 
 
+def test_req_pw_reset(client, tables, user):
+    """
+    Test the Request Password Reset endpoint.
+    """
+    resp = client.post('/req_pw_reset', json={
+        EMAIL: user.email
+    })
+    assert resp.status_code == OK
+
+
 def test_invalid_key(client, tables):
     """
     Test that the /valid_key endpoint returns an unauthorized response
