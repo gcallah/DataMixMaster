@@ -58,6 +58,6 @@ def valid_key(headers: dict):
 
 def req_pw_reset(args: dict) -> str:
     """
-
+    Generates and returns new password reset token.
     """
     return pw.create_pw_reset_token(args[EMAIL])

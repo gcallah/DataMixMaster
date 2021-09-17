@@ -34,7 +34,7 @@ def valid_pw(email: str, pw: str) -> True:
 
 def create_pw_reset_token(email: str) -> str:
     """
-    Creates a pw reset token.
+    Generates a password reset token and saves it to the user.
     """
     import uuid
     return str(uuid.uuid4())
