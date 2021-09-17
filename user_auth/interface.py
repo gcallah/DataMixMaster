@@ -2,6 +2,7 @@
 """
 The interface for the user_auth package.
 """
+import http.client as http_client
 import user_auth.auth_key as ak
 import user_auth.login as lgn
 import user_auth.signup as sgn
@@ -53,3 +54,9 @@ def valid_key(headers: dict):
     if AUTH_KEY not in headers:
         raise Unauthorized("No authentication key provided.")
     ak.valid_key(headers[AUTH_KEY])
+
+
+def req_pw_reset():
+    """
+    """
+    return http_client.OK

@@ -3,7 +3,6 @@
 This module contains all of our endpoints, and their documentation.
 """
 import os
-import http.client as http_client
 from http import HTTPStatus
 
 from pathlib import Path
@@ -117,7 +116,7 @@ class ReqPwReset(Resource):
         """
         Sends password reset link to user.
         """
-        return http_client.OK
+        return ua.req_pw_reset()
 
 
 @api.route(VALID_KEY)
