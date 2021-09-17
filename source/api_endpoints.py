@@ -3,6 +3,7 @@
 This module contains all of our endpoints, and their documentation.
 """
 import os
+import http.client as http_client
 from http import HTTPStatus
 
 from pathlib import Path
@@ -59,9 +60,14 @@ login_fields = api.model('Login', {
     ua.PASSWORD: fields.String
 })
 
+reset_pw_fields = api.model('Login', {
+    ua.EMAIL: fields.String
+})
+
 # Endpoint constants
 SIGNUP = '/signup'
 LOGIN = '/login'
+REQ_PW_RESET = '/req_pw_reset'
 VALID_KEY = '/valid_key'
 ENDPOINTS = '/endpoints'
 APIS = '/APIs'
@@ -99,6 +105,19 @@ class Login(Resource):
         Login and return an auth key.
         """
         return ua.login(request.json)
+
+
+@api.route(REQ_PW_RESET)
+class ReqPwReset(Resource):
+    """
+    Handles requests to reset a user's password.
+    """
+    @api.expect(reset_pw_fields)
+    def post(self):
+        """
+        Sends password reset link to user.
+        """
+        return http_client.OK
 
 
 @api.route(VALID_KEY)

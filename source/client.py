@@ -26,7 +26,6 @@ CHOICES = 'choices'
 SOLUTIONS = 'solutions'
 ABOUT = 'about'
 QUERY = 'query'
-PRICING = 'pricing'
 LIST = 'list'
 STR = 'str'
 PAGE = 'page'
@@ -50,12 +49,6 @@ MAIN_MENU_CHOICES = {
         METHOD: GET,
         TEXT: "Queries",
         DESCR: "Experiment with KouKou!"
-    },
-    "3": {
-        URL: PRICING,
-        METHOD: GET,
-        TEXT: "Pricing",
-        DESCR: "Explore our pricing options."
     },
 }
 
@@ -128,8 +121,7 @@ PAGES = {
     SOLUTIONS: COMING_SOON_PAGE,
     ABOUT: ABOUT_PAGE,
     QUERY: COMING_SOON_PAGE,
-    QUERY_FORM: QUERY_FORM_PAGE,
-    PRICING: COMING_SOON_PAGE
+    QUERY_FORM: QUERY_FORM_PAGE
 }
 NOT_FOUND_MSG = "I'm sorry, this page does not exist."
 

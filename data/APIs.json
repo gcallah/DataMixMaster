@@ -2,7 +2,7 @@
     "0":
     {
         "active": true,
-        "name": "Unemployment Rate",
+        "name": "Unemployment Rate [FRED]",
         "descr": "Monthly U.S. Unemployment rate since Jan 1st 1948",
         "cat": "MACRO",
         "dtype": "time series",
@@ -237,7 +237,7 @@
     "12":
     {
         "active": true,
-        "name": "US 10-Year Breakeven Inflation Rate",
+        "name": "US 10-Year Breakeven Inflation Rate [FRED]",
         "descr": "FRED US 10-Year Breakeven Inflation Rate - Daily Since Jan 2003",
         "cat": "MACRO",
         "dtype": "time series",
@@ -261,7 +261,7 @@
     "13":
     {
         "active": true,
-        "name": "Texas Labor Force Participation Rate",
+        "name": "Texas Labor Force Participation Rate [FRED]",
         "descr": "FRED Texas Labor Force Participation Rate - Monthly Since Jan 1976",
         "cat": "MACRO",
         "dtype": "time series",
@@ -285,7 +285,7 @@
     "14":
     {
         "active": true,
-        "name": "Travis County Home Price Index",
+        "name": "Travis County Home Price Index [FRED]",
         "descr": "FRED Travis County Home Price Index - Yearly Since 1975",
         "cat": "REALE",
         "dtype": "time series",
@@ -309,7 +309,7 @@
     "15":
     {
         "active": true,
-        "name": "Non-Hispanic White Homeownership Rate",
+        "name": "Non-Hispanic White Homeownership Rate [FRED]",
         "descr": "FRED Non-Hispanic White Homeownership Rate - Trimonthly Since Jan 1994",
         "cat": "REALE",
         "dtype": "time series",
@@ -333,7 +333,7 @@
     "16":
     {
         "active": true,
-        "name": "Black or African American Homeownership Rate",
+        "name": "Black or African American Homeownership Rate [FRED]",
         "descr": "FRED Black or African American Homeownership Rate - Trimonthly Since Jan 1994",
         "cat": "REALE",
         "dtype": "time series",
@@ -357,7 +357,7 @@
     "18":
     {
         "active": false,
-        "name": "Unemployment Rate",
+        "name": "Unemployment Rate [FRED]",
         "descr": "FRED Unemployment Rate",
         "cat": "MACRO",
         "dtype": "time series",
@@ -379,7 +379,7 @@
     "19":
     {
         "active": true,
-        "name": "4-Week Moving Average of Continued Claims (Insured Unemployment)",
+        "name": "4-Week Moving Average of Continued Claims (Insured Unemployment) [FRED]",
         "descr": "FRED 4-Week Moving Average of Continued Claims (Insured Unemployment)",
         "cat": "MACRO",
         "dtype": "time series",
@@ -400,7 +400,7 @@
     "21":
     {
         "active": true,
-        "name": "Advance Real Retail and Food Services Sales",
+        "name": "Advance Real Retail and Food Services Sales [FRED]",
         "descr": "FRED Advance Real Retail and Food Services Sales",
         "cat": "MACRO",
         "dtype": "time series",
@@ -431,7 +431,7 @@
     "22":
     {
         "active": true,
-        "name": "4-Week Moving Average of Initial Claims",
+        "name": "4-Week Moving Average of Initial Claims [FRED]",
         "descr": "FRED 4-Week Moving Average of Initial Claims",
         "cat": "MACRO",
         "dtype": "time series",
@@ -452,7 +452,7 @@
     "23":
     {
         "active": true,
-        "name": "Initial Claims",
+        "name": "Initial Claims [FRED]",
         "descr": "FRED Initial Claims",
         "cat": "MACRO",
         "dtype": "time series",
@@ -473,7 +473,7 @@
     "24":
     {
         "active": true,
-        "name": "Continued Claims (Insured Unemployment)",
+        "name": "Continued Claims (Insured Unemployment) [FRED]",
         "descr": "FRED Continued Claims (Insured Unemployment)",
         "cat": "MACRO",
         "dtype": "time series",
@@ -494,7 +494,7 @@
     "25":
     {
         "active": true,
-        "name": "Households and Nonprofit Debt",
+        "name": "Households and Nonprofit Debt [FRED]",
         "descr": "FRED Households and Nonprofit Debt (Quarterly)",
         "cat": "CONSU",
         "dtype": "time series",
@@ -515,7 +515,7 @@
     "26":
     {
         "active": true,
-        "name": "Nonfinancial Corporate Debt",
+        "name": "Nonfinancial Corporate Debt [FRED]",
         "descr": "FRED Nonfinancial Corporate Debt (Quarterly)",
         "cat": "MACRO",
         "dtype": "time series",
@@ -547,7 +547,7 @@
     "27":
     {
         "active": true,
-        "name": "Current General Business Conditions; Diffusion Index for New York",
+        "name": "Current General Business Conditions; Diffusion Index for New York [FRED]",
         "descr": "FRED Current General Business Conditions; Diffusion Index for New York",
         "cat": "PRODU",
         "dtype": "time series",
@@ -568,7 +568,7 @@
     "28":
     {
         "active": true,
-        "name": "Future General Business Conditions; Diffusion Index for New York",
+        "name": "Future General Business Conditions; Diffusion Index for New York [FRED]",
         "descr": "FRED Future General Business Conditions; Diffusion Index for New York",
         "cat": "PRODU",
         "dtype": "time series",
@@ -589,7 +589,7 @@
     "29":
     {
         "active": true,
-        "name": "Business Leaders Survey Current Employment Diffusion Index for FRB - NY District",
+        "name": "Business Leaders Survey Current Employment Diffusion Index for FRB - NY District [FRED]",
         "descr": "FRED Business Leaders Survey Current Employment Diffusion Index for FRB - NY District",
         "cat": "MACRO",
         "dtype": "time series",
@@ -610,7 +610,7 @@
     "30":
     {
         "active": true,
-        "name": "Empire State Manufacturing Survey Current Number of Employees Diffusion Index for New York",
+        "name": "Empire State Manufacturing Survey Current Number of Employees Diffusion Index for New York [FRED]",
         "descr": "FRED Empire State Manufacturing Survey Current Number of Employees Diffusion Index for New York",
         "cat": "MACRO",
         "dtype": "time series",
@@ -631,7 +631,7 @@
     "31":
     {
         "active": true,
-        "name": "H.8 Assets and Liabilities of Commercial Banks: Loans and Leases in Bank Credit; All Commercial Banks",
+        "name": "H.8 Assets and Liabilities of Commercial Banks: Loans and Leases in Bank Credit; All Commercial Banks [FRED]",
         "descr": "FRED H.8 Assets and Liabilities of Commercial Banks: Loans and Leases in Bank Credit; All Commercial Banks",
         "cat": "MACRO",
         "dtype": "time series",
@@ -652,7 +652,7 @@
     "32":
     {
         "active": true,
-        "name": "University of Michigan: Consumer Sentiment",
+        "name": "University of Michigan: Consumer Sentiment [FRED]",
         "descr": "FRED University of Michigan: Consumer Sentiment",
         "cat": "CONSU",
         "dtype": "time series",
@@ -673,7 +673,7 @@
     "33":
     {
         "active": true,
-        "name": "Senior Loan Officer Survey: Net % of Domestic Banks Tightening Standards on Consumer Loans, Credit Cards",
+        "name": "Senior Loan Officer Survey: Net % of Domestic Banks Tightening Standards on Consumer Loans, Credit Cards [FRED]",
         "descr": "FRED Senior Loan Officer Survey: Net % of Domestic Banks Tightening Standards on Consumer Loans, Credit Cards (Quarterly)",
         "cat": "MACRO",
         "dtype": "time series",
@@ -694,7 +694,7 @@
     "34":
     {
         "active": true,
-        "name": "Senior Loan Officer Survey: Net % of Domestic Banks Tightening Standards for Auto Loans",
+        "name": "Senior Loan Officer Survey: Net % of Domestic Banks Tightening Standards for Auto Loans [FRED]",
         "descr": "FRED Senior Loan Officer Survey: Net % of Domestic Banks Tightening Standards for Auto Loans",
         "cat": "MACRO",
         "dtype": "time series",
@@ -715,7 +715,7 @@
     "35":
     {
         "active": true,
-        "name": "Personal Saving Rate",
+        "name": "Personal Saving Rate [FRED]",
         "descr": "FRED Personal Saving Rate",
         "cat": "MACRO",
         "dtype": "time series",
@@ -736,7 +736,7 @@
     "36":
     {
         "active": true,
-        "name": "Personal Consumption Expenditures",
+        "name": "Personal Consumption Expenditures [FRED]",
         "descr": "FRED Personal Consumption Expenditures",
         "cat": "CONSU",
         "dtype": "time series",
@@ -824,7 +824,7 @@
     "38":
     {
         "active": true,
-        "name": "Initial Claims in Texas",
+        "name": "Initial Claims in Texas [FRED]",
         "descr": "FRED Initial Claims in Texas",
         "cat": "MACRO",
         "dtype": "time series",
@@ -942,7 +942,7 @@
     "42":
     {
         "active": true,
-        "name": "Net % of Domestic Banks Tightening Standards for Commercial and Industrial Loans to Large and Middle-Market Firms",
+        "name": "Net % of Domestic Banks Tightening Standards for Commercial and Industrial Loans to Large and Middle-Market Firms [FRED]",
         "descr": "FRED Net % of Domestic Banks Tightening Standards for Commercial and Industrial Loans to Large and Middle-Market Firms",
         "cat": "MACRO",
         "dtype": "time series",
@@ -963,7 +963,7 @@
     "43":
     {
         "active": true,
-        "name": "Net % of Domestic Banks Tightening Standards for Commercial and Industrial Loans to Small Firms",
+        "name": "Net % of Domestic Banks Tightening Standards for Commercial and Industrial Loans to Small Firms [FRED]",
         "descr": "FRED Net % of Domestic Banks Tightening Standards for Commercial and Industrial Loans to Small Firms",
         "cat": "MACRO",
         "dtype": "time series",
@@ -984,7 +984,7 @@
     "44":
     {
         "active": true,
-        "name": "Total Unemployed, Plus All Persons Marginally Attached to the Labor Force, Plus Total Employed Part Time for Economic Reasons, as a % of the Civilian Labor Force Plus All Persons Marginally Attached to the Labor Force (U-6)",
+        "name": "Total Unemployed, Plus All Persons Marginally Attached to the Labor Force, Plus Total Employed Part Time for Economic Reasons, as a % of the Civilian Labor Force Plus All Persons Marginally Attached to the Labor Force (U-6) [FRED]",
         "descr": "FRED Total Unemployed, Plus All Persons Marginally Attached to the Labor Force, Plus Total Employed Part Time for Economic Reasons, as a % of the Civilian Labor Force Plus All Persons Marginally Attached to the Labor Force (U-6)",
         "cat": "MACRO",
         "dtype": "time series",
@@ -1005,7 +1005,7 @@
     "46":
     {
         "active": true,
-        "name": "Commercial and Industrial Loans, All Commercial Banks",
+        "name": "Commercial and Industrial Loans, All Commercial Banks [FRED]",
         "descr": "FRED Commercial and Industrial Loans, All Commercial Banks",
         "cat": "PRODU",
         "dtype": "time series",
@@ -1038,7 +1038,7 @@
     "47":
     {
         "active": true,
-        "name": "Housing Starts: Total: New Privately Owned Housing Units Started",
+        "name": "Housing Starts: Total: New Privately Owned Housing Units Started [FRED]",
         "descr": "FRED Housing Starts: Total: New Privately Owned Housing Units Started",
         "cat": "REALE",
         "dtype": "time series",
@@ -1071,7 +1071,7 @@
     "48":
     {
         "active": true,
-        "name": "Producer Price Index by Commodity: All Commodities",
+        "name": "Producer Price Index by Commodity: All Commodities [FRED]",
         "descr": "FRED Producer Price Index by Commodity: All Commodities",
         "cat": "PRODU",
         "dtype": "time series",
@@ -1092,7 +1092,7 @@
     "49":
     {
         "active": true,
-        "name": "Industrial Production: Total Index",
+        "name": "Industrial Production: Total Index [FRED]",
         "descr": "FRED Industrial Production: Total Index",
         "cat": "PRODU",
         "dtype": "time series",
@@ -1143,7 +1143,7 @@
     "52":
     {
         "active": true,
-        "name": "Existing Home Sales",
+        "name": "Existing Home Sales [FRED]",
         "descr": "FRED Existing Home Sales",
         "cat": "REALE",
         "dtype": "time series",
@@ -1176,7 +1176,7 @@
     "53":
     {
         "active": true,
-        "name": "Total Vehicle Sales",
+        "name": "Total Vehicle Sales [FRED]",
         "descr": "FRED Total Vehicle Sales",
         "cat": "CONSU",
         "dtype": "time series",
@@ -1208,7 +1208,7 @@
     "54":
     {
         "active": true,
-        "name": "Retail Sales: Retail and Food Services, Total",
+        "name": "Retail Sales: Retail and Food Services, Total [FRED]",
         "descr": "FRED Retail Sales: Retail and Food Services, Total",
         "cat": "CONSU",
         "dtype": "time series",
@@ -1253,7 +1253,7 @@
     "56":
     {
         "active": true,
-        "name": "Real Gross Domestic Product",
+        "name": "Real Gross Domestic Product [FRED]",
         "descr": "FRED Real Gross Domestic Product",
         "cat": "MACRO",
         "dtype": "time series",
@@ -1274,7 +1274,7 @@
     "57":
     {
         "active": true,
-        "name": "Real Personal Consumption Expenditures",
+        "name": "Real Personal Consumption Expenditures [FRED]",
         "descr": "FRED Real Personal Consumption Expenditures",
         "cat": "CONSU",
         "dtype": "time series",
@@ -1295,7 +1295,7 @@
     "58":
     {
         "active": true,
-        "name": "Real Personal Consumption Expenditures: Goods",
+        "name": "Real Personal Consumption Expenditures: Goods [FRED]",
         "descr": "FRED Real Personal Consumption Expenditures: Goods",
         "cat": "CONSU",
         "dtype": "time series",
@@ -1316,7 +1316,7 @@
     "59":
     {
         "active": true,
-        "name": "Real Personal Consumption Expenditures: Goods: Durable Goods",
+        "name": "Real Personal Consumption Expenditures: Goods: Durable Goods [FRED]",
         "descr": "FRED Real Personal Consumption Expenditures: Goods: Durable Goods",
         "cat": "CONSU",
         "dtype": "time series",
@@ -1337,7 +1337,7 @@
     "60":
     {
         "active": true,
-        "name": "Real Personal Consumption Expenditures: Goods: Nondurable Goods",
+        "name": "Real Personal Consumption Expenditures: Goods: Nondurable Goods [FRED]",
         "descr": "FRED Real Personal Consumption Expenditures: Goods: Nondurable Goods",
         "cat": "CONSU",
         "dtype": "time series",
@@ -1358,7 +1358,7 @@
     "61":
     {
         "active": true,
-        "name": "Real Personal Consumption Expenditures: Services",
+        "name": "Real Personal Consumption Expenditures: Services [FRED]",
         "descr": "FRED Real Personal Consumption Expenditures: Services",
         "cat": "CONSU",
         "dtype": "time series",
@@ -1379,7 +1379,7 @@
     "62":
     {
         "active": true,
-        "name": "Real Gross Private Domestic Investment",
+        "name": "Real Gross Private Domestic Investment [FRED]",
         "descr": "FRED Real Gross Private Domestic Investment",
         "cat": "MACRO",
         "dtype": "time series",
@@ -1400,7 +1400,7 @@
     "63":
     {
         "active": true,
-        "name": "Real Gross Private Domestic Investment: Fixed Investment",
+        "name": "Real Gross Private Domestic Investment: Fixed Investment [FRED]",
         "descr": "FRED Real Gross Private Domestic Investment: Fixed Investment",
         "cat": "MACRO",
         "dtype": "time series",
@@ -1421,7 +1421,7 @@
     "64":
     {
         "active": true,
-        "name": "Real Gross Private Domestic Investment: Fixed Investment: Nonresidential",
+        "name": "Real Gross Private Domestic Investment: Fixed Investment: Nonresidential [FRED]",
         "descr": "FRED Real Gross Private Domestic Investment: Fixed Investment: Nonresidential",
         "cat": "MACRO",
         "dtype": "time series",
@@ -1442,7 +1442,7 @@
     "65":
     {
         "active": true,
-        "name": "Real Gross Private Domestic Investment: Fixed Investment: Nonresidential: Structures",
+        "name": "Real Gross Private Domestic Investment: Fixed Investment: Nonresidential: Structures [FRED]",
         "descr": "FRED Real Gross Private Domestic Investment: Fixed Investment: Nonresidential: Structures",
         "cat": "REALE",
         "dtype": "time series",
@@ -1463,7 +1463,7 @@
     "66":
     {
         "active": true,
-        "name": "Real Gross Private Domestic Investment: Fixed Investment: Nonresidential: Equipment",
+        "name": "Real Gross Private Domestic Investment: Fixed Investment: Nonresidential: Equipment [FRED]",
         "descr": "FRED Real Gross Private Domestic Investment: Fixed Investment: Nonresidential: Equipment",
         "cat": "MACRO",
         "dtype": "time series",
@@ -1484,7 +1484,7 @@
     "67":
     {
         "active": true,
-        "name": "Real Gross Private Domestic Investment: Fixed Investment: Nonresidential: Intellectual Property Products",
+        "name": "Real Gross Private Domestic Investment: Fixed Investment: Nonresidential: Intellectual Property Products [FRED]",
         "descr": "FRED Real Gross Private Domestic Investment: Fixed Investment: Nonresidential: Intellectual Property Products",
         "cat": "MACRO",
         "dtype": "time series",
@@ -1505,7 +1505,7 @@
     "68":
     {
         "active": true,
-        "name": "Real Gross Private Domestic Investment: Fixed Investment: Residential",
+        "name": "Real Gross Private Domestic Investment: Fixed Investment: Residential [FRED]",
         "descr": "FRED Real Gross Private Domestic Investment: Fixed Investment: Residential",
         "cat": "REALE",
         "dtype": "time series",
@@ -1526,7 +1526,7 @@
     "69":
     {
         "active": true,
-        "name": "Real Exports of Goods and Services",
+        "name": "Real Exports of Goods and Services [FRED]",
         "descr": "FRED Real Exports of Goods and Services",
         "cat": "TRADE",
         "dtype": "time series",
@@ -1547,7 +1547,7 @@
     "70":
     {
         "active": true,
-        "name": "Real Exports of Goods",
+        "name": "Real Exports of Goods [FRED]",
         "descr": "FRED Real Exports of Goods",
         "cat": "TRADE",
         "dtype": "time series",
@@ -1568,7 +1568,7 @@
     "71":
     {
         "active": true,
-        "name": "Real Exports of Services",
+        "name": "Real Exports of Services [FRED]",
         "descr": "FRED Real Exports of Services",
         "cat": "TRADE",
         "dtype": "time series",
@@ -1589,7 +1589,7 @@
     "72":
     {
         "active": true,
-        "name": "Real Imports of Goods and Services",
+        "name": "Real Imports of Goods and Services [FRED]",
         "descr": "FRED Real Imports of Goods and Services",
         "cat": "TRADE",
         "dtype": "time series",
@@ -1610,7 +1610,7 @@
     "73":
     {
         "active": true,
-        "name": "Real Imports of Goods",
+        "name": "Real Imports of Goods [FRED]",
         "descr": "FRED Real Imports of Goods",
         "cat": "TRADE",
         "dtype": "time series",
@@ -1631,7 +1631,7 @@
     "74":
     {
         "active": true,
-        "name": "Real Imports of Services",
+        "name": "Real Imports of Services [FRED]",
         "descr": "FRED Real Imports of Services",
         "cat": "TRADE",
         "dtype": "time series",
@@ -1652,7 +1652,7 @@
     "75":
     {
         "active": true,
-        "name": "Real Government Consumption Expenditures and Gross Investment",
+        "name": "Real Government Consumption Expenditures and Gross Investment [FRED]",
         "descr": "FRED Real Government Consumption Expenditures and Gross Investment",
         "cat": "MACRO",
         "dtype": "time series",
@@ -1673,7 +1673,7 @@
     "76":
     {
         "active": true,
-        "name": "Real Government Consumption Expenditures and Gross Investment: Federal",
+        "name": "Real Government Consumption Expenditures and Gross Investment: Federal [FRED]",
         "descr": "FRED Real Government Consumption Expenditures and Gross Investment: Federal",
         "cat": "MACRO",
         "dtype": "time series",
@@ -1694,7 +1694,7 @@
     "77":
     {
         "active": true,
-        "name": "Real Government Consumption Expenditures and Gross Investment: Federal: National Defense",
+        "name": "Real Government Consumption Expenditures and Gross Investment: Federal: National Defense [FRED]",
         "descr": "FRED Real Government Consumption Expenditures and Gross Investment: Federal: National Defense",
         "cat": "MACRO",
         "dtype": "time series",
@@ -1715,7 +1715,7 @@
     "78":
     {
         "active": true,
-        "name": "Real Government Consumption Expenditures and Gross Investment: Federal: Nondefense",
+        "name": "Real Government Consumption Expenditures and Gross Investment: Federal: Nondefense [FRED]",
         "descr": "FRED Real Government Consumption Expenditures and Gross Investment: Federal: Nondefense",
         "cat": "MACRO",
         "dtype": "time series",
@@ -1739,7 +1739,7 @@
     "79":
     {
         "active": true,
-        "name": "Real Government Consumption Expenditures and Gross Investment: State and Local",
+        "name": "Real Government Consumption Expenditures and Gross Investment: State and Local [FRED]",
         "descr": "FRED Real Government Consumption Expenditures and Gross Investment: State and Local",
         "cat": "MACRO",
         "dtype": "time series",
@@ -1763,7 +1763,7 @@
     "80":
     {
         "active": true,
-        "name": "Gross Domestic Product",
+        "name": "Gross Domestic Product [FRED]",
         "descr": "FRED Gross Domestic Product",
         "cat": "MACRO",
         "dtype": "time series",
@@ -1924,7 +1924,7 @@
     "112":
     {
         "active": false,
-        "name": "FRED Total USA Vehicle Sales (in millions of units)",
+        "name": "Total USA Vehicle Sales (in millions of units) [FRED]",
         "descr": "FRED Total USA Vehicle Sales (in millions of units)",
         "cat": "MACRO",
         "dtype": "time series",
@@ -1956,7 +1956,7 @@
     "113":
     {
         "active": true,
-        "name": "USA Civilian Labor Force Level (in 1000s of persons)",
+        "name": "USA Civilian Labor Force Level (in 1000s of persons) [FRED]",
         "descr": "USA Civilian Labor Force Level (in 1000s of persons)",
         "cat": "MACRO",
         "dtype": "time series",
@@ -1980,7 +1980,7 @@
     "114":
     {
         "active": true,
-        "name": "USA Employment Level (in 1000s of persons)",
+        "name": "USA Employment Level (in 1000s of persons) [FRED]",
         "descr": "USA Employment Level (in 1000s of persons)",
         "cat": "MACRO",
         "dtype": "time series",
@@ -2004,7 +2004,7 @@
     "115":
     {
         "active": true,
-        "name": "USA Number Not in Labor Force (in 1000s of persons)",
+        "name": "USA Number Not in Labor Force (in 1000s of persons) [FRED]",
         "descr": "USA Number Not in Labor Force (in 1000s of persons)",
         "cat": "MACRO",
         "dtype": "time series",
@@ -2035,7 +2035,7 @@
     "116":
     {
         "active": true,
-        "name": "Coinbase Bitcoin (in US Dollars)",
+        "name": "Coinbase Bitcoin (in US Dollars) [FRED]",
         "descr": "Coinbase Bitcoin (in US Dollars)",
         "cat": "CURRE",
         "dtype": "time series",
@@ -2059,7 +2059,7 @@
     "117":
     {
         "active": true,
-        "name": "Homeownership Rate for the US",
+        "name": "Homeownership Rate for the US [FRED]",
         "descr": "Homeownership Rate for the US",
         "cat": "REALE",
         "dtype": "time series",
@@ -2597,7 +2597,7 @@
     "134":
     {
         "active": true,
-        "name": "S&P 500",
+        "name": "S&P 500 [FRED]",
         "descr": "S&P 500 FRED - 10 years daily history",
         "cat": "EQUIT",
         "dtype": "time series",
@@ -2628,7 +2628,7 @@
     "135":
     {
         "active": true,
-        "name": "Dow Jones Industrial Average",
+        "name": "Dow Jones Industrial Average [FRED]",
         "descr": "Dow Jones Industrial Average FRED",
         "cat": "EQUIT",
         "dtype": "time series",
@@ -2659,7 +2659,7 @@
     "136":
     {
         "active": true,
-        "name": "NASDAQ Composite Index",
+        "name": "NASDAQ Composite Index [FRED]",
         "descr": "NASDAQ Composite Index FRED",
         "cat": "EQUIT",
         "dtype": "time series",
@@ -2734,7 +2734,7 @@
     "139":
     {
         "active": true,
-        "name": "US Infant Mortality Rate",
+        "name": "US Infant Mortality Rate [FRED]",
         "descr": "FRED US Infant Mortality Rate",
         "cat": "GOVER",
         "dtype": "time series",
@@ -2765,7 +2765,7 @@
     "140":
     {
         "active": true,
-        "name": "US Population Count",
+        "name": "US Population Count [FRED]",
         "descr": "FRED US Population Count",
         "cat": "DEMOG",
         "dtype": "time series",
@@ -2827,7 +2827,7 @@
         "active": true,
         "name": "US Outstanding Public Debt",
         "descr": "US Outstanding Public Debt",
-        "cat": "SOVER",
+        "cat": "MACRO",
         "dtype": "time series",
         "stype": "1D",
         "col_hdr_path": ["data"],
@@ -2856,7 +2856,7 @@
         "active": true,
         "name": "UK Debt as % of GDP (from UK's ONS)",
         "descr": "UK Debt as % of GDP (from UK's ONS)",
-        "cat": "SOVER",
+        "cat": "MACRO",
         "format": "csv",
         "header_line_no": 6,
         "dtype": "time series",
@@ -3033,5 +3033,53 @@
                 "rename": "US % Obese"
             }
         }
+    },
+    "146":
+    {
+        "active": true,
+        "name": "ICE BofA BBB US Corporate Index Effective Yield [Ice Data Indices, FRED]",
+        "descr": "ICE BofA BBB US Corporate Index Effective Yield [Ice Data Indices, FRED]",
+        "cat": "FIXED",
+        "dtype": "time series",
+        "stype": "1D",
+        "url": "https://api.stlouisfed.org/fred/series/observations",
+        "col_hdr_path": ["observations"],
+        "col_hdr_kind": "key",
+        "data_path": ["observations"],
+        "data_kind": "value",
+        "rename_cols": {
+            "value": "ICE BofA BBB US Corporate Index Effective Yield (%)"
+        },
+        "params":
+        {
+            "series_id": "BAMLC0A4CBBBEY",
+            "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
+            "file_type": "json"
+        },
+        "drop_cols": ["realtime_start", "realtime_end"]
+    },
+    "147":
+    {
+        "active": true,
+        "name": "State and Local Governments; Municipal Bond Offering for Refunding; Liability, Transactions [FRED]",
+        "descr": "State and Local Governments; Municipal Bond Offering for Refunding; Liability, Transactions [FRED]",
+        "cat": "SOVER",
+        "dtype": "time series",
+        "stype": "1D",
+        "url": "https://api.stlouisfed.org/fred/series/observations",
+        "col_hdr_path": ["observations"],
+        "col_hdr_kind": "key",
+        "data_path": ["observations"],
+        "data_kind": "value",
+        "rename_cols": {
+            "value": "State and Local Govs; Mun. Bond Offering (MM $)"
+        },
+        "params":
+        {
+            "series_id": "BOGZ1FA213162703Q",
+            "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
+            "file_type": "json"
+        },
+        "drop_cols": ["realtime_start", "realtime_end"]
     }
 }
