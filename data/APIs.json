@@ -2827,7 +2827,7 @@
         "active": true,
         "name": "US Outstanding Public Debt",
         "descr": "US Outstanding Public Debt",
-        "cat": "SOVER",
+        "cat": "MACRO",
         "dtype": "time series",
         "stype": "1D",
         "col_hdr_path": ["data"],
@@ -2856,7 +2856,7 @@
         "active": true,
         "name": "UK Debt as % of GDP (from UK's ONS)",
         "descr": "UK Debt as % of GDP (from UK's ONS)",
-        "cat": "SOVER",
+        "cat": "MACRO",
         "format": "csv",
         "header_line_no": 6,
         "dtype": "time series",
@@ -3033,5 +3033,53 @@
                 "rename": "US % Obese"
             }
         }
+    },
+    "146":
+    {
+        "active": true,
+        "name": "ICE BofA BBB US Corporate Index Effective Yield [Ice Data Indices, FRED]",
+        "descr": "ICE BofA BBB US Corporate Index Effective Yield [Ice Data Indices, FRED]",
+        "cat": "FIXED",
+        "dtype": "time series",
+        "stype": "1D",
+        "url": "https://api.stlouisfed.org/fred/series/observations",
+        "col_hdr_path": ["observations"],
+        "col_hdr_kind": "key",
+        "data_path": ["observations"],
+        "data_kind": "value",
+        "rename_cols": {
+            "value": "ICE BofA BBB US Corporate Index Effective Yield (%)"
+        },
+        "params":
+        {
+            "series_id": "BAMLC0A4CBBBEY",
+            "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
+            "file_type": "json"
+        },
+        "drop_cols": ["realtime_start", "realtime_end"]
+    },
+    "147":
+    {
+        "active": true,
+        "name": "State and Local Governments; Municipal Bond Offering for Refunding; Liability, Transactions [FRED]",
+        "descr": "State and Local Governments; Municipal Bond Offering for Refunding; Liability, Transactions [FRED]",
+        "cat": "SOVER",
+        "dtype": "time series",
+        "stype": "1D",
+        "url": "https://api.stlouisfed.org/fred/series/observations",
+        "col_hdr_path": ["observations"],
+        "col_hdr_kind": "key",
+        "data_path": ["observations"],
+        "data_kind": "value",
+        "rename_cols": {
+            "value": "State and Local Govs; Mun. Bond Offering (MM $)"
+        },
+        "params":
+        {
+            "series_id": "BOGZ1FA213162703Q",
+            "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
+            "file_type": "json"
+        },
+        "drop_cols": ["realtime_start", "realtime_end"]
     }
 }
