@@ -14,11 +14,12 @@ PASSWORD = 'password'
 FIRST_NAME = 'first_name'
 LAST_NAME = 'last_name'
 ORG = 'org'
+PW_RESET_TOK = 'pw_reset_tok'
 
 AUTH_KEY = 'Auth-Key'
 
 
-def signup(args: dict):
+def signup(args: dict) -> dict:
     """
     Signs up a user. Returns authorization key.
     """
@@ -34,7 +35,7 @@ def signup(args: dict):
     }
 
 
-def login(args: dict):
+def login(args: dict) -> dict:
     """
     Logins in a user. Returns authorization key.
     """
@@ -56,8 +57,10 @@ def valid_key(headers: dict):
     ak.valid_key(headers[AUTH_KEY])
 
 
-def req_pw_reset(args: dict) -> str:
+def req_pw_reset(args: dict) -> dict:
     """
     Generates and returns new password reset token.
     """
-    return pw.create_pw_reset_token(args[EMAIL])
+    return {
+        PW_RESET_TOK: pw.create_pw_reset_token(args[EMAIL])
+    }
