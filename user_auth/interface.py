@@ -2,10 +2,10 @@
 """
 The interface for the user_auth package.
 """
-import http.client as http_client
 import user_auth.auth_key as ak
 import user_auth.login as lgn
 import user_auth.signup as sgn
+import user_auth.password as pw
 
 from exceptions.exceptions import Unauthorized
 
@@ -56,7 +56,8 @@ def valid_key(headers: dict):
     ak.valid_key(headers[AUTH_KEY])
 
 
-def req_pw_reset():
+def req_pw_reset(args: dict) -> str:
     """
+
     """
-    return http_client.OK
+    return pw.create_pw_reset_token(args[EMAIL])

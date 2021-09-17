@@ -30,3 +30,11 @@ def valid_pw(email: str, pw: str) -> True:
     user = User.get(email)
     if user.password != hash_pw(user.salt, pw):
         raise wz.Unauthorized(INVALID_PW_MSG)
+
+
+def create_pw_reset_token(email: str) -> str:
+    """
+    Creates a pw reset token.
+    """
+    import uuid
+    return str(uuid.uuid4())

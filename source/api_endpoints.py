@@ -116,7 +116,7 @@ class ReqPwReset(Resource):
         """
         Sends password reset link to user.
         """
-        return ua.req_pw_reset()
+        return ua.req_pw_reset(request.json)
 
 
 @api.route(VALID_KEY)
