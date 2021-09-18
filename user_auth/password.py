@@ -45,3 +45,14 @@ def create_pw_reset_token(email: str) -> str:
     user.pw_reset_tok = hash_pw(salt, token)
     user.save()
     return token
+
+
+def reset_pw(email: str, token: str, new_pw: str):
+    """
+    Resets the user's password.
+    """
+    user = User.get(email)
+    salt = utils.gen_salt()
+    user.password = hash_pw(salt, new_pw)
+    user.salt = salt
+    user.save()
