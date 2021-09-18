@@ -46,6 +46,7 @@ class User(Base):
     num_logins = Column(Integer, default=0, server_default='0', nullable=False)
     pw_reset_tok = Column(String)
     pw_reset_tok_issue_time = Column(DateTime)
+    pw_reset_salt = Column(String)
 
     def __repr__(self):
         return f"""

@@ -4,6 +4,7 @@ Contains user password utilities.
 from hashlib import sha256
 
 import werkzeug.exceptions as wz
+import uuid
 
 from user_auth.models import User
 
@@ -36,5 +37,11 @@ def create_pw_reset_token(email: str) -> str:
     """
     Generates a password reset token and saves it to the user.
     """
-    import uuid
-    return str(uuid.uuid4())
+    token = str(uuid.uuid4())
+    from user_auth.signup import _gen_salt
+    salt = _gen_salt()
+    user = User.get(email)
+    user.pw_reset_salt = salt
+    user.pw_reset_tok = hash_pw(salt, token)
+    user.save()
+    return token

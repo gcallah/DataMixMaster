@@ -5,7 +5,8 @@ Tests password.py
 import pytest
 import werkzeug.exceptions as wz
 
-from user_auth.password import valid_pw, create_pw_reset_token
+import user_auth.models as mdls
+from user_auth.password import valid_pw, create_pw_reset_token, hash_pw
 from user_auth.signup import signup
 from user_auth.tests.helpers import gen_email
 
@@ -27,4 +28,5 @@ def test_req_pw_reset_token(tables, user):
     Tests that we do return a password reset token.
     """
     token = create_pw_reset_token(user.email)
-    assert isinstance(token, str)
+    user = mdls.User.get(user.email)
+    assert hash_pw(user.pw_reset_salt, token) == user.pw_reset_tok
