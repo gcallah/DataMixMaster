@@ -6,6 +6,7 @@ from hashlib import sha256
 import werkzeug.exceptions as wz
 import uuid
 
+import user_auth.utils as utils
 from user_auth.models import User
 
 INVALID_PW_MSG = "Invalid password."
@@ -38,8 +39,7 @@ def create_pw_reset_token(email: str) -> str:
     Generates a password reset token and saves it to the user.
     """
     token = str(uuid.uuid4())
-    from user_auth.signup import _gen_salt
-    salt = _gen_salt()
+    salt = utils.gen_salt()
     user = User.get(email)
     user.pw_reset_salt = salt
     user.pw_reset_tok = hash_pw(salt, token)
