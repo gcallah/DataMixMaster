@@ -5,6 +5,7 @@ from hashlib import sha256
 
 import werkzeug.exceptions as wz
 import uuid
+import typing
 
 import user_auth.utils as utils
 from user_auth.models import User
@@ -34,17 +35,22 @@ def valid_pw(email: str, pw: str) -> True:
         raise wz.Unauthorized(INVALID_PW_MSG)
 
 
-def create_pw_reset_token(email: str) -> str:
+def create_pw_reset_token(email: str) -> typing.Tuple[str, int]:
     """
     Generates a password reset token and saves it to the user.
     """
-    token = str(uuid.uuid4())
+    token = _gen_token()
     salt = utils.gen_salt()
     user = User.get(email)
+    user_id = user.id
     user.pw_reset_salt = salt
     user.pw_reset_tok = hash_pw(salt, token)
     user.save()
-    return token
+    return token, user_id
+
+
+def _gen_token() -> str:
+    return str(uuid.uuid4())
 
 
 def reset_pw(email: str, token: str, new_pw: str):

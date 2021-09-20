@@ -29,7 +29,7 @@ def test_req_pw_reset_token(tables, user):
     """
     Tests that we properly create a password reset token.
     """
-    token = create_pw_reset_token(user.email)
+    token, _ = create_pw_reset_token(user.email)
     user = mdls.User.get(user.email)
     assert hash_pw(user.pw_reset_salt, token) == user.pw_reset_tok
 
@@ -38,7 +38,7 @@ def test_reset_pw(tables, user):
     """
     Tests that we reset a password in the correct circumstances.
     """
-    token = create_pw_reset_token(user.email)
+    token, _ = create_pw_reset_token(user.email)
     reset_pw(email=user.email, token=token, new_pw='new pw')
     user = mdls.User.get(user.email)
     assert user.password == hash_pw(user.salt, 'new pw')

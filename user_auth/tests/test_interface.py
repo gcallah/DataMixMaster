@@ -1,4 +1,5 @@
 from http.client import OK, UNAUTHORIZED
+from unittest.mock import patch
 
 from user_auth import PASSWORD, EMAIL, FIRST_NAME, LAST_NAME, AUTH_KEY, ORG
 from user_auth.signup import signup
@@ -54,10 +55,15 @@ def test_req_pw_reset(client, tables, user):
     """
     Test the Request Password Reset endpoint.
     """
-    resp = client.post('/req_pw_reset', json={
-        EMAIL: user.email
-    })
-    assert resp.status_code == OK
+    # mock email call - we don't want to attempt to send an email
+    # todo: code things so all email calls are mocked automatically
+    #  - no need for special mock code
+    with patch('emailer.send_pw_reset') as mock_send_pw_reset:
+        resp = client.post('/req_pw_reset', json={
+            EMAIL: user.email
+        })
+        assert mock_send_pw_reset.called
+        assert resp.status_code == OK
 
 
 def test_invalid_key(client, tables):

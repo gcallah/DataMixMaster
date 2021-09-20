@@ -2,6 +2,7 @@
 """
 The interface for the user_auth package.
 """
+import emailer
 import user_auth.auth_key as ak
 import user_auth.login as lgn
 import user_auth.signup as sgn
@@ -61,4 +62,5 @@ def req_pw_reset(args: dict):
     """
     Generates and returns new password reset token.
     """
-    pw.create_pw_reset_token(args[EMAIL])
+    tok, user_id = pw.create_pw_reset_token(args[EMAIL])
+    emailer.send_pw_reset(user_id, tok, args[EMAIL])
