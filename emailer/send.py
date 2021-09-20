@@ -16,28 +16,28 @@ CSV_EXT = '.csv'
 SMTP_SERV_PORT = 587
 
 
-def send_mail(report: str, report_nm: str, recipients: typing.List[str]):
+def send_mail(attachment: str, subject: str, recipients: typing.List[str]):
     with _stmp_conn() as smtp:
-        _send_mail(smtp, report, report_nm, recipients)
+        _send_mail(smtp, attachment, subject, recipients)
 
 
 def _login(smtp):
     smtp.login(SENDER, SENDER_PW)
 
 
-def _send_mail(smtp, report, report_nm, recipients):
+def _send_mail(smtp, attachment, subject, recipients):
     lg.log_info(f'Sending user info report to {recipients} ...')
-    smtp.sendmail(SENDER, recipients, _build_message(report,
-                                                     report_nm,
+    smtp.sendmail(SENDER, recipients, _build_message(attachment,
+                                                     subject,
                                                      recipients))
 
 
-def _build_message(report, report_nm, recipients):
+def _build_message(attachment, subject, recipients):
     msg = email.message.EmailMessage()
-    msg['Subject'] = report_nm
+    msg['Subject'] = subject
     msg['From'] = SENDER
     msg['To'] = ",".join(recipients)
-    msg.add_attachment(report, filename=_slugify(report_nm) + CSV_EXT)
+    msg.add_attachment(attachment, filename=_slugify(subject) + CSV_EXT)
     return msg.as_string()
 
 
