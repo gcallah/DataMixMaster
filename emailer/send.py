@@ -92,7 +92,7 @@ def _close_connection(smtp):
 
 if __name__ == '__main__':
     if len(sys.argv) < 4:
-        lg.log_info(f"Not enough parameters. Must supply - in this order - "
+        lg.log_info(f"Not enough arguments. Must supply - in this order - "
                     f"subject, (comma-separated) list of recipients, and html "
                     f"body.")
         sys.exit(1)
