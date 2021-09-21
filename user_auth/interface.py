@@ -63,4 +63,6 @@ def req_pw_reset(args: dict):
     Generates and returns new password reset token.
     """
     tok, user_id = pw.create_pw_reset_token(args[EMAIL])
+    if not user_id:
+        return
     emailer.send_pw_reset(user_id, tok, args[EMAIL])

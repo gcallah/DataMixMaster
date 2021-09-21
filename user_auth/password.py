@@ -35,13 +35,16 @@ def valid_pw(email: str, pw: str) -> True:
         raise wz.Unauthorized(INVALID_PW_MSG)
 
 
-def create_pw_reset_token(email: str) -> typing.Tuple[str, int]:
+def create_pw_reset_token(email: str) -> \
+        typing.Tuple[typing.Optional[str], typing.Optional[int]]:
     """
     Generates a password reset token and saves it to the user.
     """
     token = _gen_token()
     salt = utils.gen_salt()
     user = User.get(email)
+    if not user:
+        return None, None
     user_id = user.id
     user.pw_reset_salt = salt
     user.pw_reset_tok = hash_pw(salt, token)

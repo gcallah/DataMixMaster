@@ -66,6 +66,23 @@ def test_req_pw_reset(client, tables, user):
         assert resp.status_code == OK
 
 
+def test_req_pw_reset_invalid_email(client, tables):
+    """
+    Test that if client requests pw reset for a non-existant user,
+    we still respond with 200 OK. (We don't want malicious parties to
+    discover what addresses are and are not in our system.)
+    """
+    # mock email call - we don't want to attempt to send an email
+    # todo: code things so all email calls are mocked automatically
+    #  - no need for special mock code
+    with patch('emailer.send_pw_reset') as mock_send_pw_reset:
+        resp = client.post('/req_pw_reset', json={
+            EMAIL: "fake_email_addr@fakedomainnm.com"
+        })
+        assert not mock_send_pw_reset.called
+        assert resp.status_code == OK
+
+
 def test_invalid_key(client, tables):
     """
     Test that the /valid_key endpoint returns an unauthorized response
