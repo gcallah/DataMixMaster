@@ -9,6 +9,7 @@ import typing
 
 import user_auth.utils as utils
 from user_auth.models import User
+from user_auth.settings import PW_RESET_TOK_TTL
 
 INVALID_PW_MSG = "Invalid password."
 
@@ -47,6 +48,7 @@ def create_pw_reset_token(email: str) -> \
         return None, None
     user_id = user.id
     user.pw_reset_salt = salt
+    user.pw_reset_tok_issue_time = utils.now()
     user.pw_reset_tok = hash_pw(salt, token)
     user.save()
     return token, user_id
@@ -62,12 +64,21 @@ def reset_pw(user_id: int, token: str, new_pw: str):
     """
     user = User.get(user_id=user_id)
     if not _valid_reset_tok(user, token):
-        return
+        raise wz.Unauthorized("Invalid authorization token.")
     salt = utils.gen_salt()
     user.password = hash_pw(salt, new_pw)
     user.salt = salt
+    user.pw_reset_tok = None
     user.save()
 
 
 def _valid_reset_tok(user: User, token: str) -> bool:
-    return hash_pw(user.pw_reset_salt, token) == user.pw_reset_tok
+    if not user.pw_reset_tok:
+        return False
+    if hash_pw(user.pw_reset_salt, token) != user.pw_reset_tok:
+        return False
+    return not _reset_tok_expired(user)
+
+
+def _reset_tok_expired(user):
+    return utils.now() - user.pw_reset_tok_issue_time > PW_RESET_TOK_TTL
