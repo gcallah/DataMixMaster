@@ -3,19 +3,12 @@
 Authorization key methods.
 """
 import uuid
-from datetime import datetime
 
 from common import log
 from exceptions.exceptions import Unauthorized
 from user_auth.models import User
 from user_auth.settings import AUTH_KEY_TTL
-
-
-def now() -> datetime:
-    """
-    Generates "now" in UTC.
-    """
-    return datetime.utcnow()
+import user_auth.utils as utils
 
 
 def set_auth_key(email: str):
@@ -34,7 +27,7 @@ def _gen_auth_key():
 
 def _add_key_to_user(user, key):
     user.key = key
-    user.issue_time = now()
+    user.issue_time = utils.now()
     user.save()
 
 
@@ -76,10 +69,10 @@ def _key_expired(key):
     user = User.get(key=key)
     log.log_info(f"""
         Checking if key {key} has expired ...
-        {now()=}
+        {utils.now()=}
         {user.issue_time=}
-        {(now() - user.issue_time)=}
+        {(utils.now() - user.issue_time)=}
         {AUTH_KEY_TTL=}
-        {(now() - user.issue_time > AUTH_KEY_TTL)=}
+        {(utils.now() - user.issue_time > AUTH_KEY_TTL)=}
     """)
-    return now() - user.issue_time > AUTH_KEY_TTL
+    return utils.now() - user.issue_time > AUTH_KEY_TTL
