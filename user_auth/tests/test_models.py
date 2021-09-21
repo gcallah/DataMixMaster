@@ -20,6 +20,8 @@ def test_get_user(session):
     session.commit()
     user = User.get(email)
     assert user.email == email
+    user = User.get(user_id=user.id)
+    assert user.email == email
 
 
 def test_get_non_extant_user(session):

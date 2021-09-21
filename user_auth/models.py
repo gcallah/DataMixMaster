@@ -83,12 +83,13 @@ class User(Base):
     @classmethod
     def get(cls,
             email: Optional[str] = None,
-            key: Optional[str] = None):
+            key: Optional[str] = None,
+            user_id: Optional[int] = None):
         """
         Gets a user by email. Returns it outside of a SQLAlchemy session.
         """
         with Session() as session:
-            stmt = cls._get_select_stmt(email, key)
+            stmt = cls._get_select_stmt(email, key, user_id)
             res = session.execute(stmt).fetchone()
             if res:
                 ret = res.User
@@ -98,11 +99,18 @@ class User(Base):
         return ret
 
     @classmethod
-    def _get_select_stmt(cls, email: Optional[str], key: Optional[str]):
+    def _get_select_stmt(
+            cls,
+            email: Optional[str],
+            key: Optional[str],
+            user_id: Optional[int]
+    ):
         if email:
             return cls._select_by_email_stmt(email)
         elif key:
             return cls._select_by_key_stmt(key)
+        elif user_id:
+            return cls._select_by_user_id_stmt(user_id)
         else:
             raise Exception("Expected email or key when getting a user."
                             "Received neither.")
@@ -114,3 +122,7 @@ class User(Base):
     @classmethod
     def _select_by_key_stmt(cls, key):
         return select(cls).where(cls.key == key)
+
+    @classmethod
+    def _select_by_user_id_stmt(cls, user_id):
+        return select(cls).where(cls.id == user_id)

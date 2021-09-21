@@ -56,11 +56,11 @@ def _gen_token() -> str:
     return str(uuid.uuid4())
 
 
-def reset_pw(email: str, token: str, new_pw: str):
+def reset_pw(user_id: int, token: str, new_pw: str):
     """
     Resets the user's password.
     """
-    user = User.get(email)
+    user = User.get(user_id=user_id)
     salt = utils.gen_salt()
     user.password = hash_pw(salt, new_pw)
     user.salt = salt
