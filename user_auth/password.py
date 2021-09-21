@@ -61,7 +61,13 @@ def reset_pw(user_id: int, token: str, new_pw: str):
     Resets the user's password.
     """
     user = User.get(user_id=user_id)
+    if not _valid_reset_tok(user, token):
+        return
     salt = utils.gen_salt()
     user.password = hash_pw(salt, new_pw)
     user.salt = salt
     user.save()
+
+
+def _valid_reset_tok(user: User, token: str) -> bool:
+    return hash_pw(user.pw_reset_salt, token) == user.pw_reset_tok

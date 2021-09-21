@@ -42,3 +42,14 @@ def test_reset_pw(tables, user):
     reset_pw(user_id=user.id, token=token, new_pw='new pw')
     user = mdls.User.get(user.email)
     assert user.password == hash_pw(user.salt, 'new pw')
+
+
+def test_reset_wrong_token(tables, user):
+    """
+    Tests that we do not reset
+    """
+    orig_pw = user.password
+    token, _ = create_pw_reset_token(user.email)
+    reset_pw(user_id=user.id, token="incorrect", new_pw='new pw')
+    user = mdls.User.get(user.email)
+    assert user.password == orig_pw
