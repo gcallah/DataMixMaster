@@ -10,39 +10,50 @@ from contextlib import contextmanager
 import common.log as lg
 
 
-SENDER = os.getenv('SENDER')
-SENDER_PW = os.getenv('SENDER_PW')
 SMTP_SERV_HOST = os.getenv('SMTP_SERV_HOST')
 CSV_EXT = '.csv'
 SMTP_SERV_PORT = 587
 
 
 def send_mail(
+        sender: str,
+        sender_pw: str,
         subject: str,
         recipients: typing.List[str],
         html_body: str = None,
         attachment: str = None
 ):
-    with _stmp_conn() as smtp:
-        _send_mail(smtp, html_body, attachment, subject, recipients)
+    with _stmp_conn(sender, sender_pw) as smtp:
+        _send_mail(
+            sender,
+            smtp,
+            html_body,
+            attachment,
+            subject,
+            recipients
+        )
 
 
-def _login(smtp):
-    smtp.login(SENDER, SENDER_PW)
-
-
-def _send_mail(smtp, html_body, attachment, subject, recipients):
+def _send_mail(
+        sender,
+        smtp,
+        html_body,
+        attachment,
+        subject,
+        recipients
+):
     lg.log_info(f'Sending {subject} to {recipients} ...')
-    smtp.sendmail(SENDER, recipients, _build_message(attachment,
+    smtp.sendmail(sender, recipients, _build_message(sender,
+                                                     attachment,
                                                      html_body,
                                                      subject,
                                                      recipients))
 
 
-def _build_message(attachment, html_body, subject, recipients):
+def _build_message(sender, attachment, html_body, subject, recipients):
     msg = email.message.EmailMessage()
     msg['Subject'] = subject
-    msg['From'] = SENDER
+    msg['From'] = sender
     msg['To'] = ",".join(recipients)
     if html_body:
         msg.set_content(html_body, subtype='html')
@@ -62,13 +73,17 @@ def _slugify(s: str):
 
 
 @contextmanager
-def _stmp_conn():
+def _stmp_conn(sender, sender_pw):
     smtp = _open_connection()
-    _login(smtp)
+    _login(smtp, sender, sender_pw)
     try:
         yield smtp
     finally:
         _close_connection(smtp)
+
+
+def _login(smtp, sender, sender_pw):
+    smtp.login(sender, sender_pw)
 
 
 def _open_connection():
