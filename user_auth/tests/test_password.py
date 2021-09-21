@@ -46,6 +46,18 @@ def test_reset_pw(tables, user):
     reset_pw(user_id=user.id, token=token, new_pw='new pw')
     user = mdls.User.get(user.email)
     assert user.password == hash_pw(user.salt, 'new pw')
+    assert user.pw_reset_tok is None
+    assert user.pw_reset_salt is None
+    assert user.pw_reset_tok_issue_time is None
+
+
+def test_null_pw_reset_token(tables, user):
+    """
+    Tests that we reset a password in the correct circumstances.
+    """
+    assert user.pw_reset_tok is None
+    with pytest.raises(wz.Unauthorized):
+        reset_pw(user_id=user.id, token=None, new_pw='new pw')
 
 
 def test_reset_wrong_token(tables, user):

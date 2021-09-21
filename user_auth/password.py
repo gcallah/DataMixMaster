@@ -68,12 +68,18 @@ def reset_pw(user_id: int, token: str, new_pw: str):
     salt = utils.gen_salt()
     user.password = hash_pw(salt, new_pw)
     user.salt = salt
-    user.pw_reset_tok = None
+    _nullify_pw_reset_token(user)
     user.save()
 
 
+def _nullify_pw_reset_token(user):
+    user.pw_reset_tok = None
+    user.pw_reset_salt = None
+    user.pw_reset_tok_issue_time = None
+
+
 def _valid_reset_tok(user: User, token: str) -> bool:
-    if not user.pw_reset_tok:
+    if not user.pw_reset_tok or not user.pw_reset_tok_issue_time:
         return False
     if hash_pw(user.pw_reset_salt, token) != user.pw_reset_tok:
         return False
