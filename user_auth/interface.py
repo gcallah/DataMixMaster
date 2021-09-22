@@ -15,7 +15,7 @@ PASSWORD = 'password'
 FIRST_NAME = 'first_name'
 LAST_NAME = 'last_name'
 ORG = 'org'
-PW_RESET_TOK = 'pw_reset_tok'
+PW_RESET_TOK = 'pw_reset_token'
 USER_ID = 'id'
 NEW_PW = 'new_password'
 
