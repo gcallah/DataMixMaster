@@ -63,7 +63,7 @@ def test_req_pw_reset(client, tables, user):
     # todo: code things so all email calls are mocked automatically
     #  - no need for special mock code
     with patch('emailer.send_pw_reset') as mock_send_pw_reset:
-        resp = client.post('/req_pw_reset', json={
+        resp = client.post('/pw_reset_token', json={
             EMAIL: user.email
         })
         assert mock_send_pw_reset.called
@@ -80,7 +80,7 @@ def test_req_pw_reset_invalid_email(client, tables):
     # todo: code things so all email calls are mocked automatically
     #  - no need for special mock code
     with patch('emailer.send_pw_reset') as mock_send_pw_reset:
-        resp = client.post('/req_pw_reset', json={
+        resp = client.post('/pw_reset_token', json={
             EMAIL: "fake_email_addr@fakedomainnm.com"
         })
         assert not mock_send_pw_reset.called

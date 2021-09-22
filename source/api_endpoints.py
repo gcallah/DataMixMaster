@@ -72,7 +72,7 @@ reset_pw_fields = api.model('ResetPassword', {
 # Endpoint constants
 SIGNUP = '/signup'
 LOGIN = '/login'
-REQ_PW_RESET = '/req_pw_reset'
+PW_RESET_TOK = '/pw_reset_token'
 RESET_PW = '/reset_pw'
 VALID_KEY = '/valid_key'
 ENDPOINTS = '/endpoints'
@@ -113,7 +113,7 @@ class Login(Resource):
         return ua.login(request.json)
 
 
-@api.route(REQ_PW_RESET)
+@api.route(PW_RESET_TOK)
 class ReqPwReset(Resource):
     """
     Handles requests for a token to reset a user's password.
@@ -123,7 +123,7 @@ class ReqPwReset(Resource):
         """
         Sends password reset link to user.
         """
-        return ua.req_pw_reset(request.json)
+        return ua.pw_reset_tok(request.json)
 
 
 @api.route(RESET_PW)

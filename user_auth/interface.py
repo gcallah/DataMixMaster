@@ -60,7 +60,7 @@ def valid_key(headers: dict):
     ak.valid_key(headers[AUTH_KEY])
 
 
-def req_pw_reset(args: dict):
+def pw_reset_tok(args: dict):
     """
     Generates and emails new password reset token.
     """
