@@ -16,6 +16,8 @@ FIRST_NAME = 'first_name'
 LAST_NAME = 'last_name'
 ORG = 'org'
 PW_RESET_TOK = 'pw_reset_tok'
+USER_ID = 'id'
+NEW_PW = 'new_password'
 
 AUTH_KEY = 'Auth-Key'
 
@@ -60,9 +62,16 @@ def valid_key(headers: dict):
 
 def req_pw_reset(args: dict):
     """
-    Generates and returns new password reset token.
+    Generates and emails new password reset token.
     """
     tok, user_id = pw.create_pw_reset_token(args[EMAIL])
     if not user_id:
         return
     emailer.send_pw_reset(user_id, tok, args[EMAIL])
+
+
+def reset_pw(args: dict):
+    """
+    Resets a user's password.
+    """
+    pw.reset_pw(args[USER_ID], args[PW_RESET_TOK], args[NEW_PW])

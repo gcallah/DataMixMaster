@@ -1,9 +1,13 @@
 from http.client import OK, UNAUTHORIZED
 from unittest.mock import patch
 
-from user_auth import PASSWORD, EMAIL, FIRST_NAME, LAST_NAME, AUTH_KEY, ORG
+from user_auth import (
+    PASSWORD, EMAIL, FIRST_NAME, LAST_NAME, AUTH_KEY, ORG,
+    USER_ID, PW_RESET_TOK, NEW_PW
+)
 from user_auth.signup import signup
 from user_auth.tests.helpers import gen_email
+from user_auth.password import create_pw_reset_token
 
 
 def test_signup(client, tables):
@@ -81,6 +85,19 @@ def test_req_pw_reset_invalid_email(client, tables):
         })
         assert not mock_send_pw_reset.called
         assert resp.status_code == OK
+
+
+def test_reset_pw(client, tables, user):
+    """
+    Test password reset password.
+    """
+    tok, _ = create_pw_reset_token(user.email)
+    resp = client.patch('/reset_pw', json={
+        USER_ID: user.id,
+        NEW_PW: 'new pw',
+        PW_RESET_TOK: tok
+    })
+    assert resp.status_code == OK
 
 
 def test_invalid_key(client, tables):
