@@ -3,7 +3,6 @@
 This module contains all of our endpoints, and their documentation.
 """
 import os
-import http.client as http_client
 from http import HTTPStatus
 
 from pathlib import Path
@@ -60,14 +59,21 @@ login_fields = api.model('Login', {
     ua.PASSWORD: fields.String
 })
 
-reset_pw_fields = api.model('Login', {
+req_pw_reset_fields = api.model('RequestPasswordReset', {
     ua.EMAIL: fields.String
+})
+
+reset_pw_fields = api.model('ResetPassword', {
+    ua.USER_ID: fields.Integer,
+    ua.PW_RESET_TOK: fields.String,
+    ua.NEW_PW: fields.String,
 })
 
 # Endpoint constants
 SIGNUP = '/signup'
 LOGIN = '/login'
-REQ_PW_RESET = '/req_pw_reset'
+PW_RESET_TOK = '/pw_reset_token'
+RESET_PW = '/reset_pw'
 VALID_KEY = '/valid_key'
 ENDPOINTS = '/endpoints'
 APIS = '/APIs'
@@ -107,17 +113,30 @@ class Login(Resource):
         return ua.login(request.json)
 
 
-@api.route(REQ_PW_RESET)
+@api.route(PW_RESET_TOK)
 class ReqPwReset(Resource):
     """
-    Handles requests to reset a user's password.
+    Handles requests for a token to reset a user's password.
     """
-    @api.expect(reset_pw_fields)
+    @api.expect(req_pw_reset_fields)
     def post(self):
         """
         Sends password reset link to user.
         """
-        return http_client.OK
+        return ua.pw_reset_tok(request.json)
+
+
+@api.route(RESET_PW)
+class ResetPw(Resource):
+    """
+    Resets a user's password.
+    """
+    @api.expect(reset_pw_fields)
+    def patch(self):
+        """
+        Sends password reset link to user.
+        """
+        return ua.reset_pw(request.json)
 
 
 @api.route(VALID_KEY)

@@ -2,9 +2,11 @@
 """
 The interface for the user_auth package.
 """
+import emailer
 import user_auth.auth_key as ak
 import user_auth.login as lgn
 import user_auth.signup as sgn
+import user_auth.password as pw
 
 from exceptions.exceptions import Unauthorized
 
@@ -13,11 +15,14 @@ PASSWORD = 'password'
 FIRST_NAME = 'first_name'
 LAST_NAME = 'last_name'
 ORG = 'org'
+PW_RESET_TOK = 'pw_reset_token'
+USER_ID = 'id'
+NEW_PW = 'new_password'
 
 AUTH_KEY = 'Auth-Key'
 
 
-def signup(args: dict):
+def signup(args: dict) -> dict:
     """
     Signs up a user. Returns authorization key.
     """
@@ -33,7 +38,7 @@ def signup(args: dict):
     }
 
 
-def login(args: dict):
+def login(args: dict) -> dict:
     """
     Logins in a user. Returns authorization key.
     """
@@ -53,3 +58,20 @@ def valid_key(headers: dict):
     if AUTH_KEY not in headers:
         raise Unauthorized("No authentication key provided.")
     ak.valid_key(headers[AUTH_KEY])
+
+
+def pw_reset_tok(args: dict):
+    """
+    Generates and emails new password reset token.
+    """
+    tok, user_id = pw.create_pw_reset_token(args[EMAIL])
+    if not user_id:
+        return
+    emailer.send_pw_reset(user_id, tok, args[EMAIL])
+
+
+def reset_pw(args: dict):
+    """
+    Resets a user's password.
+    """
+    pw.reset_pw(args[USER_ID], args[PW_RESET_TOK], args[NEW_PW])

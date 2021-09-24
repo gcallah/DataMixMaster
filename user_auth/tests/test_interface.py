@@ -1,8 +1,13 @@
 from http.client import OK, UNAUTHORIZED
+from unittest.mock import patch
 
-from user_auth import PASSWORD, EMAIL, FIRST_NAME, LAST_NAME, AUTH_KEY, ORG
+from user_auth import (
+    PASSWORD, EMAIL, FIRST_NAME, LAST_NAME, AUTH_KEY, ORG,
+    USER_ID, PW_RESET_TOK, NEW_PW
+)
 from user_auth.signup import signup
 from user_auth.tests.helpers import gen_email
+from user_auth.password import create_pw_reset_token
 
 
 def test_signup(client, tables):
@@ -54,8 +59,43 @@ def test_req_pw_reset(client, tables, user):
     """
     Test the Request Password Reset endpoint.
     """
-    resp = client.post('/req_pw_reset', json={
-        EMAIL: user.email
+    # mock email call - we don't want to attempt to send an email
+    # todo: code things so all email calls are mocked automatically
+    #  - no need for special mock code
+    with patch('emailer.send_pw_reset') as mock_send_pw_reset:
+        resp = client.post('/pw_reset_token', json={
+            EMAIL: user.email
+        })
+        assert mock_send_pw_reset.called
+        assert resp.status_code == OK
+
+
+def test_req_pw_reset_invalid_email(client, tables):
+    """
+    Test that if client requests pw reset for a non-existant user,
+    we still respond with 200 OK. (We don't want malicious parties to
+    discover what addresses are and are not in our system.)
+    """
+    # mock email call - we don't want to attempt to send an email
+    # todo: code things so all email calls are mocked automatically
+    #  - no need for special mock code
+    with patch('emailer.send_pw_reset') as mock_send_pw_reset:
+        resp = client.post('/pw_reset_token', json={
+            EMAIL: "fake_email_addr@fakedomainnm.com"
+        })
+        assert not mock_send_pw_reset.called
+        assert resp.status_code == OK
+
+
+def test_reset_pw(client, tables, user):
+    """
+    Test password reset password.
+    """
+    tok, _ = create_pw_reset_token(user.email)
+    resp = client.patch('/reset_pw', json={
+        USER_ID: user.id,
+        NEW_PW: 'new pw',
+        PW_RESET_TOK: tok
     })
     assert resp.status_code == OK
 

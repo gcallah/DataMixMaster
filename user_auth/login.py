@@ -2,7 +2,7 @@
 """
 Contains login methods.
 """
-from exceptions.exceptions import NoSuchUser
+from exceptions.exceptions import Unauthorized
 from user_auth.auth_key import set_auth_key
 from user_auth.models import User
 from user_auth.password import valid_pw
@@ -34,4 +34,6 @@ def incr_login(email: str):
 def _user_exists(email: str):
     user = User.get(email)
     if not user:
-        raise NoSuchUser("No user found with given email.")
+        raise Unauthorized(
+            "Your email and password combination is invalid."
+        )

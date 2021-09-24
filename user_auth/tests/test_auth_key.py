@@ -15,7 +15,7 @@ from user_auth.signup import signup
 from user_auth.tests.helpers import gen_email
 
 
-@mock.patch('user_auth.auth_key.now')
+@mock.patch('user_auth.utils.now')
 def test_gen_auth_key(mock_now, tables):
     """
     Test our auth key generation adds the key and issue time fields to the
@@ -33,7 +33,7 @@ def test_gen_auth_key(mock_now, tables):
     assert isinstance(user.issue_time, datetime)
 
 
-@mock.patch('user_auth.auth_key.now')
+@mock.patch('user_auth.utils.now')
 def test_valid_key(mock_now, tables):
     """
     Test that we can see if a User with a given key is in the table.
@@ -58,7 +58,7 @@ def test_invalid_key(tables):
         valid_key("invalid key")
 
 
-@mock.patch('user_auth.auth_key.now')
+@mock.patch('user_auth.utils.now')
 def test_expired_key(mock_now, tables):
     """
     Test that we raise an error if the user's key has expired.
