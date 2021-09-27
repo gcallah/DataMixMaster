@@ -105,14 +105,23 @@ def _close_connection(smtp):
     smtp.quit()
 
 
+SENDER_IDX = 1
+SENDER_PW_IDX = 2
+SUBJECT_IDX = 3
+RECIPS_IDX = 4
+BODY_IDX = 5
+
+
 if __name__ == '__main__':
     if len(sys.argv) < 4:
         lg.log_info(f"Not enough arguments. Must supply - in this order - "
-                    f"subject, (comma-separated) list of recipients, and html "
-                    f"body.")
+                    f"sender, sender password, subject, "
+                    f"(comma-separated) list of recipients, and html body.")
         sys.exit(1)
     send_mail(
-        subject=sys.argv[1],
-        recipients=sys.argv[2].split(','),
-        html_body=sys.argv[3]
+        sender=sys.argv[SENDER_IDX],
+        sender_pw=sys.argv[SENDER_PW_IDX],
+        subject=sys.argv[SUBJECT_IDX],
+        recipients=sys.argv[RECIPS_IDX].split(','),
+        html_body=sys.argv[BODY_IDX]
     )
