@@ -94,9 +94,11 @@ def _open_connection():
         SMTP_SERV_HOST,
         SMTP_SERV_PORT,
     )
+    smtp.ehlo()
     smtp.starttls(
         context=ssl.create_default_context()
     )
+    smtp.ehlo()
     return smtp
 
 
