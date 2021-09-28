@@ -23,10 +23,10 @@ def send_mail(
         html_body: str = None,
         attachment: str = None
 ):
-    with _stmp_conn(sender, sender_pw) as smtp:
+    with _stmp_conn(sender, sender_pw) as conn:
         _send_mail(
             sender,
-            smtp,
+            conn,
             html_body,
             attachment,
             subject,
@@ -36,27 +36,33 @@ def send_mail(
 
 def _send_mail(
         sender,
-        smtp,
+        conn,
         html_body,
         attachment,
         subject,
         recipients
 ):
     lg.log_info(f'Sending {subject} to {recipients} ...')
-    smtp.sendmail(sender, recipients, _build_message(sender,
+    conn.sendmail(sender, recipients, _build_message(sender,
                                                      attachment,
                                                      html_body,
                                                      subject,
                                                      recipients))
 
 
+_SUBJECT = 'Subject'
+_FROM = 'From'
+_TO = 'To'
+_HTML_CONTENT_SUBTYPE = 'html'
+
+
 def _build_message(sender, attachment, html_body, subject, recipients):
     msg = email.message.EmailMessage()
-    msg['Subject'] = subject
-    msg['From'] = sender
-    msg['To'] = ",".join(recipients)
+    msg[_SUBJECT] = subject
+    msg[_FROM] = sender
+    msg[_TO] = ",".join(recipients)
     if html_body:
-        msg.set_content(html_body, subtype='html')
+        msg.set_content(html_body, subtype=_HTML_CONTENT_SUBTYPE)
     if attachment:
         msg.add_attachment(attachment, filename=_slugify(subject) + CSV_EXT)
     return msg.as_string()
@@ -74,30 +80,32 @@ def _slugify(s: str):
 
 @contextmanager
 def _stmp_conn(sender, sender_pw):
-    smtp = _open_connection()
-    _login(smtp, sender, sender_pw)
+    conn = _open_connection()
+    _login(conn, sender, sender_pw)
     try:
-        yield smtp
+        yield conn
     finally:
-        _close_connection(smtp)
+        _close_connection(conn)
 
 
-def _login(smtp, sender, sender_pw):
-    smtp.login(sender, sender_pw)
+def _login(conn, sender, sender_pw):
+    conn.login(sender, sender_pw)
 
 
 def _open_connection():
     lg.log_info('Opening SMTP connection ...')
     lg.log_info(f'{SMTP_SERV_HOST=}')
     lg.log_info(f'{SMTP_SERV_PORT=}')
-    smtp = smtplib.SMTP(
+    conn = smtplib.SMTP(
         SMTP_SERV_HOST,
         SMTP_SERV_PORT,
     )
-    smtp.starttls(
+    conn.ehlo()
+    conn.starttls(
         context=ssl.create_default_context()
     )
-    return smtp
+    conn.ehlo()
+    return conn
 
 
 def _close_connection(smtp):
@@ -105,14 +113,23 @@ def _close_connection(smtp):
     smtp.quit()
 
 
+SENDER_IDX = 1
+SENDER_PW_IDX = 2
+SUBJECT_IDX = 3
+RECIPS_IDX = 4
+BODY_IDX = 5
+
+
 if __name__ == '__main__':
     if len(sys.argv) < 4:
         lg.log_info(f"Not enough arguments. Must supply - in this order - "
-                    f"subject, (comma-separated) list of recipients, and html "
-                    f"body.")
+                    f"sender, sender password, subject, "
+                    f"(comma-separated) list of recipients, and html body.")
         sys.exit(1)
     send_mail(
-        subject=sys.argv[1],
-        recipients=sys.argv[2].split(','),
-        html_body=sys.argv[3]
+        sender=sys.argv[SENDER_IDX],
+        sender_pw=sys.argv[SENDER_PW_IDX],
+        subject=sys.argv[SUBJECT_IDX],
+        recipients=sys.argv[RECIPS_IDX].split(','),
+        html_body=sys.argv[BODY_IDX]
     )
