@@ -5,7 +5,7 @@ Contains login methods.
 from exceptions.exceptions import Unauthorized
 from user_auth.auth_key import set_auth_key
 from user_auth.models import User
-from user_auth.password import valid_pw
+from user_auth.password import valid_pw, INVALID_LOGIN_MSG
 
 
 def login(email, password):
@@ -35,5 +35,5 @@ def _user_exists(email: str):
     user = User.get(email)
     if not user:
         raise Unauthorized(
-            "Your email and password combination is invalid."
+            INVALID_LOGIN_MSG
         )

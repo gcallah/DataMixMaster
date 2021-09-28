@@ -11,7 +11,7 @@ import user_auth.utils as utils
 from user_auth.models import User
 from user_auth.settings import PW_RESET_TOK_TTL
 
-INVALID_PW_MSG = "Invalid password."
+INVALID_LOGIN_MSG = "Your email and password combination is invalid."
 
 
 def hash_pw(salt: str, pw: str) -> str:
@@ -33,7 +33,7 @@ def valid_pw(email: str, pw: str) -> True:
     """
     user = User.get(email)
     if user.password != hash_pw(user.salt, pw):
-        raise wz.Unauthorized(INVALID_PW_MSG)
+        raise wz.Unauthorized(INVALID_LOGIN_MSG)
 
 
 def create_pw_reset_token(email: str) -> \
