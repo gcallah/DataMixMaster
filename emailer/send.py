@@ -23,10 +23,10 @@ def send_mail(
         html_body: str = None,
         attachment: str = None
 ):
-    with _stmp_conn(sender, sender_pw) as smtp:
+    with _stmp_conn(sender, sender_pw) as conn:
         _send_mail(
             sender,
-            smtp,
+            conn,
             html_body,
             attachment,
             subject,
@@ -36,27 +36,33 @@ def send_mail(
 
 def _send_mail(
         sender,
-        smtp,
+        conn,
         html_body,
         attachment,
         subject,
         recipients
 ):
     lg.log_info(f'Sending {subject} to {recipients} ...')
-    smtp.sendmail(sender, recipients, _build_message(sender,
+    conn.sendmail(sender, recipients, _build_message(sender,
                                                      attachment,
                                                      html_body,
                                                      subject,
                                                      recipients))
 
 
+_SUBJECT = 'Subject'
+_FROM = 'From'
+_TO = 'To'
+_HTML_CONTENT_SUBTYPE = 'html'
+
+
 def _build_message(sender, attachment, html_body, subject, recipients):
     msg = email.message.EmailMessage()
-    msg['Subject'] = subject
-    msg['From'] = sender
-    msg['To'] = ",".join(recipients)
+    msg[_SUBJECT] = subject
+    msg[_FROM] = sender
+    msg[_TO] = ",".join(recipients)
     if html_body:
-        msg.set_content(html_body, subtype='html')
+        msg.set_content(html_body, subtype=_HTML_CONTENT_SUBTYPE)
     if attachment:
         msg.add_attachment(attachment, filename=_slugify(subject) + CSV_EXT)
     return msg.as_string()
@@ -74,32 +80,32 @@ def _slugify(s: str):
 
 @contextmanager
 def _stmp_conn(sender, sender_pw):
-    smtp = _open_connection()
-    _login(smtp, sender, sender_pw)
+    conn = _open_connection()
+    _login(conn, sender, sender_pw)
     try:
-        yield smtp
+        yield conn
     finally:
-        _close_connection(smtp)
+        _close_connection(conn)
 
 
-def _login(smtp, sender, sender_pw):
-    smtp.login(sender, sender_pw)
+def _login(conn, sender, sender_pw):
+    conn.login(sender, sender_pw)
 
 
 def _open_connection():
     lg.log_info('Opening SMTP connection ...')
     lg.log_info(f'{SMTP_SERV_HOST=}')
     lg.log_info(f'{SMTP_SERV_PORT=}')
-    smtp = smtplib.SMTP(
+    conn = smtplib.SMTP(
         SMTP_SERV_HOST,
         SMTP_SERV_PORT,
     )
-    smtp.ehlo()
-    smtp.starttls(
+    conn.ehlo()
+    conn.starttls(
         context=ssl.create_default_context()
     )
-    smtp.ehlo()
-    return smtp
+    conn.ehlo()
+    return conn
 
 
 def _close_connection(smtp):
