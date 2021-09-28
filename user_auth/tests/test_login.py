@@ -7,7 +7,7 @@ import pytest
 import werkzeug.exceptions as wz
 
 import user_auth.tests.helpers as thlp
-from exceptions.exceptions import NoSuchUser
+from exceptions.exceptions import Unauthorized
 from user_auth.login import login
 from user_auth.models import User
 from user_auth.signup import signup
@@ -30,7 +30,7 @@ def test_login_no_user(tables):
     Test that we raise an error when client tries to login a non-existent user.
     """
     email = gen_email()
-    with pytest.raises(NoSuchUser):
+    with pytest.raises(Unauthorized):
         login(email, 'some password')
 
 

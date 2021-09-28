@@ -1,12 +1,8 @@
-import secrets
-import string
-
 from exceptions.exceptions import UserAlreadyExists
 from user_auth.login import login
 from user_auth.models import User
 from user_auth.password import hash_pw
-
-SALT_LEN = 256
+import user_auth.utils as utils
 
 
 def signup(email: str,
@@ -48,11 +44,6 @@ def _check_if_exists(email: str) -> None:
         raise UserAlreadyExists("A user with that email already exists.")
 
 
-def _gen_salt() -> str:
-    alphanum = string.ascii_letters + string.digits
-    return ''.join(secrets.choice(alphanum) for _ in range(SALT_LEN))
-
-
 def _create_user(email: str,
                  pw: str,
                  fname: str,
@@ -61,7 +52,7 @@ def _create_user(email: str,
     """
     Creates a user with a hashed password.
     """
-    salt = _gen_salt()
+    salt = utils.gen_salt()
     User(
         email=email.lower(),
         first_name=fname,
