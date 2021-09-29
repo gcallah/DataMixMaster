@@ -281,7 +281,7 @@ def parse_name(ti: str) -> NameColTI:
     return NameColTI(NAME, ti)
 
 
-def get_dict_mbrs(section: str, cmnds: dict, valid_cmnds: dict) -> AQLDict:
+def get_dict_mbrs(section: str, cmnds: dict, valid_cmnds: dict) -> dict:
     dct = dict()
     for key in cmnds:
         if key not in valid_cmnds:
