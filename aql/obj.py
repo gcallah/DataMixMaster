@@ -172,7 +172,15 @@ class AQLQueries(AQLList):
     List of AQL queries.
     """
     def exec(self, **kwargs):
-        kwargs[DSS] = super().exec(**kwargs)
+        """
+        Sequentially executes each element of the list. The return from the
+        execution of a prior element may be used in the execution of the
+        next.
+        """
+        lg.log_debug(f"Execing {self.name}")
+        kwargs[DSS] = []
+        for elm in self.lst:
+            kwargs[DSS].append(elm.exec(**kwargs))
         return kwargs
 
 
