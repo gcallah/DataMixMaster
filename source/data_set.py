@@ -371,10 +371,20 @@ class DataSeries(object):
         diff = 0
         if len(self.series) >= 2:
             diff = self.series.iloc[1] - self.series.iloc[0]
-        self.series = DataSet._reindex(self.series, freq, stype)
+        self.series = self._reindex(freq, stype)
         self.floor(dtype, freq)
         self.series.iloc[0] = diff
-        self.series.interpolate(LINEAR)
+        self.series.interpolate(method)
+
+    def _reindex(self, freq: str, stype: str) -> pd.Series:
+        """
+        Reindexes a *series* to the new freq.
+        """
+        end = self.series.index[-1].to_pydatetime()
+        start = tfmt.beg_period(tfmt.get_unit(stype), tfmt.get_freq(stype),
+                                self.series.index[0].to_pydatetime())
+        new_index = pd.date_range(start, end, freq=freq)
+        return self.series.reindex(new_index)
 
     def is_unique(self):
         return self.series.is_unique
@@ -998,17 +1008,6 @@ class DataSet(object):
         # convert period index back to date index in pandas:
         series.index = series.index.to_timestamp()
         return series
-
-    @staticmethod
-    def _reindex(series: pd.Series, freq: str, stype: str) -> pd.Series:
-        """
-        Reindexes a *series* to the new freq.
-        """
-        end = series.index[-1].to_pydatetime()
-        start = tfmt.beg_period(tfmt.get_unit(stype), tfmt.get_freq(stype),
-                                series.index[0].to_pydatetime())
-        new_index = pd.date_range(start, end, freq=freq)
-        return series.reindex(new_index)
 
     @staticmethod
     def _l2s_div(series: pd.Series,
