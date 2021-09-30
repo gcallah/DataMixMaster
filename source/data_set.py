@@ -884,7 +884,12 @@ class DataSet(object):
             # why do we make the new type 'object'?
             col.type_ = 'object'
 
-    def longer_time_to_shorter(self, freq: str, func: str = None):
+    def longer_time_to_shorter(
+            self,
+            freq: str,
+            func: str = None,
+            origin: str = None
+    ):
         """
         Breakout data to fit a shorter time frame.
         Right now, FWD_FILL is our only func!
@@ -895,6 +900,7 @@ class DataSet(object):
                 self.dtype,
                 func,
                 freq,
+                origin
             )
             for col_nm in self.data
         ], axis=PANDAS_COL_AXIS)
@@ -1019,7 +1025,8 @@ class DataSet(object):
                  col_nm: str,
                  dtype: str,
                  func: str,
-                 freq: str) -> pd.Series:
+                 freq: str,
+                 origin: str) -> pd.Series:
         """
         Convert column from a longer to a shorter period column.
 
