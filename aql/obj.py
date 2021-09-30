@@ -303,6 +303,19 @@ def _type_all(dset: ds.DataSet) -> ds.DataSet:
     ])
 
 
+def _get_origin(**kwargs):
+    from aql.parse import ORIGIN
+    if DSS in kwargs and len(kwargs[DSS]) > 0:
+        return _get_last_date(kwargs[DSS][0])
+    return kwargs.get(ORIGIN, DEF_ORIGIN)
+
+
+def _get_last_date(dset: ds.DataSet):
+    # todo: hide this code in dataset
+    import numpy as np
+    return str(np.datetime_as_string(dset.data.index.values[-1], 'D'))
+
+
 class DefaultColSpecs(AQLObject):
     """
     A default column specification for when one isn't given in the AQL.
@@ -314,13 +327,13 @@ class DefaultColSpecs(AQLObject):
         DataSet's frequency, then applies a default transformation.
         """
         lg.log_debug("Exec'ing default column specs")
-        from aql.parse import FREQ, ORIGIN
+        from aql.parse import FREQ
         dset = kwargs[DS].copy()
         if not (freq := kwargs.get(FREQ)):
             return dset
         dset = _type_all(dset)
         return _resample_all(
-            dset, freq, origin=kwargs.get(ORIGIN, DEF_ORIGIN)
+            dset, freq, origin=_get_origin(**kwargs)
         )
 
 

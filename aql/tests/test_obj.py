@@ -34,7 +34,6 @@ FAKE_SOURCE_ID_1 = -1
 FAKE_SOURCE_ID_2 = -2
 
 
-@pytest.mark.skip("Feature under development")
 @patch.object(ds.DataSet, "from_api_call")
 def test_origin_match(from_api_call):
     """
@@ -43,7 +42,7 @@ def test_origin_match(from_api_call):
     to also be weekly starting on Tuesdays.
     """
     d_set1 = ds.get_test_dset(ds.TEST_DS_1W_TUES)
-    d_set2 = ds.get_test_dset(ds.TEST_DS_MONTHLY)
+    d_set2 = ds.get_test_dset(ds.TEST_DS_DAILY)
     # first call to DataSet.from_api_call will result in the first element of
     # this array. The second call will result in the second DataSet.
     from_api_call.side_effect = [
