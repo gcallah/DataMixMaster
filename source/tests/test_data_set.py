@@ -39,6 +39,11 @@ COL2 = "col2"
 ABS_ERROR_TOL = .001
 
 
+def test_get_last_date():
+    dset = ds.get_test_dset(ds.TEST_DS1)
+    assert dset.get_last_date() == '2020-02-29'
+
+
 def test_pk_by_col_nm():
     assert isinstance(pk.pk_by_col_nm(ds.TEST_COL_NM, ds.TEST_DF1),
                       pd.DataFrame)

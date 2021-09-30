@@ -1291,6 +1291,10 @@ TEST_RESP_JSON = {
     ]
 }
 
+# todo: these datasets have an end-of-month frequency
+#   we typically work with beginning-of-month frequencies.
+#   It's probably worth changing these test datasets so they fall
+#   on the first days of their periods.
 TEST_DF1 = pd.DataFrame(columns=[TEST_COL_NM],
                         data=[1, 2],
                         index=pd.date_range('2020-01-01',
