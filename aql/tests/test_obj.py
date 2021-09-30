@@ -35,7 +35,6 @@ FAKE_SOURCE_ID_1 = -1
 FAKE_SOURCE_ID_2 = -2
 
 
-@pytest.mark.skip("Feature under development.")
 @patch.object(ds.DataSet, "from_api_call")
 def test_origin_match_l2s(from_api_call):
     """

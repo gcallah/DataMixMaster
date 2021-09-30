@@ -910,7 +910,9 @@ class DataSet(object):
                 series: pd.Series,
                 dtype: str,
                 freq: str,
-                stype: str) -> pd.Series:
+                stype: str,
+                origin: str) -> pd.Series:
+        # todo: use origin parameter
         diff = series.iloc[1] - series.iloc[0] if len(series) > 1 else 0
         series = DataSet._reindex(series, freq, stype)
         dsers = DataSeries(series=series)
@@ -970,11 +972,12 @@ class DataSet(object):
     def _fwd_fill(series: pd.Series,
                   dtype: str,
                   freq: str,
-                  stype: str) -> pd.Series:
+                  stype: str,
+                  origin: str) -> pd.Series:
         # convert date index to period index in pandas:
         series = series.to_period(freq=stype)
         # because we need a period index to do this:
-        series = series.resample(freq).ffill()
+        series = series.resample(freq, origin=origin).ffill()
         # convert period index back to date index in pandas:
         series.index = series.index.to_timestamp()
         return series
@@ -1010,11 +1013,18 @@ class DataSet(object):
     def _l2s_div(series: pd.Series,
                  dtype: str,
                  freq: str,
-                 stype: str) -> pd.Series:
+                 stype: str,
+                 origin: str) -> pd.Series:
         """
         Evenly divide's the longer period's value into the smaller periods.
         """
-        series = DataSet._fwd_fill(series, dtype, freq, stype)
+        series = DataSet._fwd_fill(
+            series,
+            dtype,
+            freq,
+            stype,
+            origin
+        )
         return pd.concat(
             [DataSet._l2s_div_beg(series, freq, stype),
              DataSet._l2s_div_current(series, freq, stype)],
@@ -1048,7 +1058,7 @@ class DataSet(object):
         series = copy.deepcopy(self.data[col_nm])
         # todo: use the func arg if given one
         func = self._L2S_METHODS[col.domain_type]
-        return func(series, dtype, freq, self.stype)
+        return func(series, dtype, freq, self.stype, origin)
 
     def shorter_time_to_longer(self,
                                freq: str,
