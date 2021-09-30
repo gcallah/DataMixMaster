@@ -643,8 +643,7 @@ class DataSet(object):
         }
 
     def get_last_date(self):
-        import numpy as np
-        return str(np.datetime_as_string(self.data.index.values[-1], 'D'))
+        return tfmt.np_dt_to_str(self.data.index.values[-1])
 
     def to_sorted_json(self):
         """
