@@ -367,7 +367,13 @@ class DataSeries(object):
             (dsc.TIME_SERIES, 'Y'): self._floor_year
         }
 
-    def interpolate(self, method=LINEAR):
+    def interpolate(self, freq, dtype, stype, method=LINEAR):
+        diff = 0
+        if len(self.series) >= 2:
+            diff = self.series.iloc[1] - self.series.iloc[0]
+        self.series = DataSet._reindex(self.series, freq, stype)
+        self.floor(dtype, freq)
+        self.series.iloc[0] = diff
         self.series.interpolate(LINEAR)
 
     def is_unique(self):
@@ -913,14 +919,9 @@ class DataSet(object):
                 stype: str,
                 origin: str) -> pd.Series:
         # todo: use origin parameter
-        diff = series.iloc[1] - series.iloc[0] if len(series) > 1 else 0
-        series = DataSet._reindex(series, freq, stype)
         dsers = DataSeries(series=series)
-        dsers.floor(dtype, freq)
-        series = dsers.series
-        series.iloc[0] = diff
-        series = series.interpolate(LINEAR)
-        return series
+        dsers.interpolate(freq=freq, dtype=dtype, stype=stype)
+        return dsers.series
 
     @staticmethod
     def _l2s_div_beg(series: pd.Series, freq: str, stype: str) -> pd.Series:
