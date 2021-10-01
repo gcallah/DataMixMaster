@@ -4,8 +4,8 @@ import typing
 import os
 
 
-SENDER = os.getenv('SENDER')
-SENDER_PW = os.getenv('SENDER_PW')
+SENDER = os.getenv('REPORT_SENDER')
+SENDER_PW = os.getenv('REPORT_SENDER_PW')
 SMTP_SERV_HOST = os.getenv('REPORT_SMTP_SERV_HOST')
 
 
