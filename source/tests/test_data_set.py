@@ -39,6 +39,11 @@ COL2 = "col2"
 ABS_ERROR_TOL = .001
 
 
+def test_get_last_date():
+    dset = ds.get_test_dset(ds.TEST_DS1)
+    assert dset.get_last_date() == '2020-02-29'
+
+
 def test_pk_by_col_nm():
     assert isinstance(pk.pk_by_col_nm(ds.TEST_COL_NM, ds.TEST_DF1),
                       pd.DataFrame)
@@ -478,7 +483,7 @@ def test_l2s_for_total():
                               ABS_ERROR_TOL)
 
 
-def test_ls2_cumulative():
+def test_l2s_cumulative():
     """
     Assert that columns with "cumulative" domain type, by default, when
     transforming from longer time periods to shorter ones, we linearly
@@ -491,7 +496,7 @@ def test_ls2_cumulative():
     assert dset.data[ds.TEST_COL_NM]['2020-12-01'] == 24
 
 
-def test_ls2_pcnt_change():
+def test_l2s_pcnt_change():
     """
     Assert that columns with "percent change" domain type, by default, when
     transforming from longer time periods to shorter ones, we find a
@@ -505,7 +510,7 @@ def test_ls2_pcnt_change():
                                   abs=ABS_ERROR_TOL)
 
 
-def test_ls2_cumulative_2():
+def test_l2s_cumulative_2():
     """
     Assert that columns with "cumulative" domain type, by default, when
     transforming from longer time periods to shorter ones, we linearly

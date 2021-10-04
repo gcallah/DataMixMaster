@@ -367,8 +367,24 @@ class DataSeries(object):
             (dsc.TIME_SERIES, 'Y'): self._floor_year
         }
 
-    def interpolate(self, method=LINEAR):
-        self.series.interpolate(LINEAR)
+    def interpolate(self, freq, dtype, stype, method=LINEAR):
+        diff = 0
+        if len(self.series) >= 2:
+            diff = self.series.iloc[1] - self.series.iloc[0]
+        self.series = self._reindex(freq, stype)
+        self.floor(dtype, freq)
+        self.series.iloc[0] = diff
+        self.series.interpolate(method)
+
+    def _reindex(self, freq: str, stype: str) -> pd.Series:
+        """
+        Reindexes a *series* to the new freq.
+        """
+        end = self.series.index[-1].to_pydatetime()
+        start = tfmt.beg_period(tfmt.get_unit(stype), tfmt.get_freq(stype),
+                                self.series.index[0].to_pydatetime())
+        new_index = pd.date_range(start, end, freq=freq)
+        return self.series.reindex(new_index)
 
     def is_unique(self):
         return self.series.is_unique
@@ -642,6 +658,9 @@ class DataSet(object):
             ORDER: self.order
         }
 
+    def get_last_date(self):
+        return tfmt.np_dt_to_str(self.data.index.values[-1])
+
     def to_sorted_json(self):
         """
         Returns
@@ -881,7 +900,12 @@ class DataSet(object):
             # why do we make the new type 'object'?
             col.type_ = 'object'
 
-    def longer_time_to_shorter(self, freq: str, func: str = None):
+    def longer_time_to_shorter(
+            self,
+            freq: str,
+            func: str = None,
+            origin: str = None
+    ):
         """
         Breakout data to fit a shorter time frame.
         Right now, FWD_FILL is our only func!
@@ -892,6 +916,7 @@ class DataSet(object):
                 self.dtype,
                 func,
                 freq,
+                origin
             )
             for col_nm in self.data
         ], axis=PANDAS_COL_AXIS)
@@ -901,15 +926,12 @@ class DataSet(object):
                 series: pd.Series,
                 dtype: str,
                 freq: str,
-                stype: str) -> pd.Series:
-        diff = series.iloc[1] - series.iloc[0] if len(series) > 1 else 0
-        series = DataSet._reindex(series, freq, stype)
+                stype: str,
+                origin: str) -> pd.Series:
+        # todo: use origin parameter
         dsers = DataSeries(series=series)
-        dsers.floor(dtype, freq)
-        series = dsers.series
-        series.iloc[0] = diff
-        series = series.interpolate(LINEAR)
-        return series
+        dsers.interpolate(freq=freq, dtype=dtype, stype=stype)
+        return dsers.series
 
     @staticmethod
     def _l2s_div_beg(series: pd.Series, freq: str, stype: str) -> pd.Series:
@@ -961,11 +983,12 @@ class DataSet(object):
     def _fwd_fill(series: pd.Series,
                   dtype: str,
                   freq: str,
-                  stype: str) -> pd.Series:
+                  stype: str,
+                  origin: str) -> pd.Series:
         # convert date index to period index in pandas:
         series = series.to_period(freq=stype)
         # because we need a period index to do this:
-        series = series.resample(freq).ffill()
+        series = series.resample(freq, origin=origin).ffill()
         # convert period index back to date index in pandas:
         series.index = series.index.to_timestamp()
         return series
@@ -987,25 +1010,21 @@ class DataSet(object):
         return series
 
     @staticmethod
-    def _reindex(series: pd.Series, freq: str, stype: str) -> pd.Series:
-        """
-        Reindexes a *series* to the new freq.
-        """
-        end = series.index[-1].to_pydatetime()
-        start = tfmt.beg_period(tfmt.get_unit(stype), tfmt.get_freq(stype),
-                                series.index[0].to_pydatetime())
-        new_index = pd.date_range(start, end, freq=freq)
-        return series.reindex(new_index)
-
-    @staticmethod
     def _l2s_div(series: pd.Series,
                  dtype: str,
                  freq: str,
-                 stype: str) -> pd.Series:
+                 stype: str,
+                 origin: str) -> pd.Series:
         """
         Evenly divide's the longer period's value into the smaller periods.
         """
-        series = DataSet._fwd_fill(series, dtype, freq, stype)
+        series = DataSet._fwd_fill(
+            series,
+            dtype,
+            freq,
+            stype,
+            origin
+        )
         return pd.concat(
             [DataSet._l2s_div_beg(series, freq, stype),
              DataSet._l2s_div_current(series, freq, stype)],
@@ -1016,7 +1035,8 @@ class DataSet(object):
                  col_nm: str,
                  dtype: str,
                  func: str,
-                 freq: str) -> pd.Series:
+                 freq: str,
+                 origin: str) -> pd.Series:
         """
         Convert column from a longer to a shorter period column.
 
@@ -1038,7 +1058,7 @@ class DataSet(object):
         series = copy.deepcopy(self.data[col_nm])
         # todo: use the func arg if given one
         func = self._L2S_METHODS[col.domain_type]
-        return func(series, dtype, freq, self.stype)
+        return func(series, dtype, freq, self.stype, origin)
 
     def shorter_time_to_longer(self,
                                freq: str,
@@ -1287,6 +1307,10 @@ TEST_RESP_JSON = {
     ]
 }
 
+# todo: these datasets have an end-of-month frequency
+#   we typically work with beginning-of-month frequencies.
+#   It's probably worth changing these test datasets so they fall
+#   on the first days of their periods.
 TEST_DF1 = pd.DataFrame(columns=[TEST_COL_NM],
                         data=[1, 2],
                         index=pd.date_range('2020-01-01',
@@ -1337,6 +1361,11 @@ TEST_DF_CURRENT_YR = pd.DataFrame(
     data=[24],
     index=pd.date_range(f'{tfmt.now().year}-03-15',
                         periods=1, freq='1Y', name=dsc.DATE))
+TEST_DF_1W_TUES = pd.DataFrame(columns=[TEST_COL_NM],
+                               data=[1] * 4,
+                               index=pd.date_range('2020-01-07',
+                                                   periods=4, freq='7D',
+                                                   name=dsc.DATE))
 
 TEST_DS1 = DataSet(name="test dataset 1",
                    descr="test",
@@ -1418,6 +1447,14 @@ TEST_DS_CURRENT_YR = DataSet(name="test ds 1 year",
                                        type_='float64',
                                        footnotes=dict())],
                              df=TEST_DF_CURRENT_YR)
+TEST_DS_1W_TUES = DataSet(name="test ds tues weekly",
+                          descr="test",
+                          dtype=dsc.TIME_SERIES,
+                          stype='7D',
+                          cols=[Col(name=TEST_COL_NM,
+                                    type_='float64',
+                                    footnotes=dict())],
+                          df=TEST_DF_1W_TUES)
 
 
 def get_test_dset(dset: DataSet):

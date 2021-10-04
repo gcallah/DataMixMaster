@@ -10,6 +10,7 @@ TYPE_TO_DATE_FORMAT : dict
     - date format is a strftime-formatted string
 """
 import datetime as dt
+import numpy as np
 
 import typing
 
@@ -35,6 +36,7 @@ UNIT_LOC = 1
 VALID_PERIODS = [DAY, WEEK, MONTH, QUARTER, YEAR]
 
 FULL_DATE_FMT = '%Y-%m-%d'
+NP_FULL_DATE_FMT = 'D'
 
 TYPE_TO_DATE_FORMAT = {
     DAY: FULL_DATE_FMT,
@@ -223,3 +225,10 @@ def day_of_week_origin(weekday: str, ref_date: str) -> str:
 
 def is_weekly(unit: str, freq: int) -> bool:
     return f'{freq}{unit}' == f'7{DAY}'
+
+
+def np_dt_to_str(dt: np.datetime64):
+    """
+    Casts a numpy datetime to a ISO formated date string: YYYY-MM-DD.
+    """
+    return str(np.datetime_as_string(dt, NP_FULL_DATE_FMT))
