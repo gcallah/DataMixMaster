@@ -486,7 +486,7 @@ class DataSet(object):
         # a dataset from a longer time to a shorter one.
         self._L2S_METHODS = {
             TOTAL: _l2s_div,
-            CUMULATIVE: self._linear,
+            CUMULATIVE: _linear,
             PCNT_CHANGE: _l2s_div,
             None: _fwd_fill
         }
@@ -921,33 +921,6 @@ class DataSet(object):
         ], axis=PANDAS_COL_AXIS)
         self.stype = freq
 
-    def _linear(self,
-                series: pd.Series,
-                dtype: str,
-                freq: str,
-                stype: str,
-                origin: str) -> pd.Series:
-        # todo: use origin parameter
-        dsers = DataSeries(series=series)
-        dsers.interpolate(freq=freq, dtype=dtype, stype=stype)
-        return dsers.series
-
-    @staticmethod
-    def _bck_fill(series: pd.Series,
-                  dtype: str,
-                  freq: str,
-                  stype: str) -> pd.Series:
-        """
-        *** IN DEVELOPENT: NOT READY FOR PRODUCTION ***
-        """
-        # convert date index to period index in pandas:
-        series = series.to_period(freq=stype)
-        # because we need a period index to do this:
-        series = series.resample(freq).bfill()
-        # convert period index back to date index in pandas:
-        series.index = series.index.to_timestamp()
-        return series
-
     def _l2s_col(self,
                  col_nm: str,
                  dtype: str,
@@ -1092,6 +1065,33 @@ def _cols_from_api_call_deprecated(api: dict,
         )
         for col_nm in col_nms
     ]
+
+
+def _linear(series: pd.Series,
+            dtype: str,
+            freq: str,
+            stype: str,
+            origin: str) -> pd.Series:
+    # todo: use origin parameter
+    dsers = DataSeries(series=series)
+    dsers.interpolate(freq=freq, dtype=dtype, stype=stype)
+    return dsers.series
+
+
+def _bck_fill(series: pd.Series,
+              dtype: str,
+              freq: str,
+              stype: str) -> pd.Series:
+    """
+    *** IN DEVELOPENT: NOT READY FOR PRODUCTION ***
+    """
+    # convert date index to period index in pandas:
+    series = series.to_period(freq=stype)
+    # because we need a period index to do this:
+    series = series.resample(freq).bfill()
+    # convert period index back to date index in pandas:
+    series.index = series.index.to_timestamp()
+    return series
 
 
 def _l2s_div_beg(series: pd.Series, freq: str, stype: str) -> pd.Series:
