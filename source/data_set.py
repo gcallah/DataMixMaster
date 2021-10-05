@@ -488,7 +488,7 @@ class DataSet(object):
             TOTAL: _l2s_div,
             CUMULATIVE: self._linear,
             PCNT_CHANGE: _l2s_div,
-            None: self._fwd_fill
+            None: _fwd_fill
         }
 
     def __contains__(self, col_nm):
@@ -908,7 +908,6 @@ class DataSet(object):
     ):
         """
         Breakout data to fit a shorter time frame.
-        Right now, FWD_FILL is our only func!
         """
         self.data = pd.concat([
             self._l2s_col(
@@ -932,20 +931,6 @@ class DataSet(object):
         dsers = DataSeries(series=series)
         dsers.interpolate(freq=freq, dtype=dtype, stype=stype)
         return dsers.series
-
-    @staticmethod
-    def _fwd_fill(series: pd.Series,
-                  dtype: str,
-                  freq: str,
-                  stype: str,
-                  origin: str) -> pd.Series:
-        # convert date index to period index in pandas:
-        series = series.to_period(freq=stype)
-        # because we need a period index to do this:
-        series = series.resample(freq, origin=origin).ffill()
-        # convert period index back to date index in pandas:
-        series.index = series.index.to_timestamp()
-        return series
 
     @staticmethod
     def _bck_fill(series: pd.Series,
@@ -1155,6 +1140,20 @@ def _l2s_div_current(series: pd.Series, freq: str,
     return series[series.index >= str(beg)] * pcf
 
 
+def _fwd_fill(series: pd.Series,
+              dtype: str,
+              freq: str,
+              stype: str,
+              origin: str) -> pd.Series:
+    # convert date index to period index in pandas:
+    series = series.to_period(freq=stype)
+    # because we need a period index to do this:
+    series = series.resample(freq, origin=origin).ffill()
+    # convert period index back to date index in pandas:
+    series.index = series.index.to_timestamp()
+    return series
+
+
 def _l2s_div(series: pd.Series,
              dtype: str,
              freq: str,
@@ -1163,7 +1162,7 @@ def _l2s_div(series: pd.Series,
     """
     Evenly divide's the longer period's value into the smaller periods.
     """
-    series = DataSet._fwd_fill(
+    series = _fwd_fill(
         series,
         dtype,
         freq,
