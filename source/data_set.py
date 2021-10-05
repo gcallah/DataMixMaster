@@ -1366,6 +1366,11 @@ TEST_DF_1W_TUES = pd.DataFrame(columns=[TEST_COL_NM],
                                index=pd.date_range('2020-01-07',
                                                    periods=4, freq='7D',
                                                    name=dsc.DATE))
+TEST_DF_1W_FRI = pd.DataFrame(columns=[TEST_COL_NM],
+                              data=[1] * 4,
+                              index=pd.date_range('2020-01-10',
+                                                  periods=4, freq='7D',
+                                                  name=dsc.DATE))
 
 TEST_DS1 = DataSet(name="test dataset 1",
                    descr="test",
@@ -1455,6 +1460,14 @@ TEST_DS_1W_TUES = DataSet(name="test ds tues weekly",
                                     type_='float64',
                                     footnotes=dict())],
                           df=TEST_DF_1W_TUES)
+TEST_DS_1W_FRI = DataSet(name="test ds fri weekly",
+                         descr="test",
+                         dtype=dsc.TIME_SERIES,
+                         stype='7D',
+                         cols=[Col(name=TEST_COL_NM,
+                                   type_='float64',
+                                   footnotes=dict())],
+                         df=TEST_DF_1W_FRI)
 
 
 def get_test_dset(dset: DataSet):
