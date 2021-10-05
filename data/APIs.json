@@ -3065,7 +3065,7 @@
         "descr": "State and Local Governments; Municipal Bond Offering for Refunding; Liability, Transactions [FRED]",
         "cat": "FIXED",
         "dtype": "time series",
-        "stype": "1D",
+        "stype": "1Q",
         "url": "https://api.stlouisfed.org/fred/series/observations",
         "col_hdr_path": ["observations"],
         "col_hdr_kind": "key",
