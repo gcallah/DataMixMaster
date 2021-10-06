@@ -418,11 +418,26 @@ def test_from_csv_file():
     assert len(dset.dtype) is not None
 
 
-def test_shift_align_origin_weekly():
+def test_shift_align_origin_weekly_backward():
+    """
+    Test shifting a Friday DataSet to occur on Tuesdays. Should shift backward,
+    as Friday is closer to the previous Tuesday than next Tuesday.
+    """
     dset = ds.get_test_dset(ds.TEST_DS_1W_FRI)
     assert '2020-01-07' not in dset.data.index
     dset.shift_align_origin(origin='2020-01-07')
     assert '2020-01-07' in dset.data.index
+
+
+def test_shift_align_origin_weekly_forward():
+    """
+    Test shifting a Tuesday DataSet to occur on Fridays. Should shift forward,
+    as Tuesday is closer to the next Friday than the previous Friday.
+    """
+    dset = ds.get_test_dset(ds.TEST_DS_1W_TUES)
+    assert '2020-01-10' not in dset.data.index
+    dset.shift_align_origin(origin='2020-01-10')
+    assert '2020-01-10' in dset.data.index
 
 
 def test_shorter_time_to_longer_for_total():
