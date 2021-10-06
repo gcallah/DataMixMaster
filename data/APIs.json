@@ -3085,8 +3085,8 @@
     "148":
     {
         "active": true,
-        "name": "30-Year Treasury Constant Maturity Rate [FRED]",
-        "descr": "30-Year Treasury Constant Maturity Rate [FRED]",
+        "name": "US 30-Year Treasury [FRED]",
+        "descr": "US 30-Year Treasury [FRED]",
         "cat": "SOVER",
         "dtype": "time series",
         "stype": "1D",
@@ -3109,8 +3109,8 @@
     "149":
     {
         "active": true,
-        "name": "3-Month Treasury Bill: Secondary Market Rate [FRED]",
-        "descr": "3-Month Treasury Bill: Secondary Market Rate [FRED]",
+        "name": "US 3-Month T-Bill [FRED]",
+        "descr": "US 3-Month T-Bill [FRED]",
         "cat": "SOVER",
         "dtype": "time series",
         "stype": "1D",
@@ -3120,11 +3120,35 @@
         "data_path": ["observations"],
         "data_kind": "value",
         "rename_cols": {
-            "value": "3-Month Treasury Bill: Secondary Market Rate"
+            "value": "US 3-Month T-Bill: Secondary Market Rate"
         },
         "params":
         {
             "series_id": "DTB3",
+            "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
+            "file_type": "json"
+        },
+        "drop_cols": ["realtime_start", "realtime_end"]
+    },
+    "150":
+    {
+        "active": true,
+        "name": "10-Year UK Bond Yields",
+        "descr": "10-Year UK Bond Yields [FRED]",
+        "cat": "SOVER",
+        "dtype": "time series",
+        "stype": "1M",
+        "url": "https://api.stlouisfed.org/fred/series/observations",
+        "col_hdr_path": ["observations"],
+        "col_hdr_kind": "key",
+        "data_path": ["observations"],
+        "data_kind": "value",
+        "rename_cols": {
+            "value": "10-Year UK Bond Yields"
+        },
+        "params":
+        {
+            "series_id": "IRLTLT01GBM156N",
             "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
             "file_type": "json"
         },
