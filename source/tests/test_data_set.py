@@ -418,6 +418,20 @@ def test_from_csv_file():
     assert len(dset.dtype) is not None
 
 
+def test_shift_align_origin_weekly_no_change():
+    """
+    Test that if a weekly DataSet already passes through the origin,
+    we do not shift the index.
+    """
+    dset = ds.get_test_dset(ds.TEST_DS_1W_FRI)
+    index_vals = [str(val.date()) for val in dset.data.index]
+    for val in index_vals:
+        assert val in dset.data.index
+    dset.shift_align_origin(origin=index_vals[0])
+    for val in index_vals:
+        assert val in dset.data.index
+
+
 def test_shift_align_origin_weekly_backward():
     """
     Test shifting a Friday DataSet to occur on Tuesdays. Should shift backward,
