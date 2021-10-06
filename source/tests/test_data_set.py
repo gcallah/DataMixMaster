@@ -418,6 +418,12 @@ def test_from_csv_file():
     assert len(dset.dtype) is not None
 
 
+def test_shift_align_origin_weekly():
+    dset = ds.get_test_dset(ds.TEST_DS_1W_FRI)
+    dset.shift_align_origin(origin='2020-01-10')
+    assert '2020-01-10' in dset.data.index
+
+
 def test_shorter_time_to_longer_for_total():
     """
     Assert that columns with "total" domain type, by default, sum
