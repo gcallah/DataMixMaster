@@ -420,8 +420,9 @@ def test_from_csv_file():
 
 def test_shift_align_origin_weekly():
     dset = ds.get_test_dset(ds.TEST_DS_1W_FRI)
-    dset.shift_align_origin(origin='2020-01-10')
-    assert '2020-01-10' in dset.data.index
+    assert '2020-01-07' not in dset.data.index
+    dset.shift_align_origin(origin='2020-01-07')
+    assert '2020-01-07' in dset.data.index
 
 
 def test_shorter_time_to_longer_for_total():

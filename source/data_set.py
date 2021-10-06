@@ -785,13 +785,23 @@ class DataSet(object):
         col.name = new_nm
         self.data = self.data.rename(columns={old_nm: new_nm})
 
-    def shift_index(self, shift: str):
+    def shift_index(self, period: str):
         """
-        Adds shift amount to index.
+        Updates the index values by the given period.
+
+        For example, given the dataset
+        2020-01-03   1
+        2020-01-10   2
+        2020-01-17   3
+
+        and given the period of '-2D',
+
+        the result index will be
+        2020-01-01   1
+        2020-01-08   2
+        2020-01-15   3
         """
-        self.data.index = (self.data.index
-                           + pd.Timedelta(value=int(shift[0]),
-                                          unit=shift[1]))
+        self.data.index = self.data.index + pd.Timedelta(period)
 
     def shift_align_origin(self, origin):
         """
@@ -808,7 +818,6 @@ class DataSet(object):
                 tfmt.get_unit(self.stype),
                 tfmt.get_freq(self.stype)
         ):
-
             dist = f'{tfmt.dow_diff(self.get_last_date(), origin)}D'
             self.shift_index(dist)
 
