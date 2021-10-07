@@ -3255,7 +3255,7 @@
         "active": true,
         "name": "US Poverty Rate (Est.) [FRED]",
         "descr": "US Poverty Rate (Est.) [FRED]",
-        "cat": "EQUIT",
+        "cat": "DEMOG",
         "dtype": "time series",
         "stype": "1Y",
         "url": "https://api.stlouisfed.org/fred/series/observations",
