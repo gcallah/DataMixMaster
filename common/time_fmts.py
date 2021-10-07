@@ -227,6 +227,20 @@ def is_weekly(unit: str, freq: int) -> bool:
     return f'{freq}{unit}' == f'7{DAY}'
 
 
+def dow_diff(date1, date2):
+    """
+    Returns the number of days between two dates, modulo the seven day week.
+    """
+    return _dow_num(date2) - _dow_num(date1)
+
+
+def _dow_num(date_str):
+    """
+    Returns an integer. Monday is 1. Sunday is 7.
+    """
+    return dt.datetime.strptime(date_str, FULL_DATE_FMT).isoweekday()
+
+
 def np_dt_to_str(dt: np.datetime64):
     """
     Casts a numpy datetime to a ISO formated date string: YYYY-MM-DD.

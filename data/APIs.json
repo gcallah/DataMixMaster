@@ -3081,5 +3081,149 @@
             "file_type": "json"
         },
         "drop_cols": ["realtime_start", "realtime_end"]
+    },
+    "148":
+    {
+        "active": true,
+        "name": "US 30-Year Treasury [FRED]",
+        "descr": "US 30-Year Treasury [FRED]",
+        "cat": "SOVER",
+        "dtype": "time series",
+        "stype": "1D",
+        "url": "https://api.stlouisfed.org/fred/series/observations",
+        "col_hdr_path": ["observations"],
+        "col_hdr_kind": "key",
+        "data_path": ["observations"],
+        "data_kind": "value",
+        "rename_cols": {
+            "value": "30-Year Treasury Constant Maturity Rate"
+        },
+        "params":
+        {
+            "series_id": "DGS30",
+            "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
+            "file_type": "json"
+        },
+        "drop_cols": ["realtime_start", "realtime_end"]
+    },
+    "149":
+    {
+        "active": true,
+        "name": "US 3-Month T-Bill [FRED]",
+        "descr": "US 3-Month T-Bill [FRED]",
+        "cat": "SOVER",
+        "dtype": "time series",
+        "stype": "1D",
+        "url": "https://api.stlouisfed.org/fred/series/observations",
+        "col_hdr_path": ["observations"],
+        "col_hdr_kind": "key",
+        "data_path": ["observations"],
+        "data_kind": "value",
+        "rename_cols": {
+            "value": "US 3-Month T-Bill: Secondary Market Rate"
+        },
+        "params":
+        {
+            "series_id": "DTB3",
+            "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
+            "file_type": "json"
+        },
+        "drop_cols": ["realtime_start", "realtime_end"]
+    },
+    "150":
+    {
+        "active": true,
+        "name": "10-Year UK Bond Yields",
+        "descr": "10-Year UK Bond Yields [FRED]",
+        "cat": "SOVER",
+        "dtype": "time series",
+        "stype": "1M",
+        "url": "https://api.stlouisfed.org/fred/series/observations",
+        "col_hdr_path": ["observations"],
+        "col_hdr_kind": "key",
+        "data_path": ["observations"],
+        "data_kind": "value",
+        "rename_cols": {
+            "value": "10-Year UK Bond Yields"
+        },
+        "params":
+        {
+            "series_id": "IRLTLT01GBM156N",
+            "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
+            "file_type": "json"
+        },
+        "drop_cols": ["realtime_start", "realtime_end"]
+    },
+    "151":
+    {
+        "active": true,
+        "name": "10-Year Japanese Bond Yields",
+        "descr": "10-Year Japanese Bond Yields [FRED]",
+        "cat": "SOVER",
+        "dtype": "time series",
+        "stype": "1M",
+        "url": "https://api.stlouisfed.org/fred/series/observations",
+        "col_hdr_path": ["observations"],
+        "col_hdr_kind": "key",
+        "data_path": ["observations"],
+        "data_kind": "value",
+        "rename_cols": {
+            "value": "10-Year Japanese Bond Yields"
+        },
+        "params":
+        {
+            "series_id": "IRLTLT01JPM156N",
+            "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
+            "file_type": "json"
+        },
+        "drop_cols": ["realtime_start", "realtime_end"]
+    },
+    "152":
+    {
+        "active": true,
+        "name": "10-Year German Bond Yields [FRED]",
+        "descr": "10-Year German Bond Yields [FRED]",
+        "cat": "SOVER",
+        "dtype": "time series",
+        "stype": "1M",
+        "url": "https://api.stlouisfed.org/fred/series/observations",
+        "col_hdr_path": ["observations"],
+        "col_hdr_kind": "key",
+        "data_path": ["observations"],
+        "data_kind": "value",
+        "rename_cols": {
+            "value": "10-Year German Bond Yields [FRED]"
+        },
+        "params":
+        {
+            "series_id": "IRLTLT01DEM156N",
+            "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
+            "file_type": "json"
+        },
+        "drop_cols": ["realtime_start", "realtime_end"]
+    },
+    "153":
+    {
+        "active": true,
+        "name": "10-Year Indian Bond Yields [FRED]",
+        "descr": "10-Year Indian Bond Yields [FRED]",
+        "cat": "SOVER",
+        "dtype": "time series",
+        "stype": "1M",
+        "url": "https://api.stlouisfed.org/fred/series/observations",
+        "col_hdr_path": ["observations"],
+        "col_hdr_kind": "key",
+        "data_path": ["observations"],
+        "data_kind": "value",
+        "rename_cols": {
+            "value": "10-Year Indian Bond Yields [FRED]"
+        },
+        "params":
+        {
+            "series_id": "INDIRLTLT01STM",
+            "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
+            "file_type": "json"
+        },
+        "drop_cols": ["realtime_start", "realtime_end"]
     }
 }
