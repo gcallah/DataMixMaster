@@ -3225,5 +3225,53 @@
             "file_type": "json"
         },
         "drop_cols": ["realtime_start", "realtime_end"]
+    },
+    "154":
+    {
+        "active": true,
+        "name": "Nikkei 225 [FRED]",
+        "descr": "Nikkei 225 [FRED]",
+        "cat": "EQUIT",
+        "dtype": "time series",
+        "stype": "1D",
+        "url": "https://api.stlouisfed.org/fred/series/observations",
+        "col_hdr_path": ["observations"],
+        "col_hdr_kind": "key",
+        "data_path": ["observations"],
+        "data_kind": "value",
+        "rename_cols": {
+            "value": "Nikkei Stock Average, Nikkei 225 [FRED]"
+        },
+        "params":
+        {
+            "series_id": "NIKKEI225",
+            "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
+            "file_type": "json"
+        },
+        "drop_cols": ["realtime_start", "realtime_end"]
+    },
+    "155":
+    {
+        "active": true,
+        "name": "US Poverty Rate (Est.) [FRED]",
+        "descr": "US Poverty Rate (Est.) [FRED]",
+        "cat": "EQUIT",
+        "dtype": "time series",
+        "stype": "1Y",
+        "url": "https://api.stlouisfed.org/fred/series/observations",
+        "col_hdr_path": ["observations"],
+        "col_hdr_kind": "key",
+        "data_path": ["observations"],
+        "data_kind": "value",
+        "rename_cols": {
+            "value": "US Poverty Rate (Est.) [FRED]"
+        },
+        "params":
+        {
+            "series_id": "PPAAUS00000A156NCEN",
+            "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
+            "file_type": "json"
+        },
+        "drop_cols": ["realtime_start", "realtime_end"]
     }
 }
