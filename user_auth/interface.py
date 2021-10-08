@@ -72,7 +72,7 @@ def pw_reset_tok(args: dict):
         user_id,
         tok,
         args[EMAIL],
-        settings.PW_RESET_TOK_TTL
+        settings.PW_RESET_TOK_TTL.seconds // 60
     )
 
 
