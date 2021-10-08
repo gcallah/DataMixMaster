@@ -26,15 +26,23 @@ def send_pw_reset(
         subject=PW_RES_SUBJ,
         recipients=[user_email],
         html_body=f"""
-Hello,
+<p>
+  Hello,
+</p>
 
-We recently received a request to reset your KouKou account password. Follow
-the link below to reset it. The link will expire after {tok_ttl_minutes}
-minutes.
+<p>
+  We recently received a request to reset your KouKou account password. Follow
+  the link below to reset it. The link will expire after {tok_ttl_minutes}
+  minutes.
+</p>
 
-<a href="{BASE_URL}?id={user_id}&pw_reset_token={reset_tok}">
-Click here to reset your password.
-</a>
+<p>
+  <a href="{BASE_URL}?id={user_id}&pw_reset_token={reset_tok}">
+  Click here to reset your password.
+  </a>
+</p>
 
+<p>
 - The KouKou Team
+</p>
 """)
