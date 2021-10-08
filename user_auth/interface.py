@@ -7,6 +7,7 @@ import user_auth.auth_key as ak
 import user_auth.login as lgn
 import user_auth.signup as sgn
 import user_auth.password as pw
+import user_auth.settings as settings
 
 from exceptions.exceptions import Unauthorized
 
@@ -67,7 +68,12 @@ def pw_reset_tok(args: dict):
     tok, user_id = pw.create_pw_reset_token(args[EMAIL])
     if not user_id:
         return
-    emailer.send_pw_reset(user_id, tok, args[EMAIL])
+    emailer.send_pw_reset(
+        user_id,
+        tok,
+        args[EMAIL],
+        settings.PW_RESET_TOK_TTL
+    )
 
 
 def reset_pw(args: dict):
