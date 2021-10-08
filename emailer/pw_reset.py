@@ -9,11 +9,16 @@ PW_RESET_SENDER = os.getenv('PW_RESET_SENDER')
 PW_RESET_SENDER_PW = os.getenv('PW_RESET_SENDER_PW')
 
 BASE_URL = 'https://www.koukoudata.com/reset_password'
-PW_RES_SUBJ = 'Password Reset'
+PW_RES_SUBJ = 'Reset Your KouKou Password'
 SMTP_SERV_HOST = os.getenv('SMTP_SERV_HOST')
 
 
-def send_pw_reset(user_id: int, reset_tok: str, user_email: str):
+def send_pw_reset(
+        user_id: int,
+        reset_tok: str,
+        user_email: str,
+        tok_ttl_minutes: int
+):
     emailer.send_mail(
         smtp_serv_host=SMTP_SERV_HOST,
         sender=PW_RESET_SENDER,
@@ -21,7 +26,15 @@ def send_pw_reset(user_id: int, reset_tok: str, user_email: str):
         subject=PW_RES_SUBJ,
         recipients=[user_email],
         html_body=f"""
-Follow this 
-<a href="{BASE_URL}?id={user_id}&pw_reset_token={reset_tok}">link</a>
-to reset your password.
+Hello,
+
+We recently received a request to reset your KouKou account password. Follow
+the link below to reset it. The link will expire after {tok_ttl_minutes}
+minutes.
+
+<a href="{BASE_URL}?id={user_id}&pw_reset_token={reset_tok}">
+Click here to reset your password.
+</a>
+
+- The KouKou Team
 """)
