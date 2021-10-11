@@ -35,7 +35,6 @@ FAKE_SOURCE_ID_1 = -1
 FAKE_SOURCE_ID_2 = -2
 
 
-@pytest.mark.skip("This feature is not yet implemented.")
 @patch.object(ds.DataSet, "from_api_call")
 def test_origin_match_2_weekly_diff_dow(from_api_call):
     """
@@ -45,7 +44,6 @@ def test_origin_match_2_weekly_diff_dow(from_api_call):
     """
     d_set1 = ds.get_test_dset(ds.TEST_DS_1W_TUES)
     d_set2 = ds.get_test_dset(ds.TEST_DS_1W_FRI)
-    d_set2.get_col(ds.TEST_COL_NM).domain_type = ds.CUMULATIVE
     # first call to DataSet.from_api_call will result in the first element of
     # this array. The second call will result in the second DataSet.
     from_api_call.side_effect = [
