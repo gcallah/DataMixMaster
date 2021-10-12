@@ -101,7 +101,6 @@ def test_origin_match_2_weekly_diff_dow(from_api_call):
     assert len(res_dset) > 0
 
 
-@pytest.mark.skip("This feature is not yet implemented.")
 @patch.object(ds.DataSet, "from_api_call")
 def test_origin_match_l2s_cumulative_weekly(from_api_call):
     """

@@ -81,6 +81,8 @@ PANDAS_INT64 = 'Int64'
 VALID_LABELS = ['right', 'left']
 VALID_CLOSED = ['right', 'left']
 LINEAR = 'linear'
+REINDEX_METHOD = 'bfill'
+REINDEX_LIMIT = 1
 
 # Sampling functions:
 MEAN = 'mean'
@@ -368,15 +370,19 @@ class DataSeries(object):
         }
 
     def interpolate(self, freq, dtype, stype, method=LINEAR):
+        """
+        Transforms a series to the given frequency by applying the given
+        interpolation method. For transforming from l2s.
+        """
         diff = 0
         if len(self.series) >= 2:
             diff = self.series.iloc[1] - self.series.iloc[0]
-        self.series = self._reindex(freq, stype)
+        self._reindex(freq, dtype, stype)
         self.floor(dtype, freq)
         self.series.iloc[0] = diff
-        self.series.interpolate(method)
+        self.series.interpolate(method, inplace=True)
 
-    def _reindex(self, freq: str, stype: str) -> pd.Series:
+    def _reindex(self, freq: str, dtype: str, stype: str):
         """
         Reindexes a *series* to the new freq.
         """
@@ -384,7 +390,12 @@ class DataSeries(object):
         start = tfmt.beg_period(tfmt.get_unit(stype), tfmt.get_freq(stype),
                                 self.series.index[0].to_pydatetime())
         new_index = pd.date_range(start, end, freq=freq)
-        return self.series.reindex(new_index)
+        new_index.name = pk.get_common_pk_nm(dtype, stype)
+        self.series = self.series.reindex(
+            new_index,
+            method=REINDEX_METHOD,
+            limit=REINDEX_LIMIT
+        )
 
     def is_unique(self):
         return self.series.is_unique
