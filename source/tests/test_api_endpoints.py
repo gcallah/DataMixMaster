@@ -196,3 +196,8 @@ def test_404(client):
     """
     resp = client.get('/aCrazyURLWeWouldNeverUseForOurSite')
     assert resp.status_code == NOT_FOUND
+
+
+def test_create_checkout_session(client):
+    resp = client.post(endp.CHECKOUT_SESSION)
+    assert resp.status_code == OK

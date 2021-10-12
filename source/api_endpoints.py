@@ -4,6 +4,7 @@ This module contains all of our endpoints, and their documentation.
 """
 import os
 from http import HTTPStatus
+import http.client as http_cli
 
 from pathlib import Path
 
@@ -81,10 +82,20 @@ CATS = '/Categories'
 FETCH_DATA = '/fetch_data'
 HOME = '/Home'
 HELLO = '/hello'
+CHECKOUT_SESSION = '/create_checkout_session'
 
 # The following is for our tests:
 VALID_ENDPOINTS = [SIGNUP, LOGIN, VALID_KEY, APIS, HOME, ENDPOINTS,
                    HELLO, FETCH_DATA, CATS]
+
+
+@api.route(CHECKOUT_SESSION)
+class CheckoutSession(Resource):
+    """
+    For creating a Stripe checkout session.
+    """
+    def post(self):
+        return http_cli.OK
 
 
 @api.route(SIGNUP)
