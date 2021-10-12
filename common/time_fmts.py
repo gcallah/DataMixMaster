@@ -10,6 +10,7 @@ TYPE_TO_DATE_FORMAT : dict
     - date format is a strftime-formatted string
 """
 import datetime as dt
+
 import numpy as np
 
 import typing
@@ -246,3 +247,14 @@ def np_dt_to_str(dt: np.datetime64):
     Casts a numpy datetime to a ISO formated date string: YYYY-MM-DD.
     """
     return str(np.datetime_as_string(dt, NP_FULL_DATE_FMT))
+
+
+def is_isodate(s: str):
+    """
+    Tests that the given string matches the iso date pattern YYYY-MM-DD.
+    """
+    try:
+        dt.datetime.strptime(s, FULL_DATE_FMT)
+        return True
+    except ValueError:
+        return False
