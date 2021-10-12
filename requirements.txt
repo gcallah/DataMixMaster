@@ -12,3 +12,4 @@ gunicorn
 virtualenvwrapper
 SQLAlchemy
 alembic
+stripe
