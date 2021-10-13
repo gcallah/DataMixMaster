@@ -3273,5 +3273,36 @@
             "file_type": "json"
         },
         "drop_cols": ["realtime_start", "realtime_end"]
+    },
+    "156":
+    {
+        "active": true,
+        "name": "Inflation, Consumer Prices for Ghana [FRED]",
+        "descr": "Inflation, Consumer Prices for Ghana [FRED]",
+        "cat": "DEMOG",
+        "dtype": "time series",
+        "stype": "1Y",
+        "url": "https://api.stlouisfed.org/fred/series/observations",
+        "col_hdr_path": ["observations"],
+        "col_hdr_kind": "key",
+        "data_path": ["observations"],
+        "data_kind": "value",
+        "params":
+        {
+            "series_id": "FPCPITOTLZGGHA",
+            "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
+            "file_type": "json"
+        },
+        "cols": {
+            "value": {
+                "rename": "Inflation, Consumer Prices for Ghana (Not Seasonally Adjusted) [FRED]"
+            },
+            "realtime_start": {
+                "drop": true
+            },
+            "realtime_end": {
+                "drop": true
+            }
+        }
     }
 }
