@@ -3277,8 +3277,8 @@
     "156":
     {
         "active": true,
-        "name": "Inflation, Consumer Prices for Ghana [FRED]",
-        "descr": "Inflation, Consumer Prices for Ghana [FRED]",
+        "name": "Ghana: CPI [FRED]",
+        "descr": "Ghana: Consumer Price Inflation [FRED]",
         "cat": "MACRO",
         "dtype": "time series",
         "stype": "1Y",
@@ -3295,7 +3295,7 @@
         },
         "cols": {
             "value": {
-                "rename": "Inflation, Consumer Prices for Ghana (Not Seasonally Adjusted) [FRED]"
+                "rename": "CPI for Ghana (Not Seasonally Adjusted) [FRED]"
             },
             "realtime_start": {
                 "drop": true
@@ -3308,7 +3308,7 @@
     "157":
     {
         "active": true,
-        "name": "Gross National Income for Ghana [FRED]",
+        "name": "Ghana: GNI [FRED]",
         "descr": "Gross National Income for Ghana [FRED]",
         "cat": "MACRO",
         "dtype": "time series",
@@ -3339,8 +3339,8 @@
     "158":
     {
         "active": true,
-        "name": "Crude Birth Rate for Ghana [FRED]",
-        "descr": "Crude Birth Rate for Ghana [FRED]",
+        "name": "Ghana: Crude Birth Rate [FRED]",
+        "descr": "Ghana: Crude Birth Rate [FRED]",
         "cat": "DEMOG",
         "dtype": "time series",
         "stype": "1Y",
