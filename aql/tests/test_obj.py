@@ -10,15 +10,16 @@ import numpy as np
 import pandas as pd
 import pytest
 
+import aql.new_ds_from_old as newds
 import dataset.primary_key as pk
 import dataset.constants as dsc
 import source.data_set as ds
 import aql.parse as prs
 import aql.obj as obj
 
-from aql.obj import AQLSourceID
+from aql.obj import AQLSourceID, AQLProg
 from aql.parse import parse_aql, ID
-from source.data_set import Col, DESC
+from source.data_set import Col
 from source.response_parser import HORIZONTAL, VERTICAL
 from source.tests.decorators import force_external_calls
 
@@ -27,6 +28,277 @@ TEST_DATA_DIR = pathlib.Path(os.getenv('TEST_DATA_DIR', '../test_data'))
 SAMPLES_DIR = "yaml_samples"
 DS_MIX_STR_INT_CSV = 'ds_mix_str_int.csv'
 DS_ALL_STR_CSV = 'ds_all_str.csv'
+
+
+# test API source IDs
+FAKE_SOURCE_ID_1 = -1
+FAKE_SOURCE_ID_2 = -2
+
+
+@patch.object(ds.DataSet, "from_api_call")
+def test_origin_match_2_weekly_diff_dow(from_api_call):
+    """
+    Test joining two weekly datasets that occur on different days of
+    the week. The second dataset should be transformed to be joinable
+    with the first.
+    """
+    d_set1 = ds.get_test_dset(ds.TEST_DS_1W_TUES)
+    d_set2 = ds.get_test_dset(ds.TEST_DS_1W_FRI)
+    # first call to DataSet.from_api_call will result in the first element of
+    # this array. The second call will result in the second DataSet.
+    from_api_call.side_effect = [
+        d_set1, d_set2
+    ]
+    # todo: consider creating constructor for testing AQLProgs (that isn't
+    #  based on the parser)
+    aql_prog = AQLProg(
+        name='test prog',
+        dct={
+            prs.BEFORE_QUERIES: obj.AQLDict(
+                # todo: get weekly code from time fmt or DataSet
+                prs.BEFORE_QUERIES, dct={prs.FREQ: obj.AQLObject('7D')}
+            ),
+            prs.QUERIES: obj.AQLQueries(
+                name=prs.QUERIES,
+                lst=[
+                    obj.AQLQuery(
+                        name='test query 1',
+                        dct={
+                            prs.ID: obj.AQLSourceID(
+                                name=prs.ID,
+                                value=FAKE_SOURCE_ID_1
+                            ),
+                        },
+                        order=prs.DEF_QUERY_SPEC_ORD
+                    ),
+                    obj.AQLQuery(
+                        name='test query 2',
+                        dct={
+                            prs.ID: obj.AQLSourceID(
+                                name=prs.ID,
+                                value=FAKE_SOURCE_ID_2
+                            )
+                        },
+                        order=prs.DEF_QUERY_SPEC_ORD
+                    ),
+                ]
+            ),
+            prs.POST_JOIN: obj.AQLPostJoin(
+                name=prs.POST_JOIN,
+                dct={
+                    prs.FILTER: obj.AQLFilter(
+                        name=prs.FILTER,
+                        value=newds.FILTER_NAN
+                    )
+                }
+            )
+        },
+        order=prs.DEF_PROG_EXEC_ORD
+    )
+    res_dset = aql_prog.exec()
+    # if there's one ore more rows, it means the first and second datasets
+    # found at least one date in common
+    assert len(res_dset) > 0
+
+
+@patch.object(ds.DataSet, "from_api_call")
+def test_origin_match_l2s_cumulative_weekly(from_api_call):
+    """
+    Test joining two datasets to weekly. The first data set is already weekly
+    starting on Tuesdays. The second data set is monthly and should transform
+    to also be weekly starting on Tuesdays. Additionally the 2nd dataset is
+    has "cumulative" domain type.
+    """
+    d_set1 = ds.get_test_dset(ds.TEST_DS_1W_TUES)
+    d_set2 = ds.get_test_dset(ds.TEST_DS_MONTHLY)
+    d_set2.get_col(ds.TEST_COL_NM).domain_type = ds.CUMULATIVE
+    # first call to DataSet.from_api_call will result in the first element of
+    # this array. The second call will result in the second DataSet.
+    from_api_call.side_effect = [
+        d_set1, d_set2
+    ]
+    # todo: consider creating constructor for testing AQLProgs (that isn't
+    #  based on the parser)
+    aql_prog = AQLProg(
+        name='test prog',
+        dct={
+            prs.BEFORE_QUERIES: obj.AQLDict(
+                # todo: get weekly code from time fmt or DataSet
+                prs.BEFORE_QUERIES, dct={prs.FREQ: obj.AQLObject('7D')}
+            ),
+            prs.QUERIES: obj.AQLQueries(
+                name=prs.QUERIES,
+                lst=[
+                    obj.AQLQuery(
+                        name='test query 1',
+                        dct={
+                            prs.ID: obj.AQLSourceID(
+                                name=prs.ID,
+                                value=FAKE_SOURCE_ID_1
+                            ),
+                        },
+                        order=prs.DEF_QUERY_SPEC_ORD
+                    ),
+                    obj.AQLQuery(
+                        name='test query 2',
+                        dct={
+                            prs.ID: obj.AQLSourceID(
+                                name=prs.ID,
+                                value=FAKE_SOURCE_ID_2
+                            )
+                        },
+                        order=prs.DEF_QUERY_SPEC_ORD
+                    ),
+                ]
+            ),
+            prs.POST_JOIN: obj.AQLPostJoin(
+                name=prs.POST_JOIN,
+                dct={
+                    prs.FILTER: obj.AQLFilter(
+                        name=prs.FILTER,
+                        value=newds.FILTER_NAN
+                    )
+                }
+            )
+        },
+        order=prs.DEF_PROG_EXEC_ORD
+    )
+    res_dset = aql_prog.exec()
+    # if there's one ore more rows, it means the first and second datasets
+    # found at least one date in common
+    assert len(res_dset) > 0
+
+
+@patch.object(ds.DataSet, "from_api_call")
+def test_origin_match_l2s(from_api_call):
+    """
+    Test joining two datasets to weekly. The first data set is already weekly
+    starting on Tuesdays. The second data set is monthly and should transform
+    to also be weekly starting on Tuesdays.
+    """
+    d_set1 = ds.get_test_dset(ds.TEST_DS_1W_TUES)
+    d_set2 = ds.get_test_dset(ds.TEST_DS_MONTHLY)
+    # first call to DataSet.from_api_call will result in the first element of
+    # this array. The second call will result in the second DataSet.
+    from_api_call.side_effect = [
+        d_set1, d_set2
+    ]
+    # todo: consider creating constructor for testing AQLProgs (that isn't
+    #  based on the parser)
+    aql_prog = AQLProg(
+        name='test prog',
+        dct={
+            prs.BEFORE_QUERIES: obj.AQLDict(
+                # todo: get weekly code from time fmt or DataSet
+                prs.BEFORE_QUERIES, dct={prs.FREQ: obj.AQLObject('7D')}
+            ),
+            prs.QUERIES: obj.AQLQueries(
+                name=prs.QUERIES,
+                lst=[
+                    obj.AQLQuery(
+                        name='test query 1',
+                        dct={
+                            prs.ID: obj.AQLSourceID(
+                                name=prs.ID,
+                                value=FAKE_SOURCE_ID_1
+                            ),
+                        },
+                        order=prs.DEF_QUERY_SPEC_ORD
+                    ),
+                    obj.AQLQuery(
+                        name='test query 2',
+                        dct={
+                            prs.ID: obj.AQLSourceID(
+                                name=prs.ID,
+                                value=FAKE_SOURCE_ID_2
+                            )
+                        },
+                        order=prs.DEF_QUERY_SPEC_ORD
+                    ),
+                ]
+            ),
+            prs.POST_JOIN: obj.AQLPostJoin(
+                name=prs.POST_JOIN,
+                dct={
+                    prs.FILTER: obj.AQLFilter(
+                        name=prs.FILTER,
+                        value=newds.FILTER_NAN
+                    )
+                }
+            )
+        },
+        order=prs.DEF_PROG_EXEC_ORD
+    )
+    res_dset = aql_prog.exec()
+    # if there's one ore more rows, it means the first and second datasets
+    # found at least one date in common
+    assert len(res_dset) > 0
+
+
+@patch.object(ds.DataSet, "from_api_call")
+def test_origin_match_s2l(from_api_call):
+    """
+    Test joining two datasets to weekly. The first data set is already weekly
+    starting on Tuesdays. The second data set is daily and should transform
+    to also be weekly starting on Tuesdays.
+    """
+    d_set1 = ds.get_test_dset(ds.TEST_DS_1W_TUES)
+    d_set2 = ds.get_test_dset(ds.TEST_DS_DAILY)
+    # first call to DataSet.from_api_call will result in the first element of
+    # this array. The second call will result in the second DataSet.
+    from_api_call.side_effect = [
+        d_set1, d_set2
+    ]
+    # todo: consider creating constructor for testing AQLProgs (that isn't
+    #  based on the parser)
+    aql_prog = AQLProg(
+        name='test prog',
+        dct={
+            prs.BEFORE_QUERIES: obj.AQLDict(
+                # todo: get weekly code from time fmt or DataSet
+                prs.BEFORE_QUERIES, dct={prs.FREQ: obj.AQLObject('7D')}
+            ),
+            prs.QUERIES: obj.AQLQueries(
+                name=prs.QUERIES,
+                lst=[
+                    obj.AQLQuery(
+                        name='test query 1',
+                        dct={
+                            prs.ID: obj.AQLSourceID(
+                                name=prs.ID,
+                                value=FAKE_SOURCE_ID_1
+                            ),
+                        },
+                        order=prs.DEF_QUERY_SPEC_ORD
+                    ),
+                    obj.AQLQuery(
+                        name='test query 2',
+                        dct={
+                            prs.ID: obj.AQLSourceID(
+                                name=prs.ID,
+                                value=FAKE_SOURCE_ID_2
+                            )
+                        },
+                        order=prs.DEF_QUERY_SPEC_ORD
+                    ),
+                ]
+            ),
+            prs.POST_JOIN: obj.AQLPostJoin(
+                name=prs.POST_JOIN,
+                dct={
+                    prs.FILTER: obj.AQLFilter(
+                        name=prs.FILTER,
+                        value=newds.FILTER_NAN
+                    )
+                }
+            )
+        },
+        order=prs.DEF_PROG_EXEC_ORD
+    )
+    res_dset = aql_prog.exec()
+    # if there's one ore more rows, it means the first and second datasets
+    # found at least one date in common
+    assert len(res_dset) > 0
 
 
 @patch.object(ds.DataSet, 'from_api_call')
@@ -45,11 +317,11 @@ def test_default_column_specs_downsample(from_api_call):
     df = pd.DataFrame(data,
                       index=index)
     dset = ds.DataSet(name='test',
-                   descr='test transform from monthly to yearly',
-                   dtype=dsc.TIME_SERIES,
-                   stype='1D',
-                   cols=[Col(col_nm) for col_nm in data],
-                   df=df)
+                      descr='test transform from monthly to yearly',
+                      dtype=dsc.TIME_SERIES,
+                      stype='1D',
+                      cols=[Col(col_nm) for col_nm in data],
+                      df=df)
     from_api_call.return_value = dset
     yaml_text = f"""
     before-queries:

@@ -97,7 +97,9 @@ def resample(dset: ds.DataSet,
         dset.shorter_time_to_longer(period, func, origin, label, closed)
     elif diff > 0:
         # than they have for l2s, thus fewer params here:
-        dset.longer_time_to_shorter(period, func)
+        dset.longer_time_to_shorter(period, func, origin)
+    if tfmt.is_isodate(origin):
+        dset.shift_align_origin(origin)
     return dset
 
 

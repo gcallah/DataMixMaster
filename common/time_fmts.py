@@ -11,6 +11,8 @@ TYPE_TO_DATE_FORMAT : dict
 """
 import datetime as dt
 
+import numpy as np
+
 import typing
 
 SECOND = 'S'
@@ -35,6 +37,7 @@ UNIT_LOC = 1
 VALID_PERIODS = [DAY, WEEK, MONTH, QUARTER, YEAR]
 
 FULL_DATE_FMT = '%Y-%m-%d'
+NP_FULL_DATE_FMT = 'D'
 
 TYPE_TO_DATE_FORMAT = {
     DAY: FULL_DATE_FMT,
@@ -223,3 +226,35 @@ def day_of_week_origin(weekday: str, ref_date: str) -> str:
 
 def is_weekly(unit: str, freq: int) -> bool:
     return f'{freq}{unit}' == f'7{DAY}'
+
+
+def dow_diff(date1, date2):
+    """
+    Returns the number of days between two dates, modulo the seven day week.
+    """
+    return _dow_num(date2) - _dow_num(date1)
+
+
+def _dow_num(date_str):
+    """
+    Returns an integer. Monday is 1. Sunday is 7.
+    """
+    return dt.datetime.strptime(date_str, FULL_DATE_FMT).isoweekday()
+
+
+def np_dt_to_str(dt: np.datetime64):
+    """
+    Casts a numpy datetime to a ISO formated date string: YYYY-MM-DD.
+    """
+    return str(np.datetime_as_string(dt, NP_FULL_DATE_FMT))
+
+
+def is_isodate(s: str):
+    """
+    Tests that the given string matches the iso date pattern YYYY-MM-DD.
+    """
+    try:
+        dt.datetime.strptime(s, FULL_DATE_FMT)
+        return True
+    except ValueError:
+        return False

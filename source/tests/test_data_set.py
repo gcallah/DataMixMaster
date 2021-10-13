@@ -39,6 +39,11 @@ COL2 = "col2"
 ABS_ERROR_TOL = .001
 
 
+def test_get_last_date():
+    dset = ds.get_test_dset(ds.TEST_DS1)
+    assert dset.get_last_date() == '2020-02-29'
+
+
 def test_pk_by_col_nm():
     assert isinstance(pk.pk_by_col_nm(ds.TEST_COL_NM, ds.TEST_DF1),
                       pd.DataFrame)
@@ -413,6 +418,42 @@ def test_from_csv_file():
     assert len(dset.dtype) is not None
 
 
+def test_shift_align_origin_weekly_no_change():
+    """
+    Test that if a weekly DataSet already passes through the origin,
+    we do not shift the index.
+    """
+    dset = ds.get_test_dset(ds.TEST_DS_1W_FRI)
+    index_vals = [str(val.date()) for val in dset.data.index]
+    for val in index_vals:
+        assert val in dset.data.index
+    dset.shift_align_origin(origin=index_vals[0])
+    for val in index_vals:
+        assert val in dset.data.index
+
+
+def test_shift_align_origin_weekly_backward():
+    """
+    Test shifting a Friday DataSet to occur on Tuesdays. Should shift backward,
+    as Friday is closer to the previous Tuesday than next Tuesday.
+    """
+    dset = ds.get_test_dset(ds.TEST_DS_1W_FRI)
+    assert '2020-01-07' not in dset.data.index
+    dset.shift_align_origin(origin='2020-01-07')
+    assert '2020-01-07' in dset.data.index
+
+
+def test_shift_align_origin_weekly_forward():
+    """
+    Test shifting a Tuesday DataSet to occur on Fridays. Should shift forward,
+    as Tuesday is closer to the next Friday than the previous Friday.
+    """
+    dset = ds.get_test_dset(ds.TEST_DS_1W_TUES)
+    assert '2020-01-10' not in dset.data.index
+    dset.shift_align_origin(origin='2020-01-10')
+    assert '2020-01-10' in dset.data.index
+
+
 def test_shorter_time_to_longer_for_total():
     """
     Assert that columns with "total" domain type, by default, sum
@@ -478,7 +519,7 @@ def test_l2s_for_total():
                               ABS_ERROR_TOL)
 
 
-def test_ls2_cumulative():
+def test_l2s_cumulative():
     """
     Assert that columns with "cumulative" domain type, by default, when
     transforming from longer time periods to shorter ones, we linearly
@@ -491,7 +532,7 @@ def test_ls2_cumulative():
     assert dset.data[ds.TEST_COL_NM]['2020-12-01'] == 24
 
 
-def test_ls2_pcnt_change():
+def test_l2s_pcnt_change():
     """
     Assert that columns with "percent change" domain type, by default, when
     transforming from longer time periods to shorter ones, we find a
@@ -505,7 +546,7 @@ def test_ls2_pcnt_change():
                                   abs=ABS_ERROR_TOL)
 
 
-def test_ls2_cumulative_2():
+def test_l2s_cumulative_2():
     """
     Assert that columns with "cumulative" domain type, by default, when
     transforming from longer time periods to shorter ones, we linearly

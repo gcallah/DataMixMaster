@@ -137,3 +137,17 @@ def test_bad_date_code():
 def test_day_of_week_origin():
     date = tfmt.day_of_week_origin(weekday='Monday', ref_date='2021-08-04')
     assert date == '2021-08-09'
+
+
+def test_is_isodate():
+    """
+    Test that we can determine if a string is an ISO-formatted date.
+    """
+    # test good date
+    assert tfmt.is_isodate('1992-01-01')
+    # test not at all date
+    assert not tfmt.is_isodate('hello')
+    # test input a 13th month
+    assert not tfmt.is_isodate('1992-13-01')
+    # test input a 13th month
+    assert not tfmt.is_isodate('1992-01-32')

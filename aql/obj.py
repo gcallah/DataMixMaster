@@ -172,7 +172,15 @@ class AQLQueries(AQLList):
     List of AQL queries.
     """
     def exec(self, **kwargs):
-        kwargs[DSS] = super().exec(**kwargs)
+        """
+        Sequentially executes each element of the list. The return from the
+        execution of a prior element may be used in the execution of the
+        next.
+        """
+        lg.log_debug(f"Execing {self.name}")
+        kwargs[DSS] = []
+        for elm in self.lst:
+            kwargs[DSS].append(elm.exec(**kwargs))
         return kwargs
 
 
@@ -295,6 +303,13 @@ def _type_all(dset: ds.DataSet) -> ds.DataSet:
     ])
 
 
+def _get_origin(**kwargs):
+    from aql.parse import ORIGIN
+    if DSS in kwargs and len(kwargs[DSS]) > 0:
+        return kwargs[DSS][0].get_last_date()
+    return kwargs.get(ORIGIN, DEF_ORIGIN)
+
+
 class DefaultColSpecs(AQLObject):
     """
     A default column specification for when one isn't given in the AQL.
@@ -306,13 +321,13 @@ class DefaultColSpecs(AQLObject):
         DataSet's frequency, then applies a default transformation.
         """
         lg.log_debug("Exec'ing default column specs")
-        from aql.parse import FREQ, ORIGIN
+        from aql.parse import FREQ
         dset = kwargs[DS].copy()
         if not (freq := kwargs.get(FREQ)):
             return dset
         dset = _type_all(dset)
         return _resample_all(
-            dset, freq, origin=kwargs.get(ORIGIN, DEF_ORIGIN)
+            dset, freq, origin=_get_origin(**kwargs)
         )
 
 

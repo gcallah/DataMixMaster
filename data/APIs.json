@@ -3063,9 +3063,9 @@
         "active": true,
         "name": "State and Local Governments; Municipal Bond Offering for Refunding; Liability, Transactions [FRED]",
         "descr": "State and Local Governments; Municipal Bond Offering for Refunding; Liability, Transactions [FRED]",
-        "cat": "SOVER",
+        "cat": "FIXED",
         "dtype": "time series",
-        "stype": "1D",
+        "stype": "1Q",
         "url": "https://api.stlouisfed.org/fred/series/observations",
         "col_hdr_path": ["observations"],
         "col_hdr_kind": "key",
@@ -3081,5 +3081,290 @@
             "file_type": "json"
         },
         "drop_cols": ["realtime_start", "realtime_end"]
+    },
+    "148":
+    {
+        "active": true,
+        "name": "US 30-Year Treasury [FRED]",
+        "descr": "US 30-Year Treasury [FRED]",
+        "cat": "SOVER",
+        "dtype": "time series",
+        "stype": "1D",
+        "url": "https://api.stlouisfed.org/fred/series/observations",
+        "col_hdr_path": ["observations"],
+        "col_hdr_kind": "key",
+        "data_path": ["observations"],
+        "data_kind": "value",
+        "rename_cols": {
+            "value": "30-Year Treasury Constant Maturity Rate"
+        },
+        "params":
+        {
+            "series_id": "DGS30",
+            "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
+            "file_type": "json"
+        },
+        "drop_cols": ["realtime_start", "realtime_end"]
+    },
+    "149":
+    {
+        "active": true,
+        "name": "US 3-Month T-Bill [FRED]",
+        "descr": "US 3-Month T-Bill [FRED]",
+        "cat": "SOVER",
+        "dtype": "time series",
+        "stype": "1D",
+        "url": "https://api.stlouisfed.org/fred/series/observations",
+        "col_hdr_path": ["observations"],
+        "col_hdr_kind": "key",
+        "data_path": ["observations"],
+        "data_kind": "value",
+        "rename_cols": {
+            "value": "US 3-Month T-Bill: Secondary Market Rate"
+        },
+        "params":
+        {
+            "series_id": "DTB3",
+            "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
+            "file_type": "json"
+        },
+        "drop_cols": ["realtime_start", "realtime_end"]
+    },
+    "150":
+    {
+        "active": true,
+        "name": "10-Year UK Bond Yields",
+        "descr": "10-Year UK Bond Yields [FRED]",
+        "cat": "SOVER",
+        "dtype": "time series",
+        "stype": "1M",
+        "url": "https://api.stlouisfed.org/fred/series/observations",
+        "col_hdr_path": ["observations"],
+        "col_hdr_kind": "key",
+        "data_path": ["observations"],
+        "data_kind": "value",
+        "rename_cols": {
+            "value": "10-Year UK Bond Yields"
+        },
+        "params":
+        {
+            "series_id": "IRLTLT01GBM156N",
+            "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
+            "file_type": "json"
+        },
+        "drop_cols": ["realtime_start", "realtime_end"]
+    },
+    "151":
+    {
+        "active": true,
+        "name": "10-Year Japanese Bond Yields",
+        "descr": "10-Year Japanese Bond Yields [FRED]",
+        "cat": "SOVER",
+        "dtype": "time series",
+        "stype": "1M",
+        "url": "https://api.stlouisfed.org/fred/series/observations",
+        "col_hdr_path": ["observations"],
+        "col_hdr_kind": "key",
+        "data_path": ["observations"],
+        "data_kind": "value",
+        "rename_cols": {
+            "value": "10-Year Japanese Bond Yields"
+        },
+        "params":
+        {
+            "series_id": "IRLTLT01JPM156N",
+            "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
+            "file_type": "json"
+        },
+        "drop_cols": ["realtime_start", "realtime_end"]
+    },
+    "152":
+    {
+        "active": true,
+        "name": "10-Year German Bond Yields [FRED]",
+        "descr": "10-Year German Bond Yields [FRED]",
+        "cat": "SOVER",
+        "dtype": "time series",
+        "stype": "1M",
+        "url": "https://api.stlouisfed.org/fred/series/observations",
+        "col_hdr_path": ["observations"],
+        "col_hdr_kind": "key",
+        "data_path": ["observations"],
+        "data_kind": "value",
+        "rename_cols": {
+            "value": "10-Year German Bond Yields [FRED]"
+        },
+        "params":
+        {
+            "series_id": "IRLTLT01DEM156N",
+            "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
+            "file_type": "json"
+        },
+        "drop_cols": ["realtime_start", "realtime_end"]
+    },
+    "153":
+    {
+        "active": true,
+        "name": "10-Year Indian Bond Yields [FRED]",
+        "descr": "10-Year Indian Bond Yields [FRED]",
+        "cat": "SOVER",
+        "dtype": "time series",
+        "stype": "1M",
+        "url": "https://api.stlouisfed.org/fred/series/observations",
+        "col_hdr_path": ["observations"],
+        "col_hdr_kind": "key",
+        "data_path": ["observations"],
+        "data_kind": "value",
+        "rename_cols": {
+            "value": "10-Year Indian Bond Yields [FRED]"
+        },
+        "params":
+        {
+            "series_id": "INDIRLTLT01STM",
+            "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
+            "file_type": "json"
+        },
+        "drop_cols": ["realtime_start", "realtime_end"]
+    },
+    "154":
+    {
+        "active": true,
+        "name": "Nikkei 225 [FRED]",
+        "descr": "Nikkei 225 [FRED]",
+        "cat": "EQUIT",
+        "dtype": "time series",
+        "stype": "1D",
+        "url": "https://api.stlouisfed.org/fred/series/observations",
+        "col_hdr_path": ["observations"],
+        "col_hdr_kind": "key",
+        "data_path": ["observations"],
+        "data_kind": "value",
+        "rename_cols": {
+            "value": "Nikkei Stock Average, Nikkei 225 [FRED]"
+        },
+        "params":
+        {
+            "series_id": "NIKKEI225",
+            "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
+            "file_type": "json"
+        },
+        "drop_cols": ["realtime_start", "realtime_end"]
+    },
+    "155":
+    {
+        "active": true,
+        "name": "US Poverty Rate (Est.) [FRED]",
+        "descr": "US Poverty Rate (Est.) [FRED]",
+        "cat": "DEMOG",
+        "dtype": "time series",
+        "stype": "1Y",
+        "url": "https://api.stlouisfed.org/fred/series/observations",
+        "col_hdr_path": ["observations"],
+        "col_hdr_kind": "key",
+        "data_path": ["observations"],
+        "data_kind": "value",
+        "rename_cols": {
+            "value": "US Poverty Rate (Est.) [FRED]"
+        },
+        "params":
+        {
+            "series_id": "PPAAUS00000A156NCEN",
+            "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
+            "file_type": "json"
+        },
+        "drop_cols": ["realtime_start", "realtime_end"]
+    },
+    "156":
+    {
+        "active": true,
+        "name": "Inflation, Consumer Prices for Ghana [FRED]",
+        "descr": "Inflation, Consumer Prices for Ghana [FRED]",
+        "cat": "MACRO",
+        "dtype": "time series",
+        "stype": "1Y",
+        "url": "https://api.stlouisfed.org/fred/series/observations",
+        "col_hdr_path": ["observations"],
+        "col_hdr_kind": "key",
+        "data_path": ["observations"],
+        "data_kind": "value",
+        "params":
+        {
+            "series_id": "FPCPITOTLZGGHA",
+            "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
+            "file_type": "json"
+        },
+        "cols": {
+            "value": {
+                "rename": "Inflation, Consumer Prices for Ghana (Not Seasonally Adjusted) [FRED]"
+            },
+            "realtime_start": {
+                "drop": true
+            },
+            "realtime_end": {
+                "drop": true
+            }
+        }
+    },
+    "157":
+    {
+        "active": true,
+        "name": "Gross National Income for Ghana [FRED]",
+        "descr": "Gross National Income for Ghana [FRED]",
+        "cat": "MACRO",
+        "dtype": "time series",
+        "stype": "1Y",
+        "url": "https://api.stlouisfed.org/fred/series/observations",
+        "col_hdr_path": ["observations"],
+        "col_hdr_kind": "key",
+        "data_path": ["observations"],
+        "data_kind": "value",
+        "params":
+        {
+            "series_id": "MKTGNIGHA646NWDB",
+            "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
+            "file_type": "json"
+        },
+        "cols": {
+            "value": {
+                "rename": "Ghana GNI (In Current USD; Not Seasonally Adjusted) [FRED]"
+            },
+            "realtime_start": {
+                "drop": true
+            },
+            "realtime_end": {
+                "drop": true
+            }
+        }
+    },
+    "158":
+    {
+        "active": true,
+        "name": "Crude Birth Rate for Ghana [FRED]",
+        "descr": "Crude Birth Rate for Ghana [FRED]",
+        "cat": "DEMOG",
+        "dtype": "time series",
+        "stype": "1Y",
+        "url": "https://api.stlouisfed.org/fred/series/observations",
+        "col_hdr_path": ["observations"],
+        "col_hdr_kind": "key",
+        "data_path": ["observations"],
+        "data_kind": "value",
+        "params":
+        {
+            "series_id": "SPDYNCBRTINGHA",
+            "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
+            "file_type": "json"
+        },
+        "cols": {
+            "value": {
+                "rename": "Ghana Births per 1,000 people [FRED]"
+            },
+            "realtime_start": {
+                "drop": true
+            },
+            "realtime_end": {
+                "drop": true
+            }
+        }
     }
 }
