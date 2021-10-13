@@ -3273,5 +3273,98 @@
             "file_type": "json"
         },
         "drop_cols": ["realtime_start", "realtime_end"]
+    },
+    "156":
+    {
+        "active": true,
+        "name": "Ghana: CPI [FRED]",
+        "descr": "Ghana: Consumer Price Inflation [FRED]",
+        "cat": "MACRO",
+        "dtype": "time series",
+        "stype": "1Y",
+        "url": "https://api.stlouisfed.org/fred/series/observations",
+        "col_hdr_path": ["observations"],
+        "col_hdr_kind": "key",
+        "data_path": ["observations"],
+        "data_kind": "value",
+        "params":
+        {
+            "series_id": "FPCPITOTLZGGHA",
+            "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
+            "file_type": "json"
+        },
+        "cols": {
+            "value": {
+                "rename": "CPI for Ghana (Not Seasonally Adjusted) [FRED]"
+            },
+            "realtime_start": {
+                "drop": true
+            },
+            "realtime_end": {
+                "drop": true
+            }
+        }
+    },
+    "157":
+    {
+        "active": true,
+        "name": "Ghana: GNI [FRED]",
+        "descr": "Gross National Income for Ghana [FRED]",
+        "cat": "MACRO",
+        "dtype": "time series",
+        "stype": "1Y",
+        "url": "https://api.stlouisfed.org/fred/series/observations",
+        "col_hdr_path": ["observations"],
+        "col_hdr_kind": "key",
+        "data_path": ["observations"],
+        "data_kind": "value",
+        "params":
+        {
+            "series_id": "MKTGNIGHA646NWDB",
+            "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
+            "file_type": "json"
+        },
+        "cols": {
+            "value": {
+                "rename": "Ghana GNI (In Current USD; Not Seasonally Adjusted) [FRED]"
+            },
+            "realtime_start": {
+                "drop": true
+            },
+            "realtime_end": {
+                "drop": true
+            }
+        }
+    },
+    "158":
+    {
+        "active": true,
+        "name": "Ghana: Crude Birth Rate [FRED]",
+        "descr": "Ghana: Crude Birth Rate [FRED]",
+        "cat": "DEMOG",
+        "dtype": "time series",
+        "stype": "1Y",
+        "url": "https://api.stlouisfed.org/fred/series/observations",
+        "col_hdr_path": ["observations"],
+        "col_hdr_kind": "key",
+        "data_path": ["observations"],
+        "data_kind": "value",
+        "params":
+        {
+            "series_id": "SPDYNCBRTINGHA",
+            "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
+            "file_type": "json"
+        },
+        "cols": {
+            "value": {
+                "rename": "Ghana Births per 1,000 people [FRED]"
+            },
+            "realtime_start": {
+                "drop": true
+            },
+            "realtime_end": {
+                "drop": true
+            }
+        }
     }
 }

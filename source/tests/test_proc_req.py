@@ -52,7 +52,7 @@ def test_query_str():
         freq='1D',
         origin='Monday'
     )
-    assert yaml.load(query_str) == {
+    assert yaml.safe_load(query_str) == {
         BEFORE_QUERIES: {
             FREQ: '1D',
             ORIGIN: 'Monday'
@@ -72,7 +72,7 @@ def test_query_str_from_client_req():
         freq='1D',
         sort=ds.ASC
     )
-    assert yaml.load(query_str) == {
+    assert yaml.safe_load(query_str) == {
         BEFORE_QUERIES: {
             FREQ: '1D'
         },

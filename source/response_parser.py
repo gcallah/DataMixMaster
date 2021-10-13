@@ -65,7 +65,7 @@ def _extract_fmt(api_id: str,
     """
     fmt = api.get(FORMAT, DEF_FORMAT)
     if fmt == JSON:
-        return _extract_df(api_id, api, resp)
+        return _extract_from_json(api_id, api, resp)
     elif fmt == CSV:
         return _extract_from_csv(resp, api)
     elif fmt == HTML:
@@ -148,7 +148,7 @@ def _assemble_df_dict(data_kind,
     return df_dict
 
 
-def _extract_df(api_id, api, resp) -> pd.DataFrame:
+def _extract_from_json(api_id, api, resp) -> pd.DataFrame:
     """
     Builds a DataFrame from the API response JSON.
     """
