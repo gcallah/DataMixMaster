@@ -3366,5 +3366,37 @@
                 "drop": true
             }
         }
+    },
+    "159":
+    {
+        "active": true,
+        "name": "Ghana: Real GDP Per Capita [FRED]",
+        "descr": "Ghana: Real GDP Per Capita [FRED]",
+        "cat": "MACRO",
+        "dtype": "time series",
+        "stype": "1Y",
+        "url": "https://api.stlouisfed.org/fred/series/observations",
+        "col_hdr_path": ["observations"],
+        "col_hdr_kind": "key",
+        "data_path": ["observations"],
+        "data_kind": "value",
+        "params":
+        {
+            "series_id": "GHANGDPRPCPCPPPT",
+            "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
+            "file_type": "json"
+        },
+        "cols": {
+            "value": {
+                "rename": "Ghana: Real GDP Per Capita (% Change from Preceding Period; Not Seasonally Adjusted) [FRED]",
+                "domain_type": "percent change"
+            },
+            "realtime_start": {
+                "drop": true
+            },
+            "realtime_end": {
+                "drop": true
+            }
+        }
     }
 }
