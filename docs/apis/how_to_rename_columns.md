@@ -130,7 +130,7 @@ They might be structured in one of two ways:
 The `"name"` attribute is what the user sees in our "data source" menu, and `"cat"` is the data source's category.
 
 The column info is put in the `"cols"` object. Each attribute name here is the column name as it is given to us by the
-data provider. Here the CDC gives us three columns, "value", "realtime_start", and "realtime_end". And we describe
+data provider. Here FRED gives us three columns, "value", "realtime_start", and "realtime_end". And we describe
 each of these columns with a JSON object.
 
 So for "value", we `"rename"` it to `"Total US Car Sales (in Thousands)"`. We remove the "realtime_start" and "realtime_end"
