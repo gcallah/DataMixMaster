@@ -106,7 +106,7 @@ Our database is one large JSON object. It's attributes are API ids, `"0"`, `"1"`
 Each API id has a description of an API, which is an object itself. Most of the attributes here don't concern us.
 They might be structured in one of two ways:
 
-#### All the column info is in the "cols" attribute (preferred)
+### All the column info is in the "cols" attribute (preferred)
 ```
 "0" {
   "name": "FRED Total US Car Sales",
@@ -129,7 +129,7 @@ They might be structured in one of two ways:
 
 The `"name"` attribute is what the user sees in our "data source" menu, and `"cat"` is the data source's category.
 
-The column info is put in the `"cols"` object. Each attribute name here is the column name it is given to us by the
+The column info is put in the `"cols"` object. Each attribute name here is the column name as it is given to us by the
 data provider. Here the CDC gives us three columns, "value", "realtime_start", and "realtime_end". And we describe
 each of these columns with a JSON object.
 
@@ -137,7 +137,7 @@ So for "value", we `"rename"` it to `"Total US Car Sales (in Thousands)"`. We re
 columns from the data, by adding `"drop": true` to each of their descriptions.
 
 
-#### The column info is in several places (depricated)
+### The column info is in several places (depricated)
 ```
 "0" {
   "name": "FRED Total US Car Sales",
