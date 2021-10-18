@@ -108,7 +108,7 @@ They might be structured in one of two ways:
 
 ### All the column info is in the "cols" attribute (preferred)
 ```
-"0" {
+"0": {
   "name": "FRED Total US Car Sales",
   ...
   "cat": "HEALT",
@@ -142,7 +142,7 @@ columns from the data, by adding `"drop": true` to each of their descriptions.
 "0" {
   "name": "FRED Total US Car Sales",
   ...
-  "rename_cols" {
+  "rename_cols": {
     "value": "Total US Car Sales (in Thousands)"
   },
   "drop_cols": [
