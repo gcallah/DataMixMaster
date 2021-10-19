@@ -1,3 +1,6 @@
+"""
+This module serves as our interface to Stripe.
+"""
 
 import stripe
 import os
@@ -22,24 +25,37 @@ SUBSCR_MODE = 'subscription'
 stripe.api_key = STRIPE_SECRET_KEY
 
 
-# todo: access prices from our to-be-constructed pricing table
-prices = ['some stripe price id']
-
-
-def _create_checkout_session():
+def setup_checkout() -> str:
+    """
+    Creates a Stripe session. Returns the url of the session's Stripe checkout
+    page.
+    """
     try:
-        checkout_session = stripe.checkout.Session.create(
-            payment_method_types=[PAYMENT_METHOD],
-            line_items=[
-                {
-                    PRICE_FIELD: price[0],
-                    QUANTITY_FIELD: CHECKOUT_QUANTITY,
-                } for price in prices
-            ],
-            mode=SUBSCR_MODE,
-            sucess_url=SUCCESS_URL,
-            cancel_url=CANCEL_URL,
-        )
-        return checkout_session.url
+        session = _create_stripe_session()
+        return _get_checkout_page_url(session)
     except Exception as ex:
         raise ex
+
+
+def _create_stripe_session() -> stripe.checkout.Session:
+    # todo: access prices from request
+    prices = ['some stripe price id']
+    return stripe.checkout.Session.create(
+        payment_method_types=[PAYMENT_METHOD],
+        line_items=[
+            {
+                PRICE_FIELD: price[0],
+                QUANTITY_FIELD: CHECKOUT_QUANTITY,
+            } for price in prices
+        ],
+        mode=SUBSCR_MODE,
+        sucess_url=SUCCESS_URL,
+        cancel_url=CANCEL_URL,
+    )
+
+
+def _get_checkout_page_url(session: stripe.checkout.Session):
+    """
+    Get and return the checkout session's url.
+    """
+    return session.url
