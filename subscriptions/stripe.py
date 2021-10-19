@@ -1,0 +1,45 @@
+
+import stripe
+import os
+
+# safe to put the public key in code; solely used to identify us with Stripe
+_STRIPE_TEST_PUB_KEY = 'pk_test_51Jcxu6Lvefq2QYR0eUOFI0XvMa3DbcT1KVTP7A4J7HOFnEAzGybUanl0Bh1ucm2u9yc9ChXAtYYV9vuhXahS6se000GcAfLIkn'  # noqa
+STRIPE_PUB_KEY = os.getenv('KOUKOU_STRIPE_PUB_KEY', _STRIPE_TEST_PUB_KEY)
+# the secret key must be treated like a password, and should never be logged
+# put in version control, or anywhere else that might be visible
+STRIPE_SECRET_KEY = os.getenv('KOUKOU_STRIPE_SECRET_KEY')
+KOUKOU_WEB = os.getenv('KOUKOU_WEB_DOMAIN')
+PAYMENT_METHOD = 'card'
+# WARNING: The curley braces below are correct. They are not for python string
+# formatting. Do not replace with a session id of our own choosing.
+SUCCESS_URL = KOUKOU_WEB + '/payment_success.html?session_id={CHECKOUT_SESSION_ID}'  # noqa
+CANCEL_URL = KOUKOU_WEB + 'payment_cancel.html'
+PRICE_FIELD = 'price'
+QUANTITY_FIELD = 'quantity'
+CHECKOUT_QUANTITY = 1
+SUBSCR_MODE = 'subscription'
+
+stripe.api_key = STRIPE_SECRET_KEY
+
+
+# todo: access prices from our to-be-constructed pricing table
+prices = ['some stripe price id']
+
+
+def _create_checkout_session():
+    try:
+        checkout_session = stripe.checkout.Session.create(
+            payment_method_types=[PAYMENT_METHOD],
+            line_items=[
+                {
+                    PRICE_FIELD: price[0],
+                    QUANTITY_FIELD: CHECKOUT_QUANTITY,
+                } for price in prices
+            ],
+            mode=SUBSCR_MODE,
+            sucess_url=SUCCESS_URL,
+            cancel_url=CANCEL_URL,
+        )
+        return checkout_session.url
+    except Exception as ex:
+        raise ex
