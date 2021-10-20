@@ -25,7 +25,7 @@ SUBSCR_MODE = 'subscription'
 stripe.api_key = STRIPE_SECRET_KEY
 
 
-def setup_checkout() -> str:
+def setup_checkout(tier_abbr: str) -> str:
     """
     Creates a Stripe session. Returns the url of the session's Stripe checkout
     page.

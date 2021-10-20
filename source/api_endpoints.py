@@ -48,7 +48,7 @@ REQ_API_FLDS = [ds.NAME, ds.DESCR, ds.DTYPE, ds.STYPE, ds.OUR_HDRS,
                 ds.API_RESP_HDRS, ds.COLS, ds.DATA]
 
 checkout_session_fields = api.model('CheckoutSession', {
-    sb.PRICE_LOOKUP_KEY: fields.String
+    sb.TIER_ABBR: fields.String
 })
 
 signup_fields = api.model('SignUp', {
