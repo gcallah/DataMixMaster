@@ -4,8 +4,8 @@ File contains all the models for our User Auth service.
 """
 from typing import Optional
 
-from sqlalchemy import Column, Integer, String, DateTime, select
-from sqlalchemy.orm import declarative_base
+from sqlalchemy import Column, Integer, String, DateTime, select, ForeignKey
+from sqlalchemy.orm import declarative_base, relationship
 
 from user_auth.db import Session
 
@@ -37,6 +37,20 @@ class Price(Base):
     id = Column(Integer, primary_key=True, nullable=False)
     amt_cents = Column(Integer)
     stripe_price_id = Column(String)
+
+    tier = relationship("Tier", back_populates="price", uselist=False)
+
+
+class Tier(Base):
+    """
+    Table of our subscription tiers, privileges, and prices.
+    """
+    __tablename__ = 'tier'
+
+    id = Column(Integer, primary_key=True, nullable=False)
+    price_id = Column(Integer, ForeignKey('price.id'), unique=True)
+
+    price = relationship("Price", back_populates="tier")
 
 
 class User(Base):
