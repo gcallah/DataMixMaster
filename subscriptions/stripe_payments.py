@@ -11,7 +11,7 @@ STRIPE_PUB_KEY = os.getenv('KOUKOU_STRIPE_PUB_KEY', _STRIPE_TEST_PUB_KEY)
 # the secret key must be treated like a password, and should never be logged
 # put in version control, or anywhere else that might be visible
 STRIPE_SECRET_KEY = os.getenv('KOUKOU_STRIPE_SECRET_KEY')
-KOUKOU_WEB = os.getenv('KOUKOU_WEB_DOMAIN')
+KOUKOU_WEB = os.getenv('KOUKOU_WEB_DOMAIN', '')
 PAYMENT_METHOD = 'card'
 # WARNING: The curley braces below are correct. They are not for python string
 # formatting. Do not replace with a session id of our own choosing.
@@ -34,6 +34,7 @@ def setup_checkout() -> str:
         session = _create_stripe_session()
         return _get_checkout_page_url(session)
     except Exception as ex:
+        # todo: handle exceptions
         raise ex
 
 

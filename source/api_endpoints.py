@@ -4,7 +4,6 @@ This module contains all of our endpoints, and their documentation.
 """
 import os
 from http import HTTPStatus
-import http.client as http_cli
 
 from pathlib import Path
 
@@ -15,6 +14,7 @@ from werkzeug.routing import Rule
 
 import clients.sfa as sfa
 import user_auth as ua
+import subscriptions as sb
 
 import common.params as prms
 import common.str_utils as su
@@ -46,6 +46,10 @@ PROJ_DIR = os.getenv('PROJ_DIR', default='')
 
 REQ_API_FLDS = [ds.NAME, ds.DESCR, ds.DTYPE, ds.STYPE, ds.OUR_HDRS,
                 ds.API_RESP_HDRS, ds.COLS, ds.DATA]
+
+checkout_session_fields = api.model('CheckoutSession', {
+    sb.PRICE_LOOKUP_KEY: fields.String
+})
 
 signup_fields = api.model('SignUp', {
     ua.EMAIL: fields.String,
@@ -94,8 +98,9 @@ class CheckoutSession(Resource):
     """
     For creating a Stripe checkout session.
     """
+    @api.expect(checkout_session_fields)
     def post(self):
-        return http_cli.OK
+        return sb.redirect_to_payment_provider(dict(request.form))
 
 
 @api.route(SIGNUP)
