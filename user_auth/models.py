@@ -28,6 +28,17 @@ def get_all_users_json() -> list:
         ]
 
 
+class Price(Base):
+    """
+    Table holding our subscription price information.
+    """
+    __tablename__ = 'price'
+
+    id = Column(Integer, primary_key=True, nullable=False)
+    amt_cents = Column(Integer)
+    stripe_price_id = Column(String)
+
+
 class User(Base):
     """
     Table of our client users.
