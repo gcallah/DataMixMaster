@@ -14,7 +14,7 @@ from werkzeug.routing import Rule
 
 import clients.sfa as sfa
 import user_auth as ua
-import subscriptions as sb
+import subscription as sb
 
 import common.params as prms
 import common.str_utils as su

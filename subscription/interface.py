@@ -5,7 +5,7 @@ other packages.
 import http.client as http_client
 import flask
 
-import subscriptions.stripe_payments as sp
+import subscription.stripe_payments as sp
 
 PRICE_LOOKUP_KEY = 'price_lookup_key'
 
