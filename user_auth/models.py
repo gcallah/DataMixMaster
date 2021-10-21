@@ -28,7 +28,27 @@ def get_all_users_json() -> list:
         ]
 
 
-class Price(Base):
+class BaseMixin:
+    """
+    Contains methods useful for all of our model classes.
+    """
+    def save(self):
+        """
+        Inserts/Updates User in DB.
+
+        Returns
+        -------
+        user: User
+            The user object.
+        """
+        with Session() as session:
+            session.add(self)
+            session.commit()
+            session.expunge(self)
+        return self
+
+
+class Price(BaseMixin, Base):
     """
     Table holding our subscription price information.
     """
@@ -44,7 +64,7 @@ class Price(Base):
 DEF_TIER_ABBR = 'def_abbr'
 
 
-class Tier(Base):
+class Tier(BaseMixin, Base):
     """
     Table of our subscription tiers, privileges, and prices.
     """
@@ -72,7 +92,7 @@ class Tier(Base):
         return res.Tier.price
 
 
-class User(Base):
+class User(Base, BaseMixin):
     """
     Table of our client users.
     """
@@ -99,21 +119,6 @@ class User(Base):
                 first_name={self.first_name},
                 last_name={self.last_name})
         """
-
-    def save(self):
-        """
-        Inserts/Updates User in DB.
-
-        Returns
-        -------
-        user: User
-            The user object.
-        """
-        with Session() as session:
-            session.add(self)
-            session.commit()
-            session.expunge(self)
-        return self
 
     def incr_login(self):
         """
