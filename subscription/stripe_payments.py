@@ -31,23 +31,24 @@ def setup_checkout(tier_abbr: str) -> str:
     page.
     """
     try:
-        session = _create_stripe_session()
+        session = _create_stripe_session(tier_abbr)
         return _get_checkout_page_url(session)
     except Exception as ex:
         # todo: handle exceptions
         raise ex
 
 
-def _create_stripe_session() -> stripe.checkout.Session:
+def _create_stripe_session(tier_abbr: str) -> stripe.checkout.Session:
+    price = object() # get_tier_price(tier_abbr)
+    price.payment_provider_id = ""
     # todo: access prices from request
-    prices = ['some stripe price id']
     return stripe.checkout.Session.create(
         payment_method_types=[PAYMENT_METHOD],
         line_items=[
             {
-                PRICE_FIELD: price[0],
+                PRICE_FIELD: price.payment_provider_id,
                 QUANTITY_FIELD: CHECKOUT_QUANTITY,
-            } for price in prices
+            }
         ],
         mode=SUBSCR_MODE,
         sucess_url=SUCCESS_URL,

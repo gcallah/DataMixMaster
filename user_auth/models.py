@@ -36,9 +36,12 @@ class Price(Base):
 
     id = Column(Integer, primary_key=True, nullable=False)
     amt_cents = Column(Integer)
-    stripe_price_id = Column(String)
+    payment_provider_id = Column(String)
 
     tier = relationship("Tier", back_populates="price", uselist=False)
+
+
+DEF_TIER_ABBR = 'def_abbr'
 
 
 class Tier(Base):
@@ -49,8 +52,24 @@ class Tier(Base):
 
     id = Column(Integer, primary_key=True, nullable=False)
     price_id = Column(Integer, ForeignKey('price.id'), unique=True)
+    # todo: add unique constraint to abbr col
+    abbr = Column(String,
+                  default=DEF_TIER_ABBR,
+                  server_default=DEF_TIER_ABBR,
+                  nullable=False,
+                  unique=True)
 
     price = relationship("Price", back_populates="tier")
+
+    def get_tier_price(self, tier_abbr) -> Price:
+        """
+        Returns information about the price associated with the Tier.
+        """
+        res = select(Tier).where(Tier.abbr == tier_abbr).fetchone()
+        if not res:
+            # todo: custom exception
+            raise Exception(f"No tier found with abbr {tier_abbr}")
+        return res.Tier.price
 
 
 class User(Base):
