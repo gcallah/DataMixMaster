@@ -5,6 +5,8 @@ This module serves as our interface to Stripe.
 import stripe
 import os
 
+import user_auth as ua
+
 # safe to put the public key in code; solely used to identify us with Stripe
 _STRIPE_TEST_PUB_KEY = 'pk_test_51Jcxu6Lvefq2QYR0eUOFI0XvMa3DbcT1KVTP7A4J7HOFnEAzGybUanl0Bh1ucm2u9yc9ChXAtYYV9vuhXahS6se000GcAfLIkn'  # noqa
 STRIPE_PUB_KEY = os.getenv('KOUKOU_STRIPE_PUB_KEY', _STRIPE_TEST_PUB_KEY)
@@ -39,14 +41,16 @@ def setup_checkout(tier_abbr: str) -> str:
 
 
 def _create_stripe_session(tier_abbr: str) -> stripe.checkout.Session:
-    price = object() # get_tier_price(tier_abbr)
-    price.payment_provider_id = ""
+    price = ua.get_tier_price_json(tier_abbr)
+    if not price:
+        # todo: handle
+        raise Exception("No price associated with tier.")
     # todo: access prices from request
     return stripe.checkout.Session.create(
         payment_method_types=[PAYMENT_METHOD],
         line_items=[
             {
-                PRICE_FIELD: price.payment_provider_id,
+                PRICE_FIELD: price[ua.PAY_PROV_ID],
                 QUANTITY_FIELD: CHECKOUT_QUANTITY,
             }
         ],
