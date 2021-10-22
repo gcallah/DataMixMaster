@@ -44,6 +44,12 @@ def user():
 
 
 @pytest.fixture(scope='function')
-def tier():
+def tier(session):
+    # todo: do we really have to use the session fixture here?
     tier_abbr = thlp.gen_tier_abbr()
-    return mdls.Tier(abbr=tier_abbr).save()
+    tier = mdls.Tier(abbr=tier_abbr).save()
+    price = mdls.Price().save()
+    tier.price = price
+    session.add(tier)
+    session.commit()
+    return tier

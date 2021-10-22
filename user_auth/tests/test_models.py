@@ -3,6 +3,7 @@
 Tests user_auth/models.py.
 """
 
+import user_auth.models as mdls
 from user_auth.models import User, get_all_users_json
 from user_auth.tests.helpers import gen_email
 
@@ -53,6 +54,10 @@ def test_user_save(tables):
     user.save()
     updated_user = User.get(email)
     assert updated_user.first_name == 'new name'
+
+
+def test_get_tier_price(tables, tier):
+    assert isinstance(mdls.get_tier_price_json(tier.abbr), dict)
 
 
 def test_get_all_users(tables):

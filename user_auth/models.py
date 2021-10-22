@@ -2,14 +2,21 @@
 """
 File contains all the models for our User Auth service.
 """
-from typing import Optional
+import typing as typ
 
-from sqlalchemy import Column, Integer, String, DateTime, select, ForeignKey
+from sqlalchemy import (
+    Column, Integer, String, DateTime, select, ForeignKey
+)
 from sqlalchemy.orm import declarative_base, relationship
 
 from user_auth.db import Session
 
 Base = declarative_base()
+
+
+ID = 'id'
+AMT_CENTS = 'amt_cents'
+PAY_PROV_ID = 'payment_provider_id'
 
 
 def get_all_users_json() -> list:
@@ -26,6 +33,30 @@ def get_all_users_json() -> list:
             }
             for res in list(session.execute(select(User)).fetchall())
         ]
+
+
+def get_tier_price_json(tier_abbr: str) -> typ.Optional[dict]:
+    """
+    Returns information about the price associated with the Tier.
+    """
+    with Session() as session:
+        stmt = select(Tier).join(
+            Price, Tier.price_id == Price.id
+        ).where(Tier.abbr == tier_abbr)
+        res = session.execute(stmt).fetchone()
+        if not res:
+            # todo: custom exception
+            return None
+        price = res.Tier.price
+        if not price:
+            # todo: write test
+            return None
+        ret = {
+            ID: price.id,
+            AMT_CENTS: price.amt_cents,
+            PAY_PROV_ID: price.payment_provider_id
+        }
+    return ret
 
 
 class BaseMixin:
@@ -48,7 +79,7 @@ class BaseMixin:
         return self
 
 
-class Price(BaseMixin, Base):
+class Price(Base, BaseMixin):
     """
     Table holding our subscription price information.
     """
@@ -64,7 +95,7 @@ class Price(BaseMixin, Base):
 DEF_TIER_ABBR = 'def_abbr'
 
 
-class Tier(BaseMixin, Base):
+class Tier(Base, BaseMixin):
     """
     Table of our subscription tiers, privileges, and prices.
     """
@@ -80,16 +111,6 @@ class Tier(BaseMixin, Base):
                   unique=True)
 
     price = relationship("Price", back_populates="tier")
-
-    def get_tier_price(self, tier_abbr) -> Price:
-        """
-        Returns information about the price associated with the Tier.
-        """
-        res = select(Tier).where(Tier.abbr == tier_abbr).fetchone()
-        if not res:
-            # todo: custom exception
-            raise Exception(f"No tier found with abbr {tier_abbr}")
-        return res.Tier.price
 
 
 class User(Base, BaseMixin):
@@ -131,9 +152,9 @@ class User(Base, BaseMixin):
 
     @classmethod
     def get(cls,
-            email: Optional[str] = None,
-            key: Optional[str] = None,
-            user_id: Optional[int] = None):
+            email: typ.Optional[str] = None,
+            key: typ.Optional[str] = None,
+            user_id: typ.Optional[int] = None):
         """
         Gets a user by email. Returns it outside of a SQLAlchemy session.
         """
@@ -150,9 +171,9 @@ class User(Base, BaseMixin):
     @classmethod
     def _get_select_stmt(
             cls,
-            email: Optional[str],
-            key: Optional[str],
-            user_id: Optional[int]
+            email: typ.Optional[str],
+            key: typ.Optional[str],
+            user_id: typ.Optional[int]
     ):
         if email:
             return cls._select_by_email_stmt(email)
