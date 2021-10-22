@@ -46,7 +46,7 @@ def get_tier_price_json(tier_abbr: str) -> typ.Optional[dict]:
         res = session.execute(stmt).fetchone()
         if not res:
             # todo: custom exception
-            return None
+            raise Exception("No tier found.")
         price = res.Tier.price
         if not price:
             # todo: write test

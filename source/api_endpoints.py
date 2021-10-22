@@ -100,7 +100,7 @@ class CheckoutSession(Resource):
     """
     @api.expect(checkout_session_fields)
     def post(self):
-        return sb.redirect_to_payment_provider(dict(request.form))
+        return sb.redirect_to_payment_provider(request.json)
 
 
 @api.route(SIGNUP)

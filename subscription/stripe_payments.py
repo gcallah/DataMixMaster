@@ -18,7 +18,7 @@ PAYMENT_METHOD = 'card'
 # WARNING: The curley braces below are correct. They are not for python string
 # formatting. Do not replace with a session id of our own choosing.
 SUCCESS_URL = KOUKOU_WEB + '/payment_success.html?session_id={CHECKOUT_SESSION_ID}'  # noqa
-CANCEL_URL = KOUKOU_WEB + 'payment_cancel.html'
+CANCEL_URL = KOUKOU_WEB + '/payment_cancel.html'
 PRICE_FIELD = 'price'
 QUANTITY_FIELD = 'quantity'
 CHECKOUT_QUANTITY = 1
@@ -43,9 +43,9 @@ def setup_checkout(tier_abbr: str) -> str:
 def _create_stripe_session(tier_abbr: str) -> stripe.checkout.Session:
     price = ua.get_tier_price_json(tier_abbr)
     if not price:
-        # todo: handle
+        # todo: handle better for client
+        # probably redirect to customer portal?
         raise Exception("No price associated with tier.")
-    # todo: access prices from request
     return stripe.checkout.Session.create(
         payment_method_types=[PAYMENT_METHOD],
         line_items=[
@@ -55,7 +55,7 @@ def _create_stripe_session(tier_abbr: str) -> stripe.checkout.Session:
             }
         ],
         mode=SUBSCR_MODE,
-        sucess_url=SUCCESS_URL,
+        success_url=SUCCESS_URL,
         cancel_url=CANCEL_URL,
     )
 
