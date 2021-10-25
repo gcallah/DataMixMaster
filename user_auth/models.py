@@ -132,6 +132,7 @@ class User(Base, BaseMixin):
     pw_reset_tok = Column(String)
     pw_reset_tok_issue_time = Column(DateTime)
     pw_reset_salt = Column(String)
+    pay_prov_session_id = Column(String)
 
     def __repr__(self):
         return f"""
