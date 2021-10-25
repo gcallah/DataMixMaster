@@ -8,6 +8,7 @@ import flask
 import subscription.stripe_payments as sp
 
 TIER_ABBR = 'tier_abbr'
+USER_EMAIL = 'user_email'
 
 
 def redirect_to_payment_provider(args: dict):
@@ -16,6 +17,6 @@ def redirect_to_payment_provider(args: dict):
     subscription type.
     """
     return flask.redirect(
-        sp.setup_checkout(args.get(TIER_ABBR)),
+        sp.setup_checkout(args.get(USER_EMAIL), args.get(TIER_ABBR)),
         http_client.SEE_OTHER,
     )

@@ -27,17 +27,23 @@ SUBSCR_MODE = 'subscription'
 stripe.api_key = STRIPE_SECRET_KEY
 
 
-def setup_checkout(tier_abbr: str) -> str:
+def setup_checkout(user_email: str, tier_abbr: str) -> str:
     """
     Creates a Stripe session. Returns the url of the session's Stripe checkout
     page.
     """
     try:
         session = _create_stripe_session(tier_abbr)
+        _set_user_session(user_email, session)
         return _get_checkout_page_url(session)
     except Exception as ex:
         # todo: handle exceptions
         raise ex
+
+
+def _set_user_session(user_email: str,
+                      session: stripe.checkout.Session) -> None:
+    return
 
 
 def _create_stripe_session(tier_abbr: str) -> stripe.checkout.Session:
