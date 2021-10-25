@@ -33,7 +33,7 @@ def setup_checkout(user_email: str, tier_abbr: str) -> str:
     page.
     """
     try:
-        session = _create_stripe_session(tier_abbr)
+        session = _create_stripe_session(_get_price(tier_abbr))
         _set_user_session(user_email, session)
         return _get_checkout_page_url(session)
     except Exception as ex:
@@ -46,12 +46,7 @@ def _set_user_session(user_email: str,
     return
 
 
-def _create_stripe_session(tier_abbr: str) -> stripe.checkout.Session:
-    price = ua.get_tier_price_json(tier_abbr)
-    if not price:
-        # todo: handle better for client
-        # probably redirect to customer portal?
-        raise Exception("No price associated with tier.")
+def _create_stripe_session(price: dict) -> stripe.checkout.Session:
     return stripe.checkout.Session.create(
         payment_method_types=[PAYMENT_METHOD],
         line_items=[
@@ -64,6 +59,15 @@ def _create_stripe_session(tier_abbr: str) -> stripe.checkout.Session:
         success_url=SUCCESS_URL,
         cancel_url=CANCEL_URL,
     )
+
+
+def _get_price(tier_abbr: str):
+    price = ua.get_tier_price_json(tier_abbr)
+    if not price:
+        # todo: handle better for client
+        # probably redirect to customer portal?
+        raise Exception("No price associated with tier.")
+    return price
 
 
 def _get_checkout_page_url(session: stripe.checkout.Session):
