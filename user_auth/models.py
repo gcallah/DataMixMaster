@@ -5,7 +5,7 @@ File contains all the models for our User Auth service.
 import typing as typ
 
 from sqlalchemy import (
-    Column, Integer, String, DateTime, select, ForeignKey
+    Column, Integer, String, DateTime, select, ForeignKey, update
 )
 from sqlalchemy.orm import declarative_base, relationship
 
@@ -33,6 +33,16 @@ def get_all_users_json() -> list:
             }
             for res in list(session.execute(select(User)).fetchall())
         ]
+
+
+def update_pay_prov_session_id(email: str, session_id: str):
+    with Session() as session:
+        session.execute(
+            update(User).
+            where(User.email == email).
+            values(pay_prov_session_id=session_id)
+        )
+        session.commit()
 
 
 def get_tier_price_json(tier_abbr: str) -> typ.Optional[dict]:

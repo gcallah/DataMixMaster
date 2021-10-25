@@ -62,3 +62,13 @@ def test_get_tier_price(tables, tier):
 
 def test_get_all_users(tables):
     assert isinstance(get_all_users_json(), list)
+
+
+def test_update_pay_prov_session_id(tables, user):
+    test_session_id = 'test_session_id'
+    assert user.pay_prov_session_id is None
+    mdls.update_pay_prov_session_id(
+        user.email,
+        test_session_id
+    )
+    assert User.get(user.email).pay_prov_session_id == test_session_id
