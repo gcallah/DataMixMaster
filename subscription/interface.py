@@ -1,0 +1,25 @@
+"""
+Contains methods, classes, and constants that may be imported into
+other packages.
+"""
+import http.client as http_client
+import flask
+
+import subscription.stripe_payments as sp
+
+TIER_ABBR = 'tier_abbr'
+USER_EMAIL = 'user_email'
+
+
+def setup_redirect_to_pay_prov(args: dict):
+    """
+    Redirects client to our payment provider's checkout page for their chosen
+    subscription type.
+    """
+    return flask.redirect(
+        sp.setup_checkout(
+            args.get(USER_EMAIL),
+            args.get(TIER_ABBR)
+        ),
+        http_client.SEE_OTHER,
+    )

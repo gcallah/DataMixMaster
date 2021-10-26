@@ -1,4 +1,5 @@
 import pytest
+import user_auth.models as mdls
 import user_auth.tests.helpers as thlp
 
 from sqlalchemy.orm import Session
@@ -40,3 +41,15 @@ def user():
     email = thlp.gen_email()
     signup(email=email, pw=thlp.TEST_PW, fname='first', lname='last')
     return User.get(email)
+
+
+@pytest.fixture(scope='function')
+def tier(session):
+    # todo: do we really have to use the session fixture here?
+    tier_abbr = thlp.gen_tier_abbr()
+    tier = mdls.Tier(abbr=tier_abbr).save()
+    price = mdls.Price().save()
+    tier.price = price
+    session.add(tier)
+    session.commit()
+    return tier

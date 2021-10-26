@@ -4,17 +4,19 @@ This module contains all of our endpoints, and their documentation.
 """
 import os
 from http import HTTPStatus
-import http.client as http_cli
 
 from pathlib import Path
 
-from flask import Flask, render_template, request, make_response, redirect
+from flask import (
+    Flask, render_template, request, make_response, redirect
+)
 from flask_cors import CORS
 from flask_restx import Resource, Api, fields  # , fields
 from werkzeug.routing import Rule
 
 import clients.sfa as sfa
 import user_auth as ua
+import subscription as sb
 
 import common.params as prms
 import common.str_utils as su
@@ -34,8 +36,22 @@ app.config['JSON_SORT_KEYS'] = su.is_true(
     os.getenv('FLASK_JSON_SORT_KEYS', 'False')
 )
 
+
+SWAG_AUTH_TYPE_FIELD = 'type'
+SWAG_AUTH_TYPE = 'apiKey'
+SWAG_AUTH_LOC_FIELD = 'in'
+SWAG_AUTH_LOC = 'in'
+SWAG_AUTH_NM_FIELD = 'name'
+authorizations = {
+    ua.AUTH_KEY: {
+        SWAG_AUTH_TYPE_FIELD: SWAG_AUTH_TYPE,
+        SWAG_AUTH_LOC_FIELD: SWAG_AUTH_LOC,
+        SWAG_AUTH_NM_FIELD: ua.AUTH_KEY
+    }
+}
+
 CORS(app)
-api = Api(app)
+api = Api(app, authorizations=authorizations)
 
 DEF_PORT = 8000
 LOCAL_HOST = '127.0.0.1'
@@ -46,6 +62,11 @@ PROJ_DIR = os.getenv('PROJ_DIR', default='')
 
 REQ_API_FLDS = [ds.NAME, ds.DESCR, ds.DTYPE, ds.STYPE, ds.OUR_HDRS,
                 ds.API_RESP_HDRS, ds.COLS, ds.DATA]
+
+checkout_session_fields = api.model('CheckoutSession', {
+    sb.USER_EMAIL: fields.String,
+    sb.TIER_ABBR: fields.String,
+})
 
 signup_fields = api.model('SignUp', {
     ua.EMAIL: fields.String,
@@ -89,13 +110,20 @@ VALID_ENDPOINTS = [SIGNUP, LOGIN, VALID_KEY, APIS, HOME, ENDPOINTS,
                    HELLO, FETCH_DATA, CATS]
 
 
+def get_req_headers():
+    return dict(request.headers)
+
+
 @api.route(CHECKOUT_SESSION)
 class CheckoutSession(Resource):
     """
     For creating a Stripe checkout session.
     """
+    @api.doc(security=ua.AUTH_KEY)
+    @api.expect(checkout_session_fields)
     def post(self):
-        return http_cli.OK
+        ua.valid_key(get_req_headers())
+        return sb.setup_redirect_to_pay_prov(request.json)
 
 
 @api.route(SIGNUP)
@@ -155,12 +183,13 @@ class ValidKey(Resource):
     """
     Indicates whether the provided auth key is valid.
     """
+    @api.doc(security=ua.AUTH_KEY)
     def get(self):
         """
         If the headers contain a valid key, responds with 200-OK;
         401-unauthorized otherwise.
         """
-        return ua.valid_key(dict(request.headers))
+        return ua.valid_key(get_req_headers())
 
 
 @api.route(f'/{sfa.SFA_DIR}')

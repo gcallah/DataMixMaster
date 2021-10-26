@@ -1,7 +1,13 @@
 
+# Put "# noqa" in front of the import statements. The linter otherwise
+# will complain about unused imports.
+
 from .interface import (  # noqa
     EMAIL, PASSWORD, FIRST_NAME, LAST_NAME, AUTH_KEY, ORG, PW_RESET_TOK,
     USER_ID, NEW_PW, signup, login, valid_key, pw_reset_tok, reset_pw
 )
 
-from .models import get_all_users_json  # noqa
+from .models import (  # noqa
+    get_all_users_json, get_tier_price_json, PAY_PROV_ID,
+    update_pay_prov_session_id
+)

@@ -2,14 +2,21 @@
 """
 File contains all the models for our User Auth service.
 """
-from typing import Optional
+import typing as typ
 
-from sqlalchemy import Column, Integer, String, DateTime, select
-from sqlalchemy.orm import declarative_base
+from sqlalchemy import (
+    Column, Integer, String, DateTime, select, ForeignKey, update
+)
+from sqlalchemy.orm import declarative_base, relationship
 
 from user_auth.db import Session
 
 Base = declarative_base()
+
+
+ID = 'id'
+AMT_CENTS = 'amt_cents'
+PAY_PROV_ID = 'payment_provider_id'
 
 
 def get_all_users_json() -> list:
@@ -28,7 +35,95 @@ def get_all_users_json() -> list:
         ]
 
 
-class User(Base):
+def update_pay_prov_session_id(email: str, session_id: str):
+    with Session() as session:
+        session.execute(
+            update(User).
+            where(User.email == email).
+            values(pay_prov_session_id=session_id)
+        )
+        session.commit()
+
+
+def get_tier_price_json(tier_abbr: str) -> typ.Optional[dict]:
+    """
+    Returns information about the price associated with the Tier.
+    """
+    with Session() as session:
+        stmt = select(Tier).join(
+            Price, Tier.price_id == Price.id
+        ).where(Tier.abbr == tier_abbr)
+        res = session.execute(stmt).fetchone()
+        if not res:
+            # todo: custom exception
+            raise Exception("No tier found.")
+        price = res.Tier.price
+        if not price:
+            # todo: write test
+            return None
+        ret = {
+            ID: price.id,
+            AMT_CENTS: price.amt_cents,
+            PAY_PROV_ID: price.payment_provider_id
+        }
+    return ret
+
+
+class BaseMixin:
+    """
+    Contains methods useful for all of our model classes.
+    """
+    def save(self):
+        """
+        Inserts/Updates User in DB.
+
+        Returns
+        -------
+        user: User
+            The user object.
+        """
+        with Session() as session:
+            session.add(self)
+            session.commit()
+            session.expunge(self)
+        return self
+
+
+class Price(Base, BaseMixin):
+    """
+    Table holding our subscription price information.
+    """
+    __tablename__ = 'price'
+
+    id = Column(Integer, primary_key=True, nullable=False)
+    amt_cents = Column(Integer)
+    payment_provider_id = Column(String)
+
+    tier = relationship("Tier", back_populates="price", uselist=False)
+
+
+DEF_TIER_ABBR = 'def_abbr'
+
+
+class Tier(Base, BaseMixin):
+    """
+    Table of our subscription tiers, privileges, and prices.
+    """
+    __tablename__ = 'tier'
+
+    id = Column(Integer, primary_key=True, nullable=False)
+    price_id = Column(Integer, ForeignKey('price.id'), unique=True)
+    # todo: add unique constraint to abbr col
+    abbr = Column(String,
+                  default=DEF_TIER_ABBR,
+                  server_default=DEF_TIER_ABBR,
+                  nullable=False,
+                  unique=True)
+
+    price = relationship("Price", back_populates="tier")
+
+
+class User(Base, BaseMixin):
     """
     Table of our client users.
     """
@@ -47,6 +142,7 @@ class User(Base):
     pw_reset_tok = Column(String)
     pw_reset_tok_issue_time = Column(DateTime)
     pw_reset_salt = Column(String)
+    pay_prov_session_id = Column(String)
 
     def __repr__(self):
         return f"""
@@ -55,21 +151,6 @@ class User(Base):
                 first_name={self.first_name},
                 last_name={self.last_name})
         """
-
-    def save(self):
-        """
-        Inserts/Updates User in DB.
-
-        Returns
-        -------
-        user: User
-            The user object.
-        """
-        with Session() as session:
-            session.add(self)
-            session.commit()
-            session.expunge(self)
-        return self
 
     def incr_login(self):
         """
@@ -82,9 +163,9 @@ class User(Base):
 
     @classmethod
     def get(cls,
-            email: Optional[str] = None,
-            key: Optional[str] = None,
-            user_id: Optional[int] = None):
+            email: typ.Optional[str] = None,
+            key: typ.Optional[str] = None,
+            user_id: typ.Optional[int] = None):
         """
         Gets a user by email. Returns it outside of a SQLAlchemy session.
         """
@@ -101,9 +182,9 @@ class User(Base):
     @classmethod
     def _get_select_stmt(
             cls,
-            email: Optional[str],
-            key: Optional[str],
-            user_id: Optional[int]
+            email: typ.Optional[str],
+            key: typ.Optional[str],
+            user_id: typ.Optional[int]
     ):
         if email:
             return cls._select_by_email_stmt(email)
