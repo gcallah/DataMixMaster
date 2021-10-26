@@ -34,8 +34,22 @@ app.config['JSON_SORT_KEYS'] = su.is_true(
     os.getenv('FLASK_JSON_SORT_KEYS', 'False')
 )
 
+
+SWAG_AUTH_TYPE_FIELD = 'type'
+SWAG_AUTH_TYPE = 'apiKey'
+SWAG_AUTH_LOC_FIELD = 'in'
+SWAG_AUTH_LOC = 'in'
+SWAG_AUTH_NM_FIELD = 'name'
+authorizations = {
+    ua.AUTH_KEY: {
+        SWAG_AUTH_TYPE_FIELD: SWAG_AUTH_TYPE,
+        SWAG_AUTH_LOC_FIELD: SWAG_AUTH_LOC,
+        SWAG_AUTH_NM_FIELD: ua.AUTH_KEY
+    }
+}
+
 CORS(app)
-api = Api(app)
+api = Api(app, authorizations=authorizations)
 
 DEF_PORT = 8000
 LOCAL_HOST = '127.0.0.1'
@@ -161,6 +175,7 @@ class ValidKey(Resource):
     """
     Indicates whether the provided auth key is valid.
     """
+    @api.doc(security=ua.AUTH_KEY)
     def get(self):
         """
         If the headers contain a valid key, responds with 200-OK;
