@@ -43,7 +43,7 @@ def setup_checkout(user_email: str, tier_abbr: str) -> str:
 
 def _set_user_session(user_email: str,
                       session: stripe.checkout.Session) -> None:
-    return
+    return ua.update_pay_prov_session_id(user_email, session.id)
 
 
 def _create_stripe_session(price: dict) -> stripe.checkout.Session:

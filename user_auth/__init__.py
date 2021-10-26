@@ -8,5 +8,6 @@ from .interface import (  # noqa
 )
 
 from .models import (  # noqa
-    get_all_users_json, get_tier_price_json, PAY_PROV_ID
+    get_all_users_json, get_tier_price_json, PAY_PROV_ID,
+    update_pay_prov_session_id
 )
