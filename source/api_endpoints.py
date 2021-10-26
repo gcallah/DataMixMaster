@@ -11,7 +11,8 @@ from flask import (
     Flask, render_template, request, make_response, redirect
 )
 from flask_cors import CORS
-from flask_restx import Resource, Api, fields  # , fields
+import flask_restx as frx
+from flask_restx import Resource, Api, fields
 from werkzeug.routing import Rule
 
 import clients.sfa as sfa
@@ -104,6 +105,7 @@ FETCH_DATA = '/fetch_data'
 HOME = '/Home'
 HELLO = '/hello'
 CHECKOUT_SESSION = '/create_checkout_session'
+PAY_PROV_WEBHOOK = '/pay_prov_webhook'
 
 # The following is for our tests:
 VALID_ENDPOINTS = [SIGNUP, LOGIN, VALID_KEY, APIS, HOME, ENDPOINTS,
@@ -112,6 +114,15 @@ VALID_ENDPOINTS = [SIGNUP, LOGIN, VALID_KEY, APIS, HOME, ENDPOINTS,
 
 def get_req_headers():
     return dict(request.headers)
+
+
+@api.route(PAY_PROV_WEBHOOK)
+class PayProvWebhook(frx.Resource):
+    """
+    Webhook for our payment provider's use.
+    """
+    def post(self):
+        return sb.pay_prov_webhook(request.json)
 
 
 @api.route(CHECKOUT_SESSION)

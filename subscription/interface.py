@@ -23,3 +23,8 @@ def setup_redirect_to_pay_prov(args: dict):
         ),
         http_client.SEE_OTHER,
     )
+
+
+def pay_prov_webhook(args: dict):
+    sp.process_webhook(args)
+    return http_client.OK

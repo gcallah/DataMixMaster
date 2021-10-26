@@ -75,3 +75,24 @@ def _get_checkout_page_url(session: stripe.checkout.Session):
     Get and return the checkout session's url.
     """
     return session.url
+
+
+EVENT_TYPE_FIELD = 'type'
+PAY_SUC_TYPE = 'checkout.session.completed'
+
+
+def handle_payment_success(event: dict):
+    print(f'in handle payment success: {event}')
+    return event
+
+
+ETYPE_HANDLERS = {
+    PAY_SUC_TYPE: handle_payment_success
+}
+
+
+def process_webhook(event: dict):
+    etype = event[EVENT_TYPE_FIELD]
+    if etype not in ETYPE_HANDLERS:
+        raise Exception("Event type not handled.")
+    ETYPE_HANDLERS[etype](event)
