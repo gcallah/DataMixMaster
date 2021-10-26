@@ -7,7 +7,9 @@ from http import HTTPStatus
 
 from pathlib import Path
 
-from flask import Flask, render_template, request, make_response, redirect
+from flask import (
+    Flask, render_template, request, make_response, redirect
+)
 from flask_cors import CORS
 from flask_restx import Resource, Api, fields  # , fields
 from werkzeug.routing import Rule
@@ -108,13 +110,19 @@ VALID_ENDPOINTS = [SIGNUP, LOGIN, VALID_KEY, APIS, HOME, ENDPOINTS,
                    HELLO, FETCH_DATA, CATS]
 
 
+def get_req_headers():
+    return dict(request.headers)
+
+
 @api.route(CHECKOUT_SESSION)
 class CheckoutSession(Resource):
     """
     For creating a Stripe checkout session.
     """
+    @api.doc(security=ua.AUTH_KEY)
     @api.expect(checkout_session_fields)
     def post(self):
+        ua.valid_key(get_req_headers())
         return sb.setup_redirect_to_pay_prov(request.json)
 
 
@@ -181,7 +189,7 @@ class ValidKey(Resource):
         If the headers contain a valid key, responds with 200-OK;
         401-unauthorized otherwise.
         """
-        return ua.valid_key(dict(request.headers))
+        return ua.valid_key(get_req_headers())
 
 
 @api.route(f'/{sfa.SFA_DIR}')
