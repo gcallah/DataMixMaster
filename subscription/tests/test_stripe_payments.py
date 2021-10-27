@@ -1,8 +1,7 @@
 """
-
+For testing the stripe payments module.
 """
 
-import contextlib
 import unittest.mock as mock
 
 import subscription.stripe_payments as sp
@@ -25,8 +24,7 @@ MOCK_PRICE = {
     ),
 )
 @mock.patch(
-    'user_auth.set_pay_prov_sid',
-    return_value=''
+    'user_auth.set_pay_prov_sid'
 )
 @mock.patch(
     'user_auth.get_tier_price_json',

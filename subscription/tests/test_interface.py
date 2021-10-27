@@ -1,3 +1,6 @@
+"""
+Tests the subscription package interface.
+"""
 
 import http.client as http_client
 import pytest
