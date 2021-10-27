@@ -27,38 +27,45 @@ SUBSCR_MODE = 'subscription'
 stripe.api_key = STRIPE_SECRET_KEY
 
 
+class _CheckoutSession:
+    """
+    Contains information useful for checkout sessions.
+    """
+
+    def __init__(self, price: dict):
+        session = stripe.checkout.Session.create(
+            payment_method_types=[PAYMENT_METHOD],
+            line_items=[
+                {
+                    PRICE_FIELD: price[ua.PAY_PROV_ID],
+                    QUANTITY_FIELD: CHECKOUT_QUANTITY,
+                }
+            ],
+            mode=SUBSCR_MODE,
+            success_url=SUCCESS_URL,
+            cancel_url=CANCEL_URL,
+        )
+        self.session_id: str = session.id
+        self.checkout_url: str = session.url
+
+
 def setup_checkout(user_email: str, tier_abbr: str) -> str:
     """
     Creates a Stripe session. Returns the url of the session's Stripe checkout
     page.
     """
     try:
-        session = _create_stripe_session(_get_price(tier_abbr))
-        _set_user_session(user_email, session)
-        return _get_checkout_page_url(session)
+        cs = _CheckoutSession(_get_price(tier_abbr))
+        _set_user_session(user_email, cs.session_id)
+        return cs.checkout_url
     except Exception as ex:
         # todo: handle exceptions
         raise ex
 
 
 def _set_user_session(user_email: str,
-                      session: stripe.checkout.Session) -> None:
-    return ua.update_pay_prov_session_id(user_email, session.id)
-
-
-def _create_stripe_session(price: dict) -> stripe.checkout.Session:
-    return stripe.checkout.Session.create(
-        payment_method_types=[PAYMENT_METHOD],
-        line_items=[
-            {
-                PRICE_FIELD: price[ua.PAY_PROV_ID],
-                QUANTITY_FIELD: CHECKOUT_QUANTITY,
-            }
-        ],
-        mode=SUBSCR_MODE,
-        success_url=SUCCESS_URL,
-        cancel_url=CANCEL_URL,
-    )
+                      session_id: str) -> None:
+    return ua.update_pay_prov_session_id(user_email, session_id)
 
 
 def _get_price(tier_abbr: str):
