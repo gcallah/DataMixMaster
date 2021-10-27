@@ -44,3 +44,16 @@ def test_setup_checkout_set_user_session_id(
         TEST_EMAIL,
         TEST_SESSION_ID
     )
+
+
+@mock.patch('user_auth.clear_pay_prov_sid')
+def test_checkout_success_webhook(clear_pay_prov_sid):
+    """
+    Test that we activate the user's subscription and clear the user's session
+    id.
+    """
+    event = sp.get_test_checkout_success_event()
+    sp.process_webhook(event)
+    clear_pay_prov_sid.assert_called_once_with(
+        event[sp.EDATA_FIELD][sp.EOBJ_FIELD][sp.PAY_PROV_SID]
+    )

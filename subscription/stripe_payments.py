@@ -4,8 +4,12 @@ This module serves as our interface to Stripe.
 
 import stripe
 import os
+import copy
+import random
+import string
 
 import user_auth as ua
+import common.log as lg
 
 # safe to put the public key in code; solely used to identify us with Stripe
 _STRIPE_TEST_PUB_KEY = 'pk_test_51Jcxu6Lvefq2QYR0eUOFI0XvMa3DbcT1KVTP7A4J7HOFnEAzGybUanl0Bh1ucm2u9yc9ChXAtYYV9vuhXahS6se000GcAfLIkn'  # noqa
@@ -84,17 +88,34 @@ def _get_checkout_page_url(session: stripe.checkout.Session):
     return session.url
 
 
-EVENT_TYPE_FIELD = 'type'
-CHECK_COMP_TYPE = 'checkout.session.completed'
-CHECK_EXP_TYPE = 'checkout.session.expired'
+# Stripe Event Processing Constants
+PAY_PROV_SID = 'id'
+ETYPE_FIELD = 'type'
+EDATA_FIELD = 'data'
+EOBJ_FIELD = 'object'
+CHECK_SESSION_PREF = 'checkout.session'
+CHECK_COMP_TYPE = f'{CHECK_SESSION_PREF}.completed'
+CHECK_EXP_TYPE = f'{CHECK_SESSION_PREF}.expired'
+
+
+def _get_check_sid(event):
+    assert _is_check_session_event(event)
+    return event[EDATA_FIELD][EOBJ_FIELD][PAY_PROV_SID]
+
+
+def _is_check_session_event(event) -> bool:
+    return event[ETYPE_FIELD].startswith(CHECK_SESSION_PREF)
 
 
 def _handle_check_comp(event: dict):
-    print(f'in handle check comp: {event=}')
+    lg.log_info(f'in handle check comp: {event=}')
+    # ua.activate_subscription(event.get(PAY_PROV_SID))
+    ua.clear_pay_prov_sid(_get_check_sid(event))
 
 
 def _handle_check_exp(event: dict):
-    print(f'in handle check exp: {event=}')
+    lg.log_info(f'in handle check exp: {event=}')
+    ua.clear_pay_prov_sid(_get_check_sid(event))
 
 
 ETYPE_HANDLERS = {
@@ -104,7 +125,32 @@ ETYPE_HANDLERS = {
 
 
 def process_webhook(event: dict):
-    etype = event[EVENT_TYPE_FIELD]
+    etype = event[ETYPE_FIELD]
     if etype not in ETYPE_HANDLERS:
         raise Exception(f"Event type {etype} not handled.")
     ETYPE_HANDLERS[etype](event)
+
+
+# Test Helpers
+
+_TEST_SUCCESS_EVENT = {
+    ETYPE_FIELD: CHECK_COMP_TYPE,
+    EDATA_FIELD: {
+        EOBJ_FIELD: {
+            PAY_PROV_SID: 'temp_sid (should be replaced for test)'
+        }
+    }
+}
+_RAND_STR_LENGTH = 6
+
+
+def get_test_checkout_success_event():
+    event = copy.deepcopy(_TEST_SUCCESS_EVENT)
+    event[EDATA_FIELD][EOBJ_FIELD][PAY_PROV_SID] = _gen_rand_str()
+    return event
+
+
+def _gen_rand_str():
+    return ''.join(
+        [random.choice(string.ascii_letters) for i in range(_RAND_STR_LENGTH)]
+    )
