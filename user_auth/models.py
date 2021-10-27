@@ -48,6 +48,19 @@ def set_pay_prov_sid(email: str, session_id: str):
         session.commit()
 
 
+def clear_pay_prov_sid(sid: str):
+    """
+    Nulls-out a user's session id.
+    """
+    with Session() as session:
+        session.execute(
+            update(User).
+            where(User.pay_prov_session_id == sid).
+            values(pay_prov_session_id=None)
+        )
+        session.commit()
+
+
 def get_tier_price_json(tier_abbr: str) -> typ.Optional[dict]:
     """
     Returns information about the price associated with the Tier.

@@ -91,12 +91,10 @@ CHECK_EXP_TYPE = 'checkout.session.expired'
 
 def _handle_check_comp(event: dict):
     print(f'in handle check comp: {event=}')
-    return event
 
 
 def _handle_check_exp(event: dict):
     print(f'in handle check exp: {event=}')
-    return event
 
 
 ETYPE_HANDLERS = {

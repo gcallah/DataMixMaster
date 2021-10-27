@@ -64,7 +64,10 @@ def test_get_all_users(tables):
     assert isinstance(get_all_users_json(), list)
 
 
-def test_update_pay_prov_session_id(tables, user):
+def test_set_pay_prov_sid(tables, user):
+    """
+    Test that we can set a user's payment provider session id.
+    """
     test_session_id = 'test_session_id'
     assert user.pay_prov_session_id is None
     mdls.set_pay_prov_sid(
@@ -72,3 +75,20 @@ def test_update_pay_prov_session_id(tables, user):
         test_session_id
     )
     assert User.get(user.email).pay_prov_session_id == test_session_id
+
+
+def test_clear_pay_prov_sid(tables, user):
+    """
+    Test that we can clear a user's payment provider session id.
+    """
+    test_session_id = 'test_session_id'
+    mdls.set_pay_prov_sid(
+        user.email,
+        test_session_id
+    )
+    user = User.get(user.email)
+    assert user.pay_prov_session_id is not None
+    mdls.clear_pay_prov_sid(
+        test_session_id
+    )
+    assert User.get(user.email).pay_prov_session_id is None
