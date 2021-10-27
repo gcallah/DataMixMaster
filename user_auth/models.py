@@ -119,6 +119,7 @@ class Price(Base, BaseMixin):
 
 
 DEF_TIER_ABBR = 'def_abbr'
+DEF_TIER_NM = 'default tier name'
 
 
 class Tier(Base, BaseMixin):
@@ -129,13 +130,17 @@ class Tier(Base, BaseMixin):
 
     id = Column(Integer, primary_key=True, nullable=False)
     price_id = Column(Integer, ForeignKey('price.id'), unique=True)
-    # todo: add unique constraint to abbr col
+    # todo: remove abbr column
     abbr = Column(String,
                   default=DEF_TIER_ABBR,
                   server_default=DEF_TIER_ABBR,
                   nullable=False,
                   unique=True)
-
+    name = Column(String,
+                  default=DEF_TIER_NM,
+                  server_default=DEF_TIER_NM,
+                  nullable=False,
+                  unique=True)
     price = relationship("Price", back_populates="tier")
 
 
