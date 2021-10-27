@@ -9,8 +9,6 @@ from alembic import op
 from alembic.operations.ops import CreateUniqueConstraintOp, DropConstraintOp
 import sqlalchemy as sa
 
-import user_auth.models as mdls
-
 
 # revision identifiers, used by Alembic.
 revision = '9311e45b609b'
@@ -30,7 +28,7 @@ def upgrade():
             sa.Column(
                 COL_NM,
                 sa.String(),
-                server_default=mdls.DEF_TIER_NM,
+                server_default='default tier name',
                 nullable=False
             )
         )

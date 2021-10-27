@@ -57,7 +57,7 @@ def test_user_save(tables):
 
 
 def test_get_tier_price(tables, tier):
-    assert isinstance(mdls.get_tier_price_json(tier.abbr), dict)
+    assert isinstance(mdls.get_tier_price_json(tier.id), dict)
 
 
 def test_get_all_users(tables):

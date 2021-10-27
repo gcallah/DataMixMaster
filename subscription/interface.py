@@ -7,7 +7,7 @@ import flask
 
 import subscription.stripe_payments as sp
 
-TIER_ABBR = 'tier_abbr'
+TIER_ID = 'tier_id'
 USER_EMAIL = 'user_email'
 
 
@@ -19,7 +19,7 @@ def setup_redirect_to_pay_prov(args: dict):
     return flask.redirect(
         sp.setup_checkout(
             args.get(USER_EMAIL),
-            args.get(TIER_ABBR)
+            args.get(TIER_ID)
         ),
         http_client.SEE_OTHER,
     )

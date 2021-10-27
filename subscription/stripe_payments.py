@@ -53,13 +53,13 @@ class _CheckoutSession:
         self.checkout_url: str = session.url
 
 
-def setup_checkout(user_email: str, tier_abbr: str) -> str:
+def setup_checkout(user_email: str, tier_id: int) -> str:
     """
     Creates a Stripe session. Returns the url of the session's Stripe checkout
     page.
     """
     try:
-        cs = _CheckoutSession(_get_price(tier_abbr))
+        cs = _CheckoutSession(_get_price(tier_id))
         _set_user_session(user_email, cs.session_id)
         return cs.checkout_url
     except Exception as ex:
@@ -72,8 +72,8 @@ def _set_user_session(user_email: str,
     return ua.set_pay_prov_sid(user_email, session_id)
 
 
-def _get_price(tier_abbr: str):
-    price = ua.get_tier_price_json(tier_abbr)
+def _get_price(tier_id: int):
+    price = ua.get_tier_price_json(tier_id)
     if not price:
         # todo: handle better for client
         # probably redirect to customer portal?

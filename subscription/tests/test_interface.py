@@ -16,7 +16,7 @@ def test_setup_redirect_to_pay_prov():
     ret = iface.setup_redirect_to_pay_prov(
         {
             iface.USER_EMAIL: 'test@test.com',
-            iface.TIER_ABBR: 'abbr',
+            iface.TIER_ID: 'abbr',
         }
     )
     assert ret.code == http_client.SEE_OTHER

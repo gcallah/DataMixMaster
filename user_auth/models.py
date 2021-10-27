@@ -61,14 +61,14 @@ def clear_pay_prov_sid(sid: str):
         session.commit()
 
 
-def get_tier_price_json(tier_abbr: str) -> typ.Optional[dict]:
+def get_tier_price_json(tier_id: int) -> typ.Optional[dict]:
     """
     Returns information about the price associated with the Tier.
     """
     with Session() as session:
         stmt = select(Tier).join(
             Price, Tier.price_id == Price.id
-        ).where(Tier.abbr == tier_abbr)
+        ).where(Tier.id == tier_id)
         res = session.execute(stmt).fetchone()
         if not res:
             # todo: custom exception
@@ -130,12 +130,6 @@ class Tier(Base, BaseMixin):
 
     id = Column(Integer, primary_key=True, nullable=False)
     price_id = Column(Integer, ForeignKey('price.id'), unique=True)
-    # todo: remove abbr column
-    abbr = Column(String,
-                  default=DEF_TIER_ABBR,
-                  server_default=DEF_TIER_ABBR,
-                  nullable=False,
-                  unique=True)
     name = Column(String,
                   default=DEF_TIER_NM,
                   server_default=DEF_TIER_NM,
