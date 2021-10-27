@@ -67,7 +67,7 @@ def test_get_all_users(tables):
 def test_update_pay_prov_session_id(tables, user):
     test_session_id = 'test_session_id'
     assert user.pay_prov_session_id is None
-    mdls.update_pay_prov_session_id(
+    mdls.set_pay_prov_sid(
         user.email,
         test_session_id
     )

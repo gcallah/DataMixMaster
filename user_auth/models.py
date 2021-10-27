@@ -35,7 +35,10 @@ def get_all_users_json() -> list:
         ]
 
 
-def update_pay_prov_session_id(email: str, session_id: str):
+def set_pay_prov_sid(email: str, session_id: str):
+    """
+    Updates a user's session id.
+    """
     with Session() as session:
         session.execute(
             update(User).

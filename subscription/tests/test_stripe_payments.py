@@ -25,7 +25,7 @@ MOCK_PRICE = {
     ),
 )
 @mock.patch(
-    'user_auth.update_pay_prov_session_id',
+    'user_auth.set_pay_prov_sid',
     return_value=''
 )
 @mock.patch(
@@ -34,7 +34,7 @@ MOCK_PRICE = {
 )
 def test_setup_checkout_set_user_session_id(
         get_tier_price_json,
-        update_pay_prov_session_id,
+        set_pay_prov_sid,
         checkout_session
 ):
     """
@@ -42,7 +42,7 @@ def test_setup_checkout_set_user_session_id(
     to save that session to the user database.
     """
     sp.setup_checkout(TEST_EMAIL, TEST_TIER_ABBR)
-    update_pay_prov_session_id.assert_called_once_with(
+    set_pay_prov_sid.assert_called_once_with(
         TEST_EMAIL,
         TEST_SESSION_ID
     )

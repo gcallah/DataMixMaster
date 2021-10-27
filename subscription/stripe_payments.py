@@ -65,7 +65,7 @@ def setup_checkout(user_email: str, tier_abbr: str) -> str:
 
 def _set_user_session(user_email: str,
                       session_id: str) -> None:
-    return ua.update_pay_prov_session_id(user_email, session_id)
+    return ua.set_pay_prov_sid(user_email, session_id)
 
 
 def _get_price(tier_abbr: str):
