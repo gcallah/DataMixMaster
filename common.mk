@@ -17,6 +17,7 @@ export MD_DIR = $(PROJ_DIR)/md
 export DATA_DIR = $(PROJ_DIR)/data
 export API_DATA = $(DATA_DIR)/APIs.json
 export CSS_DIR = $(PROJ_DIR)/static/css
+export SUBSCRIPTION_DIR = $(PROJ_DIR)/subscription
 export PANDOC = pandoc
 export HEROKU_APP = kou-kou-api
 export PYLINT = flake8
