@@ -1,5 +1,7 @@
 """
 This module serves as our interface to Stripe.
+
+todo: rename module to "payment_provider"
 """
 
 import stripe
