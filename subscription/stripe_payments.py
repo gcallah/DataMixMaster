@@ -120,7 +120,7 @@ def _handle_check_exp(event: dict):
     ua.clear_pay_prov_sid(_get_check_sid(event))
 
 
-ETYPE_HANDLERS = {
+_ETYPE_HANDLERS = {
     CHECK_COMP_TYPE: _handle_check_comp,
     CHECK_EXP_TYPE: _handle_check_exp
 }
@@ -128,9 +128,9 @@ ETYPE_HANDLERS = {
 
 def process_webhook(event: dict):
     etype = event[ETYPE_FIELD]
-    if etype not in ETYPE_HANDLERS:
+    if etype not in _ETYPE_HANDLERS:
         raise Exception(f"Event type {etype} not handled.")
-    ETYPE_HANDLERS[etype](event)
+    _ETYPE_HANDLERS[etype](event)
 
 
 # Test Helpers

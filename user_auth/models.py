@@ -48,6 +48,19 @@ def set_pay_prov_sid(email: str, session_id: str):
         session.commit()
 
 
+def set_user_pay_prov_id(sid: str, user_pay_prov_id: str):
+    """
+    Identifies a user by his session id and sets his payment provider id.
+    """
+    with Session() as session:
+        session.execute(
+            update(User).
+            where(User.pay_prov_session_id == sid).
+            values(pay_prov_id=user_pay_prov_id)
+        )
+        session.commit()
+
+
 def clear_pay_prov_sid(sid: str):
     """
     Nulls-out a user's session id.
@@ -159,7 +172,7 @@ class User(Base, BaseMixin):
     pw_reset_tok_issue_time = Column(DateTime)
     pw_reset_salt = Column(String)
     pay_prov_session_id = Column(String)
-    pay_prov_id = Column(String)
+    pay_prov_id = Column(String)  # todo: make unique?
 
     def __repr__(self):
         return f"""

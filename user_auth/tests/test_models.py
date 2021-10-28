@@ -77,18 +77,26 @@ def test_set_pay_prov_sid(tables, user):
     assert User.get(user.email).pay_prov_session_id == test_session_id
 
 
-def test_clear_pay_prov_sid(tables, user):
+def test_clear_pay_prov_sid(tables, user_w_sid):
     """
     Test that we can clear a user's payment provider session id.
     """
-    test_session_id = 'test_session_id'
-    mdls.set_pay_prov_sid(
-        user.email,
-        test_session_id
-    )
-    user = User.get(user.email)
-    assert user.pay_prov_session_id is not None
+    assert user_w_sid.pay_prov_session_id is not None
     mdls.clear_pay_prov_sid(
-        test_session_id
+        user_w_sid.pay_prov_session_id
     )
-    assert User.get(user.email).pay_prov_session_id is None
+    assert User.get(user_w_sid.email).pay_prov_session_id is None
+
+
+def test_set_user_pay_prov_id(tables, user_w_sid):
+    """
+    Test that we can set a user's payment provider id.
+    """
+    assert user_w_sid.pay_prov_session_id is not None
+    assert user_w_sid.pay_prov_id is None
+    test_pay_prov_id = 'test_customer_id'
+    mdls.set_user_pay_prov_id(
+        user_w_sid.pay_prov_session_id,
+        test_pay_prov_id
+    )
+    assert User.get(user_w_sid.email).pay_prov_id == test_pay_prov_id

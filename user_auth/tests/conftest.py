@@ -44,6 +44,19 @@ def user():
 
 
 @pytest.fixture(scope='function')
+def user_w_sid(user):
+    """
+    User with a payment provider session id.
+    """
+    test_sid = thlp.gen_pay_prov_sid()
+    mdls.set_pay_prov_sid(
+        user.email,
+        test_sid
+    )
+    return User.get(user.email)
+
+
+@pytest.fixture(scope='function')
 def tier(session):
     # todo: do we really have to use the session fixture here?
     tier = mdls.Tier().save()
