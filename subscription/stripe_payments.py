@@ -94,9 +94,13 @@ CUST_ID_FIELD = 'customer'
 ETYPE_FIELD = 'type'
 EDATA_FIELD = 'data'
 EOBJ_FIELD = 'object'
+ITEMS_FLD = 'items'
+PRICE_FLD = 'price'
+PROD_FLD = 'product'
 CHECK_SESSION_PREF = 'checkout.session'
 CHECK_COMP_TYPE = f'{CHECK_SESSION_PREF}.completed'
 CHECK_EXP_TYPE = f'{CHECK_SESSION_PREF}.expired'
+SUB_CREATE_TYPE = 'customer.subscription.created'
 
 
 def _get_check_sid(event):
@@ -111,11 +115,27 @@ def _get_cust_id(event):
     return event[EDATA_FIELD][EOBJ_FIELD][CUST_ID_FIELD]
 
 
+def _get_product_id(event: dict):
+    items: list = event[EDATA_FIELD][EOBJ_FIELD][ITEMS_FLD]
+    if len(items) == 0:
+        # todo: custom werkzurg exception; improve message
+        lg.log_error("No items!")
+        raise Exception("No items!")
+    if len(items) > 1:
+        # todo: custom werkzurg exception; improve message
+        lg.log_error("Too many items!")
+        raise Exception("Too many items!")
+    return items[0][PRICE_FLD][PROD_FLD]
+
+
 def _is_check_session_event(event) -> bool:
     return event[ETYPE_FIELD].startswith(CHECK_SESSION_PREF)
 
 
 def _handle_check_comp(event: dict):
+    """
+    Handles checkout complete event.
+    """
     lg.log_info(f'in handle check comp: {event=}')
     ua.set_user_pay_prov_id(
         sid=_get_check_sid(event),
@@ -125,13 +145,25 @@ def _handle_check_comp(event: dict):
 
 
 def _handle_check_exp(event: dict):
+    """
+    Handles checkout expiration event.
+    """
     lg.log_info(f'in handle check exp: {event=}')
     ua.clear_pay_prov_sid(_get_check_sid(event))
 
 
+def _handle_sub_create(event: dict):
+    """
+    Handles a subscription creation event.
+    """
+    tier = ua.get_tier_by_ppid(_get_product_id(event))  # noqa
+    # ua.set_user_tier(tier[ID])
+
+
 _ETYPE_HANDLERS = {
     CHECK_COMP_TYPE: _handle_check_comp,
-    CHECK_EXP_TYPE: _handle_check_exp
+    CHECK_EXP_TYPE: _handle_check_exp,
+    SUB_CREATE_TYPE: _handle_sub_create,
 }
 
 

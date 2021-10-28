@@ -9,5 +9,6 @@ from .interface import (  # noqa
 
 from .models import (  # noqa
     get_all_users_json, get_tier_price_json, PAY_PROV_ID,
-    set_pay_prov_sid, clear_pay_prov_sid, set_user_pay_prov_id
+    set_pay_prov_sid, clear_pay_prov_sid, set_user_pay_prov_id,
+    get_tier_by_ppid
 )
