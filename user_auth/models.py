@@ -135,6 +135,7 @@ class Tier(Base, BaseMixin):
                   server_default=DEF_TIER_NM,
                   nullable=False,
                   unique=True)
+    pay_prov_id = Column(String)
     price = relationship("Price", back_populates="tier")
 
 
