@@ -17,6 +17,7 @@ Base = declarative_base()
 ID = 'id'
 AMT_CENTS = 'amt_cents'
 PAY_PROV_ID = 'payment_provider_id'
+NAME = 'name'
 
 
 def get_all_users_json() -> list:
@@ -98,24 +99,48 @@ def get_tier_price_json(tier_id: int) -> typ.Optional[dict]:
     return ret
 
 
+def get_tier_by_ppid(ppid: str):
+    """
+    Get a tier by its payment provider id.
+    """
+    with Session() as session:
+        res = session.execute(
+            select(Tier).where(Tier.pay_prov_id == ppid)
+        ).fetchone()
+        if not res or not res.Tier:
+            # todo: custom exception
+            raise Exception("No tier found.")
+        ret = {
+            ID: res.Tier.id,
+            NAME: res.Tier.name,
+        }
+    return ret
+
+
 class BaseMixin:
     """
     Contains methods useful for all of our model classes.
     """
     def save(self):
         """
-        Inserts/Updates User in DB.
-
-        Returns
-        -------
-        user: User
-            The user object.
+        Inserts/Updates ORM object into the DB.
         """
         with Session() as session:
             session.add(self)
             session.commit()
             session.expunge(self)
         return self
+
+    @classmethod
+    def get(cls, id_):
+        """
+        Loads an ORM object from the DB.
+        """
+        with Session() as session:
+            res = session.execute(
+                select(cls).where(cls.id == id_)
+            ).fetchone()
+        return getattr(res, cls.__name__)
 
 
 class Price(Base, BaseMixin):

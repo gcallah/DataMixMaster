@@ -57,11 +57,22 @@ def user_w_sid(user):
 
 
 @pytest.fixture(scope='function')
-def tier(session):
-    # todo: do we really have to use the session fixture here?
-    tier = mdls.Tier().save()
+def tier():
+    tier = mdls.Tier(name=thlp.gen_rand_str()).save()
     price = mdls.Price().save()
-    tier.price = price
-    session.add(tier)
-    session.commit()
-    return tier
+    with mdls.Session() as session:
+        tier.price = price
+        session.add(tier)
+        session.commit()
+        tier_id = tier.id
+    return mdls.Tier.get(tier_id)
+
+
+@pytest.fixture(scope='function')
+def tier_w_ppid(tier):
+    tier_id = tier.id
+    with mdls.Session() as session:
+        tier.pay_prov_id = thlp.gen_rand_str()
+        session.add(tier)
+        session.commit()
+    return mdls.Tier.get(tier_id)

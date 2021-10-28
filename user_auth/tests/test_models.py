@@ -100,3 +100,9 @@ def test_set_user_pay_prov_id(tables, user_w_sid):
         test_pay_prov_id
     )
     assert User.get(user_w_sid.email).pay_prov_id == test_pay_prov_id
+
+
+def test_get_tier_by_ppid(tables, tier_w_ppid):
+    ret = mdls.get_tier_by_ppid(tier_w_ppid.pay_prov_id)
+    assert mdls.ID in ret
+    assert mdls.NAME in ret
