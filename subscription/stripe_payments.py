@@ -7,8 +7,6 @@ todo: rename module to "payment_provider"
 import stripe
 import os
 import copy
-import random
-import string
 
 import user_auth as ua
 import common.log as lg
@@ -92,6 +90,7 @@ def _get_checkout_page_url(session: stripe.checkout.Session):
 
 # Stripe Event Processing Constants
 PAY_PROV_SID = 'id'
+CUST_ID_FIELD = 'customer'
 ETYPE_FIELD = 'type'
 EDATA_FIELD = 'data'
 EOBJ_FIELD = 'object'
@@ -105,13 +104,23 @@ def _get_check_sid(event):
     return event[EDATA_FIELD][EOBJ_FIELD][PAY_PROV_SID]
 
 
+def _get_cust_id(event):
+    """
+    Gets the payment provider's customer id.
+    """
+    return event[EDATA_FIELD][EOBJ_FIELD][CUST_ID_FIELD]
+
+
 def _is_check_session_event(event) -> bool:
     return event[ETYPE_FIELD].startswith(CHECK_SESSION_PREF)
 
 
 def _handle_check_comp(event: dict):
     lg.log_info(f'in handle check comp: {event=}')
-    # ua.activate_subscription(event.get(PAY_PROV_SID))
+    ua.set_user_pay_prov_id(
+        sid=_get_check_sid(event),
+        user_pay_prov_id=_get_cust_id(event)
+    )
     ua.clear_pay_prov_sid(_get_check_sid(event))
 
 
@@ -135,6 +144,8 @@ def process_webhook(event: dict):
 
 # Test Helpers
 
+TEST_SESSION_ID = 'test_session_id'
+TEST_CUST_ID = 'test_cust_id'
 _TEST_SUCCESS_EVENT = {
     ETYPE_FIELD: CHECK_COMP_TYPE,
     EDATA_FIELD: {
@@ -148,11 +159,6 @@ _RAND_STR_LENGTH = 6
 
 def get_test_checkout_success_event():
     event = copy.deepcopy(_TEST_SUCCESS_EVENT)
-    event[EDATA_FIELD][EOBJ_FIELD][PAY_PROV_SID] = _gen_rand_str()
+    event[EDATA_FIELD][EOBJ_FIELD][PAY_PROV_SID] = TEST_SESSION_ID
+    event[EDATA_FIELD][EOBJ_FIELD][CUST_ID_FIELD] = TEST_CUST_ID
     return event
-
-
-def _gen_rand_str():
-    return ''.join(
-        [random.choice(string.ascii_letters) for i in range(_RAND_STR_LENGTH)]
-    )
