@@ -106,3 +106,9 @@ def test_get_tier_by_ppid(tables, tier_w_ppid):
     ret = mdls.get_tier_by_ppid(tier_w_ppid.pay_prov_id)
     assert mdls.ID in ret
     assert mdls.NAME in ret
+
+
+def test_set_user_tier(tables, tier, user_w_ppid):
+    assert User.get(user_w_ppid.email).tier_id != tier.id
+    mdls.set_user_tier(user_w_ppid.pay_prov_id, tier.id)
+    assert User.get(user_w_ppid.email).tier_id == tier.id

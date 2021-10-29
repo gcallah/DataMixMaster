@@ -48,12 +48,25 @@ def user_w_sid(user):
     """
     User with a payment provider session id.
     """
-    test_sid = thlp.gen_pay_prov_sid()
-    mdls.set_pay_prov_sid(
-        user.email,
-        test_sid
-    )
-    return User.get(user.email)
+    with mdls.Session() as session:
+        user.pay_prov_session_id = thlp.gen_rand_str()
+        session.add(user)
+        session.commit()
+        user_email = user.email
+    return User.get(user_email)
+
+
+@pytest.fixture(scope='function')
+def user_w_ppid(user):
+    """
+    User with a payment provider session id.
+    """
+    with mdls.Session() as session:
+        user.pay_prov_id = thlp.gen_rand_str()
+        session.add(user)
+        session.commit()
+        user_email = user.email
+    return User.get(user_email)
 
 
 @pytest.fixture(scope='function')

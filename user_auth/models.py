@@ -117,6 +117,16 @@ def get_tier_by_ppid(ppid: str):
     return ret
 
 
+def set_user_tier(user_ppid, tier_id):
+    with Session() as session:
+        session.execute(
+            update(User).
+            where(User.pay_prov_id == user_ppid).
+            values(tier_id=tier_id)
+        )
+        session.commit()
+
+
 class BaseMixin:
     """
     Contains methods useful for all of our model classes.
@@ -198,6 +208,7 @@ class User(Base, BaseMixin):
     pw_reset_salt = Column(String)
     pay_prov_session_id = Column(String)
     pay_prov_id = Column(String)  # todo: make unique?
+    tier_id = Column(Integer, ForeignKey('tier.id'))
 
     def __repr__(self):
         return f"""
