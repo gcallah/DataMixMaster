@@ -112,3 +112,9 @@ def test_set_user_tier(tables, tier, user_w_ppid):
     assert User.get(user_w_ppid.email).tier_id != tier.id
     mdls.set_user_tier(user_w_ppid.pay_prov_id, tier.id)
     assert User.get(user_w_ppid.email).tier_id == tier.id
+
+
+def test_cancel_user_subscription(tables, user_w_ppid):
+    assert User.get(user_w_ppid.email).tier_id is None
+    mdls.cancel_user_subscription(user_w_ppid.pay_prov_id)
+    assert User.get(user_w_ppid.email).tier_id == mdls.DEF_TIER_ID

@@ -18,6 +18,7 @@ ID = 'id'
 AMT_CENTS = 'amt_cents'
 PAY_PROV_ID = 'payment_provider_id'
 NAME = 'name'
+DEF_TIER_ID = 0
 
 
 def get_all_users_json() -> list:
@@ -125,6 +126,10 @@ def set_user_tier(user_ppid, tier_id):
             values(tier_id=tier_id)
         )
         session.commit()
+
+
+def cancel_user_subscription(user_ppid):
+    set_user_tier(user_ppid, DEF_TIER_ID)
 
 
 class BaseMixin:

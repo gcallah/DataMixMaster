@@ -101,6 +101,7 @@ CHECK_SESSION_PREF = 'checkout.session'
 CHECK_COMP_TYPE = f'{CHECK_SESSION_PREF}.completed'
 CHECK_EXP_TYPE = f'{CHECK_SESSION_PREF}.expired'
 SUB_CREATE_TYPE = 'customer.subscription.created'
+SUB_DEL_TYPE = 'customer.subscription.deleted'
 
 # Our DB fields
 ID = 'id'
@@ -163,10 +164,18 @@ def _handle_sub_create(event: dict):
     ua.set_user_tier(_get_cust_id(event), tier[ID])
 
 
+def _handle_sub_del(event: dict):
+    """
+    Handles a subscription deletion event.
+    """
+    ua.cancel_user_subscription(_get_cust_id(event))
+
+
 _ETYPE_HANDLERS = {
     CHECK_COMP_TYPE: _handle_check_comp,
     CHECK_EXP_TYPE: _handle_check_exp,
     SUB_CREATE_TYPE: _handle_sub_create,
+    SUB_DEL_TYPE: _handle_sub_del,
 }
 
 
