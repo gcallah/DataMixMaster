@@ -102,6 +102,9 @@ CHECK_COMP_TYPE = f'{CHECK_SESSION_PREF}.completed'
 CHECK_EXP_TYPE = f'{CHECK_SESSION_PREF}.expired'
 SUB_CREATE_TYPE = 'customer.subscription.created'
 
+# Our DB fields
+ID = 'id'
+
 
 def _get_check_sid(event):
     assert _is_check_session_event(event)
@@ -116,7 +119,7 @@ def _get_cust_id(event):
 
 
 def _get_product_id(event: dict):
-    items: list = event[EDATA_FIELD][EOBJ_FIELD][ITEMS_FLD]
+    items: list = event[EDATA_FIELD][EOBJ_FIELD][ITEMS_FLD][EDATA_FIELD]
     if len(items) == 0:
         # todo: custom werkzurg exception; improve message
         lg.log_error("No items!")
@@ -157,7 +160,7 @@ def _handle_sub_create(event: dict):
     Handles a subscription creation event.
     """
     tier = ua.get_tier_by_ppid(_get_product_id(event))  # noqa
-    # ua.set_user_tier(tier[ID])
+    ua.set_user_tier(_get_cust_id(event), tier[ID])
 
 
 _ETYPE_HANDLERS = {
@@ -175,7 +178,7 @@ def process_webhook(event: dict):
 
 
 # Test Helpers
-
+TEST_PRODUCT_ID = 'test_product_id'
 TEST_SESSION_ID = 'test_session_id'
 TEST_CUST_ID = 'test_cust_id'
 _TEST_SUCCESS_EVENT = {
@@ -183,6 +186,21 @@ _TEST_SUCCESS_EVENT = {
     EDATA_FIELD: {
         EOBJ_FIELD: {
             PAY_PROV_SID: 'temp_sid (should be replaced for test)'
+        }
+    }
+}
+_TEST_SUB_CREATED_EVENT = {
+    ETYPE_FIELD: SUB_CREATE_TYPE,
+    EDATA_FIELD: {
+        EOBJ_FIELD: {
+            CUST_ID_FIELD: TEST_CUST_ID,
+            ITEMS_FLD: {
+                EDATA_FIELD: [{
+                    PRICE_FLD: {
+                        PROD_FLD: TEST_PRODUCT_ID
+                    }
+                }]
+            }
         }
     }
 }
@@ -194,3 +212,7 @@ def get_test_checkout_success_event():
     event[EDATA_FIELD][EOBJ_FIELD][PAY_PROV_SID] = TEST_SESSION_ID
     event[EDATA_FIELD][EOBJ_FIELD][CUST_ID_FIELD] = TEST_CUST_ID
     return event
+
+
+def get_test_sub_created_event():
+    return copy.deepcopy(_TEST_SUB_CREATED_EVENT)

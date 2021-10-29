@@ -10,7 +10,7 @@ import user_auth as ua
 TEST_SESSION_ID = 'mock_session_id'
 TEST_CHECKOUT_URL = ''
 TEST_EMAIL = 'test@koukoudata.com'
-TEST_TIER_ID = 0
+TEST_TIER_ID = 91
 MOCK_PRICE = {
     ua.PAY_PROV_ID: 'test_id'
 }
@@ -61,4 +61,22 @@ def test_checkout_success_webhook(set_user_pay_prov_id, clear_pay_prov_sid):
     )
     clear_pay_prov_sid.assert_called_once_with(
         sp.TEST_SESSION_ID
+    )
+
+
+@mock.patch('user_auth.get_tier_by_ppid')
+@mock.patch('user_auth.set_user_tier')
+def test_checkout_success_webhook(set_user_tier, get_tier_by_ppid):
+    """
+    Test that we activate the user's subscription and clear the user's session
+    id.
+    """
+    event = sp.get_test_sub_created_event()
+    get_tier_by_ppid.return_value = {
+        sp.ID: TEST_TIER_ID
+    }
+    sp.process_webhook(event)
+    set_user_tier.assert_called_once_with(
+        sp.TEST_CUST_ID,
+        TEST_TIER_ID
     )
