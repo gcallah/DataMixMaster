@@ -80,3 +80,16 @@ def test_checkout_success_webhook(set_user_tier, get_tier_by_ppid):
         sp.TEST_CUST_ID,
         TEST_TIER_ID
     )
+
+
+@mock.patch('user_auth.cancel_user_subscription')
+def test_sub_delete_webhook(cancel_user_subscription):
+    """
+    Test that we activate the user's subscription and clear the user's session
+    id.
+    """
+    event = sp.get_test_sub_del_event()
+    sp.process_webhook(event)
+    cancel_user_subscription.assert_called_once_with(
+        sp.TEST_CUST_ID,
+    )

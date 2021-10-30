@@ -213,6 +213,14 @@ _TEST_SUB_CREATED_EVENT = {
         }
     }
 }
+_TEST_SUB_DEL_EVENT = {
+    ETYPE_FIELD: SUB_DEL_TYPE,
+    EDATA_FIELD: {
+        EOBJ_FIELD: {
+            CUST_ID_FIELD: TEST_CUST_ID,
+        }
+    }
+}
 _RAND_STR_LENGTH = 6
 
 
@@ -225,3 +233,7 @@ def get_test_checkout_success_event():
 
 def get_test_sub_created_event():
     return copy.deepcopy(_TEST_SUB_CREATED_EVENT)
+
+
+def get_test_sub_del_event():
+    return copy.deepcopy(_TEST_SUB_DEL_EVENT)
