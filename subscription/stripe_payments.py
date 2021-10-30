@@ -102,25 +102,31 @@ CHECK_COMP_TYPE = f'{CHECK_SESSION_PREF}.completed'
 CHECK_EXP_TYPE = f'{CHECK_SESSION_PREF}.expired'
 SUB_CREATE_TYPE = 'customer.subscription.created'
 SUB_DEL_TYPE = 'customer.subscription.deleted'
+SUB_UP_TYPE = 'customer.subscription.updated'
+STRIPE_ACTIVE = 'active'
 
 # Our DB fields
 ID = 'id'
 
 
+def _get_obj(event: dict) -> dict:
+    return event[EDATA_FIELD][EOBJ_FIELD]
+
+
 def _get_check_sid(event):
     assert _is_check_session_event(event)
-    return event[EDATA_FIELD][EOBJ_FIELD][PAY_PROV_SID]
+    return _get_obj(event)[PAY_PROV_SID]
 
 
 def _get_cust_id(event):
     """
     Gets the payment provider's customer id.
     """
-    return event[EDATA_FIELD][EOBJ_FIELD][CUST_ID_FIELD]
+    return _get_obj(event)[CUST_ID_FIELD]
 
 
 def _get_product_id(event: dict):
-    items: list = event[EDATA_FIELD][EOBJ_FIELD][ITEMS_FLD][EDATA_FIELD]
+    items: list = _get_obj(event)[ITEMS_FLD][EDATA_FIELD]
     if len(items) == 0:
         # todo: custom werkzurg exception; improve message
         lg.log_error("No items!")
@@ -132,6 +138,10 @@ def _get_product_id(event: dict):
     return items[0][PRICE_FLD][PROD_FLD]
 
 
+def _get_status(event: dict):
+    return
+
+
 def _is_check_session_event(event) -> bool:
     return event[ETYPE_FIELD].startswith(CHECK_SESSION_PREF)
 
@@ -140,7 +150,6 @@ def _handle_check_comp(event: dict):
     """
     Handles checkout complete event.
     """
-    lg.log_info(f'in handle check comp: {event=}')
     ua.set_user_pay_prov_id(
         sid=_get_check_sid(event),
         user_pay_prov_id=_get_cust_id(event)
@@ -171,15 +180,25 @@ def _handle_sub_del(event: dict):
     ua.cancel_user_subscription(_get_cust_id(event))
 
 
+def _handle_sub_up(event: dict):
+    """
+    Handles a subscription update event.
+    """
+    if _get_status(event) == STRIPE_ACTIVE:
+        return
+
+
 _ETYPE_HANDLERS = {
     CHECK_COMP_TYPE: _handle_check_comp,
     CHECK_EXP_TYPE: _handle_check_exp,
     SUB_CREATE_TYPE: _handle_sub_create,
     SUB_DEL_TYPE: _handle_sub_del,
+    SUB_UP_TYPE: _handle_sub_up,
 }
 
 
 def process_webhook(event: dict):
+    lg.log_info(f'Received event from stripe: {event}')
     etype = event[ETYPE_FIELD]
     if etype not in _ETYPE_HANDLERS:
         raise Exception(f"Event type {etype} not handled.")
@@ -194,7 +213,8 @@ _TEST_SUCCESS_EVENT = {
     ETYPE_FIELD: CHECK_COMP_TYPE,
     EDATA_FIELD: {
         EOBJ_FIELD: {
-            PAY_PROV_SID: 'temp_sid (should be replaced for test)'
+            PAY_PROV_SID: TEST_SESSION_ID,
+            CUST_ID_FIELD: TEST_CUST_ID
         }
     }
 }
@@ -225,10 +245,7 @@ _RAND_STR_LENGTH = 6
 
 
 def get_test_checkout_success_event():
-    event = copy.deepcopy(_TEST_SUCCESS_EVENT)
-    event[EDATA_FIELD][EOBJ_FIELD][PAY_PROV_SID] = TEST_SESSION_ID
-    event[EDATA_FIELD][EOBJ_FIELD][CUST_ID_FIELD] = TEST_CUST_ID
-    return event
+    return copy.deepcopy(_TEST_SUCCESS_EVENT)
 
 
 def get_test_sub_created_event():
