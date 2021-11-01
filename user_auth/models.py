@@ -21,19 +21,39 @@ NAME = 'name'
 DEF_TIER_ID = 0
 
 
+def get_user_json(email: str) -> dict:
+    """
+    Returns a dictionary representing a user.
+    """
+    with Session() as session:
+        row = session.execute(
+            select(User).where(User.email == email)
+        ).fetchone()
+        if not row or not row.User:
+            raise Exception(f"No user found with email {email}.")
+        return _user_row_dict(row)
+
+
+def _user_row_dict(row) -> dict:
+    """
+    Returns a dict from a SQLAlechemy result row.
+    """
+    return {
+        'first_name': row.User.first_name,
+        'last_name': row.User.last_name,
+        'email': row.User.email,
+        'num_logins': row.User.num_logins
+    }
+
+
 def get_all_users_json() -> list:
     """
     Returns all users as a JSON list.
     """
     with Session() as session:
         return [
-            {
-                'first_name': res.User.first_name,
-                'last_name': res.User.last_name,
-                'email': res.User.email,
-                'num_logins': res.User.num_logins
-            }
-            for res in list(session.execute(select(User)).fetchall())
+            _user_row_dict(row)
+            for row in list(session.execute(select(User)).fetchall())
         ]
 
 

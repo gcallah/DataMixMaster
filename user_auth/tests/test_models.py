@@ -3,6 +3,7 @@
 Tests user_auth/models.py.
 """
 
+import pytest
 import user_auth.models as mdls
 from user_auth.models import User, get_all_users_json
 from user_auth.tests.helpers import gen_email
@@ -118,3 +119,12 @@ def test_cancel_user_subscription(tables, user_w_ppid):
     assert User.get(user_w_ppid.email).tier_id is None
     mdls.cancel_user_subscription(user_w_ppid.pay_prov_id)
     assert User.get(user_w_ppid.email).tier_id == mdls.DEF_TIER_ID
+
+
+NON_EXTANT_USER_EMAIL = 'email not in db'
+
+
+def test_get_user_json(tables, user):
+    assert isinstance(mdls.get_user_json(user.email), dict)
+    with pytest.raises(Exception):
+        mdls.get_user_json(NON_EXTANT_USER_EMAIL)

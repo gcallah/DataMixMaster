@@ -29,3 +29,15 @@ def pay_prov_webhook(headers: dict, body: str):
     event = sp.get_event(headers, body)
     sp.process_webhook(event)
     return http_client.OK
+
+
+def setup_redirect_to_customer_portal(args: dict):
+    """
+
+    """
+    return flask.redirect(
+        sp.setup_customer_portal(
+            args.get(USER_EMAIL)
+        ),
+        http_client.SEE_OTHER,
+    )

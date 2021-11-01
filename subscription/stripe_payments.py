@@ -278,3 +278,8 @@ def get_event(headers: dict, body: str):
     except stripe_error.SignatureVerificationError:
         raise Exception("Invalid signature.")
     return event
+
+
+def setup_customer_portal(email: str):
+    ua.get_tier_price_json(email)
+    return ""
