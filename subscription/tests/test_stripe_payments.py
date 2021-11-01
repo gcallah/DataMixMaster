@@ -3,8 +3,6 @@ For testing the stripe payments module.
 """
 import unittest.mock as mock
 
-import pytest
-
 import subscription.stripe_payments as sp
 import user_auth as ua
 
@@ -47,7 +45,6 @@ def test_setup_checkout_set_user_session_id(
     )
 
 
-@pytest.mark.skip("Need to mock stripe verification.")
 @mock.patch('user_auth.clear_pay_prov_sid')
 @mock.patch('user_auth.set_user_pay_prov_id')
 def test_checkout_success_webhook(set_user_pay_prov_id, clear_pay_prov_sid):
@@ -66,7 +63,6 @@ def test_checkout_success_webhook(set_user_pay_prov_id, clear_pay_prov_sid):
     )
 
 
-@pytest.mark.skip("Need to mock stripe verification.")
 @mock.patch('user_auth.get_tier_by_ppid')
 @mock.patch('user_auth.set_user_tier')
 def test_checkout_success_webhook(set_user_tier, get_tier_by_ppid):
@@ -85,7 +81,6 @@ def test_checkout_success_webhook(set_user_tier, get_tier_by_ppid):
     )
 
 
-@pytest.mark.skip("Need to mock stripe verification.")
 @mock.patch('user_auth.cancel_user_subscription')
 def test_sub_delete_webhook(cancel_user_subscription):
     """

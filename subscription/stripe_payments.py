@@ -198,8 +198,7 @@ _ETYPE_HANDLERS = {
 }
 
 
-def process_webhook(headers: dict, body: str):
-    event = _verify_stripe_webhook(headers, body)
+def process_webhook(event: dict):
     lg.log_info(f'Received event from stripe: {event}')
     etype = event[ETYPE_FIELD]
     if etype not in _ETYPE_HANDLERS:
@@ -266,7 +265,7 @@ def _get_env_stripe_secret():
     return os.getenv(ENV_STRIPE_SECRET_FLD)
 
 
-def _verify_stripe_webhook(headers: dict, body: dict):
+def get_event(headers: dict, body: str):
     # todo: write test
     try:
         event = stripe.Webhook.construct_event(

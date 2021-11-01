@@ -26,5 +26,6 @@ def setup_redirect_to_pay_prov(args: dict):
 
 
 def pay_prov_webhook(headers: dict, body: str):
-    sp.process_webhook(headers, body)
+    event = sp.get_event(headers, body)
+    sp.process_webhook(event)
     return http_client.OK
