@@ -122,7 +122,10 @@ class PayProvWebhook(frx.Resource):
     Webhook for our payment provider's use.
     """
     def post(self):
-        return sb.pay_prov_webhook(request.headers, request.json)
+        return sb.pay_prov_webhook(
+            request.headers,
+            request.get_data(as_text=True)
+        )
 
 
 @api.route(CHECKOUT_SESSION)

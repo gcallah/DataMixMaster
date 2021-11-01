@@ -5,6 +5,7 @@ todo: rename module to "payment_provider"
 """
 
 import stripe
+import stripe.error as stripe_error
 import os
 import copy
 
@@ -197,7 +198,8 @@ _ETYPE_HANDLERS = {
 }
 
 
-def process_webhook(event: dict):
+def process_webhook(headers: dict, body: str):
+    event = _verify_stripe_webhook(headers, body)
     lg.log_info(f'Received event from stripe: {event}')
     etype = event[ETYPE_FIELD]
     if etype not in _ETYPE_HANDLERS:
@@ -256,7 +258,7 @@ def get_test_sub_del_event():
     return copy.deepcopy(_TEST_SUB_DEL_EVENT)
 
 
-STRIPE_SIG_FLD = 'stripe-signature'
+STRIPE_SIG_FLD = 'Stripe-Signature'
 ENV_STRIPE_SECRET_FLD = 'STRIPE_WH_SECRET'
 
 
@@ -264,13 +266,16 @@ def _get_env_stripe_secret():
     return os.getenv(ENV_STRIPE_SECRET_FLD)
 
 
-def verify_stripe_sig(headers):
-    """
-    Verify Stripe's Signature
-    """
+def _verify_stripe_webhook(headers: dict, body: dict):
+    # todo: write test
     try:
-        stripe_wh_secret = _get_env_stripe_secret()
-        assert stripe_wh_secret is not None
-        assert headers.get(STRIPE_SIG_FLD) == stripe_wh_secret
-    except AssertionError:
-        raise Exception("Stripe webhook secret is invalid.")
+        event = stripe.Webhook.construct_event(
+            payload=body,
+            sig_header=headers.get(STRIPE_SIG_FLD),
+            secret=_get_env_stripe_secret()
+        )
+    except ValueError:
+        raise Exception("Invalid payload.")
+    except stripe_error.SignatureVerificationError:
+        raise Exception("Invalid signature.")
+    return event
