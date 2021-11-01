@@ -1,8 +1,10 @@
 """
 For testing the stripe payments module.
 """
-
+import os
 import unittest.mock as mock
+
+import pytest
 
 import subscription.stripe_payments as sp
 import user_auth as ua
@@ -93,3 +95,13 @@ def test_sub_delete_webhook(cancel_user_subscription):
     cancel_user_subscription.assert_called_once_with(
         sp.TEST_CUST_ID,
     )
+
+
+TEST_WH_SIG = 'test webhook signature'
+
+
+@mock.patch.dict(os.environ, {sp.ENV_STRIPE_SECRET_FLD: TEST_WH_SIG})
+def test_verify_stripe_sig():
+    sp.verify_stripe_sig({sp.STRIPE_SIG_FLD: TEST_WH_SIG})
+    with pytest.raises(Exception):
+        sp.verify_stripe_sig(TEST_WH_SIG + '1')

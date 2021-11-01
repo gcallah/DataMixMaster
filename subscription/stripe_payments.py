@@ -254,3 +254,23 @@ def get_test_sub_created_event():
 
 def get_test_sub_del_event():
     return copy.deepcopy(_TEST_SUB_DEL_EVENT)
+
+
+STRIPE_SIG_FLD = 'stripe-signature'
+ENV_STRIPE_SECRET_FLD = 'STRIPE_WH_SECRET'
+
+
+def _get_env_stripe_secret():
+    return os.getenv(ENV_STRIPE_SECRET_FLD)
+
+
+def verify_stripe_sig(headers):
+    """
+    Verify Stripe's Signature
+    """
+    try:
+        stripe_wh_secret = _get_env_stripe_secret()
+        assert stripe_wh_secret is not None
+        assert headers.get(STRIPE_SIG_FLD) == stripe_wh_secret
+    except AssertionError:
+        raise Exception("Stripe webhook secret is invalid.")

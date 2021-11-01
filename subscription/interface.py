@@ -25,6 +25,7 @@ def setup_redirect_to_pay_prov(args: dict):
     )
 
 
-def pay_prov_webhook(args: dict):
+def pay_prov_webhook(headers: dict, args: dict):
+    sp.verify_stripe_sig(headers)
     sp.process_webhook(args)
     return http_client.OK
