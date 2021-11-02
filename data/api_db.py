@@ -17,6 +17,25 @@ API_PATH = DATA_DIR / API_DB
 CAT_DB = 'categories.json'
 CAT_PATH = DATA_DIR / CAT_DB
 
+# API fields
+ACTIVE = 'active'
+NAME = 'name'
+DESCR = 'descr'
+CAT = 'cat'
+DTYPE = 'dtype'
+STYPE = 'stype'
+URL = 'url'
+COL_HDR_PATH = 'col_hdr_path'
+COL_HDR_KIND = 'col_hdr_kind'
+DATA_PATH = 'data_path'
+DATA_KIND = 'data_kind'
+COLS = 'cols'
+DOMAIN_TYPE = 'domain_type'
+DROP = 'drop'
+RENAME = 'rename'
+TIME_SERIES = 'time series'
+PARAMS = 'params'
+
 
 def load_table(which_table) -> dict:
     """
@@ -53,13 +72,19 @@ def get_apis(active_only=True) -> dict:
         return {id_: api for id_, api in api_data.items() if api['active']}
 
 
-def append_api(new_api: dict):
+def add_api(new_api: dict):
     """
+    Add an API to the DB.
+
     *** IN DEVELOPMENT - NOT PROD READY ***
     """
     api_data = load_table(API_PATH)
-    api_data[_next_api_id(api_data)] = new_api
+    _add_api(api_data, new_api)
     _overwrite_table(API_PATH, json.dumps(api_data))
+
+
+def _add_api(api_data: dict, new_api: dict):
+    api_data[_next_api_id(api_data)] = new_api
 
 
 def _next_api_id(api_data) -> str:
