@@ -93,3 +93,19 @@ def test_sub_delete_webhook(cancel_user_subscription):
         sp.TEST_CUST_ID,
     )
 
+
+@mock.patch('user_auth.get_tier_by_ppid')
+@mock.patch('user_auth.set_user_tier')
+def test_sub_update_active(set_user_tier, get_tier_by_ppid):
+    """
+    Test that we get a subscription update event where the status is active.
+    """
+    event = sp.get_sub_up_active()
+    get_tier_by_ppid.return_value = {
+        sp.ID: TEST_TIER_ID
+    }
+    sp.process_webhook(event)
+    set_user_tier.assert_called_once_with(
+        sp.TEST_CUST_ID,
+        TEST_TIER_ID
+    )
