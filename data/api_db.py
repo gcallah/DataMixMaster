@@ -18,13 +18,21 @@ CAT_DB = 'categories.json'
 CAT_PATH = DATA_DIR / CAT_DB
 
 
-def load_table(which_table):
+def load_table(which_table) -> dict:
     """
     A loader for all other functions in this module.
     This should be made generic across all JSON DBs.
     """
     with open(which_table, 'r') as fh:
         return json.load(fh)
+
+
+def _overwrite_table(which_table, contents: str):
+    """
+    Overwrites the table with a new one.
+    """
+    with open(which_table, 'w') as fh:
+        fh.write(contents)
 
 
 def get_cats() -> dict:
@@ -43,6 +51,23 @@ def get_apis(active_only=True) -> dict:
         return api_data
     else:
         return {id_: api for id_, api in api_data.items() if api['active']}
+
+
+def append_api(new_api: dict):
+    """
+    *** IN DEVELOPMENT - NOT PROD READY ***
+    """
+    api_data = load_table(API_PATH)
+    api_data[_next_api_id(api_data)] = new_api
+    _overwrite_table(API_PATH, json.dumps(api_data))
+
+
+def _next_api_id(api_data) -> str:
+    """
+    Returns an unused API id.
+    """
+    next_id = max([int(api_id) for api_id in api_data]) + 1
+    return str(next_id)
 
 
 def get_apis_by_cat(cat_code) -> dict:
