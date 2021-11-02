@@ -11,7 +11,7 @@ TIER_ID = 'tier_id'
 USER_EMAIL = 'user_email'
 
 
-def setup_redirect_to_pay_prov(args: dict):
+def redirect_to_pay_prov(args: dict):
     """
     Redirects client to our payment provider's checkout page for their chosen
     subscription type.
@@ -31,9 +31,9 @@ def pay_prov_webhook(headers: dict, body: str):
     return http_client.OK
 
 
-def setup_redirect_to_customer_portal(args: dict):
+def redirect_to_customer_portal(args: dict):
     """
-
+    Redirects client to payment provider's customer portal.
     """
     return flask.redirect(
         sp.setup_customer_portal(

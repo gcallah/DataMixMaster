@@ -13,7 +13,7 @@ def test_setup_redirect_to_pay_prov():
     """
     Assert that we redirect to our payment provider's checkout page.
     """
-    ret = iface.setup_redirect_to_pay_prov(
+    ret = iface.redirect_to_pay_prov(
         {
             iface.USER_EMAIL: 'test@test.com',
             iface.TIER_ID: 'abbr',

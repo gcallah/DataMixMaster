@@ -69,6 +69,10 @@ checkout_session_fields = api.model('CheckoutSession', {
     sb.TIER_ID: fields.Integer,
 })
 
+customer_portal_fields = api.model('CustomerPortal', {
+    sb.USER_EMAIL: fields.String,
+})
+
 signup_fields = api.model('SignUp', {
     ua.EMAIL: fields.String,
     ua.PASSWORD: fields.String,
@@ -106,6 +110,7 @@ HOME = '/Home'
 HELLO = '/hello'
 CHECKOUT_SESSION = '/create_checkout_session'
 PAY_PROV_WEBHOOK = '/pay_prov_webhook'
+CUSTOMER_PORTAL = '/create_customer_portal_session'
 
 # The following is for our tests:
 VALID_ENDPOINTS = [SIGNUP, LOGIN, VALID_KEY, APIS, HOME, ENDPOINTS,
@@ -128,6 +133,20 @@ class PayProvWebhook(frx.Resource):
         )
 
 
+@api.route(CUSTOMER_PORTAL)
+class CustomerPortal(frx.Resource):
+    """
+    For handling our customer portal.
+    """
+    @api.expect(customer_portal_fields)
+    def post(self):
+        """
+        Redirects to our payment provider's customer portal page.
+        """
+        ua.valid_key(get_req_headers())
+        return sb.redirect_to_customer_portal(request.json)
+
+
 @api.route(CHECKOUT_SESSION)
 class CheckoutSession(Resource):
     """
@@ -137,7 +156,7 @@ class CheckoutSession(Resource):
     @api.expect(checkout_session_fields)
     def post(self):
         ua.valid_key(get_req_headers())
-        return sb.setup_redirect_to_pay_prov(request.json)
+        return sb.redirect_to_pay_prov(request.json)
 
 
 @api.route(SIGNUP)
