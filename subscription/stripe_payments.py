@@ -95,6 +95,7 @@ PAY_PROV_SID = 'id'
 CUST_ID_FIELD = 'customer'
 ETYPE_FIELD = 'type'
 EDATA_FIELD = 'data'
+EID_FLD = 'id'
 EOBJ_FIELD = 'object'
 ITEMS_FLD = 'items'
 PRICE_FLD = 'price'
@@ -105,6 +106,7 @@ CHECK_EXP_TYPE = f'{CHECK_SESSION_PREF}.expired'
 SUB_CREATE_TYPE = 'customer.subscription.created'
 SUB_DEL_TYPE = 'customer.subscription.deleted'
 SUB_UP_TYPE = 'customer.subscription.updated'
+SUB_STATUS_FLD = 'status'
 STRIPE_ACTIVE = 'active'
 
 # Our DB fields
@@ -140,12 +142,16 @@ def _get_product_id(event: dict):
     return items[0][PRICE_FLD][PROD_FLD]
 
 
-def _get_status(event: dict):
-    return
+def _get_status(event: dict) -> str:
+    return _get_obj(event)[SUB_STATUS_FLD]
 
 
 def _is_check_session_event(event) -> bool:
     return event[ETYPE_FIELD].startswith(CHECK_SESSION_PREF)
+
+
+def __get_event_id(event) -> str:
+    return event[EID_FLD]
 
 
 def _handle_check_comp(event: dict):
@@ -171,6 +177,10 @@ def _handle_sub_create(event: dict):
     """
     Handles a subscription creation event.
     """
+    _upgrade_user_tier(event)
+
+
+def _upgrade_user_tier(event: dict):
     tier = ua.get_tier_by_ppid(_get_product_id(event))  # noqa
     ua.set_user_tier(_get_cust_id(event), tier[ID])
 
@@ -182,12 +192,21 @@ def _handle_sub_del(event: dict):
     ua.cancel_user_subscription(_get_cust_id(event))
 
 
+_SUB_UP_STATUS_HANDLERS = {
+    STRIPE_ACTIVE: _upgrade_user_tier
+}
+
+
 def _handle_sub_up(event: dict):
     """
     Handles a subscription update event.
     """
-    if _get_status(event) == STRIPE_ACTIVE:
-        return
+    status = _get_status(event)
+    if status not in _SUB_UP_STATUS_HANDLERS:
+        # todo: pick specific exception
+        raise Exception(f"Encountered unexpected status ({status}) "
+                        f"from event (id={__get_event_id(event)}).")
+    _SUB_UP_STATUS_HANDLERS[status](event)
 
 
 _ETYPE_HANDLERS = {
