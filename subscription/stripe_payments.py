@@ -108,6 +108,7 @@ SUB_DEL_TYPE = 'customer.subscription.deleted'
 SUB_UP_TYPE = 'customer.subscription.updated'
 SUB_STATUS_FLD = 'status'
 STRIPE_ACTIVE = 'active'
+STRIPE_CANCELED = 'canceled'
 
 # Our DB fields
 ID = 'id'
@@ -189,11 +190,16 @@ def _handle_sub_del(event: dict):
     """
     Handles a subscription deletion event.
     """
+    _cancel_sub(event)
+
+
+def _cancel_sub(event: dict):
     ua.cancel_user_subscription(_get_cust_id(event))
 
 
 _SUB_UP_STATUS_HANDLERS = {
-    STRIPE_ACTIVE: _upgrade_user_tier
+    STRIPE_ACTIVE: _upgrade_user_tier,
+    STRIPE_CANCELED: _cancel_sub,
 }
 
 
@@ -271,6 +277,22 @@ _TEST_SUB_UP_ACTIVE_EVENT = {
         }
     }
 }
+_TEST_SUB_UP_CANCEL_EVENT = {
+    ETYPE_FIELD: SUB_UP_TYPE,
+    EDATA_FIELD: {
+        EOBJ_FIELD: {
+            SUB_STATUS_FLD: STRIPE_CANCELED,
+            CUST_ID_FIELD: TEST_CUST_ID,
+            ITEMS_FLD: {
+                EDATA_FIELD: [{
+                    PRICE_FLD: {
+                        PROD_FLD: TEST_PRODUCT_ID
+                    }
+                }]
+            }
+        }
+    }
+}
 _TEST_SUB_DEL_EVENT = {
     ETYPE_FIELD: SUB_DEL_TYPE,
     EDATA_FIELD: {
@@ -292,6 +314,10 @@ def get_test_sub_created_event():
 
 def get_sub_up_active():
     return copy.deepcopy(_TEST_SUB_UP_ACTIVE_EVENT)
+
+
+def get_sub_up_cancel():
+    return copy.deepcopy(_TEST_SUB_UP_CANCEL_EVENT)
 
 
 def get_test_sub_del_event():
