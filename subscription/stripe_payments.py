@@ -24,6 +24,7 @@ PAYMENT_METHOD = 'card'
 # formatting. Do not replace with a session id of our own choosing.
 SUCCESS_URL = KOUKOU_WEB + '/payment_success.html?session_id={CHECKOUT_SESSION_ID}'  # noqa
 CANCEL_URL = KOUKOU_WEB + '/payment_cancel.html'
+ACCT_PAGE_URL = KOUKOU_WEB + '/account.html'
 PRICE_FIELD = 'price'
 QUANTITY_FIELD = 'quantity'
 CHECKOUT_QUANTITY = 1
@@ -202,6 +203,7 @@ def process_webhook(event: dict):
     lg.log_info(f'Received event from stripe: {event}')
     etype = event[ETYPE_FIELD]
     if etype not in _ETYPE_HANDLERS:
+        # todo: use less general exception
         raise Exception(f"Event type {etype} not handled.")
     _ETYPE_HANDLERS[etype](event)
 
@@ -274,12 +276,21 @@ def get_event(headers: dict, body: str):
             secret=_get_env_stripe_secret()
         )
     except ValueError:
+        # todo: use less general exception
         raise Exception("Invalid payload.")
     except stripe_error.SignatureVerificationError:
+        # todo: use less general exception
         raise Exception("Invalid signature.")
     return event
 
 
 def setup_customer_portal(email: str):
-    ua.get_tier_price_json(email)
-    return ""
+    user = ua.get_user_json(email)
+    if not user[ua.PAY_PROV_ID]:
+        # todo: use less general exception
+        raise Exception("This user has not yet subscribed.")
+    session = stripe.billing_portal.Session.create(
+        customer=user[ua.PAY_PROV_ID],
+        return_url=ACCT_PAGE_URL,
+    )
+    return session.url

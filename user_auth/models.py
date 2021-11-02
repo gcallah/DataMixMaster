@@ -42,7 +42,8 @@ def _user_row_dict(row) -> dict:
         'first_name': row.User.first_name,
         'last_name': row.User.last_name,
         'email': row.User.email,
-        'num_logins': row.User.num_logins
+        'num_logins': row.User.num_logins,
+        PAY_PROV_ID: row.User.pay_prov_id
     }
 
 
