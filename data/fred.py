@@ -42,7 +42,9 @@ def add_data_source(
     -------
 
     """
-    adb.add_api(_assemble_api_dict(name, stype, series_id, cat, domain_type))
+    adb.add_api(
+        _assemble_api_dict(name, stype, series_id, cat, domain_type)
+    )
 
 
 def _assemble_api_dict(

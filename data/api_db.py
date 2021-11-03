@@ -36,6 +36,8 @@ RENAME = 'rename'
 TIME_SERIES = 'time series'
 PARAMS = 'params'
 
+JSON_INDENT = 4
+
 
 def load_table(which_table) -> dict:
     """
@@ -80,7 +82,7 @@ def add_api(new_api: dict):
     """
     api_data = load_table(API_PATH)
     _add_api(api_data, new_api)
-    _overwrite_table(API_PATH, json.dumps(api_data))
+    _overwrite_table(API_PATH, json.dumps(api_data, indent=JSON_INDENT))
 
 
 def _add_api(api_data: dict, new_api: dict):
