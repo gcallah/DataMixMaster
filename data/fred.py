@@ -2,8 +2,10 @@
 Code to add a FRED datasource.
 """
 import typing as t
+import sys
 
 import data.api_db as adb
+import common.log as lg
 
 
 FRED_OBSERVATIONS = 'observations'
@@ -86,3 +88,30 @@ def _assemble_api_dict(
     if domain_type:
         ret[adb.COLS][FRED_DATA_COL][adb.DOMAIN_TYPE] = domain_type
     return ret
+
+
+# CLI Fields
+_NM_POS = 1
+_STYPE_POS = 2
+_SERIES_ID_POS = 3
+_CAT_POS = 4
+_DOMAIN_TYPE_POS = 5
+
+
+def _main():
+    if len(sys.argv) < 5:
+        lg.log_info(
+            f"Usage: {sys.argv[0]} name stype series_id cat [domain type]"
+        )
+        sys.exit(1)
+    add_data_source(
+        sys.argv[_NM_POS],
+        sys.argv[_STYPE_POS],
+        sys.argv[_SERIES_ID_POS],
+        sys.argv[_CAT_POS],
+        sys.argv[_DOMAIN_TYPE_POS] if len(sys.argv) == 6 else None,
+    )
+
+
+if __name__ == '__main__':
+    _main()
