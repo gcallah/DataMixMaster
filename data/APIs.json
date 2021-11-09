@@ -3980,7 +3980,7 @@
         "descr": "Kenya GDP Growth (annual %) [The World Bank]",
         "dtype": "time series",
         "stype": "1Y",
-        "cat": "TRADE",
+        "cat": "MACRO",
         "url": "https://api.worldbank.org/v2/country/KE/indicator/NY.GDP.MKTP.KD.ZG",
         "col_hdr_path": [],
         "col_hdr_kind": "subsequent list dict keys",
@@ -4021,7 +4021,7 @@
         "descr": "Ghana GDP Growth (annual %) [The World Bank]",
         "dtype": "time series",
         "stype": "1Y",
-        "cat": "TRADE",
+        "cat": "MACRO",
         "url": "https://api.worldbank.org/v2/country/GH/indicator/NY.GDP.MKTP.KD.ZG",
         "col_hdr_path": [],
         "col_hdr_kind": "subsequent list dict keys",
@@ -4062,7 +4062,7 @@
         "descr": "Uganda GDP Growth (annual %) [The World Bank]",
         "dtype": "time series",
         "stype": "1Y",
-        "cat": "TRADE",
+        "cat": "MACRO",
         "url": "https://api.worldbank.org/v2/country/UG/indicator/NY.GDP.MKTP.KD.ZG",
         "col_hdr_path": [],
         "col_hdr_kind": "subsequent list dict keys",
@@ -4075,6 +4075,129 @@
         "cols": {
             "value": {
                 "rename": "Uganda GDP Growth (annual %) [The World Bank]"
+            },
+            "indicator": {
+                "drop": true
+            },
+            "country": {
+                "drop": true
+            },
+            "countryiso3code": {
+                "drop": true
+            },
+            "unit": {
+                "drop": true
+            },
+            "obs_status": {
+                "drop": true
+            },
+            "decimal": {
+                "drop": true
+            }
+        }
+    },
+    "177":
+    {
+        "active": true,
+        "name": "Egypt GDP Growth (annual %) [The World Bank]",
+        "descr": "Egypt GDP Growth (annual %) [The World Bank]",
+        "dtype": "time series",
+        "stype": "1Y",
+        "cat": "MACRO",
+        "url": "https://api.worldbank.org/v2/country/EG/indicator/NY.GDP.MKTP.KD.ZG",
+        "col_hdr_path": [],
+        "col_hdr_kind": "subsequent list dict keys",
+        "data_path": [],
+        "data_kind": "subsequent list dict values",
+        "params":
+        {
+            "format": "json"
+        },
+        "cols": {
+            "value": {
+                "rename": "Egypt GDP Growth (annual %) [The World Bank]"
+            },
+            "indicator": {
+                "drop": true
+            },
+            "country": {
+                "drop": true
+            },
+            "countryiso3code": {
+                "drop": true
+            },
+            "unit": {
+                "drop": true
+            },
+            "obs_status": {
+                "drop": true
+            },
+            "decimal": {
+                "drop": true
+            }
+        }
+    },
+    "178":
+    {
+        "active": true,
+        "name": "Nigeria GDP Growth (annual %) [The World Bank]",
+        "descr": "Nigeria  GDP Growth (annual %) [The World Bank]",
+        "dtype": "time series",
+        "stype": "1Y",
+        "cat": "MACRO",
+        "url": "https://api.worldbank.org/v2/country/NG/indicator/NY.GDP.MKTP.KD.ZG",
+        "col_hdr_path": [],
+        "col_hdr_kind": "subsequent list dict keys",
+        "data_path": [],
+        "data_kind": "subsequent list dict values",
+        "params":
+        {
+            "format": "json"
+        },
+        "cols": {
+            "value": {
+                "rename": "Nigeria GDP Growth (annual %) [The World Bank]"
+            },
+            "indicator": {
+                "drop": true
+            },
+            "country": {
+                "drop": true
+            },
+            "countryiso3code": {
+                "drop": true
+            },
+            "unit": {
+                "drop": true
+            },
+            "obs_status": {
+                "drop": true
+            },
+            "decimal": {
+                "drop": true
+            }
+        }
+    },
+    "179":
+    {
+        "active": true,
+        "name": "South Africa GDP Growth (annual %) [The World Bank]",
+        "descr": "South Africa GDP Growth (annual %) [The World Bank]",
+        "dtype": "time series",
+        "stype": "1Y",
+        "cat": "MACRO",
+        "url": "https://api.worldbank.org/v2/country/ZA/indicator/NY.GDP.MKTP.KD.ZG",
+        "col_hdr_path": [],
+        "col_hdr_kind": "subsequent list dict keys",
+        "data_path": [],
+        "data_kind": "subsequent list dict values",
+        "params":
+        {
+            "format": "json"
+        },
+        "cols": {
+            "value": {
+                "rename": "South Africa GDP Growth (annual %) [The World Bank]"
             },
             "indicator": {
                 "drop": true
