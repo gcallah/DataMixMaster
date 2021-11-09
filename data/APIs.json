@@ -3726,5 +3726,46 @@
                 "drop": true
             }
         }
+    },
+    "168":
+    {
+        "active": true,
+        "name": "Ghanaian Cedi to USD [The World Bank]",
+        "descr": "Ghanaian Cedi to USD [The World Bank]",
+        "dtype": "time series",
+        "stype": "1Y",
+        "cat": "TRADE",
+        "url": "https://api.worldbank.org/v2/country/GH/indicator/PA.NUS.FCRF",
+        "col_hdr_path": [],
+        "col_hdr_kind": "subsequent list dict keys",
+        "data_path": [],
+        "data_kind": "subsequent list dict values",
+        "params":
+        {
+            "format": "json"
+        },
+        "cols": {
+            "value": {
+                "rename": "Ghanaian Cedi to USD"
+            },
+            "indicator": {
+                "drop": true
+            },
+            "country": {
+                "drop": true
+            },
+            "countryiso3code": {
+                "drop": true
+            },
+            "unit": {
+                "drop": true
+            },
+            "obs_status": {
+                "drop": true
+            },
+            "decimal": {
+                "drop": true
+            }
+        }
     }
 }
