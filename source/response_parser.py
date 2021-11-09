@@ -36,8 +36,8 @@ SEPARATE_LIST = 'separate list'
 FIRST_DATA_ELEMENT = 'first data element'
 SUBSEQUENT_DATA_ELEMENTS = 'subsequent data elements'
 FIRST_INDEX_KEYED_DICT = 'first index keyed dict'
-LIST_2ND_DICT_KEY = 'list 2nd dict key'
-LIST_SUBSEQUENT_DICT_VALS = 'list subsequent dict values'
+SUBSEQ_LIST_DICT_KEY = 'subsequent list dict keys'
+SUBSEQUENT_LIST_DICT_VALS = 'subsequent list dict values'
 INDEX_KEYED = 'index keyed'
 
 ORIENTATION = 'orientation'
@@ -143,8 +143,8 @@ def _assemble_df_dict(data_kind,
     elif data_kind == SEPARATE_LIST:
         for i, cn in enumerate(col_names):
             df_dict[cn] = [x[i] for x in data_stuff]
-    elif data_kind == LIST_SUBSEQUENT_DICT_VALS:
-        return _extract_df_subsequent_dict_values(data_stuff, col_names)
+    elif data_kind == SUBSEQUENT_LIST_DICT_VALS:
+        return _extract_df_subsequent_list_dict_values(data_stuff, col_names)
     else:
         raise APIConfigurationError(
             f"Unknown data kind: {data_kind}."
@@ -193,10 +193,10 @@ def _extract_df_index_keyed(data_stuff: dict, col_names: list):
     return df_dict
 
 
-def _extract_df_subsequent_dict_values(data_stuff: dict, col_names: list):
+def _extract_df_subsequent_list_dict_values(data_stuff: dict, col_names: list):
     df_dict = dict()
     for cn in col_names:
-        df_dict[cn] = [x.get(cn) for x in data_stuff[1:]]
+        df_dict[cn] = [x.get(cn) for x in data_stuff[1]]
     return df_dict
 
 
@@ -291,7 +291,7 @@ def _extract_index_keyed_dict_cols(col_stuff: Union[dict, list]):
     return [key for key in fst_entry]
 
 
-def _extract_list_2nd_dict_cols(col_stuff: Union[dict, list]):
+def _extract_subseq_list_dict_key(col_stuff: Union[dict, list]):
     """
     Extracts column headers "col_1" and "col_2" from a json list of this form:
 
@@ -300,15 +300,17 @@ def _extract_list_2nd_dict_cols(col_stuff: Union[dict, list]):
             "metadata1": "hello",
             "metadata2": "foo"
         },
-        {
-            "col_1": "val_1",
-            "col_2": "val_2"
-        }
+        [
+            {
+                "col_1": "val_1",
+                "col_2": "val_2"
+            }
+        ]
     ]
 
     """
     assert isinstance(col_stuff, list)
-    return [key for key in col_stuff[1]]
+    return [key for key in col_stuff[1][0]]
 
 
 _COL_HDR_KIND_EXTRACTOR = {
@@ -316,5 +318,5 @@ _COL_HDR_KIND_EXTRACTOR = {
     KEY: _extract_key_cols,
     FIRST_DATA_ELEMENT: _extract_first_data_element_cols,
     FIRST_INDEX_KEYED_DICT: _extract_index_keyed_dict_cols,
-    LIST_2ND_DICT_KEY: _extract_list_2nd_dict_cols
+    SUBSEQ_LIST_DICT_KEY: _extract_subseq_list_dict_key
 }

@@ -82,7 +82,7 @@
     {
         "active": true,
         "name": "Yearly Contributions to Financial Intermediary Funds by Spain",
-        "descr": "Yearly Contributions to Financial Intermediary Funds by Spain from 1994 to 2013 (Excepting some years)",
+        "descr": "Yearly Contributions to Financial Intermediary Funds by Spain from 1994 to 2013",
         "dtype": "time series",
         "stype": "1Y",
         "url": "https://finances.worldbank.org/resource/yyub-va94.json",
@@ -3397,6 +3397,23 @@
             "realtime_end": {
                 "drop": true
             }
+        }
+    },
+    "160":
+    {
+        "active": true,
+        "name": "Kenya - Exports of Goods and Services [The World Bank]",
+        "descr": "Kenya - Exports of Goods and Services [The World Bank]",
+        "dtype": "time series",
+        "stype": "1Y",
+        "url": "https://api.worldbank.org/v2/country/KE/indicator/NE.EXP.GNFS.CD",
+        "col_hdr_path": [],
+        "col_hdr_kind": "subsequent list dict keys",
+        "data_path": [],
+        "data_kind": "subsequent list dict values",
+        "params":
+        {
+            "format": "json"
         }
     }
 }

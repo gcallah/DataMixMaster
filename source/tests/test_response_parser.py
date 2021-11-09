@@ -31,16 +31,18 @@ LIST_2ND_DICT = [
         "metadata1": "hello",
         "metadata2": "foo"
     },
-    {
-        "date": "2020-01-01",
-        "col a": 1,
-        "col b": 2,
-    },
-    {
-        "date": '2020-01-02',
-        "col a": 3,
-        "col b": 4,
-    }
+    [
+        {
+            "date": "2020-01-01",
+            "col a": 1,
+            "col b": 2,
+        },
+        {
+            "date": '2020-01-02',
+            "col a": 3,
+            "col b": 4,
+        }
+    ]
 ]
 
 
@@ -85,10 +87,12 @@ def test_extract_list_2nd_dict_keys():
             "metadata1": "hello",
             "metadata2": "foo"
         },
-        {
-            "col_1": "val_1",
-            "col_2": "val_2"
-        }
+        [
+            {
+                "col_1": "val_1",
+                "col_2": "val_2"
+            }
+        ]
     ]
     """
     api_id = '123456789'
@@ -101,7 +105,7 @@ def test_extract_list_2nd_dict_keys():
         stype="1M",
         url="https://test.col.get.url.com",
         col_hdr_path=[],
-        col_hdr_kind=rp.LIST_2ND_DICT_KEY,
+        col_hdr_kind=rp.SUBSEQ_LIST_DICT_KEY,
         data_path=["irrelevant", "path"],
         data_kind=rp.INDEX_KEYED,
     )
@@ -1104,10 +1108,12 @@ def test_extract_list_2nd_dict_vals():
             "metadata1": "hello",
             "metadata2": "foo"
         },
-        {
-            "col_1": "val_1",
-            "col_2": "val_2"
-        }
+        [
+            {
+                "col_1": "val_1",
+                "col_2": "val_2"
+            }
+        ]
     ]
     """
     api_id = '123456789'
@@ -1120,9 +1126,9 @@ def test_extract_list_2nd_dict_vals():
         stype="1D",
         url="https://test.col.get.url.com",
         col_hdr_path=[],
-        col_hdr_kind=rp.LIST_2ND_DICT_KEY,
+        col_hdr_kind=rp.SUBSEQ_LIST_DICT_KEY,
         data_path=[],
-        data_kind=rp.LIST_SUBSEQUENT_DICT_VALS,
+        data_kind=rp.SUBSEQUENT_LIST_DICT_VALS,
     )
 
     mock_resp = Mock(
