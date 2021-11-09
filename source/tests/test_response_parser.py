@@ -26,6 +26,18 @@ INDEX_KEYED_JSON = {
 }
 
 
+LIST_2ND_DICT_COL_HDRS_KEYS = [
+    {
+        "metadata1": "hello",
+        "metadata2": "foo"
+    },
+    {
+        "col a": 1,
+        "col b": 2,
+    }
+]
+
+
 def test_get_cols_from_first_index_keyed_dict():
     """
     Test that we can get columns from the response's first
@@ -58,6 +70,47 @@ def test_get_cols_from_first_index_keyed_dict():
     assert 'col b' in col_nms
     assert len(col_nms) == 2
 
+
+def test_extract_list_2nd_dict_keys():
+    """
+    Test that we can get the column names from this structure.
+    [
+        {
+            "metadata1": "hello",
+            "metadata2": "foo"
+        },
+        {
+            "col_1": "val_1",
+            "col_2": "val_2"
+        }
+    ]
+    """
+    api_id = '123456789'
+
+    api = dict(
+        active=True,
+        name="a fake api",
+        descr="i help you test",
+        dtype=dsc.TIME_SERIES,
+        stype="1M",
+        url="https://test.col.get.url.com",
+        col_hdr_path=[],
+        col_hdr_kind=rp.LIST_2ND_DICT_KEY,
+        data_path=["irrelevant", "path"],
+        data_kind=rp.INDEX_KEYED,
+    )
+
+    mock_resp_json = LIST_2ND_DICT_COL_HDRS_KEYS
+
+    col_nms = _ColGetter(
+        api_id=api_id,
+        api=api,
+        resp_json=mock_resp_json
+    ).get_col_names()
+
+    assert 'col a' in col_nms
+    assert 'col b' in col_nms
+    assert len(col_nms) == 2
 
 def test_get_cols_from_keys():
     """

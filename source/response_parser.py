@@ -36,6 +36,8 @@ SEPARATE_LIST = 'separate list'
 FIRST_DATA_ELEMENT = 'first data element'
 SUBSEQUENT_DATA_ELEMENTS = 'subsequent data elements'
 FIRST_INDEX_KEYED_DICT = 'first index keyed dict'
+LIST_2ND_DICT_KEY = 'list 2nd dict key'
+LIST_2ND_DICT_VAL = 'list 2nd dict value'
 INDEX_KEYED = 'index keyed'
 
 ORIENTATION = 'orientation'
@@ -196,7 +198,7 @@ class _ColGetter:
     def __init__(self,
                  api_id: str,
                  api: dict,
-                 resp_json: dict):
+                 resp_json: Union[dict, list]):
         self.api_id = api_id
         self.col_hdr_path = api.get(COL_HDR_PATH)
         self.col_hdr_kind = api.get(COL_HDR_KIND)
@@ -280,9 +282,30 @@ def _extract_index_keyed_dict_cols(col_stuff: Union[dict, list]):
     return [key for key in fst_entry]
 
 
+def _extract_list_2nd_dict_cols(col_stuff: Union[dict, list]):
+    """
+    Extracts column headers "col_1" and "col_2" from a json list of this form:
+
+    [
+        {
+            "metadata1": "hello",
+            "metadata2": "foo"
+        },
+        {
+            "col_1": "val_1",
+            "col_2": "val_2"
+        }
+    ]
+
+    """
+    assert isinstance(col_stuff, list)
+    return [key for key in col_stuff[1]]
+
+
 _COL_HDR_KIND_EXTRACTOR = {
     SEPARATE_LIST: _extract_sep_list_cols,
     KEY: _extract_key_cols,
     FIRST_DATA_ELEMENT: _extract_first_data_element_cols,
-    FIRST_INDEX_KEYED_DICT: _extract_index_keyed_dict_cols
+    FIRST_INDEX_KEYED_DICT: _extract_index_keyed_dict_cols,
+    LIST_2ND_DICT_KEY: _extract_list_2nd_dict_cols
 }
