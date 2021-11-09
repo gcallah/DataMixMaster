@@ -4673,5 +4673,170 @@
             "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
             "file_type": "json"
         }
+    },
+    "183": {
+        "active": true,
+        "name": "Uganda Adult Literacy Rate [FRED]",
+        "descr": "Uganda Adult Literacy Rate [FRED]",
+        "cat": "GOVER",
+        "dtype": "time series",
+        "stype": "1Y",
+        "col_hdr_path": [
+            "observations"
+        ],
+        "col_hdr_kind": "key",
+        "data_path": [
+            "observations"
+        ],
+        "data_kind": "value",
+        "url": "https://api.stlouisfed.org/fred/series/observations",
+        "cols": {
+            "value": {
+                "rename": "Uganda Adult Literacy Rate [FRED]"
+            },
+            "realtime_start": {
+                "drop": true
+            },
+            "realtime_end": {
+                "drop": true
+            }
+        },
+        "params": {
+            "series_id": "SEADTLITRZSUGA",
+            "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
+            "file_type": "json"
+        }
+    },
+    "184": {
+        "active": true,
+        "name": "Egypt Adult Literacy Rate [FRED]",
+        "descr": "Egypt Adult Literacy Rate [FRED]",
+        "cat": "GOVER",
+        "dtype": "time series",
+        "stype": "1Y",
+        "col_hdr_path": [
+            "observations"
+        ],
+        "col_hdr_kind": "key",
+        "data_path": [
+            "observations"
+        ],
+        "data_kind": "value",
+        "url": "https://api.stlouisfed.org/fred/series/observations",
+        "cols": {
+            "value": {
+                "rename": "Egypt Adult Literacy Rate [FRED]"
+            },
+            "realtime_start": {
+                "drop": true
+            },
+            "realtime_end": {
+                "drop": true
+            }
+        },
+        "params": {
+            "series_id": "SEADTLITRZSEGY",
+            "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
+            "file_type": "json"
+        }
+    },
+    "185": {
+        "active": true,
+        "name": "Nigeria Adult Literacy Rate [FRED]",
+        "descr": "Nigeria Adult Literacy Rate [FRED]",
+        "cat": "GOVER",
+        "dtype": "time series",
+        "stype": "1Y",
+        "col_hdr_path": [
+            "observations"
+        ],
+        "col_hdr_kind": "key",
+        "data_path": [
+            "observations"
+        ],
+        "data_kind": "value",
+        "url": "https://api.stlouisfed.org/fred/series/observations",
+        "cols": {
+            "value": {
+                "rename": "Nigeria Adult Literacy Rate [FRED]"
+            },
+            "realtime_start": {
+                "drop": true
+            },
+            "realtime_end": {
+                "drop": true
+            }
+        },
+        "params": {
+            "series_id": "SEADTLITRZSNGA",
+            "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
+            "file_type": "json"
+        }
+    },
+    "186": {
+        "active": true,
+        "name": "South Africa Adult Literacy Rate [FRED]",
+        "descr": "South Africa Adult Literacy Rate [FRED]",
+        "cat": "GOVER",
+        "dtype": "time series",
+        "stype": "1Y",
+        "col_hdr_path": [
+            "observations"
+        ],
+        "col_hdr_kind": "key",
+        "data_path": [
+            "observations"
+        ],
+        "data_kind": "value",
+        "url": "https://api.stlouisfed.org/fred/series/observations",
+        "cols": {
+            "value": {
+                "rename": "South Africa Adult Literacy Rate [FRED]"
+            },
+            "realtime_start": {
+                "drop": true
+            },
+            "realtime_end": {
+                "drop": true
+            }
+        },
+        "params": {
+            "series_id": "SEADTLITRZSZAF",
+            "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
+            "file_type": "json"
+        }
+    },
+    "187": {
+        "active": true,
+        "name": "Botswana Adult Literacy Rate [FRED]",
+        "descr": "Botswana Adult Literacy Rate [FRED]",
+        "cat": "GOVER",
+        "dtype": "time series",
+        "stype": "1Y",
+        "col_hdr_path": [
+            "observations"
+        ],
+        "col_hdr_kind": "key",
+        "data_path": [
+            "observations"
+        ],
+        "data_kind": "value",
+        "url": "https://api.stlouisfed.org/fred/series/observations",
+        "cols": {
+            "value": {
+                "rename": "Botswana Adult Literacy Rate [FRED]"
+            },
+            "realtime_start": {
+                "drop": true
+            },
+            "realtime_end": {
+                "drop": true
+            }
+        },
+        "params": {
+            "series_id": "SEADTLITRZSBWA",
+            "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
+            "file_type": "json"
+        }
     }
 }
