@@ -583,8 +583,6 @@ class DataSet(object):
             Constructed from the API's configuration and API call's response.
         """
         api, resp = call(api_id)
-        import sys
-        print(f'{resp.json()=}', file=sys.stderr)
         df = extract_df(api_id, api, resp)
         if api.get(API_COLS):
             _drop_cols(api, df)
