@@ -37,7 +37,7 @@ FIRST_DATA_ELEMENT = 'first data element'
 SUBSEQUENT_DATA_ELEMENTS = 'subsequent data elements'
 FIRST_INDEX_KEYED_DICT = 'first index keyed dict'
 LIST_2ND_DICT_KEY = 'list 2nd dict key'
-LIST_2ND_DICT_VAL = 'list 2nd dict value'
+LIST_SUBSEQUENT_DICT_VALS = 'list subsequent dict values'
 INDEX_KEYED = 'index keyed'
 
 ORIENTATION = 'orientation'
@@ -143,6 +143,8 @@ def _assemble_df_dict(data_kind,
     elif data_kind == SEPARATE_LIST:
         for i, cn in enumerate(col_names):
             df_dict[cn] = [x[i] for x in data_stuff]
+    elif data_kind == LIST_SUBSEQUENT_DICT_VALS:
+        return _extract_df_subsequent_dict_values(data_stuff, col_names)
     else:
         raise APIConfigurationError(
             f"Unknown data kind: {data_kind}."
@@ -188,6 +190,13 @@ def _extract_df_index_keyed(data_stuff: dict, col_names: list):
     data_stuff_vals = [val for _, val in data_stuff.items()]
     for col_nm in col_names:
         df_dict[col_nm] = [x.get(col_nm) for x in data_stuff_vals]
+    return df_dict
+
+
+def _extract_df_subsequent_dict_values(data_stuff: dict, col_names: list):
+    df_dict = dict()
+    for cn in col_names:
+        df_dict[cn] = [x.get(cn) for x in data_stuff[1:]]
     return df_dict
 
 
