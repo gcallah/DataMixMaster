@@ -3414,6 +3414,29 @@
         "params":
         {
             "format": "json"
+        },
+        "cols": {
+            "value": {
+                "rename": "Kenya Exports of Goods and Services (in $)"
+            },
+            "indicator": {
+                "drop": true
+            },
+            "country": {
+                "drop": true
+            },
+            "countryiso3code": {
+                "drop": true
+            },
+            "unit": {
+                "drop": true
+            },
+            "obs_status": {
+                "drop": true
+            },
+            "decimal": {
+                "drop": true
+            }
         }
     }
 }
