@@ -5228,5 +5228,161 @@
                 "drop": true
             }
         }
+    },
+    "198": {
+        "active": true,
+        "name": "Egypt GNI per Capita in US$, Atlas Method [The World Bank]",
+        "descr": "Egypt GNI per Capita in US$, Atlas Method [The World Bank]",
+        "dtype": "time series",
+        "stype": "1Y",
+        "cat": "MACRO",
+        "url": "https://api.worldbank.org/v2/country/EG/indicator/NY.GNP.PCAP.CD",
+        "col_hdr_path": [],
+        "col_hdr_kind": "subsequent list dict keys",
+        "data_path": [],
+        "data_kind": "subsequent list dict values",
+        "params": {
+            "format": "json"
+        },
+        "cols": {
+            "value": {
+                "rename": "Egypt GNI per Capita in US$, Atlas Method [The World Bank]"
+            },
+            "indicator": {
+                "drop": true
+            },
+            "country": {
+                "drop": true
+            },
+            "countryiso3code": {
+                "drop": true
+            },
+            "unit": {
+                "drop": true
+            },
+            "obs_status": {
+                "drop": true
+            },
+            "decimal": {
+                "drop": true
+            }
+        }
+    },
+    "199": {
+        "active": true,
+        "name": "Nigeria GNI per Capita in US$, Atlas Method [The World Bank]",
+        "descr": "Nigeria GNI per Capita in US$, Atlas Method [The World Bank]",
+        "dtype": "time series",
+        "stype": "1Y",
+        "cat": "MACRO",
+        "url": "https://api.worldbank.org/v2/country/NG/indicator/NY.GNP.PCAP.CD",
+        "col_hdr_path": [],
+        "col_hdr_kind": "subsequent list dict keys",
+        "data_path": [],
+        "data_kind": "subsequent list dict values",
+        "params": {
+            "format": "json"
+        },
+        "cols": {
+            "value": {
+                "rename": "Nigeria GNI per Capita in US$, Atlas Method [The World Bank]"
+            },
+            "indicator": {
+                "drop": true
+            },
+            "country": {
+                "drop": true
+            },
+            "countryiso3code": {
+                "drop": true
+            },
+            "unit": {
+                "drop": true
+            },
+            "obs_status": {
+                "drop": true
+            },
+            "decimal": {
+                "drop": true
+            }
+        }
+    },
+    "200": {
+        "active": true,
+        "name": "South Africa GNI per Capita in US$, Atlas Method [The World Bank]",
+        "descr": "South Africa GNI per Capita in US$, Atlas Method [The World Bank]",
+        "dtype": "time series",
+        "stype": "1Y",
+        "cat": "MACRO",
+        "url": "https://api.worldbank.org/v2/country/ZA/indicator/NY.GNP.PCAP.CD",
+        "col_hdr_path": [],
+        "col_hdr_kind": "subsequent list dict keys",
+        "data_path": [],
+        "data_kind": "subsequent list dict values",
+        "params": {
+            "format": "json"
+        },
+        "cols": {
+            "value": {
+                "rename": "South Africa GNI per Capita in US$, Atlas Method [The World Bank]"
+            },
+            "indicator": {
+                "drop": true
+            },
+            "country": {
+                "drop": true
+            },
+            "countryiso3code": {
+                "drop": true
+            },
+            "unit": {
+                "drop": true
+            },
+            "obs_status": {
+                "drop": true
+            },
+            "decimal": {
+                "drop": true
+            }
+        }
+    },
+    "201": {
+        "active": true,
+        "name": "Botswana GNI per Capita in US$, Atlas Method [The World Bank]",
+        "descr": "Botswana GNI per Capita in US$, Atlas Method [The World Bank]",
+        "dtype": "time series",
+        "stype": "1Y",
+        "cat": "MACRO",
+        "url": "https://api.worldbank.org/v2/country/BW/indicator/NY.GNP.PCAP.CD",
+        "col_hdr_path": [],
+        "col_hdr_kind": "subsequent list dict keys",
+        "data_path": [],
+        "data_kind": "subsequent list dict values",
+        "params": {
+            "format": "json"
+        },
+        "cols": {
+            "value": {
+                "rename": "Botswana GNI per Capita in US$, Atlas Method [The World Bank]"
+            },
+            "indicator": {
+                "drop": true
+            },
+            "country": {
+                "drop": true
+            },
+            "countryiso3code": {
+                "drop": true
+            },
+            "unit": {
+                "drop": true
+            },
+            "obs_status": {
+                "drop": true
+            },
+            "decimal": {
+                "drop": true
+            }
+        }
     }
 }
