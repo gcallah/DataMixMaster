@@ -4838,5 +4838,122 @@
             "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
             "file_type": "json"
         }
+    },
+    "188": {
+        "active": true,
+        "name": "Kenya Inflation, Consumer Prices (Annual %) [The World Bank]",
+        "descr": "Kenya Inflation, Consumer Prices (Annual %) [The World Bank]",
+        "dtype": "time series",
+        "stype": "1Y",
+        "cat": "MACRO",
+        "url": "https://api.worldbank.org/v2/country/KE/indicator/FP.CPI.TOTL.ZG",
+        "col_hdr_path": [],
+        "col_hdr_kind": "subsequent list dict keys",
+        "data_path": [],
+        "data_kind": "subsequent list dict values",
+        "params": {
+            "format": "json"
+        },
+        "cols": {
+            "value": {
+                "rename": "Kenya Inflation, Consumer Prices (Annual %) [The World Bank]"
+            },
+            "indicator": {
+                "drop": true
+            },
+            "country": {
+                "drop": true
+            },
+            "countryiso3code": {
+                "drop": true
+            },
+            "unit": {
+                "drop": true
+            },
+            "obs_status": {
+                "drop": true
+            },
+            "decimal": {
+                "drop": true
+            }
+        }
+    },
+    "189": {
+        "active": true,
+        "name": "Ghana Inflation, Consumer Prices (Annual %) [The World Bank]",
+        "descr": "Ghana Inflation, Consumer Prices (Annual %) [The World Bank]",
+        "dtype": "time series",
+        "stype": "1Y",
+        "cat": "MACRO",
+        "url": "https://api.worldbank.org/v2/country/GH/indicator/FP.CPI.TOTL.ZG",
+        "col_hdr_path": [],
+        "col_hdr_kind": "subsequent list dict keys",
+        "data_path": [],
+        "data_kind": "subsequent list dict values",
+        "params": {
+            "format": "json"
+        },
+        "cols": {
+            "value": {
+                "rename": "Ghana Inflation, Consumer Prices (Annual %) [The World Bank]"
+            },
+            "indicator": {
+                "drop": true
+            },
+            "country": {
+                "drop": true
+            },
+            "countryiso3code": {
+                "drop": true
+            },
+            "unit": {
+                "drop": true
+            },
+            "obs_status": {
+                "drop": true
+            },
+            "decimal": {
+                "drop": true
+            }
+        }
+    },
+    "190": {
+        "active": true,
+        "name": "Uganda Inflation, Consumer Prices (Annual %) [The World Bank]",
+        "descr": "Uganda Inflation, Consumer Prices (Annual %) [The World Bank]",
+        "dtype": "time series",
+        "stype": "1Y",
+        "cat": "MACRO",
+        "url": "https://api.worldbank.org/v2/country/UG/indicator/FP.CPI.TOTL.ZG",
+        "col_hdr_path": [],
+        "col_hdr_kind": "subsequent list dict keys",
+        "data_path": [],
+        "data_kind": "subsequent list dict values",
+        "params": {
+            "format": "json"
+        },
+        "cols": {
+            "value": {
+                "rename": "Uganda Inflation, Consumer Prices (Annual %) [The World Bank]"
+            },
+            "indicator": {
+                "drop": true
+            },
+            "country": {
+                "drop": true
+            },
+            "countryiso3code": {
+                "drop": true
+            },
+            "unit": {
+                "drop": true
+            },
+            "obs_status": {
+                "drop": true
+            },
+            "decimal": {
+                "drop": true
+            }
+        }
     }
 }
