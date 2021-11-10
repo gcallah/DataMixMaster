@@ -18,7 +18,7 @@ queries:
         rename: Egypt
   - id: 178
     cols:
-      - name: Nigeria GDP Growth (Annual %) [The World Bank]
+      - name: Nigeria GDP Growth (annual %) [The World Bank]
         rename: Nigeria
   - id: 179
     cols:

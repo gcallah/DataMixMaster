@@ -1,0 +1,33 @@
+
+queries:
+  - id: 181
+    cols:
+      - name: Kenya Adult Literacy Rate [FRED]
+        rename: Kenya
+  - id: 182
+    cols:
+      - name: Ghana Adult Literacy Rate [FRED]
+        rename: Ghana
+  - id: 183
+    cols:
+      - name: Uganda Adult Literacy Rate [FRED]
+        rename: Uganda
+  - id: 184
+    cols:
+      - name: Egypt Adult Literacy Rate [FRED]
+        rename: Egypt
+  - id: 185
+    cols:
+      - name: Nigeria Adult Literacy Rate [FRED]
+        rename: Nigeria
+  - id: 186
+    cols:
+      - name: South Africa Adult Literacy Rate [FRED]
+        rename: South Africa
+  - id: 187
+    cols:
+      - name: Botswana Adult Literacy Rate [FRED]
+        rename: Botswana
+
+post-join:
+  title: Literacy Rates
