@@ -2,10 +2,11 @@
 
 import os
 
-from scripts.state_common import (
+from scripts.sfa.state_common import (
     State, get_states, _write_index
 )
-from scripts.sfa_common import write_ds, fetch_retry
+import scripts.page_gen as pg
+from scripts.page_gen import write_ds, fetch_retry
 import time
 
 PROJ_DIR = os.getenv("PROJ_DIR", default=".")
@@ -40,7 +41,7 @@ def main():
 def _get_env(state: State):
     env = os.environ.copy()
     env['states'] = state.abbr
-    env['SPEC_FILE_NM'] = 'hmda.yaml'
+    env[pg.AQL_FILE_NM] = 'hmda.yaml'
     env['PYTHONPATH'] = PROJ_DIR
 
     return env

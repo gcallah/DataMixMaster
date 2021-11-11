@@ -26,6 +26,26 @@ INDEX_KEYED_JSON = {
 }
 
 
+LIST_2ND_DICT = [
+    {
+        "metadata1": "hello",
+        "metadata2": "foo"
+    },
+    [
+        {
+            "date": "2020-01-01",
+            "col a": 1,
+            "col b": 2,
+        },
+        {
+            "date": '2020-01-02',
+            "col a": 3,
+            "col b": 4,
+        }
+    ]
+]
+
+
 def test_get_cols_from_first_index_keyed_dict():
     """
     Test that we can get columns from the response's first
@@ -57,6 +77,51 @@ def test_get_cols_from_first_index_keyed_dict():
     assert 'col a' in col_nms
     assert 'col b' in col_nms
     assert len(col_nms) == 2
+
+
+def test_extract_list_2nd_dict_keys():
+    """
+    Test that we can get the column names from this structure.
+    [
+        {
+            "metadata1": "hello",
+            "metadata2": "foo"
+        },
+        [
+            {
+                "col_1": "val_1",
+                "col_2": "val_2"
+            }
+        ]
+    ]
+    """
+    api_id = '123456789'
+
+    api = dict(
+        active=True,
+        name="a fake api",
+        descr="i help you test",
+        dtype=dsc.TIME_SERIES,
+        stype="1M",
+        url="https://test.col.get.url.com",
+        col_hdr_path=[],
+        col_hdr_kind=rp.SUBSEQ_LIST_DICT_KEY,
+        data_path=["irrelevant", "path"],
+        data_kind=rp.INDEX_KEYED,
+    )
+
+    mock_resp_json = LIST_2ND_DICT
+
+    col_nms = _ColGetter(
+        api_id=api_id,
+        api=api,
+        resp_json=mock_resp_json
+    ).get_col_names()
+
+    assert 'date' in col_nms
+    assert 'col a' in col_nms
+    assert 'col b' in col_nms
+    assert len(col_nms) == 3
 
 
 def test_get_cols_from_keys():
@@ -1032,4 +1097,51 @@ def test_horizontal_html():
         columns=['Country', 'US', 'Canada'],
         dtype='object'
     )
+    assert df.equals(expected_df)
+
+
+def test_extract_list_2nd_dict_vals():
+    """
+    Test that we can get data from this structure.
+    [
+        {
+            "metadata1": "hello",
+            "metadata2": "foo"
+        },
+        [
+            {
+                "col_1": "val_1",
+                "col_2": "val_2"
+            }
+        ]
+    ]
+    """
+    api_id = '123456789'
+
+    api = dict(
+        active=True,
+        name="a fake api",
+        descr="i help you test",
+        dtype=dsc.TIME_SERIES,
+        stype="1D",
+        url="https://test.col.get.url.com",
+        col_hdr_path=[],
+        col_hdr_kind=rp.SUBSEQ_LIST_DICT_KEY,
+        data_path=[],
+        data_kind=rp.SUBSEQUENT_LIST_DICT_VALS,
+    )
+
+    mock_resp = Mock(
+        json=lambda: LIST_2ND_DICT
+    )
+    df = extract_df(
+        api_id,
+        api,
+        mock_resp
+    )
+
+    expected_df = pd.DataFrame(data=[["2020-01-01", 1, 2],
+                                     ["2020-01-02", 3, 4]],
+                               columns=["date", "col a", "col b"])
+
     assert df.equals(expected_df)

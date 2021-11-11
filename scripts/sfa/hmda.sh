@@ -7,4 +7,4 @@ fi
 
 export OUTPUT_DIR=${OUTPUT_DIR:-"$PROJ_DIR/sfa/state_level/hmda"}
 
-python3 "$PROJ_DIR/scripts/hmda.py" "$DATA_DIR/$1"
+python3 "$PROJ_DIR/scripts/sfa/hmda.py" "$DATA_DIR/$1"

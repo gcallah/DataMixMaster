@@ -1,16 +1,20 @@
+# Copyright © 2021 API MixMaster LLC. All rights reserved.
+"""
+Tests the scripts.page_gen module.
+"""
 import os
 import sys
 from unittest import mock
 from unittest.mock import patch
 
-from scripts.state_common import (
+from scripts.sfa.state_common import (
     State, get_states, HEAD, LOGO_MENU
 )
-from scripts.sfa_common import (
+from scripts.page_gen import (
     get_includes, fetch_retry, _sleep_period,
     MAX_RETRY
 )
-from scripts.covid_unemp import (
+from scripts.sfa.covid_unemp import (
     _set_custom_footnotes, NEW_NAME
 )
 from source.data_set import DataSet, Col, DATA_DESCR
@@ -120,7 +124,7 @@ def test_custom_footnotes():
     assert ds.cols[1].footnotes[DATA_DESCR] == 'i will stay :) '
 
 
-@patch('scripts.sfa_common.subproc_fetch')
+@patch('scripts.page_gen.subproc_fetch')
 @patch('time.sleep')
 def test_retry(sleep, subproc_fetch):
     """

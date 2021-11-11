@@ -1,0 +1,33 @@
+
+queries:
+  - id: 160
+    cols:
+      - name: Kenya Exports of Goods and Services (in $)
+        rename: Kenya
+  - id: 161
+    cols:
+      - name: Ghana Exports of Goods and Services (in $)
+        rename: Ghana
+  - id: 162
+    cols:
+      - name: Uganda Exports of Goods and Services (in $)
+        rename: Uganda
+  - id: 163
+    cols:
+      - name: Egypt Exports of Goods and Services (in $)
+        rename: Egypt
+  - id: 164
+    cols:
+      - name: Nigeria Exports of Goods and Services (in $)
+        rename: Nigeria
+  - id: 165
+    cols:
+      - name: South Africa Exports of Goods and Services (in $)
+        rename: South Africa
+  - id: 166
+    cols:
+      - name: Botswana Exports of Goods and Services (in $)
+        rename: Botswana
+
+post-join:
+  title: "Exports of Goods and Services, in $"

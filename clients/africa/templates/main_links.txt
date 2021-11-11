@@ -1,0 +1,19 @@
+<div class="row" ><div class="column" ><p><a class="section" href="africa_exp.html" >Exports of Goods and Services</a>
+</p>
+</div>
+<div class="column" ><p><a class="section" href="africa_exch.html" >Exchange Rates</a>
+</p>
+</div>
+<div class="column" ><p><a class="section" href="africa_cap_gni.html" >Per Capita GNI</a>
+</p>
+</div>
+<div class="column" ><p><a class="section" href="africa_gdp_growth.html" >GDP Growth</a>
+</p>
+</div>
+<div class="column" ><p><a class="section" href="africa_inflation.html" >Inflation Rates</a>
+</p>
+</div>
+<div class="column" ><p><a class="section" href="africa_literacy.html" >Literacy Rates</a>
+</p>
+</div>
+</div>
