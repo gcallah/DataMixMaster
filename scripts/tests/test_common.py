@@ -10,7 +10,7 @@ from scripts.sfa_common import (
     get_includes, fetch_retry, _sleep_period,
     MAX_RETRY
 )
-from scripts.covid_unemp import (
+from scripts.sfa.covid_unemp import (
     _set_custom_footnotes, NEW_NAME
 )
 from source.data_set import DataSet, Col, DATA_DESCR

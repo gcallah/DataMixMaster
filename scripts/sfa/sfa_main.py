@@ -44,13 +44,13 @@ SL_LIB = [
          descr_nm='Covid Unemployment Data by State',
          dir=None,
          dir_links_file=None,
-         script=Path('../covid_unemp.sh'),
+         script=Path('./covid_unemp.sh'),
          add_env={api.USE_INACT_APIS_STR: 'True'}),
     Page(url_path='hmda/index.html',
          descr_nm='HMDA by State, Sex, and Race',
          dir=None,
          dir_links_file=None,
-         script=Path('../hmda.sh'),
+         script=Path('./hmda.sh'),
          add_env={api.USE_INACT_APIS_STR: 'True'})
 ]
 NL_MM = 'nl_mm'
