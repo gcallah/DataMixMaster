@@ -23,6 +23,7 @@ from collections import namedtuple
 from pathlib import Path
 
 import source.api as api
+import scripts.page_gen as pg
 from common.html_out import div, link, par
 from data import api_db as adb
 from common.params import API_IDS
@@ -62,7 +63,7 @@ NL_MM_LIB = [
          dir=None,
          dir_links_file=None,
          script=Path('../standard.sh'),
-         add_env={'SPEC_FILE_NM': 'sfa_standard_fred.yaml',
+         add_env={pg.AQL_FILE_NM: 'sfa_standard_fred.yaml',
                   'col_nm': 'Percent',
                   'api_id': '42',
                   'file_nm': 'drtscilm',
@@ -73,7 +74,7 @@ NL_MM_LIB = [
          dir=None,
          dir_links_file=None,
          script=Path('../standard.sh'),
-         add_env={'SPEC_FILE_NM': 'sfa_standard_fred.yaml',
+         add_env={pg.AQL_FILE_NM: 'sfa_standard_fred.yaml',
                   'col_nm': 'Percent',
                   'api_id': '43',
                   'file_nm': 'drtscis',
@@ -83,7 +84,7 @@ NL_MM_LIB = [
          dir=None,
          dir_links_file=None,
          script=Path('../standard.sh'),
-         add_env={'SPEC_FILE_NM': 'sfa_standard_fred.yaml',
+         add_env={pg.AQL_FILE_NM: 'sfa_standard_fred.yaml',
                   'col_nm': 'Percent',
                   'api_id': '33',
                   'file_nm': 'drtsclcc',
@@ -93,7 +94,7 @@ NL_MM_LIB = [
          dir=None,
          dir_links_file=None,
          script=Path('../standard.sh'),
-         add_env={'SPEC_FILE_NM': 'sfa_fred.yaml',
+         add_env={pg.AQL_FILE_NM: 'sfa_fred.yaml',
                   'old_col_nm': 'Unemployment Rate',
                   'new_col_nm': 'Percent',
                   'api_id': '0',
@@ -104,7 +105,7 @@ NL_MM_LIB = [
          dir=None,
          dir_links_file=None,
          script=Path('../standard.sh'),
-         add_env={'SPEC_FILE_NM': 'sfa_standard_fred.yaml',
+         add_env={pg.AQL_FILE_NM: 'sfa_standard_fred.yaml',
                   'col_nm': 'Percent',
                   'api_id': '44',
                   'file_nm': 'u6rate',
@@ -114,7 +115,7 @@ NL_MM_LIB = [
          dir=None,
          dir_links_file=None,
          script=Path('../standard.sh'),
-         add_env={'SPEC_FILE_NM': 'sfa_standard_fred.yaml',
+         add_env={pg.AQL_FILE_NM: 'sfa_standard_fred.yaml',
                   'api_id': '22',
                   'col_nm': 'Number',
                   'file_nm': 'ic4wsa',
@@ -125,7 +126,7 @@ NL_MM_LIB = [
          dir_links_file=None,
          script=Path('../standard.sh'),
          add_env={
-             'SPEC_FILE_NM': 'sfa_fred.yaml',
+             pg.AQL_FILE_NM: 'sfa_fred.yaml',
              'api_id': '46',
              'old_col_nm': 'Commercial and Industrial Loans (Billions of USD)',
              'new_col_nm': 'Billions of U.S. Dollars',
@@ -136,7 +137,7 @@ NL_MM_LIB = [
          dir=None,
          dir_links_file=None,
          script=Path('../standard.sh'),
-         add_env={'SPEC_FILE_NM': 'sfa_fred.yaml',
+         add_env={pg.AQL_FILE_NM: 'sfa_fred.yaml',
                   'api_id': '47',
                   'old_col_nm': 'New Housing Units (In Thousands)',
                   'new_col_nm': 'Thousands of Units',
@@ -147,7 +148,7 @@ NL_MM_LIB = [
          dir=None,
          dir_links_file=None,
          script=Path('../standard.sh'),
-         add_env={'SPEC_FILE_NM': 'sfa_standard_fred.yaml',
+         add_env={pg.AQL_FILE_NM: 'sfa_standard_fred.yaml',
                   'api_id': '48',
                   'col_nm': 'Index 1982=100',
                   'file_nm': 'ppiaco',
@@ -157,7 +158,7 @@ NL_MM_LIB = [
          dir=None,
          dir_links_file=None,
          script=Path('../standard.sh'),
-         add_env={'SPEC_FILE_NM': 'sfa_standard_fred.yaml',
+         add_env={pg.AQL_FILE_NM: 'sfa_standard_fred.yaml',
                   'api_id': '49',
                   'col_nm': 'Index 2012=100',
                   'file_nm': 'indpro',
@@ -167,7 +168,7 @@ NL_MM_LIB = [
          dir=None,
          dir_links_file=None,
          script=Path('../standard.sh'),
-         add_env={'SPEC_FILE_NM': 'sfa_standard_fred.yaml',
+         add_env={pg.AQL_FILE_NM: 'sfa_standard_fred.yaml',
                   'api_id': '56',
                   'col_nm': 'Percent Change from Preceding Period, '
                             'Seasonally Adjusted Annual Rate',
@@ -178,7 +179,7 @@ NL_MM_LIB = [
          dir=None,
          dir_links_file=None,
          script=Path('../standard.sh'),
-         add_env={'SPEC_FILE_NM': 'sfa_standard_fred.yaml',
+         add_env={pg.AQL_FILE_NM: 'sfa_standard_fred.yaml',
                   'api_id': '57',
                   'col_nm': 'Percent Change from Preceding Period, '
                             'Seasonally Adjusted Annual Rate',
@@ -189,7 +190,7 @@ NL_MM_LIB = [
          dir=None,
          dir_links_file=None,
          script=Path('../standard.sh'),
-         add_env={'SPEC_FILE_NM': 'sfa_standard_fred.yaml',
+         add_env={pg.AQL_FILE_NM: 'sfa_standard_fred.yaml',
                   'api_id': '58',
                   'col_nm': 'Percent Change from Preceding Period, '
                             'Seasonally Adjusted Annual Rate',
@@ -200,7 +201,7 @@ NL_MM_LIB = [
          dir=None,
          dir_links_file=None,
          script=Path('../standard.sh'),
-         add_env={'SPEC_FILE_NM': 'sfa_standard_fred.yaml',
+         add_env={pg.AQL_FILE_NM: 'sfa_standard_fred.yaml',
                   'api_id': '59',
                   'col_nm': 'Percent Change from Preceding Period, '
                             'Seasonally Adjusted Annual Rate',
@@ -211,7 +212,7 @@ NL_MM_LIB = [
          dir=None,
          dir_links_file=None,
          script=Path('../standard.sh'),
-         add_env={'SPEC_FILE_NM': 'sfa_standard_fred.yaml',
+         add_env={pg.AQL_FILE_NM: 'sfa_standard_fred.yaml',
                   'api_id': '60',
                   'col_nm': 'Percent Change from Preceding Period, '
                             'Seasonally Adjusted Annual Rate',
@@ -222,7 +223,7 @@ NL_MM_LIB = [
          dir=None,
          dir_links_file=None,
          script=Path('../standard.sh'),
-         add_env={'SPEC_FILE_NM': 'sfa_standard_fred.yaml',
+         add_env={pg.AQL_FILE_NM: 'sfa_standard_fred.yaml',
                   'api_id': '61',
                   'col_nm': 'Percent Change from Preceding Period, '
                             'Seasonally Adjusted Annual Rate',
@@ -233,7 +234,7 @@ NL_MM_LIB = [
          dir=None,
          dir_links_file=None,
          script=Path('../standard.sh'),
-         add_env={'SPEC_FILE_NM': 'sfa_standard_fred.yaml',
+         add_env={pg.AQL_FILE_NM: 'sfa_standard_fred.yaml',
                   'api_id': '62',
                   'col_nm': 'Percent Change from Preceding Period, '
                             'Seasonally Adjusted Annual Rate',
@@ -244,7 +245,7 @@ NL_MM_LIB = [
          dir=None,
          dir_links_file=None,
          script=Path('../standard.sh'),
-         add_env={'SPEC_FILE_NM': 'sfa_standard_fred.yaml',
+         add_env={pg.AQL_FILE_NM: 'sfa_standard_fred.yaml',
                   'api_id': '63',
                   'col_nm': 'Percent Change from Preceding Period, '
                             'Seasonally Adjusted Annual Rate',
@@ -256,7 +257,7 @@ NL_MM_LIB = [
          dir=None,
          dir_links_file=None,
          script=Path('../standard.sh'),
-         add_env={'SPEC_FILE_NM': 'sfa_standard_fred.yaml',
+         add_env={pg.AQL_FILE_NM: 'sfa_standard_fred.yaml',
                   'api_id': '64',
                   'col_nm': 'Percent Change from Preceding Period, '
                             'Seasonally Adjusted Annual Rate',
@@ -268,7 +269,7 @@ NL_MM_LIB = [
          dir=None,
          dir_links_file=None,
          script=Path('../standard.sh'),
-         add_env={'SPEC_FILE_NM': 'sfa_standard_fred.yaml',
+         add_env={pg.AQL_FILE_NM: 'sfa_standard_fred.yaml',
                   'api_id': '65',
                   'col_nm': 'Percent Change from Preceding Period, '
                             'Seasonally Adjusted Annual Rate',
@@ -280,7 +281,7 @@ NL_MM_LIB = [
          dir=None,
          dir_links_file=None,
          script=Path('../standard.sh'),
-         add_env={'SPEC_FILE_NM': 'sfa_standard_fred.yaml',
+         add_env={pg.AQL_FILE_NM: 'sfa_standard_fred.yaml',
                   'api_id': '66',
                   'col_nm': 'Percent Change from Preceding Period, '
                             'Seasonally Adjusted Annual Rate',
@@ -292,7 +293,7 @@ NL_MM_LIB = [
          dir=None,
          dir_links_file=None,
          script=Path('../standard.sh'),
-         add_env={'SPEC_FILE_NM': 'sfa_standard_fred.yaml',
+         add_env={pg.AQL_FILE_NM: 'sfa_standard_fred.yaml',
                   'api_id': '67',
                   'col_nm': 'Percent Change from Preceding Period, '
                             'Seasonally Adjusted Annual Rate',
@@ -304,7 +305,7 @@ NL_MM_LIB = [
          dir=None,
          dir_links_file=None,
          script=Path('../standard.sh'),
-         add_env={'SPEC_FILE_NM': 'sfa_standard_fred.yaml',
+         add_env={pg.AQL_FILE_NM: 'sfa_standard_fred.yaml',
                   'api_id': '68',
                   'col_nm': 'Percent Change from Preceding Period, '
                             'Seasonally Adjusted Annual Rate',
@@ -315,7 +316,7 @@ NL_MM_LIB = [
          dir=None,
          dir_links_file=None,
          script=Path('../standard.sh'),
-         add_env={'SPEC_FILE_NM': 'sfa_standard_fred.yaml',
+         add_env={pg.AQL_FILE_NM: 'sfa_standard_fred.yaml',
                   'api_id': '69',
                   'col_nm': 'Percent Change from Preceding Period, '
                             'Seasonally Adjusted Annual Rate',
@@ -326,7 +327,7 @@ NL_MM_LIB = [
          dir=None,
          dir_links_file=None,
          script=Path('../standard.sh'),
-         add_env={'SPEC_FILE_NM': 'sfa_standard_fred.yaml',
+         add_env={pg.AQL_FILE_NM: 'sfa_standard_fred.yaml',
                   'api_id': '70',
                   'col_nm': 'Percent Change from Preceding Period, '
                             'Seasonally Adjusted Annual Rate',
@@ -337,7 +338,7 @@ NL_MM_LIB = [
          dir=None,
          dir_links_file=None,
          script=Path('../standard.sh'),
-         add_env={'SPEC_FILE_NM': 'sfa_standard_fred.yaml',
+         add_env={pg.AQL_FILE_NM: 'sfa_standard_fred.yaml',
                   'api_id': '71',
                   'col_nm': 'Percent Change from Preceding Period, '
                             'Seasonally Adjusted Annual Rate',
@@ -348,7 +349,7 @@ NL_MM_LIB = [
          dir=None,
          dir_links_file=None,
          script=Path('../standard.sh'),
-         add_env={'SPEC_FILE_NM': 'sfa_standard_fred.yaml',
+         add_env={pg.AQL_FILE_NM: 'sfa_standard_fred.yaml',
                   'api_id': '72',
                   'col_nm': 'Percent Change from Preceding Period, '
                             'Seasonally Adjusted Annual Rate',
@@ -359,7 +360,7 @@ NL_MM_LIB = [
          dir=None,
          dir_links_file=None,
          script=Path('../standard.sh'),
-         add_env={'SPEC_FILE_NM': 'sfa_standard_fred.yaml',
+         add_env={pg.AQL_FILE_NM: 'sfa_standard_fred.yaml',
                   'api_id': '73',
                   'col_nm': 'Percent Change from Preceding Period, '
                             'Seasonally Adjusted Annual Rate',
@@ -370,7 +371,7 @@ NL_MM_LIB = [
          dir=None,
          dir_links_file=None,
          script=Path('../standard.sh'),
-         add_env={'SPEC_FILE_NM': 'sfa_standard_fred.yaml',
+         add_env={pg.AQL_FILE_NM: 'sfa_standard_fred.yaml',
                   'api_id': '74',
                   'col_nm': 'Percent Change from Preceding Period, '
                             'Seasonally Adjusted Annual Rate',
@@ -382,7 +383,7 @@ NL_MM_LIB = [
          dir=None,
          dir_links_file=None,
          script=Path('../standard.sh'),
-         add_env={'SPEC_FILE_NM': 'sfa_standard_fred.yaml',
+         add_env={pg.AQL_FILE_NM: 'sfa_standard_fred.yaml',
                   'api_id': '75',
                   'col_nm': 'Percent Change from Preceding Period, '
                             'Seasonally Adjusted Annual Rate',
@@ -394,7 +395,7 @@ NL_MM_LIB = [
          dir=None,
          dir_links_file=None,
          script=Path('../standard.sh'),
-         add_env={'SPEC_FILE_NM': 'sfa_standard_fred.yaml',
+         add_env={pg.AQL_FILE_NM: 'sfa_standard_fred.yaml',
                   'api_id': '76',
                   'col_nm': 'Percent Change from Preceding Period, '
                             'Seasonally Adjusted Annual Rate',
@@ -406,7 +407,7 @@ NL_MM_LIB = [
          dir=None,
          dir_links_file=None,
          script=Path('../standard.sh'),
-         add_env={'SPEC_FILE_NM': 'sfa_standard_fred.yaml',
+         add_env={pg.AQL_FILE_NM: 'sfa_standard_fred.yaml',
                   'api_id': '77',
                   'col_nm': 'Percent Change from Preceding Period, '
                             'Seasonally Adjusted Annual Rate',
@@ -418,7 +419,7 @@ NL_MM_LIB = [
          dir=None,
          dir_links_file=None,
          script=Path('../standard.sh'),
-         add_env={'SPEC_FILE_NM': 'sfa_fred.yaml',
+         add_env={pg.AQL_FILE_NM: 'sfa_fred.yaml',
                   'api_id': '78',
                   'old_col_nm': APIs['78'][RENAME_COLS]['value'],
                   'new_col_nm': 'Percent Change from Preceding Period, '
@@ -431,7 +432,7 @@ NL_MM_LIB = [
          dir=None,
          dir_links_file=None,
          script=Path('../standard.sh'),
-         add_env={'SPEC_FILE_NM': 'sfa_fred.yaml',
+         add_env={pg.AQL_FILE_NM: 'sfa_fred.yaml',
                   'api_id': '79',
                   'old_col_nm': APIs['79'][RENAME_COLS]['value'],
                   'new_col_nm': 'Percent Change from Preceding Period, '
@@ -443,7 +444,7 @@ NL_MM_LIB = [
          dir=None,
          dir_links_file=None,
          script=Path('../standard.sh'),
-         add_env={'SPEC_FILE_NM': 'sfa_fred.yaml',
+         add_env={pg.AQL_FILE_NM: 'sfa_fred.yaml',
                   'api_id': '80',
                   'old_col_nm': APIs['80'][RENAME_COLS]['value'],
                   'new_col_nm': 'Percent Change from Preceding Period, '
@@ -468,7 +469,7 @@ NL_RtN_LIB = [
          dir=None,
          dir_links_file=None,
          script=Path('../standard.sh'),
-         add_env={'SPEC_FILE_NM': 'exhoslusm495s.yaml',
+         add_env={pg.AQL_FILE_NM: 'exhoslusm495s.yaml',
                   'file_nm': 'exhoslusm495s',
                   'OUTPUT_DIR': NL_RtN_OUT_DIR}),
     Page(url_path='totalsa.html',
@@ -476,7 +477,7 @@ NL_RtN_LIB = [
          dir=None,
          dir_links_file=None,
          script=Path('../standard.sh'),
-         add_env={'SPEC_FILE_NM': 'sfa_fred.yaml',
+         add_env={pg.AQL_FILE_NM: 'sfa_fred.yaml',
                   'api_id': '53',
                   'old_col_nm': 'Number of Vehicle Sales (In Millions)',
                   'new_col_nm': 'Millions of Units',
@@ -488,7 +489,7 @@ NL_RtN_LIB = [
          dir_links_file=None,
          script=Path('../standard.sh'),
          add_env={
-            'SPEC_FILE_NM': 'sfa_fred.yaml',
+            pg.AQL_FILE_NM: 'sfa_fred.yaml',
             'api_id': '54',
             'old_col_nm': 'Retail Trade and Food Services Sales (In Millions)',
             'new_col_nm': 'Millions of Dollars',
@@ -499,7 +500,7 @@ NL_RtN_LIB = [
          dir=None,
          dir_links_file=None,
          script=Path('../standard.sh'),
-         add_env={'SPEC_FILE_NM': 'vacc_doses.yaml',
+         add_env={pg.AQL_FILE_NM: 'vacc_doses.yaml',
                   'file_nm': 'vacc_doses',
                   'OUTPUT_DIR': NL_RtN_OUT_DIR,
                   api.USE_INACT_APIS_STR: 'True'}),
@@ -508,7 +509,7 @@ NL_RtN_LIB = [
          dir=None,
          dir_links_file=None,
          script=Path('../standard.sh'),
-         add_env={'SPEC_FILE_NM': 'opentable.yaml',
+         add_env={pg.AQL_FILE_NM: 'opentable.yaml',
                   'api_id': '51',
                   'file_nm': 'opentable',
                   'OUTPUT_DIR': NL_RtN_OUT_DIR}),
@@ -517,7 +518,7 @@ NL_RtN_LIB = [
          dir=None,
          dir_links_file=None,
          script=Path('../standard.sh'),
-         add_env={'SPEC_FILE_NM': 'employment.yaml',
+         add_env={pg.AQL_FILE_NM: 'employment.yaml',
                   'api_id': '81',
                   'file_nm': 'employment',
                   'OUTPUT_DIR': NL_RtN_OUT_DIR}),

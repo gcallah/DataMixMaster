@@ -20,6 +20,7 @@ from source.req_handler import subproc_fetch
 OUTPUT_DIR = os.getenv("OUTPUT_DIR")
 HTML_TEMPLATES = os.getenv("HTML_TEMPLATES", default="./sfa/templates")
 
+AQL_FILE_NM = 'SPEC_FILE_NM'
 HEAD = 'head'
 LOGO_MENU = 'logo_menu'
 DOWNLOAD = 'download'

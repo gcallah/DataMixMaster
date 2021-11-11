@@ -27,6 +27,7 @@ from pathlib import Path
 import source.api as api
 from common.html_out import div, link, par
 from data import api_db as adb
+import scripts.page_gen as pg
 from common.params import API_IDS
 from source.data_set import RENAME_COLS
 
@@ -48,7 +49,7 @@ LIB = [
          dir=None,
          dir_links_file=None,
          script=Path('../standard.sh'),
-         add_env={'SPEC_FILE_NM': 'africa_exp.yaml',
+         add_env={pg.AQL_FILE_NM: 'africa_exp.yaml',
                   'file_nm': 'exports',
                   'OUTPUT_DIR': AFRICA_OUT_DIR})
 ]

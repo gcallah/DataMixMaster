@@ -5,6 +5,7 @@ import os
 from scripts.sfa.state_common import (
     State, get_states, _write_index
 )
+import scripts.page_gen as pg
 from scripts.page_gen import write_ds, fetch_retry
 from source.data_set import DataSet, DATA_DESCR
 import time
@@ -71,7 +72,7 @@ def _get_env(state: State):
     env['full_state'] = state.full_nm
     env['FIPS'] = state.fips
     env['series_id'] = f'{state.abbr}ICLAIMS'
-    env['SPEC_FILE_NM'] = 'covid_jobless_claims.yaml'
+    env[pg.AQL_FILE_NM] = 'covid_jobless_claims.yaml'
     env['PYTHONPATH'] = PROJ_DIR
     for col_nm in STATE_COL_INFO:
         env[col_nm] = STATE_COL_INFO[col_nm][NEW_NAME]
