@@ -3,7 +3,7 @@
         "active": true,
         "name": "Unemployment Rate [FRED]",
         "descr": "Monthly U.S. Unemployment rate since Jan 1st 1948",
-        "cat": "MACRO",
+        "cat": "UNEMP",
         "dtype": "time series",
         "stype": "1M",
         "url": "https://api.stlouisfed.org/fred/series/observations",
@@ -32,7 +32,7 @@
         "active": false,
         "name": "BLS Alabama Unemployment",
         "descr": "BLS Monthly Alabama Unemployment Since Jan 2018",
-        "cat": "MACRO",
+        "cat": "UNEMP",
         "dtype": "time series",
         "stype": "1M",
         "url": "https://api.bls.gov/publicAPI/v1/timeseries/data/",
@@ -396,7 +396,7 @@
         "active": false,
         "name": "Unemployment Rate [FRED]",
         "descr": "FRED Unemployment Rate",
-        "cat": "MACRO",
+        "cat": "UNEMP",
         "dtype": "time series",
         "stype": "1M",
         "col_hdr_path": [
@@ -423,7 +423,7 @@
         "active": true,
         "name": "4-Week Moving Average of Continued Claims (Insured Unemployment) [FRED]",
         "descr": "FRED 4-Week Moving Average of Continued Claims (Insured Unemployment)",
-        "cat": "MACRO",
+        "cat": "UNEMP",
         "dtype": "time series",
         "stype": "7D",
         "col_hdr_path": [
@@ -534,7 +534,7 @@
         "active": true,
         "name": "Continued Claims (Insured Unemployment) [FRED]",
         "descr": "FRED Continued Claims (Insured Unemployment)",
-        "cat": "MACRO",
+        "cat": "UNEMP",
         "dtype": "time series",
         "stype": "7D",
         "col_hdr_path": [
@@ -1116,7 +1116,7 @@
         "active": true,
         "name": "Total Unemployed, Plus All Persons Marginally Attached to the Labor Force, Plus Total Employed Part Time for Economic Reasons, as a % of the Civilian Labor Force Plus All Persons Marginally Attached to the Labor Force (U-6) [FRED]",
         "descr": "FRED Total Unemployed, Plus All Persons Marginally Attached to the Labor Force, Plus Total Employed Part Time for Economic Reasons, as a % of the Civilian Labor Force Plus All Persons Marginally Attached to the Labor Force (U-6)",
-        "cat": "MACRO",
+        "cat": "UNEMP",
         "dtype": "time series",
         "stype": "1M",
         "col_hdr_path": [

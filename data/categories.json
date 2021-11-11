@@ -12,5 +12,6 @@
     "PRODU": "Producer Data",
     "REALE": "Real Estate Markets",
     "SOVER": "Sovereign Debt Markets",
-    "TRADE": "International Trade"
+    "TRADE": "International Trade",
+    "UNEMP": "Unemployment"
 }
