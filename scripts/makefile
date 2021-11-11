@@ -6,3 +6,6 @@ export HTML_TEMPLATES = $(PROJ_DIR)/sfa/templates
 
 sfa_data:
 	cd sfa; make sfa_data
+
+africa_data:
+	cd africa; make africa_data

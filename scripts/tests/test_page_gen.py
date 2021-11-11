@@ -1,3 +1,7 @@
+# Copyright © 2021 API MixMaster LLC. All rights reserved.
+"""
+Tests the scripts.page_gen module.
+"""
 import os
 import sys
 from unittest import mock
