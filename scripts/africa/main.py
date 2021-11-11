@@ -1,0 +1,114 @@
+# Copyright © 2021 API MixMaster LLC. All rights reserved.
+"""
+** NOT READY FOR PROD USE**
+
+Writes all pages for our Africa Dashboard.
+
+Attributes
+----------
+Page: namedtuple
+    Contains data about the page to be generated:
+        url_path - the name of the page's url
+        descr_nm - the page link's text
+        dir - if the page serves as a directory of other pages, this will be
+              a list of pages.
+        dir_links_file - if not null, the path to the include file with links
+                         to other pages
+        script - if not null, the name of the shell script to call to generate
+                 the page
+        add_env - dict of vars to add to script's env
+"""
+import os
+import subprocess
+
+from collections import namedtuple
+from pathlib import Path
+
+import source.api as api
+from common.html_out import div, link, par
+from data import api_db as adb
+from common.params import API_IDS
+from source.data_set import RENAME_COLS
+
+AFRICA_DIR = Path(os.getenv("AFRICA_DIR"))
+TEMPLATES_DIR = os.getenv("TEMPLATES_DIR", default="../../sfa/templates")
+Page = namedtuple('Page', ['url_path',
+                           'descr_nm',
+                           'dir',
+                           'dir_links_file',
+                           'script',
+                           'add_env'])
+APIs = adb.get_apis(active_only=True)
+
+AFRICA_OUT_DIR = AFRICA_DIR
+
+LIB = [
+    Page(url_path='africa_exp.html',
+         descr_nm='Exports',
+         dir=None,
+         dir_links_file=None,
+         script=Path('../standard.sh'),
+         add_env={'SPEC_FILE_NM': 'africa_exp.yaml',
+                  'file_nm': 'exports',
+                  'OUTPUT_DIR': AFRICA_OUT_DIR})
+]
+
+
+def main():
+    """
+    Fetches data for and writes all sfa pages.
+    """
+    make_dir_incls(MAIN_PAGE)
+
+
+def make_dir_incls(page):
+    """
+    Writes include file with links to child pages. Then do the same for the
+    child pages.
+    """
+    if page.script:
+        call_script(page)
+    elif page.dir:
+        write_dir(page)
+
+
+def write_dir(page):
+    write_links(page)
+    for page in page.dir:
+        make_dir_incls(page)
+
+
+def write_links(page):
+    txt = get_links(page)
+    page.dir_links_file.write_text(txt)
+
+
+def get_links(page):
+    """
+    Makes the HTML to link to the child pages.
+    """
+    txt = ''
+    for p in page.dir:
+        txt += get_link(p)
+    txt = div(txt, class_='row')
+    return txt
+
+
+def get_link(page: Page):
+    txt = page.descr_nm
+    txt = link(txt, dest=page.url_path, attrs={'class': 'section'})
+    txt = par(txt)
+    return div(txt, class_='column')
+
+
+def call_script(page: Page):
+    env = os.environ.copy()
+    if page.add_env:
+        env.update(page.add_env)
+    subprocess.run([page.script.absolute(),
+                    'states.csv'],
+                   env=env)
+
+
+if __name__ == '__main__':
+    main()
