@@ -24,15 +24,14 @@ import subprocess
 from collections import namedtuple
 from pathlib import Path
 
-import source.api as api
 from common.html_out import div, link, par
 from data import api_db as adb
 import scripts.page_gen as pg
-from common.params import API_IDS
-from source.data_set import RENAME_COLS
 
 AFRICA_DIR = Path(os.getenv("AFRICA_DIR"))
-TEMPLATES_DIR = os.getenv("TEMPLATES_DIR", default="../../sfa/templates")
+TEMPLATES_DIR = os.getenv(
+    "TEMPLATES_DIR", default=f"{AFRICA_DIR.absolute()}/templates"
+)
 Page = namedtuple('Page', ['url_path',
                            'descr_nm',
                            'dir',
@@ -53,6 +52,16 @@ LIB = [
                   'file_nm': 'exports',
                   'OUTPUT_DIR': AFRICA_OUT_DIR})
 ]
+
+
+MAIN_PAGE = Page(
+    url_path='index.html',
+    descr_nm=None,
+    dir=LIB,
+    dir_links_file=Path(TEMPLATES_DIR) / 'main_links.txt',
+    script=None,
+    add_env=None
+)
 
 
 def main():
