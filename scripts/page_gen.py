@@ -1,4 +1,7 @@
 # Copyright © 2021 API MixMaster LLC. All rights reserved.
+"""
+Contains methods for generating dataset pages.
+"""
 
 import os
 import time

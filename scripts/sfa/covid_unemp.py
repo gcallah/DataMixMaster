@@ -5,7 +5,7 @@ import os
 from scripts.sfa.state_common import (
     State, get_states, _write_index
 )
-from scripts.sfa_common import write_ds, fetch_retry
+from scripts.page_gen import write_ds, fetch_retry
 from source.data_set import DataSet, DATA_DESCR
 import time
 
