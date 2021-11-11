@@ -2,7 +2,7 @@
 
 import os
 
-from scripts.state_common import (
+from scripts.sfa.state_common import (
     State, get_states, _write_index
 )
 from scripts.sfa_common import write_ds, fetch_retry
