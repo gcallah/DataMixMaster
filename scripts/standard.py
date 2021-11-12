@@ -4,7 +4,7 @@ For fetching DataSets that don't require much special support.
 """
 import os
 
-from scripts.sfa_common import fetch_retry, write_ds
+from scripts.page_gen import fetch_retry, write_ds
 
 PROJ_DIR = os.getenv("PROJ_DIR", default=".")
 

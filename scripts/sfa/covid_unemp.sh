@@ -7,4 +7,4 @@ fi
 
 export OUTPUT_DIR=${OUTPUT_DIR:-"$PROJ_DIR/sfa/state_level/covid_unemp"}
 
-python3 "$PROJ_DIR/scripts/covid_unemp.py" "$DATA_DIR/$1"
+python3 "$PROJ_DIR/scripts/sfa/covid_unemp.py" "$DATA_DIR/$1"

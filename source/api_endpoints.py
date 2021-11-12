@@ -11,10 +11,12 @@ from flask import (
     Flask, render_template, request, make_response, redirect
 )
 from flask_cors import CORS
-from flask_restx import Resource, Api, fields  # , fields
+import flask_restx as frx
+from flask_restx import Resource, Api, fields
 from werkzeug.routing import Rule
 
 import clients.sfa as sfa
+import clients.africa as africa
 import user_auth as ua
 import subscription as sb
 
@@ -65,7 +67,11 @@ REQ_API_FLDS = [ds.NAME, ds.DESCR, ds.DTYPE, ds.STYPE, ds.OUR_HDRS,
 
 checkout_session_fields = api.model('CheckoutSession', {
     sb.USER_EMAIL: fields.String,
-    sb.TIER_ABBR: fields.String,
+    sb.TIER_ID: fields.Integer,
+})
+
+customer_portal_fields = api.model('CustomerPortal', {
+    sb.USER_EMAIL: fields.String,
 })
 
 signup_fields = api.model('SignUp', {
@@ -104,6 +110,8 @@ FETCH_DATA = '/fetch_data'
 HOME = '/Home'
 HELLO = '/hello'
 CHECKOUT_SESSION = '/create_checkout_session'
+PAY_PROV_WEBHOOK = '/pay_prov_webhook'
+CUSTOMER_PORTAL = '/create_customer_portal_session'
 
 # The following is for our tests:
 VALID_ENDPOINTS = [SIGNUP, LOGIN, VALID_KEY, APIS, HOME, ENDPOINTS,
@@ -112,6 +120,32 @@ VALID_ENDPOINTS = [SIGNUP, LOGIN, VALID_KEY, APIS, HOME, ENDPOINTS,
 
 def get_req_headers():
     return dict(request.headers)
+
+
+@api.route(PAY_PROV_WEBHOOK)
+class PayProvWebhook(frx.Resource):
+    """
+    Webhook for our payment provider's use.
+    """
+    def post(self):
+        return sb.pay_prov_webhook(
+            request.headers,
+            request.get_data(as_text=True)
+        )
+
+
+@api.route(CUSTOMER_PORTAL)
+class CustomerPortal(frx.Resource):
+    """
+    For handling our customer portal.
+    """
+    @api.expect(customer_portal_fields)
+    def post(self):
+        """
+        Redirects to our payment provider's customer portal page.
+        """
+        ua.valid_key(get_req_headers())
+        return sb.redirect_to_customer_portal(request.json)
 
 
 @api.route(CHECKOUT_SESSION)
@@ -123,7 +157,7 @@ class CheckoutSession(Resource):
     @api.expect(checkout_session_fields)
     def post(self):
         ua.valid_key(get_req_headers())
-        return sb.setup_redirect_to_pay_prov(request.json)
+        return sb.redirect_to_pay_prov(request.json)
 
 
 @api.route(SIGNUP)
@@ -206,6 +240,26 @@ class SFAHome(Resource):
             return redirect(f'/{sfa.SFA_DIR}/{sfa.DEF_PAGE}')
         return make_response(sfa.get_page(PROJ_DIR,
                                           path=path).read_text())
+
+
+@api.route(f'/{africa.AFRICA_DIR}')
+@api.route(f'/{africa.AFRICA_DIR}/<path:path>')
+class AfricaHome(Resource):
+    """
+    Our class for handling static web pages served from our flaskrestx server.
+    """
+    def get(self, path=None):
+        """
+        Return a page from the sfa dashboard.
+        """
+        if not path:
+            return redirect(f'/{africa.AFRICA_DIR}/{sfa.DEF_PAGE}')
+        return make_response(
+            africa.get_page(
+                PROJ_DIR,
+                path=path
+            ).read_text()
+        )
 
 
 @api.route(HELLO)

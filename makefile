@@ -8,6 +8,10 @@ sfa_data: FORCE
 	cd $(SCRIPTS_DIR); make sfa_data
 	cd $(SFA_DIR); make all_local
 
+africa_data:
+	cd $(SCRIPTS_DIR); make africa_data
+	cd $(AFRICA_DIR); make all_local
+
 user_report: FORCE
 	cd $(REPORTS_DIR); make user_report
 
@@ -25,12 +29,14 @@ dev_container: Dockerfile  $(REQ_DIR)/requirements-dev.txt
 
 all_tests: FORCE
 	cd $(AQL_DIR); make tests
+	cd $(DATA_DIR); make tests
 	cd $(SOURCE_DIR); make tests
 	cd $(USER_AUTH_DIR); make tests
 	cd $(LIB_DIR); make tests
 	cd $(SCRIPTS_DIR); make tests
 	cd $(CONV_DIR); make tests
 	cd $(DATASET_DIR); make tests
+	cd $(SUBSCRIPTION_DIR); make tests
 
 tests: FORCE
 	echo "Run make all_tests from top level dir."

@@ -17,6 +17,34 @@ Base = declarative_base()
 ID = 'id'
 AMT_CENTS = 'amt_cents'
 PAY_PROV_ID = 'payment_provider_id'
+NAME = 'name'
+DEF_TIER_ID = 0
+
+
+def get_user_json(email: str) -> dict:
+    """
+    Returns a dictionary representing a user.
+    """
+    with Session() as session:
+        row = session.execute(
+            select(User).where(User.email == email)
+        ).fetchone()
+        if not row or not row.User:
+            raise Exception(f"No user found with email {email}.")
+        return _user_row_dict(row)
+
+
+def _user_row_dict(row) -> dict:
+    """
+    Returns a dict from a SQLAlechemy result row.
+    """
+    return {
+        'first_name': row.User.first_name,
+        'last_name': row.User.last_name,
+        'email': row.User.email,
+        'num_logins': row.User.num_logins,
+        PAY_PROV_ID: row.User.pay_prov_id
+    }
 
 
 def get_all_users_json() -> list:
@@ -25,17 +53,15 @@ def get_all_users_json() -> list:
     """
     with Session() as session:
         return [
-            {
-                'first_name': res.User.first_name,
-                'last_name': res.User.last_name,
-                'email': res.User.email,
-                'num_logins': res.User.num_logins
-            }
-            for res in list(session.execute(select(User)).fetchall())
+            _user_row_dict(row)
+            for row in list(session.execute(select(User)).fetchall())
         ]
 
 
-def update_pay_prov_session_id(email: str, session_id: str):
+def set_pay_prov_sid(email: str, session_id: str):
+    """
+    Updates a user's session id.
+    """
     with Session() as session:
         session.execute(
             update(User).
@@ -45,14 +71,40 @@ def update_pay_prov_session_id(email: str, session_id: str):
         session.commit()
 
 
-def get_tier_price_json(tier_abbr: str) -> typ.Optional[dict]:
+def set_user_pay_prov_id(sid: str, user_pay_prov_id: str):
+    """
+    Identifies a user by his session id and sets his payment provider id.
+    """
+    with Session() as session:
+        session.execute(
+            update(User).
+            where(User.pay_prov_session_id == sid).
+            values(pay_prov_id=user_pay_prov_id)
+        )
+        session.commit()
+
+
+def clear_pay_prov_sid(sid: str):
+    """
+    Nulls-out a user's session id.
+    """
+    with Session() as session:
+        session.execute(
+            update(User).
+            where(User.pay_prov_session_id == sid).
+            values(pay_prov_session_id=None)
+        )
+        session.commit()
+
+
+def get_tier_price_json(tier_id: int) -> typ.Optional[dict]:
     """
     Returns information about the price associated with the Tier.
     """
     with Session() as session:
         stmt = select(Tier).join(
             Price, Tier.price_id == Price.id
-        ).where(Tier.abbr == tier_abbr)
+        ).where(Tier.id == tier_id)
         res = session.execute(stmt).fetchone()
         if not res:
             # todo: custom exception
@@ -69,24 +121,62 @@ def get_tier_price_json(tier_abbr: str) -> typ.Optional[dict]:
     return ret
 
 
+def get_tier_by_ppid(ppid: str):
+    """
+    Get a tier by its payment provider id.
+    """
+    with Session() as session:
+        res = session.execute(
+            select(Tier).where(Tier.pay_prov_id == ppid)
+        ).fetchone()
+        if not res or not res.Tier:
+            # todo: custom exception
+            raise Exception("No tier found.")
+        ret = {
+            ID: res.Tier.id,
+            NAME: res.Tier.name,
+        }
+    return ret
+
+
+def set_user_tier(user_ppid, tier_id):
+    with Session() as session:
+        session.execute(
+            update(User).
+            where(User.pay_prov_id == user_ppid).
+            values(tier_id=tier_id)
+        )
+        session.commit()
+
+
+def cancel_user_subscription(user_ppid):
+    set_user_tier(user_ppid, DEF_TIER_ID)
+
+
 class BaseMixin:
     """
     Contains methods useful for all of our model classes.
     """
     def save(self):
         """
-        Inserts/Updates User in DB.
-
-        Returns
-        -------
-        user: User
-            The user object.
+        Inserts/Updates ORM object into the DB.
         """
         with Session() as session:
             session.add(self)
             session.commit()
             session.expunge(self)
         return self
+
+    @classmethod
+    def get(cls, id_):
+        """
+        Loads an ORM object from the DB.
+        """
+        with Session() as session:
+            res = session.execute(
+                select(cls).where(cls.id == id_)
+            ).fetchone()
+        return getattr(res, cls.__name__)
 
 
 class Price(Base, BaseMixin):
@@ -103,6 +193,7 @@ class Price(Base, BaseMixin):
 
 
 DEF_TIER_ABBR = 'def_abbr'
+DEF_TIER_NM = 'default tier name'
 
 
 class Tier(Base, BaseMixin):
@@ -113,13 +204,12 @@ class Tier(Base, BaseMixin):
 
     id = Column(Integer, primary_key=True, nullable=False)
     price_id = Column(Integer, ForeignKey('price.id'), unique=True)
-    # todo: add unique constraint to abbr col
-    abbr = Column(String,
-                  default=DEF_TIER_ABBR,
-                  server_default=DEF_TIER_ABBR,
+    name = Column(String,
+                  default=DEF_TIER_NM,
+                  server_default=DEF_TIER_NM,
                   nullable=False,
                   unique=True)
-
+    pay_prov_id = Column(String)
     price = relationship("Price", back_populates="tier")
 
 
@@ -143,6 +233,8 @@ class User(Base, BaseMixin):
     pw_reset_tok_issue_time = Column(DateTime)
     pw_reset_salt = Column(String)
     pay_prov_session_id = Column(String)
+    pay_prov_id = Column(String)  # todo: make unique?
+    tier_id = Column(Integer, ForeignKey('tier.id'))
 
     def __repr__(self):
         return f"""

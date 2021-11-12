@@ -5,4 +5,7 @@ include ../common.mk
 export HTML_TEMPLATES = $(PROJ_DIR)/sfa/templates
 
 sfa_data:
-	sh sfa_main.sh
+	cd sfa; make sfa_data
+
+africa_data:
+	cd africa; make africa_data
