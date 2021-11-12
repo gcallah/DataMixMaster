@@ -1,0 +1,26 @@
+<html>
+
+<head>
+<!--include head.txt -->
+  <title>
+    About the Africa Dashboard
+  </title>
+</head>
+
+<body>
+<!--include logo-menu.txt -->
+  <h1>
+    About the SFA Dashboard
+  </h1>
+  <div class="main-body">
+      <h2>
+          About the Africa Dashboard
+      </h2>
+
+      <p>
+          These pages are updated nightly by KouKou Data.
+      </p>
+  </div>
+</body>
+
+</html>
