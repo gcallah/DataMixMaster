@@ -50,7 +50,7 @@ LIB = [
          script=Path('../standard.sh'),
          add_env={pg.AQL_FILE_NM: 'africa_exp.yaml',
                   pg.OUT_FILE: 'exports',
-                  'OUTPUT_DIR': AFRICA_OUT_DIR}),
+                  pg.OUTPUT_DIR: AFRICA_OUT_DIR}),
     Page(url_path='exchange_rates.html',
          descr_nm='Exchange Rates',
          dir=None,
@@ -58,7 +58,7 @@ LIB = [
          script=Path('../standard.sh'),
          add_env={pg.AQL_FILE_NM: 'africa_exch.yaml',
                   pg.OUT_FILE: 'exchange_rates',
-                  'OUTPUT_DIR': AFRICA_OUT_DIR}),
+                  pg.OUTPUT_DIR: AFRICA_OUT_DIR}),
     Page(url_path='cap_gni.html',
          descr_nm='Per Capita GNI',
          dir=None,
@@ -66,7 +66,7 @@ LIB = [
          script=Path('../standard.sh'),
          add_env={pg.AQL_FILE_NM: 'africa_cap_gni.yaml',
                   pg.OUT_FILE: 'cap_gni',
-                  'OUTPUT_DIR': AFRICA_OUT_DIR}),
+                  pg.OUTPUT_DIR: AFRICA_OUT_DIR}),
     Page(url_path='gdp_growth.html',
          descr_nm='GDP Growth',
          dir=None,
@@ -74,7 +74,7 @@ LIB = [
          script=Path('../standard.sh'),
          add_env={pg.AQL_FILE_NM: 'africa_gdp_growth.yaml',
                   pg.OUT_FILE: 'gdp_growth',
-                  'OUTPUT_DIR': AFRICA_OUT_DIR}),
+                  pg.OUTPUT_DIR: AFRICA_OUT_DIR}),
     Page(url_path='inflation.html',
          descr_nm='Inflation Rates',
          dir=None,
@@ -82,7 +82,7 @@ LIB = [
          script=Path('../standard.sh'),
          add_env={pg.AQL_FILE_NM: 'africa_inflation.yaml',
                   pg.OUT_FILE: 'inflation',
-                  'OUTPUT_DIR': AFRICA_OUT_DIR}),
+                  pg.OUTPUT_DIR: AFRICA_OUT_DIR}),
     Page(url_path='literacy.html',
          descr_nm='Literacy Rates',
          dir=None,
@@ -90,7 +90,7 @@ LIB = [
          script=Path('../standard.sh'),
          add_env={pg.AQL_FILE_NM: 'africa_literacy.yaml',
                   pg.OUT_FILE: 'literacy',
-                  'OUTPUT_DIR': AFRICA_OUT_DIR})
+                  pg.OUTPUT_DIR: AFRICA_OUT_DIR})
 ]
 
 
