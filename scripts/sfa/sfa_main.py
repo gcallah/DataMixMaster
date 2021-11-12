@@ -66,7 +66,7 @@ NL_MM_LIB = [
          add_env={pg.AQL_FILE_NM: 'sfa_standard_fred.yaml',
                   'col_nm': 'Percent',
                   'api_id': '42',
-                  'file_nm': 'drtscilm',
+                  pg.OUT_FILE: 'drtscilm',
                   'OUTPUT_DIR': NL_MM_OUT_DIR}),
     Page(url_path='drtscis.html',
          descr_nm='Senior Loan Officer Opinion Survey - Commercial Loans '
@@ -77,7 +77,7 @@ NL_MM_LIB = [
          add_env={pg.AQL_FILE_NM: 'sfa_standard_fred.yaml',
                   'col_nm': 'Percent',
                   'api_id': '43',
-                  'file_nm': 'drtscis',
+                  pg.OUT_FILE: 'drtscis',
                   'OUTPUT_DIR': NL_MM_OUT_DIR}),
     Page(url_path='drtsclcc.html',
          descr_nm='Senior Loan Officer Opinion Survey - Consumer Loans',
@@ -87,7 +87,7 @@ NL_MM_LIB = [
          add_env={pg.AQL_FILE_NM: 'sfa_standard_fred.yaml',
                   'col_nm': 'Percent',
                   'api_id': '33',
-                  'file_nm': 'drtsclcc',
+                  pg.OUT_FILE: 'drtsclcc',
                   'OUTPUT_DIR': NL_MM_OUT_DIR}),
     Page(url_path='unrate.html',
          descr_nm='Unemployment Rate',
@@ -98,7 +98,7 @@ NL_MM_LIB = [
                   'old_col_nm': 'Unemployment Rate',
                   'new_col_nm': 'Percent',
                   'api_id': '0',
-                  'file_nm': 'unrate',
+                  pg.OUT_FILE: 'unrate',
                   'OUTPUT_DIR': NL_MM_OUT_DIR}),
     Page(url_path='u6rate.html',
          descr_nm='Total Unemployment Rate',
@@ -108,7 +108,7 @@ NL_MM_LIB = [
          add_env={pg.AQL_FILE_NM: 'sfa_standard_fred.yaml',
                   'col_nm': 'Percent',
                   'api_id': '44',
-                  'file_nm': 'u6rate',
+                  pg.OUT_FILE: 'u6rate',
                   'OUTPUT_DIR': NL_MM_OUT_DIR}),
     Page(url_path='ic4wsa.html',
          descr_nm='Initial Jobless Claims 4 week moving average',
@@ -118,7 +118,7 @@ NL_MM_LIB = [
          add_env={pg.AQL_FILE_NM: 'sfa_standard_fred.yaml',
                   'api_id': '22',
                   'col_nm': 'Number',
-                  'file_nm': 'ic4wsa',
+                  pg.OUT_FILE: 'ic4wsa',
                   'OUTPUT_DIR': NL_MM_OUT_DIR}),
     Page(url_path='totci.html',
          descr_nm='Commercial Loans Held at Banks',
@@ -130,7 +130,7 @@ NL_MM_LIB = [
              'api_id': '46',
              'old_col_nm': 'Commercial and Industrial Loans (Billions of USD)',
              'new_col_nm': 'Billions of U.S. Dollars',
-             'file_nm': 'totci',
+             pg.OUT_FILE: 'totci',
              'OUTPUT_DIR': NL_MM_OUT_DIR}),
     Page(url_path='houst.html',
          descr_nm='Housing Starts',
@@ -141,7 +141,7 @@ NL_MM_LIB = [
                   'api_id': '47',
                   'old_col_nm': 'New Housing Units (In Thousands)',
                   'new_col_nm': 'Thousands of Units',
-                  'file_nm': 'houst',
+                  pg.OUT_FILE: 'houst',
                   'OUTPUT_DIR': NL_MM_OUT_DIR}),
     Page(url_path='ppiaco.html',
          descr_nm='US Producer Price Index',
@@ -151,7 +151,7 @@ NL_MM_LIB = [
          add_env={pg.AQL_FILE_NM: 'sfa_standard_fred.yaml',
                   'api_id': '48',
                   'col_nm': 'Index 1982=100',
-                  'file_nm': 'ppiaco',
+                  pg.OUT_FILE: 'ppiaco',
                   'OUTPUT_DIR': NL_MM_OUT_DIR}),
     Page(url_path='indpro.html',
          descr_nm='US Industrial Production Index',
@@ -161,7 +161,7 @@ NL_MM_LIB = [
          add_env={pg.AQL_FILE_NM: 'sfa_standard_fred.yaml',
                   'api_id': '49',
                   'col_nm': 'Index 2012=100',
-                  'file_nm': 'indpro',
+                  pg.OUT_FILE: 'indpro',
                   'OUTPUT_DIR': NL_MM_OUT_DIR}),
     Page(url_path='a191rl1q225sbea.html',
          descr_nm='Real Gross Domestic Product',
@@ -172,7 +172,7 @@ NL_MM_LIB = [
                   'api_id': '56',
                   'col_nm': 'Percent Change from Preceding Period, '
                             'Seasonally Adjusted Annual Rate',
-                  'file_nm': 'a191rl1q225sbea',
+                  pg.OUT_FILE: 'a191rl1q225sbea',
                   'OUTPUT_DIR': NL_MM_OUT_DIR}),
     Page(url_path='dpcerl1q225sbea.html',
          descr_nm='Real Personal Consumption Expenditures',
@@ -183,7 +183,7 @@ NL_MM_LIB = [
                   'api_id': '57',
                   'col_nm': 'Percent Change from Preceding Period, '
                             'Seasonally Adjusted Annual Rate',
-                  'file_nm': 'dpcerl1q225sbea',
+                  pg.OUT_FILE: 'dpcerl1q225sbea',
                   'OUTPUT_DIR': NL_MM_OUT_DIR}),
     Page(url_path='dgdsrl1q225sbea.html',
          descr_nm='Real Personal Consumption Expenditures: Goods',
@@ -194,7 +194,7 @@ NL_MM_LIB = [
                   'api_id': '58',
                   'col_nm': 'Percent Change from Preceding Period, '
                             'Seasonally Adjusted Annual Rate',
-                  'file_nm': 'dgdsrl1q225sbea',
+                  pg.OUT_FILE: 'dgdsrl1q225sbea',
                   'OUTPUT_DIR': NL_MM_OUT_DIR}),
     Page(url_path='ddurrl1q225sbea.html',
          descr_nm='Real Personal Consumption Expenditures: Goods',
@@ -205,7 +205,7 @@ NL_MM_LIB = [
                   'api_id': '59',
                   'col_nm': 'Percent Change from Preceding Period, '
                             'Seasonally Adjusted Annual Rate',
-                  'file_nm': 'ddurrl1q225sbea',
+                  pg.OUT_FILE: 'ddurrl1q225sbea',
                   'OUTPUT_DIR': NL_MM_OUT_DIR}),
     Page(url_path='dndgrl1q225sbea.html',
          descr_nm='Real Personal Consumption Expenditures: Goods',
@@ -216,7 +216,7 @@ NL_MM_LIB = [
                   'api_id': '60',
                   'col_nm': 'Percent Change from Preceding Period, '
                             'Seasonally Adjusted Annual Rate',
-                  'file_nm': 'dndgrl1q225sbea',
+                  pg.OUT_FILE: 'dndgrl1q225sbea',
                   'OUTPUT_DIR': NL_MM_OUT_DIR}),
     Page(url_path='dserrl1q225sbea.html',
          descr_nm='Real Personal Consumption Expenditures: Services',
@@ -227,7 +227,7 @@ NL_MM_LIB = [
                   'api_id': '61',
                   'col_nm': 'Percent Change from Preceding Period, '
                             'Seasonally Adjusted Annual Rate',
-                  'file_nm': 'dserrl1q225sbea',
+                  pg.OUT_FILE: 'dserrl1q225sbea',
                   'OUTPUT_DIR': NL_MM_OUT_DIR}),
     Page(url_path='a006rl1q225sbea.html',
          descr_nm='Real Gross Private Domestic Investment',
@@ -238,7 +238,7 @@ NL_MM_LIB = [
                   'api_id': '62',
                   'col_nm': 'Percent Change from Preceding Period, '
                             'Seasonally Adjusted Annual Rate',
-                  'file_nm': 'a006rl1q225sbea',
+                  pg.OUT_FILE: 'a006rl1q225sbea',
                   'OUTPUT_DIR': NL_MM_OUT_DIR}),
     Page(url_path='a007rl1q225sbea.html',
          descr_nm='Real Gross Private Domestic Investment: Fixed Investment',
@@ -249,7 +249,7 @@ NL_MM_LIB = [
                   'api_id': '63',
                   'col_nm': 'Percent Change from Preceding Period, '
                             'Seasonally Adjusted Annual Rate',
-                  'file_nm': 'a007rl1q225sbea',
+                  pg.OUT_FILE: 'a007rl1q225sbea',
                   'OUTPUT_DIR': NL_MM_OUT_DIR}),
     Page(url_path='a008rl1q225sbea.html',
          descr_nm='Real Gross Private Domestic Investment: Fixed Investment: '
@@ -261,7 +261,7 @@ NL_MM_LIB = [
                   'api_id': '64',
                   'col_nm': 'Percent Change from Preceding Period, '
                             'Seasonally Adjusted Annual Rate',
-                  'file_nm': 'a008rl1q225sbea',
+                  pg.OUT_FILE: 'a008rl1q225sbea',
                   'OUTPUT_DIR': NL_MM_OUT_DIR}),
     Page(url_path='a009rl1q225sbea.html',
          descr_nm='Real Gross Private Domestic Investment: Fixed Investment: '
@@ -273,7 +273,7 @@ NL_MM_LIB = [
                   'api_id': '65',
                   'col_nm': 'Percent Change from Preceding Period, '
                             'Seasonally Adjusted Annual Rate',
-                  'file_nm': 'a009rl1q225sbea',
+                  pg.OUT_FILE: 'a009rl1q225sbea',
                   'OUTPUT_DIR': NL_MM_OUT_DIR}),
     Page(url_path='y033rl1q225sbea.html',
          descr_nm='Real Gross Private Domestic Investment: Fixed Investment: '
@@ -285,7 +285,7 @@ NL_MM_LIB = [
                   'api_id': '66',
                   'col_nm': 'Percent Change from Preceding Period, '
                             'Seasonally Adjusted Annual Rate',
-                  'file_nm': 'y033rl1q225sbea',
+                  pg.OUT_FILE: 'y033rl1q225sbea',
                   'OUTPUT_DIR': NL_MM_OUT_DIR}),
     Page(url_path='y001rl1q225sbea.html',
          descr_nm='Real Gross Private Domestic Investment: Fixed Investment: '
@@ -297,7 +297,7 @@ NL_MM_LIB = [
                   'api_id': '67',
                   'col_nm': 'Percent Change from Preceding Period, '
                             'Seasonally Adjusted Annual Rate',
-                  'file_nm': 'y001rl1q225sbea',
+                  pg.OUT_FILE: 'y001rl1q225sbea',
                   'OUTPUT_DIR': NL_MM_OUT_DIR}),
     Page(url_path='a011rl1q225sbea.html',
          descr_nm='Real Gross Private Domestic Investment: Fixed Investment: '
@@ -309,7 +309,7 @@ NL_MM_LIB = [
                   'api_id': '68',
                   'col_nm': 'Percent Change from Preceding Period, '
                             'Seasonally Adjusted Annual Rate',
-                  'file_nm': 'a011rl1q225sbea',
+                  pg.OUT_FILE: 'a011rl1q225sbea',
                   'OUTPUT_DIR': NL_MM_OUT_DIR}),
     Page(url_path='a020rl1q158sbea.html',
          descr_nm='Real Exports of Goods and Services',
@@ -320,7 +320,7 @@ NL_MM_LIB = [
                   'api_id': '69',
                   'col_nm': 'Percent Change from Preceding Period, '
                             'Seasonally Adjusted Annual Rate',
-                  'file_nm': 'a020rl1q158sbea',
+                  pg.OUT_FILE: 'a020rl1q158sbea',
                   'OUTPUT_DIR': NL_MM_OUT_DIR}),
     Page(url_path='a253rl1q225sbea.html',
          descr_nm='Real Exports of Goods',
@@ -331,7 +331,7 @@ NL_MM_LIB = [
                   'api_id': '70',
                   'col_nm': 'Percent Change from Preceding Period, '
                             'Seasonally Adjusted Annual Rate',
-                  'file_nm': 'a253rl1q225sbea',
+                  pg.OUT_FILE: 'a253rl1q225sbea',
                   'OUTPUT_DIR': NL_MM_OUT_DIR}),
     Page(url_path='a646rl1q225sbea.html',
          descr_nm='Real Exports of Services',
@@ -342,7 +342,7 @@ NL_MM_LIB = [
                   'api_id': '71',
                   'col_nm': 'Percent Change from Preceding Period, '
                             'Seasonally Adjusted Annual Rate',
-                  'file_nm': 'a646rl1q225sbea',
+                  pg.OUT_FILE: 'a646rl1q225sbea',
                   'OUTPUT_DIR': NL_MM_OUT_DIR}),
     Page(url_path='a021rl1q158sbea.html',
          descr_nm='Real Imports of Goods and Services',
@@ -353,7 +353,7 @@ NL_MM_LIB = [
                   'api_id': '72',
                   'col_nm': 'Percent Change from Preceding Period, '
                             'Seasonally Adjusted Annual Rate',
-                  'file_nm': 'a021rl1q158sbea',
+                  pg.OUT_FILE: 'a021rl1q158sbea',
                   'OUTPUT_DIR': NL_MM_OUT_DIR}),
     Page(url_path='a255rl1q225sbea.html',
          descr_nm='Real Imports of Goods',
@@ -364,7 +364,7 @@ NL_MM_LIB = [
                   'api_id': '73',
                   'col_nm': 'Percent Change from Preceding Period, '
                             'Seasonally Adjusted Annual Rate',
-                  'file_nm': 'a255rl1q225sbea',
+                  pg.OUT_FILE: 'a255rl1q225sbea',
                   'OUTPUT_DIR': NL_MM_OUT_DIR}),
     Page(url_path='a656rl1q225sbea.html',
          descr_nm='Real Imports of Services',
@@ -375,7 +375,7 @@ NL_MM_LIB = [
                   'api_id': '74',
                   'col_nm': 'Percent Change from Preceding Period, '
                             'Seasonally Adjusted Annual Rate',
-                  'file_nm': 'a656rl1q225sbea',
+                  pg.OUT_FILE: 'a656rl1q225sbea',
                   'OUTPUT_DIR': NL_MM_OUT_DIR}),
     Page(url_path='a822rl1q225sbea.html',
          descr_nm='Real Government Consumption Expenditures and Gross '
@@ -387,7 +387,7 @@ NL_MM_LIB = [
                   'api_id': '75',
                   'col_nm': 'Percent Change from Preceding Period, '
                             'Seasonally Adjusted Annual Rate',
-                  'file_nm': 'a822rl1q225sbea',
+                  pg.OUT_FILE: 'a822rl1q225sbea',
                   'OUTPUT_DIR': NL_MM_OUT_DIR}),
     Page(url_path='a823rl1q225sbea.html',
          descr_nm='Real Government Consumption Expenditures and Gross '
@@ -399,7 +399,7 @@ NL_MM_LIB = [
                   'api_id': '76',
                   'col_nm': 'Percent Change from Preceding Period, '
                             'Seasonally Adjusted Annual Rate',
-                  'file_nm': 'a823rl1q225sbea',
+                  pg.OUT_FILE: 'a823rl1q225sbea',
                   'OUTPUT_DIR': NL_MM_OUT_DIR}),
     Page(url_path='a824rl1q225sbea.html',
          descr_nm='Real Government Consumption Expenditures and Gross '
@@ -411,7 +411,7 @@ NL_MM_LIB = [
                   'api_id': '77',
                   'col_nm': 'Percent Change from Preceding Period, '
                             'Seasonally Adjusted Annual Rate',
-                  'file_nm': 'a824rl1q225sbea',
+                  pg.OUT_FILE: 'a824rl1q225sbea',
                   'OUTPUT_DIR': NL_MM_OUT_DIR}),
     Page(url_path='a825rl1q225sbea.html',
          descr_nm='Real Government Consumption Expenditures and Gross '
@@ -424,7 +424,7 @@ NL_MM_LIB = [
                   'old_col_nm': APIs['78'][RENAME_COLS]['value'],
                   'new_col_nm': 'Percent Change from Preceding Period, '
                                 'Seasonally Adjusted Annual Rate',
-                  'file_nm': 'a825rl1q225sbea',
+                  pg.OUT_FILE: 'a825rl1q225sbea',
                   'OUTPUT_DIR': NL_MM_OUT_DIR}),
     Page(url_path='a829rl1q225sbea.html',
          descr_nm='Real Government Consumption Expenditures and Gross '
@@ -437,7 +437,7 @@ NL_MM_LIB = [
                   'old_col_nm': APIs['79'][RENAME_COLS]['value'],
                   'new_col_nm': 'Percent Change from Preceding Period, '
                                 'Seasonally Adjusted Annual Rate',
-                  'file_nm': 'a829rl1q225sbea',
+                  pg.OUT_FILE: 'a829rl1q225sbea',
                   'OUTPUT_DIR': NL_MM_OUT_DIR}),
     Page(url_path='a191rp1q027sbea.html',
          descr_nm='Gross Domestic Product',
@@ -449,7 +449,7 @@ NL_MM_LIB = [
                   'old_col_nm': APIs['80'][RENAME_COLS]['value'],
                   'new_col_nm': 'Percent Change from Preceding Period, '
                                 'Seasonally Adjusted Annual Rate',
-                  'file_nm': 'a191rp1q027sbea',
+                  pg.OUT_FILE: 'a191rp1q027sbea',
                   'OUTPUT_DIR': NL_MM_OUT_DIR}),
 ]
 NL_RtN = 'nl_rtn'
@@ -461,7 +461,7 @@ NL_RtN_LIB = [
          dir_links_file=None,
          script=Path('../standard.sh'),
          add_env={API_IDS: '50',
-                  'file_nm': 'tsa',
+                  pg.OUT_FILE: 'tsa',
                   'OUTPUT_DIR': NL_RtN_OUT_DIR,
                   api.USE_INACT_APIS_STR: 'True'}),
     Page(url_path='exhoslusm495s.html',
@@ -470,7 +470,7 @@ NL_RtN_LIB = [
          dir_links_file=None,
          script=Path('../standard.sh'),
          add_env={pg.AQL_FILE_NM: 'exhoslusm495s.yaml',
-                  'file_nm': 'exhoslusm495s',
+                  pg.OUT_FILE: 'exhoslusm495s',
                   'OUTPUT_DIR': NL_RtN_OUT_DIR}),
     Page(url_path='totalsa.html',
          descr_nm='Vehicle Sales',
@@ -481,7 +481,7 @@ NL_RtN_LIB = [
                   'api_id': '53',
                   'old_col_nm': 'Number of Vehicle Sales (In Millions)',
                   'new_col_nm': 'Millions of Units',
-                  'file_nm': 'totalsa',
+                  pg.OUT_FILE: 'totalsa',
                   'OUTPUT_DIR': NL_RtN_OUT_DIR}),
     Page(url_path='mrtssm44x72uss.html',
          descr_nm='Retail and Food Sales',
@@ -493,7 +493,7 @@ NL_RtN_LIB = [
             'api_id': '54',
             'old_col_nm': 'Retail Trade and Food Services Sales (In Millions)',
             'new_col_nm': 'Millions of Dollars',
-            'file_nm': 'mrtssm44x72uss',
+            pg.OUT_FILE: 'mrtssm44x72uss',
             'OUTPUT_DIR': NL_RtN_OUT_DIR}),
     Page(url_path='vacc_doses.html',
          descr_nm='Vaccine Doses Administered',
@@ -501,7 +501,7 @@ NL_RtN_LIB = [
          dir_links_file=None,
          script=Path('../standard.sh'),
          add_env={pg.AQL_FILE_NM: 'vacc_doses.yaml',
-                  'file_nm': 'vacc_doses',
+                  pg.OUT_FILE: 'vacc_doses',
                   'OUTPUT_DIR': NL_RtN_OUT_DIR,
                   api.USE_INACT_APIS_STR: 'True'}),
     Page(url_path='opentable.html',
@@ -511,7 +511,7 @@ NL_RtN_LIB = [
          script=Path('../standard.sh'),
          add_env={pg.AQL_FILE_NM: 'opentable.yaml',
                   'api_id': '51',
-                  'file_nm': 'opentable',
+                  pg.OUT_FILE: 'opentable',
                   'OUTPUT_DIR': NL_RtN_OUT_DIR}),
     Page(url_path='employment.html',
          descr_nm='Employment levels relative to Jan 4-31 2020',
@@ -520,7 +520,7 @@ NL_RtN_LIB = [
          script=Path('../standard.sh'),
          add_env={pg.AQL_FILE_NM: 'employment.yaml',
                   'api_id': '81',
-                  'file_nm': 'employment',
+                  pg.OUT_FILE: 'employment',
                   'OUTPUT_DIR': NL_RtN_OUT_DIR}),
 ]
 
