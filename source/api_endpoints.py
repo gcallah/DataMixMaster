@@ -112,6 +112,7 @@ HELLO = '/hello'
 CHECKOUT_SESSION = '/create_checkout_session'
 PAY_PROV_WEBHOOK = '/pay_prov_webhook'
 CUSTOMER_PORTAL = '/create_customer_portal_session'
+DASHBOARD = '/dashboard'
 
 # The following is for our tests:
 VALID_ENDPOINTS = [SIGNUP, LOGIN, VALID_KEY, APIS, HOME, ENDPOINTS,
@@ -242,8 +243,8 @@ class SFAHome(Resource):
                                           path=path).read_text())
 
 
-@api.route(f'/{wd.DASHBOARDS_HOME}')
-@api.route(f'/{wd.DASHBOARDS_HOME}/<path:path>')
+@api.route(f'/{DASHBOARD}')
+@api.route(f'/{DASHBOARD}/<path:path>')
 class AfricaHome(Resource):
     """
     Our class for handling static web pages served from our flaskrestx server.
