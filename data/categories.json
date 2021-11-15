@@ -8,10 +8,10 @@
     "FIXED": "Fixed Income Markets",
     "GOVER": "Governance Data",
     "HEALT": "Health Data",
+    "LABOR": "Labor Market",
     "MACRO": "Macroeconomic Data",
     "PRODU": "Producer Data",
     "REALE": "Real Estate Markets",
     "SOVER": "Sovereign Debt Markets",
-    "TRADE": "International Trade",
-    "UNEMP": "Unemployment"
+    "TRADE": "International Trade"
 }

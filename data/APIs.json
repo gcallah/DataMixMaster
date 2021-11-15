@@ -3,7 +3,7 @@
         "active": true,
         "name": "Unemployment Rate [FRED]",
         "descr": "Monthly U.S. Unemployment rate since Jan 1st 1948",
-        "cat": "UNEMP",
+        "cat": "LABOR",
         "dtype": "time series",
         "stype": "1M",
         "url": "https://api.stlouisfed.org/fred/series/observations",
@@ -32,7 +32,7 @@
         "active": false,
         "name": "BLS Alabama Unemployment",
         "descr": "BLS Monthly Alabama Unemployment Since Jan 2018",
-        "cat": "UNEMP",
+        "cat": "LABOR",
         "dtype": "time series",
         "stype": "1M",
         "url": "https://api.bls.gov/publicAPI/v1/timeseries/data/",
@@ -396,7 +396,7 @@
         "active": false,
         "name": "Unemployment Rate [FRED]",
         "descr": "FRED Unemployment Rate",
-        "cat": "UNEMP",
+        "cat": "LABOR",
         "dtype": "time series",
         "stype": "1M",
         "col_hdr_path": [
@@ -423,7 +423,7 @@
         "active": true,
         "name": "4-Week Moving Average of Continued Claims (Insured Unemployment) [FRED]",
         "descr": "FRED 4-Week Moving Average of Continued Claims (Insured Unemployment)",
-        "cat": "UNEMP",
+        "cat": "LABOR",
         "dtype": "time series",
         "stype": "7D",
         "col_hdr_path": [
@@ -534,7 +534,7 @@
         "active": true,
         "name": "Continued Claims (Insured Unemployment) [FRED]",
         "descr": "FRED Continued Claims (Insured Unemployment)",
-        "cat": "UNEMP",
+        "cat": "LABOR",
         "dtype": "time series",
         "stype": "7D",
         "col_hdr_path": [
@@ -1116,7 +1116,7 @@
         "active": true,
         "name": "Total Unemployed, Plus All Persons Marginally Attached to the Labor Force, Plus Total Employed Part Time for Economic Reasons, as a % of the Civilian Labor Force Plus All Persons Marginally Attached to the Labor Force (U-6) [FRED]",
         "descr": "FRED Total Unemployed, Plus All Persons Marginally Attached to the Labor Force, Plus Total Employed Part Time for Economic Reasons, as a % of the Civilian Labor Force Plus All Persons Marginally Attached to the Labor Force (U-6)",
-        "cat": "UNEMP",
+        "cat": "LABOR",
         "dtype": "time series",
         "stype": "1M",
         "col_hdr_path": [
@@ -5387,7 +5387,7 @@
     },
     "202": {
         "active": true,
-        "name": "Silver, London noon fixing price",
+        "name": "Silver, London noon fixing price [FRED]",
         "descr": "Silver, London noon fixing price",
         "cat": "COMMO",
         "dtype": "time series",
@@ -5414,6 +5414,39 @@
         },
         "params": {
             "series_id": "SLVPRUSD",
+            "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
+            "file_type": "json"
+        }
+    },
+    "203": {
+        "active": true,
+        "name": "Market Yield on U.S. Treasury Securities at 10-Year Constant Maturity, Inflation-Indexed [FRED]",
+        "descr": "Market Yield on U.S. Treasury Securities at 10-Year Constant Maturity, Inflation-Indexed",
+        "cat": "SOVER",
+        "dtype": "time series",
+        "stype": "1D",
+        "col_hdr_path": [
+            "observations"
+        ],
+        "col_hdr_kind": "key",
+        "data_path": [
+            "observations"
+        ],
+        "data_kind": "value",
+        "url": "https://api.stlouisfed.org/fred/series/observations",
+        "cols": {
+            "value": {
+                "rename": "U.S. Treasury 10-Year Yield, I.I."
+            },
+            "realtime_start": {
+                "drop": true
+            },
+            "realtime_end": {
+                "drop": true
+            }
+        },
+        "params": {
+            "series_id": "DFII10",
             "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
             "file_type": "json"
         }
