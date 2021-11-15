@@ -4,8 +4,8 @@ This module deals with code specific to the web site of our Africa pages.
 """
 from pathlib import Path
 
-CLIENT_DIR = 'clients'
-AFRICA_DIR = f'{CLIENT_DIR}/africa'
+DASH_DIR = 'dashboards'
+AFRICA_DIR = f'{DASH_DIR}/africa'
 DEF_PAGE = 'index.html'
 
 

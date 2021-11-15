@@ -5,7 +5,7 @@ This module deals with code specific to the web site of our Africa pages.
 import os
 from pathlib import Path
 
-DASHBOARDS_HOME = 'clients'
+DASHBOARDS_HOME = 'dashboards'
 WHICH_DASH = os.environ['WHICH_DASH']
 DASH_DIR = f'{DASHBOARDS_HOME}/{WHICH_DASH}'
 DEF_PAGE = 'index.html'

@@ -15,8 +15,8 @@ import flask_restx as frx
 from flask_restx import Resource, Api, fields
 from werkzeug.routing import Rule
 
-import clients.sfa as sfa
-import clients.africa as africa
+import dashboards.sfa as sfa
+import dashboards.africa as africa
 import user_auth as ua
 import subscription as sb
 
