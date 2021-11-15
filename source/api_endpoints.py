@@ -16,7 +16,7 @@ from flask_restx import Resource, Api, fields
 from werkzeug.routing import Rule
 
 import dashboards.sfa as sfa
-import dashboards.africa as africa
+import dashboards.which_dash as wd
 import user_auth as ua
 import subscription as sb
 
@@ -242,8 +242,8 @@ class SFAHome(Resource):
                                           path=path).read_text())
 
 
-@api.route(f'/{africa.AFRICA_DIR}')
-@api.route(f'/{africa.AFRICA_DIR}/<path:path>')
+@api.route(f'/{wd.DASHBOARDS_HOME}')
+@api.route(f'/{wd.DASHBOARDS_HOME}/<path:path>')
 class AfricaHome(Resource):
     """
     Our class for handling static web pages served from our flaskrestx server.
@@ -253,10 +253,9 @@ class AfricaHome(Resource):
         Return a page from the sfa dashboard.
         """
         if not path:
-            return redirect(f'/{africa.AFRICA_DIR}/{sfa.DEF_PAGE}')
+            return redirect(f'/{wd.DASHBOARDS_HOME}/{wd.DEF_PAGE}')
         return make_response(
-            africa.get_page(
-                PROJ_DIR,
+            wd.get_page(
                 path=path
             ).read_text()
         )
