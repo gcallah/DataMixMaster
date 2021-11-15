@@ -18,9 +18,10 @@ REALTIME_START = 'realtime_start'
 REALTIME_END = 'realtime_end'
 SERIES_ID = 'series_id'
 API_KEY_FLD = 'api_key'
-FRED_API_KEY = os.environ['FAK']
+FRED_API_KEY = os.getenv('FAK', None)
 FILE_TYPE_FLD = 'file_type'
 FILE_TYPE = 'json'
+FRED_CITE = '[FRED]'
 
 
 def add_data_source(
@@ -46,7 +47,13 @@ def add_data_source(
 
     """
     adb.add_api(
-        _assemble_api_dict(name, stype, series_id, cat, domain_type)
+        _assemble_api_dict(
+            f'{name} {FRED_CITE}',
+            stype,
+            series_id,
+            cat,
+            domain_type
+        )
     )
 
 
