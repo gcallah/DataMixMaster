@@ -105,12 +105,15 @@ def _main():
             f"Usage: {sys.argv[0]} name stype series_id cat [domain type]"
         )
         sys.exit(1)
+    domain_type = None
+    if len(sys.argv) == _DOMAIN_TYPE_POS + 1:
+        domain_type = sys.argv[_DOMAIN_TYPE_POS]
     add_data_source(
         sys.argv[_NM_POS],
         sys.argv[_STYPE_POS],
         sys.argv[_SERIES_ID_POS],
         sys.argv[_CAT_POS],
-        sys.argv[_DOMAIN_TYPE_POS] if len(sys.argv) == _DOMAIN_TYPE_POS + 1 else None,
+        domain_type
     )
 
 
