@@ -3,6 +3,7 @@ Code to add a FRED datasource.
 """
 import typing as t
 import sys
+import os
 
 import data.api_db as adb
 import common.log as lg
@@ -17,7 +18,7 @@ REALTIME_START = 'realtime_start'
 REALTIME_END = 'realtime_end'
 SERIES_ID = 'series_id'
 API_KEY_FLD = 'api_key'
-FRED_API_KEY = '26892ccbc0c367e7cbd799c6181ee8d6'
+FRED_API_KEY = os.environ['FAK']
 FILE_TYPE_FLD = 'file_type'
 FILE_TYPE = 'json'
 
@@ -109,7 +110,7 @@ def _main():
         sys.argv[_STYPE_POS],
         sys.argv[_SERIES_ID_POS],
         sys.argv[_CAT_POS],
-        sys.argv[_DOMAIN_TYPE_POS] if len(sys.argv) == 6 else None,
+        sys.argv[_DOMAIN_TYPE_POS] if len(sys.argv) == _DOMAIN_TYPE_POS + 1 else None,
     )
 
 
