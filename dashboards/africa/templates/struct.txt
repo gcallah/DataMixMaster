@@ -1,0 +1,19 @@
+0	Africa Dashboard	africa_dash
+
+1	Home	index.html
+
+1	Data Library
+
+2	Exports of Goods and Services	exports.html
+
+2   Exchange Rates	exchange_rates.html
+
+2   Per Capita GNI	cap_gni.html
+
+2   GDP Growth	cap_gni.html
+
+2	Inflation Rates	inflation.html
+
+2	Literacy Rates	literacy.html
+
+1	About	about.html
