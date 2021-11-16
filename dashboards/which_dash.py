@@ -6,7 +6,7 @@ import os
 from pathlib import Path
 
 DASHBOARDS_HOME = 'dashboards'
-WHICH_DASH = os.environ['WHICH_DASH']
+WHICH_DASH = os.environ.get('WHICH_DASH', 'africa')
 DASH_DIR = f'{DASHBOARDS_HOME}/{WHICH_DASH}'
 DEF_PAGE = 'index.html'
 
