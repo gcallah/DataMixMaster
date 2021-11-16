@@ -1,7 +1,7 @@
 # common makefile for data dashboards
 
 UTILS_DIR = $(KOUKOU_HOME)/utils
-CLIENT_DIR = $(KOUKOU_HOME)/dashboards
+DASH_DIR = $(KOUKOU_HOME)/dashboards
 PTML_DIR = html_src
 
 HTMLFILES = $(shell ls $(PTML_DIR)/*.ptml | sed -e 's/.ptml/.html/' | sed -e 's/html_src\///')
