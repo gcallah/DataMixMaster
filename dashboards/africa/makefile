@@ -9,6 +9,7 @@ export TEMPLATE_DIR = $(AFRICA_DIR)/templates
 all_local: menu clean
 
 menu:
+	echo "africa make menu PYTHONPATH=$(PYTHONPATH)"
 	./create_menu.py $(TEMPLATE_DIR)/struct.txt > $(TEMPLATE_DIR)/sidebar.txt
 
 clean:

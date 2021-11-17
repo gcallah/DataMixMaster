@@ -1,4 +1,4 @@
-export KOUKOU_HOME=${KOUKOU_HOME:-"/home/sfadashboard/APIMixMaster"}
+export KOUKOU_HOME=${KOUKOU_HOME:-"/home/athenakoukou/AfricaDashboard"}
 
 cd $KOUKOU_HOME
 
