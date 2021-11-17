@@ -2,15 +2,17 @@
 """
 This module deals with code specific to the web site of our Africa pages.
 """
+import os
 from pathlib import Path
 
-AFRICA_DIR = 'africa'
-AFRICA_PATH = 'clients/africa'
+DASHBOARDS_HOME = 'dashboards'
+WHICH_DASH = os.environ.get('WHICH_DASH', 'africa')
+DASH_DIR = f'{DASHBOARDS_HOME}/{WHICH_DASH}'
 DEF_PAGE = 'index.html'
 
 
-def get_page(topdir, path=DEF_PAGE):
+def get_page(path=DEF_PAGE):
     """
     Retrieve a page for the SFA web site.
     """
-    return Path(topdir) / AFRICA_PATH / path
+    return Path(DASH_DIR) / path

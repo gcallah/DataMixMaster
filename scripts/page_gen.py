@@ -22,7 +22,7 @@ HTML_TEMPLATES = os.getenv("HTML_TEMPLATES", default="./sfa/templates")
 
 AQL_FILE_NM = 'SPEC_FILE_NM'
 OUT_FILE = 'file_nm'
-OUTPUT_DIR = 'OUTPUT_DIR'
+OUTPUT_DIR_VAR_NM = 'OUTPUT_DIR'
 HEAD = 'head'
 LOGO_MENU = 'logo_menu'
 DOWNLOAD = 'download'

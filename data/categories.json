@@ -7,11 +7,13 @@
     "EQUIT": "Equity Markets",
     "FIXED": "Fixed Income Markets",
     "GOVER": "Governance Data",
+    "GROWT": "Economic Growth",
     "HEALT": "Health Data",
+    "LABOR": "Labor Market",
     "MACRO": "Macroeconomic Data",
+    "MONET": "Monetary Data",
     "PRODU": "Producer Data",
     "REALE": "Real Estate Markets",
     "SOVER": "Sovereign Debt Markets",
-    "TRADE": "International Trade",
-    "UNEMP": "Unemployment"
+    "TRADE": "International Trade"
 }

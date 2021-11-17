@@ -3,6 +3,7 @@ Code to add a FRED datasource.
 """
 import typing as t
 import sys
+import os
 
 import data.api_db as adb
 import common.log as lg
@@ -17,9 +18,10 @@ REALTIME_START = 'realtime_start'
 REALTIME_END = 'realtime_end'
 SERIES_ID = 'series_id'
 API_KEY_FLD = 'api_key'
-FRED_API_KEY = '26892ccbc0c367e7cbd799c6181ee8d6'
+FRED_API_KEY = os.getenv('FAK', None)
 FILE_TYPE_FLD = 'file_type'
 FILE_TYPE = 'json'
+FRED_CITE = '[FRED]'
 
 
 def add_data_source(
@@ -45,7 +47,13 @@ def add_data_source(
 
     """
     adb.add_api(
-        _assemble_api_dict(name, stype, series_id, cat, domain_type)
+        _assemble_api_dict(
+            f'{name} {FRED_CITE}',
+            stype,
+            series_id,
+            cat,
+            domain_type
+        )
     )
 
 
@@ -104,12 +112,15 @@ def _main():
             f"Usage: {sys.argv[0]} name stype series_id cat [domain type]"
         )
         sys.exit(1)
+    domain_type = None
+    if len(sys.argv) == _DOMAIN_TYPE_POS + 1:
+        domain_type = sys.argv[_DOMAIN_TYPE_POS]
     add_data_source(
         sys.argv[_NM_POS],
         sys.argv[_STYPE_POS],
         sys.argv[_SERIES_ID_POS],
         sys.argv[_CAT_POS],
-        sys.argv[_DOMAIN_TYPE_POS] if len(sys.argv) == 6 else None,
+        domain_type
     )
 
 
