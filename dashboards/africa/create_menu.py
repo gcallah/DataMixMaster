@@ -1,6 +1,6 @@
 #!/usr/bin/env python
 """
-    Creates a menu from a tab-delimited text file.
+Creates a menu from a semi-colon-delimited text file.
 """
 
 import sys
