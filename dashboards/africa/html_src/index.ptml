@@ -8,15 +8,19 @@
 </head>
 
 <body>
-  <h1>
-    Africa Dashboard
-  </h1>
-  <div class="main-body">
-  <!--include sidebar.txt -->
-      <h2>
-          Welcome to the Africa Dashboard
-      </h2>
-  </div>
+    <div class="wrapper">
+<!--include sidebar.txt -->
+        <div id="content">
+            <h1>
+                Africa Dashboard
+            </h1>
+            <div class="main-body">
+              <h2>
+                  Welcome to the Africa Dashboard
+              </h2>
+            </div>
+        </div>
+    </div>
 </body>
 
 </html>
