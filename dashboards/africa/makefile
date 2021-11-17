@@ -6,6 +6,8 @@ TEMPLATE_DIR = $(AFRICA_DIR)/templates
 INCS = $(TEMPLATE_DIR)/*.txt
 export TEMPLATE_DIR = $(AFRICA_DIR)/templates
 
+all_local: menu clean
+
 menu:
 	./create_menu.py $(TEMPLATE_DIR)/struct.txt > $(TEMPLATE_DIR)/sidebar.txt
 
