@@ -254,7 +254,7 @@ class AfricaHome(Resource):
         Return a page from the sfa dashboard.
         """
         if not path:
-            return redirect(f'/{wd.DASHBOARDS_HOME}/{wd.DEF_PAGE}')
+            return redirect(f'/{DASHBOARD}/{wd.DEF_PAGE}')
         return make_response(
             wd.get_page(
                 path=path
