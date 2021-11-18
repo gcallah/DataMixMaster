@@ -56,7 +56,7 @@ def build_tbody(dset: ds.DataSet):
     return tbody(txt)
 
 
-def build_table(dset: ds.DataSet, fnotes=None):
+def build_table(dset: ds.DataSet, fnotes=None) -> str:
     """
     Builds an HTML table.
     """
@@ -124,22 +124,26 @@ def dset_to_html(dset: ds.DataSet, **kwargs) -> str:
     Takes a dataset and returns an html table (maybe in a page)
     containing its data.
     """
-    fnotes = build_fnotes(dset, HTMLTableFootnotes())
-    table = build_table(dset, fnotes)
     if _table_only(kwargs):
-        return table
-    table_w_hdr = build_table_w_hdr(
+        return _build_table_only(dset)
+    fnotes = build_fnotes(dset, HTMLTableFootnotes())
+    tbl_w_hdr = build_table_w_hdr(
         dset.name,
-        table,
+        build_table(dset, fnotes),
         kwargs.get(DOWNLOAD_BTN, '')
     )
     return build_page(
         kwargs.get(HEAD, ''),
         fnotes,
         kwargs.get(LOGO_MENU, ''),
-        table_w_hdr,
+        tbl_w_hdr,
         kwargs.get(CSS_PATH, None)
     )
+
+
+def _build_table_only(dset: ds.DataSet):
+    fnotes = build_fnotes(dset, HTMLTableFootnotes())
+    return build_table(dset, fnotes)
 
 
 def _table_only(kwargs):
