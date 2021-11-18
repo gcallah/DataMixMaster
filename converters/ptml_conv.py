@@ -1,9 +1,15 @@
 """
 For converting DataSets into ptml files.
 """
+import typing as t
 
 import converters.html_conv as hc
 import source.data_set as ds
+
+import common.html_out as ho
+
+HEAD_INCLS = 'head_incls'
+PRE_TBL_INCLS = 'pre_tbl_incls'
 
 
 def dset_to_ptml(dset: ds.DataSet, **kwargs) -> str:
@@ -12,4 +18,32 @@ def dset_to_ptml(dset: ds.DataSet, **kwargs) -> str:
     table_w_hdr = hc.build_table_w_hdr(
         dset.name, table, kwargs.get('download_btn', '')
     )
-    return table_w_hdr
+    return _build_full_page(
+        kwargs.get(HEAD_INCLS),
+        kwargs.get(PRE_TBL_INCLS),
+        fnotes,
+        table_w_hdr
+    )
+
+
+def _build_full_page(
+        head_incls: list,
+        pre_table_incls: list,
+        fnotes: hc.HTMLTableFootnotes,
+        table_w_hdr: str) -> str:
+    return ho.html_doc(
+        ho.metadata(_build_includes(head_incls))
+        + ho.body(
+            _build_includes(pre_table_incls)
+            + table_w_hdr
+            + hc.build_fnote_text(fnotes)
+        )
+    )
+
+
+def _build_includes(file_nms: t.List[str]):
+    return "\n".join([nm for nm in file_nms])
+
+
+def _build_include(file_nm: str):
+    return f"<!--include {file_nm} -->"

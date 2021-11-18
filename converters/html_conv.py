@@ -126,6 +126,10 @@ def dset_to_html(dset: ds.DataSet, **kwargs) -> str:
     """
     if _table_only(kwargs):
         return _build_table_only(dset)
+    return _build_full_page(dset, kwargs)
+
+
+def _build_full_page(dset, kwargs):
     fnotes = build_fnotes(dset, HTMLTableFootnotes())
     tbl_w_hdr = build_table_w_hdr(
         dset.name,
