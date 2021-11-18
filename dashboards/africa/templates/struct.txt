@@ -1,4 +1,4 @@
-0;Africa Dashboard;;OOP;
+0;Africa Cross-Country Data;;AD;
 1;Home;index.html;;
 1;Data Library;;;
 2;Exports of Goods and Services	exports.html;;;
