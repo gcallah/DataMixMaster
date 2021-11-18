@@ -5,6 +5,8 @@ Contains methods for generating dataset pages.
 
 import os
 import time
+import pathlib
+import source.data_set as ds
 from pathlib import Path
 from typing import Optional
 
@@ -38,11 +40,11 @@ def fetch_retry(env) -> Optional[DataSet]:
     """
     n = 0
     print(f'Fetching DataSet: {env=}')
-    while not (ds := _fetch(env)):
+    while not (dset := _fetch(env)):
         if (n := n + 1) > MAX_RETRY:
             return None
         time.sleep(_sleep_period(n))
-    return ds
+    return dset
 
 
 def _sleep_period(n):
@@ -75,16 +77,34 @@ def get_includes() -> dict:
     return incl_texts
 
 
-def write_ds(ds, nm):
+def write_ds(dset: ds.DataSet, nm: str, outfile: pathlib.Path = None):
+    """
+    Parameters
+    ----------
+    dset
+    nm
+    out_file
+
+    Returns
+    -------
+
+    """
     incl_text = get_includes()
-    _write_ds_fmt(ds, incl_text, nm, 'html')
-    _write_ds_fmt(ds, incl_text, nm, 'csv')
+    if outfile:
+        _write_ds(dset, {}, outfile)
+    else:
+        _write_ds_fmt(dset, incl_text, nm, 'html')
+        _write_ds_fmt(dset, incl_text, nm, 'csv')
 
 
-def _write_ds_fmt(ds, incl_text, nm, fmt):
+def _write_ds(dset: ds.DataSet, incls: dict, outfile: pathlib.Path = None):
+    return
+
+
+def _write_ds_fmt(dset, incl_text, nm, fmt):
     output_dir = Path(OUTPUT_DIR)
     output_file = output_dir / f'{nm}.{fmt}'
-    f_ds = cvrt.convert(dset=ds,
+    f_ds = cvrt.convert(dset=dset,
                         fmt=fmt,
                         page=_full_html_page(fmt),
                         head=incl_text[HEAD],
