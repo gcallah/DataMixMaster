@@ -10,9 +10,9 @@ from typing import Optional
 
 import common.html_out as html_out
 from common.log import log_error
+import converters.convert as cvrt
 
 from exceptions.exceptions import SubprocessError, UnknownSubprocessError
-from converters.convert import convert
 from source.data_set import DataSet
 from source.req_handler import subproc_fetch
 
@@ -84,15 +84,19 @@ def write_ds(ds, nm):
 def _write_ds_fmt(ds, incl_text, nm, fmt):
     output_dir = Path(OUTPUT_DIR)
     output_file = output_dir / f'{nm}.{fmt}'
-    f_ds = convert(dset=ds,
-                   fmt=fmt,
-                   page=True,
-                   head=incl_text[HEAD],
-                   logo_menu=incl_text[LOGO_MENU],
-                   download_btn=html_out.download(
-                       'Download CSV', f'{nm}.csv',
-                       attrs={html_out.CLASS: DOWNLOAD_LINK_CLASS}
-                   ))
+    f_ds = cvrt.convert(dset=ds,
+                        fmt=fmt,
+                        page=_full_html_page(fmt),
+                        head=incl_text[HEAD],
+                        logo_menu=incl_text[LOGO_MENU],
+                        download_btn=html_out.download(
+                            'Download CSV', f'{nm}.csv',
+                            attrs={html_out.CLASS: DOWNLOAD_LINK_CLASS}
+                        ))
     if not os.path.isdir(output_dir):
         os.mkdir(output_dir)
     output_file.write_text(f_ds)
+
+
+def _full_html_page(fmt: str) -> bool:
+    return fmt == cvrt.HTML

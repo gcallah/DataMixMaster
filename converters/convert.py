@@ -10,6 +10,7 @@ JSON = 'json'
 SORTED_JSON = 'sorted_json'
 CSV = 'csv'
 HTML = 'html'
+PTML = 'ptml'
 
 
 def convert(dset: ds.DataSet, fmt: str, **kwargs):
@@ -36,5 +37,6 @@ _CONVERTERS = {
     JSON: to_json,
     CSV: to_csv,
     HTML: to_html,
+    PTML: to_html,
     SORTED_JSON: to_sorted_json
 }

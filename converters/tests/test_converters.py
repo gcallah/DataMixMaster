@@ -16,6 +16,26 @@ def test_json():
     )
 
 
+def test_html():
+    """
+    Our HTML return should be a str:
+    """
+    assert isinstance(
+        conv.convert(ds.get_test_dset(ds.TEST_DS1), conv.HTML),
+        str
+    )
+
+
+def test_ptml():
+    """
+    Our PTML return should be a str:
+    """
+    assert isinstance(
+        conv.convert(ds.get_test_dset(ds.TEST_DS1), conv.PTML),
+        str
+    )
+
+
 def test_sorted_json():
     """
     Our JSON return should be a dictionary:
