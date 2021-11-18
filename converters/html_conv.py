@@ -14,6 +14,11 @@ from common.html_out import (
 import source.data_set as ds
 
 CSS_DIR = os.getenv("CSS_DIR", default="static/css")
+FULL_PAGE = 'page'
+DOWNLOAD_BTN = 'download_button'
+HEAD = 'head'
+LOGO_MENU = 'logo_menu'
+CSS_PATH = 'css_path'
 
 
 def build_thead(dset: ds.DataSet, fnotes=None):
@@ -102,7 +107,7 @@ def build_head(head, css_path):
 
 
 def build_table_w_hdr(title, table, btn=None):
-    return (page_head(title) + btn + table)
+    return page_head(title) + btn + table
 
 
 def build_page(dset: ds.DataSet, head, fnotes, menu, table_w_hdr, css_path):
@@ -121,16 +126,21 @@ def dset_to_html(dset: ds.DataSet, **kwargs) -> str:
     """
     fnotes = build_fnotes(dset, HTMLTableFootnotes())
     table = build_table(dset, fnotes)
-    if not kwargs.get('page', False):
+    if not kwargs.get(FULL_PAGE, False):
         return table
-    table_w_hdr = build_table_w_hdr(dset.name, table,
-                                    kwargs.get('download_btn', ''))
-    return build_page(dset,
-                      kwargs.get('head', ''),
-                      fnotes,
-                      kwargs.get('logo_menu', ''),
-                      table_w_hdr,
-                      kwargs.get('css_path', None))
+    table_w_hdr = build_table_w_hdr(
+        dset.name,
+        table,
+        kwargs.get(DOWNLOAD_BTN, '')
+    )
+    return build_page(
+        dset,
+        kwargs.get(HEAD, ''),
+        fnotes,
+        kwargs.get(LOGO_MENU, ''),
+        table_w_hdr,
+        kwargs.get(CSS_PATH, None)
+    )
 
 
 class HTMLTableFootnotes(object):

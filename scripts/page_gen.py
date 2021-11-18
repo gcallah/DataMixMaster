@@ -60,7 +60,7 @@ def _fetch(env):
         return None
 
 
-def get_includes():
+def get_includes() -> dict:
     """
     Read in all of our includes... this should go in html_out
     eventually!
@@ -99,4 +99,4 @@ def _write_ds_fmt(ds, incl_text, nm, fmt):
 
 
 def _full_html_page(fmt: str) -> bool:
-    return fmt == cvrt.HTML
+    return fmt in (cvrt.HTML, cvrt.PTML)
