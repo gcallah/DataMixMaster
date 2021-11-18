@@ -8,6 +8,7 @@ import source.data_set as ds
 
 import common.html_out as ho
 
+INCLS = 'incls'
 HEAD_INCLS = 'head_incls'
 PRE_TBL_INCLS = 'pre_tbl_incls'
 
@@ -19,8 +20,8 @@ def dset_to_ptml(dset: ds.DataSet, **kwargs) -> str:
         dset.name, table, kwargs.get('download_btn', '')
     )
     return _build_full_page(
-        kwargs.get(HEAD_INCLS, []),
-        kwargs.get(PRE_TBL_INCLS, []),
+        kwargs.get(INCLS, {}).get(HEAD_INCLS, []),
+        kwargs.get(INCLS, {}).get(PRE_TBL_INCLS, []),
         fnotes,
         table_w_hdr
     )

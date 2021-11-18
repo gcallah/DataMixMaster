@@ -8,7 +8,7 @@ import time
 import pathlib
 import source.data_set as ds
 from pathlib import Path
-from typing import Optional
+import typing as typ
 
 import common.html_out as html_out
 from common.log import log_error
@@ -32,7 +32,7 @@ DOWNLOAD_LINK_CLASS = "download_link"
 MAX_RETRY = 4
 
 
-def fetch_retry(env) -> Optional[DataSet]:
+def fetch_retry(env) -> typ.Optional[DataSet]:
     """
     Tries to fetch the DataSet for the state. If that fetch fails, wait, then
     try again. Each subsequent call, up to the max number of retries, we wait
@@ -80,29 +80,38 @@ def get_includes() -> dict:
 def write_ds(
         dset: ds.DataSet,
         nm: str = None,
-        outfile: pathlib.Path = None
-):
+        outfiles: typ.List[pathlib.Path] = None):
     """
     Parameters
     ----------
-    dset: The dataset to write to the output file.
+    dset: The dataset to write to the output files.
     nm: The file name. **DEPRECATED**
-    outfile:
-
-    Returns
-    -------
-
+    outfiles: The file paths to write to.
     """
     incl_text = get_includes()
-    if outfile:
-        _write_ds(dset, {}, outfile)
+    if outfiles:
+        for outfile in outfiles:
+            _write_ds(dset, {}, outfile)
     else:
         _write_ds_fmt(dset, incl_text, nm, 'html')
         _write_ds_fmt(dset, incl_text, nm, 'csv')
 
 
-def _write_ds(dset: ds.DataSet, incls: dict, outfile: pathlib.Path = None):
-    return
+def _write_ds(
+        dset: ds.DataSet,
+        incls: dict,
+        outfile: pathlib.Path = None):
+    nm, ext = outfile.name.split('.')
+    if not outfile:
+        outfile.mkdir()
+    f_ds = cvrt.convert(dset=dset,
+                        fmt=ext,
+                        incls=incls,
+                        download_btn=html_out.download(
+                            'Download CSV', f'{nm}.csv',
+                            attrs={html_out.CLASS: DOWNLOAD_LINK_CLASS}
+                        ))
+    outfile.write_text(f_ds)
 
 
 def _write_ds_fmt(dset, incl_text, nm, fmt):
