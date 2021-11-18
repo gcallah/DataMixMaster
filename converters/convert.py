@@ -5,6 +5,7 @@ that format.
 """
 import source.data_set as ds
 import converters.html_conv as hconv
+import converters.ptml_conv as pconv
 
 JSON = 'json'
 SORTED_JSON = 'sorted_json'
@@ -33,10 +34,14 @@ def to_html(dset: ds.DataSet, **kwargs):
     return hconv.dset_to_html(dset, **kwargs)
 
 
+def to_ptml(dset: ds.DataSet, **kwargs):
+    return pconv.dset_to_ptml(dset, **kwargs)
+
+
 _CONVERTERS = {
     JSON: to_json,
     CSV: to_csv,
     HTML: to_html,
-    PTML: to_html,
+    PTML: to_ptml,
     SORTED_JSON: to_sorted_json
 }

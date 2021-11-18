@@ -161,5 +161,6 @@ RESP_META = {
     conv.JSON: json_resp,
     conv.CSV: csv_resp,
     conv.HTML: html_resp,
+    conv.PTML: html_resp,
     conv.SORTED_JSON: json_resp,
 }

@@ -19,8 +19,8 @@ def dset_to_ptml(dset: ds.DataSet, **kwargs) -> str:
         dset.name, table, kwargs.get('download_btn', '')
     )
     return _build_full_page(
-        kwargs.get(HEAD_INCLS),
-        kwargs.get(PRE_TBL_INCLS),
+        kwargs.get(HEAD_INCLS, []),
+        kwargs.get(PRE_TBL_INCLS, []),
         fnotes,
         table_w_hdr
     )
@@ -42,7 +42,7 @@ def _build_full_page(
 
 
 def _build_includes(file_nms: t.List[str]):
-    return "\n".join([nm for nm in file_nms])
+    return "\n".join([_build_include(nm) for nm in file_nms])
 
 
 def _build_include(file_nm: str):
