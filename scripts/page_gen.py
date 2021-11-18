@@ -77,13 +77,17 @@ def get_includes() -> dict:
     return incl_texts
 
 
-def write_ds(dset: ds.DataSet, nm: str, outfile: pathlib.Path = None):
+def write_ds(
+        dset: ds.DataSet,
+        nm: str = None,
+        outfile: pathlib.Path = None
+):
     """
     Parameters
     ----------
-    dset
-    nm
-    out_file
+    dset: The dataset to write to the output file.
+    nm: The file name. **DEPRECATED**
+    outfile:
 
     Returns
     -------

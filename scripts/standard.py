@@ -13,7 +13,7 @@ PROJ_DIR = os.getenv("PROJ_DIR", default=".")
 def main():
     env = _get_env()
     ds = fetch_retry(env)
-    write_ds(ds, env[pg.OUT_FILE])
+    write_ds(ds, nm=env[pg.OUT_FILE])
 
 
 def _get_env():
