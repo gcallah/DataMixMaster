@@ -110,7 +110,7 @@ def build_table_w_hdr(title, table, btn=None):
     return page_head(title) + btn + table
 
 
-def build_page(dset: ds.DataSet, head, fnotes, menu, table_w_hdr, css_path):
+def build_page(head, fnotes, menu, table_w_hdr, css_path):
     """
     Builds and returns an HTML page.
     """
@@ -126,7 +126,7 @@ def dset_to_html(dset: ds.DataSet, **kwargs) -> str:
     """
     fnotes = build_fnotes(dset, HTMLTableFootnotes())
     table = build_table(dset, fnotes)
-    if not kwargs.get(FULL_PAGE, False):
+    if _table_only(kwargs):
         return table
     table_w_hdr = build_table_w_hdr(
         dset.name,
@@ -134,13 +134,16 @@ def dset_to_html(dset: ds.DataSet, **kwargs) -> str:
         kwargs.get(DOWNLOAD_BTN, '')
     )
     return build_page(
-        dset,
         kwargs.get(HEAD, ''),
         fnotes,
         kwargs.get(LOGO_MENU, ''),
         table_w_hdr,
         kwargs.get(CSS_PATH, None)
     )
+
+
+def _table_only(kwargs):
+    return not kwargs.get(FULL_PAGE, False)
 
 
 class HTMLTableFootnotes(object):
