@@ -18,6 +18,7 @@ Page: namedtuple
                  the page
         add_env - dict of vars to add to script's env
 """
+import json
 import os
 import subprocess
 
@@ -27,8 +28,12 @@ from pathlib import Path
 from common.html_out import div, link, par
 from data import api_db as adb
 import scripts.page_gen as pg
+import converters.ptml_conv as pconv
 
 AFRICA_DIR = Path(os.getenv("AFRICA_DIR"))
+PTML_DIR = os.getenv(
+    "PTML_DIR", default=f"{AFRICA_DIR.absolute()}/html_src"
+)
 TEMPLATES_DIR = os.getenv(
     "TEMPLATES_DIR", default=f"{AFRICA_DIR.absolute()}/templates"
 )
@@ -49,7 +54,7 @@ LIB = [
          dir_links_file=None,
          script=Path('../standard.sh'),
          add_env={pg.AQL_FILE_NM: 'africa_exp.yaml',
-                  pg.OUT_FILE: 'exports',
+                  pg.OUT_FILES: f'{PTML_DIR}/exports.ptml,{AFRICA_DIR}/exports.csv',
                   pg.OUTPUT_DIR_VAR_NM: AFRICA_OUT_DIR}),
     Page(url_path='exchange_rates.html',
          descr_nm='Exchange Rates',
@@ -155,9 +160,17 @@ def call_script(page: Page):
     env = os.environ.copy()
     if page.add_env:
         env.update(page.add_env)
-    subprocess.run([page.script.absolute(),
-                    'states.csv'],
+    env = _env_add_includes(env)
+    subprocess.run([page.script.absolute()],
                    env=env)
+
+
+def _env_add_includes(env) -> dict:
+    env[pconv.INCLS] = json.dumps({
+        pconv.HEAD_INCLS: ['head.txt'],
+        pconv.PRE_TBL_INCLS: ['sidebar.txt'],
+    })
+    return env
 
 
 if __name__ == '__main__':

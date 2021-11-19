@@ -43,7 +43,7 @@ def _build_full_page(
 
 
 def _build_includes(file_nms: t.List[str]):
-    return "\n".join([_build_include(nm) for nm in file_nms])
+    return "\n" + "\n".join([_build_include(nm) for nm in file_nms]) + "\n"
 
 
 def _build_include(file_nm: str):

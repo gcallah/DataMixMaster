@@ -2,10 +2,12 @@
 """
 For fetching DataSets that don't require much special support.
 """
+import json
 import os
 import pathlib
 
 import scripts.page_gen as pg
+import converters.ptml_conv as pconv
 from scripts.page_gen import fetch_retry, write_ds
 
 PROJ_DIR = os.getenv("PROJ_DIR", default=".")
@@ -17,11 +19,21 @@ def main():
     if pg.OUT_FILE in env:
         write_ds(ds, nm=env[pg.OUT_FILE])
     if pg.OUT_FILES in env:
-        write_ds(ds, outfiles=_get_outfiles(env))
+        write_ds(
+            ds,
+            outfiles=_get_outfiles(env),
+            includes=_get_includes(env),
+        )
 
 
 def _get_outfiles(env):
     return [pathlib.Path(p) for p in env[pg.OUT_FILES].split(',')]
+
+
+def _get_includes(env):
+    if pconv.INCLS not in env:
+        return None
+    return json.loads(env[pconv.INCLS])
 
 
 def _get_env():
