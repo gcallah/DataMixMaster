@@ -32,7 +32,7 @@ def main():
                   f'Exceeded maximum number of retries.')
             continue
 
-        write_ds(ds, state.abbr)
+        write_ds(ds, nm=state.abbr)
 
         # slow down API calls so we don't hit API rate limits
         time.sleep(5)

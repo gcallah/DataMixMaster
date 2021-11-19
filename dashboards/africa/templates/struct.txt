@@ -1,7 +1,7 @@
-0;Africa Dashboard;;OOP;
+0;Africa Cross-Country Data;;AD;
 1;Home;index.html;;
 1;Data Library;;;
-2;Exports of Goods and Services	exports.html;;;
+2;Exports of Goods and Services;exports.html;;
 2;Exchange Rates;exchange_rates.html;;
 2;Per Capita GNI;cap_gni.html;;
 2;GDP Growth;cap_gni.html;;

@@ -14,6 +14,11 @@ from common.html_out import (
 import source.data_set as ds
 
 CSS_DIR = os.getenv("CSS_DIR", default="static/css")
+FULL_PAGE = 'page'
+DOWNLOAD_BTN = 'download_button'
+HEAD = 'head'
+LOGO_MENU = 'logo_menu'
+CSS_PATH = 'css_path'
 
 
 def build_thead(dset: ds.DataSet, fnotes=None):
@@ -51,7 +56,7 @@ def build_tbody(dset: ds.DataSet):
     return tbody(txt)
 
 
-def build_table(dset: ds.DataSet, fnotes=None):
+def build_table(dset: ds.DataSet, fnotes=None) -> str:
     """
     Builds an HTML table.
     """
@@ -102,10 +107,10 @@ def build_head(head, css_path):
 
 
 def build_table_w_hdr(title, table, btn=None):
-    return (page_head(title) + btn + table)
+    return page_head(title) + btn + table
 
 
-def build_page(dset: ds.DataSet, head, fnotes, menu, table_w_hdr, css_path):
+def build_page(head, fnotes, menu, table_w_hdr, css_path):
     """
     Builds and returns an HTML page.
     """
@@ -119,18 +124,34 @@ def dset_to_html(dset: ds.DataSet, **kwargs) -> str:
     Takes a dataset and returns an html table (maybe in a page)
     containing its data.
     """
+    if _table_only(kwargs):
+        return _build_table_only(dset)
+    return _build_full_page(dset, kwargs)
+
+
+def _build_full_page(dset, kwargs):
     fnotes = build_fnotes(dset, HTMLTableFootnotes())
-    table = build_table(dset, fnotes)
-    if not kwargs.get('page', False):
-        return table
-    table_w_hdr = build_table_w_hdr(dset.name, table,
-                                    kwargs.get('download_btn', ''))
-    return build_page(dset,
-                      kwargs.get('head', ''),
-                      fnotes,
-                      kwargs.get('logo_menu', ''),
-                      table_w_hdr,
-                      kwargs.get('css_path', None))
+    tbl_w_hdr = build_table_w_hdr(
+        dset.name,
+        build_table(dset, fnotes),
+        kwargs.get(DOWNLOAD_BTN, '')
+    )
+    return build_page(
+        kwargs.get(HEAD, ''),
+        fnotes,
+        kwargs.get(LOGO_MENU, ''),
+        tbl_w_hdr,
+        kwargs.get(CSS_PATH, None)
+    )
+
+
+def _build_table_only(dset: ds.DataSet):
+    fnotes = build_fnotes(dset, HTMLTableFootnotes())
+    return build_table(dset, fnotes)
+
+
+def _table_only(kwargs):
+    return not kwargs.get(FULL_PAGE, False)
 
 
 class HTMLTableFootnotes(object):

@@ -18,6 +18,7 @@ Page: namedtuple
                  the page
         add_env - dict of vars to add to script's env
 """
+import json
 import os
 import subprocess
 
@@ -27,8 +28,12 @@ from pathlib import Path
 from common.html_out import div, link, par
 from data import api_db as adb
 import scripts.page_gen as pg
+import converters.ptml_conv as pconv
 
 AFRICA_DIR = Path(os.getenv("AFRICA_DIR"))
+PTML_DIR = os.getenv(
+    "PTML_DIR", default=f"{AFRICA_DIR.absolute()}/html_src"
+)
 TEMPLATES_DIR = os.getenv(
     "TEMPLATES_DIR", default=f"{AFRICA_DIR.absolute()}/templates"
 )
@@ -49,48 +54,42 @@ LIB = [
          dir_links_file=None,
          script=Path('../standard.sh'),
          add_env={pg.AQL_FILE_NM: 'africa_exp.yaml',
-                  pg.OUT_FILE: 'exports',
-                  pg.OUTPUT_DIR_VAR_NM: AFRICA_OUT_DIR}),
+                  pg.OUT_FILES: f'{PTML_DIR}/exports.ptml,{AFRICA_DIR}/exports.csv'}),
     Page(url_path='exchange_rates.html',
          descr_nm='Exchange Rates',
          dir=None,
          dir_links_file=None,
          script=Path('../standard.sh'),
          add_env={pg.AQL_FILE_NM: 'africa_exch.yaml',
-                  pg.OUT_FILE: 'exchange_rates',
-                  pg.OUTPUT_DIR_VAR_NM: AFRICA_OUT_DIR}),
+                  pg.OUT_FILES: f'{PTML_DIR}/exchange_rates.ptml,{AFRICA_DIR}/exchange_rates.csv'}),
     Page(url_path='cap_gni.html',
          descr_nm='Per Capita GNI',
          dir=None,
          dir_links_file=None,
          script=Path('../standard.sh'),
          add_env={pg.AQL_FILE_NM: 'africa_cap_gni.yaml',
-                  pg.OUT_FILE: 'cap_gni',
-                  pg.OUTPUT_DIR_VAR_NM: AFRICA_OUT_DIR}),
+                  pg.OUT_FILES: f'{PTML_DIR}/cap_gni.ptml,{AFRICA_DIR}/cap_gni.csv'}),
     Page(url_path='gdp_growth.html',
          descr_nm='GDP Growth',
          dir=None,
          dir_links_file=None,
          script=Path('../standard.sh'),
          add_env={pg.AQL_FILE_NM: 'africa_gdp_growth.yaml',
-                  pg.OUT_FILE: 'gdp_growth',
-                  pg.OUTPUT_DIR_VAR_NM: AFRICA_OUT_DIR}),
+                  pg.OUT_FILES: f'{PTML_DIR}/gdp_growth.ptml,{AFRICA_DIR}/gdp_growth.csv'}),
     Page(url_path='inflation.html',
          descr_nm='Inflation Rates',
          dir=None,
          dir_links_file=None,
          script=Path('../standard.sh'),
          add_env={pg.AQL_FILE_NM: 'africa_inflation.yaml',
-                  pg.OUT_FILE: 'inflation',
-                  pg.OUTPUT_DIR_VAR_NM: AFRICA_OUT_DIR}),
+                  pg.OUT_FILES: f'{PTML_DIR}/inflation.ptml,{AFRICA_DIR}/inflation.csv'}),
     Page(url_path='literacy.html',
          descr_nm='Literacy Rates',
          dir=None,
          dir_links_file=None,
          script=Path('../standard.sh'),
          add_env={pg.AQL_FILE_NM: 'africa_literacy.yaml',
-                  pg.OUT_FILE: 'literacy',
-                  pg.OUTPUT_DIR_VAR_NM: AFRICA_OUT_DIR})
+                  pg.OUT_FILES: f'{PTML_DIR}/literacy.ptml,{AFRICA_DIR}/literacy.csv'})
 ]
 
 
@@ -155,9 +154,17 @@ def call_script(page: Page):
     env = os.environ.copy()
     if page.add_env:
         env.update(page.add_env)
-    subprocess.run([page.script.absolute(),
-                    'states.csv'],
+    env = _env_add_includes(env)
+    subprocess.run([page.script.absolute()],
                    env=env)
+
+
+def _env_add_includes(env) -> dict:
+    env[pconv.INCLS] = json.dumps({
+        pconv.HEAD_INCLS: ['head.txt'],
+        pconv.PRE_TBL_INCLS: ['sidebar.txt'],
+    })
+    return env
 
 
 if __name__ == '__main__':
