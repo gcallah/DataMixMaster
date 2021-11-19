@@ -24,6 +24,7 @@ HTML_TEMPLATES = os.getenv("HTML_TEMPLATES", default="./sfa/templates")
 
 AQL_FILE_NM = 'SPEC_FILE_NM'
 OUT_FILE = 'file_nm'
+OUT_FILES = 'out_files'
 OUTPUT_DIR_VAR_NM = 'OUTPUT_DIR'
 HEAD = 'head'
 LOGO_MENU = 'logo_menu'
@@ -80,18 +81,20 @@ def get_includes() -> dict:
 def write_ds(
         dset: ds.DataSet,
         nm: str = None,
-        outfiles: typ.List[pathlib.Path] = None):
+        outfiles: typ.List[pathlib.Path] = None,
+        includes: typ.Dict[str, dict] = None):
     """
     Parameters
     ----------
     dset: The dataset to write to the output files.
     nm: The file name. **DEPRECATED**
     outfiles: The file paths to write to.
+    includes: A dictionary includes for generating a ptml file.
     """
     incl_text = get_includes()
     if outfiles:
         for outfile in outfiles:
-            _write_ds(dset, {}, outfile)
+            _write_ds(dset, includes, outfile)
     else:
         _write_ds_fmt(dset, incl_text, nm, 'html')
         _write_ds_fmt(dset, incl_text, nm, 'csv')

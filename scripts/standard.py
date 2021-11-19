@@ -3,6 +3,7 @@
 For fetching DataSets that don't require much special support.
 """
 import os
+import pathlib
 
 import scripts.page_gen as pg
 from scripts.page_gen import fetch_retry, write_ds
@@ -13,7 +14,14 @@ PROJ_DIR = os.getenv("PROJ_DIR", default=".")
 def main():
     env = _get_env()
     ds = fetch_retry(env)
-    write_ds(ds, nm=env[pg.OUT_FILE])
+    if pg.OUT_FILE in env:
+        write_ds(ds, nm=env[pg.OUT_FILE])
+    if pg.OUT_FILES in env:
+        write_ds(ds, outfiles=_get_outfiles(env))
+
+
+def _get_outfiles(env):
+    return [pathlib.Path(p) for p in env[pg.OUT_FILES].split(',')]
 
 
 def _get_env():

@@ -3,7 +3,7 @@ For converting DataSets into ptml files.
 """
 import typing as t
 
-import converters.html_conv as hc
+import converters.html_conv as hconv
 import source.data_set as ds
 
 import common.html_out as ho
@@ -14,10 +14,10 @@ PRE_TBL_INCLS = 'pre_tbl_incls'
 
 
 def dset_to_ptml(dset: ds.DataSet, **kwargs) -> str:
-    fnotes = hc.build_fnotes(dset, hc.HTMLTableFootnotes())
-    table = hc.build_table(dset, fnotes)
-    table_w_hdr = hc.build_table_w_hdr(
-        dset.name, table, kwargs.get('download_btn', '')
+    fnotes = hconv.build_fnotes(dset, hconv.HTMLTableFootnotes())
+    table = hconv.build_table(dset, fnotes)
+    table_w_hdr = hconv.build_table_w_hdr(
+        dset.name, table, kwargs.get(hconv.DOWNLOAD_BTN, '')
     )
     return _build_full_page(
         kwargs.get(INCLS, {}).get(HEAD_INCLS, []),
@@ -30,14 +30,14 @@ def dset_to_ptml(dset: ds.DataSet, **kwargs) -> str:
 def _build_full_page(
         head_incls: list,
         pre_table_incls: list,
-        fnotes: hc.HTMLTableFootnotes,
+        fnotes: hconv.HTMLTableFootnotes,
         table_w_hdr: str) -> str:
     return ho.html_doc(
         ho.metadata(_build_includes(head_incls))
         + ho.body(
             _build_includes(pre_table_incls)
             + table_w_hdr
-            + hc.build_fnote_text(fnotes)
+            + hconv.build_fnote_text(fnotes)
         )
     )
 
