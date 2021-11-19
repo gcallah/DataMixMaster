@@ -11,6 +11,8 @@ import common.html_out as ho
 INCLS = 'incls'
 HEAD_INCLS = 'head_incls'
 PRE_TBL_INCLS = 'pre_tbl_incls'
+OUTER_BODY_CLASS = 'wrapper'
+INNER_BODY_CLASS = 'content'
 
 
 def dset_to_ptml(dset: ds.DataSet, **kwargs) -> str:
@@ -35,9 +37,15 @@ def _build_full_page(
     return ho.html_doc(
         ho.metadata(_build_includes(head_incls))
         + ho.body(
-            _build_includes(pre_table_incls)
-            + table_w_hdr
-            + hconv.build_fnote_text(fnotes)
+            ho.div(
+                _build_includes(pre_table_incls)
+                + ho.div(
+                    table_w_hdr
+                    + hconv.build_fnote_text(fnotes),
+                    INNER_BODY_CLASS
+                ),
+                OUTER_BODY_CLASS
+            )
         )
     )
 
