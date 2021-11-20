@@ -245,18 +245,19 @@ class SFAHome(Resource):
 
 @api.route(f'/{DASHBOARD}')
 @api.route(f'/{DASHBOARD}/<path:path>')
-class AfricaHome(Resource):
+class Dashboard(Resource):
     """
     Our class for handling static web pages served from our flaskrestx server.
     """
     def get(self, path=None):
         """
-        Return a page from the sfa dashboard.
+        Return a page from a dashboard.
         """
         if not path:
-            return redirect(f'/{DASHBOARD}/{wd.DEF_PAGE}')
+            return redirect(f'{DASHBOARD}/{wd.DEF_PAGE}')
         return make_response(
             wd.get_page(
+                topdir=PROJ_DIR,
                 path=path
             ).read_text()
         )
