@@ -15,7 +15,7 @@ import source.data_set as ds
 
 CSS_DIR = os.getenv("CSS_DIR", default="static/css")
 FULL_PAGE = 'page'
-DOWNLOAD_BTN = 'download_button'
+DOWNLOAD_BTN = 'download_btn'
 HEAD = 'head'
 LOGO_MENU = 'logo_menu'
 CSS_PATH = 'css_path'
