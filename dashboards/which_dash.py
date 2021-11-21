@@ -11,8 +11,8 @@ DASH_DIR = f'{DASHBOARDS_HOME}/{WHICH_DASH}'
 DEF_PAGE = 'index.html'
 
 
-def get_page(path=DEF_PAGE):
+def get_page(topdir, path=DEF_PAGE):
     """
     Retrieve a page for the SFA web site.
     """
-    return Path(DASH_DIR) / path
+    return Path(topdir) / DASH_DIR / path

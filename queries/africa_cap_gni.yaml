@@ -4,30 +4,37 @@ queries:
     cols:
       - name: Kenya GNI per Capita in US$, Atlas Method [The World Bank]
         rename: Kenya
+        format: ".0f"
   - id: 196
     cols:
       - name: Ghana GNI per Capita in US$, Atlas Method [The World Bank]
         rename: Ghana
+        format: ".0f"
   - id: 197
     cols:
       - name: Uganda GNI per Capita in US$, Atlas Method [The World Bank]
         rename: Uganda
+        format: ".0f"
   - id: 198
     cols:
       - name: Egypt GNI per Capita in US$, Atlas Method [The World Bank]
         rename: Egypt
+        format: ".0f"
   - id: 199
     cols:
       - name: Nigeria GNI per Capita in US$, Atlas Method [The World Bank]
         rename: Nigeria
+        format: ".0f"
   - id: 200
     cols:
       - name: South Africa GNI per Capita in US$, Atlas Method [The World Bank]
         rename: South Africa
+        format: ".0f"
   - id: 201
     cols:
       - name: Botswana GNI per Capita in US$, Atlas Method [The World Bank]
         rename: Botswana
+        format: ".0f"
 
 post-join:
   title: GNI per Capita in USD
