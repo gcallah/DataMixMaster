@@ -4,30 +4,37 @@ queries:
     cols:
       - name: Kenya Exports of Goods and Services (in $)
         rename: Kenya
+        format: ".2f"
   - id: 161
     cols:
       - name: Ghana Exports of Goods and Services (in $)
         rename: Ghana
+        format: ".2f"
   - id: 162
     cols:
       - name: Uganda Exports of Goods and Services (in $)
         rename: Uganda
+        format: ".2f"
   - id: 163
     cols:
       - name: Egypt Exports of Goods and Services (in $)
         rename: Egypt
+        format: ".2f"
   - id: 164
     cols:
       - name: Nigeria Exports of Goods and Services (in $)
         rename: Nigeria
+        format: ".2f"
   - id: 165
     cols:
       - name: South Africa Exports of Goods and Services (in $)
         rename: South Africa
+        format: ".2f"
   - id: 166
     cols:
       - name: Botswana Exports of Goods and Services (in $)
         rename: Botswana
+        format: ".2f"
 
 post-join:
   title: "Exports of Goods and Services, in $"
