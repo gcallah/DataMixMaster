@@ -3,14 +3,14 @@
 <head>
 <!--include head.txt -->
   <title>
-    About
+    Africa Cross-Country Data
   </title>
 </head>
 
 <body>
   <div class="wrapper">
 <!--include sidebar.txt -->
-    <div id="content">
+    <div class="content">
       <h1>
         About
       </h1>
