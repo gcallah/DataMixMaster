@@ -35,6 +35,11 @@ queries:
       - name: Botswana Pula to USD
         rename: Botswana Pula
         format: ".5f"
+  - id: 212
+    cols:
+      - name: West African CFA franc to USD
+        rename: West African CFA franc
+        format: ".5f"
 
 post-join:
   title: Official Exchange Rates (LCU per US$, period average)
