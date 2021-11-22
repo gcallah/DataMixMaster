@@ -5840,5 +5840,44 @@
                 "drop": true
             }
         }
+    },
+    "214": {
+        "active": true,
+        "name": "Ivory Coast GDP Growth (annual %) [The World Bank]",
+        "descr": "Ivory Coast GDP Growth (annual %) [The World Bank]",
+        "dtype": "time series",
+        "stype": "1Y",
+        "cat": "GROWT",
+        "url": "https://api.worldbank.org/v2/country/CI/indicator/NY.GDP.MKTP.KD.ZG",
+        "col_hdr_path": [],
+        "col_hdr_kind": "subsequent list dict keys",
+        "data_path": [],
+        "data_kind": "subsequent list dict values",
+        "params": {
+            "format": "json"
+        },
+        "cols": {
+            "value": {
+                "rename": "Ivory Coast GDP Growth (annual %) [The World Bank]"
+            },
+            "indicator": {
+                "drop": true
+            },
+            "country": {
+                "drop": true
+            },
+            "countryiso3code": {
+                "drop": true
+            },
+            "unit": {
+                "drop": true
+            },
+            "obs_status": {
+                "drop": true
+            },
+            "decimal": {
+                "drop": true
+            }
+        }
     }
 }
