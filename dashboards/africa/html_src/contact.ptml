@@ -3,20 +3,16 @@
 <head>
 <!--include head.txt -->
   <title>
-    Africa Dashboard
+    Contact
   </title>
 </head>
 
 <body>
 <!--include logo-menu.txt -->
   <h1>
-    Africa Dashboard: Contact
+    Contact Information
   </h1>
   <div class="main-body">
-      <h2>
-          Africa Dashboard: Contact Information
-      </h2>
-
       <p>
         Please contact us with questions or comments about our dashboard using
         the link below.

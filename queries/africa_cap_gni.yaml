@@ -35,6 +35,11 @@ queries:
       - name: Botswana GNI per Capita in US$, Atlas Method [The World Bank]
         rename: Botswana
         format: ".0f"
+  - id: 213
+    cols:
+      - name: Ivory Coast GNI per Capita in US$, Atlas Method [The World Bank]
+        rename: Ivory Coast
+        format: ".0f"
 
 post-join:
   title: GNI per Capita in USD
