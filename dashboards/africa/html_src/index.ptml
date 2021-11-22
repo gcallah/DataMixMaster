@@ -3,7 +3,7 @@
 <head>
 <!--include head.txt -->
   <title>
-    Africa Dashboard
+    Africa Cross-Country Data
   </title>
 </head>
 
@@ -12,11 +12,11 @@
 <!--include sidebar.txt -->
         <div id="content">
             <h1>
-                Africa Dashboard
+               Home Page
             </h1>
             <div class="main-body">
               <h2>
-                  Welcome to the Africa Dashboard
+                Welcome!
               </h2>
             </div>
         </div>

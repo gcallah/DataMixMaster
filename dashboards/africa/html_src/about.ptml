@@ -3,7 +3,7 @@
 <head>
 <!--include head.txt -->
   <title>
-    About the Africa Dashboard
+    About
   </title>
 </head>
 
@@ -12,16 +12,12 @@
 <!--include sidebar.txt -->
     <div id="content">
       <h1>
-        Africa Dashboard
+        About
       </h1>
       <div class="main-body">
-          <h2>
-              About the Africa Dashboard
-          </h2>
-
-          <p>
-              These pages are updated nightly by KouKou Data.
-          </p>
+        <p>
+            These pages are updated nightly by KouKou Data.
+        </p>
       </div>
     </div>
   </div>
