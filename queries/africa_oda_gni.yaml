@@ -4,30 +4,37 @@ queries:
     cols:
       - name: Kenya Net ODA received (% of GNI)
         rename: Kenya
+        format: ".2f"
   - id: 205
     cols:
       - name: Ghana Net ODA received (% of GNI)
         rename: Ghana
+        format: ".2f"
   - id: 206
     cols:
       - name: Uganda Net ODA received (% of GNI)
         rename: Uganda
+        format: ".2f"
   - id: 207
     cols:
       - name: Egypt Net ODA received (% of GNI)
         rename: Egypt
+        format: ".2f"
   - id: 208
     cols:
       - name: Nigeria Net ODA received (% of GNI)
         rename: Nigeria
+        format: ".2f"
   - id: 209
     cols:
       - name: South Africa Net ODA received (% of GNI)
         rename: South Africa
+        format: ".2f"
   - id: 210
     cols:
       - name: Botswana Net ODA received (% of GNI)
         rename: Botswana
+        format: ".2f"
 
 post-join:
   title: Net Official Development Assistance received (% of GNI)

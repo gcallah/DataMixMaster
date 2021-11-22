@@ -83,13 +83,13 @@ LIB = [
          script=Path('../standard.sh'),
          add_env={pg.AQL_FILE_NM: 'africa_inflation.yaml',
                   pg.OUT_FILES: f'{PTML_DIR}/inflation.ptml,{AFRICA_DIR}/inflation.csv'}),
-    Page(url_path='literacy.html',
+    Page(url_path='oda_gni.html',
          descr_nm='Literacy Rates',
          dir=None,
          dir_links_file=None,
          script=Path('../standard.sh'),
-         add_env={pg.AQL_FILE_NM: 'africa_literacy.yaml',
-                  pg.OUT_FILES: f'{PTML_DIR}/literacy.ptml,{AFRICA_DIR}/literacy.csv'})
+         add_env={pg.AQL_FILE_NM: 'africa_oda_gni.yaml',
+                  pg.OUT_FILES: f'{PTML_DIR}/oda_gni.ptml,{AFRICA_DIR}/oda_gni.csv'})
 ]
 
 

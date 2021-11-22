@@ -6,5 +6,5 @@
 2;Per Capita GNI;cap_gni.html;;
 2;GDP Growth;gdp_growth.html;;
 2;Inflation Rates;inflation.html;;
-2;Literacy Rates;literacy.html;;
+2;ODA (% of GNI);oda_gni.html;;
 1;About;about.html;;glyphicon-info-sign
