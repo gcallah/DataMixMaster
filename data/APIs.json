@@ -5918,5 +5918,44 @@
                 "drop": true
             }
         }
+    },
+    "216": {
+        "active": true,
+        "name": "Ivory Coast Net ODA received (% of GNI) [The World Bank]",
+        "descr": "Ivory Coast Net ODA received (% of GNI) [The World Bank]",
+        "dtype": "time series",
+        "stype": "1Y",
+        "cat": "MACRO",
+        "url": "https://api.worldbank.org/v2/country/CI/indicator/DT.ODA.ODAT.GN.ZS",
+        "col_hdr_path": [],
+        "col_hdr_kind": "subsequent list dict keys",
+        "data_path": [],
+        "data_kind": "subsequent list dict values",
+        "params": {
+            "format": "json"
+        },
+        "cols": {
+            "value": {
+                "rename": "Ivory Coast Net ODA received (% of GNI)"
+            },
+            "indicator": {
+                "drop": true
+            },
+            "country": {
+                "drop": true
+            },
+            "countryiso3code": {
+                "drop": true
+            },
+            "unit": {
+                "drop": true
+            },
+            "obs_status": {
+                "drop": true
+            },
+            "decimal": {
+                "drop": true
+            }
+        }
     }
 }

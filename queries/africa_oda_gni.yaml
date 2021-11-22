@@ -35,6 +35,11 @@ queries:
       - name: Botswana Net ODA received (% of GNI)
         rename: Botswana
         format: ".2f"
+  - id: 216
+    cols:
+      - name: Ivory Coast Net ODA received (% of GNI)
+        rename: Ivory Coast
+        format: ".2f"
 
 post-join:
   title: Net Official Development Assistance received (% of GNI)
