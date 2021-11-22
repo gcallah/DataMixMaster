@@ -9,7 +9,7 @@ export TEMPLATE_DIR = $(AFRICA_DIR)/templates
 all_local: menu clean
 
 menu:
-	sh create_menu.sh $(TEMPLATE_DIR)/struct.txt > $(TEMPLATE_DIR)/sidebar.txt
+	cd ..; sh create_menu.sh $(TEMPLATE_DIR)/struct.txt > $(TEMPLATE_DIR)/sidebar.txt
 
 clean:
 	touch $(PTML_DIR)/*.ptml; make local
