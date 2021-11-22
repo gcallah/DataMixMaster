@@ -5,7 +5,7 @@ Creates a menu from a semi-colon-delimited text file.
 
 import sys
 from dashboards.africa.parse_site import parse_site, InputError
-from utils.pylib.html_tags import sidebar, sidebar_links
+from dashboards.html_tags import sidebar, sidebar_links
 
 TITLE = 0
 INPUT = 1
