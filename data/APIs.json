@@ -5879,5 +5879,44 @@
                 "drop": true
             }
         }
+    },
+    "215": {
+        "active": true,
+        "name": "Ivory Coast Inflation, Consumer Prices (Annual %) [The World Bank]",
+        "descr": "Ivory Coast Inflation, Consumer Prices (Annual %) [The World Bank]",
+        "dtype": "time series",
+        "stype": "1Y",
+        "cat": "MONET",
+        "url": "https://api.worldbank.org/v2/country/CI/indicator/FP.CPI.TOTL.ZG",
+        "col_hdr_path": [],
+        "col_hdr_kind": "subsequent list dict keys",
+        "data_path": [],
+        "data_kind": "subsequent list dict values",
+        "params": {
+            "format": "json"
+        },
+        "cols": {
+            "value": {
+                "rename": "Ivory Coast Inflation, Consumer Prices (Annual %) [The World Bank]"
+            },
+            "indicator": {
+                "drop": true
+            },
+            "country": {
+                "drop": true
+            },
+            "countryiso3code": {
+                "drop": true
+            },
+            "unit": {
+                "drop": true
+            },
+            "obs_status": {
+                "drop": true
+            },
+            "decimal": {
+                "drop": true
+            }
+        }
     }
 }

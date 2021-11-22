@@ -35,6 +35,11 @@ queries:
       - name: Botswana Inflation, Consumer Prices (Annual %) [The World Bank]
         rename: Botswana
         format: ".2f"
+  - id: 215
+    cols:
+      - name: Ivory Coast Inflation, Consumer Prices (Annual %) [The World Bank]
+        rename: Ivory Coast
+        format: ".2f"
 
 post-join:
   title: Consumer Price Inflation (Annual %)
