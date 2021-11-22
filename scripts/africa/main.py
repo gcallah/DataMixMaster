@@ -1,7 +1,5 @@
 # Copyright © 2021 API MixMaster LLC. All rights reserved.
 """
-** NOT READY FOR PROD USE**
-
 Writes all pages for our Africa Dashboard.
 
 Attributes
