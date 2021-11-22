@@ -604,3 +604,32 @@ The Nav sidebar media effect
         display: none;
     }
 }
+
+
+/**
+CSV Download Button
+**/
+.download {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  background-color: #315;
+  color: rgb(242,242,242);
+  padding: 16px;
+  margin-top: 20px;
+  margin-right: auto;
+  margin-bottom: 10px;
+  margin-left: auto;
+  font-size: 16px;
+  border: 1px solid;
+}
+
+.download_link:link {
+  margin: .4em 2.5em .4em 2.5em;
+  text-decoration: none;
+}
+
+.download:hover {
+  background-color: rgb(204,221,255);
+  color: rgb(0,17,17);
+}
