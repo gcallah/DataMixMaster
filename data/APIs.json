@@ -5801,5 +5801,44 @@
                 "drop": true
             }
         }
+    },
+    "213": {
+        "active": true,
+        "name": "Ivory Coast GNI per Capita in US$, Atlas Method [The World Bank]",
+        "descr": "Ivory Coast GNI per Capita in US$, Atlas Method [The World Bank]",
+        "dtype": "time series",
+        "stype": "1Y",
+        "cat": "TRADE",
+        "url": "https://api.worldbank.org/v2/country/CI/indicator/NY.GNP.PCAP.CD",
+        "col_hdr_path": [],
+        "col_hdr_kind": "subsequent list dict keys",
+        "data_path": [],
+        "data_kind": "subsequent list dict values",
+        "params": {
+            "format": "json"
+        },
+        "cols": {
+            "value": {
+                "rename": "Ivory Coast GNI per Capita in US$, Atlas Method [The World Bank]"
+            },
+            "indicator": {
+                "drop": true
+            },
+            "country": {
+                "drop": true
+            },
+            "countryiso3code": {
+                "drop": true
+            },
+            "unit": {
+                "drop": true
+            },
+            "obs_status": {
+                "drop": true
+            },
+            "decimal": {
+                "drop": true
+            }
+        }
     }
 }
