@@ -137,6 +137,8 @@ dmypy.json
 sfa/**/*.html
 sfa/**/*.csv
 sfa/**/*_links.txt
+dashboards/**/*.html
+dashboards/**/*.csv
 
 # database
 **/prod.db

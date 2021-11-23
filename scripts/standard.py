@@ -19,10 +19,11 @@ def main():
     if pg.OUT_FILE in env:
         write_ds(ds, nm=env[pg.OUT_FILE])
     if pg.OUT_FILES in env:
+        print(f'{_get_outfiles(env)=}')
         write_ds(
             ds,
             outfiles=_get_outfiles(env),
-            includes=_get_includes(env),
+            includes=get_includes(env),
         )
 
 
@@ -30,7 +31,7 @@ def _get_outfiles(env):
     return [pathlib.Path(p) for p in env[pg.OUT_FILES].split(',')]
 
 
-def _get_includes(env):
+def get_includes(env):
     if pconv.INCLS not in env:
         return None
     return json.loads(env[pconv.INCLS])

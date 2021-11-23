@@ -20,6 +20,7 @@ export CSS_DIR = $(PROJ_DIR)/static/css
 export SUBSCRIPTION_DIR = $(PROJ_DIR)/subscription
 export DASH_DIR = $(PROJ_DIR)/dashboards
 export AFRICA_DIR = $(DASH_DIR)/africa
+export SFA_DIR2 = $(DASH_DIR)/sfa
 export PANDOC = pandoc
 export HEROKU_APP = kou-kou-api
 export PYLINT = flake8
