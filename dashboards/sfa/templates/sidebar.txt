@@ -29,6 +29,16 @@
                         Senior Loan Officer Opinion Survey - Commercial Loans - Large and Middle-Market Firms
                     </a>
                 </li>
+                <li>
+                    <a href="drtscis.html">
+                        Senior Loan Officer Opinion Survey - Commercial Loans - Small Firms
+                    </a>
+                </li>
+                <li>
+                    <a href="drtsclcc.html">
+                        Senior Loan Officer Opinion Survey - Consumer Loans
+                    </a>
+                </li>
             </ul>
         </ul>
         <li>

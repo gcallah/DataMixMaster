@@ -53,7 +53,26 @@ LIB = [
          add_env={pg.AQL_FILE_NM: 'sfa_standard_fred.yaml',
                   'col_nm': 'Percent',
                   'api_id': '42',
-                  pg.OUT_FILES: f'{PTML_DIR}/drtscilm.ptml,{OUT_DIR}/drtscilm.csv'})
+                  pg.OUT_FILES: f'{PTML_DIR}/drtscilm.ptml,{OUT_DIR}/drtscilm.csv'}),
+    Page(url_path='drtscis.html',
+         descr_nm='Senior Loan Officer Opinion Survey - Commercial Loans '
+                  '- Small Firms',
+         dir=None,
+         dir_links_file=None,
+         script=Path('../standard.sh'),
+         add_env={pg.AQL_FILE_NM: 'sfa_standard_fred.yaml',
+                  'col_nm': 'Percent',
+                  'api_id': '43',
+                  pg.OUT_FILES: f'{PTML_DIR}/drtscis.ptml,{OUT_DIR}/drtscis.csv'}),
+    Page(url_path='drtsclcc.html',
+         descr_nm='Senior Loan Officer Opinion Survey - Consumer Loans',
+         dir=None,
+         dir_links_file=None,
+         script=Path('../standard.sh'),
+         add_env={pg.AQL_FILE_NM: 'sfa_standard_fred.yaml',
+                  'col_nm': 'Percent',
+                  'api_id': '33',
+                  pg.OUT_FILES: f'{PTML_DIR}/drtsclcc.ptml,{OUT_DIR}/drtsclcc.csv'})
 ]
 
 
