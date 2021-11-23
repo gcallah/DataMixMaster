@@ -133,13 +133,13 @@ def sidebar_links(padding=INDENT1, topic=None, tot_submenus=0,
     return s
 
 
-def sidebar(glyphicon="", short_title="", menu_txt=""):  # for create_menu.py
+def sidebar(title="", short_title="", menu_txt=""):  # for create_menu.py
     s = "<!-- Sidebar Holder -->\n"
     s += '<nav id=\"sidebar\">\n'
     s += '%s<div id=\"sidebarCollapse\">\n' % (INDENT1)
     s += '%s<div class=\"sidebar-header\">\n' % (INDENT2)
     s += '%s<h1>\n%s%s\n%s</h1>\n' % (INDENT2+INDENT1,
-                                      INDENT4, glyphicon, INDENT2+INDENT1)
+                                      INDENT4, title, INDENT2+INDENT1)
     s += '%s<strong>%s</strong>\n' % (INDENT2+INDENT1, short_title)
     s += '%s</div>\n%s</div>\n' % (INDENT2, INDENT1)
     s += menu_txt
