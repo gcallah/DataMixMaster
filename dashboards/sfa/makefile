@@ -1,7 +1,7 @@
 # Copyright 2020 API MixMaster LLC. All rights reserved.
 include ../common.mk
 
-SFA_DIR = $(DASH_DIR)/africa
+SFA_DIR = $(DASH_DIR)/sfa
 TEMPLATE_DIR = $(SFA_DIR)/templates
 INCS = $(TEMPLATE_DIR)/*.txt
 

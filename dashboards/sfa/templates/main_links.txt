@@ -1,19 +1,4 @@
-<div class="row" ><div class="column" ><p><a class="section" href="exports.html" >Exports of Goods and Services</a>
-</p>
-</div>
-<div class="column" ><p><a class="section" href="exchange_rates.html" >Exchange Rates</a>
-</p>
-</div>
-<div class="column" ><p><a class="section" href="cap_gni.html" >Per Capita GNI</a>
-</p>
-</div>
-<div class="column" ><p><a class="section" href="gdp_growth.html" >GDP Growth</a>
-</p>
-</div>
-<div class="column" ><p><a class="section" href="inflation.html" >Inflation Rates</a>
-</p>
-</div>
-<div class="column" ><p><a class="section" href="oda_gni.html" >Literacy Rates</a>
+<div class="row" ><div class="column" ><p><a class="section" href="drtscilm.html" >Senior Loan Officer Opinion Survey - Commercial Loans - Large and Middle-Market Firms</a>
 </p>
 </div>
 </div>

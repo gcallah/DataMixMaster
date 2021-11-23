@@ -2,7 +2,7 @@
 <nav id="sidebar">
     <div id="sidebarCollapse">
         <div class="sidebar-header">
-            <img src=graphics/africa.png title=Img />        </div>
+            <img src="graphics/logo.png" />        </div>
     </div>
     <ul class="list-unstyled components">
         <li>
@@ -19,35 +19,17 @@
         </li>
         <ul class="collapse list-unstyled" id="Submenu0">
             <li>
-                <a href="exports.html">
-                    Exports of Goods and Services
+                <a href="#Submenu1" data-toggle="collapse" aria-expanded="false">
+                    National Level - Macro Metrics
                 </a>
             </li>
-            <li>
-                <a href="exchange_rates.html">
-                    Exchange Rates
-                </a>
-            </li>
-            <li>
-                <a href="cap_gni.html">
-                    Per Capita GNI
-                </a>
-            </li>
-            <li>
-                <a href="gdp_growth.html">
-                    GDP Growth
-                </a>
-            </li>
-            <li>
-                <a href="inflation.html">
-                    Inflation Rates
-                </a>
-            </li>
-            <li>
-                <a href="oda_gni.html">
-                    ODA (% of GNI)
-                </a>
-            </li>
+            <ul class="collapse list-unstyled" id="Submenu1">
+                <li>
+                    <a href="drtscilm.html">
+                        Senior Loan Officer Opinion Survey - Commercial Loans - Large and Middle-Market Firms
+                    </a>
+                </li>
+            </ul>
         </ul>
         <li>
             <a href="about.html">

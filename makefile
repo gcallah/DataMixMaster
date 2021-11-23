@@ -8,6 +8,10 @@ sfa_data: FORCE
 	cd $(SCRIPTS_DIR); make sfa_data
 	cd $(SFA_DIR); make all_local
 
+sfa_data2: FORCE
+	cd $(SCRIPTS_DIR); make sfa_data2
+	cd $(SFA_DIR2); make all_local
+
 africa_data:
 	cd $(SCRIPTS_DIR); make africa_data
 	cd $(AFRICA_DIR); make all_local
