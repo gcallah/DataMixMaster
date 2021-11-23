@@ -2,6 +2,7 @@
 
 INDENT1 = "    "
 INDENT2 = INDENT1 + INDENT1
+INDENT3 = INDENT2 + INDENT1
 INDENT4 = INDENT2 + INDENT2
 
 
@@ -133,15 +134,17 @@ def sidebar_links(padding=INDENT1, topic=None, tot_submenus=0,
     return s
 
 
-def sidebar(title="", short_title="", menu_txt=""):  # for create_menu.py
+def sidebar(title="", img_path="", short_title="", menu_txt=""):
     s = "<!-- Sidebar Holder -->\n"
     s += '<nav id=\"sidebar\">\n'
-    s += '%s<div id=\"sidebarCollapse\">\n' % (INDENT1)
-    s += '%s<div class=\"sidebar-header\">\n' % (INDENT2)
-    s += '%s<h1>\n%s%s\n%s</h1>\n' % (INDENT2+INDENT1,
-                                      INDENT4, title, INDENT2+INDENT1)
-    s += '%s<strong>%s</strong>\n' % (INDENT2+INDENT1, short_title)
-    s += '%s</div>\n%s</div>\n' % (INDENT2, INDENT1)
+    s += f'{INDENT1}<div id=\"sidebarCollapse\">\n'
+    s += f'{INDENT2}<div class=\"sidebar-header\">\n'
+    if img_path:
+        s += f'{INDENT3}<img src={img_path} />'
+    else:
+        s += f'{INDENT3}<h1>\n{INDENT4}{title}\n{INDENT3}</h1>\n'
+        s += f'{INDENT3}<strong>{short_title}</strong>\n'
+    s += f'{INDENT2}</div>\n{INDENT1}</div>\n'
     s += menu_txt
     s += "</nav>\n"
     return s

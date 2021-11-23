@@ -9,7 +9,7 @@ from dashboards.html_tags import sidebar, sidebar_links
 
 TITLE = 0
 INPUT = 1
-OUTPUT = 2
+IMG_PATH = 2
 EMPTY_LIST = 1
 INDENT_MISMATCH = 2
 BAD_ARGS = 3
@@ -61,7 +61,7 @@ def process_menu(topics, level):
     return menu_txt
 
 
-if len(sys.argv) < 2:
+if len(sys.argv) < 3:
     print("ERROR: Please specify input file name.")
     sys.exit(BAD_ARGS)
 
@@ -95,8 +95,13 @@ elif TITLE.short_title is None:
     print("ERROR: Short title is required for navbar title.")
     sys.exit()
 
-S = sidebar(title=TITLE.title, short_title=TITLE.short_title,
-            menu_txt=process_menu(COURSE_ITEMS, 1))
+
+S = sidebar(
+    title=TITLE.title,
+    img_path=sys.argv[IMG_PATH],
+    short_title=TITLE.short_title,
+    menu_txt=process_menu(COURSE_ITEMS, 1)
+)
 
 # write generated sidebar
 print(S, end="")
