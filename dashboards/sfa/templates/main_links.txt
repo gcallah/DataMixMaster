@@ -103,4 +103,25 @@
 <div class="column" ><p><a class="section" href="a191rp1q027sbea.html" >Gross Domestic Product</a>
 </p>
 </div>
+<div class="column" ><p><a class="section" href="tsa.html" >TSA checkpoint travel data</a>
+</p>
+</div>
+<div class="column" ><p><a class="section" href="exhoslusm495s.html" >Existing Home Sales</a>
+</p>
+</div>
+<div class="column" ><p><a class="section" href="totalsa.html" >Vehicle Sales</a>
+</p>
+</div>
+<div class="column" ><p><a class="section" href="mrtssm44x72uss.html" >Retail and Food Sales</a>
+</p>
+</div>
+<div class="column" ><p><a class="section" href="vacc_doses.html" >Vaccine Doses Administered</a>
+</p>
+</div>
+<div class="column" ><p><a class="section" href="opentable.html" >Open Table seated diners data series</a>
+</p>
+</div>
+<div class="column" ><p><a class="section" href="employment.html" >Employment levels relative to Jan 4-31 2020</a>
+</p>
+</div>
 </div>

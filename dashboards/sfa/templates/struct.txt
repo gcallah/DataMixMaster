@@ -39,4 +39,11 @@
 3;Real Government Consumption Expenditures and Gross Investment: State and Local;a829rl1q225sbea.html;;
 3;Gross Domestic Product;a191rp1q027sbea.html;;
 2;National Level - Return to Normalcy;;;
+3;TSA checkpoint travel data;tsa.html;;
+3;Existing Home Sales;exhoslusm495s.html;;
+3;Vehicle Sales;totalsa.html;;
+3;Retail and Food Sales;mrtssm44x72uss.html;;
+3;Vaccine Doses Administered;vacc_doses.html;;
+3;Open Table seated diners data series;opentable.html;;
+3;Employment levels relative to Jan 4-31 2020;employment.html;;
 1;About;about.html;;glyphicon-info-sign

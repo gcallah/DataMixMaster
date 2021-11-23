@@ -200,6 +200,48 @@
                     </a>
                 </li>
             </ul>
+            <li>
+                <a href="#Submenu2" data-toggle="collapse" aria-expanded="false">
+                    National Level - Return to Normalcy
+                </a>
+            </li>
+            <ul class="collapse list-unstyled" id="Submenu2">
+                <li>
+                    <a href="tsa.html">
+                        TSA checkpoint travel data
+                    </a>
+                </li>
+                <li>
+                    <a href="exhoslusm495s.html">
+                        Existing Home Sales
+                    </a>
+                </li>
+                <li>
+                    <a href="totalsa.html">
+                        Vehicle Sales
+                    </a>
+                </li>
+                <li>
+                    <a href="mrtssm44x72uss.html">
+                        Retail and Food Sales
+                    </a>
+                </li>
+                <li>
+                    <a href="vacc_doses.html">
+                        Vaccine Doses Administered
+                    </a>
+                </li>
+                <li>
+                    <a href="opentable.html">
+                        Open Table seated diners data series
+                    </a>
+                </li>
+                <li>
+                    <a href="employment.html">
+                        Employment levels relative to Jan 4-31 2020
+                    </a>
+                </li>
+            </ul>
         </ul>
         <li>
             <a href="about.html">
