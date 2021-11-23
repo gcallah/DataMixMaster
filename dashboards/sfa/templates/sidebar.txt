@@ -286,13 +286,275 @@
                         </a>
                     </li>
                 </ul>
+                <li>
+                    <a href="#Submenu3" data-toggle="collapse" aria-expanded="false">
+                        HMDA by State, Sex, and Race
+                    </a>
+                </li>
+                <ul class="collapse list-unstyled" id="Submenu3">
+                    <li>
+                        <a href="hmda_AL.html">
+                            Alabama
+                        </a>
+                    </li>
+                    <li>
+                        <a href="hmda_AK.html">
+                            Alaska
+                        </a>
+                    </li>
+                    <li>
+                        <a href="hmda_AZ.html">
+                            Arizona
+                        </a>
+                    </li>
+                    <li>
+                        <a href="hmda_AR.html">
+                            Arkansas
+                        </a>
+                    </li>
+                    <li>
+                        <a href="hmda_CA.html">
+                            California
+                        </a>
+                    </li>
+                    <li>
+                        <a href="hmda_CO.html">
+                            Colorado
+                        </a>
+                    </li>
+                    <li>
+                        <a href="hmda_CT.html">
+                            Connecticut
+                        </a>
+                    </li>
+                    <li>
+                        <a href="hmda_DE.html">
+                            Delaware
+                        </a>
+                    </li>
+                    <li>
+                        <a href="hmda_DC.html">
+                            Washington D.C.
+                        </a>
+                    </li>
+                    <li>
+                        <a href="hmda_FL.html">
+                            Florida
+                        </a>
+                    </li>
+                    <li>
+                        <a href="hmda_GA.html">
+                            Georgia
+                        </a>
+                    </li>
+                    <li>
+                        <a href="hmda_HA.html">
+                            Hawaii
+                        </a>
+                    </li>
+                    <li>
+                        <a href="hmda_ID.html">
+                            Idaho
+                        </a>
+                    </li>
+                    <li>
+                        <a href="hmda_IL.html">
+                            Illinois
+                        </a>
+                    </li>
+                    <li>
+                        <a href="hmda_IN.html">
+                            Indiana
+                        </a>
+                    </li>
+                    <li>
+                        <a href="hmda_IA.html">
+                            Iowa
+                        </a>
+                    </li>
+                    <li>
+                        <a href="hmda_KS.html">
+                            Kansas
+                        </a>
+                    </li>
+                    <li>
+                        <a href="hmda_KY.html">
+                            Kentucky
+                        </a>
+                    </li>
+                    <li>
+                        <a href="hmda_LA.html">
+                            Louisiana
+                        </a>
+                    </li>
+                    <li>
+                        <a href="hmda_ME.html">
+                            Maine
+                        </a>
+                    </li>
+                    <li>
+                        <a href="hmda_MD.html">
+                            Maryland
+                        </a>
+                    </li>
+                    <li>
+                        <a href="hmda_MA.html">
+                            Massachusetts
+                        </a>
+                    </li>
+                    <li>
+                        <a href="hmda_MC.html">
+                            Michigan
+                        </a>
+                    </li>
+                    <li>
+                        <a href="hmda_MN.html">
+                            Minnesota
+                        </a>
+                    </li>
+                    <li>
+                        <a href="hmda_MS.html">
+                            Mississippi
+                        </a>
+                    </li>
+                    <li>
+                        <a href="hmda_MO.html">
+                            Missouri
+                        </a>
+                    </li>
+                    <li>
+                        <a href="hmda_MT.html">
+                            Montana
+                        </a>
+                    </li>
+                    <li>
+                        <a href="hmda_NE.html">
+                            Nebraska
+                        </a>
+                    </li>
+                    <li>
+                        <a href="hmda_NV.html">
+                            Nevada
+                        </a>
+                    </li>
+                    <li>
+                        <a href="hmda_NH.html">
+                            New Hampshire
+                        </a>
+                    </li>
+                    <li>
+                        <a href="hmda_NJ.html">
+                            New Jersey
+                        </a>
+                    </li>
+                    <li>
+                        <a href="hmda_NM.html">
+                            New Mexico
+                        </a>
+                    </li>
+                    <li>
+                        <a href="hmda_NY.html">
+                            New York
+                        </a>
+                    </li>
+                    <li>
+                        <a href="hmda_NC.html">
+                            North Carolina
+                        </a>
+                    </li>
+                    <li>
+                        <a href="hmda_ND.html">
+                            North Dakota
+                        </a>
+                    </li>
+                    <li>
+                        <a href="hmda_OH.html">
+                            Ohio
+                        </a>
+                    </li>
+                    <li>
+                        <a href="hmda_OK.html">
+                            Oklahoma
+                        </a>
+                    </li>
+                    <li>
+                        <a href="hmda_OR.html">
+                            Oregon
+                        </a>
+                    </li>
+                    <li>
+                        <a href="hmda_PA.html">
+                            Pennsylvania
+                        </a>
+                    </li>
+                    <li>
+                        <a href="hmda_RI.html">
+                            Rhode Island
+                        </a>
+                    </li>
+                    <li>
+                        <a href="hmda_SC.html">
+                            South Carolina
+                        </a>
+                    </li>
+                    <li>
+                        <a href="hmda_SD.html">
+                            South Dakota
+                        </a>
+                    </li>
+                    <li>
+                        <a href="hmda_TN.html">
+                            Tennessee
+                        </a>
+                    </li>
+                    <li>
+                        <a href="hmda_TX.html">
+                            Texas
+                        </a>
+                    </li>
+                    <li>
+                        <a href="hmda_UT.html">
+                            Utah
+                        </a>
+                    </li>
+                    <li>
+                        <a href="hmda_VT.html">
+                            Vermont
+                        </a>
+                    </li>
+                    <li>
+                        <a href="hmda_VA.html">
+                            Virginia
+                        </a>
+                    </li>
+                    <li>
+                        <a href="hmda_WA.html">
+                            Washington
+                        </a>
+                    </li>
+                    <li>
+                        <a href="hmda_WV.html">
+                            West Virginia
+                        </a>
+                    </li>
+                    <li>
+                        <a href="hmda_WI.html">
+                            Wisconsin
+                        </a>
+                    </li>
+                    <li>
+                        <a href="hmda_WY.html">
+                            Wyoming
+                        </a>
+                    </li>
+                </ul>
             </ul>
             <li>
-                <a href="#Submenu3" data-toggle="collapse" aria-expanded="false">
+                <a href="#Submenu4" data-toggle="collapse" aria-expanded="false">
                     National Level - Macro Metrics
                 </a>
             </li>
-            <ul class="collapse list-unstyled" id="Submenu3">
+            <ul class="collapse list-unstyled" id="Submenu4">
                 <li>
                     <a href="drtscilm.html">
                         Senior Loan Officer Opinion Survey - Commercial Loans - Large and Middle-Market Firms
@@ -470,11 +732,11 @@
                 </li>
             </ul>
             <li>
-                <a href="#Submenu4" data-toggle="collapse" aria-expanded="false">
+                <a href="#Submenu5" data-toggle="collapse" aria-expanded="false">
                     National Level - Return to Normalcy
                 </a>
             </li>
-            <ul class="collapse list-unstyled" id="Submenu4">
+            <ul class="collapse list-unstyled" id="Submenu5">
                 <li>
                     <a href="tsa.html">
                         TSA checkpoint travel data

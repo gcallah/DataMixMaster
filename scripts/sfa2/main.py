@@ -30,7 +30,6 @@ import converters.ptml_conv as pconv
 import source.api as api
 
 OUT_DIR = Path(os.getenv("OUT_DIR"))
-print(f'{OUT_DIR=}')
 PTML_DIR = os.getenv(
     "PTML_DIR", default=f"{OUT_DIR.absolute()}/html_src"
 )
@@ -45,6 +44,11 @@ Page = namedtuple('Page', ['descr_nm',
 APIs = adb.get_apis(active_only=True)
 
 LIB = [
+    Page(descr_nm='HMDA by State, Sex, and Race',
+         dir=None,
+         dir_links_file=None,
+         script=Path('./hmda.sh'),
+         add_env={api.USE_INACT_APIS_STR: 'True'}),
     Page(descr_nm='Covid Unemployment Data by State',
          dir=None,
          dir_links_file=None,
