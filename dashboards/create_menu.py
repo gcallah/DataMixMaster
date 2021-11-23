@@ -95,7 +95,7 @@ elif TITLE.short_title is None:
     print("ERROR: Short title is required for navbar title.")
     sys.exit()
 
-S = sidebar(title=TITLE.title, short_title=TITLE.short_title,
+S = sidebar(glyphicon=TITLE.glyphicon, short_title=TITLE.short_title,
             menu_txt=process_menu(COURSE_ITEMS, 1))
 
 # write generated sidebar

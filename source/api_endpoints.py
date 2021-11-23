@@ -259,7 +259,7 @@ class Dashboard(Resource):
             wd.get_page(
                 topdir=PROJ_DIR,
                 path=path
-            ).read_text()
+            ).read_bytes()
         )
 
 
