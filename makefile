@@ -30,6 +30,7 @@ dev_container: Dockerfile  $(REQ_DIR)/requirements-dev.txt
 all_tests: FORCE
 	cd $(AQL_DIR); make tests
 	cd $(DATA_DIR); make tests
+	cd $(DASH_DIR); make tests
 	cd $(SOURCE_DIR); make tests
 	cd $(USER_AUTH_DIR); make tests
 	cd $(LIB_DIR); make tests

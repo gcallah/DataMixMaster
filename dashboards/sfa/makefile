@@ -3,13 +3,12 @@ include ../common.mk
 
 SFA_DIR = $(DASH_DIR)/africa
 TEMPLATE_DIR = $(SFA_DIR)/templates
-IMG_DIR = $(SFA_DIR)/graphics
 INCS = $(TEMPLATE_DIR)/*.txt
 
 all_local: menu clean
 
 menu:
-	cd ..; sh create_menu.sh $(TEMPLATE_DIR)/struct.txt graphics/africa.png > $(TEMPLATE_DIR)/sidebar.txt
+	cd ..; sh create_menu.sh $(TEMPLATE_DIR)/struct.txt > $(TEMPLATE_DIR)/sidebar.txt
 
 clean:
 	touch $(PTML_DIR)/*.ptml; make local

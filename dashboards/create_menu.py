@@ -61,7 +61,7 @@ def process_menu(topics, level):
     return menu_txt
 
 
-if len(sys.argv) < 3:
+if len(sys.argv) < 2:
     print("ERROR: Please specify input file name.")
     sys.exit(BAD_ARGS)
 
@@ -97,9 +97,6 @@ elif TITLE.short_title is None:
 
 
 S = sidebar(
-    title=TITLE.title,
-    img_path=sys.argv[IMG_PATH],
-    short_title=TITLE.short_title,
     menu_txt=process_menu(COURSE_ITEMS, 1)
 )
 
