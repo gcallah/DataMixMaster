@@ -4,8 +4,8 @@ body {
     margin: 0;
     padding: 0;
     font-size: 100%;
-    background: #315;
-    color: #ede;
+    background: rgb(234, 230, 223);
+    color: rgb(17, 14, 57);
     font-family: 'Poppins', sans-serif;
     font-weight: 300;
 }
@@ -17,11 +17,11 @@ a, a:hover, a:focus {
 }
 
 a:link {
-    color: #a8d;
+    color: white;
 }
 
 a:visited {
-    color: #d8a;
+    color: white;
 }
 
 table, th, td {
@@ -36,18 +36,13 @@ th, td {
 }
 
 th {
-    color: #011;
-    background: #cdf;
-}
-
-th.table-head {
-    color: #011;
-    background: #7386D5;
+    color: white;
+    background: rgb(17, 14, 57);
 }
 
 td {
-    color: #045;
-    background: #adf;
+    color: rgb(17, 14, 57);
+    background: white;
 }
 
 p {
@@ -138,7 +133,7 @@ h1 {
     padding-left: 2em;
     text-align: center;
     font-size: 2em;
-    color: #baf;
+    color: rgb(17, 14, 57);
 }
 
 h1.no-menu {
@@ -264,8 +259,9 @@ p.def {
     height: 100%;
 }
 
-#logo img {
-  height: 100%;
+img {
+  max-height: 100%;
+  max-width: 100%;
 }
 
 #user-tools {
@@ -404,6 +400,7 @@ i, span {
     background: #baf;
     color: #000;
     transition: all 0.3s;
+    background: white;
 }
 
 #sidebar.active {
@@ -454,9 +451,11 @@ i, span {
 
 #sidebar .sidebar-header {
     padding-bottom: 2.8em;
-    padding-top: .8em;
+    padding-top: 10px;
+    padding-right: 30px;
+    padding-left: 20px;
     text-align: center;
-    background: #ccf;
+    background: rgb(252, 252, 252);
 }
 
 #sidebar .sidebar-header strong {
@@ -469,20 +468,20 @@ i, span {
 
 #sidebar ul.components {
     padding: 20px 0;
-    border-bottom: 1px solid #47748b;
+    border-bottom: 1px solid rgb(224, 102, 85);
 }
 
 #sidebar ul li a {
     padding: 0.8em;
     text-align: left;
-    color: #503;
+    color: rgb(17, 14, 57);
     font-size: 1.4em;
     display: block;
 }
 
 #sidebar ul li a:hover {
-    color: #7386D5;
-    background: #000;
+    color: white;
+    background: rgb(224, 102, 85);
 }
 
 #sidebar ul li a i {
@@ -490,14 +489,14 @@ i, span {
 }
 
 #sidebar ul li.active > a, a[aria-expanded="true"] {
-    color: #103;
-    background: #6d7fcc;
+    color: white;
+    background: white;
 }
 
 #sidebar ul ul a {
     padding-left: 3.0em;
     text-align: left;
-    color: #207;
+    color: rgb(17, 14, 57);
     font-size: 1.1em;
     display: block;
 }
