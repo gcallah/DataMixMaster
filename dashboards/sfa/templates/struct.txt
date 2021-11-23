@@ -1,0 +1,7 @@
+0;SFA Dashboard;;SD;
+1;Home;index.html;;glyphicon-home
+1;Data Library;;;glyphicon-list
+2;State Level;;;
+2;National Level - Macro Metrics;;;
+2;National Level - Return to Normalcy;;;
+1;About;about.html;;glyphicon-info-sign

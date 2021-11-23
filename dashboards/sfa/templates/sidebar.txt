@@ -1,0 +1,59 @@
+<!-- Sidebar Holder -->
+<nav id="sidebar">
+    <div id="sidebarCollapse">
+        <div class="sidebar-header">
+            <img src=graphics/africa.png title=Img />        </div>
+    </div>
+    <ul class="list-unstyled components">
+        <li>
+            <a href="index.html">
+                <i class="glyphicon glyphicon-home"></i>
+                Home
+            </a>
+        </li>
+        <li>
+            <a href="#Submenu0" data-toggle="collapse" aria-expanded="false">
+                <i class="glyphicon glyphicon-list"></i>
+                Data Library
+            </a>
+        </li>
+        <ul class="collapse list-unstyled" id="Submenu0">
+            <li>
+                <a href="exports.html">
+                    Exports of Goods and Services
+                </a>
+            </li>
+            <li>
+                <a href="exchange_rates.html">
+                    Exchange Rates
+                </a>
+            </li>
+            <li>
+                <a href="cap_gni.html">
+                    Per Capita GNI
+                </a>
+            </li>
+            <li>
+                <a href="gdp_growth.html">
+                    GDP Growth
+                </a>
+            </li>
+            <li>
+                <a href="inflation.html">
+                    Inflation Rates
+                </a>
+            </li>
+            <li>
+                <a href="oda_gni.html">
+                    ODA (% of GNI)
+                </a>
+            </li>
+        </ul>
+        <li>
+            <a href="about.html">
+                <i class="glyphicon glyphicon-info-sign"></i>
+                About
+            </a>
+        </li>
+    </ul>
+</nav>
