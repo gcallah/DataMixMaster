@@ -140,9 +140,9 @@ sfa/**/*_links.txt
 dashboards/**/*.html
 dashboards/**/*.csv
 dashboards/**/*.ptml
-dashboards/**/index.ptml
-dashboards/**/about.ptml
-dashboards/**/contact.ptml
+!dashboards/**/index.ptml
+!dashboards/**/about.ptml
+!dashboards/**/contact.ptml
 dashboards/**/sidebar.txt
 
 # database
