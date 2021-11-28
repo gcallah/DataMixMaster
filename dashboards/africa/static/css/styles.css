@@ -265,8 +265,8 @@ p.def {
 }
 
 .sidebar-header img {
-  max-height: 25%;
-  max-width: 25%;
+  max-height: 18%;
+  max-width: 18%;
 }
 
 #user-tools {
@@ -454,8 +454,8 @@ i, span {
 }
 
 #sidebar .sidebar-header {
-    padding-bottom: 2.8em;
-    padding-top: .8em;
+    padding-bottom: 20px;
+    padding-top: 20px;
     text-align: center;
     background: #ccf;
 }
