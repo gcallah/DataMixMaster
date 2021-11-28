@@ -264,8 +264,9 @@ p.def {
     height: 100%;
 }
 
-#logo img {
-  height: 100%;
+.sidebar-header img {
+  max-height: 25%;
+  max-width: 25%;
 }
 
 #user-tools {
