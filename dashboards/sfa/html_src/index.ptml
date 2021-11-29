@@ -3,7 +3,7 @@
 <head>
 <!--include head.txt -->
   <title>
-    SFA Dashboard
+    SFA Data Dashboard
   </title>
 </head>
 
@@ -12,11 +12,11 @@
 <!--include sidebar.txt -->
         <div class="content">
             <h1>
-               SFA Dashboard
+               SFA Data Dashboard
             </h1>
             <div class="main-body">
               <p>
-                Welcome to the SFA Dashboard
+                Welcome to the SFA Data Dashboard
               </p>
             </div>
         </div>
