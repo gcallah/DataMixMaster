@@ -28,3 +28,10 @@ def test_build_head():
 def test_build_table():
     pass
     # assert hout.TABLE in hconv.build_table(ds.TEST_DS1)
+
+
+def test_nan_caps():
+    """
+    Test that NaN values are presented in the table as "NaN".
+    """
+    assert "NaN" in hconv.build_table(ds.get_test_dset(ds.TEST_DS_NAN))

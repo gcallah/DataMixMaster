@@ -49,11 +49,17 @@ def build_tbody(dset: ds.DataSet):
             index = ds.fmt_date_index(dset, index)
         index = html.escape(str(index))
         trow = th(index)
-        for elem in row:
-            elem = html.escape(str(elem))
-            trow += td(elem)
+        for entry in row:
+            entry = html.escape(prep_table_entry(entry))
+            trow += td(entry)
         txt += tr(trow)
     return tbody(txt)
+
+
+def prep_table_entry(entry) -> str:
+    if ds.entry_is_null(entry):
+        return "NaN"
+    return str(entry)
 
 
 def build_table(dset: ds.DataSet, fnotes=None) -> str:
