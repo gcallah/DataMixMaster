@@ -1328,6 +1328,10 @@ def _rename_cols_deprecated(
     return df.rename(columns=api.get(RENAME_COLS, {}))
 
 
+def entry_is_null(entry):
+    return pd.isnull(entry)
+
+
 # to make it east for other modules to create a DataSet for
 # testing, we are going to build some scaffolding here:
 TEST_COL_NM = 'a'
@@ -1354,6 +1358,13 @@ TEST_DF1 = pd.DataFrame(columns=[TEST_COL_NM],
                         index=pd.date_range('2020-01-01',
                                             periods=2, freq='1M',
                                             name=dsc.DATE))
+TEST_DF_NAN = pd.DataFrame(
+    columns=[TEST_COL_NM],
+    data=[np.NaN, np.NaN],
+    index=pd.date_range('2020-01-01',
+                        periods=2, freq='1M',
+                        name=dsc.DATE)
+)
 TEST_DF2 = pd.DataFrame(columns=[TEST_COL_NM],
                         data=[3, 2],
                         index=pd.date_range('2020-01-01',
@@ -1418,6 +1429,15 @@ TEST_DS1 = DataSet(name="test dataset 1",
                              type_='float64',
                              footnotes=dict())],
                    df=TEST_DF1)
+TEST_DS_NAN = DataSet(
+    name="test dataset NaN",
+    descr="test",
+    dtype=dsc.TIME_SERIES,
+    stype='1M',
+    cols=[Col(name=TEST_COL_NM,
+              type_='float64',
+              footnotes=dict())],
+    df=TEST_DF_NAN)
 TEST_DS2 = DataSet(name="test ds 2",
                    descr="test",
                    dtype=dsc.TIME_SERIES,
