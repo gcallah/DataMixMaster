@@ -238,9 +238,8 @@ class SFAHome(Resource):
         Return a page from the sfa dashboard.
         """
         if not path:
-            return redirect(f'/{sfa.SFA_DIR}/{sfa.DEF_PAGE}')
-        return make_response(sfa.get_page(PROJ_DIR,
-                                          path=path).read_text())
+            return redirect(f'{DASHBOARD}/{wd.DEF_PAGE}')
+        return redirect(f'{DASHBOARD}/{path}')
 
 
 @api.route(f'/{DASHBOARD}')
