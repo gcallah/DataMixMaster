@@ -1133,7 +1133,7 @@ def _bck_fill(series: pd.Series,
     return series
 
 
-def _l2s_div_beg(series: pd.Series, freq: str, stype: str) -> pd.Series:
+def _l2s_div_beg(dsers: DataSeries, freq: str, stype: str) -> pd.Series:
     old_unit = tfmt.get_unit(stype)
     old_freq = tfmt.get_freq(stype)
     new_unit = tfmt.get_unit(freq)
@@ -1145,10 +1145,10 @@ def _l2s_div_beg(series: pd.Series, freq: str, stype: str) -> pd.Series:
         new_freq=new_freq
     )
     beg = tfmt.beg_period(tfmt.get_unit(stype), tfmt.get_freq(stype))
-    return series[series.index < str(beg)] * pcf
+    return dsers.series[dsers.series.index < str(beg)] * pcf
 
 
-def _l2s_div_current(series: pd.Series, freq: str,
+def _l2s_div_current(dsers: DataSeries, freq: str,
                      stype: str) -> pd.Series:
     """
     ** DEVELOPMENT IN PROGRESS **
@@ -1175,8 +1175,8 @@ def _l2s_div_current(series: pd.Series, freq: str,
         freq=old_freq,
     )
     beg = tfmt.beg_period(old_unit, old_freq)
-    series = series[series.index < str(tfmt.now())]
-    return series[series.index >= str(beg)] * pcf
+    dsers.series = dsers.series[dsers.series.index < str(tfmt.now())]
+    return dsers.series[dsers.series.index >= str(beg)] * pcf
 
 
 def _fwd_fill(series: pd.Series,
@@ -1208,9 +1208,10 @@ def _l2s_div(series: pd.Series,
         stype,
         origin
     )
+    dsers = DataSeries(series)
     return pd.concat(
-        [_l2s_div_beg(series, freq, stype),
-         _l2s_div_current(series, freq, stype)],
+        [_l2s_div_beg(dsers, freq, stype),
+         _l2s_div_current(dsers, freq, stype)],
         axis=PANDAS_IDX_AXIS
     )
 
