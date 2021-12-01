@@ -593,7 +593,7 @@ def test_l2s_cumulative_2():
     assert dset.data[ds.TEST_COL_NM]['2021-12-01'] == 36
 
 
-@pytest.mark.skip("Test fails when 'now' is near December.")
+@pytest.mark.skip("Test fails when is in December.")
 def test_l2s_for_total_current_year():
     """
     Assert that we can l2s a dataset with a "total" column.
