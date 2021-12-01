@@ -2,20 +2,14 @@
 
 import os
 
-from scripts.sfa2.state_common import (
-    State, get_states
+from dashboards.scripts.sfa.state_common import (
+    State, get_states, _write_index
 )
-import scripts.page_gen as pg
-import pathlib
-from scripts.page_gen import write_ds, fetch_retry
-from scripts.standard import get_includes
+import dashboards.scripts.page_gen as pg
+from dashboards.scripts.page_gen import write_ds, fetch_retry
 from source.data_set import DataSet, DATA_DESCR
 import time
 
-OUT_DIR = pathlib.Path(os.getenv("OUT_DIR"))
-PTML_DIR = pathlib.Path(os.getenv(
-    "PTML_DIR", default=f"{OUT_DIR.absolute()}/html_src"
-))
 PROJ_DIR = os.getenv("PROJ_DIR", default=".")
 
 NEW_NAME = "new_name"
@@ -49,6 +43,7 @@ def main():
     Then process each state to produce covid versus unemployment tables.
     """
     states = get_states()
+    _write_index("Covid and Unemployment Data by State", states)
     for state in states:
         env = _get_env(state)
         ds = fetch_retry(env)
@@ -57,10 +52,7 @@ def main():
                   f'Exceeded maximum number of retries.')
             continue
         ds = _set_custom_footnotes(ds, STATE_COL_INFO)
-        write_ds(ds,
-                 outfiles=[PTML_DIR / f'covid_unemp_{state.abbr}.ptml',
-                           OUT_DIR / f'covid_unemp_{state.abbr}.csv'],
-                 includes=get_includes(env))
+        write_ds(ds, nm=state.abbr)
         # slow down API calls so we don't hit API rate limits
         time.sleep(5)
 

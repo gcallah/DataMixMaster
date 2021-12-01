@@ -6,9 +6,9 @@ import json
 import os
 import pathlib
 
-import scripts.page_gen as pg
+import dashboards.scripts.page_gen as pg
 import converters.ptml_conv as pconv
-from scripts.page_gen import fetch_retry, write_ds
+from dashboards.scripts.page_gen import fetch_retry, write_ds
 
 PROJ_DIR = os.getenv("PROJ_DIR", default=".")
 

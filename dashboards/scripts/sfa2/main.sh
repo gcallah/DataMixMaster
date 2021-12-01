@@ -9,7 +9,7 @@ export SOURCE_DIR="$PROJ_DIR/source"
 export CSS_DIR="/static/css"
 export HTML_TEMPLATES="$PROJ_DIR/sfa/templates"
 export DASH_DIR="$PROJ_DIR/dashboards"
-export AFRICA_DIR="$DASH_DIR/africa"
-export SCRIPTS_DIR="$PROJ_DIR/scripts"
+export OUT_DIR="$DASH_DIR/sfa"
+export SCRIPTS_DIR="$DASH_DIR/scripts"
 
 python3 main.py

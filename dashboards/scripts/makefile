@@ -1,6 +1,6 @@
 # Copyright © 2020 API MixMaster LLC. All rights reserved.
 PKG = scripts
-include ../common.mk
+include ../../common.mk
 
 export HTML_TEMPLATES = $(PROJ_DIR)/sfa/templates
 
