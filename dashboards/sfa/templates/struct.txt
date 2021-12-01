@@ -151,3 +151,4 @@
 3;Open Table seated diners data series;opentable.html;;
 3;Employment levels relative to Jan 4-31 2020;employment.html;;
 1;About;about.html;;glyphicon-info-sign
+1;Contact;contact.html;;glyphicon-envelope
