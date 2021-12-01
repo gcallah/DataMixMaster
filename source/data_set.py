@@ -369,6 +369,23 @@ class DataSeries(object):
             (dsc.TIME_SERIES, 'Y'): self._floor_year
         }
 
+    def __contains__(self, val):
+        """
+        Checks that a value is in the DataSeries' index.
+
+        *** IN DEVELOPMENT ***
+        """
+        return False
+
+    def restrict(self, beg=None, end=None):
+        """
+        Restricts the domain of a DataSeries to be limited by the given bounds.
+        """
+        if beg:
+            self.series = self.series[beg <= self.series.index]
+        if end:
+            self.series = self.series[self.series.index <= end]
+
     def interpolate(self, freq, dtype, stype, method=LINEAR):
         """
         Transforms a series to the given frequency by applying the given
@@ -1133,7 +1150,7 @@ def _bck_fill(series: pd.Series,
     return series
 
 
-def _l2s_div_beg(series: pd.Series, freq: str, stype: str) -> pd.Series:
+def _l2s_div_beg(dsers: DataSeries, freq: str, stype: str) -> pd.Series:
     old_unit = tfmt.get_unit(stype)
     old_freq = tfmt.get_freq(stype)
     new_unit = tfmt.get_unit(freq)
@@ -1145,10 +1162,10 @@ def _l2s_div_beg(series: pd.Series, freq: str, stype: str) -> pd.Series:
         new_freq=new_freq
     )
     beg = tfmt.beg_period(tfmt.get_unit(stype), tfmt.get_freq(stype))
-    return series[series.index < str(beg)] * pcf
+    return dsers.series[dsers.series.index < str(beg)] * pcf
 
 
-def _l2s_div_current(series: pd.Series, freq: str,
+def _l2s_div_current(dsers: DataSeries, freq: str,
                      stype: str) -> pd.Series:
     """
     ** DEVELOPMENT IN PROGRESS **
@@ -1175,8 +1192,8 @@ def _l2s_div_current(series: pd.Series, freq: str,
         freq=old_freq,
     )
     beg = tfmt.beg_period(old_unit, old_freq)
-    series = series[series.index < str(tfmt.now())]
-    return series[series.index >= str(beg)] * pcf
+    dsers.series = dsers.series[dsers.series.index < str(tfmt.now())]
+    return dsers.series[dsers.series.index >= str(beg)] * pcf
 
 
 def _fwd_fill(series: pd.Series,
@@ -1208,9 +1225,10 @@ def _l2s_div(series: pd.Series,
         stype,
         origin
     )
+    dsers = DataSeries(series)
     return pd.concat(
-        [_l2s_div_beg(series, freq, stype),
-         _l2s_div_current(series, freq, stype)],
+        [_l2s_div_beg(dsers, freq, stype),
+         _l2s_div_current(dsers, freq, stype)],
         axis=PANDAS_IDX_AXIS
     )
 
@@ -1348,6 +1366,19 @@ TEST_RESP_JSON = {
          }
     ]
 }
+
+TEST_SERIES = pd.Series(
+    name=TEST_COL_NM,
+    data=[1, 2, 3],
+    index=pd.date_range(
+        '2020-01-01',
+        periods=3,
+        freq='1MS',
+        name=dsc.DATE
+    )
+)
+
+TEST_DSERS = DataSeries(TEST_SERIES)
 
 # todo: these datasets have an end-of-month frequency
 #   we typically work with beginning-of-month frequencies.
@@ -1526,6 +1557,10 @@ TEST_DS_1W_FRI = DataSet(name="test ds fri weekly",
                                    type_='float64',
                                    footnotes=dict())],
                          df=TEST_DF_1W_FRI)
+
+
+def get_test_dsers(dsers: DataSeries):
+    return copy.deepcopy(dsers)
 
 
 def get_test_dset(dset: DataSet):

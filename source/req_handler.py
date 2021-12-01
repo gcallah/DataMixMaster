@@ -32,6 +32,7 @@ TITLE = 'title'
 SPEC_FILE_NM = 'spec_file_nm'
 ORIGIN = 'origin'
 SORT = 'sort'
+FILTER = 'filter'
 SPEC_STR = 'spec_str'
 
 CLIENT_REQ = 'client_req'
@@ -49,7 +50,8 @@ def handle_fetch_req(request: Request):
         args.get(SPEC_STR),
         args.get(FREQ),
         args.get(ORIGIN),
-        args.get(SORT)
+        args.get(SORT),
+        args.get(FILTER)
     )
     env[CLIENT_REQ] = 'True'
     ds = subproc_fetch(env)
@@ -103,7 +105,8 @@ def _get_subproc_env(api_id=None,
                      spec_str=None,
                      freq=None,
                      origin=None,
-                     sort=None):
+                     sort=None,
+                     filter=None):
     """
     Returns dict with env for subprocess to run on.
     """
@@ -122,6 +125,8 @@ def _get_subproc_env(api_id=None,
         env[ORIGIN] = origin
     if sort is not None:
         env[SORT] = sort
+    if filter is not None:
+        env[FILTER] = filter
     return env
 
 

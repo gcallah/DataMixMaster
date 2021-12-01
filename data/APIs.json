@@ -200,7 +200,8 @@
         }
     },
     "11": {
-        "active": true,
+        "active": false,
+        "comment": "Need to fix l2s resample for quarterly data before reactivating.",
         "name": "Quarterly Iowa Agriculture GDP",
         "descr": "Quarterly Iowa GDP (in millions of current dollars) from Agriculture, Forestry, Fishing and Hunting",
         "cat": "GROWT",

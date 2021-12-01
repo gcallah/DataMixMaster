@@ -29,6 +29,7 @@ STRIP_NAN = 'strip_nan'
 AQL_DIR = os.getenv("AQL_DIR", default="../queries")
 DEF_NOT_IMPL_MSG = "This join is not yet implemented."
 SPEC_STR = 'SPEC_STR'
+NO_FILTER = 'no_filter'
 
 
 def main():
@@ -63,7 +64,8 @@ def _fetch_ds() -> ds.DataSet:
         client_req=sutl.is_true(prms.get_prop(CLIENT_REQ)),
         freq=prms.get_prop(FREQ),
         origin=prms.get_prop(ORIGIN),
-        sort=prms.get_prop(SORT)
+        sort=prms.get_prop(SORT),
+        filtr=prms.get_prop(FILTER)
     )
     lg.log_debug(f"In sub-process; {query_str=}")
     prog = parse_aql(query_str, **prms.to_dict(props))
@@ -84,15 +86,18 @@ def _get_query_str(
         freq: Optional[str] = None,
         origin: Optional[str] = None,
         sort: Optional[str] = None,
+        filtr: Optional[str] = None
 ) -> str:
     if spec_str:
         return spec_str
     elif spec_file_nm:
         return _get_from_file(spec_file_nm)
     elif api_ids:
-        return _make_query_str(api_ids, client_req, freq, origin, sort)
+        return _make_query_str(api_ids, client_req, freq, origin, sort, filtr)
     elif api_id:
-        return _make_query_str([api_id], client_req, freq, origin, sort)
+        return _make_query_str(
+            [api_id], client_req, freq, origin, sort, filtr
+        )
 
 
 def _get_from_file(file_nm):
@@ -113,6 +118,7 @@ def _make_query_str(
         freq: Optional[str] = None,
         origin: Optional[str] = None,
         sort: Optional[str] = None,
+        filtr: Optional[str] = None
 ):
     aql_dct = {}
     if freq:
@@ -120,11 +126,24 @@ def _make_query_str(
     if origin:
         aql_dct[BEFORE_QUERIES][ORIGIN] = origin
     aql_dct[QUERIES] = [{ID: id_} for id_ in api_ids]
+    _add_post_join(aql_dct, client_req, sort, filtr)
+    return yaml.dump(aql_dct)
+
+
+def _add_post_join(
+        aql_dct,
+        client_req: Optional[bool] = None,
+        sort: Optional[str] = None,
+        filtr: Optional[str] = None
+):
+    aql_dct[POST_JOIN] = {}
     if client_req:
-        aql_dct[POST_JOIN] = {FILTER: STRIP_NAN}
+        if filtr != NO_FILTER:
+            aql_dct[POST_JOIN][FILTER] = filtr or STRIP_NAN
         if sort:
             aql_dct[POST_JOIN][SORT] = sort
-    return yaml.dump(aql_dct)
+    if not aql_dct[POST_JOIN]:
+        aql_dct.pop(POST_JOIN)
 
 
 if __name__ == "__main__":
