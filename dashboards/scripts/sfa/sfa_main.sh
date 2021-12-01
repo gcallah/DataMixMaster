@@ -9,6 +9,6 @@ export SOURCE_DIR="$PROJ_DIR/source"
 export CSS_DIR="/static/css"
 export HTML_TEMPLATES="$PROJ_DIR/sfa/templates"
 export SFA_DIR="$PROJ_DIR/sfa"
-export SCRIPTS_DIR="$PROJ_DIR/scripts"
+export SCRIPTS_DIR="$DASH_DIR/scripts"
 
 python3 sfa_main.py

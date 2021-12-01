@@ -8,7 +8,7 @@ from common.html_out import (
     metadata, html_doc, page_head, body,
     link, dropdown_div, drop_button, drop_items
 )
-from scripts.page_gen import get_includes, HEAD, LOGO_MENU
+from dashboards.scripts.page_gen import get_includes, HEAD, LOGO_MENU
 
 OUTPUT_DIR = os.getenv("OUTPUT_DIR")
 SOURCE_DIR = os.getenv("SOURCE_DIR", default="./source")

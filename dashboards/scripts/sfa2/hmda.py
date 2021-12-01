@@ -1,15 +1,21 @@
 # Copyright © 2021 API MixMaster LLC. All rights reserved.
 
 import os
+import pathlib
 
-from scripts.sfa.state_common import (
-    State, get_states, _write_index
+from dashboards.scripts.standard import get_includes
+from dashboards.scripts.sfa2.state_common import (
+    State, get_states
 )
-import scripts.page_gen as pg
-from scripts.page_gen import write_ds, fetch_retry
+import dashboards.scripts.page_gen as pg
+from dashboards.scripts.page_gen import write_ds, fetch_retry
 import time
 
 PROJ_DIR = os.getenv("PROJ_DIR", default=".")
+OUT_DIR = pathlib.Path(os.getenv("OUT_DIR"))
+PTML_DIR = pathlib.Path(os.getenv(
+    "PTML_DIR", default=f"{OUT_DIR.absolute()}/html_src"
+))
 
 NEW_NAME = "new_name"
 
@@ -22,8 +28,6 @@ def main():
     """
     states = get_states()
 
-    _write_index("HMDA by State, Sex, and Race", states)
-
     for state in states:
         env = _get_env(state)
         ds = fetch_retry(env)
@@ -32,7 +36,10 @@ def main():
                   f'Exceeded maximum number of retries.')
             continue
 
-        write_ds(ds, nm=state.abbr)
+        write_ds(ds,
+                 outfiles=[PTML_DIR / f'hmda_{state.abbr}.ptml',
+                           OUT_DIR / f'hmda_{state.abbr}.csv'],
+                 includes=get_includes(env))
 
         # slow down API calls so we don't hit API rate limits
         time.sleep(5)

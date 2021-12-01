@@ -7,14 +7,14 @@ import sys
 from unittest import mock
 from unittest.mock import patch
 
-from scripts.sfa.state_common import (
+from dashboards.scripts.sfa.state_common import (
     State, get_states, HEAD, LOGO_MENU
 )
-from scripts.page_gen import (
+from dashboards.scripts.page_gen import (
     get_includes, fetch_retry, _sleep_period,
     MAX_RETRY
 )
-from scripts.sfa.covid_unemp import (
+from dashboards.scripts.sfa.covid_unemp import (
     _set_custom_footnotes, NEW_NAME
 )
 from source.data_set import DataSet, Col, DATA_DESCR
@@ -124,7 +124,7 @@ def test_custom_footnotes():
     assert ds.cols[1].footnotes[DATA_DESCR] == 'i will stay :) '
 
 
-@patch('scripts.page_gen.subproc_fetch')
+@patch('dashboards.scripts.page_gen.subproc_fetch')
 @patch('time.sleep')
 def test_retry(sleep, subproc_fetch):
     """

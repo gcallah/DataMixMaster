@@ -25,7 +25,7 @@ from pathlib import Path
 
 from common.html_out import div, link, par
 from data import api_db as adb
-import scripts.page_gen as pg
+import dashboards.scripts.page_gen as pg
 import converters.ptml_conv as pconv
 
 AFRICA_DIR = Path(os.getenv("AFRICA_DIR"))
