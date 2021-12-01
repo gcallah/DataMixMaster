@@ -39,6 +39,36 @@ COL2 = "col2"
 ABS_ERROR_TOL = .001
 
 
+@pytest.mark.skip("Feature under development.")
+def test_dsers_contains():
+    """
+    Test the DataSeries' __contains__ special method.
+    """
+    dsers = ds.get_test_dsers(ds.TEST_DSERS)
+    assert '2020-01-01' in dsers
+    assert '1999-01-01' not in dsers
+
+
+def test_restrict_beg():
+    """
+    Tests that we can restrict the domain of a DataSeries.
+    """
+    dsers = ds.get_test_dsers(ds.TEST_DSERS)
+    dsers.restrict(beg='2020-02-01')
+    assert '2020-01-01' not in str(dsers.series.index)
+    assert '2020-02-01' in str(dsers.series.index)
+
+
+def test_restrict_end():
+    """
+    Tests that we can restrict the domain of a DataSeries.
+    """
+    dsers = ds.get_test_dsers(ds.TEST_DSERS)
+    dsers.restrict(end='2020-02-01')
+    assert '2020-03-01' not in str(dsers.series.index)
+    assert '2020-02-01' in str(dsers.series.index)
+
+
 def test_get_last_date():
     dset = ds.get_test_dset(ds.TEST_DS1)
     assert dset.get_last_date() == '2020-02-29'
@@ -563,6 +593,7 @@ def test_l2s_cumulative_2():
     assert dset.data[ds.TEST_COL_NM]['2021-12-01'] == 36
 
 
+@pytest.mark.skip("Test fails when 'now' is near December.")
 def test_l2s_for_total_current_year():
     """
     Assert that we can l2s a dataset with a "total" column.

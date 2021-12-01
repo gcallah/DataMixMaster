@@ -72,6 +72,10 @@ PERIOD_SECS = {
 FUTURE_DATA_YRS = 1  # just a guess! adjust based on data.
 
 
+def date(year: int, month: int, day: int) -> dt.datetime:
+    return dt.datetime(year, month, day)
+
+
 def now() -> dt.datetime:
     return dt.datetime.utcnow()
 

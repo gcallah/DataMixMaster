@@ -369,6 +369,23 @@ class DataSeries(object):
             (dsc.TIME_SERIES, 'Y'): self._floor_year
         }
 
+    def __contains__(self, val):
+        """
+        Checks that a value is in the DataSeries' index.
+
+        *** IN DEVELOPMENT ***
+        """
+        return False
+
+    def restrict(self, beg=None, end=None):
+        """
+        Restricts the domain of a DataSeries to be limited by the given bounds.
+        """
+        if beg:
+            self.series = self.series[beg <= self.series.index]
+        if end:
+            self.series = self.series[self.series.index <= end]
+
     def interpolate(self, freq, dtype, stype, method=LINEAR):
         """
         Transforms a series to the given frequency by applying the given
@@ -1350,6 +1367,19 @@ TEST_RESP_JSON = {
     ]
 }
 
+TEST_SERIES = pd.Series(
+    name=TEST_COL_NM,
+    data=[1, 2, 3],
+    index=pd.date_range(
+        '2020-01-01',
+        periods=3,
+        freq='1MS',
+        name=dsc.DATE
+    )
+)
+
+TEST_DSERS = DataSeries(TEST_SERIES)
+
 # todo: these datasets have an end-of-month frequency
 #   we typically work with beginning-of-month frequencies.
 #   It's probably worth changing these test datasets so they fall
@@ -1527,6 +1557,10 @@ TEST_DS_1W_FRI = DataSet(name="test ds fri weekly",
                                    type_='float64',
                                    footnotes=dict())],
                          df=TEST_DF_1W_FRI)
+
+
+def get_test_dsers(dsers: DataSeries):
+    return copy.deepcopy(dsers)
 
 
 def get_test_dset(dset: DataSet):
