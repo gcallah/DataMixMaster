@@ -3,26 +3,29 @@
 <head>
 <!--include head.txt -->
   <title>
-    Contact
+    SFA Data Dashboard
   </title>
 </head>
 
 <body>
-<!--include logo-menu.txt -->
-  <h1>
-    Contact Information
-  </h1>
-  <div class="main-body">
-      <p>
-        Please contact us with questions or comments about our dashboard using
-        the link below.
-      </p>
-
-      <a href="mailto:Elen.Callahan@StructuredFinance.org">
-        <button class="download" type="button">
-          Send email
-        </button>
-      </a>
+  <div class="wrapper">
+<!--include sidebar.txt -->
+    <div class="content">
+      <h1>
+        Contact Information
+      </h1>
+      <div class="main-body">
+          <p>
+            Please contact us with questions or comments about our dashboard using
+            the link below.
+          </p>
+          <a href="mailto:Elen.Callahan@StructuredFinance.org">
+            <button class="download" type="button">
+              Send email
+            </button>
+          </a>
+      </div>
+    </div>
   </div>
 </body>
 

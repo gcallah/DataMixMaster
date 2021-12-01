@@ -780,5 +780,11 @@
                 About
             </a>
         </li>
+        <li>
+            <a href="contact.html">
+                <i class="glyphicon glyphicon-envelope"></i>
+                Contact
+            </a>
+        </li>
     </ul>
 </nav>
