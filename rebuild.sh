@@ -23,10 +23,6 @@ if [[ ! -z ${DB_UPGRADE_SCRIPT} ]]; then
 fi
 
 echo "Going to reboot the webserver"
-if [ $PA_DOMAIN == "sfadashboard.pythonanywhere.com" ]
-then
-  echo "API_TOKEN=" $API_TOKEN
-fi
 API_TOKEN=$API_TOKEN pa_reload_webapp.py $PA_DOMAIN
 
 # go back to root project dir
