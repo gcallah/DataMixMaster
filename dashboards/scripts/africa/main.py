@@ -69,15 +69,7 @@ def main():
     Fetches data for and writes all sfa pages.
     """
     for page in LIB:
-        make_dir_incls(page)
-
-
-def make_dir_incls(page):
-    """
-    Writes include file with links to child pages. Then do the same for the
-    child pages.
-    """
-    call_script(page)
+        call_script(page)
 
 
 def call_script(page: Page):

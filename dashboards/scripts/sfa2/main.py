@@ -37,27 +37,19 @@ TEMPLATES_DIR = os.getenv(
     "TEMPLATES_DIR", default=f"{OUT_DIR.absolute()}/templates"
 )
 Page = namedtuple('Page', ['descr_nm',
-                           'dir',
-                           'dir_links_file',
                            'script',
                            'add_env'])
 APIs = adb.get_apis(active_only=True)
 
 LIB = [
     Page(descr_nm='Covid Unemployment Data by State',
-         dir=None,
-         dir_links_file=None,
          script=Path('covid_unemp.sh'),
          add_env={api.USE_INACT_APIS_STR: 'True'}),
     Page(descr_nm='HMDA by State, Sex, and Race',
-         dir=None,
-         dir_links_file=None,
          script=Path('hmda.sh'),
          add_env={api.USE_INACT_APIS_STR: 'True'}),
     Page(descr_nm='Senior Loan Officer Opinion Survey - Commercial Loans '
                   '- Large and Middle-Market Firms',
-         dir=None,
-         dir_links_file=None,
          script=Path('../standard.sh'),
          add_env={pg.AQL_FILE_NM: 'sfa_standard_fred.yaml',
                   'col_nm': 'Percent',
@@ -65,24 +57,18 @@ LIB = [
                   pg.OUT_FILES: f'{PTML_DIR}/drtscilm.ptml,{OUT_DIR}/drtscilm.csv'}),
     Page(descr_nm='Senior Loan Officer Opinion Survey - Commercial Loans '
                   '- Small Firms',
-         dir=None,
-         dir_links_file=None,
          script=Path('../standard.sh'),
          add_env={pg.AQL_FILE_NM: 'sfa_standard_fred.yaml',
                   'col_nm': 'Percent',
                   'api_id': '43',
                   pg.OUT_FILES: f'{PTML_DIR}/drtscis.ptml,{OUT_DIR}/drtscis.csv'}),
     Page(descr_nm='Senior Loan Officer Opinion Survey - Consumer Loans',
-         dir=None,
-         dir_links_file=None,
          script=Path('../standard.sh'),
          add_env={pg.AQL_FILE_NM: 'sfa_standard_fred.yaml',
                   'col_nm': 'Percent',
                   'api_id': '33',
                   pg.OUT_FILES: f'{PTML_DIR}/drtsclcc.ptml,{OUT_DIR}/drtsclcc.csv'}),
     Page(descr_nm='Unemployment Rate',
-         dir=None,
-         dir_links_file=None,
          script=Path('../standard.sh'),
          add_env={pg.AQL_FILE_NM: 'sfa_fred.yaml',
                   'old_col_nm': 'Unemployment Rate',
@@ -90,24 +76,18 @@ LIB = [
                   'api_id': '0',
                   pg.OUT_FILES: f'{PTML_DIR}/unrate.ptml,{OUT_DIR}/unrate.csv'}),
     Page(descr_nm='Total Unemployment Rate',
-         dir=None,
-         dir_links_file=None,
          script=Path('../standard.sh'),
          add_env={pg.AQL_FILE_NM: 'sfa_standard_fred.yaml',
                   'col_nm': 'Percent',
                   'api_id': '44',
                   pg.OUT_FILES: f'{PTML_DIR}/u6rate.ptml,{OUT_DIR}/u6rate.csv'}),
     Page(descr_nm='Initial Jobless Claims 4 week moving average',
-         dir=None,
-         dir_links_file=None,
          script=Path('../standard.sh'),
          add_env={pg.AQL_FILE_NM: 'sfa_standard_fred.yaml',
                   'api_id': '22',
                   'col_nm': 'Number',
                   pg.OUT_FILES: f'{PTML_DIR}/ic4wsa.ptml,{OUT_DIR}/ic4wsa.csv'}),
     Page(descr_nm='Commercial Loans Held at Banks',
-         dir=None,
-         dir_links_file=None,
          script=Path('../standard.sh'),
          add_env={
              pg.AQL_FILE_NM: 'sfa_fred.yaml',
@@ -116,8 +96,6 @@ LIB = [
              'new_col_nm': 'Billions of U.S. Dollars',
              pg.OUT_FILES: f'{PTML_DIR}/totci.ptml,{OUT_DIR}/totci.csv'}),
     Page(descr_nm='Housing Starts',
-         dir=None,
-         dir_links_file=None,
          script=Path('../standard.sh'),
          add_env={pg.AQL_FILE_NM: 'sfa_fred.yaml',
                   'api_id': '47',
@@ -125,24 +103,18 @@ LIB = [
                   'new_col_nm': 'Thousands of Units',
                   pg.OUT_FILES: f'{PTML_DIR}/houst.ptml,{OUT_DIR}/houst.csv'}),
     Page(descr_nm='US Producer Price Index',
-         dir=None,
-         dir_links_file=None,
          script=Path('../standard.sh'),
          add_env={pg.AQL_FILE_NM: 'sfa_standard_fred.yaml',
                   'api_id': '48',
                   'col_nm': 'Index 1982=100',
                   pg.OUT_FILES: f'{PTML_DIR}/ppiaco.ptml,{OUT_DIR}/ppiaco.csv'}),
     Page(descr_nm='US Industrial Production Index',
-         dir=None,
-         dir_links_file=None,
          script=Path('../standard.sh'),
          add_env={pg.AQL_FILE_NM: 'sfa_standard_fred.yaml',
                   'api_id': '49',
                   'col_nm': 'Index 2012=100',
                   pg.OUT_FILES: f'{PTML_DIR}/indpro.ptml,{OUT_DIR}/indpro.csv'}),
     Page(descr_nm='Real Gross Domestic Product',
-         dir=None,
-         dir_links_file=None,
          script=Path('../standard.sh'),
          add_env={pg.AQL_FILE_NM: 'sfa_standard_fred.yaml',
                   'api_id': '56',
@@ -150,8 +122,6 @@ LIB = [
                             'Seasonally Adjusted Annual Rate',
                   pg.OUT_FILES: f'{PTML_DIR}/a191rl1q225sbea.ptml,{OUT_DIR}/a191rl1q225sbea.csv'}),
     Page(descr_nm='Real Personal Consumption Expenditures',
-         dir=None,
-         dir_links_file=None,
          script=Path('../standard.sh'),
          add_env={pg.AQL_FILE_NM: 'sfa_standard_fred.yaml',
                   'api_id': '57',
@@ -159,8 +129,6 @@ LIB = [
                             'Seasonally Adjusted Annual Rate',
                   pg.OUT_FILES: f'{PTML_DIR}/dpcerl1q225sbea.ptml,{OUT_DIR}/dpcerl1q225sbea.csv'}),
     Page(descr_nm='Real Personal Consumption Expenditures: Goods',
-         dir=None,
-         dir_links_file=None,
          script=Path('../standard.sh'),
          add_env={pg.AQL_FILE_NM: 'sfa_standard_fred.yaml',
                   'api_id': '58',
@@ -168,8 +136,6 @@ LIB = [
                             'Seasonally Adjusted Annual Rate',
                   pg.OUT_FILES: f'{PTML_DIR}/dgdsrl1q225sbea.ptml,{OUT_DIR}/dgdsrl1q225sbea.csv'}),
     Page(descr_nm='Real Personal Consumption Expenditures: Durable Goods',
-         dir=None,
-         dir_links_file=None,
          script=Path('../standard.sh'),
          add_env={pg.AQL_FILE_NM: 'sfa_standard_fred.yaml',
                   'api_id': '59',
@@ -177,8 +143,6 @@ LIB = [
                             'Seasonally Adjusted Annual Rate',
                   pg.OUT_FILES: f'{PTML_DIR}/ddurrl1q225sbea.ptml,{OUT_DIR}/ddurrl1q225sbea.csv'}),
     Page(descr_nm='Real Personal Consumption Expenditures: Non-Durable Goods',
-         dir=None,
-         dir_links_file=None,
          script=Path('../standard.sh'),
          add_env={pg.AQL_FILE_NM: 'sfa_standard_fred.yaml',
                   'api_id': '60',
@@ -186,8 +150,6 @@ LIB = [
                             'Seasonally Adjusted Annual Rate',
                   pg.OUT_FILES: f'{PTML_DIR}/dndgrl1q225sbea.ptml,{OUT_DIR}/dndgrl1q225sbea.csv'}),
     Page(descr_nm='Real Personal Consumption Expenditures: Services',
-         dir=None,
-         dir_links_file=None,
          script=Path('../standard.sh'),
          add_env={pg.AQL_FILE_NM: 'sfa_standard_fred.yaml',
                   'api_id': '61',
@@ -195,8 +157,6 @@ LIB = [
                             'Seasonally Adjusted Annual Rate',
                   pg.OUT_FILES: f'{PTML_DIR}/dserrl1q225sbea.ptml,{OUT_DIR}/dserrl1q225sbea.csv'}),
     Page(descr_nm='Real Gross Private Domestic Investment',
-         dir=None,
-         dir_links_file=None,
          script=Path('../standard.sh'),
          add_env={pg.AQL_FILE_NM: 'sfa_standard_fred.yaml',
                   'api_id': '62',
@@ -204,8 +164,6 @@ LIB = [
                             'Seasonally Adjusted Annual Rate',
                   pg.OUT_FILES: f'{PTML_DIR}/a006rl1q225sbea.ptml,{OUT_DIR}/a006rl1q225sbea.csv'}),
     Page(descr_nm='Real Gross Private Domestic Investment: Fixed Investment',
-         dir=None,
-         dir_links_file=None,
          script=Path('../standard.sh'),
          add_env={pg.AQL_FILE_NM: 'sfa_standard_fred.yaml',
                   'api_id': '63',
@@ -214,8 +172,6 @@ LIB = [
                   pg.OUT_FILES: f'{PTML_DIR}/a007rl1q225sbea.ptml,{OUT_DIR}/a007rl1q225sbea.csv'}),
     Page(descr_nm='Real Gross Private Domestic Investment: Fixed Investment: '
                   'Nonresidential',
-         dir=None,
-         dir_links_file=None,
          script=Path('../standard.sh'),
          add_env={pg.AQL_FILE_NM: 'sfa_standard_fred.yaml',
                   'api_id': '64',
@@ -224,8 +180,6 @@ LIB = [
                   pg.OUT_FILES: f'{PTML_DIR}/a008rl1q225sbea.ptml,{OUT_DIR}/a008rl1q225sbea.csv'}),
     Page(descr_nm='Real Gross Private Domestic Investment: Fixed Investment: '
                   'Nonresidential: Structures',
-         dir=None,
-         dir_links_file=None,
          script=Path('../standard.sh'),
          add_env={pg.AQL_FILE_NM: 'sfa_standard_fred.yaml',
                   'api_id': '65',
@@ -235,8 +189,6 @@ LIB = [
                   pg.OUT_FILES: f'{PTML_DIR}/a008rl1q225sbea.ptml,{OUT_DIR}/a008rl1q225sbea.csv'}),
     Page(descr_nm='Real Gross Private Domestic Investment: Fixed Investment: '
                   'Nonresidential: Equipment',
-         dir=None,
-         dir_links_file=None,
          script=Path('../standard.sh'),
          add_env={pg.AQL_FILE_NM: 'sfa_standard_fred.yaml',
                   'api_id': '66',
@@ -245,8 +197,6 @@ LIB = [
                   pg.OUT_FILES: f'{PTML_DIR}/y033rl1q225sbea.ptml,{OUT_DIR}/y033rl1q225sbea.csv'}),
     Page(descr_nm='Real Gross Private Domestic Investment: Fixed Investment: '
                   'Nonresidential: Intellectual Property Products',
-         dir=None,
-         dir_links_file=None,
          script=Path('../standard.sh'),
          add_env={pg.AQL_FILE_NM: 'sfa_standard_fred.yaml',
                   'api_id': '67',
@@ -255,8 +205,6 @@ LIB = [
                   pg.OUT_FILE: 'y001rl1q225sbea',
                   pg.OUT_FILES: f'{PTML_DIR}/y001rl1q225sbea.ptml,{OUT_DIR}/y001rl1q225sbea.csv'}),
     Page(descr_nm='Real Gross Private Domestic Investment: Fixed Investment: Residential',
-         dir=None,
-         dir_links_file=None,
          script=Path('../standard.sh'),
          add_env={pg.AQL_FILE_NM: 'sfa_standard_fred.yaml',
                   'api_id': '68',
@@ -264,8 +212,6 @@ LIB = [
                             'Seasonally Adjusted Annual Rate',
                   pg.OUT_FILES: f'{PTML_DIR}/a011rl1q225sbea.ptml,{OUT_DIR}/a011rl1q225sbea.csv'}),
     Page(descr_nm='Real Exports of Goods and Services',
-         dir=None,
-         dir_links_file=None,
          script=Path('../standard.sh'),
          add_env={pg.AQL_FILE_NM: 'sfa_standard_fred.yaml',
                   'api_id': '69',
@@ -273,8 +219,6 @@ LIB = [
                             'Seasonally Adjusted Annual Rate',
                   pg.OUT_FILES: f'{PTML_DIR}/a020rl1q158sbea.ptml,{OUT_DIR}/a020rl1q158sbea.csv'}),
     Page(descr_nm='Real Exports of Goods',
-         dir=None,
-         dir_links_file=None,
          script=Path('../standard.sh'),
          add_env={pg.AQL_FILE_NM: 'sfa_standard_fred.yaml',
                   'api_id': '70',
@@ -282,8 +226,6 @@ LIB = [
                             'Seasonally Adjusted Annual Rate',
                   pg.OUT_FILES: f'{PTML_DIR}/a253rl1q225sbea.ptml,{OUT_DIR}/a253rl1q225sbea.csv'}),
     Page(descr_nm='Real Exports of Services',
-         dir=None,
-         dir_links_file=None,
          script=Path('../standard.sh'),
          add_env={pg.AQL_FILE_NM: 'sfa_standard_fred.yaml',
                   'api_id': '71',
@@ -291,8 +233,6 @@ LIB = [
                             'Seasonally Adjusted Annual Rate',
                   pg.OUT_FILES: f'{PTML_DIR}/a646rl1q225sbea.ptml,{OUT_DIR}/a646rl1q225sbea.csv'}),
     Page(descr_nm='Real Imports of Goods and Services',
-         dir=None,
-         dir_links_file=None,
          script=Path('../standard.sh'),
          add_env={pg.AQL_FILE_NM: 'sfa_standard_fred.yaml',
                   'api_id': '72',
@@ -300,8 +240,6 @@ LIB = [
                             'Seasonally Adjusted Annual Rate',
                   pg.OUT_FILES: f'{PTML_DIR}/a021rl1q158sbea.ptml,{OUT_DIR}/a021rl1q158sbea.csv'}),
     Page(descr_nm='Real Imports of Goods',
-         dir=None,
-         dir_links_file=None,
          script=Path('../standard.sh'),
          add_env={pg.AQL_FILE_NM: 'sfa_standard_fred.yaml',
                   'api_id': '73',
@@ -309,8 +247,6 @@ LIB = [
                             'Seasonally Adjusted Annual Rate',
                   pg.OUT_FILES: f'{PTML_DIR}/a255rl1q225sbea.ptml,{OUT_DIR}/a255rl1q225sbea.csv'}),
     Page(descr_nm='Real Imports of Services',
-         dir=None,
-         dir_links_file=None,
          script=Path('../standard.sh'),
          add_env={pg.AQL_FILE_NM: 'sfa_standard_fred.yaml',
                   'api_id': '74',
@@ -319,8 +255,6 @@ LIB = [
                   pg.OUT_FILES: f'{PTML_DIR}/a656rl1q225sbea.ptml,{OUT_DIR}/a656rl1q225sbea.csv'}),
     Page(descr_nm='Real Government Consumption Expenditures and Gross '
                   'Investment',
-         dir=None,
-         dir_links_file=None,
          script=Path('../standard.sh'),
          add_env={pg.AQL_FILE_NM: 'sfa_standard_fred.yaml',
                   'api_id': '75',
@@ -329,8 +263,6 @@ LIB = [
                   pg.OUT_FILES: f'{PTML_DIR}/a822rl1q225sbea.ptml,{OUT_DIR}/a822rl1q225sbea.csv'}),
     Page(descr_nm='Real Government Consumption Expenditures and Gross '
                   'Investment: Federal',
-         dir=None,
-         dir_links_file=None,
          script=Path('../standard.sh'),
          add_env={pg.AQL_FILE_NM: 'sfa_standard_fred.yaml',
                   'api_id': '76',
@@ -339,8 +271,6 @@ LIB = [
                   pg.OUT_FILES: f'{PTML_DIR}/a823rl1q225sbea.ptml,{OUT_DIR}/a823rl1q225sbea.csv'}),
     Page(descr_nm='Real Government Consumption Expenditures and Gross '
                   'Investment: Federal: National Defense',
-         dir=None,
-         dir_links_file=None,
          script=Path('../standard.sh'),
          add_env={pg.AQL_FILE_NM: 'sfa_standard_fred.yaml',
                   'api_id': '77',
@@ -349,8 +279,6 @@ LIB = [
                   pg.OUT_FILES: f'{PTML_DIR}/a824rl1q225sbea.ptml,{OUT_DIR}/a824rl1q225sbea.csv'}),
     Page(descr_nm='Real Government Consumption Expenditures and Gross '
                   'Investment: Federal: Nondefense',
-         dir=None,
-         dir_links_file=None,
          script=Path('../standard.sh'),
          add_env={pg.AQL_FILE_NM: 'sfa_fred.yaml',
                   'api_id': '78',
@@ -360,8 +288,6 @@ LIB = [
                   pg.OUT_FILES: f'{PTML_DIR}/a825rl1q225sbea.ptml,{OUT_DIR}/a825rl1q225sbea.csv'}),
     Page(descr_nm='Real Government Consumption Expenditures and Gross '
                   'Investment: State and Local',
-         dir=None,
-         dir_links_file=None,
          script=Path('../standard.sh'),
          add_env={pg.AQL_FILE_NM: 'sfa_fred.yaml',
                   'api_id': '79',
@@ -370,8 +296,6 @@ LIB = [
                                 'Seasonally Adjusted Annual Rate',
                   pg.OUT_FILES: f'{PTML_DIR}/a829rl1q225sbea.ptml,{OUT_DIR}/a829rl1q225sbea.csv'}),
     Page(descr_nm='Gross Domestic Product',
-         dir=None,
-         dir_links_file=None,
          script=Path('../standard.sh'),
          add_env={pg.AQL_FILE_NM: 'sfa_fred.yaml',
                   'api_id': '80',
@@ -380,21 +304,15 @@ LIB = [
                                 'Seasonally Adjusted Annual Rate',
                   pg.OUT_FILES: f'{PTML_DIR}/a191rp1q027sbea.ptml,{OUT_DIR}/a191rp1q027sbea.csv'}),
     Page(descr_nm='TSA checkpoint travel data',
-         dir=None,
-         dir_links_file=None,
          script=Path('../standard.sh'),
          add_env={'api_ids': '50',
                   pg.OUT_FILES: f'{PTML_DIR}/tsa.ptml,{OUT_DIR}/tsa.csv',
                   api.USE_INACT_APIS_STR: 'True'}),
     Page(descr_nm='Existing Home Sales',
-         dir=None,
-         dir_links_file=None,
          script=Path('../standard.sh'),
          add_env={pg.AQL_FILE_NM: 'exhoslusm495s.yaml',
                   pg.OUT_FILES: f'{PTML_DIR}/exhoslusm495s.ptml,{OUT_DIR}/exhoslusm495s.csv'}),
     Page(descr_nm='Vehicle Sales',
-         dir=None,
-         dir_links_file=None,
          script=Path('../standard.sh'),
          add_env={pg.AQL_FILE_NM: 'sfa_fred.yaml',
                   'api_id': '53',
@@ -402,8 +320,6 @@ LIB = [
                   'new_col_nm': 'Millions of Units',
                   pg.OUT_FILES: f'{PTML_DIR}/totalsa.ptml,{OUT_DIR}/totalsa.csv'}),
     Page(descr_nm='Retail and Food Sales',
-         dir=None,
-         dir_links_file=None,
          script=Path('../standard.sh'),
          add_env={
              pg.AQL_FILE_NM: 'sfa_fred.yaml',
@@ -412,22 +328,16 @@ LIB = [
              'new_col_nm': 'Millions of Dollars',
              pg.OUT_FILES: f'{PTML_DIR}/mrtssm44x72uss.ptml,{OUT_DIR}/mrtssm44x72uss.csv'}),
     Page(descr_nm='Vaccine Doses Administered',
-         dir=None,
-         dir_links_file=None,
          script=Path('../standard.sh'),
          add_env={pg.AQL_FILE_NM: 'vacc_doses.yaml',
                   pg.OUT_FILES: f'{PTML_DIR}/vacc_doses.ptml,{OUT_DIR}/vacc_doses.csv',
                   api.USE_INACT_APIS_STR: 'True'}),
     Page(descr_nm='Open Table seated diners data series',
-         dir=None,
-         dir_links_file=None,
          script=Path('../standard.sh'),
          add_env={pg.AQL_FILE_NM: 'opentable.yaml',
                   'api_id': '51',
                   pg.OUT_FILES: f'{PTML_DIR}/opentable.ptml,{OUT_DIR}/opentable.csv'}),
     Page(descr_nm='Employment levels relative to Jan 4-31 2020',
-         dir=None,
-         dir_links_file=None,
          script=Path('../standard.sh'),
          add_env={pg.AQL_FILE_NM: 'employment.yaml',
                   'api_id': '81',
@@ -435,36 +345,12 @@ LIB = [
 ]
 
 
-MAIN_PAGE = Page(
-    descr_nm=None,
-    dir=LIB,
-    dir_links_file=Path(TEMPLATES_DIR) / 'main_links.txt',
-    script=None,
-    add_env=None
-)
-
-
 def main():
     """
     Fetches data for and writes all sfa pages.
     """
-    make_dir_incls(MAIN_PAGE)
-
-
-def make_dir_incls(page):
-    """
-    Writes include file with links to child pages. Then do the same for the
-    child pages.
-    """
-    if page.script:
+    for page in LIB:
         call_script(page)
-    elif page.dir:
-        write_dir(page)
-
-
-def write_dir(page):
-    for page in page.dir:
-        make_dir_incls(page)
 
 
 def call_script(page: Page):
