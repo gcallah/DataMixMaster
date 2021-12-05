@@ -368,7 +368,10 @@ class FetchData(Resource):
                      'freq': 'The desired result frequency of the result '
                              'dataset.',
                      rh.ORIGIN: 'A date the data should pass through.',
-                     rh.SORT: "The index's sort order."})
+                     rh.SORT: "The index's sort order.",
+                     rh.FILTER: f"Which rows should be filtered, if any."
+                                f"Currently two options are supported:"
+                                f"{rh.STRIP_NAN} and {rh.NO_FILTER}."})
     def get(self):
         """
         Fetch and format the data for one or more API keys.
