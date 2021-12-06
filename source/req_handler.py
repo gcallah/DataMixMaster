@@ -34,6 +34,8 @@ ORIGIN = 'origin'
 SORT = 'sort'
 FILTER = 'filter'
 SPEC_STR = 'spec_str'
+STRIP_NAN = 'strip_nan'
+NO_FILTER = 'no_filter'
 
 CLIENT_REQ = 'client_req'
 
