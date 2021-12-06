@@ -105,6 +105,11 @@ QUERY_FORM_PAGE = {
             NAME: rh.SORT,
             TYPE: STR,
             VAL: None
+        },
+        {
+            NAME: rh.FILTER,
+            TYPE: STR,
+            VAL: rh.STRIP_NAN
         }
     ],
     URL: "/fetch_data",
