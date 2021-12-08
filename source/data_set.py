@@ -773,6 +773,8 @@ class DataSet(object):
         if isinstance(entry, np.int64):
             return int(entry)
         if isinstance(entry, np.float64):
+            if np.isnan(entry):
+                return None
             return float(entry)
         return str(entry)
 
