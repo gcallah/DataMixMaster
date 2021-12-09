@@ -6,4 +6,4 @@
 	url = https://github.com/gcallah/utils
 [submodule "web"]
 	path = web
-	url = git@github.com:AthenaKouKou/APIFrontEnd.git
+	url = https://github.com/AthenaKouKou/APIFrontEnd.git
