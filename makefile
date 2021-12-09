@@ -16,6 +16,10 @@ africa_data:
 	cd $(SCRIPTS_DIR); make africa_data
 	cd $(AFRICA_DIR); make all_local
 
+# cmd not ready for use!
+web_build:
+	cd web; PUBLIC_URL='/static/react' make build
+
 user_report: FORCE
 	cd $(REPORTS_DIR); make user_report
 
