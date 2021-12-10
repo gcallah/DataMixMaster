@@ -8,7 +8,8 @@ from http import HTTPStatus
 from pathlib import Path
 
 from flask import (
-    Flask, render_template, request, make_response, redirect
+    Flask, render_template, request, make_response, redirect,
+    Response,
 )
 from flask_cors import CORS
 import flask_restx as frx
@@ -58,6 +59,7 @@ api = Api(app, authorizations=authorizations)
 DEF_PORT = 8000
 LOCAL_HOST = '127.0.0.1'
 
+DASH_QUERY_PAGE = 'query.html'
 ENDPOINT_STR = "Available endpoints"
 SOURCE_DIR = os.getenv('SOURCE_DIR', default=Path(__file__).parent.absolute())
 PROJ_DIR = os.getenv('PROJ_DIR', default='')
@@ -254,6 +256,8 @@ class Dashboard(Resource):
         """
         if not path:
             return redirect(f'{DASHBOARD}/{wd.DEF_PAGE}')
+        if path == DASH_QUERY_PAGE:
+            return Response(render_template('index.html'))
         return make_response(
             wd.get_page(
                 topdir=PROJ_DIR,

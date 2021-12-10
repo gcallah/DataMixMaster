@@ -18,7 +18,7 @@ africa_data:
 
 # cmd not ready for use!
 web_build:
-	cd web; PUBLIC_URL='/static/react' make build
+	cd web; PUBLIC_URL='/static/react' BUILD_VARIANT='query_only' INDEX_OUT_DIR=$(SOURCE_DIR)/templates BUILD_OUT_DIR=$(SOURCE_DIR)/static/react make build
 
 user_report: FORCE
 	cd $(REPORTS_DIR); make user_report
