@@ -149,5 +149,4 @@ dashboards/**/sidebar.txt
 **/prod.db
 
 # web build output
-source/templates/index.html
 source/static/
