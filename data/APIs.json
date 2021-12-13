@@ -5963,7 +5963,7 @@
         "active": true,
         "name": "Net % of Domestic Banks Tightening Standards for Qualified Mortgage Non-Jumbo, Non-GSE-Eligible Mortgage Loans [FRED]",
         "descr": "Net % of Domestic Banks Tightening Standards for Qualified Mortgage Non-Jumbo, Non-GSE-Eligible Mortgage Loans [FRED]",
-        "cat": "MACRO",
+        "cat": "CONSU",
         "dtype": "time series",
         "stype": "1Q",
         "col_hdr_path": [
