@@ -7,14 +7,14 @@ import sys
 from unittest import mock
 from unittest.mock import patch
 
-from dashboards.scripts.sfa.state_common import (
+from dashboards.scripts.sfa2.state_common import (
     State, get_states, HEAD, LOGO_MENU
 )
 from dashboards.scripts.page_gen import (
     get_includes, fetch_retry, _sleep_period,
     MAX_RETRY
 )
-from dashboards.scripts.sfa.covid_unemp import (
+from dashboards.scripts.sfa2.covid_unemp import (
     _set_custom_footnotes, NEW_NAME
 )
 from source.data_set import DataSet, Col, DATA_DESCR

@@ -4,10 +4,6 @@ include common.mk
 # "nightly" should be removed from target name:
 nightly_sfa_build: sfa_data
 
-sfa_data: FORCE
-	cd $(SCRIPTS_DIR); make sfa_data
-	cd $(SFA_DIR); make all_local
-
 sfa_data2: FORCE
 	cd $(SCRIPTS_DIR); make sfa_data2
 	cd $(SFA_DIR2); make all_local
