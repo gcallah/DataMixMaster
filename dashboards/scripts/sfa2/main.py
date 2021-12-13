@@ -342,6 +342,13 @@ LIB = [
          add_env={pg.AQL_FILE_NM: 'employment.yaml',
                   'api_id': '81',
                   pg.OUT_FILES: f'{PTML_DIR}/employment.ptml,{OUT_DIR}/employment.csv'}),
+    Page(descr_nm='Net % of Domestic Banks Tightening Standards for Qualified Mortgage Non-Jumbo, Non-GSE-Eligible Mortgage Loans',
+         script=Path('../standard.sh'),
+         add_env={pg.AQL_FILE_NM: 'sfa_fred.yaml',
+                  'api_id': '217',
+                  'old_col_nm': 'Net % of Domestic Banks Tightening Standards for Qualified Mortgage Non-Jumbo, Non-GSE-Eligible Mortgage Loans [FRED]',
+                  'new_col_nm': 'Net % of Domestic Banks',
+                  pg.OUT_FILES: f'{PTML_DIR}/sublpdhmsqnq.ptml,{OUT_DIR}/sublpdhmsqnq.csv'}),
 ]
 
 

@@ -133,7 +133,7 @@ dmypy.json
 # vim files:
 *~
 
-# client html output files
+# client dashboard output files
 sfa/**/*.html
 sfa/**/*.csv
 sfa/**/*_links.txt
@@ -144,6 +144,7 @@ dashboards/**/*.ptml
 !dashboards/**/about.ptml
 !dashboards/**/contact.ptml
 dashboards/**/sidebar.txt
+dashboards/**/templates/sidebar.txt
 
 # database
 **/prod.db
