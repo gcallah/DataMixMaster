@@ -12,11 +12,12 @@ from dashboards.scripts.standard import get_includes
 from source.data_set import DataSet, DATA_DESCR
 import time
 
-OUT_DIR = pathlib.Path(os.getenv("OUT_DIR"))
+
+PROJ_DIR = os.getenv("PROJ_DIR", default=".")
+OUT_DIR = pathlib.Path(os.getenv("OUT_DIR", f'{PROJ_DIR}/dashboards/sfa'))
 PTML_DIR = pathlib.Path(os.getenv(
     "PTML_DIR", default=f"{OUT_DIR.absolute()}/html_src"
 ))
-PROJ_DIR = os.getenv("PROJ_DIR", default=".")
 
 NEW_NAME = "new_name"
 

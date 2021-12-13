@@ -5958,5 +5958,38 @@
                 "drop": true
             }
         }
+    },
+    "217": {
+        "active": true,
+        "name": "Net % of Domestic Banks Tightening Standards for Qualified Mortgage Non-Jumbo, Non-GSE-Eligible Mortgage Loans [FRED]",
+        "descr": "Net % of Domestic Banks Tightening Standards for Qualified Mortgage Non-Jumbo, Non-GSE-Eligible Mortgage Loans [FRED]",
+        "cat": "MACRO",
+        "dtype": "time series",
+        "stype": "1Q",
+        "col_hdr_path": [
+            "observations"
+        ],
+        "col_hdr_kind": "key",
+        "data_path": [
+            "observations"
+        ],
+        "data_kind": "value",
+        "url": "https://api.stlouisfed.org/fred/series/observations",
+        "cols": {
+            "value": {
+                "rename": "Net % of Domestic Banks Tightening Standards for Qualified Mortgage Non-Jumbo, Non-GSE-Eligible Mortgage Loans [FRED]"
+            },
+            "realtime_start": {
+                "drop": true
+            },
+            "realtime_end": {
+                "drop": true
+            }
+        },
+        "params": {
+            "series_id": "SUBLPDHMSQNQ",
+            "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
+            "file_type": "json"
+        }
     }
 }

@@ -4,10 +4,6 @@ include common.mk
 # "nightly" should be removed from target name:
 nightly_sfa_build: sfa_data
 
-sfa_data: FORCE
-	cd $(SCRIPTS_DIR); make sfa_data
-	cd $(SFA_DIR); make all_local
-
 sfa_data2: FORCE
 	cd $(SCRIPTS_DIR); make sfa_data2
 	cd $(SFA_DIR2); make all_local
@@ -15,6 +11,10 @@ sfa_data2: FORCE
 africa_data:
 	cd $(SCRIPTS_DIR); make africa_data
 	cd $(AFRICA_DIR); make all_local
+
+# cmd not ready for use!
+web_build:
+	cd web; PUBLIC_URL='/static/react' BUILD_VARIANT='query_only' INDEX_OUT_DIR=$(SOURCE_DIR)/templates BUILD_OUT_DIR=$(SOURCE_DIR)/static/react make build
 
 user_report: FORCE
 	cd $(REPORTS_DIR); make user_report
