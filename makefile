@@ -12,6 +12,10 @@ africa_data:
 	cd $(SCRIPTS_DIR); make africa_data
 	cd $(AFRICA_DIR); make all_local
 
+react_demo_data:
+	cd $(SCRIPTS_DIR); make react_demo_data
+	cd $(REACT_DEMO_DIR); make all_local
+
 # cmd not ready for use!
 web_build:
 	cd web; PUBLIC_URL='/static/react' BUILD_VARIANT='query_only' INDEX_OUT_DIR=$(SOURCE_DIR)/templates BUILD_OUT_DIR=$(SOURCE_DIR)/static/react make build

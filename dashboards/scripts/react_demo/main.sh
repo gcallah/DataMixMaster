@@ -1,0 +1,14 @@
+#!/bin/sh
+
+export PROJ_DIR=${KOUKOU_HOME}
+export PYTHONPATH=${PYTHONPATH:-$PROJ_DIR}
+export DATA_DIR="$PROJ_DIR/data"
+export API_DATA="$DATA_DIR/APIs.json"
+export AQL_DIR="$PROJ_DIR/queries"
+export SOURCE_DIR="$PROJ_DIR/source"
+export CSS_DIR="/static/css"
+export DASH_DIR="$PROJ_DIR/dashboards"
+export REACT_DEMO_DIR="$DASH_DIR/react_demo"
+export SCRIPTS_DIR="$DASH_DIR/scripts"
+
+python3 main.py

@@ -1,5 +1,5 @@
 # Copyright © 2020 API MixMaster LLC. All rights reserved.
-PKG = scripts.africa
+PKG = dashboards.scripts.africa
 include ../../../common.mk
 
 africa_data:

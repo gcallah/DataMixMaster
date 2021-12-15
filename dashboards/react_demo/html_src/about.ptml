@@ -1,0 +1,26 @@
+<html>
+
+<head>
+<!--include head.txt -->
+  <title>
+    Africa Cross-Country Data
+  </title>
+</head>
+
+<body>
+  <div class="wrapper">
+<!--include sidebar.txt -->
+    <div class="content">
+      <h1>
+        About
+      </h1>
+      <div class="main-body">
+        <p>
+            These pages are updated nightly by KouKou Data.
+        </p>
+      </div>
+    </div>
+  </div>
+</body>
+
+</html>
