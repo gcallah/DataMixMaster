@@ -66,7 +66,7 @@ LIB = [
 
 def main():
     """
-    Fetches data for and writes all sfa pages.
+    Fetches data for and writes all africa pages.
     """
     for page in LIB:
         call_script(page)
