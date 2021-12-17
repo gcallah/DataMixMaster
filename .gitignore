@@ -142,6 +142,7 @@ dashboards/**/*.csv
 dashboards/**/*.ptml
 !dashboards/**/index.ptml
 !dashboards/**/about.ptml
+!dashboards/**/query.ptml
 !dashboards/**/contact.ptml
 dashboards/**/sidebar.txt
 dashboards/**/templates/sidebar.txt
