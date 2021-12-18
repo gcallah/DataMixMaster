@@ -22,7 +22,7 @@ react_demo_data: web_build
 web_build:
 	rm -rf $(REACT_STATIC_DIR)
 	mkdir $(REACT_STATIC_DIR)
-	cd web; PUBLIC_URL='/static/react' BUILD_VARIANT='production' INDEX_OUT_DIR=$(DASH_OUT_DIR)/query_interface.html BUILD_OUT_DIR=$(REACT_STATIC_DIR) make build
+	cd web; PUBLIC_URL='/static/react' BUILD_VARIANT='query_only' INDEX_OUT_DIR=$(DASH_OUT_DIR)/query_interface.html BUILD_OUT_DIR=$(REACT_STATIC_DIR) make build
 
 user_report: FORCE
 	cd $(REPORTS_DIR); make user_report
