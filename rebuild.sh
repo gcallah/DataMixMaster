@@ -17,9 +17,11 @@ source /home/$PA_USER/.virtualenvs/$VENV/bin/activate
 echo "Install packages"
 pip install --upgrade -r requirements.txt
 
-if [[ ! -z ${DB_UPGRADE_SCRIPT} ]]; then
+if [[ ! -z ${WHICH_USER_DB} ]]; then
   echo "Migrating the DB"
-  source $DB_UPGRADE_SCRIPT
+  cd $PROJ_DIR/user_auth
+  PYTHONPATH=$PROJ_DIR USER_DB_FILE=$WHICH_USER_DB make db_upgrade
+  cd $PROJ_DIR
 fi
 
 echo "Going to reboot the webserver"
