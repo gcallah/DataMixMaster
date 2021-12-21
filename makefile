@@ -14,15 +14,15 @@ africa_data:
 	cd $(SCRIPTS_DIR); make africa_data
 	cd $(AFRICA_DIR); make all_local
 
-react_demo_data: web_build
+react_demo_data:
+	BUILD_VARIANT='react_demo' make web_build
 	cd $(SCRIPTS_DIR); make react_demo_data
 	cd $(REACT_DEMO_DIR); make all_local
 
-# cmd not ready for production use!
 web_build:
 	rm -rf $(REACT_STATIC_DIR)
 	mkdir -p $(REACT_STATIC_DIR)
-	cd web; PUBLIC_URL='/static/react' BUILD_VARIANT='query_only' INDEX_OUT_DIR=$(DASH_OUT_DIR)/query_interface.html BUILD_OUT_DIR=$(REACT_STATIC_DIR) make build
+	cd web; PUBLIC_URL='/static/react' INDEX_OUT_DIR=$(DASH_OUT_DIR)/query_interface.html BUILD_OUT_DIR=$(REACT_STATIC_DIR) make build
 
 user_report: FORCE
 	cd $(REPORTS_DIR); make user_report
