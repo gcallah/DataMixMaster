@@ -21,6 +21,7 @@ export DASH_DIR = $(PROJ_DIR)/dashboards
 export SCRIPTS_DIR = $(DASH_DIR)/scripts
 export AFRICA_DIR = $(DASH_DIR)/africa
 export SFA_DIR2 = $(DASH_DIR)/sfa
+export REACT_DEMO_DIR = $(DASH_DIR)/react_demo
 export PANDOC = pandoc
 export HEROKU_APP = kou-kou-api
 export PYLINT = flake8

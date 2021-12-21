@@ -37,8 +37,8 @@ queries:
         format: ".5f"
   - id: 212
     cols:
-      - name: West African CFA franc to USD
-        rename: West African CFA franc
+      - name: West African CFA Franc to USD
+        rename: West African CFA Franc
         format: ".5f"
 
 post-join:

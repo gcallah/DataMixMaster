@@ -1,6 +1,8 @@
 # Copyright 2020 API MixMaster LLC. All rights reserved.
 include common.mk
 
+DASH_OUT_DIR ?= $(DASH_DIR)/$(WHICH_DASH)
+REACT_STATIC_DIR ?= $(SOURCE_DIR)/static/react
 # "nightly" should be removed from target name:
 nightly_sfa_build: sfa_data
 
@@ -12,9 +14,15 @@ africa_data:
 	cd $(SCRIPTS_DIR); make africa_data
 	cd $(AFRICA_DIR); make all_local
 
-# cmd not ready for use!
+react_demo_data:
+	BUILD_VARIANT='react_demo' make web_build
+	cd $(SCRIPTS_DIR); make react_demo_data
+	cd $(REACT_DEMO_DIR); make all_local
+
 web_build:
-	cd web; PUBLIC_URL='/static/react' BUILD_VARIANT='query_only' INDEX_OUT_DIR=$(SOURCE_DIR)/templates BUILD_OUT_DIR=$(SOURCE_DIR)/static/react make build
+	rm -rf $(REACT_STATIC_DIR)
+	mkdir -p $(REACT_STATIC_DIR)
+	cd web; PUBLIC_URL='/static/react' INDEX_OUT_DIR=$(DASH_OUT_DIR)/query_interface.html BUILD_OUT_DIR=$(REACT_STATIC_DIR) make build
 
 user_report: FORCE
 	cd $(REPORTS_DIR); make user_report
