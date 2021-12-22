@@ -4,7 +4,7 @@ import os
 import pathlib
 
 from dashboards.scripts.standard import get_includes
-from dashboards.scripts.sfa2.state_common import (
+from dashboards.scripts.sfa.state_common import (
     State, get_states
 )
 import dashboards.scripts.page_gen as pg

@@ -6,9 +6,10 @@ REACT_STATIC_DIR ?= $(SOURCE_DIR)/static/react
 # "nightly" should be removed from target name:
 nightly_sfa_build: sfa_data
 
-sfa_data2: FORCE
-	cd $(SCRIPTS_DIR); make sfa_data2
-	cd $(SFA_DIR2); make all_local
+sfa_data: FORCE
+	# BUILD_VARIANT='sfa' make web_build
+	cd $(SCRIPTS_DIR); make sfa_data
+	cd $(SFA_DIR); make all_local
 
 africa_data:
 	BUILD_VARIANT='africa' make web_build
