@@ -11,6 +11,7 @@ sfa_data2: FORCE
 	cd $(SFA_DIR2); make all_local
 
 africa_data:
+	BUILD_VARIANT='africa' make web_build
 	cd $(SCRIPTS_DIR); make africa_data
 	cd $(AFRICA_DIR); make all_local
 
