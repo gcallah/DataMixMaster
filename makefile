@@ -7,7 +7,7 @@ REACT_STATIC_DIR ?= $(SOURCE_DIR)/static/react
 nightly_sfa_build: sfa_data
 
 sfa_data: FORCE
-	# BUILD_VARIANT='sfa' make web_build
+	BUILD_VARIANT='sfa' make web_build
 	cd $(SCRIPTS_DIR); make sfa_data
 	cd $(SFA_DIR); make all_local
 
