@@ -43,7 +43,7 @@ PUB_USER_FIELDS = [FIRST_NM, LAST_NM, EMAIL, NUM_LOGINS, USR_PAY_PROV_ID]
 ALL_USER_FIELDS = PUB_USER_FIELDS + [
     ID, PASSWORD, ORG,
     SALT, KEY, ISSUE_TIME, NUM_LOGINS, PW_RES_TOK,
-    PW_RES_TOK_ISS_TIME,
+    PW_RES_TOK_ISS_TIME, USR_PAY_PROV_ID,
     PW_RES_SALT, PAY_PROV_SESSION_ID, TIER_ID
 ]
 
@@ -66,9 +66,19 @@ def _user_row_dict(row, all_fields=False) -> dict:
     Returns a dict from a SQLAlechemy result row.
     """
     if all_fields:
-        return {x: getattr(row.User, x) for x in ALL_USER_FIELDS}
+        return {x: _get_user_attr_json(row.User, x) for x in ALL_USER_FIELDS}
     else:
-        return {x: getattr(row.User, x) for x in PUB_USER_FIELDS}
+        return {x: _get_user_attr_json(row.User, x) for x in PUB_USER_FIELDS}
+
+
+def _get_user_attr_json(user, attr_nm):
+    """
+    Returns attribute in json-friendly format.
+    """
+    attr = getattr(user, attr_nm)
+    if type(attr) in [int, str, float]:
+        return attr
+    return str(attr)
 
 
 def get_all_users_json(all_fields=False) -> list:
