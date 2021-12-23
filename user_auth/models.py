@@ -76,6 +76,8 @@ def _get_user_attr_json(user, attr_nm):
     Returns attribute in json-friendly format.
     """
     attr = getattr(user, attr_nm)
+    if attr is None:
+        return None
     if type(attr) in [int, str, float]:
         return attr
     return str(attr)
