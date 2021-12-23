@@ -9,6 +9,13 @@ from user_auth.models import User, get_all_users_json
 from user_auth.tests.helpers import gen_email
 
 
+def test_get_users():
+    """
+    Test that we can load all users.
+    """
+    assert isinstance(mdls.get_all_users(), list)
+
+
 def test_get_user(session):
     """
     Test that we can get a User with User's getter.

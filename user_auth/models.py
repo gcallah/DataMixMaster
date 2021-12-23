@@ -21,6 +21,14 @@ NAME = 'name'
 DEF_TIER_ID = 0
 
 
+def get_all_users():
+    """
+    *** IN DEVELOPMENT - NOT READY FOR PROD USE ***
+    Returns all users in DB.
+    """
+    return []
+
+
 def get_user_json(email: str) -> dict:
     """
     Returns a dictionary representing a user.
