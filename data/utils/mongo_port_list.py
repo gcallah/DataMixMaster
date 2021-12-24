@@ -1,15 +1,14 @@
 """
 This program is written to port text JSON files into Mongo collections.
 It assumes the JSON files have the structure:
-    {
+    [
         { "fld_name": "value", more fields },
         { some more fields },
         .
         .
         .
-        { some more fields },
-    }
-It assumes that cause that's what we've been using!
+        { some more fields }
+    ]
 """
 import sys
 import json
@@ -29,12 +28,10 @@ def read_collection(json_version):
         return None
 
 
-client = dbc.get_client()
+client = dbc.connectDB()
 print(client)
 
 if len(sys.argv) < 4:
-    # the key in the JSON file will become an ordinary field
-    # in the Mongo DB, but we need to give it a name!
     print(f"Usage: {sys.argv[0]} db_name collection_name json_path")
     exit(1)
 

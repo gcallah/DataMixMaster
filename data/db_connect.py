@@ -62,11 +62,11 @@ def del_one(db_nm, collect_nm, filters={}):
     return client[db_nm][collect_nm].delete_one(filters)
 
 
-def fetch_all(db_nm, collect_nm, key_nm=None):
-    all_docs = {}
+def fetch_all(db_nm, collect_nm):
+    all_docs = []
     for doc in client[db_nm][collect_nm].find():
         # print(doc)
-        all_docs[doc[key_nm]] = json.loads(bsutil.dumps(doc))
+        all_docs.append(json.loads(bsutil.dumps(doc)))
     return all_docs
 
 
