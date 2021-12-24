@@ -1,6 +1,8 @@
 """
 This is our interface to our user data.
 """
+import uuid
+
 import data.db_connect as dbc
 
 
@@ -12,8 +14,17 @@ db_nm = dbc.use_testDB('userDB')
 USER_COLLECT = 'users'
 EMAIL = 'email'
 PASSWD = 'passwd'
+KEY = 'key'
 
 dbc.connectDB()
+
+
+def _gen_key():
+    """
+    Get a new key for a new user.
+    What it is used for is no business of ours!
+    """
+    return str(uuid.uuid4())
 
 
 def fetch_user(user_email):
@@ -34,8 +45,11 @@ def create_user(email: str, passwd: str):
     if user_exists(email):
         return EMAIL_EXISTS
     else:
+        new_key = _gen_key()
         dbc.insert_doc(db_nm, USER_COLLECT,
-                       {EMAIL: email, PASSWD: passwd})
+                       {EMAIL: email,
+                        PASSWD: passwd,
+                        KEY: new_key})
         return SUCCESS
 
 
@@ -61,3 +75,16 @@ def are_creds_ok(user_email: str, passwd: str):
     if user is None:
         return False
     return user.get(PASSWD, None) == passwd
+
+
+def get_user_key(user_email: str, passwd: str):
+    """
+    Return a key this user can use to "stay logged in."
+    (Whatever the app decides that means.)
+    Return None if bad credentials.
+    """
+    if are_creds_ok(user_email, passwd):
+        user = fetch_user(user_email)
+        return user.get(KEY, None)
+    else:
+        return None

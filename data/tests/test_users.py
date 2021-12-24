@@ -24,6 +24,13 @@ def gen_new_user_email():
             + EMAIL_SUFFIX)
 
 
+def test_get_user_key():
+    if not TRAVIS:
+        new_email = gen_new_user_email()
+        assert(usr.get_user_key(new_email, VALID_PASSWD) is None)
+        # usr.create_user(new_email, VALID_PASSWD)
+
+
 def test_are_creds_ok():
     if not TRAVIS:
         new_email = gen_new_user_email()
