@@ -13,6 +13,7 @@ TRAVIS = os.environ.get('TRAVIS', False)
 GIANT_INT = 10 ** 20
 EMAIL_SUFFIX = '@someplace.com'
 VALID_PASSWD = 'Fl000by!'
+CRAP_PASSWD = ''  # should never be allowed!
 
 
 def gen_new_user_email():
@@ -23,11 +24,13 @@ def gen_new_user_email():
             + EMAIL_SUFFIX)
 
 
-def test_is_passwd_ok():
+def test_are_creds_ok():
     if not TRAVIS:
         new_email = gen_new_user_email()
+        assert(usr.are_creds_ok(new_email, VALID_PASSWD) == False)
         usr.create_user(new_email, VALID_PASSWD)
-        assert(usr.is_passwd_ok(new_email, VALID_PASSWD))
+        assert(usr.are_creds_ok(new_email, VALID_PASSWD))
+        assert(usr.are_creds_ok(new_email, CRAP_PASSWD) == False)
 
 
 def test_user_exists():

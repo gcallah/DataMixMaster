@@ -49,7 +49,7 @@ def user_exists(user_email: str):
     return user is not None
 
 
-def is_passwd_ok(user_email: str, passwd: str):
+def are_creds_ok(user_email: str, passwd: str):
     """
     Is this password for this user valid?
     Here is where we can put salt, pepper, and
@@ -58,4 +58,6 @@ def is_passwd_ok(user_email: str, passwd: str):
     """
     user = fetch_user(user_email)
     print(f"{user=}")
+    if user is None:
+        return False
     return user.get(PASSWD, None) == passwd
