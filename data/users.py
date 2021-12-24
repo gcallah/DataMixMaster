@@ -1,4 +1,4 @@
-import db_connect as dbc
+import data.db_connect as dbc
 
 
 SUCCESS = 0
