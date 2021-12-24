@@ -1,3 +1,6 @@
+"""
+This is our interface to our user data.
+"""
 import data.db_connect as dbc
 
 
@@ -8,19 +11,51 @@ EMAIL_EXISTS = -1
 db_nm = dbc.use_testDB('userDB')
 USER_COLLECT = 'users'
 EMAIL = 'email'
+PASSWD = 'passwd'
 
 dbc.connectDB()
 
 
+def fetch_user(user_email):
+    """
+    Emails must be unique in our db, so we can fetch a unique
+    record based on just email.
+    """
+    return dbc.fetch_one(db_nm, USER_COLLECT,
+                         filters={EMAIL: user_email})
+
+
 def create_user(email: str, passwd: str):
+    """
+    Creates a new user.
+    If the user email exists, return EMAIL_EXISTS.
+    Otherwise, return SUCCESS
+    """
     if user_exists(email):
         return EMAIL_EXISTS
     else:
+        dbc.insert_doc(db_nm, USER_COLLECT,
+                       {EMAIL: email, PASSWD: passwd})
         return SUCCESS
 
 
 def user_exists(user_email: str):
-    rec = dbc.fetch_one(db_nm, USER_COLLECT,
-                        filters={EMAIL: user_email})
-    print(f"{rec=}")
-    return rec is not None
+    """
+    Is this email already in the user DB?
+    Returns True is so, else False.
+    """
+    user = fetch_user(user_email)
+    print(f"{user=}")
+    return user is not None
+
+
+def is_passwd_ok(user_email: str, passwd: str):
+    """
+    Is this password for this user valid?
+    Here is where we can put salt, pepper, and
+    whatever other fancy spices we want!
+    Right now it is just a straight compare.
+    """
+    user = fetch_user(user_email)
+    print(f"{user=}")
+    return user.get(PASSWD, None) == passwd
