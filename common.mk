@@ -26,6 +26,7 @@ export PANDOC = pandoc
 export HEROKU_APP = kou-kou-api
 export PYLINT = flake8
 export PYLINTFLAGS = --exclude=__main__.py
+export TEST_MODE = 1
 PYTHONFILES = $(shell ls *.py)
 PYLINTFLAGS = --max-returns-amount=4 --max-parameters-amount=12 --max-function-length=40
 PYTESTFLAGS = --verbose --cov-config=.coveragerc --tb=short

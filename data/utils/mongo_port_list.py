@@ -2,12 +2,12 @@
 This program is written to port text JSON files into Mongo collections.
 It assumes the JSON files have the structure:
     {
-        "some_fld1": { some more fields },
-        "some_fld2": { some more fields },
+        { "fld_name": "value", more fields },
+        { some more fields },
         .
         .
         .
-        "some_fldN": { some more fields },
+        { some more fields },
     }
 It assumes that cause that's what we've been using!
 """
@@ -32,10 +32,10 @@ def read_collection(json_version):
 client = dbc.get_client()
 print(client)
 
-if len(sys.argv) < 3:
+if len(sys.argv) < 4:
     # the key in the JSON file will become an ordinary field
     # in the Mongo DB, but we need to give it a name!
-    print(f"Usage: {sys.argv[0]} db_name collection_name")
+    print(f"Usage: {sys.argv[0]} db_name collection_name json_path")
     exit(1)
 
 db = client[sys.argv[1]]
@@ -45,7 +45,7 @@ collect_nm = sys.argv[2]
 print(f"{collect_nm=}")
 collection = db[collect_nm]
 
-json_file = collect_nm + ".json"
+json_file = sys.argv[3] + '/' + collect_nm + ".json"
 print(f"{json_file=}")
 
 collect = read_collection(json_file)
