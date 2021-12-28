@@ -2,6 +2,7 @@
 This is our interface to our user data.
 """
 import uuid
+import os
 
 import data.db_connect as dbc
 
@@ -16,8 +17,10 @@ USER_COLLECT = 'users'
 EMAIL = 'email'
 PASSWD = 'passwd'
 KEY = 'key'
+TRAVIS = os.environ.get('TRAVIS', False)
 
-dbc.connectDB()
+if not TRAVIS:
+    dbc.connectDB()
 
 
 def _gen_key():
