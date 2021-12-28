@@ -4,7 +4,7 @@ This file contains some common MongoDB code.
 import os
 import json
 import pymongo as pm
-# from pymongo.server_api import ServerApi
+from pymongo.server_api import ServerApi
 import bson.json_util as bsutil
 
 
@@ -14,6 +14,7 @@ cloud_svc = "serverlessinstance0.irvgp.mongodb.net"
 passwd = os.environ.get("MONGO_PASSWD", '')
 cloud_mdb = "mongodb+srv"
 db_params = "retryWrites=true&w=majority"
+db_nm = "userDB"
 
 REMOTE = "0"
 LOCAL = "1"
@@ -22,6 +23,9 @@ client = None
 
 
 def use_testDB(db_nm):
+    """
+    Test DB name is always 'test_[PROD_DB]'.
+    """
     if os.environ.get("TEST_MODE", ''):
         db_nm = "test_" + db_nm
     return db_nm
@@ -32,6 +36,8 @@ def connectDB():
     This provides a uniform way to connect to the DB across all uses.
     Returns a mongo client object... maybe we shouldn't?
     Also set global client variable.
+    We should probably either return a client OR set a
+    client global.
     """
     global client
     if os.environ.get("LOCAL_MONGO", REMOTE) == LOCAL:
@@ -40,11 +46,12 @@ def connectDB():
     else:
         print("Connecting to Mongo remotely.")
         # do we need a default DB?
-        # skip this for now for local testing.
-        # client = pm.MongoClient(f"mongodb+srv://gcallah:{passwd}@"
-        #                         + f"{cloud_svc}/{db_nm}?"
-        #                         + "retryWrites=true&w=majority",
-        #                         server_api=ServerApi('1'))
+        # some of the below params are just Mongo default:
+        # we don't know what they mean!
+        client = pm.MongoClient(f"{cloud_mdb}://{user_nm}:{passwd}@"
+                                + f"{cloud_svc}/{db_nm}?"
+                                + "retryWrites=true&w=majority",
+                                server_api=ServerApi('1'))
     return client
 
 

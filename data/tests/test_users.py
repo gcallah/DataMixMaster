@@ -42,14 +42,18 @@ def test_are_creds_ok():
 
 def test_user_exists():
     if not TRAVIS:
+        usr.create_user(KNOWN_TEST_USER, VALID_PASSWD)
         assert(usr.user_exists(KNOWN_TEST_USER))
         assert(usr.user_exists(GARBAGE_TEST_USER) == False)
+        usr.del_user(KNOWN_TEST_USER, VALID_PASSWD)
 
 
 def test_create_user():
     if not TRAVIS:
+        usr.create_user(KNOWN_TEST_USER, VALID_PASSWD)
         assert(usr.create_user(KNOWN_TEST_USER, VALID_PASSWD)
                == usr.EMAIL_EXISTS)
         assert(usr.create_user(gen_new_user_email(),
                                VALID_PASSWD)
                                == usr.SUCCESS)
+        usr.del_user(KNOWN_TEST_USER, VALID_PASSWD)

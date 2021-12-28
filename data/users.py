@@ -8,6 +8,7 @@ import data.db_connect as dbc
 
 SUCCESS = 0
 EMAIL_EXISTS = -1
+EMAIL_DOESNT_EXIST = -2
 
 
 db_nm = dbc.use_testDB('userDB')
@@ -50,6 +51,22 @@ def create_user(email: str, passwd: str):
                        {EMAIL: email,
                         PASSWD: passwd,
                         KEY: new_key})
+        return SUCCESS
+
+
+def del_user(email: str, passwd: str):
+    """
+    Deletes a user.
+    If the user email doesn't exist,
+        return EMAIL_DOESNT_EXIST.
+    Otherwise, return SUCCESS
+    """
+    if not user_exists(email):
+        return EMAIL_DOESNT_EXIST
+    else:
+        dbc.del_one(db_nm, USER_COLLECT,
+                    {EMAIL: email,
+                     PASSWD: passwd})
         return SUCCESS
 
 
