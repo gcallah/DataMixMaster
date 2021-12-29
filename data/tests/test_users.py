@@ -25,14 +25,14 @@ def gen_new_user_email():
 
 
 def test_get_user_key():
-    if not USE_MONGO:
+    if USE_MONGO:
         new_email = gen_new_user_email()
         assert(usr.get_user_key(new_email, VALID_PASSWD) is None)
         # usr.create_user(new_email, VALID_PASSWD)
 
 
 def test_are_creds_ok():
-    if not USE_MONGO:
+    if USE_MONGO:
         new_email = gen_new_user_email()
         assert(usr.are_creds_ok(new_email, VALID_PASSWD) == False)
         usr.create_user(new_email, VALID_PASSWD)
@@ -41,7 +41,7 @@ def test_are_creds_ok():
 
 
 def test_user_exists():
-    if not USE_MONGO:
+    if USE_MONGO:
         usr.create_user(KNOWN_TEST_USER, VALID_PASSWD)
         assert(usr.user_exists(KNOWN_TEST_USER))
         assert(usr.user_exists(GARBAGE_TEST_USER) == False)
@@ -49,7 +49,7 @@ def test_user_exists():
 
 
 def test_create_user():
-    if not USE_MONGO:
+    if USE_MONGO:
         usr.create_user(KNOWN_TEST_USER, VALID_PASSWD)
         assert(usr.create_user(KNOWN_TEST_USER, VALID_PASSWD)
                == usr.EMAIL_EXISTS)
