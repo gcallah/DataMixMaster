@@ -15,7 +15,22 @@ passwd = os.environ.get("MONGO_PASSWD", '')
 cloud_mdb = "mongodb+srv"
 db_params = "retryWrites=true&w=majority"
 db_nm = "userDB"
+
+# parameter names of mongo client settings
 SERVER_API_PARAM = 'server_api'
+CONN_TIMEOUT = 'connectTimeoutMS'
+SOCK_TIMEOUT = 'socketTimeoutMS'
+CONNECT = 'connect'
+MAX_POOL_SIZE = 'maxPoolSize'
+
+# Python Anywhere settings.
+PA_MONGO = os.getenv('PA_MONGO', True)
+PA_SETTINGS = {
+    CONN_TIMEOUT: os.getenv('MONGO_CONN_TIMEOUT', 30000),
+    SOCK_TIMEOUT: os.getenv('MONGO_SOCK_TIMEOUT', None),
+    CONNECT: os.getenv('MONGO_CONNECT', False),
+    MAX_POOL_SIZE: os.getenv('MONGO_MAX_POOL_SIZE', 1),
+}
 
 REMOTE = "0"
 LOCAL = "1"
@@ -37,6 +52,8 @@ def get_server_settings():
     SERVER_API = os.getenv("MONGO_SERVER_API")
     if SERVER_API:
         settings[SERVER_API_PARAM] = ServerApi(SERVER_API)
+    if PA_MONGO:
+        settings.update(PA_SETTINGS)
     return settings
 
 
