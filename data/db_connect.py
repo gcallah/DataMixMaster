@@ -15,13 +15,7 @@ passwd = os.environ.get("MONGO_PASSWD", '')
 cloud_mdb = "mongodb+srv"
 db_params = "retryWrites=true&w=majority"
 db_nm = "userDB"
-SERVER_API = os.getenv("MONGO_SERVER_API")
 SERVER_API_PARAM = 'server_api'
-
-settings = {}
-if SERVER_API:
-    settings[SERVER_API_PARAM] = ServerApi(SERVER_API)
-
 
 REMOTE = "0"
 LOCAL = "1"
@@ -38,6 +32,14 @@ def use_testDB(db_nm):
     return db_nm
 
 
+def get_server_settings():
+    settings = {}
+    SERVER_API = os.getenv("MONGO_SERVER_API")
+    if SERVER_API:
+        settings[SERVER_API_PARAM] = ServerApi(SERVER_API)
+    return settings
+
+
 def connectDB():
     """
     This provides a uniform way to connect to the DB across all uses.
@@ -51,6 +53,7 @@ def connectDB():
         print("Connecting to Mongo locally.")
         client = pm.MongoClient()
     else:
+        settings = get_server_settings()
         print("Connecting to Mongo remotely.")
         # do we need a default DB?
         # some of the below params are just Mongo default:

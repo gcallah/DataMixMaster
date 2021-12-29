@@ -24,6 +24,7 @@ import common.params as prms
 import common.str_utils as su
 
 import data.api_db as adb
+import data.cats as cats
 
 import source.api_common as acmn
 import source.data_set as ds
@@ -61,6 +62,8 @@ LOCAL_HOST = '127.0.0.1'
 ENDPOINT_STR = "Available endpoints"
 SOURCE_DIR = os.getenv('SOURCE_DIR', default=Path(__file__).parent.absolute())
 PROJ_DIR = os.getenv('PROJ_DIR', default='')
+
+USE_MONGO = os.getenv('USE_MONGO', False)
 
 REQ_API_FLDS = [ds.NAME, ds.DESCR, ds.DTYPE, ds.STYPE, ds.OUR_HDRS,
                 ds.API_RESP_HDRS, ds.COLS, ds.DATA]
@@ -329,7 +332,11 @@ class Cats(Resource):
         """
         Returns our API categories as a dictionary.
         """
-        return adb.get_cats()
+        if USE_MONGO:
+            print("Using mongo for Cats get!")
+            return cats.fetch_cats_as_dict()
+        else:
+            return adb.get_cats()
 
 
 CAT = 'cat'
