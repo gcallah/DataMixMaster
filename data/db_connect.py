@@ -49,19 +49,20 @@ def connectDB():
     client global.
     """
     global client
-    if os.environ.get("LOCAL_MONGO", REMOTE) == LOCAL:
-        print("Connecting to Mongo locally.")
-        client = pm.MongoClient()
-    else:
-        settings = get_server_settings()
-        print("Connecting to Mongo remotely.")
-        # do we need a default DB?
-        # some of the below params are just Mongo default:
-        # we don't know what they mean!
-        client = pm.MongoClient(f"{cloud_mdb}://{user_nm}:{passwd}@"
-                                + f"{cloud_svc}/{db_nm}?"
-                                + "retryWrites=true&w=majority",
-                                **settings)
+    if os.environ.get('USE_MONGO', False):
+        if os.environ.get("LOCAL_MONGO", REMOTE) == LOCAL:
+            print("Connecting to Mongo locally.")
+            client = pm.MongoClient()
+        else:
+            settings = get_server_settings()
+            print("Connecting to Mongo remotely.")
+            # do we need a default DB?
+            # some of the below params are just Mongo default:
+            # we don't know what they mean!
+            client = pm.MongoClient(f"{cloud_mdb}://{user_nm}:{passwd}@"
+                                    + f"{cloud_svc}/{db_nm}?"
+                                    + "retryWrites=true&w=majority",
+                                    **settings)
     return client
 
 

@@ -1,6 +1,7 @@
 """
 This is our interface to our categories data.
 """
+import os
 import data.db_connect as dbc
 
 
@@ -9,7 +10,10 @@ CAT_COLLECT = 'categories'
 CAT_CODE = 'cat_code'
 CAT_NM = 'cat_name'
 
-dbc.connectDB()
+USE_MONGO = os.environ.get('USE_MONGO', False)
+
+if USE_MONGO:
+    dbc.connectDB()
 
 
 def fetch_cats():

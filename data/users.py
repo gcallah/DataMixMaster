@@ -17,9 +17,9 @@ USER_COLLECT = 'users'
 EMAIL = 'email'
 PASSWD = 'passwd'
 KEY = 'key'
-TRAVIS = os.environ.get('TRAVIS', False)
+USE_MONGO = os.environ.get('USE_MONGO', False)
 
-if not TRAVIS:
+if USE_MONGO:
     dbc.connectDB()
 
 
