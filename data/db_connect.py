@@ -15,6 +15,13 @@ passwd = os.environ.get("MONGO_PASSWD", '')
 cloud_mdb = "mongodb+srv"
 db_params = "retryWrites=true&w=majority"
 db_nm = "userDB"
+SERVER_API = os.getenv("MONGO_SERVER_API")
+SERVER_API_PARAM = 'server_api'
+
+settings = {}
+if SERVER_API:
+    settings[SERVER_API_PARAM] = ServerApi(SERVER_API)
+
 
 REMOTE = "0"
 LOCAL = "1"
@@ -51,7 +58,7 @@ def connectDB():
         client = pm.MongoClient(f"{cloud_mdb}://{user_nm}:{passwd}@"
                                 + f"{cloud_svc}/{db_nm}?"
                                 + "retryWrites=true&w=majority",
-                                server_api=ServerApi('1'))
+                                **settings)
     return client
 
 
