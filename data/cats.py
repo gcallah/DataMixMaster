@@ -9,6 +9,9 @@ CAT_COLLECT = 'categories'
 CAT_CODE = 'cat_code'
 CAT_NM = 'cat_name'
 
+A_KNOWN_CAT_NM = 'MACRO'
+
+
 if dbc.USE_MONGO:
     dbc.connectDB()
 

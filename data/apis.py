@@ -42,6 +42,4 @@ def fetch_APIs_as_dict():
 
 
 def fetch_APIs_by_cat(cat: str) -> dict:
-    API_list = dbc.select(db_nm, API_COLLECT, {CAT: cat})
-    API_dict = API_list_to_API_dict(API_list)
-    return API_dict
+    return dbc.select(db_nm, API_COLLECT, {CAT: cat})
