@@ -3,6 +3,7 @@ This is our interface to our categories data.
 """
 import data.db_connect as dbc
 
+SUCCESS = 0
 
 db_nm = dbc.get_db_variant(dbc.API_DB)
 CAT_COLLECT = 'categories'
@@ -34,3 +35,15 @@ def fetch_cats_as_dict():
         cat_dict[cat[CAT_CODE]] = cat[CAT_NM]
     print(cat_dict)
     return cat_dict
+
+
+def create_cat(code: str, nm: str):
+    """
+    Creates a new category.
+
+    # TODO: Check if category exists - return error code if it does.
+    """
+    dbc.insert_doc(db_nm, CAT_COLLECT,
+                   {CAT_CODE: code,
+                    CAT_NM: nm})
+    return SUCCESS
