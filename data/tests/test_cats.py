@@ -6,6 +6,18 @@ import pytest
 import data.db_connect as dbc
 import data.cats as cats
 
+TEST_CAT_CODE = 'test_cat'
+TEST_CAT_NM = 'Test Cat'
+
+
+@pytest.fixture(scope='function')
+def cat():
+    """
+    Session fixture. Rolls back all DB changes - even committed ones.
+    """
+    if dbc.USE_MONGO:
+        cats.create_cat(TEST_CAT_CODE, TEST_CAT_NM)
+
 
 def test_fetch_cats(cat):
     if dbc.USE_MONGO:
