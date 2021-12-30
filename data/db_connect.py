@@ -1,0 +1,109 @@
+"""
+This file contains some common MongoDB code.
+"""
+import os
+import json
+import pymongo as pm
+from pymongo.server_api import ServerApi
+import bson.json_util as bsutil
+
+
+# all of these will eventually be put in the env:
+user_nm = os.getenv('MONGO_USER_NM', 'gcallah')
+cloud_svc = os.getenv('MONGO_HOST', 'serverlessinstance0.irvgp.mongodb.net')
+passwd = os.environ.get("MONGO_PASSWD", '')
+cloud_mdb = "mongodb+srv"
+db_params = "retryWrites=true&w=majority"
+db_nm = "userDB"
+
+# parameter names of mongo client settings
+SERVER_API_PARAM = 'server_api'
+CONN_TIMEOUT = 'connectTimeoutMS'
+SOCK_TIMEOUT = 'socketTimeoutMS'
+CONNECT = 'connect'
+MAX_POOL_SIZE = 'maxPoolSize'
+
+# Python Anywhere settings.
+PA_MONGO = os.getenv('PA_MONGO', True)
+PA_SETTINGS = {
+    CONN_TIMEOUT: os.getenv('MONGO_CONN_TIMEOUT', 30000),
+    SOCK_TIMEOUT: os.getenv('MONGO_SOCK_TIMEOUT', None),
+    CONNECT: os.getenv('MONGO_CONNECT', False),
+    MAX_POOL_SIZE: os.getenv('MONGO_MAX_POOL_SIZE', 1),
+}
+
+REMOTE = "0"
+LOCAL = "1"
+
+client = None
+
+
+def use_testDB(db_nm):
+    """
+    Test DB name is always 'test_[PROD_DB]'.
+    """
+    if os.environ.get("TEST_MODE", ''):
+        db_nm = "test_" + db_nm
+    return db_nm
+
+
+def get_server_settings():
+    settings = {}
+    SERVER_API = os.getenv("MONGO_SERVER_API")
+    if SERVER_API:
+        settings[SERVER_API_PARAM] = ServerApi(SERVER_API)
+    if PA_MONGO:
+        settings.update(PA_SETTINGS)
+    return settings
+
+
+def connectDB():
+    """
+    This provides a uniform way to connect to the DB across all uses.
+    Returns a mongo client object... maybe we shouldn't?
+    Also set global client variable.
+    We should probably either return a client OR set a
+    client global.
+    """
+    global client
+    if os.environ.get('USE_MONGO', False):
+        if os.environ.get("LOCAL_MONGO", REMOTE) == LOCAL:
+            print("Connecting to Mongo locally.")
+            client = pm.MongoClient()
+        else:
+            settings = get_server_settings()
+            print("Connecting to Mongo remotely.")
+            # do we need a default DB?
+            # some of the below params are just Mongo default:
+            # we don't know what they mean!
+            client = pm.MongoClient(f"{cloud_mdb}://{user_nm}:{passwd}@"
+                                    + f"{cloud_svc}/{db_nm}?"
+                                    + "retryWrites=true&w=majority",
+                                    **settings)
+    return client
+
+
+def fetch_one(db_nm, collect_nm, filters={}):
+    """
+    Fetch one record that meets filters.
+    """
+    return client[db_nm][collect_nm].find_one(filters)
+
+
+def del_one(db_nm, collect_nm, filters={}):
+    """
+    Fetch one record that meets filters.
+    """
+    return client[db_nm][collect_nm].delete_one(filters)
+
+
+def fetch_all(db_nm, collect_nm):
+    all_docs = []
+    for doc in client[db_nm][collect_nm].find():
+        # print(doc)
+        all_docs.append(json.loads(bsutil.dumps(doc)))
+    return all_docs
+
+
+def insert_doc(db_nm, collect_nm, doc):
+    client[db_nm][collect_nm].insert_one(doc)

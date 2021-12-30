@@ -13,3 +13,4 @@ virtualenvwrapper
 SQLAlchemy
 alembic
 stripe
+pymongo[srv]

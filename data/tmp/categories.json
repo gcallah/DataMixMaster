@@ -1,0 +1,19 @@
+[
+    { "cat_code": "CLIMA", "cat_name": "Climate Data"},
+    { "cat_code": "COMMO", "cat_name": "Commodity Markets"},
+    { "cat_code": "CONSU", "cat_name": "Consumer Data"},
+    { "cat_code": "CURRE", "cat_name": "Currency Markets"},
+    { "cat_code": "DEMOG", "cat_name": "Demographic Data"},
+    { "cat_code": "EQUIT", "cat_name": "Equity Markets"},
+    { "cat_code": "FIXED", "cat_name": "Fixed Income Markets"},
+    { "cat_code": "GOVER", "cat_name": "Governance Data"},
+    { "cat_code": "GROWT", "cat_name": "Economic Growth"},
+    { "cat_code": "HEALT", "cat_name": "Health Data"},
+    { "cat_code": "LABOR", "cat_name": "Labor Market"},
+    { "cat_code": "MACRO", "cat_name": "Macroeconomic Data"},
+    { "cat_code": "MONET", "cat_name": "Monetary Data"},
+    { "cat_code": "PRODU", "cat_name": "Producer Data"},
+    { "cat_code": "REALE", "cat_name": "Real Estate Markets"},
+    { "cat_code": "SOVER", "cat_name": "Sovereign Debt Markets"},
+    { "cat_code": "TRADE", "cat_name": "International Trade"}
+]

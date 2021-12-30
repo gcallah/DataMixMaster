@@ -14,11 +14,38 @@ from user_auth.db import Session
 Base = declarative_base()
 
 
-ID = 'id'
 AMT_CENTS = 'amt_cents'
 PAY_PROV_ID = 'payment_provider_id'
 NAME = 'name'
 DEF_TIER_ID = 0
+
+# User Fields
+ID = 'id'
+FIRST_NM = 'first_name'
+LAST_NM = 'last_name'
+EMAIL = 'email'
+NUM_LOGINS = 'num_logins'
+PASSWORD = 'password'
+ORG = 'org'
+SALT = 'salt'
+KEY = 'key'
+ISSUE_TIME = 'issue_time'
+NUM_LOGINS = 'num_logins'
+PW_RES_TOK = 'pw_reset_tok'
+PW_RES_TOK_ISS_TIME = 'pw_reset_tok_issue_time'
+PW_RES_SALT = 'pw_reset_salt'
+PAY_PROV_SESSION_ID = 'pay_prov_session_id'
+USR_PAY_PROV_ID = 'pay_prov_id'
+TIER_ID = 'tier_id'
+
+PUB_USER_FIELDS = [FIRST_NM, LAST_NM, EMAIL, NUM_LOGINS, USR_PAY_PROV_ID]
+
+ALL_USER_FIELDS = PUB_USER_FIELDS + [
+    ID, PASSWORD, ORG,
+    SALT, KEY, ISSUE_TIME, NUM_LOGINS, PW_RES_TOK,
+    PW_RES_TOK_ISS_TIME, USR_PAY_PROV_ID,
+    PW_RES_SALT, PAY_PROV_SESSION_ID, TIER_ID
+]
 
 
 def get_user_json(email: str) -> dict:
@@ -34,26 +61,37 @@ def get_user_json(email: str) -> dict:
         return _user_row_dict(row)
 
 
-def _user_row_dict(row) -> dict:
+def _user_row_dict(row, all_fields=False) -> dict:
     """
     Returns a dict from a SQLAlechemy result row.
     """
-    return {
-        'first_name': row.User.first_name,
-        'last_name': row.User.last_name,
-        'email': row.User.email,
-        'num_logins': row.User.num_logins,
-        PAY_PROV_ID: row.User.pay_prov_id
-    }
+    if all_fields:
+        return {x: _get_user_attr_json(row.User, x) for x in ALL_USER_FIELDS}
+    else:
+        return {x: _get_user_attr_json(row.User, x) for x in PUB_USER_FIELDS}
 
 
-def get_all_users_json() -> list:
+def _get_user_attr_json(user, attr_nm):
+    """
+    Returns attribute in json-friendly format.
+    """
+    attr = getattr(user, attr_nm)
+    if attr is None:
+        return None
+    if type(attr) in [int, str, float]:
+        return attr
+    return str(attr)
+
+
+def get_all_users_json(all_fields=False) -> list:
     """
     Returns all users as a JSON list.
+
+    If all_fields is True, then return all fields for all users in DB.
     """
     with Session() as session:
         return [
-            _user_row_dict(row)
+            _user_row_dict(row, all_fields)
             for row in list(session.execute(select(User)).fetchall())
         ]
 
