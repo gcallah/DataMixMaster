@@ -17,6 +17,15 @@ if dbc.USE_MONGO:
     dbc.connectDB()
 
 
+def fetch_cat(code: str):
+    """
+    Emails must be unique in our db, so we can fetch a unique
+    record based on just email.
+    """
+    return dbc.fetch_one(db_nm, CAT_COLLECT,
+                         filters={CAT_CODE: code})
+
+
 def fetch_cats():
     """
     Fetch all categories: returns a list.
@@ -47,3 +56,13 @@ def create_cat(code: str, nm: str):
                    {CAT_CODE: code,
                     CAT_NM: nm})
     return SUCCESS
+
+
+def cat_exists(code: str):
+    """
+    Is a category with this code already in the category DB?
+    Returns True is so, else False.
+    """
+    cat = fetch_cat(code)
+    print(f"{cat=}")
+    return cat is not None
