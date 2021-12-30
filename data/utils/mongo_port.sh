@@ -1,8 +1,8 @@
 #!/bin/bash
 
 export db="apiDB"
-export collect="categories"
-export LOCAL_MONGO=0
-export SERVER_API_PARAM=1
+export collect="APIs"
+export LOCAL_MONGO=1
+# export SERVER_API_PARAM=1
 
-python3 utils/mongo_port_list.py $db $collect $KOUKOU_HOME/data/tmp
+python3 utils/mongo_port_list.py $db $collect $KOUKOU_HOME/data

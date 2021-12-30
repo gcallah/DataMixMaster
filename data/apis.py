@@ -1,17 +1,14 @@
 """
 This is our interface to our categories data.
 """
-import os
 import data.db_connect as dbc
 
 
-db_nm = dbc.get_db_variant('apiDB')
+db_nm = dbc.get_db_variant(dbc.API_DB)
 API_COLLECT = 'APIs'
 API_ID = 'API_ID'
 
-USE_MONGO = os.environ.get('USE_MONGO', False)
-
-if USE_MONGO:
+if dbc.USE_MONGO:
     dbc.connectDB()
 
 

@@ -14,7 +14,9 @@ cloud_svc = os.getenv('MONGO_HOST', 'serverlessinstance0.irvgp.mongodb.net')
 passwd = os.environ.get("MONGO_PASSWD", '')
 cloud_mdb = "mongodb+srv"
 db_params = "retryWrites=true&w=majority"
-db_nm = "userDB"
+
+API_DB = "apiDB"
+db_nm = API_DB
 
 # parameter names of mongo client settings
 SERVER_API_PARAM = 'server_api'
@@ -22,6 +24,10 @@ CONN_TIMEOUT = 'connectTimeoutMS'
 SOCK_TIMEOUT = 'socketTimeoutMS'
 CONNECT = 'connect'
 MAX_POOL_SIZE = 'maxPoolSize'
+
+# Are we connecting to Mongo at all?
+# This will go away once we are fully cut over!
+USE_MONGO = os.environ.get('USE_MONGO', False)
 
 # Python Anywhere settings.
 PA_MONGO = os.getenv('PA_MONGO', True)
