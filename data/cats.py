@@ -5,7 +5,7 @@ import os
 import data.db_connect as dbc
 
 
-db_nm = dbc.use_testDB('apiDB')
+db_nm = dbc.get_db_variant('apiDB')
 CAT_COLLECT = 'categories'
 CAT_CODE = 'cat_code'
 CAT_NM = 'cat_name'
