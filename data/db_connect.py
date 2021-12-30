@@ -109,9 +109,15 @@ def del_one(db_nm, collect_nm, filters={}):
 def fetch_all(db_nm, collect_nm):
     all_docs = []
     for doc in client[db_nm][collect_nm].find():
-        # print(doc)
         all_docs.append(json.loads(bsutil.dumps(doc)))
     return all_docs
+
+
+def select(db_nm, collect_nm, filters={}):
+    selected_docs = []
+    for doc in client[db_nm][collect_nm].find(filters):
+        selected_docs.append(json.loads(bsutil.dumps(doc)))
+    return selected_docs
 
 
 def insert_doc(db_nm, collect_nm, doc):

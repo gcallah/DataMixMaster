@@ -1,10 +1,6 @@
 """
-This module tests our code for managing users.
+This module tests our code for managing API categories.
 """
-
-import os
-import random
-
 import data.db_connect as dbc
 import data.cats as cats
 
