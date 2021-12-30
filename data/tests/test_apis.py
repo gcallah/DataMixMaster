@@ -1,11 +1,16 @@
 """
 This file tests our API database code.
 """
+import pytest
+
 import data.db_connect as dbc
 import data.apis as apis
 from data.cats import A_KNOWN_CAT_NM, CAT_NM
 
 
+@pytest.mark.skip(
+    "Skipping until we develop a fixture to insert test data."
+)
 def test_fetch_APIs():
     """
     We assume the API db must have at least one API!
@@ -16,6 +21,9 @@ def test_fetch_APIs():
         assert(len(api_list) > 0)
 
 
+@pytest.mark.skip(
+    "Skipping until we develop a fixture to insert test data."
+)
 def test_fetch_APIs_as_dict():
     """
     We assume the API db must have at least one API!
@@ -26,6 +34,9 @@ def test_fetch_APIs_as_dict():
         assert(len(api_dict) > 0)
 
 
+@pytest.mark.skip(
+    "Skipping until we develop a fixture to insert test data."
+)
 def test_fetch_APIs_by_cat():
     """
     We will use a known API cat here.
