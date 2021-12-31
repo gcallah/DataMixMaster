@@ -53,10 +53,7 @@ def test_fetch_APIs(api):
         assert(len(api_list) > 0)
 
 
-@pytest.mark.skip(
-    "Skipping until we develop a fixture to insert test data."
-)
-def test_fetch_APIs_as_dict():
+def test_fetch_APIs_as_dict(api):
     """
     We assume the API db must have at least one API!
     """
