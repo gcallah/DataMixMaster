@@ -19,7 +19,7 @@ def cat():
     if dbc.USE_MONGO:
         cats.create_cat(TEST_CAT_CODE, TEST_CAT_NM)
         yield
-        # TODO: Delete cat.
+        cats.del_cat(TEST_CAT_CODE)
 
 
 def test_fetch_cats(cat):

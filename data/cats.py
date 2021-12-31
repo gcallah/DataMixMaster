@@ -5,6 +5,7 @@ import data.db_connect as dbc
 
 SUCCESS = 0
 CAT_EXISTS = -1
+CAT_DOESNT_EXIST = -2
 
 db_nm = dbc.get_db_variant(dbc.API_DB)
 CAT_COLLECT = 'categories'
@@ -60,6 +61,21 @@ def create_cat(code: str, nm: str):
         dbc.insert_doc(db_nm, CAT_COLLECT,
                        {CAT_CODE: code,
                         CAT_NM: nm})
+        return SUCCESS
+
+
+def del_cat(code: str):
+    """
+    Deletes a category.
+    If the category code doesn't exist,
+        return CAT_DOESNT_EXIST.
+    Otherwise, return SUCCESS
+    """
+    if not cat_exists(code):
+        return CAT_DOESNT_EXIST
+    else:
+        dbc.del_one(db_nm, CAT_COLLECT,
+                    {CAT_CODE: code})
         return SUCCESS
 
 
