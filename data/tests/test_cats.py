@@ -28,10 +28,7 @@ def test_fetch_cats(cat):
         assert(isinstance(categories, list))
         assert(len(categories) > 0)
 
-@pytest.mark.skip(
-    "Skipping until we develop a fixture to insert test data."
-)
-def test_fetch_cats_as_dict():
+def test_fetch_cats_as_dict(cat):
     if dbc.USE_MONGO:
         categories = cats.fetch_cats_as_dict()
         assert(isinstance(categories, dict))
