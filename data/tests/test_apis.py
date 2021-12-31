@@ -8,10 +8,21 @@ import data.apis as apis
 from data.cats import A_KNOWN_CAT_NM, CAT_NM
 
 
-@pytest.mark.skip(
-    "Skipping until we develop a fixture to insert test data."
-)
-def test_fetch_APIs():
+TEST_API_ID = '-1'
+
+
+@pytest.fixture(scope='function')
+def api():
+    """
+    Creates an API for the tests. Deletes it after the test is finished.
+    """
+    if dbc.USE_MONGO:
+        apis.create_API(TEST_API_ID)
+        yield
+        # apis.del_api()
+
+
+def test_fetch_APIs(api):
     """
     We assume the API db must have at least one API!
     """

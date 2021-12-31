@@ -3,6 +3,8 @@ This is our interface to our categories data.
 """
 import data.db_connect as dbc
 
+SUCCESS = 0
+
 db_nm = dbc.get_db_variant(dbc.API_DB)
 API_COLLECT = 'APIs'
 API_ID = 'API_ID'
@@ -43,3 +45,21 @@ def fetch_APIs_as_dict():
 
 def fetch_APIs_by_cat(cat: str) -> dict:
     return dbc.select(db_nm, API_COLLECT, {CAT: cat})
+
+
+def create_API(api_id: str, **kwargs):
+    """
+    Creates a new API.
+
+    If an API already has the given code, return API_EXISTS.
+    Otherwise, return SUCCESS
+    """
+    # TODO: code the following API-exists check.
+    # if API_exists(code):
+    #     return API_EXISTS
+    # else:
+    doc = {API_ID: api_id}
+    doc.update(kwargs)
+    dbc.insert_doc(db_nm, API_COLLECT,
+                   doc)
+    return SUCCESS

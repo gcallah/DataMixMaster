@@ -28,6 +28,7 @@ def test_fetch_cats(cat):
         assert(isinstance(categories, list))
         assert(len(categories) > 0)
 
+
 def test_fetch_cats_as_dict(cat):
     if dbc.USE_MONGO:
         categories = cats.fetch_cats_as_dict()
