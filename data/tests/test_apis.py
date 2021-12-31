@@ -20,16 +20,27 @@ def api():
     if dbc.USE_MONGO:
         apis.create_API(TEST_API_ID)
         yield
-        # apis.del_api()
+        apis.del_API(TEST_API_ID)
 
 
 def test_API_exists(api):
     """
-    Test whether we can tell that a category exists or not.
+    Test whether we can tell that an API exists or not.
     """
     if dbc.USE_MONGO:
         assert apis.API_exists(TEST_API_ID)
         assert not apis.API_exists(GARBAGE_API_ID)
+
+
+def test_del_API():
+    """
+    Test whether we may delete an API.
+    """
+    if dbc.USE_MONGO:
+        apis.create_API(TEST_API_ID)
+        assert apis.API_exists(TEST_API_ID)
+        apis.del_API(TEST_API_ID)
+        assert not apis.API_exists(TEST_API_ID)
 
 
 def test_fetch_APIs(api):

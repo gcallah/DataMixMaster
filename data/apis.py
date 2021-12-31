@@ -5,6 +5,7 @@ import data.db_connect as dbc
 
 SUCCESS = 0
 API_EXISTS = -1
+API_DOESNT_EXIST = -2
 
 db_nm = dbc.get_db_variant(dbc.API_DB)
 API_COLLECT = 'APIs'
@@ -81,3 +82,18 @@ def API_exists(api_id: str):
     API = fetch_API(api_id)
     print(f"{API=}")
     return API is not None
+
+
+def del_API(api_id: str):
+    """
+    Deletes an API.
+    If the api id doesn't exist,
+        return API_DOESNT_EXIST.
+    Otherwise, return SUCCESS
+    """
+    if not API_exists(api_id):
+        return API_DOESNT_EXIST
+    else:
+        dbc.del_one(db_nm, API_COLLECT,
+                    {API_ID: api_id})
+        return SUCCESS
