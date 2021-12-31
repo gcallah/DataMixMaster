@@ -4,6 +4,7 @@ This is our interface to our categories data.
 import data.db_connect as dbc
 
 SUCCESS = 0
+CAT_EXISTS = -1
 
 db_nm = dbc.get_db_variant(dbc.API_DB)
 CAT_COLLECT = 'categories'
@@ -19,8 +20,8 @@ if dbc.USE_MONGO:
 
 def fetch_cat(code: str):
     """
-    Emails must be unique in our db, so we can fetch a unique
-    record based on just email.
+    Category codes must be unique in our db, so we can fetch a unique
+    record based on just the code.
     """
     return dbc.fetch_one(db_nm, CAT_COLLECT,
                          filters={CAT_CODE: code})
@@ -50,12 +51,16 @@ def create_cat(code: str, nm: str):
     """
     Creates a new category.
 
-    # TODO: Check if category exists - return error code if it does.
+    If a category already has the given code, return CAT_EXISTS.
+    Otherwise, return SUCCESS
     """
-    dbc.insert_doc(db_nm, CAT_COLLECT,
-                   {CAT_CODE: code,
-                    CAT_NM: nm})
-    return SUCCESS
+    if cat_exists(code):
+        return CAT_EXISTS
+    else:
+        dbc.insert_doc(db_nm, CAT_COLLECT,
+                       {CAT_CODE: code,
+                        CAT_NM: nm})
+        return SUCCESS
 
 
 def cat_exists(code: str):
