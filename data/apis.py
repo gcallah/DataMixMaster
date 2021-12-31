@@ -4,6 +4,7 @@ This is our interface to our categories data.
 import data.db_connect as dbc
 
 SUCCESS = 0
+API_EXISTS = -1
 
 db_nm = dbc.get_db_variant(dbc.API_DB)
 API_COLLECT = 'APIs'
@@ -32,6 +33,14 @@ def fetch_APIs():
     return dbc.fetch_all(db_nm, API_COLLECT)
 
 
+def fetch_API(api_id: str):
+    """
+    Fetch one API by id.
+    """
+    return dbc.fetch_one(db_nm, API_COLLECT,
+                         filters={API_ID: api_id})
+
+
 def fetch_APIs_as_dict():
     """
     For backwards compatibility, we provide a way to
@@ -54,12 +63,21 @@ def create_API(api_id: str, **kwargs):
     If an API already has the given code, return API_EXISTS.
     Otherwise, return SUCCESS
     """
-    # TODO: code the following API-exists check.
-    # if API_exists(code):
-    #     return API_EXISTS
-    # else:
-    doc = {API_ID: api_id}
-    doc.update(kwargs)
-    dbc.insert_doc(db_nm, API_COLLECT,
-                   doc)
+    if API_exists(api_id):
+        return API_EXISTS
+    else:
+        doc = {API_ID: api_id}
+        doc.update(kwargs)
+        dbc.insert_doc(db_nm, API_COLLECT,
+                       doc)
     return SUCCESS
+
+
+def API_exists(api_id: str):
+    """
+    Is an API with this id already in the DB?
+    Returns True is so, else False.
+    """
+    API = fetch_API(api_id)
+    print(f"{API=}")
+    return API is not None

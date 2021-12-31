@@ -9,6 +9,7 @@ from data.cats import A_KNOWN_CAT_NM, CAT_NM
 
 
 TEST_API_ID = '-1'
+GARBAGE_API_ID = 'an api id we would never use'
 
 
 @pytest.fixture(scope='function')
@@ -20,6 +21,15 @@ def api():
         apis.create_API(TEST_API_ID)
         yield
         # apis.del_api()
+
+
+def test_API_exists(api):
+    """
+    Test whether we can tell that a category exists or not.
+    """
+    if dbc.USE_MONGO:
+        assert apis.API_exists(TEST_API_ID)
+        assert not apis.API_exists(GARBAGE_API_ID)
 
 
 def test_fetch_APIs(api):
