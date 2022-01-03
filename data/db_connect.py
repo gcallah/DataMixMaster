@@ -122,3 +122,7 @@ def select(db_nm, collect_nm, filters={}):
 
 def insert_doc(db_nm, collect_nm, doc):
     client[db_nm][collect_nm].insert_one(doc)
+
+
+def update_all_docs(db_nm, collect_nm, new_fld):
+    pass
