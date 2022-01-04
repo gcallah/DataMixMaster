@@ -7,10 +7,9 @@ from apis import API_COLLECT
 
 
 client = dbc.connectDB()
-print(client)
 
-db_nm = get_db_variant(dbc.API_DB)
+db_nm = dbc.get_db_variant(dbc.API_DB)
 
-                'KouKou': 1, 'SFA': 1, 'Africa': 1}
-
-
+dbc.add_fld_to_all(db_nm, API_COLLECT,
+                   'APIsubset',
+                   {'KouKou': 1, 'SFA': 1, 'Africa': 1})
