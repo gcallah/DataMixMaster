@@ -124,5 +124,8 @@ def insert_doc(db_nm, collect_nm, doc):
     client[db_nm][collect_nm].insert_one(doc)
 
 
-def update_all_docs(db_nm, collect_nm, new_fld):
-    pass
+def add_fld_to_all(db_nm, collect_nm, new_fld, value):
+    collect = client[db_nm][collect_nm]
+    return collect.update_many({},
+                               {'$set': {new_fld: value}},
+                               upsert=False)

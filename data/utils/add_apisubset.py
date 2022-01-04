@@ -11,5 +11,6 @@ print(client)
 
 db_nm = get_db_variant(dbc.API_DB)
 
+                'KouKou': 1, 'SFA': 1, 'Africa': 1}
 
 
