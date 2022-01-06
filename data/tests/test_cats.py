@@ -16,30 +16,26 @@ def cat():
     """
     Category fixture. Creates a category, then deletes it after test runs.
     """
-    if dbc.USE_MONGO:
-        cats.create_cat(TEST_CAT_CODE, TEST_CAT_NM)
-        yield
-        cats.del_cat(TEST_CAT_CODE)
+    cats.create_cat(TEST_CAT_CODE, TEST_CAT_NM)
+    yield
+    cats.del_cat(TEST_CAT_CODE)
 
 
 def test_fetch_cats(cat):
-    if dbc.USE_MONGO:
-        categories = cats.fetch_cats()
-        assert(isinstance(categories, list))
-        assert(len(categories) > 0)
+    categories = cats.fetch_cats()
+    assert(isinstance(categories, list))
+    assert(len(categories) > 0)
 
 
 def test_fetch_cats_as_dict(cat):
-    if dbc.USE_MONGO:
-        categories = cats.fetch_cats_as_dict()
-        assert(isinstance(categories, dict))
-        assert(len(categories) > 0)
+    categories = cats.fetch_cats_as_dict()
+    assert(isinstance(categories, dict))
+    assert(len(categories) > 0)
 
 
 def test_cat_exists(cat):
     """
     Test whether we can tell that a category exists or not.
     """
-    if dbc.USE_MONGO:
-        assert cats.cat_exists(TEST_CAT_CODE)
-        assert not cats.cat_exists(GARBAGE_CAT_CODE)
+    assert cats.cat_exists(TEST_CAT_CODE)
+    assert not cats.cat_exists(GARBAGE_CAT_CODE)
