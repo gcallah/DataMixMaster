@@ -118,6 +118,29 @@ def select(db_nm, collect_nm, filters={}):
     return selected_docs
 
 
+def rename(db_nm: str, collect_nm: str, nm_map: dict):
+    """
+    Renames specified fields on all documents in a collection.
+
+    Parameters
+    ----------
+    db_nm: str
+        The database name.
+    collect_nm: str
+        The name of the database collection.
+    nm_map: dict
+        A dictionary. The keys are the current field names. Each key maps
+        to the desired field name:
+        {
+            "old_nm1": "new_nm1",
+            "old_nm2": "new_nm2",
+        }
+    """
+    collect = client[db_nm][collect_nm]
+    return collect.update_many({},
+                               {'$rename': nm_map})
+
+
 def insert_doc(db_nm, collect_nm, doc):
     client[db_nm][collect_nm].insert_one(doc)
 

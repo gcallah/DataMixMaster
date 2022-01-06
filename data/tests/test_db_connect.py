@@ -99,3 +99,13 @@ def test_add_fld_to_all(some_docs):
     for i in range(RECS_TO_TEST):
         rec = dbc.fetch_one(TEST_DB, TEST_COLLECT)
         assert rec[NEW_FLD] == NEW_VAL
+
+
+def test_rename_fld(some_docs):
+    """
+    Test renaming a field.
+    """
+    dbc.rename(TEST_DB, TEST_COLLECT, {DEF_FLD: NEW_FLD})
+    for i in range(RECS_TO_TEST):
+        rec = dbc.fetch_one(TEST_DB, TEST_COLLECT)
+        assert rec[NEW_FLD]
