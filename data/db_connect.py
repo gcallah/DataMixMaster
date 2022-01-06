@@ -99,7 +99,7 @@ def fetch_one(db_nm, collect_nm, filters={}):
 
 def del_one(db_nm, collect_nm, filters={}):
     """
-    Fetch one record that meets filters.
+    Delete one record that meets filters.
     """
     return client[db_nm][collect_nm].delete_one(filters)
 

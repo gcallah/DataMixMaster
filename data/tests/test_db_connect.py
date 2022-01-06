@@ -14,12 +14,23 @@ NEW_FLD = 'fld1'
 NEW_VAL = 'flooby!'
 
 
-def test_add_fld_to_all():
+@pytest.fixture(scope='function')
+def some_docs():
     """
-    Update all records with some new field.
+    General mongo test fixture.
+    Creates a bunch o' docs, then deletes them after test runs.
     """
     for i in range(RECS_TO_TEST):
         dbc.insert_doc(TEST_DB, TEST_COLLECT, {'fld0': f'val{i}'})
+    yield
+    for i in range(RECS_TO_TEST):
+        dbc.del_one(TEST_DB, TEST_COLLECT, filters={'fld0': f'val{i}'})
+
+
+def test_add_fld_to_all(some_docs):
+    """
+    Update all records with some new field.
+    """
     dbc.add_fld_to_all(TEST_DB, TEST_COLLECT, NEW_FLD, NEW_VAL)
     for i in range(RECS_TO_TEST):
         rec = dbc.fetch_one(TEST_DB, TEST_COLLECT)
