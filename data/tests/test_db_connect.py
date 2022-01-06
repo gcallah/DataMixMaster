@@ -44,29 +44,51 @@ def a_doc():
 
 
 def test_fetch_one_no_filter(a_doc):
+    """
+    Tests that a fetch with no filter retieves the rec we inserted
+    in the fixture.
+    """
     rec = dbc.fetch_one(TEST_DB, TEST_COLLECT, filters={})
     assert rec is not None
 
 
 def test_fetch_one_bad_filter(a_doc):
+    """
+    Tests that a fetch with a bad filter fails.
+    """
     rec = dbc.fetch_one(TEST_DB, TEST_COLLECT, filters={DEF_FLD: BAD_VAL})
     assert rec is None
 
 
 def test_fetch_one_good_filter(a_doc):
+    """
+    Tests that a fetch with a good filter works.
+    """
     rec = dbc.fetch_one(TEST_DB, TEST_COLLECT, filters={DEF_FLD: DEF_VAL})
     assert rec is not None
 
 
-def test_del_one(a_doc):
+def test_del_one_that_exists(a_doc):
+    """
+    Make sure deleting a doc that exists deletes 1 record.
+    """
     result = dbc.del_one(TEST_DB, TEST_COLLECT,
                          filters={DEF_FLD: DEF_VAL})
     assert result.deleted_count == 1
 
 
+def test_del_one_that_dont_exist(a_doc):
+    """
+    Make sure deleting a doc that doesn't exist deletes 0 records.
+    """
+    result = dbc.del_one(TEST_DB, TEST_COLLECT,
+                         filters={DEF_FLD: BAD_VAL})
+    assert result.deleted_count == 0
+
+
 def test_add_fld_to_all(some_docs):
     """
-    Update all records with some new field.
+    Testing updating all records with some new field.
     """
     dbc.add_fld_to_all(TEST_DB, TEST_COLLECT, NEW_FLD, NEW_VAL)
     for i in range(RECS_TO_TEST):
