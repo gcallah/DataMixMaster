@@ -25,7 +25,9 @@ SOCK_TIMEOUT = 'socketTimeoutMS'
 CONNECT = 'connect'
 MAX_POOL_SIZE = 'maxPoolSize'
 
-# Python Anywhere settings.
+# Recommended Python Anywhere settings.
+# We will use them eveywhere for now, until we determine some
+# other site needs different settings.
 PA_MONGO = os.getenv('PA_MONGO', True)
 PA_SETTINGS = {
     CONN_TIMEOUT: os.getenv('MONGO_CONN_TIMEOUT', 30000),

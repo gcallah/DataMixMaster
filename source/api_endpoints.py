@@ -63,7 +63,7 @@ ENDPOINT_STR = "Available endpoints"
 SOURCE_DIR = os.getenv('SOURCE_DIR', default=Path(__file__).parent.absolute())
 PROJ_DIR = os.getenv('PROJ_DIR', default='')
 
-USE_MONGO = os.getenv('USE_MONGO', False)
+USE_MONGO = os.getenv('USE_MONGO', True)
 
 REQ_API_FLDS = [ds.NAME, ds.DESCR, ds.DTYPE, ds.STYPE, ds.OUR_HDRS,
                 ds.API_RESP_HDRS, ds.COLS, ds.DATA]
@@ -332,11 +332,8 @@ class Cats(Resource):
         """
         Returns our API categories as a dictionary.
         """
-        if USE_MONGO:
-            print("Using mongo for Cats get!")
-            return cats.fetch_cats_as_dict()
-        else:
-            return adb.get_cats()
+        print("Using mongo for Cats get!")
+        return cats.fetch_cats_as_dict()
 
 
 CAT = 'cat'
