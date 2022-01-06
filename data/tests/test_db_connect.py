@@ -10,8 +10,13 @@ TEST_COLLECT = 'test_collect'
 
 RECS_TO_TEST = 10  # 10 is arbitrary!
 
+DEF_FLD = 'fld0'
+DEF_VAL = 'def_val'
+
 NEW_FLD = 'fld1'
 NEW_VAL = 'flooby!'
+
+BAD_VAL = "Scooby-dooby-doo!"
 
 
 @pytest.fixture(scope='function')
@@ -21,10 +26,36 @@ def some_docs():
     Creates a bunch o' docs, then deletes them after test runs.
     """
     for i in range(RECS_TO_TEST):
-        dbc.insert_doc(TEST_DB, TEST_COLLECT, {'fld0': f'val{i}'})
+        dbc.insert_doc(TEST_DB, TEST_COLLECT, {DEF_FLD: f'val{i}'})
     yield
     for i in range(RECS_TO_TEST):
-        dbc.del_one(TEST_DB, TEST_COLLECT, filters={'fld0': f'val{i}'})
+        dbc.del_one(TEST_DB, TEST_COLLECT, filters={DEF_FLD: f'val{i}'})
+
+
+@pytest.fixture(scope='function')
+def a_doc():
+    """
+    General mongo test fixture.
+    Creates one doc, then deletes it after test runs.
+    """
+    dbc.insert_doc(TEST_DB, TEST_COLLECT, {DEF_FLD: DEF_VAL})
+    yield
+    dbc.del_one(TEST_DB, TEST_COLLECT, filters={DEF_FLD: DEF_VAL})
+
+
+def test_fetch_one_no_filter(a_doc):
+    rec = dbc.fetch_one(TEST_DB, TEST_COLLECT, filters={})
+    assert rec is not None
+
+
+def test_fetch_one_bad_filter(a_doc):
+    rec = dbc.fetch_one(TEST_DB, TEST_COLLECT, filters={DEF_FLD: BAD_VAL})
+    assert rec is None
+
+
+def test_fetch_one_good_filter(a_doc):
+    rec = dbc.fetch_one(TEST_DB, TEST_COLLECT, filters={DEF_FLD: DEF_VAL})
+    assert rec is not None
 
 
 def test_add_fld_to_all(some_docs):
