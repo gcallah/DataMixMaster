@@ -25,35 +25,31 @@ def gen_new_user_email():
 
 
 def test_get_user_key():
-    if dbc.USE_MONGO:
-        new_email = gen_new_user_email()
-        assert(usr.get_user_key(new_email, VALID_PASSWD) is None)
-        # usr.create_user(new_email, VALID_PASSWD)
+    new_email = gen_new_user_email()
+    assert(usr.get_user_key(new_email, VALID_PASSWD) is None)
+    # usr.create_user(new_email, VALID_PASSWD)
 
 
 def test_are_creds_ok():
-    if dbc.USE_MONGO:
-        new_email = gen_new_user_email()
-        assert(usr.are_creds_ok(new_email, VALID_PASSWD) == False)
-        usr.create_user(new_email, VALID_PASSWD)
-        assert(usr.are_creds_ok(new_email, VALID_PASSWD))
-        assert(usr.are_creds_ok(new_email, CRAP_PASSWD) == False)
+    new_email = gen_new_user_email()
+    assert(usr.are_creds_ok(new_email, VALID_PASSWD) == False)
+    usr.create_user(new_email, VALID_PASSWD)
+    assert(usr.are_creds_ok(new_email, VALID_PASSWD))
+    assert(usr.are_creds_ok(new_email, CRAP_PASSWD) == False)
 
 
 def test_user_exists():
-    if dbc.USE_MONGO:
-        usr.create_user(KNOWN_TEST_USER, VALID_PASSWD)
-        assert(usr.user_exists(KNOWN_TEST_USER))
-        assert(usr.user_exists(GARBAGE_TEST_USER) == False)
-        usr.del_user(KNOWN_TEST_USER, VALID_PASSWD)
+    usr.create_user(KNOWN_TEST_USER, VALID_PASSWD)
+    assert(usr.user_exists(KNOWN_TEST_USER))
+    assert(usr.user_exists(GARBAGE_TEST_USER) == False)
+    usr.del_user(KNOWN_TEST_USER, VALID_PASSWD)
 
 
 def test_create_user():
-    if dbc.USE_MONGO:
-        usr.create_user(KNOWN_TEST_USER, VALID_PASSWD)
-        assert(usr.create_user(KNOWN_TEST_USER, VALID_PASSWD)
-               == usr.EMAIL_EXISTS)
-        assert(usr.create_user(gen_new_user_email(),
-                               VALID_PASSWD)
-                               == usr.SUCCESS)
-        usr.del_user(KNOWN_TEST_USER, VALID_PASSWD)
+    usr.create_user(KNOWN_TEST_USER, VALID_PASSWD)
+    assert(usr.create_user(KNOWN_TEST_USER, VALID_PASSWD)
+           == usr.EMAIL_EXISTS)
+    assert(usr.create_user(gen_new_user_email(),
+                           VALID_PASSWD)
+                           == usr.SUCCESS)
+    usr.del_user(KNOWN_TEST_USER, VALID_PASSWD)

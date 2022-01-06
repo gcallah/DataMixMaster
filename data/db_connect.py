@@ -25,10 +25,6 @@ SOCK_TIMEOUT = 'socketTimeoutMS'
 CONNECT = 'connect'
 MAX_POOL_SIZE = 'maxPoolSize'
 
-# Are we connecting to Mongo at all?
-# This will go away once we are fully cut over!
-USE_MONGO = os.environ.get('USE_MONGO', False)
-
 # Python Anywhere settings.
 PA_MONGO = os.getenv('PA_MONGO', True)
 PA_SETTINGS = {

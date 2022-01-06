@@ -12,8 +12,9 @@ API_COLLECT = 'APIs'
 API_ID = 'API_ID'
 CAT = 'cat'
 
-if dbc.USE_MONGO:
-    dbc.connectDB()
+
+# In the future, maybe we handle this differently.
+dbc.connectDB()
 
 
 def API_list_to_API_dict(API_list):

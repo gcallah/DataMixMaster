@@ -15,8 +15,8 @@ CAT_NM = 'cat_name'
 A_KNOWN_CAT_NM = 'MACRO'
 
 
-if dbc.USE_MONGO:
-    dbc.connectDB()
+# In the future, maybe we handle this differently.
+dbc.connectDB()
 
 
 def fetch_cat(code: str):
