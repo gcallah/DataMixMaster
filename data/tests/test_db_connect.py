@@ -58,6 +58,12 @@ def test_fetch_one_good_filter(a_doc):
     assert rec is not None
 
 
+def test_del_one(a_doc):
+    result = dbc.del_one(TEST_DB, TEST_COLLECT,
+                         filters={DEF_FLD: DEF_VAL})
+    assert result.deleted_count == 1
+
+
 def test_add_fld_to_all(some_docs):
     """
     Update all records with some new field.
