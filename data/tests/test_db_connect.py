@@ -43,6 +43,11 @@ def a_doc():
     dbc.del_one(TEST_DB, TEST_COLLECT, filters={DEF_FLD: DEF_VAL})
 
 
+def test_select(a_doc):
+    dbc.select(TEST_DB, TEST_COLLECT, filters={})
+    assert True
+
+
 def test_fetch_one_no_filter(a_doc):
     """
     Tests that a fetch with no filter retieves the rec we inserted
