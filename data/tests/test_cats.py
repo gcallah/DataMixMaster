@@ -3,7 +3,6 @@ This module tests our code for managing API categories.
 """
 import pytest
 
-import data.db_connect as dbc
 import data.cats as cats
 
 TEST_CAT_CODE = 'test_cat'
