@@ -1,6 +1,7 @@
 """
 This module tests our code for managing API categories.
 """
+import random
 import pytest
 
 import data.db_connect as dbc
@@ -17,6 +18,15 @@ NEW_FLD = 'fld1'
 NEW_VAL = 'flooby!'
 
 BAD_VAL = "Scooby-dooby-doo!"
+
+BIG_INT = 10**20
+
+
+def rand_fld_val():
+    """
+    Return this as a str due to Mongo int limits.
+    """
+    return str(random.randint(0, BIG_INT))
 
 
 @pytest.fixture(scope='function')
@@ -55,9 +65,24 @@ def test_get_db_variant():
 def test_select_no_filter(some_docs):
     """
     This should return all records in a collection.
+    We test with >= since someone may have left other docs
+    in our test_db.
     """
     recs = dbc.select(TEST_DB, TEST_COLLECT, filters={})
     assert len(recs) >= RECS_TO_TEST
+
+
+def test_select_w_filter(some_docs):
+    """
+    This should return all records in a collection.
+    This record should be unique except for a 1 in BIG_INT
+    chance. Enough for our lifetimes.
+    """
+    unique_val = rand_fld_val()
+    dbc.insert_doc(TEST_DB, TEST_COLLECT, {DEF_FLD: unique_val})
+    recs = dbc.select(TEST_DB, TEST_COLLECT, filters={DEF_FLD: unique_val})
+    dbc.del_one(TEST_DB, TEST_COLLECT, filters={DEF_FLD: unique_val})
+    assert len(recs) == 1
 
 
 def test_fetch_one_no_filter(a_doc):
