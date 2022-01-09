@@ -43,6 +43,15 @@ def a_doc():
     dbc.del_one(TEST_DB, TEST_COLLECT, filters={DEF_FLD: DEF_VAL})
 
 
+def test_get_db_variant():
+    """
+    Test we get the proper DB name: since we are
+    running tests, TEST_MODE should be true!
+    """
+    db_var = dbc.get_db_variant(dbc.API_DB)
+    assert db_var == dbc.TEST_PREFIX + dbc.API_DB
+
+
 def test_select(a_doc):
     dbc.select(TEST_DB, TEST_COLLECT, filters={})
     assert True

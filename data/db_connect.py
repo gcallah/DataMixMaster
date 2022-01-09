@@ -18,6 +18,8 @@ db_params = "retryWrites=true&w=majority"
 API_DB = "apiDB"
 db_nm = API_DB
 
+TEST_PREFIX = 'test_'
+
 # parameter names of mongo client settings
 SERVER_API_PARAM = 'server_api'
 CONN_TIMEOUT = 'connectTimeoutMS'
@@ -46,10 +48,10 @@ client = None
 
 def get_db_variant(db_nm):
     """
-    Test DB name is always 'test_[PROD_DB]'.
+    Test DB name is always TEST_PREFIX + DB
     """
     if os.environ.get("TEST_MODE", ''):
-        db_nm = "test_" + db_nm
+        db_nm = TEST_PREFIX + db_nm
     return db_nm
 
 
