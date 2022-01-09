@@ -52,9 +52,12 @@ def test_get_db_variant():
     assert db_var == dbc.TEST_PREFIX + dbc.API_DB
 
 
-def test_select(a_doc):
-    dbc.select(TEST_DB, TEST_COLLECT, filters={})
-    assert True
+def test_select_no_filter(some_docs):
+    """
+    This should return all records in a collection.
+    """
+    recs = dbc.select(TEST_DB, TEST_COLLECT, filters={})
+    assert len(recs) >= RECS_TO_TEST
 
 
 def test_fetch_one_no_filter(a_doc):
