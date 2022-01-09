@@ -53,6 +53,14 @@ def a_doc():
     dbc.del_one(TEST_DB, TEST_COLLECT, filters={DEF_FLD: DEF_VAL})
 
 
+def test_connectDB():
+    """
+    We should be able to connect to our DB!
+    """
+    connection = dbc.connectDB()
+    assert connection is not None
+
+
 def test_get_db_variant():
     """
     Test we get the proper DB name: since we are
