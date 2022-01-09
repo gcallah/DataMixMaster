@@ -154,3 +154,14 @@ def test_rename_fld(some_docs):
     for i in range(RECS_TO_TEST):
         rec = dbc.fetch_one(TEST_DB, TEST_COLLECT)
         assert rec[NEW_FLD]
+
+
+def test_insert_doc():
+    """
+    There should not be more than one of these after insert,
+    but let's test just that there is at least one.
+    """
+    unique_val = rand_fld_val()
+    dbc.insert_doc(TEST_DB, TEST_COLLECT, {DEF_FLD: unique_val})
+    recs = dbc.select(TEST_DB, TEST_COLLECT, filters={DEF_FLD: unique_val})
+    assert len(recs) >= 1
