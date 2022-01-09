@@ -1927,10 +1927,17 @@
             "file_type": "json",
             "series_id": "A822RL1Q225SBEA"
         },
-        "drop_cols": [
-            "realtime_start",
-            "realtime_end"
-        ]
+        "cols": {
+            "value": {
+                "rename": "Real Gov Consumption Expenditures & Gross Investment (% Change)"
+            },
+            "realtime_start": {
+                "drop": true
+            },
+            "realtime_end": {
+                "drop": true
+            }
+        }
     },
     "76": {
         "active": true,
@@ -1953,10 +1960,17 @@
             "file_type": "json",
             "series_id": "A823RL1Q225SBEA"
         },
-        "drop_cols": [
-            "realtime_start",
-            "realtime_end"
-        ]
+        "cols": {
+            "value": {
+                "rename": "Real Gov Consumption Expenditures & Gross Investment: Federal (% Change)"
+            },
+            "realtime_start": {
+                "drop": true
+            },
+            "realtime_end": {
+                "drop": true
+            }
+        }
     },
     "77": {
         "active": true,
@@ -1979,10 +1993,17 @@
             "file_type": "json",
             "series_id": "A824RL1Q225SBEA"
         },
-        "drop_cols": [
-            "realtime_start",
-            "realtime_end"
-        ]
+        "cols": {
+            "value": {
+                "rename": "Real Gov Consumption Expenditures & Gross Investment: Federal: National Defense (% Change)"
+            },
+            "realtime_start": {
+                "drop": true
+            },
+            "realtime_end": {
+                "drop": true
+            }
+        }
     },
     "78": {
         "active": true,
