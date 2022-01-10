@@ -1244,8 +1244,7 @@
         },
         "cols": {
             "value": {
-                "rename": "PPI: All Commodities",
-                "domain_type": "total"
+                "rename": "PPI: All Commodities"
             },
             "realtime_start": {
                 "drop": true
@@ -1278,8 +1277,7 @@
         },
         "cols": {
             "value": {
-                "rename": "Industrial Production: Total Index",
-                "domain_type": "total"
+                "rename": "Industrial Production: Total Index"
             },
             "realtime_start": {
                 "drop": true
