@@ -1511,10 +1511,17 @@
             "file_type": "json",
             "series_id": "DDURRL1Q225SBEA"
         },
-        "drop_cols": [
-            "realtime_start",
-            "realtime_end"
-        ]
+        "cols": {
+            "value": {
+                "rename": "Real Personal Consumption Expenditures: Goods: Durable Goods"
+            },
+            "realtime_start": {
+                "drop": true
+            },
+            "realtime_end": {
+                "drop": true
+            }
+        }
     },
     "60": {
         "active": true,
@@ -1537,10 +1544,17 @@
             "file_type": "json",
             "series_id": "DNDGRL1Q225SBEA"
         },
-        "drop_cols": [
-            "realtime_start",
-            "realtime_end"
-        ]
+        "cols": {
+            "value": {
+                "rename": "Real Personal Consumption Expenditures: Goods: Nondurable Goods"
+            },
+            "realtime_start": {
+                "drop": true
+            },
+            "realtime_end": {
+                "drop": true
+            }
+        }
     },
     "61": {
         "active": true,
@@ -1563,10 +1577,17 @@
             "file_type": "json",
             "series_id": "DSERRL1Q225SBEA"
         },
-        "drop_cols": [
-            "realtime_start",
-            "realtime_end"
-        ]
+        "cols": {
+            "value": {
+                "rename": "Real Personal Consumption Expenditures: Services"
+            },
+            "realtime_start": {
+                "drop": true
+            },
+            "realtime_end": {
+                "drop": true
+            }
+        }
     },
     "62": {
         "active": true,
@@ -1589,10 +1610,17 @@
             "file_type": "json",
             "series_id": "A006RL1Q225SBEA"
         },
-        "drop_cols": [
-            "realtime_start",
-            "realtime_end"
-        ]
+        "cols": {
+            "value": {
+                "rename": "Real Gross Private Domestic Investment"
+            },
+            "realtime_start": {
+                "drop": true
+            },
+            "realtime_end": {
+                "drop": true
+            }
+        }
     },
     "63": {
         "active": true,
@@ -1615,10 +1643,17 @@
             "file_type": "json",
             "series_id": "A007RL1Q225SBEA"
         },
-        "drop_cols": [
-            "realtime_start",
-            "realtime_end"
-        ]
+        "cols": {
+            "value": {
+                "rename": "Real Gross Private Domestic Investment: Fixed Investment"
+            },
+            "realtime_start": {
+                "drop": true
+            },
+            "realtime_end": {
+                "drop": true
+            }
+        }
     },
     "64": {
         "active": true,
