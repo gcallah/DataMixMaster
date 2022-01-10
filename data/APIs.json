@@ -1108,10 +1108,17 @@
             "file_type": "json",
             "series_id": "DRTSCIS"
         },
-        "drop_cols": [
-            "realtime_start",
-            "realtime_end"
-        ]
+        "cols": {
+            "value": {
+                "rename": "Net % of Domestic Banks Tightening Standards for Commercial and Industrial Loans to Small Firms"
+            },
+            "realtime_start": {
+                "drop": true
+            },
+            "realtime_end": {
+                "drop": true
+            }
+        }
     },
     "44": {
         "active": true,
@@ -1134,10 +1141,17 @@
             "file_type": "json",
             "series_id": "U6RATE"
         },
-        "drop_cols": [
-            "realtime_start",
-            "realtime_end"
-        ]
+        "cols": {
+            "value": {
+                "rename": "Total Unemployed (U-6)"
+            },
+            "realtime_start": {
+                "drop": true
+            },
+            "realtime_end": {
+                "drop": true
+            }
+        }
     },
     "46": {
         "active": true,
