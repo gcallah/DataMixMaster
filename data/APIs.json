@@ -1641,10 +1641,17 @@
             "file_type": "json",
             "series_id": "A008RL1Q225SBEA"
         },
-        "drop_cols": [
-            "realtime_start",
-            "realtime_end"
-        ]
+        "cols": {
+            "value": {
+                "rename": "Real Gross Private Domestic Investment: Fixed Investment: Nonresidential"
+            },
+            "realtime_start": {
+                "drop": true
+            },
+            "realtime_end": {
+                "drop": true
+            }
+        }
     },
     "65": {
         "active": true,
@@ -1667,10 +1674,17 @@
             "file_type": "json",
             "series_id": "A009RL1Q225SBEA"
         },
-        "drop_cols": [
-            "realtime_start",
-            "realtime_end"
-        ]
+        "cols": {
+            "value": {
+                "rename": "Real Gross Private Domestic Investment: Fixed Investment: Nonresidential: Structures"
+            },
+            "realtime_start": {
+                "drop": true
+            },
+            "realtime_end": {
+                "drop": true
+            }
+        }
     },
     "66": {
         "active": true,
@@ -1693,10 +1707,17 @@
             "file_type": "json",
             "series_id": "Y033RL1Q225SBEA"
         },
-        "drop_cols": [
-            "realtime_start",
-            "realtime_end"
-        ]
+        "cols": {
+            "value": {
+                "rename": "Real Gross Private Domestic Investment: Fixed Investment: Nonresidential: Equipment"
+            },
+            "realtime_start": {
+                "drop": true
+            },
+            "realtime_end": {
+                "drop": true
+            }
+        }
     },
     "67": {
         "active": true,
@@ -1719,10 +1740,17 @@
             "file_type": "json",
             "series_id": "Y001RL1Q225SBEA"
         },
-        "drop_cols": [
-            "realtime_start",
-            "realtime_end"
-        ]
+        "cols": {
+            "value": {
+                "rename": "Real Gross Private Domestic Investment: Fixed Investment: Nonresidential: Intellectual Property Products"
+            },
+            "realtime_start": {
+                "drop": true
+            },
+            "realtime_end": {
+                "drop": true
+            }
+        }
     },
     "68": {
         "active": true,
