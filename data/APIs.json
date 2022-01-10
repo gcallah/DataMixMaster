@@ -1433,10 +1433,17 @@
             "file_type": "json",
             "series_id": "A191RL1Q225SBEA"
         },
-        "drop_cols": [
-            "realtime_start",
-            "realtime_end"
-        ]
+        "cols": {
+            "value": {
+                "rename": "Real Gross Domestic Product"
+            },
+            "realtime_start": {
+                "drop": true
+            },
+            "realtime_end": {
+                "drop": true
+            }
+        }
     },
     "57": {
         "active": true,
@@ -1459,10 +1466,17 @@
             "file_type": "json",
             "series_id": "DPCERL1Q225SBEA"
         },
-        "drop_cols": [
-            "realtime_start",
-            "realtime_end"
-        ]
+        "cols": {
+            "value": {
+                "rename": "Real Personal Consumption Expenditures"
+            },
+            "realtime_start": {
+                "drop": true
+            },
+            "realtime_end": {
+                "drop": true
+            }
+        }
     },
     "58": {
         "active": true,
@@ -1485,10 +1499,17 @@
             "file_type": "json",
             "series_id": "DGDSRL1Q225SBEA"
         },
-        "drop_cols": [
-            "realtime_start",
-            "realtime_end"
-        ]
+        "cols": {
+            "value": {
+                "rename": "Real Personal Consumption Expenditures: Goods"
+            },
+            "realtime_start": {
+                "drop": true
+            },
+            "realtime_end": {
+                "drop": true
+            }
+        }
     },
     "59": {
         "active": true,
