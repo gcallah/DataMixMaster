@@ -771,10 +771,17 @@
             "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
             "file_type": "json"
         },
-        "drop_cols": [
-            "realtime_start",
-            "realtime_end"
-        ]
+        "cols": {
+            "value": {
+                "rename": "University of Michigan: Consumer Sentiment"
+            },
+            "realtime_start": {
+                "drop": true
+            },
+            "realtime_end": {
+                "drop": true
+            }
+        }
     },
     "33": {
         "active": true,
@@ -797,10 +804,17 @@
             "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
             "file_type": "json"
         },
-        "drop_cols": [
-            "realtime_start",
-            "realtime_end"
-        ]
+        "cols": {
+            "value": {
+                "rename": "Senior Loan Officer Survey: Net % of Domestic Banks Tightening Standards on Consumer Loans, Credit Cards"
+            },
+            "realtime_start": {
+                "drop": true
+            },
+            "realtime_end": {
+                "drop": true
+            }
+        }
     },
     "34": {
         "active": true,
@@ -823,10 +837,17 @@
             "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
             "file_type": "json"
         },
-        "drop_cols": [
-            "realtime_start",
-            "realtime_end"
-        ]
+        "cols": {
+            "value": {
+                "rename": "Senior Loan Officer Survey: Net % of Domestic Banks Tightening Standards for Auto Loans"
+            },
+            "realtime_start": {
+                "drop": true
+            },
+            "realtime_end": {
+                "drop": true
+            }
+        }
     },
     "35": {
         "active": true,
@@ -849,10 +870,17 @@
             "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
             "file_type": "json"
         },
-        "drop_cols": [
-            "realtime_start",
-            "realtime_end"
-        ]
+        "cols": {
+            "value": {
+                "rename": "Personal Saving Rate"
+            },
+            "realtime_start": {
+                "drop": true
+            },
+            "realtime_end": {
+                "drop": true
+            }
+        }
     },
     "36": {
         "active": true,
@@ -1082,10 +1110,17 @@
             "file_type": "json",
             "series_id": "DRTSCILM"
         },
-        "drop_cols": [
-            "realtime_start",
-            "realtime_end"
-        ]
+        "cols": {
+            "value": {
+                "rename": "Net % of Domestic Banks Tightening Standards for Commercial and Industrial Loans to Large and Middle-Market Firms"
+            },
+            "realtime_start": {
+                "drop": true
+            },
+            "realtime_end": {
+                "drop": true
+            }
+        }
     },
     "43": {
         "active": true,
