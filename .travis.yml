@@ -18,14 +18,14 @@ script:
     - echo "Running script section ..."
     - make all_tests
 
-deploy:
-    - echo "Running deploy section ..."
-    - provider: heroku
-      skip_cleanup: true
-      api_key: $HEROKU_API_TOKEN
-      app: kou-kou-api
-      on:
-        branch: master
+# deploy:
+#     - echo "Running deploy section ..."
+#     - provider: heroku
+#       skip_cleanup: true
+#       api_key: $HEROKU_API_TOKEN
+#       app: kou-kou-api
+#       on:
+#         branch: master
 
 after_success:
     - echo "Running after_success section ..."
