@@ -12,7 +12,7 @@ EMAIL_EXISTS = -1
 EMAIL_DOESNT_EXIST = -2
 
 
-db_nm = dbc.use_testDB('userDB')
+db_nm = dbc.get_db_variant('userDB')
 USER_COLLECT = 'users'
 EMAIL = 'email'
 PASSWD = 'passwd'

@@ -1,0 +1,167 @@
+"""
+This module tests our code for managing API categories.
+"""
+import random
+import pytest
+
+import data.db_connect as dbc
+
+TEST_DB = 'test_db'
+TEST_COLLECT = 'test_collect'
+
+RECS_TO_TEST = 10  # 10 is arbitrary!
+
+DEF_FLD = 'fld0'
+DEF_VAL = 'def_val'
+
+NEW_FLD = 'fld1'
+NEW_VAL = 'flooby!'
+
+BAD_VAL = "Scooby-dooby-doo!"
+
+BIG_INT = 10**20
+
+
+def rand_fld_val():
+    """
+    Return this as a str due to Mongo int limits.
+    """
+    return str(random.randint(0, BIG_INT))
+
+
+@pytest.fixture(scope='function')
+def some_docs():
+    """
+    General mongo test fixture.
+    Creates a bunch o' docs, then deletes them after test runs.
+    """
+    for i in range(RECS_TO_TEST):
+        dbc.insert_doc(TEST_DB, TEST_COLLECT, {DEF_FLD: f'val{i}'})
+    yield
+    for i in range(RECS_TO_TEST):
+        dbc.del_one(TEST_DB, TEST_COLLECT, filters={DEF_FLD: f'val{i}'})
+
+
+@pytest.fixture(scope='function')
+def a_doc():
+    """
+    General mongo test fixture.
+    Creates one doc, then deletes it after test runs.
+    """
+    dbc.insert_doc(TEST_DB, TEST_COLLECT, {DEF_FLD: DEF_VAL})
+    yield
+    dbc.del_one(TEST_DB, TEST_COLLECT, filters={DEF_FLD: DEF_VAL})
+
+
+def test_connectDB():
+    """
+    We should be able to connect to our DB!
+    """
+    connection = dbc.connectDB()
+    assert connection is not None
+
+
+def test_get_db_variant():
+    """
+    Test we get the proper DB name: since we are
+    running tests, TEST_MODE should be true!
+    """
+    db_var = dbc.get_db_variant(dbc.API_DB)
+    assert db_var == dbc.TEST_PREFIX + dbc.API_DB
+
+
+def test_select_no_filter(some_docs):
+    """
+    This should return all records in a collection.
+    We test with >= since someone may have left other docs
+    in our test_db.
+    """
+    recs = dbc.select(TEST_DB, TEST_COLLECT, filters={})
+    assert len(recs) >= RECS_TO_TEST
+
+
+def test_select_w_filter(some_docs):
+    """
+    This should return all records in a collection.
+    This record should be unique except for a 1 in BIG_INT
+    chance. Enough for our lifetimes.
+    """
+    unique_val = rand_fld_val()
+    dbc.insert_doc(TEST_DB, TEST_COLLECT, {DEF_FLD: unique_val})
+    recs = dbc.select(TEST_DB, TEST_COLLECT, filters={DEF_FLD: unique_val})
+    dbc.del_one(TEST_DB, TEST_COLLECT, filters={DEF_FLD: unique_val})
+    assert len(recs) == 1
+
+
+def test_fetch_one_no_filter(a_doc):
+    """
+    Tests that a fetch with no filter retieves the rec we inserted
+    in the fixture.
+    """
+    rec = dbc.fetch_one(TEST_DB, TEST_COLLECT, filters={})
+    assert rec is not None
+
+
+def test_fetch_one_bad_filter(a_doc):
+    """
+    Tests that a fetch with a bad filter fails.
+    """
+    rec = dbc.fetch_one(TEST_DB, TEST_COLLECT, filters={DEF_FLD: BAD_VAL})
+    assert rec is None
+
+
+def test_fetch_one_good_filter(a_doc):
+    """
+    Tests that a fetch with a good filter works.
+    """
+    rec = dbc.fetch_one(TEST_DB, TEST_COLLECT, filters={DEF_FLD: DEF_VAL})
+    assert rec is not None
+
+
+def test_del_one_that_exists(a_doc):
+    """
+    Make sure deleting a doc that exists deletes 1 record.
+    """
+    result = dbc.del_one(TEST_DB, TEST_COLLECT,
+                         filters={DEF_FLD: DEF_VAL})
+    assert result.deleted_count == 1
+
+
+def test_del_one_that_dont_exist(a_doc):
+    """
+    Make sure deleting a doc that doesn't exist deletes 0 records.
+    """
+    result = dbc.del_one(TEST_DB, TEST_COLLECT,
+                         filters={DEF_FLD: BAD_VAL})
+    assert result.deleted_count == 0
+
+
+def test_add_fld_to_all(some_docs):
+    """
+    Testing updating all records with some new field.
+    """
+    dbc.add_fld_to_all(TEST_DB, TEST_COLLECT, NEW_FLD, NEW_VAL)
+    for i in range(RECS_TO_TEST):
+        rec = dbc.fetch_one(TEST_DB, TEST_COLLECT)
+        assert rec[NEW_FLD] == NEW_VAL
+
+
+def test_rename_fld(some_docs):
+    """
+    Test renaming a field.
+    """
+    dbc.rename(TEST_DB, TEST_COLLECT, {DEF_FLD: NEW_FLD})
+    for i in range(RECS_TO_TEST):
+        rec = dbc.fetch_one(TEST_DB, TEST_COLLECT)
+        assert rec[NEW_FLD]
+
+
+def test_insert_doc():
+    """
+    There should not be more than one of these after insert,
+    but let's test just that there is at least one.
+    """
+    unique_val = rand_fld_val()
+    dbc.insert_doc(TEST_DB, TEST_COLLECT, {DEF_FLD: unique_val})
+    recs = dbc.select(TEST_DB, TEST_COLLECT, filters={DEF_FLD: unique_val})
+    assert len(recs) >= 1

@@ -14,7 +14,11 @@ cloud_svc = os.getenv('MONGO_HOST', 'serverlessinstance0.irvgp.mongodb.net')
 passwd = os.environ.get("MONGO_PASSWD", '')
 cloud_mdb = "mongodb+srv"
 db_params = "retryWrites=true&w=majority"
-db_nm = "userDB"
+
+API_DB = "apiDB"
+db_nm = API_DB
+
+TEST_PREFIX = 'test_'
 
 # parameter names of mongo client settings
 SERVER_API_PARAM = 'server_api'
@@ -23,7 +27,9 @@ SOCK_TIMEOUT = 'socketTimeoutMS'
 CONNECT = 'connect'
 MAX_POOL_SIZE = 'maxPoolSize'
 
-# Python Anywhere settings.
+# Recommended Python Anywhere settings.
+# We will use them eveywhere for now, until we determine some
+# other site needs different settings.
 PA_MONGO = os.getenv('PA_MONGO', True)
 PA_SETTINGS = {
     CONN_TIMEOUT: os.getenv('MONGO_CONN_TIMEOUT', 30000),
@@ -35,15 +41,17 @@ PA_SETTINGS = {
 REMOTE = "0"
 LOCAL = "1"
 
+# For now, client is a global singleton.
+# Maybe one day we will need a... client per thread? I dunno.
 client = None
 
 
-def use_testDB(db_nm):
+def get_db_variant(db_nm):
     """
-    Test DB name is always 'test_[PROD_DB]'.
+    Test DB name is always TEST_PREFIX + DB
     """
     if os.environ.get("TEST_MODE", ''):
-        db_nm = "test_" + db_nm
+        db_nm = TEST_PREFIX + db_nm
     return db_nm
 
 
@@ -66,13 +74,14 @@ def connectDB():
     client global.
     """
     global client
-    if os.environ.get('USE_MONGO', False):
+    if client is None:  # not connected yet!
+        print("Setting client because it is None.")
         if os.environ.get("LOCAL_MONGO", REMOTE) == LOCAL:
             print("Connecting to Mongo locally.")
             client = pm.MongoClient()
         else:
-            settings = get_server_settings()
             print("Connecting to Mongo remotely.")
+            settings = get_server_settings()
             # do we need a default DB?
             # some of the below params are just Mongo default:
             # we don't know what they mean!
@@ -92,7 +101,7 @@ def fetch_one(db_nm, collect_nm, filters={}):
 
 def del_one(db_nm, collect_nm, filters={}):
     """
-    Fetch one record that meets filters.
+    Delete one record that meets filters.
     """
     return client[db_nm][collect_nm].delete_one(filters)
 
@@ -100,10 +109,46 @@ def del_one(db_nm, collect_nm, filters={}):
 def fetch_all(db_nm, collect_nm):
     all_docs = []
     for doc in client[db_nm][collect_nm].find():
-        # print(doc)
         all_docs.append(json.loads(bsutil.dumps(doc)))
     return all_docs
 
 
+def select(db_nm, collect_nm, filters={}):
+    selected_docs = []
+    for doc in client[db_nm][collect_nm].find(filters):
+        selected_docs.append(json.loads(bsutil.dumps(doc)))
+    return selected_docs
+
+
+def rename(db_nm: str, collect_nm: str, nm_map: dict):
+    """
+    Renames specified fields on all documents in a collection.
+
+    Parameters
+    ----------
+    db_nm: str
+        The database name.
+    collect_nm: str
+        The name of the database collection.
+    nm_map: dict
+        A dictionary. The keys are the current field names. Each key maps
+        to the desired field name:
+        {
+            "old_nm1": "new_nm1",
+            "old_nm2": "new_nm2",
+        }
+    """
+    collect = client[db_nm][collect_nm]
+    return collect.update_many({},
+                               {'$rename': nm_map})
+
+
 def insert_doc(db_nm, collect_nm, doc):
     client[db_nm][collect_nm].insert_one(doc)
+
+
+def add_fld_to_all(db_nm, collect_nm, new_fld, value):
+    collect = client[db_nm][collect_nm]
+    return collect.update_many({},
+                               {'$set': {new_fld: value}},
+                               upsert=False)

@@ -34,7 +34,7 @@ def new_ent_from_json(key_name, ent_name, ent_data):
     return {**dict1, **ent_data}
 
 
-client = dbc.get_client()
+client = dbc.connectDB()
 print(client)
 
 if len(sys.argv) < 4:
@@ -64,5 +64,3 @@ for entity_nm in collect:
                                    collect[entity_nm])
     print(f"{new_entity=}")
     collection.insert_one(new_entity)
-
-print(collection)

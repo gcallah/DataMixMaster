@@ -1,0 +1,100 @@
+"""
+This is our interface to our categories data.
+"""
+import data.db_connect as dbc
+
+SUCCESS = 0
+API_EXISTS = -1
+API_DOESNT_EXIST = -2
+
+db_nm = dbc.get_db_variant(dbc.API_DB)
+API_COLLECT = 'APIs'
+API_ID = 'API_ID'
+CAT = 'cat'
+
+
+# In the future, maybe we handle this differently.
+dbc.connectDB()
+
+
+def API_list_to_API_dict(API_list):
+    """
+    Given a list of APIs, convert it to a dict of APIs,
+    with API_ID as the key.
+    """
+    API_dict = {}
+    for API in API_list:
+        API_dict[API[API_ID]] = API
+    return API_dict
+
+
+def fetch_APIs():
+    """
+    Fetch all APIs: returns a list.
+    """
+    return dbc.fetch_all(db_nm, API_COLLECT)
+
+
+def fetch_API(api_id: str):
+    """
+    Fetch one API by id.
+    """
+    return dbc.fetch_one(db_nm, API_COLLECT,
+                         filters={API_ID: api_id})
+
+
+def fetch_APIs_as_dict():
+    """
+    For backwards compatibility, we provide a way to
+    fetch APIs so they come back as they used to.
+    """
+    API_list = fetch_APIs()
+    API_dict = API_list_to_API_dict(API_list)
+    print(API_dict)
+    return API_dict
+
+
+def fetch_APIs_by_cat(cat: str) -> dict:
+    return dbc.select(db_nm, API_COLLECT, {CAT: cat})
+
+
+def create_API(api_id: str, **kwargs):
+    """
+    Creates a new API.
+
+    If an API already has the given code, return API_EXISTS.
+    Otherwise, return SUCCESS
+    """
+    if API_exists(api_id):
+        return API_EXISTS
+    else:
+        doc = {API_ID: api_id}
+        doc.update(kwargs)
+        dbc.insert_doc(db_nm, API_COLLECT,
+                       doc)
+    return SUCCESS
+
+
+def API_exists(api_id: str):
+    """
+    Is an API with this id already in the DB?
+    Returns True is so, else False.
+    """
+    API = fetch_API(api_id)
+    print(f"{API=}")
+    return API is not None
+
+
+def del_API(api_id: str):
+    """
+    Deletes an API.
+    If the api id doesn't exist,
+        return API_DOESNT_EXIST.
+    Otherwise, return SUCCESS
+    """
+    if not API_exists(api_id):
+        return API_DOESNT_EXIST
+    else:
+        dbc.del_one(db_nm, API_COLLECT,
+                    {API_ID: api_id})
+        return SUCCESS

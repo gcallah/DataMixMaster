@@ -441,10 +441,17 @@
             "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
             "file_type": "json"
         },
-        "drop_cols": [
-            "realtime_start",
-            "realtime_end"
-        ]
+        "cols": {
+            "value": {
+		"rename": "4-Week Moving Average of Continued Claims (Insured Unemployment)"
+            },
+            "realtime_start": {
+                "drop": true
+            },
+            "realtime_end": {
+                "drop": true
+            }
+        }
     },
     "21": {
         "active": true,
@@ -464,6 +471,7 @@
         "url": "https://api.stlouisfed.org/fred/series/observations",
         "cols": {
             "value": {
+		"rename": "Advance Real Retail and Food Services Sales",
                 "domain_type": "total"
             },
             "realtime_start": {
@@ -500,10 +508,17 @@
             "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
             "file_type": "json"
         },
-        "drop_cols": [
-            "realtime_start",
-            "realtime_end"
-        ]
+        "cols": {
+            "value": {
+                "rename": "4-Week Moving Avg. of Init. Jobless Claims"
+            },
+            "realtime_start": {
+                "drop": true
+            },
+            "realtime_end": {
+                "drop": true
+            }
+        }
     },
     "23": {
         "active": true,
@@ -526,10 +541,17 @@
             "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
             "file_type": "json"
         },
-        "drop_cols": [
-            "realtime_start",
-            "realtime_end"
-        ]
+        "cols": {
+            "value": {
+                "rename": "Initial Jobless Claims"
+            },
+            "realtime_start": {
+                "drop": true
+            },
+            "realtime_end": {
+                "drop": true
+            }
+        }
     },
     "24": {
         "active": true,
@@ -552,10 +574,17 @@
             "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
             "file_type": "json"
         },
-        "drop_cols": [
-            "realtime_start",
-            "realtime_end"
-        ]
+        "cols": {
+            "value": {
+                "rename": "Continued Claims (Insured Unemployment)"
+            },
+            "realtime_start": {
+                "drop": true
+            },
+            "realtime_end": {
+                "drop": true
+            }
+        }
     },
     "25": {
         "active": true,
@@ -578,10 +607,17 @@
             "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
             "file_type": "json"
         },
-        "drop_cols": [
-            "realtime_start",
-            "realtime_end"
-        ]
+        "cols": {
+            "value": {
+                "rename": "Households and Nonprofit Debt"
+            },
+            "realtime_start": {
+                "drop": true
+            },
+            "realtime_end": {
+                "drop": true
+            }
+        }
     },
     "26": {
         "active": true,
@@ -614,11 +650,7 @@
             "realtime_end": {
                 "drop": true
             }
-        },
-        "drop_cols": [
-            "realtime_start",
-            "realtime_end"
-        ]
+        }
     },
     "27": {
         "active": true,
@@ -641,10 +673,17 @@
             "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
             "file_type": "json"
         },
-        "drop_cols": [
-            "realtime_start",
-            "realtime_end"
-        ]
+        "cols": {
+            "value": {
+                "rename": "Current General Business Conditions; Diffusion Idx for NY"
+            },
+            "realtime_start": {
+                "drop": true
+            },
+            "realtime_end": {
+                "drop": true
+            }
+        }
     },
     "28": {
         "active": true,
@@ -667,10 +706,17 @@
             "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
             "file_type": "json"
         },
-        "drop_cols": [
-            "realtime_start",
-            "realtime_end"
-        ]
+        "cols": {
+            "value": {
+                "rename": "Future General Business Conditions; Diffusion Idx for NY"
+            },
+            "realtime_start": {
+                "drop": true
+            },
+            "realtime_end": {
+                "drop": true
+            }
+        }
     },
     "29": {
         "active": true,
@@ -693,10 +739,17 @@
             "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
             "file_type": "json"
         },
-        "drop_cols": [
-            "realtime_start",
-            "realtime_end"
-        ]
+        "cols": {
+            "value": {
+                "rename": "Business Leaders Survey Current Employment Diffusion Idx for FRB - NY District"
+            },
+            "realtime_start": {
+                "drop": true
+            },
+            "realtime_end": {
+                "drop": true
+            }
+        }
     },
     "30": {
         "active": true,
@@ -719,10 +772,17 @@
             "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
             "file_type": "json"
         },
-        "drop_cols": [
-            "realtime_start",
-            "realtime_end"
-        ]
+        "cols": {
+            "value": {
+                "rename": "Empire State Manufacturing Survey Current # of Employees Diffusion Idx for NY"
+            },
+            "realtime_start": {
+                "drop": true
+            },
+            "realtime_end": {
+                "drop": true
+            }
+        }
     },
     "31": {
         "active": true,
@@ -745,10 +805,17 @@
             "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
             "file_type": "json"
         },
-        "drop_cols": [
-            "realtime_start",
-            "realtime_end"
-        ]
+        "cols": {
+            "value": {
+                "rename": "H.8 Assets and Liabilities of Commercial Banks: Loans and Leases in Bank Credit; All Commercial Banks"
+            },
+            "realtime_start": {
+                "drop": true
+            },
+            "realtime_end": {
+                "drop": true
+            }
+        }
     },
     "32": {
         "active": true,
@@ -771,10 +838,17 @@
             "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
             "file_type": "json"
         },
-        "drop_cols": [
-            "realtime_start",
-            "realtime_end"
-        ]
+        "cols": {
+            "value": {
+                "rename": "University of Michigan: Consumer Sentiment"
+            },
+            "realtime_start": {
+                "drop": true
+            },
+            "realtime_end": {
+                "drop": true
+            }
+        }
     },
     "33": {
         "active": true,
@@ -797,10 +871,17 @@
             "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
             "file_type": "json"
         },
-        "drop_cols": [
-            "realtime_start",
-            "realtime_end"
-        ]
+        "cols": {
+            "value": {
+                "rename": "Senior Loan Officer Survey: Net % of Domestic Banks Tightening Standards on Consumer Loans, Credit Cards"
+            },
+            "realtime_start": {
+                "drop": true
+            },
+            "realtime_end": {
+                "drop": true
+            }
+        }
     },
     "34": {
         "active": true,
@@ -823,10 +904,17 @@
             "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
             "file_type": "json"
         },
-        "drop_cols": [
-            "realtime_start",
-            "realtime_end"
-        ]
+        "cols": {
+            "value": {
+                "rename": "Senior Loan Officer Survey: Net % of Domestic Banks Tightening Standards for Auto Loans"
+            },
+            "realtime_start": {
+                "drop": true
+            },
+            "realtime_end": {
+                "drop": true
+            }
+        }
     },
     "35": {
         "active": true,
@@ -849,10 +937,17 @@
             "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
             "file_type": "json"
         },
-        "drop_cols": [
-            "realtime_start",
-            "realtime_end"
-        ]
+        "cols": {
+            "value": {
+                "rename": "Personal Saving Rate"
+            },
+            "realtime_start": {
+                "drop": true
+            },
+            "realtime_end": {
+                "drop": true
+            }
+        }
     },
     "36": {
         "active": true,
@@ -1082,10 +1177,17 @@
             "file_type": "json",
             "series_id": "DRTSCILM"
         },
-        "drop_cols": [
-            "realtime_start",
-            "realtime_end"
-        ]
+        "cols": {
+            "value": {
+                "rename": "Net % of Domestic Banks Tightening Standards for Commercial and Industrial Loans to Large and Middle-Market Firms"
+            },
+            "realtime_start": {
+                "drop": true
+            },
+            "realtime_end": {
+                "drop": true
+            }
+        }
     },
     "43": {
         "active": true,
@@ -1108,10 +1210,17 @@
             "file_type": "json",
             "series_id": "DRTSCIS"
         },
-        "drop_cols": [
-            "realtime_start",
-            "realtime_end"
-        ]
+        "cols": {
+            "value": {
+                "rename": "Net % of Domestic Banks Tightening Standards for Commercial and Industrial Loans to Small Firms"
+            },
+            "realtime_start": {
+                "drop": true
+            },
+            "realtime_end": {
+                "drop": true
+            }
+        }
     },
     "44": {
         "active": true,
@@ -1134,10 +1243,17 @@
             "file_type": "json",
             "series_id": "U6RATE"
         },
-        "drop_cols": [
-            "realtime_start",
-            "realtime_end"
-        ]
+        "cols": {
+            "value": {
+                "rename": "Total Unemployed (U-6)"
+            },
+            "realtime_start": {
+                "drop": true
+            },
+            "realtime_end": {
+                "drop": true
+            }
+        }
     },
     "46": {
         "active": true,
@@ -1171,11 +1287,7 @@
             "realtime_end": {
                 "drop": true
             }
-        },
-        "drop_cols": [
-            "realtime_start",
-            "realtime_end"
-        ]
+        }
     },
     "47": {
         "active": true,
@@ -1209,11 +1321,7 @@
             "realtime_end": {
                 "drop": true
             }
-        },
-        "drop_cols": [
-            "realtime_start",
-            "realtime_end"
-        ]
+        }
     },
     "48": {
         "active": true,
@@ -1236,10 +1344,17 @@
             "file_type": "json",
             "series_id": "PPIACO"
         },
-        "drop_cols": [
-            "realtime_start",
-            "realtime_end"
-        ]
+        "cols": {
+            "value": {
+                "rename": "PPI: All Commodities"
+            },
+            "realtime_start": {
+                "drop": true
+            },
+            "realtime_end": {
+                "drop": true
+            }
+        }
     },
     "49": {
         "active": true,
@@ -1262,10 +1377,17 @@
             "file_type": "json",
             "series_id": "INDPRO"
         },
-        "drop_cols": [
-            "realtime_start",
-            "realtime_end"
-        ]
+        "cols": {
+            "value": {
+                "rename": "Industrial Production: Total Index"
+            },
+            "realtime_start": {
+                "drop": true
+            },
+            "realtime_end": {
+                "drop": true
+            }
+        }
     },
     "50": {
         "active": false,
@@ -1326,11 +1448,7 @@
             "realtime_end": {
                 "drop": true
             }
-        },
-        "drop_cols": [
-            "realtime_start",
-            "realtime_end"
-        ]
+        }
     },
     "53": {
         "active": true,
@@ -1433,10 +1551,17 @@
             "file_type": "json",
             "series_id": "A191RL1Q225SBEA"
         },
-        "drop_cols": [
-            "realtime_start",
-            "realtime_end"
-        ]
+        "cols": {
+            "value": {
+                "rename": "Real Gross Domestic Product"
+            },
+            "realtime_start": {
+                "drop": true
+            },
+            "realtime_end": {
+                "drop": true
+            }
+        }
     },
     "57": {
         "active": true,
@@ -1459,10 +1584,17 @@
             "file_type": "json",
             "series_id": "DPCERL1Q225SBEA"
         },
-        "drop_cols": [
-            "realtime_start",
-            "realtime_end"
-        ]
+        "cols": {
+            "value": {
+                "rename": "Real Personal Consumption Expenditures"
+            },
+            "realtime_start": {
+                "drop": true
+            },
+            "realtime_end": {
+                "drop": true
+            }
+        }
     },
     "58": {
         "active": true,
@@ -1485,10 +1617,17 @@
             "file_type": "json",
             "series_id": "DGDSRL1Q225SBEA"
         },
-        "drop_cols": [
-            "realtime_start",
-            "realtime_end"
-        ]
+        "cols": {
+            "value": {
+                "rename": "Real Personal Consumption Expenditures: Goods"
+            },
+            "realtime_start": {
+                "drop": true
+            },
+            "realtime_end": {
+                "drop": true
+            }
+        }
     },
     "59": {
         "active": true,
@@ -1511,10 +1650,17 @@
             "file_type": "json",
             "series_id": "DDURRL1Q225SBEA"
         },
-        "drop_cols": [
-            "realtime_start",
-            "realtime_end"
-        ]
+        "cols": {
+            "value": {
+                "rename": "Real Personal Consumption Expenditures: Goods: Durable Goods"
+            },
+            "realtime_start": {
+                "drop": true
+            },
+            "realtime_end": {
+                "drop": true
+            }
+        }
     },
     "60": {
         "active": true,
@@ -1537,10 +1683,17 @@
             "file_type": "json",
             "series_id": "DNDGRL1Q225SBEA"
         },
-        "drop_cols": [
-            "realtime_start",
-            "realtime_end"
-        ]
+        "cols": {
+            "value": {
+                "rename": "Real Personal Consumption Expenditures: Goods: Nondurable Goods"
+            },
+            "realtime_start": {
+                "drop": true
+            },
+            "realtime_end": {
+                "drop": true
+            }
+        }
     },
     "61": {
         "active": true,
@@ -1563,10 +1716,17 @@
             "file_type": "json",
             "series_id": "DSERRL1Q225SBEA"
         },
-        "drop_cols": [
-            "realtime_start",
-            "realtime_end"
-        ]
+        "cols": {
+            "value": {
+                "rename": "Real Personal Consumption Expenditures: Services"
+            },
+            "realtime_start": {
+                "drop": true
+            },
+            "realtime_end": {
+                "drop": true
+            }
+        }
     },
     "62": {
         "active": true,
@@ -1589,10 +1749,17 @@
             "file_type": "json",
             "series_id": "A006RL1Q225SBEA"
         },
-        "drop_cols": [
-            "realtime_start",
-            "realtime_end"
-        ]
+        "cols": {
+            "value": {
+                "rename": "Real Gross Private Domestic Investment"
+            },
+            "realtime_start": {
+                "drop": true
+            },
+            "realtime_end": {
+                "drop": true
+            }
+        }
     },
     "63": {
         "active": true,
@@ -1615,10 +1782,17 @@
             "file_type": "json",
             "series_id": "A007RL1Q225SBEA"
         },
-        "drop_cols": [
-            "realtime_start",
-            "realtime_end"
-        ]
+        "cols": {
+            "value": {
+                "rename": "Real Gross Private Domestic Investment: Fixed Investment"
+            },
+            "realtime_start": {
+                "drop": true
+            },
+            "realtime_end": {
+                "drop": true
+            }
+        }
     },
     "64": {
         "active": true,
@@ -1641,10 +1815,17 @@
             "file_type": "json",
             "series_id": "A008RL1Q225SBEA"
         },
-        "drop_cols": [
-            "realtime_start",
-            "realtime_end"
-        ]
+        "cols": {
+            "value": {
+                "rename": "Real Gross Private Domestic Investment: Fixed Investment: Nonresidential"
+            },
+            "realtime_start": {
+                "drop": true
+            },
+            "realtime_end": {
+                "drop": true
+            }
+        }
     },
     "65": {
         "active": true,
@@ -1667,10 +1848,17 @@
             "file_type": "json",
             "series_id": "A009RL1Q225SBEA"
         },
-        "drop_cols": [
-            "realtime_start",
-            "realtime_end"
-        ]
+        "cols": {
+            "value": {
+                "rename": "Real Gross Private Domestic Investment: Fixed Investment: Nonresidential: Structures"
+            },
+            "realtime_start": {
+                "drop": true
+            },
+            "realtime_end": {
+                "drop": true
+            }
+        }
     },
     "66": {
         "active": true,
@@ -1693,10 +1881,17 @@
             "file_type": "json",
             "series_id": "Y033RL1Q225SBEA"
         },
-        "drop_cols": [
-            "realtime_start",
-            "realtime_end"
-        ]
+        "cols": {
+            "value": {
+                "rename": "Real Gross Private Domestic Investment: Fixed Investment: Nonresidential: Equipment"
+            },
+            "realtime_start": {
+                "drop": true
+            },
+            "realtime_end": {
+                "drop": true
+            }
+        }
     },
     "67": {
         "active": true,
@@ -1719,10 +1914,17 @@
             "file_type": "json",
             "series_id": "Y001RL1Q225SBEA"
         },
-        "drop_cols": [
-            "realtime_start",
-            "realtime_end"
-        ]
+        "cols": {
+            "value": {
+                "rename": "Real Gross Private Domestic Investment: Fixed Investment: Nonresidential: Intellectual Property Products"
+            },
+            "realtime_start": {
+                "drop": true
+            },
+            "realtime_end": {
+                "drop": true
+            }
+        }
     },
     "68": {
         "active": true,
@@ -1745,10 +1947,17 @@
             "file_type": "json",
             "series_id": "A011RL1Q225SBEA"
         },
-        "drop_cols": [
-            "realtime_start",
-            "realtime_end"
-        ]
+        "cols": {
+            "value": {
+                "rename": "Real Gross Private Domestic Investment: Fixed Investment: Residential"
+            },
+            "realtime_start": {
+                "drop": true
+            },
+            "realtime_end": {
+                "drop": true
+            }
+        }
     },
     "69": {
         "active": true,
@@ -1771,10 +1980,17 @@
             "file_type": "json",
             "series_id": "A020RL1Q158SBEA"
         },
-        "drop_cols": [
-            "realtime_start",
-            "realtime_end"
-        ]
+        "cols": {
+            "value": {
+                "rename": "Real Exports of Goods and Services"
+            },
+            "realtime_start": {
+                "drop": true
+            },
+            "realtime_end": {
+                "drop": true
+            }
+        }
     },
     "70": {
         "active": true,
@@ -1797,10 +2013,17 @@
             "file_type": "json",
             "series_id": "A253RL1Q225SBEA"
         },
-        "drop_cols": [
-            "realtime_start",
-            "realtime_end"
-        ]
+        "cols": {
+            "value": {
+                "rename": "Real Exports of Goods"
+            },
+            "realtime_start": {
+                "drop": true
+            },
+            "realtime_end": {
+                "drop": true
+            }
+        }
     },
     "71": {
         "active": true,
@@ -1823,10 +2046,17 @@
             "file_type": "json",
             "series_id": "A646RL1Q225SBEA"
         },
-        "drop_cols": [
-            "realtime_start",
-            "realtime_end"
-        ]
+        "cols": {
+            "value": {
+                "rename": "Real Exports of Services"
+            },
+            "realtime_start": {
+                "drop": true
+            },
+            "realtime_end": {
+                "drop": true
+            }
+        }
     },
     "72": {
         "active": true,
@@ -1849,10 +2079,17 @@
             "file_type": "json",
             "series_id": "A021RL1Q158SBEA"
         },
-        "drop_cols": [
-            "realtime_start",
-            "realtime_end"
-        ]
+        "cols": {
+            "value": {
+                "rename": "Real Imports of Goods and Services"
+            },
+            "realtime_start": {
+                "drop": true
+            },
+            "realtime_end": {
+                "drop": true
+            }
+        }
     },
     "73": {
         "active": true,
@@ -1875,10 +2112,17 @@
             "file_type": "json",
             "series_id": "A255RL1Q225SBEA"
         },
-        "drop_cols": [
-            "realtime_start",
-            "realtime_end"
-        ]
+        "cols": {
+            "value": {
+                "rename": "Real Imports of Goods"
+            },
+            "realtime_start": {
+                "drop": true
+            },
+            "realtime_end": {
+                "drop": true
+            }
+        }
     },
     "74": {
         "active": true,
@@ -1901,10 +2145,17 @@
             "file_type": "json",
             "series_id": "A656RL1Q225SBEA"
         },
-        "drop_cols": [
-            "realtime_start",
-            "realtime_end"
-        ]
+        "cols": {
+            "value": {
+                "rename": "Real Imports of Services"
+            },
+            "realtime_start": {
+                "drop": true
+            },
+            "realtime_end": {
+                "drop": true
+            }
+        }
     },
     "75": {
         "active": true,
@@ -1927,10 +2178,17 @@
             "file_type": "json",
             "series_id": "A822RL1Q225SBEA"
         },
-        "drop_cols": [
-            "realtime_start",
-            "realtime_end"
-        ]
+        "cols": {
+            "value": {
+                "rename": "Real Gov Consumption Expenditures & Gross Investment (% Change)"
+            },
+            "realtime_start": {
+                "drop": true
+            },
+            "realtime_end": {
+                "drop": true
+            }
+        }
     },
     "76": {
         "active": true,
@@ -1953,10 +2211,17 @@
             "file_type": "json",
             "series_id": "A823RL1Q225SBEA"
         },
-        "drop_cols": [
-            "realtime_start",
-            "realtime_end"
-        ]
+        "cols": {
+            "value": {
+                "rename": "Real Gov Consumption Expenditures & Gross Investment: Federal (% Change)"
+            },
+            "realtime_start": {
+                "drop": true
+            },
+            "realtime_end": {
+                "drop": true
+            }
+        }
     },
     "77": {
         "active": true,
@@ -1979,10 +2244,17 @@
             "file_type": "json",
             "series_id": "A824RL1Q225SBEA"
         },
-        "drop_cols": [
-            "realtime_start",
-            "realtime_end"
-        ]
+        "cols": {
+            "value": {
+                "rename": "Real Gov Consumption Expenditures & Gross Investment: Federal: National Defense (% Change)"
+            },
+            "realtime_start": {
+                "drop": true
+            },
+            "realtime_end": {
+                "drop": true
+            }
+        }
     },
     "78": {
         "active": true,

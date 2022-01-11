@@ -1,19 +1,31 @@
 """
 This is our interface to our categories data.
 """
-import os
 import data.db_connect as dbc
 
+SUCCESS = 0
+CAT_EXISTS = -1
+CAT_DOESNT_EXIST = -2
 
-db_nm = dbc.use_testDB('apiDB')
+db_nm = dbc.get_db_variant(dbc.API_DB)
 CAT_COLLECT = 'categories'
 CAT_CODE = 'cat_code'
 CAT_NM = 'cat_name'
 
-USE_MONGO = os.environ.get('USE_MONGO', False)
+A_KNOWN_CAT_NM = 'MACRO'
 
-if USE_MONGO:
-    dbc.connectDB()
+
+# In the future, maybe we handle this differently.
+dbc.connectDB()
+
+
+def fetch_cat(code: str):
+    """
+    Category codes must be unique in our db, so we can fetch a unique
+    record based on just the code.
+    """
+    return dbc.fetch_one(db_nm, CAT_COLLECT,
+                         filters={CAT_CODE: code})
 
 
 def fetch_cats():
@@ -34,3 +46,44 @@ def fetch_cats_as_dict():
         cat_dict[cat[CAT_CODE]] = cat[CAT_NM]
     print(cat_dict)
     return cat_dict
+
+
+def create_cat(code: str, nm: str):
+    """
+    Creates a new category.
+
+    If a category already has the given code, return CAT_EXISTS.
+    Otherwise, return SUCCESS
+    """
+    if cat_exists(code):
+        return CAT_EXISTS
+    else:
+        dbc.insert_doc(db_nm, CAT_COLLECT,
+                       {CAT_CODE: code,
+                        CAT_NM: nm})
+        return SUCCESS
+
+
+def del_cat(code: str):
+    """
+    Deletes a category.
+    If the category code doesn't exist,
+        return CAT_DOESNT_EXIST.
+    Otherwise, return SUCCESS
+    """
+    if not cat_exists(code):
+        return CAT_DOESNT_EXIST
+    else:
+        dbc.del_one(db_nm, CAT_COLLECT,
+                    {CAT_CODE: code})
+        return SUCCESS
+
+
+def cat_exists(code: str):
+    """
+    Is a category with this code already in the category DB?
+    Returns True is so, else False.
+    """
+    cat = fetch_cat(code)
+    print(f"{cat=}")
+    return cat is not None
