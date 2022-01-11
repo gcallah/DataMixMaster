@@ -41,6 +41,9 @@ Page = namedtuple('Page', ['descr_nm',
                            'add_env'])
 APIs = adb.get_apis(active_only=True)
 
+OLD_COL_NM = 'old_col_nm'
+NEW_COL_NM = 'new_col_nm'
+
 LIB = [
     Page(descr_nm='Covid Unemployment Data by State',
          script=Path('covid_unemp.sh'),
@@ -51,28 +54,31 @@ LIB = [
     Page(descr_nm='Senior Loan Officer Opinion Survey - Commercial Loans '
                   '- Large and Middle-Market Firms',
          script=Path('../standard.sh'),
-         add_env={pg.AQL_FILE_NM: 'sfa_standard_fred.yaml',
-                  'col_nm': 'Percent',
+         add_env={pg.AQL_FILE_NM: 'sfa_fred.yaml',
                   'api_id': '42',
+                  OLD_COL_NM: 'Net % of Domestic Banks Tightening Standards for Commercial and Industrial Loans to Large and Middle-Market Firms',
+                  NEW_COL_NM: 'Percent',
                   pg.OUT_FILES: f'{PTML_DIR}/drtscilm.ptml,{OUT_DIR}/drtscilm.csv'}),
     Page(descr_nm='Senior Loan Officer Opinion Survey - Commercial Loans '
                   '- Small Firms',
          script=Path('../standard.sh'),
-         add_env={pg.AQL_FILE_NM: 'sfa_standard_fred.yaml',
-                  'col_nm': 'Percent',
+         add_env={pg.AQL_FILE_NM: 'sfa_fred.yaml',
+                  OLD_COL_NM: 'Net % of Domestic Banks Tightening Standards for Commercial and Industrial Loans to Small Firms',
+                  NEW_COL_NM: 'Percent',
                   'api_id': '43',
                   pg.OUT_FILES: f'{PTML_DIR}/drtscis.ptml,{OUT_DIR}/drtscis.csv'}),
     Page(descr_nm='Senior Loan Officer Opinion Survey - Consumer Loans',
          script=Path('../standard.sh'),
-         add_env={pg.AQL_FILE_NM: 'sfa_standard_fred.yaml',
-                  'col_nm': 'Percent',
+         add_env={pg.AQL_FILE_NM: 'sfa_fred.yaml',
+                  OLD_COL_NM: 'Senior Loan Officer Survey: Net % of Domestic Banks Tightening Standards on Consumer Loans, Credit Cards',
+                  NEW_COL_NM: 'Percent',
                   'api_id': '33',
                   pg.OUT_FILES: f'{PTML_DIR}/drtsclcc.ptml,{OUT_DIR}/drtsclcc.csv'}),
     Page(descr_nm='Unemployment Rate',
          script=Path('../standard.sh'),
          add_env={pg.AQL_FILE_NM: 'sfa_fred.yaml',
-                  'old_col_nm': 'Unemployment Rate',
-                  'new_col_nm': 'Percent',
+                  OLD_COL_NM: 'Unemployment Rate',
+                  NEW_COL_NM: 'Percent',
                   'api_id': '0',
                   pg.OUT_FILES: f'{PTML_DIR}/unrate.ptml,{OUT_DIR}/unrate.csv'}),
     Page(descr_nm='Total Unemployment Rate',
