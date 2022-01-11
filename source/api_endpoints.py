@@ -25,6 +25,7 @@ import common.str_utils as su
 
 import data.api_db as adb
 import data.cats as cats
+import data.apis as apis
 
 import source.api_common as acmn
 import source.data_set as ds
@@ -63,7 +64,7 @@ ENDPOINT_STR = "Available endpoints"
 SOURCE_DIR = os.getenv('SOURCE_DIR', default=Path(__file__).parent.absolute())
 PROJ_DIR = os.getenv('PROJ_DIR', default='')
 
-USE_MONGO = os.getenv('USE_MONGO', True)
+USE_MONGO_APIS = os.getenv('USE_MONGO_APIS', False)
 
 REQ_API_FLDS = [ds.NAME, ds.DESCR, ds.DTYPE, ds.STYPE, ds.OUR_HDRS,
                 ds.API_RESP_HDRS, ds.COLS, ds.DATA]
@@ -352,10 +353,14 @@ class APIs(Resource):
         Responds with information on all active APIs.
         """
         args = acmn.get_args(request)
-        if args.get(CAT) is None:
-            return adb.get_apis(active_only=True)
+        if not USE_MONGO_APIS:
+            if args.get(CAT) is None:
+                return adb.get_apis(active_only=True)
+            else:
+                return adb.get_apis_by_cat(args[CAT])
         else:
-            return adb.get_apis_by_cat(args[CAT])
+            # we will put in cat branch later!
+            return apis.fetch_APIs_as_dict()
 
 
 @api.route(FETCH_DATA)
