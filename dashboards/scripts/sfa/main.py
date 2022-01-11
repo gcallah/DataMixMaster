@@ -45,12 +45,12 @@ OLD_COL_NM = 'old_col_nm'
 NEW_COL_NM = 'new_col_nm'
 
 LIB = [
-    Page(descr_nm='Covid Unemployment Data by State',
-         script=Path('covid_unemp.sh'),
-         add_env={api.USE_INACT_APIS_STR: 'True'}),
-    Page(descr_nm='HMDA by State, Sex, and Race',
-         script=Path('hmda.sh'),
-         add_env={api.USE_INACT_APIS_STR: 'True'}),
+#     Page(descr_nm='Covid Unemployment Data by State',
+#          script=Path('covid_unemp.sh'),
+#          add_env={api.USE_INACT_APIS_STR: 'True'}),
+#     Page(descr_nm='HMDA by State, Sex, and Race',
+#          script=Path('hmda.sh'),
+#          add_env={api.USE_INACT_APIS_STR: 'True'}),
     Page(descr_nm='Senior Loan Officer Opinion Survey - Commercial Loans '
                   '- Large and Middle-Market Firms',
          script=Path('../standard.sh'),
@@ -150,145 +150,164 @@ LIB = [
                   pg.OUT_FILES: f'{PTML_DIR}/dgdsrl1q225sbea.ptml,{OUT_DIR}/dgdsrl1q225sbea.csv'}),
     Page(descr_nm='Real Personal Consumption Expenditures: Durable Goods',
          script=Path('../standard.sh'),
-         add_env={pg.AQL_FILE_NM: 'sfa_standard_fred.yaml',
+         add_env={pg.AQL_FILE_NM: 'sfa_fred.yaml',
                   'api_id': '59',
-                  'col_nm': 'Percent Change from Preceding Period, '
-                            'Seasonally Adjusted Annual Rate',
+                  OLD_COL_NM: 'Real Personal Consumption Expenditures: Goods: Durable Goods',
+                  NEW_COL_NM: 'Percent Change from Preceding Period, '
+                              'Seasonally Adjusted Annual Rate',
                   pg.OUT_FILES: f'{PTML_DIR}/ddurrl1q225sbea.ptml,{OUT_DIR}/ddurrl1q225sbea.csv'}),
     Page(descr_nm='Real Personal Consumption Expenditures: Non-Durable Goods',
          script=Path('../standard.sh'),
-         add_env={pg.AQL_FILE_NM: 'sfa_standard_fred.yaml',
+         add_env={pg.AQL_FILE_NM: 'sfa_fred.yaml',
                   'api_id': '60',
-                  'col_nm': 'Percent Change from Preceding Period, '
-                            'Seasonally Adjusted Annual Rate',
+                  OLD_COL_NM: 'Real Personal Consumption Expenditures: Goods: Nondurable Goods',
+                  NEW_COL_NM: 'Percent Change from Preceding Period, '
+                              'Seasonally Adjusted Annual Rate',
                   pg.OUT_FILES: f'{PTML_DIR}/dndgrl1q225sbea.ptml,{OUT_DIR}/dndgrl1q225sbea.csv'}),
     Page(descr_nm='Real Personal Consumption Expenditures: Services',
          script=Path('../standard.sh'),
-         add_env={pg.AQL_FILE_NM: 'sfa_standard_fred.yaml',
+         add_env={pg.AQL_FILE_NM: 'sfa_fred.yaml',
                   'api_id': '61',
-                  'col_nm': 'Percent Change from Preceding Period, '
-                            'Seasonally Adjusted Annual Rate',
+                  OLD_COL_NM: 'Real Personal Consumption Expenditures: Services',
+                  NEW_COL_NM: 'Percent Change from Preceding Period, '
+                              'Seasonally Adjusted Annual Rate',
                   pg.OUT_FILES: f'{PTML_DIR}/dserrl1q225sbea.ptml,{OUT_DIR}/dserrl1q225sbea.csv'}),
     Page(descr_nm='Real Gross Private Domestic Investment',
          script=Path('../standard.sh'),
-         add_env={pg.AQL_FILE_NM: 'sfa_standard_fred.yaml',
+         add_env={pg.AQL_FILE_NM: 'sfa_fred.yaml',
                   'api_id': '62',
-                  'col_nm': 'Percent Change from Preceding Period, '
-                            'Seasonally Adjusted Annual Rate',
+                  OLD_COL_NM: 'Real Gross Private Domestic Investment',
+                  NEW_COL_NM: 'Percent Change from Preceding Period, '
+                              'Seasonally Adjusted Annual Rate',
                   pg.OUT_FILES: f'{PTML_DIR}/a006rl1q225sbea.ptml,{OUT_DIR}/a006rl1q225sbea.csv'}),
     Page(descr_nm='Real Gross Private Domestic Investment: Fixed Investment',
          script=Path('../standard.sh'),
-         add_env={pg.AQL_FILE_NM: 'sfa_standard_fred.yaml',
+         add_env={pg.AQL_FILE_NM: 'sfa_fred.yaml',
                   'api_id': '63',
-                  'col_nm': 'Percent Change from Preceding Period, '
-                            'Seasonally Adjusted Annual Rate',
+                  OLD_COL_NM: 'Real Gross Private Domestic Investment: Fixed Investment',
+                  NEW_COL_NM: 'Percent Change from Preceding Period, '
+                              'Seasonally Adjusted Annual Rate',
                   pg.OUT_FILES: f'{PTML_DIR}/a007rl1q225sbea.ptml,{OUT_DIR}/a007rl1q225sbea.csv'}),
     Page(descr_nm='Real Gross Private Domestic Investment: Fixed Investment: '
                   'Nonresidential',
          script=Path('../standard.sh'),
-         add_env={pg.AQL_FILE_NM: 'sfa_standard_fred.yaml',
+         add_env={pg.AQL_FILE_NM: 'sfa_fred.yaml',
                   'api_id': '64',
-                  'col_nm': 'Percent Change from Preceding Period, '
-                            'Seasonally Adjusted Annual Rate',
+                  OLD_COL_NM: 'Real Gross Private Domestic Investment: Fixed Investment: Nonresidential',
+                  NEW_COL_NM: 'Percent Change from Preceding Period, '
+                              'Seasonally Adjusted Annual Rate',
                   pg.OUT_FILES: f'{PTML_DIR}/a008rl1q225sbea.ptml,{OUT_DIR}/a008rl1q225sbea.csv'}),
     Page(descr_nm='Real Gross Private Domestic Investment: Fixed Investment: '
                   'Nonresidential: Structures',
          script=Path('../standard.sh'),
-         add_env={pg.AQL_FILE_NM: 'sfa_standard_fred.yaml',
+         add_env={pg.AQL_FILE_NM: 'sfa_fred.yaml',
                   'api_id': '65',
-                  'col_nm': 'Percent Change from Preceding Period, '
-                            'Seasonally Adjusted Annual Rate',
+                  OLD_COL_NM: 'Real Gross Private Domestic Investment: Fixed Investment: Nonresidential: Structures',
+                  NEW_COL_NM: 'Percent Change from Preceding Period, '
+                              'Seasonally Adjusted Annual Rate',
                   pg.OUT_FILE: 'a009rl1q225sbea',
                   pg.OUT_FILES: f'{PTML_DIR}/a008rl1q225sbea.ptml,{OUT_DIR}/a008rl1q225sbea.csv'}),
     Page(descr_nm='Real Gross Private Domestic Investment: Fixed Investment: '
                   'Nonresidential: Equipment',
          script=Path('../standard.sh'),
-         add_env={pg.AQL_FILE_NM: 'sfa_standard_fred.yaml',
+         add_env={pg.AQL_FILE_NM: 'sfa_fred.yaml',
                   'api_id': '66',
-                  'col_nm': 'Percent Change from Preceding Period, '
-                            'Seasonally Adjusted Annual Rate',
+                  OLD_COL_NM: 'Real Gross Private Domestic Investment: Fixed Investment: Nonresidential: Equipment',
+                  NEW_COL_NM: 'Percent Change from Preceding Period, '
+                              'Seasonally Adjusted Annual Rate',
                   pg.OUT_FILES: f'{PTML_DIR}/y033rl1q225sbea.ptml,{OUT_DIR}/y033rl1q225sbea.csv'}),
     Page(descr_nm='Real Gross Private Domestic Investment: Fixed Investment: '
                   'Nonresidential: Intellectual Property Products',
          script=Path('../standard.sh'),
-         add_env={pg.AQL_FILE_NM: 'sfa_standard_fred.yaml',
+         add_env={pg.AQL_FILE_NM: 'sfa_fred.yaml',
                   'api_id': '67',
-                  'col_nm': 'Percent Change from Preceding Period, '
-                            'Seasonally Adjusted Annual Rate',
+                  OLD_COL_NM: 'Real Gross Private Domestic Investment: Fixed Investment: Nonresidential: Intellectual Property Products',
+                  NEW_COL_NM: 'Percent Change from Preceding Period, '
+                              'Seasonally Adjusted Annual Rate',
                   pg.OUT_FILE: 'y001rl1q225sbea',
                   pg.OUT_FILES: f'{PTML_DIR}/y001rl1q225sbea.ptml,{OUT_DIR}/y001rl1q225sbea.csv'}),
     Page(descr_nm='Real Gross Private Domestic Investment: Fixed Investment: Residential',
          script=Path('../standard.sh'),
-         add_env={pg.AQL_FILE_NM: 'sfa_standard_fred.yaml',
+         add_env={pg.AQL_FILE_NM: 'sfa_fred.yaml',
                   'api_id': '68',
-                  'col_nm': 'Percent Change from Preceding Period, '
-                            'Seasonally Adjusted Annual Rate',
+                  OLD_COL_NM: 'Real Gross Private Domestic Investment: Fixed Investment: Residential',
+                  NEW_COL_NM: 'Percent Change from Preceding Period, '
+                              'Seasonally Adjusted Annual Rate',
                   pg.OUT_FILES: f'{PTML_DIR}/a011rl1q225sbea.ptml,{OUT_DIR}/a011rl1q225sbea.csv'}),
     Page(descr_nm='Real Exports of Goods and Services',
          script=Path('../standard.sh'),
-         add_env={pg.AQL_FILE_NM: 'sfa_standard_fred.yaml',
+         add_env={pg.AQL_FILE_NM: 'sfa_fred.yaml',
                   'api_id': '69',
-                  'col_nm': 'Percent Change from Preceding Period, '
-                            'Seasonally Adjusted Annual Rate',
+                  OLD_COL_NM: 'Real Exports of Goods and Services',
+                  NEW_COL_NM: 'Percent Change from Preceding Period, '
+                              'Seasonally Adjusted Annual Rate',
                   pg.OUT_FILES: f'{PTML_DIR}/a020rl1q158sbea.ptml,{OUT_DIR}/a020rl1q158sbea.csv'}),
     Page(descr_nm='Real Exports of Goods',
          script=Path('../standard.sh'),
-         add_env={pg.AQL_FILE_NM: 'sfa_standard_fred.yaml',
+         add_env={pg.AQL_FILE_NM: 'sfa_fred.yaml',
                   'api_id': '70',
-                  'col_nm': 'Percent Change from Preceding Period, '
-                            'Seasonally Adjusted Annual Rate',
+                  OLD_COL_NM: 'Real Exports of Goods',
+                  NEW_COL_NM: 'Percent Change from Preceding Period, '
+                              'Seasonally Adjusted Annual Rate',
                   pg.OUT_FILES: f'{PTML_DIR}/a253rl1q225sbea.ptml,{OUT_DIR}/a253rl1q225sbea.csv'}),
     Page(descr_nm='Real Exports of Services',
          script=Path('../standard.sh'),
-         add_env={pg.AQL_FILE_NM: 'sfa_standard_fred.yaml',
+         add_env={pg.AQL_FILE_NM: 'sfa_fred.yaml',
                   'api_id': '71',
-                  'col_nm': 'Percent Change from Preceding Period, '
-                            'Seasonally Adjusted Annual Rate',
+                  OLD_COL_NM: 'Real Exports of Services',
+                  NEW_COL_NM: 'Percent Change from Preceding Period, '
+                              'Seasonally Adjusted Annual Rate',
                   pg.OUT_FILES: f'{PTML_DIR}/a646rl1q225sbea.ptml,{OUT_DIR}/a646rl1q225sbea.csv'}),
     Page(descr_nm='Real Imports of Goods and Services',
          script=Path('../standard.sh'),
-         add_env={pg.AQL_FILE_NM: 'sfa_standard_fred.yaml',
+         add_env={pg.AQL_FILE_NM: 'sfa_fred.yaml',
                   'api_id': '72',
-                  'col_nm': 'Percent Change from Preceding Period, '
-                            'Seasonally Adjusted Annual Rate',
+                  OLD_COL_NM: 'Real Imports of Goods and Services',
+                  NEW_COL_NM: 'Percent Change from Preceding Period, '
+                              'Seasonally Adjusted Annual Rate',
                   pg.OUT_FILES: f'{PTML_DIR}/a021rl1q158sbea.ptml,{OUT_DIR}/a021rl1q158sbea.csv'}),
     Page(descr_nm='Real Imports of Goods',
          script=Path('../standard.sh'),
-         add_env={pg.AQL_FILE_NM: 'sfa_standard_fred.yaml',
+         add_env={pg.AQL_FILE_NM: 'sfa_fred.yaml',
                   'api_id': '73',
-                  'col_nm': 'Percent Change from Preceding Period, '
-                            'Seasonally Adjusted Annual Rate',
+                  OLD_COL_NM: 'Real Imports of Goods',
+                  NEW_COL_NM: 'Percent Change from Preceding Period, '
+                              'Seasonally Adjusted Annual Rate',
                   pg.OUT_FILES: f'{PTML_DIR}/a255rl1q225sbea.ptml,{OUT_DIR}/a255rl1q225sbea.csv'}),
     Page(descr_nm='Real Imports of Services',
          script=Path('../standard.sh'),
-         add_env={pg.AQL_FILE_NM: 'sfa_standard_fred.yaml',
+         add_env={pg.AQL_FILE_NM: 'sfa_fred.yaml',
                   'api_id': '74',
-                  'col_nm': 'Percent Change from Preceding Period, '
-                            'Seasonally Adjusted Annual Rate',
+                  OLD_COL_NM: 'Real Imports of Services',
+                  NEW_COL_NM: 'Percent Change from Preceding Period, '
+                              'Seasonally Adjusted Annual Rate',
                   pg.OUT_FILES: f'{PTML_DIR}/a656rl1q225sbea.ptml,{OUT_DIR}/a656rl1q225sbea.csv'}),
     Page(descr_nm='Real Government Consumption Expenditures and Gross '
                   'Investment',
          script=Path('../standard.sh'),
-         add_env={pg.AQL_FILE_NM: 'sfa_standard_fred.yaml',
+         add_env={pg.AQL_FILE_NM: 'sfa_fred.yaml',
                   'api_id': '75',
-                  'col_nm': 'Percent Change from Preceding Period, '
-                            'Seasonally Adjusted Annual Rate',
+                  OLD_COL_NM: 'Real Gov Consumption Expenditures & Gross Investment (% Change)',
+                  NEW_COL_NM: 'Percent Change from Preceding Period, '
+                              'Seasonally Adjusted Annual Rate',
                   pg.OUT_FILES: f'{PTML_DIR}/a822rl1q225sbea.ptml,{OUT_DIR}/a822rl1q225sbea.csv'}),
     Page(descr_nm='Real Government Consumption Expenditures and Gross '
                   'Investment: Federal',
          script=Path('../standard.sh'),
-         add_env={pg.AQL_FILE_NM: 'sfa_standard_fred.yaml',
+         add_env={pg.AQL_FILE_NM: 'sfa_fred.yaml',
                   'api_id': '76',
-                  'col_nm': 'Percent Change from Preceding Period, '
-                            'Seasonally Adjusted Annual Rate',
+                  OLD_COL_NM: 'Real Gov Consumption Expenditures & Gross Investment: Federal (% Change)',
+                  NEW_COL_NM: 'Percent Change from Preceding Period, '
+                              'Seasonally Adjusted Annual Rate',
                   pg.OUT_FILES: f'{PTML_DIR}/a823rl1q225sbea.ptml,{OUT_DIR}/a823rl1q225sbea.csv'}),
     Page(descr_nm='Real Government Consumption Expenditures and Gross '
                   'Investment: Federal: National Defense',
          script=Path('../standard.sh'),
-         add_env={pg.AQL_FILE_NM: 'sfa_standard_fred.yaml',
+         add_env={pg.AQL_FILE_NM: 'sfa_fred.yaml',
                   'api_id': '77',
-                  'col_nm': 'Percent Change from Preceding Period, '
-                            'Seasonally Adjusted Annual Rate',
+                  OLD_COL_NM: 'Real Gov Consumption Expenditures & Gross Investment: Federal: National Defense (% Change)',
+                  NEW_COL_NM: 'Percent Change from Preceding Period, '
+                              'Seasonally Adjusted Annual Rate',
                   pg.OUT_FILES: f'{PTML_DIR}/a824rl1q225sbea.ptml,{OUT_DIR}/a824rl1q225sbea.csv'}),
     Page(descr_nm='Real Government Consumption Expenditures and Gross '
                   'Investment: Federal: Nondefense',
