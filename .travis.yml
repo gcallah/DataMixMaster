@@ -18,6 +18,10 @@ script:
     - echo "Running script section ..."
     - make all_tests
 
+# Due to an error in Travis' own system, it seems heroku deploys aren't working
+# at this moment. TODO: Uncomment and see if Travis' fixed this.
+# See https://github.com/travis-ci/dpl/issues/1248 for more info on this.
+#
 # deploy:
 #     - echo "Running deploy section ..."
 #     - provider: heroku
