@@ -19,6 +19,7 @@ script:
     - make all_tests
 
 deploy:
+    - echo "Running deploy section ..."
     - provider: heroku
       skip_cleanup: true
       api_key: $HEROKU_API_TOKEN
