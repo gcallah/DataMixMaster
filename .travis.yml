@@ -15,6 +15,7 @@ env:
     global:
         - KOUKOU_HOME=/home/travis/build/AthenaKouKou/APIMixMaster
         - PYTHONPATH=$KOUKOU_HOME:$(pwd):$PYTHONPATH
+        - USE_MONGO_APIS=1
 
 script:
     - echo "Running script section ..."

@@ -10,7 +10,7 @@ API_DOESNT_EXIST = -2
 db_nm = dbc.get_db_variant(dbc.API_DB)
 API_COLLECT = 'APIs'
 API_ID = 'API_ID'
-CAT = 'cat'
+CAT = 'cat_code'
 
 
 # In the future, maybe we handle this differently.
