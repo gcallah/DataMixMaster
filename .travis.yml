@@ -13,10 +13,11 @@ install:
 
 env:
     - KOUKOU_HOME=/home/travis/build/AthenaKouKou/APIMixMaster
-    - PYTHONPATH=$KOUKOU_HOME:$(pwd)
+    - PYTHONPATH=$KOUKOU_HOME:$(pwd):$PYTHONPATH
 
 script:
     - echo "Running script section ..."
+    - echo $PYTHONPATH
     - make all_tests
 
 # Due to an error in Travis' own system, it seems heroku deploys aren't working
