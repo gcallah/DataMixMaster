@@ -359,9 +359,11 @@ class APIs(Resource):
             else:
                 return adb.get_apis_by_cat(args[CAT])
         else:
-            # we will put in cat branch later!
             print("Fetching APIs from Mongo.")
-            return apis.fetch_APIs_as_dict()
+            if args.get(CAT) is None:
+                return apis.fetch_APIs_as_dict()
+            else:
+                return apis.fetch_APIs_by_cat_as_dict(args[CAT])
 
 
 @api.route(FETCH_DATA)
