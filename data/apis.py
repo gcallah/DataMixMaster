@@ -43,19 +43,29 @@ def fetch_API(api_id: str):
                          filters={API_ID: api_id})
 
 
-def fetch_APIs_as_dict():
+def fetch_APIs_as_dict() -> dict:
     """
     For backwards compatibility, we provide a way to
     fetch APIs so they come back as they used to.
     """
     API_list = fetch_APIs()
-    API_dict = API_list_to_API_dict(API_list)
-    print(API_dict)
-    return API_dict
+    return API_list_to_API_dict(API_list)
 
 
 def fetch_APIs_by_cat(cat: str) -> dict:
+    """
+    Fetch all APIs for one category.
+    """
     return dbc.select(db_nm, API_COLLECT, {CAT: cat})
+
+
+def fetch_APIs_by_cat_as_dict(cat: str) -> dict:
+    """
+    For backwards compatibility, we provide a way to
+    fetch APIs by cat so they come back as dict.
+    """
+    API_list = fetch_APIs_by_cat(cat)
+    return API_list_to_API_dict(API_list)
 
 
 def create_API(api_id: str, **kwargs):
