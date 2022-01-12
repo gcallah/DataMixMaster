@@ -12,8 +12,9 @@ install:
     - pip install -r requirements-dev.txt
 
 env:
-    - KOUKOU_HOME=/home/travis/build/AthenaKouKou/APIMixMaster
-    - PYTHONPATH=$KOUKOU_HOME:$(pwd):$PYTHONPATH
+    global:
+        - KOUKOU_HOME=/home/travis/build/AthenaKouKou/APIMixMaster
+        - PYTHONPATH=$KOUKOU_HOME:$(pwd):$PYTHONPATH
 
 script:
     - echo "Running script section ..."
