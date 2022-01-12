@@ -7,7 +7,7 @@ import data.apis as apis
 from data.cats import A_KNOWN_CAT_NM, CAT_NM
 
 
-TEST_API_ID = '-1'
+TEST_API_ID = '1'
 GARBAGE_API_ID = 'an api id we would never use'
 
 
@@ -16,7 +16,7 @@ def api():
     """
     Creates an API for the tests. Deletes it after the test is finished.
     """
-    apis.create_API(TEST_API_ID)
+    apis.create_API(TEST_API_ID, cat=A_KNOWN_CAT_NM)
     yield
     apis.del_API(TEST_API_ID)
 
@@ -57,9 +57,6 @@ def test_fetch_APIs_as_dict(api):
     assert(len(api_dict) > 0)
 
 
-@pytest.mark.skip(
-    "Skipping until we develop a fixture to insert test data."
-)
 def test_fetch_APIs_by_cat():
     """
     We will use a known API cat here.
