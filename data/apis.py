@@ -10,6 +10,7 @@ API_DOESNT_EXIST = -2
 db_nm = dbc.get_db_variant(dbc.API_DB)
 API_COLLECT = 'APIs'
 API_ID = 'API_ID'
+ACTIVE = 'active'
 CAT = 'cat_code'
 
 
@@ -28,11 +29,14 @@ def API_list_to_API_dict(API_list):
     return API_dict
 
 
-def fetch_APIs():
+def fetch_APIs(active_only: bool = True):
     """
-    Fetch all APIs: returns a list.
+    Fetch all APIs (both active and inactive): returns a list.
     """
-    return dbc.fetch_all(db_nm, API_COLLECT)
+    if active_only:
+        return dbc.select(db_nm, API_COLLECT, filters={ACTIVE: True})
+    else:
+        return dbc.fetch_all(db_nm, API_COLLECT)
 
 
 def fetch_API(api_id: str):
@@ -52,7 +56,7 @@ def fetch_APIs_as_dict() -> dict:
     return API_list_to_API_dict(API_list)
 
 
-def fetch_APIs_by_cat(cat: str) -> dict:
+def fetch_APIs_by_cat(cat: str, active_only: bool = True) -> dict:
     """
     Fetch all APIs for one category.
     """

@@ -14,9 +14,12 @@ GARBAGE_API_ID = 'an api id we would never use'
 @pytest.fixture(scope='function')
 def api():
     """
-    Creates an API for the tests. Deletes it after the test is finished.
+    Creates an active API for the tests. Deletes it after the test is finished.
     """
-    apis.create_API(TEST_API_ID, cat=A_KNOWN_CAT_NM)
+    apis.create_API(
+        TEST_API_ID,
+        **{apis.CAT: A_KNOWN_CAT_NM, apis.ACTIVE: True}
+    )
     yield
     apis.del_API(TEST_API_ID)
 
