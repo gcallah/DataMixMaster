@@ -23,7 +23,6 @@ import subscription as sb
 import common.params as prms
 import common.str_utils as su
 
-import data.api_db as adb
 import data.cats as cats
 import data.apis as apis
 
@@ -63,8 +62,6 @@ LOCAL_HOST = '127.0.0.1'
 ENDPOINT_STR = "Available endpoints"
 SOURCE_DIR = os.getenv('SOURCE_DIR', default=Path(__file__).parent.absolute())
 PROJ_DIR = os.getenv('PROJ_DIR', default='')
-
-USE_MONGO_APIS = os.getenv('USE_MONGO_APIS', False)
 
 REQ_API_FLDS = [ds.NAME, ds.DESCR, ds.DTYPE, ds.STYPE, ds.OUR_HDRS,
                 ds.API_RESP_HDRS, ds.COLS, ds.DATA]
@@ -353,17 +350,10 @@ class APIs(Resource):
         Responds with information on all active APIs.
         """
         args = acmn.get_args(request)
-        if not USE_MONGO_APIS:
-            if args.get(CAT) is None:
-                return adb.get_apis(active_only=True)
-            else:
-                return adb.get_apis_by_cat(args[CAT])
+        if args.get(CAT) is None:
+            return apis.fetch_APIs_as_dict()
         else:
-            print("Fetching APIs from Mongo.")
-            if args.get(CAT) is None:
-                return apis.fetch_APIs_as_dict()
-            else:
-                return apis.fetch_APIs_by_cat_as_dict(args[CAT])
+            return apis.fetch_APIs_by_cat_as_dict(args[CAT])
 
 
 @api.route(FETCH_DATA)
