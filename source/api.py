@@ -13,7 +13,7 @@ from requests.models import Response
 
 import common.params as prms
 from exceptions.exceptions import APINotFoundError, InactiveAPIError
-import data.api_db as adb
+import data.apis as apis
 
 # our API fields
 from common.str_utils import is_true
@@ -82,7 +82,7 @@ def get_api(api_id: Union[str, int]) -> dict:
     api : dict
         The API object from the DB.
     """
-    api = adb.get_apis(active_only=False).get(str(api_id))
+    api = apis.fetch_API(str(api_id))
     _validate_API(api, api_id)
     return api
 

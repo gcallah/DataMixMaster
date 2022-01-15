@@ -83,6 +83,7 @@ def subproc_fetch(env) -> DataSet:
         http_code, content = result.stdout.split(SUB_PROC_RESP_SEP)
         http_code = int(http_code)
     except ValueError as err:
+        lg.log_error(err)
         raise UnknownSubprocessError(
             f'\nsubprocess stderr: {result.stderr}'
             f'\ncalling process error: {str(err)}'

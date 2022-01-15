@@ -66,6 +66,7 @@ def test_api_not_found(client):
     assert result.status_code == NOT_FOUND
 
 
+@pytest.mark.skip("Need to either mock API or create one for this test.")
 def test_call_inactive_api(client):
     """
     We should refuse to call apis marked as inactive in our DB.
@@ -74,6 +75,7 @@ def test_call_inactive_api(client):
     assert result.status_code == FORBIDDEN
 
 
+@pytest.mark.skip("Need to either mock API or create one for this test.")
 def test_api_fields(client):
     """
     Check if required fields are returned for an API.
@@ -91,6 +93,7 @@ def test_api_fields(client):
             assert field in col_json
 
 
+@pytest.mark.skip("Need to either mock API or create one for this test.")
 def test_default_title(client):
     """
     Test that if no title is explicitly given, we default the DataSet's name
@@ -102,6 +105,7 @@ def test_default_title(client):
     assert resp_json[ds.NAME] == api[ds.NAME]
 
 
+@pytest.mark.skip("Need to either mock API or create one for this test.")
 def test_change_api_ds_title(client):
     """
     Check if client can change the DataSet's title.
@@ -112,6 +116,7 @@ def test_change_api_ds_title(client):
     assert resp_json[ds.NAME] == new_title
 
 
+@pytest.mark.skip("Need to either mock API or create one for this test.")
 def test_fetch_get_api_ids(client):
     """
     Test that we can fetch from a single api from GET /fetch_data
@@ -120,6 +125,7 @@ def test_fetch_get_api_ids(client):
     assert resp.status_code == OK
 
 
+@pytest.mark.skip("Need to either mock API or create one for this test.")
 def test_simple_join_get_w_yaml(client):
     """
     Test that we can request a simple join of two endpoints via GET with
@@ -129,6 +135,7 @@ def test_simple_join_get_w_yaml(client):
     assert resp.status_code == OK
 
 
+@pytest.mark.skip("Need to either mock API or create one for this test.")
 def test_simple_join_get_no_yaml(client):
     """
     Test that we can request a simple join of two endpoints via GET with
@@ -138,6 +145,7 @@ def test_simple_join_get_no_yaml(client):
     assert resp.status_code == OK
 
 
+@pytest.mark.skip("Need to either mock API or create one for this test.")
 def test_change_joined_ds_title(client):
     """
     Check if required fields are returned for an API.
@@ -148,11 +156,13 @@ def test_change_joined_ds_title(client):
     assert resp_json[ds.NAME] == new_title
 
 
+@pytest.mark.skip("Need to either mock API or create one for this test.")
 def test_csv_fetch(client):
     resp = client.get(f'{endp.FETCH_DATA}?{API_IDS}=15&fmt=csv')
     assert resp.status_code == OK
 
 
+@pytest.mark.skip("Need to either mock API or create one for this test.")
 def test_html_fetch(client):
     resp = client.get(f'{endp.FETCH_DATA}?{API_IDS}=15&fmt=html')
     assert resp.status_code == OK
