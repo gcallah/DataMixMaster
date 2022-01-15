@@ -11,11 +11,11 @@ TEST_CAT_KEY = 'MACRO'
 NONSENSE_CAT_KEY = 'WACKY!'
 
 KOUKOU_DIR = pathlib.Path(os.getenv('KOUKOU_HOME', '.'))
-DATA_DIR = KOUKOU_DIR / 'data'
+JSON_DB_DIR = KOUKOU_DIR / 'data' / 'json_db'
 API_DB = 'APIs.json'
-API_PATH = DATA_DIR / API_DB
+API_PATH = JSON_DB_DIR / API_DB
 CAT_DB = 'categories.json'
-CAT_PATH = DATA_DIR / CAT_DB
+CAT_PATH = JSON_DB_DIR / CAT_DB
 
 # API fields
 ACTIVE = 'active'

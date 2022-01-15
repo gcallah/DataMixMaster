@@ -19,8 +19,8 @@ TEST_CAT = 'cat'
 TEST_DOMAIN_TYPE = 'test domain type'
 
 
-@mock.patch('data.api_db.load_table')
-@mock.patch('data.api_db._overwrite_table')
+@mock.patch('data.json_db.api_db.load_table')
+@mock.patch('data.json_db.api_db._overwrite_table')
 def test_add_data_source(overwrite_table, load_table):
     """
     Test that we can add a fred datasource to the

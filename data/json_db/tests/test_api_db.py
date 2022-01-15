@@ -1,7 +1,7 @@
 """
 Tests for our category database code.
 """
-import data.api_db as adb
+import data.json_db.api_db as adb
 
 
 def test_get_all_apis():
