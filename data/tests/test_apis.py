@@ -86,3 +86,12 @@ def test_fetch_APIs_by_subset(api):
     for api in api_list:
         # every api fetched should be of this cat:
         assert(api[apis.SUBSET][apis.A_KNOWN_SUBSET] == 1)
+
+
+def test_fetch_APIs_by_subset_as_dict(api):
+    """
+    Test that we can return a subset of APIs as a dict.
+    """
+    api_dict = apis.fetch_APIs_by_subset_as_dict(apis.A_KNOWN_SUBSET)
+    assert(isinstance(api_dict, dict))
+    assert len(api_dict) > 0

@@ -88,6 +88,15 @@ def fetch_APIs_by_subset(subset_nm: str) -> dict:
     )
 
 
+def fetch_APIs_by_subset_as_dict(subset_nm: str) -> dict:
+    """
+    For backwards compatibility, we provide a way to
+    fetch APIs by subset so they come back as dict.
+    """
+    API_list = fetch_APIs_by_subset(subset_nm)
+    return API_list_to_API_dict(API_list)
+
+
 def create_API(api_id: str, **kwargs):
     """
     Creates a new API.
