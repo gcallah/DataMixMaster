@@ -18,7 +18,6 @@ import subprocess
 from collections import namedtuple
 from pathlib import Path
 
-from data import api_db as adb
 import dashboards.scripts.page_gen as pg
 import converters.ptml_conv as pconv
 
@@ -32,8 +31,6 @@ TEMPLATES_DIR = os.getenv(
 Page = namedtuple('Page', ['descr_nm',
                            'script',
                            'add_env'])
-APIs = adb.get_apis(active_only=True)
-
 LIB = [
     Page(descr_nm='Exports of Goods and Services',
          script=Path('../standard.sh'),

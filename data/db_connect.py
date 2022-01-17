@@ -4,6 +4,7 @@ This file contains some common MongoDB code.
 import os
 import json
 import pymongo as pm
+import common.log as lg
 from pymongo.server_api import ServerApi
 import bson.json_util as bsutil
 
@@ -75,12 +76,12 @@ def connectDB():
     """
     global client
     if client is None:  # not connected yet!
-        print("Setting client because it is None.")
+        lg.log_debug("Setting client because it is None.")
         if os.environ.get("LOCAL_MONGO", REMOTE) == LOCAL:
-            print("Connecting to Mongo locally.")
+            lg.log_debug("Connecting to Mongo locally.")
             client = pm.MongoClient()
         else:
-            print("Connecting to Mongo remotely.")
+            lg.log_debug("Connecting to Mongo remotely.")
             settings = get_server_settings()
             # do we need a default DB?
             # some of the below params are just Mongo default:
