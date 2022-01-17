@@ -2,6 +2,7 @@
 This is our interface to our categories data.
 """
 import data.db_connect as dbc
+import data.cats as cats
 
 SUCCESS = 0
 API_EXISTS = -1
@@ -11,7 +12,11 @@ db_nm = dbc.get_db_variant(dbc.API_DB)
 API_COLLECT = 'APIs'
 API_ID = 'API_ID'
 ACTIVE = 'active'
-CAT = 'cat_code'
+SUBSET = 'APIsubset'
+SUBSET_MBR = 1  # marks API a member of an API subset
+
+# for testing
+A_KNOWN_SUBSET = 'KouKou'
 
 
 # In the future, maybe we handle this differently.
@@ -60,7 +65,7 @@ def fetch_APIs_by_cat(cat: str, active_only: bool = True) -> dict:
     """
     Fetch all APIs for one category.
     """
-    return dbc.select(db_nm, API_COLLECT, {CAT: cat})
+    return dbc.select(db_nm, API_COLLECT, {cats.CAT_CODE: cat})
 
 
 def fetch_APIs_by_cat_as_dict(cat: str) -> dict:
@@ -70,6 +75,17 @@ def fetch_APIs_by_cat_as_dict(cat: str) -> dict:
     """
     API_list = fetch_APIs_by_cat(cat)
     return API_list_to_API_dict(API_list)
+
+
+def fetch_APIs_by_subset(subset_nm: str) -> dict:
+    """
+    Fetch all APIs belonging to the listed subsets.
+    """
+    return dbc.select(
+        db_nm,
+        API_COLLECT,
+        {SUBSET: {subset_nm: SUBSET_MBR}}
+    )
 
 
 def create_API(api_id: str, **kwargs):

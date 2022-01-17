@@ -4,7 +4,7 @@ This file tests our API database code.
 import pytest
 
 import data.apis as apis
-from data.cats import A_KNOWN_CAT_NM, CAT_NM
+import data.cats as cats
 
 
 TEST_API_ID = '1'
@@ -18,7 +18,11 @@ def api():
     """
     apis.create_API(
         TEST_API_ID,
-        **{apis.CAT: A_KNOWN_CAT_NM, apis.ACTIVE: True}
+        **{
+            cats.CAT_CODE: cats.A_KNOWN_CAT_CODE,
+            apis.ACTIVE: True,
+            apis.SUBSET: {apis.A_KNOWN_SUBSET: apis.SUBSET_MBR},
+        }
     )
     yield
     apis.del_API(TEST_API_ID)
@@ -60,12 +64,25 @@ def test_fetch_APIs_as_dict(api):
     assert(len(api_dict) > 0)
 
 
-def test_fetch_APIs_by_cat():
+def test_fetch_APIs_by_cat(api):
     """
     We will use a known API cat here.
     """
-    api_list = apis.fetch_APIs_by_cat(A_KNOWN_CAT_NM)
+    api_list = apis.fetch_APIs_by_cat(cats.A_KNOWN_CAT_CODE)
     assert(isinstance(api_list, list))
+    assert len(api_list) > 0
     for api in api_list:
         # every api fetched should be of this cat:
-        assert(api[CAT_NM] == A_KNOWN_CAT_NM)
+        assert(api[cats.CAT_CODE] == cats.A_KNOWN_CAT_CODE)
+
+
+def test_fetch_APIs_by_subset(api):
+    """
+    We will use a known API subset here.
+    """
+    api_list = apis.fetch_APIs_by_subset(apis.A_KNOWN_SUBSET)
+    assert(isinstance(api_list, list))
+    assert len(api_list) > 0
+    for api in api_list:
+        # every api fetched should be of this cat:
+        assert(api[apis.SUBSET][apis.A_KNOWN_SUBSET] == 1)

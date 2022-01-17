@@ -12,7 +12,7 @@ CAT_COLLECT = 'categories'
 CAT_CODE = 'cat_code'
 CAT_NM = 'cat_name'
 
-A_KNOWN_CAT_NM = 'MACRO'
+A_KNOWN_CAT_CODE = 'MACRO'
 
 
 # In the future, maybe we handle this differently.
