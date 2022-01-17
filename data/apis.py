@@ -97,7 +97,7 @@ def fetch_APIs_by_subset_as_dict(subset_nm: str) -> dict:
     return API_list_to_API_dict(API_list)
 
 
-def create_API(api_id: str, **kwargs):
+def create_api(api_id: str, **kwargs):
     """
     Creates a new API.
 
@@ -124,7 +124,7 @@ def API_exists(api_id: str):
     return API is not None
 
 
-def del_API(api_id: str):
+def del_api(api_id: str):
     """
     Deletes an API.
     If the api id doesn't exist,
