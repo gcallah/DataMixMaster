@@ -104,39 +104,38 @@ def test_api_fields(client, api):
             assert field in col_json
 
 
-@pytest.mark.skip("Need to either mock API or create one for this test.")
-def test_default_title(client):
+def test_default_title(client, api):
     """
     Test that if no title is explicitly given, we default the DataSet's name
     to the API's name.
     """
-    api = get_api('15')
-    resp = client.get(f'{endp.FETCH_DATA}?{API_IDS}=15')
+    api = get_api(apis.TEST_API_ID)
+    resp = client.get(f'{endp.FETCH_DATA}?{API_IDS}={apis.TEST_API_ID}')
     resp_json = resp.json
     assert resp_json[ds.NAME] == api[ds.NAME]
 
 
-@pytest.mark.skip("Need to either mock API or create one for this test.")
-def test_change_api_ds_title(client):
+def test_change_api_ds_title(client, api):
     """
     Check if client can change the DataSet's title.
     """
     new_title = "new_title"
-    resp = client.get(f'{endp.FETCH_DATA}?{API_IDS}=0&title={new_title}')
+    resp = client.get(
+        f'{endp.FETCH_DATA}?{API_IDS}={apis.TEST_API_ID}&title={new_title}'
+    )
     resp_json = resp.get_json()
     assert resp_json[ds.NAME] == new_title
 
 
-@pytest.mark.skip("Need to either mock API or create one for this test.")
-def test_fetch_get_api_ids(client):
+def test_fetch_get_api_ids(client, api):
     """
     Test that we can fetch from a single api from GET /fetch_data
     """
-    resp = client.get(f'{endp.FETCH_DATA}?{API_IDS}=0')
+    resp = client.get(f'{endp.FETCH_DATA}?{API_IDS}={apis.TEST_API_ID}')
     assert resp.status_code == OK
 
 
-@pytest.mark.skip("Need to either mock API or create one for this test.")
+@pytest.mark.skip("Need to either mock or create two APIs for this test.")
 def test_simple_join_get_w_yaml(client):
     """
     Test that we can request a simple join of two endpoints via GET with
@@ -146,7 +145,7 @@ def test_simple_join_get_w_yaml(client):
     assert resp.status_code == OK
 
 
-@pytest.mark.skip("Need to either mock API or create one for this test.")
+@pytest.mark.skip("Need to either mock or create two APIs for this test.")
 def test_simple_join_get_no_yaml(client):
     """
     Test that we can request a simple join of two endpoints via GET with
@@ -167,10 +166,10 @@ def test_change_joined_ds_title(client):
     assert resp_json[ds.NAME] == new_title
 
 
-@pytest.mark.skip("Need to either mock API or create one for this test.")
-def test_csv_fetch(client):
-    resp = client.get(f'{endp.FETCH_DATA}?{API_IDS}=15&fmt=csv')
+def test_csv_fetch(client, api):
+    resp = client.get(f'{endp.FETCH_DATA}?{API_IDS}={apis.TEST_API_ID}&fmt=csv')
     assert resp.status_code == OK
+    # TODO: perhaps assert something about the content type (MIME type)?
 
 
 @pytest.mark.skip("Need to either mock API or create one for this test.")
