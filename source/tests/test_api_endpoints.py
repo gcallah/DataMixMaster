@@ -87,8 +87,7 @@ def test_call_inactive_api(client):
     assert result.status_code == FORBIDDEN
 
 
-@pytest.mark.skip("Need to either mock API or create one for this test.")
-def test_api_fields(client):
+def test_api_fields(client, api):
     """
     Check if required fields are returned for an API.
     """

@@ -13,9 +13,19 @@ API_DOESNT_EXIST = -2
 db_nm = dbc.get_db_variant(dbc.API_DB)
 API_COLLECT = 'APIs'
 API_ID = 'API_ID'
+API_NM = 'name'
 ACTIVE = 'active'
+DESCR = 'descr'
+DTYPE = 'dtype'
+STYPE = 'stype'
+COL_HDR_PATH = 'col_hdr_path'
+COL_HDR_KIND = 'col_hdr_kind'
+DATA_PATH = 'data_path'
+DATA_KIND = 'data_kind'
+URL = 'url'
+PARAMS = 'params'
 SUBSET = 'APIsubset'
-SUBSET_MBR = 1  # marks API a member of an API subset
+IS_SUBSET_MBR = 1  # marks API a member of an API subset
 
 
 # In the future, maybe we handle this differently.
@@ -83,7 +93,7 @@ def fetch_APIs_by_subset(subset_nm: str) -> dict:
     return dbc.select(
         db_nm,
         API_COLLECT,
-        {SUBSET: {subset_nm: SUBSET_MBR}}
+        {SUBSET: {subset_nm: IS_SUBSET_MBR}}
     )
 
 
@@ -140,8 +150,22 @@ def del_api(api_id: str):
 
 # For Testing:
 
-A_KNOWN_SUBSET = 'KouKou'
+TEST_SUBSET = 'KouKou'
 TEST_API_ID = '1'
+TEST_API_NM = 'Personal Saving Rate [FRED]'
+TEST_DESCR = 'FRED Personal Saving Rate'
+TEST_DTYPE = 'time series'
+TEST_STYPE = '1M'
+TEST_COL_HDR_PATH = ['observations']
+TEST_COL_HDR_KIND = 'key'
+TEST_DATA_PATH = ['observations']
+TEST_DATA_KIND = 'value'
+TEST_URL = 'https://api.stlouisfed.org/fred/series/observations'
+TEST_PARAMS = {
+    "series_id": "PSAVERT",
+    "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
+    "file_type": "json"
+}
 
 
 def create_test_api():
@@ -151,9 +175,19 @@ def create_test_api():
     ret = create_api(
         TEST_API_ID,
         **{
-            cats.CAT_CODE: cats.A_KNOWN_CAT_CODE,
             ACTIVE: True,
-            SUBSET: {A_KNOWN_SUBSET: SUBSET_MBR},
+            API_NM: TEST_API_NM,
+            DESCR: TEST_DESCR,
+            cats.CAT_CODE: cats.A_KNOWN_CAT_CODE,
+            DTYPE: TEST_DTYPE,
+            STYPE: TEST_STYPE,
+            COL_HDR_PATH: TEST_COL_HDR_PATH,
+            COL_HDR_KIND: TEST_COL_HDR_KIND,
+            DATA_PATH: TEST_DATA_PATH,
+            DATA_KIND: TEST_DATA_KIND,
+            URL: TEST_URL,
+            PARAMS: TEST_PARAMS,
+            SUBSET: {TEST_SUBSET: IS_SUBSET_MBR},
         }
     )
     # If we try to insert an API that already exists while testing,
