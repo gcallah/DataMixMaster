@@ -169,13 +169,13 @@ def test_change_joined_ds_title(client):
 def test_csv_fetch(client, api):
     resp = client.get(f'{endp.FETCH_DATA}?{API_IDS}={apis.TEST_API_ID}&fmt=csv')
     assert resp.status_code == OK
-    # TODO: perhaps assert something about the content type (MIME type)?
+    # TODO: assert the response is parsable as csv
 
 
-@pytest.mark.skip("Need to either mock API or create one for this test.")
-def test_html_fetch(client):
-    resp = client.get(f'{endp.FETCH_DATA}?{API_IDS}=15&fmt=html')
+def test_html_fetch(client, api):
+    resp = client.get(f'{endp.FETCH_DATA}?{API_IDS}={apis.TEST_API_ID}&fmt=html')
     assert resp.status_code == OK
+    # TODO: assert the response is parsable as html
 
 
 @pytest.mark.skip(
