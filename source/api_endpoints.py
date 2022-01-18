@@ -357,10 +357,7 @@ class APIs(Resource):
         Responds with information on all active APIs.
         """
         args = acmn.get_args(request)
-        if args.get(CAT) is None:
-            return apis.fetch_APIs_as_dict()
-        else:
-            return apis.fetch_APIs_by_cat_as_dict(args[CAT])
+        return apis.fetch_APIs_as_dict(cat_code=args.get(CAT))
 
 
 @api.route(FETCH_DATA)

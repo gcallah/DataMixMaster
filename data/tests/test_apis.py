@@ -60,7 +60,7 @@ def test_fetch_APIs_by_cat(api):
     """
     We will use a known API cat here.
     """
-    api_list = apis.fetch_APIs_by_cat(cats.A_KNOWN_CAT_CODE)
+    api_list = apis.fetch_APIs(cat_code=cats.A_KNOWN_CAT_CODE)
     assert(isinstance(api_list, list))
     assert len(api_list) > 0
     for api in api_list:

@@ -97,24 +97,6 @@ def fetch_APIs_as_dict(
     return API_list_to_API_dict(API_list)
 
 
-def fetch_APIs_by_cat(cat: str, active_only: bool = True) -> dict:
-    """
-    Fetch all APIs for one category.
-
-    *** DEPRECATED *** USE fetch_APIs INSTEAD ***
-    """
-    return fetch_APIs(active_only, cat)
-
-
-def fetch_APIs_by_cat_as_dict(cat: str) -> dict:
-    """
-    For backwards compatibility, we provide a way to
-    fetch APIs by cat so they come back as dict.
-    """
-    API_list = fetch_APIs_by_cat(cat)
-    return API_list_to_API_dict(API_list)
-
-
 def fetch_APIs_by_subset(subset_nm: str) -> dict:
     """
     Fetch all APIs belonging to the listed subsets.
