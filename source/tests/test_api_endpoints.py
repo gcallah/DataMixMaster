@@ -218,7 +218,7 @@ def test_get_apis_by_subset(client, api):
     lg.log_debug(apis)
     assert len(apis) > 0
     for api in apis:
-        assert apis[api][endp.CAT] == cats.A_KNOWN_CAT_CODE
+        assert apis[api][apis.SUBSET] == apis.TEST_SUBSET
 
 
 def test_menubar(client):

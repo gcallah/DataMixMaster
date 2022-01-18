@@ -1,6 +1,8 @@
 """
 This is our interface to our categories data.
 """
+import typing as t
+
 import data.db_connect as dbc
 import data.cats as cats
 
@@ -43,12 +45,31 @@ def API_list_to_API_dict(API_list):
     return API_dict
 
 
-def fetch_APIs(active_only: bool = True):
+def _get_filters(active_only: bool, cat_code: t.Optional[str]):
     """
-    Fetch all APIs (both active and inactive): returns a list.
+    Assembles the filters for fetching APIs.
     """
+    filters = {}
     if active_only:
-        return dbc.select(db_nm, API_COLLECT, filters={ACTIVE: True})
+        filters[ACTIVE] = active_only
+    if cat_code:
+        filters[cats.CAT_CODE] = cat_code
+    return filters
+
+
+def fetch_APIs(active_only: bool = True, cat_code: t.Optional[str] = None):
+    """
+    Fetches APIs. Optionally filter which APIs to fetch with the
+    following parameters:
+
+    active_only: If True (default), returns only active APIs.
+                 If False, returns active and inactive APIs.
+    cat_code: If None (default), does not filter APIs by category.
+              If a string, returns APIs only belonging to a category with
+              that code.
+    """
+    if (filters := _get_filters(active_only, cat_code)):
+        return dbc.select(db_nm, API_COLLECT, filters=filters)
     else:
         return dbc.fetch_all(db_nm, API_COLLECT)
 
@@ -73,8 +94,10 @@ def fetch_APIs_as_dict() -> dict:
 def fetch_APIs_by_cat(cat: str, active_only: bool = True) -> dict:
     """
     Fetch all APIs for one category.
+
+    *** DEPRECATED *** USE fetch_APIs INSTEAD ***
     """
-    return dbc.select(db_nm, API_COLLECT, {cats.CAT_CODE: cat})
+    return fetch_APIs(active_only, cat)
 
 
 def fetch_APIs_by_cat_as_dict(cat: str) -> dict:
