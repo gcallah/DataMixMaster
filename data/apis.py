@@ -57,7 +57,10 @@ def _get_filters(active_only: bool, cat_code: t.Optional[str]):
     return filters
 
 
-def fetch_APIs(active_only: bool = True, cat_code: t.Optional[str] = None):
+def fetch_APIs(
+    active_only: bool = True,
+    cat_code: t.Optional[str] = None,
+):
     """
     Fetches APIs. Optionally filter which APIs to fetch with the
     following parameters:
@@ -82,12 +85,15 @@ def fetch_API(api_id: str):
                          filters={API_ID: api_id})
 
 
-def fetch_APIs_as_dict() -> dict:
+def fetch_APIs_as_dict(
+    active_only: bool = True,
+    cat_code: t.Optional[str] = None,
+) -> dict:
     """
     For backwards compatibility, we provide a way to
     fetch APIs so they come back as they used to.
     """
-    API_list = fetch_APIs()
+    API_list = fetch_APIs(active_only, cat_code)
     return API_list_to_API_dict(API_list)
 
 
