@@ -335,6 +335,7 @@ class Cats(Resource):
 
 
 CAT = 'cat'
+API_SUBSET = 'api_subset'
 
 
 @api.route(APIS)
@@ -343,6 +344,12 @@ class APIs(Resource):
     This endpoint lists all available external APIs.
     If `cat` is filled in get only APIs for that category.
     """
+    # uncomment the following when logic is ready
+    # @api.doc(
+    #   params={
+    #       API_SUBSET: "If not None, get APIs belonging to just this subset."
+    #   }
+    # )
     @api.doc(params={CAT: "If not None, get just this category."})
     @api.response(HTTPStatus.OK, 'Success')
     def get(self):

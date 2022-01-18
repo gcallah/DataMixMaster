@@ -192,6 +192,7 @@ def test_get_cats(client):
     assert len(cats.json) > 1
 
 
+@pytest.mark.skip("Should create an api to test on.")
 def test_get_apis_by_cat(client):
     """
     Should return the APIs for just one category.
@@ -199,6 +200,23 @@ def test_get_apis_by_cat(client):
     resp = client.get(f'{endp.APIS}?{endp.CAT}={cats.A_KNOWN_CAT_CODE}')
     apis = resp.get_json()
     print(apis, file=sys.stderr)
+    for api in apis:
+        # TODO: the key to check is apis.CAT_CODE, not endp.CAT
+        assert apis[api][endp.CAT] == cats.A_KNOWN_CAT_CODE
+
+
+@pytest.mark.skip("We have yet to implement this feature.")
+def test_get_apis_by_subset(client, api):
+    """
+    Test that we can fetch APIs that belong to a subset.
+
+    TODO: This test should create a second api whose category does
+    not belong to the given subset.
+    """
+    resp = client.get(f'{endp.APIS}?{endp.API_SUBSET}={apis.TEST_SUBSET}')
+    apis = resp.get_json()
+    lg.log_debug(apis)
+    assert len(apis) > 0
     for api in apis:
         assert apis[api][endp.CAT] == cats.A_KNOWN_CAT_CODE
 
