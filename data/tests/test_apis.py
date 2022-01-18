@@ -15,14 +15,7 @@ def api():
     """
     Creates an active API for the tests. Deletes it after the test is finished.
     """
-    apis.create_api(
-        apis.TEST_API_ID,
-        **{
-            cats.CAT_CODE: cats.A_KNOWN_CAT_CODE,
-            apis.ACTIVE: True,
-            apis.SUBSET: {apis.A_KNOWN_SUBSET: apis.SUBSET_MBR},
-        }
-    )
+    apis.create_test_api()
     yield
     apis.del_api(apis.TEST_API_ID)
 

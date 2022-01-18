@@ -17,10 +17,6 @@ ACTIVE = 'active'
 SUBSET = 'APIsubset'
 SUBSET_MBR = 1  # marks API a member of an API subset
 
-# for testing
-A_KNOWN_SUBSET = 'KouKou'
-TEST_API_ID = '1'
-
 
 # In the future, maybe we handle this differently.
 dbc.connectDB()
@@ -140,3 +136,28 @@ def del_api(api_id: str):
         dbc.del_one(db_nm, API_COLLECT,
                     {API_ID: api_id})
         return SUCCESS
+
+
+# For Testing:
+
+A_KNOWN_SUBSET = 'KouKou'
+TEST_API_ID = '1'
+
+
+def create_test_api():
+    """
+    Inserts an API into our database. Returns the API's id.
+    """
+    ret = create_api(
+        TEST_API_ID,
+        **{
+            cats.CAT_CODE: cats.A_KNOWN_CAT_CODE,
+            ACTIVE: True,
+            SUBSET: {A_KNOWN_SUBSET: SUBSET_MBR},
+        }
+    )
+    # If we try to insert an API that already exists while testing,
+    # that is definitly an error that should break the test.
+    if ret == API_EXISTS:
+        raise Exception("An API with id (id={TEST_API_ID}) already exists!")
+    return TEST_API_ID
