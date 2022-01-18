@@ -2,6 +2,7 @@
 This is our interface to our categories data.
 """
 import data.db_connect as dbc
+import common.log as lg
 
 SUCCESS = 0
 CAT_EXISTS = -1
@@ -44,7 +45,7 @@ def fetch_cats_as_dict():
     cat_dict = {}
     for cat in cat_list:
         cat_dict[cat[CAT_CODE]] = cat[CAT_NM]
-    print(cat_dict)
+    lg.log_debug(cat_dict)
     return cat_dict
 
 
@@ -85,5 +86,5 @@ def cat_exists(code: str):
     Returns True is so, else False.
     """
     cat = fetch_cat(code)
-    print(f"{cat=}")
+    lg.log_debug(f"{cat=}")
     return cat is not None

@@ -7,7 +7,6 @@ import data.apis as apis
 import data.cats as cats
 
 
-TEST_API_ID = '1'
 GARBAGE_API_ID = 'an api id we would never use'
 
 
@@ -17,7 +16,7 @@ def api():
     Creates an active API for the tests. Deletes it after the test is finished.
     """
     apis.create_api(
-        TEST_API_ID,
+        apis.TEST_API_ID,
         **{
             cats.CAT_CODE: cats.A_KNOWN_CAT_CODE,
             apis.ACTIVE: True,
@@ -25,14 +24,14 @@ def api():
         }
     )
     yield
-    apis.del_api(TEST_API_ID)
+    apis.del_api(apis.TEST_API_ID)
 
 
 def test_API_exists(api):
     """
     Test whether we can tell that an API exists or not.
     """
-    assert apis.API_exists(TEST_API_ID)
+    assert apis.API_exists(apis.TEST_API_ID)
     assert not apis.API_exists(GARBAGE_API_ID)
 
 
@@ -40,10 +39,10 @@ def test_del_api():
     """
     Test whether we may delete an API.
     """
-    apis.create_api(TEST_API_ID)
-    assert apis.API_exists(TEST_API_ID)
-    apis.del_api(TEST_API_ID)
-    assert not apis.API_exists(TEST_API_ID)
+    apis.create_api(apis.TEST_API_ID)
+    assert apis.API_exists(apis.TEST_API_ID)
+    apis.del_api(apis.TEST_API_ID)
+    assert not apis.API_exists(apis.TEST_API_ID)
 
 
 def test_fetch_APIs(api):

@@ -4,6 +4,8 @@ This is our interface to our categories data.
 import data.db_connect as dbc
 import data.cats as cats
 
+import common.log as lg
+
 SUCCESS = 0
 API_EXISTS = -1
 API_DOESNT_EXIST = -2
@@ -17,6 +19,7 @@ SUBSET_MBR = 1  # marks API a member of an API subset
 
 # for testing
 A_KNOWN_SUBSET = 'KouKou'
+TEST_API_ID = '1'
 
 
 # In the future, maybe we handle this differently.
@@ -120,7 +123,7 @@ def API_exists(api_id: str):
     Returns True is so, else False.
     """
     API = fetch_API(api_id)
-    print(f"{API=}")
+    lg.log_debug(f"{API=}")
     return API is not None
 
 

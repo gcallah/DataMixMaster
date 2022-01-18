@@ -8,7 +8,8 @@ from http.client import OK, NOT_FOUND, FORBIDDEN
 import sys
 
 import pytest
-import data.json_db.api_db as adb
+import data.cats as cats
+import data.apis as apis
 import source.data_set as ds
 import source.api_endpoints as endp
 from source.api import get_api
@@ -20,6 +21,23 @@ from source.client import (
 from common.params import API_IDS
 
 NON_EXISTENT_API = -1
+
+
+@pytest.fixture(scope='function')
+def api():
+    """
+    Creates an active API for the tests. Deletes it after the test is finished.
+    """
+    apis.create_api(
+        apis.TEST_API_ID,
+        **{
+            cats.CAT_CODE: cats.A_KNOWN_CAT_CODE,
+            apis.ACTIVE: True,
+            apis.SUBSET: {apis.A_KNOWN_SUBSET: apis.SUBSET_MBR},
+        }
+    )
+    yield
+    apis.del_api(apis.TEST_API_ID)
 
 
 def test_hello(client):
@@ -48,12 +66,13 @@ def test_home(client):
     assert result.status_code == OK
 
 
-def test_apis_list(client):
+def test_apis_list(client, api):
     """
     We should give the client only active APIs.
     """
     resp = client.get(endp.APIS)
     resp_json = resp.get_json()
+    assert len(resp_json) > 0
     for api in resp_json.values():
         assert api['active']
 
@@ -84,7 +103,7 @@ def test_api_fields(client):
         ds.NAME, ds.COL_TYPE, ds.FOOTNOTES
     ]
     # set up mock response for api request
-    resp = client.get(f'{endp.FETCH_DATA}?{API_IDS}=0')
+    resp = client.get(f'{endp.FETCH_DATA}?{API_IDS}={apis.TEST_API_ID}')
     resp_json = resp.get_json()
     for field in endp.REQ_API_FLDS:
         assert field in resp_json
@@ -186,11 +205,11 @@ def test_get_apis_by_cat(client):
     """
     Should return the APIs for just one category.
     """
-    resp = client.get(f'{endp.APIS}?{endp.CAT}={adb.TEST_CAT_KEY}')
+    resp = client.get(f'{endp.APIS}?{endp.CAT}={cats.A_KNOWN_CAT_CODE}')
     apis = resp.get_json()
     print(apis, file=sys.stderr)
     for api in apis:
-        assert apis[api][endp.CAT] == adb.TEST_CAT_KEY
+        assert apis[api][endp.CAT] == cats.A_KNOWN_CAT_CODE
 
 
 def test_menubar(client):
