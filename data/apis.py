@@ -45,7 +45,11 @@ def API_list_to_API_dict(API_list):
     return API_dict
 
 
-def _get_filters(active_only: bool, cat_code: t.Optional[str]):
+def _get_filters(
+    active_only: bool,
+    cat_code: t.Optional[str],
+    subset_nm: t.Optional[str],
+):
     """
     Assembles the filters for fetching APIs.
     """
@@ -54,12 +58,15 @@ def _get_filters(active_only: bool, cat_code: t.Optional[str]):
         filters[ACTIVE] = active_only
     if cat_code:
         filters[cats.CAT_CODE] = cat_code
+    if subset_nm:
+        filters[SUBSET] = {subset_nm: IS_SUBSET_MBR}
     return filters
 
 
 def fetch_APIs(
     active_only: bool = True,
     cat_code: t.Optional[str] = None,
+    subset_nm: t.Optional[str] = None,
 ):
     """
     Fetches APIs. Optionally filter which APIs to fetch with the
@@ -70,8 +77,10 @@ def fetch_APIs(
     cat_code: If None (default), does not filter APIs by category.
               If a string, returns APIs only belonging to a category with
               that code.
+    subset_nm: If None (default), does not filter APIs by what API subsets.
+               If a string, returns APIs only belonging to the subset.
     """
-    if (filters := _get_filters(active_only, cat_code)):
+    if (filters := _get_filters(active_only, cat_code, subset_nm)):
         return dbc.select(db_nm, API_COLLECT, filters=filters)
     else:
         return dbc.fetch_all(db_nm, API_COLLECT)
@@ -88,32 +97,13 @@ def fetch_API(api_id: str):
 def fetch_APIs_as_dict(
     active_only: bool = True,
     cat_code: t.Optional[str] = None,
+    subset_nm: t.Optional[str] = None,
 ) -> dict:
     """
     For backwards compatibility, we provide a way to
     fetch APIs so they come back as they used to.
     """
     API_list = fetch_APIs(active_only, cat_code)
-    return API_list_to_API_dict(API_list)
-
-
-def fetch_APIs_by_subset(subset_nm: str) -> dict:
-    """
-    Fetch all APIs belonging to the listed subsets.
-    """
-    return dbc.select(
-        db_nm,
-        API_COLLECT,
-        {SUBSET: {subset_nm: IS_SUBSET_MBR}}
-    )
-
-
-def fetch_APIs_by_subset_as_dict(subset_nm: str) -> dict:
-    """
-    For backwards compatibility, we provide a way to
-    fetch APIs by subset so they come back as dict.
-    """
-    API_list = fetch_APIs_by_subset(subset_nm)
     return API_list_to_API_dict(API_list)
 
 

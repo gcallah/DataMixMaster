@@ -72,7 +72,7 @@ def test_fetch_APIs_by_subset(api):
     """
     We will use a known API subset here.
     """
-    api_list = apis.fetch_APIs_by_subset(apis.TEST_SUBSET)
+    api_list = apis.fetch_APIs(subset_nm=apis.TEST_SUBSET)
     assert(isinstance(api_list, list))
     assert len(api_list) > 0
     for api in api_list:
@@ -84,6 +84,6 @@ def test_fetch_APIs_by_subset_as_dict(api):
     """
     Test that we can return a subset of APIs as a dict.
     """
-    api_dict = apis.fetch_APIs_by_subset_as_dict(apis.TEST_SUBSET)
+    api_dict = apis.fetch_APIs_as_dict(subset_nm=apis.TEST_SUBSET)
     assert(isinstance(api_dict, dict))
     assert len(api_dict) > 0
