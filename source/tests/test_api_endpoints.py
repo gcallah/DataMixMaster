@@ -94,9 +94,7 @@ def test_api_fields(client, api):
     col_fields = [
         ds.NAME, ds.COL_TYPE, ds.FOOTNOTES
     ]
-    # set up mock response for api request
-    resp = client.get(f'{endp.FETCH_DATA}?{API_IDS}={apis.TEST_API_ID}')
-    resp_json = resp.get_json()
+    resp_json = client.get(f'{endp.FETCH_DATA}?{API_IDS}={apis.TEST_API_ID}').get_json()
     for field in endp.REQ_API_FLDS:
         assert field in resp_json
     for col_json in resp_json[ds.COLS]:
@@ -198,14 +196,13 @@ def test_get_apis_by_cat(client):
     Should return the APIs for just one category.
     """
     resp = client.get(f'{endp.APIS}?{endp.CAT}={cats.A_KNOWN_CAT_CODE}')
-    apis = resp.get_json()
-    print(apis, file=sys.stderr)
-    for api in apis:
+    api_dict = resp.get_json()
+    print(api_dict, file=sys.stderr)
+    for api_id in api_dict:
         # TODO: the key to check is apis.CAT_CODE, not endp.CAT
-        assert apis[api][endp.CAT] == cats.A_KNOWN_CAT_CODE
+        assert api_dict[api_id][endp.CAT] == cats.A_KNOWN_CAT_CODE
 
 
-@pytest.mark.skip("We have yet to implement this feature.")
 def test_get_apis_by_subset(client, api):
     """
     Test that we can fetch APIs that belong to a subset.
@@ -213,12 +210,11 @@ def test_get_apis_by_subset(client, api):
     TODO: This test should create a second api whose category does
     not belong to the given subset.
     """
-    resp = client.get(f'{endp.APIS}?{endp.API_SUBSET}={apis.TEST_SUBSET}')
-    apis = resp.get_json()
-    lg.log_debug(apis)
-    assert len(apis) > 0
-    for api in apis:
-        assert apis[api][apis.SUBSET] == apis.TEST_SUBSET
+    resp = client.get(f'{endp.APIS}?{endp.SUBSET}={apis.TEST_SUBSET}')
+    api_dict = resp.get_json()
+    assert len(api_dict) > 0
+    for api_id in api_dict:
+        assert api_dict[api_id][apis.SUBSET][apis.TEST_SUBSET] == 1
 
 
 def test_menubar(client):

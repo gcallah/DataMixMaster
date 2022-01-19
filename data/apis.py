@@ -59,7 +59,7 @@ def _get_filters(
     if cat_code:
         filters[cats.CAT_CODE] = cat_code
     if subset_nm:
-        filters[SUBSET] = {subset_nm: IS_SUBSET_MBR}
+        filters[f'{SUBSET}.{subset_nm}'] = IS_SUBSET_MBR
     return filters
 
 
@@ -103,7 +103,7 @@ def fetch_APIs_as_dict(
     For backwards compatibility, we provide a way to
     fetch APIs so they come back as they used to.
     """
-    API_list = fetch_APIs(active_only, cat_code)
+    API_list = fetch_APIs(active_only, cat_code, subset_nm)
     return API_list_to_API_dict(API_list)
 
 
@@ -169,7 +169,7 @@ TEST_PARAMS = {
 }
 
 
-def create_test_api():
+def create_test_api() -> str:
     """
     Inserts an API into our database. Returns the API's id.
     """

@@ -59,6 +59,8 @@ def test_fetch_APIs_as_dict(api):
 def test_fetch_APIs_by_cat(api):
     """
     We will use a known API cat here.
+
+    TODO: create API that does not belong to this category
     """
     api_list = apis.fetch_APIs(cat_code=cats.A_KNOWN_CAT_CODE)
     assert(isinstance(api_list, list))
@@ -71,6 +73,8 @@ def test_fetch_APIs_by_cat(api):
 def test_fetch_APIs_by_subset(api):
     """
     We will use a known API subset here.
+
+    TODO: create API that does not belong to this subset
     """
     api_list = apis.fetch_APIs(subset_nm=apis.TEST_SUBSET)
     assert(isinstance(api_list, list))
