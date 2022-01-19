@@ -4,10 +4,9 @@ This file tests our API database code.
 import pytest
 
 import data.apis as apis
-from data.cats import A_KNOWN_CAT_NM, CAT_NM
+import data.cats as cats
 
 
-TEST_API_ID = '1'
 GARBAGE_API_ID = 'an api id we would never use'
 
 
@@ -16,30 +15,27 @@ def api():
     """
     Creates an active API for the tests. Deletes it after the test is finished.
     """
-    apis.create_API(
-        TEST_API_ID,
-        **{apis.CAT: A_KNOWN_CAT_NM, apis.ACTIVE: True}
-    )
+    apis.create_test_api()
     yield
-    apis.del_API(TEST_API_ID)
+    apis.del_api(apis.TEST_API_ID)
 
 
 def test_API_exists(api):
     """
     Test whether we can tell that an API exists or not.
     """
-    assert apis.API_exists(TEST_API_ID)
+    assert apis.API_exists(apis.TEST_API_ID)
     assert not apis.API_exists(GARBAGE_API_ID)
 
 
-def test_del_API():
+def test_del_api():
     """
     Test whether we may delete an API.
     """
-    apis.create_API(TEST_API_ID)
-    assert apis.API_exists(TEST_API_ID)
-    apis.del_API(TEST_API_ID)
-    assert not apis.API_exists(TEST_API_ID)
+    apis.create_api(apis.TEST_API_ID)
+    assert apis.API_exists(apis.TEST_API_ID)
+    apis.del_api(apis.TEST_API_ID)
+    assert not apis.API_exists(apis.TEST_API_ID)
 
 
 def test_fetch_APIs(api):
@@ -60,12 +56,38 @@ def test_fetch_APIs_as_dict(api):
     assert(len(api_dict) > 0)
 
 
-def test_fetch_APIs_by_cat():
+def test_fetch_APIs_by_cat(api):
     """
     We will use a known API cat here.
+
+    TODO: create API that does not belong to this category
     """
-    api_list = apis.fetch_APIs_by_cat(A_KNOWN_CAT_NM)
+    api_list = apis.fetch_APIs(cat_code=cats.A_KNOWN_CAT_CODE)
     assert(isinstance(api_list, list))
+    assert len(api_list) > 0
     for api in api_list:
         # every api fetched should be of this cat:
-        assert(api[CAT_NM] == A_KNOWN_CAT_NM)
+        assert(api[cats.CAT_CODE] == cats.A_KNOWN_CAT_CODE)
+
+
+def test_fetch_APIs_by_subset(api):
+    """
+    We will use a known API subset here.
+
+    TODO: create API that does not belong to this subset
+    """
+    api_list = apis.fetch_APIs(subset_nm=apis.TEST_SUBSET)
+    assert(isinstance(api_list, list))
+    assert len(api_list) > 0
+    for api in api_list:
+        # every api fetched should be of this cat:
+        assert(api[apis.SUBSET][apis.TEST_SUBSET] == 1)
+
+
+def test_fetch_APIs_by_subset_as_dict(api):
+    """
+    Test that we can return a subset of APIs as a dict.
+    """
+    api_dict = apis.fetch_APIs_as_dict(subset_nm=apis.TEST_SUBSET)
+    assert(isinstance(api_dict, dict))
+    assert len(api_dict) > 0

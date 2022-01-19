@@ -335,6 +335,7 @@ class Cats(Resource):
 
 
 CAT = 'cat'
+SUBSET = 'subset'
 
 
 @api.route(APIS)
@@ -343,17 +344,20 @@ class APIs(Resource):
     This endpoint lists all available external APIs.
     If `cat` is filled in get only APIs for that category.
     """
-    @api.doc(params={CAT: "If not None, get just this category."})
+    @api.doc(params={
+        CAT: "If not None, get just this category.",
+        SUBSET: "If not None, get APIs belonging to just this subset.",
+    })
     @api.response(HTTPStatus.OK, 'Success')
     def get(self):
         """
         Responds with information on all active APIs.
         """
         args = acmn.get_args(request)
-        if args.get(CAT) is None:
-            return apis.fetch_APIs_as_dict()
-        else:
-            return apis.fetch_APIs_by_cat_as_dict(args[CAT])
+        return apis.fetch_APIs_as_dict(
+            cat_code=args.get(CAT),
+            subset_nm=args.get(SUBSET)
+        )
 
 
 @api.route(FETCH_DATA)

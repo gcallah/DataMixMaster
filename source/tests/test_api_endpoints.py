@@ -8,7 +8,8 @@ from http.client import OK, NOT_FOUND, FORBIDDEN
 import sys
 
 import pytest
-import data.json_db.api_db as adb
+import data.cats as cats
+import data.apis as apis
 import source.data_set as ds
 import source.api_endpoints as endp
 from source.api import get_api
@@ -20,6 +21,16 @@ from source.client import (
 from common.params import API_IDS
 
 NON_EXISTENT_API = -1
+
+
+@pytest.fixture(scope='function')
+def api():
+    """
+    Creates an active API for the tests. Deletes it after the test is finished.
+    """
+    apis.create_test_api()
+    yield
+    apis.del_api(apis.TEST_API_ID)
 
 
 def test_hello(client):
@@ -48,12 +59,13 @@ def test_home(client):
     assert result.status_code == OK
 
 
-def test_apis_list(client):
+def test_apis_list(client, api):
     """
     We should give the client only active APIs.
     """
     resp = client.get(endp.APIS)
     resp_json = resp.get_json()
+    assert len(resp_json) > 0
     for api in resp_json.values():
         assert api['active']
 
@@ -75,17 +87,14 @@ def test_call_inactive_api(client):
     assert result.status_code == FORBIDDEN
 
 
-@pytest.mark.skip("Need to either mock API or create one for this test.")
-def test_api_fields(client):
+def test_api_fields(client, api):
     """
     Check if required fields are returned for an API.
     """
     col_fields = [
         ds.NAME, ds.COL_TYPE, ds.FOOTNOTES
     ]
-    # set up mock response for api request
-    resp = client.get(f'{endp.FETCH_DATA}?{API_IDS}=0')
-    resp_json = resp.get_json()
+    resp_json = client.get(f'{endp.FETCH_DATA}?{API_IDS}={apis.TEST_API_ID}').get_json()
     for field in endp.REQ_API_FLDS:
         assert field in resp_json
     for col_json in resp_json[ds.COLS]:
@@ -93,39 +102,38 @@ def test_api_fields(client):
             assert field in col_json
 
 
-@pytest.mark.skip("Need to either mock API or create one for this test.")
-def test_default_title(client):
+def test_default_title(client, api):
     """
     Test that if no title is explicitly given, we default the DataSet's name
     to the API's name.
     """
-    api = get_api('15')
-    resp = client.get(f'{endp.FETCH_DATA}?{API_IDS}=15')
+    api = get_api(apis.TEST_API_ID)
+    resp = client.get(f'{endp.FETCH_DATA}?{API_IDS}={apis.TEST_API_ID}')
     resp_json = resp.json
     assert resp_json[ds.NAME] == api[ds.NAME]
 
 
-@pytest.mark.skip("Need to either mock API or create one for this test.")
-def test_change_api_ds_title(client):
+def test_change_api_ds_title(client, api):
     """
     Check if client can change the DataSet's title.
     """
     new_title = "new_title"
-    resp = client.get(f'{endp.FETCH_DATA}?{API_IDS}=0&title={new_title}')
+    resp = client.get(
+        f'{endp.FETCH_DATA}?{API_IDS}={apis.TEST_API_ID}&title={new_title}'
+    )
     resp_json = resp.get_json()
     assert resp_json[ds.NAME] == new_title
 
 
-@pytest.mark.skip("Need to either mock API or create one for this test.")
-def test_fetch_get_api_ids(client):
+def test_fetch_get_api_ids(client, api):
     """
     Test that we can fetch from a single api from GET /fetch_data
     """
-    resp = client.get(f'{endp.FETCH_DATA}?{API_IDS}=0')
+    resp = client.get(f'{endp.FETCH_DATA}?{API_IDS}={apis.TEST_API_ID}')
     assert resp.status_code == OK
 
 
-@pytest.mark.skip("Need to either mock API or create one for this test.")
+@pytest.mark.skip("Need to either mock or create two APIs for this test.")
 def test_simple_join_get_w_yaml(client):
     """
     Test that we can request a simple join of two endpoints via GET with
@@ -135,7 +143,7 @@ def test_simple_join_get_w_yaml(client):
     assert resp.status_code == OK
 
 
-@pytest.mark.skip("Need to either mock API or create one for this test.")
+@pytest.mark.skip("Need to either mock or create two APIs for this test.")
 def test_simple_join_get_no_yaml(client):
     """
     Test that we can request a simple join of two endpoints via GET with
@@ -156,16 +164,16 @@ def test_change_joined_ds_title(client):
     assert resp_json[ds.NAME] == new_title
 
 
-@pytest.mark.skip("Need to either mock API or create one for this test.")
-def test_csv_fetch(client):
-    resp = client.get(f'{endp.FETCH_DATA}?{API_IDS}=15&fmt=csv')
+def test_csv_fetch(client, api):
+    resp = client.get(f'{endp.FETCH_DATA}?{API_IDS}={apis.TEST_API_ID}&fmt=csv')
     assert resp.status_code == OK
+    # TODO: assert the response is parsable as csv
 
 
-@pytest.mark.skip("Need to either mock API or create one for this test.")
-def test_html_fetch(client):
-    resp = client.get(f'{endp.FETCH_DATA}?{API_IDS}=15&fmt=html')
+def test_html_fetch(client, api):
+    resp = client.get(f'{endp.FETCH_DATA}?{API_IDS}={apis.TEST_API_ID}&fmt=html')
     assert resp.status_code == OK
+    # TODO: assert the response is parsable as html
 
 
 @pytest.mark.skip(
@@ -182,15 +190,31 @@ def test_get_cats(client):
     assert len(cats.json) > 1
 
 
+@pytest.mark.skip("Should create an api to test on.")
 def test_get_apis_by_cat(client):
     """
     Should return the APIs for just one category.
     """
-    resp = client.get(f'{endp.APIS}?{endp.CAT}={adb.TEST_CAT_KEY}')
-    apis = resp.get_json()
-    print(apis, file=sys.stderr)
-    for api in apis:
-        assert apis[api][endp.CAT] == adb.TEST_CAT_KEY
+    resp = client.get(f'{endp.APIS}?{endp.CAT}={cats.A_KNOWN_CAT_CODE}')
+    api_dict = resp.get_json()
+    print(api_dict, file=sys.stderr)
+    for api_id in api_dict:
+        # TODO: the key to check is apis.CAT_CODE, not endp.CAT
+        assert api_dict[api_id][endp.CAT] == cats.A_KNOWN_CAT_CODE
+
+
+def test_get_apis_by_subset(client, api):
+    """
+    Test that we can fetch APIs that belong to a subset.
+
+    TODO: This test should create a second api whose category does
+    not belong to the given subset.
+    """
+    resp = client.get(f'{endp.APIS}?{endp.SUBSET}={apis.TEST_SUBSET}')
+    api_dict = resp.get_json()
+    assert len(api_dict) > 0
+    for api_id in api_dict:
+        assert api_dict[api_id][apis.SUBSET][apis.TEST_SUBSET] == 1
 
 
 def test_menubar(client):
