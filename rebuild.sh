@@ -11,6 +11,12 @@ git checkout user_auth/user_staging.db
 echo "pulling code from $ORIG_BRANCH"
 git pull origin $ORIG_BRANCH
 
+echo "updating web submodule"
+cd $PROJ_DIR/web
+# TODO: consider making the branch value an env var
+git pull origin main
+cd $PROJ_DIR
+
 echo "activate our virtual env"
 source /home/$PA_USER/.virtualenvs/$VENV/bin/activate
 
