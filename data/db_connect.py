@@ -5,6 +5,7 @@ import os
 import json
 import pymongo as pm
 import common.log as lg
+import common.env_utils as envu
 from pymongo.server_api import ServerApi
 import bson.json_util as bsutil
 
@@ -51,7 +52,7 @@ def get_db_variant(db_nm):
     """
     Test DB name is always TEST_PREFIX + DB
     """
-    if os.environ.get("TEST_MODE", ''):
+    if envu.flag_on("TEST_MODE"):
         db_nm = TEST_PREFIX + db_nm
     return db_nm
 
