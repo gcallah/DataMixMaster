@@ -23,7 +23,7 @@ from source.data_set import (
     DataSet, Col, DATA_DESCR, DEF_ORDER, DROP_COLS,
     RENAME_COLS, DEF_DATA_DESCR
 )
-from source.add_cols import ADD_COLS
+from source.data_set import ADD_COLS
 from source.response_parser import (
     DATA_PATH, DATA_KIND, COL_HDR_PATH,
     COL_HDR_KIND, VALUE, KEY

@@ -23,7 +23,6 @@ import dataset.discover_key as dkey
 import dataset.primary_key as pk
 
 from source.api import call, URL
-from source.add_cols import add_cols
 from source.response_parser import extract_df, ORIENTATION, DEF_ORIENTATION
 
 # DataSet fields
@@ -99,6 +98,17 @@ MULTI_COL_DATETIME = 3
 NO_OP = 4
 DEF_KEY_TYPE = DISCOVER
 PK_FMT = 'pk_fmt'
+
+ADD_COLS = 'add_cols'
+
+
+def add_cols(api: dict, df: pd.DataFrame):
+    """
+    Add user-specified columns to the DataFrame.
+    """
+    for col_nm, label in api.get(ADD_COLS, dict()).items():
+        df[col_nm] = label
+    return df
 
 
 def is_ascend(order):
