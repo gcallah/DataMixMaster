@@ -10,7 +10,6 @@ import pytest
 import dataset.constants as dsc
 import dataset.primary_key as pk
 import source.data_set as ds
-from source.join_cols import join_cols
 
 TEST_DATA_DIR = pathlib.Path(os.getenv('TEST_DATA_DIR', '../test_data'))
 
@@ -69,7 +68,7 @@ def test_outer_join():
                      cols=cols,
                      df=df2)
 
-    joined_ds = join_cols([ds1, ds2])
+    joined_ds = ds.join_cols([ds1, ds2])
 
     index = pd.date_range(start='1/1/2020', periods=4, freq='1D')
     data = [[1, None], [2, 'a'], [3, 'b'], [None, 'c']]
@@ -137,7 +136,7 @@ def test_join_cols_no_common_index():
                      df=df2)
 
     with pytest.raises(wz.NotImplemented):
-        join_cols(data_sets=[ds1, ds2])
+        ds.join_cols(data_sets=[ds1, ds2])
 
 
 def test_join_cols_dont_repeat_title():
@@ -147,7 +146,7 @@ def test_join_cols_dont_repeat_title():
     """
     dset1 = ds.from_csv_file(TEST_DATA_DIR / 'ds.csv')
     dset2 = ds.from_csv_file(TEST_DATA_DIR / 'ds.csv')
-    dset = join_cols([dset1, dset2])
+    dset = ds.join_cols([dset1, dset2])
     assert dset1.name not in dset.name.replace(dset1.name, "", 1)
     assert dset1.descr not in dset.name.replace(dset1.descr, "", 1)
 
@@ -161,5 +160,5 @@ def test_join_cols_with_repeat_names():
     dset1 = copy.deepcopy(ds.TEST_DS1)
     dset2 = copy.deepcopy(ds.TEST_DS2)
     assert dset1.cols[0].name == dset2.cols[0].name
-    dset = join_cols([dset1, dset2])
+    dset = ds.join_cols([dset1, dset2])
     assert dset.cols[0].name != dset.cols[1].name

@@ -13,8 +13,6 @@ import aql.new_ds_from_old as newds
 
 from exceptions.exceptions import BadQueryError
 
-from source.join_cols import join_cols
-from source.join_rows import join_rows
 from source.reduce import reduce
 
 DS = 'DataSet'
@@ -284,7 +282,7 @@ def _resample_all(dset: ds.DataSet,
     """
     Resample all columns.
     """
-    return join_cols([
+    return ds.join_cols([
         _resample_one(dset, col_nm, freq, origin)
         for col_nm in dset.data
     ])
@@ -297,7 +295,7 @@ def _type_one(dset: ds.DataSet, col_nm: str) -> ds.DataSet:
 
 
 def _type_all(dset: ds.DataSet) -> ds.DataSet:
-    return join_cols([
+    return ds.join_cols([
         _type_one(dset, col_nm)
         for col_nm in dset.data
     ])
@@ -363,7 +361,7 @@ class AQLColSpecs(AQLList):
         # print("Transform each column separately.")
         cols = super().exec(**kwargs)
         # print("Join transformed columns.")
-        return join_cols(cols)
+        return ds.join_cols(cols)
 
 
 class AQLColSpec(OrderedAQLDict):
@@ -477,7 +475,7 @@ class AQLJoin(OrderedAQLDict):
         # print("Exec'ing join")
         for k in self.order:
             kwargs[DSS] = self.dct[k].exec(**kwargs)
-        kwargs[DS] = join_cols(kwargs[DSS])
+        kwargs[DS] = ds.join_cols(kwargs[DSS])
         return kwargs
 
 
@@ -500,7 +498,7 @@ class AQLRowJoin(AQLList):
         dss = kwargs[DSS]
         lst = super().exec(**kwargs)
         # print(f'Vertically joining dss from APIS in {lst}')
-        return join_rows(dss, lst)
+        return ds.join_rows(dss, lst)
 
 
 class AQLPostJoin(AQLDict):
