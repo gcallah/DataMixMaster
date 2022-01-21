@@ -2,39 +2,27 @@
 Generates a TSV file containing a summary of the
 APIs in our database. Writes to stdout.
 """
+import typing as t
+
 import data.apis as apis
 import data.cats as cats 
 
 SEP = "\t"
 ROW_END = '\n'
 
-
-def _get_subsets(subsets: dict) -> str:
-    """
-    Prepares the API's subsets for the TSV format.
-    """
-    mbr_subsets = []
-    for nm in subsets:
-        if subsets[nm] == apis.IS_SUBSET_MBR:
-             mbr_subsets.append(nm)   
-    return ','.join(mbr_subsets)
+KOUKOU_SS = 'KouKou'
+AFRICA_SS = 'Africa'
+SFA_SS = 'SFA'
 
 
-def _ret_as_is(entry: str) -> str:
-    """
-    Returns the argument - must be a str.
-    """
-    assert isinstance(entry, str)
-    return entry
-
-
-API_FLDS = {
-    apis.API_ID: _ret_as_is,
-    apis.API_NM: _ret_as_is,
-    cats.CAT_CODE: _ret_as_is,
-    apis.SUBSET: _get_subsets,
+TSV_FLDS = {
+    apis.API_ID: lambda api: api[apis.API_ID],
+    apis.API_NM: lambda api: api[apis.API_NM],
+    cats.CAT_CODE: lambda api: api[cats.CAT_CODE],
+    KOUKOU_SS: lambda api: str(api[KOUKOU_SS]),
+    AFRICA_SS: lambda api: str(api[AFRICA_SS]),
+    SFA_SS: lambda api: str(api[SFA_SS]),
 }
-
 
 
 def _as_tsv_row(*args):
@@ -49,7 +37,7 @@ def _convert_api(api: dict) -> str:
     Converts API to TSV row.
     """
     return _as_tsv_row(
-        *[API_FLDS[fld](api[fld]) for fld in API_FLDS]
+        *[TSV_FLDS[fld](api) for fld in TSV_FLDS]
     )
 
 
@@ -63,6 +51,26 @@ def _produce_tsv(api_list: list):
     return res
 
 
+API_FLDS = {
+    apis.API_ID: lambda api: api[apis.API_ID],
+    apis.API_NM: lambda api: api[apis.API_NM],
+    cats.CAT_CODE: lambda api: api[cats.CAT_CODE],
+    KOUKOU_SS: lambda api: api[apis.SUBSET][KOUKOU_SS],
+    AFRICA_SS: lambda api: api[apis.SUBSET][AFRICA_SS],
+    SFA_SS: lambda api: api[apis.SUBSET][SFA_SS],
+}
+
+
+def _prep_apis(api_list: list) -> t.List[dict]:
+    """
+    Put APIs into a structure that will make it easy
+    to assemble a TSV.
+    """
+    return [{
+        fld: API_FLDS[fld](api) for fld in API_FLDS
+    } for api in api_list]
+
+
 def _get_apis():
     return apis.fetch_APIs()
 
@@ -72,6 +80,7 @@ def main():
     Writes a TSV-formatted summary of our APIs to stdout.
     """
     api_list = _get_apis()
+    api_list = _prep_apis(api_list)
     print(_produce_tsv(api_list))
     
 
