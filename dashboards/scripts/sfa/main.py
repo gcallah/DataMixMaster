@@ -23,7 +23,7 @@ import subprocess
 from collections import namedtuple
 from pathlib import Path
 
-from data import api_db as adb
+import data.apis as apis
 import dashboards.scripts.page_gen as pg
 import source.data_set as ds
 import converters.ptml_conv as pconv
@@ -39,7 +39,8 @@ TEMPLATES_DIR = os.getenv(
 Page = namedtuple('Page', ['descr_nm',
                            'script',
                            'add_env'])
-APIs = adb.get_apis(active_only=True)
+APIs = apis.fetch_APIs_as_dict(active_only=False)
+print(f'{APIs=}')
 
 OLD_COL_NM = 'old_col_nm'
 NEW_COL_NM = 'new_col_nm'
