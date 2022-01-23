@@ -22,7 +22,7 @@ from exceptions.exceptions import (
     ExceptionWithCodeAndMsg,
     FileNotFoundErrorWithMsg  # noqa
 )
-import source.data_set as ds
+import dataset.data_set as ds
 from source.req_handler import CLIENT_REQ, SUB_PROC_RESP_SEP
 
 STRIP_NAN = 'strip_nan'

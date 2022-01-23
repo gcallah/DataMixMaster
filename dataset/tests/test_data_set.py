@@ -14,15 +14,15 @@ import pytest
 import common.time_fmts as tfmt
 import dataset.constants as dsc
 import dataset.primary_key as pk
-import source.data_set as ds
+import dataset.data_set as ds
 
-from source.data_set import DTYPE, STYPE
+from dataset.data_set import DTYPE, STYPE
 
-from source.data_set import (
+from dataset.data_set import (
     DataSet, Col, DATA_DESCR, DEF_ORDER, DROP_COLS,
     RENAME_COLS, DEF_DATA_DESCR
 )
-from source.data_set import ADD_COLS
+from dataset.data_set import ADD_COLS
 from dataset.response_parser import (
     DATA_PATH, DATA_KIND, COL_HDR_PATH,
     COL_HDR_KIND, VALUE, KEY
@@ -197,7 +197,7 @@ def test_not_eq():
     assert ds.TEST_DS1 != ds.TEST_DS2
 
 
-@patch('source.data_set.call')
+@patch('dataset.data_set.call')
 def test_user_supplied_column(call):
     """
     Test that the user can insert a column with a single, repeated entry.
@@ -233,7 +233,7 @@ def test_user_supplied_column(call):
     assert set(dset.data.columns) == {"metal", COL1, COL2}
 
 
-@patch('source.data_set.call')
+@patch('dataset.data_set.call')
 def test_weekly_json(call):
     """
     Test getting a quarterly time series json response.
@@ -270,7 +270,7 @@ def test_weekly_json(call):
     }
 
 
-@patch('source.data_set.call')
+@patch('dataset.data_set.call')
 def test_quarterly_json(call):
     """
     Test getting a quarterly time series json response.
@@ -306,7 +306,7 @@ def test_quarterly_json(call):
     }
 
 
-@patch('source.data_set.call')
+@patch('dataset.data_set.call')
 def test_drop_cols(call):
     """
     Test that the user can insert a column with a single, repeated entry.
@@ -344,7 +344,7 @@ def test_drop_cols(call):
     assert set(dset.data.columns) == {COL1, COL2}
 
 
-@patch('source.data_set.call')
+@patch('dataset.data_set.call')
 def test_rename_cols(call):
     """
     Test that the user can rename columns in the API DB.
@@ -612,7 +612,7 @@ def test_set_period():
     assert dset.get_time_freq() == 3
 
 
-@patch('source.data_set.call')
+@patch('dataset.data_set.call')
 def test_reading_cols_from_apis_db(call):
     """
     Test that we can read column information from "cols" in API db.

@@ -11,8 +11,8 @@ from exceptions.exceptions import (
 )
 import dataset.constants as dsc
 import dataset.primary_key as pk
-import source.data_set as ds
-from source.data_set import DataSet, Col, SOURCE, DATA_DESCR
+import dataset.data_set as ds
+from dataset.data_set import DataSet, Col, SOURCE, DATA_DESCR
 from dataset.reduce import reduce, ADD, reduce_cols
 
 

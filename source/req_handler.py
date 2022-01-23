@@ -11,7 +11,7 @@ import common.log as lg
 from aql.parse import FREQ
 from common.params import API_IDS, API_ID
 import converters.convert as conv
-from source.data_set import DataSet
+from dataset.data_set import DataSet
 from exceptions.exceptions import (
     UnknownDataSetFormatError, UnknownSubprocessError, SubprocessError
     )

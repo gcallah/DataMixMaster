@@ -10,7 +10,7 @@ import sys
 import pytest
 import data.cats as cats
 import data.apis as apis
-import source.data_set as ds
+import dataset.data_set as ds
 import source.api_endpoints as endp
 from source.api_endpoints import ENDPOINT_STR
 from source.client import (

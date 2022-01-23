@@ -13,13 +13,13 @@ import pytest
 import aql.new_ds_from_old as newds
 import dataset.primary_key as pk
 import dataset.constants as dsc
-import source.data_set as ds
+import dataset.data_set as ds
 import aql.parse as prs
 import aql.obj as obj
 
 from aql.obj import AQLSourceID, AQLProg
 from aql.parse import parse_aql, ID
-from source.data_set import Col
+from dataset.data_set import Col
 from dataset.response_parser import HORIZONTAL, VERTICAL
 from source.tests.decorators import force_external_calls
 

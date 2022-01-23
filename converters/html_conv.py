@@ -11,7 +11,7 @@ from common.html_out import (
     metadata, style
 )
 
-import source.data_set as ds
+import dataset.data_set as ds
 
 CSS_DIR = os.getenv("CSS_DIR", default="static/css")
 FULL_PAGE = 'page'
