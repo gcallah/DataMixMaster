@@ -20,7 +20,7 @@ import aql.obj as obj
 from aql.obj import AQLSourceID, AQLProg
 from aql.parse import parse_aql, ID
 from source.data_set import Col
-from source.response_parser import HORIZONTAL, VERTICAL
+from dataset.response_parser import HORIZONTAL, VERTICAL
 from source.tests.decorators import force_external_calls
 
 AQL_DIR = os.getenv("AQL_DIR", default="aql")

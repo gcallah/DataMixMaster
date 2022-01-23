@@ -24,7 +24,7 @@ import dataset.discover_key as dkey
 import dataset.primary_key as pk
 from dataset.api import call, URL
 
-from source.response_parser import extract_df, ORIENTATION, DEF_ORIENTATION
+from dataset.response_parser import extract_df, ORIENTATION, DEF_ORIENTATION
 
 from exceptions.exceptions import DTypeMismatchError, STypeMismatchError
 

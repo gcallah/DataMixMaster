@@ -16,7 +16,6 @@ import dataset.constants as dsc
 import dataset.primary_key as pk
 import source.data_set as ds
 
-# don't know why we need to do:
 from source.data_set import DTYPE, STYPE
 
 from source.data_set import (
@@ -24,7 +23,7 @@ from source.data_set import (
     RENAME_COLS, DEF_DATA_DESCR
 )
 from source.data_set import ADD_COLS
-from source.response_parser import (
+from dataset.response_parser import (
     DATA_PATH, DATA_KIND, COL_HDR_PATH,
     COL_HDR_KIND, VALUE, KEY
 )

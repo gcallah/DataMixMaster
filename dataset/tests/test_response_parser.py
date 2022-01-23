@@ -7,8 +7,8 @@ import pandas as pd
 
 from exceptions.exceptions import APIConfigurationError
 import dataset.constants as dsc
-import source.response_parser as rp
-from source.response_parser import (
+import dataset.response_parser as rp
+from dataset.response_parser import (
     _ColGetter, KEY, VALUE,
     SEPARATE_LIST, FIRST_DATA_ELEMENT, SUBSEQUENT_DATA_ELEMENTS, extract_df,
     HORIZONTAL
