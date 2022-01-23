@@ -1,6 +1,8 @@
 # Copyright © 2020 API MixMaster LLC. All rights reserved.
 """
 Module for driving the client's user interface.
+These are HATEOAS methods: we send menus and so forth to
+the client. Our implementation of HATEOAS is spotty at present.
 """
 from http.client import NOT_FOUND
 

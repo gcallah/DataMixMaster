@@ -13,7 +13,7 @@ import aql.new_ds_from_old as newds
 
 from exceptions.exceptions import BadQueryError
 
-from source.reduce import reduce
+from dataset.reduce import reduce
 
 DS = 'DataSet'
 DSS = 'DataSets'
