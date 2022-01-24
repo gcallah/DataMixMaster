@@ -28,6 +28,10 @@ from dataset.response_parser import extract_df, ORIENTATION, DEF_ORIENTATION
 
 from exceptions.exceptions import DTypeMismatchError, STypeMismatchError
 
+# the next two will be filled in later:
+_FLOOR_METHODS = None
+_L2S_METHODS = None
+
 SIMPLE = 'simple'
 METHOD = 'method'
 
@@ -518,19 +522,6 @@ class DataSet(object):
         self.order = order or DEF_ORDER
         self.data = df.sort_index(ascending=(self.order.lower() == ASC)) \
             if (df is not None) else None
-        self._FLOOR_METHODS = {
-            (dsc.TIME_SERIES, tfmt.MONTH): DataSet._floor_month,
-            (dsc.TIME_SERIES, tfmt.YEAR): DataSet._floor_year,
-            (dsc.TIME_SERIES, tfmt.QUARTER): DataSet._floor_quarter,
-        }
-        # maps domain types to the default method used to transform
-        # a dataset from a longer time to a shorter one.
-        self._L2S_METHODS = {
-            TOTAL: _l2s_div,
-            CUMULATIVE: _linear,
-            PCNT_CHANGE: _l2s_div,
-            None: _fwd_fill
-        }
 
     def __contains__(self, col_nm):
         """
@@ -1019,7 +1010,7 @@ class DataSet(object):
         # todo: determine if this is really necessary
         series = copy.deepcopy(self.data[col_nm])
         # todo: use the func arg if given one
-        func = self._L2S_METHODS[col.domain_type]
+        func = _L2S_METHODS[col.domain_type]
         return func(series, dtype, freq, self.stype, origin)
 
     def shorter_time_to_longer(self,
@@ -1094,8 +1085,8 @@ class DataSet(object):
         date parts. For example, if '2020-01-21' is in the index,
         it will be normalized to `2020-01-01'.
         """
-        if (self.dtype, self.get_time_unit()) in self._FLOOR_METHODS:
-            func = self._FLOOR_METHODS[(self.dtype, self.get_time_unit())]
+        if (self.dtype, self.get_time_unit()) in _FLOOR_METHODS:
+            func = _FLOOR_METHODS[(self.dtype, self.get_time_unit())]
             func(self)
 
 
@@ -1763,3 +1754,18 @@ def _no_common_index(dss: List[DataSet]) -> bool:
         indices
     )
     return len(shared_idx) == 0
+
+
+_FLOOR_METHODS = {
+    (dsc.TIME_SERIES, tfmt.MONTH): DataSet._floor_month,
+    (dsc.TIME_SERIES, tfmt.YEAR): DataSet._floor_year,
+    (dsc.TIME_SERIES, tfmt.QUARTER): DataSet._floor_quarter,
+}
+# maps domain types to the default method used to transform
+# a dataset from a longer time to a shorter one.
+_L2S_METHODS = {
+    TOTAL: _l2s_div,
+    CUMULATIVE: _linear,
+    PCNT_CHANGE: _l2s_div,
+    None: _fwd_fill
+}
