@@ -15,7 +15,7 @@ from common.log import log_error
 import converters.convert as cvrt
 
 from exceptions.exceptions import SubprocessError, UnknownSubprocessError
-from source.data_set import DataSet
+from dataset.data_set import DataSet
 from source.req_handler import subproc_fetch
 
 
