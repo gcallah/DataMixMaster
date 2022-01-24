@@ -17,7 +17,7 @@ from dashboards.scripts.page_gen import (
 from dashboards.scripts.sfa.covid_unemp import (
     _set_custom_footnotes, NEW_NAME
 )
-from source.data_set import DataSet, Col, DATA_DESCR
+from dataset.data_set import DataSet, Col, DATA_DESCR
 
 
 def test_get_states():
