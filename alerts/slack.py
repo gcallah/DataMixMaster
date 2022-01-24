@@ -3,22 +3,33 @@ For sending messages to KouKou's Slack.
 """
 
 import requests
+import os
 
 import json
 
-SLACK_URL = 'https://hooks.slack.com/services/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'
-
-POST_DATA = {"channel": "C01QG461G1K", "text":  "Test"}
+SLACK_ALERTS_URL_PATH = os.getenv('SLACK_ALERTS_URL_PATH')
+ALERTS_CHANNEL = 'C01QG461G1K'
+SLACK_URL = f'https://hooks.slack.com/services/{SLACK_ALERTS_URL_PATH}'
 
 POST_HDRS = {
     "Content-Type": "application/json",
     "Authorization": "Bearer xoxb-1262926457680-1852727814129-kIX7nOfNFIVmKtd0ewQ8VWMc",
 }
 
-r = requests.post(
-    SLACK_URL,
-    data=json.dumps(POST_DATA),
-    headers=POST_HDRS,
-)
 
-print(f'{r.text=}')
+def send_alert(msg: str):
+    resp = requests.post(
+        SLACK_URL,
+        data=json.dumps({
+            "channel": ALERTS_CHANNEL,
+            "text": msg,
+        }),
+        headers=POST_HDRS,
+    )
+
+    print(f"Slack's response: {resp.text}")
+
+
+if __name__ == '__main__':
+    import sys
+    send_alert(msg=sys.argv[1])
