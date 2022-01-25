@@ -46,6 +46,7 @@ API_RESP_HDRS = 'api_resp_hdrs'
 OUR_HDRS = 'our_hdrs'
 COLS = 'cols'
 DATA = 'data'
+STATS = 'stats'
 COL_TYPE = 'type'
 
 # API Fields
@@ -522,6 +523,7 @@ class DataSet(object):
         self.order = order or DEF_ORDER
         self.data = df.sort_index(ascending=(self.order.lower() == ASC)) \
             if (df is not None) else None
+        self.stats = None
 
     def __contains__(self, col_nm):
         """
@@ -544,6 +546,7 @@ class DataSet(object):
             f'tag = {self.tag}',
             f'cols = {self.cols}',
             f'data = {self.data}',
+            f'stats = {self.stats}',
             f'orientation = {self.orientation}',
             f'dtype = {self.dtype}',
             f'stype = {self.stype}',
@@ -686,9 +689,27 @@ class DataSet(object):
             API_RESP_HDRS: self.api_resp_hdrs,
             COLS: self._cols_to_json(),
             DATA: self._data_to_json(),
+            STATS: self.stats,
             ORIENTATION: self.orientation,
             ORDER: self.order
         }
+
+    def prep_for_delivery(self):
+        """
+        The intention here is to have a method that does any last
+        moment preparation before the DataSet is "sent off" to a
+        client. Right now, that means getting the stats.
+        """
+        self.calc_stats()
+
+    def calc_stats(self):
+        """
+        Calculate some common stats for the DataSet. Use
+        pandas default set for now. They get returned as a DataFrame;
+        we'll turn them into a tab-delimited string.
+        """
+        stats_df = self.data.describe()
+        self.stats = stats_df.to_csv(sep='\t', index=1)
 
     def get_last_date(self):
         return tfmt.np_dt_to_str(self.data.index.values[-1])

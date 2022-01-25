@@ -56,11 +56,12 @@ def handle_fetch_req(request: Request):
         args.get(FILTER)
     )
     env[CLIENT_REQ] = 'True'
-    ds = subproc_fetch(env)
+    dset = subproc_fetch(env)
     title = args.get(TITLE)
     if title is not None:
-        ds.set_title(args.get(TITLE))
-    return _fmt_ds_resp(ds,
+        dset.set_title(args.get(TITLE))
+        dset.prep_for_delivery()
+    return _fmt_ds_resp(dset,
                         fmt=_get_resp_format(args),
                         page=is_true(args.get(PAGE, 'true')))
 
