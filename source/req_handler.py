@@ -60,7 +60,7 @@ def handle_fetch_req(request: Request):
     title = args.get(TITLE)
     if title is not None:
         dset.set_title(args.get(TITLE))
-        dset.prep_for_delivery()
+    dset.prep_for_delivery()
     return _fmt_ds_resp(dset,
                         fmt=_get_resp_format(args),
                         page=is_true(args.get(PAGE, 'true')))
