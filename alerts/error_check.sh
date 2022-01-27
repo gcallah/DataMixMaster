@@ -5,6 +5,5 @@ ERROR="ERROR"
 
 for file in ${LOG_FILES//,/ }
 do
-    echo $file
     grep $ERROR $file
 done

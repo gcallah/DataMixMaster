@@ -4,6 +4,9 @@
 USR=$1
 PWD=$2
 
+REMOTE_VENV_WRAPPER_DIR=/home/athenakoukou/.virtualenvs/Africa_venv/bin
+REMOTE_VENV="Africa_venv"
+
 SERVER_NM=staging
 
 if [ -z "$KOUKOU_HOME" ]
@@ -14,8 +17,14 @@ fi
 
 ALERT_DIR=$KOUKOU_HOME/alerts
 
+init_venv () {
+    source $REMOTE_VENV_WRAPPER_DIR/virtualenvwrapper.sh
+    workon REMOTE_VENV
+}
+
 echo "SSHing to PythonAnywhere."
 errors=$(sshpass -p $PWD ssh -o "StrictHostKeyChecking no" $USR@ssh.pythonanywhere.com << EOF
+    init_venv
     cd $REMOTE_HOME; $ALERT_DIR/error_check.sh
 EOF)
 
