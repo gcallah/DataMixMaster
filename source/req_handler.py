@@ -16,7 +16,7 @@ from exceptions.exceptions import (
     UnknownDataSetFormatError, UnknownSubprocessError, SubprocessError
     )
 from common.str_utils import is_true
-import source.api_common as acmn
+import api_server.api_common as acmn
 
 SOURCE_DIR = os.getenv('SOURCE_DIR', default=Path(__file__).parent.absolute())
 
