@@ -20,7 +20,7 @@ ALERT_DIR=$KOUKOU_HOME/alerts
 echo "SSHing to PythonAnywhere."
 errors=$(sshpass -p $PWD ssh -o "StrictHostKeyChecking no" $USR@ssh.pythonanywhere.com << EOF
     source $REMOTE_VENV_WRAPPER_DIR/virtualenvwrapper.sh
-    workon REMOTE_VENV
+    workon $REMOTE_VENV
     cd $REMOTE_HOME; $ALERT_DIR/error_check.sh
 EOF)
 
