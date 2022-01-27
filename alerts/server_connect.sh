@@ -6,5 +6,5 @@ PWD=$2
 
 echo "SSHing to PythonAnywhere."
 sshpass -p $PWD ssh -o "StrictHostKeyChecking no" $USR@ssh.pythonanywhere.com << EOF
-    ./error_check.sh /home/athenakoukou/test_err_file.txt staging
+    ./error_check.sh
 EOF
