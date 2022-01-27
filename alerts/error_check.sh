@@ -9,6 +9,7 @@ then
    exit 1
 fi
 
+PYTHONPATH=$KOUKOU_HOME
 ALERT_DIR = $KOUKOU_HOME/alerts
 
 lines=$(grep "ERROR" $LOG_FILE)
