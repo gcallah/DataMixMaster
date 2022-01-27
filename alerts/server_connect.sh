@@ -16,7 +16,7 @@ ALERT_DIR=$KOUKOU_HOME/alerts
 
 echo "SSHing to PythonAnywhere."
 errors=$(sshpass -p $PWD ssh -o "StrictHostKeyChecking no" $USR@ssh.pythonanywhere.com << EOF
-    cd $REMOTE_HOME; ./alerts/error_check.sh
+    cd $REMOTE_HOME; $ALERT_DIR/error_check.sh
 EOF)
 
 if [ ! -z "$errors" ]

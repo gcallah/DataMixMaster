@@ -1,5 +1,10 @@
-#!/bin/sh
+#!/bin/bash
+# Greps a comma-separated list of log files for error-level logs.
 
-LOG_FILE=/home/athenakoukou/test_err_file.txt
+ERROR="ERROR"
 
-grep "ERROR" $LOG_FILE
+for file in ${LOG_FILES//,/ }
+do
+    echo $file
+    grep $ERROR $file
+done
