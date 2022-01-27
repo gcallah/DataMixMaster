@@ -4,9 +4,24 @@
 USR=$1
 PWD=$2
 
-KOUKOU_HOME=/home/athenakoukou/APIMixMaster
+SERVER_NM=staging
+
+if [ -z "$KOUKOU_HOME" ]
+then
+   echo "KouKou home directory not found. Not checking logs."
+   exit 1
+fi
+
+ALERT_DIR=$KOUKOU_HOME/alerts
 
 echo "SSHing to PythonAnywhere."
-sshpass -p $PWD ssh -o "StrictHostKeyChecking no" $USR@ssh.pythonanywhere.com << EOF
-    cd $KOUKOU_HOME; ./alerts/error_check.sh
-EOF
+errors=$(sshpass -p $PWD ssh -o "StrictHostKeyChecking no" $USR@ssh.pythonanywhere.com << EOF
+    cd $REMOTE_HOME; ./alerts/error_check.sh
+EOF)
+
+if [ ! -z "$errors" ]
+then
+    PYTHONPATH=$REMOTE_HOME python $ALERT_DIR/slack.py "(Test) Error logs found on the $SERVER_NM server."
+else
+    echo "No errors logs found on the $SERVER_NM server."
+fi
