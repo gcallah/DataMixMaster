@@ -9,15 +9,14 @@ then
    exit 1
 fi
 
-PYTHONPATH=$KOUKOU_HOME
-ALERT_DIR = $KOUKOU_HOME/alerts
+ALERT_DIR=$KOUKOU_HOME/alerts
 
 lines=$(grep "ERROR" $LOG_FILE)
 
 
 if [ ! -z "$lines" ]
 then
-    python $ALERT_DIR/slack.py "(Test) Error logs found on the $SERVER_NM server."
+    PYTHONPATH=$KOUKOU_HOME python $ALERT_DIR/slack.py "(Test) Error logs found on the $SERVER_NM server."
 else
     echo "No errors logs found on the $SERVER_NM server."
 fi
