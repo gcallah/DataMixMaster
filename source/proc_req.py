@@ -23,7 +23,7 @@ from exceptions.exceptions import (
     FileNotFoundErrorWithMsg  # noqa
 )
 import dataset.data_set as ds
-from source.req_handler import CLIENT_REQ, SUB_PROC_RESP_SEP
+from api_server.req_handler import CLIENT_REQ, SUB_PROC_RESP_SEP
 
 STRIP_NAN = 'strip_nan'
 AQL_DIR = os.getenv("AQL_DIR", default="../queries")

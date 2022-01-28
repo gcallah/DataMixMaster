@@ -16,7 +16,7 @@ import converters.convert as cvrt
 
 from exceptions.exceptions import SubprocessError, UnknownSubprocessError
 from dataset.data_set import DataSet
-from source.req_handler import subproc_fetch
+from api_server.req_handler import subproc_fetch
 
 
 OUTPUT_DIR = os.getenv("OUTPUT_DIR")

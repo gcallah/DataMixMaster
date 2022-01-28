@@ -5,7 +5,7 @@ from unittest.mock import patch, Mock
 import pytest
 
 from exceptions.exceptions import UnknownSubprocessError
-from source.req_handler import handle_fetch_req, SUB_PROC_RESP_SEP
+from api_server.req_handler import handle_fetch_req, SUB_PROC_RESP_SEP
 
 
 @patch('subprocess.run')

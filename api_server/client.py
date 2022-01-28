@@ -6,7 +6,7 @@ the client. Our implementation of HATEOAS is spotty at present.
 """
 from http.client import NOT_FOUND
 
-import source.req_handler as rh
+import api_server.req_handler as rh
 
 TYPE = 'type'
 MENU = 'menu'
