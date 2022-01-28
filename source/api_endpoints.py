@@ -30,7 +30,7 @@ import api_server.api_common as acmn
 import dataset.data_set as ds
 from exceptions.exceptions import ExceptionWithCodeAndMsg
 from common.log import log_info
-from source.client import get_page
+from api_server.client import get_page
 import source.req_handler as rh
 
 app = Flask(__name__)
