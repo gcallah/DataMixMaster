@@ -3,7 +3,7 @@ Test our dataset conversion code.
 """
 
 import converters.convert as conv
-import source.data_set as ds
+import dataset.data_set as ds
 
 
 NONE_STR = str(None)

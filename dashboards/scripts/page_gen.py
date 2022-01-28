@@ -6,7 +6,7 @@ Contains methods for generating dataset pages.
 import os
 import time
 import pathlib
-import source.data_set as ds
+import dataset.data_set as ds
 from pathlib import Path
 import typing as typ
 
@@ -15,8 +15,8 @@ from common.log import log_error
 import converters.convert as cvrt
 
 from exceptions.exceptions import SubprocessError, UnknownSubprocessError
-from source.data_set import DataSet
-from source.req_handler import subproc_fetch
+from dataset.data_set import DataSet
+from api_server.req_handler import subproc_fetch
 
 
 OUTPUT_DIR = os.getenv("OUTPUT_DIR")

@@ -11,14 +11,15 @@ import common.log as lg
 from aql.parse import FREQ
 from common.params import API_IDS, API_ID
 import converters.convert as conv
-from source.data_set import DataSet
+from dataset.data_set import DataSet
 from exceptions.exceptions import (
     UnknownDataSetFormatError, UnknownSubprocessError, SubprocessError
     )
 from common.str_utils import is_true
-import source.api_common as acmn
+import api_server.api_common as acmn
 
-SOURCE_DIR = os.getenv('SOURCE_DIR', default=Path(__file__).parent.absolute())
+PROC_REQ_DIR = os.getenv('PROC_REQ_DIR',
+                         default=Path(__file__).parent.absolute())
 
 # python executable
 PY_EXEC = os.getenv('PY_EXEC', default='python')
@@ -56,11 +57,12 @@ def handle_fetch_req(request: Request):
         args.get(FILTER)
     )
     env[CLIENT_REQ] = 'True'
-    ds = subproc_fetch(env)
+    dset = subproc_fetch(env)
     title = args.get(TITLE)
     if title is not None:
-        ds.set_title(args.get(TITLE))
-    return _fmt_ds_resp(ds,
+        dset.set_title(args.get(TITLE))
+    dset.prep_for_delivery()
+    return _fmt_ds_resp(dset,
                         fmt=_get_resp_format(args),
                         page=is_true(args.get(PAGE, 'true')))
 
@@ -94,7 +96,7 @@ def subproc_fetch(env) -> DataSet:
 
 
 def _run_subproc(env: dict) -> subprocess.CompletedProcess:
-    source_dir = Path(SOURCE_DIR)
+    source_dir = Path(PROC_REQ_DIR)
     return subprocess.run([PY_EXEC, source_dir / 'proc_req.py'],
                           stdout=subprocess.PIPE,
                           stderr=subprocess.PIPE,

@@ -3,7 +3,7 @@
 Provides map of conversion formats to methods transforming a DataSet into
 that format.
 """
-import source.data_set as ds
+import dataset.data_set as ds
 import converters.html_conv as hconv
 import converters.ptml_conv as pconv
 

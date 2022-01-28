@@ -3,7 +3,7 @@
 """
 This file contains the tests for our app's endpoints.
 """
-from source.client import get_page, PAGES
+from api_server.client import get_page, PAGES
 
 
 def test_pages():

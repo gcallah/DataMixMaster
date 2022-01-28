@@ -26,12 +26,12 @@ import common.str_utils as su
 import data.cats as cats
 import data.apis as apis
 
-import source.api_common as acmn
-import source.data_set as ds
+import api_server.api_common as acmn
+import dataset.data_set as ds
 from exceptions.exceptions import ExceptionWithCodeAndMsg
 from common.log import log_info
-from source.client import get_page
-import source.req_handler as rh
+from api_server.client import get_page
+import api_server.req_handler as rh
 
 app = Flask(__name__)
 app.config['RESTX_ERROR_404_HELP'] = False
@@ -375,8 +375,8 @@ class FetchData(Resource):
                              'dataset.',
                      rh.ORIGIN: 'A date the data should pass through.',
                      rh.SORT: "The index's sort order.",
-                     rh.FILTER: f"Which rows should be filtered, if any."
-                                f"Currently two options are supported:"
+                     rh.FILTER: f"Which rows should be filtered, if any. "
+                                f"Currently two options are supported: "
                                 f"{rh.STRIP_NAN} and {rh.NO_FILTER}."})
     def get(self):
         """

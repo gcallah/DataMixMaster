@@ -16,15 +16,24 @@ from typing import List, Union, Optional
 import pandas as pd
 import numpy as np
 import typing
+import werkzeug.exceptions as wz
 
 import common.time_fmts as tfmt
 import dataset.constants as dsc
 import dataset.discover_key as dkey
 import dataset.primary_key as pk
+from dataset.api import call, URL
 
-from source.api import call, URL
-from source.add_cols import add_cols
-from source.response_parser import extract_df, ORIENTATION, DEF_ORIENTATION
+from dataset.response_parser import extract_df, ORIENTATION, DEF_ORIENTATION
+
+from exceptions.exceptions import DTypeMismatchError, STypeMismatchError
+
+# the next two will be filled in later:
+_FLOOR_METHODS = None
+_L2S_METHODS = None
+
+SIMPLE = 'simple'
+METHOD = 'method'
 
 # DataSet fields
 POSTAL_CODE = 'postal code'
@@ -37,6 +46,7 @@ API_RESP_HDRS = 'api_resp_hdrs'
 OUR_HDRS = 'our_hdrs'
 COLS = 'cols'
 DATA = 'data'
+STATS = 'stats'
 COL_TYPE = 'type'
 
 # API Fields
@@ -99,6 +109,17 @@ MULTI_COL_DATETIME = 3
 NO_OP = 4
 DEF_KEY_TYPE = DISCOVER
 PK_FMT = 'pk_fmt'
+
+ADD_COLS = 'add_cols'
+
+
+def add_cols(api: dict, df: pd.DataFrame):
+    """
+    Add user-specified columns to the DataFrame.
+    """
+    for col_nm, label in api.get(ADD_COLS, dict()).items():
+        df[col_nm] = label
+    return df
 
 
 def is_ascend(order):
@@ -212,9 +233,6 @@ def _drop_date_cols(pk_toks: dict, df: pd.DataFrame) -> pd.DataFrame:
     """
     Drops columns that were used to build the primary key.
     """
-    # temporarily, in order to avoid circular import:
-    from source.data_set import PANDAS_COL_AXIS
-    # ultimately, re-org code to avoid the above
     return df.drop([token[COL] for token in pk_toks], axis=PANDAS_COL_AXIS)
 
 
@@ -505,19 +523,7 @@ class DataSet(object):
         self.order = order or DEF_ORDER
         self.data = df.sort_index(ascending=(self.order.lower() == ASC)) \
             if (df is not None) else None
-        self._FLOOR_METHODS = {
-            (dsc.TIME_SERIES, tfmt.MONTH): DataSet._floor_month,
-            (dsc.TIME_SERIES, tfmt.YEAR): DataSet._floor_year,
-            (dsc.TIME_SERIES, tfmt.QUARTER): DataSet._floor_quarter,
-        }
-        # maps domain types to the default method used to transform
-        # a dataset from a longer time to a shorter one.
-        self._L2S_METHODS = {
-            TOTAL: _l2s_div,
-            CUMULATIVE: _linear,
-            PCNT_CHANGE: _l2s_div,
-            None: _fwd_fill
-        }
+        self.stats = None
 
     def __contains__(self, col_nm):
         """
@@ -540,6 +546,7 @@ class DataSet(object):
             f'tag = {self.tag}',
             f'cols = {self.cols}',
             f'data = {self.data}',
+            f'stats = {self.stats}',
             f'orientation = {self.orientation}',
             f'dtype = {self.dtype}',
             f'stype = {self.stype}',
@@ -682,9 +689,27 @@ class DataSet(object):
             API_RESP_HDRS: self.api_resp_hdrs,
             COLS: self._cols_to_json(),
             DATA: self._data_to_json(),
+            STATS: self.stats,
             ORIENTATION: self.orientation,
             ORDER: self.order
         }
+
+    def prep_for_delivery(self):
+        """
+        The intention here is to have a method that does any last
+        moment preparation before the DataSet is "sent off" to a
+        client. Right now, that means getting the stats.
+        """
+        self.calc_stats()
+
+    def calc_stats(self):
+        """
+        Calculate some common stats for the DataSet. Use
+        pandas default set for now. They get returned as a DataFrame;
+        we'll turn them into a tab-delimited string.
+        """
+        stats_df = self.data.describe()
+        self.stats = stats_df.to_csv(sep='\t', index=1)
 
     def get_last_date(self):
         return tfmt.np_dt_to_str(self.data.index.values[-1])
@@ -881,6 +906,7 @@ class DataSet(object):
         """
         self._remove_nan_from_top()
         self._remove_nan_from_bottom()
+        return self
 
     def _remove_nan_from_top(self):
         """
@@ -1005,7 +1031,7 @@ class DataSet(object):
         # todo: determine if this is really necessary
         series = copy.deepcopy(self.data[col_nm])
         # todo: use the func arg if given one
-        func = self._L2S_METHODS[col.domain_type]
+        func = _L2S_METHODS[col.domain_type]
         return func(series, dtype, freq, self.stype, origin)
 
     def shorter_time_to_longer(self,
@@ -1080,8 +1106,8 @@ class DataSet(object):
         date parts. For example, if '2020-01-21' is in the index,
         it will be normalized to `2020-01-01'.
         """
-        if (self.dtype, self.get_time_unit()) in self._FLOOR_METHODS:
-            func = self._FLOOR_METHODS[(self.dtype, self.get_time_unit())]
+        if (self.dtype, self.get_time_unit()) in _FLOOR_METHODS:
+            func = _FLOOR_METHODS[(self.dtype, self.get_time_unit())]
             func(self)
 
 
@@ -1609,3 +1635,158 @@ def _prepare_origin(ds: DataSet, freq: str, origin: str):
         origin = tfmt.day_of_week_origin(weekday=origin,
                                          ref_date=first_date)
     return origin
+
+
+def join_rows(dss: List[DataSet], tags: List[str]) -> List[DataSet]:
+    """
+    Vertically joins any DataSet with a tag in the tags list. Other DataSets
+    are returned unaffected.
+    """
+    rj_dss, dss = _split(dss, tags)
+    rj_ds = _concat(rj_dss)
+    dss.append(rj_ds)
+    return dss
+
+
+def _split(dss: List[DataSet],
+           tags: List[str]) -> (List[DataSet], List[DataSet]):
+    """
+    Takes a list of DataSets. Sorts them into two lists: the left list contains
+    those with tags in the tags parameter.
+    """
+    return ([ds for ds in dss if ds.tag in tags],
+            [ds for ds in dss if ds.tag not in tags])
+
+
+def _concat(dss: List[DataSet]) -> DataSet:
+    """
+    Vertically joins a list of DataSets.
+    """
+    return DataSet(
+        name=" + ".join(ds.name for ds in dss),
+        descr=" + ".join(ds.descr for ds in dss),
+        cols=dss[0].cols,  # todo: reduce columns here
+        df=pd.concat([ds.data for ds in dss], ignore_index=True)
+    )
+
+
+def join_cols(data_sets: List[DataSet]) -> DataSet:
+    """
+    Joins any number datasets of like dtype and stype.
+
+    Parameters
+    ----------
+    data_sets : List[DataSet]
+        One of the DataSets to be joined.
+
+    Returns
+    -------
+    DataSet
+        A new DataSet resulting from the join.
+    """
+    if len(data_sets) == 1:
+        return data_sets[0]
+    _validate_join(data_sets)
+    return functools.reduce(lambda l, r: _merge(l, r), data_sets)
+
+
+def _validate_join(data_sets: List[DataSet]):
+    """
+    Validate that all the to-be-joined data sets have like dtype and stype.
+    """
+    dtype = data_sets[0].dtype
+    stype = data_sets[0].stype
+    if any(dtype != dset.dtype for dset in data_sets):
+        names = [dset.name for dset in data_sets]
+        raise DTypeMismatchError(f"Could not join the DataSets {names} due to"
+                                 f"mismatch in dtypes.")
+    if any(stype != dset.stype for dset in data_sets):
+        names = [dset.name for dset in data_sets]
+        raise STypeMismatchError(f"Could not join DataSets {names} due to "
+                                 f"mismatch in stypes.")
+    if _no_common_index(data_sets):
+        raise wz.NotImplemented("This join is not yet implemented.")
+
+
+def _merge(ds1: DataSet,
+           ds2: DataSet) -> DataSet:
+    """
+    Merge two DataFrames
+    """
+    join_key = pk.get_common_pk_nm(ds1.dtype, ds2.stype)
+    _disamb_col_names(ds1, ds2)
+    df = pd.merge(
+        left=ds1.data,
+        right=ds2.data,
+        how='outer',
+        on=join_key
+    )
+    cols = ds1.cols + ds2.cols
+    return DataSet(
+        name=_get_merge_name(ds1, ds2),
+        descr=_get_merge_descr(ds1, ds2),
+        dtype=ds1.dtype,
+        stype=ds1.stype,
+        our_hdrs=None,
+        api_resp_hdrs=None,
+        cols=cols,
+        df=df
+    )
+
+
+def _disamb_col_names(ds1: DataSet, ds2: DataSet):
+    """
+    Disambiguate column names.
+    ----------
+    ds1
+    ds2
+
+    Returns
+    -------
+
+    """
+    for col in ds1.cols:
+        if col.name in ds2.data:
+            repeat_nm = col.name
+            _rename_col(ds1, repeat_nm)
+            _rename_col(ds2, repeat_nm)
+
+
+def _rename_col(ds: DataSet, old_col_nm: str):
+    ds.rename_col(old_col_nm, old_col_nm + f" (from {ds.name})")
+
+
+def _get_merge_name(ds1: DataSet, ds2: DataSet):
+    if ds1.name != ds2.name:
+        return f'{ds1.name} + {ds2.name}'
+    return ds1.name
+
+
+def _get_merge_descr(ds1: DataSet, ds2: DataSet):
+    if ds1.descr != ds2.descr:
+        return f'{ds1.descr} + {ds2.descr}'
+    return ds1.descr
+
+
+def _no_common_index(dss: List[DataSet]) -> bool:
+    indices = [dset.data.index for dset in dss]
+    shared_idx = functools.reduce(
+        lambda idx, other_idx: idx.intersection(other_idx),
+        indices
+    )
+    return len(shared_idx) == 0
+
+
+_FLOOR_METHODS = {
+    (dsc.TIME_SERIES, tfmt.MONTH): DataSet._floor_month,
+    (dsc.TIME_SERIES, tfmt.YEAR): DataSet._floor_year,
+    (dsc.TIME_SERIES, tfmt.QUARTER): DataSet._floor_quarter,
+}
+# maps domain types to the default method used to transform
+# a dataset from a longer time to a shorter one.
+_L2S_METHODS = {
+    TOTAL: _l2s_div,
+    CUMULATIVE: _linear,
+    PCNT_CHANGE: _l2s_div,
+    None: _fwd_fill
+}

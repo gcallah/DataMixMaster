@@ -6,7 +6,7 @@ Contains helpful, common test decorators.
 
 import os
 
-from source.api import MOCK_REQ
+from dataset.api import MOCK_REQ
 
 
 def force_external_calls(func):

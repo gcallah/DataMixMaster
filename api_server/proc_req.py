@@ -22,8 +22,8 @@ from exceptions.exceptions import (
     ExceptionWithCodeAndMsg,
     FileNotFoundErrorWithMsg  # noqa
 )
-import source.data_set as ds
-from source.req_handler import CLIENT_REQ, SUB_PROC_RESP_SEP
+import dataset.data_set as ds
+from api_server.req_handler import CLIENT_REQ, SUB_PROC_RESP_SEP
 
 STRIP_NAN = 'strip_nan'
 AQL_DIR = os.getenv("AQL_DIR", default="../queries")

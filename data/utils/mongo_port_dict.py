@@ -14,7 +14,9 @@ It assumes that cause that's what we've been using!
 import sys
 import json
 
-import db_connect as dbc
+import data.db_connect as dbc
+
+JSON_DIR = '../json_db/'
 
 
 def read_collection(json_version):
@@ -50,7 +52,7 @@ collect_nm = sys.argv[2]
 print(f"{collect_nm=}")
 collection = db[collect_nm]
 
-json_file = collect_nm + ".json"
+json_file = JSON_DIR + collect_nm + ".json"
 print(f"{json_file=}")
 
 key_name = sys.argv[3]

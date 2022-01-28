@@ -3,7 +3,7 @@ Test suite for html_conv.py
 """
 
 import common.html_out as hout
-import source.data_set as ds
+import dataset.data_set as ds
 import converters.html_conv as hconv
 
 
