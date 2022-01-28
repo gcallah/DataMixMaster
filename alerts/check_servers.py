@@ -3,6 +3,7 @@ Module for checking our servers for anything alert-worthy.
 """
 
 import os
+import subprocess
 
 USR = 'user'
 PW_EVAR = 'pw_env_var'
@@ -11,6 +12,8 @@ AFRICA_SERV = 'africa'
 SFA_SERV = 'sfa'
 WEB_BE_SERV = 'web_backend'
 REMOTE_VENV = 'remote_venv'
+
+ERR_CHECK_SSH_SCRIPT = os.getenv('ERR_CHECK_SSH_SCRIPT')
 
 
 SERVERS = {
@@ -37,12 +40,13 @@ def check():
     Checks our servers' logs for errors (or other other problems) and sends
     alerts to our organization if any errors are present.
     """
-    for server, login_info in SERVERS.items():
+    for server_nm, login_info in SERVERS.items():
         subprocess.run(
-            ['server_connect.sh',
+            [ERR_CHECK_SSH_SCRIPT,
              login_info[USR],
              os.getenv(login_info[PW_EVAR]),
-             login_info[REMOTE_VENV]]
+             login_info[REMOTE_VENV]],
+             server_nm,
         )
 
 

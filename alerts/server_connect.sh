@@ -4,8 +4,7 @@
 USR=$1
 PWD=$2
 REMOTE_VENV=$3
-
-SERVER_NM=staging
+SERVER_NM=$4
 
 if [ -z "$KOUKOU_HOME" ]
 then
