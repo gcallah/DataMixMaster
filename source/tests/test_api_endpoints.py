@@ -13,7 +13,7 @@ import data.apis as apis
 import dataset.data_set as ds
 import source.api_endpoints as endp
 from source.api_endpoints import ENDPOINT_STR
-from source.client import (
+from api_server.client import (
     TYPE, MENU, TITLE, DEF, CHOICES, URL, METHOD, TEXT,
     DEF_CHOICE, MAIN_MENU
 )
