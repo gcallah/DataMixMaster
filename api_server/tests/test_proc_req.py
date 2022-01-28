@@ -14,7 +14,7 @@ from exceptions.exceptions import FileNotFoundErrorWithMsg
 import dataset.data_set as ds
 import common.params as prms
 import common.utils as utl
-from source.proc_req import _get_query_str, STRIP_NAN
+from api_server.proc_req import _get_query_str, STRIP_NAN
 
 PROC_REQ = f"{utl.get_home_dir()}/{utl.get_proc_req_dir()}/proc_req.py"
 

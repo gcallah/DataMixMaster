@@ -18,7 +18,8 @@ from exceptions.exceptions import (
 from common.str_utils import is_true
 import api_server.api_common as acmn
 
-SOURCE_DIR = os.getenv('SOURCE_DIR', default=Path(__file__).parent.absolute())
+PROC_REQ_DIR = os.getenv('PROC_REQ_DIR',
+                         default=Path(__file__).parent.absolute())
 
 # python executable
 PY_EXEC = os.getenv('PY_EXEC', default='python')
@@ -95,7 +96,7 @@ def subproc_fetch(env) -> DataSet:
 
 
 def _run_subproc(env: dict) -> subprocess.CompletedProcess:
-    source_dir = Path(SOURCE_DIR)
+    source_dir = Path(PROC_REQ_DIR)
     return subprocess.run([PY_EXEC, source_dir / 'proc_req.py'],
                           stdout=subprocess.PIPE,
                           stderr=subprocess.PIPE,

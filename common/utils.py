@@ -6,7 +6,7 @@ import os
 
 
 def get_proc_req_dir():
-    return 'source'
+    return 'api_server'
 
 
 def get_home_dir():
