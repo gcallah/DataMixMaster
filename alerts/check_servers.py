@@ -45,8 +45,8 @@ def check():
             [ERR_CHECK_SSH_SCRIPT,
              login_info[USR],
              os.getenv(login_info[PW_EVAR]),
-             login_info[REMOTE_VENV]],
-             server_nm,
+             login_info[REMOTE_VENV]
+             server_nm],
         )
 
 
