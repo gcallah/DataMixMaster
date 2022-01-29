@@ -6,6 +6,8 @@ PWD=$2
 REMOTE_VENV=$3
 SERVER_NM=$4
 
+REMOTE_VENV_WRAP="/home/$USR/.virtualenvs/$REMOTE_VENV/bin/virtualenvwrapper.sh"
+
 if [ -z "$KOUKOU_HOME" ]
 then
    echo "KouKou home directory not found. Not checking logs."
@@ -17,7 +19,7 @@ ALERT_DIR=$KOUKOU_HOME/alerts
 echo "SSHing to check $SERVER_NM for errors."
 errors=$(sshpass -p $PWD ssh -o "StrictHostKeyChecking no" $USR@ssh.pythonanywhere.com << EOF
     # init the server's virtual env
-    source /home/$USR/.virtualenvs/$REMOTE_VENV/bin/virtualenvwrapper.sh
+    source $REMOTE_VENV_WRAP
     workon $REMOTE_VENV
     cd $REMOTE_HOME; $ALERT_DIR/error_check.sh
 EOF)
