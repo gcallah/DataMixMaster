@@ -14,4 +14,4 @@ export PORT=8000
 export USE_INACT_APIS=True
 APIMM_HOST=${APIMM_HOST:-"127.0.0.1"}
 
-FLASK_APP=source.api_endpoints flask run --host=$APIMM_HOST --port=$PORT
+FLASK_APP=api_server.api_endpoints flask run --host=$APIMM_HOST --port=$PORT
