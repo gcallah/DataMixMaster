@@ -3,7 +3,6 @@
 
 ERROR="ERROR"
 
-for file in ${LOG_FILES//,/ }
-do
-    grep $ERROR $file
-done
+errors=$(grep $ERROR ${LOG_FILES//,/ })
+
+echo $errors
