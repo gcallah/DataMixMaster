@@ -8,16 +8,16 @@ from http.client import OK, NOT_FOUND, FORBIDDEN
 import sys
 
 import pytest
+
 import data.cats as cats
 import data.apis as apis
 import dataset.data_set as ds
-import source.api_endpoints as endp
-from source.api_endpoints import ENDPOINT_STR
+from common.params import API_IDS
+import api_server.api_endpoints as endp
 from api_server.client import (
     TYPE, MENU, TITLE, DEF, CHOICES, URL, METHOD, TEXT,
     DEF_CHOICE, MAIN_MENU
 )
-from common.params import API_IDS
 
 NON_EXISTENT_API = -1
 
@@ -47,15 +47,7 @@ def test_endpoints(client):
     resp = client.get(endp.ENDPOINTS)
     resp_json = resp.get_json()
     for ep in endp.VALID_ENDPOINTS:
-        assert ep in resp_json[ENDPOINT_STR]
-
-
-def test_home(client):
-    """
-    Check that home returns an html page.
-    """
-    result = client.get(endp.HOME)
-    assert result.status_code == OK
+        assert ep in resp_json[endp.ENDPOINT_STR]
 
 
 def test_apis_list(client, api):

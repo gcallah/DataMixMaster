@@ -5,7 +5,7 @@ This file contains commonly used pytest fixtures.
 """
 import pytest
 
-from source.api_endpoints import app
+from api_server.api_endpoints import app
 
 
 @pytest.fixture

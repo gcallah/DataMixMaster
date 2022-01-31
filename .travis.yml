@@ -16,7 +16,9 @@ env:
         - KOUKOU_HOME=/home/travis/build/AthenaKouKou/APIMixMaster
         - PYTHONPATH=$KOUKOU_HOME:$(pwd):$PYTHONPATH
         - PROC_REQ_DIR=$KOUKOU_HOME/api_server
+        - NUM_API_TEST_CALLS=20
         - USE_MONGO_APIS=1
+        - MONGO_USER_NM=travis_user
 
 script:
     - echo "Running script section ..."

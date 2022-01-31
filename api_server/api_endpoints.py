@@ -8,7 +8,7 @@ from http import HTTPStatus
 from pathlib import Path
 
 from flask import (
-    Flask, render_template, request, make_response, redirect,
+    Flask, request, make_response, redirect,
 )
 from flask_cors import CORS
 import flask_restx as frx
@@ -108,7 +108,6 @@ ENDPOINTS = '/endpoints'
 APIS = '/APIs'
 CATS = '/Categories'
 FETCH_DATA = '/fetch_data'
-HOME = '/Home'
 HELLO = '/hello'
 CHECKOUT_SESSION = '/create_checkout_session'
 PAY_PROV_WEBHOOK = '/pay_prov_webhook'
@@ -116,7 +115,7 @@ CUSTOMER_PORTAL = '/create_customer_portal_session'
 DASHBOARD = '/dashboard'
 
 # The following is for our tests:
-VALID_ENDPOINTS = [SIGNUP, LOGIN, VALID_KEY, APIS, HOME, ENDPOINTS,
+VALID_ENDPOINTS = [SIGNUP, LOGIN, VALID_KEY, APIS, ENDPOINTS,
                    HELLO, FETCH_DATA, CATS]
 
 
@@ -383,18 +382,6 @@ class FetchData(Resource):
         Fetch and format the data for one or more API keys.
         """
         return rh.handle_fetch_req(request)
-
-
-@api.route(HOME)
-class Home(Resource):
-    """
-    This gets us our home page.
-    """
-    def get(self):
-        """
-        Responds with our home page.
-        """
-        return render_template('index.html')
 
 
 @api.route('/<path:path>')
