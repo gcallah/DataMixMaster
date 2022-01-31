@@ -6,6 +6,10 @@ Module for logging.
 import os
 import sys
 
+from datetime import datetime as dt
+from datetime import timezone as tz
+
+
 DEBUG = "DEBUG"
 INFO = "INFO"
 WARN = "WARN"
@@ -19,7 +23,10 @@ def _log_action(msg):
     """
     Message is already formatted.
     """
-    print(msg, file=log_dest)
+    print(
+        f'{dt.now(tz.utc).isoformat()} {msg}',
+        file=log_dest
+    )
     return msg
 
 
