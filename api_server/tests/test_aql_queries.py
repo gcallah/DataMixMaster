@@ -8,8 +8,8 @@ import warnings
 from http.client import OK
 from pathlib import Path
 
-import source.api_endpoints as endp
-from source.tests.decorators import force_external_calls
+import api_server.api_endpoints as endp
+from api_server.tests.decorators import force_external_calls
 
 AQL_DIR = os.getenv('AQL_DIR', default='../queries')
 
