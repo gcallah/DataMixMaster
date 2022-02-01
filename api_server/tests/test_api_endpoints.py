@@ -209,6 +209,18 @@ def test_get_apis_by_subset(client, api):
         assert api_dict[api_id][apis.SUBSET][apis.TEST_SUBSET] == 1
 
 
+@pytest.mark.skip("Need to figure out how to setup test DB for this.")
+def test_get_api_summary(client):
+    """
+    Test that the API summary works.
+    """
+    resp = client.get(f'{endp.APISUM}')
+    print(resp)
+    api_list = resp.get_json()
+    print(api_list)
+    assert len(api_list) > 0
+
+
 def test_menubar(client):
     resp = client.get('/menubar')
     assert resp.json[TYPE] == MENU
