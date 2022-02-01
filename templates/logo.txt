@@ -1,6 +1,0 @@
-        <div style="text-align:center">
-            <figure class="logo">
-				<img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/57/Aryballos_owl_Louvre_CA1737.jpg/440px-Aryballos_owl_Louvre_CA1737.jpg" width="12%">
-			</figure>
-        </div>
-
