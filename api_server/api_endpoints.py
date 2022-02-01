@@ -5,8 +5,6 @@ This module contains all of our endpoints, and their documentation.
 import os
 from http import HTTPStatus
 
-from pathlib import Path
-
 from flask import (
     Flask, request, make_response, redirect,
 )
@@ -61,7 +59,6 @@ DEF_PORT = 8000
 LOCAL_HOST = '127.0.0.1'
 
 ENDPOINT_STR = "Available endpoints"
-SOURCE_DIR = os.getenv('SOURCE_DIR', default=Path(__file__).parent.absolute())
 PROJ_DIR = os.getenv('PROJ_DIR', default='')
 
 REQ_API_FLDS = [ds.NAME, ds.DESCR, ds.DTYPE, ds.STYPE, ds.OUR_HDRS,
