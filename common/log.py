@@ -18,13 +18,18 @@ ERROR = "ERROR"
 DEBUG_ON = os.getenv(DEBUG, False)
 log_dest = sys.stderr if os.getenv("LOG_TO_STDERR", False) else sys.stdout
 
+# Some of our servers (PythonAnywhere) may prepend their own data to our
+# logs (like a timestamp). We'll use a prefix to disambiguated our logs
+# from their addition.
+LOG_PREF = '|'
+
 
 def _log_action(msg):
     """
     Message is already formatted.
     """
     print(
-        f'{dt.now(tz.utc).isoformat()} {msg}',
+        f'{LOG_PREF} {dt.now(tz.utc).isoformat()} {msg}',
         file=log_dest
     )
     return msg
