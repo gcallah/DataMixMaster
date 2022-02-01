@@ -21,7 +21,7 @@ from aql.obj import AQLSourceID, AQLProg
 from aql.parse import parse_aql, ID
 from dataset.data_set import Col
 from dataset.response_parser import HORIZONTAL, VERTICAL
-from source.tests.decorators import force_external_calls
+from aql.tests.decorators import force_external_calls
 
 AQL_DIR = os.getenv("AQL_DIR", default="aql")
 TEST_DATA_DIR = pathlib.Path(os.getenv('TEST_DATA_DIR', '../test_data'))
