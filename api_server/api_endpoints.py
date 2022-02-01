@@ -25,6 +25,7 @@ import common.str_utils as su
 
 import data.cats as cats
 import data.apis as apis
+import data.utils.api_summary as apisum
 
 import api_server.api_common as acmn
 import dataset.data_set as ds
@@ -106,6 +107,7 @@ RESET_PW = '/reset_pw'
 VALID_KEY = '/valid_key'
 ENDPOINTS = '/endpoints'
 APIS = '/APIs'
+APISUM = '/APIs/summary'
 CATS = '/Categories'
 FETCH_DATA = '/fetch_data'
 HELLO = '/hello'
@@ -357,6 +359,20 @@ class APIs(Resource):
             cat_code=args.get(CAT),
             subset_nm=args.get(SUBSET)
         )
+
+
+@api.route(APISUM)
+class APISummary(Resource):
+    """
+    This endpoint summarizes all available external APIs.
+    """
+    @api.response(HTTPStatus.OK, 'Success')
+    @api.response(HTTPStatus.NOT_FOUND, 'Not Found')
+    def get(self):
+        """
+        Responds with summary information on all APIs.
+        """
+        return apisum.get_and_prep_apis()
 
 
 @api.route(FETCH_DATA)
