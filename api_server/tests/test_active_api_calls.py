@@ -5,7 +5,7 @@ import warnings
 from http.client import OK
 
 from data.json_db.api_db import get_apis
-from source.tests.decorators import force_external_calls
+from api_server.tests.decorators import force_external_calls
 
 NUM_API_TEST_CALLS = "NUM_TEST_CALLS"
 DEF_NUM_API_TEST_CALLS = "4"
