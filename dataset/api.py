@@ -17,7 +17,7 @@ import data.apis as apis
 
 # our API fields
 from common.str_utils import is_true
-from source.tests.utils import custom_resp
+from dataset.tests.utils import custom_resp
 
 ACTIVE = 'active'
 METHOD = 'method'

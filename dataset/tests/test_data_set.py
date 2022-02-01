@@ -27,7 +27,7 @@ from dataset.response_parser import (
     DATA_PATH, DATA_KIND, COL_HDR_PATH,
     COL_HDR_KIND, VALUE, KEY
 )
-from source.tests.utils import custom_resp
+from dataset.tests.utils import custom_resp
 
 TEST_DATA_DIR = pathlib.Path(os.getenv('TEST_DATA_DIR', '../test_data'))
 NON_EXISTENT_API = "-1"
