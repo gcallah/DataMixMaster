@@ -2,7 +2,6 @@
 # Input: any number of files
 # Output: the latest ISO-Formatted datetime found in the input files
 
-ERROR='ERROR'
 LOG_PREFIX='|'
 
 grep "$LOG_PREFIX" $@ |
