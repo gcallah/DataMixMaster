@@ -10,7 +10,6 @@ lb=$(head -n 1 $LAST_ERR_LOG)
 
 for f in ${LOG_FILES//,/ }
 do
-  echo $f
   source $ALERTS_DIR/low_bound_dt.sh $lb $f |
     grep $ERROR |
     sort
