@@ -1,13 +1,13 @@
 """
-Generates a TSV file containing a summary of the
+Generates a CSV file containing a summary of the
 APIs in our database. Writes to stdout.
 """
 import typing as t
 
 import data.apis as apis
-import data.cats as cats 
+import data.cats as cats
 
-SEP = "\t"
+sep = "\t"  # might want other seps down the road!
 ROW_END = '\n'
 
 KOUKOU_SS = 'KouKou'
@@ -15,7 +15,7 @@ AFRICA_SS = 'Africa'
 SFA_SS = 'SFA'
 
 
-TSV_FLDS = {
+CSV_FLDS = {
     apis.API_ID: lambda api: api[apis.API_ID],
     apis.API_NM: lambda api: api[apis.API_NM],
     cats.CAT_CODE: lambda api: api[cats.CAT_CODE],
@@ -25,27 +25,27 @@ TSV_FLDS = {
 }
 
 
-def _as_tsv_row(*args):
+def _as_csv_row(*args):
     """
-    Converts arguments to TSV row.
+    Converts arguments to CSV row.
     """
-    return SEP.join(args) + ROW_END
+    return sep.join(args) + ROW_END
 
 
 def _convert_api(api: dict) -> str:
     """
-    Converts API to TSV row.
+    Converts API to CSV row.
     """
-    return _as_tsv_row(
-        *[TSV_FLDS[fld](api) for fld in TSV_FLDS]
+    return _as_csv_row(
+        *[CSV_FLDS[fld](api) for fld in CSV_FLDS]
     )
 
 
-def _produce_tsv(api_list: list):
+def _produce_csv(api_list: list):
     """
-    Converts the APIs in the DB to a TSV-formatted string.
+    Converts the APIs in the DB to a CSV-formatted string.
     """
-    res = _as_tsv_row(*API_FLDS)
+    res = _as_csv_row(*API_FLDS)
     for api in api_list:
         res += _convert_api(api)
     return res
@@ -64,7 +64,7 @@ API_FLDS = {
 def _prep_apis(api_list: list) -> t.List[dict]:
     """
     Put APIs into a structure that will make it easy
-    to assemble a TSV.
+    to assemble a CSV.
     """
     return [{
         fld: API_FLDS[fld](api) for fld in API_FLDS
@@ -75,14 +75,22 @@ def _get_apis():
     return apis.fetch_APIs()
 
 
+def get_and_prep_apis():
+    """
+    Here we have a different entry point than main(), where
+    this can be used as a module to fetch formatted, simplified
+    APIs.
+    """
+    return _prep_apis(_get_apis())
+
+
 def main():
     """
-    Writes a TSV-formatted summary of our APIs to stdout.
+    Writes a CSV-formatted summary of our APIs to stdout.
     """
-    api_list = _get_apis()
-    api_list = _prep_apis(api_list)
-    print(_produce_tsv(api_list))
-    
+    print(_produce_csv(get_and_prep_apis()))
+    return 0
+
 
 if __name__ == '__main__':
     main()

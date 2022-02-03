@@ -2,7 +2,7 @@
 include common.mk
 
 DASH_OUT_DIR ?= $(DASH_DIR)/$(WHICH_DASH)
-REACT_STATIC_DIR ?= $(SOURCE_DIR)/static/react
+REACT_STATIC_DIR ?= $(API_SERVER_DIR)/static/react
 # "nightly" should be removed from target name:
 nightly_sfa_build: sfa_data
 
@@ -46,7 +46,6 @@ all_tests: FORCE
 	cd $(API_SERVER_DIR); make tests
 	cd $(DATA_DIR); make tests
 	cd $(DASH_DIR); make tests
-	cd $(SOURCE_DIR); make tests
 	cd $(USER_AUTH_DIR); make tests
 	cd $(LIB_DIR); make tests
 	cd $(SCRIPTS_DIR); make tests
@@ -59,7 +58,7 @@ tests: FORCE
 
 docs: $(PYTHONFILES)
 	rm -rf $(HTML_DOCS_DIR)
-	pdoc3 -f --html -o $(DOCS_DIR) -c show_source_code=False --skip-errors $(AQL_DIR) $(SOURCE_DIR) $(LIB_DIR) $(SCRIPTS_DIR)
+	pdoc3 -f --html -o $(DOCS_DIR) -c show_source_code=False --skip-errors $(AQL_DIR) $(API_SERVER_DIR) $(LIB_DIR) $(SCRIPTS_DIR)
 
 staging: all_tests
 	-git commit -a

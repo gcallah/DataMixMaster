@@ -11,7 +11,6 @@ from common.html_out import (
 from dashboards.scripts.page_gen import get_includes, HEAD, LOGO_MENU
 
 OUTPUT_DIR = os.getenv("OUTPUT_DIR")
-SOURCE_DIR = os.getenv("SOURCE_DIR", default="./source")
 SCRIPTS_DIR = os.getenv("SCRIPTS_DIR", default=".")
 DATA_DIR = os.getenv("DATA_DIR", default="data")
 STATE_FILE = sys.argv[1]

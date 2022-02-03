@@ -8,16 +8,16 @@ from http.client import OK, NOT_FOUND, FORBIDDEN
 import sys
 
 import pytest
+
 import data.cats as cats
 import data.apis as apis
 import dataset.data_set as ds
-import source.api_endpoints as endp
-from source.api_endpoints import ENDPOINT_STR
+from common.params import API_IDS
+import api_server.api_endpoints as endp
 from api_server.client import (
     TYPE, MENU, TITLE, DEF, CHOICES, URL, METHOD, TEXT,
     DEF_CHOICE, MAIN_MENU
 )
-from common.params import API_IDS
 
 NON_EXISTENT_API = -1
 
@@ -47,15 +47,7 @@ def test_endpoints(client):
     resp = client.get(endp.ENDPOINTS)
     resp_json = resp.get_json()
     for ep in endp.VALID_ENDPOINTS:
-        assert ep in resp_json[ENDPOINT_STR]
-
-
-def test_home(client):
-    """
-    Check that home returns an html page.
-    """
-    result = client.get(endp.HOME)
-    assert result.status_code == OK
+        assert ep in resp_json[endp.ENDPOINT_STR]
 
 
 def test_apis_list(client, api):
@@ -215,6 +207,18 @@ def test_get_apis_by_subset(client, api):
     assert len(api_dict) > 0
     for api_id in api_dict:
         assert api_dict[api_id][apis.SUBSET][apis.TEST_SUBSET] == 1
+
+
+@pytest.mark.skip("Need to figure out how to setup test DB for this.")
+def test_get_api_summary(client):
+    """
+    Test that the API summary works.
+    """
+    resp = client.get(f'{endp.APISUM}')
+    print(resp)
+    api_list = resp.get_json()
+    print(api_list)
+    assert len(api_list) > 0
 
 
 def test_menubar(client):

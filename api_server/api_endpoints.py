@@ -5,10 +5,8 @@ This module contains all of our endpoints, and their documentation.
 import os
 from http import HTTPStatus
 
-from pathlib import Path
-
 from flask import (
-    Flask, render_template, request, make_response, redirect,
+    Flask, request, make_response, redirect,
 )
 from flask_cors import CORS
 import flask_restx as frx
@@ -25,6 +23,7 @@ import common.str_utils as su
 
 import data.cats as cats
 import data.apis as apis
+import data.utils.api_summary as apisum
 
 import api_server.api_common as acmn
 import dataset.data_set as ds
@@ -60,7 +59,6 @@ DEF_PORT = 8000
 LOCAL_HOST = '127.0.0.1'
 
 ENDPOINT_STR = "Available endpoints"
-SOURCE_DIR = os.getenv('SOURCE_DIR', default=Path(__file__).parent.absolute())
 PROJ_DIR = os.getenv('PROJ_DIR', default='')
 
 REQ_API_FLDS = [ds.NAME, ds.DESCR, ds.DTYPE, ds.STYPE, ds.OUR_HDRS,
@@ -106,9 +104,9 @@ RESET_PW = '/reset_pw'
 VALID_KEY = '/valid_key'
 ENDPOINTS = '/endpoints'
 APIS = '/APIs'
+APISUM = '/APIs/summary'
 CATS = '/Categories'
 FETCH_DATA = '/fetch_data'
-HOME = '/Home'
 HELLO = '/hello'
 CHECKOUT_SESSION = '/create_checkout_session'
 PAY_PROV_WEBHOOK = '/pay_prov_webhook'
@@ -116,7 +114,7 @@ CUSTOMER_PORTAL = '/create_customer_portal_session'
 DASHBOARD = '/dashboard'
 
 # The following is for our tests:
-VALID_ENDPOINTS = [SIGNUP, LOGIN, VALID_KEY, APIS, HOME, ENDPOINTS,
+VALID_ENDPOINTS = [SIGNUP, LOGIN, VALID_KEY, APIS, ENDPOINTS,
                    HELLO, FETCH_DATA, CATS]
 
 
@@ -360,6 +358,20 @@ class APIs(Resource):
         )
 
 
+@api.route(APISUM)
+class APISummary(Resource):
+    """
+    This endpoint summarizes all available external APIs.
+    """
+    @api.response(HTTPStatus.OK, 'Success')
+    @api.response(HTTPStatus.NOT_FOUND, 'Not Found')
+    def get(self):
+        """
+        Responds with summary information on all APIs.
+        """
+        return apisum.get_and_prep_apis()
+
+
 @api.route(FETCH_DATA)
 class FetchData(Resource):
     """
@@ -383,18 +395,6 @@ class FetchData(Resource):
         Fetch and format the data for one or more API keys.
         """
         return rh.handle_fetch_req(request)
-
-
-@api.route(HOME)
-class Home(Resource):
-    """
-    This gets us our home page.
-    """
-    def get(self):
-        """
-        Responds with our home page.
-        """
-        return render_template('index.html')
 
 
 @api.route('/<path:path>')

@@ -2,8 +2,8 @@
 Add a value to the APIsubset dict for an API document.
 """
 
-import db_connect as dbc
-from apis import API_COLLECT
+import data.db_connect as dbc
+from data.apis import API_COLLECT
 
 
 client = dbc.connectDB()
