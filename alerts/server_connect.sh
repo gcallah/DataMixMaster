@@ -26,6 +26,7 @@ EOF)
 
 if [ ! -z "$errors" ]
 then
+    echo "errors found: $errors"
     PYTHONPATH=$KOUKOU_HOME python $ALERT_DIR/slack.py "Error logs found on the $SERVER_NM server."
 else
     echo "No errors logs found on the $SERVER_NM server."
