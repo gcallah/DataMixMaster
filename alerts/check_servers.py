@@ -13,6 +13,7 @@ SFA_SERV = 'sfa'
 WEB_BE_SERV = 'web_backend'
 REMOTE_VENV = 'remote_venv'
 REMOTE_VENV_WRAP = 'remote_venv_wrapper'
+REMOTE_HOME = 'remote_home'
 
 ERR_CHECK_SSH_SCRIPT = os.getenv('ERR_CHECK_SSH_SCRIPT')
 
@@ -22,16 +23,19 @@ SERVERS = {
         USR: "athenakoukou",
         PW_EVAR: "AFRICA_PW",
         REMOTE_VENV: "Africa_venv",
+        REMOTE_HOME: "/home/athenakoukou/AfricaDashboard",
     },
     WEB_BE_SERV: {
         USR: "athenakoukou",
         PW_EVAR: "WEB_BACKEND_PW",
-        REMOTE_VENV: "APIMM_prod"
+        REMOTE_VENV: "APIMM_prod",
+        REMOTE_HOME: "/home/athenakoukou/APIMixMasterProd",
     },
     SFA_SERV: {
         USR: "sfadashboard",
         PW_EVAR: "SFA_PW",
         REMOTE_VENV: 'APIMM_venv',
+        REMOTE_HOME: "/home/sfadashboard/APIMixMaster",
     },
 }
 
@@ -47,7 +51,8 @@ def check():
              login_info[USR],
              os.getenv(login_info[PW_EVAR]),
              login_info[REMOTE_VENV],
-             server_nm],
+             server_nm,
+             login_info[REMOTE_HOME]],
         )
 
 
