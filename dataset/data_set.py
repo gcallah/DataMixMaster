@@ -734,6 +734,7 @@ class DataSet(object):
             API_RESP_HDRS: self.api_resp_hdrs,
             COLS: cols_json,
             DATA: self._data_to_sorted_json(cols_json),
+            STATS: self.stats,
             ORIENTATION: self.orientation,
             ORDER: self.order
         }
