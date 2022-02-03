@@ -4,7 +4,6 @@ export REQ_DIR = $(PROJ_DIR)
 export AQL_DIR = $(PROJ_DIR)/aql
 export API_SERVER_DIR = $(PROJ_DIR)/api_server
 export PROC_REQ_DIR = $(PROJ_DIR)/api_server
-export SOURCE_DIR = $(PROJ_DIR)/source
 export DATASET_DIR = $(PROJ_DIR)/dataset
 export USER_AUTH_DIR = $(PROJ_DIR)/user_auth
 export SFA_DIR = $(PROJ_DIR)/sfa
