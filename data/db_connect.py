@@ -154,3 +154,9 @@ def add_fld_to_all(db_nm, collect_nm, new_fld, value):
     return collect.update_many({},
                                {'$set': {new_fld: value}},
                                upsert=False)
+
+
+def update_fld(db_nm, collect_nm, filters, fld_nm, fld_val):
+    collect = client[db_nm][collect_nm]
+    return collect.update_one(filters, {'$set': {fld_nm: fld_val}},
+                              upsert=False)

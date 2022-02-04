@@ -2,14 +2,13 @@
 Turn APIs on or off for some client.
 """
 import sys
-import pymongo as pym
 
-import db_connect as dbc
-from apis import API_COLLECT
+import data.db_connect as dbc
+import data.apis as apis
 
-API_ID = 1
-CLIENT_NAME = 2
-ON_OR_OFF = 3
+API_ID_POS = 1
+CLIENT_NM_POS = 2
+ON_OR_OFF_POS = 3
 
 ON = 1
 OFF = 0
@@ -19,11 +18,13 @@ client = dbc.connectDB()
 db_nm = dbc.get_db_variant(dbc.API_DB)
 
 
-def set_access(api_id, client_name, state):
+def set_access(api_id, client_nm, state):
     """
     Reset access for some client for some API ID.
     """
-    pass
+    return dbc.update_fld(db_nm, apis.API_COLLECT,
+                          {apis.API_ID: api_id},
+                          f'{apis.SUBSET}.{client_nm}', state)
 
 
 def main():
@@ -33,7 +34,8 @@ def main():
     if len(sys.argv) < 4:
         print(f"Usage: {sys.argv[0]} API_ID client_name on_or_off")
         exit(1)
-    set_access(sys.argv[API_ID], sys.argv[CLIENT_NAME], sys.argv[ON_OR_OFF])
+    set_access(sys.argv[API_ID_POS], sys.argv[CLIENT_NM_POS],
+               sys.argv[ON_OR_OFF_POS])
     exit(0)
 
 
