@@ -672,13 +672,19 @@ class DataSet(object):
                    orientation=ds_json.get(ORIENTATION),
                    order=ds_json.get(ORDER))
 
-    def to_json(self) -> dict:
+    def to_json(self, sort=False) -> dict:
         """
         Returns
         -------
         dict
             The DataSet as a jsonifiable dict.
         """
+        if sort:
+            cols = self._cols_to_sorted_json()
+            data = self._data_to_sorted_json(cols)
+        else:
+            cols = self._cols_to_json()
+            data = self._data_to_json()
         return {
             NAME: self.name,
             DESCR: self.descr,
@@ -687,12 +693,23 @@ class DataSet(object):
             STYPE: self.stype,
             OUR_HDRS: self.our_hdrs,
             API_RESP_HDRS: self.api_resp_hdrs,
-            COLS: self._cols_to_json(),
-            DATA: self._data_to_json(),
+            COLS: cols,
+            DATA: data,
             STATS: self.stats,
             ORIENTATION: self.orientation,
             ORDER: self.order
         }
+
+    def to_sorted_json(self):
+        """
+        Returns
+        -------
+        dict
+            The DataSet as a jsonifiable dict whose data is presented
+            as an array. The order of the cols matches the order of the
+            data.
+        """
+        return self.to_json(sort=True)
 
     def prep_for_delivery(self):
         """
@@ -713,31 +730,6 @@ class DataSet(object):
 
     def get_last_date(self):
         return tfmt.np_dt_to_str(self.data.index.values[-1])
-
-    def to_sorted_json(self):
-        """
-        Returns
-        -------
-        dict
-            The DataSet as a jsonifiable dict whose data is presented
-            as an array. The order of the cols matches the order of the
-            data.
-        """
-        cols_json = self._cols_to_sorted_json()
-        return {
-            NAME: self.name,
-            DESCR: self.descr,
-            TAG: self.tag,
-            DTYPE: self.dtype,
-            STYPE: self.stype,
-            OUR_HDRS: self.our_hdrs,
-            API_RESP_HDRS: self.api_resp_hdrs,
-            COLS: cols_json,
-            DATA: self._data_to_sorted_json(cols_json),
-            STATS: self.stats,
-            ORIENTATION: self.orientation,
-            ORDER: self.order
-        }
 
     def _cols_to_json(self) -> List[dict]:
         """
