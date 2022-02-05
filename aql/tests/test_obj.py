@@ -44,7 +44,7 @@ def test_origin_match_2_weekly_diff_dow(from_api_call):
     """
     d_set1 = ds.get_test_dset(ds.TEST_DS_1W_TUES)
     d_set2 = ds.get_test_dset(ds.TEST_DS_1W_FRI)
-    # first call to DataSet.from_api_call will result in the first element of
+    # first call to from_api_call will result in the first element of
     # this array. The second call will result in the second DataSet.
     from_api_call.side_effect = [
         d_set1, d_set2
@@ -112,7 +112,7 @@ def test_origin_match_l2s_cumulative_weekly(from_api_call):
     d_set1 = ds.get_test_dset(ds.TEST_DS_1W_TUES)
     d_set2 = ds.get_test_dset(ds.TEST_DS_MONTHLY)
     d_set2.get_col(ds.TEST_COL_NM).domain_type = ds.CUMULATIVE
-    # first call to DataSet.from_api_call will result in the first element of
+    # first call to from_api_call will result in the first element of
     # this array. The second call will result in the second DataSet.
     from_api_call.side_effect = [
         d_set1, d_set2
@@ -178,7 +178,7 @@ def test_origin_match_l2s(from_api_call):
     """
     d_set1 = ds.get_test_dset(ds.TEST_DS_1W_TUES)
     d_set2 = ds.get_test_dset(ds.TEST_DS_MONTHLY)
-    # first call to DataSet.from_api_call will result in the first element of
+    # first call to from_api_call will result in the first element of
     # this array. The second call will result in the second DataSet.
     from_api_call.side_effect = [
         d_set1, d_set2
@@ -244,7 +244,7 @@ def test_origin_match_s2l(from_api_call):
     """
     d_set1 = ds.get_test_dset(ds.TEST_DS_1W_TUES)
     d_set2 = ds.get_test_dset(ds.TEST_DS_DAILY)
-    # first call to DataSet.from_api_call will result in the first element of
+    # first call to from_api_call will result in the first element of
     # this array. The second call will result in the second DataSet.
     from_api_call.side_effect = [
         d_set1, d_set2
@@ -1202,7 +1202,7 @@ def test_row_join(from_api_call):
             data=[[5, 6], [7, 8]]
         )
     )
-    # first call to DataSet.from_api_call will result in the first element of
+    # first call to from_api_call will result in the first element of
     # this array. The second call will result in the second DataSet.
     from_api_call.side_effect = [
         ds1, ds2
