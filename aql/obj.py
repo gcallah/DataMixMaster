@@ -8,6 +8,7 @@ import sys
 from typing import List
 
 import common.log as lg
+import dataset as dataset
 import dataset.data_set as ds
 import aql.new_ds_from_old as newds
 
@@ -210,7 +211,7 @@ class AQLSourceID(AQLField):
         """
         # print(f"Exec'ing {self.__class__.__name__}. "
         #       f"Returning the DataSet for API={self.value}")
-        dset = ds.from_api_call(self.value)
+        dset = dataset.from_api_call(self.value)
         return dset
 
 
