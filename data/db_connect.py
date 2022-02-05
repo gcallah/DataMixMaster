@@ -94,6 +94,15 @@ def connectDB():
     return client
 
 
+def setup_connection(db_nm):
+    """
+    We were repeatedly connecting AND getting the db name...
+    so do them together.
+    """
+    connectDB()
+    return get_db_variant(db_nm)
+
+
 def fetch_one(db_nm, collect_nm, filters={}):
     """
     Fetch one record that meets filters.

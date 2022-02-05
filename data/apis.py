@@ -12,26 +12,33 @@ SUCCESS = 0
 API_EXISTS = -1
 API_DOESNT_EXIST = -2
 
-db_nm = dbc.get_db_variant(dbc.API_DB)
 API_COLLECT = 'APIs'
+
+# API fields
 API_ID = 'API_ID'
 API_NM = 'name'
-ACTIVE = 'active'
-DESCR = 'descr'
+CAT = 'cat'
 DTYPE = 'dtype'
 STYPE = 'stype'
+ACTIVE = 'active'
+DESCR = 'descr'
+URL = 'url'
 COL_HDR_PATH = 'col_hdr_path'
 COL_HDR_KIND = 'col_hdr_kind'
 DATA_PATH = 'data_path'
 DATA_KIND = 'data_kind'
-URL = 'url'
+COLS = 'cols'
+DOMAIN_TYPE = 'domain_type'
+DROP = 'drop'
+RENAME = 'rename'
+TIME_SERIES = 'time series'
 PARAMS = 'params'
 SUBSET = 'APIsubset'
 IS_SUBSET_MBR = 1  # marks API a member of an API subset
 
 
 # In the future, maybe we handle this differently.
-dbc.connectDB()
+db_nm = dbc.setup_connection(dbc.API_DB)
 
 
 def API_list_to_API_dict(API_list):
