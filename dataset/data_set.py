@@ -592,49 +592,6 @@ class DataSet(object):
         return cols[0]
 
     @classmethod
-    def from_api_call(cls, api_id: Union[str, int]):
-        """
-        Call an API and return a DataSet from the response.
-        The call to the API should NOT be in here!
-        Parameters
-        ----------
-        api_id
-            The id of the api to be called.
-
-        Returns
-        -------
-        DataSet
-            Constructed from the API's configuration and API call's response.
-        """
-        api, resp = call(api_id)
-        df = extract_df(api_id, api, resp)
-        if api.get(API_COLS):
-            _drop_cols(api, df)
-            df = make_pk(api, df)
-            cols = _cols_from_api_call(api, df)
-            _rename_cols(api, df, cols)
-        else:
-            df = _drop_cols_deprecated(api, df)
-            df = add_cols(api, df)
-            df = _rename_cols_deprecated(api, df)
-            df = make_pk(api, df)
-            cols = _cols_from_api_call_deprecated(api, df)
-        return cls(api.get(NAME),
-                   api.get(DESCR),
-                   tag=str(api_id),
-                   dtype=api.get(DTYPE),
-                   stype=api.get(STYPE),
-                   our_hdrs=api.get('headers'),
-                   # the response headers have type "CaseInsensitiveDict"
-                   # defined in the requests library. For ease of use,
-                   # we translate that to a normal python dict here. Keys
-                   # are lower-cased.
-                   api_resp_hdrs=dict(resp.headers.lower_items()),
-                   cols=cols,
-                   df=df,
-                   orientation=api.get(ORIENTATION))
-
-    @classmethod
     def from_json(cls, ds_json: str):
         """
         Constructs a DataSet from a JSON string.
@@ -1102,6 +1059,51 @@ class DataSet(object):
         if (self.dtype, self.get_time_unit()) in _FLOOR_METHODS:
             func = _FLOOR_METHODS[(self.dtype, self.get_time_unit())]
             func(self)
+
+
+def from_api_call(api_id: Union[str, int]) -> Optional[DataSet]:
+    """
+    Call an API and return a DataSet from the response.
+    The call to the API should NOT be in here!
+    Parameters
+    ----------
+    api_id
+        The id of the api to be called.
+
+    Returns
+    -------
+    DataSet
+        Constructed from the API's configuration and API call's response.
+    """
+    api, resp = call(api_id)
+    df = extract_df(api_id, api, resp)
+    if api.get(API_COLS):
+        _drop_cols(api, df)
+        df = make_pk(api, df)
+        cols = _cols_from_api_call(api, df)
+        _rename_cols(api, df, cols)
+    else:
+        df = _drop_cols_deprecated(api, df)
+        df = add_cols(api, df)
+        df = _rename_cols_deprecated(api, df)
+        df = make_pk(api, df)
+        cols = _cols_from_api_call_deprecated(api, df)
+    return DataSet(
+        api.get(NAME),
+        api.get(DESCR),
+        tag=str(api_id),
+        dtype=api.get(DTYPE),
+        stype=api.get(STYPE),
+        our_hdrs=api.get('headers'),
+        # the response headers have type "CaseInsensitiveDict"
+        # defined in the requests library. For ease of use,
+        # we translate that to a normal python dict here. Keys
+        # are lower-cased.
+        api_resp_hdrs=dict(resp.headers.lower_items()),
+        cols=cols,
+        df=df,
+        orientation=api.get(ORIENTATION)
+    )
 
 
 def _cols_from_api_call(api: dict,

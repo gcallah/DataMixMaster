@@ -228,7 +228,7 @@ def test_user_supplied_column(call):
 
     call.return_value = api, resp
 
-    dset = DataSet.from_api_call(NON_EXISTENT_API)
+    dset = ds.from_api_call(NON_EXISTENT_API)
 
     assert set(dset.data.columns) == {"metal", COL1, COL2}
 
@@ -262,7 +262,7 @@ def test_weekly_json(call):
 
     call.return_value = api, resp
 
-    ds_json = DataSet.from_api_call(NON_EXISTENT_API).to_json()
+    ds_json = ds.from_api_call(NON_EXISTENT_API).to_json()
 
     assert ds_json[ds.DATA] == {
         '2021-01-03': {COL1: 1, COL2: 2},
@@ -298,7 +298,7 @@ def test_quarterly_json(call):
 
     call.return_value = api, resp
 
-    ds_json = DataSet.from_api_call(NON_EXISTENT_API).to_json()
+    ds_json = ds.from_api_call(NON_EXISTENT_API).to_json()
 
     assert ds_json[ds.DATA] == {
         '2020-01': {COL1: 1, COL2: 2},
@@ -339,7 +339,7 @@ def test_drop_cols(call):
 
     call.return_value = api, resp
 
-    dset = DataSet.from_api_call(NON_EXISTENT_API)
+    dset = ds.from_api_call(NON_EXISTENT_API)
 
     assert set(dset.data.columns) == {COL1, COL2}
 
@@ -376,7 +376,7 @@ def test_rename_cols(call):
 
     call.return_value = api, resp
 
-    dset = DataSet.from_api_call(NON_EXISTENT_API)
+    dset = ds.from_api_call(NON_EXISTENT_API)
 
     assert set(dset.data.columns) == {"new name 1", "new name 2"}
 
@@ -637,7 +637,7 @@ def test_reading_cols_from_apis_db(call):
     }
     resp = custom_resp(json_resp=ds.TEST_RESP_JSON)
     call.return_value = api, resp
-    dset = DataSet.from_api_call(NON_EXISTENT_API)
+    dset = ds.from_api_call(NON_EXISTENT_API)
     assert dset.get_col(new_col_nm)
     assert dset.get_col(new_col_nm).domain_type == ds.TOTAL
     assert not dset.get_col(ds.TEST_COL2_NM)

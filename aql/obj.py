@@ -210,7 +210,7 @@ class AQLSourceID(AQLField):
         """
         # print(f"Exec'ing {self.__class__.__name__}. "
         #       f"Returning the DataSet for API={self.value}")
-        dset = ds.DataSet.from_api_call(self.value)
+        dset = ds.from_api_call(self.value)
         return dset
 
 
