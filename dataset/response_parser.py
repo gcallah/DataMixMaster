@@ -5,6 +5,7 @@ into pandas DataFrames.
 """
 from json import JSONDecodeError
 from io import StringIO
+import typing as t
 from typing import Union
 
 import numpy as np
@@ -51,10 +52,12 @@ HEADER_LINE_NO = 'header_line_no'
 
 def extract_df(api_id: str,
                api: dict,
-               resp: Response) -> pd.DataFrame:
+               resp: Response) -> t.Optional[pd.DataFrame]:
     """
     Returns API data as pandas DataFrame
     """
+    if _unparsable_response(resp):
+        return None
     df = _extract_fmt(api_id, api, resp)
     return _orient(df, api)
 
@@ -320,3 +323,16 @@ _COL_HDR_KIND_EXTRACTOR = {
     FIRST_INDEX_KEYED_DICT: _extract_index_keyed_dict_cols,
     SUBSEQ_LIST_DICT_KEY: _extract_subseq_list_dict_key
 }
+
+
+CLIENT_ERR_LEAD_DIGIT = 4
+SERVER_ERR_LEAD_DIGIT = 5
+
+
+def _unparsable_response(resp: Response):
+    """
+    Returns True if we can't make a data set from the response.
+    """
+    return resp.status_code // 100 in [
+        CLIENT_ERR_LEAD_DIGIT, SERVER_ERR_LEAD_DIGIT
+    ]

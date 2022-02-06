@@ -14,6 +14,10 @@ from dataset.response_parser import (
     HORIZONTAL
 )
 
+HTTP_OK = 200
+CLIENT_ERROR = 400
+INTERNAL_SERVER_ERROR = 500
+
 INDEX_KEYED_JSON = {
     "2020-01-01": {
         "col a": 1,
@@ -44,6 +48,21 @@ LIST_2ND_DICT = [
         }
     ]
 ]
+
+
+def _get_test_api() -> dict:
+    return dict(
+        active=True,
+        name="a fake api",
+        descr="i help you test",
+        dtype=dsc.TIME_SERIES,
+        stype="1M",
+        url="https://test.col.get.url.com",
+        col_hdr_path=[],
+        col_hdr_kind=rp.FIRST_INDEX_KEYED_DICT,
+        data_path=["irrelevant", "path"],
+        data_kind=rp.INDEX_KEYED,
+    )
 
 
 def test_get_cols_from_first_index_keyed_dict():
@@ -501,6 +520,7 @@ def test_get_data_from_index_keyed():
     )
 
     mock_resp = Mock(
+        status_code=HTTP_OK,
         json=lambda: INDEX_KEYED_JSON
     )
 
@@ -563,6 +583,7 @@ def test_get_data_from_values():
     }
 
     mock_resp = Mock(
+        status_code=HTTP_OK,
         json=lambda: mock_resp_json
     )
 
@@ -632,6 +653,7 @@ def test_get_data_from_subsequent_elements():
     }
 
     mock_resp = Mock(
+        status_code=HTTP_OK,
         json=lambda: mock_resp_json
     )
 
@@ -702,6 +724,7 @@ def test_get_data_from_separate_list():
     }
 
     mock_resp = Mock(
+        status_code=HTTP_OK,
         json=lambda: mock_resp_json
     )
 
@@ -770,6 +793,7 @@ def test_no_data_path():
     }
 
     mock_resp = Mock(
+        status_code=HTTP_OK,
         json=lambda: mock_resp_json
     )
 
@@ -834,6 +858,7 @@ def test_no_data_kind():
     }
 
     mock_resp = Mock(
+        status_code=HTTP_OK,
         json=lambda: mock_resp_json
     )
 
@@ -897,6 +922,7 @@ def test_bad_data_path():
     }
 
     mock_resp = Mock(
+        status_code=HTTP_OK,
         json=lambda: mock_resp_json
     )
 
@@ -929,6 +955,7 @@ def test_csv():
         data_kind=SUBSEQUENT_DATA_ELEMENTS,
     )
     mock_resp = Mock(
+        status_code=HTTP_OK,
         text=csv_str
     )
 
@@ -971,6 +998,7 @@ col_1,col_2
         data_kind=SUBSEQUENT_DATA_ELEMENTS,
     )
     mock_resp = Mock(
+        status_code=HTTP_OK,
         text=csv_str
     )
 
@@ -1023,6 +1051,7 @@ def test_html():
         url="https://test.col.get.url.com",
     )
     mock_resp = Mock(
+        status_code=HTTP_OK,
         text=html_str
     )
 
@@ -1085,6 +1114,7 @@ def test_horizontal_html():
         url="https://test.col.get.url.com",
     )
     mock_resp = Mock(
+        status_code=HTTP_OK,
         text=html_str
     )
     df = extract_df(api_id, api, mock_resp)
@@ -1132,6 +1162,7 @@ def test_extract_list_2nd_dict_vals():
     )
 
     mock_resp = Mock(
+        status_code=HTTP_OK,
         json=lambda: LIST_2ND_DICT
     )
     df = extract_df(
@@ -1145,3 +1176,39 @@ def test_extract_list_2nd_dict_vals():
                                columns=["date", "col a", "col b"])
 
     assert df.equals(expected_df)
+
+
+def test_parse_client_error():
+    """
+    Test that we return None when trying to parse a DataSet
+    with a 400 status code.
+    """
+    mock_resp = Mock(
+        status_code=CLIENT_ERROR,
+         # consider making a resp json matching
+         # the default test api.
+        json=lambda: LIST_2ND_DICT,
+    )
+    assert extract_df(
+        '123456789',
+        _get_test_api(),
+        mock_resp,
+    ) is None
+
+
+def test_parse_server_error():
+    """
+    Test that we return None when trying to parse a DataSet
+    with a 500 status code.
+    """
+    mock_resp = Mock(
+        status_code=INTERNAL_SERVER_ERROR,
+        # consider making a resp json matching
+        # the default test api.
+        json=lambda: LIST_2ND_DICT,
+    )
+    assert extract_df(
+        '123456789',
+        _get_test_api(),
+        mock_resp,
+    ) is None
