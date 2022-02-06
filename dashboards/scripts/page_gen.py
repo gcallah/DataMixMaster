@@ -11,7 +11,7 @@ from pathlib import Path
 import typing as typ
 
 import common.html_out as html_out
-from common.log import log_error
+import common.log as lg
 import converters.convert as cvrt
 
 from exceptions.exceptions import SubprocessError, UnknownSubprocessError
@@ -40,7 +40,8 @@ def fetch_retry(env) -> typ.Optional[DataSet]:
     longer.
     """
     n = 0
-    print(f'Fetching DataSet: {env=}')
+    outfiles = env.get(OUT_FILES) or env.get(OUT_FILE)
+    lg.log_info(f'Fetching DataSet: outfiles={outfiles}')
     while not (dset := _fetch(env)):
         if (n := n + 1) > MAX_RETRY:
             return None
@@ -59,7 +60,7 @@ def _fetch(env):
     try:
         return subproc_fetch(env)
     except (SubprocessError, UnknownSubprocessError) as ex:
-        log_error(f'Exception: {ex.http_code} {ex.message=}.')
+        lg.log_error(f'Exception: {ex.http_code} {ex.message=}.')
         return None
 
 
