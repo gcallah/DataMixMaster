@@ -14,9 +14,8 @@ import pytest
 import common.time_fmts as tfmt
 import dataset.constants as dsc
 import dataset.primary_key as pk
+import dataset.stype as styp
 import dataset.data_set as ds
-
-from dataset.data_set import DTYPE, STYPE
 
 from dataset.data_set import (
     DataSet, Col, DATA_DESCR, DEF_ORDER, DROP_COLS,
@@ -206,8 +205,8 @@ def test_user_supplied_column(call):
         ADD_COLS: {
             "metal": "gold"
         },
-        DTYPE: dsc.TIME_SERIES,
-        STYPE: '1MS',
+        ds.DTYPE: dsc.TIME_SERIES,
+        ds.STYPE: '1MS',
         COL_HDR_PATH: ['observations'],
         COL_HDR_KIND: KEY,
         DATA_PATH: ['observations'],
@@ -239,8 +238,8 @@ def test_weekly_json(call):
     Test getting a quarterly time series json response.
     """
     api = {
-        DTYPE: dsc.TIME_SERIES,
-        STYPE: f'1{tfmt.WEEK}',
+        ds.DTYPE: dsc.TIME_SERIES,
+        ds.STYPE: f'1{tfmt.WEEK}',
         COL_HDR_PATH: ['observations'],
         COL_HDR_KIND: KEY,
         DATA_PATH: ['observations'],
@@ -276,8 +275,8 @@ def test_quarterly_json(call):
     Test getting a quarterly time series json response.
     """
     api = {
-        DTYPE: dsc.TIME_SERIES,
-        STYPE: f'1{tfmt.QUARTER}',
+        ds.DTYPE: dsc.TIME_SERIES,
+        ds.STYPE: f'1{tfmt.QUARTER}',
         COL_HDR_PATH: ['observations'],
         COL_HDR_KIND: KEY,
         DATA_PATH: ['observations'],
@@ -313,8 +312,8 @@ def test_drop_cols(call):
     """
     api = {
         DROP_COLS: ['realtime_start', 'realtime_end', 'not-a-col-in-the-data'],
-        DTYPE: dsc.TIME_SERIES,
-        STYPE: '1MS',
+        ds.DTYPE: dsc.TIME_SERIES,
+        ds.STYPE: '1MS',
         COL_HDR_PATH: ['observations'],
         COL_HDR_KIND: KEY,
         DATA_PATH: ['observations'],
@@ -354,8 +353,8 @@ def test_rename_cols(call):
             COL1: 'new name 1',
             COL2: 'new name 2'
         },
-        DTYPE: dsc.TIME_SERIES,
-        STYPE: '1M',
+        ds.DTYPE: dsc.TIME_SERIES,
+        ds.STYPE: styp.MONTHLY,
         COL_HDR_PATH: ['observations'],
         COL_HDR_KIND: KEY,
         DATA_PATH: ['observations'],
@@ -491,7 +490,7 @@ def test_shorter_time_to_longer_for_total():
     """
     dset = copy.deepcopy(ds.TEST_DS1)
     dset.get_col(ds.TEST_COL_NM).domain_type = ds.TOTAL
-    dset.shorter_time_to_longer(freq='1Y')
+    dset.shorter_time_to_longer(freq=styp.ANNUALLY)
     assert dset.data[ds.TEST_COL_NM]['2020-01-01'] == 3
 
 
@@ -503,7 +502,7 @@ def test_s2l_cumulative():
     """
     dset = copy.deepcopy(ds.TEST_DS1)
     dset.get_col(ds.TEST_COL_NM).domain_type = ds.CUMULATIVE
-    dset.shorter_time_to_longer(freq='1Y')
+    dset.shorter_time_to_longer(freq=styp.ANNUALLY)
     assert dset.data[ds.TEST_COL_NM]['2020-01-01'] == 2
 
 
@@ -541,7 +540,7 @@ def test_l2s_for_total():
     """
     dset = copy.deepcopy(ds.TEST_DS_1YR)
     dset.get_col(ds.TEST_COL_NM).domain_type = ds.TOTAL
-    dset.longer_time_to_shorter(freq='1M')
+    dset.longer_time_to_shorter(freq=styp.MONTHLY)
     assert 2 == pytest.approx(dset.data[ds.TEST_COL_NM]['2020-01-01'],
                               ABS_ERROR_TOL)
     assert 2 == pytest.approx(dset.data[ds.TEST_COL_NM]['2020-12-01'],
@@ -556,7 +555,7 @@ def test_l2s_cumulative():
     """
     dset = copy.deepcopy(ds.TEST_DS_1YR)
     dset.get_col(ds.TEST_COL_NM).domain_type = ds.CUMULATIVE
-    dset.longer_time_to_shorter(freq='1M')
+    dset.longer_time_to_shorter(freq=styp.MONTHLY)
     assert dset.data[ds.TEST_COL_NM]['2020-01-01'] == 0
     assert dset.data[ds.TEST_COL_NM]['2020-12-01'] == 24
 
@@ -586,7 +585,7 @@ def test_l2s_cumulative_2():
     """
     dset = copy.deepcopy(ds.TEST_DS_2YR)
     dset.get_col(ds.TEST_COL_NM).domain_type = ds.CUMULATIVE
-    dset.longer_time_to_shorter(freq='1M')
+    dset.longer_time_to_shorter(freq=styp.MONTHLY)
     assert dset.data[ds.TEST_COL_NM]['2020-01-01'] == 12
     assert dset.data[ds.TEST_COL_NM]['2020-12-01'] == 24
     assert dset.data[ds.TEST_COL_NM]['2021-12-01'] == 36
@@ -599,7 +598,7 @@ def test_l2s_for_total_current_year():
     """
     dset = copy.deepcopy(ds.TEST_DS_CURRENT_YR)
     dset.get_col(ds.TEST_COL_NM).domain_type = ds.TOTAL
-    dset.longer_time_to_shorter(freq='1M')
+    dset.longer_time_to_shorter(freq=styp.MONTHLY)
     today = tfmt.now().today()
     assert f'{today.year}-{today.month}-01' in dset.data.index
     assert f'{today.year}-{today.month + 1}-01' not in dset.data.index
@@ -628,8 +627,8 @@ def test_reading_cols_from_apis_db(call):
                 ds.DROP: True
             }
         },
-        DTYPE: dsc.TIME_SERIES,
-        STYPE: '1M',
+        ds.DTYPE: dsc.TIME_SERIES,
+        ds.STYPE: styp.MONTHLY,
         COL_HDR_PATH: ['observations'],
         COL_HDR_KIND: KEY,
         DATA_PATH: ['observations'],

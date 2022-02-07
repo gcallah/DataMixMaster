@@ -28,13 +28,8 @@ FRED_CITE = '[FRED]'
 db_nm = dbc.setup_connection(dbc.API_DB)
 
 
-def add_data_source(
-        name: str,
-        stype: str,
-        series_id: str,
-        cat: str,
-        domain_type: t.Optional[str] = None,
-):
+def add_data_source(name: str, stype: str, series_id: str, cat_code: str,
+                    domain_type: t.Optional[str] = None):
     """
     Adds a FRED datasource to our DB.
 
@@ -42,24 +37,24 @@ def add_data_source(
     ----------
     name
     stype
-    series_id
-    cat
+    series_id: from FRED
+    cat_code: from our DB cats collection
     domain_type
 
     Returns
     -------
 
     """
-    dbc.insert_doc(db_nm, apis.API_COLLECT,
-                   _assemble_api_dict(f'{name} {FRED_CITE}', stype,
-                                      series_id, cat, domain_type))
+    return dbc.insert_doc(db_nm, apis.API_COLLECT,
+                          _assemble_api_dict(f'{name} {FRED_CITE}', stype,
+                                             series_id, cat_code, domain_type))
 
 
 def _assemble_api_dict(
         name: str,
         stype: str,
         series_id: str,
-        cat: str,
+        cat_code: str,
         domain_type: str,
 ):
     ret = {
@@ -67,7 +62,7 @@ def _assemble_api_dict(
         apis.API_ID: FRED + series_id,
         apis.API_NM: name,
         apis.DESCR: '',
-        apis.CAT: cat,
+        apis.CAT: cat_code,
         apis.DTYPE: apis.TIME_SERIES,
         apis.STYPE: stype,
         apis.COL_HDR_PATH: [FRED_OBSERVATIONS],
@@ -108,7 +103,7 @@ DOMAIN_TYPE_POS = 5
 def _main():
     if len(sys.argv) < 5:
         lg.log_info(
-            f"Usage: {sys.argv[0]} name stype series_id cat [domain type]"
+            f"Usage: {sys.argv[0]} name stype series_id cat_code [domain type]"
         )
         sys.exit(1)
     domain_type = None
