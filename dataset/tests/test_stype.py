@@ -10,7 +10,13 @@ import dataset.stype as styp
 
 
 def test_get_valid_stypes():
-    assert(isinstance(styp.get_valid_stypes(), list))
+    """
+    The return should be a list, and we always should have at least
+    one valid type.
+    """
+    types = styp.get_valid_stypes()
+    assert(isinstance(types, list))
+    assert(len(types) > 0)
 
 
 def test_is_valid_stype():
