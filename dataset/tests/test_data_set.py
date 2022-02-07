@@ -151,11 +151,11 @@ def test_len_w_data():
     """
     Test len method works when the DataSet has data.
     """
-    common_pk_nm = pk.get_common_pk_nm(dsc.TIME_SERIES, '1D')
+    common_pk_nm = pk.get_common_pk_nm(dsc.TIME_SERIES, styp.DAILY)
 
     index = pd.date_range(start='1/1/2020',
                           periods=3,
-                          freq='1D',
+                          freq=styp.DAILY,
                           name=common_pk_nm)
     data = [1, 2, 3]
     col_nms = ['val_1']
@@ -167,7 +167,7 @@ def test_len_w_data():
     ds1 = DataSet(name='test',
                   descr='test ds that starts on jan 1st 2020',
                   dtype=dsc.TIME_SERIES,
-                  stype='1D',
+                  stype=styp.DAILY,
                   df=df1)
 
     assert len(ds1) == len(data)
@@ -389,7 +389,7 @@ def test_data_set_copy():
         descr='test descr',
         tag='tag',
         dtype=dsc.TIME_SERIES,
-        stype='1D',
+        stype=styp.DAILY,
         our_hdrs=dict(hdr='val'),
         api_resp_hdrs=dict(resp_code='things went well!'),
         cols=[Col(name=ds.TEST_COL_NM), Col(name='b')],
@@ -567,7 +567,7 @@ def test_l2s_pcnt_change():
     """
     dset = copy.deepcopy(ds.TEST_DS_PCNT_CHANGE)
     dset.get_col(ds.TEST_COL_NM).domain_type = ds.PCNT_CHANGE
-    dset.longer_time_to_shorter(freq='1D')
+    dset.longer_time_to_shorter(freq=styp.DAILY)
     assert 0.003 == pytest.approx(dset.data[ds.TEST_COL_NM]['2020-01-01'],
                                   abs=ABS_ERROR_TOL)
     assert 0.016 == pytest.approx(dset.data[ds.TEST_COL_NM]['2020-02-01'],
