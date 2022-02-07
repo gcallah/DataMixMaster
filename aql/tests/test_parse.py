@@ -73,12 +73,12 @@ def test_yaml_params():
             func: ${NO_VAL:mean}
       - id: 14
     '''
-    kwargs = {'API_1': '999', 'FREQ': '1D'}
+    kwargs = {'API_1': '999', 'FREQ': styp.DAILY}
     d = load_yaml(yaml_str, **kwargs)
     assert d == {
         CONSTS: None,
         BEFORE_QUERIES: {
-            FREQ: '1D'
+            FREQ: styp.DAILY
         },
         QUERIES: [
             {ID: 999,
