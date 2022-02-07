@@ -514,7 +514,7 @@ def test_s2l_pcnt_change():
     """
     dset = copy.deepcopy(ds.TEST_DS_PCNT_CHANGE)
     dset.get_col(ds.TEST_COL_NM).domain_type = ds.PCNT_CHANGE
-    dset.shorter_time_to_longer(freq='1Q')
+    dset.shorter_time_to_longer(freq=styp.QUARTERLY)
     assert 0.495 == pytest.approx(dset.data[ds.TEST_COL_NM]['2020-01-01'],
                                   ABS_ERROR_TOL)
     assert 1.680 == pytest.approx(
@@ -529,7 +529,7 @@ def test_s2l_week_origin():
     longer one.
     """
     dset = copy.deepcopy(ds.TEST_DS_DAILY)
-    dset.shorter_time_to_longer(freq='7D', origin='Friday')
+    dset.shorter_time_to_longer(freq=styp.WEEKLY, origin='Friday')
     assert '2020-01-03' in dset.data.index
 
 
