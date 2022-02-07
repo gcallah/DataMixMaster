@@ -2,8 +2,9 @@
 """
 Tests reduce.py
 """
-import pandas as pd
 import pytest
+
+import pandas as pd
 
 from exceptions.exceptions import (
     DTypeMismatchError, STypeMismatchError,
@@ -19,7 +20,7 @@ from dataset.reduce import reduce, ADD, reduce_cols
 
 def test_reduce_mismatched_dtypes():
     """
-    Test that we raise an error when we try to reduce DataSets with unequal
+    Test that we raise an error when we try to reduce DataSets with different
     dtypes.
     """
     ds1 = DataSet(name='ds1',
