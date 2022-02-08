@@ -4,6 +4,7 @@ This will contain stype info. Soon stypes will be objects!
 
 DAILY = '1D'
 WEEKLY = '7D'
+ALT_WEEKLY = '1W'
 MONTHLY = '1M'
 QUARTERLY = '1Q'
 ANNUALLY = '1Y'
@@ -35,8 +36,10 @@ class SType():
     We also never expect these to be concatenated.
     """
     def __init__(self, val: str):
+        if val == ALT_WEEKLY:
+            val = WEEKLY
         if not is_valid_stype(val):
-            raise ValueError('SType out of range.')
+            raise ValueError(f'SType out of range: {val}.')
         self.val = val
 
     def __str__(self):

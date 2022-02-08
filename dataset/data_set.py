@@ -1001,7 +1001,7 @@ class DataSet(object):
         freq = self.stype.get_freq()
         if tfmt.is_weekly(self.stype.get_unit(), freq) \
                 and origin.lower() in tfmt.DOW_TO_ISO_CODE:
-            fmt = tfmt.get_date_fmt(freq)
+            fmt = tfmt.get_date_fmt(self.stype)
             first_date = self.data.index[0].strftime(fmt)
             origin = tfmt.day_of_week_origin(weekday=origin,
                                              ref_date=first_date)
@@ -1022,7 +1022,7 @@ class DataSet(object):
             assert closed in VALID_CLOSED
 
         self.stype = styp.SType(styp_str)
-        origin = self._prepare_origin(self, origin)
+        origin = self._prepare_origin(origin)
         self.data = pd.concat([
             _s2l_col(
                 self.get_col(col_nm),
@@ -1202,18 +1202,16 @@ def _bck_fill(series: pd.Series,
     return series
 
 
-def _l2s_div_beg(dsers: DataSeries, freq: str, stype: str) -> pd.Series:
-    old_unit = tfmt.get_unit(stype)
-    old_freq = tfmt.get_freq(stype)
-    new_unit = tfmt.get_unit(freq)
-    new_freq = tfmt.get_freq(freq)
+def _l2s_div_beg(dsers: DataSeries, styp_str: str,
+                 old_stype: styp.SType) -> pd.Series:
+    new_stype = styp.SType(styp_str)
     pcf = tfmt.period_conv_factor(
-        old_unit=old_unit,
-        old_freq=old_freq,
-        new_unit=new_unit,
-        new_freq=new_freq
+        old_unit=old_stype.get_unit(),
+        old_freq=old_stype.get_freq(),
+        new_unit=new_stype.get_unit(),
+        new_freq=new_stype.get_freq()
     )
-    beg = tfmt.beg_period(tfmt.get_unit(stype), tfmt.get_freq(stype))
+    beg = tfmt.beg_period(old_stype.get_unit(), old_stype.get_freq())
     return dsers.series[dsers.series.index < str(beg)] * pcf
 
 
