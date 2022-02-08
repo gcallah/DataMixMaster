@@ -1077,9 +1077,6 @@ def from_api_call(api_id: Union[str, int]) -> Optional[DataSet]:
         Constructed from the API's configuration and API call's response.
     """
     api, resp = call(api_id)
-    import sys
-    print(resp.status_code, file=sys.stderr)
-    print(type(resp.status_code), file=sys.stderr)
     df = extract_df(api_id, api, resp)
     if df is None:
         return None

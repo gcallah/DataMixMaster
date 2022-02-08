@@ -10,6 +10,7 @@ from typing import List
 import common.log as lg
 import dataset as dataset
 import dataset.data_set as ds
+import aql
 import aql.new_ds_from_old as newds
 
 from exceptions.exceptions import BadQueryError
@@ -209,9 +210,18 @@ class AQLSourceID(AQLField):
         """
         Calls API and returns DataSet.
         """
-        # print(f"Exec'ing {self.__class__.__name__}. "
-        #       f"Returning the DataSet for API={self.value}")
+        lg.log_debug(
+            f"Exec'ing AQLSourceID: for api_id={self.value}."
+        )
         dset = dataset.from_api_call(self.value)
+        if not dset:
+            # If we could not construct a DataSet from an API call,
+            # we immediately stop exec'ing our AQL program.
+            # TODO: we should add the data source's name to this message.
+            raise aql.FailedAPICallException(
+                "A data source you called is currently unavailable. "
+                "Our team has been notified and is looking into this."
+            )
         return dset
 
 

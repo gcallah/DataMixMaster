@@ -18,6 +18,7 @@ from aql.parse import (
     FILTER, ORIGIN, SORT
 )
 import aql.implemented as impl
+import aql as aql
 from exceptions.exceptions import (
     ExceptionWithCodeAndMsg,
     FileNotFoundErrorWithMsg  # noqa
@@ -31,11 +32,16 @@ DEF_NOT_IMPL_MSG = "This join is not yet implemented."
 SPEC_STR = 'SPEC_STR'
 NO_FILTER = 'no_filter'
 
+FAILED_API_CALL_EX_CODE = 503
+
 
 def main():
     try:
         lg.log_debug("In sub-process; fetching data set.")
         dset = _fetch_ds()
+    except aql.FailedAPICallException as ex:
+        http_code = FAILED_API_CALL_EX_CODE
+        payload = ex.message
     except ExceptionWithCodeAndMsg as ex:
         http_code = ex.http_code
         payload = ex.message
