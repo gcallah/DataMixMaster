@@ -169,13 +169,13 @@ def _format(metadata: dict, df: pd.DataFrame) -> pd.DataFrame:
     return df
 
 
-def _type_index(dtype, stype, df, pk_fmt):
+def _type_index(dtype, stype_str, df, pk_fmt):
     """
     Type-casts DataFrame index.
     """
     if dtype == dsc.TIME_SERIES:
         df.index = pd.to_datetime(df.index, format=pk_fmt)
-        fmt = tfmt.get_date_fmt(stype)
+        fmt = tfmt.get_date_fmt(styp.SType(stype_str))
         df.index = df.index.strftime(fmt)
         df.index = pd.to_datetime(df.index)
     return df
@@ -406,7 +406,7 @@ class DataSeries(object):
         if end:
             self.series = self.series[self.series.index <= end]
 
-    def interpolate(self, freq, dtype, stype, method=LINEAR):
+    def interpolate(self, stype_str, dtype, old_stype, method=LINEAR):
         """
         Transforms a series to the given frequency by applying the given
         interpolation method. For transforming from l2s.
@@ -414,20 +414,20 @@ class DataSeries(object):
         diff = 0
         if len(self.series) >= 2:
             diff = self.series.iloc[1] - self.series.iloc[0]
-        self._reindex(freq, dtype, stype)
-        self.floor(dtype, freq)
+        self._reindex(stype_str, dtype, old_stype)
+        self.floor(dtype, styp.SType(stype_str))
         self.series.iloc[0] = diff
         self.series.interpolate(method, inplace=True)
 
-    def _reindex(self, freq: str, dtype: str, stype: styp.SType):
+    def _reindex(self, stype_str: str, dtype: str, old_stype: styp.SType):
         """
         Reindexes a *series* to the new freq.
         """
         end = self.series.index[-1].to_pydatetime()
-        start = tfmt.beg_period(stype.get_unit(), stype.get_freq(),
+        start = tfmt.beg_period(old_stype.get_unit(), old_stype.get_freq(),
                                 self.series.index[0].to_pydatetime())
-        new_index = pd.date_range(start, end, freq=freq)
-        new_index.name = pk.get_common_pk_nm(dtype, stype)
+        new_index = pd.date_range(start, end, freq=stype_str)
+        new_index.name = pk.get_common_pk_nm(dtype, old_stype)
         self.series = self.series.reindex(
             new_index,
             method=REINDEX_METHOD,
@@ -437,7 +437,7 @@ class DataSeries(object):
     def is_unique(self):
         return self.series.is_unique
 
-    def floor(self, dtype, freq: str):
+    def floor(self, dtype, stype: styp.SType):
         """
         This changes a DataSeries's start date to the beginning
         of the new period. This might cause problems!
@@ -451,8 +451,9 @@ class DataSeries(object):
 
         # TODO: add tests
         """
-        if (dtype, tfmt.get_unit(freq)) in self._FLOOR_METHODS:
-            func = self._FLOOR_METHODS[(dtype, tfmt.get_unit(freq))]
+        unit = stype.get_unit()
+        if (dtype, unit) in self._FLOOR_METHODS:
+            func = self._FLOOR_METHODS[(dtype, unit)]
             func()
 
     def _floor_month(self):
@@ -826,8 +827,8 @@ class DataSet(object):
         *** Currently works only for weekly datasets. ***
         """
         if tfmt.is_weekly(
-                tfmt.get_unit(self.stype),
-                tfmt.get_freq(self.stype)
+                self.stype.get_unit(),
+                self.stype.get_unit()
         ):
             dist = f'{tfmt.dow_diff(self.get_last_date(), origin)}D'
             self.shift_index(dist)
@@ -942,7 +943,7 @@ class DataSet(object):
 
     def longer_time_to_shorter(
             self,
-            freq: str,
+            stype_str: str,
             func: str = None,
             origin: str = None
     ):
@@ -954,18 +955,18 @@ class DataSet(object):
                 col_nm,
                 self.dtype,
                 func,
-                freq,
+                stype_str,
                 origin
             )
             for col_nm in self.data
         ], axis=PANDAS_COL_AXIS)
-        self.stype = freq
+        self.stype = styp.SType(stype_str)
 
     def _l2s_col(self,
                  col_nm: str,
                  dtype: str,
                  func: str,
-                 freq: str,
+                 stype_str: str,
                  origin: str) -> pd.Series:
         """
         Convert column from a longer to a shorter period column.
@@ -979,7 +980,7 @@ class DataSet(object):
         func: str
             the name of the func we wish to use to resample (if none is given
             we try to apply an appropriate default.)
-        freq: str
+        stype_str: str
             the desired frequency
         """
         col = self.get_col(col_nm)
@@ -988,7 +989,7 @@ class DataSet(object):
         series = copy.deepcopy(self.data[col_nm])
         # todo: use the func arg if given one
         func = _L2S_METHODS[col.domain_type]
-        return func(series, dtype, freq, self.stype, origin)
+        return func(series, dtype, stype_str, self.stype, origin)
 
     def _prepare_origin(self, origin: str):
         """
@@ -1036,8 +1037,8 @@ class DataSet(object):
         ], axis=PANDAS_COL_AXIS)
         self._floor()
 
-    def set_period(self, unit: str, freq: int):
-        self.stype = str(freq) + unit
+    def set_period(self, stype_str: str):
+        self.stype = styp.SType(stype_str)
 
     def get_time_unit(self):
         return self.stype.get_unit()
@@ -1176,12 +1177,12 @@ def _cols_from_api_call_deprecated(api: dict,
 
 def _linear(series: pd.Series,
             dtype: str,
-            freq: str,
-            stype: str,
+            stype_str: str,
+            old_stype: str,
             origin: str) -> pd.Series:
     # todo: use origin parameter
     dsers = DataSeries(series=series)
-    dsers.interpolate(freq=freq, dtype=dtype, stype=stype)
+    dsers.interpolate(stype_str=stype_str, dtype=dtype, old_stype=old_stype)
     return dsers.series
 
 

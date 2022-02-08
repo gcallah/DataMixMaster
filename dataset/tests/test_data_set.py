@@ -490,7 +490,7 @@ def test_shorter_time_to_longer_for_total():
     """
     dset = copy.deepcopy(ds.TEST_DS1)
     dset.get_col(ds.TEST_COL_NM).domain_type = ds.TOTAL
-    dset.shorter_time_to_longer(freq=styp.ANNUALLY)
+    dset.shorter_time_to_longer(styp_str=styp.ANNUALLY)
     assert dset.data[ds.TEST_COL_NM]['2020-01-01'] == 3
 
 
@@ -502,7 +502,7 @@ def test_s2l_cumulative():
     """
     dset = copy.deepcopy(ds.TEST_DS1)
     dset.get_col(ds.TEST_COL_NM).domain_type = ds.CUMULATIVE
-    dset.shorter_time_to_longer(freq=styp.ANNUALLY)
+    dset.shorter_time_to_longer(styp_str=styp.ANNUALLY)
     assert dset.data[ds.TEST_COL_NM]['2020-01-01'] == 2
 
 
@@ -514,7 +514,7 @@ def test_s2l_pcnt_change():
     """
     dset = copy.deepcopy(ds.TEST_DS_PCNT_CHANGE)
     dset.get_col(ds.TEST_COL_NM).domain_type = ds.PCNT_CHANGE
-    dset.shorter_time_to_longer(freq=styp.QUARTERLY)
+    dset.shorter_time_to_longer(styp_str=styp.QUARTERLY)
     assert 0.495 == pytest.approx(dset.data[ds.TEST_COL_NM]['2020-01-01'],
                                   ABS_ERROR_TOL)
     assert 1.680 == pytest.approx(
@@ -529,7 +529,7 @@ def test_s2l_week_origin():
     longer one.
     """
     dset = copy.deepcopy(ds.TEST_DS_DAILY)
-    dset.shorter_time_to_longer(freq=styp.WEEKLY, origin='Friday')
+    dset.shorter_time_to_longer(styp_str=styp.WEEKLY, origin='Friday')
     assert '2020-01-03' in dset.data.index
 
 
@@ -540,7 +540,7 @@ def test_l2s_for_total():
     """
     dset = copy.deepcopy(ds.TEST_DS_1YR)
     dset.get_col(ds.TEST_COL_NM).domain_type = ds.TOTAL
-    dset.longer_time_to_shorter(freq=styp.MONTHLY)
+    dset.longer_time_to_shorter(stype_str=styp.MONTHLY)
     assert 2 == pytest.approx(dset.data[ds.TEST_COL_NM]['2020-01-01'],
                               ABS_ERROR_TOL)
     assert 2 == pytest.approx(dset.data[ds.TEST_COL_NM]['2020-12-01'],
@@ -555,7 +555,7 @@ def test_l2s_cumulative():
     """
     dset = copy.deepcopy(ds.TEST_DS_1YR)
     dset.get_col(ds.TEST_COL_NM).domain_type = ds.CUMULATIVE
-    dset.longer_time_to_shorter(freq=styp.MONTHLY)
+    dset.longer_time_to_shorter(stype_str=styp.MONTHLY)
     assert dset.data[ds.TEST_COL_NM]['2020-01-01'] == 0
     assert dset.data[ds.TEST_COL_NM]['2020-12-01'] == 24
 
@@ -567,7 +567,7 @@ def test_l2s_pcnt_change():
     """
     dset = copy.deepcopy(ds.TEST_DS_PCNT_CHANGE)
     dset.get_col(ds.TEST_COL_NM).domain_type = ds.PCNT_CHANGE
-    dset.longer_time_to_shorter(freq=styp.DAILY)
+    dset.longer_time_to_shorter(stype_str=styp.DAILY)
     assert 0.003 == pytest.approx(dset.data[ds.TEST_COL_NM]['2020-01-01'],
                                   abs=ABS_ERROR_TOL)
     assert 0.016 == pytest.approx(dset.data[ds.TEST_COL_NM]['2020-02-01'],
@@ -585,20 +585,20 @@ def test_l2s_cumulative_2():
     """
     dset = copy.deepcopy(ds.TEST_DS_2YR)
     dset.get_col(ds.TEST_COL_NM).domain_type = ds.CUMULATIVE
-    dset.longer_time_to_shorter(freq=styp.MONTHLY)
+    dset.longer_time_to_shorter(stype_str=styp.MONTHLY)
     assert dset.data[ds.TEST_COL_NM]['2020-01-01'] == 12
     assert dset.data[ds.TEST_COL_NM]['2020-12-01'] == 24
     assert dset.data[ds.TEST_COL_NM]['2021-12-01'] == 36
 
 
-@pytest.mark.skip("Test fails when is in December.")
+@pytest.mark.skip("Test fails when it is December.")
 def test_l2s_for_total_current_year():
     """
     Assert that we can l2s a dataset with a "total" column.
     """
     dset = copy.deepcopy(ds.TEST_DS_CURRENT_YR)
     dset.get_col(ds.TEST_COL_NM).domain_type = ds.TOTAL
-    dset.longer_time_to_shorter(freq=styp.MONTHLY)
+    dset.longer_time_to_shorter(stype_str=styp.MONTHLY)
     today = tfmt.now().today()
     assert f'{today.year}-{today.month}-01' in dset.data.index
     assert f'{today.year}-{today.month + 1}-01' not in dset.data.index
@@ -606,9 +606,9 @@ def test_l2s_for_total_current_year():
 
 def test_set_period():
     dset = copy.deepcopy(ds.TEST_DS1)
-    dset.set_period('M', 3)
+    dset.set_period(styp.MONTHLY)
     assert dset.get_time_unit() == 'M'
-    assert dset.get_time_freq() == 3
+    assert dset.get_time_freq() == 1
 
 
 @patch('dataset.data_set.call')
