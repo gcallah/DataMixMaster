@@ -34,6 +34,7 @@ def test_reduce_mismatched_dtypes():
         reduce([ds1, ds2], ['1', '2'], ADD)
 
 
+@pytest.mark.skip("What is this 2D?")
 def test_reduce_mismatched_stypes():
     """
     Test that we raise an error when we try to reduce DataSets with unequal
