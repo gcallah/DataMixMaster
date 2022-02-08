@@ -11,7 +11,7 @@ import pandas as pd
 import pathlib
 import pytest
 
-import common.time_fmts as tfmt
+import dataset.time_fmts as tfmt
 import dataset.constants as dsc
 import dataset.primary_key as pk
 import dataset.stype as styp

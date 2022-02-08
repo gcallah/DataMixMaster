@@ -18,7 +18,7 @@ import numpy as np
 import typing
 import werkzeug.exceptions as wz
 
-import common.time_fmts as tfmt
+import dataset.time_fmts as tfmt
 import dataset.constants as dsc
 import dataset.discover_key as dkey
 import dataset.primary_key as pk
@@ -380,6 +380,7 @@ class Col(object):
 class DataSeries(object):
     """
     Our wrapper around a pandas (for now) Series.
+    This is partially implemented and not much used yet.
     """
     def __init__(self, series: pd.Series):
         self.series = series
@@ -418,12 +419,12 @@ class DataSeries(object):
         self.series.iloc[0] = diff
         self.series.interpolate(method, inplace=True)
 
-    def _reindex(self, freq: str, dtype: str, stype: str):
+    def _reindex(self, freq: str, dtype: str, stype: styp.SType):
         """
         Reindexes a *series* to the new freq.
         """
         end = self.series.index[-1].to_pydatetime()
-        start = tfmt.beg_period(tfmt.get_unit(stype), tfmt.get_freq(stype),
+        start = tfmt.beg_period(stype.get_unit(), stype.get_freq(),
                                 self.series.index[0].to_pydatetime())
         new_index = pd.date_range(start, end, freq=freq)
         new_index.name = pk.get_common_pk_nm(dtype, stype)
@@ -477,27 +478,28 @@ class DataSet(object):
 
     Attributes
     ----------
-    name : str
+    name: str
         The name of the DataSet.
-    descr : str
+    descr: str
         A description of the DataSet.
-    tag : str
+    tag: str
         An identifying tag used to refer to a DataSet in an AQL statement
-    cols : List[Col]
+    cols: List[Col]
         A list of the DataSet's columns and metadata about the columns.
         The column's name is unique per DataSet.
-    data : pandas.DataFrame
+    data: pandas.DataFrame
         A Pandas Dataframe
-    dtype : str
+    dtype: str
         The datatype. Examples - "time series", "geographic", "age".
-    stype : str
-        The sub-type. Examples - "yearly", "postal code".
-    our_hdrs : dict
+    stype: stype.SType
+        The sub-type. Use stype.get_valid_stypes() to see what you can
+        construct this with.
+    our_hdrs: dict
         The API request headers (if the DataSet was made from an API response).
-    api_resp_hdrs : dict
+    api_resp_hdrs: dict
         The API response headers (if the DataSet was made from an API
         response).
-    order : str
+    order: str
         The intended sort order.
     """
     def __init__(self,
@@ -517,7 +519,10 @@ class DataSet(object):
         self.tag = tag
         self.cols = cols
         self.dtype = dtype
-        self.stype = stype
+        if stype is None:
+            self.stype = None
+        else:
+            self.stype = styp.SType(stype)
         self.our_hdrs = our_hdrs
         self.api_resp_hdrs = api_resp_hdrs
         self.orientation = orientation or DEF_ORIENTATION
@@ -608,7 +613,7 @@ class DataSet(object):
         """
         ds_json = json.loads(ds_json)
         dtype = ds_json[DTYPE]
-        stype = ds_json[STYPE]
+        stype = styp.SType(ds_json[STYPE])
         df = pd.read_json(json.dumps(ds_json[DATA]), orient=DEF_JSON_ORIENT)
         df.index = df.index.astype('string')
         if dtype == dsc.TIME_SERIES:
@@ -985,8 +990,24 @@ class DataSet(object):
         func = _L2S_METHODS[col.domain_type]
         return func(series, dtype, freq, self.stype, origin)
 
+    def _prepare_origin(self, origin: str):
+        """
+        In order to resample, the origin should be a datetime.
+
+        Sometimes the client may pass a non-datetime origin, such as "Tuesday".
+        Here we translate those kinds of inputs to datetimes.
+        """
+        freq = self.stype.get_freq()
+        if tfmt.is_weekly(self.stype.get_unit(), freq) \
+                and origin.lower() in tfmt.DOW_TO_ISO_CODE:
+            fmt = tfmt.get_date_fmt(freq)
+            first_date = self.data.index[0].strftime(fmt)
+            origin = tfmt.day_of_week_origin(weekday=origin,
+                                             ref_date=first_date)
+        return origin
+
     def shorter_time_to_longer(self,
-                               freq: str,
+                               styp_str: str,
                                func: str = None,
                                origin: str = DEF_ORIGIN,
                                label: str = None,
@@ -999,12 +1020,13 @@ class DataSet(object):
         if closed is not None:
             assert closed in VALID_CLOSED
 
-        origin = _prepare_origin(self, freq, origin)
+        self.stype = styp.SType(styp_str)
+        origin = self._prepare_origin(self, origin)
         self.data = pd.concat([
             _s2l_col(
                 self.get_col(col_nm),
                 self.data[col_nm],
-                freq,
+                styp_str,
                 func,
                 origin,
                 label,
@@ -1012,17 +1034,16 @@ class DataSet(object):
             )
             for col_nm in self.data
         ], axis=PANDAS_COL_AXIS)
-        self.stype = freq
         self._floor()
 
     def set_period(self, unit: str, freq: int):
         self.stype = str(freq) + unit
 
     def get_time_unit(self):
-        return self.stype[tfmt.UNIT_LOC]
+        return self.stype.get_unit()
 
     def get_time_freq(self):
-        return int(self.stype[tfmt.FREQ_LOC])
+        return int(self.stype.get_freq())
 
     def _floor_month(self):
         """
@@ -1629,22 +1650,6 @@ def _infer_stype(df):
     if not stype[0].isdigit():
         stype = '1' + stype
     return stype
-
-
-def _prepare_origin(ds: DataSet, freq: str, origin: str):
-    """
-    In order to resample, the origin should be a datetime.
-
-    Sometimes the client may pass a non-datetime origin, such as "Tuesday".
-    Here we translate those kinds of inputs to datetimes.
-    """
-    if tfmt.is_weekly(tfmt.get_unit(freq), tfmt.get_freq(freq)) \
-            and origin.lower() in tfmt.DOW_TO_ISO_CODE:
-        fmt = tfmt.get_date_fmt(freq)
-        first_date = ds.data.index[0].strftime(fmt)
-        origin = tfmt.day_of_week_origin(weekday=origin,
-                                         ref_date=first_date)
-    return origin
 
 
 def join_rows(dss: List[DataSet], tags: List[str]) -> List[DataSet]:

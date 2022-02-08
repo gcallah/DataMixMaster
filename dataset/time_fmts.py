@@ -130,20 +130,6 @@ def period_seconds(unit: str, freq: int) -> int:
     return freq * PERIOD_SECS[unit]
 
 
-def get_unit(freq_unit):
-    """
-    This is just temporary, until we get stypes contained inside data_set.
-    """
-    return freq_unit[UNIT_LOC]
-
-
-def get_freq(freq_unit):
-    """
-    This is just temporary, until we get stypes contained inside data_set.
-    """
-    return int(freq_unit[FREQ_LOC])
-
-
 def freq_diff(unit1: str, freq1: int, unit2: str, freq2: int) -> int:
     """
     Returns
@@ -160,18 +146,12 @@ def fmt_dt(d: dt.datetime, fmt: str):
     return d.strftime(fmt)
 
 
-def get_date_fmt(date_code):
+def get_date_fmt(stype):
     """
-    The date code should be a pandas date code like
-    '7D' or '3M'.
-    We will (at present) just use date_code[UNIT_LOC] to
-    return a date format... but that may change!
-    Pre-condition: input is a string > UNIT_LOC long.
     Post-condition: return will be a valid Python format string,
         or None if date_code is not valid.
     """
-    assert len(date_code) > UNIT_LOC
-    return TYPE_TO_DATE_FORMAT.get(date_code[UNIT_LOC], None)
+    return TYPE_TO_DATE_FORMAT.get(stype.get_unit(), None)
 
 
 def beg_period(
