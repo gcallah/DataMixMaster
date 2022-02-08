@@ -1057,6 +1057,9 @@ def test_transform_from_monthly_to_yearly(from_api_call):
     assert dset.data.equals(correct_df)
 
 
+@pytest.mark.skip(
+    "Skip until we create prod-like test DB and use it here."
+)
 @force_external_calls
 def test_yaml_samples(client):
     """

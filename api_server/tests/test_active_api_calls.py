@@ -2,6 +2,7 @@
 import os
 import random
 import warnings
+import pytest
 from http.client import OK
 
 from data.json_db.api_db import get_apis
@@ -11,6 +12,9 @@ NUM_API_TEST_CALLS = "NUM_TEST_CALLS"
 DEF_NUM_API_TEST_CALLS = "4"
 
 
+@pytest.mark.skip(
+    "Skip until we create prod-like test DB and use it here."
+)
 @force_external_calls
 def test_active_api_calls(client):
     """
