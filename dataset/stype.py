@@ -1,13 +1,27 @@
 """
-This will contain stype info. Soon stypes will be objects!
+This contains stype info and the SType class.
 """
 
+# The alt values below are used in Pandas.
+# They might "leak" in here occasionally: np!
+# We'll just change 'em to our values!
+# Also, we may have to emit them.
 DAILY = '1D'
 WEEKLY = '7D'
 ALT_WEEKLY = '1W'
 MONTHLY = '1M'
+ALT_MONTHLY = '1MS'
 QUARTERLY = '1Q'
 ANNUALLY = '1Y'
+ALT_ANNUALLY = '1YS'
+
+VAL_TO_ALT_VAL = {
+    DAILY: DAILY,
+    WEEKLY: WEEKLY,
+    MONTHLY: ALT_MONTHLY,
+    QUARTERLY: QUARTERLY,
+    ANNUALLY: ALT_ANNUALLY,
+}
 
 FREQ_LOC = 0
 UNIT_LOC = 1
@@ -15,7 +29,7 @@ UNIT_LOC = 1
 
 def get_valid_stypes() -> list:
     """
-    So others can discover what they can use in this field.
+    So others can discover what they can use as types.
     """
     return [DAILY, WEEKLY, MONTHLY, QUARTERLY, ANNUALLY]
 
@@ -38,6 +52,8 @@ class SType():
     def __init__(self, val: str):
         if val == ALT_WEEKLY:
             val = WEEKLY
+        elif val == ALT_MONTHLY:
+            val = MONTHLY
         if not is_valid_stype(val):
             raise ValueError(f'SType out of range: {val}.')
         self.val = val
@@ -56,6 +72,15 @@ class SType():
             return self.val == other
         else:
             return self.val == other.val
+
+    def to_json(self):
+        return self.val
+
+    def get_alt_val(self):
+        """
+        Alt vals are for passing into Pandas.
+        """
+        return VAL_TO_ALT_VAL[self.val]
 
     def get_freq(self):
         return self.val[FREQ_LOC]

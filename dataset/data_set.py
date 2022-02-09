@@ -636,6 +636,9 @@ class DataSet(object):
                    orientation=ds_json.get(ORIENTATION),
                    order=ds_json.get(ORDER))
 
+    def get_index(self):
+        return self.data.index
+
     def to_json(self, sort=False) -> dict:
         """
         Returns
@@ -643,6 +646,9 @@ class DataSet(object):
         dict
             The DataSet as a jsonifiable dict.
         """
+        stype_json = None
+        if self.stype is not None:
+            stype_json = self.stype.to_json()
         if sort:
             cols = self._cols_to_sorted_json()
             data = self._data_to_sorted_json(cols)
@@ -654,7 +660,7 @@ class DataSet(object):
             DESCR: self.descr,
             TAG: self.tag,
             DTYPE: self.dtype,
-            STYPE: self.stype,
+            STYPE: stype_json,
             OUR_HDRS: self.our_hdrs,
             API_RESP_HDRS: self.api_resp_hdrs,
             COLS: cols,
@@ -828,7 +834,7 @@ class DataSet(object):
         """
         if tfmt.is_weekly(
                 self.stype.get_unit(),
-                self.stype.get_unit()
+                self.stype.get_freq()
         ):
             dist = f'{tfmt.dow_diff(self.get_last_date(), origin)}D'
             self.shift_index(dist)
@@ -1249,10 +1255,10 @@ def _l2s_div_current(dsers: DataSeries, freq: str,
 def _fwd_fill(series: pd.Series,
               dtype: str,
               freq: str,
-              stype: str,
+              stype,
               origin: str) -> pd.Series:
-    # convert date index to period index in pandas:
-    series = series.to_period(freq=stype)
+    # convert date index to period index:
+    series = series.to_period(freq=stype.get_alt_val())
     # because we need a period index to do this:
     series = series.resample(freq, origin=origin).ffill()
     # convert period index back to date index in pandas:
@@ -1263,10 +1269,10 @@ def _fwd_fill(series: pd.Series,
 def _l2s_div(series: pd.Series,
              dtype: str,
              freq: str,
-             stype: str,
+             stype,
              origin: str) -> pd.Series:
     """
-    Evenly divide's the longer period's value into the smaller periods.
+    Evenly divides the longer period's values into the smaller period's.
     """
     series = _fwd_fill(
         series,
@@ -1618,10 +1624,16 @@ TEST_DS_1W_FRI = DataSet(name="test ds fri weekly",
 
 
 def get_test_dsers(dsers: DataSeries):
+    """
+    Does a deepcopy so one test doesn't f*(& up another one.
+    """
     return copy.deepcopy(dsers)
 
 
 def get_test_dset(dset: DataSet):
+    """
+    Does a deepcopy so one test doesn't f*(& up another one.
+    """
     return copy.deepcopy(dset)
 
 
