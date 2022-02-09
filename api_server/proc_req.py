@@ -32,7 +32,7 @@ DEF_NOT_IMPL_MSG = "This join is not yet implemented."
 SPEC_STR = 'SPEC_STR'
 NO_FILTER = 'no_filter'
 
-FAILED_API_CALL_EX_CODE = 503
+FAILED_API_CALL_EX_CODE = 500
 
 
 def main():
