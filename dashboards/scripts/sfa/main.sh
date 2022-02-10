@@ -11,5 +11,6 @@ export HTML_TEMPLATES="$PROJ_DIR/sfa/templates"
 export DASH_DIR="$PROJ_DIR/dashboards"
 export OUT_DIR="$DASH_DIR/sfa"
 export SCRIPTS_DIR="$DASH_DIR/scripts"
+export HTML_TEMPLATES="$OUT_DIR/templates"
 
 python3 main.py
