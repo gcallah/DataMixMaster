@@ -48,7 +48,6 @@ all_tests: FORCE
 	cd $(DASH_DIR); make tests
 	cd $(USER_AUTH_DIR); make tests
 	cd $(LIB_DIR); make tests
-	cd $(SCRIPTS_DIR); make tests
 	cd $(CONV_DIR); make tests
 	cd $(DATASET_DIR); make tests
 	cd $(SUBSCRIPTION_DIR); make tests

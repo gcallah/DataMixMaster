@@ -15,6 +15,7 @@ import dataset.primary_key as pk
 import dataset.constants as dsc
 import dataset.data_set as ds
 import dataset.stype as styp
+import aql
 import aql.parse as prs
 import aql.obj as obj
 
@@ -30,10 +31,23 @@ SAMPLES_DIR = "yaml_samples"
 DS_MIX_STR_INT_CSV = 'ds_mix_str_int.csv'
 DS_ALL_STR_CSV = 'ds_all_str.csv'
 
-
 # test API source IDs
 FAKE_SOURCE_ID_1 = -1
 FAKE_SOURCE_ID_2 = -2
+
+
+@patch("dataset.from_api_call")
+def test_failed_api_call(from_api_call):
+    """
+    Test that if our api call fails to produce a dataset,
+    we raise an FailedAPICallException.
+    """
+    from_api_call.return_value = None
+    with pytest.raises(aql.FailedAPICallException):
+        AQLSourceID(
+            name='test query',
+            value=FAKE_SOURCE_ID_1,
+        ).exec()
 
 
 @patch("dataset.from_api_call")
@@ -1043,6 +1057,9 @@ def test_transform_from_monthly_to_yearly(from_api_call):
     assert dset.data.equals(correct_df)
 
 
+@pytest.mark.skip(
+    "Skip until we create prod-like test DB and use it here."
+)
 @force_external_calls
 def test_yaml_samples(client):
     """

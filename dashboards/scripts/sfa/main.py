@@ -40,7 +40,6 @@ Page = namedtuple('Page', ['descr_nm',
                            'script',
                            'add_env'])
 APIs = apis.fetch_APIs_as_dict(active_only=False)
-print(f'{APIs=}')
 
 OLD_COL_NM = 'old_col_nm'
 NEW_COL_NM = 'new_col_nm'

@@ -94,16 +94,6 @@ def _assert_state_fields(states, exp_state):
     assert len(matching_states) == 1
 
 
-def test_includes():
-    """
-    Test that certain includes are given in the script.
-    """
-    includes = get_includes()
-
-    assert HEAD in includes
-    assert LOGO_MENU in includes
-
-
 def test_custom_footnotes():
     ds = DataSet(
         name='test ds',
