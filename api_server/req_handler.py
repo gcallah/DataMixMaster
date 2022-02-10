@@ -91,6 +91,7 @@ def subproc_fetch(env) -> DataSet:
             f'\ncalling process error: {str(err)}'
         )
     if http_code != OK:
+        lg.log_error(content)
         raise SubprocessError(http_code, content)
     return DataSet.from_json(content)
 
