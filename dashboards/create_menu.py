@@ -2,7 +2,6 @@
 """
 Creates a menu from a semi-colon-delimited text file.
 """
-
 import sys
 from dashboards.parse_site import parse_site, InputError
 from dashboards.html_tags import sidebar, sidebar_links
@@ -85,7 +84,6 @@ if not COURSE_ITEMS:
     sys.exit()
 
 # title is required
-import sys
 
 print(TITLE, file=sys.stderr)
 if TITLE.level != 0:

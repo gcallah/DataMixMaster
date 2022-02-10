@@ -115,7 +115,7 @@ def restore_state(stack, curr_tlist):
     return level_state.topic_list
 
 
-def parse_site(file):
+def parse_site(file):  # noqa - (TODO: breakup into smaller functions)
     title = None
     curr_level = UNSET
     with open(file) as f:
@@ -183,4 +183,3 @@ def test_parse_site(file):
             print(t)
     except Exception as e:
         print(e)
-
