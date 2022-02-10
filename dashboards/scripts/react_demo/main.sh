@@ -10,5 +10,6 @@ export CSS_DIR="/static/css"
 export DASH_DIR="$PROJ_DIR/dashboards"
 export REACT_DEMO_DIR="$DASH_DIR/react_demo"
 export SCRIPTS_DIR="$DASH_DIR/scripts"
+export HTML_TEMPLATES="$REACT_DEMO_DIR/templates"
 
 python3 main.py
