@@ -11,5 +11,5 @@ client = dbc.connectDB()
 db_nm = dbc.get_db_variant(dbc.API_DB)
 
 dbc.add_fld_to_all(db_nm, API_COLLECT,
-                   'APIsubset',
-                   {'KouKou': 1, 'SFA': 1, 'Africa': 1})
+                   'APIsubset.Test',
+                   1)

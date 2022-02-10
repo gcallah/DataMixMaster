@@ -19,7 +19,6 @@ def main():
     if pg.OUT_FILE in env:
         write_ds(ds, nm=env[pg.OUT_FILE])
     if pg.OUT_FILES in env:
-        print(f'{_get_outfiles(env)=}')
         write_ds(
             ds,
             outfiles=_get_outfiles(env),

@@ -2,8 +2,9 @@
 """
 Tests reduce.py
 """
-import pandas as pd
 import pytest
+
+import pandas as pd
 
 from exceptions.exceptions import (
     DTypeMismatchError, STypeMismatchError,
@@ -11,6 +12,7 @@ from exceptions.exceptions import (
 )
 import dataset.constants as dsc
 import dataset.primary_key as pk
+import dataset.stype as styp
 import dataset.data_set as ds
 from dataset.data_set import DataSet, Col, SOURCE, DATA_DESCR
 from dataset.reduce import reduce, ADD, reduce_cols
@@ -18,13 +20,13 @@ from dataset.reduce import reduce, ADD, reduce_cols
 
 def test_reduce_mismatched_dtypes():
     """
-    Test that we raise an error when we try to reduce DataSets with unequal
+    Test that we raise an error when we try to reduce DataSets with different
     dtypes.
     """
     ds1 = DataSet(name='ds1',
                   descr='ds1',
                   dtype=dsc.TIME_SERIES,
-                  stype='1D')
+                  stype=styp.DAILY)
     ds2 = DataSet(name='ds2',
                   descr='ds2',
                   dtype=dsc.GEOGRAPHIC)
@@ -41,7 +43,7 @@ def test_reduce_mismatched_stypes():
                   descr='ds1',
                   tag='1',
                   dtype=dsc.TIME_SERIES,
-                  stype='1D')
+                  stype=styp.DAILY)
     ds3 = DataSet(name='ds2',
                   descr='ds2',
                   tag='2',
@@ -56,8 +58,8 @@ def test_reduce():
     Tests that we can take several DataSets, group rows from each DataSet on a
     key, and perform a reduce operation on each group
     """
-    index = pd.date_range(start='1/1/2020', periods=3, freq='1D')
-    index.name = pk.get_common_pk_nm(dsc.TIME_SERIES, '1D')
+    index = pd.date_range(start='1/1/2020', periods=3, freq=styp.DAILY)
+    index.name = pk.get_common_pk_nm(dsc.TIME_SERIES, styp.DAILY)
     data1 = [[1, 2],
              [1, 2],
              [1, 2]]
@@ -67,12 +69,12 @@ def test_reduce():
         descr='ds1',
         tag='1',
         dtype=dsc.TIME_SERIES,
-        stype='1D',
+        stype=styp.DAILY,
         cols=[Col(name='a'), Col(name='b')],
         df=pd.DataFrame(data=data1,
                         index=pd.date_range(start='1/1/2020',
                                             periods=3,
-                                            freq='1D'),
+                                            freq=styp.DAILY),
                         columns=col_nms)
     )
     data2 = [[7, 1],
@@ -82,7 +84,7 @@ def test_reduce():
         descr='ds2',
         tag='2',
         dtype=dsc.TIME_SERIES,
-        stype='1D',
+        stype=styp.DAILY,
         cols=[Col(name='a'), Col(name='b')],
         df=pd.DataFrame(data=data2,
                         index=pd.date_range(start='1/1/2020',
@@ -95,7 +97,7 @@ def test_reduce():
         name='ds1 + ds2',
         descr='ds1 + ds2',
         dtype=dsc.TIME_SERIES,
-        stype='1D',
+        stype=styp.DAILY,
         cols=[Col(name='a'), Col(name='b')],
         df=pd.DataFrame(data=[[8.0, 3.0],
                               [1.0, 2.0],

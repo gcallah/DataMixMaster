@@ -14,9 +14,8 @@ import pytest
 import common.time_fmts as tfmt
 import dataset.constants as dsc
 import dataset.primary_key as pk
+import dataset.stype as styp
 import dataset.data_set as ds
-
-from dataset.data_set import DTYPE, STYPE
 
 from dataset.data_set import (
     DataSet, Col, DATA_DESCR, DEF_ORDER, DROP_COLS,
@@ -152,11 +151,11 @@ def test_len_w_data():
     """
     Test len method works when the DataSet has data.
     """
-    common_pk_nm = pk.get_common_pk_nm(dsc.TIME_SERIES, '1D')
+    common_pk_nm = pk.get_common_pk_nm(dsc.TIME_SERIES, styp.DAILY)
 
     index = pd.date_range(start='1/1/2020',
                           periods=3,
-                          freq='1D',
+                          freq=styp.DAILY,
                           name=common_pk_nm)
     data = [1, 2, 3]
     col_nms = ['val_1']
@@ -168,7 +167,7 @@ def test_len_w_data():
     ds1 = DataSet(name='test',
                   descr='test ds that starts on jan 1st 2020',
                   dtype=dsc.TIME_SERIES,
-                  stype='1D',
+                  stype=styp.DAILY,
                   df=df1)
 
     assert len(ds1) == len(data)
@@ -206,8 +205,8 @@ def test_user_supplied_column(call):
         ADD_COLS: {
             "metal": "gold"
         },
-        DTYPE: dsc.TIME_SERIES,
-        STYPE: '1MS',
+        ds.DTYPE: dsc.TIME_SERIES,
+        ds.STYPE: '1MS',
         COL_HDR_PATH: ['observations'],
         COL_HDR_KIND: KEY,
         DATA_PATH: ['observations'],
@@ -228,7 +227,7 @@ def test_user_supplied_column(call):
 
     call.return_value = api, resp
 
-    dset = DataSet.from_api_call(NON_EXISTENT_API)
+    dset = ds.from_api_call(NON_EXISTENT_API)
 
     assert set(dset.data.columns) == {"metal", COL1, COL2}
 
@@ -239,8 +238,8 @@ def test_weekly_json(call):
     Test getting a quarterly time series json response.
     """
     api = {
-        DTYPE: dsc.TIME_SERIES,
-        STYPE: f'1{tfmt.WEEK}',
+        ds.DTYPE: dsc.TIME_SERIES,
+        ds.STYPE: f'1{tfmt.WEEK}',
         COL_HDR_PATH: ['observations'],
         COL_HDR_KIND: KEY,
         DATA_PATH: ['observations'],
@@ -262,7 +261,7 @@ def test_weekly_json(call):
 
     call.return_value = api, resp
 
-    ds_json = DataSet.from_api_call(NON_EXISTENT_API).to_json()
+    ds_json = ds.from_api_call(NON_EXISTENT_API).to_json()
 
     assert ds_json[ds.DATA] == {
         '2021-01-03': {COL1: 1, COL2: 2},
@@ -276,8 +275,8 @@ def test_quarterly_json(call):
     Test getting a quarterly time series json response.
     """
     api = {
-        DTYPE: dsc.TIME_SERIES,
-        STYPE: f'1{tfmt.QUARTER}',
+        ds.DTYPE: dsc.TIME_SERIES,
+        ds.STYPE: f'1{tfmt.QUARTER}',
         COL_HDR_PATH: ['observations'],
         COL_HDR_KIND: KEY,
         DATA_PATH: ['observations'],
@@ -298,7 +297,7 @@ def test_quarterly_json(call):
 
     call.return_value = api, resp
 
-    ds_json = DataSet.from_api_call(NON_EXISTENT_API).to_json()
+    ds_json = ds.from_api_call(NON_EXISTENT_API).to_json()
 
     assert ds_json[ds.DATA] == {
         '2020-01': {COL1: 1, COL2: 2},
@@ -313,8 +312,8 @@ def test_drop_cols(call):
     """
     api = {
         DROP_COLS: ['realtime_start', 'realtime_end', 'not-a-col-in-the-data'],
-        DTYPE: dsc.TIME_SERIES,
-        STYPE: '1MS',
+        ds.DTYPE: dsc.TIME_SERIES,
+        ds.STYPE: '1MS',
         COL_HDR_PATH: ['observations'],
         COL_HDR_KIND: KEY,
         DATA_PATH: ['observations'],
@@ -339,7 +338,7 @@ def test_drop_cols(call):
 
     call.return_value = api, resp
 
-    dset = DataSet.from_api_call(NON_EXISTENT_API)
+    dset = ds.from_api_call(NON_EXISTENT_API)
 
     assert set(dset.data.columns) == {COL1, COL2}
 
@@ -354,8 +353,8 @@ def test_rename_cols(call):
             COL1: 'new name 1',
             COL2: 'new name 2'
         },
-        DTYPE: dsc.TIME_SERIES,
-        STYPE: '1M',
+        ds.DTYPE: dsc.TIME_SERIES,
+        ds.STYPE: styp.MONTHLY,
         COL_HDR_PATH: ['observations'],
         COL_HDR_KIND: KEY,
         DATA_PATH: ['observations'],
@@ -376,7 +375,7 @@ def test_rename_cols(call):
 
     call.return_value = api, resp
 
-    dset = DataSet.from_api_call(NON_EXISTENT_API)
+    dset = ds.from_api_call(NON_EXISTENT_API)
 
     assert set(dset.data.columns) == {"new name 1", "new name 2"}
 
@@ -390,7 +389,7 @@ def test_data_set_copy():
         descr='test descr',
         tag='tag',
         dtype=dsc.TIME_SERIES,
-        stype='1D',
+        stype=styp.DAILY,
         our_hdrs=dict(hdr='val'),
         api_resp_hdrs=dict(resp_code='things went well!'),
         cols=[Col(name=ds.TEST_COL_NM), Col(name='b')],
@@ -491,7 +490,7 @@ def test_shorter_time_to_longer_for_total():
     """
     dset = copy.deepcopy(ds.TEST_DS1)
     dset.get_col(ds.TEST_COL_NM).domain_type = ds.TOTAL
-    dset.shorter_time_to_longer(freq='1Y')
+    dset.shorter_time_to_longer(freq=styp.ANNUALLY)
     assert dset.data[ds.TEST_COL_NM]['2020-01-01'] == 3
 
 
@@ -503,7 +502,7 @@ def test_s2l_cumulative():
     """
     dset = copy.deepcopy(ds.TEST_DS1)
     dset.get_col(ds.TEST_COL_NM).domain_type = ds.CUMULATIVE
-    dset.shorter_time_to_longer(freq='1Y')
+    dset.shorter_time_to_longer(freq=styp.ANNUALLY)
     assert dset.data[ds.TEST_COL_NM]['2020-01-01'] == 2
 
 
@@ -515,7 +514,7 @@ def test_s2l_pcnt_change():
     """
     dset = copy.deepcopy(ds.TEST_DS_PCNT_CHANGE)
     dset.get_col(ds.TEST_COL_NM).domain_type = ds.PCNT_CHANGE
-    dset.shorter_time_to_longer(freq='1Q')
+    dset.shorter_time_to_longer(freq=styp.QUARTERLY)
     assert 0.495 == pytest.approx(dset.data[ds.TEST_COL_NM]['2020-01-01'],
                                   ABS_ERROR_TOL)
     assert 1.680 == pytest.approx(
@@ -530,7 +529,7 @@ def test_s2l_week_origin():
     longer one.
     """
     dset = copy.deepcopy(ds.TEST_DS_DAILY)
-    dset.shorter_time_to_longer(freq='7D', origin='Friday')
+    dset.shorter_time_to_longer(freq=styp.WEEKLY, origin='Friday')
     assert '2020-01-03' in dset.data.index
 
 
@@ -541,7 +540,7 @@ def test_l2s_for_total():
     """
     dset = copy.deepcopy(ds.TEST_DS_1YR)
     dset.get_col(ds.TEST_COL_NM).domain_type = ds.TOTAL
-    dset.longer_time_to_shorter(freq='1M')
+    dset.longer_time_to_shorter(freq=styp.MONTHLY)
     assert 2 == pytest.approx(dset.data[ds.TEST_COL_NM]['2020-01-01'],
                               ABS_ERROR_TOL)
     assert 2 == pytest.approx(dset.data[ds.TEST_COL_NM]['2020-12-01'],
@@ -556,7 +555,7 @@ def test_l2s_cumulative():
     """
     dset = copy.deepcopy(ds.TEST_DS_1YR)
     dset.get_col(ds.TEST_COL_NM).domain_type = ds.CUMULATIVE
-    dset.longer_time_to_shorter(freq='1M')
+    dset.longer_time_to_shorter(freq=styp.MONTHLY)
     assert dset.data[ds.TEST_COL_NM]['2020-01-01'] == 0
     assert dset.data[ds.TEST_COL_NM]['2020-12-01'] == 24
 
@@ -568,7 +567,7 @@ def test_l2s_pcnt_change():
     """
     dset = copy.deepcopy(ds.TEST_DS_PCNT_CHANGE)
     dset.get_col(ds.TEST_COL_NM).domain_type = ds.PCNT_CHANGE
-    dset.longer_time_to_shorter(freq='1D')
+    dset.longer_time_to_shorter(freq=styp.DAILY)
     assert 0.003 == pytest.approx(dset.data[ds.TEST_COL_NM]['2020-01-01'],
                                   abs=ABS_ERROR_TOL)
     assert 0.016 == pytest.approx(dset.data[ds.TEST_COL_NM]['2020-02-01'],
@@ -586,7 +585,7 @@ def test_l2s_cumulative_2():
     """
     dset = copy.deepcopy(ds.TEST_DS_2YR)
     dset.get_col(ds.TEST_COL_NM).domain_type = ds.CUMULATIVE
-    dset.longer_time_to_shorter(freq='1M')
+    dset.longer_time_to_shorter(freq=styp.MONTHLY)
     assert dset.data[ds.TEST_COL_NM]['2020-01-01'] == 12
     assert dset.data[ds.TEST_COL_NM]['2020-12-01'] == 24
     assert dset.data[ds.TEST_COL_NM]['2021-12-01'] == 36
@@ -599,7 +598,7 @@ def test_l2s_for_total_current_year():
     """
     dset = copy.deepcopy(ds.TEST_DS_CURRENT_YR)
     dset.get_col(ds.TEST_COL_NM).domain_type = ds.TOTAL
-    dset.longer_time_to_shorter(freq='1M')
+    dset.longer_time_to_shorter(freq=styp.MONTHLY)
     today = tfmt.now().today()
     assert f'{today.year}-{today.month}-01' in dset.data.index
     assert f'{today.year}-{today.month + 1}-01' not in dset.data.index
@@ -628,8 +627,8 @@ def test_reading_cols_from_apis_db(call):
                 ds.DROP: True
             }
         },
-        DTYPE: dsc.TIME_SERIES,
-        STYPE: '1M',
+        ds.DTYPE: dsc.TIME_SERIES,
+        ds.STYPE: styp.MONTHLY,
         COL_HDR_PATH: ['observations'],
         COL_HDR_KIND: KEY,
         DATA_PATH: ['observations'],
@@ -637,7 +636,7 @@ def test_reading_cols_from_apis_db(call):
     }
     resp = custom_resp(json_resp=ds.TEST_RESP_JSON)
     call.return_value = api, resp
-    dset = DataSet.from_api_call(NON_EXISTENT_API)
+    dset = ds.from_api_call(NON_EXISTENT_API)
     assert dset.get_col(new_col_nm)
     assert dset.get_col(new_col_nm).domain_type == ds.TOTAL
     assert not dset.get_col(ds.TEST_COL2_NM)

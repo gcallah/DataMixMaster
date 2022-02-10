@@ -17,8 +17,7 @@ passwd = os.environ.get("MONGO_PASSWD", '')
 cloud_mdb = "mongodb+srv"
 db_params = "retryWrites=true&w=majority"
 
-API_DB = "apiDB"
-db_nm = API_DB
+API_DB = os.getenv("API_DB", "apiDB")
 
 TEST_PREFIX = 'test_'
 
@@ -88,10 +87,19 @@ def connectDB():
             # some of the below params are just Mongo default:
             # we don't know what they mean!
             client = pm.MongoClient(f"{cloud_mdb}://{user_nm}:{passwd}@"
-                                    + f"{cloud_svc}/{db_nm}?"
+                                    + f"{cloud_svc}/{API_DB}?"
                                     + "retryWrites=true&w=majority",
                                     **settings)
     return client
+
+
+def setup_connection(db_nm):
+    """
+    We were repeatedly connecting AND getting the db name...
+    so do them together.
+    """
+    connectDB()
+    return get_db_variant(db_nm)
 
 
 def fetch_one(db_nm, collect_nm, filters={}):

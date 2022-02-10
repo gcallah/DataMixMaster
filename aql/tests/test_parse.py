@@ -5,6 +5,8 @@ from pathlib import Path
 
 import pytest
 
+import dataset.stype as styp
+
 from aql.obj import AQLDict, AQLObject
 from aql.parse import (
     parse_aql, load_yaml, parse_before_queries,
@@ -24,11 +26,11 @@ def test_full_before_queries():
     Test that we can parse a before-queries section that has all the fields we
     support.
     """
-    section = dict(freq='7D', origin='2020-02-01')
+    section = dict(freq=styp.WEEKLY, origin='2020-02-01')
     res = parse_before_queries(section)
     assert res == AQLDict(
         BEFORE_QUERIES,
-        dict(freq=AQLObject('7D'),
+        dict(freq=AQLObject(styp.WEEKLY),
              origin=AQLObject('2020-02-01'))
     )
 
@@ -38,7 +40,8 @@ def test_unknown_before_queries_field():
     Test that we raise an error if before-queries section has a key we
     don't support.
     """
-    section = dict(freq='7D', origin='2020-02-01', unknown='whoops')
+    section = dict(freq=styp.WEEKLY, origin='2020-02-01',
+                   unknown='whoops')
     with pytest.raises(BadQueryError):
         parse_before_queries(section)
 
@@ -70,12 +73,12 @@ def test_yaml_params():
             func: ${NO_VAL:mean}
       - id: 14
     '''
-    kwargs = {'API_1': '999', 'FREQ': '1D'}
+    kwargs = {'API_1': '999', 'FREQ': styp.DAILY}
     d = load_yaml(yaml_str, **kwargs)
     assert d == {
         CONSTS: None,
         BEFORE_QUERIES: {
-            FREQ: '1D'
+            FREQ: styp.DAILY
         },
         QUERIES: [
             {ID: 999,

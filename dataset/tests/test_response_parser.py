@@ -7,12 +7,17 @@ import pandas as pd
 
 from exceptions.exceptions import APIConfigurationError
 import dataset.constants as dsc
+import dataset.stype as styp
 import dataset.response_parser as rp
 from dataset.response_parser import (
     _ColGetter, KEY, VALUE,
     SEPARATE_LIST, FIRST_DATA_ELEMENT, SUBSEQUENT_DATA_ELEMENTS, extract_df,
     HORIZONTAL
 )
+
+HTTP_OK = 200
+CLIENT_ERROR = 400
+INTERNAL_SERVER_ERROR = 500
 
 INDEX_KEYED_JSON = {
     "2020-01-01": {
@@ -46,6 +51,21 @@ LIST_2ND_DICT = [
 ]
 
 
+def _get_test_api() -> dict:
+    return dict(
+        active=True,
+        name="a fake api",
+        descr="i help you test",
+        dtype=dsc.TIME_SERIES,
+        stype=styp.MONTHLY,
+        url="https://test.col.get.url.com",
+        col_hdr_path=[],
+        col_hdr_kind=rp.FIRST_INDEX_KEYED_DICT,
+        data_path=["irrelevant", "path"],
+        data_kind=rp.INDEX_KEYED,
+    )
+
+
 def test_get_cols_from_first_index_keyed_dict():
     """
     Test that we can get columns from the response's first
@@ -58,7 +78,7 @@ def test_get_cols_from_first_index_keyed_dict():
         name="a fake api",
         descr="i help you test",
         dtype=dsc.TIME_SERIES,
-        stype="1M",
+        stype=styp.MONTHLY,
         url="https://test.col.get.url.com",
         col_hdr_path=[],
         col_hdr_kind=rp.FIRST_INDEX_KEYED_DICT,
@@ -102,7 +122,7 @@ def test_extract_list_2nd_dict_keys():
         name="a fake api",
         descr="i help you test",
         dtype=dsc.TIME_SERIES,
-        stype="1M",
+        stype=styp.MONTHLY,
         url="https://test.col.get.url.com",
         col_hdr_path=[],
         col_hdr_kind=rp.SUBSEQ_LIST_DICT_KEY,
@@ -137,7 +157,7 @@ def test_get_cols_from_keys():
         name="a fake api",
         descr="i help you test",
         dtype=dsc.TIME_SERIES,
-        stype="1M",
+        stype=styp.MONTHLY,
         url="https://test.col.get.url.com",
         col_hdr_path=["to", 0, "data"],
         col_hdr_kind=KEY,
@@ -188,7 +208,7 @@ def test_get_cols_from_first_data_element():
         name="a fake api",
         descr="i help you test",
         dtype=dsc.TIME_SERIES,
-        stype="1M",
+        stype=styp.MONTHLY,
         url="https://test.col.get.url.com",
         col_hdr_path=["to", 0, "data"],
         col_hdr_kind=FIRST_DATA_ELEMENT,
@@ -252,7 +272,7 @@ def test_get_cols_from_separate_list():
         name="a fake api",
         descr="i help you test",
         dtype=dsc.TIME_SERIES,
-        stype="1M",
+        stype=styp.MONTHLY,
         url="https://test.col.get.url.com",
         col_hdr_path=["to", 0, "columns"],
         col_hdr_kind=SEPARATE_LIST,
@@ -313,7 +333,7 @@ def test_no_col_hdr_path():
         name="a fake api",
         descr="i help you test",
         dtype=dsc.TIME_SERIES,
-        stype="1M",
+        stype=styp.MONTHLY,
         url="https://test.col.get.url.com",
         # missing col_hdr_path
         col_hdr_kind=SEPARATE_LIST,
@@ -373,7 +393,7 @@ def test_no_col_hdr_kind():
         name="a fake api",
         descr="i help you test",
         dtype=dsc.TIME_SERIES,
-        stype="1M",
+        stype=styp.MONTHLY,
         url="https://test.col.get.url.com",
         col_hdr_path=["to", 0, "columns"],
         # missing col_hdr_kind
@@ -433,7 +453,7 @@ def test_bad_col_hdr_path():
         name="a fake api",
         descr="i help you test",
         dtype=dsc.TIME_SERIES,
-        stype="1M",
+        stype=styp.MONTHLY,
         url="https://test.col.get.url.com",
         col_hdr_path=["bad", "path"],
         col_hdr_kind=FIRST_DATA_ELEMENT,
@@ -492,7 +512,7 @@ def test_get_data_from_index_keyed():
         name="a fake api",
         descr="i help you test",
         dtype=dsc.TIME_SERIES,
-        stype="1M",
+        stype=styp.MONTHLY,
         url="https://test.col.get.url.com",
         col_hdr_path=[],
         col_hdr_kind=rp.FIRST_INDEX_KEYED_DICT,
@@ -501,6 +521,7 @@ def test_get_data_from_index_keyed():
     )
 
     mock_resp = Mock(
+        status_code=HTTP_OK,
         json=lambda: INDEX_KEYED_JSON
     )
 
@@ -530,7 +551,7 @@ def test_get_data_from_values():
         name="a fake api",
         descr="i help you test",
         dtype=dsc.TIME_SERIES,
-        stype="1M",
+        stype=styp.MONTHLY,
         url="https://test.col.get.url.com",
         col_hdr_path=["to", 0, "data"],
         col_hdr_kind=KEY,
@@ -563,6 +584,7 @@ def test_get_data_from_values():
     }
 
     mock_resp = Mock(
+        status_code=HTTP_OK,
         json=lambda: mock_resp_json
     )
 
@@ -593,7 +615,7 @@ def test_get_data_from_subsequent_elements():
         name="a fake api",
         descr="i help you test",
         dtype=dsc.TIME_SERIES,
-        stype="1M",
+        stype=styp.MONTHLY,
         url="https://test.col.get.url.com",
         col_hdr_path=["to", 0, "data"],
         col_hdr_kind=FIRST_DATA_ELEMENT,
@@ -632,6 +654,7 @@ def test_get_data_from_subsequent_elements():
     }
 
     mock_resp = Mock(
+        status_code=HTTP_OK,
         json=lambda: mock_resp_json
     )
 
@@ -661,7 +684,7 @@ def test_get_data_from_separate_list():
         name="a fake api",
         descr="i help you test",
         dtype=dsc.TIME_SERIES,
-        stype="1M",
+        stype=styp.MONTHLY,
         url="https://test.col.get.url.com",
         col_hdr_path=["to", 0, "columns"],
         col_hdr_kind=SEPARATE_LIST,
@@ -702,6 +725,7 @@ def test_get_data_from_separate_list():
     }
 
     mock_resp = Mock(
+        status_code=HTTP_OK,
         json=lambda: mock_resp_json
     )
 
@@ -729,7 +753,7 @@ def test_no_data_path():
         name="a fake api",
         descr="i help you test",
         dtype=dsc.TIME_SERIES,
-        stype="1M",
+        stype=styp.MONTHLY,
         url="https://test.col.get.url.com",
         col_hdr_path=["to", 0, "columns"],
         col_hdr_kind=FIRST_DATA_ELEMENT,
@@ -770,6 +794,7 @@ def test_no_data_path():
     }
 
     mock_resp = Mock(
+        status_code=HTTP_OK,
         json=lambda: mock_resp_json
     )
 
@@ -793,7 +818,7 @@ def test_no_data_kind():
         name="a fake api",
         descr="i help you test",
         dtype=dsc.TIME_SERIES,
-        stype="1M",
+        stype=styp.MONTHLY,
         url="https://test.col.get.url.com",
         col_hdr_path=["to", 0, "columns"],
         col_hdr_kind=FIRST_DATA_ELEMENT,
@@ -834,6 +859,7 @@ def test_no_data_kind():
     }
 
     mock_resp = Mock(
+        status_code=HTTP_OK,
         json=lambda: mock_resp_json
     )
 
@@ -856,7 +882,7 @@ def test_bad_data_path():
         name="a fake api",
         descr="i help you test",
         dtype=dsc.TIME_SERIES,
-        stype="1M",
+        stype=styp.MONTHLY,
         url="https://test.col.get.url.com",
         col_hdr_path=["to", 0, "columns"],
         col_hdr_kind=FIRST_DATA_ELEMENT,
@@ -897,6 +923,7 @@ def test_bad_data_path():
     }
 
     mock_resp = Mock(
+        status_code=HTTP_OK,
         json=lambda: mock_resp_json
     )
 
@@ -920,7 +947,7 @@ def test_csv():
         name="a fake api",
         descr="i help you test",
         dtype=dsc.TIME_SERIES,
-        stype="1M",
+        stype=styp.MONTHLY,
         format='csv',
         url="https://test.col.get.url.com",
         col_hdr_path=["to", 0, "columns"],
@@ -929,6 +956,7 @@ def test_csv():
         data_kind=SUBSEQUENT_DATA_ELEMENTS,
     )
     mock_resp = Mock(
+        status_code=HTTP_OK,
         text=csv_str
     )
 
@@ -961,7 +989,7 @@ col_1,col_2
         name="a fake api",
         descr="i help you test",
         dtype=dsc.TIME_SERIES,
-        stype="1M",
+        stype=styp.MONTHLY,
         format='csv',
         header_line_no=3,
         url="https://test.col.get.url.com",
@@ -971,6 +999,7 @@ col_1,col_2
         data_kind=SUBSEQUENT_DATA_ELEMENTS,
     )
     mock_resp = Mock(
+        status_code=HTTP_OK,
         text=csv_str
     )
 
@@ -1018,11 +1047,12 @@ def test_html():
         name="a fake api",
         descr="i help you test",
         dtype=dsc.TIME_SERIES,
-        stype="1M",
+        stype=styp.MONTHLY,
         format='html',
         url="https://test.col.get.url.com",
     )
     mock_resp = Mock(
+        status_code=HTTP_OK,
         text=html_str
     )
 
@@ -1079,12 +1109,13 @@ def test_horizontal_html():
         name="a fake api",
         descr="i help you test",
         dtype=dsc.TIME_SERIES,
-        stype="1Y",
+        stype=styp.ANNUALLY,
         format='html',
         orientation=HORIZONTAL,
         url="https://test.col.get.url.com",
     )
     mock_resp = Mock(
+        status_code=HTTP_OK,
         text=html_str
     )
     df = extract_df(api_id, api, mock_resp)
@@ -1123,7 +1154,7 @@ def test_extract_list_2nd_dict_vals():
         name="a fake api",
         descr="i help you test",
         dtype=dsc.TIME_SERIES,
-        stype="1D",
+        stype=styp.DAILY,
         url="https://test.col.get.url.com",
         col_hdr_path=[],
         col_hdr_kind=rp.SUBSEQ_LIST_DICT_KEY,
@@ -1132,6 +1163,7 @@ def test_extract_list_2nd_dict_vals():
     )
 
     mock_resp = Mock(
+        status_code=HTTP_OK,
         json=lambda: LIST_2ND_DICT
     )
     df = extract_df(
@@ -1145,3 +1177,39 @@ def test_extract_list_2nd_dict_vals():
                                columns=["date", "col a", "col b"])
 
     assert df.equals(expected_df)
+
+
+def test_parse_client_error():
+    """
+    Test that we return None when trying to parse a DataSet
+    with a 400 status code.
+    """
+    mock_resp = Mock(
+        status_code=CLIENT_ERROR,
+         # consider making a resp json matching
+         # the default test api.
+        json=lambda: LIST_2ND_DICT,
+    )
+    assert extract_df(
+        '123456789',
+        _get_test_api(),
+        mock_resp,
+    ) is None
+
+
+def test_parse_server_error():
+    """
+    Test that we return None when trying to parse a DataSet
+    with a 500 status code.
+    """
+    mock_resp = Mock(
+        status_code=INTERNAL_SERVER_ERROR,
+        # consider making a resp json matching
+        # the default test api.
+        json=lambda: LIST_2ND_DICT,
+    )
+    assert extract_df(
+        '123456789',
+        _get_test_api(),
+        mock_resp,
+    ) is None

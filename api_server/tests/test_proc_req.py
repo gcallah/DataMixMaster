@@ -12,6 +12,7 @@ from aql.parse import (
 )
 from exceptions.exceptions import FileNotFoundErrorWithMsg
 import dataset.data_set as ds
+import dataset.stype as styp
 import common.params as prms
 import common.utils as utl
 from api_server.proc_req import _get_query_str, STRIP_NAN
@@ -49,12 +50,12 @@ def test_query_str():
     """
     query_str = _get_query_str(
         api_ids=['1', '2'],
-        freq='1D',
+        freq=styp.DAILY,
         origin='Monday'
     )
     assert yaml.safe_load(query_str) == {
         BEFORE_QUERIES: {
-            FREQ: '1D',
+            FREQ: styp.DAILY,
             ORIGIN: 'Monday'
         },
         QUERIES: [{ID: '1'}, {ID: '2'}]
@@ -69,12 +70,12 @@ def test_query_str_from_client_req():
     query_str = _get_query_str(
         api_ids=['1', '2'],
         client_req=True,
-        freq='1D',
+        freq=styp.DAILY,
         sort=ds.ASC
     )
     assert yaml.safe_load(query_str) == {
         BEFORE_QUERIES: {
-            FREQ: '1D'
+            FREQ: styp.DAILY
         },
         QUERIES: [{ID: '1'}, {ID: '2'}],
         POST_JOIN: {FILTER: STRIP_NAN,

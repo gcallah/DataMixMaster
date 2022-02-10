@@ -8,7 +8,6 @@ SUCCESS = 0
 CAT_EXISTS = -1
 CAT_DOESNT_EXIST = -2
 
-db_nm = dbc.get_db_variant(dbc.API_DB)
 CAT_COLLECT = 'categories'
 CAT_CODE = 'cat_code'
 CAT_NM = 'cat_name'
@@ -17,7 +16,7 @@ A_KNOWN_CAT_CODE = 'MACRO'
 
 
 # In the future, maybe we handle this differently.
-dbc.connectDB()
+db_nm = dbc.setup_connection(dbc.API_DB)
 
 
 def fetch_cat(code: str):

@@ -22,6 +22,7 @@ import common.time_fmts as tfmt
 import dataset.constants as dsc
 import dataset.discover_key as dkey
 import dataset.primary_key as pk
+import dataset.stype as styp
 from dataset.api import call, URL
 
 from dataset.response_parser import extract_df, ORIENTATION, DEF_ORIENTATION
@@ -592,49 +593,6 @@ class DataSet(object):
         return cols[0]
 
     @classmethod
-    def from_api_call(cls, api_id: Union[str, int]):
-        """
-        Call an API and return a DataSet from the response.
-        The call to the API should NOT be in here!
-        Parameters
-        ----------
-        api_id
-            The id of the api to be called.
-
-        Returns
-        -------
-        DataSet
-            Constructed from the API's configuration and API call's response.
-        """
-        api, resp = call(api_id)
-        df = extract_df(api_id, api, resp)
-        if api.get(API_COLS):
-            _drop_cols(api, df)
-            df = make_pk(api, df)
-            cols = _cols_from_api_call(api, df)
-            _rename_cols(api, df, cols)
-        else:
-            df = _drop_cols_deprecated(api, df)
-            df = add_cols(api, df)
-            df = _rename_cols_deprecated(api, df)
-            df = make_pk(api, df)
-            cols = _cols_from_api_call_deprecated(api, df)
-        return cls(api.get(NAME),
-                   api.get(DESCR),
-                   tag=str(api_id),
-                   dtype=api.get(DTYPE),
-                   stype=api.get(STYPE),
-                   our_hdrs=api.get('headers'),
-                   # the response headers have type "CaseInsensitiveDict"
-                   # defined in the requests library. For ease of use,
-                   # we translate that to a normal python dict here. Keys
-                   # are lower-cased.
-                   api_resp_hdrs=dict(resp.headers.lower_items()),
-                   cols=cols,
-                   df=df,
-                   orientation=api.get(ORIENTATION))
-
-    @classmethod
     def from_json(cls, ds_json: str):
         """
         Constructs a DataSet from a JSON string.
@@ -1104,8 +1062,56 @@ class DataSet(object):
             func(self)
 
 
-def _cols_from_api_call(api: dict,
-                        df: pd.DataFrame) -> typing.List[Col]:
+def from_api_call(api_id: Union[str, int]) -> Optional[DataSet]:
+    """
+    Call an API and return a DataSet from the response.
+    The call to the API should NOT be in here!
+    Parameters
+    ----------
+    api_id
+        The id of the api to be called.
+
+    Returns
+    -------
+    DataSet
+        Constructed from the API's configuration and API call's response.
+    """
+    api, resp = call(api_id)
+    df = extract_df(api_id, api, resp)
+    if df is None:
+        return None
+    if api.get(API_COLS):
+        _drop_cols(api, df)
+        df = make_pk(api, df)
+        cols = _cols_from_api_call(api, df)
+        _rename_cols(api, df, cols)
+    else:
+        df = _drop_cols_deprecated(api, df)
+        df = add_cols(api, df)
+        df = _rename_cols_deprecated(api, df)
+        df = make_pk(api, df)
+        cols = _cols_from_api_call_deprecated(api, df)
+    return DataSet(
+        api.get(NAME),
+        api.get(DESCR),
+        tag=str(api_id),
+        dtype=api.get(DTYPE),
+        stype=api.get(STYPE),
+        our_hdrs=api.get('headers'),
+        # the response headers have type "CaseInsensitiveDict"
+        # defined in the requests library. For ease of use,
+        # we translate that to a normal python dict here. Keys
+        # are lower-cased.
+        api_resp_hdrs=dict(resp.headers.lower_items()),
+        cols=cols,
+        df=df,
+        orientation=api.get(ORIENTATION)
+    )
+
+
+def _cols_from_api_call(
+        api: dict,
+        df: pd.DataFrame) -> typing.List[Col]:
     col_nms = list(df) if df is not None else []
     footnotes = {
         SOURCE: api.get(SOURCE) or api.get(DESCR),
@@ -1278,6 +1284,14 @@ DOMAIN_TYPE_TO_S2L_METHOD = {
 }
 
 
+def get_valid_domains():
+    """
+    get_valid_domains(): So outsiders can know what can go in this field.
+    We must keep this up-to-date with `DOMAIN_TYPE_TO_S2L_METHOD`!
+    """
+    return [TOTAL, CUMULATIVE, PCNT_CHANGE, None]
+
+
 def _s2l_col(col: Col,
              series: pd.Series,
              freq: str,
@@ -1408,75 +1422,75 @@ TEST_DSERS = DataSeries(TEST_SERIES)
 TEST_DF1 = pd.DataFrame(columns=[TEST_COL_NM],
                         data=[1, 2],
                         index=pd.date_range('2020-01-01',
-                                            periods=2, freq='1M',
+                                            periods=2, freq=styp.MONTHLY,
                                             name=dsc.DATE))
 TEST_DF_NAN = pd.DataFrame(
     columns=[TEST_COL_NM],
     data=[np.NaN, np.NaN],
     index=pd.date_range('2020-01-01',
-                        periods=2, freq='1M',
+                        periods=2, freq=styp.MONTHLY,
                         name=dsc.DATE)
 )
 TEST_DF2 = pd.DataFrame(columns=[TEST_COL_NM],
                         data=[3, 2],
                         index=pd.date_range('2020-01-01',
-                                            periods=2, freq='1M',
+                                            periods=2, freq=styp.MONTHLY,
                                             name=dsc.DATE))
 TEST_DF3 = pd.DataFrame(columns=[TEST_COL_NM],
                         data=[24, 20, 16, 8, 4, 0],
                         index=pd.date_range('2020-01-01',
-                                            periods=6, freq='1M',
+                                            periods=6, freq=styp.MONTHLY,
                                             name=dsc.DATE))
 TEST_DF4 = pd.DataFrame(columns=[TEST_COL_NM],
                         data=[1] * 24,
                         index=pd.date_range('2020-01-01',
-                                            periods=24, freq='1D',
+                                            periods=24, freq=styp.DAILY,
                                             name=dsc.DATE))
 TEST_DF_PCNT_CHANGE = pd.DataFrame(
     columns=[TEST_COL_NM],
     data=[0.1, 0.5, -0.7, 0.0, 1.1, -0.2],
     index=pd.date_range('2020-01-01',
-                        periods=6, freq='1M', name=dsc.DATE))
+                        periods=6, freq=styp.MONTHLY, name=dsc.DATE))
 TEST_DF1M = pd.DataFrame(columns=[TEST_COL_NM],
                          data=[24],
                          index=pd.date_range('2020-02-15',
-                                             periods=1, freq='1M',
+                                             periods=1, freq=styp.MONTHLY,
                                              name=dsc.DATE))
 TEST_DF1Q = pd.DataFrame(columns=[TEST_COL_NM],
                          data=[3],
                          index=pd.date_range('2020-02-15',
-                                             periods=1, freq='1Q',
+                                             periods=1, freq=styp.QUARTERLY,
                                              name=dsc.DATE))
 TEST_DF1Y = pd.DataFrame(columns=[TEST_COL_NM],
                          data=[24],
                          index=pd.date_range('2020-03-15',
-                                             periods=1, freq='1Y',
+                                             periods=1, freq=styp.ANNUALLY,
                                              name=dsc.DATE))
 TEST_DF2Y = pd.DataFrame(columns=[TEST_COL_NM],
                          data=[24, 36],
                          index=pd.date_range('2020-03-15',
-                                             periods=2, freq='1Y',
+                                             periods=2, freq=styp.ANNUALLY,
                                              name=dsc.DATE))
 TEST_DF_CURRENT_YR = pd.DataFrame(
     columns=[TEST_COL_NM],
     data=[24],
     index=pd.date_range(f'{tfmt.now().year}-03-15',
-                        periods=1, freq='1Y', name=dsc.DATE))
+                        periods=1, freq=styp.ANNUALLY, name=dsc.DATE))
 TEST_DF_1W_TUES = pd.DataFrame(columns=[TEST_COL_NM],
                                data=[1] * 4,
                                index=pd.date_range('2020-01-07',
-                                                   periods=4, freq='7D',
+                                                   periods=4, freq=styp.WEEKLY,
                                                    name=dsc.DATE))
 TEST_DF_1W_FRI = pd.DataFrame(columns=[TEST_COL_NM],
                               data=[1] * 4,
                               index=pd.date_range('2020-01-10',
-                                                  periods=4, freq='7D',
+                                                  periods=4, freq=styp.WEEKLY,
                                                   name=dsc.DATE))
 
 TEST_DS1 = DataSet(name="test dataset 1",
                    descr="test",
                    dtype=dsc.TIME_SERIES,
-                   stype='1M',
+                   stype=styp.MONTHLY,
                    cols=[Col(name=TEST_COL_NM,
                              type_='float64',
                              footnotes=dict())],
@@ -1485,7 +1499,7 @@ TEST_DS_NAN = DataSet(
     name="test dataset NaN",
     descr="test",
     dtype=dsc.TIME_SERIES,
-    stype='1M',
+    stype=styp.MONTHLY,
     cols=[Col(name=TEST_COL_NM,
               type_='float64',
               footnotes=dict())],
@@ -1493,7 +1507,7 @@ TEST_DS_NAN = DataSet(
 TEST_DS2 = DataSet(name="test ds 2",
                    descr="test",
                    dtype=dsc.TIME_SERIES,
-                   stype='1M',
+                   stype=styp.MONTHLY,
                    cols=[Col(name=TEST_COL_NM,
                              type_='float64',
                              footnotes=dict())],
@@ -1501,7 +1515,7 @@ TEST_DS2 = DataSet(name="test ds 2",
 TEST_DS_PCNT_CHANGE = DataSet(name="test ds pcnt change",
                               descr="test",
                               dtype=dsc.TIME_SERIES,
-                              stype='1M',
+                              stype=styp.MONTHLY,
                               cols=[Col(name=TEST_COL_NM,
                                         type_='float64',
                                         footnotes=dict())],
@@ -1509,7 +1523,7 @@ TEST_DS_PCNT_CHANGE = DataSet(name="test ds pcnt change",
 TEST_DS_MONTHLY = DataSet(name="test ds monthly",
                           descr="test",
                           dtype=dsc.TIME_SERIES,
-                          stype='1M',
+                          stype=styp.MONTHLY,
                           cols=[Col(name=TEST_COL_NM,
                                     type_='float64',
                                     footnotes=dict())],
@@ -1517,7 +1531,7 @@ TEST_DS_MONTHLY = DataSet(name="test ds monthly",
 TEST_DS_DAILY = DataSet(name="test ds daily",
                         descr="test",
                         dtype=dsc.TIME_SERIES,
-                        stype='1D',
+                        stype=styp.DAILY,
                         cols=[Col(name=TEST_COL_NM,
                                   type_='float64',
                                   footnotes=dict())],
@@ -1525,7 +1539,7 @@ TEST_DS_DAILY = DataSet(name="test ds daily",
 TEST_DS_1MON = DataSet(name="test ds 1 month",
                        descr="test",
                        dtype=dsc.TIME_SERIES,
-                       stype='1M',
+                       stype=styp.MONTHLY,
                        cols=[Col(name=TEST_COL_NM,
                                  type_='float64',
                                  footnotes=dict())],
@@ -1533,7 +1547,7 @@ TEST_DS_1MON = DataSet(name="test ds 1 month",
 TEST_DS_QUARTER = DataSet(name="test ds 1 month",
                           descr="test",
                           dtype=dsc.TIME_SERIES,
-                          stype='1Q',
+                          stype=styp.QUARTERLY,
                           cols=[Col(name=TEST_COL_NM,
                                     type_='float64',
                                     footnotes=dict())],
@@ -1541,7 +1555,7 @@ TEST_DS_QUARTER = DataSet(name="test ds 1 month",
 TEST_DS_1YR = DataSet(name="test ds 1 year",
                       descr="test",
                       dtype=dsc.TIME_SERIES,
-                      stype='1Y',
+                      stype=styp.ANNUALLY,
                       cols=[Col(name=TEST_COL_NM,
                                 type_='float64',
                                 footnotes=dict())],
@@ -1549,7 +1563,7 @@ TEST_DS_1YR = DataSet(name="test ds 1 year",
 TEST_DS_2YR = DataSet(name="test ds 2 years",
                       descr="test",
                       dtype=dsc.TIME_SERIES,
-                      stype='1Y',
+                      stype=styp.ANNUALLY,
                       cols=[Col(name=TEST_COL_NM,
                                 type_='float64',
                                 footnotes=dict())],
@@ -1557,7 +1571,7 @@ TEST_DS_2YR = DataSet(name="test ds 2 years",
 TEST_DS_CURRENT_YR = DataSet(name="test ds 1 year",
                              descr="test",
                              dtype=dsc.TIME_SERIES,
-                             stype='1Y',
+                             stype=styp.ANNUALLY,
                              cols=[Col(name=TEST_COL_NM,
                                        type_='float64',
                                        footnotes=dict())],
@@ -1565,7 +1579,7 @@ TEST_DS_CURRENT_YR = DataSet(name="test ds 1 year",
 TEST_DS_1W_TUES = DataSet(name="test ds tues weekly",
                           descr="test",
                           dtype=dsc.TIME_SERIES,
-                          stype='7D',
+                          stype=styp.WEEKLY,
                           cols=[Col(name=TEST_COL_NM,
                                     type_='float64',
                                     footnotes=dict())],
@@ -1573,7 +1587,7 @@ TEST_DS_1W_TUES = DataSet(name="test ds tues weekly",
 TEST_DS_1W_FRI = DataSet(name="test ds fri weekly",
                          descr="test",
                          dtype=dsc.TIME_SERIES,
-                         stype='7D',
+                         stype=styp.WEEKLY,
                          cols=[Col(name=TEST_COL_NM,
                                    type_='float64',
                                    footnotes=dict())],

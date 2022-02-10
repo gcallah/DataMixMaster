@@ -8,6 +8,7 @@ import pytest
 
 import dataset.constants as dsc
 import dataset.primary_key as pk
+import dataset.stype as styp
 import dataset.data_set as ds
 
 TEST_DATA_DIR = pathlib.Path(os.getenv('TEST_DATA_DIR', '../test_data'))
@@ -18,11 +19,11 @@ def test_outer_join():
     Test joining two DataSets whose primary key overlaps somewhat,
     but not entirely.
     """
-    common_pk_nm = pk.get_common_pk_nm(dsc.TIME_SERIES, '1D')
+    common_pk_nm = pk.get_common_pk_nm(dsc.TIME_SERIES, styp.DAILY)
 
     index = pd.date_range(start='1/1/2020',
                           periods=3,
-                          freq='1D',
+                          freq=styp.DAILY,
                           name=common_pk_nm)
     data = [1, 2, 3]
     col_nms = ['val_1']
@@ -39,13 +40,13 @@ def test_outer_join():
     ds1 = ds.DataSet(name='test',
                      descr='test ds that starts on jan 1st 2020',
                      dtype=dsc.TIME_SERIES,
-                     stype='1D',
+                     stype=styp.DAILY,
                      cols=cols,
                      df=df1)
 
     index = pd.date_range(start='1/2/2020',
                           periods=3,
-                          freq='1D',
+                          freq=styp.DAILY,
                           name=common_pk_nm)
     data = ['a', 'b', 'c']
     col_nms = ['val_2']
@@ -63,13 +64,13 @@ def test_outer_join():
     ds2 = ds.DataSet(name='test',
                      descr='test ds that starts on jan 2nd 2020',
                      dtype=dsc.TIME_SERIES,
-                     stype='1D',
+                     stype=styp.DAILY,
                      cols=cols,
                      df=df2)
 
     joined_ds = ds.join_cols([ds1, ds2])
 
-    index = pd.date_range(start='1/1/2020', periods=4, freq='1D')
+    index = pd.date_range(start='1/1/2020', periods=4, freq=styp.DAILY)
     data = [[1, None], [2, 'a'], [3, 'b'], [None, 'c']]
     col_nms = ['val_1', 'val_2']
 
