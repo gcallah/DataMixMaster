@@ -167,6 +167,7 @@ def beg_period(
 
     TODO: determine what to do with periods with freq > 1
     """
+    print(f"In beg_period, {unit=}, {freq=}")
     if not date:
         date = now().today()
     if unit == YEAR:

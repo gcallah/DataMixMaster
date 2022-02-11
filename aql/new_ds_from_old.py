@@ -7,6 +7,7 @@ We always want a "brand new" DataSet back... for now, a deepcopy.
 from copy import deepcopy
 
 import dataset.time_fmts as tfmt
+import dataset.stype as styp
 import dataset.data_set as ds
 
 FILTER_NAN = 'strip_nan'
@@ -88,10 +89,11 @@ def resample(dset: ds.DataSet,
     New DS
     """
     dset = _new_ds(dset)
-    diff = tfmt.freq_diff(tfmt.get_unit(dset.stype),
-                          tfmt.get_freq(dset.stype),
-                          tfmt.get_unit(period),
-                          tfmt.get_freq(period))
+    print(f'{dset.stype=}')
+    diff = tfmt.freq_diff(dset.get_time_unit(),
+                          dset.get_time_freq(),
+                          period[styp.UNIT_LOC],
+                          int(period[styp.FREQ_LOC]))
     if diff < 0:
         # customers requested more features for s2l
         dset.shorter_time_to_longer(period, func, origin, label, closed)

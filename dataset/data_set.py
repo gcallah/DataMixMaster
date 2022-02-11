@@ -503,12 +503,50 @@ class DataSet(object):
     order: str
         The intended sort order.
     """
+    @classmethod
+    def from_json(cls, ds_json: str):
+        """
+        Constructs a DataSet from a JSON string.
+
+        Parameters
+        ----------
+        ds_json : str
+            A JSON string.
+
+        Returns
+        -------
+        DataSet
+        """
+        ds_json = json.loads(ds_json)
+        dtype = ds_json[DTYPE]
+        stype = styp.SType(ds_json[STYPE])
+        df = pd.read_json(json.dumps(ds_json[DATA]), orient=DEF_JSON_ORIENT)
+        df.index = df.index.astype('string')
+        if dtype == dsc.TIME_SERIES:
+            df.index = pd.to_datetime(df.index)
+        # TODO: the index doesn't get a name from the json
+        # find and use the common primary key name for it
+        cols = [Col.from_json(col_json) for col_json in ds_json[COLS]]
+        for col in cols:
+            if col.type_:
+                if col.type_ == 'Int64':
+                    df[col.name] = df[col.name].astype('float64')
+                df[col.name] = df[col.name].astype(col.type_)
+        return cls(ds_json[NAME],
+                   ds_json[DESCR],
+                   dtype=dtype,
+                   stype=stype,
+                   cols=cols,
+                   df=df,
+                   orientation=ds_json.get(ORIENTATION),
+                   order=ds_json.get(ORDER))
+
     def __init__(self,
                  name: str,
                  descr: str,
                  tag: str = None,
                  dtype: str = None,
-                 stype: str = None,
+                 stype=None,
                  our_hdrs: dict = None,
                  api_resp_hdrs: dict = None,
                  cols: List[Col] = None,
@@ -522,8 +560,12 @@ class DataSet(object):
         self.dtype = dtype
         if stype is None:
             self.stype = None
-        else:
+        elif isinstance(stype, str):
             self.stype = styp.SType(stype)
+        elif isinstance(stype, styp.SType):
+            self.stype = stype
+        else:
+            raise ValueError(f'Invalid stype: {type(stype)}')
         self.our_hdrs = our_hdrs
         self.api_resp_hdrs = api_resp_hdrs
         self.orientation = orientation or DEF_ORIENTATION
@@ -597,44 +639,6 @@ class DataSet(object):
         if not cols:
             return None
         return cols[0]
-
-    @classmethod
-    def from_json(cls, ds_json: str):
-        """
-        Constructs a DataSet from a JSON string.
-
-        Parameters
-        ----------
-        ds_json : str
-            A JSON string.
-
-        Returns
-        -------
-        DataSet
-        """
-        ds_json = json.loads(ds_json)
-        dtype = ds_json[DTYPE]
-        stype = styp.SType(ds_json[STYPE])
-        df = pd.read_json(json.dumps(ds_json[DATA]), orient=DEF_JSON_ORIENT)
-        df.index = df.index.astype('string')
-        if dtype == dsc.TIME_SERIES:
-            df.index = pd.to_datetime(df.index)
-        # TODO: the index doesn't get a name from the json
-        # find and use the common primary key name for it
-        cols = [Col.from_json(col_json) for col_json in ds_json[COLS]]
-        for col in cols:
-            if col.type_:
-                if col.type_ == 'Int64':
-                    df[col.name] = df[col.name].astype('float64')
-                df[col.name] = df[col.name].astype(col.type_)
-        return cls(ds_json[NAME],
-                   ds_json[DESCR],
-                   dtype=dtype,
-                   stype=stype,
-                   cols=cols,
-                   df=df,
-                   orientation=ds_json.get(ORIENTATION),
-                   order=ds_json.get(ORDER))
 
     def get_index(self):
         return self.data.index
@@ -1043,14 +1047,19 @@ class DataSet(object):
         ], axis=PANDAS_COL_AXIS)
         self._floor()
 
-    def set_period(self, stype_str: str):
-        self.stype = styp.SType(stype_str)
+    def set_period(self, stype):
+        if isinstance(stype, str):
+            self.stype = styp.SType(stype)
+        elif isinstance(stype, styp.SType):
+            self.stype = stype
+        else:
+            raise ValueError(f'Invalid stype: {type(stype)}')
 
     def get_time_unit(self):
         return self.stype.get_unit()
 
     def get_time_freq(self):
-        return int(self.stype.get_freq())
+        return self.stype.get_freq()
 
     def _floor_month(self):
         """
@@ -1218,8 +1227,7 @@ def _l2s_div_beg(dsers: DataSeries, styp_str: str,
     return dsers.series[dsers.series.index < str(beg)] * pcf
 
 
-def _l2s_div_current(dsers: DataSeries, freq: str,
-                     stype: str) -> pd.Series:
+def _l2s_div_current(dsers: DataSeries, freq: str, stype) -> pd.Series:
     """
     ** DEVELOPMENT IN PROGRESS **
 
@@ -1231,10 +1239,11 @@ def _l2s_div_current(dsers: DataSeries, freq: str,
     value into 12 equal portions. Rather, we should divide them into seven
     equal parts ending in July.
     """
-    old_unit = tfmt.get_unit(stype)
-    old_freq = tfmt.get_freq(stype)
-    new_unit = tfmt.get_unit(freq)
-    new_freq = tfmt.get_freq(freq)
+    old_unit = stype.get_unit()
+    old_freq = stype.get_freq()
+    # this relying on specific indices must disappear soon!
+    new_unit = freq[styp.UNIT_LOC]
+    new_freq = int(freq[styp.FREQ_LOC])
     pcf = tfmt.period_conv_factor(
         old_unit=old_unit,
         old_freq=old_freq,
@@ -1255,7 +1264,8 @@ def _fwd_fill(series: pd.Series,
               stype,
               origin: str) -> pd.Series:
     # convert date index to period index:
-    series = series.to_period(freq=stype.get_alt_val())
+    print(f'In _fwd_fill, {stype=}')
+    series = series.to_period(freq=str(stype))
     # because we need a period index to do this:
     series = series.resample(freq, origin=origin).ffill()
     # convert period index back to date index in pandas:
@@ -1651,13 +1661,13 @@ def from_csv_file(file_path: typing.Union[str, pathlib.Path]) -> DataSet:
 
 
 def _infer_stype(df):
-    stype = pd.infer_freq(df.index)
+    stype_str = pd.infer_freq(df.index)
     # If the inferred frequency is '1X' where X is the frequency unit,
     # pandas omits the '1' and returns just 'X'. We add the '1' back
     # in this case.
-    if not stype[0].isdigit():
-        stype = '1' + stype
-    return stype
+    if not stype_str[0].isdigit():
+        stype_str = '1' + stype_str
+    return stype_str
 
 
 def join_rows(dss: List[DataSet], tags: List[str]) -> List[DataSet]:

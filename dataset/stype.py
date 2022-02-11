@@ -15,30 +15,35 @@ QUARTERLY = '1Q'
 ANNUALLY = '1Y'
 ALT_ANNUALLY = '1YS'
 
-VAL_TO_ALT_VAL = {
+ALT_VAL_TO_VAL = {
     DAILY: DAILY,
     WEEKLY: WEEKLY,
-    MONTHLY: ALT_MONTHLY,
+    ALT_WEEKLY: WEEKLY,
+    MONTHLY: MONTHLY,
+    ALT_MONTHLY: MONTHLY,
     QUARTERLY: QUARTERLY,
-    ANNUALLY: ALT_ANNUALLY,
+    ANNUALLY: ANNUALLY,
+    ALT_ANNUALLY: ANNUALLY,
 }
 
 FREQ_LOC = 0
 UNIT_LOC = 1
+
+VALID_STYPES = [DAILY, WEEKLY, MONTHLY, QUARTERLY, ANNUALLY]
 
 
 def get_valid_stypes() -> list:
     """
     So others can discover what they can use as types.
     """
-    return [DAILY, WEEKLY, MONTHLY, QUARTERLY, ANNUALLY]
+    return VALID_STYPES
 
 
 def is_valid_stype(candidate: str) -> bool:
     """
     Check a candidate stype to see if it's really one.
     """
-    return candidate in get_valid_stypes()
+    return candidate in VALID_STYPES
 
 
 class SType():
@@ -49,11 +54,8 @@ class SType():
     implemented.
     We also never expect these to be concatenated.
     """
-    def __init__(self, val: str):
-        if val == ALT_WEEKLY:
-            val = WEEKLY
-        elif val == ALT_MONTHLY:
-            val = MONTHLY
+    def __init__(self, val):
+        val = ALT_VAL_TO_VAL[val]
         if not is_valid_stype(val):
             raise ValueError(f'SType out of range: {val}.')
         self.val = val
@@ -62,7 +64,7 @@ class SType():
         return self.val
 
     def __repr__(self):
-        return str(self)
+        return self.val
 
     def __len__(self):
         return len(self.val)
@@ -76,14 +78,8 @@ class SType():
     def to_json(self):
         return self.val
 
-    def get_alt_val(self):
-        """
-        Alt vals are for passing into Pandas.
-        """
-        return VAL_TO_ALT_VAL[self.val]
-
     def get_freq(self):
-        return self.val[FREQ_LOC]
+        return int(self.val[FREQ_LOC])
 
     def get_unit(self):
         return self.val[UNIT_LOC]
