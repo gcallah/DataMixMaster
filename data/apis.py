@@ -17,7 +17,7 @@ API_COLLECT = 'APIs'
 # API fields
 API_ID = 'API_ID'
 API_NM = 'name'
-CAT = 'cat'
+CAT_CODE = cats.CAT_CODE
 DTYPE = 'dtype'
 STYPE = 'stype'
 ACTIVE = 'active'
@@ -64,7 +64,7 @@ def _get_filters(
     if active_only:
         filters[ACTIVE] = active_only
     if cat_code:
-        filters[cats.CAT_CODE] = cat_code
+        filters[CAT_CODE] = cat_code
     if subset_nm:
         filters[f'{SUBSET}.{subset_nm}'] = IS_SUBSET_MBR
     return filters
@@ -186,7 +186,7 @@ def create_test_api() -> str:
             ACTIVE: True,
             API_NM: TEST_API_NM,
             DESCR: TEST_DESCR,
-            cats.CAT_CODE: cats.A_KNOWN_CAT_CODE,
+            CAT_CODE: cats.A_KNOWN_CAT_CODE,
             DTYPE: TEST_DTYPE,
             STYPE: TEST_STYPE,
             COL_HDR_PATH: TEST_COL_HDR_PATH,
@@ -203,3 +203,48 @@ def create_test_api() -> str:
     if ret == API_EXISTS:
         raise Exception(f"An API with id (id={TEST_API_ID}) already exists!")
     return TEST_API_ID
+
+
+def asmbl_api_doc(  # noqa CFQ002
+        api_id: str,
+        name: str,
+        stype_str: str,
+        series_id: str,
+        cat_code: str,
+        domain_type: str,
+        col_hdr_path,
+        col_hdr_kind,
+        data_path,
+        data_kind,
+        url,
+        cols: dict,
+        params: dict,
+):
+    """
+    Assembles an API document for insertion.
+    This is radically incomplete at the moment: it works for FRED APIs,
+    But questionably for any others.
+    """
+    ret = {
+        ACTIVE: True,
+        API_ID: api_id,
+        API_NM: name,
+        # we'll have to decide on these values better:
+        SUBSET: {'KouKou': 1, 'SFA': 1, 'Africa': 0, 'Test': 1},
+        DESCR: '',
+        CAT_CODE: cat_code,
+        DTYPE: TIME_SERIES,
+        STYPE: stype_str,
+        COL_HDR_PATH: [col_hdr_path],
+        COL_HDR_KIND: col_hdr_kind,
+        DATA_PATH: [data_path],
+        DATA_KIND: data_kind,
+        URL: url,
+        COLS: cols,
+        PARAMS: params,
+    }
+    if domain_type:
+        # this hardcode to 0 sucks, but not sure what to do
+        # at the moment!
+        ret[COLS][0][DOMAIN_TYPE] = domain_type
+    return ret
