@@ -96,11 +96,11 @@ def fetch_APIs(
 def search_APIs(regex: str, subset_nm=None):
     """
     Searches APIs by regex.
-    We need to add:
+    We might need to add:
     subset_nm: If None (default), does not filter APIs by what API subsets.
                If a string, returns APIs only belonging to the subset.
     """
-    return dbc.search_collection(db_nm, API_COLLECT, 'name', regex)
+    return dbc.search_collection(db_nm, API_COLLECT, API_NM, regex)
 
 
 def fetch_API(api_id: str):

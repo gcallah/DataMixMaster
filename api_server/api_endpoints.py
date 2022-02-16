@@ -107,6 +107,7 @@ VALID_KEY = '/valid_key'
 ENDPOINTS = '/endpoints'
 APIS = '/APIs'
 APISUM = '/APIs/summary'
+APISEARCH = '/APIs/search'
 CATS = '/Categories'
 STYPES = '/STypes'
 FETCH_DATA = '/fetch_data'
@@ -116,7 +117,8 @@ PAY_PROV_WEBHOOK = '/pay_prov_webhook'
 CUSTOMER_PORTAL = '/create_customer_portal_session'
 DASHBOARD = '/dashboard'
 
-# The following is for our tests:
+# The following is for our tests... don't put an endpoint
+# in here if you don't mean to test it:
 VALID_ENDPOINTS = [SIGNUP, LOGIN, VALID_KEY, APIS, ENDPOINTS,
                    HELLO, FETCH_DATA, CATS]
 
@@ -362,6 +364,7 @@ class APIs(Resource):
         SUBSET: "If not None, get APIs belonging to just this subset.",
     })
     @api.response(HTTPStatus.OK, 'Success')
+    @api.response(HTTPStatus.NOT_FOUND, 'Not Found')
     def get(self):
         """
         Responds with information on all active APIs.
@@ -385,6 +388,27 @@ class APISummary(Resource):
         Responds with summary information on all APIs.
         """
         return apisum.get_and_prep_apis()
+
+
+SEARCH_FOR = 'search_for'
+
+
+@api.route(APISEARCH)
+class APISearch(Resource):
+    """
+    This endpoint summarizes all available external APIs.
+    """
+    @api.doc(params={
+        SEARCH_FOR: "Find APIs with this in their name.",
+    })
+    @api.response(HTTPStatus.OK, 'Success')
+    @api.response(HTTPStatus.NOT_FOUND, 'Not Found')
+    def get(self):
+        """
+        Responds with all APIs where the name contains the search string.
+        """
+        args = acmn.get_args(request)
+        return apis.search_APIs(args.get(SEARCH_FOR))
 
 
 @api.route(FETCH_DATA)
