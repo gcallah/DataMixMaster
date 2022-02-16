@@ -8,6 +8,7 @@ import data.cats as cats
 
 
 GARBAGE_API_ID = 'an api id we would never use'
+GARBAGE_API_NM = 'You dont have to be a prostitute, Jermaine!'
 
 
 @pytest.fixture(scope='function')
@@ -94,5 +95,13 @@ def test_fetch_APIs_by_subset_as_dict(api):
 
 
 def test_search_APIs(api):
+    """
+    See if we can search using regex. First look for whole string,
+    then a portion, then nonsense.
+    """
     api_list = apis.search_APIs(apis.TEST_API_NM)
     assert len(api_list) >= 1
+    api_list = apis.search_APIs(apis.TEST_API_NM[2:6])
+    assert len(api_list) >= 1
+    api_list = apis.search_APIs(GARBAGE_API_NM)
+    assert len(api_list) == 0
