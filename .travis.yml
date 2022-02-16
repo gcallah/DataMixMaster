@@ -19,6 +19,7 @@ env:
         - NUM_API_TEST_CALLS=20
         - USE_MONGO_APIS=1
         - MONGO_USER_NM=travis_user
+        - PA_STAGING_PROJ_DIR=APIMixMaster
 
 script:
     - echo "Running script section ..."
