@@ -190,14 +190,16 @@ def update_fld(db_nm, collect_nm, filters, fld_nm, fld_val):
                               upsert=False)
 
 
-def search_collection(db_nm, collect_nm, fld_nm, regex):
+def search_collection(db_nm, collect_nm, fld_nm, regex, active=False):
     """
     Searches a collection for occurences of regex in fld_nm.
     """
     match_list = []
-    print(f'In search_collection, {fld_nm=}, {regex=}')
     collect = get_collect(db_nm, collect_nm)
     for doc in collect.find({fld_nm: {"$regex": regex, "$options": 'i'}}):
-        print(f'In search_collection, {doc=}')
-        match_list.append(to_json(doc))
+        append = True
+        if active:
+            append = doc['active']
+        if append:
+            match_list.append(to_json(doc))
     return match_list

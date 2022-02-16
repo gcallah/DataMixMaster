@@ -100,7 +100,11 @@ def search_APIs(regex: str, subset_nm=None):
     subset_nm: If None (default), does not filter APIs by what API subsets.
                If a string, returns APIs only belonging to the subset.
     """
-    return dbc.search_collection(db_nm, API_COLLECT, API_NM, regex)
+    return dbc.search_collection(db_nm,
+                                 API_COLLECT,
+                                 API_NM,
+                                 regex,
+                                 active=True)
 
 
 def fetch_API(api_id: str):
