@@ -20,6 +20,8 @@ env:
         - USE_MONGO_APIS=1
         - MONGO_USER_NM=travis_user
         - PA_STAGING_PROJ_DIR=APIMixMaster
+        - PA_STAGING_DOMAIN=athenakoukou.pythonanywhere.com
+        - PA_STAGING_VENV=APIMM_staging
 
 script:
     - echo "Running script section ..."
