@@ -47,6 +47,20 @@ LOCAL = "1"
 client = None
 
 
+def to_json(doc):
+    """
+    Turn doc to json.
+    """
+    return json.loads(bsutil.dumps(doc))
+
+
+def get_collect(db_nm, collect_nm):
+    """
+    Just some syntactic sugar:
+    """
+    return client[db_nm][collect_nm]
+
+
 def get_db_variant(db_nm):
     """
     Test DB name is always TEST_PREFIX + DB
@@ -117,6 +131,9 @@ def del_one(db_nm, collect_nm, filters={}):
 
 
 def fetch_all(db_nm, collect_nm):
+    """
+    Returns all docs from a collection.
+    """
     all_docs = []
     for doc in client[db_nm][collect_nm].find():
         all_docs.append(json.loads(bsutil.dumps(doc)))
@@ -124,6 +141,9 @@ def fetch_all(db_nm, collect_nm):
 
 
 def select(db_nm, collect_nm, filters={}):
+    """
+    Select records from a collection matching filters.
+    """
     selected_docs = []
     for doc in client[db_nm][collect_nm].find(filters):
         selected_docs.append(json.loads(bsutil.dumps(doc)))
@@ -158,13 +178,26 @@ def insert_doc(db_nm, collect_nm, doc):
 
 
 def add_fld_to_all(db_nm, collect_nm, new_fld, value):
-    collect = client[db_nm][collect_nm]
+    collect = get_collect(db_nm, collect_nm)
     return collect.update_many({},
                                {'$set': {new_fld: value}},
                                upsert=False)
 
 
 def update_fld(db_nm, collect_nm, filters, fld_nm, fld_val):
-    collect = client[db_nm][collect_nm]
+    collect = get_collect(db_nm, collect_nm)
     return collect.update_one(filters, {'$set': {fld_nm: fld_val}},
                               upsert=False)
+
+
+def search_collection(db_nm, collect_nm, fld_nm, regex):
+    """
+    Searches a collection for occurences of regex in fld_nm.
+    """
+    match_list = []
+    print(f'In search_collection, {fld_nm=}, {regex=}')
+    collect = get_collect(db_nm, collect_nm)
+    for doc in collect.find({fld_nm: {"$regex": regex, "$options": 'i'}}):
+        print(f'In search_collection, {doc=}')
+        match_list.append(to_json(doc))
+    return match_list

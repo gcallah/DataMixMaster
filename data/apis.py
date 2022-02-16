@@ -93,6 +93,16 @@ def fetch_APIs(
         return dbc.fetch_all(db_nm, API_COLLECT)
 
 
+def search_APIs(regex: str, subset_nm=None):
+    """
+    Searches APIs by regex.
+    We need to add:
+    subset_nm: If None (default), does not filter APIs by what API subsets.
+               If a string, returns APIs only belonging to the subset.
+    """
+    return dbc.search_collection(db_nm, API_COLLECT, 'name', regex)
+
+
 def fetch_API(api_id: str):
     """
     Fetch one API by id.
@@ -160,8 +170,8 @@ def del_api(api_id: str):
 
 TEST_SUBSET = 'KouKou'
 TEST_API_ID = '1'
-TEST_API_NM = 'Personal Saving Rate [FRED]'
-TEST_DESCR = 'FRED Personal Saving Rate'
+TEST_API_NM = 'Personal Saving Rate'
+TEST_DESCR = 'Personal Saving Rate'
 TEST_DTYPE = 'time series'
 TEST_STYPE = '1M'
 TEST_COL_HDR_PATH = ['observations']
