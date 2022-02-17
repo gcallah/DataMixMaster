@@ -101,6 +101,7 @@ def search_APIs(regex: str):
                If a string, returns APIs only belonging to the subset.
     We're going to process the return of search_collection here:
         a little inefficient, but we get a much more efficient return.
+    We might look to improve this later.
     """
     matching_apis = dbc.search_collection(db_nm,
                                           API_COLLECT,
@@ -109,9 +110,14 @@ def search_APIs(regex: str):
                                           active=True)
     ret = []
     for api in matching_apis:
-        ret.append({dbc.DB_ID: api[dbc.DB_ID],
-                    API_ID: api[API_ID],
-                    API_NM: api[API_NM]})
+        ret.append(
+            {
+                dbc.DB_ID: api[dbc.DB_ID],
+                API_ID: api[API_ID],
+                API_NM: api[API_NM],
+                CAT_CODE: api[CAT_CODE]
+            }
+        )
     return ret
 
 
