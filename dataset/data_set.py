@@ -1264,7 +1264,6 @@ def _fwd_fill(series: pd.Series,
               stype,
               origin: str) -> pd.Series:
     # convert date index to period index:
-    print(f'In _fwd_fill, {stype=}')
     series = series.to_period(freq=str(stype))
     # because we need a period index to do this:
     series = series.resample(freq, origin=origin).ffill()
