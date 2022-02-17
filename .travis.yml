@@ -32,6 +32,7 @@ env:
         - PA_PROD_PROJ_DIR=APIMixMasterProd
         - PA_PROD_VENV=APIMM_prod
         - PA_USER=athenakoukou
+        - MOCK_REQ=True
 
 script:
     - echo "Running script section ..."
