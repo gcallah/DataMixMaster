@@ -93,18 +93,26 @@ def fetch_APIs(
         return dbc.fetch_all(db_nm, API_COLLECT)
 
 
-def search_APIs(regex: str, subset_nm=None):
+def search_APIs(regex: str):
     """
     Searches APIs by regex.
     We might need to add:
     subset_nm: If None (default), does not filter APIs by what API subsets.
                If a string, returns APIs only belonging to the subset.
+    We're going to process the return of search_collection here:
+        a little inefficient, but we get a much more efficient return.
     """
-    return dbc.search_collection(db_nm,
-                                 API_COLLECT,
-                                 API_NM,
-                                 regex,
-                                 active=True)
+    matching_apis = dbc.search_collection(db_nm,
+                                          API_COLLECT,
+                                          API_NM,
+                                          regex,
+                                          active=True)
+    ret = []
+    for api in matching_apis:
+        ret.append({dbc.DB_ID: api[dbc.DB_ID],
+                    API_ID: api[API_ID],
+                    API_NM: api[API_NM]})
+    return ret
 
 
 def fetch_API(api_id: str):

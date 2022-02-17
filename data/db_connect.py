@@ -17,6 +17,8 @@ passwd = os.environ.get("MONGO_PASSWD", '')
 cloud_mdb = "mongodb+srv"
 db_params = "retryWrites=true&w=majority"
 
+DB_ID = '_id'  # what our db uses as an ID
+
 API_DB = os.getenv("API_DB", "apiDB")
 
 TEST_PREFIX = 'test_'
