@@ -10,7 +10,7 @@ HEAD_BRANCH = 'staging'
 BASE_BRANCH = 'master'
 ORGANIZATION = 'AthenaKouKou'
 REPO_NAME = 'APIMixMaster'
-TOKEN = os.getenv('GITHUB_TOKEN')
+TOKEN = os.getenv('GITHUB_PR_GEN_TOKEN')
 REVIEWERS = ['gcallah', 'mthrndr']
 
 
