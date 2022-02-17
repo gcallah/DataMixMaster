@@ -23,6 +23,8 @@ env:
         - PA_STAGING_DOMAIN=athenakoukou.pythonanywhere.com
         - PA_STAGING_VENV=APIMM_staging
         - RFD_DOMAIN=react-flask-demo.koukoudata.com
+        - RFD_PROJ_DIR=ReactFlaskDemo
+        - RFD_VENV=rfd_venv
 
 script:
     - echo "Running script section ..."
