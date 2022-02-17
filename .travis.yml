@@ -25,6 +25,9 @@ env:
         - RFD_DOMAIN=react-flask-demo.koukoudata.com
         - RFD_PROJ_DIR=ReactFlaskDemo
         - RFD_VENV=rfd_venv
+        - AFRICA_DOMAIN=africa.koukoudata.com
+        - AFRICA_PROJ_DIR=AfricaDashboard
+        - AFRICA_VENV=Africa_venv
 
 script:
     - echo "Running script section ..."
