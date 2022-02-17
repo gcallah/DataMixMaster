@@ -89,7 +89,6 @@ def resample(dset: ds.DataSet,
     New DS
     """
     dset = _new_ds(dset)
-    print(f'{dset.stype=}')
     diff = tfmt.freq_diff(dset.get_time_unit(),
                           dset.get_time_freq(),
                           period[styp.UNIT_LOC],
