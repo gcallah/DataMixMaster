@@ -6,7 +6,9 @@ import sys
 import os
 
 import data.db_connect as dbc
-import data.apis as apis
+# import with `from` to shorten lines later.
+from data.db_connect import insert_doc
+from data.apis import RENAME, DROP, asmbl_api_doc, API_COLLECT
 import common.log as lg
 
 
@@ -45,51 +47,36 @@ def add_data_source(name: str, stype: str, series_id: str, cat_code: str,
     -------
 
     """
-    return dbc.insert_doc(db_nm, apis.API_COLLECT,
-                          _assemble_api_dict(f'{name} {FRED_CITE}', stype,
-                                             series_id, cat_code, domain_type))
-
-
-def _assemble_api_dict(
-        name: str,
-        stype: str,
-        series_id: str,
-        cat_code: str,
-        domain_type: str,
-):
-    ret = {
-        apis.ACTIVE: True,
-        apis.API_ID: FRED + series_id,
-        apis.API_NM: name,
-        apis.DESCR: '',
-        apis.CAT: cat_code,
-        apis.DTYPE: apis.TIME_SERIES,
-        apis.STYPE: stype,
-        apis.COL_HDR_PATH: [FRED_OBSERVATIONS],
-        apis.COL_HDR_KIND: FRED_COL_HDR_KIND,
-        apis.DATA_PATH: [FRED_OBSERVATIONS],
-        apis.DATA_KIND: FRED_DATA_KIND,
-        apis.URL: FRED_URL,
-        apis.COLS: {
-            FRED_DATA_COL: {
-                apis.RENAME: name,
-            },
-            REALTIME_START: {
-                apis.DROP: True,
-            },
-            REALTIME_END: {
-                apis.DROP: True,
-            }
-        },
-        apis.PARAMS: {
-            SERIES_ID: series_id,
-            API_KEY_FLD: FRED_API_KEY,
-            FILE_TYPE_FLD: FILE_TYPE,
-        }
+    fred_cols = {
+        FRED_DATA_COL: {RENAME: name},
+        REALTIME_START: {DROP: True},
+        REALTIME_END: {DROP: True}
     }
-    if domain_type:
-        ret[apis.COLS][FRED_DATA_COL][apis.DOMAIN_TYPE] = domain_type
-    return ret
+    fred_params = {
+        SERIES_ID: series_id,
+        API_KEY_FLD: FRED_API_KEY,
+        FILE_TYPE_FLD: FILE_TYPE
+    }
+    r = insert_doc(
+        db_nm,
+        API_COLLECT,
+        asmbl_api_doc(
+            series_id,
+            f'{name} {FRED_CITE}',
+            stype,
+            series_id,
+            cat_code,
+            domain_type,
+            FRED_OBSERVATIONS,
+            FRED_COL_HDR_KIND,
+            FRED_OBSERVATIONS,
+            FRED_DATA_KIND,
+            FRED_URL,
+            cols=fred_cols,
+            params=fred_params,
+        )
+    )
+    return r
 
 
 # CLI Fields

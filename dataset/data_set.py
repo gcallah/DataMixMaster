@@ -18,7 +18,7 @@ import numpy as np
 import typing
 import werkzeug.exceptions as wz
 
-import common.time_fmts as tfmt
+import dataset.time_fmts as tfmt
 import dataset.constants as dsc
 import dataset.discover_key as dkey
 import dataset.primary_key as pk
@@ -169,13 +169,13 @@ def _format(metadata: dict, df: pd.DataFrame) -> pd.DataFrame:
     return df
 
 
-def _type_index(dtype, stype, df, pk_fmt):
+def _type_index(dtype, stype_str, df, pk_fmt):
     """
     Type-casts DataFrame index.
     """
     if dtype == dsc.TIME_SERIES:
         df.index = pd.to_datetime(df.index, format=pk_fmt)
-        fmt = tfmt.get_date_fmt(stype)
+        fmt = tfmt.get_date_fmt(styp.SType(stype_str))
         df.index = df.index.strftime(fmt)
         df.index = pd.to_datetime(df.index)
     return df
@@ -380,6 +380,7 @@ class Col(object):
 class DataSeries(object):
     """
     Our wrapper around a pandas (for now) Series.
+    This is partially implemented and not much used yet.
     """
     def __init__(self, series: pd.Series):
         self.series = series
@@ -405,7 +406,7 @@ class DataSeries(object):
         if end:
             self.series = self.series[self.series.index <= end]
 
-    def interpolate(self, freq, dtype, stype, method=LINEAR):
+    def interpolate(self, stype_str, dtype, old_stype, method=LINEAR):
         """
         Transforms a series to the given frequency by applying the given
         interpolation method. For transforming from l2s.
@@ -413,20 +414,20 @@ class DataSeries(object):
         diff = 0
         if len(self.series) >= 2:
             diff = self.series.iloc[1] - self.series.iloc[0]
-        self._reindex(freq, dtype, stype)
-        self.floor(dtype, freq)
+        self._reindex(stype_str, dtype, old_stype)
+        self.floor(dtype, styp.SType(stype_str))
         self.series.iloc[0] = diff
         self.series.interpolate(method, inplace=True)
 
-    def _reindex(self, freq: str, dtype: str, stype: str):
+    def _reindex(self, stype_str: str, dtype: str, old_stype: styp.SType):
         """
         Reindexes a *series* to the new freq.
         """
         end = self.series.index[-1].to_pydatetime()
-        start = tfmt.beg_period(tfmt.get_unit(stype), tfmt.get_freq(stype),
+        start = tfmt.beg_period(old_stype.get_unit(), old_stype.get_freq(),
                                 self.series.index[0].to_pydatetime())
-        new_index = pd.date_range(start, end, freq=freq)
-        new_index.name = pk.get_common_pk_nm(dtype, stype)
+        new_index = pd.date_range(start, end, freq=stype_str)
+        new_index.name = pk.get_common_pk_nm(dtype, old_stype)
         self.series = self.series.reindex(
             new_index,
             method=REINDEX_METHOD,
@@ -436,7 +437,7 @@ class DataSeries(object):
     def is_unique(self):
         return self.series.is_unique
 
-    def floor(self, dtype, freq: str):
+    def floor(self, dtype, stype: styp.SType):
         """
         This changes a DataSeries's start date to the beginning
         of the new period. This might cause problems!
@@ -450,8 +451,9 @@ class DataSeries(object):
 
         # TODO: add tests
         """
-        if (dtype, tfmt.get_unit(freq)) in self._FLOOR_METHODS:
-            func = self._FLOOR_METHODS[(dtype, tfmt.get_unit(freq))]
+        unit = stype.get_unit()
+        if (dtype, unit) in self._FLOOR_METHODS:
+            func = self._FLOOR_METHODS[(dtype, unit)]
             func()
 
     def _floor_month(self):
@@ -477,35 +479,74 @@ class DataSet(object):
 
     Attributes
     ----------
-    name : str
+    name: str
         The name of the DataSet.
-    descr : str
+    descr: str
         A description of the DataSet.
-    tag : str
+    tag: str
         An identifying tag used to refer to a DataSet in an AQL statement
-    cols : List[Col]
+    cols: List[Col]
         A list of the DataSet's columns and metadata about the columns.
         The column's name is unique per DataSet.
-    data : pandas.DataFrame
+    data: pandas.DataFrame
         A Pandas Dataframe
-    dtype : str
+    dtype: str
         The datatype. Examples - "time series", "geographic", "age".
-    stype : str
-        The sub-type. Examples - "yearly", "postal code".
-    our_hdrs : dict
+    stype: stype.SType
+        The sub-type. Use stype.get_valid_stypes() to see what you can
+        construct this with.
+    our_hdrs: dict
         The API request headers (if the DataSet was made from an API response).
-    api_resp_hdrs : dict
+    api_resp_hdrs: dict
         The API response headers (if the DataSet was made from an API
         response).
-    order : str
+    order: str
         The intended sort order.
     """
+    @classmethod
+    def from_json(cls, ds_json: str):
+        """
+        Constructs a DataSet from a JSON string.
+
+        Parameters
+        ----------
+        ds_json : str
+            A JSON string.
+
+        Returns
+        -------
+        DataSet
+        """
+        ds_json = json.loads(ds_json)
+        dtype = ds_json[DTYPE]
+        stype = styp.SType(ds_json[STYPE])
+        df = pd.read_json(json.dumps(ds_json[DATA]), orient=DEF_JSON_ORIENT)
+        df.index = df.index.astype('string')
+        if dtype == dsc.TIME_SERIES:
+            df.index = pd.to_datetime(df.index)
+        # TODO: the index doesn't get a name from the json
+        # find and use the common primary key name for it
+        cols = [Col.from_json(col_json) for col_json in ds_json[COLS]]
+        for col in cols:
+            if col.type_:
+                if col.type_ == 'Int64':
+                    df[col.name] = df[col.name].astype('float64')
+                df[col.name] = df[col.name].astype(col.type_)
+        return cls(ds_json[NAME],
+                   ds_json[DESCR],
+                   dtype=dtype,
+                   stype=stype,
+                   cols=cols,
+                   df=df,
+                   orientation=ds_json.get(ORIENTATION),
+                   order=ds_json.get(ORDER))
+
     def __init__(self,
                  name: str,
                  descr: str,
                  tag: str = None,
                  dtype: str = None,
-                 stype: str = None,
+                 stype=None,
                  our_hdrs: dict = None,
                  api_resp_hdrs: dict = None,
                  cols: List[Col] = None,
@@ -517,7 +558,14 @@ class DataSet(object):
         self.tag = tag
         self.cols = cols
         self.dtype = dtype
-        self.stype = stype
+        if stype is None:
+            self.stype = None
+        elif isinstance(stype, str):
+            self.stype = styp.SType(stype)
+        elif isinstance(stype, styp.SType):
+            self.stype = stype
+        else:
+            raise ValueError(f'Invalid stype: {type(stype)}')
         self.our_hdrs = our_hdrs
         self.api_resp_hdrs = api_resp_hdrs
         self.orientation = orientation or DEF_ORIENTATION
@@ -592,43 +640,8 @@ class DataSet(object):
             return None
         return cols[0]
 
-    @classmethod
-    def from_json(cls, ds_json: str):
-        """
-        Constructs a DataSet from a JSON string.
-
-        Parameters
-        ----------
-        ds_json : str
-            A JSON string.
-
-        Returns
-        -------
-        DataSet
-        """
-        ds_json = json.loads(ds_json)
-        dtype = ds_json[DTYPE]
-        stype = ds_json[STYPE]
-        df = pd.read_json(json.dumps(ds_json[DATA]), orient=DEF_JSON_ORIENT)
-        df.index = df.index.astype('string')
-        if dtype == dsc.TIME_SERIES:
-            df.index = pd.to_datetime(df.index)
-        # TODO: the index doesn't get a name from the json
-        # find and use the common primary key name for it
-        cols = [Col.from_json(col_json) for col_json in ds_json[COLS]]
-        for col in cols:
-            if col.type_:
-                if col.type_ == 'Int64':
-                    df[col.name] = df[col.name].astype('float64')
-                df[col.name] = df[col.name].astype(col.type_)
-        return cls(ds_json[NAME],
-                   ds_json[DESCR],
-                   dtype=dtype,
-                   stype=stype,
-                   cols=cols,
-                   df=df,
-                   orientation=ds_json.get(ORIENTATION),
-                   order=ds_json.get(ORDER))
+    def get_index(self):
+        return self.data.index
 
     def to_json(self, sort=False) -> dict:
         """
@@ -637,6 +650,9 @@ class DataSet(object):
         dict
             The DataSet as a jsonifiable dict.
         """
+        stype_json = None
+        if self.stype is not None:
+            stype_json = self.stype.to_json()
         if sort:
             cols = self._cols_to_sorted_json()
             data = self._data_to_sorted_json(cols)
@@ -648,7 +664,7 @@ class DataSet(object):
             DESCR: self.descr,
             TAG: self.tag,
             DTYPE: self.dtype,
-            STYPE: self.stype,
+            STYPE: stype_json,
             OUR_HDRS: self.our_hdrs,
             API_RESP_HDRS: self.api_resp_hdrs,
             COLS: cols,
@@ -821,8 +837,8 @@ class DataSet(object):
         *** Currently works only for weekly datasets. ***
         """
         if tfmt.is_weekly(
-                tfmt.get_unit(self.stype),
-                tfmt.get_freq(self.stype)
+                self.stype.get_unit(),
+                self.stype.get_freq()
         ):
             dist = f'{tfmt.dow_diff(self.get_last_date(), origin)}D'
             self.shift_index(dist)
@@ -937,7 +953,7 @@ class DataSet(object):
 
     def longer_time_to_shorter(
             self,
-            freq: str,
+            stype_str: str,
             func: str = None,
             origin: str = None
     ):
@@ -949,18 +965,18 @@ class DataSet(object):
                 col_nm,
                 self.dtype,
                 func,
-                freq,
+                stype_str,
                 origin
             )
             for col_nm in self.data
         ], axis=PANDAS_COL_AXIS)
-        self.stype = freq
+        self.stype = styp.SType(stype_str)
 
     def _l2s_col(self,
                  col_nm: str,
                  dtype: str,
                  func: str,
-                 freq: str,
+                 stype_str: str,
                  origin: str) -> pd.Series:
         """
         Convert column from a longer to a shorter period column.
@@ -974,7 +990,7 @@ class DataSet(object):
         func: str
             the name of the func we wish to use to resample (if none is given
             we try to apply an appropriate default.)
-        freq: str
+        stype_str: str
             the desired frequency
         """
         col = self.get_col(col_nm)
@@ -983,10 +999,26 @@ class DataSet(object):
         series = copy.deepcopy(self.data[col_nm])
         # todo: use the func arg if given one
         func = _L2S_METHODS[col.domain_type]
-        return func(series, dtype, freq, self.stype, origin)
+        return func(series, dtype, stype_str, self.stype, origin)
+
+    def _prepare_origin(self, origin: str):
+        """
+        In order to resample, the origin should be a datetime.
+
+        Sometimes the client may pass a non-datetime origin, such as "Tuesday".
+        Here we translate those kinds of inputs to datetimes.
+        """
+        freq = self.stype.get_freq()
+        if tfmt.is_weekly(self.stype.get_unit(), freq) \
+                and origin.lower() in tfmt.DOW_TO_ISO_CODE:
+            fmt = tfmt.get_date_fmt(self.stype)
+            first_date = self.data.index[0].strftime(fmt)
+            origin = tfmt.day_of_week_origin(weekday=origin,
+                                             ref_date=first_date)
+        return origin
 
     def shorter_time_to_longer(self,
-                               freq: str,
+                               styp_str: str,
                                func: str = None,
                                origin: str = DEF_ORIGIN,
                                label: str = None,
@@ -999,12 +1031,13 @@ class DataSet(object):
         if closed is not None:
             assert closed in VALID_CLOSED
 
-        origin = _prepare_origin(self, freq, origin)
+        self.stype = styp.SType(styp_str)
+        origin = self._prepare_origin(origin)
         self.data = pd.concat([
             _s2l_col(
                 self.get_col(col_nm),
                 self.data[col_nm],
-                freq,
+                styp_str,
                 func,
                 origin,
                 label,
@@ -1012,17 +1045,21 @@ class DataSet(object):
             )
             for col_nm in self.data
         ], axis=PANDAS_COL_AXIS)
-        self.stype = freq
         self._floor()
 
-    def set_period(self, unit: str, freq: int):
-        self.stype = str(freq) + unit
+    def set_period(self, stype):
+        if isinstance(stype, str):
+            self.stype = styp.SType(stype)
+        elif isinstance(stype, styp.SType):
+            self.stype = stype
+        else:
+            raise ValueError(f'Invalid stype: {type(stype)}')
 
     def get_time_unit(self):
-        return self.stype[tfmt.UNIT_LOC]
+        return self.stype.get_unit()
 
     def get_time_freq(self):
-        return int(self.stype[tfmt.FREQ_LOC])
+        return self.stype.get_freq()
 
     def _floor_month(self):
         """
@@ -1152,12 +1189,12 @@ def _cols_from_api_call_deprecated(api: dict,
 
 def _linear(series: pd.Series,
             dtype: str,
-            freq: str,
-            stype: str,
+            stype_str: str,
+            old_stype: str,
             origin: str) -> pd.Series:
     # todo: use origin parameter
     dsers = DataSeries(series=series)
-    dsers.interpolate(freq=freq, dtype=dtype, stype=stype)
+    dsers.interpolate(stype_str=stype_str, dtype=dtype, old_stype=old_stype)
     return dsers.series
 
 
@@ -1177,23 +1214,20 @@ def _bck_fill(series: pd.Series,
     return series
 
 
-def _l2s_div_beg(dsers: DataSeries, freq: str, stype: str) -> pd.Series:
-    old_unit = tfmt.get_unit(stype)
-    old_freq = tfmt.get_freq(stype)
-    new_unit = tfmt.get_unit(freq)
-    new_freq = tfmt.get_freq(freq)
+def _l2s_div_beg(dsers: DataSeries, styp_str: str,
+                 old_stype: styp.SType) -> pd.Series:
+    new_stype = styp.SType(styp_str)
     pcf = tfmt.period_conv_factor(
-        old_unit=old_unit,
-        old_freq=old_freq,
-        new_unit=new_unit,
-        new_freq=new_freq
+        old_unit=old_stype.get_unit(),
+        old_freq=old_stype.get_freq(),
+        new_unit=new_stype.get_unit(),
+        new_freq=new_stype.get_freq()
     )
-    beg = tfmt.beg_period(tfmt.get_unit(stype), tfmt.get_freq(stype))
+    beg = tfmt.beg_period(old_stype.get_unit(), old_stype.get_freq())
     return dsers.series[dsers.series.index < str(beg)] * pcf
 
 
-def _l2s_div_current(dsers: DataSeries, freq: str,
-                     stype: str) -> pd.Series:
+def _l2s_div_current(dsers: DataSeries, freq: str, stype) -> pd.Series:
     """
     ** DEVELOPMENT IN PROGRESS **
 
@@ -1205,10 +1239,11 @@ def _l2s_div_current(dsers: DataSeries, freq: str,
     value into 12 equal portions. Rather, we should divide them into seven
     equal parts ending in July.
     """
-    old_unit = tfmt.get_unit(stype)
-    old_freq = tfmt.get_freq(stype)
-    new_unit = tfmt.get_unit(freq)
-    new_freq = tfmt.get_freq(freq)
+    old_unit = stype.get_unit()
+    old_freq = stype.get_freq()
+    # this relying on specific indices must disappear soon!
+    new_unit = freq[styp.UNIT_LOC]
+    new_freq = int(freq[styp.FREQ_LOC])
     pcf = tfmt.period_conv_factor(
         old_unit=old_unit,
         old_freq=old_freq,
@@ -1226,10 +1261,10 @@ def _l2s_div_current(dsers: DataSeries, freq: str,
 def _fwd_fill(series: pd.Series,
               dtype: str,
               freq: str,
-              stype: str,
+              stype,
               origin: str) -> pd.Series:
-    # convert date index to period index in pandas:
-    series = series.to_period(freq=stype)
+    # convert date index to period index:
+    series = series.to_period(freq=str(stype))
     # because we need a period index to do this:
     series = series.resample(freq, origin=origin).ffill()
     # convert period index back to date index in pandas:
@@ -1240,10 +1275,10 @@ def _fwd_fill(series: pd.Series,
 def _l2s_div(series: pd.Series,
              dtype: str,
              freq: str,
-             stype: str,
+             stype,
              origin: str) -> pd.Series:
     """
-    Evenly divide's the longer period's value into the smaller periods.
+    Evenly divides the longer period's values into the smaller period's.
     """
     series = _fwd_fill(
         series,
@@ -1595,10 +1630,16 @@ TEST_DS_1W_FRI = DataSet(name="test ds fri weekly",
 
 
 def get_test_dsers(dsers: DataSeries):
+    """
+    Does a deepcopy so one test doesn't f*(& up another one.
+    """
     return copy.deepcopy(dsers)
 
 
 def get_test_dset(dset: DataSet):
+    """
+    Does a deepcopy so one test doesn't f*(& up another one.
+    """
     return copy.deepcopy(dset)
 
 
@@ -1619,29 +1660,13 @@ def from_csv_file(file_path: typing.Union[str, pathlib.Path]) -> DataSet:
 
 
 def _infer_stype(df):
-    stype = pd.infer_freq(df.index)
+    stype_str = pd.infer_freq(df.index)
     # If the inferred frequency is '1X' where X is the frequency unit,
     # pandas omits the '1' and returns just 'X'. We add the '1' back
     # in this case.
-    if not stype[0].isdigit():
-        stype = '1' + stype
-    return stype
-
-
-def _prepare_origin(ds: DataSet, freq: str, origin: str):
-    """
-    In order to resample, the origin should be a datetime.
-
-    Sometimes the client may pass a non-datetime origin, such as "Tuesday".
-    Here we translate those kinds of inputs to datetimes.
-    """
-    if tfmt.is_weekly(tfmt.get_unit(freq), tfmt.get_freq(freq)) \
-            and origin.lower() in tfmt.DOW_TO_ISO_CODE:
-        fmt = tfmt.get_date_fmt(freq)
-        first_date = ds.data.index[0].strftime(fmt)
-        origin = tfmt.day_of_week_origin(weekday=origin,
-                                         ref_date=first_date)
-    return origin
+    if not stype_str[0].isdigit():
+        stype_str = '1' + stype_str
+    return stype_str
 
 
 def join_rows(dss: List[DataSet], tags: List[str]) -> List[DataSet]:

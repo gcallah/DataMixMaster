@@ -1,7 +1,0 @@
-<div class="row" ><div class="column" ><p><a class="section" href="covid_unemp/index.html" >Covid Unemployment Data by State</a>
-</p>
-</div>
-<div class="column" ><p><a class="section" href="hmda/index.html" >HMDA by State, Sex, and Race</a>
-</p>
-</div>
-</div>

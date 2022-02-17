@@ -17,6 +17,8 @@ passwd = os.environ.get("MONGO_PASSWD", '')
 cloud_mdb = "mongodb+srv"
 db_params = "retryWrites=true&w=majority"
 
+DB_ID = '_id'  # what our db uses as an ID
+
 API_DB = os.getenv("API_DB", "apiDB")
 
 TEST_PREFIX = 'test_'
@@ -45,6 +47,20 @@ LOCAL = "1"
 # For now, client is a global singleton.
 # Maybe one day we will need a... client per thread? I dunno.
 client = None
+
+
+def to_json(doc):
+    """
+    Turn doc to json.
+    """
+    return json.loads(bsutil.dumps(doc))
+
+
+def get_collect(db_nm, collect_nm):
+    """
+    Just some syntactic sugar:
+    """
+    return client[db_nm][collect_nm]
 
 
 def get_db_variant(db_nm):
@@ -117,6 +133,9 @@ def del_one(db_nm, collect_nm, filters={}):
 
 
 def fetch_all(db_nm, collect_nm):
+    """
+    Returns all docs from a collection.
+    """
     all_docs = []
     for doc in client[db_nm][collect_nm].find():
         all_docs.append(json.loads(bsutil.dumps(doc)))
@@ -124,6 +143,9 @@ def fetch_all(db_nm, collect_nm):
 
 
 def select(db_nm, collect_nm, filters={}):
+    """
+    Select records from a collection matching filters.
+    """
     selected_docs = []
     for doc in client[db_nm][collect_nm].find(filters):
         selected_docs.append(json.loads(bsutil.dumps(doc)))
@@ -154,17 +176,32 @@ def rename(db_nm: str, collect_nm: str, nm_map: dict):
 
 
 def insert_doc(db_nm, collect_nm, doc):
-    client[db_nm][collect_nm].insert_one(doc)
+    return client[db_nm][collect_nm].insert_one(doc)
 
 
 def add_fld_to_all(db_nm, collect_nm, new_fld, value):
-    collect = client[db_nm][collect_nm]
+    collect = get_collect(db_nm, collect_nm)
     return collect.update_many({},
                                {'$set': {new_fld: value}},
                                upsert=False)
 
 
 def update_fld(db_nm, collect_nm, filters, fld_nm, fld_val):
-    collect = client[db_nm][collect_nm]
+    collect = get_collect(db_nm, collect_nm)
     return collect.update_one(filters, {'$set': {fld_nm: fld_val}},
                               upsert=False)
+
+
+def search_collection(db_nm, collect_nm, fld_nm, regex, active=False):
+    """
+    Searches a collection for occurences of regex in fld_nm.
+    """
+    match_list = []
+    collect = get_collect(db_nm, collect_nm)
+    for doc in collect.find({fld_nm: {"$regex": regex, "$options": 'i'}}):
+        append = True
+        if active:
+            append = doc['active']
+        if append:
+            match_list.append(to_json(doc))
+    return match_list

@@ -8,6 +8,7 @@ import data.cats as cats
 
 
 GARBAGE_API_ID = 'an api id we would never use'
+GARBAGE_API_NM = 'You dont have to be a prostitute, Jermaine!'
 
 
 @pytest.fixture(scope='function')
@@ -65,9 +66,9 @@ def test_fetch_APIs_by_cat(api):
     api_list = apis.fetch_APIs(cat_code=cats.A_KNOWN_CAT_CODE)
     assert(isinstance(api_list, list))
     assert len(api_list) > 0
-    for api in api_list:
+    for doc in api_list:
         # every api fetched should be of this cat:
-        assert(api[cats.CAT_CODE] == cats.A_KNOWN_CAT_CODE)
+        assert(doc[cats.CAT_CODE] == cats.A_KNOWN_CAT_CODE)
 
 
 def test_fetch_APIs_by_subset(api):
@@ -79,9 +80,9 @@ def test_fetch_APIs_by_subset(api):
     api_list = apis.fetch_APIs(subset_nm=apis.TEST_SUBSET)
     assert(isinstance(api_list, list))
     assert len(api_list) > 0
-    for api in api_list:
+    for doc in api_list:
         # every api fetched should be of this cat:
-        assert(api[apis.SUBSET][apis.TEST_SUBSET] == 1)
+        assert(doc[apis.SUBSET][apis.TEST_SUBSET] == 1)
 
 
 def test_fetch_APIs_by_subset_as_dict(api):
@@ -91,3 +92,16 @@ def test_fetch_APIs_by_subset_as_dict(api):
     api_dict = apis.fetch_APIs_as_dict(subset_nm=apis.TEST_SUBSET)
     assert(isinstance(api_dict, dict))
     assert len(api_dict) > 0
+
+
+def test_search_APIs(api):
+    """
+    See if we can search using regex. First look for whole string,
+    then a portion, then nonsense.
+    """
+    api_list = apis.search_APIs(apis.TEST_API_NM)
+    assert len(api_list) >= 1
+    api_list = apis.search_APIs(apis.TEST_API_NM[2:6])
+    assert len(api_list) >= 1
+    api_list = apis.search_APIs(GARBAGE_API_NM)
+    assert len(api_list) == 0

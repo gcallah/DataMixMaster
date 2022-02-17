@@ -9,7 +9,7 @@ from random import choice
 
 import pytest
 
-import common.time_fmts as tfmt
+import dataset.time_fmts as tfmt
 
 TEST_RUNS = 20
 BIG_ENOUGH = 2
@@ -29,17 +29,7 @@ def test_two_dig_yr_to_4():
     assert tfmt.two_dig_yr_to_4('01') == '2001'
 
 
-def test_get_unit():
-    assert tfmt.get_unit('7D') == 'D'
-    assert tfmt.get_unit('3M') == 'M'
-
-
-def test_get_freq():
-    assert tfmt.get_freq('7D') == 7
-    assert tfmt.get_freq('3M') == 3
-
-
-@mock.patch('common.time_fmts.now')
+@mock.patch('dataset.time_fmts.now')
 def test_beg_current_period(mock_now):
     """
     Test that we can get the beginning of the current period.
@@ -59,7 +49,7 @@ def test_period_conv_factor():
     assert year_to_day * day_to_year == 1
 
 
-@mock.patch('common.time_fmts.now')
+@mock.patch('dataset.time_fmts.now')
 def test_pcnt_through_period(mock_now):
     today = dt.date.today()
     mock_now.return_value = dt.datetime(today.year, 6, 1)
@@ -103,34 +93,6 @@ def test_freq_diff_eq():
     """
     assert tfmt.freq_diff(tfmt.WEEK, 1, tfmt.DAY, 7) == 0
     assert tfmt.freq_diff(tfmt.MONTH, 3, tfmt.QUARTER, 1) == 0
-
-
-def test_good_date_code():
-    for valid_char in tfmt.VALID_PERIODS:
-        good_code = ''
-        for i in range(tfmt.UNIT_LOC + BIG_ENOUGH):
-            if i == tfmt.UNIT_LOC:
-                next_char = valid_char
-            else:
-                next_char = choice(RAND_CHARS)
-            good_code += next_char
-        fmt = tfmt.get_date_fmt(good_code)
-        assert isinstance(fmt, str)
-        # Python format strings must start with %
-        assert fmt[0] == '%'
-
-
-def test_bad_date_code():
-    for i in range(TEST_RUNS):
-        bad_code = ''
-        for rand_char in RAND_CHARS:
-            while len(bad_code) < tfmt.UNIT_LOC + BIG_ENOUGH:
-                next_char = choice(RAND_CHARS)
-                if next_char in tfmt.VALID_PERIODS:
-                    continue
-                bad_code += next_char
-            print(f"{bad_code=}")
-            assert tfmt.get_date_fmt(bad_code) is None
 
 
 def test_day_of_week_origin():

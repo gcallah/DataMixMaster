@@ -17,7 +17,7 @@ API_COLLECT = 'APIs'
 # API fields
 API_ID = 'API_ID'
 API_NM = 'name'
-CAT = 'cat'
+CAT_CODE = cats.CAT_CODE
 DTYPE = 'dtype'
 STYPE = 'stype'
 ACTIVE = 'active'
@@ -64,7 +64,7 @@ def _get_filters(
     if active_only:
         filters[ACTIVE] = active_only
     if cat_code:
-        filters[cats.CAT_CODE] = cat_code
+        filters[CAT_CODE] = cat_code
     if subset_nm:
         filters[f'{SUBSET}.{subset_nm}'] = IS_SUBSET_MBR
     return filters
@@ -91,6 +91,34 @@ def fetch_APIs(
         return dbc.select(db_nm, API_COLLECT, filters=filters)
     else:
         return dbc.fetch_all(db_nm, API_COLLECT)
+
+
+def search_APIs(regex: str):
+    """
+    Searches APIs by regex.
+    We might need to add:
+    subset_nm: If None (default), does not filter APIs by what API subsets.
+               If a string, returns APIs only belonging to the subset.
+    We're going to process the return of search_collection here:
+        a little inefficient, but we get a much more efficient return.
+    We might look to improve this later.
+    """
+    matching_apis = dbc.search_collection(db_nm,
+                                          API_COLLECT,
+                                          API_NM,
+                                          regex,
+                                          active=True)
+    ret = []
+    for api in matching_apis:
+        ret.append(
+            {
+                dbc.DB_ID: api[dbc.DB_ID],
+                API_ID: api[API_ID],
+                API_NM: api[API_NM],
+                CAT_CODE: api[CAT_CODE]
+            }
+        )
+    return ret
 
 
 def fetch_API(api_id: str):
@@ -160,8 +188,8 @@ def del_api(api_id: str):
 
 TEST_SUBSET = 'KouKou'
 TEST_API_ID = '1'
-TEST_API_NM = 'Personal Saving Rate [FRED]'
-TEST_DESCR = 'FRED Personal Saving Rate'
+TEST_API_NM = 'Personal Saving Rate'
+TEST_DESCR = 'Personal Saving Rate'
 TEST_DTYPE = 'time series'
 TEST_STYPE = '1M'
 TEST_COL_HDR_PATH = ['observations']
@@ -186,7 +214,7 @@ def create_test_api() -> str:
             ACTIVE: True,
             API_NM: TEST_API_NM,
             DESCR: TEST_DESCR,
-            cats.CAT_CODE: cats.A_KNOWN_CAT_CODE,
+            CAT_CODE: cats.A_KNOWN_CAT_CODE,
             DTYPE: TEST_DTYPE,
             STYPE: TEST_STYPE,
             COL_HDR_PATH: TEST_COL_HDR_PATH,
@@ -203,3 +231,48 @@ def create_test_api() -> str:
     if ret == API_EXISTS:
         raise Exception(f"An API with id (id={TEST_API_ID}) already exists!")
     return TEST_API_ID
+
+
+def asmbl_api_doc(  # noqa CFQ002
+        api_id: str,
+        name: str,
+        stype_str: str,
+        series_id: str,
+        cat_code: str,
+        domain_type: str,
+        col_hdr_path,
+        col_hdr_kind,
+        data_path,
+        data_kind,
+        url,
+        cols: dict,
+        params: dict,
+):
+    """
+    Assembles an API document for insertion.
+    This is radically incomplete at the moment: it works for FRED APIs,
+    But questionably for any others.
+    """
+    ret = {
+        ACTIVE: True,
+        API_ID: api_id,
+        API_NM: name,
+        # we'll have to decide on these values better:
+        SUBSET: {'KouKou': 1, 'SFA': 1, 'Africa': 0, 'Test': 1},
+        DESCR: '',
+        CAT_CODE: cat_code,
+        DTYPE: TIME_SERIES,
+        STYPE: stype_str,
+        COL_HDR_PATH: [col_hdr_path],
+        COL_HDR_KIND: col_hdr_kind,
+        DATA_PATH: [data_path],
+        DATA_KIND: data_kind,
+        URL: url,
+        COLS: cols,
+        PARAMS: params,
+    }
+    if domain_type:
+        # this hardcode to 0 sucks, but not sure what to do
+        # at the moment!
+        ret[COLS][0][DOMAIN_TYPE] = domain_type
+    return ret

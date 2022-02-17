@@ -5,7 +5,7 @@ Functions to deal with the primary key of a dataset.
 import pandas as pd
 
 import dataset.constants as dsc
-import common.time_fmts as tfmt
+import dataset.time_fmts as tfmt
 
 #  a dict mapping (dtype, stype) to the standard API primary key name
 #   for that dtype and stype
@@ -24,7 +24,7 @@ _TYPE_TO_PRIMARY_KEY = {
 
 def get_common_pk_nm(dtype: str, stype: str) -> str:
     """
-    Returns the common primary key name for a DataSet of the given type.
+    Returns the common primary key name for a data set of the given type.
 
     Parameters
     ----------
@@ -37,14 +37,9 @@ def get_common_pk_nm(dtype: str, stype: str) -> str:
     -------
     str
         The common name of the DataSet's primary key.
+        We don't handle anything other than time series for now!
     """
-    if dtype in (dsc.TIME_SERIES, dsc.AGE):
-        return _TYPE_TO_PRIMARY_KEY[(dtype, stype[1:])]
-        # the following doesn't work but why?
-        # return tfmt.get_date_fmt(stype)
-    else:
-        # should make this a call also
-        return _TYPE_TO_PRIMARY_KEY[(dtype, stype)]
+    return dsc.DATE
 
 
 def pk_by_col_nm(col_nm: str, df: pd.DataFrame):

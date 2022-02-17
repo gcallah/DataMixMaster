@@ -19,6 +19,15 @@ env:
         - NUM_API_TEST_CALLS=20
         - USE_MONGO_APIS=1
         - MONGO_USER_NM=travis_user
+        - PA_STAGING_PROJ_DIR=APIMixMaster
+        - PA_STAGING_DOMAIN=athenakoukou.pythonanywhere.com
+        - PA_STAGING_VENV=APIMM_staging
+        - RFD_DOMAIN=react-flask-demo.koukoudata.com
+        - RFD_PROJ_DIR=ReactFlaskDemo
+        - RFD_VENV=rfd_venv
+        - AFRICA_DOMAIN=africa.koukoudata.com
+        - AFRICA_PROJ_DIR=AfricaDashboard
+        - AFRICA_VENV=Africa_venv
 
 script:
     - echo "Running script section ..."
