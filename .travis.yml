@@ -28,6 +28,13 @@ env:
         - AFRICA_DOMAIN=africa.koukoudata.com
         - AFRICA_PROJ_DIR=AfricaDashboard
         - AFRICA_VENV=Africa_venv
+        - PA_PROD_DOMAIN=api.koukoudata.com
+        - PA_PROD_PROJ_DIR=APIMixMasterProd
+        - PA_PROD_VENV=APIMM_prod
+        - PA_USER=athenakoukou
+        - MOCK_REQ=True
+        - SFA_PROJ_DIR=APIMixMaster
+        - SFA_PA_VENV=APIMM_venv
 
 script:
     - echo "Running script section ..."
