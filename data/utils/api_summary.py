@@ -5,7 +5,6 @@ APIs in our database. Writes to stdout.
 import typing as t
 
 import data.apis as apis
-import data.cats as cats
 
 sep = "\t"  # might want other seps down the road!
 ROW_END = '\n'
@@ -18,7 +17,7 @@ SFA_SS = 'SFA'
 CSV_FLDS = {
     apis.API_ID: lambda api: api[apis.API_ID],
     apis.API_NM: lambda api: api[apis.API_NM],
-    cats.CAT_CODE: lambda api: api[cats.CAT_CODE],
+    apis.CAT_CODE: lambda api: api[apis.CAT_CODE],
     KOUKOU_SS: lambda api: str(api[KOUKOU_SS]),
     AFRICA_SS: lambda api: str(api[AFRICA_SS]),
     SFA_SS: lambda api: str(api[SFA_SS]),
@@ -41,7 +40,7 @@ def _convert_api(api: dict) -> str:
     )
 
 
-def _produce_csv(api_list: list):
+def produce_csv(api_list: list):
     """
     Converts the APIs in the DB to a CSV-formatted string.
     """
@@ -54,7 +53,8 @@ def _produce_csv(api_list: list):
 API_FLDS = {
     apis.API_ID: lambda api: api[apis.API_ID],
     apis.API_NM: lambda api: api[apis.API_NM],
-    cats.CAT_CODE: lambda api: api[cats.CAT_CODE],
+    apis.CAT_CODE: lambda api: api[apis.CAT_CODE],
+    apis.STYPE: lambda api: api[apis.STYPE],
     KOUKOU_SS: lambda api: api[apis.SUBSET][KOUKOU_SS],
     AFRICA_SS: lambda api: api[apis.SUBSET][AFRICA_SS],
     SFA_SS: lambda api: api[apis.SUBSET][SFA_SS],
@@ -75,7 +75,7 @@ def _get_apis():
     return apis.fetch_APIs()
 
 
-def get_and_prep_apis():
+def get_summary():
     """
     Here we have a different entry point than main(), where
     this can be used as a module to fetch formatted, simplified
@@ -88,7 +88,7 @@ def main():
     """
     Writes a CSV-formatted summary of our APIs to stdout.
     """
-    print(_produce_csv(get_and_prep_apis()))
+    print(produce_csv(get_summary()))
     return 0
 
 

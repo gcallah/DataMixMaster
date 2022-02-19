@@ -5,12 +5,14 @@ import typing as t
 
 import data.db_connect as dbc
 import data.cats as cats
+import dataset.stype as styp
 
 import common.log as lg
 
 SUCCESS = 0
 API_EXISTS = -1
 API_DOESNT_EXIST = -2
+INVALID_STYPE = -3
 
 API_COLLECT = 'APIs'
 
@@ -149,8 +151,11 @@ def create_api(api_id: str, **kwargs):
     If an API already has the given code, return API_EXISTS.
     Otherwise, return SUCCESS
     """
+    print(f'{kwargs=}')
     if API_exists(api_id):
         return API_EXISTS
+    elif not styp.is_valid_stype(kwargs[STYPE]):
+        return INVALID_STYPE
     else:
         doc = {API_ID: api_id}
         doc.update(kwargs)
@@ -179,6 +184,7 @@ def asmbl_api_doc(  # noqa CFQ002
     This is radically incomplete at the moment: it works for FRED APIs,
     But questionably for any others.
     """
+
     ret = {
         ACTIVE: True,
         API_NM: name,
@@ -247,6 +253,22 @@ TEST_PARAMS = {
     "file_type": "json"
 }
 
+TEST_API_FLDS = {
+    ACTIVE: True,
+    API_NM: TEST_API_NM,
+    DESCR: TEST_DESCR,
+    CAT_CODE: cats.A_KNOWN_CAT_CODE,
+    DTYPE: TEST_DTYPE,
+    STYPE: TEST_STYPE,
+    COL_HDR_PATH: TEST_COL_HDR_PATH,
+    COL_HDR_KIND: TEST_COL_HDR_KIND,
+    DATA_PATH: TEST_DATA_PATH,
+    DATA_KIND: TEST_DATA_KIND,
+    URL: TEST_URL,
+    PARAMS: TEST_PARAMS,
+    SUBSET: {TEST_SUBSET: IS_SUBSET_MBR},
+}
+
 
 def create_test_api() -> str:
     """
@@ -254,21 +276,7 @@ def create_test_api() -> str:
     """
     ret = create_api(
         TEST_API_ID,
-        **{
-            ACTIVE: True,
-            API_NM: TEST_API_NM,
-            DESCR: TEST_DESCR,
-            CAT_CODE: cats.A_KNOWN_CAT_CODE,
-            DTYPE: TEST_DTYPE,
-            STYPE: TEST_STYPE,
-            COL_HDR_PATH: TEST_COL_HDR_PATH,
-            COL_HDR_KIND: TEST_COL_HDR_KIND,
-            DATA_PATH: TEST_DATA_PATH,
-            DATA_KIND: TEST_DATA_KIND,
-            URL: TEST_URL,
-            PARAMS: TEST_PARAMS,
-            SUBSET: {TEST_SUBSET: IS_SUBSET_MBR},
-        }
+        **TEST_API_FLDS
     )
     # If we try to insert an API that already exists while testing,
     # that is definitly an error that should break the test.

@@ -31,9 +31,9 @@ def test_API_exists(api):
 
 def test_del_api():
     """
-    Test whether we may delete an API.
+    Test whether we can delete an API.
     """
-    apis.create_api(apis.TEST_API_ID)
+    apis.create_api(apis.TEST_API_ID, **apis.TEST_API_FLDS)
     assert apis.API_exists(apis.TEST_API_ID)
     apis.del_api(apis.TEST_API_ID)
     assert not apis.API_exists(apis.TEST_API_ID)

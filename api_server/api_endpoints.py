@@ -387,7 +387,7 @@ class APISummary(Resource):
         """
         Responds with summary information on all APIs.
         """
-        return apisum.get_and_prep_apis()
+        return apisum.get_summary()
 
 
 SEARCH_FOR = 'search_for'
