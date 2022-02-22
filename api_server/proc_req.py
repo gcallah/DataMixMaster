@@ -35,30 +35,11 @@ NO_FILTER = 'no_filter'
 FAILED_API_CALL_EX_CODE = 500
 
 
-def main():
-    try:
-        lg.log_debug("In sub-process; fetching data set.")
-        dset = _fetch_ds()
-    except aql.FailedAPICallException as ex:
-        http_code = FAILED_API_CALL_EX_CODE
-        payload = ex.message
-    except ExceptionWithCodeAndMsg as ex:
-        http_code = ex.http_code
-        payload = ex.message
-    except wz.HTTPException as ex:
-        http_code = ex.code
-        payload = ex.description
-    else:
-        http_code = OK
-        payload = json.dumps(dset.to_json())
-    print_response(http_code, payload)
-
-
 def print_response(http_code, payload):
     print(f'{http_code}{SUB_PROC_RESP_SEP}{payload}')
 
 
-def _fetch_ds() -> ds.DataSet:
+def fetch_ds() -> ds.DataSet:
     props = prms.create_props('props',
                               contents=prms.dict2params(os.environ))
     api_ids = prms.get_prop(prms.API_IDS)
@@ -150,6 +131,27 @@ def _add_post_join(
             aql_dct[POST_JOIN][SORT] = sort
     if not aql_dct[POST_JOIN]:
         aql_dct.pop(POST_JOIN)
+
+
+def main():
+    try:
+        lg.log_debug("In sub-process; fetching data set.")
+        dset = fetch_ds()
+    except aql.FailedAPICallException as ex:
+        http_code = FAILED_API_CALL_EX_CODE
+        payload = ex.message
+    except ExceptionWithCodeAndMsg as ex:
+        http_code = ex.http_code
+        payload = ex.message
+    except wz.HTTPException as ex:
+        http_code = ex.code
+        payload = ex.description
+    else:
+        http_code = OK
+        lg.log_debug('about to json dset in proc_req')
+        payload = json.dumps(dset.to_json())
+        lg.log_debug('through json dset in proc_req')
+    print_response(http_code, payload)
 
 
 if __name__ == "__main__":

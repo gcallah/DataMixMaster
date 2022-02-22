@@ -23,7 +23,7 @@ def to_json(dset: ds.DataSet, **kwargs):
 
 
 def to_sorted_json(dset: ds.DataSet, **kwargs):
-    return dset.to_sorted_json()
+    return dset.to_json(sort=True)
 
 
 def to_csv(dset: ds.DataSet, **kwargs):

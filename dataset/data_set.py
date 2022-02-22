@@ -18,6 +18,9 @@ import numpy as np
 import typing
 import werkzeug.exceptions as wz
 
+import common.log as lg
+
+import datasource.domain as dom
 import dataset.time_fmts as tfmt
 import dataset.constants as dsc
 import dataset.discover_key as dkey
@@ -53,16 +56,11 @@ COL_TYPE = 'type'
 # API Fields
 API_COLS = 'cols'
 API_RENAME = 'rename'
-COL_DOMAIN_TYPES = 'col_domain_types'
+COL_DOMAIN = 'col_domain'
 DROP = 'drop'
 
-# domain types
-TOTAL = 'total'
-CUMULATIVE = 'cumulative'
-PCNT_CHANGE = 'percent change'
-
 # Col fields
-DOMAIN_TYPE = 'domain_type'
+DOMAIN = 'domain'
 FOOTNOTES = 'footnotes'
 SOURCE = 'source'
 LINK = 'link'
@@ -320,19 +318,25 @@ class Col(object):
     name: str
         The column's name.
     type_: str
-        The column's computer type. (e.g. 'float64', 'int64', 'obj', etc.)
-    domain_type: str
-        The column's domain type. (e.g. 'total', 'percent', 'dollar', etc.)
+        The column's data type. (e.g. 'float64', 'int64', 'obj', etc.)
+    domain: str
+        The column's domain, which is how is is dealt with when merging
+        different time series.
     footnotes: dict
     """
     def __init__(self,
                  name: str,
                  type_: str = None,
-                 domain_type: str = None,
+                 domain=dom.DEFAULT,
                  footnotes: dict = None):
         self.name = name
         self.type_ = type_
-        self.domain_type = domain_type
+        if isinstance(domain, str):
+            self.domain = dom.Domain(domain)
+        elif domain is None:
+            self.domain = dom.Domain(dom.DEFAULT)
+        else:
+            self.domain = domain
         self.footnotes = footnotes if footnotes else dict()
 
     def __str__(self):
@@ -344,35 +348,37 @@ class Col(object):
     def __eq__(self, other):
         return all([self.name == other.name,
                     self.type_ == other.type_,
-                    self.domain_type == other.domain_type,
+                    self.domain == other.domain,
                     self.footnotes == other.footnotes])
 
     def __hash__(self):
         return hash(
             (self.name,
              self.type_ or "",
-             self.domain_type or "",
+             self.domain or "",
              str(self.footnotes) or "")
         )
 
     def to_json(self) -> dict:
+        jdomain = self.domain.to_json()
+        lg.log_debug(f'in col to_json {jdomain=}')
         return {NAME: self.name,
                 COL_TYPE: self.type_,
-                DOMAIN_TYPE: self.domain_type,
+                DOMAIN: jdomain,
                 FOOTNOTES: self.footnotes}
 
     @classmethod
     def from_json(cls, json_dict):
         return cls(name=json_dict.get(NAME),
                    type_=json_dict.get(COL_TYPE),
-                   domain_type=json_dict.get(DOMAIN_TYPE),
+                   domain=json_dict.get(DOMAIN),
                    footnotes=json_dict.get(FOOTNOTES))
 
     def copy(self):
         return Col(
             name=self.name,
             type_=self.type_,
-            domain_type=self.domain_type,
+            domain=self.domain,
             footnotes=self.footnotes.copy()
         )
 
@@ -673,17 +679,6 @@ class DataSet(object):
             ORIENTATION: self.orientation,
             ORDER: self.order
         }
-
-    def to_sorted_json(self):
-        """
-        Returns
-        -------
-        dict
-            The DataSet as a jsonifiable dict whose data is presented
-            as an array. The order of the cols matches the order of the
-            data.
-        """
-        return self.to_json(sort=True)
 
     def prep_for_delivery(self):
         """
@@ -998,7 +993,7 @@ class DataSet(object):
         # todo: determine if this is really necessary
         series = copy.deepcopy(self.data[col_nm])
         # todo: use the func arg if given one
-        func = _L2S_METHODS[col.domain_type]
+        func = _L2S_METHODS[str(col.domain)]
         return func(series, dtype, stype_str, self.stype, origin)
 
     def _prepare_origin(self, origin: str):
@@ -1158,7 +1153,7 @@ def _cols_from_api_call(
     cols = [
         Col(
             name=col_nm,
-            domain_type=_get_domain_type(col_nm, api.get(API_COLS, {})),
+            domain=_get_domain(col_nm, api.get(API_COLS, {})),
             footnotes=footnotes
         )
         for col_nm in col_nms
@@ -1166,9 +1161,9 @@ def _cols_from_api_call(
     return cols
 
 
-def _get_domain_type(col_nm: str, api_cols: dict):
-    if col_nm in api_cols and DOMAIN_TYPE in api_cols[col_nm]:
-        return api_cols[col_nm][DOMAIN_TYPE]
+def _get_domain(col_nm: str, api_cols: dict):
+    if col_nm in api_cols and DOMAIN in api_cols[col_nm]:
+        return api_cols[col_nm][DOMAIN]
     return None
 
 
@@ -1311,20 +1306,13 @@ def _agg_pcnt_change(series: pd.Series):
 
 # maps domain types to the default method used to transform
 # a dataset from a shorter time to a longer one.
-DOMAIN_TYPE_TO_S2L_METHOD = {
-    TOTAL: SUM,
-    CUMULATIVE: LAST,
-    PCNT_CHANGE: _agg_pcnt_change,
+DOMAIN_TO_S2L_METHOD = {
+    dom.TOTAL: SUM,
+    dom.CUMULATIVE: LAST,
+    dom.PCNT_CHANGE: _agg_pcnt_change,
+    dom.DEFAULT: MEAN,
     None: MEAN,
 }
-
-
-def get_valid_domains():
-    """
-    get_valid_domains(): So outsiders can know what can go in this field.
-    We must keep this up-to-date with `DOMAIN_TYPE_TO_S2L_METHOD`!
-    """
-    return [TOTAL, CUMULATIVE, PCNT_CHANGE, None]
 
 
 def _s2l_col(col: Col,
@@ -1338,7 +1326,7 @@ def _s2l_col(col: Col,
     Convert column from a shorter to a longer period column.
     """
     if not func:
-        func = DOMAIN_TYPE_TO_S2L_METHOD[col.domain_type]
+        func = DOMAIN_TO_S2L_METHOD[str(col.domain)]
     try:
         series = series.astype(FLOAT64)
         col.type_ = FLOAT64
@@ -1817,8 +1805,9 @@ _FLOOR_METHODS = {
 # maps domain types to the default method used to transform
 # a dataset from a longer time to a shorter one.
 _L2S_METHODS = {
-    TOTAL: _l2s_div,
-    CUMULATIVE: _linear,
-    PCNT_CHANGE: _l2s_div,
+    dom.TOTAL: _l2s_div,
+    dom.CUMULATIVE: _linear,
+    dom.PCNT_CHANGE: _l2s_div,
+    dom.DEFAULT: _fwd_fill,
     None: _fwd_fill
 }

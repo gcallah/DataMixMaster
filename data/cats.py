@@ -84,6 +84,7 @@ def cat_exists(code: str):
     Is a category with this code already in the category DB?
     Returns True is so, else False.
     """
+    lg.log_debug("In cat_exists; {code=}")
     cat = fetch_cat(code)
     lg.log_debug(f"{cat=}")
     return cat is not None
