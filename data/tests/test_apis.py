@@ -5,6 +5,7 @@ import pytest
 
 import data.apis as apis
 import data.cats as cats
+import dataset.stype as styp
 
 
 GARBAGE_API_ID = 'an api id we would never use'
@@ -20,6 +21,16 @@ def api():
     yield
     apis.del_api(apis.TEST_API_ID)
 
+
+@pytest.mark.skip("Cat code checking not working yet.")
+def test_create_api_bad_cat():
+    """
+    Test creating an API with a bad cat code.
+    """
+    assert (apis.create_api(apis.TEST_API_ID,
+                            **{apis.STYPE: styp.DAILY,
+                               apis.CAT_CODE: "Garbage Cat!!!!"})
+            == apis.INVALID_CAT_CODE)
 
 def test_API_exists(api):
     """

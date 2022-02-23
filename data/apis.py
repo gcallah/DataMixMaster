@@ -3,16 +3,17 @@ This is our interface to our categories data.
 """
 import typing as t
 
+import common.log as lg
+
 import data.db_connect as dbc
 import data.cats as cats
 import dataset.stype as styp
-
-import common.log as lg
 
 SUCCESS = 0
 API_EXISTS = -1
 API_DOESNT_EXIST = -2
 INVALID_STYPE = -3
+INVALID_CAT_CODE = -4
 
 API_COLLECT = 'APIs'
 
@@ -151,16 +152,20 @@ def create_api(api_id: str, **kwargs):
     If an API already has the given code, return API_EXISTS.
     Otherwise, return SUCCESS
     """
-    print(f'{kwargs=}')
+    lg.log_debug(f'{kwargs=}')
     if API_exists(api_id):
+        lg.log_debug('Going to return API_EXISTS for {api_id=}')
         return API_EXISTS
     elif not styp.is_valid_stype(kwargs[STYPE]):
+        lg.log_debug('Going to return INVALID_STYPE for {kwargs[STYPE]=}')
         return INVALID_STYPE
+    # elif not cats.cat_exists(kwargs[CAT_CODE]):
+    #    lg.log_debug('Returning INVALID_CAT_CODE for {kwargs[CAT_CODE]=}')
+    #    return INVALID_CAT_CODE
     else:
         doc = {API_ID: api_id}
         doc.update(kwargs)
-        dbc.insert_doc(db_nm, API_COLLECT,
-                       doc)
+        dbc.insert_doc(db_nm, API_COLLECT, doc)
     return SUCCESS
 
 
