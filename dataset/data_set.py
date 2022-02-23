@@ -18,9 +18,11 @@ import numpy as np
 import typing
 import werkzeug.exceptions as wz
 
-import common.log as lg
+# import common.log as lg
 
 import datasource.domain as dom
+from datasource.col import Col
+import datasource.col as col
 import dataset.time_fmts as tfmt
 import dataset.constants as dsc
 import dataset.discover_key as dkey
@@ -51,21 +53,12 @@ OUR_HDRS = 'our_hdrs'
 COLS = 'cols'
 DATA = 'data'
 STATS = 'stats'
-COL_TYPE = 'type'
 
 # API Fields
 API_COLS = 'cols'
 API_RENAME = 'rename'
 COL_DOMAIN = 'col_domain'
 DROP = 'drop'
-
-# Col fields
-DOMAIN = 'domain'
-FOOTNOTES = 'footnotes'
-SOURCE = 'source'
-LINK = 'link'
-DATA_DESCR = 'Data Description'
-DEF_DATA_DESCR = 'unmodified'
 
 # sort orders
 ASC = 'asc'
@@ -309,80 +302,6 @@ def _set_defaults(date_parts: dict):
         date_parts[Y] = str(datetime.today().year)
 
 
-class Col(object):
-    """
-    Contains metadata about a DataSet's column.
-
-    Attributes
-    ----------
-    name: str
-        The column's name.
-    type_: str
-        The column's data type. (e.g. 'float64', 'int64', 'obj', etc.)
-    domain: str
-        The column's domain, which is how is is dealt with when merging
-        different time series.
-    footnotes: dict
-    """
-    def __init__(self,
-                 name: str,
-                 type_: str = None,
-                 domain=dom.DEFAULT,
-                 footnotes: dict = None):
-        self.name = name
-        self.type_ = type_
-        if isinstance(domain, str):
-            self.domain = dom.Domain(domain)
-        elif domain is None:
-            self.domain = dom.Domain(dom.DEFAULT)
-        else:
-            self.domain = domain
-        self.footnotes = footnotes if footnotes else dict()
-
-    def __str__(self):
-        return repr(self)
-
-    def __repr__(self):
-        return json.dumps(self.to_json(), indent=4)
-
-    def __eq__(self, other):
-        return all([self.name == other.name,
-                    self.type_ == other.type_,
-                    self.domain == other.domain,
-                    self.footnotes == other.footnotes])
-
-    def __hash__(self):
-        return hash(
-            (self.name,
-             self.type_ or "",
-             self.domain or "",
-             str(self.footnotes) or "")
-        )
-
-    def to_json(self) -> dict:
-        jdomain = self.domain.to_json()
-        lg.log_debug(f'in col to_json {jdomain=}')
-        return {NAME: self.name,
-                COL_TYPE: self.type_,
-                DOMAIN: jdomain,
-                FOOTNOTES: self.footnotes}
-
-    @classmethod
-    def from_json(cls, json_dict):
-        return cls(name=json_dict.get(NAME),
-                   type_=json_dict.get(COL_TYPE),
-                   domain=json_dict.get(DOMAIN),
-                   footnotes=json_dict.get(FOOTNOTES))
-
-    def copy(self):
-        return Col(
-            name=self.name,
-            type_=self.type_,
-            domain=self.domain,
-            footnotes=self.footnotes.copy()
-        )
-
-
 class DataSeries(object):
     """
     Our wrapper around a pandas (for now) Series.
@@ -533,11 +452,11 @@ class DataSet(object):
         # TODO: the index doesn't get a name from the json
         # find and use the common primary key name for it
         cols = [Col.from_json(col_json) for col_json in ds_json[COLS]]
-        for col in cols:
-            if col.type_:
-                if col.type_ == 'Int64':
-                    df[col.name] = df[col.name].astype('float64')
-                df[col.name] = df[col.name].astype(col.type_)
+        for colmn in cols:
+            if colmn.type_:
+                if colmn.type_ == 'Int64':
+                    df[colmn.name] = df[colmn.name].astype('float64')
+                df[colmn.name] = df[colmn.name].astype(colmn.type_)
         return cls(ds_json[NAME],
                    ds_json[DESCR],
                    dtype=dtype,
@@ -547,7 +466,7 @@ class DataSet(object):
                    orientation=ds_json.get(ORIENTATION),
                    order=ds_json.get(ORDER))
 
-    def __init__(self,
+    def __init__(self,  # noqa CFQ002
                  name: str,
                  descr: str,
                  tag: str = None,
@@ -584,7 +503,7 @@ class DataSet(object):
         """
         Does this DataSet contain a column named col_nm?
         """
-        return col_nm in [col.name for col in self.cols]
+        return col_nm in [colmn.name for colmn in self.cols]
 
     def __len__(self):
         """
@@ -641,7 +560,7 @@ class DataSet(object):
         """
         Gets a column by name.
         """
-        cols = [col for col in self.cols if col.name == nm]
+        cols = [colmn for colmn in self.cols if colmn.name == nm]
         if not cols:
             return None
         return cols[0]
@@ -706,7 +625,7 @@ class DataSet(object):
         """
         if not self.cols:
             return []
-        return [col.to_json() for col in self.cols]
+        return [colmn.to_json() for colmn in self.cols]
 
     def _cols_to_sorted_json(self) -> List[dict]:
         """
@@ -717,7 +636,7 @@ class DataSet(object):
         index_col = Col(
             name=pk.get_common_pk_nm(self.dtype, self.stype)
         ).to_json()
-        return [index_col] + [col.to_json() for col in self.cols]
+        return [index_col] + [colmn.to_json() for colmn in self.cols]
 
     def _data_to_json(self, orient=DEF_JSON_ORIENT) -> dict or None:
         """
@@ -753,17 +672,19 @@ class DataSet(object):
         return [index_str]
 
     def _sorted_row_values(self, row, cols_json) -> List:
-        return [self._fmt_pd_entry_for_json(row[col[NAME]])
-                for col in cols_json[IDX_COL_POSITION + 1:]]
+        return [self._fmt_pd_entry_for_json(row[colmn[NAME]])
+                for colmn in cols_json[IDX_COL_POSITION + 1:]]
 
     def _fmt_pd_entry_for_json(self, entry):
         if isinstance(entry, np.int64):
-            return int(entry)
-        if isinstance(entry, np.float64):
+            ret = int(entry)
+        elif isinstance(entry, np.float64):
             if np.isnan(entry):
-                return None
-            return float(entry)
-        return str(entry)
+                ret = None
+            ret = float(entry)
+        else:
+            ret = str(entry)
+        return ret
 
     def to_csv(self) -> str:
         """
@@ -793,7 +714,7 @@ class DataSet(object):
     def select_col(self, name):
         # why a list comprehension? do we have > 1 col with same
         # name ever?
-        self.cols = [col for col in self.cols if col.name == name]
+        self.cols = [colmn for colmn in self.cols if colmn.name == name]
         # TODO: custom exception when not one matching col
         self.data = self.data[[name]]
 
@@ -847,7 +768,7 @@ class DataSet(object):
             stype=self.stype,
             our_hdrs=self.our_hdrs,
             api_resp_hdrs=self.api_resp_hdrs,
-            cols=[col.copy() for col in self.cols],
+            cols=[colmn.copy() for colmn in self.cols],
             df=self.data.copy()
         )
 
@@ -915,8 +836,8 @@ class DataSet(object):
         return df.equals(df.sort_index(ascending=is_ascend(order)))
 
     def convert_cols(self, new_type):
-        for col in self.cols:
-            col.type_ = new_type
+        for colmn in self.cols:
+            colmn.type_ = new_type
         if new_type in (FLOAT64, INT64, PANDAS_INT64):
             self._cast_cols_to_numeric()
             # There is a Pandas bug with converting strings to Int64.
@@ -1146,9 +1067,9 @@ def _cols_from_api_call(
         df: pd.DataFrame) -> typing.List[Col]:
     col_nms = list(df) if df is not None else []
     footnotes = {
-        SOURCE: api.get(SOURCE) or api.get(DESCR),
-        LINK: api.get(LINK) or api.get(URL),
-        DATA_DESCR: api.get(DATA_DESCR, DEF_DATA_DESCR)
+        col.SOURCE: api.get(col.SOURCE) or api.get(DESCR),
+        col.LINK: api.get(col.LINK) or api.get(URL),
+        col.DATA_DESCR: api.get(col.DATA_DESCR, col.DEF_DATA_DESCR)
     }
     cols = [
         Col(
@@ -1162,17 +1083,17 @@ def _cols_from_api_call(
 
 
 def _get_domain(col_nm: str, api_cols: dict):
-    if col_nm in api_cols and DOMAIN in api_cols[col_nm]:
-        return api_cols[col_nm][DOMAIN]
+    if col_nm in api_cols and col.DOMAIN in api_cols[col_nm]:
+        return api_cols[col_nm][col.DOMAIN]
     return None
 
 
 def _cols_from_api_call_deprecated(api: dict,
                                    df: pd.DataFrame) -> typing.List[Col]:
     col_nms = list(df) if df is not None else None
-    footnotes = {SOURCE: api.get(SOURCE) or api.get(DESCR),
-                 LINK: api.get(LINK) or api.get(URL),
-                 DATA_DESCR: api.get(DATA_DESCR, DEF_DATA_DESCR)}
+    footnotes = {col.SOURCE: api.get(col.SOURCE) or api.get(DESCR),
+                 col.LINK: api.get(col.LINK) or api.get(URL),
+                 col.DATA_DESCR: api.get(col.DATA_DESCR, col.DEF_DATA_DESCR)}
     return [
         Col(
             name=col_nm,
@@ -1315,7 +1236,7 @@ DOMAIN_TO_S2L_METHOD = {
 }
 
 
-def _s2l_col(col: Col,
+def _s2l_col(col: Col,  # noqa CFQ002
              series: pd.Series,
              freq: str,
              func: str = None,
@@ -1385,7 +1306,7 @@ def _rename_cols(
     Rename a Dataframe's columns and a DataSet's columns.
     """
     api_cols = api.get(API_COLS)
-    for col in cols:
+    for colmn in cols:
         if col.name in api_cols and API_RENAME in api_cols[col.name]:
             new_name = api_cols[col.name][API_RENAME]
             df.rename(
@@ -1765,9 +1686,9 @@ def _disamb_col_names(ds1: DataSet, ds2: DataSet):
     -------
 
     """
-    for col in ds1.cols:
-        if col.name in ds2.data:
-            repeat_nm = col.name
+    for colmn in ds1.cols:
+        if colmn.name in ds2.data:
+            repeat_nm = colmn.name
             _rename_col(ds1, repeat_nm)
             _rename_col(ds2, repeat_nm)
 
