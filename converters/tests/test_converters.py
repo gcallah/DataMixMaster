@@ -49,16 +49,6 @@ def test_sorted_json():
     )
 
 
-def test_sorted_json_nan_ds():
-    """
-    We should return NaNs as Nones in any of our JSON responses.
-    """
-    outp = conv.convert(
-        ds.get_test_dset(ds.TEST_DS_NAN), conv.SORTED_JSON
-    )
-    assert NONE_STR in str(outp[ds.DATA])
-
-
 def test_csv():
     """
     Our CSV return should be a string:

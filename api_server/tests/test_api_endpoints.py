@@ -78,24 +78,6 @@ def test_call_inactive_api(client):
     assert result.status_code == FORBIDDEN
 
 
-def test_api_fields(client, api):
-    """
-    Check if required fields are returned for an API.
-    No way these required fields should simply be hard-coded in a test!
-    """
-    col_fields = [ds.NAME, ds.COL_TYPE, ds.FOOTNOTES]
-    resp = client.get(f'{endp.FETCH_DATA}?{API_IDS}={apis.TEST_API_ID}')
-    print(f'In test_api_fields {resp=}')
-    resp_json = resp.get_json()
-    print('Past resp.get_json()')
-    for field in endp.REQ_API_FLDS:
-        print('looping through endp req fields')
-        assert field in resp_json
-    for col_json in resp_json[ds.COLS]:
-        for field in col_fields:
-            assert field in col_json
-
-
 @pytest.mark.skip("This test must NOT rely on get_api().")
 def test_default_title(client, api):
     """

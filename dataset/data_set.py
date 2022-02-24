@@ -76,8 +76,8 @@ IDX_COL_POSITION = 0
 PANDAS_IDX_AXIS = 0
 PANDAS_COL_AXIS = 1
 YEAR_BEGIN_OFFSET = pd.tseries.offsets.YearBegin(1)
-FLOAT64 = 'float64'
-DEF_TYPE = FLOAT64
+DEF_TYPE = col.FLOAT64
+FLOAT64 = col.FLOAT64
 INT64 = 'int64'
 PANDAS_INT64 = 'Int64'
 VALID_LABELS = ['right', 'left']
@@ -454,8 +454,8 @@ class DataSet(object):
         cols = [Col.from_json(col_json) for col_json in ds_json[COLS]]
         for colmn in cols:
             if colmn.type_:
-                if colmn.type_ == 'Int64':
-                    df[colmn.name] = df[colmn.name].astype('float64')
+                if colmn.type_ == PANDAS_INT64:
+                    df[colmn.name] = df[colmn.name].astype(FLOAT64)
                 df[colmn.name] = df[colmn.name].astype(colmn.type_)
         return cls(ds_json[NAME],
                    ds_json[DESCR],
@@ -1236,7 +1236,7 @@ DOMAIN_TO_S2L_METHOD = {
 }
 
 
-def _s2l_col(col: Col,  # noqa CFQ002
+def _s2l_col(colmn: Col,  # noqa CFQ002
              series: pd.Series,
              freq: str,
              func: str = None,
@@ -1247,10 +1247,10 @@ def _s2l_col(col: Col,  # noqa CFQ002
     Convert column from a shorter to a longer period column.
     """
     if not func:
-        func = DOMAIN_TO_S2L_METHOD[str(col.domain)]
+        func = DOMAIN_TO_S2L_METHOD[str(colmn.domain)]
     try:
         series = series.astype(FLOAT64)
-        col.type_ = FLOAT64
+        colmn.type_ = FLOAT64
     except ValueError:
         series = series.resample(freq,
                                  origin=DEF_ORIGIN).agg(FIRST)
@@ -1307,13 +1307,13 @@ def _rename_cols(
     """
     api_cols = api.get(API_COLS)
     for colmn in cols:
-        if col.name in api_cols and API_RENAME in api_cols[col.name]:
-            new_name = api_cols[col.name][API_RENAME]
+        if colmn.name in api_cols and API_RENAME in api_cols[colmn.name]:
+            new_name = api_cols[colmn.name][API_RENAME]
             df.rename(
-                columns={col.name: new_name},
+                columns={colmn.name: new_name},
                 inplace=True
             )
-            col.name = new_name
+            colmn.name = new_name
 
 
 def _rename_cols_deprecated(
@@ -1436,7 +1436,7 @@ TEST_DS1 = DataSet(name="test dataset 1",
                    dtype=dsc.TIME_SERIES,
                    stype=styp.MONTHLY,
                    cols=[Col(name=TEST_COL_NM,
-                             type_='float64',
+                             type_=FLOAT64,
                              footnotes=dict())],
                    df=TEST_DF1)
 TEST_DS_NAN = DataSet(
@@ -1445,7 +1445,7 @@ TEST_DS_NAN = DataSet(
     dtype=dsc.TIME_SERIES,
     stype=styp.MONTHLY,
     cols=[Col(name=TEST_COL_NM,
-              type_='float64',
+              type_=FLOAT64,
               footnotes=dict())],
     df=TEST_DF_NAN)
 TEST_DS2 = DataSet(name="test ds 2",
@@ -1453,7 +1453,7 @@ TEST_DS2 = DataSet(name="test ds 2",
                    dtype=dsc.TIME_SERIES,
                    stype=styp.MONTHLY,
                    cols=[Col(name=TEST_COL_NM,
-                             type_='float64',
+                             type_=FLOAT64,
                              footnotes=dict())],
                    df=TEST_DF2)
 TEST_DS_PCNT_CHANGE = DataSet(name="test ds pcnt change",
@@ -1461,7 +1461,7 @@ TEST_DS_PCNT_CHANGE = DataSet(name="test ds pcnt change",
                               dtype=dsc.TIME_SERIES,
                               stype=styp.MONTHLY,
                               cols=[Col(name=TEST_COL_NM,
-                                        type_='float64',
+                                        type_=FLOAT64,
                                         footnotes=dict())],
                               df=TEST_DF_PCNT_CHANGE)
 TEST_DS_MONTHLY = DataSet(name="test ds monthly",
@@ -1469,7 +1469,7 @@ TEST_DS_MONTHLY = DataSet(name="test ds monthly",
                           dtype=dsc.TIME_SERIES,
                           stype=styp.MONTHLY,
                           cols=[Col(name=TEST_COL_NM,
-                                    type_='float64',
+                                    type_=FLOAT64,
                                     footnotes=dict())],
                           df=TEST_DF3)
 TEST_DS_DAILY = DataSet(name="test ds daily",
@@ -1477,7 +1477,7 @@ TEST_DS_DAILY = DataSet(name="test ds daily",
                         dtype=dsc.TIME_SERIES,
                         stype=styp.DAILY,
                         cols=[Col(name=TEST_COL_NM,
-                                  type_='float64',
+                                  type_=FLOAT64,
                                   footnotes=dict())],
                         df=TEST_DF4)
 TEST_DS_1MON = DataSet(name="test ds 1 month",
@@ -1485,7 +1485,7 @@ TEST_DS_1MON = DataSet(name="test ds 1 month",
                        dtype=dsc.TIME_SERIES,
                        stype=styp.MONTHLY,
                        cols=[Col(name=TEST_COL_NM,
-                                 type_='float64',
+                                 type_=FLOAT64,
                                  footnotes=dict())],
                        df=TEST_DF1M)
 TEST_DS_QUARTER = DataSet(name="test ds 1 month",
@@ -1493,7 +1493,7 @@ TEST_DS_QUARTER = DataSet(name="test ds 1 month",
                           dtype=dsc.TIME_SERIES,
                           stype=styp.QUARTERLY,
                           cols=[Col(name=TEST_COL_NM,
-                                    type_='float64',
+                                    type_=FLOAT64,
                                     footnotes=dict())],
                           df=TEST_DF1Q)
 TEST_DS_1YR = DataSet(name="test ds 1 year",
@@ -1501,7 +1501,7 @@ TEST_DS_1YR = DataSet(name="test ds 1 year",
                       dtype=dsc.TIME_SERIES,
                       stype=styp.ANNUALLY,
                       cols=[Col(name=TEST_COL_NM,
-                                type_='float64',
+                                type_=FLOAT64,
                                 footnotes=dict())],
                       df=TEST_DF1Y)
 TEST_DS_2YR = DataSet(name="test ds 2 years",
@@ -1509,7 +1509,7 @@ TEST_DS_2YR = DataSet(name="test ds 2 years",
                       dtype=dsc.TIME_SERIES,
                       stype=styp.ANNUALLY,
                       cols=[Col(name=TEST_COL_NM,
-                                type_='float64',
+                                type_=FLOAT64,
                                 footnotes=dict())],
                       df=TEST_DF2Y)
 TEST_DS_CURRENT_YR = DataSet(name="test ds 1 year",
@@ -1517,7 +1517,7 @@ TEST_DS_CURRENT_YR = DataSet(name="test ds 1 year",
                              dtype=dsc.TIME_SERIES,
                              stype=styp.ANNUALLY,
                              cols=[Col(name=TEST_COL_NM,
-                                       type_='float64',
+                                       type_=FLOAT64,
                                        footnotes=dict())],
                              df=TEST_DF_CURRENT_YR)
 TEST_DS_1W_TUES = DataSet(name="test ds tues weekly",
@@ -1525,7 +1525,7 @@ TEST_DS_1W_TUES = DataSet(name="test ds tues weekly",
                           dtype=dsc.TIME_SERIES,
                           stype=styp.WEEKLY,
                           cols=[Col(name=TEST_COL_NM,
-                                    type_='float64',
+                                    type_=FLOAT64,
                                     footnotes=dict())],
                           df=TEST_DF_1W_TUES)
 TEST_DS_1W_FRI = DataSet(name="test ds fri weekly",
@@ -1533,7 +1533,7 @@ TEST_DS_1W_FRI = DataSet(name="test ds fri weekly",
                          dtype=dsc.TIME_SERIES,
                          stype=styp.WEEKLY,
                          cols=[Col(name=TEST_COL_NM,
-                                   type_='float64',
+                                   type_=FLOAT64,
                                    footnotes=dict())],
                          df=TEST_DF_1W_FRI)
 

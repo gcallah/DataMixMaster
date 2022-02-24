@@ -9,7 +9,8 @@ import dashboards.scripts.page_gen as pg
 import pathlib
 from dashboards.scripts.page_gen import write_ds, fetch_retry
 from dashboards.scripts.standard import get_includes
-from dataset.data_set import DataSet, DATA_DESCR
+from dataset.data_set import DataSet
+from datasource.col import DATA_DESCR
 import time
 
 

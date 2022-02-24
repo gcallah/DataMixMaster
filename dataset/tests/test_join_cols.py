@@ -6,6 +6,7 @@ import copy
 import pandas as pd
 import pytest
 
+from datasource.col import Col
 import dataset.constants as dsc
 import dataset.primary_key as pk
 import dataset.stype as styp
@@ -28,14 +29,8 @@ def test_outer_join():
     data = [1, 2, 3]
     col_nms = ['val_1']
 
-    df1 = pd.DataFrame(data=data,
-                       index=index,
-                       columns=col_nms)
-    cols = [
-        ds.Col(name='a'),
-        ds.Col(name='b'),
-        ds.Col(name='c')
-    ]
+    df1 = pd.DataFrame(data=data, index=index, columns=col_nms)
+    cols = [Col(name='a'), Col(name='b'), Col(name='c')]
 
     ds1 = ds.DataSet(name='test',
                      descr='test ds that starts on jan 1st 2020',
@@ -51,15 +46,8 @@ def test_outer_join():
     data = ['a', 'b', 'c']
     col_nms = ['val_2']
 
-    df2 = pd.DataFrame(data=data,
-                       index=index,
-                       columns=col_nms)
-
-    cols = [
-        ds.Col(name='a'),
-        ds.Col(name='b'),
-        ds.Col(name='c')
-    ]
+    df2 = pd.DataFrame(data=data, index=index, columns=col_nms)
+    cols = [Col(name='a'), Col(name='b'), Col(name='c')]
 
     ds2 = ds.DataSet(name='test',
                      descr='test ds that starts on jan 2nd 2020',

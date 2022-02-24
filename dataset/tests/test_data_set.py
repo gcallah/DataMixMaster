@@ -12,15 +12,17 @@ import pathlib
 import pytest
 
 import datasource.domain as dom
+import datasource.col as col
 import dataset.time_fmts as tfmt
 import dataset.constants as dsc
 import dataset.primary_key as pk
 import dataset.stype as styp
 import dataset.data_set as ds
 
+from datasource.col import Col, DATA_DESCR, DEF_DATA_DESCR
 from dataset.data_set import (
-    DataSet, Col, DATA_DESCR, DEF_ORDER, DROP_COLS,
-    RENAME_COLS, DEF_DATA_DESCR
+    DataSet, DEF_ORDER, DROP_COLS,
+    RENAME_COLS
 )
 from dataset.data_set import ADD_COLS
 from dataset.response_parser import (
@@ -107,18 +109,6 @@ def test_floor_quarter():
     dset = copy.deepcopy(ds.TEST_DS_QUARTER)
     dset._floor()
     assert '2020-01-01' in str(dset)
-
-
-def test_col_str():
-    footnotes = {DATA_DESCR: DEF_DATA_DESCR}
-    col = Col(name=ds.TEST_COL_NM, type_='float64', footnotes=footnotes)
-    col_str = str(col)
-
-    assert ds.TEST_COL_NM in col_str
-    assert 'float64' in col_str
-    assert DATA_DESCR in col_str
-    assert DEF_DATA_DESCR in col_str
-    assert ds.DOMAIN in col_str
 
 
 def test_ds_str():
@@ -623,7 +613,7 @@ def test_reading_cols_from_apis_db(call):
         ds.API_COLS: {
             ds.TEST_COL_NM: {
                 ds.API_RENAME: new_col_nm,
-                ds.DOMAIN: TOTAL_DOM
+                col.DOMAIN: TOTAL_DOM
             },
             ds.TEST_COL2_NM: {
                 ds.DROP: True
