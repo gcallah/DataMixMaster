@@ -93,6 +93,9 @@ class Col(object):
             footnotes=self.footnotes.copy()
         )
 
+    def get_name(self):
+        return self.name
+
     def set_name(self, new_nm):
         if not isinstance(new_nm, str):
             raise TypeError(f'Bad type for new_nm: {type(new_nm)=}')

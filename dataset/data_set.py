@@ -1307,13 +1307,14 @@ def _rename_cols(
     """
     api_cols = api.get(API_COLS)
     for colmn in cols:
-        if colmn.name in api_cols and API_RENAME in api_cols[colmn.name]:
-            new_name = api_cols[colmn.name][API_RENAME]
+        col_nm = colmn.get_name()
+        if (col_nm in api_cols and API_RENAME in api_cols[col_nm]):
+            new_name = api_cols[col_nm][API_RENAME]
             df.rename(
-                columns={colmn.name: new_name},
+                columns={col_nm: new_name},
                 inplace=True
             )
-            colmn.name = new_name
+            colmn.set_name(new_name)
 
 
 def _rename_cols_deprecated(
