@@ -719,8 +719,8 @@ class DataSet(object):
         self.data = self.data[[name]]
 
     def rename_col(self, old_nm, new_nm):
-        col = self.get_col(old_nm)
-        col.name = new_nm
+        colmn = self.get_col(old_nm)
+        colmn.set_name(new_nm)
         self.data = self.data.rename(columns={old_nm: new_nm})
 
     def shift_index(self, period: str):
