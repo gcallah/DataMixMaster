@@ -914,7 +914,7 @@ class DataSet(object):
         # todo: determine if this is really necessary
         series = copy.deepcopy(self.data[col_nm])
         # todo: use the func arg if given one
-        func = _L2S_METHODS[str(col.domain)]
+        func = _L2S_METHODS[col.get_domain()]
         return func(series, dtype, stype_str, self.stype, origin)
 
     def _prepare_origin(self, origin: str):
@@ -1247,7 +1247,7 @@ def _s2l_col(colmn: Col,  # noqa CFQ002
     Convert column from a shorter to a longer period column.
     """
     if not func:
-        func = DOMAIN_TO_S2L_METHOD[str(colmn.domain)]
+        func = DOMAIN_TO_S2L_METHOD[colmn.get_domain()]
     try:
         series = series.astype(FLOAT64)
         colmn.type_ = FLOAT64

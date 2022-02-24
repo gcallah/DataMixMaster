@@ -37,6 +37,13 @@ class Col(object):
         different time series.
     footnotes: dict
     """
+    @classmethod
+    def from_json(cls, json_dict):
+        return cls(name=json_dict.get(NAME),
+                   type_=json_dict.get(COL_TYPE),
+                   domain=json_dict.get(DOMAIN),
+                   footnotes=json_dict.get(FOOTNOTES))
+
     def __init__(self,
                  name: str,
                  type_: str = None,
@@ -73,18 +80,10 @@ class Col(object):
         )
 
     def to_json(self) -> dict:
-        jdomain = self.domain.to_json()
         return {NAME: self.name,
                 COL_TYPE: self.type_,
-                DOMAIN: jdomain,
+                DOMAIN: self.domain.to_json(),
                 FOOTNOTES: self.footnotes}
-
-    @classmethod
-    def from_json(cls, json_dict):
-        return cls(name=json_dict.get(NAME),
-                   type_=json_dict.get(COL_TYPE),
-                   domain=json_dict.get(DOMAIN),
-                   footnotes=json_dict.get(FOOTNOTES))
 
     def copy(self):
         return Col(
@@ -93,3 +92,6 @@ class Col(object):
             domain=self.domain,
             footnotes=self.footnotes.copy()
         )
+
+    def get_domain(self):
+        return str(self.domain)
