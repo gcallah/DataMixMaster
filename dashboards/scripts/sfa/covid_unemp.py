@@ -60,8 +60,7 @@ def main():
             continue
         ds = _set_custom_footnotes(ds, STATE_COL_INFO)
         write_ds(ds,
-                 outfiles=[PTML_DIR / f'covid_unemp_{state.abbr}.ptml',
-                           OUT_DIR / f'covid_unemp_{state.abbr}.csv'],
+                 outfiles=_get_outfiles(env),
                  includes=get_includes(env))
         # slow down API calls so we don't hit API rate limits
         time.sleep(5)
@@ -80,6 +79,7 @@ def _get_env(state: State):
     env = os.environ.copy()
     env['state'] = state.abbr
     env['full_state'] = state.full_nm
+    env[pg.OUT_FILES] = f'{PTML_DIR}/covid_unemp_{state.abbr}.ptml,{OUT_DIR}/covid_unemp_{state.abbr}.csv'
     env['FIPS'] = state.fips
     env['series_id'] = f'{state.abbr}ICLAIMS'
     env[pg.AQL_FILE_NM] = 'covid_jobless_claims.yaml'
@@ -87,6 +87,10 @@ def _get_env(state: State):
     for col_nm in STATE_COL_INFO:
         env[col_nm] = STATE_COL_INFO[col_nm][NEW_NAME]
     return env
+
+
+def _get_outfiles(env):
+    return [pathlib.Path(p) for p in env[pg.OUT_FILES].split(',')]
 
 
 if __name__ == '__main__':

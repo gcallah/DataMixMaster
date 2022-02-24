@@ -37,8 +37,7 @@ def main():
             continue
 
         write_ds(ds,
-                 outfiles=[PTML_DIR / f'hmda_{state.abbr}.ptml',
-                           OUT_DIR / f'hmda_{state.abbr}.csv'],
+                 outfiles=_get_outfiles(env),
                  includes=get_includes(env))
 
         # slow down API calls so we don't hit API rate limits
@@ -48,10 +47,18 @@ def main():
 def _get_env(state: State):
     env = os.environ.copy()
     env['states'] = state.abbr
+    env[pg.OUT_FILES] = ','.join(
+        [f'{PTML_DIR}/hmda_{state.abbr}.ptml',
+         f'{OUT_DIR}/hmda_{state.abbr}.csv']
+    )
     env[pg.AQL_FILE_NM] = 'hmda.yaml'
     env['PYTHONPATH'] = PROJ_DIR
 
     return env
+
+
+def _get_outfiles(env):
+    return [pathlib.Path(p) for p in env[pg.OUT_FILES].split(',')]
 
 
 if __name__ == '__main__':
