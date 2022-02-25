@@ -44,6 +44,10 @@ PA_SETTINGS = {
 REMOTE = "0"
 LOCAL = "1"
 
+DESC = -1
+NO_SORT = 0
+ASC = 1
+
 # For now, client is a global singleton.
 # Maybe one day we will need a... client per thread? I dunno.
 client = None
@@ -132,12 +136,16 @@ def del_one(db_nm, collect_nm, filters={}):
     return client[db_nm][collect_nm].delete_one(filters)
 
 
-def fetch_all(db_nm, collect_nm):
+def fetch_all(db_nm, collect_nm, sort=NO_SORT, sort_fld='_id'):
     """
     Returns all docs from a collection.
+    `sort` can be DESC, NO_SORT, or ASC.
     """
     all_docs = []
-    for doc in client[db_nm][collect_nm].find():
+    sort_cond = []
+    if sort != NO_SORT:
+        sort_cond.append((f'{sort_fld}', sort))
+    for doc in client[db_nm][collect_nm].find(sort=sort_cond):
         all_docs.append(json.loads(bsutil.dumps(doc)))
     return all_docs
 

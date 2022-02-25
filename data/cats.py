@@ -32,7 +32,7 @@ def fetch_cats():
     """
     Fetch all categories: returns a list.
     """
-    return dbc.fetch_all(db_nm, CAT_COLLECT)
+    return dbc.fetch_all(db_nm, CAT_COLLECT, sort=dbc.ASC, sort_fld=CAT_NM)
 
 
 def fetch_cats_as_dict():
