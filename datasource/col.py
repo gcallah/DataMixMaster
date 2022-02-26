@@ -17,9 +17,27 @@ DEF_DATA_DESCR = 'unmodified'
 
 # Col types:
 FLOAT64 = 'float64'
+OBJECT = 'object'
+INT64 = 'int64'
+PANDAS_INT64 = 'Int64'
+# we'd like to replace `None` with its meaning here:
+VALID_TYPES = [FLOAT64, OBJECT, INT64, PANDAS_INT64, None]
+NUMERIC_TYPES = [FLOAT64, INT64, PANDAS_INT64]
 
 # Domain info:
 DEF_DOMAIN = dom.DEFAULT
+
+
+def get_valid_types():
+    return VALID_TYPES
+
+
+def is_valid_type(candidate: str):
+    return candidate in get_valid_types()
+
+
+def is_numeric_type(candidate: str):
+    return candidate in NUMERIC_TYPES
 
 
 class Col(object):
@@ -50,7 +68,7 @@ class Col(object):
                  domain=dom.DEFAULT,
                  footnotes: dict = None):
         self.name = name
-        self.type_ = type_
+        self.set_type(type_)
         if isinstance(domain, str):
             self.domain = dom.Domain(domain)
         elif domain is None:
@@ -103,3 +121,11 @@ class Col(object):
 
     def get_domain(self):
         return str(self.domain)
+
+    def get_type(self):
+        return self.type_
+
+    def set_type(self, new_type):
+        if not is_valid_type(new_type):
+            raise TypeError(f'Bad type for new_type: {type(new_type)=}')
+        self.type_ = new_type

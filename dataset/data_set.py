@@ -453,10 +453,11 @@ class DataSet(object):
         # find and use the common primary key name for it
         cols = [Col.from_json(col_json) for col_json in ds_json[COLS]]
         for colmn in cols:
-            if colmn.type_:
-                if colmn.type_ == PANDAS_INT64:
+            coltype = colmn.get_type()
+            if coltype:
+                if coltype == PANDAS_INT64:
                     df[colmn.name] = df[colmn.name].astype(FLOAT64)
-                df[colmn.name] = df[colmn.name].astype(colmn.type_)
+                df[colmn.name] = df[colmn.name].astype(coltype)
         return cls(ds_json[NAME],
                    ds_json[DESCR],
                    dtype=dtype,
@@ -837,8 +838,8 @@ class DataSet(object):
 
     def convert_cols(self, new_type):
         for colmn in self.cols:
-            colmn.type_ = new_type
-        if new_type in (FLOAT64, INT64, PANDAS_INT64):
+            colmn.set_type(new_type)
+        if col.is_numeric_type(new_type):
             self._cast_cols_to_numeric()
             # There is a Pandas bug with converting strings to Int64.
             # The workaround we use here is from StackOverflow answer
@@ -863,9 +864,8 @@ class DataSet(object):
     def format_cols(self, fmt):
         for col_nm in self.data:
             self.data[col_nm] = self.data[col_nm].map(lambda x: f'{x:{fmt}}')
-            col = self.get_col(col_nm)
-            # why do we make the new type 'object'?
-            col.type_ = 'object'
+            # why do we make the new type OBJECT?
+            self.get_col(col_nm).set_type(col.OBJECT)
 
     def longer_time_to_shorter(
             self,
@@ -1250,7 +1250,7 @@ def _s2l_col(colmn: Col,  # noqa CFQ002
         func = DOMAIN_TO_S2L_METHOD[colmn.get_domain()]
     try:
         series = series.astype(FLOAT64)
-        colmn.type_ = FLOAT64
+        colmn.set_type(FLOAT64)
     except ValueError:
         series = series.resample(freq,
                                  origin=DEF_ORIGIN).agg(FIRST)

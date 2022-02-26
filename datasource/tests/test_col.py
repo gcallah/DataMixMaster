@@ -4,11 +4,29 @@ Test suite for the col module.
 """
 
 import pytest
+import random
 
 import datasource.col as col
 
 TEST_NM = 'test_nm'
 TEST_COL = col.Col(TEST_NM, col.FLOAT64)
+
+
+def test_get_valid_types():
+    """
+    The return should be a list, and we always should have at least
+    one valid type.
+    """
+    types = col.get_valid_types()
+    assert(isinstance(types, list))
+    assert(len(types) > 0)
+
+
+def test_is_valid_type():
+    # We'd better hope "BAD TYPE!!!!" is never a valid type!
+    assert(col.is_valid_type("BAD TYPE!!!!") is False)
+    good_type = random.choice(col.get_valid_types())
+    assert(col.is_valid_type(good_type) is True)
 
 
 def test_hash():
@@ -22,7 +40,7 @@ def test_hash():
 
 def test_from_json():
     """
-    This is a class method: the return should be a Col object.
+    We are testing a class method: the return should be a Col object.
     """
     colmn = col.Col.from_json(
         {
@@ -34,3 +52,19 @@ def test_from_json():
     )
     assert isinstance(colmn, col.Col)
 
+
+def test_bad_type():
+    """
+    Is a junk type rejected?
+    """
+    with pytest.raises(TypeError):
+        TEST_COL.set_type("Blah blah blah")
+
+
+def test_good_type():
+    """
+    Is a good type not rejected?
+    If it is, this will blow up.
+    """
+    good_type = random.choice(col.get_valid_types())
+    TEST_COL.set_type(good_type)
