@@ -5,6 +5,7 @@ import pytest
 
 import data.apis as apis
 import data.cats as cats
+import dataset.stype as styp
 
 
 GARBAGE_API_ID = 'an api id we would never use'
@@ -21,6 +22,16 @@ def api():
     apis.del_api(apis.TEST_API_ID)
 
 
+@pytest.mark.skip("Cat code checking not working yet.")
+def test_create_api_bad_cat():
+    """
+    Test creating an API with a bad cat code.
+    """
+    assert (apis.create_api(apis.TEST_API_ID,
+                            **{apis.STYPE: styp.DAILY,
+                               apis.CAT_CODE: "Garbage Cat!!!!"})
+            == apis.INVALID_CAT_CODE)
+
 def test_API_exists(api):
     """
     Test whether we can tell that an API exists or not.
@@ -31,9 +42,9 @@ def test_API_exists(api):
 
 def test_del_api():
     """
-    Test whether we may delete an API.
+    Test whether we can delete an API.
     """
-    apis.create_api(apis.TEST_API_ID)
+    apis.create_api(apis.TEST_API_ID, **apis.TEST_API_FLDS)
     assert apis.API_exists(apis.TEST_API_ID)
     apis.del_api(apis.TEST_API_ID)
     assert not apis.API_exists(apis.TEST_API_ID)

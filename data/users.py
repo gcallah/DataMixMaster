@@ -4,6 +4,8 @@ This is our interface to our user data.
 import uuid
 import os
 
+import common.log as lg
+
 import data.db_connect as dbc
 
 
@@ -79,7 +81,7 @@ def user_exists(user_email: str):
     Returns True is so, else False.
     """
     user = fetch_user(user_email)
-    print(f"{user=}")
+    lg.log_debug(f"{user=}")
     return user is not None
 
 
@@ -91,7 +93,7 @@ def are_creds_ok(user_email: str, passwd: str):
     Right now it is just a straight compare.
     """
     user = fetch_user(user_email)
-    print(f"{user=}")
+    lg.log_debug(f"{user=}")
     if user is None:
         return False
     return user.get(PASSWD, None) == passwd

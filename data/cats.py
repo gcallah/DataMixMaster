@@ -32,7 +32,7 @@ def fetch_cats():
     """
     Fetch all categories: returns a list.
     """
-    return dbc.fetch_all(db_nm, CAT_COLLECT)
+    return dbc.fetch_all(db_nm, CAT_COLLECT, sort=dbc.ASC, sort_fld=CAT_NM)
 
 
 def fetch_cats_as_dict():
@@ -84,6 +84,7 @@ def cat_exists(code: str):
     Is a category with this code already in the category DB?
     Returns True is so, else False.
     """
+    lg.log_debug("In cat_exists; {code=}")
     cat = fetch_cat(code)
     lg.log_debug(f"{cat=}")
     return cat is not None

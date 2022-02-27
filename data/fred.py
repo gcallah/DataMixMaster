@@ -5,10 +5,8 @@ import typing as t
 import sys
 import os
 
-import data.db_connect as dbc
 # import with `from` to shorten lines later.
-from data.db_connect import insert_doc
-from data.apis import RENAME, DROP, asmbl_api_doc, API_COLLECT
+from data.apis import RENAME, DROP, asmbl_api_doc, create_api
 import common.log as lg
 
 
@@ -26,8 +24,6 @@ FRED_API_KEY = os.getenv('FAK', None)
 FILE_TYPE_FLD = 'file_type'
 FILE_TYPE = 'json'
 FRED_CITE = '[FRED]'
-
-db_nm = dbc.setup_connection(dbc.API_DB)
 
 
 def add_data_source(name: str, stype: str, series_id: str, cat_code: str,
@@ -57,26 +53,19 @@ def add_data_source(name: str, stype: str, series_id: str, cat_code: str,
         API_KEY_FLD: FRED_API_KEY,
         FILE_TYPE_FLD: FILE_TYPE
     }
-    r = insert_doc(
-        db_nm,
-        API_COLLECT,
-        asmbl_api_doc(
-            series_id,
-            f'{name} {FRED_CITE}',
-            stype,
-            series_id,
-            cat_code,
-            domain_type,
-            FRED_OBSERVATIONS,
-            FRED_COL_HDR_KIND,
-            FRED_OBSERVATIONS,
-            FRED_DATA_KIND,
-            FRED_URL,
-            cols=fred_cols,
-            params=fred_params,
-        )
-    )
-    return r
+    fields = asmbl_api_doc(f'{name} {FRED_CITE}',
+                           stype,
+                           series_id,
+                           cat_code,
+                           domain_type,
+                           FRED_OBSERVATIONS,
+                           FRED_COL_HDR_KIND,
+                           FRED_OBSERVATIONS,
+                           FRED_DATA_KIND,
+                           FRED_URL,
+                           cols=fred_cols,
+                           params=fred_params)
+    return create_api(series_id, **fields)
 
 
 # CLI Fields

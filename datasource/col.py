@@ -1,0 +1,131 @@
+
+import json
+
+# import common.log as lg
+import datasource.domain as dom
+
+
+# Col fields
+NAME = 'name'
+COL_TYPE = 'type'
+DOMAIN = 'domain'
+FOOTNOTES = 'footnotes'
+SOURCE = 'source'
+LINK = 'link'
+DATA_DESCR = 'Data Description'
+DEF_DATA_DESCR = 'unmodified'
+
+# Col types:
+FLOAT64 = 'float64'
+OBJECT = 'object'
+INT64 = 'int64'
+PANDAS_INT64 = 'Int64'
+# we'd like to replace `None` with its meaning here:
+VALID_TYPES = [FLOAT64, OBJECT, INT64, PANDAS_INT64, None]
+NUMERIC_TYPES = [FLOAT64, INT64, PANDAS_INT64]
+
+# Domain info:
+DEF_DOMAIN = dom.DEFAULT
+
+
+def get_valid_types():
+    return VALID_TYPES
+
+
+def is_valid_type(candidate: str):
+    return candidate in get_valid_types()
+
+
+def is_numeric_type(candidate: str):
+    return candidate in NUMERIC_TYPES
+
+
+class Col(object):
+    """
+    Contains metadata about a DataSet's column.
+
+    Attributes
+    ----------
+    name: str
+        The column's name.
+    type_: str
+        The column's data type. (e.g. 'float64', 'int64', 'obj', etc.)
+    domain: str
+        The column's domain, which is how is is dealt with when merging
+        different time series.
+    footnotes: dict
+    """
+    @classmethod
+    def from_json(cls, json_dict):
+        return cls(name=json_dict.get(NAME),
+                   type_=json_dict.get(COL_TYPE),
+                   domain=json_dict.get(DOMAIN),
+                   footnotes=json_dict.get(FOOTNOTES))
+
+    def __init__(self,
+                 name: str,
+                 type_: str = None,
+                 domain=dom.DEFAULT,
+                 footnotes: dict = None):
+        self.name = name
+        self.set_type(type_)
+        if isinstance(domain, str):
+            self.domain = dom.Domain(domain)
+        elif domain is None:
+            self.domain = dom.Domain(dom.DEFAULT)
+        else:
+            self.domain = domain
+        self.footnotes = footnotes if footnotes else dict()
+
+    def __str__(self):
+        return repr(self)
+
+    def __repr__(self):
+        return json.dumps(self.to_json(), indent=4)
+
+    def __eq__(self, other):
+        return all([self.name == other.name,
+                    self.type_ == other.type_,
+                    self.domain == other.domain,
+                    self.footnotes == other.footnotes])
+
+    def __hash__(self):
+        return hash(
+            (self.name,
+             self.type_ or "",
+             self.domain or "",
+             str(self.footnotes) or "")
+        )
+
+    def to_json(self) -> dict:
+        return {NAME: self.name,
+                COL_TYPE: self.type_,
+                DOMAIN: self.domain.to_json(),
+                FOOTNOTES: self.footnotes}
+
+    def copy(self):
+        return Col(
+            name=self.name,
+            type_=self.type_,
+            domain=self.domain,
+            footnotes=self.footnotes.copy()
+        )
+
+    def get_name(self):
+        return self.name
+
+    def set_name(self, new_nm):
+        if not isinstance(new_nm, str):
+            raise TypeError(f'Bad type for new_nm: {type(new_nm)=}')
+        self.name = new_nm
+
+    def get_domain(self):
+        return str(self.domain)
+
+    def get_type(self):
+        return self.type_
+
+    def set_type(self, new_type):
+        if not is_valid_type(new_type):
+            raise TypeError(f'Bad type for new_type: {type(new_type)=}')
+        self.type_ = new_type

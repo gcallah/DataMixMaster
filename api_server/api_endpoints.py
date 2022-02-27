@@ -21,6 +21,8 @@ import subscription as sb
 import common.params as prms
 import common.str_utils as su
 
+import datasource.domain as dom
+
 import data.cats as cats
 import data.apis as apis
 import data.utils.api_summary as apisum
@@ -110,6 +112,7 @@ APISUM = '/APIs/summary'
 APISEARCH = '/APIs/search'
 CATS = '/Categories'
 STYPES = '/STypes'
+DOMAINS = '/Domains'
 FETCH_DATA = '/fetch_data'
 HELLO = '/hello'
 CHECKOUT_SESSION = '/create_checkout_session'
@@ -349,6 +352,19 @@ class STypes(Resource):
         return styp.get_valid_stypes()
 
 
+@api.route(f'{DOMAINS}/{LIST}')
+class Domains(Resource):
+    """
+    This endpoint lists all valid stypes: these are varieties of date
+    series our system can handle.
+    """
+    def get(self):
+        """
+        Returns a list of valid stypes.
+        """
+        return dom.get_valid_domains()
+
+
 CAT = 'cat'
 SUBSET = 'subset'
 
@@ -387,7 +403,7 @@ class APISummary(Resource):
         """
         Responds with summary information on all APIs.
         """
-        return apisum.get_and_prep_apis()
+        return apisum.get_summary()
 
 
 SEARCH_FOR = 'search_for'

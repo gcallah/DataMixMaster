@@ -10,19 +10,20 @@ import numpy as np
 import pandas as pd
 import pytest
 
-import aql.new_ds_from_old as newds
+import datasource.domain as dom
 import dataset.primary_key as pk
 import dataset.constants as dsc
 import dataset.data_set as ds
 import dataset.stype as styp
+from dataset.data_set import Col
+from dataset.response_parser import HORIZONTAL, VERTICAL
 import aql
+import aql.new_ds_from_old as newds
 import aql.parse as prs
 import aql.obj as obj
 
 from aql.obj import AQLSourceID, AQLProg
 from aql.parse import parse_aql, ID
-from dataset.data_set import Col
-from dataset.response_parser import HORIZONTAL, VERTICAL
 from aql.tests.decorators import force_external_calls
 
 AQL_DIR = os.getenv("AQL_DIR", default="aql")
@@ -126,7 +127,7 @@ def test_origin_match_l2s_cumulative_weekly(from_api_call):
     """
     d_set1 = ds.get_test_dset(ds.TEST_DS_1W_TUES)
     d_set2 = ds.get_test_dset(ds.TEST_DS_MONTHLY)
-    d_set2.get_col(ds.TEST_COL_NM).domain_type = ds.CUMULATIVE
+    d_set2.get_col(ds.TEST_COL_NM).domain = dom.Domain(dom.CUMULATIVE)
     # first call to from_api_call will result in the first element of
     # this array. The second call will result in the second DataSet.
     from_api_call.side_effect = [

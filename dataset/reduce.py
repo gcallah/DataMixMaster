@@ -12,7 +12,8 @@ from exceptions.exceptions import (
     DTypeMismatchError, STypeMismatchError,
     BadQueryError
 )
-from dataset.data_set import DataSet, Col
+from datasource.col import Col
+from dataset.data_set import DataSet
 
 
 def reduce(dss: List[DataSet], tags: List[str], func: str):

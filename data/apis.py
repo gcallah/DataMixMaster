@@ -3,14 +3,17 @@ This is our interface to our categories data.
 """
 import typing as t
 
+import common.log as lg
+
 import data.db_connect as dbc
 import data.cats as cats
-
-import common.log as lg
+import dataset.stype as styp
 
 SUCCESS = 0
 API_EXISTS = -1
 API_DOESNT_EXIST = -2
+INVALID_STYPE = -3
+INVALID_CAT_CODE = -4
 
 API_COLLECT = 'APIs'
 
@@ -149,14 +152,66 @@ def create_api(api_id: str, **kwargs):
     If an API already has the given code, return API_EXISTS.
     Otherwise, return SUCCESS
     """
+    lg.log_debug(f'{kwargs=}')
     if API_exists(api_id):
+        lg.log_debug('Going to return API_EXISTS for {api_id=}')
         return API_EXISTS
+    elif not styp.is_valid_stype(kwargs[STYPE]):
+        lg.log_debug('Going to return INVALID_STYPE for {kwargs[STYPE]=}')
+        return INVALID_STYPE
+    # elif not cats.cat_exists(kwargs[CAT_CODE]):
+    #    lg.log_debug('Returning INVALID_CAT_CODE for {kwargs[CAT_CODE]=}')
+    #    return INVALID_CAT_CODE
     else:
         doc = {API_ID: api_id}
         doc.update(kwargs)
-        dbc.insert_doc(db_nm, API_COLLECT,
-                       doc)
+        dbc.insert_doc(db_nm, API_COLLECT, doc)
     return SUCCESS
+
+
+def asmbl_api_doc(  # noqa CFQ002
+        name: str,
+        stype_str: str,
+        series_id: str,
+        cat_code: str,
+        domain_type: str,
+        col_hdr_path,
+        col_hdr_kind,
+        data_path,
+        data_kind,
+        url,
+        cols: dict,
+        params: dict,
+):
+    """
+    Assembles an API document for insertion.
+    API_ID is not included in assembly.
+    This is radically incomplete at the moment: it works for FRED APIs,
+    But questionably for any others.
+    """
+
+    ret = {
+        ACTIVE: True,
+        API_NM: name,
+        # we'll have to decide on these values better:
+        SUBSET: {'KouKou': 1, 'SFA': 1, 'Africa': 0, 'Test': 1},
+        DESCR: '',
+        CAT_CODE: cat_code,
+        DTYPE: TIME_SERIES,
+        STYPE: stype_str,
+        COL_HDR_PATH: [col_hdr_path],
+        COL_HDR_KIND: col_hdr_kind,
+        DATA_PATH: [data_path],
+        DATA_KIND: data_kind,
+        URL: url,
+        COLS: cols,
+        PARAMS: params,
+    }
+    if domain_type:
+        # this hardcode to 0 sucks, but not sure what to do
+        # at the moment!
+        ret[COLS][0][DOMAIN_TYPE] = domain_type
+    return ret
 
 
 def API_exists(api_id: str):
@@ -203,6 +258,22 @@ TEST_PARAMS = {
     "file_type": "json"
 }
 
+TEST_API_FLDS = {
+    ACTIVE: True,
+    API_NM: TEST_API_NM,
+    DESCR: TEST_DESCR,
+    CAT_CODE: cats.A_KNOWN_CAT_CODE,
+    DTYPE: TEST_DTYPE,
+    STYPE: TEST_STYPE,
+    COL_HDR_PATH: TEST_COL_HDR_PATH,
+    COL_HDR_KIND: TEST_COL_HDR_KIND,
+    DATA_PATH: TEST_DATA_PATH,
+    DATA_KIND: TEST_DATA_KIND,
+    URL: TEST_URL,
+    PARAMS: TEST_PARAMS,
+    SUBSET: {TEST_SUBSET: IS_SUBSET_MBR},
+}
+
 
 def create_test_api() -> str:
     """
@@ -210,69 +281,10 @@ def create_test_api() -> str:
     """
     ret = create_api(
         TEST_API_ID,
-        **{
-            ACTIVE: True,
-            API_NM: TEST_API_NM,
-            DESCR: TEST_DESCR,
-            CAT_CODE: cats.A_KNOWN_CAT_CODE,
-            DTYPE: TEST_DTYPE,
-            STYPE: TEST_STYPE,
-            COL_HDR_PATH: TEST_COL_HDR_PATH,
-            COL_HDR_KIND: TEST_COL_HDR_KIND,
-            DATA_PATH: TEST_DATA_PATH,
-            DATA_KIND: TEST_DATA_KIND,
-            URL: TEST_URL,
-            PARAMS: TEST_PARAMS,
-            SUBSET: {TEST_SUBSET: IS_SUBSET_MBR},
-        }
+        **TEST_API_FLDS
     )
     # If we try to insert an API that already exists while testing,
     # that is definitly an error that should break the test.
     if ret == API_EXISTS:
         raise Exception(f"An API with id (id={TEST_API_ID}) already exists!")
     return TEST_API_ID
-
-
-def asmbl_api_doc(  # noqa CFQ002
-        api_id: str,
-        name: str,
-        stype_str: str,
-        series_id: str,
-        cat_code: str,
-        domain_type: str,
-        col_hdr_path,
-        col_hdr_kind,
-        data_path,
-        data_kind,
-        url,
-        cols: dict,
-        params: dict,
-):
-    """
-    Assembles an API document for insertion.
-    This is radically incomplete at the moment: it works for FRED APIs,
-    But questionably for any others.
-    """
-    ret = {
-        ACTIVE: True,
-        API_ID: api_id,
-        API_NM: name,
-        # we'll have to decide on these values better:
-        SUBSET: {'KouKou': 1, 'SFA': 1, 'Africa': 0, 'Test': 1},
-        DESCR: '',
-        CAT_CODE: cat_code,
-        DTYPE: TIME_SERIES,
-        STYPE: stype_str,
-        COL_HDR_PATH: [col_hdr_path],
-        COL_HDR_KIND: col_hdr_kind,
-        DATA_PATH: [data_path],
-        DATA_KIND: data_kind,
-        URL: url,
-        COLS: cols,
-        PARAMS: params,
-    }
-    if domain_type:
-        # this hardcode to 0 sucks, but not sure what to do
-        # at the moment!
-        ret[COLS][0][DOMAIN_TYPE] = domain_type
-    return ret
