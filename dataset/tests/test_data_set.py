@@ -12,11 +12,11 @@ import pathlib
 import pytest
 
 import datasource.domain as dom
+import datasource.stype as styp
 import datasource.col as col
 import dataset.time_fmts as tfmt
 import dataset.constants as dsc
 import dataset.primary_key as pk
-import dataset.stype as styp
 import dataset.data_set as ds
 
 from datasource.col import Col, DATA_DESCR, DEF_DATA_DESCR

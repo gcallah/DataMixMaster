@@ -7,7 +7,7 @@ import common.log as lg
 
 import data.db_connect as dbc
 import data.cats as cats
-import dataset.stype as styp
+import datasource.stype as styp
 
 SUCCESS = 0
 API_EXISTS = -1

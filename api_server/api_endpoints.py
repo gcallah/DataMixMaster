@@ -20,8 +20,11 @@ import subscription as sb
 
 import common.params as prms
 import common.str_utils as su
+from exceptions.exceptions import ExceptionWithCodeAndMsg
+from common.log import log_info
 
 import datasource.domain as dom
+import datasource.stype as styp
 
 import data.cats as cats
 import data.apis as apis
@@ -29,9 +32,6 @@ import data.utils.api_summary as apisum
 
 import api_server.api_common as acmn
 import dataset.data_set as ds
-import dataset.stype as styp
-from exceptions.exceptions import ExceptionWithCodeAndMsg
-from common.log import log_info
 from api_server.client import get_page
 import api_server.req_handler as rh
 

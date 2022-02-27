@@ -5,7 +5,7 @@ import pytest
 
 import data.apis as apis
 import data.cats as cats
-import dataset.stype as styp
+import datasource.stype as styp
 
 
 GARBAGE_API_ID = 'an api id we would never use'

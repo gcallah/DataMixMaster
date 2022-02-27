@@ -23,11 +23,11 @@ import werkzeug.exceptions as wz
 import datasource.domain as dom
 from datasource.col import Col
 import datasource.col as col
+import datasource.stype as styp
 import dataset.time_fmts as tfmt
 import dataset.constants as dsc
 import dataset.discover_key as dkey
 import dataset.primary_key as pk
-import dataset.stype as styp
 from dataset.api import call, URL
 
 from dataset.response_parser import extract_df, ORIENTATION, DEF_ORIENTATION
@@ -714,11 +714,17 @@ class DataSet(object):
         self.data.query(cond, inplace=True)
 
     def select_col(self, name):
+        """
+        This reduces a data_set to one? column.
+        Should be renamed.
+        """
         self.cols = [colmn for colmn in self.cols if colmn.get_name() == name]
         self.data = self.data[[name]]
 
     def rename_col(self, old_nm, new_nm):
         colmn = self.get_col(old_nm)
+        if colmn is None:
+            raise IndexError(f'In rename_col {old_nm} not found.')
         colmn.set_name(new_nm)
         self.data = self.data.rename(columns={old_nm: new_nm})
 

@@ -11,9 +11,9 @@ from exceptions.exceptions import (
     BadQueryError
 )
 from datasource.col import Col, SOURCE, DATA_DESCR
+import datasource.stype as styp
 import dataset.constants as dsc
 import dataset.primary_key as pk
-import dataset.stype as styp
 import dataset.data_set as ds
 from dataset.data_set import DataSet
 from dataset.reduce import reduce, ADD, reduce_cols

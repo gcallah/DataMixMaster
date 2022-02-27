@@ -11,10 +11,10 @@ import pandas as pd
 import pytest
 
 import datasource.domain as dom
+import datasource.stype as styp
 import dataset.primary_key as pk
 import dataset.constants as dsc
 import dataset.data_set as ds
-import dataset.stype as styp
 from dataset.data_set import Col
 from dataset.response_parser import HORIZONTAL, VERTICAL
 import aql

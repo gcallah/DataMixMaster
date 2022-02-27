@@ -11,8 +11,8 @@ from aql.parse import (
     ORIGIN, SORT
 )
 from exceptions.exceptions import FileNotFoundErrorWithMsg
+import datasource.stype as styp
 import dataset.data_set as ds
-import dataset.stype as styp
 import common.params as prms
 import common.utils as utl
 from api_server.proc_req import _get_query_str, STRIP_NAN

@@ -6,8 +6,8 @@ We always want a "brand new" DataSet back... for now, a deepcopy.
 """
 from copy import deepcopy
 
+import datasource.stype as styp
 import dataset.time_fmts as tfmt
-import dataset.stype as styp
 import dataset.data_set as ds
 
 FILTER_NAN = 'strip_nan'

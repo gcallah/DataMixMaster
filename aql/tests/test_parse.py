@@ -5,7 +5,7 @@ from pathlib import Path
 
 import pytest
 
-import dataset.stype as styp
+import datasource.stype as styp
 
 from aql.obj import AQLDict, AQLObject
 from aql.parse import (
