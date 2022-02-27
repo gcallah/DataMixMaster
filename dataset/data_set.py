@@ -78,8 +78,8 @@ PANDAS_COL_AXIS = 1
 YEAR_BEGIN_OFFSET = pd.tseries.offsets.YearBegin(1)
 DEF_TYPE = col.FLOAT64
 FLOAT64 = col.FLOAT64
-INT64 = 'int64'
-PANDAS_INT64 = 'Int64'
+INT64 = col.INT64
+PANDAS_INT64 = col.PANDAS_INT64
 VALID_LABELS = ['right', 'left']
 VALID_CLOSED = ['right', 'left']
 LINEAR = 'linear'
@@ -455,9 +455,10 @@ class DataSet(object):
         for colmn in cols:
             coltype = colmn.get_type()
             if coltype:
+                col_name = colmn.get_name()
                 if coltype == PANDAS_INT64:
-                    df[colmn.name] = df[colmn.name].astype(FLOAT64)
-                df[colmn.name] = df[colmn.name].astype(coltype)
+                    df[col_name] = df[col_name].astype(FLOAT64)
+                df[col_name] = df[col_name].astype(coltype)
         return cls(ds_json[NAME],
                    ds_json[DESCR],
                    dtype=dtype,
@@ -504,7 +505,7 @@ class DataSet(object):
         """
         Does this DataSet contain a column named col_nm?
         """
-        return col_nm in [colmn.name for colmn in self.cols]
+        return col_nm in [colmn.get_name() for colmn in self.cols]
 
     def __len__(self):
         """
@@ -561,10 +562,10 @@ class DataSet(object):
         """
         Gets a column by name.
         """
-        cols = [colmn for colmn in self.cols if colmn.name == nm]
-        if not cols:
-            return None
-        return cols[0]
+        for colmn in self.cols:
+            if colmn.get_name() == nm:
+                return colmn
+        return None
 
     def get_index(self):
         return self.data.index
@@ -713,10 +714,7 @@ class DataSet(object):
         self.data.query(cond, inplace=True)
 
     def select_col(self, name):
-        # why a list comprehension? do we have > 1 col with same
-        # name ever?
-        self.cols = [colmn for colmn in self.cols if colmn.name == name]
-        # TODO: custom exception when not one matching col
+        self.cols = [colmn for colmn in self.cols if colmn.get_name() == name]
         self.data = self.data[[name]]
 
     def rename_col(self, old_nm, new_nm):
@@ -842,13 +840,12 @@ class DataSet(object):
         if col.is_numeric_type(new_type):
             self._cast_cols_to_numeric()
             # There is a Pandas bug with converting strings to Int64.
-            # The workaround we use here is from StackOverflow answer
-            # https://stackoverflow.com/a/60024263/9725898
-            # which has links to more information on the bug.
-            # TODO: seek less kludgy work-around;
-            # check if pandas fixed this
+            # Thus we first have to make the col FLOAT64...
             self.data = self.data.astype(FLOAT64)
+        # and NOW we make it the type we really want:
         self.data = self.data.astype(new_type)
+        # TODO: seek less kludgy work-around;
+        # check if pandas fixed this
 
     def _cast_cols_to_numeric(self):
         """
@@ -1688,8 +1685,8 @@ def _disamb_col_names(ds1: DataSet, ds2: DataSet):
 
     """
     for colmn in ds1.cols:
-        if colmn.name in ds2.data:
-            repeat_nm = colmn.name
+        if colmn.get_name() in ds2.data:
+            repeat_nm = colmn.get_name()
             _rename_col(ds1, repeat_nm)
             _rename_col(ds2, repeat_nm)
 
