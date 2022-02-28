@@ -10,6 +10,7 @@ import datasource.col as col
 
 TEST_NM = 'test_nm'
 TEST_COL = col.Col(TEST_NM, col.FLOAT64)
+TEST_COL2 = col.Col(TEST_NM + '2', col.FLOAT64)
 
 
 def test_get_valid_types():
