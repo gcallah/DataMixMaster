@@ -323,21 +323,13 @@ def test_default_column_specs_downsample(from_api_call):
     Test that if the DataSet's frequency does not match the target frequency
     and if the aql does not provide a downsampling function, that we use our
     own downsampling function.
+
+    TODO: This test used to test for an additional case, but we decided to break
+    it up into two test cases for simplicity's sake: Add separate test for 
+    downsampling a constant date column (like FRED's start_date column).
+    The default downsample transformation result in a column with a constant date.
     """
-    index = pd.date_range(start='2020-01-01', periods=24, freq=styp.DAILY)
-    index.name = pk.get_common_pk_nm(dsc.TIME_SERIES, styp.DAILY)
-    data = {'val': ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11',
-                    '12', '13', '14', '15', '16', '17', '18', '19', '20', '21',
-                    '22', '23', '24'],
-            'fetch_date': '2021-01-01'}
-    df = pd.DataFrame(data,
-                      index=index)
-    dset = ds.DataSet(name='test',
-                      descr='test transform from monthly to yearly',
-                      dtype=dsc.TIME_SERIES,
-                      stype=styp.DAILY,
-                      cols=[Col(col_nm) for col_nm in data],
-                      df=df)
+    dset = ds.get_test_dset(ds.TEST_DS_24DAYS)
     from_api_call.return_value = dset
     yaml_text = f"""
     before-queries:
@@ -349,15 +341,15 @@ def test_default_column_specs_downsample(from_api_call):
     post-join:
       filter: strip_nan
     """
-    dset = parse_aql(yaml_text).exec()
+    res_dset = parse_aql(yaml_text).exec()
     correct_index = pd.to_datetime(['2020-01-01', '2020-01-08', '2020-01-15',
                                     '2020-01-22'])
-    correct_data = {'val': [4.0, 11.0, 18.0, 23.0],
-                    'fetch_date': '2021-01-01'}
-    print(f'{dset.data=}')
+    print(f'{res_dset.data=}')
+    correct_data = {ds.TEST_COL_NM: [4.0, 11.0, 18.0, 23.0]}
     correct_df = pd.DataFrame(data=correct_data,
                               index=correct_index)
-    assert dset.data.equals(correct_df)
+    print(f'{correct_df=}')
+    assert res_dset.data.equals(correct_df)
 
 
 def test_default_column_mixed_str_int():
