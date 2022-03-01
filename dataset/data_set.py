@@ -1440,6 +1440,23 @@ TEST_DF_1W_FRI = pd.DataFrame(columns=[TEST_COL_NM],
                               index=pd.date_range('2020-01-10',
                                                   periods=4, freq=styp.WEEKLY,
                                                   name=dsc.DATE))
+# TODO: Init this dataframe like the others. And use TEST_COL_NM for the
+# data column's name.
+TEST_DF_24DAYS = pd.DataFrame(
+    data={
+        TEST_COL_NM: [
+            '1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11',
+            '12', '13', '14', '15', '16', '17', '18', '19', '20', '21',
+            '22', '23', '24'
+        ]
+    },
+    index=pd.date_range(
+        start='2020-01-01',
+        periods=24,
+        freq=styp.DAILY,
+        name=dsc.DATE
+    )
+)
 
 TEST_DS1 = DataSet(name="test dataset 1",
                    descr="test",
@@ -1530,6 +1547,13 @@ TEST_DS_CURRENT_YR = DataSet(name="test ds 1 year",
                                        type_=FLOAT64,
                                        footnotes=dict())],
                              df=TEST_DF_CURRENT_YR)
+
+TEST_DS_24DAYS = DataSet(name='test',
+                         descr='test transform from monthly to yearly',
+                         dtype=dsc.TIME_SERIES,
+                         stype=styp.DAILY,
+                         cols=[Col(name=TEST_COL_NM)],
+                         df=TEST_DF_24DAYS)
 TEST_DS_1W_TUES = DataSet(name="test ds tues weekly",
                           descr="test",
                           dtype=dsc.TIME_SERIES,
