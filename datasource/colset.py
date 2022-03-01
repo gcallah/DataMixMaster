@@ -10,6 +10,8 @@ class ColSet():
     Provide methods for dealing with collections of cols.
     This was a list before this class was created, so we
     provide dunder list methods for backwards compatibility.
+    All the type checks should be gradually eliminated as we
+    cutover to using ColSet methods.
     """
     def __init__(self, cols=None):
         self.cols = []

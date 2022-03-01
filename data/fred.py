@@ -27,7 +27,8 @@ FRED_CITE = '[FRED]'
 
 
 def add_data_source(name: str, stype: str, series_id: str, cat_code: str,
-                    domain_type: t.Optional[str] = None):
+                    domain_type: t.Optional[str] = None,
+                    descr=None, cite=None):
     """
     Adds a FRED datasource to our DB.
 
@@ -64,7 +65,9 @@ def add_data_source(name: str, stype: str, series_id: str, cat_code: str,
                            FRED_DATA_KIND,
                            FRED_URL,
                            cols=fred_cols,
-                           params=fred_params)
+                           params=fred_params,
+                           cite=cite,
+                           descr=descr)
     return create_api(series_id, **fields)
 
 
