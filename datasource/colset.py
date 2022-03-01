@@ -8,6 +8,8 @@ import datasource.col as col
 class ColSet():
     """
     Provide methods for dealing with collections of cols.
+    This was a list before this class was created, so we
+    provide dunder list methods for backwards compatibility.
     """
     def __init__(self, cols=None):
         self.cols = []
@@ -15,10 +17,50 @@ class ColSet():
             if isinstance(colmn, col.Col):
                 self.cols.append(colmn)
             else:
-                raise TypeError(f'Attempt to add {type(colmn)=} to ColSet.')
+                raise TypeError(self._bad_col_msg(colmn))
 
+    def _bad_col_msg(self, colmn):
+        return f'Attempt to add {type(colmn)=} to ColSet.'
+
+    # Here begin list dunder methods:
+    def __str__(self):
+        return str(self.cols)
+
+    def __repr(self):
+        return repr(self.cols)
+
+    def __iter__(self):
+        return iter(self.cols)
+
+    def __len__(self):
+        return len(self.cols)
+
+    def __contains__(self, col_sought):
+        return col_sought in self.cols
+
+    def __add__(self, other):
+        if isinstance(other, ColSet):
+            return ColSet(self.cols + other.cols)
+        elif isinstance(other, list):
+            return ColSet(self.cols + other)
+        else:
+            raise TypeError(f'Adding bad type to ColSet: {type(other)=}')
+
+    def __getitem__(self, index):
+        """
+        This one should definitely go away soon!
+        """
+        return self.cols[index]
+
+    # Now here are the methods we really want outsiders to use:
     def add_col(self, new_col):
         if isinstance(new_col, col.Col):
             self.cols.append(new_col)
         else:
-            raise TypeError(f'Attempt to add {type(colmn)=} to ColSet.')
+            raise TypeError(self._bad_col_msg(new_col))
+
+    def to_json(self):
+        json_ret = []
+        for colmn in self.cols:
+            json_ret.append(colmn.to_json())
+        return json_ret

@@ -23,6 +23,7 @@ import werkzeug.exceptions as wz
 import datasource.domain as dom
 from datasource.col import Col
 import datasource.col as col
+from datasource.colset import ColSet
 import datasource.stype as styp
 import dataset.time_fmts as tfmt
 import dataset.constants as dsc
@@ -476,15 +477,20 @@ class DataSet(object):
                  stype=None,
                  our_hdrs: dict = None,
                  api_resp_hdrs: dict = None,
-                 cols: List[Col] = None,
+                 cols=None,
                  df: Optional[pd.DataFrame] = None,
                  orientation: str = None,
                  order: str = None):
         self.name = name
         self.descr = descr
         self.tag = tag
-        self.cols = cols
+        # This isinstance should go away soon!
+        if isinstance(cols, list):
+            self.cols = ColSet(cols)
+        else:
+            self.cols = cols  # better be a ColSet!
         self.dtype = dtype
+        # This ridiculous bit of stype instancing should go away soon!
         if stype is None:
             self.stype = None
         elif isinstance(stype, str):
