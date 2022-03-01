@@ -1548,11 +1548,12 @@ TEST_DS_CURRENT_YR = DataSet(name="test ds 1 year",
                                        footnotes=dict())],
                              df=TEST_DF_CURRENT_YR)
 
+# TODO consider changing column type to our integer type?
 TEST_DS_24DAYS = DataSet(name='test',
                          descr='test transform from monthly to yearly',
                          dtype=dsc.TIME_SERIES,
                          stype=styp.DAILY,
-                         cols=[Col(name=TEST_COL_NM)],
+                         cols=[Col(name=TEST_COL_NM, type_=col.OBJECT)],
                          df=TEST_DF_24DAYS)
 TEST_DS_1W_TUES = DataSet(name="test ds tues weekly",
                           descr="test",
