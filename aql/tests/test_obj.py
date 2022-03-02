@@ -436,7 +436,7 @@ def test_reduce(from_api_call):
         tag="987654321",
         dtype=dsc.TIME_SERIES,
         stype=styp.MONTHLY,
-        cols=[Col(name=col_nm) for col_nm in col_nms],
+        cols=[Col(name=col_nm, type_=col.UNKNOWN) for col_nm in col_nms],
         df=df
     )
     index2 = pd.date_range(start='1/1/2020', periods=3, freq=styp.MONTHLY)
@@ -454,7 +454,7 @@ def test_reduce(from_api_call):
         tag="123456789",
         dtype=dsc.TIME_SERIES,
         stype=styp.MONTHLY,
-        cols=[Col(name='a'), Col(name='b'), Col(name='c')],
+        cols=[Col(name=col_nm, type_=col.UNKNOWN) for col_nm in col_nms2],
         df=df2
     )
     from_api_call.side_effect = [
@@ -486,7 +486,7 @@ def test_reduce(from_api_call):
         tag="987654321",
         dtype=dsc.TIME_SERIES,
         stype=styp.MONTHLY,
-        cols=[Col(name='a'), Col(name='b'), Col(name='c')],
+        cols=[Col(name=col_nm, type_=col.UNKNOWN) for col_nm in crt_col_nms],
         df=crt_df
     )
     assert res_ds == crt_ds
