@@ -640,7 +640,7 @@ def test_transform_from_yearly_to_monthly(from_api_call):
     data = [1, 2]
     col_nms = ['val']
     cols = [
-        Col(name='val')
+        Col(name='val', type_=col.UNKNOWN)
     ]
     df = pd.DataFrame(data=data,
                       index=index,
@@ -693,7 +693,7 @@ def test_col_formats(from_api_call):
     df = pd.DataFrame(data=data,
                       index=index,
                       columns=col_nms)
-    cols = [Col(name=col_nm) for col_nm in col_nms]
+    cols = [Col(name=col_nm, type_=col.UNKNOWN) for col_nm in col_nms]
     dset = ds.DataSet(name="test ds",
                       descr="test ds",
                       dtype=dsc.TIME_SERIES,
@@ -794,9 +794,9 @@ def test_index_shift(from_api_call):
                       index=index,
                       columns=col_nms)
     cols = [
-        Col(name='a'),
-        Col(name='b'),
-        Col(name='c')
+        Col(name='a', type_=col.UNKNOWN),
+        Col(name='b', type_=col.UNKNOWN),
+        Col(name='c', type_=col.UNKNOWN)
     ]
     dset = ds.DataSet(name='test',
                       descr='test transform from monthly to yearly',
@@ -839,9 +839,9 @@ def test_row_filter(from_api_call):
                       index=index,
                       columns=col_nms)
     cols = [
-        Col(name='a'),
-        Col(name='b'),
-        Col(name='c')
+        Col(name='a', type_=col.UNKNOWN),
+        Col(name='b', type_=col.UNKNOWN),
+        Col(name='c', type_=col.UNKNOWN)
     ]
     dset = ds.DataSet(name='test',
                       descr='test transform from monthly to yearly',
@@ -882,9 +882,9 @@ def test_select_columns(from_api_call):
                       index=index,
                       columns=col_nms)
     cols = [
-        Col(name='a'),
-        Col(name='b'),
-        Col(name='c')
+        Col(name='a', type_=col.UNKNOWN),
+        Col(name='b', type_=col.UNKNOWN),
+        Col(name='c', type_=col.UNKNOWN)
     ]
     dset = ds.DataSet(name='test',
                       descr='test transform from monthly to yearly',
@@ -926,7 +926,7 @@ def test_filter_by_start_date(from_api_call):
                       index=index,
                       columns=col_nms)
     cols = [
-        Col(name='val')
+        Col(name='val', type_=col.UNKNOWN)
     ]
     dset = ds.DataSet(name='test',
                       descr='test transform from monthly to yearly',
