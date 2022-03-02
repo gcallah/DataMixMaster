@@ -12,6 +12,7 @@ import pytest
 
 import datasource.domain as dom
 import datasource.stype as styp
+import datasource.col as col
 import dataset.primary_key as pk
 import dataset.constants as dsc
 import dataset.data_set as ds
@@ -385,7 +386,7 @@ def test_default_column_specs_upsample(from_api_call):
     data = ['1', '2']
     col_nms = ['val']
     cols = [
-        Col(name='val')
+        Col(name='val', type_=col.UNKNOWN)
     ]
     df = pd.DataFrame(data=data,
                       index=index,
@@ -435,7 +436,7 @@ def test_reduce(from_api_call):
         tag="987654321",
         dtype=dsc.TIME_SERIES,
         stype=styp.MONTHLY,
-        cols=[Col(name='a'), Col(name='b'), Col(name='c')],
+        cols=[Col(name=col_nm) for col_nm in col_nms],
         df=df
     )
     index2 = pd.date_range(start='1/1/2020', periods=3, freq=styp.MONTHLY)
@@ -511,7 +512,7 @@ def test_reorient(from_api_call):
                       stype=styp.MONTHLY,
                       df=df,
                       orientation=HORIZONTAL,
-                      cols=[Col(name=nm) for nm in col_nms],
+                      cols=[Col(name=nm, type_=col.UNKNOWN) for nm in col_nms],
     )
     from_api_call.return_value = dset
     yaml_text = """
