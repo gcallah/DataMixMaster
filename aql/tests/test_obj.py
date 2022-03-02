@@ -569,12 +569,13 @@ def test_remove_nan_rows(from_api_call):
     df = pd.DataFrame(data=data,
                       index=index,
                       columns=col_nms)
-    dset = ds.DataSet(name="test ds",
-                      descr="test ds",
-                      dtype=dsc.TIME_SERIES,
-                      stype=styp.MONTHLY,
-                      df=df,
-                      cols=[Col(name=nm) for nm in col_nms],
+    dset = ds.DataSet(
+        name="test ds",
+        descr="test ds",
+        dtype=dsc.TIME_SERIES,
+        stype=styp.MONTHLY,
+        df=df,
+        cols=[Col(name=nm, type_=col.UNKNOWN) for nm in col_nms],
     )
     from_api_call.return_value = dset
     yaml_text = """
@@ -602,12 +603,13 @@ def test_rename_dataset(from_api_call):
     df = pd.DataFrame(data=data,
                       index=index,
                       columns=col_nms)
-    dset = ds.DataSet(name="my name shouldn't end up being this",
-                      descr="test ds",
-                      dtype=dsc.TIME_SERIES,
-                      stype=styp.MONTHLY,
-                      df=df,
-                      cols=[Col(name=nm) for nm in col_nms],
+    dset = ds.DataSet(
+        name="my name shouldn't end up being this",
+        descr="test ds",
+        dtype=dsc.TIME_SERIES,
+        stype=styp.MONTHLY,
+        df=df,
+        cols=[Col(name=nm, type_=col.UNKNOWN) for nm in col_nms],
     )
     from_api_call.return_value = dset
     title = 'I expect that you call me this.'
