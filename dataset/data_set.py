@@ -1599,7 +1599,10 @@ def from_csv_file(file_path: typing.Union[str, pathlib.Path]) -> DataSet:
         dtype=dsc.TIME_SERIES,
         stype=_infer_stype(df),
         df=df,
-        cols=[Col(name=col_nm) for col_nm in df]
+        cols=[
+            Col(name=col_nm,
+                type_=col.UNKNOWN) for col_nm in df
+        ]
     )
 
 

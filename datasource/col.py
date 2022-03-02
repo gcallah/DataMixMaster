@@ -20,8 +20,9 @@ FLOAT64 = 'float64'
 OBJECT = 'object'
 INT64 = 'int64'
 PANDAS_INT64 = 'Int64'
+UNKNOWN = 'unkown'
 # we'd like to replace `None` with its meaning here:
-VALID_TYPES = [FLOAT64, OBJECT, INT64, PANDAS_INT64, None]
+VALID_TYPES = [FLOAT64, OBJECT, INT64, PANDAS_INT64, UNKNOWN, None]
 NUMERIC_TYPES = [FLOAT64, INT64, PANDAS_INT64]
 
 # Domain info:
