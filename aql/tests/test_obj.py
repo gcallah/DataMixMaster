@@ -967,7 +967,7 @@ def test_downsample_origin(from_api_call):
                       index=index,
                       columns=col_nms)
     cols = [
-        Col(name='val')
+        Col(name='val', type_=col.UNKNOWN)
     ]
     dset = ds.DataSet(name='test',
                  descr='test transform from monthly to yearly',
@@ -1040,7 +1040,10 @@ def test_call_one(mock_api_call):
     correct_ds = ds.DataSet(
         name='test_call_one',
         descr='test_call_one',
-        cols=[Col(name='a'), Col(name='b')],
+        cols=[
+            Col(name='a', type_=col.UNKNOWN),
+            Col(name='b', type_=col.UNKNOWN)
+        ],
         df=pd.DataFrame(
             index=pd.date_range(start='1/1/2020', periods=2, freq='1YS'),
             columns=['a', 'b'],
@@ -1074,7 +1077,10 @@ def test_join_two(mock_api_call):
         descr='ds1',
         dtype=dsc.TIME_SERIES,
         stype='1YS',
-        cols=[Col(name='a'), Col(name='b')],
+        cols=[
+            Col(name='a', type_=col.UNKNOWN),
+            Col(name='b', type_=col.UNKNOWN)
+        ],
         df=pd.DataFrame(
             index=pd.date_range(start='1/1/2020', periods=2, freq='1YS'),
             columns=['a', 'b'],
@@ -1089,7 +1095,10 @@ def test_join_two(mock_api_call):
         descr='ds2',
         dtype=dsc.TIME_SERIES,
         stype='1YS',
-        cols=[Col(name='c'), Col(name='d')],
+        cols=[
+            Col(name='c', type_=col.UNKNOWN),
+            Col(name='d', type_=col.UNKNOWN)
+        ],
         df=pd.DataFrame(
             index=pd.date_range(start='1/1/2020', periods=2, freq='1YS'),
             columns=['c', 'd'],
@@ -1115,7 +1124,12 @@ def test_join_two(mock_api_call):
         descr='ds1 + ds2',
         dtype=dsc.TIME_SERIES,
         stype='1YS',
-        cols=[Col(name='a'), Col(name='b'), Col(name='c'), Col(name='d')],
+        cols=[
+            Col(name='a', type_=col.UNKNOWN),
+            Col(name='b', type_=col.UNKNOWN),
+            Col(name='c', type_=col.UNKNOWN),
+            Col(name='d', type_=col.UNKNOWN)
+        ],
         df=pd.DataFrame(
             index=pd.date_range(start='1/1/2020', periods=2, freq='1YS'),
             columns=['a', 'b', 'c', 'd'],
@@ -1148,7 +1162,10 @@ def test_row_join(from_api_call):
         name="ds1",
         descr="first ds",
         tag="0",
-        cols=[Col(name='a'), Col(name='b')],
+        cols=[
+            Col(name='a', type_=col.UNKNOWN),
+            Col(name='b', type_=col.UNKNOWN)
+        ],
         df=pd.DataFrame(
             columns=['a', 'b'],
             data=[[1, 2], [3, 4]]
@@ -1158,7 +1175,10 @@ def test_row_join(from_api_call):
         name="ds2",
         descr="second ds",
         tag="1",
-        cols=[Col(name='a'), Col(name='b')],
+        cols=[
+            Col(name='a', type_=col.UNKNOWN),
+            Col(name='b', type_=col.UNKNOWN)
+        ],
         df=pd.DataFrame(
             columns=['a', 'b'],
             data=[[5, 6], [7, 8]]
@@ -1174,7 +1194,10 @@ def test_row_join(from_api_call):
     correct_ds = ds.DataSet(
         name="ds1 + ds2",
         descr="first ds + second ds",
-        cols=[Col(name='a'), Col(name='b')],
+        cols=[
+            Col(name='a', type_=col.UNKNOWN),
+            Col(name='b', type_=col.UNKNOWN)
+        ],
         df=pd.DataFrame(
             columns=['a', 'b'],
             data=[[1, 2], [3, 4], [5, 6], [7, 8]]
