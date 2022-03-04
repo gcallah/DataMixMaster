@@ -15,11 +15,12 @@ class ColSet():
     """
     def __init__(self, cols=None):
         self.cols = []
-        for colmn in cols:
-            if isinstance(colmn, col.Col):
-                self.cols.append(colmn)
-            else:
-                raise TypeError(self._bad_col_msg(colmn))
+        if cols is not None:
+            for colmn in cols:
+                if isinstance(colmn, col.Col):
+                    self.cols.append(colmn)
+                else:
+                    raise TypeError(self._bad_col_msg(colmn))
 
     def _bad_col_msg(self, colmn):
         return f'Attempt to add {type(colmn)=} to ColSet.'

@@ -18,7 +18,7 @@ import numpy as np
 import typing
 import werkzeug.exceptions as wz
 
-# import common.log as lg
+import common.log as lg
 
 import datasource.domain as dom
 from datasource.col import Col
@@ -66,7 +66,7 @@ ASC = 'asc'
 DESC = 'desc'
 
 ORDER = 'order'
-DEF_JSON_ORIENT = 'index'
+DEF_DF_JSON_ORIENT = 'index'
 PANDAS_TABLE_ORIENT_DATA = 'data'
 DEF_DS_NAME = 'Data Set'
 DEF_DS_DESCR = 'Default Data Set'
@@ -443,10 +443,13 @@ class DataSet(object):
         -------
         DataSet
         """
+        lg.log_debug('In from_json() of DataSet.')
         ds_json = json.loads(ds_json)
         dtype = ds_json[DTYPE]
         stype = styp.SType(ds_json[STYPE])
-        df = pd.read_json(json.dumps(ds_json[DATA]), orient=DEF_JSON_ORIENT)
+        df_json_str = json.dumps(ds_json[DATA])
+        lg.log_debug(f'About to read_json for df; {df_json_str=}.')
+        df = pd.read_json(df_json_str, orient=DEF_DF_JSON_ORIENT)
         df.index = df.index.astype('string')
         if dtype == dsc.TIME_SERIES:
             df.index = pd.to_datetime(df.index)
@@ -455,7 +458,7 @@ class DataSet(object):
         cols = [Col.from_json(col_json) for col_json in ds_json[COLS]]
         for colmn in cols:
             coltype = colmn.get_type()
-            if coltype:
+            if coltype and coltype != col.UNKNOWN:
                 col_name = colmn.get_name()
                 if coltype == PANDAS_INT64:
                     df[col_name] = df[col_name].astype(FLOAT64)
@@ -485,10 +488,13 @@ class DataSet(object):
         self.descr = descr
         self.tag = tag
         # This isinstance should go away soon!
-        if isinstance(cols, list):
+        if cols is None or isinstance(cols, list):
+            lg.log_debug('Setting cols by initing a ColSet.')
             self.cols = ColSet(cols)
+        elif isinstance(cols, ColSet):
+            self.cols = cols
         else:
-            self.cols = cols  # better be a ColSet!
+            raise(TypeError(f'Bad type for DataSet cols: {type(cols)=}'))
         self.dtype = dtype
         # This ridiculous bit of stype instancing should go away soon!
         if stype is None:
@@ -503,8 +509,10 @@ class DataSet(object):
         self.api_resp_hdrs = api_resp_hdrs
         self.orientation = orientation or DEF_ORIENTATION
         self.order = order or DEF_ORDER
-        self.data = df.sort_index(ascending=(self.order.lower() == ASC)) \
-            if (df is not None) else None
+        if df is None:
+            self.data = None  # Maybe later: pd.DataFrame()
+        else:
+            self.data = df.sort_index(ascending=(is_ascend(self.order)))
         self.stats = None
 
     def __contains__(self, col_nm):
@@ -519,7 +527,8 @@ class DataSet(object):
         """
         if self.data is None:
             return 0
-        return len(self.data.index)
+        else:
+            return len(self.data.index)
 
     def __str__(self):
         return "\n".join([
@@ -548,10 +557,7 @@ class DataSet(object):
         ret = True
         ret = ret and self.name == other.name
         ret = ret and set(self.cols) == set(other.cols)
-        if self.data is None:
-            ret = ret and self.data is None and other.data is None
-        else:
-            ret = ret and self.data.equals(other.data)
+        ret = ret and self.data.equals(other.data)
         ret = ret and self.dtype == other.dtype
         ret = ret and self.stype == other.stype
         ret = ret and self.orientation == other.orientation
@@ -576,7 +582,7 @@ class DataSet(object):
     def get_index(self):
         return self.data.index
 
-    def to_json(self, sort=False) -> dict:
+    def to_json(self) -> dict:
         """
         Returns
         -------
@@ -586,12 +592,8 @@ class DataSet(object):
         stype_json = None
         if self.stype is not None:
             stype_json = self.stype.to_json()
-        if sort:
-            cols = self._cols_to_sorted_json()
-            data = self._data_to_sorted_json(cols)
-        else:
-            cols = self._cols_to_json()
-            data = self._data_to_json()
+        cols = self.cols.to_json()
+        data = self._data_to_json()
         return {
             NAME: self.name,
             DESCR: self.descr,
@@ -607,12 +609,24 @@ class DataSet(object):
             ORDER: self.order
         }
 
-    def prep_for_delivery(self):
+    def _data_to_json(self, orient=DEF_DF_JSON_ORIENT):
+        if self.data is None:
+            return None
+        df = self.data.copy(deep=True)
+        if self.is_time_series():
+            date_format = tfmt.get_date_fmt(self.stype)
+            lg.log_debug(f'Index type is {type(df.index)=}')
+            df.index = df.index.strftime(date_format)
+        json_str = df.to_json(orient=orient)
+        return json.loads(json_str)
+
+    def prep_for_delivery(self, order=ASC):
         """
         The intention here is to have a method that does any last
         moment preparation before the DataSet is "sent off" to a
         client. Right now, that means getting the stats.
         """
+        self.sort(order)
         self.calc_stats()
 
     def calc_stats(self):
@@ -634,54 +648,6 @@ class DataSet(object):
         if not self.cols:
             return []
         return [colmn.to_json() for colmn in self.cols]
-
-    def _cols_to_sorted_json(self) -> List[dict]:
-        """
-        Represent our Cols as a jsonifiable list.
-        """
-        if not self.cols:
-            return []
-        index_col = Col(
-            name=pk.get_common_pk_nm(self.dtype, self.stype)
-        ).to_json()
-        return [index_col] + [colmn.to_json() for colmn in self.cols]
-
-    def _data_to_json(self, orient=DEF_JSON_ORIENT) -> dict or None:
-        """
-        Represent our data as a jsonifiable dict.
-        """
-        if self.data is None:
-            return None
-        df = self.data.copy(deep=True)
-        if self.is_time_series():
-            date_format = tfmt.get_date_fmt(self.stype)
-            df.index = df.index.strftime(date_format)
-        json_str = df.to_json(orient=orient)
-        return json.loads(json_str)
-
-    def _data_to_sorted_json(self, cols_json) -> List[dict] or None:
-        """
-        Represent our data as a jsonifiable array.
-        """
-        return [
-            self._sorted_row(index, row, cols_json)
-            for index, row in self.iterrows()
-        ]
-
-    def _sorted_row(self, index, row, cols_json):
-        return self._sorted_row_index(index) \
-               + self._sorted_row_values(row, cols_json)
-
-    def _sorted_row_index(self, index) -> List:
-        index_str = tfmt.fmt_dt(
-            index.to_pydatetime(),
-            tfmt.get_date_fmt(self.stype)
-        )
-        return [index_str]
-
-    def _sorted_row_values(self, row, cols_json) -> List:
-        return [self._fmt_pd_entry_for_json(row[colmn[NAME]])
-                for colmn in cols_json[IDX_COL_POSITION + 1:]]
 
     def _fmt_pd_entry_for_json(self, entry):
         if isinstance(entry, np.int64):
@@ -724,7 +690,8 @@ class DataSet(object):
         This reduces a data_set to one? column.
         Should be renamed.
         """
-        self.cols = [colmn for colmn in self.cols if colmn.get_name() == name]
+        self.cols = ColSet([colmn for colmn in self.cols if colmn.get_name() ==
+                            name])
         self.data = self.data[[name]]
 
     def rename_col(self, old_nm, new_nm):
