@@ -105,9 +105,10 @@ RESET_PW = '/reset_pw'
 VALID_KEY = '/valid_key'
 ENDPOINTS = '/endpoints'
 APIS = '/APIs'
-APISUM = '/APIs/list'
+API_LIST = '/APIs/list'
 APISEARCH = '/APIs/search'
 CATS = '/Categories'
+CAT_LIST = '/Categories/list'
 STYPES = '/STypes'
 DOMAINS = '/Domains'
 FETCH_DATA = '/fetch_data'
@@ -336,6 +337,18 @@ class Cats(Resource):
         return cats.fetch_cats_as_dict()
 
 
+@api.route(CAT_LIST)
+class Categories(Resource):
+    """
+    This endpoint lists all available APIs.
+    """
+    def get(self):
+        """
+        Returns our API categories as a list.
+        """
+        return {"categories": cats.fetch_cats()}
+
+
 @api.route(f'{STYPES}/{LIST}')
 class STypes(Resource):
     """
@@ -389,7 +402,7 @@ class APIs(Resource):
         )
 
 
-@api.route(APISUM)
+@api.route(API_LIST)
 class APISummary(Resource):
     """
     This endpoint summarizes all available external APIs.
