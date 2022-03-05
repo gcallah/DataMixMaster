@@ -45,17 +45,6 @@ IS_SUBSET_MBR = 1  # marks API a member of an API subset
 db_nm = dbc.setup_connection(dbc.API_DB)
 
 
-def API_list_to_API_dict(API_list):
-    """
-    Given a list of APIs, convert it to a dict of APIs,
-    with API_ID as the key.
-    """
-    API_dict = {}
-    for API in API_list:
-        API_dict[API[API_ID]] = API
-    return API_dict
-
-
 def _get_filters(
     active_only: bool,
     cat_code: t.Optional[str],
@@ -91,10 +80,9 @@ def fetch_APIs(
     subset_nm: If None (default), does not filter APIs by what API subsets.
                If a string, returns APIs only belonging to the subset.
     """
-    if (filters := _get_filters(active_only, cat_code, subset_nm)):
-        return dbc.select(db_nm, API_COLLECT, filters=filters)
-    else:
-        return dbc.fetch_all(db_nm, API_COLLECT)
+    filters = _get_filters(active_only, cat_code, subset_nm)
+    return dbc.select(db_nm, API_COLLECT, filters=filters,
+                      sort=dbc.ASC, sort_fld=API_NM)
 
 
 def search_APIs(regex: str):
@@ -131,6 +119,18 @@ def fetch_API(api_id: str):
     """
     return dbc.fetch_one(db_nm, API_COLLECT,
                          filters={API_ID: api_id})
+
+
+def API_list_to_API_dict(API_list):
+    """
+    Given a list of APIs, convert it to a dict of APIs,
+    with API_ID as the key.
+    This is for backwards compatibility, and should go away.
+    """
+    API_dict = {}
+    for API in API_list:
+        API_dict[API[API_ID]] = API
+    return API_dict
 
 
 def fetch_APIs_as_dict(

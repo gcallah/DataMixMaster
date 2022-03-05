@@ -346,7 +346,7 @@ class Categories(Resource):
         """
         Returns our API categories as a list.
         """
-        return {"categories": cats.fetch_cats()}
+        return {"Categories": cats.fetch_cats()}
 
 
 @api.route(f'{STYPES}/{LIST}')
@@ -359,7 +359,7 @@ class STypes(Resource):
         """
         Returns a list of valid stypes.
         """
-        return styp.get_valid_stypes()
+        return {"STypes": styp.get_valid_stypes()}
 
 
 @api.route(f'{DOMAINS}/{LIST}')
@@ -372,7 +372,7 @@ class Domains(Resource):
         """
         Returns a list of valid stypes.
         """
-        return dom.get_valid_domains()
+        return {"Domains": dom.get_valid_domains()}
 
 
 CAT = 'cat'
@@ -413,7 +413,7 @@ class APISummary(Resource):
         """
         Responds with summary information on all APIs.
         """
-        return apisum.get_summary()
+        return {'APIs': apisum.get_summary()}
 
 
 SEARCH_FOR = 'search_for'
