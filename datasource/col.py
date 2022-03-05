@@ -22,7 +22,7 @@ INT64 = 'int64'
 PANDAS_INT64 = 'Int64'
 UNKNOWN = 'unkown'
 # we'd like to replace `None` with its meaning here:
-VALID_TYPES = [FLOAT64, OBJECT, INT64, PANDAS_INT64, UNKNOWN, None]
+VALID_TYPES = [FLOAT64, OBJECT, INT64, PANDAS_INT64, UNKNOWN]
 NUMERIC_TYPES = [FLOAT64, INT64, PANDAS_INT64]
 
 # Domain info:
@@ -69,7 +69,7 @@ class Col(object):
                  domain=dom.DEFAULT,
                  footnotes: dict = None):
         self.name = name
-        self.set_type(type_)
+        self.set_type(type_ or UNKNOWN)
         if isinstance(domain, str):
             self.domain = dom.Domain(domain)
         elif domain is None:
