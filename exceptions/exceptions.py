@@ -33,15 +33,6 @@ class InactiveAPIError(ExceptionWithCodeAndMsg):
         super().__init__(FORBIDDEN, message)
 
 
-class UnknownDataSetFormatError(ExceptionWithCodeAndMsg):
-    """
-    Raised when a user requests that a DataSet
-    be converted into an unknown format.
-    """
-    def __init__(self, message):
-        super().__init__(BAD_REQUEST, message)
-
-
 class APINotFoundError(ExceptionWithCodeAndMsg):
     """
     Raised when an API with the requested id is not in the DB.

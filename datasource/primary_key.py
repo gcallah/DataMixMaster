@@ -22,7 +22,7 @@ _TYPE_TO_PRIMARY_KEY = {
 }
 
 
-def get_common_pk_nm(dtype: str, stype: str) -> str:
+def get_common_pk_nm(dtype=dsc.TIME_SERIES, stype=tfmt.BEG_MONTH) -> str:
     """
     Returns the common primary key name for a data set of the given type.
 

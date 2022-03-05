@@ -13,7 +13,7 @@ import pytest
 import datasource.domain as dom
 import datasource.stype as styp
 import datasource.col as col
-import dataset.primary_key as pk
+import datasource.primary_key as pk
 import dataset.constants as dsc
 import dataset.data_set as ds
 from dataset.data_set import Col
@@ -128,7 +128,7 @@ def test_origin_match_l2s_cumulative_weekly(from_api_call):
     """
     d_set1 = ds.get_test_dset(ds.TEST_DS_1W_TUES)
     d_set2 = ds.get_test_dset(ds.TEST_DS_MONTHLY)
-    d_set2.get_col(ds.TEST_COL_NM).domain = dom.Domain(dom.CUMULATIVE)
+    d_set2.get_col_by_nm(ds.TEST_COL_NM).domain = dom.Domain(dom.CUMULATIVE)
     # first call to from_api_call will result in the first element of
     # this array. The second call will result in the second DataSet.
     from_api_call.side_effect = [

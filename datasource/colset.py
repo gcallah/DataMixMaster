@@ -3,6 +3,7 @@ This module deals with collections of columns.
 """
 
 import datasource.col as col
+import datasource.primary_key as pk
 
 
 class ColSet():
@@ -62,8 +63,17 @@ class ColSet():
         else:
             raise TypeError(self._bad_col_msg(new_col))
 
-    def to_json(self):
+    def get_col_by_nm(self, nm):
+        for colmn in self.cols:
+            if colmn.get_name() == nm:
+                return colmn
+        return None
+
+    def to_json(self, sort=False, stype=None):
         json_ret = []
         for colmn in self.cols:
             json_ret.append(colmn.to_json())
+        if sort:
+            index_col = col.Col(name=pk.get_common_pk_nm(stype=stype)).to_json()
+            json_ret = [index_col] + json_ret
         return json_ret

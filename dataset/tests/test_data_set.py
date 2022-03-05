@@ -14,9 +14,9 @@ import pytest
 import datasource.domain as dom
 import datasource.stype as styp
 import datasource.col as col
+import datasource.primary_key as pk
 import dataset.time_fmts as tfmt
 import dataset.constants as dsc
-import dataset.primary_key as pk
 import dataset.data_set as ds
 
 from datasource.col import Col, DATA_DESCR, DEF_DATA_DESCR
@@ -339,7 +339,7 @@ def test_data_set_copy():
     assert id(ds1) != id(ds2)
     assert id(ds1.data) != id(ds2.data)
     for ds1_col in ds1.cols:
-        ds2_col = ds2.get_col(ds1_col.name)
+        ds2_col = ds2.get_col_by_nm(ds1_col.name)
         assert id(ds1_col) != id(ds2_col)
 
 
@@ -425,7 +425,7 @@ def test_shorter_time_to_longer_for_total():
     longer one.
     """
     dset = copy.deepcopy(ds.TEST_DS1)
-    dset.get_col(ds.TEST_COL_NM).domain = TOTAL_DOM
+    dset.get_col_by_nm(ds.TEST_COL_NM).domain = TOTAL_DOM
     dset.shorter_time_to_longer(styp_str=styp.ANNUALLY)
     assert dset.data[ds.TEST_COL_NM]['2020-01-01'] == 3
 
@@ -437,7 +437,7 @@ def test_s2l_cumulative():
     the last shorter period's value to represent the longer periods value.
     """
     dset = copy.deepcopy(ds.TEST_DS1)
-    dset.get_col(ds.TEST_COL_NM).domain = CUMULATIVE_DOM
+    dset.get_col_by_nm(ds.TEST_COL_NM).domain = CUMULATIVE_DOM
     dset.shorter_time_to_longer(styp_str=styp.ANNUALLY)
     assert dset.data[ds.TEST_COL_NM]['2020-01-01'] == 2
 
@@ -449,7 +449,7 @@ def test_s2l_pcnt_change():
     aggregate the net percent change over the period.
     """
     dset = copy.deepcopy(ds.TEST_DS_PCNT_CHANGE)
-    dset.get_col(ds.TEST_COL_NM).domain = PCNT_CHANGE_DOM
+    dset.get_col_by_nm(ds.TEST_COL_NM).domain = PCNT_CHANGE_DOM
     dset.shorter_time_to_longer(styp_str=styp.QUARTERLY)
     assert 0.495 == pytest.approx(dset.data[ds.TEST_COL_NM]['2020-01-01'],
                                   ABS_ERROR_TOL)
@@ -475,7 +475,7 @@ def test_l2s_for_total():
     evenly into the shorter time intervals.
     """
     dset = copy.deepcopy(ds.TEST_DS_1YR)
-    dset.get_col(ds.TEST_COL_NM).domain = TOTAL_DOM
+    dset.get_col_by_nm(ds.TEST_COL_NM).domain = TOTAL_DOM
     dset.longer_time_to_shorter(stype_str=styp.MONTHLY)
     assert 2 == pytest.approx(dset.data[ds.TEST_COL_NM]['2020-01-01'],
                               ABS_ERROR_TOL)
@@ -490,7 +490,7 @@ def test_l2s_cumulative():
     interpolate.
     """
     dset = copy.deepcopy(ds.TEST_DS_1YR)
-    dset.get_col(ds.TEST_COL_NM).domain = CUMULATIVE_DOM
+    dset.get_col_by_nm(ds.TEST_COL_NM).domain = CUMULATIVE_DOM
     dset.longer_time_to_shorter(stype_str=styp.MONTHLY)
     assert dset.data[ds.TEST_COL_NM]['2020-01-01'] == 0
     assert dset.data[ds.TEST_COL_NM]['2020-12-01'] == 24
@@ -502,7 +502,7 @@ def test_l2s_pcnt_change():
     transforming from longer time periods to shorter ones, we find a
     """
     dset = copy.deepcopy(ds.TEST_DS_PCNT_CHANGE)
-    dset.get_col(ds.TEST_COL_NM).domain = PCNT_CHANGE_DOM
+    dset.get_col_by_nm(ds.TEST_COL_NM).domain = PCNT_CHANGE_DOM
     dset.longer_time_to_shorter(stype_str=styp.DAILY)
     assert 0.003 == pytest.approx(dset.data[ds.TEST_COL_NM]['2020-01-01'],
                                   abs=ABS_ERROR_TOL)
@@ -520,7 +520,7 @@ def test_l2s_cumulative_2():
     extrapolate a value for the first data point of the result dataset.
     """
     dset = copy.deepcopy(ds.TEST_DS_2YR)
-    dset.get_col(ds.TEST_COL_NM).domain = CUMULATIVE_DOM
+    dset.get_col_by_nm(ds.TEST_COL_NM).domain = CUMULATIVE_DOM
     dset.longer_time_to_shorter(stype_str=styp.MONTHLY)
     assert dset.data[ds.TEST_COL_NM]['2020-01-01'] == 12
     assert dset.data[ds.TEST_COL_NM]['2020-12-01'] == 24
@@ -533,7 +533,7 @@ def test_l2s_for_total_current_year():
     Assert that we can l2s a dataset with a "total" column.
     """
     dset = copy.deepcopy(ds.TEST_DS_CURRENT_YR)
-    dset.get_col(ds.TEST_COL_NM).domain = TOTAL_DOM
+    dset.get_col_by_nm(ds.TEST_COL_NM).domain = TOTAL_DOM
     dset.longer_time_to_shorter(stype_str=styp.MONTHLY)
     today = tfmt.now().today()
     assert f'{today.year}-{today.month}-01' in dset.data.index
@@ -573,6 +573,6 @@ def test_reading_cols_from_apis_db(call):
     resp = custom_resp(json_resp=ds.TEST_RESP_JSON)
     call.return_value = api, resp
     dset = ds.from_api_call(NON_EXISTENT_API)
-    assert dset.get_col(new_col_nm)
-    assert dset.get_col(new_col_nm).domain == TOTAL_DOM
-    assert not dset.get_col(ds.TEST_COL2_NM)
+    assert dset.get_col_by_nm(new_col_nm)
+    assert dset.get_col_by_nm(new_col_nm).domain == TOTAL_DOM
+    assert not dset.get_col_by_nm(ds.TEST_COL2_NM)

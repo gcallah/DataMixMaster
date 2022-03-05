@@ -13,7 +13,7 @@ from common.params import API_IDS, API_ID
 import converters.convert as conv
 from dataset.data_set import DataSet, ASC
 from exceptions.exceptions import (
-    UnknownDataSetFormatError, UnknownSubprocessError, SubprocessError
+    UnknownSubprocessError, SubprocessError
     )
 from common.str_utils import is_true
 import api_server.api_common as acmn
@@ -135,23 +135,20 @@ def _get_subproc_env(api_id=None,
     return env
 
 
-def _fmt_ds_resp(ds: DataSet,
-                 fmt: str,
-                 page: bool) -> Response:
+def _fmt_ds_resp(ds: DataSet, fmt: str, page: bool, sort=True) -> Response:
     """
     Returns DataSet in Flask Response according to the prescribed format.
     """
-    f_ds = conv.convert(dset=ds,
-                        fmt=fmt,
-                        page=page)
-    resp = make_response(f_ds)
+    fmtd_ds = conv.convert(dset=ds, fmt=fmt, sort=sort, page=page)
+    resp = make_response(fmtd_ds)
     try:
         return RESP_META[fmt](resp, ds)
     except KeyError:
-        raise UnknownDataSetFormatError(f"Unknown DataSet format: {fmt}")
+        raise ValueError(f"Unknown DataSet format: {fmt}")
 
 
 def json_resp(resp, ds) -> Response:
+    resp.mimetype = 'application/json'
     return resp
 
 
@@ -172,5 +169,4 @@ RESP_META = {
     conv.CSV: csv_resp,
     conv.HTML: html_resp,
     conv.PTML: html_resp,
-    conv.SORTED_JSON: json_resp,
 }

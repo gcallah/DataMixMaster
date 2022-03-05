@@ -24,11 +24,11 @@ import datasource.domain as dom
 from datasource.col import Col
 import datasource.col as col
 from datasource.colset import ColSet
+import datasource.primary_key as pk
 import datasource.stype as styp
 import dataset.time_fmts as tfmt
 import dataset.constants as dsc
 import dataset.discover_key as dkey
-import dataset.primary_key as pk
 from dataset.api import call, URL
 
 from dataset.response_parser import extract_df, ORIENTATION, DEF_ORIENTATION
@@ -173,7 +173,7 @@ def _type_index(dtype, stype_str, df, pk_fmt):
     return df
 
 
-def _sort(_: dict, df: pd.DataFrame):
+def _sort_df_idx(_: dict, df: pd.DataFrame):
     """
     Sorts DataFrame index.
     """
@@ -181,9 +181,9 @@ def _sort(_: dict, df: pd.DataFrame):
 
 
 _KEY_TYPE_METHODS = {
-    DISCOVER: [dkey.discover, _format, _sort],
-    BY_COL_NM: [_by_column_name, _format, _sort],
-    MULTI_COL_DATETIME: [_multi_col_datetime, _format, _sort],
+    DISCOVER: [dkey.discover, _format, _sort_df_idx],
+    BY_COL_NM: [_by_column_name, _format, _sort_df_idx],
+    MULTI_COL_DATETIME: [_multi_col_datetime, _format, _sort_df_idx],
     NO_OP: []
 }
 
@@ -443,12 +443,10 @@ class DataSet(object):
         -------
         DataSet
         """
-        lg.log_debug('In from_json() of DataSet.')
         ds_json = json.loads(ds_json)
         dtype = ds_json[DTYPE]
         stype = styp.SType(ds_json[STYPE])
         df_json_str = json.dumps(ds_json[DATA])
-        lg.log_debug(f'About to read_json for df; {df_json_str=}.')
         df = pd.read_json(df_json_str, orient=DEF_DF_JSON_ORIENT)
         df.index = df.index.astype('string')
         if dtype == dsc.TIME_SERIES:
@@ -519,7 +517,7 @@ class DataSet(object):
         """
         Does this DataSet contain a column named col_nm?
         """
-        return col_nm in [colmn.get_name() for colmn in self.cols]
+        return self.cols.get_col_by_nm(col_nm) is not None
 
     def __len__(self):
         """
@@ -570,19 +568,16 @@ class DataSet(object):
     def is_time_series(self):
         return self.dtype == dsc.TIME_SERIES
 
-    def get_col(self, nm: str):
+    def get_col_by_nm(self, nm: str):
         """
         Gets a column by name.
         """
-        for colmn in self.cols:
-            if colmn.get_name() == nm:
-                return colmn
-        return None
+        return self.cols.get_col_by_nm(nm)
 
     def get_index(self):
         return self.data.index
 
-    def to_json(self) -> dict:
+    def to_json(self, sort=False) -> dict:
         """
         Returns
         -------
@@ -592,8 +587,8 @@ class DataSet(object):
         stype_json = None
         if self.stype is not None:
             stype_json = self.stype.to_json()
-        cols = self.cols.to_json()
-        data = self._data_to_json()
+        cols = self.cols.to_json(sort, self.stype)
+        data = self._data_to_json(sort=sort, cols=cols)
         return {
             NAME: self.name,
             DESCR: self.descr,
@@ -609,22 +604,52 @@ class DataSet(object):
             ORDER: self.order
         }
 
-    def _data_to_json(self, orient=DEF_DF_JSON_ORIENT):
+    def _data_to_json(self, sort=False, orient=DEF_DF_JSON_ORIENT, cols=None):
         if self.data is None:
             return None
-        df = self.data.copy(deep=True)
-        if self.is_time_series():
-            date_format = tfmt.get_date_fmt(self.stype)
-            lg.log_debug(f'Index type is {type(df.index)=}')
-            df.index = df.index.strftime(date_format)
-        json_str = df.to_json(orient=orient)
-        return json.loads(json_str)
+        if not sort:
+            df = self.data.copy(deep=True)
+            if self.is_time_series():
+                date_format = tfmt.get_date_fmt(self.stype)
+                df.index = df.index.strftime(date_format)
+            json_str = df.to_json(orient=orient)
+            return json.loads(json_str)
+        else:
+            return [self._sorted_row(index, row, cols)
+                    for index, row in self.iterrows()]
+
+    def _sorted_row(self, index, row, cols_json):
+        return self._sorted_row_index(index) \
+               + self._sorted_row_values(row, cols_json)
+
+    def _sorted_row_index(self, index) -> List:
+        index_str = tfmt.fmt_dt(
+            index.to_pydatetime(),
+            tfmt.get_date_fmt(self.stype)
+        )
+        return [index_str]
+
+    def _sorted_row_values(self, row, cols_json) -> List:
+        return [self._fmt_pd_val_for_json(row[colmn[NAME]])
+                for colmn in cols_json[IDX_COL_POSITION + 1:]]
+
+    def _fmt_pd_val_for_json(self, val):
+        if isinstance(val, np.int64):
+            ret = int(val)
+        elif isinstance(val, np.float64):
+            if np.isnan(val):
+                ret = None
+            ret = float(val)
+        else:
+            ret = str(val)
+        return ret
 
     def prep_for_delivery(self, order=ASC):
         """
         The intention here is to have a method that does any last
         moment preparation before the DataSet is "sent off" to a
-        client. Right now, that means getting the stats.
+        client. Right now, that means getting the stats and getting
+        the sort order correct.
         """
         self.sort(order)
         self.calc_stats()
@@ -640,14 +665,6 @@ class DataSet(object):
 
     def get_last_date(self):
         return tfmt.np_dt_to_str(self.data.index.values[-1])
-
-    def _cols_to_json(self) -> List[dict]:
-        """
-        Represent our Cols as a jsonifiable list.
-        """
-        if not self.cols:
-            return []
-        return [colmn.to_json() for colmn in self.cols]
 
     def _fmt_pd_entry_for_json(self, entry):
         if isinstance(entry, np.int64):
@@ -695,7 +712,7 @@ class DataSet(object):
         self.data = self.data[[name]]
 
     def rename_col(self, old_nm, new_nm):
-        colmn = self.get_col(old_nm)
+        colmn = self.get_col_by_nm(old_nm)
         if colmn is None:
             raise IndexError(f'In rename_col {old_nm} not found.')
         colmn.set_name(new_nm)
@@ -841,7 +858,7 @@ class DataSet(object):
         for col_nm in self.data:
             self.data[col_nm] = self.data[col_nm].map(lambda x: f'{x:{fmt}}')
             # why do we make the new type OBJECT?
-            self.get_col(col_nm).set_type(col.OBJECT)
+            self.get_col_by_nm(col_nm).set_type(col.OBJECT)
 
     def longer_time_to_shorter(
             self,
@@ -885,7 +902,7 @@ class DataSet(object):
         stype_str: str
             the desired frequency
         """
-        col = self.get_col(col_nm)
+        col = self.get_col_by_nm(col_nm)
         # out of caution, make a deep copy of the series
         # todo: determine if this is really necessary
         series = copy.deepcopy(self.data[col_nm])
@@ -927,7 +944,7 @@ class DataSet(object):
         origin = self._prepare_origin(origin)
         self.data = pd.concat([
             _s2l_col(
-                self.get_col(col_nm),
+                self.get_col_by_nm(col_nm),
                 self.data[col_nm],
                 styp_str,
                 func,

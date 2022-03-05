@@ -18,8 +18,8 @@ import dashboards.which_dash as wd
 import user_auth as ua
 import subscription as sb
 
+# import common.log as lg
 import common.params as prms
-import common.str_utils as su
 from exceptions.exceptions import ExceptionWithCodeAndMsg
 from common.log import log_info
 
@@ -37,10 +37,7 @@ import api_server.req_handler as rh
 
 app = Flask(__name__)
 app.config['RESTX_ERROR_404_HELP'] = False
-app.config['JSON_SORT_KEYS'] = su.is_true(
-    os.getenv('FLASK_JSON_SORT_KEYS', 'False')
-)
-
+app.config['JSON_SORT_KEYS'] = False
 
 SWAG_AUTH_TYPE_FIELD = 'type'
 SWAG_AUTH_TYPE = 'apiKey'
@@ -441,7 +438,7 @@ class FetchData(Resource):
                      'freq': 'The desired result frequency of the result '
                              'dataset.',
                      rh.ORIGIN: 'A date the data should pass through.',
-                     rh.SORT: "The index's sort order.",
+                     rh.SORT: f'The sort order: {ds.ASC} or {ds.DESC}',
                      rh.FILTER: f"Which rows should be filtered, if any. "
                                 f"Currently two options are supported: "
                                 f"{rh.STRIP_NAN} and {rh.NO_FILTER}."})
