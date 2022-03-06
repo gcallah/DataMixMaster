@@ -397,6 +397,20 @@ class DataSeries(object):
         self.series.index = self.series.index - YEAR_BEGIN_OFFSET
 
 
+def fix_col_types(cols, df):
+    """
+    Coerces pandas col types into our preferred types.
+    Modifies DataFrame in place, so no need for a return.
+    """
+    for colmn in cols:
+        coltype = colmn.get_type()
+        if coltype and coltype != col.UNKNOWN:
+            col_name = colmn.get_name()
+            if coltype == PANDAS_INT64:
+                df[col_name] = df[col_name].astype(FLOAT64)
+            df[col_name] = df[col_name].astype(coltype)
+
+
 class DataSet(object):
     """This class represents a distinct collection of data.
 
@@ -451,22 +465,13 @@ class DataSet(object):
         df.index = df.index.astype('string')
         if dtype == dsc.TIME_SERIES:
             df.index = pd.to_datetime(df.index)
-        # TODO: the index doesn't get a name from the json
+        # TODO: If the index doesn't get a name from the json
         # find and use the common primary key name for it
+        # Query: how will getting this help us?
         cols = [Col.from_json(col_json) for col_json in ds_json[COLS]]
-        for colmn in cols:
-            coltype = colmn.get_type()
-            if coltype and coltype != col.UNKNOWN:
-                col_name = colmn.get_name()
-                if coltype == PANDAS_INT64:
-                    df[col_name] = df[col_name].astype(FLOAT64)
-                df[col_name] = df[col_name].astype(coltype)
-        return cls(ds_json[NAME],
-                   ds_json[DESCR],
-                   dtype=dtype,
-                   stype=stype,
-                   cols=cols,
-                   df=df,
+        fix_col_types(cols, df)
+        return cls(ds_json[NAME], ds_json[DESCR], dtype=dtype,
+                   stype=stype, cols=cols, df=df,
                    orientation=ds_json.get(ORIENTATION),
                    order=ds_json.get(ORDER))
 
@@ -830,9 +835,12 @@ class DataSet(object):
         df = self.data
         return df.equals(df.sort_index(ascending=is_ascend(order)))
 
-    def convert_cols(self, new_type):
-        for colmn in self.cols:
-            colmn.set_type(new_type)
+    def retype_cols(self, new_type):
+        """
+        When we get the cols in from an API call, they may not have
+        the correct type. Thus this method.
+        """
+        self.cols.retype_cols(new_type)
         if col.is_numeric_type(new_type):
             self._cast_cols_to_numeric()
             # There is a Pandas bug with converting strings to Int64.
@@ -1030,11 +1038,11 @@ def from_api_call(api_id: Union[str, int]) -> Optional[DataSet]:
         _drop_cols(api, df)
         df = make_pk(api, df)
         cols = _cols_from_api_call(api, df)
-        _rename_cols(api, df, cols)
+        _gen_new_col_nms(api, df, cols)
     else:
         df = _drop_cols_deprecated(api, df)
         df = add_cols(api, df)
-        df = _rename_cols_deprecated(api, df)
+        df = _gen_new_col_nms_deprecated(api, df)
         df = make_pk(api, df)
         cols = _cols_from_api_call_deprecated(api, df)
     return DataSet(
@@ -1290,7 +1298,7 @@ def _drop_cols_deprecated(api: dict, df: pd.DataFrame) -> pd.DataFrame:
     )
 
 
-def _rename_cols(
+def _gen_new_col_nms(
         api: dict,
         df: pd.DataFrame,
         cols: typing.List[Col]
@@ -1310,7 +1318,7 @@ def _rename_cols(
             colmn.set_name(new_name)
 
 
-def _rename_cols_deprecated(
+def _gen_new_col_nms_deprecated(
         api: dict,
         df: pd.DataFrame) -> pd.DataFrame:
     """
@@ -1711,12 +1719,12 @@ def _disamb_col_names(ds1: DataSet, ds2: DataSet):
     for colmn in ds1.cols:
         if colmn.get_name() in ds2.data:
             repeat_nm = colmn.get_name()
-            _rename_col(ds1, repeat_nm)
-            _rename_col(ds2, repeat_nm)
+            _gen_new_col_nm(ds1, repeat_nm)
+            _gen_new_col_nm(ds2, repeat_nm)
 
 
-def _rename_col(ds: DataSet, old_col_nm: str):
-    ds.rename_col(old_col_nm, old_col_nm + f" (from {ds.name})")
+def _gen_new_col_nm(ds: DataSet, old_nm: str):
+    ds.rename_col(old_nm, old_nm + f" (from {ds.name})")
 
 
 def _get_merge_name(ds1: DataSet, ds2: DataSet):

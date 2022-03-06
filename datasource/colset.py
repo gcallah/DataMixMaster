@@ -60,6 +60,10 @@ class ColSet():
     def copy(self):
         return ColSet(cols=[colmn.copy() for colmn in self.cols])
 
+    def retype_cols(self, new_type):
+        for colmn in self.cols:
+            colmn.set_type(new_type)
+
     def add_col(self, new_col):
         if isinstance(new_col, col.Col):
             self.cols.append(new_col)

@@ -34,7 +34,7 @@ def retype_cols(dset: ds.DataSet, new_type: str) -> ds.DataSet:
     Casts all columns of a DataSet to a single type.
     """
     dset = _new_ds(dset)
-    dset.convert_cols(new_type)
+    dset.retype_cols(new_type)
     return dset
 
 
