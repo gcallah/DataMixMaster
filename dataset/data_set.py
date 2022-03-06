@@ -763,7 +763,7 @@ class DataSet(object):
             stype=self.stype,
             our_hdrs=self.our_hdrs,
             api_resp_hdrs=self.api_resp_hdrs,
-            cols=[colmn.copy() for colmn in self.cols],
+            cols=self.cols.copy(),
             df=self.data.copy()
         )
 

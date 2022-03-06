@@ -57,6 +57,9 @@ class ColSet():
         return self.cols[index]
 
     # Now here are the methods we really want outsiders to use:
+    def copy(self):
+        return ColSet(cols=[colmn.copy() for colmn in self.cols])
+
     def add_col(self, new_col):
         if isinstance(new_col, col.Col):
             self.cols.append(new_col)
@@ -74,6 +77,6 @@ class ColSet():
         for colmn in self.cols:
             json_ret.append(colmn.to_json())
         if sort:
-            index_col = col.Col(name=pk.get_common_pk_nm(stype=stype)).to_json()
+            index_col = col.Col(name=pk.get_pk_nm(stype=stype)).to_json()
             json_ret = [index_col] + json_ret
         return json_ret
