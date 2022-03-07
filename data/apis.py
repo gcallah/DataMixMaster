@@ -7,7 +7,10 @@ import common.log as lg
 
 import data.db_connect as dbc
 import data.cats as cats
+import datasource.data_source as dsrc
 import datasource.stype as styp
+
+TIME_SERIES = dsrc.TIME_SERIES
 
 SUCCESS = 0
 API_EXISTS = -1
@@ -35,7 +38,6 @@ COLS = 'cols'
 DOMAIN_TYPE = 'domain_type'
 DROP = 'drop'
 RENAME = 'rename'
-TIME_SERIES = 'time series'
 PARAMS = 'params'
 SUBSET = 'APIsubset'
 IS_SUBSET_MBR = 1  # marks API a member of an API subset
