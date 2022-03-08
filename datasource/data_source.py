@@ -3,16 +3,13 @@ This is our abstract class that describes the base interface
 for all data sources.
 """
 
-from abc import ABC
-import validators
+from abc import ABC, abstractmethod
 
 import data.cats as cats
 import datasource.domain as dom
 
 TIME_SERIES = 'time series'
 DOM_DEFAULT = dom.DEFAULT
-
-URL = 'url'
 
 # col fields:
 DROP = 'drop'
@@ -94,21 +91,23 @@ class DataSource(ABC):
         - Are there columns from the data source we need to ignore?
 
     Here is a rough scetch of what we might need:
+        - name -- obvious
+        - descr -- extended description beyond the name.
+        - dtype_str -- is this a time series, or geo, or what?
+        - stype_str -- what is the period of the series?
+        - cat_code -- what category of data is this?
+        - col_hdr_path -- where do we find the column headers?
+        - col_hdr_kind -- what sort of data structure are they in?
+        - data_path -- where do we find the data?
+        - data_kind -- what sort of data structure is it in?
+        - cols -- a description of ops on the columns, like add or rename.
 
-        name -- obvious
-        descr -- extended description beyond the name.
-        url -- where is the data on the Internet?
-        params -- what do we pass the URL to get our dataset?
-        dtype_str -- is this a time series, or geo, or what?
-        stype_str -- what is the period of the series?
-        series_id -- does the provider give it a code?
-        cat_code -- what category of data is this?
-        col_hdr_path -- where do we find the column headers?
-        col_hdr_kind -- what sort of data structure are they in?
-        data_path -- where do we find the data?
-        data_kind -- what sort of data structure is it in?
-        cols -- a description of operations on the columns, like add or rename.
-        cite -- do we cite someone for the data?
+    Finally, here are somethings we want to DO with a datasource:
+        - store its properties in our database
+        - write out its properties as JSON
+        - use it to fetch the data is describes
+        - populate it with the data we (might) have fetched
+        - check if it has been populated
     """
     def __init__(self, name, cat_code, stype, dtype=TIME_SERIES,
                  cols=None, **kwargs):
@@ -117,14 +116,34 @@ class DataSource(ABC):
         fields, and use **kwargs for the rest.
         """
         if not isinstance(name, str):
-            raise ValueError(f'Source name must be a string; is {type(name)=}')
+            raise TypeError(f'Source name must be a string; is {type(name)=}')
         self.name = name
         if not cats.cats.cat_exists(cat_code):
             raise ValueError(f'Bad cat_code: {cat_code=}')
         self.cat_code = cat_code
-        self.url = None
-        if URL in kwargs:
-            url = kwargs[URL]
-            if not validators.url(url):
-                raise ValueError(f'Invalid URL: {url=}')
-            self.url = url
+        self.populated = False  # Can't populate an abstract data source!
+        self.data = None  # Where to populate the data.
+
+    def is_populated(self):
+        return self.populated
+
+    @abstractmethod
+    def populate(self):
+        """
+        Can't populate an abstract data source!
+        """
+        pass
+
+
+class TestDataSource(DataSource):
+    """
+    Let's provide tests a way to test this abstract class with a concrete
+    instance.
+    We need to override the abstract method populate() in order
+    to instantiate a test object that can be used to test the abstract
+    class.
+    When further abstract methods are added in the future, we must
+    provide concrete instantiations of them here!
+    """
+    def populate(self):
+        self.data = 'Just something to put here!'
