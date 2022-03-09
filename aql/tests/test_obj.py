@@ -523,7 +523,6 @@ def test_rename_dataset():
     """
     dset = ds.get_test_dset(ds.TEST_DS_MONTHLY)
     new_title = 'I expect that you call me this.'
-    assert dset.name != new_title
     aql_prog = parse_aql(f"""
     queries:
       - id: 987654321
@@ -531,10 +530,10 @@ def test_rename_dataset():
     post-join:
       title: {new_title}
     """)
-    with patch("dataset.from_api_call") as from_api_call:
-        from_api_call.return_value = dset
-        dset = aql_prog.exec()
-    assert dset.name == new_title
+    assert dset.name != new_title
+    with ds.mock_from_api_call(dset):
+        res_dset = aql_prog.exec()
+    assert res_dset.name == new_title
 
 
 @patch("dataset.from_api_call")

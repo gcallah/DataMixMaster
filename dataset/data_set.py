@@ -10,6 +10,8 @@ import json
 import time
 import functools
 import pathlib
+import contextlib as ctxt
+import unittest.mock as mock
 from datetime import datetime
 from typing import List, Union, Optional
 
@@ -1577,6 +1579,22 @@ def get_test_dset(dset: DataSet):
     Does a deepcopy so one test doesn't f*(& up another one.
     """
     return copy.deepcopy(dset)
+
+
+@ctxt.contextmanager
+def mock_from_api_call(dset: DataSet):
+    """
+    For use in tests. Mocks the DataSet.from_api_call(...) method so that
+    it returns the given dset.
+
+    Syntax for use:
+
+    with mock_from_api_call(<dset>):
+        <code that relies on dset returned from DataSet.from_api_call(...)>
+    """
+    with mock.patch("dataset.from_api_call") as from_api_call:
+        from_api_call.return_value = dset
+        yield
 
 
 def from_csv_file(file_path: typing.Union[str, pathlib.Path]) -> DataSet:
