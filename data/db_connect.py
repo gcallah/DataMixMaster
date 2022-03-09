@@ -71,7 +71,7 @@ def get_db_variant(db_nm):
     """
     Test DB name is always TEST_PREFIX + DB
     """
-    if envu.flag_on("TEST_MODE"):
+    if envu.flag_on("TEST_DB"):
         db_nm = TEST_PREFIX + db_nm
     return db_nm
 

@@ -64,7 +64,7 @@ def test_connectDB():
 def test_get_db_variant():
     """
     Test we get the proper DB name: since we are
-    running tests, TEST_MODE should be true!
+    running tests, TEST_DB should be true!
     """
     db_var = dbc.get_db_variant(dbc.API_DB)
     assert db_var == dbc.TEST_PREFIX + dbc.API_DB
