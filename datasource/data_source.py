@@ -7,8 +7,11 @@ from abc import ABC, abstractmethod
 
 import data.cats as cats
 import datasource.domain as dom
+import datasource.stype as styp
 
 TIME_SERIES = 'time series'
+A_KNOWN_CAT_CODE = cats.A_KNOWN_CAT_CODE
+DAILY = styp.DAILY
 DOM_DEFAULT = dom.DEFAULT
 
 # col fields:
@@ -118,7 +121,10 @@ class DataSource(ABC):
         if not isinstance(name, str):
             raise TypeError(f'Source name must be a string; is {type(name)=}')
         self.name = name
-        if not cats.cats.cat_exists(cat_code):
+        print(f'{cat_code=}')
+        ecat = cats.cat_exists(cat_code)
+        print(f'{ecat=}')
+        if not ecat:
             raise ValueError(f'Bad cat_code: {cat_code=}')
         self.cat_code = cat_code
         self.populated = False  # Can't populate an abstract data source!
@@ -145,5 +151,8 @@ class TestDataSource(DataSource):
     When further abstract methods are added in the future, we must
     provide concrete instantiations of them here!
     """
+    def __init__(self, name, cat_code, stype):
+        super().__init__(name, cat_code, stype)
+
     def populate(self):
         self.data = 'Just something to put here!'
