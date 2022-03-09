@@ -522,24 +522,10 @@ def test_rename_dataset(from_api_call):
     """
     Test that the AQL query can rename the joined DataSet's name.
     """
-    index = pd.date_range(start='1/1/2020', periods=3, freq=styp.MONTHLY)
-    data = [[1, 2, 3],
-            [11, 22, 33],
-            [111, 222, 333]]
-    col_nms = ['a', 'b', 'c']
-    df = pd.DataFrame(data=data,
-                      index=index,
-                      columns=col_nms)
-    dset = ds.DataSet(
-        name="my name shouldn't end up being this",
-        descr="test ds",
-        dtype=dsc.TIME_SERIES,
-        stype=styp.MONTHLY,
-        df=df,
-        cols=[Col(name=nm, type_=col.UNKNOWN) for nm in col_nms],
-    )
-    from_api_call.return_value = dset
+    dset = ds.get_test_dset(ds.TEST_DS_MONTHLY)
     title = 'I expect that you call me this.'
+    assert dset.name != title
+    from_api_call.return_value = dset
     yaml_text = f"""
     queries:
       - id: 987654321
