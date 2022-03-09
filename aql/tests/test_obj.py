@@ -517,24 +517,24 @@ def test_remove_nan_rows(from_api_call):
     assert dset.data.equals(correct_df)
 
 
-@patch("dataset.from_api_call")
-def test_rename_dataset(from_api_call):
+def test_rename_dataset():
     """
     Test that the AQL query can rename the joined DataSet's name.
     """
     dset = ds.get_test_dset(ds.TEST_DS_MONTHLY)
-    title = 'I expect that you call me this.'
-    assert dset.name != title
-    from_api_call.return_value = dset
-    yaml_text = f"""
+    new_title = 'I expect that you call me this.'
+    assert dset.name != new_title
+    aql_prog = parse_aql(f"""
     queries:
       - id: 987654321
 
     post-join:
-      title: {title}
-    """
-    dset = parse_aql(yaml_text).exec()
-    assert dset.name == title
+      title: {new_title}
+    """)
+    with patch("dataset.from_api_call") as from_api_call:
+        from_api_call.return_value = dset
+        dset = aql_prog.exec()
+    assert dset.name == new_title
 
 
 @patch("dataset.from_api_call")
