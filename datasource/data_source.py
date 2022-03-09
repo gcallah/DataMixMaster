@@ -113,7 +113,7 @@ class DataSource(ABC):
         - check if it has been populated
     """
     def __init__(self, name, cat_code, stype, dtype=TIME_SERIES,
-                 cols=None, **kwargs):
+                 cols={}, **kwargs):
         """
         Let's explicitly name (and require if no default) required
         fields, and use **kwargs for the rest.
@@ -121,12 +121,12 @@ class DataSource(ABC):
         if not isinstance(name, str):
             raise TypeError(f'Source name must be a string; is {type(name)=}')
         self.name = name
-        print(f'{cat_code=}')
-        ecat = cats.cat_exists(cat_code)
-        print(f'{ecat=}')
-        if not ecat:
-            raise ValueError(f'Bad cat_code: {cat_code=}')
+        if not cats.cat_exists(cat_code):
+            raise ValueError(f'Bad {cat_code=}')
         self.cat_code = cat_code
+        if not styp.is_valid_stype(stype):
+            raise ValueError(f'Bad {stype=}')
+        self.cols = SourceColSet(cols)
         self.populated = False  # Can't populate an abstract data source!
         self.data = None  # Where to populate the data.
 
@@ -151,8 +151,8 @@ class TestDataSource(DataSource):
     When further abstract methods are added in the future, we must
     provide concrete instantiations of them here!
     """
-    def __init__(self, name, cat_code, stype):
-        super().__init__(name, cat_code, stype)
+    def __init__(self, name, cat_code, stype, cols={}):
+        super().__init__(name, cat_code, stype, cols=cols)
 
     def populate(self):
         self.data = 'Just something to put here!'
