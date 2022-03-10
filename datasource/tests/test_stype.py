@@ -6,7 +6,7 @@ Tests for stype.py.
 import pytest
 import random
 
-import dataset.stype as styp
+import datasource.stype as styp
 
 
 def test_get_valid_stypes():

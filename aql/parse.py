@@ -6,7 +6,7 @@ Module for parsing an AQL string into an AQL Program.
 """
 import re
 import sys
-from typing import Union, List
+from typing import Union
 
 import yaml
 
@@ -18,7 +18,7 @@ from aql.obj import (
     ResampleColTI, NameColTI, TypeColTI, FormatColTI, AQLTitle, AQLStart,
     AQLFilter, AQLPostJoin, RenameColTI, AQLColSpec, AQLColSpecs, AQLRowCond,
     AQLRowSpec, AQLIndexShift, AQLIndexSpec, AQLSourceID, AQLQuery, AQLField,
-    AQLQueries, AQLOrient, AQLReduce, AQLSort
+    AQLQueries, AQLOrient, AQLSort
 )
 from exceptions.exceptions import BadQueryError
 
@@ -98,47 +98,6 @@ def parse_post_join(section: dict) -> AQLDict:
         dct[nm] = parse_post_join_instr(nm, instr)
     return AQLPostJoin(
         POST_JOIN,
-        dct=dct
-    )
-
-
-def parse_reduce_ids(nm: str, instr: List[str]):
-    """
-    Reduce ids are a list of strings.
-    """
-    return AQLList(nm, [AQLObject(str(o)) for o in instr])
-
-
-def parse_reduce_func(nm: str, instr: str):
-    """
-    A reduce instruction is a string.
-    """
-    return AQLField(nm, instr)
-
-
-IDS = 'ids'
-REDUCE_FUNC = 'func'
-REDUCE_INSTRS = {
-    IDS: parse_reduce_ids,
-    REDUCE_FUNC: parse_reduce_func
-}
-
-
-def parse_reduce_instr(nm, instr):
-    if nm not in REDUCE_INSTRS:
-        raise BadQueryError(f"Unknown reduce instr: {nm}")
-    # print(f"Recognized section {nm}")
-    return REDUCE_INSTRS[nm](nm, instr)
-
-
-def parse_reduce(section: dict) -> AQLReduce:
-    if not section:
-        raise BadQueryError("Reduce section contains no reduce instr.")
-    dct = dict()
-    for nm, instr in section.items():
-        dct[nm] = parse_reduce_instr(nm, instr)
-    return AQLReduce(
-        REDUCE,
         dct=dct
     )
 
@@ -543,15 +502,13 @@ CONSTS = 'consts'
 BEFORE_QUERIES = 'before-queries'
 QUERIES = 'queries'
 JOIN = 'join'
-REDUCE = 'reduce'
 POST_JOIN = 'post-join'
-DEF_PROG_EXEC_ORD = [BEFORE_QUERIES, QUERIES, REDUCE, JOIN, POST_JOIN]
+DEF_PROG_EXEC_ORD = [BEFORE_QUERIES, QUERIES, JOIN, POST_JOIN]
 SECTIONS = {
     CONSTS: parse_consts,
     BEFORE_QUERIES: parse_before_queries,
     QUERIES: parse_queries,
     JOIN: parse_join,
-    REDUCE: parse_reduce,
     POST_JOIN: parse_post_join
 }
 

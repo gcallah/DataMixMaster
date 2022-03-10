@@ -11,10 +11,11 @@ import pandas as pd
 import pytest
 
 import datasource.domain as dom
-import dataset.primary_key as pk
+import datasource.stype as styp
+import datasource.col as col
+import datasource.primary_key as pk
 import dataset.constants as dsc
 import dataset.data_set as ds
-import dataset.stype as styp
 from dataset.data_set import Col
 from dataset.response_parser import HORIZONTAL, VERTICAL
 import aql
@@ -127,7 +128,7 @@ def test_origin_match_l2s_cumulative_weekly(from_api_call):
     """
     d_set1 = ds.get_test_dset(ds.TEST_DS_1W_TUES)
     d_set2 = ds.get_test_dset(ds.TEST_DS_MONTHLY)
-    d_set2.get_col(ds.TEST_COL_NM).domain = dom.Domain(dom.CUMULATIVE)
+    d_set2.get_col_by_nm(ds.TEST_COL_NM).domain = dom.Domain(dom.CUMULATIVE)
     # first call to from_api_call will result in the first element of
     # this array. The second call will result in the second DataSet.
     from_api_call.side_effect = [
@@ -323,21 +324,13 @@ def test_default_column_specs_downsample(from_api_call):
     Test that if the DataSet's frequency does not match the target frequency
     and if the aql does not provide a downsampling function, that we use our
     own downsampling function.
+
+    TODO: This test used to test for an additional case, but we decided to break
+    it up into two test cases for simplicity's sake: Add separate test for 
+    downsampling a constant date column (like FRED's start_date column).
+    The default downsample transformation result in a column with a constant date.
     """
-    index = pd.date_range(start='2020-01-01', periods=24, freq=styp.DAILY)
-    index.name = pk.get_common_pk_nm(dsc.TIME_SERIES, styp.DAILY)
-    data = {'val': ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11',
-                    '12', '13', '14', '15', '16', '17', '18', '19', '20', '21',
-                    '22', '23', '24'],
-            'fetch_date': '2021-01-01'}
-    df = pd.DataFrame(data,
-                      index=index)
-    dset = ds.DataSet(name='test',
-                      descr='test transform from monthly to yearly',
-                      dtype=dsc.TIME_SERIES,
-                      stype=styp.DAILY,
-                      cols=[Col(col_nm) for col_nm in data],
-                      df=df)
+    dset = ds.get_test_dset(ds.TEST_DS_24DAYS)
     from_api_call.return_value = dset
     yaml_text = f"""
     before-queries:
@@ -349,15 +342,15 @@ def test_default_column_specs_downsample(from_api_call):
     post-join:
       filter: strip_nan
     """
-    dset = parse_aql(yaml_text).exec()
+    res_dset = parse_aql(yaml_text).exec()
     correct_index = pd.to_datetime(['2020-01-01', '2020-01-08', '2020-01-15',
                                     '2020-01-22'])
-    correct_data = {'val': [4.0, 11.0, 18.0, 23.0],
-                    'fetch_date': '2021-01-01'}
-    print(f'{dset.data=}')
+    print(f'{res_dset.data=}')
+    correct_data = {ds.TEST_COL_NM: [4.0, 11.0, 18.0, 23.0]}
     correct_df = pd.DataFrame(data=correct_data,
                               index=correct_index)
-    assert dset.data.equals(correct_df)
+    print(f'{correct_df=}')
+    assert res_dset.data.equals(correct_df)
 
 
 def test_default_column_mixed_str_int():
@@ -393,7 +386,7 @@ def test_default_column_specs_upsample(from_api_call):
     data = ['1', '2']
     col_nms = ['val']
     cols = [
-        Col(name='val')
+        Col(name='val', type_=col.UNKNOWN)
     ]
     df = pd.DataFrame(data=data,
                       index=index,
@@ -427,79 +420,6 @@ def test_default_column_specs_upsample(from_api_call):
 
 
 @patch("dataset.from_api_call")
-def test_reduce(from_api_call):
-    index = pd.date_range(start='1/1/2020', periods=3, freq=styp.MONTHLY)
-    index.name = pk.get_common_pk_nm(dsc.TIME_SERIES, styp.MONTHLY)
-    data = [[1, 2, 3],
-            [11, 22, 33],
-            [111, 222, 333]]
-    col_nms = ['a', 'b', 'c']
-    df = pd.DataFrame(data=data,
-                      index=index,
-                      columns=col_nms)
-    ds1 = ds.DataSet(
-        name="test ds",
-        descr="test ds",
-        tag="987654321",
-        dtype=dsc.TIME_SERIES,
-        stype=styp.MONTHLY,
-        cols=[Col(name='a'), Col(name='b'), Col(name='c')],
-        df=df
-    )
-    index2 = pd.date_range(start='1/1/2020', periods=3, freq=styp.MONTHLY)
-    index2.name = pk.get_common_pk_nm(dsc.TIME_SERIES, styp.MONTHLY)
-    data2 = [[1, 2, 3],
-             [11, 22, 33],
-             [111, 222, 333]]
-    col_nms2 = ['a', 'b', 'c']
-    df2 = pd.DataFrame(data=data2,
-                       index=index2,
-                       columns=col_nms2)
-    ds2 = ds.DataSet(
-        name="test ds",
-        descr="test ds",
-        tag="123456789",
-        dtype=dsc.TIME_SERIES,
-        stype=styp.MONTHLY,
-        cols=[Col(name='a'), Col(name='b'), Col(name='c')],
-        df=df2
-    )
-    from_api_call.side_effect = [
-        ds1,
-        ds2
-    ]
-    yaml_text = """
-    queries:
-      - id: 987654321
-      - id: 123456789
-
-    reduce:
-      ids: [987654321, 123456789]
-      func: add
-    """
-    res_ds = parse_aql(yaml_text).exec()
-    crt_index = pd.date_range(start='1/1/2020', periods=3, freq=styp.MONTHLY)
-    crt_index.name = pk.get_common_pk_nm(dsc.TIME_SERIES, styp.MONTHLY)
-    crt_data = [[2, 4, 6],
-                [22, 44, 66],
-                [222, 444, 666]]
-    crt_col_nms = ['a', 'b', 'c']
-    crt_df = pd.DataFrame(data=crt_data,
-                          index=crt_index,
-                          columns=crt_col_nms)
-    crt_ds = ds.DataSet(
-        name="test ds + test ds",
-        descr="test ds + test ds",
-        tag="987654321",
-        dtype=dsc.TIME_SERIES,
-        stype=styp.MONTHLY,
-        cols=[Col(name='a'), Col(name='b'), Col(name='c')],
-        df=crt_df
-    )
-    assert res_ds == crt_ds
-
-
-@patch("dataset.from_api_call")
 def test_reorient(from_api_call):
     """
     Test that we remove the head and tail rows with NaN entries
@@ -519,7 +439,7 @@ def test_reorient(from_api_call):
                       stype=styp.MONTHLY,
                       df=df,
                       orientation=HORIZONTAL,
-                      cols=[Col(name=nm) for nm in col_nms],
+                      cols=[Col(name=nm, type_=col.UNKNOWN) for nm in col_nms],
     )
     from_api_call.return_value = dset
     yaml_text = """
@@ -576,12 +496,13 @@ def test_remove_nan_rows(from_api_call):
     df = pd.DataFrame(data=data,
                       index=index,
                       columns=col_nms)
-    dset = ds.DataSet(name="test ds",
-                      descr="test ds",
-                      dtype=dsc.TIME_SERIES,
-                      stype=styp.MONTHLY,
-                      df=df,
-                      cols=[Col(name=nm) for nm in col_nms],
+    dset = ds.DataSet(
+        name="test ds",
+        descr="test ds",
+        dtype=dsc.TIME_SERIES,
+        stype=styp.MONTHLY,
+        df=df,
+        cols=[Col(name=nm, type_=col.UNKNOWN) for nm in col_nms],
     )
     from_api_call.return_value = dset
     yaml_text = """
@@ -596,37 +517,23 @@ def test_remove_nan_rows(from_api_call):
     assert dset.data.equals(correct_df)
 
 
-@patch("dataset.from_api_call")
-def test_rename_dataset(from_api_call):
+def test_rename_dataset():
     """
     Test that the AQL query can rename the joined DataSet's name.
     """
-    index = pd.date_range(start='1/1/2020', periods=3, freq=styp.MONTHLY)
-    data = [[1, 2, 3],
-            [11, 22, 33],
-            [111, 222, 333]]
-    col_nms = ['a', 'b', 'c']
-    df = pd.DataFrame(data=data,
-                      index=index,
-                      columns=col_nms)
-    dset = ds.DataSet(name="my name shouldn't end up being this",
-                      descr="test ds",
-                      dtype=dsc.TIME_SERIES,
-                      stype=styp.MONTHLY,
-                      df=df,
-                      cols=[Col(name=nm) for nm in col_nms],
-    )
-    from_api_call.return_value = dset
-    title = 'I expect that you call me this.'
-    yaml_text = f"""
+    dset = ds.get_test_dset(ds.TEST_DS_MONTHLY)
+    new_title = 'I expect that you call me this.'
+    aql_prog = parse_aql(f"""
     queries:
       - id: 987654321
 
     post-join:
-      title: {title}
-    """
-    dset = parse_aql(yaml_text).exec()
-    assert dset.name == title
+      title: {new_title}
+    """)
+    assert dset.name != new_title
+    with ds.mock_from_api_call(dset):
+        res_dset = aql_prog.exec()
+    assert res_dset.name == new_title
 
 
 @patch("dataset.from_api_call")
@@ -645,7 +552,7 @@ def test_transform_from_yearly_to_monthly(from_api_call):
     data = [1, 2]
     col_nms = ['val']
     cols = [
-        Col(name='val')
+        Col(name='val', type_=col.UNKNOWN)
     ]
     df = pd.DataFrame(data=data,
                       index=index,
@@ -698,7 +605,7 @@ def test_col_formats(from_api_call):
     df = pd.DataFrame(data=data,
                       index=index,
                       columns=col_nms)
-    cols = [Col(name=col_nm) for col_nm in col_nms]
+    cols = [Col(name=col_nm, type_=col.UNKNOWN) for col_nm in col_nms]
     dset = ds.DataSet(name="test ds",
                       descr="test ds",
                       dtype=dsc.TIME_SERIES,
@@ -799,9 +706,9 @@ def test_index_shift(from_api_call):
                       index=index,
                       columns=col_nms)
     cols = [
-        Col(name='a'),
-        Col(name='b'),
-        Col(name='c')
+        Col(name='a', type_=col.UNKNOWN),
+        Col(name='b', type_=col.UNKNOWN),
+        Col(name='c', type_=col.UNKNOWN)
     ]
     dset = ds.DataSet(name='test',
                       descr='test transform from monthly to yearly',
@@ -844,9 +751,9 @@ def test_row_filter(from_api_call):
                       index=index,
                       columns=col_nms)
     cols = [
-        Col(name='a'),
-        Col(name='b'),
-        Col(name='c')
+        Col(name='a', type_=col.UNKNOWN),
+        Col(name='b', type_=col.UNKNOWN),
+        Col(name='c', type_=col.UNKNOWN)
     ]
     dset = ds.DataSet(name='test',
                       descr='test transform from monthly to yearly',
@@ -887,9 +794,9 @@ def test_select_columns(from_api_call):
                       index=index,
                       columns=col_nms)
     cols = [
-        Col(name='a'),
-        Col(name='b'),
-        Col(name='c')
+        Col(name='a', type_=col.UNKNOWN),
+        Col(name='b', type_=col.UNKNOWN),
+        Col(name='c', type_=col.UNKNOWN)
     ]
     dset = ds.DataSet(name='test',
                       descr='test transform from monthly to yearly',
@@ -931,7 +838,7 @@ def test_filter_by_start_date(from_api_call):
                       index=index,
                       columns=col_nms)
     cols = [
-        Col(name='val')
+        Col(name='val', type_=col.UNKNOWN)
     ]
     dset = ds.DataSet(name='test',
                       descr='test transform from monthly to yearly',
@@ -972,7 +879,7 @@ def test_downsample_origin(from_api_call):
                       index=index,
                       columns=col_nms)
     cols = [
-        Col(name='val')
+        Col(name='val', type_=col.UNKNOWN)
     ]
     dset = ds.DataSet(name='test',
                  descr='test transform from monthly to yearly',
@@ -1045,7 +952,10 @@ def test_call_one(mock_api_call):
     correct_ds = ds.DataSet(
         name='test_call_one',
         descr='test_call_one',
-        cols=[Col(name='a'), Col(name='b')],
+        cols=[
+            Col(name='a', type_=col.UNKNOWN),
+            Col(name='b', type_=col.UNKNOWN)
+        ],
         df=pd.DataFrame(
             index=pd.date_range(start='1/1/2020', periods=2, freq='1YS'),
             columns=['a', 'b'],
@@ -1079,7 +989,10 @@ def test_join_two(mock_api_call):
         descr='ds1',
         dtype=dsc.TIME_SERIES,
         stype='1YS',
-        cols=[Col(name='a'), Col(name='b')],
+        cols=[
+            Col(name='a', type_=col.UNKNOWN),
+            Col(name='b', type_=col.UNKNOWN)
+        ],
         df=pd.DataFrame(
             index=pd.date_range(start='1/1/2020', periods=2, freq='1YS'),
             columns=['a', 'b'],
@@ -1094,7 +1007,10 @@ def test_join_two(mock_api_call):
         descr='ds2',
         dtype=dsc.TIME_SERIES,
         stype='1YS',
-        cols=[Col(name='c'), Col(name='d')],
+        cols=[
+            Col(name='c', type_=col.UNKNOWN),
+            Col(name='d', type_=col.UNKNOWN)
+        ],
         df=pd.DataFrame(
             index=pd.date_range(start='1/1/2020', periods=2, freq='1YS'),
             columns=['c', 'd'],
@@ -1120,7 +1036,12 @@ def test_join_two(mock_api_call):
         descr='ds1 + ds2',
         dtype=dsc.TIME_SERIES,
         stype='1YS',
-        cols=[Col(name='a'), Col(name='b'), Col(name='c'), Col(name='d')],
+        cols=[
+            Col(name='a', type_=col.UNKNOWN),
+            Col(name='b', type_=col.UNKNOWN),
+            Col(name='c', type_=col.UNKNOWN),
+            Col(name='d', type_=col.UNKNOWN)
+        ],
         df=pd.DataFrame(
             index=pd.date_range(start='1/1/2020', periods=2, freq='1YS'),
             columns=['a', 'b', 'c', 'd'],
@@ -1153,7 +1074,10 @@ def test_row_join(from_api_call):
         name="ds1",
         descr="first ds",
         tag="0",
-        cols=[Col(name='a'), Col(name='b')],
+        cols=[
+            Col(name='a', type_=col.UNKNOWN),
+            Col(name='b', type_=col.UNKNOWN)
+        ],
         df=pd.DataFrame(
             columns=['a', 'b'],
             data=[[1, 2], [3, 4]]
@@ -1163,7 +1087,10 @@ def test_row_join(from_api_call):
         name="ds2",
         descr="second ds",
         tag="1",
-        cols=[Col(name='a'), Col(name='b')],
+        cols=[
+            Col(name='a', type_=col.UNKNOWN),
+            Col(name='b', type_=col.UNKNOWN)
+        ],
         df=pd.DataFrame(
             columns=['a', 'b'],
             data=[[5, 6], [7, 8]]
@@ -1179,7 +1106,10 @@ def test_row_join(from_api_call):
     correct_ds = ds.DataSet(
         name="ds1 + ds2",
         descr="first ds + second ds",
-        cols=[Col(name='a'), Col(name='b')],
+        cols=[
+            Col(name='a', type_=col.UNKNOWN),
+            Col(name='b', type_=col.UNKNOWN)
+        ],
         df=pd.DataFrame(
             columns=['a', 'b'],
             data=[[1, 2], [3, 4], [5, 6], [7, 8]]

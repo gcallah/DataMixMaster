@@ -7,7 +7,10 @@ import common.log as lg
 
 import data.db_connect as dbc
 import data.cats as cats
-import dataset.stype as styp
+import datasource.data_source as dsrc
+import datasource.stype as styp
+
+TIME_SERIES = dsrc.TIME_SERIES
 
 SUCCESS = 0
 API_EXISTS = -1
@@ -26,6 +29,7 @@ STYPE = 'stype'
 ACTIVE = 'active'
 DESCR = 'descr'
 URL = 'url'
+CITE = 'cite'
 COL_HDR_PATH = 'col_hdr_path'
 COL_HDR_KIND = 'col_hdr_kind'
 DATA_PATH = 'data_path'
@@ -34,7 +38,6 @@ COLS = 'cols'
 DOMAIN_TYPE = 'domain_type'
 DROP = 'drop'
 RENAME = 'rename'
-TIME_SERIES = 'time series'
 PARAMS = 'params'
 SUBSET = 'APIsubset'
 IS_SUBSET_MBR = 1  # marks API a member of an API subset
@@ -42,17 +45,6 @@ IS_SUBSET_MBR = 1  # marks API a member of an API subset
 
 # In the future, maybe we handle this differently.
 db_nm = dbc.setup_connection(dbc.API_DB)
-
-
-def API_list_to_API_dict(API_list):
-    """
-    Given a list of APIs, convert it to a dict of APIs,
-    with API_ID as the key.
-    """
-    API_dict = {}
-    for API in API_list:
-        API_dict[API[API_ID]] = API
-    return API_dict
 
 
 def _get_filters(
@@ -90,10 +82,9 @@ def fetch_APIs(
     subset_nm: If None (default), does not filter APIs by what API subsets.
                If a string, returns APIs only belonging to the subset.
     """
-    if (filters := _get_filters(active_only, cat_code, subset_nm)):
-        return dbc.select(db_nm, API_COLLECT, filters=filters)
-    else:
-        return dbc.fetch_all(db_nm, API_COLLECT)
+    filters = _get_filters(active_only, cat_code, subset_nm)
+    return dbc.select(db_nm, API_COLLECT, filters=filters,
+                      sort=dbc.ASC, sort_fld=API_NM)
 
 
 def search_APIs(regex: str):
@@ -132,6 +123,18 @@ def fetch_API(api_id: str):
                          filters={API_ID: api_id})
 
 
+def API_list_to_API_dict(API_list):
+    """
+    Given a list of APIs, convert it to a dict of APIs,
+    with API_ID as the key.
+    This is for backwards compatibility, and should go away.
+    """
+    API_dict = {}
+    for API in API_list:
+        API_dict[API[API_ID]] = API
+    return API_dict
+
+
 def fetch_APIs_as_dict(
     active_only: bool = True,
     cat_code: t.Optional[str] = None,
@@ -154,10 +157,8 @@ def create_api(api_id: str, **kwargs):
     """
     lg.log_debug(f'{kwargs=}')
     if API_exists(api_id):
-        lg.log_debug('Going to return API_EXISTS for {api_id=}')
         return API_EXISTS
     elif not styp.is_valid_stype(kwargs[STYPE]):
-        lg.log_debug('Going to return INVALID_STYPE for {kwargs[STYPE]=}')
         return INVALID_STYPE
     # elif not cats.cat_exists(kwargs[CAT_CODE]):
     #    lg.log_debug('Returning INVALID_CAT_CODE for {kwargs[CAT_CODE]=}')
@@ -182,6 +183,8 @@ def asmbl_api_doc(  # noqa CFQ002
         url,
         cols: dict,
         params: dict,
+        cite=None,
+        descr=None
 ):
     """
     Assembles an API document for insertion.
@@ -195,7 +198,6 @@ def asmbl_api_doc(  # noqa CFQ002
         API_NM: name,
         # we'll have to decide on these values better:
         SUBSET: {'KouKou': 1, 'SFA': 1, 'Africa': 0, 'Test': 1},
-        DESCR: '',
         CAT_CODE: cat_code,
         DTYPE: TIME_SERIES,
         STYPE: stype_str,
@@ -206,6 +208,8 @@ def asmbl_api_doc(  # noqa CFQ002
         URL: url,
         COLS: cols,
         PARAMS: params,
+        CITE: cite,
+        DESCR: descr,
     }
     if domain_type:
         # this hardcode to 0 sucks, but not sure what to do

@@ -54,10 +54,8 @@ def fetch_ds() -> ds.DataSet:
         sort=prms.get_prop(SORT),
         filtr=prms.get_prop(FILTER)
     )
-    lg.log_debug(f"In sub-process; {query_str=}")
     prog = parse_aql(query_str, **prms.to_dict(props))
     if impl.implemented(prog):
-        lg.log_debug(f"In sub-process; prog={str(prog)}")
         return prog.exec()
     else:
         # todo: write test where this is raised
@@ -148,9 +146,7 @@ def main():
         payload = ex.description
     else:
         http_code = OK
-        lg.log_debug('about to json dset in proc_req')
-        payload = json.dumps(dset.to_json())
-        lg.log_debug('through json dset in proc_req')
+        payload = json.dumps(dset.to_json(), sort_keys=False)
     print_response(http_code, payload)
 
 

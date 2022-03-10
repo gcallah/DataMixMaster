@@ -8,22 +8,17 @@ import converters.html_conv as hconv
 import converters.ptml_conv as pconv
 
 JSON = 'json'
-SORTED_JSON = 'sorted_json'
 CSV = 'csv'
 HTML = 'html'
 PTML = 'ptml'
 
 
-def convert(dset: ds.DataSet, fmt: str, **kwargs):
-    return _CONVERTERS[fmt](dset, **kwargs)
+def convert(dset: ds.DataSet, fmt: str, sort=False, **kwargs):
+    return _CONVERTERS[fmt](dset, sort=sort, **kwargs)
 
 
-def to_json(dset: ds.DataSet, **kwargs):
-    return dset.to_json()
-
-
-def to_sorted_json(dset: ds.DataSet, **kwargs):
-    return dset.to_json(sort=True)
+def to_json(dset: ds.DataSet, sort=False, **kwargs):
+    return dset.to_json(sort)
 
 
 def to_csv(dset: ds.DataSet, **kwargs):
@@ -42,6 +37,5 @@ _CONVERTERS = {
     JSON: to_json,
     CSV: to_csv,
     HTML: to_html,
-    PTML: to_ptml,
-    SORTED_JSON: to_sorted_json
+    PTML: to_ptml
 }

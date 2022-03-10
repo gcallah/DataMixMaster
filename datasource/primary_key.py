@@ -22,9 +22,18 @@ _TYPE_TO_PRIMARY_KEY = {
 }
 
 
-def get_common_pk_nm(dtype: str, stype: str) -> str:
+def get_common_pk_nm(dtype=dsc.TIME_SERIES, stype=tfmt.BEG_MONTH) -> str:
     """
-    Returns the common primary key name for a data set of the given type.
+    This func name is too long, and the meaning of "common" unclear.
+    But I don't want to change lots of code all at once, so this exists as
+    a pass-through that should go away.
+    """
+    return get_pk_nm(dtype=dtype, stype=stype)
+
+
+def get_pk_nm(dtype=dsc.TIME_SERIES, stype=tfmt.BEG_MONTH) -> str:
+    """
+    Returns the primary key name for a data set of the given type.
 
     Parameters
     ----------
@@ -36,7 +45,7 @@ def get_common_pk_nm(dtype: str, stype: str) -> str:
     Returns
     -------
     str
-        The common name of the DataSet's primary key.
+        The name of the DataSet's primary key.
         We don't handle anything other than time series for now!
     """
     return dsc.DATE

@@ -68,7 +68,7 @@ def main():
 
 def _set_custom_footnotes(ds: DataSet, state_col_info):
     for c, info in state_col_info.items():
-        col = ds.get_col(info[NEW_NAME])
+        col = ds.get_col_by_nm(info[NEW_NAME])
         data_descr = info[DATA_DESCR]
         if data_descr:
             col.footnotes[DATA_DESCR] = data_descr

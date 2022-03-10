@@ -6,8 +6,8 @@ import pytest
 import pandas as pd
 
 from exceptions.exceptions import APIConfigurationError
+import datasource.stype as styp
 import dataset.constants as dsc
-import dataset.stype as styp
 import dataset.response_parser as rp
 from dataset.response_parser import (
     _ColGetter, KEY, VALUE,

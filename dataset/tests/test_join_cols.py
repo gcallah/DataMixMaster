@@ -7,15 +7,15 @@ import pandas as pd
 import pytest
 
 from datasource.col import Col
+import datasource.stype as styp
+import datasource.primary_key as pk
 import dataset.constants as dsc
-import dataset.primary_key as pk
-import dataset.stype as styp
 import dataset.data_set as ds
 
 TEST_DATA_DIR = pathlib.Path(os.getenv('TEST_DATA_DIR', '../test_data'))
 
 
-def test_outer_join():
+def test_overlap_join():
     """
     Test joining two DataSets whose primary key overlaps somewhat,
     but not entirely.

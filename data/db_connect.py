@@ -71,7 +71,7 @@ def get_db_variant(db_nm):
     """
     Test DB name is always TEST_PREFIX + DB
     """
-    if envu.flag_on("TEST_MODE"):
+    if envu.flag_on("TEST_DB"):
         db_nm = TEST_PREFIX + db_nm
     return db_nm
 
@@ -136,26 +136,32 @@ def del_one(db_nm, collect_nm, filters={}):
     return client[db_nm][collect_nm].delete_one(filters)
 
 
+def _asmbl_sort_cond(sort=NO_SORT, sort_fld='_id'):
+    sort_cond = []
+    if sort != NO_SORT:
+        sort_cond.append((f'{sort_fld}', sort))
+    return sort_cond
+
+
 def fetch_all(db_nm, collect_nm, sort=NO_SORT, sort_fld='_id'):
     """
     Returns all docs from a collection.
     `sort` can be DESC, NO_SORT, or ASC.
     """
     all_docs = []
-    sort_cond = []
-    if sort != NO_SORT:
-        sort_cond.append((f'{sort_fld}', sort))
+    sort_cond = _asmbl_sort_cond(sort=sort, sort_fld=sort_fld)
     for doc in client[db_nm][collect_nm].find(sort=sort_cond):
         all_docs.append(json.loads(bsutil.dumps(doc)))
     return all_docs
 
 
-def select(db_nm, collect_nm, filters={}):
+def select(db_nm, collect_nm, filters={}, sort=NO_SORT, sort_fld='_id'):
     """
     Select records from a collection matching filters.
     """
     selected_docs = []
-    for doc in client[db_nm][collect_nm].find(filters):
+    sort_cond = _asmbl_sort_cond(sort=sort, sort_fld=sort_fld)
+    for doc in client[db_nm][collect_nm].find(filters, sort=sort_cond):
         selected_docs.append(json.loads(bsutil.dumps(doc)))
     return selected_docs
 

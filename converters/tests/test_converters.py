@@ -39,16 +39,6 @@ def test_ptml():
     )
 
 
-def test_sorted_json():
-    """
-    Our JSON return should be a dictionary:
-    """
-    assert isinstance(
-        conv.convert(ds.get_test_dset(ds.TEST_DS1), conv.SORTED_JSON),
-        dict
-    )
-
-
 def test_csv():
     """
     Our CSV return should be a string:

@@ -10,6 +10,8 @@ import json
 import time
 import functools
 import pathlib
+import contextlib as ctxt
+import unittest.mock as mock
 from datetime import datetime
 from typing import List, Union, Optional
 
@@ -18,16 +20,17 @@ import numpy as np
 import typing
 import werkzeug.exceptions as wz
 
-# import common.log as lg
+import common.log as lg
 
 import datasource.domain as dom
 from datasource.col import Col
 import datasource.col as col
+from datasource.colset import ColSet
+import datasource.primary_key as pk
+import datasource.stype as styp
 import dataset.time_fmts as tfmt
 import dataset.constants as dsc
 import dataset.discover_key as dkey
-import dataset.primary_key as pk
-import dataset.stype as styp
 from dataset.api import call, URL
 
 from dataset.response_parser import extract_df, ORIENTATION, DEF_ORIENTATION
@@ -65,7 +68,7 @@ ASC = 'asc'
 DESC = 'desc'
 
 ORDER = 'order'
-DEF_JSON_ORIENT = 'index'
+DEF_DF_JSON_ORIENT = 'index'
 PANDAS_TABLE_ORIENT_DATA = 'data'
 DEF_DS_NAME = 'Data Set'
 DEF_DS_DESCR = 'Default Data Set'
@@ -78,8 +81,8 @@ PANDAS_COL_AXIS = 1
 YEAR_BEGIN_OFFSET = pd.tseries.offsets.YearBegin(1)
 DEF_TYPE = col.FLOAT64
 FLOAT64 = col.FLOAT64
-INT64 = 'int64'
-PANDAS_INT64 = 'Int64'
+INT64 = col.INT64
+PANDAS_INT64 = col.PANDAS_INT64
 VALID_LABELS = ['right', 'left']
 VALID_CLOSED = ['right', 'left']
 LINEAR = 'linear'
@@ -172,7 +175,7 @@ def _type_index(dtype, stype_str, df, pk_fmt):
     return df
 
 
-def _sort(_: dict, df: pd.DataFrame):
+def _sort_df_idx(_: dict, df: pd.DataFrame):
     """
     Sorts DataFrame index.
     """
@@ -180,9 +183,9 @@ def _sort(_: dict, df: pd.DataFrame):
 
 
 _KEY_TYPE_METHODS = {
-    DISCOVER: [dkey.discover, _format, _sort],
-    BY_COL_NM: [_by_column_name, _format, _sort],
-    MULTI_COL_DATETIME: [_multi_col_datetime, _format, _sort],
+    DISCOVER: [dkey.discover, _format, _sort_df_idx],
+    BY_COL_NM: [_by_column_name, _format, _sort_df_idx],
+    MULTI_COL_DATETIME: [_multi_col_datetime, _format, _sort_df_idx],
     NO_OP: []
 }
 
@@ -396,6 +399,20 @@ class DataSeries(object):
         self.series.index = self.series.index - YEAR_BEGIN_OFFSET
 
 
+def fix_col_types(cols, df):
+    """
+    Coerces pandas col types into our preferred types.
+    Modifies DataFrame in place, so no need for a return.
+    """
+    for colmn in cols:
+        coltype = colmn.get_type()
+        if coltype and coltype != col.UNKNOWN:
+            col_name = colmn.get_name()
+            if coltype == PANDAS_INT64:
+                df[col_name] = df[col_name].astype(FLOAT64)
+            df[col_name] = df[col_name].astype(coltype)
+
+
 class DataSet(object):
     """This class represents a distinct collection of data.
 
@@ -445,25 +462,18 @@ class DataSet(object):
         ds_json = json.loads(ds_json)
         dtype = ds_json[DTYPE]
         stype = styp.SType(ds_json[STYPE])
-        df = pd.read_json(json.dumps(ds_json[DATA]), orient=DEF_JSON_ORIENT)
+        df_json_str = json.dumps(ds_json[DATA])
+        df = pd.read_json(df_json_str, orient=DEF_DF_JSON_ORIENT)
         df.index = df.index.astype('string')
         if dtype == dsc.TIME_SERIES:
             df.index = pd.to_datetime(df.index)
-        # TODO: the index doesn't get a name from the json
+        # TODO: If the index doesn't get a name from the json
         # find and use the common primary key name for it
+        # Query: how will getting this help us?
         cols = [Col.from_json(col_json) for col_json in ds_json[COLS]]
-        for colmn in cols:
-            coltype = colmn.get_type()
-            if coltype:
-                if coltype == PANDAS_INT64:
-                    df[colmn.name] = df[colmn.name].astype(FLOAT64)
-                df[colmn.name] = df[colmn.name].astype(coltype)
-        return cls(ds_json[NAME],
-                   ds_json[DESCR],
-                   dtype=dtype,
-                   stype=stype,
-                   cols=cols,
-                   df=df,
+        fix_col_types(cols, df)
+        return cls(ds_json[NAME], ds_json[DESCR], dtype=dtype,
+                   stype=stype, cols=cols, df=df,
                    orientation=ds_json.get(ORIENTATION),
                    order=ds_json.get(ORDER))
 
@@ -475,15 +485,23 @@ class DataSet(object):
                  stype=None,
                  our_hdrs: dict = None,
                  api_resp_hdrs: dict = None,
-                 cols: List[Col] = None,
+                 cols=None,
                  df: Optional[pd.DataFrame] = None,
                  orientation: str = None,
                  order: str = None):
         self.name = name
         self.descr = descr
         self.tag = tag
-        self.cols = cols
+        # This isinstance should go away soon!
+        if cols is None or isinstance(cols, list):
+            lg.log_debug('Setting cols by initing a ColSet.')
+            self.cols = ColSet(cols)
+        elif isinstance(cols, ColSet):
+            self.cols = cols
+        else:
+            raise(TypeError(f'Bad type for DataSet cols: {type(cols)=}'))
         self.dtype = dtype
+        # This ridiculous bit of stype instancing should go away soon!
         if stype is None:
             self.stype = None
         elif isinstance(stype, str):
@@ -496,15 +514,17 @@ class DataSet(object):
         self.api_resp_hdrs = api_resp_hdrs
         self.orientation = orientation or DEF_ORIENTATION
         self.order = order or DEF_ORDER
-        self.data = df.sort_index(ascending=(self.order.lower() == ASC)) \
-            if (df is not None) else None
+        if df is None:
+            self.data = None  # Maybe later: pd.DataFrame()
+        else:
+            self.data = df.sort_index(ascending=(is_ascend(self.order)))
         self.stats = None
 
     def __contains__(self, col_nm):
         """
         Does this DataSet contain a column named col_nm?
         """
-        return col_nm in [colmn.name for colmn in self.cols]
+        return self.cols.get_col_by_nm(col_nm) is not None
 
     def __len__(self):
         """
@@ -512,7 +532,8 @@ class DataSet(object):
         """
         if self.data is None:
             return 0
-        return len(self.data.index)
+        else:
+            return len(self.data.index)
 
     def __str__(self):
         return "\n".join([
@@ -541,10 +562,7 @@ class DataSet(object):
         ret = True
         ret = ret and self.name == other.name
         ret = ret and set(self.cols) == set(other.cols)
-        if self.data is None:
-            ret = ret and self.data is None and other.data is None
-        else:
-            ret = ret and self.data.equals(other.data)
+        ret = ret and self.data.equals(other.data)
         ret = ret and self.dtype == other.dtype
         ret = ret and self.stype == other.stype
         ret = ret and self.orientation == other.orientation
@@ -557,14 +575,11 @@ class DataSet(object):
     def is_time_series(self):
         return self.dtype == dsc.TIME_SERIES
 
-    def get_col(self, nm: str):
+    def get_col_by_nm(self, nm: str):
         """
         Gets a column by name.
         """
-        cols = [colmn for colmn in self.cols if colmn.name == nm]
-        if not cols:
-            return None
-        return cols[0]
+        return self.cols.get_col_by_nm(nm)
 
     def get_index(self):
         return self.data.index
@@ -579,12 +594,8 @@ class DataSet(object):
         stype_json = None
         if self.stype is not None:
             stype_json = self.stype.to_json()
-        if sort:
-            cols = self._cols_to_sorted_json()
-            data = self._data_to_sorted_json(cols)
-        else:
-            cols = self._cols_to_json()
-            data = self._data_to_json()
+        cols = self.cols.to_json(sort, self.stype)
+        data = self._data_to_json(sort=sort, cols=cols)
         return {
             NAME: self.name,
             DESCR: self.descr,
@@ -600,66 +611,19 @@ class DataSet(object):
             ORDER: self.order
         }
 
-    def prep_for_delivery(self):
-        """
-        The intention here is to have a method that does any last
-        moment preparation before the DataSet is "sent off" to a
-        client. Right now, that means getting the stats.
-        """
-        self.calc_stats()
-
-    def calc_stats(self):
-        """
-        Calculate some common stats for the DataSet. Use
-        pandas default set for now. They get returned as a DataFrame;
-        we'll turn them into a tab-delimited string.
-        """
-        stats_df = self.data.describe()
-        self.stats = stats_df.to_csv(sep='\t', index=1)
-
-    def get_last_date(self):
-        return tfmt.np_dt_to_str(self.data.index.values[-1])
-
-    def _cols_to_json(self) -> List[dict]:
-        """
-        Represent our Cols as a jsonifiable list.
-        """
-        if not self.cols:
-            return []
-        return [colmn.to_json() for colmn in self.cols]
-
-    def _cols_to_sorted_json(self) -> List[dict]:
-        """
-        Represent our Cols as a jsonifiable list.
-        """
-        if not self.cols:
-            return []
-        index_col = Col(
-            name=pk.get_common_pk_nm(self.dtype, self.stype)
-        ).to_json()
-        return [index_col] + [colmn.to_json() for colmn in self.cols]
-
-    def _data_to_json(self, orient=DEF_JSON_ORIENT) -> dict or None:
-        """
-        Represent our data as a jsonifiable dict.
-        """
+    def _data_to_json(self, sort=False, orient=DEF_DF_JSON_ORIENT, cols=None):
         if self.data is None:
             return None
-        df = self.data.copy(deep=True)
-        if self.is_time_series():
-            date_format = tfmt.get_date_fmt(self.stype)
-            df.index = df.index.strftime(date_format)
-        json_str = df.to_json(orient=orient)
-        return json.loads(json_str)
-
-    def _data_to_sorted_json(self, cols_json) -> List[dict] or None:
-        """
-        Represent our data as a jsonifiable array.
-        """
-        return [
-            self._sorted_row(index, row, cols_json)
-            for index, row in self.iterrows()
-        ]
+        if not sort:
+            df = self.data.copy(deep=True)
+            if self.is_time_series():
+                date_format = tfmt.get_date_fmt(self.stype)
+                df.index = df.index.strftime(date_format)
+            json_str = df.to_json(orient=orient)
+            return json.loads(json_str)
+        else:
+            return [self._sorted_row(index, row, cols)
+                    for index, row in self.iterrows()]
 
     def _sorted_row(self, index, row, cols_json):
         return self._sorted_row_index(index) \
@@ -673,8 +637,41 @@ class DataSet(object):
         return [index_str]
 
     def _sorted_row_values(self, row, cols_json) -> List:
-        return [self._fmt_pd_entry_for_json(row[colmn[NAME]])
+        return [self._fmt_pd_val_for_json(row[colmn[NAME]])
                 for colmn in cols_json[IDX_COL_POSITION + 1:]]
+
+    def _fmt_pd_val_for_json(self, val):
+        if isinstance(val, np.int64):
+            ret = int(val)
+        elif isinstance(val, np.float64):
+            if np.isnan(val):
+                ret = None
+            ret = float(val)
+        else:
+            ret = str(val)
+        return ret
+
+    def prep_for_delivery(self, order=ASC):
+        """
+        The intention here is to have a method that does any last
+        moment preparation before the DataSet is "sent off" to a
+        client. Right now, that means getting the stats and getting
+        the sort order correct.
+        """
+        self.sort(order)
+        self.calc_stats()
+
+    def calc_stats(self):
+        """
+        Calculate some common stats for the DataSet. Use
+        pandas default set for now. They get returned as a DataFrame;
+        we'll turn them into a tab-delimited string.
+        """
+        stats_df = self.data.describe()
+        self.stats = stats_df.to_csv(sep='\t', index=1)
+
+    def get_last_date(self):
+        return tfmt.np_dt_to_str(self.data.index.values[-1])
 
     def _fmt_pd_entry_for_json(self, entry):
         if isinstance(entry, np.int64):
@@ -713,14 +710,18 @@ class DataSet(object):
         self.data.query(cond, inplace=True)
 
     def select_col(self, name):
-        # why a list comprehension? do we have > 1 col with same
-        # name ever?
-        self.cols = [colmn for colmn in self.cols if colmn.name == name]
-        # TODO: custom exception when not one matching col
+        """
+        This reduces a data_set to one? column.
+        Should be renamed.
+        """
+        self.cols = ColSet([colmn for colmn in self.cols if colmn.get_name() ==
+                            name])
         self.data = self.data[[name]]
 
     def rename_col(self, old_nm, new_nm):
-        colmn = self.get_col(old_nm)
+        colmn = self.get_col_by_nm(old_nm)
+        if colmn is None:
+            raise IndexError(f'In rename_col {old_nm} not found.')
         colmn.set_name(new_nm)
         self.data = self.data.rename(columns={old_nm: new_nm})
 
@@ -769,7 +770,7 @@ class DataSet(object):
             stype=self.stype,
             our_hdrs=self.our_hdrs,
             api_resp_hdrs=self.api_resp_hdrs,
-            cols=[colmn.copy() for colmn in self.cols],
+            cols=self.cols.copy(),
             df=self.data.copy()
         )
 
@@ -836,19 +837,21 @@ class DataSet(object):
         df = self.data
         return df.equals(df.sort_index(ascending=is_ascend(order)))
 
-    def convert_cols(self, new_type):
-        for colmn in self.cols:
-            colmn.set_type(new_type)
+    def retype_cols(self, new_type):
+        """
+        When we get the cols in from an API call, they may not have
+        the correct type. Thus this method.
+        """
+        self.cols.retype_cols(new_type)
         if col.is_numeric_type(new_type):
             self._cast_cols_to_numeric()
             # There is a Pandas bug with converting strings to Int64.
-            # The workaround we use here is from StackOverflow answer
-            # https://stackoverflow.com/a/60024263/9725898
-            # which has links to more information on the bug.
-            # TODO: seek less kludgy work-around;
-            # check if pandas fixed this
+            # Thus we first have to make the col FLOAT64...
             self.data = self.data.astype(FLOAT64)
+        # and NOW we make it the type we really want:
         self.data = self.data.astype(new_type)
+        # TODO: seek less kludgy work-around;
+        # check if pandas fixed this
 
     def _cast_cols_to_numeric(self):
         """
@@ -865,7 +868,7 @@ class DataSet(object):
         for col_nm in self.data:
             self.data[col_nm] = self.data[col_nm].map(lambda x: f'{x:{fmt}}')
             # why do we make the new type OBJECT?
-            self.get_col(col_nm).set_type(col.OBJECT)
+            self.get_col_by_nm(col_nm).set_type(col.OBJECT)
 
     def longer_time_to_shorter(
             self,
@@ -909,7 +912,7 @@ class DataSet(object):
         stype_str: str
             the desired frequency
         """
-        col = self.get_col(col_nm)
+        col = self.get_col_by_nm(col_nm)
         # out of caution, make a deep copy of the series
         # todo: determine if this is really necessary
         series = copy.deepcopy(self.data[col_nm])
@@ -951,7 +954,7 @@ class DataSet(object):
         origin = self._prepare_origin(origin)
         self.data = pd.concat([
             _s2l_col(
-                self.get_col(col_nm),
+                self.get_col_by_nm(col_nm),
                 self.data[col_nm],
                 styp_str,
                 func,
@@ -1037,11 +1040,11 @@ def from_api_call(api_id: Union[str, int]) -> Optional[DataSet]:
         _drop_cols(api, df)
         df = make_pk(api, df)
         cols = _cols_from_api_call(api, df)
-        _rename_cols(api, df, cols)
+        _gen_new_col_nms(api, df, cols)
     else:
         df = _drop_cols_deprecated(api, df)
         df = add_cols(api, df)
-        df = _rename_cols_deprecated(api, df)
+        df = _gen_new_col_nms_deprecated(api, df)
         df = make_pk(api, df)
         cols = _cols_from_api_call_deprecated(api, df)
     return DataSet(
@@ -1297,7 +1300,7 @@ def _drop_cols_deprecated(api: dict, df: pd.DataFrame) -> pd.DataFrame:
     )
 
 
-def _rename_cols(
+def _gen_new_col_nms(
         api: dict,
         df: pd.DataFrame,
         cols: typing.List[Col]
@@ -1317,7 +1320,7 @@ def _rename_cols(
             colmn.set_name(new_name)
 
 
-def _rename_cols_deprecated(
+def _gen_new_col_nms_deprecated(
         api: dict,
         df: pd.DataFrame) -> pd.DataFrame:
     """
@@ -1431,6 +1434,23 @@ TEST_DF_1W_FRI = pd.DataFrame(columns=[TEST_COL_NM],
                               index=pd.date_range('2020-01-10',
                                                   periods=4, freq=styp.WEEKLY,
                                                   name=dsc.DATE))
+# TODO: Init this dataframe like the others. And use TEST_COL_NM for the
+# data column's name.
+TEST_DF_24DAYS = pd.DataFrame(
+    data={
+        TEST_COL_NM: [
+            '1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11',
+            '12', '13', '14', '15', '16', '17', '18', '19', '20', '21',
+            '22', '23', '24'
+        ]
+    },
+    index=pd.date_range(
+        start='2020-01-01',
+        periods=24,
+        freq=styp.DAILY,
+        name=dsc.DATE
+    )
+)
 
 TEST_DS1 = DataSet(name="test dataset 1",
                    descr="test",
@@ -1521,6 +1541,14 @@ TEST_DS_CURRENT_YR = DataSet(name="test ds 1 year",
                                        type_=FLOAT64,
                                        footnotes=dict())],
                              df=TEST_DF_CURRENT_YR)
+
+# TODO consider changing column type to our integer type?
+TEST_DS_24DAYS = DataSet(name='test',
+                         descr='test transform from monthly to yearly',
+                         dtype=dsc.TIME_SERIES,
+                         stype=styp.DAILY,
+                         cols=[Col(name=TEST_COL_NM, type_=col.OBJECT)],
+                         df=TEST_DF_24DAYS)
 TEST_DS_1W_TUES = DataSet(name="test ds tues weekly",
                           descr="test",
                           dtype=dsc.TIME_SERIES,
@@ -1553,6 +1581,22 @@ def get_test_dset(dset: DataSet):
     return copy.deepcopy(dset)
 
 
+@ctxt.contextmanager
+def mock_from_api_call(dset: DataSet):
+    """
+    For use in tests. Mocks the DataSet.from_api_call(...) method so that
+    it returns the given dset.
+
+    Syntax for use:
+
+    with mock_from_api_call(<dset>):
+        <code that relies on dset returned from DataSet.from_api_call(...)>
+    """
+    with mock.patch("dataset.from_api_call") as from_api_call:
+        from_api_call.return_value = dset
+        yield
+
+
 def from_csv_file(file_path: typing.Union[str, pathlib.Path]) -> DataSet:
     """
     Creates a DataSet from a CSV file.
@@ -1565,7 +1609,10 @@ def from_csv_file(file_path: typing.Union[str, pathlib.Path]) -> DataSet:
         dtype=dsc.TIME_SERIES,
         stype=_infer_stype(df),
         df=df,
-        cols=[Col(name=col_nm) for col_nm in df]
+        cols=[
+            Col(name=col_nm,
+                type_=col.UNKNOWN) for col_nm in df
+        ]
     )
 
 
@@ -1688,14 +1735,14 @@ def _disamb_col_names(ds1: DataSet, ds2: DataSet):
 
     """
     for colmn in ds1.cols:
-        if colmn.name in ds2.data:
-            repeat_nm = colmn.name
-            _rename_col(ds1, repeat_nm)
-            _rename_col(ds2, repeat_nm)
+        if colmn.get_name() in ds2.data:
+            repeat_nm = colmn.get_name()
+            _gen_new_col_nm(ds1, repeat_nm)
+            _gen_new_col_nm(ds2, repeat_nm)
 
 
-def _rename_col(ds: DataSet, old_col_nm: str):
-    ds.rename_col(old_col_nm, old_col_nm + f" (from {ds.name})")
+def _gen_new_col_nm(ds: DataSet, old_nm: str):
+    ds.rename_col(old_nm, old_nm + f" (from {ds.name})")
 
 
 def _get_merge_name(ds1: DataSet, ds2: DataSet):

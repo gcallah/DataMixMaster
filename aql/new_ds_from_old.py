@@ -6,8 +6,8 @@ We always want a "brand new" DataSet back... for now, a deepcopy.
 """
 from copy import deepcopy
 
+import datasource.stype as styp
 import dataset.time_fmts as tfmt
-import dataset.stype as styp
 import dataset.data_set as ds
 
 FILTER_NAN = 'strip_nan'
@@ -34,7 +34,7 @@ def retype_cols(dset: ds.DataSet, new_type: str) -> ds.DataSet:
     Casts all columns of a DataSet to a single type.
     """
     dset = _new_ds(dset)
-    dset.convert_cols(new_type)
+    dset.retype_cols(new_type)
     return dset
 
 

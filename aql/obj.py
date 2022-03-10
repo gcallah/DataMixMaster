@@ -5,6 +5,7 @@
 File contains classes AQL program.
 """
 import sys
+
 from typing import List
 
 import common.log as lg
@@ -15,7 +16,6 @@ import aql.new_ds_from_old as newds
 
 from exceptions.exceptions import BadQueryError
 
-from dataset.reduce import reduce
 
 DS = 'DataSet'
 DSS = 'DataSets'
@@ -464,18 +464,6 @@ class RenameColTI(AQLField):
         """
         dset = kwargs[DS]
         return newds.rename_col(dset, dset.cols[0].name, self.value)
-
-
-class AQLReduce(AQLDict):
-    """
-    Holds reduce instructions
-    """
-    def exec(self, **kwargs):
-        from aql.parse import IDS, REDUCE_FUNC
-        # print("Exec'ing reduce")
-        kwargs.update({k: v.exec(**kwargs) for k, v in self.dct.items()})
-        kwargs[DSS] = reduce(kwargs[DSS], kwargs[IDS], kwargs[REDUCE_FUNC])
-        return kwargs
 
 
 class AQLJoin(OrderedAQLDict):

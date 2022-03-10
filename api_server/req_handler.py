@@ -11,9 +11,9 @@ import common.log as lg
 from aql.parse import FREQ
 from common.params import API_IDS, API_ID
 import converters.convert as conv
-from dataset.data_set import DataSet
+from dataset.data_set import DataSet, ASC
 from exceptions.exceptions import (
-    UnknownDataSetFormatError, UnknownSubprocessError, SubprocessError
+    UnknownSubprocessError, SubprocessError
     )
 from common.str_utils import is_true
 import api_server.api_common as acmn
@@ -46,6 +46,7 @@ def handle_fetch_req(request: Request):
     Handle requests to fetch data.
     """
     args = acmn.get_args(request)
+    sort_order = args.get(SORT, ASC)
     env = _get_subproc_env(
         args.get(API_ID),
         args.get(API_IDS),
@@ -53,7 +54,7 @@ def handle_fetch_req(request: Request):
         args.get(SPEC_STR),
         args.get(FREQ),
         args.get(ORIGIN),
-        args.get(SORT),
+        sort_order,
         args.get(FILTER)
     )
     env[CLIENT_REQ] = 'True'
@@ -61,7 +62,7 @@ def handle_fetch_req(request: Request):
     title = args.get(TITLE)
     if title is not None:
         dset.set_title(args.get(TITLE))
-    dset.prep_for_delivery()
+    dset.prep_for_delivery(order=sort_order)
     return _fmt_ds_resp(dset,
                         fmt=_get_resp_format(args),
                         page=is_true(args.get(PAGE, 'true')))
@@ -69,8 +70,6 @@ def handle_fetch_req(request: Request):
 
 def _get_resp_format(args):
     fmt = args.get(FMT, conv.JSON)
-    if fmt == conv.JSON and args.get(SORT):
-        return conv.SORTED_JSON
     return fmt
 
 
@@ -136,23 +135,20 @@ def _get_subproc_env(api_id=None,
     return env
 
 
-def _fmt_ds_resp(ds: DataSet,
-                 fmt: str,
-                 page: bool) -> Response:
+def _fmt_ds_resp(ds: DataSet, fmt: str, page: bool, sort=True) -> Response:
     """
     Returns DataSet in Flask Response according to the prescribed format.
     """
-    f_ds = conv.convert(dset=ds,
-                        fmt=fmt,
-                        page=page)
-    resp = make_response(f_ds)
+    fmtd_ds = conv.convert(dset=ds, fmt=fmt, sort=sort, page=page)
+    resp = make_response(fmtd_ds)
     try:
         return RESP_META[fmt](resp, ds)
     except KeyError:
-        raise UnknownDataSetFormatError(f"Unknown DataSet format: {fmt}")
+        raise ValueError(f"Unknown DataSet format: {fmt}")
 
 
 def json_resp(resp, ds) -> Response:
+    resp.mimetype = 'application/json'
     return resp
 
 
@@ -173,5 +169,4 @@ RESP_META = {
     conv.CSV: csv_resp,
     conv.HTML: html_resp,
     conv.PTML: html_resp,
-    conv.SORTED_JSON: json_resp,
 }

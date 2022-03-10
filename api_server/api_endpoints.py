@@ -18,10 +18,13 @@ import dashboards.which_dash as wd
 import user_auth as ua
 import subscription as sb
 
+# import common.log as lg
 import common.params as prms
-import common.str_utils as su
+from exceptions.exceptions import ExceptionWithCodeAndMsg
+from common.log import log_info
 
 import datasource.domain as dom
+import datasource.stype as styp
 
 import data.cats as cats
 import data.apis as apis
@@ -29,18 +32,12 @@ import data.utils.api_summary as apisum
 
 import api_server.api_common as acmn
 import dataset.data_set as ds
-import dataset.stype as styp
-from exceptions.exceptions import ExceptionWithCodeAndMsg
-from common.log import log_info
 from api_server.client import get_page
 import api_server.req_handler as rh
 
 app = Flask(__name__)
 app.config['RESTX_ERROR_404_HELP'] = False
-app.config['JSON_SORT_KEYS'] = su.is_true(
-    os.getenv('FLASK_JSON_SORT_KEYS', 'False')
-)
-
+app.config['JSON_SORT_KEYS'] = False
 
 SWAG_AUTH_TYPE_FIELD = 'type'
 SWAG_AUTH_TYPE = 'apiKey'
@@ -108,9 +105,10 @@ RESET_PW = '/reset_pw'
 VALID_KEY = '/valid_key'
 ENDPOINTS = '/endpoints'
 APIS = '/APIs'
-APISUM = '/APIs/summary'
+API_LIST = '/APIs/list'
 APISEARCH = '/APIs/search'
 CATS = '/Categories'
+CAT_LIST = '/Categories/list'
 STYPES = '/STypes'
 DOMAINS = '/Domains'
 FETCH_DATA = '/fetch_data'
@@ -339,6 +337,18 @@ class Cats(Resource):
         return cats.fetch_cats_as_dict()
 
 
+@api.route(CAT_LIST)
+class Categories(Resource):
+    """
+    This endpoint lists all available APIs.
+    """
+    def get(self):
+        """
+        Returns our API categories as a list.
+        """
+        return {"Categories": cats.fetch_cats()}
+
+
 @api.route(f'{STYPES}/{LIST}')
 class STypes(Resource):
     """
@@ -349,7 +359,7 @@ class STypes(Resource):
         """
         Returns a list of valid stypes.
         """
-        return styp.get_valid_stypes()
+        return {"STypes": styp.get_valid_stypes()}
 
 
 @api.route(f'{DOMAINS}/{LIST}')
@@ -362,7 +372,7 @@ class Domains(Resource):
         """
         Returns a list of valid stypes.
         """
-        return dom.get_valid_domains()
+        return {"Domains": dom.get_valid_domains()}
 
 
 CAT = 'cat'
@@ -392,7 +402,7 @@ class APIs(Resource):
         )
 
 
-@api.route(APISUM)
+@api.route(API_LIST)
 class APISummary(Resource):
     """
     This endpoint summarizes all available external APIs.
@@ -403,7 +413,7 @@ class APISummary(Resource):
         """
         Responds with summary information on all APIs.
         """
-        return apisum.get_summary()
+        return {'APIs': apisum.get_summary()}
 
 
 SEARCH_FOR = 'search_for'
@@ -441,7 +451,7 @@ class FetchData(Resource):
                      'freq': 'The desired result frequency of the result '
                              'dataset.',
                      rh.ORIGIN: 'A date the data should pass through.',
-                     rh.SORT: "The index's sort order.",
+                     rh.SORT: f'The sort order: {ds.ASC} or {ds.DESC}',
                      rh.FILTER: f"Which rows should be filtered, if any. "
                                 f"Currently two options are supported: "
                                 f"{rh.STRIP_NAN} and {rh.NO_FILTER}."})
