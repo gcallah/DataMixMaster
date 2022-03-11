@@ -4,6 +4,7 @@ for all data sources.
 """
 
 from abc import ABC, abstractmethod
+import json
 
 import data.cats as cats
 import datasource.domain as dom
@@ -124,11 +125,22 @@ class DataSource(ABC):
         if not cats.cat_exists(cat_code):
             raise ValueError(f'Bad {cat_code=}')
         self.cat_code = cat_code
-        if not styp.is_valid_stype(stype):
-            raise ValueError(f'Bad {stype=}')
+        self.dtype = dtype
+        self.stype = styp.SType(stype)
         self.cols = SourceColSet(cols)
         self.populated = False  # Can't populate an abstract data source!
         self.data = None  # Where to populate the data.
+
+    def to_json(self):
+        ret = {}
+        ret['name'] = self.name
+        ret['cat_code'] = self.cat_code
+        ret['stype'] = self.stype.to_json()
+        ret['cols'] = self.cols.to_json()
+        return ret
+
+    def __repr__(self):
+        return json.dumps(self.to_json(), indent=4)
 
     def is_populated(self):
         return self.populated
@@ -156,3 +168,12 @@ class TestDataSource(DataSource):
 
     def populate(self):
         self.data = 'Just something to put here!'
+
+
+def main():
+    data_src = TestDataSource('Testing', A_KNOWN_CAT_CODE, DAILY)
+    print(f'{data_src=}')
+
+
+if __name__ == "__main__":
+    main()

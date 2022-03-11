@@ -109,3 +109,15 @@ def test_bad_dsrc_cols_init():
                                      dsrc.A_KNOWN_CAT_CODE,
                                      dsrc.DAILY,
                                      cols='Bad col set!')
+
+
+def test_dsrc_to_json():
+    """
+    If to_json() fails, dumps() will raise an exception.
+    """
+    new_ds = dsrc.TestDataSource('A fine name',
+                                 dsrc.A_KNOWN_CAT_CODE,
+                                 dsrc.DAILY,
+                                 cols=GOOD_COL_DICT)
+    json_str = json.dumps(new_ds.to_json())
+    assert(isinstance(json_str, str))
