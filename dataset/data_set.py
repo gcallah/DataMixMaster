@@ -699,7 +699,16 @@ class DataSet(object):
     def iterrows(self):
         return self.data.iterrows()
 
+    def get_name(self) -> str:
+        """
+        Return's the DataSet's name.
+        """
+        return self.name
+
     def set_title(self, new_title):
+        """
+        TODO: rename method to "set_name"
+        """
         self.name = new_title
         return self
 
@@ -1452,7 +1461,8 @@ TEST_DF_24DAYS = pd.DataFrame(
     )
 )
 
-TEST_DS1 = DataSet(name="test dataset 1",
+TEST_DS1_NM = "test dataset 1"
+TEST_DS1 = DataSet(name=TEST_DS1_NM,
                    descr="test",
                    dtype=dsc.TIME_SERIES,
                    stype=styp.MONTHLY,

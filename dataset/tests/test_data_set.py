@@ -44,6 +44,14 @@ TOTAL_DOM = dom.Domain(dom.TOTAL)
 PCNT_CHANGE_DOM = dom.Domain(dom.PCNT_CHANGE)
 
 
+def test_get_dset_name():
+    """
+    Tests the DataSet get_name method.
+    """
+    dset = ds.get_test_dset(ds.TEST_DS1)
+    assert dset.get_name() == ds.TEST_DS1_NM
+
+
 @pytest.mark.skip("Feature under development.")
 def test_dsers_contains():
     """
