@@ -3,10 +3,11 @@ Base class for data that comes from URLs.
 """
 import validators
 
+import data.apis as apis
 import datasource.data_source as dsrc
 
-URL = 'url'
-CITE = 'cite'
+URL = apis.URL
+CITE = apis.CITE
 
 
 class UrlSource(dsrc.DataSource):
@@ -24,6 +25,11 @@ class UrlSource(dsrc.DataSource):
             if not isinstance(kwargs[CITE], str):
                 raise TypeError(f'Bad type for cite: {type(kwargs[CITE])=}')
             self.cite = kwargs[CITE]
+
+    def to_json(self):
+        jrep = super().to_json()
+        jrep[URL] = self.url
+        return jrep
 
 
 class TestUrlSource(UrlSource):
