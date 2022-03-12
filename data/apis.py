@@ -1,5 +1,5 @@
 """
-This is our interface to our categories data.
+This is our interface to our api data.
 """
 import typing as t
 
