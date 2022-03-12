@@ -6,6 +6,7 @@ for all data sources.
 from abc import ABC, abstractmethod
 import json
 
+import common.to_json as tjs
 import data.cats as cats
 import datasource.domain as dom
 import datasource.stype as styp
@@ -14,6 +15,7 @@ TIME_SERIES = 'time series'
 A_KNOWN_CAT_CODE = cats.A_KNOWN_CAT_CODE
 DAILY = styp.DAILY
 DOM_DEFAULT = dom.DEFAULT
+DESCR = 'descr'
 
 # col fields:
 DROP = 'drop'
@@ -130,14 +132,10 @@ class DataSource(ABC):
         self.cols = SourceColSet(cols)
         self.populated = False  # Can't populate an abstract data source!
         self.data = None  # Where to populate the data.
+        self.descr = kwargs.get(DESCR, '')
 
     def to_json(self):
-        ret = {}
-        ret['name'] = self.name
-        ret['cat_code'] = self.cat_code
-        ret['stype'] = self.stype.to_json()
-        ret['cols'] = self.cols.to_json()
-        return ret
+        return tjs.to_json(self)
 
     def __repr__(self):
         return json.dumps(self.to_json(), indent=4)

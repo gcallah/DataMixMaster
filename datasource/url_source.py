@@ -26,11 +26,6 @@ class UrlSource(dsrc.DataSource):
                 raise TypeError(f'Bad type for cite: {type(kwargs[CITE])=}')
             self.cite = kwargs[CITE]
 
-    def to_json(self):
-        jrep = super().to_json()
-        jrep[URL] = self.url
-        return jrep
-
 
 class TestUrlSource(UrlSource):
     """

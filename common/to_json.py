@@ -7,14 +7,14 @@ Requirement: Any component that cannot natively be jsonified
 import json
 
 
-VALID_JSON_TYPES = [int, str, float, list, dict, bool, None]
+VALID_JSON_TYPES = [int, str, float, list, dict, bool]
 
 
 def to_json(some_obj):
     flds = some_obj.__dict__
     jret = {}
     for fld_nm in flds:
-        if type(flds[fld_nm]) in VALID_JSON_TYPES:
+        if flds[fld_nm] is None or type(flds[fld_nm]) in VALID_JSON_TYPES:
             jret[fld_nm] = flds[fld_nm]
         else:
             jret[fld_nm] = flds[fld_nm].to_json()
