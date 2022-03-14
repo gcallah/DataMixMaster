@@ -28,7 +28,7 @@ class ApiSource(usrc.UrlSource):
         """
         This is going to load from the actual API... down the road!
         """
-        self.populated = True
+        self.data = 'Something in the way she moves...'
 
 
 def nb_interface():

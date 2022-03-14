@@ -6,6 +6,7 @@ import datasource.fred_source as fsrc
 
 FAKE_FRED_ID = 'YEEGADS67'
 
+
 def test_good_fsrc_init():
     new_fs = fsrc.FredSource('A fine FRED name',
                              dsrc.A_KNOWN_CAT_CODE,

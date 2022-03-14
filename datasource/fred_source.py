@@ -54,12 +54,6 @@ class FredSource(asrc.ApiSource):
         self.params = {SERIES_ID: series_id, API_KEY_FLD: FRED_API_KEY,
                        FILE_TYPE_FLD: FILE_TYPE}
 
-    def populate(self):
-        """
-        This is going to load from the actual API... down the road!
-        """
-        self.populated = True
-
 
 def nb_interface():
     """

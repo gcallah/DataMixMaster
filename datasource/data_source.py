@@ -130,7 +130,6 @@ class DataSource(ABC):
         self.dtype = dtype
         self.stype = styp.SType(stype)
         self.cols = SourceColSet(cols)
-        self.populated = False  # Can't populate an abstract data source!
         self.data = None  # Where to populate the data.
         self.descr = kwargs.get(DESCR, '')
 
@@ -141,7 +140,7 @@ class DataSource(ABC):
         return json.dumps(self.to_json(), indent=4)
 
     def is_populated(self):
-        return self.populated
+        return self.data is not None
 
     @abstractmethod
     def to_db(self):
