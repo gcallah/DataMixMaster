@@ -18,6 +18,12 @@ class ApiSource(usrc.UrlSource):
         super().__init__(name, cat_code, stype, url, cols=cols, **kwargs)
         self.col_hdr_path = kwargs.get(apis.COL_HDR_PATH, '')
 
+    def to_db(self):
+        """
+        This is going to write this source to our db... down the road!
+        """
+        pass
+
     def populate(self):
         """
         This is going to load from the actual API... down the road!

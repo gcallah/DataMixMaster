@@ -144,6 +144,13 @@ class DataSource(ABC):
         return self.populated
 
     @abstractmethod
+    def to_db(self):
+        """
+        Can't write abstract data source to the db.
+        """
+        pass
+
+    @abstractmethod
     def populate(self):
         """
         Can't populate an abstract data source!
@@ -164,7 +171,16 @@ class TestDataSource(DataSource):
     def __init__(self, name, cat_code, stype, cols={}):
         super().__init__(name, cat_code, stype, cols=cols)
 
+    def to_db(self):
+        """
+        UN-abstracting this method for tests!
+        """
+        pass
+
     def populate(self):
+        """
+        UN-abstracting this method for tests!
+        """
         self.data = 'Just something to put here!'
 
 

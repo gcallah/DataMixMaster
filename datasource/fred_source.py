@@ -4,7 +4,10 @@ This is our class that describes FRED data sources.
 """
 import os
 
-import data.apis as apis
+# import data.apis as apis
+import datasource.domain as dom
+import datasource.stype as styp
+import datasource.data_source as dsrc
 import datasource.api_source as asrc
 
 
@@ -15,8 +18,8 @@ FRED_COL_HDR_KIND = 'key'
 FRED_DATA_KIND = 'value'
 FRED_URL = 'https://api.stlouisfed.org/fred/series/observations'
 FRED_DATA_COL = 'value'
-REALTIME_START = 'realtime_start'
-REALTIME_END = 'realtime_end'
+RT_START = 'realtime_start'
+RT_END = 'realtime_end'
 SERIES_ID = 'series_id'
 API_KEY_FLD = 'api_key'
 FRED_API_KEY = os.getenv('FAK', None)
@@ -29,14 +32,27 @@ class FredSource(asrc.ApiSource):
     """
     Used for data sources from FRED.
     """
-    def __init__(self, name, cat_code, stype, cols={}, **kwargs):  # noqa CFQ002
+    def __init__(self, name, cat_code, stype, series_id,  # noqa CFQ002
+                 domain=dsrc.DOM_DEFAULT, cite='', descr='', **kwargs):
         """
         Let's explicitly name (and require if no default) required
         fields, and use **kwargs for the rest.
         """
-        super().__init__(name, cat_code, stype, url=FRED_URL,
-                         cols=cols, **kwargs)
-        self.col_hdr_path = kwargs.get(apis.COL_HDR_PATH, '')
+        super().__init__(name, cat_code, stype, url=FRED_URL, **kwargs)
+        self.series_id = series_id
+        self.col_hdr_path = FRED_OBSERVATIONS
+        self.col_hrd_kind = FRED_COL_HDR_KIND
+        self.data_path = FRED_OBSERVATIONS
+        self.data_kind = FRED_DATA_KIND
+        self.params = None
+        self.cite = cite
+        self.descr = descr
+        self.cols = dsrc.SourceColSet({FRED_DATA_COL: {dsrc.RENAME: name,
+                                                       dsrc.DOMAIN: domain},
+                                       RT_START: {dsrc.DROP: True},
+                                       RT_END: {dsrc.DROP: True}})
+        self.params = {SERIES_ID: series_id, API_KEY_FLD: FRED_API_KEY,
+                       FILE_TYPE_FLD: FILE_TYPE}
 
     def populate(self):
         """
@@ -53,15 +69,18 @@ def nb_interface():
     print('For optional fields just hit Enter if you do not want a value.')
     name = input('What is the name of this API? ')
     cat_code = input('What is the cat_code? (consult list of valid codes) ')
-    stype = input('What is the stype? (consult list of valid stypes) ')
-    url = input('What is the URL? (must be a valid URL) ')
+    stype = input(f'What is the stype? (valid: {styp.get_valid_stypes()}) ')
+    domain = input(f'What is the domain? (valid: {dom.get_valid_domains()}) ')
+    series_id = input('What is the series_id? (from FRED) ')
+    cite = input('How should we cite this API? ')
     descr = input('Can you provide a richer description of this API? ')
-    return FredSource(name, cat_code, stype, url, descr=descr)
+    return FredSource(name, cat_code, stype, series_id,
+                      domain=domain, cite=cite, descr=descr)
 
 
 def main():
-    api_src = nb_interface()
-    print(api_src)
+    fred_src = nb_interface()
+    print(fred_src)
 
 
 if __name__ == "__main__":

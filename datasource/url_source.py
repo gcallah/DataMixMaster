@@ -40,5 +40,11 @@ class TestUrlSource(UrlSource):
     def __init__(self, name, cat_code, stype, url, cols={}):
         super().__init__(name, cat_code, stype, url, cols=cols)
 
+    def to_db(self):
+        """
+        UN-abstracting this method for tests!
+        """
+        pass
+
     def populate(self):
         self.data = 'Just something to put here!'
