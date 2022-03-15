@@ -584,3 +584,13 @@ def test_reading_cols_from_apis_db(call):
     assert dset.get_col_by_nm(new_col_nm)
     assert dset.get_col_by_nm(new_col_nm).domain == TOTAL_DOM
     assert not dset.get_col_by_nm(ds.TEST_COL2_NM)
+
+def test_make_test_dset():
+    assert isinstance(
+        ds.make_test_dset(
+            col_nms=['a'],
+            data=[[1], [2]],
+            dates=['2022-01', '2022-02'],
+        ),
+        ds.DataSet
+    )

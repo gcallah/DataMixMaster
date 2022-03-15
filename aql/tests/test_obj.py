@@ -519,10 +519,10 @@ def test_remove_nan_rows(from_api_call):
 
 def test_retitle_dataset():
     """
-    Test RenameColTI.
+    Test AQLTitle.
     """
     dset = ds.get_test_dset(ds.TEST_DS1)
-    new_title = 'I expect that you call me this.'
+    new_title = 'new title'
     aql_obj = obj.AQLTitle(name='rename', value=new_title)
     assert dset.get_name() != new_title
     res_dset = aql_obj.exec(**{obj.DS: dset})

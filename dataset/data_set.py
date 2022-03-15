@@ -1591,6 +1591,40 @@ def get_test_dset(dset: DataSet):
     return copy.deepcopy(dset)
 
 
+TEST_DSET_NM = 'test dset'
+TEST_DSET_DESCR = 'test dset descr'
+
+
+def make_test_dset(
+    col_nms: List[str],
+    data: List[List[str]],
+    dates: List[str],
+) -> DataSet:
+    """
+    ** IN PROGRESS - NOT READY FOR USE **
+
+    This function creates a DataSet for a test to use. For the purpose of
+    keeping tests simple, readable, and to-the-point this function's
+    signature should be kept as simple as possible.
+
+    Parameters
+    ----------
+    col_nms : List[str]
+        A list of column names. Must match the number of columns in data.
+    data : List[List[str]]
+        A list of lists. Each sub-list represents a row in the result
+        DataSet.
+    dates: List[str]
+        A list of iso-formatted dates (Development hasn't hitherto added
+        date*time* indexes, but when that comes, date*times* should
+        probably be supported here too.)
+    """
+    return DataSet(
+        name=TEST_DSET_NM,
+        descr=TEST_DSET_DESCR
+    )
+
+
 @ctxt.contextmanager
 def mock_from_api_call(dset: DataSet):
     """
