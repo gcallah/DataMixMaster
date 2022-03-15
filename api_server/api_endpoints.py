@@ -32,6 +32,7 @@ import data.utils.api_summary as apisum
 
 import api_server.api_common as acmn
 import dataset.data_set as ds
+import dataset.api as dsapi
 from api_server.client import get_page
 import api_server.req_handler as rh
 
@@ -105,10 +106,8 @@ RESET_PW = '/reset_pw'
 VALID_KEY = '/valid_key'
 ENDPOINTS = '/endpoints'
 APIS = '/APIs'
-API_LIST = '/APIs/list'
 APISEARCH = '/APIs/search'
 CATS = '/Categories'
-CAT_LIST = '/Categories/list'
 STYPES = '/STypes'
 DOMAINS = '/Domains'
 FETCH_DATA = '/fetch_data'
@@ -328,7 +327,7 @@ class Endpoints(Resource):
 @api.route(CATS)
 class Cats(Resource):
     """
-    This endpoint lists all available APIs.
+    This endpoint lists all available API categories.
     """
     def get(self):
         """
@@ -337,7 +336,7 @@ class Cats(Resource):
         return cats.fetch_cats_as_dict()
 
 
-@api.route(CAT_LIST)
+@api.route(f'{CATS}/{LIST}')
 class Categories(Resource):
     """
     This endpoint lists all available APIs.
@@ -365,14 +364,26 @@ class STypes(Resource):
 @api.route(f'{DOMAINS}/{LIST}')
 class Domains(Resource):
     """
-    This endpoint lists all valid stypes: these are varieties of date
-    series our system can handle.
+    This endpoint lists all valid domains: these are
+    ways of interpolating and expanding data.
     """
     def get(self):
         """
         Returns a list of valid stypes.
         """
         return {"Domains": dom.get_valid_domains()}
+
+
+@api.route(f'{APIS}/<api_id>')
+class APIData(Resource):
+    """
+    Fetch data from an API with no processing.
+    """
+    def get(self, api_id):
+        """
+        Fetches data from api_id with no processing.
+        """
+        return {"API": dsapi.get_api_data(api_id)}
 
 
 CAT = 'cat'
@@ -402,7 +413,7 @@ class APIs(Resource):
         )
 
 
-@api.route(API_LIST)
+@api.route(f'{APIS}/{LIST}')
 class APISummary(Resource):
     """
     This endpoint summarizes all available external APIs.
