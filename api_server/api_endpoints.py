@@ -369,7 +369,7 @@ class Domains(Resource):
     """
     def get(self):
         """
-        Returns a list of valid stypes.
+        Returns a list of valid domains.
         """
         return {"Domains": dom.get_valid_domains()}
 
