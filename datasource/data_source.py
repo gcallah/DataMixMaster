@@ -121,6 +121,7 @@ class DataSource(ABC):
         Let's explicitly name (and require if no default) required
         fields, and use **kwargs for the rest.
         """
+        self.creator = type(self).__name__
         if not isinstance(name, str):
             raise TypeError(f'Source name must be a string; is {type(name)=}')
         self.name = name

@@ -8,7 +8,7 @@ import datasource.url_source as usrc
 API_KEY_FLD = 'api_key'
 
 # We will need to re-think this, but for now, to fill in something:
-DEF_API_SUBSET = { 'KouKou': 1, 'SFA': 1, 'Africa': 0, 'Test': 1 }
+DEF_API_SUBSET = {'KouKou': 1, 'SFA': 1, 'Africa': 0, 'Test': 1}
 
 
 class ApiSource(usrc.UrlSource):
