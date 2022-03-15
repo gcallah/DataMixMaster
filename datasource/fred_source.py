@@ -4,7 +4,7 @@ This is our class that describes FRED data sources.
 """
 import os
 
-# import data.apis as apis
+import data.apis as apis
 import datasource.domain as dom
 import datasource.stype as styp
 import datasource.data_source as dsrc
@@ -12,6 +12,7 @@ import datasource.api_source as asrc
 
 
 # A bunch o' constants for FRED:
+API_KEY_FLD = asrc.API_KEY_FLD
 FRED = 'FRED'
 FRED_OBSERVATIONS = 'observations'
 FRED_COL_HDR_KIND = 'key'
@@ -21,7 +22,6 @@ FRED_DATA_COL = 'value'
 RT_START = 'realtime_start'
 RT_END = 'realtime_end'
 SERIES_ID = 'series_id'
-API_KEY_FLD = 'api_key'
 FRED_API_KEY = os.getenv('FAK', None)
 FILE_TYPE_FLD = 'file_type'
 FILE_TYPE = 'json'
@@ -39,20 +39,28 @@ class FredSource(asrc.ApiSource):
         fields, and use **kwargs for the rest.
         """
         super().__init__(name, cat_code, stype, url=FRED_URL, **kwargs)
+        self.active = True  # We assume we are adding an active API!
+        self.API_ID = series_id
         self.series_id = series_id
-        self.col_hdr_path = FRED_OBSERVATIONS
-        self.col_hrd_kind = FRED_COL_HDR_KIND
-        self.data_path = FRED_OBSERVATIONS
+        # this is a list because some APIs require traversing levels:
+        self.col_hdr_path = [FRED_OBSERVATIONS]
+        self.col_hdr_kind = FRED_COL_HDR_KIND
+        # this is a list because some APIs require traversing levels:
+        self.data_path = [FRED_OBSERVATIONS]
         self.data_kind = FRED_DATA_KIND
         self.params = None
         self.cite = cite
         self.descr = descr
+        self.APIsubset = asrc.DEF_API_SUBSET
         self.cols = dsrc.SourceColSet({FRED_DATA_COL: {dsrc.RENAME: name,
                                                        dsrc.DOMAIN: domain},
                                        RT_START: {dsrc.DROP: True},
                                        RT_END: {dsrc.DROP: True}})
         self.params = {SERIES_ID: series_id, API_KEY_FLD: FRED_API_KEY,
                        FILE_TYPE_FLD: FILE_TYPE}
+
+    def to_db(self):
+        return apis.create_api(self.to_json())
 
 
 def nb_interface():
@@ -68,8 +76,13 @@ def nb_interface():
     series_id = input('What is the series_id? (from FRED) ')
     cite = input('How should we cite this API? ')
     descr = input('Can you provide a richer description of this API? ')
-    return FredSource(name, cat_code, stype, series_id,
-                      domain=domain, cite=cite, descr=descr)
+    new_fred = FredSource(name, cat_code, stype, series_id,
+                          domain=domain, cite=cite, descr=descr)
+    print(new_fred)
+    y_n = input('If the data source looks OK, press "y".')
+    if y_n == 'y':
+        ret = new_fred.to_db()
+        print(f'Return of insert: {ret=}')
 
 
 def main():
