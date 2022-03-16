@@ -4,7 +4,9 @@ for all data sources.
 """
 
 from abc import ABC, abstractmethod
+import json
 
+import common.to_json as tjs
 import data.cats as cats
 import datasource.domain as dom
 import datasource.stype as styp
@@ -13,6 +15,7 @@ TIME_SERIES = 'time series'
 A_KNOWN_CAT_CODE = cats.A_KNOWN_CAT_CODE
 DAILY = styp.DAILY
 DOM_DEFAULT = dom.DEFAULT
+DESCR = 'descr'
 
 # col fields:
 DROP = 'drop'
@@ -118,20 +121,34 @@ class DataSource(ABC):
         Let's explicitly name (and require if no default) required
         fields, and use **kwargs for the rest.
         """
+        self.creator = type(self).__name__
         if not isinstance(name, str):
             raise TypeError(f'Source name must be a string; is {type(name)=}')
         self.name = name
         if not cats.cat_exists(cat_code):
             raise ValueError(f'Bad {cat_code=}')
         self.cat_code = cat_code
-        if not styp.is_valid_stype(stype):
-            raise ValueError(f'Bad {stype=}')
+        self.dtype = dtype
+        self.stype = styp.SType(stype)
         self.cols = SourceColSet(cols)
-        self.populated = False  # Can't populate an abstract data source!
         self.data = None  # Where to populate the data.
+        self.descr = kwargs.get(DESCR, '')
+
+    def to_json(self):
+        return tjs.to_json(self)
+
+    def __repr__(self):
+        return json.dumps(self.to_json(), indent=4)
 
     def is_populated(self):
-        return self.populated
+        return self.data is not None
+
+    @abstractmethod
+    def to_db(self):
+        """
+        Can't write abstract data source to the db.
+        """
+        pass
 
     @abstractmethod
     def populate(self):
@@ -154,5 +171,23 @@ class TestDataSource(DataSource):
     def __init__(self, name, cat_code, stype, cols={}):
         super().__init__(name, cat_code, stype, cols=cols)
 
+    def to_db(self):
+        """
+        UN-abstracting this method for tests!
+        """
+        pass
+
     def populate(self):
+        """
+        UN-abstracting this method for tests!
+        """
         self.data = 'Just something to put here!'
+
+
+def main():
+    data_src = TestDataSource('Testing', A_KNOWN_CAT_CODE, DAILY)
+    print(f'{data_src=}')
+
+
+if __name__ == "__main__":
+    main()

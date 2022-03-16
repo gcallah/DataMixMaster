@@ -9,7 +9,7 @@ import datasource.stype as styp
 
 
 GARBAGE_API_ID = 'an api id we would never use'
-GARBAGE_API_NM = 'You dont have to be a prostitute, Jermaine!'
+GARBAGE_API_NM = 'You dont have to be a prostitute, Jemaine!'
 
 
 @pytest.fixture(scope='function')
@@ -27,9 +27,8 @@ def test_create_api_bad_cat():
     """
     Test creating an API with a bad cat code.
     """
-    assert (apis.create_api(apis.TEST_API_ID,
-                            **{apis.STYPE: styp.DAILY,
-                               apis.CAT_CODE: "Garbage Cat!!!!"})
+    assert (apis.create_api({apis.STYPE: styp.DAILY,
+                             apis.CAT_CODE: "Garbage Cat!!!!"})
             == apis.INVALID_CAT_CODE)
 
 def test_API_exists(api):
@@ -44,7 +43,7 @@ def test_del_api():
     """
     Test whether we can delete an API.
     """
-    apis.create_api(apis.TEST_API_ID, **apis.TEST_API_FLDS)
+    apis.create_api(apis.TEST_API_FLDS)
     assert apis.API_exists(apis.TEST_API_ID)
     apis.del_api(apis.TEST_API_ID)
     assert not apis.API_exists(apis.TEST_API_ID)

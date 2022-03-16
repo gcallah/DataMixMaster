@@ -55,7 +55,7 @@ class SType():
     We also never expect these to be concatenated.
     """
     def __init__(self, val):
-        val = ALT_VAL_TO_VAL[val]
+        val = ALT_VAL_TO_VAL.get(val, val)  # a bad val comes back to you!
         if not is_valid_stype(val):
             raise ValueError(f'SType out of range: {val}.')
         self.val = val

@@ -1,5 +1,5 @@
 """
-This is our interface to our categories data.
+This is our interface to our api data.
 """
 import typing as t
 
@@ -148,74 +148,23 @@ def fetch_APIs_as_dict(
     return API_list_to_API_dict(API_list)
 
 
-def create_api(api_id: str, **kwargs):
+def create_api(api_flds):
     """
-    Creates a new API.
+    Creates a new API doc in the db.
 
     If an API already has the given code, return API_EXISTS.
+    There are some data errors: INVALID_STYPE and ?
     Otherwise, return SUCCESS
     """
-    lg.log_debug(f'{kwargs=}')
-    if API_exists(api_id):
+    lg.log_debug(f'{api_flds=}')
+    if API_exists(api_flds[API_ID]):
         return API_EXISTS
-    elif not styp.is_valid_stype(kwargs[STYPE]):
+    elif not styp.is_valid_stype(api_flds[STYPE]):
         return INVALID_STYPE
-    # elif not cats.cat_exists(kwargs[CAT_CODE]):
-    #    lg.log_debug('Returning INVALID_CAT_CODE for {kwargs[CAT_CODE]=}')
-    #    return INVALID_CAT_CODE
     else:
-        doc = {API_ID: api_id}
-        doc.update(kwargs)
-        dbc.insert_doc(db_nm, API_COLLECT, doc)
+        # This code assumes the insert works... we might want to check!
+        dbc.insert_doc(db_nm, API_COLLECT, api_flds)
     return SUCCESS
-
-
-def asmbl_api_doc(  # noqa CFQ002
-        name: str,
-        stype_str: str,
-        series_id: str,
-        cat_code: str,
-        domain_type: str,
-        col_hdr_path,
-        col_hdr_kind,
-        data_path,
-        data_kind,
-        url,
-        cols: dict,
-        params: dict,
-        cite=None,
-        descr=None
-):
-    """
-    Assembles an API document for insertion.
-    API_ID is not included in assembly.
-    This is radically incomplete at the moment: it works for FRED APIs,
-    But questionably for any others.
-    """
-
-    ret = {
-        ACTIVE: True,
-        API_NM: name,
-        # we'll have to decide on these values better:
-        SUBSET: {'KouKou': 1, 'SFA': 1, 'Africa': 0, 'Test': 1},
-        CAT_CODE: cat_code,
-        DTYPE: TIME_SERIES,
-        STYPE: stype_str,
-        COL_HDR_PATH: [col_hdr_path],
-        COL_HDR_KIND: col_hdr_kind,
-        DATA_PATH: [data_path],
-        DATA_KIND: data_kind,
-        URL: url,
-        COLS: cols,
-        PARAMS: params,
-        CITE: cite,
-        DESCR: descr,
-    }
-    if domain_type:
-        # this hardcode to 0 sucks, but not sure what to do
-        # at the moment!
-        ret[COLS][0][DOMAIN_TYPE] = domain_type
-    return ret
 
 
 def API_exists(api_id: str):
@@ -246,7 +195,7 @@ def del_api(api_id: str):
 # For Testing:
 
 TEST_SUBSET = 'KouKou'
-TEST_API_ID = '1'
+TEST_API_ID = '11111111111'
 TEST_API_NM = 'Personal Saving Rate'
 TEST_DESCR = 'Personal Saving Rate'
 TEST_DTYPE = 'time series'
@@ -263,6 +212,7 @@ TEST_PARAMS = {
 }
 
 TEST_API_FLDS = {
+    API_ID: TEST_API_ID,
     ACTIVE: True,
     API_NM: TEST_API_NM,
     DESCR: TEST_DESCR,
@@ -283,10 +233,7 @@ def create_test_api() -> str:
     """
     Inserts an API into our database. Returns the API's id.
     """
-    ret = create_api(
-        TEST_API_ID,
-        **TEST_API_FLDS
-    )
+    ret = create_api(TEST_API_FLDS)
     # If we try to insert an API that already exists while testing,
     # that is definitly an error that should break the test.
     if ret == API_EXISTS:
