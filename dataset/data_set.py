@@ -33,7 +33,7 @@ import dataset.constants as dsc
 import dataset.discover_key as dkey
 from dataset.api import call, URL
 
-from dataset.response_parser import extract_df, ORIENTATION, DEF_ORIENTATION
+from datasource.parse_resp import extract_df, ORIENTATION, DEF_ORIENTATION
 
 from exceptions.exceptions import DTypeMismatchError, STypeMismatchError
 
