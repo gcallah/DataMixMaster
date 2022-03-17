@@ -6,3 +6,22 @@ This invention solves a data aggregation problem. Computers fetch data sets from
 ## System Architecture
 
 TODO
+
+
+## Data Source Description Language (DSDL)
+
+TODO
+
+## AQL
+
+AQL is a programming language for fetching data sets from data sources (as described by DSDL) and transforming and combining one or more data sets into single data set.
+
+AQL describes the following steps (to be executed in order):
+1. [Before Queries] Declare constants that will be used throughout the program.
+1. [Queries] Detail which data sets to fetch and how the data sets are to be transformed before we move to the step of combining the data sets.
+1. [Join Queries] Detail how data sets are to be put together into one data set.
+1. [Post Join] Describe final modifications to the result data set before returning it from the program.
+
+In examples below, AQL is expressed with YAML syntax.
+
+![AQL Program Overview](images/aql_flow.png)
