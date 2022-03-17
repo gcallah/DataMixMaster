@@ -2,7 +2,7 @@
 
 
 ## Introduction
-This invention solves a data aggregation problem. Computers fetch data sets from a number of sources: HTTP APIs, HTML web pages, databases, files, etc. And these sources present their data sets in a variety of formats: JSON, HTML, XML, various spreadsheet formats, bytestreams, etc. Problems arise when trying to compare data from one or more sources. How do we describe data sources so that data from one source is comparable to that of another? How do we describe and perform the act of comparing one data set to another?  What this invention offers is unified process to solve these two problems.
+This invention solves a data aggregation problem. Computers fetch data sets from a number of sources: HTTP APIs, HTML web pages, databases, files, etc. And these sources present their data sets in a variety of formats: JSON, HTML, XML, various spreadsheet formats, bytestreams, etc. Problems arise when trying to join data from one or more sources. How do we describe data sources so that data from one source and format is comparable to those of another? How do we describe and perform the act of joining one data set to another?  What this invention offers is unified process to solve these two problems.
 
 
 ## System Architecture
@@ -65,6 +65,6 @@ In the examples below, DSDL is expressed with JSON syntax.
 TODO - describe the fields for making an API call, scraping a web page, downloading a csv, etc.
 
 
-### Fields for Putting the Data in a Common Format
+### Fields for Processing the Data into a Common Format
 
 TODO - describe the fields for processing a response and placing it in a common format.
