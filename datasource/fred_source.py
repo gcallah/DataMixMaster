@@ -4,7 +4,6 @@ This is our class that describes FRED data sources.
 """
 import os
 
-import data.apis as apis
 import datasource.domain as dom
 import datasource.stype as styp
 import datasource.data_source as dsrc
@@ -39,7 +38,6 @@ class FredSource(asrc.ApiSource):
         fields, and use **kwargs for the rest.
         """
         super().__init__(name, cat_code, stype, url=FRED_URL, **kwargs)
-        self.active = True  # We assume we are adding an active API!
         self.API_ID = series_id
         self.series_id = series_id
         # this is a list because some APIs require traversing levels:
@@ -58,9 +56,6 @@ class FredSource(asrc.ApiSource):
                                        RT_END: {dsrc.DROP: True}})
         self.params = {SERIES_ID: series_id, API_KEY_FLD: FRED_API_KEY,
                        FILE_TYPE_FLD: FILE_TYPE}
-
-    def to_db(self):
-        return apis.create_api(self.to_json())
 
 
 def nb_interface():

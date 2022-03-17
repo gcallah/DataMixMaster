@@ -25,7 +25,7 @@ from dataset.data_set import (
     RENAME_COLS
 )
 from dataset.data_set import ADD_COLS
-from dataset.response_parser import (
+from datasource.parse_resp import (
     DATA_PATH, DATA_KIND, COL_HDR_PATH,
     COL_HDR_KIND, VALUE, KEY
 )

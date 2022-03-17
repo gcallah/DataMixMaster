@@ -21,13 +21,13 @@ class ApiSource(usrc.UrlSource):
         fields, and use **kwargs for the rest.
         """
         super().__init__(name, cat_code, stype, url, cols=cols, **kwargs)
-        self.col_hdr_path = kwargs.get(apis.COL_HDR_PATH, '')
+        self.active = True  # We assume we are adding an active API!
 
     def to_db(self):
         """
         This is going to write this source to our db... down the road!
         """
-        pass
+        return apis.create_api(self.to_json())
 
     def populate(self):
         """

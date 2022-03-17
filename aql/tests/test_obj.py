@@ -17,7 +17,7 @@ import datasource.primary_key as pk
 import dataset.constants as dsc
 import dataset.data_set as ds
 from dataset.data_set import Col
-from dataset.response_parser import HORIZONTAL, VERTICAL
+from datasource.parse_resp import HORIZONTAL, VERTICAL
 import aql
 import aql.new_ds_from_old as newds
 import aql.parse as prs

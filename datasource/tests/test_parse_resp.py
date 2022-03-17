@@ -5,11 +5,10 @@ from unittest.mock import Mock
 import pytest
 import pandas as pd
 
-from exceptions.exceptions import APIConfigurationError
 import datasource.stype as styp
-import dataset.constants as dsc
-import dataset.response_parser as rp
-from dataset.response_parser import (
+import datasource.data_source as dsrc
+import datasource.parse_resp as rp
+from datasource.parse_resp import (
     _ColGetter, KEY, VALUE,
     SEPARATE_LIST, FIRST_DATA_ELEMENT, SUBSEQUENT_DATA_ELEMENTS, extract_df,
     HORIZONTAL
@@ -56,7 +55,7 @@ def _get_test_api() -> dict:
         active=True,
         name="a fake api",
         descr="i help you test",
-        dtype=dsc.TIME_SERIES,
+        dtype=dsrc.TIME_SERIES,
         stype=styp.MONTHLY,
         url="https://test.col.get.url.com",
         col_hdr_path=[],
@@ -77,7 +76,7 @@ def test_get_cols_from_first_index_keyed_dict():
         active=True,
         name="a fake api",
         descr="i help you test",
-        dtype=dsc.TIME_SERIES,
+        dtype=dsrc.TIME_SERIES,
         stype=styp.MONTHLY,
         url="https://test.col.get.url.com",
         col_hdr_path=[],
@@ -121,11 +120,11 @@ def test_extract_list_2nd_dict_keys():
         active=True,
         name="a fake api",
         descr="i help you test",
-        dtype=dsc.TIME_SERIES,
+        dtype=dsrc.TIME_SERIES,
         stype=styp.MONTHLY,
         url="https://test.col.get.url.com",
         col_hdr_path=[],
-        col_hdr_kind=rp.SUBSEQ_LIST_DICT_KEY,
+        col_hdr_kind=rp.SUBSEQ_LIST_DICT_KEYS,
         data_path=["irrelevant", "path"],
         data_kind=rp.INDEX_KEYED,
     )
@@ -156,7 +155,7 @@ def test_get_cols_from_keys():
         active=True,
         name="a fake api",
         descr="i help you test",
-        dtype=dsc.TIME_SERIES,
+        dtype=dsrc.TIME_SERIES,
         stype=styp.MONTHLY,
         url="https://test.col.get.url.com",
         col_hdr_path=["to", 0, "data"],
@@ -207,7 +206,7 @@ def test_get_cols_from_first_data_element():
         active=True,
         name="a fake api",
         descr="i help you test",
-        dtype=dsc.TIME_SERIES,
+        dtype=dsrc.TIME_SERIES,
         stype=styp.MONTHLY,
         url="https://test.col.get.url.com",
         col_hdr_path=["to", 0, "data"],
@@ -271,7 +270,7 @@ def test_get_cols_from_separate_list():
         active=True,
         name="a fake api",
         descr="i help you test",
-        dtype=dsc.TIME_SERIES,
+        dtype=dsrc.TIME_SERIES,
         stype=styp.MONTHLY,
         url="https://test.col.get.url.com",
         col_hdr_path=["to", 0, "columns"],
@@ -332,7 +331,7 @@ def test_no_col_hdr_path():
         active=True,
         name="a fake api",
         descr="i help you test",
-        dtype=dsc.TIME_SERIES,
+        dtype=dsrc.TIME_SERIES,
         stype=styp.MONTHLY,
         url="https://test.col.get.url.com",
         # missing col_hdr_path
@@ -373,7 +372,7 @@ def test_no_col_hdr_path():
         ]
     }
 
-    with pytest.raises(APIConfigurationError):
+    with pytest.raises(Exception):
         _ColGetter(
             api_id=api_id,
             api=api,
@@ -392,7 +391,7 @@ def test_no_col_hdr_kind():
         active=True,
         name="a fake api",
         descr="i help you test",
-        dtype=dsc.TIME_SERIES,
+        dtype=dsrc.TIME_SERIES,
         stype=styp.MONTHLY,
         url="https://test.col.get.url.com",
         col_hdr_path=["to", 0, "columns"],
@@ -433,7 +432,7 @@ def test_no_col_hdr_kind():
         ]
     }
 
-    with pytest.raises(APIConfigurationError):
+    with pytest.raises(Exception):
         _ColGetter(
             api_id=api_id,
             api=api,
@@ -452,7 +451,7 @@ def test_bad_col_hdr_path():
         active=True,
         name="a fake api",
         descr="i help you test",
-        dtype=dsc.TIME_SERIES,
+        dtype=dsrc.TIME_SERIES,
         stype=styp.MONTHLY,
         url="https://test.col.get.url.com",
         col_hdr_path=["bad", "path"],
@@ -493,7 +492,7 @@ def test_bad_col_hdr_path():
         ]
     }
 
-    with pytest.raises(APIConfigurationError):
+    with pytest.raises(Exception):
         _ColGetter(
             api_id=api_id,
             api=api,
@@ -511,7 +510,7 @@ def test_get_data_from_index_keyed():
         active=True,
         name="a fake api",
         descr="i help you test",
-        dtype=dsc.TIME_SERIES,
+        dtype=dsrc.TIME_SERIES,
         stype=styp.MONTHLY,
         url="https://test.col.get.url.com",
         col_hdr_path=[],
@@ -550,7 +549,7 @@ def test_get_data_from_values():
         active=True,
         name="a fake api",
         descr="i help you test",
-        dtype=dsc.TIME_SERIES,
+        dtype=dsrc.TIME_SERIES,
         stype=styp.MONTHLY,
         url="https://test.col.get.url.com",
         col_hdr_path=["to", 0, "data"],
@@ -614,7 +613,7 @@ def test_get_data_from_subsequent_elements():
         active=True,
         name="a fake api",
         descr="i help you test",
-        dtype=dsc.TIME_SERIES,
+        dtype=dsrc.TIME_SERIES,
         stype=styp.MONTHLY,
         url="https://test.col.get.url.com",
         col_hdr_path=["to", 0, "data"],
@@ -683,7 +682,7 @@ def test_get_data_from_separate_list():
         active=True,
         name="a fake api",
         descr="i help you test",
-        dtype=dsc.TIME_SERIES,
+        dtype=dsrc.TIME_SERIES,
         stype=styp.MONTHLY,
         url="https://test.col.get.url.com",
         col_hdr_path=["to", 0, "columns"],
@@ -752,7 +751,7 @@ def test_no_data_path():
         active=True,
         name="a fake api",
         descr="i help you test",
-        dtype=dsc.TIME_SERIES,
+        dtype=dsrc.TIME_SERIES,
         stype=styp.MONTHLY,
         url="https://test.col.get.url.com",
         col_hdr_path=["to", 0, "columns"],
@@ -798,7 +797,7 @@ def test_no_data_path():
         json=lambda: mock_resp_json
     )
 
-    with pytest.raises(APIConfigurationError):
+    with pytest.raises(Exception):
         extract_df(
             api_id=api_id,
             api=api,
@@ -817,7 +816,7 @@ def test_no_data_kind():
         active=True,
         name="a fake api",
         descr="i help you test",
-        dtype=dsc.TIME_SERIES,
+        dtype=dsrc.TIME_SERIES,
         stype=styp.MONTHLY,
         url="https://test.col.get.url.com",
         col_hdr_path=["to", 0, "columns"],
@@ -863,7 +862,7 @@ def test_no_data_kind():
         json=lambda: mock_resp_json
     )
 
-    with pytest.raises(APIConfigurationError):
+    with pytest.raises(Exception):
         extract_df(
             api_id=api_id,
             api=api,
@@ -881,7 +880,7 @@ def test_bad_data_path():
         active=True,
         name="a fake api",
         descr="i help you test",
-        dtype=dsc.TIME_SERIES,
+        dtype=dsrc.TIME_SERIES,
         stype=styp.MONTHLY,
         url="https://test.col.get.url.com",
         col_hdr_path=["to", 0, "columns"],
@@ -927,7 +926,7 @@ def test_bad_data_path():
         json=lambda: mock_resp_json
     )
 
-    with pytest.raises(APIConfigurationError):
+    with pytest.raises(Exception):
         extract_df(
             api_id=api_id,
             api=api,
@@ -946,7 +945,7 @@ def test_csv():
         active=True,
         name="a fake api",
         descr="i help you test",
-        dtype=dsc.TIME_SERIES,
+        dtype=dsrc.TIME_SERIES,
         stype=styp.MONTHLY,
         format='csv',
         url="https://test.col.get.url.com",
@@ -988,7 +987,7 @@ col_1,col_2
         active=True,
         name="a fake api",
         descr="i help you test",
-        dtype=dsc.TIME_SERIES,
+        dtype=dsrc.TIME_SERIES,
         stype=styp.MONTHLY,
         format='csv',
         header_line_no=3,
@@ -1046,7 +1045,7 @@ def test_html():
         active=True,
         name="a fake api",
         descr="i help you test",
-        dtype=dsc.TIME_SERIES,
+        dtype=dsrc.TIME_SERIES,
         stype=styp.MONTHLY,
         format='html',
         url="https://test.col.get.url.com",
@@ -1108,7 +1107,7 @@ def test_horizontal_html():
         active=True,
         name="a fake api",
         descr="i help you test",
-        dtype=dsc.TIME_SERIES,
+        dtype=dsrc.TIME_SERIES,
         stype=styp.ANNUALLY,
         format='html',
         orientation=HORIZONTAL,
@@ -1153,13 +1152,13 @@ def test_extract_list_2nd_dict_vals():
         active=True,
         name="a fake api",
         descr="i help you test",
-        dtype=dsc.TIME_SERIES,
+        dtype=dsrc.TIME_SERIES,
         stype=styp.DAILY,
         url="https://test.col.get.url.com",
         col_hdr_path=[],
-        col_hdr_kind=rp.SUBSEQ_LIST_DICT_KEY,
+        col_hdr_kind=rp.SUBSEQ_LIST_DICT_KEYS,
         data_path=[],
-        data_kind=rp.SUBSEQUENT_LIST_DICT_VALS,
+        data_kind=rp.SUBSEQ_LIST_DICT_VALS,
     )
 
     mock_resp = Mock(
