@@ -1,27 +1,24 @@
 """
 This is our class that describes World Bank's data sources.
 """
-import os
 import random
 
 import data.apis as apis
-# import datasource.domain as dom
+import datasource.domain as dom
 import datasource.stype as styp
+import datasource.parse_resp as prsp
 import datasource.data_source as dsrc
 import datasource.api_source as asrc
 
 
 # A bunch o' constants for WBANK:
-API_KEY_FLD = asrc.API_KEY_FLD
 WBANK = 'World Bank'
 WBANK_COL_HDR_PATH = []
-WBANK_COL_HDR_KIND = 'key'
-WBANK_DATA_KIND = 'value'
+WBANK_COL_HDR_KIND = prsp.SUBSEQ_LIST_DICT_KEYS
 WBANK_DATA_PATH = []
-WBANK_URL = 'https://api.stlouisfed.org/wbank/series/observations'
+WBANK_DATA_KIND = prsp.SUBSEQ_LIST_DICT_VALS
 WBANK_DATA_COL = 'value'
-WBANK_API_KEY = os.getenv('FAK', None)
-WBANK_CITE = '[WBANK]'
+WBANK_CITE = ' [World Bank]'
 FORMAT = 'format'
 
 BIG_NUM = 1000000
@@ -35,7 +32,7 @@ WB_CONST_COLS = {
     'decimal': {dsrc.DROP: True},
 }
 
-WB_CONST_PARAMS = {FORMAT: 'json'}
+WB_CONST_PARAMS = {FORMAT: prsp.JSON}
 
 
 def gen_api_id():
@@ -56,16 +53,17 @@ class WBankSource(asrc.ApiSource):
         Let's explicitly name (and require if no default) required
         fields, and use **kwargs for the rest.
         """
-        super().__init__(name, cat_code, stype, url=WBANK_URL, **kwargs)
+        name = name + WBANK_CITE
+        super().__init__(name=name, cat_code=cat_code, stype=stype,
+                         url=url, **kwargs)
         self.API_ID = gen_api_id()
         self.col_hdr_path = WBANK_COL_HDR_PATH
         self.col_hdr_kind = WBANK_COL_HDR_KIND
         self.data_path = WBANK_DATA_PATH
         self.data_kind = WBANK_DATA_KIND
-        self.domain = domain
         # we want to make sure we don't change WB_CONST_COLS:
         all_cols = dict(WB_CONST_COLS)
-        all_cols['value'] = {dsrc.RENAME: self.name, dsrc.DOMAIN: self.domain}
+        all_cols['value'] = {dsrc.RENAME: self.name, dsrc.DOMAIN: domain}
         self.cols = dsrc.SourceColSet(all_cols)
         self.params = WB_CONST_PARAMS
         self.cite = cite
@@ -85,17 +83,22 @@ def nb_interface():
     name = input('What is the name of this API? ')
     cat_code = input('What is the cat_code? (consult list of valid codes) ')
     stype = input(f'What is the stype? (valid: {styp.get_valid_stypes()}) ')
-    url = input('What is the URL?')
+    url = input('What is the URL? ')
     cite = input('How should we cite this API? ')
     descr = input('Can you provide a richer description of this API? ')
-    domain = 'default'  # placeholder!
+    domain = dsrc.DOM_DEFAULT
+    new_domain = input('Enter a domain or press enter for default. (valid: '
+                       + f'{dom.get_valid_domains()})')
+    if new_domain:
+        domain = new_domain
     new_wbank = WBankSource(name, cat_code, stype, url,
                             domain=domain, cite=cite, descr=descr)
     print(new_wbank)
     y_n = input('If the data source looks OK, press "y".')
+    ret = 0
     if y_n == 'y':
         ret = new_wbank.to_db()
-        print(f'Return of insert: {ret=}')
+    return ret
 
 
 def main():

@@ -18,7 +18,7 @@ from common.log import log_error
 
 TEMP_IDX_NM = "temporary index"
 
-# Labels indicating the structure of an API's response JSON.
+# Labels indicating the format of an API's response.
 PARSER = 'lxml'
 JSON = 'json'
 CSV = 'csv'
