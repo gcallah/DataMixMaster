@@ -3,16 +3,15 @@
 ## Overview
 This invention solves a data aggregation problem. Computers fetch data sets from a number of sources: HTTP APIs, HTML web pages, databases, files, etc. And these sources present their data sets in a variety of formats: JSON, HTML, XML, various spreadsheet formats, bytestreams, etc. Problems arise when trying to compare data from one or more sources. How do we describe data sources so that data from one source is comparable to that of another? How do we describe and perform the act of comparing one data set to another?  What this invention offers is unified process to solve these two problems.
 
+
 ## System Architecture
 
-TODO
+This invention can be conceptualized as the joining of two concepts:
+1. A language describing how to compare data sets from various data sources.
+1. A language describing data sources and the data source's data sets.
 
+The first we call API Query Language (AQL). The second we call Data Source Description Language (DSDL). AQL is a programming language that operates on data sets defined by DSDL.
 
-## Data Source Description Language
-
-Data Source Description Language (DSDL) is a language describing how to extract data from a data source - be it an API, HTML web page, database, files, etc.
-
-In the examples below, DSDL is expressed with JSON syntax.
 
 ## AQL
 
@@ -25,5 +24,12 @@ AQL describes the following steps (to be executed in order):
 1. [Post Join] Describe final modifications to the result data set before returning it from the program.
 
 In examples below, AQL is expressed with YAML syntax.
+
+
+## Data Source Description Language
+
+Data Source Description Language (DSDL) is a language describing how to extract data from a data source - be it an API, HTML web page, database, files, etc.
+
+In the examples below, DSDL is expressed with JSON syntax.
 
 ![AQL Program Overview](images/aql_flow.png)
