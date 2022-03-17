@@ -4,6 +4,10 @@
 ## Introduction
 This invention ("KouKou Data Aggregator") solves a data aggregation problem. Computers fetch data sets from a number of sources: HTTP APIs, HTML web pages, databases, files, etc. And these sources present their data sets in a variety of formats: JSON, HTML, XML, various spreadsheet formats, bytestreams, etc. Problems arise when trying to join data from one or more sources. How do we describe data sources so that data from one source and format is comparable to those of another? How do we describe and perform the act of joining one data set to another?  What this invention offers is unified process to solve these two problems.
 
+- TODO: broad overview from user's perspective
+
+- TODO: note how this invention is an helpful improvement over existing technology and processes (e.g. specific problems this invention addresses, how this will save data analysts time and money)
+
 
 ## System Architecture
 
