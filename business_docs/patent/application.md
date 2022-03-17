@@ -1,24 +1,27 @@
-# API MixMaster Patent Application
+# Patent Application for KouKou Data Aggregator
 
 
 ## Introduction
-This invention solves a data aggregation problem. Computers fetch data sets from a number of sources: HTTP APIs, HTML web pages, databases, files, etc. And these sources present their data sets in a variety of formats: JSON, HTML, XML, various spreadsheet formats, bytestreams, etc. Problems arise when trying to join data from one or more sources. How do we describe data sources so that data from one source and format is comparable to those of another? How do we describe and perform the act of joining one data set to another?  What this invention offers is unified process to solve these two problems.
+This invention ("KouKou Data Aggregator") solves a data aggregation problem. Computers fetch data sets from a number of sources: HTTP APIs, HTML web pages, databases, files, etc. And these sources present their data sets in a variety of formats: JSON, HTML, XML, various spreadsheet formats, bytestreams, etc. Problems arise when trying to join data from one or more sources. How do we describe data sources so that data from one source and format is comparable to those of another? How do we describe and perform the act of joining one data set to another?  What this invention offers is unified process to solve these two problems.
 
 
 ## System Architecture
 
 This invention can be conceptualized as the joining of two concepts:
-1. A language describing how to compare data sets from various data sources.
+1. A language describing how to join data sets from various data sources.
 1. A language describing data sources and the data source's data sets.
 
 The first we call API Query Language (AQL). The second we call Data Source Description Language (DSDL). AQL is a programming language that operates on data sets defined by DSDL.
+
+
+![KouKou Data Aggregator Architecture](images/aql_flow.png)
 
 
 ## AQL
 
 ### Overview
 
-AQL is a programming language for fetching data sets from data sources (as described by DSDL) and transforming and combining one or more data sets into single data set.
+AQL is a programming language for fetching data sets from data sources (as described by DSDL) and transforming and joining one or more data sets into single data set.
 
 AQL describes the following steps (to be executed in order):
 1. [Before Queries] Declare constants that will be used throughout the program.
@@ -26,9 +29,8 @@ AQL describes the following steps (to be executed in order):
 1. [Join Queries] Detail how data sets are to be put together into one data set.
 1. [Post Join] Describe final modifications to the result data set before returning it from the program.
 
-![AQL Program Overview](images/aql_flow.png)
 
-In examples below, AQL is expressed with YAML syntax.
+In examples below, AQL is expressed with YAML syntax. For example,
 
 
 ### Before Queries
