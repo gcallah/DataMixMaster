@@ -8,9 +8,11 @@ This invention solves a data aggregation problem. Computers fetch data sets from
 TODO
 
 
-## Data Source Description Language (DSDL)
+## Data Source Description Language
 
-TODO
+Data Source Description Language (DSDL) is a language describing how to extract data from a data source - be it an API, HTML web page, database, files, etc.
+
+In the examples below, DSDL is expressed with JSON syntax.
 
 ## AQL
 
