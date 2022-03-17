@@ -20,12 +20,22 @@ WBANK_DATA_KIND = 'value'
 WBANK_DATA_PATH = []
 WBANK_URL = 'https://api.stlouisfed.org/wbank/series/observations'
 WBANK_DATA_COL = 'value'
-SERIES_ID = 'series_id'
 WBANK_API_KEY = os.getenv('FAK', None)
 WBANK_CITE = '[WBANK]'
 FORMAT = 'format'
 
 BIG_NUM = 1000000
+
+WB_CONST_COLS = {
+    'indicator': {dsrc.DROP: True},
+    'country': {dsrc.DROP: True},
+    'countryiso3code': {dsrc.DROP: True},
+    'unit': {dsrc.DROP: True},
+    'obs_status': {dsrc.DROP: True},
+    'decimal': {dsrc.DROP: True},
+}
+
+WB_CONST_PARAMS = {FORMAT: 'json'}
 
 
 def gen_api_id():
@@ -41,25 +51,26 @@ class WBankSource(asrc.ApiSource):
     Used for data sources from WBANK.
     """
     def __init__(self, name, cat_code, stype, url,  # noqa CFQ002
-                 cite='', descr='', **kwargs):
+                 domain=dsrc.DOM_DEFAULT, cite='', descr='', **kwargs):
         """
         Let's explicitly name (and require if no default) required
         fields, and use **kwargs for the rest.
         """
         super().__init__(name, cat_code, stype, url=WBANK_URL, **kwargs)
         self.API_ID = gen_api_id()
-        # this is a list because some APIs require traversing levels:
         self.col_hdr_path = WBANK_COL_HDR_PATH
         self.col_hdr_kind = WBANK_COL_HDR_KIND
-        # this is a list because some APIs require traversing levels:
         self.data_path = WBANK_DATA_PATH
         self.data_kind = WBANK_DATA_KIND
-        self.params = None
+        self.domain = domain
+        # we want to make sure we don't change WB_CONST_COLS:
+        all_cols = dict(WB_CONST_COLS)
+        all_cols['value'] = {dsrc.RENAME: self.name, dsrc.DOMAIN: self.domain}
+        self.cols = dsrc.SourceColSet(all_cols)
+        self.params = WB_CONST_PARAMS
         self.cite = cite
         self.descr = descr
         self.APIsubset = asrc.DEF_API_SUBSET
-        self.cols = dsrc.SourceColSet({})
-        self.params = {FORMAT: 'json'}
 
     def to_db(self):
         return apis.create_api(self.to_json())

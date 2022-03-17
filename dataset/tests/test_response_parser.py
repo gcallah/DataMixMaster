@@ -125,7 +125,7 @@ def test_extract_list_2nd_dict_keys():
         stype=styp.MONTHLY,
         url="https://test.col.get.url.com",
         col_hdr_path=[],
-        col_hdr_kind=rp.SUBSEQ_LIST_DICT_KEY,
+        col_hdr_kind=rp.SUBSEQ_LIST_DICT_KEYS,
         data_path=["irrelevant", "path"],
         data_kind=rp.INDEX_KEYED,
     )
@@ -1157,9 +1157,9 @@ def test_extract_list_2nd_dict_vals():
         stype=styp.DAILY,
         url="https://test.col.get.url.com",
         col_hdr_path=[],
-        col_hdr_kind=rp.SUBSEQ_LIST_DICT_KEY,
+        col_hdr_kind=rp.SUBSEQ_LIST_DICT_KEYS,
         data_path=[],
-        data_kind=rp.SUBSEQUENT_LIST_DICT_VALS,
+        data_kind=rp.SUBSEQ_LIST_DICT_VALS,
     )
 
     mock_resp = Mock(

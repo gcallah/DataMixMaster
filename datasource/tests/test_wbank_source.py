@@ -1,5 +1,8 @@
+
+"""
+World Bank API handler.
+"""
 import pytest
-import json
 
 import datasource.data_source as dsrc
 import datasource.wbank_source as wsrc
@@ -15,7 +18,7 @@ def test_good_wsrc_init():
     assert isinstance(new_ws, wsrc.WBankSource)
 
 
-#def test_bad_dsrc_init():
+#def test_bad_wsrc_init():
 #    with pytest.raises(Exception):
 #        new_ds = usrc.TestUrlSource('A fine name',
 #                                    dsrc.A_KNOWN_CAT_CODE,
