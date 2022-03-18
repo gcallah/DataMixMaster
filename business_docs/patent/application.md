@@ -2,14 +2,13 @@
 
 
 ## Introduction
-This invention ("KouKou Data Aggregator") solves a data aggregation problem. Computers fetch data sets from a number of sources: HTTP APIs, HTML web pages, databases, files, etc. And these sources present their data sets in a variety of formats: JSON, HTML, XML, various spreadsheet formats, bytestreams, etc. Problems arise when trying to join data from one or more sources. How do we describe data sources so that data from one source and format is comparable to those of another? How do we describe and perform the act of joining one data set to another?  What this invention offers is unified process to solve these two problems.
+
+This invention ("KouKou Data Aggregator") solves a data aggregation problem. Computers fetch data sets from a number of sources: HTTP APIs, HTML web pages, databases, files, etc. And these sources present their data sets in a variety of formats: JSON, HTML, XML, various spreadsheet formats, bytestreams, etc. Problems arise when trying to join data from one or more sources. How do we describe data sources so that data from one source and format is comparable to those of another? How do we describe and perform the act of joining one data set to another?  This invention is a pair of languages that work together to answer these two questions.
 
 This invention helps anyone who wishes to gather and analyze data. It does this in several significant ways:
 
 1. First, data analysts commonly have to ask software developers to custom program connections to new data sets. This is costly. It is costly not only because a developer has to be paid to do the work, but also because it takes time to custom develop connections to data sources - time that could be used for productive analysis is spent waiting for the data to analyze. With this invention, that time will be reduced - as no developer is needed. It is sufficient to either (a) learn the language to describe data source connections or (b) build an interface that guides analysts to define a data source, or (c) provide data analysts with a library of data sources that are already defined out-of-the-box.
 1. Second, once a data source is described and that description is stored in a database, the analyst may call forth its data at any time. This means that a library of data sources may be accumulated. And the data from each data source may be compared with any number of the others at any time. In other words, the system becomes exponentially more valuable with the addition of each new data source.
-
-- TODO: broad overview from user's perspective
 
 
 ## System Architecture
@@ -36,8 +35,52 @@ AQL describes the following steps (to be executed in order):
 1. [Join Queries] Detail how data sets are to be put together into one data set.
 1. [Post Join] Describe final modifications to the result data set before returning it from the program.
 
+While describing how an AQL program works in detail, we will use the following example AQL query - written in YAML syntax.
 
-In examples below, AQL is expressed with YAML syntax. For example,
+Here is an example YAML query which exercises many of the capabilities of AQL:
+```yaml
+before-queries:
+  freq: 7D
+  origin: '2020-02-01'
+
+queries:
+  - id: 37
+    cols:
+      - name: "New Cases"
+        type: Int64
+        resample:
+          func: sum
+          closed: right
+          label: right
+        rename: New Covid Cases
+      - name: "New Deaths"
+        type: Int64
+        resample:
+          func: sum
+          closed: right
+          label: right
+        rename: New Covid Deaths
+  - id: 38
+    cols:
+      - name: "Initial Claims in Texas"
+        type: Int64
+        rename: "Initial Jobless Claims"
+  - id: 39
+    rows:
+      - "statefips == ${FIPS:48}"
+    cols:
+      - name: bg_posts
+        type: float64
+        format: ".1%"
+        rename: "Percent Change in Job Postings Compared to Jan 2020"
+    index:
+      shift: '1D'
+
+post-join:
+  title: '${full_state:TX} Covid Cases, Deaths, and Initial Unemployment Claims'
+  start: '2020-02-01'
+  filter: strip_nan
+```
 
 
 ### Before Queries
