@@ -27,21 +27,45 @@ The first we call API Query Language (AQL). The second we call Data Source Descr
 
 ### Overview
 
-Data Source Description Language (DSDL) is a language describing how to extract data from a data source - be it an API, HTML web page, database, files, etc. The language details where and how to fetch a data set from a data source. It also details how to read the data source's data - where its data is, which data should be included, what kind of data is it, etc.
+Data Source Description Language (DSDL) is a language describing how to extract data from a data source - be it an API, HTML web page, database, files, etc. The language details (1) where and how to fetch a data set from a data source. It also details (2) how to read the data source's data.
 
-We will go over these two aspects of DSDL in the next two sections.
-
-In the examples below, DSDL is expressed with JSON syntax.
+We will go over these two aspects of DSDL in the next two sections. For illustrating the DSDL language, we will use JSON syntax.
 
 
 ### Data Fetching Fields
 
-TODO - describe the fields for making an API call, scraping a web page, downloading a csv, etc.
+Every data source has a protocol for accessing data. The fields detailed here describe how to access and fetch a data source's data.
+
+URI (required) - For data sets gotten over the networks, a URI is a common means of identifying data sources - HTTP APIs, databases, FTP servers, etc.
+METHOD (for HTTP/HTTPS requests) - Sets the HTTP request method (e.g. GET, POST, PUT, etc.)
+HEADERS (for HTTP/HTTPS requests) - Sets HTTP request headers.
+PAYLOAD (for HTTP/HTTPS requests) - For requests that require a payload body, this section details what should belong in the paylaod.
 
 
 ### Fields for Processing the Data into a Common Format
 
+Once a data set is recieved from a data source, it is then necessary to describe the data set so that it is comparable to other data.
+
+
+#### Parsing information.
+
 TODO - describe the fields for processing a response and placing it in a common format.
+
+
+#### Column information.
+
+TODO - describe fields for dropping columns, renaming them, giving them domain types.
+
+
+#### Other Fields
+
+TODO - Add description of NAME, DESCR, DTYPE, STYPE, and other optional fields that describe or classify the data source.
+
+
+### The Result
+
+TODO - Describe characteristics of the result data set. This will be helpful when describing how AQL works on data sets. For instance, data sets often (but perhaps not always) have an index - which is used to join them.
+
 
 ## AQL
 
