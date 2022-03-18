@@ -1,20 +1,33 @@
-# API MixMaster Patent Application
+# Patent Application for KouKou Data Aggregator
 
-## Overview
-This invention solves a data aggregation problem. Computers fetch data sets from a number of sources: HTTP APIs, HTML web pages, databases, files, etc. And these sources present their data sets in a variety of formats: JSON, HTML, XML, various spreadsheet formats, bytestreams, etc. Problems arise when trying to compare data from one or more sources. How do we describe data sources so that data from one source is comparable to that of another? How do we describe and perform the act of comparing one data set to another?  What this invention offers is unified process to solve these two problems.
+
+## Introduction
+
+This invention ("KouKou Data Aggregator") solves a data aggregation problem. Computers fetch data sets from a number of sources: HTTP APIs, HTML web pages, databases, files, etc. And these sources present their data sets in a variety of formats: JSON, HTML, XML, various spreadsheet formats, bytestreams, etc. Problems arise when trying to join data from one or more sources. How do we describe data sources so that data from one source and format is comparable to those of another? How do we describe and perform the act of joining one data set to another?  This invention is a pair of languages that work together to answer these two questions.
+
+This invention helps anyone who wishes to gather and analyze data. It does this in several significant ways:
+
+1. First, data analysts commonly have to ask software developers to custom program connections to new data sets. This is costly. It is costly not only because a developer has to be paid to do the work, but also because it takes time to custom develop connections to data sources - time that could be used for productive analysis is spent waiting for the data to analyze. With this invention, that time will be reduced - as no developer is needed. It is sufficient to either (a) learn the language to describe data source connections or (b) build an interface that guides analysts to define a data source, or (c) provide data analysts with a library of data sources that are already defined out-of-the-box.
+1. Second, once a data source is described and that description is stored in a database, the analyst may call forth its data at any time. This means that a library of data sources may be accumulated. And the data from each data source may be compared with any number of the others at any time. In other words, the system becomes exponentially more valuable with the addition of each new data source.
+
 
 ## System Architecture
 
-TODO
+This invention can be conceptualized as the joining of two concepts:
+1. A language describing how to join data sets from various data sources.
+1. A language describing data sources and the data source's data sets.
 
+The first we call API Query Language (AQL). The second we call Data Source Description Language (DSDL). AQL is a programming language that operates on data sets defined by DSDL.
 
-## Data Source Description Language (DSDL)
+- TODO: Check order of Post-Join instructions - not sure they're right.
+![KouKou Data Aggregator Architecture](images/aql_flow.png)
 
-TODO
 
 ## AQL
 
-AQL is a programming language for fetching data sets from data sources (as described by DSDL) and transforming and combining one or more data sets into single data set.
+### Overview
+
+AQL is a programming language for fetching data sets from data sources (as described by DSDL) and transforming and joining one or more data sets into single data set.
 
 AQL describes the following steps (to be executed in order):
 1. [Before Queries] Declare constants that will be used throughout the program.
@@ -22,6 +35,88 @@ AQL describes the following steps (to be executed in order):
 1. [Join Queries] Detail how data sets are to be put together into one data set.
 1. [Post Join] Describe final modifications to the result data set before returning it from the program.
 
-In examples below, AQL is expressed with YAML syntax.
+While describing how an AQL program works in detail, we will use the following example AQL query - written in YAML syntax.
 
-![AQL Program Overview](images/aql_flow.png)
+Here is an example YAML query which exercises many of the capabilities of AQL:
+```yaml
+before-queries:
+  freq: 7D
+  origin: '2020-02-01'
+
+queries:
+  - id: 37
+    cols:
+      - name: "New Cases"
+        type: Int64
+        resample:
+          func: sum
+          closed: right
+          label: right
+        rename: New Covid Cases
+      - name: "New Deaths"
+        type: Int64
+        resample:
+          func: sum
+          closed: right
+          label: right
+        rename: New Covid Deaths
+  - id: 38
+    cols:
+      - name: "Initial Claims in Texas"
+        type: Int64
+        rename: "Initial Jobless Claims"
+  - id: 39
+    rows:
+      - "statefips == ${FIPS:48}"
+    cols:
+      - name: bg_posts
+        type: float64
+        format: ".1%"
+        rename: "Percent Change in Job Postings Compared to Jan 2020"
+    index:
+      shift: '1D'
+
+post-join:
+  title: '${full_state:TX} Covid Cases, Deaths, and Initial Unemployment Claims'
+  start: '2020-02-01'
+  filter: strip_nan
+```
+
+
+### Before Queries
+
+TODO - describe "Before Queries" section
+
+
+### Queries
+
+TODO - describe "Queries" section
+
+
+### Join Queries
+
+TODO - describe "Join Queries" section
+
+
+### Post Join
+
+TODO - describe "Join Queries" section
+
+
+## Data Source Description Language
+
+### Overview
+
+Data Source Description Language (DSDL) is a language describing how to extract data from a data source - be it an API, HTML web page, database, files, etc.
+
+In the examples below, DSDL is expressed with JSON syntax.
+
+
+### Data Fetching Fields
+
+TODO - describe the fields for making an API call, scraping a web page, downloading a csv, etc.
+
+
+### Fields for Processing the Data into a Common Format
+
+TODO - describe the fields for processing a response and placing it in a common format.
