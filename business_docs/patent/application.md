@@ -23,6 +23,26 @@ The first we call API Query Language (AQL). The second we call Data Source Descr
 ![KouKou Data Aggregator Architecture](images/aql_flow.png)
 
 
+## Data Source Description Language
+
+### Overview
+
+Data Source Description Language (DSDL) is a language describing how to extract data from a data source - be it an API, HTML web page, database, files, etc. The language details where and how to fetch a data set from a data source. It also details how to read the data source's data - where its data is, which data should be included, what kind of data is it, etc.
+
+We will go over these two aspects of DSDL in the next two sections.
+
+In the examples below, DSDL is expressed with JSON syntax.
+
+
+### Data Fetching Fields
+
+TODO - describe the fields for making an API call, scraping a web page, downloading a csv, etc.
+
+
+### Fields for Processing the Data into a Common Format
+
+TODO - describe the fields for processing a response and placing it in a common format.
+
 ## AQL
 
 ### Overview
@@ -85,7 +105,11 @@ post-join:
 
 ### Before Queries
 
-TODO - describe "Before Queries" section
+The "Before Queries" section contains the declaration of two constants which define the desired characteristics of the result data set: its frequency and origin. These constants are referted to later in the program.
+
+TODO - describe frequency
+
+TODO - describe origin
 
 
 ### Queries
@@ -102,21 +126,3 @@ TODO - describe "Join Queries" section
 
 TODO - describe "Join Queries" section
 
-
-## Data Source Description Language
-
-### Overview
-
-Data Source Description Language (DSDL) is a language describing how to extract data from a data source - be it an API, HTML web page, database, files, etc.
-
-In the examples below, DSDL is expressed with JSON syntax.
-
-
-### Data Fetching Fields
-
-TODO - describe the fields for making an API call, scraping a web page, downloading a csv, etc.
-
-
-### Fields for Processing the Data into a Common Format
-
-TODO - describe the fields for processing a response and placing it in a common format.
