@@ -25,6 +25,7 @@ from common.log import log_info
 
 import datasource.domain as dom
 import datasource.stype as styp
+import datasource.wbank_source as wbs
 
 import data.cats as cats
 import data.apis as apis
@@ -99,6 +100,8 @@ reset_pw_fields = api.model('ResetPassword', {
 
 # Endpoint constants
 LIST = 'list'
+CREATE = 'create'
+FORMS = 'forms'
 SIGNUP = '/signup'
 LOGIN = '/login'
 PW_RESET_TOK = '/pw_reset_token'
@@ -384,6 +387,31 @@ class APIData(Resource):
         Fetches data from api_id with no processing.
         """
         return {"API": dsapi.get_api_data(api_id)}
+
+
+@api.route(f'{APIS}/{CREATE}/WorldBank')
+class AddWBankSource(Resource):
+    """
+    Add WorldBank API.
+    """
+    def put(self):
+        """
+        Add WorldBank API.
+        Should be idempotent!
+        """
+        pass
+
+
+@api.route(f'{APIS}/{FORMS}/WorldBank')
+class WBankForm(Resource):
+    """
+    Fetches form for creating WorldBank API.
+    """
+    def get(self):
+        """
+        Fetches form for creating WorldBank API.
+        """
+        return {"World Bank data form": wbs.get_form_flds()}
 
 
 CAT = 'cat'
