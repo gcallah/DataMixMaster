@@ -131,9 +131,14 @@ post-join:
 
 The "Before Queries" section contains the declaration of two constants which define the desired characteristics of the result data set: its frequency and origin. These constants are referted to later in the program.
 
-TODO - describe frequency
+#### Frequency
 
-TODO - describe origin
+The frequency describes the desired granularity of the result data sat. If the data set is a time series, the frequency may have the value for monthly or yearly periodicity. The program will use this value in later instructions. If the data set is geographic, the frequency might be "country-level" or "by acre".
+
+
+#### Origin
+
+Let's say we want to transform a monthly time series to a weekly time series. What day of the week do we want the dates to fall on? Mondays? Thursdays? That is what the origin field is about. It's value could be "Thursday" or an example Thursday (e.g. "2022-03-17").
 
 
 ### Queries
@@ -149,4 +154,3 @@ TODO - describe "Join Queries" section
 ### Post Join
 
 TODO - describe "Join Queries" section
-
