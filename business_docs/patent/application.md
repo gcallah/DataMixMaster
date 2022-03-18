@@ -4,9 +4,12 @@
 ## Introduction
 This invention ("KouKou Data Aggregator") solves a data aggregation problem. Computers fetch data sets from a number of sources: HTTP APIs, HTML web pages, databases, files, etc. And these sources present their data sets in a variety of formats: JSON, HTML, XML, various spreadsheet formats, bytestreams, etc. Problems arise when trying to join data from one or more sources. How do we describe data sources so that data from one source and format is comparable to those of another? How do we describe and perform the act of joining one data set to another?  What this invention offers is unified process to solve these two problems.
 
-- TODO: broad overview from user's perspective
+This invention helps anyone who wishes to gather and analyze data. It does this in several significant ways:
 
-- TODO: note how this invention is an helpful improvement over existing technology and processes (e.g. specific problems this invention addresses, how this will save data analysts time and money)
+1. First, data analysts commonly have to ask software developers to custom program connections to new data sets. This is costly. It is costly not only because a developer has to be paid to do the work, but also because it takes time to custom develop connections to data sources - time that could be used for productive analysis is spent waiting for the data to analyze. With this invention, that time will be reduced - as no developer is needed. It is sufficient to either (a) learn the language to describe data source connections or (b) build an interface that guides analysts to define a data source, or (c) provide data analysts with a library of data sources that are already defined out-of-the-box.
+1. Second, once a data source is described and that description is stored in a database, the analyst may call forth its data at any time. This means that a library of data sources may be accumulated. And the data from each data source may be compared with any number of the others at any time. In other words, the system becomes exponentially more valuable with the addition of each new data source.
+
+- TODO: broad overview from user's perspective
 
 
 ## System Architecture
@@ -17,7 +20,7 @@ This invention can be conceptualized as the joining of two concepts:
 
 The first we call API Query Language (AQL). The second we call Data Source Description Language (DSDL). AQL is a programming language that operates on data sets defined by DSDL.
 
-
+- TODO: Check order of Post-Join instructions - not sure they're right.
 ![KouKou Data Aggregator Architecture](images/aql_flow.png)
 
 
