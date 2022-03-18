@@ -143,7 +143,29 @@ Let's say we want to transform a monthly time series to a weekly time series. Wh
 
 ### Queries
 
-TODO - describe "Queries" section
+The "Queries" section details the following things:
+(1) which data sources to fetch data sets from
+(2) for each data set we fetch, how to transform that dataset to meet our desired frequency and origin
+
+
+#### Source ID
+
+TODO - Describe the Source ID section
+
+
+#### Index
+
+TODO - Describe Index Specification
+
+
+#### Row Specifiction
+
+TODO - Describe Row Specifiction
+
+
+#### Column Specification
+
+TODO - Describe Column Specifiction
 
 
 ### Join Queries
