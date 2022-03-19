@@ -190,14 +190,23 @@ That is what an index shift is supposed to accomplish.
 -- TODO: Give example of AQL Index Shift in YAML
 
 
-#### Row Specifiction
+#### Row Specifictions
 
-TODO - Describe Row Specifiction
+Describes which rows to keep and which to discard.
 
 
-#### Column Specification
+#### Columns Specification
 
-TODO - Describe Column Specifiction
+A list of instructions. Each instruction specifies how to modify a single data set column. 
+
+See the diagram below.
+
+![Columns Specification](images/columns_specification.png)
+
+
+DEF_COL_TIS_ORDER = [NAME, TYPE, RESAMPLE, FORMAT, RENAME]
+
+TODO - add detail
 
 
 ### Join Queries
