@@ -143,14 +143,18 @@ Let's say we want to transform a monthly time series to a weekly time series. Wh
 
 ### Queries
 
-The "Queries" section details the following things:
-(1) which data sources to fetch data sets from
-(2) for each data set we fetch, how to transform that dataset to meet our desired frequency and origin
+The "Queries" section presents a list of queries. Each query specifies
+1. which data source to fetch data from
+1. how to modify the data set's index
+1. how to modify the data set's rows
+1. how to modify the data set's columns
+
+We'll deal with each of these steps in turn.
 
 
-#### Source ID
+#### Identify Data Source
 
-TODO - Describe the Source ID section
+Each query refers to one and only one Data Source defined in the DSDL database. As such, a unique identifier must be written in the AQL query refering to the desired data source. The AQL program takes this identifier, looks up the data source in the DSDL DB, fetches the data set according to the DSDL DB's instructions, then reads the data set into the common format.
 
 
 #### Index
