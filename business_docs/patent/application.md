@@ -157,9 +157,33 @@ We'll deal with each of these steps in turn.
 Each query refers to one and only one Data Source defined in the DSDL database. As such, a unique identifier must be written in the AQL query refering to the desired data source. The AQL program takes this identifier, looks up the data source in the DSDL DB, fetches the data set according to the DSDL DB's instructions, then reads the data set into the common format.
 
 
-#### Index
+#### Index Specification
 
-TODO - Describe Index Specification
+The query may detail changes to the data set's index (primary key).
+
+For example, it may tell the AQL program to shift the index values. For example, let's say we have the following time series whose dates fall on Tuesdays.
+
+
+| Date (Index Column) | Data Column |
+| ------------------- | ----------- |
+| 2022-03-09 | 1 |
+| 2022-03-16 | 2 |
+| 2022-03-23 | 3 |
+
+
+We wish to move the index values forward 2 days so they fall on Fridays.
+
+
+| Date (Index Column) | Data Column |
+| ------------------- | ----------- |
+| 2022-03-11 | 1 |
+| 2022-03-18 | 2 |
+| 2022-03-25 | 3 |
+
+
+That is what an index shift is supposed to accomplish.
+
+-- TODO: Give example of AQL Index Shift in YAML
 
 
 #### Row Specifiction
