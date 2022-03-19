@@ -149,6 +149,10 @@ The "Queries" section presents a list of queries. Each query specifies
 1. how to modify the data set's rows
 1. how to modify the data set's columns
 
+See the flow chart below:
+
+![Queries Section](images/queries_section.png)
+
 We'll deal with each of these steps in turn.
 
 
