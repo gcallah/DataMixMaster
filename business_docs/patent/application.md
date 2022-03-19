@@ -36,10 +36,10 @@ We will go over these two aspects of DSDL in the next two sections. For illustra
 
 Every data source has a protocol for accessing data. The fields detailed here describe how to access and fetch a data source's data.
 
-URI (required) - For data sets gotten over the networks, a URI is a common means of identifying data sources - HTTP APIs, databases, FTP servers, etc.
-METHOD (for HTTP/HTTPS requests) - Sets the HTTP request method (e.g. GET, POST, PUT, etc.)
-HEADERS (for HTTP/HTTPS requests) - Sets HTTP request headers.
-PAYLOAD (for HTTP/HTTPS requests) - For requests that require a payload body, this section details what should belong in the paylaod.
+- URI (required) - For data sets gotten over the networks, a URI is a common means of identifying data sources - HTTP APIs, databases, FTP servers, etc.
+- METHOD (for HTTP/HTTPS requests) - Sets the HTTP request method (e.g. GET, POST, PUT, etc.)
+- HEADERS (for HTTP/HTTPS requests) - Sets HTTP request headers.
+- PAYLOAD (for HTTP/HTTPS requests) - For requests that require a payload body, this section details what should belong in the paylaod.
 
 
 ### Fields for Processing the Data into a Common Format
