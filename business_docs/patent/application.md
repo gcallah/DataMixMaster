@@ -197,23 +197,40 @@ Describes which rows to keep and which to discard.
 
 #### Columns Specification
 
-A list of instructions. Each instruction specifies how to modify a single data set column. 
+A list of instructions. Each instruction selects a data set column and details how to transform that column. After the transformations are complete, the list of columns selected and transformed are put into a new data set and outputted for use later in the AQL program.
 
 See the diagram below.
 
 ![Columns Specification](images/columns_specification.png)
 
 
-DEF_COL_TIS_ORDER = [NAME, TYPE, RESAMPLE, FORMAT, RENAME]
-
-TODO - add detail
+TODO - add sections describing each column transformation instruction
 
 
 ### Join Queries
 
-TODO - describe "Join Queries" section
+
+Each query returns a single data set. In this section, we join the the queries' result data sets. We have two ways of doing so: Row Joins and Column Joins.
+
+Row joins are executed first. Column Joins are executed after the row joins.
+
+
+#### Row Joins
+
+When joining rows, we stack one Data Set's rows on top of another's.
+
+
+TODO - add detail
+
+#### Column Joins
+
+When joining columns, we take the columns from multiple datasets and put them into a single result Data Set.
+
+TODO - add detail
 
 
 ### Post Join
 
-TODO - describe "Join Queries" section
+After the "Join Queries" step is finished, we have a single data set. This section provides operations to modify the result data set: some of the things we can do are: retitling the data set, filtering the data set's rows, reorient the data set, and sort the data set.
+
+TODO - add detail
