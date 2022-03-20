@@ -44,7 +44,7 @@ Every data source has a protocol for accessing data. The fields detailed here de
 
 ### Fields for Processing the Data into a Common Format
 
-Once a data set is recieved from a data source, it is then necessary to describe the data set so that it is comparable to other data.
+Once a data set is recieved from a data source, it is then necessary to describe the data set so that it is comparable to other data. The goal of this description is to understand the data set as a kind of table. To so understand the data set, the description must inform the program how to find the columns, rows, column names, and (usually) an index (primary key).
 
 
 #### Parsing information.
@@ -55,6 +55,11 @@ TODO - describe the fields for processing a response and placing it in a common 
 #### Column information.
 
 TODO - describe fields for dropping columns, renaming them, giving them domain types.
+
+
+#### Primary Key descriptoin.
+
+TODO - describe means of describing & locating the primary key
 
 
 #### Other Fields
