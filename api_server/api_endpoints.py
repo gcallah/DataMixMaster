@@ -403,7 +403,22 @@ class AddWBankSource(Resource):
         pass
 
 
-@api.route(f'{APIS}/{FORMS}/WorldBank')
+WBANK_FORM = f'{APIS}/{FORMS}/WorldBank'
+FRED_FORM = f'{APIS}/{FORMS}/FRED'
+
+
+@api.route(f'{APIS}/{FORMS}/{LIST}')
+class ListAPIForms(Resource):
+    """
+    What APIs can a user add?
+    Find out here!
+    """
+    def get(self):
+        return {'Add APIs Menu':
+                [{'World Bank': WBANK_FORM}, {'FRED': FRED_FORM}, ]}
+
+
+@api.route(WBANK_FORM)
 class WBankForm(Resource):
     """
     Fetches form for creating WorldBank API.
@@ -415,7 +430,7 @@ class WBankForm(Resource):
         return {"World Bank data form": wbs.get_form_flds()}
 
 
-@api.route(f'{APIS}/{FORMS}/FRED')
+@api.route(FRED_FORM)
 class FREDForm(Resource):
     """
     Fetches form for creating FRED API.
