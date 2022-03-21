@@ -3,6 +3,7 @@ This is our class that describes World Bank's data sources.
 """
 import random
 
+import common.form_filler as ff
 import data.apis as apis
 import data.cats as cats
 import datasource.domain as dom
@@ -86,50 +87,44 @@ class WBankSource(asrc.ApiSource):
         return apis.create_api(self.to_json())
 
 
-FLD_NM = 'fld_nm'
-QSTN = 'question'
-OPT = 'optional'
-CHOICES = 'choices'
-DEFAULT = 'default'
-
 WBANK_FORM = [
     {
-        FLD_NM: 'name',
-        QSTN: 'What is the name of this API?'
+        ff.FLD_NM: 'name',
+        ff.QSTN: 'What is the name of this API?'
     },
     {
-        FLD_NM: 'cat_code',
-        QSTN: 'What category does this fall under?',
-        CHOICES: cats.fetch_cats()
+        ff.FLD_NM: 'cat_code',
+        ff.QSTN: 'What category does this fall under?',
+        ff.CHOICES: cats.fetch_cats()
     },
     {
-        FLD_NM: 'stype',
-        QSTN: 'What is its time period?',
-        CHOICES: styp.get_valid_stypes()
+        ff.FLD_NM: 'stype',
+        ff.QSTN: 'What is its time period?',
+        ff.CHOICES: styp.get_valid_stypes()
     },
     {
-        FLD_NM: 'country',
-        QSTN: 'What country?'
+        ff.FLD_NM: 'country',
+        ff.QSTN: 'What country code?'
     },
     {
-        FLD_NM: 'indicator',
-        QSTN: 'What is the indicator (data series)?',
+        ff.FLD_NM: 'indicator',
+        ff.QSTN: 'What is the indicator (data series)?',
     },
     {
-        FLD_NM: 'cite',
-        QSTN: 'How should we cite this API?',
-        DEFAULT: 'World Bank ESG Dataset'
+        ff.FLD_NM: 'cite',
+        ff.QSTN: 'How should we cite this API?',
+        ff.DEFAULT: 'World Bank ESG Dataset'
     },
     {
-        FLD_NM: 'descr',
-        QSTN: 'Do you want to provide more description?',
-        OPT: True,
+        ff.FLD_NM: 'descr',
+        ff.QSTN: 'Do you want to provide more description?',
+        ff.OPT: True,
     },
     {
-        FLD_NM: 'domain',
-        QSTN: 'Enter a domain:',
-        CHOICES: dom.get_valid_domains(),
-        OPT: True,
+        ff.FLD_NM: 'domain',
+        ff.QSTN: 'Enter a domain:',
+        ff.CHOICES: dom.get_valid_domains(),
+        ff.OPT: True,
     },
 ]
 
@@ -146,21 +141,7 @@ def nb_interface():
     print('For optional fields just hit Enter if you do not want a value.')
     print('For fields with a default just hit Enter if you want the default.')
     domain = dsrc.DOM_DEFAULT
-    fld_vals = {}
-    for fld in WBANK_FORM:
-        opt = ''
-        dflt = ''
-        if CHOICES in fld:
-            print(f'Options: {fld[CHOICES]}')
-        if OPT in fld:
-            opt = '(OPTIONAL) '
-        if DEFAULT in fld:
-            dflt = f'(DEFAULT: {fld["default"]}) '
-        fld_vals[fld[FLD_NM]] = input(f'{dflt}{opt}{fld[QSTN]} ')
-        # See if we should fill in default val:
-        if DEFAULT in fld and not fld_vals[fld[FLD_NM]]:
-            fld_vals[fld[FLD_NM]] = fld["default"]
-
+    fld_vals = ff.form(WBANK_FORM)
     country = fld_vals['country']
     indic = fld_vals['indicator']
     url = wb_url_from_parts(country, indic)
