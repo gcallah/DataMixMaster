@@ -26,6 +26,7 @@ from common.log import log_info
 import datasource.domain as dom
 import datasource.stype as styp
 import datasource.wbank_source as wbs
+import datasource.fred_source as frs
 
 import data.cats as cats
 import data.apis as apis
@@ -412,6 +413,18 @@ class WBankForm(Resource):
         Fetches form for creating WorldBank API.
         """
         return {"World Bank data form": wbs.get_form_flds()}
+
+
+@api.route(f'{APIS}/{FORMS}/FRED')
+class FREDForm(Resource):
+    """
+    Fetches form for creating FRED API.
+    """
+    def get(self):
+        """
+        Fetches form for creating FRED API.
+        """
+        return {"FRED data form": frs.get_form_flds()}
 
 
 CAT = 'cat'
