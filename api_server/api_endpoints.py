@@ -10,7 +10,7 @@ from flask import (
 )
 from flask_cors import CORS
 import flask_restx as frx
-from flask_restx import Resource, Api, fields
+from flask_restx import Resource, Api, fields, Namespace
 from werkzeug.routing import Rule
 
 import dashboards.sfa as sfa
@@ -109,165 +109,53 @@ PW_RESET_TOK = '/pw_reset_token'
 RESET_PW = '/reset_pw'
 VALID_KEY = '/valid_key'
 ENDPOINTS = '/endpoints'
-APIS = '/APIs'
-APISEARCH = '/APIs/search'
+APISEARCH = '/search'
 CATS = '/Categories'
 STYPES = '/STypes'
 DOMAINS = '/Domains'
-FETCH_DATA = '/fetch_data'
+FETCH = '/fetch_data'
 HELLO = '/hello'
-CHECKOUT_SESSION = '/create_checkout_session'
+CHECKOUT_SESSION = f'/checkout_session/{CREATE}'
 PAY_PROV_WEBHOOK = '/pay_prov_webhook'
-CUSTOMER_PORTAL = '/create_customer_portal_session'
+CUSTOMER_PORTAL = f'/customer_portal_session/{CREATE}'
 DASHBOARD = '/dashboard'
+
+# Endpoint categories
+PAYMENT = 'payment'
+API_TYPES = 'api_types'
+ACCOUNT = 'account'
+ADD_API = 'add_api'
+APIS = 'APIs'
+
+# Now the full paths to the endpoints:
+SIGNUP_W_NS = f'/{ACCOUNT}{SIGNUP}'
+LOGIN_W_NS = f'/{ACCOUNT}{LOGIN}'
+FETCH_W_NS = f'/{APIS}{FETCH}'
+CATS_W_NS = f'/{API_TYPES}{CATS}'
 
 # The following is for our tests... don't put an endpoint
 # in here if you don't mean to test it:
-VALID_ENDPOINTS = [SIGNUP, LOGIN, VALID_KEY, APIS, ENDPOINTS,
-                   HELLO, FETCH_DATA, CATS]
+VALID_ENDPOINTS = [SIGNUP_W_NS, LOGIN_W_NS, FETCH_W_NS, HELLO, CATS_W_NS]
+# VALID_ENDPOINTS = [SIGNUP_W_NS, LOGIN, VALID_KEY, APIS, ENDPOINTS,
+#                    HELLO, FETCH_DATA, CATS]
+
+
+payment = Namespace(PAYMENT, 'Payments')
+api.add_namespace(payment, path='')
+api_types = Namespace(API_TYPES, 'API type info')
+api.add_namespace(api_types)
+account = Namespace(ACCOUNT, 'User Accounts')
+api.add_namespace(account)
+# dashboard = Namespace('dashboard', 'Dashboards')
+# api.add_namespace(dashboard)
+add_api = Namespace(ADD_API, 'Adding APIs')
+api.add_namespace(add_api)
+api_data = Namespace(APIS, 'Getting data from APIs')
+api.add_namespace(api_data)
 
 
 def get_req_headers():
     return dict(request.headers)
-
-
-@api.route(PAY_PROV_WEBHOOK)
-class PayProvWebhook(frx.Resource):
-    """
-    Webhook for our payment provider's use.
-    """
-    def post(self):
-        return sb.pay_prov_webhook(
-            request.headers,
-            request.get_data(as_text=True)
-        )
-
-
-@api.route(CUSTOMER_PORTAL)
-class CustomerPortal(frx.Resource):
-    """
-    For handling our customer portal.
-    """
-    @api.expect(customer_portal_fields)
-    def post(self):
-        """
-        Redirects to our payment provider's customer portal page.
-        """
-        ua.valid_key(get_req_headers())
-        return sb.redirect_to_customer_portal(request.json)
-
-
-@api.route(CHECKOUT_SESSION)
-class CheckoutSession(Resource):
-    """
-    For creating a Stripe checkout session.
-    """
-    @api.doc(security=ua.AUTH_KEY)
-    @api.expect(checkout_session_fields)
-    def post(self):
-        ua.valid_key(get_req_headers())
-        return sb.redirect_to_pay_prov(request.json)
-
-
-@api.route(SIGNUP)
-class SignUp(Resource):
-    """
-    For user signup.
-    """
-    @api.expect(signup_fields)
-    def post(self):
-        """
-        Create user and return an auth key.
-        """
-        return ua.signup(request.json)
-
-
-@api.route(LOGIN)
-class Login(Resource):
-    """
-    For user login.
-    """
-    @api.expect(login_fields)
-    def post(self):
-        """
-        Login and return an auth key.
-        """
-        return ua.login(request.json)
-
-
-@api.route(PW_RESET_TOK)
-class ReqPwReset(Resource):
-    """
-    Handles requests for a token to reset a user's password.
-    """
-    @api.expect(req_pw_reset_fields)
-    def post(self):
-        """
-        Sends password reset link to user.
-        """
-        return ua.pw_reset_tok(request.json)
-
-
-@api.route(RESET_PW)
-class ResetPw(Resource):
-    """
-    Resets a user's password.
-    """
-    @api.expect(reset_pw_fields)
-    def patch(self):
-        """
-        Sends password reset link to user.
-        """
-        return ua.reset_pw(request.json)
-
-
-@api.route(VALID_KEY)
-class ValidKey(Resource):
-    """
-    Indicates whether the provided auth key is valid.
-    """
-    @api.doc(security=ua.AUTH_KEY)
-    def get(self):
-        """
-        If the headers contain a valid key, responds with 200-OK;
-        401-unauthorized otherwise.
-        """
-        return ua.valid_key(get_req_headers())
-
-
-@api.route(f'/{sfa.SFA_DIR}')
-@api.route(f'/{sfa.SFA_DIR}/<path:path>')
-class SFAHome(Resource):
-    """
-    Our class for handling static web pages served from our flaskrestx server.
-    """
-    def get(self, path=None):
-        """
-        Return a page from the sfa dashboard.
-        """
-        if not path:
-            return redirect(f'{DASHBOARD}/{wd.DEF_PAGE}')
-        return redirect(f'{DASHBOARD}/{path}')
-
-
-@api.route(f'/{DASHBOARD}')
-@api.route(f'/{DASHBOARD}/<path:path>')
-class Dashboard(Resource):
-    """
-    Our class for handling static web pages served from our flaskrestx server.
-    """
-    def get(self, path=None):
-        """
-        Return a page from a dashboard.
-        """
-        if not path:
-            return redirect(f'{DASHBOARD}/{wd.DEF_PAGE}')
-        return make_response(
-            wd.get_page(
-                topdir=PROJ_DIR,
-                path=path
-            ).read_bytes()
-        )
 
 
 @api.route(HELLO)
@@ -328,10 +216,149 @@ class Endpoints(Resource):
         return method_dict
 
 
-@api.route(CATS)
+@payment.route(PAY_PROV_WEBHOOK)
+class PayProvWebhook(frx.Resource):
+    """
+    Webhook for our payment provider's use.
+    """
+    def post(self):
+        return sb.pay_prov_webhook(
+            request.headers,
+            request.get_data(as_text=True)
+        )
+
+
+@payment.route(CUSTOMER_PORTAL)
+class CustomerPortal(frx.Resource):
+    """
+    For handling our customer portal.
+    """
+    @api.expect(customer_portal_fields)
+    def post(self):
+        """
+        Redirects to our payment provider's customer portal page.
+        """
+        ua.valid_key(get_req_headers())
+        return sb.redirect_to_customer_portal(request.json)
+
+
+@payment.route(CHECKOUT_SESSION)
+class CheckoutSession(Resource):
+    """
+    For creating a Stripe checkout session.
+    """
+    @api.doc(security=ua.AUTH_KEY)
+    @api.expect(checkout_session_fields)
+    def post(self):
+        ua.valid_key(get_req_headers())
+        return sb.redirect_to_pay_prov(request.json)
+
+
+@account.route(SIGNUP)
+class SignUp(Resource):
+    """
+    For user signup.
+    """
+    @api.expect(signup_fields)
+    def post(self):
+        """
+        Create user and return an auth key.
+        """
+        return ua.signup(request.json)
+
+
+@account.route(LOGIN)
+class Login(Resource):
+    """
+    For user login.
+    """
+    @api.expect(login_fields)
+    def post(self):
+        """
+        Login and return an auth key.
+        """
+        return ua.login(request.json)
+
+
+@account.route(PW_RESET_TOK)
+class ReqPwReset(Resource):
+    """
+    Handles requests for a token to reset a user's password.
+    """
+    @api.expect(req_pw_reset_fields)
+    def post(self):
+        """
+        Sends password reset link to user.
+        """
+        return ua.pw_reset_tok(request.json)
+
+
+@account.route(RESET_PW)
+class ResetPw(Resource):
+    """
+    Resets a user's password.
+    """
+    @api.expect(reset_pw_fields)
+    def patch(self):
+        """
+        Sends password reset link to user.
+        """
+        return ua.reset_pw(request.json)
+
+
+@account.route(VALID_KEY)
+class ValidKey(Resource):
+    """
+    Indicates whether the provided auth key is valid.
+    """
+    @api.doc(security=ua.AUTH_KEY)
+    def get(self):
+        """
+        If the headers contain a valid key, responds with 200-OK;
+        401-unauthorized otherwise.
+        """
+        return ua.valid_key(get_req_headers())
+
+
+@api.route(f'/{sfa.SFA_DIR}')
+@api.route(f'/{sfa.SFA_DIR}/<path:path>')
+class SFAHome(Resource):
+    """
+    Our class for handling static web pages served from our flaskrestx server.
+    """
+    def get(self, path=None):
+        """
+        Return a page from the sfa dashboard.
+        """
+        if not path:
+            return redirect(f'{DASHBOARD}/{wd.DEF_PAGE}')
+        return redirect(f'{DASHBOARD}/{path}')
+
+
+@api.route(f'/{DASHBOARD}')
+@api.route(f'/{DASHBOARD}/<path:path>')
+class Dashboard(Resource):
+    """
+    Our class for handling static web pages served from our flaskrestx server.
+    """
+    def get(self, path=None):
+        """
+        Return a page from a dashboard.
+        """
+        if not path:
+            return redirect(f'{DASHBOARD}/{wd.DEF_PAGE}')
+        return make_response(
+            wd.get_page(
+                topdir=PROJ_DIR,
+                path=path
+            ).read_bytes()
+        )
+
+
+@api_types.route(CATS)
 class Cats(Resource):
     """
-    This endpoint lists all available API categories.
+    This endpoint lists all API categories.
     """
     def get(self):
         """
@@ -340,10 +367,10 @@ class Cats(Resource):
         return cats.fetch_cats_as_dict()
 
 
-@api.route(f'{CATS}/{LIST}')
+@api_types.route(f'{CATS}/{LIST}')
 class Categories(Resource):
     """
-    This endpoint lists all available APIs.
+    This endpoint lists all API categories.
     """
     def get(self):
         """
@@ -352,7 +379,7 @@ class Categories(Resource):
         return {"Categories": cats.fetch_cats()}
 
 
-@api.route(f'{STYPES}/{LIST}')
+@api_types.route(f'{STYPES}/{LIST}')
 class STypes(Resource):
     """
     This endpoint lists all valid stypes: these are varieties of date
@@ -365,7 +392,7 @@ class STypes(Resource):
         return {"STypes": styp.get_valid_stypes()}
 
 
-@api.route(f'{DOMAINS}/{LIST}')
+@api_types.route(f'{DOMAINS}/{LIST}')
 class Domains(Resource):
     """
     This endpoint lists all valid domains: these are
@@ -378,19 +405,7 @@ class Domains(Resource):
         return {"Domains": dom.get_valid_domains()}
 
 
-@api.route(f'{APIS}/<api_id>')
-class APIData(Resource):
-    """
-    Fetch data from an API with no processing.
-    """
-    def get(self, api_id):
-        """
-        Fetches data from api_id with no processing.
-        """
-        return {"API": dsapi.get_api_data(api_id)}
-
-
-@api.route(f'{APIS}/{CREATE}/WorldBank')
+@add_api.route(f'/{CREATE}/WorldBank')
 class AddWBankSource(Resource):
     """
     Add WorldBank API.
@@ -403,11 +418,11 @@ class AddWBankSource(Resource):
         pass
 
 
-WBANK_FORM = f'{APIS}/{FORMS}/WorldBank'
-FRED_FORM = f'{APIS}/{FORMS}/FRED'
+WBANK_FORM = f'/{FORMS}/WorldBank'
+FRED_FORM = f'/{FORMS}/FRED'
 
 
-@api.route(f'{APIS}/{FORMS}/{LIST}')
+@add_api.route(f'/{FORMS}/{LIST}')
 class ListAPIForms(Resource):
     """
     What APIs can a user add?
@@ -418,7 +433,7 @@ class ListAPIForms(Resource):
                 [{'World Bank': WBANK_FORM}, {'FRED': FRED_FORM}, ]}
 
 
-@api.route(WBANK_FORM)
+@add_api.route(WBANK_FORM)
 class WBankForm(Resource):
     """
     Fetches form for creating WorldBank API.
@@ -430,7 +445,7 @@ class WBankForm(Resource):
         return {"World Bank data form": wbs.get_form_flds()}
 
 
-@api.route(FRED_FORM)
+@add_api.route(FRED_FORM)
 class FREDForm(Resource):
     """
     Fetches form for creating FRED API.
@@ -446,7 +461,7 @@ CAT = 'cat'
 SUBSET = 'subset'
 
 
-@api.route(APIS)
+@api_data.route('')
 class APIs(Resource):
     """
     This endpoint lists all available external APIs.
@@ -469,7 +484,7 @@ class APIs(Resource):
         )
 
 
-@api.route(f'{APIS}/{LIST}')
+@api_data.route(f'/{LIST}')
 class APISummary(Resource):
     """
     This endpoint summarizes all available external APIs.
@@ -483,13 +498,25 @@ class APISummary(Resource):
         return {'APIs': apisum.get_summary()}
 
 
+@api_data.route('/<api_id>')
+class APIData(Resource):
+    """
+    Fetch data from an API with no processing.
+    """
+    def get(self, api_id):
+        """
+        Fetches data from api_id with no processing.
+        """
+        return {"API": dsapi.get_api_data(api_id)}
+
+
 SEARCH_FOR = 'search_for'
 
 
-@api.route(APISEARCH)
+@api_data.route(APISEARCH)
 class APISearch(Resource):
     """
-    This endpoint summarizes all available external APIs.
+    This endpoint searches for an API with a particular string in its name.
     """
     @api.doc(params={
         SEARCH_FOR: "Find APIs with this in their name.",
@@ -504,7 +531,7 @@ class APISearch(Resource):
         return apis.search_APIs(args.get(SEARCH_FOR))
 
 
-@api.route(FETCH_DATA)
+@api_data.route(FETCH)
 class FetchData(Resource):
     """
     Fetch and format the data for one or more API keys.
