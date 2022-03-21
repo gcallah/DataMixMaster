@@ -68,6 +68,14 @@ def call(api_id: Union[str, int]) -> Tuple[dict, Response]:
     return api, _req(api)
 
 
+def get_api_data(api_id):
+    """
+    So we can examine an API's return in Swagger, etc.
+    """
+    (api, req) = call(api_id)
+    return req.json()
+
+
 def get_api(api_id: Union[str, int]) -> dict:
     """
     Get the API from the DB.

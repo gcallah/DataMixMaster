@@ -18,7 +18,7 @@ from common.log import log_error
 
 TEMP_IDX_NM = "temporary index"
 
-# Labels indicating the structure of an API's response JSON.
+# Labels indicating the format of an API's response.
 PARSER = 'lxml'
 JSON = 'json'
 CSV = 'csv'
@@ -37,8 +37,8 @@ SEPARATE_LIST = 'separate list'
 FIRST_DATA_ELEMENT = 'first data element'
 SUBSEQUENT_DATA_ELEMENTS = 'subsequent data elements'
 FIRST_INDEX_KEYED_DICT = 'first index keyed dict'
-SUBSEQ_LIST_DICT_KEY = 'subsequent list dict keys'
-SUBSEQUENT_LIST_DICT_VALS = 'subsequent list dict values'
+SUBSEQ_LIST_DICT_KEYS = 'subsequent list dict keys'
+SUBSEQ_LIST_DICT_VALS = 'subsequent list dict values'
 INDEX_KEYED = 'index keyed'
 
 ORIENTATION = 'orientation'
@@ -146,7 +146,7 @@ def _assemble_df_dict(data_kind,
     elif data_kind == SEPARATE_LIST:
         for i, cn in enumerate(col_names):
             df_dict[cn] = [x[i] for x in data_stuff]
-    elif data_kind == SUBSEQUENT_LIST_DICT_VALS:
+    elif data_kind == SUBSEQ_LIST_DICT_VALS:
         return _extract_df_subsequent_list_dict_values(data_stuff, col_names)
     else:
         raise APIConfigurationError(
@@ -321,7 +321,7 @@ _COL_HDR_KIND_EXTRACTOR = {
     KEY: _extract_key_cols,
     FIRST_DATA_ELEMENT: _extract_first_data_element_cols,
     FIRST_INDEX_KEYED_DICT: _extract_index_keyed_dict_cols,
-    SUBSEQ_LIST_DICT_KEY: _extract_subseq_list_dict_key
+    SUBSEQ_LIST_DICT_KEYS: _extract_subseq_list_dict_key
 }
 
 

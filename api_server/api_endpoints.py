@@ -25,6 +25,8 @@ from common.log import log_info
 
 import datasource.domain as dom
 import datasource.stype as styp
+import datasource.wbank_source as wbs
+import datasource.fred_source as frs
 
 import data.cats as cats
 import data.apis as apis
@@ -32,6 +34,7 @@ import data.utils.api_summary as apisum
 
 import api_server.api_common as acmn
 import dataset.data_set as ds
+import dataset.api as dsapi
 from api_server.client import get_page
 import api_server.req_handler as rh
 
@@ -98,6 +101,8 @@ reset_pw_fields = api.model('ResetPassword', {
 
 # Endpoint constants
 LIST = 'list'
+CREATE = 'create'
+FORMS = 'forms'
 SIGNUP = '/signup'
 LOGIN = '/login'
 PW_RESET_TOK = '/pw_reset_token'
@@ -105,10 +110,8 @@ RESET_PW = '/reset_pw'
 VALID_KEY = '/valid_key'
 ENDPOINTS = '/endpoints'
 APIS = '/APIs'
-API_LIST = '/APIs/list'
 APISEARCH = '/APIs/search'
 CATS = '/Categories'
-CAT_LIST = '/Categories/list'
 STYPES = '/STypes'
 DOMAINS = '/Domains'
 FETCH_DATA = '/fetch_data'
@@ -328,7 +331,7 @@ class Endpoints(Resource):
 @api.route(CATS)
 class Cats(Resource):
     """
-    This endpoint lists all available APIs.
+    This endpoint lists all available API categories.
     """
     def get(self):
         """
@@ -337,7 +340,7 @@ class Cats(Resource):
         return cats.fetch_cats_as_dict()
 
 
-@api.route(CAT_LIST)
+@api.route(f'{CATS}/{LIST}')
 class Categories(Resource):
     """
     This endpoint lists all available APIs.
@@ -365,14 +368,78 @@ class STypes(Resource):
 @api.route(f'{DOMAINS}/{LIST}')
 class Domains(Resource):
     """
-    This endpoint lists all valid stypes: these are varieties of date
-    series our system can handle.
+    This endpoint lists all valid domains: these are
+    ways of interpolating and expanding data.
     """
     def get(self):
         """
-        Returns a list of valid stypes.
+        Returns a list of valid domains.
         """
         return {"Domains": dom.get_valid_domains()}
+
+
+@api.route(f'{APIS}/<api_id>')
+class APIData(Resource):
+    """
+    Fetch data from an API with no processing.
+    """
+    def get(self, api_id):
+        """
+        Fetches data from api_id with no processing.
+        """
+        return {"API": dsapi.get_api_data(api_id)}
+
+
+@api.route(f'{APIS}/{CREATE}/WorldBank')
+class AddWBankSource(Resource):
+    """
+    Add WorldBank API.
+    """
+    def put(self):
+        """
+        Add WorldBank API.
+        Should be idempotent!
+        """
+        pass
+
+
+WBANK_FORM = f'{APIS}/{FORMS}/WorldBank'
+FRED_FORM = f'{APIS}/{FORMS}/FRED'
+
+
+@api.route(f'{APIS}/{FORMS}/{LIST}')
+class ListAPIForms(Resource):
+    """
+    What APIs can a user add?
+    Find out here!
+    """
+    def get(self):
+        return {'Add APIs Menu':
+                [{'World Bank': WBANK_FORM}, {'FRED': FRED_FORM}, ]}
+
+
+@api.route(WBANK_FORM)
+class WBankForm(Resource):
+    """
+    Fetches form for creating WorldBank API.
+    """
+    def get(self):
+        """
+        Fetches form for creating WorldBank API.
+        """
+        return {"World Bank data form": wbs.get_form_flds()}
+
+
+@api.route(FRED_FORM)
+class FREDForm(Resource):
+    """
+    Fetches form for creating FRED API.
+    """
+    def get(self):
+        """
+        Fetches form for creating FRED API.
+        """
+        return {"FRED data form": frs.get_form_flds()}
 
 
 CAT = 'cat'
@@ -402,7 +469,7 @@ class APIs(Resource):
         )
 
 
-@api.route(API_LIST)
+@api.route(f'{APIS}/{LIST}')
 class APISummary(Resource):
     """
     This endpoint summarizes all available external APIs.
