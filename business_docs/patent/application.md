@@ -3,11 +3,11 @@
 
 ## Introduction
 
-This invention ("KouKou Data Aggregator") solves a data aggregation problem. Computers fetch data sets from a number of sources: HTTP APIs, HTML web pages, databases, files, etc. And these sources present their data sets in a variety of formats: JSON, HTML, XML, various spreadsheet formats, bytestreams, etc. Problems arise when trying to join data from one or more sources. How do we describe data sources so that data from one source and format is comparable to those of another? How do we describe and perform the act of joining one data set to another?  This invention is a pair of languages that work together to answer these two questions.
+This invention ("KouKou Data Aggregator") solves a data aggregation problem. Computers fetch data sets from a number of sources: HTTP APIs, HTML web pages, databases, files, etc. And these sources present their data sets in a variety of formats: JSON, HTML, XML, various spreadsheet formats, bytestreams, etc. Problems arise when trying to join data from one or more sources. How do we describe data sources so that data from one source and format is comparable to those of another? How do we describe and perform the act of joining one data set to another?  This invention is a pair of languages that work together to solve these incompatibility problems.
 
-This invention helps anyone who wishes to gather and analyze data. It does this in several significant ways:
+This invention helps anyone who wishes to gather and analyze incongruous datasets from one or more sources. It does this in several unique ways:
 
-1. First, data analysts commonly have to ask software developers to custom program connections to new data sets. This is costly. It is costly not only because a developer has to be paid to do the work, but also because it takes time to custom develop connections to data sources - time that could be used for productive analysis is spent waiting for the data to analyze. With this invention, that time will be reduced - as no developer is needed. It is sufficient to either (a) learn the language to describe data source connections or (b) build an interface that guides analysts to define a data source, or (c) provide data analysts with a library of data sources that are already defined out-of-the-box.
+1. First, data analysts commonly have to ask software developers to custom program connections to new data sets. This is costly. It is costly not only because a developer has to be paid to do the work, but also because it takes time to custom develop connections to data sources - time that could be used for productive analysis is spent waiting for the data to analyze. With this invention, that time commitment is almost negligible since it negates the need for a developer's to intervene in the data aggregation process. It is sufficient to either (a) learn the language to describe data source connections or (b) build an interface that guides analysts to define a data source, or (c) provide data analysts with a library of data sources that are already defined out-of-the-box.
 1. Second, once a data source is described and that description is stored in a database, the analyst may call forth its data at any time. This means that a library of data sources may be accumulated. And the data from each data source may be compared with any number of the others at any time. In other words, the system becomes exponentially more valuable with the addition of each new data source.
 
 
@@ -17,7 +17,7 @@ This invention can be conceptualized as the joining of two concepts:
 1. A language describing how to join data sets from various data sources.
 1. A language describing data sources and the data source's data sets.
 
-The first we call API Query Language (AQL). The second we call Data Source Description Language (DSDL). AQL is a programming language that operates on data sets defined by DSDL.
+The first we call API Query Language (AQL). The second we call Data Source Description Language (DSDL). AQL is a programming language based on YAML syntax that operates on data sets defined by DSDL.
 
 - TODO: Check order of Post-Join instructions - not sure they're right.
 ![KouKou Data Aggregator Architecture](images/aql_flow.png)
@@ -36,15 +36,15 @@ We will go over these two aspects of DSDL in the next two sections. For illustra
 
 Every data source has a protocol for accessing data. The fields detailed here describe how to access and fetch a data source's data.
 
-- URI (required) - For data sets gotten over the networks, a URI is a common means of identifying data sources - HTTP APIs, databases, FTP servers, etc.
+- URI (required) - For data sets accessed from a network, a URI is a common means of identifying data sources - HTTP APIs, databases, FTP servers, etc.
 - METHOD (for HTTP/HTTPS requests) - Sets the HTTP request method (e.g. GET, POST, PUT, etc.)
 - HEADERS (for HTTP/HTTPS requests) - Sets HTTP request headers.
-- PAYLOAD (for HTTP/HTTPS requests) - For requests that require a payload body, this section details what should belong in the paylaod.
+- PAYLOAD (for HTTP/HTTPS requests) - For requests that require a payload body, this section details what should belong in the payload.
 
 
 ### Fields for Processing the Data into a Common Format
 
-Once a data set is recieved from a data source, it is then necessary to describe the data set so that it is comparable to other data. The goal of this description is to understand the data set as a kind of table. To so understand the data set, the description must inform the program how to find the columns, rows, column names, and (usually) an index (primary key).
+Once a data set is recieved from a data source, it is then necessary to describe the data set so that it is comparable to other data. The goal of this description is to understand the data set as a kind of table. To understand the data set in this manner, the description must inform the program how to find the columns, rows, column names, and (usually) an index (primary key).
 
 
 #### Parsing information.
@@ -79,10 +79,10 @@ TODO - Describe characteristics of the result data set. This will be helpful whe
 AQL is a programming language for fetching data sets from data sources (as described by DSDL) and transforming and joining one or more data sets into single data set.
 
 AQL describes the following steps (to be executed in order):
-1. [Before Queries] Declare constants that will be used throughout the program.
-1. [Queries] Detail which data sets to fetch and how the data sets are to be transformed before we move to the step of combining the data sets.
-1. [Join Queries] Detail how data sets are to be put together into one data set.
-1. [Post Join] Describe final modifications to the result data set before returning it from the program.
+1. [Before Queries] Declares constants that will be used throughout the program.
+1. [Queries] Details which data sets to fetch and how the data sets are to be transformed before combining the data sets.
+1. [Join Queries] Details how data sets are to be put together into one data set.
+1. [Post Join] Describes final modifications to the result data set before returning it from the program.
 
 While describing how an AQL program works in detail, we will use the following example AQL query - written in YAML syntax.
 
