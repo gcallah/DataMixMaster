@@ -4,6 +4,8 @@ This is our class that describes FRED data sources.
 """
 import os
 
+import common.form_filler as ff
+import data.cats as cats
 import datasource.domain as dom
 import datasource.stype as styp
 import datasource.data_source as dsrc
@@ -58,21 +60,61 @@ class FredSource(asrc.ApiSource):
                        FILE_TYPE_FLD: FILE_TYPE}
 
 
+FRED_FORM = [
+    {
+        ff.FLD_NM: 'name',
+        ff.QSTN: 'What is the name of this API?'
+    },
+    {
+        ff.FLD_NM: 'cat_code',
+        ff.QSTN: 'What category does this fall under?',
+        ff.CHOICES: cats.fetch_cats()
+    },
+    {
+        ff.FLD_NM: 'stype',
+        ff.QSTN: 'What is its time period?',
+        ff.CHOICES: styp.get_valid_stypes()
+    },
+    {
+        ff.FLD_NM: 'domain',
+        ff.QSTN: 'Enter a domain:',
+        ff.CHOICES: dom.get_valid_domains(),
+        ff.OPT: True,
+    },
+    {
+        ff.FLD_NM: 'series_id',
+        ff.QSTN: 'What is the series ID?',
+    },
+    {
+        ff.FLD_NM: 'cite',
+        ff.QSTN: 'How should we cite this API?',
+        ff.DEFAULT: 'St. Louis Federal Reserve Economic Data'
+    },
+    {
+        ff.FLD_NM: 'descr',
+        ff.QSTN: 'Do you want to provide more description?',
+        ff.OPT: True,
+    },
+]
+
+
+def get_form_flds():
+    return FRED_FORM
+
+
 def nb_interface():
     """
     This will help us set up an instance from a notebook.
     Could be used from the command line as well.
     """
-    print('For optional fields just hit Enter if you do not want a value.')
-    name = input('What is the name of this API? ')
-    cat_code = input('What is the cat_code? (consult list of valid codes) ')
-    stype = input(f'What is the stype? (valid: {styp.get_valid_stypes()}) ')
-    domain = input(f'What is the domain? (valid: {dom.get_valid_domains()}) ')
-    series_id = input('What is the series_id? (from FRED) ')
-    cite = input('How should we cite this API? ')
-    descr = input('Can you provide a richer description of this API? ')
-    new_fred = FredSource(name, cat_code, stype, series_id,
-                          domain=domain, cite=cite, descr=descr)
+    fld_vals = ff.form(FRED_FORM)
+    new_fred = FredSource(fld_vals['name'],
+                          fld_vals['cat_code'],
+                          fld_vals['stype'],
+                          fld_vals['series_id'],
+                          domain=fld_vals['domain'],
+                          cite=fld_vals['cite'],
+                          descr=fld_vals['descr'])
     print(new_fred)
     y_n = input('If the data source looks OK, press "y".')
     if y_n == 'y':

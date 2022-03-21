@@ -4,7 +4,6 @@ This is our class that describes World Bank's data sources.
 import random
 
 import common.form_filler as ff
-import data.apis as apis
 import data.cats as cats
 import datasource.domain as dom
 import datasource.stype as styp
@@ -83,9 +82,6 @@ class WBankSource(asrc.ApiSource):
         self.descr = descr
         self.APIsubset = {'KouKou': 1, 'SFA': 1, 'Africa': 1}
 
-    def to_db(self):
-        return apis.create_api(self.to_json())
-
 
 WBANK_FORM = [
     {
@@ -124,7 +120,7 @@ WBANK_FORM = [
         ff.FLD_NM: 'domain',
         ff.QSTN: 'Enter a domain:',
         ff.CHOICES: dom.get_valid_domains(),
-        ff.OPT: True,
+        ff.DEFAULT: dsrc.DOM_DEFAULT,
     },
 ]
 
@@ -138,20 +134,15 @@ def nb_interface():
     This will help us set up an instance from a notebook.
     Could be used from the command line as well.
     """
-    print('For optional fields just hit Enter if you do not want a value.')
-    print('For fields with a default just hit Enter if you want the default.')
-    domain = dsrc.DOM_DEFAULT
     fld_vals = ff.form(WBANK_FORM)
     country = fld_vals['country']
     indic = fld_vals['indicator']
     url = wb_url_from_parts(country, indic)
-    if fld_vals['domain']:
-        domain = fld_vals['domain']
     new_wbank = WBankSource(fld_vals['name'],
                             fld_vals['cat_code'],
                             fld_vals['stype'],
                             url,
-                            domain=domain,
+                            domain=fld_vals['domain'],
                             cite=fld_vals['cite'],
                             descr=fld_vals['descr'],
                             api_id=f"{country}.{indic}")
