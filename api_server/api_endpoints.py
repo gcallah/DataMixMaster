@@ -11,6 +11,7 @@ from flask import (
 from flask_cors import CORS
 import flask_restx as frx
 from flask_restx import Resource, Api, fields, Namespace
+import werkzeug as wz
 from werkzeug.routing import Rule
 
 import dashboards.sfa as sfa
@@ -134,8 +135,8 @@ ADD_FRED_W_NS = f'/{ADD_API}{ADD_FRED}'
 
 # The following is for our tests... don't put an endpoint
 # in here if you don't mean to test it:
-VALID_ENDPOINTS = [SIGNUP_W_NS, LOGIN_W_NS, FETCH_W_NS, HELLO, CATS_W_NS,
-                   APIS, ENDPOINTS]
+VALID_ENDPOINTS = [SIGNUP_W_NS, LOGIN_W_NS, FETCH_W_NS, HELLO,
+                   CATS_W_NS, ENDPOINTS]
 
 
 payment = Namespace(PAYMENT, 'Payments')
@@ -429,9 +430,12 @@ class AddWBankSource(Resource):
         Add WorldBank API.
         Should be idempotent!
         """
-        print(f'{request.json=}')
-        wbsrc = wbs.create_from_dict(request.json)
-        return wbsrc
+        try:
+            wbsrc = wbs.from_dict(request.json)
+            print(f'{wbsrc=}')
+        except Exception as err:
+            raise wz.NotAcceptable(f'Data source initialization error: {err=}')
+        return wbsrc.to_db()
 
 
 WBANK_FORM = f'/{FORMS}/WorldBank'
