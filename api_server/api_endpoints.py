@@ -84,11 +84,6 @@ signup_fields = api.model('SignUp', {
     ua.ORG: fields.String
 })
 
-login_fields = api.model('Login', {
-    ua.EMAIL: fields.String,
-    ua.PASSWORD: fields.String
-})
-
 req_pw_reset_fields = api.model('RequestPasswordReset', {
     ua.EMAIL: fields.String
 })
@@ -119,6 +114,8 @@ CHECKOUT_SESSION = f'/checkout_session/{CREATE}'
 PAY_PROV_WEBHOOK = '/pay_prov_webhook'
 CUSTOMER_PORTAL = f'/customer_portal_session/{CREATE}'
 DASHBOARD = '/dashboard'
+ADD_WBANK = f'/{CREATE}/WorldBank'
+ADD_FRED = f'/{CREATE}/FRED'
 
 # Endpoint categories
 PAYMENT = 'payment'
@@ -132,12 +129,13 @@ SIGNUP_W_NS = f'/{ACCOUNT}{SIGNUP}'
 LOGIN_W_NS = f'/{ACCOUNT}{LOGIN}'
 FETCH_W_NS = f'/{APIS}{FETCH}'
 CATS_W_NS = f'/{API_TYPES}{CATS}'
+ADD_WBANK_W_NS = f'/{ADD_API}{ADD_WBANK}'
+ADD_FRED_W_NS = f'/{ADD_API}{ADD_FRED}'
 
 # The following is for our tests... don't put an endpoint
 # in here if you don't mean to test it:
-VALID_ENDPOINTS = [SIGNUP_W_NS, LOGIN_W_NS, FETCH_W_NS, HELLO, CATS_W_NS]
-# VALID_ENDPOINTS = [SIGNUP_W_NS, LOGIN, VALID_KEY, APIS, ENDPOINTS,
-#                    HELLO, FETCH_DATA, CATS]
+VALID_ENDPOINTS = [SIGNUP_W_NS, LOGIN_W_NS, FETCH_W_NS, HELLO, CATS_W_NS,
+                   APIS, ENDPOINTS]
 
 
 payment = Namespace(PAYMENT, 'Payments')
@@ -265,6 +263,12 @@ class SignUp(Resource):
         Create user and return an auth key.
         """
         return ua.signup(request.json)
+
+
+login_fields = api.model('Login', {
+    ua.EMAIL: fields.String,
+    ua.PASSWORD: fields.String
+})
 
 
 @account.route(LOGIN)
@@ -405,17 +409,29 @@ class Domains(Resource):
         return {"Domains": dom.get_valid_domains()}
 
 
+wbank_dict = {}
+for name in wbs.get_flds():
+    wbank_dict[name] = fields.String
+
+wbank_fields = api.model('Add World Bank', wbank_dict)
+
+
 @add_api.route(f'/{CREATE}/WorldBank')
 class AddWBankSource(Resource):
     """
     Add WorldBank API.
     """
+    @api.response(200, 'Success')
+    @api.response(400, 'Validation Error')
+    @api.expect(wbank_fields)
     def put(self):
         """
         Add WorldBank API.
         Should be idempotent!
         """
-        pass
+        print(f'{request.json=}')
+        wbsrc = wbs.create_from_dict(request.json)
+        return wbsrc
 
 
 WBANK_FORM = f'/{FORMS}/WorldBank'
@@ -442,7 +458,10 @@ class WBankForm(Resource):
         """
         Fetches form for creating WorldBank API.
         """
-        return {"World Bank data form": wbs.get_form_flds()}
+        return {
+            "World Bank data form": wbs.get_form_flds(),
+            "Submit": ADD_WBANK_W_NS,
+        }
 
 
 @add_api.route(FRED_FORM)
@@ -454,7 +473,10 @@ class FREDForm(Resource):
         """
         Fetches form for creating FRED API.
         """
-        return {"FRED data form": frs.get_form_flds()}
+        return {
+            "FRED data form": frs.get_form_flds(),
+            "Submit": ADD_FRED_W_NS,
+        }
 
 
 CAT = 'cat'
