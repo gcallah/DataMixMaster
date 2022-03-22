@@ -11,7 +11,7 @@ from flask import (
 from flask_cors import CORS
 import flask_restx as frx
 from flask_restx import Resource, Api, fields, Namespace
-import werkzeug as wz
+import werkzeug.exceptions as wz
 from werkzeug.routing import Rule
 
 import dashboards.sfa as sfa
