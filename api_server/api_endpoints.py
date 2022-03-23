@@ -442,10 +442,12 @@ class AddWBankSource(Resource):
         """
         try:
             wbsrc = wbs.from_dict(request.json)
-            print(f'{wbsrc=}')
         except Exception as err:
             raise wz.NotAcceptable(f'Data source initialization error: {err=}')
-        return wbsrc.to_db()
+        ret = wbsrc.to_db()
+        if ret == wbs.NO_PERMISSION:
+            raise wz.Forbidden("You don't have permission to create APIs.")
+        return ret
 
 
 @add_api.route(f'/{FORMS}/{LIST}')

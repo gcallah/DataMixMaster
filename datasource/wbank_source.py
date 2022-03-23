@@ -10,9 +10,12 @@ import datasource.stype as styp
 import datasource.parse_resp as prsp
 import datasource.data_source as dsrc
 import datasource.api_source as asrc
+from datasource.data_source import NAME, CAT_CODE, STYPE
+from datasource.data_source import CITE, DESCR, DOMAIN, AUTH_KEY
 
 
 # A bunch o' constants for WBANK:
+NO_PERMISSION = asrc.NO_PERMISSION
 WBANK = 'World Bank'
 WBANK_COL_HDR_PATH = []
 WBANK_COL_HDR_KIND = prsp.SUBSEQ_LIST_DICT_KEYS
@@ -84,17 +87,12 @@ class WBankSource(asrc.ApiSource):
 
 
 # World Bank field names:
-NAME = 'name'
-CAT_CODE = 'cat_code'
-STYPE = 'stype'
 COUNTRY = 'country'
 INDICATOR = 'indicator'
-CITE = 'cite'
-DESCR = 'descr'
-DOMAIN = 'domain'
 
 WBANK_FLDS = [NAME, CAT_CODE, STYPE, COUNTRY,
-              INDICATOR, CITE, DESCR, DOMAIN]
+              INDICATOR, CITE, DESCR, DOMAIN,
+              AUTH_KEY]
 
 
 def get_flds():
@@ -140,6 +138,10 @@ WBANK_FORM = [
         ff.CHOICES: dom.get_valid_domains(),
         ff.DEFAULT: dsrc.DOM_DEFAULT,
     },
+    {
+        ff.FLD_NM: AUTH_KEY,
+        ff.QSTN: 'Enter your authorization key:',
+    },
 ]
 
 
@@ -166,12 +168,14 @@ def nb_interface():
     This will help us set up an instance from a notebook.
     Could be used from the command line as well.
     """
-    new_wbank = from_dict(ff.form(WBANK_FORM))
+    form_flds = ff.form(WBANK_FORM)
+    new_wbank = from_dict(form_flds)
     print(new_wbank)
     y_n = input('If the data source looks OK, press "y".')
     ret = 0
     if y_n == 'y':
-        ret = new_wbank.to_db()
+        print(f'{form_flds[AUTH_KEY]=}')
+        ret = new_wbank.to_db(pass_phrase=form_flds[AUTH_KEY])
     return ret
 
 

@@ -17,6 +17,15 @@ DAILY = styp.DAILY
 DOM_DEFAULT = dom.DEFAULT
 DESCR = 'descr'
 
+# form fields (for adding APIs through a user interface):
+NAME = 'name'
+CAT_CODE = 'cat_code'
+STYPE = 'stype'
+CITE = 'cite'
+DESCR = 'descr'
+DOMAIN = 'domain'
+AUTH_KEY = 'auth_key'
+
 # col fields:
 DROP = 'drop'
 RENAME = 'rename'
@@ -115,7 +124,7 @@ class DataSource(ABC):
         - populate it with the data we (might) have fetched
         - check if it has been populated
     """
-    def __init__(self, name, cat_code, stype, dtype=TIME_SERIES,
+    def __init__(self, name, cat_code, stype, dtype=TIME_SERIES,  # noqa CFQ002
                  cols={}, **kwargs):
         """
         Let's explicitly name (and require if no default) required
@@ -144,7 +153,7 @@ class DataSource(ABC):
         return self.data is not None
 
     @abstractmethod
-    def to_db(self):
+    def to_db(self, pass_phrase=None):
         """
         Can't write abstract data source to the db.
         """
