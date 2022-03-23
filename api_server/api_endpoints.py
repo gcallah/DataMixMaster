@@ -117,6 +117,8 @@ CUSTOMER_PORTAL = f'/customer_portal_session/{CREATE}'
 DASHBOARD = '/dashboard'
 ADD_WBANK = f'/{CREATE}/WorldBank'
 ADD_FRED = f'/{CREATE}/FRED'
+WBANK_FORM = f'/{FORMS}/WorldBank'
+FRED_FORM = f'/{FORMS}/FRED'
 
 # Endpoint categories
 PAYMENT = 'payment'
@@ -132,6 +134,8 @@ FETCH_W_NS = f'/{APIS}{FETCH}'
 CATS_W_NS = f'/{API_TYPES}{CATS}'
 ADD_WBANK_W_NS = f'/{ADD_API}{ADD_WBANK}'
 ADD_FRED_W_NS = f'/{ADD_API}{ADD_FRED}'
+WBANK_FORM_W_NS = f'/{ADD_API}{WBANK_FORM}'
+FRED_FORM_W_NS = f'/{ADD_API}{FRED_FORM}'
 
 # The following is for our tests... don't put an endpoint
 # in here if you don't mean to test it:
@@ -253,6 +257,7 @@ class CheckoutSession(Resource):
         return sb.redirect_to_pay_prov(request.json)
 
 
+@api.route(SIGNUP)
 @account.route(SIGNUP)
 class SignUp(Resource):
     """
@@ -272,6 +277,7 @@ login_fields = api.model('Login', {
 })
 
 
+@api.route(LOGIN)
 @account.route(LOGIN)
 class Login(Resource):
     """
@@ -285,6 +291,7 @@ class Login(Resource):
         return ua.login(request.json)
 
 
+@api.route(PW_RESET_TOK)
 @account.route(PW_RESET_TOK)
 class ReqPwReset(Resource):
     """
@@ -298,6 +305,7 @@ class ReqPwReset(Resource):
         return ua.pw_reset_tok(request.json)
 
 
+@api.route(RESET_PW)
 @account.route(RESET_PW)
 class ResetPw(Resource):
     """
@@ -311,6 +319,7 @@ class ResetPw(Resource):
         return ua.reset_pw(request.json)
 
 
+@api.route(VALID_KEY)
 @account.route(VALID_KEY)
 class ValidKey(Resource):
     """
@@ -340,8 +349,8 @@ class SFAHome(Resource):
         return redirect(f'{DASHBOARD}/{path}')
 
 
-@api.route(f'/{DASHBOARD}')
-@api.route(f'/{DASHBOARD}/<path:path>')
+@api.route(f'{DASHBOARD}')
+@api.route(f'{DASHBOARD}/<path:path>')
 class Dashboard(Resource):
     """
     Our class for handling static web pages served from our flaskrestx server.
@@ -360,6 +369,7 @@ class Dashboard(Resource):
         )
 
 
+@api.route(CATS)
 @api_types.route(CATS)
 class Cats(Resource):
     """
@@ -438,10 +448,6 @@ class AddWBankSource(Resource):
         return wbsrc.to_db()
 
 
-WBANK_FORM = f'/{FORMS}/WorldBank'
-FRED_FORM = f'/{FORMS}/FRED'
-
-
 @add_api.route(f'/{FORMS}/{LIST}')
 class ListAPIForms(Resource):
     """
@@ -450,7 +456,7 @@ class ListAPIForms(Resource):
     """
     def get(self):
         return {'Add APIs Menu':
-                [{'World Bank': WBANK_FORM}, {'FRED': FRED_FORM}, ]}
+                [{'World Bank': WBANK_FORM_W_NS}, {'FRED': FRED_FORM_W_NS}, ]}
 
 
 @add_api.route(WBANK_FORM)
@@ -557,6 +563,7 @@ class APISearch(Resource):
         return apis.search_APIs(args.get(SEARCH_FOR))
 
 
+@api.route(FETCH)
 @api_data.route(FETCH)
 class FetchData(Resource):
     """
