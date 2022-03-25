@@ -81,7 +81,7 @@ FRED_FORM = [
         ff.FLD_NM: DOMAIN,
         ff.QSTN: 'Enter a domain:',
         ff.CHOICES: dom.get_valid_domains(),
-        ff.OPT: True,
+        ff.DEFAULT: dsrc.DOM_DEFAULT,
     },
     {
         ff.FLD_NM: SERIES_ID,
@@ -108,23 +108,28 @@ def get_form_flds():
     return FRED_FORM
 
 
+def from_dict(flds):
+    return FredSource(flds[NAME],
+                      flds[CAT_CODE],
+                      flds[STYPE],
+                      flds[SERIES_ID],
+                      domain=flds[DOMAIN],
+                      cite=flds[CITE],
+                      descr=flds[DESCR])
+
+
 def nb_interface():
     """
     This will help us set up an instance from a notebook.
     Could be used from the command line as well.
     """
-    fld_vals = ff.form(FRED_FORM)
-    new_fred = FredSource(fld_vals['name'],
-                          fld_vals['cat_code'],
-                          fld_vals['stype'],
-                          fld_vals['series_id'],
-                          domain=fld_vals['domain'],
-                          cite=fld_vals['cite'],
-                          descr=fld_vals['descr'])
+    flds = ff.form(FRED_FORM)
+    print(f'{flds=}')
+    new_fred = from_dict(flds)
     print(new_fred)
     y_n = input('If the data source looks OK, press "y".')
     if y_n == 'y':
-        ret = new_fred.to_db()
+        ret = new_fred.to_db(pass_phrase=flds[AUTH_KEY])
         print(f'Return of insert: {ret=}')
 
 

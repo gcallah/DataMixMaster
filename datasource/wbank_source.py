@@ -145,7 +145,7 @@ WBANK_FORM = [
 ]
 
 
-def get_form_flds():
+def get_form_flds() -> list:
     return WBANK_FORM
 
 
