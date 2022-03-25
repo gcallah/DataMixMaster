@@ -97,6 +97,7 @@ reset_pw_fields = api.model('ResetPassword', {
 
 # Endpoint constants
 LIST = 'list'
+MAP = 'map'
 CREATE = 'create'
 FORMS = 'forms'
 SIGNUP = '/signup'
@@ -405,6 +406,19 @@ class STypes(Resource):
         Returns a list of valid stypes.
         """
         return {"STypes": styp.get_valid_stypes()}
+
+
+@api_types.route(f'{STYPES}/{MAP}')
+class STypeMap(Resource):
+    """
+    This endpoint maps valid stypes to their meaning in English.
+    We could add a `lang` param to get other languages.
+    """
+    def get(self):
+        """
+        Returns a map of stypes to their meaning.
+        """
+        return {"SType Map": styp.get_stype_map()}
 
 
 @api_types.route(f'{DOMAINS}/{LIST}')

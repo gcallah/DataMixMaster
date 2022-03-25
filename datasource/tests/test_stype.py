@@ -9,6 +9,15 @@ import random
 import datasource.stype as styp
 
 
+def test_get_stype_map():
+    """
+    The return should be a dict, and we always should have at least
+    one valid type.
+    """
+    smap = styp.get_stype_map()
+    assert(isinstance(smap, dict))
+    assert(len(smap) > 0)
+
 def test_get_valid_stypes():
     """
     The return should be a list, and we always should have at least

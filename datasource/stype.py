@@ -29,7 +29,22 @@ ALT_VAL_TO_VAL = {
 FREQ_LOC = 0
 UNIT_LOC = 1
 
-VALID_STYPES = [DAILY, WEEKLY, MONTHLY, QUARTERLY, ANNUALLY]
+STYPE_MAP = {
+    DAILY: 'Daily',
+    WEEKLY: 'Weekly',
+    MONTHLY: 'Monthly',
+    QUARTERLY: 'Quarterly',
+    ANNUALLY: 'Annually',
+}
+
+VALID_STYPES = list(STYPE_MAP.keys())
+
+
+def get_stype_map() -> dict:
+    """
+    To support an endpoint that maps codes to their meaning.
+    """
+    return STYPE_MAP
 
 
 def get_valid_stypes() -> list:

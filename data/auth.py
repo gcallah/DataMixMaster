@@ -5,7 +5,7 @@ for now we just have a single OK phrase,
 since we just have a single use case.
 """
 TEST_RESOURCE = 'Test'
-TEST_GOOD_PHRASE = 'Demo for this class!'
+TEST_GOOD_PHRASE = 'Come on, Beanie!'
 
 
 def phrase_ok(resource, phrase):
