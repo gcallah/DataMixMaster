@@ -118,24 +118,9 @@ def from_dict(flds):
                       descr=flds[DESCR])
 
 
-def nb_interface():
-    """
-    This will help us set up an instance from a notebook.
-    Could be used from the command line as well.
-    """
-    flds = ff.form(FRED_FORM)
-    print(f'{flds=}')
-    new_fred = from_dict(flds)
-    print(new_fred)
-    y_n = input('If the data source looks OK, press "y".')
-    if y_n == 'y':
-        ret = new_fred.to_db(pass_phrase=flds[AUTH_KEY])
-        print(f'Return of insert: {ret=}')
-
-
 def main():
-    fred_src = nb_interface()
-    print(fred_src)
+    # must re-think!
+    return 0
 
 
 if __name__ == "__main__":

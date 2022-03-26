@@ -16,7 +16,7 @@ from datasource.data_source import CITE, DESCR, DOMAIN, AUTH_KEY
 
 # A bunch o' constants for WBANK:
 NO_PERMISSION = asrc.NO_PERMISSION
-WBANK = 'World Bank'
+WBANK = 'WorldBank'
 WBANK_COL_HDR_PATH = []
 WBANK_COL_HDR_KIND = prsp.SUBSEQ_LIST_DICT_KEYS
 WBANK_DATA_PATH = []
@@ -56,7 +56,7 @@ def gen_api_id():
 
 class WBankSource(asrc.ApiSource):
     """
-    Used for data sources from WBANK.
+    Used for data from the World Bank.
     """
     def __init__(self, name, cat_code, stype, url,  # noqa CFQ002
                  domain=dsrc.DOM_DEFAULT, cite='', descr='',
@@ -163,25 +163,9 @@ def from_dict(flds):
                        api_id=f"{country}.{indic}")
 
 
-def nb_interface():
-    """
-    This will help us set up an instance from a notebook.
-    Could be used from the command line as well.
-    """
-    form_flds = ff.form(WBANK_FORM)
-    new_wbank = from_dict(form_flds)
-    print(new_wbank)
-    y_n = input('If the data source looks OK, press "y".')
-    ret = 0
-    if y_n == 'y':
-        print(f'{form_flds[AUTH_KEY]=}')
-        ret = new_wbank.to_db(pass_phrase=form_flds[AUTH_KEY])
-    return ret
-
-
 def main():
-    wbank_src = nb_interface()
-    print(wbank_src)
+    # must re-think!
+    return 0
 
 
 if __name__ == "__main__":
