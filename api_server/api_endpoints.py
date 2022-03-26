@@ -26,16 +26,15 @@ from common.log import log_info
 
 import datasource.domain as dom
 import datasource.stype as styp
-import datasource.wbank_source as wbs
-import datasource.fred_source as frs
+import datasource.api_adder as adder
 
 import data.cats as cats
 import data.apis as apis
 import data.utils.api_summary as apisum
 
-import api_server.api_common as acmn
 import dataset.data_set as ds
 import dataset.api as dsapi
+import api_server.api_common as acmn
 from api_server.client import get_page
 import api_server.req_handler as rh
 
@@ -116,10 +115,8 @@ CHECKOUT_SESSION = f'/checkout_session/{CREATE}'
 PAY_PROV_WEBHOOK = '/pay_prov_webhook'
 CUSTOMER_PORTAL = f'/customer_portal_session/{CREATE}'
 DASHBOARD = '/dashboard'
-ADD_WBANK = f'/{CREATE}/WorldBank'
-ADD_FRED = f'/{CREATE}/FRED'
-WBANK_FORM = f'/{FORMS}/WorldBank'
-FRED_FORM = f'/{FORMS}/FRED'
+CREATE_API = f'/{CREATE}'
+API_FORM = f'/{FORMS}'
 
 # Endpoint categories
 PAYMENT = 'payment'
@@ -133,10 +130,8 @@ SIGNUP_W_NS = f'/{ACCOUNT}{SIGNUP}'
 LOGIN_W_NS = f'/{ACCOUNT}{LOGIN}'
 FETCH_W_NS = f'/{APIS}{FETCH}'
 CATS_W_NS = f'/{API_TYPES}{CATS}'
-ADD_WBANK_W_NS = f'/{ADD_API}{ADD_WBANK}'
-ADD_FRED_W_NS = f'/{ADD_API}{ADD_FRED}'
-WBANK_FORM_W_NS = f'/{ADD_API}{WBANK_FORM}'
-FRED_FORM_W_NS = f'/{ADD_API}{FRED_FORM}'
+CREATE_API_W_NS = f'/{ADD_API}{CREATE_API}'
+API_FORM_W_NS = f'/{ADD_API}{API_FORM}'
 
 # The following is for our tests... don't put an endpoint
 # in here if you don't mean to test it:
@@ -434,32 +429,25 @@ class Domains(Resource):
         return {"Domains": dom.get_valid_domains()}
 
 
-wbank_dict = {}
-for name in wbs.get_flds():
-    wbank_dict[name] = fields.String
-
-wbank_fields = api.model('Add World Bank', wbank_dict)
-
-
-@add_api.route(f'/{CREATE}/WorldBank')
+@add_api.route(f'/{CREATE}/<source>')
 class AddWBankSource(Resource):
     """
     Add WorldBank API.
     """
     @api.response(200, 'Success')
     @api.response(400, 'Validation Error')
-    @api.expect(wbank_fields)
-    def put(self):
+    @api.expect({})
+    def put(self, source):
         """
         Add WorldBank API.
         Should be idempotent!
         """
         try:
-            wbsrc = wbs.from_dict(request.json)
+            src = adder.from_dict(source, request.json)
         except Exception as err:
             raise wz.NotAcceptable(f'Data source initialization error: {err=}')
-        ret = wbsrc.to_db()
-        if ret == wbs.NO_PERMISSION:
+        ret = src.to_db()
+        if ret == adder.NO_PERMISSION:
             raise wz.Forbidden("You don't have permission to create APIs.")
         return ret
 
@@ -467,41 +455,25 @@ class AddWBankSource(Resource):
 @add_api.route(f'/{FORMS}/{LIST}')
 class ListAPIForms(Resource):
     """
-    What APIs can a user add?
+    What types of APIs can a user add?
     Find out here!
     """
     def get(self):
         return {'Add APIs Menu':
-                [{'World Bank': WBANK_FORM_W_NS}, {'FRED': FRED_FORM_W_NS}, ]}
+                adder.get_source_map()}
 
 
-@add_api.route(WBANK_FORM)
-class WBankForm(Resource):
+@add_api.route(f'{API_FORM}/<source>')
+class APIForm(Resource):
     """
     Fetches form for creating WorldBank API.
     """
-    def get(self):
+    def get(self, source):
         """
-        Fetches form for creating WorldBank API.
-        """
-        return {
-            "World Bank data form": wbs.get_form_flds(),
-            "Submit": ADD_WBANK_W_NS,
-        }
-
-
-@add_api.route(FRED_FORM)
-class FREDForm(Resource):
-    """
-    Fetches form for creating FRED API.
-    """
-    def get(self):
-        """
-        Fetches form for creating FRED API.
+        Fetches form for creating a new API.
         """
         return {
-            "FRED data form": frs.get_form_flds(),
-            "Submit": ADD_FRED_W_NS,
+            "Add API form": adder.get_form_flds(source),
         }
 
 

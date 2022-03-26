@@ -15,7 +15,6 @@ from datasource.data_source import CITE, DESCR, DOMAIN, AUTH_KEY
 
 
 # A bunch o' constants for WBANK:
-NO_PERMISSION = asrc.NO_PERMISSION
 WBANK = 'WorldBank'
 WBANK_COL_HDR_PATH = []
 WBANK_COL_HDR_KIND = prsp.SUBSEQ_LIST_DICT_KEYS

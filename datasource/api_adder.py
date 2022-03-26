@@ -5,9 +5,12 @@ This module supports adders outside this package adding APIs.
 
 import common.form_filler as ff
 from datasource.data_source import AUTH_KEY
+import datasource.api_source as asrc
 import datasource.fred_source as fsrc
 import datasource.wbank_source as wsrc
 
+
+NO_PERMISSION = asrc.NO_PERMISSION
 
 WBANK = wsrc.WBANK
 FRED = fsrc.FRED
