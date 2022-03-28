@@ -18,7 +18,7 @@ AQL_DIR = os.getenv('AQL_DIR', default='../queries')
 def test_queries(client):
     fs = Path(AQL_DIR).glob('*.yaml')
     for f in fs:
-        resp = client.get(f'{endp.FETCH_DATA}?spec_file_nm={f.name}')
+        resp = client.get(f'{endp.FETCH_W_NS}?spec_file_nm={f.name}')
         if resp.status_code != OK:
             warnings.warn(f"AQL query (file nm = {f.name}) failed: "
                           f"{resp.data}")

@@ -10,6 +10,8 @@ import datasource.domain as dom
 import datasource.stype as styp
 import datasource.data_source as dsrc
 import datasource.api_source as asrc
+from datasource.data_source import NAME, CAT_CODE, STYPE
+from datasource.data_source import CITE, DESCR, DOMAIN, AUTH_KEY
 
 
 # A bunch o' constants for FRED:
@@ -62,38 +64,42 @@ class FredSource(asrc.ApiSource):
 
 FRED_FORM = [
     {
-        ff.FLD_NM: 'name',
+        ff.FLD_NM: NAME,
         ff.QSTN: 'What is the name of this API?'
     },
     {
-        ff.FLD_NM: 'cat_code',
+        ff.FLD_NM: CAT_CODE,
         ff.QSTN: 'What category does this fall under?',
         ff.CHOICES: cats.fetch_cats()
     },
     {
-        ff.FLD_NM: 'stype',
+        ff.FLD_NM: STYPE,
         ff.QSTN: 'What is its time period?',
         ff.CHOICES: styp.get_valid_stypes()
     },
     {
-        ff.FLD_NM: 'domain',
+        ff.FLD_NM: DOMAIN,
         ff.QSTN: 'Enter a domain:',
         ff.CHOICES: dom.get_valid_domains(),
-        ff.OPT: True,
+        ff.DEFAULT: dsrc.DOM_DEFAULT,
     },
     {
-        ff.FLD_NM: 'series_id',
+        ff.FLD_NM: SERIES_ID,
         ff.QSTN: 'What is the series ID?',
     },
     {
-        ff.FLD_NM: 'cite',
+        ff.FLD_NM: CITE,
         ff.QSTN: 'How should we cite this API?',
         ff.DEFAULT: 'St. Louis Federal Reserve Economic Data'
     },
     {
-        ff.FLD_NM: 'descr',
+        ff.FLD_NM: DESCR,
         ff.QSTN: 'Do you want to provide more description?',
         ff.OPT: True,
+    },
+    {
+        ff.FLD_NM: AUTH_KEY,
+        ff.QSTN: 'Enter your authorization key:',
     },
 ]
 
@@ -102,29 +108,19 @@ def get_form_flds():
     return FRED_FORM
 
 
-def nb_interface():
-    """
-    This will help us set up an instance from a notebook.
-    Could be used from the command line as well.
-    """
-    fld_vals = ff.form(FRED_FORM)
-    new_fred = FredSource(fld_vals['name'],
-                          fld_vals['cat_code'],
-                          fld_vals['stype'],
-                          fld_vals['series_id'],
-                          domain=fld_vals['domain'],
-                          cite=fld_vals['cite'],
-                          descr=fld_vals['descr'])
-    print(new_fred)
-    y_n = input('If the data source looks OK, press "y".')
-    if y_n == 'y':
-        ret = new_fred.to_db()
-        print(f'Return of insert: {ret=}')
+def from_dict(flds):
+    return FredSource(flds[NAME],
+                      flds[CAT_CODE],
+                      flds[STYPE],
+                      flds[SERIES_ID],
+                      domain=flds[DOMAIN],
+                      cite=flds[CITE],
+                      descr=flds[DESCR])
 
 
 def main():
-    fred_src = nb_interface()
-    print(fred_src)
+    # must re-think!
+    return 0
 
 
 if __name__ == "__main__":

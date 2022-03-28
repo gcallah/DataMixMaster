@@ -3,9 +3,12 @@ This is our base class that describes API data sources.
 """
 
 import data.apis as apis
+import data.auth as auth
 import datasource.url_source as usrc
 
 API_KEY_FLD = 'api_key'
+
+NO_PERMISSION = -5
 
 # We will need to re-think this, but for now, to fill in something:
 DEF_API_SUBSET = {'KouKou': 1, 'SFA': 1, 'Africa': 0, 'Test': 1}
@@ -23,11 +26,15 @@ class ApiSource(usrc.UrlSource):
         super().__init__(name, cat_code, stype, url, cols=cols, **kwargs)
         self.active = True  # We assume we are adding an active API!
 
-    def to_db(self):
+    def to_db(self, pass_phrase=None):
         """
         This is going to write this source to our db... down the road!
         """
-        return apis.create_api(self.to_json())
+        if auth.phrase_ok(type(self).__name__, pass_phrase):
+            return apis.create_api(self.to_json())
+        else:
+            print('Returning no permission')
+            return NO_PERMISSION
 
     def populate(self):
         """

@@ -10,10 +10,12 @@ import datasource.stype as styp
 import datasource.parse_resp as prsp
 import datasource.data_source as dsrc
 import datasource.api_source as asrc
+from datasource.data_source import NAME, CAT_CODE, STYPE
+from datasource.data_source import CITE, DESCR, DOMAIN, AUTH_KEY
 
 
 # A bunch o' constants for WBANK:
-WBANK = 'World Bank'
+WBANK = 'WorldBank'
 WBANK_COL_HDR_PATH = []
 WBANK_COL_HDR_KIND = prsp.SUBSEQ_LIST_DICT_KEYS
 WBANK_DATA_PATH = []
@@ -53,7 +55,7 @@ def gen_api_id():
 
 class WBankSource(asrc.ApiSource):
     """
-    Used for data sources from WBANK.
+    Used for data from the World Bank.
     """
     def __init__(self, name, cat_code, stype, url,  # noqa CFQ002
                  domain=dsrc.DOM_DEFAULT, cite='', descr='',
@@ -83,80 +85,86 @@ class WBankSource(asrc.ApiSource):
         self.APIsubset = {'KouKou': 1, 'SFA': 1, 'Africa': 1}
 
 
+# World Bank field names:
+COUNTRY = 'country'
+INDICATOR = 'indicator'
+
+WBANK_FLDS = [NAME, CAT_CODE, STYPE, COUNTRY,
+              INDICATOR, CITE, DESCR, DOMAIN,
+              AUTH_KEY]
+
+
+def get_flds():
+    return WBANK_FLDS
+
+
 WBANK_FORM = [
     {
-        ff.FLD_NM: 'name',
+        ff.FLD_NM: NAME,
         ff.QSTN: 'What is the name of this API?'
     },
     {
-        ff.FLD_NM: 'cat_code',
+        ff.FLD_NM: CAT_CODE,
         ff.QSTN: 'What category does this fall under?',
         ff.CHOICES: cats.fetch_cats()
     },
     {
-        ff.FLD_NM: 'stype',
+        ff.FLD_NM: STYPE,
         ff.QSTN: 'What is its time period?',
         ff.CHOICES: styp.get_valid_stypes()
     },
     {
-        ff.FLD_NM: 'country',
+        ff.FLD_NM: COUNTRY,
         ff.QSTN: 'What country code?'
     },
     {
-        ff.FLD_NM: 'indicator',
+        ff.FLD_NM: INDICATOR,
         ff.QSTN: 'What is the indicator (data series)?',
     },
     {
-        ff.FLD_NM: 'cite',
+        ff.FLD_NM: CITE,
         ff.QSTN: 'How should we cite this API?',
         ff.DEFAULT: 'World Bank ESG Dataset'
     },
     {
-        ff.FLD_NM: 'descr',
+        ff.FLD_NM: DESCR,
         ff.QSTN: 'Do you want to provide more description?',
         ff.OPT: True,
     },
     {
-        ff.FLD_NM: 'domain',
+        ff.FLD_NM: DOMAIN,
         ff.QSTN: 'Enter a domain:',
         ff.CHOICES: dom.get_valid_domains(),
         ff.DEFAULT: dsrc.DOM_DEFAULT,
     },
+    {
+        ff.FLD_NM: AUTH_KEY,
+        ff.QSTN: 'Enter your authorization key:',
+    },
 ]
 
 
-def get_form_flds():
+def get_form_flds() -> list:
     return WBANK_FORM
 
 
-def nb_interface():
-    """
-    This will help us set up an instance from a notebook.
-    Could be used from the command line as well.
-    """
-    fld_vals = ff.form(WBANK_FORM)
-    country = fld_vals['country']
-    indic = fld_vals['indicator']
+def from_dict(flds):
+    country = flds[COUNTRY]
+    indic = flds[INDICATOR]
     url = wb_url_from_parts(country, indic)
-    new_wbank = WBankSource(fld_vals['name'],
-                            fld_vals['cat_code'],
-                            fld_vals['stype'],
-                            url,
-                            domain=fld_vals['domain'],
-                            cite=fld_vals['cite'],
-                            descr=fld_vals['descr'],
-                            api_id=f"{country}.{indic}")
-    print(new_wbank)
-    y_n = input('If the data source looks OK, press "y".')
-    ret = 0
-    if y_n == 'y':
-        ret = new_wbank.to_db()
-    return ret
+    return WBankSource(flds[NAME],
+                       flds[CAT_CODE],
+                       flds[STYPE],
+                       url,
+                       domain=flds[DOMAIN],
+                       cite=flds[CITE],
+                       descr=flds[DESCR],
+                       api_id=f"{country}.{indic}")
 
 
 def main():
-    wbank_src = nb_interface()
-    print(wbank_src)
+    # must re-think!
+    return 0
 
 
 if __name__ == "__main__":

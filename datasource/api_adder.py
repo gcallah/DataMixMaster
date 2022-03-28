@@ -1,0 +1,81 @@
+
+"""
+This module supports adders outside this package adding APIs.
+"""
+
+import common.form_filler as ff
+from datasource.data_source import AUTH_KEY
+import datasource.api_source as asrc
+import datasource.fred_source as fsrc
+import datasource.wbank_source as wsrc
+
+
+NO_PERMISSION = asrc.NO_PERMISSION
+
+WBANK = wsrc.WBANK
+FRED = fsrc.FRED
+
+VALID_SOURCES = [FRED, WBANK]
+
+SOURCE_MAP = {
+    FRED: 'St. Louis Fed',
+    WBANK: 'The World Bank',
+}
+
+FORM_FLDS = 'form fields'
+FROM_DICT = 'from dict'
+
+
+SOURCE_FUNCS = {
+    FRED: {
+        FORM_FLDS: fsrc.get_form_flds,
+        FROM_DICT: fsrc.from_dict,
+    },
+    WBANK: {
+        FORM_FLDS: wsrc.get_form_flds,
+        FROM_DICT: wsrc.from_dict,
+    }
+}
+
+
+def get_valid_sources():
+    return VALID_SOURCES
+
+
+def get_source_map():
+    return SOURCE_MAP
+
+
+def get_form_flds(source: str) -> list:
+    """
+    Get the form fields for `source`.
+    """
+    if source not in get_valid_sources():
+        raise KeyError(f'Invalid form: {source}')
+    return SOURCE_FUNCS[source][FORM_FLDS]()
+
+
+def from_dict(source: str, flds: dict) -> list:
+    """
+    Create a `source` object from a dict.
+    """
+    if source not in get_valid_sources():
+        raise KeyError(f'Invalid form: {source}')
+    return SOURCE_FUNCS[source][FROM_DICT](flds)
+
+
+def nb_interface():
+    """
+    This will help us set up an instance from a notebook.
+    Could be used from the command line as well.
+    """
+    print(f'Sources: {get_source_map()}')
+    source = input('Please enter the code for your source: ')
+    form_flds = ff.form(get_form_flds(source))
+    new_src = from_dict(source, form_flds)
+    print(new_src)
+    y_n = input('If the data source looks OK, press "y".')
+    ret = 'Not added.'
+    if y_n == 'y':
+        ret = new_src.to_db(pass_phrase=form_flds[AUTH_KEY])
+    return ret
