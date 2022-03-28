@@ -36,7 +36,7 @@ class FredSource(asrc.ApiSource):
     Used for data sources from FRED.
     """
     def __init__(self, name, cat_code, stype, series_id,  # noqa CFQ002
-                 domain=dsrc.DOM_DEFAULT, cite='', descr='', **kwargs):
+                 domain=dsrc.DOM_DEFAULT, **kwargs):
         """
         Let's explicitly name (and require if no default) required
         fields, and use **kwargs for the rest.
@@ -51,8 +51,6 @@ class FredSource(asrc.ApiSource):
         self.data_path = [FRED_OBSERVATIONS]
         self.data_kind = FRED_DATA_KIND
         self.params = None
-        self.cite = cite
-        self.descr = descr
         self.APIsubset = asrc.DEF_API_SUBSET
         self.cols = dsrc.SourceColSet({FRED_DATA_COL: {dsrc.RENAME: name,
                                                        dsrc.DOMAIN: domain},

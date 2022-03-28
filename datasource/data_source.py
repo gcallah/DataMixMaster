@@ -15,7 +15,6 @@ TIME_SERIES = 'time series'
 A_KNOWN_CAT_CODE = cats.A_KNOWN_CAT_CODE
 DAILY = styp.DAILY
 DOM_DEFAULT = dom.DEFAULT
-DESCR = 'descr'
 
 # form fields (for adding APIs through a user interface):
 NAME = 'name'
@@ -25,6 +24,7 @@ CITE = 'cite'
 DESCR = 'descr'
 DOMAIN = 'domain'
 AUTH_KEY = 'auth_key'
+CREATOR = 'creator'
 
 # col fields:
 DROP = 'drop'
@@ -130,7 +130,10 @@ class DataSource(ABC):
         Let's explicitly name (and require if no default) required
         fields, and use **kwargs for the rest.
         """
-        self.creator = type(self).__name__
+        if CREATOR in kwargs:
+            self.creator = kwargs[CREATOR]
+        else:
+            self.creator = type(self).__name__
         if not isinstance(name, str):
             raise TypeError(f'Source name must be a string; is {type(name)=}')
         self.name = name
@@ -142,6 +145,7 @@ class DataSource(ABC):
         self.cols = SourceColSet(cols)
         self.data = None  # Where to populate the data.
         self.descr = kwargs.get(DESCR, '')
+        self.cite = kwargs.get(CITE, '')
 
     def to_json(self):
         return tjs.to_json(self)

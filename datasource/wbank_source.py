@@ -10,12 +10,12 @@ import datasource.stype as styp
 import datasource.parse_resp as prsp
 import datasource.data_source as dsrc
 import datasource.api_source as asrc
-from datasource.data_source import NAME, CAT_CODE, STYPE
+from datasource.data_source import NAME, CAT_CODE, STYPE, CREATOR
 from datasource.data_source import CITE, DESCR, DOMAIN, AUTH_KEY
 
 
 # A bunch o' constants for WBANK:
-WBANK = 'WorldBank'
+WBANK = 'WBANK'
 WBANK_COL_HDR_PATH = []
 WBANK_COL_HDR_KIND = prsp.SUBSEQ_LIST_DICT_KEYS
 WBANK_DATA_PATH = []
@@ -58,8 +58,7 @@ class WBankSource(asrc.ApiSource):
     Used for data from the World Bank.
     """
     def __init__(self, name, cat_code, stype, url,  # noqa CFQ002
-                 domain=dsrc.DOM_DEFAULT, cite='', descr='',
-                 api_id=None, **kwargs):
+                 domain=dsrc.DOM_DEFAULT, api_id=None, **kwargs):
         """
         Let's explicitly name (and require if no default) required
         fields, and use **kwargs for the rest.
@@ -80,8 +79,6 @@ class WBankSource(asrc.ApiSource):
         all_cols['value'] = {dsrc.RENAME: self.name, dsrc.DOMAIN: domain}
         self.cols = dsrc.SourceColSet(all_cols)
         self.params = WB_CONST_PARAMS
-        self.cite = cite
-        self.descr = descr
         self.APIsubset = {'KouKou': 1, 'SFA': 1, 'Africa': 1}
 
 
@@ -91,7 +88,7 @@ INDICATOR = 'indicator'
 
 WBANK_FLDS = [NAME, CAT_CODE, STYPE, COUNTRY,
               INDICATOR, CITE, DESCR, DOMAIN,
-              AUTH_KEY]
+              AUTH_KEY, CREATOR]
 
 
 def get_flds():
@@ -99,6 +96,10 @@ def get_flds():
 
 
 WBANK_FORM = [
+    {
+        ff.FLD_NM: CREATOR,
+        ff.DEFAULT: WBANK,
+    },
     {
         ff.FLD_NM: NAME,
         ff.QSTN: 'What is the name of this API?'
@@ -159,7 +160,8 @@ def from_dict(flds):
                        domain=flds[DOMAIN],
                        cite=flds[CITE],
                        descr=flds[DESCR],
-                       api_id=f"{country}.{indic}")
+                       api_id=f"{country}.{indic}",
+                       creator=flds[CREATOR])
 
 
 def main():

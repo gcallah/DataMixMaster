@@ -9,5 +9,4 @@ TEST_GOOD_PHRASE = 'Come on, Beanie!'
 
 
 def phrase_ok(resource, phrase):
-    print(f'{phrase=}')
     return phrase == TEST_GOOD_PHRASE

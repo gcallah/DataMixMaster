@@ -23,7 +23,11 @@ def form(fld_descrips):
             opt = '(OPTIONAL) '
         if DEFAULT in fld:
             dflt = f'(DEFAULT: {fld["default"]}) '
-        fld_vals[fld[FLD_NM]] = input(f'{dflt}{opt}{fld[QSTN]} ')
+        # no question means don't ask:
+        if QSTN in fld:
+            fld_vals[fld[FLD_NM]] = input(f'{dflt}{opt}{fld[QSTN]} ')
+        else:
+            fld_vals[fld[FLD_NM]] = ''
         # See if we should fill in default val:
         if DEFAULT in fld and not fld_vals[fld[FLD_NM]]:
             fld_vals[fld[FLD_NM]] = fld["default"]
