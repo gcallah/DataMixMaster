@@ -7,10 +7,9 @@ import common.log as lg
 
 import data.db_connect as dbc
 import data.cats as cats
-import datasource.data_source as dsrc
 import datasource.stype as styp
 
-TIME_SERIES = dsrc.TIME_SERIES
+TIME_SERIES = 'time series'
 
 SUCCESS = 0
 API_EXISTS = -1

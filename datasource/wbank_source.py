@@ -9,7 +9,7 @@ import datasource.domain as dom
 import datasource.stype as styp
 import datasource.parse_resp as prsp
 import datasource.data_source as dsrc
-import datasource.api_source as asrc
+import datasource.url_source as usrc
 from datasource.data_source import NAME, CAT_CODE, STYPE, CREATOR
 from datasource.data_source import CITE, DESCR, DOMAIN, AUTH_KEY
 
@@ -53,7 +53,7 @@ def gen_api_id():
     return 'WB' + str(suffix)
 
 
-class WBankSource(asrc.ApiSource):
+class WBankSource(usrc.UrlSource):
     """
     Used for data from the World Bank.
     """
@@ -85,14 +85,6 @@ class WBankSource(asrc.ApiSource):
 # World Bank field names:
 COUNTRY = 'country'
 INDICATOR = 'indicator'
-
-WBANK_FLDS = [NAME, CAT_CODE, STYPE, COUNTRY,
-              INDICATOR, CITE, DESCR, DOMAIN,
-              AUTH_KEY, CREATOR]
-
-
-def get_flds():
-    return WBANK_FLDS
 
 
 WBANK_FORM = [

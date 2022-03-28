@@ -7,11 +7,15 @@ from abc import ABC, abstractmethod
 import json
 
 import common.to_json as tjs
+import data.apis as apis
+import data.auth as auth
 import data.cats as cats
 import datasource.domain as dom
 import datasource.stype as styp
 
-TIME_SERIES = 'time series'
+TIME_SERIES = apis.TIME_SERIES
+NO_PERMISSION = -5
+
 A_KNOWN_CAT_CODE = cats.A_KNOWN_CAT_CODE
 DAILY = styp.DAILY
 DOM_DEFAULT = dom.DEFAULT
@@ -130,6 +134,7 @@ class DataSource(ABC):
         Let's explicitly name (and require if no default) required
         fields, and use **kwargs for the rest.
         """
+        self.active = True  # We assume we are adding an active data source!
         if CREATOR in kwargs:
             self.creator = kwargs[CREATOR]
         else:
@@ -156,12 +161,15 @@ class DataSource(ABC):
     def is_populated(self):
         return self.data is not None
 
-    @abstractmethod
     def to_db(self, pass_phrase=None):
         """
-        Can't write abstract data source to the db.
+        This is going to write this source to our db... down the road!
         """
-        pass
+        if auth.phrase_ok(type(self).__name__, pass_phrase):
+            return apis.create_api(self.to_json())
+        else:
+            print('Returning no permission')
+            return NO_PERMISSION
 
     @abstractmethod
     def populate(self):

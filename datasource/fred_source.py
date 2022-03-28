@@ -9,13 +9,13 @@ import data.cats as cats
 import datasource.domain as dom
 import datasource.stype as styp
 import datasource.data_source as dsrc
-import datasource.api_source as asrc
-from datasource.data_source import NAME, CAT_CODE, STYPE
+import datasource.url_source as usrc
+from datasource.data_source import NAME, CAT_CODE, STYPE, CREATOR
 from datasource.data_source import CITE, DESCR, DOMAIN, AUTH_KEY
 
 
 # A bunch o' constants for FRED:
-API_KEY_FLD = asrc.API_KEY_FLD
+API_KEY_FLD = usrc.API_KEY_FLD
 FRED = 'FRED'
 FRED_OBSERVATIONS = 'observations'
 FRED_COL_HDR_KIND = 'key'
@@ -31,7 +31,7 @@ FILE_TYPE = 'json'
 FRED_CITE = '[FRED]'
 
 
-class FredSource(asrc.ApiSource):
+class FredSource(usrc.UrlSource):
     """
     Used for data sources from FRED.
     """
@@ -51,7 +51,7 @@ class FredSource(asrc.ApiSource):
         self.data_path = [FRED_OBSERVATIONS]
         self.data_kind = FRED_DATA_KIND
         self.params = None
-        self.APIsubset = asrc.DEF_API_SUBSET
+        self.APIsubset = usrc.DEF_API_SUBSET
         self.cols = dsrc.SourceColSet({FRED_DATA_COL: {dsrc.RENAME: name,
                                                        dsrc.DOMAIN: domain},
                                        RT_START: {dsrc.DROP: True},
@@ -61,6 +61,10 @@ class FredSource(asrc.ApiSource):
 
 
 FRED_FORM = [
+    {
+        ff.FLD_NM: CREATOR,
+        ff.DEFAULT: FRED,
+    },
     {
         ff.FLD_NM: NAME,
         ff.QSTN: 'What is the name of this API?'
@@ -113,7 +117,8 @@ def from_dict(flds):
                       flds[SERIES_ID],
                       domain=flds[DOMAIN],
                       cite=flds[CITE],
-                      descr=flds[DESCR])
+                      descr=flds[DESCR],
+                      creator=flds[CREATOR])
 
 
 def main():

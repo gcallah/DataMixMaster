@@ -4,13 +4,12 @@ This module supports adders outside this package adding APIs.
 """
 
 import common.form_filler as ff
-from datasource.data_source import AUTH_KEY
-import datasource.api_source as asrc
+import datasource.data_source as dsrc
 import datasource.fred_source as fsrc
 import datasource.wbank_source as wsrc
 
 
-NO_PERMISSION = asrc.NO_PERMISSION
+NO_PERMISSION = dsrc.NO_PERMISSION
 
 WBANK = wsrc.WBANK
 FRED = fsrc.FRED
@@ -77,5 +76,5 @@ def nb_interface():
     y_n = input('If the data source looks OK, press "y".')
     ret = 'Not added.'
     if y_n == 'y':
-        ret = new_src.to_db(pass_phrase=form_flds[AUTH_KEY])
+        ret = new_src.to_db(pass_phrase=form_flds[dsrc.AUTH_KEY])
     return ret
