@@ -26,10 +26,6 @@ class UrlSource(dsrc.DataSource):
         if not validators.url(url):
             raise ValueError(f'Invalid URL: {url=}')
         self.url = url
-        if CITE in kwargs:
-            if not isinstance(kwargs[CITE], str):
-                raise TypeError(f'Bad type for cite: {type(kwargs[CITE])=}')
-            self.cite = kwargs[CITE]
 
     def populate(self):
         """

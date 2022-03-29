@@ -37,6 +37,17 @@ DOMAIN = 'domain_type'
 
 DICT_VAL = 1
 
+# data formats
+CSV = 'csv'
+JSON = 'json'
+XML = 'xml'
+
+VALID_FMTS = [CSV, JSON, XML]
+
+
+def is_valid_fmt(fmt: str):
+    return fmt in VALID_FMTS
+
 
 class SourceCol():
     """
@@ -129,7 +140,7 @@ class DataSource(ABC):
         - check if it has been populated
     """
     def __init__(self, name, cat_code, stype, dtype=TIME_SERIES,  # noqa CFQ002
-                 cols={}, **kwargs):
+                 fmt=JSON, cols={}, **kwargs):
         """
         Let's explicitly name (and require if no default) required
         fields, and use **kwargs for the rest.
@@ -147,10 +158,20 @@ class DataSource(ABC):
         self.cat_code = cat_code
         self.dtype = dtype
         self.stype = styp.SType(stype)
+        if not is_valid_fmt(fmt):
+            raise ValueError(f'Bad value for format: {fmt=}')
+        self.format = fmt
         self.cols = SourceColSet(cols)
         self.data = None  # Where to populate the data.
+        if DESCR in kwargs:
+            if not isinstance(kwargs[DESCR], str):
+                raise TypeError(f'Bad type for descr: {type(kwargs[DESCR])=}')
+            self.descr = kwargs[DESCR]
         self.descr = kwargs.get(DESCR, '')
-        self.cite = kwargs.get(CITE, '')
+        if CITE in kwargs:
+            if not isinstance(kwargs[CITE], str):
+                raise TypeError(f'Bad type for cite: {type(kwargs[CITE])=}')
+            self.cite = kwargs[CITE]
 
     def to_json(self):
         return tjs.to_json(self)
