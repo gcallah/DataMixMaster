@@ -9,6 +9,7 @@ import datasource.domain as dom
 import datasource.stype as styp
 import datasource.parse_resp as prsp
 import datasource.data_source as dsrc
+import datasource.json_source as jsrc
 import datasource.url_source as usrc
 from datasource.data_source import NAME, CAT_CODE, STYPE, CREATOR
 from datasource.data_source import CITE, DESCR, DOMAIN, AUTH_KEY
@@ -53,19 +54,14 @@ def gen_api_id():
     return 'WB' + str(suffix)
 
 
-class WBankSource(usrc.UrlSource):
+class WBankSource(jsrc.JsonSource, usrc.UrlSource):
     """
     Used for data from the World Bank.
     """
     def __init__(self, name, cat_code, stype, url,  # noqa CFQ002
                  domain=dsrc.DOM_DEFAULT, api_id=None, **kwargs):
-        """
-        Let's explicitly name (and require if no default) required
-        fields, and use **kwargs for the rest.
-        """
-        name = name + WBANK_CITE
-        super().__init__(name=name, cat_code=cat_code, stype=stype,
-                         url=url, **kwargs)
+        super().__init__(name, cat_code, stype, **kwargs)
+        usrc.UrlSource.__init__(self, url=url, **kwargs)
         if api_id is None:
             self.API_ID = gen_api_id()
         else:

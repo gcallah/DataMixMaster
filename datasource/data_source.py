@@ -49,6 +49,9 @@ def is_valid_fmt(fmt: str):
     return fmt in VALID_FMTS
 
 
+DEF_API_SUBSET = {'KouKou': 1, 'SFA': 1, 'Africa': 1, 'Test': 1}
+
+
 class SourceCol():
     """
     This class captures relevancies about one
@@ -144,6 +147,8 @@ class DataSource(ABC):
         """
         Let's explicitly name (and require if no default) required
         fields, and use **kwargs for the rest.
+        We'll try to concentrate validity checking in here, to leave
+        the child classes uncluttered with it!
         """
         self.active = True  # We assume we are adding an active data source!
         if CREATOR in kwargs:

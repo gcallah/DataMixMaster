@@ -3,32 +3,14 @@ Base class for data that comes from URLs.
 """
 import validators
 
-import data.apis as apis
-import datasource.data_source as dsrc
-
-URL = apis.URL
-CITE = apis.CITE
-
 API_KEY_FLD = 'api_key'
 
-# We will need to re-think this, but for now, to fill in something:
-DEF_API_SUBSET = {'KouKou': 1, 'SFA': 1, 'Africa': 0, 'Test': 1}
 
-
-class UrlSource(dsrc.DataSource):
+class UrlSource():
     """
-    New params introduced for a URL source:
-        url -- duh! NOT an optional parameter for a URLSource.
-        cite -- do we cite someone for the data? (not relevant for local data)
+    url -- duh! NOT an optional parameter for a URLSource.
     """
-    def __init__(self, name, cat_code, stype, url, **kwargs):
-        super().__init__(name, cat_code, stype, **kwargs)
+    def __init__(self, url, **kwargs):
         if not validators.url(url):
             raise ValueError(f'Invalid URL: {url=}')
         self.url = url
-
-    def populate(self):
-        """
-        This is going to load from the actual API... down the road!
-        """
-        self.data = 'Something in the way she moves...'
