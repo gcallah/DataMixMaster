@@ -9,13 +9,14 @@ import data.cats as cats
 import datasource.domain as dom
 import datasource.stype as styp
 import datasource.data_source as dsrc
-import datasource.api_source as asrc
-from datasource.data_source import NAME, CAT_CODE, STYPE
+import datasource.url_source as usrc
+import datasource.json_source as jsrc
+from datasource.data_source import NAME, CAT_CODE, STYPE, CREATOR
 from datasource.data_source import CITE, DESCR, DOMAIN, AUTH_KEY
 
 
 # A bunch o' constants for FRED:
-API_KEY_FLD = asrc.API_KEY_FLD
+API_KEY_FLD = usrc.API_KEY_FLD
 FRED = 'FRED'
 FRED_OBSERVATIONS = 'observations'
 FRED_COL_HDR_KIND = 'key'
@@ -31,17 +32,19 @@ FILE_TYPE = 'json'
 FRED_CITE = '[FRED]'
 
 
-class FredSource(asrc.ApiSource):
+class FredSource(jsrc.JsonSource, usrc.UrlSource):
     """
     Used for data sources from FRED.
+    We are a JSON source with a URL mixin.
     """
     def __init__(self, name, cat_code, stype, series_id,  # noqa CFQ002
-                 domain=dsrc.DOM_DEFAULT, cite='', descr='', **kwargs):
+                 domain=dsrc.DOM_DEFAULT, **kwargs):
         """
         Let's explicitly name (and require if no default) required
         fields, and use **kwargs for the rest.
         """
-        super().__init__(name, cat_code, stype, url=FRED_URL, **kwargs)
+        super().__init__(name, cat_code, stype, **kwargs)
+        usrc.UrlSource.__init__(self, url=FRED_URL, **kwargs)
         self.API_ID = series_id
         self.series_id = series_id
         # this is a list because some APIs require traversing levels:
@@ -51,9 +54,7 @@ class FredSource(asrc.ApiSource):
         self.data_path = [FRED_OBSERVATIONS]
         self.data_kind = FRED_DATA_KIND
         self.params = None
-        self.cite = cite
-        self.descr = descr
-        self.APIsubset = asrc.DEF_API_SUBSET
+        self.APIsubset = dsrc.DEF_API_SUBSET
         self.cols = dsrc.SourceColSet({FRED_DATA_COL: {dsrc.RENAME: name,
                                                        dsrc.DOMAIN: domain},
                                        RT_START: {dsrc.DROP: True},
@@ -63,6 +64,10 @@ class FredSource(asrc.ApiSource):
 
 
 FRED_FORM = [
+    {
+        ff.FLD_NM: CREATOR,
+        ff.DEFAULT: FRED,
+    },
     {
         ff.FLD_NM: NAME,
         ff.QSTN: 'What is the name of this API?'
@@ -115,7 +120,8 @@ def from_dict(flds):
                       flds[SERIES_ID],
                       domain=flds[DOMAIN],
                       cite=flds[CITE],
-                      descr=flds[DESCR])
+                      descr=flds[DESCR],
+                      creator=flds[CREATOR])
 
 
 def main():

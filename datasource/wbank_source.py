@@ -9,13 +9,14 @@ import datasource.domain as dom
 import datasource.stype as styp
 import datasource.parse_resp as prsp
 import datasource.data_source as dsrc
-import datasource.api_source as asrc
-from datasource.data_source import NAME, CAT_CODE, STYPE
+import datasource.json_source as jsrc
+import datasource.url_source as usrc
+from datasource.data_source import NAME, CAT_CODE, STYPE, CREATOR
 from datasource.data_source import CITE, DESCR, DOMAIN, AUTH_KEY
 
 
 # A bunch o' constants for WBANK:
-WBANK = 'WorldBank'
+WBANK = 'WBANK'
 WBANK_COL_HDR_PATH = []
 WBANK_COL_HDR_KIND = prsp.SUBSEQ_LIST_DICT_KEYS
 WBANK_DATA_PATH = []
@@ -53,20 +54,14 @@ def gen_api_id():
     return 'WB' + str(suffix)
 
 
-class WBankSource(asrc.ApiSource):
+class WBankSource(jsrc.JsonSource, usrc.UrlSource):
     """
     Used for data from the World Bank.
     """
     def __init__(self, name, cat_code, stype, url,  # noqa CFQ002
-                 domain=dsrc.DOM_DEFAULT, cite='', descr='',
-                 api_id=None, **kwargs):
-        """
-        Let's explicitly name (and require if no default) required
-        fields, and use **kwargs for the rest.
-        """
-        name = name + WBANK_CITE
-        super().__init__(name=name, cat_code=cat_code, stype=stype,
-                         url=url, **kwargs)
+                 domain=dsrc.DOM_DEFAULT, api_id=None, **kwargs):
+        super().__init__(name, cat_code, stype, **kwargs)
+        usrc.UrlSource.__init__(self, url=url, **kwargs)
         if api_id is None:
             self.API_ID = gen_api_id()
         else:
@@ -80,8 +75,6 @@ class WBankSource(asrc.ApiSource):
         all_cols['value'] = {dsrc.RENAME: self.name, dsrc.DOMAIN: domain}
         self.cols = dsrc.SourceColSet(all_cols)
         self.params = WB_CONST_PARAMS
-        self.cite = cite
-        self.descr = descr
         self.APIsubset = {'KouKou': 1, 'SFA': 1, 'Africa': 1}
 
 
@@ -89,16 +82,12 @@ class WBankSource(asrc.ApiSource):
 COUNTRY = 'country'
 INDICATOR = 'indicator'
 
-WBANK_FLDS = [NAME, CAT_CODE, STYPE, COUNTRY,
-              INDICATOR, CITE, DESCR, DOMAIN,
-              AUTH_KEY]
-
-
-def get_flds():
-    return WBANK_FLDS
-
 
 WBANK_FORM = [
+    {
+        ff.FLD_NM: CREATOR,
+        ff.DEFAULT: WBANK,
+    },
     {
         ff.FLD_NM: NAME,
         ff.QSTN: 'What is the name of this API?'
@@ -159,7 +148,8 @@ def from_dict(flds):
                        domain=flds[DOMAIN],
                        cite=flds[CITE],
                        descr=flds[DESCR],
-                       api_id=f"{country}.{indic}")
+                       api_id=f"{country}.{indic}",
+                       creator=flds[CREATOR])
 
 
 def main():

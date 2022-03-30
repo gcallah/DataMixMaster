@@ -646,7 +646,8 @@ class DataSet(object):
         elif isinstance(val, np.float64):
             if np.isnan(val):
                 ret = None
-            ret = float(val)
+            else:
+                ret = float(val)
         else:
             ret = str(val)
         return ret

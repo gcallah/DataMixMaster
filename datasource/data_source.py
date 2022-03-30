@@ -7,15 +7,18 @@ from abc import ABC, abstractmethod
 import json
 
 import common.to_json as tjs
+import data.apis as apis
+import data.auth as auth
 import data.cats as cats
 import datasource.domain as dom
 import datasource.stype as styp
 
-TIME_SERIES = 'time series'
+TIME_SERIES = apis.TIME_SERIES
+NO_PERMISSION = -5
+
 A_KNOWN_CAT_CODE = cats.A_KNOWN_CAT_CODE
 DAILY = styp.DAILY
 DOM_DEFAULT = dom.DEFAULT
-DESCR = 'descr'
 
 # form fields (for adding APIs through a user interface):
 NAME = 'name'
@@ -25,6 +28,7 @@ CITE = 'cite'
 DESCR = 'descr'
 DOMAIN = 'domain'
 AUTH_KEY = 'auth_key'
+CREATOR = 'creator'
 
 # col fields:
 DROP = 'drop'
@@ -32,6 +36,20 @@ RENAME = 'rename'
 DOMAIN = 'domain_type'
 
 DICT_VAL = 1
+
+# data formats
+CSV = 'csv'
+JSON = 'json'
+XML = 'xml'
+
+VALID_FMTS = [CSV, JSON, XML]
+
+
+def is_valid_fmt(fmt: str):
+    return fmt in VALID_FMTS
+
+
+DEF_API_SUBSET = {'KouKou': 1, 'SFA': 1, 'Africa': 1, 'Test': 1}
 
 
 class SourceCol():
@@ -125,12 +143,18 @@ class DataSource(ABC):
         - check if it has been populated
     """
     def __init__(self, name, cat_code, stype, dtype=TIME_SERIES,  # noqa CFQ002
-                 cols={}, **kwargs):
+                 fmt=JSON, cols={}, **kwargs):
         """
         Let's explicitly name (and require if no default) required
         fields, and use **kwargs for the rest.
+        We'll try to concentrate validity checking in here, to leave
+        the child classes uncluttered with it!
         """
-        self.creator = type(self).__name__
+        self.active = True  # We assume we are adding an active data source!
+        if CREATOR in kwargs:
+            self.creator = kwargs[CREATOR]
+        else:
+            self.creator = type(self).__name__
         if not isinstance(name, str):
             raise TypeError(f'Source name must be a string; is {type(name)=}')
         self.name = name
@@ -139,9 +163,20 @@ class DataSource(ABC):
         self.cat_code = cat_code
         self.dtype = dtype
         self.stype = styp.SType(stype)
+        if not is_valid_fmt(fmt):
+            raise ValueError(f'Bad value for format: {fmt=}')
+        self.format = fmt
         self.cols = SourceColSet(cols)
         self.data = None  # Where to populate the data.
+        if DESCR in kwargs:
+            if not isinstance(kwargs[DESCR], str):
+                raise TypeError(f'Bad type for descr: {type(kwargs[DESCR])=}')
+            self.descr = kwargs[DESCR]
         self.descr = kwargs.get(DESCR, '')
+        if CITE in kwargs:
+            if not isinstance(kwargs[CITE], str):
+                raise TypeError(f'Bad type for cite: {type(kwargs[CITE])=}')
+            self.cite = kwargs[CITE]
 
     def to_json(self):
         return tjs.to_json(self)
@@ -152,12 +187,15 @@ class DataSource(ABC):
     def is_populated(self):
         return self.data is not None
 
-    @abstractmethod
     def to_db(self, pass_phrase=None):
         """
-        Can't write abstract data source to the db.
+        This is going to write this source to our db... down the road!
         """
-        pass
+        if auth.phrase_ok(type(self).__name__, pass_phrase):
+            return apis.create_api(self.to_json())
+        else:
+            print('Returning no permission')
+            return NO_PERMISSION
 
     @abstractmethod
     def populate(self):
