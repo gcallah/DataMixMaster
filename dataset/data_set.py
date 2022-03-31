@@ -97,12 +97,12 @@ SUM = 'sum'
 DEF_ORIGIN = 'start_day'
 
 # constants dealing with keys:
-KEY_TYPE = 'key_type'
-DISCOVER = 1
-BY_COL_NM = 2
-MULTI_COL_DATETIME = 3
-NO_OP = 4
-DEF_KEY_TYPE = DISCOVER
+KEY_TYPE = pk.KEY_TYPE
+DISCOVER = pk.DISCOVER
+BY_COL_NM = pk.BY_COL_NM
+MULTI_COL_DATETIME = pk.MULTI_COL_DATETIME
+NO_OP = pk.NO_OP
+DEF_KEY_TYPE = pk.DEF_KEY_TYPE
 PK_FMT = 'pk_fmt'
 
 ADD_COLS = 'add_cols'
