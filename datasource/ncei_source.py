@@ -8,18 +8,18 @@ import datasource.domain as dom
 import datasource.stype as styp
 import datasource.data_source as dsrc
 import datasource.api_source as asrc
-from datasource.data_source import NAME, CAT_CODE, STYPE
-from datasource.data_source import CITE, DESCR, DOMAIN, AUTH_KEY
+from datasource.data_source import CITE, CREATOR
 
 
 # A bunch o' constants for NCEIS:
+NCEI = 'NCEI'
 
 
-class NCEISource(asrc.ApiSource):
+class NCEISource(asrc.UrlSource):
     """
     Used for data sources from FRED.
     """
-    def __init__(self, name, cat_code, stype, series_id,  # noqa CFQ002
+    def __init__(self, name, cat_code, stype,  # noqa CFQ002
                  domain=dsrc.DOM_DEFAULT, cite='', descr='', **kwargs):
         """
         Let's explicitly name (and require if no default) required
@@ -28,42 +28,18 @@ class NCEISource(asrc.ApiSource):
         super().__init__(name, cat_code, stype, url="?", **kwargs)
 
 
-NCEI_FORM = [
-    {
-        ff.FLD_NM: NAME,
-        ff.QSTN: 'What is the name of this API?'
-    },
-    {
-        ff.FLD_NM: CAT_CODE,
-        ff.QSTN: 'What category does this fall under?',
-        ff.CHOICES: cats.fetch_cats()
-    },
-    {
-        ff.FLD_NM: STYPE,
-        ff.QSTN: 'What is its time period?',
-        ff.CHOICES: styp.get_valid_stypes()
-    },
-    {
-        ff.FLD_NM: DOMAIN,
-        ff.QSTN: 'Enter a domain:',
-        ff.CHOICES: dom.get_valid_domains(),
-        ff.OPT: True,
-    },
-    {
-        ff.FLD_NM: CITE,
-        ff.QSTN: 'How should we cite this API?',
-        ff.DEFAULT: 'NCEI Data Service'
-    },
-    {
-        ff.FLD_NM: DESCR,
-        ff.QSTN: 'Do you want to provide more description?',
-        ff.OPT: True,
-    },
-    {
-        ff.FLD_NM: AUTH_KEY,
-        ff.QSTN: 'Enter your authorization key:',
-    },
-]
+NCEI_FORM = (usrc.URL_COMMON_FLDS
+             + [
+                    {
+                        ff.FLD_NM: CREATOR,
+                        ff.DEFAULT: NCEI,
+                    },
+                    {
+                        ff.FLD_NM: CITE,
+                        ff.QSTN: 'How should we cite this API?',
+                        ff.DEFAULT: 'NCEI Data Service'
+                    },
+               ])
 
 
 def get_form_flds():

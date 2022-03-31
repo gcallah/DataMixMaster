@@ -4,15 +4,12 @@ This is our class that describes World Bank's data sources.
 import random
 
 import common.form_filler as ff
-import data.cats as cats
-import datasource.domain as dom
-import datasource.stype as styp
 import datasource.parse_resp as prsp
 import datasource.data_source as dsrc
 import datasource.json_source as jsrc
 import datasource.url_source as usrc
 from datasource.data_source import NAME, CAT_CODE, STYPE, CREATOR
-from datasource.data_source import CITE, DESCR, DOMAIN, AUTH_KEY
+from datasource.data_source import CITE, DESCR, DOMAIN
 
 
 # A bunch o' constants for WBANK:
@@ -83,54 +80,26 @@ COUNTRY = 'country'
 INDICATOR = 'indicator'
 
 
-WBANK_FORM = [
-    {
-        ff.FLD_NM: CREATOR,
-        ff.DEFAULT: WBANK,
-    },
-    {
-        ff.FLD_NM: NAME,
-        ff.QSTN: 'What is the name of this API?'
-    },
-    {
-        ff.FLD_NM: CAT_CODE,
-        ff.QSTN: 'What category does this fall under?',
-        ff.CHOICES: cats.fetch_cats()
-    },
-    {
-        ff.FLD_NM: STYPE,
-        ff.QSTN: 'What is its time period?',
-        ff.CHOICES: styp.get_valid_stypes()
-    },
-    {
-        ff.FLD_NM: COUNTRY,
-        ff.QSTN: 'What country code?'
-    },
-    {
-        ff.FLD_NM: INDICATOR,
-        ff.QSTN: 'What is the indicator (data series)?',
-    },
-    {
-        ff.FLD_NM: CITE,
-        ff.QSTN: 'How should we cite this API?',
-        ff.DEFAULT: 'World Bank ESG Dataset'
-    },
-    {
-        ff.FLD_NM: DESCR,
-        ff.QSTN: 'Do you want to provide more description?',
-        ff.OPT: True,
-    },
-    {
-        ff.FLD_NM: DOMAIN,
-        ff.QSTN: 'Enter a domain:',
-        ff.CHOICES: dom.get_valid_domains(),
-        ff.DEFAULT: dsrc.DOM_DEFAULT,
-    },
-    {
-        ff.FLD_NM: AUTH_KEY,
-        ff.QSTN: 'Enter your authorization key:',
-    },
-]
+WBANK_FORM = (usrc.URL_COMMON_FLDS
+              + [
+                    {
+                        ff.FLD_NM: CREATOR,
+                        ff.DEFAULT: WBANK,
+                    },
+                    {
+                        ff.FLD_NM: INDICATOR,
+                        ff.QSTN: 'What is the indicator (data series)?',
+                    },
+                    {
+                        ff.FLD_NM: COUNTRY,
+                        ff.QSTN: 'What is the country code?'
+                    },
+                    {
+                        ff.FLD_NM: CITE,
+                        ff.QSTN: 'How should we cite this API?',
+                        ff.DEFAULT: 'World Bank ESG Dataset'
+                    },
+                ])
 
 
 def get_form_flds() -> list:
