@@ -11,6 +11,7 @@ from datasource.data_source import NAME, CAT_CODE, STYPE, DOM_DEFAULT
 from datasource.data_source import DESCR, DOMAIN, AUTH_KEY
 
 API_KEY_FLD = 'api_key'
+URL = 'url'
 
 URL_COMMON_FLDS = [
     {

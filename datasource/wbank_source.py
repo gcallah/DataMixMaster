@@ -45,10 +45,10 @@ def wb_url_from_parts(country, indic):
 
 def gen_api_id():
     """
-    Just getting a nice unique ID starting with 'WB'.
+    Just getting a nice unique ID starting with WBANK.
     """
     suffix = random.randint(0, BIG_NUM) + BIG_NUM
-    return 'WB' + str(suffix)
+    return WBANK + str(suffix)
 
 
 class WBankSource(jsrc.JsonSource, usrc.UrlSource):
