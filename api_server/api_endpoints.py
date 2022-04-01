@@ -26,6 +26,7 @@ from common.log import log_info
 
 import datasource.domain as dom
 import datasource.stype as styp
+import datasource.primary_key as pk
 import datasource.api_adder as adder
 
 import data.cats as cats
@@ -108,6 +109,7 @@ ENDPOINTS = '/endpoints'
 APISEARCH = '/search'
 CATS = '/Categories'
 STYPES = '/STypes'
+KEY_TYPES = '/KeyTypes'
 DOMAINS = '/Domains'
 FETCH = '/fetch_data'
 HELLO = '/hello'
@@ -414,6 +416,19 @@ class STypeMap(Resource):
         Returns a map of stypes to their meaning.
         """
         return {"SType Map": styp.get_stype_map()}
+
+
+@api_types.route(f'{KEY_TYPES}/{MAP}')
+class KeyTypeMap(Resource):
+    """
+    This endpoint maps key types to their meaning in English.
+    We could add a `lang` param to get other languages.
+    """
+    def get(self):
+        """
+        Returns a map of key types to their meaning.
+        """
+        return {"KeyType Map": pk.get_key_type_map()}
 
 
 @api_types.route(f'{DOMAINS}/{LIST}')

@@ -12,8 +12,9 @@ class CsvSource(dsrc.DataSource):
                  key_type=pk.BY_COL_NM, **kwargs):
         """
         Initialize a CSV data source.
-        header_line_no is where the column headers appear.
+        `header_line_no` is where the column headers appear.
         Some data sources have them on line 2 or 3!
+        `key_type` is how we find the primary key.
         """
         super().__init__(name, cat_code, stype, **kwargs)
         self.format = dsrc.CSV

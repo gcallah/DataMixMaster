@@ -226,11 +226,8 @@ def test_user_supplied_column(call):
              }
         ]
         })
-
     call.return_value = api, resp
-
     dset = ds.from_api_call(NON_EXISTENT_API)
-
     assert set(dset.data.columns) == {"metal", COL1, COL2}
 
 

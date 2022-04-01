@@ -38,7 +38,7 @@ FAKE_SOURCE_ID_1 = -1
 FAKE_SOURCE_ID_2 = -2
 
 
-@patch("dataset.from_api_call")
+@patch("dataset.data_set.from_api_call")
 def test_failed_api_call(from_api_call):
     """
     Test that if our api call fails to produce a dataset,
@@ -52,7 +52,7 @@ def test_failed_api_call(from_api_call):
         ).exec()
 
 
-@patch("dataset.from_api_call")
+@patch("dataset.data_set.from_api_call")
 def test_origin_match_2_weekly_diff_dow(from_api_call):
     """
     Test joining two weekly datasets that occur on different days of
@@ -118,7 +118,7 @@ def test_origin_match_2_weekly_diff_dow(from_api_call):
     assert len(res_dset) > 0
 
 
-@patch("dataset.from_api_call")
+@patch("dataset.data_set.from_api_call")
 def test_origin_match_l2s_cumulative_weekly(from_api_call):
     """
     Test joining two datasets to weekly. The first data set is already weekly
@@ -186,7 +186,7 @@ def test_origin_match_l2s_cumulative_weekly(from_api_call):
     assert len(res_dset) > 0
 
 
-@patch("dataset.from_api_call")
+@patch("dataset.data_set.from_api_call")
 def test_origin_match_l2s(from_api_call):
     """
     Test joining two datasets to weekly. The first data set is already weekly
@@ -252,7 +252,7 @@ def test_origin_match_l2s(from_api_call):
     assert len(res_dset) > 0
 
 
-@patch("dataset.from_api_call")
+@patch("dataset.data_set.from_api_call")
 def test_origin_match_s2l(from_api_call):
     """
     Test joining two datasets to weekly. The first data set is already weekly
@@ -318,7 +318,7 @@ def test_origin_match_s2l(from_api_call):
     assert len(res_dset) > 0
 
 
-@patch("dataset.from_api_call")
+@patch("dataset.data_set.from_api_call")
 def test_default_column_specs_downsample(from_api_call):
     """
     Test that if the DataSet's frequency does not match the target frequency
@@ -373,7 +373,7 @@ def test_default_column_typing_all_str():
     assert dset == orig_dset
 
 
-@patch("dataset.from_api_call")
+@patch("dataset.data_set.from_api_call")
 def test_default_column_specs_upsample(from_api_call):
     """
     Test that if the DataSet's frequency does not match the target frequency
@@ -419,7 +419,7 @@ def test_default_column_specs_upsample(from_api_call):
     assert dset.data.equals(correct_df)
 
 
-@patch("dataset.from_api_call")
+@patch("dataset.data_set.from_api_call")
 def test_reorient(from_api_call):
     """
     Test that we remove the head and tail rows with NaN entries
@@ -477,7 +477,7 @@ def test_sort_asc():
     assert new_ds.is_sorted(order=ds.ASC)
 
 
-@patch("dataset.from_api_call")
+@patch("dataset.data_set.from_api_call")
 def test_remove_nan_rows(from_api_call):
     """
     Test that we remove the head and tail rows with NaN entries
@@ -529,7 +529,7 @@ def test_retitle_dataset():
     assert res_dset.get_name() == new_title
 
 
-@patch("dataset.from_api_call")
+@patch("dataset.data_set.from_api_call")
 def test_transform_from_yearly_to_monthly(from_api_call):
     """
     Test transforming a yearly dataset that spans two years into
@@ -584,7 +584,7 @@ def test_transform_from_yearly_to_monthly(from_api_call):
     assert dset.data.equals(correct_df)
 
 
-@patch("dataset.from_api_call")
+@patch("dataset.data_set.from_api_call")
 def test_col_formats(from_api_call):
     """
     Test that the AQL query can format the DataSet's columns.
@@ -684,7 +684,7 @@ def test_closed_left():
     assert '2020-07-01' in str(dset)
 
 
-@patch("dataset.from_api_call")
+@patch("dataset.data_set.from_api_call")
 def test_index_shift(from_api_call):
     """
     Test adjusting the index by a timedelta.
@@ -728,7 +728,7 @@ def test_index_shift(from_api_call):
     assert dset.data.equals(correct_df)
 
 
-@patch("dataset.from_api_call")
+@patch("dataset.data_set.from_api_call")
 def test_row_filter(from_api_call):
     """
     Test that we can filter rows for the condition where the column equals
@@ -771,7 +771,7 @@ def test_row_filter(from_api_call):
     assert dset.data.equals(correct_df)
 
 
-@patch("dataset.from_api_call")
+@patch("dataset.data_set.from_api_call")
 def test_select_columns(from_api_call):
     """
     Test that the AQL query can select columns to keep in the DataSet
@@ -817,7 +817,7 @@ def test_select_columns(from_api_call):
     assert dset.data.equals(correct_df)
 
 
-@patch("dataset.from_api_call")
+@patch("dataset.data_set.from_api_call")
 def test_filter_by_start_date(from_api_call):
     """
     Test that we can filter out rows earlier than the given start date.
@@ -858,7 +858,7 @@ def test_filter_by_start_date(from_api_call):
     assert dset.data.equals(correct_df)
 
 
-@patch("dataset.from_api_call")
+@patch("dataset.data_set.from_api_call")
 def test_downsample_origin(from_api_call):
     """
     Test adjusting the origin when downsampling.
@@ -926,7 +926,7 @@ def test_yaml_samples(client):
                           f"{traceback.print_exc()}")
 
 
-@patch("dataset.from_api_call")
+@patch("dataset.data_set.from_api_call")
 def test_aqi_source_id(mock_api_call):
     """
     An empty AQL program should, when executed, return a DataSet without
@@ -937,7 +937,7 @@ def test_aqi_source_id(mock_api_call):
     mock_api_call.assert_called_once_with(0)
 
 
-@patch("dataset.from_api_call")
+@patch("dataset.data_set.from_api_call")
 def test_call_one(mock_api_call):
     """
     Execute program that merely calls one API with no transformation.
@@ -972,7 +972,7 @@ def test_call_one(mock_api_call):
     assert dset == correct_ds
 
 
-@patch("dataset.from_api_call")
+@patch("dataset.data_set.from_api_call")
 def test_join_two(mock_api_call):
     """
     Test that AQL program can join two DataSets w/ no transformation.
@@ -1045,7 +1045,7 @@ def test_join_two(mock_api_call):
     assert dset == correct_ds
 
 
-@patch("dataset.from_api_call")
+@patch("dataset.data_set.from_api_call")
 def test_row_join(from_api_call):
     """
     Test that we can perform a row join.

@@ -12,8 +12,27 @@ KEY_TYPE = 'key_type'
 DISCOVER = 1
 BY_COL_NM = 2
 MULTI_COL_DATETIME = 3
-NO_OP = 4
+NO_OP = 4  # wtf is this?
 DEF_KEY_TYPE = DISCOVER
+
+KEY_TYPES = [DISCOVER, BY_COL_NM, MULTI_COL_DATETIME, NO_OP]
+
+
+def is_valid_key_type(key_type):
+    return key_type in KEY_TYPES
+
+
+KEY_TYPE_MAP = {
+    DISCOVER: 'Use AI to discover the key.',
+    BY_COL_NM: 'Get the primary key by column name.',
+    MULTI_COL_DATETIME: 'The key stretches across several date columns.',
+    NO_OP: 'Who knows what this means?',
+}
+
+
+def get_key_type_map():
+    return KEY_TYPE_MAP
+
 
 #  a dict mapping (dtype, stype) to the standard API primary key name
 #   for that dtype and stype

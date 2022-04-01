@@ -9,7 +9,6 @@ import sys
 from typing import List
 
 import common.log as lg
-import dataset as dataset
 import dataset.data_set as ds
 import aql
 import aql.new_ds_from_old as newds
@@ -213,7 +212,7 @@ class AQLSourceID(AQLField):
         lg.log_debug(
             f"Exec'ing AQLSourceID: for api_id={self.value}."
         )
-        dset = dataset.from_api_call(self.value)
+        dset = ds.from_api_call(self.value)
         if not dset:
             # If we could not construct a DataSet from an API call,
             # we immediately stop exec'ing our AQL program.
