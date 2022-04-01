@@ -8,6 +8,8 @@ QSTN = 'question'
 OPT = 'optional'
 CHOICES = 'choices'
 DEFAULT = 'default'
+TYPECAST = 'typecast'
+INT = 'int'
 
 
 def form(fld_descrips):
@@ -26,6 +28,9 @@ def form(fld_descrips):
         # no question means don't ask:
         if QSTN in fld:
             fld_vals[fld[FLD_NM]] = input(f'{dflt}{opt}{fld[QSTN]} ')
+            if TYPECAST in fld:
+                if fld[TYPECAST] == INT:
+                    fld_vals[fld[FLD_NM]] = int(fld_vals[fld[FLD_NM]])
         else:
             fld_vals[fld[FLD_NM]] = ''
         # See if we should fill in default val:

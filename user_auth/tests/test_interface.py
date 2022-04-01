@@ -1,5 +1,8 @@
 from http.client import OK, UNAUTHORIZED
-from unittest.mock import patch
+
+import pytest
+
+from api_server.api_endpoints import app
 
 from user_auth import (
     PASSWORD, EMAIL, FIRST_NAME, LAST_NAME, AUTH_KEY, ORG,
@@ -9,6 +12,14 @@ from user_auth.signup import signup
 from user_auth.login import login
 from user_auth.tests.helpers import gen_email
 from user_auth.password import create_pw_reset_token
+
+
+@pytest.fixture
+def client():
+    """
+    This fixture allows us to call our app's endpoints as a client.
+    """
+    return app.test_client()
 
 
 def test_signup(client, tables):

@@ -1,24 +1,24 @@
 """
-This is our class that describes World Bank's data sources.
+This is our class that describes NCEI's data sources.
 """
 import random
 
 import common.form_filler as ff
+import datasource.primary_key as pk
 import datasource.data_source as dsrc
-import datasource.json_source as jsrc
+import datasource.csv_source as csvsrc
 import datasource.url_source as usrc
 from datasource.data_source import NAME, CAT_CODE, STYPE, CREATOR
 from datasource.data_source import CITE, DESCR, DOMAIN
 
 BIG_NUM = 1000000
 
-# A bunch o' constants for WBANK:
+# A bunch o' constants for the National Center for Environmental Information:
 NCEI = 'NCEI'
-HDR_LINE_NO = 'header_line_no'
 
 CITE_DEFAULT = 'National Centers for Environmental Information'
 
-KEY_TYPE = 2  # must find out wtf this means!
+KEY_TYPE = pk.BY_COL_NM
 PK_NM = 'pk_nm'
 PK_FMT = 'pk_fmt'
 
@@ -34,7 +34,7 @@ def gen_api_id():
     return NCEI + str(suffix)
 
 
-class NceiSource(jsrc.CsvSource, usrc.UrlSource):
+class NceiSource(csvsrc.CsvSource, usrc.UrlSource):
     """
     Used for data from the National Center for Env. Info.
     """
@@ -52,6 +52,8 @@ class NceiSource(jsrc.CsvSource, usrc.UrlSource):
             self.API_ID = api_id
         self.key_type = KEY_TYPE  # must explain!
         self.APIsubset = {'KouKou': 1, 'SFA': 1, 'Africa': 0}
+        self.pk_nm = pk_nm
+        self.pk_fmt = pk_fmt
 
 
 NCEI_FORM = (usrc.URL_COMMON_FLDS
@@ -61,18 +63,24 @@ NCEI_FORM = (usrc.URL_COMMON_FLDS
                        ff.DEFAULT: NCEI,
                    },
                    {
+                       ff.FLD_NM: usrc.URL,
+                       ff.QSTN: 'What is the URL of the data?'
+                   },
+                   {
                        ff.FLD_NM: CITE,
                        ff.QSTN: 'How should we cite this API?',
                        ff.DEFAULT: CITE_DEFAULT,
                    },
                    {
-                       ff.FLD_NM: HDR_LINE_NO,
+                       ff.FLD_NM: dsrc.HDR_LINE_NO,
                        ff.QSTN: 'On what line are the column names found?',
-                       ff.DEFAULT: '1',
+                       ff.TYPECAST: ff.INT,
+                       ff.DEFAULT: 1,
                    },
                    {
                        ff.FLD_NM: PK_NM,
                        ff.QSTN: 'What is the name of the primary key?',
+                       ff.CHOICES: pk.get_key_type_map(),
                    },
                    {
                        ff.FLD_NM: PK_FMT,
@@ -93,7 +101,7 @@ def from_dict(flds):
                       domain=flds[DOMAIN],
                       cite=flds[CITE],
                       descr=flds[DESCR],
-                      header_line_no=flds[HDR_LINE_NO],
+                      header_line_no=flds[dsrc.HDR_LINE_NO],
                       pk_nm=flds[PK_NM],
                       pk_fmt=flds[PK_FMT],
                       creator=flds[CREATOR])

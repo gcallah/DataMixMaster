@@ -6,7 +6,7 @@ import pytest
 from http.client import OK
 
 from data.json_db.api_db import get_apis
-from api_server.tests.decorators import force_external_calls
+from api_server.tests.decorators import force_external_calls, client
 
 NUM_API_TEST_CALLS = "NUM_TEST_CALLS"
 DEF_NUM_API_TEST_CALLS = "4"

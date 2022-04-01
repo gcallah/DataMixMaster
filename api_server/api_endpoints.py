@@ -119,6 +119,8 @@ CUSTOMER_PORTAL = f'/customer_portal_session/{CREATE}'
 DASHBOARD = '/dashboard'
 CREATE_API = f'/{CREATE}'
 API_FORM = f'/{FORMS}'
+FMT = 'fmt'
+FMT_DESCR = '"json", "csv" or "html" (defaults to "json")'
 
 # Endpoint categories
 PAYMENT = 'payment'
@@ -538,11 +540,16 @@ class APIData(Resource):
     """
     Fetch data from an API with no processing.
     """
+    @api.doc(params={
+        FMT: FMT_DESCR,
+    })
     def get(self, api_id):
         """
         Fetches data from api_id with no processing.
         """
-        return {"API": dsapi.get_api_data(api_id)}
+        args = acmn.get_args(request)
+        fmt = args.get(FMT, 'json')  # can't import from converters!
+        return {"API": dsapi.get_api_data(api_id, fmt)}
 
 
 SEARCH_FOR = 'search_for'
@@ -573,7 +580,7 @@ class FetchData(Resource):
     Fetch and format the data for one or more API keys.
     """
     @api.doc(params={prms.API_IDS: 'Comma separated list of API IDs',
-                     'fmt': '"json", "csv" or "html" (defaults to "json")',
+                     FMT: FMT_DESCR,
                      'page': 'whether we return full html page or just '
                              'table (applies only where fmt=html)',
                      'spec_file_nm': 'the name of the join spec yaml file',

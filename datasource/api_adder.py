@@ -6,6 +6,7 @@ This module supports adders outside this package adding APIs.
 import common.form_filler as ff
 import datasource.data_source as dsrc
 import datasource.fred_source as fsrc
+import datasource.ncei_source as nsrc
 import datasource.wbank_source as wsrc
 
 
@@ -13,11 +14,13 @@ NO_PERMISSION = dsrc.NO_PERMISSION
 
 WBANK = wsrc.WBANK
 FRED = fsrc.FRED
+NCEI = nsrc.NCEI
 
-VALID_SOURCES = [FRED, WBANK]
+VALID_SOURCES = [FRED, NCEI, WBANK]
 
 SOURCE_MAP = {
     FRED: 'St. Louis Fed',
+    NCEI: 'National Center for Environmental Information',
     WBANK: 'The World Bank',
 }
 
@@ -29,6 +32,10 @@ SOURCE_FUNCS = {
     FRED: {
         FORM_FLDS: fsrc.get_form_flds,
         FROM_DICT: fsrc.from_dict,
+    },
+    NCEI: {
+        FORM_FLDS: nsrc.get_form_flds,
+        FROM_DICT: nsrc.from_dict,
     },
     WBANK: {
         FORM_FLDS: wsrc.get_form_flds,

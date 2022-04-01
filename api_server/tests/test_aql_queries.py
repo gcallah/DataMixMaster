@@ -9,7 +9,7 @@ from http.client import OK
 from pathlib import Path
 
 import api_server.api_endpoints as endp
-from api_server.tests.decorators import force_external_calls
+from api_server.tests.decorators import force_external_calls, client
 
 AQL_DIR = os.getenv('AQL_DIR', default='../queries')
 
