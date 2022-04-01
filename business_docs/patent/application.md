@@ -56,6 +56,7 @@ If the response is in CSV, then DSDL will describe such things as what line in t
 
 Similarly, if the response is in HTML, XML, or some other format, DSDL describes how to read that format as a table.
 
+
 #### Column information.
 
 Once the data set is understood as a table, DSDL describes how to understand the data set's columns. It describes, which columns to keep, which to drop, how to rename the columns, and metadata about the columns. This information will be used by AQL to produce the result data set.
@@ -63,12 +64,14 @@ Once the data set is understood as a table, DSDL describes how to understand the
 
 #### Primary Key descriptoin.
 
-TODO - describe means of describing & locating the primary key
+DSDL also may describe which (if any) columns serve as the data set's index (primary key). It may be explicit and describe which column(s) should serve as the primary key. Or it may tell the program reading DSDL that it should make a guess as to which column would be a good fit. Criteria for a "good fit" would likely depend on the kind of data set - whether a time series, geographic data, etc.
 
 
 #### Other Fields
 
-TODO - Add description of NAME, DESCR, DTYPE, STYPE, and other optional fields that describe or classify the data source.
+Other fields may be included in DSDL to describe a data set. A data set may be given a name and a description. It may be given a data type - such as "time series" or "geographic data." And it may be given a subtype, which elaborates on the data type. Examples of subtypes for "time series" data include "monthly data", "yearly data", "quarterly data" and so on.
+
+Other metadata may be included in DSDL for display for the user. Such information might include attribution and citation text, links to the data, descriptions of columns, and more.
 
 
 ### The Result
