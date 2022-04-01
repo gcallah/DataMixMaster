@@ -25,7 +25,6 @@ import aql.obj as obj
 
 from aql.obj import AQLSourceID, AQLProg
 from aql.parse import parse_aql, ID
-from aql.tests.decorators import force_external_calls
 
 AQL_DIR = os.getenv("AQL_DIR", default="aql")
 TEST_DATA_DIR = pathlib.Path(os.getenv('TEST_DATA_DIR', '../test_data'))
@@ -904,26 +903,6 @@ def test_downsample_origin(from_api_call):
                               index=correct_index,
                               columns=correct_col_nms)
     assert dset.data.equals(correct_df)
-
-
-@pytest.mark.skip(
-    "Skip until we create prod-like test DB and use it here."
-)
-@force_external_calls
-def test_yaml_samples(client):
-    """
-    Parse and execute yaml sample files. Warn about any that fail.
-    """
-    dir_path = pathlib.Path(AQL_DIR) / SAMPLES_DIR
-    for file in dir_path.glob('*.yaml'):
-        aql_prog = parse_aql(file.read_text())
-        # TODO: warn if external call fails, fail when our internal logic
-        # raises an exception
-        try:
-            aql_prog.exec()
-        except:  # noqa
-            warnings.warn(f"AQL query {file.name} failed to execute: "
-                          f"{traceback.print_exc()}")
 
 
 @patch("dataset.data_set.from_api_call")
