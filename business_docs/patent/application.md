@@ -19,7 +19,6 @@ This invention can be conceptualized as the joining of two concepts:
 
 The first we call API Query Language (AQL). The second we call Data Source Description Language (DSDL). AQL is a programming language based on YAML syntax that operates on data sets defined by DSDL.
 
-- TODO: Check order of Post-Join instructions - not sure they're right.
 ![KouKou Data Aggregator Architecture](images/aql_flow.png)
 
 
@@ -49,22 +48,30 @@ Once a data set is recieved from a data source, it is then necessary to describe
 
 #### Parsing information.
 
-TODO - describe the fields for processing a response and placing it in a common format.
+Given a response from a data source, DSDL then offers a description on how to understand that response as a table.Thus it is important for DSDL to lable what format the response is structured in - be it JSON, HTML, CSV, etc.
+
+If the response is in JSON, then DSDL will describe how the JSON structure's objects, lists, keys, and values are to be understood as columns, rows, and column names.
+
+If the response is in CSV, then DSDL will describe such things as what line in the CSV file to begin reading, which field separator to use (comma, tab, etc.).
+
+Similarly, if the response is in HTML, XML, or some other format, DSDL describes how to read that format as a table.
 
 
 #### Column information.
 
-TODO - describe fields for dropping columns, renaming them, giving them domain types.
+Once the data set is understood as a table, DSDL describes how to understand the data set's columns. It describes, which columns to keep, which to drop, how to rename the columns, and metadata about the columns. This information will be used by AQL to produce the result data set.
 
 
 #### Primary Key descriptoin.
 
-TODO - describe means of describing & locating the primary key
+DSDL also may describe which (if any) columns serve as the data set's index (primary key). It may be explicit and describe which column(s) should serve as the primary key. Or it may tell the program reading DSDL that it should make a guess as to which column would be a good fit. Criteria for a "good fit" would likely depend on the kind of data set - whether a time series, geographic data, etc.
 
 
 #### Other Fields
 
-TODO - Add description of NAME, DESCR, DTYPE, STYPE, and other optional fields that describe or classify the data source.
+Other fields may be included in DSDL to describe a data set. A data set may be given a name and a description. It may be given a data type - such as "time series" or "geographic data." And it may be given a subtype, which elaborates on the data type. Examples of subtypes for "time series" data include "monthly data", "yearly data", "quarterly data" and so on.
+
+Other metadata may be included in DSDL for display for the user. Such information might include attribution and citation text, links to the data, descriptions of columns, and more.
 
 
 ### The Result
@@ -192,8 +199,6 @@ We wish to move the index values forward 2 days so they fall on Fridays.
 
 That is what an index shift is supposed to accomplish.
 
--- TODO: Give example of AQL Index Shift in YAML
-
 
 #### Row Specifictions
 
@@ -209,9 +214,6 @@ See the diagram below.
 ![Columns Specification](images/columns_specification.png)
 
 
-TODO - add sections describing each column transformation instruction
-
-
 ### Join Queries
 
 
@@ -224,8 +226,8 @@ Row joins are executed first. Column Joins are executed after the row joins.
 
 When joining rows, we stack one Data Set's rows on top of another's.
 
-
 TODO - add detail
+
 
 #### Column Joins
 
