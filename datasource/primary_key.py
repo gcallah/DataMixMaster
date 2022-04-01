@@ -7,6 +7,14 @@ import pandas as pd
 import dataset.constants as dsc
 import dataset.time_fmts as tfmt
 
+# key types:
+KEY_TYPE = 'key_type'
+DISCOVER = 1
+BY_COL_NM = 2
+MULTI_COL_DATETIME = 3
+NO_OP = 4
+DEF_KEY_TYPE = DISCOVER
+
 #  a dict mapping (dtype, stype) to the standard API primary key name
 #   for that dtype and stype
 _TYPE_TO_PRIMARY_KEY = {
