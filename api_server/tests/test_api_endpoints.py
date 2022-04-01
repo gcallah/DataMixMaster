@@ -18,7 +18,6 @@ from api_server.client import (
     TYPE, MENU, TITLE, DEF, CHOICES, URL, METHOD, TEXT,
     DEF_CHOICE, MAIN_MENU
 )
-from api_server.tests.decorators import client
 
 NON_EXISTENT_API = -1
 
