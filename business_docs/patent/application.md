@@ -19,7 +19,6 @@ This invention can be conceptualized as the joining of two concepts:
 
 The first we call API Query Language (AQL). The second we call Data Source Description Language (DSDL). AQL is a programming language based on YAML syntax that operates on data sets defined by DSDL.
 
-- TODO: Check order of Post-Join instructions - not sure they're right.
 ![KouKou Data Aggregator Architecture](images/aql_flow.png)
 
 
@@ -49,12 +48,17 @@ Once a data set is recieved from a data source, it is then necessary to describe
 
 #### Parsing information.
 
-TODO - describe the fields for processing a response and placing it in a common format.
+Given a response from a data source, DSDL then offers a description on how to understand that response as a table.Thus it is important for DSDL to lable what format the response is structured in - be it JSON, HTML, CSV, etc.
 
+If the response is in JSON, then DSDL will describe how the JSON structure's objects, lists, keys, and values are to be understood as columns, rows, and column names.
+
+If the response is in CSV, then DSDL will describe such things as what line in the CSV file to begin reading, which field separator to use (comma, tab, etc.).
+
+Similarly, if the response is in HTML, XML, or some other format, DSDL describes how to read that format as a table.
 
 #### Column information.
 
-TODO - describe fields for dropping columns, renaming them, giving them domain types.
+Once the data set is understood as a table, DSDL describes how to understand the data set's columns. It describes, which columns to keep, which to drop, how to rename the columns, and metadata about the columns. This information will be used by AQL to produce the result data set.
 
 
 #### Primary Key descriptoin.
