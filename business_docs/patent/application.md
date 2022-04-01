@@ -199,8 +199,6 @@ We wish to move the index values forward 2 days so they fall on Fridays.
 
 That is what an index shift is supposed to accomplish.
 
--- TODO: Give example of AQL Index Shift in YAML
-
 
 #### Row Specifictions
 
@@ -216,9 +214,6 @@ See the diagram below.
 ![Columns Specification](images/columns_specification.png)
 
 
-TODO - add sections describing each column transformation instruction
-
-
 ### Join Queries
 
 
@@ -231,8 +226,8 @@ Row joins are executed first. Column Joins are executed after the row joins.
 
 When joining rows, we stack one Data Set's rows on top of another's.
 
-
 TODO - add detail
+
 
 #### Column Joins
 
