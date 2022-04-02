@@ -281,5 +281,3 @@ where "null" means "no value". AQL may also specify an alternate column to join 
 ### Post Join
 
 After the "Join Queries" step is finished, we have a single data set. This section provides operations to modify the result data set: some of the things we can do are: retitling the data set, filtering the data set's rows, reorient the data set, and sort the data set.
-
-TODO - add detail
