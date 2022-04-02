@@ -81,5 +81,4 @@ def pk_by_col_nm(col_nm: str, df: pd.DataFrame):
     """
     Set col with col_nm as the DataFrame's index.
     """
-    print(f'{col_nm=}')
     return df.set_index(col_nm)

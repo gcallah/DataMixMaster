@@ -11,9 +11,10 @@ import datasource.url_source as usrc
 from datasource.data_source import NAME, CAT_CODE, STYPE, CREATOR
 from datasource.data_source import CITE, DESCR, DOMAIN
 
-BIG_NUM = 1000000
-
 # A bunch o' constants for the National Center for Environmental Information:
+# This one is for generating unique API IDs:
+BIG_NUM = 100000000
+
 NCEI = 'NCEI'
 
 CITE_DEFAULT = 'National Centers for Environmental Information'
@@ -21,9 +22,11 @@ CITE_DEFAULT = 'National Centers for Environmental Information'
 KEY_TYPE = pk.BY_COL_NM
 PK_NM = 'pk_nm'
 PK_FMT = 'pk_fmt'
-
-NCEI_CONST_COLS = {
-}
+VALUE_COL = 'Value'
+RENAME = 'rename'
+RENAME_QSTN = f'If this data contains a col named {VALUE_COL}, '
+RENAME_QSTN += 'what should we rename it? (leave blank if no '
+RENAME_QSTN += f'col named {VALUE_COL}!)'
 
 
 def gen_api_id():
@@ -63,6 +66,11 @@ NCEI_FORM = (usrc.URL_COMMON_FLDS
                        ff.DEFAULT: NCEI,
                    },
                    {
+                       ff.FLD_NM: RENAME,
+                       ff.QSTN: RENAME_QSTN,
+                       ff.OPT: True,
+                   },
+                   {
                        ff.FLD_NM: usrc.URL,
                        ff.QSTN: 'What is the URL of the data?'
                    },
@@ -75,7 +83,7 @@ NCEI_FORM = (usrc.URL_COMMON_FLDS
                        ff.FLD_NM: dsrc.HDR_LINE_NO,
                        ff.QSTN: 'On what line are the column names found?',
                        ff.TYPECAST: ff.INT,
-                       ff.DEFAULT: 1,
+                       ff.DEFAULT: 0,
                    },
                    {
                        ff.FLD_NM: PK_NM,
@@ -94,10 +102,18 @@ def get_form_flds() -> list:
 
 
 def from_dict(flds):
+    cols = {}
+    if flds[RENAME]:
+        cols = {
+            VALUE_COL: {
+                RENAME: flds[RENAME],
+            }
+        }
     return NceiSource(flds[NAME],
                       flds[CAT_CODE],
                       flds[STYPE],
                       flds[usrc.URL],
+                      cols=cols,
                       domain=flds[DOMAIN],
                       cite=flds[CITE],
                       descr=flds[DESCR],
