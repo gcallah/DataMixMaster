@@ -76,8 +76,7 @@ Other metadata may be included in DSDL for display for the user. Such informatio
 
 ### The Result
 
-TODO - Describe characteristics of the result data set. This will be helpful when describing how AQL works on data sets. For instance, data sets often (but perhaps not always) have an index - which is used to join them.
-
+The result will be a data structure that we can interact with like a table. As a table, it has rows and columns. Columns have names. There is usually a primary key. This primary key usually serves an imporant function: it is the default column for data sets to join on. For instance, for two time series data sets, it is usual to join them on their dates. (See later in this document for more information on what "joining" means.)
 
 ## AQL
 
