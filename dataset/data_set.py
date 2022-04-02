@@ -1620,9 +1620,11 @@ def make_test_dset(
         date*time* indexes, but when that comes, date*times* should
         probably be supported here too.)
     """
+    df = pd.DataFrame(data, columns=col_nms)
     return DataSet(
         name=TEST_DSET_NM,
-        descr=TEST_DSET_DESCR
+        descr=TEST_DSET_DESCR,
+        df=df,
     )
 
 
