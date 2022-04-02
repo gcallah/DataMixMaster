@@ -1661,14 +1661,14 @@ def from_csv_file(file_path: typing.Union[str, pathlib.Path]) -> DataSet:
     )
 
 
-def _infer_stype(df):
+def _infer_stype(df) -> styp.SType:
     stype_str = pd.infer_freq(df.index)
     # If the inferred frequency is '1X' where X is the frequency unit,
     # pandas omits the '1' and returns just 'X'. We add the '1' back
     # in this case.
     if not stype_str[0].isdigit():
         stype_str = '1' + stype_str
-    return stype_str
+    return styp.SType(stype_str)
 
 
 def join_rows(dss: List[DataSet], tags: List[str]) -> List[DataSet]:
