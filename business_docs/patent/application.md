@@ -76,8 +76,7 @@ Other metadata may be included in DSDL for display for the user. Such informatio
 
 ### The Result
 
-TODO - Describe characteristics of the result data set. This will be helpful when describing how AQL works on data sets. For instance, data sets often (but perhaps not always) have an index - which is used to join them.
-
+The result will be a data structure that we can interact with like a table. As a table, it has rows and columns. Columns have names. There is usually a primary key. This primary key usually serves an imporant function: it is the default column for data sets to join on. For instance, for two time series data sets, it is usual to join them on their dates. (See later in this document for more information on what "joining" means.)
 
 ## AQL
 
@@ -224,20 +223,61 @@ Row joins are executed first. Column Joins are executed after the row joins.
 
 #### Row Joins
 
-When joining rows, we stack one Data Set's rows on top of another's.
+When joining rows, we stack one Data Set's rows on top of another's. AQL describes which datasets should have rows joined with others.
 
-TODO - add detail
+| Date (Index Column) | Column A |
+| ------------------- | ----------- |
+| 2022-01-01 | 1 |
+| 2022-01-02 | 2 |
+| 2022-01-03 | 3 |
+
+| Date (Index Column) | Column A |
+| ------------------- | ----------- |
+| 2022-01-04 | 4 |
+| 2022-01-05 | 5 |
+| 2022-01-06 | 6 |
+
+Row-joining these two datasets will result in the following dataset:
+
+| Date (Index Column) | Column A |
+| ------------------- | ----------- |
+| 2022-01-01 | 1 |
+| 2022-01-02 | 2 |
+| 2022-01-03 | 3 |
+| 2022-01-04 | 4 |
+| 2022-01-05 | 5 |
+| 2022-01-06 | 6 |
 
 
 #### Column Joins
 
-When joining columns, we take the columns from multiple datasets and put them into a single result Data Set.
+When joining columns, we take the columns from multiple datasets and put them into a single result Data Set. The rows of these columns align by matching them up on the value of the primary key column. So if we have these two data sets:
 
-TODO - add detail
+| Date (Index Column) | Column A |
+| ------------------- | ----------- |
+| 2022-01-01 | 1 |
+| 2022-01-02 | 2 |
+| 2022-01-03 | 3 |
+
+
+| Date (Index Column) | Column B |
+| ------------------- | ----------- |
+| 2022-01-02 | a |
+| 2022-01-03 | b |
+| 2022-01-04 | c |
+
+The result of joining these two will be
+
+| Date (Index Column) | Column A | Column B |
+| ------------------- | ----------- | --------- |
+| 2022-01-01 | 1 | null |
+| 2022-01-02 | 2 | a |
+| 2022-01-03 | 3 | b |
+| 2022-01-04 | null | c |
+
+where "null" means "no value". AQL may also specify an alternate column to join on.
 
 
 ### Post Join
 
 After the "Join Queries" step is finished, we have a single data set. This section provides operations to modify the result data set: some of the things we can do are: retitling the data set, filtering the data set's rows, reorient the data set, and sort the data set.
-
-TODO - add detail
