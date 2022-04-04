@@ -515,12 +515,15 @@ def test_remove_nan_rows(from_api_call):
     correct_df = df.copy()[2:-2]
     assert dset.data.equals(correct_df)
 
-
 def test_retitle_dataset():
     """
     Test AQLTitle.
     """
-    dset = ds.get_test_dset(ds.TEST_DS1)
+    dset = ds.make_test_dset(
+        col_nms=['a'],
+        data=[[1], [2]],
+        dates=['2020-01-01', '2020-01-02'],
+    )
     new_title = 'new title'
     aql_obj = obj.AQLTitle(name='rename', value=new_title)
     assert dset.get_name() != new_title
