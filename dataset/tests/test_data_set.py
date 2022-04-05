@@ -587,9 +587,10 @@ def test_make_test_dset():
     """
     Test that we can properly make a test dset.
     """
+    col_nms = ['a']
     data = [[1], [2]]
     dset = ds.make_test_dset(
-        col_nms=['a'],
+        col_nms=col_nms,
         data=[[1], [2]],
         dates=['2022-01', '2022-02'],
         stype=styp.MONTHLY,
@@ -597,3 +598,4 @@ def test_make_test_dset():
     assert isinstance(dset, ds.DataSet)
     assert len(dset) == len(data)
     assert dset.stype == styp.SType(styp.MONTHLY)
+    assert len(dset.cols) == len(col_nms)

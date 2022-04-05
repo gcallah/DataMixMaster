@@ -1622,11 +1622,15 @@ def make_test_dset(
     stype:
         A
     """
-    df = pd.DataFrame(data, columns=col_nms)
     return DataSet(
         name=TEST_DSET_NM,
         descr=TEST_DSET_DESCR,
-        df=df,
+        df=pd.DataFrame(
+            data,
+            columns=col_nms,
+            index=pd.DatetimeIndex(dates),
+        ),
+        cols=[Col(name=col_nm) for col_nm in col_nms],
         dtype=dsc.TIME_SERIES,
         stype=stype,
     )

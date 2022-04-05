@@ -542,23 +542,12 @@ def test_transform_from_yearly_to_monthly(from_api_call):
     # TODO: Start-Of-Month frequencies (e.g. '1YS') cause errors with
         upsampling. Need to fix.
     """
-    index = pd.date_range(
-        start='1/1/2020', periods=2, freq='1Y'
+    dset = ds.make_test_dset(
+        col_nms=['val'],
+        data=[[1], [2]],
+        dates=['2020-01-01', '2021-01-01'],
+        stype=styp.ANNUALLY,
     )
-    data = [1, 2]
-    col_nms = ['val']
-    cols = [
-        Col(name='val', type_=col.UNKNOWN)
-    ]
-    df = pd.DataFrame(data=data,
-                      index=index,
-                      columns=col_nms)
-    dset = ds.DataSet(name='test',
-                      descr='test transform from yearly to monthly',
-                      dtype=dsc.TIME_SERIES,
-                      stype=styp.ANNUALLY,
-                      cols=cols,
-                      df=df)
     from_api_call.return_value = dset
     yaml_text = """
     before-queries:
