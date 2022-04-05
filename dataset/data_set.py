@@ -1600,13 +1600,13 @@ def make_test_dset(
     col_nms: List[str],
     data: List[List[str]],
     dates: List[str],
+    stype: typing.Union[str, styp.SType],
 ) -> DataSet:
     """
-    ** IN PROGRESS - NOT READY FOR USE **
+    This function creates a time series DataSet for a test to use.
 
-    This function creates a DataSet for a test to use. For the purpose of
-    keeping tests simple, readable, and to-the-point this function's
-    signature should be kept as simple as possible.
+    For the purpose of keeping tests simple, readable, and to-the-point
+    this function's signature should be kept as simple as possible.
 
     Parameters
     ----------
@@ -1619,12 +1619,20 @@ def make_test_dset(
         A list of iso-formatted dates (Development hasn't hitherto added
         date*time* indexes, but when that comes, date*times* should
         probably be supported here too.)
+    stype:
+        A
     """
-    df = pd.DataFrame(data, columns=col_nms)
     return DataSet(
         name=TEST_DSET_NM,
         descr=TEST_DSET_DESCR,
-        df=df,
+        df=pd.DataFrame(
+            data,
+            columns=col_nms,
+            index=pd.DatetimeIndex(dates),
+        ),
+        cols=[Col(name=col_nm) for col_nm in col_nms],
+        dtype=dsc.TIME_SERIES,
+        stype=stype,
     )
 
 
