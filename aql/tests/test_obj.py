@@ -523,6 +523,7 @@ def test_retitle_dataset():
         col_nms=['a'],
         data=[[1], [2]],
         dates=['2020-01-01', '2020-01-02'],
+        stype=styp.DAILY,
     )
     new_title = 'new title'
     aql_obj = obj.AQLTitle(name='rename', value=new_title)
