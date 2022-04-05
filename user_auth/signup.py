@@ -1,4 +1,6 @@
 from exceptions.exceptions import UserAlreadyExists
+# import data.users as usr
+
 from user_auth.login import login
 from user_auth.models import User
 from user_auth.password import hash_pw
@@ -53,6 +55,8 @@ def _create_user(email: str,
     Creates a user with a hashed password.
     """
     salt = utils.gen_salt()
+    # here we will ALSO create the Mongo user record.
+    # usr.create_user(email, pw)
     User(
         email=email.lower(),
         first_name=fname,

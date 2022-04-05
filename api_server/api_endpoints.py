@@ -26,6 +26,7 @@ from common.log import log_info
 
 import datasource.domain as dom
 import datasource.stype as styp
+import datasource.primary_key as pk
 import datasource.api_adder as adder
 
 import data.cats as cats
@@ -104,10 +105,10 @@ LOGIN = '/login'
 PW_RESET_TOK = '/pw_reset_token'
 RESET_PW = '/reset_pw'
 VALID_KEY = '/valid_key'
-ENDPOINTS = '/endpoints'
 APISEARCH = '/search'
 CATS = '/Categories'
 STYPES = '/STypes'
+KEY_TYPES = '/KeyTypes'
 DOMAINS = '/Domains'
 FETCH = '/fetch_data'
 HELLO = '/hello'
@@ -117,6 +118,8 @@ CUSTOMER_PORTAL = f'/customer_portal_session/{CREATE}'
 DASHBOARD = '/dashboard'
 CREATE_API = f'/{CREATE}'
 API_FORM = f'/{FORMS}'
+FMT = 'fmt'
+FMT_DESCR = '"json", "csv" or "html" (defaults to "json")'
 
 # Endpoint categories
 PAYMENT = 'payment'
@@ -124,19 +127,40 @@ API_TYPES = 'api_types'
 ACCOUNT = 'account'
 ADD_API = 'add_api'
 APIS = 'APIs'
+ENDPOINTS = 'endpoints'
 
-# Now the full paths to the endpoints:
+# Now the namespace (NS) to the endpoints:
 SIGNUP_W_NS = f'/{ACCOUNT}{SIGNUP}'
 LOGIN_W_NS = f'/{ACCOUNT}{LOGIN}'
+PW_RESET_TOK_W_NS = f'/{ACCOUNT}{PW_RESET_TOK}'
+RESET_PW_W_NS = f'/{ACCOUNT}{RESET_PW}'
+VALID_KEY_W_NS = f'/{ACCOUNT}{VALID_KEY}'
 FETCH_W_NS = f'/{APIS}{FETCH}'
 CATS_W_NS = f'/{API_TYPES}{CATS}'
+STYPES_W_NS = f'/{API_TYPES}{STYPES}'
 CREATE_API_W_NS = f'/{ADD_API}{CREATE_API}'
 API_FORM_W_NS = f'/{ADD_API}{API_FORM}'
+
+# For the frontend:
+ENDPOINTS_MAP = {
+  'Navbar': '/menubar',
+  'QueryForm': '/query/form',
+  'APIs': f'/{APIS}',
+  'AddAPI/forms': API_FORM_W_NS,
+  'Search': APISEARCH,
+  'Categories': CATS_W_NS,
+  'Login': LOGIN_W_NS,
+  'Signup': SIGNUP_W_NS,
+  'AuthKey': VALID_KEY_W_NS,
+  'ResetTok': PW_RESET_TOK_W_NS,
+  'ResetPW': RESET_PW_W_NS,
+  'STypes': f'{STYPES_W_NS}/{MAP}',
+}
 
 # The following is for our tests... don't put an endpoint
 # in here if you don't mean to test it:
 VALID_ENDPOINTS = [SIGNUP_W_NS, LOGIN_W_NS, FETCH_W_NS, HELLO,
-                   CATS_W_NS, ENDPOINTS]
+                   CATS_W_NS, f'{STYPES_W_NS}/{LIST}']
 
 
 payment = Namespace(PAYMENT, 'Payments')
@@ -151,6 +175,8 @@ add_api = Namespace(ADD_API, 'Adding APIs')
 api.add_namespace(add_api)
 api_data = Namespace(APIS, 'Getting data from APIs')
 api.add_namespace(api_data)
+endpoints = Namespace(ENDPOINTS, 'Getting data about our endpoints.')
+api.add_namespace(endpoints)
 
 
 def get_req_headers():
@@ -169,7 +195,19 @@ class Hello(Resource):
         return {"message": "Hello, World!"}
 
 
-@api.route(ENDPOINTS)
+@endpoints.route(f'/{MAP}')
+class EndpointsMap(Resource):
+    """
+    A mapping of names to endpoints for the front end.
+    """
+    def get(self):
+        """
+        Returns a map of stypes to their meaning.
+        """
+        return {"Endpoint Map": ENDPOINTS_MAP}
+
+
+@endpoints.route(f'/{LIST}')
 class Endpoints(Resource):
     """
     This endpoint lists all of our endpoints.
@@ -416,6 +454,19 @@ class STypeMap(Resource):
         return {"SType Map": styp.get_stype_map()}
 
 
+@api_types.route(f'{KEY_TYPES}/{MAP}')
+class KeyTypeMap(Resource):
+    """
+    This endpoint maps key types to their meaning in English.
+    We could add a `lang` param to get other languages.
+    """
+    def get(self):
+        """
+        Returns a map of key types to their meaning.
+        """
+        return {"KeyType Map": pk.get_key_type_map()}
+
+
 @api_types.route(f'{DOMAINS}/{LIST}')
 class Domains(Resource):
     """
@@ -523,11 +574,16 @@ class APIData(Resource):
     """
     Fetch data from an API with no processing.
     """
+    @api.doc(params={
+        FMT: FMT_DESCR,
+    })
     def get(self, api_id):
         """
         Fetches data from api_id with no processing.
         """
-        return {"API": dsapi.get_api_data(api_id)}
+        args = acmn.get_args(request)
+        fmt = args.get(FMT, 'json')  # can't import from converters!
+        return {"API": dsapi.get_api_data(api_id, fmt)}
 
 
 SEARCH_FOR = 'search_for'
@@ -558,7 +614,7 @@ class FetchData(Resource):
     Fetch and format the data for one or more API keys.
     """
     @api.doc(params={prms.API_IDS: 'Comma separated list of API IDs',
-                     'fmt': '"json", "csv" or "html" (defaults to "json")',
+                     FMT: FMT_DESCR,
                      'page': 'whether we return full html page or just '
                              'table (applies only where fmt=html)',
                      'spec_file_nm': 'the name of the join spec yaml file',

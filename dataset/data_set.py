@@ -97,12 +97,12 @@ SUM = 'sum'
 DEF_ORIGIN = 'start_day'
 
 # constants dealing with keys:
-KEY_TYPE = 'key_type'
-DISCOVER = 1
-BY_COL_NM = 2
-MULTI_COL_DATETIME = 3
-NO_OP = 4
-DEF_KEY_TYPE = DISCOVER
+KEY_TYPE = pk.KEY_TYPE
+DISCOVER = pk.DISCOVER
+BY_COL_NM = pk.BY_COL_NM
+MULTI_COL_DATETIME = pk.MULTI_COL_DATETIME
+NO_OP = pk.NO_OP
+DEF_KEY_TYPE = pk.DEF_KEY_TYPE
 PK_FMT = 'pk_fmt'
 
 ADD_COLS = 'add_cols'
@@ -1600,13 +1600,13 @@ def make_test_dset(
     col_nms: List[str],
     data: List[List[str]],
     dates: List[str],
+    stype: typing.Union[str, styp.SType],
 ) -> DataSet:
     """
-    ** IN PROGRESS - NOT READY FOR USE **
+    This function creates a time series DataSet for a test to use.
 
-    This function creates a DataSet for a test to use. For the purpose of
-    keeping tests simple, readable, and to-the-point this function's
-    signature should be kept as simple as possible.
+    For the purpose of keeping tests simple, readable, and to-the-point
+    this function's signature should be kept as simple as possible.
 
     Parameters
     ----------
@@ -1619,10 +1619,20 @@ def make_test_dset(
         A list of iso-formatted dates (Development hasn't hitherto added
         date*time* indexes, but when that comes, date*times* should
         probably be supported here too.)
+    stype:
+        A
     """
     return DataSet(
         name=TEST_DSET_NM,
-        descr=TEST_DSET_DESCR
+        descr=TEST_DSET_DESCR,
+        df=pd.DataFrame(
+            data,
+            columns=col_nms,
+            index=pd.DatetimeIndex(dates),
+        ),
+        cols=[Col(name=col_nm) for col_nm in col_nms],
+        dtype=dsc.TIME_SERIES,
+        stype=stype,
     )
 
 
@@ -1661,14 +1671,14 @@ def from_csv_file(file_path: typing.Union[str, pathlib.Path]) -> DataSet:
     )
 
 
-def _infer_stype(df):
+def _infer_stype(df) -> styp.SType:
     stype_str = pd.infer_freq(df.index)
     # If the inferred frequency is '1X' where X is the frequency unit,
     # pandas omits the '1' and returns just 'X'. We add the '1' back
     # in this case.
     if not stype_str[0].isdigit():
         stype_str = '1' + stype_str
-    return stype_str
+    return styp.SType(stype_str)
 
 
 def join_rows(dss: List[DataSet], tags: List[str]) -> List[DataSet]:

@@ -44,7 +44,7 @@ def test_endpoints(client):
     """
     Test that we can call the "endpoints" endpoint.
     """
-    resp = client.get(endp.ENDPOINTS)
+    resp = client.get(f'{endp.ENDPOINTS}/{endp.LIST}')
     resp_json = resp.get_json()
     print(f'{resp_json=}')
     print(f'{endp.VALID_ENDPOINTS=}')

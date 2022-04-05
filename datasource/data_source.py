@@ -30,6 +30,8 @@ DOMAIN = 'domain'
 AUTH_KEY = 'auth_key'
 CREATOR = 'creator'
 
+HDR_LINE_NO = 'header_line_no'
+
 # col fields:
 DROP = 'drop'
 RENAME = 'rename'

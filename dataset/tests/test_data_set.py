@@ -226,11 +226,8 @@ def test_user_supplied_column(call):
              }
         ]
         })
-
     call.return_value = api, resp
-
     dset = ds.from_api_call(NON_EXISTENT_API)
-
     assert set(dset.data.columns) == {"metal", COL1, COL2}
 
 
@@ -585,12 +582,20 @@ def test_reading_cols_from_apis_db(call):
     assert dset.get_col_by_nm(new_col_nm).domain == TOTAL_DOM
     assert not dset.get_col_by_nm(ds.TEST_COL2_NM)
 
+
 def test_make_test_dset():
-    assert isinstance(
-        ds.make_test_dset(
-            col_nms=['a'],
-            data=[[1], [2]],
-            dates=['2022-01', '2022-02'],
-        ),
-        ds.DataSet
+    """
+    Test that we can properly make a test dset.
+    """
+    col_nms = ['a']
+    data = [[1], [2]]
+    dset = ds.make_test_dset(
+        col_nms=col_nms,
+        data=[[1], [2]],
+        dates=['2022-01', '2022-02'],
+        stype=styp.MONTHLY,
     )
+    assert isinstance(dset, ds.DataSet)
+    assert len(dset) == len(data)
+    assert dset.stype == styp.SType(styp.MONTHLY)
+    assert len(dset.cols) == len(col_nms)

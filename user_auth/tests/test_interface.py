@@ -1,5 +1,6 @@
 from http.client import OK, UNAUTHORIZED
-from unittest.mock import patch
+
+import pytest
 
 from user_auth import (
     PASSWORD, EMAIL, FIRST_NAME, LAST_NAME, AUTH_KEY, ORG,
@@ -11,7 +12,7 @@ from user_auth.tests.helpers import gen_email
 from user_auth.password import create_pw_reset_token
 
 
-def test_signup(client, tables):
+def test_signup():
     """
     This tests the signup function.
     A valid signup should return an auth key (a str).
@@ -21,7 +22,7 @@ def test_signup(client, tables):
     assert isinstance(ret, str)
 
 
-def test_login(client, tables):
+def test_login():
     """
     Test a login request.
     """

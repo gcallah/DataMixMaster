@@ -15,6 +15,7 @@ from requests.models import Response
 from exceptions.exceptions import APIConfigurationError
 from common.log import log_error
 
+from datasource.data_source import HDR_LINE_NO
 
 TEMP_IDX_NM = "temporary index"
 
@@ -45,9 +46,6 @@ ORIENTATION = 'orientation'
 HORIZONTAL = 'horizontal'
 VERTICAL = 'vertical'
 DEF_ORIENTATION = HORIZONTAL
-
-# csv fields
-HEADER_LINE_NO = 'header_line_no'
 
 
 def extract_df(api_id: str,
@@ -101,7 +99,7 @@ def _orient(df: pd.DataFrame, api: dict):
 
 
 def _extract_from_csv(resp: Response, api: dict) -> pd.DataFrame:
-    if header_line_no := api.get(HEADER_LINE_NO):
+    if header_line_no := api.get(HDR_LINE_NO):
         return pd.read_csv(StringIO(resp.text), header=header_line_no)
     return pd.read_csv(StringIO(resp.text))
 

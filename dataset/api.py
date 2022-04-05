@@ -13,6 +13,7 @@ from requests.models import Response
 
 import common.params as prms
 from exceptions.exceptions import APINotFoundError, InactiveAPIError
+from datasource.data_fmts import JSON
 import data.apis as apis
 
 # our API fields
@@ -68,12 +69,16 @@ def call(api_id: Union[str, int]) -> Tuple[dict, Response]:
     return api, _req(api)
 
 
-def get_api_data(api_id):
+def get_api_data(api_id, fmt=JSON):
     """
     So we can examine an API's return in Swagger, etc.
     """
     (api, req) = call(api_id)
-    return req.json()
+    if fmt == JSON:
+        return req.json()
+    else:
+        # if not JSON, the best response seems to be `text`
+        return req.text
 
 
 def get_api(api_id: Union[str, int]) -> dict:

@@ -3,17 +3,20 @@
 Provides map of conversion formats to methods transforming a DataSet into
 that format.
 """
+import datasource.data_fmts as dfmt
 import dataset.data_set as ds
 import converters.html_conv as hconv
 import converters.ptml_conv as pconv
 
-JSON = 'json'
-CSV = 'csv'
-HTML = 'html'
-PTML = 'ptml'
+JSON = dfmt.JSON
+CSV = dfmt.CSV
+HTML = dfmt.HTML
+PTML = dfmt.PTML
 
 
 def convert(dset: ds.DataSet, fmt: str, sort=False, **kwargs):
+    if not dfmt.is_valid_fmt(fmt):
+        raise ValueError(f'Bad format in convert: {fmt=}')
     return _CONVERTERS[fmt](dset, sort=sort, **kwargs)
 
 
