@@ -58,7 +58,12 @@ def test_origin_match_2_weekly_diff_dow(from_api_call):
     the week. The second dataset should be transformed to be joinable
     with the first.
     """
-    d_set1 = ds.get_test_dset(ds.TEST_DS_1W_TUES)
+    d_set1 = ds.make_test_dset(
+        col_nms=['a'],
+        data=[[1], [1], [1], [1]],
+        dates=['2020-01-07', '2020-01-14', '2020-01-21', '2020-01-28'],
+        stype=styp.WEEKLY,
+    )
     d_set2 = ds.get_test_dset(ds.TEST_DS_1W_FRI)
     # first call to from_api_call will result in the first element of
     # this array. The second call will result in the second DataSet.
@@ -125,7 +130,12 @@ def test_origin_match_l2s_cumulative_weekly(from_api_call):
     to also be weekly starting on Tuesdays. Additionally the 2nd dataset is
     has "cumulative" domain type.
     """
-    d_set1 = ds.get_test_dset(ds.TEST_DS_1W_TUES)
+    d_set1 = ds.make_test_dset(
+        col_nms=['a'],
+        data=[[1], [1], [1], [1]],
+        dates=['2020-01-07', '2020-01-14', '2020-01-21', '2020-01-28'],
+        stype=styp.WEEKLY,
+    )
     d_set2 = ds.get_test_dset(ds.TEST_DS_MONTHLY)
     d_set2.get_col_by_nm(ds.TEST_COL_NM).domain = dom.Domain(dom.CUMULATIVE)
     # first call to from_api_call will result in the first element of
@@ -192,7 +202,12 @@ def test_origin_match_l2s(from_api_call):
     starting on Tuesdays. The second data set is monthly and should transform
     to also be weekly starting on Tuesdays.
     """
-    d_set1 = ds.get_test_dset(ds.TEST_DS_1W_TUES)
+    d_set1 = ds.make_test_dset(
+        col_nms=['a'],
+        data=[[1], [1], [1], [1]],
+        dates=['2020-01-07', '2020-01-14', '2020-01-21', '2020-01-28'],
+        stype=styp.WEEKLY,
+    )
     d_set2 = ds.get_test_dset(ds.TEST_DS_MONTHLY)
     # first call to from_api_call will result in the first element of
     # this array. The second call will result in the second DataSet.
@@ -258,7 +273,12 @@ def test_origin_match_s2l(from_api_call):
     starting on Tuesdays. The second data set is daily and should transform
     to also be weekly starting on Tuesdays.
     """
-    d_set1 = ds.get_test_dset(ds.TEST_DS_1W_TUES)
+    d_set1 = ds.make_test_dset(
+        col_nms=['a'],
+        data=[[1], [1], [1], [1]],
+        dates=['2020-01-07', '2020-01-14', '2020-01-21', '2020-01-28'],
+        stype=styp.WEEKLY,
+    )
     d_set2 = ds.get_test_dset(ds.TEST_DS_DAILY)
     # first call to from_api_call will result in the first element of
     # this array. The second call will result in the second DataSet.

@@ -418,7 +418,12 @@ def test_shift_origin_later():
     Only works for weekly sets at present.
     """
     NEW_ORIGIN = '2020-01-10'
-    dset = ds.get_test_dset(ds.TEST_DS_1W_TUES)
+    dset = ds.make_test_dset(
+        col_nms=['a'],
+        data=[[1], [1], [1], [1]],
+        dates=['2020-01-07', '2020-01-14', '2020-01-21', '2020-01-28'],
+        stype=styp.WEEKLY,
+    )
     dset.shift_align_origin(origin=NEW_ORIGIN)
     assert NEW_ORIGIN in dset.get_index()
 

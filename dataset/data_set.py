@@ -1434,11 +1434,6 @@ TEST_DF_CURRENT_YR = pd.DataFrame(
     data=[24],
     index=pd.date_range(f'{tfmt.now().year}-03-15',
                         periods=1, freq=styp.ANNUALLY, name=dsc.DATE))
-TEST_DF_1W_TUES = pd.DataFrame(columns=[TEST_COL_NM],
-                               data=[1] * 4,
-                               index=pd.date_range('2020-01-07',
-                                                   periods=4, freq=styp.WEEKLY,
-                                                   name=dsc.DATE))
 TEST_DF_1W_FRI = pd.DataFrame(columns=[TEST_COL_NM],
                               data=[1] * 4,
                               index=pd.date_range('2020-01-10',
@@ -1560,14 +1555,6 @@ TEST_DS_24DAYS = DataSet(name='test',
                          stype=styp.DAILY,
                          cols=[Col(name=TEST_COL_NM, type_=col.OBJECT)],
                          df=TEST_DF_24DAYS)
-TEST_DS_1W_TUES = DataSet(name="test ds tues weekly",
-                          descr="test",
-                          dtype=dsc.TIME_SERIES,
-                          stype=styp.WEEKLY,
-                          cols=[Col(name=TEST_COL_NM,
-                                    type_=FLOAT64,
-                                    footnotes=dict())],
-                          df=TEST_DF_1W_TUES)
 TEST_DS_1W_FRI = DataSet(name="test ds fri weekly",
                          descr="test",
                          dtype=dsc.TIME_SERIES,
@@ -1628,7 +1615,7 @@ def make_test_dset(
         df=pd.DataFrame(
             data,
             columns=col_nms,
-            index=pd.DatetimeIndex(dates),
+            index=pd.DatetimeIndex(dates, name=dsc.DATE),
         ),
         cols=[Col(name=col_nm) for col_nm in col_nms],
         dtype=dsc.TIME_SERIES,
