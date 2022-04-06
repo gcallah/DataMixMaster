@@ -394,13 +394,18 @@ def test_shift_align_origin_weekly_no_change():
     Test that if a weekly DataSet already passes through the origin,
     we do not shift the index.
     """
-    dset = ds.get_test_dset(ds.TEST_DS_1W_FRI)
-    index_vals = [str(val.date()) for val in dset.data.index]
+    fri_dset = ds.make_test_dset(
+        col_nms=['a'],
+        data=[[1], [1], [1], [1]],
+        dates=['2020-01-10', '2020-01-17', '2020-01-24', '2020-01-31'],
+        stype=styp.WEEKLY,
+    )
+    index_vals = [str(val.date()) for val in fri_dset.data.index]
     for val in index_vals:
-        assert val in dset.data.index
-    dset.shift_align_origin(origin=index_vals[0])
+        assert val in fri_dset.data.index
+    fri_dset.shift_align_origin(origin=index_vals[0])
     for val in index_vals:
-        assert val in dset.data.index
+        assert val in fri_dset.data.index
 
 
 def test_shift_origin_earlier():
@@ -408,9 +413,14 @@ def test_shift_origin_earlier():
     Only works for weekly sets at present.
     """
     NEW_ORIGIN = '2020-01-07'
-    dset = ds.get_test_dset(ds.TEST_DS_1W_FRI)
-    dset.shift_align_origin(origin=NEW_ORIGIN)
-    assert NEW_ORIGIN in dset.get_index()
+    fri_dset = ds.make_test_dset(
+        col_nms=['a'],
+        data=[[1], [1], [1], [1]],
+        dates=['2020-01-10', '2020-01-17', '2020-01-24', '2020-01-31'],
+        stype=styp.WEEKLY,
+    )
+    fri_dset.shift_align_origin(origin=NEW_ORIGIN)
+    assert NEW_ORIGIN in fri_dset.get_index()
 
 
 def test_shift_origin_later():

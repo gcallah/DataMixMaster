@@ -58,17 +58,22 @@ def test_origin_match_2_weekly_diff_dow(from_api_call):
     the week. The second dataset should be transformed to be joinable
     with the first.
     """
-    d_set1 = ds.make_test_dset(
+    tues_dset = ds.make_test_dset(
         col_nms=['a'],
         data=[[1], [1], [1], [1]],
         dates=['2020-01-07', '2020-01-14', '2020-01-21', '2020-01-28'],
         stype=styp.WEEKLY,
     )
-    d_set2 = ds.get_test_dset(ds.TEST_DS_1W_FRI)
+    fri_dset = ds.make_test_dset(
+        col_nms=['a'],
+        data=[[1], [1], [1], [1]],
+        dates=['2020-01-10', '2020-01-17', '2020-01-24', '2020-01-31'],
+        stype=styp.WEEKLY,
+    )
     # first call to from_api_call will result in the first element of
     # this array. The second call will result in the second DataSet.
     from_api_call.side_effect = [
-        d_set1, d_set2
+        tues_dset, fri_dset
     ]
     # todo: consider creating constructor for testing AQLProgs (that isn't
     #  based on the parser)
