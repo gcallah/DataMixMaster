@@ -2,3 +2,6 @@
 PKG = data
 include ../common.mk
 export TEST_DB = 1
+
+backup:
+	./bkup.sh
