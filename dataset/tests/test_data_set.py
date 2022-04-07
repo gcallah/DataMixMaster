@@ -114,7 +114,12 @@ def test_floor_year():
 
 
 def test_floor_quarter():
-    dset = copy.deepcopy(ds.TEST_DS_QUARTER)
+    dset = ds.make_test_dset(
+        col_nms=['a'],
+        data=[3],
+        dates=['2020-02-15'],
+        stype=styp.QUARTERLY,
+    )
     dset._floor()
     assert '2020-01-01' in str(dset)
 
