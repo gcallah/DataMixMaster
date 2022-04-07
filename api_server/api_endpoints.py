@@ -143,6 +143,7 @@ API_FORM_W_NS = f'/{ADD_API}{API_FORM}'
 
 # For the frontend:
 ENDPOINTS_MAP = {
+  # These first two are being re-considered:
   'Navbar': '/menubar',
   'QueryForm': '/query/form',
   'APIs': f'/{APIS}',
@@ -636,6 +637,7 @@ class FetchData(Resource):
 @api.route('/<path:path>')
 class ClientPage(Resource):
     """
+    A catch-all path. Do we really want this?
     Returns information to clients about the menu bar.
     """
     def get(self, path=None):

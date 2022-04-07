@@ -6,6 +6,7 @@ This file contains the tests for our app's endpoints.
 import http.client as http_client
 from http.client import OK, NOT_FOUND, FORBIDDEN
 import sys
+import html5lib
 
 import pytest
 
@@ -101,7 +102,9 @@ def test_csv_fetch(client, api):
 def test_html_fetch(client, api):
     resp = client.get(f'{endp.FETCH_W_NS}?{API_IDS}={apis.TEST_API_ID}&fmt=html')
     assert resp.status_code == OK
-    # TODO: assert the response is parsable as html
+    parser = html5lib.HTMLParser(strict=True)
+    # The parser will raise an exception for bad HTML, no need for assertion.
+    parser.parse(resp.get_data())
 
 
 def test_get_apis_by_subset(client, api):
