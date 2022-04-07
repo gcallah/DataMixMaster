@@ -137,6 +137,7 @@ RESET_PW_W_NS = f'/{ACCOUNT}{RESET_PW}'
 VALID_KEY_W_NS = f'/{ACCOUNT}{VALID_KEY}'
 FETCH_W_NS = f'/{APIS}{FETCH}'
 CATS_W_NS = f'/{API_TYPES}{CATS}'
+KEY_TYPES_W_NS = f'/{API_TYPES}{KEY_TYPES}'
 STYPES_W_NS = f'/{API_TYPES}{STYPES}'
 CREATE_API_W_NS = f'/{ADD_API}{CREATE_API}'
 API_FORM_W_NS = f'/{ADD_API}{API_FORM}'
@@ -196,6 +197,9 @@ class Hello(Resource):
         return {"message": "Hello, World!"}
 
 
+EP_MAP = 'Endpoint Map'
+
+
 @endpoints.route(f'/{MAP}')
 class EndpointsMap(Resource):
     """
@@ -203,9 +207,9 @@ class EndpointsMap(Resource):
     """
     def get(self):
         """
-        Returns a map of stypes to their meaning.
+        Returns a map of meaningful names for endpoints to URLs.
         """
-        return {"Endpoint Map": ENDPOINTS_MAP}
+        return {EP_MAP: ENDPOINTS_MAP}
 
 
 @endpoints.route(f'/{LIST}')
@@ -442,6 +446,9 @@ class STypes(Resource):
         return {"STypes": styp.get_valid_stypes()}
 
 
+STYPE_MAP = "SType Map"
+
+
 @api_types.route(f'{STYPES}/{MAP}')
 class STypeMap(Resource):
     """
@@ -452,7 +459,10 @@ class STypeMap(Resource):
         """
         Returns a map of stypes to their meaning.
         """
-        return {"SType Map": styp.get_stype_map()}
+        return {STYPE_MAP: styp.get_stype_map()}
+
+
+KEYTYPE_MAP = 'KeyType Map'
 
 
 @api_types.route(f'{KEY_TYPES}/{MAP}')
@@ -465,7 +475,7 @@ class KeyTypeMap(Resource):
         """
         Returns a map of key types to their meaning.
         """
-        return {"KeyType Map": pk.get_key_type_map()}
+        return {KEYTYPE_MAP: pk.get_key_type_map()}
 
 
 @api_types.route(f'{DOMAINS}/{LIST}')
