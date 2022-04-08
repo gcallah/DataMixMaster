@@ -196,7 +196,6 @@ class DataSource(ABC):
         if auth.phrase_ok(type(self).__name__, pass_phrase):
             return apis.create_api(self.to_json())
         else:
-            print('Returning no permission')
             return NO_PERMISSION
 
     @abstractmethod
