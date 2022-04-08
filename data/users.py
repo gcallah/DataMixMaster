@@ -58,15 +58,15 @@ def create_user(email: str, firstname: str, lastname: str,
         return EMAIL_EXISTS
     else:
         new_key = _gen_key()
-        ret = dbc.insert_doc(db_nm, USER_COLLECT,
-                             {EMAIL: email,
-                              FIRST_NM: firstname,
-                              LAST_NM: lastname,
-                              PASSWD: passwd,
-                              SALT: salt,
-                              ORG: org,
-                              KEY: new_key,
-                              NUM_LOGINS: 0})
+        dbc.insert_doc(db_nm, USER_COLLECT,
+                       {EMAIL: email,
+                        FIRST_NM: firstname,
+                        LAST_NM: lastname,
+                        PASSWD: passwd,
+                        SALT: salt,
+                        ORG: org,
+                        KEY: new_key,
+                        NUM_LOGINS: 0})
         return SUCCESS
 
 
