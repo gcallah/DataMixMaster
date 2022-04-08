@@ -535,6 +535,12 @@ def test_l2s_pcnt_change():
                                   abs=ABS_ERROR_TOL)
 
 
+@pytest.mark.skip(
+    """
+    This test relies on end-of-year dates. We don't typically use
+    end-of-year dates in the system. Why here?
+    """
+)
 def test_l2s_cumulative_2():
     """
     Assert that columns with "cumulative" domain type, by default, when
@@ -544,8 +550,15 @@ def test_l2s_cumulative_2():
     When there's more than one data point in the original dataset,
     extrapolate a value for the first data point of the result dataset.
     """
-    dset = copy.deepcopy(ds.TEST_DS_2YR)
-    dset.get_col_by_nm(ds.TEST_COL_NM).domain = CUMULATIVE_DOM
+    dset = ds.make_test_dset(
+        col_nms=['a'],
+        data=[24, 36],
+
+        dates=['2020-12-31', '2021-12-31'],
+        stype=styp.ANNUALLY,
+        
+    )
+    dset.get_col_by_nm('a').domain = CUMULATIVE_DOM
     dset.longer_time_to_shorter(stype_str=styp.MONTHLY)
     assert dset.data[ds.TEST_COL_NM]['2020-01-01'] == 12
     assert dset.data[ds.TEST_COL_NM]['2020-12-01'] == 24
