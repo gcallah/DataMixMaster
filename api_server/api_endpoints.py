@@ -99,6 +99,7 @@ reset_pw_fields = api.model('ResetPassword', {
 LIST = 'list'
 MAP = 'map'
 CREATE = 'create'
+UPLOAD = 'upload'
 FORMS = 'forms'
 SIGNUP = '/signup'
 LOGIN = '/login'
@@ -491,17 +492,29 @@ class Domains(Resource):
         return {"Domains": dom.get_valid_domains()}
 
 
-@add_api.route(f'/{CREATE}/<source>')
-class AddWBankSource(Resource):
+@add_api.route(f'/{UPLOAD}')
+class UploadDataSource(Resource):
     """
-    Add WorldBank API.
+    Allows the user to add their own data to a query.
+    """
+    @api.response(200, 'Success')
+    @api.response(400, 'Validation Error')
+    @api.expect({})
+    def put(self):
+        pass
+
+
+@add_api.route(f'/{CREATE}/<source>')
+class AddNewDataSource(Resource):
+    """
+    Add a new data source to the db.
     """
     @api.response(200, 'Success')
     @api.response(400, 'Validation Error')
     @api.expect({})
     def put(self, source):
         """
-        Add WorldBank API.
+        Add a new data source.
         Should be idempotent!
         """
         try:
@@ -528,7 +541,7 @@ class ListAPIForms(Resource):
 @add_api.route(f'{API_FORM}/<source>')
 class APIForm(Resource):
     """
-    Fetches form for creating WorldBank API.
+    Fetches form for creating a new API.
     """
     def get(self, source):
         """

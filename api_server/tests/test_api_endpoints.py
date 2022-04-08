@@ -98,7 +98,7 @@ def test_api_not_found(client):
 
 def test_change_api_ds_title(client, api):
     """
-    Check if client can change the DataSet's title.
+    Check if client can change the response title.
     """
     new_title = "new_title"
     resp = client.get(
