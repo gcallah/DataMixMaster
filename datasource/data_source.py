@@ -3,6 +3,8 @@ This is our abstract class that describes the base interface
 for all data sources.
 """
 
+import random
+import string
 from abc import ABC, abstractmethod
 import json
 
@@ -12,6 +14,8 @@ import data.auth as auth
 import data.cats as cats
 import datasource.domain as dom
 import datasource.stype as styp
+
+RAND_ID_LEN = 12
 
 TIME_SERIES = apis.TIME_SERIES
 NO_PERMISSION = -5
@@ -152,6 +156,8 @@ class DataSource(ABC):
         We'll try to concentrate validity checking in here, to leave
         the child classes uncluttered with it!
         """
+        # child classes probably have their own ID method, but...
+        self.API_ID = self.gen_id()
         self.active = True  # We assume we are adding an active data source!
         if CREATOR in kwargs:
             self.creator = kwargs[CREATOR]
@@ -180,6 +186,15 @@ class DataSource(ABC):
                 raise TypeError(f'Bad type for cite: {type(kwargs[CITE])=}')
             self.cite = kwargs[CITE]
 
+    def gen_id(self):
+        start_str = string.ascii_uppercase + string.digits
+        new_id = ''.join(random.choice(start_str) for i in range(RAND_ID_LEN))
+        print(f'{new_id=}')
+        return new_id
+
+    def get_id(self):
+        return self.API_ID
+
     def to_json(self):
         return tjs.to_json(self)
 
@@ -188,6 +203,9 @@ class DataSource(ABC):
 
     def is_populated(self):
         return self.data is not None
+
+    def get_id(self):
+        return self.API_ID
 
     def to_db(self, pass_phrase=None):
         """
@@ -233,8 +251,12 @@ class TestDataSource(DataSource):
         self.data = 'Just something to put here!'
 
 
+def get_test_data_source():
+    return TestDataSource('Testing', A_KNOWN_CAT_CODE, DAILY)
+
+
 def main():
-    data_src = TestDataSource('Testing', A_KNOWN_CAT_CODE, DAILY)
+    data_src = get_test_data_source()
     print(f'{data_src=}')
 
 

@@ -65,14 +65,6 @@ class APIConfigurationError(ExceptionWithCodeAndMsg):
         super().__init__(INTERNAL_SERVER_ERROR, message)
 
 
-class MethodNotAllowedError(ExceptionWithCodeAndMsg):
-    """
-    Raised when the API configuration leads to some error.
-    """
-    def __init__(self, message):
-        super().__init__(METHOD_NOT_ALLOWED, message)
-
-
 class FetchDataRequestError(ExceptionWithCodeAndMsg):
     """
     Raised when the client sent a bad request.
