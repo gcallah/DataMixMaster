@@ -23,6 +23,9 @@ class DSCache():
     def __contains__(self, src_id):
         return src_id in self.sources
 
+    def remove(self, src_id):
+        del self.sources[src_id]
+
     def clear(self):
         return self.sources.clear()
 

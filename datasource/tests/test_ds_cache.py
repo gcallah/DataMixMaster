@@ -52,3 +52,9 @@ def test_good_get():
 
 def test_bad_get():
     assert test_cache.get_src(BAD_ID) is None
+
+def test_remove():
+    test_cache.insert(test_dsrc)
+    test_cache.remove(test_dsrc.get_id())
+    assert test_dsrc.get_id() not in test_cache
+
