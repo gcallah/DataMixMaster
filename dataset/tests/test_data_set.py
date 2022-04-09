@@ -500,7 +500,12 @@ def test_s2l_week_origin():
     column entries when converting from a shorter time period to a
     longer one.
     """
-    dset = copy.deepcopy(ds.TEST_DS_DAILY)
+    dset = ds.make_test_dset(
+        col_nms=[ds.TEST_COL_NM],
+        data=[1] * 24,
+        dates=ds.make_test_dates('2020-01-01', 24, styp.DAILY),
+        stype=styp.DAILY,
+    )
     dset.shorter_time_to_longer(styp_str=styp.WEEKLY, origin='Friday')
     assert '2020-01-03' in dset.data.index
 

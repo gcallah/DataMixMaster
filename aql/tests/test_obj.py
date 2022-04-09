@@ -284,7 +284,12 @@ def test_origin_match_s2l(from_api_call):
         dates=['2020-01-07', '2020-01-14', '2020-01-21', '2020-01-28'],
         stype=styp.WEEKLY,
     )
-    d_set2 = ds.get_test_dset(ds.TEST_DS_DAILY)
+    d_set2 = ds.make_test_dset(
+        col_nms=[ds.TEST_COL_NM],
+        data=[1] * 24,
+        dates=ds.make_test_dates('2020-01-01', 24, styp.DAILY),
+        stype=styp.DAILY,
+    )
     # first call to from_api_call will result in the first element of
     # this array. The second call will result in the second DataSet.
     from_api_call.side_effect = [
