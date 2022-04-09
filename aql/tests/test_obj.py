@@ -354,7 +354,12 @@ def test_default_column_specs_downsample(from_api_call):
     downsampling a constant date column (like FRED's start_date column).
     The default downsample transformation result in a column with a constant date.
     """
-    dset = ds.get_test_dset(ds.TEST_DS_24DAYS)
+    dset = ds.make_test_dset(
+        col_nms=[ds.TEST_COL_NM],
+        data=[str(i) for i in range(1, 25)],
+        dates=ds.make_test_dates('2020-01-01', 24, styp.DAILY),
+        stype=styp.DAILY,
+    )
     from_api_call.return_value = dset
     yaml_text = f"""
     before-queries:

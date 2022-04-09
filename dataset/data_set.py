@@ -1417,23 +1417,7 @@ TEST_DF_CURRENT_YR = pd.DataFrame(
     data=[24],
     index=pd.date_range(f'{tfmt.now().year}-03-15',
                         periods=1, freq=styp.ANNUALLY, name=dsc.DATE))
-# TODO: Init this dataframe like the others. And use TEST_COL_NM for the
-# data column's name.
-TEST_DF_24DAYS = pd.DataFrame(
-    data={
-        TEST_COL_NM: [
-            '1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11',
-            '12', '13', '14', '15', '16', '17', '18', '19', '20', '21',
-            '22', '23', '24'
-        ]
-    },
-    index=pd.date_range(
-        start='2020-01-01',
-        periods=24,
-        freq=styp.DAILY,
-        name=dsc.DATE
-    )
-)
+
 
 TEST_DS1_NM = "test dataset 1"
 TEST_DS1 = DataSet(name=TEST_DS1_NM,
@@ -1500,14 +1484,6 @@ TEST_DS_CURRENT_YR = DataSet(name="test ds 1 year",
                                        type_=FLOAT64,
                                        footnotes=dict())],
                              df=TEST_DF_CURRENT_YR)
-
-# TODO consider changing column type to our integer type?
-TEST_DS_24DAYS = DataSet(name='test',
-                         descr='test transform from monthly to yearly',
-                         dtype=dsc.TIME_SERIES,
-                         stype=styp.DAILY,
-                         cols=[Col(name=TEST_COL_NM, type_=col.OBJECT)],
-                         df=TEST_DF_24DAYS)
 
 
 def get_test_dsers(dsers: DataSeries):
