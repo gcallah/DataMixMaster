@@ -108,7 +108,12 @@ def test_floor_year():
     """
     See if we bring year to its `floor` properly.
     """
-    dset = copy.deepcopy(ds.TEST_DS_1YR)
+    dset = ds.make_test_dset(
+        col_nms=['a'],
+        data=[24],
+        dates=['2020-03-15'],
+        stype=styp.ANNUALLY,
+    )
     dset._floor()
     assert '2020-01-01' in str(dset)
 
@@ -499,7 +504,12 @@ def test_l2s_for_total():
     Assert that columns with "total" domain type, by default, divide out
     evenly into the shorter time intervals.
     """
-    dset = copy.deepcopy(ds.TEST_DS_1YR)
+    dset = ds.make_test_dset(
+        col_nms=['a'],
+        data=[24],
+        dates=['2020-03-15'],
+        stype=styp.ANNUALLY,
+    )
     dset.get_col_by_nm(ds.TEST_COL_NM).domain = TOTAL_DOM
     dset.longer_time_to_shorter(stype_str=styp.MONTHLY)
     assert 2 == pytest.approx(dset.data[ds.TEST_COL_NM]['2020-01-01'],
@@ -514,7 +524,14 @@ def test_l2s_cumulative():
     transforming from longer time periods to shorter ones, we linearly
     interpolate.
     """
-    dset = copy.deepcopy(ds.TEST_DS_1YR)
+    # TODO: This test relies on the date being at the end of the year.
+    # Is that right? Are end-of-year dates common?
+    dset = ds.make_test_dset(
+        col_nms=['a'],
+        data=[24],
+        dates=['2020-12-31'],
+        stype=styp.ANNUALLY,
+    )
     dset.get_col_by_nm(ds.TEST_COL_NM).domain = CUMULATIVE_DOM
     dset.longer_time_to_shorter(stype_str=styp.MONTHLY)
     assert dset.data[ds.TEST_COL_NM]['2020-01-01'] == 0

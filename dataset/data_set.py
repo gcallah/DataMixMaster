@@ -1407,11 +1407,6 @@ TEST_DF1M = pd.DataFrame(columns=[TEST_COL_NM],
                          index=pd.date_range('2020-02-15',
                                              periods=1, freq=styp.MONTHLY,
                                              name=dsc.DATE))
-TEST_DF1Y = pd.DataFrame(columns=[TEST_COL_NM],
-                         data=[24],
-                         index=pd.date_range('2020-03-15',
-                                             periods=1, freq=styp.ANNUALLY,
-                                             name=dsc.DATE))
 
 
 TEST_DS1_NM = "test dataset 1"
@@ -1463,14 +1458,6 @@ TEST_DS_1MON = DataSet(name="test ds 1 month",
                                  type_=FLOAT64,
                                  footnotes=dict())],
                        df=TEST_DF1M)
-TEST_DS_1YR = DataSet(name="test ds 1 year",
-                      descr="test",
-                      dtype=dsc.TIME_SERIES,
-                      stype=styp.ANNUALLY,
-                      cols=[Col(name=TEST_COL_NM,
-                                type_=FLOAT64,
-                                footnotes=dict())],
-                      df=TEST_DF1Y)
 
 
 def get_test_dsers(dsers: DataSeries):
