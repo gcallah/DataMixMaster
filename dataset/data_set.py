@@ -1412,14 +1412,6 @@ TEST_DS2 = DataSet(name="test ds 2",
                              type_=FLOAT64,
                              footnotes=dict())],
                    df=TEST_DF2)
-TEST_DS_PCNT_CHANGE = DataSet(name="test ds pcnt change",
-                              descr="test",
-                              dtype=dsc.TIME_SERIES,
-                              stype=styp.MONTHLY,
-                              cols=[Col(name=TEST_COL_NM,
-                                        type_=FLOAT64,
-                                        footnotes=dict())],
-                              df=TEST_DF_PCNT_CHANGE)
 
 
 def get_test_dsers(dsers: DataSeries):

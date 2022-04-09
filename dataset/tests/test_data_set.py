@@ -484,7 +484,12 @@ def test_s2l_pcnt_change():
     transforming from shorter time periods to longer ones, we correctly
     aggregate the net percent change over the period.
     """
-    dset = copy.deepcopy(ds.TEST_DS_PCNT_CHANGE)
+    dset = ds.make_test_dset(
+        col_nms=[ds.TEST_COL_NM],
+        data=[[0.1], [0.5], [-0.7], [0.0], [1.1], [-0.2]],
+        dates=ds.make_test_dates('2020-01-01', 6, styp.MONTHLY),
+        stype=styp.MONTHLY,
+    )
     dset.get_col_by_nm(ds.TEST_COL_NM).domain = PCNT_CHANGE_DOM
     dset.shorter_time_to_longer(styp_str=styp.QUARTERLY)
     assert 0.495 == pytest.approx(dset.data[ds.TEST_COL_NM]['2020-01-01'],
@@ -554,7 +559,12 @@ def test_l2s_pcnt_change():
     Assert that columns with "percent change" domain type, by default, when
     transforming from longer time periods to shorter ones, we find a
     """
-    dset = copy.deepcopy(ds.TEST_DS_PCNT_CHANGE)
+    dset = ds.make_test_dset(
+        col_nms=[ds.TEST_COL_NM],
+        data=[[0.1], [0.5], [-0.7], [0.0], [1.1], [-0.2]],
+        dates=ds.make_test_dates('2020-01-01', 6, styp.MONTHLY),
+        stype=styp.MONTHLY,
+    )
     dset.get_col_by_nm(ds.TEST_COL_NM).domain = PCNT_CHANGE_DOM
     dset.longer_time_to_shorter(stype_str=styp.DAILY)
     assert 0.003 == pytest.approx(dset.data[ds.TEST_COL_NM]['2020-01-01'],
