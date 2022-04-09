@@ -100,8 +100,14 @@ def test_get_common_pk_nm():
 
 
 def test_floor_month():
-    ds.TEST_DS_1MON._floor()
-    assert '2020-02-01' in str(ds.TEST_DS_1MON)
+    dset = ds.make_test_dset(
+        col_nms=[ds.TEST_COL_NM],
+        data=[24],
+        dates=['2020-02-15'],
+        stype=styp.MONTHLY,
+    )
+    dset._floor()
+    assert '2020-02-01' in str(dset)
 
 
 def test_floor_year():
