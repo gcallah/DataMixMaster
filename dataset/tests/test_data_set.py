@@ -570,7 +570,12 @@ def test_l2s_for_total_current_year():
     """
     Assert that we can l2s a dataset with a "total" column.
     """
-    dset = copy.deepcopy(ds.TEST_DS_CURRENT_YR)
+    dset = ds.make_test_dset(
+        col_nms=[TEST_COL_NM],
+        data=[24],
+        dates=[f'{tfmt.now().year}-03-15'],
+        stype=styp.ANNUALLY,
+    )
     dset.get_col_by_nm(ds.TEST_COL_NM).domain = TOTAL_DOM
     dset.longer_time_to_shorter(stype_str=styp.MONTHLY)
     today = tfmt.now().today()
@@ -632,3 +637,29 @@ def test_make_test_dset():
     assert len(dset) == len(data)
     assert dset.stype == styp.SType(styp.MONTHLY)
     assert len(dset.cols) == len(col_nms)
+
+
+def test_make_test_dates():
+    """
+    Test that we can generate date strings.
+    """
+    assert ds.make_test_dates(
+        start='2020-01-01',
+        num=0,
+        stype=styp.DAILY
+    ) == []
+    assert ds.make_test_dates(
+        start='2020-01-01',
+        num=3,
+        stype=styp.DAILY
+    ) == ['2020-01-01', '2020-01-02', '2020-01-03']
+    assert ds.make_test_dates(
+        start='2020-01-01',
+        num=3,
+        stype=styp.MONTHLY
+    ) == ['2020-01', '2020-02', '2020-03']
+    assert ds.make_test_dates(
+        start='2020-01-01',
+        num=3,
+        stype=styp.ANNUALLY
+    ) == ['2020', '2021', '2022']
