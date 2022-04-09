@@ -570,7 +570,12 @@ def test_l2s_for_total_current_year():
     """
     Assert that we can l2s a dataset with a "total" column.
     """
-    dset = copy.deepcopy(ds.TEST_DS_CURRENT_YR)
+    dset = ds.make_test_dset(
+        col_nms=[TEST_COL_NM],
+        data=[24],
+        dates=[f'{tfmt.now().year}-03-15'],
+        stype=styp.ANNUALLY,
+    )
     dset.get_col_by_nm(ds.TEST_COL_NM).domain = TOTAL_DOM
     dset.longer_time_to_shorter(stype_str=styp.MONTHLY)
     today = tfmt.now().today()
