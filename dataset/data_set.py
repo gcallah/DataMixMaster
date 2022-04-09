@@ -1387,11 +1387,6 @@ TEST_DF2 = pd.DataFrame(columns=[TEST_COL_NM],
                         index=pd.date_range('2020-01-01',
                                             periods=2, freq=styp.MONTHLY,
                                             name=dsc.DATE))
-TEST_DF3 = pd.DataFrame(columns=[TEST_COL_NM],
-                        data=[24, 20, 16, 8, 4, 0],
-                        index=pd.date_range('2020-01-01',
-                                            periods=6, freq=styp.MONTHLY,
-                                            name=dsc.DATE))
 
 TEST_DF_PCNT_CHANGE = pd.DataFrame(
     columns=[TEST_COL_NM],
@@ -1425,14 +1420,6 @@ TEST_DS_PCNT_CHANGE = DataSet(name="test ds pcnt change",
                                         type_=FLOAT64,
                                         footnotes=dict())],
                               df=TEST_DF_PCNT_CHANGE)
-TEST_DS_MONTHLY = DataSet(name="test ds monthly",
-                          descr="test",
-                          dtype=dsc.TIME_SERIES,
-                          stype=styp.MONTHLY,
-                          cols=[Col(name=TEST_COL_NM,
-                                    type_=FLOAT64,
-                                    footnotes=dict())],
-                          df=TEST_DF3)
 
 
 def get_test_dsers(dsers: DataSeries):
