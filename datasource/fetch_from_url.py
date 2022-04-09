@@ -1,6 +1,6 @@
 # Copyright 2020 API MixMaster LLC. All rights reserved.
 """
-This module contains the code involved in fetching from an API.
+This module contains the code involved in fetching from a URL.
 """
 import json
 import os
@@ -18,7 +18,7 @@ import data.apis as apis
 
 # our API fields
 from common.str_utils import is_true
-from dataset.tests.utils import custom_resp
+from common.custom_resp import custom_resp
 
 ACTIVE = 'active'
 METHOD = 'method'
@@ -50,8 +50,9 @@ USE_INACT_APIS_STR = 'USE_INACT_APIS'
 USE_INACT_APIS = is_true(os.getenv(USE_INACT_APIS_STR, 'False'))
 
 
-def call(api_id: Union[str, int]) -> Tuple[dict, Response]:
-    """Sends a request to the specified API.
+def call(api_id: str, api_info={}) -> Tuple[dict, Response]:
+    """
+    Sends a request to the specified API.
 
     Parameters
     ----------
@@ -65,7 +66,8 @@ def call(api_id: Union[str, int]) -> Tuple[dict, Response]:
     response : requests.models.Response
         The API call's response.
     """
-    api = get_api(api_id)
+    if not api_info:
+        api = get_api(api_id)
     return api, _req(api)
 
 
@@ -83,7 +85,7 @@ def get_api_data(api_id, fmt=JSON):
 
 def get_api(api_id: Union[str, int]) -> dict:
     """
-    Get the API from the DB.
+    Get the API info from the DB.
 
     Parameters
     ----------

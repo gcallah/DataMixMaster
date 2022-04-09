@@ -192,9 +192,6 @@ class DataSource(ABC):
         print(f'{new_id=}')
         return new_id
 
-    def get_id(self):
-        return self.API_ID
-
     def to_json(self):
         return tjs.to_json(self)
 

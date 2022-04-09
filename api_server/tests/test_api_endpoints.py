@@ -108,6 +108,14 @@ def test_change_api_ds_title(client, api):
     assert resp_json[ds.NAME] == new_title
 
 
+def test_get_api(client, api):
+    """
+    Test that we can fetch the "raw" data from an api.
+    """
+    resp = client.get(f'{ep.APIS}/{apis.TEST_API_ID}')
+    assert resp.status_code == OK
+
+
 def test_fetch_get_api_ids(client, api):
     """
     Test that we can fetch from a single api from GET /fetch_data
