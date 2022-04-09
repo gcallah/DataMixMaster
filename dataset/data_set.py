@@ -28,7 +28,7 @@ import datasource.col as col
 from datasource.colset import ColSet
 import datasource.primary_key as pk
 import datasource.stype as styp
-from datasource.fetch_from_url import call, URL
+from datasource.fetch_from_url import fetch_data, URL
 import dataset.time_fmts as tfmt
 import dataset.constants as dsc
 import dataset.discover_key as dkey
@@ -1042,7 +1042,7 @@ def from_api_call(api_id: Union[str, int]) -> Optional[DataSet]:
     DataSet
         Constructed from the API's configuration and API call's response.
     """
-    api, resp = call(api_id)
+    api, resp = fetch_data(api_id)
     df = extract_df(api_id, api, resp)
     if df is None:
         return None
