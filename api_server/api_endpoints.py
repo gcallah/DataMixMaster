@@ -34,7 +34,7 @@ import data.apis as apis
 import data.utils.api_summary as apisum
 
 import dataset.data_set as ds
-import dataset.api as dsapi
+import datasource.fetch_from_url as ffu
 import api_server.api_common as acmn
 from api_server.client import get_page
 import api_server.req_handler as rh
@@ -607,7 +607,7 @@ class APIData(Resource):
         """
         args = acmn.get_args(request)
         fmt = args.get(FMT, 'json')  # can't import from converters!
-        return {"API": dsapi.get_api_data(api_id, fmt)}
+        return {"API": ffu.get_api_data(api_id, fmt)}
 
 
 SEARCH_FOR = 'search_for'

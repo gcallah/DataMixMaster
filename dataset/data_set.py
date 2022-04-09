@@ -28,7 +28,7 @@ import datasource.col as col
 from datasource.colset import ColSet
 import datasource.primary_key as pk
 import datasource.stype as styp
-from datasource.api import call, URL
+from datasource.fetch_from_url import call, URL
 import dataset.time_fmts as tfmt
 import dataset.constants as dsc
 import dataset.discover_key as dkey
