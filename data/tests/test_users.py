@@ -11,6 +11,10 @@ import data.users as usr
 KNOWN_TEST_USER = 'test999@koukoudata.com'
 GARBAGE_TEST_USER = 'suhdfhjgfh'  # not even valid email addr!
 GIANT_INT = 10 ** 20
+TEST_LN = "ln"
+TEST_FN = "fn"
+TEST_SALT = "fiaklsnfef"
+TEST_ORG = "koukour inc"
 EMAIL_SUFFIX = '@someplace.com'
 VALID_PASSWD = 'Fl000by!'
 CRAP_PASSWD = ''  # should never be allowed!
@@ -24,32 +28,38 @@ def gen_new_user_email():
             + EMAIL_SUFFIX)
 
 
-def test_get_user_key():
-    new_email = gen_new_user_email()
-    assert(usr.get_user_key(new_email, VALID_PASSWD) is None)
-    # usr.create_user(new_email, VALID_PASSWD)
+# def test_get_user_key():
+#     new_email = gen_new_user_email()
+#     assert(usr.get_user_key(new_email) is None)
+#     # usr.create_user(new_email, VALID_PASSWD)
 
 
-def test_are_creds_ok():
-    new_email = gen_new_user_email()
-    assert(usr.are_creds_ok(new_email, VALID_PASSWD) == False)
-    usr.create_user(new_email, VALID_PASSWD)
-    assert(usr.are_creds_ok(new_email, VALID_PASSWD))
-    assert(usr.are_creds_ok(new_email, CRAP_PASSWD) == False)
+# def test_are_creds_ok():
+#     new_email = gen_new_user_email()
+#     assert(usr.are_creds_ok(new_email, VALID_PASSWD) == False)
+#     usr.create_user(new_email, VALID_PASSWD)
+#     assert(usr.are_creds_ok(new_email, VALID_PASSWD))
+#     assert(usr.are_creds_ok(new_email, CRAP_PASSWD) == False)
 
 
 def test_user_exists():
-    usr.create_user(KNOWN_TEST_USER, VALID_PASSWD)
+    usr.del_user(KNOWN_TEST_USER)
+    usr.create_user(KNOWN_TEST_USER, TEST_FN,
+                    TEST_LN, VALID_PASSWD,
+                    TEST_SALT, TEST_ORG)
     assert(usr.user_exists(KNOWN_TEST_USER))
     assert(usr.user_exists(GARBAGE_TEST_USER) == False)
-    usr.del_user(KNOWN_TEST_USER, VALID_PASSWD)
+    usr.del_user(KNOWN_TEST_USER)
 
 
 def test_create_user():
-    usr.create_user(KNOWN_TEST_USER, VALID_PASSWD)
-    assert(usr.create_user(KNOWN_TEST_USER, VALID_PASSWD)
-           == usr.EMAIL_EXISTS)
-    assert(usr.create_user(gen_new_user_email(),
-                           VALID_PASSWD)
-                           == usr.SUCCESS)
-    usr.del_user(KNOWN_TEST_USER, VALID_PASSWD)
+    ret = usr.create_user(KNOWN_TEST_USER, TEST_FN,
+                               TEST_LN, VALID_PASSWD,
+                               TEST_SALT, TEST_ORG)
+    # assert(usr.create_user(KNOWN_TEST_USER, VALID_PASSWD)
+    #        == usr.EMAIL_EXISTS)
+    # assert(usr.create_user(gen_new_user_email(),
+    #                        VALID_PASSWD)
+    #                        == usr.SUCCESS)
+    assert ret == usr.SUCCESS
+    usr.del_user(KNOWN_TEST_USER)

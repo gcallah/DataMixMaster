@@ -3,7 +3,7 @@
 """
 This file contains the tests for api.py.
 """
-from dataset.api import _bld_url, PARAMS, URL, VAR_PARAMS
+from datasource.fetch_from_url import _bld_url, PARAMS, URL, VAR_PARAMS
 
 
 def test_bld_url_no_param():

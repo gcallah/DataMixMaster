@@ -2,27 +2,32 @@
 This is our interface to our user data.
 """
 import uuid
-import os
 
 import common.log as lg
 
 import data.db_connect as dbc
+from user_auth.password import hash_pw
 
 
 SUCCESS = 0
 EMAIL_EXISTS = -1
 EMAIL_DOESNT_EXIST = -2
+PW_INVALID = -3  # TODO: check that this is an okay return
 
 
 db_nm = dbc.get_db_variant('userDB')
 USER_COLLECT = 'users'
+FIRST_NM = 'first_name'
+LAST_NM = 'last_name'
 EMAIL = 'email'
+SALT = 'salt'
 PASSWD = 'passwd'
+ORG = 'organization'
 KEY = 'key'
-USE_MONGO = os.environ.get('USE_MONGO', False)
+NUM_LOGINS = 'num_logins'
 
-if USE_MONGO:
-    dbc.connectDB()
+
+dbc.connectDB()
 
 
 def _gen_key():
@@ -42,7 +47,8 @@ def fetch_user(user_email):
                          filters={EMAIL: user_email})
 
 
-def create_user(email: str, passwd: str):
+def create_user(email: str, firstname: str, lastname: str,
+                passwd: str, salt: str, org: str):
     """
     Creates a new user.
     If the user email exists, return EMAIL_EXISTS.
@@ -54,24 +60,32 @@ def create_user(email: str, passwd: str):
         new_key = _gen_key()
         dbc.insert_doc(db_nm, USER_COLLECT,
                        {EMAIL: email,
+                        FIRST_NM: firstname,
+                        LAST_NM: lastname,
                         PASSWD: passwd,
-                        KEY: new_key})
+                        SALT: salt,
+                        ORG: org,
+                        KEY: new_key,
+                        NUM_LOGINS: 0})
         return SUCCESS
 
 
-def del_user(email: str, passwd: str):
+def del_user(email: str):
     """
     Deletes a user.
     If the user email doesn't exist,
         return EMAIL_DOESNT_EXIST.
+    If the input password is invalid
+        return PW_INVALID
     Otherwise, return SUCCESS
     """
     if not user_exists(email):
         return EMAIL_DOESNT_EXIST
     else:
         dbc.del_one(db_nm, USER_COLLECT,
-                    {EMAIL: email,
-                     PASSWD: passwd})
+                    {EMAIL: email})
+        # Note: since emails are unique we
+        # dont need to filter for password
         return SUCCESS
 
 
@@ -85,28 +99,64 @@ def user_exists(user_email: str):
     return user is not None
 
 
-def are_creds_ok(user_email: str, passwd: str):
+def are_creds_ok(user_email: str, passwd: str):  # noqa CFQ004
     """
-    Is this password for this user valid?
+    Is this password/email/names/org for this user valid?
     Here is where we can put salt, pepper, and
     whatever other fancy spices we want!
     Right now it is just a straight compare.
     """
+    if user_email is None:
+        return False
+    if passwd is None:
+        return False
     user = fetch_user(user_email)
     lg.log_debug(f"{user=}")
     if user is None:
         return False
-    return user.get(PASSWD, None) == passwd
+    if user.get(FIRST_NM, None) is None:
+        return False
+    if user.get(LAST_NM, None) is None:
+        return False
+    if user.get(SALT, None) is None:
+        return False
+    if user.get(ORG, None) is None:
+        return False
+    if not is_passwd_valid(user_email, passwd):
+        # checks that salt hashes password
+        return False
+    if len(dbc.fetch_all(db_nm, USER_COLLECT, {EMAIL: user_email})) > 1:
+        # checks that the user's email is unique
+        return False
+    return True
 
 
-def get_user_key(user_email: str, passwd: str):
+def get_user_key(email: str):
     """
     Return a key this user can use to "stay logged in."
     (Whatever the app decides that means.)
     Return None if bad credentials.
     """
-    if are_creds_ok(user_email, passwd):
-        user = fetch_user(user_email)
-        return user.get(KEY, None)
-    else:
-        return None
+    user = fetch_user(email)
+    return user.get(KEY, None)
+
+
+def incr_login(email: str):
+    """
+    adds 1 to the user's login counter
+    """
+    user = fetch_user(email)
+    # TODO: check if this updates db
+    dbc.update_fld(db_nm, USER_COLLECT, {EMAIL: email},
+                   NUM_LOGINS, user.get(NUM_LOGINS, None)+1)
+
+
+def is_passwd_valid(email: str, pw: str) -> True:
+    """
+    Checks that the user's entered password is valid. Returns false if
+    the password is invalid.
+    """
+    user = fetch_user(email)
+    if user.get(PASSWD, None) != hash_pw(user.get(SALT, None), pw):
+        return False
+    return True

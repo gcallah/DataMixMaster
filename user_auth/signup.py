@@ -1,5 +1,5 @@
 from exceptions.exceptions import UserAlreadyExists
-# import data.users as usr
+import data.users as usr
 
 from user_auth.login import login
 from user_auth.models import User
@@ -44,6 +44,10 @@ def signup(email: str,
 def _check_if_exists(email: str) -> None:
     if User.get(email):
         raise UserAlreadyExists("A user with that email already exists.")
+    # if usr.user_exists(email):  # mongodb equivalent
+    #     return True
+    # else:
+    #     return False
 
 
 def _create_user(email: str,
@@ -56,7 +60,10 @@ def _create_user(email: str,
     """
     salt = utils.gen_salt()
     # here we will ALSO create the Mongo user record.
-    # usr.create_user(email, pw)
+    usr.create_user(email.lower(),
+                    fname, lname,
+                    hash_pw(salt, pw),
+                    salt, org)
     User(
         email=email.lower(),
         first_name=fname,

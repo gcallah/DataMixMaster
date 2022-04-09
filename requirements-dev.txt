@@ -9,3 +9,4 @@ jupyter
 pdoc3
 nose
 PyGithub
+html5lib

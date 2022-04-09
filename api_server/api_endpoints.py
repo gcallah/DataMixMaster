@@ -34,7 +34,7 @@ import data.apis as apis
 import data.utils.api_summary as apisum
 
 import dataset.data_set as ds
-import dataset.api as dsapi
+import datasource.fetch_from_url as ffu
 import api_server.api_common as acmn
 from api_server.client import get_page
 import api_server.req_handler as rh
@@ -99,6 +99,7 @@ reset_pw_fields = api.model('ResetPassword', {
 LIST = 'list'
 MAP = 'map'
 CREATE = 'create'
+UPLOAD = 'upload'
 FORMS = 'forms'
 SIGNUP = '/signup'
 LOGIN = '/login'
@@ -137,12 +138,14 @@ RESET_PW_W_NS = f'/{ACCOUNT}{RESET_PW}'
 VALID_KEY_W_NS = f'/{ACCOUNT}{VALID_KEY}'
 FETCH_W_NS = f'/{APIS}{FETCH}'
 CATS_W_NS = f'/{API_TYPES}{CATS}'
+KEY_TYPES_W_NS = f'/{API_TYPES}{KEY_TYPES}'
 STYPES_W_NS = f'/{API_TYPES}{STYPES}'
 CREATE_API_W_NS = f'/{ADD_API}{CREATE_API}'
 API_FORM_W_NS = f'/{ADD_API}{API_FORM}'
 
 # For the frontend:
 ENDPOINTS_MAP = {
+  # These first two are being re-considered:
   'Navbar': '/menubar',
   'QueryForm': '/query/form',
   'APIs': f'/{APIS}',
@@ -195,6 +198,9 @@ class Hello(Resource):
         return {"message": "Hello, World!"}
 
 
+EP_MAP = 'Endpoint Map'
+
+
 @endpoints.route(f'/{MAP}')
 class EndpointsMap(Resource):
     """
@@ -202,9 +208,9 @@ class EndpointsMap(Resource):
     """
     def get(self):
         """
-        Returns a map of stypes to their meaning.
+        Returns a map of meaningful names for endpoints to URLs.
         """
-        return {"Endpoint Map": ENDPOINTS_MAP}
+        return {EP_MAP: ENDPOINTS_MAP}
 
 
 @endpoints.route(f'/{LIST}')
@@ -441,6 +447,9 @@ class STypes(Resource):
         return {"STypes": styp.get_valid_stypes()}
 
 
+STYPE_MAP = "SType Map"
+
+
 @api_types.route(f'{STYPES}/{MAP}')
 class STypeMap(Resource):
     """
@@ -451,7 +460,10 @@ class STypeMap(Resource):
         """
         Returns a map of stypes to their meaning.
         """
-        return {"SType Map": styp.get_stype_map()}
+        return {STYPE_MAP: styp.get_stype_map()}
+
+
+KEYTYPE_MAP = 'KeyType Map'
 
 
 @api_types.route(f'{KEY_TYPES}/{MAP}')
@@ -464,7 +476,7 @@ class KeyTypeMap(Resource):
         """
         Returns a map of key types to their meaning.
         """
-        return {"KeyType Map": pk.get_key_type_map()}
+        return {KEYTYPE_MAP: pk.get_key_type_map()}
 
 
 @api_types.route(f'{DOMAINS}/{LIST}')
@@ -480,17 +492,29 @@ class Domains(Resource):
         return {"Domains": dom.get_valid_domains()}
 
 
-@add_api.route(f'/{CREATE}/<source>')
-class AddWBankSource(Resource):
+@add_api.route(f'/{UPLOAD}')
+class UploadDataSource(Resource):
     """
-    Add WorldBank API.
+    Allows the user to add their own data to a query.
+    """
+    @api.response(200, 'Success')
+    @api.response(400, 'Validation Error')
+    @api.expect({})
+    def put(self):
+        pass
+
+
+@add_api.route(f'/{CREATE}/<source>')
+class AddNewDataSource(Resource):
+    """
+    Add a new data source to the db.
     """
     @api.response(200, 'Success')
     @api.response(400, 'Validation Error')
     @api.expect({})
     def put(self, source):
         """
-        Add WorldBank API.
+        Add a new data source.
         Should be idempotent!
         """
         try:
@@ -517,7 +541,7 @@ class ListAPIForms(Resource):
 @add_api.route(f'{API_FORM}/<source>')
 class APIForm(Resource):
     """
-    Fetches form for creating WorldBank API.
+    Fetches form for creating a new API.
     """
     def get(self, source):
         """
@@ -583,7 +607,7 @@ class APIData(Resource):
         """
         args = acmn.get_args(request)
         fmt = args.get(FMT, 'json')  # can't import from converters!
-        return {"API": dsapi.get_api_data(api_id, fmt)}
+        return {"API": ffu.get_api_data(api_id, fmt)}
 
 
 SEARCH_FOR = 'search_for'
@@ -636,6 +660,7 @@ class FetchData(Resource):
 @api.route('/<path:path>')
 class ClientPage(Resource):
     """
+    A catch-all path. Do we really want this?
     Returns information to clients about the menu bar.
     """
     def get(self, path=None):

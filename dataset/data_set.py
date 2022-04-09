@@ -28,10 +28,10 @@ import datasource.col as col
 from datasource.colset import ColSet
 import datasource.primary_key as pk
 import datasource.stype as styp
+from datasource.fetch_from_url import call, URL
 import dataset.time_fmts as tfmt
 import dataset.constants as dsc
 import dataset.discover_key as dkey
-from dataset.api import call, URL
 
 from datasource.parse_resp import extract_df, ORIENTATION, DEF_ORIENTATION
 
@@ -1382,85 +1382,18 @@ TEST_DF1 = pd.DataFrame(columns=[TEST_COL_NM],
                         index=pd.date_range('2020-01-01',
                                             periods=2, freq=styp.MONTHLY,
                                             name=dsc.DATE))
-TEST_DF_NAN = pd.DataFrame(
-    columns=[TEST_COL_NM],
-    data=[np.NaN, np.NaN],
-    index=pd.date_range('2020-01-01',
-                        periods=2, freq=styp.MONTHLY,
-                        name=dsc.DATE)
-)
 TEST_DF2 = pd.DataFrame(columns=[TEST_COL_NM],
                         data=[3, 2],
                         index=pd.date_range('2020-01-01',
                                             periods=2, freq=styp.MONTHLY,
                                             name=dsc.DATE))
-TEST_DF3 = pd.DataFrame(columns=[TEST_COL_NM],
-                        data=[24, 20, 16, 8, 4, 0],
-                        index=pd.date_range('2020-01-01',
-                                            periods=6, freq=styp.MONTHLY,
-                                            name=dsc.DATE))
-TEST_DF4 = pd.DataFrame(columns=[TEST_COL_NM],
-                        data=[1] * 24,
-                        index=pd.date_range('2020-01-01',
-                                            periods=24, freq=styp.DAILY,
-                                            name=dsc.DATE))
+
 TEST_DF_PCNT_CHANGE = pd.DataFrame(
     columns=[TEST_COL_NM],
     data=[0.1, 0.5, -0.7, 0.0, 1.1, -0.2],
     index=pd.date_range('2020-01-01',
                         periods=6, freq=styp.MONTHLY, name=dsc.DATE))
-TEST_DF1M = pd.DataFrame(columns=[TEST_COL_NM],
-                         data=[24],
-                         index=pd.date_range('2020-02-15',
-                                             periods=1, freq=styp.MONTHLY,
-                                             name=dsc.DATE))
-TEST_DF1Q = pd.DataFrame(columns=[TEST_COL_NM],
-                         data=[3],
-                         index=pd.date_range('2020-02-15',
-                                             periods=1, freq=styp.QUARTERLY,
-                                             name=dsc.DATE))
-TEST_DF1Y = pd.DataFrame(columns=[TEST_COL_NM],
-                         data=[24],
-                         index=pd.date_range('2020-03-15',
-                                             periods=1, freq=styp.ANNUALLY,
-                                             name=dsc.DATE))
-TEST_DF2Y = pd.DataFrame(columns=[TEST_COL_NM],
-                         data=[24, 36],
-                         index=pd.date_range('2020-03-15',
-                                             periods=2, freq=styp.ANNUALLY,
-                                             name=dsc.DATE))
-TEST_DF_CURRENT_YR = pd.DataFrame(
-    columns=[TEST_COL_NM],
-    data=[24],
-    index=pd.date_range(f'{tfmt.now().year}-03-15',
-                        periods=1, freq=styp.ANNUALLY, name=dsc.DATE))
-TEST_DF_1W_TUES = pd.DataFrame(columns=[TEST_COL_NM],
-                               data=[1] * 4,
-                               index=pd.date_range('2020-01-07',
-                                                   periods=4, freq=styp.WEEKLY,
-                                                   name=dsc.DATE))
-TEST_DF_1W_FRI = pd.DataFrame(columns=[TEST_COL_NM],
-                              data=[1] * 4,
-                              index=pd.date_range('2020-01-10',
-                                                  periods=4, freq=styp.WEEKLY,
-                                                  name=dsc.DATE))
-# TODO: Init this dataframe like the others. And use TEST_COL_NM for the
-# data column's name.
-TEST_DF_24DAYS = pd.DataFrame(
-    data={
-        TEST_COL_NM: [
-            '1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11',
-            '12', '13', '14', '15', '16', '17', '18', '19', '20', '21',
-            '22', '23', '24'
-        ]
-    },
-    index=pd.date_range(
-        start='2020-01-01',
-        periods=24,
-        freq=styp.DAILY,
-        name=dsc.DATE
-    )
-)
+
 
 TEST_DS1_NM = "test dataset 1"
 TEST_DS1 = DataSet(name=TEST_DS1_NM,
@@ -1471,15 +1404,6 @@ TEST_DS1 = DataSet(name=TEST_DS1_NM,
                              type_=FLOAT64,
                              footnotes=dict())],
                    df=TEST_DF1)
-TEST_DS_NAN = DataSet(
-    name="test dataset NaN",
-    descr="test",
-    dtype=dsc.TIME_SERIES,
-    stype=styp.MONTHLY,
-    cols=[Col(name=TEST_COL_NM,
-              type_=FLOAT64,
-              footnotes=dict())],
-    df=TEST_DF_NAN)
 TEST_DS2 = DataSet(name="test ds 2",
                    descr="test",
                    dtype=dsc.TIME_SERIES,
@@ -1488,94 +1412,6 @@ TEST_DS2 = DataSet(name="test ds 2",
                              type_=FLOAT64,
                              footnotes=dict())],
                    df=TEST_DF2)
-TEST_DS_PCNT_CHANGE = DataSet(name="test ds pcnt change",
-                              descr="test",
-                              dtype=dsc.TIME_SERIES,
-                              stype=styp.MONTHLY,
-                              cols=[Col(name=TEST_COL_NM,
-                                        type_=FLOAT64,
-                                        footnotes=dict())],
-                              df=TEST_DF_PCNT_CHANGE)
-TEST_DS_MONTHLY = DataSet(name="test ds monthly",
-                          descr="test",
-                          dtype=dsc.TIME_SERIES,
-                          stype=styp.MONTHLY,
-                          cols=[Col(name=TEST_COL_NM,
-                                    type_=FLOAT64,
-                                    footnotes=dict())],
-                          df=TEST_DF3)
-TEST_DS_DAILY = DataSet(name="test ds daily",
-                        descr="test",
-                        dtype=dsc.TIME_SERIES,
-                        stype=styp.DAILY,
-                        cols=[Col(name=TEST_COL_NM,
-                                  type_=FLOAT64,
-                                  footnotes=dict())],
-                        df=TEST_DF4)
-TEST_DS_1MON = DataSet(name="test ds 1 month",
-                       descr="test",
-                       dtype=dsc.TIME_SERIES,
-                       stype=styp.MONTHLY,
-                       cols=[Col(name=TEST_COL_NM,
-                                 type_=FLOAT64,
-                                 footnotes=dict())],
-                       df=TEST_DF1M)
-TEST_DS_QUARTER = DataSet(name="test ds 1 month",
-                          descr="test",
-                          dtype=dsc.TIME_SERIES,
-                          stype=styp.QUARTERLY,
-                          cols=[Col(name=TEST_COL_NM,
-                                    type_=FLOAT64,
-                                    footnotes=dict())],
-                          df=TEST_DF1Q)
-TEST_DS_1YR = DataSet(name="test ds 1 year",
-                      descr="test",
-                      dtype=dsc.TIME_SERIES,
-                      stype=styp.ANNUALLY,
-                      cols=[Col(name=TEST_COL_NM,
-                                type_=FLOAT64,
-                                footnotes=dict())],
-                      df=TEST_DF1Y)
-TEST_DS_2YR = DataSet(name="test ds 2 years",
-                      descr="test",
-                      dtype=dsc.TIME_SERIES,
-                      stype=styp.ANNUALLY,
-                      cols=[Col(name=TEST_COL_NM,
-                                type_=FLOAT64,
-                                footnotes=dict())],
-                      df=TEST_DF2Y)
-TEST_DS_CURRENT_YR = DataSet(name="test ds 1 year",
-                             descr="test",
-                             dtype=dsc.TIME_SERIES,
-                             stype=styp.ANNUALLY,
-                             cols=[Col(name=TEST_COL_NM,
-                                       type_=FLOAT64,
-                                       footnotes=dict())],
-                             df=TEST_DF_CURRENT_YR)
-
-# TODO consider changing column type to our integer type?
-TEST_DS_24DAYS = DataSet(name='test',
-                         descr='test transform from monthly to yearly',
-                         dtype=dsc.TIME_SERIES,
-                         stype=styp.DAILY,
-                         cols=[Col(name=TEST_COL_NM, type_=col.OBJECT)],
-                         df=TEST_DF_24DAYS)
-TEST_DS_1W_TUES = DataSet(name="test ds tues weekly",
-                          descr="test",
-                          dtype=dsc.TIME_SERIES,
-                          stype=styp.WEEKLY,
-                          cols=[Col(name=TEST_COL_NM,
-                                    type_=FLOAT64,
-                                    footnotes=dict())],
-                          df=TEST_DF_1W_TUES)
-TEST_DS_1W_FRI = DataSet(name="test ds fri weekly",
-                         descr="test",
-                         dtype=dsc.TIME_SERIES,
-                         stype=styp.WEEKLY,
-                         cols=[Col(name=TEST_COL_NM,
-                                   type_=FLOAT64,
-                                   footnotes=dict())],
-                         df=TEST_DF_1W_FRI)
 
 
 def get_test_dsers(dsers: DataSeries):
@@ -1594,6 +1430,32 @@ def get_test_dset(dset: DataSet):
 
 TEST_DSET_NM = 'test dset'
 TEST_DSET_DESCR = 'test dset descr'
+
+
+def make_test_dates(
+    start: str,
+    num: int,
+    stype: str
+) -> List[str]:
+    """
+    Returns a list of date strings. Can be used to generate the input to
+    make_test_dset below.
+
+    Parameters
+    ----------
+    start : str
+        The start time - format should be YYYY-MM-DD.
+    num : int
+        The number of dates to include.
+    stype: styp.SType
+        The frequency of the result dates.
+    """
+    date_fmt = tfmt.get_date_fmt(styp.SType(stype))
+    return pd.date_range(
+        start=start,
+        periods=num,
+        freq=stype,
+    ).strftime(date_fmt).to_list()
 
 
 def make_test_dset(
@@ -1619,8 +1481,8 @@ def make_test_dset(
         A list of iso-formatted dates (Development hasn't hitherto added
         date*time* indexes, but when that comes, date*times* should
         probably be supported here too.)
-    stype:
-        A
+    stype: styp.SType
+        The result dset's frequency.
     """
     return DataSet(
         name=TEST_DSET_NM,
@@ -1628,7 +1490,7 @@ def make_test_dset(
         df=pd.DataFrame(
             data,
             columns=col_nms,
-            index=pd.DatetimeIndex(dates),
+            index=pd.DatetimeIndex(dates, name=dsc.DATE),
         ),
         cols=[Col(name=col_nm) for col_nm in col_nms],
         dtype=dsc.TIME_SERIES,

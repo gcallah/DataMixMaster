@@ -6,14 +6,18 @@ This file contains the tests for our app's endpoints.
 import http.client as http_client
 from http.client import OK, NOT_FOUND, FORBIDDEN
 import sys
+import html5lib
+import csv
+from io import StringIO
 
 import pytest
 
 import data.cats as cats
 import data.apis as apis
+import datasource.stype as styp
 import dataset.data_set as ds
 from common.params import API_IDS
-import api_server.api_endpoints as endp
+import api_server.api_endpoints as ep
 from api_server.client import (
     TYPE, MENU, TITLE, DEF, CHOICES, URL, METHOD, TEXT,
     DEF_CHOICE, MAIN_MENU
@@ -36,7 +40,7 @@ def test_hello(client):
     """
     See if Hello works.
     """
-    resp_json = client.get(endp.HELLO).get_json()
+    resp_json = client.get(ep.HELLO).get_json()
     assert isinstance(resp_json['message'], str)
 
 
@@ -44,20 +48,40 @@ def test_endpoints(client):
     """
     Test that we can call the "endpoints" endpoint.
     """
-    resp = client.get(f'{endp.ENDPOINTS}/{endp.LIST}')
+    resp = client.get(f'{ep.ENDPOINTS}/{ep.LIST}')
     resp_json = resp.get_json()
+    for endpt in ep.VALID_ENDPOINTS:
+        assert endpt in resp_json[ep.ENDPOINT_STR]
+
+
+def test_endpoints_map(client):
+    """
+    Test that the endpoint map is a dictionary.
+    """
+    resp_json = client.get(f'{ep.ENDPOINTS}/{ep.MAP}').get_json()
+    assert isinstance(resp_json[ep.EP_MAP], dict)
+
+
+def test_keytypes_map(client):
+    """
+    Test that the keytype map is a dictionary.
+    """
+    resp_json = client.get(f'{ep.KEY_TYPES_W_NS}/{ep.MAP}').get_json()
     print(f'{resp_json=}')
-    print(f'{endp.VALID_ENDPOINTS=}')
-    for ep in endp.VALID_ENDPOINTS:
-        print(f'{ep=}')
-        assert ep in resp_json[endp.ENDPOINT_STR]
+    assert isinstance(resp_json[ep.KEYTYPE_MAP], dict)
+
+
+def test_stypes_map(client):
+    resp_json = client.get(f'{ep.STYPES_W_NS}/{ep.MAP}').get_json()
+    for st in resp_json[ep.STYPE_MAP]:
+        assert styp.is_valid_stype(st)
 
 
 def test_apis_list(client, api):
     """
     We should give the client only active APIs.
     """
-    resp = client.get(endp.APIS)
+    resp = client.get(ep.APIS)
     resp_json = resp.get_json()
     assert len(resp_json) > 0
     for api in resp_json.values():
@@ -68,40 +92,54 @@ def test_api_not_found(client):
     """
     Check if user selected API that doesn't exist raises a 404 Error.
     """
-    result = client.get(f'{endp.FETCH_W_NS}?{API_IDS}={NON_EXISTENT_API}')
+    result = client.get(f'{ep.FETCH_W_NS}?{API_IDS}={NON_EXISTENT_API}')
     assert result.status_code == NOT_FOUND
 
 
 def test_change_api_ds_title(client, api):
     """
-    Check if client can change the DataSet's title.
+    Check if client can change the response title.
     """
     new_title = "new_title"
     resp = client.get(
-        f'{endp.FETCH_W_NS}?{API_IDS}={apis.TEST_API_ID}&title={new_title}'
+        f'{ep.FETCH_W_NS}?{API_IDS}={apis.TEST_API_ID}&title={new_title}'
     )
     resp_json = resp.get_json()
     assert resp_json[ds.NAME] == new_title
+
+
+def test_get_api(client, api):
+    """
+    Test that we can fetch the "raw" data from an api.
+    """
+    resp = client.get(f'{ep.APIS}/{apis.TEST_API_ID}')
+    assert resp.status_code == OK
 
 
 def test_fetch_get_api_ids(client, api):
     """
     Test that we can fetch from a single api from GET /fetch_data
     """
-    resp = client.get(f'{endp.FETCH_W_NS}?{API_IDS}={apis.TEST_API_ID}')
+    resp = client.get(f'{ep.FETCH_W_NS}?{API_IDS}={apis.TEST_API_ID}')
     assert resp.status_code == OK
 
 
 def test_csv_fetch(client, api):
-    resp = client.get(f'{endp.FETCH_W_NS}?{API_IDS}={apis.TEST_API_ID}&fmt=csv')
+    resp = client.get(f'{ep.FETCH_W_NS}?{API_IDS}={apis.TEST_API_ID}&fmt=csv')
     assert resp.status_code == OK
-    # TODO: assert the response is parsable as csv
+    f = StringIO(str(resp.get_data()))
+    # let's try to run it through the csv reader:
+    reader = csv.reader(f)
+    for row in reader:
+        assert isinstance(row, list)
 
 
 def test_html_fetch(client, api):
-    resp = client.get(f'{endp.FETCH_W_NS}?{API_IDS}={apis.TEST_API_ID}&fmt=html')
+    resp = client.get(f'{ep.FETCH_W_NS}?{API_IDS}={apis.TEST_API_ID}&fmt=html')
     assert resp.status_code == OK
-    # TODO: assert the response is parsable as html
+    parser = html5lib.HTMLParser(strict=True)
+    # The parser will raise an exception for bad HTML, no need for assertion.
+    parser.parse(resp.get_data())
 
 
 def test_get_apis_by_subset(client, api):
@@ -111,7 +149,7 @@ def test_get_apis_by_subset(client, api):
     TODO: This test should create a second api whose category does
     not belong to the given subset.
     """
-    resp = client.get(f'{endp.APIS}?{endp.SUBSET}={apis.TEST_SUBSET}')
+    resp = client.get(f'{ep.APIS}?{ep.SUBSET}={apis.TEST_SUBSET}')
     api_dict = resp.get_json()
     assert len(api_dict) > 0
     for api_id in api_dict:
@@ -141,5 +179,5 @@ def test_404(client):
 
 @pytest.mark.skip("Need to mock out testing stripe calls.")
 def test_create_checkout_session(client):
-    resp = client.post(endp.CHECKOUT_SESSION)
+    resp = client.post(ep.CHECKOUT_SESSION)
     assert resp.status_code == http_client.SEE_OTHER
