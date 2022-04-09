@@ -1528,6 +1528,32 @@ TEST_DSET_NM = 'test dset'
 TEST_DSET_DESCR = 'test dset descr'
 
 
+def make_test_dates(
+    start: str,
+    num: int,
+    stype: str
+) -> List[str]:
+    """
+    Returns a list of date strings. Can be used to generate the input to
+    make_test_dset below.
+
+    Parameters
+    ----------
+    start : str
+        The start time - format should be YYYY-MM-DD.
+    num : int
+        The number of dates to include.
+    stype: styp.SType
+        The frequency of the result dates.
+    """
+    date_fmt = tfmt.get_date_fmt(styp.SType(stype))
+    return pd.date_range(
+        start=start,
+        periods=num,
+        freq=stype,
+    ).strftime(date_fmt).to_list()
+
+
 def make_test_dset(
     col_nms: List[str],
     data: List[List[str]],
@@ -1551,8 +1577,8 @@ def make_test_dset(
         A list of iso-formatted dates (Development hasn't hitherto added
         date*time* indexes, but when that comes, date*times* should
         probably be supported here too.)
-    stype:
-        A
+    stype: styp.SType
+        The result dset's frequency.
     """
     return DataSet(
         name=TEST_DSET_NM,

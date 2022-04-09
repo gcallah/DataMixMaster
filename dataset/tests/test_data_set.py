@@ -632,3 +632,29 @@ def test_make_test_dset():
     assert len(dset) == len(data)
     assert dset.stype == styp.SType(styp.MONTHLY)
     assert len(dset.cols) == len(col_nms)
+
+
+def test_make_test_dates():
+    """
+    Test that we can generate date strings.
+    """
+    assert ds.make_test_dates(
+        start='2020-01-01',
+        num=0,
+        stype=styp.DAILY
+    ) == []
+    assert ds.make_test_dates(
+        start='2020-01-01',
+        num=3,
+        stype=styp.DAILY
+    ) == ['2020-01-01', '2020-01-02', '2020-01-03']
+    assert ds.make_test_dates(
+        start='2020-01-01',
+        num=3,
+        stype=styp.MONTHLY
+    ) == ['2020-01', '2020-02', '2020-03']
+    assert ds.make_test_dates(
+        start='2020-01-01',
+        num=3,
+        stype=styp.ANNUALLY
+    ) == ['2020', '2021', '2022']
