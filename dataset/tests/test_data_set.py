@@ -211,7 +211,13 @@ def test_not_eq():
     """
     Test DataSet __eq__ method where two DS don't ==.
     """
-    assert ds.TEST_DS1 != ds.TEST_DS2
+    dset2 = ds.make_test_dset(
+        col_nms=['a'],
+        data=[[3], [2]],
+        dates=ds.make_test_dates('2020-01-01', 2, styp.MONTHLY),
+        stype=styp.MONTHLY,
+    )
+    assert ds.TEST_DS1 != dset2
 
 
 @patch('dataset.data_set.call')

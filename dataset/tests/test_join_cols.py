@@ -87,8 +87,21 @@ def test_join_cols_with_repeat_names():
     we rename these columns so they don't conflict and make sure the new
     names are updated wherever the column names are stored.
     """
-    dset1 = copy.deepcopy(ds.TEST_DS1)
-    dset2 = copy.deepcopy(ds.TEST_DS2)
+    dset1 = ds.make_test_dset(
+        col_nms=['a'],
+        data=[[1], [2]],
+        dates=ds.make_test_dates('2020-01-01', 2, styp.MONTHLY),
+        stype=styp.MONTHLY,
+    )
+    dset1.name = 'first dset'
+    dset2 = ds.make_test_dset(
+        col_nms=['a'],
+        data=[[3], [2]],
+        dates=ds.make_test_dates('2020-01-01', 2, styp.MONTHLY),
+        stype=styp.MONTHLY,
+    )
+    dset2.name = 'second dset'
     assert dset1.cols[0].name == dset2.cols[0].name
     dset = ds.join_cols([dset1, dset2])
+    print(f'{dset=}')
     assert dset.cols[0].name != dset.cols[1].name
