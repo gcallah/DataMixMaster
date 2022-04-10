@@ -175,7 +175,7 @@ class DataSource(ABC):
             raise ValueError(f'Bad value for format: {fmt=}')
         self.format = fmt
         self.cols = SourceColSet(cols)
-        self.data = None  # Where to populate the data.
+        self.data = None  # Where to put the data.
         if DESCR in kwargs:
             if not isinstance(kwargs[DESCR], str):
                 raise TypeError(f'Bad type for descr: {type(kwargs[DESCR])=}')
@@ -203,6 +203,9 @@ class DataSource(ABC):
 
     def get_id(self):
         return self.API_ID
+
+    def get_data(self):
+        return self.data
 
     def to_db(self, pass_phrase=None):
         """

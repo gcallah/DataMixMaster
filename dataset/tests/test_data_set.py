@@ -220,7 +220,7 @@ def test_not_eq():
     assert ds.TEST_DS1 != dset2
 
 
-@patch('dataset.data_set.call')
+@patch('dataset.data_set.fetch_data')
 def test_user_supplied_column(call):
     """
     Test that the user can insert a column with a single, repeated entry.
@@ -253,7 +253,7 @@ def test_user_supplied_column(call):
     assert set(dset.data.columns) == {"metal", COL1, COL2}
 
 
-@patch('dataset.data_set.call')
+@patch('dataset.data_set.fetch_data')
 def test_weekly_json(call):
     """
     Test getting a weekly time series json response.
@@ -261,7 +261,7 @@ def test_weekly_json(call):
     assert True
 
 
-@patch('dataset.data_set.call')
+@patch('dataset.data_set.fetch_data')
 def test_quarterly_json(call):
     """
     Test getting a quarterly time series json response.
@@ -270,7 +270,7 @@ def test_quarterly_json(call):
     assert True
 
 
-@patch('dataset.data_set.call')
+@patch('dataset.data_set.fetch_data')
 def test_drop_cols(call):
     """
     Test that the user can insert a column with a single, repeated entry.
@@ -308,7 +308,7 @@ def test_drop_cols(call):
     assert set(dset.data.columns) == {COL1, COL2}
 
 
-@patch('dataset.data_set.call')
+@patch('dataset.data_set.fetch_data')
 def test_rename_cols(call):
     """
     Test that the user can rename columns in the API DB.
@@ -600,7 +600,6 @@ def test_l2s_cumulative_2():
 
         dates=['2020-12-31', '2021-12-31'],
         stype=styp.ANNUALLY,
-        
     )
     dset.get_col_by_nm('a').domain = CUMULATIVE_DOM
     dset.longer_time_to_shorter(stype_str=styp.MONTHLY)
@@ -634,7 +633,7 @@ def test_set_period():
     assert dset.get_time_freq() == 1
 
 
-@patch('dataset.data_set.call')
+@patch('dataset.data_set.fetch_data')
 def test_reading_cols_from_apis_db(call):
     """
     Test that we can read column information from "cols" in API db.
