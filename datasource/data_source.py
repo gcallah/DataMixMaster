@@ -13,11 +13,12 @@ import data.apis as apis
 import data.auth as auth
 import data.cats as cats
 import datasource.domain as dom
+import datasource.dtype as dtyp
 import datasource.stype as styp
 
 RAND_ID_LEN = 12
 
-TIME_SERIES = apis.TIME_SERIES
+TIME_SERIES = dtyp.TIME_SERIES
 NO_PERMISSION = -5
 
 A_KNOWN_CAT_CODE = cats.A_KNOWN_CAT_CODE

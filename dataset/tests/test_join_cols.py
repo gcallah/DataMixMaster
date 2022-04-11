@@ -7,9 +7,9 @@ import pandas as pd
 import pytest
 
 from datasource.col import Col
+import datasource.dtype as dtyp
 import datasource.stype as styp
 import datasource.primary_key as pk
-import dataset.constants as dsc
 import dataset.data_set as ds
 
 TEST_DATA_DIR = pathlib.Path(os.getenv('TEST_DATA_DIR', '../test_data'))
@@ -20,7 +20,7 @@ def test_overlap_join():
     Test joining two DataSets whose primary key overlaps somewhat,
     but not entirely.
     """
-    common_pk_nm = pk.get_common_pk_nm(dsc.TIME_SERIES, styp.DAILY)
+    common_pk_nm = pk.get_common_pk_nm(dtyp.TIME_SERIES, styp.DAILY)
 
     index = pd.date_range(start='1/1/2020',
                           periods=3,
@@ -34,7 +34,7 @@ def test_overlap_join():
 
     ds1 = ds.DataSet(name='test',
                      descr='test ds that starts on jan 1st 2020',
-                     dtype=dsc.TIME_SERIES,
+                     dtype=dtyp.TIME_SERIES,
                      stype=styp.DAILY,
                      cols=cols,
                      df=df1)
@@ -51,7 +51,7 @@ def test_overlap_join():
 
     ds2 = ds.DataSet(name='test',
                      descr='test ds that starts on jan 2nd 2020',
-                     dtype=dsc.TIME_SERIES,
+                     dtype=dtyp.TIME_SERIES,
                      stype=styp.DAILY,
                      cols=cols,
                      df=df2)

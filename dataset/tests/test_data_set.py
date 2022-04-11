@@ -12,11 +12,11 @@ import pathlib
 import pytest
 
 import datasource.domain as dom
+import datasource.dtype as dtyp
 import datasource.stype as styp
 import datasource.col as col
 import datasource.primary_key as pk
 import dataset.time_fmts as tfmt
-import dataset.constants as dsc
 import dataset.data_set as ds
 
 from datasource.col import Col, DATA_DESCR, DEF_DATA_DESCR
@@ -96,7 +96,7 @@ def test_get_common_pk_nm():
     """
     WEEK needs a number before it to be a valid stype.
     """
-    assert isinstance(pk.get_common_pk_nm(dsc.TIME_SERIES, f"1{tfmt.WEEK}"), str)
+    assert isinstance(pk.get_common_pk_nm(dtyp.TIME_SERIES, f"1{tfmt.WEEK}"), str)
 
 
 def test_floor_month():
@@ -169,7 +169,7 @@ def test_len_w_data():
     """
     Test len method works when the DataSet has data.
     """
-    common_pk_nm = pk.get_common_pk_nm(dsc.TIME_SERIES, styp.DAILY)
+    common_pk_nm = pk.get_common_pk_nm(dtyp.TIME_SERIES, styp.DAILY)
 
     index = pd.date_range(start='1/1/2020',
                           periods=3,
@@ -184,7 +184,7 @@ def test_len_w_data():
 
     ds1 = DataSet(name='test',
                   descr='test ds that starts on jan 1st 2020',
-                  dtype=dsc.TIME_SERIES,
+                  dtype=dtyp.TIME_SERIES,
                   stype=styp.DAILY,
                   df=df1)
 
@@ -229,7 +229,7 @@ def test_user_supplied_column(call):
         ADD_COLS: {
             "metal": "gold"
         },
-        ds.DTYPE: dsc.TIME_SERIES,
+        ds.DTYPE: dtyp.TIME_SERIES,
         styp.STYPE: '1MS',
         COL_HDR_PATH: ['observations'],
         COL_HDR_KIND: KEY,
@@ -277,7 +277,7 @@ def test_drop_cols(call):
     """
     api = {
         DROP_COLS: ['realtime_start', 'realtime_end', 'not-a-col-in-the-data'],
-        ds.DTYPE: dsc.TIME_SERIES,
+        ds.DTYPE: dtyp.TIME_SERIES,
         styp.STYPE: '1MS',
         COL_HDR_PATH: ['observations'],
         COL_HDR_KIND: KEY,
@@ -318,7 +318,7 @@ def test_rename_cols(call):
             COL1: 'new name 1',
             COL2: 'new name 2'
         },
-        ds.DTYPE: dsc.TIME_SERIES,
+        ds.DTYPE: dtyp.TIME_SERIES,
         styp.STYPE: styp.MONTHLY,
         COL_HDR_PATH: ['observations'],
         COL_HDR_KIND: KEY,
@@ -353,7 +353,7 @@ def test_data_set_copy():
         name='test',
         descr='test descr',
         tag='tag',
-        dtype=dsc.TIME_SERIES,
+        dtype=dtyp.TIME_SERIES,
         stype=styp.DAILY,
         our_hdrs=dict(hdr='val'),
         api_resp_hdrs=dict(resp_code='things went well!'),
@@ -649,7 +649,7 @@ def test_reading_cols_from_apis_db(call):
                 ds.DROP: True
             }
         },
-        ds.DTYPE: dsc.TIME_SERIES,
+        ds.DTYPE: dtyp.TIME_SERIES,
         styp.STYPE: styp.MONTHLY,
         COL_HDR_PATH: ['observations'],
         COL_HDR_KIND: KEY,

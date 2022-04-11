@@ -27,10 +27,10 @@ from datasource.col import Col
 import datasource.col as col
 from datasource.colset import ColSet
 import datasource.primary_key as pk
+import datasource.dtype as dtyp
 import datasource.stype as styp
 from datasource.fetch_from_url import fetch_data, URL
 import dataset.time_fmts as tfmt
-import dataset.constants as dsc
 import dataset.discover_key as dkey
 
 from datasource.parse_resp import extract_df, ORIENTATION, DEF_ORIENTATION
@@ -167,7 +167,7 @@ def _type_index(dtype, stype_str, df, pk_fmt):
     """
     Type-casts DataFrame index.
     """
-    if dtype == dsc.TIME_SERIES:
+    if dtype == dtyp.TIME_SERIES:
         df.index = pd.to_datetime(df.index, format=pk_fmt)
         fmt = tfmt.get_date_fmt(styp.SType(stype_str))
         df.index = df.index.strftime(fmt)
@@ -313,8 +313,8 @@ class DataSeries(object):
     def __init__(self, series: pd.Series):
         self.series = series
         self._FLOOR_METHODS = {
-            (dsc.TIME_SERIES, 'M'): self._floor_month,
-            (dsc.TIME_SERIES, 'Y'): self._floor_year
+            (dtyp.TIME_SERIES, 'M'): self._floor_month,
+            (dtyp.TIME_SERIES, 'Y'): self._floor_year
         }
 
     def __contains__(self, val):
@@ -465,7 +465,7 @@ class DataSet(object):
         df_json_str = json.dumps(ds_json[DATA])
         df = pd.read_json(df_json_str, orient=DEF_DF_JSON_ORIENT)
         df.index = df.index.astype('string')
-        if dtype == dsc.TIME_SERIES:
+        if dtype == dtyp.TIME_SERIES:
             df.index = pd.to_datetime(df.index)
         # TODO: If the index doesn't get a name from the json
         # find and use the common primary key name for it
@@ -481,7 +481,7 @@ class DataSet(object):
                  name: str,
                  descr: str,
                  tag: str = None,
-                 dtype: str = None,
+                 dtype: str = dtyp.TIME_SERIES,
                  stype=None,
                  our_hdrs: dict = None,
                  api_resp_hdrs: dict = None,
@@ -573,7 +573,7 @@ class DataSet(object):
         return self.data.set_index(new_index)
 
     def is_time_series(self):
-        return self.dtype == dsc.TIME_SERIES
+        return self.dtype == dtyp.TIME_SERIES
 
     def get_col_by_nm(self, nm: str):
         """
@@ -1367,7 +1367,7 @@ TEST_SERIES = pd.Series(
         '2020-01-01',
         periods=3,
         freq='1MS',
-        name=dsc.DATE
+        name=dtyp.DATE
     )
 )
 
@@ -1381,13 +1381,13 @@ TEST_DF1 = pd.DataFrame(columns=[TEST_COL_NM],
                         data=[1, 2],
                         index=pd.date_range('2020-01-01',
                                             periods=2, freq=styp.MONTHLY,
-                                            name=dsc.DATE))
+                                            name=dtyp.DATE))
 
 
 TEST_DS1_NM = "test dataset 1"
 TEST_DS1 = DataSet(name=TEST_DS1_NM,
                    descr="test",
-                   dtype=dsc.TIME_SERIES,
+                   dtype=dtyp.TIME_SERIES,
                    stype=styp.MONTHLY,
                    cols=[Col(name=TEST_COL_NM,
                              type_=FLOAT64,
@@ -1471,10 +1471,10 @@ def make_test_dset(
         df=pd.DataFrame(
             data,
             columns=col_nms,
-            index=pd.DatetimeIndex(dates, name=dsc.DATE),
+            index=pd.DatetimeIndex(dates, name=dtyp.DATE),
         ),
         cols=[Col(name=col_nm) for col_nm in col_nms],
-        dtype=dsc.TIME_SERIES,
+        dtype=dtyp.TIME_SERIES,
         stype=stype,
     )
 
@@ -1499,12 +1499,12 @@ def from_csv_file(file_path: typing.Union[str, pathlib.Path]) -> DataSet:
     """
     Creates a DataSet from a CSV file.
     """
-    df = pd.read_csv(file_path, index_col=dsc.DATE)
+    df = pd.read_csv(file_path, index_col=dtyp.DATE)
     df.index = pd.to_datetime(df.index)
     return DataSet(
         name=str(file_path),
         descr=str(file_path),
-        dtype=dsc.TIME_SERIES,
+        dtype=dtyp.TIME_SERIES,
         stype=_infer_stype(df),
         df=df,
         cols=[
@@ -1665,9 +1665,9 @@ def _no_common_index(dss: List[DataSet]) -> bool:
 
 
 _FLOOR_METHODS = {
-    (dsc.TIME_SERIES, tfmt.MONTH): DataSet._floor_month,
-    (dsc.TIME_SERIES, tfmt.YEAR): DataSet._floor_year,
-    (dsc.TIME_SERIES, tfmt.QUARTER): DataSet._floor_quarter,
+    (dtyp.TIME_SERIES, tfmt.MONTH): DataSet._floor_month,
+    (dtyp.TIME_SERIES, tfmt.YEAR): DataSet._floor_year,
+    (dtyp.TIME_SERIES, tfmt.QUARTER): DataSet._floor_quarter,
 }
 # maps domain types to the default method used to transform
 # a dataset from a longer time to a shorter one.

@@ -11,10 +11,10 @@ import pandas as pd
 import pytest
 
 import datasource.domain as dom
+import datasource.dtype as dtyp
 import datasource.stype as styp
 import datasource.col as col
 import datasource.primary_key as pk
-import dataset.constants as dsc
 import dataset.data_set as ds
 from dataset.data_set import Col
 from datasource.parse_resp import HORIZONTAL, VERTICAL
@@ -437,7 +437,6 @@ def test_default_column_specs_upsample(from_api_call):
                       columns=col_nms)
     dset = ds.DataSet(name='test',
                    descr='test transform from yearly to monthly',
-                   dtype=dsc.TIME_SERIES,
                    stype=styp.ANNUALLY,
                    cols=cols,
                    df=df)
@@ -479,7 +478,6 @@ def test_reorient(from_api_call):
                       columns=col_nms)
     dset = ds.DataSet(name="test ds",
                       descr="test ds",
-                      dtype=dsc.TIME_SERIES,
                       stype=styp.MONTHLY,
                       df=df,
                       orientation=HORIZONTAL,
@@ -543,7 +541,6 @@ def test_remove_nan_rows(from_api_call):
     dset = ds.DataSet(
         name="test ds",
         descr="test ds",
-        dtype=dsc.TIME_SERIES,
         stype=styp.MONTHLY,
         df=df,
         cols=[Col(name=nm, type_=col.UNKNOWN) for nm in col_nms],
@@ -627,7 +624,7 @@ def test_col_formats(from_api_call):
     Test that the AQL query can format the DataSet's columns.
     """
     index = pd.date_range(start='1/1/2020', periods=3, freq=styp.DAILY)
-    index.name = pk.get_common_pk_nm(dsc.TIME_SERIES, styp.DAILY)
+    index.name = pk.get_common_pk_nm(styp.DAILY)
     data = [[.1, .2, .3],
             [.11, .22, .33],
             [.111, .222, .333]]
@@ -638,7 +635,6 @@ def test_col_formats(from_api_call):
     cols = [Col(name=col_nm, type_=col.UNKNOWN) for col_nm in col_nms]
     dset = ds.DataSet(name="test ds",
                       descr="test ds",
-                      dtype=dsc.TIME_SERIES,
                       stype=styp.MONTHLY,
                       cols=cols,
                       df=df
@@ -760,7 +756,7 @@ def test_index_shift(from_api_call):
     Test adjusting the index by a timedelta.
     """
     index = pd.date_range(start='1/1/2020', periods=3, freq=styp.DAILY)
-    index.name = pk.get_common_pk_nm(dsc.TIME_SERIES, styp.DAILY)
+    index.name = pk.get_common_pk_nm(styp.DAILY)
     data = [['1', '2', '3'],
             ['11', '22', '33'],
             ['111', '222', '333']]
@@ -775,7 +771,6 @@ def test_index_shift(from_api_call):
     ]
     dset = ds.DataSet(name='test',
                       descr='test transform from monthly to yearly',
-                      dtype=dsc.TIME_SERIES,
                       stype=styp.DAILY,
                       cols=cols,
                       df=df)
@@ -805,7 +800,7 @@ def test_row_filter(from_api_call):
     a specified value.
     """
     index = pd.date_range(start='1/1/2020', periods=3, freq=styp.DAILY)
-    index.name = pk.get_common_pk_nm(dsc.TIME_SERIES, styp.DAILY)
+    index.name = pk.get_common_pk_nm(dtyp.TIME_SERIES, styp.DAILY)
     data = [['1', '2', '3'],
             ['11', '22', '33'],
             ['111', '222', '333']]
@@ -820,7 +815,6 @@ def test_row_filter(from_api_call):
     ]
     dset = ds.DataSet(name='test',
                       descr='test transform from monthly to yearly',
-                      dtype=dsc.TIME_SERIES,
                       stype=styp.DAILY,
                       cols=cols,
                       df=df)
@@ -848,7 +842,7 @@ def test_select_columns(from_api_call):
     and exclude the others.
     """
     index = pd.date_range(start='1/1/2020', periods=3, freq=styp.DAILY)
-    index.name = pk.get_common_pk_nm(dsc.TIME_SERIES, styp.DAILY)
+    index.name = pk.get_common_pk_nm(dtyp.TIME_SERIES, styp.DAILY)
     data = [[1, 2, 3],
             [11, 22, 33],
             [111, 222, 333]]
@@ -863,7 +857,6 @@ def test_select_columns(from_api_call):
     ]
     dset = ds.DataSet(name='test',
                       descr='test transform from monthly to yearly',
-                      dtype=dsc.TIME_SERIES,
                       stype=styp.DAILY,
                       cols=cols,
                       df=df)
@@ -893,7 +886,7 @@ def test_filter_by_start_date(from_api_call):
     Test that we can filter out rows earlier than the given start date.
     """
     index = pd.date_range(start='2020-01-01', periods=24, freq=styp.DAILY)
-    index.name = pk.get_common_pk_nm(dsc.TIME_SERIES, styp.DAILY)
+    index.name = pk.get_common_pk_nm(dtyp.TIME_SERIES, styp.DAILY)
     data = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12,
             13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24]
     col_nms = ['val']
@@ -905,7 +898,6 @@ def test_filter_by_start_date(from_api_call):
     ]
     dset = ds.DataSet(name='test',
                       descr='test transform from monthly to yearly',
-                      dtype=dsc.TIME_SERIES,
                       stype=styp.DAILY,
                       cols=cols,
                       df=df)
@@ -934,7 +926,7 @@ def test_downsample_origin(from_api_call):
     Test adjusting the origin when downsampling.
     """
     index = pd.date_range(start='2020-01-01', periods=24, freq=styp.DAILY)
-    index.name = pk.get_common_pk_nm(dsc.TIME_SERIES, styp.DAILY)
+    index.name = pk.get_common_pk_nm(dtyp.TIME_SERIES, styp.DAILY)
     data = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12,
             13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24]
     col_nms = ['val']
@@ -946,7 +938,6 @@ def test_downsample_origin(from_api_call):
     ]
     dset = ds.DataSet(name='test',
                  descr='test transform from monthly to yearly',
-                 dtype=dsc.TIME_SERIES,
                  stype=styp.DAILY,
                  cols=cols,
                  df=df)
@@ -1030,7 +1021,6 @@ def test_join_two(mock_api_call):
     ds1 = ds.DataSet(
         name='ds1',
         descr='ds1',
-        dtype=dsc.TIME_SERIES,
         stype='1YS',
         cols=[
             Col(name='a', type_=col.UNKNOWN),
@@ -1048,7 +1038,6 @@ def test_join_two(mock_api_call):
     ds2 = ds.DataSet(
         name='ds2',
         descr='ds2',
-        dtype=dsc.TIME_SERIES,
         stype='1YS',
         cols=[
             Col(name='c', type_=col.UNKNOWN),
@@ -1077,7 +1066,6 @@ def test_join_two(mock_api_call):
     correct_ds = ds.DataSet(
         name='ds1 + ds2',
         descr='ds1 + ds2',
-        dtype=dsc.TIME_SERIES,
         stype='1YS',
         cols=[
             Col(name='a', type_=col.UNKNOWN),
