@@ -35,7 +35,7 @@ FAILED_API_CALL_EX_CODE = 500
 
 
 def print_response(http_code, payload):
-    print(f'{RESP_SEP}{http_code}{FLD_SEP}{payload}')
+    print(f'{RESP_SEP}{http_code}{FLD_SEP}{payload}{RESP_SEP}')
 
 
 def fetch_ds() -> ds.DataSet:
@@ -132,6 +132,7 @@ def _add_post_join(
 
 
 def main():
+    print('Running sub-process')
     try:
         lg.log_debug("In sub-process; fetching data set.")
         dset = fetch_ds()
