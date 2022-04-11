@@ -37,7 +37,7 @@ import dataset.data_set as ds
 import datasource.fetch_from_url as ffu
 import api_server.api_common as acmn
 from api_server.client import get_page
-import api_server.req_handler as rh
+import api_server.run_query as rq
 
 app = Flask(__name__)
 app.config['RESTX_ERROR_404_HELP'] = False
@@ -645,16 +645,16 @@ class FetchData(Resource):
                      'title': 'The title of the resulting DataSet',
                      'freq': 'The desired result frequency of the result '
                              'dataset.',
-                     rh.ORIGIN: 'A date the data should pass through.',
-                     rh.SORT: f'The sort order: {ds.ASC} or {ds.DESC}',
-                     rh.FILTER: f"Which rows should be filtered, if any. "
+                     rq.ORIGIN: 'A date the data should pass through.',
+                     rq.SORT: f'The sort order: {ds.ASC} or {ds.DESC}',
+                     rq.FILTER: f"Which rows should be filtered, if any. "
                                 f"Currently two options are supported: "
-                                f"{rh.STRIP_NAN} and {rh.NO_FILTER}."})
+                                f"{rq.STRIP_NAN} and {rq.NO_FILTER}."})
     def get(self):
         """
         Fetch and format the data for one or more API keys.
         """
-        return rh.handle_fetch_req(request)
+        return rq.handle_fetch_req(request)
 
 
 @api.route('/<path:path>')

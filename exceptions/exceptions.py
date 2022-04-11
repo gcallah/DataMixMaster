@@ -73,14 +73,6 @@ class FetchDataRequestError(ExceptionWithCodeAndMsg):
         super().__init__(INTERNAL_SERVER_ERROR, message)
 
 
-class FileNotFoundErrorWithMsg(ExceptionWithCodeAndMsg):
-    """
-    Raised when a file is not found.
-    """
-    def __init__(self, message):
-        super().__init__(BAD_REQUEST, message)
-
-
 class SubprocessError(ExceptionWithCodeAndMsg):
     """
     Used when subprocess returns an unsuccessful status code.

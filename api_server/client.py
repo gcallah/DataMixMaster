@@ -6,7 +6,7 @@ the client. Our implementation of HATEOAS is spotty at present.
 """
 from http.client import NOT_FOUND
 
-import api_server.req_handler as rh
+import api_server.run_query as rq
 
 TYPE = 'type'
 MENU = 'menu'
@@ -104,14 +104,14 @@ QUERY_FORM_PAGE = {
             VAL: None
         },
         {
-            NAME: rh.SORT,
+            NAME: rq.SORT,
             TYPE: STR,
             VAL: None
         },
         {
-            NAME: rh.FILTER,
+            NAME: rq.FILTER,
             TYPE: STR,
-            VAL: rh.STRIP_NAN
+            VAL: rq.STRIP_NAN
         }
     ],
     URL: "/fetch_data",

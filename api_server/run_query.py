@@ -24,8 +24,12 @@ PROC_REQ_DIR = os.getenv('PROC_REQ_DIR',
 # python executable
 PY_EXEC = os.getenv('PY_EXEC', default='python')
 
+# subprocess response from the rest of stdout
+RESP_SEP = '|?|'
+# and where will it be in the output?
+RESP_FLD = 1
 # separates parts of subprocess response
-SUB_PROC_RESP_SEP = '|||'
+FLD_SEP = '|||'
 
 FMT = 'fmt'
 PAGE = 'page'
@@ -81,13 +85,15 @@ def subproc_fetch(env) -> DataSet:
     if result.stderr:
         lg.log_debug(f'Ran subprocess with result:\n{result.stderr}')
     try:
-        http_code, content = result.stdout.split(SUB_PROC_RESP_SEP)
+        response = result.stdout.split(RESP_SEP)[RESP_FLD]
+        http_code, content = response.split(FLD_SEP)
         http_code = int(http_code)
     except ValueError as err:
         lg.log_error(err)
         raise UnknownSubprocessError(
-            f'\nsubprocess stderr: {result.stderr}'
-            f'\ncalling process error: {str(err)}'
+            f'\n{result.stderr=}'
+            f'\n{str(err)=}'
+            f'\n{response=}'
         )
     if http_code != OK:
         lg.log_error(content)

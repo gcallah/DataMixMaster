@@ -21,10 +21,9 @@ import aql.implemented as impl
 import aql as aql
 from exceptions.exceptions import (
     ExceptionWithCodeAndMsg,
-    FileNotFoundErrorWithMsg  # noqa
 )
 import dataset.data_set as ds
-from api_server.req_handler import CLIENT_REQ, SUB_PROC_RESP_SEP
+from api_server.run_query import CLIENT_REQ, FLD_SEP, RESP_SEP
 
 STRIP_NAN = 'strip_nan'
 AQL_DIR = os.getenv("AQL_DIR", default="../queries")
@@ -36,7 +35,7 @@ FAILED_API_CALL_EX_CODE = 500
 
 
 def print_response(http_code, payload):
-    print(f'{http_code}{SUB_PROC_RESP_SEP}{payload}')
+    print(f'{RESP_SEP}{http_code}{FLD_SEP}{payload}')
 
 
 def fetch_ds() -> ds.DataSet:
@@ -58,7 +57,7 @@ def fetch_ds() -> ds.DataSet:
     if impl.implemented(prog):
         return prog.exec()
     else:
-        # todo: write test where this is raised
+        # No, no raising wz errors except in endpoints file!
         raise wz.NotImplemented(DEF_NOT_IMPL_MSG)
 
 
@@ -91,7 +90,7 @@ def _get_from_file(file_nm):
     try:
         query_str = file.read_text()
     except FileNotFoundError:
-        raise FileNotFoundErrorWithMsg(
+        raise FileNotFoundError(
             f"Could not find an AQL file with the following name: {file_nm}"
         )
     return query_str
