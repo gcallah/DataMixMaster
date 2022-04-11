@@ -33,7 +33,7 @@ import data.cats as cats
 import data.apis as apis
 import data.utils.api_summary as apisum
 
-import dataset.data_set as ds
+import query.data_set as ds
 import datasource.fetch_from_url as ffu
 import api_server.api_common as acmn
 from api_server.client import get_page

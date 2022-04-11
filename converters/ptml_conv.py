@@ -4,7 +4,7 @@ For converting DataSets into ptml files.
 import typing as t
 
 import converters.html_conv as hconv
-import dataset.data_set as ds
+import query.data_set as ds
 
 import common.html_out as ho
 

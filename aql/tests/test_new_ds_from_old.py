@@ -1,5 +1,5 @@
 import aql.new_ds_from_old as newds
-import dataset.data_set as ds
+import query.data_set as ds
 
 NEW_COL_NM = "q"
 

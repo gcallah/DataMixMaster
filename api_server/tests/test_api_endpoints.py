@@ -15,7 +15,7 @@ import pytest
 import data.cats as cats
 import data.apis as apis
 import datasource.stype as styp
-import dataset.data_set as ds
+import query.data_set as ds
 from common.params import API_IDS
 import api_server.api_endpoints as ep
 from api_server.client import (

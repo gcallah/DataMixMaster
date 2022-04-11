@@ -17,14 +17,14 @@ import datasource.stype as styp
 import datasource.col as col
 import datasource.primary_key as pk
 import datasource.time_fmts as tfmt
-import dataset.data_set as ds
+import query.data_set as ds
 
 from datasource.col import Col, DATA_DESCR, DEF_DATA_DESCR
-from dataset.data_set import (
+from query.data_set import (
     DataSet, DEF_ORDER, DROP_COLS,
     RENAME_COLS
 )
-from dataset.data_set import ADD_COLS
+from query.data_set import ADD_COLS
 from datasource.parse_resp import (
     DATA_PATH, DATA_KIND, COL_HDR_PATH,
     COL_HDR_KIND, VALUE, KEY
@@ -220,7 +220,7 @@ def test_not_eq():
     assert ds.TEST_DS1 != dset2
 
 
-@patch('dataset.data_set.fetch_data')
+@patch('query.data_set.fetch_data')
 def test_user_supplied_column(call):
     """
     Test that the user can insert a column with a single, repeated entry.
@@ -253,7 +253,7 @@ def test_user_supplied_column(call):
     assert set(dset.data.columns) == {"metal", COL1, COL2}
 
 
-@patch('dataset.data_set.fetch_data')
+@patch('query.data_set.fetch_data')
 def test_weekly_json(call):
     """
     Test getting a weekly time series json response.
@@ -261,7 +261,7 @@ def test_weekly_json(call):
     assert True
 
 
-@patch('dataset.data_set.fetch_data')
+@patch('query.data_set.fetch_data')
 def test_quarterly_json(call):
     """
     Test getting a quarterly time series json response.
@@ -270,7 +270,7 @@ def test_quarterly_json(call):
     assert True
 
 
-@patch('dataset.data_set.fetch_data')
+@patch('query.data_set.fetch_data')
 def test_drop_cols(call):
     """
     Test that the user can insert a column with a single, repeated entry.
@@ -308,7 +308,7 @@ def test_drop_cols(call):
     assert set(dset.data.columns) == {COL1, COL2}
 
 
-@patch('dataset.data_set.fetch_data')
+@patch('query.data_set.fetch_data')
 def test_rename_cols(call):
     """
     Test that the user can rename columns in the API DB.
@@ -633,7 +633,7 @@ def test_set_period():
     assert dset.get_time_freq() == 1
 
 
-@patch('dataset.data_set.fetch_data')
+@patch('query.data_set.fetch_data')
 def test_reading_cols_from_apis_db(call):
     """
     Test that we can read column information from "cols" in API db.

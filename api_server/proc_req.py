@@ -22,7 +22,7 @@ import aql as aql
 from exceptions.exceptions import (
     ExceptionWithCodeAndMsg,
 )
-import dataset.data_set as ds
+import query.data_set as ds
 from api_server.run_query import CLIENT_REQ, FLD_SEP, RESP_SEP
 
 STRIP_NAN = 'strip_nan'

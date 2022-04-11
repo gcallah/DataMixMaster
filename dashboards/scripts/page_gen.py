@@ -6,7 +6,7 @@ Contains methods for generating dataset pages.
 import os
 import time
 import pathlib
-import dataset.data_set as ds
+import query.data_set as ds
 from pathlib import Path
 import typing as typ
 
@@ -15,7 +15,6 @@ import common.log as lg
 import converters.convert as cvrt
 
 from exceptions.exceptions import SubprocessError, UnknownSubprocessError
-from dataset.data_set import DataSet
 from api_server.run_query import subproc_fetch
 
 
@@ -33,7 +32,7 @@ DOWNLOAD_LINK_CLASS = "download_link"
 MAX_RETRY = 4
 
 
-def fetch_retry(env) -> typ.Optional[DataSet]:
+def fetch_retry(env) -> typ.Optional[ds.DataSet]:
     """
     Tries to fetch the DataSet for the state. If that fetch fails, wait, then
     try again. Each subsequent call, up to the max number of retries, we wait

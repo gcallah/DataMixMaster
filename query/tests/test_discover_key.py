@@ -1,4 +1,4 @@
-import dataset.discover_key as dkey
+import query.discover_key as dkey
 
 
 def test_parse_period_code():
