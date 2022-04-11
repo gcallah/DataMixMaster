@@ -4,7 +4,7 @@ import pandas as pd
 
 import datasource.dtype as dtyp
 import datasource.stype as styp
-import dataset.time_fmts as tfmt
+import datasource.time_fmts as tfmt
 
 COL_NM_IDX = 0
 SERIES_IDX = 1

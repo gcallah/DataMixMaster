@@ -16,7 +16,7 @@ import datasource.dtype as dtyp
 import datasource.stype as styp
 import datasource.col as col
 import datasource.primary_key as pk
-import dataset.time_fmts as tfmt
+import datasource.time_fmts as tfmt
 import dataset.data_set as ds
 
 from datasource.col import Col, DATA_DESCR, DEF_DATA_DESCR

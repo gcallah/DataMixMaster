@@ -30,7 +30,7 @@ import datasource.primary_key as pk
 import datasource.dtype as dtyp
 import datasource.stype as styp
 from datasource.fetch_from_url import fetch_data, URL
-import dataset.time_fmts as tfmt
+import datasource.time_fmts as tfmt
 import dataset.discover_key as dkey
 
 from datasource.parse_resp import extract_df, ORIENTATION, DEF_ORIENTATION

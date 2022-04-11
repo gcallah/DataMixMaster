@@ -5,7 +5,7 @@ Functions to deal with the primary key of a dataset.
 import pandas as pd
 
 import datasource.dtype as dtyp
-import dataset.time_fmts as tfmt
+import datasource.time_fmts as tfmt
 
 # key types:
 KEY_TYPE = 'key_type'
