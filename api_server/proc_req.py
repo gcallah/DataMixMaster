@@ -55,6 +55,7 @@ def fetch_ds() -> ds.DataSet:
     )
     prog = parse_aql(query_str, **prms.to_dict(props))
     if impl.implemented(prog):
+        print("About to exec AQL program.")
         return prog.exec()
     else:
         # No, no raising wz errors except in endpoints file!
