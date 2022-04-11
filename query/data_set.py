@@ -1371,7 +1371,6 @@ TEST_SERIES = pd.Series(
         name=dtyp.DATE
     )
 )
-
 TEST_DSERS = DataSeries(TEST_SERIES)
 
 # todo: these datasets have an end-of-month frequency
