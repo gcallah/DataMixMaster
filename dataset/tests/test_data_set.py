@@ -230,7 +230,7 @@ def test_user_supplied_column(call):
             "metal": "gold"
         },
         ds.DTYPE: dsc.TIME_SERIES,
-        ds.STYPE: '1MS',
+        styp.STYPE: '1MS',
         COL_HDR_PATH: ['observations'],
         COL_HDR_KIND: KEY,
         DATA_PATH: ['observations'],
@@ -278,7 +278,7 @@ def test_drop_cols(call):
     api = {
         DROP_COLS: ['realtime_start', 'realtime_end', 'not-a-col-in-the-data'],
         ds.DTYPE: dsc.TIME_SERIES,
-        ds.STYPE: '1MS',
+        styp.STYPE: '1MS',
         COL_HDR_PATH: ['observations'],
         COL_HDR_KIND: KEY,
         DATA_PATH: ['observations'],
@@ -319,7 +319,7 @@ def test_rename_cols(call):
             COL2: 'new name 2'
         },
         ds.DTYPE: dsc.TIME_SERIES,
-        ds.STYPE: styp.MONTHLY,
+        styp.STYPE: styp.MONTHLY,
         COL_HDR_PATH: ['observations'],
         COL_HDR_KIND: KEY,
         DATA_PATH: ['observations'],
@@ -650,7 +650,7 @@ def test_reading_cols_from_apis_db(call):
             }
         },
         ds.DTYPE: dsc.TIME_SERIES,
-        ds.STYPE: styp.MONTHLY,
+        styp.STYPE: styp.MONTHLY,
         COL_HDR_PATH: ['observations'],
         COL_HDR_KIND: KEY,
         DATA_PATH: ['observations'],

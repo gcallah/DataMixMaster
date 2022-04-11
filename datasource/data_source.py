@@ -27,7 +27,7 @@ DOM_DEFAULT = dom.DEFAULT
 # form fields (for adding APIs through a user interface):
 NAME = 'name'
 CAT_CODE = 'cat_code'
-STYPE = 'stype'
+STYPE = styp.STYPE
 CITE = 'cite'
 DESCR = 'descr'
 DOMAIN = 'domain'

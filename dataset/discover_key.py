@@ -2,6 +2,7 @@ import typing
 import numpy as np
 import pandas as pd
 
+import datasource.stype as styp
 import dataset.time_fmts as tfmt
 import dataset.constants as dsc
 
@@ -16,7 +17,7 @@ def discover(metadata: dict, df: pd.DataFrame) -> pd.DataFrame:
     Attempts to find and create a DataFrame's index using heuristics for the
     DataSet's dtype and stype.
     """
-    return set_pk(metadata.get(dsc.DTYPE), metadata.get(dsc.STYPE), df)
+    return set_pk(metadata.get(dsc.DTYPE), metadata.get(styp.STYPE), df)
 
 
 def set_pk(dtype, stype, df: pd.DataFrame) -> pd.DataFrame:

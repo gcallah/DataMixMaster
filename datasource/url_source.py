@@ -30,7 +30,7 @@ URL_COMMON_FLDS = [
     {
         ff.FLD_NM: dsrc.STYPE,
         ff.QSTN: 'What is its time period?',
-        ff.CHOICES: styp.get_valid_stypes()
+        ff.CHOICES: styp.get_stype_map()
     },
     {
         ff.FLD_NM: dsrc.DOMAIN,

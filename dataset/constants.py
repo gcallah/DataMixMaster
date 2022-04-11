@@ -1,11 +1,10 @@
 
 """
-Some constants shared among dataset modules.
+dtype.py
 """
 
-# DataSet categories:
+# types of data series:
 DTYPE = "dtype"
-STYPE = "stype"
 
 # types of DataSets:
 GEOGRAPHIC = 'geographic'

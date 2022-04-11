@@ -105,6 +105,7 @@ def test_change_api_ds_title(client, api):
         f'{ep.FETCH_W_NS}?{API_IDS}={apis.TEST_API_ID}&title={new_title}'
     )
     resp_json = resp.get_json()
+    print(f'{resp_json=}')
     assert resp_json[ds.NAME] == new_title
 
 
