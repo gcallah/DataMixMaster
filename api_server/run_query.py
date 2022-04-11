@@ -85,7 +85,10 @@ def subproc_fetch(env) -> DataSet:
     if result.stderr:
         lg.log_debug(f'Ran subprocess with result:\n{result.stderr}')
     try:
-        response = result.stdout.split(RESP_SEP)[RESP_FLD]
+        resp_parts = result.stdout.split(RESP_SEP)
+        if len(resp_parts) <= RESP_FLD:
+            raise UnknownSubprocessError(f'\n{resp_parts=}')
+        response = resp_parts[RESP_FLD]
         http_code, content = response.split(FLD_SEP)
         http_code = int(http_code)
     except ValueError as err:
