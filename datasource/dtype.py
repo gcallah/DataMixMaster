@@ -18,3 +18,7 @@ VALID_DTYPES = [GEOGRAPHIC, AGE, TIME_SERIES, DATE, POSTAL_CODE]
 
 def is_valid_dtype(dtype: str):
     return dtype in VALID_DTYPES
+
+
+def get_valid_dtypes():
+    return VALID_DTYPES

@@ -19,7 +19,6 @@ import dashboards.which_dash as wd
 import user_auth as ua
 import subscription as sb
 
-# import common.log as lg
 import common.params as prms
 from exceptions.exceptions import ExceptionWithCodeAndMsg
 from common.log import log_info
@@ -68,21 +67,8 @@ PROJ_DIR = os.getenv('PROJ_DIR', default='')
 REQ_API_FLDS = [ds.NAME, ds.DESCR, ds.DTYPE, ds.STYPE, ds.OUR_HDRS,
                 ds.API_RESP_HDRS, ds.COLS, ds.DATA]
 
-checkout_session_fields = api.model('CheckoutSession', {
-    sb.USER_EMAIL: fields.String,
-    sb.TIER_ID: fields.Integer,
-})
-
 customer_portal_fields = api.model('CustomerPortal', {
     sb.USER_EMAIL: fields.String,
-})
-
-signup_fields = api.model('SignUp', {
-    ua.EMAIL: fields.String,
-    ua.PASSWORD: fields.String,
-    ua.FIRST_NAME: fields.String,
-    ua.LAST_NAME: fields.String,
-    ua.ORG: fields.String
 })
 
 req_pw_reset_fields = api.model('RequestPasswordReset', {
@@ -285,6 +271,12 @@ class CustomerPortal(frx.Resource):
         return sb.redirect_to_customer_portal(request.json)
 
 
+checkout_session_fields = api.model('CheckoutSession', {
+    sb.USER_EMAIL: fields.String,
+    sb.TIER_ID: fields.Integer,
+})
+
+
 @payment.route(CHECKOUT_SESSION)
 class CheckoutSession(Resource):
     """
@@ -295,6 +287,15 @@ class CheckoutSession(Resource):
     def post(self):
         ua.valid_key(get_req_headers())
         return sb.redirect_to_pay_prov(request.json)
+
+
+signup_fields = api.model('SignUp', {
+    ua.EMAIL: fields.String,
+    ua.PASSWORD: fields.String,
+    ua.FIRST_NAME: fields.String,
+    ua.LAST_NAME: fields.String,
+    ua.ORG: fields.String
+})
 
 
 @api.route(SIGNUP)
