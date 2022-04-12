@@ -14,3 +14,13 @@ def test_to_json():
     """
     jret = json.dumps(tjs.to_json(tjs.TestObj()), indent=4)
     assert isinstance(jret, str)
+
+
+def test_excludes():
+    ret = tjs.to_json(tjs.TestObj(), excludes=['rational'])
+    assert 'rational' not in ret
+
+
+def test_other_flds():
+    ret = tjs.to_json(tjs.TestObj())
+    assert tjs.OTHER_FLD_NM in ret

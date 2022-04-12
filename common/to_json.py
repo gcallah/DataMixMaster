@@ -6,6 +6,7 @@ Requirement: Any component that cannot natively be jsonified
 Optional: If the object has an data member named by the
           constant here called `OTHER_FLDS`, then we will
           "lift" those fields up to the top JSON level.
+          Also, certain fields can be excluded from the "JSONing"
 """
 import json
 
@@ -13,6 +14,7 @@ import json
 VALID_JSON_TYPES = [int, str, float, list, dict, bool]
 
 OTHER_FLDS = 'other_flds'  # for fields the class may not know about
+OTHER_FLD_NM = 'foo'
 
 
 def to_json(some_obj, excludes=[]):
@@ -55,6 +57,7 @@ class TestObj():
         self.lstuff = [1, 2, 3, 4, 5]
         self.dstuff = {'a': 1, 'b': 2, 'c': 3}
         self.inner_obj = InnerObj()
+        self.other_flds = {OTHER_FLD_NM: 'bar'}
 
 
 def main():
