@@ -154,6 +154,9 @@ class DataSource(ABC):
         """
         Let's explicitly name (and require if no default) required
         fields, and use **kwargs for the rest.
+        Any kwargs keys we don't know about will go in the
+        `other_flds` dict: that way, new database fields can still
+        be tracked even if this class does not have a member to store them.
         We'll try to concentrate validity checking in here, to leave
         the child classes uncluttered with it!
         """
@@ -177,15 +180,22 @@ class DataSource(ABC):
         self.format = fmt
         self.cols = SourceColSet(cols)
         self.data = None  # Where to put the data.
+        self.descr = ''
         if DESCR in kwargs:
             if not isinstance(kwargs[DESCR], str):
                 raise TypeError(f'Bad type for descr: {type(kwargs[DESCR])=}')
             self.descr = kwargs[DESCR]
-        self.descr = kwargs.get(DESCR, '')
+            del kwargs[DESCR]
+        self.cite = ''
         if CITE in kwargs:
             if not isinstance(kwargs[CITE], str):
                 raise TypeError(f'Bad type for cite: {type(kwargs[CITE])=}')
             self.cite = kwargs[CITE]
+            del kwargs[CITE]
+        self.other_flds = {}  # to store any DB flds Python doesn't know about
+        for fld_nm in kwargs:
+            print(f'Adding {fld_nm=} to other_flds')
+            self.other_flds[fld_nm] = kwargs[fld_nm]
 
     def gen_id(self):
         start_str = string.ascii_uppercase + string.digits
@@ -194,7 +204,13 @@ class DataSource(ABC):
         return new_id
 
     def to_json(self):
-        return tjs.to_json(self)
+        """
+        We don't want to include the `data` member in the JSON version of
+        our data sources, because we are going to put this into the DB, and
+        if we happen to have loaded the source's data, THAT should not go in
+        the DB!
+        """
+        return tjs.to_json(self, excludes=['data'])
 
     def __repr__(self):
         return json.dumps(self.to_json(), indent=4)
@@ -210,7 +226,7 @@ class DataSource(ABC):
 
     def to_db(self, pass_phrase=None):
         """
-        This is going to write this source to our db... down the road!
+        This is going to write this source to our db.
         """
         if auth.phrase_ok(type(self).__name__, pass_phrase):
             return apis.create_api(self.to_json())
@@ -235,8 +251,8 @@ class TestDataSource(DataSource):
     When further abstract methods are added in the future, we must
     provide concrete instantiations of them here!
     """
-    def __init__(self, name, cat_code, stype, cols={}):
-        super().__init__(name, cat_code, stype, cols=cols)
+    def __init__(self, name, cat_code, stype, cols={}, **kwargs):
+        super().__init__(name, cat_code, stype, cols=cols, **kwargs)
 
     def to_db(self):
         """

@@ -3,18 +3,34 @@
 Converts an arbitrary object from our system to json.
 Requirement: Any component that cannot natively be jsonified
              must have a `to_json()` method!
+Optional: If the object has an data member named by the
+          constant here called `OTHER_FLDS`, then we will
+          "lift" those fields up to the top JSON level.
 """
 import json
 
 
 VALID_JSON_TYPES = [int, str, float, list, dict, bool]
 
+OTHER_FLDS = 'other_flds'  # for fields the class may not know about
 
-def to_json(some_obj):
+
+def to_json(some_obj, excludes=[]):
+    """
+    A standard way to "JSONify" any object in our system.
+    It allows for excluded fields, fields that need `to_json()`
+    called on them, and a catch-all "OTHER_FLDS" that need to be
+    lifted up to the top level.
+    """
     flds = some_obj.__dict__
     jret = {}
     for fld_nm in flds:
-        if flds[fld_nm] is None or type(flds[fld_nm]) in VALID_JSON_TYPES:
+        if fld_nm in excludes:
+            pass
+        elif fld_nm == OTHER_FLDS:
+            for inner_fld_nm in flds[OTHER_FLDS]:
+                jret[inner_fld_nm] = flds[OTHER_FLDS][inner_fld_nm]
+        elif flds[fld_nm] is None or type(flds[fld_nm]) in VALID_JSON_TYPES:
             jret[fld_nm] = flds[fld_nm]
         else:
             jret[fld_nm] = flds[fld_nm].to_json()
