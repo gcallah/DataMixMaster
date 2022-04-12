@@ -83,8 +83,13 @@ def test_restrict_end():
 
 
 def test_get_last_date():
-    dset = ds.get_test_dset(ds.TEST_DS1)
-    assert dset.get_last_date() == '2020-02-29'
+    dset = ds.make_test_dset(
+        col_nms=['a'],
+        data=[[1], [2]],
+        dates=['2020-01-01', '2020-02-01'],
+        stype=styp.MONTHLY,
+    )
+    assert dset.get_last_date() == '2020-02-01'
 
 
 def test_pk_by_col_nm():
@@ -146,7 +151,13 @@ def test_to_json():
     """
     Testing whether to_json() successfully creates a dictionary.
     """
-    assert type(ds.TEST_DS1.to_json()) is dict
+    dset = ds.make_test_dset(
+        col_nms=['a'],
+        data=[[1], [2]],
+        dates=['2020-01-01', '2020-02-01'],
+        stype=styp.MONTHLY,
+    )
+    assert type(dset.to_json()) is dict
 
 
 def test_repr():
@@ -204,7 +215,13 @@ def test_eq():
     """
     Test DataSet __eq__ method.
     """
-    assert ds.TEST_DS1 == deepcopy(ds.TEST_DS1)
+    dset = ds.make_test_dset(
+        col_nms=['a'],
+        data=[[3], [2]],
+        dates=ds.make_test_dates('2020-01-01', 2, styp.MONTHLY),
+        stype=styp.MONTHLY,
+    )
+    assert dset == deepcopy(dset)
 
 
 def test_not_eq():
