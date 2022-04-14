@@ -50,7 +50,7 @@ POSTAL_CODE = 'postal code'
 NAME = 'name'
 DESCR = 'descr'
 TAG = 'tag'
-DTYPE = 'dtype'
+DTYPE = dtyp.DTYPE
 STYPE = styp.STYPE
 API_RESP_HDRS = 'api_resp_hdrs'
 OUR_HDRS = 'our_hdrs'
@@ -434,7 +434,7 @@ class DataSet(object):
     data: pandas.DataFrame
         A Pandas Dataframe
     dtype: str
-        The datatype. Examples - "time series", "geographic", "age".
+        The series type: validator at `dtype` module.
     stype: stype.SType
         The sub-type. Use stype.get_valid_stypes() to see what you can
         construct this with.
@@ -501,6 +501,8 @@ class DataSet(object):
             self.cols = cols
         else:
             raise(TypeError(f'Bad type for DataSet cols: {type(cols)=}'))
+        if not dtyp.is_valid_dtype(dtype):
+            raise(ValueError(f'Bad value for dtype: {dtype=}'))
         self.dtype = dtype
         # This ridiculous bit of stype instancing should go away soon!
         if stype is None:

@@ -74,6 +74,14 @@ def test_source_cols_to_json():
 #                 cols=None, **kwargs):
 
 
+def test_bad_dtype():
+    with pytest.raises(ValueError):
+        new_ds = dsrc.TestDataSource("hello world",
+                                     dsrc.A_KNOWN_CAT_CODE,
+                                     dsrc.DAILY,
+                                     dtype="Garbage!")
+
+
 def test_good_dsrc_init():
     new_ds = dsrc.TestDataSource('A fine name',
                                  dsrc.A_KNOWN_CAT_CODE,

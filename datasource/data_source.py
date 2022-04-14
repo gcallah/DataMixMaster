@@ -133,8 +133,8 @@ class DataSource(ABC):
     Here is a rough scetch of what we might need:
         - name -- obvious
         - descr -- extended description beyond the name.
-        - dtype_str -- is this a time series, or geo, or what?
-        - stype_str -- what is the period of the series?
+        - dtype -- is this a time series, or geo, or what?
+        - stype -- what is the period of the series?
         - cat_code -- what category of data is this?
         - col_hdr_path -- where do we find the column headers?
         - col_hdr_kind -- what sort of data structure are they in?
@@ -173,6 +173,8 @@ class DataSource(ABC):
         if not cats.cat_exists(cat_code):
             raise ValueError(f'Bad {cat_code=}')
         self.cat_code = cat_code
+        if not dtyp.is_valid_dtype(dtype):
+            raise(ValueError(f'Bad value for dtype: {dtype=}'))
         self.dtype = dtype
         self.stype = styp.SType(stype)
         if not is_valid_fmt(fmt):

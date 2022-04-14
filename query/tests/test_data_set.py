@@ -160,6 +160,11 @@ def test_to_json():
     assert type(dset.to_json()) is dict
 
 
+def test_bad_dtype():
+    with pytest.raises(ValueError):
+        dset = DataSet(name="hello world", descr="test", dtype="Garbage!")
+
+
 def test_repr():
     """
     Make sure `__repr__()` returns a dictionary with NAME as a key.
