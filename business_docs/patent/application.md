@@ -353,7 +353,7 @@ The result of joining these two will be
 | 2022-01-03 | 3 | b |
 | 2022-01-04 | null | c |
 
-where "null" means "no value". AQL may also specify an alternate column to join on.
+where "null" means "no value".
 
 
 ### Post Join
