@@ -13,21 +13,19 @@ those of another? How do we describe and perform the act of joining one data
 set to another?  This invention is a pair of languages that work together to
 solve these incompatibility problems.
 
-This invention helps anyone who wishes to gather and analyze incongruous datasets from one or more sources. It does this in several unique ways:
+This invention helps anyone who wishes to gather and analyze incongruous
+datasets from one or more sources. It does this in several unique ways:
 
-1. First, data analysts commonly have to ask software developers to custom
-program connections to new data sets. This is costly. It is costly not only
+1. First, data analysts commonly have to ask software developers to build custom
+program connectors to new data sets. This is costly. It is costly not only
 because a developer has to be paid to do the work, but also because it takes
 time to custom develop connections to data sources - time that could be used
 for productive analysis is spent waiting for the data to analyze. With this
-invention, that time commitment is almost negligible since it negates the need
-for a developer's to intervene in the data aggregation process. It is
-sufficient to either (a) learn the language to describe data source connections
-or (b) build an interface that guides analysts to define a data source, or (c)
-provide data analysts with a library of data sources that are already defined
-out-of-the-box.
+invention, that time commitment is almost negligible since there is no need
+for developers to intervene in the data aggregation process.
 1. Second, once a data source is described and that description is stored in a
-database, the analyst may call forth its data at any time. This means that a
+database, the analyst may call forth its data at any time using our invention.
+This means that a
 library of data sources may be accumulated. And the data from each data source
 may be compared with any number of the others at any time. In other words, the
 system becomes exponentially more valuable with the addition of each new data
@@ -36,7 +34,8 @@ source.
 
 ## System Architecture
 
-This invention can be conceptualized as the joining of two concepts:
+This invention can be conceptualized as the joining of two different software
+languages:
 1. A language describing how to join data sets from various data sources.
 1. A language describing data sources and the data source's data sets.
 
