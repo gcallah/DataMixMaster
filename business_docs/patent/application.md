@@ -55,14 +55,15 @@ data from a data source - be it an API, HTML web page, database, files, etc.
 The language details (1) where and how to fetch a data set from a data source.
 It also details (2) how to read the data source's data.
 
-We will go over these two aspects of DSDL in the next two sections. For illustrating the DSDL language, we will use JSON syntax.
+We will go over these two aspects of DSDL in the next two sections.
 
 
 ### Data Fetching Fields
 
 Every data source has a protocol for accessing data. The fields detailed here describe how to access and fetch a data source's data.
 
-- URI (required) - For data sets accessed from a network, a URI is a common means of identifying data sources - HTTP APIs, databases, FTP servers, etc.
+- URL (required) - For data sets accessed from a network, a URL is a common
+means of identifying data sources - HTTP APIs, databases, FTP servers, etc.
 - METHOD (for HTTP/HTTPS requests) - Sets the HTTP request method (e.g. GET, POST, PUT, etc.)
 - HEADERS (for HTTP/HTTPS requests) - Sets HTTP request headers.
 - PAYLOAD (for HTTP/HTTPS requests) - For requests that require a payload body, this section details what should belong in the payload.
@@ -105,8 +106,9 @@ used by AQL to produce the result data set.
 
 DSDL also may describe which (if any) columns serve as the data set's index
 (primary key). It may be explicit and describe which column(s) should serve as
-the primary key. Or it may tell the program reading DSDL that it should make a
-guess as to which column would be a good fit. Criteria for a "good fit" would
+the primary key. Or it may tell the program employing DSDL to produce a report
+that it should employ artificial intelligence to determine
+which column would be a good fit. Criteria for a "good fit" would
 likely depend on the kind of data set - whether a time series, geographic data,
 etc.
 
@@ -142,10 +144,10 @@ described by DSDL) and transforming and joining one or more data sets into
 single data set.
 
 AQL describes the following steps (to be executed in order):
-1. [Before Queries] Declares constants that will be used throughout the program.
+1. [Before Queries] Declares constants that will be used throughout the AQL program.
 1. [Queries] Details which data sets to fetch and how the data sets are to be transformed before combining the data sets.
-1. [Join Queries] Details how data sets are to be put together into one data set.
-1. [Post Join] Describes final modifications to the result data set before returning it from the program.
+1. [Join Queries] Details how data sets are to be put together into one report.
+1. [Post Join] Describes final modifications to the report.
 
 While describing how an AQL program works in detail, we will use the following example AQL query - written in YAML syntax.
 
@@ -235,16 +237,16 @@ We'll deal with each of these steps in turn.
 
 #### Identify Data Source
 
-Each query refers to one and only one Data Source defined in the DSDL database.
-As such, a unique identifier must be written in the AQL query refering to the
-desired data source. The AQL program takes this identifier, looks up the data
-source in the DSDL DB, fetches the data set according to the DSDL DB's
-instructions, then reads the data set into the common format.
+A unique identifier must be present in the AQL query to identify
+each data source.
+The AQL program takes these identifiers, looks up the data
+sources in the DSDL DB, fetches the data according to the DSDL DB's
+instructions, then transforms the data into a common format.
 
 
 #### Index Specification
 
-The query may detail changes to the data set's index (primary key).
+The AQL program may detail changes to the data's index (primary key).
 
 For example, it may tell the AQL program to shift the index values. For
 example, let's say we have the following time series whose dates fall on
@@ -258,7 +260,7 @@ Tuesdays.
 | 2022-03-23 | 3 |
 
 
-We wish to move the index values forward 2 days so they fall on Fridays.
+The AQL program will move the index values forward 2 days so they fall on Fridays.
 
 
 | Date (Index Column) | Data Column |
@@ -268,17 +270,21 @@ We wish to move the index values forward 2 days so they fall on Fridays.
 | 2022-03-25 | 3 |
 
 
-That is what an index shift is supposed to accomplish.
+That is what an index shift in an AQL program does.
 
 
 #### Row Specifictions
 
 Describes which rows to keep and which to discard.
+For example, rows with missing data might be discarded.
 
 
 #### Columns Specification
 
-A list of instructions. Each instruction selects a data set column and details how to transform that column. After the transformations are complete, the list of columns selected and transformed are put into a new data set and outputted for use later in the AQL program.
+A list of instructions, where each instruction selects a data set column and details
+how to transform that column. After the transformations are complete, the list
+of columns selected and transformed are put into a new data set and outputted
+for use later in the AQL program.
 
 See the diagram below.
 
@@ -353,3 +359,10 @@ where "null" means "no value". AQL may also specify an alternate column to join 
 ### Post Join
 
 After the "Join Queries" step is finished, we have a single data set. This section provides operations to modify the result data set: some of the things we can do are: retitling the data set, filtering the data set's rows, reorient the data set, and sort the data set.
+
+## Summary
+
+In short, by combining a novel language for describing data sources with a
+novel language for specifying how to combine them, we have created a uniquely
+powerful machine for data analysts to easily incorporate diverse data sources 
+into their research.
