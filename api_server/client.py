@@ -35,22 +35,22 @@ BOOL = 'bool'
 
 MAIN_MENU_CHOICES = {
     "0": {
+        URL: QUERY,
+        METHOD: GET,
+        TEXT: "Generate a Report",
+        DESCR: "Prepare a report from multiple data sources."
+    },
+    "1": {
         URL: SOLUTIONS,
         METHOD: GET,
         TEXT: "Solutions",
         DESCR: "See how we can make the world your DataBase!"
     },
-    "1": {
+    "2": {
         URL: ABOUT,
         METHOD: GET,
         TEXT: "Company",
         DESCR: "Read about our company."
-    },
-    "2": {
-        URL: QUERY,
-        METHOD: GET,
-        TEXT: "Generate Report",
-        DESCR: "Prepare a report from multiple data sources."
     },
 }
 
