@@ -282,9 +282,16 @@ For example, rows with missing data might be discarded.
 #### Columns Specification
 
 A list of instructions, where each instruction selects a data set column and details
-how to transform that column. After the transformations are complete, the list
-of columns selected and transformed are put into a new data set and outputted
-for use later in the AQL program.
+how to transform that column into a result column matching the required frequency.
+
+Transformation of a column might include any of the following:
+- Assign the column entries a type (floating-point number, integer, string, etc.)
+- Specify a rule to change the column to the frequency given in the "before-queries" section. For instance let's suppose we have a column contains daily data. Further, let's suppose we desire to bring the column to have monthly frequency. A rule we could choose is to give each month the average value for the days of that month.
+- Give formatting instructions: specify decimal precision, add a dollar sign to the beginning of each value in the column, etc.
+- Rename the column header.
+
+After the transformations are complete, the list of columns selected and transformed
+are put into a new data set and outputted for use later in the AQL program.
 
 See the diagram below.
 
