@@ -37,8 +37,8 @@ MAIN_MENU_CHOICES = {
     "0": {
         URL: QUERY,
         METHOD: GET,
-        TEXT: "Generate a Report",
-        DESCR: "Prepare a report from multiple data sources."
+        TEXT: "Create a Report",
+        DESCR: "Prepare a report using multiple data sources."
     },
     "1": {
         URL: SOLUTIONS,
