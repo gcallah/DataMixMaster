@@ -15,7 +15,7 @@ import pytest
 import data.cats as cats
 import data.apis as apis
 import datasource.stype as styp
-import dataset.data_set as ds
+import query.data_set as ds
 from common.params import API_IDS
 import api_server.api_endpoints as ep
 from api_server.client import (
@@ -105,6 +105,7 @@ def test_change_api_ds_title(client, api):
         f'{ep.FETCH_W_NS}?{API_IDS}={apis.TEST_API_ID}&title={new_title}'
     )
     resp_json = resp.get_json()
+    print(f'{resp_json=}')
     assert resp_json[ds.NAME] == new_title
 
 

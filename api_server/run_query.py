@@ -11,7 +11,7 @@ import common.log as lg
 from aql.parse import FREQ
 from common.params import API_IDS, API_ID
 import converters.convert as conv
-from dataset.data_set import DataSet, ASC
+from query.data_set import DataSet, ASC
 from exceptions.exceptions import (
     UnknownSubprocessError, SubprocessError
     )
@@ -24,8 +24,12 @@ PROC_REQ_DIR = os.getenv('PROC_REQ_DIR',
 # python executable
 PY_EXEC = os.getenv('PY_EXEC', default='python')
 
+# subprocess response from the rest of stdout
+RESP_SEP = '|?|'
+# and where will it be in the output?
+RESP_FLD = 1
 # separates parts of subprocess response
-SUB_PROC_RESP_SEP = '|||'
+FLD_SEP = '|||'
 
 FMT = 'fmt'
 PAGE = 'page'
@@ -81,13 +85,18 @@ def subproc_fetch(env) -> DataSet:
     if result.stderr:
         lg.log_debug(f'Ran subprocess with result:\n{result.stderr}')
     try:
-        http_code, content = result.stdout.split(SUB_PROC_RESP_SEP)
+        resp_parts = result.stdout.split(RESP_SEP)
+        if len(resp_parts) <= RESP_FLD:
+            raise UnknownSubprocessError(f'\n{resp_parts=}')
+        response = resp_parts[RESP_FLD]
+        http_code, content = response.split(FLD_SEP)
         http_code = int(http_code)
     except ValueError as err:
         lg.log_error(err)
         raise UnknownSubprocessError(
-            f'\nsubprocess stderr: {result.stderr}'
-            f'\ncalling process error: {str(err)}'
+            f'\n{result.stderr=}'
+            f'\n{str(err)=}'
+            f'\n{response=}'
         )
     if http_code != OK:
         lg.log_error(content)

@@ -10,9 +10,8 @@ from aql.parse import (
     BEFORE_QUERIES, FREQ, QUERIES, ID, POST_JOIN, FILTER,
     ORIGIN, SORT
 )
-from exceptions.exceptions import FileNotFoundErrorWithMsg
 import datasource.stype as styp
-import dataset.data_set as ds
+import query.data_set as ds
 import common.params as prms
 import common.utils as utl
 from api_server.proc_req import _get_query_str, STRIP_NAN
@@ -37,10 +36,9 @@ def test_open_non_existant_spec_file():
     """
     Test that we correctly handle a FileNotFoundError when opening a Spec file.
     """
-    spec_file_nm = "hi i don't exist"
-    with pytest.raises(FileNotFoundErrorWithMsg):
+    with pytest.raises(FileNotFoundError):
         _get_query_str(
-            spec_file_nm=spec_file_nm
+            spec_file_nm="hi i don't exist"
         )
 
 

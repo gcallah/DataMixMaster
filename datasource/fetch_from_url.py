@@ -50,7 +50,7 @@ USE_INACT_APIS_STR = 'USE_INACT_APIS'
 USE_INACT_APIS = is_true(os.getenv(USE_INACT_APIS_STR, 'False'))
 
 
-def call(api_id: str, api_info={}) -> Tuple[dict, Response]:
+def fetch_data(api_id: str, api_info={}) -> Tuple[dict, Response]:
     """
     Sends a request to the specified API.
 
@@ -75,7 +75,7 @@ def get_api_data(api_id, fmt=JSON):
     """
     So we can examine an API's return in Swagger, etc.
     """
-    (api, req) = call(api_id)
+    (api, req) = fetch_data(api_id)
     if fmt == JSON:
         return req.json()
     else:

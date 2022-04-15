@@ -19,7 +19,6 @@ import dashboards.which_dash as wd
 import user_auth as ua
 import subscription as sb
 
-# import common.log as lg
 import common.params as prms
 from exceptions.exceptions import ExceptionWithCodeAndMsg
 from common.log import log_info
@@ -33,11 +32,11 @@ import data.cats as cats
 import data.apis as apis
 import data.utils.api_summary as apisum
 
-import dataset.data_set as ds
+import query.data_set as ds
 import datasource.fetch_from_url as ffu
 import api_server.api_common as acmn
 from api_server.client import get_page
-import api_server.req_handler as rh
+import api_server.run_query as rq
 
 app = Flask(__name__)
 app.config['RESTX_ERROR_404_HELP'] = False
@@ -68,21 +67,8 @@ PROJ_DIR = os.getenv('PROJ_DIR', default='')
 REQ_API_FLDS = [ds.NAME, ds.DESCR, ds.DTYPE, ds.STYPE, ds.OUR_HDRS,
                 ds.API_RESP_HDRS, ds.COLS, ds.DATA]
 
-checkout_session_fields = api.model('CheckoutSession', {
-    sb.USER_EMAIL: fields.String,
-    sb.TIER_ID: fields.Integer,
-})
-
 customer_portal_fields = api.model('CustomerPortal', {
     sb.USER_EMAIL: fields.String,
-})
-
-signup_fields = api.model('SignUp', {
-    ua.EMAIL: fields.String,
-    ua.PASSWORD: fields.String,
-    ua.FIRST_NAME: fields.String,
-    ua.LAST_NAME: fields.String,
-    ua.ORG: fields.String
 })
 
 req_pw_reset_fields = api.model('RequestPasswordReset', {
@@ -285,6 +271,12 @@ class CustomerPortal(frx.Resource):
         return sb.redirect_to_customer_portal(request.json)
 
 
+checkout_session_fields = api.model('CheckoutSession', {
+    sb.USER_EMAIL: fields.String,
+    sb.TIER_ID: fields.Integer,
+})
+
+
 @payment.route(CHECKOUT_SESSION)
 class CheckoutSession(Resource):
     """
@@ -295,6 +287,15 @@ class CheckoutSession(Resource):
     def post(self):
         ua.valid_key(get_req_headers())
         return sb.redirect_to_pay_prov(request.json)
+
+
+signup_fields = api.model('SignUp', {
+    ua.EMAIL: fields.String,
+    ua.PASSWORD: fields.String,
+    ua.FIRST_NAME: fields.String,
+    ua.LAST_NAME: fields.String,
+    ua.ORG: fields.String
+})
 
 
 @api.route(SIGNUP)
@@ -645,16 +646,16 @@ class FetchData(Resource):
                      'title': 'The title of the resulting DataSet',
                      'freq': 'The desired result frequency of the result '
                              'dataset.',
-                     rh.ORIGIN: 'A date the data should pass through.',
-                     rh.SORT: f'The sort order: {ds.ASC} or {ds.DESC}',
-                     rh.FILTER: f"Which rows should be filtered, if any. "
+                     rq.ORIGIN: 'A date the data should pass through.',
+                     rq.SORT: f'The sort order: {ds.ASC} or {ds.DESC}',
+                     rq.FILTER: f"Which rows should be filtered, if any. "
                                 f"Currently two options are supported: "
-                                f"{rh.STRIP_NAN} and {rh.NO_FILTER}."})
+                                f"{rq.STRIP_NAN} and {rq.NO_FILTER}."})
     def get(self):
         """
         Fetch and format the data for one or more API keys.
         """
-        return rh.handle_fetch_req(request)
+        return rq.handle_fetch_req(request)
 
 
 @api.route('/<path:path>')

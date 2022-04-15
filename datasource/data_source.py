@@ -13,11 +13,12 @@ import data.apis as apis
 import data.auth as auth
 import data.cats as cats
 import datasource.domain as dom
+import datasource.dtype as dtyp
 import datasource.stype as styp
 
 RAND_ID_LEN = 12
 
-TIME_SERIES = apis.TIME_SERIES
+TIME_SERIES = dtyp.TIME_SERIES
 NO_PERMISSION = -5
 
 A_KNOWN_CAT_CODE = cats.A_KNOWN_CAT_CODE
@@ -27,7 +28,7 @@ DOM_DEFAULT = dom.DEFAULT
 # form fields (for adding APIs through a user interface):
 NAME = 'name'
 CAT_CODE = 'cat_code'
-STYPE = 'stype'
+STYPE = styp.STYPE
 CITE = 'cite'
 DESCR = 'descr'
 DOMAIN = 'domain'
@@ -132,8 +133,8 @@ class DataSource(ABC):
     Here is a rough scetch of what we might need:
         - name -- obvious
         - descr -- extended description beyond the name.
-        - dtype_str -- is this a time series, or geo, or what?
-        - stype_str -- what is the period of the series?
+        - dtype -- is this a time series, or geo, or what?
+        - stype -- what is the period of the series?
         - cat_code -- what category of data is this?
         - col_hdr_path -- where do we find the column headers?
         - col_hdr_kind -- what sort of data structure are they in?
@@ -153,6 +154,9 @@ class DataSource(ABC):
         """
         Let's explicitly name (and require if no default) required
         fields, and use **kwargs for the rest.
+        Any kwargs keys we don't know about will go in the
+        `other_flds` dict: that way, new database fields can still
+        be tracked even if this class does not have a member to store them.
         We'll try to concentrate validity checking in here, to leave
         the child classes uncluttered with it!
         """
@@ -169,22 +173,31 @@ class DataSource(ABC):
         if not cats.cat_exists(cat_code):
             raise ValueError(f'Bad {cat_code=}')
         self.cat_code = cat_code
+        if not dtyp.is_valid_dtype(dtype):
+            raise(ValueError(f'Bad value for dtype: {dtype=}'))
         self.dtype = dtype
         self.stype = styp.SType(stype)
         if not is_valid_fmt(fmt):
             raise ValueError(f'Bad value for format: {fmt=}')
         self.format = fmt
         self.cols = SourceColSet(cols)
-        self.data = None  # Where to populate the data.
+        self.data = None  # Where to put the data.
+        self.descr = ''
         if DESCR in kwargs:
             if not isinstance(kwargs[DESCR], str):
                 raise TypeError(f'Bad type for descr: {type(kwargs[DESCR])=}')
             self.descr = kwargs[DESCR]
-        self.descr = kwargs.get(DESCR, '')
+            del kwargs[DESCR]
+        self.cite = ''
         if CITE in kwargs:
             if not isinstance(kwargs[CITE], str):
                 raise TypeError(f'Bad type for cite: {type(kwargs[CITE])=}')
             self.cite = kwargs[CITE]
+            del kwargs[CITE]
+        self.other_flds = {}  # to store any DB flds Python doesn't know about
+        for fld_nm in kwargs:
+            print(f'Adding {fld_nm=} to other_flds')
+            self.other_flds[fld_nm] = kwargs[fld_nm]
 
     def gen_id(self):
         start_str = string.ascii_uppercase + string.digits
@@ -193,7 +206,13 @@ class DataSource(ABC):
         return new_id
 
     def to_json(self):
-        return tjs.to_json(self)
+        """
+        We don't want to include the `data` member in the JSON version of
+        our data sources, because we are going to put this into the DB, and
+        if we happen to have loaded the source's data, THAT should not go in
+        the DB!
+        """
+        return tjs.to_json(self, excludes=['data'])
 
     def __repr__(self):
         return json.dumps(self.to_json(), indent=4)
@@ -204,9 +223,12 @@ class DataSource(ABC):
     def get_id(self):
         return self.API_ID
 
+    def get_data(self):
+        return self.data
+
     def to_db(self, pass_phrase=None):
         """
-        This is going to write this source to our db... down the road!
+        This is going to write this source to our db.
         """
         if auth.phrase_ok(type(self).__name__, pass_phrase):
             return apis.create_api(self.to_json())
@@ -231,8 +253,8 @@ class TestDataSource(DataSource):
     When further abstract methods are added in the future, we must
     provide concrete instantiations of them here!
     """
-    def __init__(self, name, cat_code, stype, cols={}):
-        super().__init__(name, cat_code, stype, cols=cols)
+    def __init__(self, name, cat_code, stype, cols={}, **kwargs):
+        super().__init__(name, cat_code, stype, cols=cols, **kwargs)
 
     def to_db(self):
         """

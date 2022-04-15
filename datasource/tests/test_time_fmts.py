@@ -9,7 +9,7 @@ from random import choice
 
 import pytest
 
-import dataset.time_fmts as tfmt
+import datasource.time_fmts as tfmt
 
 TEST_RUNS = 20
 BIG_ENOUGH = 2

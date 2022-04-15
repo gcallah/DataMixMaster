@@ -2,6 +2,8 @@
 This contains stype info and the SType class.
 """
 
+STYPE = "stype"
+
 # The alt values below are used in Pandas.
 # They might "leak" in here occasionally: np!
 # We'll just change 'em to our values!

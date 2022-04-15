@@ -7,39 +7,39 @@ import common.form_filler as ff
 import data.cats as cats
 import datasource.domain as dom
 import datasource.stype as styp
-from datasource.data_source import NAME, CAT_CODE, STYPE, DOM_DEFAULT
-from datasource.data_source import DESCR, DOMAIN, AUTH_KEY
+import datasource.fetch_from_url as ffu
+import datasource.data_source as dsrc
 
 API_KEY_FLD = 'api_key'
 URL = 'url'
 
 URL_COMMON_FLDS = [
     {
-        ff.FLD_NM: AUTH_KEY,
+        ff.FLD_NM: dsrc.AUTH_KEY,
         ff.QSTN: 'Enter your authorization key:',
     },
     {
-        ff.FLD_NM: NAME,
+        ff.FLD_NM: dsrc.NAME,
         ff.QSTN: 'What is the name of this API?'
     },
     {
-        ff.FLD_NM: CAT_CODE,
+        ff.FLD_NM: dsrc.CAT_CODE,
         ff.QSTN: 'What category does this fall under?',
         ff.CHOICES: cats.fetch_cats()
     },
     {
-        ff.FLD_NM: STYPE,
+        ff.FLD_NM: dsrc.STYPE,
         ff.QSTN: 'What is its time period?',
-        ff.CHOICES: styp.get_valid_stypes()
+        ff.CHOICES: styp.get_stype_map()
     },
     {
-        ff.FLD_NM: DOMAIN,
+        ff.FLD_NM: dsrc.DOMAIN,
         ff.QSTN: 'Enter a domain:',
         ff.CHOICES: dom.get_valid_domains(),
-        ff.DEFAULT: DOM_DEFAULT,
+        ff.DEFAULT: dsrc.DOM_DEFAULT,
     },
     {
-        ff.FLD_NM: DESCR,
+        ff.FLD_NM: dsrc.DESCR,
         ff.QSTN: 'Do you want to provide more description?',
         ff.OPT: True,
     },
@@ -50,7 +50,12 @@ class UrlSource():
     """
     url -- duh! NOT an optional parameter for a URLSource.
     """
-    def __init__(self, url, **kwargs):
+    def __init__(self, url, api_id=None, **kwargs):
         if not validators.url(url):
             raise ValueError(f'Invalid URL: {url=}')
         self.url = url
+        if api_id:
+            self.API_ID = api_id
+
+    def populate(self):
+        self.data = ffu.fetch_data(self.API_ID)

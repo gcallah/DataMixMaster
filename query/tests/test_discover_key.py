@@ -1,0 +1,52 @@
+import pytest
+import pandas as pd
+
+import datasource.dtype as dtyp
+import datasource.stype as styp
+import query.discover_key as disc
+import query.data_set as ds
+
+
+def test_discover_succeed():
+    """
+    ds.TEST_RESP_JSON is insifficient to discover a key.
+    But if we add dtype and stype...
+    """
+    metadata = ds.TEST_RESP_JSON.copy()
+    metadata[dtyp.DTYPE] = dtyp.TIME_SERIES
+    metadata[styp.STYPE] = styp.MONTHLY
+    ret = disc.discover(metadata, ds.TEST_DF1)
+    assert isinstance(ret, pd.DataFrame)
+
+
+def test_discover_fail():
+    """
+    ds.TEST_RESP_JSON is insifficient to discover a key.
+    """
+    with pytest.raises(Exception):
+        ret = disc.discover(ds.TEST_RESP_JSON, ds.TEST_DF1)
+
+
+def test_set_pk():
+    ret = disc.set_pk(dtyp.TIME_SERIES, styp.MONTHLY, ds.TEST_DF1)
+    assert isinstance(ret, pd.DataFrame)
+
+
+def test_find_pk():
+    ret = disc.find_pk(dtyp.TIME_SERIES, styp.MONTHLY, ds.TEST_DF1)
+    assert isinstance(ret, str)
+
+
+def test_parse_period_code():
+    assert disc.parse_period_code("7D") == (7, "D")
+    # 'm' should be converted to upper
+    assert disc.parse_period_code("3m") == (3, "M")
+
+
+def test_is_unique():
+    assert disc.is_unique(ds.TEST_SERIES)
+
+
+def test_time_series_dist():
+    assert isinstance(disc.time_series_dist(styp.MONTHLY,
+                                            ds.TEST_SERIES), float)

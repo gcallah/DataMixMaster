@@ -5,7 +5,8 @@ from unittest.mock import patch, Mock
 import pytest
 
 from exceptions.exceptions import UnknownSubprocessError
-from api_server.req_handler import handle_fetch_req, SUB_PROC_RESP_SEP
+from api_server.run_query import handle_fetch_req, FLD_SEP
+from api_server.run_query import RESP_SEP
 
 
 @patch('subprocess.run')
@@ -21,7 +22,7 @@ def test_unexpected_subprocess_exception(run):
         stdout='',
         stderr=''
     )
-    with pytest.raises(UnknownSubprocessError):
+    with pytest.raises(Exception):
         handle_fetch_req(request=Mock(method='POST', json={}))
 
 
@@ -34,7 +35,7 @@ def test_bad_http_code(run):
     # mock stdout so we cannot parse the response
     # all subprocess output should be nonzero-length
     run.return_value = Mock(
-        stdout=f'hello200{SUB_PROC_RESP_SEP}... other information',
+        stdout=f'{RESP_SEP}hello200{FLD_SEP}... other information{RESP_SEP}',
         stderr=''
     )
     with pytest.raises(UnknownSubprocessError):

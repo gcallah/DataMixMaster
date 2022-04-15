@@ -4,8 +4,8 @@ Functions to deal with the primary key of a dataset.
 """
 import pandas as pd
 
-import dataset.constants as dsc
-import dataset.time_fmts as tfmt
+import datasource.dtype as dtyp
+import datasource.time_fmts as tfmt
 
 # key types:
 KEY_TYPE = 'key_type'
@@ -36,19 +36,19 @@ def get_key_type_map():
 #  a dict mapping (dtype, stype) to the standard API primary key name
 #   for that dtype and stype
 _TYPE_TO_PRIMARY_KEY = {
-    (dsc.TIME_SERIES, tfmt.DAY): dsc.DATE,
-    (dsc.TIME_SERIES, tfmt.WEEK): dsc.DATE,
-    (dsc.TIME_SERIES, tfmt.BEG_MONTH): dsc.DATE,
-    (dsc.TIME_SERIES, tfmt.END_MONTH): dsc.DATE,
-    (dsc.TIME_SERIES, tfmt.QUARTER): dsc.DATE,
-    (dsc.TIME_SERIES, tfmt.BEG_YEAR): dsc.DATE,
-    (dsc.TIME_SERIES, tfmt.END_YEAR): dsc.DATE,
-    (dsc.GEOGRAPHIC, dsc.POSTAL_CODE): dsc.POSTAL_CODE,
-    (dsc.AGE, tfmt.END_YEAR): dsc.AGE
+    (dtyp.TIME_SERIES, tfmt.DAY): dtyp.DATE,
+    (dtyp.TIME_SERIES, tfmt.WEEK): dtyp.DATE,
+    (dtyp.TIME_SERIES, tfmt.BEG_MONTH): dtyp.DATE,
+    (dtyp.TIME_SERIES, tfmt.END_MONTH): dtyp.DATE,
+    (dtyp.TIME_SERIES, tfmt.QUARTER): dtyp.DATE,
+    (dtyp.TIME_SERIES, tfmt.BEG_YEAR): dtyp.DATE,
+    (dtyp.TIME_SERIES, tfmt.END_YEAR): dtyp.DATE,
+    (dtyp.GEOGRAPHIC, dtyp.POSTAL_CODE): dtyp.POSTAL_CODE,
+    (dtyp.AGE, tfmt.END_YEAR): dtyp.AGE
 }
 
 
-def get_common_pk_nm(dtype=dsc.TIME_SERIES, stype=tfmt.BEG_MONTH) -> str:
+def get_common_pk_nm(dtype=dtyp.TIME_SERIES, stype=tfmt.BEG_MONTH) -> str:
     """
     This func name is too long, and the meaning of "common" unclear.
     But I don't want to change lots of code all at once, so this exists as
@@ -57,7 +57,7 @@ def get_common_pk_nm(dtype=dsc.TIME_SERIES, stype=tfmt.BEG_MONTH) -> str:
     return get_pk_nm(dtype=dtype, stype=stype)
 
 
-def get_pk_nm(dtype=dsc.TIME_SERIES, stype=tfmt.BEG_MONTH) -> str:
+def get_pk_nm(dtype=dtyp.TIME_SERIES, stype=tfmt.BEG_MONTH) -> str:
     """
     Returns the primary key name for a data set of the given type.
 
@@ -74,7 +74,7 @@ def get_pk_nm(dtype=dsc.TIME_SERIES, stype=tfmt.BEG_MONTH) -> str:
         The name of the DataSet's primary key.
         We don't handle anything other than time series for now!
     """
-    return dsc.DATE
+    return dtyp.DATE
 
 
 def pk_by_col_nm(col_nm: str, df: pd.DataFrame):

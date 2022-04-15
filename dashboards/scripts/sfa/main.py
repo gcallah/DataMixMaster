@@ -24,10 +24,10 @@ from collections import namedtuple
 from pathlib import Path
 
 import data.apis as apis
-import dashboards.scripts.page_gen as pg
-import dataset.data_set as ds
+import datasource.fetch_from_url as ffu
+import query.data_set as ds
 import converters.ptml_conv as pconv
-import dataset.api as api
+import dashboards.scripts.page_gen as pg
 
 OUT_DIR = Path(os.getenv("OUT_DIR"))
 PTML_DIR = os.getenv(
@@ -47,10 +47,10 @@ NEW_COL_NM = 'new_col_nm'
 LIB = [
      Page(descr_nm='Covid Unemployment Data by State',
           script=Path('covid_unemp.sh'),
-          add_env={api.USE_INACT_APIS_STR: 'True'}),
+          add_env={ffu.USE_INACT_APIS_STR: 'True'}),
      Page(descr_nm='HMDA by State, Sex, and Race',
           script=Path('hmda.sh'),
-          add_env={api.USE_INACT_APIS_STR: 'True'}),
+          add_env={ffu.USE_INACT_APIS_STR: 'True'}),
     Page(descr_nm='Senior Loan Officer Opinion Survey - Commercial Loans '
                   '- Large and Middle-Market Firms',
          script=Path('../standard.sh'),
@@ -339,7 +339,7 @@ LIB = [
          script=Path('../standard.sh'),
          add_env={'api_ids': '50',
                   pg.OUT_FILES: f'{PTML_DIR}/tsa.ptml,{OUT_DIR}/tsa.csv',
-                  api.USE_INACT_APIS_STR: 'True'}),
+                  ffu.USE_INACT_APIS_STR: 'True'}),
     Page(descr_nm='Existing Home Sales',
          script=Path('../standard.sh'),
          add_env={pg.AQL_FILE_NM: 'exhoslusm495s.yaml',
@@ -363,7 +363,7 @@ LIB = [
          script=Path('../standard.sh'),
          add_env={pg.AQL_FILE_NM: 'vacc_doses.yaml',
                   pg.OUT_FILES: f'{PTML_DIR}/vacc_doses.ptml,{OUT_DIR}/vacc_doses.csv',
-                  api.USE_INACT_APIS_STR: 'True'}),
+                  ffu.USE_INACT_APIS_STR: 'True'}),
     Page(descr_nm='Open Table seated diners data series',
          script=Path('../standard.sh'),
          add_env={pg.AQL_FILE_NM: 'opentable.yaml',

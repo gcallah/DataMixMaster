@@ -12,19 +12,19 @@ import pathlib
 import pytest
 
 import datasource.domain as dom
+import datasource.dtype as dtyp
 import datasource.stype as styp
 import datasource.col as col
 import datasource.primary_key as pk
-import dataset.time_fmts as tfmt
-import dataset.constants as dsc
-import dataset.data_set as ds
+import datasource.time_fmts as tfmt
+import query.data_set as ds
 
 from datasource.col import Col, DATA_DESCR, DEF_DATA_DESCR
-from dataset.data_set import (
+from query.data_set import (
     DataSet, DEF_ORDER, DROP_COLS,
     RENAME_COLS
 )
-from dataset.data_set import ADD_COLS
+from query.data_set import ADD_COLS
 from datasource.parse_resp import (
     DATA_PATH, DATA_KIND, COL_HDR_PATH,
     COL_HDR_KIND, VALUE, KEY
@@ -83,8 +83,13 @@ def test_restrict_end():
 
 
 def test_get_last_date():
-    dset = ds.get_test_dset(ds.TEST_DS1)
-    assert dset.get_last_date() == '2020-02-29'
+    dset = ds.make_test_dset(
+        col_nms=['a'],
+        data=[[1], [2]],
+        dates=['2020-01-01', '2020-02-01'],
+        stype=styp.MONTHLY,
+    )
+    assert dset.get_last_date() == '2020-02-01'
 
 
 def test_pk_by_col_nm():
@@ -96,7 +101,7 @@ def test_get_common_pk_nm():
     """
     WEEK needs a number before it to be a valid stype.
     """
-    assert isinstance(pk.get_common_pk_nm(dsc.TIME_SERIES, f"1{tfmt.WEEK}"), str)
+    assert isinstance(pk.get_common_pk_nm(dtyp.TIME_SERIES, f"1{tfmt.WEEK}"), str)
 
 
 def test_floor_month():
@@ -146,7 +151,18 @@ def test_to_json():
     """
     Testing whether to_json() successfully creates a dictionary.
     """
-    assert type(ds.TEST_DS1.to_json()) is dict
+    dset = ds.make_test_dset(
+        col_nms=['a'],
+        data=[[1], [2]],
+        dates=['2020-01-01', '2020-02-01'],
+        stype=styp.MONTHLY,
+    )
+    assert type(dset.to_json()) is dict
+
+
+def test_bad_dtype():
+    with pytest.raises(ValueError):
+        dset = DataSet(name="hello world", descr="test", dtype="Garbage!")
 
 
 def test_repr():
@@ -169,7 +185,7 @@ def test_len_w_data():
     """
     Test len method works when the DataSet has data.
     """
-    common_pk_nm = pk.get_common_pk_nm(dsc.TIME_SERIES, styp.DAILY)
+    common_pk_nm = pk.get_common_pk_nm(dtyp.TIME_SERIES, styp.DAILY)
 
     index = pd.date_range(start='1/1/2020',
                           periods=3,
@@ -184,7 +200,7 @@ def test_len_w_data():
 
     ds1 = DataSet(name='test',
                   descr='test ds that starts on jan 1st 2020',
-                  dtype=dsc.TIME_SERIES,
+                  dtype=dtyp.TIME_SERIES,
                   stype=styp.DAILY,
                   df=df1)
 
@@ -204,17 +220,29 @@ def test_eq():
     """
     Test DataSet __eq__ method.
     """
-    assert ds.TEST_DS1 == deepcopy(ds.TEST_DS1)
+    dset = ds.make_test_dset(
+        col_nms=['a'],
+        data=[[3], [2]],
+        dates=ds.make_test_dates('2020-01-01', 2, styp.MONTHLY),
+        stype=styp.MONTHLY,
+    )
+    assert dset == deepcopy(dset)
 
 
 def test_not_eq():
     """
     Test DataSet __eq__ method where two DS don't ==.
     """
-    assert ds.TEST_DS1 != ds.TEST_DS2
+    dset2 = ds.make_test_dset(
+        col_nms=['a'],
+        data=[[3], [2]],
+        dates=ds.make_test_dates('2020-01-01', 2, styp.MONTHLY),
+        stype=styp.MONTHLY,
+    )
+    assert ds.TEST_DS1 != dset2
 
 
-@patch('dataset.data_set.call')
+@patch('query.data_set.fetch_data')
 def test_user_supplied_column(call):
     """
     Test that the user can insert a column with a single, repeated entry.
@@ -223,8 +251,8 @@ def test_user_supplied_column(call):
         ADD_COLS: {
             "metal": "gold"
         },
-        ds.DTYPE: dsc.TIME_SERIES,
-        ds.STYPE: '1MS',
+        ds.DTYPE: dtyp.TIME_SERIES,
+        styp.STYPE: '1MS',
         COL_HDR_PATH: ['observations'],
         COL_HDR_KIND: KEY,
         DATA_PATH: ['observations'],
@@ -247,7 +275,7 @@ def test_user_supplied_column(call):
     assert set(dset.data.columns) == {"metal", COL1, COL2}
 
 
-@patch('dataset.data_set.call')
+@patch('query.data_set.fetch_data')
 def test_weekly_json(call):
     """
     Test getting a weekly time series json response.
@@ -255,7 +283,7 @@ def test_weekly_json(call):
     assert True
 
 
-@patch('dataset.data_set.call')
+@patch('query.data_set.fetch_data')
 def test_quarterly_json(call):
     """
     Test getting a quarterly time series json response.
@@ -264,15 +292,15 @@ def test_quarterly_json(call):
     assert True
 
 
-@patch('dataset.data_set.call')
+@patch('query.data_set.fetch_data')
 def test_drop_cols(call):
     """
     Test that the user can insert a column with a single, repeated entry.
     """
     api = {
         DROP_COLS: ['realtime_start', 'realtime_end', 'not-a-col-in-the-data'],
-        ds.DTYPE: dsc.TIME_SERIES,
-        ds.STYPE: '1MS',
+        ds.DTYPE: dtyp.TIME_SERIES,
+        styp.STYPE: '1MS',
         COL_HDR_PATH: ['observations'],
         COL_HDR_KIND: KEY,
         DATA_PATH: ['observations'],
@@ -302,7 +330,7 @@ def test_drop_cols(call):
     assert set(dset.data.columns) == {COL1, COL2}
 
 
-@patch('dataset.data_set.call')
+@patch('query.data_set.fetch_data')
 def test_rename_cols(call):
     """
     Test that the user can rename columns in the API DB.
@@ -312,8 +340,8 @@ def test_rename_cols(call):
             COL1: 'new name 1',
             COL2: 'new name 2'
         },
-        ds.DTYPE: dsc.TIME_SERIES,
-        ds.STYPE: styp.MONTHLY,
+        ds.DTYPE: dtyp.TIME_SERIES,
+        styp.STYPE: styp.MONTHLY,
         COL_HDR_PATH: ['observations'],
         COL_HDR_KIND: KEY,
         DATA_PATH: ['observations'],
@@ -347,7 +375,7 @@ def test_data_set_copy():
         name='test',
         descr='test descr',
         tag='tag',
-        dtype=dsc.TIME_SERIES,
+        dtype=dtyp.TIME_SERIES,
         stype=styp.DAILY,
         our_hdrs=dict(hdr='val'),
         api_resp_hdrs=dict(resp_code='things went well!'),
@@ -594,7 +622,6 @@ def test_l2s_cumulative_2():
 
         dates=['2020-12-31', '2021-12-31'],
         stype=styp.ANNUALLY,
-        
     )
     dset.get_col_by_nm('a').domain = CUMULATIVE_DOM
     dset.longer_time_to_shorter(stype_str=styp.MONTHLY)
@@ -628,7 +655,7 @@ def test_set_period():
     assert dset.get_time_freq() == 1
 
 
-@patch('dataset.data_set.call')
+@patch('query.data_set.fetch_data')
 def test_reading_cols_from_apis_db(call):
     """
     Test that we can read column information from "cols" in API db.
@@ -644,8 +671,8 @@ def test_reading_cols_from_apis_db(call):
                 ds.DROP: True
             }
         },
-        ds.DTYPE: dsc.TIME_SERIES,
-        ds.STYPE: styp.MONTHLY,
+        ds.DTYPE: dtyp.TIME_SERIES,
+        styp.STYPE: styp.MONTHLY,
         COL_HDR_PATH: ['observations'],
         COL_HDR_KIND: KEY,
         DATA_PATH: ['observations'],

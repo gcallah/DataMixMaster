@@ -2,8 +2,9 @@ import typing
 import numpy as np
 import pandas as pd
 
-import dataset.time_fmts as tfmt
-import dataset.constants as dsc
+import datasource.dtype as dtyp
+import datasource.stype as styp
+import datasource.time_fmts as tfmt
 
 COL_NM_IDX = 0
 SERIES_IDX = 1
@@ -16,7 +17,7 @@ def discover(metadata: dict, df: pd.DataFrame) -> pd.DataFrame:
     Attempts to find and create a DataFrame's index using heuristics for the
     DataSet's dtype and stype.
     """
-    return set_pk(metadata.get(dsc.DTYPE), metadata.get(dsc.STYPE), df)
+    return set_pk(metadata.get(dtyp.DTYPE), metadata.get(styp.STYPE), df)
 
 
 def set_pk(dtype, stype, df: pd.DataFrame) -> pd.DataFrame:
@@ -76,11 +77,11 @@ def distance(dtype, stype, series: pd.Series) -> float or None:
     Determine how "far away" some column is from matching what we want for
     a key.
     """
-    if dtype == dsc.TIME_SERIES:
+    if dtype == dtyp.TIME_SERIES:
         return time_series_dist(stype, series)
-    elif dtype == dsc.GEOGRAPHIC:
+    elif dtype == dtyp.GEOGRAPHIC:
         return postal_code_dist(series)
-    elif dtype == dsc.AGE:
+    elif dtype == dtyp.AGE:
         return age_dist(series)
     else:
         return None
