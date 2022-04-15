@@ -49,8 +49,8 @@ MAIN_MENU_CHOICES = {
     "2": {
         URL: QUERY,
         METHOD: GET,
-        TEXT: "Fetch Data",
-        DESCR: "Experiment with KouKou!"
+        TEXT: "Generate Report",
+        DESCR: "Prepare a report from multiple data sources."
     },
 }
 
