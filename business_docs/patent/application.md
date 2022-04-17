@@ -43,7 +43,9 @@ The first we call API Query Language (AQL). The second we call Data Source
 Description Language (DSDL). AQL is a programming language based on YAML syntax
 that operates on data sets defined by DSDL.
 
-![KouKou Data Aggregator Architecture](images/aql_flow.png)
+![KouKou Data Aggregator Architecture pt.1](images/aql_flow_top_half.png)
+
+![KouKou Data Aggregator Architecture pt.2](images/aql_flow_bottom_half.png)
 
 
 ## Data Source Description Language
