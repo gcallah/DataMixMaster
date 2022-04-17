@@ -82,6 +82,7 @@ reset_pw_fields = api.model('ResetPassword', {
 })
 
 # Endpoint constants
+EMAIL = ua.EMAIL
 LIST = 'list'
 MAP = 'map'
 CREATE = 'create'
@@ -290,12 +291,21 @@ class CheckoutSession(Resource):
 
 
 signup_fields = api.model('SignUp', {
-    ua.EMAIL: fields.String,
+    EMAIL: fields.String,
     ua.PASSWORD: fields.String,
     ua.FIRST_NAME: fields.String,
     ua.LAST_NAME: fields.String,
     ua.ORG: fields.String
 })
+
+
+SAMPLE_SIGNUP_FLDS = {
+    EMAIL: 'valid_email@validurl.com',
+    ua.PASSWORD: 'valid_password',
+    ua.FIRST_NAME: 'George',
+    ua.LAST_NAME: 'Stephanopolous',
+    ua.ORG: 'Your Company',
+}
 
 
 @api.route(SIGNUP)
