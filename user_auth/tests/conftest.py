@@ -28,7 +28,11 @@ def tables():
 @pytest.fixture(scope='function')
 def session(connection, tables):
     """
-    Session fixture. Rolls back all DB changes - even committed ones.
+    This fixture creates a session for interacting with the user db.
+
+    It will create a DB connection and initialize DB tables (if necessary).
+
+    After being used for a test, it closes the session.
     """
     # todo: find a way to rollback db changes every test
     session = Session(bind=connection)
