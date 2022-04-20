@@ -1,8 +1,9 @@
 
 """
-query.py:
+rpt.py:
 
-    This module manages querying various data sources.
+    This module manages creating a report
+    from various data sources.
     It will accept any number of data sources as input,
     load the data into them, then construct a resulting data
     set from the data sources and various instructions on
@@ -10,7 +11,7 @@ query.py:
 """
 
 
-class Query():
+class Report():
     def __init__(self, name, src_ids=[]):
         self.name = name
         for src_id in src_ids:
