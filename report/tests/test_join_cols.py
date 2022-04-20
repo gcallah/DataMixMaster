@@ -10,7 +10,7 @@ from datasource.col import Col
 import datasource.dtype as dtyp
 import datasource.stype as styp
 import datasource.primary_key as pk
-import query.data_set as ds
+import report.data_set as ds
 
 TEST_DATA_DIR = pathlib.Path(os.getenv('TEST_DATA_DIR', '../test_data'))
 

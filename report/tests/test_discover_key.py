@@ -3,8 +3,8 @@ import pandas as pd
 
 import datasource.dtype as dtyp
 import datasource.stype as styp
-import query.discover_key as disc
-import query.data_set as ds
+import report.discover_key as disc
+import report.data_set as ds
 
 
 def test_discover_succeed():

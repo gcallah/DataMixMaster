@@ -25,7 +25,7 @@ from pathlib import Path
 
 import data.apis as apis
 import datasource.fetch_from_url as ffu
-import query.data_set as ds
+import report.data_set as ds
 import converters.ptml_conv as pconv
 import dashboards.scripts.page_gen as pg
 

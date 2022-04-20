@@ -4,7 +4,7 @@ Test module for report.py.
 """
 import pytest
 
-import query.rpt as rpt
+import report.rpt as rpt
 
 TEST_SRC_IDS = ['asc', 'dfg']
 TEST_BAD_SRC_IDS = [46.8, 'dfg']

@@ -6,7 +6,7 @@ Contains methods for generating dataset pages.
 import os
 import time
 import pathlib
-import query.data_set as ds
+import report.data_set as ds
 from pathlib import Path
 import typing as typ
 

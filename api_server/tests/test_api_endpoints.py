@@ -16,7 +16,7 @@ import pytest
 import data.cats as cats
 import data.apis as apis
 import datasource.stype as styp
-import query.data_set as ds
+import report.data_set as ds
 from user_auth.models import Base
 from user_auth.db import engine
 from common.params import API_IDS
