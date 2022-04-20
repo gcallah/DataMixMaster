@@ -12,7 +12,7 @@ import typing as typ
 
 import common.html_out as html_out
 import common.log as lg
-import converters.convert as cvrt
+import report.rpt as rpt
 
 from exceptions.exceptions import SubprocessError, UnknownSubprocessError
 from api_server.run_query import subproc_fetch
@@ -107,32 +107,32 @@ def _write_ds(
     nm, ext = outfile.name.split('.')
     if not outfile:
         outfile.mkdir()
-    f_ds = cvrt.convert(dset=dset,
-                        fmt=ext,
-                        incls=incls,
-                        download_btn=html_out.download(
-                            'Download CSV', f'{nm}.csv',
-                            attrs={html_out.CLASS: DOWNLOAD_LINK_CLASS}
-                        ))
+    f_ds = rpt.convert(dset=dset,
+                       fmt=ext,
+                       incls=incls,
+                       download_btn=html_out.download(
+                           'Download CSV', f'{nm}.csv',
+                           attrs={html_out.CLASS: DOWNLOAD_LINK_CLASS}
+                       ))
     outfile.write_text(f_ds)
 
 
 def _write_ds_fmt(dset, incl_text, nm, fmt):
     output_dir = Path(OUTPUT_DIR)
     output_file = output_dir / f'{nm}.{fmt}'
-    f_ds = cvrt.convert(dset=dset,
-                        fmt=fmt,
-                        page=_full_html_page(fmt),
-                        head=incl_text[HEAD],
-                        logo_menu=incl_text[LOGO_MENU],
-                        download_btn=html_out.download(
-                            'Download CSV', f'{nm}.csv',
-                            attrs={html_out.CLASS: DOWNLOAD_LINK_CLASS}
-                        ))
+    f_ds = rpt.convert(dset=dset,
+                       fmt=fmt,
+                       page=_full_html_page(fmt),
+                       head=incl_text[HEAD],
+                       logo_menu=incl_text[LOGO_MENU],
+                       download_btn=html_out.download(
+                           'Download CSV', f'{nm}.csv',
+                           attrs={html_out.CLASS: DOWNLOAD_LINK_CLASS}
+                       ))
     if not os.path.isdir(output_dir):
         os.mkdir(output_dir)
     output_file.write_text(f_ds)
 
 
 def _full_html_page(fmt: str) -> bool:
-    return fmt in (cvrt.HTML, cvrt.PTML)
+    return fmt in (rpt.HTML, rpt.PTML)

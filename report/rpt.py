@@ -8,7 +8,22 @@ rpt.py:
     load the data into them, then construct a resulting data
     set from the data sources and various instructions on
     how to combine them.
+    It contains a functional interface to the converters for
+    backwards compatibility.
 """
+import datasource.data_fmts as dfmt
+import converters.convert as cvrt
+import report.data_set as ds
+
+# Our output formats:
+JSON = dfmt.JSON
+CSV = dfmt.CSV
+HTML = dfmt.HTML
+PTML = dfmt.PTML
+
+
+def convert(dset: ds.DataSet, fmt: str, sort=False, **kwargs):
+    return cvrt.convert(dset, fmt, sort=sort, **kwargs)
 
 
 class Report():

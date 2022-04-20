@@ -27,6 +27,7 @@ import datasource.domain as dom
 import datasource.stype as styp
 import datasource.primary_key as pk
 import datasource.api_adder as adder
+import datasource.data_fmts as dfmt
 
 import data.cats as cats
 import data.apis as apis
@@ -617,7 +618,7 @@ class APIData(Resource):
         Fetches data from api_id with no processing.
         """
         args = acmn.get_args(request)
-        fmt = args.get(FMT, 'json')  # can't import from converters!
+        fmt = args.get(FMT, dfmt.JSON)
         return {"API": ffu.get_api_data(api_id, fmt)}
 
 

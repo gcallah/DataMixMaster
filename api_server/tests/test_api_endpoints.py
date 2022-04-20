@@ -107,8 +107,8 @@ def test_change_api_ds_title(client, api):
     resp = client.get(
         f'{ep.FETCH_W_NS}?{API_IDS}={apis.TEST_API_ID}&title={new_title}'
     )
+    assert resp.status_code == OK
     resp_json = resp.get_json()
-    print(f'{resp_json=}')
     assert resp_json[ds.NAME] == new_title
 
 

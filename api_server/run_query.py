@@ -10,7 +10,7 @@ from flask import Response, make_response, Request
 import common.log as lg
 from aql.parse import FREQ
 from common.params import API_IDS, API_ID
-import converters.convert as conv
+import report.rpt as rpt
 from report.data_set import DataSet, ASC
 from exceptions.exceptions import (
     UnknownSubprocessError, SubprocessError
@@ -73,7 +73,7 @@ def handle_fetch_req(request: Request):
 
 
 def _get_resp_format(args):
-    fmt = args.get(FMT, conv.JSON)
+    fmt = args.get(FMT, rpt.JSON)
     return fmt
 
 
@@ -148,7 +148,7 @@ def _fmt_ds_resp(ds: DataSet, fmt: str, page: bool, sort=True) -> Response:
     """
     Returns DataSet in Flask Response according to the prescribed format.
     """
-    fmtd_ds = conv.convert(dset=ds, fmt=fmt, sort=sort, page=page)
+    fmtd_ds = rpt.convert(dset=ds, fmt=fmt, sort=sort, page=page)
     resp = make_response(fmtd_ds)
     try:
         return RESP_META[fmt](resp, ds)
@@ -174,8 +174,8 @@ def html_resp(resp, ds) -> Response:
 
 
 RESP_META = {
-    conv.JSON: json_resp,
-    conv.CSV: csv_resp,
-    conv.HTML: html_resp,
-    conv.PTML: html_resp,
+    rpt.JSON: json_resp,
+    rpt.CSV: csv_resp,
+    rpt.HTML: html_resp,
+    rpt.PTML: html_resp,
 }
