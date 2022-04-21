@@ -12,8 +12,8 @@ rpt.py:
     backwards compatibility.
 """
 import datasource.data_fmts as dfmt
-import converters.convert as cvrt
-import converters.ptml_conv as pvrt
+import report.converters.convert as cvrt
+import report.converters.ptml_conv as pvrt
 import report.data_set as ds
 
 # Our output formats:

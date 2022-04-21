@@ -5,7 +5,7 @@ Test suite for html_conv.py
 import common.html_out as hout
 import report.data_set as ds
 import datasource.stype as styp
-import converters.html_conv as hconv
+import report.converters.html_conv as hconv
 
 
 def test_build_thead():

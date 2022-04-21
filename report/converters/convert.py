@@ -5,8 +5,8 @@ that format.
 """
 import datasource.data_fmts as dfmt
 import report.data_set as ds
-import converters.html_conv as hconv
-import converters.ptml_conv as pconv
+import report.converters.html_conv as hconv
+import report.converters.ptml_conv as pconv
 
 JSON = dfmt.JSON
 CSV = dfmt.CSV

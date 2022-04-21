@@ -49,7 +49,7 @@ all_tests: FORCE
 	cd $(USER_AUTH_DIR); make tests
 	cd $(LIB_DIR); make tests
 	cd $(CONV_DIR); make tests
-	cd $(DATASET_DIR); make tests
+	cd $(REPORT_DIR); make tests
 	cd $(SUBSCRIPTION_DIR); make tests
 
 tests: FORCE

@@ -3,7 +3,7 @@ For converting DataSets into ptml files.
 """
 import typing as t
 
-import converters.html_conv as hconv
+import report.converters.html_conv as hconv
 import report.data_set as ds
 
 import common.html_out as ho
