@@ -18,8 +18,8 @@ import subprocess
 from collections import namedtuple
 from pathlib import Path
 
+import report.rpt as rpt
 import dashboards.scripts.page_gen as pg
-import converters.ptml_conv as pconv
 
 AFRICA_DIR = Path(os.getenv("AFRICA_DIR"))
 PTML_DIR = os.getenv(
@@ -100,9 +100,9 @@ def call_script(page: Page):
 
 
 def _env_add_includes(env) -> dict:
-    env[pconv.INCLS] = json.dumps({
-        pconv.HEAD_INCLS: ['head.txt'],
-        pconv.PRE_TBL_INCLS: ['sidebar.txt'],
+    env[rpt.INCLS] = json.dumps({
+        rpt.HEAD_INCLS: ['head.txt'],
+        rpt.PRE_TBL_INCLS: ['sidebar.txt'],
     })
     return env
 
