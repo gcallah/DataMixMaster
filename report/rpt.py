@@ -13,6 +13,7 @@ rpt.py:
 """
 import datasource.data_fmts as dfmt
 import converters.convert as cvrt
+import converters.ptml_conv as pvrt
 import report.data_set as ds
 
 # Our output formats:
@@ -20,6 +21,11 @@ JSON = dfmt.JSON
 CSV = dfmt.CSV
 HTML = dfmt.HTML
 PTML = dfmt.PTML
+
+# Some constants for HTML output:
+INCLS = pvrt.INCLS
+HEAD_INCLS = pvrt.HEAD_INCLS
+PRE_TBL_INCLS = pvrt.PRE_TBL_INCLS
 
 
 def convert(dset: ds.DataSet, fmt: str, sort=False, **kwargs):
