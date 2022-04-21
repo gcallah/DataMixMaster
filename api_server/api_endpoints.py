@@ -39,7 +39,7 @@ import api_server.api_common as acmn
 from api_server.client import get_page
 import api_server.run_query as rq
 
-app = Flask(__name__)
+app = Flask(__name__, static_folder=wd.STATIC_DIR)
 app.config['RESTX_ERROR_404_HELP'] = False
 app.config['JSON_SORT_KEYS'] = False
 

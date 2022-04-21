@@ -8,6 +8,7 @@ from pathlib import Path
 DASHBOARDS_HOME = 'dashboards'
 WHICH_DASH = os.environ.get('WHICH_DASH', 'africa')
 DASH_DIR = f'{DASHBOARDS_HOME}/{WHICH_DASH}'
+STATIC_DIR = f'{DASH_DIR}/static'
 DEF_PAGE = 'index.html'
 
 
