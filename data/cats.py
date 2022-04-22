@@ -36,8 +36,8 @@ def fetch_cats():
                                  sort=dbc.ASC, sort_fld=CAT_NM)
     filtered_cat_list = []
     for cat in raw_cat_list:
-        filtered_cat_list.append({'cat_code': cat['cat_code'],
-                                  'cat_name': cat['cat_name']})
+        filtered_cat_list.append({CAT_CODE: cat[CAT_CODE],
+                                  CAT_NM: cat[CAT_NM]})
     return filtered_cat_list
 
 

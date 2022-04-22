@@ -1,0 +1,17 @@
+
+"""
+A very simple class to describe our categories.
+"""
+
+
+class Category():
+    def __init__(self, code: str, name: str):
+        """
+        We prepend our fields here with `cat_` since I think we will want to
+        map them to the DB automatically.
+        """
+        self.cat_code = code
+        self.cat_name = name
+
+    def get_id(self):
+        return self.cat_code
