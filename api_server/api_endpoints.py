@@ -29,12 +29,12 @@ import datasource.primary_key as pk
 import datasource.api_adder as adder
 import datasource.data_fmts as dfmt
 
-import data.cats as cats
 import data.apis as apis
 import data.utils.api_summary as apisum
 
 import report.data_set as ds
 import datasource.fetch_from_url as ffu
+import datasource.data_repo as repo
 import api_server.api_common as acmn
 from api_server.client import get_page
 import api_server.run_query as rq
@@ -423,6 +423,7 @@ class Dashboard(Resource):
 
 @api.route(CATS)
 @api_types.route(CATS)
+@api_types.route(f'{CATS}/{MAP}')
 class Cats(Resource):
     """
     This endpoint lists all data source categories.
@@ -431,7 +432,7 @@ class Cats(Resource):
         """
         Returns our data source categories as a dictionary.
         """
-        return cats.fetch_cats_as_dict()
+        return repo.fetch_cats()
 
 
 @api_types.route(f'{CATS}/{LIST}')
@@ -443,7 +444,7 @@ class Categories(Resource):
         """
         Returns our data source categories as a list.
         """
-        return {"Categories": cats.fetch_cats()}
+        return {"Categories": repo.fetch_cats(fmt=repo.LIST)}
 
 
 @api_types.route(f'{STYPES}/{LIST}')

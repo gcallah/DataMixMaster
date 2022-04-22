@@ -38,6 +38,14 @@ def test_cats_auto_loaded():
     assert repo.A_KNOWN_CAT_CODE in cat_repo
 
 
+def test_cats_fetch_list():
+    assert isinstance(repo.fetch_cats(fmt=repo.LIST), list)
+
+
+def test_cats_fetch_dict():
+    assert isinstance(repo.fetch_cats(fmt=repo.DICT), dict)
+
+
 def test_good_ds_insert():
     TEST_DS_REPO.insert(TEST_DSRC)
     TEST_DS_REPO.insert(TEST_DSRC2)

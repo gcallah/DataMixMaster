@@ -9,6 +9,9 @@ import datasource.category as cat
 
 A_KNOWN_CAT_CODE = db_cat.A_KNOWN_CAT_CODE
 
+DICT = 'dict'
+LIST = 'list'
+
 
 class Repo(ABC):
     def __init__(self):
@@ -45,8 +48,11 @@ class Repo(ABC):
     def load_all(self):
         pass
 
-    def fetch_all(self):
+    def fetch_dict(self):
         return self.docs
+
+    def fetch_list(self):
+        pass
 
 
 class Categories(Repo):
@@ -72,10 +78,16 @@ class Categories(Repo):
         else:
             super().insert(categ.get_id(), categ)
 
-    def fetch_all(self):
+    def fetch_dict(self):
         cats = {}
         for (cat_id, categ) in self.docs.items():
             cats[cat_id] = categ.get_descr()
+        return cats
+
+    def fetch_list(self):
+        cats = []
+        for categ in self.docs.values():
+            cats.append(db_cat.cat_as_dict(categ))
         return cats
 
 
@@ -100,5 +112,8 @@ class DataSources(Repo):
 CATS = Categories()
 
 
-def fetch_cats():
-    return CATS.fetch_all()
+def fetch_cats(fmt=DICT):
+    if fmt == DICT:
+        return CATS.fetch_dict()
+    elif fmt == LIST:
+        return CATS.fetch_list()

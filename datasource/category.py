@@ -2,6 +2,7 @@
 """
 A very simple class to describe our categories.
 """
+from data.cats import CAT_CODE, CAT_NM
 
 
 class Category():
@@ -21,3 +22,7 @@ class Category():
 
     def to_json(self):
         return (self.cat_code, self.cat_name)
+
+    def __getitem__(self, key):
+        # to help return list of dict cats:
+        return self.__dict__[key]
