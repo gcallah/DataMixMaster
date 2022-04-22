@@ -4,11 +4,12 @@ Base class for data that comes from URLs.
 import validators
 
 import common.form_filler as ff
-import data.cats as cats
 import datasource.domain as dom
 import datasource.stype as styp
 import datasource.fetch_from_url as ffu
 import datasource.data_source as dsrc
+import datasource.data_repo as repo
+
 
 API_KEY_FLD = 'api_key'
 URL = 'url'
@@ -25,7 +26,7 @@ URL_COMMON_FLDS = [
     {
         ff.FLD_NM: dsrc.CAT_CODE,
         ff.QSTN: 'What category does this fall under?',
-        ff.CHOICES: cats.fetch_cats()
+        ff.CHOICES: repo.fetch_cats()
     },
     {
         ff.FLD_NM: dsrc.STYPE,

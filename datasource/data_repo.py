@@ -61,11 +61,9 @@ class Categories(Repo):
 
     def load_all(self):
         print('In cats load all')
-        cats = db_cat.fetch_cats()
-        for categ in cats:
-            print(f'Inserting {categ=} in cats')
-            self.insert(cat.Category(categ[db_cat.CAT_CODE],
-                                     categ[db_cat.CAT_NM]))
+        cats = db_cat.fetch_cats_as_dict()
+        for cat_id in cats:
+            self.insert(cat.Category(cat_id, cats[cat_id]))
 
     def insert(self, categ):
         if not isinstance(categ, cat.Category):
@@ -75,9 +73,9 @@ class Categories(Repo):
             super().insert(categ.get_id(), categ)
 
     def fetch_all(self):
-        cats = []
-        for categ in self.docs:
-            cats.append(db_cat.create_cat_rec(categ.get_id(), categ.get_descr()))
+        cats = {}
+        for (cat_id, categ) in self.docs.items():
+            cats[cat_id] = categ.get_descr()
         return cats
 
 

@@ -18,3 +18,6 @@ class Category():
 
     def get_descr(self):
         return self.cat_name
+
+    def to_json(self):
+        return (self.cat_code, self.cat_name)
