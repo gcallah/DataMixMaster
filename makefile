@@ -36,6 +36,9 @@ ptml: $(PTMLFILES)
 
 # we MIGHT need sfa_data dependency: test on next guinea pig
 dev_env:  # sfa_data
+	git submodule init
+	git submodule update
+	pip3 install --upgrade pip
 	pip3 install --user -r $(REQ_DIR)/requirements-dev.txt
 
 dev_container: Dockerfile  $(REQ_DIR)/requirements-dev.txt
