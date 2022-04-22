@@ -74,6 +74,12 @@ class Categories(Repo):
         else:
             super().insert(categ.get_id(), categ)
 
+    def fetch_all(self):
+        cats = []
+        for categ in self.docs:
+            cats.append(db_cat.create_cat_rec(categ.get_id(), categ.get_descr()))
+        return cats
+
 
 class DataSources(Repo):
     def __init__(self):

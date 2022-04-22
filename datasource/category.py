@@ -15,3 +15,6 @@ class Category():
 
     def get_id(self):
         return self.cat_code
+
+    def get_descr(self):
+        return self.cat_name

@@ -425,11 +425,11 @@ class Dashboard(Resource):
 @api_types.route(CATS)
 class Cats(Resource):
     """
-    This endpoint lists all API categories.
+    This endpoint lists all data source categories.
     """
     def get(self):
         """
-        Returns our API categories as a dictionary.
+        Returns our data source categories as a dictionary.
         """
         return cats.fetch_cats_as_dict()
 
@@ -437,11 +437,11 @@ class Cats(Resource):
 @api_types.route(f'{CATS}/{LIST}')
 class Categories(Resource):
     """
-    This endpoint lists all API categories.
+    This endpoint lists all data source categories.
     """
     def get(self):
         """
-        Returns our API categories as a list.
+        Returns our data source categories as a list.
         """
         return {"Categories": cats.fetch_cats()}
 

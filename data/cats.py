@@ -28,17 +28,20 @@ def fetch_cat(code: str):
                          filters={CAT_CODE: code})
 
 
+def create_cat_rec(cat_code, cat_nm):
+    return {CAT_CODE: cat_code, CAT_NM: cat_nm}
+
+
 def fetch_cats():
     """
     Fetch all categories: returns a list.
     """
     raw_cat_list = dbc.fetch_all(db_nm, CAT_COLLECT,
                                  sort=dbc.ASC, sort_fld=CAT_NM)
-    filtered_cat_list = []
+    filt_cat_list = []
     for cat in raw_cat_list:
-        filtered_cat_list.append({CAT_CODE: cat[CAT_CODE],
-                                  CAT_NM: cat[CAT_NM]})
-    return filtered_cat_list
+        filt_cat_list.append(create_cat_rec(cat[CAT_CODE], cat[CAT_NM]))
+    return filt_cat_list
 
 
 def fetch_cats_as_dict():
