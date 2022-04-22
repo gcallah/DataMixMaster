@@ -25,8 +25,8 @@ from pathlib import Path
 
 import data.apis as apis
 import datasource.fetch_from_url as ffu
-import query.data_set as ds
-import converters.ptml_conv as pconv
+import report.rpt as rpt
+import report.data_set as ds
 import dashboards.scripts.page_gen as pg
 
 OUT_DIR = Path(os.getenv("OUT_DIR"))
@@ -402,9 +402,9 @@ def call_script(page: Page):
 
 
 def _env_add_includes(env) -> dict:
-    env[pconv.INCLS] = json.dumps({
-        pconv.HEAD_INCLS: ['head.txt'],
-        pconv.PRE_TBL_INCLS: ['sidebar.txt'],
+    env[rpt.INCLS] = json.dumps({
+        rpt.HEAD_INCLS: ['head.txt'],
+        rpt.PRE_TBL_INCLS: ['sidebar.txt'],
     })
     return env
 

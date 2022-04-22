@@ -6,8 +6,8 @@ import json
 import os
 import pathlib
 
+import report.rpt as rpt
 import dashboards.scripts.page_gen as pg
-import converters.ptml_conv as pconv
 from dashboards.scripts.page_gen import fetch_retry, write_ds
 
 PROJ_DIR = os.getenv("PROJ_DIR", default=".")
@@ -31,9 +31,9 @@ def _get_outfiles(env):
 
 
 def get_includes(env):
-    if pconv.INCLS not in env:
+    if rpt.INCLS not in env:
         return None
-    return json.loads(env[pconv.INCLS])
+    return json.loads(env[rpt.INCLS])
 
 
 def _get_env():

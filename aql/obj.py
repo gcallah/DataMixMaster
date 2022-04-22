@@ -9,7 +9,7 @@ import sys
 from typing import List
 
 import common.log as lg
-import query.data_set as ds
+import report.data_set as ds
 import aql
 import aql.new_ds_from_old as newds
 

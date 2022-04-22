@@ -27,18 +27,19 @@ import datasource.domain as dom
 import datasource.stype as styp
 import datasource.primary_key as pk
 import datasource.api_adder as adder
+import datasource.data_fmts as dfmt
 
-import data.cats as cats
 import data.apis as apis
 import data.utils.api_summary as apisum
 
-import query.data_set as ds
+import report.data_set as ds
 import datasource.fetch_from_url as ffu
+import datasource.data_repo as repo
 import api_server.api_common as acmn
 from api_server.client import get_page
 import api_server.run_query as rq
 
-app = Flask(__name__)
+app = Flask(__name__, static_folder=wd.STATIC_DIR)
 app.config['RESTX_ERROR_404_HELP'] = False
 app.config['JSON_SORT_KEYS'] = False
 
@@ -82,6 +83,7 @@ reset_pw_fields = api.model('ResetPassword', {
 })
 
 # Endpoint constants
+EMAIL = ua.EMAIL
 LIST = 'list'
 MAP = 'map'
 CREATE = 'create'
@@ -290,12 +292,21 @@ class CheckoutSession(Resource):
 
 
 signup_fields = api.model('SignUp', {
-    ua.EMAIL: fields.String,
+    EMAIL: fields.String,
     ua.PASSWORD: fields.String,
     ua.FIRST_NAME: fields.String,
     ua.LAST_NAME: fields.String,
     ua.ORG: fields.String
 })
+
+
+SAMPLE_SIGNUP_FLDS = {
+    EMAIL: 'valid_email@validurl.com',
+    ua.PASSWORD: 'valid_password',
+    ua.FIRST_NAME: 'George',
+    ua.LAST_NAME: 'Stephanopolous',
+    ua.ORG: 'Your Company',
+}
 
 
 @api.route(SIGNUP)
@@ -412,27 +423,28 @@ class Dashboard(Resource):
 
 @api.route(CATS)
 @api_types.route(CATS)
+@api_types.route(f'{CATS}/{MAP}')
 class Cats(Resource):
     """
-    This endpoint lists all API categories.
+    This endpoint lists all data source categories.
     """
     def get(self):
         """
-        Returns our API categories as a dictionary.
+        Returns our data source categories as a dictionary.
         """
-        return cats.fetch_cats_as_dict()
+        return repo.fetch_cats()
 
 
 @api_types.route(f'{CATS}/{LIST}')
 class Categories(Resource):
     """
-    This endpoint lists all API categories.
+    This endpoint lists all data source categories.
     """
     def get(self):
         """
-        Returns our API categories as a list.
+        Returns our data source categories as a list.
         """
-        return {"Categories": cats.fetch_cats()}
+        return {"Categories": repo.fetch_cats(fmt=repo.LIST)}
 
 
 @api_types.route(f'{STYPES}/{LIST}')
@@ -607,7 +619,7 @@ class APIData(Resource):
         Fetches data from api_id with no processing.
         """
         args = acmn.get_args(request)
-        fmt = args.get(FMT, 'json')  # can't import from converters!
+        fmt = args.get(FMT, dfmt.JSON)
         return {"API": ffu.get_api_data(api_id, fmt)}
 
 

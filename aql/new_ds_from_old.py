@@ -8,7 +8,7 @@ from copy import deepcopy
 
 import datasource.stype as styp
 import datasource.time_fmts as tfmt
-import query.data_set as ds
+import report.data_set as ds
 
 FILTER_NAN = 'strip_nan'
 

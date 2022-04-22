@@ -8,6 +8,7 @@ from http.client import OK, NOT_FOUND, FORBIDDEN
 import sys
 import html5lib
 import csv
+import random
 from io import StringIO
 
 import pytest
@@ -15,7 +16,9 @@ import pytest
 import data.cats as cats
 import data.apis as apis
 import datasource.stype as styp
-import query.data_set as ds
+import report.data_set as ds
+from user_auth.models import Base
+from user_auth.db import engine
 from common.params import API_IDS
 import api_server.api_endpoints as ep
 from api_server.client import (
@@ -104,8 +107,8 @@ def test_change_api_ds_title(client, api):
     resp = client.get(
         f'{ep.FETCH_W_NS}?{API_IDS}={apis.TEST_API_ID}&title={new_title}'
     )
+    assert resp.status_code == OK
     resp_json = resp.get_json()
-    print(f'{resp_json=}')
     assert resp_json[ds.NAME] == new_title
 
 
@@ -160,13 +163,31 @@ def test_get_apis_by_subset(client, api):
 def test_menubar(client):
     resp = client.get('/menubar')
     assert resp.json[TYPE] == MENU
-    assert resp.json[TITLE] == MAIN_MENU
-    assert resp.json[DEF] == DEF_CHOICE
-    first_choice = resp.json[CHOICES]["0"]
-    assert URL in first_choice
-    assert METHOD in first_choice
-    assert TEXT in first_choice
-    assert ds.DESCR in first_choice
+
+
+# big enough we're never going to get it twice in our lives:
+BIG_INT = 1000000000
+
+
+def gen_email():
+    return f'name{str(random.randint(0, BIG_INT))}@erorls.com'
+
+
+# We just need the following until we port users to Mongo.
+@pytest.fixture(scope="session")
+def tables():
+    """
+    Instantiates all DB tables.
+    """
+    Base.metadata.create_all(engine)
+    yield
+    Base.metadata.drop_all(engine)
+
+
+def test_signup(client, tables):
+    ep.SAMPLE_SIGNUP_FLDS[ep.EMAIL] = gen_email()
+    response = client.post(ep.SIGNUP_W_NS, json=ep.SAMPLE_SIGNUP_FLDS)
+    assert response.status_code == OK
 
 
 def test_404(client):

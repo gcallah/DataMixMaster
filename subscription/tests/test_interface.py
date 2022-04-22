@@ -5,7 +5,7 @@ Tests the subscription package interface.
 import http.client as http_client
 import pytest
 
-import subscription.interface as iface
+# import subscription.interface as iface
 
 
 @pytest.mark.skip("Test is not yet properly mocked")

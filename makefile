@@ -24,7 +24,7 @@ react_demo_data:
 web_build:
 	rm -rf $(REACT_STATIC_DIR)
 	mkdir -p $(REACT_STATIC_DIR)
-	cd web; PUBLIC_URL='/static/react' INDEX_OUT_DIR=$(DASH_OUT_DIR)/query_interface.html BUILD_OUT_DIR=$(REACT_STATIC_DIR) make build
+	cd koukou_frontend; PUBLIC_URL='/static/react' INDEX_OUT_DIR=$(DASH_OUT_DIR)/query_interface.html BUILD_OUT_DIR=$(REACT_STATIC_DIR) make build
 
 user_report: FORCE
 	cd $(REPORTS_DIR); make user_report
@@ -36,6 +36,9 @@ ptml: $(PTMLFILES)
 
 # we MIGHT need sfa_data dependency: test on next guinea pig
 dev_env:  # sfa_data
+	git submodule init
+	git submodule update
+	pip3 install --upgrade pip
 	pip3 install --user -r $(REQ_DIR)/requirements-dev.txt
 
 dev_container: Dockerfile  $(REQ_DIR)/requirements-dev.txt
@@ -49,7 +52,7 @@ all_tests: FORCE
 	cd $(USER_AUTH_DIR); make tests
 	cd $(LIB_DIR); make tests
 	cd $(CONV_DIR); make tests
-	cd $(DATASET_DIR); make tests
+	cd $(REPORT_DIR); make tests
 	cd $(SUBSCRIPTION_DIR); make tests
 
 tests: FORCE

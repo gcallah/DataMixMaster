@@ -10,7 +10,7 @@ from typing import Union
 
 import yaml
 
-import query.data_set as ds
+import report.data_set as ds
 
 from common.log import log_info
 from aql.obj import (

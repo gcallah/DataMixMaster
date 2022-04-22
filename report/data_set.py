@@ -33,7 +33,7 @@ from datasource.fetch_from_url import fetch_data, URL
 import datasource.time_fmts as tfmt
 from datasource.parse_resp import extract_df, ORIENTATION, DEF_ORIENTATION
 
-import query.discover_key as dkey
+import report.discover_key as dkey
 
 
 from exceptions.exceptions import DTypeMismatchError, STypeMismatchError

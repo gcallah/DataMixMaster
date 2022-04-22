@@ -1,16 +1,38 @@
 
 """
-query.py:
+rpt.py:
 
-    This module manages querying various data sources.
+    This module manages creating a report
+    from various data sources.
     It will accept any number of data sources as input,
     load the data into them, then construct a resulting data
     set from the data sources and various instructions on
     how to combine them.
+    It contains a functional interface to the converters for
+    backwards compatibility.
 """
+import datasource.data_fmts as dfmt
+import report.converters.convert as cvrt
+import report.converters.ptml_conv as pvrt
+import report.data_set as ds
+
+# Our output formats:
+JSON = dfmt.JSON
+CSV = dfmt.CSV
+HTML = dfmt.HTML
+PTML = dfmt.PTML
+
+# Some constants for HTML output:
+INCLS = pvrt.INCLS
+HEAD_INCLS = pvrt.HEAD_INCLS
+PRE_TBL_INCLS = pvrt.PRE_TBL_INCLS
 
 
-class Query():
+def convert(dset: ds.DataSet, fmt: str, sort=False, **kwargs):
+    return cvrt.convert(dset, fmt, sort=sort, **kwargs)
+
+
+class Report():
     def __init__(self, name, src_ids=[]):
         self.name = name
         for src_id in src_ids:
