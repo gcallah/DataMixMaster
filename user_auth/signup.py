@@ -1,10 +1,12 @@
 from exceptions.exceptions import UserAlreadyExists
-import data.users as usr
 
 from user_auth.login import login
 from user_auth.models import User
 from user_auth.password import hash_pw
 import user_auth.utils as utils
+
+import data.users as usr
+import common.log as lg
 
 
 def signup(email: str,
@@ -41,13 +43,14 @@ def signup(email: str,
     return login(email, pw)
 
 
-def _check_if_exists(email: str) -> None:
+def _check_if_exists(email: str):
     if User.get(email):
         raise UserAlreadyExists("A user with that email already exists.")
-    # if usr.user_exists(email):  # mongodb equivalent
-    #     return True
-    # else:
-    #     return False
+    lg.log_debug("Testing Mongo's user_exists:" + str(usr.user_exists(email)))
+    if User.get(email) or usr.user_exists(email):  # mongodb equivalent
+        return False
+    else:
+        return True
 
 
 def _create_user(email: str,
