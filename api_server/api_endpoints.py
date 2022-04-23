@@ -86,6 +86,7 @@ reset_pw_fields = api.model('ResetPassword', {
 EMAIL = ua.EMAIL
 LIST = 'list'
 MAP = 'map'
+REFRESH = 'refresh'
 CREATE = 'create'
 UPLOAD = 'upload'
 FORMS = 'forms'
@@ -424,7 +425,7 @@ class Dashboard(Resource):
 @api.route(CATS)
 @api_types.route(CATS)
 @api_types.route(f'{CATS}/{MAP}')
-class Cats(Resource):
+class CatMap(Resource):
     """
     This endpoint lists all data source categories.
     """
@@ -436,7 +437,7 @@ class Cats(Resource):
 
 
 @api_types.route(f'{CATS}/{LIST}')
-class Categories(Resource):
+class CatList(Resource):
     """
     This endpoint lists all data source categories.
     """
@@ -445,6 +446,18 @@ class Categories(Resource):
         Returns our data source categories as a list.
         """
         return {"Categories": repo.fetch_cats(fmt=repo.LIST)}
+
+
+@api_types.route(f'{CATS}/{REFRESH}')
+class CatRefresh(Resource):
+    """
+    This endpoint lists all data source categories.
+    """
+    def put(self):
+        """
+        Returns our data source categories as a list.
+        """
+        return repo.refresh_cats()
 
 
 @api_types.route(f'{STYPES}/{LIST}')
@@ -536,7 +549,8 @@ class AddNewDataSource(Resource):
             raise wz.NotAcceptable(f'Data source initialization error: {err=}')
         ret = src.to_db()
         if ret == adder.NO_PERMISSION:
-            raise wz.Forbidden("You don't have permission to create APIs.")
+            raise wz.Forbidden("You don't have permission to "
+                               + "create this data source.")
         return ret
 
 

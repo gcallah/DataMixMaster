@@ -78,10 +78,12 @@ def nb_interface():
     print(f'Sources: {get_source_map()}')
     source = input('Please enter the code for your source: ')
     form_flds = ff.form(get_form_flds(source))
+    auth_key = form_flds[dsrc.AUTH_KEY]
+    del form_flds[dsrc.AUTH_KEY]
     new_src = from_dict(source, form_flds)
     print(new_src)
     y_n = input('If the data source looks OK, press "y".')
     ret = 'Not added.'
     if y_n == 'y':
-        ret = new_src.to_db(pass_phrase=form_flds[dsrc.AUTH_KEY])
+        ret = new_src.to_db(pass_phrase=auth_key)
     return ret
