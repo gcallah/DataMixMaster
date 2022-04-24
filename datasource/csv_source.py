@@ -17,7 +17,7 @@ class CsvSource(dsrc.DataSource):
         `key_type` is how we find the primary key.
         """
         super().__init__(name, cat_code, stype, **kwargs)
-        self.format = dsrc.CSV
+        self.flds[dsrc.FORMAT] = dsrc.CSV
         self.header_line_no = header_line_no
         self.key_type = key_type
 

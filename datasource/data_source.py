@@ -35,6 +35,7 @@ DESCR = 'descr'
 DOMAIN = 'domain'
 AUTH_KEY = 'auth_key'
 CREATOR = 'creator'
+FORMAT = 'format'
 
 HDR_LINE_NO = 'header_line_no'
 
@@ -170,17 +171,17 @@ class DataSource(ABC):
             self.creator = type(self).__name__
         if not isinstance(name, str):
             raise TypeError(f'Source name must be a string; is {type(name)=}')
-        self.name = name
+        self.flds[NAME] = name
         if not cats.cat_exists(cat_code):
             raise ValueError(f'Bad {cat_code=}')
-        self.cat_code = cat_code
+        self.flds[CAT_CODE] = cat_code
         if not dtyp.is_valid_dtype(dtype):
             raise(ValueError(f'Bad value for dtype: {dtype=}'))
-        self.dtype = dtype
-        self.stype = styp.SType(stype)
+        self.flds[dtyp.DTYPE] = dtype
+        self.flds[STYPE] = styp.SType(stype)
         if not is_valid_fmt(fmt):
             raise ValueError(f'Bad value for format: {fmt=}')
-        self.format = fmt
+        self.flds[FORMAT] = fmt
         self.cols = SourceColSet(cols)
         self.data = None  # Where to put the data.
         self.descr = ''

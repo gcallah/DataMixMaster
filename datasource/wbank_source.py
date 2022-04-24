@@ -61,7 +61,8 @@ class WBankSource(jsrc.JsonSource, usrc.UrlSource):
         self.data_kind = WBANK_DATA_KIND
         # we want to make sure we don't change WB_CONST_COLS:
         all_cols = dict(WB_CONST_COLS)
-        all_cols['value'] = {dsrc.RENAME: self.name, dsrc.DOMAIN: domain}
+        all_cols['value'] = {dsrc.RENAME: self.flds[NAME],
+                             dsrc.DOMAIN: domain}
         self.cols = dsrc.SourceColSet(all_cols)
         self.params = WB_CONST_PARAMS
         self.APIsubset = {'KouKou': 1, 'SFA': 1, 'Africa': 1}
