@@ -4,7 +4,7 @@ This is our class that describes World Bank's data sources.
 import random
 
 import common.form_filler as ff
-import data.apis as apid
+import data.apis as api_db
 import datasource.domain as dom
 import datasource.parse_resp as prsp
 import datasource.data_source as dsrc
@@ -109,7 +109,7 @@ def get_form_flds() -> list:
 
 
 def from_db(api_id):
-    flds = apid.fetch_API(api_id)
+    flds = api_db.fetch_API(api_id)
     print(f'{flds=}')
     return from_dict(flds)
 
