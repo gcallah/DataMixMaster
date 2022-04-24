@@ -151,4 +151,5 @@ dashboards/**/templates/sidebar.txt
 **/prod.db
 
 # web build output
-api_server/static/
+dashboards/africa/static/
+dashboards/sfa/static/

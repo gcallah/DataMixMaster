@@ -2,7 +2,7 @@
 include common.mk
 
 DASH_OUT_DIR ?= $(DASH_DIR)/$(WHICH_DASH)
-REACT_STATIC_DIR ?= $(API_SERVER_DIR)/static/react
+REACT_STATIC_DIR ?= $(DASH_OUT_DIR)/static/react
 # "nightly" should be removed from target name:
 nightly_sfa_build: sfa_data
 
