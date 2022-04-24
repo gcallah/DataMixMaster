@@ -13,7 +13,7 @@ import json
 
 VALID_JSON_TYPES = [int, str, float, list, dict, bool]
 
-OTHER_FLDS = 'other_flds'  # for fields the class may not know about
+OTHER_FLDS = 'flds'  # for fields the class may not know about
 OTHER_FLD_NM = 'foo'
 
 
@@ -21,7 +21,7 @@ def to_json(some_obj, excludes=[]):
     """
     A standard way to "JSONify" any object in our system.
     It allows for excluded fields, fields that need `to_json()`
-    called on them, and a catch-all "OTHER_FLDS" that need to be
+    called on them, and a catch-all OTHER_FLDS that need to be
     lifted up to the top level.
     """
     flds = some_obj.__dict__
@@ -57,7 +57,7 @@ class TestObj():
         self.lstuff = [1, 2, 3, 4, 5]
         self.dstuff = {'a': 1, 'b': 2, 'c': 3}
         self.inner_obj = InnerObj()
-        self.other_flds = {OTHER_FLD_NM: 'bar'}
+        self.flds = {OTHER_FLD_NM: 'bar'}
 
 
 def main():
