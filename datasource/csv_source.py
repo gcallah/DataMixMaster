@@ -6,6 +6,8 @@ The parent of all CSV data sources.
 import datasource.data_source as dsrc
 import datasource.primary_key as pk
 
+HDR_LINE_NO = 'header_line_no'
+
 
 class CsvSource(dsrc.DataSource):
     def __init__(self, name, cat_code, stype, header_line_no=1,
@@ -18,8 +20,8 @@ class CsvSource(dsrc.DataSource):
         """
         super().__init__(name, cat_code, stype, **kwargs)
         self.flds[dsrc.FORMAT] = dsrc.CSV
-        self.header_line_no = header_line_no
-        self.key_type = key_type
+        self.flds[HDR_LINE_NO] = header_line_no
+        self.flds[dsrc.KEY_TYPE] = key_type
 
     def populate(self):
         self.data = 'make this class concrete'

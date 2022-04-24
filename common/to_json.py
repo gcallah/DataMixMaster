@@ -27,6 +27,7 @@ def to_json(some_obj, excludes=[]):
     It allows for excluded fields, fields that need `to_json()`
     called on them, and a catch-all OTHER_FLDS that need to be
     lifted up to the top level.
+    (OTHER_FLDS should be in a dict with that name.)
     """
     flds = some_obj.__dict__
     jret = {}

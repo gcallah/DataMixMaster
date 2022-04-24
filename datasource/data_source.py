@@ -36,6 +36,8 @@ DOMAIN = 'domain'
 AUTH_KEY = 'auth_key'
 CREATOR = 'creator'
 FORMAT = 'format'
+COLS = 'cols'
+KEY_TYPE = 'key_type'
 
 HDR_LINE_NO = 'header_line_no'
 
@@ -161,7 +163,9 @@ class DataSource(ABC):
         We'll try to concentrate validity checking in here, to leave
         the child classes uncluttered with it!
         """
-        self.flds = {}  # to store any DB flds Python doesn't know about
+        self.data = None  # Where to put the data.
+        self.flds = {}
+        # to store any DB flds our classes don't specifically track
         # child classes probably have their own ID method, but...
         self.flds[API_ID] = self.gen_id()
         self.active = True  # We assume we are adding an active data source!
@@ -182,30 +186,21 @@ class DataSource(ABC):
         if not is_valid_fmt(fmt):
             raise ValueError(f'Bad value for format: {fmt=}')
         self.flds[FORMAT] = fmt
-        self.cols = SourceColSet(cols)
-        self.data = None  # Where to put the data.
-        self.descr = ''
+        self.flds[COLS] = SourceColSet(cols)
         if DESCR in kwargs:
             if not isinstance(kwargs[DESCR], str):
                 raise TypeError(f'Bad type for descr: {type(kwargs[DESCR])=}')
-            self.descr = kwargs[DESCR]
-            del kwargs[DESCR]
-        self.cite = ''
         if CITE in kwargs:
             if not isinstance(kwargs[CITE], str):
                 raise TypeError(f'Bad type for cite: {type(kwargs[CITE])=}')
-            self.cite = kwargs[CITE]
-            del kwargs[CITE]
         for fld_nm in kwargs:
             print(f'Adding {fld_nm=} to flds')
             self.flds[fld_nm] = kwargs[fld_nm]
 
     def gen_id(self, prefix=''):
         start_str = string.ascii_uppercase + string.digits
-        new_id = prefix.join(random.choice(start_str)
-                             for i in range(RAND_ID_LEN))
-        print(f'{new_id=}')
-        return new_id
+        return prefix.join(random.choice(start_str)
+                           for i in range(RAND_ID_LEN))
 
     def to_json(self):
         """

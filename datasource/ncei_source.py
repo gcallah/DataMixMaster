@@ -7,7 +7,7 @@ import datasource.data_source as dsrc
 import datasource.csv_source as csvsrc
 import datasource.url_source as usrc
 from datasource.data_source import NAME, CAT_CODE, STYPE, CREATOR
-from datasource.data_source import API_ID, CITE, DESCR, DOMAIN
+from datasource.data_source import API_ID, CITE, DESCR, DOMAIN, KEY_TYPE
 
 # A bunch o' constants for the National Center for Environmental Information:
 # This one is for generating unique API IDs:
@@ -17,7 +17,7 @@ NCEI = 'NCEI'
 
 CITE_DEFAULT = 'National Centers for Environmental Information'
 
-KEY_TYPE = pk.BY_COL_NM
+BY_COL_NM = pk.BY_COL_NM
 PK_NM = 'pk_nm'
 PK_FMT = 'pk_fmt'
 VALUE_COL = 'Value'
@@ -43,7 +43,7 @@ class NceiSource(csvsrc.CsvSource, usrc.UrlSource):
             self.flds[API_ID] = self.gen_id(prefix=NCEI)
         else:
             self.flds[API_ID] = api_id
-        self.key_type = KEY_TYPE  # must explain!
+        self.flds[KEY_TYPE] = BY_COL_NM
         self.APIsubset = {'KouKou': 1, 'SFA': 1, 'Africa': 0}
         self.pk_nm = pk_nm
         self.pk_fmt = pk_fmt
