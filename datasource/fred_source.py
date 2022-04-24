@@ -9,7 +9,7 @@ import datasource.data_source as dsrc
 import datasource.url_source as usrc
 import datasource.json_source as jsrc
 from datasource.data_source import NAME, CAT_CODE, STYPE, CREATOR
-from datasource.data_source import CITE, DESCR, DOMAIN
+from datasource.data_source import API_ID, CITE, DESCR, DOMAIN
 
 
 # A bunch o' constants for FRED:
@@ -42,7 +42,7 @@ class FredSource(jsrc.JsonSource, usrc.UrlSource):
         """
         super().__init__(name, cat_code, stype, **kwargs)
         usrc.UrlSource.__init__(self, url=FRED_URL, **kwargs)
-        self.API_ID = series_id
+        self.flds[API_ID] = series_id
         self.series_id = series_id
         # this is a list because some APIs require traversing levels:
         self.col_hdr_path = [FRED_OBSERVATIONS]

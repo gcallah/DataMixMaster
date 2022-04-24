@@ -25,7 +25,8 @@ A_KNOWN_CAT_CODE = cats.A_KNOWN_CAT_CODE
 DAILY = styp.DAILY
 DOM_DEFAULT = dom.DEFAULT
 
-# form fields (for adding APIs through a user interface):
+# fields (since we are using a dictionary for most of them):
+API_ID = 'API_ID'
 NAME = 'name'
 CAT_CODE = 'cat_code'
 STYPE = styp.STYPE
@@ -154,14 +155,14 @@ class DataSource(ABC):
         """
         Let's explicitly name (and require if no default) required
         fields, and use **kwargs for the rest.
-        Any kwargs keys we don't know about will go in the
-        `other_flds` dict: that way, new database fields can still
-        be tracked even if this class does not have a member to store them.
+        We are going to use a `flds` dictionary for most of the data source
+        data, since it is simpler to go in and out of Mongo that way.
         We'll try to concentrate validity checking in here, to leave
         the child classes uncluttered with it!
         """
+        self.flds = {}  # to store any DB flds Python doesn't know about
         # child classes probably have their own ID method, but...
-        self.API_ID = self.gen_id()
+        self.flds[API_ID] = self.gen_id()
         self.active = True  # We assume we are adding an active data source!
         if CREATOR in kwargs:
             self.creator = kwargs[CREATOR]
@@ -194,14 +195,14 @@ class DataSource(ABC):
                 raise TypeError(f'Bad type for cite: {type(kwargs[CITE])=}')
             self.cite = kwargs[CITE]
             del kwargs[CITE]
-        self.other_flds = {}  # to store any DB flds Python doesn't know about
         for fld_nm in kwargs:
-            print(f'Adding {fld_nm=} to other_flds')
-            self.other_flds[fld_nm] = kwargs[fld_nm]
+            print(f'Adding {fld_nm=} to flds')
+            self.flds[fld_nm] = kwargs[fld_nm]
 
-    def gen_id(self):
+    def gen_id(self, prefix=''):
         start_str = string.ascii_uppercase + string.digits
-        new_id = ''.join(random.choice(start_str) for i in range(RAND_ID_LEN))
+        new_id = prefix.join(random.choice(start_str)
+                             for i in range(RAND_ID_LEN))
         print(f'{new_id=}')
         return new_id
 
@@ -221,7 +222,7 @@ class DataSource(ABC):
         return self.data is not None
 
     def get_id(self):
-        return self.API_ID
+        return self.flds[API_ID]
 
     def get_data(self):
         return self.data

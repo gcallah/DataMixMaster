@@ -1,15 +1,13 @@
 """
 This is our class that describes NCEI's data sources.
 """
-import random
-
 import common.form_filler as ff
 import datasource.primary_key as pk
 import datasource.data_source as dsrc
 import datasource.csv_source as csvsrc
 import datasource.url_source as usrc
 from datasource.data_source import NAME, CAT_CODE, STYPE, CREATOR
-from datasource.data_source import CITE, DESCR, DOMAIN
+from datasource.data_source import API_ID, CITE, DESCR, DOMAIN
 
 # A bunch o' constants for the National Center for Environmental Information:
 # This one is for generating unique API IDs:
@@ -29,14 +27,6 @@ RENAME_QSTN += 'what should we rename it? (leave blank if no '
 RENAME_QSTN += f'col named {VALUE_COL}!)'
 
 
-def gen_api_id():
-    """
-    Just getting a nice unique ID starting with NCEI.
-    """
-    suffix = random.randint(0, BIG_NUM) + BIG_NUM
-    return NCEI + str(suffix)
-
-
 class NceiSource(csvsrc.CsvSource, usrc.UrlSource):
     """
     Used for data from the National Center for Env. Info.
@@ -50,9 +40,9 @@ class NceiSource(csvsrc.CsvSource, usrc.UrlSource):
                          header_line_no=header_line_no, **kwargs)
         usrc.UrlSource.__init__(self, url=url, **kwargs)
         if api_id is None:
-            self.API_ID = gen_api_id()
+            self.flds[API_ID] = self.gen_id(prefix=NCEI)
         else:
-            self.API_ID = api_id
+            self.flds[API_ID] = api_id
         self.key_type = KEY_TYPE  # must explain!
         self.APIsubset = {'KouKou': 1, 'SFA': 1, 'Africa': 0}
         self.pk_nm = pk_nm

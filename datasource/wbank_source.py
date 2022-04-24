@@ -1,8 +1,6 @@
 """
 This is our class that describes World Bank's data sources.
 """
-import random
-
 import common.form_filler as ff
 import data.apis as api_db
 import datasource.domain as dom
@@ -11,7 +9,7 @@ import datasource.data_source as dsrc
 import datasource.json_source as jsrc
 import datasource.url_source as usrc
 from datasource.data_source import NAME, CAT_CODE, STYPE, CREATOR
-from datasource.data_source import CITE, DESCR, DOMAIN
+from datasource.data_source import API_ID, CITE, DESCR, DOMAIN
 
 
 # A bunch o' constants for WBANK:
@@ -45,14 +43,6 @@ def wb_url_from_parts(country, indic):
     return f'{WBANK_BASE_URL}/{COUNTRY_SPEC}/{country}/{INDIC_SPEC}/{indic}'
 
 
-def gen_api_id():
-    """
-    Just getting a nice unique ID starting with WBANK.
-    """
-    suffix = random.randint(0, BIG_NUM) + BIG_NUM
-    return WBANK + str(suffix)
-
-
 class WBankSource(jsrc.JsonSource, usrc.UrlSource):
     """
     Used for data from the World Bank.
@@ -62,9 +52,9 @@ class WBankSource(jsrc.JsonSource, usrc.UrlSource):
         super().__init__(name, cat_code, stype, **kwargs)
         usrc.UrlSource.__init__(self, url=url, **kwargs)
         if api_id is None:
-            self.API_ID = gen_api_id()
+            self.flds[API_ID] = self.gen_id(prefix=WBANK)
         else:
-            self.API_ID = api_id
+            self.flds[API_ID] = api_id
         self.col_hdr_path = WBANK_COL_HDR_PATH
         self.col_hdr_kind = WBANK_COL_HDR_KIND
         self.data_path = WBANK_DATA_PATH
