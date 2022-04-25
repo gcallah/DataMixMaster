@@ -66,6 +66,12 @@ staging: all_tests
 	-git commit -a
 	git push origin staging
 
+db_bkup:
+	cd $(DATA_DIR); ./bkup.sh
+
+db_local_restore:
+	cd $(DATA_DIR); ./restore.sh
+
 create_heroku: FORCE
 	heroku login
 	heroku git:remote -a $(HEROKU_APP)
