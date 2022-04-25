@@ -33,7 +33,9 @@ NON_EXISTENT_API = -1
 def api():
     """
     Creates an active API for the tests. Deletes it after the test is finished.
+    Also deletes it to start, in case a test crashed.
     """
+    apis.del_api(apis.TEST_API_ID)
     apis.create_test_api()
     yield
     apis.del_api(apis.TEST_API_ID)

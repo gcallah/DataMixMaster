@@ -236,5 +236,5 @@ def create_test_api() -> str:
     # If we try to insert an API that already exists while testing,
     # that is definitly an error that should break the test.
     if ret == API_EXISTS:
-        raise Exception(f"An API with id (id={TEST_API_ID}) already exists!")
+        raise ValueError(f"An API with id (id={TEST_API_ID}) already exists!")
     return TEST_API_ID

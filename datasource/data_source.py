@@ -35,6 +35,7 @@ DESCR = 'descr'
 DOMAIN = 'domain'
 AUTH_KEY = 'auth_key'
 CREATOR = 'creator'
+ACTIVE = 'active'
 FORMAT = 'format'
 COLS = 'cols'
 KEY_TYPE = 'key_type'
@@ -168,11 +169,11 @@ class DataSource(ABC):
         # to store any DB flds our classes don't specifically track
         # child classes probably have their own ID method, but...
         self.flds[API_ID] = self.gen_id()
-        self.active = True  # We assume we are adding an active data source!
+        self.flds[ACTIVE] = True  # We assume we are adding an active data source!
         if CREATOR in kwargs:
-            self.creator = kwargs[CREATOR]
+            self.flds[CREATOR] = kwargs[CREATOR]
         else:
-            self.creator = type(self).__name__
+            self.flds[CREATOR] = type(self).__name__
         if not isinstance(name, str):
             raise TypeError(f'Source name must be a string; is {type(name)=}')
         self.flds[NAME] = name
