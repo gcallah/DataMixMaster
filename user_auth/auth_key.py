@@ -10,7 +10,7 @@ from user_auth.models import User
 from user_auth.settings import AUTH_KEY_TTL
 import user_auth.utils as utils
 
-import data.users as musr
+import data.users as mdb_usr
 
 
 def set_auth_key(email: str):
@@ -31,11 +31,7 @@ def _gen_auth_key():
 
 def _add_key_to_user(user, key, is_mongo=False):
     if is_mongo:
-        musr.update_key(user, key)
-        log.log_info("User Key Update: " +
-                     str(musr.fetch_user(user).get(musr.KEY, "")) +
-                     "\nIssue Time Update: " +
-                     str(musr.fetch_user(user).get(musr.ISSUE_TIME, "")))
+        mdb_usr.update_key(user, key)
     else:
         user.key = key
         user.issue_time = utils.now()
@@ -44,11 +40,12 @@ def _add_key_to_user(user, key, is_mongo=False):
 
 def increment_key_use_counter(key):
     user = User.get(key=key)
-    mongo_user = musr.fetch_user_by_key(key)
     user.num_logins += 1
-    muser_email = mongo_user.get(musr.EMAIL, '')
-    if muser_email:
-        musr.incr_login(muser_email)
+    mongo_user = mdb_usr.fetch_user_by_key(key)
+    if mongo_user:
+        muser_email = mongo_user.get(mdb_usr.EMAIL, '')
+        if muser_email:
+            mdb_usr.incr_login(muser_email)
 
 
 def valid_key(key):
@@ -73,7 +70,7 @@ def _no_user_with_key(key):
     Returns true iff no user with the given key exists.
     """
     user_exists = User.get(key=key) is None
-    mongo_user_exists = musr.fetch_user_by_key(key) is None
+    mongo_user_exists = mdb_usr.fetch_user_by_key(key) is None
     log.log_info(f"User exists with key {key}: {user_exists}")
     log.log_info(f"MONGOUser exists with key {key}: {mongo_user_exists}")
     return user_exists and mongo_user_exists
@@ -93,9 +90,9 @@ def _key_expired(key):
         {(utils.now() - user.issue_time > AUTH_KEY_TTL)=}
     """)
     mongo_issue_time = utils.now()  # a default value!
-    muser = musr.fetch_user_by_key(key)
+    muser = mdb_usr.fetch_user_by_key(key)
     if muser:
-        mongo_issue_time = muser.get(musr.ISSUE_TIME, "")
+        mongo_issue_time = muser.get(mdb_usr.ISSUE_TIME, "")
     mongo_expired = (utils.now() - mongo_issue_time > AUTH_KEY_TTL)
     log.log_info(f"""
         Checking if MONGOkey {key} has expired ...

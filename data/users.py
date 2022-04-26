@@ -141,7 +141,10 @@ def get_user_key(email: str):
     Return None if bad credentials.
     """
     user = fetch_user(email)
-    return user.get(KEY, "")
+    if user:
+        return user.get(KEY, "")
+    else:
+        return ''
 
 
 def incr_login(email: str):

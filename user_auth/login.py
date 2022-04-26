@@ -40,11 +40,9 @@ def incr_login(email: str):
     user = User.get(email)
     user.incr_login()
 
-    before = str(usr.fetch_user(email)[usr.NUM_LOGINS])
-    usr.incr_login(email)  # mongo
-    lg.log_debug("Testing that login has been incremented:\nbefore="
-                 + before + ", after=" +
-                 str(usr.fetch_user(email)[usr.NUM_LOGINS]))
+    muser = usr.fetch_user(email)
+    if muser:
+        usr.incr_login(email)  # mongo
 
 
 def _user_exists(email: str):
