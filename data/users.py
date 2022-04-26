@@ -149,8 +149,9 @@ def incr_login(email: str):
     adds 1 to the user's login counter
     """
     user = fetch_user(email)
-    dbc.update_fld(db_nm, USER_COLLECT, {EMAIL: email},
-                   NUM_LOGINS, user.get(NUM_LOGINS, 0)+1)
+    if user and NUM_LOGINS in user:
+        dbc.update_fld(db_nm, USER_COLLECT, {EMAIL: email},
+                       NUM_LOGINS, user.get(NUM_LOGINS, 0) + 1)
 
 
 def update_key(email: str, new_key):
