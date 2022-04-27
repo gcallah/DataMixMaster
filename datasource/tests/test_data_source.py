@@ -110,8 +110,23 @@ GOOD_DSRC_JSON = {dsrc.NAME: 'hello world',
 
 
 def test_dsrc_from_json():
-    new_ds = dsrc.DataSource.from_json(GOOD_DSRC_JSON)
+    # do a copy cause from_json() deletes dict fields.
+    good_dsrc_copy = GOOD_DSRC_JSON.copy()
+    new_ds = dsrc.DataSource.from_json(good_dsrc_copy)
     assert isinstance(new_ds, dsrc.DataSource)
+
+
+ADDED_FLD = 'added_fld'
+
+
+def test_dsrc_from_json_w_added_flds():
+    # do a copy cause from_json() deletes dict fields.
+    good_dsrc_copy = GOOD_DSRC_JSON.copy()
+    good_dsrc_copy[ADDED_FLD] = 'Added value!'
+    new_ds = dsrc.DataSource.from_json(good_dsrc_copy)
+    assert isinstance(new_ds, dsrc.DataSource)
+    new_ds_json = new_ds.to_json()
+    assert ADDED_FLD in new_ds_json
 
 
 def test_dsrc_from_bad__json():

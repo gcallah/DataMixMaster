@@ -81,7 +81,7 @@ class SourceCol():
         """
         return cls(name,
                    json_dict.get(DROP, False),
-                   json_dict.get(RENAME, name),
+                   json_dict.get(RENAME, None),
                    json_dict.get(DOMAIN, DOM_DEFAULT))
 
     def __init__(self, name, drop=False, rename=None, domain=DOM_DEFAULT):
@@ -182,17 +182,27 @@ class DataSource():
     """
     @classmethod
     def from_json(cls, json_dict):
-        # Many of these fields have no meaningful default, so we just
-        # throw up a key error if they are missing!
-        # Callers must catch this!
+        """
+        Many of these fields have no meaningful default, so we just
+        throw up a key error if they are missing!
+        Callers must catch this!
+        We are going to remove fields from dict once we have "used"
+        them, just for cleanliness.
+        """
         name = json_dict[NAME]
+        del json_dict[NAME]
         cat_code = json_dict[CAT_CODE]
+        del json_dict[CAT_CODE]
         stype = json_dict[STYPE]
+        del json_dict[STYPE]
         dtype = json_dict.get(DTYPE, TIME_SERIES)
+        json_dict.pop(DTYPE, None)
         fmt = json_dict.get(FORMAT, DEF_FMT)
+        json_dict.pop(FORMAT, None)
         cols = json_dict.get(COLS, {})
+        json_dict.pop(COLS, None)
         return cls(name, cat_code, stype, dtype=dtype, fmt=fmt,
-                   cols=cols)
+                   cols=cols, **json_dict)
 
 
     def __init__(self, name, cat_code, stype, dtype=TIME_SERIES,  # noqa CFQ002
