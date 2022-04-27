@@ -71,6 +71,16 @@ GOOD_COL_DICT = {'col1': {dsrc.RENAME: 'col1A',
 BAD_COL_DICT = {'col1': {dsrc.RENAME: 3.14}, 'col2': {dsrc.DOMAIN: 'oooooh'}}
 
 
+def test_source_cols_from_json():
+    src_cols = dsrc.SourceColSet.from_json(GOOD_COL_DICT)
+    assert isinstance(src_cols, dsrc.SourceColSet)
+
+
+def test_bad_source_cols_from_json():
+    with pytest.raises(Exception):
+        src_cols = dsrc.SourceColSet.from_json(BAD_COL_DICT)
+
+
 def test_source_cols_init():
     src_cols = dsrc.SourceColSet(GOOD_COL_DICT)
     assert isinstance(src_cols, dsrc.SourceColSet)
@@ -93,59 +103,76 @@ def test_source_cols_to_json():
 #    def __init__(self, name, cat_code, stype, dtype=TIME_SERIES,
 #                 cols=None, **kwargs):
 
+GOOD_DSRC_JSON = {dsrc.NAME: 'hello world',
+                  dsrc.CAT_CODE: dsrc.A_KNOWN_CAT_CODE,
+                  dsrc.STYPE: dsrc.DAILY,
+                  dsrc.COLS: GOOD_COL_DICT}
+
+
+def test_dsrc_from_json():
+    new_ds = dsrc.DataSource.from_json(GOOD_DSRC_JSON)
+    assert isinstance(new_ds, dsrc.DataSource)
+
+
+def test_dsrc_from_bad__json():
+    bad_dsrc_json = GOOD_DSRC_JSON.copy()
+    bad_dsrc_json[dsrc.STYPE] = 'bad stype!'
+    with pytest.raises(ValueError):
+        new_ds = dsrc.DataSource.from_json(bad_dsrc_json)
+
 
 def test_bad_dtype():
     with pytest.raises(ValueError):
-        new_ds = dsrc.TestDataSource("hello world",
-                                     dsrc.A_KNOWN_CAT_CODE,
-                                     dsrc.DAILY,
-                                     dtype="Garbage!")
+        new_ds = dsrc.DataSource("hello world",
+                                 dsrc.A_KNOWN_CAT_CODE,
+                                 dsrc.DAILY,
+                                 dtype="Garbage!")
 
 
 def test_good_dsrc_init():
-    new_ds = dsrc.TestDataSource('A fine name',
-                                 dsrc.A_KNOWN_CAT_CODE,
-                                 dsrc.DAILY,
-                                 cols=GOOD_COL_DICT)
+    new_ds = dsrc.DataSource('A fine name',
+                             dsrc.A_KNOWN_CAT_CODE,
+                             dsrc.DAILY,
+                             cols=GOOD_COL_DICT)
     assert isinstance(new_ds, dsrc.DataSource)
 
 
 def test_bad_dsrc_nm_init():
     with pytest.raises(Exception):
-        new_ds = dsrc.TestDataSource(3.14,
-                                     dsrc.A_KNOWN_CAT_CODE,
-                                     dsrc.DAILY)
+        new_ds = dsrc.DataSource(3.14,
+                                 dsrc.A_KNOWN_CAT_CODE,
+                                 dsrc.DAILY)
 
 
 def test_bad_dsrc_cat_init():
     with pytest.raises(Exception):
-        new_ds = dsrc.TestDataSource('A fine name',
-                                     'But a BAAAD cat code!',
-                                     dsrc.DAILY)
+        new_ds = dsrc.DataSource('A fine name',
+                                 'But a BAAAD cat code!',
+                                 dsrc.DAILY)
 
 
 def test_bad_dsrc_stype_init():
     with pytest.raises(Exception):
-        new_ds = dsrc.TestDataSource('A fine name',
-                                     dsrc.A_KNOWN_CAT_CODE,
-                                     'But a bad stype!')
+        new_ds = dsrc.DataSource('A fine name',
+                                 dsrc.A_KNOWN_CAT_CODE,
+                                 'But a bad stype!')
 
 
 def test_bad_dsrc_cols_init():
     with pytest.raises(Exception):
-        new_ds = dsrc.TestDataSource('A fine name',
-                                     dsrc.A_KNOWN_CAT_CODE,
-                                     dsrc.DAILY,
-                                     cols='Bad col set!')
+        new_ds = dsrc.DataSource('A fine name',
+                                 dsrc.A_KNOWN_CAT_CODE,
+                                 dsrc.DAILY,
+                                 cols='Bad col set!')
 
 
 def test_dsrc_to_json():
     """
     If to_json() fails, dumps() will raise an exception.
     """
-    new_ds = dsrc.TestDataSource('A fine name',
-                                 dsrc.A_KNOWN_CAT_CODE,
-                                 dsrc.DAILY,
-                                 cols=GOOD_COL_DICT)
+    new_ds = dsrc.DataSource('A fine name',
+                             dsrc.A_KNOWN_CAT_CODE,
+                             dsrc.DAILY,
+                             cols=GOOD_COL_DICT)
     json_str = json.dumps(new_ds.to_json())
     assert(isinstance(json_str, str))

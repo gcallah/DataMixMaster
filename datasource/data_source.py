@@ -5,7 +5,6 @@ for all data sources.
 
 import random
 import string
-from abc import ABC, abstractmethod
 import json
 
 import common.to_json as tjs
@@ -29,6 +28,7 @@ DOM_DEFAULT = dom.DEFAULT
 API_ID = 'API_ID'
 NAME = 'name'
 CAT_CODE = 'cat_code'
+DTYPE = dtyp.DTYPE
 STYPE = styp.STYPE
 CITE = 'cite'
 DESCR = 'descr'
@@ -54,6 +54,7 @@ DICT_POS = 1
 CSV = 'csv'
 JSON = 'json'
 XML = 'xml'
+DEF_FMT = JSON
 
 VALID_FMTS = [CSV, JSON, XML]
 
@@ -144,7 +145,7 @@ class SourceColSet():
         return json.dumps(self.to_json())
 
 
-class DataSource(ABC):
+class DataSource():
     """
     This is an abstract class that attempts to capture:
     To adequately describe a datasource, we need to know:
@@ -175,12 +176,27 @@ class DataSource(ABC):
     Finally, here are somethings we want to DO with a datasource:
         - store its properties in our database
         - write out its properties as JSON
-        - use it to fetch the data is describes
+        - use it to fetch the data it describes
         - populate it with the data we (might) have fetched
         - check if it has been populated
     """
+    @classmethod
+    def from_json(cls, json_dict):
+        # Many of these fields have no meaningful default, so we just
+        # throw up a key error if they are missing!
+        # Callers must catch this!
+        name = json_dict[NAME]
+        cat_code = json_dict[CAT_CODE]
+        stype = json_dict[STYPE]
+        dtype = json_dict.get(DTYPE, TIME_SERIES)
+        fmt = json_dict.get(FORMAT, DEF_FMT)
+        cols = json_dict.get(COLS, {})
+        return cls(name, cat_code, stype, dtype=dtype, fmt=fmt,
+                   cols=cols)
+
+
     def __init__(self, name, cat_code, stype, dtype=TIME_SERIES,  # noqa CFQ002
-                 fmt=JSON, cols={}, **kwargs):
+                 fmt=DEF_FMT, cols={}, **kwargs):
         """
         Let's explicitly name (and require if no default) required
         fields, and use **kwargs for the rest.
@@ -191,7 +207,6 @@ class DataSource(ABC):
         """
         self.data = None  # Where to put the data.
         self.flds = {}
-        # to store any DB flds our classes don't specifically track
         # child classes probably have their own ID method, but...
         self.flds[API_ID] = self.gen_id()
         # We assume we are adding an active data source!
@@ -259,42 +274,15 @@ class DataSource(ABC):
         else:
             return NO_PERMISSION
 
-    @abstractmethod
     def populate(self):
         """
-        Can't populate an abstract data source!
+        TBD!
         """
         pass
-
-
-class TestDataSource(DataSource):
-    """
-    Let's provide tests a way to test this abstract class with a concrete
-    instance.
-    We need to override the abstract method populate() in order
-    to instantiate a test object that can be used to test the abstract
-    class.
-    When further abstract methods are added in the future, we must
-    provide concrete instantiations of them here!
-    """
-    def __init__(self, name, cat_code, stype, cols={}, **kwargs):
-        super().__init__(name, cat_code, stype, cols=cols, **kwargs)
-
-    def to_db(self):
-        """
-        UN-abstracting this method for tests!
-        """
-        pass
-
-    def populate(self):
-        """
-        UN-abstracting this method for tests!
-        """
-        self.data = 'Just something to put here!'
 
 
 def get_test_data_source():
-    return TestDataSource('Testing', A_KNOWN_CAT_CODE, DAILY)
+    return DataSource('Testing', A_KNOWN_CAT_CODE, DAILY)
 
 
 def main():
