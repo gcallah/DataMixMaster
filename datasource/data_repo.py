@@ -114,6 +114,10 @@ class DataSources(Repo):
 cats = Categories()
 
 
+def cat_exists(cat_code):
+    return cat_code in cats
+
+
 def fetch_cats(fmt=DICT):
     if fmt == DICT:
         return cats.fetch_dict()

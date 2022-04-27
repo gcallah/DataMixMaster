@@ -110,9 +110,7 @@ GOOD_DSRC_JSON = {dsrc.NAME: 'hello world',
 
 
 def test_dsrc_from_json():
-    # do a copy cause from_json() deletes dict fields.
-    good_dsrc_copy = GOOD_DSRC_JSON.copy()
-    new_ds = dsrc.DataSource.from_json(good_dsrc_copy)
+    new_ds = dsrc.DataSource.from_json(GOOD_DSRC_JSON)
     assert isinstance(new_ds, dsrc.DataSource)
 
 
@@ -136,58 +134,10 @@ def test_dsrc_from_bad__json():
         new_ds = dsrc.DataSource.from_json(bad_dsrc_json)
 
 
-def test_bad_dtype():
-    with pytest.raises(ValueError):
-        new_ds = dsrc.DataSource("hello world",
-                                 dsrc.A_KNOWN_CAT_CODE,
-                                 dsrc.DAILY,
-                                 dtype="Garbage!")
-
-
-def test_good_dsrc_init():
-    new_ds = dsrc.DataSource('A fine name',
-                             dsrc.A_KNOWN_CAT_CODE,
-                             dsrc.DAILY,
-                             cols=GOOD_COL_DICT)
-    assert isinstance(new_ds, dsrc.DataSource)
-
-
-def test_bad_dsrc_nm_init():
-    with pytest.raises(Exception):
-        new_ds = dsrc.DataSource(3.14,
-                                 dsrc.A_KNOWN_CAT_CODE,
-                                 dsrc.DAILY)
-
-
-def test_bad_dsrc_cat_init():
-    with pytest.raises(Exception):
-        new_ds = dsrc.DataSource('A fine name',
-                                 'But a BAAAD cat code!',
-                                 dsrc.DAILY)
-
-
-def test_bad_dsrc_stype_init():
-    with pytest.raises(Exception):
-        new_ds = dsrc.DataSource('A fine name',
-                                 dsrc.A_KNOWN_CAT_CODE,
-                                 'But a bad stype!')
-
-
-def test_bad_dsrc_cols_init():
-    with pytest.raises(Exception):
-        new_ds = dsrc.DataSource('A fine name',
-                                 dsrc.A_KNOWN_CAT_CODE,
-                                 dsrc.DAILY,
-                                 cols='Bad col set!')
-
-
 def test_dsrc_to_json():
     """
     If to_json() fails, dumps() will raise an exception.
     """
-    new_ds = dsrc.DataSource('A fine name',
-                             dsrc.A_KNOWN_CAT_CODE,
-                             dsrc.DAILY,
-                             cols=GOOD_COL_DICT)
+    new_ds = dsrc.DataSource.from_json(GOOD_DSRC_JSON)
     json_str = json.dumps(new_ds.to_json())
     assert(isinstance(json_str, str))

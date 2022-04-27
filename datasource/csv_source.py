@@ -24,4 +24,4 @@ class CsvSource(dsrc.DataSource):
         self.flds[dsrc.KEY_TYPE] = key_type
 
     def populate(self):
-        self.data = 'make this class concrete'
+        pass

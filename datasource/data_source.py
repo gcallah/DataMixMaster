@@ -11,6 +11,7 @@ import common.to_json as tjs
 import data.apis as apis
 import data.auth as auth
 import data.cats as cats
+import datasource.data_repo as repo
 import datasource.domain as dom
 import datasource.dtype as dtyp
 import datasource.stype as styp
@@ -200,59 +201,53 @@ class DataSource():
         We are going to remove fields from dict once we have "used"
         them, just for cleanliness.
         """
-        name = get_and_del_fld(flds, NAME)
-        cat_code = get_and_del_fld(flds, CAT_CODE)
-        stype = get_and_del_fld(flds, STYPE)
-        dtype = get_and_del_fld(flds, DTYPE, default=TIME_SERIES)
-        fmt = get_and_del_fld(flds, FORMAT, default=DEF_FMT)
-        cols = get_and_del_fld(flds, COLS, default={})
-        return cls(name, cat_code, stype, dtype=dtype, fmt=fmt,
-                   cols=cols, **flds)
+        return cls(flds)
 
-
-    def __init__(self, name, cat_code, stype, dtype=TIME_SERIES,  # noqa CFQ002
-                 fmt=DEF_FMT, cols={}, **kwargs):
+    def __init__(self, flds):
         """
-        Let's explicitly name (and require if no default) required
-        fields, and use **kwargs for the rest.
-        We are going to use a `flds` dictionary for most of the data source
+        We are going to use a `flds` dictionary for the data source
         data, since it is simpler to go in and out of Mongo that way.
         We'll try to concentrate validity checking in here, to leave
         the child classes uncluttered with it!
+        In general, for mandatory fields, we will not check for the
+        keys existence in flds, but just allow the key error to
+        be raised.
         """
         self.data = None  # Where to put the data.
-        self.flds = {}
+        self.flds = flds.copy()
         # child classes probably have their own ID method, but...
         self.flds[API_ID] = self.gen_id()
-        # We assume we are adding an active data source!
-        self.flds[ACTIVE] = True
-        if CREATOR in kwargs:
-            self.flds[CREATOR] = kwargs[CREATOR]
-        else:
+        # If new, we assume we are adding an active data source!
+        if ACTIVE not in flds:
+            self.flds[ACTIVE] = True
+        if CREATOR not in flds:
             self.flds[CREATOR] = type(self).__name__
-        if not isinstance(name, str):
-            raise TypeError(f'Source name must be a string; is {type(name)=}')
-        self.flds[NAME] = name
-        if not cats.cat_exists(cat_code):
-            raise ValueError(f'Bad {cat_code=}')
-        self.flds[CAT_CODE] = cat_code
-        if not dtyp.is_valid_dtype(dtype):
-            raise(ValueError(f'Bad value for dtype: {dtype=}'))
-        self.flds[dtyp.DTYPE] = dtype
-        self.flds[STYPE] = styp.SType(stype)
-        if not is_valid_fmt(fmt):
-            raise ValueError(f'Bad value for format: {fmt=}')
-        self.flds[FORMAT] = fmt
-        self.flds[COLS] = SourceColSet(cols)
-        if DESCR in kwargs:
-            if not isinstance(kwargs[DESCR], str):
-                raise TypeError(f'Bad type for descr: {type(kwargs[DESCR])=}')
-        if CITE in kwargs:
-            if not isinstance(kwargs[CITE], str):
-                raise TypeError(f'Bad type for cite: {type(kwargs[CITE])=}')
-        for fld_nm in kwargs:
-            print(f'Adding {fld_nm=} to flds')
-            self.flds[fld_nm] = kwargs[fld_nm]
+        if not isinstance(flds[NAME], str):
+            raise TypeError('Source name must be a string; '
+                            + 'is {type(flds[NAME])=}')
+        if not repo.cat_exists(flds[CAT_CODE]):
+            raise ValueError(f'Bad {flds[CAT_CODE]=}')
+        if DTYPE in flds:
+            if not dtyp.is_valid_dtype(flds[DTYPE]):
+                raise(ValueError('Bad value for dtype: '
+                                 + f'{flds[DTYPE]=}'))
+        else:
+            self.flds[DTYPE] = TIME_SERIES
+        self.flds[STYPE] = styp.SType(flds[STYPE])
+        if FORMAT in flds:
+            if not is_valid_fmt(flds[FORMAT]):
+                raise ValueError(f'Bad value for format: {flds[FORMAT]=}')
+        else:
+            self.flds[FORMAT] = JSON
+        if COLS not in flds:
+            flds[COLS] = {}
+        self.flds[COLS] = SourceColSet(flds[COLS])
+        if DESCR in flds:
+            if not isinstance(flds[DESCR], str):
+                raise TypeError(f'Bad type for descr: {type(flds[DESCR])=}')
+        if CITE in flds:
+            if not isinstance(flds[CITE], str):
+                raise TypeError(f'Bad type for cite: {type(flds[CITE])=}')
 
     def gen_id(self, prefix=''):
         start_str = string.ascii_uppercase + string.digits
