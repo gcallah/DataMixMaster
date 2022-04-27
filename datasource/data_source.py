@@ -66,6 +66,17 @@ def is_valid_fmt(fmt: str):
 DEF_API_SUBSET = {'KouKou': 1, 'SFA': 1, 'Africa': 0, 'Test': 1}
 
 
+def get_and_del_fld(flds, fld_nm, default=None):
+    """
+    This should probably go in `common`!
+    """
+    val = default
+    if fld_nm in flds:
+        val = flds[fld_nm]
+        del flds[fld_nm]
+    return val
+
+
 class SourceCol():
     """
     This class captures relevancies about one
@@ -145,12 +156,6 @@ class SourceColSet():
         return json.dumps(self.to_json())
 
 
-def get_and_del_fld(flds, fld_nm):
-    val = flds[fld_nm]
-    del flds[fld_nm]
-    return val
-
-
 class DataSource():
     """
     This is an abstract class that attempts to capture:
@@ -197,14 +202,10 @@ class DataSource():
         """
         name = get_and_del_fld(flds, NAME)
         cat_code = get_and_del_fld(flds, CAT_CODE)
-        stype = flds[STYPE]
-        del flds[STYPE]
-        dtype = flds.get(DTYPE, TIME_SERIES)
-        flds.pop(DTYPE, None)
-        fmt = flds.get(FORMAT, DEF_FMT)
-        flds.pop(FORMAT, None)
-        cols = flds.get(COLS, {})
-        flds.pop(COLS, None)
+        stype = get_and_del_fld(flds, STYPE)
+        dtype = get_and_del_fld(flds, DTYPE, default=TIME_SERIES)
+        fmt = get_and_del_fld(flds, FORMAT, default=DEF_FMT)
+        cols = get_and_del_fld(flds, COLS, default={})
         return cls(name, cat_code, stype, dtype=dtype, fmt=fmt,
                    cols=cols, **flds)
 
