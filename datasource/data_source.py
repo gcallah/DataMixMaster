@@ -169,7 +169,8 @@ class DataSource(ABC):
         # to store any DB flds our classes don't specifically track
         # child classes probably have their own ID method, but...
         self.flds[API_ID] = self.gen_id()
-        self.flds[ACTIVE] = True  # We assume we are adding an active data source!
+        # We assume we are adding an active data source!
+        self.flds[ACTIVE] = True
         if CREATOR in kwargs:
             self.flds[CREATOR] = kwargs[CREATOR]
         else:

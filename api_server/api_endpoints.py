@@ -26,7 +26,7 @@ from common.log import log_info
 import datasource.domain as dom
 import datasource.stype as styp
 import datasource.primary_key as pk
-import datasource.api_adder as adder
+import datasource.ds_adder as adder
 import datasource.data_fmts as dfmt
 
 import data.apis as apis

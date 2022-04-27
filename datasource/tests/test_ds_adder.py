@@ -4,7 +4,7 @@ Tests for api_adder.py.
 """
 from random import choice
 import pytest
-import datasource.api_adder as adder
+import datasource.ds_adder as adder
 
 BAD_SOURCE = "A very, very bad source!"
 
