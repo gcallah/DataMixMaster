@@ -4,10 +4,29 @@ import json
 from datasource.stype import DAILY
 import datasource.data_source as dsrc
 
-GOOD_SOURCE_COL = dsrc.SourceCol('a good name',
-                                 rename='another good one',
+GOOD_COL_NM = 'a good name'
+GOOD_COL_RENM = 'another good one'
+
+GOOD_SOURCE_COL = dsrc.SourceCol(GOOD_COL_NM,
+                                 rename=GOOD_COL_RENM,
                                  drop=False,
                                  domain=dsrc.DOM_DEFAULT)
+
+GOOD_COL_JSON = {dsrc.DROP: False,
+                 dsrc.RENAME: GOOD_COL_RENM,
+                 dsrc.DOMAIN: dsrc.DOM_DEFAULT}
+
+
+def test_good_col_from_json():
+    new_col = dsrc.SourceCol.from_json(GOOD_COL_NM, GOOD_COL_JSON)
+    assert isinstance(new_col, dsrc.SourceCol)
+
+
+def test_bad_col_from_json():
+    bad_col_json = GOOD_COL_JSON.copy()
+    bad_col_json[dsrc.DROP] = 3.14
+    with pytest.raises(Exception):
+        new_col = dsrc.SourceCol.from_json(GOOD_COL_NM, bad_col_json)
 
 
 def test_source_col_init():
@@ -60,6 +79,7 @@ def test_source_cols_init():
 def test_bad_source_cols_init():
     with pytest.raises(Exception):
         src_cols = dsrc.SourceColSet(BAD_COL_DICT)
+
 
 def test_source_cols_to_json():
     """

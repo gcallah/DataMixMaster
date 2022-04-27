@@ -47,7 +47,8 @@ DROP = 'drop'
 RENAME = 'rename'
 DOMAIN = 'domain_type'
 
-DICT_VAL = 1
+# in a col description:
+DICT_POS = 1
 
 # data formats
 CSV = 'csv'
@@ -61,7 +62,7 @@ def is_valid_fmt(fmt: str):
     return fmt in VALID_FMTS
 
 
-DEF_API_SUBSET = {'KouKou': 1, 'SFA': 1, 'Africa': 1, 'Test': 1}
+DEF_API_SUBSET = {'KouKou': 1, 'SFA': 1, 'Africa': 0, 'Test': 1}
 
 
 class SourceCol():
@@ -69,6 +70,19 @@ class SourceCol():
     This class captures relevancies about one
     of the source's columns.
     """
+    @classmethod
+    def from_json(cls, name, json_dict):
+        """
+        These will come in from Mongo as {name1: {col_dict},
+                                          name2: {col_dict}
+                                          etc.
+        So from_json takes name as a separate param.
+        """
+        return cls(name,
+                   json_dict.get(DROP, False),
+                   json_dict.get(RENAME, name),
+                   json_dict.get(DOMAIN, DOM_DEFAULT))
+
     def __init__(self, name, drop=False, rename=None, domain=DOM_DEFAULT):
         if not isinstance(name, str):
             raise ValueError(f'SourceCol name must be str; is {type(name)=}')
@@ -101,13 +115,21 @@ class SourceColSet():
     """
     A collection of SourceCol.
     """
+    @classmethod
+    def from_json(cls, json_dict):
+        """
+        Will get a dict like:
+            {'col1': {col vals},
+             'col2': {col vals},
+             etc.
+            }
+        """
+        return cls(json_dict)
+
     def __init__(self, col_dict):
         self.cols = {}
         for nm in col_dict:
-            self.cols[nm] = SourceCol(nm,
-                                      col_dict[nm].get(DROP, False),
-                                      col_dict[nm].get(RENAME, None),
-                                      col_dict[nm].get(DOMAIN, DOM_DEFAULT))
+            self.cols[nm] = SourceCol.from_json(nm, col_dict[nm])
 
     def to_json(self):
         """
@@ -115,8 +137,11 @@ class SourceColSet():
         """
         json_ret = {}
         for nm in self.cols:
-            json_ret[nm] = self.cols[nm].to_json()[DICT_VAL]
+            json_ret[nm] = self.cols[nm].to_json()[DICT_POS]
         return json_ret
+
+    def __repr__(self):
+        return json.dumps(self.to_json())
 
 
 class DataSource(ABC):
