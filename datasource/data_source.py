@@ -72,7 +72,7 @@ class SourceCol():
     of the source's columns.
     """
     @classmethod
-    def from_json(cls, name, json_dict):
+    def from_json(cls, name, flds):
         """
         These will come in from Mongo as {name1: {col_dict},
                                           name2: {col_dict}
@@ -80,9 +80,9 @@ class SourceCol():
         So from_json takes name as a separate param.
         """
         return cls(name,
-                   json_dict.get(DROP, False),
-                   json_dict.get(RENAME, None),
-                   json_dict.get(DOMAIN, DOM_DEFAULT))
+                   flds.get(DROP, False),
+                   flds.get(RENAME, None),
+                   flds.get(DOMAIN, DOM_DEFAULT))
 
     def __init__(self, name, drop=False, rename=None, domain=DOM_DEFAULT):
         if not isinstance(name, str):
@@ -117,7 +117,7 @@ class SourceColSet():
     A collection of SourceCol.
     """
     @classmethod
-    def from_json(cls, json_dict):
+    def from_json(cls, flds):
         """
         Will get a dict like:
             {'col1': {col vals},
@@ -125,7 +125,7 @@ class SourceColSet():
              etc.
             }
         """
-        return cls(json_dict)
+        return cls(flds)
 
     def __init__(self, col_dict):
         self.cols = {}
@@ -143,6 +143,12 @@ class SourceColSet():
 
     def __repr__(self):
         return json.dumps(self.to_json())
+
+
+def get_and_del_fld(flds, fld_nm):
+    val = flds[fld_nm]
+    del flds[fld_nm]
+    return val
 
 
 class DataSource():
@@ -181,7 +187,7 @@ class DataSource():
         - check if it has been populated
     """
     @classmethod
-    def from_json(cls, json_dict):
+    def from_json(cls, flds):
         """
         Many of these fields have no meaningful default, so we just
         throw up a key error if they are missing!
@@ -189,20 +195,18 @@ class DataSource():
         We are going to remove fields from dict once we have "used"
         them, just for cleanliness.
         """
-        name = json_dict[NAME]
-        del json_dict[NAME]
-        cat_code = json_dict[CAT_CODE]
-        del json_dict[CAT_CODE]
-        stype = json_dict[STYPE]
-        del json_dict[STYPE]
-        dtype = json_dict.get(DTYPE, TIME_SERIES)
-        json_dict.pop(DTYPE, None)
-        fmt = json_dict.get(FORMAT, DEF_FMT)
-        json_dict.pop(FORMAT, None)
-        cols = json_dict.get(COLS, {})
-        json_dict.pop(COLS, None)
+        name = get_and_del_fld(flds, NAME)
+        cat_code = get_and_del_fld(flds, CAT_CODE)
+        stype = flds[STYPE]
+        del flds[STYPE]
+        dtype = flds.get(DTYPE, TIME_SERIES)
+        flds.pop(DTYPE, None)
+        fmt = flds.get(FORMAT, DEF_FMT)
+        flds.pop(FORMAT, None)
+        cols = flds.get(COLS, {})
+        flds.pop(COLS, None)
         return cls(name, cat_code, stype, dtype=dtype, fmt=fmt,
-                   cols=cols, **json_dict)
+                   cols=cols, **flds)
 
 
     def __init__(self, name, cat_code, stype, dtype=TIME_SERIES,  # noqa CFQ002
