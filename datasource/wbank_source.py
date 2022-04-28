@@ -3,13 +3,11 @@ This is our class that describes World Bank's data sources.
 """
 import common.form_filler as ff
 import data.apis as api_db
-import datasource.domain as dom
 import datasource.parse_resp as prsp
+import datasource.domain as dom
 import datasource.data_source as dsrc
 import datasource.json_source as jsrc
 import datasource.url_source as usrc
-from datasource.data_source import NAME, CAT_CODE, STYPE, CREATOR
-from datasource.data_source import API_ID, CITE, DESCR, DOMAIN
 
 
 # A bunch o' constants for WBANK:
@@ -43,40 +41,37 @@ def wb_url_from_parts(country, indic):
     return f'{WBANK_BASE_URL}/{COUNTRY_SPEC}/{country}/{INDIC_SPEC}/{indic}'
 
 
-class WBankSource(jsrc.JsonSource, usrc.UrlSource):
-    """
-    Used for data from the World Bank.
-    """
-    def __init__(self, name, cat_code, stype, url,  # noqa CFQ002
-                 domain=dsrc.DOM_DEFAULT, api_id=None, **kwargs):
-        super().__init__(name, cat_code, stype, **kwargs)
-        usrc.UrlSource.__init__(self, url=url, **kwargs)
-        if api_id is None:
-            self.flds[API_ID] = self.gen_id(prefix=WBANK)
-        else:
-            self.flds[API_ID] = api_id
-        self.col_hdr_path = WBANK_COL_HDR_PATH
-        self.col_hdr_kind = WBANK_COL_HDR_KIND
-        self.data_path = WBANK_DATA_PATH
-        self.data_kind = WBANK_DATA_KIND
-        # we want to make sure we don't change WB_CONST_COLS:
-        all_cols = dict(WB_CONST_COLS)
-        all_cols['value'] = {dsrc.RENAME: self.flds[NAME],
-                             dsrc.DOMAIN: domain}
-        self.cols = dsrc.SourceColSet(all_cols)
-        self.params = WB_CONST_PARAMS
-        self.APIsubset = {'KouKou': 1, 'SFA': 1, 'Africa': 1}
-
-
 # World Bank field names:
 COUNTRY = 'country'
 INDICATOR = 'indicator'
 
 
+class WBankSource(jsrc.JsonSource, usrc.UrlSource):
+    """
+    Used for data from the World Bank.
+    """
+    def __init__(self, flds):
+        super().__init__(flds)
+        self.flds[dsrc.URL] = wb_url_from_parts(flds[COUNTRY], flds[INDICATOR])
+        usrc.UrlSource.__init__(self, url=self.flds[dsrc.URL])
+        self.flds[dsrc.COL_HDR_PATH] = WBANK_COL_HDR_PATH
+        self.flds[dsrc.COL_HDR_KIND] = WBANK_COL_HDR_KIND
+        self.flds[dsrc.DATA_PATH] = WBANK_DATA_PATH
+        self.flds[dsrc.DATA_KIND] = WBANK_DATA_KIND
+        # we want to make sure we don't change WB_CONST_COLS:
+        all_cols = dict(WB_CONST_COLS)
+        all_cols['value'] = {dsrc.RENAME: flds[dsrc.NAME],
+                             dsrc.DOMAIN_TYPE: flds.get(dsrc.DOMAIN,
+                                                        dom.DEFAULT)}
+        self.flds[dsrc.COLS] = dsrc.SourceColSet(all_cols)
+        self.flds[dsrc.PARAMS] = WB_CONST_PARAMS
+        self.flds[dsrc.APISUBSET] = {'KouKou': 1, 'SFA': 1, 'Africa': 1}
+
+
 WBANK_FORM = (usrc.URL_COMMON_FLDS
               + [
                     {
-                        ff.FLD_NM: CREATOR,
+                        ff.FLD_NM: dsrc.CREATOR,
                         ff.DEFAULT: WBANK,
                     },
                     {
@@ -88,7 +83,7 @@ WBANK_FORM = (usrc.URL_COMMON_FLDS
                         ff.QSTN: 'What is the country code?'
                     },
                     {
-                        ff.FLD_NM: CITE,
+                        ff.FLD_NM: dsrc.CITE,
                         ff.QSTN: 'How should we cite this API?',
                         ff.DEFAULT: 'World Bank ESG Dataset'
                     },
@@ -102,24 +97,7 @@ def get_form_flds() -> list:
 def from_db(api_id):
     flds = api_db.fetch_API(api_id)
     print(f'{flds=}')
-    return from_dict(flds)
-
-
-def from_dict(flds):
-    country = flds[COUNTRY]
-    indic = flds[INDICATOR]
-    url = wb_url_from_parts(country, indic)
-    if not flds.get(DOMAIN, None):
-        flds[DOMAIN] = dom.DEFAULT
-    return WBankSource(flds[NAME],
-                       flds[CAT_CODE],
-                       flds[STYPE],
-                       url,
-                       domain=flds[DOMAIN],
-                       cite=flds[CITE],
-                       descr=flds[DESCR],
-                       api_id=f"{country}.{indic}",
-                       creator=flds[CREATOR])
+    return 'What?'
 
 
 def main():

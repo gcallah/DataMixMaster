@@ -6,21 +6,15 @@ import pytest
 
 import datasource.data_source as dsrc
 import datasource.wbank_source as wsrc
+from datasource.tests.test_data_source import GOOD_DSRC_JSON
 
-FAKE_WB_URL = 'https://www.fakeurl.com'
+TEST_COUNTRY = 'TEST'
+TEST_INDICATOR = 'T.E.S.T'
+good_wsrc_json = GOOD_DSRC_JSON.copy()
+good_wsrc_json[wsrc.COUNTRY] = TEST_COUNTRY
+good_wsrc_json[wsrc.INDICATOR] = TEST_INDICATOR
 
 
 def test_good_wsrc_init():
-    new_ws = wsrc.WBankSource('A fine WB name',
-                              dsrc.A_KNOWN_CAT_CODE,
-                              dsrc.DAILY,
-                              FAKE_WB_URL)
+    new_ws = wsrc.WBankSource(good_wsrc_json)
     assert isinstance(new_ws, wsrc.WBankSource)
-
-
-#def test_bad_wsrc_init():
-#    with pytest.raises(Exception):
-#        new_ds = usrc.TestUrlSource('A fine name',
-#                                    dsrc.A_KNOWN_CAT_CODE,
-#                                    dsrc.DAILY,
-#                                    A_BAD_URL)

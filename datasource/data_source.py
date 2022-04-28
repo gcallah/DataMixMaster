@@ -40,13 +40,22 @@ ACTIVE = 'active'
 FORMAT = 'format'
 COLS = 'cols'
 KEY_TYPE = 'key_type'
+API_KEY_FLD = 'api_key'
+URL = 'url'
+PARAMS = 'params'
+APISUBSET = 'APIsubset'
+
+COL_HDR_PATH = 'col_hdr_path'
+COL_HDR_KIND = 'col_hdr_kind'
+DATA_PATH = 'data_path'
+DATA_KIND = 'data_kind'
 
 HDR_LINE_NO = 'header_line_no'
 
 # col fields:
 DROP = 'drop'
 RENAME = 'rename'
-DOMAIN = 'domain_type'
+DOMAIN_TYPE = 'domain_type'
 
 # in a col description:
 DICT_POS = 1
@@ -215,8 +224,9 @@ class DataSource():
         """
         self.data = None  # Where to put the data.
         self.flds = flds.copy()
-        # child classes probably have their own ID method, but...
-        self.flds[API_ID] = self.gen_id()
+        if API_ID not in flds:
+            # child classes probably have their own ID method, but...
+            self.flds[API_ID] = self.gen_id()
         # If new, we assume we are adding an active data source!
         if ACTIVE not in flds:
             self.flds[ACTIVE] = True
@@ -242,6 +252,11 @@ class DataSource():
         if COLS not in flds:
             flds[COLS] = {}
         self.flds[COLS] = SourceColSet(flds[COLS])
+        if DOMAIN in flds:
+            if not dom.is_valid_domain(flds[DOMAIN]):
+                raise ValueError(f'Bad value for domain: {flds[DOMAIN]=}')
+        else:
+            self.flds[DOMAIN] = dom.DEFAULT
         if DESCR in flds:
             if not isinstance(flds[DESCR], str):
                 raise TypeError(f'Bad type for descr: {type(flds[DESCR])=}')
