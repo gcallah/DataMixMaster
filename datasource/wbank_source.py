@@ -50,10 +50,7 @@ class WBankSource(jsrc.JsonSource, usrc.UrlSource):
     """
     Used for data from the World Bank.
     """
-    def __init__(self, flds):
-        super().__init__(flds)
-        self.flds[dsrc.URL] = wb_url_from_parts(flds[COUNTRY], flds[INDICATOR])
-        usrc.UrlSource.__init__(self, url=self.flds[dsrc.URL])
+    def _wbank_defaults(self, flds):
         self.flds[dsrc.COL_HDR_PATH] = WBANK_COL_HDR_PATH
         self.flds[dsrc.COL_HDR_KIND] = WBANK_COL_HDR_KIND
         self.flds[dsrc.DATA_PATH] = WBANK_DATA_PATH
@@ -66,6 +63,12 @@ class WBankSource(jsrc.JsonSource, usrc.UrlSource):
         self.flds[dsrc.COLS] = dsrc.SourceColSet(all_cols)
         self.flds[dsrc.PARAMS] = WB_CONST_PARAMS
         self.flds[dsrc.APISUBSET] = {'KouKou': 1, 'SFA': 1, 'Africa': 1}
+
+    def __init__(self, flds):
+        super().__init__(flds)
+        self.flds[dsrc.URL] = wb_url_from_parts(flds[COUNTRY], flds[INDICATOR])
+        usrc.UrlSource.__init__(self, url=self.flds[dsrc.URL])
+        self._wbank_defaults(flds)
 
 
 WBANK_FORM = (usrc.URL_COMMON_FLDS

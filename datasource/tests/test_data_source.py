@@ -3,18 +3,9 @@ import json
 
 from datasource.stype import DAILY
 import datasource.data_source as dsrc
-
-GOOD_COL_NM = 'a good name'
-GOOD_COL_RENM = 'another good one'
-
-GOOD_SOURCE_COL = dsrc.SourceCol(GOOD_COL_NM,
-                                 rename=GOOD_COL_RENM,
-                                 drop=False,
-                                 domain=dsrc.DOM_DEFAULT)
-
-GOOD_COL_JSON = {dsrc.DROP: False,
-                 dsrc.RENAME: GOOD_COL_RENM,
-                 dsrc.DOMAIN: dsrc.DOM_DEFAULT}
+from datasource.data_source import GOOD_COL_NM, GOOD_COL_JSON
+from datasource.data_source import GOOD_SOURCE_COL, GOOD_COL_DICT
+from datasource.data_source import GOOD_DSRC_JSON
 
 
 def test_good_col_from_json():
@@ -61,13 +52,6 @@ def test_source_col_json():
     json_str = json.dumps(GOOD_SOURCE_COL.to_json())
     assert(isinstance(json_str, str))
 
-
-GOOD_COL_DICT = {'col1': {dsrc.RENAME: 'col1A',
-                          dsrc.DROP: False,
-                          dsrc.DOMAIN: dsrc.DOM_DEFAULT},
-                 'col2': {dsrc.RENAME: None,
-                          dsrc.DROP: True}}
-
 BAD_COL_DICT = {'col1': {dsrc.RENAME: 3.14}, 'col2': {dsrc.DOMAIN: 'oooooh'}}
 
 
@@ -97,16 +81,6 @@ def test_source_cols_to_json():
     """
     src_cols = dsrc.SourceColSet(GOOD_COL_DICT)
     json_str = json.dumps(src_cols.to_json())
-
-
-# Here's the init for a DataSource for handy reference:
-#    def __init__(self, name, cat_code, stype, dtype=TIME_SERIES,
-#                 cols=None, **kwargs):
-
-GOOD_DSRC_JSON = {dsrc.NAME: 'hello world',
-                  dsrc.CAT_CODE: dsrc.A_KNOWN_CAT_CODE,
-                  dsrc.STYPE: dsrc.DAILY,
-                  dsrc.COLS: GOOD_COL_DICT}
 
 
 def test_dsrc_from_json():

@@ -166,9 +166,28 @@ class SourceColSet():
         return json.dumps(self.to_json())
 
 
+# some sample data for tests, etc.
+GOOD_COL_NM = 'a good name'
+GOOD_COL_RENM = 'another good one'
+
+GOOD_COL_DICT = {'col1': {RENAME: 'col1A',
+                          DROP: False,
+                          DOMAIN: DOM_DEFAULT},
+                 'col2': {RENAME: None,
+                          DROP: True}}
+
+GOOD_SOURCE_COL = SourceCol(GOOD_COL_NM,
+                            rename=GOOD_COL_RENM,
+                            drop=False,
+                            domain=DOM_DEFAULT)
+
+GOOD_COL_JSON = {DROP: False,
+                 RENAME: GOOD_COL_RENM,
+                 DOMAIN: DOM_DEFAULT}
+
+
 class DataSource():
     """
-    This is an abstract class that attempts to capture:
     To adequately describe a datasource, we need to know:
         - What is the data format of that source?
         - How do we fetch the data from that source?
@@ -316,8 +335,14 @@ class DataSource():
         pass
 
 
+GOOD_DSRC_JSON = {NAME: 'hello world',
+                  CAT_CODE: A_KNOWN_CAT_CODE,
+                  STYPE: DAILY,
+                  COLS: GOOD_COL_DICT}
+
+
 def get_test_data_source():
-    return DataSource('Testing', A_KNOWN_CAT_CODE, DAILY)
+    return DataSource(GOOD_DSRC_JSON)
 
 
 def main():
