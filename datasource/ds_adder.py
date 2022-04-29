@@ -29,19 +29,17 @@ FROM_JSON = 'from json'
 
 
 SOURCE_FUNCS = {
-    # it runs out the constructors are what we need for the
-    # FROM_JSON func
     FRED: {
         FORM_FLDS: fsrc.get_form_flds,
-        FROM_JSON: fsrc.FredSource.__init__,
+        FROM_JSON: fsrc.FredSource.from_json,
     },
     NCEI: {
         FORM_FLDS: nsrc.get_form_flds,
-        FROM_JSON: nsrc.NceiSource.__init__,
+        FROM_JSON: nsrc.NceiSource.from_json,
     },
     WBANK: {
         FORM_FLDS: wsrc.get_form_flds,
-        FROM_JSON: wsrc.WBankSource.__init__,
+        FROM_JSON: wsrc.WBankSource.from_json,
     }
 }
 
