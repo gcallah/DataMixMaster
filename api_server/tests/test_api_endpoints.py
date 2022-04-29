@@ -28,6 +28,8 @@ from api_server.client import (
 
 NON_EXISTENT_API = -1
 
+TEST_CLIENT = ep.app.test_client()
+
 
 @pytest.fixture(scope='function')
 def api():
@@ -41,72 +43,72 @@ def api():
     apis.del_api(apis.TEST_API_ID)
 
 
-def test_hello(client):
+def test_hello():
     """
     See if Hello works.
     """
-    resp_json = client.get(ep.HELLO).get_json()
+    resp_json = TEST_CLIENT.get(ep.HELLO).get_json()
     assert isinstance(resp_json['message'], str)
 
 
-def test_endpoints(client):
+def test_endpoints():
     """
     Test that we can call the "endpoints" endpoint.
     """
-    resp = client.get(f'{ep.ENDPOINTS}/{ep.LIST}')
+    resp = TEST_CLIENT.get(f'{ep.ENDPOINTS}/{ep.LIST}')
     resp_json = resp.get_json()
     for endpt in ep.VALID_ENDPOINTS:
         assert endpt in resp_json[ep.ENDPOINT_STR]
 
 
-def test_endpoints_map(client):
+def test_endpoints_map():
     """
     Test that the endpoint map is a dictionary.
     """
-    resp_json = client.get(f'{ep.ENDPOINTS}/{ep.MAP}').get_json()
+    resp_json = TEST_CLIENT.get(f'{ep.ENDPOINTS}/{ep.MAP}').get_json()
     assert isinstance(resp_json[ep.EP_MAP], dict)
 
 
-def test_keytypes_map(client):
+def test_keytypes_map():
     """
     Test that the keytype map is a dictionary.
     """
-    resp_json = client.get(f'{ep.KEY_TYPES_W_NS}/{ep.MAP}').get_json()
+    resp_json = TEST_CLIENT.get(f'{ep.KEY_TYPES_W_NS}/{ep.MAP}').get_json()
     print(f'{resp_json=}')
     assert isinstance(resp_json[ep.KEYTYPE_MAP], dict)
 
 
-def test_stypes_map(client):
-    resp_json = client.get(f'{ep.STYPES_W_NS}/{ep.MAP}').get_json()
+def test_stypes_map():
+    resp_json = TEST_CLIENT.get(f'{ep.STYPES_W_NS}/{ep.MAP}').get_json()
     for st in resp_json[ep.STYPE_MAP]:
         assert styp.is_valid_stype(st)
 
 
-def test_apis_list(client, api):
+def test_apis_list(api):
     """
     We should give the client only active APIs.
     """
-    resp = client.get(ep.APIS)
+    resp = TEST_CLIENT.get(ep.APIS)
     resp_json = resp.get_json()
     assert len(resp_json) > 0
     for api in resp_json.values():
         assert api['active']
 
 
-def test_api_not_found(client):
+def test_api_not_found():
     """
     Check if user selected API that doesn't exist raises a 404 Error.
     """
-    result = client.get(f'{ep.FETCH_W_NS}?{API_IDS}={NON_EXISTENT_API}')
+    result = TEST_CLIENT.get(f'{ep.FETCH_W_NS}?{API_IDS}={NON_EXISTENT_API}')
     assert result.status_code == NOT_FOUND
 
 
-def test_change_api_ds_title(client, api):
+def test_change_api_ds_title(api):
     """
     Check if client can change the response title.
     """
     new_title = "new_title"
-    resp = client.get(
+    resp = TEST_CLIENT.get(
         f'{ep.FETCH_W_NS}?{API_IDS}={apis.TEST_API_ID}&title={new_title}'
     )
     assert resp.status_code == OK
@@ -114,24 +116,24 @@ def test_change_api_ds_title(client, api):
     assert resp_json[ds.NAME] == new_title
 
 
-def test_get_api(client, api):
+def test_get_api(api):
     """
     Test that we can fetch the "raw" data from an api.
     """
-    resp = client.get(f'{ep.APIS}/{apis.TEST_API_ID}')
+    resp = TEST_CLIENT.get(f'{ep.APIS}/{apis.TEST_API_ID}')
     assert resp.status_code == OK
 
 
-def test_fetch_get_api_ids(client, api):
+def test_fetch_get_api_ids(api):
     """
     Test that we can fetch from a single api from GET /fetch_data
     """
-    resp = client.get(f'{ep.FETCH_W_NS}?{API_IDS}={apis.TEST_API_ID}')
+    resp = TEST_CLIENT.get(f'{ep.FETCH_W_NS}?{API_IDS}={apis.TEST_API_ID}')
     assert resp.status_code == OK
 
 
-def test_csv_fetch(client, api):
-    resp = client.get(f'{ep.FETCH_W_NS}?{API_IDS}={apis.TEST_API_ID}&fmt=csv')
+def test_csv_fetch(api):
+    resp = TEST_CLIENT.get(f'{ep.FETCH_W_NS}?{API_IDS}={apis.TEST_API_ID}&fmt=csv')
     assert resp.status_code == OK
     f = StringIO(str(resp.get_data()))
     # let's try to run it through the csv reader:
@@ -140,30 +142,30 @@ def test_csv_fetch(client, api):
         assert isinstance(row, list)
 
 
-def test_html_fetch(client, api):
-    resp = client.get(f'{ep.FETCH_W_NS}?{API_IDS}={apis.TEST_API_ID}&fmt=html')
+def test_html_fetch(api):
+    resp = TEST_CLIENT.get(f'{ep.FETCH_W_NS}?{API_IDS}={apis.TEST_API_ID}&fmt=html')
     assert resp.status_code == OK
     parser = html5lib.HTMLParser(strict=True)
     # The parser will raise an exception for bad HTML, no need for assertion.
     parser.parse(resp.get_data())
 
 
-def test_get_apis_by_subset(client, api):
+def test_get_apis_by_subset(api):
     """
     Test that we can fetch APIs that belong to a subset.
 
     TODO: This test should create a second api whose category does
     not belong to the given subset.
     """
-    resp = client.get(f'{ep.APIS}?{ep.SUBSET}={apis.TEST_SUBSET}')
+    resp = TEST_CLIENT.get(f'{ep.APIS}?{ep.SUBSET}={apis.TEST_SUBSET}')
     api_dict = resp.get_json()
     assert len(api_dict) > 0
     for api_id in api_dict:
         assert api_dict[api_id][apis.SUBSET][apis.TEST_SUBSET] == 1
 
 
-def test_menubar(client):
-    resp = client.get('/menubar')
+def test_menubar():
+    resp = TEST_CLIENT.get('/menubar')
     assert resp.json[TYPE] == MENU
 
 
@@ -186,22 +188,22 @@ def tables():
     Base.metadata.drop_all(engine)
 
 
-def test_signup(client, tables):
+def test_signup(tables):
     ep.SAMPLE_SIGNUP_FLDS[ep.EMAIL] = gen_email()
-    response = client.post(ep.SIGNUP_W_NS, json=ep.SAMPLE_SIGNUP_FLDS)
+    response = TEST_CLIENT.post(ep.SIGNUP_W_NS, json=ep.SAMPLE_SIGNUP_FLDS)
     assert response.status_code == OK
 
 
-def test_404(client):
+def test_404():
     """
     Tests that we properly return a 404 status code if a url we don't support
     was called.
     """
-    resp = client.get('/aCrazyURLWeWouldNeverUseForOurSite')
+    resp = TEST_CLIENT.get('/aCrazyURLWeWouldNeverUseForOurSite')
     assert resp.status_code == NOT_FOUND
 
 
 @pytest.mark.skip("Need to mock out testing stripe calls.")
-def test_create_checkout_session(client):
-    resp = client.post(ep.CHECKOUT_SESSION)
+def test_create_checkout_session():
+    resp = TEST_CLIENT.post(ep.CHECKOUT_SESSION)
     assert resp.status_code == http_client.SEE_OTHER

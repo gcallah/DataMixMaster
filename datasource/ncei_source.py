@@ -1,6 +1,8 @@
 """
 This is our class that describes NCEI's data sources.
 """
+from random import randint
+
 import common.form_filler as ff
 import datasource.primary_key as pk
 import datasource.data_source as dsrc
@@ -11,6 +13,7 @@ from datasource.data_source import API_ID, KEY_TYPE, CITE
 
 # A bunch o' constants for the National Center for Environmental Information:
 NCEI = 'NCEI'
+BIG_NUM = 1000000000000
 
 CITE_DEFAULT = 'National Centers for Environmental Information'
 
@@ -29,11 +32,14 @@ class NceiSource(csvsrc.CsvSource, usrc.UrlSource):
     Used for data from the National Center for Env. Info.
     Missing `PK_NM` or `PK_FMT` will raise key error.
     """
+    def _gen_id(self):
+        return NCEI_ABBR + str(randint(BIG_NUM) + BIG_NUM)
+
     def __init__(self, flds):
         super().__init__(flds)
         usrc.UrlSource.__init__(self, url=flds[URL])
-        if flds[API_ID] is None:
-            self.flds[API_ID] = self._gen_id(prefix=NCEI)
+        if API_ID not in flds or flds[API_ID] is None:
+            self.flds[API_ID] = self._gen_id()
         self.flds[KEY_TYPE] = BY_COL_NM
         self.flds[APISUBSET] = dsrc.DEF_API_SUBSET
         self.flds[PK_NM] = flds[PK_NM]
