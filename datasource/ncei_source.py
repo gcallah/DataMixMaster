@@ -6,13 +6,10 @@ import datasource.primary_key as pk
 import datasource.data_source as dsrc
 import datasource.csv_source as csvsrc
 import datasource.url_source as usrc
-from datasource.data_source import NAME, CAT_CODE, STYPE, CREATOR
-from datasource.data_source import API_ID, CITE, DESCR, DOMAIN, KEY_TYPE
+from datasource.data_source import CREATOR, URL, APISUBSET
+from datasource.data_source import API_ID, KEY_TYPE, CITE
 
 # A bunch o' constants for the National Center for Environmental Information:
-# This one is for generating unique API IDs:
-BIG_NUM = 100000000
-
 NCEI = 'NCEI'
 
 CITE_DEFAULT = 'National Centers for Environmental Information'
@@ -30,23 +27,20 @@ RENAME_QSTN += f'col named {VALUE_COL}!)'
 class NceiSource(csvsrc.CsvSource, usrc.UrlSource):
     """
     Used for data from the National Center for Env. Info.
+    Missing `PK_NM` or `PK_FMT` will raise key error.
     """
-    def __init__(self, name, cat_code, stype, url,  # noqa CFQ002
-                 pk_nm, pk_fmt,  # both needed for NCEI
-                 domain=dsrc.DOM_DEFAULT, api_id=None,
-                 header_line_no=1,
-                 **kwargs):
-        super().__init__(name, cat_code, stype,
-                         header_line_no=header_line_no, **kwargs)
-        usrc.UrlSource.__init__(self, url=url, **kwargs)
-        if api_id is None:
-            self.flds[API_ID] = self.gen_id(prefix=NCEI)
-        else:
-            self.flds[API_ID] = api_id
+    def __init__(self, flds):
+        super().__init__(flds)
+        usrc.UrlSource.__init__(self, url=flds[URL])
+        if flds[API_ID] is None:
+            self.flds[API_ID] = self._gen_id(prefix=NCEI)
         self.flds[KEY_TYPE] = BY_COL_NM
-        self.APIsubset = {'KouKou': 1, 'SFA': 1, 'Africa': 0}
-        self.pk_nm = pk_nm
-        self.pk_fmt = pk_fmt
+        self.flds[APISUBSET] = dsrc.DEF_API_SUBSET
+        self.flds[PK_NM] = flds[PK_NM]
+        self.flds[PK_FMT] = flds[PK_FMT]
+
+
+good_ncei_json = dsrc.GOOD_DSRC_JSON
 
 
 NCEI_FORM = (usrc.URL_COMMON_FLDS
@@ -61,7 +55,7 @@ NCEI_FORM = (usrc.URL_COMMON_FLDS
                        ff.OPT: True,
                    },
                    {
-                       ff.FLD_NM: usrc.URL,
+                       ff.FLD_NM: dsrc.URL,
                        ff.QSTN: 'What is the URL of the data?'
                    },
                    {
@@ -78,7 +72,6 @@ NCEI_FORM = (usrc.URL_COMMON_FLDS
                    {
                        ff.FLD_NM: PK_NM,
                        ff.QSTN: 'What is the name of the primary key?',
-                       ff.CHOICES: pk.get_key_type_map(),
                    },
                    {
                        ff.FLD_NM: PK_FMT,
@@ -89,28 +82,6 @@ NCEI_FORM = (usrc.URL_COMMON_FLDS
 
 def get_form_flds() -> list:
     return NCEI_FORM
-
-
-def from_dict(flds):
-    cols = {}
-    if flds[RENAME]:
-        cols = {
-            VALUE_COL: {
-                RENAME: flds[RENAME],
-            }
-        }
-    return NceiSource(flds[NAME],
-                      flds[CAT_CODE],
-                      flds[STYPE],
-                      flds[usrc.URL],
-                      cols=cols,
-                      domain=flds[DOMAIN],
-                      cite=flds[CITE],
-                      descr=flds[DESCR],
-                      header_line_no=flds[dsrc.HDR_LINE_NO],
-                      pk_nm=flds[PK_NM],
-                      pk_fmt=flds[PK_FMT],
-                      creator=flds[CREATOR])
 
 
 def main():
