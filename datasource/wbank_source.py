@@ -67,6 +67,7 @@ class WBankSource(jsrc.JsonSource, usrc.UrlSource):
     def __init__(self, flds):
         super().__init__(flds)
         self.flds[dsrc.URL] = wb_url_from_parts(flds[COUNTRY], flds[INDICATOR])
+        self.flds[dsrc.API_ID] = flds[COUNTRY] + '.' + flds[INDICATOR]
         usrc.UrlSource.__init__(self, url=self.flds[dsrc.URL])
         self._wbank_defaults(flds)
 
@@ -92,6 +93,12 @@ WBANK_FORM = (usrc.URL_COMMON_FLDS
                     },
                 ])
 
+TEST_COUNTRY = 'TEST'
+TEST_INDICATOR = 'T.E.S.T'
+good_wsrc_json = dsrc.GOOD_DSRC_JSON.copy()
+good_wsrc_json[COUNTRY] = TEST_COUNTRY
+good_wsrc_json[INDICATOR] = TEST_INDICATOR
+
 
 def get_form_flds() -> list:
     return WBANK_FORM
@@ -104,8 +111,8 @@ def from_db(api_id):
 
 
 def main():
-    # must re-think!
-    return 0
+    new_wsrc = WBankSource(good_wsrc_json)
+    print(new_wsrc)
 
 
 if __name__ == "__main__":
