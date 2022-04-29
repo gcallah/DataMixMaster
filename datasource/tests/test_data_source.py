@@ -127,9 +127,16 @@ def test_dsrc_from_json_w_added_flds():
     assert ADDED_FLD in new_ds_json
 
 
-def test_dsrc_from_bad__json():
+def test_dsrc_from_json_bad_stype():
     bad_dsrc_json = GOOD_DSRC_JSON.copy()
     bad_dsrc_json[dsrc.STYPE] = 'bad stype!'
+    with pytest.raises(ValueError):
+        new_ds = dsrc.DataSource.from_json(bad_dsrc_json)
+
+
+def test_dsrc_from_json_bad_cat_code():
+    bad_dsrc_json = GOOD_DSRC_JSON.copy()
+    bad_dsrc_json[dsrc.CAT_CODE] = 'bad cat code!'
     with pytest.raises(ValueError):
         new_ds = dsrc.DataSource.from_json(bad_dsrc_json)
 

@@ -25,21 +25,23 @@ SOURCE_MAP = {
 }
 
 FORM_FLDS = 'form fields'
-FROM_DICT = 'from dict'
+FROM_JSON = 'from json'
 
 
 SOURCE_FUNCS = {
+    # it runs out the constructors are what we need for the
+    # FROM_JSON func
     FRED: {
         FORM_FLDS: fsrc.get_form_flds,
-        FROM_DICT: fsrc.from_dict,
+        FROM_JSON: fsrc.FredSource.__init__,
     },
     NCEI: {
         FORM_FLDS: nsrc.get_form_flds,
-        FROM_DICT: nsrc.from_dict,
+        FROM_JSON: nsrc.NceiSource.__init__,
     },
     WBANK: {
         FORM_FLDS: wsrc.get_form_flds,
-        FROM_DICT: wsrc.from_dict,
+        FROM_JSON: wsrc.WBankSource.__init__,
     }
 }
 
@@ -67,7 +69,7 @@ def from_dict(source: str, flds: dict) -> list:
     """
     if source not in get_valid_sources():
         raise KeyError(f'Invalid form: {source}')
-    return SOURCE_FUNCS[source][FROM_DICT](flds)
+    return SOURCE_FUNCS[source][FROM_JSON](flds)
 
 
 def nb_interface():

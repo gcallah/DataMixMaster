@@ -212,26 +212,10 @@ class DataSource():
         """
         return cls(flds)
 
-    def __init__(self, flds):
+    def _validate_flds(self, flds):
         """
-        We are going to use a `flds` dictionary for the data source
-        data, since it is simpler to go in and out of Mongo that way.
-        We'll try to concentrate validity checking in here, to leave
-        the child classes uncluttered with it!
-        In general, for mandatory fields, we will not check for the
-        keys existence in flds, but just allow the key error to
-        be raised.
+        Shorten and simplify init by putting the checking in here.
         """
-        self.data = None  # Where to put the data.
-        self.flds = flds.copy()
-        if API_ID not in flds:
-            # child classes probably have their own ID method, but...
-            self.flds[API_ID] = self.gen_id()
-        # If new, we assume we are adding an active data source!
-        if ACTIVE not in flds:
-            self.flds[ACTIVE] = True
-        if CREATOR not in flds:
-            self.flds[CREATOR] = type(self).__name__
         if not isinstance(flds[NAME], str):
             raise TypeError('Source name must be a string; '
                             + 'is {type(flds[NAME])=}')
@@ -243,15 +227,13 @@ class DataSource():
                                  + f'{flds[DTYPE]=}'))
         else:
             self.flds[DTYPE] = TIME_SERIES
+        # the constructor checks stype:
         self.flds[STYPE] = styp.SType(flds[STYPE])
         if FORMAT in flds:
             if not is_valid_fmt(flds[FORMAT]):
                 raise ValueError(f'Bad value for format: {flds[FORMAT]=}')
         else:
             self.flds[FORMAT] = JSON
-        if COLS not in flds:
-            flds[COLS] = {}
-        self.flds[COLS] = SourceColSet(flds[COLS])
         if DOMAIN in flds:
             if not dom.is_valid_domain(flds[DOMAIN]):
                 raise ValueError(f'Bad value for domain: {flds[DOMAIN]=}')
@@ -264,10 +246,38 @@ class DataSource():
             if not isinstance(flds[CITE], str):
                 raise TypeError(f'Bad type for cite: {type(flds[CITE])=}')
 
-    def gen_id(self, prefix=''):
+    def _fill_defaults(self, flds):
+        if API_ID not in flds:
+            # child classes probably have their own ID method, but...
+            self.flds[API_ID] = self._gen_id()
+        # If new, we assume we are adding an active data source!
+        if ACTIVE not in flds:
+            self.flds[ACTIVE] = True
+        if CREATOR not in flds:
+            self.flds[CREATOR] = type(self).__name__
+        if COLS not in flds:
+            flds[COLS] = {}
+        self.flds[COLS] = SourceColSet(flds[COLS])
+
+    def _gen_id(self, prefix=''):
         start_str = string.ascii_uppercase + string.digits
         return prefix.join(random.choice(start_str)
                            for i in range(RAND_ID_LEN))
+
+    def __init__(self, flds):
+        """
+        We are going to use a `flds` dictionary for the data source
+        data, since it is simpler to go in and out of Mongo that way.
+        We'll try to concentrate validity checking in here, to leave
+        the child classes uncluttered with it!
+        In general, for mandatory fields, we will not check for the
+        keys existence in flds, but just allow the key error to
+        be raised.
+        """
+        self.data = None  # Where to put the data.
+        self.flds = flds.copy()
+        self._fill_defaults(flds)
+        self._validate_flds(flds)
 
     def to_json(self):
         """
