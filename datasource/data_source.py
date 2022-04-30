@@ -11,6 +11,7 @@ import common.to_json as tjs
 import data.apis as apis
 import data.auth as auth
 import data.cats as cats
+import datasource.data_fmts as dfmts
 import datasource.data_repo as repo
 import datasource.domain as dom
 import datasource.dtype as dtyp
@@ -65,13 +66,6 @@ CSV = 'csv'
 JSON = 'json'
 XML = 'xml'
 DEF_FMT = JSON
-
-VALID_FMTS = [CSV, JSON, XML]
-
-
-def is_valid_fmt(fmt: str):
-    return fmt in VALID_FMTS
-
 
 DEF_API_SUBSET = {'KouKou': 1, 'SFA': 1, 'Africa': 0, 'Test': 1}
 
@@ -249,7 +243,7 @@ class DataSource():
         # the constructor checks stype:
         self.flds[STYPE] = styp.SType(flds[STYPE])
         if FORMAT in flds:
-            if not is_valid_fmt(flds[FORMAT]):
+            if not dfmts.is_valid_fmt(flds[FORMAT]):
                 raise ValueError(f'Bad value for format: {flds[FORMAT]=}')
         else:
             self.flds[FORMAT] = JSON
