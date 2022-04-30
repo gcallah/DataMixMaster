@@ -1,5 +1,5 @@
 """
-This is our abstract class that describes the base interface
+This is our base class that describes the interface
 for all data sources.
 """
 
