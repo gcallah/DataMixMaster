@@ -23,7 +23,8 @@ def login(email, password):
     -------
 
     """
-    _user_exists(email)
+    if not _user_exists(email):
+        raise Unauthorized(INVALID_LOGIN_MSG)
     valid_pw(email, password)
     incr_login(email)
 
@@ -34,8 +35,8 @@ def login(email, password):
         lg.log_info("!!! Mongo did not recognize a known user (fix!)")
 
     ret = set_auth_key(email)  # musr.get_user_key(email)
-    lg.log_debug("Testing that mongo's user key is generated: " +
-                 str(mdb_usr.get_user_key(email)))
+    lg.log_debug("Testing that mongo's user key is generated: "
+                 + str(mdb_usr.get_user_key(email)))
     return ret
 
 
@@ -51,8 +52,4 @@ def _user_exists(email: str, is_mongo=False):
     if is_mongo:
         return mdb_usr.user_exists(email)
     else:
-        user = User.get(email)
-        if not user:
-            raise Unauthorized(
-                INVALID_LOGIN_MSG
-            )
+        return User.get(email) is not None
