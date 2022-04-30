@@ -26,6 +26,8 @@ RENAME_QSTN = f'If this data contains a col named {VALUE_COL}, '
 RENAME_QSTN += 'what should we rename it? (leave blank if no '
 RENAME_QSTN += f'col named {VALUE_COL}!)'
 
+MAND_FLDS = [PK_NM, PK_FMT]
+
 
 class NceiSource(csvsrc.CsvSource, usrc.UrlSource):
     """
@@ -33,20 +35,34 @@ class NceiSource(csvsrc.CsvSource, usrc.UrlSource):
     Missing `PK_NM` or `PK_FMT` will raise key error.
     """
     def _gen_id(self):
-        return NCEI_ABBR + str(randint(BIG_NUM) + BIG_NUM)
+        return NCEI + str(randint(0, BIG_NUM) + BIG_NUM)
 
-    def __init__(self, flds):
-        super().__init__(flds)
-        usrc.UrlSource.__init__(self, url=flds[URL])
-        if API_ID not in flds or flds[API_ID] is None:
-            self.flds[API_ID] = self._gen_id()
+    def _ncei_defaults(self, flds):
         self.flds[KEY_TYPE] = BY_COL_NM
         self.flds[APISUBSET] = dsrc.DEF_API_SUBSET
+
+    def _ncei_mand_flds(self, flds):
+        """
+        These HAVE to be passed: KeyError if not.
+        """
         self.flds[PK_NM] = flds[PK_NM]
         self.flds[PK_FMT] = flds[PK_FMT]
 
+    def __init__(self, flds):
+        super().__init__(flds)
+        if URL not in flds:
+            raise KeyError('NceiSource must be passed a URL.')
+        usrc.UrlSource.__init__(self, url=flds[URL])
+        if API_ID not in flds or flds[API_ID] is None:
+            self.flds[API_ID] = self._gen_id()
+        self._ncei_mand_flds(flds)
+        self._ncei_defaults(flds)
 
-good_ncei_json = dsrc.GOOD_DSRC_JSON
+
+good_ncei_json = dsrc.GOOD_DSRC_JSON.copy()
+good_ncei_json[URL] = 'http://some.fake.url'
+good_ncei_json[PK_NM] = 'Year'
+good_ncei_json[PK_FMT] = '%Y'
 
 
 NCEI_FORM = (usrc.URL_COMMON_FLDS
@@ -91,8 +107,8 @@ def get_form_flds() -> list:
 
 
 def main():
-    # must re-think!
-    return 0
+    new_nsrc = NceiSource(good_ncei_json)
+    print(new_nsrc)
 
 
 if __name__ == "__main__":

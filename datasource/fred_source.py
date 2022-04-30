@@ -57,8 +57,8 @@ class FredSource(jsrc.JsonSource, usrc.UrlSource):
                                                         self.flds[NAME],
                                                         dsrc.DOMAIN_TYPE:
                                                         self.flds[DOMAIN]},
-                                        RT_START: {dsrc.DROP: True}, RT_END:
-                                        {dsrc.DROP: True}})
+                                        RT_START: {dsrc.DROP: True},
+                                        RT_END: {dsrc.DROP: True}})
         self.flds[dsrc.PARAMS] = {SERIES_ID: self.flds[SERIES_ID],
                                   API_KEY_FLD: FRED_API_KEY,
                                   FILE_TYPE_FLD: FILE_TYPE}

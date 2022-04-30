@@ -68,10 +68,6 @@ PROJ_DIR = os.getenv('PROJ_DIR', default='')
 REQ_API_FLDS = [ds.NAME, ds.DESCR, ds.DTYPE, ds.STYPE, ds.OUR_HDRS,
                 ds.API_RESP_HDRS, ds.COLS, ds.DATA]
 
-customer_portal_fields = api.model('CustomerPortal', {
-    sb.USER_EMAIL: fields.String,
-})
-
 req_pw_reset_fields = api.model('RequestPasswordReset', {
     ua.EMAIL: fields.String
 })
@@ -260,12 +256,17 @@ class PayProvWebhook(frx.Resource):
         )
 
 
+CUSTOMER_PORTAL_FIELDS = api.model('CustomerPortal', {
+    sb.USER_EMAIL: fields.String,
+})
+
+
 @payment.route(CUSTOMER_PORTAL)
 class CustomerPortal(frx.Resource):
     """
     For handling our customer portal.
     """
-    @api.expect(customer_portal_fields)
+    @api.expect(CUSTOMER_PORTAL_FIELDS)
     def post(self):
         """
         Redirects to our payment provider's customer portal page.
@@ -530,6 +531,20 @@ class UploadDataSource(Resource):
         pass
 
 
+# This is a sample: other fields are possible.
+# We do not validate against this model.
+NEW_DS_FLDS = api.model('AddNewDataSource', {
+    "auth_key": fields.String,
+    "name": fields.String,
+    "cat_code": fields.String,
+    "stype": fields.String,
+    "domain_type": fields.String,
+    "descr": fields.String,
+    "creator": fields.String,
+    "cite": fields.String,
+})
+
+
 @add_api.route(f'/{CREATE}/<source>')
 class AddNewDataSource(Resource):
     """
@@ -537,7 +552,7 @@ class AddNewDataSource(Resource):
     """
     @api.response(200, 'Success')
     @api.response(400, 'Validation Error')
-    @api.expect({})
+    @api.expect(NEW_DS_FLDS)
     def put(self, source):
         """
         Add a new data source.
