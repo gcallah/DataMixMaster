@@ -79,7 +79,7 @@ def reset_pw(user_id: int, token: str, new_pw: str):
         #       into user_id field on mongo inst
         mdb_usr.update_pw(user_id, salt, new_pw)
     else:
-        log
+        log.log_info("Mongo has tried to reset invalid password token")
     user.save()
 
 
