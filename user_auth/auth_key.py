@@ -42,10 +42,13 @@ def increment_key_use_counter(key):
     user = User.get(key=key)
     user.num_logins += 1
     mongo_user = mdb_usr.fetch_user_by_key(key)
-    if mongo_user:
+    if mongo_user:  # TODO: figure out how to integrate with login.py
         muser_email = mongo_user.get(mdb_usr.EMAIL, '')
         if muser_email:
             mdb_usr.incr_login(muser_email)
+    else:
+        log.log_info("*MONGO FAILED to find a user "
+                     "with a key that should exist!")
 
 
 def valid_key(key):

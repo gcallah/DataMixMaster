@@ -6,13 +6,12 @@ import common.log as lg
 import data.db_connect as dbc
 from user_auth.password import hash_pw
 import user_auth.utils as utils
+from user_auth.settings import PW_RESET_TOK_TTL
 
 
 SUCCESS = 0
 EMAIL_EXISTS = -1
 EMAIL_DOESNT_EXIST = -2
-PW_INVALID = -3  # TODO: check that this is an okay return
-
 
 db_nm = dbc.get_db_variant('userDB')
 USER_COLLECT = 'users'
@@ -25,7 +24,9 @@ ORG = 'organization'
 KEY = 'key'
 NUM_LOGINS = 'num_logins'
 ISSUE_TIME = 'issue_time'
-
+PW_RES_TOK = 'pw_reset_tok'
+PW_RES_TOK_ISS_TIME = 'pw_reset_tok_issue_time'
+PW_RES_SALT = 'pw_reset_salt'
 
 dbc.connectDB()
 
@@ -66,7 +67,10 @@ def create_user(email: str, firstname: str, lastname: str,
                         ORG: org,
                         KEY: "",
                         NUM_LOGINS: 0,
-                        ISSUE_TIME: ""})
+                        ISSUE_TIME: "",
+                        PW_RES_TOK: "",
+                        PW_RES_TOK_ISS_TIME: "",
+                        PW_RES_SALT: ""})
         # TODO: check if empty string is proper default
         #       datetime that wont break auth_key
         return SUCCESS
@@ -77,8 +81,6 @@ def del_user(email: str):
     Deletes a user.
     If the user email doesn't exist,
         return EMAIL_DOESNT_EXIST.
-    If the input password is invalid
-        return PW_INVALID
     Otherwise, return SUCCESS
     """
     if not user_exists(email):
@@ -175,5 +177,58 @@ def is_passwd_valid(email: str, pw: str) -> True:
     """
     user = fetch_user(email)
     if user.get(PASSWD, None) != hash_pw(user.get(SALT, "0"), pw):
+        return False
+    return True
+
+
+def update_pw_reset(email: str, salt, token):
+    """
+    Updates password resets for a given user email
+    """
+    dbc.update_fld(db_nm, USER_COLLECT, {EMAIL: email},
+                   PW_RES_SALT, salt)
+    dbc.update_fld(db_nm, USER_COLLECT, {EMAIL: email},
+                   PW_RES_TOK, hash_pw(salt, token))
+    dbc.update_fld(db_nm, USER_COLLECT, {EMAIL: email},
+                   PW_RES_TOK_ISS_TIME, utils.now())
+    # mirrors user_auth.password.create_pw_reset_token()
+    return token, email
+
+
+def update_pw(email, salt, new_pw):
+    """
+    Updates a user's password (given an email)
+    and then nullifies the reset salt/token/issue_time
+    """
+    dbc.update_fld(db_nm, USER_COLLECT, {EMAIL: email},
+                   SALT, salt)
+    dbc.update_fld(db_nm, USER_COLLECT, {EMAIL: email},
+                   PASSWD, hash_pw(salt, new_pw))
+    # nullify
+    dbc.update_fld(db_nm, USER_COLLECT, {EMAIL: email},
+                   PW_RES_SALT, "")
+    dbc.update_fld(db_nm, USER_COLLECT, {EMAIL: email},
+                   PW_RES_TOK, "")
+    dbc.update_fld(db_nm, USER_COLLECT, {EMAIL: email},
+                   PW_RES_TOK_ISS_TIME, "")
+
+
+def valid_reset_tok(email, token):  # noqa CFQ004
+    """
+    Returns True if all True (else False)
+    - password reset token is not ""
+    - token issue time is not ""
+    - user's password reset token matches param(token)
+    - token elapse time < PW_RESET_TOK_TTL
+    """
+    # Note: check's string to avoid user.id issue with fetches
+    if type(email) != str or not user_exists(email):
+        return False
+    user = fetch_user(email)
+    if not user.get(PW_RES_TOK, "") or not user.get(PW_RES_TOK_ISS_TIME, ""):
+        return False
+    if hash_pw(user.get(SALT, ""), token) != user.get(PW_RES_TOK, ""):
+        return False
+    if (utils.now() - user.get(PW_RES_TOK_ISS_TIME, "")) > PW_RESET_TOK_TTL:
         return False
     return True

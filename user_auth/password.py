@@ -11,6 +11,9 @@ import user_auth.utils as utils
 from user_auth.models import User
 from user_auth.settings import PW_RESET_TOK_TTL
 
+import data.users as mdb_usr
+from common import log
+
 INVALID_LOGIN_MSG = "Your email and password combination is invalid."
 
 
@@ -51,6 +54,8 @@ def create_pw_reset_token(email: str) -> \
     user.pw_reset_tok_issue_time = utils.now()
     user.pw_reset_tok = hash_pw(salt, token)
     user.save()
+
+    mdb_usr.update_pw_reset(email, salt, token)  # push to mongo instance
     return token, user_id
 
 
@@ -69,6 +74,12 @@ def reset_pw(user_id: int, token: str, new_pw: str):
     user.password = hash_pw(salt, new_pw)
     user.salt = salt
     _nullify_pw_reset_token(user)
+    if _valid_reset_tok(user, token, True):
+        # TODO: figure out how to pass email
+        #       into user_id field on mongo inst
+        mdb_usr.update_pw(user_id, salt, new_pw)
+    else:
+        log
     user.save()
 
 
@@ -78,12 +89,15 @@ def _nullify_pw_reset_token(user):
     user.pw_reset_tok_issue_time = None
 
 
-def _valid_reset_tok(user: User, token: str) -> bool:
-    if not user.pw_reset_tok or not user.pw_reset_tok_issue_time:
-        return False
-    if hash_pw(user.pw_reset_salt, token) != user.pw_reset_tok:
-        return False
-    return not _reset_tok_expired(user)
+def _valid_reset_tok(user: User, token: str, is_mongo=False) -> bool:
+    if is_mongo:
+        return mdb_usr.valid_reset_tok(user, token)
+    else:
+        if not user.pw_reset_tok or not user.pw_reset_tok_issue_time:
+            return False
+        if hash_pw(user.pw_reset_salt, token) != user.pw_reset_tok:
+            return False
+        return not _reset_tok_expired(user)
 
 
 def _reset_tok_expired(user):
