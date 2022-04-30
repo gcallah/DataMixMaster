@@ -1,0 +1,67 @@
+import pytest
+
+import datasource.data_source_repo as dsrc_repo
+import datasource.data_source as dsrc
+
+
+BAD_ID = 'We should never get this as an ID!'
+
+TEST_DS_REPO = dsrc_repo.DataSources()
+# These get random huge IDs so they should be different!
+TEST_DSRC = dsrc.get_test_data_source()
+TEST_DSRC2 = dsrc.get_test_data_source()
+
+
+def test_good_ds_insert():
+    TEST_DS_REPO.insert(TEST_DSRC)
+    TEST_DS_REPO.insert(TEST_DSRC2)
+    assert TEST_DSRC.get_id() in TEST_DS_REPO
+    TEST_DS_REPO.clear()
+
+
+def test_bad_ds_insert():
+    with pytest.raises(TypeError):
+        # anything inserted besides a DataSource should fail!
+        TEST_DS_REPO.insert(7)
+
+
+def test_ds_clear():
+    TEST_DS_REPO.insert(TEST_DSRC)
+    TEST_DS_REPO.clear()
+    assert len(TEST_DS_REPO) == 0
+
+
+def test_get_data_source_by_id():
+    TEST_DS_REPO.insert(TEST_DSRC)
+    ds_id = TEST_DSRC.get_id()
+    data_src = dsrc_repo.get_data_source_by_id(ds_id, repo=TEST_DS_REPO)
+    # assert ds_id == data_src.get_id()
+    TEST_DS_REPO.clear()
+
+
+def test_ds_contains():
+    TEST_DS_REPO.insert(TEST_DSRC)
+    assert TEST_DSRC.get_id() in TEST_DS_REPO
+    TEST_DS_REPO.clear()
+
+
+def test_ds_doesnt_contain():
+    assert BAD_ID not in TEST_DS_REPO
+
+
+def test_ds_good_get():
+    TEST_DS_REPO.insert(TEST_DSRC)
+    # The data source ought to come back out as it went in...
+    # unless we were to do something like populate it.
+    assert TEST_DS_REPO.get_doc(TEST_DSRC.get_id()) == TEST_DSRC
+    TEST_DS_REPO.clear()
+
+
+def test_ds_bad_get():
+    assert TEST_DS_REPO.get_doc(BAD_ID) is None
+
+
+def test_ds_remove():
+    TEST_DS_REPO.insert(TEST_DSRC)
+    TEST_DS_REPO.remove(TEST_DSRC.get_id())
+    assert TEST_DSRC.get_id() not in TEST_DS_REPO
