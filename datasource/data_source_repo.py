@@ -27,7 +27,7 @@ class DataSources(repo.Repo):
 data_srcs = DataSources()
 
 
-def get_data_source_by_id(api_id: str, repo=data_srcs) -> dict:
+def get_data_source(api_id: str, repo=data_srcs) -> dict:
     if api_id in repo:
         return repo.get_doc(api_id)
     else:

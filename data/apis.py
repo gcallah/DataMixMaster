@@ -126,7 +126,6 @@ def API_list_to_API_dict(API_list):
     """
     Given a list of APIs, convert it to a dict of APIs,
     with API_ID as the key.
-    This is for backwards compatibility, and should go away.
     """
     API_dict = {}
     for API in API_list:

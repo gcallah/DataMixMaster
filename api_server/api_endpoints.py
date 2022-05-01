@@ -28,13 +28,14 @@ import datasource.stype as styp
 import datasource.primary_key as pk
 import datasource.ds_adder as adder
 import datasource.data_fmts as dfmt
+import datasource.fetch_from_url as ffu
+import datasource.data_repo as repo
+import datasource.data_source_repo as dsrc_repo
 
 import data.apis as apis
 import data.utils.api_summary as apisum
 
 import report.data_set as ds
-import datasource.fetch_from_url as ffu
-import datasource.data_repo as repo
 import api_server.api_common as acmn
 from api_server.client import get_page
 import api_server.run_query as rq
@@ -83,6 +84,7 @@ EMAIL = ua.EMAIL
 LIST = 'list'
 MAP = 'map'
 REFRESH = 'refresh'
+DATA = 'data'
 CREATE = 'create'
 UPLOAD = 'upload'
 FORMS = 'forms'
@@ -612,7 +614,7 @@ class APIs(Resource):
     @api.response(HTTPStatus.NOT_FOUND, 'Not Found')
     def get(self):
         """
-        Responds with information on all active APIs.
+        Responds with a full listing of all active APIs.
         """
         args = acmn.get_args(request)
         return apis.fetch_APIs_as_dict(
@@ -636,6 +638,22 @@ class APISummary(Resource):
 
 
 @api_data.route('/<api_id>')
+class APIInfo(Resource):
+    """
+    Fetch our info about a data source.
+    """
+    def get(self, api_id):
+        """
+        Fetch our info about a data source.
+        """
+        data_src = dsrc_repo.get_data_source(api_id)
+        if data_src:
+            return {"API info": data_src.to_json()}
+        else:
+            raise wz.NotFound(f'No data source with {api_id=}')
+
+
+@api_data.route(f'/{DATA}/<api_id>')
 class APIData(Resource):
     """
     Fetch data from an API with no processing.
@@ -649,7 +667,7 @@ class APIData(Resource):
         """
         args = acmn.get_args(request)
         fmt = args.get(FMT, dfmt.JSON)
-        return {"API": ffu.get_api_data(api_id, fmt)}
+        return {"API data": ffu.get_api_data(api_id, fmt)}
 
 
 SEARCH_FOR = 'search_for'

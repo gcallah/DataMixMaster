@@ -31,10 +31,10 @@ def test_ds_clear():
     assert len(TEST_DS_REPO) == 0
 
 
-def test_get_data_source_by_id():
+def test_get_data_source():
     TEST_DS_REPO.insert(TEST_DSRC)
     ds_id = TEST_DSRC.get_id()
-    data_src = dsrc_repo.get_data_source_by_id(ds_id, repo=TEST_DS_REPO)
+    data_src = dsrc_repo.get_data_source(ds_id, repo=TEST_DS_REPO)
     # assert ds_id == data_src.get_id()
     TEST_DS_REPO.clear()
 
