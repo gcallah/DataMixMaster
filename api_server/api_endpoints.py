@@ -617,10 +617,11 @@ class APIs(Resource):
         Responds with a full listing of all active APIs.
         """
         args = acmn.get_args(request)
-        return apis.fetch_APIs_as_dict(
-            cat_code=args.get(CAT),
-            subset_nm=args.get(SUBSET)
-        )
+        return dsrc_repo.get_data_sources(cat_code=args.get(CAT))
+        # return apis.fetch_APIs_as_dict(
+        #     cat_code=args.get(CAT),
+        #     subset_nm=args.get(SUBSET)
+        # )
 
 
 @api_data.route(f'/{LIST}')

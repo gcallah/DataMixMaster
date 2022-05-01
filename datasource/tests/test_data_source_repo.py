@@ -8,14 +8,14 @@ BAD_ID = 'We should never get this as an ID!'
 
 TEST_DS_REPO = dsrc_repo.DataSources()
 # These get random huge IDs so they should be different!
-TEST_DSRC = dsrc.get_test_data_source()
-TEST_DSRC2 = dsrc.get_test_data_source()
+TEST_DSRC = dsrc.GOOD_DSRC_JSON
+TEST_DSRC2 = dsrc.GOOD_DSRC_JSON
 
 
 def test_good_ds_insert():
     TEST_DS_REPO.insert(TEST_DSRC)
     TEST_DS_REPO.insert(TEST_DSRC2)
-    assert TEST_DSRC.get_id() in TEST_DS_REPO
+    assert TEST_DSRC[dsrc.API_ID] in TEST_DS_REPO
     TEST_DS_REPO.clear()
 
 
@@ -33,7 +33,7 @@ def test_ds_clear():
 
 def test_get_data_source():
     TEST_DS_REPO.insert(TEST_DSRC)
-    ds_id = TEST_DSRC.get_id()
+    ds_id = TEST_DSRC[dsrc.API_ID]
     data_src = dsrc_repo.get_data_source(ds_id, repo=TEST_DS_REPO)
     # assert ds_id == data_src.get_id()
     TEST_DS_REPO.clear()
@@ -41,7 +41,7 @@ def test_get_data_source():
 
 def test_ds_contains():
     TEST_DS_REPO.insert(TEST_DSRC)
-    assert TEST_DSRC.get_id() in TEST_DS_REPO
+    assert TEST_DSRC[dsrc.API_ID] in TEST_DS_REPO
     TEST_DS_REPO.clear()
 
 
@@ -53,7 +53,7 @@ def test_ds_good_get():
     TEST_DS_REPO.insert(TEST_DSRC)
     # The data source ought to come back out as it went in...
     # unless we were to do something like populate it.
-    assert TEST_DS_REPO.get_doc(TEST_DSRC.get_id()) == TEST_DSRC
+    assert TEST_DS_REPO.get_doc(TEST_DSRC[dsrc.API_ID]).to_json() == TEST_DSRC
     TEST_DS_REPO.clear()
 
 
@@ -63,5 +63,5 @@ def test_ds_bad_get():
 
 def test_ds_remove():
     TEST_DS_REPO.insert(TEST_DSRC)
-    TEST_DS_REPO.remove(TEST_DSRC.get_id())
-    assert TEST_DSRC.get_id() not in TEST_DS_REPO
+    TEST_DS_REPO.remove(TEST_DSRC[dsrc.API_ID])
+    assert TEST_DSRC[dsrc.API_ID] not in TEST_DS_REPO

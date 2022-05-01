@@ -329,7 +329,8 @@ class DataSource():
         pass
 
 
-GOOD_DSRC_JSON = {NAME: 'hello world',
+GOOD_DSRC_JSON = {API_ID: '111111',
+                  NAME: 'hello world',
                   CAT_CODE: A_KNOWN_CAT_CODE,
                   STYPE: DAILY,
                   COLS: GOOD_COL_DICT}

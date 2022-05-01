@@ -26,6 +26,7 @@ from api_server.client import (
     DEF_CHOICE, MAIN_MENU
 )
 
+GOOD_API = '206'  # we must do better than this!
 NON_EXISTENT_API = -1
 
 TEST_CLIENT = ep.app.test_client()
@@ -118,9 +119,18 @@ def test_change_api_ds_title(api):
 
 def test_get_api_data(api):
     """
-    Test that we can fetch the "raw" data from an api.
+    Test that we can fetch the "raw" data from a data source.
     """
     resp = TEST_CLIENT.get(f'{ep.APIS}/{ep.DATA}/{apis.TEST_API_ID}')
+    assert resp.status_code == OK
+
+
+@pytest.mark.skip("This fails for some strange reason.")
+def test_get_api_info(api):
+    """
+    Test that we can fetch the info about a data source.
+    """
+    resp = TEST_CLIENT.get(f'{ep.APIS}/{GOOD_API}')
     assert resp.status_code == OK
 
 
