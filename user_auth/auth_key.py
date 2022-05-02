@@ -38,19 +38,6 @@ def _add_key_to_user(user, key, is_mongo=False):
         user.save()
 
 
-def increment_key_use_counter(key):
-    user = User.get(key=key)
-    user.num_logins += 1
-    mongo_user = mdb_usr.fetch_user_by_key(key)
-    if mongo_user:  # TODO: figure out how to integrate with login.py
-        muser_email = mongo_user.get(mdb_usr.EMAIL, '')
-        if muser_email:
-            mdb_usr.incr_login(muser_email)
-    else:
-        log.log_info("*MONGO FAILED to find a user "
-                     "with a key that should exist!")
-
-
 def valid_key(key):
     """
     Raises error if provided auth key is invalid.
@@ -65,7 +52,6 @@ def valid_key(key):
     """
     if _no_user_with_key(key) or _key_expired(key):
         raise Unauthorized("Invalid authorization key.")
-    increment_key_use_counter(key)
 
 
 def _no_user_with_key(key):

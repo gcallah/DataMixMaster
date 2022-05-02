@@ -31,14 +31,6 @@ def test_ds_clear():
     assert len(TEST_DS_REPO) == 0
 
 
-def test_get_data_source():
-    TEST_DS_REPO.insert(TEST_DSRC)
-    ds_id = TEST_DSRC[dsrc.API_ID]
-    data_src = dsrc_repo.get_data_source(ds_id, repo=TEST_DS_REPO)
-    # assert ds_id == data_src.get_id()
-    TEST_DS_REPO.clear()
-
-
 def test_ds_contains():
     TEST_DS_REPO.insert(TEST_DSRC)
     assert TEST_DSRC[dsrc.API_ID] in TEST_DS_REPO
@@ -49,11 +41,18 @@ def test_ds_doesnt_contain():
     assert BAD_ID not in TEST_DS_REPO
 
 
+def test_ds_good_get_json():
+    TEST_DS_REPO.insert(TEST_DSRC)
+    ret = dsrc_repo.get_data_source_json(TEST_DSRC[dsrc.API_ID],
+                                         TEST_DS_REPO)
+    assert isinstance(ret, dict)
+    TEST_DS_REPO.clear()
+
+
 def test_ds_good_get():
     TEST_DS_REPO.insert(TEST_DSRC)
-    # The data source ought to come back out as it went in...
-    # unless we were to do something like populate it.
-    assert TEST_DS_REPO.get_doc(TEST_DSRC[dsrc.API_ID]).to_json() == TEST_DSRC
+    ret = TEST_DS_REPO.get_doc(TEST_DSRC[dsrc.API_ID])
+    assert isinstance(ret, dsrc.DataSource)
     TEST_DS_REPO.clear()
 
 
