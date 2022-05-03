@@ -1,17 +1,18 @@
 """
-This is our abstract class that describes the base interface
+This is our base class that describes the interface
 for all data sources.
 """
 
 import random
 import string
-from abc import ABC, abstractmethod
 import json
 
 import common.to_json as tjs
 import data.apis as apis
 import data.auth as auth
 import data.cats as cats
+import datasource.data_fmts as dfmts
+import datasource.data_repo as repo
 import datasource.domain as dom
 import datasource.dtype as dtyp
 import datasource.stype as styp
@@ -25,38 +26,59 @@ A_KNOWN_CAT_CODE = cats.A_KNOWN_CAT_CODE
 DAILY = styp.DAILY
 DOM_DEFAULT = dom.DEFAULT
 
-# form fields (for adding APIs through a user interface):
+# fields (since we are using a dictionary for most of them):
+API_ID = 'API_ID'
 NAME = 'name'
 CAT_CODE = 'cat_code'
+DTYPE = dtyp.DTYPE
 STYPE = styp.STYPE
 CITE = 'cite'
 DESCR = 'descr'
 DOMAIN = 'domain'
 AUTH_KEY = 'auth_key'
 CREATOR = 'creator'
+ACTIVE = 'active'
+FORMAT = 'format'
+COLS = 'cols'
+KEY_TYPE = 'key_type'
+API_KEY_FLD = 'api_key'
+URL = 'url'
+PARAMS = 'params'
+APISUBSET = 'APIsubset'
+
+COL_HDR_PATH = 'col_hdr_path'
+COL_HDR_KIND = 'col_hdr_kind'
+DATA_PATH = 'data_path'
+DATA_KIND = 'data_kind'
 
 HDR_LINE_NO = 'header_line_no'
 
 # col fields:
 DROP = 'drop'
 RENAME = 'rename'
-DOMAIN = 'domain_type'
+DOMAIN_TYPE = 'domain_type'
 
-DICT_VAL = 1
+# in a col description:
+DICT_POS = 1
 
 # data formats
 CSV = 'csv'
 JSON = 'json'
 XML = 'xml'
+DEF_FMT = JSON
 
-VALID_FMTS = [CSV, JSON, XML]
-
-
-def is_valid_fmt(fmt: str):
-    return fmt in VALID_FMTS
+DEF_API_SUBSET = {'KouKou': 1, 'SFA': 1, 'Africa': 0, 'Test': 1}
 
 
-DEF_API_SUBSET = {'KouKou': 1, 'SFA': 1, 'Africa': 1, 'Test': 1}
+def get_and_del_fld(flds, fld_nm, default=None):
+    """
+    This should probably go in `common`!
+    """
+    val = default
+    if fld_nm in flds:
+        val = flds[fld_nm]
+        del flds[fld_nm]
+    return val
 
 
 class SourceCol():
@@ -64,6 +86,19 @@ class SourceCol():
     This class captures relevancies about one
     of the source's columns.
     """
+    @classmethod
+    def from_json(cls, name, flds):
+        """
+        These will come in from Mongo as {name1: {col_dict},
+                                          name2: {col_dict}
+                                          etc.
+        So from_json takes name as a separate param.
+        """
+        return cls(name,
+                   flds.get(DROP, False),
+                   flds.get(RENAME, None),
+                   flds.get(DOMAIN, DOM_DEFAULT))
+
     def __init__(self, name, drop=False, rename=None, domain=DOM_DEFAULT):
         if not isinstance(name, str):
             raise ValueError(f'SourceCol name must be str; is {type(name)=}')
@@ -96,13 +131,21 @@ class SourceColSet():
     """
     A collection of SourceCol.
     """
+    @classmethod
+    def from_json(cls, flds):
+        """
+        Will get a dict like:
+            {'col1': {col vals},
+             'col2': {col vals},
+             etc.
+            }
+        """
+        return cls(flds)
+
     def __init__(self, col_dict):
         self.cols = {}
         for nm in col_dict:
-            self.cols[nm] = SourceCol(nm,
-                                      col_dict[nm].get(DROP, False),
-                                      col_dict[nm].get(RENAME, None),
-                                      col_dict[nm].get(DOMAIN, DOM_DEFAULT))
+            self.cols[nm] = SourceCol.from_json(nm, col_dict[nm])
 
     def to_json(self):
         """
@@ -110,13 +153,35 @@ class SourceColSet():
         """
         json_ret = {}
         for nm in self.cols:
-            json_ret[nm] = self.cols[nm].to_json()[DICT_VAL]
+            json_ret[nm] = self.cols[nm].to_json()[DICT_POS]
         return json_ret
 
+    def __repr__(self):
+        return json.dumps(self.to_json())
 
-class DataSource(ABC):
+
+# some sample data for tests, etc.
+GOOD_COL_NM = 'a good name'
+GOOD_COL_RENM = 'another good one'
+
+GOOD_COL_DICT = {'col1': {RENAME: 'col1A',
+                          DROP: False,
+                          DOMAIN: DOM_DEFAULT},
+                 'col2': {RENAME: None,
+                          DROP: True}}
+
+GOOD_SOURCE_COL = SourceCol(GOOD_COL_NM,
+                            rename=GOOD_COL_RENM,
+                            drop=False,
+                            domain=DOM_DEFAULT)
+
+GOOD_COL_JSON = {DROP: False,
+                 RENAME: GOOD_COL_RENM,
+                 DOMAIN: DOM_DEFAULT}
+
+
+class DataSource():
     """
-    This is an abstract class that attempts to capture:
     To adequately describe a datasource, we need to know:
         - What is the data format of that source?
         - How do we fetch the data from that source?
@@ -145,65 +210,87 @@ class DataSource(ABC):
     Finally, here are somethings we want to DO with a datasource:
         - store its properties in our database
         - write out its properties as JSON
-        - use it to fetch the data is describes
+        - use it to fetch the data it describes
         - populate it with the data we (might) have fetched
         - check if it has been populated
     """
-    def __init__(self, name, cat_code, stype, dtype=TIME_SERIES,  # noqa CFQ002
-                 fmt=JSON, cols={}, **kwargs):
+    @classmethod
+    def from_json(cls, flds):
         """
-        Let's explicitly name (and require if no default) required
-        fields, and use **kwargs for the rest.
-        Any kwargs keys we don't know about will go in the
-        `other_flds` dict: that way, new database fields can still
-        be tracked even if this class does not have a member to store them.
+        Many of these fields have no meaningful default, so we just
+        throw up a key error if they are missing!
+        Callers must catch this!
+        We are going to remove fields from dict once we have "used"
+        them, just for cleanliness.
+        """
+        return cls(flds)
+
+    def _validate_flds(self, flds):
+        """
+        Shorten and simplify init by putting the checking in here.
+        """
+        if not isinstance(flds[NAME], str):
+            raise TypeError('Source name must be a string; '
+                            + 'is {type(flds[NAME])=}')
+        if not repo.cat_exists(flds[CAT_CODE]):
+            raise ValueError(f'Bad {flds[CAT_CODE]=}')
+        if DTYPE in flds:
+            if not dtyp.is_valid_dtype(flds[DTYPE]):
+                raise(ValueError('Bad value for dtype: '
+                                 + f'{flds[DTYPE]=}'))
+        else:
+            self.flds[DTYPE] = TIME_SERIES
+        # the constructor checks stype:
+        self.flds[STYPE] = styp.SType(flds[STYPE])
+        if FORMAT in flds:
+            if not dfmts.is_valid_fmt(flds[FORMAT]):
+                raise ValueError(f'Bad value for format: {flds[FORMAT]=}')
+        else:
+            self.flds[FORMAT] = JSON
+        if DOMAIN in flds:
+            if not dom.is_valid_domain(flds[DOMAIN]):
+                raise ValueError(f'Bad value for domain: {flds[DOMAIN]=}')
+        else:
+            self.flds[DOMAIN] = dom.DEFAULT
+        if DESCR in flds:
+            if not isinstance(flds[DESCR], str):
+                raise TypeError(f'Bad type for descr: {type(flds[DESCR])=}')
+        if CITE in flds:
+            if not isinstance(flds[CITE], str):
+                raise TypeError(f'Bad type for cite: {type(flds[CITE])=}')
+
+    def _fill_defaults(self, flds):
+        if API_ID not in flds:
+            # child classes probably have their own ID method, but...
+            self.flds[API_ID] = self._gen_id()
+        # If new, we assume we are adding an active data source!
+        if ACTIVE not in flds:
+            self.flds[ACTIVE] = True
+        if CREATOR not in flds:
+            self.flds[CREATOR] = type(self).__name__
+        if COLS not in flds:
+            flds[COLS] = {}
+        self.flds[COLS] = SourceColSet(flds[COLS])
+
+    def _gen_id(self, prefix=''):
+        start_str = string.ascii_uppercase + string.digits
+        return prefix.join(random.choice(start_str)
+                           for i in range(RAND_ID_LEN))
+
+    def __init__(self, flds):
+        """
+        We are going to use a `flds` dictionary for the data source
+        data, since it is simpler to go in and out of Mongo that way.
         We'll try to concentrate validity checking in here, to leave
         the child classes uncluttered with it!
+        In general, for mandatory fields, we will not check for the
+        keys existence in flds, but just allow the key error to
+        be raised.
         """
-        # child classes probably have their own ID method, but...
-        self.API_ID = self.gen_id()
-        self.active = True  # We assume we are adding an active data source!
-        if CREATOR in kwargs:
-            self.creator = kwargs[CREATOR]
-        else:
-            self.creator = type(self).__name__
-        if not isinstance(name, str):
-            raise TypeError(f'Source name must be a string; is {type(name)=}')
-        self.name = name
-        if not cats.cat_exists(cat_code):
-            raise ValueError(f'Bad {cat_code=}')
-        self.cat_code = cat_code
-        if not dtyp.is_valid_dtype(dtype):
-            raise(ValueError(f'Bad value for dtype: {dtype=}'))
-        self.dtype = dtype
-        self.stype = styp.SType(stype)
-        if not is_valid_fmt(fmt):
-            raise ValueError(f'Bad value for format: {fmt=}')
-        self.format = fmt
-        self.cols = SourceColSet(cols)
         self.data = None  # Where to put the data.
-        self.descr = ''
-        if DESCR in kwargs:
-            if not isinstance(kwargs[DESCR], str):
-                raise TypeError(f'Bad type for descr: {type(kwargs[DESCR])=}')
-            self.descr = kwargs[DESCR]
-            del kwargs[DESCR]
-        self.cite = ''
-        if CITE in kwargs:
-            if not isinstance(kwargs[CITE], str):
-                raise TypeError(f'Bad type for cite: {type(kwargs[CITE])=}')
-            self.cite = kwargs[CITE]
-            del kwargs[CITE]
-        self.other_flds = {}  # to store any DB flds Python doesn't know about
-        for fld_nm in kwargs:
-            print(f'Adding {fld_nm=} to other_flds')
-            self.other_flds[fld_nm] = kwargs[fld_nm]
-
-    def gen_id(self):
-        start_str = string.ascii_uppercase + string.digits
-        new_id = ''.join(random.choice(start_str) for i in range(RAND_ID_LEN))
-        print(f'{new_id=}')
-        return new_id
+        self.flds = flds.copy()
+        self._fill_defaults(flds)
+        self._validate_flds(flds)
 
     def to_json(self):
         """
@@ -221,7 +308,7 @@ class DataSource(ABC):
         return self.data is not None
 
     def get_id(self):
-        return self.API_ID
+        return self.flds[API_ID]
 
     def get_data(self):
         return self.data
@@ -235,42 +322,22 @@ class DataSource(ABC):
         else:
             return NO_PERMISSION
 
-    @abstractmethod
     def populate(self):
         """
-        Can't populate an abstract data source!
+        TBD!
         """
         pass
 
 
-class TestDataSource(DataSource):
-    """
-    Let's provide tests a way to test this abstract class with a concrete
-    instance.
-    We need to override the abstract method populate() in order
-    to instantiate a test object that can be used to test the abstract
-    class.
-    When further abstract methods are added in the future, we must
-    provide concrete instantiations of them here!
-    """
-    def __init__(self, name, cat_code, stype, cols={}, **kwargs):
-        super().__init__(name, cat_code, stype, cols=cols, **kwargs)
-
-    def to_db(self):
-        """
-        UN-abstracting this method for tests!
-        """
-        pass
-
-    def populate(self):
-        """
-        UN-abstracting this method for tests!
-        """
-        self.data = 'Just something to put here!'
+GOOD_DSRC_JSON = {API_ID: '111111',
+                  NAME: 'hello world',
+                  CAT_CODE: A_KNOWN_CAT_CODE,
+                  STYPE: DAILY,
+                  COLS: GOOD_COL_DICT}
 
 
 def get_test_data_source():
-    return TestDataSource('Testing', A_KNOWN_CAT_CODE, DAILY)
+    return DataSource(GOOD_DSRC_JSON)
 
 
 def main():

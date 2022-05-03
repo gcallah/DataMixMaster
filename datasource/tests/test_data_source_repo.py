@@ -1,0 +1,66 @@
+import pytest
+
+import datasource.data_source_repo as dsrc_repo
+import datasource.data_source as dsrc
+
+
+BAD_ID = 'We should never get this as an ID!'
+
+TEST_DS_REPO = dsrc_repo.DataSources()
+# These get random huge IDs so they should be different!
+TEST_DSRC = dsrc.GOOD_DSRC_JSON
+TEST_DSRC2 = dsrc.GOOD_DSRC_JSON
+
+
+def test_good_ds_insert():
+    TEST_DS_REPO.insert(TEST_DSRC)
+    TEST_DS_REPO.insert(TEST_DSRC2)
+    assert TEST_DSRC[dsrc.API_ID] in TEST_DS_REPO
+    TEST_DS_REPO.clear()
+
+
+def test_bad_ds_insert():
+    with pytest.raises(TypeError):
+        # anything inserted besides a DataSource should fail!
+        TEST_DS_REPO.insert(7)
+
+
+def test_ds_clear():
+    TEST_DS_REPO.insert(TEST_DSRC)
+    TEST_DS_REPO.clear()
+    assert len(TEST_DS_REPO) == 0
+
+
+def test_ds_contains():
+    TEST_DS_REPO.insert(TEST_DSRC)
+    assert TEST_DSRC[dsrc.API_ID] in TEST_DS_REPO
+    TEST_DS_REPO.clear()
+
+
+def test_ds_doesnt_contain():
+    assert BAD_ID not in TEST_DS_REPO
+
+
+def test_ds_good_get_json():
+    TEST_DS_REPO.insert(TEST_DSRC)
+    ret = dsrc_repo.get_data_source_json(TEST_DSRC[dsrc.API_ID],
+                                         TEST_DS_REPO)
+    assert isinstance(ret, dict)
+    TEST_DS_REPO.clear()
+
+
+def test_ds_good_get():
+    TEST_DS_REPO.insert(TEST_DSRC)
+    ret = TEST_DS_REPO.get_doc(TEST_DSRC[dsrc.API_ID])
+    assert isinstance(ret, dsrc.DataSource)
+    TEST_DS_REPO.clear()
+
+
+def test_ds_bad_get():
+    assert TEST_DS_REPO.get_doc(BAD_ID) is None
+
+
+def test_ds_remove():
+    TEST_DS_REPO.insert(TEST_DSRC)
+    TEST_DS_REPO.remove(TEST_DSRC[dsrc.API_ID])
+    assert TEST_DSRC[dsrc.API_ID] not in TEST_DS_REPO

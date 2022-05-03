@@ -25,21 +25,21 @@ SOURCE_MAP = {
 }
 
 FORM_FLDS = 'form fields'
-FROM_DICT = 'from dict'
+FROM_JSON = 'from json'
 
 
 SOURCE_FUNCS = {
     FRED: {
         FORM_FLDS: fsrc.get_form_flds,
-        FROM_DICT: fsrc.from_dict,
+        FROM_JSON: fsrc.FredSource.from_json,
     },
     NCEI: {
         FORM_FLDS: nsrc.get_form_flds,
-        FROM_DICT: nsrc.from_dict,
+        FROM_JSON: nsrc.NceiSource.from_json,
     },
     WBANK: {
         FORM_FLDS: wsrc.get_form_flds,
-        FROM_DICT: wsrc.from_dict,
+        FROM_JSON: wsrc.WBankSource.from_json,
     }
 }
 
@@ -67,7 +67,7 @@ def from_dict(source: str, flds: dict) -> list:
     """
     if source not in get_valid_sources():
         raise KeyError(f'Invalid form: {source}')
-    return SOURCE_FUNCS[source][FROM_DICT](flds)
+    return SOURCE_FUNCS[source][FROM_JSON](flds)
 
 
 def nb_interface():
@@ -78,10 +78,12 @@ def nb_interface():
     print(f'Sources: {get_source_map()}')
     source = input('Please enter the code for your source: ')
     form_flds = ff.form(get_form_flds(source))
+    auth_key = form_flds[dsrc.AUTH_KEY]
+    del form_flds[dsrc.AUTH_KEY]
     new_src = from_dict(source, form_flds)
     print(new_src)
     y_n = input('If the data source looks OK, press "y".')
     ret = 'Not added.'
     if y_n == 'y':
-        ret = new_src.to_db(pass_phrase=form_flds[dsrc.AUTH_KEY])
+        ret = new_src.to_db(pass_phrase=auth_key)
     return ret

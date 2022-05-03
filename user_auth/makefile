@@ -1,4 +1,4 @@
-PKG = user_auth
+export PKG = user_auth
 include ../common.mk
 
 db_revision:

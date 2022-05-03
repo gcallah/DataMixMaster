@@ -1,19 +1,17 @@
 """
 This is our interface to our user data.
 """
-import uuid
-
 import common.log as lg
 
 import data.db_connect as dbc
 from user_auth.password import hash_pw
+import user_auth.utils as utils
+from user_auth.settings import PW_RESET_TOK_TTL
 
 
 SUCCESS = 0
 EMAIL_EXISTS = -1
 EMAIL_DOESNT_EXIST = -2
-PW_INVALID = -3  # TODO: check that this is an okay return
-
 
 db_nm = dbc.get_db_variant('userDB')
 USER_COLLECT = 'users'
@@ -25,26 +23,29 @@ PASSWD = 'passwd'
 ORG = 'organization'
 KEY = 'key'
 NUM_LOGINS = 'num_logins'
-
+ISSUE_TIME = 'issue_time'
+PW_RES_TOK = 'pw_reset_tok'
+PW_RES_TOK_ISS_TIME = 'pw_reset_tok_issue_time'
+PW_RES_SALT = 'pw_reset_salt'
 
 dbc.connectDB()
 
 
-def _gen_key():
-    """
-    Get a new key for a new user.
-    What it is used for is no business of ours!
-    """
-    return str(uuid.uuid4())
-
-
-def fetch_user(user_email):
+def fetch_user(user_email: str):
     """
     Emails must be unique in our db, so we can fetch a unique
     record based on just email.
     """
     return dbc.fetch_one(db_nm, USER_COLLECT,
                          filters={EMAIL: user_email})
+
+
+def fetch_user_by_key(new_key):
+    """
+    Fetch a user by their key (helper for auth_key)
+    """
+    return dbc.fetch_one(db_nm, USER_COLLECT,
+                         filters={KEY: new_key})
 
 
 def create_user(email: str, firstname: str, lastname: str,
@@ -57,7 +58,6 @@ def create_user(email: str, firstname: str, lastname: str,
     if user_exists(email):
         return EMAIL_EXISTS
     else:
-        new_key = _gen_key()
         dbc.insert_doc(db_nm, USER_COLLECT,
                        {EMAIL: email,
                         FIRST_NM: firstname,
@@ -65,8 +65,14 @@ def create_user(email: str, firstname: str, lastname: str,
                         PASSWD: passwd,
                         SALT: salt,
                         ORG: org,
-                        KEY: new_key,
-                        NUM_LOGINS: 0})
+                        KEY: "",
+                        NUM_LOGINS: 0,
+                        ISSUE_TIME: "",
+                        PW_RES_TOK: "",
+                        PW_RES_TOK_ISS_TIME: "",
+                        PW_RES_SALT: ""})
+        # TODO: check if empty string is proper default
+        #       datetime that wont break auth_key
         return SUCCESS
 
 
@@ -75,8 +81,6 @@ def del_user(email: str):
     Deletes a user.
     If the user email doesn't exist,
         return EMAIL_DOESNT_EXIST.
-    If the input password is invalid
-        return PW_INVALID
     Otherwise, return SUCCESS
     """
     if not user_exists(email):
@@ -125,7 +129,8 @@ def are_creds_ok(user_email: str, passwd: str):  # noqa CFQ004
     if not is_passwd_valid(user_email, passwd):
         # checks that salt hashes password
         return False
-    if len(dbc.fetch_all(db_nm, USER_COLLECT, {EMAIL: user_email})) > 1:
+    if len(dbc.select(db_nm, USER_COLLECT, {EMAIL: user_email})) > 1:
+        # Note: select is fetch_all
         # checks that the user's email is unique
         return False
     return True
@@ -138,7 +143,10 @@ def get_user_key(email: str):
     Return None if bad credentials.
     """
     user = fetch_user(email)
-    return user.get(KEY, None)
+    if user:
+        return user.get(KEY, "")
+    else:
+        return ''
 
 
 def incr_login(email: str):
@@ -146,9 +154,20 @@ def incr_login(email: str):
     adds 1 to the user's login counter
     """
     user = fetch_user(email)
-    # TODO: check if this updates db
+    if user and NUM_LOGINS in user:
+        dbc.update_fld(db_nm, USER_COLLECT, {EMAIL: email},
+                       NUM_LOGINS, user.get(NUM_LOGINS, 0) + 1)
+
+
+def update_key(email: str, new_key):
+    """
+    helper for updating a user's given login key
+    """
     dbc.update_fld(db_nm, USER_COLLECT, {EMAIL: email},
-                   NUM_LOGINS, user.get(NUM_LOGINS, None)+1)
+                   KEY, new_key)
+    dbc.update_fld(db_nm, USER_COLLECT, {EMAIL: email},
+                   ISSUE_TIME, utils.now())
+    # TODO: check if utils.now() is proper default
 
 
 def is_passwd_valid(email: str, pw: str) -> True:
@@ -157,6 +176,59 @@ def is_passwd_valid(email: str, pw: str) -> True:
     the password is invalid.
     """
     user = fetch_user(email)
-    if user.get(PASSWD, None) != hash_pw(user.get(SALT, None), pw):
+    if user.get(PASSWD, None) != hash_pw(user.get(SALT, "0"), pw):
+        return False
+    return True
+
+
+def update_pw_reset(email: str, salt, token):
+    """
+    Updates password resets for a given user email
+    """
+    dbc.update_fld(db_nm, USER_COLLECT, {EMAIL: email},
+                   PW_RES_SALT, salt)
+    dbc.update_fld(db_nm, USER_COLLECT, {EMAIL: email},
+                   PW_RES_TOK, hash_pw(salt, token))
+    dbc.update_fld(db_nm, USER_COLLECT, {EMAIL: email},
+                   PW_RES_TOK_ISS_TIME, utils.now())
+    # mirrors user_auth.password.create_pw_reset_token()
+    return token, email
+
+
+def update_pw(email, salt, new_pw):
+    """
+    Updates a user's password (given an email)
+    and then nullifies the reset salt/token/issue_time
+    """
+    dbc.update_fld(db_nm, USER_COLLECT, {EMAIL: email},
+                   SALT, salt)
+    dbc.update_fld(db_nm, USER_COLLECT, {EMAIL: email},
+                   PASSWD, hash_pw(salt, new_pw))
+    # nullify
+    dbc.update_fld(db_nm, USER_COLLECT, {EMAIL: email},
+                   PW_RES_SALT, "")
+    dbc.update_fld(db_nm, USER_COLLECT, {EMAIL: email},
+                   PW_RES_TOK, "")
+    dbc.update_fld(db_nm, USER_COLLECT, {EMAIL: email},
+                   PW_RES_TOK_ISS_TIME, "")
+
+
+def valid_reset_tok(email, token):  # noqa CFQ004
+    """
+    Returns True if all True (else False)
+    - password reset token is not ""
+    - token issue time is not ""
+    - user's password reset token matches param(token)
+    - token elapse time < PW_RESET_TOK_TTL
+    """
+    # Note: check's string to avoid user.id issue with fetches
+    if type(email) != str or not user_exists(email):
+        return False
+    user = fetch_user(email)
+    if not user.get(PW_RES_TOK, "") or not user.get(PW_RES_TOK_ISS_TIME, ""):
+        return False
+    if hash_pw(user.get(SALT, ""), token) != user.get(PW_RES_TOK, ""):
+        return False
+    if (utils.now() - user.get(PW_RES_TOK_ISS_TIME, "")) > PW_RESET_TOK_TTL:
         return False
     return True

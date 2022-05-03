@@ -11,8 +11,8 @@ import datasource.data_source as dsrc
 import datasource.data_repo as repo
 
 
-API_KEY_FLD = 'api_key'
-URL = 'url'
+DESCR_LEN = 255
+
 
 URL_COMMON_FLDS = [
     {
@@ -43,12 +43,15 @@ URL_COMMON_FLDS = [
         ff.FLD_NM: dsrc.DESCR,
         ff.QSTN: 'Do you want to provide more description?',
         ff.OPT: True,
+        # the length is just guidance to the front end:
+        ff.FLD_LEN: DESCR_LEN,
     },
 ]
 
 
 class UrlSource():
     """
+    This is a mixin, not in the DataSource hierarchy.
     url -- duh! NOT an optional parameter for a URLSource.
     """
     def __init__(self, url, api_id=None, **kwargs):

@@ -1,0 +1,111 @@
+
+import data.apis as db_api
+import datasource.data_repo as repo
+
+import datasource.data_source as dsrc
+
+
+class DataSources(repo.Repo):
+    """
+    We will maintain 3 "indices" here: API_ID, cat_code, and subset.
+    That will make querying based on any of these O(1).
+    We will also preserve the JSON verion of each ID, for speedy return.
+    """
+    def __init__(self):
+        super().__init__()
+        self.cats = {}
+        self.subsets = {}
+        self.json = {}
+        self.load_all()
+
+    def insert(self, jdata):
+        """
+        If API_ID not present, KeyError will be raised.
+        """
+        dsrc_id = jdata[dsrc.API_ID]
+        self.json[dsrc_id] = jdata
+        super().insert(dsrc_id, dsrc.DataSource(jdata))
+        if dsrc.CAT_CODE in jdata:
+            self._add_dsrc_to_cat(jdata[dsrc.CAT_CODE],
+                                  dsrc_id)
+        if dsrc.APISUBSET in jdata:
+            for subset in jdata[dsrc.APISUBSET]:
+                if jdata[dsrc.APISUBSET][subset]:
+                    self._add_dsrc_to_subset(subset, dsrc_id)
+
+    def _add_dsrc_to_cat(self, cat_code, dsrc_id):
+        if cat_code not in self.cats:
+            self.cats[cat_code] = []
+        self.cats[cat_code].append(dsrc_id)
+
+    def _add_dsrc_to_subset(self, subset, dsrc_id):
+        if subset not in self.subsets:
+            self.subsets[subset] = []
+        self.subsets[subset].append(dsrc_id)
+
+    def find(self, cat_code=None, subset=None):
+        if cat_code is None and subset is None:
+            return self.json
+        else:
+            ret = self.json.copy()
+            for dsrc_id in self.json:
+                if cat_code is not None:
+                    if cat_code not in self.cats:
+                        raise(ValueError(f'Unknown cat code: {cat_code=}'))
+                    else:
+                        if dsrc_id not in self.cats[cat_code]:
+                            del ret[dsrc_id]
+                if subset is not None:
+                    pass
+            return ret
+
+    def load_all(self):
+        print('In DataSources load all')
+        data_srcs = db_api.fetch_APIs_as_dict()
+        for dsrc_id in data_srcs:
+            self.insert(data_srcs[dsrc_id])
+
+    def to_json(self):
+        return self.json
+
+
+data_srcs = DataSources()
+
+
+def get_data_source(api_id: str, repo=data_srcs) -> dict:
+    """
+    We have a `repo` param so we can have test repos.
+    """
+    if api_id in repo:
+        return repo.get_doc(api_id)
+    else:
+        # TO_DO: this branch must attempt a fetch from the db.
+        # The data source may have been added since the repo was built!
+        return None
+
+
+def get_data_source_json(api_id: str, repo=data_srcs) -> dict:
+    """
+    We have a `repo` param so we can have test repos.
+    """
+    ds = get_data_source(api_id, repo)
+    if not ds:
+        return None
+    else:
+        return ds.to_json()
+
+
+def get_data_sources(cat_code=None, subset=None, repo=data_srcs):
+    """
+    We have a `repo` param so we can have test repos.
+    """
+    return repo.find(cat_code, subset)
+
+
+def main():
+    print("Interactive test of data source repo load.")
+    print(f'{data_srcs=}')
+
+
+if __name__ == '__main__':
+    main()

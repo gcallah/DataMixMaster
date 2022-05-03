@@ -4,7 +4,6 @@ This module provides caching for data sources and categories.
 from abc import ABC, abstractmethod
 
 import data.cats as db_cat
-import datasource.data_source as dsrc
 import datasource.category as cat
 
 A_KNOWN_CAT_CODE = db_cat.A_KNOWN_CAT_CODE
@@ -48,6 +47,10 @@ class Repo(ABC):
     def load_all(self):
         pass
 
+    def refresh(self):
+        self.clear()
+        self.load_all()
+
     def fetch_dict(self):
         return self.docs
 
@@ -60,9 +63,7 @@ class Categories(Repo):
         """
         Since the cats collection is small, we will load all automatically.
         """
-        print('Calling super of cats')
         super().__init__()
-        print('Calling cats load all')
         self.load_all()
 
     def load_all(self):
@@ -91,29 +92,28 @@ class Categories(Repo):
         return cats
 
 
-class DataSources(Repo):
-    def __init__(self):
-        super().__init__()
-
-    def insert(self, data_src):
-        if not isinstance(data_src, dsrc.DataSource):
-            raise TypeError('Invalid type for data source repo: '
-                            + f'{type(data_src)=}')
-        else:
-            super().insert(data_src.get_id(), data_src)
-
-    def load_all(self):
-        """
-        Just something to make this not abstract for the moment!
-        """
-        pass
+cats = Categories()
 
 
-CATS = Categories()
+def cat_exists(cat_code):
+    return cat_code in cats
 
 
 def fetch_cats(fmt=DICT):
     if fmt == DICT:
-        return CATS.fetch_dict()
+        return cats.fetch_dict()
     elif fmt == LIST:
-        return CATS.fetch_list()
+        return cats.fetch_list()
+
+
+def refresh_cats():
+    return cats.refresh()
+
+
+def main():
+    print("Interactive test of data repo load.")
+    print(f'{cats=}')
+
+
+if __name__ == '__main__':
+    main()

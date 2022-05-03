@@ -15,7 +15,7 @@ from requests.models import Response
 from exceptions.exceptions import APIConfigurationError
 from common.log import log_error
 
-from datasource.data_source import HDR_LINE_NO
+import datasource.data_source as dsrc
 
 TEMP_IDX_NM = "temporary index"
 
@@ -27,10 +27,10 @@ HTML = 'html'
 FORMAT = 'format'
 DEF_FORMAT = JSON
 
-COL_HDR_PATH = 'col_hdr_path'
-COL_HDR_KIND = 'col_hdr_kind'
-DATA_PATH = 'data_path'
-DATA_KIND = 'data_kind'
+COL_HDR_PATH = dsrc.COL_HDR_PATH
+COL_HDR_KIND = dsrc.COL_HDR_KIND
+DATA_PATH = dsrc.DATA_PATH
+DATA_KIND = dsrc.DATA_KIND
 
 KEY = 'key'
 VALUE = 'value'
@@ -99,7 +99,7 @@ def _orient(df: pd.DataFrame, api: dict):
 
 
 def _extract_from_csv(resp: Response, api: dict) -> pd.DataFrame:
-    if header_line_no := api.get(HDR_LINE_NO):
+    if header_line_no := api.get(dsrc.HDR_LINE_NO):
         return pd.read_csv(StringIO(resp.text), header=header_line_no)
     return pd.read_csv(StringIO(resp.text))
 

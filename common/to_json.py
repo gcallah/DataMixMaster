@@ -13,16 +13,21 @@ import json
 
 VALID_JSON_TYPES = [int, str, float, list, dict, bool]
 
-OTHER_FLDS = 'other_flds'  # for fields the class may not know about
+OTHER_FLDS = 'flds'  # for fields the class may not know about
 OTHER_FLD_NM = 'foo'
+
+
+def is_native_json(fld):
+    return fld is None or type(fld) in VALID_JSON_TYPES
 
 
 def to_json(some_obj, excludes=[]):
     """
     A standard way to "JSONify" any object in our system.
     It allows for excluded fields, fields that need `to_json()`
-    called on them, and a catch-all "OTHER_FLDS" that need to be
+    called on them, and a catch-all OTHER_FLDS that need to be
     lifted up to the top level.
+    (OTHER_FLDS should be in a dict with that name.)
     """
     flds = some_obj.__dict__
     jret = {}
@@ -31,8 +36,12 @@ def to_json(some_obj, excludes=[]):
             pass
         elif fld_nm == OTHER_FLDS:
             for inner_fld_nm in flds[OTHER_FLDS]:
-                jret[inner_fld_nm] = flds[OTHER_FLDS][inner_fld_nm]
-        elif flds[fld_nm] is None or type(flds[fld_nm]) in VALID_JSON_TYPES:
+                inner_fld = flds[OTHER_FLDS][inner_fld_nm]
+                if is_native_json(inner_fld):
+                    jret[inner_fld_nm] = inner_fld
+                else:
+                    jret[inner_fld_nm] = inner_fld.to_json()
+        elif is_native_json(flds[fld_nm]):
             jret[fld_nm] = flds[fld_nm]
         else:
             jret[fld_nm] = flds[fld_nm].to_json()
@@ -57,7 +66,7 @@ class TestObj():
         self.lstuff = [1, 2, 3, 4, 5]
         self.dstuff = {'a': 1, 'b': 2, 'c': 3}
         self.inner_obj = InnerObj()
-        self.other_flds = {OTHER_FLD_NM: 'bar'}
+        self.flds = {OTHER_FLD_NM: 'bar'}
 
 
 def main():

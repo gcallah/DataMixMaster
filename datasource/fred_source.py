@@ -8,12 +8,13 @@ import common.form_filler as ff
 import datasource.data_source as dsrc
 import datasource.url_source as usrc
 import datasource.json_source as jsrc
-from datasource.data_source import NAME, CAT_CODE, STYPE, CREATOR
-from datasource.data_source import CITE, DESCR, DOMAIN
+from datasource.data_source import NAME, APISUBSET, CREATOR, SourceColSet
+from datasource.data_source import API_ID, CITE, COLS, DOMAIN
+from datasource.data_source import COL_HDR_PATH, COL_HDR_KIND
+from datasource.data_source import DATA_PATH, DATA_KIND, API_KEY_FLD
 
 
 # A bunch o' constants for FRED:
-API_KEY_FLD = usrc.API_KEY_FLD
 FRED = 'FRED'
 FRED_OBSERVATIONS = 'observations'
 FRED_COL_HDR_KIND = 'key'
@@ -26,7 +27,6 @@ SERIES_ID = 'series_id'
 FRED_API_KEY = os.getenv('FAK', None)
 FILE_TYPE_FLD = 'file_type'
 FILE_TYPE = 'json'
-FRED_CITE = '[FRED]'
 
 
 class FredSource(jsrc.JsonSource, usrc.UrlSource):
@@ -34,31 +34,43 @@ class FredSource(jsrc.JsonSource, usrc.UrlSource):
     Used for data sources from FRED.
     We are a JSON source with a URL mixin.
     """
-    def __init__(self, name, cat_code, stype, series_id,  # noqa CFQ002
-                 domain=dsrc.DOM_DEFAULT, **kwargs):
+    def _fred_defaults(self, flds):
         """
-        Let's explicitly name (and require if no default) required
-        fields, and use **kwargs for the rest.
+        No series id will raise key error.
         """
-        super().__init__(name, cat_code, stype, **kwargs)
-        usrc.UrlSource.__init__(self, url=FRED_URL, **kwargs)
-        self.API_ID = series_id
-        self.series_id = series_id
-        # this is a list because some APIs require traversing levels:
-        self.col_hdr_path = [FRED_OBSERVATIONS]
-        self.col_hdr_kind = FRED_COL_HDR_KIND
-        # this is a list because some APIs require traversing levels:
-        self.data_path = [FRED_OBSERVATIONS]
-        self.data_kind = FRED_DATA_KIND
-        self.params = None
-        self.APIsubset = dsrc.DEF_API_SUBSET
-        self.cols = dsrc.SourceColSet({FRED_DATA_COL: {dsrc.RENAME: name,
-                                                       dsrc.DOMAIN: domain},
-                                       RT_START: {dsrc.DROP: True},
-                                       RT_END: {dsrc.DROP: True}})
-        self.params = {SERIES_ID: series_id, API_KEY_FLD: FRED_API_KEY,
-                       FILE_TYPE_FLD: FILE_TYPE}
+        self.flds[API_ID] = flds[SERIES_ID]
+        # COL_HDR_PATH is a list because some APIs require traversing levels:
+        self.flds[COL_HDR_PATH] = [FRED_OBSERVATIONS]
+        self.flds[COL_HDR_KIND] = FRED_COL_HDR_KIND
+        # DATA_PATH is a list because some APIs require traversing levels:
+        self.flds[DATA_PATH] = [FRED_OBSERVATIONS]
+        self.flds[DATA_KIND] = FRED_DATA_KIND
+        self.flds[APISUBSET] = dsrc.DEF_API_SUBSET
 
+    def __init__(self, flds):
+        """
+        """
+        super().__init__(flds)
+        usrc.UrlSource.__init__(self, url=FRED_URL)
+        self._fred_defaults(flds)
+        self.flds[COLS] = SourceColSet({FRED_DATA_COL: {dsrc.RENAME:
+                                                        self.flds[NAME],
+                                                        dsrc.DOMAIN_TYPE:
+                                                        self.flds[DOMAIN]},
+                                        RT_START: {dsrc.DROP: True},
+                                        RT_END: {dsrc.DROP: True}})
+        self.flds[dsrc.PARAMS] = {SERIES_ID: self.flds[SERIES_ID],
+                                  API_KEY_FLD: FRED_API_KEY,
+                                  FILE_TYPE_FLD: FILE_TYPE}
+
+
+FAKE_FRED_ID = 'YEEGADS67'
+GOOD_FRED_JSON = {
+    dsrc.NAME: 'A fine FRED name',
+    dsrc.CAT_CODE: dsrc.A_KNOWN_CAT_CODE,
+    dsrc.STYPE: dsrc.DAILY,
+    SERIES_ID: FAKE_FRED_ID,
+}
 
 FRED_FORM = (usrc.URL_COMMON_FLDS
              +
@@ -83,20 +95,9 @@ def get_form_flds():
     return FRED_FORM
 
 
-def from_dict(flds):
-    return FredSource(flds[NAME],
-                      flds[CAT_CODE],
-                      flds[STYPE],
-                      flds[SERIES_ID],
-                      domain=flds[DOMAIN],
-                      cite=flds[CITE],
-                      descr=flds[DESCR],
-                      creator=flds[CREATOR])
-
-
 def main():
-    # must re-think!
-    return 0
+    new_fsrc = FredSource(GOOD_FRED_JSON)
+    print(new_fsrc)
 
 
 if __name__ == "__main__":

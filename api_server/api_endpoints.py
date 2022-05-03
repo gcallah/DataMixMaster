@@ -26,15 +26,16 @@ from common.log import log_info
 import datasource.domain as dom
 import datasource.stype as styp
 import datasource.primary_key as pk
-import datasource.api_adder as adder
+import datasource.ds_adder as adder
 import datasource.data_fmts as dfmt
+import datasource.fetch_from_url as ffu
+import datasource.data_repo as repo
+import datasource.data_source_repo as dsrc_repo
 
 import data.apis as apis
 import data.utils.api_summary as apisum
 
 import report.data_set as ds
-import datasource.fetch_from_url as ffu
-import datasource.data_repo as repo
 import api_server.api_common as acmn
 from api_server.client import get_page
 import api_server.run_query as rq
@@ -68,24 +69,12 @@ PROJ_DIR = os.getenv('PROJ_DIR', default='')
 REQ_API_FLDS = [ds.NAME, ds.DESCR, ds.DTYPE, ds.STYPE, ds.OUR_HDRS,
                 ds.API_RESP_HDRS, ds.COLS, ds.DATA]
 
-customer_portal_fields = api.model('CustomerPortal', {
-    sb.USER_EMAIL: fields.String,
-})
-
-req_pw_reset_fields = api.model('RequestPasswordReset', {
-    ua.EMAIL: fields.String
-})
-
-reset_pw_fields = api.model('ResetPassword', {
-    ua.USER_ID: fields.Integer,
-    ua.PW_RESET_TOK: fields.String,
-    ua.NEW_PW: fields.String,
-})
-
 # Endpoint constants
 EMAIL = ua.EMAIL
 LIST = 'list'
 MAP = 'map'
+REFRESH = 'refresh'
+DATA = 'data'
 CREATE = 'create'
 UPLOAD = 'upload'
 FORMS = 'forms'
@@ -109,6 +98,8 @@ CREATE_API = f'/{CREATE}'
 API_FORM = f'/{FORMS}'
 FMT = 'fmt'
 FMT_DESCR = '"json", "csv" or "html" (defaults to "json")'
+# prefix in JSON return:
+API_PRE = 'APIs'
 
 # Endpoint categories
 PAYMENT = 'payment'
@@ -259,12 +250,17 @@ class PayProvWebhook(frx.Resource):
         )
 
 
+CUSTOMER_PORTAL_FIELDS = api.model('CustomerPortal', {
+    sb.USER_EMAIL: fields.String,
+})
+
+
 @payment.route(CUSTOMER_PORTAL)
 class CustomerPortal(frx.Resource):
     """
     For handling our customer portal.
     """
-    @api.expect(customer_portal_fields)
+    @api.expect(CUSTOMER_PORTAL_FIELDS)
     def post(self):
         """
         Redirects to our payment provider's customer portal page.
@@ -343,6 +339,11 @@ class Login(Resource):
         return ua.login(request.json)
 
 
+req_pw_reset_fields = api.model('RequestPasswordReset', {
+    ua.EMAIL: fields.String
+})
+
+
 @api.route(PW_RESET_TOK)
 @account.route(PW_RESET_TOK)
 class ReqPwReset(Resource):
@@ -355,6 +356,13 @@ class ReqPwReset(Resource):
         Sends password reset link to user.
         """
         return ua.pw_reset_tok(request.json)
+
+
+reset_pw_fields = api.model('ResetPassword', {
+    ua.USER_ID: fields.Integer,
+    ua.PW_RESET_TOK: fields.String,
+    ua.NEW_PW: fields.String,
+})
 
 
 @api.route(RESET_PW)
@@ -424,7 +432,7 @@ class Dashboard(Resource):
 @api.route(CATS)
 @api_types.route(CATS)
 @api_types.route(f'{CATS}/{MAP}')
-class Cats(Resource):
+class CatMap(Resource):
     """
     This endpoint lists all data source categories.
     """
@@ -436,7 +444,7 @@ class Cats(Resource):
 
 
 @api_types.route(f'{CATS}/{LIST}')
-class Categories(Resource):
+class CatList(Resource):
     """
     This endpoint lists all data source categories.
     """
@@ -445,6 +453,18 @@ class Categories(Resource):
         Returns our data source categories as a list.
         """
         return {"Categories": repo.fetch_cats(fmt=repo.LIST)}
+
+
+@api_types.route(f'{CATS}/{REFRESH}')
+class CatRefresh(Resource):
+    """
+    This endpoint lists all data source categories.
+    """
+    def put(self):
+        """
+        Returns our data source categories as a list.
+        """
+        return repo.refresh_cats()
 
 
 @api_types.route(f'{STYPES}/{LIST}')
@@ -517,6 +537,20 @@ class UploadDataSource(Resource):
         pass
 
 
+# This is a sample: other fields are possible.
+# We do not validate against this model.
+NEW_DS_FLDS = api.model('AddNewDataSource', {
+    "auth_key": fields.String,
+    "name": fields.String,
+    "cat_code": fields.String,
+    "stype": fields.String,
+    "domain_type": fields.String,
+    "descr": fields.String,
+    "creator": fields.String,
+    "cite": fields.String,
+})
+
+
 @add_api.route(f'/{CREATE}/<source>')
 class AddNewDataSource(Resource):
     """
@@ -524,7 +558,7 @@ class AddNewDataSource(Resource):
     """
     @api.response(200, 'Success')
     @api.response(400, 'Validation Error')
-    @api.expect({})
+    @api.expect(NEW_DS_FLDS)
     def put(self, source):
         """
         Add a new data source.
@@ -536,7 +570,8 @@ class AddNewDataSource(Resource):
             raise wz.NotAcceptable(f'Data source initialization error: {err=}')
         ret = src.to_db()
         if ret == adder.NO_PERMISSION:
-            raise wz.Forbidden("You don't have permission to create APIs.")
+            raise wz.Forbidden("You don't have permission to "
+                               + "create this data source.")
         return ret
 
 
@@ -583,13 +618,14 @@ class APIs(Resource):
     @api.response(HTTPStatus.NOT_FOUND, 'Not Found')
     def get(self):
         """
-        Responds with information on all active APIs.
+        Responds with a full listing of all active APIs.
         """
         args = acmn.get_args(request)
-        return apis.fetch_APIs_as_dict(
-            cat_code=args.get(CAT),
-            subset_nm=args.get(SUBSET)
-        )
+        return dsrc_repo.get_data_sources(cat_code=args.get(CAT))
+        # return apis.fetch_APIs_as_dict(
+        #     cat_code=args.get(CAT),
+        #     subset_nm=args.get(SUBSET)
+        # )
 
 
 @api_data.route(f'/{LIST}')
@@ -603,10 +639,26 @@ class APISummary(Resource):
         """
         Responds with summary information on all APIs.
         """
-        return {'APIs': apisum.get_summary()}
+        return {API_PRE: apisum.get_summary()}
 
 
 @api_data.route('/<api_id>')
+class APIInfo(Resource):
+    """
+    Fetch our info about a data source.
+    """
+    def get(self, api_id):
+        """
+        Fetch our info about a data source.
+        """
+        data_src = dsrc_repo.get_data_source(api_id)
+        if data_src:
+            return {"API info": data_src.to_json()}
+        else:
+            raise wz.NotFound(f'No data source with {api_id=}')
+
+
+@api_data.route(f'/{DATA}/<api_id>')
 class APIData(Resource):
     """
     Fetch data from an API with no processing.
@@ -620,7 +672,7 @@ class APIData(Resource):
         """
         args = acmn.get_args(request)
         fmt = args.get(FMT, dfmt.JSON)
-        return {"API": ffu.get_api_data(api_id, fmt)}
+        return {"API data": ffu.get_api_data(api_id, fmt)}
 
 
 SEARCH_FOR = 'search_for'

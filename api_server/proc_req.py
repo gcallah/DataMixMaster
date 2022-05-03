@@ -38,22 +38,9 @@ def print_response(http_code, payload):
     print(f'{RESP_SEP}{http_code}{FLD_SEP}{payload}{RESP_SEP}')
 
 
-def fetch_ds() -> ds.DataSet:
-    props = prms.create_props('props',
-                              contents=prms.dict2params(os.environ))
-    api_ids = prms.get_prop(prms.API_IDS)
-    query_str = _get_query_str(
-        api_id=prms.get_prop(prms.API_ID),
-        api_ids=api_ids.split(',') if api_ids else None,
-        spec_file_nm=prms.get_prop('SPEC_FILE_NM'),
-        spec_str=prms.get_prop(SPEC_STR),
-        client_req=sutl.is_true(prms.get_prop(CLIENT_REQ)),
-        freq=prms.get_prop(FREQ),
-        origin=prms.get_prop(ORIGIN),
-        sort=prms.get_prop(SORT),
-        filtr=prms.get_prop(FILTER)
-    )
-    prog = parse_aql(query_str, **prms.to_dict(props))
+def fetch_ds(query_str: str, params: dict) -> ds.DataSet:
+    print(f'{query_str=}; {params=}')
+    prog = parse_aql(query_str, **params)
     if impl.implemented(prog):
         print("About to exec AQL program.")
         return prog.exec()
@@ -62,7 +49,7 @@ def fetch_ds() -> ds.DataSet:
         raise wz.NotImplemented(DEF_NOT_IMPL_MSG)
 
 
-def _get_query_str(
+def _get_query_str(  # noqa CFQ002
         api_id: str = None,
         api_ids: List[str] = None,
         spec_file_nm: Optional[str] = None,
@@ -73,16 +60,16 @@ def _get_query_str(
         sort: Optional[str] = None,
         filtr: Optional[str] = None
 ) -> str:
+    ret = ''
     if spec_str:
-        return spec_str
+        ret = spec_str
     elif spec_file_nm:
-        return _get_from_file(spec_file_nm)
+        ret = _get_from_file(spec_file_nm)
     elif api_ids:
-        return _make_query_str(api_ids, client_req, freq, origin, sort, filtr)
+        ret = _make_query_str(api_ids, client_req, freq, origin, sort, filtr)
     elif api_id:
-        return _make_query_str(
-            [api_id], client_req, freq, origin, sort, filtr
-        )
+        ret = _make_query_str([api_id], client_req, freq, origin, sort, filtr)
+    return ret
 
 
 def _get_from_file(file_nm):
@@ -131,11 +118,30 @@ def _add_post_join(
         aql_dct.pop(POST_JOIN)
 
 
+def _get_query_params():
+    props = prms.create_props('props',
+                              contents=prms.dict2params(os.environ))
+    api_ids = prms.get_prop(prms.API_IDS)
+    query_str = _get_query_str(
+        api_id=prms.get_prop(prms.API_ID),
+        api_ids=api_ids.split(',') if api_ids else None,
+        spec_file_nm=prms.get_prop('SPEC_FILE_NM'),
+        spec_str=prms.get_prop(SPEC_STR),
+        client_req=sutl.is_true(prms.get_prop(CLIENT_REQ)),
+        freq=prms.get_prop(FREQ),
+        origin=prms.get_prop(ORIGIN),
+        sort=prms.get_prop(SORT),
+        filtr=prms.get_prop(FILTER)
+    )
+    return (query_str, prms.to_dict(props))
+
+
 def main():
-    print('Running sub-process')
+    print('Running AQL interpreter.')
+    (query_str, query_params) = _get_query_params()
     try:
         lg.log_debug("In sub-process; fetching data set.")
-        dset = fetch_ds()
+        dset = fetch_ds(query_str, query_params)
     except aql.FailedAPICallException as ex:
         http_code = FAILED_API_CALL_EX_CODE
         payload = ex.message

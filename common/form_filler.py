@@ -10,6 +10,8 @@ CHOICES = 'choices'
 DEFAULT = 'default'
 TYPECAST = 'typecast'
 INT = 'int'
+# for strings, we might want non-default input box sizes:
+FLD_LEN = 'fld_len'
 
 
 def form(fld_descrips):

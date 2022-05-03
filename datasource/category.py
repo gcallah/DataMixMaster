@@ -2,6 +2,7 @@
 """
 A very simple class to describe our categories.
 """
+import common.to_json as tjs
 from data.cats import CAT_CODE, CAT_NM
 
 
@@ -11,18 +12,19 @@ class Category():
         We prepend our fields here with `cat_` since I think we will want to
         map them to the DB automatically.
         """
-        self.cat_code = code
-        self.cat_name = name
+        self.flds = {}
+        self.flds[CAT_CODE] = code
+        self.flds[CAT_NM] = name
 
     def get_id(self):
-        return self.cat_code
+        return self.flds[CAT_CODE]
 
     def get_descr(self):
-        return self.cat_name
+        return self.flds[CAT_NM]
 
     def to_json(self):
-        return (self.cat_code, self.cat_name)
+        return tjs.to_json(self)
 
     def __getitem__(self, key):
         # to help return list of dict cats:
-        return self.__dict__[key]
+        return self.flds[key]

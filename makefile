@@ -2,7 +2,7 @@
 include common.mk
 
 DASH_OUT_DIR ?= $(DASH_DIR)/$(WHICH_DASH)
-REACT_STATIC_DIR ?= $(API_SERVER_DIR)/static/react
+REACT_STATIC_DIR ?= $(DASH_OUT_DIR)/static/react
 # "nightly" should be removed from target name:
 nightly_sfa_build: sfa_data
 
@@ -65,6 +65,12 @@ docs: $(PYTHONFILES)
 staging: all_tests
 	-git commit -a
 	git push origin staging
+
+db_bkup:
+	cd $(DATA_DIR); ./bkup.sh
+
+db_local_restore:
+	cd $(DATA_DIR); ./restore.sh
 
 create_heroku: FORCE
 	heroku login
