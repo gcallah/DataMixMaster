@@ -51,7 +51,7 @@ def handle_fetch_req(request: Request):
     """
     args = acmn.get_args(request)
     sort_order = args.get(SORT, ASC)
-    env = _get_subproc_env(
+    env = _create_subproc_env(
         args.get(API_ID),
         args.get(API_IDS),
         args.get(SPEC_FILE_NM),
@@ -62,10 +62,12 @@ def handle_fetch_req(request: Request):
         args.get(FILTER)
     )
     env[CLIENT_REQ] = 'True'
-    dset = subproc_fetch(env)
+    dset = fetch(env)
+    print(f'{dset=}')
     title = args.get(TITLE)
     if title is not None:
         dset.set_title(args.get(TITLE))
+    print("Calling prep for delivery")
     dset.prep_for_delivery(order=sort_order)
     return _fmt_ds_resp(dset,
                         fmt=_get_resp_format(args),
@@ -77,11 +79,9 @@ def _get_resp_format(args):
     return fmt
 
 
-def subproc_fetch(env) -> DataSet:
-    """
-    Fetches the requested data in a subprocess. Returns content as a string.
-    """
+def subproc_fetch(env):
     result = _run_subproc(env)
+    print(f'result in subproc_fetch {result=}')
     if result.stderr:
         lg.log_debug(f'Ran subprocess with result:\n{result.stderr}')
     try:
@@ -101,6 +101,17 @@ def subproc_fetch(env) -> DataSet:
     if http_code != OK:
         lg.log_error(content)
         raise SubprocessError(http_code, content)
+    return content
+
+
+def fetch(env, subproc=True) -> DataSet:
+    """
+    Fetches the requested data. Returns content as a string.
+    """
+    content = None
+    if subproc:
+        content = subproc_fetch(env)
+        print(f'{content=}')
     return DataSet.from_json(content)
 
 
@@ -113,14 +124,14 @@ def _run_subproc(env: dict) -> subprocess.CompletedProcess:
                           text=True)
 
 
-def _get_subproc_env(api_id=None,
-                     api_ids=None,
-                     spec_file_nm=None,
-                     spec_str=None,
-                     freq=None,
-                     origin=None,
-                     sort=None,
-                     filter=None):
+def _create_subproc_env(api_id=None,  # noqa CFQ002
+                        api_ids=None,
+                        spec_file_nm=None,
+                        spec_str=None,
+                        freq=None,
+                        origin=None,
+                        sort=None,
+                        filter=None):
     """
     Returns dict with env for subprocess to run on.
     """
