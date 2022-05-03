@@ -17,10 +17,10 @@ SFA_SS = 'SFA'
 CSV_FLDS = {
     apis.API_ID: lambda api: api[apis.API_ID],
     apis.API_NM: lambda api: api[apis.API_NM],
-    apis.CAT_CODE: lambda api: api[apis.CAT_CODE],
-    KOUKOU_SS: lambda api: str(api[KOUKOU_SS]),
-    AFRICA_SS: lambda api: str(api[AFRICA_SS]),
-    SFA_SS: lambda api: str(api[SFA_SS]),
+    apis.CAT_CODE: lambda api: api.get(apis.CAT_CODE, ''),
+    KOUKOU_SS: lambda api: str(api.get(KOUKOU_SS, 0)),
+    AFRICA_SS: lambda api: str(api.get(AFRICA_SS, 0)),
+    SFA_SS: lambda api: str(api.get(SFA_SS, 0)),
 }
 
 
@@ -53,11 +53,11 @@ def produce_csv(api_list: list):
 API_FLDS = {
     apis.API_ID: lambda api: api[apis.API_ID],
     apis.API_NM: lambda api: api[apis.API_NM],
-    apis.CAT_CODE: lambda api: api[apis.CAT_CODE],
-    apis.STYPE: lambda api: api[apis.STYPE],
-    KOUKOU_SS: lambda api: api[apis.SUBSET][KOUKOU_SS],
-    AFRICA_SS: lambda api: api[apis.SUBSET][AFRICA_SS],
-    SFA_SS: lambda api: api[apis.SUBSET][SFA_SS],
+    apis.CAT_CODE: lambda api: api.get(apis.CAT_CODE, ''),
+    apis.STYPE: lambda api: api.get(apis.STYPE, ''),
+    KOUKOU_SS: lambda api: api[apis.SUBSET].get(KOUKOU_SS, ''),
+    AFRICA_SS: lambda api: api[apis.SUBSET].get(AFRICA_SS, ''),
+    SFA_SS: lambda api: api[apis.SUBSET].get(SFA_SS, ''),
 }
 
 

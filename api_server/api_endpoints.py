@@ -69,16 +69,6 @@ PROJ_DIR = os.getenv('PROJ_DIR', default='')
 REQ_API_FLDS = [ds.NAME, ds.DESCR, ds.DTYPE, ds.STYPE, ds.OUR_HDRS,
                 ds.API_RESP_HDRS, ds.COLS, ds.DATA]
 
-req_pw_reset_fields = api.model('RequestPasswordReset', {
-    ua.EMAIL: fields.String
-})
-
-reset_pw_fields = api.model('ResetPassword', {
-    ua.USER_ID: fields.Integer,
-    ua.PW_RESET_TOK: fields.String,
-    ua.NEW_PW: fields.String,
-})
-
 # Endpoint constants
 EMAIL = ua.EMAIL
 LIST = 'list'
@@ -108,6 +98,8 @@ CREATE_API = f'/{CREATE}'
 API_FORM = f'/{FORMS}'
 FMT = 'fmt'
 FMT_DESCR = '"json", "csv" or "html" (defaults to "json")'
+# prefix in JSON return:
+API_PRE = 'APIs'
 
 # Endpoint categories
 PAYMENT = 'payment'
@@ -347,6 +339,11 @@ class Login(Resource):
         return ua.login(request.json)
 
 
+req_pw_reset_fields = api.model('RequestPasswordReset', {
+    ua.EMAIL: fields.String
+})
+
+
 @api.route(PW_RESET_TOK)
 @account.route(PW_RESET_TOK)
 class ReqPwReset(Resource):
@@ -359,6 +356,13 @@ class ReqPwReset(Resource):
         Sends password reset link to user.
         """
         return ua.pw_reset_tok(request.json)
+
+
+reset_pw_fields = api.model('ResetPassword', {
+    ua.USER_ID: fields.Integer,
+    ua.PW_RESET_TOK: fields.String,
+    ua.NEW_PW: fields.String,
+})
 
 
 @api.route(RESET_PW)
@@ -635,7 +639,7 @@ class APISummary(Resource):
         """
         Responds with summary information on all APIs.
         """
-        return {'APIs': apisum.get_summary()}
+        return {API_PRE: apisum.get_summary()}
 
 
 @api_data.route('/<api_id>')
