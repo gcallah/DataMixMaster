@@ -105,9 +105,9 @@ def fetch(args, as_subprocess=True) -> DataSet:
     content = None
     if as_subprocess:
         content = subproc_fetch(args)
+        return DataSet.from_json(content)
     else:
-        content = pr.fetch_ds(args)
-    return DataSet.from_json(content)
+        return pr.fetch_ds(args)
 
 
 def _run_subproc(env: dict) -> subprocess.CompletedProcess:

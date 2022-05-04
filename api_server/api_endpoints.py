@@ -719,7 +719,7 @@ class FetchData(Resource):
         """
         Fetch and format the data for one or more API keys.
         """
-        return rq.handle_fetch_req(request)
+        return rq.handle_fetch_req(request, as_subprocess=False)
 
 
 @api.route('/<path:path>')
