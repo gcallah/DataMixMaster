@@ -8,8 +8,6 @@ from pathlib import Path
 from flask import Response, make_response, Request
 
 import common.log as lg
-from aql.parse import FREQ
-from common.params import API_IDS, API_ID
 import report.rpt as rpt
 from report.data_set import DataSet, ASC
 from exceptions.exceptions import (
@@ -45,22 +43,13 @@ NO_FILTER = 'no_filter'
 CLIENT_REQ = 'client_req'
 
 
-def handle_fetch_req(request: Request):
+def handle_fetch_req(request: Request, as_subprocess=True):
     """
     Handle requests to fetch data.
     """
     args = acmn.get_args(request)
     sort_order = args.get(SORT, ASC)
-    env = _create_subproc_env(
-        args.get(API_ID),
-        args.get(API_IDS),
-        args.get(SPEC_FILE_NM),
-        args.get(SPEC_STR),
-        args.get(FREQ),
-        args.get(ORIGIN),
-        sort_order,
-        args.get(FILTER)
-    )
+    env = _create_subproc_env(args)
     env[CLIENT_REQ] = 'True'
     dset = fetch(env)
     print(f'{dset=}')
@@ -104,12 +93,12 @@ def subproc_fetch(env):
     return content
 
 
-def fetch(env, subproc=True) -> DataSet:
+def fetch(env, as_subprocess=True) -> DataSet:
     """
     Fetches the requested data. Returns content as a string.
     """
     content = None
-    if subproc:
+    if as_subprocess:
         content = subproc_fetch(env)
         print(f'{content=}')
     return DataSet.from_json(content)
@@ -124,34 +113,12 @@ def _run_subproc(env: dict) -> subprocess.CompletedProcess:
                           text=True)
 
 
-def _create_subproc_env(api_id=None,  # noqa CFQ002
-                        api_ids=None,
-                        spec_file_nm=None,
-                        spec_str=None,
-                        freq=None,
-                        origin=None,
-                        sort=None,
-                        filter=None):
+def _create_subproc_env(args):
     """
     Returns dict with env for subprocess to run on.
     """
     env = os.environ.copy()
-    if api_id is not None:
-        env[API_ID] = str(api_id)
-    if api_ids is not None:
-        env[API_IDS] = str(api_ids)
-    if spec_file_nm is not None:
-        env['SPEC_FILE_NM'] = str(spec_file_nm)
-    if spec_str is not None:
-        env['SPEC_STR'] = spec_str
-    if freq is not None:
-        env[FREQ] = freq
-    if origin is not None:
-        env[ORIGIN] = origin
-    if sort is not None:
-        env[SORT] = sort
-    if filter is not None:
-        env[FILTER] = filter
+    env.update(args)
     return env
 
 
