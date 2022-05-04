@@ -1,4 +1,9 @@
 # Copyright 2020 API MixMaster LLC. All rights reserved.
+"""
+This module alternatively uses a subprocess to fetch the
+result of a query, or runs the query in the server process
+itself.
+"""
 
 import os
 import subprocess
@@ -8,8 +13,6 @@ from pathlib import Path
 from flask import Response, make_response, Request
 
 import common.log as lg
-from aql.parse import FREQ
-from common.params import API_IDS, API_ID
 import report.rpt as rpt
 from report.data_set import DataSet, ASC
 from exceptions.exceptions import (
@@ -18,54 +21,47 @@ from exceptions.exceptions import (
 from common.str_utils import is_true
 import api_server.api_common as acmn
 
+import api_server.proc_req as pr
+
 PROC_REQ_DIR = os.getenv('PROC_REQ_DIR',
                          default=Path(__file__).parent.absolute())
 
 # python executable
 PY_EXEC = os.getenv('PY_EXEC', default='python')
 
-# subprocess response from the rest of stdout
-RESP_SEP = '|?|'
-# and where will it be in the output?
+# where will subprocess response be in the output?
 RESP_FLD = 1
-# separates parts of subprocess response
-FLD_SEP = '|||'
 
 FMT = 'fmt'
 PAGE = 'page'
 TITLE = 'title'
-SPEC_FILE_NM = 'spec_file_nm'
-ORIGIN = 'origin'
 SORT = 'sort'
 FILTER = 'filter'
-SPEC_STR = 'spec_str'
-STRIP_NAN = 'strip_nan'
 NO_FILTER = 'no_filter'
+STRIP_NAN = 'strip_nan'
+ORIGIN = 'origin'
+CLIENT_REQ = pr.CLIENT_REQ
+RESP_SEP = pr.RESP_SEP
+FLD_SEP = pr.FLD_SEP
 
-CLIENT_REQ = 'client_req'
 
-
-def handle_fetch_req(request: Request):
+def handle_fetch_req(request: Request, as_subprocess=True):
     """
     Handle requests to fetch data.
     """
     args = acmn.get_args(request)
     sort_order = args.get(SORT, ASC)
-    env = _get_subproc_env(
-        args.get(API_ID),
-        args.get(API_IDS),
-        args.get(SPEC_FILE_NM),
-        args.get(SPEC_STR),
-        args.get(FREQ),
-        args.get(ORIGIN),
-        sort_order,
-        args.get(FILTER)
-    )
-    env[CLIENT_REQ] = 'True'
-    dset = subproc_fetch(env)
+    if as_subprocess:
+        env = _create_subproc_env(args)
+        env[CLIENT_REQ] = 'True'
+        dset = fetch(env, as_subprocess)
+    else:
+        dset = fetch(args, as_subprocess)
+    # print(f'{dset=}')
     title = args.get(TITLE)
     if title is not None:
         dset.set_title(args.get(TITLE))
+    print("Calling prep for delivery")
     dset.prep_for_delivery(order=sort_order)
     return _fmt_ds_resp(dset,
                         fmt=_get_resp_format(args),
@@ -77,11 +73,9 @@ def _get_resp_format(args):
     return fmt
 
 
-def subproc_fetch(env) -> DataSet:
-    """
-    Fetches the requested data in a subprocess. Returns content as a string.
-    """
+def subproc_fetch(env):
     result = _run_subproc(env)
+    print(f'result in subproc_fetch {result=}')
     if result.stderr:
         lg.log_debug(f'Ran subprocess with result:\n{result.stderr}')
     try:
@@ -101,7 +95,19 @@ def subproc_fetch(env) -> DataSet:
     if http_code != OK:
         lg.log_error(content)
         raise SubprocessError(http_code, content)
-    return DataSet.from_json(content)
+    return content
+
+
+def fetch(args, as_subprocess=True) -> DataSet:
+    """
+    Fetches the requested data. Returns content as a string.
+    """
+    content = None
+    if as_subprocess:
+        content = subproc_fetch(args)
+        return DataSet.from_json(content)
+    else:
+        return pr.fetch_ds(args)
 
 
 def _run_subproc(env: dict) -> subprocess.CompletedProcess:
@@ -113,34 +119,12 @@ def _run_subproc(env: dict) -> subprocess.CompletedProcess:
                           text=True)
 
 
-def _get_subproc_env(api_id=None,
-                     api_ids=None,
-                     spec_file_nm=None,
-                     spec_str=None,
-                     freq=None,
-                     origin=None,
-                     sort=None,
-                     filter=None):
+def _create_subproc_env(args):
     """
     Returns dict with env for subprocess to run on.
     """
     env = os.environ.copy()
-    if api_id is not None:
-        env[API_ID] = str(api_id)
-    if api_ids is not None:
-        env[API_IDS] = str(api_ids)
-    if spec_file_nm is not None:
-        env['SPEC_FILE_NM'] = str(spec_file_nm)
-    if spec_str is not None:
-        env['SPEC_STR'] = spec_str
-    if freq is not None:
-        env[FREQ] = freq
-    if origin is not None:
-        env[ORIGIN] = origin
-    if sort is not None:
-        env[SORT] = sort
-    if filter is not None:
-        env[FILTER] = filter
+    env.update(args)
     return env
 
 
@@ -153,7 +137,7 @@ def _fmt_ds_resp(ds: DataSet, fmt: str, page: bool, sort=True) -> Response:
     try:
         return RESP_META[fmt](resp, ds)
     except KeyError:
-        raise ValueError(f"Unknown DataSet format: {fmt}")
+        raise KeyError(f"Unknown DataSet format: {fmt}")
 
 
 def json_resp(resp, ds) -> Response:

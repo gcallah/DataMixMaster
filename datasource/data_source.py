@@ -310,6 +310,9 @@ class DataSource():
     def get_id(self):
         return self.flds[API_ID]
 
+    def get_stype(self):
+        return str(self.flds[STYPE])
+
     def get_data(self):
         return self.data
 

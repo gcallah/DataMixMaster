@@ -4,8 +4,7 @@
 This file contains the tests for our app's endpoints.
 """
 import http.client as http_client
-from http.client import OK, NOT_FOUND, FORBIDDEN
-import sys
+from http.client import OK, NOT_FOUND
 import html5lib
 import csv
 import random
@@ -13,17 +12,16 @@ from io import StringIO
 
 import pytest
 
-import data.cats as cats
 import data.apis as apis
 import datasource.stype as styp
+import datasource.data_source_repo as dsrc_repo
 import report.data_set as ds
 from user_auth.models import Base
 from user_auth.db import engine
 from common.params import API_IDS
 import api_server.api_endpoints as ep
 from api_server.client import (
-    TYPE, MENU, TITLE, DEF, CHOICES, URL, METHOD, TEXT,
-    DEF_CHOICE, MAIN_MENU
+    TYPE, MENU
 )
 
 GOOD_API = '206'  # we must do better than this!
@@ -78,10 +76,46 @@ def test_keytypes_map():
     assert isinstance(resp_json[ep.KEYTYPE_MAP], dict)
 
 
+STYPE_MAP = f'{ep.STYPES_W_NS}/{ep.MAP}'
+# we need a good test db with known values in it, but for 
+# now, we can use these:
+YEARLY_DS = '206'
+MONTHLY_DS = '138'
+QUARTERLY_DS = 'GFDEGDQ188S'
+
+
 def test_stypes_map():
-    resp_json = TEST_CLIENT.get(f'{ep.STYPES_W_NS}/{ep.MAP}').get_json()
+    resp_json = TEST_CLIENT.get(f'{STYPE_MAP}').get_json()
+    print(f'{resp_json=}')
     for st in resp_json[ep.STYPE_MAP]:
         assert styp.is_valid_stype(st)
+
+
+def test_stypes_map_w_1_stype():
+    """
+    If we have one ID, only that data set's stype should be included.
+    """
+    resp_json = TEST_CLIENT.get(f'{STYPE_MAP}?api_ids={YEARLY_DS}').get_json()
+    for stype in resp_json[ep.STYPE_MAP]:
+        print(f'{stype=}')
+        assert stype == dsrc_repo.get_ds_stype(YEARLY_DS)
+
+
+def test_stypes_map_w_many_stypes():
+    """
+    If we have one ID, only that data set's stype should be included.
+    """
+    DS_IDS = [YEARLY_DS, MONTHLY_DS, QUARTERLY_DS]
+    ds_id_str = ''
+    correct_stypes = []
+    for ds_id in DS_IDS:
+        correct_stypes.append(dsrc_repo.get_ds_stype(ds_id))
+        ds_id_str += f'{ds_id},'
+
+    resp_json = TEST_CLIENT.get(f'{STYPE_MAP}?api_ids={ds_id_str}').get_json()
+    for stype in resp_json[ep.STYPE_MAP]:
+        print(f'{stype=}')
+        assert stype in correct_stypes
 
 
 def test_apis_summary_list(api):

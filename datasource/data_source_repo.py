@@ -72,6 +72,12 @@ class DataSources(repo.Repo):
 data_srcs = DataSources()
 
 
+def get_ds_stype(api_id: str, repo=data_srcs) -> dict:
+    if api_id in repo:
+        return repo.get_doc(api_id).get_stype()
+    else:
+        return None
+
 def get_data_source(api_id: str, repo=data_srcs) -> dict:
     """
     We have a `repo` param so we can have test repos.

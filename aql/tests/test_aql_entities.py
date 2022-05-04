@@ -2,8 +2,6 @@
 import copy
 import os
 import pathlib
-import traceback
-import warnings
 from unittest.mock import patch
 
 import numpy as np
@@ -21,9 +19,9 @@ from datasource.parse_resp import HORIZONTAL, VERTICAL
 import aql
 import aql.new_ds_from_old as newds
 import aql.parse as prs
-import aql.obj as obj
+import aql.aql_entities as obj
 
-from aql.obj import AQLSourceID, AQLProg
+from aql.aql_entities import AQLSourceID, AQLProg
 from aql.parse import parse_aql, ID
 
 AQL_DIR = os.getenv("AQL_DIR", default="aql")
@@ -376,7 +374,7 @@ def test_default_column_specs_downsample(from_api_call):
         stype=styp.DAILY,
     )
     from_api_call.return_value = dset
-    yaml_text = f"""
+    yaml_text = """
     before-queries:
       freq: 7D
 
@@ -775,7 +773,7 @@ def test_index_shift(from_api_call):
                       cols=cols,
                       df=df)
     from_api_call.return_value = dset
-    yaml_text = f"""
+    yaml_text = """
     queries:
       - id: 987654321
         index:
@@ -819,7 +817,7 @@ def test_row_filter(from_api_call):
                       cols=cols,
                       df=df)
     from_api_call.return_value = dset
-    yaml_text = f"""
+    yaml_text = """
     queries:
       - id: 987654321
         rows:
@@ -861,7 +859,7 @@ def test_select_columns(from_api_call):
                       cols=cols,
                       df=df)
     from_api_call.return_value = dset
-    yaml_text = f"""
+    yaml_text = """
     queries:
       - id: 987654321
         cols:
@@ -937,10 +935,10 @@ def test_downsample_origin(from_api_call):
         Col(name='val', type_=col.UNKNOWN)
     ]
     dset = ds.DataSet(name='test',
-                 descr='test transform from monthly to yearly',
-                 stype=styp.DAILY,
-                 cols=cols,
-                 df=df)
+                      descr='test transform from monthly to yearly',
+                      stype=styp.DAILY,
+                      cols=cols,
+                      df=df)
     from_api_call.return_value = dset
     origin = '2020-01-02'
     yaml_text = f"""

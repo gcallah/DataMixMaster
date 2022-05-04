@@ -489,11 +489,27 @@ class STypeMap(Resource):
     This endpoint maps valid stypes to their meaning in English.
     We could add a `lang` param to get other languages.
     """
+    @api.doc(params={prms.API_IDS: 'Optional, comma sep. list of API IDs'})
     def get(self):
         """
         Returns a map of stypes to their meaning.
         """
-        return {STYPE_MAP: styp.get_stype_map()}
+        stype_map = styp.get_stype_map().copy()
+        args = acmn.get_args(request)
+        if prms.API_IDS in args:
+            seen_stypes = []
+            for dsrc_id in args[prms.API_IDS].split(','):
+                stype_id = dsrc_repo.get_ds_stype(dsrc_id)
+                print(f'appending {stype_id=}')
+                seen_stypes.append(stype_id)
+            to_del = []
+            for stype_id in stype_map:
+                if stype_id not in seen_stypes:
+                    to_del.append(stype_id)
+            for stype_id in to_del:
+                print(f'deleting {stype_id=}')
+                del stype_map[stype_id]
+        return {STYPE_MAP: stype_map}
 
 
 KEYTYPE_MAP = 'KeyType Map'
@@ -719,7 +735,7 @@ class FetchData(Resource):
         """
         Fetch and format the data for one or more API keys.
         """
-        return rq.handle_fetch_req(request)
+        return rq.handle_fetch_req(request, as_subprocess=False)
 
 
 @api.route('/<path:path>')
