@@ -2,7 +2,6 @@
 This is our interface to our categories data.
 """
 import data.db_connect as dbc
-import common.log as lg
 
 SUCCESS = 0
 CAT_EXISTS = -1
@@ -54,7 +53,6 @@ def fetch_cats_as_dict():
     cat_dict = {}
     for cat in cat_list:
         cat_dict[cat[CAT_CODE]] = cat[CAT_NM]
-    lg.log_debug(cat_dict)
     return cat_dict
 
 
