@@ -23,7 +23,13 @@ from exceptions.exceptions import (
     ExceptionWithCodeAndMsg,
 )
 import report.data_set as ds
-from api_server.run_query import CLIENT_REQ, FLD_SEP, RESP_SEP
+
+# subprocess response from the rest of stdout
+RESP_SEP = '|?|'
+# separates parts of subprocess response
+FLD_SEP = '|||'
+
+CLIENT_REQ = 'client_req'
 
 STRIP_NAN = 'strip_nan'
 AQL_DIR = os.getenv("AQL_DIR", default="../queries")

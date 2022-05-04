@@ -21,18 +21,16 @@ from exceptions.exceptions import (
 from common.str_utils import is_true
 import api_server.api_common as acmn
 
+import api_server.proc_req as pr
+
 PROC_REQ_DIR = os.getenv('PROC_REQ_DIR',
                          default=Path(__file__).parent.absolute())
 
 # python executable
 PY_EXEC = os.getenv('PY_EXEC', default='python')
 
-# subprocess response from the rest of stdout
-RESP_SEP = '|?|'
-# and where will it be in the output?
+# where will subprocess response be in the output?
 RESP_FLD = 1
-# separates parts of subprocess response
-FLD_SEP = '|||'
 
 FMT = 'fmt'
 PAGE = 'page'
@@ -42,7 +40,9 @@ FILTER = 'filter'
 NO_FILTER = 'no_filter'
 STRIP_NAN = 'strip_nan'
 ORIGIN = 'origin'
-CLIENT_REQ = 'client_req'
+CLIENT_REQ = pr.CLIENT_REQ
+RESP_SEP = pr.RESP_SEP
+FLD_SEP = pr.FLD_SEP
 
 
 def handle_fetch_req(request: Request, as_subprocess=True):
@@ -106,7 +106,7 @@ def fetch(args, as_subprocess=True) -> DataSet:
     if as_subprocess:
         content = subproc_fetch(args)
     else:
-        pass
+        content = pr.fetch_ds(args)
     return DataSet.from_json(content)
 
 
