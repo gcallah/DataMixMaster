@@ -116,7 +116,7 @@ def search_APIs(regex: str):
 
 def fetch_API(api_id: str):
     """
-    Fetch one API by id.
+    Fetch the info for one API by id.
     """
     return dbc.fetch_one(db_nm, API_COLLECT,
                          filters={API_ID: api_id})

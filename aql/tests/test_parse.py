@@ -7,7 +7,7 @@ import pytest
 
 import datasource.stype as styp
 
-from aql.obj import AQLDict, AQLObject
+from aql.aql_entities import AQLDict, AQLObject
 from aql.parse import (
     parse_aql, load_yaml, parse_before_queries,
     BEFORE_QUERIES, FREQ, COLS, QUERIES, ID, CONSTS, NAME, TYPE, FUNC

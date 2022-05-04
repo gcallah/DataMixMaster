@@ -3,7 +3,7 @@
 Tests for implemented module of AQL.
 """
 
-from aql.obj import AQLProg
+from aql.aql_entities import AQLProg
 import aql.implemented as impl
 
 
