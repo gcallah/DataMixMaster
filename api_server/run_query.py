@@ -1,4 +1,9 @@
 # Copyright 2020 API MixMaster LLC. All rights reserved.
+"""
+This module alternatively uses a subprocess to fetch the
+result of a query, or runs the query in the server process
+itself.
+"""
 
 import os
 import subprocess
@@ -32,14 +37,11 @@ FLD_SEP = '|||'
 FMT = 'fmt'
 PAGE = 'page'
 TITLE = 'title'
-SPEC_FILE_NM = 'spec_file_nm'
-ORIGIN = 'origin'
 SORT = 'sort'
 FILTER = 'filter'
-SPEC_STR = 'spec_str'
-STRIP_NAN = 'strip_nan'
 NO_FILTER = 'no_filter'
-
+STRIP_NAN = 'strip_nan'
+ORIGIN = 'origin'
 CLIENT_REQ = 'client_req'
 
 
@@ -49,10 +51,13 @@ def handle_fetch_req(request: Request, as_subprocess=True):
     """
     args = acmn.get_args(request)
     sort_order = args.get(SORT, ASC)
-    env = _create_subproc_env(args)
-    env[CLIENT_REQ] = 'True'
-    dset = fetch(env)
-    print(f'{dset=}')
+    if as_subprocess:
+        env = _create_subproc_env(args)
+        env[CLIENT_REQ] = 'True'
+        dset = fetch(env, as_subprocess)
+    else:
+        dset = fetch(args, as_subprocess)
+    # print(f'{dset=}')
     title = args.get(TITLE)
     if title is not None:
         dset.set_title(args.get(TITLE))
@@ -93,14 +98,15 @@ def subproc_fetch(env):
     return content
 
 
-def fetch(env, as_subprocess=True) -> DataSet:
+def fetch(args, as_subprocess=True) -> DataSet:
     """
     Fetches the requested data. Returns content as a string.
     """
     content = None
     if as_subprocess:
-        content = subproc_fetch(env)
-        print(f'{content=}')
+        content = subproc_fetch(args)
+    else:
+        pass
     return DataSet.from_json(content)
 
 
@@ -131,7 +137,7 @@ def _fmt_ds_resp(ds: DataSet, fmt: str, page: bool, sort=True) -> Response:
     try:
         return RESP_META[fmt](resp, ds)
     except KeyError:
-        raise ValueError(f"Unknown DataSet format: {fmt}")
+        raise KeyError(f"Unknown DataSet format: {fmt}")
 
 
 def json_resp(resp, ds) -> Response:

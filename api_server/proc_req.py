@@ -38,7 +38,8 @@ def print_response(http_code, payload):
     print(f'{RESP_SEP}{http_code}{FLD_SEP}{payload}{RESP_SEP}')
 
 
-def fetch_ds(query_str: str, params: dict) -> ds.DataSet:
+def fetch_ds(param_src) -> ds.DataSet:
+    (query_str, params) = _get_query_str_and_params(param_src)
     print(f'{query_str=}; {params=}')
     prog = parse_aql(query_str, **params)
     if impl.implemented(prog):
@@ -118,9 +119,9 @@ def _add_post_join(
         aql_dct.pop(POST_JOIN)
 
 
-def _get_query_params():
+def _get_query_str_and_params(param_dict):
     props = prms.create_props('props',
-                              contents=prms.dict2params(os.environ))
+                              contents=prms.dict2params(param_dict))
     api_ids = prms.get_prop(prms.API_IDS)
     query_str = _get_query_str(
         api_id=prms.get_prop(prms.API_ID),
@@ -138,10 +139,9 @@ def _get_query_params():
 
 def main():
     print('Running AQL interpreter.')
-    (query_str, query_params) = _get_query_params()
     try:
         lg.log_debug("In sub-process; fetching data set.")
-        dset = fetch_ds(query_str, query_params)
+        dset = fetch_ds(os.environ)
     except aql.FailedAPICallException as ex:
         http_code = FAILED_API_CALL_EX_CODE
         payload = ex.message
