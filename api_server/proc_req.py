@@ -7,11 +7,11 @@ import os
 import werkzeug.exceptions as wz
 from http.client import OK
 from pathlib import Path
-from typing import Optional, List
+from typing import Optional
 
 import common.str_utils as sutl
 import common.log as lg
-import common.params as prms
+import common.params as cp
 
 from aql.parse import (
     parse_aql, QUERIES, BEFORE_QUERIES, FREQ, ID, POST_JOIN,
@@ -35,6 +35,7 @@ STRIP_NAN = 'strip_nan'
 AQL_DIR = os.getenv("AQL_DIR", default="../queries")
 DEF_NOT_IMPL_MSG = "This join is not yet implemented."
 SPEC_STR = 'SPEC_STR'
+SPEC_FILE_NM = 'SPEC_FILE_NM'
 NO_FILTER = 'no_filter'
 
 FAILED_API_CALL_EX_CODE = 500
@@ -56,30 +57,30 @@ def fetch_ds(param_src) -> ds.DataSet:
         raise wz.NotImplemented(DEF_NOT_IMPL_MSG)
 
 
-def _get_query_str(  # noqa CFQ002
-        api_id: str = None,
-        api_ids: List[str] = None,
-        spec_file_nm: Optional[str] = None,
-        spec_str: Optional[str] = None,
-        client_req: Optional[bool] = False,
-        freq: Optional[str] = None,
-        origin: Optional[str] = None,
-        sort: Optional[str] = None,
-        filtr: Optional[str] = None
-) -> str:
-    ret = ''
-    if spec_str:
-        ret = spec_str
-    elif spec_file_nm:
-        ret = _get_from_file(spec_file_nm)
-    elif api_ids:
-        ret = _make_query_str(api_ids, client_req, freq, origin, sort, filtr)
-    elif api_id:
-        ret = _make_query_str([api_id], client_req, freq, origin, sort, filtr)
+def _get_query_str(params):
+    ret = params.get(SPEC_STR, '')
+    if not ret:
+        ret = _get_from_file(params.get(SPEC_FILE_NM, ''))
+        if not ret:
+            client_req = sutl.is_true(cp.get_prop(CLIENT_REQ)),
+            api_id = params.get(cp.API_ID)
+            if api_id:
+                api_list = [api_id]
+            else:
+                apis = params.get(cp.API_IDS, '')
+                api_list = apis.split(',')
+            ret = _make_query_str(api_list,
+                                  client_req,
+                                  params.get(FREQ, ''),
+                                  params.get(ORIGIN, ''),
+                                  params.get(SORT, ''),
+                                  params.get(FILTER, ''))
     return ret
 
 
 def _get_from_file(file_nm):
+    if not file_nm:
+        return ''
     file_dir = Path(AQL_DIR)
     file = file_dir / file_nm
     try:
@@ -125,22 +126,11 @@ def _add_post_join(
         aql_dct.pop(POST_JOIN)
 
 
-def _get_query_str_and_params(param_dict):
-    props = prms.create_props('props',
-                              contents=prms.dict2params(param_dict))
-    api_ids = prms.get_prop(prms.API_IDS)
-    query_str = _get_query_str(
-        api_id=prms.get_prop(prms.API_ID),
-        api_ids=api_ids.split(',') if api_ids else None,
-        spec_file_nm=prms.get_prop('SPEC_FILE_NM'),
-        spec_str=prms.get_prop(SPEC_STR),
-        client_req=sutl.is_true(prms.get_prop(CLIENT_REQ)),
-        freq=prms.get_prop(FREQ),
-        origin=prms.get_prop(ORIGIN),
-        sort=prms.get_prop(SORT),
-        filtr=prms.get_prop(FILTER)
-    )
-    return (query_str, prms.to_dict(props))
+def _get_query_str_and_params(params: dict):
+    props = cp.create_props('props',
+                            contents=cp.dict2params(params))
+    query_str = _get_query_str(params)
+    return (query_str, cp.to_dict(props))
 
 
 def main():

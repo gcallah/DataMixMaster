@@ -14,7 +14,7 @@ import datasource.stype as styp
 import report.data_set as ds
 import common.params as prms
 import common.utils as utl
-from api_server.proc_req import _get_query_str, STRIP_NAN
+from api_server.proc_req import _get_query_str, STRIP_NAN, SPEC_FILE_NM
 
 PROC_REQ = f"{utl.get_home_dir()}/{utl.get_proc_req_dir()}/proc_req.py"
 
@@ -36,46 +36,6 @@ def test_open_non_existant_spec_file():
     """
     Test that we correctly handle a FileNotFoundError when opening a Spec file.
     """
+    params = {SPEC_FILE_NM: "hi i don't exist"}
     with pytest.raises(FileNotFoundError):
-        _get_query_str(
-            spec_file_nm="hi i don't exist"
-        )
-
-
-def test_query_str():
-    """
-    Test how we build an aql query.
-    """
-    query_str = _get_query_str(
-        api_ids=['1', '2'],
-        freq=styp.DAILY,
-        origin='Monday'
-    )
-    assert yaml.safe_load(query_str) == {
-        BEFORE_QUERIES: {
-            FREQ: styp.DAILY,
-            ORIGIN: 'Monday'
-        },
-        QUERIES: [{ID: '1'}, {ID: '2'}]
-    }
-
-
-def test_query_str_from_client_req():
-    """
-    Test how we build an aql query given only api_ids and frequency and that
-    the request originates from a client.
-    """
-    query_str = _get_query_str(
-        api_ids=['1', '2'],
-        client_req=True,
-        freq=styp.DAILY,
-        sort=ds.ASC
-    )
-    assert yaml.safe_load(query_str) == {
-        BEFORE_QUERIES: {
-            FREQ: styp.DAILY
-        },
-        QUERIES: [{ID: '1'}, {ID: '2'}],
-        POST_JOIN: {FILTER: STRIP_NAN,
-                    SORT: ds.ASC}
-    }
+        _get_query_str(params)
