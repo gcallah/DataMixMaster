@@ -106,7 +106,7 @@ def fetch_cats(fmt=DICT):
         return cats.fetch_list()
 
 
-def refresh_cats():
+def refresh_all():
     return cats.refresh()
 
 

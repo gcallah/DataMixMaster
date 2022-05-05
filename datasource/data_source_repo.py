@@ -108,6 +108,10 @@ def get_data_sources(cat_code=None, subset=None, repo=data_srcs):
     return repo.find(cat_code, subset)
 
 
+def refresh_all():
+    return data_srcs.refresh()
+
+
 def main():
     print("Interactive test of data source repo load.")
     print(f'{data_srcs=}')

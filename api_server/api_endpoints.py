@@ -96,10 +96,12 @@ CUSTOMER_PORTAL = f'/customer_portal_session/{CREATE}'
 DASHBOARD = '/dashboard'
 CREATE_API = f'/{CREATE}'
 API_FORM = f'/{FORMS}'
+REFRESH = 'refresh'
 FMT = 'fmt'
 FMT_DESCR = '"json", "csv" or "html" (defaults to "json")'
 # prefix in JSON return:
 API_PRE = 'APIs'
+MESSAGE = 'message'
 
 # Endpoint categories
 PAYMENT = 'payment'
@@ -108,6 +110,7 @@ ACCOUNT = 'account'
 ADD_API = 'add_api'
 APIS = 'APIs'
 ENDPOINTS = 'endpoints'
+ADMIN = 'admin'
 
 # Now the namespace (NS) to the endpoints:
 SIGNUP_W_NS = f'/{ACCOUNT}{SIGNUP}'
@@ -145,6 +148,8 @@ VALID_ENDPOINTS = [SIGNUP_W_NS, LOGIN_W_NS, FETCH_W_NS, HELLO,
                    CATS_W_NS, f'{STYPES_W_NS}/{LIST}']
 
 
+admin = Namespace(ADMIN, 'Admin')
+api.add_namespace(admin)
 payment = Namespace(PAYMENT, 'Payments')
 api.add_namespace(payment, path='')
 api_types = Namespace(API_TYPES, 'API type info')
@@ -165,6 +170,17 @@ def get_req_headers():
     return dict(request.headers)
 
 
+@admin.route(f'/{REFRESH}')
+class Refresh(Resource):
+    """
+    Refresh the data caches.
+    """
+    def post(self):
+        repo.refresh_all()
+        dsrc_repo.refresh_all()
+        return {MESSAGE: 'Data repos refreshed!'}
+
+
 @api.route(HELLO)
 class Hello(Resource):
     """
@@ -172,9 +188,9 @@ class Hello(Resource):
     """
     def get(self):
         """
-        Responds with {"message": "Hello, World!"}
+        Responds with {MESSAGE: "Hello, World!"}
         """
-        return {"message": "Hello, World!"}
+        return {MESSAGE: "Hello, World!"}
 
 
 EP_MAP = 'Endpoint Map'
@@ -325,7 +341,6 @@ login_fields = api.model('Login', {
 })
 
 
-@api.route(LOGIN)
 @account.route(LOGIN)
 class Login(Resource):
     """
@@ -344,7 +359,6 @@ req_pw_reset_fields = api.model('RequestPasswordReset', {
 })
 
 
-@api.route(PW_RESET_TOK)
 @account.route(PW_RESET_TOK)
 class ReqPwReset(Resource):
     """
@@ -365,7 +379,6 @@ reset_pw_fields = api.model('ResetPassword', {
 })
 
 
-@api.route(RESET_PW)
 @account.route(RESET_PW)
 class ResetPw(Resource):
     """
@@ -379,7 +392,6 @@ class ResetPw(Resource):
         return ua.reset_pw(request.json)
 
 
-@api.route(VALID_KEY)
 @account.route(VALID_KEY)
 class ValidKey(Resource):
     """
@@ -429,7 +441,6 @@ class Dashboard(Resource):
         )
 
 
-@api.route(CATS)
 @api_types.route(CATS)
 @api_types.route(f'{CATS}/{MAP}')
 class CatMap(Resource):
@@ -579,16 +590,20 @@ class AddNewDataSource(Resource):
         """
         Add a new data source.
         Should be idempotent!
+        The model offered is only a sample: other fields are possible.
         """
+        print('In AddNewDataSource')
         try:
-            src = adder.from_dict(source, request.json)
+            print(f'{request.json=}')
+            dsrc = adder.from_dict(source, request.json)
+            print(f'{dsrc=}')
         except Exception as err:
             raise wz.NotAcceptable(f'Data source initialization error: {err=}')
-        ret = src.to_db()
+        ret = dsrc.to_db(pass_phrase=request.json[adder.AUTH_KEY])
         if ret == adder.NO_PERMISSION:
             raise wz.Forbidden("You don't have permission to "
                                + "create this data source.")
-        return ret
+        return {MESSAGE: 'Data source added!'}
 
 
 @add_api.route(f'/{FORMS}/{LIST}')
@@ -598,6 +613,7 @@ class ListAPIForms(Resource):
     Find out here!
     """
     def get(self):
+        print('In list API forms')
         return {'Add APIs Menu':
                 adder.get_source_map()}
 
@@ -611,6 +627,7 @@ class APIForm(Resource):
         """
         Fetches form for creating a new API.
         """
+        print('In APIForm')
         return {
             "Add API form": adder.get_form_flds(source),
         }
@@ -638,10 +655,6 @@ class APIs(Resource):
         """
         args = acmn.get_args(request)
         return dsrc_repo.get_data_sources(cat_code=args.get(CAT))
-        # return apis.fetch_APIs_as_dict(
-        #     cat_code=args.get(CAT),
-        #     subset_nm=args.get(SUBSET)
-        # )
 
 
 @api_data.route(f'/{LIST}')
@@ -712,7 +725,6 @@ class APISearch(Resource):
         return apis.search_APIs(args.get(SEARCH_FOR))
 
 
-@api.route(FETCH)
 @api_data.route(FETCH)
 class FetchData(Resource):
     """
@@ -753,7 +765,7 @@ class ClientPage(Resource):
 
 @api.errorhandler(ExceptionWithCodeAndMsg)
 def _handle_exception_with_code_and_msg(error):
-    return {'message': error.message}, int(error.http_code)
+    return {MESSAGE: error.message}, int(error.http_code)
 
 
 if __name__ == "__main__":

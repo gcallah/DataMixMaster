@@ -48,6 +48,7 @@ APISUBSET = 'APIsubset'
 
 COL_HDR_PATH = 'col_hdr_path'
 COL_HDR_KIND = 'col_hdr_kind'
+DATA = 'data'
 DATA_PATH = 'data_path'
 DATA_KIND = 'data_kind'
 
@@ -298,8 +299,9 @@ class DataSource():
         our data sources, because we are going to put this into the DB, and
         if we happen to have loaded the source's data, THAT should not go in
         the DB!
+        And 'auth_key' is private.
         """
-        return tjs.to_json(self, excludes=['data'])
+        return tjs.to_json(self, excludes=[DATA, AUTH_KEY])
 
     def __repr__(self):
         return json.dumps(self.to_json(), indent=4)
@@ -320,6 +322,7 @@ class DataSource():
         """
         This is going to write this source to our db.
         """
+        print(f'{pass_phrase=}')
         if auth.phrase_ok(type(self).__name__, pass_phrase):
             return apis.create_api(self.to_json())
         else:
