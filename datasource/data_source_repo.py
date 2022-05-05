@@ -108,6 +108,10 @@ def get_data_sources(cat_code=None, subset=None, repo=data_srcs):
     return repo.find(cat_code, subset)
 
 
+def add_data_source(jdata):
+    data_srcs.insert(jdata)
+
+
 def refresh_all():
     return data_srcs.refresh()
 
