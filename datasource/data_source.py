@@ -127,6 +127,9 @@ class SourceCol():
             vals[RENAME] = self.rename
         return (self.name, vals)
 
+    def get_drop(self):
+        return self.drop
+
 
 class SourceColSet():
     """
@@ -159,6 +162,12 @@ class SourceColSet():
 
     def __repr__(self):
         return json.dumps(self.to_json())
+
+    def __iter__(self):
+        return iter(self.cols)
+
+    def __getitem__(self, key):
+        return self.cols[key]
 
 
 # some sample data for tests, etc.
@@ -303,11 +312,20 @@ class DataSource():
         """
         return tjs.to_json(self, excludes=[DATA, AUTH_KEY])
 
+    def __getitem__(self, key):
+        return self.flds[key]
+
     def __repr__(self):
         return json.dumps(self.to_json(), indent=4)
 
     def is_populated(self):
         return self.data is not None
+
+    def get(self, key, default=None):
+        if key in self.flds:
+            return self.flds[key]
+        else:
+            return default
 
     def get_id(self):
         return self.flds[API_ID]

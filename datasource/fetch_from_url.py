@@ -6,7 +6,7 @@ import json
 import os
 from http.client import OK
 
-from typing import Tuple, Union
+from typing import Tuple
 
 import requests
 from requests.models import Response
@@ -14,7 +14,7 @@ from requests.models import Response
 import common.params as prms
 from exceptions.exceptions import APINotFoundError, InactiveAPIError
 from datasource.data_fmts import JSON
-import data.apis as apis
+import datasource.data_source_repo as dsrc_repo
 
 # our API fields
 from common.str_utils import is_true
@@ -83,23 +83,23 @@ def get_api_data(api_id, fmt=JSON):
         return req.text
 
 
-def get_api(api_id: Union[str, int]) -> dict:
+def get_api(api_id: str) -> dict:
     """
-    Get the API info from the DB.
+    Get the API info.
 
     Parameters
     ----------
     api_id: int
-        The id of the API in the DB.
+        The id of the API.
 
     Returns
     -------
-    api : dict
-        The API object from the DB.
+    api_info : dict
+        The API information.
     """
-    api = apis.fetch_API(str(api_id))
-    _validate_API(api, api_id)
-    return api
+    api_info = dsrc_repo.get_data_source(api_id)
+    _validate_API(api_info, api_id)
+    return api_info
 
 
 def _req(api) -> Response:

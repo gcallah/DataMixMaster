@@ -1291,7 +1291,7 @@ def _drop_cols(api: dict, df: pd.DataFrame):
     api_cols = api.get(API_COLS, {})
     cols_to_drop = [
         col_nm for col_nm in api_cols
-        if api_cols[col_nm].get(DROP)
+        if api_cols[col_nm].get_drop()
     ]
     cols_to_drop = set(cols_to_drop).intersection(set(df.columns))
     if cols_to_drop:
