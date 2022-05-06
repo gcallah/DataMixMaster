@@ -27,6 +27,7 @@ SOURCE_MAP = {
 FORM_FLDS = 'form fields'
 FROM_JSON = 'from json'
 
+AUTH_KEY = dsrc.AUTH_KEY
 
 SOURCE_FUNCS = {
     FRED: {
@@ -78,8 +79,8 @@ def nb_interface():
     print(f'Sources: {get_source_map()}')
     source = input('Please enter the code for your source: ')
     form_flds = ff.form(get_form_flds(source))
-    auth_key = form_flds[dsrc.AUTH_KEY]
-    del form_flds[dsrc.AUTH_KEY]
+    auth_key = form_flds[AUTH_KEY]
+    del form_flds[AUTH_KEY]
     new_src = from_dict(source, form_flds)
     print(new_src)
     y_n = input('If the data source looks OK, press "y".')

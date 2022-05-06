@@ -71,11 +71,13 @@ class SType():
     implemented.
     We also never expect these to be concatenated.
     """
-    def __init__(self, val):
-        val = ALT_VAL_TO_VAL.get(val, val)  # a bad val comes back to you!
-        if not is_valid_stype(val):
-            raise ValueError(f'SType out of range: {val}.')
-        self.val = val
+    def __init__(self, sval):
+        if isinstance(sval, SType):  # for backwards compatibility
+            sval = sval.val
+        sval = ALT_VAL_TO_VAL.get(sval, sval)  # a bad val comes back to you!
+        if not is_valid_stype(sval):
+            raise ValueError(f'SType out of range: {sval}.')
+        self.val = sval
 
     def __str__(self):
         return self.val
@@ -91,6 +93,13 @@ class SType():
             return self.val == other
         else:
             return self.val == other.val
+
+    def __getitem__(self, index):
+        """
+        For backwards compatibility with code still treating this like a simple
+        string.
+        """
+        return self.val[index]
 
     def to_json(self):
         return self.val

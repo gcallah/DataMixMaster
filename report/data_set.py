@@ -1099,8 +1099,8 @@ def _cols_from_api_call(
 
 
 def _get_domain(col_nm: str, api_cols: dict):
-    if col_nm in api_cols and col.DOMAIN in api_cols[col_nm]:
-        return api_cols[col_nm][col.DOMAIN]
+    if col_nm in api_cols:
+        return api_cols[col_nm].get(col.DOMAIN, dom.DEFAULT)
     return None
 
 
@@ -1291,7 +1291,7 @@ def _drop_cols(api: dict, df: pd.DataFrame):
     api_cols = api.get(API_COLS, {})
     cols_to_drop = [
         col_nm for col_nm in api_cols
-        if api_cols[col_nm].get(DROP)
+        if api_cols[col_nm].get(DROP, False)
     ]
     cols_to_drop = set(cols_to_drop).intersection(set(df.columns))
     if cols_to_drop:
@@ -1324,12 +1324,13 @@ def _gen_new_col_nms(
     api_cols = api.get(API_COLS)
     for colmn in cols:
         col_nm = colmn.get_name()
-        if (col_nm in api_cols and API_RENAME in api_cols[col_nm]):
-            new_name = api_cols[col_nm][API_RENAME]
-            df.rename(
-                columns={col_nm: new_name},
-                inplace=True
-            )
+        if col_nm in api_cols:
+            new_name = api_cols[col_nm].get(col.RENAME, False)
+            if new_name is not None:
+                df.rename(
+                    columns={col_nm: new_name},
+                    inplace=True
+                )
             colmn.set_name(new_name)
 
 

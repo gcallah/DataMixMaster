@@ -14,6 +14,7 @@ import pytest
 
 import data.apis as apis
 import datasource.stype as styp
+import datasource.data_repo as repo
 import datasource.data_source_repo as dsrc_repo
 import report.data_set as ds
 from user_auth.models import Base
@@ -38,6 +39,7 @@ def api():
     """
     apis.del_api(apis.TEST_API_ID)
     apis.create_test_api()
+    dsrc_repo.load_data_source(apis.TEST_API_ID)
     yield
     apis.del_api(apis.TEST_API_ID)
 
@@ -79,7 +81,7 @@ def test_keytypes_map():
 STYPE_MAP = f'{ep.STYPES_W_NS}/{ep.MAP}'
 # we need a good test db with known values in it, but for 
 # now, we can use these:
-YEARLY_DS = '206'
+YEARLY_DS = GOOD_API
 MONTHLY_DS = '138'
 QUARTERLY_DS = 'GFDEGDQ188S'
 
@@ -141,9 +143,9 @@ def test_change_ds_title(api):
     Check if client can change the response title.
     """
     new_title = "new_title"
-    resp = TEST_CLIENT.get(
-        f'{ep.FETCH_W_NS}?{API_IDS}={apis.TEST_API_ID}&title={new_title}'
-    )
+    url = f'{ep.FETCH_W_NS}?{API_IDS}={GOOD_API}&title={new_title}'
+    print(f'{url=}')
+    resp = TEST_CLIENT.get(url)
     assert resp.status_code == OK
     resp_json = resp.get_json()
     assert resp_json[ds.NAME] == new_title

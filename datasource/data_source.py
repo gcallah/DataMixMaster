@@ -48,6 +48,7 @@ APISUBSET = 'APIsubset'
 
 COL_HDR_PATH = 'col_hdr_path'
 COL_HDR_KIND = 'col_hdr_kind'
+DATA = 'data'
 DATA_PATH = 'data_path'
 DATA_KIND = 'data_kind'
 
@@ -114,6 +115,19 @@ class SourceCol():
         self.rename = rename
         self.domain = domain
 
+    def get(self, key, default=None):
+        """
+        For backwards compatibility!
+        """
+        if key == DOMAIN:
+            return self.get_domain()
+        elif key == DROP:
+            return self.get_drop()
+        elif key == RENAME:
+            return self.get_rename()
+        else:
+            raise KeyError(f'Bad col key: {key=}')
+
     def to_json(self):
         """
         The cols will be members of a `cols` dict, so we return a tuple
@@ -125,6 +139,15 @@ class SourceCol():
         if self.rename:
             vals[RENAME] = self.rename
         return (self.name, vals)
+
+    def get_domain(self):
+        return self.domain
+
+    def get_rename(self):
+        return self.rename
+
+    def get_drop(self):
+        return self.drop
 
 
 class SourceColSet():
@@ -158,6 +181,12 @@ class SourceColSet():
 
     def __repr__(self):
         return json.dumps(self.to_json())
+
+    def __iter__(self):
+        return iter(self.cols)
+
+    def __getitem__(self, key):
+        return self.cols[key]
 
 
 # some sample data for tests, etc.
@@ -298,14 +327,24 @@ class DataSource():
         our data sources, because we are going to put this into the DB, and
         if we happen to have loaded the source's data, THAT should not go in
         the DB!
+        And 'auth_key' is private.
         """
-        return tjs.to_json(self, excludes=['data'])
+        return tjs.to_json(self, excludes=[DATA, AUTH_KEY])
+
+    def __getitem__(self, key):
+        return self.flds[key]
 
     def __repr__(self):
         return json.dumps(self.to_json(), indent=4)
 
     def is_populated(self):
         return self.data is not None
+
+    def get(self, key, default=None):
+        if key in self.flds:
+            return self.flds[key]
+        else:
+            return default
 
     def get_id(self):
         return self.flds[API_ID]
@@ -320,6 +359,7 @@ class DataSource():
         """
         This is going to write this source to our db.
         """
+        print(f'{pass_phrase=}')
         if auth.phrase_ok(type(self).__name__, pass_phrase):
             return apis.create_api(self.to_json())
         else:

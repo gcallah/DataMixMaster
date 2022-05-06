@@ -59,6 +59,13 @@ class DataSources(repo.Repo):
                     pass
             return ret
 
+    def load_one(self, doc_id):
+        data_src = db_api.fetch_API(doc_id)
+        if data_src:
+            return self.insert(data_src)
+        else:
+            return None
+
     def load_all(self):
         print('In DataSources load all')
         data_srcs = db_api.fetch_APIs_as_dict()
@@ -77,6 +84,7 @@ def get_ds_stype(api_id: str, repo=data_srcs) -> dict:
         return repo.get_doc(api_id).get_stype()
     else:
         return None
+
 
 def get_data_source(api_id: str, repo=data_srcs) -> dict:
     """
@@ -106,6 +114,25 @@ def get_data_sources(cat_code=None, subset=None, repo=data_srcs):
     We have a `repo` param so we can have test repos.
     """
     return repo.find(cat_code, subset)
+
+
+def add_data_source(jdata):
+    """
+    Adds a data source with no connection to the db.
+    (For a user file, for instance.)
+    """
+    data_srcs.insert(jdata)
+
+
+def load_data_source(api_id):
+    """
+    Loads a data source from the db.
+    """
+    return data_srcs.load_one(api_id)
+
+
+def refresh_all():
+    return data_srcs.refresh()
 
 
 def main():
