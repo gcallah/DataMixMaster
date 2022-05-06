@@ -115,6 +115,19 @@ class SourceCol():
         self.rename = rename
         self.domain = domain
 
+    def get(self, key, default=None):
+        """
+        For backwards compatibility!
+        """
+        if key == DOMAIN:
+            return self.get_domain()
+        elif key == DROP:
+            return self.get_drop()
+        elif key == RENAME:
+            return self.get_rename()
+        else:
+            raise KeyError(f'Bad col key: {key=}')
+
     def to_json(self):
         """
         The cols will be members of a `cols` dict, so we return a tuple
@@ -126,6 +139,12 @@ class SourceCol():
         if self.rename:
             vals[RENAME] = self.rename
         return (self.name, vals)
+
+    def get_domain(self):
+        return self.domain
+
+    def get_rename(self):
+        return self.rename
 
     def get_drop(self):
         return self.drop

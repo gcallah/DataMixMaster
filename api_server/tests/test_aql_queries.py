@@ -8,17 +8,17 @@ import warnings
 from http.client import OK
 from pathlib import Path
 
-import api_server.api_endpoints as endp
-from api_server.tests.decorators import force_external_calls
+import api_server.api_endpoints as ep
 
 AQL_DIR = os.getenv('AQL_DIR', default='../queries')
 
+TEST_CLIENT = ep.app.test_client()
 
-@force_external_calls
-def test_queries(client):
+
+def test_queries():
     fs = Path(AQL_DIR).glob('*.yaml')
     for f in fs:
-        resp = client.get(f'{endp.FETCH_W_NS}?spec_file_nm={f.name}')
+        resp = TEST_CLIENT.get(f'{ep.FETCH_W_NS}?spec_file_nm={f.name}')
         if resp.status_code != OK:
             warnings.warn(f"AQL query (file nm = {f.name}) failed: "
                           f"{resp.data}")

@@ -66,11 +66,22 @@ class Categories(Repo):
         super().__init__()
         self.load_all()
 
+    def _new_cat(self, doc_id, doc):
+        return cat.Category(doc_id, doc)
+
     def load_all(self):
         print('In cats load all')
         cats = db_cat.fetch_cats_as_dict()
         for cat_id in cats:
-            self.insert(cat.Category(cat_id, cats[cat_id]))
+            self.insert(self._new_cat(cat_id, cats[cat_id]))
+        print(f'{cats=}')
+
+    def load_one(self, doc_id):
+        load_cat = db_cat.fetch_cat(doc_id)
+        if load_cat:
+            return self.insert(self._new_cat(doc_id, load_cat))
+        else:
+            return None
 
     def insert(self, categ):
         if not isinstance(categ, cat.Category):
@@ -93,6 +104,7 @@ class Categories(Repo):
 
 
 cats = Categories()
+print(f'{cats=}')
 
 
 def cat_exists(cat_code):
@@ -104,6 +116,10 @@ def fetch_cats(fmt=DICT):
         return cats.fetch_dict()
     elif fmt == LIST:
         return cats.fetch_list()
+
+
+def load_cat(cat_code):
+    return cats.load_one(cat_code)
 
 
 def refresh_all():

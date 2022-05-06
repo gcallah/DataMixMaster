@@ -7,6 +7,7 @@ import datasource.domain as dom
 
 # Col fields
 NAME = 'name'
+RENAME = 'rename'
 COL_TYPE = 'type'
 DOMAIN = 'domain'
 FOOTNOTES = 'footnotes'
