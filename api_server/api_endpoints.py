@@ -321,7 +321,6 @@ SAMPLE_SIGNUP_FLDS = {
 }
 
 
-@api.route(SIGNUP)
 @account.route(SIGNUP)
 class SignUp(Resource):
     """
