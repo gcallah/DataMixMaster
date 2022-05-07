@@ -353,6 +353,12 @@ class DataSource():
         return str(self.flds[STYPE])
 
     def get_data(self):
+        """
+        Return the data for this data source.
+        Load it from source, IF needed.
+        """
+        if not self.is_populated():
+            self.data = None
         return self.data
 
     def to_db(self, pass_phrase=None):

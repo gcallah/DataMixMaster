@@ -83,6 +83,10 @@ def test_source_cols_to_json():
     json_str = json.dumps(src_cols.to_json())
 
 
+def test_ds_get_data():
+    new_ds = dsrc.DataSource.from_json(GOOD_DSRC_JSON)
+
+
 def test_dsrc_from_json():
     new_ds = dsrc.DataSource.from_json(GOOD_DSRC_JSON)
     assert isinstance(new_ds, dsrc.DataSource)

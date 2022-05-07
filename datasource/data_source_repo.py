@@ -124,6 +124,17 @@ def get_data_source_json(api_id: str, repo=data_srcs) -> dict:
         return ds.to_json()
 
 
+def get_data_source_data(api_id: str, repo=data_srcs) -> dict:
+    """
+    We have a `repo` param so we can have test repos.
+    """
+    ds = get_data_source(api_id, repo)
+    if not ds:
+        return None
+    else:
+        return ds.get_data()
+
+
 def get_data_sources(cat_code=None, subset=None, repo=data_srcs):
     """
     We have a `repo` param so we can have test repos.
@@ -138,6 +149,7 @@ def refresh_all():
 def main():
     print("Interactive test of data source repo load.")
     print(f'{data_srcs=}')
+    print(get_data_source_data('206'))
 
 
 if __name__ == '__main__':

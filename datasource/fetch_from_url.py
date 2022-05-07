@@ -12,7 +12,6 @@ import requests
 from requests.models import Response
 
 import common.params as prms
-from exceptions.exceptions import APINotFoundError, InactiveAPIError
 from datasource.data_fmts import JSON
 import datasource.data_source_repo as dsrc_repo
 
@@ -98,7 +97,8 @@ def get_api(api_id: str) -> dict:
         The API information.
     """
     api_info = dsrc_repo.get_data_source(api_id)
-    _validate_API(api_info, api_id)
+    if not api_info:
+        raise ValueError(f"No API found with id = {api_id}.")
     return api_info
 
 
@@ -118,16 +118,6 @@ def _req(api) -> Response:
         data=json.dumps(api.get(PAYLOAD)))
 
 
-def _validate_API(api: dict, api_id: str):
-    """
-    Validate that this API exists and is active.
-    """
-    if not api:
-        raise APINotFoundError(f"No API found with id = {api_id}.")
-    if not USE_INACT_APIS and not api[ACTIVE]:
-        raise InactiveAPIError(f"API (id = {api_id}) is not active.")
-
-
 def _bld_url(api: dict) -> str:
     """
     Build the URL for the API.
@@ -145,11 +135,10 @@ def _bld_url(api: dict) -> str:
     _sub_var_params(api)
     params = api.get(PARAMS, None)
     url = api[URL]
-    if not params:
-        return url
-    url += '?'
-    for k, v in params.items():
-        url += f'&{k}={v}'
+    if params:
+        url += '?'
+        for k, v in params.items():
+            url += f'&{k}={v}'
     return url
 
 
