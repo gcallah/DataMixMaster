@@ -79,6 +79,21 @@ class DataSources(repo.Repo):
 data_srcs = DataSources()
 
 
+def add_data_source(jdata):
+    """
+    Adds a data source with no connection to the db.
+    (For a user file, for instance.)
+    """
+    data_srcs.insert(jdata)
+
+
+def load_data_source(api_id):
+    """
+    Loads a data source from the db.
+    """
+    return data_srcs.load_one(api_id)
+
+
 def get_ds_stype(api_id: str, repo=data_srcs) -> dict:
     if api_id in repo:
         return repo.get_doc(api_id).get_stype()
@@ -93,9 +108,9 @@ def get_data_source(api_id: str, repo=data_srcs) -> dict:
     if api_id in repo:
         return repo.get_doc(api_id)
     else:
-        # TO_DO: this branch must attempt a fetch from the db.
-        # The data source may have been added since the repo was built!
-        return None
+        # This branch must attempt a fetch from the db.
+        # The data source may have been added since the repo was loaded!
+        return load_data_source(api_id)
 
 
 def get_data_source_json(api_id: str, repo=data_srcs) -> dict:
@@ -114,21 +129,6 @@ def get_data_sources(cat_code=None, subset=None, repo=data_srcs):
     We have a `repo` param so we can have test repos.
     """
     return repo.find(cat_code, subset)
-
-
-def add_data_source(jdata):
-    """
-    Adds a data source with no connection to the db.
-    (For a user file, for instance.)
-    """
-    data_srcs.insert(jdata)
-
-
-def load_data_source(api_id):
-    """
-    Loads a data source from the db.
-    """
-    return data_srcs.load_one(api_id)
 
 
 def refresh_all():
