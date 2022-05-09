@@ -38,6 +38,7 @@ class Repo(ABC):
         del self.docs[doc_id]
 
     def clear(self):
+        print(f'Clearing cache {type(self).__name__=}')
         return self.docs.clear()
 
     def get_doc(self, doc_id):
@@ -74,7 +75,6 @@ class Categories(Repo):
         cats = db_cat.fetch_cats_as_dict()
         for cat_id in cats:
             self.insert(self._new_cat(cat_id, cats[cat_id]))
-        print(f'{cats=}')
 
     def load_one(self, doc_id):
         load_cat = db_cat.fetch_cat(doc_id)
@@ -104,7 +104,6 @@ class Categories(Repo):
 
 
 cats = Categories()
-print(f'{cats=}')
 
 
 def cat_exists(cat_code):
@@ -128,7 +127,6 @@ def refresh_all():
 
 def main():
     print("Interactive test of data repo load.")
-    print(f'{cats=}')
 
 
 if __name__ == '__main__':

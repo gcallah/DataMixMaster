@@ -29,7 +29,8 @@ from datasource.colset import ColSet
 import datasource.primary_key as pk
 import datasource.dtype as dtyp
 import datasource.stype as styp
-from datasource.fetch_from_url import fetch_data, URL
+from datasource.fetch_from_url import fetch_data
+from datasource.data_source import URL
 import datasource.time_fmts as tfmt
 from datasource.parse_resp import extract_df, ORIENTATION, DEF_ORIENTATION
 

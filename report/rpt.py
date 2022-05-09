@@ -29,6 +29,8 @@ PRE_TBL_INCLS = pvrt.PRE_TBL_INCLS
 
 
 def convert(dset: ds.DataSet, fmt: str, sort=False, **kwargs):
+    if not dfmt.is_valid_fmt(fmt):
+        raise ValueError(f'Bad data format: {fmt=}')
     return cvrt.convert(dset, fmt, sort=sort, **kwargs)
 
 

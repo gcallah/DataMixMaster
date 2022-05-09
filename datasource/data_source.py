@@ -6,8 +6,17 @@ for all data sources.
 import random
 import string
 import json
+from http.client import OK
+
+import requests
+from requests.models import Response
 
 import common.to_json as tjs
+import common.params as prms
+from common.str_utils import is_true
+# our API fields
+from common.custom_resp import custom_resp
+
 import data.apis as apis
 import data.auth as auth
 import data.cats as cats
@@ -53,6 +62,14 @@ DATA_PATH = 'data_path'
 DATA_KIND = 'data_kind'
 
 HDR_LINE_NO = 'header_line_no'
+
+# for API calls:
+METHOD = 'method'
+HEADERS = 'headers'
+PAYLOAD = 'payload'
+PARAMS = 'params'
+URL = 'url'
+VAR_PARAMS = 'variable_params'
 
 # col fields:
 DROP = 'drop'
@@ -353,6 +370,12 @@ class DataSource():
         return str(self.flds[STYPE])
 
     def get_data(self):
+        """
+        Return the data for this data source.
+        Load it from source, IF needed.
+        """
+        if not self.is_populated():
+            self.populate()
         return self.data
 
     def to_db(self, pass_phrase=None):
@@ -367,9 +390,83 @@ class DataSource():
 
     def populate(self):
         """
-        TBD!
+        Fetch the actual data for this ds.
         """
-        pass
+        req = make_data_req(self.to_json())
+        if self.flds[FORMAT] == JSON:
+            self.data = req.json()
+        else:
+            self.data = req.text
+        return self.data
+
+
+# constants to be used for tests only
+MOCK_REQ = 'MOCK_REQ'
+MOCK_RESP_CODE = OK
+MOCK_RESP_DATA = {"observations": [
+                {"date": "2020-01-01",
+                 "col1": 1,
+                 "col2": 2
+                 },
+                {"date": "2020-02-01",
+                 "col1": 3,
+                 "col2": 4
+                 }
+            ]}
+
+
+def make_data_req(api_info: dict) -> Response:
+    """
+    Make an API request.
+
+    `api_info` should be the json of a data source.
+
+    If MOCK_REQ is set to "True", then no external call will be made and
+    a stock response will be given.
+    """
+    if is_true(prms.get_prop(MOCK_REQ, "False")):
+        return custom_resp(MOCK_RESP_DATA)
+    return requests.request(
+        method=api_info.get(METHOD, 'GET'),
+        url=_bld_url(api_info),
+        headers=api_info.get(HEADERS),
+        data=json.dumps(api_info.get(PAYLOAD)))
+
+
+def _bld_url(api_info: dict) -> str:
+    """
+    Build the URL for the API.
+
+    Parameters
+    ----------
+    api_info : dict
+        The API to be called.
+
+    Returns
+    -------
+    url : str
+        The URL to be called, complete with query string.
+    """
+    _sub_var_params(api_info)
+    params = api_info.get(PARAMS, None)
+    url = api_info[URL]
+    if params:
+        url += '?'
+        for k, v in params.items():
+            url += f'&{k}={v}'
+    return url
+
+
+def _sub_var_params(api_info: dict):
+    """
+    Substitute variable_params and insert them into the api_info params.
+    """
+    for key in api_info.get(VAR_PARAMS, []):
+        default = api_info[VAR_PARAMS][key]
+        val = prms.get_prop(key, default)
+        if PARAMS not in api_info:
+            api_info[PARAMS] = dict()
+        api_info[PARAMS][key] = val
 
 
 GOOD_DSRC_JSON = {API_ID: '111111',

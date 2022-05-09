@@ -79,43 +79,6 @@ class DataSources(repo.Repo):
 data_srcs = DataSources()
 
 
-def get_ds_stype(api_id: str, repo=data_srcs) -> dict:
-    if api_id in repo:
-        return repo.get_doc(api_id).get_stype()
-    else:
-        return None
-
-
-def get_data_source(api_id: str, repo=data_srcs) -> dict:
-    """
-    We have a `repo` param so we can have test repos.
-    """
-    if api_id in repo:
-        return repo.get_doc(api_id)
-    else:
-        # TO_DO: this branch must attempt a fetch from the db.
-        # The data source may have been added since the repo was built!
-        return None
-
-
-def get_data_source_json(api_id: str, repo=data_srcs) -> dict:
-    """
-    We have a `repo` param so we can have test repos.
-    """
-    ds = get_data_source(api_id, repo)
-    if not ds:
-        return None
-    else:
-        return ds.to_json()
-
-
-def get_data_sources(cat_code=None, subset=None, repo=data_srcs):
-    """
-    We have a `repo` param so we can have test repos.
-    """
-    return repo.find(cat_code, subset)
-
-
 def add_data_source(jdata):
     """
     Adds a data source with no connection to the db.
@@ -131,6 +94,55 @@ def load_data_source(api_id):
     return data_srcs.load_one(api_id)
 
 
+def get_ds_stype(api_id: str, repo=data_srcs) -> dict:
+    if api_id in repo:
+        return repo.get_doc(api_id).get_stype()
+    else:
+        return None
+
+
+def get_data_source(api_id: str, repo=data_srcs) -> dict:
+    """
+    We have a `repo` param so we can have test repos.
+    """
+    if api_id in repo:
+        return repo.get_doc(api_id)
+    else:
+        # This branch must attempt a fetch from the db.
+        # The data source may have been added since the repo was loaded!
+        return load_data_source(api_id)
+
+
+def get_data_source_json(api_id: str, repo=data_srcs) -> dict:
+    """
+    We have a `repo` param so we can have test repos.
+    """
+    ds = get_data_source(api_id, repo)
+    if not ds:
+        return None
+    else:
+        return ds.to_json()
+
+
+def get_data_source_data(api_id: str, repo=data_srcs) -> dict:
+    """
+    We have a `repo` param so we can have test repos.
+    """
+    ds = get_data_source(api_id, repo)
+    if not ds:
+        print(f'No data source found for {api_id=}')
+        return None
+    else:
+        return ds.get_data()
+
+
+def get_data_sources(cat_code=None, subset=None, repo=data_srcs):
+    """
+    We have a `repo` param so we can have test repos.
+    """
+    return repo.find(cat_code, subset)
+
+
 def refresh_all():
     return data_srcs.refresh()
 
@@ -138,6 +150,7 @@ def refresh_all():
 def main():
     print("Interactive test of data source repo load.")
     print(f'{data_srcs=}')
+    print(get_data_source_data('206'))
 
 
 if __name__ == '__main__':
