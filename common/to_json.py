@@ -33,7 +33,8 @@ def to_json(some_obj, excludes=[]):
     jret = {}
     for fld_nm in flds:
         if fld_nm in excludes:
-            pass
+            print(f'Excluding field {fld_nm=}')
+            continue
         elif fld_nm == OTHER_FLDS:
             for inner_fld_nm in flds[OTHER_FLDS]:
                 inner_fld = flds[OTHER_FLDS][inner_fld_nm]

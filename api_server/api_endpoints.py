@@ -96,7 +96,6 @@ CUSTOMER_PORTAL = f'/customer_portal_session/{CREATE}'
 DASHBOARD = '/dashboard'
 CREATE_API = f'/{CREATE}'
 API_FORM = f'/{FORMS}'
-REFRESH = 'refresh'
 FMT = 'fmt'
 FMT_DESCR = '"json", "csv" or "html" (defaults to "json")'
 # prefix in JSON return:
