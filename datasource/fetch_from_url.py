@@ -8,7 +8,6 @@ from typing import Tuple
 from requests.models import Response
 
 from exceptions.exceptions import APINotFoundError
-from datasource.data_fmts import JSON
 import datasource.data_source as dsrc
 import datasource.data_source_repo as dsrc_repo
 
@@ -32,18 +31,6 @@ def fetch_data(api_id: str, api_info={}) -> Tuple[dict, Response]:
     if not api_info:
         api = get_api(api_id)
     return api, dsrc.make_data_req(api)
-
-
-def get_api_data(api_id, fmt=JSON):
-    """
-    So we can examine an API's return in Swagger, etc.
-    """
-    (api, req) = fetch_data(api_id)
-    if fmt == JSON:
-        return req.json()
-    else:
-        # if not JSON, the best response seems to be `text`
-        return req.text
 
 
 def get_api(api_id: str) -> dict:

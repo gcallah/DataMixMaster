@@ -153,13 +153,14 @@ def test_bld_url_single_param():
         }
     }
 
-    url = _bld_url(api=api)
+    url = _bld_url(api)
     assert url == "https://url.com/data?&api_key=Ojg3NWE2OTRj"
 
 
 def test_bld_url_multi_param():
     """
     Test that we can build a url with more than one paramter.
+    Test is dependent on the order of the parameters: must be rewritten.
     """
     mock_api_2 = {
         "url": "https://url.com/data",
@@ -175,7 +176,7 @@ def test_bld_url_multi_param():
                 "UserID": "51FA2546"
             }
     }
-    url = _bld_url(api=mock_api_2)
+    url = _bld_url(mock_api_2)
     assert url == "https://url.com/data"\
                   "?&method=GetData&DataSetName=GDPbyIndustry"\
                   "&Year=2018&Industry=11"\

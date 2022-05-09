@@ -390,9 +390,14 @@ class DataSource():
 
     def populate(self):
         """
-        TBD!
+        Fetch the actual data for this ds.
         """
-        pass
+        req = make_data_req(self.to_json())
+        if self.flds[FORMAT] == JSON:
+            self.data = req.json()
+        else:
+            self.data = req.text
+        return self.data
 
 
 # constants to be used for tests only
@@ -410,9 +415,11 @@ MOCK_RESP_DATA = {"observations": [
             ]}
 
 
-def make_data_req(api) -> Response:
+def make_data_req(api_info: dict) -> Response:
     """
     Make an API request.
+
+    `api_info` should be the json of a data source.
 
     If MOCK_REQ is set to "True", then no external call will be made and
     a stock response will be given.
@@ -420,19 +427,19 @@ def make_data_req(api) -> Response:
     if is_true(prms.get_prop(MOCK_REQ, "False")):
         return custom_resp(MOCK_RESP_DATA)
     return requests.request(
-        method=api.get(METHOD, 'GET'),
-        url=_bld_url(api),
-        headers=api.get(HEADERS),
-        data=json.dumps(api.get(PAYLOAD)))
+        method=api_info.get(METHOD, 'GET'),
+        url=_bld_url(api_info),
+        headers=api_info.get(HEADERS),
+        data=json.dumps(api_info.get(PAYLOAD)))
 
 
-def _bld_url(api: dict) -> str:
+def _bld_url(api_info: dict) -> str:
     """
     Build the URL for the API.
 
     Parameters
     ----------
-    api : dict
+    api_info : dict
         The API to be called.
 
     Returns
@@ -440,9 +447,9 @@ def _bld_url(api: dict) -> str:
     url : str
         The URL to be called, complete with query string.
     """
-    _sub_var_params(api)
-    params = api.get(PARAMS, None)
-    url = api[URL]
+    _sub_var_params(api_info)
+    params = api_info.get(PARAMS, None)
+    url = api_info[URL]
     if params:
         url += '?'
         for k, v in params.items():
@@ -450,16 +457,16 @@ def _bld_url(api: dict) -> str:
     return url
 
 
-def _sub_var_params(api: dict):
+def _sub_var_params(api_info: dict):
     """
-    Substitute variable_params and insert them into the api params.
+    Substitute variable_params and insert them into the api_info params.
     """
-    for key in api.get(VAR_PARAMS, []):
-        default = api[VAR_PARAMS][key]
+    for key in api_info.get(VAR_PARAMS, []):
+        default = api_info[VAR_PARAMS][key]
         val = prms.get_prop(key, default)
-        if PARAMS not in api:
-            api[PARAMS] = dict()
-        api[PARAMS][key] = val
+        if PARAMS not in api_info:
+            api_info[PARAMS] = dict()
+        api_info[PARAMS][key] = val
 
 
 GOOD_DSRC_JSON = {API_ID: '111111',

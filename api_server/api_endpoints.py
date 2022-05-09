@@ -27,8 +27,6 @@ import datasource.domain as dom
 import datasource.stype as styp
 import datasource.primary_key as pk
 import datasource.ds_adder as adder
-import datasource.data_fmts as dfmt
-import datasource.fetch_from_url as ffu
 import datasource.data_repo as repo
 import datasource.data_source_repo as dsrc_repo
 
@@ -700,9 +698,11 @@ class APIData(Resource):
         """
         Fetches data from api_id with no processing.
         """
-        args = acmn.get_args(request)
-        fmt = args.get(FMT, dfmt.JSON)
-        return {"API data": ffu.get_api_data(api_id, fmt)}
+        # let's see if we need format!
+        # args = acmn.get_args(request)
+        # fmt = args.get(FMT, dfmt.JSON)
+        data = dsrc_repo.get_data_source_data(api_id)
+        return {"API data": data}
 
 
 SEARCH_FOR = 'search_for'
