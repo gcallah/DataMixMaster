@@ -36,6 +36,7 @@ DAILY = styp.DAILY
 DOM_DEFAULT = dom.DEFAULT
 
 # fields (since we are using a dictionary for most of them):
+OBJ_ID_NM = '_id'
 API_ID = 'API_ID'
 NAME = 'name'
 CAT_CODE = 'cat_code'
@@ -346,7 +347,7 @@ class DataSource():
         the DB!
         And 'auth_key' is private.
         """
-        return tjs.to_json(self, excludes=[DATA, AUTH_KEY])
+        return tjs.to_json(self, excludes=[DATA, AUTH_KEY, OBJ_ID_NM])
 
     def __getitem__(self, key):
         return self.flds[key]

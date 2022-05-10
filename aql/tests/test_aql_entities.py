@@ -35,13 +35,13 @@ FAKE_SOURCE_ID_1 = -1
 FAKE_SOURCE_ID_2 = -2
 
 
-@patch("report.data_set.from_api_call")
-def test_failed_api_call(from_api_call):
+@patch("report.data_set.dset_from_raw_data")
+def test_failed_api_call(dset_from_raw_data):
     """
     Test that if our api call fails to produce a dataset,
     we raise an FailedAPICallException.
     """
-    from_api_call.return_value = None
+    dset_from_raw_data.return_value = None
     with pytest.raises(aql.FailedAPICallException):
         AQLSourceID(
             name='test query',
@@ -49,8 +49,8 @@ def test_failed_api_call(from_api_call):
         ).exec()
 
 
-@patch("report.data_set.from_api_call")
-def test_origin_match_2_weekly_diff_dow(from_api_call):
+@patch("report.data_set.dset_from_raw_data")
+def test_origin_match_2_weekly_diff_dow(dset_from_raw_data):
     """
     Test joining two weekly datasets that occur on different days of
     the week. The second dataset should be transformed to be joinable
@@ -68,9 +68,9 @@ def test_origin_match_2_weekly_diff_dow(from_api_call):
         dates=['2020-01-10', '2020-01-17', '2020-01-24', '2020-01-31'],
         stype=styp.WEEKLY,
     )
-    # first call to from_api_call will result in the first element of
+    # first call to dset_from_raw_data will result in the first element of
     # this array. The second call will result in the second DataSet.
-    from_api_call.side_effect = [
+    dset_from_raw_data.side_effect = [
         tues_dset, fri_dset
     ]
     # todo: consider creating constructor for testing AQLProgs (that isn't
@@ -125,8 +125,8 @@ def test_origin_match_2_weekly_diff_dow(from_api_call):
     assert len(res_dset) > 0
 
 
-@patch("report.data_set.from_api_call")
-def test_origin_match_l2s_cumulative_weekly(from_api_call):
+@patch("report.data_set.dset_from_raw_data")
+def test_origin_match_l2s_cumulative_weekly(dset_from_raw_data):
     """
     Test joining two datasets to weekly. The first data set is already weekly
     starting on Tuesdays. The second data set is monthly and should transform
@@ -146,9 +146,9 @@ def test_origin_match_l2s_cumulative_weekly(from_api_call):
         stype=styp.MONTHLY,
     )
     d_set2.get_col_by_nm(ds.TEST_COL_NM).domain = dom.Domain(dom.CUMULATIVE)
-    # first call to from_api_call will result in the first element of
+    # first call to dset_from_raw_data will result in the first element of
     # this array. The second call will result in the second DataSet.
-    from_api_call.side_effect = [
+    dset_from_raw_data.side_effect = [
         d_set1, d_set2
     ]
     # todo: consider creating constructor for testing AQLProgs (that isn't
@@ -203,8 +203,8 @@ def test_origin_match_l2s_cumulative_weekly(from_api_call):
     assert len(res_dset) > 0
 
 
-@patch("report.data_set.from_api_call")
-def test_origin_match_l2s(from_api_call):
+@patch("report.data_set.dset_from_raw_data")
+def test_origin_match_l2s(dset_from_raw_data):
     """
     Test joining two datasets to weekly. The first data set is already weekly
     starting on Tuesdays. The second data set is monthly and should transform
@@ -222,9 +222,9 @@ def test_origin_match_l2s(from_api_call):
         dates=ds.make_test_dates('2020-01-01', num=6, stype=styp.MONTHLY),
         stype=styp.MONTHLY,
     )
-    # first call to from_api_call will result in the first element of
+    # first call to dset_from_raw_data will result in the first element of
     # this array. The second call will result in the second DataSet.
-    from_api_call.side_effect = [
+    dset_from_raw_data.side_effect = [
         d_set1, d_set2
     ]
     # todo: consider creating constructor for testing AQLProgs (that isn't
@@ -279,8 +279,8 @@ def test_origin_match_l2s(from_api_call):
     assert len(res_dset) > 0
 
 
-@patch("report.data_set.from_api_call")
-def test_origin_match_s2l(from_api_call):
+@patch("report.data_set.dset_from_raw_data")
+def test_origin_match_s2l(dset_from_raw_data):
     """
     Test joining two datasets to weekly. The first data set is already weekly
     starting on Tuesdays. The second data set is daily and should transform
@@ -298,9 +298,9 @@ def test_origin_match_s2l(from_api_call):
         dates=ds.make_test_dates('2020-01-01', 24, styp.DAILY),
         stype=styp.DAILY,
     )
-    # first call to from_api_call will result in the first element of
+    # first call to dset_from_raw_data will result in the first element of
     # this array. The second call will result in the second DataSet.
-    from_api_call.side_effect = [
+    dset_from_raw_data.side_effect = [
         d_set1, d_set2
     ]
     # todo: consider creating constructor for testing AQLProgs (that isn't
@@ -355,8 +355,8 @@ def test_origin_match_s2l(from_api_call):
     assert len(res_dset) > 0
 
 
-@patch("report.data_set.from_api_call")
-def test_default_column_specs_downsample(from_api_call):
+@patch("report.data_set.dset_from_raw_data")
+def test_default_column_specs_downsample(dset_from_raw_data):
     """
     Test that if the DataSet's frequency does not match the target frequency
     and if the aql does not provide a downsampling function, that we use our
@@ -373,7 +373,7 @@ def test_default_column_specs_downsample(from_api_call):
         dates=ds.make_test_dates('2020-01-01', 24, styp.DAILY),
         stype=styp.DAILY,
     )
-    from_api_call.return_value = dset
+    dset_from_raw_data.return_value = dset
     yaml_text = """
     before-queries:
       freq: 7D
@@ -415,8 +415,8 @@ def test_default_column_typing_all_str():
     assert dset == orig_dset
 
 
-@patch("report.data_set.from_api_call")
-def test_default_column_specs_upsample(from_api_call):
+@patch("report.data_set.dset_from_raw_data")
+def test_default_column_specs_upsample(dset_from_raw_data):
     """
     Test that if the DataSet's frequency does not match the target frequency
     and if the aql does not provide a upsampling function, that we use our
@@ -438,7 +438,7 @@ def test_default_column_specs_upsample(from_api_call):
                    stype=styp.ANNUALLY,
                    cols=cols,
                    df=df)
-    from_api_call.return_value = dset
+    dset_from_raw_data.return_value = dset
     yaml_text = """
     before-queries:
       freq: 1M
@@ -460,8 +460,8 @@ def test_default_column_specs_upsample(from_api_call):
     assert dset.data.equals(correct_df)
 
 
-@patch("report.data_set.from_api_call")
-def test_reorient(from_api_call):
+@patch("report.data_set.dset_from_raw_data")
+def test_reorient(dset_from_raw_data):
     """
     Test that we remove the head and tail rows with NaN entries
     when post-processing.
@@ -481,7 +481,7 @@ def test_reorient(from_api_call):
                       orientation=HORIZONTAL,
                       cols=[Col(name=nm, type_=col.UNKNOWN) for nm in col_nms],
     )
-    from_api_call.return_value = dset
+    dset_from_raw_data.return_value = dset
     yaml_text = """
     queries:
       - id: 987654321
@@ -517,8 +517,8 @@ def test_sort_asc():
     assert new_ds.is_sorted(order=ds.ASC)
 
 
-@patch("report.data_set.from_api_call")
-def test_remove_nan_rows(from_api_call):
+@patch("report.data_set.dset_from_raw_data")
+def test_remove_nan_rows(dset_from_raw_data):
     """
     Test that we remove the head and tail rows with NaN entries
     when post-processing.
@@ -543,7 +543,7 @@ def test_remove_nan_rows(from_api_call):
         df=df,
         cols=[Col(name=nm, type_=col.UNKNOWN) for nm in col_nms],
     )
-    from_api_call.return_value = dset
+    dset_from_raw_data.return_value = dset
     yaml_text = """
     queries:
       - id: 987654321
@@ -572,8 +572,8 @@ def test_retitle_dataset():
     assert res_dset.get_name() == new_title
 
 
-@patch("report.data_set.from_api_call")
-def test_transform_from_yearly_to_monthly(from_api_call):
+@patch("report.data_set.dset_from_raw_data")
+def test_transform_from_yearly_to_monthly(dset_from_raw_data):
     """
     Test transforming a yearly dataset that spans two years into
     a monthly dataset. Since we have to choose a upsampling method,
@@ -588,7 +588,7 @@ def test_transform_from_yearly_to_monthly(from_api_call):
         dates=['2020-01-01', '2021-01-01'],
         stype=styp.ANNUALLY,
     )
-    from_api_call.return_value = dset
+    dset_from_raw_data.return_value = dset
     yaml_text = """
     before-queries:
       freq: 1M
@@ -616,8 +616,8 @@ def test_transform_from_yearly_to_monthly(from_api_call):
     assert dset.data.equals(correct_df)
 
 
-@patch("report.data_set.from_api_call")
-def test_col_formats(from_api_call):
+@patch("report.data_set.dset_from_raw_data")
+def test_col_formats(dset_from_raw_data):
     """
     Test that the AQL query can format the DataSet's columns.
     """
@@ -637,7 +637,7 @@ def test_col_formats(from_api_call):
                       cols=cols,
                       df=df
     )
-    from_api_call.return_value = dset
+    dset_from_raw_data.return_value = dset
     yaml_text = """
     before-queries:
       freq: 7D
@@ -748,8 +748,8 @@ def test_closed_left():
     assert '2020-07-01' in str(dset)
 
 
-@patch("report.data_set.from_api_call")
-def test_index_shift(from_api_call):
+@patch("report.data_set.dset_from_raw_data")
+def test_index_shift(dset_from_raw_data):
     """
     Test adjusting the index by a timedelta.
     """
@@ -772,7 +772,7 @@ def test_index_shift(from_api_call):
                       stype=styp.DAILY,
                       cols=cols,
                       df=df)
-    from_api_call.return_value = dset
+    dset_from_raw_data.return_value = dset
     yaml_text = """
     queries:
       - id: 987654321
@@ -791,8 +791,8 @@ def test_index_shift(from_api_call):
     assert dset.data.equals(correct_df)
 
 
-@patch("report.data_set.from_api_call")
-def test_row_filter(from_api_call):
+@patch("report.data_set.dset_from_raw_data")
+def test_row_filter(dset_from_raw_data):
     """
     Test that we can filter rows for the condition where the column equals
     a specified value.
@@ -816,7 +816,7 @@ def test_row_filter(from_api_call):
                       stype=styp.DAILY,
                       cols=cols,
                       df=df)
-    from_api_call.return_value = dset
+    dset_from_raw_data.return_value = dset
     yaml_text = """
     queries:
       - id: 987654321
@@ -833,8 +833,8 @@ def test_row_filter(from_api_call):
     assert dset.data.equals(correct_df)
 
 
-@patch("report.data_set.from_api_call")
-def test_select_columns(from_api_call):
+@patch("report.data_set.dset_from_raw_data")
+def test_select_columns(dset_from_raw_data):
     """
     Test that the AQL query can select columns to keep in the DataSet
     and exclude the others.
@@ -858,7 +858,7 @@ def test_select_columns(from_api_call):
                       stype=styp.DAILY,
                       cols=cols,
                       df=df)
-    from_api_call.return_value = dset
+    dset_from_raw_data.return_value = dset
     yaml_text = """
     queries:
       - id: 987654321
@@ -878,8 +878,8 @@ def test_select_columns(from_api_call):
     assert dset.data.equals(correct_df)
 
 
-@patch("report.data_set.from_api_call")
-def test_filter_by_start_date(from_api_call):
+@patch("report.data_set.dset_from_raw_data")
+def test_filter_by_start_date(dset_from_raw_data):
     """
     Test that we can filter out rows earlier than the given start date.
     """
@@ -899,7 +899,7 @@ def test_filter_by_start_date(from_api_call):
                       stype=styp.DAILY,
                       cols=cols,
                       df=df)
-    from_api_call.return_value = dset
+    dset_from_raw_data.return_value = dset
     start = '2020-01-12'
     yaml_text = f"""
     queries:
@@ -918,8 +918,8 @@ def test_filter_by_start_date(from_api_call):
     assert dset.data.equals(correct_df)
 
 
-@patch("report.data_set.from_api_call")
-def test_downsample_origin(from_api_call):
+@patch("report.data_set.dset_from_raw_data")
+def test_downsample_origin(dset_from_raw_data):
     """
     Test adjusting the origin when downsampling.
     """
@@ -939,7 +939,7 @@ def test_downsample_origin(from_api_call):
                       stype=styp.DAILY,
                       cols=cols,
                       df=df)
-    from_api_call.return_value = dset
+    dset_from_raw_data.return_value = dset
     origin = '2020-01-02'
     yaml_text = f"""
     before-queries:
@@ -965,7 +965,7 @@ def test_downsample_origin(from_api_call):
     assert dset.data.equals(correct_df)
 
 
-@patch("report.data_set.from_api_call")
+@patch("report.data_set.dset_from_raw_data")
 def test_aqi_source_id(mock_api_call):
     """
     An empty AQL program should, when executed, return a DataSet without
@@ -976,7 +976,7 @@ def test_aqi_source_id(mock_api_call):
     mock_api_call.assert_called_once_with(0)
 
 
-@patch("report.data_set.from_api_call")
+@patch("report.data_set.dset_from_raw_data")
 def test_call_one(mock_api_call):
     """
     Execute program that merely calls one API with no transformation.
@@ -1011,7 +1011,7 @@ def test_call_one(mock_api_call):
     assert dset == correct_ds
 
 
-@patch("report.data_set.from_api_call")
+@patch("report.data_set.dset_from_raw_data")
 def test_join_two(mock_api_call):
     """
     Test that AQL program can join two DataSets w/ no transformation.
@@ -1081,8 +1081,8 @@ def test_join_two(mock_api_call):
     assert dset == correct_ds
 
 
-@patch("report.data_set.from_api_call")
-def test_row_join(from_api_call):
+@patch("report.data_set.dset_from_raw_data")
+def test_row_join(dset_from_raw_data):
     """
     Test that we can perform a row join.
     """
@@ -1125,9 +1125,9 @@ def test_row_join(from_api_call):
             data=[[5, 6], [7, 8]]
         )
     )
-    # first call to from_api_call will result in the first element of
+    # first call to dset_from_raw_data will result in the first element of
     # this array. The second call will result in the second DataSet.
-    from_api_call.side_effect = [
+    dset_from_raw_data.side_effect = [
         ds1, ds2
     ]
     dset = aql.exec()
