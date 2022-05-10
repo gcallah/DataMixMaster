@@ -59,7 +59,7 @@ class DataSources(repo.Repo):
                     if subset not in self.subsets:
                         pass  # unknow subset? don't filter.
                     else:
-                        if dsrc_id not in self.cats[subset]:
+                        if dsrc_id not in self.subsets[subset]:
                             del ret[dsrc_id]
             return ret
 
