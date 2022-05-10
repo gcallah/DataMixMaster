@@ -189,6 +189,12 @@ class Hello(Resource):
         """
         return {MESSAGE: "Hello, World!"}
 
+    def post(self):
+        """
+        Just testing having post and get in the same class.
+        """
+        return {MESSAGE: "Hello, World!"}
+
 
 EP_MAP = 'Endpoint Map'
 

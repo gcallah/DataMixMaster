@@ -67,6 +67,9 @@ def create_dset(api_id: str, api_info: dict, api_data):
         dset = extract_from_json(api_id, api_info, api_data)
     elif fmt == CSV:
         hdr_line_num = api_info.get(dsrc.HDR_LINE_NO, 0)
+        if hdr_line_num:
+            hdr_line_num -= 1  # kludge because code counts from 0
+        print(f'Using {hdr_line_num=}')
         dset = extract_from_csv(hdr_line_num, api_data)
     elif fmt == HTML:
         dset = extract_from_html(api_data)
