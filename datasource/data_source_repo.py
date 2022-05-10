@@ -51,12 +51,16 @@ class DataSources(repo.Repo):
             for dsrc_id in self.json:
                 if cat_code is not None:
                     if cat_code not in self.cats:
-                        raise(ValueError(f'Unknown cat code: {cat_code=}'))
+                        pass  # unknow cat code? don't filter.
                     else:
                         if dsrc_id not in self.cats[cat_code]:
                             del ret[dsrc_id]
                 if subset is not None:
-                    pass
+                    if subset not in self.subsets:
+                        pass  # unknow subset? don't filter.
+                    else:
+                        if dsrc_id not in self.cats[subset]:
+                            del ret[dsrc_id]
             return ret
 
     def load_one(self, doc_id):
