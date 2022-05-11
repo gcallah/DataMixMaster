@@ -15,6 +15,7 @@ export HTML_DOCS_DIR = $(DOCS_DIR)/source
 export TEMPLATE_DIR = $(PROJ_DIR)/templates
 export MD_DIR = $(PROJ_DIR)/md
 export DATA_DIR = $(PROJ_DIR)/data
+export DSRC_DIR = $(PROJ_DIR)/datasource
 export API_DATA = $(DATA_DIR)/APIs.json
 export CSS_DIR = $(PROJ_DIR)/static/css
 export SUBSCRIPTION_DIR = $(PROJ_DIR)/subscription

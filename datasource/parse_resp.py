@@ -3,7 +3,6 @@
 Provides the ResponseParser class for parsing API responses
 into pandas DataFrames.
 """
-from json import JSONDecodeError
 from io import StringIO
 import typing as t
 from typing import Union
@@ -12,7 +11,6 @@ import numpy as np
 import pandas as pd
 
 from exceptions.exceptions import APIConfigurationError
-from common.log import log_error
 
 import datasource.data_source as dsrc
 
@@ -54,7 +52,15 @@ def extract_df(api_id: str, api_info: dict,
     (Should be DataSet instead, thus the name.)
     """
     df = create_dset(api_id, api_info, api_data)
-    return _orient(df, api_info)
+    return _orient(df, api_info.get(ORIENTATION, VERTICAL))
+
+
+def _get_hdr_line_num(api_info: dict) -> int:
+    hdr_line_num = api_info.get(dsrc.HDR_LINE_NO, 0)
+    if hdr_line_num:
+        hdr_line_num -= 1  # kludge because code counts from 0
+    print(f'Using {hdr_line_num=}')
+    return hdr_line_num
 
 
 def create_dset(api_id: str, api_info: dict, api_data):
@@ -66,21 +72,18 @@ def create_dset(api_id: str, api_info: dict, api_data):
     if fmt == JSON:
         dset = extract_from_json(api_id, api_info, api_data)
     elif fmt == CSV:
-        hdr_line_num = api_info.get(dsrc.HDR_LINE_NO, 0)
-        if hdr_line_num:
-            hdr_line_num -= 1  # kludge because code counts from 0
-        print(f'Using {hdr_line_num=}')
-        dset = extract_from_csv(hdr_line_num, api_data)
+        dset = extract_from_csv(_get_hdr_line_num(api_info),
+                                api_data)
     elif fmt == HTML:
         dset = extract_from_html(api_data)
     return dset
 
 
-def _orient(df: pd.DataFrame, api_info: dict):
+def _orient(df: pd.DataFrame, orientation: str) -> pd.DataFrame:
     """
     Orients a DataSet so that it's vertical.
     """
-    if api_info.get(ORIENTATION) == HORIZONTAL:
+    if orientation == HORIZONTAL:
         df = df.T
         # Transposing the index might have made the top
         # row of the original table into the index - which
@@ -95,7 +98,6 @@ def _orient(df: pd.DataFrame, api_info: dict):
         # reset the index so it starts at 0, since that's what we expect to
         # have right after a response is parsed.
         df.index = np.arange(len(df))
-        return df
     return df
 
 
@@ -286,7 +288,6 @@ def _extract_index_keyed_dict_cols(col_stuff: Union[dict, list]):
 def _extract_subseq_list_dict_key(col_stuff: Union[dict, list]):
     """
     Extracts column headers "col_1" and "col_2" from a json list of this form:
-
     [
         {
             "metadata1": "hello",
@@ -299,7 +300,6 @@ def _extract_subseq_list_dict_key(col_stuff: Union[dict, list]):
             }
         ]
     ]
-
     """
     assert isinstance(col_stuff, list)
     return [key for key in col_stuff[1][0]]
