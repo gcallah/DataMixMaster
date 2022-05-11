@@ -9,7 +9,8 @@ import datasource.stype as styp
 import datasource.dtype as dtyp
 import datasource.parse_resp as rp
 from datasource.parse_resp import (
-    _ColGetter, KEY, VALUE,
+    COL_HDR_PATH, COL_HDR_KIND,
+    get_col_names, KEY, VALUE,
     SEPARATE_LIST, FIRST_DATA_ELEMENT, SUBSEQUENT_DATA_ELEMENTS, extract_df,
     HORIZONTAL
 )
@@ -85,7 +86,8 @@ def test_get_cols_from_first_index_keyed_dict():
         data_kind=rp.INDEX_KEYED,
     )
     mock_resp_json = INDEX_KEYED_JSON
-    col_nms = _ColGetter(FAKE_API_ID, api, mock_resp_json).get_col_names()
+    col_nms = get_col_names(FAKE_API_ID, api.get(COL_HDR_PATH),
+                            api.get(COL_HDR_KIND), mock_resp_json)
     assert 'col a' in col_nms
     assert 'col b' in col_nms
     assert len(col_nms) == 2
@@ -120,7 +122,7 @@ def test_extract_list_2nd_dict_keys():
         data_kind=rp.INDEX_KEYED,
     )
     mock_resp_json = LIST_2ND_DICT
-    col_nms = _ColGetter(FAKE_API_ID, api, mock_resp_json).get_col_names()
+    col_nms = get_col_names(FAKE_API_ID, api.get(COL_HDR_PATH), api.get(COL_HDR_KIND), mock_resp_json)
     assert 'date' in col_nms
     assert 'col a' in col_nms
     assert 'col b' in col_nms
@@ -161,7 +163,8 @@ def test_get_cols_from_keys():
             }
         ]
     }
-    col_nms = _ColGetter(FAKE_API_ID, api, mock_resp_json).get_col_names()
+    col_nms = get_col_names(FAKE_API_ID, api.get(COL_HDR_PATH),
+                            api.get(COL_HDR_KIND), mock_resp_json)
     assert ['these', 'are', 'the', 'col', 'names'] == col_nms
 
 
@@ -217,7 +220,7 @@ def test_get_cols_from_first_data_element():
             }
         ]
     }
-    col_nms = _ColGetter(FAKE_API_ID, api, mock_resp_json).get_col_names()
+    col_nms = get_col_names(FAKE_API_ID, api.get(COL_HDR_PATH), api.get(COL_HDR_KIND), mock_resp_json)
     assert ['these', 'are', 'the', 'col', 'names'] == col_nms
 
 
@@ -275,7 +278,8 @@ def test_get_cols_from_separate_list():
             }
         ]
     }
-    col_nms = _ColGetter(FAKE_API_ID, api, mock_resp_json).get_col_names()
+    col_nms = get_col_names(FAKE_API_ID, api.get(COL_HDR_PATH),
+                            api.get(COL_HDR_KIND), mock_resp_json)
     assert ['these', 'are', 'the', 'col', 'names'] == col_nms
 
 
@@ -328,7 +332,7 @@ def test_no_col_hdr_path():
         ]
     }
     with pytest.raises(Exception):
-        _ColGetter(FAKE_API_ID, api, mock_resp_json).get_col_names()
+        get_col_names(FAKE_API_ID, api.get(COL_HDR_PATH), api.get(COL_HDR_KIND), mock_resp_json)
 
 
 def test_no_col_hdr_kind():
@@ -381,7 +385,7 @@ def test_no_col_hdr_kind():
         ]
     }
     with pytest.raises(Exception):
-        _ColGetter(FAKE_API_ID, api, mock_resp_json).get_col_names()
+        get_col_names(FAKE_API_ID, api.get(COL_HDR_PATH), api.get(COL_HDR_KIND), mock_resp_json)
 
 
 def test_bad_col_hdr_path():
@@ -432,9 +436,8 @@ def test_bad_col_hdr_path():
             }
         ]
     }
-
     with pytest.raises(Exception):
-        _ColGetter(FAKE_API_ID, api, mock_resp_json).get_col_names()
+        get_col_names(FAKE_API_ID, api.get(COL_HDR_PATH), api.get(COL_HDR_KIND), mock_resp_json)
 
 
 def test_get_data_from_index_keyed():
