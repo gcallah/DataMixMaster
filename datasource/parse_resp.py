@@ -3,17 +3,14 @@
 Provides the ResponseParser class for parsing API responses
 into pandas DataFrames.
 """
-from json import JSONDecodeError
 from io import StringIO
 import typing as t
 from typing import Union
 
 import numpy as np
 import pandas as pd
-from requests.models import Response
 
 from exceptions.exceptions import APIConfigurationError
-from common.log import log_error
 
 import datasource.data_source as dsrc
 
@@ -48,38 +45,45 @@ VERTICAL = 'vertical'
 DEF_ORIENTATION = HORIZONTAL
 
 
-def extract_df(api_id: str,
-               api: dict,
-               resp: Response) -> t.Optional[pd.DataFrame]:
+def extract_df(api_id: str, api_info: dict,
+               api_data) -> t.Optional[pd.DataFrame]:
     """
-    Returns API data as pandas DataFrame
+    Returns JSON (or other format) data as pandas DataFrame
+    (Should be DataSet instead, thus the name.)
     """
-    if _unparsable_response(resp):
-        return None
-    df = _extract_fmt(api_id, api, resp)
-    return _orient(df, api)
+    df = create_dset(api_id, api_info, api_data)
+    return _orient(df, api_info.get(ORIENTATION, VERTICAL))
 
 
-def _extract_fmt(api_id: str,
-                 api: dict,
-                 resp: Response) -> pd.DataFrame:
+def _get_hdr_line_num(api_info: dict) -> int:
+    hdr_line_num = api_info.get(dsrc.HDR_LINE_NO, 0)
+    if hdr_line_num:
+        hdr_line_num -= 1  # kludge because code counts from 0
+    print(f'Using {hdr_line_num=}')
+    return hdr_line_num
+
+
+def create_dset(api_id: str, api_info: dict, api_data):
     """
     Extracts a DataFrame from a format.
+    This *should* be extracting a DataSet instead, thus the name.
     """
-    fmt = api.get(FORMAT, DEF_FORMAT)
+    fmt = api_info.get(FORMAT, DEF_FORMAT)
     if fmt == JSON:
-        return _extract_from_json(api_id, api, resp)
+        dset = extract_from_json(api_id, api_info, api_data)
     elif fmt == CSV:
-        return _extract_from_csv(resp, api)
+        dset = extract_from_csv(_get_hdr_line_num(api_info),
+                                api_data)
     elif fmt == HTML:
-        return _extract_from_html(resp)
+        dset = extract_from_html(api_data)
+    return dset
 
 
-def _orient(df: pd.DataFrame, api: dict):
+def _orient(df: pd.DataFrame, orientation: str) -> pd.DataFrame:
     """
     Orients a DataSet so that it's vertical.
     """
-    if api.get(ORIENTATION) == HORIZONTAL:
+    if orientation == HORIZONTAL:
         df = df.T
         # Transposing the index might have made the top
         # row of the original table into the index - which
@@ -94,27 +98,24 @@ def _orient(df: pd.DataFrame, api: dict):
         # reset the index so it starts at 0, since that's what we expect to
         # have right after a response is parsed.
         df.index = np.arange(len(df))
-        return df
     return df
 
 
-def _extract_from_csv(resp: Response, api: dict) -> pd.DataFrame:
-    if header_line_no := api.get(dsrc.HDR_LINE_NO):
-        return pd.read_csv(StringIO(resp.text), header=header_line_no)
-    return pd.read_csv(StringIO(resp.text))
+def extract_from_csv(hdr_line_num, text) -> pd.DataFrame:
+    return pd.read_csv(StringIO(text), header=hdr_line_num)
 
 
-def _extract_from_html(resp: Response) -> pd.DataFrame:
-    return pd.read_html(resp.text)[0]
+def extract_from_html(text) -> pd.DataFrame:
+    return pd.read_html(text)[0]
 
 
-def _traverse(resp_json, api_id,
+def _traverse(api_data, api_id,
               data_path: list) -> Union[dict, list]:
     """
     Returns the dict or list in the json that is as close to the response's
     data as possible.
     """
-    resp_data = resp_json
+    resp_data = api_data
     for p in data_path:
         try:
             resp_data = resp_data[p]
@@ -153,16 +154,12 @@ def _assemble_df_dict(data_kind,
     return df_dict
 
 
-def _extract_from_json(api_id, api, resp) -> pd.DataFrame:
+def extract_from_json(api_id, api_info, api_data) -> pd.DataFrame:
     """
     Builds a DataFrame from the API response JSON.
     """
-    data_path = api.get(DATA_PATH)
-    data_kind = api.get(DATA_KIND)
-    try:
-        resp_json = resp.json()
-    except JSONDecodeError:
-        log_error(f"JSONDecodeError - raw response: {resp.text}")
+    data_path = api_info.get(DATA_PATH)
+    data_kind = api_info.get(DATA_KIND)
     if data_path is None:
         raise APIConfigurationError(
             f"Could not build DataSet from "
@@ -175,12 +172,8 @@ def _extract_from_json(api_id, api, resp) -> pd.DataFrame:
             f" call to API (id = {api_id}):"
             f" no data_kind specified."
         )
-    col_names = _ColGetter(
-        api_id=api_id,
-        api=api,
-        resp_json=resp_json
-    ).get_col_names()
-    data_stuff = _traverse(resp_json, api_id, data_path)
+    col_names = _ColGetter(api_id, api_info, api_data).get_col_names()
+    data_stuff = _traverse(api_data, api_id, data_path)
     df_dict = _assemble_df_dict(data_kind, data_stuff, col_names)
     return pd.DataFrame(df_dict)
 
@@ -207,11 +200,11 @@ class _ColGetter:
     """
     def __init__(self,
                  api_id: str,
-                 api: dict,
+                 api_info: dict,
                  resp_json: Union[dict, list]):
         self.api_id = api_id
-        self.col_hdr_path = api.get(COL_HDR_PATH)
-        self.col_hdr_kind = api.get(COL_HDR_KIND)
+        self.col_hdr_path = api_info.get(COL_HDR_PATH)
+        self.col_hdr_kind = api_info.get(COL_HDR_KIND)
         self.resp_json = resp_json
 
     def get_col_names(self) -> list:
@@ -295,7 +288,6 @@ def _extract_index_keyed_dict_cols(col_stuff: Union[dict, list]):
 def _extract_subseq_list_dict_key(col_stuff: Union[dict, list]):
     """
     Extracts column headers "col_1" and "col_2" from a json list of this form:
-
     [
         {
             "metadata1": "hello",
@@ -308,7 +300,6 @@ def _extract_subseq_list_dict_key(col_stuff: Union[dict, list]):
             }
         ]
     ]
-
     """
     assert isinstance(col_stuff, list)
     return [key for key in col_stuff[1][0]]
@@ -321,16 +312,3 @@ _COL_HDR_KIND_EXTRACTOR = {
     FIRST_INDEX_KEYED_DICT: _extract_index_keyed_dict_cols,
     SUBSEQ_LIST_DICT_KEYS: _extract_subseq_list_dict_key
 }
-
-
-CLIENT_ERR_LEAD_DIGIT = 4
-SERVER_ERR_LEAD_DIGIT = 5
-
-
-def _unparsable_response(resp: Response):
-    """
-    Returns True if we can't make a data set from the response.
-    """
-    return resp.status_code // 100 in [
-        CLIENT_ERR_LEAD_DIGIT, SERVER_ERR_LEAD_DIGIT
-    ]

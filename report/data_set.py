@@ -13,7 +13,7 @@ import pathlib
 import contextlib as ctxt
 import unittest.mock as mock
 from datetime import datetime
-from typing import List, Union, Optional
+from typing import List, Optional
 
 import pandas as pd
 import numpy as np
@@ -21,6 +21,7 @@ import typing
 import werkzeug.exceptions as wz
 
 import common.log as lg
+from exceptions.exceptions import APINotFoundError
 
 import datasource.domain as dom
 from datasource.col import Col
@@ -29,8 +30,8 @@ from datasource.colset import ColSet
 import datasource.primary_key as pk
 import datasource.dtype as dtyp
 import datasource.stype as styp
-from datasource.fetch_from_url import fetch_data
 from datasource.data_source import URL
+import datasource.data_source_repo as dsrc_repo
 import datasource.time_fmts as tfmt
 from datasource.parse_resp import extract_df, ORIENTATION, DEF_ORIENTATION
 
@@ -1032,56 +1033,53 @@ class DataSet(object):
             func(self)
 
 
-def from_api_call(api_id: Union[str, int]) -> Optional[DataSet]:
+def dset_from_raw_data(api_id: str) -> Optional[DataSet]:
     """
-    Call an API and return a DataSet from the response.
-    The call to the API should NOT be in here!
+    Return a DataSet from a data source's data.
     Parameters
     ----------
     api_id
-        The id of the api to be called.
+        The id of the api to be used.
 
     Returns
     -------
     DataSet
-        Constructed from the API's configuration and API call's response.
+        Constructed from the API's configuration and API's data.
     """
-    api, resp = fetch_data(api_id)
-    df = extract_df(api_id, api, resp)
+    api_info = dsrc_repo.get_data_source(api_id)
+    if not api_info:
+        raise APINotFoundError(f"No API found with id = {api_id}.")
+    api_data = dsrc_repo.get_data_source_data(api_id)
+    if not api_data:
+        return None
+    df = extract_df(api_id, api_info, api_data)
     if df is None:
         return None
-    if api.get(API_COLS):
-        _drop_cols(api, df)
-        df = make_pk(api, df)
-        cols = _cols_from_api_call(api, df)
-        _gen_new_col_nms(api, df, cols)
+    if api_info.get(API_COLS):
+        _drop_cols(api_info, df)
+        df = make_pk(api_info, df)
+        cols = _get_col_info(api_info, df)
+        _gen_new_col_nms(api_info, df, cols)
     else:
-        df = _drop_cols_deprecated(api, df)
-        df = add_cols(api, df)
-        df = _gen_new_col_nms_deprecated(api, df)
-        df = make_pk(api, df)
-        cols = _cols_from_api_call_deprecated(api, df)
+        df = _drop_cols_deprecated(api_info, df)
+        df = add_cols(api_info, df)
+        df = _gen_new_col_nms_deprecated(api_info, df)
+        df = make_pk(api_info, df)
+        cols = _col_dset_deprecated(api_info, df)
     return DataSet(
-        api.get(NAME),
-        api.get(DESCR),
+        api_info.get(NAME),
+        api_info.get(DESCR),
         tag=str(api_id),
-        dtype=api.get(DTYPE),
-        stype=api.get(STYPE),
-        our_hdrs=api.get('headers'),
-        # the response headers have type "CaseInsensitiveDict"
-        # defined in the requests library. For ease of use,
-        # we translate that to a normal python dict here. Keys
-        # are lower-cased.
-        api_resp_hdrs=dict(resp.headers.lower_items()),
+        dtype=api_info.get(DTYPE),
+        stype=api_info.get(STYPE),
+        our_hdrs=api_info.get('headers'),
         cols=cols,
         df=df,
-        orientation=api.get(ORIENTATION)
+        orientation=api_info.get(ORIENTATION)
     )
 
 
-def _cols_from_api_call(
-        api: dict,
-        df: pd.DataFrame) -> typing.List[Col]:
+def _get_col_info(api: dict, df: pd.DataFrame) -> typing.List[Col]:
     col_nms = list(df) if df is not None else []
     footnotes = {
         col.SOURCE: api.get(col.SOURCE) or api.get(DESCR),
@@ -1105,8 +1103,8 @@ def _get_domain(col_nm: str, api_cols: dict):
     return None
 
 
-def _cols_from_api_call_deprecated(api: dict,
-                                   df: pd.DataFrame) -> typing.List[Col]:
+def _col_dset_deprecated(api: dict,
+                         df: pd.DataFrame) -> typing.List[Col]:
     col_nms = list(df) if df is not None else None
     footnotes = {col.SOURCE: api.get(col.SOURCE) or api.get(DESCR),
                  col.LINK: api.get(col.LINK) or api.get(URL),
@@ -1484,18 +1482,18 @@ def make_test_dset(
 
 
 @ctxt.contextmanager
-def mock_from_api_call(dset: DataSet):
+def mock_dset_from_raw_data(dset: DataSet):
     """
-    For use in tests. Mocks the DataSet.from_api_call(...) method so that
+    For use in tests. Mocks the DataSet.dset_from_raw_data(...) method so that
     it returns the given dset.
 
     Syntax for use:
 
-    with mock_from_api_call(<dset>):
-        <code that relies on dset returned from DataSet.from_api_call(...)>
+    with mock_dset_from_raw_data(<dset>):
+    <code that relies on dset returned from DataSet.dset_from_raw_data(...)>
     """
-    with mock.patch("dataset.from_api_call") as from_api_call:
-        from_api_call.return_value = dset
+    with mock.patch("dataset.dset_from_raw_data") as dset_from_raw_data:
+        dset_from_raw_data.return_value = dset
         yield
 
 

@@ -189,6 +189,12 @@ class Hello(Resource):
         """
         return {MESSAGE: "Hello, World!"}
 
+    def post(self):
+        """
+        Just testing having post and get in the same class.
+        """
+        return {MESSAGE: "Hello, World!"}
+
 
 EP_MAP = 'Endpoint Map'
 
@@ -640,7 +646,8 @@ SUBSET = 'subset'
 class APIs(Resource):
     """
     This endpoint lists all available external APIs.
-    If `cat` is filled in get only APIs for that category.
+    If `cat` is present get APIs only for that category.
+    If `subset` is present get APIs only for that subset.
     """
     @api.doc(params={
         CAT: "If not None, get just this category.",
@@ -653,7 +660,8 @@ class APIs(Resource):
         Responds with a full listing of all active APIs.
         """
         args = acmn.get_args(request)
-        return dsrc_repo.get_data_sources(cat_code=args.get(CAT))
+        return dsrc_repo.get_data_sources(cat_code=args.get(CAT),
+                                          subset=args.get(SUBSET))
 
 
 @api_data.route(f'/{LIST}')

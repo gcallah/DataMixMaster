@@ -212,7 +212,7 @@ class AQLSourceID(AQLField):
         lg.log_debug(
             f"Exec'ing AQLSourceID: for api_id={self.value}."
         )
-        dset = ds.from_api_call(self.value)
+        dset = ds.dset_from_raw_data(self.value)
         if not dset:
             # If we could not construct a DataSet from an API call,
             # we immediately stop exec'ing our AQL program.
