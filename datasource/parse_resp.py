@@ -201,11 +201,11 @@ class _ColGetter:
     def __init__(self,
                  api_id: str,
                  api_info: dict,
-                 resp_json: Union[dict, list]):
+                 api_data: Union[dict, list]):
         self.api_id = api_id
         self.col_hdr_path = api_info.get(COL_HDR_PATH)
         self.col_hdr_kind = api_info.get(COL_HDR_KIND)
-        self.resp_json = resp_json
+        self.api_data = api_data
 
     def get_col_names(self) -> list:
         """
@@ -223,37 +223,40 @@ class _ColGetter:
                 f" call to API (id = {self.api_id}):"
                 f" no col_hrd_kind specified."
             )
-        col_stuff = self._traverse(self.col_hdr_path)
-        return self._extract(col_stuff)
+        col_names = find_col_names(self.api_id,
+                                   self.api_data,
+                                   self.col_hdr_path)
+        return make_col_nm_list(self.col_hdr_kind, col_names)
 
-    def _traverse(self,
-                  path: list) -> Union[dict, list]:
-        """
-        Returns the dict or list in the json that is as close to the response's
-        column names as possible.
-        """
-        x = self.resp_json
-        for p in path:
-            try:
-                x = x[p]
-            except KeyError:
-                raise APIConfigurationError(
-                    f"API (id = {self.api_id}) has invalid col_hdr_path."
-                )
-        return x
 
-    def _extract(self,
-                 col_stuff: dict or list) -> list:
-        """
-        Makes a list of column names from the part of the json response
-        that has the column information.
-        """
-        if self.col_hdr_kind not in _COL_HDR_KIND_EXTRACTOR:
+def find_col_names(api_id: str, api_data: dict,
+                   path: list) -> Union[dict, list]:
+    """
+    Traverse a (possibly) nested structure to find the column
+    names of the data.
+    """
+    search_loc = api_data
+    for p in path:
+        try:
+            search_loc = search_loc[p]
+        except KeyError:
             raise APIConfigurationError(
-                f"Unknown col_hdr_kind: {self.col_hdr_kind}."
+                f"API (id = {api_id}) has invalid col_hdr_path."
             )
-        extractor = _COL_HDR_KIND_EXTRACTOR[self.col_hdr_kind]
-        return extractor(col_stuff)
+    return search_loc
+
+
+def make_col_nm_list(col_hdr_kind, col_stuff: dict or list) -> list:
+    """
+    Makes a list of column names from the part of the json response
+    that has the column information.
+    """
+    if col_hdr_kind not in _COL_HDR_KIND_EXTRACTOR:
+        raise APIConfigurationError(
+            f"Unknown col_hdr_kind: {col_hdr_kind}."
+        )
+    extractor = _COL_HDR_KIND_EXTRACTOR[col_hdr_kind]
+    return extractor(col_stuff)
 
 
 def _extract_key_cols(col_stuff: Union[dict, list]):
