@@ -172,7 +172,10 @@ def extract_from_json(api_id, api_info, api_data) -> pd.DataFrame:
             f" call to API (id = {api_id}):"
             f" no data_kind specified."
         )
-    col_names = _ColGetter(api_id, api_info, api_data).get_col_names()
+    col_names = get_col_names(api_id,
+                              api_info.get(COL_HDR_PATH),
+                              api_info.get(COL_HDR_KIND),
+                              api_data)
     data_stuff = _traverse(api_data, api_id, data_path)
     df_dict = _assemble_df_dict(data_kind, data_stuff, col_names)
     return pd.DataFrame(df_dict)
@@ -194,66 +197,59 @@ def _extract_df_subsequent_list_dict_values(data_stuff: dict, col_names: list):
     return df_dict
 
 
-class _ColGetter:
+def get_col_names(api_id,
+                  col_hdr_path,
+                  col_hdr_kind,
+                  api_data) -> list:
     """
-    For parsing column names from a json API response.
+    Gets the names of the DataSet's columns.
     """
-    def __init__(self,
-                 api_id: str,
-                 api_info: dict,
-                 resp_json: Union[dict, list]):
-        self.api_id = api_id
-        self.col_hdr_path = api_info.get(COL_HDR_PATH)
-        self.col_hdr_kind = api_info.get(COL_HDR_KIND)
-        self.resp_json = resp_json
+    if col_hdr_path is None:
+        raise APIConfigurationError(
+            f"Could not build DataSet from "
+            f" call to API (id = {api_id}):"
+            f" no col_hrd_path specified."
+        )
+    if col_hdr_kind is None:
+        raise APIConfigurationError(
+            f"Could not build DataSet from "
+            f" call to API (id = {api_id}):"
+            f" no col_hrd_kind specified."
+        )
+    col_names = find_col_names(api_id,
+                               api_data,
+                               col_hdr_path)
+    return make_col_nm_list(col_hdr_kind, col_names)
 
-    def get_col_names(self) -> list:
-        """
-        Gets the names of the DataSet's columns.
-        """
-        if self.col_hdr_path is None:
-            raise APIConfigurationError(
-                f"Could not build DataSet from "
-                f" call to API (id = {self.api_id}):"
-                f" no col_hrd_path specified."
-            )
-        if self.col_hdr_kind is None:
-            raise APIConfigurationError(
-                f"Could not build DataSet from "
-                f" call to API (id = {self.api_id}):"
-                f" no col_hrd_kind specified."
-            )
-        col_stuff = self._traverse(self.col_hdr_path)
-        return self._extract(col_stuff)
 
-    def _traverse(self,
-                  path: list) -> Union[dict, list]:
-        """
-        Returns the dict or list in the json that is as close to the response's
-        column names as possible.
-        """
-        x = self.resp_json
-        for p in path:
-            try:
-                x = x[p]
-            except KeyError:
-                raise APIConfigurationError(
-                    f"API (id = {self.api_id}) has invalid col_hdr_path."
-                )
-        return x
-
-    def _extract(self,
-                 col_stuff: dict or list) -> list:
-        """
-        Makes a list of column names from the part of the json response
-        that has the column information.
-        """
-        if self.col_hdr_kind not in _COL_HDR_KIND_EXTRACTOR:
+def find_col_names(api_id: str, api_data: dict,
+                   path: list) -> Union[dict, list]:
+    """
+    Traverse a (possibly) nested structure to find the column
+    names of the data.
+    """
+    search_loc = api_data
+    for p in path:
+        try:
+            search_loc = search_loc[p]
+        except KeyError:
             raise APIConfigurationError(
-                f"Unknown col_hdr_kind: {self.col_hdr_kind}."
+                f"API (id = {api_id}) has invalid col_hdr_path."
             )
-        extractor = _COL_HDR_KIND_EXTRACTOR[self.col_hdr_kind]
-        return extractor(col_stuff)
+    return search_loc
+
+
+def make_col_nm_list(col_hdr_kind, col_stuff: dict or list) -> list:
+    """
+    Makes a list of column names from the part of the json response
+    that has the column information.
+    """
+    if col_hdr_kind not in _COL_HDR_KIND_EXTRACTOR:
+        raise APIConfigurationError(
+            f"Unknown col_hdr_kind: {col_hdr_kind}."
+        )
+    extractor = _COL_HDR_KIND_EXTRACTOR[col_hdr_kind]
+    return extractor(col_stuff)
 
 
 def _extract_key_cols(col_stuff: Union[dict, list]):
