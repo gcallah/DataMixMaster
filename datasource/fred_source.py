@@ -66,6 +66,7 @@ class FredSource(jsrc.JsonSource, usrc.UrlSource):
 
 FAKE_FRED_ID = 'YEEGADS67'
 GOOD_FRED_JSON = {
+    CREATOR: FRED,
     dsrc.NAME: 'A fine FRED name',
     dsrc.CAT_CODE: dsrc.A_KNOWN_CAT_CODE,
     dsrc.STYPE: dsrc.DAILY,

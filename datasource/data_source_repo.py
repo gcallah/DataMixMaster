@@ -95,7 +95,7 @@ CREATOR_MAP = {
 }
 
 
-def data_source_factory(api_info: dict) -> dsrc.DataSource:
+def dsrc_factory(api_info: dict) -> dsrc.DataSource:
     """
     Build the correct type of DataSource based upon its creator.
     """
@@ -109,14 +109,14 @@ def add_data_source(jdata, repo=data_srcs):
     Adds a data source with no connection to the db.
     (For a user file, for instance.)
     """
-    data_srcs.insert(jdata)
+    repo.insert(jdata)
 
 
 def load_data_source(api_id, repo=data_srcs):
     """
     Loads a data source from the db.
     """
-    return data_srcs.load_one(api_id)
+    return repo.load_one(api_id)
 
 
 def get_ds_stype(api_id: str, repo=data_srcs) -> dict:

@@ -2,6 +2,7 @@ import pytest
 
 import datasource.data_source_repo as dsrc_repo
 import datasource.data_source as dsrc
+import datasource.fred_source as fsrc
 
 
 BAD_ID = 'We should never get this as an ID!'
@@ -12,9 +13,14 @@ TEST_DSRC = dsrc.GOOD_DSRC_JSON
 TEST_DSRC2 = dsrc.GOOD_DSRC_JSON
 
 
-def test_data_source_factory():
-    ds = dsrc_repo.data_source_factory(TEST_DSRC)
+def test_dsrc_factory():
+    ds = dsrc_repo.dsrc_factory(TEST_DSRC)
     assert isinstance(ds, dsrc.DataSource)
+
+
+def test_dsrc_factory_fred():
+    fs = dsrc_repo.dsrc_factory(fsrc.GOOD_FRED_JSON)
+    assert isinstance(fs, fsrc.FredSource)
 
 
 def test_good_ds_insert():
