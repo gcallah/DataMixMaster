@@ -401,21 +401,6 @@ class DataSource():
         return self.data
 
 
-# constants to be used for tests only
-MOCK_REQ = 'MOCK_REQ'
-MOCK_RESP_CODE = OK
-MOCK_RESP_DATA = {"observations": [
-                {"date": "2020-01-01",
-                 "col1": 1,
-                 "col2": 2
-                 },
-                {"date": "2020-02-01",
-                 "col1": 3,
-                 "col2": 4
-                 }
-            ]}
-
-
 def make_data_req(api_info: dict) -> Response:
     """
     Make an API request.
@@ -469,6 +454,20 @@ def _sub_var_params(api_info: dict):
             api_info[PARAMS] = dict()
         api_info[PARAMS][key] = val
 
+
+# constants to be used for tests
+MOCK_REQ = 'MOCK_REQ'
+MOCK_RESP_CODE = OK
+MOCK_RESP_DATA = {"observations": [
+                {"date": "2020-01-01",
+                 "col1": 1,
+                 "col2": 2
+                 },
+                {"date": "2020-02-01",
+                 "col1": 3,
+                 "col2": 4
+                 }
+            ]}
 
 GOOD_DSRC_JSON = {API_ID: '111111',
                   NAME: 'hello world',

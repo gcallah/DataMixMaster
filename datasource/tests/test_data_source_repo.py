@@ -12,6 +12,11 @@ TEST_DSRC = dsrc.GOOD_DSRC_JSON
 TEST_DSRC2 = dsrc.GOOD_DSRC_JSON
 
 
+def test_data_source_factory():
+    ds = dsrc_repo.data_source_factory(TEST_DSRC)
+    assert isinstance(ds, dsrc.DataSource)
+
+
 def test_good_ds_insert():
     TEST_DS_REPO.insert(TEST_DSRC)
     TEST_DS_REPO.insert(TEST_DSRC2)
