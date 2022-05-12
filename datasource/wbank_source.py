@@ -98,6 +98,7 @@ TEST_INDICATOR = 'T.E.S.T'
 good_wsrc_json = dsrc.GOOD_DSRC_JSON.copy()
 good_wsrc_json[COUNTRY] = TEST_COUNTRY
 good_wsrc_json[INDICATOR] = TEST_INDICATOR
+good_wsrc_json[dsrc.CREATOR] = WBANK
 
 
 def get_form_flds() -> list:

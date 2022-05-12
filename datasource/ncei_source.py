@@ -63,6 +63,7 @@ good_ncei_json = dsrc.GOOD_DSRC_JSON.copy()
 good_ncei_json[URL] = 'http://some.fake.url'
 good_ncei_json[PK_NM] = 'Year'
 good_ncei_json[PK_FMT] = '%Y'
+good_ncei_json[CREATOR] = NCEI
 
 
 NCEI_FORM = (usrc.URL_COMMON_FLDS

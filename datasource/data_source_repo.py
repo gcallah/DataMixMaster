@@ -101,6 +101,8 @@ def dsrc_factory(api_info: dict) -> dsrc.DataSource:
     """
     creator = api_info.get(dsrc.CREATOR, None)
     print(f'{creator=}')
+    if creator not in CREATOR_MAP:
+        raise KeyError(f'In dsrc_factory, bad {creator=}')
     return CREATOR_MAP[creator](api_info)
 
 
