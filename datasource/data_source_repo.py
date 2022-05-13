@@ -3,6 +3,9 @@ import data.apis as db_api
 import datasource.data_repo as repo
 
 import datasource.data_source as dsrc
+import datasource.wbank_source as wsrc
+import datasource.fred_source as fsrc
+import datasource.ncei_source as nsrc
 
 
 class DataSources(repo.Repo):
@@ -83,19 +86,39 @@ class DataSources(repo.Repo):
 data_srcs = DataSources()
 
 
-def add_data_source(jdata):
+CREATOR_MAP = {
+    None: dsrc.DataSource,
+    'DataSource': dsrc.DataSource,
+    nsrc.NCEI: nsrc.NceiSource,
+    fsrc.FRED: fsrc.FredSource,
+    wsrc.WBANK: wsrc.WBankSource,
+}
+
+
+def dsrc_factory(api_info: dict) -> dsrc.DataSource:
+    """
+    Build the correct type of DataSource based upon its creator.
+    """
+    creator = api_info.get(dsrc.CREATOR, None)
+    print(f'{creator=}')
+    if creator not in CREATOR_MAP:
+        raise KeyError(f'In dsrc_factory, bad {creator=}')
+    return CREATOR_MAP[creator](api_info)
+
+
+def add_data_source(jdata, repo=data_srcs):
     """
     Adds a data source with no connection to the db.
     (For a user file, for instance.)
     """
-    data_srcs.insert(jdata)
+    repo.insert(jdata)
 
 
-def load_data_source(api_id):
+def load_data_source(api_id, repo=data_srcs):
     """
     Loads a data source from the db.
     """
-    return data_srcs.load_one(api_id)
+    return repo.load_one(api_id)
 
 
 def get_ds_stype(api_id: str, repo=data_srcs) -> dict:

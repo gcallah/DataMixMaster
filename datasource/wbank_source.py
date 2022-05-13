@@ -65,6 +65,9 @@ class WBankSource(jsrc.JsonSource, usrc.UrlSource):
         self.flds[dsrc.APISUBSET] = {'KouKou': 1, 'SFA': 1, 'Africa': 1}
 
     def __init__(self, flds):
+        """
+        Missing COUNTRY or INDICATOR will raise KeyError.
+        """
         super().__init__(flds)
         self.flds[dsrc.URL] = wb_url_from_parts(flds[COUNTRY], flds[INDICATOR])
         self.flds[dsrc.API_ID] = flds[COUNTRY] + '.' + flds[INDICATOR]
@@ -98,6 +101,10 @@ TEST_INDICATOR = 'T.E.S.T'
 good_wsrc_json = dsrc.GOOD_DSRC_JSON.copy()
 good_wsrc_json[COUNTRY] = TEST_COUNTRY
 good_wsrc_json[INDICATOR] = TEST_INDICATOR
+good_wsrc_json[dsrc.CREATOR] = WBANK
+# This bad one is missing the COUNTRY and INDICATOR fields:
+bad_wsrc_json = dsrc.GOOD_DSRC_JSON.copy()
+bad_wsrc_json[dsrc.CREATOR] = WBANK
 
 
 def get_form_flds() -> list:

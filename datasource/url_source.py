@@ -6,7 +6,6 @@ import validators
 import common.form_filler as ff
 import datasource.domain as dom
 import datasource.stype as styp
-import datasource.fetch_from_url as ffu
 import datasource.data_source as dsrc
 import datasource.data_repo as repo
 
@@ -53,13 +52,19 @@ class UrlSource():
     """
     This is a mixin, not in the DataSource hierarchy.
     url -- duh! NOT an optional parameter for a URLSource.
+    This has to be cutover to fields method!
     """
-    def __init__(self, url, api_id=None, **kwargs):
+    def __init__(self, url):
         if not validators.url(url):
             raise ValueError(f'Invalid URL: {url=}')
-        self.url = url
-        if api_id:
-            self.API_ID = api_id
 
     def populate(self):
-        self.data = ffu.fetch_data(self.API_ID)
+        """
+        This isn't used now, but will be soon!
+        """
+        req = dsrc.make_data_req(self.to_json())
+        if self.flds[dsrc.FORMAT] == dsrc.JSON:
+            self.data = req.json()
+        else:
+            self.data = req.text
+        return self.data

@@ -2,14 +2,60 @@ import pytest
 
 import datasource.data_source_repo as dsrc_repo
 import datasource.data_source as dsrc
+import datasource.fred_source as fsrc
+import datasource.wbank_source as wsrc
+import datasource.ncei_source as nsrc
 
 
 BAD_ID = 'We should never get this as an ID!'
+BAD_CREATOR = 'This is a rubbish creator!'
 
 TEST_DS_REPO = dsrc_repo.DataSources()
 # These get random huge IDs so they should be different!
 TEST_DSRC = dsrc.GOOD_DSRC_JSON
 TEST_DSRC2 = dsrc.GOOD_DSRC_JSON
+
+
+def test_dsrc_factory():
+    ds = dsrc_repo.dsrc_factory(TEST_DSRC)
+    assert isinstance(ds, dsrc.DataSource)
+
+
+def test_dsrc_factory_bad_creator():
+    bad_dsrc = TEST_DSRC.copy()
+    bad_dsrc[dsrc.CREATOR] = BAD_CREATOR
+    with pytest.raises(KeyError):
+        bds = dsrc_repo.dsrc_factory(bad_dsrc)
+
+
+def test_dsrc_factory_fred():
+    fs = dsrc_repo.dsrc_factory(fsrc.GOOD_FRED_JSON)
+    assert isinstance(fs, fsrc.FredSource)
+
+
+def test_dsrc_factory_bad_fred():
+    with pytest.raises(KeyError):
+        bds = dsrc_repo.dsrc_factory(fsrc.BAD_FRED_JSON)
+
+
+def test_dsrc_factory_wbank():
+    ws = dsrc_repo.dsrc_factory(wsrc.good_wsrc_json)
+    assert isinstance(ws, wsrc.WBankSource)
+
+
+def test_dsrc_factory_bad_wbank():
+    with pytest.raises(KeyError):
+        bds = dsrc_repo.dsrc_factory(wsrc.bad_wsrc_json)
+
+
+def test_dsrc_factory_ncei():
+    ns = dsrc_repo.dsrc_factory(nsrc.good_ncei_json)
+    assert isinstance(ns, nsrc.NceiSource)
+
+
+def test_dsrc_factory_bad_ncei():
+    with pytest.raises(KeyError):
+        bds = dsrc_repo.dsrc_factory(nsrc.bad_ncei_json)
 
 
 def test_good_ds_insert():

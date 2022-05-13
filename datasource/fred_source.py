@@ -65,12 +65,16 @@ class FredSource(jsrc.JsonSource, usrc.UrlSource):
 
 
 FAKE_FRED_ID = 'YEEGADS67'
-GOOD_FRED_JSON = {
+BAD_FRED_JSON = {
+    CREATOR: FRED,
     dsrc.NAME: 'A fine FRED name',
     dsrc.CAT_CODE: dsrc.A_KNOWN_CAT_CODE,
     dsrc.STYPE: dsrc.DAILY,
-    SERIES_ID: FAKE_FRED_ID,
 }
+# GOOD_FRED_JSON should be changed to lowercase at some point.
+GOOD_FRED_JSON = BAD_FRED_JSON.copy()
+# Add necessary field:
+GOOD_FRED_JSON[SERIES_ID] = FAKE_FRED_ID
 
 FRED_FORM = (usrc.URL_COMMON_FLDS
              +
