@@ -38,19 +38,9 @@ FILESRC_COMMON_FLDS = [
 class FileSource():
     """
     This is a mixin, not in the DataSource hierarchy.
-    url -- duh! NOT an optional parameter for a FILESource.
     """
-    def __init__(self, url):
-        if not validators.url(url):
-            raise ValueError(f'Invalid FILE: {url=}')
+    def __init__(self):
+        pass
 
     def populate(self):
-        """
-        This isn't used now, but will be soon!
-        """
-        req = dsrc.make_data_req(self.to_json())
-        if self.flds[dsrc.FORMAT] == dsrc.JSON:
-            self.data = req.json()
-        else:
-            self.data = req.text
-        return self.data
+        pass
