@@ -383,7 +383,6 @@ class DataSource():
         """
         This is going to write this source to our db.
         """
-        print(f'{pass_phrase=}')
         if auth.phrase_ok(type(self).__name__, pass_phrase):
             return apis.create_api(self.to_json())
         else:
