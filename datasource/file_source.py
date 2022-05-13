@@ -11,7 +11,7 @@ import datasource.data_repo as repo
 DESCR_LEN = 255
 
 
-FILE_COMMON_FLDS = [
+FILESRC_COMMON_FLDS = [
     {
         ff.FLD_NM: dsrc.AUTH_KEY,
         ff.QSTN: 'Enter your authorization key:',

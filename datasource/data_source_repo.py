@@ -26,7 +26,6 @@ def dsrc_factory(api_info: dict) -> dsrc.DataSource:
     Build the correct type of DataSource based upon its creator.
     """
     creator = api_info.get(dsrc.CREATOR, None)
-    print(f'{creator=}; {api_info.get(dsrc.API_ID)=}')
     if creator not in CREATOR_MAP:
         raise KeyError(f'In dsrc_factory, bad {creator=}')
     return CREATOR_MAP[creator](api_info)
