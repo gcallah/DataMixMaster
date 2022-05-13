@@ -33,14 +33,29 @@ def test_dsrc_factory_fred():
     assert isinstance(fs, fsrc.FredSource)
 
 
+def test_dsrc_factory_bad_fred():
+    with pytest.raises(KeyError):
+        bds = dsrc_repo.dsrc_factory(fsrc.BAD_FRED_JSON)
+
+
 def test_dsrc_factory_wbank():
     ws = dsrc_repo.dsrc_factory(wsrc.good_wsrc_json)
     assert isinstance(ws, wsrc.WBankSource)
 
 
+def test_dsrc_factory_bad_wbank():
+    with pytest.raises(KeyError):
+        bds = dsrc_repo.dsrc_factory(wsrc.bad_wsrc_json)
+
+
 def test_dsrc_factory_ncei():
     ns = dsrc_repo.dsrc_factory(nsrc.good_ncei_json)
     assert isinstance(ns, nsrc.NceiSource)
+
+
+def test_dsrc_factory_bad_ncei():
+    with pytest.raises(KeyError):
+        bds = dsrc_repo.dsrc_factory(nsrc.bad_ncei_json)
 
 
 def test_good_ds_insert():

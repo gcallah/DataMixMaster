@@ -59,11 +59,13 @@ class NceiSource(csvsrc.CsvSource, usrc.UrlSource):
         self._ncei_defaults(flds)
 
 
-good_ncei_json = dsrc.GOOD_DSRC_JSON.copy()
+bad_ncei_json = dsrc.GOOD_DSRC_JSON.copy()
+bad_ncei_json[CREATOR] = NCEI
+# to be good, bad would need to add:
+good_ncei_json = bad_ncei_json.copy()
 good_ncei_json[URL] = 'http://some.fake.url'
 good_ncei_json[PK_NM] = 'Year'
 good_ncei_json[PK_FMT] = '%Y'
-good_ncei_json[CREATOR] = NCEI
 
 
 NCEI_FORM = (usrc.URL_COMMON_FLDS
