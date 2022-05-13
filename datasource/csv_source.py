@@ -29,6 +29,3 @@ class CsvSource(dsrc.DataSource):
                 raise ValueError(f'Invalid {flds[dsrc.KEY_TYPE]}.')
         else:
             self.flds[dsrc.KEY_TYPE] = pk.BY_COL_NM
-
-    def populate(self):
-        pass

@@ -8,6 +8,29 @@ import datasource.fred_source as fsrc
 import datasource.ncei_source as nsrc
 
 
+"""
+Here we use the factory pattern to create the sub-class of DataSource
+we need based on the CREATOR field in the api_info.
+"""
+CREATOR_MAP = {
+    None: dsrc.DataSource,
+    'DataSource': dsrc.DataSource,
+    nsrc.NCEI: nsrc.NceiSource,
+    fsrc.FRED: fsrc.FredSource,
+    wsrc.WBANK: wsrc.WBankSource,
+}
+
+
+def dsrc_factory(api_info: dict) -> dsrc.DataSource:
+    """
+    Build the correct type of DataSource based upon its creator.
+    """
+    creator = api_info.get(dsrc.CREATOR, None)
+    if creator not in CREATOR_MAP:
+        raise KeyError(f'In dsrc_factory, bad {creator=}')
+    return CREATOR_MAP[creator](api_info)
+
+
 class DataSources(repo.Repo):
     """
     We will maintain 3 "indices" here: API_ID, cat_code, and subset.
@@ -24,10 +47,12 @@ class DataSources(repo.Repo):
     def insert(self, jdata):
         """
         If API_ID not present, KeyError will be raised.
+        We use the factory from above to determine which type
+        of DataSource we need.
         """
         dsrc_id = jdata[dsrc.API_ID]
         self.json[dsrc_id] = jdata
-        super().insert(dsrc_id, dsrc.DataSource(jdata))
+        super().insert(dsrc_id, dsrc_factory(jdata))
         if dsrc.CAT_CODE in jdata:
             self._add_dsrc_to_cat(jdata[dsrc.CAT_CODE],
                                   dsrc_id)
@@ -84,26 +109,6 @@ class DataSources(repo.Repo):
 
 
 data_srcs = DataSources()
-
-
-CREATOR_MAP = {
-    None: dsrc.DataSource,
-    'DataSource': dsrc.DataSource,
-    nsrc.NCEI: nsrc.NceiSource,
-    fsrc.FRED: fsrc.FredSource,
-    wsrc.WBANK: wsrc.WBankSource,
-}
-
-
-def dsrc_factory(api_info: dict) -> dsrc.DataSource:
-    """
-    Build the correct type of DataSource based upon its creator.
-    """
-    creator = api_info.get(dsrc.CREATOR, None)
-    print(f'{creator=}')
-    if creator not in CREATOR_MAP:
-        raise KeyError(f'In dsrc_factory, bad {creator=}')
-    return CREATOR_MAP[creator](api_info)
 
 
 def add_data_source(jdata, repo=data_srcs):
