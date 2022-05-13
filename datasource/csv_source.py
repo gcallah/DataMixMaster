@@ -7,6 +7,8 @@ import datasource.data_source as dsrc
 import datasource.primary_key as pk
 
 HDR_LINE_NO = 'header_line_no'
+PK_NM = 'pk_nm'
+PK_FMT = 'pk_fmt'
 
 
 class CsvSource(dsrc.DataSource):
