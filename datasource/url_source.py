@@ -52,7 +52,6 @@ class UrlSource():
     """
     This is a mixin, not in the DataSource hierarchy.
     url -- duh! NOT an optional parameter for a URLSource.
-    This has to be cutover to fields method!
     """
     def __init__(self, url):
         if not validators.url(url):
