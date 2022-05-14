@@ -18,8 +18,8 @@ BIG_NUM = 1000000000000
 CITE_DEFAULT = 'National Centers for Environmental Information'
 
 BY_COL_NM = pk.BY_COL_NM
-PK_NM = 'pk_nm'
-PK_FMT = 'pk_fmt'
+PK_NM = csvsrc.PK_NM
+PK_FMT = csvsrc.PK_FMT
 VALUE_COL = 'Value'
 RENAME = 'rename'
 RENAME_QSTN = f'If this data contains a col named {VALUE_COL}, '

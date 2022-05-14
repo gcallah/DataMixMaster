@@ -8,6 +8,7 @@ import datasource.data_source as dsrc
 import datasource.fred_source as fsrc
 import datasource.ncei_source as nsrc
 import datasource.wbank_source as wsrc
+import datasource.csv_file as csrc
 
 
 NO_PERMISSION = dsrc.NO_PERMISSION
@@ -15,13 +16,15 @@ NO_PERMISSION = dsrc.NO_PERMISSION
 WBANK = wsrc.WBANK
 FRED = fsrc.FRED
 NCEI = nsrc.NCEI
+CSVFILE = csrc.CSVFILE
 
-VALID_SOURCES = [FRED, NCEI, WBANK]
+VALID_SOURCES = [FRED, NCEI, WBANK, CSVFILE]
 
 SOURCE_MAP = {
     FRED: 'St. Louis Fed',
     NCEI: 'National Center for Environmental Information',
     WBANK: 'The World Bank',
+    CSVFILE: 'Upload a CSV file',
 }
 
 FORM_FLDS = 'form fields'
@@ -41,7 +44,11 @@ SOURCE_FUNCS = {
     WBANK: {
         FORM_FLDS: wsrc.get_form_flds,
         FROM_JSON: wsrc.WBankSource.from_json,
-    }
+    },
+    CSVFILE: {
+        FORM_FLDS: csrc.get_form_flds,
+        FROM_JSON: csrc.CsvFileSource.from_json,
+    },
 }
 
 

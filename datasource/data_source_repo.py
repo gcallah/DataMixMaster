@@ -6,6 +6,7 @@ import datasource.data_source as dsrc
 import datasource.wbank_source as wsrc
 import datasource.fred_source as fsrc
 import datasource.ncei_source as nsrc
+import datasource.csv_file as csrc
 
 
 """
@@ -14,10 +15,11 @@ we need based on the CREATOR field in the api_info.
 """
 CREATOR_MAP = {
     None: dsrc.DataSource,
-    'DataSource': dsrc.DataSource,
+    dsrc.DATASOURCE: dsrc.DataSource,
     nsrc.NCEI: nsrc.NceiSource,
     fsrc.FRED: fsrc.FredSource,
     wsrc.WBANK: wsrc.WBankSource,
+    csrc.CSVFILE: csrc.CsvFileSource,
 }
 
 

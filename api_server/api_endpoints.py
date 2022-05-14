@@ -594,20 +594,20 @@ class AddNewDataSource(Resource):
         Should be idempotent!
         The model offered is only a sample: other fields are possible.
         """
-        print('In AddNewDataSource')
+        new_dsrc = None
         jdata = request.json
         try:
-            print(f'{jdata=}')
-            dsrc = adder.from_dict(source, jdata)
-            print(f'{dsrc=}')
+            new_dsrc = adder.from_dict(source, jdata)
         except Exception as err:
             raise wz.NotAcceptable(f'Data source initialization error: {err=}')
-        ret = dsrc.to_db(pass_phrase=jdata[adder.AUTH_KEY])
+        # to_db should be wrapped into repo code!
+        ret = new_dsrc.to_db(pass_phrase=jdata[adder.AUTH_KEY])
         if ret == adder.NO_PERMISSION:
             raise wz.Forbidden("You don't have permission to "
                                + "create this data source.")
 
-        dsrc_repo.add_data_source(dsrc.to_json())
+        print('Adding to repo.')
+        dsrc_repo.add_data_source(new_dsrc.to_json())
         return {MESSAGE: 'Data source added!'}
 
 

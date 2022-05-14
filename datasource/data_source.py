@@ -225,6 +225,7 @@ GOOD_SOURCE_COL = SourceCol(GOOD_COL_NM,
 GOOD_COL_JSON = {DROP: False,
                  RENAME: GOOD_COL_RENM,
                  DOMAIN: DOM_DEFAULT}
+DATASOURCE = 'DataSource'
 
 
 class DataSource():
@@ -276,9 +277,11 @@ class DataSource():
         """
         Shorten and simplify init by putting the checking in here.
         """
+        print('1')
         if not isinstance(flds[NAME], str):
             raise TypeError('Source name must be a string; '
                             + 'is {type(flds[NAME])=}')
+        print('2')
         if not repo.cat_exists(flds[CAT_CODE]):
             raise ValueError(f'Bad {flds[CAT_CODE]=}')
         if DTYPE in flds:
@@ -287,13 +290,15 @@ class DataSource():
                                  + f'{flds[DTYPE]=}'))
         else:
             self.flds[DTYPE] = TIME_SERIES
-        # the constructor checks stype:
+        print('3')
+        # the SType constructor checks stype:
         self.flds[STYPE] = styp.SType(flds[STYPE])
         if FORMAT in flds:
             if not dfmts.is_valid_fmt(flds[FORMAT]):
                 raise ValueError(f'Bad value for format: {flds[FORMAT]=}')
         else:
             self.flds[FORMAT] = JSON
+        print('4')
         if DOMAIN in flds:
             if not dom.is_valid_domain(flds[DOMAIN]):
                 raise ValueError(f'Bad value for domain: {flds[DOMAIN]=}')
@@ -305,6 +310,7 @@ class DataSource():
         if CITE in flds:
             if not isinstance(flds[CITE], str):
                 raise TypeError(f'Bad type for cite: {type(flds[CITE])=}')
+        print('5')
 
     def _fill_defaults(self, flds):
         if API_ID not in flds:
@@ -337,6 +343,7 @@ class DataSource():
         self.data = None  # Where to put the data.
         self.flds = flds.copy()
         self._fill_defaults(flds)
+        print('validating fields of DataSource')
         self._validate_flds(flds)
 
     def to_json(self):

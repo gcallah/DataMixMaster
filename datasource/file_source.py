@@ -17,6 +17,10 @@ FILESRC_COMMON_FLDS = [
         ff.QSTN: 'Enter your authorization key:',
     },
     {
+        ff.FLD_NM: dsrc.NAME,
+        ff.QSTN: 'What is the name of this data set?',
+    },
+    {
         ff.FLD_NM: dsrc.CAT_CODE,
         ff.QSTN: 'What category does this fall under?',
         ff.CHOICES: repo.fetch_cats()
