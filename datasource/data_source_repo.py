@@ -164,7 +164,6 @@ def get_data_source_data(api_id: str, repo=data_srcs) -> dict:
     """
     ds = get_data_source(api_id, repo)
     if not ds:
-        print(f'No data source found for {api_id=}')
         return None
     else:
         return ds.get_data()
