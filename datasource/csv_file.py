@@ -66,7 +66,6 @@ class CsvFileSource(csvsrc.CsvSource, flsrc.FileSource):
         """
         We don't write user data files to our DB.
         """
-        print('Calling csv to_db')
         pass
 
 
