@@ -9,8 +9,8 @@ import datasource.data_source as dsrc
 import datasource.url_source as usrc
 import datasource.json_source as jsrc
 from datasource.data_source import NAME, APISUBSET, CREATOR, SourceColSet
-from datasource.data_source import API_ID, CITE, COLS, DOMAIN
-from datasource.data_source import COL_HDR_PATH, COL_HDR_KIND
+from datasource.data_source import API_ID, CITE, COLS, DOMAIN, DOM_DEFAULT
+from datasource.data_source import COL_HDR_PATH, COL_HDR_KIND, URL
 from datasource.data_source import DATA_PATH, DATA_KIND, API_KEY_FLD
 
 
@@ -39,6 +39,7 @@ class FredSource(jsrc.JsonSource, usrc.UrlSource):
         No series id will raise key error.
         """
         self.flds[API_ID] = flds[SERIES_ID]
+        self.flds[URL] = FRED_URL
         # COL_HDR_PATH is a list because some APIs require traversing levels:
         self.flds[COL_HDR_PATH] = [FRED_OBSERVATIONS]
         self.flds[COL_HDR_KIND] = FRED_COL_HDR_KIND
@@ -54,9 +55,10 @@ class FredSource(jsrc.JsonSource, usrc.UrlSource):
         usrc.UrlSource.__init__(self, url=FRED_URL)
         self._fred_defaults(flds)
         self.flds[COLS] = SourceColSet({FRED_DATA_COL: {dsrc.RENAME:
-                                                        self.flds[NAME],
-                                                        dsrc.DOMAIN_TYPE:
-                                                        self.flds[DOMAIN]},
+                                                        flds[NAME],
+                                                        dsrc.DOMAIN:
+                                                        flds.get(DOMAIN,
+                                                                 DOM_DEFAULT)},
                                         RT_START: {dsrc.DROP: True},
                                         RT_END: {dsrc.DROP: True}})
         self.flds[dsrc.PARAMS] = {SERIES_ID: self.flds[SERIES_ID],
@@ -71,7 +73,6 @@ BAD_FRED_JSON = {
     dsrc.CAT_CODE: dsrc.A_KNOWN_CAT_CODE,
     dsrc.STYPE: dsrc.DAILY,
 }
-# GOOD_FRED_JSON should be changed to lowercase at some point.
 GOOD_FRED_JSON = BAD_FRED_JSON.copy()
 # Add necessary field:
 GOOD_FRED_JSON[SERIES_ID] = FAKE_FRED_ID

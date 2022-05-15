@@ -573,7 +573,7 @@ NEW_DS_FLDS = api.model('AddNewDataSource', {
     "name": fields.String,
     "cat_code": fields.String,
     "stype": fields.String,
-    "domain_type": fields.String,
+    "domain": fields.String,
     "descr": fields.String,
     "creator": fields.String,
     "cite": fields.String,

@@ -75,7 +75,7 @@ VAR_PARAMS = 'variable_params'
 # col fields:
 DROP = 'drop'
 RENAME = 'rename'
-DOMAIN_TYPE = 'domain_type'
+DOMAIN_TYPE = 'domain'  # eliminating old 'domain_type'!
 
 # in a col description:
 DICT_POS = 1
@@ -86,7 +86,7 @@ JSON = 'json'
 XML = 'xml'
 DEF_FMT = JSON
 
-DEF_API_SUBSET = {'KouKou': 1, 'SFA': 1, 'Africa': 0, 'Test': 1}
+DEF_API_SUBSET = {'KouKou': 1, 'SFA': 0, 'Africa': 0, 'Test': 0}
 
 
 def get_and_del_fld(flds, fld_nm, default=None):
@@ -319,6 +319,7 @@ class DataSource():
         if COLS not in flds:
             flds[COLS] = {}
         self.flds[COLS] = SourceColSet(flds[COLS])
+        self.flds[APISUBSET] = DEF_API_SUBSET
 
     def _gen_id(self, prefix=''):
         start_str = string.ascii_uppercase + string.digits
