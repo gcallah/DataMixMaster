@@ -59,7 +59,6 @@ def _get_hdr_line_num(api_info: dict) -> int:
     hdr_line_num = api_info.get(dsrc.HDR_LINE_NO, 0)
     if hdr_line_num:
         hdr_line_num -= 1  # kludge because code counts from 0
-    print(f'Using {hdr_line_num=}')
     return hdr_line_num
 
 
@@ -118,7 +117,6 @@ def find_data(api_data, api_id,
     resp_data = api_data
     for p in data_path:
         try:
-            print(f'{resp_data=}; trying to find {p=}')
             resp_data = resp_data[p]
         except KeyError:
             raise APIConfigurationError(
