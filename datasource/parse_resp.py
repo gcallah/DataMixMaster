@@ -109,7 +109,7 @@ def extract_from_html(text) -> pd.DataFrame:
     return pd.read_html(text)[0]
 
 
-def _traverse(api_data, api_id,
+def find_data(api_data, api_id,
               data_path: list) -> Union[dict, list]:
     """
     Returns the dict or list in the json that matches the response's
@@ -122,7 +122,7 @@ def _traverse(api_data, api_id,
             resp_data = resp_data[p]
         except KeyError:
             raise APIConfigurationError(
-                f"API (id = {api_id}) has invalid col_hdr_path."
+                f"API (id = {api_id}) has invalid data_path."
             )
     return resp_data
 
@@ -177,8 +177,8 @@ def extract_from_json(api_id, api_info, api_data) -> pd.DataFrame:
                               api_info.get(COL_HDR_PATH),
                               api_info.get(COL_HDR_KIND),
                               api_data)
-    data_stuff = _traverse(api_data, api_id, data_path)
-    df_dict = _assemble_df_dict(data_kind, data_stuff, col_names)
+    data = find_data(api_data, api_id, data_path)
+    df_dict = _assemble_df_dict(data_kind, data, col_names)
     return pd.DataFrame(df_dict)
 
 
