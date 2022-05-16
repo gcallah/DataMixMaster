@@ -228,12 +228,12 @@ def find_col_names(api_id: str, api_data: dict,
     names of the data.
     """
     search_loc = api_data
-    for p in path:
+    for next_key in path:
         try:
-            search_loc = search_loc[p]
+            search_loc = search_loc[next_key]
         except KeyError:
             raise APIConfigurationError(
-                f"API (id = {api_id}) has invalid col_hdr_path."
+                f'({api_id=}) has col_hdr_path problem; {next_key=}'
             )
     return search_loc
 
