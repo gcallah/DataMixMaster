@@ -405,19 +405,21 @@ class DataSource():
 def make_data_req(api_info: dict) -> Response:
     """
     Make an API request.
-
     `api_info` should be the json of a data source.
-
     If MOCK_REQ is set to "True", then no external call will be made and
     a stock response will be given.
     """
     if is_true(prms.get_prop(MOCK_REQ, "False")):
         return custom_resp(MOCK_RESP_DATA)
+    url = _bld_url(api_info)
+    headers = api_info.get(HEADERS)
+    payload = json.dumps(api_info.get(PAYLOAD))
+    method = api_info.get(METHOD, 'GET')
     return requests.request(
-        method=api_info.get(METHOD, 'GET'),
-        url=_bld_url(api_info),
-        headers=api_info.get(HEADERS),
-        data=json.dumps(api_info.get(PAYLOAD)))
+        method=method,
+        url=url,
+        headers=headers,
+        data=payload)
 
 
 def _bld_url(api_info: dict) -> str:

@@ -16,6 +16,7 @@ from datasource.data_source import DATA_PATH, DATA_KIND, API_KEY_FLD
 
 # A bunch o' constants for FRED:
 FRED = 'FRED'
+LIMIT = 'limit'
 FRED_OBSERVATIONS = 'observations'
 FRED_COL_HDR_KIND = 'key'
 FRED_DATA_KIND = 'value'
@@ -63,7 +64,8 @@ class FredSource(jsrc.JsonSource, usrc.UrlSource):
                                         RT_END: {dsrc.DROP: True}})
         self.flds[dsrc.PARAMS] = {SERIES_ID: self.flds[SERIES_ID],
                                   API_KEY_FLD: FRED_API_KEY,
-                                  FILE_TYPE_FLD: FILE_TYPE}
+                                  FILE_TYPE_FLD: FILE_TYPE,
+                                  LIMIT: 10000}
 
 
 FAKE_FRED_ID = 'YEEGADS67'

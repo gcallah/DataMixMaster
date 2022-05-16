@@ -112,12 +112,13 @@ def extract_from_html(text) -> pd.DataFrame:
 def _traverse(api_data, api_id,
               data_path: list) -> Union[dict, list]:
     """
-    Returns the dict or list in the json that is as close to the response's
-    data as possible.
+    Returns the dict or list in the json that matches the response's
+    data.
     """
     resp_data = api_data
     for p in data_path:
         try:
+            print(f'{resp_data=}; trying to find {p=}')
             resp_data = resp_data[p]
         except KeyError:
             raise APIConfigurationError(

@@ -513,14 +513,12 @@ class STypeMap(Resource):
             seen_stypes = []
             for dsrc_id in args[prms.API_IDS].split(','):
                 stype_id = dsrc_repo.get_ds_stype(dsrc_id)
-                print(f'appending {stype_id=}')
                 seen_stypes.append(stype_id)
             to_del = []
             for stype_id in stype_map:
                 if stype_id not in seen_stypes:
                     to_del.append(stype_id)
             for stype_id in to_del:
-                print(f'deleting {stype_id=}')
                 del stype_map[stype_id]
         return {STYPE_MAP: stype_map}
 
@@ -709,7 +707,10 @@ class APIData(Resource):
         # let's see if we need format!
         # args = acmn.get_args(request)
         # fmt = args.get(FMT, dfmt.JSON)
+        print('Getting data source data in APIData')
         data = dsrc_repo.get_data_source_data(api_id)
+        if not data:
+            raise wz.NotFound(f'No data for {api_id=}')
         return {"API data": data}
 
 

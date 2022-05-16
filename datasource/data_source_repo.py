@@ -30,7 +30,12 @@ def dsrc_factory(api_info: dict) -> dsrc.DataSource:
     creator = api_info.get(dsrc.CREATOR, None)
     if creator not in CREATOR_MAP:
         raise KeyError(f'In dsrc_factory, bad {creator=}')
-    return CREATOR_MAP[creator](api_info)
+    created = CREATOR_MAP[creator](api_info)
+    if not isinstance(created, dsrc.DataSource):
+        print(f'Repo create failed for {api_info[dsrc.API_ID]=}')
+        return None
+    else:
+        return created
 
 
 class DataSources(repo.Repo):
@@ -54,7 +59,10 @@ class DataSources(repo.Repo):
         """
         dsrc_id = jdata[dsrc.API_ID]
         self.json[dsrc_id] = jdata
-        super().insert(dsrc_id, dsrc_factory(jdata))
+        new_dsrc = dsrc_factory(jdata)
+        if not new_dsrc:
+            return None
+        super().insert(dsrc_id, new_dsrc)
         if dsrc.CAT_CODE in jdata:
             self._add_dsrc_to_cat(jdata[dsrc.CAT_CODE],
                                   dsrc_id)
@@ -62,6 +70,7 @@ class DataSources(repo.Repo):
             for subset in jdata[dsrc.APISUBSET]:
                 if jdata[dsrc.APISUBSET][subset]:
                     self._add_dsrc_to_subset(subset, dsrc_id)
+        return new_dsrc
 
     def _add_dsrc_to_cat(self, cat_code, dsrc_id):
         if cat_code not in self.cats:
@@ -118,7 +127,7 @@ def add_data_source(jdata, repo=data_srcs):
     Adds a data source with no connection to the db.
     (For a user file, for instance.)
     """
-    repo.insert(jdata)
+    return repo.insert(jdata)
 
 
 def load_data_source(api_id, repo=data_srcs):
