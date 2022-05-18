@@ -6,6 +6,7 @@ for all data sources.
 import random
 import string
 import json
+from datetime import date
 from http.client import OK
 
 import requests
@@ -340,6 +341,8 @@ class DataSource():
         self.flds = flds.copy()
         self._fill_defaults(flds)
         self._validate_flds(flds)
+        # note when the record was created:
+        self.create_date = date.today().strftime("%d/%m/%Y")
 
     def to_json(self):
         """
