@@ -7,7 +7,6 @@ import common.form_filler as ff
 import datasource.primary_key as pk
 import datasource.data_source as dsrc
 import datasource.csv_source as csvsrc
-import datasource.url_source as usrc
 from datasource.data_source import CREATOR, URL, APISUBSET
 from datasource.data_source import API_ID, KEY_TYPE, CITE
 
@@ -29,7 +28,7 @@ RENAME_QSTN += f'col named {VALUE_COL}!)'
 MAND_FLDS = [PK_NM, PK_FMT]
 
 
-class NceiSource(csvsrc.CsvSource, usrc.UrlSource):
+class NceiSource(csvsrc.CsvSource):
     """
     Used for data from the National Center for Env. Info.
     Missing `PK_NM` or `PK_FMT` will raise key error.
@@ -50,9 +49,6 @@ class NceiSource(csvsrc.CsvSource, usrc.UrlSource):
 
     def __init__(self, flds):
         super().__init__(flds)
-        if URL not in flds:
-            raise KeyError('NceiSource must be passed a URL.')
-        usrc.UrlSource.__init__(self, url=flds[URL])
         if API_ID not in flds or flds[API_ID] is None:
             self.flds[API_ID] = self._gen_id()
         self._ncei_mand_flds(flds)

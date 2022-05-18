@@ -4,7 +4,6 @@ This is our class that describes FRED data sources.
 """
 import common.form_filler as ff
 import datasource.data_source as dsrc
-import datasource.url_source as usrc
 import datasource.json_source as jsrc
 from datasource.data_source import NAME, APISUBSET, CREATOR, SourceColSet
 from datasource.data_source import API_ID, CITE, COLS, DOMAIN, DOM_DEFAULT

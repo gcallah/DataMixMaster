@@ -3,14 +3,7 @@ Base class for data that comes from URLs.
 """
 import validators
 
-import common.form_filler as ff
-import datasource.domain as dom
-import datasource.stype as styp
 import datasource.data_source as dsrc
-import datasource.data_repo as repo
-
-
-DESCR_LEN = 255
 
 
 class UrlLoader():
@@ -19,8 +12,11 @@ class UrlLoader():
     url -- duh! NOT an optional parameter for a URLSource.
     """
     def __init__(self, url):
-        if not validators.url(url):
+        if url and not validators.url(url):
             raise ValueError(f'Invalid URL: {url=}')
+
+    def to_json(self):
+        return ''
 
     def load(self):
         """

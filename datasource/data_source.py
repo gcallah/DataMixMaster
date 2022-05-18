@@ -30,6 +30,8 @@ import datasource.stype as styp
 import datasource.url_loader as uldr
 
 RAND_ID_LEN = 12
+# guide number for front end forms:
+DESCR_LEN = 255
 
 TIME_SERIES = dtyp.TIME_SERIES
 NO_PERMISSION = -5
@@ -59,6 +61,7 @@ URL = 'url'
 PARAMS = 'params'
 APISUBSET = 'APIsubset'
 COUNTRY = 'country'
+CREATE_DATE = 'create_date'
 
 COL_HDR_PATH = 'col_hdr_path'
 COL_HDR_KIND = 'col_hdr_kind'
@@ -340,13 +343,17 @@ class DataSource():
         keys existence in flds, but just allow the key error to
         be raised.
         """
-        self.loader = uldr.UrlLoader()  # default is load from URL
+        # default is load from URL; sub-classes can use a different loader:
+        self.loader = uldr.UrlLoader(flds.get(URL, ''))
         self.data = None  # Where to put the data.
         self.flds = flds.copy()
         self._fill_defaults(flds)
         self._validate_flds(flds)
         # note when the record was created:
-        self.create_date = date.today().strftime("%d/%m/%Y")
+        if CREATE_DATE in flds:
+            self.create_date = flds[CREATE_DATE]
+        else:
+            self.create_date = date.today().strftime("%d/%m/%Y")
 
     def to_json(self):
         """

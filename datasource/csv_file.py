@@ -6,7 +6,7 @@ from random import randint
 import common.form_filler as ff
 import common.to_json as tjs
 import datasource.data_source as dsrc
-import datasource.file_source as flsrc
+import datasource.file_loader as fldr
 import datasource.csv_source as csvsrc
 
 # Constants for importing CSV files.
@@ -53,6 +53,7 @@ class CsvFileSource(csvsrc.CsvSource):
         self.flds[dsrc.API_ID] = self._gen_id()
         self._csvfile_mand_flds(flds)
         self._csvfile_defaults(flds)
+        self.loader = fldr.FileLoader()
 
     def to_json(self):
         """
@@ -70,7 +71,7 @@ class CsvFileSource(csvsrc.CsvSource):
 
 
 CSVFILE_FORM = (
-    flsrc.FILESRC_COMMON_FLDS
+    fldr.FILELDR_COMMON_FLDS
     + [
         {ff.FLD_NM: dsrc.CREATOR, ff.DEFAULT: CSVFILE, },
         {ff.FLD_NM: dsrc.HDR_LINE_NO,

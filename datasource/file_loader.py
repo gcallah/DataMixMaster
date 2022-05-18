@@ -11,7 +11,7 @@ import datasource.data_repo as repo
 DESCR_LEN = 255
 
 
-FILESRC_COMMON_FLDS = [
+FILELDR_COMMON_FLDS = [
     {
         ff.FLD_NM: dsrc.AUTH_KEY,
         ff.QSTN: 'Enter your authorization key:',
@@ -39,9 +39,9 @@ FILESRC_COMMON_FLDS = [
 ]
 
 
-class FileSource():
+class FileLoader():
     """
-    This is a mixin, not in the DataSource hierarchy.
+    Data sources from files will HAVE-A FileLoader.
     """
     def __init__(self):
         pass
