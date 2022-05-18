@@ -2,8 +2,6 @@
 This is our class that describes FRED data sources.
 (FRED is the St. Louis Fed's data site.)
 """
-import os
-
 import common.form_filler as ff
 import datasource.data_source as dsrc
 import datasource.url_source as usrc
@@ -25,9 +23,10 @@ FRED_DATA_COL = 'value'
 RT_START = 'realtime_start'
 RT_END = 'realtime_end'
 SERIES_ID = 'series_id'
-FRED_API_KEY = os.getenv('FAK', None)
 FILE_TYPE_FLD = 'file_type'
 FILE_TYPE = 'json'
+FRED_API_KEY = '26892ccbc0c367e7cbd799c6181ee8d6'
+RECORD_LIMIT = 10000  # so we dunna try to fetch tae much data
 
 
 class FredSource(jsrc.JsonSource, usrc.UrlSource):
@@ -65,7 +64,7 @@ class FredSource(jsrc.JsonSource, usrc.UrlSource):
         self.flds[dsrc.PARAMS] = {SERIES_ID: self.flds[SERIES_ID],
                                   API_KEY_FLD: FRED_API_KEY,
                                   FILE_TYPE_FLD: FILE_TYPE,
-                                  LIMIT: 10000}
+                                  LIMIT: RECORD_LIMIT}
 
 
 FAKE_FRED_ID = 'YEEGADS67'
