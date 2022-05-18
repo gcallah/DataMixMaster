@@ -8,7 +8,7 @@ import datasource.primary_key as pk
 import datasource.data_source as dsrc
 import datasource.csv_source as csvsrc
 from datasource.data_source import CREATOR, URL, APISUBSET
-from datasource.data_source import API_ID, KEY_TYPE, CITE
+from datasource.data_source import KEY_TYPE, CITE
 
 # A bunch o' constants for the National Center for Environmental Information:
 NCEI = 'NCEI'
@@ -49,8 +49,6 @@ class NceiSource(csvsrc.CsvSource):
 
     def __init__(self, flds):
         super().__init__(flds)
-        if API_ID not in flds or flds[API_ID] is None:
-            self.flds[API_ID] = self._gen_id()
         self._ncei_mand_flds(flds)
         self._ncei_defaults(flds)
 

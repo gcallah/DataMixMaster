@@ -333,6 +333,12 @@ class DataSource():
         return prefix.join(random.choice(start_str)
                            for i in range(RAND_ID_LEN))
 
+    def _create_loader(self, flds):
+        """
+        So descendants with special URL construction can override.
+        """
+        self.loader = uldr.UrlLoader(flds.get(URL, ''))
+
     def __init__(self, flds):
         """
         We are going to use a `flds` dictionary for the data source
@@ -343,10 +349,12 @@ class DataSource():
         keys existence in flds, but just allow the key error to
         be raised.
         """
-        # default is load from URL; sub-classes can use a different loader:
-        self.loader = uldr.UrlLoader(flds.get(URL, ''))
-        self.data = None  # Where to put the data.
         self.flds = flds.copy()
+        if not flds.get(API_ID, None):
+            self.flds[API_ID] = self._gen_id()
+        # default is load from URL; sub-classes can use a different loader:
+        self._create_loader(flds)
+        self.data = None  # Where to put the data.
         self._fill_defaults(flds)
         self._validate_flds(flds)
         # note when the record was created:

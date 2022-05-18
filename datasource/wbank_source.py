@@ -62,17 +62,18 @@ class WBankSource(jsrc.JsonSource):
         self.flds[dsrc.PARAMS] = WB_CONST_PARAMS
         self.flds[dsrc.APISUBSET] = {'KouKou': 1, 'SFA': 1, 'Africa': 1}
 
+    def _create_loader(self, flds):
+        if dsrc.URL not in self.flds:
+            self.flds[dsrc.URL] = wb_url_from_parts(flds[COUNTRY],
+                                                    flds[INDICATOR])
+
     def __init__(self, flds):
         """
         Missing COUNTRY or INDICATOR will raise KeyError, if we don't already
         have URL.
         """
         super().__init__(flds)
-        # older records did not record COUNTRY and INDICATOR separately from
-        # URL:
-        if dsrc.URL not in self.flds:
-            self.flds[dsrc.URL] = wb_url_from_parts(flds[COUNTRY],
-                                                    flds[INDICATOR])
+        if not flds.get(dsrc.API_ID, None):
             self.flds[dsrc.API_ID] = flds[COUNTRY] + '.' + flds[INDICATOR]
         self._wbank_defaults(flds)
 
