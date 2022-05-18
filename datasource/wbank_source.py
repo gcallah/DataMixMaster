@@ -6,7 +6,6 @@ import datasource.parse_resp as prsp
 import datasource.domain as dom
 import datasource.data_source as dsrc
 import datasource.json_source as jsrc
-import datasource.url_source as usrc
 
 
 # A bunch o' constants for WBANK:
@@ -41,11 +40,11 @@ def wb_url_from_parts(country, indic):
 
 
 # World Bank field names:
-COUNTRY = 'country'
+COUNTRY = dsrc.COUNTRY
 INDICATOR = 'indicator'
 
 
-class WBankSource(jsrc.JsonSource, usrc.UrlSource):
+class WBankSource(jsrc.JsonSource):
     """
     Used for data from the World Bank.
     """
@@ -63,23 +62,23 @@ class WBankSource(jsrc.JsonSource, usrc.UrlSource):
         self.flds[dsrc.PARAMS] = WB_CONST_PARAMS
         self.flds[dsrc.APISUBSET] = {'KouKou': 1, 'SFA': 1, 'Africa': 1}
 
+    def _create_loader(self, flds):
+        if dsrc.URL not in self.flds:
+            self.flds[dsrc.URL] = wb_url_from_parts(flds[COUNTRY],
+                                                    flds[INDICATOR])
+
     def __init__(self, flds):
         """
         Missing COUNTRY or INDICATOR will raise KeyError, if we don't already
         have URL.
         """
         super().__init__(flds)
-        # older records did not record COUNTRY and INDICATOR separately from
-        # URL:
-        if dsrc.URL not in self.flds:
-            self.flds[dsrc.URL] = wb_url_from_parts(flds[COUNTRY],
-                                                    flds[INDICATOR])
+        if not flds.get(dsrc.API_ID, None):
             self.flds[dsrc.API_ID] = flds[COUNTRY] + '.' + flds[INDICATOR]
-        usrc.UrlSource.__init__(self, url=self.flds[dsrc.URL])
         self._wbank_defaults(flds)
 
 
-WBANK_FORM = (usrc.URL_COMMON_FLDS
+WBANK_FORM = (dsrc.DSRC_COMMON_FLDS
               + [
                     {
                         ff.FLD_NM: dsrc.CREATOR,

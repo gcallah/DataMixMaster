@@ -9,6 +9,7 @@ def test_init_ncei_source():
     assert isinstance(new_nsrc, nsrc.NceiSource)
 
 
+@pytest.mark.skip('Must re-think blank URLs.')
 def test_init_ncei_source_missing_url():
     bad_json = nsrc.good_ncei_json
     del bad_json[URL]
