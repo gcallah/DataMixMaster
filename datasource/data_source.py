@@ -75,7 +75,7 @@ VAR_PARAMS = 'variable_params'
 # col fields:
 DROP = 'drop'
 RENAME = 'rename'
-DOMAIN_TYPE = 'domain_type'
+DOMAIN_TYPE = 'domain'  # eliminating old 'domain_type'!
 
 # in a col description:
 DICT_POS = 1
@@ -86,7 +86,7 @@ JSON = 'json'
 XML = 'xml'
 DEF_FMT = JSON
 
-DEF_API_SUBSET = {'KouKou': 1, 'SFA': 1, 'Africa': 0, 'Test': 1}
+DEF_API_SUBSET = {'KouKou': 1, 'SFA': 0, 'Africa': 0, 'Test': 0}
 
 
 def get_and_del_fld(flds, fld_nm, default=None):
@@ -319,6 +319,7 @@ class DataSource():
         if COLS not in flds:
             flds[COLS] = {}
         self.flds[COLS] = SourceColSet(flds[COLS])
+        self.flds[APISUBSET] = DEF_API_SUBSET
 
     def _gen_id(self, prefix=''):
         start_str = string.ascii_uppercase + string.digits
@@ -404,19 +405,21 @@ class DataSource():
 def make_data_req(api_info: dict) -> Response:
     """
     Make an API request.
-
     `api_info` should be the json of a data source.
-
     If MOCK_REQ is set to "True", then no external call will be made and
     a stock response will be given.
     """
     if is_true(prms.get_prop(MOCK_REQ, "False")):
         return custom_resp(MOCK_RESP_DATA)
+    url = _bld_url(api_info)
+    headers = api_info.get(HEADERS)
+    payload = json.dumps(api_info.get(PAYLOAD))
+    method = api_info.get(METHOD, 'GET')
     return requests.request(
-        method=api_info.get(METHOD, 'GET'),
-        url=_bld_url(api_info),
-        headers=api_info.get(HEADERS),
-        data=json.dumps(api_info.get(PAYLOAD)))
+        method=method,
+        url=url,
+        headers=headers,
+        data=payload)
 
 
 def _bld_url(api_info: dict) -> str:

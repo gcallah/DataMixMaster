@@ -2,7 +2,6 @@
 This is our class that describes World Bank's data sources.
 """
 import common.form_filler as ff
-import data.apis as api_db
 import datasource.parse_resp as prsp
 import datasource.domain as dom
 import datasource.data_source as dsrc
@@ -114,12 +113,6 @@ bad_wsrc_json[dsrc.CREATOR] = WBANK
 
 def get_form_flds() -> list:
     return WBANK_FORM
-
-
-def from_db(api_id):
-    flds = api_db.fetch_API(api_id)
-    print(f'{flds=}')
-    return 'What?'
 
 
 def main():

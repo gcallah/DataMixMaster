@@ -59,7 +59,6 @@ def _get_hdr_line_num(api_info: dict) -> int:
     hdr_line_num = api_info.get(dsrc.HDR_LINE_NO, 0)
     if hdr_line_num:
         hdr_line_num -= 1  # kludge because code counts from 0
-    print(f'Using {hdr_line_num=}')
     return hdr_line_num
 
 
@@ -109,11 +108,11 @@ def extract_from_html(text) -> pd.DataFrame:
     return pd.read_html(text)[0]
 
 
-def _traverse(api_data, api_id,
+def find_data(api_data, api_id,
               data_path: list) -> Union[dict, list]:
     """
-    Returns the dict or list in the json that is as close to the response's
-    data as possible.
+    Returns the dict or list in the json that matches the response's
+    data.
     """
     resp_data = api_data
     for p in data_path:
@@ -121,7 +120,7 @@ def _traverse(api_data, api_id,
             resp_data = resp_data[p]
         except KeyError:
             raise APIConfigurationError(
-                f"API (id = {api_id}) has invalid col_hdr_path."
+                f"API (id = {api_id}) has invalid data_path."
             )
     return resp_data
 
@@ -176,8 +175,8 @@ def extract_from_json(api_id, api_info, api_data) -> pd.DataFrame:
                               api_info.get(COL_HDR_PATH),
                               api_info.get(COL_HDR_KIND),
                               api_data)
-    data_stuff = _traverse(api_data, api_id, data_path)
-    df_dict = _assemble_df_dict(data_kind, data_stuff, col_names)
+    data = find_data(api_data, api_id, data_path)
+    df_dict = _assemble_df_dict(data_kind, data, col_names)
     return pd.DataFrame(df_dict)
 
 
@@ -229,12 +228,12 @@ def find_col_names(api_id: str, api_data: dict,
     names of the data.
     """
     search_loc = api_data
-    for p in path:
+    for next_key in path:
         try:
-            search_loc = search_loc[p]
+            search_loc = search_loc[next_key]
         except KeyError:
             raise APIConfigurationError(
-                f"API (id = {api_id}) has invalid col_hdr_path."
+                f'({api_id=}) has col_hdr_path problem; {next_key=}'
             )
     return search_loc
 
