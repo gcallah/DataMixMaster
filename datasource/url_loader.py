@@ -1,9 +1,38 @@
 """
-Base class for data that comes from URLs.
+Loader class for data that comes from URLs.
 """
 import validators
+import json
+from http.client import OK
 
-import datasource.data_source as dsrc
+import requests
+from requests.models import Response
+
+import common.params as prms
+from common.str_utils import is_true
+from common.custom_resp import custom_resp
+
+
+# for API calls:
+METHOD = 'method'
+HEADERS = 'headers'
+PAYLOAD = 'payload'
+PARAMS = 'params'
+URL = 'url'
+VAR_PARAMS = 'variable_params'
+
+MOCK_REQ = 'MOCK_REQ'
+MOCK_RESP_CODE = OK
+MOCK_RESP_DATA = {"observations": [
+                {"date": "2020-01-01",
+                 "col1": 1,
+                 "col2": 2
+                 },
+                {"date": "2020-02-01",
+                 "col1": 3,
+                 "col2": 4
+                 }
+            ]}
 
 
 class UrlLoader():
@@ -18,13 +47,69 @@ class UrlLoader():
     def to_json(self):
         return ''
 
-    def load(self):
+    def load(self, api_info):
         """
         This isn't used now, but will be soon!
         """
-        req = dsrc.make_data_req(self.to_json())
-        if self.flds[dsrc.FORMAT] == dsrc.JSON:
-            self.data = req.json()
+        req = make_data_req(api_info)
+        # must find the right home for these constants!
+        if api_info['format'] == 'json':
+            return req.json()
         else:
-            self.data = req.text
-        return self.data
+            return req.text
+
+
+def make_data_req(api_info: dict) -> Response:
+    """
+    Make an API request.
+    `api_info` should be the json of a data source.
+    If MOCK_REQ is set to "True", then no external call will be made and
+    a stock response will be given.
+    """
+    if is_true(prms.get_prop(MOCK_REQ, "False")):
+        return custom_resp(MOCK_RESP_DATA)
+    url = _bld_url(api_info)
+    headers = api_info.get(HEADERS)
+    payload = json.dumps(api_info.get(PAYLOAD))
+    method = api_info.get(METHOD, 'GET')
+    return requests.request(
+        method=method,
+        url=url,
+        headers=headers,
+        data=payload)
+
+
+def _bld_url(api_info: dict) -> str:
+    """
+    Build the URL for the API.
+
+    Parameters
+    ----------
+    api_info : dict
+        The API to be called.
+
+    Returns
+    -------
+    url : str
+        The URL to be called, complete with query string.
+    """
+    _sub_var_params(api_info)
+    params = api_info.get(PARAMS, None)
+    url = api_info[URL]
+    if params:
+        url += '?'
+        for k, v in params.items():
+            url += f'&{k}={v}'
+    return url
+
+
+def _sub_var_params(api_info: dict):
+    """
+    Substitute variable_params and insert them into the api_info params.
+    """
+    for key in api_info.get(VAR_PARAMS, []):
+        default = api_info[VAR_PARAMS][key]
+        val = prms.get_prop(key, default)
+        if PARAMS not in api_info:
+            api_info[PARAMS] = dict()
+        api_info[PARAMS][key] = val

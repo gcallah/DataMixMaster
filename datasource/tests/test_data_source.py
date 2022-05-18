@@ -6,7 +6,6 @@ import datasource.data_source as dsrc
 from datasource.data_source import GOOD_COL_NM, GOOD_COL_JSON
 from datasource.data_source import GOOD_SOURCE_COL, GOOD_COL_DICT
 from datasource.data_source import GOOD_DSRC_JSON
-from datasource.data_source import _bld_url, PARAMS, URL, VAR_PARAMS
 
 
 def test_good_col_from_json():
@@ -127,66 +126,3 @@ def test_dsrc_to_json():
     new_ds = dsrc.DataSource.from_json(GOOD_DSRC_JSON)
     json_str = json.dumps(new_ds.to_json())
     assert(isinstance(json_str, str))
-
-
-def test_bld_url_no_param():
-    """
-    Test that we can build a url with no parameters.
-    """
-    api = {
-        "url": "https://url.com/data"
-    }
-
-    url = _bld_url(api)
-    assert url == "https://url.com/data"
-
-
-def test_bld_url_single_param():
-    """
-    Test that we can build a url with one parameter.
-    """
-    api = {
-        "url": "https://url.com/data",
-        "params":
-        {
-            "api_key": "Ojg3NWE2OTRj"
-        }
-    }
-
-    url = _bld_url(api)
-    assert url == "https://url.com/data?&api_key=Ojg3NWE2OTRj"
-
-
-def test_bld_url_multi_param():
-    """
-    Test that we can build a url with more than one paramter.
-    Test is dependent on the order of the parameters: must be rewritten.
-    """
-    mock_api_2 = {
-        "url": "https://url.com/data",
-        "params":
-            {
-                "method": "GetData",
-                "DataSetName": "GDPbyIndustry",
-                "Year": "2018",
-                "Industry": "11",
-                "tableID": "ALL",
-                "Frequency": "A,Q",
-                "ResultFormat": "json",
-                "UserID": "51FA2546"
-            }
-    }
-    url = _bld_url(mock_api_2)
-    assert url == "https://url.com/data"\
-                  "?&method=GetData&DataSetName=GDPbyIndustry"\
-                  "&Year=2018&Industry=11"\
-                  "&tableID=ALL&Frequency=A,Q&ResultFormat=json"\
-                  "&UserID=51FA2546"
-
-
-def test_bld_url_variable_param():
-    """
-    Test that we can build a url with variable parameters.
-    Test must be rewritten.
-    """
-    assert True
