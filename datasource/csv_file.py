@@ -17,7 +17,7 @@ CSVFILE = 'CSVFILE'
 CSV_LEN = 10000
 
 
-class CsvFileSource(csvsrc.CsvSource, flsrc.FileSource):
+class CsvFileSource(csvsrc.CsvSource):
     """
     Data from a user's own CSV file.
     """

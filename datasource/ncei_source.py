@@ -68,7 +68,7 @@ good_ncei_json[PK_NM] = 'Year'
 good_ncei_json[PK_FMT] = '%Y'
 
 
-NCEI_FORM = (usrc.URL_COMMON_FLDS
+NCEI_FORM = (dsrc.DSRC_COMMON_FLDS
              + [
                    {
                        ff.FLD_NM: CREATOR,

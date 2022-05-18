@@ -17,6 +17,7 @@ import common.params as prms
 from common.str_utils import is_true
 # our API fields
 from common.custom_resp import custom_resp
+import common.form_filler as ff
 
 import data.apis as apis
 import data.auth as auth
@@ -26,6 +27,7 @@ import datasource.data_repo as repo
 import datasource.domain as dom
 import datasource.dtype as dtyp
 import datasource.stype as styp
+import datasource.url_loader as uldr
 
 RAND_ID_LEN = 12
 
@@ -56,6 +58,7 @@ API_KEY_FLD = 'api_key'
 URL = 'url'
 PARAMS = 'params'
 APISUBSET = 'APIsubset'
+COUNTRY = 'country'
 
 COL_HDR_PATH = 'col_hdr_path'
 COL_HDR_KIND = 'col_hdr_kind'
@@ -337,6 +340,7 @@ class DataSource():
         keys existence in flds, but just allow the key error to
         be raised.
         """
+        self.loader = uldr.UrlLoader()  # default is load from URL
         self.data = None  # Where to put the data.
         self.flds = flds.copy()
         self._fill_defaults(flds)
@@ -459,6 +463,41 @@ def _sub_var_params(api_info: dict):
         if PARAMS not in api_info:
             api_info[PARAMS] = dict()
         api_info[PARAMS][key] = val
+
+
+DSRC_COMMON_FLDS = [
+    {
+        ff.FLD_NM: AUTH_KEY,
+        ff.QSTN: 'Enter your authorization key:',
+    },
+    {
+        ff.FLD_NM: NAME,
+        ff.QSTN: 'What is the name of this API?'
+    },
+    {
+        ff.FLD_NM: CAT_CODE,
+        ff.QSTN: 'What category does this fall under?',
+        ff.CHOICES: repo.fetch_cats()
+    },
+    {
+        ff.FLD_NM: STYPE,
+        ff.QSTN: 'What is its time period?',
+        ff.CHOICES: styp.get_stype_map()
+    },
+    {
+        ff.FLD_NM: DOMAIN,
+        ff.QSTN: 'Enter a domain:',
+        ff.CHOICES: dom.get_valid_domains(),
+        ff.DEFAULT: DOM_DEFAULT,
+    },
+    {
+        ff.FLD_NM: DESCR,
+        ff.QSTN: 'Do you want to provide more description?',
+        ff.OPT: True,
+        # the length is just guidance to the front end:
+        ff.FLD_LEN: DESCR_LEN,
+    },
+]
 
 
 # constants to be used for tests

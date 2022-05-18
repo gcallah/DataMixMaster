@@ -29,7 +29,7 @@ FRED_API_KEY = '26892ccbc0c367e7cbd799c6181ee8d6'
 RECORD_LIMIT = 10000  # so we dunna try to fetch tae much data
 
 
-class FredSource(jsrc.JsonSource, usrc.UrlSource):
+class FredSource(jsrc.JsonSource):
     """
     Used for data sources from FRED.
     We are a JSON source with a URL mixin.
@@ -52,7 +52,6 @@ class FredSource(jsrc.JsonSource, usrc.UrlSource):
         """
         """
         super().__init__(flds)
-        usrc.UrlSource.__init__(self, url=FRED_URL)
         self._fred_defaults(flds)
         self.flds[COLS] = SourceColSet({FRED_DATA_COL: {dsrc.RENAME:
                                                         flds[NAME],
@@ -78,7 +77,7 @@ GOOD_FRED_JSON = BAD_FRED_JSON.copy()
 # Add necessary field:
 GOOD_FRED_JSON[SERIES_ID] = FAKE_FRED_ID
 
-FRED_FORM = (usrc.URL_COMMON_FLDS
+FRED_FORM = (dsrc.DSRC_COMMON_FLDS
              +
              [
                  {
@@ -93,6 +92,11 @@ FRED_FORM = (usrc.URL_COMMON_FLDS
                      ff.FLD_NM: CITE,
                      ff.QSTN: 'How should we cite this API?',
                      ff.DEFAULT: 'St. Louis Federal Reserve Economic Data'
+                 },
+                 {
+                     ff.FLD_NM: dsrc.COUNTRY,
+                     ff.QSTN: 'Do you want to add a country code?',
+                     ff.DEFAULT: ''
                  },
              ])
 

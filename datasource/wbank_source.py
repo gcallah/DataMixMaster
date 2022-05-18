@@ -41,11 +41,11 @@ def wb_url_from_parts(country, indic):
 
 
 # World Bank field names:
-COUNTRY = 'country'
+COUNTRY = dsrc.COUNTRY
 INDICATOR = 'indicator'
 
 
-class WBankSource(jsrc.JsonSource, usrc.UrlSource):
+class WBankSource(jsrc.JsonSource):
     """
     Used for data from the World Bank.
     """
@@ -79,7 +79,7 @@ class WBankSource(jsrc.JsonSource, usrc.UrlSource):
         self._wbank_defaults(flds)
 
 
-WBANK_FORM = (usrc.URL_COMMON_FLDS
+WBANK_FORM = (dsrc.DSRC_COMMON_FLDS
               + [
                     {
                         ff.FLD_NM: dsrc.CREATOR,
