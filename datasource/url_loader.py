@@ -13,6 +13,10 @@ from common.custom_resp import custom_resp
 
 import datasource.data_fmts as dfmts
 
+# local names from data_fmts:
+JSON = dfmts.JSON
+FORMAT = dfmts.FORMAT
+
 # for API calls:
 METHOD = 'method'
 HEADERS = 'headers'
@@ -47,12 +51,12 @@ class UrlLoader():
     def to_json(self):
         return ''
 
-    def load(self, api_info):
+    def load(self, api_info, mock=False):
         """
         The loader for data that comes from a URL.
         """
-        req = make_data_req(api_info)
-        if api_info[dfmts.FORMAT] == dfmts.JSON:
+        req = make_data_req(api_info, mock=mock)
+        if api_info.get(FORMAT, JSON) == JSON:
             return req.json()
         else:
             return req.text
