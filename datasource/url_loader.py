@@ -9,7 +9,6 @@ import requests
 from requests.models import Response
 
 import common.params as prms
-from common.str_utils import is_true
 from common.custom_resp import custom_resp
 
 import datasource.data_fmts as dfmts
@@ -59,14 +58,14 @@ class UrlLoader():
             return req.text
 
 
-def make_data_req(api_info: dict) -> Response:
+def make_data_req(api_info: dict, mock=False) -> Response:
     """
     Make an API request.
     `api_info` should be the json of a data source.
-    If MOCK_REQ is set to "True", then no external call will be made and
+    If `mock` is set to "True", then no external call will be made and
     a stock response will be given.
     """
-    if is_true(prms.get_prop(MOCK_REQ, "False")):
+    if mock:
         return custom_resp(MOCK_RESP_DATA)
     url = _bld_url(api_info)
     headers = api_info.get(HEADERS)

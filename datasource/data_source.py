@@ -7,7 +7,6 @@ import random
 import string
 import json
 from datetime import date
-from http.client import OK
 
 import common.to_json as tjs
 import common.form_filler as ff
@@ -439,20 +438,6 @@ DSRC_COMMON_FLDS = [
     },
 ]
 
-
-# constants to be used for tests
-MOCK_REQ = 'MOCK_REQ'
-MOCK_RESP_CODE = OK
-MOCK_RESP_DATA = {"observations": [
-                {"date": "2020-01-01",
-                 "col1": 1,
-                 "col2": 2
-                 },
-                {"date": "2020-02-01",
-                 "col1": 3,
-                 "col2": 4
-                 }
-            ]}
 
 GOOD_DSRC_JSON = {API_ID: '111111',
                   NAME: 'hello world',
