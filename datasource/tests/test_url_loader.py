@@ -33,6 +33,9 @@ def test_make_data_req():
 
 
 def test_load():
+    """
+    json.dumps() will throw an exception if return is bad json.
+    """
     new_uldr = uldr.UrlLoader(A_VALID_URL)
     json_str = json.dumps(new_uldr.load(FAKE_API_INFO, mock=True))
 

@@ -24,11 +24,7 @@ class CsvFileSource(csvsrc.CsvSource):
     @classmethod
     def from_json(cls, flds):
         """
-        Many of these fields have no meaningful default, so we just
-        throw up a key error if they are missing!
-        Callers must catch this!
-        We are going to remove fields from dict once we have "used"
-        them, just for cleanliness.
+        Do we need this override?
         """
         return cls(flds)
 
@@ -44,6 +40,12 @@ class CsvFileSource(csvsrc.CsvSource):
         """
         self.flds[dsrc.HDR_LINE_NO] = flds[dsrc.HDR_LINE_NO]
 
+    def _create_loader(self, flds):
+        """
+        So descendants with special URL construction can override.
+        """
+        self.loader = fldr.FileLoader()
+
     def __init__(self, flds):
         """
         `data` must be present or we raise a KeyError.
@@ -53,7 +55,6 @@ class CsvFileSource(csvsrc.CsvSource):
         self.flds[dsrc.API_ID] = self._gen_id()
         self._csvfile_mand_flds(flds)
         self._csvfile_defaults(flds)
-        self.loader = fldr.FileLoader()
 
     def to_json(self):
         """
