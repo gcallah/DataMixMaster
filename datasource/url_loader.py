@@ -12,6 +12,7 @@ import common.params as prms
 from common.str_utils import is_true
 from common.custom_resp import custom_resp
 
+import datasource.data_fmts as dfmts
 
 # for API calls:
 METHOD = 'method'
@@ -49,11 +50,10 @@ class UrlLoader():
 
     def load(self, api_info):
         """
-        This isn't used now, but will be soon!
+        The loader for data that comes from a URL.
         """
         req = make_data_req(api_info)
-        # must find the right home for these constants!
-        if api_info['format'] == 'json':
+        if api_info[dfmts.FORMAT] == dfmts.JSON:
             return req.json()
         else:
             return req.text

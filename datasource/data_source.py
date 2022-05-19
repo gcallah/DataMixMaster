@@ -46,7 +46,6 @@ DOMAIN = 'domain'
 AUTH_KEY = 'auth_key'
 CREATOR = 'creator'
 ACTIVE = 'active'
-FORMAT = 'format'
 COLS = 'cols'
 KEY_TYPE = 'key_type'
 API_KEY_FLD = 'api_key'
@@ -73,9 +72,9 @@ DOMAIN_TYPE = 'domain'  # eliminating old 'domain_type'!
 DICT_POS = 1
 
 # data formats
-CSV = 'csv'
-JSON = 'json'
-XML = 'xml'
+FORMAT = dfmts.FORMAT
+CSV = dfmts.CSV
+JSON = dfmts.JSON
 DEF_FMT = JSON
 
 DEF_API_SUBSET = {'KouKou': 1, 'SFA': 0, 'Africa': 0, 'Test': 0}
