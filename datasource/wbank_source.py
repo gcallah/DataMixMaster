@@ -6,6 +6,7 @@ import datasource.parse_resp as prsp
 import datasource.domain as dom
 import datasource.data_source as dsrc
 import datasource.json_source as jsrc
+import datasource.url_loader as uldr
 
 
 # A bunch o' constants for WBANK:
@@ -66,6 +67,7 @@ class WBankSource(jsrc.JsonSource):
         if dsrc.URL not in self.flds:
             self.flds[dsrc.URL] = wb_url_from_parts(flds[COUNTRY],
                                                     flds[INDICATOR])
+        self.loader = uldr.UrlLoader(self.flds[dsrc.URL])
 
     def __init__(self, flds):
         """
