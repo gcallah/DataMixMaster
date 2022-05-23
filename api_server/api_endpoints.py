@@ -20,7 +20,7 @@ import user_auth as ua
 import subscription as sb
 
 import common.params as prms
-from exceptions.exceptions import ExceptionWithCodeAndMsg
+from exceptions.exceptions import ExceptionWithCodeAndMsg, APINotFoundError
 from common.log import log_info
 
 import datasource.domain as dom
@@ -707,11 +707,14 @@ class APIData(Resource):
         # let's see if we need format!
         # args = acmn.get_args(request)
         # fmt = args.get(FMT, dfmt.JSON)
-        print('Getting data source data in APIData')
-        data = dsrc_repo.get_data_source_data(api_id)
-        if not data:
-            raise wz.NotFound(f'No data for {api_id=}')
-        return {"API data": data}
+        try:
+            data = dsrc_repo.get_data_source_data(api_id)
+            if not data:
+                raise wz.NotFound(f'No data for {api_id=}')
+            return {"API data": data}
+        except Exception:  # probably external API down or somefin'
+            raise wz.ServiceUnavailable('This service is '
+                                        + 'temporarily unavailable.')
 
 
 SEARCH_FOR = 'search_for'
@@ -757,7 +760,13 @@ class FetchData(Resource):
         """
         Fetch and format the data for one or more API keys.
         """
-        return rq.handle_fetch_req(request, as_subprocess=False)
+        try:
+            return rq.handle_fetch_req(request, as_subprocess=False)
+        except APINotFoundError:
+            raise wz.NotFound('One or more data source is not found.')
+        except Exception:  # probably external API down or somefin'
+            raise wz.ServiceUnavailable('This service is '
+                                        + 'temporarily unavailable.')
 
 
 @api.route('/<path:path>')
