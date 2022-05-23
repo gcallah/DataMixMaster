@@ -38,8 +38,7 @@ env:
 
 script:
     - test $TRAVIS_PULL_REQUEST && echo "Running tests..."
-    - test $TRAVIS_PULL_REQUEST="false" && echo "Pull request: not running tests..."
-    - test $TRAVIS_PULL_REQUEST && make all_tests
+    - test $TRAVIS_PULL_REQUEST = "false" && make all_tests
 
 # Due to an error in Travis' own system, it seems heroku deploys aren't working
 # at this moment. TODO: Uncomment and see if Travis' fixed this.
