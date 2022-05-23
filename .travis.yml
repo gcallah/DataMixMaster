@@ -8,7 +8,6 @@ addons:
 
 install:
     - echo "Installing packages."
-    - gem install travis-conditions
     - sudo apt-get update
     - sudo apt-get install sshpass
     - pip install -r requirements-dev.txt
@@ -39,8 +38,9 @@ env:
         - SFA_PA_VENV=APIMM_venv
 
 script:
-    if [[ $TRAVIS_PULL_REQUEST == "false" ]]; then echo "Running tests"; fi
-    - make all_tests
+    if: $TRAVIS_PULL_REQUEST = "false"
+        - echo "Running tests"
+        - make all_tests
 
 # Due to an error in Travis' own system, it seems heroku deploys aren't working
 # at this moment. TODO: Uncomment and see if Travis' fixed this.
