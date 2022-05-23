@@ -46,5 +46,15 @@ class FileLoader():
     def __init__(self):
         pass
 
+    def to_json(self):
+        """
+        There is nothing to json in this puppy!
+        """
+        return ''
+
     def populate(self):
+        """
+        If these aren't populated to start, it remains to be seen what to do to
+        populate them later. So for now: `pass`.
+        """
         pass
