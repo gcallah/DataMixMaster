@@ -7,10 +7,10 @@ addons:
     ssh_known_hosts: ssh.pythonanywhere.com
 
 install:
-    - test $TRAVIS_PULL_REQUEST = "false" && echo "Installing packages."
-    - test $TRAVIS_PULL_REQUEST = "false" && sudo apt-get update
-    - test $TRAVIS_PULL_REQUEST = "false" && sudo apt-get install sshpass
-    - test $TRAVIS_PULL_REQUEST = "false" && pip install -r requirements-dev.txt
+    - echo "Installing packages."
+    - sudo apt-get update
+    - sudo apt-get install sshpass
+    - pip install -r requirements-dev.txt
 
 env:
     global:
@@ -38,8 +38,10 @@ env:
         - SFA_PA_VENV=APIMM_venv
 
 script:
-    - test $TRAVIS_PULL_REQUEST = "false" && echo "Running tests..."
-    - test $TRAVIS_PULL_REQUEST = "false" && make all_tests
+    {{ if eq $TRAVIS_PULL_REQUEST "false" }}
+        - echo "Running tests..."
+        - make all_tests
+    {{ end }}
 
 # Due to an error in Travis' own system, it seems heroku deploys aren't working
 # at this moment. TODO: Uncomment and see if Travis' fixed this.
