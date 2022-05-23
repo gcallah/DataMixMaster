@@ -60,6 +60,7 @@ COLS = 'cols'
 DATA = 'data'
 STATS = 'stats'
 CORRS = 'corrs'
+MIN_CORR_COLS = 2  # at least two data cols needed for correlation!
 
 # API Fields
 API_COLS = 'cols'
@@ -685,11 +686,14 @@ class DataSet(object):
     def calc_corrs(self):
         """
         Calculate correlations for a data ser.
+        Only do this if we have at least two data cols!
         They get returned as a DataFrame;
         we'll turn them into a tab-delimited string.
         """
-        corr_df = self.data.corr()
-        self.corrs = corr_df.to_csv(sep='\t', index=1)
+        self.corrs = ''
+        if len(self.cols) >= MIN_CORR_COLS:
+            corr_df = self.data.corr()
+            self.corrs = corr_df.to_csv(sep='\t', index=1)
 
     def get_last_date(self):
         return tfmt.np_dt_to_str(self.data.index.values[-1])
