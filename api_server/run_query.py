@@ -60,7 +60,6 @@ def handle_fetch_req(request: Request, as_subprocess=True):
     title = args.get(TITLE)
     if title is not None:
         dset.set_title(args.get(TITLE))
-    print("Calling prep for delivery")
     dset.prep_for_delivery(order=sort_order)
     return _fmt_ds_resp(dset,
                         fmt=_get_resp_format(args),
