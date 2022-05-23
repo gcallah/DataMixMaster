@@ -59,6 +59,7 @@ OUR_HDRS = 'our_hdrs'
 COLS = 'cols'
 DATA = 'data'
 STATS = 'stats'
+CORRS = 'corrs'
 
 # API Fields
 API_COLS = 'cols'
@@ -524,6 +525,7 @@ class DataSet(object):
         else:
             self.data = df.sort_index(ascending=(is_ascend(self.order)))
         self.stats = None
+        self.corrs = None
 
     def __contains__(self, col_nm):
         """
@@ -548,6 +550,7 @@ class DataSet(object):
             f'cols = {self.cols}',
             f'data = {self.data}',
             f'stats = {self.stats}',
+            f'corrs = {self.corrs}',
             f'orientation = {self.orientation}',
             f'dtype = {self.dtype}',
             f'stype = {self.stype}',
@@ -612,6 +615,7 @@ class DataSet(object):
             COLS: cols,
             DATA: data,
             STATS: self.stats,
+            CORRS: self.corrs,
             ORIENTATION: self.orientation,
             ORDER: self.order
         }
@@ -666,15 +670,26 @@ class DataSet(object):
         """
         self.sort(order)
         self.calc_stats()
+        self.calc_corrs()
 
     def calc_stats(self):
         """
-        Calculate some common stats for the DataSet. Use
-        pandas default set for now. They get returned as a DataFrame;
+        Calculate some common stats for the DataSet.
+        Use pandas default set for now.
+        They get returned as a DataFrame;
         we'll turn them into a tab-delimited string.
         """
         stats_df = self.data.describe()
         self.stats = stats_df.to_csv(sep='\t', index=1)
+
+    def calc_corrs(self):
+        """
+        Calculate correlations for a data ser.
+        They get returned as a DataFrame;
+        we'll turn them into a tab-delimited string.
+        """
+        corr_df = self.data.corr()
+        self.corrs = corr_df.to_csv(sep='\t', index=1)
 
     def get_last_date(self):
         return tfmt.np_dt_to_str(self.data.index.values[-1])
