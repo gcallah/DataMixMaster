@@ -57,7 +57,6 @@ def handle_fetch_req(request: Request, as_subprocess=True):
         dset = fetch(env, as_subprocess)
     else:
         dset = fetch(args, as_subprocess)
-    # print(f'{dset=}')
     title = args.get(TITLE)
     if title is not None:
         dset.set_title(args.get(TITLE))

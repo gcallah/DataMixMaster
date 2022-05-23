@@ -33,12 +33,10 @@ def to_json(some_obj, excludes=[]):
     jret = {}
     for fld_nm in flds:
         if fld_nm in excludes:
-            print(f'excluding {fld_nm=}')
             continue
         elif fld_nm == OTHER_FLDS:
             for inner_fld_nm in flds[OTHER_FLDS]:
                 if inner_fld_nm in excludes:
-                    print(f'excluding {inner_fld_nm=}')
                     continue
                 inner_fld = flds[OTHER_FLDS][inner_fld_nm]
                 if is_native_json(inner_fld):
