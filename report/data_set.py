@@ -61,6 +61,7 @@ DATA = 'data'
 STATS = 'stats'
 CORRS = 'corrs'
 MIN_CORR_COLS = 2  # at least two data cols needed for correlation!
+STATS_SEP = '\t'
 
 # API Fields
 API_COLS = 'cols'
@@ -593,6 +594,12 @@ class DataSet(object):
     def get_index(self):
         return self.data.index
 
+    def get_stats(self):
+        return self.stats
+
+    def get_corrs(self):
+        return self.corrs
+
     def to_json(self, sort=False) -> dict:
         """
         Returns
@@ -681,7 +688,7 @@ class DataSet(object):
         we'll turn them into a tab-delimited string.
         """
         stats_df = self.data.describe()
-        self.stats = stats_df.to_csv(sep='\t', index=1)
+        self.stats = stats_df.to_csv(sep=STATS_SEP, index=1)
 
     def calc_corrs(self):
         """
@@ -693,7 +700,7 @@ class DataSet(object):
         self.corrs = ''
         if len(self.cols) >= MIN_CORR_COLS:
             corr_df = self.data.corr()
-            self.corrs = corr_df.to_csv(sep='\t', index=1)
+            self.corrs = corr_df.to_csv(sep=STATS_SEP, index=1)
 
     def get_last_date(self):
         return tfmt.np_dt_to_str(self.data.index.values[-1])
