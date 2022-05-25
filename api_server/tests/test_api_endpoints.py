@@ -17,6 +17,7 @@ import datasource.stype as styp
 import datasource.data_repo as repo
 import datasource.data_source_repo as dsrc_repo
 import report.data_set as ds
+import report.missing_data as md
 from user_auth.models import Base
 from user_auth.db import engine
 from common.params import API_IDS
@@ -78,7 +79,14 @@ def test_keytypes_map():
     assert isinstance(resp_json[ep.KEYTYPE_MAP], dict)
 
 
-STYPE_MAP = f'{ep.STYPES_W_NS}/{ep.MAP}'
+def test_missing_data_map():
+    resp_json = TEST_CLIENT.get(f'{ep.MISSING_DATA_W_NS}/{ep.MAP}').get_json()
+    print(f'{resp_json=}')
+    for mdata in resp_json[ep.MISSING_DATA_MAP]:
+        assert md.is_valid_md_handling(mdata)
+
+
+STYPE_MAP_EP = f'{ep.STYPES_W_NS}/{ep.MAP}'
 # we need a good test db with known values in it, but for 
 # now, we can use these:
 YEARLY_DS = GOOD_API
@@ -87,8 +95,7 @@ QUARTERLY_DS = 'GFDEGDQ188S'
 
 
 def test_stypes_map():
-    resp_json = TEST_CLIENT.get(f'{STYPE_MAP}').get_json()
-    print(f'{resp_json=}')
+    resp_json = TEST_CLIENT.get(f'{STYPE_MAP_EP}').get_json()
     for st in resp_json[ep.STYPE_MAP]:
         assert styp.is_valid_stype(st)
 
@@ -97,7 +104,7 @@ def test_stypes_map_w_1_stype():
     """
     If we have one ID, only that data set's stype should be included.
     """
-    resp_json = TEST_CLIENT.get(f'{STYPE_MAP}?api_ids={YEARLY_DS}').get_json()
+    resp_json = TEST_CLIENT.get(f'{STYPE_MAP_EP}?api_ids={YEARLY_DS}').get_json()
     for stype in resp_json[ep.STYPE_MAP]:
         print(f'{stype=}')
         assert stype == dsrc_repo.get_ds_stype(YEARLY_DS)
@@ -114,7 +121,7 @@ def test_stypes_map_w_many_stypes():
         correct_stypes.append(dsrc_repo.get_ds_stype(ds_id))
         ds_id_str += f'{ds_id},'
 
-    resp_json = TEST_CLIENT.get(f'{STYPE_MAP}?api_ids={ds_id_str}').get_json()
+    resp_json = TEST_CLIENT.get(f'{STYPE_MAP_EP}?api_ids={ds_id_str}').get_json()
     for stype in resp_json[ep.STYPE_MAP]:
         print(f'{stype=}')
         assert stype in correct_stypes
