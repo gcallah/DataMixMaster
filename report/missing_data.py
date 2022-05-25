@@ -38,6 +38,10 @@ def use_next(prev_val, next_val):
 
 
 def interpolate(prev_val, next_val):
+    if prev_val is None:
+        return next_val
+    elif next_val is None:
+        return prev_val
     return (prev_val + next_val) / 2
 
 
