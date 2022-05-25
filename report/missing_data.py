@@ -10,19 +10,37 @@ INTER = 'INTER'
 PREV = 'PREV'
 NEXT = 'NEXT'
 
-VALID_HANDLINGS_MAP = {
-    REMOVE: 'Remove the row with missing data',
-    NAN: 'Insert a NaN (not a number)',
-    ZERO: 'Insert a zero',
-    INTER: 'Interpolate between surrounding values',
-    PREV: 'Use the previous value',
-    NEXT: 'Use the next value',
+DESCR = 'description'
+HANDLER = 'handler'
+
+MD_HANDLERS = {
+    REMOVE:
+        {DESCR: 'Remove the row with missing data',
+         HANDLER: None},
+    NAN:
+        {DESCR: 'Insert a NaN (not a number)',
+         HANDLER: None},
+    ZERO:
+        {DESCR: 'Insert a zero',
+         HANDLER: None},
+    INTER:
+        {DESCR: 'Interpolate between surrounding values',
+         HANDLER: None},
+    PREV:
+        {DESCR: 'Use the previous value',
+         HANDLER: None},
+    NEXT:
+        {DESCR: 'Use the next value',
+         HANDLER: None},
 }
 
 
 def is_valid_md_handling(md_code):
-    return md_code in VALID_HANDLINGS_MAP
+    return md_code in MD_HANDLERS
 
 
 def get_missing_data_map():
-    return VALID_HANDLINGS_MAP
+    handling_map = {}
+    for key, val in MD_HANDLERS.items():
+        handling_map[key] = val[DESCR]
+    return handling_map
