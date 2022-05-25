@@ -13,26 +13,62 @@ NEXT = 'NEXT'
 DESCR = 'description'
 HANDLER = 'handler'
 
+
+def remove(prev_val, next_val):
+    """
+    We will use a return of `None` as a sign to remove the row.
+    """
+    return None
+
+
+def use_nan(prev_val, next_val):
+    return float('NaN')
+
+
+def use_zero(prev_val, next_val):
+    return 0.0
+
+
+def use_prev(prev_val, next_val):
+    return prev_val
+
+
+def use_next(prev_val, next_val):
+    return next_val
+
+
+def interpolate(prev_val, next_val):
+    return (prev_val + next_val) / 2
+
+
 MD_HANDLERS = {
     REMOVE:
         {DESCR: 'Remove the row with missing data',
-         HANDLER: None},
+         HANDLER: remove},
     NAN:
         {DESCR: 'Insert a NaN (not a number)',
-         HANDLER: None},
+         HANDLER: use_nan},
     ZERO:
         {DESCR: 'Insert a zero',
-         HANDLER: None},
+         HANDLER: use_zero},
     INTER:
         {DESCR: 'Interpolate between surrounding values',
-         HANDLER: None},
+         HANDLER: interpolate},
     PREV:
         {DESCR: 'Use the previous value',
-         HANDLER: None},
+         HANDLER: use_prev},
     NEXT:
         {DESCR: 'Use the next value',
-         HANDLER: None},
+         HANDLER: use_next},
 }
+
+
+def calc_missing_val(md_code, prev_val, next_val):
+    """
+    Not every handler needs prev and next, but we will always
+    pass them to keep the function signature uniform.
+    """
+    return MD_HANDLERS[md_code][HANDLER](prev_val, next_val)
 
 
 def is_valid_md_handling(md_code):
