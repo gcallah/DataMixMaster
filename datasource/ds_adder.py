@@ -5,6 +5,7 @@ This module supports adders outside this package adding APIs.
 
 import common.form_filler as ff
 import datasource.data_source as dsrc
+import datasource.data_source_repo as dsrc_repo
 import datasource.fred_source as fsrc
 import datasource.ncei_source as nsrc
 import datasource.wbank_source as wsrc
@@ -86,12 +87,18 @@ def nb_interface():
     print(f'Sources: {get_source_map()}')
     source = input('Please enter the code for your source: ')
     form_flds = ff.form(get_form_flds(source))
+    for fld in form_flds:
+        if isinstance(form_flds[fld], str):
+            # allow newlines in input:
+            form_flds[fld] = form_flds[fld].replace('\\n', '\n')
     auth_key = form_flds[AUTH_KEY]
     del form_flds[AUTH_KEY]
-    new_src = from_dict(source, form_flds)
-    print(new_src)
+    new_dsrc = from_dict(source, form_flds)
+    print(new_dsrc)
     y_n = input('If the data source looks OK, press "y".')
     ret = 'Not added.'
     if y_n == 'y':
-        ret = new_src.to_db(pass_phrase=auth_key)
+        ret = new_dsrc.to_db(pass_phrase=auth_key)
+        print('Adding to repo.')
+        dsrc_repo.add_data_source(new_dsrc.to_json())
     return ret
