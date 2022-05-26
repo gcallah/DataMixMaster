@@ -40,9 +40,7 @@ env:
         - SFA_PA_VENV=APIMM_venv
 
 script:
-    if: type NOT IN (pull_request)
-    - echo "Running tests"
-    - make all_tests
+    - 'if [ "$TRAVIS_PULL_REQUEST" = "false" ]; then echo "Running tests" && make all_tests; fi'
 
 # Due to an error in Travis' own system, it seems heroku deploys aren't working
 # at this moment. TODO: Uncomment and see if Travis' fixed this.
