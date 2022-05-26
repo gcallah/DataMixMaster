@@ -67,8 +67,9 @@ class CsvFileSource(csvsrc.CsvSource):
     def to_db(self, pass_phrase):
         """
         We don't write user data files to our DB.
+        Return 0 to mean "success" (at doing nothing!)
         """
-        pass
+        return 0
 
 
 CSVFILE_FORM = (

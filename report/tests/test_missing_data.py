@@ -41,6 +41,14 @@ def test_use_interpolate_handler():
     assert md.interpolate(PREV_VAL, NEXT_VAL) == AVG
 
 
+def test_use_interpolate_handler_no_prev():
+    assert md.interpolate(None, NEXT_VAL) == NEXT_VAL
+
+
+def test_use_interpolate_handler_no_next():
+    assert md.interpolate(PREV_VAL, None) == PREV_VAL
+
+
 def test_all_handlers():
     """
     This just tests that all of the handlers are callable:
