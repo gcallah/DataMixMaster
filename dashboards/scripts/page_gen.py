@@ -15,7 +15,7 @@ import common.log as lg
 import report.rpt as rpt
 
 from exceptions.exceptions import SubprocessError, UnknownSubprocessError
-from api_server.run_query import subproc_fetch
+from api_server.run_query import fetch
 
 
 OUTPUT_DIR = os.getenv("OUTPUT_DIR")
@@ -57,7 +57,7 @@ def _fetch(env):
     Fetches DataSet. Logs and returns None if subprocess error is raised.
     """
     try:
-        return subproc_fetch(env)
+        return fetch(env)
     except (SubprocessError, UnknownSubprocessError) as ex:
         lg.log_error(f'Exception: {ex.http_code} {ex.message=}.')
         return None

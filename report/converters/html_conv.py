@@ -86,6 +86,7 @@ def build_fnote_text(fnotes):
 
 
 def build_fnotes(dset: ds.DataSet, fnotes):
+    print(f'{dset=}')
     for col in dset.cols:
         text = get_fnote_text(col)
         fnotes.update(col, text)
