@@ -52,14 +52,28 @@ def test_get_dset_name():
     assert dset.get_name() == ds.TEST_DS1_NM
 
 
-@pytest.mark.skip("Feature under development.")
-def test_dsers_contains():
+def test_stats():
     """
-    Test the DataSeries' __contains__ special method.
+    The data set's stats should be a STATS_SEP delimited string.
     """
-    dsers = ds.get_test_dsers(ds.TEST_DSERS)
-    assert '2020-01-01' in dsers
-    assert '1999-01-01' not in dsers
+    dset = ds.get_test_dset(ds.TEST_DS1)
+    dset.calc_stats()
+    stats = dset.get_stats()
+    assert isinstance(stats, str)
+    assert ds.STATS_SEP in stats
+
+
+def test_corrs():
+    """
+    The data set's correlations should be a STATS_SEP delimited string.
+    If there is only one data column, then it will be an empty string.
+    """
+    dset = ds.get_test_dset(ds.TEST_DS1)
+    dset.calc_corrs()
+    corrs = dset.get_corrs()
+    assert isinstance(corrs, str)
+    if corrs:
+        assert ds.STATS_SEP in corrs
 
 
 def test_restrict_beg():

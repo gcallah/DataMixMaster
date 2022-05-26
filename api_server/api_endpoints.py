@@ -34,6 +34,7 @@ import data.apis as apis
 import data.utils.api_summary as apisum
 
 import report.data_set as ds
+import report.missing_data as md
 import api_server.api_common as acmn
 from api_server.client import get_page
 import api_server.run_query as rq
@@ -74,7 +75,6 @@ MAP = 'map'
 REFRESH = 'refresh'
 DATA = 'data'
 CREATE = 'create'
-UPLOAD = 'upload'
 FORMS = 'forms'
 SIGNUP = '/signup'
 LOGIN = '/login'
@@ -86,6 +86,7 @@ CATS = '/Categories'
 STYPES = '/STypes'
 KEY_TYPES = '/KeyTypes'
 DOMAINS = '/Domains'
+MISSING_DATA = '/MissingData'
 FETCH = '/fetch_data'
 HELLO = '/hello'
 CHECKOUT_SESSION = f'/checkout_session/{CREATE}'
@@ -119,6 +120,7 @@ FETCH_W_NS = f'/{APIS}{FETCH}'
 CATS_W_NS = f'/{API_TYPES}{CATS}'
 KEY_TYPES_W_NS = f'/{API_TYPES}{KEY_TYPES}'
 STYPES_W_NS = f'/{API_TYPES}{STYPES}'
+MISSING_DATA_W_NS = f'/{API_TYPES}{MISSING_DATA}'
 CREATE_API_W_NS = f'/{ADD_API}{CREATE_API}'
 API_FORM_W_NS = f'/{ADD_API}{API_FORM}'
 
@@ -137,6 +139,7 @@ ENDPOINTS_MAP = {
   'ResetTok': PW_RESET_TOK_W_NS,
   'ResetPW': RESET_PW_W_NS,
   'STypes': f'{STYPES_W_NS}/{MAP}',
+  'MissingData': f'{MISSING_DATA_W_NS}/{MAP}',
 }
 
 # The following is for our tests... don't put an endpoint
@@ -523,6 +526,22 @@ class STypeMap(Resource):
         return {STYPE_MAP: stype_map}
 
 
+MISSING_DATA_MAP = 'Missing Data Map'
+
+
+@api_types.route(f'{MISSING_DATA}/{MAP}')
+class MissingDataMap(Resource):
+    """
+    This endpoint maps key types to their meaning in English.
+    We could add a `lang` param to get other languages.
+    """
+    def get(self):
+        """
+        Returns a map of missing data handlers to their meaning.
+        """
+        return {MISSING_DATA_MAP: md.get_missing_data_map()}
+
+
 KEYTYPE_MAP = 'KeyType Map'
 
 
@@ -550,18 +569,6 @@ class Domains(Resource):
         Returns a list of valid domains.
         """
         return {"Domains": dom.get_valid_domains()}
-
-
-@add_api.route(f'/{UPLOAD}')
-class UploadDataSource(Resource):
-    """
-    Allows the user to add their own data to a query.
-    """
-    @api.response(200, 'Success')
-    @api.response(400, 'Validation Error')
-    @api.expect({})
-    def put(self):
-        pass
 
 
 # This is a sample: other fields are possible.
@@ -604,7 +611,7 @@ class AddNewDataSource(Resource):
             raise wz.Forbidden("You don't have permission to "
                                + "create this data source.")
 
-        print('Adding to repo.')
+        print(f'Adding {new_dsrc.get_id()=} to repo.')
         dsrc_repo.add_data_source(new_dsrc.to_json())
         return {MESSAGE: 'Data source added!'}
 

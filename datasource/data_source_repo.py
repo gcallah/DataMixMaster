@@ -172,6 +172,7 @@ def get_data_source_data(api_id: str, repo=data_srcs) -> dict:
     We have a `repo` param so we can have test repos.
     """
     ds = get_data_source(api_id, repo)
+    print(f'in get_data_source_data {ds=}')
     if not ds:
         return None
     else:
