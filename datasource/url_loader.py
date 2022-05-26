@@ -49,7 +49,8 @@ class UrlLoader():
             raise ValueError(f'Invalid URL: {url=}')
 
     def to_json(self):
-        return ''
+        # Just return the class name.
+        return type(self).__name__
 
     def load(self, api_info, mock=False):
         """

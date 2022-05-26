@@ -283,6 +283,7 @@ class DataSource():
         if FORMAT in flds:
             if not dfmts.is_valid_fmt(flds[FORMAT]):
                 raise ValueError(f'Bad value for format: {flds[FORMAT]=}')
+            self.flds[FORMAT] = flds[FORMAT]
         else:
             self.flds[FORMAT] = JSON
         if DOMAIN in flds:

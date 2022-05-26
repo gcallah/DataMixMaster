@@ -75,7 +75,6 @@ MAP = 'map'
 REFRESH = 'refresh'
 DATA = 'data'
 CREATE = 'create'
-UPLOAD = 'upload'
 FORMS = 'forms'
 SIGNUP = '/signup'
 LOGIN = '/login'
@@ -572,18 +571,6 @@ class Domains(Resource):
         return {"Domains": dom.get_valid_domains()}
 
 
-@add_api.route(f'/{UPLOAD}')
-class UploadDataSource(Resource):
-    """
-    Allows the user to add their own data to a query.
-    """
-    @api.response(200, 'Success')
-    @api.response(400, 'Validation Error')
-    @api.expect({})
-    def put(self):
-        pass
-
-
 # This is a sample: other fields are possible.
 # We do not validate against this model.
 NEW_DS_FLDS = api.model('AddNewDataSource', {
@@ -624,7 +611,7 @@ class AddNewDataSource(Resource):
             raise wz.Forbidden("You don't have permission to "
                                + "create this data source.")
 
-        print('Adding to repo.')
+        print(f'Adding {new_dsrc.get_id()=} to repo.')
         dsrc_repo.add_data_source(new_dsrc.to_json())
         return {MESSAGE: 'Data source added!'}
 

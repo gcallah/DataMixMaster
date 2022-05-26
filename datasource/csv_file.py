@@ -50,8 +50,8 @@ class CsvFileSource(csvsrc.CsvSource):
         """
         `data` must be present or we raise a KeyError.
         """
-        self.data = flds[dsrc.DATA]
         super().__init__(flds)
+        self.data = flds[dsrc.DATA]
         self.flds[dsrc.API_ID] = self._gen_id()
         self._csvfile_mand_flds(flds)
         self._csvfile_defaults(flds)
@@ -70,6 +70,18 @@ class CsvFileSource(csvsrc.CsvSource):
         Return 0 to mean "success" (at doing nothing!)
         """
         return 0
+
+    def get_data(self):
+        """
+        For user uploaded files the data is always there, so just return
+        it with no further fuss.
+        """
+        print(f'in csv file get_data; {self.data=}')
+        return self.data
+
+    def populate(self):
+        # should be populated always!
+        return self.data
 
 
 CSVFILE_FORM = (

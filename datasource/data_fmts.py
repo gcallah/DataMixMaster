@@ -2,7 +2,7 @@
 """
 Track our I/O formats.
 """
-FORMAT = ''
+FORMAT = 'format'
 JSON = 'json'
 CSV = 'csv'
 HTML = 'html'
