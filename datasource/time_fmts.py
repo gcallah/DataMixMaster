@@ -36,15 +36,25 @@ UNIT_LOC = 1
 # VALID_PERIODS is used for testing:
 VALID_PERIODS = [DAY, WEEK, MONTH, QUARTER, YEAR]
 
-FULL_DATE_FMT = '%Y-%m-%d'
+# an initial cut at providing a variety of date formats:
+DAY_MON_YEAR4 = '%d/%m/%Y'
+DAY_MON_YEAR2 = '%d/%m/%y'
+MON_DAY_YEAR4 = '%m/%d/%Y'
+MON_DAY_YEAR2 = '%m/%d/%y'
+YEAR4_MON_DAY = '%Y-%m-%d'
+YEAR2_MON_DAY = '%y-%m-%d'
+YEAR4_MON = '%Y-%m'
+YEAR2_MON = '%y-%m'
+YEAR4_ONLY = '%Y'
+YEAR2_ONLY = '%y'
 NP_FULL_DATE_FMT = 'D'
 
 TYPE_TO_DATE_FORMAT = {
-    DAY: FULL_DATE_FMT,
-    WEEK: '%Y-%m-%d',
-    MONTH: '%Y-%m',
-    QUARTER: '%Y-%m',
-    YEAR: '%Y'
+    DAY: YEAR4_MON_DAY,
+    WEEK: YEAR4_MON_DAY,
+    MONTH: YEAR4_MON,
+    QUARTER: YEAR4_MON,
+    YEAR: YEAR4_ONLY,
 }
 
 MONTHS_PER_QTR = 3
@@ -70,6 +80,28 @@ PERIOD_SECS = {
 }
 
 FUTURE_DATA_YRS = 1  # just a guess! adjust based on data.
+
+
+DATE_FMT_MAP = {
+    YEAR4_MON_DAY: '4 digit year-month number-day number',
+    YEAR2_MON_DAY: '2 digit year-month number-day number',
+    YEAR4_MON: '4 digit year-month number',
+    YEAR2_MON: '2 digit year-month number',
+    YEAR4_ONLY: '4 digit year',
+    YEAR2_ONLY: '2 digit year',
+    DAY_MON_YEAR4: 'day number/month number/4 digit year',
+    DAY_MON_YEAR2: 'day number/month number/2 digit year',
+    MON_DAY_YEAR4: 'month number/day number/4 digit year',
+    MON_DAY_YEAR2: 'month number/day number/2 digit year',
+}
+
+
+def is_valid_date_fmt(fmt):
+    return fmt in DATE_FMT_MAP
+
+
+def get_date_fmt_map():
+    return DATE_FMT_MAP
 
 
 def date(year: int, month: int, day: int) -> dt.datetime:
@@ -202,7 +234,7 @@ def day_of_week_origin(weekday: str, ref_date: str) -> str:
       Expected format is YYYY-MM-DD.
     """
     weekday_code = DOW_TO_ISO_CODE[weekday.lower()]
-    ref_date = dt.datetime.strptime(ref_date, FULL_DATE_FMT).date()
+    ref_date = dt.datetime.strptime(ref_date, YEAR4_MON_DAY).date()
     while ref_date.isoweekday() != weekday_code:
         ref_date += dt.timedelta(days=1)
     return str(ref_date)
@@ -223,7 +255,7 @@ def _dow_num(date_str):
     """
     Returns an integer. Monday is 1. Sunday is 7.
     """
-    return dt.datetime.strptime(date_str, FULL_DATE_FMT).isoweekday()
+    return dt.datetime.strptime(date_str, YEAR4_MON_DAY).isoweekday()
 
 
 def np_dt_to_str(dt: np.datetime64):
@@ -238,7 +270,7 @@ def is_isodate(s: str):
     Tests that the given string matches the iso date pattern YYYY-MM-DD.
     """
     try:
-        dt.datetime.strptime(s, FULL_DATE_FMT)
+        dt.datetime.strptime(s, YEAR4_MON_DAY)
         return True
     except ValueError:
         return False

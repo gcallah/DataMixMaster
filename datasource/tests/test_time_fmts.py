@@ -18,6 +18,18 @@ RAND_CHARS = ['a', 'v', '4', 'y', 'D', '#', '!', '0', 'W', 'A', 'm', '@', '3']
 ABS_ERROR_TOL = 1
 
 
+def test_is_valid_date_fmt():
+    assert tfmt.is_valid_date_fmt(tfmt.YEAR4_MON_DAY)
+
+
+def test_is_not_valid_date_fmt():
+    assert not tfmt.is_valid_date_fmt('nonsense date format')
+
+
+def test_get_date_fmt_map():
+    assert isinstance(tfmt.get_date_fmt_map(), dict)
+
+
 def test_two_dig_yr_to_4():
     """
     Should take '99' -> '1999' and '02' -> 2002, etc.
