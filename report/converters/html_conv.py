@@ -92,7 +92,6 @@ def build_fnote_text(fnotes):
 
 
 def build_fnotes(dset: ds.DataSet, fnotes):
-    print(f'{dset=}')
     for col in dset.cols:
         text = get_fnote_text(col)
         fnotes.update(col, text)
@@ -109,6 +108,7 @@ def create_style(css_path=None):
                     attrs=dict(rel='stylesheet',
                                type='text/css'))
     else:
+        print(f'{CSS_DIR=}')
         path = Path(CSS_DIR) / 'styles.css'
         return style(path.read_text())
 
