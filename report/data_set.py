@@ -127,11 +127,6 @@ def is_ascend(order):
     return order.lower() == ASC
 
 
-def fmt_date_index(dset, index):
-    date_format = tfmt.get_date_fmt(dset.stype)
-    return index.strftime(date_format)
-
-
 def make_pk(metadata: dict, df: pd.DataFrame) -> pd.DataFrame:
     """
     Finds and creates a DataFrame's index from a DataFrame's columns.
@@ -590,6 +585,9 @@ class DataSet(object):
         Gets a column by name.
         """
         return self.cols.get_col_by_nm(nm)
+
+    def get_stype(self):
+        return self.stype
 
     def get_index(self):
         return self.data.index

@@ -11,6 +11,7 @@ from common.html_out import (
     metadata, style
 )
 
+import datasource.time_fmts as tfmt
 import report.data_set as ds
 
 CSS_DIR = os.getenv("CSS_DIR", default="static/css")
@@ -19,6 +20,11 @@ DOWNLOAD_BTN = 'download_btn'
 HEAD = 'head'
 LOGO_MENU = 'logo_menu'
 CSS_PATH = 'css_path'
+
+
+def fmt_date_index(stype, index):
+    date_format = tfmt.get_date_fmt(stype)
+    return index.strftime(date_format)
 
 
 def build_thead(dset: ds.DataSet, fnotes=None):
@@ -46,7 +52,7 @@ def build_tbody(dset: ds.DataSet):
     txt = ""
     for index, row in dset.iterrows():
         if dset.is_time_series():
-            index = ds.fmt_date_index(dset, index)
+            index = fmt_date_index(dset.get_stype(), index)
         index = html.escape(str(index))
         trow = th(index)
         for entry in row:
