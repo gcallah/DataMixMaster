@@ -8,7 +8,7 @@ import sys
 
 import common.log as lg
 import user_auth as ua
-import reports.email_report as email_rep
+import admin.email_report as email_rep
 import data.email_notify_db as en
 
 FAILED_EXT_STATUS = 1
