@@ -1,41 +1,41 @@
 
 queries:
-  - id: 167
+  - id: '167'
     cols:
       - name: Kenyan Shilling to USD
         rename: Kenyan Shilling
         format: ".5f"
-  - id: 168
+  - id: '168'
     cols:
       - name: Ghanaian Cedi to USD
         rename: Ghanaian Cedi
         format: ".5f"
-  - id: 169
+  - id: '169'
     cols:
       - name: Ugandan Shilling to USD
         rename: Ugandan Shilling
         format: ".5f"
-  - id: 170
+  - id: '170'
     cols:
       - name: Egyptian Pound to USD
         rename: Egyptian Pound
         format: ".5f"
-  - id: 171
+  - id: '171'
     cols:
       - name: Nigerian Naira to USD
         rename: Nigerian Naira
         format: ".5f"
-  - id: 172
+  - id: '172'
     cols:
       - name: South African Rand to USD
         rename: South African Rand
         format: ".5f"
-  - id: 173
+  - id: '173'
     cols:
       - name: Botswana Pula to USD
         rename: Botswana Pula
         format: ".5f"
-  - id: 212
+  - id: '212'
     cols:
       - name: West African CFA Franc to USD
         rename: West African CFA Franc

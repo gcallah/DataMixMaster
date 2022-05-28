@@ -1,41 +1,41 @@
 
 queries:
-  - id: 174
+  - id: '174'
     cols:
       - name: Kenya GDP Growth (annual %) [The World Bank]
         rename: Kenya
         format: ".2f"
-  - id: 175
+  - id: '175'
     cols:
       - name: Ghana GDP Growth (annual %) [The World Bank]
         rename: Ghana
         format: ".2f"
-  - id: 176
+  - id: '176'
     cols:
       - name: Uganda GDP Growth (annual %) [The World Bank]
         rename: Uganda
         format: ".2f"
-  - id: 177
+  - id: '177'
     cols:
       - name: Egypt GDP Growth (annual %) [The World Bank]
         rename: Egypt
         format: ".2f"
-  - id: 178
+  - id: '178'
     cols:
       - name: Nigeria GDP Growth (annual %) [The World Bank]
         rename: Nigeria
         format: ".2f"
-  - id: 179
+  - id: '179'
     cols:
       - name: South Africa GDP Growth (annual %) [The World Bank]
         rename: South Africa
         format: ".2f"
-  - id: 180
+  - id: '180'
     cols:
       - name: Botswana GDP Growth (annual %) [The World Bank]
         rename: Botswana
         format: ".2f"
-  - id: 214
+  - id: '214'
     cols:
       - name: Ivory Coast GDP Growth (annual %) [The World Bank]
         rename: Ivory Coast
