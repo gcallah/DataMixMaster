@@ -15,6 +15,7 @@ FILELDR_COMMON_FLDS = [
     {
         ff.FLD_NM: dsrc.AUTH_KEY,
         ff.QSTN: 'Enter your authorization key:',
+        ff.INPUT_TYPE: ff.PASSWORD,
     },
     {
         ff.FLD_NM: dsrc.NAME,
