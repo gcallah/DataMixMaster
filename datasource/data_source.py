@@ -412,7 +412,7 @@ DSRC_COMMON_FLDS = [
     },
     {
         ff.FLD_NM: NAME,
-        ff.QSTN: 'What is the name of this API?'
+        ff.QSTN: 'What is the name of this data source?'
     },
     {
         ff.FLD_NM: CAT_CODE,
@@ -426,8 +426,8 @@ DSRC_COMMON_FLDS = [
     },
     {
         ff.FLD_NM: DOMAIN,
-        ff.QSTN: 'Enter a domain:',
-        ff.CHOICES: dom.get_valid_domains(),
+        ff.QSTN: 'Enter the type of data the source contains:',
+        ff.CHOICES: dom.get_domain_map(),
         ff.DEFAULT: DOM_DEFAULT,
     },
     {

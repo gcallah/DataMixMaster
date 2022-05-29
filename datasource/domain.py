@@ -9,6 +9,13 @@ PCNT_CHANGE = 'percent change'
 DEFAULT = 'default'  # different for short-2-long and long-2-short
 VALID_DOMAINS = [TOTAL, CUMULATIVE, PCNT_CHANGE, DEFAULT]
 
+DOMAIN_MAP = {
+    TOTAL: 'The column contains total amounts for the period.',
+    CUMULATIVE: 'The column is a cumulative total up to that period.',
+    PCNT_CHANGE: 'The column is a percent change from the previous period.',
+    DEFAULT: 'The column is a percentage for that period.',
+}
+
 
 def get_valid_domains() -> list:
     """
@@ -19,16 +26,20 @@ def get_valid_domains() -> list:
 
 def is_valid_domain(candidate: str) -> bool:
     """
-    Check a candidate stype to see if it's really one.
+    Check a candidate domain to see if it's valid.
     """
     return candidate in VALID_DOMAINS
+
+
+def get_domain_map():
+    return DOMAIN_MAP
 
 
 class Domain():
     """
     Domains act like strings, but are wrapped in a class to ensure
     data consistency.
-    We should never be going gt or lt comparisons on these, so they aren't
+    We should never be doing gt or lt comparisons on these, so they aren't
     implemented.
     We also never expect these to be concatenated.
     """
