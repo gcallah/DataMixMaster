@@ -68,7 +68,6 @@ ABOUT_PAGE = {
 - President: Gene Callahan
 - CEO: Sean Callahan
 - Head of Software Development: Nathan Conroy
-- COO and VP of Marketing: Syed Maudud-E-Rabbi
 """
 }
 QUERY_FORM = 'query/form'
