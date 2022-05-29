@@ -86,7 +86,7 @@ class CsvFileSource(csvsrc.CsvSource):
 
 
 CSVFILE_FORM = (
-    fldr.FILELDR_COMMON_FLDS
+    dsrc.DSRC_COMMON_FLDS
     + [
         {ff.FLD_NM: dsrc.CREATOR, ff.DEFAULT: CSVFILE, },
         {ff.FLD_NM: dsrc.HDR_LINE_NO,
@@ -101,7 +101,7 @@ CSVFILE_FORM = (
          ff.QSTN: 'What is the format of the the date column?',
          ff.CHOICES: tfmt.get_date_fmt_map()},
         {ff.FLD_NM: dsrc.DATA,
-         ff.QSTN: 'Please paste your CSV file here:',
+         ff.QSTN: 'Please provide your CSV file here:',
          ff.FLD_LEN: CSV_LEN,
          ff.INPUT_TYPE: ff.FILE_LOADER},
     ]
