@@ -19,7 +19,9 @@ def add_cols(cols_to_add: dict, df: pd.DataFrame):
     return df
 
 
-TEST_DF = pd.DataFrame(columns=['A column'],
+TEST_COL_NM = 'a'
+
+TEST_DF = pd.DataFrame(columns=[TEST_COL_NM],
                        data=[1, 2],
                        index=pd.date_range('2020-01-01',
                                            periods=2, freq=styp.MONTHLY,

@@ -17,6 +17,7 @@ import datasource.stype as styp
 import datasource.col as col
 import datasource.primary_key as pk
 import datasource.time_fmts as tfmt
+import report.data_frame as dfr
 import report.data_set as ds
 
 from datasource.col import Col, DATA_DESCR, DEF_DATA_DESCR
@@ -107,7 +108,7 @@ def test_get_last_date():
 
 
 def test_pk_by_col_nm():
-    assert isinstance(pk.pk_by_col_nm(ds.TEST_COL_NM, ds.TEST_DF),
+    assert isinstance(pk.pk_by_col_nm(dfr.TEST_COL_NM, dfr.TEST_DF),
                       pd.DataFrame)
 
 
@@ -120,7 +121,7 @@ def test_get_common_pk_nm():
 
 def test_floor_month():
     dset = ds.make_test_dset(
-        col_nms=[ds.TEST_COL_NM],
+        col_nms=[dfr.TEST_COL_NM],
         data=[24],
         dates=['2020-02-15'],
         stype=styp.MONTHLY,
@@ -306,11 +307,10 @@ def test_data_set_copy():
         stype=styp.DAILY,
         our_hdrs=dict(hdr='val'),
         api_resp_hdrs=dict(resp_code='things went well!'),
-        cols=[Col(name=ds.TEST_COL_NM), Col(name='b')],
-        df=ds.TEST_DF
+        cols=[Col(name=dfr.TEST_COL_NM), Col(name='b')],
+        df=dfr.TEST_DF
     )
     ds2 = ds1.copy()
-
     assert ds1 == ds2
     assert id(ds1) != id(ds2)
     assert id(ds1.data) != id(ds2.data)
@@ -323,7 +323,7 @@ def test_col_set():
     """
     Tests that sets of Columns behave in the expected manner.
     """
-    col1 = Col(name=ds.TEST_COL_NM,
+    col1 = Col(name=dfr.TEST_COL_NM,
                type_="object",
                footnotes={'fn1': 'squirrel',
                           'fn2': 'turtle'})
@@ -331,7 +331,7 @@ def test_col_set():
                type_="int64",
                footnotes={'fn1': 'squirrel',
                           'fn2': 'turtle'})
-    col3 = Col(name=ds.TEST_COL_NM,
+    col3 = Col(name=dfr.TEST_COL_NM,
                type_="object",
                footnotes={'fn1': 'squirrel',
                           'fn2': 'turtle'})
@@ -416,9 +416,9 @@ def test_shorter_time_to_longer_for_total():
     longer one.
     """
     dset = copy.deepcopy(ds.TEST_DS1)
-    dset.get_col_by_nm(ds.TEST_COL_NM).domain = TOTAL_DOM
+    dset.get_col_by_nm(dfr.TEST_COL_NM).domain = TOTAL_DOM
     dset.shorter_time_to_longer(styp_str=styp.ANNUALLY)
-    assert dset.data[ds.TEST_COL_NM]['2020-01-01'] == 3
+    assert dset.data[dfr.TEST_COL_NM]['2020-01-01'] == 3
 
 
 def test_s2l_cumulative():
@@ -428,9 +428,9 @@ def test_s2l_cumulative():
     the last shorter period's value to represent the longer periods value.
     """
     dset = copy.deepcopy(ds.TEST_DS1)
-    dset.get_col_by_nm(ds.TEST_COL_NM).domain = CUMULATIVE_DOM
+    dset.get_col_by_nm(dfr.TEST_COL_NM).domain = CUMULATIVE_DOM
     dset.shorter_time_to_longer(styp_str=styp.ANNUALLY)
-    assert dset.data[ds.TEST_COL_NM]['2020-01-01'] == 2
+    assert dset.data[dfr.TEST_COL_NM]['2020-01-01'] == 2
 
 
 def test_s2l_pcnt_change():
@@ -440,17 +440,17 @@ def test_s2l_pcnt_change():
     aggregate the net percent change over the period.
     """
     dset = ds.make_test_dset(
-        col_nms=[ds.TEST_COL_NM],
+        col_nms=[dfr.TEST_COL_NM],
         data=[[0.1], [0.5], [-0.7], [0.0], [1.1], [-0.2]],
         dates=ds.make_test_dates('2020-01-01', 6, styp.MONTHLY),
         stype=styp.MONTHLY,
     )
-    dset.get_col_by_nm(ds.TEST_COL_NM).domain = PCNT_CHANGE_DOM
+    dset.get_col_by_nm(dfr.TEST_COL_NM).domain = PCNT_CHANGE_DOM
     dset.shorter_time_to_longer(styp_str=styp.QUARTERLY)
-    assert 0.495 == pytest.approx(dset.data[ds.TEST_COL_NM]['2020-01-01'],
+    assert 0.495 == pytest.approx(dset.data[dfr.TEST_COL_NM]['2020-01-01'],
                                   ABS_ERROR_TOL)
     assert 1.680 == pytest.approx(
-        dset.data[ds.TEST_COL_NM]['2020-04-01'], ABS_ERROR_TOL
+        dset.data[dfr.TEST_COL_NM]['2020-04-01'], ABS_ERROR_TOL
     )
 
 
@@ -461,7 +461,7 @@ def test_s2l_week_origin():
     longer one.
     """
     dset = ds.make_test_dset(
-        col_nms=[ds.TEST_COL_NM],
+        col_nms=[dfr.TEST_COL_NM],
         data=[1] * 24,
         dates=ds.make_test_dates('2020-01-01', 24, styp.DAILY),
         stype=styp.DAILY,
@@ -481,11 +481,11 @@ def test_l2s_for_total():
         dates=['2020-03-15'],
         stype=styp.ANNUALLY,
     )
-    dset.get_col_by_nm(ds.TEST_COL_NM).domain = TOTAL_DOM
+    dset.get_col_by_nm(dfr.TEST_COL_NM).domain = TOTAL_DOM
     dset.longer_time_to_shorter(stype_str=styp.MONTHLY)
-    assert 2 == pytest.approx(dset.data[ds.TEST_COL_NM]['2020-01-01'],
+    assert 2 == pytest.approx(dset.data[dfr.TEST_COL_NM]['2020-01-01'],
                               ABS_ERROR_TOL)
-    assert 2 == pytest.approx(dset.data[ds.TEST_COL_NM]['2020-12-01'],
+    assert 2 == pytest.approx(dset.data[dfr.TEST_COL_NM]['2020-12-01'],
                               ABS_ERROR_TOL)
 
 
@@ -503,10 +503,10 @@ def test_l2s_cumulative():
         dates=['2020-12-31'],
         stype=styp.ANNUALLY,
     )
-    dset.get_col_by_nm(ds.TEST_COL_NM).domain = CUMULATIVE_DOM
+    dset.get_col_by_nm(dfr.TEST_COL_NM).domain = CUMULATIVE_DOM
     dset.longer_time_to_shorter(stype_str=styp.MONTHLY)
-    assert dset.data[ds.TEST_COL_NM]['2020-01-01'] == 0
-    assert dset.data[ds.TEST_COL_NM]['2020-12-01'] == 24
+    assert dset.data[dfr.TEST_COL_NM]['2020-01-01'] == 0
+    assert dset.data[dfr.TEST_COL_NM]['2020-12-01'] == 24
 
 
 def test_l2s_pcnt_change():
@@ -515,16 +515,16 @@ def test_l2s_pcnt_change():
     transforming from longer time periods to shorter ones, we find a
     """
     dset = ds.make_test_dset(
-        col_nms=[ds.TEST_COL_NM],
+        col_nms=[dfr.TEST_COL_NM],
         data=[[0.1], [0.5], [-0.7], [0.0], [1.1], [-0.2]],
         dates=ds.make_test_dates('2020-01-01', 6, styp.MONTHLY),
         stype=styp.MONTHLY,
     )
-    dset.get_col_by_nm(ds.TEST_COL_NM).domain = PCNT_CHANGE_DOM
+    dset.get_col_by_nm(dfr.TEST_COL_NM).domain = PCNT_CHANGE_DOM
     dset.longer_time_to_shorter(stype_str=styp.DAILY)
-    assert 0.003 == pytest.approx(dset.data[ds.TEST_COL_NM]['2020-01-01'],
+    assert 0.003 == pytest.approx(dset.data[dfr.TEST_COL_NM]['2020-01-01'],
                                   abs=ABS_ERROR_TOL)
-    assert 0.016 == pytest.approx(dset.data[ds.TEST_COL_NM]['2020-02-01'],
+    assert 0.016 == pytest.approx(dset.data[dfr.TEST_COL_NM]['2020-02-01'],
                                   abs=ABS_ERROR_TOL)
 
 
@@ -552,9 +552,9 @@ def test_l2s_cumulative_2():
     )
     dset.get_col_by_nm('a').domain = CUMULATIVE_DOM
     dset.longer_time_to_shorter(stype_str=styp.MONTHLY)
-    assert dset.data[ds.TEST_COL_NM]['2020-01-01'] == 12
-    assert dset.data[ds.TEST_COL_NM]['2020-12-01'] == 24
-    assert dset.data[ds.TEST_COL_NM]['2021-12-01'] == 36
+    assert dset.data[dfr.TEST_COL_NM]['2020-01-01'] == 12
+    assert dset.data[dfr.TEST_COL_NM]['2020-12-01'] == 24
+    assert dset.data[dfr.TEST_COL_NM]['2021-12-01'] == 36
 
 
 @pytest.mark.skip("Test fails when it is December.")
@@ -568,7 +568,7 @@ def test_l2s_for_total_current_year():
         dates=[f'{tfmt.now().year}-03-15'],
         stype=styp.ANNUALLY,
     )
-    dset.get_col_by_nm(ds.TEST_COL_NM).domain = TOTAL_DOM
+    dset.get_col_by_nm(dfr.TEST_COL_NM).domain = TOTAL_DOM
     dset.longer_time_to_shorter(stype_str=styp.MONTHLY)
     today = tfmt.now().today()
     assert f'{today.year}-{today.month}-01' in dset.data.index
