@@ -35,6 +35,7 @@ import datasource.data_source_repo as dsrc_repo
 import datasource.time_fmts as tfmt
 from datasource.parse_resp import extract_df, ORIENTATION, DEF_ORIENTATION
 
+import report.data_frame as dfr
 import report.discover_key as dkey
 
 
@@ -112,15 +113,6 @@ DEF_KEY_TYPE = pk.DEF_KEY_TYPE
 PK_FMT = 'pk_fmt'
 
 ADD_COLS = 'add_cols'
-
-
-def add_cols(api: dict, df: pd.DataFrame):
-    """
-    Add user-specified columns to the DataFrame.
-    """
-    for col_nm, label in api.get(ADD_COLS, dict()).items():
-        df[col_nm] = label
-    return df
 
 
 def is_ascend(order):
@@ -1086,7 +1078,7 @@ def dset_from_raw_data(api_id: str) -> Optional[DataSet]:
         _gen_new_col_nms(api_info, df, cols)
     else:
         df = _drop_cols_deprecated(api_info, df)
-        df = add_cols(api_info, df)
+        df = dfr.add_cols(api_info.get(ADD_COLS, {}), df)
         df = _gen_new_col_nms_deprecated(api_info, df)
         df = make_pk(api_info, df)
         cols = _col_dset_deprecated(api_info, df)
@@ -1403,11 +1395,11 @@ TEST_DSERS = DataSeries(TEST_SERIES)
 #   we typically work with beginning-of-month frequencies.
 #   It's probably worth changing these test datasets so they fall
 #   on the first days of their periods.
-TEST_DF1 = pd.DataFrame(columns=[TEST_COL_NM],
-                        data=[1, 2],
-                        index=pd.date_range('2020-01-01',
-                                            periods=2, freq=styp.MONTHLY,
-                                            name=dtyp.DATE))
+TEST_DF = pd.DataFrame(columns=[TEST_COL_NM],
+                       data=[1, 2],
+                       index=pd.date_range('2020-01-01',
+                                           periods=2, freq=styp.MONTHLY,
+                                           name=dtyp.DATE))
 
 
 TEST_DS1_NM = "test dataset 1"
@@ -1418,7 +1410,7 @@ TEST_DS1 = DataSet(name=TEST_DS1_NM,
                    cols=[Col(name=TEST_COL_NM,
                              type_=FLOAT64,
                              footnotes=dict())],
-                   df=TEST_DF1)
+                   df=TEST_DF)
 
 
 def get_test_dsers(dsers: DataSeries):

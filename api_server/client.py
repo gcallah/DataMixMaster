@@ -3,9 +3,12 @@
 Module for driving the client's user interface.
 These are HATEOAS methods: we send menus and so forth to
 the client. Our implementation of HATEOAS is spotty at present.
+
+These should not be collected in one place: "What we send to the
+client" is a terrible organizational principle. They are
+being re-organized at present.
 """
 from http.client import NOT_FOUND
-
 import api_server.run_query as rq
 
 TYPE = 'type'
@@ -61,6 +64,7 @@ MENUBAR_PAGE = {
         DEF: DEF_CHOICE,
         CHOICES: MAIN_MENU_CHOICES
     }
+
 ABOUT_PAGE = {
     TYPE: TEXT,
     TITLE: "Our Founders",
@@ -70,8 +74,9 @@ ABOUT_PAGE = {
 - Head of Software Development: Nathan Conroy
 """
 }
+
 QUERY_FORM = 'query/form'
-QUERY_FORM_PAGE = {
+REPORT_PARAMS = {
     TYPE: FORM,
     TITLE: '',
     FORM: [
@@ -116,18 +121,20 @@ QUERY_FORM_PAGE = {
     URL: "/fetch_data",
     METHOD: "GET"
 }
+
 TO_BE_BUILT = 'This feature coming soon!'
 COMING_SOON_PAGE = {
     TYPE: TEXT,
     TITLE: TO_BE_BUILT,
     BODY: TO_BE_BUILT
 }
+
 PAGES = {
     MENUBAR: MENUBAR_PAGE,
     SOLUTIONS: COMING_SOON_PAGE,
     ABOUT: ABOUT_PAGE,
     QUERY: COMING_SOON_PAGE,
-    QUERY_FORM: QUERY_FORM_PAGE
+    QUERY_FORM: REPORT_PARAMS,
 }
 NOT_FOUND_MSG = "I'm sorry, this page does not exist."
 

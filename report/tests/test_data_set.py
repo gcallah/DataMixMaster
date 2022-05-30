@@ -107,7 +107,7 @@ def test_get_last_date():
 
 
 def test_pk_by_col_nm():
-    assert isinstance(pk.pk_by_col_nm(ds.TEST_COL_NM, ds.TEST_DF1),
+    assert isinstance(pk.pk_by_col_nm(ds.TEST_COL_NM, ds.TEST_DF),
                       pd.DataFrame)
 
 
@@ -307,7 +307,7 @@ def test_data_set_copy():
         our_hdrs=dict(hdr='val'),
         api_resp_hdrs=dict(resp_code='things went well!'),
         cols=[Col(name=ds.TEST_COL_NM), Col(name='b')],
-        df=ds.TEST_DF1
+        df=ds.TEST_DF
     )
     ds2 = ds1.copy()
 
