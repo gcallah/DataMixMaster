@@ -1,41 +1,41 @@
 
 queries:
-  - id: 160
+  - id: '160'
     cols:
       - name: Kenya Exports of Goods and Services (in $)
         rename: Kenya
         format: ".2f"
-  - id: 161
+  - id: '161'
     cols:
       - name: Ghana Exports of Goods and Services (in $)
         rename: Ghana
         format: ".2f"
-  - id: 162
+  - id: '162'
     cols:
       - name: Uganda Exports of Goods and Services (in $)
         rename: Uganda
         format: ".2f"
-  - id: 163
+  - id: '163'
     cols:
       - name: Egypt Exports of Goods and Services (in $)
         rename: Egypt
         format: ".2f"
-  - id: 164
+  - id: '164'
     cols:
       - name: Nigeria Exports of Goods and Services (in $)
         rename: Nigeria
         format: ".2f"
-  - id: 165
+  - id: '165'
     cols:
       - name: South Africa Exports of Goods and Services (in $)
         rename: South Africa
         format: ".2f"
-  - id: 166
+  - id: '166'
     cols:
       - name: Botswana Exports of Goods and Services (in $)
         rename: Botswana
         format: ".2f"
-  - id: 211
+  - id: '211'
     cols:
       - name: Ivory Coast Exports of Goods and Services (in $)
         rename: Ivory Coast

@@ -1,14 +1,12 @@
 """
 Report on signed-up users.
-
-*** UNDER DEVELOPMENT -- NOT READY FOR PRODUCTION USE ***
 """
 from datetime import date
 import sys
 
 import common.log as lg
-import user_auth as ua
-import reports.email_report as email_rep
+import user_auth.models as uam
+import admin.email_report as email_rep
 import data.email_notify_db as en
 
 FAILED_EXT_STATUS = 1
@@ -37,7 +35,7 @@ def _todays_date_fmt():
 
 def _get_report():
     lg.log_info("Assembling user info report ...")
-    user_json = ua.get_all_users_json()
+    user_json = uam.get_all_users_json()
     if len(user_json) == 0:
         lg.log_error("No users found.")
         sys.exit(FAILED_EXT_STATUS)

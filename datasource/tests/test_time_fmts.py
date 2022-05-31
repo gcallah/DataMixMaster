@@ -18,6 +18,18 @@ RAND_CHARS = ['a', 'v', '4', 'y', 'D', '#', '!', '0', 'W', 'A', 'm', '@', '3']
 ABS_ERROR_TOL = 1
 
 
+def test_is_valid_date_fmt():
+    assert tfmt.is_valid_date_fmt(tfmt.YEAR4_MON_DAY)
+
+
+def test_is_not_valid_date_fmt():
+    assert not tfmt.is_valid_date_fmt('nonsense date format')
+
+
+def test_get_date_fmt_map():
+    assert isinstance(tfmt.get_date_fmt_map(), dict)
+
+
 def test_two_dig_yr_to_4():
     """
     Should take '99' -> '1999' and '02' -> 2002, etc.
@@ -112,3 +124,28 @@ def test_is_isodate():
     assert not tfmt.is_isodate('1992-13-01')
     # test input a 13th month
     assert not tfmt.is_isodate('1992-01-32')
+
+
+def test_stripyear():
+    year = tfmt.stripyear('12-01-2021', '%m-%d-%Y')
+    assert year == '2021'
+
+
+def test_stripmonth():
+    month = tfmt.stripmonth('12-01-2021', '%m-%d-%Y')
+    assert month == '12'
+
+
+def test_stripmonth_zero_fill():
+    month = tfmt.stripmonth('2-01-2021', '%m-%d-%Y')
+    assert month == '02'
+
+
+def test_stripday():
+    day = tfmt.stripday('12-01-2021', '%m-%d-%Y')
+    assert day == '01'
+
+
+def test_stripday_zero_fill():
+    day = tfmt.stripday('12-1-2021', '%m-%d-%Y')
+    assert day == '01'

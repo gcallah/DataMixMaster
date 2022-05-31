@@ -9,6 +9,13 @@ import random
 import datasource.domain as dom
 
 
+def test_get_domain_map():
+    dom_map = dom.get_domain_map()
+    assert isinstance(dom_map, dict)
+    for domain in dom_map:
+        assert dom.is_valid_domain(domain)
+
+
 def test_get_valid_domains():
     """
     The return should be a list, and we always should have at least

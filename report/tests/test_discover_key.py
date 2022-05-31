@@ -4,6 +4,7 @@ import pandas as pd
 import datasource.dtype as dtyp
 import datasource.stype as styp
 import report.discover_key as disc
+import report.data_frame as dfr
 import report.data_set as ds
 
 
@@ -15,7 +16,7 @@ def test_discover_succeed():
     metadata = ds.TEST_RESP_JSON.copy()
     metadata[dtyp.DTYPE] = dtyp.TIME_SERIES
     metadata[styp.STYPE] = styp.MONTHLY
-    ret = disc.discover(metadata, ds.TEST_DF1)
+    ret = disc.discover(metadata, dfr.TEST_DF)
     assert isinstance(ret, pd.DataFrame)
 
 
@@ -24,16 +25,16 @@ def test_discover_fail():
     ds.TEST_RESP_JSON is insifficient to discover a key.
     """
     with pytest.raises(Exception):
-        ret = disc.discover(ds.TEST_RESP_JSON, ds.TEST_DF1)
+        ret = disc.discover(ds.TEST_RESP_JSON, dfr.TEST_DF)
 
 
 def test_set_pk():
-    ret = disc.set_pk(dtyp.TIME_SERIES, styp.MONTHLY, ds.TEST_DF1)
+    ret = disc.set_pk(dtyp.TIME_SERIES, styp.MONTHLY, dfr.TEST_DF)
     assert isinstance(ret, pd.DataFrame)
 
 
 def test_find_pk():
-    ret = disc.find_pk(dtyp.TIME_SERIES, styp.MONTHLY, ds.TEST_DF1)
+    ret = disc.find_pk(dtyp.TIME_SERIES, styp.MONTHLY, dfr.TEST_DF)
     assert isinstance(ret, str)
 
 

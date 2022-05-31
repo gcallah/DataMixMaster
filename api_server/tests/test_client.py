@@ -1,7 +1,7 @@
 # Copyright © 2020 API MixMaster LLC. All rights reserved.
 
 """
-This file contains the tests for our app's endpoints.
+This file contains the tests for the client endpoint.
 """
 from api_server.client import get_page, PAGES
 

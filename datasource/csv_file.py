@@ -8,6 +8,7 @@ import common.to_json as tjs
 import datasource.data_source as dsrc
 import datasource.file_loader as fldr
 import datasource.csv_source as csvsrc
+import datasource.time_fmts as tfmt
 
 # Constants for importing CSV files.
 BIG_NUM = 1000000000000
@@ -85,18 +86,24 @@ class CsvFileSource(csvsrc.CsvSource):
 
 
 CSVFILE_FORM = (
-    fldr.FILELDR_COMMON_FLDS
+    dsrc.DSRC_COMMON_FLDS
     + [
         {ff.FLD_NM: dsrc.CREATOR, ff.DEFAULT: CSVFILE, },
         {ff.FLD_NM: dsrc.HDR_LINE_NO,
          ff.QSTN: 'On what line are the column names found?',
-         ff.TYPECAST: ff.INT, ff.DEFAULT: 1, },
+         ff.TYPECAST: ff.INT,
+         ff.DEFAULT: 1,
+         ff.LOW_VAL: 1,
+         ff.HI_VAL: 20, },
         {ff.FLD_NM: csvsrc.PK_NM,
-         ff.QSTN: 'What is the name of the primary key?', },
+         ff.QSTN: 'What is the name of the the date column?', },
         {ff.FLD_NM: csvsrc.PK_FMT,
-         ff.QSTN: 'What is the format of the primary key?', },
+         ff.QSTN: 'What is the format of the the date column?',
+         ff.CHOICES: tfmt.get_date_fmt_map()},
         {ff.FLD_NM: dsrc.DATA,
-         ff.QSTN: 'Please paste your CSV file here:', ff.FLD_LEN: CSV_LEN, },
+         ff.QSTN: 'Please provide your CSV file here:',
+         ff.FLD_LEN: CSV_LEN,
+         ff.INPUT_TYPE: ff.FILE_LOADER},
     ]
 )
 

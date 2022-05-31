@@ -780,7 +780,6 @@ class FetchData(Resource):
 class ClientPage(Resource):
     """
     A catch-all path. Do we really want this?
-    Returns information to clients about the menu bar.
     """
     def get(self, path=None):
         """
