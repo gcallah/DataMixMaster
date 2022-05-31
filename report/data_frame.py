@@ -4,7 +4,6 @@ Starting to encapsulate Pandas DataFrames in this module.
 """
 
 from datetime import datetime
-import time
 
 import pandas as pd
 
@@ -179,35 +178,14 @@ def _extract_date_part(df: pd.DataFrame,
     Extract date part from DataFrame.
     """
     return df[col_nm].apply(
-        lambda x: STRP[date_part](x, fmt)
+        lambda x: STRIP_FUNCS[date_part](x, fmt)
     )
 
 
-def _stripyear(x: str, fmt: str):
-    """
-    Get year from string.
-    """
-    return str(time.strptime(str(x), fmt).tm_year).zfill(4)
-
-
-def _stripmonth(x: str, fmt: str):
-    """
-    Get month from string.
-    """
-    return str(time.strptime(str(x), fmt).tm_mon).zfill(2)
-
-
-def _stripday(x: str, fmt: str):
-    """
-    Get day from string.
-    """
-    return str(time.strptime(str(x), fmt).tm_mday).zfill(2)
-
-
-STRP = {
-    Y: _stripyear,
-    M: _stripmonth,
-    D: _stripday
+STRIP_FUNCS = {
+    Y: tfmt.stripyear,
+    M: tfmt.stripmonth,
+    D: tfmt.stripday
 }
 
 

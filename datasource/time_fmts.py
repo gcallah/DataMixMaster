@@ -2,13 +2,9 @@
 Copyright 2021 API MixMaster LLC. All rights reserved.
 Date and time formatting.
 
-Attributes
-----------
-TYPE_TO_DATE_FORMAT : dict
-    Dictionary mapping period code
-    - period code is a string such as "M" or "D"
-    - date format is a strftime-formatted string
+Probably this should move to common.
 """
+import time  # don't we wish we could!
 import datetime as dt
 
 import numpy as np
@@ -274,3 +270,24 @@ def is_isodate(s: str):
         return True
     except ValueError:
         return False
+
+
+def stripyear(date: str, fmt: str):
+    """
+    Get year from string.
+    """
+    return str(time.strptime(str(date), fmt).tm_year).zfill(4)
+
+
+def stripmonth(date: str, fmt: str):
+    """
+    Get month from string.
+    """
+    return str(time.strptime(str(date), fmt).tm_mon).zfill(2)
+
+
+def stripday(date: str, fmt: str):
+    """
+    Get day from string.
+    """
+    return str(time.strptime(str(date), fmt).tm_mday).zfill(2)
