@@ -41,40 +41,40 @@ def add_cols(cols_to_add: dict, df: pd.DataFrame):
     return df
 
 
-def make_pk(metadata: dict, df: pd.DataFrame) -> pd.DataFrame:
+def make_pk(api_info: dict, df: pd.DataFrame) -> pd.DataFrame:
     """
     Finds and creates a DataFrame's index from a DataFrame's columns.
     """
-    key_type = metadata.get(KEY_TYPE, DEF_KEY_TYPE)
-    ms = _KEY_TYPE_METHODS[key_type]
-    for m in ms:
-        df = m(metadata, df)
+    key_type = api_info.get(KEY_TYPE, DEF_KEY_TYPE)
+    methods = _KEY_TYPE_METHODS[key_type]
+    for method in methods:
+        df = method(api_info, df)
     return df
 
 
-def _by_column_name(metadata: dict, df: pd.DataFrame) -> pd.DataFrame:
-    return pk.pk_by_col_nm(col_nm=metadata.get('pk_nm'), df=df)
+def _by_column_name(api_info: dict, df: pd.DataFrame) -> pd.DataFrame:
+    return pk.pk_by_col_nm(col_nm=api_info.get('pk_nm'), df=df)
 
 
-def _multi_col_datetime(metadata: dict, df: pd.DataFrame) -> pd.DataFrame:
+def _multi_col_datetime(api_info: dict, df: pd.DataFrame) -> pd.DataFrame:
     return multi_col_date(
-        metadata=metadata,
+        api_info=api_info,
         df=df
     )
 
 
-def _format(metadata: dict, df: pd.DataFrame) -> pd.DataFrame:
+def _format(api_info: dict, df: pd.DataFrame) -> pd.DataFrame:
     """
     We rename the primary key to a common name to easily
     merge DataFrames later on.
     """
-    common_pk_nm = pk.get_common_pk_nm(metadata.get(DTYPE),
-                                       metadata.get(STYPE))
+    common_pk_nm = pk.get_common_pk_nm(api_info.get(DTYPE),
+                                       api_info.get(STYPE))
     df.index = df.index.rename(common_pk_nm)
-    _type_index(metadata.get(DTYPE),
-                metadata.get(STYPE),
+    _type_index(api_info.get(DTYPE),
+                api_info.get(STYPE),
                 df,
-                metadata.get(PK_FMT))
+                api_info.get(PK_FMT))
     return df
 
 
@@ -83,10 +83,10 @@ def _type_index(dtype, stype_str, df, pk_fmt):
     Type-casts DataFrame index.
     """
     if dtype == dtyp.TIME_SERIES:
-        df.index = pd.to_datetime(df.index, format=pk_fmt)
+        dt_index = pd.to_datetime(df.index, format=pk_fmt)
         fmt = tfmt.get_date_fmt(styp.SType(stype_str))
-        df.index = df.index.strftime(fmt)
-        df.index = pd.to_datetime(df.index)
+        str_index = dt_index.strftime(fmt)
+        df.index = pd.to_datetime(str_index)
     return df
 
 
@@ -125,12 +125,12 @@ FMT_DATE_PART = {
 ISO_DATE_FMT = '%Y-%m-%d'
 
 
-def multi_col_date(metadata: dict, df: pd.DataFrame) -> pd.DataFrame:
+def multi_col_date(api_info: dict, df: pd.DataFrame) -> pd.DataFrame:
     """
     Sets DataFrame index for Time Series DataSets where the index is spread
     over multiple columns.
     """
-    pk_toks = metadata.get(PK_TOKENS)
+    pk_toks = api_info.get(PK_TOKENS)
     dt = pd.to_datetime(
         _dt_str(df, pk_toks),
         format=ISO_DATE_FMT

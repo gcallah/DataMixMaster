@@ -209,17 +209,17 @@ def test_len_w_data():
     data = [1, 2, 3]
     col_nms = ['val_1']
 
-    df1 = pd.DataFrame(data=data,
-                       index=index,
-                       columns=col_nms)
+    df = pd.DataFrame(data=data,
+                      index=index,
+                      columns=col_nms)
 
-    ds1 = DataSet(name='test',
-                  descr='test ds that starts on jan 1st 2020',
-                  dtype=dtyp.TIME_SERIES,
-                  stype=styp.DAILY,
-                  df=df1)
+    ds = DataSet(name='test',
+                 descr='test ds that starts on jan 1st 2020',
+                 dtype=dtyp.TIME_SERIES,
+                 stype=styp.DAILY,
+                 df=df)
 
-    assert len(ds1) == len(data)
+    assert len(ds) == len(data)
 
 
 def test_from_json_retains_types():

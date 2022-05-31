@@ -443,6 +443,7 @@ DSRC_COMMON_FLDS = [
 GOOD_DSRC_JSON = {API_ID: '111111',
                   NAME: 'hello world',
                   CAT_CODE: A_KNOWN_CAT_CODE,
+                  DTYPE: TIME_SERIES,
                   STYPE: DAILY,
                   COLS: GOOD_COL_DICT}
 
