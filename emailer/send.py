@@ -63,11 +63,11 @@ def _build_message(sender, attachment, html_body, subject, recipients):
     if html_body:
         msg.set_content(html_body, subtype=_HTML_CONTENT_SUBTYPE)
     if attachment:
-        msg.add_attachment(attachment, filename=_slugify(subject) + CSV_EXT)
+        msg.add_attachment(attachment, filename=slugify(subject) + CSV_EXT)
     return msg.as_string()
 
 
-def _slugify(s: str):
+def slugify(s: str):
     """
     Lower-cases string and converts spaces and dashes to underscores.
     """
@@ -80,6 +80,7 @@ def _slugify(s: str):
 @contextmanager
 def _stmp_conn(smtp_serv_host, sender, sender_pw):
     conn = _open_connection(smtp_serv_host)
+    print(f'{conn=}')
     _login(conn, sender, sender_pw)
     try:
         yield conn
