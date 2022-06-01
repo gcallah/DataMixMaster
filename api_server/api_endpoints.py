@@ -17,6 +17,7 @@ from werkzeug.routing import Rule
 import dashboards.sfa as sfa
 import dashboards.which_dash as wd
 import user_auth as ua
+import user_auth.interface as uai
 import subscription as sb
 
 import common.params as prms
@@ -374,7 +375,10 @@ class ReqPwReset(Resource):
         """
         Sends password reset link to user.
         """
-        return ua.pw_reset_tok(request.json)
+        try:
+            return ua.pw_reset_tok(request.json)
+        except Exception as err:
+            raise wz.NotAcceptable(f'Password reset error: {str(err)}')
 
 
 reset_pw_fields = api.model('ResetPassword', {
@@ -387,14 +391,17 @@ reset_pw_fields = api.model('ResetPassword', {
 @account.route(RESET_PW)
 class ResetPw(Resource):
     """
-    Resets a user's password.
+    Code for resetting a password.
     """
     @api.expect(reset_pw_fields)
     def patch(self):
         """
-        Sends password reset link to user.
+        Resets the user's password if they have a valid token.
         """
-        return ua.reset_pw(request.json)
+        try:
+            return uai.reset_pw(request.json)
+        except Exception as err:
+            raise wz.NotAcceptable(f'Password reset error: {str(err)}')
 
 
 @account.route(VALID_KEY)
