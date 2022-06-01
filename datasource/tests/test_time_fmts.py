@@ -124,3 +124,28 @@ def test_is_isodate():
     assert not tfmt.is_isodate('1992-13-01')
     # test input a 13th month
     assert not tfmt.is_isodate('1992-01-32')
+
+
+def test_stripyear():
+    year = tfmt.stripyear('12-01-2021', '%m-%d-%Y')
+    assert year == '2021'
+
+
+def test_stripmonth():
+    month = tfmt.stripmonth('12-01-2021', '%m-%d-%Y')
+    assert month == '12'
+
+
+def test_stripmonth_zero_fill():
+    month = tfmt.stripmonth('2-01-2021', '%m-%d-%Y')
+    assert month == '02'
+
+
+def test_stripday():
+    day = tfmt.stripday('12-01-2021', '%m-%d-%Y')
+    assert day == '01'
+
+
+def test_stripday_zero_fill():
+    day = tfmt.stripday('12-1-2021', '%m-%d-%Y')
+    assert day == '01'
