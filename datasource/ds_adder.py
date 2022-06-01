@@ -99,6 +99,4 @@ def nb_interface():
     ret = 'Not added.'
     if y_n == 'y':
         ret = new_dsrc.to_db(pass_phrase=auth_key)
-        print('Adding to repo.')
-        dsrc_repo.add_data_source(new_dsrc.to_json())
     return ret
