@@ -22,11 +22,13 @@ countries = {
     'GHA': 'Ghana',
     'HTI': 'Haiti',
     'IND': 'India',
+    'ITA': 'Italy',
     'JAM': 'Jamaica',
     'MEX': 'Mexico',
     'NLD': 'Netherlands',
     'PHL': 'Philippines',
     'NGA': 'Nigeria',
+    'NOR': 'Norway',
     'RUS': 'Russia',
     'SGP': 'Singapore',
     'SWE': 'Sweden',
@@ -37,14 +39,12 @@ countries = {
 ds_info = {
     AUTH_KEY: os.environ['DS_ADDER_KEY'],
     'creator': source,
-    'indicator': 'SH.DTH.COMM.ZS',
-    'name': 'Cause of death, by communicable diseases and maternal, '
-            + 'prenatal and nutrition conditions (% of total)',
-    'descr': "Cause of death refers to the share of all deaths for all ages "
-             + "by underlying causes. Communicable diseases and maternal, "
-             + "prenatal and nutrition conditions include infectious "
-             + "and parasitic diseases, respiratory infections, and "
-             + "nutritional deficiencies such as underweight and stunting.",
+    'indicator': 'SH.DYN.MORT',
+    'name': 'Mortality Rate, Under-5 (Per 1,000 Live Births)',
+    'descr': "Under-five mortality rate is the probability per 1,000 that a "
+             + "newborn baby will die before reaching age five, "
+             + "if subject to age-specific "
+             + "mortality rates of the specified year.",
     'cite': 'World Bank ESG Dataset',
     'cat_code': 'HEALT',
     'stype': '1Y',
