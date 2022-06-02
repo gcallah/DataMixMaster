@@ -141,7 +141,7 @@ def test_api_not_found():
     """
     Check if user selected API that doesn't exist raises a 404 Error.
     """
-    result = TEST_CLIENT.get(f'{ep.FETCH_W_NS}?{API_IDS}={NON_EXISTENT_API}')
+    result = TEST_CLIENT.get(f'{ep.CREATE_RPT_W_NS}?{API_IDS}={NON_EXISTENT_API}')
     assert result.status_code == NOT_FOUND
 
 
@@ -150,7 +150,7 @@ def test_change_ds_title(api):
     Check if client can change the response title.
     """
     new_title = "new_title"
-    url = f'{ep.FETCH_W_NS}?{API_IDS}={GOOD_API}&title={new_title}'
+    url = f'{ep.CREATE_RPT_W_NS}?{API_IDS}={GOOD_API}&title={new_title}'
     print(f'{url=}')
     resp = TEST_CLIENT.get(url)
     assert resp.status_code == OK
@@ -180,12 +180,12 @@ def test_fetch_get_api_ids(api):
     """
     Test that we can fetch from a single api from GET /fetch_data
     """
-    resp = TEST_CLIENT.get(f'{ep.FETCH_W_NS}?{API_IDS}={apis.TEST_API_ID}')
+    resp = TEST_CLIENT.get(f'{ep.CREATE_RPT_W_NS}?{API_IDS}={apis.TEST_API_ID}')
     assert resp.status_code == OK
 
 
 def test_csv_fetch(api):
-    resp = TEST_CLIENT.get(f'{ep.FETCH_W_NS}?{API_IDS}={apis.TEST_API_ID}&fmt=csv')
+    resp = TEST_CLIENT.get(f'{ep.CREATE_RPT_W_NS}?{API_IDS}={apis.TEST_API_ID}&fmt=csv')
     assert resp.status_code == OK
     f = StringIO(str(resp.get_data()))
     # let's try to run it through the csv reader:
@@ -196,7 +196,7 @@ def test_csv_fetch(api):
 
 @pytest.mark.skip("Weird problems with HTML conversion.")
 def test_html_fetch(api):
-    resp = TEST_CLIENT.get(f'{ep.FETCH_W_NS}?{API_IDS}={apis.TEST_API_ID}&fmt=html')
+    resp = TEST_CLIENT.get(f'{ep.CREATE_RPT_W_NS}?{API_IDS}={apis.TEST_API_ID}&fmt=html')
     assert resp.status_code == OK
     parser = html5lib.HTMLParser(strict=True)
     # The parser will raise an exception for bad HTML, no need for assertion.

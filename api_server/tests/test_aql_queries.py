@@ -18,7 +18,7 @@ TEST_CLIENT = ep.app.test_client()
 def test_queries():
     fs = Path(AQL_DIR).glob('*.yaml')
     for f in fs:
-        resp = TEST_CLIENT.get(f'{ep.FETCH_W_NS}?spec_file_nm={f.name}')
+        resp = TEST_CLIENT.get(f'{ep.CREATE_RPT_W_NS}?spec_file_nm={f.name}')
         if resp.status_code != OK:
             warnings.warn(f"AQL query (file nm = {f.name}) failed: "
                           f"{resp.data}")

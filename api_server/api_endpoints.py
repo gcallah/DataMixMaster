@@ -88,7 +88,6 @@ STYPES = '/STypes'
 KEY_TYPES = '/KeyTypes'
 DOMAINS = '/Domains'
 MISSING_DATA = '/MissingData'
-FETCH = '/fetch_data'
 HELLO = '/hello'
 CHECKOUT_SESSION = f'/checkout_session/{CREATE}'
 PAY_PROV_WEBHOOK = '/pay_prov_webhook'
@@ -108,46 +107,9 @@ API_TYPES = 'api_types'
 ACCOUNT = 'account'
 ADD_API = 'add_api'
 APIS = 'APIs'
+REPORT = 'report'
 ENDPOINTS = 'endpoints'
 ADMIN = 'admin'
-
-# Now the namespace (NS) to the endpoints:
-SIGNUP_W_NS = f'/{ACCOUNT}{SIGNUP}'
-LOGIN_W_NS = f'/{ACCOUNT}{LOGIN}'
-PW_RESET_TOK_W_NS = f'/{ACCOUNT}{PW_RESET_TOK}'
-RESET_PW_W_NS = f'/{ACCOUNT}{RESET_PW}'
-VALID_KEY_W_NS = f'/{ACCOUNT}{VALID_KEY}'
-FETCH_W_NS = f'/{APIS}{FETCH}'
-CATS_W_NS = f'/{API_TYPES}{CATS}'
-KEY_TYPES_W_NS = f'/{API_TYPES}{KEY_TYPES}'
-STYPES_W_NS = f'/{API_TYPES}{STYPES}'
-MISSING_DATA_W_NS = f'/{API_TYPES}{MISSING_DATA}'
-CREATE_API_W_NS = f'/{ADD_API}{CREATE_API}'
-API_FORM_W_NS = f'/{ADD_API}{API_FORM}'
-
-# For the frontend:
-ENDPOINTS_MAP = {
-  # These first two are being re-considered:
-  'Navbar': '/menubar',
-  'QueryForm': '/query/form',
-  'APIs': f'/{APIS}',
-  'AddAPI/forms': API_FORM_W_NS,
-  'Search': APISEARCH,
-  'Categories': CATS_W_NS,
-  'Login': LOGIN_W_NS,
-  'Signup': SIGNUP_W_NS,
-  'AuthKey': VALID_KEY_W_NS,
-  'ResetTok': PW_RESET_TOK_W_NS,
-  'ResetPW': RESET_PW_W_NS,
-  'STypes': f'{STYPES_W_NS}/{MAP}',
-  'MissingData': f'{MISSING_DATA_W_NS}/{MAP}',
-}
-
-# The following is for our tests... don't put an endpoint
-# in here if you don't mean to test it:
-VALID_ENDPOINTS = [SIGNUP_W_NS, LOGIN_W_NS, FETCH_W_NS, HELLO,
-                   CATS_W_NS, f'{STYPES_W_NS}/{LIST}']
-
 
 admin = Namespace(ADMIN, 'Admin')
 api.add_namespace(admin)
@@ -163,8 +125,48 @@ add_api = Namespace(ADD_API, 'Adding APIs')
 api.add_namespace(add_api)
 api_data = Namespace(APIS, 'Getting data from APIs')
 api.add_namespace(api_data)
+report = Namespace(REPORT, 'Specifying and creating a report')
+api.add_namespace(report)
 endpoints = Namespace(ENDPOINTS, 'Getting data about our endpoints.')
 api.add_namespace(endpoints)
+
+# Now the namespace (NS) to the endpoints:
+SIGNUP_W_NS = f'/{ACCOUNT}{SIGNUP}'
+LOGIN_W_NS = f'/{ACCOUNT}{LOGIN}'
+PW_RESET_TOK_W_NS = f'/{ACCOUNT}{PW_RESET_TOK}'
+RESET_PW_W_NS = f'/{ACCOUNT}{RESET_PW}'
+VALID_KEY_W_NS = f'/{ACCOUNT}{VALID_KEY}'
+CREATE_RPT_W_NS = f'/{REPORT}/{CREATE}'
+CATS_W_NS = f'/{API_TYPES}{CATS}'
+KEY_TYPES_W_NS = f'/{API_TYPES}{KEY_TYPES}'
+STYPES_W_NS = f'/{API_TYPES}{STYPES}'
+MISSING_DATA_W_NS = f'/{API_TYPES}{MISSING_DATA}'
+CREATE_API_W_NS = f'/{ADD_API}{CREATE_API}'
+API_FORM_W_NS = f'/{ADD_API}{API_FORM}'
+
+# For the frontend:
+ENDPOINTS_MAP = {
+    # These first two are being re-considered:
+    'Navbar': '/menubar',
+    'QueryForm': '/query/form',
+    'APIs': f'/{APIS}',
+    'AddAPI/forms': API_FORM_W_NS,
+    'Search': APISEARCH,
+    'Categories': CATS_W_NS,
+    'Login': LOGIN_W_NS,
+    'Signup': SIGNUP_W_NS,
+    'AuthKey': VALID_KEY_W_NS,
+    'ResetTok': PW_RESET_TOK_W_NS,
+    'ResetPW': RESET_PW_W_NS,
+    'STypes': f'{STYPES_W_NS}/{MAP}',
+    'MissingData': f'{MISSING_DATA_W_NS}/{MAP}',
+    'CreateReport': CREATE_RPT_W_NS,
+}
+
+# The following is for our tests... don't put an endpoint
+# in here if you don't mean to test it:
+VALID_ENDPOINTS = [SIGNUP_W_NS, LOGIN_W_NS, CREATE_RPT_W_NS, HELLO,
+                   CATS_W_NS, f'{STYPES_W_NS}/{LIST}']
 
 
 def get_req_headers():
@@ -752,10 +754,11 @@ class APISearch(Resource):
         return apis.search_APIs(args.get(SEARCH_FOR))
 
 
-@api_data.route(FETCH)
+@report.route(f'/{CREATE}')
 class FetchData(Resource):
     """
-    Fetch and format the data for one or more API keys.
+    Create a report.
+    Class name will be changed, but one thing at a time!
     """
     @api.doc(params={prms.API_IDS: 'Comma separated list of API IDs',
                      FMT: FMT_DESCR,
@@ -772,7 +775,7 @@ class FetchData(Resource):
                                 f"{rq.STRIP_NAN} and {rq.NO_FILTER}."})
     def get(self):
         """
-        Fetch and format the data for one or more API keys.
+        Create a report.
         """
         try:
             return rq.handle_fetch_req(request, as_subprocess=False)
