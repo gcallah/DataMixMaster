@@ -18,3 +18,5 @@
 {"_id":{"$oid":"623347e7300cbbf22dbbeea0"},"cat_code":"DEVEL","cat_name":"Economic Development"}
 {"_id":{"$oid":"62337a1b300cbbf22dbbeea1"},"cat_code":"ENVIR","cat_name":"Environmental Data"}
 {"_id":{"$oid":"623aa18b300cbbf22dbbeea2"},"cat_code":"SOCIA","cat_name":"Social Factors"}
+{"_id":{"$oid":"6297b7bcf2ffa167ef1e48e0"},"cat_code":"EDUCA","cat_name":"Education"}
+{"_id":{"$oid":"62985a338e44bb725606219f"},"cat_code":"HEALT","cat_name":"Health factors"}
