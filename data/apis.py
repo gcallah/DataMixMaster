@@ -157,6 +157,7 @@ def create_api(api_flds):
     """
     lg.log_debug(f'{api_flds=}')
     if API_exists(api_flds[API_ID]):
+        print(f'Attempt to add duplicate API: {api_flds[API_ID]}')
         return API_EXISTS
     elif not styp.is_valid_stype(api_flds[STYPE]):
         return INVALID_STYPE
