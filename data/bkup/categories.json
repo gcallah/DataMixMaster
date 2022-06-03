@@ -20,3 +20,7 @@
 {"_id":{"$oid":"623aa18b300cbbf22dbbeea2"},"cat_code":"SOCIA","cat_name":"Social Factors"}
 {"_id":{"$oid":"6297b7bcf2ffa167ef1e48e0"},"cat_code":"EDUCA","cat_name":"Education"}
 {"_id":{"$oid":"62985a338e44bb725606219f"},"cat_code":"HEALT","cat_name":"Health factors"}
+{"_id":{"$oid":"6298d3898e44bb72560621a0"},"cat_code":"POLLU","cat_name":"Air and Water Pollution"}
+{"_id":{"$oid":"6298e1ee8e44bb72560621a1"},"cat_code":"NATIO","cat_name":"National Economies"}
+{"_id":{"$oid":"6298e38d8e44bb72560621a3"},"cat_code":"NATUR","cat_name":"Natural Resources"}
+{"_id":{"$oid":"6298e4868e44bb72560621a4"},"cat_code":"FOREI","cat_name":"Foreign Aid"}
