@@ -46,6 +46,12 @@ countries = {
     'USA': 'US',
     'VNM': 'Vietnam',
     'ZMB': 'Zambia',
+    'EGY': 'Egypt',
+    'GHA': 'Ghana',
+    'CIV': 'Ivory Coast',
+    'KEN': 'Kenya',
+    'NGA': 'Nigeria',
+    'UGA': 'Uganda',
 }
 
 """
@@ -104,9 +110,13 @@ developing = {
 ds_info = {
     AUTH_KEY: os.environ['DS_ADDER_KEY'],
     'creator': source,
-    'indicator': 'GE.EST',
-    'name': '',
-    'descr': "Hospital beds include inpatient beds available in public, private, general, and specialized hospitals and rehabilitation centers. In most cases beds for both acute and chronic care are included.
+    'indicator': 'SP.DYN.LE00.IN',
+    'name': 'Life Expectancy at Birth, Total (Years)',
+    'descr': "Life expectancy at birth indicates the "
+             + "number of years a newborn infant would "
+             + "live if prevailing patterns of mortality "
+             + "at the time of its birth were to stay "
+             + "the same throughout its life.",
     'cite': 'World Bank ESG Dataset',
     'cat_code': 'HEALT',
     'stype': '1Y',
