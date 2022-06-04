@@ -3,6 +3,7 @@ What a client needs to send to get a report.
 """
 import common.form_filler as ff
 import datasource.data_fmts as dfmt
+import datasource.stype as styp
 import api_server.run_query as rq
 
 # These should be eliminated once we cutover to form_filler style.
@@ -102,3 +103,7 @@ RPT_PARAMS = [
         ff.DEFAULT: rq.STRIP_NAN
     }
 ]
+
+
+def get_rpt_params():
+    return RPT_PARAMS
