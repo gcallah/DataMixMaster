@@ -10,9 +10,11 @@ from typing import Union
 
 import yaml
 
-import report.data_set as ds
+import report.rpt_params as rparam
+import report.sort_order as sord
 
 from common.log import log_info
+
 from aql.aql_entities import (
     AQLProg, AQLObject, AQLDict, AQLList, AQLRowJoin, AQLRowJoins, AQLJoin,
     ResampleColTI, NameColTI, TypeColTI, FormatColTI, AQLTitle, AQLStart,
@@ -52,31 +54,26 @@ def parse_orient(instr: str) -> AQLOrient:
     return AQLOrient(ORIENT, instr)
 
 
-VALID_SORTS = [ds.ASC, ds.DESC]
+ROW_JOIN = 'row_join'
+START = 'start'
+TITLE = 'title'
+FILTER = rparam.FILTER
+ORIENT = 'orient'
+SORT = rparam.SORT
 
 
 def parse_sort(instr: str) -> AQLSort:
     """
-    `instr` must be in VALID_SORTS
+    `instr` must be in sord.get_valid_orders()
+    It appears we allow AQL to be case insensitive
     """
-    lower_instr = instr.lower()
-    assert lower_instr in VALID_SORTS
-    return AQLSort(SORT, lower_instr)
-
-
-ROW_JOIN = 'row_join'
-START = 'start'
-TITLE = 'title'
-FILTER = 'filter'
-ORIENT = 'orient'
-SORT = 'sort'
-POST_JOIN_INSTR = {
-    TITLE: parse_title,
-    START: parse_start,
-    FILTER: parse_filter,
-    ORIENT: parse_orient,
-    SORT: parse_sort
-}
+    right_case_instr = instr
+    if sord.get_order_code_case() == sord.LOWER:
+        right_case_instr = instr.lower()
+    else:
+        right_case_instr = instr.upper()
+    assert right_case_instr in sord.get_valid_orders()
+    return AQLSort(SORT, right_case_instr)
 
 
 def parse_post_join_instr(nm, instr):
@@ -525,6 +522,15 @@ def parse_aql(yaml_text: str, **kwargs) -> AQLProg:
         dct=dct,
         order=DEF_PROG_EXEC_ORD
     )
+
+
+POST_JOIN_INSTR = {
+    TITLE: parse_title,
+    START: parse_start,
+    FILTER: parse_filter,
+    ORIENT: parse_orient,
+    SORT: parse_sort
+}
 
 
 def main():

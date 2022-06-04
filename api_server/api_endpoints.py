@@ -36,6 +36,7 @@ import data.utils.api_summary as apisum
 
 import report.data_set as ds
 import report.missing_data as md
+import report.sort_order as sord
 import api_server.api_common as acmn
 from api_server.client import get_page
 import api_server.run_query as rq
@@ -769,7 +770,7 @@ class FetchData(Resource):
                      'freq': 'The desired result frequency of the result '
                              'dataset.',
                      rq.ORIGIN: 'A date the data should pass through.',
-                     rq.SORT: f'The sort order: {ds.ASC} or {ds.DESC}',
+                     rq.SORT: f'The sort order: {sord.get_valid_orders()}',
                      rq.FILTER: f"Which rows should be filtered, if any. "
                                 f"Currently two options are supported: "
                                 f"{rq.STRIP_NAN} and {rq.NO_FILTER}."})

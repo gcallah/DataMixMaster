@@ -13,8 +13,10 @@ from pathlib import Path
 from flask import Response, make_response, Request
 
 import common.log as lg
+import report.rpt_params as rparam
 import report.rpt as rpt
-from report.data_set import DataSet, ASC
+import report.sort_order as sord
+from report.data_set import DataSet
 from exceptions.exceptions import (
     UnknownSubprocessError, SubprocessError
     )
@@ -35,11 +37,11 @@ RESP_FLD = 1
 FMT = 'fmt'
 PAGE = 'page'
 TITLE = 'title'
-SORT = 'sort'
-FILTER = 'filter'
+SORT = rparam.SORT
+FILTER = rparam.FILTER
 NO_FILTER = 'no_filter'
-STRIP_NAN = 'strip_nan'
-ORIGIN = 'origin'
+STRIP_NAN = rparam.STRIP_NAN
+ORIGIN = rparam.ORIGIN
 CLIENT_REQ = pr.CLIENT_REQ
 RESP_SEP = pr.RESP_SEP
 FLD_SEP = pr.FLD_SEP
@@ -50,7 +52,7 @@ def handle_fetch_req(request: Request, as_subprocess=True):
     Handle requests to fetch data.
     """
     args = acmn.get_args(request)
-    sort_order = args.get(SORT, ASC)
+    sort_order = args.get(SORT, sord.get_def_order())
     if as_subprocess:
         env = _create_subproc_env(args)
         env[CLIENT_REQ] = 'True'

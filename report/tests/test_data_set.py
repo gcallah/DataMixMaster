@@ -21,10 +21,7 @@ import report.data_frame as dfr
 import report.data_set as ds
 
 from datasource.col import Col, DATA_DESCR, DEF_DATA_DESCR
-from report.data_set import (
-    DataSet, DEF_ORDER, DROP_COLS,
-    RENAME_COLS
-)
+from report.data_set import DataSet, DROP_COLS, RENAME_COLS
 from report.data_set import ADD_COLS
 from datasource.parse_resp import (
     DATA_PATH, DATA_KIND, COL_HDR_PATH,
@@ -338,15 +335,6 @@ def test_col_set():
     assert {col1, col2, col3} == {col1, col2}
     assert {col1, col2}.union({col3}) == {col1, col2}
     assert {col1, col2}.difference({col3}) == {col2}
-
-
-def test_def_sort_order():
-    """
-    Test that a DataSet's default sort order.
-    """
-    dset = DataSet(name='test',
-                   descr='test')
-    assert dset.order == DEF_ORDER
 
 
 def test_from_csv_file():

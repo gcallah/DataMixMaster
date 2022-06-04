@@ -4,7 +4,6 @@ What a client needs to send to get a report.
 import common.form_filler as ff
 import datasource.data_fmts as dfmt
 import datasource.stype as styp
-import api_server.run_query as rq
 
 # These should be eliminated once we cutover to form_filler style.
 TYPE = 'type'
@@ -16,6 +15,9 @@ NAME = 'name'
 LIST = 'list'
 URL = 'url'
 METHOD = 'method'
+SORT = 'sort'
+FILTER = 'filter'
+STRIP_NAN = 'strip_nan'
 
 
 REPORT_PARAMS = {
@@ -48,14 +50,14 @@ REPORT_PARAMS = {
             VAL: None
         },
         {
-            NAME: rq.SORT,
+            NAME: SORT,
             TYPE: STR,
             VAL: None
         },
         {
-            NAME: rq.FILTER,
+            NAME: FILTER,
             TYPE: STR,
-            VAL: rq.STRIP_NAN
+            VAL: STRIP_NAN
         }
     ],
     URL: "/fetch_data",
@@ -68,39 +70,37 @@ FORMAT = 'fmt'
 PAGE = 'page'
 FREQ = 'freq'
 ORIGIN = 'origin'
-SORT = rq.SORT
-FILTER = rq.FILTER
 
 RPT_PARAMS = [
     {
-        ff.FLD_NM: 'api_ids',
+        ff.FLD_NM: API_IDS,
         LIST: True,
     },
     {
-        ff.FLD_NM: 'fmt',
+        ff.FLD_NM: FORMAT,
         ff.DEFAULT: dfmt.JSON,
         ff.CHOICES: dfmt.get_valid_fmts(),
     },
     {
-        ff.FLD_NM: 'page',
+        ff.FLD_NM: PAGE,
         TYPE: BOOL,
         ff.DEFAULT: False
     },
     {
-        ff.FLD_NM: 'freq',
-        ff.QSTN: 'What is its time period?',
+        ff.FLD_NM: FREQ,
+        ff.QSTN: "What is the report's time period?",
         ff.CHOICES: styp.get_stype_map()
     },
     {
-        ff.FLD_NM: 'origin',
+        ff.FLD_NM: ORIGIN,
     },
     {
-        ff.FLD_NM: rq.SORT,
+        ff.FLD_NM: SORT,
         ff.DEFAULT: None
     },
     {
-        ff.FLD_NM: rq.FILTER,
-        ff.DEFAULT: rq.STRIP_NAN
+        ff.FLD_NM: FILTER,
+        ff.DEFAULT: STRIP_NAN
     }
 ]
 

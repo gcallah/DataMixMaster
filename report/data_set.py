@@ -34,6 +34,7 @@ import datasource.time_fmts as tfmt
 from datasource.parse_resp import extract_df, ORIENTATION, DEF_ORIENTATION
 
 import report.data_frame as dfr
+import report.sort_order as sord
 
 
 from exceptions.exceptions import DTypeMismatchError, STypeMismatchError
@@ -67,16 +68,11 @@ API_RENAME = 'rename'
 COL_DOMAIN = 'col_domain'
 DROP = 'drop'
 
-# sort orders
-ASC = 'asc'
-DESC = 'desc'
-
 ORDER = 'order'
 DEF_DF_JSON_ORIENT = 'index'
 PANDAS_TABLE_ORIENT_DATA = 'data'
 DEF_DS_NAME = 'Data Set'
 DEF_DS_DESCR = 'Default Data Set'
-DEF_ORDER = ASC
 IDX_COL_POSITION = 0
 
 # pandas
@@ -99,10 +95,6 @@ SUM = 'sum'
 DEF_ORIGIN = 'start_day'
 
 ADD_COLS = 'add_cols'
-
-
-def is_ascend(order):
-    return order.lower() == ASC
 
 
 class DataSeries(object):
@@ -287,8 +279,8 @@ class DataSet(object):
                  api_resp_hdrs: dict = None,
                  cols=None,
                  df: Optional[pd.DataFrame] = None,
-                 orientation: str = None,
-                 order: str = None):
+                 orientation: str = DEF_ORIENTATION,
+                 order: str = sord.get_def_order()):
         self.name = name
         self.descr = descr
         self.tag = tag
@@ -314,12 +306,12 @@ class DataSet(object):
             raise ValueError(f'Invalid stype: {type(stype)}')
         self.our_hdrs = our_hdrs
         self.api_resp_hdrs = api_resp_hdrs
-        self.orientation = orientation or DEF_ORIENTATION
-        self.order = order or DEF_ORDER
+        self.orientation = orientation
+        self.order = order
         if df is None:
             self.data = None  # Maybe later: pd.DataFrame()
         else:
-            self.data = df.sort_index(ascending=(is_ascend(self.order)))
+            self.data = df.sort_index(ascending=(sord.is_asc(self.order)))
         self.stats = None
         self.corrs = None
 
@@ -466,7 +458,7 @@ class DataSet(object):
             ret = str(val)
         return ret
 
-    def prep_for_delivery(self, order=ASC):
+    def prep_for_delivery(self, order=sord.get_def_order()):
         """
         The intention here is to have a method that does any last
         moment preparation before the DataSet is "sent off" to a
@@ -663,17 +655,17 @@ class DataSet(object):
         """
         Sort this DataSet.
         """
-        self.data.sort_index(ascending=is_ascend(order),
+        self.data.sort_index(ascending=sord.is_asc(order),
                              inplace=True)
         self.order = order
 
-    def is_sorted(self, order=ASC):
+    def is_sorted(self, order=sord.get_def_order()):
         """
         Returns True if `self` is sorted in `order`.
         False otherwise.
         """
         df = self.data
-        return df.equals(df.sort_index(ascending=is_ascend(order)))
+        return df.equals(df.sort_index(ascending=sord.is_asc(order)))
 
     def retype_cols(self, new_type):
         """
@@ -1262,6 +1254,7 @@ def make_test_dset(
     data: List[List[str]],
     dates: List[str],
     stype: typing.Union[str, styp.SType],
+    order=sord.ASC,
 ) -> DataSet:
     """
     This function creates a time series DataSet for a test to use.
@@ -1282,6 +1275,8 @@ def make_test_dset(
         probably be supported here too.)
     stype: styp.SType
         The result dset's frequency.
+    order: from sort_order: the default has changed, so we need to
+        set it here to the old default to pass tests.
     """
     return DataSet(
         name=TEST_DSET_NM,
@@ -1294,6 +1289,7 @@ def make_test_dset(
         cols=[Col(name=col_nm) for col_nm in col_nms],
         dtype=dtyp.TIME_SERIES,
         stype=stype,
+        order=order,
     )
 
 
