@@ -3,6 +3,7 @@
 The interface for the user_auth package.
 """
 import emailer
+
 import user_auth.auth_key as ak
 import user_auth.login as lgn
 import user_auth.signup as sgn
@@ -67,7 +68,7 @@ def pw_reset_tok(args: dict):
     """
     tok, user_id = pw.create_pw_reset_token(args[EMAIL])
     if not user_id:
-        return
+        raise ValueError('User not found')
     emailer.send_pw_reset(
         user_id,
         tok,

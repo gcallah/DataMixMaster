@@ -426,7 +426,8 @@ DSRC_COMMON_FLDS = [
     },
     {
         ff.FLD_NM: DOMAIN,
-        ff.QSTN: 'Enter the type of data the source contains:',
+        ff.QSTN: 'Enter the type of data the source contains, if there is '
+                 + 'just one data type:',
         ff.CHOICES: dom.get_domain_map(),
         ff.DEFAULT: DOM_DEFAULT,
     },

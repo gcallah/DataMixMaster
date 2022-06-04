@@ -13,7 +13,7 @@ DOMAIN_MAP = {
     TOTAL: 'The column contains total amounts for the period.',
     CUMULATIVE: 'The column is a cumulative total up to that period.',
     PCNT_CHANGE: 'The column is a percent change from the previous period.',
-    DEFAULT: 'The column is a percentage for that period.',
+    DEFAULT: 'The column is a percentage or a rating for that period.',
 }
 
 

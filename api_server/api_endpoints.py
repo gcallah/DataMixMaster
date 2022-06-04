@@ -17,6 +17,7 @@ from werkzeug.routing import Rule
 import dashboards.sfa as sfa
 import dashboards.which_dash as wd
 import user_auth as ua
+import user_auth.interface as uai
 import subscription as sb
 
 import common.params as prms
@@ -35,6 +36,7 @@ import data.utils.api_summary as apisum
 
 import report.data_set as ds
 import report.missing_data as md
+import report.sort_order as sord
 import api_server.api_common as acmn
 from api_server.client import get_page
 import api_server.run_query as rq
@@ -87,7 +89,6 @@ STYPES = '/STypes'
 KEY_TYPES = '/KeyTypes'
 DOMAINS = '/Domains'
 MISSING_DATA = '/MissingData'
-FETCH = '/fetch_data'
 HELLO = '/hello'
 CHECKOUT_SESSION = f'/checkout_session/{CREATE}'
 PAY_PROV_WEBHOOK = '/pay_prov_webhook'
@@ -107,46 +108,9 @@ API_TYPES = 'api_types'
 ACCOUNT = 'account'
 ADD_API = 'add_api'
 APIS = 'APIs'
+REPORT = 'report'
 ENDPOINTS = 'endpoints'
 ADMIN = 'admin'
-
-# Now the namespace (NS) to the endpoints:
-SIGNUP_W_NS = f'/{ACCOUNT}{SIGNUP}'
-LOGIN_W_NS = f'/{ACCOUNT}{LOGIN}'
-PW_RESET_TOK_W_NS = f'/{ACCOUNT}{PW_RESET_TOK}'
-RESET_PW_W_NS = f'/{ACCOUNT}{RESET_PW}'
-VALID_KEY_W_NS = f'/{ACCOUNT}{VALID_KEY}'
-FETCH_W_NS = f'/{APIS}{FETCH}'
-CATS_W_NS = f'/{API_TYPES}{CATS}'
-KEY_TYPES_W_NS = f'/{API_TYPES}{KEY_TYPES}'
-STYPES_W_NS = f'/{API_TYPES}{STYPES}'
-MISSING_DATA_W_NS = f'/{API_TYPES}{MISSING_DATA}'
-CREATE_API_W_NS = f'/{ADD_API}{CREATE_API}'
-API_FORM_W_NS = f'/{ADD_API}{API_FORM}'
-
-# For the frontend:
-ENDPOINTS_MAP = {
-  # These first two are being re-considered:
-  'Navbar': '/menubar',
-  'QueryForm': '/query/form',
-  'APIs': f'/{APIS}',
-  'AddAPI/forms': API_FORM_W_NS,
-  'Search': APISEARCH,
-  'Categories': CATS_W_NS,
-  'Login': LOGIN_W_NS,
-  'Signup': SIGNUP_W_NS,
-  'AuthKey': VALID_KEY_W_NS,
-  'ResetTok': PW_RESET_TOK_W_NS,
-  'ResetPW': RESET_PW_W_NS,
-  'STypes': f'{STYPES_W_NS}/{MAP}',
-  'MissingData': f'{MISSING_DATA_W_NS}/{MAP}',
-}
-
-# The following is for our tests... don't put an endpoint
-# in here if you don't mean to test it:
-VALID_ENDPOINTS = [SIGNUP_W_NS, LOGIN_W_NS, FETCH_W_NS, HELLO,
-                   CATS_W_NS, f'{STYPES_W_NS}/{LIST}']
-
 
 admin = Namespace(ADMIN, 'Admin')
 api.add_namespace(admin)
@@ -162,8 +126,48 @@ add_api = Namespace(ADD_API, 'Adding APIs')
 api.add_namespace(add_api)
 api_data = Namespace(APIS, 'Getting data from APIs')
 api.add_namespace(api_data)
+report = Namespace(REPORT, 'Specifying and creating a report')
+api.add_namespace(report)
 endpoints = Namespace(ENDPOINTS, 'Getting data about our endpoints.')
 api.add_namespace(endpoints)
+
+# Now the namespace (NS) to the endpoints:
+SIGNUP_W_NS = f'/{ACCOUNT}{SIGNUP}'
+LOGIN_W_NS = f'/{ACCOUNT}{LOGIN}'
+PW_RESET_TOK_W_NS = f'/{ACCOUNT}{PW_RESET_TOK}'
+RESET_PW_W_NS = f'/{ACCOUNT}{RESET_PW}'
+VALID_KEY_W_NS = f'/{ACCOUNT}{VALID_KEY}'
+CREATE_RPT_W_NS = f'/{REPORT}/{CREATE}'
+CATS_W_NS = f'/{API_TYPES}{CATS}'
+KEY_TYPES_W_NS = f'/{API_TYPES}{KEY_TYPES}'
+STYPES_W_NS = f'/{API_TYPES}{STYPES}'
+MISSING_DATA_W_NS = f'/{API_TYPES}{MISSING_DATA}'
+CREATE_API_W_NS = f'/{ADD_API}{CREATE_API}'
+API_FORM_W_NS = f'/{ADD_API}{API_FORM}'
+
+# For the frontend:
+ENDPOINTS_MAP = {
+    # These first two are being re-considered:
+    'Navbar': '/menubar',
+    'QueryForm': '/query/form',
+    'APIs': f'/{APIS}',
+    'AddAPI/forms': API_FORM_W_NS,
+    'Search': APISEARCH,
+    'Categories': CATS_W_NS,
+    'Login': LOGIN_W_NS,
+    'Signup': SIGNUP_W_NS,
+    'AuthKey': VALID_KEY_W_NS,
+    'ResetTok': PW_RESET_TOK_W_NS,
+    'ResetPW': RESET_PW_W_NS,
+    'STypes': f'{STYPES_W_NS}/{MAP}',
+    'MissingData': f'{MISSING_DATA_W_NS}/{MAP}',
+    'CreateReport': CREATE_RPT_W_NS,
+}
+
+# The following is for our tests... don't put an endpoint
+# in here if you don't mean to test it:
+VALID_ENDPOINTS = [SIGNUP_W_NS, LOGIN_W_NS, CREATE_RPT_W_NS, HELLO,
+                   CATS_W_NS, f'{STYPES_W_NS}/{LIST}']
 
 
 def get_req_headers():
@@ -374,7 +378,10 @@ class ReqPwReset(Resource):
         """
         Sends password reset link to user.
         """
-        return ua.pw_reset_tok(request.json)
+        try:
+            return ua.pw_reset_tok(request.json)
+        except Exception as err:
+            raise wz.NotAcceptable(f'Password reset error: {str(err)}')
 
 
 reset_pw_fields = api.model('ResetPassword', {
@@ -387,14 +394,17 @@ reset_pw_fields = api.model('ResetPassword', {
 @account.route(RESET_PW)
 class ResetPw(Resource):
     """
-    Resets a user's password.
+    Code for resetting a password.
     """
     @api.expect(reset_pw_fields)
     def patch(self):
         """
-        Sends password reset link to user.
+        Resets the user's password if they have a valid token.
         """
-        return ua.reset_pw(request.json)
+        try:
+            return uai.reset_pw(request.json)
+        except Exception as err:
+            raise wz.NotAcceptable(f'Password reset error: {str(err)}')
 
 
 @account.route(VALID_KEY)
@@ -745,10 +755,11 @@ class APISearch(Resource):
         return apis.search_APIs(args.get(SEARCH_FOR))
 
 
-@api_data.route(FETCH)
+@report.route(f'/{CREATE}')
 class FetchData(Resource):
     """
-    Fetch and format the data for one or more API keys.
+    Create a report.
+    Class name will be changed, but one thing at a time!
     """
     @api.doc(params={prms.API_IDS: 'Comma separated list of API IDs',
                      FMT: FMT_DESCR,
@@ -759,13 +770,13 @@ class FetchData(Resource):
                      'freq': 'The desired result frequency of the result '
                              'dataset.',
                      rq.ORIGIN: 'A date the data should pass through.',
-                     rq.SORT: f'The sort order: {ds.ASC} or {ds.DESC}',
+                     rq.SORT: f'The sort order: {sord.get_valid_orders()}',
                      rq.FILTER: f"Which rows should be filtered, if any. "
                                 f"Currently two options are supported: "
                                 f"{rq.STRIP_NAN} and {rq.NO_FILTER}."})
     def get(self):
         """
-        Fetch and format the data for one or more API keys.
+        Create a report.
         """
         try:
             return rq.handle_fetch_req(request, as_subprocess=False)

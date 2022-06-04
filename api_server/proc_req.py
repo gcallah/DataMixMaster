@@ -47,7 +47,6 @@ def print_response(http_code, payload):
 
 def fetch_ds(param_src) -> ds.DataSet:
     (query_str, params) = _get_query_str_and_params(param_src)
-    print(f'{query_str=}; {params=}')
     prog = parse_aql(query_str, **params)
     if impl.implemented(prog):
         print("About to exec AQL program.")

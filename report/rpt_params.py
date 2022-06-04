@@ -1,0 +1,109 @@
+"""
+What a client needs to send to get a report.
+"""
+import common.form_filler as ff
+import datasource.data_fmts as dfmt
+import datasource.stype as styp
+
+# These should be eliminated once we cutover to form_filler style.
+TYPE = 'type'
+FORM = 'form'
+BOOL = 'bool'
+STR = 'str'
+VAL = 'val'
+NAME = 'name'
+LIST = 'list'
+URL = 'url'
+METHOD = 'method'
+SORT = 'sort'
+FILTER = 'filter'
+STRIP_NAN = 'strip_nan'
+
+
+REPORT_PARAMS = {
+    TYPE: FORM,
+    FORM: [
+        {
+            NAME: 'api_ids',
+            TYPE: STR,
+            LIST: True,
+            VAL: [],
+        },
+        {
+            NAME: 'fmt',
+            TYPE: STR,
+            VAL: 'json'
+        },
+        {
+            NAME: 'page',
+            TYPE: BOOL,
+            VAL: False
+        },
+        {
+            NAME: 'freq',
+            TYPE: STR,
+            VAL: None
+        },
+        {
+            NAME: 'origin',
+            TYPE: STR,
+            VAL: None
+        },
+        {
+            NAME: SORT,
+            TYPE: STR,
+            VAL: None
+        },
+        {
+            NAME: FILTER,
+            TYPE: STR,
+            VAL: STRIP_NAN
+        }
+    ],
+    URL: "/fetch_data",
+    METHOD: "GET"
+}
+
+# cutting over to the newer form_filler style:
+API_IDS = 'api_ids'
+FORMAT = 'fmt'
+PAGE = 'page'
+FREQ = 'freq'
+ORIGIN = 'origin'
+
+RPT_PARAMS = [
+    {
+        ff.FLD_NM: API_IDS,
+        LIST: True,
+    },
+    {
+        ff.FLD_NM: FORMAT,
+        ff.DEFAULT: dfmt.JSON,
+        ff.CHOICES: dfmt.get_valid_fmts(),
+    },
+    {
+        ff.FLD_NM: PAGE,
+        TYPE: BOOL,
+        ff.DEFAULT: False
+    },
+    {
+        ff.FLD_NM: FREQ,
+        ff.QSTN: "What is the report's time period?",
+        ff.CHOICES: styp.get_stype_map()
+    },
+    {
+        ff.FLD_NM: ORIGIN,
+    },
+    {
+        ff.FLD_NM: SORT,
+        ff.DEFAULT: None
+    },
+    {
+        ff.FLD_NM: FILTER,
+        ff.DEFAULT: STRIP_NAN
+    }
+]
+
+
+def get_rpt_params():
+    return RPT_PARAMS

@@ -41,7 +41,7 @@ def _send_mail(
         subject,
         recipients
 ):
-    lg.log_info(f'Sending {subject} to {recipients} ...')
+    print(f'Sending {subject} to {recipients} ...')
     conn.sendmail(sender, recipients, _build_message(sender,
                                                      attachment,
                                                      html_body,
@@ -49,25 +49,25 @@ def _send_mail(
                                                      recipients))
 
 
-_SUBJECT = 'Subject'
-_FROM = 'From'
-_TO = 'To'
-_HTML_CONTENT_SUBTYPE = 'html'
+SUBJECT = 'Subject'
+FROM = 'From'
+TO = 'To'
+HTML_CONTENT_SUBTYPE = 'html'
 
 
 def _build_message(sender, attachment, html_body, subject, recipients):
     msg = email.message.EmailMessage()
-    msg[_SUBJECT] = subject
-    msg[_FROM] = sender
-    msg[_TO] = ",".join(recipients)
+    msg[SUBJECT] = subject
+    msg[FROM] = sender
+    msg[TO] = ",".join(recipients)
     if html_body:
-        msg.set_content(html_body, subtype=_HTML_CONTENT_SUBTYPE)
+        msg.set_content(html_body, subtype=HTML_CONTENT_SUBTYPE)
     if attachment:
-        msg.add_attachment(attachment, filename=_slugify(subject) + CSV_EXT)
+        msg.add_attachment(attachment, filename=slugify(subject) + CSV_EXT)
     return msg.as_string()
 
 
-def _slugify(s: str):
+def slugify(s: str):
     """
     Lower-cases string and converts spaces and dashes to underscores.
     """
@@ -80,21 +80,17 @@ def _slugify(s: str):
 @contextmanager
 def _stmp_conn(smtp_serv_host, sender, sender_pw):
     conn = _open_connection(smtp_serv_host)
-    _login(conn, sender, sender_pw)
+    login_ok = conn.login(sender, sender_pw)
     try:
         yield conn
     finally:
         _close_connection(conn)
 
 
-def _login(conn, sender, sender_pw):
-    conn.login(sender, sender_pw)
-
-
 def _open_connection(smtp_serv_host: str):
-    lg.log_info('Opening SMTP connection ...')
-    lg.log_info(f'{smtp_serv_host=}')
-    lg.log_info(f'{SMTP_SERV_PORT=}')
+    print('Opening SMTP connection ...')
+    print(f'{smtp_serv_host=}')
+    print(f'{SMTP_SERV_PORT=}')
     conn = smtplib.SMTP(
         smtp_serv_host,
         SMTP_SERV_PORT,
@@ -108,7 +104,7 @@ def _open_connection(smtp_serv_host: str):
 
 
 def _close_connection(smtp):
-    lg.log_info('Closing SMTP connection ...')
+    print('Closing SMTP connection ...')
     smtp.quit()
 
 

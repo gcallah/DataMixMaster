@@ -9,14 +9,12 @@ client" is a terrible organizational principle. They are
 being re-organized at present.
 """
 from http.client import NOT_FOUND
-import api_server.run_query as rq
+
+import report.rpt_params as rparam
 
 TYPE = 'type'
 MENU = 'menu'
 FORM = 'form'
-NAME = 'name'
-VAL = 'val'
-LOWVAL = 'lowval'
 MAIN_MENU = 'Main Menu'
 METHOD = 'method'
 DESCR = 'descr'
@@ -31,10 +29,7 @@ CHOICES = 'choices'
 SOLUTIONS = 'solutions'
 ABOUT = 'about'
 QUERY = 'query'
-LIST = 'list'
-STR = 'str'
 PAGE = 'page'
-BOOL = 'bool'
 
 MAIN_MENU_CHOICES = {
     "0": {
@@ -76,51 +71,6 @@ ABOUT_PAGE = {
 }
 
 QUERY_FORM = 'query/form'
-REPORT_PARAMS = {
-    TYPE: FORM,
-    TITLE: '',
-    FORM: [
-        {
-            NAME: 'api_ids',
-            TYPE: 'int',
-            LIST: True,
-            VAL: [],
-            LOWVAL: 0
-        },
-        {
-            NAME: 'fmt',
-            TYPE: STR,
-            VAL: 'html'
-        },
-        {
-            NAME: 'page',
-            TYPE: BOOL,
-            VAL: False
-        },
-        {
-            NAME: 'freq',
-            TYPE: STR,
-            VAL: None
-        },
-        {
-            NAME: 'origin',
-            TYPE: STR,
-            VAL: None
-        },
-        {
-            NAME: rq.SORT,
-            TYPE: STR,
-            VAL: None
-        },
-        {
-            NAME: rq.FILTER,
-            TYPE: STR,
-            VAL: rq.STRIP_NAN
-        }
-    ],
-    URL: "/fetch_data",
-    METHOD: "GET"
-}
 
 TO_BE_BUILT = 'This feature coming soon!'
 COMING_SOON_PAGE = {
@@ -134,7 +84,7 @@ PAGES = {
     SOLUTIONS: COMING_SOON_PAGE,
     ABOUT: ABOUT_PAGE,
     QUERY: COMING_SOON_PAGE,
-    QUERY_FORM: REPORT_PARAMS,
+    QUERY_FORM: rparam.REPORT_PARAMS,
 }
 NOT_FOUND_MSG = "I'm sorry, this page does not exist."
 
