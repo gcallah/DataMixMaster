@@ -12,39 +12,101 @@ AUTH_KEY = dadd.AUTH_KEY
 source = dadd.WBANK
 
 countries = {
+    'AFG': 'Afghanistan',
     'AUS': 'Australia',
+    'BRA': 'Brazil',
     'BGR': 'Bulgaria',
-    'CHN': 'China',
+    'KHM': 'Cambodia',
     'CAN': 'Canada',
+    'CHN': 'China',
+    'COL': 'Columbia',
+    'CUB': 'Cuba',
     'FIN': 'Finland',
     'FRA': 'France',
-    'GBR': 'UK',
-    'GHA': 'Ghana',
+    'GER': 'Germany',
     'HTI': 'Haiti',
     'IND': 'India',
+    'IDN': 'Indonesia',
     'ITA': 'Italy',
     'JAM': 'Jamaica',
+    'JPN': 'Japan',
     'MEX': 'Mexico',
     'NLD': 'Netherlands',
+    'NOR': 'Norway',
     'PHL': 'Philippines',
-    'NGA': 'Nigeria',
     'NOR': 'Norway',
     'RUS': 'Russia',
+    'RWA': 'Rwanda',
     'SGP': 'Singapore',
+    'SOM': 'Somalia',
     'SWE': 'Sweden',
+    'TUR': 'Turkey',
     'UKR': 'Ukraine',
+    'GBR': 'UK',
     'USA': 'US',
+    'VNM': 'Vietnam',
+    'ZMB': 'Zambia',
 }
+
+"""
+Africa:
+    'EGY': 'Egypt',
+    'GHA': 'Ghana',
+    'CIV': 'Ivory Coast',
+    'KEN': 'Kenya',
+    'NGA': 'Nigeria',
+    'UGA': 'Uganda',
+"""
+
+first = {
+    'AUS': 'Australia',
+    'CAN': 'Canada',
+    'FIN': 'Finland',
+    'GER': 'Germany',
+    'JPN': 'Japan',
+    'NOR': 'Norway',
+    'SGP': 'Singapore',
+    'GBR': 'UK',
+}
+
+developing = {
+    'AFG': 'Afghanistan',
+    'BWA': 'Botswana',
+    'BGR': 'Bulgaria',
+    'KHM': 'Cambodia',
+    'COL': 'Columbia',
+    'CUB': 'Cuba',
+    'EGY': 'Egypt',
+    'GHA': 'Ghana',
+    'HTI': 'Haiti',
+    'CIV': 'Ivory Coast',
+    'JAM': 'Jamaica',
+    'KEN': 'Kenya',
+    'MEX': 'Mexico',
+    'NGA': 'Nigeria',
+    'PAK': 'Pakistan',
+    'RWA': 'Rwanda',
+    'SOM': 'Somalia',
+    'ZAF': 'South Africa',
+    'TUR': 'Turkey',
+    'VNM': 'Vietnam',
+    'ZMB': 'Zambia',
+}
+
+"""
+    'BRA': 'Brazil',
+    'IND': 'India',
+    'IDN': 'Indonesia',
+    'PHL': 'Philippines',
+    'UGA': 'Uganda',
+"""
 
 ds_info = {
     AUTH_KEY: os.environ['DS_ADDER_KEY'],
     'creator': source,
-    'indicator': 'SH.DYN.MORT',
-    'name': 'Mortality Rate, Under-5 (Per 1,000 Live Births)',
-    'descr': "Under-five mortality rate is the probability per 1,000 that a "
-             + "newborn baby will die before reaching age five, "
-             + "if subject to age-specific "
-             + "mortality rates of the specified year.",
+    'indicator': 'GE.EST',
+    'name': '',
+    'descr': "Hospital beds include inpatient beds available in public, private, general, and specialized hospitals and rehabilitation centers. In most cases beds for both acute and chronic care are included.
     'cite': 'World Bank ESG Dataset',
     'cat_code': 'HEALT',
     'stype': '1Y',
@@ -53,10 +115,11 @@ ds_info = {
 
 
 def main():
-    for code in countries:
+    ctry_list = countries
+    for code in ctry_list:
         this_ds = ds_info.copy()
         this_ds['country'] = code
-        this_ds['name'] = f'{countries[code]}: {ds_info["name"]}'
+        this_ds['name'] = f'{ctry_list[code]}: {ds_info["name"]}'
         dsrc = dadd.from_dict(source, this_ds)
         print(dsrc)
         auth_key = this_ds[AUTH_KEY]
