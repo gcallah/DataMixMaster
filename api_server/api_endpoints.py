@@ -36,6 +36,7 @@ import data.utils.api_summary as apisum
 
 import report.data_set as ds
 import report.missing_data as md
+import report.rpt_params as rparam
 import report.sort_order as sord
 import api_server.api_common as acmn
 from api_server.client import get_page
@@ -77,7 +78,7 @@ MAP = 'map'
 REFRESH = 'refresh'
 DATA = 'data'
 CREATE = 'create'
-FORMS = 'forms'
+FORM = 'form'
 SIGNUP = '/signup'
 LOGIN = '/login'
 PW_RESET_TOK = '/pw_reset_token'
@@ -95,7 +96,7 @@ PAY_PROV_WEBHOOK = '/pay_prov_webhook'
 CUSTOMER_PORTAL = f'/customer_portal_session/{CREATE}'
 DASHBOARD = '/dashboard'
 CREATE_API = f'/{CREATE}'
-API_FORM = f'/{FORMS}'
+API_FORM = f'/{FORM}'
 FMT = 'fmt'
 FMT_DESCR = '"json", "csv" or "html" (defaults to "json")'
 # prefix in JSON return:
@@ -138,6 +139,7 @@ PW_RESET_TOK_W_NS = f'/{ACCOUNT}{PW_RESET_TOK}'
 RESET_PW_W_NS = f'/{ACCOUNT}{RESET_PW}'
 VALID_KEY_W_NS = f'/{ACCOUNT}{VALID_KEY}'
 CREATE_RPT_W_NS = f'/{REPORT}/{CREATE}'
+RPT_FORM_W_NS = f'/{REPORT}/{FORM}'
 CATS_W_NS = f'/{API_TYPES}{CATS}'
 KEY_TYPES_W_NS = f'/{API_TYPES}{KEY_TYPES}'
 STYPES_W_NS = f'/{API_TYPES}{STYPES}'
@@ -162,6 +164,7 @@ ENDPOINTS_MAP = {
     'STypes': f'{STYPES_W_NS}/{MAP}',
     'MissingData': f'{MISSING_DATA_W_NS}/{MAP}',
     'CreateReport': CREATE_RPT_W_NS,
+    'ReportForm': RPT_FORM_W_NS,
 }
 
 # The following is for our tests... don't put an endpoint
@@ -626,7 +629,7 @@ class AddNewDataSource(Resource):
         return {MESSAGE: 'Data source added!'}
 
 
-@add_api.route(f'/{FORMS}/{LIST}')
+@add_api.route(f'/{FORM}/{LIST}')
 class ListAPIForms(Resource):
     """
     What types of APIs can a user add?
@@ -785,6 +788,15 @@ class FetchData(Resource):
         except Exception:  # probably external API down or somefin'
             raise wz.ServiceUnavailable('This service is '
                                         + 'temporarily unavailable.')
+
+
+RPT_FORM = 'Report form'
+
+
+@report.route(f'/{FORM}')
+class ReportForm(Resource):
+    def get(self):
+        return {RPT_FORM: rparam.get_rpt_params()}
 
 
 @api.route('/<path:path>')

@@ -4,6 +4,7 @@ What a client needs to send to get a report.
 import common.form_filler as ff
 import datasource.data_fmts as dfmt
 import datasource.stype as styp
+import report.sort_order as sord
 
 # These should be eliminated once we cutover to form_filler style.
 TYPE = 'type'
@@ -74,16 +75,19 @@ ORIGIN = 'origin'
 RPT_PARAMS = [
     {
         ff.FLD_NM: API_IDS,
+        ff.QSTN: "What data sources are in your report?",
         LIST: True,
     },
     {
         ff.FLD_NM: FORMAT,
+        ff.QSTN: "What is the data format for your report?",
         ff.DEFAULT: dfmt.JSON,
         ff.CHOICES: dfmt.get_valid_fmts(),
     },
     {
         ff.FLD_NM: PAGE,
-        TYPE: BOOL,
+        ff.QSTN: "Do you want the report paged?",
+        ff.TYPECAST: ff.BOOL,
         ff.DEFAULT: False
     },
     {
@@ -96,7 +100,9 @@ RPT_PARAMS = [
     },
     {
         ff.FLD_NM: SORT,
-        ff.DEFAULT: None
+        ff.QSTN: "How do you want the report sorted?",
+        ff.DEFAULT: sord.get_def_order(),
+        ff.CHOICES: sord.get_valid_orders(),
     },
     {
         ff.FLD_NM: FILTER,
