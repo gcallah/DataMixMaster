@@ -795,7 +795,13 @@ RPT_FORM = 'Report form'
 
 @report.route(f'/{FORM}')
 class ReportForm(Resource):
+    """
+    Get a description of the form to fill out to generate a report.
+    """
     def get(self):
+        """
+        Get the form needed to generate a report.
+        """
         return {RPT_FORM: rparam.get_rpt_params()}
 
 
