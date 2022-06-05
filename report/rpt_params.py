@@ -76,7 +76,7 @@ RPT_PARAMS = [
     {
         ff.FLD_NM: API_IDS,
         ff.QSTN: "What data sources are in your report?",
-        LIST: True,
+        ff.TYPECAST: ff.LIST,
     },
     {
         ff.FLD_NM: FORMAT,
@@ -96,17 +96,16 @@ RPT_PARAMS = [
         ff.CHOICES: styp.get_stype_map()
     },
     {
-        ff.FLD_NM: ORIGIN,
-    },
-    {
         ff.FLD_NM: SORT,
         ff.QSTN: "How do you want the report sorted?",
         ff.DEFAULT: sord.get_def_order(),
-        ff.CHOICES: sord.get_valid_orders(),
+        ff.CHOICES: sord.get_order_map(),
     },
     {
         ff.FLD_NM: FILTER,
-        ff.DEFAULT: STRIP_NAN
+        ff.QSTN: "Should we drop rows with missing data?",
+        ff.CHOICES: {STRIP_NAN: 'Yes', None: 'No'},
+        ff.DEFAULT: STRIP_NAN,
     }
 ]
 

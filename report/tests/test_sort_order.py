@@ -6,6 +6,11 @@ Tests for sort_orders.py.
 import report.sort_order as sord
 
 
+def test_get_order_map():
+    for order in sord.get_order_map():
+        assert sord.is_valid_order(order)
+
+
 def test_get_def_order():
     assert sord.is_valid_order(sord.get_def_order())
 
