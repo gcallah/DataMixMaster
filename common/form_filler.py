@@ -12,6 +12,8 @@ TYPECAST = 'typecast'
 LOW_VAL = 'low_val'
 HI_VAL = 'hi_val'
 INT = 'int'
+BOOL = 'bool'
+LIST = 'list'
 INPUT_TYPE = 'input_type'
 # some input types:
 FILE_LOADER = 'file_loader'

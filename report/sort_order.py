@@ -15,6 +15,16 @@ UPPER = 'U'
 LOWER = 'L'
 
 
+ORDER_MAP = {
+    ASC: 'Oldest data first.',
+    DESC: 'Newest data first.',
+}
+
+
+def get_order_map():
+    return ORDER_MAP
+
+
 def get_order_code_case():
     return LOWER
 
