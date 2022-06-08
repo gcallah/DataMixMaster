@@ -9,6 +9,7 @@ import sys
 from typing import List
 
 import common.log as lg
+import datasource.col as col
 import report.data_set as ds
 import aql
 import aql.new_ds_from_old as newds
@@ -22,6 +23,7 @@ DEF_ORIGIN = 'start_day'
 TAB_STOP = 4
 DEF_COL_SPECS_NM = "def_column_specs"
 DEF_COL_TYPE_TI_NM = "def_column_type_TI"
+DEF_TYPE = col.FLOAT64
 
 
 class AQLObject:
@@ -340,8 +342,8 @@ class DefaultColSpecs(AQLObject):
 
 
 def _dset_col_has_all_NaNs(dset):
-    for col in dset.cols:
-        if dset.data[col.name].isnull().all():
+    for colmn in dset.cols:
+        if dset.data[colmn.name].isnull().all():
             return True
     return False
 
@@ -354,7 +356,7 @@ class DefTypeColTI(AQLObject):
         """
         Type-casts a DataSet column.
         """
-        dset = newds.retype_cols(kwargs[DS], ds.DEF_TYPE)
+        dset = newds.retype_cols(kwargs[DS], DEF_TYPE)
         if not _dset_col_has_all_NaNs(dset):
             return dset
         return kwargs[DS]
