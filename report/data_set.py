@@ -689,6 +689,10 @@ class DataSet(object):
     def get_time_freq(self):
         return self.stype.get_freq()
 
+    def is_col_all_null(self, col_idx):
+        col_nm = self.cols[col_idx].get_name()
+        return self.data[col_nm].isnull().all()
+
     def _floor_month(self):
         """
         Adjust index dates back to the first of the month.

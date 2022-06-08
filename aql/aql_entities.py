@@ -341,13 +341,6 @@ class DefaultColSpecs(AQLObject):
         )
 
 
-def _dset_col_has_all_NaNs(dset):
-    for colmn in dset.cols:
-        if dset.data[colmn.name].isnull().all():
-            return True
-    return False
-
-
 class DefTypeColTI(AQLObject):
     """
     Applies a default type-casting option.
@@ -355,10 +348,13 @@ class DefTypeColTI(AQLObject):
     def exec(self, **kwargs):
         """
         Type-casts a DataSet column.
+        At this point, the DataSet is a single column entity.
+        Thus we can just check col 0!
         """
         dset = newds.retype_cols(kwargs[DS], DEF_TYPE)
-        if not _dset_col_has_all_NaNs(dset):
+        if not dset.is_col_all_null(0):
             return dset
+        # typecast failed; return original DataSet:
         return kwargs[DS]
 
 
