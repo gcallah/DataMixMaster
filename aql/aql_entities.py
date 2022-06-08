@@ -309,7 +309,7 @@ def _type_one(dset: ds.DataSet, col_nm: str) -> ds.DataSet:
 def _type_all(dset: ds.DataSet) -> ds.DataSet:
     return ds.join_cols([
         _type_one(dset, col_nm)
-        for col_nm in dset.data
+        for col_nm in dset.get_col_names()
     ])
 
 
