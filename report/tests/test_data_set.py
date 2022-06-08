@@ -42,6 +42,12 @@ TOTAL_DOM = dom.Domain(dom.TOTAL)
 PCNT_CHANGE_DOM = dom.Domain(dom.PCNT_CHANGE)
 
 
+def test_get_col_names():
+    dset = ds.get_test_dset(ds.TEST_DS1)
+    for col_nm in dset.get_col_names():
+        assert col_nm in dset
+
+
 def test_get_dset_name():
     """
     Tests the DataSet get_name method.

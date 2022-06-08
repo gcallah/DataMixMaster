@@ -72,9 +72,16 @@ class ColSet():
 
     def get_col_by_nm(self, nm):
         for colmn in self.cols:
-            if colmn.get_name() == nm:
+            col_nm = colmn.get_name()
+            if col_nm == nm:
                 return colmn
         return None
+
+    def get_col_names(self):
+        col_nms = []
+        for colmn in self.cols:
+            col_nms.append(colmn.get_name())
+        return col_nms
 
     def to_json(self, sort=False, stype=None):
         json_ret = []

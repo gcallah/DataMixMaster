@@ -256,6 +256,9 @@ class DataSet(object):
         """
         return self.cols.get_col_by_nm(nm)
 
+    def get_col_names(self):
+        return self.cols.get_col_names()
+
     def get_stype(self):
         return self.stype
 
@@ -689,8 +692,11 @@ class DataSet(object):
     def get_time_freq(self):
         return self.stype.get_freq()
 
+    def get_col_name(self, col_idx):
+        return self.cols[col_idx].get_name()
+
     def is_col_all_null(self, col_idx):
-        col_nm = self.cols[col_idx].get_name()
+        col_nm = self.get_col_name(col_idx)
         return self.data[col_nm].isnull().all()
 
     def _floor_month(self):

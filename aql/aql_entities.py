@@ -296,7 +296,7 @@ def _resample_all(dset: ds.DataSet,
     """
     return ds.join_cols([
         _resample_one(dset, col_nm, freq, origin)
-        for col_nm in dset.data
+        for col_nm in dset.get_col_names()
     ])
 
 
@@ -460,7 +460,7 @@ class RenameColTI(AQLField):
         Rename a DataSet's column.
         """
         dset = kwargs[DS]
-        return newds.rename_col(dset, dset.cols[0].name, self.value)
+        return newds.rename_col(dset, dset.get_col_name(0), self.value)
 
 
 class AQLJoin(OrderedAQLDict):
