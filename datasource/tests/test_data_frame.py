@@ -6,7 +6,7 @@ Tests for our data_frame package.
 import pandas as pd
 
 import datasource.data_source as dsrc
-import report.data_frame as dfr
+import datasource.data_frame as dfr
 
 
 def test_add_cols():

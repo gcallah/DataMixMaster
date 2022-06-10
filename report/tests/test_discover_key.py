@@ -3,8 +3,8 @@ import pandas as pd
 
 import datasource.dtype as dtyp
 import datasource.stype as styp
+import datasource.data_frame as dfr
 import report.discover_key as disc
-import report.data_frame as dfr
 import report.data_set as ds
 
 

@@ -17,7 +17,7 @@ import datasource.stype as styp
 import datasource.col as col
 import datasource.primary_key as pk
 import datasource.time_fmts as tfmt
-import report.data_frame as dfr
+import datasource.data_frame as dfr
 import report.data_set as ds
 
 from datasource.col import Col, DATA_DESCR, DEF_DATA_DESCR
