@@ -38,6 +38,7 @@ countries = {
     'HUN': 'Hungary',
     'IND': 'India',
     'IDN': 'Indonesia',
+    'IRL': 'Ireland',
     'ITA': 'Italy',
     'CIV': 'Ivory Coast',
     'JAM': 'Jamaica',
@@ -45,8 +46,11 @@ countries = {
     'KEN': 'Kenya',
     'KOR': 'S. Korea',
     'LAO': 'Laos',
+    'LBY': 'Libya',
     'MEX': 'Mexico',
+    'MNG': 'Mongolia',
     'NLD': 'Netherlands',
+    'NZL': 'New Zealand',
     'NGA': 'Nigeria',
     'NOR': 'Norway',
     'PHL': 'Philippines',
@@ -56,6 +60,8 @@ countries = {
     'SAU': 'Saudi Arabia',
     'SGP': 'Singapore',
     'SOM': 'Somalia',
+    'ESP': 'Spain',
+    'SDN': 'Sudan',
     'SWE': 'Sweden',
     'CHE': 'Switzerland',
     'THA': 'Thailand',
@@ -124,19 +130,16 @@ developing = {
 ds_info = {
     AUTH_KEY: os.environ['DS_ADDER_KEY'],
     'creator': source,
-    'indicator': 'GC.XPN.COMP.ZS',
-    'name': 'Compensation of Employees (% of Expense)',
-    'descr': 'Compensation of employees consists of all '
-             + 'payments in cash, as well as in kind '
-             + '(such as food and housing), to employees '
-             + 'in return for services rendered, and '
-             + 'government contributions to social insurance '
-             + 'schemes such as social security and '
-             + 'pensions that provide benefits to employees.',
-    'cite': 'World Bank World Development Indicators',
-    'cat_code': 'LABOR',
+    'indicator': 'IP.PAT.RESD',
+    'name': 'Patent Applications, Residents',
+    'descr': 'Patent applications are worldwide patent '
+             + 'applications filed through the Patent '
+             + 'Cooperation Treaty procedure or '
+             + 'with a national patent office.',
+    'cite': 'World Bank ESG Data',
+    'cat_code': 'INNOV',
     'stype': '1Y',
-    'domain': 'default',
+    'domain': 'total',
 }
 
 
