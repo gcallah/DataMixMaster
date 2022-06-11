@@ -19,18 +19,20 @@ BAD_START = dt.datetime(2024, 1, 1)
 
 
 def test_init_date_range():
-    dr = dfr.DateIndex(START, END, styp.MONTHLY)
+    dr = dfr.DateIndex(start=START, end=END, freq=styp.MONTHLY)
     assert isinstance(dr, dfr.DateIndex)
 
 
 def test_bad_freq_init_date_range():
     with pytest.raises(ValueError):
-        dr = dfr.DateIndex(START, END, 'A bad stype!')
+        dr = dfr.DateIndex(start=START, end=END,
+                           freq='A bad stype!')
 
 
 def test_bad_dates_init_date_range():
     with pytest.raises(ValueError):
-        dr = dfr.DateIndex(BAD_START, END, styp.MONTHLY)
+        dr = dfr.DateIndex(start=BAD_START, end=END,
+                          freq= styp.MONTHLY)
 
 
 def test_add_cols():

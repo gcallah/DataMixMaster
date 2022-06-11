@@ -47,16 +47,20 @@ STYPE = styp.STYPE
 
 class DateIndex():
     """
-    This class holds date ranges, which, right now, happen
+    This class holds date indices, which, right now, happen
     to be pandas indices.
     """
-    def __init__(self, start, end, freq, name='Date Range'):
+    def __init__(self, start=None, end=None, freq=None,
+                 periods=None, name='Date Range'):
         if not styp.is_valid_stype(freq):
             raise ValueError(f'Bad stype sent to DateIndex: {freq}')
-        if not start < end:
-            raise ValueError('Start date must be before end date: '
-                             + f'{start=}, {end=}')
-        self.index = pd.date_range(start, end, freq=freq)
+        if start is not None and end is not None:
+            if not start < end:
+                raise ValueError('Start date must be before end date: '
+                                 + f'{start=}, {end=}')
+        self.index = pd.date_range(start=start, end=end,
+                                   freq=freq, periods=periods,
+                                   name=name)
 
     def set_name(self, name):
         self.index.name = name
@@ -112,7 +116,7 @@ class DataSeries():
         end = self.series.index[-1].to_pydatetime()
         start = tfmt.beg_period(old_stype.get_unit(), old_stype.get_freq(),
                                 self.series.index[0].to_pydatetime())
-        dt_range = DateIndex(start, end, stype_str)
+        dt_range = DateIndex(start=start, end=end, freq=stype_str)
         dt_range.set_name(pk.get_common_pk_nm(dtype, old_stype))
         self.series = self.series.reindex(
             dt_range.get_index(),
@@ -341,8 +345,9 @@ def _set_defaults(date_parts: dict):
 
 TEST_COL_NM = 'a'
 
+TEST_DATE_INDEX = DateIndex(start='2020-01-01', periods=2,
+                            freq=styp.MONTHLY, name=dtyp.DATE)
+
 TEST_DF = pd.DataFrame(columns=[TEST_COL_NM],
                        data=[1, 2],
-                       index=pd.date_range('2020-01-01',
-                                           periods=2, freq=styp.MONTHLY,
-                                           name=dtyp.DATE))
+                       index=TEST_DATE_INDEX.get_index())
