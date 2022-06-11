@@ -3,10 +3,34 @@
 Tests for our data_frame package.
 """
 
+import datetime as dt
+import pytest
+
+# the following import must disappear!
 import pandas as pd
 
 import datasource.data_source as dsrc
 import datasource.data_frame as dfr
+import datasource.stype as styp
+
+START = dt.datetime(2000, 1, 1)
+END = dt.datetime(2022, 1, 1)
+BAD_START = dt.datetime(2024, 1, 1)
+
+
+def test_init_date_range():
+    dr = dfr.DateIndex(START, END, styp.MONTHLY)
+    assert isinstance(dr, dfr.DateIndex)
+
+
+def test_bad_freq_init_date_range():
+    with pytest.raises(ValueError):
+        dr = dfr.DateIndex(START, END, 'A bad stype!')
+
+
+def test_bad_dates_init_date_range():
+    with pytest.raises(ValueError):
+        dr = dfr.DateIndex(BAD_START, END, styp.MONTHLY)
 
 
 def test_add_cols():

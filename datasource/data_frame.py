@@ -1,6 +1,9 @@
 
 """
 Starting to encapsulate Pandas DataFrames in this module.
+Down the road, this module should be the "thingie" that holds
+a DataSet's data, and the underlying representation (e.g., a
+pandas DataFrame) should be hidden from all the rest of the code.
 """
 
 from datetime import datetime
@@ -42,10 +45,36 @@ DTYPE = dtyp.DTYPE
 STYPE = styp.STYPE
 
 
-class DataSeries(object):
+class DateIndex():
+    """
+    This class holds date ranges, which, right now, happen
+    to be pandas indices.
+    """
+    def __init__(self, start, end, freq, name='Date Range'):
+        if not styp.is_valid_stype(freq):
+            raise ValueError(f'Bad stype sent to DateIndex: {freq}')
+        if not start < end:
+            raise ValueError('Start date must be before end date: '
+                             + f'{start=}, {end=}')
+        self.index = pd.date_range(start, end, freq=freq)
+
+    def set_name(self, name):
+        self.index.name = name
+
+    def get_index(self):
+        """
+        Ultimately, we'd like to NOT "emit" the index...
+        but one step at a time!
+        """
+        return self.index
+
+
+class DataSeries():
     """
     Our wrapper around a pandas (for now) Series.
     This is partially implemented and not much used yet.
+    And, of course, it must NOT require a pd.DataSeries
+    as input, or it is not a wrapper at all!
     """
     def __init__(self, series: pd.Series):
         self.series = series
@@ -56,7 +85,7 @@ class DataSeries(object):
 
     def restrict(self, beg=None, end=None):
         """
-        Restricts the domain of a DataSeries to be limited by the given bounds.
+        Restricts the domain of a DataSeries to the given bounds.
         """
         if beg:
             self.series = self.series[beg <= self.series.index]
@@ -83,10 +112,10 @@ class DataSeries(object):
         end = self.series.index[-1].to_pydatetime()
         start = tfmt.beg_period(old_stype.get_unit(), old_stype.get_freq(),
                                 self.series.index[0].to_pydatetime())
-        new_index = pd.date_range(start, end, freq=stype_str)
-        new_index.name = pk.get_common_pk_nm(dtype, old_stype)
+        dt_range = DateIndex(start, end, stype_str)
+        dt_range.set_name(pk.get_common_pk_nm(dtype, old_stype))
         self.series = self.series.reindex(
-            new_index,
+            dt_range.get_index(),
             method=REINDEX_METHOD,
             limit=REINDEX_LIMIT
         )
