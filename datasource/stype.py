@@ -39,7 +39,7 @@ STYPE_MAP = {
     ANNUALLY: 'Annually',
 }
 
-VALID_STYPES = list(STYPE_MAP.keys())
+VALID_STYPES = list(ALT_VAL_TO_VAL.keys())
 
 
 def get_stype_map() -> dict:

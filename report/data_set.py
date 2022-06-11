@@ -1051,15 +1051,15 @@ TEST_RESP_JSON = {
     ]
 }
 
+TEST_DATE_INDEX = dfr.DateIndex(start='2020-01-01',
+                                periods=3,
+                                freq=styp.ALT_MONTHLY,
+                                name=dtyp.DATE)
+
 TEST_SERIES = pd.Series(
     name=TEST_COL_NM,
     data=[1, 2, 3],
-    index=pd.date_range(
-        '2020-01-01',
-        periods=3,
-        freq='1MS',
-        name=dtyp.DATE
-    )
+    index=TEST_DATE_INDEX.get_index()
 )
 TEST_DSERS = dfr.DataSeries(TEST_SERIES)
 
