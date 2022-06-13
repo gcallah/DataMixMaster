@@ -31,6 +31,7 @@ VALID_CLOSED = ['right', 'left']
 REINDEX_METHOD = 'bfill'
 REINDEX_LIMIT = 1
 PANDAS_TABLE_ORIENT_DATA = 'data'
+DEF_DF_JSON_ORIENT = 'index'
 
 # constants dealing with keys:
 KEY_TYPE = pk.KEY_TYPE
@@ -164,6 +165,19 @@ class DataSeries():
         Adjust index dates back to the first of the year.
         """
         self.series.index = self.series.index - YEAR_BEGIN_OFFSET
+
+
+"""
+Most of these functions should probably move into our coming soon
+DataFrame class.
+"""
+
+
+def dfrm_from_json(json_str):
+    """
+    Return a DataFrame constructed from a json string.
+    """
+    return pd.read_json(json_str, orient=DEF_DF_JSON_ORIENT)
 
 
 def fix_col_types(cols, df):

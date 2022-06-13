@@ -69,7 +69,6 @@ COL_DOMAIN = 'col_domain'
 DROP = 'drop'
 
 ORDER = 'order'
-DEF_DF_JSON_ORIENT = 'index'
 DEF_DS_NAME = 'Data Set'
 DEF_DS_DESCR = 'Default Data Set'
 IDX_COL_POSITION = 0
@@ -134,7 +133,7 @@ class DataSet(object):
         dtype = ds_json[DTYPE]
         stype = styp.SType(ds_json[STYPE])
         df_json_str = json.dumps(ds_json[DATA])
-        df = pd.read_json(df_json_str, orient=DEF_DF_JSON_ORIENT)
+        df = dfr.dfrm_from_json(df_json_str)
         df.index = df.index.astype('string')
         if dtype == dtyp.TIME_SERIES:
             df.index = pd.to_datetime(df.index)
@@ -299,7 +298,8 @@ class DataSet(object):
             ORDER: self.order
         }
 
-    def _data_to_json(self, sort=False, orient=DEF_DF_JSON_ORIENT, cols=None):
+    def _data_to_json(self, sort=False,
+                      orient=dfr.DEF_DF_JSON_ORIENT, cols=None):
         if self.data is None:
             return None
         if not sort:
