@@ -180,6 +180,10 @@ def dfrm_from_json(json_str):
     return pd.read_json(json_str, orient=DEF_DF_JSON_ORIENT)
 
 
+def concat(objs, axis=PANDAS_IDX_AXIS, ignore_index=False):
+    return pd.concat(objs, axis=axis, ignore_index=ignore_index)
+
+
 def fix_col_types(cols, df):
     """
     Coerces pandas col types into our preferred types.

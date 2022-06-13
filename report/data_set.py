@@ -591,7 +591,7 @@ class DataSet(object):
         """
         Breakout data to fit a shorter time frame.
         """
-        self.data = pd.concat([
+        self.data = dfr.concat([
             self._l2s_col(
                 col_nm,
                 self.dtype,
@@ -664,7 +664,7 @@ class DataSet(object):
 
         self.stype = styp.SType(styp_str)
         origin = self._prepare_origin(origin)
-        self.data = pd.concat([
+        self.data = dfr.concat([
             _s2l_col(
                 self.get_col_by_nm(col_nm),
                 self.data[col_nm],
@@ -907,10 +907,9 @@ def _l2s_div(series: pd.Series,
         origin
     )
     dsers = dfr.DataSeries(series)
-    return pd.concat(
+    return dfr.concat(
         [_l2s_div_beg(dsers, freq, stype),
-         _l2s_div_current(dsers, freq, stype)],
-        axis=dfr.PANDAS_IDX_AXIS
+         _l2s_div_current(dsers, freq, stype)]
     )
 
 
@@ -1213,7 +1212,7 @@ def join_rows(dss: List[DataSet], tags: List[str]) -> List[DataSet]:
     are returned unaffected.
     """
     rj_dss, dss = _split(dss, tags)
-    rj_ds = _concat(rj_dss)
+    rj_ds = concat(rj_dss)
     dss.append(rj_ds)
     return dss
 
@@ -1228,7 +1227,7 @@ def _split(dss: List[DataSet],
             [ds for ds in dss if ds.tag not in tags])
 
 
-def _concat(dss: List[DataSet]) -> DataSet:
+def concat(dss: List[DataSet]) -> DataSet:
     """
     Vertically joins a list of DataSets.
     """
@@ -1236,7 +1235,7 @@ def _concat(dss: List[DataSet]) -> DataSet:
         name=" + ".join(ds.name for ds in dss),
         descr=" + ".join(ds.descr for ds in dss),
         cols=dss[0].cols,  # todo: reduce columns here
-        df=pd.concat([ds.data for ds in dss], ignore_index=True)
+        df=dfr.concat([ds.data for ds in dss], ignore_index=True)
     )
 
 
