@@ -58,6 +58,7 @@ class DateIndex():
             if not start < end:
                 raise ValueError('Start date must be before end date: '
                                  + f'{start=}, {end=}')
+        self.freq = freq
         self.index = pd.date_range(start=start, end=end,
                                    freq=freq, periods=periods,
                                    name=name)
@@ -71,6 +72,10 @@ class DateIndex():
         but one step at a time!
         """
         return self.index
+
+    def get_str_dates(self):
+        date_fmt = tfmt.get_date_fmt(styp.SType(self.freq))
+        return self.index.strftime(date_fmt).to_list()
 
 
 class DataSeries():

@@ -1111,15 +1111,11 @@ def make_test_dates(
         The start time - format should be YYYY-MM-DD.
     num : int
         The number of dates to include.
-    stype: styp.SType
+    stype: str
         The frequency of the result dates.
     """
-    date_fmt = tfmt.get_date_fmt(styp.SType(stype))
-    return pd.date_range(
-        start=start,
-        periods=num,
-        freq=stype,
-    ).strftime(date_fmt).to_list()
+    dindex = dfr.DateIndex(start=start, periods=num, freq=stype)
+    return dindex.get_str_dates()
 
 
 def make_test_dset(

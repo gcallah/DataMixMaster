@@ -4,6 +4,8 @@ Tests for our data_frame package.
 """
 
 import datetime as dt
+# for testing string dates:
+from dateutil.parser import parse
 import pytest
 
 # the following import must disappear!
@@ -33,6 +35,14 @@ def test_bad_dates_init_date_range():
     with pytest.raises(ValueError):
         dr = dfr.DateIndex(start=BAD_START, end=END,
                           freq= styp.MONTHLY)
+
+def test_get_str_dates():
+    """
+    Ensure our get_str_dates() method returns valid dates.
+    """
+    dr = dfr.DateIndex(start=START, end=END, freq=styp.MONTHLY)
+    for sdate in dr.get_str_dates():
+        assert isinstance(parse(sdate), dt.datetime)
 
 
 def test_add_cols():

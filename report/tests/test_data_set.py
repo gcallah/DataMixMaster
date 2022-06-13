@@ -205,15 +205,15 @@ def test_len_w_data():
     """
     common_pk_nm = pk.get_common_pk_nm(dtyp.TIME_SERIES, styp.DAILY)
 
-    index = pd.date_range(start='1/1/2020',
-                          periods=3,
-                          freq=styp.DAILY,
-                          name=common_pk_nm)
+    dindex = dfr.DateIndex(start='1/1/2020',
+                           periods=3,
+                           freq=styp.DAILY,
+                           name=common_pk_nm)
     data = [1, 2, 3]
     col_nms = ['val_1']
 
     df = pd.DataFrame(data=data,
-                      index=index,
+                      index=dindex.get_index(),
                       columns=col_nms)
 
     ds = DataSet(name='test',
