@@ -17,7 +17,7 @@ class Countries(repo.Repo):
         self.load_all()
 
     def _new_country(self, doc_id, doc):
-        return cnt.Country(doc_id, doc)
+        return cnt.Country(doc_id, doc[cnt.CNTRY_NM], doc[cnt.CNTRY_CODE2])
 
     def insert(self, country):
         if not isinstance(country, cnt.Country):
@@ -30,13 +30,8 @@ class Countries(repo.Repo):
         print(f'{repo.LOAD_MSG} countries')
         cnts = db_cnt.fetch_countries_as_dict()
         for cnt_id in cnts:
+            print(f'{cnts[cnt_id]=}')
             self.insert(self._new_country(cnt_id, cnts[cnt_id]))
-
-    def fetch_dict(self):
-        cnts = {}
-        for (cnt_id, country) in self.docs.items():
-            cnts[cnt_id] = country.get_descr()
-        return cnts
 
 
 countries = Countries()

@@ -9,8 +9,9 @@ import datasource.country as cnt
 import datasource.country_repo as crepo
 
 TEST_CNT_REPO = crepo.Countries()
-TEST_CNT_CODE = 'TST'
-TEST_CNT = cnt.Country(TEST_CNT_CODE, 'Some God-forsaken country')
+TEST_CODE = 'TST'
+TEST_CODE2 = 'TS'
+TEST_CNT = cnt.Country(TEST_CODE, 'Some God-forsaken country', TEST_CODE2)
 
 
 def test_good_cnt_insert():

@@ -10,6 +10,7 @@ CNTRY_DOESNT_EXIST = -2
 
 CNTRY_COLLECT = 'countries'
 CNTRY_CODE = 'three_char_code'  # we default to using the 3-char codes
+CNTRY_CODE2 = 'two_char_code'  # but store these as well
 CNTRY_NM = 'name'
 
 A_KNOWN_CNT_CODE = 'BGD'  # for testing
@@ -25,7 +26,8 @@ def cntry_as_dict(cntry):
     couldn't we do this more easily since it is a dict?
     """
     return {CNTRY_CODE: cntry[CNTRY_CODE],
-            CNTRY_NM: cntry[CNTRY_NM]}
+            CNTRY_NM: cntry[CNTRY_NM],
+            CNTRY_CODE2: cntry[CNTRY_CODE2]}
 
 
 def fetch_countries():
@@ -48,5 +50,5 @@ def fetch_countries_as_dict():
     cntry_list = fetch_countries()
     cntry_dict = {}
     for cntry in cntry_list:
-        cntry_dict[cntry[CNTRY_CODE]] = cntry[CNTRY_NM]
+        cntry_dict[cntry[CNTRY_CODE]] = cntry
     return cntry_dict
