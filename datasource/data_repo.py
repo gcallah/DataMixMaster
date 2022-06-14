@@ -11,6 +11,8 @@ A_KNOWN_CAT_CODE = db_cat.A_KNOWN_CAT_CODE
 DICT = 'dict'
 LIST = 'list'
 
+LOAD_MSG = 'Loading all'
+
 
 class Repo(ABC):
     def __init__(self):
@@ -71,7 +73,7 @@ class Categories(Repo):
         return cat.Category(doc_id, doc)
 
     def load_all(self):
-        print('In cats load all')
+        print(f'{LOAD_MSG} categories')
         cats = db_cat.fetch_cats_as_dict()
         for cat_id in cats:
             self.insert(self._new_cat(cat_id, cats[cat_id]))
@@ -117,12 +119,8 @@ def fetch_cats(fmt=DICT):
         return cats.fetch_list()
 
 
-def load_cat(cat_code):
-    return cats.load_one(cat_code)
-
-
 def refresh_all():
-    return cats.refresh()
+    cats.refresh()
 
 
 def main():

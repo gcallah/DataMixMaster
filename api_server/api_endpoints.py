@@ -86,6 +86,7 @@ RESET_PW = '/reset_pw'
 VALID_KEY = '/valid_key'
 APISEARCH = '/search'
 CATS = '/Categories'
+COUNTRIES = '/Countries'
 STYPES = '/STypes'
 KEY_TYPES = '/KeyTypes'
 DOMAINS = '/Domains'
@@ -141,6 +142,7 @@ VALID_KEY_W_NS = f'/{ACCOUNT}{VALID_KEY}'
 CREATE_RPT_W_NS = f'/{REPORT}/{CREATE}'
 RPT_FORM_W_NS = f'/{REPORT}/{FORM}'
 CATS_W_NS = f'/{API_TYPES}{CATS}'
+COUNTRIES_W_NS = f'/{API_TYPES}{COUNTRIES}'
 KEY_TYPES_W_NS = f'/{API_TYPES}{KEY_TYPES}'
 STYPES_W_NS = f'/{API_TYPES}{STYPES}'
 MISSING_DATA_W_NS = f'/{API_TYPES}{MISSING_DATA}'
@@ -156,6 +158,7 @@ ENDPOINTS_MAP = {
     'AddAPI/forms': API_FORM_W_NS,
     'Search': APISEARCH,
     'Categories': CATS_W_NS,
+    'Countries': COUNTRIES_W_NS,
     'Login': LOGIN_W_NS,
     'Signup': SIGNUP_W_NS,
     'AuthKey': VALID_KEY_W_NS,
@@ -494,6 +497,18 @@ class CatRefresh(Resource):
         Returns our data source categories as a list.
         """
         return repo.refresh_cats()
+
+
+@api_types.route(f'{COUNTRIES}/{LIST}')
+class CountryList(Resource):
+    """
+    This endpoint lists all data source countries.
+    """
+    def get(self):
+        """
+        Returns our data source countries as a list.
+        """
+        return {"Countries": repo.fetch_countries(fmt=repo.LIST)}
 
 
 @api_types.route(f'{STYPES}/{LIST}')

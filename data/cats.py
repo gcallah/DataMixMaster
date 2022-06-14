@@ -46,8 +46,8 @@ def fetch_cats():
 
 def fetch_cats_as_dict():
     """
-    For backwards compatibility, we provide a way to
-    fetch categories so they come back as they used to.
+    Sometimes it is more convenient to have a dictionary
+    than a list!
     """
     cat_list = fetch_cats()
     cat_dict = {}
