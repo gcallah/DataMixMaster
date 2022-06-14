@@ -30,6 +30,7 @@ import datasource.primary_key as pk
 import datasource.ds_adder as adder
 import datasource.data_repo as repo
 import datasource.data_source_repo as dsrc_repo
+import datasource.country_repo as cnt_repo
 
 import data.apis as apis
 import data.utils.api_summary as apisum
@@ -466,7 +467,8 @@ class Dashboard(Resource):
 @api_types.route(f'{CATS}/{MAP}')
 class CatMap(Resource):
     """
-    This endpoint lists all data source categories.
+    This endpoint lists all data source categories, mapped
+    by cat_code.
     """
     def get(self):
         """
@@ -499,16 +501,17 @@ class CatRefresh(Resource):
         return repo.refresh_cats()
 
 
-@api_types.route(f'{COUNTRIES}/{LIST}')
-class CountryList(Resource):
+@api_types.route(f'{COUNTRIES}/{MAP}')
+class CountryMap(Resource):
     """
-    This endpoint lists all data source countries.
+    This endpoint lists all data source countries, mapping
+    ISO 3 country codes to country name.
     """
     def get(self):
         """
-        Returns our data source countries as a list.
+        Returns our data source countries as a dictionary.
         """
-        return {"Countries": repo.fetch_countries(fmt=repo.LIST)}
+        return {"Countries": cnt_repo.fetch_countries()}
 
 
 @api_types.route(f'{STYPES}/{LIST}')

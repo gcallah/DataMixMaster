@@ -3,6 +3,7 @@ This is our class that describes World Bank's data sources.
 """
 import common.form_filler as ff
 import datasource.parse_resp as prsp
+import datasource.country as cnt
 import datasource.domain as dom
 import datasource.data_source as dsrc
 import datasource.json_source as jsrc
@@ -101,7 +102,7 @@ WBANK_FORM = (dsrc.DSRC_COMMON_FLDS
                     },
                 ])
 
-TEST_COUNTRY = 'TEST'
+TEST_COUNTRY = cnt.A_GOOD_COUNTRY
 TEST_INDICATOR = 'T.E.S.T'
 good_wsrc_json = dsrc.GOOD_DSRC_JSON.copy()
 good_wsrc_json[COUNTRY] = TEST_COUNTRY

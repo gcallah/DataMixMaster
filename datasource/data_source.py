@@ -16,6 +16,7 @@ import data.auth as auth
 import data.cats as cats
 import datasource.data_fmts as dfmts
 import datasource.data_repo as repo
+import datasource.country_repo as crepo
 import datasource.domain as dom
 import datasource.dtype as dtyp
 import datasource.stype as styp
@@ -297,6 +298,10 @@ class DataSource():
         if CITE in flds:
             if not isinstance(flds[CITE], str):
                 raise TypeError(f'Bad type for cite: {type(flds[CITE])=}')
+        if COUNTRY in flds and flds[COUNTRY]:
+            # we will allow blank a country field for now!
+            if not crepo.country_exists(flds[COUNTRY]):
+                raise ValueError(f'Bad value for country: {flds[COUNTRY]=}')
 
     def _fill_defaults(self, flds):
         if API_ID not in flds:
