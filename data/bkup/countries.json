@@ -22,7 +22,7 @@
 {"_id":{"$oid":"62a7a5cd7e1d9f1f98312b65"},"name":"Bermuda","two_char_code":"BM","three_char_code":"BMU","numeric_code":60,"ISO_3166-2":"ISO 3166-2:BM"}
 {"_id":{"$oid":"62a7a5cd7e1d9f1f98312b66"},"name":"Belgium","two_char_code":"BE","three_char_code":"BEL","numeric_code":56,"ISO_3166-2":"ISO 3166-2:BE"}
 {"_id":{"$oid":"62a7a5cd7e1d9f1f98312b67"},"name":"Bhutan","two_char_code":"BT","three_char_code":"BTN","numeric_code":64,"ISO_3166-2":"ISO 3166-2:BT"}
-{"_id":{"$oid":"62a7a5cd7e1d9f1f98312b68"},"name":"Bolivia, Plurinational State of","two_char_code":"BO","three_char_code":"BOL","numeric_code":68,"ISO_3166-2":"ISO 3166-2:BO"}
+{"_id":{"$oid":"62a7a5cd7e1d9f1f98312b68"},"name":"Bolivia","two_char_code":"BO","three_char_code":"BOL","numeric_code":68,"ISO_3166-2":"ISO 3166-2:BO"}
 {"_id":{"$oid":"62a7a5cd7e1d9f1f98312b69"},"name":"Belarus","two_char_code":"BY","three_char_code":"BLR","numeric_code":112,"ISO_3166-2":"ISO 3166-2:BY"}
 {"_id":{"$oid":"62a7a5cd7e1d9f1f98312b6a"},"name":"Benin","two_char_code":"BJ","three_char_code":"BEN","numeric_code":204,"ISO_3166-2":"ISO 3166-2:BJ"}
 {"_id":{"$oid":"62a7a5cd7e1d9f1f98312b6b"},"name":"Bosnia and Herzegovina","two_char_code":"BA","three_char_code":"BIH","numeric_code":70,"ISO_3166-2":"ISO 3166-2:BA"}
@@ -99,7 +99,7 @@
 {"_id":{"$oid":"62a7a5cd7e1d9f1f98312bb2"},"name":"Iceland","two_char_code":"IS","three_char_code":"ISL","numeric_code":352,"ISO_3166-2":"ISO 3166-2:IS"}
 {"_id":{"$oid":"62a7a5cd7e1d9f1f98312bb3"},"name":"Hungary","two_char_code":"HU","three_char_code":"HUN","numeric_code":348,"ISO_3166-2":"ISO 3166-2:HU"}
 {"_id":{"$oid":"62a7a5cd7e1d9f1f98312bb4"},"name":"India","two_char_code":"IN","three_char_code":"IND","numeric_code":356,"ISO_3166-2":"ISO 3166-2:IN"}
-{"_id":{"$oid":"62a7a5cd7e1d9f1f98312bb5"},"name":"Iran, Islamic Republic of","two_char_code":"IR","three_char_code":"IRN","numeric_code":364,"ISO_3166-2":"ISO 3166-2:IR"}
+{"_id":{"$oid":"62a7a5cd7e1d9f1f98312bb5"},"name":"Iran","two_char_code":"IR","three_char_code":"IRN","numeric_code":364,"ISO_3166-2":"ISO 3166-2:IR"}
 {"_id":{"$oid":"62a7a5cd7e1d9f1f98312bb6"},"name":"Indonesia","two_char_code":"ID","three_char_code":"IDN","numeric_code":360,"ISO_3166-2":"ISO 3166-2:ID"}
 {"_id":{"$oid":"62a7a5cd7e1d9f1f98312bb7"},"name":"Iraq","two_char_code":"IQ","three_char_code":"IRQ","numeric_code":368,"ISO_3166-2":"ISO 3166-2:IQ"}
 {"_id":{"$oid":"62a7a5cd7e1d9f1f98312bb8"},"name":"Ireland","two_char_code":"IE","three_char_code":"IRL","numeric_code":372,"ISO_3166-2":"ISO 3166-2:IE"}
@@ -110,25 +110,25 @@
 {"_id":{"$oid":"62a7a5cd7e1d9f1f98312bbd"},"name":"Japan","two_char_code":"JP","three_char_code":"JPN","numeric_code":392,"ISO_3166-2":"ISO 3166-2:JP"}
 {"_id":{"$oid":"62a7a5cd7e1d9f1f98312bbe"},"name":"Jersey","two_char_code":"JE","three_char_code":"JEY","numeric_code":832,"ISO_3166-2":"ISO 3166-2:JE"}
 {"_id":{"$oid":"62a7a5cd7e1d9f1f98312bbf"},"name":"Kazakhstan","two_char_code":"KZ","three_char_code":"KAZ","numeric_code":398,"ISO_3166-2":"ISO 3166-2:KZ"}
-{"_id":{"$oid":"62a7a5cd7e1d9f1f98312bc0"},"name":"Korea, Democratic People's Republic of","two_char_code":"KP","three_char_code":"PRK","numeric_code":408,"ISO_3166-2":"ISO 3166-2:KP"}
+{"_id":{"$oid":"62a7a5cd7e1d9f1f98312bc0"},"name":"North Korea","two_char_code":"KP","three_char_code":"PRK","numeric_code":408,"ISO_3166-2":"ISO 3166-2:KP"}
 {"_id":{"$oid":"62a7a5cd7e1d9f1f98312bc1"},"name":"Kenya","two_char_code":"KE","three_char_code":"KEN","numeric_code":404,"ISO_3166-2":"ISO 3166-2:KE"}
-{"_id":{"$oid":"62a7a5cd7e1d9f1f98312bc2"},"name":"Korea, Republic of","two_char_code":"KR","three_char_code":"KOR","numeric_code":410,"ISO_3166-2":"ISO 3166-2:KR"}
+{"_id":{"$oid":"62a7a5cd7e1d9f1f98312bc2"},"name":"South Korea","two_char_code":"KR","three_char_code":"KOR","numeric_code":410,"ISO_3166-2":"ISO 3166-2:KR"}
 {"_id":{"$oid":"62a7a5cd7e1d9f1f98312bc3"},"name":"Jordan","two_char_code":"JO","three_char_code":"JOR","numeric_code":400,"ISO_3166-2":"ISO 3166-2:JO"}
 {"_id":{"$oid":"62a7a5cd7e1d9f1f98312bc4"},"name":"Kyrgyzstan","two_char_code":"KG","three_char_code":"KGZ","numeric_code":417,"ISO_3166-2":"ISO 3166-2:KG"}
 {"_id":{"$oid":"62a7a5cd7e1d9f1f98312bc5"},"name":"Kuwait","two_char_code":"KW","three_char_code":"KWT","numeric_code":414,"ISO_3166-2":"ISO 3166-2:KW"}
 {"_id":{"$oid":"62a7a5cd7e1d9f1f98312bc6"},"name":"Lebanon","two_char_code":"LB","three_char_code":"LBN","numeric_code":422,"ISO_3166-2":"ISO 3166-2:LB"}
 {"_id":{"$oid":"62a7a5cd7e1d9f1f98312bc7"},"name":"Lesotho","two_char_code":"LS","three_char_code":"LSO","numeric_code":426,"ISO_3166-2":"ISO 3166-2:LS"}
 {"_id":{"$oid":"62a7a5cd7e1d9f1f98312bc8"},"name":"Liberia","two_char_code":"LR","three_char_code":"LBR","numeric_code":430,"ISO_3166-2":"ISO 3166-2:LR"}
-{"_id":{"$oid":"62a7a5cd7e1d9f1f98312bc9"},"name":"Lao People's Democratic Republic","two_char_code":"LA","three_char_code":"LAO","numeric_code":418,"ISO_3166-2":"ISO 3166-2:LA"}
+{"_id":{"$oid":"62a7a5cd7e1d9f1f98312bc9"},"name":"Laos","two_char_code":"LA","three_char_code":"LAO","numeric_code":418,"ISO_3166-2":"ISO 3166-2:LA"}
 {"_id":{"$oid":"62a7a5cd7e1d9f1f98312bca"},"name":"Latvia","two_char_code":"LV","three_char_code":"LVA","numeric_code":428,"ISO_3166-2":"ISO 3166-2:LV"}
-{"_id":{"$oid":"62a7a5cd7e1d9f1f98312bcb"},"name":"Libyan Arab Jamahiriya","two_char_code":"LY","three_char_code":"LBY","numeric_code":434,"ISO_3166-2":"ISO 3166-2:LY"}
+{"_id":{"$oid":"62a7a5cd7e1d9f1f98312bcb"},"name":"Libya","two_char_code":"LY","three_char_code":"LBY","numeric_code":434,"ISO_3166-2":"ISO 3166-2:LY"}
 {"_id":{"$oid":"62a7a5cd7e1d9f1f98312bcc"},"name":"Kiribati","two_char_code":"KI","three_char_code":"KIR","numeric_code":296,"ISO_3166-2":"ISO 3166-2:KI"}
 {"_id":{"$oid":"62a7a5cd7e1d9f1f98312bcd"},"name":"Liechtenstein","two_char_code":"LI","three_char_code":"LIE","numeric_code":438,"ISO_3166-2":"ISO 3166-2:LI"}
 {"_id":{"$oid":"62a7a5cd7e1d9f1f98312bce"},"name":"Luxembourg","two_char_code":"LU","three_char_code":"LUX","numeric_code":442,"ISO_3166-2":"ISO 3166-2:LU"}
 {"_id":{"$oid":"62a7a5cd7e1d9f1f98312bcf"},"name":"Lithuania","two_char_code":"LT","three_char_code":"LTU","numeric_code":440,"ISO_3166-2":"ISO 3166-2:LT"}
 {"_id":{"$oid":"62a7a5cd7e1d9f1f98312bd0"},"name":"Macao","two_char_code":"MO","three_char_code":"MAC","numeric_code":446,"ISO_3166-2":"ISO 3166-2:MO"}
 {"_id":{"$oid":"62a7a5cd7e1d9f1f98312bd1"},"name":"Malawi","two_char_code":"MW","three_char_code":"MWI","numeric_code":454,"ISO_3166-2":"ISO 3166-2:MW"}
-{"_id":{"$oid":"62a7a5cd7e1d9f1f98312bd2"},"name":"Macedonia, the former Yugoslav Republic of","two_char_code":"MK","three_char_code":"MKD","numeric_code":807,"ISO_3166-2":"ISO 3166-2:MK"}
+{"_id":{"$oid":"62a7a5cd7e1d9f1f98312bd2"},"name":"Macedonia","two_char_code":"MK","three_char_code":"MKD","numeric_code":807,"ISO_3166-2":"ISO 3166-2:MK"}
 {"_id":{"$oid":"62a7a5cd7e1d9f1f98312bd3"},"name":"Madagascar","two_char_code":"MG","three_char_code":"MDG","numeric_code":450,"ISO_3166-2":"ISO 3166-2:MG"}
 {"_id":{"$oid":"62a7a5cd7e1d9f1f98312bd4"},"name":"Malaysia","two_char_code":"MY","three_char_code":"MYS","numeric_code":458,"ISO_3166-2":"ISO 3166-2:MY"}
 {"_id":{"$oid":"62a7a5cd7e1d9f1f98312bd5"},"name":"Mali","two_char_code":"ML","three_char_code":"MLI","numeric_code":466,"ISO_3166-2":"ISO 3166-2:ML"}
@@ -138,7 +138,7 @@
 {"_id":{"$oid":"62a7a5cd7e1d9f1f98312bd9"},"name":"Malta","two_char_code":"MT","three_char_code":"MLT","numeric_code":470,"ISO_3166-2":"ISO 3166-2:MT"}
 {"_id":{"$oid":"62a7a5cd7e1d9f1f98312bda"},"name":"Mauritius","two_char_code":"MU","three_char_code":"MUS","numeric_code":480,"ISO_3166-2":"ISO 3166-2:MU"}
 {"_id":{"$oid":"62a7a5cd7e1d9f1f98312bdb"},"name":"Marshall Islands","two_char_code":"MH","three_char_code":"MHL","numeric_code":584,"ISO_3166-2":"ISO 3166-2:MH"}
-{"_id":{"$oid":"62a7a5cd7e1d9f1f98312bdc"},"name":"Micronesia, Federated States of","two_char_code":"FM","three_char_code":"FSM","numeric_code":583,"ISO_3166-2":"ISO 3166-2:FM"}
+{"_id":{"$oid":"62a7a5cd7e1d9f1f98312bdc"},"name":"Micronesia","two_char_code":"FM","three_char_code":"FSM","numeric_code":583,"ISO_3166-2":"ISO 3166-2:FM"}
 {"_id":{"$oid":"62a7a5cd7e1d9f1f98312bdd"},"name":"Mayotte","two_char_code":"YT","three_char_code":"MYT","numeric_code":175,"ISO_3166-2":"ISO 3166-2:YT"}
 {"_id":{"$oid":"62a7a5cd7e1d9f1f98312bde"},"name":"Mongolia","two_char_code":"MN","three_char_code":"MNG","numeric_code":496,"ISO_3166-2":"ISO 3166-2:MN"}
 {"_id":{"$oid":"62a7a5cd7e1d9f1f98312bdf"},"name":"Montenegro","two_char_code":"ME","three_char_code":"MNE","numeric_code":499,"ISO_3166-2":"ISO 3166-2:ME"}
@@ -149,7 +149,7 @@
 {"_id":{"$oid":"62a7a5cd7e1d9f1f98312be4"},"name":"Myanmar","two_char_code":"MM","three_char_code":"MMR","numeric_code":104,"ISO_3166-2":"ISO 3166-2:MM"}
 {"_id":{"$oid":"62a7a5cd7e1d9f1f98312be5"},"name":"Namibia","two_char_code":"NA","three_char_code":"NAM","numeric_code":516,"ISO_3166-2":"ISO 3166-2:NA"}
 {"_id":{"$oid":"62a7a5cd7e1d9f1f98312be6"},"name":"Mexico","two_char_code":"MX","three_char_code":"MEX","numeric_code":484,"ISO_3166-2":"ISO 3166-2:MX"}
-{"_id":{"$oid":"62a7a5cd7e1d9f1f98312be7"},"name":"Moldova, Republic of","two_char_code":"MD","three_char_code":"MDA","numeric_code":498,"ISO_3166-2":"ISO 3166-2:MD"}
+{"_id":{"$oid":"62a7a5cd7e1d9f1f98312be7"},"name":"Moldova","two_char_code":"MD","three_char_code":"MDA","numeric_code":498,"ISO_3166-2":"ISO 3166-2:MD"}
 {"_id":{"$oid":"62a7a5cd7e1d9f1f98312be8"},"name":"Nepal","two_char_code":"NP","three_char_code":"NPL","numeric_code":524,"ISO_3166-2":"ISO 3166-2:NP"}
 {"_id":{"$oid":"62a7a5cd7e1d9f1f98312be9"},"name":"Nauru","two_char_code":"NR","three_char_code":"NRU","numeric_code":520,"ISO_3166-2":"ISO 3166-2:NR"}
 {"_id":{"$oid":"62a7a5cd7e1d9f1f98312bea"},"name":"Netherlands Antilles","two_char_code":"AN","three_char_code":"ANT","numeric_code":530,"ISO_3166-2":"ISO 3166-2:AN"}
@@ -208,15 +208,15 @@
 {"_id":{"$oid":"62a7a5cd7e1d9f1f98312c1f"},"name":"Spain","two_char_code":"ES","three_char_code":"ESP","numeric_code":724,"ISO_3166-2":"ISO 3166-2:ES"}
 {"_id":{"$oid":"62a7a5cd7e1d9f1f98312c20"},"name":"Sri Lanka","two_char_code":"LK","three_char_code":"LKA","numeric_code":144,"ISO_3166-2":"ISO 3166-2:LK"}
 {"_id":{"$oid":"62a7a5cd7e1d9f1f98312c21"},"name":"Swaziland","two_char_code":"SZ","three_char_code":"SWZ","numeric_code":748,"ISO_3166-2":"ISO 3166-2:SZ"}
-{"_id":{"$oid":"62a7a5cd7e1d9f1f98312c22"},"name":"Syrian Arab Republic","two_char_code":"SY","three_char_code":"SYR","numeric_code":760,"ISO_3166-2":"ISO 3166-2:SY"}
+{"_id":{"$oid":"62a7a5cd7e1d9f1f98312c22"},"name":"Syria","two_char_code":"SY","three_char_code":"SYR","numeric_code":760,"ISO_3166-2":"ISO 3166-2:SY"}
 {"_id":{"$oid":"62a7a5cd7e1d9f1f98312c23"},"name":"Sudan","two_char_code":"SD","three_char_code":"SDN","numeric_code":736,"ISO_3166-2":"ISO 3166-2:SD"}
-{"_id":{"$oid":"62a7a5cd7e1d9f1f98312c24"},"name":"Taiwan, Province of China","two_char_code":"TW","three_char_code":"TWN","numeric_code":158,"ISO_3166-2":"ISO 3166-2:TW"}
+{"_id":{"$oid":"62a7a5cd7e1d9f1f98312c24"},"name":"Taiwan","two_char_code":"TW","three_char_code":"TWN","numeric_code":158,"ISO_3166-2":"ISO 3166-2:TW"}
 {"_id":{"$oid":"62a7a5cd7e1d9f1f98312c25"},"name":"Tajikistan","two_char_code":"TJ","three_char_code":"TJK","numeric_code":762,"ISO_3166-2":"ISO 3166-2:TJ"}
 {"_id":{"$oid":"62a7a5cd7e1d9f1f98312c26"},"name":"Switzerland","two_char_code":"CH","three_char_code":"CHE","numeric_code":756,"ISO_3166-2":"ISO 3166-2:CH"}
 {"_id":{"$oid":"62a7a5cd7e1d9f1f98312c27"},"name":"Sweden","two_char_code":"SE","three_char_code":"SWE","numeric_code":752,"ISO_3166-2":"ISO 3166-2:SE"}
 {"_id":{"$oid":"62a7a5cd7e1d9f1f98312c28"},"name":"Togo","two_char_code":"TG","three_char_code":"TGO","numeric_code":768,"ISO_3166-2":"ISO 3166-2:TG"}
 {"_id":{"$oid":"62a7a5cd7e1d9f1f98312c29"},"name":"Thailand","two_char_code":"TH","three_char_code":"THA","numeric_code":764,"ISO_3166-2":"ISO 3166-2:TH"}
-{"_id":{"$oid":"62a7a5cd7e1d9f1f98312c2a"},"name":"Tanzania, United Republic of","two_char_code":"TZ","three_char_code":"TZA","numeric_code":834,"ISO_3166-2":"ISO 3166-2:TZ"}
+{"_id":{"$oid":"62a7a5cd7e1d9f1f98312c2a"},"name":"Tanzani","two_char_code":"TZ","three_char_code":"TZA","numeric_code":834,"ISO_3166-2":"ISO 3166-2:TZ"}
 {"_id":{"$oid":"62a7a5cd7e1d9f1f98312c2b"},"name":"Tonga","two_char_code":"TO","three_char_code":"TON","numeric_code":776,"ISO_3166-2":"ISO 3166-2:TO"}
 {"_id":{"$oid":"62a7a5cd7e1d9f1f98312c2c"},"name":"Trinidad and Tobago","two_char_code":"TT","three_char_code":"TTO","numeric_code":780,"ISO_3166-2":"ISO 3166-2:TT"}
 {"_id":{"$oid":"62a7a5cd7e1d9f1f98312c2d"},"name":"Tokelau","two_char_code":"TK","three_char_code":"TKL","numeric_code":772,"ISO_3166-2":"ISO 3166-2:TK"}
@@ -241,6 +241,6 @@
 {"_id":{"$oid":"62a7a5cd7e1d9f1f98312c40"},"name":"Yemen","two_char_code":"YE","three_char_code":"YEM","numeric_code":887,"ISO_3166-2":"ISO 3166-2:YE"}
 {"_id":{"$oid":"62a7a5cd7e1d9f1f98312c41"},"name":"Zambia","two_char_code":"ZM","three_char_code":"ZMB","numeric_code":894,"ISO_3166-2":"ISO 3166-2:ZM"}
 {"_id":{"$oid":"62a7a5cd7e1d9f1f98312c42"},"name":"Virgin Islands, British","two_char_code":"VG","three_char_code":"VGB","numeric_code":92,"ISO_3166-2":"ISO 3166-2:VG"}
-{"_id":{"$oid":"62a7a5cd7e1d9f1f98312c43"},"name":"Venezuela, Bolivarian Republic of","two_char_code":"VE","three_char_code":"VEN","numeric_code":862,"ISO_3166-2":"ISO 3166-2:VE"}
-{"_id":{"$oid":"62a7a5cd7e1d9f1f98312c44"},"name":"Viet Nam","two_char_code":"VN","three_char_code":"VNM","numeric_code":704,"ISO_3166-2":"ISO 3166-2:VN"}
+{"_id":{"$oid":"62a7a5cd7e1d9f1f98312c43"},"name":"Venezuela","two_char_code":"VE","three_char_code":"VEN","numeric_code":862,"ISO_3166-2":"ISO 3166-2:VE"}
+{"_id":{"$oid":"62a7a5cd7e1d9f1f98312c44"},"name":"Vietnam","two_char_code":"VN","three_char_code":"VNM","numeric_code":704,"ISO_3166-2":"ISO 3166-2:VN"}
 {"_id":{"$oid":"62a7a5cd7e1d9f1f98312c45"},"name":"Zimbabwe","two_char_code":"ZW","three_char_code":"ZWE","numeric_code":716,"ISO_3166-2":"ISO 3166-2:ZW"}
