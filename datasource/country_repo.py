@@ -7,6 +7,9 @@ import data.countries as db_cnt
 import datasource.country as cnt
 import datasource.data_repo as repo
 
+DICT = repo.DICT
+LIST = repo.LIST
+
 
 class Countries(repo.Repo):
     def __init__(self):
@@ -30,7 +33,6 @@ class Countries(repo.Repo):
         print(f'{repo.LOAD_MSG} countries')
         cnts = db_cnt.fetch_countries_as_dict()
         for cnt_id in cnts:
-            print(f'{cnts[cnt_id]=}')
             self.insert(self._new_country(cnt_id, cnts[cnt_id]))
 
 
@@ -41,8 +43,8 @@ def country_exists(cnt_code):
     return cnt_code in countries
 
 
-def fetch_countries():
-    """
-    I suspect we only need these as a dict!
-    """
-    return countries.fetch_dict()
+def fetch_countries(fmt=DICT):
+    if fmt == DICT:
+        return countries.fetch_dict()
+    elif fmt == LIST:
+        return countries.fetch_list()

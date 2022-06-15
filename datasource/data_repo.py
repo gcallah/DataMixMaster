@@ -61,7 +61,10 @@ class Repo(ABC):
         return ret
 
     def fetch_list(self):
-        pass
+        docs = []
+        for doc in self.docs.values():
+            docs.append(doc.get_dict())
+        return docs
 
 
 class Categories(Repo):
@@ -94,12 +97,6 @@ class Categories(Repo):
                             + f'{type(categ)=}')
         else:
             super().insert(categ.get_id(), categ)
-
-    def fetch_list(self):
-        cats = []
-        for categ in self.docs.values():
-            cats.append(db_cat.cat_as_dict(categ))
-        return cats
 
 
 cats = Categories()

@@ -3,7 +3,11 @@
 A very simple class to describe our categories.
 """
 import common.to_json as tjs
-from data.countries import CNTRY_CODE, CNTRY_NM, CNTRY_CODE2
+import data.countries as db_cnts
+# constant forwarding:
+CNTRY_CODE = db_cnts.CNTRY_CODE
+CNTRY_NM = db_cnts.CNTRY_NM
+CNTRY_CODE2 = db_cnts.CNTRY_CODE2
 
 A_GOOD_COUNTRY = 'BEL'
 
@@ -30,6 +34,9 @@ class Country():
 
     def to_json(self):
         return tjs.to_json(self)
+
+    def get_dict(self):
+        return self.flds
 
     def __getitem__(self, key):
         # to help return list of dict cats:
