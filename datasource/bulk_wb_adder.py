@@ -31,7 +31,7 @@ countries = {
     'EGY': 'Egypt',
     'FIN': 'Finland',
     'FRA': 'France',
-    'GER': 'Germany',
+    'DEU': 'Germany',
     'GHA': 'Ghana',
     'GRC': 'Greece',
     'HTI': 'Haiti',
@@ -130,14 +130,16 @@ developing = {
 ds_info = {
     AUTH_KEY: os.environ['DS_ADDER_KEY'],
     'creator': source,
-    'indicator': 'IP.PAT.RESD',
-    'name': 'Patent Applications, Residents',
-    'descr': 'Patent applications are worldwide patent '
-             + 'applications filed through the Patent '
-             + 'Cooperation Treaty procedure or '
-             + 'with a national patent office.',
+    'indicator': 'IS.AIR.GOOD.MT.K1',
+    'name': 'Air Transport, Freight (Million Ton-Km)',
+    'descr': 'Air freight is the volume of freight, '
+             + 'express, and diplomatic '
+             + 'bags carried on each flight stage '
+             + '(operation of an aircraft from takeoff to '
+             + 'its next landing), measured in metric '
+             + 'tons times kilometers traveled.',
     'cite': 'World Bank ESG Data',
-    'cat_code': 'INNOV',
+    'cat_code': 'DEVEL',
     'stype': '1Y',
     'domain': 'total',
 }
