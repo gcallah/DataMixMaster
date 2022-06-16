@@ -178,7 +178,7 @@
 {"_id":{"$oid":"62a7a5cd7e1d9f1f98312c01"},"name":"Puerto Rico","two_char_code":"PR","three_char_code":"PRI","numeric_code":630,"ISO_3166-2":"ISO 3166-2:PR"}
 {"_id":{"$oid":"62a7a5cd7e1d9f1f98312c02"},"name":"Qatar","two_char_code":"QA","three_char_code":"QAT","numeric_code":634,"ISO_3166-2":"ISO 3166-2:QA"}
 {"_id":{"$oid":"62a7a5cd7e1d9f1f98312c03"},"name":"Romania","two_char_code":"RO","three_char_code":"ROU","numeric_code":642,"ISO_3166-2":"ISO 3166-2:RO"}
-{"_id":{"$oid":"62a7a5cd7e1d9f1f98312c04"},"name":"Russian Federation","two_char_code":"RU","three_char_code":"RUS","numeric_code":643,"ISO_3166-2":"ISO 3166-2:RU"}
+{"_id":{"$oid":"62a7a5cd7e1d9f1f98312c04"},"name":"Russia","two_char_code":"RU","three_char_code":"RUS","numeric_code":643,"ISO_3166-2":"ISO 3166-2:RU"}
 {"_id":{"$oid":"62a7a5cd7e1d9f1f98312c05"},"name":"Réunion","two_char_code":"RE","three_char_code":"REU","numeric_code":638,"ISO_3166-2":"ISO 3166-2:RE"}
 {"_id":{"$oid":"62a7a5cd7e1d9f1f98312c06"},"name":"Rwanda","two_char_code":"RW","three_char_code":"RWA","numeric_code":646,"ISO_3166-2":"ISO 3166-2:RW"}
 {"_id":{"$oid":"62a7a5cd7e1d9f1f98312c07"},"name":"Saint Helena, Ascension and Tristan da Cunha","two_char_code":"SH","three_char_code":"SHN","numeric_code":654,"ISO_3166-2":"ISO 3166-2:SH"}
