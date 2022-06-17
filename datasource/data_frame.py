@@ -32,6 +32,7 @@ REINDEX_METHOD = 'bfill'
 REINDEX_LIMIT = 1
 PANDAS_TABLE_ORIENT_DATA = 'data'
 DEF_DF_JSON_ORIENT = 'index'
+CSV_HDR_DEFAULT = 'infer'
 
 # constants dealing with keys:
 KEY_TYPE = pk.KEY_TYPE
@@ -322,25 +323,22 @@ def _dt_str(df: pd.DataFrame, pk_toks: dict) -> str:
     """
     date_parts = {}
     for pk_tok in pk_toks:
-        for dp in _dps(pk_tok):
-            date_parts[dp] = _extract_date_part(
+        for dp in date_parts(pk_tok):
+            date_parts[dp] = extract_date_part(
                 df, pk_tok[COL], pk_tok[FMT], dp
             )
-    _set_defaults(date_parts)
+    set_defaults(date_parts)
     return date_parts[Y] + '-' + date_parts[M] + '-' + date_parts[D]
 
 
-def _dps(pk_tok) -> list:
+def date_parts(pk_tok) -> list:
     """
     Return list of date parts in this pk token.
     """
     return [FMT_DATE_PART[fmt] for fmt in FMT_DATE_PART if fmt in pk_tok[FMT]]
 
 
-def _extract_date_part(df: pd.DataFrame,
-                       col_nm: str,
-                       fmt: str,
-                       date_part: str):
+def extract_date_part(df: pd.DataFrame, col_nm: str, fmt: str, date_part: str):
     """
     Extract date part from DataFrame.
     """
@@ -356,7 +354,7 @@ STRIP_FUNCS = {
 }
 
 
-def _set_defaults(date_parts: dict):
+def set_defaults(date_parts: dict):
     """
     If a date part wasn't specified, use current datetime to set default.
 
@@ -364,6 +362,18 @@ def _set_defaults(date_parts: dict):
     """
     if Y not in date_parts:
         date_parts[Y] = str(datetime.today().year)
+
+
+"""
+Readers for various formats:
+"""
+
+
+def read_csv(path, header=CSV_HDR_DEFAULT, index_col=None):
+    """
+    Read CSV return a DataFrame.
+    """
+    return pd.read_csv(path, header=header, index_col=index_col)
 
 
 TEST_COL_NM = 'a'

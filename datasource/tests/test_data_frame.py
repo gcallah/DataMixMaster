@@ -3,6 +3,7 @@
 Tests for our data_frame package.
 """
 
+from io import StringIO
 import datetime as dt
 # for testing string dates:
 from dateutil.parser import parse
@@ -58,3 +59,20 @@ def test_make_pk():
     my_df = dfr.TEST_DF.copy()
     modified_df = dfr.make_pk(dsrc.GOOD_DSRC_JSON, my_df)
     assert isinstance(modified_df.index, pd.DatetimeIndex)
+
+
+GOOD_CSV = StringIO(
+"""
+Year, Porgie Tirebiter References
+1990, 6
+1991, 4
+1992, 3
+1993, 2
+1994, 4
+1995, 3
+"""
+)
+
+
+def test_read_csv():
+    assert isinstance(dfr.read_csv(GOOD_CSV), pd.DataFrame)
