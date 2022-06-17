@@ -33,3 +33,14 @@ def test_is_valid_stype():
     assert(styp.is_valid_stype("BAD STYPE!!!!") is False)
     good_stype = random.choice(styp.get_valid_stypes())
     assert(styp.is_valid_stype(good_stype) is True)
+
+
+def test_adj_freq():
+    """
+    This little func just adds a '1' at the start if it's
+    missing.
+    """
+    sval = styp.adj_freq('1M')
+    assert sval == '1M'
+    sval = styp.adj_freq('M')
+    assert sval == '1M'

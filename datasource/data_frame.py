@@ -178,6 +178,11 @@ def is_null(thing):
     return pd.isnull(thing)
 
 
+def infer_stype(df) -> styp.SType:
+    stype_str = pd.infer_freq(df.index)
+    return styp.SType(stype_str)
+
+
 def concat(objs, axis=PANDAS_IDX_AXIS, ignore_index=False):
     return pd.concat(objs, axis=axis, ignore_index=ignore_index)
 

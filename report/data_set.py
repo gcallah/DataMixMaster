@@ -1183,23 +1183,13 @@ def from_csv_file(file_path: typing.Union[str, pathlib.Path]) -> DataSet:
         name=str(file_path),
         descr=str(file_path),
         dtype=dtyp.TIME_SERIES,
-        stype=infer_stype(df),
+        stype=dfr.infer_stype(df),
         df=df,
         cols=[
             Col(name=col_nm,
                 type_=col.UNKNOWN) for col_nm in df
         ]
     )
-
-
-def infer_stype(df) -> styp.SType:
-    stype_str = pd.infer_freq(df.index)
-    # If the inferred frequency is '1X' where X is the frequency unit,
-    # pandas omits the '1' and returns just 'X'. We add the '1' back
-    # in this case.
-    if not stype_str[0].isdigit():
-        stype_str = '1' + stype_str
-    return styp.SType(stype_str)
 
 
 def join_rows(dss: List[DataSet], tags: List[str]) -> List[DataSet]:
