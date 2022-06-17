@@ -566,12 +566,8 @@ class DataSet(object):
         """
         Casts columns to numeric. Non-numeric entries are changed to NaN.
         """
-        # Q: should this removal be an AQL option?
-        # Q: should this removal be added to Column footnotes?
         for col_nm in self.data:
-            self.data[col_nm] = pd.to_numeric(
-                self.data[col_nm], errors='coerce'
-            )
+            self.data[col_nm] = dfr.make_col_numeric(self.data[col_nm])
 
     def format_cols(self, fmt):
         for col_nm in self.data:
