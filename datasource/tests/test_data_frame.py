@@ -94,7 +94,7 @@ GOOD_JSON = {
 
 
 def test_read_json():
-    assert isinstance(dfr.read_json(json.dumps(GOOD_JSON)),
+    assert isinstance(dfr.read_json(json.dumps(GOOD_JSON), adj_index=False),
                       pd.DataFrame)
 
 

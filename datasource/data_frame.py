@@ -174,6 +174,10 @@ DataFrame class.
 """
 
 
+def is_null(thing):
+    return pd.isnull(thing)
+
+
 def concat(objs, axis=PANDAS_IDX_AXIS, ignore_index=False):
     return pd.concat(objs, axis=axis, ignore_index=ignore_index)
 
@@ -366,14 +370,22 @@ def read_csv(path, header=CSV_HDR_DEFAULT, index_col=None):
     """
     Read CSV return a DataFrame.
     """
-    return pd.read_csv(path, header=header, index_col=index_col)
+    dframe = pd.read_csv(path, header=header, index_col=index_col)
+    dframe.index = pd.to_datetime(dframe.index)
+    return dframe
 
 
-def read_json(json_str, orient=DEF_DF_JSON_ORIENT):
+def read_json(json_str, adj_index=True, dtype=dtyp.TIME_SERIES,
+              orient=DEF_DF_JSON_ORIENT):
     """
     Read JSON return a DataFrame.
     """
-    return pd.read_json(json_str, orient=orient)
+    dframe = pd.read_json(json_str, orient=orient)
+    if adj_index:
+        dframe.index = dframe.index.astype('string')
+        if dtype == dtyp.TIME_SERIES:
+            dframe.index = pd.to_datetime(dframe.index)
+    return dframe
 
 
 def read_html(text, table_num=0):

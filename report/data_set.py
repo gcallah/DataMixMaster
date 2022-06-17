@@ -134,9 +134,6 @@ class DataSet(object):
         stype = styp.SType(ds_json[STYPE])
         df_json_str = json.dumps(ds_json[DATA])
         df = dfr.read_json(df_json_str)
-        df.index = df.index.astype('string')
-        if dtype == dtyp.TIME_SERIES:
-            df.index = pd.to_datetime(df.index)
         # TODO: If the index doesn't get a name from the json
         # find and use the common primary key name for it
         # Query: how will getting this help us?
@@ -1030,7 +1027,7 @@ def _gen_new_col_nms_deprecated(
 
 
 def entry_is_null(entry):
-    return pd.isnull(entry)
+    return dfr.is_null(entry)
 
 
 # to make it east for other modules to create a DataSet for
@@ -1182,7 +1179,6 @@ def from_csv_file(file_path: typing.Union[str, pathlib.Path]) -> DataSet:
     Creates a DataSet from a CSV file.
     """
     df = dfr.read_csv(file_path, index_col=dtyp.DATE)
-    df.index = pd.to_datetime(df.index)
     return DataSet(
         name=str(file_path),
         descr=str(file_path),
