@@ -13,6 +13,7 @@ import pytest
 # the following import must disappear!
 import pandas as pd
 
+import datasource.dtype as dtyp
 import datasource.data_source as dsrc
 import datasource.data_frame as dfr
 import datasource.stype as styp
@@ -60,6 +61,11 @@ def test_make_pk():
     my_df = dfr.TEST_DF.copy()
     modified_df = dfr.make_pk(dsrc.GOOD_DSRC_JSON, my_df)
     assert isinstance(modified_df.index, pd.DatetimeIndex)
+
+
+def test_merge_dframes():
+    res_df = dfr.merge_dframes(dfr.TEST_DF, dfr.TEST_DF, dtyp.DATE)
+    assert isinstance(res_df, pd.DataFrame)
 
 
 GOOD_CSV = StringIO(

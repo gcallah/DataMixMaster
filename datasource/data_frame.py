@@ -34,6 +34,7 @@ PANDAS_TABLE_ORIENT_DATA = 'data'
 DEF_DF_JSON_ORIENT = 'index'
 CSV_HDR_DEFAULT = 'infer'
 MAKE_NAN = 'coerce'
+OUTER_JOIN = 'outer'
 
 # constants dealing with keys:
 KEY_TYPE = pk.KEY_TYPE
@@ -207,6 +208,10 @@ def make_col_numeric(col, errors=MAKE_NAN):
     We will write a test for this once we have our own DataFrame class.
     """
     return pd.to_numeric(col, errors=errors)
+
+
+def merge_dframes(left, right, on, how=OUTER_JOIN):
+    return pd.merge(left, right, how=how, on=on)
 
 
 def add_cols(cols_to_add: dict, df: pd.DataFrame):

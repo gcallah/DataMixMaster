@@ -1266,12 +1266,7 @@ def _merge(ds1: DataSet,
     """
     join_key = pk.get_common_pk_nm(ds1.dtype, ds2.stype)
     _disamb_col_names(ds1, ds2)
-    df = pd.merge(
-        left=ds1.data,
-        right=ds2.data,
-        how='outer',
-        on=join_key
-    )
+    df = dfr.merge_dframes(ds1.data, ds2.data, join_key)
     cols = ds1.cols + ds2.cols
     return DataSet(
         name=_get_merge_name(ds1, ds2),
