@@ -133,7 +133,7 @@ class DataSet(object):
         dtype = ds_json[DTYPE]
         stype = styp.SType(ds_json[STYPE])
         df_json_str = json.dumps(ds_json[DATA])
-        df = dfr.dfrm_from_json(df_json_str)
+        df = dfr.read_json(df_json_str)
         df.index = df.index.astype('string')
         if dtype == dtyp.TIME_SERIES:
             df.index = pd.to_datetime(df.index)

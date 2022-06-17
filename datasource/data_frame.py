@@ -174,13 +174,6 @@ DataFrame class.
 """
 
 
-def dfrm_from_json(json_str):
-    """
-    Return a DataFrame constructed from a json string.
-    """
-    return pd.read_json(json_str, orient=DEF_DF_JSON_ORIENT)
-
-
 def concat(objs, axis=PANDAS_IDX_AXIS, ignore_index=False):
     return pd.concat(objs, axis=axis, ignore_index=ignore_index)
 
@@ -374,6 +367,21 @@ def read_csv(path, header=CSV_HDR_DEFAULT, index_col=None):
     Read CSV return a DataFrame.
     """
     return pd.read_csv(path, header=header, index_col=index_col)
+
+
+def read_json(json_str, orient=DEF_DF_JSON_ORIENT):
+    """
+    Read JSON return a DataFrame.
+    """
+    return pd.read_json(json_str, orient=orient)
+
+
+def read_html(text, table_num=0):
+    """
+    Pandas return a list of DataFrames, one for each
+    table.
+    """
+    return pd.read_html(text)[table_num]
 
 
 TEST_COL_NM = 'a'

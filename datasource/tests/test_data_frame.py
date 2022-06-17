@@ -7,6 +7,7 @@ from io import StringIO
 import datetime as dt
 # for testing string dates:
 from dateutil.parser import parse
+import json
 import pytest
 
 # the following import must disappear!
@@ -76,3 +77,52 @@ Year, Porgie Tirebiter References
 
 def test_read_csv():
     assert isinstance(dfr.read_csv(GOOD_CSV), pd.DataFrame)
+
+
+GOOD_JSON = {
+    "observations": [
+        {"date": "2020-01-01",
+         'a': 1,
+         'b': 3,
+         },
+        {"date": "2020-02-01",
+         'a': 2,
+         'b': 4,
+         }
+    ]
+}
+
+
+def test_read_json():
+    assert isinstance(dfr.read_json(json.dumps(GOOD_JSON)),
+                      pd.DataFrame)
+
+
+GOOD_HTML = """
+<html>
+<body>
+    <table>
+        <tr>
+            <th>
+                'Col A'
+            </th>
+            <th>
+                'Col A'
+            </th>
+        </tr>
+        <tr>
+            <td>
+                12
+            </td>
+            <td>
+                15
+            </td>
+        </tr>
+    </table>
+</body>
+</html>
+"""
+
+
+def test_read_html():
+    assert isinstance(dfr.read_html(GOOD_HTML), pd.DataFrame)

@@ -105,8 +105,8 @@ def extract_from_csv(hdr_line_num, text) -> pd.DataFrame:
     return dfr.read_csv(StringIO(text), header=hdr_line_num)
 
 
-def extract_from_html(text) -> pd.DataFrame:
-    return pd.read_html(text)[0]
+def extract_from_html(text, table_num=0) -> pd.DataFrame:
+    return dfr.read_html(text, table_num)
 
 
 def find_data(api_data, api_id,
