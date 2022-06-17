@@ -149,6 +149,7 @@ STYPES_W_NS = f'/{API_TYPES}{STYPES}'
 MISSING_DATA_W_NS = f'/{API_TYPES}{MISSING_DATA}'
 CREATE_API_W_NS = f'/{ADD_API}{CREATE_API}'
 API_FORM_W_NS = f'/{ADD_API}{API_FORM}'
+API_FORM_LIST_W_NS = f'/{ADD_API}{API_FORM}/{LIST}'
 
 # For the frontend:
 ENDPOINTS_MAP = {
@@ -156,7 +157,9 @@ ENDPOINTS_MAP = {
     'Navbar': '/menubar',
     'QueryForm': '/query/form',
     'APIs': f'/{APIS}',
-    'AddAPI/forms': API_FORM_W_NS,
+    'AddAPI-form': API_FORM_W_NS,
+    'AddAPI-form-list': API_FORM_LIST_W_NS,
+    'CreateAPI': CREATE_API_W_NS,
     'Search': APISEARCH,
     'Categories': CATS_W_NS,
     'Countries': COUNTRIES_W_NS,
