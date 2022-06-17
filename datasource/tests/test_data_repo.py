@@ -1,6 +1,8 @@
 
 """
-Tests for the ds_cache module.
+Tests for the ds_repo module.
+There is a degree of repetition in these tests that suggests
+a higher-level abstraction! (To be realized!)
 """
 import pytest
 import datasource.category as cat

@@ -26,7 +26,7 @@ from api_server.client import (
     TYPE, MENU
 )
 
-GOOD_API = '206'  # we must do better than this!
+GOOD_API = '200'  # we must do better than this!
 NON_EXISTENT_API = -1
 
 TEST_CLIENT = ep.app.test_client()
@@ -145,19 +145,6 @@ def test_api_not_found():
     assert result.status_code == NOT_FOUND
 
 
-def test_change_ds_title(api):
-    """
-    Check if client can change the response title.
-    """
-    new_title = "new_title"
-    url = f'{ep.CREATE_RPT_W_NS}?{API_IDS}={GOOD_API}&title={new_title}'
-    print(f'{url=}')
-    resp = TEST_CLIENT.get(url)
-    assert resp.status_code == OK
-    resp_json = resp.get_json()
-    assert resp_json[ds.NAME] == new_title
-
-
 @pytest.mark.skip("This fails now that we have a cache: must rewrite.")
 def test_get_api_data(api):
     """
@@ -167,7 +154,6 @@ def test_get_api_data(api):
     assert resp.status_code == OK
 
 
-@pytest.mark.skip("This fails for some strange reason.")
 def test_get_api_info(api):
     """
     Test that we can fetch the info about a data source.

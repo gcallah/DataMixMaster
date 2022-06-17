@@ -16,7 +16,6 @@
 {"_id":{"$oid":"6218ef6ca58e3f3eb1977379"},"cat_code":"DERIV","cat_name":"Derivative Markets"}
 {"_id":{"$oid":"62190f84a58e3f3eb197737a"},"cat_code":"SECUR","cat_name":"Securitization"}
 {"_id":{"$oid":"623347e7300cbbf22dbbeea0"},"cat_code":"DEVEL","cat_name":"Economic Development"}
-{"_id":{"$oid":"62337a1b300cbbf22dbbeea1"},"cat_code":"ENVIR","cat_name":"Environmental Data"}
 {"_id":{"$oid":"623aa18b300cbbf22dbbeea2"},"cat_code":"SOCIA","cat_name":"Social Factors"}
 {"_id":{"$oid":"6297b7bcf2ffa167ef1e48e0"},"cat_code":"EDUCA","cat_name":"Education"}
 {"_id":{"$oid":"62985a338e44bb725606219f"},"cat_code":"HEALT","cat_name":"Health factors"}
@@ -24,3 +23,9 @@
 {"_id":{"$oid":"6298e1ee8e44bb72560621a1"},"cat_code":"NATIO","cat_name":"National Economies"}
 {"_id":{"$oid":"6298e38d8e44bb72560621a3"},"cat_code":"NATUR","cat_name":"Natural Resources"}
 {"_id":{"$oid":"6298e4868e44bb72560621a4"},"cat_code":"FOREI","cat_name":"Foreign Aid"}
+{"_id":{"$oid":"629a2f658e44bb72560621a5"},"cat_code":"ENERG","cat_name":"Energy Usage"}
+{"_id":{"$oid":"629a329f8e44bb72560621a6"},"cat_code":"FORES","cat_name":"Forestation"}
+{"_id":{"$oid":"629a32f98e44bb72560621a7"},"cat_code":"CLIMA","cat_name":"Climate Change"}
+{"_id":{"$oid":"629e69678e44bb72560621a8"},"cat_code":"DEMOG","cat_name":"Demographics"}
+{"_id":{"$oid":"629f60268e44bb72560621a9"},"cat_code":"AGRIC","cat_name":"Agriculture"}
+{"_id":{"$oid":"62a2c3462433ac6f0370e22e"},"cat_code":"INNOV","cat_name":"Innovation"}

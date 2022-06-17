@@ -1,0 +1,411 @@
+
+"""
+Starting to encapsulate Pandas DataFrames in this module.
+Down the road, this module should be the "thingie" that holds
+a DataSet's data, and the underlying representation (e.g., a
+pandas DataFrame) should be hidden from all the rest of the code.
+"""
+
+from datetime import datetime
+
+import pandas as pd
+
+import datasource.col as col
+import datasource.dtype as dtyp
+import datasource.stype as styp
+import datasource.primary_key as pk
+import datasource.time_fmts as tfmt
+
+import report.discover_key as dkey
+
+# Pandas constants:
+PANDAS_IDX_AXIS = 0
+PANDAS_COL_AXIS = 1
+YEAR_BEGIN_OFFSET = pd.tseries.offsets.YearBegin(1)
+LINEAR = 'linear'
+FLOAT64 = col.FLOAT64
+INT64 = col.INT64
+PANDAS_INT64 = col.PANDAS_INT64
+VALID_LABELS = ['right', 'left']
+VALID_CLOSED = ['right', 'left']
+REINDEX_METHOD = 'bfill'
+REINDEX_LIMIT = 1
+PANDAS_TABLE_ORIENT_DATA = 'data'
+DEF_DF_JSON_ORIENT = 'index'
+CSV_HDR_DEFAULT = 'infer'
+
+# constants dealing with keys:
+KEY_TYPE = pk.KEY_TYPE
+DISCOVER = pk.DISCOVER
+BY_COL_NM = pk.BY_COL_NM
+MULTI_COL_DATETIME = pk.MULTI_COL_DATETIME
+NO_OP = pk.NO_OP
+DEF_KEY_TYPE = pk.DEF_KEY_TYPE
+PK_FMT = 'pk_fmt'
+
+DTYPE = dtyp.DTYPE
+STYPE = styp.STYPE
+
+
+class DateIndex():
+    """
+    This class holds date indices, which, right now, happen
+    to be pandas indices.
+    """
+    def __init__(self, start=None, end=None, freq=None,
+                 periods=None, name='Date Range'):
+        if not styp.is_valid_stype(freq):
+            raise ValueError(f'Bad stype sent to DateIndex: {freq}')
+        if start is not None and end is not None:
+            if not start < end:
+                raise ValueError('Start date must be before end date: '
+                                 + f'{start=}, {end=}')
+        self.freq = freq
+        self.index = pd.date_range(start=start, end=end,
+                                   freq=freq, periods=periods,
+                                   name=name)
+
+    def set_name(self, name):
+        self.index.name = name
+
+    def get_index(self):
+        """
+        Ultimately, we'd like to NOT "emit" the index...
+        but one step at a time!
+        """
+        return self.index
+
+    def get_str_dates(self):
+        date_fmt = tfmt.get_date_fmt(styp.SType(self.freq))
+        return self.index.strftime(date_fmt).to_list()
+
+
+class DataSeries():
+    """
+    Our wrapper around a pandas (for now) Series.
+    This is partially implemented and not much used yet.
+    And, of course, it must NOT require a pd.DataSeries
+    as input, or it is not a wrapper at all!
+    """
+    def __init__(self, series: pd.Series):
+        self.series = series
+        self._FLOOR_METHODS = {
+            (dtyp.TIME_SERIES, 'M'): self._floor_month,
+            (dtyp.TIME_SERIES, 'Y'): self._floor_year
+        }
+
+    def restrict(self, beg=None, end=None):
+        """
+        Restricts the domain of a DataSeries to the given bounds.
+        """
+        if beg:
+            self.series = self.series[beg <= self.series.index]
+        if end:
+            self.series = self.series[self.series.index <= end]
+
+    def interpolate(self, stype_str, dtype, old_stype, method=LINEAR):
+        """
+        Transforms a series to the given frequency by applying the given
+        interpolation method. For transforming from l2s.
+        """
+        diff = 0
+        if len(self.series) >= 2:
+            diff = self.series.iloc[1] - self.series.iloc[0]
+        self._reindex(stype_str, dtype, old_stype)
+        self.floor(dtype, styp.SType(stype_str))
+        self.series.iloc[0] = diff
+        self.series.interpolate(method, inplace=True)
+
+    def _reindex(self, stype_str: str, dtype: str, old_stype: styp.SType):
+        """
+        Reindexes a *series* to the new freq.
+        """
+        end = self.series.index[-1].to_pydatetime()
+        start = tfmt.beg_period(old_stype.get_unit(), old_stype.get_freq(),
+                                self.series.index[0].to_pydatetime())
+        dt_range = DateIndex(start=start, end=end, freq=stype_str)
+        dt_range.set_name(pk.get_common_pk_nm(dtype, old_stype))
+        self.series = self.series.reindex(
+            dt_range.get_index(),
+            method=REINDEX_METHOD,
+            limit=REINDEX_LIMIT
+        )
+
+    def is_unique(self):
+        return self.series.is_unique
+
+    def floor(self, dtype, stype: styp.SType):
+        """
+        This changes a DataSeries's start date to the beginning
+        of the new period. This might cause problems!
+
+        For instance, the day does not matter for a Monthly dataset.
+        But Pandas requires the year, month, and day to be specified.
+        So for ease of joining two DataSets after transformation,
+        we pick the first date we can without changing the important
+        date parts. For example, if '2020-01-21' is in the index,
+        it will be normalized to `2020-01-01'.
+
+        # TODO: add tests
+        """
+        unit = stype.get_unit()
+        if (dtype, unit) in self._FLOOR_METHODS:
+            func = self._FLOOR_METHODS[(dtype, unit)]
+            func()
+
+    def _floor_month(self):
+        """
+        Adjust index dates back to the first of the month.
+        """
+        self.series.index = (self.series.index
+                             - pd.to_timedelta(self.series.index.day - 1,
+                                               unit='d'))
+
+    def _floor_year(self):
+        """
+        Adjust index dates back to the first of the year.
+        """
+        self.series.index = self.series.index - YEAR_BEGIN_OFFSET
+
+
+"""
+Most of these functions should probably move into our coming soon
+DataFrame class.
+"""
+
+
+def is_null(thing):
+    return pd.isnull(thing)
+
+
+def infer_stype(df) -> styp.SType:
+    stype_str = pd.infer_freq(df.index)
+    return styp.SType(stype_str)
+
+
+def concat(objs, axis=PANDAS_IDX_AXIS, ignore_index=False):
+    return pd.concat(objs, axis=axis, ignore_index=ignore_index)
+
+
+def fix_col_types(cols, df):
+    """
+    Coerces pandas col types into our preferred types.
+    Modifies DataFrame in place, so no need for a return.
+    """
+    for colmn in cols:
+        coltype = colmn.get_type()
+        if coltype and coltype != col.UNKNOWN:
+            col_name = colmn.get_name()
+            if coltype == PANDAS_INT64:
+                df[col_name] = df[col_name].astype(FLOAT64)
+            df[col_name] = df[col_name].astype(coltype)
+
+
+def add_cols(cols_to_add: dict, df: pd.DataFrame):
+    """
+    Add user-specified columns to the DataFrame.
+    `label` is a string that will be the col value throughout.
+    """
+    for col_nm, label in cols_to_add.items():
+        df[col_nm] = label
+    return df
+
+
+def make_pk(api_info: dict, df: pd.DataFrame) -> pd.DataFrame:
+    """
+    Finds and creates a DataFrame's index from a DataFrame's columns.
+    """
+    key_type = api_info.get(KEY_TYPE, DEF_KEY_TYPE)
+    methods = _KEY_TYPE_METHODS[key_type]
+    for method in methods:
+        df = method(api_info, df)
+    return df
+
+
+def _by_column_name(api_info: dict, df: pd.DataFrame) -> pd.DataFrame:
+    return pk.pk_by_col_nm(col_nm=api_info.get('pk_nm'), df=df)
+
+
+def _multi_col_datetime(api_info: dict, df: pd.DataFrame) -> pd.DataFrame:
+    return multi_col_date(
+        api_info=api_info,
+        df=df
+    )
+
+
+def _format(api_info: dict, df: pd.DataFrame) -> pd.DataFrame:
+    """
+    We rename the primary key to a common name to easily
+    merge DataFrames later on.
+    """
+    common_pk_nm = pk.get_common_pk_nm(api_info.get(DTYPE),
+                                       api_info.get(STYPE))
+    df.index = df.index.rename(common_pk_nm)
+    _type_index(api_info.get(DTYPE),
+                api_info.get(STYPE),
+                df,
+                api_info.get(PK_FMT))
+    return df
+
+
+def _type_index(dtype, stype_str, df, pk_fmt):
+    """
+    Type-casts DataFrame index.
+    """
+    if dtype == dtyp.TIME_SERIES:
+        dt_index = pd.to_datetime(df.index, format=pk_fmt)
+        fmt = tfmt.get_date_fmt(styp.SType(stype_str))
+        str_index = dt_index.strftime(fmt)
+        df.index = pd.to_datetime(str_index)
+    return df
+
+
+def _sort_df_idx(_: dict, df: pd.DataFrame):
+    """
+    Sorts DataFrame index.
+    """
+    return df.sort_index()
+
+
+_KEY_TYPE_METHODS = {
+    DISCOVER: [dkey.discover, _format, _sort_df_idx],
+    BY_COL_NM: [_by_column_name, _format, _sort_df_idx],
+    MULTI_COL_DATETIME: [_multi_col_datetime, _format, _sort_df_idx],
+    NO_OP: []
+}
+
+
+PK_TOKENS = 'pk_tokens'
+COL = 'col'
+FMT = 'fmt'
+Y = 'year'
+M = 'month'
+D = 'day'
+
+FMT_DATE_PART = {
+    '%Y': Y,
+    '%y': Y,
+    '%m': M,
+    '%B': M,
+    '%b': M,
+    '%d': D,
+    '%j': D
+}
+
+ISO_DATE_FMT = '%Y-%m-%d'
+
+
+def multi_col_date(api_info: dict, df: pd.DataFrame) -> pd.DataFrame:
+    """
+    Sets DataFrame index for Time Series DataSets where the index is spread
+    over multiple columns.
+    """
+    pk_toks = api_info.get(PK_TOKENS)
+    dt = pd.to_datetime(
+        _dt_str(df, pk_toks),
+        format=ISO_DATE_FMT
+    )
+    df = df.set_index(dt)
+    return _drop_date_cols(pk_toks, df)
+
+
+def _drop_date_cols(pk_toks: dict, df: pd.DataFrame) -> pd.DataFrame:
+    """
+    Drops columns that were used to build the primary key.
+    """
+    return df.drop([token[COL] for token in pk_toks], axis=PANDAS_COL_AXIS)
+
+
+def _dt_str(df: pd.DataFrame, pk_toks: dict) -> str:
+    """
+    Extract a string column that will serve as the DataFrame's index.
+
+    The tokens tell us where to find the date parts in the DataFrame.
+    We return the column in the ISO standard format for datetimes.
+    """
+    date_parts = {}
+    for pk_tok in pk_toks:
+        for dp in date_parts(pk_tok):
+            date_parts[dp] = extract_date_part(
+                df, pk_tok[COL], pk_tok[FMT], dp
+            )
+    set_defaults(date_parts)
+    return date_parts[Y] + '-' + date_parts[M] + '-' + date_parts[D]
+
+
+def date_parts(pk_tok) -> list:
+    """
+    Return list of date parts in this pk token.
+    """
+    return [FMT_DATE_PART[fmt] for fmt in FMT_DATE_PART if fmt in pk_tok[FMT]]
+
+
+def extract_date_part(df: pd.DataFrame, col_nm: str, fmt: str, date_part: str):
+    """
+    Extract date part from DataFrame.
+    """
+    return df[col_nm].apply(
+        lambda x: STRIP_FUNCS[date_part](x, fmt)
+    )
+
+
+STRIP_FUNCS = {
+    Y: tfmt.stripyear,
+    M: tfmt.stripmonth,
+    D: tfmt.stripday
+}
+
+
+def set_defaults(date_parts: dict):
+    """
+    If a date part wasn't specified, use current datetime to set default.
+
+    # todo: consider if using "now" for months, days, etc is appropriate
+    """
+    if Y not in date_parts:
+        date_parts[Y] = str(datetime.today().year)
+
+
+"""
+Readers for various formats:
+"""
+
+
+def read_csv(path, header=CSV_HDR_DEFAULT, index_col=None):
+    """
+    Read CSV return a DataFrame.
+    """
+    dframe = pd.read_csv(path, header=header, index_col=index_col)
+    dframe.index = pd.to_datetime(dframe.index)
+    return dframe
+
+
+def read_json(json_str, adj_index=True, dtype=dtyp.TIME_SERIES,
+              orient=DEF_DF_JSON_ORIENT):
+    """
+    Read JSON return a DataFrame.
+    """
+    dframe = pd.read_json(json_str, orient=orient)
+    if adj_index:
+        dframe.index = dframe.index.astype('string')
+        if dtype == dtyp.TIME_SERIES:
+            dframe.index = pd.to_datetime(dframe.index)
+    return dframe
+
+
+def read_html(text, table_num=0):
+    """
+    Pandas return a list of DataFrames, one for each
+    table.
+    """
+    return pd.read_html(text)[table_num]
+
+
+TEST_COL_NM = 'a'
+
+TEST_DATE_INDEX = DateIndex(start='2020-01-01', periods=2,
+                            freq=styp.MONTHLY, name=dtyp.DATE)
+
+TEST_DF = pd.DataFrame(columns=[TEST_COL_NM],
+                       data=[1, 2],
+                       index=TEST_DATE_INDEX.get_index())

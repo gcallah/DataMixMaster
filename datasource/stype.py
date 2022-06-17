@@ -39,7 +39,7 @@ STYPE_MAP = {
     ANNUALLY: 'Annually',
 }
 
-VALID_STYPES = list(STYPE_MAP.keys())
+VALID_STYPES = list(ALT_VAL_TO_VAL.keys())
 
 
 def get_stype_map() -> dict:
@@ -63,6 +63,15 @@ def is_valid_stype(candidate: str) -> bool:
     return candidate in VALID_STYPES
 
 
+def adj_freq(sval):
+    # If the inferred frequency is '1X' where X is the frequency unit,
+    # pandas omits the '1' and returns just 'X'. We add the '1' back
+    # in this case.
+    if not sval[FREQ_LOC].isdigit():
+        sval = '1' + sval
+    return sval
+
+
 class SType():
     """
     STypes act like strings, but are wrapped in a class to ensure
@@ -74,6 +83,7 @@ class SType():
     def __init__(self, sval):
         if isinstance(sval, SType):  # for backwards compatibility
             sval = sval.val
+        sval = adj_freq(sval)
         sval = ALT_VAL_TO_VAL.get(sval, sval)  # a bad val comes back to you!
         if not is_valid_stype(sval):
             raise ValueError(f'SType out of range: {sval}.')

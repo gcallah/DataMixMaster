@@ -9,6 +9,7 @@ import sys
 from typing import List
 
 import common.log as lg
+import datasource.col as col
 import report.data_set as ds
 import aql
 import aql.new_ds_from_old as newds
@@ -22,6 +23,7 @@ DEF_ORIGIN = 'start_day'
 TAB_STOP = 4
 DEF_COL_SPECS_NM = "def_column_specs"
 DEF_COL_TYPE_TI_NM = "def_column_type_TI"
+DEF_TYPE = col.FLOAT64
 
 
 class AQLObject:
@@ -294,7 +296,7 @@ def _resample_all(dset: ds.DataSet,
     """
     return ds.join_cols([
         _resample_one(dset, col_nm, freq, origin)
-        for col_nm in dset.data
+        for col_nm in dset.get_col_names()
     ])
 
 
@@ -307,7 +309,7 @@ def _type_one(dset: ds.DataSet, col_nm: str) -> ds.DataSet:
 def _type_all(dset: ds.DataSet) -> ds.DataSet:
     return ds.join_cols([
         _type_one(dset, col_nm)
-        for col_nm in dset.data
+        for col_nm in dset.get_col_names()
     ])
 
 
@@ -339,13 +341,6 @@ class DefaultColSpecs(AQLObject):
         )
 
 
-def _dset_col_has_all_NaNs(dset):
-    for col in dset.cols:
-        if dset.data[col.name].isnull().all():
-            return True
-    return False
-
-
 class DefTypeColTI(AQLObject):
     """
     Applies a default type-casting option.
@@ -353,10 +348,13 @@ class DefTypeColTI(AQLObject):
     def exec(self, **kwargs):
         """
         Type-casts a DataSet column.
+        At this point, the DataSet is a single column entity.
+        Thus we can just check col 0!
         """
-        dset = newds.retype_cols(kwargs[DS], ds.DEF_TYPE)
-        if not _dset_col_has_all_NaNs(dset):
+        dset = newds.retype_cols(kwargs[DS], DEF_TYPE)
+        if not dset.is_col_all_null(0):
             return dset
+        # typecast failed; return original DataSet:
         return kwargs[DS]
 
 
@@ -462,7 +460,7 @@ class RenameColTI(AQLField):
         Rename a DataSet's column.
         """
         dset = kwargs[DS]
-        return newds.rename_col(dset, dset.cols[0].name, self.value)
+        return newds.rename_col(dset, dset.get_col_name(0), self.value)
 
 
 class AQLJoin(OrderedAQLDict):

@@ -32,8 +32,8 @@ from datasource.data_source import URL
 import datasource.data_source_repo as dsrc_repo
 import datasource.time_fmts as tfmt
 from datasource.parse_resp import extract_df, ORIENTATION, DEF_ORIENTATION
+import datasource.data_frame as dfr
 
-import report.data_frame as dfr
 import report.sort_order as sord
 
 
@@ -69,23 +69,9 @@ COL_DOMAIN = 'col_domain'
 DROP = 'drop'
 
 ORDER = 'order'
-DEF_DF_JSON_ORIENT = 'index'
-PANDAS_TABLE_ORIENT_DATA = 'data'
 DEF_DS_NAME = 'Data Set'
 DEF_DS_DESCR = 'Default Data Set'
 IDX_COL_POSITION = 0
-
-# pandas
-YEAR_BEGIN_OFFSET = pd.tseries.offsets.YearBegin(1)
-DEF_TYPE = col.FLOAT64
-FLOAT64 = col.FLOAT64
-INT64 = col.INT64
-PANDAS_INT64 = col.PANDAS_INT64
-VALID_LABELS = ['right', 'left']
-VALID_CLOSED = ['right', 'left']
-LINEAR = 'linear'
-REINDEX_METHOD = 'bfill'
-REINDEX_LIMIT = 1
 
 # Sampling functions:
 MEAN = 'mean'
@@ -95,114 +81,6 @@ SUM = 'sum'
 DEF_ORIGIN = 'start_day'
 
 ADD_COLS = 'add_cols'
-
-
-class DataSeries(object):
-    """
-    Our wrapper around a pandas (for now) Series.
-    This is partially implemented and not much used yet.
-    """
-    def __init__(self, series: pd.Series):
-        self.series = series
-        self._FLOOR_METHODS = {
-            (dtyp.TIME_SERIES, 'M'): self._floor_month,
-            (dtyp.TIME_SERIES, 'Y'): self._floor_year
-        }
-
-    def __contains__(self, val):
-        """
-        Checks that a value is in the DataSeries' index.
-
-        *** IN DEVELOPMENT ***
-        """
-        return False
-
-    def restrict(self, beg=None, end=None):
-        """
-        Restricts the domain of a DataSeries to be limited by the given bounds.
-        """
-        if beg:
-            self.series = self.series[beg <= self.series.index]
-        if end:
-            self.series = self.series[self.series.index <= end]
-
-    def interpolate(self, stype_str, dtype, old_stype, method=LINEAR):
-        """
-        Transforms a series to the given frequency by applying the given
-        interpolation method. For transforming from l2s.
-        """
-        diff = 0
-        if len(self.series) >= 2:
-            diff = self.series.iloc[1] - self.series.iloc[0]
-        self._reindex(stype_str, dtype, old_stype)
-        self.floor(dtype, styp.SType(stype_str))
-        self.series.iloc[0] = diff
-        self.series.interpolate(method, inplace=True)
-
-    def _reindex(self, stype_str: str, dtype: str, old_stype: styp.SType):
-        """
-        Reindexes a *series* to the new freq.
-        """
-        end = self.series.index[-1].to_pydatetime()
-        start = tfmt.beg_period(old_stype.get_unit(), old_stype.get_freq(),
-                                self.series.index[0].to_pydatetime())
-        new_index = pd.date_range(start, end, freq=stype_str)
-        new_index.name = pk.get_common_pk_nm(dtype, old_stype)
-        self.series = self.series.reindex(
-            new_index,
-            method=REINDEX_METHOD,
-            limit=REINDEX_LIMIT
-        )
-
-    def is_unique(self):
-        return self.series.is_unique
-
-    def floor(self, dtype, stype: styp.SType):
-        """
-        This changes a DataSeries's start date to the beginning
-        of the new period. This might cause problems!
-
-        For instance, the day does not matter for a Monthly dataset.
-        But Pandas requires the year, month, and day to be specified.
-        So for ease of joining two DataSets after transformation,
-        we pick the first date we can without changing the important
-        date parts. For example, if '2020-01-21' is in the index,
-        it will be normalized to `2020-01-01'.
-
-        # TODO: add tests
-        """
-        unit = stype.get_unit()
-        if (dtype, unit) in self._FLOOR_METHODS:
-            func = self._FLOOR_METHODS[(dtype, unit)]
-            func()
-
-    def _floor_month(self):
-        """
-        Adjust index dates back to the first of the month.
-        """
-        self.series.index = (self.series.index
-                             - pd.to_timedelta(self.series.index.day - 1,
-                                               unit='d'))
-
-    def _floor_year(self):
-        """
-        Adjust index dates back to the first of the year.
-        """
-        self.series.index = self.series.index - YEAR_BEGIN_OFFSET
-
-
-def fix_col_types(cols, df):
-    """
-    Coerces pandas col types into our preferred types.
-    Modifies DataFrame in place, so no need for a return.
-    """
-    for colmn in cols:
-        coltype = colmn.get_type()
-        if coltype and coltype != col.UNKNOWN:
-            col_name = colmn.get_name()
-            if coltype == PANDAS_INT64:
-                df[col_name] = df[col_name].astype(FLOAT64)
-            df[col_name] = df[col_name].astype(coltype)
 
 
 class DataSet(object):
@@ -255,15 +133,12 @@ class DataSet(object):
         dtype = ds_json[DTYPE]
         stype = styp.SType(ds_json[STYPE])
         df_json_str = json.dumps(ds_json[DATA])
-        df = pd.read_json(df_json_str, orient=DEF_DF_JSON_ORIENT)
-        df.index = df.index.astype('string')
-        if dtype == dtyp.TIME_SERIES:
-            df.index = pd.to_datetime(df.index)
+        df = dfr.read_json(df_json_str)
         # TODO: If the index doesn't get a name from the json
         # find and use the common primary key name for it
         # Query: how will getting this help us?
         cols = [Col.from_json(col_json) for col_json in ds_json[COLS]]
-        fix_col_types(cols, df)
+        dfr.fix_col_types(cols, df)
         return cls(ds_json[NAME], ds_json[DESCR], dtype=dtype,
                    stype=stype, cols=cols, df=df,
                    orientation=ds_json.get(ORIENTATION),
@@ -377,6 +252,9 @@ class DataSet(object):
         """
         return self.cols.get_col_by_nm(nm)
 
+    def get_col_names(self):
+        return self.cols.get_col_names()
+
     def get_stype(self):
         return self.stype
 
@@ -417,7 +295,8 @@ class DataSet(object):
             ORDER: self.order
         }
 
-    def _data_to_json(self, sort=False, orient=DEF_DF_JSON_ORIENT, cols=None):
+    def _data_to_json(self, sort=False,
+                      orient=dfr.DEF_DF_JSON_ORIENT, cols=None):
         if self.data is None:
             return None
         if not sort:
@@ -677,7 +556,7 @@ class DataSet(object):
             self._cast_cols_to_numeric()
             # There is a Pandas bug with converting strings to Int64.
             # Thus we first have to make the col FLOAT64...
-            self.data = self.data.astype(FLOAT64)
+            self.data = self.data.astype(dfr.FLOAT64)
         # and NOW we make it the type we really want:
         self.data = self.data.astype(new_type)
         # TODO: seek less kludgy work-around;
@@ -709,7 +588,7 @@ class DataSet(object):
         """
         Breakout data to fit a shorter time frame.
         """
-        self.data = pd.concat([
+        self.data = dfr.concat([
             self._l2s_col(
                 col_nm,
                 self.dtype,
@@ -776,13 +655,13 @@ class DataSet(object):
         Combine data to fit a longer time frame.
         """
         if label is not None:
-            assert label in VALID_LABELS
+            assert label in dfr.VALID_LABELS
         if closed is not None:
-            assert closed in VALID_CLOSED
+            assert closed in dfr.VALID_CLOSED
 
         self.stype = styp.SType(styp_str)
         origin = self._prepare_origin(origin)
-        self.data = pd.concat([
+        self.data = dfr.concat([
             _s2l_col(
                 self.get_col_by_nm(col_nm),
                 self.data[col_nm],
@@ -810,6 +689,13 @@ class DataSet(object):
     def get_time_freq(self):
         return self.stype.get_freq()
 
+    def get_col_name(self, col_idx):
+        return self.cols[col_idx].get_name()
+
+    def is_col_all_null(self, col_idx):
+        col_nm = self.get_col_name(col_idx)
+        return self.data[col_nm].isnull().all()
+
     def _floor_month(self):
         """
         Adjust index dates back to the first of the month.
@@ -822,7 +708,7 @@ class DataSet(object):
         """
         Adjust index dates back to the first of the year.
         """
-        self.data.index = self.data.index - YEAR_BEGIN_OFFSET
+        self.data.index = self.data.index - dfr.YEAR_BEGIN_OFFSET
 
     def _floor_quarter(self):
         """
@@ -939,28 +825,12 @@ def _linear(series: pd.Series,
             old_stype: str,
             origin: str) -> pd.Series:
     # todo: use origin parameter
-    dsers = DataSeries(series=series)
+    dsers = dfr.DataSeries(series=series)
     dsers.interpolate(stype_str=stype_str, dtype=dtype, old_stype=old_stype)
     return dsers.series
 
 
-def _bck_fill(series: pd.Series,
-              dtype: str,
-              freq: str,
-              stype: str) -> pd.Series:
-    """
-    *** IN DEVELOPENT: NOT READY FOR PRODUCTION ***
-    """
-    # convert date index to period index in pandas:
-    series = series.to_period(freq=stype)
-    # because we need a period index to do this:
-    series = series.resample(freq).bfill()
-    # convert period index back to date index in pandas:
-    series.index = series.index.to_timestamp()
-    return series
-
-
-def _l2s_div_beg(dsers: DataSeries, styp_str: str,
+def _l2s_div_beg(dsers: dfr.DataSeries, styp_str: str,
                  old_stype: styp.SType) -> pd.Series:
     new_stype = styp.SType(styp_str)
     pcf = tfmt.period_conv_factor(
@@ -973,7 +843,7 @@ def _l2s_div_beg(dsers: DataSeries, styp_str: str,
     return dsers.series[dsers.series.index < str(beg)] * pcf
 
 
-def _l2s_div_current(dsers: DataSeries, freq: str, stype) -> pd.Series:
+def _l2s_div_current(dsers: dfr.DataSeries, freq: str, stype) -> pd.Series:
     """
     ** DEVELOPMENT IN PROGRESS **
 
@@ -1033,11 +903,10 @@ def _l2s_div(series: pd.Series,
         stype,
         origin
     )
-    dsers = DataSeries(series)
-    return pd.concat(
+    dsers = dfr.DataSeries(series)
+    return dfr.concat(
         [_l2s_div_beg(dsers, freq, stype),
-         _l2s_div_current(dsers, freq, stype)],
-        axis=dfr.PANDAS_IDX_AXIS
+         _l2s_div_current(dsers, freq, stype)]
     )
 
 
@@ -1079,8 +948,8 @@ def _s2l_col(colmn: Col,  # noqa CFQ002
     if not func:
         func = DOMAIN_TO_S2L_METHOD[colmn.get_domain()]
     try:
-        series = series.astype(FLOAT64)
-        colmn.set_type(FLOAT64)
+        series = series.astype(dfr.FLOAT64)
+        colmn.set_type(dfr.FLOAT64)
     except ValueError:
         series = series.resample(freq,
                                  origin=DEF_ORIGIN).agg(FIRST)
@@ -1158,7 +1027,7 @@ def _gen_new_col_nms_deprecated(
 
 
 def entry_is_null(entry):
-    return pd.isnull(entry)
+    return dfr.is_null(entry)
 
 
 # to make it east for other modules to create a DataSet for
@@ -1178,17 +1047,17 @@ TEST_RESP_JSON = {
     ]
 }
 
+TEST_DATE_INDEX = dfr.DateIndex(start='2020-01-01',
+                                periods=3,
+                                freq=styp.ALT_MONTHLY,
+                                name=dtyp.DATE)
+
 TEST_SERIES = pd.Series(
     name=TEST_COL_NM,
     data=[1, 2, 3],
-    index=pd.date_range(
-        '2020-01-01',
-        periods=3,
-        freq='1MS',
-        name=dtyp.DATE
-    )
+    index=TEST_DATE_INDEX.get_index()
 )
-TEST_DSERS = DataSeries(TEST_SERIES)
+TEST_DSERS = dfr.DataSeries(TEST_SERIES)
 
 # todo: these datasets have an end-of-month frequency
 #   we typically work with beginning-of-month frequencies.
@@ -1200,12 +1069,12 @@ TEST_DS1 = DataSet(name=TEST_DS1_NM,
                    dtype=dtyp.TIME_SERIES,
                    stype=styp.MONTHLY,
                    cols=[Col(name=TEST_COL_NM,
-                             type_=FLOAT64,
+                             type_=dfr.FLOAT64,
                              footnotes=dict())],
                    df=dfr.TEST_DF)
 
 
-def get_test_dsers(dsers: DataSeries):
+def get_test_dsers(dsers: dfr.DataSeries):
     """
     Does a deepcopy so one test doesn't f*(& up another one.
     """
@@ -1238,15 +1107,11 @@ def make_test_dates(
         The start time - format should be YYYY-MM-DD.
     num : int
         The number of dates to include.
-    stype: styp.SType
+    stype: str
         The frequency of the result dates.
     """
-    date_fmt = tfmt.get_date_fmt(styp.SType(stype))
-    return pd.date_range(
-        start=start,
-        periods=num,
-        freq=stype,
-    ).strftime(date_fmt).to_list()
+    dindex = dfr.DateIndex(start=start, periods=num, freq=stype)
+    return dindex.get_str_dates()
 
 
 def make_test_dset(
@@ -1313,13 +1178,12 @@ def from_csv_file(file_path: typing.Union[str, pathlib.Path]) -> DataSet:
     """
     Creates a DataSet from a CSV file.
     """
-    df = pd.read_csv(file_path, index_col=dtyp.DATE)
-    df.index = pd.to_datetime(df.index)
+    df = dfr.read_csv(file_path, index_col=dtyp.DATE)
     return DataSet(
         name=str(file_path),
         descr=str(file_path),
         dtype=dtyp.TIME_SERIES,
-        stype=_infer_stype(df),
+        stype=dfr.infer_stype(df),
         df=df,
         cols=[
             Col(name=col_nm,
@@ -1328,23 +1192,13 @@ def from_csv_file(file_path: typing.Union[str, pathlib.Path]) -> DataSet:
     )
 
 
-def _infer_stype(df) -> styp.SType:
-    stype_str = pd.infer_freq(df.index)
-    # If the inferred frequency is '1X' where X is the frequency unit,
-    # pandas omits the '1' and returns just 'X'. We add the '1' back
-    # in this case.
-    if not stype_str[0].isdigit():
-        stype_str = '1' + stype_str
-    return styp.SType(stype_str)
-
-
 def join_rows(dss: List[DataSet], tags: List[str]) -> List[DataSet]:
     """
     Vertically joins any DataSet with a tag in the tags list. Other DataSets
     are returned unaffected.
     """
     rj_dss, dss = _split(dss, tags)
-    rj_ds = _concat(rj_dss)
+    rj_ds = concat(rj_dss)
     dss.append(rj_ds)
     return dss
 
@@ -1359,7 +1213,7 @@ def _split(dss: List[DataSet],
             [ds for ds in dss if ds.tag not in tags])
 
 
-def _concat(dss: List[DataSet]) -> DataSet:
+def concat(dss: List[DataSet]) -> DataSet:
     """
     Vertically joins a list of DataSets.
     """
@@ -1367,7 +1221,7 @@ def _concat(dss: List[DataSet]) -> DataSet:
         name=" + ".join(ds.name for ds in dss),
         descr=" + ".join(ds.descr for ds in dss),
         cols=dss[0].cols,  # todo: reduce columns here
-        df=pd.concat([ds.data for ds in dss], ignore_index=True)
+        df=dfr.concat([ds.data for ds in dss], ignore_index=True)
     )
 
 

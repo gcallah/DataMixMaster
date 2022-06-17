@@ -1,7 +1,8 @@
 #!/bin/bash
 
-# This script runs the flask project
+# This script runs the API server.
 
+export LOCAL_MONGO=
 export FLASK_ENV=development
 export PROJ_DIR=$PWD
 export USER_DB_FILE="user_auth/user_staging.db"

@@ -25,6 +25,9 @@ class Category():
     def to_json(self):
         return tjs.to_json(self)
 
+    def get_dict(self):
+        return self.flds
+
     def __getitem__(self, key):
         # to help return list of dict cats:
         return self.flds[key]

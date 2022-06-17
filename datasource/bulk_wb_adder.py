@@ -13,45 +13,65 @@ source = dadd.WBANK
 
 countries = {
     'AFG': 'Afghanistan',
+    'ARG': 'Argentina',
     'AUS': 'Australia',
+    'BGD': 'Bangladesh',
+    'BOL': 'Bolivia',
     'BRA': 'Brazil',
     'BGR': 'Bulgaria',
     'KHM': 'Cambodia',
     'CAN': 'Canada',
+    'CHL': 'Chile',
     'CHN': 'China',
     'COL': 'Columbia',
+    'COG': 'Rep. of the Congo',
+    'CRI': 'Costa Rica',
     'CUB': 'Cuba',
+    'CZE': 'Czechia',
+    'EGY': 'Egypt',
     'FIN': 'Finland',
     'FRA': 'France',
-    'GER': 'Germany',
+    'DEU': 'Germany',
+    'GHA': 'Ghana',
+    'GRC': 'Greece',
     'HTI': 'Haiti',
+    'HUN': 'Hungary',
     'IND': 'India',
     'IDN': 'Indonesia',
+    'IRL': 'Ireland',
     'ITA': 'Italy',
+    'CIV': 'Ivory Coast',
     'JAM': 'Jamaica',
     'JPN': 'Japan',
+    'KEN': 'Kenya',
+    'KOR': 'S. Korea',
+    'LAO': 'Laos',
+    'LBY': 'Libya',
     'MEX': 'Mexico',
+    'MNG': 'Mongolia',
     'NLD': 'Netherlands',
+    'NZL': 'New Zealand',
+    'NGA': 'Nigeria',
     'NOR': 'Norway',
     'PHL': 'Philippines',
     'NOR': 'Norway',
     'RUS': 'Russia',
     'RWA': 'Rwanda',
+    'SAU': 'Saudi Arabia',
     'SGP': 'Singapore',
     'SOM': 'Somalia',
+    'ESP': 'Spain',
+    'SDN': 'Sudan',
     'SWE': 'Sweden',
+    'CHE': 'Switzerland',
+    'THA': 'Thailand',
     'TUR': 'Turkey',
+    'UGA': 'Uganda',
     'UKR': 'Ukraine',
     'GBR': 'UK',
     'USA': 'US',
     'VNM': 'Vietnam',
     'ZMB': 'Zambia',
-    'EGY': 'Egypt',
-    'GHA': 'Ghana',
-    'CIV': 'Ivory Coast',
-    'KEN': 'Kenya',
-    'NGA': 'Nigeria',
-    'UGA': 'Uganda',
 }
 
 """
@@ -110,17 +130,18 @@ developing = {
 ds_info = {
     AUTH_KEY: os.environ['DS_ADDER_KEY'],
     'creator': source,
-    'indicator': 'SP.DYN.LE00.IN',
-    'name': 'Life Expectancy at Birth, Total (Years)',
-    'descr': "Life expectancy at birth indicates the "
-             + "number of years a newborn infant would "
-             + "live if prevailing patterns of mortality "
-             + "at the time of its birth were to stay "
-             + "the same throughout its life.",
-    'cite': 'World Bank ESG Dataset',
-    'cat_code': 'HEALT',
+    'indicator': 'IS.AIR.GOOD.MT.K1',
+    'name': 'Air Transport, Freight (Million Ton-Km)',
+    'descr': 'Air freight is the volume of freight, '
+             + 'express, and diplomatic '
+             + 'bags carried on each flight stage '
+             + '(operation of an aircraft from takeoff to '
+             + 'its next landing), measured in metric '
+             + 'tons times kilometers traveled.',
+    'cite': 'World Bank ESG Data',
+    'cat_code': 'DEVEL',
     'stype': '1Y',
-    'domain': 'default',
+    'domain': 'total',
 }
 
 

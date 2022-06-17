@@ -20,13 +20,13 @@ def cat():
     cats.del_cat(TEST_CAT_CODE)
 
 
-def test_fetch_cats(cat):
+def test_fetch_cats():
     categories = cats.fetch_cats()
     assert(isinstance(categories, list))
     assert(len(categories) > 0)
 
 
-def test_fetch_cats_as_dict(cat):
+def test_fetch_cats_as_dict():
     categories = cats.fetch_cats_as_dict()
     assert(isinstance(categories, dict))
     assert(len(categories) > 0)

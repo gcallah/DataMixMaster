@@ -3,6 +3,8 @@ This is our class that describes World Bank's data sources.
 """
 import common.form_filler as ff
 import datasource.parse_resp as prsp
+import datasource.country as cnt
+import datasource.country_repo as crepo
 import datasource.domain as dom
 import datasource.data_source as dsrc
 import datasource.json_source as jsrc
@@ -92,16 +94,17 @@ WBANK_FORM = (dsrc.DSRC_COMMON_FLDS
                     },
                     {
                         ff.FLD_NM: COUNTRY,
-                        ff.QSTN: 'What is the country code?'
+                        ff.QSTN: 'What is the country?',
+                        ff.CHOICES: crepo.fetch_countries(),
                     },
                     {
                         ff.FLD_NM: dsrc.CITE,
                         ff.QSTN: 'How should we cite this API?',
-                        ff.DEFAULT: 'World Bank ESG Dataset'
+                        ff.DEFAULT: 'World Bank ESG Dataset',
                     },
                 ])
 
-TEST_COUNTRY = 'TEST'
+TEST_COUNTRY = cnt.A_GOOD_COUNTRY
 TEST_INDICATOR = 'T.E.S.T'
 good_wsrc_json = dsrc.GOOD_DSRC_JSON.copy()
 good_wsrc_json[COUNTRY] = TEST_COUNTRY

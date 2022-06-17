@@ -3,6 +3,7 @@ This is our class that describes FRED data sources.
 (FRED is the St. Louis Fed's data site.)
 """
 import common.form_filler as ff
+import datasource.country_repo as crepo
 import datasource.data_source as dsrc
 import datasource.json_source as jsrc
 from datasource.data_source import NAME, APISUBSET, CREATOR, SourceColSet
@@ -94,7 +95,8 @@ FRED_FORM = (dsrc.DSRC_COMMON_FLDS
                  },
                  {
                      ff.FLD_NM: dsrc.COUNTRY,
-                     ff.QSTN: 'Do you want to add a country code?',
+                     ff.QSTN: 'Do you want to add a country (optional)?',
+                     ff.CHOICES: crepo.fetch_countries(),
                      ff.DEFAULT: ''
                  },
              ])

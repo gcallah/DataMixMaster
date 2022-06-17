@@ -30,6 +30,7 @@ import datasource.primary_key as pk
 import datasource.ds_adder as adder
 import datasource.data_repo as repo
 import datasource.data_source_repo as dsrc_repo
+import datasource.country_repo as cnt_repo
 
 import data.apis as apis
 import data.utils.api_summary as apisum
@@ -86,6 +87,7 @@ RESET_PW = '/reset_pw'
 VALID_KEY = '/valid_key'
 APISEARCH = '/search'
 CATS = '/Categories'
+COUNTRIES = '/Countries'
 STYPES = '/STypes'
 KEY_TYPES = '/KeyTypes'
 DOMAINS = '/Domains'
@@ -141,11 +143,13 @@ VALID_KEY_W_NS = f'/{ACCOUNT}{VALID_KEY}'
 CREATE_RPT_W_NS = f'/{REPORT}/{CREATE}'
 RPT_FORM_W_NS = f'/{REPORT}/{FORM}'
 CATS_W_NS = f'/{API_TYPES}{CATS}'
+COUNTRIES_W_NS = f'/{API_TYPES}{COUNTRIES}'
 KEY_TYPES_W_NS = f'/{API_TYPES}{KEY_TYPES}'
 STYPES_W_NS = f'/{API_TYPES}{STYPES}'
 MISSING_DATA_W_NS = f'/{API_TYPES}{MISSING_DATA}'
 CREATE_API_W_NS = f'/{ADD_API}{CREATE_API}'
 API_FORM_W_NS = f'/{ADD_API}{API_FORM}'
+API_FORM_LIST_W_NS = f'/{ADD_API}{API_FORM}/{LIST}'
 
 # For the frontend:
 ENDPOINTS_MAP = {
@@ -153,9 +157,12 @@ ENDPOINTS_MAP = {
     'Navbar': '/menubar',
     'QueryForm': '/query/form',
     'APIs': f'/{APIS}',
-    'AddAPI/forms': API_FORM_W_NS,
+    'AddAPI-form': API_FORM_W_NS,
+    'AddAPI-form-list': API_FORM_LIST_W_NS,
+    'CreateAPI': CREATE_API_W_NS,
     'Search': APISEARCH,
     'Categories': CATS_W_NS,
+    'Countries': COUNTRIES_W_NS,
     'Login': LOGIN_W_NS,
     'Signup': SIGNUP_W_NS,
     'AuthKey': VALID_KEY_W_NS,
@@ -463,7 +470,8 @@ class Dashboard(Resource):
 @api_types.route(f'{CATS}/{MAP}')
 class CatMap(Resource):
     """
-    This endpoint lists all data source categories.
+    This endpoint lists all data source categories, mapped
+    by cat_code.
     """
     def get(self):
         """
@@ -494,6 +502,19 @@ class CatRefresh(Resource):
         Returns our data source categories as a list.
         """
         return repo.refresh_cats()
+
+
+@api_types.route(f'{COUNTRIES}/{MAP}')
+class CountryMap(Resource):
+    """
+    This endpoint lists all data source countries, mapping
+    ISO 3 country codes to country name.
+    """
+    def get(self):
+        """
+        Returns our data source countries as a dictionary.
+        """
+        return {"Countries": cnt_repo.fetch_countries()}
 
 
 @api_types.route(f'{STYPES}/{LIST}')

@@ -17,7 +17,7 @@ import datasource.stype as styp
 import datasource.col as col
 import datasource.primary_key as pk
 import datasource.time_fmts as tfmt
-import report.data_frame as dfr
+import datasource.data_frame as dfr
 import report.data_set as ds
 
 from datasource.col import Col, DATA_DESCR, DEF_DATA_DESCR
@@ -40,6 +40,12 @@ ABS_ERROR_TOL = .001
 CUMULATIVE_DOM = dom.Domain(dom.CUMULATIVE)
 TOTAL_DOM = dom.Domain(dom.TOTAL)
 PCNT_CHANGE_DOM = dom.Domain(dom.PCNT_CHANGE)
+
+
+def test_get_col_names():
+    dset = ds.get_test_dset(ds.TEST_DS1)
+    for col_nm in dset.get_col_names():
+        assert col_nm in dset
 
 
 def test_get_dset_name():
@@ -199,15 +205,15 @@ def test_len_w_data():
     """
     common_pk_nm = pk.get_common_pk_nm(dtyp.TIME_SERIES, styp.DAILY)
 
-    index = pd.date_range(start='1/1/2020',
-                          periods=3,
-                          freq=styp.DAILY,
-                          name=common_pk_nm)
+    dindex = dfr.DateIndex(start='1/1/2020',
+                           periods=3,
+                           freq=styp.DAILY,
+                           name=common_pk_nm)
     data = [1, 2, 3]
     col_nms = ['val_1']
 
     df = pd.DataFrame(data=data,
-                      index=index,
+                      index=dindex.get_index(),
                       columns=col_nms)
 
     ds = DataSet(name='test',

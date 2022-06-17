@@ -11,6 +11,8 @@ A_KNOWN_CAT_CODE = db_cat.A_KNOWN_CAT_CODE
 DICT = 'dict'
 LIST = 'list'
 
+LOAD_MSG = 'Loading all'
+
 
 class Repo(ABC):
     def __init__(self):
@@ -53,10 +55,16 @@ class Repo(ABC):
         self.load_all()
 
     def fetch_dict(self):
-        return self.docs
+        ret = {}
+        for (doc_id, doc) in self.docs.items():
+            ret[doc_id] = doc.get_descr()
+        return ret
 
     def fetch_list(self):
-        pass
+        docs = []
+        for doc in self.docs.values():
+            docs.append(doc.get_dict())
+        return docs
 
 
 class Categories(Repo):
@@ -67,19 +75,19 @@ class Categories(Repo):
         super().__init__()
         self.load_all()
 
-    def _new_cat(self, doc_id, doc):
-        return cat.Category(doc_id, doc)
+    def _new_cat(self, cat_code, cat_name):
+        return cat.Category(cat_code, cat_name)
 
     def load_all(self):
-        print('In cats load all')
+        print(f'{LOAD_MSG} categories')
         cats = db_cat.fetch_cats_as_dict()
-        for cat_id in cats:
-            self.insert(self._new_cat(cat_id, cats[cat_id]))
+        for cat_code in cats:
+            self.insert(self._new_cat(cat_code, cats[cat_code]))
 
-    def load_one(self, doc_id):
-        load_cat = db_cat.fetch_cat(doc_id)
+    def load_one(self, cat_code):
+        load_cat = db_cat.fetch_cat(cat_code)
         if load_cat:
-            return self.insert(self._new_cat(doc_id, load_cat))
+            return self.insert(self._new_cat(cat_code, load_cat))
         else:
             return None
 
@@ -89,18 +97,6 @@ class Categories(Repo):
                             + f'{type(categ)=}')
         else:
             super().insert(categ.get_id(), categ)
-
-    def fetch_dict(self):
-        cats = {}
-        for (cat_id, categ) in self.docs.items():
-            cats[cat_id] = categ.get_descr()
-        return cats
-
-    def fetch_list(self):
-        cats = []
-        for categ in self.docs.values():
-            cats.append(db_cat.cat_as_dict(categ))
-        return cats
 
 
 cats = Categories()
@@ -117,12 +113,8 @@ def fetch_cats(fmt=DICT):
         return cats.fetch_list()
 
 
-def load_cat(cat_code):
-    return cats.load_one(cat_code)
-
-
 def refresh_all():
-    return cats.refresh()
+    cats.refresh()
 
 
 def main():
