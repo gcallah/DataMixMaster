@@ -357,9 +357,7 @@ def extract_date_part(df: pd.DataFrame, col_nm: str, fmt: str, date_part: str):
     """
     Extract date part from DataFrame.
     """
-    return df[col_nm].apply(
-        lambda x: STRIP_FUNCS[date_part](x, fmt)
-    )
+    return df[col_nm].apply(STRIP_FUNCS[date_part], args=(fmt))
 
 
 def get_day_diff(from_day):
