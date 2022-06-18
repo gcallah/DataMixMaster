@@ -35,6 +35,7 @@ DEF_DF_JSON_ORIENT = 'index'
 CSV_HDR_DEFAULT = 'infer'
 MAKE_NAN = 'coerce'
 OUTER_JOIN = 'outer'
+PD_DAY = 'd'
 
 # constants dealing with keys:
 KEY_TYPE = pk.KEY_TYPE
@@ -160,8 +161,7 @@ class DataSeries():
         Adjust index dates back to the first of the month.
         """
         self.series.index = (self.series.index
-                             - pd.to_timedelta(self.series.index.day - 1,
-                                               unit='d'))
+                             - get_day_diff(self.series.index.day - 1))
 
     def _floor_year(self):
         """
@@ -360,6 +360,10 @@ def extract_date_part(df: pd.DataFrame, col_nm: str, fmt: str, date_part: str):
     return df[col_nm].apply(
         lambda x: STRIP_FUNCS[date_part](x, fmt)
     )
+
+
+def get_day_diff(from_day):
+    return pd.to_timedelta(from_day, unit=PD_DAY)
 
 
 STRIP_FUNCS = {

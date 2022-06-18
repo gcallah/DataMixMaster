@@ -696,9 +696,8 @@ class DataSet(object):
         """
         Adjust index dates back to the first of the month.
         """
-        self.data.index = (self.data.index
-                           - pd.to_timedelta(self.data.index.day - 1,
-                                             unit='d'))
+        idx = self.data.index
+        self.data.index = (idx - dfr.get_day_diff(idx.day - 1))
 
     def _floor_year(self):
         """
