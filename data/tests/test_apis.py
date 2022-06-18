@@ -1,6 +1,7 @@
 """
 This file tests our API database code.
 """
+import random
 import pytest
 
 import data.apis as apis
@@ -10,6 +11,11 @@ import datasource.stype as styp
 
 GARBAGE_API_ID = 'an api id we would never use'
 GARBAGE_API_NM = 'You dont have to be a prostitute, Jemaine!'
+VERY_BIG_NUM = 10000000000
+
+
+def gen_api_id():
+    return str(random.randint(0, VERY_BIG_NUM) + VERY_BIG_NUM)
 
 
 @pytest.fixture(scope='function')
@@ -22,12 +28,13 @@ def api():
     apis.del_api(apis.TEST_API_ID)
 
 
-@pytest.mark.skip("Cat code checking not working yet.")
+# @pytest.mark.skip("Cat code checking not working yet.")
 def test_create_api_bad_cat():
     """
     Test creating an API with a bad cat code.
     """
-    assert (apis.create_api({apis.STYPE: styp.DAILY,
+    assert (apis.create_api({apis.API_ID: gen_api_id(),
+                             apis.STYPE: styp.DAILY,
                              apis.CAT_CODE: "Garbage Cat!!!!"})
             == apis.INVALID_CAT_CODE)
 
