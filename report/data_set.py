@@ -1237,7 +1237,7 @@ def join_cols(data_sets: List[DataSet]) -> DataSet:
     if len(data_sets) == 1:
         return data_sets[0]
     _validate_join(data_sets)
-    return functools.reduce(lambda l, r: _merge(l, r), data_sets)
+    return functools.reduce(merge_dsets, data_sets)
 
 
 def _validate_join(data_sets: List[DataSet]):
@@ -1258,10 +1258,10 @@ def _validate_join(data_sets: List[DataSet]):
         raise wz.NotImplemented("This join is not yet implemented.")
 
 
-def _merge(ds1: DataSet,
-           ds2: DataSet) -> DataSet:
+def merge_dsets(ds1: DataSet,
+                ds2: DataSet) -> DataSet:
     """
-    Merge two DataFrames
+    Merge two DataSets.
     """
     join_key = pk.get_common_pk_nm(ds1.dtype, ds2.stype)
     _disamb_col_names(ds1, ds2)
