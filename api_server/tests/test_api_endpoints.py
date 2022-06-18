@@ -145,7 +145,6 @@ def test_api_not_found():
     assert result.status_code == NOT_FOUND
 
 
-@pytest.mark.skip("This fails now that we have a cache: must rewrite.")
 def test_get_api_data(api):
     """
     Test that we can fetch the "raw" data from a data source.
@@ -180,7 +179,6 @@ def test_csv_fetch(api):
         assert isinstance(row, list)
 
 
-@pytest.mark.skip("Weird problems with HTML conversion.")
 def test_html_fetch(api):
     resp = TEST_CLIENT.get(f'{ep.CREATE_RPT_W_NS}?{API_IDS}={apis.TEST_API_ID}&fmt=html')
     assert resp.status_code == OK
@@ -189,8 +187,8 @@ def test_html_fetch(api):
     parser.parse(resp.get_data())
 
 
-@pytest.mark.skip("This test passes on its own, but fails with `make tests`: "
-                  + "must figure it out!")
+@pytest.mark.skip("We have to handle the fact the mongo object IDs "
+                  + "are not JSON serializable.")
 def test_get_apis_by_subset(api):
     """
     Test that we can fetch APIs that belong to a subset.
@@ -213,7 +211,7 @@ BIG_INT = 1000000000
 
 
 def gen_email():
-    return f'name{str(random.randint(0, BIG_INT))}@erorls.com'
+    return f'name{str(random.randint(0, BIG_INT))}@erols.com'
 
 
 # We just need the following until we port users to Mongo.
