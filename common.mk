@@ -43,7 +43,7 @@ lint: $(patsubst %.py,%.pylint,$(PYTHONFILES))
 
 pytests: FORCE
 	echo $(USER_DB_FILE)
-	pytest $(PYTESTFLAGS) --cov=$(PKG)
+	export TEST_DB=1; pytest $(PYTESTFLAGS) --cov=$(PKG)
 
 # test a python file:
 %.py: FORCE
