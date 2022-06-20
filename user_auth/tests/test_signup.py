@@ -31,13 +31,12 @@ def test_singup_already_exists(session):
     who already exists.
     """
     email = gen_email()
-    User(
+    signup(
         email=email,
-        first_name='s',
-        last_name='c',
-        password='pw',
-        salt='salt',
-    ).save()
+        pw='someotherpw',
+        fname='s',
+        lname='c',
+    )
     with pytest.raises(UserAlreadyExists):
         signup(
             email=email,
