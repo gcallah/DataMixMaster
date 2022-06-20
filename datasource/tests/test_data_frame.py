@@ -99,9 +99,10 @@ GOOD_JSON = {
 }
 
 
-def test_read_json():
-    assert isinstance(dfr.read_json(json.dumps(GOOD_JSON), adj_index=False),
-                      pd.DataFrame)
+def test_from_json():
+    assert isinstance(dfr.DataFrame.from_json(json.dumps(GOOD_JSON),
+                                              adj_index=False),
+                      dfr.DataFrame)
 
 
 GOOD_HTML = """

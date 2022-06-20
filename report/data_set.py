@@ -100,8 +100,7 @@ class DataSet(object):
     cols: List[Col]
         A list of the DataSet's columns and metadata about the columns.
         The column's name is unique per DataSet.
-    data: pandas.DataFrame
-        A Pandas Dataframe
+    data: a dataframe (cutting over from pandas to our own)
     dtype: str
         The series type: validator at `dtype` module.
     stype: stype.SType
@@ -133,7 +132,7 @@ class DataSet(object):
         dtype = ds_json[DTYPE]
         stype = styp.SType(ds_json[STYPE])
         df_json_str = json.dumps(ds_json[DATA])
-        df = dfr.read_json(df_json_str)
+        df = dfr.DataFrame.from_json(df_json_str)
         # TODO: If the index doesn't get a name from the json
         # find and use the common primary key name for it
         # Query: how will getting this help us?
@@ -153,7 +152,7 @@ class DataSet(object):
                  our_hdrs: dict = None,
                  api_resp_hdrs: dict = None,
                  cols=None,
-                 df: Optional[pd.DataFrame] = None,
+                 df=None,
                  orientation: str = DEF_ORIENTATION,
                  order: str = sord.get_def_order()):
         self.name = name
@@ -183,9 +182,17 @@ class DataSet(object):
         self.api_resp_hdrs = api_resp_hdrs
         self.orientation = orientation
         self.order = order
-        if df is None:
-            self.data = None  # Maybe later: pd.DataFrame()
+        self.dframe = None
+        if df is None:  # should we really allow this?
+            self.data = None
         else:
+            if isinstance(df, dfr.DataFrame):
+                # we are going to run these in parallel until our own dframe is
+                # complete!
+                self.data = df.dframe
+                self.dframe = df
+            else:
+                self.data = df
             self.data = df.sort_index(ascending=(sord.is_asc(self.order)))
         self.stats = None
         self.corrs = None

@@ -171,9 +171,31 @@ class DataSeries():
 
 
 """
-Most of these functions should probably move into our coming soon
+Most of these functions should probably move into our
 DataFrame class.
 """
+
+
+class DataFrame():
+    """
+    This class will both wrap and simplify our usage of pandas DataFrames.
+    """
+    @classmethod
+    def from_json(cls, json_str, adj_index=True, dtype=dtyp.TIME_SERIES,
+                  orient=DEF_DF_JSON_ORIENT):
+        """
+        Read JSON return a DataFrame.
+        """
+        pd_df = pd.read_json(json_str, orient=orient)
+        if adj_index:
+            pd_df.index = pd_df.index.astype('string')
+            if dtype == dtyp.TIME_SERIES:
+                pd_df.index = pd.to_datetime(pd_df.index)
+        return cls(pd_df=pd_df)
+
+    def __init__(self, pd_df=None):
+        if pd_df is not None:
+            self.dframe = pd_df
 
 
 def is_null(thing):
@@ -392,19 +414,6 @@ def read_csv(path, header=CSV_HDR_DEFAULT, index_col=None):
     """
     dframe = pd.read_csv(path, header=header, index_col=index_col)
     dframe.index = pd.to_datetime(dframe.index)
-    return dframe
-
-
-def read_json(json_str, adj_index=True, dtype=dtyp.TIME_SERIES,
-              orient=DEF_DF_JSON_ORIENT):
-    """
-    Read JSON return a DataFrame.
-    """
-    dframe = pd.read_json(json_str, orient=orient)
-    if adj_index:
-        dframe.index = dframe.index.astype('string')
-        if dtype == dtyp.TIME_SERIES:
-            dframe.index = pd.to_datetime(dframe.index)
     return dframe
 
 
