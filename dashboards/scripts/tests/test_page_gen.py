@@ -9,6 +9,7 @@ from unittest.mock import patch
 
 import pytest
 
+from datasource.data_frame import TEST_DFR
 from dashboards.scripts.sfa.state_common import (
     State, get_states, HEAD, LOGO_MENU
 )
@@ -101,6 +102,7 @@ def test_custom_footnotes():
     ds = DataSet(
         name='test ds',
         descr='test ds',
+        df=TEST_DFR,
         cols=[
             Col(name='a', footnotes={DATA_DESCR: "i will be replaced :'( "}),
             Col(name='b', footnotes={DATA_DESCR: "i will stay :) "})

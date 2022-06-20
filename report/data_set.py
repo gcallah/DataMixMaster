@@ -183,17 +183,14 @@ class DataSet(object):
         self.orientation = orientation
         self.order = order
         self.dframe = None
-        if df is None:  # should we really allow this?
-            self.data = None
+        if isinstance(df, dfr.DataFrame):
+            # we are going to run these in parallel until our own dframe is
+            # complete!
+            self.data = df.pdfr
+            self.dframe = df
         else:
-            if isinstance(df, dfr.DataFrame):
-                # we are going to run these in parallel until our own dframe is
-                # complete!
-                self.data = df.dframe
-                self.dframe = df
-            else:
-                self.data = df
-            self.data = df.sort_index(ascending=(sord.is_asc(self.order)))
+            self.data = df
+        self.data = self.data.sort_index(ascending=(sord.is_asc(self.order)))
         self.stats = None
         self.corrs = None
 

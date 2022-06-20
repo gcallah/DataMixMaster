@@ -180,23 +180,8 @@ def test_to_json():
 
 def test_bad_dtype():
     with pytest.raises(ValueError):
-        dset = DataSet(name="hello world", descr="test", dtype="Garbage!")
-
-
-def test_repr():
-    """
-    Make sure `__repr__()` returns a dictionary with NAME as a key.
-    """
-    dset = DataSet(name="hello world", descr="I'm here for my test.")
-    assert ds.NAME in repr(dset)
-
-
-def test_len_no_data():
-    """
-    Testing whether DataSet's len works when it has no data at all.
-    """
-    dset = DataSet(name="hello world", descr="I'm here for my test.")
-    assert len(dset) == 0
+        dset = DataSet(name="hello world", descr="test", dtype="Garbage!",
+                       df=dfr.TEST_DFR)
 
 
 def test_len_w_data():

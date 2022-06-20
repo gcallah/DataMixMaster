@@ -186,16 +186,20 @@ class DataFrame():
         """
         Read JSON return a DataFrame.
         """
-        pd_df = pd.read_json(json_str, orient=orient)
+        pdfr = pd.read_json(json_str, orient=orient)
         if adj_index:
-            pd_df.index = pd_df.index.astype('string')
+            pdfr.index = pdfr.index.astype('string')
             if dtype == dtyp.TIME_SERIES:
-                pd_df.index = pd.to_datetime(pd_df.index)
-        return cls(pd_df=pd_df)
+                pdfr.index = pd.to_datetime(pdfr.index)
+        return cls(pdfr=pdfr)
 
-    def __init__(self, pd_df=None):
-        if pd_df is not None:
-            self.dframe = pd_df
+    def __init__(self, pdfr=None, cols=None, data=None, index=None):
+        if pdfr is not None:
+            self.pdfr = pdfr
+        else:
+            self.pdfr = pd.DataFrame(columns=cols,
+                                     data=data,
+                                     index=index)
 
 
 def is_null(thing):
@@ -433,3 +437,7 @@ TEST_DATE_INDEX = DateIndex(start='2020-01-01', periods=2,
 TEST_DF = pd.DataFrame(columns=[TEST_COL_NM],
                        data=[1, 2],
                        index=TEST_DATE_INDEX.get_index())
+
+TEST_DFR = DataFrame(cols=[TEST_COL_NM],
+                     data=[1, 2],
+                     index=TEST_DATE_INDEX.get_index())
