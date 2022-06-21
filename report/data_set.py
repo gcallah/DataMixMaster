@@ -183,14 +183,13 @@ class DataSet(object):
         self.orientation = orientation
         self.order = order
         self.dframe = None
-        if isinstance(df, dfr.DataFrame):
-            # we are going to run these in parallel until our own dframe is
-            # complete!
-            self.data = df.pdfr
-            self.dframe = df
-        else:
-            self.data = df
-        self.data = self.data.sort_index(ascending=(sord.is_asc(self.order)))
+        if not isinstance(df, dfr.DataFrame):
+            raise TypeError(f'Bad data frame init type: {type(df)}')
+        # we are going to run these in parallel until our own dframe is
+        # complete!
+        self.data = df.pd_df
+        self.dframe = df
+        self.dframe.sort(self.order)
         self.stats = None
         self.corrs = None
 
@@ -240,13 +239,11 @@ class DataSet(object):
         True if all fields are equal between the two DataSets.
         The header fields are not considered.
         """
-        if self.dframe is not None:
-            if not self.dframe == other.dframe:
-                return False
+        if not self.dframe == other.dframe:
+            return False
         ret = True
         ret = ret and self.name == other.name
         ret = ret and set(self.cols) == set(other.cols)
-        ret = ret and self.data.equals(other.data)
         ret = ret and self.dtype == other.dtype
         ret = ret and self.stype == other.stype
         ret = ret and self.orientation == other.orientation
@@ -370,11 +367,7 @@ class DataSet(object):
         They get returned as a DataFrame;
         we'll turn them into a delimited string.
         """
-        if self.dframe is not None:
-            self.stats = self.dframe.calc_stats()
-        else:
-            stats_df = self.data.describe()
-            self.stats = stats_df.to_csv(sep=STATS_SEP, index=1)
+        self.stats = self.dframe.calc_stats()
 
     def calc_corrs(self):
         """
@@ -1080,7 +1073,7 @@ TEST_DSERS = dfr.DataSeries(TEST_SERIES)
 #   It's probably worth changing these test datasets so they fall
 #   on the first days of their periods.
 TEST_DS1_NM = "test dataset 1"
-TEST_DS1 = DataSet(TEST_DS1_NM, dfr.TEST_DF, styp.MONTHLY,
+TEST_DS1 = DataSet(TEST_DS1_NM, dfr.TEST_DFR, styp.MONTHLY,
                    descr="test", dtype=dtyp.TIME_SERIES,
                    cols=[Col(name=TEST_COL_NM,
                              type_=dfr.FLOAT64,
@@ -1157,16 +1150,13 @@ def make_test_dset(
         set it here to the old default to pass tests.
     """
     return DataSet(
-        name=TEST_DSET_NM,
+        TEST_DSET_NM,
+        dfr.DataFrame(data=data, cols=col_nms,
+                      index=pd.DatetimeIndex(dates, name=dtyp.DATE)),
+        stype,
         descr=TEST_DSET_DESCR,
-        df=pd.DataFrame(
-            data,
-            columns=col_nms,
-            index=pd.DatetimeIndex(dates, name=dtyp.DATE),
-        ),
         cols=[Col(name=col_nm) for col_nm in col_nms],
         dtype=dtyp.TIME_SERIES,
-        stype=stype,
         order=order,
     )
 
@@ -1191,7 +1181,7 @@ def from_csv_file(file_path: typing.Union[str, pathlib.Path]) -> DataSet:
     """
     Creates a DataSet from a CSV file.
     """
-    df = dfr.read_csv(file_path, index_col=dtyp.DATE)
+    df = dfr.DataFrame.from_csv(file_path, index_col=dtyp.DATE)
     return DataSet(
         name=str(file_path),
         descr=str(file_path),

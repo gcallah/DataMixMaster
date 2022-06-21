@@ -197,15 +197,13 @@ def test_len_w_data():
     data = [1, 2, 3]
     col_nms = ['val_1']
 
-    df = pd.DataFrame(data=data,
-                      index=dindex.get_index(),
-                      columns=col_nms)
+    df = dfr.DataFrame(data=data,
+                       index=dindex.get_index(),
+                       cols=col_nms)
 
-    ds = DataSet(name='test',
+    ds = DataSet('test', df, styp.DAILY,
                  descr='test ds that starts on jan 1st 2020',
-                 dtype=dtyp.TIME_SERIES,
-                 stype=styp.DAILY,
-                 df=df)
+                 dtype=dtyp.TIME_SERIES)
 
     assert len(ds) == len(data)
 
@@ -288,20 +286,19 @@ def test_data_set_copy():
     Test that we can deep copy DataSets.
     """
     ds1 = DataSet(
-        name='test',
+        'test',
+        dfr.TEST_DFR,
+        styp.DAILY,
         descr='test descr',
         tag='tag',
         dtype=dtyp.TIME_SERIES,
-        stype=styp.DAILY,
         our_hdrs=dict(hdr='val'),
         api_resp_hdrs=dict(resp_code='things went well!'),
         cols=[Col(name=dfr.TEST_COL_NM), Col(name='b')],
-        df=dfr.TEST_DF
     )
     ds2 = ds1.copy()
     assert ds1 == ds2
     assert id(ds1) != id(ds2)
-    assert id(ds1.data) != id(ds2.data)
     for ds1_col in ds1.cols:
         ds2_col = ds2.get_col_by_nm(ds1_col.name)
         assert id(ds1_col) != id(ds2_col)

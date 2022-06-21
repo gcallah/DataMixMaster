@@ -16,7 +16,9 @@ import datasource.stype as styp
 import datasource.primary_key as pk
 import datasource.time_fmts as tfmt
 
+# these two modules must move into this package!
 import report.discover_key as dkey
+import report.sort_order as sord
 
 # Pandas constants:
 PANDAS_IDX_AXIS = 0
@@ -183,47 +185,63 @@ class DataFrame():
     This class will both wrap and simplify our usage of pandas DataFrames.
     """
     @classmethod
+    def from_csv(cls, path, header=CSV_HDR_DEFAULT, index_col=None):
+        """
+        Read CSV return a DataFrame.
+        """
+        pd_df = pd.read_csv(path, header=header, index_col=index_col)
+        pd_df.index = pd.to_datetime(pd_df.index)
+        return cls(pd_df=pd_df)
+
+    @classmethod
     def from_json(cls, json_str, adj_index=True, dtype=dtyp.TIME_SERIES,
                   orient=DEF_DF_JSON_ORIENT):
         """
         Read JSON return a DataFrame.
         """
-        pdfr = pd.read_json(json_str, orient=orient)
+        pd_df = pd.read_json(json_str, orient=orient)
         if adj_index:
-            pdfr.index = pdfr.index.astype('string')
+            pd_df.index = pd_df.index.astype('string')
             if dtype == dtyp.TIME_SERIES:
-                pdfr.index = pd.to_datetime(pdfr.index)
-        return cls(pdfr=pdfr)
+                pd_df.index = pd.to_datetime(pd_df.index)
+        return cls(pd_df=pd_df)
 
-    def __init__(self, pdfr=None, cols=None, data=None, index=None):
-        if pdfr is not None:
-            self.pdfr = pdfr
+    def __init__(self, cols=None, data=None, index=None, pd_df=None):
+        if pd_df is not None:
+            # print(f'{pd_df=}')
+            self.pd_df = pd_df
         else:
-            self.pdfr = pd.DataFrame(columns=cols,
+            self.pd_df = pd.DataFrame(columns=cols,
                                      data=data,
                                      index=index)
 
     def __len__(self):
-        return len(self.pdfr.index)
+        return len(self.pd_df.index)
 
     def __str__(self):
-        return str(self.pdfr)
+        return str(self.pd_df)
 
     def __eq__(self, other):
-        return self.pdfr.equals(other.pdfr)
+        return self.pd_df.equals(other.pd_df)
+
+    def __iter__(self):
+        return iter(self.pd_df)
 
     def set_index(self, new_index: str):
-        return self.pdfr.set_index(new_index)
+        return self.pd_df.set_index(new_index)
 
     def get_index(self):
-        return self.pdfr.index
+        return self.pd_df.index
+
+    def sort(self, order):
+        self.pd_df = self.pd_df.sort_index(ascending=(sord.is_asc(order)))
 
     def calc_stats(self):
-        stats = self.data.describe()
+        stats = self.pd_df.describe()
         return stats.to_csv(sep=STATS_SEP, index=1)
 
     def calc_corrs(self):
-        corr_df = self.pdfr.corr()
+        corr_df = self.pd_df.corr()
         return corr_df.to_csv(sep=STATS_SEP, index=1)
 
 
@@ -232,7 +250,7 @@ def is_null(thing):
 
 
 def infer_stype(df) -> styp.SType:
-    stype_str = pd.infer_freq(df.index)
+    stype_str = pd.infer_freq(df.get_index())
     return styp.SType(stype_str)
 
 
@@ -435,15 +453,6 @@ def set_defaults(date_parts: dict):
 """
 Readers for various formats:
 """
-
-
-def read_csv(path, header=CSV_HDR_DEFAULT, index_col=None):
-    """
-    Read CSV return a DataFrame.
-    """
-    dframe = pd.read_csv(path, header=header, index_col=index_col)
-    dframe.index = pd.to_datetime(dframe.index)
-    return dframe
 
 
 def read_html(text, table_num=0):
