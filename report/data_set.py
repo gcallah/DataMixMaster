@@ -170,9 +170,9 @@ class DataSet(object):
             raise(ValueError(f'Bad value for dtype: {dtype=}'))
         self.dtype = dtype
         # This ridiculous bit of stype instancing should go away soon!
-        if stype is None:
-            self.stype = None
-        elif isinstance(stype, str):
+        # if stype is None:
+        #     self.stype = None
+        if isinstance(stype, str):
             self.stype = styp.SType(stype)
         elif isinstance(stype, styp.SType):
             self.stype = stype
