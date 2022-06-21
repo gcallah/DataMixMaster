@@ -138,21 +138,21 @@ class DataSet(object):
         # Query: how will getting this help us?
         cols = [Col.from_json(col_json) for col_json in ds_json[COLS]]
         dfr.fix_col_types(cols, df)
-        return cls(ds_json[NAME], ds_json[DESCR], dtype=dtype,
-                   stype=stype, cols=cols, df=df,
+        return cls(ds_json[NAME], df, stype,
+                   descr=ds_json[DESCR], dtype=dtype, cols=cols,
                    orientation=ds_json.get(ORIENTATION),
                    order=ds_json.get(ORDER))
 
     def __init__(self,  # noqa CFQ002
                  name: str,
-                 descr: str,
+                 df,
+                 stype,
+                 descr: str = None,
                  tag: str = None,
                  dtype: str = dtyp.TIME_SERIES,
-                 stype=None,
                  our_hdrs: dict = None,
                  api_resp_hdrs: dict = None,
                  cols=None,
-                 df=None,
                  orientation: str = DEF_ORIENTATION,
                  order: str = sord.get_def_order()):
         self.name = name
@@ -768,13 +768,13 @@ def dset_from_raw_data(api_id: str) -> Optional[DataSet]:
         cols = _col_dset_deprecated(api_info, df)
     return DataSet(
         api_info.get(NAME),
-        api_info.get(DESCR),
+        df,
+        api_info.get(STYPE),
+        descr=api_info.get(DESCR),
         tag=str(api_id),
         dtype=api_info.get(DTYPE),
-        stype=api_info.get(STYPE),
         our_hdrs=api_info.get('headers'),
         cols=cols,
-        df=df,
         orientation=api_info.get(ORIENTATION)
     )
 
@@ -1063,14 +1063,11 @@ TEST_DSERS = dfr.DataSeries(TEST_SERIES)
 #   It's probably worth changing these test datasets so they fall
 #   on the first days of their periods.
 TEST_DS1_NM = "test dataset 1"
-TEST_DS1 = DataSet(name=TEST_DS1_NM,
-                   descr="test",
-                   dtype=dtyp.TIME_SERIES,
-                   stype=styp.MONTHLY,
+TEST_DS1 = DataSet(TEST_DS1_NM, dfr.TEST_DF, styp.MONTHLY,
+                   descr="test", dtype=dtyp.TIME_SERIES,
                    cols=[Col(name=TEST_COL_NM,
                              type_=dfr.FLOAT64,
-                             footnotes=dict())],
-                   df=dfr.TEST_DF)
+                             footnotes=dict())])
 
 
 def get_test_dsers(dsers: dfr.DataSeries):

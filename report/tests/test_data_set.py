@@ -180,8 +180,8 @@ def test_to_json():
 
 def test_bad_dtype():
     with pytest.raises(ValueError):
-        dset = DataSet(name="hello world", descr="test", dtype="Garbage!",
-                       df=dfr.TEST_DFR)
+        dset = DataSet("hello world", dfr.TEST_DFR, '1M',
+                       descr="test", dtype="Garbage!")
 
 
 def test_len_w_data():
