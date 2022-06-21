@@ -1273,17 +1273,17 @@ def merge_dsets(ds1: DataSet,
     """
     join_key = pk.get_common_pk_nm(ds1.dtype, ds2.stype)
     _disamb_col_names(ds1, ds2)
-    df = dfr.merge_dframes(ds1.data, ds2.data, join_key)
+    dframe = dfr.merge_dframes(ds1.dframe, ds2.dframe, join_key)
     cols = ds1.cols + ds2.cols
     return DataSet(
-        name=_get_merge_name(ds1, ds2),
+        _get_merge_name(ds1, ds2),
+        dframe,
+        ds1.stype,
         descr=_get_merge_descr(ds1, ds2),
         dtype=ds1.dtype,
-        stype=ds1.stype,
         our_hdrs=None,
         api_resp_hdrs=None,
         cols=cols,
-        df=df
     )
 
 

@@ -291,7 +291,8 @@ def make_col_numeric(col, errors=MAKE_NAN):
 
 
 def merge_dframes(left, right, on, how=OUTER_JOIN):
-    return pd.merge(left, right, how=how, on=on)
+    pd_df = pd.merge(left.pd_df, right.pd_df, how=how, on=on)
+    return DataFrame(pd_df=pd_df)
 
 
 def add_cols(cols_to_add: dict, df: pd.DataFrame):
