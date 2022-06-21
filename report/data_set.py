@@ -203,19 +203,25 @@ class DataSet(object):
     def __len__(self):
         """
         Returns the number of rows in the data.
+        Running data and dframe in parallel!
         """
+        if self.dframe is not None:
+            return len(self.dframe)
         if self.data is None:
             return 0
-        else:
-            return len(self.data.index)
+        return len(self.data.index)
 
     def __str__(self):
+        if self.dframe is not None:
+            data = str(self.dframe)
+        else:
+            data = str(self.data)
         return "\n".join([
             f'name = {self.name}',
             f'descr = {self.descr}',
             f'tag = {self.tag}',
             f'cols = {self.cols}',
-            f'data = {self.data}',
+            f'data = {data}',
             f'stats = {self.stats}',
             f'corrs = {self.corrs}',
             f'orientation = {self.orientation}',
@@ -234,6 +240,9 @@ class DataSet(object):
         True if all fields are equal between the two DataSets.
         The header fields are not considered.
         """
+        if self.dframe is not None:
+            if not self.dframe == other.dframe:
+                return False
         ret = True
         ret = ret and self.name == other.name
         ret = ret and set(self.cols) == set(other.cols)
@@ -245,6 +254,8 @@ class DataSet(object):
         return ret
 
     def set_index(self, new_index: str):
+        if self.dframe is not None:
+            return self.dframe.set_index(new_index)
         return self.data.set_index(new_index)
 
     def is_time_series(self):
@@ -263,6 +274,8 @@ class DataSet(object):
         return self.stype
 
     def get_index(self):
+        if self.dframe is not None:
+            return self.dframe.get_index()
         return self.data.index
 
     def get_stats(self):
@@ -301,8 +314,6 @@ class DataSet(object):
 
     def _data_to_json(self, sort=False,
                       orient=dfr.DEF_DF_JSON_ORIENT, cols=None):
-        if self.data is None:
-            return None
         if not sort:
             df = self.data.copy(deep=True)
             if self.is_time_series():
@@ -357,10 +368,13 @@ class DataSet(object):
         Calculate some common stats for the DataSet.
         Use pandas default set for now.
         They get returned as a DataFrame;
-        we'll turn them into a tab-delimited string.
+        we'll turn them into a delimited string.
         """
-        stats_df = self.data.describe()
-        self.stats = stats_df.to_csv(sep=STATS_SEP, index=1)
+        if self.dframe is not None:
+            self.stats = self.dframe.calc_stats()
+        else:
+            stats_df = self.data.describe()
+            self.stats = stats_df.to_csv(sep=STATS_SEP, index=1)
 
     def calc_corrs(self):
         """
@@ -371,8 +385,11 @@ class DataSet(object):
         """
         self.corrs = ''
         if len(self.cols) >= MIN_CORR_COLS:
-            corr_df = self.data.corr()
-            self.corrs = corr_df.to_csv(sep=STATS_SEP, index=1)
+            if self.dframe is not None:
+                self.corrs = self.dframe.calc_corrs()
+            else:
+                corr_df = self.data.corr()
+                self.corrs = corr_df.to_csv(sep=STATS_SEP, index=1)
 
     def get_last_date(self):
         return tfmt.np_dt_to_str(self.data.index.values[-1])
@@ -424,7 +441,7 @@ class DataSet(object):
 
     def select_col(self, name):
         """
-        This reduces a data_set to one? column.
+        This reduces a data_set to one column.
         Should be renamed.
         """
         self.cols = ColSet([colmn for colmn in self.cols if colmn.get_name() ==

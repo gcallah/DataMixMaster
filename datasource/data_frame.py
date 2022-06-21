@@ -49,6 +49,8 @@ PK_FMT = 'pk_fmt'
 DTYPE = dtyp.DTYPE
 STYPE = styp.STYPE
 
+STATS_SEP = '\t'
+
 
 class DateIndex():
     """
@@ -200,6 +202,29 @@ class DataFrame():
             self.pdfr = pd.DataFrame(columns=cols,
                                      data=data,
                                      index=index)
+
+    def __len__(self):
+        return len(self.pdfr.index)
+
+    def __str__(self):
+        return str(self.pdfr)
+
+    def __eq__(self, other):
+        return self.pdfr.equals(other.pdfr)
+
+    def set_index(self, new_index: str):
+        return self.pdfr.set_index(new_index)
+
+    def get_index(self):
+        return self.pdfr.index
+
+    def calc_stats(self):
+        stats = self.data.describe()
+        return stats.to_csv(sep=STATS_SEP, index=1)
+
+    def calc_corrs(self):
+        corr_df = self.pdfr.corr()
+        return corr_df.to_csv(sep=STATS_SEP, index=1)
 
 
 def is_null(thing):
