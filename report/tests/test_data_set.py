@@ -143,7 +143,7 @@ def test_floor_year():
         dates=['2020-03-15'],
         stype=styp.ANNUALLY,
     )
-    dset._floor()
+    dset.floor()
     assert '2020-01-01' in str(dset)
 
 
@@ -154,7 +154,7 @@ def test_floor_quarter():
         dates=['2020-02-15'],
         stype=styp.QUARTERLY,
     )
-    dset._floor()
+    dset.floor()
     assert '2020-01-01' in str(dset)
 
 
