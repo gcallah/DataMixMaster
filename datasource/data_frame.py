@@ -244,6 +244,17 @@ class DataFrame():
         corr_df = self.pd_df.corr()
         return corr_df.to_csv(sep=STATS_SEP, index=1)
 
+    def floor_month(self):
+        idx = self.pd_df.index
+        self.pd_df.index = (idx - dfr.get_day_diff(idx.day - 1))
+
+    def floor_quarter(self):
+        self.pd_df.index = self.pd_df.index.to_period(f'1{tfmt.QUARTER}')
+        self.pd_df.index = self.pd_df.index.to_timestamp()
+
+    def floor_year(self):
+        self.pd_df.index = self.pd_df.index - YEAR_BEGIN_OFFSET
+
 
 def is_null(thing):
     return pd.isnull(thing)

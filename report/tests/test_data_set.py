@@ -129,7 +129,7 @@ def test_floor_month():
         dates=['2020-02-15'],
         stype=styp.MONTHLY,
     )
-    dset._floor()
+    dset.floor()
     assert '2020-02-01' in str(dset)
 
 

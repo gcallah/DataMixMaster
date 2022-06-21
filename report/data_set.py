@@ -683,7 +683,7 @@ class DataSet(object):
             )
             for col_nm in self.data
         ], axis=dfr.PANDAS_COL_AXIS)
-        self._floor()
+        self.floor()
 
     def set_period(self, stype):
         if isinstance(stype, str):
@@ -710,23 +710,23 @@ class DataSet(object):
         """
         Adjust index dates back to the first of the month.
         """
-        idx = self.data.index
-        self.data.index = (idx - dfr.get_day_diff(idx.day - 1))
+        self.dframe.floor_month()
 
     def _floor_year(self):
         """
         Adjust index dates back to the first of the year.
         """
-        self.data.index = self.data.index - dfr.YEAR_BEGIN_OFFSET
+        self.dframe.floor_year()
 
     def _floor_quarter(self):
         """
         Adjust index dates back to first day of each quarter.
         """
+        self.dframe.floor_quarter()
         self.data.index = self.data.index.to_period(f'1{tfmt.QUARTER}')
         self.data.index = self.data.index.to_timestamp()
 
-    def _floor(self):
+    def floor(self):
         """
         This changes a dataset's start date to the beginning
         of the new period. This might cause problems!
