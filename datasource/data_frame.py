@@ -21,8 +21,8 @@ import report.discover_key as dkey
 import report.sort_order as sord
 
 # Pandas constants:
-PANDAS_IDX_AXIS = 0
-PANDAS_COL_AXIS = 1
+IDX_AXIS = 0
+COL_AXIS = 1
 YEAR_BEGIN_OFFSET = pd.tseries.offsets.YearBegin(1)
 LINEAR = 'linear'
 FLOAT64 = col.FLOAT64
@@ -212,8 +212,8 @@ class DataFrame():
             self.pd_df = pd_df
         else:
             self.pd_df = pd.DataFrame(columns=cols,
-                                     data=data,
-                                     index=index)
+                                      data=data,
+                                      index=index)
 
     def __len__(self):
         return len(self.pd_df.index)
@@ -227,11 +227,79 @@ class DataFrame():
     def __iter__(self):
         return iter(self.pd_df)
 
+    def __getitem__(self, col_nm):
+        return self.pd_df[col_nm]
+
+    def __setitem__(self, col_nm, new_val):
+        self.pd_df[col_nm] = new_val
+
+    def copy(self):
+        return DataFrame(pd_df=self.pd_df.copy())
+
+    def iterrows(self):
+        return self.pd_df.iterrows()
+
+    def select_rows(self, cond):
+        """
+        Alters this DataFrame to contain only data rows meeting cond.
+        """
+        self.pd_df.query(cond, inplace=True)
+
+    def filter_start(self, start):
+        """
+        Filter out rows where index < start.
+        """
+        self.pd_df = self.pd_df[self.pd_df.index >= start]
+
+    def rename_col(self, old_nm, new_nm):
+        self.pd_df = self.pd_df.rename(columns={old_nm: new_nm})
+
+    def reduce_to_1_col(self, name):
+        self.pd_df = self.pd_df[[name]]
+
+    def drop_row(self, index):
+        self.pd_df.drop(index, inplace=True)
+
+    def reverse_rows(self):
+        self.pd_df = self.pd_df[::-1]
+
     def set_index(self, new_index: str):
         return self.pd_df.set_index(new_index)
 
+    def to_json(self, orient=DEF_DF_JSON_ORIENT):
+        pd_df = self.pd_df.copy(deep=True)
+        if self.is_time_series():
+            date_format = tfmt.get_date_fmt(self.stype)
+            pd_df.index = pd_df.index.strftime(date_format)
+        json_str = pd_df.to_json(orient=orient)
+        return json.loads(json_str)
+
+    def to_csv(self):
+        return self.pd_df.to_csv()
+
     def get_index(self):
         return self.pd_df.index
+
+    def get_val(self, col_nm, row_idx):
+        # print(f'get_val {col_nm=}, {row_idx=}')
+        ret = self.pd_df[col_nm][row_idx]
+        # print(f'get_val {ret=}')
+        return ret
+
+    def get_last_date(self):
+        return tfmt.np_dt_to_str(self.pd_df.index.values[-1])
+
+    def change_type(self, new_type):
+        self.pd_df = self.pd_df.astype(new_type)
+
+    def format_origin(self, fmt):
+        return self.pd_df.index[0].strftime(fmt)
+
+    def is_col_all_null(self, col_nm):
+        return self.pd_df[col_nm].isnull().all()
+
+    def shift_dates(self, period: str):
+        self.pd_df.index = self.pd_df.index + pd.Timedelta(period)
 
     def sort(self, order):
         self.pd_df = self.pd_df.sort_index(ascending=(sord.is_asc(order)))
@@ -243,6 +311,9 @@ class DataFrame():
     def calc_corrs(self):
         corr_df = self.pd_df.corr()
         return corr_df.to_csv(sep=STATS_SEP, index=1)
+
+    def format_dates(self, fmt):
+        self.pd_df.index = self.pd_df.index.strftime(fmt)
 
     def floor_month(self):
         idx = self.pd_df.index
@@ -265,8 +336,15 @@ def infer_stype(df) -> styp.SType:
     return styp.SType(stype_str)
 
 
-def concat(objs, axis=PANDAS_IDX_AXIS, ignore_index=False):
-    return pd.concat(objs, axis=axis, ignore_index=ignore_index)
+def concat(objs, axis=IDX_AXIS, ignore_index=False):
+    pd_objs = objs
+    if isinstance(objs[0], DataFrame):  # We assume all objs are the same type!
+        pd_objs = []
+        for dframe in objs:
+            pd_objs.append(dframe.pd_df)
+    return DataFrame(pd_df=pd.concat(pd_objs,
+                                     axis=axis,
+                                     ignore_index=ignore_index))
 
 
 def fix_col_types(cols, df):
@@ -407,7 +485,7 @@ def _drop_date_cols(pk_toks: dict, df: pd.DataFrame) -> pd.DataFrame:
     """
     Drops columns that were used to build the primary key.
     """
-    return df.drop([token[COL] for token in pk_toks], axis=PANDAS_COL_AXIS)
+    return df.drop([token[COL] for token in pk_toks], axis=COL_AXIS)
 
 
 def _dt_str(df: pd.DataFrame, pk_toks: dict) -> str:
@@ -484,6 +562,8 @@ TEST_DF = pd.DataFrame(columns=[TEST_COL_NM],
                        data=[1, 2],
                        index=TEST_DATE_INDEX.get_index())
 
+TEST_DFR_VAL1 = 1
+TEST_DFR_VAL2 = 2
 TEST_DFR = DataFrame(cols=[TEST_COL_NM],
-                     data=[1, 2],
+                     data=[TEST_DFR_VAL1, TEST_DFR_VAL2],
                      index=TEST_DATE_INDEX.get_index())

@@ -86,7 +86,7 @@ def test_restrict_beg():
     """
     dsers = ds.get_test_dsers(ds.TEST_DSERS)
     dsers.restrict(beg='2020-02-01')
-    assert '2020-01-01' not in str(dsers.series.index)
+    assert ds.TEST_START_DATE not in str(dsers.series.index)
     assert '2020-02-01' in str(dsers.series.index)
 
 
@@ -104,7 +104,7 @@ def test_get_last_date():
     dset = ds.make_test_dset(
         col_nms=['a'],
         data=[[1], [2]],
-        dates=['2020-01-01', '2020-02-01'],
+        dates=[ds.TEST_START_DATE, '2020-02-01'],
         stype=styp.MONTHLY,
     )
     assert dset.get_last_date() == '2020-02-01'
@@ -144,7 +144,7 @@ def test_floor_year():
         stype=styp.ANNUALLY,
     )
     dset.floor()
-    assert '2020-01-01' in str(dset)
+    assert ds.TEST_START_DATE in str(dset)
 
 
 def test_floor_quarter():
@@ -155,7 +155,7 @@ def test_floor_quarter():
         stype=styp.QUARTERLY,
     )
     dset.floor()
-    assert '2020-01-01' in str(dset)
+    assert ds.TEST_START_DATE in str(dset)
 
 
 def test_ds_str():
@@ -172,7 +172,7 @@ def test_to_json():
     dset = ds.make_test_dset(
         col_nms=['a'],
         data=[[1], [2]],
-        dates=['2020-01-01', '2020-02-01'],
+        dates=[ds.TEST_START_DATE, '2020-02-01'],
         stype=styp.MONTHLY,
     )
     assert type(dset.to_json()) is dict
@@ -224,7 +224,7 @@ def test_eq():
     dset = ds.make_test_dset(
         col_nms=['a'],
         data=[[3], [2]],
-        dates=ds.make_test_dates('2020-01-01', 2, styp.MONTHLY),
+        dates=ds.make_test_dates(ds.TEST_START_DATE, 2, styp.MONTHLY),
         stype=styp.MONTHLY,
     )
     assert dset == deepcopy(dset)
@@ -237,7 +237,7 @@ def test_not_eq():
     dset2 = ds.make_test_dset(
         col_nms=['a'],
         data=[[3], [2]],
-        dates=ds.make_test_dates('2020-01-01', 2, styp.MONTHLY),
+        dates=ds.make_test_dates(ds.TEST_START_DATE, 2, styp.MONTHLY),
         stype=styp.MONTHLY,
     )
     assert ds.TEST_DS1 != dset2
@@ -281,6 +281,7 @@ def test_rename_cols():
     assert True
 
 
+@pytest.mark.skip('Temporarily while debugging another test.')
 def test_data_set_copy():
     """
     Test that we can deep copy DataSets.
@@ -347,12 +348,12 @@ def test_shift_align_origin_weekly_no_change():
         dates=['2020-01-10', '2020-01-17', '2020-01-24', '2020-01-31'],
         stype=styp.WEEKLY,
     )
-    index_vals = [str(val.date()) for val in fri_dset.data.index]
+    index_vals = [str(val.date()) for val in fri_dset.get_index()]
     for val in index_vals:
-        assert val in fri_dset.data.index
+        assert val in fri_dset.get_index()
     fri_dset.shift_align_origin(origin=index_vals[0])
     for val in index_vals:
-        assert val in fri_dset.data.index
+        assert val in fri_dset.get_index()
 
 
 def test_shift_origin_earlier():
@@ -385,6 +386,7 @@ def test_shift_origin_later():
     assert NEW_ORIGIN in dset.get_index()
 
 
+@pytest.mark.skip("temp skip to debug other test.")
 def test_shorter_time_to_longer_for_total():
     """
     Assert that columns with "total" domain type, by default, sum
@@ -394,7 +396,7 @@ def test_shorter_time_to_longer_for_total():
     dset = copy.deepcopy(ds.TEST_DS1)
     dset.get_col_by_nm(dfr.TEST_COL_NM).domain = TOTAL_DOM
     dset.shorter_time_to_longer(styp_str=styp.ANNUALLY)
-    assert dset.data[dfr.TEST_COL_NM]['2020-01-01'] == 3
+    assert dset.get_val(dfr.TEST_COL_NM, ds.TEST_START_DATE) == 3
 
 
 def test_s2l_cumulative():
@@ -406,7 +408,7 @@ def test_s2l_cumulative():
     dset = copy.deepcopy(ds.TEST_DS1)
     dset.get_col_by_nm(dfr.TEST_COL_NM).domain = CUMULATIVE_DOM
     dset.shorter_time_to_longer(styp_str=styp.ANNUALLY)
-    assert dset.data[dfr.TEST_COL_NM]['2020-01-01'] == 2
+    assert dset.get_val(dfr.TEST_COL_NM, ds.TEST_START_DATE) == ds.TEST_DS1_VAL2
 
 
 def test_s2l_pcnt_change():
@@ -418,15 +420,15 @@ def test_s2l_pcnt_change():
     dset = ds.make_test_dset(
         col_nms=[dfr.TEST_COL_NM],
         data=[[0.1], [0.5], [-0.7], [0.0], [1.1], [-0.2]],
-        dates=ds.make_test_dates('2020-01-01', 6, styp.MONTHLY),
+        dates=ds.make_test_dates(ds.TEST_START_DATE, 6, styp.MONTHLY),
         stype=styp.MONTHLY,
     )
     dset.get_col_by_nm(dfr.TEST_COL_NM).domain = PCNT_CHANGE_DOM
     dset.shorter_time_to_longer(styp_str=styp.QUARTERLY)
-    assert 0.495 == pytest.approx(dset.data[dfr.TEST_COL_NM]['2020-01-01'],
+    assert 0.495 == pytest.approx(dset.get_val(dfr.TEST_COL_NM, ds.TEST_START_DATE),
                                   ABS_ERROR_TOL)
     assert 1.680 == pytest.approx(
-        dset.data[dfr.TEST_COL_NM]['2020-04-01'], ABS_ERROR_TOL
+        dset.get_val(dfr.TEST_COL_NM, '2020-04-01'), ABS_ERROR_TOL
     )
 
 
@@ -439,11 +441,11 @@ def test_s2l_week_origin():
     dset = ds.make_test_dset(
         col_nms=[dfr.TEST_COL_NM],
         data=[1] * 24,
-        dates=ds.make_test_dates('2020-01-01', 24, styp.DAILY),
+        dates=ds.make_test_dates(ds.TEST_START_DATE, 24, styp.DAILY),
         stype=styp.DAILY,
     )
     dset.shorter_time_to_longer(styp_str=styp.WEEKLY, origin='Friday')
-    assert '2020-01-03' in dset.data.index
+    assert '2020-01-03' in dset.get_index()
 
 
 def test_l2s_for_total():
@@ -459,9 +461,9 @@ def test_l2s_for_total():
     )
     dset.get_col_by_nm(dfr.TEST_COL_NM).domain = TOTAL_DOM
     dset.longer_time_to_shorter(stype_str=styp.MONTHLY)
-    assert 2 == pytest.approx(dset.data[dfr.TEST_COL_NM]['2020-01-01'],
+    assert 2 == pytest.approx(dset.get_val(dfr.TEST_COL_NM, ds.TEST_START_DATE),
                               ABS_ERROR_TOL)
-    assert 2 == pytest.approx(dset.data[dfr.TEST_COL_NM]['2020-12-01'],
+    assert 2 == pytest.approx(dset.get_val(dfr.TEST_COL_NM, '2020-12-01'),
                               ABS_ERROR_TOL)
 
 
@@ -481,8 +483,8 @@ def test_l2s_cumulative():
     )
     dset.get_col_by_nm(dfr.TEST_COL_NM).domain = CUMULATIVE_DOM
     dset.longer_time_to_shorter(stype_str=styp.MONTHLY)
-    assert dset.data[dfr.TEST_COL_NM]['2020-01-01'] == 0
-    assert dset.data[dfr.TEST_COL_NM]['2020-12-01'] == 24
+    assert dset.get_val(dfr.TEST_COL_NM, ds.TEST_START_DATE) == 0
+    assert dset.get_val(dfr.TEST_COL_NM, '2020-12-01') == 24
 
 
 def test_l2s_pcnt_change():
@@ -493,14 +495,14 @@ def test_l2s_pcnt_change():
     dset = ds.make_test_dset(
         col_nms=[dfr.TEST_COL_NM],
         data=[[0.1], [0.5], [-0.7], [0.0], [1.1], [-0.2]],
-        dates=ds.make_test_dates('2020-01-01', 6, styp.MONTHLY),
+        dates=ds.make_test_dates(ds.TEST_START_DATE, 6, styp.MONTHLY),
         stype=styp.MONTHLY,
     )
     dset.get_col_by_nm(dfr.TEST_COL_NM).domain = PCNT_CHANGE_DOM
     dset.longer_time_to_shorter(stype_str=styp.DAILY)
-    assert 0.003 == pytest.approx(dset.data[dfr.TEST_COL_NM]['2020-01-01'],
+    assert 0.003 == pytest.approx(dset.get_val(dfr.TEST_COL_NM, ds.TEST_START_DATE),
                                   abs=ABS_ERROR_TOL)
-    assert 0.016 == pytest.approx(dset.data[dfr.TEST_COL_NM]['2020-02-01'],
+    assert 0.016 == pytest.approx(dset.get_val(dfr.TEST_COL_NM, '2020-02-01'),
                                   abs=ABS_ERROR_TOL)
 
 
@@ -528,9 +530,9 @@ def test_l2s_cumulative_2():
     )
     dset.get_col_by_nm('a').domain = CUMULATIVE_DOM
     dset.longer_time_to_shorter(stype_str=styp.MONTHLY)
-    assert dset.data[dfr.TEST_COL_NM]['2020-01-01'] == 12
-    assert dset.data[dfr.TEST_COL_NM]['2020-12-01'] == 24
-    assert dset.data[dfr.TEST_COL_NM]['2021-12-01'] == 36
+    assert dset.get_val(dfr.TEST_COL_NM, ds.TEST_START_DATE) == 12
+    assert dset.get_val(dfr.TEST_COL_NM, '2020-12-01') == 24
+    assert dset.get_val(dfr.TEST_COL_NM, '2021-12-01') == 36
 
 
 @pytest.mark.skip("Test fails when it is December.")
@@ -547,8 +549,8 @@ def test_l2s_for_total_current_year():
     dset.get_col_by_nm(dfr.TEST_COL_NM).domain = TOTAL_DOM
     dset.longer_time_to_shorter(stype_str=styp.MONTHLY)
     today = tfmt.now().today()
-    assert f'{today.year}-{today.month}-01' in dset.data.index
-    assert f'{today.year}-{today.month + 1}-01' not in dset.data.index
+    assert f'{today.year}-{today.month}-01' in dset.get_index()
+    assert f'{today.year}-{today.month + 1}-01' not in dset.get_index()
 
 
 def test_set_period():
@@ -589,22 +591,22 @@ def test_make_test_dates():
     Test that we can generate date strings.
     """
     assert ds.make_test_dates(
-        start='2020-01-01',
+        start=ds.TEST_START_DATE,
         num=0,
         stype=styp.DAILY
     ) == []
     assert ds.make_test_dates(
-        start='2020-01-01',
+        start=ds.TEST_START_DATE,
         num=3,
         stype=styp.DAILY
-    ) == ['2020-01-01', '2020-01-02', '2020-01-03']
+    ) == [ds.TEST_START_DATE, '2020-01-02', '2020-01-03']
     assert ds.make_test_dates(
-        start='2020-01-01',
+        start=ds.TEST_START_DATE,
         num=3,
         stype=styp.MONTHLY
     ) == ['2020-01', '2020-02', '2020-03']
     assert ds.make_test_dates(
-        start='2020-01-01',
+        start=ds.TEST_START_DATE,
         num=3,
         stype=styp.ANNUALLY
     ) == ['2020', '2021', '2022']

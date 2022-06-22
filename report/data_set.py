@@ -185,9 +185,6 @@ class DataSet(object):
         self.dframe = None
         if not isinstance(df, dfr.DataFrame):
             raise TypeError(f'Bad data frame init type: {type(df)}')
-        # we are going to run these in parallel until our own dframe is
-        # complete!
-        self.data = df.pd_df
         self.dframe = df
         self.dframe.sort(self.order)
         self.stats = None
@@ -204,17 +201,10 @@ class DataSet(object):
         Returns the number of rows in the data.
         Running data and dframe in parallel!
         """
-        if self.dframe is not None:
-            return len(self.dframe)
-        if self.data is None:
-            return 0
-        return len(self.data.index)
+        return len(self.dframe)
 
     def __str__(self):
-        if self.dframe is not None:
-            data = str(self.dframe)
-        else:
-            data = str(self.data)
+        data = str(self.dframe)
         return "\n".join([
             f'name = {self.name}',
             f'descr = {self.descr}',
@@ -251,9 +241,7 @@ class DataSet(object):
         return ret
 
     def set_index(self, new_index: str):
-        if self.dframe is not None:
-            return self.dframe.set_index(new_index)
-        return self.data.set_index(new_index)
+        return self.dframe.set_index(new_index)
 
     def is_time_series(self):
         return self.dtype == dtyp.TIME_SERIES
@@ -271,9 +259,7 @@ class DataSet(object):
         return self.stype
 
     def get_index(self):
-        if self.dframe is not None:
-            return self.dframe.get_index()
-        return self.data.index
+        return self.dframe.get_index()
 
     def get_stats(self):
         return self.stats
@@ -281,24 +267,26 @@ class DataSet(object):
     def get_corrs(self):
         return self.corrs
 
-    def to_json(self, sort=False) -> dict:
+    def get_val(self, col_nm, row_idx):
+        return self.dframe.get_val(col_nm, row_idx)
+
+    def to_json(self) -> dict:
         """
         Returns
         -------
         dict
             The DataSet as a jsonifiable dict.
+            The data will be a list to preserve sort order.
         """
-        stype_json = None
-        if self.stype is not None:
-            stype_json = self.stype.to_json()
-        cols = self.cols.to_json(sort, self.stype)
-        data = self._data_to_json(sort=sort, cols=cols)
+        cols = self.cols.to_json(True, self.stype)
+        data = [self._sorted_row(index, row, cols) for index, row in
+                self.iterrows()]
         return {
             NAME: self.name,
             DESCR: self.descr,
             TAG: self.tag,
             DTYPE: self.dtype,
-            STYPE: stype_json,
+            STYPE: self.stype.to_json(),
             OUR_HDRS: self.our_hdrs,
             API_RESP_HDRS: self.api_resp_hdrs,
             COLS: cols,
@@ -309,23 +297,11 @@ class DataSet(object):
             ORDER: self.order
         }
 
-    def _data_to_json(self, sort=False,
-                      orient=dfr.DEF_DF_JSON_ORIENT, cols=None):
-        if not sort:
-            df = self.data.copy(deep=True)
-            if self.is_time_series():
-                date_format = tfmt.get_date_fmt(self.stype)
-                df.index = df.index.strftime(date_format)
-            json_str = df.to_json(orient=orient)
-            return json.loads(json_str)
-        else:
-            return [self._sorted_row(index, row, cols)
-                    for index, row in self.iterrows()]
-
     def _sorted_row(self, index, row, cols_json):
         return self._sorted_row_index(index) \
                + self._sorted_row_values(row, cols_json)
 
+    # The next few functions should be moved into data_frame.
     def _sorted_row_index(self, index) -> List:
         index_str = tfmt.fmt_dt(
             index.to_pydatetime(),
@@ -334,10 +310,10 @@ class DataSet(object):
         return [index_str]
 
     def _sorted_row_values(self, row, cols_json) -> List:
-        return [self._fmt_pd_val_for_json(row[colmn[NAME]])
+        return [self._fmt_val_for_json(row[colmn[NAME]])
                 for colmn in cols_json[IDX_COL_POSITION + 1:]]
 
-    def _fmt_pd_val_for_json(self, val):
+    def _fmt_val_for_json(self, val):
         if isinstance(val, np.int64):
             ret = int(val)
         elif isinstance(val, np.float64):
@@ -378,14 +354,10 @@ class DataSet(object):
         """
         self.corrs = ''
         if len(self.cols) >= MIN_CORR_COLS:
-            if self.dframe is not None:
-                self.corrs = self.dframe.calc_corrs()
-            else:
-                corr_df = self.data.corr()
-                self.corrs = corr_df.to_csv(sep=STATS_SEP, index=1)
+            self.corrs = self.dframe.calc_corrs()
 
     def get_last_date(self):
-        return tfmt.np_dt_to_str(self.data.index.values[-1])
+        return self.dframe.get_last_date()
 
     def _fmt_pd_entry_for_json(self, entry):
         if isinstance(entry, np.int64):
@@ -407,11 +379,11 @@ class DataSet(object):
         """
         if self.is_time_series():
             date_format = tfmt.get_date_fmt(self.stype)
-            self.data.index = self.data.index.strftime(date_format)
-        return self.data.to_csv()
+            self.dframe.format_dates(date_format)
+        return self.dframe.to_csv()
 
     def iterrows(self):
-        return self.data.iterrows()
+        return self.dframe.iterrows()
 
     def get_name(self) -> str:
         """
@@ -430,7 +402,7 @@ class DataSet(object):
         """
         Alters this DataSet to contain only data rows meeting cond.
         """
-        self.data.query(cond, inplace=True)
+        self.dframe.select_rows(cond)
 
     def select_col(self, name):
         """
@@ -439,18 +411,18 @@ class DataSet(object):
         """
         self.cols = ColSet([colmn for colmn in self.cols if colmn.get_name() ==
                             name])
-        self.data = self.data[[name]]
+        self.dframe.reduce_to_1_col(name)
 
     def rename_col(self, old_nm, new_nm):
         colmn = self.get_col_by_nm(old_nm)
         if colmn is None:
             raise IndexError(f'In rename_col {old_nm} not found.')
         colmn.set_name(new_nm)
-        self.data = self.data.rename(columns={old_nm: new_nm})
+        self.dframe.rename_col(old_nm, new_nm)
 
-    def shift_index(self, period: str):
+    def shift_dates(self, period: str):
         """
-        Updates the index values by the given period.
+        Shifts the data sets dates by the given period.
 
         For example, given the dataset
         2020-01-03   1
@@ -464,7 +436,7 @@ class DataSet(object):
         2020-01-08   2
         2020-01-15   3
         """
-        self.data.index = self.data.index + pd.Timedelta(period)
+        self.dframe.shift_dates(period)
 
     def shift_align_origin(self, origin):
         """
@@ -482,7 +454,7 @@ class DataSet(object):
                 self.stype.get_freq()
         ):
             dist = f'{tfmt.dow_diff(self.get_last_date(), origin)}D'
-            self.shift_index(dist)
+            self.shift_dates(dist)
 
     def copy(self):
         return DataSet(
@@ -494,7 +466,7 @@ class DataSet(object):
             our_hdrs=self.our_hdrs,
             api_resp_hdrs=self.api_resp_hdrs,
             cols=self.cols.copy(),
-            df=self.data.copy()
+            df=self.dframe.copy()
         )
 
     def filter_start(self, start):
@@ -503,7 +475,7 @@ class DataSet(object):
         We must return self to use this as a filter!
         """
         assert start is not None
-        self.data = self.data[self.data.index >= start]
+        self.dframe.filter_start(start)
         return self
 
     def strip_nan(self):
@@ -522,9 +494,9 @@ class DataSet(object):
         Remove rows with NaN from the top of the DataFrame until a row
         is reached without a NaN entry.
         """
-        for index, row in self.data.iterrows():
+        for index, row in self.dframe.iterrows():
             if row.isnull().values.any():
-                self.data.drop(index, inplace=True)
+                self.dframe.drop_row(index)
                 continue
 
     def _remove_nan_from_bottom(self):
@@ -534,9 +506,9 @@ class DataSet(object):
         without a NaN entry is reached.
         Q: Are these two reversals expensive?
         """
-        self.data = self.data[::-1]
+        self.dframe.reverse_rows()
         self._remove_nan_from_top()
-        self.data = self.data[::-1]
+        self.dframe.reverse_rows()
 
     def orient(self, orientation: str):
         """
@@ -548,8 +520,7 @@ class DataSet(object):
         """
         Sort this DataSet.
         """
-        self.data.sort_index(ascending=sord.is_asc(order),
-                             inplace=True)
+        self.dframe.sort(order)
         self.order = order
 
     def is_sorted(self, order=sord.get_def_order()):
@@ -557,8 +528,7 @@ class DataSet(object):
         Returns True if `self` is sorted in `order`.
         False otherwise.
         """
-        df = self.data
-        return df.equals(df.sort_index(ascending=sord.is_asc(order)))
+        return self.order == order
 
     def retype_cols(self, new_type):
         """
@@ -570,9 +540,9 @@ class DataSet(object):
             self._cast_cols_to_numeric()
             # There is a Pandas bug with converting strings to Int64.
             # Thus we first have to make the col FLOAT64...
-            self.data = self.data.astype(dfr.FLOAT64)
+            self.dframe.change_type(dfr.FLOAT64)
         # and NOW we make it the type we really want:
-        self.data = self.data.astype(new_type)
+        self.dframe.change_type(new_type)
         # TODO: seek less kludgy work-around;
         # check if pandas fixed this
 
@@ -580,12 +550,13 @@ class DataSet(object):
         """
         Casts columns to numeric. Non-numeric entries are changed to NaN.
         """
-        for col_nm in self.data:
-            self.data[col_nm] = dfr.make_col_numeric(self.data[col_nm])
+        for col_nm in self.dframe:
+            self.dframe[col_nm] = dfr.make_col_numeric(self.dframe[col_nm])
 
     def format_cols(self, fmt):
-        for col_nm in self.data:
-            self.data[col_nm] = self.data[col_nm].map(lambda x: f'{x:{fmt}}')
+        for col_nm in self.dframe:
+            self.dframe[col_nm] = self.dframe[col_nm].map(lambda x:
+                                                          f'{x:{fmt}}')
             # why do we make the new type OBJECT?
             self.get_col_by_nm(col_nm).set_type(col.OBJECT)
 
@@ -598,7 +569,7 @@ class DataSet(object):
         """
         Breakout data to fit a shorter time frame.
         """
-        self.data = dfr.concat([
+        self.dframe = dfr.concat([
             self._l2s_col(
                 col_nm,
                 self.dtype,
@@ -606,8 +577,8 @@ class DataSet(object):
                 stype_str,
                 origin
             )
-            for col_nm in self.data
-        ], axis=dfr.PANDAS_COL_AXIS)
+            for col_nm in self.dframe
+        ], axis=dfr.COL_AXIS)
         self.stype = styp.SType(stype_str)
 
     def _l2s_col(self,
@@ -634,7 +605,7 @@ class DataSet(object):
         col = self.get_col_by_nm(col_nm)
         # out of caution, make a deep copy of the series
         # todo: determine if this is really necessary
-        series = copy.deepcopy(self.data[col_nm])
+        series = copy.deepcopy(self.dframe[col_nm])
         # todo: use the func arg if given one
         func = _L2S_METHODS[col.get_domain()]
         return func(series, dtype, stype_str, self.stype, origin)
@@ -650,7 +621,7 @@ class DataSet(object):
         if tfmt.is_weekly(self.stype.get_unit(), freq) \
                 and origin.lower() in tfmt.DOW_TO_ISO_CODE:
             fmt = tfmt.get_date_fmt(self.stype)
-            first_date = self.data.index[0].strftime(fmt)
+            first_date = self.dframe.format_origin(fmt)
             origin = tfmt.day_of_week_origin(weekday=origin,
                                              ref_date=first_date)
         return origin
@@ -671,18 +642,10 @@ class DataSet(object):
 
         self.stype = styp.SType(styp_str)
         origin = self._prepare_origin(origin)
-        self.data = dfr.concat([
-            _s2l_col(
-                self.get_col_by_nm(col_nm),
-                self.data[col_nm],
-                styp_str,
-                func,
-                origin,
-                label,
-                closed
-            )
-            for col_nm in self.data
-        ], axis=dfr.PANDAS_COL_AXIS)
+        self.dframe = dfr.concat([_s2l_col(self.get_col_by_nm(col_nm),
+                                           self.dframe[col_nm], styp_str, func,
+                                           origin, label, closed) for col_nm in
+                                  self.dframe], axis=dfr.COL_AXIS)
         self.floor()
 
     def set_period(self, stype):
@@ -704,7 +667,7 @@ class DataSet(object):
 
     def is_col_all_null(self, col_idx):
         col_nm = self.get_col_name(col_idx)
-        return self.data[col_nm].isnull().all()
+        return self.dframe.is_col_all_null(col_nm)
 
     def _floor_month(self):
         """
@@ -723,8 +686,6 @@ class DataSet(object):
         Adjust index dates back to first day of each quarter.
         """
         self.dframe.floor_quarter()
-        self.data.index = self.data.index.to_period(f'1{tfmt.QUARTER}')
-        self.data.index = self.data.index.to_timestamp()
 
     def floor(self):
         """
@@ -989,7 +950,7 @@ def _drop_cols(api: dict, df: pd.DataFrame):
     if cols_to_drop:
         df.drop(
             labels=list(cols_to_drop),
-            axis=dfr.PANDAS_COL_AXIS,
+            axis=dfr.COL_AXIS,
             inplace=True
         )
 
@@ -1001,7 +962,7 @@ def _drop_cols_deprecated(api: dict, df: pd.DataFrame) -> pd.DataFrame:
     col_nms = set(api.get(DROP_COLS, [])).intersection(set(df.columns))
     return df.drop(
         labels=list(col_nms),
-        axis=dfr.PANDAS_COL_AXIS
+        axis=dfr.COL_AXIS
     )
 
 
@@ -1041,11 +1002,13 @@ def entry_is_null(entry):
 
 # to make it east for other modules to create a DataSet for
 # testing, we are going to build some scaffolding here:
+TEST_START_DATE = '2020-01-01'
+
 TEST_COL_NM = 'a'
 TEST_COL2_NM = 'b'
 TEST_RESP_JSON = {
     "observations": [
-        {"date": "2020-01-01",
+        {"date": TEST_START_DATE,
          TEST_COL_NM: 1,
          TEST_COL2_NM: 3,
          },
@@ -1056,7 +1019,7 @@ TEST_RESP_JSON = {
     ]
 }
 
-TEST_DATE_INDEX = dfr.DateIndex(start='2020-01-01',
+TEST_DATE_INDEX = dfr.DateIndex(start=TEST_START_DATE,
                                 periods=3,
                                 freq=styp.ALT_MONTHLY,
                                 name=dtyp.DATE)
@@ -1068,6 +1031,8 @@ TEST_SERIES = pd.Series(
 )
 TEST_DSERS = dfr.DataSeries(TEST_SERIES)
 
+TEST_DS1_VAL1 = dfr.TEST_DFR_VAL1
+TEST_DS1_VAL2 = dfr.TEST_DFR_VAL2
 # todo: these datasets have an end-of-month frequency
 #   we typically work with beginning-of-month frequencies.
 #   It's probably worth changing these test datasets so they fall
@@ -1299,7 +1264,7 @@ def _disamb_col_names(ds1: DataSet, ds2: DataSet):
 
     """
     for colmn in ds1.cols:
-        if colmn.get_name() in ds2.data:
+        if colmn.get_name() in ds2.dframe:
             repeat_nm = colmn.get_name()
             _gen_new_col_nm(ds1, repeat_nm)
             _gen_new_col_nm(ds2, repeat_nm)
@@ -1322,7 +1287,7 @@ def _get_merge_descr(ds1: DataSet, ds2: DataSet):
 
 
 def _no_common_index(dss: List[DataSet]) -> bool:
-    indices = [dset.data.index for dset in dss]
+    indices = [dset.get_index() for dset in dss]
     shared_idx = functools.reduce(
         lambda idx, other_idx: idx.intersection(other_idx),
         indices

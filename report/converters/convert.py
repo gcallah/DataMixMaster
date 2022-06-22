@@ -21,7 +21,7 @@ def convert(dset: ds.DataSet, fmt: str, sort=False, **kwargs):
 
 
 def to_json(dset: ds.DataSet, sort=False, **kwargs):
-    return dset.to_json(sort)
+    return dset.to_json()
 
 
 def to_csv(dset: ds.DataSet, **kwargs):

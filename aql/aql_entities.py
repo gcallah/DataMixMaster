@@ -245,9 +245,9 @@ class AQLIndexShift(AQLField):
         """
         Shifts a DataSet's index.
         """
-        # print(f"Shift DataSet index.")
+        # print(f"Shift DataSet dates.")
         dset = kwargs[DS]
-        dset.shift_index(self.value)
+        dset.shift_dates(self.value)
         return dset
 
 
