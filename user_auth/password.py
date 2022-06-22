@@ -91,7 +91,7 @@ def _nullify_pw_reset_token(user):
 
 def _valid_reset_tok(user: User, token: str, is_mongo=False) -> bool:
     if is_mongo:
-        return mdb_usr.valid_reset_tok(user, token)
+        return mdb_usr.valid_reset_tok(user.email, token)
     else:
         if not user.pw_reset_tok or not user.pw_reset_tok_issue_time:
             return False
