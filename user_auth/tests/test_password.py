@@ -33,7 +33,7 @@ def test_req_pw_reset_token(tables, user):
     """
     Tests that we properly create a password reset token.
     """
-    token, _ = create_pw_reset_token(user.email)
+    token = create_pw_reset_token(user.email)
     user = mdls.User.get(user.email)
     assert hash_pw(user.pw_reset_salt, token) == user.pw_reset_tok
 
@@ -42,8 +42,8 @@ def test_reset_pw(tables, user):
     """
     Tests that we reset a password in the correct circumstances.
     """
-    token, _ = create_pw_reset_token(user.email)
-    reset_pw(user_id=user.id, token=token, new_pw='new pw')
+    token = create_pw_reset_token(user.email)
+    reset_pw(email=user.email, token=token, new_pw='new pw')
     user = mdls.User.get(user.email)
     assert user.password == hash_pw(user.salt, 'new pw')
     assert user.pw_reset_tok is None
@@ -57,7 +57,7 @@ def test_null_pw_reset_token(tables, user):
     """
     assert user.pw_reset_tok is None
     with pytest.raises(wz.Unauthorized):
-        reset_pw(user_id=user.id, token=None, new_pw='new pw')
+        reset_pw(email=user.email, token=None, new_pw='new pw')
 
 
 def test_reset_wrong_token(tables, user):
@@ -65,9 +65,9 @@ def test_reset_wrong_token(tables, user):
     Tests that we do not reset
     """
     orig_pw = user.password
-    token, _ = create_pw_reset_token(user.email)
+    token = create_pw_reset_token(user.email)
     with pytest.raises(wz.Unauthorized):
-        reset_pw(user_id=user.id, token="incorrect", new_pw='new pw')
+        reset_pw(email=user.email, token="incorrect", new_pw='new pw')
     user = mdls.User.get(user.email)
     assert user.password == orig_pw
 
@@ -81,9 +81,9 @@ def test_expired_pw_reset_tok(mock_now, tables, user):
     mock_now.return_value = datetime.utcnow()
     signup(email, 'pw', fname='fn', lname='ln')
     user = mdls.User.get(email)
-    tok, _ = create_pw_reset_token(email)
+    tok = create_pw_reset_token(email)
     mock_now.return_value = user.issue_time + PW_RESET_TOK_TTL + timedelta(
         minutes=1
     )
     with pytest.raises(wz.Unauthorized):
-        reset_pw(user.id, tok, 'new pw')
+        reset_pw(user.email, tok, 'new pw')

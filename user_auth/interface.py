@@ -66,11 +66,10 @@ def pw_reset_tok(args: dict):
     """
     Generates and emails new password reset token.
     """
-    tok, user_id = pw.create_pw_reset_token(args[EMAIL])
-    if not user_id:
-        raise ValueError('User not found')
+    tok = pw.create_pw_reset_token(args[EMAIL])
+    if not tok:
+        raise ValueError('Could not create password reset token')
     emailer.send_pw_reset(
-        user_id,
         tok,
         args[EMAIL],
         settings.PW_RESET_TOK_TTL.seconds // 60
