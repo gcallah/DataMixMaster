@@ -15,7 +15,6 @@ SMTP_SERV_HOST = os.getenv('SMTP_SERV_HOST')
 
 
 def send_pw_reset(
-        user_id: int,
         reset_tok: str,
         user_email: str,
         tok_ttl_minutes: int
@@ -36,7 +35,7 @@ def send_pw_reset(
 </p>
 
 <p>
-  <a href="{BASE_URL}?id={user_id}&pw_reset_token={reset_tok}">
+  <a href="{BASE_URL}?id={user_email}&pw_reset_token={reset_tok}">
   Click here to reset your password.
   </a>
 </p>
