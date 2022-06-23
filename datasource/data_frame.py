@@ -16,10 +16,10 @@ import datasource.dtype as dtyp
 import datasource.stype as styp
 import datasource.primary_key as pk
 import datasource.time_fmts as tfmt
+import datasource.sort_order as sord
 
-# these two modules must move into this package!
+# this module must move into this package!
 import report.discover_key as dkey
-import report.sort_order as sord
 
 # Pandas constants:
 IDX_AXIS = 0
@@ -30,7 +30,7 @@ FLOAT64 = col.FLOAT64
 INT64 = col.INT64
 PANDAS_INT64 = col.PANDAS_INT64
 VALID_LABELS = ['right', 'left']
-VALID_CLOSED = ['right', 'left']
+VALID_CLOSED = VALID_LABELS
 REINDEX_METHOD = 'bfill'
 REINDEX_LIMIT = 1
 PANDAS_TABLE_ORIENT_DATA = 'data'
@@ -544,9 +544,10 @@ def set_defaults(date_parts: dict):
         date_parts[Y] = str(datetime.today().year)
 
 
+TEST_DFR_LEN = 2
 TEST_COL_NM = 'a'
 
-TEST_DATE_INDEX = DateIndex(start='2020-01-01', periods=2,
+TEST_DATE_INDEX = DateIndex(start='2020-01-01', periods=TEST_DFR_LEN,
                             freq=styp.MONTHLY, name=dtyp.DATE)
 
 TEST_DF = pd.DataFrame(columns=[TEST_COL_NM],

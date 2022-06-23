@@ -7,8 +7,8 @@ from unittest.mock import patch
 import pytest
 
 import datasource.stype as styp
+import datasource.sort_order as sord
 import report.data_set as ds
-import report.sort_order as sord
 import aql
 import aql.new_ds_from_old as newds
 import aql.parse as prs

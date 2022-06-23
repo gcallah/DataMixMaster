@@ -48,6 +48,26 @@ def test_get_str_dates():
         assert isinstance(parse(sdate), dt.datetime)
 
 
+"""
+DataFrame tests.
+"""
+
+def test_get_val():
+    assert dfr.TEST_DFR.get_val(dfr.TEST_COL_NM, 0) == dfr.TEST_DFR_VAL1
+
+
+def test_data_frame_len():
+    assert len(dfr.TEST_DFR) == dfr.TEST_DFR_LEN
+
+
+def test_data_frame_str():
+    assert isinstance(str(dfr.TEST_DFR), str)
+
+
+def test_data_frame_getitem():
+    assert isinstance(dfr.TEST_DFR[dfr.TEST_COL_NM], pd.Series)
+
+
 def test_add_cols():
     my_df = dfr.TEST_DFR.copy()
     dfr.add_cols({'new_col': 'new_val'}, my_df)

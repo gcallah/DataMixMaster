@@ -4,7 +4,7 @@ What a client needs to send to get a report.
 import common.form_filler as ff
 import datasource.data_fmts as dfmt
 import datasource.stype as styp
-import report.sort_order as sord
+import datasource.sort_order as sord
 
 # These should be eliminated once we cutover to form_filler style.
 TYPE = 'type'

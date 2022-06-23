@@ -34,7 +34,7 @@ import datasource.time_fmts as tfmt
 from datasource.parse_resp import extract_df, ORIENTATION, DEF_ORIENTATION
 import datasource.data_frame as dfr
 
-import report.sort_order as sord
+import datasource.sort_order as sord
 
 
 from exceptions.exceptions import DTypeMismatchError, STypeMismatchError

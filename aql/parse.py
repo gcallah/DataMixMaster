@@ -10,8 +10,8 @@ from typing import Union
 
 import yaml
 
+import datasource.sort_order as sord
 import report.rpt_params as rparam
-import report.sort_order as sord
 
 from common.log import log_info
 
