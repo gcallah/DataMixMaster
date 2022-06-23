@@ -161,7 +161,7 @@ def test_get_api_info(api):
     assert resp.status_code == OK
 
 
-def test_fetch_get_api_ids(api):
+def test_get_api_id(api):
     """
     Test that we can fetch from a single api from GET /fetch_data
     """

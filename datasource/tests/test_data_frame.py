@@ -49,7 +49,7 @@ def test_get_str_dates():
 
 
 def test_add_cols():
-    my_df = dfr.TEST_DF.copy()
+    my_df = dfr.TEST_DFR.copy()
     dfr.add_cols({'new_col': 'new_val'}, my_df)
     assert 'new_col' in my_df
 
@@ -64,8 +64,8 @@ def test_make_pk():
 
 
 def test_merge_dframes():
-    res_df = dfr.merge_dframes(dfr.TEST_DF, dfr.TEST_DF, dtyp.DATE)
-    assert isinstance(res_df, pd.DataFrame)
+    res_df = dfr.merge_dframes(dfr.TEST_DFR, dfr.TEST_DFR, dtyp.DATE)
+    assert isinstance(res_df, dfr.DataFrame)
 
 
 GOOD_CSV = StringIO(
@@ -81,8 +81,8 @@ Year, Porgie Tirebiter References
 )
 
 
-def test_read_csv():
-    assert isinstance(dfr.read_csv(GOOD_CSV), pd.DataFrame)
+def test_from_csv():
+    assert isinstance(dfr.DataFrame.from_csv(GOOD_CSV), dfr.DataFrame)
 
 
 GOOD_JSON = {
@@ -131,5 +131,5 @@ GOOD_HTML = """
 """
 
 
-def test_read_html():
-    assert isinstance(dfr.read_html(GOOD_HTML), pd.DataFrame)
+def test_from_html():
+    assert isinstance(dfr.DataFrame.from_html(GOOD_HTML), dfr.DataFrame)

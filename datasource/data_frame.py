@@ -7,6 +7,7 @@ pandas DataFrame) should be hidden from all the rest of the code.
 """
 
 from datetime import datetime
+import json
 
 import pandas as pd
 
@@ -174,16 +175,19 @@ class DataSeries():
         self.series.index = self.series.index - YEAR_BEGIN_OFFSET
 
 
-"""
-Most of these functions should probably move into our
-DataFrame class.
-"""
-
-
 class DataFrame():
     """
     This class will both wrap and simplify our usage of pandas DataFrames.
     """
+
+    @classmethod
+    def from_html(cls, text, table_num=0):
+        """
+        Pandas returns a list of DataFrames, one for each
+        table. We grab the first one.
+        """
+        return cls(pd_df=pd.read_html(text)[table_num])
+
     @classmethod
     def from_csv(cls, path, header=CSV_HDR_DEFAULT, index_col=None):
         """
@@ -538,19 +542,6 @@ def set_defaults(date_parts: dict):
     """
     if Y not in date_parts:
         date_parts[Y] = str(datetime.today().year)
-
-
-"""
-Readers for various formats:
-"""
-
-
-def read_html(text, table_num=0):
-    """
-    Pandas return a list of DataFrames, one for each
-    table.
-    """
-    return pd.read_html(text)[table_num]
 
 
 TEST_COL_NM = 'a'

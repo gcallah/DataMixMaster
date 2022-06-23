@@ -739,7 +739,7 @@ def dset_from_raw_data(api_id: str) -> Optional[DataSet]:
         cols = _col_dset_deprecated(api_info, df)
     return DataSet(
         api_info.get(NAME),
-        df,
+        dfr.DataFrame(pd_df=df),
         api_info.get(STYPE),
         descr=api_info.get(DESCR),
         tag=str(api_id),
