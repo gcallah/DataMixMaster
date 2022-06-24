@@ -111,7 +111,7 @@ def test_get_last_date():
 
 
 def test_pk_by_col_nm():
-    assert isinstance(pk.pk_by_col_nm(dfr.TEST_COL_NM, dfr.TEST_DF),
+    assert isinstance(pk.pk_by_col_nm(dfr.TEST_COL_NM, dfr.TEST_PD_DF),
                       pd.DataFrame)
 
 

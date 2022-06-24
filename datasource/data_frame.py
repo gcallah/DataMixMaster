@@ -6,20 +6,19 @@ a DataSet's data, and the underlying representation (e.g., a
 pandas DataFrame) should be hidden from all the rest of the code.
 """
 
+from copy import deepcopy
 from datetime import datetime
 import json
 
 import pandas as pd
 
 import datasource.col as col
+import datasource.discover_key as dkey
 import datasource.dtype as dtyp
 import datasource.stype as styp
 import datasource.primary_key as pk
 import datasource.time_fmts as tfmt
 import datasource.sort_order as sord
-
-# this module must move into this package!
-import report.discover_key as dkey
 
 # Pandas constants:
 IDX_AXIS = 0
@@ -544,18 +543,19 @@ def set_defaults(date_parts: dict):
         date_parts[Y] = str(datetime.today().year)
 
 
+TEST_START_DATE = '2020-01-01'
 TEST_DFR_LEN = 2
 TEST_COL_NM = 'a'
 
-TEST_DATE_INDEX = DateIndex(start='2020-01-01', periods=TEST_DFR_LEN,
+TEST_DATE_INDEX = DateIndex(start=TEST_START_DATE, periods=TEST_DFR_LEN,
                             freq=styp.MONTHLY, name=dtyp.DATE)
 
-TEST_DF = pd.DataFrame(columns=[TEST_COL_NM],
-                       data=[1, 2],
-                       index=TEST_DATE_INDEX.get_index())
+TEST_PD_DF = pd.DataFrame(columns=[TEST_COL_NM],
+                          data=[1, 2],
+                          index=deepcopy(TEST_DATE_INDEX).get_index())
 
 TEST_DFR_VAL1 = 1
 TEST_DFR_VAL2 = 2
 TEST_DFR = DataFrame(cols=[TEST_COL_NM],
                      data=[TEST_DFR_VAL1, TEST_DFR_VAL2],
-                     index=TEST_DATE_INDEX.get_index())
+                     index=deepcopy(TEST_DATE_INDEX).get_index())

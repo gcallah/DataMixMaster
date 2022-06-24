@@ -4,6 +4,7 @@ Tests for our data_frame package.
 """
 
 from io import StringIO
+from copy import deepcopy
 import datetime as dt
 # for testing string dates:
 from dateutil.parser import parse
@@ -21,6 +22,11 @@ import datasource.stype as styp
 START = dt.datetime(2000, 1, 1)
 END = dt.datetime(2022, 1, 1)
 BAD_START = dt.datetime(2024, 1, 1)
+
+
+"""
+DateIndex tests.
+"""
 
 
 def test_init_date_range():
@@ -52,39 +58,48 @@ def test_get_str_dates():
 DataFrame tests.
 """
 
-def test_get_val():
-    assert dfr.TEST_DFR.get_val(dfr.TEST_COL_NM, 0) == dfr.TEST_DFR_VAL1
+
+@pytest.fixture(scope='function')
+def new_dframe():
+    return dfr.DataFrame(cols=[dfr.TEST_COL_NM],
+                         data=[dfr.TEST_DFR_VAL1, dfr.TEST_DFR_VAL2],
+                         index=deepcopy(dfr.TEST_DATE_INDEX).get_index())
 
 
-def test_data_frame_len():
-    assert len(dfr.TEST_DFR) == dfr.TEST_DFR_LEN
+def test_get_val(new_dframe):
+    assert new_dframe.get_val(dfr.TEST_COL_NM, 0) == dfr.TEST_DFR_VAL1
 
 
-def test_data_frame_str():
-    assert isinstance(str(dfr.TEST_DFR), str)
+def test_data_frame_len(new_dframe):
+    assert len(new_dframe) == dfr.TEST_DFR_LEN
 
 
-def test_data_frame_getitem():
-    assert isinstance(dfr.TEST_DFR[dfr.TEST_COL_NM], pd.Series)
+def test_data_frame_str(new_dframe):
+    assert isinstance(str(new_dframe), str)
 
 
-def test_add_cols():
-    my_df = dfr.TEST_DFR.copy()
-    dfr.add_cols({'new_col': 'new_val'}, my_df)
-    assert 'new_col' in my_df
+def test_data_frame_getitem(new_dframe):
+    assert isinstance(new_dframe[dfr.TEST_COL_NM], pd.Series)
+
+
+def test_add_cols(new_dframe):
+    dfr.add_cols({'new_col': 'new_val'}, new_dframe)
+    assert 'new_col' in new_dframe
 
 
 def test_make_pk():
     """
     Make sure that after we make the primary key, we have a DatetimeIndex.
     """
-    my_df = dfr.TEST_DF.copy()
+    my_df = dfr.TEST_PD_DF.copy()
     modified_df = dfr.make_pk(dsrc.GOOD_DSRC_JSON, my_df)
     assert isinstance(modified_df.index, pd.DatetimeIndex)
 
 
 def test_merge_dframes():
-    res_df = dfr.merge_dframes(dfr.TEST_DFR, dfr.TEST_DFR, dtyp.DATE)
+    this_df1 = deepcopy(dfr.TEST_DFR)
+    this_df2 = deepcopy(dfr.TEST_DFR)
+    res_df = dfr.merge_dframes(this_df1, this_df2, dtyp.DATE)
     assert isinstance(res_df, dfr.DataFrame)
 
 
@@ -107,7 +122,7 @@ def test_from_csv():
 
 GOOD_JSON = {
     "observations": [
-        {"date": "2020-01-01",
+        {"date": dfr.TEST_START_DATE,
          'a': 1,
          'b': 3,
          },
