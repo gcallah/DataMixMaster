@@ -269,11 +269,14 @@ class DataFrame():
     def set_index(self, new_index: str):
         return self.pd_df.set_index(new_index)
 
-    def to_json(self, orient=DEF_DF_JSON_ORIENT):
+    def to_json(self, date_fmt=tfmt.DAY_MON_YEAR4,
+                orient=DEF_DF_JSON_ORIENT):
+        """
+        This is probably not going to get called, since data_set
+        json the data itself.
+        """
         pd_df = self.pd_df.copy(deep=True)
-        if self.is_time_series():
-            date_format = tfmt.get_date_fmt(self.stype)
-            pd_df.index = pd_df.index.strftime(date_format)
+        pd_df.index = pd_df.index.strftime(date_fmt)
         json_str = pd_df.to_json(orient=orient)
         return json.loads(json_str)
 
@@ -556,6 +559,7 @@ TEST_PD_DF = pd.DataFrame(columns=[TEST_COL_NM],
 
 TEST_DFR_VAL1 = 1
 TEST_DFR_VAL2 = 2
+TEST_LAST_VAL = TEST_DFR_VAL2
 TEST_DFR = DataFrame(cols=[TEST_COL_NM],
                      data=[TEST_DFR_VAL1, TEST_DFR_VAL2],
                      index=deepcopy(TEST_DATE_INDEX).get_index())

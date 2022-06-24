@@ -66,6 +66,34 @@ def new_dframe():
                          index=deepcopy(dfr.TEST_DATE_INDEX).get_index())
 
 
+def test_drop_row(new_dframe):
+    """
+    Test dropping a row.
+    """
+    for index, row in new_dframe.iterrows():
+        new_dframe.drop_row(index)
+
+    # we ought to have no rows!
+    assert len(new_dframe) == 0
+
+
+def test_data_frame_to_json(new_dframe):
+    """
+    If the JSON ain't valid, dumps() will throw an exception.
+    """
+    json_str = json.dumps(new_dframe.to_json())
+    assert isinstance(json_str, str)
+
+
+def test_reverse_rows(new_dframe):
+    """
+    Test reversing the data frame's rows.
+    """
+    new_dframe.reverse_rows()
+    # the last shall be first!
+    assert new_dframe.get_val(dfr.TEST_COL_NM, 0) == dfr.TEST_LAST_VAL
+
+
 def test_get_val(new_dframe):
     assert new_dframe.get_val(dfr.TEST_COL_NM, 0) == dfr.TEST_DFR_VAL1
 
