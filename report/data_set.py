@@ -732,11 +732,7 @@ def dset_from_raw_data(api_id: str) -> Optional[DataSet]:
         cols = _get_col_info(api_info, df)
         _gen_new_col_nms(api_info, df, cols)
     else:
-        df = _drop_cols_deprecated(api_info, df)
-        df = dfr.add_cols(api_info.get(ADD_COLS, {}), df)
-        df = _gen_new_col_nms_deprecated(api_info, df)
-        df = dfr.make_pk(api_info, df)
-        cols = _col_dset_deprecated(api_info, df)
+        raise ValueError("cols missing in dset_from_raw_data()")
     return DataSet(
         api_info.get(NAME),
         dfr.DataFrame(pd_df=df),
@@ -772,21 +768,6 @@ def _get_domain(col_nm: str, api_cols: dict):
     if col_nm in api_cols:
         return api_cols[col_nm].get(col.DOMAIN, dom.DEFAULT)
     return None
-
-
-def _col_dset_deprecated(api: dict,
-                         df: pd.DataFrame) -> typing.List[Col]:
-    col_nms = list(df) if df is not None else None
-    footnotes = {col.SOURCE: api.get(col.SOURCE) or api.get(DESCR),
-                 col.LINK: api.get(col.LINK) or api.get(URL),
-                 col.DATA_DESCR: api.get(col.DATA_DESCR, col.DEF_DATA_DESCR)}
-    return [
-        Col(
-            name=col_nm,
-            footnotes=footnotes
-        )
-        for col_nm in col_nms
-    ]
 
 
 def _linear(series: pd.Series,
@@ -955,17 +936,6 @@ def _drop_cols(api: dict, df: pd.DataFrame):
         )
 
 
-def _drop_cols_deprecated(api: dict, df: pd.DataFrame) -> pd.DataFrame:
-    """
-    Remove specified columns from the DataFrame.
-    """
-    col_nms = set(api.get(DROP_COLS, [])).intersection(set(df.columns))
-    return df.drop(
-        labels=list(col_nms),
-        axis=dfr.COL_AXIS
-    )
-
-
 def _gen_new_col_nms(
         api: dict,
         df: pd.DataFrame,
@@ -985,15 +955,6 @@ def _gen_new_col_nms(
                     inplace=True
                 )
             colmn.set_name(new_name)
-
-
-def _gen_new_col_nms_deprecated(
-        api: dict,
-        df: pd.DataFrame) -> pd.DataFrame:
-    """
-    Rename DataFrame columns.
-    """
-    return df.rename(columns=api.get(RENAME_COLS, {}))
 
 
 def entry_is_null(entry):
