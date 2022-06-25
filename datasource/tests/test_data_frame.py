@@ -66,6 +66,13 @@ def new_dframe():
                          index=deepcopy(dfr.TEST_DATE_INDEX).get_index())
 
 
+def test_get_col_names(new_dframe):
+    """
+    Should return a list of column names.
+    """
+    assert dfr.TEST_COL_NM in new_dframe.get_col_names()
+
+
 def test_drop_row(new_dframe):
     """
     Test dropping a row.
@@ -115,13 +122,12 @@ def test_add_cols(new_dframe):
     assert 'new_col' in new_dframe
 
 
-def test_make_pk():
+def test_create_prim_key(new_dframe):
     """
     Make sure that after we make the primary key, we have a DatetimeIndex.
     """
-    my_df = dfr.TEST_PD_DF.copy()
-    modified_df = dfr.make_pk(dsrc.GOOD_DSRC_JSON, my_df)
-    assert isinstance(modified_df.index, pd.DatetimeIndex)
+    new_dframe.create_prim_key(dsrc.GOOD_DSRC_JSON)
+    assert isinstance(new_dframe.get_index(), pd.DatetimeIndex)
 
 
 def test_merge_dframes():

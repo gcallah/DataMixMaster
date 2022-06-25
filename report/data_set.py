@@ -723,19 +723,19 @@ def dset_from_raw_data(api_id: str) -> Optional[DataSet]:
     api_data = dsrc_repo.get_data_source_data(api_id)
     if not api_data:
         return None
-    df = extract_df(api_id, api_info, api_data)
-    if df is None:
-        return None
+    dframe = extract_df(api_id, api_info, api_data)
+    if dframe is None:
+        raise ValueError(f'No data found for {api_id=}')
     if api_info.get(API_COLS):
-        _drop_cols(api_info, df)
-        df = dfr.make_pk(api_info, df)
-        cols = _get_col_info(api_info, df)
-        _gen_new_col_nms(api_info, df, cols)
+        _drop_cols(api_info, dframe)
+        dframe.create_prim_key(api_info)
+        cols = _get_col_info(api_info, dframe)
+        _gen_new_col_nms(api_info, dframe, cols)
     else:
-        raise ValueError("cols missing in dset_from_raw_data()")
+        raise ValueError(f'cols missing in dset_from_raw_data() for {api_id=}')
     return DataSet(
         api_info.get(NAME),
-        dfr.DataFrame(pd_df=df),
+        dframe,
         api_info.get(STYPE),
         descr=api_info.get(DESCR),
         tag=str(api_id),
@@ -746,8 +746,8 @@ def dset_from_raw_data(api_id: str) -> Optional[DataSet]:
     )
 
 
-def _get_col_info(api: dict, df: pd.DataFrame) -> typing.List[Col]:
-    col_nms = list(df) if df is not None else []
+def _get_col_info(api: dict, dframe: dfr.DataFrame):
+    col_nms = dframe.get_col_names()
     footnotes = {
         col.SOURCE: api.get(col.SOURCE) or api.get(DESCR),
         col.LINK: api.get(col.LINK) or api.get(URL),
@@ -918,7 +918,7 @@ DROP_COLS = 'drop_cols'
 RENAME_COLS = 'rename_cols'
 
 
-def _drop_cols(api: dict, df: pd.DataFrame):
+def _drop_cols(api: dict, dframe: dfr.DataFrame):
     """
     Remove specified columns from the DataFrame.
     """
@@ -927,33 +927,25 @@ def _drop_cols(api: dict, df: pd.DataFrame):
         col_nm for col_nm in api_cols
         if api_cols[col_nm].get(DROP, False)
     ]
-    cols_to_drop = set(cols_to_drop).intersection(set(df.columns))
     if cols_to_drop:
-        df.drop(
-            labels=list(cols_to_drop),
-            axis=dfr.COL_AXIS,
-            inplace=True
-        )
+        dframe.drop_cols(cols_to_drop)
 
 
 def _gen_new_col_nms(
         api: dict,
-        df: pd.DataFrame,
+        dframe: dfr.DataFrame,
         cols: typing.List[Col]
 ):
     """
-    Rename a Dataframe's columns and a DataSet's columns.
+    Rename the report's columns.
     """
     api_cols = api.get(API_COLS)
     for colmn in cols:
         col_nm = colmn.get_name()
         if col_nm in api_cols:
             new_name = api_cols[col_nm].get(col.RENAME, False)
-            if new_name is not None:
-                df.rename(
-                    columns={col_nm: new_name},
-                    inplace=True
-                )
+            if new_name:
+                dframe.rename_col(col_nm, new_name)
             colmn.set_name(new_name)
 
 

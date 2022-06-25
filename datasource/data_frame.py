@@ -263,6 +263,12 @@ class DataFrame():
     def drop_row(self, index):
         self.pd_df.drop(index, inplace=True)
 
+    def drop_cols(self, col_list):
+        return self.pd_df.drop(labels=col_list, axis=COL_AXIS, inplace=True)
+
+    def rename_cols(self, rename_dict):
+        self.pd_df.rename(columns=rename_dict, inplace=True)
+
     def reverse_rows(self):
         self.pd_df = self.pd_df[::-1]
 
@@ -301,6 +307,9 @@ class DataFrame():
     def format_origin(self, fmt):
         return self.pd_df.index[0].strftime(fmt)
 
+    def get_col_names(self):
+        return list(self.pd_df)
+
     def is_col_all_null(self, col_nm):
         return self.pd_df[col_nm].isnull().all()
 
@@ -331,6 +340,19 @@ class DataFrame():
 
     def floor_year(self):
         self.pd_df.index = self.pd_df.index - YEAR_BEGIN_OFFSET
+
+    def create_prim_key(self, api_info):
+        key_type = api_info.get(KEY_TYPE, DEF_KEY_TYPE)
+        if key_type == NO_OP:
+            return
+        if key_type == DISCOVER:
+            self.pd_df = dkey.discover(api_info, self.pd_df)
+        elif key_type == BY_COL_NM:
+            self.pd_df = _by_column_name(api_info, self.pd_df)
+        elif key_type == MULTI_COL_DATETIME:
+            self.pd_df = _multi_col_datetime(api_info, self.pd_df)
+        self.pd_df = _format(api_info, self.pd_df)
+        self.pd_df = self.pd_df.sort_index()
 
 
 def is_null(thing):
@@ -389,17 +411,6 @@ def add_cols(cols_to_add: dict, df: pd.DataFrame):
     return df
 
 
-def make_pk(api_info: dict, df: pd.DataFrame) -> pd.DataFrame:
-    """
-    Finds and creates a DataFrame's index from a DataFrame's columns.
-    """
-    key_type = api_info.get(KEY_TYPE, DEF_KEY_TYPE)
-    methods = _KEY_TYPE_METHODS[key_type]
-    for method in methods:
-        df = method(api_info, df)
-    return df
-
-
 def _by_column_name(api_info: dict, df: pd.DataFrame) -> pd.DataFrame:
     return pk.pk_by_col_nm(col_nm=api_info.get('pk_nm'), df=df)
 
@@ -436,21 +447,6 @@ def _type_index(dtype, stype_str, df, pk_fmt):
         str_index = dt_index.strftime(fmt)
         df.index = pd.to_datetime(str_index)
     return df
-
-
-def _sort_df_idx(_: dict, df: pd.DataFrame):
-    """
-    Sorts DataFrame index.
-    """
-    return df.sort_index()
-
-
-_KEY_TYPE_METHODS = {
-    DISCOVER: [dkey.discover, _format, _sort_df_idx],
-    BY_COL_NM: [_by_column_name, _format, _sort_df_idx],
-    MULTI_COL_DATETIME: [_multi_col_datetime, _format, _sort_df_idx],
-    NO_OP: []
-}
 
 
 PK_TOKENS = 'pk_tokens'

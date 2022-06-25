@@ -1,19 +1,15 @@
 # Copyright © 2020 API MixMaster LLC. All rights reserved.
 
-from unittest.mock import Mock
-
 import pytest
-import pandas as pd
 
 import datasource.stype as styp
 import datasource.dtype as dtyp
+import datasource.data_frame as dfr
 import datasource.parse_resp as rp
 from datasource.parse_resp import (
     COL_HDR_PATH, COL_HDR_KIND,
     get_col_names, KEY, VALUE,
-    SEPARATE_LIST, FIRST_DATA_ELEMENT, SUBSEQUENT_DATA_ELEMENTS, extract_df,
-    HORIZONTAL
-)
+    SEPARATE_LIST, FIRST_DATA_ELEMENT, SUBSEQUENT_DATA_ELEMENTS, extract_df)
 
 HTTP_OK = 200
 CLIENT_ERROR = 400
@@ -443,6 +439,7 @@ def test_bad_col_hdr_path():
 def test_get_data_from_index_keyed():
     """
     Test that we can extract a dataframe from an index-keyed response.
+    Test is heavily implementation dependent: must be re-written!
     """
     api = dict(
         active=True,
@@ -456,11 +453,11 @@ def test_get_data_from_index_keyed():
         data_path=[],
         data_kind=rp.INDEX_KEYED,
     )
-    expected_df = pd.DataFrame(data=[["2020-01-01", 1, 2],
-                                     ["2020-01-02", 0, 3]],
-                               columns=[rp.TEMP_IDX_NM, "col a", "col b"])
+    expected_df = dfr.DataFrame(data=[["2020-01-01", 1, 2], ["2020-01-02", 0,
+                                                             3]],
+                                cols=[rp.TEMP_IDX_NM, "col a", "col b"])
     actual_df = extract_df(FAKE_API_ID, api, INDEX_KEYED_JSON)
-    assert actual_df.equals(expected_df)
+    assert actual_df == expected_df
 
 
 def test_get_data_from_values():
@@ -505,11 +502,12 @@ def test_get_data_from_values():
             }
         ]
     }
-    expected_df = pd.DataFrame(data=[["data point 1", 0, 1, 2, 3],
-                                     ["data point 2", 0, 1, 2, 3]],
-                               columns=["these", "are", "the", "col", "names"])
+    expected_df = dfr.DataFrame(data=[["data point 1", 0, 1, 2, 3],
+                                      ["data point 2", 0, 1, 2, 3]],
+                                cols=["these", "are", "the", "col",
+                                         "names"])
     actual_df = extract_df(FAKE_API_ID, api, mock_resp_json)
-    assert actual_df.equals(expected_df)
+    assert actual_df == expected_df
 
 
 def test_get_data_from_subsequent_elements():
@@ -561,11 +559,12 @@ def test_get_data_from_subsequent_elements():
             }
         ]
     }
-    expected_df = pd.DataFrame(data=[["data point 1", 0, 1, 2, 3],
-                                     ["data point 2", 0, 1, 2, 3]],
-                               columns=["these", "are", "the", "col", "names"])
+    expected_df = dfr.DataFrame(data=[["data point 1", 0, 1, 2, 3],
+                                      ["data point 2", 0, 1, 2, 3]],
+                                cols=["these", "are", "the", "col",
+                                         "names"])
     actual_df = extract_df(FAKE_API_ID, api, mock_resp_json)
-    assert actual_df.equals(expected_df)
+    assert actual_df == expected_df
 
 
 def test_get_data_from_separate_list():
@@ -617,11 +616,11 @@ def test_get_data_from_separate_list():
             }
         ]
     }
-    expected_df = pd.DataFrame(data=[["data point 1", 0, 1, 2, 3],
-                                     ["data point 2", 0, 1, 2, 3]],
-                               columns=["these", "are", "the", "col", "names"])
+    expected_df = dfr.DataFrame(data=[["data point 1", 0, 1, 2, 3],
+                                      ["data point 2", 0, 1, 2, 3]],
+                                cols=["these", "are", "the", "col", "names"])
     actual_df = extract_df(FAKE_API_ID, api, mock_resp_json)
-    assert actual_df.equals(expected_df)
+    assert actual_df == expected_df
 
 
 def test_no_data_path():
@@ -840,8 +839,8 @@ def test_extract_list_2nd_dict_vals():
         api,
         LIST_2ND_DICT
     )
-    expected_df = pd.DataFrame(data=[["2020-01-01", 1, 2],
-                                     ["2020-01-02", 3, 4]],
-                               columns=["date", "col a", "col b"])
+    expected_df = dfr.DataFrame(data=[["2020-01-01", 1, 2],
+                                      ["2020-01-02", 3, 4]],
+                                cols=["date", "col a", "col b"])
 
-    assert df.equals(expected_df)
+    assert df == expected_df
