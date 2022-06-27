@@ -7,6 +7,7 @@ from exceptions.exceptions import UserAlreadyExists
 from user_auth.models import User
 from user_auth.signup import signup
 from user_auth.tests.helpers import gen_email
+import data.users as usr
 
 
 def test_signup_happy_path(tables):
@@ -21,8 +22,12 @@ def test_signup_happy_path(tables):
         fname='g',
         lname='c'
     )
-    user = User.get(email)
-    assert user.num_logins == 1
+    assert User.get(email)
+    assert usr.fetch_user(email)
+
+def test_signup_initial_login():
+    # TODO: Test that the initial signup also logs the user in.
+    pass
 
 
 def test_singup_already_exists(session):
@@ -31,13 +36,12 @@ def test_singup_already_exists(session):
     who already exists.
     """
     email = gen_email()
-    User(
+    signup(
         email=email,
-        first_name='s',
-        last_name='c',
-        password='pw',
-        salt='salt',
-    ).save()
+        pw='someotherpw',
+        fname='s',
+        lname='c',
+    )
     with pytest.raises(UserAlreadyExists):
         signup(
             email=email,

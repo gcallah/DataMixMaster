@@ -3,7 +3,7 @@
 Tests for sort_orders.py.
 """
 
-import report.sort_order as sord
+import datasource.sort_order as sord
 
 
 def test_get_order_map():

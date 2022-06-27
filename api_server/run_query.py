@@ -13,9 +13,9 @@ from pathlib import Path
 from flask import Response, make_response, Request
 
 import common.log as lg
+import datasource.sort_order as sord
 import report.rpt_params as rparam
 import report.rpt as rpt
-import report.sort_order as sord
 from report.data_set import DataSet
 from exceptions.exceptions import (
     UnknownSubprocessError, SubprocessError

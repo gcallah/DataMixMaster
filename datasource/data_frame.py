@@ -6,33 +6,38 @@ a DataSet's data, and the underlying representation (e.g., a
 pandas DataFrame) should be hidden from all the rest of the code.
 """
 
+from copy import deepcopy
 from datetime import datetime
+import json
 
 import pandas as pd
 
 import datasource.col as col
+import datasource.discover_key as dkey
 import datasource.dtype as dtyp
 import datasource.stype as styp
 import datasource.primary_key as pk
 import datasource.time_fmts as tfmt
-
-import report.discover_key as dkey
+import datasource.sort_order as sord
 
 # Pandas constants:
-PANDAS_IDX_AXIS = 0
-PANDAS_COL_AXIS = 1
+IDX_AXIS = 0
+COL_AXIS = 1
 YEAR_BEGIN_OFFSET = pd.tseries.offsets.YearBegin(1)
 LINEAR = 'linear'
 FLOAT64 = col.FLOAT64
 INT64 = col.INT64
 PANDAS_INT64 = col.PANDAS_INT64
 VALID_LABELS = ['right', 'left']
-VALID_CLOSED = ['right', 'left']
+VALID_CLOSED = VALID_LABELS
 REINDEX_METHOD = 'bfill'
 REINDEX_LIMIT = 1
 PANDAS_TABLE_ORIENT_DATA = 'data'
 DEF_DF_JSON_ORIENT = 'index'
 CSV_HDR_DEFAULT = 'infer'
+MAKE_NAN = 'coerce'
+OUTER_JOIN = 'outer'
+PD_DAY = 'd'
 
 # constants dealing with keys:
 KEY_TYPE = pk.KEY_TYPE
@@ -45,6 +50,8 @@ PK_FMT = 'pk_fmt'
 
 DTYPE = dtyp.DTYPE
 STYPE = styp.STYPE
+
+STATS_SEP = '\t'
 
 
 class DateIndex():
@@ -158,8 +165,7 @@ class DataSeries():
         Adjust index dates back to the first of the month.
         """
         self.series.index = (self.series.index
-                             - pd.to_timedelta(self.series.index.day - 1,
-                                               unit='d'))
+                             - get_day_diff(self.series.index.day - 1))
 
     def _floor_year(self):
         """
@@ -168,10 +174,185 @@ class DataSeries():
         self.series.index = self.series.index - YEAR_BEGIN_OFFSET
 
 
-"""
-Most of these functions should probably move into our coming soon
-DataFrame class.
-"""
+class DataFrame():
+    """
+    This class will both wrap and simplify our usage of pandas DataFrames.
+    """
+
+    @classmethod
+    def from_html(cls, text, table_num=0):
+        """
+        Pandas returns a list of DataFrames, one for each
+        table. We grab the first one.
+        """
+        return cls(pd_df=pd.read_html(text)[table_num])
+
+    @classmethod
+    def from_csv(cls, path, header=CSV_HDR_DEFAULT, index_col=None):
+        """
+        Read CSV return a DataFrame.
+        """
+        pd_df = pd.read_csv(path, header=header, index_col=index_col)
+        pd_df.index = pd.to_datetime(pd_df.index)
+        return cls(pd_df=pd_df)
+
+    @classmethod
+    def from_json(cls, json_str, adj_index=True, dtype=dtyp.TIME_SERIES,
+                  orient=DEF_DF_JSON_ORIENT):
+        """
+        Read JSON return a DataFrame.
+        """
+        pd_df = pd.read_json(json_str, orient=orient)
+        if adj_index:
+            pd_df.index = pd_df.index.astype('string')
+            if dtype == dtyp.TIME_SERIES:
+                pd_df.index = pd.to_datetime(pd_df.index)
+        return cls(pd_df=pd_df)
+
+    def __init__(self, cols=None, data=None, index=None, pd_df=None):
+        if pd_df is not None:
+            # print(f'{pd_df=}')
+            self.pd_df = pd_df
+        else:
+            self.pd_df = pd.DataFrame(columns=cols,
+                                      data=data,
+                                      index=index)
+
+    def __len__(self):
+        return len(self.pd_df.index)
+
+    def __str__(self):
+        return str(self.pd_df)
+
+    def __eq__(self, other):
+        return self.pd_df.equals(other.pd_df)
+
+    def __iter__(self):
+        return iter(self.pd_df)
+
+    def __getitem__(self, col_nm):
+        return self.pd_df[col_nm]
+
+    def __setitem__(self, col_nm, new_val):
+        self.pd_df[col_nm] = new_val
+
+    def copy(self):
+        return DataFrame(pd_df=self.pd_df.copy())
+
+    def iterrows(self):
+        return self.pd_df.iterrows()
+
+    def select_rows(self, cond):
+        """
+        Alters this DataFrame to contain only data rows meeting cond.
+        """
+        self.pd_df.query(cond, inplace=True)
+
+    def filter_start(self, start):
+        """
+        Filter out rows where index < start.
+        """
+        self.pd_df = self.pd_df[self.pd_df.index >= start]
+
+    def rename_col(self, old_nm, new_nm):
+        self.pd_df = self.pd_df.rename(columns={old_nm: new_nm})
+
+    def reduce_to_1_col(self, name):
+        self.pd_df = self.pd_df[[name]]
+
+    def drop_row(self, index):
+        self.pd_df.drop(index, inplace=True)
+
+    def drop_cols(self, col_list):
+        return self.pd_df.drop(labels=col_list, axis=COL_AXIS, inplace=True)
+
+    def rename_cols(self, rename_dict):
+        self.pd_df.rename(columns=rename_dict, inplace=True)
+
+    def reverse_rows(self):
+        self.pd_df = self.pd_df[::-1]
+
+    def set_index(self, new_index: str):
+        return self.pd_df.set_index(new_index)
+
+    def to_json(self, date_fmt=tfmt.DAY_MON_YEAR4,
+                orient=DEF_DF_JSON_ORIENT):
+        """
+        This is probably not going to get called, since data_set
+        json the data itself.
+        """
+        pd_df = self.pd_df.copy(deep=True)
+        pd_df.index = pd_df.index.strftime(date_fmt)
+        json_str = pd_df.to_json(orient=orient)
+        return json.loads(json_str)
+
+    def to_csv(self):
+        return self.pd_df.to_csv()
+
+    def get_index(self):
+        return self.pd_df.index
+
+    def get_val(self, col_nm, row_idx):
+        # print(f'get_val {col_nm=}, {row_idx=}')
+        ret = self.pd_df[col_nm][row_idx]
+        # print(f'get_val {ret=}')
+        return ret
+
+    def get_last_date(self):
+        return tfmt.np_dt_to_str(self.pd_df.index.values[-1])
+
+    def change_type(self, new_type):
+        self.pd_df = self.pd_df.astype(new_type)
+
+    def format_origin(self, fmt):
+        return self.pd_df.index[0].strftime(fmt)
+
+    def get_col_names(self):
+        return list(self.pd_df)
+
+    def is_col_all_null(self, col_nm):
+        return self.pd_df[col_nm].isnull().all()
+
+    def shift_dates(self, period: str):
+        self.pd_df.index = self.pd_df.index + pd.Timedelta(period)
+
+    def sort(self, order):
+        self.pd_df = self.pd_df.sort_index(ascending=(sord.is_asc(order)))
+
+    def calc_stats(self):
+        stats = self.pd_df.describe()
+        return stats.to_csv(sep=STATS_SEP, index=1)
+
+    def calc_corrs(self):
+        corr_df = self.pd_df.corr()
+        return corr_df.to_csv(sep=STATS_SEP, index=1)
+
+    def format_dates(self, fmt):
+        self.pd_df.index = self.pd_df.index.strftime(fmt)
+
+    def floor_month(self):
+        idx = self.pd_df.index
+        self.pd_df.index = (idx - get_day_diff(idx.day - 1))
+
+    def floor_quarter(self):
+        self.pd_df.index = self.pd_df.index.to_period(f'1{tfmt.QUARTER}')
+        self.pd_df.index = self.pd_df.index.to_timestamp()
+
+    def floor_year(self):
+        self.pd_df.index = self.pd_df.index - YEAR_BEGIN_OFFSET
+
+    def create_prim_key(self, api_info):
+        key_type = api_info.get(KEY_TYPE, DEF_KEY_TYPE)
+        if key_type == NO_OP:
+            return
+        if key_type == DISCOVER:
+            self.pd_df = dkey.discover(api_info, self.pd_df)
+        elif key_type == BY_COL_NM:
+            self.pd_df = _by_column_name(api_info, self.pd_df)
+        elif key_type == MULTI_COL_DATETIME:
+            self.pd_df = _multi_col_datetime(api_info, self.pd_df)
+        self.pd_df = _format(api_info, self.pd_df)
+        self.pd_df = self.pd_df.sort_index()
 
 
 def is_null(thing):
@@ -179,12 +360,19 @@ def is_null(thing):
 
 
 def infer_stype(df) -> styp.SType:
-    stype_str = pd.infer_freq(df.index)
+    stype_str = pd.infer_freq(df.get_index())
     return styp.SType(stype_str)
 
 
-def concat(objs, axis=PANDAS_IDX_AXIS, ignore_index=False):
-    return pd.concat(objs, axis=axis, ignore_index=ignore_index)
+def concat(objs, axis=IDX_AXIS, ignore_index=False):
+    pd_objs = objs
+    if isinstance(objs[0], DataFrame):  # We assume all objs are the same type!
+        pd_objs = []
+        for dframe in objs:
+            pd_objs.append(dframe.pd_df)
+    return DataFrame(pd_df=pd.concat(pd_objs,
+                                     axis=axis,
+                                     ignore_index=ignore_index))
 
 
 def fix_col_types(cols, df):
@@ -201,6 +389,18 @@ def fix_col_types(cols, df):
             df[col_name] = df[col_name].astype(coltype)
 
 
+def make_col_numeric(col, errors=MAKE_NAN):
+    """
+    We will write a test for this once we have our own DataFrame class.
+    """
+    return pd.to_numeric(col, errors=errors)
+
+
+def merge_dframes(left, right, on, how=OUTER_JOIN):
+    pd_df = pd.merge(left.pd_df, right.pd_df, how=how, on=on)
+    return DataFrame(pd_df=pd_df)
+
+
 def add_cols(cols_to_add: dict, df: pd.DataFrame):
     """
     Add user-specified columns to the DataFrame.
@@ -208,17 +408,6 @@ def add_cols(cols_to_add: dict, df: pd.DataFrame):
     """
     for col_nm, label in cols_to_add.items():
         df[col_nm] = label
-    return df
-
-
-def make_pk(api_info: dict, df: pd.DataFrame) -> pd.DataFrame:
-    """
-    Finds and creates a DataFrame's index from a DataFrame's columns.
-    """
-    key_type = api_info.get(KEY_TYPE, DEF_KEY_TYPE)
-    methods = _KEY_TYPE_METHODS[key_type]
-    for method in methods:
-        df = method(api_info, df)
     return df
 
 
@@ -260,21 +449,6 @@ def _type_index(dtype, stype_str, df, pk_fmt):
     return df
 
 
-def _sort_df_idx(_: dict, df: pd.DataFrame):
-    """
-    Sorts DataFrame index.
-    """
-    return df.sort_index()
-
-
-_KEY_TYPE_METHODS = {
-    DISCOVER: [dkey.discover, _format, _sort_df_idx],
-    BY_COL_NM: [_by_column_name, _format, _sort_df_idx],
-    MULTI_COL_DATETIME: [_multi_col_datetime, _format, _sort_df_idx],
-    NO_OP: []
-}
-
-
 PK_TOKENS = 'pk_tokens'
 COL = 'col'
 FMT = 'fmt'
@@ -313,7 +487,7 @@ def _drop_date_cols(pk_toks: dict, df: pd.DataFrame) -> pd.DataFrame:
     """
     Drops columns that were used to build the primary key.
     """
-    return df.drop([token[COL] for token in pk_toks], axis=PANDAS_COL_AXIS)
+    return df.drop([token[COL] for token in pk_toks], axis=COL_AXIS)
 
 
 def _dt_str(df: pd.DataFrame, pk_toks: dict) -> str:
@@ -344,9 +518,11 @@ def extract_date_part(df: pd.DataFrame, col_nm: str, fmt: str, date_part: str):
     """
     Extract date part from DataFrame.
     """
-    return df[col_nm].apply(
-        lambda x: STRIP_FUNCS[date_part](x, fmt)
-    )
+    return df[col_nm].apply(STRIP_FUNCS[date_part], args=(fmt))
+
+
+def get_day_diff(from_day):
+    return pd.to_timedelta(from_day, unit=PD_DAY)
 
 
 STRIP_FUNCS = {
@@ -366,46 +542,20 @@ def set_defaults(date_parts: dict):
         date_parts[Y] = str(datetime.today().year)
 
 
-"""
-Readers for various formats:
-"""
-
-
-def read_csv(path, header=CSV_HDR_DEFAULT, index_col=None):
-    """
-    Read CSV return a DataFrame.
-    """
-    dframe = pd.read_csv(path, header=header, index_col=index_col)
-    dframe.index = pd.to_datetime(dframe.index)
-    return dframe
-
-
-def read_json(json_str, adj_index=True, dtype=dtyp.TIME_SERIES,
-              orient=DEF_DF_JSON_ORIENT):
-    """
-    Read JSON return a DataFrame.
-    """
-    dframe = pd.read_json(json_str, orient=orient)
-    if adj_index:
-        dframe.index = dframe.index.astype('string')
-        if dtype == dtyp.TIME_SERIES:
-            dframe.index = pd.to_datetime(dframe.index)
-    return dframe
-
-
-def read_html(text, table_num=0):
-    """
-    Pandas return a list of DataFrames, one for each
-    table.
-    """
-    return pd.read_html(text)[table_num]
-
-
+TEST_START_DATE = '2020-01-01'
+TEST_DFR_LEN = 2
 TEST_COL_NM = 'a'
 
-TEST_DATE_INDEX = DateIndex(start='2020-01-01', periods=2,
+TEST_DATE_INDEX = DateIndex(start=TEST_START_DATE, periods=TEST_DFR_LEN,
                             freq=styp.MONTHLY, name=dtyp.DATE)
 
-TEST_DF = pd.DataFrame(columns=[TEST_COL_NM],
-                       data=[1, 2],
-                       index=TEST_DATE_INDEX.get_index())
+TEST_PD_DF = pd.DataFrame(columns=[TEST_COL_NM],
+                          data=[1, 2],
+                          index=deepcopy(TEST_DATE_INDEX).get_index())
+
+TEST_DFR_VAL1 = 1
+TEST_DFR_VAL2 = 2
+TEST_LAST_VAL = TEST_DFR_VAL2
+TEST_DFR = DataFrame(cols=[TEST_COL_NM],
+                     data=[TEST_DFR_VAL1, TEST_DFR_VAL2],
+                     index=deepcopy(TEST_DATE_INDEX).get_index())

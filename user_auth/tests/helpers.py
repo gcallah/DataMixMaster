@@ -12,8 +12,8 @@ def gen_email():
     """
     Generates a random email string.
     """
-    uname = gen_rand_str()
-    return f'{uname}@somedomain.com'.lower()
+    uname = gen_rand_str().lower()
+    return f'{uname}@koukoudata.com'
 
 
 def gen_tier_abbr():

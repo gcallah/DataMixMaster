@@ -48,36 +48,35 @@ def create_pw_reset_token(email: str) -> \
     salt = utils.gen_salt()
     user = User.get(email)
     if not user:
-        return None, None
-    user_id = user.id
+        return None
     user.pw_reset_salt = salt
     user.pw_reset_tok_issue_time = utils.now()
     user.pw_reset_tok = hash_pw(salt, token)
     user.save()
 
     mdb_usr.update_pw_reset(email, salt, token)  # push to mongo instance
-    return token, user_id
+    return token
 
 
 def _gen_token() -> str:
     return str(uuid.uuid4())
 
 
-def reset_pw(user_id: int, token: str, new_pw: str):
+def reset_pw(email: str, token: str, new_pw: str):
     """
     Resets the user's password.
     """
-    user = User.get(user_id=user_id)
-    if not _valid_reset_tok(user, token):
+    if not _valid_reset_tok(email, token):
         raise wz.Unauthorized("Invalid authorization token.")
+    user = User.get(email=email)
     salt = utils.gen_salt()
     user.password = hash_pw(salt, new_pw)
     user.salt = salt
     _nullify_pw_reset_token(user)
-    if _valid_reset_tok(user, token, True):
+    if _valid_reset_tok(email, token, True):
         # TODO: figure out how to pass email
         #       into user_id field on mongo inst
-        mdb_usr.update_pw(user_id, salt, new_pw)
+        mdb_usr.update_pw(email, salt, new_pw)
     else:
         log.log_info("Mongo has tried to reset invalid password token")
     user.save()
@@ -89,10 +88,11 @@ def _nullify_pw_reset_token(user):
     user.pw_reset_tok_issue_time = None
 
 
-def _valid_reset_tok(user: User, token: str, is_mongo=False) -> bool:
+def _valid_reset_tok(email: str, token: str, is_mongo=False) -> bool:
     if is_mongo:
-        return mdb_usr.valid_reset_tok(user, token)
+        return mdb_usr.valid_reset_tok(email, token)
     else:
+        user = User.get(email=email)
         if not user.pw_reset_tok or not user.pw_reset_tok_issue_time:
             return False
         if hash_pw(user.pw_reset_salt, token) != user.pw_reset_tok:

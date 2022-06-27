@@ -4,7 +4,6 @@ Provides the ResponseParser class for parsing API responses
 into pandas DataFrames.
 """
 from io import StringIO
-import typing as t
 from typing import Union
 
 import numpy as np
@@ -44,29 +43,30 @@ ORIENTATION = 'orientation'
 HORIZONTAL = 'horizontal'
 VERTICAL = 'vertical'
 DEF_ORIENTATION = HORIZONTAL
+DEF_HDR_LINE = 1
 
 
 def extract_df(api_id: str, api_info: dict,
-               api_data) -> t.Optional[pd.DataFrame]:
+               api_data) -> dfr.DataFrame:
     """
     Returns JSON (or other format) data as pandas DataFrame
     (Should be DataSet instead, thus the name.)
     """
-    df = create_dset(api_id, api_info, api_data)
-    return _orient(df, api_info.get(ORIENTATION, VERTICAL))
+    pd_df = _create_pd_df(api_id, api_info, api_data)
+    pd_df = _orient(pd_df, api_info.get(ORIENTATION, VERTICAL))
+    return dfr.DataFrame(pd_df=pd_df)
 
 
 def _get_hdr_line_num(api_info: dict) -> int:
-    hdr_line_num = api_info.get(dsrc.HDR_LINE_NO, 0)
+    hdr_line_num = api_info.get(dsrc.HDR_LINE_NO, DEF_HDR_LINE)
     if hdr_line_num:
         hdr_line_num -= 1  # kludge because code counts from 0
     return hdr_line_num
 
 
-def create_dset(api_id: str, api_info: dict, api_data):
+def _create_pd_df(api_id: str, api_info: dict, api_data):
     """
-    Extracts a DataFrame from a format.
-    This *should* be extracting a DataSet instead, thus the name.
+    Extracts a Pandas DataFrame from some data.
     """
     fmt = api_info.get(FORMAT, DEF_FORMAT)
     if fmt == JSON:
@@ -102,11 +102,11 @@ def _orient(df: pd.DataFrame, orientation: str) -> pd.DataFrame:
 
 
 def extract_from_csv(hdr_line_num, text) -> pd.DataFrame:
-    return dfr.read_csv(StringIO(text), header=hdr_line_num)
+    return dfr.DataFrame.from_csv(StringIO(text), header=hdr_line_num)
 
 
 def extract_from_html(text, table_num=0) -> pd.DataFrame:
-    return dfr.read_html(text, table_num)
+    return dfr.DataFrame.from_html(text, table_num)
 
 
 def find_data(api_data, api_id,

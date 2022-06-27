@@ -44,13 +44,12 @@ def signup(email: str,
 
 
 def _check_if_exists(email: str):
-    if User.get(email):
+    if sqlite_user := User.get(email):
+        lg.log_info(f"User with email {email} already exists in sqlite db.")
+    if mongo_user := usr.user_exists(email):
+        lg.log_info(f"User with email {email} already exists in mongo db.")
+    if sqlite_user or mongo_user:
         raise UserAlreadyExists("A user with that email already exists.")
-    lg.log_debug("Testing Mongo's user_exists:" + str(usr.user_exists(email)))
-    if User.get(email) or usr.user_exists(email):  # mongodb equivalent
-        return False
-    else:
-        return True
 
 
 def _create_user(email: str,

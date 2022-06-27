@@ -1,10 +1,12 @@
+from copy import deepcopy
+
 import pytest
 import pandas as pd
 
 import datasource.dtype as dtyp
 import datasource.stype as styp
 import datasource.data_frame as dfr
-import report.discover_key as disc
+import datasource.discover_key as disc
 import report.data_set as ds
 
 
@@ -16,7 +18,8 @@ def test_discover_succeed():
     metadata = ds.TEST_RESP_JSON.copy()
     metadata[dtyp.DTYPE] = dtyp.TIME_SERIES
     metadata[styp.STYPE] = styp.MONTHLY
-    ret = disc.discover(metadata, dfr.TEST_DF)
+    my_df = deepcopy(dfr.TEST_PD_DF)
+    ret = disc.discover(metadata, my_df)
     assert isinstance(ret, pd.DataFrame)
 
 
@@ -24,17 +27,20 @@ def test_discover_fail():
     """
     ds.TEST_RESP_JSON is insifficient to discover a key.
     """
+    my_df = deepcopy(dfr.TEST_PD_DF)
     with pytest.raises(Exception):
-        ret = disc.discover(ds.TEST_RESP_JSON, dfr.TEST_DF)
+        ret = disc.discover(ds.TEST_RESP_JSON, my_df)
 
 
 def test_set_pk():
-    ret = disc.set_pk(dtyp.TIME_SERIES, styp.MONTHLY, dfr.TEST_DF)
+    my_df = deepcopy(dfr.TEST_PD_DF)
+    ret = disc.set_pk(dtyp.TIME_SERIES, styp.MONTHLY, my_df)
     assert isinstance(ret, pd.DataFrame)
 
 
 def test_find_pk():
-    ret = disc.find_pk(dtyp.TIME_SERIES, styp.MONTHLY, dfr.TEST_DF)
+    my_df = deepcopy(dfr.TEST_PD_DF)
+    ret = disc.find_pk(dtyp.TIME_SERIES, styp.MONTHLY, my_df)
     assert isinstance(ret, str)
 
 
