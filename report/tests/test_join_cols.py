@@ -37,14 +37,14 @@ def test_join_cols_with_repeat_names():
     dset1 = ds.make_test_dset(
         col_nms=['a'],
         data=[[1], [2]],
-        dindex=dfr.DateIndex(start='2020-01-01', periods=2, freq=styp.MONTHLY),
+        start_date='2020-01-01',
         stype=styp.MONTHLY,
     )
     dset1.name = 'first dset'
     dset2 = ds.make_test_dset(
         col_nms=['a'],
         data=[[3], [2]],
-        dindex=dfr.DateIndex(start='2020-01-01', periods=2, freq=styp.MONTHLY),
+        start_date='2020-01-01',
         stype=styp.MONTHLY,
     )
     dset2.name = 'second dset'

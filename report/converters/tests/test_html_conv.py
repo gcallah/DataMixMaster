@@ -28,18 +28,14 @@ def test_build_head():
 
 
 def test_build_table():
-    pass
-    # assert hout.TABLE in hconv.build_table(ds.TEST_DS1)
+    assert hout.TABLE in hconv.build_table(ds.TEST_DS1)
 
 
 def test_nan_caps():
     """
     Test that NaN values are presented in the table as "NaN".
     """
-    nan_dset = ds.make_test_dset(
-        col_nms=['a'],
-        data=[None, None],
-        dindex=dfr.DateIndex(start='2020-01-01', periods=2, freq=styp.MONTHLY),
-        stype=styp.MONTHLY,
+    nan_dset = ds.make_test_dset(col_nms=['a'], data=[None, None], start_date='2020-01-01',
+                                 stype=styp.MONTHLY,
     )
     assert "NaN" in hconv.build_table(nan_dset)
