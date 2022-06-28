@@ -104,8 +104,7 @@ def test_get_last_date():
     dset = ds.make_test_dset(
         col_nms=['a'],
         data=[[1], [2]],
-        dindex=dfr.DateIndex(start=ds.TEST_START_DATE, periods=2,
-                             freq=styp.MONTHLY),
+        start_date=ds.TEST_START_DATE,
         stype=styp.MONTHLY,
     )
     assert dset.get_last_date() == '2020-02-29'
@@ -127,7 +126,7 @@ def test_floor_month():
     dset = ds.make_test_dset(
         col_nms=[dfr.TEST_COL_NM],
         data=[24],
-        dindex=dfr.DateIndex(start='2020-02-15', periods=1, freq=styp.MONTHLY),
+        start_date='2020-02-15',
         stype=styp.MONTHLY,
     )
     dset.floor()
@@ -141,8 +140,7 @@ def test_floor_year():
     dset = ds.make_test_dset(
         col_nms=['a'],
         data=[24],
-        dindex=dfr.DateIndex(start='2020-03-15', periods=1,
-                             freq=styp.ANNUALLY),
+        start_date='2020-03-15',
         stype=styp.ANNUALLY,
     )
     dset.floor()
@@ -153,8 +151,7 @@ def test_floor_quarter():
     dset = ds.make_test_dset(
         col_nms=['a'],
         data=[3],
-        dindex=dfr.DateIndex(start='2020-02-15', periods=1,
-                             freq=styp.QUARTERLY),
+        start_date='2020-02-15',
         stype=styp.QUARTERLY,
     )
     dset.floor()
@@ -209,7 +206,7 @@ def test_eq():
     dset = ds.make_test_dset(
         col_nms=['a'],
         data=[[3], [2]],
-        dindex=dfr.DateIndex(start=ds.TEST_START_DATE, periods=2, freq=styp.MONTHLY),
+        start_date=ds.TEST_START_DATE,
         stype=styp.MONTHLY,
     )
     assert dset == deepcopy(dset)
@@ -222,7 +219,7 @@ def test_not_eq():
     dset2 = ds.make_test_dset(
         col_nms=['a'],
         data=[[3], [2]],
-        dindex=dfr.DateIndex(start=ds.TEST_START_DATE, periods=2, freq=styp.MONTHLY),
+        start_date=ds.TEST_START_DATE,
         stype=styp.MONTHLY,
     )
     assert ds.TEST_DS1 != dset2
@@ -408,7 +405,7 @@ def test_s2l_pcnt_change():
     dset = ds.make_test_dset(
         col_nms=[dfr.TEST_COL_NM],
         data=[[0.1], [0.5], [-0.7], [0.0], [1.1], [-0.2]],
-        dindex=dfr.DateIndex(start=ds.TEST_START_DATE, periods=6, freq=styp.MONTHLY),
+        start_date=ds.TEST_START_DATE,
         stype=styp.MONTHLY,
     )
     dset.get_col_by_nm(dfr.TEST_COL_NM).domain = PCNT_CHANGE_DOM
@@ -429,7 +426,7 @@ def test_s2l_week_origin():
     dset = ds.make_test_dset(
         col_nms=[dfr.TEST_COL_NM],
         data=[1] * 24,
-        dindex=ds.dfr.DateIndex(start=ds.TEST_START_DATE, periods=24, freq=styp.DAILY),
+        start_date=ds.TEST_START_DATE,
         stype=styp.DAILY,
     )
     dset.shorter_time_to_longer(styp_str=styp.WEEKLY, origin='Friday')
@@ -446,7 +443,7 @@ def test_l2s_for_total():
     dset = ds.make_test_dset(
         col_nms=['a'],
         data=[YEAR_TOTAL],
-        dindex=dfr.DateIndex(start=ds.TEST_START_DATE, periods=1, freq=styp.ANNUALLY),
+        start_date=ds.TEST_START_DATE,
         stype=styp.ANNUALLY,
     )
     dset.get_col_by_nm(dfr.TEST_COL_NM).domain = TOTAL_DOM
@@ -464,7 +461,7 @@ def test_l2s_pcnt_change():
     dset = ds.make_test_dset(
         col_nms=[dfr.TEST_COL_NM],
         data=[[0.1], [0.5], [-0.7], [0.0], [1.1], [-0.2]],
-        dindex=dfr.DateIndex(start=ds.TEST_START_DATE, periods=6, freq=styp.MONTHLY),
+        start_date=ds.TEST_START_DATE,
         stype=styp.MONTHLY,
     )
     dset.get_col_by_nm(dfr.TEST_COL_NM).domain = PCNT_CHANGE_DOM

@@ -217,12 +217,13 @@ class DataFrame():
         return cls(pd_df=pd_df)
 
     def __init__(self, cols=None, data=None, index=None, pd_df=None):
+        self.dindex = None
         if pd_df is not None:
-            # print(f'{pd_df=}')
             self.pd_df = pd_df
         else:
             pd_index = None
             if index is not None:
+                self.dindex = index
                 pd_index = index.get_index()
             self.pd_df = pd.DataFrame(columns=cols,
                                       data=data,

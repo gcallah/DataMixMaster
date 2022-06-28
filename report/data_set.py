@@ -1021,9 +1021,10 @@ TEST_DSET_DESCR = 'test dset descr'
 def make_test_dset(
     col_nms: List[str],
     data: List[List[str]],
-    dindex: dfr.DateIndex,
-    stype: typing.Union[str, styp.SType],
+    dindex: dfr.DateIndex = None,
+    stype: typing.Union[str, styp.SType] = styp.MONTHLY,
     order=sord.ASC,
+    start_date=None,
 ) -> DataSet:
     """
     This function creates a time series DataSet for a test to use.
@@ -1043,9 +1044,15 @@ def make_test_dset(
     order: from sort_order: the default has changed, so we need to
         set it here to the old default to pass tests.
     """
+    this_index = None
+    if dindex is not None:
+        this_index = dindex
+    elif start_date is not None:
+        this_index = dfr.DateIndex(start=start_date, periods=len(data),
+                                   freq=str(stype))
     return DataSet(
         TEST_DSET_NM,
-        dfr.DataFrame(data=data, cols=col_nms, index=dindex),
+        dfr.DataFrame(data=data, cols=col_nms, index=this_index),
         stype,
         descr=TEST_DSET_DESCR,
         cols=[Col(name=col_nm) for col_nm in col_nms],
