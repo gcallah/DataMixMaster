@@ -8,20 +8,12 @@ import pytest
 
 from datasource.col import Col
 import datasource.dtype as dtyp
+import datasource.data_frame as dfr
 import datasource.stype as styp
 import datasource.primary_key as pk
 import report.data_set as ds
 
 TEST_DATA_DIR = pathlib.Path(os.getenv('TEST_DATA_DIR', '../test_data'))
-
-
-@pytest.mark.skip("Existing test was completely implementation dependent.")
-def test_overlap_join():
-    """
-    Test joining two DataSets whose primary key overlaps somewhat,
-    but not entirely.
-    """
-    assert True
 
 
 def test_join_cols_dont_repeat_title():
@@ -45,18 +37,18 @@ def test_join_cols_with_repeat_names():
     dset1 = ds.make_test_dset(
         col_nms=['a'],
         data=[[1], [2]],
-        dates=ds.make_test_dates('2020-01-01', 2, styp.MONTHLY),
+        dindex=dfr.DateIndex(start='2020-01-01', periods=2, freq=styp.MONTHLY),
         stype=styp.MONTHLY,
     )
     dset1.name = 'first dset'
     dset2 = ds.make_test_dset(
         col_nms=['a'],
         data=[[3], [2]],
-        dates=ds.make_test_dates('2020-01-01', 2, styp.MONTHLY),
+        dindex=dfr.DateIndex(start='2020-01-01', periods=2, freq=styp.MONTHLY),
         stype=styp.MONTHLY,
     )
     dset2.name = 'second dset'
     assert dset1.cols[0].name == dset2.cols[0].name
     dset = ds.join_cols([dset1, dset2])
     print(f'{dset=}')
-    assert dset.cols[0].name != dset.cols[1].name
+    assert dset.get_col_name(0) != dset.get_col_name(1)

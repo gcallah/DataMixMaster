@@ -48,6 +48,9 @@ DESC = -1
 NO_SORT = 0
 ASC = 1
 
+SUCCESS = 0
+FAILURE = -1
+
 # For now, client is a global singleton.
 # Maybe one day we will need a... client per thread? I dunno.
 client = None
@@ -191,7 +194,11 @@ def rename(db_nm: str, collect_nm: str, nm_map: dict):
 
 
 def insert_doc(db_nm, collect_nm, doc):
-    return client[db_nm][collect_nm].insert_one(doc)
+    ret = client[db_nm][collect_nm].insert_one(doc)
+    if ret.inserted_id is None:
+        return FAILURE
+    else:
+        return SUCCESS
 
 
 def add_fld_to_all(db_nm, collect_nm, new_fld, value):

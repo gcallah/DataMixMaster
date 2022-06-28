@@ -663,7 +663,7 @@ class DataSet(object):
         return self.stype.get_freq()
 
     def get_col_name(self, col_idx):
-        return self.cols[col_idx].get_name()
+        return self.cols.get_col_name(col_idx)
 
     def is_col_all_null(self, col_idx):
         col_nm = self.get_col_name(col_idx)
@@ -972,6 +972,8 @@ TEST_RESP_JSON = {
     ]
 }
 
+TEST_DATA_LIST = [1, 2, 3]
+
 TEST_DATE_INDEX = dfr.DateIndex(start=TEST_START_DATE,
                                 periods=3,
                                 freq=styp.ALT_MONTHLY,
@@ -979,7 +981,7 @@ TEST_DATE_INDEX = dfr.DateIndex(start=TEST_START_DATE,
 
 TEST_SERIES = pd.Series(
     name=TEST_COL_NM,
-    data=[1, 2, 3],
+    data=TEST_DATA_LIST,
     index=TEST_DATE_INDEX.get_index()
 )
 TEST_DSERS = dfr.DataSeries(TEST_SERIES)
@@ -1016,32 +1018,10 @@ TEST_DSET_NM = 'test dset'
 TEST_DSET_DESCR = 'test dset descr'
 
 
-def make_test_dates(
-    start: str,
-    num: int,
-    stype: str
-) -> List[str]:
-    """
-    Returns a list of date strings. Can be used to generate the input to
-    make_test_dset below.
-
-    Parameters
-    ----------
-    start : str
-        The start time - format should be YYYY-MM-DD.
-    num : int
-        The number of dates to include.
-    stype: str
-        The frequency of the result dates.
-    """
-    dindex = dfr.DateIndex(start=start, periods=num, freq=stype)
-    return dindex.get_str_dates()
-
-
 def make_test_dset(
     col_nms: List[str],
     data: List[List[str]],
-    dates: List[str],
+    dindex: dfr.DateIndex,
     stype: typing.Union[str, styp.SType],
     order=sord.ASC,
 ) -> DataSet:
@@ -1058,10 +1038,6 @@ def make_test_dset(
     data : List[List[str]]
         A list of lists. Each sub-list represents a row in the result
         DataSet.
-    dates: List[str]
-        A list of iso-formatted dates (Development hasn't hitherto added
-        date*time* indexes, but when that comes, date*times* should
-        probably be supported here too.)
     stype: styp.SType
         The result dset's frequency.
     order: from sort_order: the default has changed, so we need to
@@ -1069,8 +1045,7 @@ def make_test_dset(
     """
     return DataSet(
         TEST_DSET_NM,
-        dfr.DataFrame(data=data, cols=col_nms,
-                      index=pd.DatetimeIndex(dates, name=dtyp.DATE)),
+        dfr.DataFrame(data=data, cols=col_nms, index=dindex),
         stype,
         descr=TEST_DSET_DESCR,
         cols=[Col(name=col_nm) for col_nm in col_nms],
@@ -1190,7 +1165,9 @@ def merge_dsets(ds1: DataSet,
     Merge two DataSets.
     """
     join_key = pk.get_common_pk_nm(ds1.dtype, ds2.stype)
+    print(f'{join_key=}')
     _disamb_col_names(ds1, ds2)
+    print(f'{ds1.dframe.get_index_name()=}; {ds2.dframe.get_index_name()=}')
     dframe = dfr.merge_dframes(ds1.dframe, ds2.dframe, join_key)
     cols = ds1.cols + ds2.cols
     return DataSet(

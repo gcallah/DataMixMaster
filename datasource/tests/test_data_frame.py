@@ -63,7 +63,7 @@ DataFrame tests.
 def new_dframe():
     return dfr.DataFrame(cols=[dfr.TEST_COL_NM],
                          data=[dfr.TEST_DFR_VAL1, dfr.TEST_DFR_VAL2],
-                         index=deepcopy(dfr.TEST_DATE_INDEX).get_index())
+                         index=deepcopy(dfr.TEST_DATE_INDEX))
 
 
 def test_get_col_names(new_dframe):

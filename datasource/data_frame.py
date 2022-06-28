@@ -53,24 +53,31 @@ STYPE = styp.STYPE
 
 STATS_SEP = '\t'
 
+DEF_DATE_INDEX_NM = 'Date'
+
 
 class DateIndex():
     """
     This class holds date indices, which, right now, happen
     to be pandas indices.
     """
-    def __init__(self, start=None, end=None, freq=None,
-                 periods=None, name='Date Range'):
-        if not styp.is_valid_stype(freq):
-            raise ValueError(f'Bad stype sent to DateIndex: {freq}')
+    def __init__(self, dates=None, start=None, end=None, freq=None,
+                 periods=None, name=DEF_DATE_INDEX_NM):
+        if freq:
+            if not styp.is_valid_stype(freq):
+                raise ValueError(f'Bad stype sent to DateIndex: {freq}')
+        self.freq = freq
         if start is not None and end is not None:
             if not start < end:
                 raise ValueError('Start date must be before end date: '
                                  + f'{start=}, {end=}')
-        self.freq = freq
+        print(f'{start=}, {end=}, {freq=}, {periods=}')
         self.index = pd.date_range(start=start, end=end,
                                    freq=freq, periods=periods,
                                    name=name)
+
+    def __iter__(self):
+        return iter(self.index)
 
     def set_name(self, name):
         self.index.name = name
@@ -214,9 +221,12 @@ class DataFrame():
             # print(f'{pd_df=}')
             self.pd_df = pd_df
         else:
+            pd_index = None
+            if index is not None:
+                pd_index = index.get_index()
             self.pd_df = pd.DataFrame(columns=cols,
                                       data=data,
-                                      index=index)
+                                      index=pd_index)
 
     def __len__(self):
         return len(self.pd_df.index)
@@ -292,11 +302,11 @@ class DataFrame():
     def get_index(self):
         return self.pd_df.index
 
+    def get_index_name(self):
+        return self.pd_df.index.name
+
     def get_val(self, col_nm, row_idx):
-        # print(f'get_val {col_nm=}, {row_idx=}')
-        ret = self.pd_df[col_nm][row_idx]
-        # print(f'get_val {ret=}')
-        return ret
+        return self.pd_df[col_nm][row_idx]
 
     def get_last_date(self):
         return tfmt.np_dt_to_str(self.pd_df.index.values[-1])
@@ -558,4 +568,4 @@ TEST_DFR_VAL2 = 2
 TEST_LAST_VAL = TEST_DFR_VAL2
 TEST_DFR = DataFrame(cols=[TEST_COL_NM],
                      data=[TEST_DFR_VAL1, TEST_DFR_VAL2],
-                     index=deepcopy(TEST_DATE_INDEX).get_index())
+                     index=deepcopy(TEST_DATE_INDEX))
