@@ -256,6 +256,28 @@ def concat(objs, axis=IDX_AXIS, ignore_index=False):
                                      ignore_index=ignore_index))
 
 
+def l2s_div(series: pd.Series,
+            dtype: str,
+            freq: str,
+            stype,
+            origin: str) -> pd.Series:
+    """
+    Evenly divides the longer period's values into the smaller period's.
+    """
+    series = dsrs.fwd_fill(
+        series,
+        dtype,
+        freq,
+        stype,
+        origin
+    )
+    dsers = dsrs.DataSeries(series)
+    return concat(
+        [dsrs.l2s_div_beg(dsers, freq, stype),
+         dsrs.l2s_div_current(dsers, freq, stype)]
+    )
+
+
 def fix_col_types(cols, df):
     """
     Coerces pandas col types into our preferred types.

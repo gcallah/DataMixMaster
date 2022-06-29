@@ -758,7 +758,7 @@ def _get_col_info(api: dict, dframe: dfr.DataFrame):
     cols = [
         Col(
             name=col_nm,
-            domain=_get_domain(col_nm, api.get(API_COLS, {})),
+            domain=get_domain(col_nm, api.get(API_COLS, {})),
             footnotes=footnotes
         )
         for col_nm in col_nms
@@ -766,115 +766,10 @@ def _get_col_info(api: dict, dframe: dfr.DataFrame):
     return cols
 
 
-def _get_domain(col_nm: str, api_cols: dict):
+def get_domain(col_nm: str, api_cols: dict):
     if col_nm in api_cols:
         return api_cols[col_nm].get(col.DOMAIN, dom.DEFAULT)
     return None
-
-
-def _linear(series: pd.Series,
-            dtype: str,
-            stype_str: str,
-            old_stype: str,
-            origin: str) -> pd.Series:
-    # todo: use origin parameter
-    dsers = dsrs.DataSeries(series=series)
-    dsers.interpolate(stype_str=stype_str, dtype=dtype, old_stype=old_stype)
-    return dsers.series
-
-
-def _l2s_div_beg(dsers: dsrs.DataSeries, styp_str: str,
-                 old_stype: styp.SType) -> pd.Series:
-    new_stype = styp.SType(styp_str)
-    pcf = tfmt.period_conv_factor(
-        old_unit=old_stype.get_unit(),
-        old_freq=old_stype.get_freq(),
-        new_unit=new_stype.get_unit(),
-        new_freq=new_stype.get_freq()
-    )
-    beg = tfmt.beg_period(old_stype.get_unit(), old_stype.get_freq())
-    return dsers.series[dsers.series.index < str(beg)] * pcf
-
-
-def _l2s_div_current(dsers: dsrs.DataSeries, freq: str, stype) -> pd.Series:
-    """
-    ** DEVELOPMENT IN PROGRESS **
-
-    If we are part-way through a period, evenly divide into shorter
-    component periods up to "now."
-
-    So for example, suppose "now" is August 9th, 2021, and we're
-    transforming a 1Y time series to a 1M. We should not divide year's
-    value into 12 equal portions. Rather, we should divide them into seven
-    equal parts ending in July.
-    """
-    old_unit = stype.get_unit()
-    old_freq = stype.get_freq()
-    # this relying on specific indices must disappear soon!
-    new_unit = freq[styp.UNIT_LOC]
-    new_freq = int(freq[styp.FREQ_LOC])
-    pcf = tfmt.period_conv_factor(
-        old_unit=old_unit,
-        old_freq=old_freq,
-        new_unit=new_unit,
-        new_freq=new_freq
-    ) / tfmt.pcnt_through_period(
-        unit=old_unit,
-        freq=old_freq,
-    )
-    beg = tfmt.beg_period(old_unit, old_freq)
-    dsers.series = dsers.series[dsers.series.index < str(tfmt.now())]
-    return dsers.series[dsers.series.index >= str(beg)] * pcf
-
-
-def _fwd_fill(series: pd.Series,
-              dtype: str,
-              freq: str,
-              stype,
-              origin: str) -> pd.Series:
-    # convert date index to period index:
-    series = series.to_period(freq=str(stype))
-    # because we need a period index to do this:
-    series = series.resample(freq, origin=origin).ffill()
-    # convert period index back to date index in pandas:
-    series.index = series.index.to_timestamp()
-    return series
-
-
-def _l2s_div(series: pd.Series,
-             dtype: str,
-             freq: str,
-             stype,
-             origin: str) -> pd.Series:
-    """
-    Evenly divides the longer period's values into the smaller period's.
-    """
-    series = _fwd_fill(
-        series,
-        dtype,
-        freq,
-        stype,
-        origin
-    )
-    dsers = dsrs.DataSeries(series)
-    return dfr.concat(
-        [_l2s_div_beg(dsers, freq, stype),
-         _l2s_div_current(dsers, freq, stype)]
-    )
-
-
-AGG_PCNT_CHANGE_INITIAL = 1
-
-
-def _agg_pcnt_change(series: pd.Series):
-    """
-    Aggregates the net percent change over a time series.
-    """
-    return functools.reduce(
-        lambda x, y: x + x*y,
-        series,
-        AGG_PCNT_CHANGE_INITIAL
-    )
 
 
 # maps domain types to the default method used to transform
@@ -882,7 +777,7 @@ def _agg_pcnt_change(series: pd.Series):
 DOMAIN_TO_S2L_METHOD = {
     dom.TOTAL: SUM,
     dom.CUMULATIVE: LAST,
-    dom.PCNT_CHANGE: _agg_pcnt_change,
+    dom.PCNT_CHANGE: dsrs.agg_pcnt_change,
     dom.DEFAULT: MEAN,
     None: MEAN,
 }
@@ -1242,9 +1137,9 @@ _FLOOR_METHODS = {
 # maps domain types to the default method used to transform
 # a dataset from a longer time to a shorter one.
 _L2S_METHODS = {
-    dom.TOTAL: _l2s_div,
-    dom.CUMULATIVE: _linear,
-    dom.PCNT_CHANGE: _l2s_div,
-    dom.DEFAULT: _fwd_fill,
-    None: _fwd_fill
+    dom.TOTAL: dfr.l2s_div,
+    dom.CUMULATIVE: dsrs.linear,
+    dom.PCNT_CHANGE: dfr.l2s_div,
+    dom.DEFAULT: dsrs.fwd_fill,
+    None: dsrs.fwd_fill
 }

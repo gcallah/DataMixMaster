@@ -27,7 +27,6 @@ class DateIndex():
             if not start < end:
                 raise ValueError('Start date must be before end date: '
                                  + f'{start=}, {end=}')
-        print(f'{start=}, {end=}, {freq=}, {periods=}')
         self.index = pd.date_range(start=start, end=end,
                                    freq=freq, periods=periods,
                                    name=name)
