@@ -3,7 +3,6 @@ import os
 import pathlib
 import copy
 
-import pandas as pd
 import pytest
 
 from datasource.col import Col

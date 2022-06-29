@@ -13,6 +13,7 @@ import json
 import pandas as pd
 
 import datasource.col as col
+import datasource.date_index as di
 import datasource.discover_key as dkey
 import datasource.dtype as dtyp
 import datasource.stype as styp
@@ -52,46 +53,6 @@ DTYPE = dtyp.DTYPE
 STYPE = styp.STYPE
 
 STATS_SEP = '\t'
-
-DEF_DATE_INDEX_NM = 'Date'
-
-
-class DateIndex():
-    """
-    This class holds date indices, which, right now, happen
-    to be pandas indices.
-    """
-    def __init__(self, dates=None, start=None, end=None, freq=None,
-                 periods=None, name=DEF_DATE_INDEX_NM):
-        if freq:
-            if not styp.is_valid_stype(freq):
-                raise ValueError(f'Bad stype sent to DateIndex: {freq}')
-        self.freq = freq
-        if start is not None and end is not None:
-            if not start < end:
-                raise ValueError('Start date must be before end date: '
-                                 + f'{start=}, {end=}')
-        print(f'{start=}, {end=}, {freq=}, {periods=}')
-        self.index = pd.date_range(start=start, end=end,
-                                   freq=freq, periods=periods,
-                                   name=name)
-
-    def __iter__(self):
-        return iter(self.index)
-
-    def set_name(self, name):
-        self.index.name = name
-
-    def get_index(self):
-        """
-        Ultimately, we'd like to NOT "emit" the index...
-        but one step at a time!
-        """
-        return self.index
-
-    def get_str_dates(self):
-        date_fmt = tfmt.get_date_fmt(styp.SType(self.freq))
-        return self.index.strftime(date_fmt).to_list()
 
 
 class DataSeries():
@@ -137,7 +98,7 @@ class DataSeries():
         end = self.series.index[-1].to_pydatetime()
         start = tfmt.beg_period(old_stype.get_unit(), old_stype.get_freq(),
                                 self.series.index[0].to_pydatetime())
-        dt_range = DateIndex(start=start, end=end, freq=stype_str)
+        dt_range = di.DateIndex(start=start, end=end, freq=stype_str)
         dt_range.set_name(pk.get_common_pk_nm(dtype, old_stype))
         self.series = self.series.reindex(
             dt_range.get_index(),
@@ -557,8 +518,8 @@ TEST_START_DATE = '2020-01-01'
 TEST_DFR_LEN = 2
 TEST_COL_NM = 'a'
 
-TEST_DATE_INDEX = DateIndex(start=TEST_START_DATE, periods=TEST_DFR_LEN,
-                            freq=styp.MONTHLY, name=dtyp.DATE)
+TEST_DATE_INDEX = di.DateIndex(start=TEST_START_DATE, periods=TEST_DFR_LEN,
+                               freq=styp.MONTHLY, name=dtyp.DATE)
 
 TEST_PD_DF = pd.DataFrame(columns=[TEST_COL_NM],
                           data=[1, 2],

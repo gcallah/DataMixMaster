@@ -33,6 +33,7 @@ import datasource.data_source_repo as dsrc_repo
 import datasource.time_fmts as tfmt
 from datasource.parse_resp import extract_df, ORIENTATION, DEF_ORIENTATION
 import datasource.data_frame as dfr
+import datasource.date_index as di
 
 import datasource.sort_order as sord
 
@@ -974,10 +975,10 @@ TEST_RESP_JSON = {
 
 TEST_DATA_LIST = [1, 2, 3]
 
-TEST_DATE_INDEX = dfr.DateIndex(start=TEST_START_DATE,
-                                periods=3,
-                                freq=styp.ALT_MONTHLY,
-                                name=dtyp.DATE)
+TEST_DATE_INDEX = di.DateIndex(start=TEST_START_DATE,
+                               periods=3,
+                               freq=styp.ALT_MONTHLY,
+                               name=dtyp.DATE)
 
 TEST_SERIES = pd.Series(
     name=TEST_COL_NM,
@@ -1021,7 +1022,7 @@ TEST_DSET_DESCR = 'test dset descr'
 def make_test_dset(
     col_nms: List[str],
     data: List[List[str]],
-    dindex: dfr.DateIndex = None,
+    dindex: di.DateIndex = None,
     stype: typing.Union[str, styp.SType] = styp.MONTHLY,
     order=sord.ASC,
     start_date=None,
@@ -1048,8 +1049,8 @@ def make_test_dset(
     if dindex is not None:
         this_index = dindex
     elif start_date is not None:
-        this_index = dfr.DateIndex(start=start_date, periods=len(data),
-                                   freq=str(stype))
+        this_index = di.DateIndex(start=start_date, periods=len(data),
+                                  freq=str(stype))
     return DataSet(
         TEST_DSET_NM,
         dfr.DataFrame(data=data, cols=col_nms, index=this_index),

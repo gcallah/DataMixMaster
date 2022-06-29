@@ -6,8 +6,6 @@ Tests for our data_frame package.
 from io import StringIO
 from copy import deepcopy
 import datetime as dt
-# for testing string dates:
-from dateutil.parser import parse
 import json
 import pytest
 
@@ -18,40 +16,6 @@ import datasource.dtype as dtyp
 import datasource.data_source as dsrc
 import datasource.data_frame as dfr
 import datasource.stype as styp
-
-START = dt.datetime(2000, 1, 1)
-END = dt.datetime(2022, 1, 1)
-BAD_START = dt.datetime(2024, 1, 1)
-
-
-"""
-DateIndex tests.
-"""
-
-
-def test_init_date_range():
-    dr = dfr.DateIndex(start=START, end=END, freq=styp.MONTHLY)
-    assert isinstance(dr, dfr.DateIndex)
-
-
-def test_bad_freq_init_date_range():
-    with pytest.raises(ValueError):
-        dr = dfr.DateIndex(start=START, end=END,
-                           freq='A bad stype!')
-
-
-def test_bad_dates_init_date_range():
-    with pytest.raises(ValueError):
-        dr = dfr.DateIndex(start=BAD_START, end=END,
-                          freq= styp.MONTHLY)
-
-def test_get_str_dates():
-    """
-    Ensure our get_str_dates() method returns valid dates.
-    """
-    dr = dfr.DateIndex(start=START, end=END, freq=styp.MONTHLY)
-    for sdate in dr.get_str_dates():
-        assert isinstance(parse(sdate), dt.datetime)
 
 
 """

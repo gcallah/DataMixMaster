@@ -7,7 +7,6 @@ import copy
 import os
 from copy import deepcopy
 from unittest.mock import patch
-import pandas as pd
 import pathlib
 import pytest
 
@@ -17,6 +16,7 @@ import datasource.stype as styp
 import datasource.col as col
 import datasource.primary_key as pk
 import datasource.time_fmts as tfmt
+import datasource.date_index as di
 import datasource.data_frame as dfr
 import report.data_set as ds
 
@@ -110,11 +110,6 @@ def test_get_last_date():
     assert dset.get_last_date() == '2020-02-29'
 
 
-def test_pk_by_col_nm():
-    assert isinstance(pk.pk_by_col_nm(dfr.TEST_COL_NM, dfr.TEST_PD_DF),
-                      pd.DataFrame)
-
-
 def test_get_common_pk_nm():
     """
     WEEK needs a number before it to be a valid stype.
@@ -184,10 +179,10 @@ def test_len_w_data():
     """
     common_pk_nm = pk.get_common_pk_nm(dtyp.TIME_SERIES, styp.DAILY)
 
-    dindex = dfr.DateIndex(start='1/1/2020',
-                           periods=3,
-                           freq=styp.DAILY,
-                           name=common_pk_nm)
+    dindex = di.DateIndex(start='1/1/2020',
+                          periods=3,
+                          freq=styp.DAILY,
+                          name=common_pk_nm)
     data = [1, 2, 3]
     col_nms = ['val_1']
 
@@ -317,8 +312,8 @@ def test_from_csv_file():
     assert len(dset.dtype) is not None
 
 
-TEST_WEEKLY_INDEX = dfr.DateIndex(start=ds.TEST_START_DATE, end='2020-01-31',
-                                  freq=styp.WEEKLY)
+TEST_WEEKLY_INDEX = di.DateIndex(start=ds.TEST_START_DATE, end='2020-01-31',
+                                 freq=styp.WEEKLY)
 TEST_WEEKLY_DATA = [[1], [1], [1], [1], [1]]
 
 
