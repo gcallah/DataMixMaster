@@ -75,11 +75,6 @@ DEF_DS_NAME = 'Data Set'
 DEF_DS_DESCR = 'Default Data Set'
 IDX_COL_POSITION = 0
 
-# Sampling functions:
-MEAN = 'mean'
-LAST = 'last'
-FIRST = 'first'
-SUM = 'sum'
 DEF_ORIGIN = 'start_day'
 
 ADD_COLS = 'add_cols'
@@ -644,10 +639,10 @@ class DataSet(object):
 
         self.stype = styp.SType(styp_str)
         origin = self._prepare_origin(origin)
-        self.dframe = dfr.concat([_s2l_col(self.get_col_by_nm(col_nm),
-                                           self.dframe[col_nm], styp_str, func,
-                                           origin, label, closed) for col_nm in
-                                  self.dframe], axis=dfr.COL_AXIS)
+        self.dframe = dfr.concat([dsrs.s2l_col(self.get_col_by_nm(col_nm),
+                                               self.dframe[col_nm], styp_str,
+                                               func, origin, label, closed) for
+                                  col_nm in self.dframe], axis=dfr.COL_AXIS)
         self.floor()
 
     def set_period(self, stype):
@@ -772,45 +767,6 @@ def get_domain(col_nm: str, api_cols: dict):
     return None
 
 
-# maps domain types to the default method used to transform
-# a dataset from a shorter time to a longer one.
-DOMAIN_TO_S2L_METHOD = {
-    dom.TOTAL: SUM,
-    dom.CUMULATIVE: LAST,
-    dom.PCNT_CHANGE: dsrs.agg_pcnt_change,
-    dom.DEFAULT: MEAN,
-    None: MEAN,
-}
-
-
-def _s2l_col(colmn: Col,  # noqa CFQ002
-             series: pd.Series,
-             freq: str,
-             func: str = None,
-             origin: str = DEF_ORIGIN,
-             label: str = None,
-             closed: str = None):
-    """
-    Convert column from a shorter to a longer period column.
-    """
-    if not func:
-        func = DOMAIN_TO_S2L_METHOD[colmn.get_domain()]
-    try:
-        series = series.astype(dfr.FLOAT64)
-        colmn.set_type(dfr.FLOAT64)
-    except ValueError:
-        series = series.resample(freq,
-                                 origin=DEF_ORIGIN).agg(FIRST)
-    else:
-        series = series.resample(
-            freq,
-            origin=origin,
-            label=label,
-            closed=closed
-        ).agg(func)
-    return series
-
-
 DROP_COLS = 'drop_cols'
 RENAME_COLS = 'rename_cols'
 
@@ -876,13 +832,6 @@ TEST_DATE_INDEX = di.DateIndex(start=TEST_START_DATE,
                                freq=styp.ALT_MONTHLY,
                                name=dtyp.DATE)
 
-TEST_SERIES = pd.Series(
-    name=TEST_COL_NM,
-    data=TEST_DATA_LIST,
-    index=TEST_DATE_INDEX.get_index()
-)
-TEST_DSERS = dsrs.DataSeries(TEST_SERIES)
-
 TEST_DS1_VAL1 = dfr.TEST_DFR_VAL1
 TEST_DS1_VAL2 = dfr.TEST_DFR_VAL2
 # todo: these datasets have an end-of-month frequency
@@ -897,7 +846,7 @@ TEST_DS1 = DataSet(TEST_DS1_NM, dfr.TEST_DFR, styp.MONTHLY,
                              footnotes=dict())])
 
 
-def get_test_dsers(dsers: dsrs.DataSeries):
+def get_test_dseries(dsers: dsrs.DataSeries):
     """
     Does a deepcopy so one test doesn't f*(& up another one.
     """

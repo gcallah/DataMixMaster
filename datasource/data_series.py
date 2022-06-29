@@ -1,8 +1,10 @@
 import functools
 import pandas as pd
 
+import datasource.col as col
 import datasource.dtype as dtyp
 import datasource.date_index as di
+import datasource.domain as dom
 import datasource.primary_key as pk
 import datasource.stype as styp
 import datasource.time_fmts as tfmt
@@ -12,6 +14,13 @@ REINDEX_METHOD = 'bfill'
 REINDEX_LIMIT = 1
 YEAR_BEGIN_OFFSET = pd.tseries.offsets.YearBegin(1)
 PD_DAY = 'd'
+# Sampling functions:
+MEAN = 'mean'
+LAST = 'last'
+FIRST = 'first'
+SUM = 'sum'
+
+FLOAT64 = col.FLOAT64
 
 
 def get_day_diff(from_day):
@@ -191,3 +200,63 @@ def fwd_fill(series: pd.Series,
     # convert period index back to date index in pandas:
     series.index = series.index.to_timestamp()
     return series
+
+
+DEF_ORIGIN = 'start_day'
+
+
+# maps domain types to the default method used to transform
+# a dataset from a shorter time to a longer one.
+DOMAIN_TO_S2L_METHOD = {
+    dom.TOTAL: SUM,
+    dom.CUMULATIVE: LAST,
+    dom.PCNT_CHANGE: agg_pcnt_change,
+    dom.DEFAULT: MEAN,
+    None: MEAN,
+}
+
+
+def s2l_col(colmn: col.Col,  # noqa CFQ002
+            series: pd.Series,
+            freq: str,
+            func: str = None,
+            origin: str = DEF_ORIGIN,
+            label: str = None,
+            closed: str = None):
+    """
+    Convert column from a shorter to a longer period column.
+    """
+    if not func:
+        func = DOMAIN_TO_S2L_METHOD[colmn.get_domain()]
+    try:
+        series = series.astype(FLOAT64)
+        colmn.set_type(FLOAT64)
+    except ValueError:
+        series = series.resample(freq,
+                                 origin=DEF_ORIGIN).agg(FIRST)
+    else:
+        series = series.resample(
+            freq,
+            origin=origin,
+            label=label,
+            closed=closed
+        ).agg(func)
+    return series
+
+
+# These constants must all be collected in one place!
+TEST_START_DATE = '2020-01-01'
+TEST_COL_NM = 'a'
+TEST_DATA_LIST = [1, 2, 3]
+
+TEST_DATE_INDEX = di.DateIndex(start=TEST_START_DATE,
+                               periods=3,
+                               freq=styp.ALT_MONTHLY,
+                               name=dtyp.DATE)
+
+TEST_SERIES = pd.Series(
+    name=TEST_COL_NM,
+    data=TEST_DATA_LIST,
+    index=TEST_DATE_INDEX.get_index()
+)
+TEST_DSERS = DataSeries(TEST_SERIES)

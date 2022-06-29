@@ -439,68 +439,6 @@ def test_rename_columns():
     assert True
 
 
-@pytest.mark.skip(
-    """
-    This test is broken after moving to new test dset setup
-    - needs investigation.
-    """
-)
-def test_label_right():
-    """
-    Test that we can adjust which end of the interval will be serve to label
-    the index.
-    """
-    # TODO: check that this works right
-    dset = ds.make_test_dset(
-        col_nms=['a'],
-        data=[[24], [20], [16], [8], [4], [0]],
-        start_date=ds.TEST_START_DATE,
-        stype=styp.MONTHLY,
-    )
-    dset.shorter_time_to_longer(styp.QUARTERLY, label='right')
-    assert '2020-03-31' in str(dset)
-    assert '2020-06-30' in str(dset)
-
-
-def test_label_left():
-    """
-    Test that we can adjust which end of the interval will be serve to label
-    the index.
-    """
-    dset = ds.make_test_dset(
-        col_nms=['a'],
-        data=[[24], [20], [16], [8], [4], [0]],
-        start_date=ds.TEST_START_DATE,
-        stype=styp.MONTHLY,
-    )
-    dset.shorter_time_to_longer(styp.QUARTERLY, label='left')
-    assert '2019-10-01' in str(dset)
-    assert ds.TEST_START_DATE in str(dset)
-
-
-def test_closed_right():
-    """
-    Test that we can adjust which end interval will be closed as we downsample.
-    """
-    dset = ds.make_test_dset(
-        col_nms=['a'],
-        data=[[24], [20], [16], [8], [4], [0]],
-        start_date=ds.TEST_START_DATE,
-        stype=styp.MONTHLY,
-    )
-    dset.shorter_time_to_longer(styp.QUARTERLY, func=ds.SUM, closed='right')
-    assert ds.TEST_START_DATE in str(dset)
-    assert '2020-04-01' in str(dset)
-
-
-@pytest.mark.skip("This test is broken after moving to new test dset setup")
-def test_closed_left():
-    """
-    Test that we can adjust which end interval will be closed as we downsample.
-    """
-    pass
-
-
 @pytest.mark.skip('Test was totally impl. dependent.')
 def test_index_shift(dset_from_raw_data):
     pass

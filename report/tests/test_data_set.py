@@ -18,6 +18,7 @@ import datasource.primary_key as pk
 import datasource.time_fmts as tfmt
 import datasource.date_index as di
 import datasource.data_frame as dfr
+import datasource.data_series as dsrs
 import report.data_set as ds
 
 from datasource.col import Col, DATA_DESCR, DEF_DATA_DESCR
@@ -84,20 +85,20 @@ def test_restrict_beg():
     """
     Tests that we can restrict the domain of a DataSeries.
     """
-    dsers = ds.get_test_dsers(ds.TEST_DSERS)
-    dsers.restrict(beg='2020-02-01')
-    assert ds.TEST_START_DATE not in str(dsers.series.index)
-    assert '2020-02-01' in str(dsers.series.index)
+    dseries = ds.get_test_dseries(dsrs.TEST_DSERS)
+    dseries.restrict(beg='2020-02-01')
+    assert ds.TEST_START_DATE not in str(dseries.series.index)
+    assert '2020-02-01' in str(dseries.series.index)
 
 
 def test_restrict_end():
     """
     Tests that we can restrict the domain of a DataSeries.
     """
-    dsers = ds.get_test_dsers(ds.TEST_DSERS)
-    dsers.restrict(end='2020-02-01')
-    assert '2020-03-01' not in str(dsers.series.index)
-    assert '2020-02-01' in str(dsers.series.index)
+    dseries = ds.get_test_dseries(dsrs.TEST_DSERS)
+    dseries.restrict(end='2020-02-01')
+    assert '2020-03-01' not in str(dseries.series.index)
+    assert '2020-02-01' in str(dseries.series.index)
 
 
 def test_get_last_date():
@@ -480,3 +481,65 @@ def test_reading_cols_from_apis_db():
     Test must be re-written from scratch.
     """
     assert True
+
+
+@pytest.mark.skip(
+    """
+    This test is broken after moving to new test dset setup
+    - needs investigation.
+    """
+)
+def test_label_right():
+    """
+    Test that we can adjust which end of the interval will be serve to label
+    the index.
+    """
+    # TODO: check that this works right
+    dset = ds.make_test_dset(
+        col_nms=['a'],
+        data=[[24], [20], [16], [8], [4], [0]],
+        start_date=ds.TEST_START_DATE,
+        stype=styp.MONTHLY,
+    )
+    dset.shorter_time_to_longer(styp.QUARTERLY, label='right')
+    assert '2020-03-31' in str(dset)
+    assert '2020-06-30' in str(dset)
+
+
+def test_label_left():
+    """
+    Test that we can adjust which end of the interval will be serve to label
+    the index.
+    """
+    dset = ds.make_test_dset(
+        col_nms=['a'],
+        data=[[24], [20], [16], [8], [4], [0]],
+        start_date=ds.TEST_START_DATE,
+        stype=styp.MONTHLY,
+    )
+    dset.shorter_time_to_longer(styp.QUARTERLY, label='left')
+    assert '2019-10-01' in str(dset)
+    assert ds.TEST_START_DATE in str(dset)
+
+
+def test_closed_right():
+    """
+    Test that we can adjust which end interval will be closed as we downsample.
+    """
+    dset = ds.make_test_dset(
+        col_nms=['a'],
+        data=[[24], [20], [16], [8], [4], [0]],
+        start_date=ds.TEST_START_DATE,
+        stype=styp.MONTHLY,
+    )
+    dset.shorter_time_to_longer(styp.QUARTERLY, closed='right')
+    assert ds.TEST_START_DATE in str(dset)
+    assert '2020-04-01' in str(dset)
+
+
+@pytest.mark.skip("This test is broken after moving to new test dset setup")
+def test_closed_left():
+    """
+    Test that we can adjust which end interval will be closed as we downsample.
+    """
+    pass
