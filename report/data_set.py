@@ -32,7 +32,7 @@ import datasource.data_series as dsrs
 from datasource.data_source import URL
 import datasource.data_source_repo as dsrc_repo
 import datasource.time_fmts as tfmt
-from datasource.parse_resp import extract_df, ORIENTATION, DEF_ORIENTATION
+import datasource.parse_resp as prsp
 import datasource.data_frame as dfr
 import datasource.date_index as di
 
@@ -137,7 +137,7 @@ class DataSet(object):
         dfr.fix_col_types(cols, df)
         return cls(ds_json[NAME], df, stype,
                    descr=ds_json[DESCR], dtype=dtype, cols=cols,
-                   orientation=ds_json.get(ORIENTATION),
+                   orientation=ds_json.get(prsp.ORIENTATION),
                    order=ds_json.get(ORDER))
 
     def __init__(self,  # noqa CFQ002
@@ -150,7 +150,7 @@ class DataSet(object):
                  our_hdrs: dict = None,
                  api_resp_hdrs: dict = None,
                  cols=None,
-                 orientation: str = DEF_ORIENTATION,
+                 orientation: str = prsp.DEF_ORIENTATION,
                  order: str = sord.get_def_order()):
         self.name = name
         self.descr = descr
@@ -290,7 +290,7 @@ class DataSet(object):
             DATA: data,
             STATS: self.stats,
             CORRS: self.corrs,
-            ORIENTATION: self.orientation,
+            prsp.ORIENTATION: self.orientation,
             ORDER: self.order
         }
 
@@ -720,7 +720,7 @@ def dset_from_raw_data(api_id: str) -> Optional[DataSet]:
     api_data = dsrc_repo.get_data_source_data(api_id)
     if not api_data:
         return None
-    dframe = extract_df(api_id, api_info, api_data)
+    dframe = prsp.extract_df(api_id, api_info, api_data)
     if dframe is None:
         raise ValueError(f'No data found for {api_id=}')
     if api_info.get(API_COLS):
@@ -739,7 +739,7 @@ def dset_from_raw_data(api_id: str) -> Optional[DataSet]:
         dtype=api_info.get(DTYPE),
         our_hdrs=api_info.get('headers'),
         cols=cols,
-        orientation=api_info.get(ORIENTATION)
+        orientation=api_info.get(prsp.ORIENTATION)
     )
 
 
@@ -810,20 +810,9 @@ def entry_is_null(entry):
 # testing, we are going to build some scaffolding here:
 TEST_START_DATE = '2020-01-01'
 
-TEST_COL_NM = 'a'
-TEST_COL2_NM = 'b'
-TEST_RESP_JSON = {
-    "observations": [
-        {"date": TEST_START_DATE,
-         TEST_COL_NM: 1,
-         TEST_COL2_NM: 3,
-         },
-        {"date": "2020-02-01",
-         TEST_COL_NM: 2,
-         TEST_COL2_NM: 4,
-         }
-    ]
-}
+TEST_COL_NM = prsp.TEST_COL_NM
+TEST_COL2_NM = prsp.TEST_COL2_NM
+TEST_RESP_JSON = prsp.TEST_RESP_JSON
 
 TEST_DATA_LIST = [1, 2, 3]
 

@@ -8,15 +8,15 @@ import datasource.stype as styp
 import datasource.data_frame as dfr
 import datasource.data_series as dsrs
 import datasource.discover_key as disc
-import report.data_set as ds
+import datasource.parse_resp as prsp
 
 
 def test_discover_succeed():
     """
-    ds.TEST_RESP_JSON is insufficient to discover a key.
+    TEST_RESP_JSON is insufficient to discover a key.
     But if we add dtype and stype...
     """
-    metadata = ds.TEST_RESP_JSON.copy()
+    metadata = prsp.TEST_RESP_JSON.copy()
     metadata[dtyp.DTYPE] = dtyp.TIME_SERIES
     metadata[styp.STYPE] = styp.MONTHLY
     my_df = deepcopy(dfr.TEST_PD_DF)
@@ -26,11 +26,11 @@ def test_discover_succeed():
 
 def test_discover_fail():
     """
-    ds.TEST_RESP_JSON is insufficient to discover a key.
+    TEST_RESP_JSON is insufficient to discover a key.
     """
     my_df = deepcopy(dfr.TEST_PD_DF)
     with pytest.raises(Exception):
-        ret = disc.discover(ds.TEST_RESP_JSON, my_df)
+        ret = disc.discover(prsp.TEST_RESP_JSON, my_df)
 
 
 def test_set_pk():

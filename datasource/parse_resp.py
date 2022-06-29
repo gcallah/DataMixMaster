@@ -308,3 +308,20 @@ _COL_HDR_KIND_EXTRACTOR = {
     FIRST_INDEX_KEYED_DICT: _extract_index_keyed_dict_cols,
     SUBSEQ_LIST_DICT_KEYS: _extract_subseq_list_dict_key
 }
+
+TEST_START_DATE = '2020-01-01'
+
+TEST_COL_NM = 'a'
+TEST_COL2_NM = 'b'
+TEST_RESP_JSON = {
+    "observations": [
+        {"date": TEST_START_DATE,
+         TEST_COL_NM: 1,
+         TEST_COL2_NM: 3,
+         },
+        {"date": "2020-02-01",
+         TEST_COL_NM: 2,
+         TEST_COL2_NM: 4,
+         }
+    ]
+}
