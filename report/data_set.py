@@ -28,6 +28,7 @@ from datasource.colset import ColSet
 import datasource.primary_key as pk
 import datasource.dtype as dtyp
 import datasource.stype as styp
+import datasource.data_series as dsrs
 from datasource.data_source import URL
 import datasource.data_source_repo as dsrc_repo
 import datasource.time_fmts as tfmt
@@ -777,12 +778,12 @@ def _linear(series: pd.Series,
             old_stype: str,
             origin: str) -> pd.Series:
     # todo: use origin parameter
-    dsers = dfr.DataSeries(series=series)
+    dsers = dsrs.DataSeries(series=series)
     dsers.interpolate(stype_str=stype_str, dtype=dtype, old_stype=old_stype)
     return dsers.series
 
 
-def _l2s_div_beg(dsers: dfr.DataSeries, styp_str: str,
+def _l2s_div_beg(dsers: dsrs.DataSeries, styp_str: str,
                  old_stype: styp.SType) -> pd.Series:
     new_stype = styp.SType(styp_str)
     pcf = tfmt.period_conv_factor(
@@ -795,7 +796,7 @@ def _l2s_div_beg(dsers: dfr.DataSeries, styp_str: str,
     return dsers.series[dsers.series.index < str(beg)] * pcf
 
 
-def _l2s_div_current(dsers: dfr.DataSeries, freq: str, stype) -> pd.Series:
+def _l2s_div_current(dsers: dsrs.DataSeries, freq: str, stype) -> pd.Series:
     """
     ** DEVELOPMENT IN PROGRESS **
 
@@ -855,7 +856,7 @@ def _l2s_div(series: pd.Series,
         stype,
         origin
     )
-    dsers = dfr.DataSeries(series)
+    dsers = dsrs.DataSeries(series)
     return dfr.concat(
         [_l2s_div_beg(dsers, freq, stype),
          _l2s_div_current(dsers, freq, stype)]
@@ -985,7 +986,7 @@ TEST_SERIES = pd.Series(
     data=TEST_DATA_LIST,
     index=TEST_DATE_INDEX.get_index()
 )
-TEST_DSERS = dfr.DataSeries(TEST_SERIES)
+TEST_DSERS = dsrs.DataSeries(TEST_SERIES)
 
 TEST_DS1_VAL1 = dfr.TEST_DFR_VAL1
 TEST_DS1_VAL2 = dfr.TEST_DFR_VAL2
@@ -1001,7 +1002,7 @@ TEST_DS1 = DataSet(TEST_DS1_NM, dfr.TEST_DFR, styp.MONTHLY,
                              footnotes=dict())])
 
 
-def get_test_dsers(dsers: dfr.DataSeries):
+def get_test_dsers(dsers: dsrs.DataSeries):
     """
     Does a deepcopy so one test doesn't f*(& up another one.
     """
