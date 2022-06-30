@@ -20,7 +20,11 @@ LAST = 'last'
 FIRST = 'first'
 SUM = 'sum'
 
+DEF_ORIGIN = 'start_day'
+
 FLOAT64 = col.FLOAT64
+
+FWD_FILL = 'ffill'
 
 
 def get_day_diff(from_day):
@@ -34,12 +38,58 @@ class DataSeries():
     And, of course, it must NOT require a pd.DataSeries
     as input, or it is not a wrapper at all!
     """
-    def __init__(self, series: pd.Series):
+    def __init__(self, series: pd.Series = None):
+        if not isinstance(series, pd.Series):
+            raise TypeError(f'Bad init type for DataSeries: {type(series)=}')
         self.series = series
         self._FLOOR_METHODS = {
             (dtyp.TIME_SERIES, 'M'): self._floor_month,
             (dtyp.TIME_SERIES, 'Y'): self._floor_year
         }
+
+    def __eq__(self, other):
+        return self.series.equals(other.series)
+
+    def typecast(self, new_type):
+        if not col.is_valid_type(new_type):
+            raise TypeError(f'Bad type for typecast: {type(new_type)=}')
+        self.series = self.series.astype(new_type)
+
+    def get_type(self):
+        return self.series.dtype
+
+    def get_values(self):
+        return self.series.values
+
+    def get_pd_series(self):
+        """
+        This should rarely be used!
+        """
+        return self.series
+
+    def resample(self, freq, origin=DEF_ORIGIN, label=None, closed=None):
+        self.series.resample(freq, origin=origin, label=label, closed=closed)
+
+    def to_period(self, freq):
+        if not styp.is_valid_stype(freq):
+            raise ValueError(f'Bad frequency in to_period: {freq=}')
+        self.series = self.series.to_period(freq)
+
+    def to_dateindex(self):
+        """
+        Restore series to having a date index after we f'ed with it.
+        """
+        self.series.index = self.series.index.to_timestamp()
+
+    def fill_missing(self, method=FWD_FILL):
+        self.series.fillna(method=method, inplace=True)
+
+    def aggregate(self, func):
+        """
+        Pandas series.agg() has more possible params:
+            we will add 'em if we need 'em.
+        """
+        self.series = self.series.agg(func=func)
 
     def restrict(self, beg=None, end=None):
         """
@@ -188,21 +238,19 @@ def l2s_div_current(dsers: DataSeries, freq: str, stype) -> pd.Series:
     return dsers.series[dsers.series.index >= str(beg)] * pcf
 
 
-def fwd_fill(series: pd.Series,
+def fwd_fill(series: DataSeries,
              dtype: str,
              freq: str,
              stype,
-             origin: str) -> pd.Series:
+             origin: str) -> DataSeries:
     # convert date index to period index:
-    series = series.to_period(freq=str(stype))
+    series.to_period(freq=str(stype))
     # because we need a period index to do this:
-    series = series.resample(freq, origin=origin).ffill()
+    series.resample(freq, origin=origin)
+    series.fill_missing()
     # convert period index back to date index in pandas:
-    series.index = series.index.to_timestamp()
+    series.to_dateindex()
     return series
-
-
-DEF_ORIGIN = 'start_day'
 
 
 # maps domain types to the default method used to transform
@@ -217,7 +265,7 @@ DOMAIN_TO_S2L_METHOD = {
 
 
 def s2l_col(colmn: col.Col,  # noqa CFQ002
-            series: pd.Series,
+            series: DataSeries,
             freq: str,
             func: str = None,
             origin: str = DEF_ORIGIN,
@@ -226,37 +274,31 @@ def s2l_col(colmn: col.Col,  # noqa CFQ002
     """
     Convert column from a shorter to a longer period column.
     """
+    if not isinstance(series, DataSeries):
+        raise TypeError(f'Bad series param in s2l_col: {type(series)=}')
     if not func:
         func = DOMAIN_TO_S2L_METHOD[colmn.get_domain()]
     try:
-        series = series.astype(FLOAT64)
+        series.typecast(FLOAT64)
         colmn.set_type(FLOAT64)
     except ValueError:
-        series = series.resample(freq,
-                                 origin=DEF_ORIGIN).agg(FIRST)
+        series.resample(freq, origin=DEF_ORIGIN)
+        series.aggregate(FIRST)
     else:
-        series = series.resample(
-            freq,
-            origin=origin,
-            label=label,
-            closed=closed
-        ).agg(func)
+        series.resample(freq, origin=origin, label=label, closed=closed)
+        series.aggregate(func)
     return series
 
 
-# These constants must all be collected in one place!
-TEST_START_DATE = '2020-01-01'
-TEST_COL_NM = 'a'
-TEST_DATA_LIST = [1, 2, 3]
+TEST_START_DATE = di.TEST_START_DATE
+TEST_COL_NM = di.TEST_COL_NM
+TEST_DATA_LIST = [1, 2]
 
-TEST_DATE_INDEX = di.DateIndex(start=TEST_START_DATE,
-                               periods=3,
-                               freq=styp.ALT_MONTHLY,
-                               name=dtyp.DATE)
+TEST_DATE_INDEX = di.TEST_DATE_INDEX
 
 TEST_SERIES = pd.Series(
     name=TEST_COL_NM,
     data=TEST_DATA_LIST,
-    index=TEST_DATE_INDEX.get_index()
+    index=TEST_DATE_INDEX.get_pd_index()
 )
 TEST_DSERS = DataSeries(TEST_SERIES)

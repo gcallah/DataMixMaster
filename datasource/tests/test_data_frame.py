@@ -30,6 +30,17 @@ def new_dframe():
                          index=deepcopy(dfr.TEST_DATE_INDEX))
 
 
+def test_set_get_item(new_dframe):
+    new_dframe[dfr.TEST_COL_NM] = dfr.TEST_DSERS
+    print(f'{dfr.TEST_DSERS.get_values()=}')
+    print(f'{new_dframe[dfr.TEST_COL_NM].get_values()=}')
+    assert new_dframe[dfr.TEST_COL_NM] == dfr.TEST_DSERS
+
+
+def test_bad_set_item(new_dframe):
+    with pytest.raises(TypeError):
+        new_dframe[dfr.TEST_COL_NM] = 17  # anything but a DataSeries!
+
 def test_get_col_names(new_dframe):
     """
     Should return a list of column names.
@@ -77,13 +88,10 @@ def test_data_frame_str(new_dframe):
     assert isinstance(str(new_dframe), str)
 
 
-def test_data_frame_getitem(new_dframe):
-    assert isinstance(new_dframe[dfr.TEST_COL_NM], pd.Series)
-
-
 def test_add_cols(new_dframe):
-    dfr.add_cols({'new_col': 'new_val'}, new_dframe)
-    assert 'new_col' in new_dframe
+    pd_df = deepcopy(dfr.TEST_PD_DF)
+    dfr.add_cols({'new_col': 'new_val'}, pd_df)
+    assert 'new_col' in pd_df
 
 
 def test_create_prim_key(new_dframe):
@@ -91,7 +99,9 @@ def test_create_prim_key(new_dframe):
     Make sure that after we make the primary key, we have a DatetimeIndex.
     """
     new_dframe.create_prim_key(dsrc.GOOD_DSRC_JSON)
-    assert isinstance(new_dframe.get_index(), pd.DatetimeIndex)
+    dindex = new_dframe.get_index()
+    print(f'{type(dindex)=}')
+    assert isinstance(dindex, pd.DatetimeIndex)
 
 
 def test_merge_dframes():

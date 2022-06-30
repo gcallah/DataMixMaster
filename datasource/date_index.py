@@ -34,10 +34,13 @@ class DateIndex():
     def __iter__(self):
         return iter(self.index)
 
+    def __len__(self):
+        return len(self.index)
+
     def set_name(self, name):
         self.index.name = name
 
-    def get_index(self):
+    def get_pd_index(self):
         """
         Ultimately, we'd like to NOT "emit" the index...
         but one step at a time!
@@ -47,3 +50,11 @@ class DateIndex():
     def get_str_dates(self):
         date_fmt = tfmt.get_date_fmt(styp.SType(self.freq))
         return self.index.strftime(date_fmt).to_list()
+
+
+TEST_START_DATE = '2020-01-01'
+TEST_DFR_LEN = 2
+TEST_COL_NM = 'a'
+
+TEST_DATE_INDEX = DateIndex(start=TEST_START_DATE, periods=TEST_DFR_LEN,
+                            freq=MONTHLY)

@@ -94,7 +94,7 @@ class DataFrame():
             pd_index = None
             if index is not None:
                 self.dindex = index
-                pd_index = index.get_index()
+                pd_index = index.get_pd_index()
             self.pd_df = pd.DataFrame(columns=cols,
                                       data=data,
                                       index=pd_index)
@@ -112,10 +112,12 @@ class DataFrame():
         return iter(self.pd_df)
 
     def __getitem__(self, col_nm):
-        return self.pd_df[col_nm]
+        return dsrs.DataSeries(series=self.pd_df[col_nm])
 
     def __setitem__(self, col_nm, new_val):
-        self.pd_df[col_nm] = new_val
+        if not isinstance(new_val, dsrs.DataSeries):
+            raise TypeError(f'Bad setitem in DataFrame: {new_val=}')
+        self.pd_df[col_nm] = new_val.get_pd_series()
 
     def copy(self):
         return DataFrame(pd_df=self.pd_df.copy())
@@ -246,17 +248,24 @@ def infer_stype(df) -> styp.SType:
 
 
 def concat(objs, axis=IDX_AXIS, ignore_index=False):
+    """
+    This typecasting should go away once we have fully encapsulated pandas!
+    """
     pd_objs = objs
     if isinstance(objs[0], DataFrame):  # We assume all objs are the same type!
         pd_objs = []
         for dframe in objs:
             pd_objs.append(dframe.pd_df)
+    elif isinstance(objs[0], dsrs.DataSeries):
+        pd_objs = []
+        for dseries in objs:
+            pd_objs.append(dseries.get_pd_series())
     return DataFrame(pd_df=pd.concat(pd_objs,
                                      axis=axis,
                                      ignore_index=ignore_index))
 
 
-def l2s_div(series: pd.Series,
+def l2s_div(series: dsrs.DataSeries,
             dtype: str,
             freq: str,
             stype,
@@ -264,17 +273,10 @@ def l2s_div(series: pd.Series,
     """
     Evenly divides the longer period's values into the smaller period's.
     """
-    series = dsrs.fwd_fill(
-        series,
-        dtype,
-        freq,
-        stype,
-        origin
-    )
-    dsers = dsrs.DataSeries(series)
+    dseries = dsrs.fwd_fill(series, dtype, freq, stype, origin)
     return concat(
-        [dsrs.l2s_div_beg(dsers, freq, stype),
-         dsrs.l2s_div_current(dsers, freq, stype)]
+        [dsrs.l2s_div_beg(dseries, freq, stype),
+         dsrs.l2s_div_current(dseries, freq, stype)]
     )
 
 
@@ -288,8 +290,8 @@ def fix_col_types(cols, df):
         if coltype and coltype != col.UNKNOWN:
             col_name = colmn.get_name()
             if coltype == PANDAS_INT64:
-                df[col_name] = df[col_name].astype(FLOAT64)
-            df[col_name] = df[col_name].astype(coltype)
+                df[col_name].typecast(FLOAT64)
+            df[col_name].typecast(coltype)
 
 
 def make_col_numeric(col, errors=MAKE_NAN):
@@ -441,16 +443,17 @@ def set_defaults(date_parts: dict):
         date_parts[Y] = str(datetime.today().year)
 
 
-TEST_START_DATE = '2020-01-01'
-TEST_DFR_LEN = 2
-TEST_COL_NM = 'a'
+TEST_DSERS = dsrs.TEST_DSERS
 
-TEST_DATE_INDEX = di.DateIndex(start=TEST_START_DATE, periods=TEST_DFR_LEN,
-                               freq=styp.MONTHLY, name=dtyp.DATE)
+TEST_START_DATE = di.TEST_START_DATE
+TEST_DFR_LEN = di.TEST_DFR_LEN
+TEST_COL_NM = di.TEST_COL_NM
+
+TEST_DATE_INDEX = di.TEST_DATE_INDEX
 
 TEST_PD_DF = pd.DataFrame(columns=[TEST_COL_NM],
                           data=[1, 2],
-                          index=deepcopy(TEST_DATE_INDEX).get_index())
+                          index=deepcopy(TEST_DATE_INDEX).get_pd_index())
 
 TEST_DFR_VAL1 = 1
 TEST_DFR_VAL2 = 2
