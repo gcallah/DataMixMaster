@@ -296,9 +296,9 @@ def fix_col_types(cols, df):
 
 def make_col_numeric(col, errors=MAKE_NAN):
     """
-    We will write a test for this once we have our own DataFrame class.
+    Must write test for this!
     """
-    return pd.to_numeric(col, errors=errors)
+    return dsrs.DataSeries(pd.to_numeric(col, errors=errors))
 
 
 def merge_dframes(left, right, on, how=OUTER_JOIN):

@@ -34,14 +34,16 @@ def get_day_diff(from_day):
 class DataSeries():
     """
     Our wrapper around a pandas (for now) Series.
-    This is partially implemented and not much used yet.
-    And, of course, it must NOT require a pd.DataSeries
-    as input, or it is not a wrapper at all!
     """
-    def __init__(self, series: pd.Series = None):
-        if not isinstance(series, pd.Series):
-            raise TypeError(f'Bad init type for DataSeries: {type(series)=}')
-        self.series = series
+    def __init__(self, series=None):
+        if isinstance(series, pd.Series):
+            self.series = series
+        else:
+            try:
+                self.series = pd.Series(data=series)
+            except Exception:
+                raise TypeError('Bad type for initing DataSeries: '
+                                + f'{type(series)=}')
         self._FLOOR_METHODS = {
             (dtyp.TIME_SERIES, 'M'): self._floor_month,
             (dtyp.TIME_SERIES, 'Y'): self._floor_year
@@ -61,14 +63,28 @@ class DataSeries():
     def get_values(self):
         return self.series.values
 
+    def get_index(self):
+        return self.series.index
+
     def get_pd_series(self):
         """
         This should rarely be used!
         """
         return self.series
 
-    def resample(self, freq, origin=DEF_ORIGIN, label=None, closed=None):
-        self.series.resample(freq, origin=origin, label=label, closed=closed)
+    def resample_and_fwd_fill(self, freq, origin=DEF_ORIGIN):
+        if not styp.is_valid_stype(freq):
+            raise ValueError(f'Bad frequency in to_period: {freq=}')
+        resampler = self.series.resample(freq, origin=origin)
+        self.series = resampler.ffill()
+
+    def resample_and_agg(self, freq, agg_func, origin=DEF_ORIGIN, label=None,
+                         closed=None):
+        if not styp.is_valid_stype(freq):
+            raise ValueError(f'Bad frequency in to_period: {freq=}')
+        resampler = self.series.resample(freq, origin=origin, label=label,
+                                         closed=closed)
+        self.series = resampler.agg(agg_func)
 
     def to_period(self, freq):
         if not styp.is_valid_stype(freq):
@@ -89,16 +105,7 @@ class DataSeries():
         Pandas series.agg() has more possible params:
             we will add 'em if we need 'em.
         """
-        self.series = self.series.agg(func=func)
-
-    def restrict(self, beg=None, end=None):
-        """
-        Restricts the domain of a DataSeries to the given bounds.
-        """
-        if beg:
-            self.series = self.series[beg <= self.series.index]
-        if end:
-            self.series = self.series[self.series.index <= end]
+        self.series = self.series.agg(func)
 
     def interpolate(self, stype_str, dtype, old_stype, method=LINEAR):
         """
@@ -246,8 +253,7 @@ def fwd_fill(series: DataSeries,
     # convert date index to period index:
     series.to_period(freq=str(stype))
     # because we need a period index to do this:
-    series.resample(freq, origin=origin)
-    series.fill_missing()
+    series.resample_and_fwd_fill(freq, origin=origin)
     # convert period index back to date index in pandas:
     series.to_dateindex()
     return series
@@ -282,11 +288,10 @@ def s2l_col(colmn: col.Col,  # noqa CFQ002
         series.typecast(FLOAT64)
         colmn.set_type(FLOAT64)
     except ValueError:
-        series.resample(freq, origin=DEF_ORIGIN)
-        series.aggregate(FIRST)
+        series.resample_and_agg(freq, FIRST, origin=DEF_ORIGIN)
     else:
-        series.resample(freq, origin=origin, label=label, closed=closed)
-        series.aggregate(func)
+        series.resample_and_agg(freq, func, origin=origin, label=label,
+                                closed=closed)
     return series
 
 

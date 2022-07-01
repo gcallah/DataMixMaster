@@ -81,26 +81,6 @@ def test_corrs():
         assert ds.STATS_SEP in corrs
 
 
-def test_restrict_beg():
-    """
-    Tests that we can restrict the domain of a DataSeries.
-    """
-    dseries = ds.get_test_dseries(dsrs.TEST_DSERS)
-    dseries.restrict(beg='2020-02-01')
-    assert ds.TEST_START_DATE not in str(dseries.series.index)
-    assert '2020-02-01' in str(dseries.series.index)
-
-
-def test_restrict_end():
-    """
-    Tests that we can restrict the domain of a DataSeries.
-    """
-    dseries = ds.get_test_dseries(dsrs.TEST_DSERS)
-    dseries.restrict(end='2020-02-01')
-    assert '2020-03-01' not in str(dseries.series.index)
-    assert '2020-02-01' in str(dseries.series.index)
-
-
 def test_get_last_date():
     dset = ds.make_test_dset(
         col_nms=['a'],

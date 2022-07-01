@@ -121,13 +121,6 @@ def test_origin_match_2_weekly_diff_dow(dset_from_raw_data):
     assert len(res_dset) > 0
 
 
-@pytest.mark.skip('Test was 80 lines long, and totally impl. dependent.')
-def test_origin_match_l2s_cumulative_weekly(dset_from_raw_data):
-    """
-    """
-    pass
-
-
 @patch("report.data_set.dset_from_raw_data")
 def test_origin_match_l2s(dset_from_raw_data):
     """
