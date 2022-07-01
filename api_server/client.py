@@ -31,26 +31,32 @@ ABOUT = 'about'
 QUERY = 'query'
 PAGE = 'page'
 
-MAIN_MENU_CHOICES = {
-    "0": {
+MAIN_MENU_CHOICES = [
+    {
         URL: QUERY,
         METHOD: GET,
         TEXT: "Create a Report",
         DESCR: "Prepare a report using multiple data sources."
     },
-    "1": {
+    {
+        URL: QUERY,
+        METHOD: GET,
+        TEXT: "Add a Data Source",
+        DESCR: "Add a new data source to use in reports."
+    },
+    {
         URL: SOLUTIONS,
         METHOD: GET,
         TEXT: "Solutions",
         DESCR: "See how we can make the world your DataBase!"
     },
-    "2": {
+    {
         URL: ABOUT,
         METHOD: GET,
         TEXT: "Company",
         DESCR: "Read about our company."
     },
-}
+]
 
 MENUBAR = 'menubar'
 MENUBAR_PAGE = {
@@ -93,6 +99,7 @@ def get_page(path):
     """
     Returns page information for given path.
     """
+    print("In get_page")
     if path in PAGES:
         return PAGES[path]
     return NOT_FOUND_MSG, NOT_FOUND

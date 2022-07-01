@@ -3,8 +3,9 @@ Test suite for html_conv.py
 """
 
 import common.html_out as hout
-import report.data_set as ds
+import datasource.data_frame as dfr
 import datasource.stype as styp
+import report.data_set as ds
 import report.converters.html_conv as hconv
 
 
@@ -27,18 +28,14 @@ def test_build_head():
 
 
 def test_build_table():
-    pass
-    # assert hout.TABLE in hconv.build_table(ds.TEST_DS1)
+    assert hout.TABLE in hconv.build_table(ds.TEST_DS1)
 
 
 def test_nan_caps():
     """
     Test that NaN values are presented in the table as "NaN".
     """
-    nan_dset = ds.make_test_dset(
-        col_nms=['a'],
-        data=[None, None],
-        dates=['2020-01-01', '2020-02-01'],
-        stype=styp.MONTHLY,
+    nan_dset = ds.make_test_dset(col_nms=['a'], data=[None, None], start_date='2020-01-01',
+                                 stype=styp.MONTHLY,
     )
     assert "NaN" in hconv.build_table(nan_dset)

@@ -165,8 +165,7 @@ def create_api(api_flds):
         return INVALID_CAT_CODE
     else:
         # This code assumes the insert works... we might want to check!
-        dbc.insert_doc(db_nm, API_COLLECT, api_flds)
-    return SUCCESS
+        return dbc.insert_doc(db_nm, API_COLLECT, api_flds)
 
 
 def API_exists(api_id: str):

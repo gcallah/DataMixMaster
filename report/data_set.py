@@ -28,11 +28,13 @@ from datasource.colset import ColSet
 import datasource.primary_key as pk
 import datasource.dtype as dtyp
 import datasource.stype as styp
+import datasource.data_series as dsrs
 from datasource.data_source import URL
 import datasource.data_source_repo as dsrc_repo
 import datasource.time_fmts as tfmt
-from datasource.parse_resp import extract_df, ORIENTATION, DEF_ORIENTATION
+import datasource.parse_resp as prsp
 import datasource.data_frame as dfr
+import datasource.date_index as di
 
 import datasource.sort_order as sord
 
@@ -73,11 +75,6 @@ DEF_DS_NAME = 'Data Set'
 DEF_DS_DESCR = 'Default Data Set'
 IDX_COL_POSITION = 0
 
-# Sampling functions:
-MEAN = 'mean'
-LAST = 'last'
-FIRST = 'first'
-SUM = 'sum'
 DEF_ORIGIN = 'start_day'
 
 ADD_COLS = 'add_cols'
@@ -140,7 +137,7 @@ class DataSet(object):
         dfr.fix_col_types(cols, df)
         return cls(ds_json[NAME], df, stype,
                    descr=ds_json[DESCR], dtype=dtype, cols=cols,
-                   orientation=ds_json.get(ORIENTATION),
+                   orientation=ds_json.get(prsp.ORIENTATION),
                    order=ds_json.get(ORDER))
 
     def __init__(self,  # noqa CFQ002
@@ -153,7 +150,7 @@ class DataSet(object):
                  our_hdrs: dict = None,
                  api_resp_hdrs: dict = None,
                  cols=None,
-                 orientation: str = DEF_ORIENTATION,
+                 orientation: str = prsp.DEF_ORIENTATION,
                  order: str = sord.get_def_order()):
         self.name = name
         self.descr = descr
@@ -293,7 +290,7 @@ class DataSet(object):
             DATA: data,
             STATS: self.stats,
             CORRS: self.corrs,
-            ORIENTATION: self.orientation,
+            prsp.ORIENTATION: self.orientation,
             ORDER: self.order
         }
 
@@ -642,10 +639,10 @@ class DataSet(object):
 
         self.stype = styp.SType(styp_str)
         origin = self._prepare_origin(origin)
-        self.dframe = dfr.concat([_s2l_col(self.get_col_by_nm(col_nm),
-                                           self.dframe[col_nm], styp_str, func,
-                                           origin, label, closed) for col_nm in
-                                  self.dframe], axis=dfr.COL_AXIS)
+        self.dframe = dfr.concat([dsrs.s2l_col(self.get_col_by_nm(col_nm),
+                                               self.dframe[col_nm], styp_str,
+                                               func, origin, label, closed) for
+                                  col_nm in self.dframe], axis=dfr.COL_AXIS)
         self.floor()
 
     def set_period(self, stype):
@@ -663,7 +660,7 @@ class DataSet(object):
         return self.stype.get_freq()
 
     def get_col_name(self, col_idx):
-        return self.cols[col_idx].get_name()
+        return self.cols.get_col_name(col_idx)
 
     def is_col_all_null(self, col_idx):
         col_nm = self.get_col_name(col_idx)
@@ -723,7 +720,7 @@ def dset_from_raw_data(api_id: str) -> Optional[DataSet]:
     api_data = dsrc_repo.get_data_source_data(api_id)
     if not api_data:
         return None
-    dframe = extract_df(api_id, api_info, api_data)
+    dframe = prsp.extract_df(api_id, api_info, api_data)
     if dframe is None:
         raise ValueError(f'No data found for {api_id=}')
     if api_info.get(API_COLS):
@@ -742,7 +739,7 @@ def dset_from_raw_data(api_id: str) -> Optional[DataSet]:
         dtype=api_info.get(DTYPE),
         our_hdrs=api_info.get('headers'),
         cols=cols,
-        orientation=api_info.get(ORIENTATION)
+        orientation=api_info.get(prsp.ORIENTATION)
     )
 
 
@@ -756,7 +753,7 @@ def _get_col_info(api: dict, dframe: dfr.DataFrame):
     cols = [
         Col(
             name=col_nm,
-            domain=_get_domain(col_nm, api.get(API_COLS, {})),
+            domain=get_domain(col_nm, api.get(API_COLS, {})),
             footnotes=footnotes
         )
         for col_nm in col_nms
@@ -764,154 +761,10 @@ def _get_col_info(api: dict, dframe: dfr.DataFrame):
     return cols
 
 
-def _get_domain(col_nm: str, api_cols: dict):
+def get_domain(col_nm: str, api_cols: dict):
     if col_nm in api_cols:
         return api_cols[col_nm].get(col.DOMAIN, dom.DEFAULT)
     return None
-
-
-def _linear(series: pd.Series,
-            dtype: str,
-            stype_str: str,
-            old_stype: str,
-            origin: str) -> pd.Series:
-    # todo: use origin parameter
-    dsers = dfr.DataSeries(series=series)
-    dsers.interpolate(stype_str=stype_str, dtype=dtype, old_stype=old_stype)
-    return dsers.series
-
-
-def _l2s_div_beg(dsers: dfr.DataSeries, styp_str: str,
-                 old_stype: styp.SType) -> pd.Series:
-    new_stype = styp.SType(styp_str)
-    pcf = tfmt.period_conv_factor(
-        old_unit=old_stype.get_unit(),
-        old_freq=old_stype.get_freq(),
-        new_unit=new_stype.get_unit(),
-        new_freq=new_stype.get_freq()
-    )
-    beg = tfmt.beg_period(old_stype.get_unit(), old_stype.get_freq())
-    return dsers.series[dsers.series.index < str(beg)] * pcf
-
-
-def _l2s_div_current(dsers: dfr.DataSeries, freq: str, stype) -> pd.Series:
-    """
-    ** DEVELOPMENT IN PROGRESS **
-
-    If we are part-way through a period, evenly divide into shorter
-    component periods up to "now."
-
-    So for example, suppose "now" is August 9th, 2021, and we're
-    transforming a 1Y time series to a 1M. We should not divide year's
-    value into 12 equal portions. Rather, we should divide them into seven
-    equal parts ending in July.
-    """
-    old_unit = stype.get_unit()
-    old_freq = stype.get_freq()
-    # this relying on specific indices must disappear soon!
-    new_unit = freq[styp.UNIT_LOC]
-    new_freq = int(freq[styp.FREQ_LOC])
-    pcf = tfmt.period_conv_factor(
-        old_unit=old_unit,
-        old_freq=old_freq,
-        new_unit=new_unit,
-        new_freq=new_freq
-    ) / tfmt.pcnt_through_period(
-        unit=old_unit,
-        freq=old_freq,
-    )
-    beg = tfmt.beg_period(old_unit, old_freq)
-    dsers.series = dsers.series[dsers.series.index < str(tfmt.now())]
-    return dsers.series[dsers.series.index >= str(beg)] * pcf
-
-
-def _fwd_fill(series: pd.Series,
-              dtype: str,
-              freq: str,
-              stype,
-              origin: str) -> pd.Series:
-    # convert date index to period index:
-    series = series.to_period(freq=str(stype))
-    # because we need a period index to do this:
-    series = series.resample(freq, origin=origin).ffill()
-    # convert period index back to date index in pandas:
-    series.index = series.index.to_timestamp()
-    return series
-
-
-def _l2s_div(series: pd.Series,
-             dtype: str,
-             freq: str,
-             stype,
-             origin: str) -> pd.Series:
-    """
-    Evenly divides the longer period's values into the smaller period's.
-    """
-    series = _fwd_fill(
-        series,
-        dtype,
-        freq,
-        stype,
-        origin
-    )
-    dsers = dfr.DataSeries(series)
-    return dfr.concat(
-        [_l2s_div_beg(dsers, freq, stype),
-         _l2s_div_current(dsers, freq, stype)]
-    )
-
-
-AGG_PCNT_CHANGE_INITIAL = 1
-
-
-def _agg_pcnt_change(series: pd.Series):
-    """
-    Aggregates the net percent change over a time series.
-    """
-    return functools.reduce(
-        lambda x, y: x + x*y,
-        series,
-        AGG_PCNT_CHANGE_INITIAL
-    )
-
-
-# maps domain types to the default method used to transform
-# a dataset from a shorter time to a longer one.
-DOMAIN_TO_S2L_METHOD = {
-    dom.TOTAL: SUM,
-    dom.CUMULATIVE: LAST,
-    dom.PCNT_CHANGE: _agg_pcnt_change,
-    dom.DEFAULT: MEAN,
-    None: MEAN,
-}
-
-
-def _s2l_col(colmn: Col,  # noqa CFQ002
-             series: pd.Series,
-             freq: str,
-             func: str = None,
-             origin: str = DEF_ORIGIN,
-             label: str = None,
-             closed: str = None):
-    """
-    Convert column from a shorter to a longer period column.
-    """
-    if not func:
-        func = DOMAIN_TO_S2L_METHOD[colmn.get_domain()]
-    try:
-        series = series.astype(dfr.FLOAT64)
-        colmn.set_type(dfr.FLOAT64)
-    except ValueError:
-        series = series.resample(freq,
-                                 origin=DEF_ORIGIN).agg(FIRST)
-    else:
-        series = series.resample(
-            freq,
-            origin=origin,
-            label=label,
-            closed=closed
-        ).agg(func)
-    return series
 
 
 DROP_COLS = 'drop_cols'
@@ -957,32 +810,16 @@ def entry_is_null(entry):
 # testing, we are going to build some scaffolding here:
 TEST_START_DATE = '2020-01-01'
 
-TEST_COL_NM = 'a'
-TEST_COL2_NM = 'b'
-TEST_RESP_JSON = {
-    "observations": [
-        {"date": TEST_START_DATE,
-         TEST_COL_NM: 1,
-         TEST_COL2_NM: 3,
-         },
-        {"date": "2020-02-01",
-         TEST_COL_NM: 2,
-         TEST_COL2_NM: 4,
-         }
-    ]
-}
+TEST_COL_NM = prsp.TEST_COL_NM
+TEST_COL2_NM = prsp.TEST_COL2_NM
+TEST_RESP_JSON = prsp.TEST_RESP_JSON
 
-TEST_DATE_INDEX = dfr.DateIndex(start=TEST_START_DATE,
-                                periods=3,
-                                freq=styp.ALT_MONTHLY,
-                                name=dtyp.DATE)
+TEST_DATA_LIST = [1, 2, 3]
 
-TEST_SERIES = pd.Series(
-    name=TEST_COL_NM,
-    data=[1, 2, 3],
-    index=TEST_DATE_INDEX.get_index()
-)
-TEST_DSERS = dfr.DataSeries(TEST_SERIES)
+TEST_DATE_INDEX = di.DateIndex(start=TEST_START_DATE,
+                               periods=3,
+                               freq=styp.ALT_MONTHLY,
+                               name=dtyp.DATE)
 
 TEST_DS1_VAL1 = dfr.TEST_DFR_VAL1
 TEST_DS1_VAL2 = dfr.TEST_DFR_VAL2
@@ -998,7 +835,7 @@ TEST_DS1 = DataSet(TEST_DS1_NM, dfr.TEST_DFR, styp.MONTHLY,
                              footnotes=dict())])
 
 
-def get_test_dsers(dsers: dfr.DataSeries):
+def get_test_dseries(dsers: dsrs.DataSeries):
     """
     Does a deepcopy so one test doesn't f*(& up another one.
     """
@@ -1016,34 +853,13 @@ TEST_DSET_NM = 'test dset'
 TEST_DSET_DESCR = 'test dset descr'
 
 
-def make_test_dates(
-    start: str,
-    num: int,
-    stype: str
-) -> List[str]:
-    """
-    Returns a list of date strings. Can be used to generate the input to
-    make_test_dset below.
-
-    Parameters
-    ----------
-    start : str
-        The start time - format should be YYYY-MM-DD.
-    num : int
-        The number of dates to include.
-    stype: str
-        The frequency of the result dates.
-    """
-    dindex = dfr.DateIndex(start=start, periods=num, freq=stype)
-    return dindex.get_str_dates()
-
-
 def make_test_dset(
     col_nms: List[str],
     data: List[List[str]],
-    dates: List[str],
-    stype: typing.Union[str, styp.SType],
+    dindex: di.DateIndex = None,
+    stype: typing.Union[str, styp.SType] = styp.MONTHLY,
     order=sord.ASC,
+    start_date=None,
 ) -> DataSet:
     """
     This function creates a time series DataSet for a test to use.
@@ -1058,19 +874,20 @@ def make_test_dset(
     data : List[List[str]]
         A list of lists. Each sub-list represents a row in the result
         DataSet.
-    dates: List[str]
-        A list of iso-formatted dates (Development hasn't hitherto added
-        date*time* indexes, but when that comes, date*times* should
-        probably be supported here too.)
     stype: styp.SType
         The result dset's frequency.
     order: from sort_order: the default has changed, so we need to
         set it here to the old default to pass tests.
     """
+    this_index = None
+    if dindex is not None:
+        this_index = dindex
+    elif start_date is not None:
+        this_index = di.DateIndex(start=start_date, periods=len(data),
+                                  freq=str(stype))
     return DataSet(
         TEST_DSET_NM,
-        dfr.DataFrame(data=data, cols=col_nms,
-                      index=pd.DatetimeIndex(dates, name=dtyp.DATE)),
+        dfr.DataFrame(data=data, cols=col_nms, index=this_index),
         stype,
         descr=TEST_DSET_DESCR,
         cols=[Col(name=col_nm) for col_nm in col_nms],
@@ -1190,7 +1007,9 @@ def merge_dsets(ds1: DataSet,
     Merge two DataSets.
     """
     join_key = pk.get_common_pk_nm(ds1.dtype, ds2.stype)
+    print(f'{join_key=}')
     _disamb_col_names(ds1, ds2)
+    print(f'{ds1.dframe.get_index_name()=}; {ds2.dframe.get_index_name()=}')
     dframe = dfr.merge_dframes(ds1.dframe, ds2.dframe, join_key)
     cols = ds1.cols + ds2.cols
     return DataSet(
@@ -1256,9 +1075,9 @@ _FLOOR_METHODS = {
 # maps domain types to the default method used to transform
 # a dataset from a longer time to a shorter one.
 _L2S_METHODS = {
-    dom.TOTAL: _l2s_div,
-    dom.CUMULATIVE: _linear,
-    dom.PCNT_CHANGE: _l2s_div,
-    dom.DEFAULT: _fwd_fill,
-    None: _fwd_fill
+    dom.TOTAL: dfr.l2s_div,
+    dom.CUMULATIVE: dsrs.linear,
+    dom.PCNT_CHANGE: dfr.l2s_div,
+    dom.DEFAULT: dsrs.fwd_fill,
+    None: dsrs.fwd_fill
 }

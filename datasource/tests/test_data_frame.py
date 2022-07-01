@@ -6,8 +6,6 @@ Tests for our data_frame package.
 from io import StringIO
 from copy import deepcopy
 import datetime as dt
-# for testing string dates:
-from dateutil.parser import parse
 import json
 import pytest
 
@@ -19,40 +17,6 @@ import datasource.data_source as dsrc
 import datasource.data_frame as dfr
 import datasource.stype as styp
 
-START = dt.datetime(2000, 1, 1)
-END = dt.datetime(2022, 1, 1)
-BAD_START = dt.datetime(2024, 1, 1)
-
-
-"""
-DateIndex tests.
-"""
-
-
-def test_init_date_range():
-    dr = dfr.DateIndex(start=START, end=END, freq=styp.MONTHLY)
-    assert isinstance(dr, dfr.DateIndex)
-
-
-def test_bad_freq_init_date_range():
-    with pytest.raises(ValueError):
-        dr = dfr.DateIndex(start=START, end=END,
-                           freq='A bad stype!')
-
-
-def test_bad_dates_init_date_range():
-    with pytest.raises(ValueError):
-        dr = dfr.DateIndex(start=BAD_START, end=END,
-                          freq= styp.MONTHLY)
-
-def test_get_str_dates():
-    """
-    Ensure our get_str_dates() method returns valid dates.
-    """
-    dr = dfr.DateIndex(start=START, end=END, freq=styp.MONTHLY)
-    for sdate in dr.get_str_dates():
-        assert isinstance(parse(sdate), dt.datetime)
-
 
 """
 DataFrame tests.
@@ -63,8 +27,19 @@ DataFrame tests.
 def new_dframe():
     return dfr.DataFrame(cols=[dfr.TEST_COL_NM],
                          data=[dfr.TEST_DFR_VAL1, dfr.TEST_DFR_VAL2],
-                         index=deepcopy(dfr.TEST_DATE_INDEX).get_index())
+                         index=deepcopy(dfr.TEST_DATE_INDEX))
 
+
+def test_set_get_item(new_dframe):
+    new_dframe[dfr.TEST_COL_NM] = dfr.TEST_DSERS
+    print(f'{dfr.TEST_DSERS.get_values()=}')
+    print(f'{new_dframe[dfr.TEST_COL_NM].get_values()=}')
+    assert new_dframe[dfr.TEST_COL_NM] == dfr.TEST_DSERS
+
+
+def test_bad_set_item(new_dframe):
+    with pytest.raises(TypeError):
+        new_dframe[dfr.TEST_COL_NM] = 17  # anything but a DataSeries!
 
 def test_get_col_names(new_dframe):
     """
@@ -113,13 +88,10 @@ def test_data_frame_str(new_dframe):
     assert isinstance(str(new_dframe), str)
 
 
-def test_data_frame_getitem(new_dframe):
-    assert isinstance(new_dframe[dfr.TEST_COL_NM], pd.Series)
-
-
 def test_add_cols(new_dframe):
-    dfr.add_cols({'new_col': 'new_val'}, new_dframe)
-    assert 'new_col' in new_dframe
+    pd_df = deepcopy(dfr.TEST_PD_DF)
+    dfr.add_cols({'new_col': 'new_val'}, pd_df)
+    assert 'new_col' in pd_df
 
 
 def test_create_prim_key(new_dframe):
@@ -127,7 +99,9 @@ def test_create_prim_key(new_dframe):
     Make sure that after we make the primary key, we have a DatetimeIndex.
     """
     new_dframe.create_prim_key(dsrc.GOOD_DSRC_JSON)
-    assert isinstance(new_dframe.get_index(), pd.DatetimeIndex)
+    dindex = new_dframe.get_index()
+    print(f'{type(dindex)=}')
+    assert isinstance(dindex, pd.DatetimeIndex)
 
 
 def test_merge_dframes():

@@ -179,6 +179,8 @@ ENDPOINTS_MAP = {
 VALID_ENDPOINTS = [SIGNUP_W_NS, LOGIN_W_NS, CREATE_RPT_W_NS, HELLO,
                    CATS_W_NS, f'{STYPES_W_NS}/{LIST}']
 
+SUCCESS = 0
+
 
 def get_req_headers():
     return dict(request.headers)
@@ -645,6 +647,8 @@ class AddNewDataSource(Resource):
             raise wz.Forbidden("You don't have permission to "
                                + "create this data source.")
 
+        elif ret != SUCCESS:
+            raise wz.NotAcceptable("New data source not accepted.")
         print(f'Adding {new_dsrc.get_id()=} to repo.')
         dsrc_repo.add_data_source(new_dsrc.to_json())
         return {MESSAGE: 'Data source added!'}

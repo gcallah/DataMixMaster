@@ -77,6 +77,9 @@ class ColSet():
                 return colmn
         return None
 
+    def get_col_name(self, idx):
+        return self.cols[idx].get_name()
+
     def get_col_names(self):
         col_nms = []
         for colmn in self.cols:

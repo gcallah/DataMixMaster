@@ -1,4 +1,3 @@
-
 """
 Starting to encapsulate Pandas DataFrames in this module.
 Down the road, this module should be the "thingie" that holds
@@ -13,6 +12,8 @@ import json
 import pandas as pd
 
 import datasource.col as col
+import datasource.date_index as di
+import datasource.data_series as dsrs
 import datasource.discover_key as dkey
 import datasource.dtype as dtyp
 import datasource.stype as styp
@@ -23,21 +24,17 @@ import datasource.sort_order as sord
 # Pandas constants:
 IDX_AXIS = 0
 COL_AXIS = 1
-YEAR_BEGIN_OFFSET = pd.tseries.offsets.YearBegin(1)
-LINEAR = 'linear'
 FLOAT64 = col.FLOAT64
 INT64 = col.INT64
 PANDAS_INT64 = col.PANDAS_INT64
 VALID_LABELS = ['right', 'left']
 VALID_CLOSED = VALID_LABELS
-REINDEX_METHOD = 'bfill'
-REINDEX_LIMIT = 1
 PANDAS_TABLE_ORIENT_DATA = 'data'
 DEF_DF_JSON_ORIENT = 'index'
 CSV_HDR_DEFAULT = 'infer'
 MAKE_NAN = 'coerce'
 OUTER_JOIN = 'outer'
-PD_DAY = 'd'
+YEAR_BEGIN_OFFSET = dsrs.YEAR_BEGIN_OFFSET
 
 # constants dealing with keys:
 KEY_TYPE = pk.KEY_TYPE
@@ -52,126 +49,6 @@ DTYPE = dtyp.DTYPE
 STYPE = styp.STYPE
 
 STATS_SEP = '\t'
-
-
-class DateIndex():
-    """
-    This class holds date indices, which, right now, happen
-    to be pandas indices.
-    """
-    def __init__(self, start=None, end=None, freq=None,
-                 periods=None, name='Date Range'):
-        if not styp.is_valid_stype(freq):
-            raise ValueError(f'Bad stype sent to DateIndex: {freq}')
-        if start is not None and end is not None:
-            if not start < end:
-                raise ValueError('Start date must be before end date: '
-                                 + f'{start=}, {end=}')
-        self.freq = freq
-        self.index = pd.date_range(start=start, end=end,
-                                   freq=freq, periods=periods,
-                                   name=name)
-
-    def set_name(self, name):
-        self.index.name = name
-
-    def get_index(self):
-        """
-        Ultimately, we'd like to NOT "emit" the index...
-        but one step at a time!
-        """
-        return self.index
-
-    def get_str_dates(self):
-        date_fmt = tfmt.get_date_fmt(styp.SType(self.freq))
-        return self.index.strftime(date_fmt).to_list()
-
-
-class DataSeries():
-    """
-    Our wrapper around a pandas (for now) Series.
-    This is partially implemented and not much used yet.
-    And, of course, it must NOT require a pd.DataSeries
-    as input, or it is not a wrapper at all!
-    """
-    def __init__(self, series: pd.Series):
-        self.series = series
-        self._FLOOR_METHODS = {
-            (dtyp.TIME_SERIES, 'M'): self._floor_month,
-            (dtyp.TIME_SERIES, 'Y'): self._floor_year
-        }
-
-    def restrict(self, beg=None, end=None):
-        """
-        Restricts the domain of a DataSeries to the given bounds.
-        """
-        if beg:
-            self.series = self.series[beg <= self.series.index]
-        if end:
-            self.series = self.series[self.series.index <= end]
-
-    def interpolate(self, stype_str, dtype, old_stype, method=LINEAR):
-        """
-        Transforms a series to the given frequency by applying the given
-        interpolation method. For transforming from l2s.
-        """
-        diff = 0
-        if len(self.series) >= 2:
-            diff = self.series.iloc[1] - self.series.iloc[0]
-        self._reindex(stype_str, dtype, old_stype)
-        self.floor(dtype, styp.SType(stype_str))
-        self.series.iloc[0] = diff
-        self.series.interpolate(method, inplace=True)
-
-    def _reindex(self, stype_str: str, dtype: str, old_stype: styp.SType):
-        """
-        Reindexes a *series* to the new freq.
-        """
-        end = self.series.index[-1].to_pydatetime()
-        start = tfmt.beg_period(old_stype.get_unit(), old_stype.get_freq(),
-                                self.series.index[0].to_pydatetime())
-        dt_range = DateIndex(start=start, end=end, freq=stype_str)
-        dt_range.set_name(pk.get_common_pk_nm(dtype, old_stype))
-        self.series = self.series.reindex(
-            dt_range.get_index(),
-            method=REINDEX_METHOD,
-            limit=REINDEX_LIMIT
-        )
-
-    def is_unique(self):
-        return self.series.is_unique
-
-    def floor(self, dtype, stype: styp.SType):
-        """
-        This changes a DataSeries's start date to the beginning
-        of the new period. This might cause problems!
-
-        For instance, the day does not matter for a Monthly dataset.
-        But Pandas requires the year, month, and day to be specified.
-        So for ease of joining two DataSets after transformation,
-        we pick the first date we can without changing the important
-        date parts. For example, if '2020-01-21' is in the index,
-        it will be normalized to `2020-01-01'.
-
-        # TODO: add tests
-        """
-        unit = stype.get_unit()
-        if (dtype, unit) in self._FLOOR_METHODS:
-            func = self._FLOOR_METHODS[(dtype, unit)]
-            func()
-
-    def _floor_month(self):
-        """
-        Adjust index dates back to the first of the month.
-        """
-        self.series.index = (self.series.index
-                             - get_day_diff(self.series.index.day - 1))
-
-    def _floor_year(self):
-        """
-        Adjust index dates back to the first of the year.
-        """
-        self.series.index = self.series.index - YEAR_BEGIN_OFFSET
 
 
 class DataFrame():
@@ -210,13 +87,17 @@ class DataFrame():
         return cls(pd_df=pd_df)
 
     def __init__(self, cols=None, data=None, index=None, pd_df=None):
+        self.dindex = None
         if pd_df is not None:
-            # print(f'{pd_df=}')
             self.pd_df = pd_df
         else:
+            pd_index = None
+            if index is not None:
+                self.dindex = index
+                pd_index = index.get_pd_index()
             self.pd_df = pd.DataFrame(columns=cols,
                                       data=data,
-                                      index=index)
+                                      index=pd_index)
 
     def __len__(self):
         return len(self.pd_df.index)
@@ -231,10 +112,12 @@ class DataFrame():
         return iter(self.pd_df)
 
     def __getitem__(self, col_nm):
-        return self.pd_df[col_nm]
+        return dsrs.DataSeries(series=self.pd_df[col_nm])
 
     def __setitem__(self, col_nm, new_val):
-        self.pd_df[col_nm] = new_val
+        if not isinstance(new_val, dsrs.DataSeries):
+            raise TypeError(f'Bad setitem in DataFrame: {new_val=}')
+        self.pd_df[col_nm] = new_val.get_pd_series()
 
     def copy(self):
         return DataFrame(pd_df=self.pd_df.copy())
@@ -292,11 +175,11 @@ class DataFrame():
     def get_index(self):
         return self.pd_df.index
 
+    def get_index_name(self):
+        return self.pd_df.index.name
+
     def get_val(self, col_nm, row_idx):
-        # print(f'get_val {col_nm=}, {row_idx=}')
-        ret = self.pd_df[col_nm][row_idx]
-        # print(f'get_val {ret=}')
-        return ret
+        return self.pd_df[col_nm][row_idx]
 
     def get_last_date(self):
         return tfmt.np_dt_to_str(self.pd_df.index.values[-1])
@@ -332,7 +215,7 @@ class DataFrame():
 
     def floor_month(self):
         idx = self.pd_df.index
-        self.pd_df.index = (idx - get_day_diff(idx.day - 1))
+        self.pd_df.index = (idx - dsrs.get_day_diff(idx.day - 1))
 
     def floor_quarter(self):
         self.pd_df.index = self.pd_df.index.to_period(f'1{tfmt.QUARTER}')
@@ -365,14 +248,36 @@ def infer_stype(df) -> styp.SType:
 
 
 def concat(objs, axis=IDX_AXIS, ignore_index=False):
+    """
+    This typecasting should go away once we have fully encapsulated pandas!
+    """
     pd_objs = objs
     if isinstance(objs[0], DataFrame):  # We assume all objs are the same type!
         pd_objs = []
         for dframe in objs:
             pd_objs.append(dframe.pd_df)
+    elif isinstance(objs[0], dsrs.DataSeries):
+        pd_objs = []
+        for dseries in objs:
+            pd_objs.append(dseries.get_pd_series())
     return DataFrame(pd_df=pd.concat(pd_objs,
                                      axis=axis,
                                      ignore_index=ignore_index))
+
+
+def l2s_div(series: dsrs.DataSeries,
+            dtype: str,
+            freq: str,
+            stype,
+            origin: str) -> pd.Series:
+    """
+    Evenly divides the longer period's values into the smaller period's.
+    """
+    dseries = dsrs.fwd_fill(series, dtype, freq, stype, origin)
+    return concat(
+        [dsrs.l2s_div_beg(dseries, freq, stype),
+         dsrs.l2s_div_current(dseries, freq, stype)]
+    )
 
 
 def fix_col_types(cols, df):
@@ -385,15 +290,15 @@ def fix_col_types(cols, df):
         if coltype and coltype != col.UNKNOWN:
             col_name = colmn.get_name()
             if coltype == PANDAS_INT64:
-                df[col_name] = df[col_name].astype(FLOAT64)
-            df[col_name] = df[col_name].astype(coltype)
+                df[col_name].typecast(FLOAT64)
+            df[col_name].typecast(coltype)
 
 
 def make_col_numeric(col, errors=MAKE_NAN):
     """
-    We will write a test for this once we have our own DataFrame class.
+    Must write test for this!
     """
-    return pd.to_numeric(col, errors=errors)
+    return dsrs.DataSeries(pd.to_numeric(col, errors=errors))
 
 
 def merge_dframes(left, right, on, how=OUTER_JOIN):
@@ -521,10 +426,6 @@ def extract_date_part(df: pd.DataFrame, col_nm: str, fmt: str, date_part: str):
     return df[col_nm].apply(STRIP_FUNCS[date_part], args=(fmt))
 
 
-def get_day_diff(from_day):
-    return pd.to_timedelta(from_day, unit=PD_DAY)
-
-
 STRIP_FUNCS = {
     Y: tfmt.stripyear,
     M: tfmt.stripmonth,
@@ -542,20 +443,21 @@ def set_defaults(date_parts: dict):
         date_parts[Y] = str(datetime.today().year)
 
 
-TEST_START_DATE = '2020-01-01'
-TEST_DFR_LEN = 2
-TEST_COL_NM = 'a'
+TEST_DSERS = dsrs.TEST_DSERS
 
-TEST_DATE_INDEX = DateIndex(start=TEST_START_DATE, periods=TEST_DFR_LEN,
-                            freq=styp.MONTHLY, name=dtyp.DATE)
+TEST_START_DATE = di.TEST_START_DATE
+TEST_DFR_LEN = di.TEST_DFR_LEN
+TEST_COL_NM = di.TEST_COL_NM
+
+TEST_DATE_INDEX = di.TEST_DATE_INDEX
 
 TEST_PD_DF = pd.DataFrame(columns=[TEST_COL_NM],
                           data=[1, 2],
-                          index=deepcopy(TEST_DATE_INDEX).get_index())
+                          index=deepcopy(TEST_DATE_INDEX).get_pd_index())
 
 TEST_DFR_VAL1 = 1
 TEST_DFR_VAL2 = 2
 TEST_LAST_VAL = TEST_DFR_VAL2
 TEST_DFR = DataFrame(cols=[TEST_COL_NM],
                      data=[TEST_DFR_VAL1, TEST_DFR_VAL2],
-                     index=deepcopy(TEST_DATE_INDEX).get_index())
+                     index=deepcopy(TEST_DATE_INDEX))

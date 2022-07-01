@@ -27,6 +27,9 @@ DS_ALL_STR_CSV = 'ds_all_str.csv'
 FAKE_SOURCE_ID_1 = -1
 FAKE_SOURCE_ID_2 = -2
 
+# for some reason lots of tests seem to want:
+DATA_4_ONES = [[1], [1], [1], [1]]
+
 
 @patch("report.data_set.dset_from_raw_data")
 def test_failed_api_call(dset_from_raw_data):
@@ -51,14 +54,14 @@ def test_origin_match_2_weekly_diff_dow(dset_from_raw_data):
     """
     tues_dset = ds.make_test_dset(
         col_nms=['a'],
-        data=[[1], [1], [1], [1]],
-        dates=['2020-01-07', '2020-01-14', '2020-01-21', '2020-01-28'],
+        data=DATA_4_ONES,
+        start_date='2020-01-07',
         stype=styp.WEEKLY,
     )
     fri_dset = ds.make_test_dset(
         col_nms=['a'],
-        data=[[1], [1], [1], [1]],
-        dates=['2020-01-10', '2020-01-17', '2020-01-24', '2020-01-31'],
+        data=DATA_4_ONES,
+        start_date='2020-01-10',
         stype=styp.WEEKLY,
     )
     # first call to dset_from_raw_data will result in the first element of
@@ -118,13 +121,6 @@ def test_origin_match_2_weekly_diff_dow(dset_from_raw_data):
     assert len(res_dset) > 0
 
 
-@pytest.mark.skip('Test was 80 lines long, and totally impl. dependent.')
-def test_origin_match_l2s_cumulative_weekly(dset_from_raw_data):
-    """
-    """
-    pass
-
-
 @patch("report.data_set.dset_from_raw_data")
 def test_origin_match_l2s(dset_from_raw_data):
     """
@@ -134,14 +130,14 @@ def test_origin_match_l2s(dset_from_raw_data):
     """
     d_set1 = ds.make_test_dset(
         col_nms=['a'],
-        data=[[1], [1], [1], [1]],
-        dates=['2020-01-07', '2020-01-14', '2020-01-21', '2020-01-28'],
+        data=DATA_4_ONES,
+        start_date='2020-01-07',
         stype=styp.WEEKLY,
     )
     d_set2 = ds.make_test_dset(
         col_nms=['a'],
         data=[[24], [20], [16], [8], [4], [0]],
-        dates=ds.make_test_dates('2020-01-01', num=6, stype=styp.MONTHLY),
+        start_date=ds.TEST_START_DATE,
         stype=styp.MONTHLY,
     )
     # first call to dset_from_raw_data will result in the first element of
@@ -210,14 +206,14 @@ def test_origin_match_s2l(dset_from_raw_data):
     """
     d_set1 = ds.make_test_dset(
         col_nms=['a'],
-        data=[[1], [1], [1], [1]],
-        dates=['2020-01-07', '2020-01-14', '2020-01-21', '2020-01-28'],
+        data=DATA_4_ONES,
+        start_date='2020-01-07',
         stype=styp.WEEKLY,
     )
     d_set2 = ds.make_test_dset(
         col_nms=[ds.TEST_COL_NM],
         data=[1] * 24,
-        dates=ds.make_test_dates('2020-01-01', 24, styp.DAILY),
+        start_date=ds.TEST_START_DATE,
         stype=styp.DAILY,
     )
     # first call to dset_from_raw_data will result in the first element of
@@ -287,7 +283,7 @@ def test_default_column_specs_downsample(dset_from_raw_data):
     dset = ds.make_test_dset(
         col_nms=[ds.TEST_COL_NM],
         data=[str(i) for i in range(1, 25)],
-        dates=ds.make_test_dates('2020-01-01', 24, styp.DAILY),
+        start_date=ds.TEST_START_DATE,
         stype=styp.DAILY,
     )
     dset_from_raw_data.return_value = dset
@@ -380,7 +376,7 @@ def test_retitle_dataset():
     dset = ds.make_test_dset(
         col_nms=['a'],
         data=[[1], [2]],
-        dates=['2020-01-01', '2020-01-02'],
+        start_date=ds.TEST_START_DATE,
         stype=styp.DAILY,
     )
     new_title = 'new title'
@@ -401,7 +397,7 @@ def test_transform_from_yearly_to_monthly(dset_from_raw_data):
     dset = ds.make_test_dset(
         col_nms=['val'],
         data=[[1], [2]],
-        dates=['2020-01-01', '2021-01-01'],
+        start_date=ds.TEST_START_DATE,
         stype=styp.ANNUALLY,
     )
     dset_from_raw_data.return_value = dset
@@ -434,68 +430,6 @@ def test_rename_columns():
     5 or fewer lines.
     """
     assert True
-
-
-@pytest.mark.skip(
-    """
-    This test is broken after moving to new test dset setup
-    - needs investigation.
-    """
-)
-def test_label_right():
-    """
-    Test that we can adjust which end of the interval will be serve to label
-    the index.
-    """
-    # TODO: check that this works right
-    dset = ds.make_test_dset(
-        col_nms=['a'],
-        data=[[24], [20], [16], [8], [4], [0]],
-        dates=ds.make_test_dates('2020-01-01', num=6, stype=styp.MONTHLY),
-        stype=styp.MONTHLY,
-    )
-    dset.shorter_time_to_longer(styp.QUARTERLY, label='right')
-    assert '2020-03-31' in str(dset)
-    assert '2020-06-30' in str(dset)
-
-
-def test_label_left():
-    """
-    Test that we can adjust which end of the interval will be serve to label
-    the index.
-    """
-    dset = ds.make_test_dset(
-        col_nms=['a'],
-        data=[[24], [20], [16], [8], [4], [0]],
-        dates=ds.make_test_dates('2020-01-01', num=6, stype=styp.MONTHLY),
-        stype=styp.MONTHLY,
-    )
-    dset.shorter_time_to_longer(styp.QUARTERLY, label='left')
-    assert '2019-10-01' in str(dset)
-    assert '2020-01-01' in str(dset)
-
-
-def test_closed_right():
-    """
-    Test that we can adjust which end interval will be closed as we downsample.
-    """
-    dset = ds.make_test_dset(
-        col_nms=['a'],
-        data=[[24], [20], [16], [8], [4], [0]],
-        dates=ds.make_test_dates('2020-01-01', num=6, stype=styp.MONTHLY),
-        stype=styp.MONTHLY,
-    )
-    dset.shorter_time_to_longer(styp.QUARTERLY, func=ds.SUM, closed='right')
-    assert '2020-01-01' in str(dset)
-    assert '2020-04-01' in str(dset)
-
-
-@pytest.mark.skip("This test is broken after moving to new test dset setup")
-def test_closed_left():
-    """
-    Test that we can adjust which end interval will be closed as we downsample.
-    """
-    pass
 
 
 @pytest.mark.skip('Test was totally impl. dependent.')
