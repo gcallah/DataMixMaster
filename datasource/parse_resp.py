@@ -50,7 +50,6 @@ def extract_df(api_id: str, api_info: dict,
                api_data) -> dfr.DataFrame:
     """
     Returns JSON (or other format) data as pandas DataFrame
-    (Should be DataSet instead, thus the name.)
     """
     pd_df = _create_pd_df(api_id, api_info, api_data)
     pd_df = _orient(pd_df, api_info.get(ORIENTATION, VERTICAL))

@@ -13,7 +13,6 @@ import contextlib as ctxt
 import unittest.mock as mock
 from typing import List, Optional
 
-import pandas as pd
 import numpy as np
 import typing
 import werkzeug.exceptions as wz
@@ -583,7 +582,7 @@ class DataSet(object):
                  dtype: str,
                  func: str,
                  stype_str: str,
-                 origin: str) -> pd.Series:
+                 origin: str):
         """
         Convert column from a longer to a shorter period column.
 
