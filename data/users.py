@@ -124,14 +124,10 @@ def are_creds_ok(user_email: str, passwd: str):  # noqa CFQ004
         return False
     if user.get(SALT, None) is None:
         return False
-    if user.get(ORG, None) is None:
-        return False
     if not is_passwd_valid(user_email, passwd):
-        print('password is invalid')
         # checks that salt hashes password
         return False
     if len(dbc.select(db_nm, USER_COLLECT, {EMAIL: user_email})) > 1:
-        print('multiple found')
         # Note: select is fetch_all
         # checks that the user's email is unique
         return False

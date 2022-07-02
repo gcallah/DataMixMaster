@@ -35,6 +35,7 @@ def login(email, password):
             incr_login(email, True)
         else:  # Note: login will fail other db credentials before getting here
             lg.log_info("!!! Mongo did not recognize a known user (fix!)")
+            raise wz.Unauthorized(INVALID_LOGIN_MSG)
 
         ret = set_auth_key(email)  # musr.get_user_key(email)
         lg.log_debug("Testing that mongo's user key is generated: "
