@@ -35,6 +35,6 @@ def login(email, password):
 
 
 def incr_login(email: str):
-    mdb_usr.incr_login(email)  # mongo
+    mdb_usr.incr_login(email)
     user = User.get(email)
     user.incr_login()

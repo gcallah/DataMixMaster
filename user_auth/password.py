@@ -32,12 +32,16 @@ def valid_pw(email: str, pw: str) -> True:
     ------
     InvalidPassword
     """
+    valid_sqlite = _sqlite_valid_pw(email, pw)
+    valid_mongo = mdb_usr.are_creds_ok(email, pw)
+    return valid_sqlite and valid_mongo
+
+
+def _sqlite_valid_pw(email: str, pw: str):
     user = User.get(email)
     if not user:
         return False
-    if user.password != hash_pw(user.salt, pw):
-        return False
-    return mdb_usr.are_creds_ok(email, pw)
+    return user.password == hash_pw(user.salt, pw)
 
 
 def create_pw_reset_token(email: str) -> \
