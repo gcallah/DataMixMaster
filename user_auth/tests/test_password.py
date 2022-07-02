@@ -28,6 +28,11 @@ def test_check_password(tables):
     assert not valid_pw(email, 'bad password')
 
 
+def test_valid_password_no_user(tables):
+    email = 'no_user_has_this_email@koukoudata.com'
+    assert not valid_pw(email, 'some password')
+
+
 def test_req_pw_reset_token(tables, user):
     """
     Tests that we properly create a password reset token.

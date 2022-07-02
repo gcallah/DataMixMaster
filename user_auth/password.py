@@ -33,6 +33,8 @@ def valid_pw(email: str, pw: str) -> True:
     InvalidPassword
     """
     user = User.get(email)
+    if not user:
+        return False
     return user.password == hash_pw(user.salt, pw)
 
 
