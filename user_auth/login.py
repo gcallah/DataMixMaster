@@ -31,7 +31,7 @@ def login(email, password):
         incr_login(email)
 
         # in this case we separate the auths
-        if mdb_usr.are_creds_ok(email, password) and _user_exists(email, True):
+        if mdb_usr.are_creds_ok(email, password):
             incr_login(email, True)
         else:  # Note: login will fail other db credentials before getting here
             lg.log_info("!!! Mongo did not recognize a known user (fix!)")
