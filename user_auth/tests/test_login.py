@@ -6,6 +6,7 @@ import pytest
 
 import werkzeug.exceptions as wz
 
+import data.users as mdb_usr
 import user_auth.tests.helpers as thlp
 from user_auth.login import login
 from user_auth.models import User
@@ -22,6 +23,7 @@ def test_login_success(tables):
     key = login(email, thlp.TEST_PW)
     user = User.get(email)
     assert user.key == key
+    assert mdb_usr.get_user_key(email) == key
 
 
 def test_login_no_user(tables):
