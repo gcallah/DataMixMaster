@@ -26,7 +26,7 @@ def login(email, password):
     -------
 
     """
-    if valid_pw(email, password) and mdb_usr.are_creds_ok(email, password):
+    if valid_pw(email, password):
         incr_login(email)
         ret = set_auth_key(email)
         return ret

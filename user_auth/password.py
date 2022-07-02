@@ -35,7 +35,9 @@ def valid_pw(email: str, pw: str) -> True:
     user = User.get(email)
     if not user:
         return False
-    return user.password == hash_pw(user.salt, pw)
+    if user.password != hash_pw(user.salt, pw):
+        return False
+    return mdb_usr.are_creds_ok(email, pw)
 
 
 def create_pw_reset_token(email: str) -> \
