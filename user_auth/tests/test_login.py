@@ -53,3 +53,4 @@ def test_incr_num_logins(user, tables):
     login(user.email, thlp.TEST_PW)
     # get the user again so the model is up-to-date
     assert User.get(user.email).num_logins == orig_count + 1
+    assert mdb_usr.fetch_user(user.email)[mdb_usr.NUM_LOGINS] == orig_count + 1

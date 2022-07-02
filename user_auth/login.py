@@ -29,20 +29,17 @@ def login(email, password):
     if _user_exists(email) \
             and valid_pw(email, password) \
             and mdb_usr.are_creds_ok(email, password):
-        incr_login(email, is_mongo=False)
-        incr_login(email, is_mongo=True)
+        incr_login(email)
         ret = set_auth_key(email)
         return ret
     else:
         raise wz.Unauthorized(INVALID_LOGIN_MSG)
 
 
-def incr_login(email: str, is_mongo=False):
-    if is_mongo:
-        mdb_usr.incr_login(email)  # mongo
-    else:
-        user = User.get(email)
-        user.incr_login()
+def incr_login(email: str):
+    mdb_usr.incr_login(email)  # mongo
+    user = User.get(email)
+    user.incr_login()
 
 
 def _user_exists(email: str, is_mongo=False):
