@@ -45,12 +45,13 @@ def test_login_bad_pw(tables):
         login(email, 'wrong password')
 
 
-def test_incr_num_logins(user, tables):
+def test_incr_num_logins(tables):
     """
     Test that when a user logs-in, we increase his login count.
     """
-    orig_count = user.num_logins
-    login(user.email, thlp.TEST_PW)
-    # get the user again so the model is up-to-date
-    assert User.get(user.email).num_logins == orig_count + 1
-    assert mdb_usr.fetch_user(user.email)[mdb_usr.NUM_LOGINS] == orig_count + 1
+    email = thlp.gen_email()
+    signup(email=email, pw=thlp.TEST_PW, fname='first', lname='last')
+    orig_login_count = mdb_usr.fetch_user(email)[mdb_usr.NUM_LOGINS]
+    login(email, thlp.TEST_PW)
+    assert User.get(email).num_logins == orig_login_count + 1
+    assert mdb_usr.fetch_user(email)[mdb_usr.NUM_LOGINS] == orig_login_count + 1
