@@ -24,9 +24,8 @@ def test_check_password(tables):
     email = gen_email()
     pw = 'password'
     signup(email=email, pw=pw, fname='first', lname='last')
-    valid_pw(email, pw)
-    with pytest.raises(wz.Unauthorized):
-        valid_pw(email, 'bad password')
+    assert valid_pw(email, pw)
+    assert not valid_pw(email, 'bad password')
 
 
 def test_req_pw_reset_token(tables, user):

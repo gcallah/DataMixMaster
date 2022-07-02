@@ -14,8 +14,6 @@ from user_auth.settings import PW_RESET_TOK_TTL
 import data.users as mdb_usr
 from common import log
 
-INVALID_LOGIN_MSG = "Your email and password combination is invalid."
-
 
 def hash_pw(salt: str, pw: str) -> str:
     """
@@ -35,8 +33,7 @@ def valid_pw(email: str, pw: str) -> True:
     InvalidPassword
     """
     user = User.get(email)
-    if user.password != hash_pw(user.salt, pw):
-        raise wz.Unauthorized(INVALID_LOGIN_MSG)
+    return user.password == hash_pw(user.salt, pw)
 
 
 def create_pw_reset_token(email: str) -> \
