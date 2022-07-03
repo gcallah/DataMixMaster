@@ -11,7 +11,7 @@ from user_auth.signup import signup
 from user_auth.tests.helpers import gen_email, TEST_PW
 
 
-@pytest.mark.skip("Test was using nonsense assertions to see if login worked!")
+@pytest.mark.skip("Test was using bad assertions to see if login worked!")
 def test_login_success(tables):
     """
     This is not at all the correct goal for this test: it should only
@@ -40,7 +40,7 @@ def test_login_bad_pw(tables):
     assert login(email, 'wrong password') is None
 
 
-@pytest.mark.skip('Another rubbish test: we cannot be testing incr logins and '
+@pytest.mark.skip('we cannot be testing incr logins and '
                   + 'signup at the same time!')
 def test_incr_num_logins(tables):
     """
