@@ -11,7 +11,7 @@ import user_auth.utils as utils
 from user_auth.models import User
 from user_auth.settings import PW_RESET_TOK_TTL
 
-import data.users as mdb_usr
+import data.users as usr
 from common import log
 
 
@@ -23,25 +23,31 @@ def hash_pw(salt: str, pw: str) -> str:
     return sha256(salted_password.encode('utf-8')).hexdigest()
 
 
-def valid_pw(email: str, pw: str) -> True:
+def correct_pw(email: str, pw: str) -> True:
     """
-    Checks that the user's entered password is valid. Raises an error if
-    the password is invalid.
-
-    Raises
-    ------
-    InvalidPassword
+    Checks that the user's entered password is correct.
     """
     valid_sqlite = _sqlite_valid_pw(email, pw)
-    valid_mongo = mdb_usr.are_creds_ok(email, pw)
+    valid_mongo = _mongo_valid_pw(email, pw)
     return valid_sqlite and valid_mongo
+
+
+def pw_matches(password, salt):
+    return password == hash_pw(salt, password)
+
+
+def _mongo_valid_pw(email: str, pw: str):
+    user = usr.fetch_user(email)
+    if not user:
+        return False
+    return pw_matches(pw, user['salt'])
 
 
 def _sqlite_valid_pw(email: str, pw: str):
     user = User.get(email)
     if not user:
         return False
-    return user.password == hash_pw(user.salt, pw)
+    return pw_matches(pw, user.salt)
 
 
 def create_pw_reset_token(email: str) -> \
@@ -59,7 +65,7 @@ def create_pw_reset_token(email: str) -> \
     user.pw_reset_tok = hash_pw(salt, token)
     user.save()
 
-    mdb_usr.update_pw_reset(email, salt, token)  # push to mongo instance
+    usr.update_pw_reset(email, salt, token)  # push to mongo instance
     return token
 
 
@@ -81,7 +87,7 @@ def reset_pw(email: str, token: str, new_pw: str):
     if _valid_reset_tok(email, token, True):
         # TODO: figure out how to pass email
         #       into user_id field on mongo inst
-        mdb_usr.update_pw(email, salt, new_pw)
+        usr.update_pw(email, salt, new_pw)
     else:
         log.log_info("Mongo has tried to reset invalid password token")
     user.save()
@@ -95,7 +101,7 @@ def _nullify_pw_reset_token(user):
 
 def _valid_reset_tok(email: str, token: str, is_mongo=False) -> bool:
     if is_mongo:
-        return mdb_usr.valid_reset_tok(email, token)
+        return usr.valid_reset_tok(email, token)
     else:
         user = User.get(email=email)
         if not user.pw_reset_tok or not user.pw_reset_tok_issue_time:
