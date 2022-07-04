@@ -1,7 +1,7 @@
 import pytest
 import json
 
-from datasource.stype import DAILY
+from datasource.freq import DAILY
 import datasource.data_source as dsrc
 from datasource.data_source import GOOD_COL_NM, GOOD_COL_JSON
 from datasource.data_source import GOOD_SOURCE_COL, GOOD_COL_DICT

@@ -4,12 +4,12 @@ DateIndex wrapper around Pandas indices.
 """
 import pandas as pd
 
-import datasource.stype as styp
+import datasource.freq as frq
 import datasource.time_fmts as tfmt
 
 
 DEF_DATE_INDEX_NM = 'Date'
-MONTHLY = styp.MONTHLY
+MONTHLY = frq.MONTHLY
 
 
 class DateIndex():
@@ -20,8 +20,8 @@ class DateIndex():
     def __init__(self, dates=None, start=None, end=None, freq=None,
                  periods=None, name=DEF_DATE_INDEX_NM):
         if freq:
-            if not styp.is_valid_stype(freq):
-                raise ValueError(f'Bad stype sent to DateIndex: {freq}')
+            if not frq.is_valid_freq(freq):
+                raise ValueError(f'Bad freq sent to DateIndex: {freq}')
         self.freq = freq
         if start is not None and end is not None:
             if not start < end:
@@ -48,7 +48,7 @@ class DateIndex():
         return self.index
 
     def get_str_dates(self):
-        date_fmt = tfmt.get_date_fmt(styp.SType(self.freq))
+        date_fmt = tfmt.get_date_fmt(frq.Freq(self.freq))
         return self.index.strftime(date_fmt).to_list()
 
 
