@@ -16,7 +16,7 @@ import datasource.date_index as di
 import datasource.data_series as dsrs
 import datasource.discover_key as dkey
 import datasource.dtype as dtyp
-import datasource.stype as styp
+import datasource.freq as frq
 import datasource.primary_key as pk
 import datasource.time_fmts as tfmt
 import datasource.sort_order as sord
@@ -46,7 +46,7 @@ DEF_KEY_TYPE = pk.DEF_KEY_TYPE
 PK_FMT = 'pk_fmt'
 
 DTYPE = dtyp.DTYPE
-STYPE = styp.STYPE
+STYPE = frq.STYPE
 
 STATS_SEP = '\t'
 
@@ -242,9 +242,9 @@ def is_null(thing):
     return pd.isnull(thing)
 
 
-def infer_stype(df) -> styp.SType:
-    stype_str = pd.infer_freq(df.get_index())
-    return styp.SType(stype_str)
+def infer_freq(df) -> frq.Freq:
+    freq_str = pd.infer_freq(df.get_index())
+    return frq.Freq(freq_str)
 
 
 def concat(objs, axis=IDX_AXIS, ignore_index=False):
@@ -267,16 +267,16 @@ def concat(objs, axis=IDX_AXIS, ignore_index=False):
 
 def l2s_div(series: dsrs.DataSeries,
             dtype: str,
-            freq: str,
-            stype,
+            new_freq: str,
+            old_freq,
             origin: str) -> pd.Series:
     """
     Evenly divides the longer period's values into the smaller period's.
     """
-    dseries = dsrs.fwd_fill(series, dtype, freq, stype, origin)
+    dseries = dsrs.fwd_fill(series, dtype, new_freq, old_freq, origin)
     return concat(
-        [dsrs.l2s_div_beg(dseries, freq, stype),
-         dsrs.l2s_div_current(dseries, freq, stype)]
+        [dsrs.l2s_div_beg(dseries, new_freq, old_freq),
+         dsrs.l2s_div_current(dseries, new_freq, old_freq)]
     )
 
 
@@ -342,13 +342,13 @@ def _format(api_info: dict, df: pd.DataFrame) -> pd.DataFrame:
     return df
 
 
-def _type_index(dtype, stype_str, df, pk_fmt):
+def _type_index(dtype, freq_str, df, pk_fmt):
     """
     Type-casts DataFrame index.
     """
     if dtype == dtyp.TIME_SERIES:
         dt_index = pd.to_datetime(df.index, format=pk_fmt)
-        fmt = tfmt.get_date_fmt(styp.SType(stype_str))
+        fmt = tfmt.get_date_fmt(frq.Freq(freq_str))
         str_index = dt_index.strftime(fmt)
         df.index = pd.to_datetime(str_index)
     return df

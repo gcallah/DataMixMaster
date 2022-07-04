@@ -86,11 +86,11 @@ class ColSet():
             col_nms.append(colmn.get_name())
         return col_nms
 
-    def to_json(self, sort=False, stype=None):
+    def to_json(self, sort=False, freq=None):
         json_ret = []
         for colmn in self.cols:
             json_ret.append(colmn.to_json())
         if sort:
-            index_col = col.Col(name=pk.get_pk_nm(stype=stype)).to_json()
+            index_col = col.Col(name=pk.get_pk_nm(freq=freq)).to_json()
             json_ret = [index_col] + json_ret
         return json_ret

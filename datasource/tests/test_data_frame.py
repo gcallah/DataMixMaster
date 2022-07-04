@@ -15,7 +15,6 @@ import pandas as pd
 import datasource.dtype as dtyp
 import datasource.data_source as dsrc
 import datasource.data_frame as dfr
-import datasource.stype as styp
 
 
 """
