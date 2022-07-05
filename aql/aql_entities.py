@@ -31,10 +31,12 @@ class AQLObject:
     A simple AQLObject with no parts.
     """
     def __init__(self, name):
+        if not isinstance(name, str):
+            raise TypeError(f'Bad type for AQLObject init: {type(name)=}')
         self.name = name
 
     def __str__(self):
-        return str(self.name)
+        return self.name
 
     def __eq__(self, other):
         return self.name == other.name
