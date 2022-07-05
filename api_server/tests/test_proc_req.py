@@ -10,8 +10,6 @@ from aql.parse import (
     BEFORE_QUERIES, FREQ, QUERIES, ID, POST_JOIN, FILTER,
     ORIGIN, SORT
 )
-import datasource.stype as styp
-import report.data_set as ds
 import common.params as prms
 import common.utils as utl
 from api_server.proc_req import _get_query_str, STRIP_NAN, SPEC_FILE_NM

@@ -102,7 +102,7 @@ def test_custom_footnotes():
     ds = DataSet(
         name='test ds',
         descr='test ds',
-        stype='1M',
+        freq='1M',
         df=TEST_DFR,
         cols=[
             Col(name='a', footnotes={DATA_DESCR: "i will be replaced :'( "}),

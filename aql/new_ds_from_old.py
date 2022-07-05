@@ -6,7 +6,7 @@ We always want a "brand new" DataSet back... for now, a deepcopy.
 """
 from copy import deepcopy
 
-import datasource.stype as styp
+import datasource.freq as frq
 import datasource.time_fmts as tfmt
 import report.data_set as ds
 
@@ -91,8 +91,8 @@ def resample(dset: ds.DataSet,
     dset = _new_ds(dset)
     diff = tfmt.freq_diff(dset.get_time_unit(),
                           dset.get_time_freq(),
-                          period[styp.UNIT_LOC],
-                          int(period[styp.FREQ_LOC]))
+                          period[frq.UNIT_LOC],
+                          int(period[frq.FREQ_LOC]))
     if diff < 0:
         # customers requested more features for s2l
         dset.shorter_time_to_longer(period, func, origin, label, closed)

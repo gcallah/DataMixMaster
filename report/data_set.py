@@ -15,7 +15,6 @@ from typing import List, Optional
 
 import numpy as np
 import typing
-import werkzeug.exceptions as wz
 
 import common.log as lg
 from exceptions.exceptions import APINotFoundError
@@ -26,7 +25,7 @@ import datasource.col as col
 from datasource.colset import ColSet
 import datasource.primary_key as pk
 import datasource.dtype as dtyp
-import datasource.stype as styp
+import datasource.freq as frq
 import datasource.data_series as dsrs
 from datasource.data_source import URL
 import datasource.data_source_repo as dsrc_repo
@@ -38,7 +37,7 @@ import datasource.date_index as di
 import datasource.sort_order as sord
 
 
-from exceptions.exceptions import DTypeMismatchError, STypeMismatchError
+from exceptions.exceptions import DTypeMismatchError
 
 # the next two will be filled in later:
 _FLOOR_METHODS = None
@@ -53,7 +52,7 @@ NAME = 'name'
 DESCR = 'descr'
 TAG = 'tag'
 DTYPE = dtyp.DTYPE
-STYPE = styp.STYPE
+STYPE = frq.STYPE
 API_RESP_HDRS = 'api_resp_hdrs'
 OUR_HDRS = 'our_hdrs'
 COLS = 'cols'
@@ -99,8 +98,8 @@ class DataSet(object):
     data: a dataframe (cutting over from pandas to our own)
     dtype: str
         The series type: validator at `dtype` module.
-    stype: stype.SType
-        The sub-type. Use stype.get_valid_stypes() to see what you can
+    freq: freq.Freq
+        The sub-type. Use freq.get_valid_freqs() to see what you can
         construct this with.
     our_hdrs: dict
         The API request headers (if the DataSet was made from an API response).
@@ -126,7 +125,7 @@ class DataSet(object):
         """
         ds_json = json.loads(ds_json)
         dtype = ds_json[DTYPE]
-        stype = styp.SType(ds_json[STYPE])
+        freq = frq.Freq(ds_json[STYPE])
         df_json_str = json.dumps(ds_json[DATA])
         df = dfr.DataFrame.from_json(df_json_str)
         # TODO: If the index doesn't get a name from the json
@@ -134,7 +133,7 @@ class DataSet(object):
         # Query: how will getting this help us?
         cols = [Col.from_json(col_json) for col_json in ds_json[COLS]]
         dfr.fix_col_types(cols, df)
-        return cls(ds_json[NAME], df, stype,
+        return cls(ds_json[NAME], df, freq,
                    descr=ds_json[DESCR], dtype=dtype, cols=cols,
                    orientation=ds_json.get(prsp.ORIENTATION),
                    order=ds_json.get(ORDER))
@@ -142,7 +141,7 @@ class DataSet(object):
     def __init__(self,  # noqa CFQ002
                  name: str,
                  df,
-                 stype,
+                 freq,
                  descr: str = None,
                  tag: str = None,
                  dtype: str = dtyp.TIME_SERIES,
@@ -165,15 +164,15 @@ class DataSet(object):
         if not dtyp.is_valid_dtype(dtype):
             raise(ValueError(f'Bad value for dtype: {dtype=}'))
         self.dtype = dtype
-        # This ridiculous bit of stype instancing should go away soon!
-        # if stype is None:
-        #     self.stype = None
-        if isinstance(stype, str):
-            self.stype = styp.SType(stype)
-        elif isinstance(stype, styp.SType):
-            self.stype = stype
+        # This ridiculous bit of freq instancing should go away soon!
+        # if freq is None:
+        #     self.freq = None
+        if isinstance(freq, str):
+            self.freq = frq.Freq(freq)
+        elif isinstance(freq, frq.Freq):
+            self.freq = freq
         else:
-            raise ValueError(f'Invalid stype: {type(stype)}')
+            raise TypeError(f'Invalid freq: {type(freq)}')
         self.our_hdrs = our_hdrs
         self.api_resp_hdrs = api_resp_hdrs
         self.orientation = orientation
@@ -211,7 +210,7 @@ class DataSet(object):
             f'corrs = {self.corrs}',
             f'orientation = {self.orientation}',
             f'dtype = {self.dtype}',
-            f'stype = {self.stype}',
+            f'freq = {self.freq}',
             f'our_hdrs = {self.our_hdrs}',
             f'api_resp_hdrs = {self.api_resp_hdrs}',
             f'order = {self.order}'
@@ -231,7 +230,7 @@ class DataSet(object):
         ret = ret and self.name == other.name
         ret = ret and set(self.cols) == set(other.cols)
         ret = ret and self.dtype == other.dtype
-        ret = ret and self.stype == other.stype
+        ret = ret and self.freq == other.freq
         ret = ret and self.orientation == other.orientation
         ret = ret and self.order == other.order
         return ret
@@ -251,8 +250,8 @@ class DataSet(object):
     def get_col_names(self):
         return self.cols.get_col_names()
 
-    def get_stype(self):
-        return self.stype
+    def get_freq(self):
+        return self.freq
 
     def get_index(self):
         return self.dframe.get_index()
@@ -274,7 +273,7 @@ class DataSet(object):
             The DataSet as a jsonifiable dict.
             The data will be a list to preserve sort order.
         """
-        cols = self.cols.to_json(True, self.stype)
+        cols = self.cols.to_json(True, self.freq)
         data = [self._sorted_row(index, row, cols) for index, row in
                 self.iterrows()]
         return {
@@ -282,7 +281,7 @@ class DataSet(object):
             DESCR: self.descr,
             TAG: self.tag,
             DTYPE: self.dtype,
-            STYPE: self.stype.to_json(),
+            STYPE: self.freq.to_json(),
             OUR_HDRS: self.our_hdrs,
             API_RESP_HDRS: self.api_resp_hdrs,
             COLS: cols,
@@ -301,7 +300,7 @@ class DataSet(object):
     def _sorted_row_index(self, index) -> List:
         index_str = tfmt.fmt_dt(
             index.to_pydatetime(),
-            tfmt.get_date_fmt(self.stype)
+            tfmt.get_date_fmt(self.freq)
         )
         return [index_str]
 
@@ -374,7 +373,7 @@ class DataSet(object):
             Returns our DataSet's data as a csv-formatted string.
         """
         if self.is_time_series():
-            date_format = tfmt.get_date_fmt(self.stype)
+            date_format = tfmt.get_date_fmt(self.freq)
             self.dframe.format_dates(date_format)
         return self.dframe.to_csv()
 
@@ -446,8 +445,8 @@ class DataSet(object):
         *** Currently works only for weekly datasets. ***
         """
         if tfmt.is_weekly(
-                self.stype.get_unit(),
-                self.stype.get_freq()
+                self.freq.get_unit(),
+                self.freq.get_freq()
         ):
             dist = f'{tfmt.dow_diff(self.get_last_date(), origin)}D'
             self.shift_dates(dist)
@@ -458,7 +457,7 @@ class DataSet(object):
             descr=self.descr,
             tag=self.tag,
             dtype=self.dtype,
-            stype=self.stype,
+            freq=self.freq,
             our_hdrs=self.our_hdrs,
             api_resp_hdrs=self.api_resp_hdrs,
             cols=self.cols.copy(),
@@ -558,7 +557,7 @@ class DataSet(object):
 
     def longer_time_to_shorter(
             self,
-            stype_str: str,
+            freq_str: str,
             func: str = None,
             origin: str = None
     ):
@@ -570,18 +569,18 @@ class DataSet(object):
                 col_nm,
                 self.dtype,
                 func,
-                stype_str,
+                freq_str,
                 origin
             )
             for col_nm in self.dframe
         ], axis=dfr.COL_AXIS)
-        self.stype = styp.SType(stype_str)
+        self.freq = frq.Freq(freq_str)
 
     def _l2s_col(self,
                  col_nm: str,
                  dtype: str,
                  func: str,
-                 stype_str: str,
+                 freq_str: str,
                  origin: str):
         """
         Convert column from a longer to a shorter period column.
@@ -595,7 +594,7 @@ class DataSet(object):
         func: str
             the name of the func we wish to use to resample (if none is given
             we try to apply an appropriate default.)
-        stype_str: str
+        freq_str: str
             the desired frequency
         """
         col = self.get_col_by_nm(col_nm)
@@ -604,7 +603,7 @@ class DataSet(object):
         series = copy.deepcopy(self.dframe[col_nm])
         # todo: use the func arg if given one
         func = _L2S_METHODS[col.get_domain()]
-        return func(series, dtype, stype_str, self.stype, origin)
+        return func(series, dtype, freq_str, self.freq, origin)
 
     def _prepare_origin(self, origin: str):
         """
@@ -613,17 +612,17 @@ class DataSet(object):
         Sometimes the client may pass a non-datetime origin, such as "Tuesday".
         Here we translate those kinds of inputs to datetimes.
         """
-        freq = self.stype.get_freq()
-        if tfmt.is_weekly(self.stype.get_unit(), freq) \
+        freq = self.freq.get_freq()
+        if tfmt.is_weekly(self.freq.get_unit(), freq) \
                 and origin.lower() in tfmt.DOW_TO_ISO_CODE:
-            fmt = tfmt.get_date_fmt(self.stype)
+            fmt = tfmt.get_date_fmt(self.freq)
             first_date = self.dframe.format_origin(fmt)
             origin = tfmt.day_of_week_origin(weekday=origin,
                                              ref_date=first_date)
         return origin
 
     def shorter_time_to_longer(self,
-                               styp_str: str,
+                               freq_str: str,
                                func: str = None,
                                origin: str = DEF_ORIGIN,
                                label: str = None,
@@ -636,27 +635,27 @@ class DataSet(object):
         if closed is not None:
             assert closed in dfr.VALID_CLOSED
 
-        self.stype = styp.SType(styp_str)
+        self.freq = frq.Freq(freq_str)
         origin = self._prepare_origin(origin)
         self.dframe = dfr.concat([dsrs.s2l_col(self.get_col_by_nm(col_nm),
-                                               self.dframe[col_nm], styp_str,
+                                               self.dframe[col_nm], freq_str,
                                                func, origin, label, closed) for
                                   col_nm in self.dframe], axis=dfr.COL_AXIS)
         self.floor()
 
-    def set_period(self, stype):
-        if isinstance(stype, str):
-            self.stype = styp.SType(stype)
-        elif isinstance(stype, styp.SType):
-            self.stype = stype
+    def set_period(self, freq):
+        if isinstance(freq, str):
+            self.freq = frq.Freq(freq)
+        elif isinstance(freq, frq.Freq):
+            self.freq = freq
         else:
-            raise ValueError(f'Invalid stype: {type(stype)}')
+            raise TypeError(f'Invalid freq: {type(freq)}')
 
     def get_time_unit(self):
-        return self.stype.get_unit()
+        return self.freq.get_unit()
 
     def get_time_freq(self):
-        return self.stype.get_freq()
+        return self.freq.get_freq()
 
     def get_col_name(self, col_idx):
         return self.cols.get_col_name(col_idx)
@@ -817,7 +816,7 @@ TEST_DATA_LIST = [1, 2, 3]
 
 TEST_DATE_INDEX = di.DateIndex(start=TEST_START_DATE,
                                periods=3,
-                               freq=styp.ALT_MONTHLY,
+                               freq=frq.ALT_MONTHLY,
                                name=dtyp.DATE)
 
 TEST_DS1_VAL1 = dfr.TEST_DFR_VAL1
@@ -827,7 +826,7 @@ TEST_DS1_VAL2 = dfr.TEST_DFR_VAL2
 #   It's probably worth changing these test datasets so they fall
 #   on the first days of their periods.
 TEST_DS1_NM = "test dataset 1"
-TEST_DS1 = DataSet(TEST_DS1_NM, dfr.TEST_DFR, styp.MONTHLY,
+TEST_DS1 = DataSet(TEST_DS1_NM, dfr.TEST_DFR, frq.MONTHLY,
                    descr="test", dtype=dtyp.TIME_SERIES,
                    cols=[Col(name=TEST_COL_NM,
                              type_=dfr.FLOAT64,
@@ -856,7 +855,7 @@ def make_test_dset(
     col_nms: List[str],
     data: List[List[str]],
     dindex: di.DateIndex = None,
-    stype: typing.Union[str, styp.SType] = styp.MONTHLY,
+    freq: typing.Union[str, frq.Freq] = frq.MONTHLY,
     order=sord.ASC,
     start_date=None,
 ) -> DataSet:
@@ -873,7 +872,7 @@ def make_test_dset(
     data : List[List[str]]
         A list of lists. Each sub-list represents a row in the result
         DataSet.
-    stype: styp.SType
+    freq: frq.Freq
         The result dset's frequency.
     order: from sort_order: the default has changed, so we need to
         set it here to the old default to pass tests.
@@ -883,11 +882,11 @@ def make_test_dset(
         this_index = dindex
     elif start_date is not None:
         this_index = di.DateIndex(start=start_date, periods=len(data),
-                                  freq=str(stype))
+                                  freq=str(freq))
     return DataSet(
         TEST_DSET_NM,
         dfr.DataFrame(data=data, cols=col_nms, index=this_index),
-        stype,
+        freq,
         descr=TEST_DSET_DESCR,
         cols=[Col(name=col_nm) for col_nm in col_nms],
         dtype=dtyp.TIME_SERIES,
@@ -920,7 +919,7 @@ def from_csv_file(file_path: typing.Union[str, pathlib.Path]) -> DataSet:
         name=str(file_path),
         descr=str(file_path),
         dtype=dtyp.TIME_SERIES,
-        stype=dfr.infer_stype(df),
+        freq=dfr.infer_freq(df),
         df=df,
         cols=[
             Col(name=col_nm,
@@ -964,7 +963,7 @@ def concat(dss: List[DataSet]) -> DataSet:
 
 def join_cols(data_sets: List[DataSet]) -> DataSet:
     """
-    Joins any number datasets of like dtype and stype.
+    Joins any number datasets of like dtype and freq.
 
     Parameters
     ----------
@@ -984,20 +983,20 @@ def join_cols(data_sets: List[DataSet]) -> DataSet:
 
 def _validate_join(data_sets: List[DataSet]):
     """
-    Validate that all the to-be-joined data sets have like dtype and stype.
+    Validate that all the to-be-joined data sets have like dtype and freq.
     """
     dtype = data_sets[0].dtype
-    stype = data_sets[0].stype
+    freq = data_sets[0].freq
     if any(dtype != dset.dtype for dset in data_sets):
         names = [dset.name for dset in data_sets]
         raise DTypeMismatchError(f"Could not join the DataSets {names} due to"
                                  f"mismatch in dtypes.")
-    if any(stype != dset.stype for dset in data_sets):
+    if any(freq != dset.freq for dset in data_sets):
         names = [dset.name for dset in data_sets]
-        raise STypeMismatchError(f"Could not join DataSets {names} due to "
-                                 f"mismatch in stypes.")
+        raise ValueError(f"Could not join DataSets {names} due to "
+                         f"mismatch in freq.")
     if _no_common_index(data_sets):
-        raise wz.NotImplemented("This join is not yet implemented.")
+        raise NotImplementedError("This join is not yet implemented.")
 
 
 def merge_dsets(ds1: DataSet,
@@ -1005,7 +1004,7 @@ def merge_dsets(ds1: DataSet,
     """
     Merge two DataSets.
     """
-    join_key = pk.get_common_pk_nm(ds1.dtype, ds2.stype)
+    join_key = pk.get_common_pk_nm(ds1.dtype, ds2.freq)
     print(f'{join_key=}')
     _disamb_col_names(ds1, ds2)
     print(f'{ds1.dframe.get_index_name()=}; {ds2.dframe.get_index_name()=}')
@@ -1014,7 +1013,7 @@ def merge_dsets(ds1: DataSet,
     return DataSet(
         _get_merge_name(ds1, ds2),
         dframe,
-        ds1.stype,
+        ds1.freq,
         descr=_get_merge_descr(ds1, ds2),
         dtype=ds1.dtype,
         our_hdrs=None,

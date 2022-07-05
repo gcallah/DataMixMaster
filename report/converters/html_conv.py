@@ -52,7 +52,7 @@ def build_tbody(dset: ds.DataSet):
     txt = ""
     for index, row in dset.iterrows():
         if dset.is_time_series():
-            index = fmt_date_index(dset.get_stype(), index)
+            index = fmt_date_index(dset.get_freq(), index)
         index = html.escape(str(index))
         trow = th(index)
         for entry in row:

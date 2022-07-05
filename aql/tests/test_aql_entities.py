@@ -6,7 +6,7 @@ from unittest.mock import patch
 
 import pytest
 
-import datasource.stype as styp
+import datasource.freq as frq
 import datasource.sort_order as sord
 import report.data_set as ds
 import aql
@@ -56,13 +56,13 @@ def test_origin_match_2_weekly_diff_dow(dset_from_raw_data):
         col_nms=['a'],
         data=DATA_4_ONES,
         start_date='2020-01-07',
-        stype=styp.WEEKLY,
+        freq=frq.WEEKLY,
     )
     fri_dset = ds.make_test_dset(
         col_nms=['a'],
         data=DATA_4_ONES,
         start_date='2020-01-10',
-        stype=styp.WEEKLY,
+        freq=frq.WEEKLY,
     )
     # first call to dset_from_raw_data will result in the first element of
     # this array. The second call will result in the second DataSet.
@@ -76,7 +76,7 @@ def test_origin_match_2_weekly_diff_dow(dset_from_raw_data):
         dct={
             prs.BEFORE_QUERIES: aent.AQLDict(
                 # todo: get weekly code from time fmt or DataSet
-                prs.BEFORE_QUERIES, dct={prs.FREQ: aent.AQLObject(styp.WEEKLY)}
+                prs.BEFORE_QUERIES, dct={prs.FREQ: aent.AQLObject(frq.WEEKLY)}
             ),
             prs.QUERIES: aent.AQLQueries(
                 name=prs.QUERIES,
@@ -132,13 +132,13 @@ def test_origin_match_l2s(dset_from_raw_data):
         col_nms=['a'],
         data=DATA_4_ONES,
         start_date='2020-01-07',
-        stype=styp.WEEKLY,
+        freq=frq.WEEKLY,
     )
     d_set2 = ds.make_test_dset(
         col_nms=['a'],
         data=[[24], [20], [16], [8], [4], [0]],
         start_date=ds.TEST_START_DATE,
-        stype=styp.MONTHLY,
+        freq=frq.MONTHLY,
     )
     # first call to dset_from_raw_data will result in the first element of
     # this array. The second call will result in the second DataSet.
@@ -152,7 +152,7 @@ def test_origin_match_l2s(dset_from_raw_data):
         dct={
             prs.BEFORE_QUERIES: aent.AQLDict(
                 # todo: get weekly code from time fmt or DataSet
-                prs.BEFORE_QUERIES, dct={prs.FREQ: aent.AQLObject(styp.WEEKLY)}
+                prs.BEFORE_QUERIES, dct={prs.FREQ: aent.AQLObject(frq.WEEKLY)}
             ),
             prs.QUERIES: aent.AQLQueries(
                 name=prs.QUERIES,
@@ -208,13 +208,13 @@ def test_origin_match_s2l(dset_from_raw_data):
         col_nms=['a'],
         data=DATA_4_ONES,
         start_date='2020-01-07',
-        stype=styp.WEEKLY,
+        freq=frq.WEEKLY,
     )
     d_set2 = ds.make_test_dset(
         col_nms=[ds.TEST_COL_NM],
         data=[1] * 24,
         start_date=ds.TEST_START_DATE,
-        stype=styp.DAILY,
+        freq=frq.DAILY,
     )
     # first call to dset_from_raw_data will result in the first element of
     # this array. The second call will result in the second DataSet.
@@ -228,7 +228,7 @@ def test_origin_match_s2l(dset_from_raw_data):
         dct={
             prs.BEFORE_QUERIES: aent.AQLDict(
                 # todo: get weekly code from time fmt or DataSet
-                prs.BEFORE_QUERIES, dct={prs.FREQ: aent.AQLObject(styp.WEEKLY)}
+                prs.BEFORE_QUERIES, dct={prs.FREQ: aent.AQLObject(frq.WEEKLY)}
             ),
             prs.QUERIES: aent.AQLQueries(
                 name=prs.QUERIES,
@@ -284,7 +284,7 @@ def test_default_column_specs_downsample(dset_from_raw_data):
         col_nms=[ds.TEST_COL_NM],
         data=[str(i) for i in range(1, 25)],
         start_date=ds.TEST_START_DATE,
-        stype=styp.DAILY,
+        freq=frq.DAILY,
     )
     dset_from_raw_data.return_value = dset
     yaml_text = """
@@ -377,7 +377,7 @@ def test_retitle_dataset():
         col_nms=['a'],
         data=[[1], [2]],
         start_date=ds.TEST_START_DATE,
-        stype=styp.DAILY,
+        freq=frq.DAILY,
     )
     new_title = 'new title'
     aql_obj = aent.AQLTitle(name='rename', value=new_title)
@@ -398,7 +398,7 @@ def test_transform_from_yearly_to_monthly(dset_from_raw_data):
         col_nms=['val'],
         data=[[1], [2]],
         start_date=ds.TEST_START_DATE,
-        stype=styp.ANNUALLY,
+        freq=frq.ANNUALLY,
     )
     dset_from_raw_data.return_value = dset
     yaml_text = """

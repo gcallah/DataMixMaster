@@ -6,29 +6,20 @@ This file contains the tests for the DataSet class.
 import copy
 import os
 from copy import deepcopy
-from unittest.mock import patch
 import pathlib
 import pytest
 
 import datasource.domain as dom
 import datasource.dtype as dtyp
-import datasource.stype as styp
-import datasource.col as col
+import datasource.freq as frq
 import datasource.primary_key as pk
 import datasource.time_fmts as tfmt
 import datasource.date_index as di
 import datasource.data_frame as dfr
-import datasource.data_series as dsrs
 import report.data_set as ds
 
-from datasource.col import Col, DATA_DESCR, DEF_DATA_DESCR
-from report.data_set import DataSet, DROP_COLS, RENAME_COLS
-from report.data_set import ADD_COLS
-from datasource.parse_resp import (
-    DATA_PATH, DATA_KIND, COL_HDR_PATH,
-    COL_HDR_KIND, VALUE, KEY
-)
-from common.custom_resp import custom_resp
+from datasource.col import Col
+from report.data_set import DataSet
 
 TEST_DATA_DIR = pathlib.Path(os.getenv('TEST_DATA_DIR', '../test_data'))
 NON_EXISTENT_API = "-1"
@@ -41,6 +32,8 @@ ABS_ERROR_TOL = .01
 CUMULATIVE_DOM = dom.Domain(dom.CUMULATIVE)
 TOTAL_DOM = dom.Domain(dom.TOTAL)
 PCNT_CHANGE_DOM = dom.Domain(dom.PCNT_CHANGE)
+
+TEST_COL_NM = 'a'
 
 
 def test_get_col_names():
@@ -83,19 +76,12 @@ def test_corrs():
 
 def test_get_last_date():
     dset = ds.make_test_dset(
-        col_nms=['a'],
+        col_nms=[TEST_COL_NM],
         data=[[1], [2]],
         start_date=ds.TEST_START_DATE,
-        stype=styp.MONTHLY,
+        freq=frq.MONTHLY,
     )
     assert dset.get_last_date() == '2020-02-29'
-
-
-def test_get_common_pk_nm():
-    """
-    WEEK needs a number before it to be a valid stype.
-    """
-    assert isinstance(pk.get_common_pk_nm(dtyp.TIME_SERIES, f"1{tfmt.WEEK}"), str)
 
 
 def test_floor_month():
@@ -103,7 +89,7 @@ def test_floor_month():
         col_nms=[dfr.TEST_COL_NM],
         data=[24],
         start_date='2020-02-15',
-        stype=styp.MONTHLY,
+        freq=frq.MONTHLY,
     )
     dset.floor()
     assert '2020-02-01' in str(dset)
@@ -114,10 +100,10 @@ def test_floor_year():
     See if we bring year to its `floor` properly.
     """
     dset = ds.make_test_dset(
-        col_nms=['a'],
+        col_nms=[TEST_COL_NM],
         data=[24],
         start_date='2020-03-15',
-        stype=styp.ANNUALLY,
+        freq=frq.ANNUALLY,
     )
     dset.floor()
     assert ds.TEST_START_DATE in str(dset)
@@ -125,10 +111,10 @@ def test_floor_year():
 
 def test_floor_quarter():
     dset = ds.make_test_dset(
-        col_nms=['a'],
+        col_nms=[TEST_COL_NM],
         data=[3],
         start_date='2020-02-15',
-        stype=styp.QUARTERLY,
+        freq=frq.QUARTERLY,
     )
     dset.floor()
     assert ds.TEST_START_DATE in str(dset)
@@ -150,28 +136,24 @@ def test_to_json():
 
 def test_bad_dtype():
     with pytest.raises(ValueError):
-        dset = DataSet("hello world", dfr.TEST_DFR, '1M',
-                       descr="test", dtype="Garbage!")
+        DataSet("hello world", dfr.TEST_DFR, '1M',
+                descr="test", dtype="Garbage!")
 
 
 def test_len_w_data():
     """
     Test len method works when the DataSet has data.
     """
-    common_pk_nm = pk.get_common_pk_nm(dtyp.TIME_SERIES, styp.DAILY)
-
-    dindex = di.DateIndex(start='1/1/2020',
-                          periods=3,
-                          freq=styp.DAILY,
-                          name=common_pk_nm)
     data = [1, 2, 3]
-    col_nms = ['val_1']
-
+    dindex = di.DateIndex(start='1/1/2020',
+                          periods=len(data),
+                          freq=frq.DAILY,
+                          name='Nathan')
+    col_nms = [TEST_COL_NM]
     df = dfr.DataFrame(data=data, index=dindex, cols=col_nms)
-    ds = DataSet('test', df, styp.DAILY,
+    ds = DataSet('test', df, frq.DAILY,
                  descr='test ds that starts on jan 1st 2020',
                  dtype=dtyp.TIME_SERIES)
-
     assert len(ds) == len(data)
 
 
@@ -180,10 +162,10 @@ def test_eq():
     Test DataSet __eq__ method.
     """
     dset = ds.make_test_dset(
-        col_nms=['a'],
+        col_nms=[TEST_COL_NM],
         data=[[3], [2]],
         start_date=ds.TEST_START_DATE,
-        stype=styp.MONTHLY,
+        freq=frq.MONTHLY,
     )
     assert dset == deepcopy(dset)
 
@@ -193,10 +175,10 @@ def test_not_eq():
     Test DataSet __eq__ method where two DS don't ==.
     """
     dset2 = ds.make_test_dset(
-        col_nms=['a'],
+        col_nms=[TEST_COL_NM],
         data=[[3], [2]],
         start_date=ds.TEST_START_DATE,
-        stype=styp.MONTHLY,
+        freq=frq.MONTHLY,
     )
     assert ds.TEST_DS1 != dset2
 
@@ -246,7 +228,7 @@ def test_data_set_copy():
     ds1 = DataSet(
         'test',
         dfr.TEST_DFR,
-        styp.DAILY,
+        frq.DAILY,
         descr='test descr',
         tag='tag',
         dtype=dtyp.TIME_SERIES,
@@ -289,12 +271,12 @@ def test_from_csv_file():
     dset = ds.from_csv_file(TEST_DATA_DIR / 'ds.csv')
     assert isinstance(dset, ds.DataSet)
     assert len(dset.cols) > 0
-    assert len(dset.stype) is not None
+    assert len(dset.freq) is not None
     assert len(dset.dtype) is not None
 
 
 TEST_WEEKLY_INDEX = di.DateIndex(start=ds.TEST_START_DATE, end='2020-01-31',
-                                 freq=styp.WEEKLY)
+                                 freq=frq.WEEKLY)
 TEST_WEEKLY_DATA = [[1], [1], [1], [1], [1]]
 
 
@@ -304,10 +286,10 @@ def test_shift_align_origin_weekly_no_change():
     we do not shift the index.
     """
     fri_dset = ds.make_test_dset(
-        col_nms=['a'],
+        col_nms=[TEST_COL_NM],
         data=TEST_WEEKLY_DATA,
         dindex=TEST_WEEKLY_INDEX,
-        stype=styp.WEEKLY,
+        freq=frq.WEEKLY,
     )
     index_vals = [str(val.date()) for val in fri_dset.get_index()]
     for val in index_vals:
@@ -323,10 +305,10 @@ def test_shift_origin_earlier():
     """
     NEW_ORIGIN = '2020-01-07'
     fri_dset = ds.make_test_dset(
-        col_nms=['a'],
+        col_nms=[TEST_COL_NM],
         data=TEST_WEEKLY_DATA,
         dindex=TEST_WEEKLY_INDEX,
-        stype=styp.WEEKLY,
+        freq=frq.WEEKLY,
     )
     fri_dset.shift_align_origin(origin=NEW_ORIGIN)
     assert NEW_ORIGIN in fri_dset.get_index()
@@ -338,10 +320,10 @@ def test_shift_origin_later():
     """
     NEW_ORIGIN = '2020-01-10'
     dset = ds.make_test_dset(
-        col_nms=['a'],
+        col_nms=[TEST_COL_NM],
         data=TEST_WEEKLY_DATA,
         dindex=TEST_WEEKLY_INDEX,
-        stype=styp.WEEKLY,
+        freq=frq.WEEKLY,
     )
     dset.shift_align_origin(origin=NEW_ORIGIN)
     assert NEW_ORIGIN in dset.get_index()
@@ -356,7 +338,7 @@ def test_shorter_time_to_longer_for_total():
     """
     dset = copy.deepcopy(ds.TEST_DS1)
     dset.get_col_by_nm(dfr.TEST_COL_NM).domain = TOTAL_DOM
-    dset.shorter_time_to_longer(styp_str=styp.ANNUALLY)
+    dset.shorter_time_to_longer(freq_str=frq.ANNUALLY)
     assert dset.get_val(dfr.TEST_COL_NM, ds.TEST_START_DATE) == 3
 
 
@@ -368,7 +350,7 @@ def test_s2l_cumulative():
     """
     dset = copy.deepcopy(ds.TEST_DS1)
     dset.get_col_by_nm(dfr.TEST_COL_NM).domain = CUMULATIVE_DOM
-    dset.shorter_time_to_longer(styp_str=styp.ANNUALLY)
+    dset.shorter_time_to_longer(freq_str=frq.ANNUALLY)
     assert dset.get_val(dfr.TEST_COL_NM, ds.TEST_START_DATE) == ds.TEST_DS1_VAL2
 
 
@@ -382,10 +364,10 @@ def test_s2l_pcnt_change():
         col_nms=[dfr.TEST_COL_NM],
         data=[[0.1], [0.5], [-0.7], [0.0], [1.1], [-0.2]],
         start_date=ds.TEST_START_DATE,
-        stype=styp.MONTHLY,
+        freq=frq.MONTHLY,
     )
     dset.get_col_by_nm(dfr.TEST_COL_NM).domain = PCNT_CHANGE_DOM
-    dset.shorter_time_to_longer(styp_str=styp.QUARTERLY)
+    dset.shorter_time_to_longer(freq_str=frq.QUARTERLY)
     assert 0.495 == pytest.approx(dset.get_val(dfr.TEST_COL_NM, ds.TEST_START_DATE),
                                   ABS_ERROR_TOL)
     assert 1.680 == pytest.approx(
@@ -403,9 +385,9 @@ def test_s2l_week_origin():
         col_nms=[dfr.TEST_COL_NM],
         data=[1] * 24,
         start_date=ds.TEST_START_DATE,
-        stype=styp.DAILY,
+        freq=frq.DAILY,
     )
-    dset.shorter_time_to_longer(styp_str=styp.WEEKLY, origin='Friday')
+    dset.shorter_time_to_longer(freq_str=frq.WEEKLY, origin='Friday')
     assert '2020-01-03' in dset.get_index()
 
 
@@ -417,13 +399,13 @@ def test_l2s_for_total():
     YEAR_TOTAL = 24
     MONTHLY_TOTAL = 24 / 12
     dset = ds.make_test_dset(
-        col_nms=['a'],
+        col_nms=[TEST_COL_NM],
         data=[YEAR_TOTAL],
         start_date=ds.TEST_START_DATE,
-        stype=styp.ANNUALLY,
+        freq=frq.ANNUALLY,
     )
     dset.get_col_by_nm(dfr.TEST_COL_NM).domain = TOTAL_DOM
-    dset.longer_time_to_shorter(stype_str=styp.MONTHLY)
+    dset.longer_time_to_shorter(freq_str=frq.MONTHLY)
     assert MONTHLY_TOTAL == pytest.approx(dset.get_val(dfr.TEST_COL_NM,
                                                        ds.TEST_START_DATE),
                                           abs=ABS_ERROR_TOL)
@@ -438,10 +420,10 @@ def test_l2s_pcnt_change():
         col_nms=[dfr.TEST_COL_NM],
         data=[[0.1], [0.5], [-0.7], [0.0], [1.1], [-0.2]],
         start_date=ds.TEST_START_DATE,
-        stype=styp.MONTHLY,
+        freq=frq.MONTHLY,
     )
     dset.get_col_by_nm(dfr.TEST_COL_NM).domain = PCNT_CHANGE_DOM
-    dset.longer_time_to_shorter(stype_str=styp.DAILY)
+    dset.longer_time_to_shorter(freq_str=frq.DAILY)
     assert 0.003 == pytest.approx(dset.get_val(dfr.TEST_COL_NM, ds.TEST_START_DATE),
                                   abs=ABS_ERROR_TOL)
     assert 0.016 == pytest.approx(dset.get_val(dfr.TEST_COL_NM, '2020-02-01'),
@@ -450,7 +432,7 @@ def test_l2s_pcnt_change():
 
 def test_set_period():
     dset = copy.deepcopy(ds.TEST_DS1)
-    dset.set_period(styp.MONTHLY)
+    dset.set_period(frq.MONTHLY)
     assert dset.get_time_unit() == 'M'
     assert dset.get_time_freq() == 1
 
@@ -476,12 +458,12 @@ def test_label_right():
     """
     # TODO: check that this works right
     dset = ds.make_test_dset(
-        col_nms=['a'],
+        col_nms=[TEST_COL_NM],
         data=[[24], [20], [16], [8], [4], [0]],
         start_date=ds.TEST_START_DATE,
-        stype=styp.MONTHLY,
+        freq=frq.MONTHLY,
     )
-    dset.shorter_time_to_longer(styp.QUARTERLY, label='right')
+    dset.shorter_time_to_longer(frq.QUARTERLY, label='right')
     assert '2020-03-31' in str(dset)
     assert '2020-06-30' in str(dset)
 
@@ -492,12 +474,12 @@ def test_label_left():
     the index.
     """
     dset = ds.make_test_dset(
-        col_nms=['a'],
+        col_nms=[TEST_COL_NM],
         data=[[24], [20], [16], [8], [4], [0]],
         start_date=ds.TEST_START_DATE,
-        stype=styp.MONTHLY,
+        freq=frq.MONTHLY,
     )
-    dset.shorter_time_to_longer(styp.QUARTERLY, label='left')
+    dset.shorter_time_to_longer(frq.QUARTERLY, label='left')
     assert '2019-10-01' in str(dset)
     assert ds.TEST_START_DATE in str(dset)
 
@@ -507,12 +489,12 @@ def test_closed_right():
     Test that we can adjust which end interval will be closed as we downsample.
     """
     dset = ds.make_test_dset(
-        col_nms=['a'],
+        col_nms=[TEST_COL_NM],
         data=[[24], [20], [16], [8], [4], [0]],
         start_date=ds.TEST_START_DATE,
-        stype=styp.MONTHLY,
+        freq=frq.MONTHLY,
     )
-    dset.shorter_time_to_longer(styp.QUARTERLY, closed='right')
+    dset.shorter_time_to_longer(frq.QUARTERLY, closed='right')
     assert ds.TEST_START_DATE in str(dset)
     assert '2020-04-01' in str(dset)
 

@@ -14,18 +14,14 @@ from io import StringIO
 import pytest
 
 import data.apis as apis
-import datasource.stype as styp
-import datasource.data_repo as repo
+import datasource.freq as styp
 import datasource.data_source_repo as dsrc_repo
-import report.data_set as ds
 import report.missing_data as md
 from user_auth.models import Base
 from user_auth.db import engine
 from common.params import API_IDS
 import api_server.api_endpoints as ep
-from api_server.client import (
-    TYPE, MENU
-)
+from api_server.client import TYPE, MENU
 
 GOOD_API = '200'  # we must do better than this!
 NON_EXISTENT_API = -1
@@ -90,44 +86,44 @@ def test_missing_data_map():
 
 
 STYPE_MAP_EP = f'{ep.STYPES_W_NS}/{ep.MAP}'
-# we need a good test db with known values in it, but for 
+# we need a good test db with known values in it, but for
 # now, we can use these:
 YEARLY_DS = GOOD_API
 MONTHLY_DS = '138'
 QUARTERLY_DS = 'GFDEGDQ188S'
 
 
-def test_stypes_map():
+def test_freqs_map():
     resp_json = TEST_CLIENT.get(f'{STYPE_MAP_EP}').get_json()
     for st in resp_json[ep.STYPE_MAP]:
-        assert styp.is_valid_stype(st)
+        assert styp.is_valid_freq(st)
 
 
-def test_stypes_map_w_1_stype():
+def test_freqs_map_w_1_freq():
     """
-    If we have one ID, only that data set's stype should be included.
+    If we have one ID, only that data set's freq should be included.
     """
     resp_json = TEST_CLIENT.get(f'{STYPE_MAP_EP}?api_ids={YEARLY_DS}').get_json()
-    for stype in resp_json[ep.STYPE_MAP]:
-        print(f'{stype=}')
-        assert stype == dsrc_repo.get_ds_stype(YEARLY_DS)
+    for freq in resp_json[ep.STYPE_MAP]:
+        print(f'{freq=}')
+        assert freq == dsrc_repo.get_ds_freq(YEARLY_DS)
 
 
-def test_stypes_map_w_many_stypes():
+def test_freqs_map_w_many_freqs():
     """
-    If we have one ID, only that data set's stype should be included.
+    If we have one ID, only that data set's freq should be included.
     """
     DS_IDS = [YEARLY_DS, MONTHLY_DS, QUARTERLY_DS]
     ds_id_str = ''
-    correct_stypes = []
+    correct_freqs = []
     for ds_id in DS_IDS:
-        correct_stypes.append(dsrc_repo.get_ds_stype(ds_id))
+        correct_freqs.append(dsrc_repo.get_ds_freq(ds_id))
         ds_id_str += f'{ds_id},'
 
     resp_json = TEST_CLIENT.get(f'{STYPE_MAP_EP}?api_ids={ds_id_str}').get_json()
-    for stype in resp_json[ep.STYPE_MAP]:
-        print(f'{stype=}')
-        assert stype in correct_stypes
+    for freq in resp_json[ep.STYPE_MAP]:
+        print(f'{freq=}')
+        assert freq in correct_freqs
 
 
 def test_apis_summary_list(api):
