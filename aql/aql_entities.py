@@ -31,6 +31,8 @@ class AQLObject:
     A simple AQLObject with no parts.
     """
     def __init__(self, name):
+        if name is None:
+            name = self.__class__.__name__
         if not isinstance(name, str):
             raise TypeError(f'Bad type for AQLObject init: {type(name)=}')
         self.name = name
@@ -54,30 +56,33 @@ class AQLObject:
 
 class AQLDict(AQLObject):
     """
-    An dict AQLObject. Each value executes independently of the rest.
+    A dict AQLObject.
+    Each value executes independently of the rest.
     """
-    def __init__(self, name, dct):
+    def __init__(self, name, components):
         super().__init__(name)
-        self.dct = dct
+        if not isinstance(components, dict):
+            raise TypeError(f'Bad type in AQLDict init: {type(components)=}')
+        self.components = components
 
     def __eq__(self, other):
         ret = super().__eq__(other)
-        ret = ret and set(self.dct) == set(other.dct)
-        for k in self.dct:
-            ret = ret and self.dct[k] == other.dct[k]
+        ret = ret and set(self.components) == set(other.components)
+        for k in self.components:
+            ret = ret and self.components[k] == other.components[k]
         return ret
 
     def exec(self, **kwargs) -> dict:
         lg.log_debug(f"Execing {self.name}")
         ret = dict()
-        for key in self.dct:
-            ret[key] = self.dct[key].exec(**kwargs)
+        for key in self.components:
+            ret[key] = self.components[key].exec(**kwargs)
         return ret
 
     def pretty_print(self, indent=0):
         self._indent_print(indent)
         indent += TAB_STOP
-        for comp in self.dct.values():
+        for comp in self.components.values():
             comp.pretty_print(indent)
 
 

@@ -93,10 +93,7 @@ def parse_post_join(section: dict) -> AQLDict:
     dct = dict()
     for nm, instr in section.items():
         dct[nm] = parse_post_join_instr(nm, instr)
-    return AQLPostJoin(
-        POST_JOIN,
-        dct=dct
-    )
+    return AQLPostJoin(POST_JOIN, dct)
 
 
 def parse_row_join(lst):
