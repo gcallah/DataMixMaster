@@ -94,9 +94,9 @@ class PipelineAQLDict(AQLDict):
     """
     def __init__(self, name, components, order):
         super().__init__(name, components)
-        assert isinstance(components, dict)
-        assert isinstance(order, list)
-        self.components = components
+        if not isinstance(order, list):
+            raise TypeError('Bad type for PipelineAQLDict order: '
+                            + f'{type(order)=}')
         self.order = [k for k in order if k in components]
 
     def exec(self, **kwargs):

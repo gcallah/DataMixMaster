@@ -5,6 +5,7 @@ import aql.aql_entities as aent
 
 TEST_NAME = 'AQL test object'
 TEST_DICT = {TEST_NAME: aent.AQLObject(TEST_NAME)}
+TEST_LIST = [TEST_NAME]
 
 
 @pytest.fixture(scope='function')
@@ -53,3 +54,32 @@ def test_aql_dict_exec():
     exec_res = ad.exec()
     for key in exec_res:
         assert exec_res[key] is not None
+
+
+def test_aql_pipe_dict_init():
+    assert isinstance(aent.PipelineAQLDict(TEST_NAME, TEST_DICT, TEST_LIST),
+                      aent.PipelineAQLDict)
+
+
+def test_aql_pipe_dict_init_bad_list():
+    with pytest.raises(TypeError):
+        aent.PipelineAQLDict(TEST_NAME, TEST_DICT, 'Not a list!')
+
+
+def test_aql_pipe_dict_exec():
+    """
+    Every component should be execed, and get its own entry in result.
+    """
+    ap = aent.PipelineAQLDict(TEST_NAME, TEST_DICT, TEST_LIST)
+    result = ap.exec()
+    for key in TEST_DICT:
+        assert key in result
+
+
+def test_aql_field_exec():
+    """
+    These objects, when exec'ed, return their value.
+    """
+    af = aent.AQLField(TEST_NAME, 'arbitrary value')
+    assert af.exec() == 'arbitrary value'
+
