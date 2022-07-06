@@ -32,22 +32,22 @@ def correct_pw(email: str, pw: str) -> True:
     return valid_sqlite and valid_mongo
 
 
-def pw_matches(password, salt):
-    return password == hash_pw(salt, password)
+def pw_matches(password_hash, password, salt):
+    return password_hash == hash_pw(salt, password)
 
 
 def _mongo_valid_pw(email: str, pw: str):
     user = usr.fetch_user(email)
     if not user:
         return False
-    return pw_matches(pw, user['salt'])
+    return pw_matches(user['password'], pw, user['salt'])
 
 
 def _sqlite_valid_pw(email: str, pw: str):
     user = User.get(email)
     if not user:
         return False
-    return pw_matches(pw, user.salt)
+    return pw_matches(user.password, pw, user.salt)
 
 
 def create_pw_reset_token(email: str) -> \

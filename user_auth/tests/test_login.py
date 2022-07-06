@@ -11,16 +11,18 @@ from user_auth.signup import signup
 from user_auth.tests.helpers import gen_email, TEST_PW
 
 
-@pytest.mark.skip("Test was using bad assertions to see if login worked!")
+def create_test_user():
+    email = gen_email()
+    signup(email=email, pw=TEST_PW, fname='first', lname='last')
+    return mdb_usr.fetch_user(email)
+
+
 def test_login_success(tables):
     """
-    This is not at all the correct goal for this test: it should only
-    test that a good login logs the user in: the return may be something
-    totally different than an auth key!
-    Also this test cannot simultaneously be tesging signup!
-    Test that a successful login returns the user's auth key.
+    Tests a successful login.
     """
-    pass
+    user = create_test_user()
+    assert login(user[mdb_usr.EMAIL], TEST_PW) is not None
 
 
 def test_login_no_user(tables):
