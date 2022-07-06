@@ -46,3 +46,10 @@ def test_aql_dict_bad_init():
     """
     with pytest.raises(TypeError):
         aent.AQLDict(TEST_NAME, 453)
+
+
+def test_aql_dict_exec():
+    ad = aent.AQLDict(TEST_NAME, TEST_DICT)
+    exec_res = ad.exec()
+    for key in exec_res:
+        assert exec_res[key] is not None

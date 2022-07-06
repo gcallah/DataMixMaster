@@ -145,11 +145,7 @@ def parse_join(section: dict):
     dct = dict()
     for nm, spec in section.items():
         dct[nm] = parse_join_spec(nm, spec)
-    return AQLJoin(
-        JOIN,
-        dct=dct,
-        order=DEF_JOIN_ORD
-    )
+    return AQLJoin(JOIN, dct, DEF_JOIN_ORD)
 
 
 def parse_rename(ti: str) -> RenameColTI:
@@ -368,7 +364,7 @@ def parse_query_sec(query_specs: dict) -> AQLQuery:
     dct = dict()
     for spec_nm, spec in query_specs.items():
         dct[spec_nm] = parse_query_spec(spec_nm, spec)
-    return AQLQuery(QUERY, dct, order=DEF_QUERY_SPEC_ORD)
+    return AQLQuery(QUERY, dct, DEF_QUERY_SPEC_ORD)
 
 
 def parse_queries(section: list) -> AQLList:
@@ -381,10 +377,7 @@ def parse_queries(section: list) -> AQLList:
     query_secs = []
     for spec in section:
         query_secs.append(parse_query_sec(spec))
-    return AQLQueries(
-        name=QUERIES,
-        lst=query_secs
-    )
+    return AQLQueries(name=QUERIES, lst=query_secs)
 
 
 def parse_origin(feature: str) -> AQLObject:
@@ -514,11 +507,7 @@ def parse_aql(yaml_text: str, **kwargs) -> AQLProg:
     """
     yaml_prog = load_yaml(yaml_text, **kwargs)
     dct = get_dict_mbrs("Section parsing", yaml_prog, SECTIONS)
-    return AQLProg(
-        name=AQL_PROG,
-        dct=dct,
-        order=DEF_PROG_EXEC_ORD
-    )
+    return AQLProg(AQL_PROG, dct, DEF_PROG_EXEC_ORD)
 
 
 POST_JOIN_INSTR = {

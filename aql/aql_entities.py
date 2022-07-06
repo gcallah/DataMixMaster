@@ -86,24 +86,24 @@ class AQLDict(AQLObject):
             comp.pretty_print(indent)
 
 
-class OrderedAQLDict(AQLDict):
+class PipelineAQLDict(AQLDict):
     """
     A dict AQLObject. Each value in the dict executes in a specific order. The
     return of each execution is used in the input for the next executable in
     the dict.
     """
-    def __init__(self, name, dct, order):
-        super().__init__(name, dct)
-        assert isinstance(dct, dict)
+    def __init__(self, name, components, order):
+        super().__init__(name, components)
+        assert isinstance(components, dict)
         assert isinstance(order, list)
-        self.dct = dct
-        self.order = [k for k in order if k in dct]
+        self.components = components
+        self.order = [k for k in order if k in components]
 
     def exec(self, **kwargs):
         lg.log_debug(f"Exec'ing {self.name} in this order: {self.order}")
         ret = kwargs.copy()
         for key in self.order:
-            ret[key] = self.dct[key].exec(**ret)
+            ret[key] = self.components[key].exec(**ret)
         return ret
 
 
@@ -155,23 +155,23 @@ class AQLList(AQLObject):
             elm.pretty_print(indent)
 
 
-class AQLProg(OrderedAQLDict):
+class AQLProg(PipelineAQLDict):
     """
     Root of program tree.
     """
-    def __init__(self, name, dct, order):
+    def __init__(self, name, components, order):
         from aql.parse import JOIN
-        if JOIN not in dct:
+        if JOIN not in components:
             from aql.parse import DEF_JOIN_ORD
-            dct[JOIN] = AQLJoin(JOIN,
-                                dct=dict(),
-                                order=DEF_JOIN_ORD)
-        super().__init__(name, dct, order)
+            components[JOIN] = AQLJoin(JOIN,
+                                       components=dict(),
+                                       order=DEF_JOIN_ORD)
+        super().__init__(name, components, order)
 
     def exec(self) -> ds.DataSet:
         kwargs = dict()
         for k in self.order:
-            kwargs.update(self.dct[k].exec(**kwargs))
+            kwargs.update(self.components[k].exec(**kwargs))
         return kwargs.get(DS)
 
 
@@ -192,21 +192,21 @@ class AQLQueries(AQLList):
         return kwargs
 
 
-class AQLQuery(OrderedAQLDict):
+class AQLQuery(PipelineAQLDict):
     """
     Holds query to fetch and transform a DataSet from a single source.
     """
-    def __init__(self, name, dct, order):
-        super().__init__(name, dct, order)
+    def __init__(self, name, components, order):
+        super().__init__(name, components, order)
         from aql.parse import COLS
-        if COLS not in self.dct:
-            self.dct[COLS] = DefaultColSpecs(DEF_COL_SPECS_NM)
+        if COLS not in self.components:
+            self.components[COLS] = DefaultColSpecs(DEF_COL_SPECS_NM)
             self.order.append(COLS)
 
     def exec(self, **kwargs) -> ds.DataSet:
         ret = kwargs.copy()
         for k in self.order:
-            ret[DS] = self.dct[k].exec(**ret)
+            ret[DS] = self.components[k].exec(**ret)
         return ret[DS]
 
 
@@ -239,8 +239,8 @@ class AQLIndexSpec(AQLDict):
     """
     def exec(self, **kwargs) -> ds.DataSet:
         ret = kwargs.copy()
-        for k in self.dct:
-            ret[DS] = self.dct[k].exec(**ret)
+        for k in self.components:
+            ret[DS] = self.components[k].exec(**ret)
         return ret[DS]
 
 
@@ -379,15 +379,15 @@ class AQLColSpecs(AQLList):
         return ds.join_cols(cols)
 
 
-class AQLColSpec(OrderedAQLDict):
+class AQLColSpec(PipelineAQLDict):
     """
     Column Transformation Instructions for just one DataSet column.
     """
-    def __init__(self, name, dct, order):
+    def __init__(self, name, components, order):
         from aql.parse import NAME
-        if NAME not in dct:
+        if NAME not in components:
             raise BadQueryError(f"Col Spec missing required field: {NAME}.")
-        super().__init__(name, dct, order)
+        super().__init__(name, components, order)
 
     def exec(self, **kwargs):
         """
@@ -397,7 +397,7 @@ class AQLColSpec(OrderedAQLDict):
         ret = kwargs.copy()
         ret[DS] = ret[DS].copy()
         for k in self.order:
-            ret[DS] = self.dct[k].exec(**ret)
+            ret[DS] = self.components[k].exec(**ret)
         return ret[DS]
 
 
@@ -470,14 +470,14 @@ class RenameColTI(AQLField):
         return newds.rename_col(dset, dset.get_col_name(0), self.value)
 
 
-class AQLJoin(OrderedAQLDict):
+class AQLJoin(PipelineAQLDict):
     """
     Holds join instructions.
     """
     def exec(self, **kwargs):
         # print("Exec'ing join")
         for k in self.order:
-            kwargs[DSS] = self.dct[k].exec(**kwargs)
+            kwargs[DSS] = self.components[k].exec(**kwargs)
         kwargs[DS] = ds.join_cols(kwargs[DSS])
         return kwargs
 
@@ -513,8 +513,8 @@ class AQLPostJoin(AQLDict):
         Modifies a DataSet after it's been joined.
         """
         # print(f"Perform post join operations.")
-        for k in self.dct:
-            kwargs[DS] = self.dct[k].exec(**kwargs)
+        for k in self.components:
+            kwargs[DS] = self.components[k].exec(**kwargs)
         return kwargs
 
 
