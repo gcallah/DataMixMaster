@@ -42,14 +42,12 @@ def test_login_bad_pw(tables):
     assert login(email, 'wrong password') is None
 
 
-@pytest.mark.skip('we cannot be testing incr logins and '
-                  + 'signup at the same time!')
 def test_incr_num_logins(tables):
     """
-    Test that when a user logs-in, we increase their login count.
+    Test that when a user logs-in, we increase the user's login count.
     """
-    email = gen_email()
-    signup(email=email, pw=TEST_PW, fname='first', lname='last')
+    user = create_test_user()
+    email = user[mdb_usr.EMAIL]
     orig_login_count = mdb_usr.fetch_user(email)[mdb_usr.NUM_LOGINS]
     login(email, TEST_PW)
     assert User.get(email).num_logins == orig_login_count + 1

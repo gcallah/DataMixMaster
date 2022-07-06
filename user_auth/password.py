@@ -7,6 +7,7 @@ import werkzeug.exceptions as wz
 import uuid
 import typing
 
+import data.users as mdb_usr
 import user_auth.utils as utils
 from user_auth.models import User
 from user_auth.settings import PW_RESET_TOK_TTL
@@ -40,7 +41,11 @@ def _mongo_valid_pw(email: str, pw: str):
     user = usr.fetch_user(email)
     if not user:
         return False
-    return pw_matches(user['password'], pw, user['salt'])
+    return pw_matches(
+        user[mdb_usr.PASSWD],
+        pw,
+        user[mdb_usr.SALT],
+    )
 
 
 def _sqlite_valid_pw(email: str, pw: str):
