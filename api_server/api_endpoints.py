@@ -383,7 +383,7 @@ class Login(Resource):
             return auth
         else:
             raise wz.Unauthorized(
-                "Your email and password combination is invalid."
+                "Your email and password combination is not recognized."
             )
 
 
