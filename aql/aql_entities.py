@@ -97,6 +97,9 @@ class PipelineAQLDict(AQLDict):
         if not isinstance(order, list):
             raise TypeError('Bad type for PipelineAQLDict order: '
                             + f'{type(order)=}')
+        if len(components) > len(order):
+            raise ValueError(f'In PipelineAQLDict, {len(components)=} must be '
+                             + f'<= {len(order)=}.')
         self.order = [k for k in order if k in components]
 
     def exec(self, **kwargs):

@@ -490,7 +490,7 @@ BEFORE_QUERIES = 'before-queries'
 QUERIES = 'queries'
 JOIN = 'join'
 POST_JOIN = 'post-join'
-DEF_PROG_EXEC_ORD = [BEFORE_QUERIES, QUERIES, JOIN, POST_JOIN]
+DEF_PROG_EXEC_ORD = [CONSTS, BEFORE_QUERIES, QUERIES, JOIN, POST_JOIN]
 SECTIONS = {
     CONSTS: parse_consts,
     BEFORE_QUERIES: parse_before_queries,

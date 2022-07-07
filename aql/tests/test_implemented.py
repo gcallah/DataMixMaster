@@ -4,6 +4,7 @@ Tests for implemented module of AQL.
 """
 
 from aql.aql_entities import AQLProg
+from aql.parse import JOIN
 import aql.implemented as impl
 
 
@@ -14,5 +15,5 @@ def test_bad_type():
 
 
 def test_good_input():
-    prog = AQLProg("Empty program!", {}, [])
+    prog = AQLProg("Empty program!", {}, [JOIN])
     assert impl.implemented(prog) is True

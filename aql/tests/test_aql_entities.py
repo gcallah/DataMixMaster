@@ -66,6 +66,14 @@ def test_aql_pipe_dict_init_bad_list():
         aent.PipelineAQLDict(TEST_NAME, TEST_DICT, 'Not a list!')
 
 
+def test_aql_pipe_dict_init_bad_len():
+    """
+    We can't have more components than orders.
+    """
+    with pytest.raises(ValueError):
+        aent.PipelineAQLDict(TEST_NAME, TEST_DICT, [])
+
+
 def test_aql_pipe_dict_exec():
     """
     Every component should be execed, and get its own entry in result.
