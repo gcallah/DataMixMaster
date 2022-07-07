@@ -5,7 +5,7 @@ This file contains the tests for our app's endpoints.
 """
 import copy
 import os
-import http.client as http_client
+from http import HTTPStatus
 from http.client import OK, NOT_FOUND
 import html5lib
 import csv
@@ -256,7 +256,7 @@ def create_user():
     """
     signup_flds = copy.deepcopy(ep.SAMPLE_SIGNUP_FLDS)
     email = gen_email()
-    signup_flds[ep.EMAIL] = gen_email()
+    signup_flds[ep.EMAIL] = email
     response = TEST_CLIENT.post(ep.SIGNUP_W_NS, json=signup_flds)
     return email
 
@@ -271,10 +271,23 @@ def test_login_success():
         ep.PASSWORD: ep.SAMPLE_PASSWORD,
     }
     resp = TEST_CLIENT.post(ep.LOGIN_W_NS, json=login_flds)
-    assert resp.status_code == OK
+    assert resp.status_code == HTTPStatus.OK
+
+
+def test_login_failure():
+    """
+    Tests a successful login.
+    """
+    email = create_user()
+    login_flds = {
+        ep.EMAIL: email,
+        ep.PASSWORD: 'incorrect_password',
+    }
+    resp = TEST_CLIENT.post(ep.LOGIN_W_NS, json=login_flds)
+    assert resp.status_code == HTTPStatus.UNAUTHORIZED
 
 
 @pytest.mark.skip("Need to mock out testing stripe calls.")
 def test_create_checkout_session():
     resp = TEST_CLIENT.post(ep.CHECKOUT_SESSION)
-    assert resp.status_code == http_client.SEE_OTHER
+    assert resp.status_code == HTTPStatus.SEE_OTHER

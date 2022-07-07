@@ -379,7 +379,13 @@ class Login(Resource):
         """
         Login and return an auth key.
         """
-        return ua.login(request.json)
+        auth = ua.login(request.json)
+        if auth[ua.AUTH_KEY]:
+            return auth
+        else:
+            raise wz.Unauthorized(
+                "Your email and password combination is invalid."
+            )
 
 
 req_pw_reset_fields = api.model('RequestPasswordReset', {
