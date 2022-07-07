@@ -192,7 +192,7 @@ class AQLQueries(AQLList):
         """
         lg.log_debug(f"Execing {self.name}")
         kwargs[DSS] = []
-        for elm in self.lst:
+        for elm in self.components:
             kwargs[DSS].append(elm.exec(**kwargs))
         return kwargs
 
@@ -269,7 +269,7 @@ class AQLRowSpec(AQLList):
     """
     def exec(self, **kwargs):
         kwargs = kwargs.copy()
-        for row_cond in self.lst:
+        for row_cond in self.components:
             kwargs[DS] = row_cond.exec(**kwargs)
         return kwargs[DS]
 
@@ -496,7 +496,7 @@ class AQLRowJoins(AQLList):
     """
     def exec(self, **kwargs) -> ds.DataSet:
         # print("Exec'ing row joins")
-        for ent in self.lst:
+        for ent in self.components:
             kwargs[DSS] = ent.exec(**kwargs)
         return kwargs[DSS]
 
