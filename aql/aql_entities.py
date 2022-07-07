@@ -31,7 +31,7 @@ JOIN_ORDER = [ROW_JOINS]
 
 class AQLObject:
     """
-    A simple AQLObject with no parts.
+    A simple AQLObject with only a name.
     """
     def __init__(self, name):
         if name is None:
@@ -168,16 +168,16 @@ class AQLProg(PipelineAQLDict):
         We insert a default JOIN if the user does not supply one.
         """
         if JOIN not in components:
-            components[JOIN] = AQLJoin(JOIN,
-                                       components=dict(),
-                                       order=JOIN_ORDER)
+            components[JOIN] = AQLJoin(JOIN, dict(), JOIN_ORDER)
         super().__init__(name, components, order)
 
     def exec(self) -> ds.DataSet:
-        kwargs = dict()
+        result = dict()
         for k in self.order:
-            kwargs.update(self.components[k].exec(**kwargs))
-        return kwargs.get(DS)
+            ret = self.components[k].exec(**result)
+            print(f'In AQLProg {ret=}')
+            result.update(ret)
+        return result.get(DS)
 
 
 class AQLQueries(AQLList):
@@ -480,10 +480,13 @@ class AQLJoin(PipelineAQLDict):
     Holds join instructions.
     """
     def exec(self, **kwargs):
-        # print("Exec'ing join")
+        print("Exec'ing AQLJoin")
         for k in self.order:
             kwargs[DSS] = self.components[k].exec(**kwargs)
-        kwargs[DS] = ds.join_cols(kwargs[DSS])
+        if DSS in kwargs:
+            kwargs[DS] = ds.join_cols(kwargs[DSS])
+        else:
+            kwargs[DS] = ds.EMPTY_DATA_SET
         return kwargs
 
 

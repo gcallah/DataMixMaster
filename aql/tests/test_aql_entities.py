@@ -9,7 +9,7 @@ TEST_ORDER = [TEST_NAME]
 # Every instance of AQLProg gets a JOIN component.
 TEST_PROG_ORDER = [aent.JOIN, TEST_NAME]
 TEST_OBJ = aent.AQLObject(TEST_NAME)
-TEST_OBJ2 = aent.AQLObject('A different obj')
+TEST_AQL_DICT = aent.AQLDict('A dict obj', TEST_DICT)
 
 
 @pytest.fixture(scope='function')
@@ -54,8 +54,7 @@ def test_aql_dict_bad_init():
 
 
 def test_aql_dict_exec():
-    ad = aent.AQLDict(TEST_NAME, TEST_DICT)
-    exec_res = ad.exec()
+    exec_res = TEST_AQL_DICT.exec()
     for key in exec_res:
         assert exec_res[key] is not None
 
@@ -124,7 +123,7 @@ def test_aql_prog_init_bad_order():
         aent.AQLProg(TEST_NAME, TEST_DICT, TEST_ORDER)
 
 
-@pytest.mark.skip("Can't exec empty program.")
+# @pytest.mark.skip("Can't exec empty program.")
 def test_aql_prog_exec():
-    ap = aent.AQLProg(TEST_NAME, TEST_DICT, TEST_PROG_ORDER)
+    ap = aent.AQLProg(TEST_NAME, {}, TEST_PROG_ORDER)
     assert isinstance(ap.exec(), aent.DataSet)
