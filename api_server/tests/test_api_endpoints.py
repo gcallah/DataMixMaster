@@ -3,6 +3,7 @@
 """
 This file contains the tests for our app's endpoints.
 """
+import copy
 import os
 import http.client as http_client
 from http.client import OK, NOT_FOUND
@@ -247,6 +248,30 @@ def test_404():
     """
     resp = TEST_CLIENT.get('/aCrazyURLWeWouldNeverUseForOurSite')
     assert resp.status_code == NOT_FOUND
+
+
+def create_user():
+    """
+    Creates a user and returns the user's email.
+    """
+    signup_flds = copy.deepcopy(ep.SAMPLE_SIGNUP_FLDS)
+    email = gen_email()
+    signup_flds[ep.EMAIL] = gen_email()
+    response = TEST_CLIENT.post(ep.SIGNUP_W_NS, json=signup_flds)
+    return email
+
+
+def test_login_success():
+    """
+    Tests a successful login.
+    """
+    email = create_user()
+    login_flds = {
+        ep.EMAIL: email,
+        ep.PASSWORD: ep.SAMPLE_PASSWORD,
+    }
+    resp = TEST_CLIENT.post(ep.LOGIN_W_NS, json=login_flds)
+    assert resp.status_code == OK
 
 
 @pytest.mark.skip("Need to mock out testing stripe calls.")

@@ -77,6 +77,7 @@ REQ_API_FLDS = [ds.NAME, ds.DESCR, ds.DTYPE, ds.STYPE, ds.OUR_HDRS,
 
 # Endpoint constants
 EMAIL = ua.EMAIL
+PASSWORD = ua.PASSWORD
 LIST = 'list'
 MAP = 'map'
 REFRESH = 'refresh'
@@ -330,16 +331,19 @@ class CheckoutSession(Resource):
 
 signup_fields = api.model('SignUp', {
     EMAIL: fields.String,
-    ua.PASSWORD: fields.String,
+    PASSWORD: fields.String,
     ua.FIRST_NAME: fields.String,
     ua.LAST_NAME: fields.String,
     ua.ORG: fields.String
 })
 
 
+SAMPLE_PASSWORD = 'valid_password'
+
+
 SAMPLE_SIGNUP_FLDS = {
     EMAIL: 'valid_email@validurl.com',
-    ua.PASSWORD: 'valid_password',
+    PASSWORD: SAMPLE_PASSWORD,
     ua.FIRST_NAME: 'George',
     ua.LAST_NAME: 'Stephanopolous',
     ua.ORG: 'Your Company',
@@ -361,7 +365,7 @@ class SignUp(Resource):
 
 login_fields = api.model('Login', {
     ua.EMAIL: fields.String,
-    ua.PASSWORD: fields.String
+    PASSWORD: fields.String
 })
 
 
