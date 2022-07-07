@@ -47,6 +47,8 @@ def login(args: dict) -> dict:
     auth_key = lgn.login(
         args[EMAIL], args[PASSWORD]
     )
+    if not auth_key:
+        return None
     return {
         AUTH_KEY: auth_key
     }

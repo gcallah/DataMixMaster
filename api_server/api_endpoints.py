@@ -379,8 +379,7 @@ class Login(Resource):
         """
         Login and return an auth key.
         """
-        auth = ua.login(request.json)
-        if auth[ua.AUTH_KEY]:
+        if auth := ua.login(request.json):
             return auth
         else:
             raise wz.Unauthorized(
