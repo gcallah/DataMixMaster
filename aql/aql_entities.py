@@ -4,8 +4,6 @@
 """
 File contains classes AQL program.
 """
-import sys
-
 from typing import List
 
 import common.log as lg
@@ -19,11 +17,16 @@ from exceptions.exceptions import BadQueryError
 
 DS = 'DataSet'
 DSS = 'DataSets'
+DataSet = ds.DataSet
 DEF_ORIGIN = 'start_day'
 TAB_STOP = 4
 DEF_COL_SPECS_NM = "def_column_specs"
 DEF_COL_TYPE_TI_NM = "def_column_type_TI"
 DEF_TYPE = col.FLOAT64
+
+JOIN = 'join'
+ROW_JOINS = 'row-joins'
+JOIN_ORDER = [ROW_JOINS]
 
 
 class AQLObject:
@@ -131,14 +134,12 @@ class AQLList(AQLObject):
     """
     A List of AQL Objects.
     """
-    def __init__(self, name: str, lst: List[AQLObject]):
+    def __init__(self, name: str, components: List[AQLObject]):
         super().__init__(name)
-        self.lst = lst
-
-    def __eq__(self, other):
-        ret = super().__eq__(other)
-        ret = ret and set(self.lst) == set(other.lst)
-        return ret
+        for comp in components:
+            if not isinstance(comp, AQLObject):
+                raise TypeError(f'Bad type in AQLList: {type(comp)=}')
+        self.components = components
 
     def exec(self, **kwargs) -> list:
         """
@@ -147,15 +148,15 @@ class AQLList(AQLObject):
         """
         lg.log_debug(f"Execing {self.name}")
         ret = []
-        for elm in self.lst:
-            ret.append(elm.exec(**kwargs))
+        for comp in self.components:
+            ret.append(comp.exec(**kwargs))
         return ret
 
     def pretty_print(self, indent=0):
         self._indent_print(indent)
         indent += TAB_STOP
-        for elm in self.lst:
-            elm.pretty_print(indent)
+        for comp in self.components:
+            comp.pretty_print(indent)
 
 
 class AQLProg(PipelineAQLDict):
@@ -163,12 +164,13 @@ class AQLProg(PipelineAQLDict):
     Root of program tree.
     """
     def __init__(self, name, components, order):
-        from aql.parse import JOIN
+        """
+        We insert a default JOIN if the user does not supply one.
+        """
         if JOIN not in components:
-            from aql.parse import DEF_JOIN_ORD
             components[JOIN] = AQLJoin(JOIN,
                                        components=dict(),
-                                       order=DEF_JOIN_ORD)
+                                       order=JOIN_ORDER)
         super().__init__(name, components, order)
 
     def exec(self) -> ds.DataSet:
@@ -585,16 +587,12 @@ class AQLFilter(AQLField):
 
 
 def main():
-    if len(sys.argv) < 2:
-        lg.log_info(f"Usage: {sys.argv[0]} [yaml_file]")
-        return
-    yaml_file = open(sys.argv[1], "r")
-    yaml_text = yaml_file.read()
-    from aql.parse import parse_aql
-    prog = parse_aql(yaml_text)
-    prog.pretty_print()
-    dset = prog.exec()
-    lg.log_info(dset)
+    """
+    Executing this module can't involve importing a yaml file
+    and the parse module!
+    If we want to exectute it, it must be standalone.
+    """
+    print('No main at present.')
 
 
 if __name__ == "__main__":

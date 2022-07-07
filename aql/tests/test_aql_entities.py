@@ -5,7 +5,11 @@ import aql.aql_entities as aent
 
 TEST_NAME = 'AQL test object'
 TEST_DICT = {TEST_NAME: aent.AQLObject(TEST_NAME)}
-TEST_LIST = [TEST_NAME]
+TEST_ORDER = [TEST_NAME]
+# Every instance of AQLProg gets a JOIN component.
+TEST_PROG_ORDER = [aent.JOIN, TEST_NAME]
+TEST_OBJ = aent.AQLObject(TEST_NAME)
+TEST_OBJ2 = aent.AQLObject('A different obj')
 
 
 @pytest.fixture(scope='function')
@@ -57,7 +61,7 @@ def test_aql_dict_exec():
 
 
 def test_aql_pipe_dict_init():
-    assert isinstance(aent.PipelineAQLDict(TEST_NAME, TEST_DICT, TEST_LIST),
+    assert isinstance(aent.PipelineAQLDict(TEST_NAME, TEST_DICT, TEST_ORDER),
                       aent.PipelineAQLDict)
 
 
@@ -78,7 +82,7 @@ def test_aql_pipe_dict_exec():
     """
     Every component should be execed, and get its own entry in result.
     """
-    ap = aent.PipelineAQLDict(TEST_NAME, TEST_DICT, TEST_LIST)
+    ap = aent.PipelineAQLDict(TEST_NAME, TEST_DICT, TEST_ORDER)
     result = ap.exec()
     for key in TEST_DICT:
         assert key in result
@@ -91,3 +95,36 @@ def test_aql_field_exec():
     af = aent.AQLField(TEST_NAME, 'arbitrary value')
     assert af.exec() == 'arbitrary value'
 
+
+def test_aql_list_init():
+    assert isinstance(aent.AQLList(TEST_NAME, [TEST_OBJ, TEST_OBJ, TEST_OBJ]),
+                      aent.AQLList)
+
+
+def test_aql_list_init_bad_list_item():
+    with pytest.raises(TypeError):
+        aent.AQLList(TEST_NAME, [TEST_OBJ, 17, TEST_OBJ])
+
+
+def test_aql_list_exe():
+    al = aent.AQLList(TEST_NAME, [TEST_OBJ, TEST_OBJ])
+    assert isinstance(al.exec(), list)
+
+
+def test_aql_prog_init():
+    assert isinstance(aent.AQLProg(TEST_NAME, TEST_DICT, TEST_PROG_ORDER),
+                      aent.AQLProg)
+
+
+def test_aql_prog_init_bad_order():
+    """
+    TEST_ORDER will be missing JOIN.
+    """
+    with pytest.raises(ValueError):
+        aent.AQLProg(TEST_NAME, TEST_DICT, TEST_ORDER)
+
+
+@pytest.mark.skip("Can't exec empty program.")
+def test_aql_prog_exec():
+    ap = aent.AQLProg(TEST_NAME, TEST_DICT, TEST_PROG_ORDER)
+    assert isinstance(ap.exec(), aent.DataSet)

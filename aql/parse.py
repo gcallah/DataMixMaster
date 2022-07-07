@@ -15,6 +15,8 @@ import report.rpt_params as rparam
 
 from common.log import log_info
 
+import aql.aql_entities as aent
+# DON'T do this:
 from aql.aql_entities import (
     AQLProg, AQLObject, AQLDict, AQLList, AQLRowJoin, AQLRowJoins, AQLJoin,
     ResampleColTI, NameColTI, TypeColTI, FormatColTI, AQLTitle, AQLStart,
@@ -22,6 +24,8 @@ from aql.aql_entities import (
     AQLRowSpec, AQLIndexShift, AQLIndexSpec, AQLSourceID, AQLQuery, AQLField,
     AQLQueries, AQLOrient, AQLSort
 )
+# it is OK if we have say one name to use `from`... it is terrible when we
+# are using 30!
 from exceptions.exceptions import BadQueryError
 
 
@@ -115,8 +119,8 @@ def parse_row_joins(spec: list) -> AQLList:
     return AQLRowJoins(ROW_JOINS, lst)
 
 
-ROW_JOINS = 'row-joins'
-DEF_JOIN_ORD = [ROW_JOINS]
+ROW_JOINS = aent.ROW_JOINS
+JOIN_ORDER = aent.JOIN_ORDER
 JOIN_SPECS = {
     ROW_JOINS: parse_row_joins
 }
@@ -145,7 +149,7 @@ def parse_join(section: dict):
     dct = dict()
     for nm, spec in section.items():
         dct[nm] = parse_join_spec(nm, spec)
-    return AQLJoin(JOIN, dct, DEF_JOIN_ORD)
+    return AQLJoin(JOIN, dct, JOIN_ORDER)
 
 
 def parse_rename(ti: str) -> RenameColTI:
@@ -377,7 +381,7 @@ def parse_queries(section: list) -> AQLList:
     query_secs = []
     for spec in section:
         query_secs.append(parse_query_sec(spec))
-    return AQLQueries(name=QUERIES, lst=query_secs)
+    return AQLQueries(QUERIES, query_secs)
 
 
 def parse_origin(feature: str) -> AQLObject:
@@ -488,7 +492,7 @@ AQL_PROG = 'AQL program'
 CONSTS = 'consts'
 BEFORE_QUERIES = 'before-queries'
 QUERIES = 'queries'
-JOIN = 'join'
+JOIN = aent.JOIN
 POST_JOIN = 'post-join'
 DEF_PROG_EXEC_ORD = [CONSTS, BEFORE_QUERIES, QUERIES, JOIN, POST_JOIN]
 SECTIONS = {
