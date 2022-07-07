@@ -25,12 +25,7 @@ def test_signup_happy_path(tables):
     assert User.get(email)
     assert usr.fetch_user(email)
 
-def test_signup_initial_login():
-    # TODO: Test that the initial signup also logs the user in.
-    pass
-
-
-def test_singup_already_exists(session):
+def test_signup_already_exists(session):
     """
     Tests that we raise an error if the client tries to signup a user
     who already exists.
