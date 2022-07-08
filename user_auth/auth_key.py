@@ -8,9 +8,8 @@ from common import log
 from exceptions.exceptions import Unauthorized
 from user_auth.models import User
 from user_auth.settings import AUTH_KEY_TTL
-import user_auth.utils as utils
-
 import data.users as mdb_usr
+import user_auth.utils as utils
 
 
 def set_auth_key(email: str):

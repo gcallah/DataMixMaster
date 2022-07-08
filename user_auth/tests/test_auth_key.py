@@ -13,6 +13,7 @@ from user_auth.models import User
 from user_auth.settings import AUTH_KEY_TTL
 from user_auth.signup import signup
 from user_auth.tests.helpers import gen_email
+import data.users as mdb_usr
 
 
 @mock.patch('user_auth.utils.now')

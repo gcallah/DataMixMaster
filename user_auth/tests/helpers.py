@@ -4,6 +4,9 @@ Test helpers.
 import random
 import string
 
+from user_auth.signup import signup
+import data.users as mdb_usr
+
 TEST_PW = 'password'
 RAND_STR_LENGTH = 6
 
@@ -26,3 +29,9 @@ def gen_pay_prov_sid():
 
 def gen_rand_str():
     return ''.join([random.choice(string.ascii_letters) for i in range(RAND_STR_LENGTH)])
+
+
+def create_test_user():
+    email = gen_email()
+    signup(email=email, pw=TEST_PW, fname='first', lname='last')
+    return mdb_usr.fetch_user(email)

@@ -4,17 +4,10 @@ Tests login.py
 """
 import pytest
 
-import data.users as mdb_usr
 from user_auth.login import login
 from user_auth.models import User
-from user_auth.signup import signup
-from user_auth.tests.helpers import gen_email, TEST_PW
-
-
-def create_test_user():
-    email = gen_email()
-    signup(email=email, pw=TEST_PW, fname='first', lname='last')
-    return mdb_usr.fetch_user(email)
+from user_auth.tests.helpers import gen_email, TEST_PW, create_test_user
+import data.users as mdb_usr
 
 
 def test_login_success(tables):
@@ -37,9 +30,8 @@ def test_login_bad_pw(tables):
     """
     Test that we return None when we get a bad password.
     """
-    email = gen_email()
-    signup(email=email, pw=TEST_PW, fname='first', lname='last')
-    assert login(email, 'wrong password') is None
+    user = create_test_user()
+    assert login(user[mdb_usr.EMAIL], 'wrong password') is None
 
 
 def test_incr_num_logins(tables):
