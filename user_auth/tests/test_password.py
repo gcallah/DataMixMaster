@@ -8,25 +8,25 @@ from unittest import mock
 import pytest
 import werkzeug.exceptions as wz
 
+import data.users as mdb_usr
 import user_auth.models as mdls
 from user_auth.password import (
     correct_pw, create_pw_reset_token, hash_pw, reset_pw
 )
 from user_auth.signup import signup
-from user_auth.tests.helpers import gen_email
+from user_auth.tests.helpers import gen_email, create_test_user, TEST_PW
 from user_auth.settings import PW_RESET_TOK_TTL
 
 
-@pytest.mark.skip('Yet another nonsense test relying on functions outside '
-                  + 'those being tested.')
-def test_check_password():
+def test_check_password(tables):
     """
     Tests that we can correctly validate a user's password.
     """
-    pass
+    user = create_test_user()
+    assert correct_pw(user[mdb_usr.EMAIL], TEST_PW)
 
 
-def test_correct_password_no_user():
+def test_correct_password_no_user(tables):
     email = 'no_user_has_this_email@koukoudata.com'
     assert not correct_pw(email, 'some password')
 

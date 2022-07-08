@@ -12,41 +12,47 @@ from user_auth.auth_key import set_auth_key, valid_key
 from user_auth.models import User
 from user_auth.settings import AUTH_KEY_TTL
 from user_auth.signup import signup
-from user_auth.tests.helpers import gen_email
+from user_auth.tests.helpers import create_test_user
+import data.users as mdb_usr
 
 
-@mock.patch('user_auth.utils.now')
-def test_gen_auth_key(mock_now, tables):
+def test_set_auth_key(tables):
     """
     Test our auth key generation adds the key and issue time fields to the
     user.
     """
-    expected_issue_time = datetime.utcnow()
-    mock_now.return_value = expected_issue_time
-    email = gen_email()
-    signup(email, 'pw', fname='fn', lname='ln')
-    key = set_auth_key(email)
+    user = create_test_user()
+    email = user[mdb_usr.EMAIL]
+    original_key = user[mdb_usr.KEY]
+    set_auth_key(email)
+    # sqlite
     user = User.get(email)
-    assert isinstance(key, str)
-    assert user.key == key
-    assert user.issue_time == expected_issue_time
+    assert isinstance(user.key, str)
+    assert user.key != original_key
     assert isinstance(user.issue_time, datetime)
+    assert datetime.utcnow() - timedelta(minutes=1) <= user.issue_time
+    # new user db
+    data_user = mdb_usr.fetch_user(email)
+    assert isinstance(data_user[mdb_usr.KEY], str)
+    assert data_user[mdb_usr.KEY] != original_key
+    assert isinstance(data_user[mdb_usr.ISSUE_TIME], datetime)
+    assert datetime.utcnow() - timedelta(minutes=1) <= data_user[mdb_usr.ISSUE_TIME]
 
 
-@mock.patch('user_auth.utils.now')
-def test_valid_key(mock_now, tables):
+def test_valid_key(tables):
     """
     Test that we can see if a User with a given key is in the table.
     """
-    email = gen_email()
-    mock_now.return_value = datetime.utcnow()
-    signup(email, 'pw', fname='fn', lname='ln')
-    key = set_auth_key(email)
+    user = create_test_user()
+    email = user[mdb_usr.EMAIL]
+    set_auth_key(email)
     user = User.get(email)
-    mock_now.return_value = user.issue_time + AUTH_KEY_TTL - timedelta(
-        minutes=1
-    )
-    valid_key(key)
+    with mock.patch('user_auth.utils.now') as mock_now:
+        mock_now.return_value = user.issue_time + AUTH_KEY_TTL - timedelta(
+            minutes=1
+        )
+        valid_key(user.key)
+        valid_key(mdb_usr.fetch_user(email)[mdb_usr.KEY])
 
 
 def test_invalid_key(tables):
@@ -58,18 +64,21 @@ def test_invalid_key(tables):
         valid_key("invalid key")
 
 
-@mock.patch('user_auth.utils.now')
-def test_expired_key(mock_now, tables):
+def test_expired_key(tables):
     """
     Test that we raise an error if the user's key has expired.
     """
-    email = gen_email()
-    mock_now.return_value = datetime.utcnow()
-    signup(email, 'pw', fname='fn', lname='ln')
-    key = set_auth_key(email)
-    user = User.get(email)
-    mock_now.return_value = user.issue_time + AUTH_KEY_TTL + timedelta(
-        minutes=1
-    )
-    with pytest.raises(Unauthorized):
-        valid_key(key)
+    # why this is being mocked is unclear - can we do better?
+    user = create_test_user()
+    email = user[mdb_usr.EMAIL]
+    set_auth_key(email)
+    with mock.patch('user_auth.utils.now') as mock_now:
+        mock_now.return_value = user[mdb_usr.ISSUE_TIME] + AUTH_KEY_TTL + timedelta(
+            minutes=1
+        )
+        with pytest.raises(Unauthorized):
+            user = User.get(email)
+            valid_key(user.key)
+        with pytest.raises(Unauthorized):
+            data_user = mdb_usr.fetch_user(email)
+            valid_key(data_user[mdb_usr.KEY])
