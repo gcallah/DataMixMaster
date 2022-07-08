@@ -1,36 +1,11 @@
 # Copyright © 2020 API MixMaster LLC. All rights reserved.
 
-import os
-import subprocess
-
 import pytest
-import yaml
 
-from aql.parse import (
-    BEFORE_QUERIES, FREQ, QUERIES, ID, POST_JOIN, FILTER,
-    ORIGIN, SORT
-)
-import common.params as prms
-import common.utils as utl
-from api_server.proc_req import _get_query_str, STRIP_NAN, SPEC_FILE_NM
-
-PROC_REQ = f"{utl.get_home_dir()}/{utl.get_proc_req_dir()}/proc_req.py"
+from api_server.proc_req import _get_query_str, SPEC_FILE_NM
 
 
-def test_proc_req():
-    """
-    Run our process request process and make sure it exits with 0.
-    """
-    env = os.environ.copy()  # why are we copying this?
-    env[prms.API_IDS] = '1'
-    result = subprocess.run(PROC_REQ,
-                            stdout=subprocess.PIPE,
-                            env=env,
-                            text=True)
-    assert result
-
-
-def test_open_non_existant_spec_file():
+def test_open_non_existent_spec_file():
     """
     Test that we correctly handle a FileNotFoundError when opening a Spec file.
     """

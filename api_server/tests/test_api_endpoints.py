@@ -24,7 +24,7 @@ from common.params import API_IDS
 import api_server.api_endpoints as ep
 from api_server.client import TYPE, MENU
 
-GOOD_API = '200'  # we must do better than this!
+KOUKOU_API = 'KOUKOU_TEST_API'
 NON_EXISTENT_API = -1
 
 TEST_CLIENT = ep.app.test_client()
@@ -89,7 +89,7 @@ def test_missing_data_map():
 STYPE_MAP_EP = f'{ep.STYPES_W_NS}/{ep.MAP}'
 # we need a good test db with known values in it, but for
 # now, we can use these:
-YEARLY_DS = GOOD_API
+YEARLY_DS = KOUKOU_API
 MONTHLY_DS = '138'
 QUARTERLY_DS = 'GFDEGDQ188S'
 
@@ -157,7 +157,9 @@ def test_get_api_info(api):
     """
     Test that we can fetch the info about a data source.
     """
-    resp = TEST_CLIENT.get(f'{ep.APIS}/{GOOD_API}')
+    url = f'{ep.APIS}/{KOUKOU_API}'
+    print(f'in test_get_api_info {url=}')
+    resp = TEST_CLIENT.get(url)
     assert resp.status_code == OK
 
 

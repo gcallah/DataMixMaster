@@ -315,7 +315,8 @@ class DataSource():
         if COLS not in flds:
             flds[COLS] = {}
         self.flds[COLS] = SourceColSet(flds[COLS])
-        self.flds[APISUBSET] = DEF_API_SUBSET
+        if APISUBSET not in flds:
+            self.flds[APISUBSET] = DEF_API_SUBSET
 
     def _gen_id(self, prefix=''):
         start_str = string.ascii_uppercase + string.digits
