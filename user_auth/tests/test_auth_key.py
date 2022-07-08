@@ -12,7 +12,7 @@ from user_auth.auth_key import set_auth_key, valid_key
 from user_auth.models import User
 from user_auth.settings import AUTH_KEY_TTL
 from user_auth.signup import signup
-from user_auth.tests.helpers import gen_email
+from user_auth.tests.helpers import create_test_user
 import data.users as mdb_usr
 
 
@@ -24,8 +24,8 @@ def test_gen_auth_key(mock_now, tables):
     """
     expected_issue_time = datetime.utcnow()
     mock_now.return_value = expected_issue_time
-    email = gen_email()
-    signup(email, 'pw', fname='fn', lname='ln')
+    user = create_test_user()
+    email = user[mdb_usr.EMAIL]
     key = set_auth_key(email)
     user = User.get(email)
     assert isinstance(key, str)
@@ -39,9 +39,9 @@ def test_valid_key(mock_now, tables):
     """
     Test that we can see if a User with a given key is in the table.
     """
-    email = gen_email()
     mock_now.return_value = datetime.utcnow()
-    signup(email, 'pw', fname='fn', lname='ln')
+    user = create_test_user()
+    email = user[mdb_usr.EMAIL]
     key = set_auth_key(email)
     user = User.get(email)
     mock_now.return_value = user.issue_time + AUTH_KEY_TTL - timedelta(
@@ -64,9 +64,10 @@ def test_expired_key(mock_now, tables):
     """
     Test that we raise an error if the user's key has expired.
     """
-    email = gen_email()
+    # why this is being mocked is unclear - can we do better?
     mock_now.return_value = datetime.utcnow()
-    signup(email, 'pw', fname='fn', lname='ln')
+    user = create_test_user()
+    email = user[mdb_usr.EMAIL]
     key = set_auth_key(email)
     user = User.get(email)
     mock_now.return_value = user.issue_time + AUTH_KEY_TTL + timedelta(
