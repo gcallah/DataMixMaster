@@ -7,6 +7,7 @@ depend upon that, but has cut over where they don't.
 """
 import os
 from http import HTTPStatus
+import json
 
 from flask import (
     Flask, request, make_response, redirect,
@@ -91,6 +92,7 @@ RESET_PW = '/reset_pw'
 VALID_KEY = '/valid_key'
 APISEARCH = '/search'
 CATS = '/Categories'
+TEST_API = '/TestAPI/'
 COUNTRIES = '/Countries'
 STYPES = '/STypes'
 KEY_TYPES = '/KeyTypes'
@@ -184,6 +186,7 @@ VALID_ENDPOINTS = [SIGNUP_W_NS, LOGIN_W_NS, CREATE_RPT_W_NS, HELLO,
                    CATS_W_NS, f'{STYPES_W_NS}/{LIST}']
 
 SUCCESS = 0
+TEST_JSON = 'api_server/test.json'
 
 
 def get_req_headers():
@@ -199,6 +202,23 @@ class Refresh(Resource):
         repo.refresh_all()
         dsrc_repo.refresh_all()
         return {MESSAGE: 'Data repos refreshed!'}
+
+
+@api.route(TEST_API)
+class TestAPI(Resource):
+    """
+    An endpoint to use for testing API fetching code.
+    """
+    def get(self):
+        """
+        Responds with contents of TEST_JSON.
+        Used for KouKou internal testing.
+        """
+        json_file = open(TEST_JSON, 'r')
+        json_str = json_file.read()
+        json_file.close()
+        json_data = json.loads(json_str)
+        return json_data
 
 
 @api.route(HELLO)
