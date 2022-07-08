@@ -64,19 +64,21 @@ def test_invalid_key(tables):
         valid_key("invalid key")
 
 
-@mock.patch('user_auth.utils.now')
-def test_expired_key(mock_now, tables):
+def test_expired_key(tables):
     """
     Test that we raise an error if the user's key has expired.
     """
     # why this is being mocked is unclear - can we do better?
-    mock_now.return_value = datetime.utcnow()
     user = create_test_user()
     email = user[mdb_usr.EMAIL]
-    key = set_auth_key(email)
-    user = User.get(email)
-    mock_now.return_value = user.issue_time + AUTH_KEY_TTL + timedelta(
-        minutes=1
-    )
-    with pytest.raises(Unauthorized):
-        valid_key(key)
+    set_auth_key(email)
+    with mock.patch('user_auth.utils.now') as mock_now:
+        mock_now.return_value = user[mdb_usr.ISSUE_TIME] + AUTH_KEY_TTL + timedelta(
+            minutes=1
+        )
+        with pytest.raises(Unauthorized):
+            user = User.get(email)
+            valid_key(user.key)
+        with pytest.raises(Unauthorized):
+            data_user = mdb_usr.fetch_user(email)
+            valid_key(data_user[mdb_usr.KEY])
