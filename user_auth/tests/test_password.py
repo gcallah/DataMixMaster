@@ -75,7 +75,8 @@ def test_expired_pw_reset_tok(user):
     token = create_pw_reset_token(user.email)
     # TODO: The user_auth package should not raise HTTP exceptions.
     with pytest.raises(wz.Unauthorized), mock.patch('user_auth.utils.now') as mock_now:
-        mock_now.return_value = user.issue_time + PW_RESET_TOK_TTL + timedelta(
+        user = mdls.User.get(user.email)
+        mock_now.return_value = user.pw_reset_tok_issue_time + PW_RESET_TOK_TTL + timedelta(
             minutes=1
         )
         reset_pw(email=user.email, token=token, new_pw='new pw')

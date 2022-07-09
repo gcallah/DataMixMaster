@@ -70,6 +70,8 @@ def create_pw_reset_token(email: str) -> \
     user.pw_reset_tok = hash_pw(salt, token)
     user.save()
 
+    # TODO: password reset logic should be handled
+    # in the user auth package.
     usr.update_pw_reset(email, salt, token)  # push to mongo instance
     return token
 
