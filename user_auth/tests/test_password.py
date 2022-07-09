@@ -31,15 +31,17 @@ def test_correct_password_no_user(tables):
     assert not correct_pw(email, 'some password')
 
 
-def test_req_pw_reset_token(user):
+def test_req_pw_reset_token(tables):
     """
     Tests that we properly create a password reset token.
     """
-    token = create_pw_reset_token(user.email)
-    user = mdls.User.get(user.email)
-    hashed_tok = hash_pw(user.pw_reset_salt, token)
-    assert hashed_tok == user.pw_reset_tok
-    assert hashed_tok == mdb_usr.fetch_user(user.email)[mdb_usr.PW_RES_TOK]
+    # TODO: This test could be simplified. How about merely asserting that
+    # the relevant fields were set?
+    user = create_test_user()
+    token = create_pw_reset_token(user[mdb_usr.EMAIL])
+    user = mdb_usr.fetch_user(user[mdb_usr.EMAIL])
+    hashed_tok = hash_pw(user[mdb_usr.PW_RES_SALT], token)
+    assert hashed_tok == user[mdb_usr.PW_RES_TOK]
 
 
 def test_reset_pw():
