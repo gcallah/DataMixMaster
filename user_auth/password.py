@@ -28,9 +28,7 @@ def correct_pw(email: str, pw: str) -> True:
     """
     Checks that the user's entered password is correct.
     """
-    valid_sqlite = _sqlite_valid_pw(email, pw)
-    valid_mongo = _mongo_valid_pw(email, pw)
-    return valid_sqlite and valid_mongo
+    return _mongo_valid_pw(email, pw)
 
 
 def pw_matches(password_hash, password, salt):
@@ -46,13 +44,6 @@ def _mongo_valid_pw(email: str, pw: str):
         pw,
         user[mdb_usr.SALT],
     )
-
-
-def _sqlite_valid_pw(email: str, pw: str):
-    user = User.get(email)
-    if not user:
-        return False
-    return pw_matches(user.password, pw, user.salt)
 
 
 def create_pw_reset_token(email: str) -> \
@@ -92,8 +83,7 @@ def reset_pw(email: str, token: str, new_pw: str):
     user.salt = salt
     _nullify_pw_reset_token(user)
     if _valid_reset_tok(email, token, True):
-        # TODO: figure out how to pass email
-        #       into user_id field on mongo inst
+        # TODO: clear reset token fields here.
         usr.update_pw(email, salt, new_pw)
     else:
         log.log_info("Mongo has tried to reset invalid password token")
