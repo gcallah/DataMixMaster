@@ -8,12 +8,10 @@ from unittest import mock
 import pytest
 import werkzeug.exceptions as wz
 
-import data.users as mdb_usr
-import user_auth.models as mdls
+import data.users as usr
 from user_auth.password import (
     correct_pw, create_pw_reset_token, hash_pw, reset_pw
 )
-from user_auth.signup import signup
 from user_auth.tests.helpers import gen_email, create_test_user, TEST_PW
 from user_auth.settings import PW_RESET_TOK_TTL
 
@@ -23,7 +21,7 @@ def test_check_password(tables):
     Tests that we can correctly validate a user's password.
     """
     user = create_test_user()
-    assert correct_pw(user[mdb_usr.EMAIL], TEST_PW)
+    assert correct_pw(user[usr.EMAIL], TEST_PW)
 
 
 def test_correct_password_no_user(tables):
@@ -31,15 +29,17 @@ def test_correct_password_no_user(tables):
     assert not correct_pw(email, 'some password')
 
 
-def test_req_pw_reset_token(user):
+def test_req_pw_reset_token(tables):
     """
     Tests that we properly create a password reset token.
     """
-    token = create_pw_reset_token(user.email)
-    user = mdls.User.get(user.email)
-    hashed_tok = hash_pw(user.pw_reset_salt, token)
-    assert hashed_tok == user.pw_reset_tok
-    assert hashed_tok == mdb_usr.fetch_user(user.email)[mdb_usr.PW_RES_TOK]
+    # TODO: This test could be simplified. How about merely asserting that
+    # the relevant fields were set?
+    user = create_test_user()
+    token = create_pw_reset_token(user[usr.EMAIL])
+    user = usr.fetch_user(user[usr.EMAIL])
+    hashed_tok = hash_pw(user[usr.PW_RES_SALT], token)
+    assert hashed_tok == user[usr.PW_RES_TOK]
 
 
 def test_reset_pw():
@@ -48,7 +48,7 @@ def test_reset_pw():
     A test like this should never mention salts and so forth!
     """
     user = create_test_user()
-    email = user[mdb_usr.EMAIL]
+    email = user[usr.EMAIL]
     token = create_pw_reset_token(email)
     reset_pw(email, token, 'new pw')
     assert correct_pw(email, 'new pw')
@@ -67,16 +67,18 @@ def test_reset_wrong_token(user):
     assert not correct_pw(user.email, 'new pw')
 
 
-def test_expired_pw_reset_tok(user):
+def test_expired_pw_reset_tok(tables):
     """
     Test that we raise an error if the user's password reset token has expired.
     """
-    orig_pw = user.password
-    token = create_pw_reset_token(user.email)
+    user = create_test_user()
+    orig_pw = user[usr.PASSWD]
+    token = create_pw_reset_token(user[usr.EMAIL])
     # TODO: The user_auth package should not raise HTTP exceptions.
     with pytest.raises(wz.Unauthorized), mock.patch('user_auth.utils.now') as mock_now:
-        mock_now.return_value = user.issue_time + PW_RESET_TOK_TTL + timedelta(
+        user = usr.fetch_user(user[usr.EMAIL])
+        mock_now.return_value = user[usr.PW_RES_TOK_ISS_TIME] + PW_RESET_TOK_TTL + timedelta(
             minutes=1
         )
-        reset_pw(email=user.email, token=token, new_pw='new pw')
-    assert not correct_pw(user.email, 'new pw')
+        reset_pw(email=user[usr.EMAIL], token=token, new_pw='new pw')
+    assert not correct_pw(user[usr.EMAIL], 'new pw')
