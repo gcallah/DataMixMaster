@@ -21,7 +21,7 @@ from aql.aql_entities import (
     AQLProg, AQLObject, AQLDict, AQLList, AQLRowJoin, AQLRowJoins, AQLJoin,
     ResampleColTI, NameColTI, TypeColTI, FormatColTI, AQLTitle, AQLStart,
     AQLFilter, AQLPostJoin, RenameColTI, AQLColSpec, AQLColSpecs, AQLRowCond,
-    AQLRowSpec, IndexShift, AQLIndexSpec, AQLSourceID, AQLQuery, AQLField,
+    AQLRowSpec, IndexShift, IndexSpec, AQLSourceID, AQLQuery, AQLField,
     AQLQueries, AQLOrient, AQLSort
 )
 # it is OK if we have say one name to use `from`... it is terrible when we
@@ -319,7 +319,7 @@ def parse_index(index_spec: dict) -> AQLDict:
     """
     # print(f"In parse_index {index_spec}")
     dct = get_dict_mbrs("Index section", index_spec, INDEX_TIS)
-    return AQLIndexSpec(aent.INDEX, dct)
+    return IndexSpec(aent.INDEX, dct)
 
 
 def parse_source_id(dsrc_id: str) -> AQLSourceID:

@@ -175,3 +175,16 @@ def test_shift_index_init_bad_shift3():
     """
     with pytest.raises(ValueError):
         aent.IndexShift(TEST_NAME, '377')
+
+
+GOOD_INDEX_SHIFT = aent.IndexShift('IndexShift', '1M')
+
+
+def test_index_spec_init():
+    assert isinstance(aent.IndexSpec(TEST_NAME, {'shift': GOOD_INDEX_SHIFT}),
+                      aent.IndexSpec)
+
+
+def test_index_spec_bad_init():
+    with pytest.raises(TypeError):
+        aent.IndexSpec(TEST_NAME, {'shift': 'Something bad!'})

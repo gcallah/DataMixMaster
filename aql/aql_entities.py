@@ -284,7 +284,7 @@ SHIFT = 'shift'
 VALID_INDEX_COMPS = [IndexShift]
 
 
-class AQLIndexSpec(AQLDict):
+class IndexSpec(AQLDict):
     """
     Holds Index Spec. Details transformations to be done on a DataSet.
     exec() returns a DataSet.
@@ -292,7 +292,7 @@ class AQLIndexSpec(AQLDict):
     def __init__(self, name, components):
         for comp in components.values():
             if type(comp) not in VALID_INDEX_COMPS:
-                raise TypeError(f'Bad AQLIndexSpec {comp=}')
+                raise TypeError(f'Bad IndexSpec {comp=}')
         super().__init__(name, components)
 
     def exec(self, **kwargs) -> ds.DataSet:
