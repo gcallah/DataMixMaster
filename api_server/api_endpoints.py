@@ -429,7 +429,7 @@ class ReqPwReset(Resource):
 
 
 reset_pw_fields = api.model('ResetPassword', {
-    ua.USER_ID: fields.Integer,
+    ua.USER_ID: fields.String,
     ua.PW_RESET_TOK: fields.String,
     ua.NEW_PW: fields.String,
 })
