@@ -8,7 +8,7 @@ import pytest
 from datasource.col import Col
 import datasource.dtype as dtyp
 import datasource.data_frame as dfr
-import datasource.stype as styp
+import datasource.freq as frq
 import datasource.primary_key as pk
 import report.data_set as ds
 
@@ -37,14 +37,14 @@ def test_join_cols_with_repeat_names():
         col_nms=['a'],
         data=[[1], [2]],
         start_date='2020-01-01',
-        stype=styp.MONTHLY,
+        freq=frq.MONTHLY,
     )
     dset1.name = 'first dset'
     dset2 = ds.make_test_dset(
         col_nms=['a'],
         data=[[3], [2]],
         start_date='2020-01-01',
-        stype=styp.MONTHLY,
+        freq=frq.MONTHLY,
     )
     dset2.name = 'second dset'
     assert dset1.cols[0].name == dset2.cols[0].name

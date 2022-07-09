@@ -1,11 +1,11 @@
 """
 This is our interface to our user data.
 """
+from datetime import datetime
 import common.log as lg
 
 import data.db_connect as dbc
 from user_auth.password import hash_pw
-import user_auth.utils as utils
 from user_auth.settings import PW_RESET_TOK_TTL
 
 
@@ -19,8 +19,8 @@ FIRST_NM = 'first_name'
 LAST_NM = 'last_name'
 EMAIL = 'email'
 SALT = 'salt'
-PASSWD = 'passwd'
-ORG = 'organization'
+PASSWD = 'password'
+ORG = 'org'
 KEY = 'key'
 NUM_LOGINS = 'num_logins'
 ISSUE_TIME = 'issue_time'
@@ -29,6 +29,10 @@ PW_RES_TOK_ISS_TIME = 'pw_reset_tok_issue_time'
 PW_RES_SALT = 'pw_reset_salt'
 
 dbc.connectDB()
+
+
+def now():
+    return datetime.utcnow()
 
 
 def fetch_user(user_email: str):
@@ -103,39 +107,6 @@ def user_exists(user_email: str):
     return user is not None
 
 
-def are_creds_ok(user_email: str, passwd: str):  # noqa CFQ004
-    """
-    Is this password/email/names/org for this user valid?
-    Here is where we can put salt, pepper, and
-    whatever other fancy spices we want!
-    Right now it is just a straight compare.
-    """
-    if user_email is None:
-        return False
-    if passwd is None:
-        return False
-    user = fetch_user(user_email)
-    lg.log_debug(f"{user=}")
-    if user is None:
-        return False
-    if user.get(FIRST_NM, None) is None:
-        return False
-    if user.get(LAST_NM, None) is None:
-        return False
-    if user.get(SALT, None) is None:
-        return False
-    if user.get(ORG, None) is None:
-        return False
-    if not is_passwd_valid(user_email, passwd):
-        # checks that salt hashes password
-        return False
-    if len(dbc.select(db_nm, USER_COLLECT, {EMAIL: user_email})) > 1:
-        # Note: select is fetch_all
-        # checks that the user's email is unique
-        return False
-    return True
-
-
 def get_user_key(email: str):
     """
     Return a key this user can use to "stay logged in."
@@ -166,8 +137,7 @@ def update_key(email: str, new_key):
     dbc.update_fld(db_nm, USER_COLLECT, {EMAIL: email},
                    KEY, new_key)
     dbc.update_fld(db_nm, USER_COLLECT, {EMAIL: email},
-                   ISSUE_TIME, utils.now())
-    # TODO: check if utils.now() is proper default
+                   ISSUE_TIME, now())
 
 
 def is_passwd_valid(email: str, pw: str) -> True:
@@ -190,7 +160,7 @@ def update_pw_reset(email: str, salt, token):
     dbc.update_fld(db_nm, USER_COLLECT, {EMAIL: email},
                    PW_RES_TOK, hash_pw(salt, token))
     dbc.update_fld(db_nm, USER_COLLECT, {EMAIL: email},
-                   PW_RES_TOK_ISS_TIME, utils.now())
+                   PW_RES_TOK_ISS_TIME, now())
     # mirrors user_auth.password.create_pw_reset_token()
     return token, email
 
@@ -229,6 +199,6 @@ def valid_reset_tok(email, token):  # noqa CFQ004
         return False
     if hash_pw(user.get(PW_RES_SALT, ""), token) != user.get(PW_RES_TOK, ""):
         return False
-    if (utils.now() - user.get(PW_RES_TOK_ISS_TIME, "")) > PW_RESET_TOK_TTL:
+    if (now() - user.get(PW_RES_TOK_ISS_TIME, "")) > PW_RESET_TOK_TTL:
         return False
     return True

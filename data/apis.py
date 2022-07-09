@@ -7,7 +7,6 @@ import common.log as lg
 
 import data.db_connect as dbc
 import data.cats as cats
-import datasource.stype as styp
 
 TIME_SERIES = 'time series'
 
@@ -24,7 +23,7 @@ API_ID = 'API_ID'
 API_NM = 'name'
 CAT_CODE = cats.CAT_CODE
 DTYPE = 'dtype'
-STYPE = styp.STYPE
+STYPE = 'stype'
 ACTIVE = 'active'
 DESCR = 'descr'
 URL = 'url'
@@ -152,15 +151,13 @@ def create_api(api_flds):
     Creates a new API doc in the db.
 
     If an API already has the given code, return API_EXISTS.
-    There are some data errors: INVALID_STYPE and ?
+    Freq errors should be checked before calling this!
     Otherwise, return SUCCESS
     """
     lg.log_debug(f'{api_flds=}')
     if API_exists(api_flds[API_ID]):
         print(f'Attempt to add duplicate API: {api_flds[API_ID]}')
         return API_EXISTS
-    elif not styp.is_valid_stype(api_flds[STYPE]):
-        return INVALID_STYPE
     elif not cats.cat_exists(api_flds[CAT_CODE]):
         return INVALID_CAT_CODE
     else:

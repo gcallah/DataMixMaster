@@ -1,0 +1,16 @@
+  {
+    active: true,
+    API_ID: 'KOUKOU_TEST_API',
+    name: 'KouKou Test API',
+    APIsubset: { KouKou: 0, SFA: 0, Africa: 0, Test: 1 },
+    descr: 'Just a test API',
+    cat_code: 'LABOR',
+    dtype: 'time series',
+    stype: '1Y',
+    col_hdr_path: [ 'observations' ],
+    col_hdr_kind: 'key',
+    data_path: [ 'observations' ],
+    data_kind: 'value',
+    url: 'https://athenakoukou.pythonanywhere.com/TestAPI',
+    source: 'KouKou Data'
+  }

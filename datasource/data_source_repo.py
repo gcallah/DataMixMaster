@@ -137,9 +137,9 @@ def load_data_source(api_id, repo=data_srcs):
     return repo.load_one(api_id)
 
 
-def get_ds_stype(api_id: str, repo=data_srcs) -> dict:
+def get_ds_freq(api_id: str, repo=data_srcs) -> dict:
     if api_id in repo:
-        return repo.get_doc(api_id).get_stype()
+        return repo.get_doc(api_id).get_freq()
     else:
         return None
 

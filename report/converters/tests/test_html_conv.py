@@ -4,7 +4,7 @@ Test suite for html_conv.py
 
 import common.html_out as hout
 import datasource.data_frame as dfr
-import datasource.stype as styp
+import datasource.freq as frq
 import report.data_set as ds
 import report.converters.html_conv as hconv
 
@@ -36,6 +36,6 @@ def test_nan_caps():
     Test that NaN values are presented in the table as "NaN".
     """
     nan_dset = ds.make_test_dset(col_nms=['a'], data=[None, None], start_date='2020-01-01',
-                                 stype=styp.MONTHLY,
+                                 freq=frq.MONTHLY,
     )
     assert "NaN" in hconv.build_table(nan_dset)

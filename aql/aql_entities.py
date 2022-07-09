@@ -4,8 +4,6 @@
 """
 File contains classes AQL program.
 """
-import sys
-
 from typing import List
 
 import common.log as lg
@@ -19,22 +17,31 @@ from exceptions.exceptions import BadQueryError
 
 DS = 'DataSet'
 DSS = 'DataSets'
+DataSet = ds.DataSet
 DEF_ORIGIN = 'start_day'
 TAB_STOP = 4
 DEF_COL_SPECS_NM = "def_column_specs"
 DEF_COL_TYPE_TI_NM = "def_column_type_TI"
 DEF_TYPE = col.FLOAT64
 
+JOIN = 'join'
+ROW_JOINS = 'row-joins'
+JOIN_ORDER = [ROW_JOINS]
+
 
 class AQLObject:
     """
-    A simple AQLObject with no parts.
+    A simple AQLObject with only a name.
     """
     def __init__(self, name):
+        if name is None:
+            name = self.__class__.__name__
+        if not isinstance(name, str):
+            raise TypeError(f'Bad type for AQLObject init: {type(name)=}')
         self.name = name
 
     def __str__(self):
-        return str(self.name)
+        return self.name
 
     def __eq__(self, other):
         return self.name == other.name
@@ -52,51 +59,57 @@ class AQLObject:
 
 class AQLDict(AQLObject):
     """
-    An dict AQLObject. Each value executes independently of the rest.
+    A dict AQLObject.
+    Each value executes independently of the rest.
     """
-    def __init__(self, name, dct):
+    def __init__(self, name, components):
         super().__init__(name)
-        self.dct = dct
+        if not isinstance(components, dict):
+            raise TypeError(f'Bad type in AQLDict init: {type(components)=}')
+        self.components = components
 
     def __eq__(self, other):
         ret = super().__eq__(other)
-        ret = ret and set(self.dct) == set(other.dct)
-        for k in self.dct:
-            ret = ret and self.dct[k] == other.dct[k]
+        ret = ret and set(self.components) == set(other.components)
+        for k in self.components:
+            ret = ret and self.components[k] == other.components[k]
         return ret
 
     def exec(self, **kwargs) -> dict:
         lg.log_debug(f"Execing {self.name}")
         ret = dict()
-        for key in self.dct:
-            ret[key] = self.dct[key].exec(**kwargs)
+        for key in self.components:
+            ret[key] = self.components[key].exec(**kwargs)
         return ret
 
     def pretty_print(self, indent=0):
         self._indent_print(indent)
         indent += TAB_STOP
-        for comp in self.dct.values():
+        for comp in self.components.values():
             comp.pretty_print(indent)
 
 
-class OrderedAQLDict(AQLDict):
+class PipelineAQLDict(AQLDict):
     """
     A dict AQLObject. Each value in the dict executes in a specific order. The
     return of each execution is used in the input for the next executable in
     the dict.
     """
-    def __init__(self, name, dct, order):
-        super().__init__(name, dct)
-        assert isinstance(dct, dict)
-        assert isinstance(order, list)
-        self.dct = dct
-        self.order = [k for k in order if k in dct]
+    def __init__(self, name, components, order):
+        super().__init__(name, components)
+        if not isinstance(order, list):
+            raise TypeError('Bad type for PipelineAQLDict order: '
+                            + f'{type(order)=}')
+        if len(components) > len(order):
+            raise ValueError(f'In PipelineAQLDict, {len(components)=} must be '
+                             + f'<= {len(order)=}.')
+        self.order = [k for k in order if k in components]
 
     def exec(self, **kwargs):
         lg.log_debug(f"Exec'ing {self.name} in this order: {self.order}")
         ret = kwargs.copy()
         for key in self.order:
-            ret[key] = self.dct[key].exec(**ret)
+            ret[key] = self.components[key].exec(**ret)
         return ret
 
 
@@ -121,14 +134,12 @@ class AQLList(AQLObject):
     """
     A List of AQL Objects.
     """
-    def __init__(self, name: str, lst: List[AQLObject]):
+    def __init__(self, name: str, components: List[AQLObject]):
         super().__init__(name)
-        self.lst = lst
-
-    def __eq__(self, other):
-        ret = super().__eq__(other)
-        ret = ret and set(self.lst) == set(other.lst)
-        return ret
+        for comp in components:
+            if not isinstance(comp, AQLObject):
+                raise TypeError(f'Bad type in AQLList: {type(comp)=}')
+        self.components = components
 
     def exec(self, **kwargs) -> list:
         """
@@ -137,35 +148,36 @@ class AQLList(AQLObject):
         """
         lg.log_debug(f"Execing {self.name}")
         ret = []
-        for elm in self.lst:
-            ret.append(elm.exec(**kwargs))
+        for comp in self.components:
+            ret.append(comp.exec(**kwargs))
         return ret
 
     def pretty_print(self, indent=0):
         self._indent_print(indent)
         indent += TAB_STOP
-        for elm in self.lst:
-            elm.pretty_print(indent)
+        for comp in self.components:
+            comp.pretty_print(indent)
 
 
-class AQLProg(OrderedAQLDict):
+class AQLProg(PipelineAQLDict):
     """
     Root of program tree.
     """
-    def __init__(self, name, dct, order):
-        from aql.parse import JOIN
-        if JOIN not in dct:
-            from aql.parse import DEF_JOIN_ORD
-            dct[JOIN] = AQLJoin(JOIN,
-                                dct=dict(),
-                                order=DEF_JOIN_ORD)
-        super().__init__(name, dct, order)
+    def __init__(self, name, components, order):
+        """
+        We insert a default JOIN if the user does not supply one.
+        """
+        if JOIN not in components:
+            components[JOIN] = AQLJoin(JOIN, dict(), JOIN_ORDER)
+        super().__init__(name, components, order)
 
     def exec(self) -> ds.DataSet:
-        kwargs = dict()
+        result = dict()
         for k in self.order:
-            kwargs.update(self.dct[k].exec(**kwargs))
-        return kwargs.get(DS)
+            ret = self.components[k].exec(**result)
+            print(f'In AQLProg {ret=}')
+            result.update(ret)
+        return result.get(DS)
 
 
 class AQLQueries(AQLList):
@@ -180,26 +192,26 @@ class AQLQueries(AQLList):
         """
         lg.log_debug(f"Execing {self.name}")
         kwargs[DSS] = []
-        for elm in self.lst:
+        for elm in self.components:
             kwargs[DSS].append(elm.exec(**kwargs))
         return kwargs
 
 
-class AQLQuery(OrderedAQLDict):
+class AQLQuery(PipelineAQLDict):
     """
     Holds query to fetch and transform a DataSet from a single source.
     """
-    def __init__(self, name, dct, order):
-        super().__init__(name, dct, order)
+    def __init__(self, name, components, order):
+        super().__init__(name, components, order)
         from aql.parse import COLS
-        if COLS not in self.dct:
-            self.dct[COLS] = DefaultColSpecs(DEF_COL_SPECS_NM)
+        if COLS not in self.components:
+            self.components[COLS] = DefaultColSpecs(DEF_COL_SPECS_NM)
             self.order.append(COLS)
 
     def exec(self, **kwargs) -> ds.DataSet:
         ret = kwargs.copy()
         for k in self.order:
-            ret[DS] = self.dct[k].exec(**ret)
+            ret[DS] = self.components[k].exec(**ret)
         return ret[DS]
 
 
@@ -232,8 +244,8 @@ class AQLIndexSpec(AQLDict):
     """
     def exec(self, **kwargs) -> ds.DataSet:
         ret = kwargs.copy()
-        for k in self.dct:
-            ret[DS] = self.dct[k].exec(**ret)
+        for k in self.components:
+            ret[DS] = self.components[k].exec(**ret)
         return ret[DS]
 
 
@@ -257,7 +269,7 @@ class AQLRowSpec(AQLList):
     """
     def exec(self, **kwargs):
         kwargs = kwargs.copy()
-        for row_cond in self.lst:
+        for row_cond in self.components:
             kwargs[DS] = row_cond.exec(**kwargs)
         return kwargs[DS]
 
@@ -372,15 +384,15 @@ class AQLColSpecs(AQLList):
         return ds.join_cols(cols)
 
 
-class AQLColSpec(OrderedAQLDict):
+class AQLColSpec(PipelineAQLDict):
     """
     Column Transformation Instructions for just one DataSet column.
     """
-    def __init__(self, name, dct, order):
+    def __init__(self, name, components, order):
         from aql.parse import NAME
-        if NAME not in dct:
+        if NAME not in components:
             raise BadQueryError(f"Col Spec missing required field: {NAME}.")
-        super().__init__(name, dct, order)
+        super().__init__(name, components, order)
 
     def exec(self, **kwargs):
         """
@@ -390,7 +402,7 @@ class AQLColSpec(OrderedAQLDict):
         ret = kwargs.copy()
         ret[DS] = ret[DS].copy()
         for k in self.order:
-            ret[DS] = self.dct[k].exec(**ret)
+            ret[DS] = self.components[k].exec(**ret)
         return ret[DS]
 
 
@@ -463,15 +475,18 @@ class RenameColTI(AQLField):
         return newds.rename_col(dset, dset.get_col_name(0), self.value)
 
 
-class AQLJoin(OrderedAQLDict):
+class AQLJoin(PipelineAQLDict):
     """
     Holds join instructions.
     """
     def exec(self, **kwargs):
-        # print("Exec'ing join")
+        print("Exec'ing AQLJoin")
         for k in self.order:
-            kwargs[DSS] = self.dct[k].exec(**kwargs)
-        kwargs[DS] = ds.join_cols(kwargs[DSS])
+            kwargs[DSS] = self.components[k].exec(**kwargs)
+        if DSS in kwargs:
+            kwargs[DS] = ds.join_cols(kwargs[DSS])
+        else:
+            kwargs[DS] = ds.EMPTY_DATA_SET
         return kwargs
 
 
@@ -481,7 +496,7 @@ class AQLRowJoins(AQLList):
     """
     def exec(self, **kwargs) -> ds.DataSet:
         # print("Exec'ing row joins")
-        for ent in self.lst:
+        for ent in self.components:
             kwargs[DSS] = ent.exec(**kwargs)
         return kwargs[DSS]
 
@@ -506,8 +521,8 @@ class AQLPostJoin(AQLDict):
         Modifies a DataSet after it's been joined.
         """
         # print(f"Perform post join operations.")
-        for k in self.dct:
-            kwargs[DS] = self.dct[k].exec(**kwargs)
+        for k in self.components:
+            kwargs[DS] = self.components[k].exec(**kwargs)
         return kwargs
 
 
@@ -575,16 +590,12 @@ class AQLFilter(AQLField):
 
 
 def main():
-    if len(sys.argv) < 2:
-        lg.log_info(f"Usage: {sys.argv[0]} [yaml_file]")
-        return
-    yaml_file = open(sys.argv[1], "r")
-    yaml_text = yaml_file.read()
-    from aql.parse import parse_aql
-    prog = parse_aql(yaml_text)
-    prog.pretty_print()
-    dset = prog.exec()
-    lg.log_info(dset)
+    """
+    Executing this module can't involve importing a yaml file
+    and the parse module!
+    If we want to exectute it, it must be standalone.
+    """
+    print('No main at present.')
 
 
 if __name__ == "__main__":

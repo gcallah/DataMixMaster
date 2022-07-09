@@ -3,7 +3,7 @@ import numpy as np
 import pandas as pd
 
 import datasource.dtype as dtyp
-import datasource.stype as styp
+import datasource.freq as frq
 import datasource.time_fmts as tfmt
 
 COL_NM_IDX = 0
@@ -15,28 +15,28 @@ DATE_TIME_PD_TYPE = 'datetime64[ns]'
 def discover(metadata: dict, df: pd.DataFrame) -> pd.DataFrame:
     """
     Attempts to find and create a DataFrame's index using heuristics for the
-    DataSet's dtype and stype.
+    DataSet's dtype and freq.
     """
-    return set_pk(metadata.get(dtyp.DTYPE), metadata.get(styp.STYPE), df)
+    return set_pk(metadata.get(dtyp.DTYPE), metadata.get(frq.STYPE), df)
 
 
-def set_pk(dtype, stype, df: pd.DataFrame) -> pd.DataFrame:
+def set_pk(dtype, freq, df: pd.DataFrame) -> pd.DataFrame:
     """
     Find and format the DataFrame's primary key.
     """
-    return df.set_index(find_pk(dtype, stype, df))
+    return df.set_index(find_pk(dtype, freq, df))
 
 
-def find_pk(dtype, stype, df: pd.DataFrame) -> str:
+def find_pk(dtype, freq, df: pd.DataFrame) -> str:
     """
     Among columns with unique values, look for the best fit for the
-    DataSet's dtype and stype.
+    DataSet's dtype and freq.
     """
     # look at columns with only unique elements
     cols = [(nm, col) for nm, col in df.items() if is_unique(col)]
     # for each column measure distance from ideal primary key
     dists = map(lambda col: (col[COL_NM_IDX],
-                             distance(dtype, stype, col[SERIES_IDX])), cols)
+                             distance(dtype, freq, col[SERIES_IDX])), cols)
     # remove null measurements
     dists = filter(lambda dist: dist[DIST_IDX] is not None, dists)
     # find the one with minimum distance
@@ -49,12 +49,12 @@ def find_pk(dtype, stype, df: pd.DataFrame) -> str:
     return min_col_dist[COL_NM_IDX]
 
 
-def parse_period_code(stype) -> typing.Tuple[int, str]:
+def parse_period_code(freq) -> typing.Tuple[int, str]:
     """
     Need to document what this quarter code means.
     """
-    n = int(stype[tfmt.FREQ_LOC])
-    p = stype[tfmt.UNIT_LOC].upper()
+    n = int(freq[tfmt.FREQ_LOC])
+    p = freq[tfmt.UNIT_LOC].upper()
     if p == tfmt.QUARTER:
         n *= tfmt.MONTHS_PER_QTR
         p = tfmt.END_MONTH
@@ -72,13 +72,13 @@ def is_unique(series: pd.Series):
         return True
 
 
-def distance(dtype, stype, series: pd.Series) -> float or None:
+def distance(dtype, freq, series: pd.Series) -> float or None:
     """
     Determine how "far away" some column is from matching what we want for
     a key.
     """
     if dtype == dtyp.TIME_SERIES:
-        return time_series_dist(stype, series)
+        return time_series_dist(freq, series)
     elif dtype == dtyp.GEOGRAPHIC:
         return postal_code_dist(series)
     elif dtype == dtyp.AGE:
@@ -87,7 +87,7 @@ def distance(dtype, stype, series: pd.Series) -> float or None:
         return None
 
 
-def time_series_dist(stype: str, series: pd.Series) -> float or None:
+def time_series_dist(freq: str, series: pd.Series) -> float or None:
     """
     MUST REWRITE THIS COMMENT.
     Compute closeness to DataSet's period.
@@ -109,7 +109,7 @@ def time_series_dist(stype: str, series: pd.Series) -> float or None:
         return None
     # from each element of the series subtract the next element
     delta = time_series.subtract(time_series.shift(-1))
-    n, p = parse_period_code(stype)
+    n, p = parse_period_code(freq)
     period = np.timedelta64(n, p)
     dists = abs(delta / period) - 1
     return abs(dists.mean())
@@ -130,7 +130,7 @@ def postal_code_dist(series: pd.Series):
     return None
 
 
-def age_dist(stype: int, series: pd.Series) -> float or None:
+def age_dist(freq: str, series: pd.Series) -> float or None:
     """
     This calculates how far the data series is from the ideal age series
     which has each unit 1 apart.
@@ -142,5 +142,5 @@ def age_dist(stype: int, series: pd.Series) -> float or None:
         return None
     # from each element of the series subtract the next element
     delta = int_series.subtract(int_series.shift(-1))
-    dists = delta - int(stype[tfmt.FREQ_LOC])
+    dists = delta - int(freq[tfmt.FREQ_LOC])
     return dists.mean()

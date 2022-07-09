@@ -33,8 +33,8 @@ def get_key_type_map():
     return KEY_TYPE_MAP
 
 
-#  a dict mapping (dtype, stype) to the standard API primary key name
-#   for that dtype and stype
+#  a dict mapping (dtype, freq) to the standard API primary key name
+#   for that dtype and freq
 _TYPE_TO_PRIMARY_KEY = {
     (dtyp.TIME_SERIES, tfmt.DAY): dtyp.DATE,
     (dtyp.TIME_SERIES, tfmt.WEEK): dtyp.DATE,
@@ -48,16 +48,16 @@ _TYPE_TO_PRIMARY_KEY = {
 }
 
 
-def get_common_pk_nm(dtype=dtyp.TIME_SERIES, stype=tfmt.BEG_MONTH) -> str:
+def get_common_pk_nm(dtype=dtyp.TIME_SERIES, freq=tfmt.BEG_MONTH) -> str:
     """
     This func name is too long, and the meaning of "common" unclear.
     But I don't want to change lots of code all at once, so this exists as
     a pass-through that should go away.
     """
-    return get_pk_nm(dtype=dtype, stype=stype)
+    return get_pk_nm(dtype=dtype, freq=freq)
 
 
-def get_pk_nm(dtype=dtyp.TIME_SERIES, stype=tfmt.BEG_MONTH) -> str:
+def get_pk_nm(dtype=dtyp.TIME_SERIES, freq=tfmt.BEG_MONTH) -> str:
     """
     Returns the primary key name for a data set of the given type.
 
@@ -65,8 +65,8 @@ def get_pk_nm(dtype=dtyp.TIME_SERIES, stype=tfmt.BEG_MONTH) -> str:
     ----------
     dtype : str
         the datatype
-    stype : str
-        the subtype
+    freq : str
+        the frequency
 
     Returns
     -------

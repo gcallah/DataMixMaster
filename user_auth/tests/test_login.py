@@ -4,25 +4,18 @@ Tests login.py
 """
 import pytest
 
-import werkzeug.exceptions as wz
-
-import user_auth.tests.helpers as thlp
-from exceptions.exceptions import Unauthorized
 from user_auth.login import login
 from user_auth.models import User
-from user_auth.signup import signup
-from user_auth.tests.helpers import gen_email
+from user_auth.tests.helpers import gen_email, TEST_PW, create_test_user
+import data.users as mdb_usr
 
 
 def test_login_success(tables):
     """
-    Test that a successful login returns the user's auth key.
+    Tests a successful login.
     """
-    email = gen_email()
-    signup(email=email, pw=thlp.TEST_PW, fname='first', lname='last')
-    key = login(email, thlp.TEST_PW)
-    user = User.get(email)
-    assert user.key == key
+    user = create_test_user()
+    assert login(user[mdb_usr.EMAIL], TEST_PW) is not None
 
 
 def test_login_no_user(tables):
@@ -30,25 +23,24 @@ def test_login_no_user(tables):
     Test that we raise an error when client tries to login a non-existent user.
     """
     email = gen_email()
-    with pytest.raises(Unauthorized):
-        login(email, 'some password')
+    assert login(email, 'some password') is None
 
 
 def test_login_bad_pw(tables):
     """
-    Test that we raise an error when we login a user with a invalid password.
+    Test that we return None when we get a bad password.
     """
-    email = gen_email()
-    signup(email=email, pw=thlp.TEST_PW, fname='first', lname='last')
-    with pytest.raises(wz.Unauthorized):
-        login(email, 'wrong password')
+    user = create_test_user()
+    assert login(user[mdb_usr.EMAIL], 'wrong password') is None
 
 
-def test_incr_num_logins(user, tables):
+def test_incr_num_logins(tables):
     """
-    Test that when a user logs-in, we increase his login count.
+    Test that when a user logs-in, we increase the user's login count.
     """
-    orig_count = user.num_logins
-    login(user.email, thlp.TEST_PW)
-    # get the user again so the model is up-to-date
-    assert User.get(user.email).num_logins == orig_count + 1
+    user = create_test_user()
+    email = user[mdb_usr.EMAIL]
+    orig_login_count = mdb_usr.fetch_user(email)[mdb_usr.NUM_LOGINS]
+    login(email, TEST_PW)
+    assert User.get(email).num_logins == orig_login_count + 1
+    assert mdb_usr.fetch_user(email)[mdb_usr.NUM_LOGINS] == orig_login_count + 1

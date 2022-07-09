@@ -15,6 +15,8 @@ import report.rpt_params as rparam
 
 from common.log import log_info
 
+import aql.aql_entities as aent
+# DON'T do this:
 from aql.aql_entities import (
     AQLProg, AQLObject, AQLDict, AQLList, AQLRowJoin, AQLRowJoins, AQLJoin,
     ResampleColTI, NameColTI, TypeColTI, FormatColTI, AQLTitle, AQLStart,
@@ -22,6 +24,8 @@ from aql.aql_entities import (
     AQLRowSpec, AQLIndexShift, AQLIndexSpec, AQLSourceID, AQLQuery, AQLField,
     AQLQueries, AQLOrient, AQLSort
 )
+# it is OK if we have say one name to use `from`... it is terrible when we
+# are using 30!
 from exceptions.exceptions import BadQueryError
 
 
@@ -93,10 +97,7 @@ def parse_post_join(section: dict) -> AQLDict:
     dct = dict()
     for nm, instr in section.items():
         dct[nm] = parse_post_join_instr(nm, instr)
-    return AQLPostJoin(
-        POST_JOIN,
-        dct=dct
-    )
+    return AQLPostJoin(POST_JOIN, dct)
 
 
 def parse_row_join(lst):
@@ -118,8 +119,8 @@ def parse_row_joins(spec: list) -> AQLList:
     return AQLRowJoins(ROW_JOINS, lst)
 
 
-ROW_JOINS = 'row-joins'
-DEF_JOIN_ORD = [ROW_JOINS]
+ROW_JOINS = aent.ROW_JOINS
+JOIN_ORDER = aent.JOIN_ORDER
 JOIN_SPECS = {
     ROW_JOINS: parse_row_joins
 }
@@ -148,11 +149,7 @@ def parse_join(section: dict):
     dct = dict()
     for nm, spec in section.items():
         dct[nm] = parse_join_spec(nm, spec)
-    return AQLJoin(
-        JOIN,
-        dct=dct,
-        order=DEF_JOIN_ORD
-    )
+    return AQLJoin(JOIN, dct, JOIN_ORDER)
 
 
 def parse_rename(ti: str) -> RenameColTI:
@@ -371,7 +368,7 @@ def parse_query_sec(query_specs: dict) -> AQLQuery:
     dct = dict()
     for spec_nm, spec in query_specs.items():
         dct[spec_nm] = parse_query_spec(spec_nm, spec)
-    return AQLQuery(QUERY, dct, order=DEF_QUERY_SPEC_ORD)
+    return AQLQuery(QUERY, dct, DEF_QUERY_SPEC_ORD)
 
 
 def parse_queries(section: list) -> AQLList:
@@ -384,10 +381,7 @@ def parse_queries(section: list) -> AQLList:
     query_secs = []
     for spec in section:
         query_secs.append(parse_query_sec(spec))
-    return AQLQueries(
-        name=QUERIES,
-        lst=query_secs
-    )
+    return AQLQueries(QUERIES, query_secs)
 
 
 def parse_origin(feature: str) -> AQLObject:
@@ -498,9 +492,9 @@ AQL_PROG = 'AQL program'
 CONSTS = 'consts'
 BEFORE_QUERIES = 'before-queries'
 QUERIES = 'queries'
-JOIN = 'join'
+JOIN = aent.JOIN
 POST_JOIN = 'post-join'
-DEF_PROG_EXEC_ORD = [BEFORE_QUERIES, QUERIES, JOIN, POST_JOIN]
+DEF_PROG_EXEC_ORD = [CONSTS, BEFORE_QUERIES, QUERIES, JOIN, POST_JOIN]
 SECTIONS = {
     CONSTS: parse_consts,
     BEFORE_QUERIES: parse_before_queries,
@@ -517,11 +511,7 @@ def parse_aql(yaml_text: str, **kwargs) -> AQLProg:
     """
     yaml_prog = load_yaml(yaml_text, **kwargs)
     dct = get_dict_mbrs("Section parsing", yaml_prog, SECTIONS)
-    return AQLProg(
-        name=AQL_PROG,
-        dct=dct,
-        order=DEF_PROG_EXEC_ORD
-    )
+    return AQLProg(AQL_PROG, dct, DEF_PROG_EXEC_ORD)
 
 
 POST_JOIN_INSTR = {

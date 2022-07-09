@@ -19,7 +19,7 @@ import datasource.data_repo as repo
 import datasource.country_repo as crepo
 import datasource.domain as dom
 import datasource.dtype as dtyp
-import datasource.stype as styp
+import datasource.freq as frq
 import datasource.url_loader as uldr
 
 RAND_ID_LEN = 12
@@ -30,7 +30,7 @@ TIME_SERIES = dtyp.TIME_SERIES
 NO_PERMISSION = -5
 
 A_KNOWN_CAT_CODE = cats.A_KNOWN_CAT_CODE
-DAILY = styp.DAILY
+DAILY = frq.DAILY
 DOM_DEFAULT = dom.DEFAULT
 
 # fields (since we are using a dictionary for most of them):
@@ -39,7 +39,7 @@ API_ID = 'API_ID'
 NAME = 'name'
 CAT_CODE = 'cat_code'
 DTYPE = dtyp.DTYPE
-STYPE = styp.STYPE
+STYPE = frq.STYPE
 CITE = 'cite'
 DESCR = 'descr'
 DOMAIN = 'domain'
@@ -238,7 +238,7 @@ class DataSource():
         - name -- obvious
         - descr -- extended description beyond the name.
         - dtype -- is this a time series, or geo, or what?
-        - stype -- what is the period of the series?
+        - freq -- what is the period of the series?
         - cat_code -- what category of data is this?
         - col_hdr_path -- where do we find the column headers?
         - col_hdr_kind -- what sort of data structure are they in?
@@ -279,8 +279,8 @@ class DataSource():
                                  + f'{flds[DTYPE]=}'))
         else:
             self.flds[DTYPE] = TIME_SERIES
-        # the SType constructor checks stype:
-        self.flds[STYPE] = styp.SType(flds[STYPE])
+        # the Freq constructor checks freq:
+        self.flds[STYPE] = frq.Freq(flds[STYPE])
         if FORMAT in flds:
             if not dfmts.is_valid_fmt(flds[FORMAT]):
                 raise ValueError(f'Bad value for format: {flds[FORMAT]=}')
@@ -315,7 +315,8 @@ class DataSource():
         if COLS not in flds:
             flds[COLS] = {}
         self.flds[COLS] = SourceColSet(flds[COLS])
-        self.flds[APISUBSET] = DEF_API_SUBSET
+        if APISUBSET not in flds:
+            self.flds[APISUBSET] = DEF_API_SUBSET
 
     def _gen_id(self, prefix=''):
         start_str = string.ascii_uppercase + string.digits
@@ -380,7 +381,7 @@ class DataSource():
     def get_id(self):
         return self.flds[API_ID]
 
-    def get_stype(self):
+    def get_freq(self):
         return str(self.flds[STYPE])
 
     def get_data(self):
@@ -428,7 +429,7 @@ DSRC_COMMON_FLDS = [
     {
         ff.FLD_NM: STYPE,
         ff.QSTN: 'What is its time period?',
-        ff.CHOICES: styp.get_stype_map()
+        ff.CHOICES: frq.get_freq_map()
     },
     {
         ff.FLD_NM: DOMAIN,

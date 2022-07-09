@@ -1,9 +1,13 @@
 # Copyright 2020 API MixMaster LLC. All rights reserved.
 """
 This module contains all of our endpoints, and their documentation.
+We are cutting over from using `stype` to using `freq` to name our
+frequency variables. This module still uses `stype` where the clients
+depend upon that, but has cut over where they don't.
 """
 import os
 from http import HTTPStatus
+import json
 
 from flask import (
     Flask, request, make_response, redirect,
@@ -25,7 +29,7 @@ from exceptions.exceptions import ExceptionWithCodeAndMsg, APINotFoundError
 from common.log import log_info
 
 import datasource.domain as dom
-import datasource.stype as styp
+import datasource.freq as frq
 import datasource.primary_key as pk
 import datasource.ds_adder as adder
 import datasource.data_repo as repo
@@ -74,6 +78,7 @@ REQ_API_FLDS = [ds.NAME, ds.DESCR, ds.DTYPE, ds.STYPE, ds.OUR_HDRS,
 
 # Endpoint constants
 EMAIL = ua.EMAIL
+PASSWORD = ua.PASSWORD
 LIST = 'list'
 MAP = 'map'
 REFRESH = 'refresh'
@@ -87,6 +92,7 @@ RESET_PW = '/reset_pw'
 VALID_KEY = '/valid_key'
 APISEARCH = '/search'
 CATS = '/Categories'
+TEST_API = '/TestAPI/'
 COUNTRIES = '/Countries'
 STYPES = '/STypes'
 KEY_TYPES = '/KeyTypes'
@@ -180,6 +186,7 @@ VALID_ENDPOINTS = [SIGNUP_W_NS, LOGIN_W_NS, CREATE_RPT_W_NS, HELLO,
                    CATS_W_NS, f'{STYPES_W_NS}/{LIST}']
 
 SUCCESS = 0
+TEST_JSON = 'api_server/test.json'
 
 
 def get_req_headers():
@@ -195,6 +202,23 @@ class Refresh(Resource):
         repo.refresh_all()
         dsrc_repo.refresh_all()
         return {MESSAGE: 'Data repos refreshed!'}
+
+
+@api.route(TEST_API)
+class TestAPI(Resource):
+    """
+    An endpoint to use for testing API fetching code.
+    """
+    def get(self):
+        """
+        Responds with contents of TEST_JSON.
+        Used for KouKou internal testing.
+        """
+        json_file = open(TEST_JSON, 'r')
+        json_str = json_file.read()
+        json_file.close()
+        json_data = json.loads(json_str)
+        return json_data
 
 
 @api.route(HELLO)
@@ -327,16 +351,19 @@ class CheckoutSession(Resource):
 
 signup_fields = api.model('SignUp', {
     EMAIL: fields.String,
-    ua.PASSWORD: fields.String,
+    PASSWORD: fields.String,
     ua.FIRST_NAME: fields.String,
     ua.LAST_NAME: fields.String,
     ua.ORG: fields.String
 })
 
 
+SAMPLE_PASSWORD = 'valid_password'
+
+
 SAMPLE_SIGNUP_FLDS = {
     EMAIL: 'valid_email@validurl.com',
-    ua.PASSWORD: 'valid_password',
+    PASSWORD: SAMPLE_PASSWORD,
     ua.FIRST_NAME: 'George',
     ua.LAST_NAME: 'Stephanopolous',
     ua.ORG: 'Your Company',
@@ -358,7 +385,7 @@ class SignUp(Resource):
 
 login_fields = api.model('Login', {
     ua.EMAIL: fields.String,
-    ua.PASSWORD: fields.String
+    PASSWORD: fields.String
 })
 
 
@@ -372,7 +399,12 @@ class Login(Resource):
         """
         Login and return an auth key.
         """
-        return ua.login(request.json)
+        if auth := ua.login(request.json):
+            return auth
+        else:
+            raise wz.Unauthorized(
+                "Your email and password combination is not recognized."
+            )
 
 
 req_pw_reset_fields = api.model('RequestPasswordReset', {
@@ -522,44 +554,44 @@ class CountryMap(Resource):
 @api_types.route(f'{STYPES}/{LIST}')
 class STypes(Resource):
     """
-    This endpoint lists all valid stypes: these are varieties of date
+    This endpoint lists all valid freqs: these are varieties of date
     series our system can handle.
     """
     def get(self):
         """
-        Returns a list of valid stypes.
+        Returns a list of valid freqs.
         """
-        return {"STypes": styp.get_valid_stypes()}
+        return {"STypes": frq.get_valid_freqs()}
 
 
 STYPE_MAP = "SType Map"
 
 
 @api_types.route(f'{STYPES}/{MAP}')
-class STypeMap(Resource):
+class FreqMap(Resource):
     """
-    This endpoint maps valid stypes to their meaning in English.
+    This endpoint maps valid freqs to their meaning in English.
     We could add a `lang` param to get other languages.
     """
     @api.doc(params={prms.API_IDS: 'Optional, comma sep. list of API IDs'})
     def get(self):
         """
-        Returns a map of stypes to their meaning.
+        Returns a map of freqs to their meaning.
         """
-        stype_map = styp.get_stype_map().copy()
+        freq_map = frq.get_freq_map().copy()
         args = acmn.get_args(request)
         if prms.API_IDS in args:
-            seen_stypes = []
+            seen_freqs = []
             for dsrc_id in args[prms.API_IDS].split(','):
-                stype_id = dsrc_repo.get_ds_stype(dsrc_id)
-                seen_stypes.append(stype_id)
+                freq_id = dsrc_repo.get_ds_freq(dsrc_id)
+                seen_freqs.append(freq_id)
             to_del = []
-            for stype_id in stype_map:
-                if stype_id not in seen_stypes:
-                    to_del.append(stype_id)
-            for stype_id in to_del:
-                del stype_map[stype_id]
-        return {STYPE_MAP: stype_map}
+            for freq_id in freq_map:
+                if freq_id not in seen_freqs:
+                    to_del.append(freq_id)
+            for freq_id in to_del:
+                del freq_map[freq_id]
+        return {STYPE_MAP: freq_map}
 
 
 MISSING_DATA_MAP = 'Missing Data Map'
@@ -613,7 +645,7 @@ NEW_DS_FLDS = api.model('AddNewDataSource', {
     "auth_key": fields.String,
     "name": fields.String,
     "cat_code": fields.String,
-    "stype": fields.String,
+    "freq": fields.String,
     "domain": fields.String,
     "descr": fields.String,
     "creator": fields.String,

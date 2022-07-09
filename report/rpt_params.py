@@ -3,7 +3,7 @@ What a client needs to send to get a report.
 """
 import common.form_filler as ff
 import datasource.data_fmts as dfmt
-import datasource.stype as styp
+import datasource.freq as frq
 import datasource.sort_order as sord
 
 # These should be eliminated once we cutover to form_filler style.
@@ -93,7 +93,7 @@ RPT_PARAMS = [
     {
         ff.FLD_NM: FREQ,
         ff.QSTN: "What is the report's time period?",
-        ff.CHOICES: styp.get_stype_map()
+        ff.CHOICES: frq.get_freq_map()
     },
     {
         ff.FLD_NM: SORT,

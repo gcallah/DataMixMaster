@@ -8,12 +8,13 @@ from unittest import mock
 import pytest
 import werkzeug.exceptions as wz
 
+import data.users as mdb_usr
 import user_auth.models as mdls
 from user_auth.password import (
-    valid_pw, create_pw_reset_token, hash_pw, reset_pw
+    correct_pw, create_pw_reset_token, hash_pw, reset_pw
 )
 from user_auth.signup import signup
-from user_auth.tests.helpers import gen_email
+from user_auth.tests.helpers import gen_email, create_test_user, TEST_PW
 from user_auth.settings import PW_RESET_TOK_TTL
 
 
@@ -21,69 +22,61 @@ def test_check_password(tables):
     """
     Tests that we can correctly validate a user's password.
     """
-    email = gen_email()
-    pw = 'password'
-    signup(email=email, pw=pw, fname='first', lname='last')
-    valid_pw(email, pw)
-    with pytest.raises(wz.Unauthorized):
-        valid_pw(email, 'bad password')
+    user = create_test_user()
+    assert correct_pw(user[mdb_usr.EMAIL], TEST_PW)
 
 
-def test_req_pw_reset_token(tables, user):
+def test_correct_password_no_user(tables):
+    email = 'no_user_has_this_email@koukoudata.com'
+    assert not correct_pw(email, 'some password')
+
+
+def test_req_pw_reset_token(user):
     """
     Tests that we properly create a password reset token.
     """
     token = create_pw_reset_token(user.email)
     user = mdls.User.get(user.email)
-    assert hash_pw(user.pw_reset_salt, token) == user.pw_reset_tok
+    hashed_tok = hash_pw(user.pw_reset_salt, token)
+    assert hashed_tok == user.pw_reset_tok
+    assert hashed_tok == mdb_usr.fetch_user(user.email)[mdb_usr.PW_RES_TOK]
 
 
-def test_reset_pw(tables, user):
+def test_reset_pw():
     """
     Tests that we reset a password in the correct circumstances.
+    A test like this should never mention salts and so forth!
     """
-    token = create_pw_reset_token(user.email)
-    reset_pw(email=user.email, token=token, new_pw='new pw')
-    user = mdls.User.get(user.email)
-    assert user.password == hash_pw(user.salt, 'new pw')
-    assert user.pw_reset_tok is None
-    assert user.pw_reset_salt is None
-    assert user.pw_reset_tok_issue_time is None
+    user = create_test_user()
+    email = user[mdb_usr.EMAIL]
+    token = create_pw_reset_token(email)
+    reset_pw(email, token, 'new pw')
+    assert correct_pw(email, 'new pw')
 
 
-def test_null_pw_reset_token(tables, user):
+def test_reset_wrong_token(user):
     """
-    Tests that we reset a password in the correct circumstances.
-    """
-    assert user.pw_reset_tok is None
-    with pytest.raises(wz.Unauthorized):
-        reset_pw(email=user.email, token=None, new_pw='new pw')
-
-
-def test_reset_wrong_token(tables, user):
-    """
-    Tests that we do not reset
+    Tests that we do not change the user's password if the token is
+    invalid.
     """
     orig_pw = user.password
-    token = create_pw_reset_token(user.email)
+    create_pw_reset_token(user.email)
+    # TODO: The user_auth package should not raise HTTP exceptions.
     with pytest.raises(wz.Unauthorized):
         reset_pw(email=user.email, token="incorrect", new_pw='new pw')
-    user = mdls.User.get(user.email)
-    assert user.password == orig_pw
+    assert not correct_pw(user.email, 'new pw')
 
 
-@mock.patch('user_auth.utils.now')
-def test_expired_pw_reset_tok(mock_now, tables, user):
+def test_expired_pw_reset_tok(user):
     """
     Test that we raise an error if the user's password reset token has expired.
     """
-    email = gen_email()
-    mock_now.return_value = datetime.utcnow()
-    signup(email, 'pw', fname='fn', lname='ln')
-    user = mdls.User.get(email)
-    tok = create_pw_reset_token(email)
-    mock_now.return_value = user.issue_time + PW_RESET_TOK_TTL + timedelta(
-        minutes=1
-    )
-    with pytest.raises(wz.Unauthorized):
-        reset_pw(user.email, tok, 'new pw')
+    orig_pw = user.password
+    token = create_pw_reset_token(user.email)
+    # TODO: The user_auth package should not raise HTTP exceptions.
+    with pytest.raises(wz.Unauthorized), mock.patch('user_auth.utils.now') as mock_now:
+        mock_now.return_value = user.issue_time + PW_RESET_TOK_TTL + timedelta(
+            minutes=1
+        )
+        reset_pw(email=user.email, token=token, new_pw='new pw')
+    assert not correct_pw(user.email, 'new pw')

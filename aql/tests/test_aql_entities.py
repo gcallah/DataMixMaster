@@ -1,497 +1,129 @@
 # Copyright 2021 API MixMaster LLC. All rights reserved.
-import copy
-import os
-import pathlib
-from unittest.mock import patch
-
 import pytest
 
-import datasource.stype as styp
-import datasource.sort_order as sord
-import report.data_set as ds
-import aql
-import aql.new_ds_from_old as newds
-import aql.parse as prs
 import aql.aql_entities as aent
 
-from aql.aql_entities import AQLSourceID, AQLProg
-from aql.parse import parse_aql, ID
-
-AQL_DIR = os.getenv("AQL_DIR", default="aql")
-TEST_DATA_DIR = pathlib.Path(os.getenv('TEST_DATA_DIR', '../test_data'))
-SAMPLES_DIR = "yaml_samples"
-DS_MIX_STR_INT_CSV = 'ds_mix_str_int.csv'
-DS_ALL_STR_CSV = 'ds_all_str.csv'
-
-# test API source IDs
-FAKE_SOURCE_ID_1 = -1
-FAKE_SOURCE_ID_2 = -2
-
-# for some reason lots of tests seem to want:
-DATA_4_ONES = [[1], [1], [1], [1]]
+TEST_NAME = 'AQL test object'
+TEST_DICT = {TEST_NAME: aent.AQLObject(TEST_NAME)}
+TEST_ORDER = [TEST_NAME]
+# Every instance of AQLProg gets a JOIN component.
+TEST_PROG_ORDER = [aent.JOIN, TEST_NAME]
+TEST_OBJ = aent.AQLObject(TEST_NAME)
+TEST_AQL_DICT = aent.AQLDict('A dict obj', TEST_DICT)
 
 
-@patch("report.data_set.dset_from_raw_data")
-def test_failed_api_call(dset_from_raw_data):
+@pytest.fixture(scope='function')
+def new_aql_obj():
+    return aent.AQLObject(TEST_NAME)
+
+
+def test_aql_obj_init():
+    assert isinstance(aent.AQLObject(TEST_NAME), aent.AQLObject)
+
+
+def test_aql_obj_bad_init():
     """
-    Test that if our api call fails to produce a dataset,
-    we raise an FailedAPICallException.
+    name not a string? punt!
     """
-    dset_from_raw_data.return_value = None
-    with pytest.raises(aql.FailedAPICallException):
-        AQLSourceID(
-            name='test query',
-            value=FAKE_SOURCE_ID_1,
-        ).exec()
+    with pytest.raises(TypeError):
+        aent.AQLObject(453)
 
 
-@patch("report.data_set.dset_from_raw_data")
-def test_origin_match_2_weekly_diff_dow(dset_from_raw_data):
+def test_aql_obj_str(new_aql_obj):
+    assert isinstance(str(new_aql_obj), str)
+
+
+def test_aql_obj_eq(new_aql_obj):
+    assert new_aql_obj == aent.AQLObject(TEST_NAME)
+
+
+def test_aql_obj_exec(new_aql_obj):
+    assert new_aql_obj.exec() is not None
+
+
+def test_aql_dict_init():
+    assert isinstance(aent.AQLDict(TEST_NAME, TEST_DICT), aent.AQLDict)
+
+
+def test_aql_dict_bad_init():
     """
-    Test joining two weekly datasets that occur on different days of
-    the week. The second dataset should be transformed to be joinable
-    with the first.
+    components not a dict? punt!
     """
-    tues_dset = ds.make_test_dset(
-        col_nms=['a'],
-        data=DATA_4_ONES,
-        start_date='2020-01-07',
-        stype=styp.WEEKLY,
-    )
-    fri_dset = ds.make_test_dset(
-        col_nms=['a'],
-        data=DATA_4_ONES,
-        start_date='2020-01-10',
-        stype=styp.WEEKLY,
-    )
-    # first call to dset_from_raw_data will result in the first element of
-    # this array. The second call will result in the second DataSet.
-    dset_from_raw_data.side_effect = [
-        tues_dset, fri_dset
-    ]
-    # todo: consider creating constructor for testing AQLProgs (that isn't
-    #  based on the parser)
-    aql_prog = AQLProg(
-        name='test prog',
-        dct={
-            prs.BEFORE_QUERIES: aent.AQLDict(
-                # todo: get weekly code from time fmt or DataSet
-                prs.BEFORE_QUERIES, dct={prs.FREQ: aent.AQLObject(styp.WEEKLY)}
-            ),
-            prs.QUERIES: aent.AQLQueries(
-                name=prs.QUERIES,
-                lst=[
-                    aent.AQLQuery(
-                        name='test query 1',
-                        dct={
-                            prs.ID: aent.AQLSourceID(
-                                name=prs.ID,
-                                value=FAKE_SOURCE_ID_1
-                            ),
-                        },
-                        order=prs.DEF_QUERY_SPEC_ORD
-                    ),
-                    aent.AQLQuery(
-                        name='test query 2',
-                        dct={
-                            prs.ID: aent.AQLSourceID(
-                                name=prs.ID,
-                                value=FAKE_SOURCE_ID_2
-                            )
-                        },
-                        order=prs.DEF_QUERY_SPEC_ORD
-                    ),
-                ]
-            ),
-            prs.POST_JOIN: aent.AQLPostJoin(
-                name=prs.POST_JOIN,
-                dct={
-                    prs.FILTER: aent.AQLFilter(
-                        name=prs.FILTER,
-                        value=newds.FILTER_NAN
-                    )
-                }
-            )
-        },
-        order=prs.DEF_PROG_EXEC_ORD
-    )
-    res_dset = aql_prog.exec()
-    # if there's one ore more rows, it means the first and second datasets
-    # found at least one date in common
-    assert len(res_dset) > 0
+    with pytest.raises(TypeError):
+        aent.AQLDict(TEST_NAME, 453)
 
 
-@patch("report.data_set.dset_from_raw_data")
-def test_origin_match_l2s(dset_from_raw_data):
+def test_aql_dict_exec():
+    exec_res = TEST_AQL_DICT.exec()
+    for key in exec_res:
+        assert exec_res[key] is not None
+
+
+def test_aql_pipe_dict_init():
+    assert isinstance(aent.PipelineAQLDict(TEST_NAME, TEST_DICT, TEST_ORDER),
+                      aent.PipelineAQLDict)
+
+
+def test_aql_pipe_dict_init_bad_list():
+    with pytest.raises(TypeError):
+        aent.PipelineAQLDict(TEST_NAME, TEST_DICT, 'Not a list!')
+
+
+def test_aql_pipe_dict_init_bad_len():
     """
-    Test joining two datasets to weekly. The first data set is already weekly
-    starting on Tuesdays. The second data set is monthly and should transform
-    to also be weekly starting on Tuesdays.
+    We can't have more components than orders.
     """
-    d_set1 = ds.make_test_dset(
-        col_nms=['a'],
-        data=DATA_4_ONES,
-        start_date='2020-01-07',
-        stype=styp.WEEKLY,
-    )
-    d_set2 = ds.make_test_dset(
-        col_nms=['a'],
-        data=[[24], [20], [16], [8], [4], [0]],
-        start_date=ds.TEST_START_DATE,
-        stype=styp.MONTHLY,
-    )
-    # first call to dset_from_raw_data will result in the first element of
-    # this array. The second call will result in the second DataSet.
-    dset_from_raw_data.side_effect = [
-        d_set1, d_set2
-    ]
-    # todo: consider creating constructor for testing AQLProgs (that isn't
-    #  based on the parser)
-    aql_prog = AQLProg(
-        name='test prog',
-        dct={
-            prs.BEFORE_QUERIES: aent.AQLDict(
-                # todo: get weekly code from time fmt or DataSet
-                prs.BEFORE_QUERIES, dct={prs.FREQ: aent.AQLObject(styp.WEEKLY)}
-            ),
-            prs.QUERIES: aent.AQLQueries(
-                name=prs.QUERIES,
-                lst=[
-                    aent.AQLQuery(
-                        name='test query 1',
-                        dct={
-                            prs.ID: aent.AQLSourceID(
-                                name=prs.ID,
-                                value=FAKE_SOURCE_ID_1
-                            ),
-                        },
-                        order=prs.DEF_QUERY_SPEC_ORD
-                    ),
-                    aent.AQLQuery(
-                        name='test query 2',
-                        dct={
-                            prs.ID: aent.AQLSourceID(
-                                name=prs.ID,
-                                value=FAKE_SOURCE_ID_2
-                            )
-                        },
-                        order=prs.DEF_QUERY_SPEC_ORD
-                    ),
-                ]
-            ),
-            prs.POST_JOIN: aent.AQLPostJoin(
-                name=prs.POST_JOIN,
-                dct={
-                    prs.FILTER: aent.AQLFilter(
-                        name=prs.FILTER,
-                        value=newds.FILTER_NAN
-                    )
-                }
-            )
-        },
-        order=prs.DEF_PROG_EXEC_ORD
-    )
-    res_dset = aql_prog.exec()
-    # if there's one ore more rows, it means the first and second datasets
-    # found at least one date in common
-    assert len(res_dset) > 0
+    with pytest.raises(ValueError):
+        aent.PipelineAQLDict(TEST_NAME, TEST_DICT, [])
 
 
-@patch("report.data_set.dset_from_raw_data")
-def test_origin_match_s2l(dset_from_raw_data):
+def test_aql_pipe_dict_exec():
     """
-    Test joining two datasets to weekly. The first data set is already weekly
-    starting on Tuesdays. The second data set is daily and should transform
-    to also be weekly starting on Tuesdays.
+    Every component should be execed, and get its own entry in result.
     """
-    d_set1 = ds.make_test_dset(
-        col_nms=['a'],
-        data=DATA_4_ONES,
-        start_date='2020-01-07',
-        stype=styp.WEEKLY,
-    )
-    d_set2 = ds.make_test_dset(
-        col_nms=[ds.TEST_COL_NM],
-        data=[1] * 24,
-        start_date=ds.TEST_START_DATE,
-        stype=styp.DAILY,
-    )
-    # first call to dset_from_raw_data will result in the first element of
-    # this array. The second call will result in the second DataSet.
-    dset_from_raw_data.side_effect = [
-        d_set1, d_set2
-    ]
-    # todo: consider creating constructor for testing AQLProgs (that isn't
-    #  based on the parser)
-    aql_prog = AQLProg(
-        name='test prog',
-        dct={
-            prs.BEFORE_QUERIES: aent.AQLDict(
-                # todo: get weekly code from time fmt or DataSet
-                prs.BEFORE_QUERIES, dct={prs.FREQ: aent.AQLObject(styp.WEEKLY)}
-            ),
-            prs.QUERIES: aent.AQLQueries(
-                name=prs.QUERIES,
-                lst=[
-                    aent.AQLQuery(
-                        name='test query 1',
-                        dct={
-                            prs.ID: aent.AQLSourceID(
-                                name=prs.ID,
-                                value=FAKE_SOURCE_ID_1
-                            ),
-                        },
-                        order=prs.DEF_QUERY_SPEC_ORD
-                    ),
-                    aent.AQLQuery(
-                        name='test query 2',
-                        dct={
-                            prs.ID: aent.AQLSourceID(
-                                name=prs.ID,
-                                value=FAKE_SOURCE_ID_2
-                            )
-                        },
-                        order=prs.DEF_QUERY_SPEC_ORD
-                    ),
-                ]
-            ),
-            prs.POST_JOIN: aent.AQLPostJoin(
-                name=prs.POST_JOIN,
-                dct={
-                    prs.FILTER: aent.AQLFilter(
-                        name=prs.FILTER,
-                        value=newds.FILTER_NAN
-                    )
-                }
-            )
-        },
-        order=prs.DEF_PROG_EXEC_ORD
-    )
-    res_dset = aql_prog.exec()
-    # if there's one ore more rows, it means the first and second datasets
-    # found at least one date in common
-    assert len(res_dset) > 0
+    ap = aent.PipelineAQLDict(TEST_NAME, TEST_DICT, TEST_ORDER)
+    result = ap.exec()
+    for key in TEST_DICT:
+        assert key in result
 
 
-@patch("report.data_set.dset_from_raw_data")
-def test_default_column_specs_downsample(dset_from_raw_data):
+def test_aql_field_exec():
     """
-    Test that if the DataSet's frequency does not match the target frequency
-    and if the aql does not provide a downsampling function, that we use our
-    own downsampling function.
+    These objects, when exec'ed, return their value.
     """
-    dset = ds.make_test_dset(
-        col_nms=[ds.TEST_COL_NM],
-        data=[str(i) for i in range(1, 25)],
-        start_date=ds.TEST_START_DATE,
-        stype=styp.DAILY,
-    )
-    dset_from_raw_data.return_value = dset
-    yaml_text = """
-    before-queries:
-      freq: 7D
+    af = aent.AQLField(TEST_NAME, 'arbitrary value')
+    assert af.exec() == 'arbitrary value'
 
-    queries:
-      - id: 987654321
 
-    post-join:
-      filter: strip_nan
+def test_aql_list_init():
+    assert isinstance(aent.AQLList(TEST_NAME, [TEST_OBJ, TEST_OBJ, TEST_OBJ]),
+                      aent.AQLList)
+
+
+def test_aql_list_init_bad_list_item():
+    with pytest.raises(TypeError):
+        aent.AQLList(TEST_NAME, [TEST_OBJ, 17, TEST_OBJ])
+
+
+def test_aql_list_exe():
+    al = aent.AQLList(TEST_NAME, [TEST_OBJ, TEST_OBJ])
+    assert isinstance(al.exec(), list)
+
+
+def test_aql_prog_init():
+    assert isinstance(aent.AQLProg(TEST_NAME, TEST_DICT, TEST_PROG_ORDER),
+                      aent.AQLProg)
+
+
+def test_aql_prog_init_bad_order():
     """
-    res_dset = parse_aql(yaml_text).exec()
-    assert isinstance(res_dset, ds.DataSet)
-
-
-def test_default_column_mixed_str_int():
+    TEST_ORDER will be missing JOIN.
     """
-    Tests that we can apply default column specs to a dataset of mixed string
-    and integer columns.
-    """
-    dset = ds.from_csv_file(TEST_DATA_DIR / DS_MIX_STR_INT_CSV)
-    exec_kwargs = {aent.DS: dset}
-    dset = aent.DefTypeColTI(name='test').exec(**exec_kwargs)
-    # todo: improve test by asserting non-numeric entries are cast to NaN
-    assert len(dset) > 0
+    with pytest.raises(ValueError):
+        aent.AQLProg(TEST_NAME, TEST_DICT, TEST_ORDER)
 
 
-def test_default_column_typing_all_str():
-    dset = ds.from_csv_file(TEST_DATA_DIR / DS_ALL_STR_CSV)
-    orig_dset = copy.deepcopy(dset)
-    exec_kwargs = {aent.DS: dset}
-    dset = aent.DefTypeColTI(name='test').exec(**exec_kwargs)
-    assert dset == orig_dset
-
-
-@patch("report.data_set.dset_from_raw_data")
-def test_default_column_specs_upsample(dset_from_raw_data):
-    """
-    Test that if the DataSet's frequency does not match the target frequency
-    and if the aql does not provide a upsampling function, that we use our
-    own upsampling function.
-    """
-    assert True
-
-
-@patch("report.data_set.dset_from_raw_data")
-def test_reorient(dset_from_raw_data):
-    """
-    Test that we remove the head and tail rows with NaN entries
-    when post-processing.
-    """
-    assert True
-
-
-def test_sort_desc():
-    """
-    Test that we can sort a DataSet in descending order.
-    We will first put it in ascending order.
-    """
-    asorter = aent.AQLSort(prs.SORT, sord.ASC)
-    new_ds = asorter.exec(**{aent.DS: ds.TEST_DS1})
-    dsorter = aent.AQLSort(prs.SORT, sord.DESC)
-    new_ds = dsorter.exec(**{aent.DS: new_ds})
-    assert new_ds.is_sorted(order=sord.DESC)
-
-
-def test_sort_asc():
-    """
-    Test that we can sort a DataSet in ascending order.
-    We will first put it in descending order.
-    """
-    dsorter = aent.AQLSort(prs.SORT, sord.DESC)
-    new_ds = dsorter.exec(**{aent.DS: ds.TEST_DS1})
-    asorter = aent.AQLSort(prs.SORT, sord.ASC)
-    new_ds = asorter.exec(**{aent.DS: new_ds})
-    assert new_ds.is_sorted(order=sord.ASC)
-
-
-@pytest.mark.skip('Test was totally impl. dependent.')
-def test_remove_nan_rows(dset_from_raw_data):
-    pass
-
-
-def test_retitle_dataset():
-    """
-    Test AQLTitle.
-    """
-    dset = ds.make_test_dset(
-        col_nms=['a'],
-        data=[[1], [2]],
-        start_date=ds.TEST_START_DATE,
-        stype=styp.DAILY,
-    )
-    new_title = 'new title'
-    aql_obj = aent.AQLTitle(name='rename', value=new_title)
-    assert dset.get_name() != new_title
-    res_dset = aql_obj.exec(**{aent.DS: dset})
-    assert res_dset.get_name() == new_title
-
-
-@patch("report.data_set.dset_from_raw_data")
-def test_transform_from_yearly_to_monthly(dset_from_raw_data):
-    """
-    Test transforming a yearly dataset that spans two years into
-    a monthly dataset. Since we have to choose a upsampling method,
-    we extrapolate the values to months by forward filling.
-    Test was totally implementation dependent.
-    """
-    dset = ds.make_test_dset(
-        col_nms=['val'],
-        data=[[1], [2]],
-        start_date=ds.TEST_START_DATE,
-        stype=styp.ANNUALLY,
-    )
-    dset_from_raw_data.return_value = dset
-    yaml_text = """
-    before-queries:
-      freq: 1M
-    queries:
-      - id: 987654321
-        cols:
-          - name: val
-            type: float64
-            resample:
-              func: ffill
-    """
-    dset = parse_aql(yaml_text).exec()
-    assert isinstance(dset, ds.DataSet)
-
-
-@pytest.mark.skip('Test was totally impl. dependent.')
-def test_col_formats(dset_from_raw_data):
-    """
-    Test that the AQL query can format the DataSet's columns.
-    """
-    pass
-
-
-def test_rename_columns():
-    """
-    OK, this test was way too complicated! It needs to be reduced to
-    5 or fewer lines.
-    """
-    assert True
-
-
-@pytest.mark.skip('Test was totally impl. dependent.')
-def test_index_shift(dset_from_raw_data):
-    pass
-
-
-@patch("report.data_set.dset_from_raw_data")
-def test_row_filter(dset_from_raw_data):
-    """
-    Test that we can filter rows for the condition where the column equals
-    a specified value.
-    """
-    assert True
-
-
-@pytest.mark.skip('Test was totally impl. dependent.')
-def test_select_columns(dset_from_raw_data):
-    pass
-
-
-@pytest.mark.skip('Test was totally impl. dependent.')
-def test_filter_by_start_date(dset_from_raw_data):
-    pass
-
-
-@patch("report.data_set.dset_from_raw_data")
-def test_downsample_origin(dset_from_raw_data):
-    """
-    Test adjusting the origin when downsampling.
-    Test was totally implementation dependent.
-    """
-    assert True
-
-
-@patch("report.data_set.dset_from_raw_data")
-def test_aqi_source_id(mock_api_call):
-    """
-    An empty AQL program should, when executed, return a DataSet without
-    any data.
-    """
-    aql = AQLSourceID(ID, 0)
-    aql.exec()
-    mock_api_call.assert_called_once_with(0)
-
-
-@patch("report.data_set.dset_from_raw_data")
-def test_call_one(mock_api_call):
-    """
-    Execute program that merely calls one API with no transformation.
-    """
-    assert True
-
-
-@patch("report.data_set.dset_from_raw_data")
-def test_join_two(mock_api_call):
-    """
-    Test that AQL program can join two DataSets w/ no transformation.
-    """
-    assert True
-
-
-@pytest.mark.skip('Test was totally impl. dependent.')
-def test_row_join(dset_from_raw_data):
-    pass
+# @pytest.mark.skip("Can't exec empty program.")
+def test_aql_prog_exec():
+    ap = aent.AQLProg(TEST_NAME, {}, TEST_PROG_ORDER)
+    assert isinstance(ap.exec(), aent.DataSet)

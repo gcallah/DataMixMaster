@@ -1,12 +1,13 @@
 """
 This file tests our API database code.
+Test `test_create_api_bad_cat` demonstrates that frequencies must move into the
+data layer!
 """
 import random
 import pytest
 
 import data.apis as apis
 import data.cats as cats
-import datasource.stype as styp
 
 
 GARBAGE_API_ID = 'an api id we would never use'
@@ -34,7 +35,7 @@ def test_create_api_bad_cat():
     Test creating an API with a bad cat code.
     """
     assert (apis.create_api({apis.API_ID: gen_api_id(),
-                             apis.STYPE: styp.DAILY,
+                             apis.STYPE: '1D',
                              apis.CAT_CODE: "Garbage Cat!!!!"})
             == apis.INVALID_CAT_CODE)
 

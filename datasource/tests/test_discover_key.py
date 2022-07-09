@@ -4,7 +4,7 @@ import pytest
 import pandas as pd
 
 import datasource.dtype as dtyp
-import datasource.stype as styp
+import datasource.freq as frq
 import datasource.data_frame as dfr
 import datasource.data_series as dsrs
 import datasource.discover_key as disc
@@ -14,11 +14,11 @@ import datasource.parse_resp as prsp
 def test_discover_succeed():
     """
     TEST_RESP_JSON is insufficient to discover a key.
-    But if we add dtype and stype...
+    But if we add dtype and freq...
     """
     metadata = prsp.TEST_RESP_JSON.copy()
     metadata[dtyp.DTYPE] = dtyp.TIME_SERIES
-    metadata[styp.STYPE] = styp.MONTHLY
+    metadata[frq.STYPE] = frq.MONTHLY
     my_df = deepcopy(dfr.TEST_PD_DF)
     ret = disc.discover(metadata, my_df)
     assert isinstance(ret, pd.DataFrame)
@@ -35,13 +35,13 @@ def test_discover_fail():
 
 def test_set_pk():
     my_df = deepcopy(dfr.TEST_PD_DF)
-    ret = disc.set_pk(dtyp.TIME_SERIES, styp.MONTHLY, my_df)
+    ret = disc.set_pk(dtyp.TIME_SERIES, frq.MONTHLY, my_df)
     assert isinstance(ret, pd.DataFrame)
 
 
 def test_find_pk():
     my_df = deepcopy(dfr.TEST_PD_DF)
-    ret = disc.find_pk(dtyp.TIME_SERIES, styp.MONTHLY, my_df)
+    ret = disc.find_pk(dtyp.TIME_SERIES, frq.MONTHLY, my_df)
     assert isinstance(ret, str)
 
 
@@ -56,5 +56,5 @@ def test_is_unique():
 
 
 def test_time_series_dist():
-    assert isinstance(disc.time_series_dist(styp.MONTHLY,
+    assert isinstance(disc.time_series_dist(frq.MONTHLY,
                                             dsrs.TEST_SERIES), float)
