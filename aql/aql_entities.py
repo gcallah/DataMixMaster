@@ -8,6 +8,7 @@ from typing import List
 
 import common.log as lg
 import datasource.col as col
+import datasource.freq as frq
 import report.data_set as ds
 import aql
 import aql.new_ds_from_old as newds
@@ -136,6 +137,9 @@ class AQLList(AQLObject):
     """
     def __init__(self, name: str, components: List[AQLObject]):
         super().__init__(name)
+        if not isinstance(components, list):
+            raise TypeError('Bad components type in AQLList: '
+                            + f'{type(components)=}')
         for comp in components:
             if not isinstance(comp, AQLObject):
                 raise TypeError(f'Bad type in AQLList: {type(comp)=}')
@@ -159,11 +163,18 @@ class AQLList(AQLObject):
             comp.pretty_print(indent)
 
 
+CONSTS = 'consts'
+BEFORE_QUERIES = 'before-queries'
+QUERIES = 'queries'
+POST_JOIN = 'post-join'
+PROG_EXEC_ORDER = [CONSTS, BEFORE_QUERIES, QUERIES, JOIN, POST_JOIN]
+
+
 class AQLProg(PipelineAQLDict):
     """
     Root of program tree.
     """
-    def __init__(self, name, components, order):
+    def __init__(self, name, components, order=PROG_EXEC_ORDER):
         """
         We insert a default JOIN if the user does not supply one.
         """
@@ -192,18 +203,31 @@ class AQLQueries(AQLList):
         """
         lg.log_debug(f"Execing {self.name}")
         kwargs[DSS] = []
-        for elm in self.components:
-            kwargs[DSS].append(elm.exec(**kwargs))
+        for comp in self.components:
+            kwargs[DSS].append(comp.exec(**kwargs))
         return kwargs
+
+
+QUERY = 'query'
+COLS = 'cols'
+ROWS = 'rows'
+INDEX = 'index'
+ID = 'id'
+ROW_COND = 'row_cond'
+QUERY_SPEC_ORDER = [ID, INDEX, ROWS, COLS]
 
 
 class AQLQuery(PipelineAQLDict):
     """
     Holds query to fetch and transform a DataSet from a single source.
     """
-    def __init__(self, name, components, order):
+    def __init__(self, name, components, order=QUERY_SPEC_ORDER):
+        if ID not in components:
+            raise ValueError('AQLQuery components must include an API ID.')
+        for comp in components:
+            if comp not in QUERY_SPEC_ORDER:
+                raise ValueError(f'Invalid query param: {comp=}')
         super().__init__(name, components, order)
-        from aql.parse import COLS
         if COLS not in self.components:
             self.components[COLS] = DefaultColSpecs(DEF_COL_SPECS_NM)
             self.order.append(COLS)
@@ -238,29 +262,44 @@ class AQLSourceID(AQLField):
         return dset
 
 
+class IndexShift(AQLField):
+    """
+    Holds index shift value.
+    """
+    def __init__(self, name, shift):
+        if not frq.is_valid_date_shift(shift):
+            raise ValueError(f'Bad date shift: {shift=}')
+        super().__init__(name, shift)
+
+    def exec(self, **kwargs):
+        """
+        Shifts a DataSet's index.
+        """
+        dset = kwargs[DS]
+        dset.shift_dates(self.value)
+        return dset
+
+
+SHIFT = 'shift'
+VALID_INDEX_COMPS = [IndexShift]
+
+
 class AQLIndexSpec(AQLDict):
     """
     Holds Index Spec. Details transformations to be done on a DataSet.
+    exec() returns a DataSet.
     """
+    def __init__(self, name, components):
+        for comp in components.values():
+            if type(comp) not in VALID_INDEX_COMPS:
+                raise TypeError(f'Bad AQLIndexSpec {comp=}')
+        super().__init__(name, components)
+
     def exec(self, **kwargs) -> ds.DataSet:
         ret = kwargs.copy()
         for k in self.components:
             ret[DS] = self.components[k].exec(**ret)
         return ret[DS]
-
-
-class AQLIndexShift(AQLField):
-    """
-    Holds index shift value.
-    """
-    def exec(self, **kwargs):
-        """
-        Shifts a DataSet's index.
-        """
-        # print(f"Shift DataSet dates.")
-        dset = kwargs[DS]
-        dset.shift_dates(self.value)
-        return dset
 
 
 class AQLRowSpec(AQLList):

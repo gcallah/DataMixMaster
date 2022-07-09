@@ -100,6 +100,11 @@ def test_aql_list_init():
                       aent.AQLList)
 
 
+def test_aql_list_init_bad_not_list():
+    with pytest.raises(TypeError):
+        aent.AQLList(TEST_NAME, TEST_DICT)
+
+
 def test_aql_list_init_bad_list_item():
     with pytest.raises(TypeError):
         aent.AQLList(TEST_NAME, [TEST_OBJ, 17, TEST_OBJ])
@@ -123,7 +128,50 @@ def test_aql_prog_init_bad_order():
         aent.AQLProg(TEST_NAME, TEST_DICT, TEST_ORDER)
 
 
-# @pytest.mark.skip("Can't exec empty program.")
 def test_aql_prog_exec():
     ap = aent.AQLProg(TEST_NAME, {}, TEST_PROG_ORDER)
     assert isinstance(ap.exec(), aent.DataSet)
+
+
+def test_aql_query_init_bad_comp():
+    with pytest.raises(ValueError):
+        aent.AQLQuery(TEST_NAME, TEST_DICT)
+
+
+def test_shift_index_init1():
+    assert isinstance(aent.IndexShift(TEST_NAME, '1M'),
+                      aent.IndexShift)
+
+
+def test_shift_index_init2():
+    assert isinstance(aent.IndexShift(TEST_NAME, '-1M'),
+                      aent.IndexShift)
+
+
+def test_shift_index_init3():
+    assert isinstance(aent.IndexShift(TEST_NAME, '377Q'),
+                      aent.IndexShift)
+
+
+def test_shift_index_init_bad_shift1():
+    """
+    Extra trailing chars.
+    """
+    with pytest.raises(ValueError):
+        aent.IndexShift(TEST_NAME, '1MM')
+
+
+def test_shift_index_init_bad_shift2():
+    """
+    Missing a frequency.
+    """
+    with pytest.raises(ValueError):
+        aent.IndexShift(TEST_NAME, 'Q')
+
+
+def test_shift_index_init_bad_shift3():
+    """
+    Missing a unit.
+    """
+    with pytest.raises(ValueError):
+        aent.IndexShift(TEST_NAME, '377')

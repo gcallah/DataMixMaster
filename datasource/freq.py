@@ -8,10 +8,13 @@ might survive a little while.
 STYPE = 'stype'
 FREQ = 'freq'
 
+VALID_DATE_UNITS = ['D', 'W', 'M', 'Q', 'Y']
+
 # The alt values below are used in Pandas.
 # They might "leak" in here occasionally: np!
 # We'll just change 'em to our values!
 # Also, we may have to emit them.
+
 DAILY = '1D'
 WEEKLY = '7D'
 ALT_WEEKLY = '1W'
@@ -44,6 +47,30 @@ FREQ_MAP = {
 }
 
 VALID_FREQS = list(ALT_VAL_TO_VAL.keys())
+
+
+def is_valid_date_shift(shift: str):  # noqa CFQ004
+    """
+    This probably all could (and should) be done with a regex!
+    """
+    if len(shift) < 2:
+        return False
+    if shift[0] == '-':  # minus sign OK to start!
+        if len(shift) < 3:
+            return False
+        shift = shift[1:]
+    if not shift[0].isdigit():  # at least one digit!
+        return False
+    i = 1
+    while i < len(shift) and shift[i].isdigit():
+        i += 1
+    if i >= len(shift):
+        return False
+    if shift[i] not in VALID_DATE_UNITS:
+        return False
+    if len(shift) > (i + 1):
+        return False
+    return True
 
 
 def get_freq_map() -> dict:

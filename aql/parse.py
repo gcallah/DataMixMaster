@@ -21,12 +21,11 @@ from aql.aql_entities import (
     AQLProg, AQLObject, AQLDict, AQLList, AQLRowJoin, AQLRowJoins, AQLJoin,
     ResampleColTI, NameColTI, TypeColTI, FormatColTI, AQLTitle, AQLStart,
     AQLFilter, AQLPostJoin, RenameColTI, AQLColSpec, AQLColSpecs, AQLRowCond,
-    AQLRowSpec, AQLIndexShift, AQLIndexSpec, AQLSourceID, AQLQuery, AQLField,
+    AQLRowSpec, IndexShift, AQLIndexSpec, AQLSourceID, AQLQuery, AQLField,
     AQLQueries, AQLOrient, AQLSort
 )
 # it is OK if we have say one name to use `from`... it is terrible when we
 # are using 30!
-from exceptions.exceptions import BadQueryError
 
 
 def parse_filter(instr: str) -> AQLFilter:
@@ -82,7 +81,7 @@ def parse_sort(instr: str) -> AQLSort:
 
 def parse_post_join_instr(nm, instr):
     if nm not in POST_JOIN_INSTR:
-        raise BadQueryError(f"Unknown post-join instr: {nm}")
+        raise ValueError(f"Unknown post-join instr: {nm}")
     # print(f"Recognized section {nm}")
     return POST_JOIN_INSTR[nm](instr)
 
@@ -93,11 +92,11 @@ def parse_post_join(section: dict) -> AQLDict:
     """
     # print(f"In parse_post_join - section is {section}")
     if not section:
-        raise BadQueryError("Post-join contains no post-join instr.")
+        raise ValueError("Post-join contains no post-join instr.")
     dct = dict()
     for nm, instr in section.items():
         dct[nm] = parse_post_join_instr(nm, instr)
-    return AQLPostJoin(POST_JOIN, dct)
+    return AQLPostJoin(aent.POST_JOIN, dct)
 
 
 def parse_row_join(lst):
@@ -132,7 +131,7 @@ def parse_join_spec(nm: str, spec):
         JOIN_SPEC_NM: JOIN_SPEC
     """
     if nm not in JOIN_SPECS:
-        raise BadQueryError(f"Unknown join spec name: {nm}")
+        raise ValueError(f"Unknown join spec name: {nm}")
     return JOIN_SPECS[nm](spec)
 
 
@@ -145,11 +144,11 @@ def parse_join(section: dict):
     """
     # print("In parse_join")
     if not section:
-        raise BadQueryError("join contains no join spec.")
+        raise ValueError("join contains no join spec.")
     dct = dict()
     for nm, spec in section.items():
         dct[nm] = parse_join_spec(nm, spec)
-    return AQLJoin(JOIN, dct, JOIN_ORDER)
+    return AQLJoin(aent.JOIN, dct, JOIN_ORDER)
 
 
 def parse_rename(ti: str) -> RenameColTI:
@@ -202,7 +201,7 @@ def parse_resample_ti(nm, param):
     RESAMPLE PARAM NAME and RESAMPLE PARAM
     """
     if nm not in RESAMPLE_PARAM:
-        raise BadQueryError(f"Unknown resample TI {nm}")
+        raise ValueError(f"Unknown resample TI {nm}")
     return RESAMPLE_PARAM[nm](param)
 
 
@@ -213,7 +212,7 @@ def parse_resample(ti: dict):
     """
     # print(f"In parse_query_sec")
     if not ti:
-        raise BadQueryError("Resample has no instructions.")
+        raise ValueError("Resample has no instructions.")
     dct = dict()
     for nm, param in ti.items():
         dct[nm] = parse_resample_ti(nm, param)
@@ -238,7 +237,7 @@ def get_dict_mbrs(section: str, cmnds: dict, valid_cmnds: dict) -> dict:
     dct = dict()
     for key in cmnds:
         if key not in valid_cmnds:
-            raise BadQueryError(f"Invalid command in {section}: {key}")
+            raise ValueError(f"Invalid command in {section}: {key}")
         dct[key] = valid_cmnds[key](cmnds[key])
     return dct
 
@@ -277,7 +276,7 @@ def parse_col_spec(col_spec: dict) -> AQLColSpecs:
     lst = []
     for elm in col_spec:
         lst.append(parse_col_TIs(elm))
-    return AQLColSpecs(COLS, lst)
+    return AQLColSpecs(aent.COLS, lst)
 
 
 def parse_row_cond(ti: str) -> AQLRowCond:
@@ -285,7 +284,7 @@ def parse_row_cond(ti: str) -> AQLRowCond:
     A row condition is a string.
     """
     # print("In cond")
-    return AQLRowCond(ROW_COND, ti)
+    return AQLRowCond(aent.ROW_COND, ti)
 
 
 def parse_row_spec(row_spec: list) -> AQLRowSpec:
@@ -296,20 +295,19 @@ def parse_row_spec(row_spec: list) -> AQLRowSpec:
     lst = []
     for elm in row_spec:
         lst.append(parse_row_cond(elm))
-    return AQLRowSpec(ROWS, lst)
+    return AQLRowSpec(aent.ROWS, lst)
 
 
-def parse_index_shift(ti: str) -> AQLIndexShift:
+def parse_index_shift(ti: str) -> IndexShift:
     """
     An index shift is a string.
     """
     # print(f"In parse_shift {ti}")
-    return AQLIndexShift(SHIFT, ti)
+    return IndexShift(aent.SHIFT, ti)
 
 
-SHIFT = 'shift'
 INDEX_TIS = {
-    SHIFT: parse_index_shift
+    aent.SHIFT: parse_index_shift
 }
 
 
@@ -321,28 +319,21 @@ def parse_index(index_spec: dict) -> AQLDict:
     """
     # print(f"In parse_index {index_spec}")
     dct = get_dict_mbrs("Index section", index_spec, INDEX_TIS)
-    return AQLIndexSpec(INDEX, dct)
+    return AQLIndexSpec(aent.INDEX, dct)
 
 
-def parse_source_id(id_spec: str) -> AQLSourceID:
+def parse_source_id(dsrc_id: str) -> AQLSourceID:
     """
     The api id is a string
     """
-    return AQLSourceID(ID, id_spec)
+    return AQLSourceID(aent.ID, dsrc_id)
 
 
-QUERY = 'query'
-COLS = 'cols'
-ROWS = 'rows'
-INDEX = 'index'
-ID = 'id'
-ROW_COND = 'row_cond'
-DEF_QUERY_SPEC_ORD = [ID, INDEX, ROWS, COLS]
 QUERY_SPECS = {
-    ID: parse_source_id,
-    INDEX: parse_index,
-    ROWS: parse_row_spec,
-    COLS: parse_col_spec,
+    aent.ID: parse_source_id,
+    aent.INDEX: parse_index,
+    aent.ROWS: parse_row_spec,
+    aent.COLS: parse_col_spec,
 }
 
 
@@ -351,10 +342,6 @@ def parse_query_spec(spec_nm: str, spec: dict) -> AQLObject:
     An Query Specification is dictionary with one or more of
         SPEC_NAME: SPEC_BODY
     """
-    # print(f"In parse_query_spec")
-    if spec_nm not in QUERY_SPECS:
-        raise BadQueryError(f"Unknown query spec name: {spec_nm}")
-    # print(f"Recognized query spec {spec_nm}")
     return QUERY_SPECS[spec_nm](spec)
 
 
@@ -362,26 +349,24 @@ def parse_query_sec(query_specs: dict) -> AQLQuery:
     """
     An Query Section is comprised of one or more Query Specifications
     """
-    # print(f"In parse_query_sec")
     if not query_specs:
-        raise BadQueryError("Query contains no query specs.")
+        raise ValueError("Query contains no query information.")
     dct = dict()
     for spec_nm, spec in query_specs.items():
         dct[spec_nm] = parse_query_spec(spec_nm, spec)
-    return AQLQuery(QUERY, dct, DEF_QUERY_SPEC_ORD)
+    return AQLQuery(aent.QUERY, dct)
 
 
 def parse_queries(section: list) -> AQLList:
     """
     The Queries Section is a list of of zero or more Query Sections.
     """
-    # print(f"In parse_queries {section}")
     if not section:
-        return AQLQueries(QUERIES, [AQLObject(None)])
+        return AQLQueries(aent.QUERIES, [AQLObject(None)])
     query_secs = []
     for spec in section:
         query_secs.append(parse_query_sec(spec))
-    return AQLQueries(QUERIES, query_secs)
+    return AQLQueries(aent.QUERIES, query_secs)
 
 
 def parse_origin(feature: str) -> AQLObject:
@@ -412,7 +397,7 @@ def parse_feature(name: str, feature: Union[str, dict]) -> AQLObject:
     """
     # print("In parse_feature")
     if name not in FEATURES:
-        raise BadQueryError(f"Unknown feature name: {name}")
+        raise ValueError(f"Unknown feature name: {name}")
     return FEATURES[name](feature)
 
 
@@ -426,11 +411,11 @@ def parse_before_queries(section: dict) -> AQLDict:
     """
     # print("In parse_before_queries")
     if not section:
-        return AQLDict(BEFORE_QUERIES, {BEFORE_QUERIES: None})
+        return AQLDict(aent.BEFORE_QUERIES, {aent.BEFORE_QUERIES: None})
     dct = dict()
     for nm, feature in section.items():
         dct[nm] = parse_feature(nm, feature)
-    return AQLDict(BEFORE_QUERIES, dct)
+    return AQLDict(aent.BEFORE_QUERIES, dct)
 
 
 def parse_consts(section: None) -> AQLDict:
@@ -438,7 +423,7 @@ def parse_consts(section: None) -> AQLDict:
     The consts section merely defines the NO_CHANGE const. So the section
     is merely a null value.
     """
-    return AQLDict(CONSTS, {CONSTS: AQLObject(section)})
+    return AQLDict(aent.CONSTS, {aent.CONSTS: AQLObject(section)})
 
 
 def parse_section(name: str, section: dict) -> AQLObject:
@@ -489,18 +474,12 @@ def load_yaml(yaml_str: str, **kwargs):
 
 
 AQL_PROG = 'AQL program'
-CONSTS = 'consts'
-BEFORE_QUERIES = 'before-queries'
-QUERIES = 'queries'
-JOIN = aent.JOIN
-POST_JOIN = 'post-join'
-DEF_PROG_EXEC_ORD = [CONSTS, BEFORE_QUERIES, QUERIES, JOIN, POST_JOIN]
 SECTIONS = {
-    CONSTS: parse_consts,
-    BEFORE_QUERIES: parse_before_queries,
-    QUERIES: parse_queries,
-    JOIN: parse_join,
-    POST_JOIN: parse_post_join
+    aent.CONSTS: parse_consts,
+    aent.BEFORE_QUERIES: parse_before_queries,
+    aent.QUERIES: parse_queries,
+    aent.JOIN: parse_join,
+    aent.POST_JOIN: parse_post_join
 }
 
 
@@ -511,7 +490,7 @@ def parse_aql(yaml_text: str, **kwargs) -> AQLProg:
     """
     yaml_prog = load_yaml(yaml_text, **kwargs)
     dct = get_dict_mbrs("Section parsing", yaml_prog, SECTIONS)
-    return AQLProg(AQL_PROG, dct, DEF_PROG_EXEC_ORD)
+    return AQLProg(AQL_PROG, dct)
 
 
 POST_JOIN_INSTR = {
