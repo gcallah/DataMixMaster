@@ -37,26 +37,34 @@ def test_req_pw_reset_token(user):
     """
     token = create_pw_reset_token(user.email)
     user = mdls.User.get(user.email)
-    assert hash_pw(user.pw_reset_salt, token) == user.pw_reset_tok
+    hashed_tok = hash_pw(user.pw_reset_salt, token)
+    assert hashed_tok == user.pw_reset_tok
+    assert hashed_tok == mdb_usr.fetch_user(user.email)[mdb_usr.PW_RES_TOK]
 
 
-def test_reset_pw(user):
+def test_reset_pw():
     """
     Tests that we reset a password in the correct circumstances.
     A test like this should never mention salts and so forth!
     """
-    token = create_pw_reset_token(user.email)
-    reset_pw(email=user.email, token=token, new_pw='new pw')
-    user = mdls.User.get(user.email)
-    assert user.password == hash_pw(user.salt, 'new pw')
+    user = create_test_user()
+    email = user[mdb_usr.EMAIL]
+    token = create_pw_reset_token(email)
+    reset_pw(email, token, 'new pw')
+    assert correct_pw(email, 'new pw')
 
 
-@pytest.mark.skip('Test was nonsense: relied on werkzeug exception.')
 def test_reset_wrong_token(user):
     """
-    Tests that we do not reset
+    Tests that we do not change the user's password if the token is
+    invalid.
     """
-    pass
+    orig_pw = user.password
+    token = create_pw_reset_token(user.email)
+    # TODO: The user_auth package should not raise HTTP exceptions.
+    with pytest.raises(wz.Unauthorized):
+        reset_pw(email=user.email, token="incorrect", new_pw='new pw')
+    assert not correct_pw(user.email, 'new pw')
 
 
 @pytest.mark.skip('Test was nonsense.')
