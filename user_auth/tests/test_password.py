@@ -60,16 +60,23 @@ def test_reset_wrong_token(user):
     invalid.
     """
     orig_pw = user.password
-    token = create_pw_reset_token(user.email)
+    create_pw_reset_token(user.email)
     # TODO: The user_auth package should not raise HTTP exceptions.
     with pytest.raises(wz.Unauthorized):
         reset_pw(email=user.email, token="incorrect", new_pw='new pw')
     assert not correct_pw(user.email, 'new pw')
 
 
-@pytest.mark.skip('Test was nonsense.')
-def test_expired_pw_reset_tok(mock_now, user):
+def test_expired_pw_reset_tok(user):
     """
     Test that we raise an error if the user's password reset token has expired.
     """
-    pass
+    orig_pw = user.password
+    token = create_pw_reset_token(user.email)
+    # TODO: The user_auth package should not raise HTTP exceptions.
+    with pytest.raises(wz.Unauthorized), mock.patch('user_auth.utils.now') as mock_now:
+        mock_now.return_value = user.issue_time + PW_RESET_TOK_TTL + timedelta(
+            minutes=1
+        )
+        reset_pw(email=user.email, token=token, new_pw='new pw')
+    assert not correct_pw(user.email, 'new pw')
