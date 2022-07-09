@@ -9,11 +9,9 @@ import pytest
 import werkzeug.exceptions as wz
 
 import data.users as mdb_usr
-import user_auth.models as mdls
 from user_auth.password import (
     correct_pw, create_pw_reset_token, hash_pw, reset_pw
 )
-from user_auth.signup import signup
 from user_auth.tests.helpers import gen_email, create_test_user, TEST_PW
 from user_auth.settings import PW_RESET_TOK_TTL
 
@@ -69,17 +67,18 @@ def test_reset_wrong_token(user):
     assert not correct_pw(user.email, 'new pw')
 
 
-def test_expired_pw_reset_tok(user):
+def test_expired_pw_reset_tok(tables):
     """
     Test that we raise an error if the user's password reset token has expired.
     """
-    orig_pw = user.password
-    token = create_pw_reset_token(user.email)
+    user = create_test_user()
+    orig_pw = user[mdb_usr.PASSWD]
+    token = create_pw_reset_token(user[mdb_usr.EMAIL])
     # TODO: The user_auth package should not raise HTTP exceptions.
     with pytest.raises(wz.Unauthorized), mock.patch('user_auth.utils.now') as mock_now:
-        user = mdls.User.get(user.email)
-        mock_now.return_value = user.pw_reset_tok_issue_time + PW_RESET_TOK_TTL + timedelta(
+        user = mdb_usr.fetch_user(user[mdb_usr.EMAIL])
+        mock_now.return_value = user[mdb_usr.PW_RES_TOK_ISS_TIME] + PW_RESET_TOK_TTL + timedelta(
             minutes=1
         )
-        reset_pw(email=user.email, token=token, new_pw='new pw')
-    assert not correct_pw(user.email, 'new pw')
+        reset_pw(email=user[mdb_usr.EMAIL], token=token, new_pw='new pw')
+    assert not correct_pw(user[mdb_usr.EMAIL], 'new pw')
