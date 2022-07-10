@@ -140,29 +140,17 @@ def update_key(email: str, new_key):
                    ISSUE_TIME, now())
 
 
-def is_passwd_valid(email: str, pw: str) -> True:
-    """
-    Checks that the user's entered password is valid. Returns false if
-    the password is invalid.
-    """
-    user = fetch_user(email)
-    if user.get(PASSWD, None) != hash_pw(user.get(SALT, "0"), pw):
-        return False
-    return True
-
-
-def update_pw_reset(email: str, salt, token):
+def update_pw_reset_token(email: str, salt: str, hashed_token: str):
     """
     Updates password resets for a given user email
     """
     dbc.update_fld(db_nm, USER_COLLECT, {EMAIL: email},
                    PW_RES_SALT, salt)
     dbc.update_fld(db_nm, USER_COLLECT, {EMAIL: email},
-                   PW_RES_TOK, hash_pw(salt, token))
+                   PW_RES_TOK, hashed_token)
     dbc.update_fld(db_nm, USER_COLLECT, {EMAIL: email},
                    PW_RES_TOK_ISS_TIME, now())
-    # mirrors user_auth.password.create_pw_reset_token()
-    return token, email
+    return hashed_token, email
 
 
 def update_pw(email, salt, hashed_pw):

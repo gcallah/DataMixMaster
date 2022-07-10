@@ -55,14 +55,14 @@ def create_pw_reset_token(email: str) -> \
     user = User.get(email)
     if not user:
         return None
+    hashed_token = hash_pw(salt, token)
     user.pw_reset_salt = salt
     user.pw_reset_tok_issue_time = utils.now()
-    user.pw_reset_tok = hash_pw(salt, token)
+    user.pw_reset_tok = hashed_token
     user.save()
-
     # TODO: password reset logic should be handled
     # in the user auth package.
-    usr.update_pw_reset(email, salt, token)  # push to mongo instance
+    usr.update_pw_reset_token(email, salt, hashed_token)
     return token
 
 
