@@ -13,7 +13,6 @@ from user_auth.models import User
 from user_auth.settings import PW_RESET_TOK_TTL
 
 import data.users as usr
-from common import log
 
 
 def hash_pw(salt: str, pw: str) -> str:
@@ -75,19 +74,18 @@ def reset_pw(email: str, token: str, new_pw: str):
     """
     Resets the user's password.
     """
-    if not _valid_reset_tok(email, token):
+    valid_sqlite = _valid_reset_tok(email, token)
+    valid_mongo = _valid_reset_tok(email, token, True)
+    if not valid_sqlite or not valid_mongo:
         raise wz.Unauthorized("Invalid authorization token.")
     user = User.get(email=email)
     salt = utils.gen_salt()
     user.password = hash_pw(salt, new_pw)
     user.salt = salt
     _nullify_pw_reset_token(user)
-    if _valid_reset_tok(email, token, True):
-        # TODO: clear reset token fields here.
-        usr.update_pw(email, salt, new_pw)
-    else:
-        log.log_info("Mongo has tried to reset invalid password token")
     user.save()
+    # TODO: clear reset token fields here.
+    usr.update_pw(email, salt, new_pw)
 
 
 def _nullify_pw_reset_token(user):
