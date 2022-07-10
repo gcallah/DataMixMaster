@@ -78,14 +78,14 @@ def reset_pw(email: str, token: str, new_pw: str):
     valid_mongo = _valid_reset_tok(email, token, True)
     if not valid_sqlite or not valid_mongo:
         raise wz.Unauthorized("Invalid authorization token.")
-    user = User.get(email=email)
     salt = utils.gen_salt()
-    user.password = hash_pw(salt, new_pw)
+    hashed_pw = hash_pw(salt, new_pw)
+    user = User.get(email=email)
+    user.password = hashed_pw
     user.salt = salt
     _nullify_pw_reset_token(user)
     user.save()
-    # TODO: clear reset token fields here.
-    usr.update_pw(email, salt, new_pw)
+    usr.update_pw(email, salt, hashed_pw)
 
 
 def _nullify_pw_reset_token(user):

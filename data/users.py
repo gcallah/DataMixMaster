@@ -165,7 +165,7 @@ def update_pw_reset(email: str, salt, token):
     return token, email
 
 
-def update_pw(email, salt, new_pw):
+def update_pw(email, salt, hashed_pw):
     """
     Updates a user's password (given an email)
     and then nullifies the reset salt/token/issue_time
@@ -173,7 +173,7 @@ def update_pw(email, salt, new_pw):
     dbc.update_fld(db_nm, USER_COLLECT, {EMAIL: email},
                    SALT, salt)
     dbc.update_fld(db_nm, USER_COLLECT, {EMAIL: email},
-                   PASSWD, hash_pw(salt, new_pw))
+                   PASSWD, hashed_pw)
     # nullify
     dbc.update_fld(db_nm, USER_COLLECT, {EMAIL: email},
                    PW_RES_SALT, "")
