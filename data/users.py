@@ -146,6 +146,8 @@ def update_pw_reset_token(email: str, salt: str, hashed_token: str):
                    PW_RES_SALT, salt)
     dbc.update_fld(db_nm, USER_COLLECT, {EMAIL: email},
                    PW_RES_TOK, hashed_token)
+    # TODO: this code should not decide the issue time -
+    # that's the user auth code's responsibility
     dbc.update_fld(db_nm, USER_COLLECT, {EMAIL: email},
                    PW_RES_TOK_ISS_TIME, now())
     return hashed_token, email

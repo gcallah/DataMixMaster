@@ -6,9 +6,7 @@ from hashlib import sha256
 import werkzeug.exceptions as wz
 import uuid
 import typing
-import data.users as mdb_usr
 import user_auth.utils as utils
-from user_auth.models import User
 from user_auth.settings import PW_RESET_TOK_TTL
 
 import data.users as usr
@@ -38,9 +36,9 @@ def _mongo_valid_pw(email: str, pw: str):
     if not user:
         return False
     return pw_matches(
-        user[mdb_usr.PASSWD],
+        user[usr.PASSWD],
         pw,
-        user[mdb_usr.SALT],
+        user[usr.SALT],
     )
 
 
@@ -49,18 +47,11 @@ def create_pw_reset_token(email: str) -> \
     """
     Generates a password reset token and saves it to the user.
     """
+    if not usr.user_exists(email):
+        return None
     token = _gen_token()
     salt = utils.gen_salt()
-    user = User.get(email)
-    if not user:
-        return None
     hashed_token = hash_pw(salt, token)
-    user.pw_reset_salt = salt
-    user.pw_reset_tok_issue_time = utils.now()
-    user.pw_reset_tok = hashed_token
-    user.save()
-    # TODO: password reset logic should be handled
-    # in the user auth package.
     usr.update_pw_reset_token(email, salt, hashed_token)
     return token
 
