@@ -3,10 +3,9 @@
 Contains login methods.
 """
 from user_auth.auth_key import set_auth_key
-from user_auth.models import User
 from user_auth.password import correct_pw
 
-import data.users as mdb_usr
+import data.users as usr
 
 
 def login(email, password):
@@ -30,6 +29,4 @@ def login(email, password):
 
 
 def incr_login(email: str):
-    mdb_usr.incr_login(email)
-    user = User.get(email)
-    user.incr_login()
+    usr.incr_login(email)
