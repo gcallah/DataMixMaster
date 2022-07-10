@@ -5,8 +5,6 @@ from datetime import datetime
 import common.log as lg
 
 import data.db_connect as dbc
-from user_auth.password import hash_pw
-from user_auth.settings import PW_RESET_TOK_TTL
 
 
 SUCCESS = 0
@@ -169,24 +167,3 @@ def update_pw(email, salt, hashed_pw):
                    PW_RES_TOK, "")
     dbc.update_fld(db_nm, USER_COLLECT, {EMAIL: email},
                    PW_RES_TOK_ISS_TIME, "")
-
-
-def valid_reset_tok(email, token):  # noqa CFQ004
-    """
-    Returns True if all True (else False)
-    - password reset token is not ""
-    - token issue time is not ""
-    - user's password reset token matches param(token)
-    - token elapse time < PW_RESET_TOK_TTL
-    """
-    # Note: check's string to avoid user.id issue with fetches
-    if not isinstance(email, str) or not user_exists(email):
-        return False
-    user = fetch_user(email)
-    if not user.get(PW_RES_TOK, "") or not user.get(PW_RES_TOK_ISS_TIME, ""):
-        return False
-    if hash_pw(user.get(PW_RES_SALT, ""), token) != user.get(PW_RES_TOK, ""):
-        return False
-    if (now() - user.get(PW_RES_TOK_ISS_TIME, "")) > PW_RESET_TOK_TTL:
-        return False
-    return True

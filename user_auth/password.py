@@ -6,7 +6,6 @@ from hashlib import sha256
 import werkzeug.exceptions as wz
 import uuid
 import typing
-
 import data.users as mdb_usr
 import user_auth.utils as utils
 from user_auth.models import User
@@ -96,7 +95,7 @@ def _nullify_pw_reset_token(user):
 
 def _valid_reset_tok(email: str, token: str, is_mongo=False) -> bool:
     if is_mongo:
-        return usr.valid_reset_tok(email, token)
+        return _mongo_valid_reset_tok(email, token)
     else:
         user = User.get(email=email)
         if not user.pw_reset_tok or not user.pw_reset_tok_issue_time:
@@ -104,6 +103,21 @@ def _valid_reset_tok(email: str, token: str, is_mongo=False) -> bool:
         if hash_pw(user.pw_reset_salt, token) != user.pw_reset_tok:
             return False
         return not _reset_tok_expired(user)
+
+
+def _mongo_valid_reset_tok(email, token):
+    user = usr.fetch_user(email)
+    if not user:
+        return False
+    pw_res_tok = user.get(usr.PW_RES_TOK)
+    issue_time = user.get(usr.PW_RES_TOK_ISS_TIME)
+    salt = user.get(usr.PW_RES_SALT)
+    if not pw_res_tok or not issue_time or not salt:
+        return False
+    hashed_token = hash_pw(salt, token)
+    if hashed_token != pw_res_tok:
+        return False
+    return utils.now() - issue_time <= PW_RESET_TOK_TTL
 
 
 def _reset_tok_expired(user):
