@@ -59,12 +59,13 @@ def test_reset_wrong_token(user):
     Tests that we do not change the user's password if the token is
     invalid.
     """
-    orig_pw = user.password
-    create_pw_reset_token(user.email)
+    user = create_test_user()
+    orig_pw = user[usr.PASSWD]
+    create_pw_reset_token(user[usr.EMAIL])
     # TODO: The user_auth package should not raise HTTP exceptions.
     with pytest.raises(wz.Unauthorized):
-        reset_pw(email=user.email, token="incorrect", new_pw='new pw')
-    assert not correct_pw(user.email, 'new pw')
+        reset_pw(email=user[usr.EMAIL], token="incorrect", new_pw='new pw')
+    assert not correct_pw(user[usr.EMAIL], 'new pw')
 
 
 def test_expired_pw_reset_tok(tables):

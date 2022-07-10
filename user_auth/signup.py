@@ -1,12 +1,10 @@
 from exceptions.exceptions import UserAlreadyExists
 
 from user_auth.login import login
-from user_auth.models import User
 from user_auth.password import hash_pw
 import user_auth.utils as utils
 
 import data.users as usr
-import common.log as lg
 
 
 def signup(email: str,
@@ -44,11 +42,7 @@ def signup(email: str,
 
 
 def _check_if_exists(email: str):
-    if sqlite_user := User.get(email):
-        lg.log_info(f"User with email {email} already exists in sqlite db.")
-    if mongo_user := usr.user_exists(email):
-        lg.log_info(f"User with email {email} already exists in mongo db.")
-    if sqlite_user or mongo_user:
+    if usr.user_exists(email):
         raise UserAlreadyExists("A user with that email already exists.")
 
 
@@ -61,16 +55,11 @@ def _create_user(email: str,
     Creates a user with a hashed password.
     """
     salt = utils.gen_salt()
-    # here we will ALSO create the Mongo user record.
-    usr.create_user(email.lower(),
-                    fname, lname,
-                    hash_pw(salt, pw),
-                    salt, org)
-    User(
-        email=email.lower(),
-        first_name=fname,
-        last_name=lname,
-        password=hash_pw(salt, pw),
-        salt=salt,
-        org=org
-    ).save()
+    usr.create_user(
+        email.lower(),
+        fname,
+        lname,
+        hash_pw(salt, pw),
+        salt,
+        org
+    )
