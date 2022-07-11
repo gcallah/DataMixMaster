@@ -185,6 +185,17 @@ def update_pay_prov_sid(email, session_id):
     )
 
 
+def clear_pay_prov_sid(sid):
+    assert isinstance(sid, str)
+    return dbc.update_fld(
+        db_nm,
+        USER_COLLECT,
+        {PAY_PROV_SID: sid},
+        PAY_PROV_SID,
+        None
+    )
+
+
 def create_test_user():
     return create_user(
         TEST_EMAIL,

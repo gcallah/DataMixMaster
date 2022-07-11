@@ -2,10 +2,12 @@
 For testing the stripe payments module.
 """
 import unittest.mock as mock
+import pytest
 
 import subscription.stripe_payments as sp
 import user_auth as ua
 import data.users as usr
+
 
 TEST_SESSION_ID = 'mock_session_id'
 TEST_CHECKOUT_URL = ''
@@ -14,6 +16,13 @@ TEST_TIER_ID = 91
 MOCK_PRICE = {
     ua.PAY_PROV_ID: 'test_id'
 }
+
+
+@pytest.fixture()
+def user():
+    usr.create_test_user()
+    yield usr.fetch_user(usr.TEST_EMAIL)
+    usr.del_user(usr.TEST_EMAIL)
 
 
 @mock.patch(
@@ -29,15 +38,15 @@ MOCK_PRICE = {
 )
 def test_setup_checkout_set_user_session_id(
         get_tier_price_json,
-        checkout_session
+        checkout_session,
+        user,
 ):
     """
-    Test that when we setup a checkout session, we also make a call
-    to save that session to the user database.
+    Test that when we setup a checkout session,
+    we save that session to the user database.
     """
-    usr.create_test_user()
-    sp.setup_checkout(usr.TEST_EMAIL, TEST_TIER_ID)
-    user = usr.fetch_user(usr.TEST_EMAIL)
+    sp.setup_checkout(user[usr.EMAIL], TEST_TIER_ID)
+    user = usr.fetch_user(user[usr.EMAIL])
     assert user[usr.PAY_PROV_SID] == TEST_SESSION_ID
 
 
