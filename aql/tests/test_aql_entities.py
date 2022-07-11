@@ -222,12 +222,14 @@ def test_index_spec_exec(new_index_spec):
     assert isinstance(new_index_spec.exec(**kwargs), aent.DataSet)
 
 
+GOOD_DS_KWARGS = {aent.DS: aent.TEST_DATA_SET}
+
+
 def test_default_col_specs_exec(new_def_col_specs):
     """
     We have a proper DataSet in kwargs.
     """
-    kwargs = {aent.DS: aent.TEST_DATA_SET}
-    assert isinstance(new_def_col_specs.exec(**kwargs), aent.DataSet)
+    assert isinstance(new_def_col_specs.exec(**GOOD_DS_KWARGS), aent.DataSet)
 
 
 def test_default_col_specs_bad_exec1(new_def_col_specs):
@@ -245,3 +247,8 @@ def test_default_col_specs_bad_exec2(new_def_col_specs):
     kwargs = {aent.DS: 'Not a DataSet!'}
     with pytest.raises(TypeError):
         new_def_col_specs.exec(**kwargs)
+
+
+def test_default_type_col_exec():
+    def_type = aent.DefTypeColTI('Any name should do.')
+    assert isinstance(def_type.exec(**GOOD_DS_KWARGS), aent.DataSet)
