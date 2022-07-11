@@ -5,6 +5,7 @@ import unittest.mock as mock
 
 import subscription.stripe_payments as sp
 import user_auth as ua
+import data.users as usr
 
 TEST_SESSION_ID = 'mock_session_id'
 TEST_CHECKOUT_URL = ''
@@ -23,26 +24,21 @@ MOCK_PRICE = {
     ),
 )
 @mock.patch(
-    'user_auth.set_pay_prov_sid'
-)
-@mock.patch(
     'user_auth.get_tier_price_json',
     return_value=MOCK_PRICE
 )
 def test_setup_checkout_set_user_session_id(
         get_tier_price_json,
-        set_pay_prov_sid,
         checkout_session
 ):
     """
     Test that when we setup a checkout session, we also make a call
     to save that session to the user database.
     """
-    sp.setup_checkout(TEST_EMAIL, TEST_TIER_ID)
-    set_pay_prov_sid.assert_called_once_with(
-        TEST_EMAIL,
-        TEST_SESSION_ID
-    )
+    usr.create_test_user()
+    sp.setup_checkout(usr.TEST_EMAIL, TEST_TIER_ID)
+    user = usr.fetch_user(usr.TEST_EMAIL)
+    assert user[usr.PAY_PROV_SID] == TEST_SESSION_ID
 
 
 @mock.patch('user_auth.clear_pay_prov_sid')

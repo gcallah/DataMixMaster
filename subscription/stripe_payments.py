@@ -11,6 +11,7 @@ import copy
 
 import user_auth as ua
 import common.log as lg
+import data.users as usr
 
 # safe to put the public key in code; solely used to identify us with Stripe
 _STRIPE_TEST_PUB_KEY = 'pk_test_51Jcxu6Lvefq2QYR0eUOFI0XvMa3DbcT1KVTP7A4J7HOFnEAzGybUanl0Bh1ucm2u9yc9ChXAtYYV9vuhXahS6se000GcAfLIkn'  # noqa
@@ -71,7 +72,7 @@ def setup_checkout(user_email: str, tier_id: int) -> str:
 
 def _set_user_session(user_email: str,
                       session_id: str) -> None:
-    return ua.set_pay_prov_sid(user_email, session_id)
+    usr.update_pay_prov_sid(user_email, session_id)
 
 
 def _get_price(tier_id: int):

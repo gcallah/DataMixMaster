@@ -25,6 +25,7 @@ ISSUE_TIME = 'issue_time'
 PW_RES_TOK = 'pw_reset_tok'
 PW_RES_TOK_ISS_TIME = 'pw_reset_tok_issue_time'
 PW_RES_SALT = 'pw_reset_salt'
+PAY_PROV_SID = 'pay_prov_session_id'
 
 dbc.connectDB()
 
@@ -172,6 +173,16 @@ def update_pw(email, salt, hashed_pw):
 
 
 TEST_EMAIL = 'test_user@koukoudata.com'
+
+
+def update_pay_prov_sid(email, session_id):
+    return dbc.update_fld(
+        db_nm,
+        USER_COLLECT,
+        {EMAIL: email},
+        PAY_PROV_SID,
+        session_id
+    )
 
 
 def create_test_user():
