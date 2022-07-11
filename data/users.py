@@ -169,3 +169,19 @@ def update_pw(email, salt, hashed_pw):
                    PW_RES_TOK, "")
     dbc.update_fld(db_nm, USER_COLLECT, {EMAIL: email},
                    PW_RES_TOK_ISS_TIME, "")
+
+
+TEST_EMAIL = 'test_user@koukoudata.com'
+
+
+def create_test_user():
+    return create_user(
+        TEST_EMAIL,
+        'test',
+        'user',
+        # NOTE: this password isn't hashed
+        # so this test user won't have a valid password
+        'a password',
+        'a salt',
+        'an org'
+    )
