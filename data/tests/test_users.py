@@ -54,8 +54,8 @@ def test_user_exists():
 
 def test_create_user():
     ret = usr.create_user(KNOWN_TEST_USER, TEST_FN,
-                               TEST_LN, VALID_PASSWD,
-                               TEST_SALT, TEST_ORG)
+                          TEST_LN, VALID_PASSWD,
+                          TEST_SALT, TEST_ORG)
     # assert(usr.create_user(KNOWN_TEST_USER, VALID_PASSWD)
     #        == usr.EMAIL_EXISTS)
     # assert(usr.create_user(gen_new_user_email(),
@@ -63,3 +63,23 @@ def test_create_user():
     #                        == usr.SUCCESS)
     assert ret == usr.SUCCESS
     usr.del_user(KNOWN_TEST_USER)
+
+
+TEST_PAY_PROV_SID = 'test pay prov sid'
+
+
+def test_update_pay_prov_sid():
+    usr.create_test_user()
+    usr.update_pay_prov_sid(usr.TEST_EMAIL, TEST_PAY_PROV_SID)
+    user = usr.fetch_user(usr.TEST_EMAIL)
+    assert user[usr.PAY_PROV_SID] == TEST_PAY_PROV_SID
+    usr.del_user(usr.TEST_EMAIL)
+
+
+def test_clear_pay_prov_sid():
+    usr.create_test_user()
+    usr.update_pay_prov_sid(usr.TEST_EMAIL, TEST_PAY_PROV_SID)
+    usr.clear_pay_prov_sid(TEST_PAY_PROV_SID)
+    user = usr.fetch_user(usr.TEST_EMAIL)
+    assert user[usr.PAY_PROV_SID] == None
+    usr.del_user(usr.TEST_EMAIL)
