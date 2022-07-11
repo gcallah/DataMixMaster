@@ -416,6 +416,7 @@ class DefTypeColTI(AQLObject):
         At this point, the DataSet is a single column entity.
         Thus we can just check col 0!
         """
+        check_for_data_set(kwargs)
         dset = newds.retype_cols(kwargs[DS], DEF_TYPE)
         if not dset.is_col_all_null(0):
             return dset
