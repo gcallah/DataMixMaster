@@ -4,6 +4,7 @@ dtypes... but since we are dealing just with time series data, we are renaming
 it `freq`. But the transition may be a little painful, and some `stype` lingo
 might survive a little while.
 """
+import re
 
 STYPE = 'stype'
 FREQ = 'freq'
@@ -48,29 +49,19 @@ FREQ_MAP = {
 
 VALID_FREQS = list(ALT_VAL_TO_VAL.keys())
 
+valid_units_str = ''
+for unit in VALID_DATE_UNITS:
+    valid_units_str += unit
+valid_shifts = re.compile(rf'-*[0-9]+[{valid_units_str}]')
+
 
 def is_valid_date_shift(shift: str):  # noqa CFQ004
     """
     This probably all could (and should) be done with a regex!
     """
-    if len(shift) < 2:
-        return False
-    if shift[0] == '-':  # minus sign OK to start!
-        if len(shift) < 3:
-            return False
-        shift = shift[1:]
-    if not shift[0].isdigit():  # at least one digit!
-        return False
-    i = 1
-    while i < len(shift) and shift[i].isdigit():
-        i += 1
-    if i >= len(shift):
-        return False
-    if shift[i] not in VALID_DATE_UNITS:
-        return False
-    if len(shift) > (i + 1):
-        return False
-    return True
+    if valid_shifts.fullmatch(shift) is not None:
+        return True
+    return False
 
 
 def get_freq_map() -> dict:

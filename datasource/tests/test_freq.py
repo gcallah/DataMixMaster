@@ -15,6 +15,30 @@ BAD_FREQ = 'BAD FREQ!!!!'
 FREQ_LEN = 2  # all freqs should map to 2 char strings
 
 
+def test_is_valid_date_shift1():
+    assert frq.is_valid_date_shift('1M')
+
+
+def test_is_valid_date_shift2():
+    assert frq.is_valid_date_shift('-1M')
+
+
+def test_is_valid_date_shift3():
+    assert frq.is_valid_date_shift('-9999Y')
+
+
+def test_is_invalid_date_shift1():
+    assert not frq.is_valid_date_shift('1F')
+
+
+def test_is_invalid_date_shift2():
+    assert not frq.is_valid_date_shift('-1')
+
+
+def test_is_invalid_date_shift3():
+    assert not frq.is_valid_date_shift('Y')
+
+
 def test_freq_good_init():
     for freq in frq.VALID_FREQS:
         assert isinstance(frq.Freq(freq), frq.Freq)
