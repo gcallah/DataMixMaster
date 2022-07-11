@@ -815,7 +815,7 @@ TEST_RESP_JSON = prsp.TEST_RESP_JSON
 TEST_DATA_LIST = [1, 2, 3]
 
 TEST_DATE_INDEX = di.DateIndex(start=TEST_START_DATE,
-                               periods=3,
+                               periods=len(TEST_DATA_LIST),
                                freq=frq.ALT_MONTHLY,
                                name=dtyp.DATE)
 

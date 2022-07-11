@@ -13,11 +13,10 @@ import report.data_set as ds
 import aql
 import aql.new_ds_from_old as newds
 
-from exceptions.exceptions import BadQueryError
-
 
 DS = 'DataSet'
 DSS = 'DataSets'
+TEST_DATA_SET = ds.TEST_DS1
 DataSet = ds.DataSet
 DEF_ORIGIN = 'start_day'
 TAB_STOP = 4
@@ -28,6 +27,13 @@ DEF_TYPE = col.FLOAT64
 JOIN = 'join'
 ROW_JOINS = 'row-joins'
 JOIN_ORDER = [ROW_JOINS]
+
+FREQ = 'freq'
+ORIGIN = 'origin'
+FUNC = 'func'
+CLOSED = 'closed'
+LABEL = 'label'
+NAME = 'name'
 
 
 class AQLObject:
@@ -284,6 +290,14 @@ SHIFT = 'shift'
 VALID_INDEX_COMPS = [IndexShift]
 
 
+def check_for_data_set(kwargs):
+    if DS not in kwargs:
+        raise ValueError('IndexSpec.exec() must be passed a DataSet.')
+    if not isinstance(kwargs[DS], ds.DataSet):
+        raise TypeError('Bad type for DS arg to IndexSpec: '
+                        + f'{type(kwargs[DS])=}')
+
+
 class IndexSpec(AQLDict):
     """
     Holds Index Spec. Details transformations to be done on a DataSet.
@@ -296,13 +310,14 @@ class IndexSpec(AQLDict):
         super().__init__(name, components)
 
     def exec(self, **kwargs) -> ds.DataSet:
+        check_for_data_set(kwargs)
         ret = kwargs.copy()
         for k in self.components:
             ret[DS] = self.components[k].exec(**ret)
         return ret[DS]
 
 
-class AQLRowSpec(AQLList):
+class RowSpec(AQLList):
     """
     A list of criteria to filter out a DataSet's rows.
     """
@@ -313,7 +328,7 @@ class AQLRowSpec(AQLList):
         return kwargs[DS]
 
 
-class AQLRowCond(AQLField):
+class RowCond(AQLField):
     """
     Holds row filter condition.
     """
@@ -365,7 +380,6 @@ def _type_all(dset: ds.DataSet) -> ds.DataSet:
 
 
 def _get_origin(**kwargs):
-    from aql.parse import ORIGIN
     if DSS in kwargs and len(kwargs[DSS]) > 0:
         return kwargs[DSS][0].get_last_date()
     return kwargs.get(ORIGIN, DEF_ORIGIN)
@@ -382,7 +396,7 @@ class DefaultColSpecs(AQLObject):
         DataSet's frequency, then applies a default transformation.
         """
         lg.log_debug("Exec'ing default column specs")
-        from aql.parse import FREQ
+        check_for_data_set(kwargs)
         dset = kwargs[DS].copy()
         if not (freq := kwargs.get(FREQ)):
             return dset
@@ -428,9 +442,8 @@ class AQLColSpec(PipelineAQLDict):
     Column Transformation Instructions for just one DataSet column.
     """
     def __init__(self, name, components, order):
-        from aql.parse import NAME
         if NAME not in components:
-            raise BadQueryError(f"Col Spec missing required field: {NAME}.")
+            raise ValueError(f"Col Spec missing required field: {NAME}.")
         super().__init__(name, components, order)
 
     def exec(self, **kwargs):
@@ -477,7 +490,6 @@ class ResampleColTI(AQLDict):
         """
         Resamples a DataSet column.
         """
-        from aql.parse import FREQ, FUNC, ORIGIN, CLOSED, LABEL
         kwargs.copy()
         resample_params = super().exec(**kwargs)
         kwargs.update(resample_params)

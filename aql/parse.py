@@ -20,8 +20,8 @@ import aql.aql_entities as aent
 from aql.aql_entities import (
     AQLProg, AQLObject, AQLDict, AQLList, AQLRowJoin, AQLRowJoins, AQLJoin,
     ResampleColTI, NameColTI, TypeColTI, FormatColTI, AQLTitle, AQLStart,
-    AQLFilter, AQLPostJoin, RenameColTI, AQLColSpec, AQLColSpecs, AQLRowCond,
-    AQLRowSpec, IndexShift, IndexSpec, AQLSourceID, AQLQuery, AQLField,
+    AQLFilter, AQLPostJoin, RenameColTI, AQLColSpec, AQLColSpecs, RowCond,
+    RowSpec, IndexShift, IndexSpec, AQLSourceID, AQLQuery, AQLField,
     AQLQueries, AQLOrient, AQLSort
 )
 # it is OK if we have say one name to use `from`... it is terrible when we
@@ -186,9 +186,9 @@ def parse_func(ti: str) -> AQLObject:
     return AQLField(FUNC, ti)
 
 
-FUNC = 'func'
-CLOSED = 'closed'
-LABEL = 'label'
+FUNC = aent.FUNC
+CLOSED = aent.CLOSED
+LABEL = aent.LABEL
 RESAMPLE_PARAM = {
     FUNC: parse_func,
     CLOSED: parse_closed,
@@ -243,12 +243,12 @@ def get_dict_mbrs(section: str, cmnds: dict, valid_cmnds: dict) -> dict:
 
 
 COL_TI = 'col trans inst'
-NAME = 'name'
+NAME = aent.NAME
 TYPE = 'type'
 RENAME = 'rename'
 FORMAT = 'format'
 RESAMPLE = 'resample'
-DEF_COL_TIS_ORDER = [NAME, TYPE, RESAMPLE, FORMAT, RENAME]
+COL_TIS_ORDER = [NAME, TYPE, RESAMPLE, FORMAT, RENAME]
 COL_TIS = {
     NAME: parse_name,
     TYPE: parse_type,
@@ -265,7 +265,7 @@ def parse_col_TIs(ti: dict) -> AQLDict:
     """
     # print("In parse_col_TIs")
     dct = get_dict_mbrs("Column transforms", ti, COL_TIS)
-    return AQLColSpec(COL_TI, dct, DEF_COL_TIS_ORDER)
+    return AQLColSpec(COL_TI, dct, COL_TIS_ORDER)
 
 
 def parse_col_spec(col_spec: dict) -> AQLColSpecs:
@@ -279,15 +279,15 @@ def parse_col_spec(col_spec: dict) -> AQLColSpecs:
     return AQLColSpecs(aent.COLS, lst)
 
 
-def parse_row_cond(ti: str) -> AQLRowCond:
+def parse_row_cond(ti: str) -> RowCond:
     """
     A row condition is a string.
     """
     # print("In cond")
-    return AQLRowCond(aent.ROW_COND, ti)
+    return RowCond(aent.ROW_COND, ti)
 
 
-def parse_row_spec(row_spec: list) -> AQLRowSpec:
+def parse_row_spec(row_spec: list) -> RowSpec:
     """
     The row spec is a list of row conditions.
     """
@@ -295,7 +295,7 @@ def parse_row_spec(row_spec: list) -> AQLRowSpec:
     lst = []
     for elm in row_spec:
         lst.append(parse_row_cond(elm))
-    return AQLRowSpec(aent.ROWS, lst)
+    return RowSpec(aent.ROWS, lst)
 
 
 def parse_index_shift(ti: str) -> IndexShift:
@@ -383,8 +383,8 @@ def parse_freq(feature: str) -> AQLObject:
     return AQLObject(feature)
 
 
-FREQ = 'freq'
-ORIGIN = 'origin'
+FREQ = aent.FREQ
+ORIGIN = aent.ORIGIN
 FEATURES = {
     FREQ: parse_freq,
     ORIGIN: parse_origin

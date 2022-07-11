@@ -17,6 +17,16 @@ def new_aql_obj():
     return aent.AQLObject(TEST_NAME)
 
 
+@pytest.fixture(scope='function')
+def new_index_spec():
+    return aent.IndexSpec(TEST_NAME, {'shift': GOOD_INDEX_SHIFT})
+
+
+@pytest.fixture(scope='function')
+def new_def_col_specs():
+    return aent.DefaultColSpecs(TEST_NAME)
+
+
 def test_aql_obj_init():
     assert isinstance(aent.AQLObject(TEST_NAME), aent.AQLObject)
 
@@ -188,3 +198,50 @@ def test_index_spec_init():
 def test_index_spec_bad_init():
     with pytest.raises(TypeError):
         aent.IndexSpec(TEST_NAME, {'shift': 'Something bad!'})
+
+
+def test_index_spec_bad_exec1(new_index_spec):
+    """
+    Test exec() missing a 'DS' key value.
+    """
+    with pytest.raises(ValueError):
+        new_index_spec.exec(floobie='woobie', scooby='doo')
+
+
+def test_index_spec_bad_exec2(new_index_spec):
+    """
+    exec() 'DS' key value does not point to a DataSet.
+    """
+    kwargs = {aent.DS: 'Not a DataSet!'}
+    with pytest.raises(TypeError):
+        new_index_spec.exec(**kwargs)
+
+
+def test_index_spec_exec(new_index_spec):
+    kwargs = {aent.DS: aent.TEST_DATA_SET}
+    assert isinstance(new_index_spec.exec(**kwargs), aent.DataSet)
+
+
+def test_default_col_specs_exec(new_def_col_specs):
+    """
+    We have a proper DataSet in kwargs.
+    """
+    kwargs = {aent.DS: aent.TEST_DATA_SET}
+    assert isinstance(new_def_col_specs.exec(**kwargs), aent.DataSet)
+
+
+def test_default_col_specs_bad_exec1(new_def_col_specs):
+    """
+    No DS key in kwargs.
+    """
+    with pytest.raises(ValueError):
+        new_def_col_specs.exec(floobie='woobie', scooby='doo')
+
+
+def test_default_col_specs_bad_exec2(new_def_col_specs):
+    """
+    DS key value is not a DataSet.
+    """
+    kwargs = {aent.DS: 'Not a DataSet!'}
+    with pytest.raises(TypeError):
+        new_def_col_specs.exec(**kwargs)

@@ -89,14 +89,6 @@ class UnknownSubprocessError(ExceptionWithCodeAndMsg):
         super().__init__(BAD_REQUEST, message)
 
 
-class BadQueryError(ExceptionWithCodeAndMsg):
-    """
-    Raised when we try to process a bad AQL query.
-    """
-    def __init__(self, message):
-        super().__init__(BAD_REQUEST, message)
-
-
 class UnknownPostFilterKind(ExceptionWithCodeAndMsg):
     """
     Raised there's a request to filter a post-join dataset using an unknown
