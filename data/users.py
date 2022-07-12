@@ -224,7 +224,7 @@ def create_test_user():
     )
 
 
-def create_test_user_with_pay_prov_sid():
+def create_test_user_with_pay_prov_sid(sid=TEST_PAY_PROV_SID):
     create_user(
         TEST_EMAIL,
         'test',
@@ -240,5 +240,5 @@ def create_test_user_with_pay_prov_sid():
         USER_COLLECT,
         {EMAIL: TEST_EMAIL},
         PAY_PROV_SID,
-        TEST_PAY_PROV_SID,
+        sid,
     )

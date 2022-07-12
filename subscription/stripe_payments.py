@@ -160,11 +160,11 @@ def _handle_check_comp(event: dict):
     """
     Handles checkout complete event.
     """
-    ua.set_user_pay_prov_id(
-        sid=_get_check_sid(event),
-        user_pay_prov_id=_get_cust_id(event)
+    usr.update_pay_prov_user_id(
+        _get_check_sid(event),
+        _get_cust_id(event),
     )
-    ua.clear_pay_prov_sid(_get_check_sid(event))
+    usr.clear_pay_prov_sid(_get_check_sid(event))
 
 
 def _handle_check_exp(event: dict):
