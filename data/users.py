@@ -26,6 +26,7 @@ PW_RES_TOK = 'pw_reset_tok'
 PW_RES_TOK_ISS_TIME = 'pw_reset_tok_issue_time'
 PW_RES_SALT = 'pw_reset_salt'
 PAY_PROV_SID = 'pay_prov_session_id'
+PAY_PROV_USER_ID = 'pay_prov_user_id'
 
 dbc.connectDB()
 
@@ -172,9 +173,6 @@ def update_pw(email, salt, hashed_pw):
                    PW_RES_TOK_ISS_TIME, "")
 
 
-TEST_EMAIL = 'test_user@koukoudata.com'
-
-
 def update_pay_prov_sid(email, session_id):
     return dbc.update_fld(
         db_nm,
@@ -196,6 +194,23 @@ def clear_pay_prov_sid(sid):
     )
 
 
+def update_pay_prov_user_id(sid: str, pay_prov_user_id: str):
+    """
+    Identifies a user by his session id and sets his payment provider id.
+    """
+    return dbc.update_fld(
+        db_nm,
+        USER_COLLECT,
+        {PAY_PROV_SID: sid},
+        PAY_PROV_USER_ID,
+        pay_prov_user_id,
+    )
+
+
+TEST_EMAIL = 'test_user@koukoudata.com'
+TEST_PAY_PROV_SID = 'test pay prov sid'
+
+
 def create_test_user():
     return create_user(
         TEST_EMAIL,
@@ -206,4 +221,24 @@ def create_test_user():
         'a password',
         'a salt',
         'an org'
+    )
+
+
+def create_test_user_with_pay_prov_sid():
+    create_user(
+        TEST_EMAIL,
+        'test',
+        'user',
+        # NOTE: this password isn't hashed
+        # so this test user won't have a valid password
+        'a password',
+        'a salt',
+        'an org'
+    )
+    dbc.update_fld(
+        db_nm,
+        USER_COLLECT,
+        {EMAIL: TEST_EMAIL},
+        PAY_PROV_SID,
+        TEST_PAY_PROV_SID,
     )
