@@ -2,6 +2,9 @@
 This module serves as our interface to Stripe.
 
 todo: rename module to "payment_provider"
+
+WARNING: This module is in the middle of switching DBs -
+it's not yet ready for prod use.
 """
 
 import stripe
