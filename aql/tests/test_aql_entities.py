@@ -27,6 +27,11 @@ def new_def_col_specs():
     return aent.DefaultColSpecs(TEST_NAME)
 
 
+@pytest.fixture(scope='function')
+def new_def_type_col():
+    return aent.DefaultTypeCol(TEST_NAME)
+
+
 def test_aql_obj_init():
     assert isinstance(aent.AQLObject(TEST_NAME), aent.AQLObject)
 
@@ -250,5 +255,27 @@ def test_default_col_specs_bad_exec2(new_def_col_specs):
 
 
 def test_default_type_col_exec():
-    def_type = aent.DefTypeColTI('Any name should do.')
+    def_type = aent.DefaultTypeCol('Any name should do.')
     assert isinstance(def_type.exec(**GOOD_DS_KWARGS), aent.DataSet)
+
+
+def test_default_type_col_bad_exec1(new_def_type_col):
+    """
+    No DS key in kwargs.
+    """
+    with pytest.raises(ValueError):
+        new_def_type_col.exec(floobie='woobie', scooby='doo')
+
+
+def test_default_type_col_bad_exec2(new_def_type_col):
+    """
+    DS key value is not a DataSet.
+    """
+    kwargs = {aent.DS: 'Not a DataSet!'}
+    with pytest.raises(TypeError):
+        new_def_type_col.exec(**kwargs)
+
+
+def test_col_spec_bad_init_no_name():
+    with pytest.raises(ValueError):
+        aent.ColSpec(TEST_NAME, {'bad': 'components'})

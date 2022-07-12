@@ -137,6 +137,15 @@ class AQLField(AQLObject):
         lg.log_info(" "*(indent+TAB_STOP) + str(self.value))
 
 
+def _validate_comps(name, components, valid_comps, mandatory=None):
+    if mandatory is not None:
+        if mandatory not in components:
+            raise ValueError(f'{name=} components must include {mandatory=}.')
+    for comp in components:
+        if comp not in valid_comps:
+            raise ValueError(f'Invalid component: {comp=}')
+
+
 class AQLList(AQLObject):
     """
     A List of AQL Objects.
@@ -228,11 +237,7 @@ class AQLQuery(PipelineAQLDict):
     Holds query to fetch and transform a DataSet from a single source.
     """
     def __init__(self, name, components, order=QUERY_SPEC_ORDER):
-        if ID not in components:
-            raise ValueError('AQLQuery components must include an API ID.')
-        for comp in components:
-            if comp not in QUERY_SPEC_ORDER:
-                raise ValueError(f'Invalid query param: {comp=}')
+        _validate_comps(name, components, QUERY_SPEC_ORDER, mandatory=ID)
         super().__init__(name, components, order)
         if COLS not in self.components:
             self.components[COLS] = DefaultColSpecs(DEF_COL_SPECS_NM)
@@ -290,7 +295,7 @@ SHIFT = 'shift'
 VALID_INDEX_COMPS = [IndexShift]
 
 
-def check_for_data_set(kwargs):
+def _check_for_data_set(kwargs):
     if DS not in kwargs:
         raise ValueError('IndexSpec.exec() must be passed a DataSet.')
     if not isinstance(kwargs[DS], ds.DataSet):
@@ -310,7 +315,7 @@ class IndexSpec(AQLDict):
         super().__init__(name, components)
 
     def exec(self, **kwargs) -> ds.DataSet:
-        check_for_data_set(kwargs)
+        _check_for_data_set(kwargs)
         ret = kwargs.copy()
         for k in self.components:
             ret[DS] = self.components[k].exec(**ret)
@@ -367,7 +372,7 @@ def _resample_all(dset: ds.DataSet,
 
 
 def _type_one(dset: ds.DataSet, col_nm: str) -> ds.DataSet:
-    return DefTypeColTI(
+    return DefaultTypeCol(
         name=DEF_COL_TYPE_TI_NM
     ).exec(**{DS: newds.select_col(dset, col_nm)})
 
@@ -396,7 +401,7 @@ class DefaultColSpecs(AQLObject):
         DataSet's frequency, then applies a default transformation.
         """
         lg.log_debug("Exec'ing default column specs")
-        check_for_data_set(kwargs)
+        _check_for_data_set(kwargs)
         dset = kwargs[DS].copy()
         if not (freq := kwargs.get(FREQ)):
             return dset
@@ -406,7 +411,7 @@ class DefaultColSpecs(AQLObject):
         )
 
 
-class DefTypeColTI(AQLObject):
+class DefaultTypeCol(AQLObject):
     """
     Applies a default type-casting option.
     """
@@ -416,7 +421,7 @@ class DefTypeColTI(AQLObject):
         At this point, the DataSet is a single column entity.
         Thus we can just check col 0!
         """
-        check_for_data_set(kwargs)
+        _check_for_data_set(kwargs)
         dset = newds.retype_cols(kwargs[DS], DEF_TYPE)
         if not dset.is_col_all_null(0):
             return dset
@@ -424,7 +429,7 @@ class DefTypeColTI(AQLObject):
         return kwargs[DS]
 
 
-class AQLColSpecs(AQLList):
+class ColSpecs(AQLList):
     """
     Holds a list of Column Transformation Instructions.
     """
@@ -438,13 +443,19 @@ class AQLColSpecs(AQLList):
         return ds.join_cols(cols)
 
 
-class AQLColSpec(PipelineAQLDict):
+TYPE = 'type'
+RENAME = 'rename'
+FORMAT = 'format'
+RESAMPLE = 'resample'
+COL_TIS_ORDER = [NAME, TYPE, RESAMPLE, FORMAT, RENAME]
+
+
+class ColSpec(PipelineAQLDict):
     """
     Column Transformation Instructions for just one DataSet column.
     """
-    def __init__(self, name, components, order):
-        if NAME not in components:
-            raise ValueError(f"Col Spec missing required field: {NAME}.")
+    def __init__(self, name, components, order=COL_TIS_ORDER):
+        _validate_comps(name, components, COL_TIS_ORDER, mandatory=NAME)
         super().__init__(name, components, order)
 
     def exec(self, **kwargs):

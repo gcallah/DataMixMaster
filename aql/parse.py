@@ -20,7 +20,7 @@ import aql.aql_entities as aent
 from aql.aql_entities import (
     AQLProg, AQLObject, AQLDict, AQLList, AQLRowJoin, AQLRowJoins, AQLJoin,
     ResampleColTI, NameColTI, TypeColTI, FormatColTI, AQLTitle, AQLStart,
-    AQLFilter, AQLPostJoin, RenameColTI, AQLColSpec, AQLColSpecs, RowCond,
+    AQLFilter, AQLPostJoin, RenameColTI, ColSpec, ColSpecs, RowCond,
     RowSpec, IndexShift, IndexSpec, AQLSourceID, AQLQuery, AQLField,
     AQLQueries, AQLOrient, AQLSort
 )
@@ -233,7 +233,7 @@ def parse_name(ti: str) -> NameColTI:
     return NameColTI(NAME, ti)
 
 
-def get_dict_mbrs(section: str, cmnds: dict, valid_cmnds: dict) -> dict:
+def map_cmnd_to_func(section: str, cmnds: dict, valid_cmnds: dict) -> dict:
     dct = dict()
     for key in cmnds:
         if key not in valid_cmnds:
@@ -244,11 +244,10 @@ def get_dict_mbrs(section: str, cmnds: dict, valid_cmnds: dict) -> dict:
 
 COL_TI = 'col trans inst'
 NAME = aent.NAME
-TYPE = 'type'
-RENAME = 'rename'
-FORMAT = 'format'
-RESAMPLE = 'resample'
-COL_TIS_ORDER = [NAME, TYPE, RESAMPLE, FORMAT, RENAME]
+TYPE = aent.TYPE
+RENAME = aent.RENAME
+FORMAT = aent.FORMAT
+RESAMPLE = aent.RESAMPLE
 COL_TIS = {
     NAME: parse_name,
     TYPE: parse_type,
@@ -258,17 +257,17 @@ COL_TIS = {
 }
 
 
-def parse_col_TIs(ti: dict) -> AQLDict:
+def parse_col_TIs(tis: dict) -> AQLDict:
     """
     Col Transformation Instructions are a dictionary of col instructions. So:
         COL_TIS_NAME: COL_TIS_BODY
     """
     # print("In parse_col_TIs")
-    dct = get_dict_mbrs("Column transforms", ti, COL_TIS)
-    return AQLColSpec(COL_TI, dct, COL_TIS_ORDER)
+    col_tis = map_cmnd_to_func("Column transforms", tis, COL_TIS)
+    return ColSpec(COL_TI, col_tis)
 
 
-def parse_col_spec(col_spec: dict) -> AQLColSpecs:
+def parse_col_spec(col_spec: dict) -> ColSpecs:
     """
     The column spec is a list of column transformation instructions.
     """
@@ -276,7 +275,7 @@ def parse_col_spec(col_spec: dict) -> AQLColSpecs:
     lst = []
     for elm in col_spec:
         lst.append(parse_col_TIs(elm))
-    return AQLColSpecs(aent.COLS, lst)
+    return ColSpecs(aent.COLS, lst)
 
 
 def parse_row_cond(ti: str) -> RowCond:
@@ -293,8 +292,8 @@ def parse_row_spec(row_spec: list) -> RowSpec:
     """
     # print("In parse_rows")
     lst = []
-    for elm in row_spec:
-        lst.append(parse_row_cond(elm))
+    for cond in row_spec:
+        lst.append(parse_row_cond(cond))
     return RowSpec(aent.ROWS, lst)
 
 
@@ -318,7 +317,7 @@ def parse_index(index_spec: dict) -> AQLDict:
         INDEX_TRANS_NAME: INDEX_TRANS_BODY
     """
     # print(f"In parse_index {index_spec}")
-    dct = get_dict_mbrs("Index section", index_spec, INDEX_TIS)
+    dct = map_cmnd_to_func("Index section", index_spec, INDEX_TIS)
     return IndexSpec(aent.INDEX, dct)
 
 
@@ -489,8 +488,8 @@ def parse_aql(yaml_text: str, **kwargs) -> AQLProg:
         Section
     """
     yaml_prog = load_yaml(yaml_text, **kwargs)
-    dct = get_dict_mbrs("Section parsing", yaml_prog, SECTIONS)
-    return AQLProg(AQL_PROG, dct)
+    commands = map_cmnd_to_func("Section parsing", yaml_prog, SECTIONS)
+    return AQLProg(AQL_PROG, commands)
 
 
 POST_JOIN_INSTR = {
