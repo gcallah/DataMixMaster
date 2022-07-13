@@ -11,7 +11,6 @@ SUCCESS = 0
 EMAIL_EXISTS = -1
 EMAIL_DOESNT_EXIST = -2
 
-db_nm = dbc.get_db_variant('userDB')
 USER_COLLECT = 'users'
 FIRST_NM = 'first_name'
 LAST_NM = 'last_name'
@@ -28,7 +27,9 @@ PW_RES_SALT = 'pw_reset_salt'
 PAY_PROV_SID = 'pay_prov_session_id'
 PAY_PROV_USER_ID = 'pay_prov_user_id'
 
-dbc.connectDB()
+
+# In the future, maybe we handle this differently.
+db_nm = dbc.setup_connection(dbc.API_DB)
 
 
 def now():
