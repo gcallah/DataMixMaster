@@ -6,6 +6,8 @@ TEST_PRICE_NM = 'test price'
 TEST_AMT_CENTS = 20
 TEST_PAY_PROV_ID = 'test pay prov id'
 
+NON_EXTANT_PRICE_NM = 'non extant price'
+
 
 @pytest.fixture(scope='function')
 def price():
@@ -22,8 +24,8 @@ def test_fetch_price(price):
 
 
 def test_price_exists(price):
-    assert prc.price_exists(TEST_PRICE_NM) is True
-    assert prc.price_exists('non extant price') is False
+    assert prc.price_exists(TEST_PRICE_NM)
+    assert not prc.price_exists(NON_EXTANT_PRICE_NM)
 
 
 def test_create_price_already_exists(price):
@@ -31,6 +33,11 @@ def test_create_price_already_exists(price):
     assert ret == prc.PRICE_EXISTS
 
 
-def test_del_price():
-    # TODO: Write test.
-    pass
+def test_del_price(price):
+    prc.del_price(TEST_PRICE_NM)
+    assert not prc.price_exists(TEST_PRICE_NM)
+
+
+def test_del_price_but_no_price():
+    ret = prc.del_price(NON_EXTANT_PRICE_NM)
+    assert ret == prc.PRICE_DOESNT_EXIST
