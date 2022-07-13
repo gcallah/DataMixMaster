@@ -19,7 +19,7 @@ import aql.aql_entities as aent
 # DON'T do this:
 from aql.aql_entities import (
     AQLProg, AQLObject, AQLDict, AQLList, AQLRowJoin, AQLRowJoins, AQLJoin,
-    ResampleColTI, NameColTI, TypeColTI, FormatColTI, AQLTitle, AQLStart,
+    ResampleColTI, NameTI, TypeColTI, FormatColTI, AQLTitle, AQLStart,
     AQLFilter, AQLPostJoin, RenameColTI, ColSpec, ColSpecs, RowCond,
     RowSpec, IndexShift, IndexSpec, AQLSourceID, AQLQuery, AQLField,
     AQLQueries, AQLOrient, AQLSort
@@ -226,11 +226,11 @@ def parse_type(ti: str) -> TypeColTI:
     return TypeColTI(TYPE, ti)
 
 
-def parse_name(ti: str) -> NameColTI:
+def parse_name(ti: str) -> NameTI:
     """
     A name TI is a string.
     """
-    return NameColTI(NAME, ti)
+    return NameTI(NAME, ti)
 
 
 def map_cmnd_to_func(section: str, cmnds: dict, valid_cmnds: dict) -> dict:

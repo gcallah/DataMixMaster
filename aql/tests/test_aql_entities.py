@@ -13,6 +13,11 @@ TEST_AQL_DICT = aent.AQLDict('A dict obj', TEST_DICT)
 
 
 @pytest.fixture(scope='function')
+def new_name_ti():
+    return aent.NameTI('name', aent.TEST_COL_NM)
+
+
+@pytest.fixture(scope='function')
 def new_aql_obj():
     return aent.AQLObject(TEST_NAME)
 
@@ -254,9 +259,8 @@ def test_default_col_specs_bad_exec2(new_def_col_specs):
         new_def_col_specs.exec(**kwargs)
 
 
-def test_default_type_col_exec():
-    def_type = aent.DefaultTypeCol('Any name should do.')
-    assert isinstance(def_type.exec(**GOOD_DS_KWARGS), aent.DataSet)
+def test_default_type_col_exec(new_def_type_col):
+    assert isinstance(new_def_type_col.exec(**GOOD_DS_KWARGS), aent.DataSet)
 
 
 def test_default_type_col_bad_exec1(new_def_type_col):
@@ -276,6 +280,27 @@ def test_default_type_col_bad_exec2(new_def_type_col):
         new_def_type_col.exec(**kwargs)
 
 
+def test_name_ti_exec(new_name_ti):
+    assert isinstance(new_name_ti.exec(**GOOD_DS_KWARGS), aent.DataSet)
+
+
+def test_name_ti_bad_exec1(new_name_ti):
+    with pytest.raises(ValueError):
+        new_name_ti.exec(floobie='woobie', scooby='doo')
+
+
+def test_name_ti_bad_exec2(new_name_ti):
+    kwargs = {aent.DS: 'Not a DataSet!'}
+    with pytest.raises(TypeError):
+        new_name_ti.exec(**kwargs)
+
+
 def test_col_spec_bad_init_no_name():
     with pytest.raises(ValueError):
         aent.ColSpec(TEST_NAME, {'bad': 'components'})
+
+
+def test_col_spec_bad_init_invalid_instr():
+    with pytest.raises(ValueError):
+        aent.ColSpec(TEST_NAME, {aent.NAME: aent.NameTI('name', 'new_name'),
+                                 'foobar': aent.ColTI('col TI', 'What to do.')})

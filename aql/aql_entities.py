@@ -16,6 +16,7 @@ import aql.new_ds_from_old as newds
 
 DS = 'DataSet'
 DSS = 'DataSets'
+TEST_COL_NM = ds.TEST_COL_NM
 TEST_DATA_SET = ds.TEST_DS1
 DataSet = ds.DataSet
 DEF_ORIGIN = 'start_day'
@@ -137,13 +138,16 @@ class AQLField(AQLObject):
         lg.log_info(" "*(indent+TAB_STOP) + str(self.value))
 
 
-def _validate_comps(name, components, valid_comps, mandatory=None):
+def _validate_comps(name, comps, valid_comps, mandatory=None):
+    """
+    We may want to add type checking in here.
+    """
     if mandatory is not None:
-        if mandatory not in components:
+        if mandatory not in comps:
             raise ValueError(f'{name=} components must include {mandatory=}.')
-    for comp in components:
+    for comp in comps:
         if comp not in valid_comps:
-            raise ValueError(f'Invalid component: {comp=}')
+            raise ValueError(f'Invalid component: {comp=} for {name=}')
 
 
 class AQLList(AQLObject):
@@ -201,7 +205,6 @@ class AQLProg(PipelineAQLDict):
         result = dict()
         for k in self.order:
             ret = self.components[k].exec(**result)
-            print(f'In AQLProg {ret=}')
             result.update(ret)
         return result.get(DS)
 
@@ -431,7 +434,7 @@ class DefaultTypeCol(AQLObject):
 
 class ColSpecs(AQLList):
     """
-    Holds a list of Column Transformation Instructions.
+    Holds a list of column transformation instructions.
     """
     def exec(self, **kwargs):
         """
@@ -443,34 +446,14 @@ class ColSpecs(AQLList):
         return ds.join_cols(cols)
 
 
-TYPE = 'type'
-RENAME = 'rename'
-FORMAT = 'format'
-RESAMPLE = 'resample'
-COL_TIS_ORDER = [NAME, TYPE, RESAMPLE, FORMAT, RENAME]
-
-
-class ColSpec(PipelineAQLDict):
+class ColTI(AQLField):
     """
-    Column Transformation Instructions for just one DataSet column.
+    The parent class of all column transform instructions.
     """
-    def __init__(self, name, components, order=COL_TIS_ORDER):
-        _validate_comps(name, components, COL_TIS_ORDER, mandatory=NAME)
-        super().__init__(name, components, order)
-
-    def exec(self, **kwargs):
-        """
-        Copies DataSet, selects one column from it, and applies transformations
-        to it.
-        """
-        ret = kwargs.copy()
-        ret[DS] = ret[DS].copy()
-        for k in self.order:
-            ret[DS] = self.components[k].exec(**ret)
-        return ret[DS]
+    pass
 
 
-class NameColTI(AQLField):
+class NameTI(ColTI):
     """
     Holds a column name.
     """
@@ -478,11 +461,12 @@ class NameColTI(AQLField):
         """
         Picks a column out by name.
         """
-        # print(f"Select column named {self.value}")
+        print('Execing in NameTI')
+        _check_for_data_set(kwargs)
         return newds.select_col(kwargs[DS], self.value)
 
 
-class TypeColTI(AQLField):
+class TypeColTI(ColTI):
     """
     Holds a type for type-casting
     """
@@ -490,7 +474,7 @@ class TypeColTI(AQLField):
         """
         Type-casts a DataSet column.
         """
-        # print(f"Type-cast to {self.value}")
+        print('Execing in TypeColTI')
         return newds.retype_cols(kwargs[DS], self.value)
 
 
@@ -515,7 +499,7 @@ class ResampleColTI(AQLDict):
         )
 
 
-class FormatColTI(AQLField):
+class FormatColTI(ColTI):
     """
     Holds name of string format to apply to a DataSet.
     """
@@ -526,7 +510,7 @@ class FormatColTI(AQLField):
         return newds.format_cols(kwargs[DS], self.value)
 
 
-class RenameColTI(AQLField):
+class RenameColTI(ColTI):
     """
     Holds the name a DataSet's column should be transformed into.
     """
@@ -536,6 +520,33 @@ class RenameColTI(AQLField):
         """
         dset = kwargs[DS]
         return newds.rename_col(dset, dset.get_col_name(0), self.value)
+
+
+TYPE = 'type'
+RENAME = 'rename'
+FORMAT = 'format'
+RESAMPLE = 'resample'
+COL_TIS_ORDER = [NAME, TYPE, RESAMPLE, FORMAT, RENAME]
+
+
+class ColSpec(PipelineAQLDict):
+    """
+    Column transformation instructions for just one DataSet column.
+    """
+    def __init__(self, name, components, order=COL_TIS_ORDER):
+        _validate_comps(name, components, COL_TIS_ORDER, mandatory=NAME)
+        super().__init__(name, components, order)
+
+    def exec(self, **kwargs):
+        """
+        Copies DataSet, selects one column from it, and applies transformations
+        to it.
+        """
+        ret = kwargs.copy()
+        ret[DS] = ret[DS].copy()
+        for k in self.order:
+            ret[DS] = self.components[k].exec(**ret)
+        return ret[DS]
 
 
 class AQLJoin(PipelineAQLDict):
