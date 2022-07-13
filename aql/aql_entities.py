@@ -198,7 +198,7 @@ class AQLProg(PipelineAQLDict):
         We insert a default JOIN if the user does not supply one.
         """
         if JOIN not in components:
-            components[JOIN] = AQLJoin(JOIN, dict(), JOIN_ORDER)
+            components[JOIN] = ProgJoin(JOIN, dict(), JOIN_ORDER)
         super().__init__(name, components, order)
 
     def exec(self) -> ds.DataSet:
@@ -569,14 +569,14 @@ class ColSpec(PipelineAQLDict):
         return ret[DS]
 
 
-class AQLJoin(PipelineAQLDict):
+class ProgJoin(PipelineAQLDict):
     """
-    Holds join instructions.
+    Holds program-level join instructions.
     """
     def exec(self, **kwargs):
-        print("Exec'ing AQLJoin")
-        for k in self.order:
-            kwargs[DSS] = self.components[k].exec(**kwargs)
+        print("Exec'ing ProgJoin")
+        for join in self.order:
+            kwargs[DSS] = self.components[join].exec(**kwargs)
         if DSS in kwargs:
             kwargs[DS] = ds.join_cols(kwargs[DSS])
         else:
@@ -584,7 +584,17 @@ class AQLJoin(PipelineAQLDict):
         return kwargs
 
 
-class AQLRowJoins(AQLList):
+class RowJoin(AQLList):
+    """
+    Holds list of API IDs to join vertically.
+    """
+    def exec(self, **kwargs) -> List[ds.DataSet]:
+        dss = kwargs[DSS]
+        lst = super().exec(**kwargs)
+        return ds.join_rows(dss, lst)
+
+
+class RowJoins(AQLList):
     """
     Holds list of row joins.
     """
@@ -593,17 +603,6 @@ class AQLRowJoins(AQLList):
         for ent in self.components:
             kwargs[DSS] = ent.exec(**kwargs)
         return kwargs[DSS]
-
-
-class AQLRowJoin(AQLList):
-    """
-    Holds list of API IDs to join vertically.
-    """
-    def exec(self, **kwargs) -> List[ds.DataSet]:
-        dss = kwargs[DSS]
-        lst = super().exec(**kwargs)
-        # print(f'Vertically joining dss from APIS in {lst}')
-        return ds.join_rows(dss, lst)
 
 
 class AQLPostJoin(AQLDict):

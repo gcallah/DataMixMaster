@@ -18,7 +18,7 @@ from common.log import log_info
 import aql.aql_entities as aent
 # DON'T do this:
 from aql.aql_entities import (
-    AQLProg, AQLObject, AQLDict, AQLList, AQLRowJoin, AQLRowJoins, AQLJoin,
+    AQLProg, AQLObject, AQLDict, AQLList, RowJoin, RowJoins, ProgJoin,
     ResampleColTI, NameTI, TypeColTI, FormatColTI, AQLTitle, AQLStart,
     AQLFilter, AQLPostJoin, RenameColTI, ColSpec, ColSpecs, RowCond,
     RowSpec, IndexShift, IndexSpec, AQLSourceID, AQLQuery, AQLField,
@@ -103,19 +103,17 @@ def parse_row_join(lst):
     """
     A row join section is a list of QUERY_IDs.
     """
-    # print("In parse_row_join")
-    return AQLRowJoin(ROW_JOIN, [AQLObject(str(o)) for o in lst])
+    return RowJoin(ROW_JOIN, [AQLObject(str(o)) for o in lst])
 
 
 def parse_row_joins(spec: list) -> AQLList:
     """
     A row joins section is a list of "row join"s.
     """
-    # print("In parse_row_joins")
-    lst = []
-    for elm in spec:
-        lst.append(parse_row_join(elm))
-    return AQLRowJoins(ROW_JOINS, lst)
+    joins = []
+    for join in spec:
+        joins.append(parse_row_join(join))
+    return RowJoins(ROW_JOINS, joins)
 
 
 ROW_JOINS = aent.ROW_JOINS
@@ -148,7 +146,7 @@ def parse_join(section: dict):
     dct = dict()
     for nm, spec in section.items():
         dct[nm] = parse_join_spec(nm, spec)
-    return AQLJoin(aent.JOIN, dct, JOIN_ORDER)
+    return ProgJoin(aent.JOIN, dct, JOIN_ORDER)
 
 
 def parse_rename(ti: str) -> RenameColTI:
