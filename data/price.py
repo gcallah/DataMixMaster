@@ -23,10 +23,14 @@ def fetch_price(price_nm: str):
                          filters={PRICE_NM: price_nm})
 
 
+def price_exists(price_nm: str):
+    return fetch_price(price_nm) is not None
+
+
 def create_price(price_nm: str, amt_cents: int, payment_provider_id: str):
     """
-    Creates a new user.
-    If the user email exists, return EMAIL_EXISTS.
+    Creates a new price.
+    If the user email exists, return PRICE_EXISTS.
     Otherwise, return SUCCESS
     """
     # TODO: check existence

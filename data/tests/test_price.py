@@ -19,3 +19,8 @@ def price():
 
 def test_fetch_price(price):
     assert prc.fetch_price(TEST_PRICE_NM) is not None
+
+
+def test_fetch_price(price):
+    assert prc.price_exists(TEST_PRICE_NM) is True
+    assert prc.price_exists('non extant price') is False
