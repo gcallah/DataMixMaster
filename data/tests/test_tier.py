@@ -34,6 +34,11 @@ def test_del_tier(tier):
     assert not tr.tier_exists(TEST_TIER_ID)
 
 
+def test_create_price_already_exists(tier):
+    ret = tr.create_tier(TEST_TIER_ID, TEST_PRICE_ID, TEST_PAY_PROV_ID, TEST_TIER_NM)
+    assert ret == tr.TIER_EXISTS
+
+
 def test_del_non_extant_tier():
     ret = tr.del_tier(NON_EXTANT_TIER_ID)
     assert ret == tr.TIER_DOESNT_EXIST
