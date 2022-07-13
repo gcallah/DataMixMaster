@@ -7,7 +7,7 @@ TEST_PRICE_ID = 'test_price_id'
 TEST_PAY_PROV_ID = 'test_pay_prov_id'
 TEST_TIER_NM = 'test tier name' 
 
-NON_EXTANT_PRICE_ID = 'non extant price'
+NON_EXTANT_TIER_ID = 'non extant tier'
 
 
 @pytest.fixture(scope='function')
@@ -17,8 +17,23 @@ def tier():
     """
     tr.create_tier(TEST_TIER_ID, TEST_PRICE_ID, TEST_PAY_PROV_ID, TEST_TIER_NM)
     yield
-    # tr.del_tier(TEST_PRICE_ID)
+    tr.del_tier(TEST_TIER_ID)
 
 
-def test_fetch_price(tier):
+def test_fetch_tier(tier):
     assert tr.fetch_tier(TEST_TIER_ID) is not None
+
+
+def test_tier_exists(tier):
+    assert tr.tier_exists(TEST_TIER_ID)
+    assert not tr.tier_exists(NON_EXTANT_TIER_ID)
+
+
+def test_del_tier(tier):
+    tr.del_tier(TEST_TIER_ID)
+    assert not tr.tier_exists(TEST_TIER_ID)
+
+
+def test_del_non_extant_tier():
+    ret = tr.del_tier(NON_EXTANT_TIER_ID)
+    assert ret == tr.TIER_DOESNT_EXIST

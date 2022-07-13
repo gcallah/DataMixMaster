@@ -5,6 +5,8 @@ import data.db_connect as dbc
 
 SUCCESS = 0
 TIER_EXISTS = -1
+TIER_DOESNT_EXIST = -2
+
 
 TIER_COLLECT = 'tier'
 
@@ -25,6 +27,25 @@ def fetch_tier(tier_id: str):
     """
     return dbc.fetch_one(db_nm, TIER_COLLECT,
                          filters={TIER_ID: tier_id})
+
+
+def tier_exists(tier_id: str):
+    return fetch_tier(tier_id) is not None
+
+
+def del_tier(tier_id: str):
+    """
+    Deletes a tier.
+    If the tier doesn't exist,
+        return PRICE_DOESNT_EXIST.
+    Otherwise, return SUCCESS
+    """
+    if not tier_exists(tier_id):
+        return TIER_DOESNT_EXIST
+    else:
+        dbc.del_one(db_nm, TIER_COLLECT,
+                    {TIER_ID: tier_id})
+        return SUCCESS
 
 
 def create_tier(tier_id: str, price_id: str, pay_prov_id: str, tier_nm: str):
