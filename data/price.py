@@ -11,7 +11,7 @@ PRICE_COLLECT = 'price'
 
 PRICE_ID = 'price_id'
 AMT_CENTS = 'amt_cents'
-PAY_PROV_ID = 'payment_provider_id'
+PAY_PROV_ID = 'pay_prov_id'
 
 
 # In the future, maybe we handle this differently.
