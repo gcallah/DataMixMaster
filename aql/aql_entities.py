@@ -325,27 +325,46 @@ class IndexSpec(AQLDict):
         return ret[DS]
 
 
-class RowSpec(AQLList):
-    """
-    A list of criteria to filter out a DataSet's rows.
-    """
-    def exec(self, **kwargs):
-        kwargs = kwargs.copy()
-        for row_cond in self.components:
-            kwargs[DS] = row_cond.exec(**kwargs)
-        return kwargs[DS]
-
-
 class RowCond(AQLField):
     """
     Holds row filter condition.
     """
+    def __init__(self, name, value):
+        """
+        `value` must be a valid Python expression.
+        We should also make sure it is boolean... but that awaits
+        another day!
+        """
+        try:
+            compile(value, '<string>', 'eval')
+        except Exception:
+            raise ValueError(f'Bad expression in RowCond: {value=}')
+        super().__init__(name, value)
+
     def exec(self, **kwargs):
         """
         Filters rows by condition.
         """
         lg.log_debug(f"Filter rows by condition: {self.value}")
+        _check_for_data_set(kwargs)
         return newds.select_rows(kwargs[DS], self.value)
+
+
+class RowSpec(AQLList):
+    """
+    A list of criteria to filter out a DataSet's rows.
+    """
+    def __init__(self, name, row_conds):
+        for cond in row_conds:
+            if not isinstance(cond, RowCond):
+                raise TypeError(f'Bad type in RowSpec: {type(cond)=}')
+        super().__init__(name, row_conds)
+
+    def exec(self, **kwargs):
+        kwargs = kwargs.copy()
+        for row_cond in self.components:
+            kwargs[DS] = row_cond.exec(**kwargs)
+        return kwargs[DS]
 
 
 def _resample_one(dset: ds.DataSet,
@@ -542,6 +561,7 @@ class ColSpec(PipelineAQLDict):
         Copies DataSet, selects one column from it, and applies transformations
         to it.
         """
+        _check_for_data_set(kwargs)
         ret = kwargs.copy()
         ret[DS] = ret[DS].copy()
         for k in self.order:

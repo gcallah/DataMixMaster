@@ -12,6 +12,13 @@ TEST_OBJ = aent.AQLObject(TEST_NAME)
 TEST_AQL_DICT = aent.AQLDict('A dict obj', TEST_DICT)
 
 
+
+@pytest.fixture(scope='function')
+def new_col_spec():
+    return aent.ColSpec(TEST_NAME,
+                        {aent.NAME: aent.NameTI('name', aent.TEST_COL_NM)})
+
+
 @pytest.fixture(scope='function')
 def new_name_ti():
     return aent.NameTI('name', aent.TEST_COL_NM)
@@ -295,6 +302,27 @@ def test_name_ti_bad_exec2(new_name_ti):
         new_name_ti.exec(**kwargs)
 
 
+def test_col_spec_init():
+    assert isinstance(aent.ColSpec(TEST_NAME,
+                                   {aent.NAME: aent.NameTI('name', aent.TEST_COL_NM)}),
+                      aent.ColSpec)
+
+
+def test_col_spec_exec(new_col_spec):
+    assert isinstance(new_col_spec.exec(**GOOD_DS_KWARGS), aent.DataSet)
+
+
+def test_col_spec_bad_exec1(new_col_spec):
+    with pytest.raises(ValueError):
+        new_col_spec.exec(floobie='woobie', scooby='doo')
+
+
+def test_col_spec_bad_exec2(new_col_spec):
+    kwargs = {aent.DS: 'Not a DataSet!'}
+    with pytest.raises(TypeError):
+        new_col_spec.exec(**kwargs)
+
+
 def test_col_spec_bad_init_no_name():
     with pytest.raises(ValueError):
         aent.ColSpec(TEST_NAME, {'bad': 'components'})
@@ -304,3 +332,34 @@ def test_col_spec_bad_init_invalid_instr():
     with pytest.raises(ValueError):
         aent.ColSpec(TEST_NAME, {aent.NAME: aent.NameTI('name', 'new_name'),
                                  'foobar': aent.ColTI('col TI', 'What to do.')})
+
+
+def test_row_cond_init():
+    assert isinstance(aent.RowCond(TEST_NAME, 'x < 5'), aent.RowCond)
+
+
+def test_row_cond_bad_init():
+    with pytest.raises(ValueError):
+        aent.RowCond(TEST_NAME, 'Nathan is boss!')
+
+
+def test_row_cond_bad_kwargs():
+    row_cond = aent.RowCond(TEST_NAME, 'x < 5')
+    with pytest.raises(ValueError):
+        row_cond.exec(floobie='woobie', scooby='doo')
+
+
+def test_row_spec_init():
+    """
+    The list passed must consist of RowConds.
+    """
+    row_spec = aent.RowSpec(TEST_NAME, [aent.RowCond(TEST_NAME, 'x < 5')])
+    assert isinstance(row_spec, aent.RowSpec)
+
+
+def test_row_spec_bad_init():
+    """
+    The list passed must consist of RowConds.
+    """
+    with pytest.raises(TypeError):
+        aent.RowSpec(TEST_NAME, [7, 8, 9])

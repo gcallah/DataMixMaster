@@ -272,17 +272,16 @@ def parse_col_spec(col_spec: dict) -> ColSpecs:
     The column spec is a list of column transformation instructions.
     """
     # print("In parse_cols")
-    lst = []
-    for elm in col_spec:
-        lst.append(parse_col_TIs(elm))
-    return ColSpecs(aent.COLS, lst)
+    col_tis = []
+    for col_ti in col_spec:
+        col_tis.append(parse_col_TIs(col_ti))
+    return ColSpecs(aent.COLS, col_tis)
 
 
 def parse_row_cond(ti: str) -> RowCond:
     """
     A row condition is a string.
     """
-    # print("In cond")
     return RowCond(aent.ROW_COND, ti)
 
 
@@ -290,18 +289,16 @@ def parse_row_spec(row_spec: list) -> RowSpec:
     """
     The row spec is a list of row conditions.
     """
-    # print("In parse_rows")
-    lst = []
+    conds = []
     for cond in row_spec:
-        lst.append(parse_row_cond(cond))
-    return RowSpec(aent.ROWS, lst)
+        conds.append(parse_row_cond(cond))
+    return RowSpec(aent.ROWS, conds)
 
 
 def parse_index_shift(ti: str) -> IndexShift:
     """
     An index shift is a string.
     """
-    # print(f"In parse_shift {ti}")
     return IndexShift(aent.SHIFT, ti)
 
 
