@@ -8,6 +8,7 @@ from typing import List
 
 import common.log as lg
 import datasource.col as col
+import datasource.data_frame as dfr
 import datasource.freq as frq
 import datasource.sort_order as sord
 import report.data_set as ds
@@ -16,6 +17,8 @@ import aql.new_ds_from_old as newds
 
 
 ASC = sord.ASC
+
+DEF_ORIENT = dfr.DEF_DF_JSON_ORIENT
 
 DS = 'DataSet'
 DSS = 'DataSets'
@@ -642,11 +645,17 @@ class Orient(AQLField):
     """
     Reorients a DataSet
     """
+    def __init__(self, name, orient):
+        if not dfr.is_valid_orient(orient):
+            raise ValueError(f'Invalid dframe orientation: {orient=}')
+        super().__init__(name, orient)
+
     def exec(self, **kwargs):
         """
         Gives the DataSet a new title.
         """
         lg.log_debug(f"Execing {self.name}")
+        _check_for_data_set(self.name, kwargs)
         kwargs[DS].orient(self.value)
         return kwargs[DS]
 
