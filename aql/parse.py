@@ -19,42 +19,29 @@ import aql.aql_entities as aent
 # DON'T do this:
 from aql.aql_entities import (
     AQLProg, AQLObject, AQLDict, AQLList, RowJoin, RowJoins, ProgJoin,
-    ResampleColTI, NameTI, TypeColTI, FormatColTI, AQLTitle, AQLStart,
-    AQLFilter, AQLPostJoin, RenameColTI, ColSpec, ColSpecs, RowCond,
+    ResampleColTI, NameTI, TypeColTI, FormatColTI, Title, AQLStart,
+    Filter, AQLPostJoin, RenameColTI, ColSpec, ColSpecs, RowCond,
     RowSpec, IndexShift, IndexSpec, AQLSourceID, AQLQuery, AQLField,
-    AQLQueries, AQLOrient, AQLSort
+    AQLQueries, Orient, Sort
 )
 # it is OK if we have say one name to use `from`... it is terrible when we
 # are using 30!
 
 
-def parse_filter(instr: str) -> AQLFilter:
-    """
-    The filter instr is a string.
-    """
-    return AQLFilter(FILTER, instr)
+def parse_filter(instr: str) -> Filter:
+    return Filter(FILTER, instr)
 
 
 def parse_start(instr: str) -> AQLStart:
-    """
-    The start instr is a string.
-    """
     return AQLStart(START, instr)
 
 
-def parse_title(instr: str) -> AQLTitle:
-    """
-    The title instr is a string.
-    """
-    # print(f"In parse_title - instr is {instr}")
-    return AQLTitle(TITLE, instr)
+def parse_title(instr: str) -> Title:
+    return Title(TITLE, instr)
 
 
-def parse_orient(instr: str) -> AQLOrient:
-    """
-    The orient instr is a string.
-    """
-    return AQLOrient(ORIENT, instr)
+def parse_orient(instr: str) -> Orient:
+    return Orient(ORIENT, instr)
 
 
 ROW_JOIN = 'row_join'
@@ -65,7 +52,7 @@ ORIENT = 'orient'
 SORT = rparam.SORT
 
 
-def parse_sort(instr: str) -> AQLSort:
+def parse_sort(instr: str) -> Sort:
     """
     `instr` must be in sord.get_valid_orders()
     It appears we allow AQL to be case insensitive
@@ -76,7 +63,7 @@ def parse_sort(instr: str) -> AQLSort:
     else:
         right_case_instr = instr.upper()
     assert right_case_instr in sord.get_valid_orders()
-    return AQLSort(SORT, right_case_instr)
+    return Sort(SORT, right_case_instr)
 
 
 def parse_post_join_instr(nm, instr):
@@ -99,11 +86,14 @@ def parse_post_join(section: dict) -> AQLDict:
     return AQLPostJoin(aent.POST_JOIN, dct)
 
 
-def parse_row_join(lst):
+def parse_row_join(conds):
     """
-    A row join section is a list of QUERY_IDs.
+    A row join section is a list of tags (tucked inside AQLObjects).
+    These tags will be matched against tags in DataSets to do the row join.
+    Right now there is no restriction on what strings may be tags.
+    You could use the text of Hamlet as a tag if you'd like.
     """
-    return RowJoin(ROW_JOIN, [AQLObject(str(o)) for o in lst])
+    return RowJoin(ROW_JOIN, [AQLObject(str(o)) for o in conds])
 
 
 def parse_row_joins(spec: list) -> AQLList:
@@ -117,7 +107,6 @@ def parse_row_joins(spec: list) -> AQLList:
 
 
 ROW_JOINS = aent.ROW_JOINS
-JOIN_ORDER = aent.JOIN_ORDER
 JOIN_SPECS = {
     ROW_JOINS: parse_row_joins
 }
@@ -140,25 +129,24 @@ def parse_join(section: dict):
     followed by one or more
         JOIN_SPEC_NM: JOIN_SPEC
     """
-    # print("In parse_join")
     if not section:
         raise ValueError("join contains no join spec.")
-    dct = dict()
+    sections = dict()
     for nm, spec in section.items():
-        dct[nm] = parse_join_spec(nm, spec)
-    return ProgJoin(aent.JOIN, dct, JOIN_ORDER)
+        sections[nm] = parse_join_spec(nm, spec)
+    return ProgJoin(aent.JOIN, sections)
 
 
 def parse_rename(ti: str) -> RenameColTI:
     """
-    A rename TI is a string.
+    A rename transformation instruction is a string.
     """
     return RenameColTI(RENAME, ti)
 
 
 def parse_format(ti: str) -> FormatColTI:
     """
-    A format TI is a string.
+    A format transformation instruction is a string.
     """
     return FormatColTI(FORMAT, ti)
 

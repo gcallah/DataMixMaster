@@ -4,6 +4,10 @@ import report.data_set as ds
 NEW_COL_NM = "q"
 
 
+def test_is_valid_filter():
+    assert newds.is_valid_filter(newds.FILTER_NAN)
+
+
 def test_new_ds():
     """
     Test copying a dataset makes a true duplicate.

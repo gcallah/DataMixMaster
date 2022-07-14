@@ -11,6 +11,13 @@ TEST_PROG_ORDER = [aent.JOIN, TEST_NAME]
 TEST_OBJ = aent.AQLObject(TEST_NAME)
 TEST_AQL_DICT = aent.AQLDict('A dict obj', TEST_DICT)
 
+# when your exec() needs a DataSet:
+GOOD_DS_KWARGS = {aent.DS: aent.TEST_DATA_SET,
+                  aent.DSS: [aent.TEST_DATA_SET]}
+
+@pytest.fixture(scope='function')
+def new_filter():
+    return aent.Filter('Filter', aent.FILTER_NAN)
 
 
 @pytest.fixture(scope='function')
@@ -239,9 +246,6 @@ def test_index_spec_exec(new_index_spec):
     assert isinstance(new_index_spec.exec(**kwargs), aent.DataSet)
 
 
-GOOD_DS_KWARGS = {aent.DS: aent.TEST_DATA_SET}
-
-
 def test_default_col_specs_exec(new_def_col_specs):
     """
     We have a proper DataSet in kwargs.
@@ -362,4 +366,35 @@ def test_row_spec_bad_init():
     The list passed must consist of RowConds.
     """
     with pytest.raises(TypeError):
-        aent.RowSpec(TEST_NAME, [7, 8, 9])
+        aent.RowSpec('RowSpec', [7, 8, 9])
+
+
+def test_filter_init():
+    """
+    We must construct this with a valid filter.
+    """
+    assert isinstance(aent.Filter('Filter', aent.FILTER_NAN),
+                      aent.Filter)
+
+
+def test_filter_bad_init():
+    """
+    We must construct this with a valid filter.
+    """
+    with pytest.raises(ValueError):
+        aent.Filter('Filter', 'Not a filter')
+
+
+def test_filter_exec(new_filter):
+    assert isinstance(new_filter.exec(**GOOD_DS_KWARGS), aent.DataSet)
+
+
+def test_filter_exec_bad_kwargs(new_filter):
+    with pytest.raises(ValueError):
+        new_filter.exec(floobie='woobie', scooby='doo')
+
+
+@pytest.mark.skip('Problems with RowJoin given DataSet refactor.')
+def test_row_join_exec():
+    rj = aent.RowJoin('RowJoin', [aent.AQLObject(aent.TEST_DS1_NM)])
+    assert isinstance(rj.exec(**GOOD_DS_KWARGS), aent.DataSet)
