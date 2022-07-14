@@ -162,7 +162,7 @@ class DataFrame():
                 orient=DEF_DF_JSON_ORIENT):
         """
         This is probably not going to get called, since data_set
-        json the data itself.
+        jsons the data itself.
         """
         pd_df = self.pd_df.copy(deep=True)
         pd_df.index = pd_df.index.strftime(date_fmt)

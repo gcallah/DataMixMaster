@@ -115,6 +115,13 @@ def _filter_nan(dset: ds.DataSet):
     return dset
 
 
+VALID_FILTERS = [FILTER_NAN]
+
+
+def is_valid_filter(ds_filter):
+    return ds_filter in VALID_FILTERS
+
+
 FILTERS = {
     FILTER_NAN: _filter_nan
 }

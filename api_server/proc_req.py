@@ -13,9 +13,11 @@ import common.str_utils as sutl
 import common.log as lg
 import common.params as cp
 
+from aql.aql_entities import (
+    QUERIES, BEFORE_QUERIES, ID, POST_JOIN
+)
 from aql.parse import (
-    parse_aql, QUERIES, BEFORE_QUERIES, FREQ, ID, POST_JOIN,
-    FILTER, ORIGIN, SORT
+    parse_aql, FILTER, ORIGIN, SORT, FREQ
 )
 import aql.implemented as impl
 import aql as aql

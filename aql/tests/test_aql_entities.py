@@ -11,10 +11,44 @@ TEST_PROG_ORDER = [aent.JOIN, TEST_NAME]
 TEST_OBJ = aent.AQLObject(TEST_NAME)
 TEST_AQL_DICT = aent.AQLDict('A dict obj', TEST_DICT)
 
+# when your exec() needs a DataSet:
+GOOD_DS_KWARGS = {aent.DS: aent.TEST_DATA_SET,
+                  aent.DSS: [aent.TEST_DATA_SET]}
+
+@pytest.fixture(scope='function')
+def new_filter():
+    return aent.Filter('Filter', aent.FILTER_NAN)
+
+
+@pytest.fixture(scope='function')
+def new_col_spec():
+    return aent.ColSpec(TEST_NAME,
+                        {aent.NAME: aent.NameTI('name', aent.TEST_COL_NM)})
+
+
+@pytest.fixture(scope='function')
+def new_name_ti():
+    return aent.NameTI('name', aent.TEST_COL_NM)
+
 
 @pytest.fixture(scope='function')
 def new_aql_obj():
     return aent.AQLObject(TEST_NAME)
+
+
+@pytest.fixture(scope='function')
+def new_index_spec():
+    return aent.IndexSpec(TEST_NAME, {'shift': GOOD_INDEX_SHIFT})
+
+
+@pytest.fixture(scope='function')
+def new_def_col_specs():
+    return aent.DefaultColSpecs(TEST_NAME)
+
+
+@pytest.fixture(scope='function')
+def new_def_type_col():
+    return aent.DefaultTypeCol(TEST_NAME)
 
 
 def test_aql_obj_init():
@@ -100,6 +134,11 @@ def test_aql_list_init():
                       aent.AQLList)
 
 
+def test_aql_list_init_bad_not_list():
+    with pytest.raises(TypeError):
+        aent.AQLList(TEST_NAME, TEST_DICT)
+
+
 def test_aql_list_init_bad_list_item():
     with pytest.raises(TypeError):
         aent.AQLList(TEST_NAME, [TEST_OBJ, 17, TEST_OBJ])
@@ -123,7 +162,248 @@ def test_aql_prog_init_bad_order():
         aent.AQLProg(TEST_NAME, TEST_DICT, TEST_ORDER)
 
 
-# @pytest.mark.skip("Can't exec empty program.")
 def test_aql_prog_exec():
     ap = aent.AQLProg(TEST_NAME, {}, TEST_PROG_ORDER)
     assert isinstance(ap.exec(), aent.DataSet)
+
+
+def test_aql_query_init_bad_comp():
+    with pytest.raises(ValueError):
+        aent.AQLQuery(TEST_NAME, TEST_DICT)
+
+
+def test_shift_index_init1():
+    assert isinstance(aent.IndexShift(TEST_NAME, '1M'),
+                      aent.IndexShift)
+
+
+def test_shift_index_init2():
+    assert isinstance(aent.IndexShift(TEST_NAME, '-1M'),
+                      aent.IndexShift)
+
+
+def test_shift_index_init3():
+    assert isinstance(aent.IndexShift(TEST_NAME, '377Q'),
+                      aent.IndexShift)
+
+
+def test_shift_index_init_bad_shift1():
+    """
+    Extra trailing chars.
+    """
+    with pytest.raises(ValueError):
+        aent.IndexShift(TEST_NAME, '1MM')
+
+
+def test_shift_index_init_bad_shift2():
+    """
+    Missing a frequency.
+    """
+    with pytest.raises(ValueError):
+        aent.IndexShift(TEST_NAME, 'Q')
+
+
+def test_shift_index_init_bad_shift3():
+    """
+    Missing a unit.
+    """
+    with pytest.raises(ValueError):
+        aent.IndexShift(TEST_NAME, '377')
+
+
+GOOD_INDEX_SHIFT = aent.IndexShift('IndexShift', '1M')
+
+
+def test_index_spec_init():
+    assert isinstance(aent.IndexSpec(TEST_NAME, {'shift': GOOD_INDEX_SHIFT}),
+                      aent.IndexSpec)
+
+
+def test_index_spec_bad_init():
+    with pytest.raises(TypeError):
+        aent.IndexSpec(TEST_NAME, {'shift': 'Something bad!'})
+
+
+def test_index_spec_bad_exec1(new_index_spec):
+    """
+    Test exec() missing a 'DS' key value.
+    """
+    with pytest.raises(ValueError):
+        new_index_spec.exec(floobie='woobie', scooby='doo')
+
+
+def test_index_spec_bad_exec2(new_index_spec):
+    """
+    exec() 'DS' key value does not point to a DataSet.
+    """
+    kwargs = {aent.DS: 'Not a DataSet!'}
+    with pytest.raises(TypeError):
+        new_index_spec.exec(**kwargs)
+
+
+def test_index_spec_exec(new_index_spec):
+    kwargs = {aent.DS: aent.TEST_DATA_SET}
+    assert isinstance(new_index_spec.exec(**kwargs), aent.DataSet)
+
+
+def test_default_col_specs_exec(new_def_col_specs):
+    """
+    We have a proper DataSet in kwargs.
+    """
+    assert isinstance(new_def_col_specs.exec(**GOOD_DS_KWARGS), aent.DataSet)
+
+
+def test_default_col_specs_bad_exec1(new_def_col_specs):
+    """
+    No DS key in kwargs.
+    """
+    with pytest.raises(ValueError):
+        new_def_col_specs.exec(floobie='woobie', scooby='doo')
+
+
+def test_default_col_specs_bad_exec2(new_def_col_specs):
+    """
+    DS key value is not a DataSet.
+    """
+    kwargs = {aent.DS: 'Not a DataSet!'}
+    with pytest.raises(TypeError):
+        new_def_col_specs.exec(**kwargs)
+
+
+def test_default_type_col_exec(new_def_type_col):
+    assert isinstance(new_def_type_col.exec(**GOOD_DS_KWARGS), aent.DataSet)
+
+
+def test_default_type_col_bad_exec1(new_def_type_col):
+    """
+    No DS key in kwargs.
+    """
+    with pytest.raises(ValueError):
+        new_def_type_col.exec(floobie='woobie', scooby='doo')
+
+
+def test_default_type_col_bad_exec2(new_def_type_col):
+    """
+    DS key value is not a DataSet.
+    """
+    kwargs = {aent.DS: 'Not a DataSet!'}
+    with pytest.raises(TypeError):
+        new_def_type_col.exec(**kwargs)
+
+
+def test_name_ti_exec(new_name_ti):
+    assert isinstance(new_name_ti.exec(**GOOD_DS_KWARGS), aent.DataSet)
+
+
+def test_name_ti_bad_exec1(new_name_ti):
+    with pytest.raises(ValueError):
+        new_name_ti.exec(floobie='woobie', scooby='doo')
+
+
+def test_name_ti_bad_exec2(new_name_ti):
+    kwargs = {aent.DS: 'Not a DataSet!'}
+    with pytest.raises(TypeError):
+        new_name_ti.exec(**kwargs)
+
+
+def test_col_spec_init():
+    assert isinstance(aent.ColSpec(TEST_NAME,
+                                   {aent.NAME: aent.NameTI('name', aent.TEST_COL_NM)}),
+                      aent.ColSpec)
+
+
+def test_col_spec_exec(new_col_spec):
+    assert isinstance(new_col_spec.exec(**GOOD_DS_KWARGS), aent.DataSet)
+
+
+def test_col_spec_bad_exec1(new_col_spec):
+    with pytest.raises(ValueError):
+        new_col_spec.exec(floobie='woobie', scooby='doo')
+
+
+def test_col_spec_bad_exec2(new_col_spec):
+    kwargs = {aent.DS: 'Not a DataSet!'}
+    with pytest.raises(TypeError):
+        new_col_spec.exec(**kwargs)
+
+
+def test_col_spec_bad_init_no_name():
+    with pytest.raises(ValueError):
+        aent.ColSpec(TEST_NAME, {'bad': 'components'})
+
+
+def test_col_spec_bad_init_invalid_instr():
+    with pytest.raises(ValueError):
+        aent.ColSpec(TEST_NAME, {aent.NAME: aent.NameTI('name', 'new_name'),
+                                 'foobar': aent.ColTI('col TI', 'What to do.')})
+
+
+def test_row_cond_init():
+    assert isinstance(aent.RowCond(TEST_NAME, 'x < 5'), aent.RowCond)
+
+
+def test_row_cond_bad_init():
+    with pytest.raises(ValueError):
+        aent.RowCond(TEST_NAME, 'Nathan is boss!')
+
+
+def test_row_cond_bad_kwargs():
+    row_cond = aent.RowCond(TEST_NAME, 'x < 5')
+    with pytest.raises(ValueError):
+        row_cond.exec(floobie='woobie', scooby='doo')
+
+
+def test_row_spec_init():
+    """
+    The list passed must consist of RowConds.
+    """
+    row_spec = aent.RowSpec(TEST_NAME, [aent.RowCond(TEST_NAME, 'x < 5')])
+    assert isinstance(row_spec, aent.RowSpec)
+
+
+def test_row_spec_bad_init():
+    """
+    The list passed must consist of RowConds.
+    """
+    with pytest.raises(TypeError):
+        aent.RowSpec('RowSpec', [7, 8, 9])
+
+
+def test_filter_init():
+    """
+    We must construct this with a valid filter.
+    """
+    assert isinstance(aent.Filter('Filter', aent.FILTER_NAN),
+                      aent.Filter)
+
+
+def test_filter_bad_init():
+    """
+    We must construct this with a valid filter.
+    """
+    with pytest.raises(ValueError):
+        aent.Filter('Filter', 'Not a filter')
+
+
+def test_filter_exec(new_filter):
+    assert isinstance(new_filter.exec(**GOOD_DS_KWARGS), aent.DataSet)
+
+
+def test_filter_exec_bad_kwargs(new_filter):
+    with pytest.raises(ValueError):
+        new_filter.exec(floobie='woobie', scooby='doo')
+
+
+def test_sort_init():
+    assert isinstance(aent.Sort('sort', aent.ASC), aent.Sort)
+
+
+def test_sort_bad_init():
+    with pytest.raises(ValueError):
+        aent.Sort('sort', 'Not a valid sort!')
+
+
+@pytest.mark.skip('Problems with RowJoin given DataSet refactor.')
+def test_row_join_exec():
+    rj = aent.RowJoin('RowJoin', [aent.AQLObject(aent.TEST_DS1_NM)])
+    assert isinstance(rj.exec(**GOOD_DS_KWARGS), aent.DataSet)

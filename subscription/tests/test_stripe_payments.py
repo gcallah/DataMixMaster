@@ -2,11 +2,13 @@
 For testing the stripe payments module.
 """
 import unittest.mock as mock
+import pytest
 
 import subscription.stripe_payments as sp
 import user_auth as ua
+import data.users as usr
 
-TEST_SESSION_ID = 'mock_session_id'
+
 TEST_CHECKOUT_URL = ''
 TEST_EMAIL = 'test@koukoudata.com'
 TEST_TIER_ID = 91
@@ -15,15 +17,19 @@ MOCK_PRICE = {
 }
 
 
+@pytest.fixture()
+def user():
+    usr.create_test_user()
+    yield usr.fetch_user(usr.TEST_EMAIL)
+    usr.del_user(usr.TEST_EMAIL)
+
+
 @mock.patch(
     'subscription.stripe_payments._CheckoutSession',
     return_value=mock.Mock(
-        session_id=TEST_SESSION_ID,
+        session_id=sp.TEST_SESSION_ID,
         checkout_url=TEST_CHECKOUT_URL
     ),
-)
-@mock.patch(
-    'user_auth.set_pay_prov_sid'
 )
 @mock.patch(
     'user_auth.get_tier_price_json',
@@ -31,41 +37,34 @@ MOCK_PRICE = {
 )
 def test_setup_checkout_set_user_session_id(
         get_tier_price_json,
-        set_pay_prov_sid,
-        checkout_session
+        checkout_session,
+        user,
 ):
     """
-    Test that when we setup a checkout session, we also make a call
-    to save that session to the user database.
+    Test that when we setup a checkout session,
+    we save that session to the user database.
     """
-    sp.setup_checkout(TEST_EMAIL, TEST_TIER_ID)
-    set_pay_prov_sid.assert_called_once_with(
-        TEST_EMAIL,
-        TEST_SESSION_ID
-    )
+    sp.setup_checkout(user[usr.EMAIL], TEST_TIER_ID)
+    user = usr.fetch_user(user[usr.EMAIL])
+    assert user[usr.PAY_PROV_SID] == sp.TEST_SESSION_ID
 
 
-@mock.patch('user_auth.clear_pay_prov_sid')
-@mock.patch('user_auth.set_user_pay_prov_id')
-def test_checkout_success_webhook(set_user_pay_prov_id, clear_pay_prov_sid):
+def test_checkout_success_webhook():
     """
-    Test that we activate the user's subscription and clear the user's session
-    id.
+    Test handling a checkout sucess webhook.
     """
+    user = usr.create_test_user_with_pay_prov_sid(sid=sp.TEST_SESSION_ID)
     event = sp.get_test_checkout_success_event()
     sp.process_webhook(event)
-    set_user_pay_prov_id.assert_called_once_with(
-        sid=sp.TEST_SESSION_ID,
-        user_pay_prov_id=sp.TEST_CUST_ID
-    )
-    clear_pay_prov_sid.assert_called_once_with(
-        sp.TEST_SESSION_ID
-    )
+    user = usr.fetch_user(usr.TEST_EMAIL)
+    assert user[usr.PAY_PROV_USER_ID] == sp.TEST_CUST_ID
+    assert user[usr.PAY_PROV_SID] is None
+    usr.del_user(usr.TEST_EMAIL)
 
 
 @mock.patch('user_auth.get_tier_by_ppid')
 @mock.patch('user_auth.set_user_tier')
-def test_checkout_success_webhook(set_user_tier, get_tier_by_ppid):
+def test_subscription_creation_webhook(set_user_tier, get_tier_by_ppid):
     """
     Test that we activate the user's subscription and clear the user's session
     id.

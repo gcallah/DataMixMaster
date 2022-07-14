@@ -5,15 +5,12 @@ from datetime import datetime
 import common.log as lg
 
 import data.db_connect as dbc
-from user_auth.password import hash_pw
-from user_auth.settings import PW_RESET_TOK_TTL
 
 
 SUCCESS = 0
 EMAIL_EXISTS = -1
 EMAIL_DOESNT_EXIST = -2
 
-db_nm = dbc.get_db_variant('userDB')
 USER_COLLECT = 'users'
 FIRST_NM = 'first_name'
 LAST_NM = 'last_name'
@@ -27,8 +24,12 @@ ISSUE_TIME = 'issue_time'
 PW_RES_TOK = 'pw_reset_tok'
 PW_RES_TOK_ISS_TIME = 'pw_reset_tok_issue_time'
 PW_RES_SALT = 'pw_reset_salt'
+PAY_PROV_SID = 'pay_prov_session_id'
+PAY_PROV_USER_ID = 'pay_prov_user_id'
 
-dbc.connectDB()
+
+# In the future, maybe we handle this differently.
+db_nm = dbc.setup_connection(dbc.API_DB)
 
 
 def now():
@@ -140,32 +141,22 @@ def update_key(email: str, new_key):
                    ISSUE_TIME, now())
 
 
-def is_passwd_valid(email: str, pw: str) -> True:
-    """
-    Checks that the user's entered password is valid. Returns false if
-    the password is invalid.
-    """
-    user = fetch_user(email)
-    if user.get(PASSWD, None) != hash_pw(user.get(SALT, "0"), pw):
-        return False
-    return True
-
-
-def update_pw_reset(email: str, salt, token):
+def update_pw_reset_token(email: str, salt: str, hashed_token: str):
     """
     Updates password resets for a given user email
     """
     dbc.update_fld(db_nm, USER_COLLECT, {EMAIL: email},
                    PW_RES_SALT, salt)
     dbc.update_fld(db_nm, USER_COLLECT, {EMAIL: email},
-                   PW_RES_TOK, hash_pw(salt, token))
+                   PW_RES_TOK, hashed_token)
+    # TODO: this code should not decide the issue time -
+    # that's the user auth code's responsibility
     dbc.update_fld(db_nm, USER_COLLECT, {EMAIL: email},
                    PW_RES_TOK_ISS_TIME, now())
-    # mirrors user_auth.password.create_pw_reset_token()
-    return token, email
+    return hashed_token, email
 
 
-def update_pw(email, salt, new_pw):
+def update_pw(email, salt, hashed_pw):
     """
     Updates a user's password (given an email)
     and then nullifies the reset salt/token/issue_time
@@ -173,7 +164,7 @@ def update_pw(email, salt, new_pw):
     dbc.update_fld(db_nm, USER_COLLECT, {EMAIL: email},
                    SALT, salt)
     dbc.update_fld(db_nm, USER_COLLECT, {EMAIL: email},
-                   PASSWD, hash_pw(salt, new_pw))
+                   PASSWD, hashed_pw)
     # nullify
     dbc.update_fld(db_nm, USER_COLLECT, {EMAIL: email},
                    PW_RES_SALT, "")
@@ -183,22 +174,72 @@ def update_pw(email, salt, new_pw):
                    PW_RES_TOK_ISS_TIME, "")
 
 
-def valid_reset_tok(email, token):  # noqa CFQ004
+def update_pay_prov_sid(email, session_id):
+    return dbc.update_fld(
+        db_nm,
+        USER_COLLECT,
+        {EMAIL: email},
+        PAY_PROV_SID,
+        session_id
+    )
+
+
+def clear_pay_prov_sid(sid):
+    assert isinstance(sid, str)
+    return dbc.update_fld(
+        db_nm,
+        USER_COLLECT,
+        {PAY_PROV_SID: sid},
+        PAY_PROV_SID,
+        None
+    )
+
+
+def update_pay_prov_user_id(sid: str, pay_prov_user_id: str):
     """
-    Returns True if all True (else False)
-    - password reset token is not ""
-    - token issue time is not ""
-    - user's password reset token matches param(token)
-    - token elapse time < PW_RESET_TOK_TTL
+    Identifies a user by his session id and sets his payment provider id.
     """
-    # Note: check's string to avoid user.id issue with fetches
-    if not isinstance(email, str) or not user_exists(email):
-        return False
-    user = fetch_user(email)
-    if not user.get(PW_RES_TOK, "") or not user.get(PW_RES_TOK_ISS_TIME, ""):
-        return False
-    if hash_pw(user.get(PW_RES_SALT, ""), token) != user.get(PW_RES_TOK, ""):
-        return False
-    if (now() - user.get(PW_RES_TOK_ISS_TIME, "")) > PW_RESET_TOK_TTL:
-        return False
-    return True
+    return dbc.update_fld(
+        db_nm,
+        USER_COLLECT,
+        {PAY_PROV_SID: sid},
+        PAY_PROV_USER_ID,
+        pay_prov_user_id,
+    )
+
+
+TEST_EMAIL = 'test_user@koukoudata.com'
+TEST_PAY_PROV_SID = 'test pay prov sid'
+
+
+def create_test_user():
+    return create_user(
+        TEST_EMAIL,
+        'test',
+        'user',
+        # NOTE: this password isn't hashed
+        # so this test user won't have a valid password
+        'a password',
+        'a salt',
+        'an org'
+    )
+
+
+def create_test_user_with_pay_prov_sid(sid=TEST_PAY_PROV_SID):
+    create_user(
+        TEST_EMAIL,
+        'test',
+        'user',
+        # NOTE: this password isn't hashed
+        # so this test user won't have a valid password
+        'a password',
+        'a salt',
+        'an org'
+    )
+    dbc.update_fld(
+        db_nm,
+        USER_COLLECT,
+        {EMAIL: TEST_EMAIL},
+        PAY_PROV_SID,
+        sid,
+    )

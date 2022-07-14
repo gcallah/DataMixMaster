@@ -8,15 +8,20 @@ from typing import List
 
 import common.log as lg
 import datasource.col as col
+import datasource.freq as frq
+import datasource.sort_order as sord
 import report.data_set as ds
 import aql
 import aql.new_ds_from_old as newds
 
-from exceptions.exceptions import BadQueryError
 
+ASC = sord.ASC
 
 DS = 'DataSet'
 DSS = 'DataSets'
+TEST_DS1_NM = ds.TEST_DS1_NM
+TEST_COL_NM = ds.TEST_COL_NM
+TEST_DATA_SET = ds.TEST_DS1
 DataSet = ds.DataSet
 DEF_ORIGIN = 'start_day'
 TAB_STOP = 4
@@ -27,6 +32,15 @@ DEF_TYPE = col.FLOAT64
 JOIN = 'join'
 ROW_JOINS = 'row-joins'
 JOIN_ORDER = [ROW_JOINS]
+
+FREQ = 'freq'
+ORIGIN = 'origin'
+FUNC = 'func'
+CLOSED = 'closed'
+LABEL = 'label'
+NAME = 'name'
+
+FILTER_NAN = newds.FILTER_NAN
 
 
 class AQLObject:
@@ -130,12 +144,27 @@ class AQLField(AQLObject):
         lg.log_info(" "*(indent+TAB_STOP) + str(self.value))
 
 
+def _validate_comps(name, comps, valid_comps, mandatory=None):
+    """
+    We may want to add type checking in here.
+    """
+    if mandatory is not None:
+        if mandatory not in comps:
+            raise ValueError(f'{name=} components must include {mandatory=}.')
+    for comp in comps:
+        if comp not in valid_comps:
+            raise ValueError(f'Invalid component: {comp=} for {name=}')
+
+
 class AQLList(AQLObject):
     """
     A List of AQL Objects.
     """
     def __init__(self, name: str, components: List[AQLObject]):
         super().__init__(name)
+        if not isinstance(components, list):
+            raise TypeError('Bad components type in AQLList: '
+                            + f'{type(components)=}')
         for comp in components:
             if not isinstance(comp, AQLObject):
                 raise TypeError(f'Bad type in AQLList: {type(comp)=}')
@@ -159,23 +188,29 @@ class AQLList(AQLObject):
             comp.pretty_print(indent)
 
 
+CONSTS = 'consts'
+BEFORE_QUERIES = 'before-queries'
+QUERIES = 'queries'
+POST_JOIN = 'post-join'
+PROG_EXEC_ORDER = [CONSTS, BEFORE_QUERIES, QUERIES, JOIN, POST_JOIN]
+
+
 class AQLProg(PipelineAQLDict):
     """
     Root of program tree.
     """
-    def __init__(self, name, components, order):
+    def __init__(self, name, components, order=PROG_EXEC_ORDER):
         """
         We insert a default JOIN if the user does not supply one.
         """
         if JOIN not in components:
-            components[JOIN] = AQLJoin(JOIN, dict(), JOIN_ORDER)
+            components[JOIN] = ProgJoin(JOIN, dict(), JOIN_ORDER)
         super().__init__(name, components, order)
 
     def exec(self) -> ds.DataSet:
         result = dict()
         for k in self.order:
             ret = self.components[k].exec(**result)
-            print(f'In AQLProg {ret=}')
             result.update(ret)
         return result.get(DS)
 
@@ -192,18 +227,27 @@ class AQLQueries(AQLList):
         """
         lg.log_debug(f"Execing {self.name}")
         kwargs[DSS] = []
-        for elm in self.components:
-            kwargs[DSS].append(elm.exec(**kwargs))
+        for comp in self.components:
+            kwargs[DSS].append(comp.exec(**kwargs))
         return kwargs
+
+
+QUERY = 'query'
+COLS = 'cols'
+ROWS = 'rows'
+INDEX = 'index'
+ID = 'id'
+ROW_COND = 'row_cond'
+QUERY_SPEC_ORDER = [ID, INDEX, ROWS, COLS]
 
 
 class AQLQuery(PipelineAQLDict):
     """
     Holds query to fetch and transform a DataSet from a single source.
     """
-    def __init__(self, name, components, order):
+    def __init__(self, name, components, order=QUERY_SPEC_ORDER):
+        _validate_comps(name, components, QUERY_SPEC_ORDER, mandatory=ID)
         super().__init__(name, components, order)
-        from aql.parse import COLS
         if COLS not in self.components:
             self.components[COLS] = DefaultColSpecs(DEF_COL_SPECS_NM)
             self.order.append(COLS)
@@ -238,52 +282,95 @@ class AQLSourceID(AQLField):
         return dset
 
 
-class AQLIndexSpec(AQLDict):
+class IndexShift(AQLField):
+    """
+    Holds index shift value.
+    """
+    def __init__(self, name, shift):
+        if not frq.is_valid_date_shift(shift):
+            raise ValueError(f'Bad date shift: {shift=}')
+        super().__init__(name, shift)
+
+    def exec(self, **kwargs):
+        """
+        Shifts a DataSet's index.
+        """
+        dset = kwargs[DS]
+        dset.shift_dates(self.value)
+        return dset
+
+
+SHIFT = 'shift'
+VALID_INDEX_COMPS = [IndexShift]
+
+
+def _check_for_data_set(name, kwargs):
+    if DS not in kwargs:
+        raise ValueError(f'{name}.exec() must be passed a DataSet.')
+    if not isinstance(kwargs[DS], ds.DataSet):
+        raise TypeError(f'Bad type for DS arg to {name}: '
+                        + f'{type(kwargs[DS])=}')
+
+
+class IndexSpec(AQLDict):
     """
     Holds Index Spec. Details transformations to be done on a DataSet.
+    exec() returns a DataSet.
     """
+    def __init__(self, name, components):
+        for comp in components.values():
+            if type(comp) not in VALID_INDEX_COMPS:
+                raise TypeError(f'Bad IndexSpec {comp=}')
+        super().__init__(name, components)
+
     def exec(self, **kwargs) -> ds.DataSet:
+        _check_for_data_set(self.name, kwargs)
         ret = kwargs.copy()
         for k in self.components:
             ret[DS] = self.components[k].exec(**ret)
         return ret[DS]
 
 
-class AQLIndexShift(AQLField):
-    """
-    Holds index shift value.
-    """
-    def exec(self, **kwargs):
-        """
-        Shifts a DataSet's index.
-        """
-        # print(f"Shift DataSet dates.")
-        dset = kwargs[DS]
-        dset.shift_dates(self.value)
-        return dset
-
-
-class AQLRowSpec(AQLList):
-    """
-    A list of criteria to filter out a DataSet's rows.
-    """
-    def exec(self, **kwargs):
-        kwargs = kwargs.copy()
-        for row_cond in self.components:
-            kwargs[DS] = row_cond.exec(**kwargs)
-        return kwargs[DS]
-
-
-class AQLRowCond(AQLField):
+class RowCond(AQLField):
     """
     Holds row filter condition.
     """
+    def __init__(self, name, value):
+        """
+        `value` must be a valid Python expression.
+        We should also make sure it is boolean... but that awaits
+        another day!
+        """
+        try:
+            compile(value, '<string>', 'eval')
+        except Exception:
+            raise ValueError(f'Bad expression in RowCond: {value=}')
+        super().__init__(name, value)
+
     def exec(self, **kwargs):
         """
         Filters rows by condition.
         """
         lg.log_debug(f"Filter rows by condition: {self.value}")
+        _check_for_data_set(self.name, kwargs)
         return newds.select_rows(kwargs[DS], self.value)
+
+
+class RowSpec(AQLList):
+    """
+    A list of criteria to filter out a DataSet's rows.
+    """
+    def __init__(self, name, row_conds):
+        for cond in row_conds:
+            if not isinstance(cond, RowCond):
+                raise TypeError(f'Bad type in RowSpec: {type(cond)=}')
+        super().__init__(name, row_conds)
+
+    def exec(self, **kwargs):
+        kwargs = kwargs.copy()
+        for row_cond in self.components:
+            kwargs[DS] = row_cond.exec(**kwargs)
+        return kwargs[DS]
 
 
 def _resample_one(dset: ds.DataSet,
@@ -313,7 +400,7 @@ def _resample_all(dset: ds.DataSet,
 
 
 def _type_one(dset: ds.DataSet, col_nm: str) -> ds.DataSet:
-    return DefTypeColTI(
+    return DefaultTypeCol(
         name=DEF_COL_TYPE_TI_NM
     ).exec(**{DS: newds.select_col(dset, col_nm)})
 
@@ -326,7 +413,6 @@ def _type_all(dset: ds.DataSet) -> ds.DataSet:
 
 
 def _get_origin(**kwargs):
-    from aql.parse import ORIGIN
     if DSS in kwargs and len(kwargs[DSS]) > 0:
         return kwargs[DSS][0].get_last_date()
     return kwargs.get(ORIGIN, DEF_ORIGIN)
@@ -343,7 +429,7 @@ class DefaultColSpecs(AQLObject):
         DataSet's frequency, then applies a default transformation.
         """
         lg.log_debug("Exec'ing default column specs")
-        from aql.parse import FREQ
+        _check_for_data_set(self.name, kwargs)
         dset = kwargs[DS].copy()
         if not (freq := kwargs.get(FREQ)):
             return dset
@@ -353,7 +439,7 @@ class DefaultColSpecs(AQLObject):
         )
 
 
-class DefTypeColTI(AQLObject):
+class DefaultTypeCol(AQLObject):
     """
     Applies a default type-casting option.
     """
@@ -363,6 +449,7 @@ class DefTypeColTI(AQLObject):
         At this point, the DataSet is a single column entity.
         Thus we can just check col 0!
         """
+        _check_for_data_set(self.name, kwargs)
         dset = newds.retype_cols(kwargs[DS], DEF_TYPE)
         if not dset.is_col_all_null(0):
             return dset
@@ -370,43 +457,26 @@ class DefTypeColTI(AQLObject):
         return kwargs[DS]
 
 
-class AQLColSpecs(AQLList):
+class ColSpecs(AQLList):
     """
-    Holds a list of Column Transformation Instructions.
+    Holds a list of column transformation instructions.
     """
     def exec(self, **kwargs):
         """
         Transforms columns one-by-one then joins them.
         """
-        # print("Transform each column separately.")
         cols = super().exec(**kwargs)
-        # print("Join transformed columns.")
         return ds.join_cols(cols)
 
 
-class AQLColSpec(PipelineAQLDict):
+class ColTI(AQLField):
     """
-    Column Transformation Instructions for just one DataSet column.
+    The parent class of all column transform instructions.
     """
-    def __init__(self, name, components, order):
-        from aql.parse import NAME
-        if NAME not in components:
-            raise BadQueryError(f"Col Spec missing required field: {NAME}.")
-        super().__init__(name, components, order)
-
-    def exec(self, **kwargs):
-        """
-        Copies DataSet, selects one column from it, and applies transformations
-        to it.
-        """
-        ret = kwargs.copy()
-        ret[DS] = ret[DS].copy()
-        for k in self.order:
-            ret[DS] = self.components[k].exec(**ret)
-        return ret[DS]
+    pass
 
 
-class NameColTI(AQLField):
+class NameTI(ColTI):
     """
     Holds a column name.
     """
@@ -414,11 +484,12 @@ class NameColTI(AQLField):
         """
         Picks a column out by name.
         """
-        # print(f"Select column named {self.value}")
+        print('Execing in NameTI')
+        _check_for_data_set(self.name, kwargs)
         return newds.select_col(kwargs[DS], self.value)
 
 
-class TypeColTI(AQLField):
+class TypeColTI(ColTI):
     """
     Holds a type for type-casting
     """
@@ -426,7 +497,7 @@ class TypeColTI(AQLField):
         """
         Type-casts a DataSet column.
         """
-        # print(f"Type-cast to {self.value}")
+        print('Execing in TypeColTI')
         return newds.retype_cols(kwargs[DS], self.value)
 
 
@@ -438,7 +509,6 @@ class ResampleColTI(AQLDict):
         """
         Resamples a DataSet column.
         """
-        from aql.parse import FREQ, FUNC, ORIGIN, CLOSED, LABEL
         kwargs.copy()
         resample_params = super().exec(**kwargs)
         kwargs.update(resample_params)
@@ -452,7 +522,7 @@ class ResampleColTI(AQLDict):
         )
 
 
-class FormatColTI(AQLField):
+class FormatColTI(ColTI):
     """
     Holds name of string format to apply to a DataSet.
     """
@@ -463,7 +533,7 @@ class FormatColTI(AQLField):
         return newds.format_cols(kwargs[DS], self.value)
 
 
-class RenameColTI(AQLField):
+class RenameColTI(ColTI):
     """
     Holds the name a DataSet's column should be transformed into.
     """
@@ -475,14 +545,45 @@ class RenameColTI(AQLField):
         return newds.rename_col(dset, dset.get_col_name(0), self.value)
 
 
-class AQLJoin(PipelineAQLDict):
+TYPE = 'type'
+RENAME = 'rename'
+FORMAT = 'format'
+RESAMPLE = 'resample'
+COL_TIS_ORDER = [NAME, TYPE, RESAMPLE, FORMAT, RENAME]
+
+
+class ColSpec(PipelineAQLDict):
     """
-    Holds join instructions.
+    Column transformation instructions for just one DataSet column.
     """
+    def __init__(self, name, components, order=COL_TIS_ORDER):
+        _validate_comps(name, components, COL_TIS_ORDER, mandatory=NAME)
+        super().__init__(name, components, order)
+
     def exec(self, **kwargs):
-        print("Exec'ing AQLJoin")
+        """
+        Copies DataSet, selects one column from it, and applies transformations
+        to it.
+        """
+        _check_for_data_set(self.name, kwargs)
+        ret = kwargs.copy()
+        ret[DS] = ret[DS].copy()
         for k in self.order:
-            kwargs[DSS] = self.components[k].exec(**kwargs)
+            ret[DS] = self.components[k].exec(**ret)
+        return ret[DS]
+
+
+class ProgJoin(PipelineAQLDict):
+    """
+    Holds program-level join instructions.
+    """
+    def __init__(self, name, components, order=JOIN_ORDER):
+        super().__init__(name, components, order)
+
+    def exec(self, **kwargs):
+        print("Exec'ing ProgJoin")
+        for join in self.order:
+            kwargs[DSS] = self.components[join].exec(**kwargs)
         if DSS in kwargs:
             kwargs[DS] = ds.join_cols(kwargs[DSS])
         else:
@@ -490,26 +591,25 @@ class AQLJoin(PipelineAQLDict):
         return kwargs
 
 
-class AQLRowJoins(AQLList):
+class RowJoin(AQLList):
+    """
+    Holds list of tags of DataSets to join vertically.
+    """
+    def exec(self, **kwargs) -> List[ds.DataSet]:
+        dss = kwargs[DSS]
+        tags = super().exec(**kwargs)
+        return ds.join_rows(dss, tags)
+
+
+class RowJoins(AQLList):
     """
     Holds list of row joins.
     """
     def exec(self, **kwargs) -> ds.DataSet:
         # print("Exec'ing row joins")
-        for ent in self.components:
-            kwargs[DSS] = ent.exec(**kwargs)
+        for comp in self.components:
+            kwargs[DSS] = comp.exec(**kwargs)
         return kwargs[DSS]
-
-
-class AQLRowJoin(AQLList):
-    """
-    Holds list of API IDs to join vertically.
-    """
-    def exec(self, **kwargs) -> List[ds.DataSet]:
-        dss = kwargs[DSS]
-        lst = super().exec(**kwargs)
-        # print(f'Vertically joining dss from APIS in {lst}')
-        return ds.join_rows(dss, lst)
 
 
 class AQLPostJoin(AQLDict):
@@ -526,7 +626,7 @@ class AQLPostJoin(AQLDict):
         return kwargs
 
 
-class AQLTitle(AQLField):
+class Title(AQLField):
     """
     Holds final name of DataSet.
     """
@@ -538,7 +638,7 @@ class AQLTitle(AQLField):
         return kwargs[DS].set_title(self.value)
 
 
-class AQLOrient(AQLField):
+class Orient(AQLField):
     """
     Reorients a DataSet
     """
@@ -551,15 +651,21 @@ class AQLOrient(AQLField):
         return kwargs[DS]
 
 
-class AQLSort(AQLField):
+class Sort(AQLField):
     """
     Sorts a DataSet
     """
+    def __init__(self, name, order):
+        if not sord.is_valid_order(order):
+            raise ValueError(f'Invalid sort order: {order=}')
+        super().__init__(name, order)
+
     def exec(self, **kwargs):
         """
         Returns a sorted DataSet.
         """
         lg.log_debug(f"Execing {self.name}")
+        _check_for_data_set(self.name, kwargs)
         return newds.sort(kwargs[DS], self.value)
 
 
@@ -575,18 +681,23 @@ class AQLStart(AQLField):
         return kwargs[DS].filter_start(self.value)
 
 
-class AQLFilter(AQLField):
+class Filter(AQLField):
     """
     Holds the DataSet's filter kind.
     """
+    def __init__(self, name, ds_filter):
+        if not newds.is_valid_filter(ds_filter):
+            raise ValueError(f'Bad filter in Filter: {ds_filter=}')
+        super().__init__(name, ds_filter)
+
     def exec(self, **kwargs):
         """
         Filters the DataSet with the filter passed
-        in AQLField.
+        to the constructor.
         """
         lg.log_debug(f"Execing {self.name} with {self.value}")
-        dset = newds.post_filter(kwargs[DS], self.value)
-        return dset
+        _check_for_data_set(self.name, kwargs)
+        return newds.post_filter(kwargs[DS], self.value)
 
 
 def main():

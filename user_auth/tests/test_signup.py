@@ -4,7 +4,6 @@ Tests user_auth/signup.py
 import pytest
 
 from exceptions.exceptions import UserAlreadyExists
-from user_auth.models import User
 from user_auth.signup import signup
 from user_auth.tests.helpers import gen_email
 import data.users as usr
@@ -22,7 +21,6 @@ def test_signup_happy_path(tables):
         fname='g',
         lname='c'
     )
-    assert User.get(email)
     assert usr.fetch_user(email)
 
 def test_signup_already_exists(session):

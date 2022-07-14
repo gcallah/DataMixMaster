@@ -3,8 +3,7 @@
 Tests for implemented module of AQL.
 """
 
-from aql.aql_entities import AQLProg
-from aql.parse import JOIN
+from aql.aql_entities import AQLProg, JOIN
 import aql.implemented as impl
 
 

@@ -2,6 +2,9 @@
 This module serves as our interface to Stripe.
 
 todo: rename module to "payment_provider"
+
+WARNING: This module is in the middle of switching DBs -
+it's not yet ready for prod use.
 """
 
 import stripe
@@ -11,6 +14,7 @@ import copy
 
 import user_auth as ua
 import common.log as lg
+import data.users as usr
 
 # safe to put the public key in code; solely used to identify us with Stripe
 _STRIPE_TEST_PUB_KEY = 'pk_test_51Jcxu6Lvefq2QYR0eUOFI0XvMa3DbcT1KVTP7A4J7HOFnEAzGybUanl0Bh1ucm2u9yc9ChXAtYYV9vuhXahS6se000GcAfLIkn'  # noqa
@@ -71,7 +75,7 @@ def setup_checkout(user_email: str, tier_id: int) -> str:
 
 def _set_user_session(user_email: str,
                       session_id: str) -> None:
-    return ua.set_pay_prov_sid(user_email, session_id)
+    usr.update_pay_prov_sid(user_email, session_id)
 
 
 def _get_price(tier_id: int):
@@ -159,11 +163,11 @@ def _handle_check_comp(event: dict):
     """
     Handles checkout complete event.
     """
-    ua.set_user_pay_prov_id(
-        sid=_get_check_sid(event),
-        user_pay_prov_id=_get_cust_id(event)
+    usr.update_pay_prov_user_id(
+        _get_check_sid(event),
+        _get_cust_id(event),
     )
-    ua.clear_pay_prov_sid(_get_check_sid(event))
+    usr.clear_pay_prov_sid(_get_check_sid(event))
 
 
 def _handle_check_exp(event: dict):

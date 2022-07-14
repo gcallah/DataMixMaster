@@ -7,12 +7,12 @@ import pytest
 
 import datasource.freq as frq
 
-from aql.aql_entities import AQLDict, AQLObject
+from aql.aql_entities import AQLDict, AQLObject, BEFORE_QUERIES, QUERIES, ID
+from aql.aql_entities import CONSTS, COLS
 from aql.parse import (
     parse_aql, load_yaml, parse_before_queries,
-    BEFORE_QUERIES, FREQ, COLS, QUERIES, ID, CONSTS, NAME, TYPE, FUNC
+    FREQ, NAME, TYPE, FUNC
 )
-from exceptions.exceptions import BadQueryError
 
 """
 Tests parse.py
@@ -42,7 +42,7 @@ def test_unknown_before_queries_field():
     """
     section = dict(freq=frq.WEEKLY, origin='2020-02-01',
                    unknown='whoops')
-    with pytest.raises(BadQueryError):
+    with pytest.raises(ValueError):
         parse_before_queries(section)
 
 

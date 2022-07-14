@@ -20,6 +20,7 @@ db_params = "retryWrites=true&w=majority"
 DB_ID = '_id'  # what our db uses as an ID
 
 API_DB = os.getenv("API_DB", "apiDB")
+USER_DB = os.getenv("API_DB", "userDB")
 
 TEST_PREFIX = 'test_'
 
