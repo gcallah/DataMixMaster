@@ -386,6 +386,12 @@ class DataSet(object):
         """
         return self.name
 
+    def get_tag(self) -> str:
+        return self.tag if self.tag else self.name
+
+    def get_data(self):
+        return self.dframe
+
     def set_title(self, new_title):
         """
         TODO: rename method to "set_name"
@@ -945,22 +951,24 @@ def join_rows(dss: List[DataSet], tags: List[str]) -> List[DataSet]:
 def _split(dss: List[DataSet],
            tags: List[str]) -> (List[DataSet], List[DataSet]):
     """
-    Takes a list of DataSets. Sorts them into two lists: the left list contains
-    those with tags in the tags parameter.
+    Takes a list of DataSets. Sorts them into two lists: the first
+    list contains those with tags in the tags parameter.
     """
-    return ([ds for ds in dss if ds.tag in tags],
-            [ds for ds in dss if ds.tag not in tags])
+    return ([ds for ds in dss if ds.get_tag() in tags],
+            [ds for ds in dss if ds.get_tag() not in tags])
 
 
 def concat(dss: List[DataSet]) -> DataSet:
     """
     Vertically joins a list of DataSets.
     """
+    df = dfr.concat([ds.get_data() for ds in dss], ignore_index=True)
     return DataSet(
-        name=" + ".join(ds.name for ds in dss),
+        " + ".join(ds.name for ds in dss),
+        df,
+        dss[0].get_freq(),
         descr=" + ".join(ds.descr for ds in dss),
         cols=dss[0].cols,  # todo: reduce columns here
-        df=dfr.concat([ds.data for ds in dss], ignore_index=True)
     )
 
 
