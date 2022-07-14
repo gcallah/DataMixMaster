@@ -9,10 +9,13 @@ from typing import List
 import common.log as lg
 import datasource.col as col
 import datasource.freq as frq
+import datasource.sort_order as sord
 import report.data_set as ds
 import aql
 import aql.new_ds_from_old as newds
 
+
+ASC = sord.ASC
 
 DS = 'DataSet'
 DSS = 'DataSets'
@@ -652,11 +655,17 @@ class Sort(AQLField):
     """
     Sorts a DataSet
     """
+    def __init__(self, name, order):
+        if not sord.is_valid_order(order):
+            raise ValueError(f'Invalid sort order: {order=}')
+        super().__init__(name, order)
+
     def exec(self, **kwargs):
         """
         Returns a sorted DataSet.
         """
         lg.log_debug(f"Execing {self.name}")
+        _check_for_data_set(self.name, kwargs)
         return newds.sort(kwargs[DS], self.value)
 
 

@@ -394,6 +394,15 @@ def test_filter_exec_bad_kwargs(new_filter):
         new_filter.exec(floobie='woobie', scooby='doo')
 
 
+def test_sort_init():
+    assert isinstance(aent.Sort('sort', aent.ASC), aent.Sort)
+
+
+def test_sort_bad_init():
+    with pytest.raises(ValueError):
+        aent.Sort('sort', 'Not a valid sort!')
+
+
 @pytest.mark.skip('Problems with RowJoin given DataSet refactor.')
 def test_row_join_exec():
     rj = aent.RowJoin('RowJoin', [aent.AQLObject(aent.TEST_DS1_NM)])
