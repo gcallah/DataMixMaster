@@ -14,6 +14,14 @@ AMT_CENTS = 'amt_cents'
 PAY_PROV_ID = 'pay_prov_id'
 
 
+# For testing
+TEST_PRICE_ID = 'test price'
+TEST_AMT_CENTS = 20
+TEST_PAY_PROV_ID = 'test pay prov id'
+
+NON_EXTANT_PRICE_ID = 'non extant price'
+
+
 # In the future, maybe we handle this differently.
 db_nm = dbc.setup_connection(dbc.USER_DB)
 

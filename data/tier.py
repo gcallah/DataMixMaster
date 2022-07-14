@@ -2,6 +2,7 @@
 This is our interface to our tier data.
 """
 import data.db_connect as dbc
+import data.price as prc
 
 SUCCESS = 0
 TIER_EXISTS = -1
@@ -27,6 +28,13 @@ def fetch_tier(tier_id: str):
     """
     return dbc.fetch_one(db_nm, TIER_COLLECT,
                          filters={TIER_ID: tier_id})
+
+
+def fetch_price_by_tier(tier_id: str):
+    tier = fetch_tier(tier_id)
+    if not tier:
+        return TIER_DOESNT_EXIST
+    return prc.fetch_price(tier.get(PRICE_ID))
 
 
 def tier_exists(tier_id: str):

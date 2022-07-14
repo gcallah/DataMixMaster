@@ -1,6 +1,7 @@
 import pytest
 
 import data.tier as tr
+import data.price as prc
 
 TEST_TIER_ID = 'test_tier_id'
 TEST_PRICE_ID = 'test_price_id'
@@ -13,15 +14,28 @@ NON_EXTANT_TIER_ID = 'non extant tier'
 @pytest.fixture(scope='function')
 def tier():
     """
-    Category fixture. Creates a category, then deletes it after test runs.
+    Tier fixture. Creates a tier, then deletes it after test runs.
     """
     tr.create_tier(TEST_TIER_ID, TEST_PRICE_ID, TEST_PAY_PROV_ID, TEST_TIER_NM)
     yield
     tr.del_tier(TEST_TIER_ID)
 
 
+@pytest.fixture(scope='function')
+def tier_with_price():
+    """
+    Tier fixture. Creates a tier and a price, then deletes both after the
+    test runs.
+    """
+    tr.create_tier(TEST_TIER_ID, TEST_PRICE_ID, TEST_PAY_PROV_ID, TEST_TIER_NM)
+    prc.create_price(TEST_PRICE_ID, prc.TEST_AMT_CENTS, prc.TEST_PAY_PROV_ID)
+    yield
+    prc.del_price(TEST_PRICE_ID)
+    tr.del_tier(TEST_TIER_ID)
+
+
 def test_fetch_tier(tier):
-    assert tr.fetch_tier(TEST_TIER_ID) is not None
+    assert isinstance(tr.fetch_tier(TEST_TIER_ID), dict)
 
 
 def test_tier_exists(tier):
@@ -42,3 +56,8 @@ def test_create_price_already_exists(tier):
 def test_del_non_extant_tier():
     ret = tr.del_tier(NON_EXTANT_TIER_ID)
     assert ret == tr.TIER_DOESNT_EXIST
+
+
+def test_fetch_price_by_tier(tier_with_price):
+    ret = tr.fetch_price_by_tier(TEST_TIER_ID)
+    assert isinstance(ret, dict)
