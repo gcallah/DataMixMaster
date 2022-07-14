@@ -24,7 +24,6 @@ from collections import namedtuple
 from pathlib import Path
 
 import data.apis as apis
-import datasource.fetch_from_url as ffu
 import report.rpt as rpt
 import report.data_set as ds
 import dashboards.scripts.page_gen as pg
@@ -45,12 +44,14 @@ OLD_COL_NM = 'old_col_nm'
 NEW_COL_NM = 'new_col_nm'
 
 LIB = [
-     Page(descr_nm='Covid Unemployment Data by State',
-          script=Path('covid_unemp.sh'),
-          add_env={ffu.USE_INACT_APIS_STR: 'True'}),
-     Page(descr_nm='HMDA by State, Sex, and Race',
-          script=Path('hmda.sh'),
-          add_env={ffu.USE_INACT_APIS_STR: 'True'}),
+# TODO: Fix Covid Unemployment Rate Query
+#     Page(descr_nm='Covid Unemployment Data by State',
+#          script=Path('covid_unemp.sh'),
+#          add_env={}),
+# TODO: Remove HMDA
+#     Page(descr_nm='HMDA by State, Sex, and Race',
+#          script=Path('hmda.sh'),
+#          add_env={}),
     Page(descr_nm='Senior Loan Officer Opinion Survey - Commercial Loans '
                   '- Large and Middle-Market Firms',
          script=Path('../standard.sh'),
