@@ -16,9 +16,9 @@ import report.rpt_params as rparam
 from common.log import log_info
 
 import aql.aql_entities as aent
-# DON'T do this:
+# We are gradually eliminating this section. Instead use `aent.[VAR_NAME]`.
 from aql.aql_entities import (
-    AQLProg, AQLObject, AQLDict, AQLList, RowJoin, RowJoins, ProgJoin,
+    AQLDict, AQLList, RowJoin, RowJoins, ProgJoin,
     ResampleColTI, NameTI, TypeColTI, FormatColTI,
     PostJoin, RenameColTI, ColSpec, ColSpecs, RowCond,
     RowSpec, IndexShift, IndexSpec, AQLSourceID, AQLQuery, AQLField,
@@ -70,7 +70,6 @@ def parse_sort(order: str) -> aent.Sort:
 def parse_post_join_instr(nm, instr):
     if nm not in POST_JOIN_INSTR:
         raise ValueError(f"Unknown post-join instr: {nm}")
-    # print(f"Recognized section {nm}")
     return POST_JOIN_INSTR[nm](instr)
 
 
@@ -93,7 +92,7 @@ def parse_row_join(conds):
     Right now there is no restriction on what strings may be tags.
     You could use the text of Hamlet as a tag if you'd like.
     """
-    return RowJoin(ROW_JOIN, [AQLObject(str(o)) for o in conds])
+    return RowJoin(ROW_JOIN, [aent.AQLObject(str(o)) for o in conds])
 
 
 def parse_row_joins(spec: list) -> AQLList:
@@ -137,35 +136,37 @@ def parse_join(section: dict):
     return ProgJoin(aent.JOIN, sections)
 
 
-def parse_rename(ti: str) -> RenameColTI:
+def parse_rename(new_name: str) -> RenameColTI:
     """
-    A rename transformation instruction is a string.
+    A rename transformation instruction can be any string.
+    It will rename a column with that name.
     """
-    return RenameColTI(RENAME, ti)
+    return RenameColTI(RENAME, new_name)
 
 
-def parse_format(ti: str) -> FormatColTI:
+def parse_format(fmt: str) -> FormatColTI:
     """
-    A format transformation instruction is a string.
+    Creates an AQL object to format a column.
+    `fmt` must be a valid Python string formatter.
     """
-    return FormatColTI(FORMAT, ti)
+    return FormatColTI(FORMAT, fmt)
 
 
-def parse_label(ti: str) -> AQLObject:
+def parse_label(ti: str) -> aent.AQLObject:
     """
     A label resample param is a string.
     """
     return AQLField(LABEL, ti)
 
 
-def parse_closed(ti: str) -> AQLObject:
+def parse_closed(ti: str) -> aent.AQLObject:
     """
     A closed resample param is a string.
     """
     return AQLField(CLOSED, ti)
 
 
-def parse_func(ti: str) -> AQLObject:
+def parse_func(ti: str) -> aent.AQLObject:
     """
     A func resample param is a string.
     """
@@ -319,7 +320,7 @@ QUERY_SPECS = {
 }
 
 
-def parse_query_spec(spec_nm: str, spec: dict) -> AQLObject:
+def parse_query_spec(spec_nm: str, spec: dict) -> aent.AQLObject:
     """
     An Query Specification is dictionary with one or more of
         SPEC_NAME: SPEC_BODY
@@ -344,25 +345,25 @@ def parse_queries(section: list) -> AQLList:
     The Queries Section is a list of of zero or more Query Sections.
     """
     if not section:
-        return AQLQueries(aent.QUERIES, [AQLObject(None)])
+        return AQLQueries(aent.QUERIES, [aent.AQLObject(None)])
     query_secs = []
     for spec in section:
         query_secs.append(parse_query_sec(spec))
     return AQLQueries(aent.QUERIES, query_secs)
 
 
-def parse_origin(feature: str) -> AQLObject:
+def parse_origin(feature: str) -> aent.AQLObject:
     """
     The origin is a string.
     """
-    return AQLObject(feature)
+    return aent.AQLObject(feature)
 
 
-def parse_freq(feature: str) -> AQLObject:
+def parse_freq(feature: str) -> aent.AQLObject:
     """
     The frequency is a string.
     """
-    return AQLObject(feature)
+    return aent.AQLObject(feature)
 
 
 FREQ = aent.FREQ
@@ -373,7 +374,7 @@ FEATURES = {
 }
 
 
-def parse_feature(name: str, feature: Union[str, dict]) -> AQLObject:
+def parse_feature(name: str, feature: Union[str, dict]) -> aent.AQLObject:
     """
     A feature is a string name and its associated value.
     """
@@ -405,10 +406,10 @@ def parse_consts(section: None) -> AQLDict:
     The consts section merely defines the NO_CHANGE const. So the section
     is merely a null value.
     """
-    return AQLDict(aent.CONSTS, {aent.CONSTS: AQLObject(section)})
+    return AQLDict(aent.CONSTS, {aent.CONSTS: aent.AQLObject(section)})
 
 
-def parse_section(name: str, section: dict) -> AQLObject:
+def parse_section(name: str, section: dict) -> aent.AQLObject:
     """
     An AQL section consists of one or more of:
         SectionName: SectionBody
@@ -449,7 +450,6 @@ def load_yaml(yaml_str: str, **kwargs):
     Safely load a yaml program from str param.
     """
     yaml_str = _load_env_vars(yaml_str, **kwargs)
-
     # per pyyaml's warning, we load using safe_load:
     # https://github.com/yaml/pyyaml/wiki/PyYAML-yaml.load(input)-Deprecation
     return yaml.safe_load(yaml_str)
@@ -465,14 +465,14 @@ SECTIONS = {
 }
 
 
-def parse_aql(yaml_text: str, **kwargs) -> AQLProg:
+def parse_aql(yaml_text: str, **kwargs) -> aent.AQLProg:
     """
     An AQL program consists of zero or more instances of:
         Section
     """
     yaml_prog = load_yaml(yaml_text, **kwargs)
     commands = map_cmnd_to_func("Section parsing", yaml_prog, SECTIONS)
-    return AQLProg(AQL_PROG, commands)
+    return aent.AQLProg(AQL_PROG, commands)
 
 
 POST_JOIN_INSTR = {

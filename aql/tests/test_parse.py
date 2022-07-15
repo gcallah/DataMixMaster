@@ -19,6 +19,20 @@ import aql.parse as prs
 AQL_DIR = os.getenv("AQL_DIR", default="aql")
 SAMPLES_DIR = "yaml_samples"
 
+GOOD_YAML = """
+---
+ doe: "a deer, a female deer"
+ ray: "a drop of golden sun"
+ pi: 3.14159
+ xmas: true
+ french-hens: 3
+ calling-birds:
+   - huey
+   - dewey
+   - louie
+   - fred
+"""
+
 
 def test_parse_title():
     assert isinstance(prs.parse_title('Gone with My Wind'), aent.Title)
@@ -47,6 +61,10 @@ def test_parse_sort2():
 def test_parse_sort_bad_order():
     with pytest.raises(ValueError):
         prs.parse_sort('Not a sort order!')
+
+
+def test_load_yaml():
+    assert prs.load_yaml(GOOD_YAML) is not None
 
 
 def test_full_before_queries():
