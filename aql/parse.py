@@ -19,29 +19,29 @@ import aql.aql_entities as aent
 # DON'T do this:
 from aql.aql_entities import (
     AQLProg, AQLObject, AQLDict, AQLList, RowJoin, RowJoins, ProgJoin,
-    ResampleColTI, NameTI, TypeColTI, FormatColTI, Title, AQLStart,
-    Filter, PostJoin, RenameColTI, ColSpec, ColSpecs, RowCond,
+    ResampleColTI, NameTI, TypeColTI, FormatColTI,
+    PostJoin, RenameColTI, ColSpec, ColSpecs, RowCond,
     RowSpec, IndexShift, IndexSpec, AQLSourceID, AQLQuery, AQLField,
-    AQLQueries, Orient, Sort
+    AQLQueries
 )
 # it is OK if we have say one name to use `from`... it is terrible when we
 # are using 30!
 
 
-def parse_filter(instr: str) -> Filter:
-    return Filter(FILTER, instr)
+def parse_filter(filt: str) -> aent.Filter:
+    return aent.Filter(FILTER, filt)
 
 
-def parse_start(instr: str) -> AQLStart:
-    return AQLStart(START, instr)
+def parse_start(date: str) -> aent.Start:
+    return aent.Start(START, date)
 
 
-def parse_title(instr: str) -> Title:
-    return Title(TITLE, instr)
+def parse_title(title: str) -> aent.Title:
+    return aent.Title(TITLE, title)
 
 
-def parse_orient(instr: str) -> Orient:
-    return Orient(ORIENT, instr)
+def parse_orient(orient: str) -> aent.Orient:
+    return aent.Orient(ORIENT, orient)
 
 
 ROW_JOIN = 'row_join'
@@ -52,18 +52,19 @@ ORIENT = 'orient'
 SORT = rparam.SORT
 
 
-def parse_sort(instr: str) -> Sort:
+def parse_sort(order: str) -> aent.Sort:
     """
-    `instr` must be in sord.get_valid_orders()
+    `order` must be in sord.get_valid_orders()
     It appears we allow AQL to be case insensitive
     """
-    right_case_instr = instr
+    right_case_order = order
     if sord.get_order_code_case() == sord.LOWER:
-        right_case_instr = instr.lower()
+        right_case_order = order.lower()
     else:
-        right_case_instr = instr.upper()
-    assert right_case_instr in sord.get_valid_orders()
-    return Sort(SORT, right_case_instr)
+        right_case_order = order.upper()
+    if right_case_order not in sord.get_valid_orders():
+        raise ValueError(f'Bad sort order in parse_sort: {order=}')
+    return aent.Sort(SORT, right_case_order)
 
 
 def parse_post_join_instr(nm, instr):
@@ -77,7 +78,6 @@ def parse_post_join(section: dict) -> AQLDict:
     """
     A post-join section is a dict of post-join instructions.
     """
-    # print(f"In parse_post_join - section is {section}")
     if not section:
         raise ValueError("Post-join contains no post-join instr.")
     dct = dict()

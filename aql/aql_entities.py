@@ -11,12 +11,13 @@ import datasource.col as col
 import datasource.data_frame as dfr
 import datasource.freq as frq
 import datasource.sort_order as sord
+import datasource.time_fmts as tfmt
 import report.data_set as ds
-import aql
 import aql.new_ds_from_old as newds
 
 
 ASC = sord.ASC
+DESC = sord.DESC
 
 DEF_ORIENT = dfr.DEF_DF_JSON_ORIENT
 
@@ -44,6 +45,7 @@ LABEL = 'label'
 NAME = 'name'
 
 FILTER_NAN = newds.FILTER_NAN
+TEST_FILTER = newds.FILTER_NAN
 
 
 class AQLObject:
@@ -278,7 +280,7 @@ class AQLSourceID(AQLField):
             # If we could not construct a DataSet from an API call,
             # we immediately stop exec'ing our AQL program.
             # TODO: we should add the data source's name to this message.
-            raise aql.FailedAPICallException(
+            raise NotImplementedError(
                 "A data source you called is currently unavailable. "
                 "Our team has been notified and is looking into this."
             )
@@ -679,15 +681,21 @@ class Sort(AQLField):
         return newds.sort(kwargs[DS], self.value)
 
 
-class AQLStart(AQLField):
+class Start(AQLField):
     """
     Holds the DataSet's desired start datetime.
     """
+    def __init__(self, name, date):
+        if not tfmt.is_valid_date(date):
+            raise ValueError(f'Invalid {date=} in Start constructor.')
+        super().__init__(name, date)
+
     def exec(self, **kwargs):
         """
         Filters out rows before the start datetime.
         """
         lg.log_debug(f"Execing {self.name}")
+        _check_for_data_set(self.name, kwargs)
         return kwargs[DS].filter_start(self.value)
 
 

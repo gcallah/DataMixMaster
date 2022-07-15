@@ -20,6 +20,11 @@ GOOD_DS_KWARGS = {aent.DS: aent.TEST_DATA_SET,
 
 
 @pytest.fixture(scope='function')
+def new_start():
+    return aent.Start('Start', '01/01/2020')
+
+
+@pytest.fixture(scope='function')
 def new_sort():
     return aent.Sort('sort', TEST_SORT_ORDER)
 
@@ -443,6 +448,24 @@ def test_title_exec_bad_kwargs():
     title = aent.Title('Title', TEST_TITLE)
     with pytest.raises(ValueError):
         title.exec(floobie='woobie', scooby='doo')
+
+
+def test_start_init():
+    assert isinstance(aent.Start('Start', '01/01/2020'), aent.Start)
+
+
+def test_start_bad_init():
+    with pytest.raises(ValueError):
+        aent.Start('Start', '66/66/2020')
+
+
+def test_start_exec(new_start):
+    assert isinstance(new_start.exec(**GOOD_DS_KWARGS), aent.DataSet)
+
+
+def test_start_exec_bad_kwargs(new_start):
+    with pytest.raises(ValueError):
+        new_start.exec(floobie='woobie', scooby='doo')
 
 
 @pytest.mark.skip('Problems with RowJoin given DataSet refactor.')

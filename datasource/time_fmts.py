@@ -6,6 +6,8 @@ Probably this should move to common.
 """
 import time  # don't we wish we could!
 import datetime as dt
+# for validating string dates:
+from dateutil.parser import parse
 
 import numpy as np
 
@@ -90,6 +92,14 @@ DATE_FMT_MAP = {
     MON_DAY_YEAR4: 'month number/day number/4 digit year',
     MON_DAY_YEAR2: 'month number/day number/2 digit year',
 }
+
+
+def is_valid_date(date_str):
+    try:
+        parse(date_str)
+    except ValueError:
+        return False
+    return True
 
 
 def is_valid_date_fmt(fmt):
