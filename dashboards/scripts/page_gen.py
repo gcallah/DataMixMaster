@@ -29,7 +29,7 @@ HEAD = 'head'
 LOGO_MENU = 'logo_menu'
 DOWNLOAD = 'download'
 DOWNLOAD_LINK_CLASS = "download_link"
-MAX_RETRY = 4
+MAX_RETRY = 3
 
 
 def fetch_retry(env) -> typ.Optional[ds.DataSet]:
@@ -57,7 +57,7 @@ def _fetch(env):
     Fetches DataSet. Logs and returns None if subprocess error is raised.
     """
     try:
-        return fetch(env)
+        return fetch(env, as_subprocess=False)
     except (SubprocessError, UnknownSubprocessError) as ex:
         lg.log_error(f'Exception: {ex.http_code} {ex.message=}.')
         return None

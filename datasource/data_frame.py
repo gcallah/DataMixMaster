@@ -29,12 +29,11 @@ INT64 = col.INT64
 PANDAS_INT64 = col.PANDAS_INT64
 VALID_LABELS = ['right', 'left']
 VALID_CLOSED = VALID_LABELS
-PANDAS_TABLE_ORIENT_DATA = 'data'
-DEF_DF_JSON_ORIENT = 'index'
 CSV_HDR_DEFAULT = 'infer'
 MAKE_NAN = 'coerce'
 OUTER_JOIN = 'outer'
 YEAR_BEGIN_OFFSET = dsrs.YEAR_BEGIN_OFFSET
+PANDAS_TABLE_ORIENT_DATA = 'data'
 
 # constants dealing with keys:
 KEY_TYPE = pk.KEY_TYPE
@@ -49,6 +48,16 @@ DTYPE = dtyp.DTYPE
 STYPE = frq.STYPE
 
 STATS_SEP = '\t'
+
+
+DEF_DF_JSON_ORIENT = 'index'
+# Write constants for the rest of these as needed:
+VALID_ORIENTS = ['split', 'records', DEF_DF_JSON_ORIENT,
+                 'columns', 'values', 'table']
+
+
+def is_valid_orient(orient):
+    return orient in VALID_ORIENTS
 
 
 class DataFrame():
