@@ -20,7 +20,7 @@ import aql.aql_entities as aent
 from aql.aql_entities import (
     AQLProg, AQLObject, AQLDict, AQLList, RowJoin, RowJoins, ProgJoin,
     ResampleColTI, NameTI, TypeColTI, FormatColTI, Title, AQLStart,
-    Filter, AQLPostJoin, RenameColTI, ColSpec, ColSpecs, RowCond,
+    Filter, PostJoin, RenameColTI, ColSpec, ColSpecs, RowCond,
     RowSpec, IndexShift, IndexSpec, AQLSourceID, AQLQuery, AQLField,
     AQLQueries, Orient, Sort
 )
@@ -83,7 +83,7 @@ def parse_post_join(section: dict) -> AQLDict:
     dct = dict()
     for nm, instr in section.items():
         dct[nm] = parse_post_join_instr(nm, instr)
-    return AQLPostJoin(aent.POST_JOIN, dct)
+    return PostJoin(aent.POST_JOIN, dct)
 
 
 def parse_row_join(conds):

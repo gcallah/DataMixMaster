@@ -4,6 +4,7 @@ import pytest
 import aql.aql_entities as aent
 
 TEST_NAME = 'AQL test object'
+TEST_TITLE = 'AQL Test Title'
 TEST_DICT = {TEST_NAME: aent.AQLObject(TEST_NAME)}
 TEST_ORDER = [TEST_NAME]
 # Every instance of AQLProg gets a JOIN component.
@@ -429,6 +430,19 @@ def test_sort_exec(new_sort):
 def test_sort_exec_bad_kwargs(new_sort):
     with pytest.raises(ValueError):
         new_sort.exec(floobie='woobie', scooby='doo')
+
+
+def test_title_exec():
+    title = aent.Title('Title', TEST_TITLE)
+    new_ds = title.exec(**GOOD_DS_KWARGS)
+    assert isinstance(new_ds, aent.DataSet)
+    assert new_ds.get_title() == TEST_TITLE
+
+
+def test_title_exec_bad_kwargs():
+    title = aent.Title('Title', TEST_TITLE)
+    with pytest.raises(ValueError):
+        title.exec(floobie='woobie', scooby='doo')
 
 
 @pytest.mark.skip('Problems with RowJoin given DataSet refactor.')

@@ -12,6 +12,7 @@ AUTH_KEY = dadd.AUTH_KEY
 source = dadd.WBANK
 
 countries = {
+    'ALB': 'Albania',
     'AFG': 'Afghanistan',
     'ARG': 'Argentina',
     'AUS': 'Australia',
@@ -130,16 +131,15 @@ developing = {
 ds_info = {
     AUTH_KEY: os.environ['DS_ADDER_KEY'],
     'creator': source,
-    'indicator': 'IS.AIR.GOOD.MT.K1',
-    'name': 'Air Transport, Freight (Million Ton-Km)',
-    'descr': 'Air freight is the volume of freight, '
-             + 'express, and diplomatic '
-             + 'bags carried on each flight stage '
-             + '(operation of an aircraft from takeoff to '
-             + 'its next landing), measured in metric '
-             + 'tons times kilometers traveled.',
+    'indicator': 'SM.POP.NETM',
+    'name': 'Net Migration',
+    'descr': 'Net migration is the net total of migrants during '
+             + 'the period, that is, the total number of '
+             + 'immigrants less the annual number of emigrants, '
+             + 'including both citizens and noncitizens. '
+             + 'Data are five-year estimates.',
     'cite': 'World Bank ESG Data',
-    'cat_code': 'DEVEL',
+    'cat_code': 'DEMOG',
     'stype': '1Y',
     'domain': 'total',
 }

@@ -599,9 +599,10 @@ class RowJoin(AQLList):
     Holds list of tags of DataSets to join vertically.
     """
     def exec(self, **kwargs) -> List[ds.DataSet]:
-        dss = kwargs[DSS]
+        if DSS not in kwargs:
+            raise ValueError(f'{DSS=} is missing from RowJoin args.')
         tags = super().exec(**kwargs)
-        return ds.join_rows(dss, tags)
+        return ds.join_rows(kwargs[DSS], tags)
 
 
 class RowJoins(AQLList):
@@ -609,13 +610,12 @@ class RowJoins(AQLList):
     Holds list of row joins.
     """
     def exec(self, **kwargs) -> ds.DataSet:
-        # print("Exec'ing row joins")
         for comp in self.components:
             kwargs[DSS] = comp.exec(**kwargs)
         return kwargs[DSS]
 
 
-class AQLPostJoin(AQLDict):
+class PostJoin(AQLDict):
     """
     Holds instructions for post-join DataSet modifications.
     """
@@ -623,7 +623,7 @@ class AQLPostJoin(AQLDict):
         """
         Modifies a DataSet after it's been joined.
         """
-        # print(f"Perform post join operations.")
+        _check_for_data_set(self.name, kwargs)
         for k in self.components:
             kwargs[DS] = self.components[k].exec(**kwargs)
         return kwargs
@@ -638,6 +638,7 @@ class Title(AQLField):
         Gives the DataSet a new title.
         """
         lg.log_debug(f"Execing {self.name}")
+        _check_for_data_set(self.name, kwargs)
         return kwargs[DS].set_title(self.value)
 
 
