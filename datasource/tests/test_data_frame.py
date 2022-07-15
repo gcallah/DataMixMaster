@@ -29,6 +29,15 @@ def new_dframe():
                          index=deepcopy(dfr.TEST_DATE_INDEX))
 
 
+def test_is_valid_orient():
+    for orient in dfr.VALID_ORIENTS:
+        assert dfr.is_valid_orient(orient)
+
+
+def test_is_not_valid_orient():
+    assert not dfr.is_valid_orient('Not a possible orientation!')
+
+
 def test_set_get_item(new_dframe):
     new_dframe[dfr.TEST_COL_NM] = dfr.TEST_DSERS
     print(f'{dfr.TEST_DSERS.get_values()=}')

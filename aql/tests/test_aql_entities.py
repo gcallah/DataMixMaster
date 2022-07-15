@@ -11,9 +11,17 @@ TEST_PROG_ORDER = [aent.JOIN, TEST_NAME]
 TEST_OBJ = aent.AQLObject(TEST_NAME)
 TEST_AQL_DICT = aent.AQLDict('A dict obj', TEST_DICT)
 
+TEST_SORT_ORDER = aent.ASC
+
 # when your exec() needs a DataSet:
 GOOD_DS_KWARGS = {aent.DS: aent.TEST_DATA_SET,
                   aent.DSS: [aent.TEST_DATA_SET]}
+
+
+@pytest.fixture(scope='function')
+def new_sort():
+    return aent.Sort('sort', TEST_SORT_ORDER)
+
 
 @pytest.fixture(scope='function')
 def new_filter():
@@ -392,6 +400,35 @@ def test_filter_exec(new_filter):
 def test_filter_exec_bad_kwargs(new_filter):
     with pytest.raises(ValueError):
         new_filter.exec(floobie='woobie', scooby='doo')
+
+
+def test_orient_init():
+    assert isinstance(aent.Orient('Orient', aent.DEF_ORIENT), aent.Orient)
+
+
+def test_orient_bad_init():
+    with pytest.raises(ValueError):
+        aent.Orient('Orient', 'Not a valid orientation!')
+
+
+def test_sort_init():
+    assert isinstance(aent.Sort('sort', aent.ASC), aent.Sort)
+
+
+def test_sort_bad_init():
+    with pytest.raises(ValueError):
+        aent.Sort('sort', 'Not a valid sort!')
+
+
+def test_sort_exec(new_sort):
+     new_ds = new_sort.exec(**GOOD_DS_KWARGS)
+     assert isinstance(new_ds, aent.DataSet)
+     assert new_ds.is_sorted(TEST_SORT_ORDER)
+
+
+def test_sort_exec_bad_kwargs(new_sort):
+    with pytest.raises(ValueError):
+        new_sort.exec(floobie='woobie', scooby='doo')
 
 
 @pytest.mark.skip('Problems with RowJoin given DataSet refactor.')
