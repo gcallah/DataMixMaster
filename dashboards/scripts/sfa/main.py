@@ -78,7 +78,7 @@ LIB = [
     Page(descr_nm='Unemployment Rate',
          script=Path('../standard.sh'),
          add_env={pg.AQL_FILE_NM: 'sfa_fred.yaml',
-                  OLD_COL_NM: 'Unemployment Rate',
+                  OLD_COL_NM: 'US: Unemployment Rate',
                   NEW_COL_NM: 'Percent',
                   'api_id': 'UNRATE',
                   pg.OUT_FILES: f'{PTML_DIR}/unrate.ptml,{OUT_DIR}/unrate.csv'}),
