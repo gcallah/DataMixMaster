@@ -29,7 +29,7 @@ PAY_PROV_USER_ID = 'pay_prov_user_id'
 
 
 # In the future, maybe we handle this differently.
-db_nm = dbc.setup_connection(dbc.API_DB)
+db_nm = dbc.setup_connection(dbc.USER_DB)
 
 
 def now():
