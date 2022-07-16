@@ -264,7 +264,7 @@ class AQLQuery(PipelineAQLDict):
         return ret[DS]
 
 
-class AQLSourceID(AQLField):
+class SourceID(AQLField):
     """
     Holds the ID of the API to call.
     """
