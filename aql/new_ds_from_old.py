@@ -11,6 +11,7 @@ import datasource.time_fmts as tfmt
 import report.data_set as ds
 
 FILTER_NAN = 'strip_nan'
+TEST_FILTER = FILTER_NAN
 
 
 def _new_ds(dset: ds.DataSet):

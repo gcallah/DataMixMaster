@@ -34,7 +34,8 @@ FLD_SEP = '|||'
 CLIENT_REQ = 'client_req'
 
 STRIP_NAN = 'strip_nan'
-AQL_DIR = os.getenv("AQL_DIR", default="../queries")
+PROJ_DIR = os.getenv('PROJ_DIR')
+AQL_DIR = os.getenv('AQL_DIR', default=f"{PROJ_DIR}/queries")
 DEF_NOT_IMPL_MSG = "This join is not yet implemented."
 SPEC_STR = 'SPEC_STR'
 SPEC_FILE_NM = 'SPEC_FILE_NM'

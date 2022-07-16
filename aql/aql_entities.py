@@ -11,12 +11,13 @@ import datasource.col as col
 import datasource.data_frame as dfr
 import datasource.freq as frq
 import datasource.sort_order as sord
+import datasource.time_fmts as tfmt
 import report.data_set as ds
-import aql
 import aql.new_ds_from_old as newds
 
 
 ASC = sord.ASC
+DESC = sord.DESC
 
 DEF_ORIENT = dfr.DEF_DF_JSON_ORIENT
 
@@ -44,6 +45,7 @@ LABEL = 'label'
 NAME = 'name'
 
 FILTER_NAN = newds.FILTER_NAN
+TEST_FILTER = newds.FILTER_NAN
 
 
 class AQLObject:
@@ -278,7 +280,7 @@ class AQLSourceID(AQLField):
             # If we could not construct a DataSet from an API call,
             # we immediately stop exec'ing our AQL program.
             # TODO: we should add the data source's name to this message.
-            raise aql.FailedAPICallException(
+            raise NotImplementedError(
                 "A data source you called is currently unavailable. "
                 "Our team has been notified and is looking into this."
             )
@@ -599,9 +601,10 @@ class RowJoin(AQLList):
     Holds list of tags of DataSets to join vertically.
     """
     def exec(self, **kwargs) -> List[ds.DataSet]:
-        dss = kwargs[DSS]
+        if DSS not in kwargs:
+            raise ValueError(f'{DSS=} is missing from RowJoin args.')
         tags = super().exec(**kwargs)
-        return ds.join_rows(dss, tags)
+        return ds.join_rows(kwargs[DSS], tags)
 
 
 class RowJoins(AQLList):
@@ -609,13 +612,12 @@ class RowJoins(AQLList):
     Holds list of row joins.
     """
     def exec(self, **kwargs) -> ds.DataSet:
-        # print("Exec'ing row joins")
         for comp in self.components:
             kwargs[DSS] = comp.exec(**kwargs)
         return kwargs[DSS]
 
 
-class AQLPostJoin(AQLDict):
+class PostJoin(AQLDict):
     """
     Holds instructions for post-join DataSet modifications.
     """
@@ -623,7 +625,7 @@ class AQLPostJoin(AQLDict):
         """
         Modifies a DataSet after it's been joined.
         """
-        # print(f"Perform post join operations.")
+        _check_for_data_set(self.name, kwargs)
         for k in self.components:
             kwargs[DS] = self.components[k].exec(**kwargs)
         return kwargs
@@ -638,6 +640,7 @@ class Title(AQLField):
         Gives the DataSet a new title.
         """
         lg.log_debug(f"Execing {self.name}")
+        _check_for_data_set(self.name, kwargs)
         return kwargs[DS].set_title(self.value)
 
 
@@ -678,15 +681,21 @@ class Sort(AQLField):
         return newds.sort(kwargs[DS], self.value)
 
 
-class AQLStart(AQLField):
+class Start(AQLField):
     """
     Holds the DataSet's desired start datetime.
     """
+    def __init__(self, name, date):
+        if not tfmt.is_valid_date(date):
+            raise ValueError(f'Invalid {date=} in Start constructor.')
+        super().__init__(name, date)
+
     def exec(self, **kwargs):
         """
         Filters out rows before the start datetime.
         """
         lg.log_debug(f"Execing {self.name}")
+        _check_for_data_set(self.name, kwargs)
         return kwargs[DS].filter_start(self.value)
 
 

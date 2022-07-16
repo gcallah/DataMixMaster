@@ -4,6 +4,7 @@ import pytest
 import aql.aql_entities as aent
 
 TEST_NAME = 'AQL test object'
+TEST_TITLE = 'AQL Test Title'
 TEST_DICT = {TEST_NAME: aent.AQLObject(TEST_NAME)}
 TEST_ORDER = [TEST_NAME]
 # Every instance of AQLProg gets a JOIN component.
@@ -16,6 +17,11 @@ TEST_SORT_ORDER = aent.ASC
 # when your exec() needs a DataSet:
 GOOD_DS_KWARGS = {aent.DS: aent.TEST_DATA_SET,
                   aent.DSS: [aent.TEST_DATA_SET]}
+
+
+@pytest.fixture(scope='function')
+def new_start():
+    return aent.Start('Start', '01/01/2020')
 
 
 @pytest.fixture(scope='function')
@@ -429,6 +435,37 @@ def test_sort_exec(new_sort):
 def test_sort_exec_bad_kwargs(new_sort):
     with pytest.raises(ValueError):
         new_sort.exec(floobie='woobie', scooby='doo')
+
+
+def test_title_exec():
+    title = aent.Title('Title', TEST_TITLE)
+    new_ds = title.exec(**GOOD_DS_KWARGS)
+    assert isinstance(new_ds, aent.DataSet)
+    assert new_ds.get_title() == TEST_TITLE
+
+
+def test_title_exec_bad_kwargs():
+    title = aent.Title('Title', TEST_TITLE)
+    with pytest.raises(ValueError):
+        title.exec(floobie='woobie', scooby='doo')
+
+
+def test_start_init():
+    assert isinstance(aent.Start('Start', '01/01/2020'), aent.Start)
+
+
+def test_start_bad_init():
+    with pytest.raises(ValueError):
+        aent.Start('Start', '66/66/2020')
+
+
+def test_start_exec(new_start):
+    assert isinstance(new_start.exec(**GOOD_DS_KWARGS), aent.DataSet)
+
+
+def test_start_exec_bad_kwargs(new_start):
+    with pytest.raises(ValueError):
+        new_start.exec(floobie='woobie', scooby='doo')
 
 
 @pytest.mark.skip('Problems with RowJoin given DataSet refactor.')

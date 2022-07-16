@@ -18,6 +18,30 @@ RAND_CHARS = ['a', 'v', '4', 'y', 'D', '#', '!', '0', 'W', 'A', 'm', '@', '3']
 ABS_ERROR_TOL = 1
 
 
+def test_is_valid_date1():
+    assert tfmt.is_valid_date('01/01/2001')
+
+
+def test_is_valid_date2():
+    assert tfmt.is_valid_date('January 1, 2001')
+
+
+def test_is_valid_date3():
+    assert tfmt.is_valid_date('Jan. 1, 2001')
+
+
+def test_is_not_valid_date1():
+    assert not tfmt.is_valid_date('Floob. 1, 2001')
+
+
+def test_is_not_valid_date2():
+    assert not tfmt.is_valid_date('43/45/2001')
+
+
+def test_is_not_valid_date3():
+    assert not tfmt.is_valid_date('January 35, 2001')
+
+
 def test_is_valid_date_fmt():
     assert tfmt.is_valid_date_fmt(tfmt.YEAR4_MON_DAY)
 
