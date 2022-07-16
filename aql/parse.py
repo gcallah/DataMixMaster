@@ -20,12 +20,14 @@ import aql.aql_entities as aent
 from aql.aql_entities import (
     AQLDict, AQLList, RowJoin, RowJoins, ProgJoin,
     ResampleColTI, NameTI, TypeColTI, FormatColTI,
-    PostJoin, RenameColTI, ColSpec, ColSpecs, RowCond,
+    RenameColTI, ColSpec, ColSpecs, RowCond,
     RowSpec, IndexShift, IndexSpec, AQLQuery, AQLField,
     AQLQueries
 )
 # it is OK if we have say one name to use `from`... it is terrible when we
 # are using 30!
+
+ASC = sord.ASC
 
 
 """
@@ -86,9 +88,9 @@ def parse_post_join(section: dict) -> AQLDict:
     if not section:
         raise ValueError("Post-join contains no post-join instr.")
     pj_instrs = dict()
-    for nm, instr in section.items():
-        pj_instrs[nm] = parse_post_join_instr(nm, instr)
-    return PostJoin(aent.POST_JOIN, pj_instrs)
+    for instr, param in section.items():
+        pj_instrs[instr] = parse_post_join_instr(instr, param)
+    return aent.PostJoin(aent.POST_JOIN, pj_instrs)
 
 
 def parse_row_join(conds):

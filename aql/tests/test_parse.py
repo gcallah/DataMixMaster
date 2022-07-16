@@ -21,6 +21,8 @@ SAMPLES_DIR = "yaml_samples"
 
 TEST_NAME = 'parse test'
 
+VALID_POST_JOIN_DICT = {prs.TITLE: TEST_NAME, prs.SORT: prs.ASC}
+
 GOOD_YAML = """
 ---
  doe: "a deer, a female deer"
@@ -90,6 +92,28 @@ def test_parse_post_join_bad_instr():
     """
     with pytest.raises(ValueError):
         prs.parse_post_join_instr('Not an instruction!', TEST_NAME)
+
+
+def test_parse_post_join():
+    """
+    A collection of post-join instructions should result from
+    this parsing.
+    """
+    pj = prs.parse_post_join(VALID_POST_JOIN_DICT)
+    assert isinstance(pj, aent.PostJoin)
+
+
+def test_bad_parse_post_join():
+    """
+    A ValueError should result from this parsing.
+    """
+    with pytest.raises(ValueError):
+        prs.parse_post_join({'a': 'very', 'bad': 'dict'})
+
+
+def test_parse_rename():
+    pass
+    # prs.parse_rename()
 
 
 def test_full_before_queries():
