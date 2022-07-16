@@ -1,24 +1,70 @@
 # Copyright © 2021 API MixMaster LLC. All rights reserved.
+"""
+Tests for parse.py
+"""
 
 import os
 from pathlib import Path
+import random
 
 import pytest
 
 import datasource.freq as frq
 
-from aql.aql_entities import AQLDict, AQLObject, BEFORE_QUERIES, QUERIES, ID
+import aql.aql_entities as aent
+from aql.aql_entities import BEFORE_QUERIES, QUERIES, ID
 from aql.aql_entities import CONSTS, COLS
-from aql.parse import (
-    parse_aql, load_yaml, parse_before_queries,
-    FREQ, NAME, TYPE, FUNC
-)
+import aql.parse as prs
 
-"""
-Tests parse.py
-"""
 AQL_DIR = os.getenv("AQL_DIR", default="aql")
 SAMPLES_DIR = "yaml_samples"
+
+GOOD_YAML = """
+---
+ doe: "a deer, a female deer"
+ ray: "a drop of golden sun"
+ pi: 3.14159
+ xmas: true
+ french-hens: 3
+ calling-birds:
+   - huey
+   - dewey
+   - louie
+   - fred
+"""
+
+
+def test_parse_title():
+    assert isinstance(prs.parse_title('Gone with My Wind'), aent.Title)
+
+
+def test_parse_filter():
+    assert isinstance(prs.parse_filter(aent.TEST_FILTER), aent.Filter)
+
+
+def test_parse_start():
+    assert isinstance(prs.parse_start('01/01/2000'), aent.Start)
+
+
+def test_parse_orient():
+    assert isinstance(prs.parse_orient(aent.DEF_ORIENT), aent.Orient)
+
+
+def test_parse_sort1():
+    assert isinstance(prs.parse_sort(aent.ASC), aent.Sort)
+
+
+def test_parse_sort2():
+    assert isinstance(prs.parse_sort(aent.DESC), aent.Sort)
+
+
+def test_parse_sort_bad_order():
+    with pytest.raises(ValueError):
+        prs.parse_sort('Not a sort order!')
+
+
+def test_load_yaml():
+    assert prs.load_yaml(GOOD_YAML) is not None
 
 
 def test_full_before_queries():
@@ -27,11 +73,11 @@ def test_full_before_queries():
     support.
     """
     section = dict(freq=frq.WEEKLY, origin='2020-02-01')
-    res = parse_before_queries(section)
-    assert res == AQLDict(
+    res = prs.parse_before_queries(section)
+    assert res == aent.AQLDict(
         BEFORE_QUERIES,
-        dict(freq=AQLObject(frq.WEEKLY),
-             origin=AQLObject('2020-02-01'))
+        dict(freq=aent.AQLObject(frq.WEEKLY),
+             origin=aent.AQLObject('2020-02-01'))
     )
 
 
@@ -43,56 +89,7 @@ def test_unknown_before_queries_field():
     section = dict(freq=frq.WEEKLY, origin='2020-02-01',
                    unknown='whoops')
     with pytest.raises(ValueError):
-        parse_before_queries(section)
-
-
-def test_yaml_params():
-    """
-    Test that we can load a yaml str with parameters.
-
-    In particular we test four ways a parameter may be loaded:
-    (1) A parameter (no default) is given. It is replaced by an ENV var.
-    (2) A parameter with default is given. It is replaced by an ENV var.
-    (3) A parameter (no default) is given. There is no matching ENV var, and
-    it is replaced by "null".
-    (4) A parameter with default is given. There is no matching ENV var, and
-    it is replaced by the default.
-    """
-    yaml_str = '''
-    consts:
-      &NO_CHANGE null
-
-    before-queries:
-        freq: ${FREQ:2Y}
-
-    queries:
-      - id: ${API_1}
-        cols:
-          - name: ${COL:col 1}
-            type: ${TYPE}
-            func: ${NO_VAL:mean}
-      - id: 14
-    '''
-    kwargs = {'API_1': '999', 'FREQ': frq.DAILY}
-    d = load_yaml(yaml_str, **kwargs)
-    assert d == {
-        CONSTS: None,
-        BEFORE_QUERIES: {
-            FREQ: frq.DAILY
-        },
-        QUERIES: [
-            {ID: 999,
-             COLS: [
-                 {
-                     NAME: 'col 1',
-                     TYPE: None,
-                     FUNC: 'mean'
-                 }
-             ]},
-            {ID: 14
-             }
-        ]
-    }
+        prs.parse_before_queries(section)
 
 
 def test_yaml_samples():
@@ -101,4 +98,4 @@ def test_yaml_samples():
     """
     dir_path = Path(AQL_DIR) / SAMPLES_DIR
     for file in dir_path.glob('*.yaml'):
-        parse_aql(file.read_text())
+        prs.parse_aql(file.read_text())

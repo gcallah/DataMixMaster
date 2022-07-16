@@ -4,9 +4,8 @@ DateIndex tests.
 import pytest
 
 import datetime as dt
-# for testing string dates:
-from dateutil.parser import parse
 
+import datasource.time_fmts as tfmt
 import datasource.date_index as di
 
 BAD_START = dt.datetime(2024, 1, 1)
@@ -32,10 +31,11 @@ def test_bad_dates_init_date_range():
     with pytest.raises(ValueError):
         dindex = di.DateIndex(start=BAD_START, end=END, freq= di.MONTHLY)
 
+
 def test_get_str_dates():
     """
     Ensure our get_str_dates() method returns valid dates.
     """
     dindex = di.TEST_DATE_INDEX
     for sdate in dindex.get_str_dates():
-        assert isinstance(parse(sdate), dt.datetime)
+        assert tfmt.is_valid_date(sdate)

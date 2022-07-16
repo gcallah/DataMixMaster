@@ -386,6 +386,12 @@ class DataSet(object):
         """
         return self.name
 
+    def get_title(self) -> str:
+        """
+        For the moment, a DataSet's title and its name are conflated!
+        """
+        return self.get_name()
+
     def get_tag(self) -> str:
         return self.tag if self.tag else self.name
 
@@ -394,7 +400,7 @@ class DataSet(object):
 
     def set_title(self, new_title):
         """
-        TODO: rename method to "set_name"
+        Why does this return self?
         """
         self.name = new_title
         return self
