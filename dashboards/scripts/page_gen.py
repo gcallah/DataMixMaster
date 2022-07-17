@@ -24,7 +24,6 @@ HTML_TEMPLATES = os.getenv("HTML_TEMPLATES")
 AQL_FILE_NM = 'SPEC_FILE_NM'
 OUT_FILE = 'file_nm'
 OUT_FILES = 'out_files'
-OUTPUT_DIR_VAR_NM = 'OUTPUT_DIR'
 HEAD = 'head'
 LOGO_MENU = 'logo_menu'
 DOWNLOAD = 'download'
