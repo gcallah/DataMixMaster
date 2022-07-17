@@ -19,6 +19,10 @@ import aql.parse as prs
 AQL_DIR = os.getenv("AQL_DIR", default="aql")
 SAMPLES_DIR = "yaml_samples"
 
+TEST_NAME = 'parse test'
+
+VALID_POST_JOIN_DICT = {prs.TITLE: TEST_NAME, prs.SORT: prs.ASC}
+
 GOOD_YAML = """
 ---
  doe: "a deer, a female deer"
@@ -65,6 +69,54 @@ def test_parse_sort_bad_order():
 
 def test_load_yaml():
     assert prs.load_yaml(GOOD_YAML) is not None
+
+
+def test_parse_post_join_instr():
+    """
+    We only know we should get *some* AQLObject back from a valid instruction.
+    I would like to pick one instruction at random each time we test.
+    But the valid parameters would change, so must devise a clever scheme for
+    this!
+    In the meantime, we'll just use title.
+    """
+    test_instr = prs.TITLE
+    # here's what I'd like to do eventually:
+    # test_instr = random.choice([prs.POST_JOIN_INSTR.keys()])
+    assert isinstance(prs.parse_post_join_instr(test_instr, TEST_NAME),
+                      aent.AQLObject)
+
+
+def test_parse_post_join_bad_instr():
+    """
+    Make sure we get a ValueError for bad instructions.
+    """
+    with pytest.raises(ValueError):
+        prs.parse_post_join_instr('Not an instruction!', TEST_NAME)
+
+
+def test_parse_post_join():
+    """
+    A collection of post-join instructions should result from
+    this parsing.
+    """
+    pj = prs.parse_post_join(VALID_POST_JOIN_DICT)
+    assert isinstance(pj, aent.PostJoin)
+
+
+def test_bad_parse_post_join():
+    """
+    A ValueError should result from this parsing.
+    """
+    with pytest.raises(ValueError):
+        prs.parse_post_join({'a': 'very', 'bad': 'dict'})
+
+
+def test_parse_rename():
+    assert isinstance(prs.parse_rename(TEST_NAME), aent.RenameColTI)
+
+
+def test_parse_format():
+    assert isinstance(prs.parse_format(TEST_NAME), aent.FormatColTI)
 
 
 def test_full_before_queries():

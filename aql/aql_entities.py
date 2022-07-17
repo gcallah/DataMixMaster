@@ -264,7 +264,7 @@ class AQLQuery(PipelineAQLDict):
         return ret[DS]
 
 
-class AQLSourceID(AQLField):
+class SourceID(AQLField):
     """
     Holds the ID of the API to call.
     """
@@ -272,9 +272,7 @@ class AQLSourceID(AQLField):
         """
         Calls API and returns DataSet.
         """
-        lg.log_debug(
-            f"Exec'ing AQLSourceID: for api_id={self.value}."
-        )
+        lg.log_debug(f"Exec'ing SourceID: for api_id={self.value}.")
         dset = ds.dset_from_raw_data(self.value)
         if not dset:
             # If we could not construct a DataSet from an API call,

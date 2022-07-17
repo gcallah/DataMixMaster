@@ -20,12 +20,20 @@ import aql.aql_entities as aent
 from aql.aql_entities import (
     AQLDict, AQLList, RowJoin, RowJoins, ProgJoin,
     ResampleColTI, NameTI, TypeColTI, FormatColTI,
-    PostJoin, RenameColTI, ColSpec, ColSpecs, RowCond,
-    RowSpec, IndexShift, IndexSpec, AQLSourceID, AQLQuery, AQLField,
+    RenameColTI, ColSpec, ColSpecs, RowCond,
+    RowSpec, IndexShift, IndexSpec, AQLQuery, AQLField,
     AQLQueries
 )
 # it is OK if we have say one name to use `from`... it is terrible when we
 # are using 30!
+
+ASC = sord.ASC
+
+
+"""
+For this next set of parse functions (and many others below),
+the object constructors check for good input, so we won't check here.
+"""
 
 
 def parse_filter(filt: str) -> aent.Filter:
@@ -67,10 +75,10 @@ def parse_sort(order: str) -> aent.Sort:
     return aent.Sort(SORT, right_case_order)
 
 
-def parse_post_join_instr(nm, instr):
-    if nm not in POST_JOIN_INSTR:
-        raise ValueError(f"Unknown post-join instr: {nm}")
-    return POST_JOIN_INSTR[nm](instr)
+def parse_post_join_instr(instr, param):
+    if instr not in POST_JOIN_INSTR:
+        raise ValueError(f"Unknown post-join instr: {instr}")
+    return POST_JOIN_INSTR[instr](param)
 
 
 def parse_post_join(section: dict) -> AQLDict:
@@ -79,10 +87,10 @@ def parse_post_join(section: dict) -> AQLDict:
     """
     if not section:
         raise ValueError("Post-join contains no post-join instr.")
-    dct = dict()
-    for nm, instr in section.items():
-        dct[nm] = parse_post_join_instr(nm, instr)
-    return PostJoin(aent.POST_JOIN, dct)
+    pj_instrs = dict()
+    for instr, param in section.items():
+        pj_instrs[instr] = parse_post_join_instr(instr, param)
+    return aent.PostJoin(aent.POST_JOIN, pj_instrs)
 
 
 def parse_row_join(conds):
@@ -152,24 +160,15 @@ def parse_format(fmt: str) -> FormatColTI:
     return FormatColTI(FORMAT, fmt)
 
 
-def parse_label(ti: str) -> aent.AQLObject:
-    """
-    A label resample param is a string.
-    """
-    return AQLField(LABEL, ti)
+def parse_label(label: str) -> aent.AQLObject:
+    return AQLField(LABEL, label)
 
 
 def parse_closed(ti: str) -> aent.AQLObject:
-    """
-    A closed resample param is a string.
-    """
     return AQLField(CLOSED, ti)
 
 
 def parse_func(ti: str) -> aent.AQLObject:
-    """
-    A func resample param is a string.
-    """
     return AQLField(FUNC, ti)
 
 
@@ -220,13 +219,13 @@ def parse_name(ti: str) -> NameTI:
     return NameTI(NAME, ti)
 
 
-def map_cmnd_to_func(section: str, cmnds: dict, valid_cmnds: dict) -> dict:
-    dct = dict()
+def get_parse_funcs(section: str, cmnds: dict, parse_funcs: dict) -> dict:
+    aql_objs = dict()
     for key in cmnds:
-        if key not in valid_cmnds:
+        if key not in parse_funcs:
             raise ValueError(f"Invalid command in {section}: {key}")
-        dct[key] = valid_cmnds[key](cmnds[key])
-    return dct
+        aql_objs[key] = parse_funcs[key](cmnds[key])
+    return aql_objs
 
 
 COL_TI = 'col trans inst'
@@ -250,7 +249,7 @@ def parse_col_TIs(tis: dict) -> AQLDict:
         COL_TIS_NAME: COL_TIS_BODY
     """
     # print("In parse_col_TIs")
-    col_tis = map_cmnd_to_func("Column transforms", tis, COL_TIS)
+    col_tis = get_parse_funcs("Column transforms", tis, COL_TIS)
     return ColSpec(COL_TI, col_tis)
 
 
@@ -301,15 +300,15 @@ def parse_index(index_spec: dict) -> AQLDict:
         INDEX_TRANS_NAME: INDEX_TRANS_BODY
     """
     # print(f"In parse_index {index_spec}")
-    dct = map_cmnd_to_func("Index section", index_spec, INDEX_TIS)
-    return IndexSpec(aent.INDEX, dct)
+    commands = get_parse_funcs("Index section", index_spec, INDEX_TIS)
+    return IndexSpec(aent.INDEX, commands)
 
 
-def parse_source_id(dsrc_id: str) -> AQLSourceID:
+def parse_source_id(dsrc_id: str) -> aent.SourceID:
     """
     The api id is a string
     """
-    return AQLSourceID(aent.ID, dsrc_id)
+    return aent.SourceID(aent.ID, dsrc_id)
 
 
 QUERY_SPECS = {
@@ -471,7 +470,7 @@ def parse_aql(yaml_text: str, **kwargs) -> aent.AQLProg:
         Section
     """
     yaml_prog = load_yaml(yaml_text, **kwargs)
-    commands = map_cmnd_to_func("Section parsing", yaml_prog, SECTIONS)
+    commands = get_parse_funcs("Section parsing", yaml_prog, SECTIONS)
     return aent.AQLProg(AQL_PROG, commands)
 
 
