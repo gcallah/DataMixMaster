@@ -29,6 +29,15 @@ def new_dframe():
                          index=deepcopy(dfr.TEST_DATE_INDEX))
 
 
+def test_is_valid_close():
+    for close in dfr.VALID_CLOSED:
+        assert dfr.is_valid_close(close)
+
+
+def test_is_not_valid_close():
+    assert not dfr.is_valid_close('Not a possible close!')
+
+
 def test_is_valid_orient():
     for orient in dfr.VALID_ORIENTS:
         assert dfr.is_valid_orient(orient)

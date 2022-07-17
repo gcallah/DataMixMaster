@@ -112,8 +112,11 @@ def test_bad_parse_post_join():
 
 
 def test_parse_rename():
-    pass
-    # prs.parse_rename()
+    assert isinstance(prs.parse_rename(TEST_NAME), aent.RenameColTI)
+
+
+def test_parse_format():
+    assert isinstance(prs.parse_format(TEST_NAME), aent.FormatColTI)
 
 
 def test_full_before_queries():

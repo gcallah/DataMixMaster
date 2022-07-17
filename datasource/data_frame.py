@@ -56,6 +56,10 @@ VALID_ORIENTS = ['split', 'records', DEF_DF_JSON_ORIENT,
                  'columns', 'values', 'table']
 
 
+def is_valid_close(close):
+    return close in VALID_CLOSED
+
+
 def is_valid_orient(orient):
     return orient in VALID_ORIENTS
 

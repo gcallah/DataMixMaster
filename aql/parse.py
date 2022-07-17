@@ -160,24 +160,15 @@ def parse_format(fmt: str) -> FormatColTI:
     return FormatColTI(FORMAT, fmt)
 
 
-def parse_label(ti: str) -> aent.AQLObject:
-    """
-    A label resample param is a string.
-    """
-    return AQLField(LABEL, ti)
+def parse_label(label: str) -> aent.AQLObject:
+    return AQLField(LABEL, label)
 
 
 def parse_closed(ti: str) -> aent.AQLObject:
-    """
-    A closed resample param is a string.
-    """
     return AQLField(CLOSED, ti)
 
 
 def parse_func(ti: str) -> aent.AQLObject:
-    """
-    A func resample param is a string.
-    """
     return AQLField(FUNC, ti)
 
 
