@@ -1,4 +1,5 @@
 import functools
+import random
 import pandas as pd
 
 import datasource.col as col
@@ -9,12 +10,12 @@ import datasource.primary_key as pk
 import datasource.freq as frq
 import datasource.time_fmts as tfmt
 
-LINEAR = 'linear'
 REINDEX_METHOD = 'bfill'
 REINDEX_LIMIT = 1
 YEAR_BEGIN_OFFSET = pd.tseries.offsets.YearBegin(1)
 PD_DAY = 'd'
 # Sampling functions:
+LINEAR = 'linear'
 MEAN = 'mean'
 LAST = 'last'
 FIRST = 'first'
@@ -25,6 +26,16 @@ DEF_ORIGIN = 'start_day'
 FLOAT64 = col.FLOAT64
 
 FWD_FILL = 'ffill'
+
+VALID_SAMPLING_FUNCS = [LINEAR, MEAN, LAST, FIRST, SUM]
+
+
+def is_valid_sampling_func(f):
+    return f in VALID_SAMPLING_FUNCS
+
+
+def sample_func():
+    return random.choice(VALID_SAMPLING_FUNCS)
 
 
 def get_day_diff(from_day):

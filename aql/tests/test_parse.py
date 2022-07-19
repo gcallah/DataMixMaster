@@ -111,12 +111,43 @@ def test_bad_parse_post_join():
         prs.parse_post_join({'a': 'very', 'bad': 'dict'})
 
 
+"""
+For many of these subsequent tests, the object constructor checks values,
+and our tests of aql_entities checks feeding in bad values.
+So here we're really just making sure the code runs.
+"""
+
+
 def test_parse_rename():
     assert isinstance(prs.parse_rename(TEST_NAME), aent.RenameColTI)
 
 
 def test_parse_format():
     assert isinstance(prs.parse_format(TEST_NAME), aent.FormatColTI)
+
+
+def test_parse_label():
+    assert isinstance(prs.parse_label(TEST_NAME), aent.AQLField)
+
+
+def test_parse_closed():
+    close = prs.sample_valid_close()
+    assert isinstance(prs.parse_closed(close), aent.AQLField)
+
+
+def test_parse_closed_bad_param():
+    with pytest.raises(ValueError):
+        prs.parse_closed('Not a good close value!')
+
+
+def test_parse_func():
+    func = prs.sample_func()
+    assert isinstance(prs.parse_func(func), aent.AQLField)
+
+
+def test_parse_func_bad_param():
+    with pytest.raises(ValueError):
+        prs.parse_func('Not a valid sampling function!')
 
 
 def test_full_before_queries():

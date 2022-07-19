@@ -5,6 +5,7 @@ a DataSet's data, and the underlying representation (e.g., a
 pandas DataFrame) should be hidden from all the rest of the code.
 """
 
+import random
 from copy import deepcopy
 from datetime import datetime
 import json
@@ -54,6 +55,10 @@ DEF_DF_JSON_ORIENT = 'index'
 # Write constants for the rest of these as needed:
 VALID_ORIENTS = ['split', 'records', DEF_DF_JSON_ORIENT,
                  'columns', 'values', 'table']
+
+
+def sample_valid_close():
+    return random.choice(VALID_CLOSED)
 
 
 def is_valid_close(close):
