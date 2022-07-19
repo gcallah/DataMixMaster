@@ -190,14 +190,19 @@ RESAMPLE_PARAM = {
     CLOSED: parse_closed,
     LABEL: parse_label,
 }
+VALID_RESAMPLE_FUNC = FUNC  # for testing!
+
+
+def is_valid_resample(nm):
+    return nm in RESAMPLE_PARAM
 
 
 def parse_resample_ti(nm, param):
     """
     RESAMPLE PARAM NAME and RESAMPLE PARAM
     """
-    if nm not in RESAMPLE_PARAM:
-        raise ValueError(f"Unknown resample TI {nm}")
+    if not is_valid_resample(nm):
+        raise ValueError(f"Unknown resample TI {nm=}")
     return RESAMPLE_PARAM[nm](param)
 
 

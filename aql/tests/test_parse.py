@@ -150,6 +150,15 @@ def test_parse_func_bad_param():
         prs.parse_func('Not a valid sampling function!')
 
 
+def test_parse_resample_ti():
+    """
+    Make sure this returns a function.
+    """
+    func = prs.sample_func()
+    aql_field = prs.parse_resample_ti(prs.VALID_RESAMPLE_FUNC, func)
+    assert aql_field.is_callable()
+
+
 def test_full_before_queries():
     """
     Test that we can parse a before-queries section that has all the fields we

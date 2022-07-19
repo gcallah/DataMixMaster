@@ -9,6 +9,7 @@ from typing import List
 import common.log as lg
 import datasource.col as col
 import datasource.data_frame as dfr
+import datasource.data_series as dsrs
 import datasource.freq as frq
 import datasource.sort_order as sord
 import datasource.time_fmts as tfmt
@@ -143,6 +144,14 @@ class AQLField(AQLObject):
     def exec(self, **kwargs):
         lg.log_debug(f"Execing {self.name}")
         return self.value
+
+    def is_callable(self):
+        """
+        Determine if this field holds the name of a function.
+        Right now, the only functions whose names we use like this
+        are sampling functions, so we'll just check there.
+        """
+        return dsrs.is_valid_sampling_func(self.value)
 
     def pretty_print(self, indent=0):
         self._indent_print(indent)
