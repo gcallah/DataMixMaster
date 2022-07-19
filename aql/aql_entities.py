@@ -158,6 +158,21 @@ class AQLField(AQLObject):
         lg.log_info(" "*(indent+TAB_STOP) + str(self.value))
 
 
+class AQLFunc(AQLField):
+    """
+    Holds a key-value pair. "name" is the key.
+    """
+    def __init__(self, name, func):
+        """
+        This field should hold the name of a function.
+        Right now, the only functions whose names we use like this
+        are sampling functions, so we'll just check there.
+        """
+        if not dsrs.is_valid_sampling_func(func):
+            raise ValueError(f'Bad func passed to AQLFunc: {func=}')
+        super().__init__(name, func)
+
+
 def _validate_comps(name, comps, valid_comps, mandatory=None):
     """
     We may want to add type checking in here.

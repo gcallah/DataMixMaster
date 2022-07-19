@@ -142,12 +142,7 @@ def test_parse_closed_bad_param():
 
 def test_parse_func():
     func = prs.sample_func()
-    assert isinstance(prs.parse_func(func), aent.AQLField)
-
-
-def test_parse_func_bad_param():
-    with pytest.raises(ValueError):
-        prs.parse_func('Not a valid sampling function!')
+    assert isinstance(prs.parse_func(func), aent.AQLFunc)
 
 
 def test_parse_resample_ti():

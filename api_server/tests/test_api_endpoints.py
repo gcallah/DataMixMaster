@@ -149,11 +149,11 @@ def test_get_api_data(api):
     """
     Test that we can fetch the "raw" data from a data source.
     """
-    resp = TEST_CLIENT.get(f'{ep.APIS}/{ep.DATA}/{apis.TEST_API_ID}')
+    resp = TEST_CLIENT.get(f'{ep.APIS}/{ep.DATA}/{KOUKOU_API}')
     assert resp.status_code == OK
 
 
-@pytest.mark.skip('Failing now; will sort out in AM.')
+# @pytest.mark.skip('Failing now; will sort out in AM.')
 def test_get_api_info(api):
     """
     Test that we can fetch the info about a data source.
@@ -161,10 +161,11 @@ def test_get_api_info(api):
     url = f'{ep.APIS}/{KOUKOU_API}'
     print(f'in test_get_api_info {url=}')
     resp = TEST_CLIENT.get(url)
+    print(f'{resp.status_code=}')
     assert resp.status_code == OK
 
 
-def test_get_api_id(api):
+def test_get_api_by_id(api):
     """
     Test that we can fetch from a single api from GET /fetch_data
     We are getting rate throttled sometimes, so:
@@ -172,7 +173,7 @@ def test_get_api_id(api):
     if TRAVIS:
         assert True
     else:
-        resp = TEST_CLIENT.get(f'{ep.CREATE_RPT_W_NS}?{API_IDS}={apis.TEST_API_ID}')
+        resp = TEST_CLIENT.get(f'{ep.CREATE_RPT_W_NS}?{API_IDS}={KOUKOU_API}')
         assert resp.status_code == OK
 
 
@@ -180,7 +181,7 @@ def test_csv_fetch(api):
     if TRAVIS:
         assert True
     else:
-        resp = TEST_CLIENT.get(f'{ep.CREATE_RPT_W_NS}?{API_IDS}={apis.TEST_API_ID}&fmt=csv')
+        resp = TEST_CLIENT.get(f'{ep.CREATE_RPT_W_NS}?{API_IDS}={KOUKOU_API}&fmt=csv')
         assert resp.status_code == OK
         f = StringIO(str(resp.get_data()))
         # let's try to run it through the csv reader:
@@ -193,7 +194,7 @@ def test_html_fetch(api):
     if TRAVIS:
         assert True
     else:
-        resp = TEST_CLIENT.get(f'{ep.CREATE_RPT_W_NS}?{API_IDS}={apis.TEST_API_ID}&fmt=html')
+        resp = TEST_CLIENT.get(f'{ep.CREATE_RPT_W_NS}?{API_IDS}={KOUKOU_API}&fmt=html')
         assert resp.status_code == OK
         parser = html5lib.HTMLParser(strict=True)
         # The parser will raise an exception for bad HTML, no need for assertion.

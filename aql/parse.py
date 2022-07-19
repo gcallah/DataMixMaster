@@ -166,20 +166,18 @@ def parse_format(fmt: str) -> FormatColTI:
     return FormatColTI(FORMAT, fmt)
 
 
-def parse_label(label: str) -> aent.AQLObject:
+def parse_label(label: str) -> aent.AQLField:
     return AQLField(LABEL, label)
 
 
-def parse_closed(closed: str) -> aent.AQLObject:
+def parse_closed(closed: str) -> aent.AQLField:
     if not dfr.is_valid_close(closed):
         raise ValueError(f'Bad value for parse_closed: {closed=}')
     return AQLField(CLOSED, closed)
 
 
-def parse_func(func: str) -> aent.AQLObject:
-    if not dsrs.is_valid_sampling_func(func):
-        raise ValueError(f'Bad value for parse_func: {func=}')
-    return AQLField(FUNC, func)
+def parse_func(func: str) -> aent.AQLFunc:
+    return aent.AQLFunc(FUNC, func)
 
 
 FUNC = aent.FUNC
