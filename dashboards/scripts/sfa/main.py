@@ -44,7 +44,8 @@ OLD_COL_NM = 'old_col_nm'
 NEW_COL_NM = 'new_col_nm'
 
 LIB = [
-# TODO: Fix Covid Unemployment Rate Query
+# TODO: "connection reset by peer" responses cause the covid
+# reports to fail. We should investigate and fix.
 #     Page(descr_nm='Covid Unemployment Data by State',
 #          script=Path('covid_unemp.sh'),
 #          add_env={}),
@@ -373,10 +374,11 @@ LIB = [
 #         add_env={pg.AQL_FILE_NM: 'opentable.yaml',
 #                  'api_id': '51',
 #                  pg.OUT_FILES: f'{PTML_DIR}/opentable.ptml,{OUT_DIR}/opentable.csv'}),
-    Page(descr_nm='Employment levels relative to Jan 4-31 2020',
-         script=Path('../standard.sh'),
-         add_env={pg.AQL_FILE_NM: 'employment.yaml',
-                  pg.OUT_FILES: f'{PTML_DIR}/employment.ptml,{OUT_DIR}/employment.csv'}),
+# TODO: Fix
+#    Page(descr_nm='Employment levels relative to Jan 4-31 2020',
+#         script=Path('../standard.sh'),
+#         add_env={pg.AQL_FILE_NM: 'employment.yaml',
+#                  pg.OUT_FILES: f'{PTML_DIR}/employment.ptml,{OUT_DIR}/employment.csv'}),
     Page(descr_nm='Net % of Domestic Banks Tightening Standards for Qualified Mortgage Non-Jumbo, Non-GSE-Eligible Mortgage Loans',
          script=Path('../standard.sh'),
          add_env={pg.AQL_FILE_NM: 'sfa_fred.yaml',
