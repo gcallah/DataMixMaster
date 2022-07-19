@@ -10,6 +10,8 @@ from typing import Union
 
 import yaml
 
+import datasource.data_frame as dfr
+import datasource.data_series as dsrs
 import datasource.sort_order as sord
 import report.rpt_params as rparam
 
@@ -28,6 +30,8 @@ from aql.aql_entities import (
 # are using 30!
 
 ASC = sord.ASC
+sample_valid_close = dfr.sample_valid_close
+sample_func = dsrs.sample_func
 
 
 """
@@ -156,6 +160,8 @@ def parse_format(fmt: str) -> FormatColTI:
     """
     Creates an AQL object to format a column.
     `fmt` must be a valid Python string formatter.
+    These instructions are always applied to single-col
+    DataSets, so no need to specify the column.
     """
     return FormatColTI(FORMAT, fmt)
 
@@ -164,12 +170,16 @@ def parse_label(label: str) -> aent.AQLObject:
     return AQLField(LABEL, label)
 
 
-def parse_closed(ti: str) -> aent.AQLObject:
-    return AQLField(CLOSED, ti)
+def parse_closed(closed: str) -> aent.AQLObject:
+    if not dfr.is_valid_close(closed):
+        raise ValueError(f'Bad value for parse_closed: {closed=}')
+    return AQLField(CLOSED, closed)
 
 
-def parse_func(ti: str) -> aent.AQLObject:
-    return AQLField(FUNC, ti)
+def parse_func(func: str) -> aent.AQLObject:
+    if not dsrs.is_valid_sampling_func(func):
+        raise ValueError(f'Bad value for parse_func: {func=}')
+    return AQLField(FUNC, func)
 
 
 FUNC = aent.FUNC

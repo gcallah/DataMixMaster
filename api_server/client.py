@@ -99,7 +99,6 @@ def get_page(path):
     """
     Returns page information for given path.
     """
-    print("In get_page")
     if path in PAGES:
         return PAGES[path]
     return NOT_FOUND_MSG, NOT_FOUND
