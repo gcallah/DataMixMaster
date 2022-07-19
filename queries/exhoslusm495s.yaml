@@ -1,8 +1,8 @@
 
 
 queries:
-  - id: 52
+  - id: "52"
     cols:
-      - name: Number of Home Sales
+      - name: "Number of Home Sales"
         type: Int64
-        rename: Thousands of Units
+        rename: "Thousands of Units"
