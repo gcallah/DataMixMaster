@@ -18,8 +18,6 @@ import data.apis as apis
 import datasource.freq as styp
 import datasource.data_source_repo as dsrc_repo
 import report.missing_data as md
-from user_auth.models import Base
-from user_auth.db import engine
 from common.params import API_IDS
 import api_server.api_endpoints as ep
 from api_server.client import TYPE, MENU
@@ -226,23 +224,6 @@ BIG_INT = 1000000000
 
 def gen_email():
     return f'name{str(random.randint(0, BIG_INT))}@erols.com'
-
-
-# We just need the following until we port users to Mongo.
-@pytest.fixture(scope="session")
-def tables():
-    """
-    Instantiates all DB tables.
-    """
-    Base.metadata.create_all(engine)
-    yield
-    Base.metadata.drop_all(engine)
-
-
-def test_signup(tables):
-    ep.SAMPLE_SIGNUP_FLDS[ep.EMAIL] = gen_email()
-    response = TEST_CLIENT.post(ep.SIGNUP_W_NS, json=ep.SAMPLE_SIGNUP_FLDS)
-    assert response.status_code == OK
 
 
 def test_404():

@@ -5,7 +5,6 @@ import unittest.mock as mock
 import pytest
 
 import subscription.stripe_payments as sp
-import user_auth as ua
 import data.users as usr
 
 
@@ -13,7 +12,7 @@ TEST_CHECKOUT_URL = ''
 TEST_EMAIL = 'test@koukoudata.com'
 TEST_TIER_ID = 91
 MOCK_PRICE = {
-    ua.PAY_PROV_ID: 'test_id'
+    usr.PAY_PROV_ID: 'test_id'
 }
 
 
