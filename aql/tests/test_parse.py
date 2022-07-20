@@ -5,15 +5,13 @@ Tests for parse.py
 
 import os
 from pathlib import Path
-import random
 
 import pytest
 
 import datasource.freq as frq
 
 import aql.aql_entities as aent
-from aql.aql_entities import BEFORE_QUERIES, QUERIES, ID
-from aql.aql_entities import CONSTS, COLS
+from aql.aql_entities import BEFORE_QUERIES
 import aql.parse as prs
 
 AQL_DIR = os.getenv("AQL_DIR", default="aql")
@@ -145,8 +143,19 @@ def test_parse_resample_ti():
     Make sure this returns a function.
     """
     func = prs.sample_func()
-    aql_field = prs.parse_resample_ti(prs.VALID_RESAMPLE_FUNC, func)
-    assert aql_field.is_callable()
+    resample_ti = prs.parse_resample_ti(prs.VALID_RESAMPLE_FUNC, func)
+    assert resample_ti.is_callable()
+
+
+def test_parse_resample():
+    resamples = {prs.LABEL: 'Some label'}
+    assert isinstance(prs.parse_resample(resamples),
+                      prs.ResampleColTI)
+
+
+def test_parse_resample_no_resamples():
+    with pytest.raises(ValueError):
+        prs.parse_resample(None)
 
 
 def test_full_before_queries():

@@ -193,25 +193,25 @@ def is_valid_resample(nm):
 
 def parse_resample_ti(nm, param):
     """
-    RESAMPLE PARAM NAME and RESAMPLE PARAM
+    The args are the name of the resample parameter and its value.
     """
     if not is_valid_resample(nm):
         raise ValueError(f"Unknown resample TI {nm=}")
     return RESAMPLE_PARAM[nm](param)
 
 
-def parse_resample(ti: dict):
+def parse_resample(resamples: dict):
     """
     A resample spec is one or more of
         RESAMPLE_PARAM_NAME: RESAMPLE PARAM
     """
     # print(f"In parse_query_sec")
-    if not ti:
+    if not resamples:
         raise ValueError("Resample has no instructions.")
-    dct = dict()
-    for nm, param in ti.items():
-        dct[nm] = parse_resample_ti(nm, param)
-    return ResampleColTI(RESAMPLE, dct)
+    resample_tis = dict()
+    for nm, param in resamples.items():
+        resample_tis[nm] = parse_resample_ti(nm, param)
+    return ResampleColTI(RESAMPLE, resample_tis)
 
 
 def parse_type(ti: str) -> TypeColTI:
