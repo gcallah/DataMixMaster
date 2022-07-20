@@ -24,6 +24,9 @@ def user():
     usr.del_user(usr.TEST_EMAIL)
 
 
+@pytest.mark.skip(
+    'The stripe checkout module is in the middle of a DB cutover'
+)
 @mock.patch(
     'subscription.stripe_payments._CheckoutSession',
     return_value=mock.Mock(
@@ -49,6 +52,9 @@ def test_setup_checkout_set_user_session_id(
     assert user[usr.PAY_PROV_SID] == sp.TEST_SESSION_ID
 
 
+@pytest.mark.skip(
+    'The stripe checkout module is in the middle of a DB cutover'
+)
 def test_checkout_success_webhook():
     """
     Test handling a checkout sucess webhook.
@@ -62,6 +68,9 @@ def test_checkout_success_webhook():
     usr.del_user(usr.TEST_EMAIL)
 
 
+@pytest.mark.skip(
+    'The stripe checkout module is in the middle of a DB cutover'
+)
 @mock.patch('user_auth.get_tier_by_ppid')
 @mock.patch('user_auth.set_user_tier')
 def test_subscription_creation_webhook(set_user_tier, get_tier_by_ppid):
@@ -80,6 +89,9 @@ def test_subscription_creation_webhook(set_user_tier, get_tier_by_ppid):
     )
 
 
+@pytest.mark.skip(
+    'The stripe checkout module is in the middle of a DB cutover'
+)
 @mock.patch('user_auth.cancel_user_subscription')
 def test_sub_delete_webhook(cancel_user_subscription):
     """
@@ -93,6 +105,9 @@ def test_sub_delete_webhook(cancel_user_subscription):
     )
 
 
+@pytest.mark.skip(
+    'The stripe checkout module is in the middle of a DB cutover'
+)
 @mock.patch('user_auth.get_tier_by_ppid')
 @mock.patch('user_auth.set_user_tier')
 def test_sub_update_active(set_user_tier, get_tier_by_ppid):
@@ -110,6 +125,9 @@ def test_sub_update_active(set_user_tier, get_tier_by_ppid):
     )
 
 
+@pytest.mark.skip(
+    'The stripe checkout module is in the middle of a DB cutover'
+)
 @mock.patch('user_auth.cancel_user_subscription')
 def test_sub_update_canceled(cancel_user_subscription):
     """

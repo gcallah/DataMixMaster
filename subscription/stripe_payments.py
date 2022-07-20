@@ -12,7 +12,8 @@ import stripe.error as stripe_error
 import os
 import copy
 
-import user_auth as ua
+# This user auth
+# import user_auth as ua
 import common.log as lg
 import data.users as usr
 
@@ -47,7 +48,8 @@ class _CheckoutSession:
             payment_method_types=[PAYMENT_METHOD],
             line_items=[
                 {
-                    PRICE_FIELD: price[ua.PAY_PROV_ID],
+                    # TODO get price's payment provider id
+                    PRICE_FIELD: None,
                     QUANTITY_FIELD: CHECKOUT_QUANTITY,
                 }
             ],
@@ -79,7 +81,7 @@ def _set_user_session(user_email: str,
 
 
 def _get_price(tier_id: int):
-    price = ua.get_tier_price_json(tier_id)
+    price = None  # TODO:Get price by tier here.
     if not price:
         # todo: handle better for client
         # probably redirect to customer portal?
@@ -167,7 +169,8 @@ def _handle_check_comp(event: dict):
         _get_check_sid(event),
         _get_cust_id(event),
     )
-    usr.clear_pay_prov_sid(_get_check_sid(event))
+    # sid = _get_check_sid(event)
+    # TODO: clear user payment provider session id
 
 
 def _handle_check_exp(event: dict):
@@ -175,7 +178,8 @@ def _handle_check_exp(event: dict):
     Handles checkout expiration event.
     """
     lg.log_info(f'in handle check exp: {event=}')
-    ua.clear_pay_prov_sid(_get_check_sid(event))
+    # sid = _get_check_sid(event)
+    # TODO clear user payment provider session id
 
 
 def _handle_sub_create(event: dict):
@@ -186,8 +190,10 @@ def _handle_sub_create(event: dict):
 
 
 def _upgrade_user_tier(event: dict):
-    tier = ua.get_tier_by_ppid(_get_product_id(event))  # noqa
-    ua.set_user_tier(_get_cust_id(event), tier[ID])
+    _get_product_id(event)
+    # TODO: get tier by product id
+    # customer_id = _get_cust_id(event)
+    # TODO: set user's tier
 
 
 def _handle_sub_del(event: dict):
@@ -198,7 +204,9 @@ def _handle_sub_del(event: dict):
 
 
 def _cancel_sub(event: dict):
-    ua.cancel_user_subscription(_get_cust_id(event))
+    # customer_id = _get_cust_id(event)
+    # TODO: Cancel the user's subscription
+    pass
 
 
 _SUB_UP_STATUS_HANDLERS = {
@@ -354,12 +362,12 @@ def get_event(headers: dict, body: str):
 
 
 def setup_customer_portal(email: str):
-    user = ua.get_user_json(email)
-    if not user[ua.PAY_PROV_ID]:
-        # todo: use less general exception
-        raise Exception("This user has not yet subscribed.")
-    session = stripe.billing_portal.Session.create(
-        customer=user[ua.PAY_PROV_ID],
-        return_url=ACCT_PAGE_URL,
-    )
-    return session.url
+    # TODO: user = Get user
+    # if not user[ua.PAY_PROV_ID]:
+    #     raise Exception("This user has not yet subscribed.")
+    # session = stripe.billing_portal.Session.create(
+    #     customer=user[ua.PAY_PROV_ID],
+    #     return_url=ACCT_PAGE_URL,
+    # )
+    # return session.url
+    pass
