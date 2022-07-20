@@ -14,9 +14,7 @@ from user_auth.tests.helpers import create_test_user
 import data.users as usr
 
 
-# TODO: Remove "tables" when create_test_user
-# doesn't rely on sqlite any longer.
-def test_set_auth_key(tables):
+def test_set_auth_key():
     """
     Test our auth key generation adds the key and issue time fields to the
     user.
@@ -32,9 +30,7 @@ def test_set_auth_key(tables):
     assert datetime.utcnow() - timedelta(minutes=1) <= user[usr.ISSUE_TIME]
 
 
-# TODO: Remove "tables" when create_test_user
-# doesn't rely on sqlite any longer.
-def test_valid_key(tables):
+def test_valid_key():
     """
     Test that we can see if a User with a given key is in the table.
     """
@@ -49,9 +45,7 @@ def test_valid_key(tables):
         valid_key(user[usr.KEY])
 
 
-# TODO: Remove "tables" when create_test_user
-# doesn't rely on sqlite any longer.
-def test_invalid_key(tables):
+def test_invalid_key():
     """
     Test that we raise an error if we test that a key is valid and no row
     matches the key.
@@ -60,9 +54,7 @@ def test_invalid_key(tables):
         valid_key("invalid key")
 
 
-# TODO: Remove "tables" when create_test_user
-# doesn't rely on sqlite any longer.
-def test_expired_key(tables):
+def test_expired_key():
     """
     Test that we raise an error if the user's key has expired.
     """

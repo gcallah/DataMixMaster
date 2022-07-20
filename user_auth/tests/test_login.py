@@ -9,7 +9,7 @@ from user_auth.tests.helpers import gen_email, TEST_PW, create_test_user
 import data.users as usr
 
 
-def test_login_success(tables):
+def test_login_success():
     """
     Tests a successful login.
     """
@@ -17,7 +17,7 @@ def test_login_success(tables):
     assert login(user[usr.EMAIL], TEST_PW) is not None
 
 
-def test_login_no_user(tables):
+def test_login_no_user():
     """
     Test that we raise an error when client tries to login a non-existent user.
     """
@@ -25,7 +25,7 @@ def test_login_no_user(tables):
     assert login(email, 'some password') is None
 
 
-def test_login_bad_pw(tables):
+def test_login_bad_pw():
     """
     Test that we return None when we get a bad password.
     """
@@ -33,7 +33,7 @@ def test_login_bad_pw(tables):
     assert login(user[usr.EMAIL], 'wrong password') is None
 
 
-def test_incr_num_logins(tables):
+def test_incr_num_logins():
     """
     Test that when a user logs-in, we increase the user's login count.
     """

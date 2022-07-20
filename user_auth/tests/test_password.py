@@ -16,7 +16,7 @@ from user_auth.tests.helpers import gen_email, create_test_user, TEST_PW
 from user_auth.settings import PW_RESET_TOK_TTL
 
 
-def test_check_password(tables):
+def test_check_password():
     """
     Tests that we can correctly validate a user's password.
     """
@@ -24,12 +24,12 @@ def test_check_password(tables):
     assert correct_pw(user[usr.EMAIL], TEST_PW)
 
 
-def test_correct_password_no_user(tables):
+def test_correct_password_no_user():
     email = 'no_user_has_this_email@koukoudata.com'
     assert not correct_pw(email, 'some password')
 
 
-def test_req_pw_reset_token(tables):
+def test_req_pw_reset_token():
     """
     Tests that we properly create a password reset token.
     """
@@ -68,7 +68,7 @@ def test_reset_wrong_token(user):
     assert not correct_pw(user[usr.EMAIL], 'new pw')
 
 
-def test_expired_pw_reset_tok(tables):
+def test_expired_pw_reset_tok():
     """
     Test that we raise an error if the user's password reset token has expired.
     """
