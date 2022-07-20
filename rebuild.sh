@@ -5,9 +5,6 @@
 touch rebuild
 echo "Rebuilding in $PWD ..."
 
-echo "Reverting changes made to the staging DB"
-git checkout user_auth/user_staging.db
-
 echo "pulling code from $ORIG_BRANCH"
 git pull origin $ORIG_BRANCH
 
@@ -16,13 +13,6 @@ source /home/$PA_USER/.virtualenvs/$VENV/bin/activate
 
 echo "Install packages"
 pip install --upgrade -r requirements.txt
-
-if [[ ! -z ${WHICH_USER_DB} ]]; then
-  echo "Migrating the DB"
-  cd $PROJ_DIR/user_auth
-  PYTHONPATH=$PROJ_DIR USER_DB_FILE=$WHICH_USER_DB make db_upgrade
-  cd $PROJ_DIR
-fi
 
 echo "Going to reboot the webserver"
 API_TOKEN=$API_TOKEN pa_reload_webapp.py $PA_DOMAIN
