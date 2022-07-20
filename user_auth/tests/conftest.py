@@ -26,6 +26,13 @@ def tables():
 
 
 @pytest.fixture(scope='function')
+def user():
+    email = thlp.gen_email()
+    signup(email=email, pw=thlp.TEST_PW, fname='first', lname='last')
+    return User.get(email)
+
+
+@pytest.fixture(scope='function')
 def session(connection, tables):
     """
     This fixture creates a session for interacting with the user db.
@@ -38,58 +45,3 @@ def session(connection, tables):
     session = Session(bind=connection)
     yield session
     session.close()
-
-
-@pytest.fixture(scope='function')
-def user():
-    email = thlp.gen_email()
-    signup(email=email, pw=thlp.TEST_PW, fname='first', lname='last')
-    return User.get(email)
-
-
-@pytest.fixture(scope='function')
-def user_w_sid(user):
-    """
-    User with a payment provider session id.
-    """
-    with mdls.Session() as session:
-        user.pay_prov_session_id = thlp.gen_rand_str()
-        session.add(user)
-        session.commit()
-        user_email = user.email
-    return User.get(user_email)
-
-
-@pytest.fixture(scope='function')
-def user_w_ppid(user):
-    """
-    User with a payment provider session id.
-    """
-    with mdls.Session() as session:
-        user.pay_prov_id = thlp.gen_rand_str()
-        session.add(user)
-        session.commit()
-        user_email = user.email
-    return User.get(user_email)
-
-
-@pytest.fixture(scope='function')
-def tier():
-    tier = mdls.Tier(name=thlp.gen_rand_str()).save()
-    price = mdls.Price().save()
-    with mdls.Session() as session:
-        tier.price = price
-        session.add(tier)
-        session.commit()
-        tier_id = tier.id
-    return mdls.Tier.get(tier_id)
-
-
-@pytest.fixture(scope='function')
-def tier_w_ppid(tier):
-    tier_id = tier.id
-    with mdls.Session() as session:
-        tier.pay_prov_id = thlp.gen_rand_str()
-        session.add(tier)
-        session.commit()
-    return mdls.Tier.get(tier_id)
