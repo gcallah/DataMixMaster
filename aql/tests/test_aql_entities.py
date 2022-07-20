@@ -494,6 +494,17 @@ def test_close_bad_init():
         aent.Close('close', 'Not a good close value!')
 
 
+def test_coltype_init():
+    col_type = aent.sample_col_type()
+    assert isinstance(aent.TypeColTI('col_type', col_type),
+                      aent.TypeColTI)
+
+
+def test_coltype_bad_init():
+    with pytest.raises(ValueError):
+        aent.TypeColTI('col_type', 'Not a good col type!')
+
+
 @pytest.mark.skip('Problems with RowJoin given DataSet refactor.')
 def test_row_join_exec():
     rj = aent.RowJoin('RowJoin', [aent.AQLObject(aent.TEST_DS1_NM)])

@@ -153,6 +153,11 @@ def test_parse_resample():
                       prs.ResampleColTI)
 
 
+def test_parse_type():
+    good_type = aent.sample_col_type()
+    assert isinstance(prs.parse_type(good_type), aent.TypeColTI)
+
+
 def test_parse_resample_no_resamples():
     with pytest.raises(ValueError):
         prs.parse_resample(None)

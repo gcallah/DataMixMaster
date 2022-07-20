@@ -19,7 +19,7 @@ import aql.aql_entities as aent
 # We are gradually eliminating this section. Instead use `aent.[VAR_NAME]`.
 from aql.aql_entities import (
     AQLDict, AQLList, RowJoin, RowJoins, ProgJoin,
-    ResampleColTI, NameTI, TypeColTI, FormatColTI,
+    ResampleColTI, NameTI, FormatColTI,
     RenameColTI, ColSpec, ColSpecs, RowCond,
     RowSpec, IndexShift, IndexSpec, AQLQuery, AQLField,
     AQLQueries
@@ -214,11 +214,11 @@ def parse_resample(resamples: dict):
     return ResampleColTI(RESAMPLE, resample_tis)
 
 
-def parse_type(ti: str) -> TypeColTI:
+def parse_type(col_type: str) -> aent.TypeColTI:
     """
-    A type TI is a string.
+    A type TI should be a valid column type (see col.py).
     """
-    return TypeColTI(TYPE, ti)
+    return aent.TypeColTI(TYPE, col_type)
 
 
 def parse_name(ti: str) -> NameTI:
@@ -361,16 +361,10 @@ def parse_queries(section: list) -> AQLList:
 
 
 def parse_origin(feature: str) -> aent.AQLObject:
-    """
-    The origin is a string.
-    """
     return aent.AQLObject(feature)
 
 
 def parse_freq(feature: str) -> aent.AQLObject:
-    """
-    The frequency is a string.
-    """
     return aent.AQLObject(feature)
 
 

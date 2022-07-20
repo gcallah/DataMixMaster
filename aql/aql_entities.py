@@ -5,6 +5,7 @@
 File contains classes AQL program.
 """
 from typing import List
+import random
 
 import common.log as lg
 import datasource.col as col
@@ -515,6 +516,7 @@ class ColSpecs(AQLList):
 class ColTI(AQLField):
     """
     The parent class of all column transform instructions.
+    No contents for the moment.
     """
     pass
 
@@ -532,15 +534,25 @@ class NameTI(ColTI):
         return newds.select_col(kwargs[DS], self.value)
 
 
+def sample_col_type():
+    return random.choice(col.get_valid_types())
+
+
 class TypeColTI(ColTI):
     """
     Holds a type for type-casting
     """
+    def __init__(self, name, col_type):
+        if not col.is_valid_type(col_type):
+            raise ValueError(f'Bad column type in TypeColTI: {col_type=}')
+        super().__init__(name, col_type)
+
     def exec(self, **kwargs):
         """
         Type-casts a DataSet column.
         """
         print('Execing in TypeColTI')
+        _check_for_data_set(self.name, kwargs)
         return newds.retype_cols(kwargs[DS], self.value)
 
 
