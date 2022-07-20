@@ -132,12 +132,7 @@ def test_parse_label():
 
 def test_parse_closed():
     close = prs.sample_valid_close()
-    assert isinstance(prs.parse_closed(close), aent.AQLField)
-
-
-def test_parse_closed_bad_param():
-    with pytest.raises(ValueError):
-        prs.parse_closed('Not a good close value!')
+    assert isinstance(prs.parse_closed(close), aent.Close)
 
 
 def test_parse_func():

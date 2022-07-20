@@ -468,6 +468,26 @@ def test_start_exec_bad_kwargs(new_start):
         new_start.exec(floobie='woobie', scooby='doo')
 
 
+def test_func_init():
+    func = aent.sample_func()
+    assert isinstance(aent.AQLFunc('func', func), aent.AQLFunc)
+
+
+def test_func_bad_init():
+    with pytest.raises(ValueError):
+        aent.AQLFunc('func', 'Not a good func value!')
+
+
+def test_close_init():
+    close = aent.sample_valid_close()
+    assert isinstance(aent.Close('close', close), aent.Close)
+
+
+def test_close_bad_init():
+    with pytest.raises(ValueError):
+        aent.Close('close', 'Not a good close value!')
+
+
 @pytest.mark.skip('Problems with RowJoin given DataSet refactor.')
 def test_row_join_exec():
     rj = aent.RowJoin('RowJoin', [aent.AQLObject(aent.TEST_DS1_NM)])

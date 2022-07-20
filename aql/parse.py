@@ -10,8 +10,6 @@ from typing import Union
 
 import yaml
 
-import datasource.data_frame as dfr
-import datasource.data_series as dsrs
 import datasource.sort_order as sord
 import report.rpt_params as rparam
 
@@ -30,8 +28,8 @@ from aql.aql_entities import (
 # are using 30!
 
 ASC = sord.ASC
-sample_valid_close = dfr.sample_valid_close
-sample_func = dsrs.sample_func
+sample_valid_close = aent.sample_valid_close
+sample_func = aent.sample_func
 
 
 """
@@ -171,9 +169,7 @@ def parse_label(label: str) -> aent.AQLField:
 
 
 def parse_closed(closed: str) -> aent.AQLField:
-    if not dfr.is_valid_close(closed):
-        raise ValueError(f'Bad value for parse_closed: {closed=}')
-    return AQLField(CLOSED, closed)
+    return aent.Close(CLOSED, closed)
 
 
 def parse_func(func: str) -> aent.AQLFunc:

@@ -48,6 +48,9 @@ NAME = 'name'
 FILTER_NAN = newds.FILTER_NAN
 TEST_FILTER = newds.FILTER_NAN
 
+sample_valid_close = dfr.sample_valid_close
+sample_func = dsrs.sample_func
+
 
 class AQLObject:
     """
@@ -161,6 +164,7 @@ class AQLField(AQLObject):
 class AQLFunc(AQLField):
     """
     Holds a key-value pair. "name" is the key.
+    `func` must be the name of a function we know about.
     """
     def __init__(self, name, func):
         """
@@ -171,6 +175,18 @@ class AQLFunc(AQLField):
         if not dsrs.is_valid_sampling_func(func):
             raise ValueError(f'Bad func passed to AQLFunc: {func=}')
         super().__init__(name, func)
+
+
+class Close(AQLField):
+    """
+    `close` must be the name of a valid closed parameter.
+    """
+    def __init__(self, name, close):
+        """
+        """
+        if not dfr.is_valid_close(close):
+            raise ValueError(f'Bad close passed to AQLClose: {close=}')
+        super().__init__(name, close)
 
 
 def _validate_comps(name, comps, valid_comps, mandatory=None):
