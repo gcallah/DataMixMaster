@@ -19,9 +19,9 @@ import aql.aql_entities as aent
 # We are gradually eliminating this section. Instead use `aent.[VAR_NAME]`.
 from aql.aql_entities import (
     AQLDict, AQLList, RowJoin, RowJoins, ProgJoin,
-    ResampleColTI, NameTI, FormatColTI,
-    RenameColTI, ColSpec, ColSpecs, RowCond,
-    RowSpec, IndexShift, IndexSpec, AQLQuery, AQLField,
+    NameTI, FormatColTI,
+    RenameColTI, RowCond,
+    RowSpec, IndexSpec, AQLQuery, AQLField,
     AQLQueries
 )
 # it is OK if we have say one name to use `from`... it is terrible when we
@@ -211,7 +211,7 @@ def parse_resample(resamples: dict):
     resample_tis = dict()
     for nm, param in resamples.items():
         resample_tis[nm] = parse_resample_ti(nm, param)
-    return ResampleColTI(RESAMPLE, resample_tis)
+    return aent.ResampleColTI(RESAMPLE, resample_tis)
 
 
 def parse_type(col_type: str) -> aent.TypeColTI:
@@ -221,11 +221,8 @@ def parse_type(col_type: str) -> aent.TypeColTI:
     return aent.TypeColTI(TYPE, col_type)
 
 
-def parse_name(ti: str) -> NameTI:
-    """
-    A name TI is a string.
-    """
-    return NameTI(NAME, ti)
+def parse_name(name: str) -> NameTI:
+    return NameTI(NAME, name)
 
 
 def get_parse_funcs(section: str, cmnds: dict, parse_funcs: dict) -> dict:
@@ -252,31 +249,27 @@ COL_TIS = {
 }
 
 
-def parse_col_TIs(tis: dict) -> AQLDict:
+def parse_col_TIs(tis: dict) -> aent.ColSpec:
     """
     Col Transformation Instructions are a dictionary of col instructions. So:
         COL_TIS_NAME: COL_TIS_BODY
     """
     # print("In parse_col_TIs")
     col_tis = get_parse_funcs("Column transforms", tis, COL_TIS)
-    return ColSpec(COL_TI, col_tis)
+    return aent.ColSpec(COL_TI, col_tis)
 
 
-def parse_col_spec(col_spec: dict) -> ColSpecs:
+def parse_col_specs(col_specs: dict) -> aent.ColSpecs:
     """
-    The column spec is a list of column transformation instructions.
+    The column specs are a list of columns and their respective TIs.
     """
-    # print("In parse_cols")
-    col_tis = []
-    for col_ti in col_spec:
-        col_tis.append(parse_col_TIs(col_ti))
-    return ColSpecs(aent.COLS, col_tis)
+    col_specs = []
+    for col_tis in col_specs:
+        col_specs.append(parse_col_TIs(col_tis))
+    return aent.ColSpecs(aent.COLS, col_specs)
 
 
 def parse_row_cond(ti: str) -> RowCond:
-    """
-    A row condition is a string.
-    """
     return RowCond(aent.ROW_COND, ti)
 
 
@@ -290,11 +283,11 @@ def parse_row_spec(row_spec: list) -> RowSpec:
     return RowSpec(aent.ROWS, conds)
 
 
-def parse_index_shift(ti: str) -> IndexShift:
+def parse_index_shift(shift: str) -> aent.IndexShift:
     """
     An index shift is a string.
     """
-    return IndexShift(aent.SHIFT, ti)
+    return aent.IndexShift(aent.SHIFT, shift)
 
 
 INDEX_TIS = {
@@ -315,7 +308,7 @@ def parse_index(index_spec: dict) -> AQLDict:
 
 def parse_source_id(dsrc_id: str) -> aent.SourceID:
     """
-    The api id is a string
+    The dsrc_id identifies a data source.
     """
     return aent.SourceID(aent.ID, dsrc_id)
 
@@ -324,7 +317,7 @@ QUERY_SPECS = {
     aent.ID: parse_source_id,
     aent.INDEX: parse_index,
     aent.ROWS: parse_row_spec,
-    aent.COLS: parse_col_spec,
+    aent.COLS: parse_col_specs,
 }
 
 

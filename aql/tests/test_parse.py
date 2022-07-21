@@ -150,7 +150,7 @@ def test_parse_resample_ti():
 def test_parse_resample():
     resamples = {prs.LABEL: 'Some label'}
     assert isinstance(prs.parse_resample(resamples),
-                      prs.ResampleColTI)
+                      aent.ResampleColTI)
 
 
 def test_parse_type():
@@ -163,10 +163,33 @@ def test_parse_resample_no_resamples():
         prs.parse_resample(None)
 
 
+def test_parse_name():
+    assert isinstance(prs.parse_name("Any string should do."),
+                      aent.NameTI)
+
+
+def test_parse_index_shift():
+    """
+    We might think up a better way to generate a valid shift for this test.
+    """
+    assert isinstance(prs.parse_index_shift('1D'), aent.IndexShift)
+
+
+def test_parse_col_TIs():
+    valid_dict = {prs.NAME: 'a', prs.RENAME: 'b'}
+    assert isinstance(prs.parse_col_TIs(valid_dict), aent.ColSpec)
+
+
+def test_parse_col_specs():
+    valid_specs = [{prs.NAME: 'a', prs.RENAME: 'b'},
+                   {prs.NAME: 'c', prs.RENAME: 'd'}]
+    assert isinstance(prs.parse_col_specs(valid_specs), aent.ColSpecs)
+
+
 def test_full_before_queries():
     """
-    Test that we can parse a before-queries section that has all the fields we
-    support.
+    Test that we can parse a before-queries section that has
+    all the fields we support.
     """
     section = dict(freq=frq.WEEKLY, origin='2020-02-01')
     res = prs.parse_before_queries(section)
