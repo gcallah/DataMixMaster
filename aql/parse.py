@@ -21,7 +21,7 @@ from aql.aql_entities import (
     AQLDict, AQLList, RowJoin, RowJoins, ProgJoin,
     NameTI, FormatColTI,
     RenameColTI, RowCond,
-    RowSpec, IndexSpec, AQLQuery, AQLField,
+    RowSpec, AQLQuery, AQLField,
     AQLQueries
 )
 # it is OK if we have say one name to use `from`... it is terrible when we
@@ -225,12 +225,18 @@ def parse_name(name: str) -> NameTI:
     return NameTI(NAME, name)
 
 
-def get_parse_funcs(section: str, cmnds: dict, parse_funcs: dict) -> dict:
+def parse_aql_level(level_nm: str, subcomps: dict, parse_funcs: dict) -> dict:
+    """
+    Given we are at level X of our tokenized YAML, this parses level
+    X + 1.
+    It returns a dictionary containing the parsed components.
+    """
     aql_objs = dict()
-    for key in cmnds:
+    for key in subcomps:
+        print(f'in parse_aql_level, {key=}')
         if key not in parse_funcs:
-            raise ValueError(f"Invalid command in {section}: {key}")
-        aql_objs[key] = parse_funcs[key](cmnds[key])
+            raise ValueError(f"Invalid component in {level_nm}: {key}")
+        aql_objs[key] = parse_funcs[key](subcomps[key])
     return aql_objs
 
 
@@ -240,7 +246,7 @@ TYPE = aent.TYPE
 RENAME = aent.RENAME
 FORMAT = aent.FORMAT
 RESAMPLE = aent.RESAMPLE
-COL_TIS = {
+COL_PARSERS = {
     NAME: parse_name,
     TYPE: parse_type,
     RESAMPLE: parse_resample,
@@ -249,13 +255,12 @@ COL_TIS = {
 }
 
 
-def parse_col_TIs(tis: dict) -> aent.ColSpec:
+def parse_col_TIs(subcomps: dict) -> aent.ColSpec:
     """
     Col Transformation Instructions are a dictionary of col instructions. So:
-        COL_TIS_NAME: COL_TIS_BODY
+        COL_PARSERS_NAME: COL_PARSERS_ARG
     """
-    # print("In parse_col_TIs")
-    col_tis = get_parse_funcs("Column transforms", tis, COL_TIS)
+    col_tis = parse_aql_level("Column transforms", subcomps, COL_PARSERS)
     return aent.ColSpec(COL_TI, col_tis)
 
 
@@ -290,20 +295,21 @@ def parse_index_shift(shift: str) -> aent.IndexShift:
     return aent.IndexShift(aent.SHIFT, shift)
 
 
-INDEX_TIS = {
+INDEX_PARSERS = {
     aent.SHIFT: parse_index_shift
 }
 
 
-def parse_index(index_spec: dict) -> AQLDict:
+def parse_index_spec(index_spec: dict) -> AQLDict:
     """
     The index spec is a dictionary of index transformation instructions.
     So one or more of
-        INDEX_TRANS_NAME: INDEX_TRANS_BODY
+        INDEX_TRANS_NAME: INDEX_TRANS_ARG
     """
     # print(f"In parse_index {index_spec}")
-    commands = get_parse_funcs("Index section", index_spec, INDEX_TIS)
-    return IndexSpec(aent.INDEX, commands)
+    sub_components = parse_aql_level("Index section", index_spec,
+                                     INDEX_PARSERS)
+    return aent.IndexSpec(aent.INDEX, sub_components)
 
 
 def parse_source_id(dsrc_id: str) -> aent.SourceID:
@@ -313,9 +319,9 @@ def parse_source_id(dsrc_id: str) -> aent.SourceID:
     return aent.SourceID(aent.ID, dsrc_id)
 
 
-QUERY_SPECS = {
+QUERY_PARSERS = {
     aent.ID: parse_source_id,
-    aent.INDEX: parse_index,
+    aent.INDEX: parse_index_spec,
     aent.ROWS: parse_row_spec,
     aent.COLS: parse_col_specs,
 }
@@ -326,7 +332,7 @@ def parse_query_spec(spec_nm: str, spec: dict) -> aent.AQLObject:
     An Query Specification is dictionary with one or more of
         SPEC_NAME: SPEC_BODY
     """
-    return QUERY_SPECS[spec_nm](spec)
+    return QUERY_PARSERS[spec_nm](spec)
 
 
 def parse_query_sec(query_specs: dict) -> AQLQuery:
@@ -410,7 +416,7 @@ def parse_section(name: str, section: dict) -> aent.AQLObject:
         SectionName: SectionBody
     """
     # print(f"Recognized section {name}")
-    return SECTIONS[name](section)
+    return SECTION_PARSERS[name](section)
 
 
 def _load_env_vars(yaml_str: str, **kwargs):
@@ -451,7 +457,7 @@ def load_yaml(yaml_str: str, **kwargs):
 
 
 AQL_PROG = 'AQL program'
-SECTIONS = {
+SECTION_PARSERS = {
     aent.CONSTS: parse_consts,
     aent.BEFORE_QUERIES: parse_before_queries,
     aent.QUERIES: parse_queries,
@@ -466,8 +472,9 @@ def parse_aql(yaml_text: str, **kwargs) -> aent.AQLProg:
         Section
     """
     yaml_prog = load_yaml(yaml_text, **kwargs)
-    commands = get_parse_funcs("Section parsing", yaml_prog, SECTIONS)
-    return aent.AQLProg(AQL_PROG, commands)
+    sub_components = parse_aql_level("Section parsing", yaml_prog,
+                                     SECTION_PARSERS)
+    return aent.AQLProg(AQL_PROG, sub_components)
 
 
 POST_JOIN_INSTR = {

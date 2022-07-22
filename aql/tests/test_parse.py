@@ -19,6 +19,8 @@ SAMPLES_DIR = "yaml_samples"
 
 TEST_NAME = 'parse test'
 
+TEST_SHIFT = '1D'
+
 VALID_POST_JOIN_DICT = {prs.TITLE: TEST_NAME, prs.SORT: prs.ASC}
 
 GOOD_YAML = """
@@ -168,13 +170,6 @@ def test_parse_name():
                       aent.NameTI)
 
 
-def test_parse_index_shift():
-    """
-    We might think up a better way to generate a valid shift for this test.
-    """
-    assert isinstance(prs.parse_index_shift('1D'), aent.IndexShift)
-
-
 def test_parse_col_TIs():
     valid_dict = {prs.NAME: 'a', prs.RENAME: 'b'}
     assert isinstance(prs.parse_col_TIs(valid_dict), aent.ColSpec)
@@ -184,6 +179,21 @@ def test_parse_col_specs():
     valid_specs = [{prs.NAME: 'a', prs.RENAME: 'b'},
                    {prs.NAME: 'c', prs.RENAME: 'd'}]
     assert isinstance(prs.parse_col_specs(valid_specs), aent.ColSpecs)
+
+
+def test_parse_index_shift():
+    """
+    We might think up a better way to generate a valid shift for this test.
+    """
+    assert isinstance(prs.parse_index_shift(TEST_SHIFT), aent.IndexShift)
+
+
+def test_parse_index_spec():
+    """
+    This section only has one valid instruction.
+    """
+    valid_specs = {aent.SHIFT: TEST_SHIFT}
+    assert isinstance(prs.parse_index_spec(valid_specs), aent.IndexSpec)
 
 
 def test_full_before_queries():
