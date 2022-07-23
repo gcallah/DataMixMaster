@@ -181,6 +181,12 @@ def test_parse_col_specs():
     assert isinstance(prs.parse_col_specs(valid_specs), aent.ColSpecs)
 
 
+def test_parse_col_specs_len():
+    valid_specs = [{prs.NAME: 'a', prs.RENAME: 'b'},
+                   {prs.NAME: 'c', prs.RENAME: 'd'}]
+    assert len(prs.parse_col_specs(valid_specs)) == len(valid_specs)
+
+
 def test_parse_index_shift():
     """
     We might think up a better way to generate a valid shift for this test.

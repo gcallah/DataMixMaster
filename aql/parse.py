@@ -268,10 +268,10 @@ def parse_col_specs(col_specs: dict) -> aent.ColSpecs:
     """
     The column specs are a list of columns and their respective TIs.
     """
-    col_specs = []
+    parsed_specs = []
     for col_tis in col_specs:
-        col_specs.append(parse_col_TIs(col_tis))
-    return aent.ColSpecs(aent.COLS, col_specs)
+        parsed_specs.append(parse_col_TIs(col_tis))
+    return aent.ColSpecs(aent.COLS, parsed_specs)
 
 
 def parse_row_cond(ti: str) -> RowCond:
