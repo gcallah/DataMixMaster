@@ -21,7 +21,7 @@ from aql.aql_entities import (
     AQLDict, AQLList, RowJoin, RowJoins, ProgJoin,
     NameTI, FormatColTI,
     RenameColTI, RowCond,
-    RowSpec, AQLQuery, AQLField,
+    RowSpec, AQLField,
     AQLQueries
 )
 # it is OK if we have say one name to use `from`... it is terrible when we
@@ -325,26 +325,30 @@ QUERY_PARSERS = {
     aent.ROWS: parse_row_spec,
     aent.COLS: parse_col_specs,
 }
+TEST_QUERY_SPEC_NM = aent.ID
+TEST_QUERY_SPEC_VAL = 'SOME_API_ID'
 
 
-def parse_query_spec(spec_nm: str, spec: dict) -> aent.AQLObject:
+def parse_query_spec(spec_nm: str, spec) -> aent.AQLObject:
     """
     An Query Specification is dictionary with one or more of
         SPEC_NAME: SPEC_BODY
     """
+    if spec_nm not in QUERY_PARSERS:
+        raise ValueError(f'Bad query specification: {spec_nm=}')
     return QUERY_PARSERS[spec_nm](spec)
 
 
-def parse_query_sec(query_specs: dict) -> AQLQuery:
+def parse_query_sec(query_specs: dict) -> aent.AQLQuery:
     """
     An Query Section is comprised of one or more Query Specifications
     """
     if not query_specs:
         raise ValueError("Query contains no query information.")
-    dct = dict()
+    parsed_specs = dict()
     for spec_nm, spec in query_specs.items():
-        dct[spec_nm] = parse_query_spec(spec_nm, spec)
-    return AQLQuery(aent.QUERY, dct)
+        parsed_specs[spec_nm] = parse_query_spec(spec_nm, spec)
+    return aent.AQLQuery(aent.QUERY, parsed_specs)
 
 
 def parse_queries(section: list) -> AQLList:

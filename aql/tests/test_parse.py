@@ -196,6 +196,30 @@ def test_parse_index_spec():
     assert isinstance(prs.parse_index_spec(valid_specs), aent.IndexSpec)
 
 
+def test_parse_source_id():
+    """
+    The input is a string with no (current) constraints.
+    """
+    assert isinstance(prs.parse_source_id('TEST_API_ID'), aent.SourceID)
+
+
+def test_parse_query_spec():
+    """
+    A good name and spec should return an AQLQuery.
+    """
+    assert isinstance(prs.parse_query_spec(prs.TEST_QUERY_SPEC_NM,
+                                           prs.TEST_QUERY_SPEC_VAL),
+                      aent.SourceID)
+
+
+def test_bad_parse_query_spec():
+    """
+    Test for a bad spec name: the dictionary passed won't matter.
+    """
+    with pytest.raises(ValueError):
+        prs.parse_query_spec('A naughty spec name!', {})
+
+
 def test_full_before_queries():
     """
     Test that we can parse a before-queries section that has
