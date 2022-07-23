@@ -148,6 +148,11 @@ def test_aql_list_init():
                       aent.AQLList)
 
 
+def test_aql_list_len():
+    components = [TEST_OBJ, TEST_OBJ, TEST_OBJ]
+    assert len(aent.AQLList(TEST_NAME, components)) == len(components)
+
+
 def test_aql_list_init_bad_not_list():
     with pytest.raises(TypeError):
         aent.AQLList(TEST_NAME, TEST_DICT)
