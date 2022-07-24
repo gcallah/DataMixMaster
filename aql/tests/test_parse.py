@@ -38,6 +38,12 @@ GOOD_YAML = """
 """
 
 
+@pytest.fixture(scope='function')
+def valid_specs():
+    return [{prs.NAME: 'a', prs.RENAME: 'b'},
+            {prs.NAME: 'c', prs.RENAME: 'd'}]
+
+
 def test_parse_title():
     assert isinstance(prs.parse_title('Gone with My Wind'), aent.Title)
 
@@ -175,15 +181,11 @@ def test_parse_col_TIs():
     assert isinstance(prs.parse_col_TIs(valid_dict), aent.ColSpec)
 
 
-def test_parse_col_specs():
-    valid_specs = [{prs.NAME: 'a', prs.RENAME: 'b'},
-                   {prs.NAME: 'c', prs.RENAME: 'd'}]
+def test_parse_col_specs(valid_specs):
     assert isinstance(prs.parse_col_specs(valid_specs), aent.ColSpecs)
 
 
-def test_parse_col_specs_len():
-    valid_specs = [{prs.NAME: 'a', prs.RENAME: 'b'},
-                   {prs.NAME: 'c', prs.RENAME: 'd'}]
+def test_parse_col_specs_len(valid_specs):
     assert len(prs.parse_col_specs(valid_specs)) == len(valid_specs)
 
 
@@ -259,12 +261,12 @@ def test_full_before_queries():
     Test that we can parse a before-queries section that has
     all the fields we support.
     """
-    section = dict(freq=frq.WEEKLY, origin='2020-02-01')
+    section = {prs.FREQ: frq.WEEKLY, prs.ORIGIN: '2020-02-01'}
     res = prs.parse_before_queries(section)
     assert res == aent.AQLDict(
         BEFORE_QUERIES,
-        dict(freq=aent.AQLObject(frq.WEEKLY),
-             origin=aent.AQLObject('2020-02-01'))
+        dict(freq=prs.parse_freq(frq.WEEKLY),
+             origin=prs.parse_origin('2020-02-01'))
     )
 
 

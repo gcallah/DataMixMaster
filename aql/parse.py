@@ -367,16 +367,18 @@ def parse_queries(section: list) -> AQLList:
     return AQLQueries(aent.QUERIES, query_sects)
 
 
-def parse_origin(origin: str) -> aent.AQLObject:
-    return aent.AQLObject(origin)
-
-
-def parse_freq(freq: str) -> aent.AQLObject:
-    return aent.AQLObject(freq)
-
-
 FREQ = aent.FREQ
 ORIGIN = aent.ORIGIN
+
+
+def parse_origin(origin: str) -> aent.AQLField:
+    return aent.AQLField(ORIGIN, origin)
+
+
+def parse_freq(freq: str) -> aent.AQLField:
+    return aent.AQLField(FREQ, freq)
+
+
 RPT_PARAMS = {
     FREQ: parse_freq,
     ORIGIN: parse_origin
