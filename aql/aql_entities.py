@@ -233,6 +233,9 @@ class AQLList(AQLObject):
         for comp in self.components:
             comp.pretty_print(indent)
 
+    def __len__(self):
+        return len(self.components)
+
 
 CONSTS = 'consts'
 BEFORE_QUERIES = 'before-queries'
