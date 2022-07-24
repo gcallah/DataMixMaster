@@ -15,11 +15,9 @@ from io import StringIO
 import pytest
 
 import data.apis as apis
-import datasource.freq as styp
+import datasource.freq as frq
 import datasource.data_source_repo as dsrc_repo
 import report.missing_data as md
-from user_auth.models import Base
-from user_auth.db import engine
 from common.params import API_IDS
 import api_server.api_endpoints as ep
 from api_server.client import TYPE, MENU
@@ -97,7 +95,7 @@ QUARTERLY_DS = 'GFDEGDQ188S'
 def test_freqs_map():
     resp_json = TEST_CLIENT.get(f'{STYPE_MAP_EP}').get_json()
     for st in resp_json[ep.STYPE_MAP]:
-        assert styp.is_valid_freq(st)
+        assert frq.is_valid_freq(st)
 
 
 def test_freqs_map_w_1_freq():
@@ -149,11 +147,11 @@ def test_get_api_data(api):
     """
     Test that we can fetch the "raw" data from a data source.
     """
-    resp = TEST_CLIENT.get(f'{ep.APIS}/{ep.DATA}/{apis.TEST_API_ID}')
+    resp = TEST_CLIENT.get(f'{ep.APIS}/{ep.DATA}/{KOUKOU_API}')
     assert resp.status_code == OK
 
 
-@pytest.mark.skip('Failing now; will sort out in AM.')
+# @pytest.mark.skip('Failing now; will sort out in AM.')
 def test_get_api_info(api):
     """
     Test that we can fetch the info about a data source.
@@ -161,10 +159,11 @@ def test_get_api_info(api):
     url = f'{ep.APIS}/{KOUKOU_API}'
     print(f'in test_get_api_info {url=}')
     resp = TEST_CLIENT.get(url)
+    print(f'{resp.status_code=}')
     assert resp.status_code == OK
 
 
-def test_get_api_id(api):
+def test_get_api_by_id(api):
     """
     Test that we can fetch from a single api from GET /fetch_data
     We are getting rate throttled sometimes, so:
@@ -172,7 +171,7 @@ def test_get_api_id(api):
     if TRAVIS:
         assert True
     else:
-        resp = TEST_CLIENT.get(f'{ep.CREATE_RPT_W_NS}?{API_IDS}={apis.TEST_API_ID}')
+        resp = TEST_CLIENT.get(f'{ep.CREATE_RPT_W_NS}?{API_IDS}={KOUKOU_API}')
         assert resp.status_code == OK
 
 
@@ -180,7 +179,7 @@ def test_csv_fetch(api):
     if TRAVIS:
         assert True
     else:
-        resp = TEST_CLIENT.get(f'{ep.CREATE_RPT_W_NS}?{API_IDS}={apis.TEST_API_ID}&fmt=csv')
+        resp = TEST_CLIENT.get(f'{ep.CREATE_RPT_W_NS}?{API_IDS}={KOUKOU_API}&fmt=csv')
         assert resp.status_code == OK
         f = StringIO(str(resp.get_data()))
         # let's try to run it through the csv reader:
@@ -193,7 +192,7 @@ def test_html_fetch(api):
     if TRAVIS:
         assert True
     else:
-        resp = TEST_CLIENT.get(f'{ep.CREATE_RPT_W_NS}?{API_IDS}={apis.TEST_API_ID}&fmt=html')
+        resp = TEST_CLIENT.get(f'{ep.CREATE_RPT_W_NS}?{API_IDS}={KOUKOU_API}&fmt=html')
         assert resp.status_code == OK
         parser = html5lib.HTMLParser(strict=True)
         # The parser will raise an exception for bad HTML, no need for assertion.
@@ -225,23 +224,6 @@ BIG_INT = 1000000000
 
 def gen_email():
     return f'name{str(random.randint(0, BIG_INT))}@erols.com'
-
-
-# We just need the following until we port users to Mongo.
-@pytest.fixture(scope="session")
-def tables():
-    """
-    Instantiates all DB tables.
-    """
-    Base.metadata.create_all(engine)
-    yield
-    Base.metadata.drop_all(engine)
-
-
-def test_signup(tables):
-    ep.SAMPLE_SIGNUP_FLDS[ep.EMAIL] = gen_email()
-    response = TEST_CLIENT.post(ep.SIGNUP_W_NS, json=ep.SAMPLE_SIGNUP_FLDS)
-    assert response.status_code == OK
 
 
 def test_404():

@@ -5,6 +5,7 @@ a DataSet's data, and the underlying representation (e.g., a
 pandas DataFrame) should be hidden from all the rest of the code.
 """
 
+import random
 from copy import deepcopy
 from datetime import datetime
 import json
@@ -54,6 +55,14 @@ DEF_DF_JSON_ORIENT = 'index'
 # Write constants for the rest of these as needed:
 VALID_ORIENTS = ['split', 'records', DEF_DF_JSON_ORIENT,
                  'columns', 'values', 'table']
+
+
+def sample_valid_close():
+    return random.choice(VALID_CLOSED)
+
+
+def is_valid_close(close):
+    return close in VALID_CLOSED
 
 
 def is_valid_orient(orient):
@@ -413,7 +422,7 @@ def _dt_str(df: pd.DataFrame, pk_toks: dict) -> str:
     """
     date_parts = {}
     for pk_tok in pk_toks:
-        for dp in date_parts(pk_tok):
+        for dp in get_date_parts(pk_tok):
             date_parts[dp] = extract_date_part(
                 df, pk_tok[COL], pk_tok[FMT], dp
             )
@@ -421,7 +430,7 @@ def _dt_str(df: pd.DataFrame, pk_toks: dict) -> str:
     return date_parts[Y] + '-' + date_parts[M] + '-' + date_parts[D]
 
 
-def date_parts(pk_tok) -> list:
+def get_date_parts(pk_tok) -> list:
     """
     Return list of date parts in this pk token.
     """

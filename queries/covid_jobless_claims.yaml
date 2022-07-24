@@ -8,7 +8,7 @@ before-queries:
   origin: '2020-02-01'
 
 queries:
-  - id: 37
+  - id: "37"
     cols:
       - name: "New Cases"
         type: Int64
@@ -24,12 +24,12 @@ queries:
           closed: right
           label: right
         rename: New Covid Deaths
-  - id: 38
+  - id: "38"
     cols:
       - name: "Initial Claims in Texas"
         type: Int64
         rename: "Initial Jobless Claims"
-  - id: 39
+  - id: "39"
     rows:
       - "statefips == ${FIPS:48}"
     cols:

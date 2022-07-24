@@ -19,13 +19,23 @@ import aql.aql_entities as aent
 # We are gradually eliminating this section. Instead use `aent.[VAR_NAME]`.
 from aql.aql_entities import (
     AQLDict, AQLList, RowJoin, RowJoins, ProgJoin,
-    ResampleColTI, NameTI, TypeColTI, FormatColTI,
-    PostJoin, RenameColTI, ColSpec, ColSpecs, RowCond,
-    RowSpec, IndexShift, IndexSpec, AQLSourceID, AQLQuery, AQLField,
+    NameTI, FormatColTI,
+    RenameColTI, RowCond,
+    RowSpec, AQLField,
     AQLQueries
 )
 # it is OK if we have say one name to use `from`... it is terrible when we
 # are using 30!
+
+ASC = sord.ASC
+sample_valid_close = aent.sample_valid_close
+sample_func = aent.sample_func
+
+
+"""
+For this next set of parse functions (and many others below),
+the object constructors check for good input, so we won't check here.
+"""
 
 
 def parse_filter(filt: str) -> aent.Filter:
@@ -67,10 +77,10 @@ def parse_sort(order: str) -> aent.Sort:
     return aent.Sort(SORT, right_case_order)
 
 
-def parse_post_join_instr(nm, instr):
-    if nm not in POST_JOIN_INSTR:
-        raise ValueError(f"Unknown post-join instr: {nm}")
-    return POST_JOIN_INSTR[nm](instr)
+def parse_post_join_instr(instr, param):
+    if instr not in POST_JOIN_INSTR:
+        raise ValueError(f"Unknown post-join instr: {instr}")
+    return POST_JOIN_INSTR[instr](param)
 
 
 def parse_post_join(section: dict) -> AQLDict:
@@ -79,10 +89,10 @@ def parse_post_join(section: dict) -> AQLDict:
     """
     if not section:
         raise ValueError("Post-join contains no post-join instr.")
-    dct = dict()
-    for nm, instr in section.items():
-        dct[nm] = parse_post_join_instr(nm, instr)
-    return PostJoin(aent.POST_JOIN, dct)
+    pj_instrs = dict()
+    for instr, param in section.items():
+        pj_instrs[instr] = parse_post_join_instr(instr, param)
+    return aent.PostJoin(aent.POST_JOIN, pj_instrs)
 
 
 def parse_row_join(conds):
@@ -148,29 +158,22 @@ def parse_format(fmt: str) -> FormatColTI:
     """
     Creates an AQL object to format a column.
     `fmt` must be a valid Python string formatter.
+    These instructions are always applied to single-col
+    DataSets, so no need to specify the column.
     """
     return FormatColTI(FORMAT, fmt)
 
 
-def parse_label(ti: str) -> aent.AQLObject:
-    """
-    A label resample param is a string.
-    """
-    return AQLField(LABEL, ti)
+def parse_label(label: str) -> aent.AQLField:
+    return AQLField(LABEL, label)
 
 
-def parse_closed(ti: str) -> aent.AQLObject:
-    """
-    A closed resample param is a string.
-    """
-    return AQLField(CLOSED, ti)
+def parse_closed(closed: str) -> aent.AQLField:
+    return aent.Close(CLOSED, closed)
 
 
-def parse_func(ti: str) -> aent.AQLObject:
-    """
-    A func resample param is a string.
-    """
-    return AQLField(FUNC, ti)
+def parse_func(func: str) -> aent.AQLFunc:
+    return aent.AQLFunc(FUNC, func)
 
 
 FUNC = aent.FUNC
@@ -181,52 +184,60 @@ RESAMPLE_PARAM = {
     CLOSED: parse_closed,
     LABEL: parse_label,
 }
+VALID_RESAMPLE_FUNC = FUNC  # for testing!
+
+
+def is_valid_resample(nm):
+    return nm in RESAMPLE_PARAM
 
 
 def parse_resample_ti(nm, param):
     """
-    RESAMPLE PARAM NAME and RESAMPLE PARAM
+    The args are the name of the resample parameter and its value.
     """
-    if nm not in RESAMPLE_PARAM:
-        raise ValueError(f"Unknown resample TI {nm}")
+    if not is_valid_resample(nm):
+        raise ValueError(f"Unknown resample TI {nm=}")
     return RESAMPLE_PARAM[nm](param)
 
 
-def parse_resample(ti: dict):
+def parse_resample(resamples: dict):
     """
     A resample spec is one or more of
         RESAMPLE_PARAM_NAME: RESAMPLE PARAM
     """
-    # print(f"In parse_query_sec")
-    if not ti:
+    # print(f"In parse_query_sect")
+    if not resamples:
         raise ValueError("Resample has no instructions.")
-    dct = dict()
-    for nm, param in ti.items():
-        dct[nm] = parse_resample_ti(nm, param)
-    return ResampleColTI(RESAMPLE, dct)
+    resample_tis = dict()
+    for nm, param in resamples.items():
+        resample_tis[nm] = parse_resample_ti(nm, param)
+    return aent.ResampleColTI(RESAMPLE, resample_tis)
 
 
-def parse_type(ti: str) -> TypeColTI:
+def parse_type(col_type: str) -> aent.TypeColTI:
     """
-    A type TI is a string.
+    A type TI should be a valid column type (see col.py).
     """
-    return TypeColTI(TYPE, ti)
+    return aent.TypeColTI(TYPE, col_type)
 
 
-def parse_name(ti: str) -> NameTI:
+def parse_name(name: str) -> NameTI:
+    return NameTI(NAME, name)
+
+
+def parse_aql_level(level_nm: str, subcomps: dict, parse_funcs: dict) -> dict:
     """
-    A name TI is a string.
+    Given we are at level X of our tokenized YAML, this parses level
+    X + 1.
+    It returns a dictionary containing the parsed components.
     """
-    return NameTI(NAME, ti)
-
-
-def map_cmnd_to_func(section: str, cmnds: dict, valid_cmnds: dict) -> dict:
-    dct = dict()
-    for key in cmnds:
-        if key not in valid_cmnds:
-            raise ValueError(f"Invalid command in {section}: {key}")
-        dct[key] = valid_cmnds[key](cmnds[key])
-    return dct
+    aql_objs = dict()
+    for key in subcomps:
+        print(f'in parse_aql_level, {key=}')
+        if key not in parse_funcs:
+            raise ValueError(f"Invalid component in {level_nm}: {key}")
+        aql_objs[key] = parse_funcs[key](subcomps[key])
+    return aql_objs
 
 
 COL_TI = 'col trans inst'
@@ -235,7 +246,7 @@ TYPE = aent.TYPE
 RENAME = aent.RENAME
 FORMAT = aent.FORMAT
 RESAMPLE = aent.RESAMPLE
-COL_TIS = {
+COL_PARSERS = {
     NAME: parse_name,
     TYPE: parse_type,
     RESAMPLE: parse_resample,
@@ -244,31 +255,26 @@ COL_TIS = {
 }
 
 
-def parse_col_TIs(tis: dict) -> AQLDict:
+def parse_col_TIs(subcomps: dict) -> aent.ColSpec:
     """
     Col Transformation Instructions are a dictionary of col instructions. So:
-        COL_TIS_NAME: COL_TIS_BODY
+        COL_PARSERS_NAME: COL_PARSERS_ARG
     """
-    # print("In parse_col_TIs")
-    col_tis = map_cmnd_to_func("Column transforms", tis, COL_TIS)
-    return ColSpec(COL_TI, col_tis)
+    col_tis = parse_aql_level("Column transforms", subcomps, COL_PARSERS)
+    return aent.ColSpec(COL_TI, col_tis)
 
 
-def parse_col_spec(col_spec: dict) -> ColSpecs:
+def parse_col_specs(col_specs: dict) -> aent.ColSpecs:
     """
-    The column spec is a list of column transformation instructions.
+    The column specs are a list of columns and their respective TIs.
     """
-    # print("In parse_cols")
-    col_tis = []
-    for col_ti in col_spec:
-        col_tis.append(parse_col_TIs(col_ti))
-    return ColSpecs(aent.COLS, col_tis)
+    parsed_specs = []
+    for col_tis in col_specs:
+        parsed_specs.append(parse_col_TIs(col_tis))
+    return aent.ColSpecs(aent.COLS, parsed_specs)
 
 
 def parse_row_cond(ti: str) -> RowCond:
-    """
-    A row condition is a string.
-    """
     return RowCond(aent.ROW_COND, ti)
 
 
@@ -282,62 +288,69 @@ def parse_row_spec(row_spec: list) -> RowSpec:
     return RowSpec(aent.ROWS, conds)
 
 
-def parse_index_shift(ti: str) -> IndexShift:
+def parse_index_shift(shift: str) -> aent.IndexShift:
     """
     An index shift is a string.
     """
-    return IndexShift(aent.SHIFT, ti)
+    return aent.IndexShift(aent.SHIFT, shift)
 
 
-INDEX_TIS = {
+INDEX_PARSERS = {
     aent.SHIFT: parse_index_shift
 }
 
 
-def parse_index(index_spec: dict) -> AQLDict:
+def parse_index_spec(index_spec: dict) -> AQLDict:
     """
     The index spec is a dictionary of index transformation instructions.
     So one or more of
-        INDEX_TRANS_NAME: INDEX_TRANS_BODY
+        INDEX_TRANS_NAME: INDEX_TRANS_ARG
     """
     # print(f"In parse_index {index_spec}")
-    dct = map_cmnd_to_func("Index section", index_spec, INDEX_TIS)
-    return IndexSpec(aent.INDEX, dct)
+    sub_components = parse_aql_level("Index section", index_spec,
+                                     INDEX_PARSERS)
+    return aent.IndexSpec(aent.INDEX, sub_components)
 
 
-def parse_source_id(dsrc_id: str) -> AQLSourceID:
+def parse_source_id(dsrc_id: str) -> aent.SourceID:
     """
-    The api id is a string
+    The dsrc_id identifies a data source.
     """
-    return AQLSourceID(aent.ID, dsrc_id)
+    return aent.SourceID(aent.ID, dsrc_id)
 
 
-QUERY_SPECS = {
+QUERY_PARSERS = {
     aent.ID: parse_source_id,
-    aent.INDEX: parse_index,
+    aent.INDEX: parse_index_spec,
     aent.ROWS: parse_row_spec,
-    aent.COLS: parse_col_spec,
+    aent.COLS: parse_col_specs,
 }
+TEST_QUERY_SPEC_NM = aent.ID
+TEST_QUERY_SPEC_VAL = 'SOME_API_ID'
+TEST_QUERY_SECT = {TEST_QUERY_SPEC_NM: TEST_QUERY_SPEC_VAL}
+TEST_QUERIES_SECT = [{TEST_QUERY_SPEC_NM: TEST_QUERY_SPEC_VAL}]
 
 
-def parse_query_spec(spec_nm: str, spec: dict) -> aent.AQLObject:
+def parse_query_spec(spec_nm: str, spec) -> aent.AQLObject:
     """
     An Query Specification is dictionary with one or more of
         SPEC_NAME: SPEC_BODY
     """
-    return QUERY_SPECS[spec_nm](spec)
+    if spec_nm not in QUERY_PARSERS:
+        raise ValueError(f'Bad query specification: {spec_nm=}')
+    return QUERY_PARSERS[spec_nm](spec)
 
 
-def parse_query_sec(query_specs: dict) -> AQLQuery:
+def parse_query_sect(query_specs: dict) -> aent.AQLQuery:
     """
     An Query Section is comprised of one or more Query Specifications
     """
     if not query_specs:
         raise ValueError("Query contains no query information.")
-    dct = dict()
+    parsed_specs = dict()
     for spec_nm, spec in query_specs.items():
-        dct[spec_nm] = parse_query_spec(spec_nm, spec)
-    return AQLQuery(aent.QUERY, dct)
+        parsed_specs[spec_nm] = parse_query_spec(spec_nm, spec)
+    return aent.AQLQuery(aent.QUERY, parsed_specs)
 
 
 def parse_queries(section: list) -> AQLList:
@@ -346,42 +359,40 @@ def parse_queries(section: list) -> AQLList:
     """
     if not section:
         return AQLQueries(aent.QUERIES, [aent.AQLObject(None)])
-    query_secs = []
+    if not isinstance(section, list):
+        raise TypeError(f'Bad type in parse_queries: {section=}')
+    query_sects = []
     for spec in section:
-        query_secs.append(parse_query_sec(spec))
-    return AQLQueries(aent.QUERIES, query_secs)
-
-
-def parse_origin(feature: str) -> aent.AQLObject:
-    """
-    The origin is a string.
-    """
-    return aent.AQLObject(feature)
-
-
-def parse_freq(feature: str) -> aent.AQLObject:
-    """
-    The frequency is a string.
-    """
-    return aent.AQLObject(feature)
+        query_sects.append(parse_query_sect(spec))
+    return AQLQueries(aent.QUERIES, query_sects)
 
 
 FREQ = aent.FREQ
 ORIGIN = aent.ORIGIN
-FEATURES = {
+
+
+def parse_origin(origin: str) -> aent.Origin:
+    return aent.Origin(ORIGIN, origin)
+
+
+def parse_freq(freq: str) -> aent.Freq:
+    return aent.Freq(FREQ, freq)
+
+
+RPT_PARAMS = {
     FREQ: parse_freq,
     ORIGIN: parse_origin
 }
 
 
-def parse_feature(name: str, feature: Union[str, dict]) -> aent.AQLObject:
+def parse_rpt_param(name: str, rpt_param: Union[str, dict]) -> aent.AQLObject:
     """
-    A feature is a string name and its associated value.
+    A rpt_param is a string name and its associated value.
     """
-    # print("In parse_feature")
-    if name not in FEATURES:
-        raise ValueError(f"Unknown feature name: {name}")
-    return FEATURES[name](feature)
+    # print("In parse_rpt_param")
+    if name not in RPT_PARAMS:
+        raise ValueError(f"Unknown rpt_param name: {name}")
+    return RPT_PARAMS[name](rpt_param)
 
 
 def parse_before_queries(section: dict) -> AQLDict:
@@ -396,8 +407,8 @@ def parse_before_queries(section: dict) -> AQLDict:
     if not section:
         return AQLDict(aent.BEFORE_QUERIES, {aent.BEFORE_QUERIES: None})
     dct = dict()
-    for nm, feature in section.items():
-        dct[nm] = parse_feature(nm, feature)
+    for nm, rpt_param in section.items():
+        dct[nm] = parse_rpt_param(nm, rpt_param)
     return AQLDict(aent.BEFORE_QUERIES, dct)
 
 
@@ -415,7 +426,7 @@ def parse_section(name: str, section: dict) -> aent.AQLObject:
         SectionName: SectionBody
     """
     # print(f"Recognized section {name}")
-    return SECTIONS[name](section)
+    return SECTION_PARSERS[name](section)
 
 
 def _load_env_vars(yaml_str: str, **kwargs):
@@ -456,7 +467,7 @@ def load_yaml(yaml_str: str, **kwargs):
 
 
 AQL_PROG = 'AQL program'
-SECTIONS = {
+SECTION_PARSERS = {
     aent.CONSTS: parse_consts,
     aent.BEFORE_QUERIES: parse_before_queries,
     aent.QUERIES: parse_queries,
@@ -471,8 +482,9 @@ def parse_aql(yaml_text: str, **kwargs) -> aent.AQLProg:
         Section
     """
     yaml_prog = load_yaml(yaml_text, **kwargs)
-    commands = map_cmnd_to_func("Section parsing", yaml_prog, SECTIONS)
-    return aent.AQLProg(AQL_PROG, commands)
+    sub_components = parse_aql_level("Section parsing", yaml_prog,
+                                     SECTION_PARSERS)
+    return aent.AQLProg(AQL_PROG, sub_components)
 
 
 POST_JOIN_INSTR = {

@@ -44,7 +44,8 @@ OLD_COL_NM = 'old_col_nm'
 NEW_COL_NM = 'new_col_nm'
 
 LIB = [
-# TODO: Fix Covid Unemployment Rate Query
+# TODO: "connection reset by peer" responses cause the covid
+# reports to fail. We should investigate and fix.
 #     Page(descr_nm='Covid Unemployment Data by State',
 #          script=Path('covid_unemp.sh'),
 #          add_env={}),
@@ -89,21 +90,25 @@ LIB = [
                   NEW_COL_NM: 'Percent',
                   'api_id': '44',
                   pg.OUT_FILES: f'{PTML_DIR}/u6rate.ptml,{OUT_DIR}/u6rate.csv'}),
-    Page(descr_nm='Initial Jobless Claims 4 week moving average',
-         script=Path('../standard.sh'),
-         add_env={pg.AQL_FILE_NM: 'sfa_fred.yaml',
-                  'api_id': '22',
-                  OLD_COL_NM: '4-Week Moving Avg. of Init. Jobless Claims',
-                  NEW_COL_NM: 'Percent',
-                  pg.OUT_FILES: f'{PTML_DIR}/ic4wsa.ptml,{OUT_DIR}/ic4wsa.csv'}),
-    Page(descr_nm='Commercial Loans Held at Banks',
-         script=Path('../standard.sh'),
-         add_env={
-             pg.AQL_FILE_NM: 'sfa_fred.yaml',
-             'api_id': '46',
-             OLD_COL_NM: 'Commercial and Industrial Loans (Billions of USD)',
-             NEW_COL_NM: 'Billions of U.S. Dollars',
-             pg.OUT_FILES: f'{PTML_DIR}/totci.ptml,{OUT_DIR}/totci.csv'}),
+# Not updating this page for the time-being. FRED gives us a 503 response, but
+# I don't see why and I don't see a fix.
+#    Page(descr_nm='Initial Jobless Claims 4 week moving average',
+#         script=Path('../standard.sh'),
+#         add_env={pg.AQL_FILE_NM: 'sfa_fred.yaml',
+#                  'api_id': '22',
+#                  OLD_COL_NM: '4-Week Moving Avg. of Init. Jobless Claims',
+#                  NEW_COL_NM: 'Percent',
+#                  pg.OUT_FILES: f'{PTML_DIR}/ic4wsa.ptml,{OUT_DIR}/ic4wsa.csv'}),
+# Not updating this page for the time-being. FRED gives us a 503 response, but
+# I don't see why and I don't see a fix.
+#    Page(descr_nm='Commercial Loans Held at Banks',
+#         script=Path('../standard.sh'),
+#         add_env={
+#             pg.AQL_FILE_NM: 'sfa_fred.yaml',
+#             'api_id': '46',
+#             OLD_COL_NM: 'Commercial and Industrial Loans (Billions of USD)',
+#             NEW_COL_NM: 'Billions of U.S. Dollars',
+#             pg.OUT_FILES: f'{PTML_DIR}/totci.ptml,{OUT_DIR}/totci.csv'}),
     Page(descr_nm='Housing Starts',
          script=Path('../standard.sh'),
          add_env={pg.AQL_FILE_NM: 'sfa_fred.yaml',
@@ -206,8 +211,7 @@ LIB = [
                   OLD_COL_NM: 'Real Gross Private Domestic Investment: Fixed Investment: Nonresidential: Structures',
                   NEW_COL_NM: 'Percent Change from Preceding Period, '
                               'Seasonally Adjusted Annual Rate',
-                  pg.OUT_FILE: 'a009rl1q225sbea',
-                  pg.OUT_FILES: f'{PTML_DIR}/a008rl1q225sbea.ptml,{OUT_DIR}/a008rl1q225sbea.csv'}),
+                  pg.OUT_FILES: f'{PTML_DIR}/a009rl1q225sbea.ptml,{OUT_DIR}/a009rl1q225sbea.csv'}),
     Page(descr_nm='Real Gross Private Domestic Investment: Fixed Investment: '
                   'Nonresidential: Equipment',
          script=Path('../standard.sh'),
@@ -225,7 +229,6 @@ LIB = [
                   OLD_COL_NM: 'Real Gross Private Domestic Investment: Fixed Investment: Nonresidential: Intellectual Property Products',
                   NEW_COL_NM: 'Percent Change from Preceding Period, '
                               'Seasonally Adjusted Annual Rate',
-                  pg.OUT_FILE: 'y001rl1q225sbea',
                   pg.OUT_FILES: f'{PTML_DIR}/y001rl1q225sbea.ptml,{OUT_DIR}/y001rl1q225sbea.csv'}),
     Page(descr_nm='Real Gross Private Domestic Investment: Fixed Investment: Residential',
          script=Path('../standard.sh'),
@@ -360,20 +363,22 @@ LIB = [
              'old_col_nm': 'Retail Trade and Food Services Sales (In Millions)',
              'new_col_nm': 'Millions of Dollars',
              pg.OUT_FILES: f'{PTML_DIR}/mrtssm44x72uss.ptml,{OUT_DIR}/mrtssm44x72uss.csv'}),
-    Page(descr_nm='Vaccine Doses Administered',
-         script=Path('../standard.sh'),
-         add_env={pg.AQL_FILE_NM: 'vacc_doses.yaml',
-                  pg.OUT_FILES: f'{PTML_DIR}/vacc_doses.ptml,{OUT_DIR}/vacc_doses.csv'}),
-    Page(descr_nm='Open Table seated diners data series',
-         script=Path('../standard.sh'),
-         add_env={pg.AQL_FILE_NM: 'opentable.yaml',
-                  'api_id': '51',
-                  pg.OUT_FILES: f'{PTML_DIR}/opentable.ptml,{OUT_DIR}/opentable.csv'}),
-    Page(descr_nm='Employment levels relative to Jan 4-31 2020',
-         script=Path('../standard.sh'),
-         add_env={pg.AQL_FILE_NM: 'employment.yaml',
-                  'api_id': '81',
-                  pg.OUT_FILES: f'{PTML_DIR}/employment.ptml,{OUT_DIR}/employment.csv'}),
+# The data source either moved or removed their data for this.
+#    Page(descr_nm='Vaccine Doses Administered',
+#         script=Path('../standard.sh'),
+#         add_env={pg.AQL_FILE_NM: 'vacc_doses.yaml',
+#                  pg.OUT_FILES: f'{PTML_DIR}/vacc_doses.ptml,{OUT_DIR}/vacc_doses.csv'}),
+# TODO: Figure out why this is broken.
+#    Page(descr_nm='Open Table seated diners data series',
+#         script=Path('../standard.sh'),
+#         add_env={pg.AQL_FILE_NM: 'opentable.yaml',
+#                  'api_id': '51',
+#                  pg.OUT_FILES: f'{PTML_DIR}/opentable.ptml,{OUT_DIR}/opentable.csv'}),
+# TODO: Fix
+#    Page(descr_nm='Employment levels relative to Jan 4-31 2020',
+#         script=Path('../standard.sh'),
+#         add_env={pg.AQL_FILE_NM: 'employment.yaml',
+#                  pg.OUT_FILES: f'{PTML_DIR}/employment.ptml,{OUT_DIR}/employment.csv'}),
     Page(descr_nm='Net % of Domestic Banks Tightening Standards for Qualified Mortgage Non-Jumbo, Non-GSE-Eligible Mortgage Loans',
          script=Path('../standard.sh'),
          add_env={pg.AQL_FILE_NM: 'sfa_fred.yaml',

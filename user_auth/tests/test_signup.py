@@ -9,7 +9,7 @@ from user_auth.tests.helpers import gen_email
 import data.users as usr
 
 
-def test_signup_happy_path(tables):
+def test_signup_happy_path():
     """
     Tests that we can successfully signup a user if valid information is
     given.
@@ -23,7 +23,7 @@ def test_signup_happy_path(tables):
     )
     assert usr.fetch_user(email)
 
-def test_signup_already_exists(session):
+def test_signup_already_exists():
     """
     Tests that we raise an error if the client tries to signup a user
     who already exists.

@@ -5,10 +5,12 @@
 File contains classes AQL program.
 """
 from typing import List
+import random
 
 import common.log as lg
 import datasource.col as col
 import datasource.data_frame as dfr
+import datasource.data_series as dsrs
 import datasource.freq as frq
 import datasource.sort_order as sord
 import datasource.time_fmts as tfmt
@@ -46,6 +48,10 @@ NAME = 'name'
 
 FILTER_NAN = newds.FILTER_NAN
 TEST_FILTER = newds.FILTER_NAN
+
+sample_valid_close = dfr.sample_valid_close
+sample_func = dsrs.sample_func
+VALID_FREQ = frq.DAILY
 
 
 class AQLObject:
@@ -144,9 +150,45 @@ class AQLField(AQLObject):
         lg.log_debug(f"Execing {self.name}")
         return self.value
 
+    def is_callable(self):
+        """
+        Determine if this field holds the name of a function.
+        Right now, the only functions whose names we use like this
+        are sampling functions, so we'll just check there.
+        """
+        return dsrs.is_valid_sampling_func(self.value)
+
     def pretty_print(self, indent=0):
         self._indent_print(indent)
         lg.log_info(" "*(indent+TAB_STOP) + str(self.value))
+
+
+class AQLFunc(AQLField):
+    """
+    Holds a key-value pair. "name" is the key.
+    `func` must be the name of a function we know about.
+    """
+    def __init__(self, name, func):
+        """
+        This field should hold the name of a function.
+        Right now, the only functions whose names we use like this
+        are sampling functions, so we'll just check there.
+        """
+        if not dsrs.is_valid_sampling_func(func):
+            raise ValueError(f'Bad func passed to AQLFunc: {func=}')
+        super().__init__(name, func)
+
+
+class Close(AQLField):
+    """
+    `close` must be the name of a valid closed parameter.
+    """
+    def __init__(self, name, close):
+        """
+        """
+        if not dfr.is_valid_close(close):
+            raise ValueError(f'Bad close passed to AQLClose: {close=}')
+        super().__init__(name, close)
 
 
 def _validate_comps(name, comps, valid_comps, mandatory=None):
@@ -191,6 +233,9 @@ class AQLList(AQLObject):
         indent += TAB_STOP
         for comp in self.components:
             comp.pretty_print(indent)
+
+    def __len__(self):
+        return len(self.components)
 
 
 CONSTS = 'consts'
@@ -264,7 +309,7 @@ class AQLQuery(PipelineAQLDict):
         return ret[DS]
 
 
-class AQLSourceID(AQLField):
+class SourceID(AQLField):
     """
     Holds the ID of the API to call.
     """
@@ -272,9 +317,7 @@ class AQLSourceID(AQLField):
         """
         Calls API and returns DataSet.
         """
-        lg.log_debug(
-            f"Exec'ing AQLSourceID: for api_id={self.value}."
-        )
+        lg.log_debug(f"Exec'ing SourceID: for api_id={self.value}.")
         dset = ds.dset_from_raw_data(self.value)
         if not dset:
             # If we could not construct a DataSet from an API call,
@@ -477,6 +520,7 @@ class ColSpecs(AQLList):
 class ColTI(AQLField):
     """
     The parent class of all column transform instructions.
+    No contents for the moment.
     """
     pass
 
@@ -494,15 +538,25 @@ class NameTI(ColTI):
         return newds.select_col(kwargs[DS], self.value)
 
 
+def sample_col_type():
+    return random.choice(col.get_valid_types())
+
+
 class TypeColTI(ColTI):
     """
     Holds a type for type-casting
     """
+    def __init__(self, name, col_type):
+        if not col.is_valid_type(col_type):
+            raise ValueError(f'Bad column type in TypeColTI: {col_type=}')
+        super().__init__(name, col_type)
+
     def exec(self, **kwargs):
         """
         Type-casts a DataSet column.
         """
         print('Execing in TypeColTI')
+        _check_for_data_set(self.name, kwargs)
         return newds.retype_cols(kwargs[DS], self.value)
 
 
@@ -697,6 +751,27 @@ class Start(AQLField):
         lg.log_debug(f"Execing {self.name}")
         _check_for_data_set(self.name, kwargs)
         return kwargs[DS].filter_start(self.value)
+
+
+class Origin(AQLField):
+    """
+    Holds the DataSet's desired... date orientation? The idea is that we might
+    one day be able to use 'Monday' or 'Friday' as an origin value.
+    """
+    def __init__(self, name, date):
+        if not tfmt.is_valid_date(date):
+            raise ValueError(f'Invalid {date=} in Origin constructor.')
+        super().__init__(name, date)
+
+
+class Freq(AQLField):
+    """
+    Holds the DataSet's desired date frequency.
+    """
+    def __init__(self, name, freq):
+        if not frq.is_valid_freq(freq):
+            raise ValueError(f'Invalid {freq=} in Freq constructor.')
+        super().__init__(name, freq)
 
 
 class Filter(AQLField):

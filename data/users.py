@@ -24,6 +24,7 @@ ISSUE_TIME = 'issue_time'
 PW_RES_TOK = 'pw_reset_tok'
 PW_RES_TOK_ISS_TIME = 'pw_reset_tok_issue_time'
 PW_RES_SALT = 'pw_reset_salt'
+PAY_PROV_ID = 'pay_prov_id'
 PAY_PROV_SID = 'pay_prov_session_id'
 PAY_PROV_USER_ID = 'pay_prov_user_id'
 

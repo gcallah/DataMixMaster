@@ -148,6 +148,11 @@ def test_aql_list_init():
                       aent.AQLList)
 
 
+def test_aql_list_len():
+    components = [TEST_OBJ, TEST_OBJ, TEST_OBJ]
+    assert len(aent.AQLList(TEST_NAME, components)) == len(components)
+
+
 def test_aql_list_init_bad_not_list():
     with pytest.raises(TypeError):
         aent.AQLList(TEST_NAME, TEST_DICT)
@@ -459,6 +464,28 @@ def test_start_bad_init():
         aent.Start('Start', '66/66/2020')
 
 
+def test_origin_init():
+    assert isinstance(aent.Origin('Origin', '01/01/2020'), aent.Origin)
+
+
+def test_origin_bad_init():
+    with pytest.raises(ValueError):
+        aent.Start('Origin', '66/66/2020')
+
+
+def test_freq_init():
+    """
+    We COULD test against all valid freqs here... but I think better
+    that is tested elsewhere.
+    """
+    assert isinstance(aent.Freq('Freq', aent.VALID_FREQ), aent.Freq)
+
+
+def test_freq_bad_init():
+    with pytest.raises(ValueError):
+        aent.Freq('Freq', 'Not a valid freq!')
+
+
 def test_start_exec(new_start):
     assert isinstance(new_start.exec(**GOOD_DS_KWARGS), aent.DataSet)
 
@@ -466,6 +493,43 @@ def test_start_exec(new_start):
 def test_start_exec_bad_kwargs(new_start):
     with pytest.raises(ValueError):
         new_start.exec(floobie='woobie', scooby='doo')
+
+
+def test_func_init():
+    """
+    We get a random valid func so we test various args.
+    """
+    func = aent.sample_func()
+    assert isinstance(aent.AQLFunc('func', func), aent.AQLFunc)
+
+
+def test_func_bad_init():
+    with pytest.raises(ValueError):
+        aent.AQLFunc('func', 'Not a good func value!')
+
+
+def test_close_init():
+    """
+    We get a random valid close so we test various args.
+    """
+    close = aent.sample_valid_close()
+    assert isinstance(aent.Close('close', close), aent.Close)
+
+
+def test_close_bad_init():
+    with pytest.raises(ValueError):
+        aent.Close('close', 'Not a good close value!')
+
+
+def test_coltype_init():
+    col_type = aent.sample_col_type()
+    assert isinstance(aent.TypeColTI('col_type', col_type),
+                      aent.TypeColTI)
+
+
+def test_coltype_bad_init():
+    with pytest.raises(ValueError):
+        aent.TypeColTI('col_type', 'Not a good col type!')
 
 
 @pytest.mark.skip('Problems with RowJoin given DataSet refactor.')
