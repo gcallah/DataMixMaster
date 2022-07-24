@@ -371,12 +371,12 @@ FREQ = aent.FREQ
 ORIGIN = aent.ORIGIN
 
 
-def parse_origin(origin: str) -> aent.AQLField:
-    return aent.AQLField(ORIGIN, origin)
+def parse_origin(origin: str) -> aent.Origin:
+    return aent.Origin(ORIGIN, origin)
 
 
-def parse_freq(freq: str) -> aent.AQLField:
-    return aent.AQLField(FREQ, freq)
+def parse_freq(freq: str) -> aent.Freq:
+    return aent.Freq(FREQ, freq)
 
 
 RPT_PARAMS = {

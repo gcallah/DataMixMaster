@@ -15,7 +15,7 @@ from io import StringIO
 import pytest
 
 import data.apis as apis
-import datasource.freq as styp
+import datasource.freq as frq
 import datasource.data_source_repo as dsrc_repo
 import report.missing_data as md
 from common.params import API_IDS
@@ -95,7 +95,7 @@ QUARTERLY_DS = 'GFDEGDQ188S'
 def test_freqs_map():
     resp_json = TEST_CLIENT.get(f'{STYPE_MAP_EP}').get_json()
     for st in resp_json[ep.STYPE_MAP]:
-        assert styp.is_valid_freq(st)
+        assert frq.is_valid_freq(st)
 
 
 def test_freqs_map_w_1_freq():

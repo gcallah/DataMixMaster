@@ -256,6 +256,19 @@ def test_bad_parse_queries():
         prs.parse_queries('Bad argument!')
 
 
+"""
+Again, aql constructors should catch bad input here:
+"""
+
+
+def test_parse_origin():
+    assert isinstance(prs.parse_origin('2020-02-01'), aent.Origin)
+
+
+def test_parse_freq():
+    assert isinstance(prs.parse_freq(aent.VALID_FREQ), aent.Freq)
+
+
 def test_full_before_queries():
     """
     Test that we can parse a before-queries section that has

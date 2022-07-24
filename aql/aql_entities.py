@@ -51,6 +51,7 @@ TEST_FILTER = newds.FILTER_NAN
 
 sample_valid_close = dfr.sample_valid_close
 sample_func = dsrs.sample_func
+VALID_FREQ = frq.DAILY
 
 
 class AQLObject:
@@ -750,6 +751,27 @@ class Start(AQLField):
         lg.log_debug(f"Execing {self.name}")
         _check_for_data_set(self.name, kwargs)
         return kwargs[DS].filter_start(self.value)
+
+
+class Origin(AQLField):
+    """
+    Holds the DataSet's desired... date orientation? The idea is that we might
+    one day be able to use 'Monday' or 'Friday' as an origin value.
+    """
+    def __init__(self, name, date):
+        if not tfmt.is_valid_date(date):
+            raise ValueError(f'Invalid {date=} in Origin constructor.')
+        super().__init__(name, date)
+
+
+class Freq(AQLField):
+    """
+    Holds the DataSet's desired date frequency.
+    """
+    def __init__(self, name, freq):
+        if not frq.is_valid_freq(freq):
+            raise ValueError(f'Invalid {freq=} in Freq constructor.')
+        super().__init__(name, freq)
 
 
 class Filter(AQLField):

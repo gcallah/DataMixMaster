@@ -464,6 +464,28 @@ def test_start_bad_init():
         aent.Start('Start', '66/66/2020')
 
 
+def test_origin_init():
+    assert isinstance(aent.Origin('Origin', '01/01/2020'), aent.Origin)
+
+
+def test_origin_bad_init():
+    with pytest.raises(ValueError):
+        aent.Start('Origin', '66/66/2020')
+
+
+def test_freq_init():
+    """
+    We COULD test against all valid freqs here... but I think better
+    that is tested elsewhere.
+    """
+    assert isinstance(aent.Freq('Freq', aent.VALID_FREQ), aent.Freq)
+
+
+def test_freq_bad_init():
+    with pytest.raises(ValueError):
+        aent.Freq('Freq', 'Not a valid freq!')
+
+
 def test_start_exec(new_start):
     assert isinstance(new_start.exec(**GOOD_DS_KWARGS), aent.DataSet)
 
