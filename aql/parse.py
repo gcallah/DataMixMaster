@@ -18,7 +18,7 @@ from common.log import log_info
 import aql.aql_entities as aent
 # We are gradually eliminating this section. Instead use `aent.[VAR_NAME]`.
 from aql.aql_entities import (
-    AQLDict, AQLList, RowJoin, RowJoins, ProgJoin,
+    AQLList, RowJoin, RowJoins, ProgJoin,
     NameTI, FormatColTI,
     RenameColTI, RowCond,
     RowSpec, AQLField,
@@ -75,24 +75,6 @@ def parse_sort(order: str) -> aent.Sort:
     if right_case_order not in sord.get_valid_orders():
         raise ValueError(f'Bad sort order in parse_sort: {order=}')
     return aent.Sort(SORT, right_case_order)
-
-
-def parse_post_join_instr(instr, param):
-    if instr not in POST_JOIN_INSTR:
-        raise ValueError(f"Unknown post-join instr: {instr}")
-    return POST_JOIN_INSTR[instr](param)
-
-
-def parse_post_join(section: dict) -> AQLDict:
-    """
-    A post-join section is a dict of post-join instructions.
-    """
-    if not section:
-        raise ValueError("Post-join contains no post-join instr.")
-    pj_instrs = dict()
-    for instr, param in section.items():
-        pj_instrs[instr] = parse_post_join_instr(instr, param)
-    return aent.PostJoin(aent.POST_JOIN, pj_instrs)
 
 
 def parse_row_join(conds):
@@ -300,7 +282,7 @@ INDEX_PARSERS = {
 }
 
 
-def parse_index_spec(index_spec: dict) -> AQLDict:
+def parse_index_spec(index_spec: dict) -> aent.AQLDict:
     """
     The index spec is a dictionary of index transformation instructions.
     So one or more of
@@ -383,50 +365,71 @@ RPT_PARAMS = {
     FREQ: parse_freq,
     ORIGIN: parse_origin
 }
+VALID_RPT_PARAM = FREQ  # for testing
 
 
-def parse_rpt_param(name: str, rpt_param: Union[str, dict]) -> aent.AQLObject:
+def parse_rpt_param(name: str, rpt_param: Union[str, dict]) -> aent.AQLField:
     """
     A rpt_param is a string name and its associated value.
     """
-    # print("In parse_rpt_param")
     if name not in RPT_PARAMS:
         raise ValueError(f"Unknown rpt_param name: {name}")
     return RPT_PARAMS[name](rpt_param)
 
 
-def parse_before_queries(section: dict) -> AQLDict:
+# modify the following if we add more!
+ALL_BEFORE_QUERIES = {FREQ: aent.VALID_FREQ, ORIGIN: '2020-02-01'}
+
+
+def parse_before_queries(section: dict) -> aent.AQLDict:
     """
     The before-queries section consists of either
-        (1) None
+        (1) Nothing
         or
         (2) One or more of:
-            FeatureName: FeatureBody
+            RptParamName: RptParamBody
     """
-    # print("In parse_before_queries")
     if not section:
-        return AQLDict(aent.BEFORE_QUERIES, {aent.BEFORE_QUERIES: None})
-    dct = dict()
+        return aent.AQLDict(aent.BEFORE_QUERIES, {aent.BEFORE_QUERIES: None})
+    before_queries = dict()
     for nm, rpt_param in section.items():
-        dct[nm] = parse_rpt_param(nm, rpt_param)
-    return AQLDict(aent.BEFORE_QUERIES, dct)
+        before_queries[nm] = parse_rpt_param(nm, rpt_param)
+    return aent.AQLDict(aent.BEFORE_QUERIES, before_queries)
 
 
-def parse_consts(section: None) -> AQLDict:
+def parse_consts(section: None) -> aent.AQLDict:
     """
     The consts section merely defines the NO_CHANGE const. So the section
     is merely a null value.
     """
-    return AQLDict(aent.CONSTS, {aent.CONSTS: aent.AQLObject(section)})
+    return aent.AQLDict(aent.CONSTS, {aent.CONSTS: aent.AQLObject(section)})
 
 
-def parse_section(name: str, section: dict) -> aent.AQLObject:
+POST_JOIN_INSTR = {
+    TITLE: parse_title,
+    START: parse_start,
+    FILTER: parse_filter,
+    ORIENT: parse_orient,
+    SORT: parse_sort
+}
+
+
+def parse_post_join_instr(instr, param):
+    if instr not in POST_JOIN_INSTR:
+        raise ValueError(f"Unknown post-join instr: {instr}")
+    return POST_JOIN_INSTR[instr](param)
+
+
+def parse_post_join(section: dict) -> aent.AQLDict:
     """
-    An AQL section consists of one or more of:
-        SectionName: SectionBody
+    A post-join section is a dict of post-join instructions.
     """
-    # print(f"Recognized section {name}")
-    return SECTION_PARSERS[name](section)
+    if not section:
+        raise ValueError("Post-join contains no post-join instr.")
+    pj_instrs = dict()
+    for instr, param in section.items():
+        pj_instrs[instr] = parse_post_join_instr(instr, param)
+    return aent.PostJoin(aent.POST_JOIN, pj_instrs)
 
 
 def _load_env_vars(yaml_str: str, **kwargs):
@@ -485,15 +488,6 @@ def parse_aql(yaml_text: str, **kwargs) -> aent.AQLProg:
     sub_components = parse_aql_level("Section parsing", yaml_prog,
                                      SECTION_PARSERS)
     return aent.AQLProg(AQL_PROG, sub_components)
-
-
-POST_JOIN_INSTR = {
-    TITLE: parse_title,
-    START: parse_start,
-    FILTER: parse_filter,
-    ORIENT: parse_orient,
-    SORT: parse_sort
-}
 
 
 def main():

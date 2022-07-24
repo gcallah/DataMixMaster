@@ -269,18 +269,37 @@ def test_parse_freq():
     assert isinstance(prs.parse_freq(aent.VALID_FREQ), aent.Freq)
 
 
-def test_full_before_queries():
+def test_parse_rpt_param():
+    """
+    All valid report params are instances of AQLField.
+    """
+    assert isinstance(prs.parse_rpt_param(prs.FREQ, aent.VALID_FREQ),
+                      aent.AQLField)
+
+
+def test_bad_parse_rpt_param():
+    """
+    A valid param must appear in prs.RPT_PARAMS.
+    """
+    with pytest.raises(ValueError):
+        # second param does not matter if name is bad.
+        prs.parse_rpt_param('An invalid name!', aent.VALID_FREQ)
+
+
+def test_empty_parse_before_queries():
+    """
+    An empty section here is A-OK!
+    """
+    assert isinstance(prs.parse_before_queries({}), aent.AQLDict)
+
+
+def test_full_parse_before_queries():
     """
     Test that we can parse a before-queries section that has
     all the fields we support.
     """
-    section = {prs.FREQ: frq.WEEKLY, prs.ORIGIN: '2020-02-01'}
-    res = prs.parse_before_queries(section)
-    assert res == aent.AQLDict(
-        BEFORE_QUERIES,
-        dict(freq=prs.parse_freq(frq.WEEKLY),
-             origin=prs.parse_origin('2020-02-01'))
-    )
+    assert isinstance(prs.parse_before_queries(prs.ALL_BEFORE_QUERIES),
+                      aent.AQLDict)
 
 
 def test_unknown_before_queries_field():
