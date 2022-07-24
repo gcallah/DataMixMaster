@@ -220,6 +220,34 @@ def test_bad_parse_query_spec():
         prs.parse_query_spec('A naughty spec name!', {})
 
 
+def test_empty_parse_query_sect():
+    with pytest.raises(ValueError):
+        prs.parse_query_sect({})
+
+
+def test_parse_query_sect():
+    assert isinstance(prs.parse_query_sect(prs.TEST_QUERY_SECT),
+                      aent.AQLQuery)
+
+
+def test_parse_queries():
+    assert isinstance(prs.parse_queries(prs.TEST_QUERIES_SECT),
+                      aent.AQLQueries)
+
+
+def test_empty_parse_queries():
+    """
+    This should work: an empty query list is OK.
+    """
+    assert isinstance(prs.parse_queries([]),
+                      aent.AQLQueries)
+
+
+def test_bad_parse_queries():
+    with pytest.raises(TypeError):
+        prs.parse_queries('Bad argument!')
+
+
 def test_full_before_queries():
     """
     Test that we can parse a before-queries section that has

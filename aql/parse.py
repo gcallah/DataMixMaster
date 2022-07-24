@@ -205,7 +205,7 @@ def parse_resample(resamples: dict):
     A resample spec is one or more of
         RESAMPLE_PARAM_NAME: RESAMPLE PARAM
     """
-    # print(f"In parse_query_sec")
+    # print(f"In parse_query_sect")
     if not resamples:
         raise ValueError("Resample has no instructions.")
     resample_tis = dict()
@@ -327,6 +327,8 @@ QUERY_PARSERS = {
 }
 TEST_QUERY_SPEC_NM = aent.ID
 TEST_QUERY_SPEC_VAL = 'SOME_API_ID'
+TEST_QUERY_SECT = {TEST_QUERY_SPEC_NM: TEST_QUERY_SPEC_VAL}
+TEST_QUERIES_SECT = [{TEST_QUERY_SPEC_NM: TEST_QUERY_SPEC_VAL}]
 
 
 def parse_query_spec(spec_nm: str, spec) -> aent.AQLObject:
@@ -339,7 +341,7 @@ def parse_query_spec(spec_nm: str, spec) -> aent.AQLObject:
     return QUERY_PARSERS[spec_nm](spec)
 
 
-def parse_query_sec(query_specs: dict) -> aent.AQLQuery:
+def parse_query_sect(query_specs: dict) -> aent.AQLQuery:
     """
     An Query Section is comprised of one or more Query Specifications
     """
@@ -357,36 +359,38 @@ def parse_queries(section: list) -> AQLList:
     """
     if not section:
         return AQLQueries(aent.QUERIES, [aent.AQLObject(None)])
-    query_secs = []
+    if not isinstance(section, list):
+        raise TypeError(f'Bad type in parse_queries: {section=}')
+    query_sects = []
     for spec in section:
-        query_secs.append(parse_query_sec(spec))
-    return AQLQueries(aent.QUERIES, query_secs)
+        query_sects.append(parse_query_sect(spec))
+    return AQLQueries(aent.QUERIES, query_sects)
 
 
-def parse_origin(feature: str) -> aent.AQLObject:
-    return aent.AQLObject(feature)
+def parse_origin(origin: str) -> aent.AQLObject:
+    return aent.AQLObject(origin)
 
 
-def parse_freq(feature: str) -> aent.AQLObject:
-    return aent.AQLObject(feature)
+def parse_freq(freq: str) -> aent.AQLObject:
+    return aent.AQLObject(freq)
 
 
 FREQ = aent.FREQ
 ORIGIN = aent.ORIGIN
-FEATURES = {
+RPT_PARAMS = {
     FREQ: parse_freq,
     ORIGIN: parse_origin
 }
 
 
-def parse_feature(name: str, feature: Union[str, dict]) -> aent.AQLObject:
+def parse_rpt_param(name: str, rpt_param: Union[str, dict]) -> aent.AQLObject:
     """
-    A feature is a string name and its associated value.
+    A rpt_param is a string name and its associated value.
     """
-    # print("In parse_feature")
-    if name not in FEATURES:
-        raise ValueError(f"Unknown feature name: {name}")
-    return FEATURES[name](feature)
+    # print("In parse_rpt_param")
+    if name not in RPT_PARAMS:
+        raise ValueError(f"Unknown rpt_param name: {name}")
+    return RPT_PARAMS[name](rpt_param)
 
 
 def parse_before_queries(section: dict) -> AQLDict:
@@ -401,8 +405,8 @@ def parse_before_queries(section: dict) -> AQLDict:
     if not section:
         return AQLDict(aent.BEFORE_QUERIES, {aent.BEFORE_QUERIES: None})
     dct = dict()
-    for nm, feature in section.items():
-        dct[nm] = parse_feature(nm, feature)
+    for nm, rpt_param in section.items():
+        dct[nm] = parse_rpt_param(nm, rpt_param)
     return AQLDict(aent.BEFORE_QUERIES, dct)
 
 
