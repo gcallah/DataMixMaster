@@ -42,6 +42,29 @@ def get_day_diff(from_day):
     return pd.to_timedelta(from_day, unit=PD_DAY)
 
 
+def normalized_date(dseries, current_fmt):
+    """
+    ** UNDER DEVELOPMENT - NOT READY FOR USE **
+
+    This reads a column of datetime strings
+    and returns a new dataseries whose dates are
+    in our standardized date format.
+
+    So for example, let’s say our dseries's data is
+        January
+        February
+        April
+
+    You tell the method that the input column are the
+    month’s full names and it returns the months back
+    in our standard month encoding:
+        01
+        02
+        03
+    """
+    return dseries
+
+
 class DataSeries():
     """
     Our wrapper around a pandas (for now) Series.
