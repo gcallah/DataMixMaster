@@ -16,16 +16,6 @@ import report.rpt_params as rparam
 from common.log import log_info
 
 import aql.aql_entities as aent
-# We are gradually eliminating this section. Instead use `aent.[VAR_NAME]`.
-from aql.aql_entities import (
-    AQLList, RowJoin, RowJoins, ProgJoin,
-    NameTI, FormatColTI,
-    RenameColTI, RowCond,
-    RowSpec, AQLField,
-    AQLQueries
-)
-# it is OK if we have say one name to use `from`... it is terrible when we
-# are using 30!
 
 ASC = sord.ASC
 sample_valid_close = aent.sample_valid_close
@@ -84,17 +74,17 @@ def parse_row_join(conds):
     Right now there is no restriction on what strings may be tags.
     You could use the text of Hamlet as a tag if you'd like.
     """
-    return RowJoin(ROW_JOIN, [aent.AQLObject(str(o)) for o in conds])
+    return aent.RowJoin(ROW_JOIN, [aent.AQLObject(str(o)) for o in conds])
 
 
-def parse_row_joins(spec: list) -> AQLList:
+def parse_row_joins(spec: list) -> aent.RowJoins:
     """
     A row joins section is a list of "row join"s.
     """
     joins = []
     for join in spec:
         joins.append(parse_row_join(join))
-    return RowJoins(ROW_JOINS, joins)
+    return aent.RowJoins(ROW_JOINS, joins)
 
 
 ROW_JOINS = aent.ROW_JOINS
@@ -113,7 +103,7 @@ def parse_join_spec(nm: str, spec):
     return JOIN_SPECS[nm](spec)
 
 
-def parse_join(section: dict):
+def parse_join(section: dict) -> aent.ProgJoin:
     """
     A join query is
         "join"
@@ -125,29 +115,29 @@ def parse_join(section: dict):
     sections = dict()
     for nm, spec in section.items():
         sections[nm] = parse_join_spec(nm, spec)
-    return ProgJoin(aent.JOIN, sections)
+    return aent.ProgJoin(aent.JOIN, sections)
 
 
-def parse_rename(new_name: str) -> RenameColTI:
+def parse_rename(new_name: str) -> aent.RenameColTI:
     """
     A rename transformation instruction can be any string.
     It will rename a column with that name.
     """
-    return RenameColTI(RENAME, new_name)
+    return aent.RenameColTI(RENAME, new_name)
 
 
-def parse_format(fmt: str) -> FormatColTI:
+def parse_format(fmt: str) -> aent.FormatColTI:
     """
     Creates an AQL object to format a column.
     `fmt` must be a valid Python string formatter.
     These instructions are always applied to single-col
     DataSets, so no need to specify the column.
     """
-    return FormatColTI(FORMAT, fmt)
+    return aent.FormatColTI(FORMAT, fmt)
 
 
 def parse_label(label: str) -> aent.AQLField:
-    return AQLField(LABEL, label)
+    return aent.AQLField(LABEL, label)
 
 
 def parse_closed(closed: str) -> aent.AQLField:
@@ -203,8 +193,8 @@ def parse_type(col_type: str) -> aent.TypeColTI:
     return aent.TypeColTI(TYPE, col_type)
 
 
-def parse_name(name: str) -> NameTI:
-    return NameTI(NAME, name)
+def parse_name(name: str) -> aent.NameTI:
+    return aent.NameTI(NAME, name)
 
 
 def parse_aql_level(level_nm: str, subcomps: dict, parse_funcs: dict) -> dict:
@@ -256,18 +246,18 @@ def parse_col_specs(col_specs: dict) -> aent.ColSpecs:
     return aent.ColSpecs(aent.COLS, parsed_specs)
 
 
-def parse_row_cond(ti: str) -> RowCond:
-    return RowCond(aent.ROW_COND, ti)
+def parse_row_cond(ti: str) -> aent.RowCond:
+    return aent.RowCond(aent.ROW_COND, ti)
 
 
-def parse_row_spec(row_spec: list) -> RowSpec:
+def parse_row_spec(row_spec: list) -> aent.RowSpec:
     """
     The row spec is a list of row conditions.
     """
     conds = []
     for cond in row_spec:
         conds.append(parse_row_cond(cond))
-    return RowSpec(aent.ROWS, conds)
+    return aent.RowSpec(aent.ROWS, conds)
 
 
 def parse_index_shift(shift: str) -> aent.IndexShift:
@@ -335,18 +325,18 @@ def parse_query_sect(query_specs: dict) -> aent.AQLQuery:
     return aent.AQLQuery(aent.QUERY, parsed_specs)
 
 
-def parse_queries(section: list) -> AQLList:
+def parse_queries(section: list) -> aent.AQLQueries:
     """
     The Queries Section is a list of of zero or more Query Sections.
     """
     if not section:
-        return AQLQueries(aent.QUERIES, [aent.AQLObject(None)])
+        return aent.AQLQueries(aent.QUERIES, [aent.AQLObject(None)])
     if not isinstance(section, list):
         raise TypeError(f'Bad type in parse_queries: {section=}')
     query_sects = []
     for spec in section:
         query_sects.append(parse_query_sect(spec))
-    return AQLQueries(aent.QUERIES, query_sects)
+    return aent.AQLQueries(aent.QUERIES, query_sects)
 
 
 FREQ = aent.FREQ
