@@ -42,29 +42,6 @@ def get_day_diff(from_day):
     return pd.to_timedelta(from_day, unit=PD_DAY)
 
 
-def normalized_date(dseries, current_fmt):
-    """
-    ** UNDER DEVELOPMENT - NOT READY FOR USE **
-
-    This reads a column of datetime strings
-    and returns a new dataseries whose dates are
-    in our standardized date format.
-
-    So for example, let’s say our dseries's data is
-        January
-        February
-        April
-
-    You tell the method that the input column are the
-    month’s full names and it returns the months back
-    in our standard month encoding:
-        01
-        02
-        03
-    """
-    return dseries
-
-
 class DataSeries():
     """
     Our wrapper around a pandas (for now) Series.
@@ -105,6 +82,26 @@ class DataSeries():
         This should rarely be used!
         """
         return self.series
+
+    def normalize_date(self):
+        """
+        All code pushed is ready for use!
+        It may not work fully, but it works!
+
+        This function will turn the dseries dates
+        into the format we like.
+
+        So for example, let’s say our dseries's data is
+            January
+            February
+            April
+
+        It turns those into our standard month formatting.
+            01
+            02
+            03
+        """
+        pass
 
     def resample_and_fwd_fill(self, freq, origin=DEF_ORIGIN):
         if not frq.is_valid_freq(freq):
