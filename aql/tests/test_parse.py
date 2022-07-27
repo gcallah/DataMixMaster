@@ -313,6 +313,24 @@ def test_unknown_before_queries_field():
         prs.parse_before_queries(section)
 
 
+def test_replace_var_w_no_default():
+    yaml = '${X}'
+    yaml = prs.replace_var_w_no_default(yaml, **{'X': 'Y'})
+    assert yaml == 'Y'
+
+
+def test_replace_var_w_default_var_exists():
+    yaml = '${X:Z}'
+    yaml = prs.replace_var_w_default(yaml, **{'X': 'Y'})
+    assert yaml == 'Y'
+
+
+def test_replace_var_w_default_var_not_exists():
+    yaml = '${X:Z}'
+    yaml = prs.replace_var_w_default(yaml, **{})
+    assert yaml == 'Z'
+
+
 def test_yaml_samples():
     """
     Parse all yaml sample files to make sure none raise an Exception.

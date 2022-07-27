@@ -422,15 +422,10 @@ def parse_post_join(section: dict) -> aent.AQLDict:
     return aent.PostJoin(aent.POST_JOIN, pj_instrs)
 
 
-def _load_env_vars(yaml_str: str, **kwargs):
+def replace_var_w_no_default(yaml_str: str, **kwargs) -> str:
     """
-    Load env vars into yaml string.
-
-    Expressions of the form ${ENV_VAR} are replaced by the environment variable
-    ENV_VAR or None if ENV_VAR is not set.
-
-    Expressions of the form ${ENV_VAR:<default>} are replaced by the
-    environment variable ENV_VAR or <default> if ENV_VAR is not set.
+    Expressions of the form ${VAR} are replaced by the kwargs variable
+    VAR or 'null' if VAR is not set.
     """
     pattern = re.compile(r'.*?\${(\w+)}.*?')
     matches = pattern.findall(yaml_str)
@@ -438,6 +433,14 @@ def _load_env_vars(yaml_str: str, **kwargs):
         yaml_str = yaml_str.replace(
             f'${{{m}}}', kwargs.get(m, 'null')
         )
+    return yaml_str
+
+
+def replace_var_w_default(yaml_str: str, **kwargs):
+    """
+    Expressions of the form ${VAR:<default>} are replaced by the
+    kwargs variable VAR or <default> if VAR is not set.
+    """
     pattern = re.compile(r'''.*?\${(\w+):(['"]?(\w|\s)+['"]?)}.*?''')
     matches = pattern.findall(yaml_str)
     for m in matches:
@@ -449,11 +452,20 @@ def _load_env_vars(yaml_str: str, **kwargs):
     return yaml_str
 
 
+def load_vars(yaml_str: str, **kwargs):
+    """
+    Load yaml vars into yaml string.
+    """
+    yaml_str = replace_var_w_no_default(yaml_str, **kwargs)
+    yaml_str = replace_var_w_default(yaml_str, **kwargs)
+    return yaml_str
+
+
 def load_yaml(yaml_str: str, **kwargs):
     """
     Safely load a yaml program from str param.
     """
-    yaml_str = _load_env_vars(yaml_str, **kwargs)
+    yaml_str = load_vars(yaml_str, **kwargs)
     # per pyyaml's warning, we load using safe_load:
     # https://github.com/yaml/pyyaml/wiki/PyYAML-yaml.load(input)-Deprecation
     return yaml.safe_load(yaml_str)
