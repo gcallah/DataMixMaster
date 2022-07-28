@@ -331,6 +331,26 @@ def test_replace_var_w_default_var_not_exists():
     assert yaml == 'Z'
 
 
+def test_load_vars():
+    yaml = '${X:Z}${A}'
+    yaml = prs.load_vars(yaml, **{'A': 'B'})
+    assert yaml == 'ZB'
+
+
+VALID_YAML = '''
+consts:
+  &NO_CHANGE null
+
+queries:
+  - "id": 15
+  - "id": 16
+'''
+
+
+def test_parse_aql():
+    assert isinstance(prs.parse_aql(VALID_YAML, **{}), aent.AQLProg)
+
+
 def test_yaml_samples():
     """
     Parse all yaml sample files to make sure none raise an Exception.
