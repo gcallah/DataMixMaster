@@ -12,7 +12,7 @@ import datasource.data_series as dsrs
 
 @pytest.fixture(scope='function')
 def new_dsrs():
-    return dsrs.DataSeries(dsrs.TEST_SERIES)
+    return dsrs.get_test_dseries(dsrs.TEST_DSERS)
 
 
 def test_good_init():
