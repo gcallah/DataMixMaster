@@ -12,30 +12,8 @@ from http.client import NOT_FOUND
 
 import report.rpt_params as rparam
 
-TYPE = 'type'
-MENU = 'menu'
-FORM = 'form'
-METHOD = 'method'
-DESCR = 'descr'
-TEXT = 'text'
-GET = 'get'
-URL = 'url'
-TITLE = 'title'
-BODY = 'body'
-DEF = 'default'
-DEF_CHOICE = "0"
-CHOICES = 'choices'
-PAGE = 'page'
-
 
 QUERY_FORM = 'query/form'
-
-TO_BE_BUILT = 'This feature coming soon!'
-COMING_SOON_PAGE = {
-    TYPE: TEXT,
-    TITLE: TO_BE_BUILT,
-    BODY: TO_BE_BUILT
-}
 
 PAGES = {
     QUERY_FORM: rparam.REPORT_PARAMS,

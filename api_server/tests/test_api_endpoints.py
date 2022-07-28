@@ -20,7 +20,6 @@ import datasource.data_source_repo as dsrc_repo
 import report.missing_data as md
 from common.params import API_IDS
 import api_server.api_endpoints as ep
-from api_server.client import TYPE, MENU
 
 KOUKOU_API = 'KOUKOU_TEST_API'
 NON_EXISTENT_API = -1
