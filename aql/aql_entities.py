@@ -15,6 +15,7 @@ import datasource.freq as frq
 import datasource.sort_order as sord
 import datasource.time_fmts as tfmt
 import report.data_set as ds
+import report.rpt_params as rparams
 import aql.new_ds_from_old as newds
 
 
@@ -46,8 +47,9 @@ CLOSED = 'closed'
 LABEL = 'label'
 NAME = 'name'
 
-FILTER_NAN = newds.FILTER_NAN
-TEST_FILTER = newds.FILTER_NAN
+MISSING_DATA = rparams.MISSING_DATA
+STRIP_NAN = 'strip_nan'
+TEST_MD = STRIP_NAN
 
 sample_valid_close = dfr.sample_valid_close
 sample_func = dsrs.sample_func
@@ -774,23 +776,32 @@ class Freq(AQLField):
         super().__init__(name, freq)
 
 
-class Filter(AQLField):
+VALID_MD_HANDLERS = [STRIP_NAN]
+
+
+def is_valid_md_handler(md_handler):
+    return md_handler in VALID_MD_HANDLERS
+
+
+class MissingData(AQLField):
     """
-    Holds the DataSet's filter kind.
+    How do we handle missing data?
     """
-    def __init__(self, name, ds_filter):
-        if not newds.is_valid_filter(ds_filter):
-            raise ValueError(f'Bad filter in Filter: {ds_filter=}')
-        super().__init__(name, ds_filter)
+    def __init__(self, md_handler):
+        if not is_valid_md_handler(md_handler):
+            raise ValueError(f'Bad param in MissingData: {md_handler=}')
+        super().__init__(MISSING_DATA, md_handler)
 
     def exec(self, **kwargs):
         """
-        Filters the DataSet with the filter passed
-        to the constructor.
+        Handles missing data with the method passed in the constructor.
         """
         lg.log_debug(f"Execing {self.name} with {self.value}")
         _check_for_data_set(self.name, kwargs)
-        return newds.post_filter(kwargs[DS], self.value)
+        dset = kwargs[DS]
+        if self.value == STRIP_NAN:
+            dset.strip_nan()
+        return dset
 
 
 def main():

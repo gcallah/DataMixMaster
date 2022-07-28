@@ -17,7 +17,7 @@ from aql.aql_entities import (
     QUERIES, BEFORE_QUERIES, ID, POST_JOIN
 )
 from aql.parse import (
-    parse_aql, FILTER, ORIGIN, SORT, FREQ
+    parse_aql, ORIGIN, SORT, FREQ
 )
 import aql.implemented as impl
 import aql as aql
@@ -25,6 +25,7 @@ from exceptions.exceptions import (
     ExceptionWithCodeAndMsg,
 )
 import report.data_set as ds
+import report.rpt_params as rparams
 
 # subprocess response from the rest of stdout
 RESP_SEP = '|?|'
@@ -71,12 +72,16 @@ def _get_query_str(params):
             else:
                 apis = params.get(cp.API_IDS, '')
                 api_list = apis.split(',')
+            # SPECIAL TEMPORARY KLUDGE TIME:
+            if rparams.FILTER in params and params[rparams.FILTER]:
+                params[rparams.MISSING_DATA] = params[rparams.FILTER]
+                del params[rparams.FILTER]
             ret = _make_query_str(api_list,
                                   client_req,
                                   params.get(FREQ, ''),
                                   params.get(ORIGIN, ''),
                                   params.get(SORT, ''),
-                                  params.get(FILTER, ''))
+                                  params.get(rparams.MISSING_DATA, ''))
     return ret
 
 
@@ -100,7 +105,7 @@ def _make_query_str(
         freq: Optional[str] = None,
         origin: Optional[str] = None,
         sort: Optional[str] = None,
-        filtr: Optional[str] = None
+        missing_data: Optional[str] = None
 ):
     aql_dct = {}
     if freq:
@@ -108,7 +113,7 @@ def _make_query_str(
     if origin:
         aql_dct[BEFORE_QUERIES][ORIGIN] = origin
     aql_dct[QUERIES] = [{ID: id_} for id_ in api_ids]
-    _add_post_join(aql_dct, client_req, sort, filtr)
+    _add_post_join(aql_dct, client_req, sort, missing_data)
     return yaml.dump(aql_dct)
 
 
@@ -116,12 +121,12 @@ def _add_post_join(
         aql_dct,
         client_req: Optional[bool] = None,
         sort: Optional[str] = None,
-        filtr: Optional[str] = None
+        missing_data: Optional[str] = None
 ):
     aql_dct[POST_JOIN] = {}
     if client_req:
-        if filtr != NO_FILTER:
-            aql_dct[POST_JOIN][FILTER] = filtr or STRIP_NAN
+        if missing_data and missing_data != NO_FILTER:
+            aql_dct[POST_JOIN][rparams.MISSING_DATA] = missing_data
         if sort:
             aql_dct[POST_JOIN][SORT] = sort
     if not aql_dct[POST_JOIN]:

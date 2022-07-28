@@ -43,4 +43,4 @@ queries:
 post-join:
   title: '${full_state:TX} Covid Cases, Deaths, and Initial Unemployment Claims'
   start: '2020-02-01'
-  filter: strip_nan
+  missing-data: strip_nan

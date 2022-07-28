@@ -17,7 +17,8 @@ LIST = 'list'
 URL = 'url'
 METHOD = 'method'
 SORT = 'sort'
-FILTER = 'filter'
+MISSING_DATA = 'missing-data'
+FILTER = 'filter'  # going away!
 STRIP_NAN = 'strip_nan'
 
 
@@ -56,7 +57,7 @@ REPORT_PARAMS = {
             VAL: None
         },
         {
-            NAME: FILTER,
+            NAME: MISSING_DATA,
             TYPE: STR,
             VAL: STRIP_NAN
         }
@@ -92,7 +93,7 @@ RPT_PARAMS = [
     },
     {
         ff.FLD_NM: FREQ,
-        ff.QSTN: "What is the report's time period?",
+        ff.QSTN: "What is the report's calendar frequency?",
         ff.CHOICES: frq.get_freq_map()
     },
     {
@@ -102,7 +103,7 @@ RPT_PARAMS = [
         ff.CHOICES: sord.get_order_map(),
     },
     {
-        ff.FLD_NM: FILTER,
+        ff.FLD_NM: MISSING_DATA,
         ff.QSTN: "Should we drop rows with missing data?",
         ff.CHOICES: {STRIP_NAN: 'Yes', None: 'No'},
         ff.DEFAULT: STRIP_NAN,

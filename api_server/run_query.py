@@ -37,9 +37,10 @@ RESP_FLD = 1
 FMT = 'fmt'
 PAGE = 'page'
 TITLE = 'title'
+MISSING_DATA = rparam.MISSING_DATA
+FILTER = 'filter'  # Will go away soon!
+NO_FILTER = pr.NO_FILTER
 SORT = rparam.SORT
-FILTER = rparam.FILTER
-NO_FILTER = 'no_filter'
 STRIP_NAN = rparam.STRIP_NAN
 ORIGIN = rparam.ORIGIN
 CLIENT_REQ = pr.CLIENT_REQ
@@ -60,6 +61,7 @@ def handle_fetch_req(request: Request, as_subprocess=True):
     else:
         dset = fetch(args, as_subprocess)
     title = args.get(TITLE)
+    # Why is this done here?
     if title is not None:
         dset.set_title(args.get(TITLE))
     dset.prep_for_delivery(order=sort_order)

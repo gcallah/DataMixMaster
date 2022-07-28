@@ -10,9 +10,6 @@ import datasource.freq as frq
 import datasource.time_fmts as tfmt
 import report.data_set as ds
 
-FILTER_NAN = 'strip_nan'
-TEST_FILTER = FILTER_NAN
-
 
 def _new_ds(dset: ds.DataSet):
     """
@@ -103,35 +100,3 @@ def resample(dset: ds.DataSet,
     if tfmt.is_isodate(origin):
         dset.shift_align_origin(origin)
     return dset
-
-
-"""
-The _filter functions do *not* need to generate a new dataset, since they are
-used by post_filter() which does.
-"""
-
-
-def _filter_nan(dset: ds.DataSet):
-    dset.strip_nan()
-    return dset
-
-
-VALID_FILTERS = [FILTER_NAN]
-
-
-def is_valid_filter(ds_filter):
-    return ds_filter in VALID_FILTERS
-
-
-FILTERS = {
-    FILTER_NAN: _filter_nan
-}
-
-
-def post_filter(dset: ds.DataSet, filt: str):
-    """
-    Filters out DataSet rows post join.
-    """
-    assert filt in FILTERS
-    dset = _new_ds(dset)
-    return FILTERS[filt](dset)

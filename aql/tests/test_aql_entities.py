@@ -30,8 +30,8 @@ def new_sort():
 
 
 @pytest.fixture(scope='function')
-def new_filter():
-    return aent.Filter('Filter', aent.FILTER_NAN)
+def new_missing_data():
+    return aent.MissingData(aent.STRIP_NAN)
 
 
 @pytest.fixture(scope='function')
@@ -388,29 +388,28 @@ def test_row_spec_bad_init():
         aent.RowSpec('RowSpec', [7, 8, 9])
 
 
-def test_filter_init():
+def test_miss_data_init():
     """
     We must construct this with a valid filter.
     """
-    assert isinstance(aent.Filter('Filter', aent.FILTER_NAN),
-                      aent.Filter)
+    assert isinstance(aent.MissingData(aent.STRIP_NAN), aent.MissingData)
 
 
-def test_filter_bad_init():
+def test_miss_data_bad_init():
     """
     We must construct this with a valid filter.
     """
     with pytest.raises(ValueError):
-        aent.Filter('Filter', 'Not a filter')
+        aent.MissingData('Not a filter')
 
 
-def test_filter_exec(new_filter):
-    assert isinstance(new_filter.exec(**GOOD_DS_KWARGS), aent.DataSet)
+def test_miss_data_exec(new_missing_data):
+    assert isinstance(new_missing_data.exec(**GOOD_DS_KWARGS), aent.DataSet)
 
 
-def test_filter_exec_bad_kwargs(new_filter):
+def test_miss_data_exec_bad_kwargs(new_missing_data):
     with pytest.raises(ValueError):
-        new_filter.exec(floobie='woobie', scooby='doo')
+        new_missing_data.exec(floobie='woobie', scooby='doo')
 
 
 def test_orient_init():

@@ -48,8 +48,9 @@ def test_parse_title():
     assert isinstance(prs.parse_title('Gone with My Wind'), aent.Title)
 
 
-def test_parse_filter():
-    assert isinstance(prs.parse_filter(aent.TEST_FILTER), aent.Filter)
+def test_parse_missing_data():
+    assert isinstance(prs.parse_missing_data(aent.TEST_MD),
+                      aent.MissingData)
 
 
 def test_parse_start():

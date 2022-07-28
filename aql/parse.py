@@ -28,8 +28,8 @@ the object constructors check for good input, so we won't check here.
 """
 
 
-def parse_filter(filt: str) -> aent.Filter:
-    return aent.Filter(FILTER, filt)
+def parse_missing_data(md_hndlr: str) -> aent.MissingData:
+    return aent.MissingData(md_hndlr)
 
 
 def parse_start(date: str) -> aent.Start:
@@ -47,7 +47,6 @@ def parse_orient(orient: str) -> aent.Orient:
 ROW_JOIN = 'row_join'
 START = 'start'
 TITLE = 'title'
-FILTER = rparam.FILTER
 ORIENT = 'orient'
 SORT = rparam.SORT
 
@@ -398,7 +397,7 @@ def parse_consts(section: None) -> aent.AQLDict:
 POST_JOIN_INSTR = {
     TITLE: parse_title,
     START: parse_start,
-    FILTER: parse_filter,
+    aent.MISSING_DATA: parse_missing_data,
     ORIENT: parse_orient,
     SORT: parse_sort
 }

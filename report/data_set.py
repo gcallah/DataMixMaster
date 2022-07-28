@@ -487,35 +487,10 @@ class DataSet(object):
 
     def strip_nan(self):
         """
-        Remove rows with NaN entries from top and bottom.
-        Rows with NaNs "in the middle" will remain.
-        We must return self to use this as a filter!
+        Remove rows with NaN entries from dataframe.
         """
-        self._remove_nan_from_top()
-        self._remove_nan_from_bottom()
+        self.dframe.drop_bad_data_rows()
         return self
-
-    def _remove_nan_from_top(self):
-        """
-        Support for strip_nan().
-        Remove rows with NaN from the top of the DataFrame until a row
-        is reached without a NaN entry.
-        """
-        for index, row in self.dframe.iterrows():
-            if row.isnull().values.any():
-                self.dframe.drop_row(index)
-                continue
-
-    def _remove_nan_from_bottom(self):
-        """
-        Support for strip_nan().
-        Remove rows with NaN from the bottom of the DataFrame until a row
-        without a NaN entry is reached.
-        Q: Are these two reversals expensive?
-        """
-        self.dframe.reverse_rows()
-        self._remove_nan_from_top()
-        self.dframe.reverse_rows()
 
     def orient(self, orientation: str):
         """
