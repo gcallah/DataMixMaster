@@ -848,13 +848,6 @@ EMPTY_DS_NAME = 'Empty DataSet'
 EMPTY_DATA_SET = DataSet(EMPTY_DS_NAME, dfr.EMPTY_DATA_FRAME, frq.MONTHLY)
 
 
-def get_test_dseries(dsers: dsrs.DataSeries):
-    """
-    Does a deepcopy so one test doesn't f*(& up another one.
-    """
-    return copy.deepcopy(dsers)
-
-
 def get_test_dset(dset: DataSet):
     """
     Does a deepcopy so one test doesn't f*(& up another one.

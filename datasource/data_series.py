@@ -1,3 +1,4 @@
+import copy
 import functools
 import random
 import pandas as pd
@@ -339,3 +340,14 @@ TEST_SERIES = pd.Series(
     index=TEST_DATE_INDEX.get_pd_index()
 )
 TEST_DSERS = DataSeries(TEST_SERIES)
+
+
+def get_test_dseries(dsers: DataSeries):
+    """
+    Deepcopies the dsers. This is useful for keeping test data isolated.
+
+    Without deepcopying, one test could modify the dsers. And the next
+    test that uses the dsers would have the first test's modifications.
+    This would lead to very confusing behavior.
+    """
+    return copy.deepcopy(dsers)
