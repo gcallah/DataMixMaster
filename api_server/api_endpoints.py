@@ -160,7 +160,6 @@ API_FORM_LIST_W_NS = f'/{ADD_API}{API_FORM}/{LIST}'
 # For the frontend:
 ENDPOINTS_MAP = {
     # These first two are being re-considered:
-    'Navbar': '/menubar',
     'QueryForm': '/query/form',
     'APIs': f'/{APIS}',
     'AddAPI-form': API_FORM_W_NS,

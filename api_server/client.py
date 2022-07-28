@@ -15,7 +15,6 @@ import report.rpt_params as rparam
 TYPE = 'type'
 MENU = 'menu'
 FORM = 'form'
-MAIN_MENU = 'Main Menu'
 METHOD = 'method'
 DESCR = 'descr'
 TEXT = 'text'
@@ -26,55 +25,8 @@ BODY = 'body'
 DEF = 'default'
 DEF_CHOICE = "0"
 CHOICES = 'choices'
-SOLUTIONS = 'solutions'
-ABOUT = 'about'
-QUERY = 'query'
 PAGE = 'page'
 
-MAIN_MENU_CHOICES = [
-    {
-        URL: QUERY,
-        METHOD: GET,
-        TEXT: "Create a Report",
-        DESCR: "Prepare a report using multiple data sources."
-    },
-    {
-        URL: QUERY,
-        METHOD: GET,
-        TEXT: "Add a Data Source",
-        DESCR: "Add a new data source to use in reports."
-    },
-    {
-        URL: SOLUTIONS,
-        METHOD: GET,
-        TEXT: "Solutions",
-        DESCR: "See how we can make the world your DataBase!"
-    },
-    {
-        URL: ABOUT,
-        METHOD: GET,
-        TEXT: "Company",
-        DESCR: "Read about our company."
-    },
-]
-
-MENUBAR = 'menubar'
-MENUBAR_PAGE = {
-        TYPE: MENU,
-        TITLE: MAIN_MENU,
-        DEF: DEF_CHOICE,
-        CHOICES: MAIN_MENU_CHOICES
-    }
-
-ABOUT_PAGE = {
-    TYPE: TEXT,
-    TITLE: "Our Founders",
-    BODY: """
-- President: Gene Callahan
-- CEO: Sean Callahan
-- Head of Software Development: Nathan Conroy
-"""
-}
 
 QUERY_FORM = 'query/form'
 
@@ -86,10 +38,6 @@ COMING_SOON_PAGE = {
 }
 
 PAGES = {
-    MENUBAR: MENUBAR_PAGE,
-    SOLUTIONS: COMING_SOON_PAGE,
-    ABOUT: ABOUT_PAGE,
-    QUERY: COMING_SOON_PAGE,
     QUERY_FORM: rparam.REPORT_PARAMS,
 }
 NOT_FOUND_MSG = "I'm sorry, this page does not exist."

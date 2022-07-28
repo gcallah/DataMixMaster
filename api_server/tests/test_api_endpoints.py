@@ -213,11 +213,6 @@ def test_get_apis_by_subset(api):
         assert api_dict[api_id][apis.SUBSET][apis.TEST_SUBSET] == 1
 
 
-def test_menubar():
-    resp = TEST_CLIENT.get('/menubar')
-    assert resp.json[TYPE] == MENU
-
-
 # big enough we're never going to get it twice in our lives:
 BIG_INT = 1000000000
 
