@@ -67,57 +67,6 @@ def parse_sort(order: str) -> aent.Sort:
     return aent.Sort(SORT, right_case_order)
 
 
-def parse_row_join(conds):
-    """
-    A row join section is a list of tags (tucked inside AQLObjects).
-    These tags will be matched against tags in DataSets to do the row join.
-    Right now there is no restriction on what strings may be tags.
-    You could use the text of Hamlet as a tag if you'd like.
-    """
-    return aent.RowJoin(ROW_JOIN, [aent.AQLObject(str(o)) for o in conds])
-
-
-def parse_row_joins(spec: list) -> aent.RowJoins:
-    """
-    A row joins section is a list of "row join"s.
-    """
-    joins = []
-    for join in spec:
-        joins.append(parse_row_join(join))
-    return aent.RowJoins(ROW_JOINS, joins)
-
-
-ROW_JOINS = aqlp.ROW_JOINS
-JOIN_SPECS = {
-    ROW_JOINS: parse_row_joins
-}
-
-
-def parse_join_spec(nm: str, spec):
-    """
-    A join spec is
-        JOIN_SPEC_NM: JOIN_SPEC
-    """
-    if nm not in JOIN_SPECS:
-        raise ValueError(f"Unknown join spec name: {nm}")
-    return JOIN_SPECS[nm](spec)
-
-
-def parse_join(section: dict) -> aqlp.ProgJoin:
-    """
-    A join query is
-        "join"
-    followed by one or more
-        JOIN_SPEC_NM: JOIN_SPEC
-    """
-    if not section:
-        raise ValueError("join contains no join spec.")
-    sections = dict()
-    for nm, spec in section.items():
-        sections[nm] = parse_join_spec(nm, spec)
-    return aqlp.ProgJoin(aqlp.JOIN, sections)
-
-
 def parse_rename(new_name: str) -> aent.RenameColTI:
     """
     A rename transformation instruction can be any string.
@@ -476,7 +425,6 @@ SECTION_PARSERS = {
     aqlp.CONSTS: parse_consts,
     aqlp.BEFORE_QUERIES: parse_before_queries,
     aent.QUERIES: parse_queries,
-    aqlp.JOIN: parse_join,
     aqlp.POST_JOIN: parse_post_join
 }
 

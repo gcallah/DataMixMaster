@@ -6,9 +6,5 @@ queries:
   - id: 40
   - id: 41
 
-join:
-  row-joins:
-      - [40, 41]
-
 post-join:
   title: "${states:TX} HMDA by Sex and Race"

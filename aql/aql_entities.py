@@ -604,27 +604,6 @@ class ColSpec(PipelineAQLDict):
         return ret[DS]
 
 
-class RowJoin(AQLList):
-    """
-    Holds list of tags of DataSets to join vertically.
-    """
-    def exec(self, **kwargs) -> List[ds.DataSet]:
-        if DSS not in kwargs:
-            raise ValueError(f'{DSS=} is missing from RowJoin args.')
-        tags = super().exec(**kwargs)
-        return ds.join_rows(kwargs[DSS], tags)
-
-
-class RowJoins(AQLList):
-    """
-    Holds list of row joins.
-    """
-    def exec(self, **kwargs) -> ds.DataSet:
-        for comp in self.components:
-            kwargs[DSS] = comp.exec(**kwargs)
-        return kwargs[DSS]
-
-
 class PostJoin(AQLDict):
     """
     Holds instructions for post-join DataSet modifications.
