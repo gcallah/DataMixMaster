@@ -2,6 +2,7 @@
 
 import report.data_set as ds
 import aql.aql_entities as aent
+import aql.aql_post_join as apj
 
 DS = aent.DS
 DSS = aent.DSS
@@ -17,7 +18,7 @@ JOIN_ORDER = [ROW_JOINS]
 CONSTS = 'consts'
 BEFORE_QUERIES = 'before-queries'
 QUERIES = aent.QUERIES
-POST_JOIN = 'post-join'
+POST_JOIN = apj.POST_JOIN
 PROG_EXEC_ORDER = [CONSTS, BEFORE_QUERIES, QUERIES, JOIN, POST_JOIN]
 
 AQL_PROG_NM = 'AQL Program'

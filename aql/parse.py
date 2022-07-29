@@ -11,12 +11,12 @@ from typing import Union
 import yaml
 
 import datasource.sort_order as sord
-import report.rpt_params as rparam
 
 from common.log import log_info
 
 import aql.aql_entities as aent
 import aql.aql_prog as aqlp
+import aql.aql_post_join as apj
 
 ASC = sord.ASC
 sample_valid_close = aent.sample_valid_close
@@ -32,30 +32,29 @@ the object constructors check for good input, so we won't check here.
 """
 
 
-def parse_missing_data(md_hndlr: str) -> aent.MissingData:
-    return aent.MissingData(md_hndlr)
+def parse_missing_data(md_hndlr: str) -> apj.MissingData:
+    return apj.MissingData(md_hndlr)
 
 
-def parse_start(date: str) -> aent.Start:
-    return aent.Start(START, date)
+def parse_start(date: str) -> apj.Start:
+    return apj.Start(date)
 
 
-def parse_title(title: str) -> aent.Title:
-    return aent.Title(TITLE, title)
+def parse_title(title: str) -> apj.Title:
+    return apj.Title(title)
 
 
-def parse_orient(orient: str) -> aent.Orient:
-    return aent.Orient(ORIENT, orient)
+def parse_orient(orient: str) -> apj.Orient:
+    return apj.Orient(orient)
 
 
-ROW_JOIN = 'row_join'
-START = 'start'
-TITLE = 'title'
-ORIENT = 'orient'
-SORT = rparam.SORT
+START = apj.START
+TITLE = apj.TITLE
+ORIENT = apj.ORIENT
+SORT = apj.SORT
 
 
-def parse_sort(order: str) -> aent.Sort:
+def parse_sort(order: str) -> apj.Sort:
     """
     `order` must be in sord.get_valid_orders()
     It appears we allow AQL to be case insensitive
@@ -67,7 +66,7 @@ def parse_sort(order: str) -> aent.Sort:
         right_case_order = order.upper()
     if right_case_order not in sord.get_valid_orders():
         raise ValueError(f'Bad sort order in parse_sort: {order=}')
-    return aent.Sort(SORT, right_case_order)
+    return apj.Sort(right_case_order)
 
 
 def parse_rename(new_name: str) -> aent.RenameColTI:
@@ -367,7 +366,7 @@ def parse_post_join(section: dict) -> aent.AQLDict:
     pj_instrs = dict()
     for instr, param in section.items():
         pj_instrs[instr] = parse_post_join_instr(instr, param)
-    return aent.PostJoin(aqlp.POST_JOIN, pj_instrs)
+    return apj.PostJoin(apj.POST_JOIN, pj_instrs)
 
 
 def replace_var_w_no_default(yaml_str: str, **kwargs) -> str:

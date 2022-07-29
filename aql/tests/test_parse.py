@@ -12,6 +12,7 @@ import datasource.freq as frq
 
 import aql.aql_entities as aent
 import aql.aql_prog as aqlp
+import aql.aql_post_join as apj
 import aql.parse as prs
 
 AQL_DIR = os.getenv("AQL_DIR", default="aql")
@@ -45,28 +46,28 @@ def valid_specs():
 
 
 def test_parse_title():
-    assert isinstance(prs.parse_title('Gone with My Wind'), aent.Title)
+    assert isinstance(prs.parse_title('Gone with My Wind'), apj.Title)
 
 
 def test_parse_missing_data():
-    assert isinstance(prs.parse_missing_data(aent.TEST_MD),
-                      aent.MissingData)
+    assert isinstance(prs.parse_missing_data(apj.TEST_MD),
+                      apj.MissingData)
 
 
 def test_parse_start():
-    assert isinstance(prs.parse_start('01/01/2000'), aent.Start)
+    assert isinstance(prs.parse_start('01/01/2000'), apj.Start)
 
 
 def test_parse_orient():
-    assert isinstance(prs.parse_orient(aent.DEF_ORIENT), aent.Orient)
+    assert isinstance(prs.parse_orient(apj.DEF_ORIENT), apj.Orient)
 
 
 def test_parse_sort1():
-    assert isinstance(prs.parse_sort(aent.ASC), aent.Sort)
+    assert isinstance(prs.parse_sort(apj.ASC), apj.Sort)
 
 
 def test_parse_sort2():
-    assert isinstance(prs.parse_sort(aent.DESC), aent.Sort)
+    assert isinstance(prs.parse_sort(apj.DESC), apj.Sort)
 
 
 def test_parse_sort_bad_order():
@@ -105,7 +106,7 @@ def test_parse_post_join():
     this parsing.
     """
     pj = prs.parse_post_join(VALID_POST_JOIN_DICT)
-    assert isinstance(pj, aent.PostJoin)
+    assert isinstance(pj, apj.PostJoin)
 
 
 def test_bad_parse_post_join():

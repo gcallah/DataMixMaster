@@ -4,32 +4,14 @@ import pytest
 import aql.aql_entities as aent
 
 TEST_NAME = 'AQL test object'
-TEST_TITLE = 'AQL Test Title'
 TEST_DICT = {TEST_NAME: aent.AQLObject(TEST_NAME)}
 TEST_ORDER = [TEST_NAME]
 TEST_OBJ = aent.AQLObject(TEST_NAME)
 TEST_AQL_DICT = aent.AQLDict('A dict obj', TEST_DICT)
 
-TEST_SORT_ORDER = aent.ASC
-
 # when your exec() needs a DataSet:
 GOOD_DS_KWARGS = {aent.DS: aent.TEST_DATA_SET,
                   aent.DSS: [aent.TEST_DATA_SET]}
-
-
-@pytest.fixture(scope='function')
-def new_start():
-    return aent.Start('Start', '01/01/2020')
-
-
-@pytest.fixture(scope='function')
-def new_sort():
-    return aent.Sort('sort', TEST_SORT_ORDER)
-
-
-@pytest.fixture(scope='function')
-def new_missing_data():
-    return aent.MissingData(aent.STRIP_NAN)
 
 
 @pytest.fixture(scope='function')
@@ -139,6 +121,28 @@ def test_aql_field_exec():
     """
     af = aent.AQLField(TEST_NAME, 'arbitrary value')
     assert af.exec() == 'arbitrary value'
+
+
+def test_origin_init():
+    assert isinstance(aent.Origin('01/01/2020'), aent.Origin)
+
+
+def test_origin_bad_init():
+    with pytest.raises(ValueError):
+        aent.Origin('66/66/2020')
+
+
+def test_freq_init():
+    """
+    We COULD test against all valid freqs here... but I think better
+    that is tested elsewhere.
+    """
+    assert isinstance(aent.Freq(aent.VALID_FREQ), aent.Freq)
+
+
+def test_freq_bad_init():
+    with pytest.raises(ValueError):
+        aent.Freq('Not a valid freq!')
 
 
 def test_aql_list_init():
@@ -366,112 +370,6 @@ def test_row_spec_bad_init():
     """
     with pytest.raises(TypeError):
         aent.RowSpec('RowSpec', [7, 8, 9])
-
-
-def test_miss_data_init():
-    """
-    We must construct this with a valid filter.
-    """
-    assert isinstance(aent.MissingData(aent.STRIP_NAN), aent.MissingData)
-
-
-def test_miss_data_bad_init():
-    """
-    We must construct this with a valid filter.
-    """
-    with pytest.raises(ValueError):
-        aent.MissingData('Not a filter')
-
-
-def test_miss_data_exec(new_missing_data):
-    assert isinstance(new_missing_data.exec(**GOOD_DS_KWARGS), aent.DataSet)
-
-
-def test_miss_data_exec_bad_kwargs(new_missing_data):
-    with pytest.raises(ValueError):
-        new_missing_data.exec(floobie='woobie', scooby='doo')
-
-
-def test_orient_init():
-    assert isinstance(aent.Orient('Orient', aent.DEF_ORIENT), aent.Orient)
-
-
-def test_orient_bad_init():
-    with pytest.raises(ValueError):
-        aent.Orient('Orient', 'Not a valid orientation!')
-
-
-def test_sort_init():
-    assert isinstance(aent.Sort('sort', aent.ASC), aent.Sort)
-
-
-def test_sort_bad_init():
-    with pytest.raises(ValueError):
-        aent.Sort('sort', 'Not a valid sort!')
-
-
-def test_sort_exec(new_sort):
-     new_ds = new_sort.exec(**GOOD_DS_KWARGS)
-     assert isinstance(new_ds, aent.DataSet)
-     assert new_ds.is_sorted(TEST_SORT_ORDER)
-
-
-def test_sort_exec_bad_kwargs(new_sort):
-    with pytest.raises(ValueError):
-        new_sort.exec(floobie='woobie', scooby='doo')
-
-
-def test_title_exec():
-    title = aent.Title('Title', TEST_TITLE)
-    new_ds = title.exec(**GOOD_DS_KWARGS)
-    assert isinstance(new_ds, aent.DataSet)
-    assert new_ds.get_title() == TEST_TITLE
-
-
-def test_title_exec_bad_kwargs():
-    title = aent.Title('Title', TEST_TITLE)
-    with pytest.raises(ValueError):
-        title.exec(floobie='woobie', scooby='doo')
-
-
-def test_start_init():
-    assert isinstance(aent.Start('Start', '01/01/2020'), aent.Start)
-
-
-def test_start_bad_init():
-    with pytest.raises(ValueError):
-        aent.Start('Start', '66/66/2020')
-
-
-def test_origin_init():
-    assert isinstance(aent.Origin('01/01/2020'), aent.Origin)
-
-
-def test_origin_bad_init():
-    with pytest.raises(ValueError):
-        aent.Start('Start', '66/66/2020')
-
-
-def test_freq_init():
-    """
-    We COULD test against all valid freqs here... but I think better
-    that is tested elsewhere.
-    """
-    assert isinstance(aent.Freq(aent.VALID_FREQ), aent.Freq)
-
-
-def test_freq_bad_init():
-    with pytest.raises(ValueError):
-        aent.Freq('Not a valid freq!')
-
-
-def test_start_exec(new_start):
-    assert isinstance(new_start.exec(**GOOD_DS_KWARGS), aent.DataSet)
-
-
-def test_start_exec_bad_kwargs(new_start):
-    with pytest.raises(ValueError):
-        new_start.exec(floobie='woobie', scooby='doo')
 
 
 def test_func_init():

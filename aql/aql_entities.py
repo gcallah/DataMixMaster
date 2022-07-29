@@ -12,17 +12,11 @@ import datasource.col as col
 import datasource.data_frame as dfr
 import datasource.data_series as dsrs
 import datasource.freq as frq
-import datasource.sort_order as sord
 import datasource.time_fmts as tfmt
 import report.data_set as ds
 import report.rpt_params as rparams
 import aql.new_ds_from_old as newds
 
-
-ASC = sord.ASC
-DESC = sord.DESC
-
-DEF_ORIENT = dfr.DEF_DF_JSON_ORIENT
 
 DS = 'DataSet'
 DSS = 'DataSets'
@@ -45,8 +39,6 @@ NAME = 'name'
 QUERIES = 'queries'
 
 MISSING_DATA = rparams.MISSING_DATA
-STRIP_NAN = 'strip_nan'
-TEST_MD = STRIP_NAN
 
 sample_valid_close = dfr.sample_valid_close
 sample_func = dsrs.sample_func
@@ -176,6 +168,32 @@ class AQLFunc(AQLField):
         if not dsrs.is_valid_sampling_func(func):
             raise ValueError(f'Bad func passed to AQLFunc: {func=}')
         super().__init__(name, func)
+
+
+"""
+Report parameters:
+"""
+
+
+class Origin(AQLField):
+    """
+    Holds the DataSet's desired... date orientation? The idea is that we might
+    one day be able to use 'Monday' or 'Friday' as an origin value.
+    """
+    def __init__(self, date):
+        if not tfmt.is_valid_date(date):
+            raise ValueError(f'Invalid {date=} in Origin constructor.')
+        super().__init__(ORIGIN, date)
+
+
+class Freq(AQLField):
+    """
+    Holds the DataSet's desired date frequency.
+    """
+    def __init__(self, freq):
+        if not frq.is_valid_freq(freq):
+            raise ValueError(f'Invalid {freq=} in Freq constructor.')
+        super().__init__(FREQ, freq)
 
 
 class Close(AQLField):
@@ -602,137 +620,6 @@ class ColSpec(PipelineAQLDict):
         for k in self.order:
             ret[DS] = self.components[k].exec(**ret)
         return ret[DS]
-
-
-class PostJoin(AQLDict):
-    """
-    Holds instructions for post-join DataSet modifications.
-    """
-    def exec(self, **kwargs):
-        """
-        Modifies a DataSet after it's been joined.
-        """
-        _check_for_data_set(self.name, kwargs)
-        for k in self.components:
-            kwargs[DS] = self.components[k].exec(**kwargs)
-        return kwargs
-
-
-class Title(AQLField):
-    """
-    Holds final name of DataSet.
-    """
-    def exec(self, **kwargs):
-        """
-        Gives the DataSet a new title.
-        """
-        lg.log_debug(f"Execing {self.name}")
-        _check_for_data_set(self.name, kwargs)
-        return kwargs[DS].set_title(self.value)
-
-
-class Orient(AQLField):
-    """
-    Reorients a DataSet
-    """
-    def __init__(self, name, orient):
-        if not dfr.is_valid_orient(orient):
-            raise ValueError(f'Invalid dframe orientation: {orient=}')
-        super().__init__(name, orient)
-
-    def exec(self, **kwargs):
-        """
-        Gives the DataSet a new title.
-        """
-        lg.log_debug(f"Execing {self.name}")
-        _check_for_data_set(self.name, kwargs)
-        kwargs[DS].orient(self.value)
-        return kwargs[DS]
-
-
-class Sort(AQLField):
-    """
-    Sorts a DataSet
-    """
-    def __init__(self, name, order):
-        if not sord.is_valid_order(order):
-            raise ValueError(f'Invalid sort order: {order=}')
-        super().__init__(name, order)
-
-    def exec(self, **kwargs):
-        """
-        Returns a sorted DataSet.
-        """
-        lg.log_debug(f"Execing {self.name}")
-        _check_for_data_set(self.name, kwargs)
-        return newds.sort(kwargs[DS], self.value)
-
-
-class Start(AQLField):
-    """
-    Holds the DataSet's desired start datetime.
-    """
-    def __init__(self, name, date):
-        if not tfmt.is_valid_date(date):
-            raise ValueError(f'Invalid {date=} in Start constructor.')
-        super().__init__(name, date)
-
-    def exec(self, **kwargs):
-        """
-        Filters out rows before the start datetime.
-        """
-        lg.log_debug(f"Execing {self.name}")
-        _check_for_data_set(self.name, kwargs)
-        return kwargs[DS].filter_start(self.value)
-
-
-class Origin(AQLField):
-    """
-    Holds the DataSet's desired... date orientation? The idea is that we might
-    one day be able to use 'Monday' or 'Friday' as an origin value.
-    """
-    def __init__(self, date):
-        if not tfmt.is_valid_date(date):
-            raise ValueError(f'Invalid {date=} in Origin constructor.')
-        super().__init__(ORIGIN, date)
-
-
-class Freq(AQLField):
-    """
-    Holds the DataSet's desired date frequency.
-    """
-    def __init__(self, freq):
-        if not frq.is_valid_freq(freq):
-            raise ValueError(f'Invalid {freq=} in Freq constructor.')
-        super().__init__(FREQ, freq)
-
-
-VALID_MD_HANDLERS = [STRIP_NAN]
-
-
-def is_valid_md_handler(md_handler):
-    return md_handler in VALID_MD_HANDLERS
-
-
-class MissingData(AQLField):
-    """
-    How do we handle missing data?
-    """
-    def __init__(self, md_handler):
-        if not is_valid_md_handler(md_handler):
-            raise ValueError(f'Bad param in MissingData: {md_handler=}')
-        super().__init__(MISSING_DATA, md_handler)
-
-    def exec(self, **kwargs):
-        """
-        Handles missing data with the method passed in the constructor.
-        """
-        lg.log_debug(f"Execing {self.name} with {self.value}")
-        _check_for_data_set(self.name, kwargs)
-        dset = kwargs[DS]
-        if self.value == STRIP_NAN:
-            dset.strip_nan()
-        return dset
 
 
 def main():
