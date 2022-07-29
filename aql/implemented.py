@@ -1,4 +1,4 @@
-from aql.aql_entities import AQLProg
+from aql.aql_prog import AQLProg
 
 
 def implemented(prog: AQLProg):

@@ -7,8 +7,6 @@ TEST_NAME = 'AQL test object'
 TEST_TITLE = 'AQL Test Title'
 TEST_DICT = {TEST_NAME: aent.AQLObject(TEST_NAME)}
 TEST_ORDER = [TEST_NAME]
-# Every instance of AQLProg gets a JOIN component.
-TEST_PROG_ORDER = [aent.JOIN, TEST_NAME]
 TEST_OBJ = aent.AQLObject(TEST_NAME)
 TEST_AQL_DICT = aent.AQLDict('A dict obj', TEST_DICT)
 
@@ -166,24 +164,6 @@ def test_aql_list_init_bad_list_item():
 def test_aql_list_exe():
     al = aent.AQLList(TEST_NAME, [TEST_OBJ, TEST_OBJ])
     assert isinstance(al.exec(), list)
-
-
-def test_aql_prog_init():
-    assert isinstance(aent.AQLProg(TEST_NAME, TEST_DICT, TEST_PROG_ORDER),
-                      aent.AQLProg)
-
-
-def test_aql_prog_init_bad_order():
-    """
-    TEST_ORDER will be missing JOIN.
-    """
-    with pytest.raises(ValueError):
-        aent.AQLProg(TEST_NAME, TEST_DICT, TEST_ORDER)
-
-
-def test_aql_prog_exec():
-    ap = aent.AQLProg(TEST_NAME, {}, TEST_PROG_ORDER)
-    assert isinstance(ap.exec(), aent.DataSet)
 
 
 def test_aql_query_init_bad_comp():

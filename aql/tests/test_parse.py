@@ -11,7 +11,7 @@ import pytest
 import datasource.freq as frq
 
 import aql.aql_entities as aent
-from aql.aql_entities import BEFORE_QUERIES
+import aql.aql_prog as aqlp
 import aql.parse as prs
 
 AQL_DIR = os.getenv("AQL_DIR", default="aql")
@@ -87,8 +87,6 @@ def test_parse_post_join_instr():
     In the meantime, we'll just use title.
     """
     test_instr = prs.TITLE
-    # here's what I'd like to do eventually:
-    # test_instr = random.choice([prs.POST_JOIN_INSTR.keys()])
     assert isinstance(prs.parse_post_join_instr(test_instr, TEST_NAME),
                       aent.AQLObject)
 
@@ -349,7 +347,7 @@ queries:
 
 
 def test_parse_aql():
-    assert isinstance(prs.parse_aql(VALID_YAML, **{}), aent.AQLProg)
+    assert isinstance(prs.parse_aql(VALID_YAML, **{}), aqlp.AQLProg)
 
 
 def test_yaml_samples():

@@ -36,16 +36,13 @@ DEF_COL_SPECS_NM = "def_column_specs"
 DEF_COL_TYPE_TI_NM = "def_column_type_TI"
 DEF_TYPE = col.FLOAT64
 
-JOIN = 'join'
-ROW_JOINS = 'row-joins'
-JOIN_ORDER = [ROW_JOINS]
-
 FREQ = 'freq'
 ORIGIN = 'origin'
 FUNC = 'func'
 CLOSED = 'closed'
 LABEL = 'label'
 NAME = 'name'
+QUERIES = 'queries'
 
 MISSING_DATA = rparams.MISSING_DATA
 STRIP_NAN = 'strip_nan'
@@ -238,33 +235,6 @@ class AQLList(AQLObject):
 
     def __len__(self):
         return len(self.components)
-
-
-CONSTS = 'consts'
-BEFORE_QUERIES = 'before-queries'
-QUERIES = 'queries'
-POST_JOIN = 'post-join'
-PROG_EXEC_ORDER = [CONSTS, BEFORE_QUERIES, QUERIES, JOIN, POST_JOIN]
-
-
-class AQLProg(PipelineAQLDict):
-    """
-    Root of program tree.
-    """
-    def __init__(self, name, components, order=PROG_EXEC_ORDER):
-        """
-        We insert a default JOIN if the user does not supply one.
-        """
-        if JOIN not in components:
-            components[JOIN] = ProgJoin(JOIN, dict(), JOIN_ORDER)
-        super().__init__(name, components, order)
-
-    def exec(self) -> ds.DataSet:
-        result = dict()
-        for k in self.order:
-            ret = self.components[k].exec(**result)
-            result.update(ret)
-        return result.get(DS)
 
 
 class AQLQueries(AQLList):
@@ -632,24 +602,6 @@ class ColSpec(PipelineAQLDict):
         for k in self.order:
             ret[DS] = self.components[k].exec(**ret)
         return ret[DS]
-
-
-class ProgJoin(PipelineAQLDict):
-    """
-    Holds program-level join instructions.
-    """
-    def __init__(self, name, components, order=JOIN_ORDER):
-        super().__init__(name, components, order)
-
-    def exec(self, **kwargs):
-        print("Exec'ing ProgJoin")
-        for join in self.order:
-            kwargs[DSS] = self.components[join].exec(**kwargs)
-        if DSS in kwargs:
-            kwargs[DS] = ds.join_cols(kwargs[DSS])
-        else:
-            kwargs[DS] = ds.EMPTY_DATA_SET
-        return kwargs
 
 
 class RowJoin(AQLList):

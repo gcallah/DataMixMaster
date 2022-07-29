@@ -16,6 +16,7 @@ import report.rpt_params as rparam
 from common.log import log_info
 
 import aql.aql_entities as aent
+import aql.aql_prog as aqlp
 
 ASC = sord.ASC
 sample_valid_close = aent.sample_valid_close
@@ -86,7 +87,7 @@ def parse_row_joins(spec: list) -> aent.RowJoins:
     return aent.RowJoins(ROW_JOINS, joins)
 
 
-ROW_JOINS = aent.ROW_JOINS
+ROW_JOINS = aqlp.ROW_JOINS
 JOIN_SPECS = {
     ROW_JOINS: parse_row_joins
 }
@@ -102,7 +103,7 @@ def parse_join_spec(nm: str, spec):
     return JOIN_SPECS[nm](spec)
 
 
-def parse_join(section: dict) -> aent.ProgJoin:
+def parse_join(section: dict) -> aqlp.ProgJoin:
     """
     A join query is
         "join"
@@ -114,7 +115,7 @@ def parse_join(section: dict) -> aent.ProgJoin:
     sections = dict()
     for nm, spec in section.items():
         sections[nm] = parse_join_spec(nm, spec)
-    return aent.ProgJoin(aent.JOIN, sections)
+    return aqlp.ProgJoin(aqlp.JOIN, sections)
 
 
 def parse_rename(new_name: str) -> aent.RenameColTI:
@@ -379,11 +380,11 @@ def parse_before_queries(section: dict) -> aent.AQLDict:
             RptParamName: RptParamBody
     """
     if not section:
-        return aent.AQLDict(aent.BEFORE_QUERIES, {aent.BEFORE_QUERIES: None})
+        return aent.AQLDict(aqlp.BEFORE_QUERIES, {aqlp.BEFORE_QUERIES: None})
     before_queries = dict()
     for nm, rpt_param in section.items():
         before_queries[nm] = parse_rpt_param(nm, rpt_param)
-    return aent.AQLDict(aent.BEFORE_QUERIES, before_queries)
+    return aent.AQLDict(aqlp.BEFORE_QUERIES, before_queries)
 
 
 def parse_consts(section: None) -> aent.AQLDict:
@@ -391,7 +392,7 @@ def parse_consts(section: None) -> aent.AQLDict:
     The consts section merely defines the NO_CHANGE const. So the section
     is merely a null value.
     """
-    return aent.AQLDict(aent.CONSTS, {aent.CONSTS: aent.AQLObject(section)})
+    return aent.AQLDict(aqlp.CONSTS, {aqlp.CONSTS: aent.AQLObject(section)})
 
 
 POST_JOIN_INSTR = {
@@ -418,7 +419,7 @@ def parse_post_join(section: dict) -> aent.AQLDict:
     pj_instrs = dict()
     for instr, param in section.items():
         pj_instrs[instr] = parse_post_join_instr(instr, param)
-    return aent.PostJoin(aent.POST_JOIN, pj_instrs)
+    return aent.PostJoin(aqlp.POST_JOIN, pj_instrs)
 
 
 def replace_var_w_no_default(yaml_str: str, **kwargs) -> str:
@@ -472,15 +473,15 @@ def load_yaml(yaml_str: str, **kwargs):
 
 AQL_PROG = 'AQL program'
 SECTION_PARSERS = {
-    aent.CONSTS: parse_consts,
-    aent.BEFORE_QUERIES: parse_before_queries,
+    aqlp.CONSTS: parse_consts,
+    aqlp.BEFORE_QUERIES: parse_before_queries,
     aent.QUERIES: parse_queries,
-    aent.JOIN: parse_join,
-    aent.POST_JOIN: parse_post_join
+    aqlp.JOIN: parse_join,
+    aqlp.POST_JOIN: parse_post_join
 }
 
 
-def parse_aql(yaml_text: str, **kwargs) -> aent.AQLProg:
+def parse_aql(yaml_text: str, **kwargs) -> aqlp.AQLProg:
     """
     An AQL program consists of zero or more instances of:
         Section
@@ -488,7 +489,7 @@ def parse_aql(yaml_text: str, **kwargs) -> aent.AQLProg:
     yaml_prog = load_yaml(yaml_text, **kwargs)
     sub_components = parse_aql_level("Section parsing", yaml_prog,
                                      SECTION_PARSERS)
-    return aent.AQLProg(AQL_PROG, sub_components)
+    return aqlp.AQLProg(AQL_PROG, sub_components)
 
 
 def main():
