@@ -20,6 +20,8 @@ QUERIES = aent.QUERIES
 POST_JOIN = 'post-join'
 PROG_EXEC_ORDER = [CONSTS, BEFORE_QUERIES, QUERIES, JOIN, POST_JOIN]
 
+AQL_PROG_NM = 'AQL Program'
+
 
 class ProgJoin(aent.PipelineAQLDict):
     """
@@ -43,13 +45,13 @@ class AQLProg(aent.PipelineAQLDict):
     """
     Root of program tree.
     """
-    def __init__(self, name, components, order=PROG_EXEC_ORDER):
+    def __init__(self, components, order=PROG_EXEC_ORDER):
         """
         We insert a default JOIN if the user does not supply one.
         """
         if JOIN not in components:
             components[JOIN] = ProgJoin(JOIN, {})
-        super().__init__(name, components, order)
+        super().__init__(AQL_PROG_NM, components, order)
 
     def exec(self) -> ds.DataSet:
         result = dict()

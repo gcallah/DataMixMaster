@@ -18,7 +18,7 @@ from aql.aql_entities import (
 )
 import aql.aql_prog as aqlp
 from aql.parse import (
-    parse_aql, ORIGIN, SORT, FREQ
+    parse_aql, SORT, FREQ, ORIGIN
 )
 import aql.implemented as impl
 import aql as aql

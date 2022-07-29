@@ -272,7 +272,7 @@ def test_parse_rpt_param():
     """
     All valid report params are instances of AQLField.
     """
-    assert isinstance(prs.parse_rpt_param(prs.FREQ, aent.VALID_FREQ),
+    assert isinstance(prs.parse_rpt_param(aent.FREQ, aent.VALID_FREQ),
                       aent.AQLField)
 
 

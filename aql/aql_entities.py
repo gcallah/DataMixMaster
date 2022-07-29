@@ -691,20 +691,20 @@ class Origin(AQLField):
     Holds the DataSet's desired... date orientation? The idea is that we might
     one day be able to use 'Monday' or 'Friday' as an origin value.
     """
-    def __init__(self, name, date):
+    def __init__(self, date):
         if not tfmt.is_valid_date(date):
             raise ValueError(f'Invalid {date=} in Origin constructor.')
-        super().__init__(name, date)
+        super().__init__(ORIGIN, date)
 
 
 class Freq(AQLField):
     """
     Holds the DataSet's desired date frequency.
     """
-    def __init__(self, name, freq):
+    def __init__(self, freq):
         if not frq.is_valid_freq(freq):
             raise ValueError(f'Invalid {freq=} in Freq constructor.')
-        super().__init__(name, freq)
+        super().__init__(FREQ, freq)
 
 
 VALID_MD_HANDLERS = [STRIP_NAN]

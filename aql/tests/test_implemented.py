@@ -14,5 +14,5 @@ def test_bad_type():
 
 
 def test_good_input():
-    prog = AQLProg("Empty program!", {}, [JOIN])
+    prog = AQLProg({}, [JOIN])
     assert impl.implemented(prog) is True

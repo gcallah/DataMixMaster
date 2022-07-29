@@ -22,6 +22,9 @@ ASC = sord.ASC
 sample_valid_close = aent.sample_valid_close
 sample_func = aent.sample_func
 
+FREQ = aent.FREQ
+ORIGIN = aent.ORIGIN
+
 
 """
 For this next set of parse functions (and many others below),
@@ -288,23 +291,19 @@ def parse_queries(section: list) -> aent.AQLQueries:
     return aent.AQLQueries(aent.QUERIES, query_sects)
 
 
-FREQ = aent.FREQ
-ORIGIN = aent.ORIGIN
-
-
 def parse_origin(origin: str) -> aent.Origin:
-    return aent.Origin(ORIGIN, origin)
+    return aent.Origin(origin)
 
 
 def parse_freq(freq: str) -> aent.Freq:
-    return aent.Freq(FREQ, freq)
+    return aent.Freq(freq)
 
 
 RPT_PARAMS = {
     FREQ: parse_freq,
     ORIGIN: parse_origin
 }
-VALID_RPT_PARAM = FREQ  # for testing
+VALID_RPT_PARAM = aent.FREQ  # for testing
 
 
 def parse_rpt_param(name: str, rpt_param: Union[str, dict]) -> aent.AQLField:
@@ -317,7 +316,7 @@ def parse_rpt_param(name: str, rpt_param: Union[str, dict]) -> aent.AQLField:
 
 
 # modify the following if we add more!
-ALL_BEFORE_QUERIES = {FREQ: aent.VALID_FREQ, ORIGIN: '2020-02-01'}
+ALL_BEFORE_QUERIES = {aent.FREQ: aent.VALID_FREQ, aent.ORIGIN: '2020-02-01'}
 
 
 def parse_before_queries(section: dict) -> aent.AQLDict:
@@ -420,7 +419,6 @@ def load_yaml(yaml_str: str, **kwargs):
     return yaml.safe_load(yaml_str)
 
 
-AQL_PROG = 'AQL program'
 SECTION_PARSERS = {
     aqlp.CONSTS: parse_consts,
     aqlp.BEFORE_QUERIES: parse_before_queries,
@@ -437,7 +435,7 @@ def parse_aql(yaml_text: str, **kwargs) -> aqlp.AQLProg:
     yaml_prog = load_yaml(yaml_text, **kwargs)
     sub_components = parse_aql_level("Section parsing", yaml_prog,
                                      SECTION_PARSERS)
-    return aqlp.AQLProg(AQL_PROG, sub_components)
+    return aqlp.AQLProg(sub_components)
 
 
 def main():
