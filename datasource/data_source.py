@@ -77,6 +77,8 @@ CSV = dfmts.CSV
 JSON = dfmts.JSON
 DEF_FMT = JSON
 
+BAD_VAL_FOR = 'Bad value for '
+
 DEF_API_SUBSET = {'KouKou': 1, 'SFA': 0, 'Africa': 0, 'Test': 0}
 
 
@@ -275,21 +277,20 @@ class DataSource():
             raise ValueError(f'Bad {flds[CAT_CODE]=}')
         if DTYPE in flds:
             if not dtyp.is_valid_dtype(flds[DTYPE]):
-                raise(ValueError('Bad value for dtype: '
-                                 + f'{flds[DTYPE]=}'))
+                raise(ValueError(f'{BAD_VAL_FOR} dtype: {flds[DTYPE]=}'))
         else:
             self.flds[DTYPE] = TIME_SERIES
         # the Freq constructor checks freq:
         self.flds[STYPE] = frq.Freq(flds[STYPE])
         if FORMAT in flds:
             if not dfmts.is_valid_fmt(flds[FORMAT]):
-                raise ValueError(f'Bad value for format: {flds[FORMAT]=}')
+                raise ValueError(f'{BAD_VAL_FOR} format: {flds[FORMAT]=}')
             self.flds[FORMAT] = flds[FORMAT]
         else:
             self.flds[FORMAT] = JSON
         if DOMAIN in flds:
             if not dom.is_valid_domain(flds[DOMAIN]):
-                raise ValueError(f'Bad value for domain: {flds[DOMAIN]=}')
+                raise ValueError(f'{BAD_VAL_FOR} domain: {flds[DOMAIN]=}')
         else:
             self.flds[DOMAIN] = dom.DEFAULT
         if DESCR in flds:
