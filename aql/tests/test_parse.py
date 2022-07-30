@@ -183,7 +183,7 @@ def test_parse_col_TIs():
 
 
 def test_parse_col_specs(valid_specs):
-    assert isinstance(prs.parse_col_specs(valid_specs), aent.ColSpecs)
+    assert isinstance(prs.parse_col_specs(valid_specs), ctrn.ColSpecs)
 
 
 def test_parse_col_specs_len(valid_specs):

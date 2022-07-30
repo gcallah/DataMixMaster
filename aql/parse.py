@@ -187,14 +187,14 @@ def parse_col_TIs(subcomps: dict) -> ctrn.ColSpec:
     return ctrn.ColSpec(col_tis)
 
 
-def parse_col_specs(col_specs: dict) -> aent.ColSpecs:
+def parse_col_specs(col_specs: dict) -> ctrn.ColSpecs:
     """
     The column specs are a list of columns and their respective TIs.
     """
     parsed_specs = []
     for col_tis in col_specs:
         parsed_specs.append(parse_col_TIs(col_tis))
-    return aent.ColSpecs(aent.COLS, parsed_specs)
+    return ctrn.ColSpecs(parsed_specs)
 
 
 def parse_row_cond(ti: str) -> aent.RowCond:

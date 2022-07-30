@@ -495,18 +495,6 @@ class DefaultTypeCol(AQLObject):
         return kwargs[DS]
 
 
-class ColSpecs(AQLList):
-    """
-    Holds a list of column transformation instructions.
-    """
-    def exec(self, **kwargs):
-        """
-        Transforms columns one-by-one then joins them.
-        """
-        cols = super().exec(**kwargs)
-        return ds.join_cols(cols)
-
-
 def main():
     """
     Executing this module can't involve importing a yaml file

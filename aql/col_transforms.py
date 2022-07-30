@@ -4,6 +4,7 @@ This module contains AQL entities dealing with transforming data columns.
 import random
 
 import datasource.col as col
+import report.data_set as ds
 import aql.aql_entities as aent
 import aql.new_ds_from_old as newds
 
@@ -128,3 +129,18 @@ class ColSpec(aent.PipelineAQLDict):
         for k in self.order:
             ret[aent.DS] = self.components[k].exec(**ret)
         return ret[aent.DS]
+
+
+class ColSpecs(aent.AQLList):
+    """
+    Holds a list of column transformation instructions.
+    """
+    def __init__(self, components):
+        super().__init__(aent.COLS, components)
+
+    def exec(self, **kwargs):
+        """
+        Transforms columns one-by-one then joins them.
+        """
+        cols = super().exec(**kwargs)
+        return ds.join_cols(cols)
