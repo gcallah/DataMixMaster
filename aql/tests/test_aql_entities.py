@@ -15,17 +15,6 @@ GOOD_DS_KWARGS = {aent.DS: aent.TEST_DATA_SET,
 
 
 @pytest.fixture(scope='function')
-def new_col_spec():
-    return aent.ColSpec(TEST_NAME,
-                        {aent.NAME: aent.NameTI('name', aent.TEST_COL_NM)})
-
-
-@pytest.fixture(scope='function')
-def new_name_ti():
-    return aent.NameTI('name', aent.TEST_COL_NM)
-
-
-@pytest.fixture(scope='function')
 def new_aql_obj():
     return aent.AQLObject(TEST_NAME)
 
@@ -294,53 +283,6 @@ def test_default_type_col_bad_exec2(new_def_type_col):
         new_def_type_col.exec(**kwargs)
 
 
-def test_name_ti_exec(new_name_ti):
-    assert isinstance(new_name_ti.exec(**GOOD_DS_KWARGS), aent.DataSet)
-
-
-def test_name_ti_bad_exec1(new_name_ti):
-    with pytest.raises(ValueError):
-        new_name_ti.exec(floobie='woobie', scooby='doo')
-
-
-def test_name_ti_bad_exec2(new_name_ti):
-    kwargs = {aent.DS: 'Not a DataSet!'}
-    with pytest.raises(TypeError):
-        new_name_ti.exec(**kwargs)
-
-
-def test_col_spec_init():
-    assert isinstance(aent.ColSpec(TEST_NAME,
-                                   {aent.NAME: aent.NameTI('name', aent.TEST_COL_NM)}),
-                      aent.ColSpec)
-
-
-def test_col_spec_exec(new_col_spec):
-    assert isinstance(new_col_spec.exec(**GOOD_DS_KWARGS), aent.DataSet)
-
-
-def test_col_spec_bad_exec1(new_col_spec):
-    with pytest.raises(ValueError):
-        new_col_spec.exec(floobie='woobie', scooby='doo')
-
-
-def test_col_spec_bad_exec2(new_col_spec):
-    kwargs = {aent.DS: 'Not a DataSet!'}
-    with pytest.raises(TypeError):
-        new_col_spec.exec(**kwargs)
-
-
-def test_col_spec_bad_init_no_name():
-    with pytest.raises(ValueError):
-        aent.ColSpec(TEST_NAME, {'bad': 'components'})
-
-
-def test_col_spec_bad_init_invalid_instr():
-    with pytest.raises(ValueError):
-        aent.ColSpec(TEST_NAME, {aent.NAME: aent.NameTI('name', 'new_name'),
-                                 'foobar': aent.ColTI('col TI', 'What to do.')})
-
-
 def test_row_cond_init():
     assert isinstance(aent.RowCond(TEST_NAME, 'x < 5'), aent.RowCond)
 
@@ -396,17 +338,6 @@ def test_close_init():
 def test_close_bad_init():
     with pytest.raises(ValueError):
         aent.Close('close', 'Not a good close value!')
-
-
-def test_coltype_init():
-    col_type = aent.sample_col_type()
-    assert isinstance(aent.TypeColTI('col_type', col_type),
-                      aent.TypeColTI)
-
-
-def test_coltype_bad_init():
-    with pytest.raises(ValueError):
-        aent.TypeColTI('col_type', 'Not a good col type!')
 
 
 @pytest.mark.skip('Problems with RowJoin given DataSet refactor.')

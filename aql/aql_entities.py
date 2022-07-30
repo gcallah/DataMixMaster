@@ -5,7 +5,6 @@
 File contains classes AQL program.
 """
 from typing import List
-import random
 
 import common.log as lg
 import datasource.col as col
@@ -30,9 +29,9 @@ DEF_COL_SPECS_NM = "def_column_specs"
 DEF_COL_TYPE_TI_NM = "def_column_type_TI"
 DEF_TYPE = col.FLOAT64
 
+FUNC = 'func'
 FREQ = 'freq'
 ORIGIN = 'origin'
-FUNC = 'func'
 CLOSED = 'closed'
 LABEL = 'label'
 NAME = 'name'
@@ -214,7 +213,7 @@ def _validate_comps(name, comps, valid_comps, mandatory=None):
     """
     if mandatory is not None:
         if mandatory not in comps:
-            raise ValueError(f'{name=} components must include {mandatory=}.')
+            raise ValueError(f'{name=} {comps=} must include {mandatory=}.')
     for comp in comps:
         if comp not in valid_comps:
             raise ValueError(f'Invalid component: {comp=} for {name=}')
@@ -348,6 +347,7 @@ def _check_for_data_set(name, kwargs):
     if not isinstance(kwargs[DS], ds.DataSet):
         raise TypeError(f'Bad type for DS arg to {name}: '
                         + f'{type(kwargs[DS])=}')
+    return kwargs[DS]
 
 
 class IndexSpec(AQLDict):
@@ -505,121 +505,6 @@ class ColSpecs(AQLList):
         """
         cols = super().exec(**kwargs)
         return ds.join_cols(cols)
-
-
-class ColTI(AQLField):
-    """
-    The parent class of all column transform instructions.
-    No contents for the moment.
-    """
-    pass
-
-
-class NameTI(ColTI):
-    """
-    Holds a column name.
-    """
-    def exec(self, **kwargs):
-        """
-        Picks a column out by name.
-        """
-        print('Execing in NameTI')
-        _check_for_data_set(self.name, kwargs)
-        return newds.select_col(kwargs[DS], self.value)
-
-
-def sample_col_type():
-    return random.choice(col.get_valid_types())
-
-
-class TypeColTI(ColTI):
-    """
-    Holds a type for type-casting
-    """
-    def __init__(self, name, col_type):
-        if not col.is_valid_type(col_type):
-            raise ValueError(f'Bad column type in TypeColTI: {col_type=}')
-        super().__init__(name, col_type)
-
-    def exec(self, **kwargs):
-        """
-        Type-casts a DataSet column.
-        """
-        print('Execing in TypeColTI')
-        _check_for_data_set(self.name, kwargs)
-        return newds.retype_cols(kwargs[DS], self.value)
-
-
-class ResampleColTI(AQLDict):
-    """
-    Holds name of func that will resample a DataSet.
-    """
-    def exec(self, **kwargs):
-        """
-        Resamples a DataSet column.
-        """
-        kwargs.copy()
-        resample_params = super().exec(**kwargs)
-        kwargs.update(resample_params)
-        return newds.resample(
-            kwargs[DS],
-            period=kwargs.get(FREQ),
-            func=kwargs.get(FUNC),
-            origin=kwargs.get(ORIGIN, DEF_ORIGIN),
-            label=kwargs.get(LABEL),
-            closed=kwargs.get(CLOSED)
-        )
-
-
-class FormatColTI(ColTI):
-    """
-    Holds name of string format to apply to a DataSet.
-    """
-    def exec(self, **kwargs):
-        """
-        Applies string format to a DataSet column.
-        """
-        return newds.format_cols(kwargs[DS], self.value)
-
-
-class RenameColTI(ColTI):
-    """
-    Holds the name a DataSet's column should be transformed into.
-    """
-    def exec(self, **kwargs):
-        """
-        Rename a DataSet's column.
-        """
-        dset = kwargs[DS]
-        return newds.rename_col(dset, dset.get_col_name(0), self.value)
-
-
-TYPE = 'type'
-RENAME = 'rename'
-FORMAT = 'format'
-RESAMPLE = 'resample'
-COL_TIS_ORDER = [NAME, TYPE, RESAMPLE, FORMAT, RENAME]
-
-
-class ColSpec(PipelineAQLDict):
-    """
-    Column transformation instructions for just one DataSet column.
-    """
-    def __init__(self, name, components, order=COL_TIS_ORDER):
-        _validate_comps(name, components, COL_TIS_ORDER, mandatory=NAME)
-        super().__init__(name, components, order)
-
-    def exec(self, **kwargs):
-        """
-        Copies DataSet, selects one column from it, and applies transformations
-        to it.
-        """
-        _check_for_data_set(self.name, kwargs)
-        ret = kwargs.copy()
-        ret[DS] = ret[DS].copy()
-        for k in self.order:
-            ret[DS] = self.components[k].exec(**ret)
-        return ret[DS]
 
 
 def main():

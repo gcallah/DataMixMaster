@@ -17,6 +17,7 @@ from common.log import log_info
 import aql.aql_entities as aent
 import aql.aql_prog as aqlp
 import aql.aql_post_join as apj
+import aql.col_transforms as ctrn
 
 ASC = sord.ASC
 sample_valid_close = aent.sample_valid_close
@@ -69,22 +70,22 @@ def parse_sort(order: str) -> apj.Sort:
     return apj.Sort(right_case_order)
 
 
-def parse_rename(new_name: str) -> aent.RenameColTI:
+def parse_rename(new_name: str) -> ctrn.RenameColTI:
     """
     A rename transformation instruction can be any string.
     It will rename a column with that name.
     """
-    return aent.RenameColTI(RENAME, new_name)
+    return ctrn.RenameColTI(RENAME, new_name)
 
 
-def parse_format(fmt: str) -> aent.FormatColTI:
+def parse_format(fmt: str) -> ctrn.FormatColTI:
     """
     Creates an AQL object to format a column.
     `fmt` must be a valid Python string formatter.
     These instructions are always applied to single-col
     DataSets, so no need to specify the column.
     """
-    return aent.FormatColTI(FORMAT, fmt)
+    return ctrn.FormatColTI(FORMAT, fmt)
 
 
 def parse_label(label: str) -> aent.AQLField:
@@ -96,7 +97,7 @@ def parse_closed(closed: str) -> aent.AQLField:
 
 
 def parse_func(func: str) -> aent.AQLFunc:
-    return aent.AQLFunc(FUNC, func)
+    return aent.AQLFunc(aent.FUNC, func)
 
 
 FUNC = aent.FUNC
@@ -134,18 +135,18 @@ def parse_resample(resamples: dict):
     resample_tis = dict()
     for nm, param in resamples.items():
         resample_tis[nm] = parse_resample_ti(nm, param)
-    return aent.ResampleColTI(RESAMPLE, resample_tis)
+    return ctrn.ResampleColTI(RESAMPLE, resample_tis)
 
 
-def parse_type(col_type: str) -> aent.TypeColTI:
+def parse_type(col_type: str) -> ctrn.TypeColTI:
     """
     A type TI should be a valid column type (see col.py).
     """
-    return aent.TypeColTI(TYPE, col_type)
+    return ctrn.TypeColTI(col_type)
 
 
-def parse_name(name: str) -> aent.NameTI:
-    return aent.NameTI(NAME, name)
+def parse_name(name: str) -> ctrn.NameTI:
+    return ctrn.NameTI(name)
 
 
 def parse_aql_level(level_nm: str, subcomps: dict, parse_funcs: dict) -> dict:
@@ -163,12 +164,11 @@ def parse_aql_level(level_nm: str, subcomps: dict, parse_funcs: dict) -> dict:
     return aql_objs
 
 
-COL_TI = 'col trans inst'
 NAME = aent.NAME
-TYPE = aent.TYPE
-RENAME = aent.RENAME
-FORMAT = aent.FORMAT
-RESAMPLE = aent.RESAMPLE
+TYPE = ctrn.TYPE
+RENAME = ctrn.RENAME
+FORMAT = ctrn.FORMAT
+RESAMPLE = ctrn.RESAMPLE
 COL_PARSERS = {
     NAME: parse_name,
     TYPE: parse_type,
@@ -178,13 +178,13 @@ COL_PARSERS = {
 }
 
 
-def parse_col_TIs(subcomps: dict) -> aent.ColSpec:
+def parse_col_TIs(subcomps: dict) -> ctrn.ColSpec:
     """
     Col Transformation Instructions are a dictionary of col instructions. So:
         COL_PARSERS_NAME: COL_PARSERS_ARG
     """
     col_tis = parse_aql_level("Column transforms", subcomps, COL_PARSERS)
-    return aent.ColSpec(COL_TI, col_tis)
+    return ctrn.ColSpec(col_tis)
 
 
 def parse_col_specs(col_specs: dict) -> aent.ColSpecs:

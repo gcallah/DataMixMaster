@@ -13,6 +13,7 @@ import datasource.freq as frq
 import aql.aql_entities as aent
 import aql.aql_prog as aqlp
 import aql.aql_post_join as apj
+import aql.col_transforms as ctrn
 import aql.parse as prs
 
 AQL_DIR = os.getenv("AQL_DIR", default="aql")
@@ -125,11 +126,11 @@ So here we're really just making sure the code runs.
 
 
 def test_parse_rename():
-    assert isinstance(prs.parse_rename(TEST_NAME), aent.RenameColTI)
+    assert isinstance(prs.parse_rename(TEST_NAME), ctrn.RenameColTI)
 
 
 def test_parse_format():
-    assert isinstance(prs.parse_format(TEST_NAME), aent.FormatColTI)
+    assert isinstance(prs.parse_format(TEST_NAME), ctrn.FormatColTI)
 
 
 def test_parse_label():
@@ -158,12 +159,12 @@ def test_parse_resample_ti():
 def test_parse_resample():
     resamples = {prs.LABEL: 'Some label'}
     assert isinstance(prs.parse_resample(resamples),
-                      aent.ResampleColTI)
+                      ctrn.ResampleColTI)
 
 
 def test_parse_type():
-    good_type = aent.sample_col_type()
-    assert isinstance(prs.parse_type(good_type), aent.TypeColTI)
+    good_type = ctrn.sample_col_type()
+    assert isinstance(prs.parse_type(good_type), ctrn.TypeColTI)
 
 
 def test_parse_resample_no_resamples():
@@ -173,12 +174,12 @@ def test_parse_resample_no_resamples():
 
 def test_parse_name():
     assert isinstance(prs.parse_name("Any string should do."),
-                      aent.NameTI)
+                      ctrn.NameTI)
 
 
 def test_parse_col_TIs():
     valid_dict = {prs.NAME: 'a', prs.RENAME: 'b'}
-    assert isinstance(prs.parse_col_TIs(valid_dict), aent.ColSpec)
+    assert isinstance(prs.parse_col_TIs(valid_dict), ctrn.ColSpec)
 
 
 def test_parse_col_specs(valid_specs):
