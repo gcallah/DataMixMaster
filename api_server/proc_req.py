@@ -13,7 +13,6 @@ import common.str_utils as sutl
 import common.log as lg
 import common.params as cp
 
-from aql.aql_entities import QUERIES
 import aql.aql_prog as aqlp
 import aql.aql_query as aqry
 from aql.parse import (
@@ -112,7 +111,7 @@ def _make_query_str(
         aql_dct[aqlp.BEFORE_QUERIES] = {FREQ: freq}
     if origin:
         aql_dct[aqlp.BEFORE_QUERIES][ORIGIN] = origin
-    aql_dct[QUERIES] = [{aqry.ID: id_} for id_ in api_ids]
+    aql_dct[aqry.QUERIES] = [{aqry.ID: id_} for id_ in api_ids]
     _add_post_join(aql_dct, client_req, sort, missing_data)
     return yaml.dump(aql_dct)
 

@@ -10,6 +10,7 @@ import aql.col_transforms as ctrn
 
 ID = 'id'
 QUERY = 'query'
+QUERIES = 'queries'
 QUERY_SPEC_ORDER = [ID, aent.INDEX, aent.ROWS, aent.COLS]
 
 
@@ -40,9 +41,9 @@ class AQLQuery(aent.PipelineAQLDict):
     """
     Holds query to fetch and transform a DataSet from a single source.
     """
-    def __init__(self, name, components, order=QUERY_SPEC_ORDER):
-        aent._validate_comps(name, components, QUERY_SPEC_ORDER, mandatory=ID)
-        super().__init__(name, components, order)
+    def __init__(self, components, order=QUERY_SPEC_ORDER):
+        aent._validate_comps(QUERY, components, QUERY_SPEC_ORDER, mandatory=ID)
+        super().__init__(QUERY, components, order)
         if aent.COLS not in self.components:
             self.components[aent.COLS] = ctrn.DefaultColSpecs()
             self.order.append(aent.COLS)
@@ -52,3 +53,22 @@ class AQLQuery(aent.PipelineAQLDict):
         for k in self.order:
             ret[aent.DS] = self.components[k].exec(**ret)
         return ret[aent.DS]
+
+
+class AQLQueries(aent.AQLList):
+    """
+    List of AQL queries.
+    """
+    def __init__(self, queries):
+        super().__init__(QUERIES, queries)
+
+    def exec(self, **kwargs):
+        """
+        Sequentially executes each element of the list. The return from the
+        execution of a prior element may be used in the execution of the
+        next.
+        """
+        kwargs[aent.DSS] = []
+        for comp in self.components:
+            kwargs[aent.DSS].append(comp.exec(**kwargs))
+        return kwargs

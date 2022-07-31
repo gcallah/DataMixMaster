@@ -243,7 +243,7 @@ def test_parse_query_sect():
 
 def test_parse_queries():
     assert isinstance(prs.parse_queries(prs.TEST_QUERIES_SECT),
-                      aent.AQLQueries)
+                      aqry.AQLQueries)
 
 
 def test_empty_parse_queries():
@@ -251,7 +251,7 @@ def test_empty_parse_queries():
     This should work: an empty query list is OK.
     """
     assert isinstance(prs.parse_queries([]),
-                      aent.AQLQueries)
+                      aqry.AQLQueries)
 
 
 def test_bad_parse_queries():

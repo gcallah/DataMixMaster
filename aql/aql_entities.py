@@ -33,7 +33,6 @@ ORIGIN = 'origin'
 CLOSED = 'closed'
 LABEL = 'label'
 NAME = 'name'
-QUERIES = 'queries'
 
 MISSING_DATA = rparams.MISSING_DATA
 
@@ -223,22 +222,6 @@ class AQLList(AQLObject):
 
     def __len__(self):
         return len(self.components)
-
-
-class AQLQueries(AQLList):
-    """
-    List of AQL queries.
-    """
-    def exec(self, **kwargs):
-        """
-        Sequentially executes each element of the list. The return from the
-        execution of a prior element may be used in the execution of the
-        next.
-        """
-        kwargs[DSS] = []
-        for comp in self.components:
-            kwargs[DSS].append(comp.exec(**kwargs))
-        return kwargs
 
 
 COLS = 'cols'

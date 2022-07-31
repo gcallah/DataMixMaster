@@ -274,21 +274,21 @@ def parse_query_sect(query_specs: dict) -> aqry.AQLQuery:
     parsed_specs = dict()
     for spec_nm, spec in query_specs.items():
         parsed_specs[spec_nm] = parse_query_spec(spec_nm, spec)
-    return aqry.AQLQuery(aqry.QUERY, parsed_specs)
+    return aqry.AQLQuery(parsed_specs)
 
 
-def parse_queries(section: list) -> aent.AQLQueries:
+def parse_queries(section: list) -> aqry.AQLQueries:
     """
     The Queries Section is a list of of zero or more Query Sections.
     """
     if not section:
-        return aent.AQLQueries(aent.QUERIES, [aent.AQLObject(None)])
+        return aqry.AQLQueries([aent.AQLObject(None)])
     if not isinstance(section, list):
         raise TypeError(f'Bad type in parse_queries: {section=}')
     query_sects = []
     for spec in section:
         query_sects.append(parse_query_sect(spec))
-    return aent.AQLQueries(aent.QUERIES, query_sects)
+    return aqry.AQLQueries(query_sects)
 
 
 def parse_origin(origin: str) -> aent.Origin:
@@ -422,7 +422,7 @@ def load_yaml(yaml_str: str, **kwargs):
 SECTION_PARSERS = {
     aqlp.CONSTS: parse_consts,
     aqlp.BEFORE_QUERIES: parse_before_queries,
-    aent.QUERIES: parse_queries,
+    aqry.QUERIES: parse_queries,
     aqlp.POST_JOIN: parse_post_join
 }
 
