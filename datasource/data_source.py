@@ -277,7 +277,7 @@ class DataSource():
             raise ValueError(f'Bad {flds[CAT_CODE]=}')
         if DTYPE in flds:
             if not dtyp.is_valid_dtype(flds[DTYPE]):
-                raise(ValueError(f'{BAD_VAL_FOR} dtype: {flds[DTYPE]=}'))
+                raise ValueError(f'{BAD_VAL_FOR} dtype: {flds[DTYPE]=}')
         else:
             self.flds[DTYPE] = TIME_SERIES
         # the Freq constructor checks freq:
