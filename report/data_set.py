@@ -160,9 +160,9 @@ class DataSet(object):
         elif isinstance(cols, ColSet):
             self.cols = cols
         else:
-            raise(TypeError(f'Bad type for DataSet cols: {type(cols)=}'))
+            raise TypeError(f'Bad type for DataSet cols: {type(cols)=}')
         if not dtyp.is_valid_dtype(dtype):
-            raise(ValueError(f'Bad value for dtype: {dtype=}'))
+            raise ValueError(f'Bad value for dtype: {dtype=}')
         self.dtype = dtype
         # This ridiculous bit of freq instancing should go away soon!
         # if freq is None:
