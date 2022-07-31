@@ -282,7 +282,7 @@ def parse_queries(section: list) -> aqry.AQLQueries:
     The Queries Section is a list of of zero or more Query Sections.
     """
     if not section:
-        return aqry.AQLQueries([aent.AQLObject(None)])
+        return aqry.AQLQueries([])
     if not isinstance(section, list):
         raise TypeError(f'Bad type in parse_queries: {section=}')
     query_sects = []

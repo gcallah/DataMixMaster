@@ -25,7 +25,11 @@ class SourceID(aent.AQLField):
         """
         Calls API and returns DataSet.
         """
-        dset = ds.dset_from_raw_data(self.value)
+        dset = None
+        try:
+            dset = ds.dset_from_raw_data(self.value)
+        except Exception:
+            pass
         if not dset:
             # If we could not construct a DataSet from an API call,
             # we immediately stop exec'ing our AQL program.
@@ -60,6 +64,9 @@ class AQLQueries(aent.AQLList):
     List of AQL queries.
     """
     def __init__(self, queries):
+        for query in queries:
+            if not isinstance(query, AQLQuery):
+                raise TypeError(f'Bad query in AQLQueries: {type(query)=}')
         super().__init__(QUERIES, queries)
 
     def exec(self, **kwargs):
