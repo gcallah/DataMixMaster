@@ -13,6 +13,7 @@ import datasource.freq as frq
 import aql.aql_entities as aent
 import aql.aql_prog as aqlp
 import aql.aql_post_join as apj
+import aql.aql_query as aqry
 import aql.col_transforms as ctrn
 import aql.parse as prs
 
@@ -209,16 +210,17 @@ def test_parse_source_id():
     """
     The input is a string with no (current) constraints.
     """
-    assert isinstance(prs.parse_source_id('TEST_API_ID'), aent.SourceID)
+    assert isinstance(prs.parse_source_id('TEST_API_ID'), aqry.SourceID)
 
 
 def test_parse_query_spec():
     """
-    A good name and spec should return an AQLQuery.
+    A good name and spec should return a SourceID.
+    Query: why a source ID?
     """
     assert isinstance(prs.parse_query_spec(prs.TEST_QUERY_SPEC_NM,
                                            prs.TEST_QUERY_SPEC_VAL),
-                      aent.SourceID)
+                      aqry.SourceID)
 
 
 def test_bad_parse_query_spec():
@@ -236,7 +238,7 @@ def test_empty_parse_query_sect():
 
 def test_parse_query_sect():
     assert isinstance(prs.parse_query_sect(prs.TEST_QUERY_SECT),
-                      aent.AQLQuery)
+                      aqry.AQLQuery)
 
 
 def test_parse_queries():

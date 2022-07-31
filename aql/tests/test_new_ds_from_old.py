@@ -8,7 +8,7 @@ def test_new_ds():
     """
     Test copying a dataset makes a true duplicate.
     """
-    new_dset = newds._new_ds(ds.TEST_DS1)
+    new_dset = newds.new_ds(ds.TEST_DS1)
     assert new_dset == ds.TEST_DS1
 
 

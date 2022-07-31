@@ -24,16 +24,6 @@ def new_index_spec():
     return aent.IndexSpec(TEST_NAME, {'shift': GOOD_INDEX_SHIFT})
 
 
-@pytest.fixture(scope='function')
-def new_def_col_specs():
-    return aent.DefaultColSpecs(TEST_NAME)
-
-
-@pytest.fixture(scope='function')
-def new_def_type_col():
-    return aent.DefaultTypeCol(TEST_NAME)
-
-
 def test_aql_obj_init():
     assert isinstance(aent.AQLObject(TEST_NAME), aent.AQLObject)
 
@@ -159,11 +149,6 @@ def test_aql_list_exe():
     assert isinstance(al.exec(), list)
 
 
-def test_aql_query_init_bad_comp():
-    with pytest.raises(ValueError):
-        aent.AQLQuery(TEST_NAME, TEST_DICT)
-
-
 def test_shift_index_init1():
     assert isinstance(aent.IndexShift(TEST_NAME, '1M'),
                       aent.IndexShift)
@@ -236,51 +221,6 @@ def test_index_spec_bad_exec2(new_index_spec):
 def test_index_spec_exec(new_index_spec):
     kwargs = {aent.DS: aent.TEST_DATA_SET}
     assert isinstance(new_index_spec.exec(**kwargs), aent.DataSet)
-
-
-def test_default_col_specs_exec(new_def_col_specs):
-    """
-    We have a proper DataSet in kwargs.
-    """
-    assert isinstance(new_def_col_specs.exec(**GOOD_DS_KWARGS), aent.DataSet)
-
-
-def test_default_col_specs_bad_exec1(new_def_col_specs):
-    """
-    No DS key in kwargs.
-    """
-    with pytest.raises(ValueError):
-        new_def_col_specs.exec(floobie='woobie', scooby='doo')
-
-
-def test_default_col_specs_bad_exec2(new_def_col_specs):
-    """
-    DS key value is not a DataSet.
-    """
-    kwargs = {aent.DS: 'Not a DataSet!'}
-    with pytest.raises(TypeError):
-        new_def_col_specs.exec(**kwargs)
-
-
-def test_default_type_col_exec(new_def_type_col):
-    assert isinstance(new_def_type_col.exec(**GOOD_DS_KWARGS), aent.DataSet)
-
-
-def test_default_type_col_bad_exec1(new_def_type_col):
-    """
-    No DS key in kwargs.
-    """
-    with pytest.raises(ValueError):
-        new_def_type_col.exec(floobie='woobie', scooby='doo')
-
-
-def test_default_type_col_bad_exec2(new_def_type_col):
-    """
-    DS key value is not a DataSet.
-    """
-    kwargs = {aent.DS: 'Not a DataSet!'}
-    with pytest.raises(TypeError):
-        new_def_type_col.exec(**kwargs)
 
 
 def test_row_cond_init():

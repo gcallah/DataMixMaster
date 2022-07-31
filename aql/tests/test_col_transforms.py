@@ -9,6 +9,16 @@ GOOD_DS_KWARGS = {aent.DS: aent.TEST_DATA_SET,
 
 
 @pytest.fixture(scope='function')
+def new_def_col_specs():
+    return ctrn.DefaultColSpecs()
+
+
+@pytest.fixture(scope='function')
+def new_def_type_col():
+    return ctrn.DefaultTypeCol('Def Type Col')
+
+
+@pytest.fixture(scope='function')
 def new_col_spec():
     return ctrn.ColSpec({aent.NAME: ctrn.NameTI(aent.TEST_COL_NM)})
 
@@ -72,3 +82,48 @@ def test_col_spec_bad_init_invalid_instr():
     with pytest.raises(ValueError):
         ctrn.ColSpec({aent.NAME: ctrn.NameTI('new_name'),
                      'foobar': ctrn.ColTI(val='What to do.')})
+
+
+def test_default_col_specs_exec(new_def_col_specs):
+    """
+    We have a proper DataSet in kwargs.
+    """
+    assert isinstance(new_def_col_specs.exec(**GOOD_DS_KWARGS), aent.DataSet)
+
+
+def test_default_col_specs_bad_exec1(new_def_col_specs):
+    """
+    No DS key in kwargs.
+    """
+    with pytest.raises(ValueError):
+        new_def_col_specs.exec(floobie='woobie', scooby='doo')
+
+
+def test_default_col_specs_bad_exec2(new_def_col_specs):
+    """
+    DS key value is not a DataSet.
+    """
+    kwargs = {aent.DS: 'Not a DataSet!'}
+    with pytest.raises(TypeError):
+        new_def_col_specs.exec(**kwargs)
+
+
+def test_default_type_col_exec(new_def_type_col):
+    assert isinstance(new_def_type_col.exec(**GOOD_DS_KWARGS), aent.DataSet)
+
+
+def test_default_type_col_bad_exec1(new_def_type_col):
+    """
+    No DS key in kwargs.
+    """
+    with pytest.raises(ValueError):
+        new_def_type_col.exec(floobie='woobie', scooby='doo')
+
+
+def test_default_type_col_bad_exec2(new_def_type_col):
+    """
+    DS key value is not a DataSet.
+    """
+    kwargs = {aent.DS: 'Not a DataSet!'}
+    with pytest.raises(TypeError):
+        new_def_type_col.exec(**kwargs)

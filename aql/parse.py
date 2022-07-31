@@ -17,6 +17,7 @@ from common.log import log_info
 import aql.aql_entities as aent
 import aql.aql_prog as aqlp
 import aql.aql_post_join as apj
+import aql.aql_query as aqry
 import aql.col_transforms as ctrn
 
 ASC = sord.ASC
@@ -235,20 +236,20 @@ def parse_index_spec(index_spec: dict) -> aent.AQLDict:
     return aent.IndexSpec(aent.INDEX, sub_components)
 
 
-def parse_source_id(dsrc_id: str) -> aent.SourceID:
+def parse_source_id(dsrc_id: str) -> aqry.SourceID:
     """
     The dsrc_id identifies a data source.
     """
-    return aent.SourceID(aent.ID, dsrc_id)
+    return aqry.SourceID(dsrc_id)
 
 
 QUERY_PARSERS = {
-    aent.ID: parse_source_id,
+    aqry.ID: parse_source_id,
     aent.INDEX: parse_index_spec,
     aent.ROWS: parse_row_spec,
     aent.COLS: parse_col_specs,
 }
-TEST_QUERY_SPEC_NM = aent.ID
+TEST_QUERY_SPEC_NM = aqry.ID
 TEST_QUERY_SPEC_VAL = 'SOME_API_ID'
 TEST_QUERY_SECT = {TEST_QUERY_SPEC_NM: TEST_QUERY_SPEC_VAL}
 TEST_QUERIES_SECT = [{TEST_QUERY_SPEC_NM: TEST_QUERY_SPEC_VAL}]
@@ -264,7 +265,7 @@ def parse_query_spec(spec_nm: str, spec) -> aent.AQLObject:
     return QUERY_PARSERS[spec_nm](spec)
 
 
-def parse_query_sect(query_specs: dict) -> aent.AQLQuery:
+def parse_query_sect(query_specs: dict) -> aqry.AQLQuery:
     """
     An Query Section is comprised of one or more Query Specifications
     """
@@ -273,7 +274,7 @@ def parse_query_sect(query_specs: dict) -> aent.AQLQuery:
     parsed_specs = dict()
     for spec_nm, spec in query_specs.items():
         parsed_specs[spec_nm] = parse_query_spec(spec_nm, spec)
-    return aent.AQLQuery(aent.QUERY, parsed_specs)
+    return aqry.AQLQuery(aqry.QUERY, parsed_specs)
 
 
 def parse_queries(section: list) -> aent.AQLQueries:

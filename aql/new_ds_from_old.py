@@ -11,7 +11,7 @@ import datasource.time_fmts as tfmt
 import report.data_set as ds
 
 
-def _new_ds(dset: ds.DataSet):
+def new_ds(dset: ds.DataSet):
     """
     Just in case we don't use deepcopy one day...
     """
@@ -22,7 +22,7 @@ def format_cols(dset: ds.DataSet, fmt: str) -> ds.DataSet:
     """
     Applies a format to all columns in a DataSet.
     """
-    dset = _new_ds(dset)
+    dset = new_ds(dset)
     dset.format_cols(fmt)
     return dset
 
@@ -31,7 +31,7 @@ def retype_cols(dset: ds.DataSet, new_type: str) -> ds.DataSet:
     """
     Casts all columns of a DataSet to a single type.
     """
-    dset = _new_ds(dset)
+    dset = new_ds(dset)
     dset.retype_cols(new_type)
     return dset
 
@@ -42,7 +42,7 @@ def select_rows(dset: ds.DataSet, cond: str) -> ds.DataSet:
     new one has only the rows of the old one that meet
     `cond`.
     """
-    dset = _new_ds(dset)
+    dset = new_ds(dset)
     dset.select_rows(cond)
     return dset
 
@@ -53,7 +53,7 @@ def select_col(dset: ds.DataSet, name: str) -> ds.DataSet:
     new one has only the cols of the old one that have
     name `name`.
     """
-    dset = _new_ds(dset)
+    dset = new_ds(dset)
     dset.select_col(name)
     return dset
 
@@ -62,7 +62,7 @@ def sort(dset: ds.DataSet, order: str):
     """
     Sort a DataSet.
     """
-    dset = _new_ds(dset)
+    dset = new_ds(dset)
     dset.sort(order)
     return dset
 
@@ -71,7 +71,7 @@ def rename_col(dset: ds.DataSet, old_nm: str, new_nm: str) -> ds.DataSet:
     """
     Rename a DataSet column.
     """
-    dset = _new_ds(dset)
+    dset = new_ds(dset)
     dset.rename_col(old_nm, new_nm)
     return dset
 
@@ -86,7 +86,7 @@ def resample(dset: ds.DataSet,
     Resample DataSet.
     New DS
     """
-    dset = _new_ds(dset)
+    dset = new_ds(dset)
     diff = tfmt.freq_diff(dset.get_time_unit(),
                           dset.get_time_freq(),
                           period[frq.UNIT_LOC],
