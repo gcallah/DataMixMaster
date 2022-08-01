@@ -4,8 +4,8 @@ Tests for aql_post_join code.
 
 import pytest
 
-import aql_entities as aent
-import aql_post_join as apj
+import aql.aql_entities as aent
+import aql.aql_post_join as apj
 
 TEST_TITLE = 'AQL Test Title'
 # when your exec() needs a DataSet:
@@ -13,6 +13,8 @@ GOOD_DS_KWARGS = {aent.DS: aent.TEST_DATA_SET,
                   aent.DSS: [aent.TEST_DATA_SET]}
 
 TEST_SORT_ORDER = apj.ASC
+
+VALID_POST_JOIN_DICT = {apj.TITLE: 'Some name', apj.SORT: apj.ASC}
 
 
 @pytest.fixture(scope='function')
@@ -112,5 +114,79 @@ def test_start_exec(new_start):
 def test_start_exec_bad_kwargs(new_start):
     with pytest.raises(ValueError):
         new_start.exec(floobie='woobie', scooby='doo')
+
+
+"""
+Tests of the parsing functions:
+"""
+
+
+def test_parse_title():
+    assert isinstance(apj.parse_title('Gone with My Wind'), apj.Title)
+
+
+def test_parse_missing_data():
+    assert isinstance(apj.parse_missing_data(apj.TEST_MD),
+                      apj.MissingData)
+
+
+def test_parse_start():
+    assert isinstance(apj.parse_start('01/01/2000'), apj.Start)
+
+
+def test_parse_orient():
+    assert isinstance(apj.parse_orient(apj.DEF_ORIENT), apj.Orient)
+
+
+def test_parse_sort1():
+    assert isinstance(apj.parse_sort(apj.ASC), apj.Sort)
+
+
+def test_parse_sort2():
+    assert isinstance(apj.parse_sort(apj.DESC), apj.Sort)
+
+
+def test_parse_sort_bad_order():
+    with pytest.raises(ValueError):
+        apj.parse_sort('Not a sort order!')
+
+
+def test_parse_post_join_instr():
+    """
+    We only know we should get *some* AQLObject back from a valid instruction.
+    I would like to pick one instruction at random each time we test.
+    But the valid parameters would change, so must devise a clever scheme for
+    this!
+    In the meantime, we'll just use title.
+    """
+    test_instr = apj.TITLE
+    ret = apj.parse_post_join_instr(test_instr, 'Some name')
+    print(f'{ret=}')
+    assert isinstance(ret, aent.AQLObject)
+
+
+def test_parse_post_join_bad_instr():
+    """
+    Make sure we get a ValueError for bad instructions.
+    """
+    with pytest.raises(ValueError):
+        apj.parse_post_join_instr('Not an instruction!', 'Some name')
+
+
+def test_parse_post_join():
+    """
+    A collection of post-join instructions should result from
+    this parsing.
+    """
+    pj = apj.parse_post_join(VALID_POST_JOIN_DICT)
+    assert isinstance(pj, apj.PostJoin)
+
+
+def test_bad_parse_post_join():
+    """
+    A ValueError should result from this parsing.
+    """
+    with pytest.raises(ValueError):
+        apj.parse_post_join({'a': 'very', 'bad': 'dict'})
 
 

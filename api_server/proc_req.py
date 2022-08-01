@@ -15,16 +15,12 @@ import common.params as cp
 
 import aql.aql_prog as aqlp
 import aql.aql_query as aqry
-from aql.parse import (
-    parse_aql, SORT, FREQ, ORIGIN
-)
+from aql.parse import parse_aql, FREQ, ORIGIN
 import aql.implemented as impl
 import aql as aql
-from exceptions.exceptions import (
-    ExceptionWithCodeAndMsg,
-)
+from exceptions.exceptions import ExceptionWithCodeAndMsg
 import report.data_set as ds
-import report.rpt_params as rparams
+import report.rpt_params as rparam
 
 # subprocess response from the rest of stdout
 RESP_SEP = '|?|'
@@ -72,15 +68,15 @@ def _get_query_str(params):
                 apis = params.get(cp.API_IDS, '')
                 api_list = apis.split(',')
             # SPECIAL TEMPORARY KLUDGE TIME:
-            if rparams.FILTER in params and params[rparams.FILTER]:
-                params[rparams.MISSING_DATA] = params[rparams.FILTER]
-                del params[rparams.FILTER]
+            if rparam.FILTER in params and params[rparam.FILTER]:
+                params[rparam.MISSING_DATA] = params[rparam.FILTER]
+                del params[rparam.FILTER]
             ret = _make_query_str(api_list,
                                   client_req,
                                   params.get(FREQ, ''),
                                   params.get(ORIGIN, ''),
-                                  params.get(SORT, ''),
-                                  params.get(rparams.MISSING_DATA, ''))
+                                  params.get(rparam.SORT, ''),
+                                  params.get(rparam.MISSING_DATA, ''))
     return ret
 
 
@@ -125,9 +121,9 @@ def _add_post_join(
     aql_dct[aqlp.POST_JOIN] = {}
     if client_req:
         if missing_data and missing_data != NO_FILTER:
-            aql_dct[aqlp.POST_JOIN][rparams.MISSING_DATA] = missing_data
+            aql_dct[aqlp.POST_JOIN][rparam.MISSING_DATA] = missing_data
         if sort:
-            aql_dct[aqlp.POST_JOIN][SORT] = sort
+            aql_dct[aqlp.POST_JOIN][rparam.SORT] = sort
     if not aql_dct[aqlp.POST_JOIN]:
         aql_dct.pop(aqlp.POST_JOIN)
 

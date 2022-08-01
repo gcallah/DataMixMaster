@@ -24,8 +24,6 @@ TEST_NAME = 'parse test'
 
 TEST_SHIFT = '1D'
 
-VALID_POST_JOIN_DICT = {prs.TITLE: TEST_NAME, prs.SORT: prs.ASC}
-
 GOOD_YAML = """
 ---
  doe: "a deer, a female deer"
@@ -45,78 +43,6 @@ GOOD_YAML = """
 def valid_specs():
     return [{prs.NAME: 'a', prs.RENAME: 'b'},
             {prs.NAME: 'c', prs.RENAME: 'd'}]
-
-
-def test_parse_title():
-    assert isinstance(prs.parse_title('Gone with My Wind'), apj.Title)
-
-
-def test_parse_missing_data():
-    assert isinstance(prs.parse_missing_data(apj.TEST_MD),
-                      apj.MissingData)
-
-
-def test_parse_start():
-    assert isinstance(prs.parse_start('01/01/2000'), apj.Start)
-
-
-def test_parse_orient():
-    assert isinstance(prs.parse_orient(apj.DEF_ORIENT), apj.Orient)
-
-
-def test_parse_sort1():
-    assert isinstance(prs.parse_sort(apj.ASC), apj.Sort)
-
-
-def test_parse_sort2():
-    assert isinstance(prs.parse_sort(apj.DESC), apj.Sort)
-
-
-def test_parse_sort_bad_order():
-    with pytest.raises(ValueError):
-        prs.parse_sort('Not a sort order!')
-
-
-def test_load_yaml():
-    assert prs.load_yaml(GOOD_YAML) is not None
-
-
-def test_parse_post_join_instr():
-    """
-    We only know we should get *some* AQLObject back from a valid instruction.
-    I would like to pick one instruction at random each time we test.
-    But the valid parameters would change, so must devise a clever scheme for
-    this!
-    In the meantime, we'll just use title.
-    """
-    test_instr = prs.TITLE
-    assert isinstance(prs.parse_post_join_instr(test_instr, TEST_NAME),
-                      aent.AQLObject)
-
-
-def test_parse_post_join_bad_instr():
-    """
-    Make sure we get a ValueError for bad instructions.
-    """
-    with pytest.raises(ValueError):
-        prs.parse_post_join_instr('Not an instruction!', TEST_NAME)
-
-
-def test_parse_post_join():
-    """
-    A collection of post-join instructions should result from
-    this parsing.
-    """
-    pj = prs.parse_post_join(VALID_POST_JOIN_DICT)
-    assert isinstance(pj, apj.PostJoin)
-
-
-def test_bad_parse_post_join():
-    """
-    A ValueError should result from this parsing.
-    """
-    with pytest.raises(ValueError):
-        prs.parse_post_join({'a': 'very', 'bad': 'dict'})
 
 
 """
@@ -338,6 +264,10 @@ def test_load_vars():
     yaml = '${X:Z}${A}'
     yaml = prs.load_vars(yaml, **{'A': 'B'})
     assert yaml == 'ZB'
+
+
+def test_load_yaml():
+    assert prs.load_yaml(GOOD_YAML) is not None
 
 
 VALID_YAML = '''

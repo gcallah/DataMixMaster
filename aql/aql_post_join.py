@@ -135,3 +135,68 @@ class PostJoin(aent.AQLDict):
         for k in self.components:
             kwargs[DS] = self.components[k].exec(**kwargs)
         return kwargs
+
+
+"""
+Here are the parsers for these instructions:
+For this next set of parse functions (and many others),
+the object constructors check for good input, so we won't check here.
+"""
+
+
+def parse_missing_data(md_hndlr: str) -> MissingData:
+    return MissingData(md_hndlr)
+
+
+def parse_start(date: str) -> Start:
+    return Start(date)
+
+
+def parse_title(title: str) -> Title:
+    return Title(title)
+
+
+def parse_orient(orient: str) -> Orient:
+    return Orient(orient)
+
+
+def parse_sort(order: str) -> Sort:
+    """
+    `order` must be in sord.get_valid_orders()
+    It appears we allow AQL to be case insensitive
+    """
+    right_case_order = order
+    if sord.get_order_code_case() == sord.LOWER:
+        right_case_order = order.lower()
+    else:
+        right_case_order = order.upper()
+    if right_case_order not in sord.get_valid_orders():
+        raise ValueError(f'Bad sort order in parse_sort: {order=}')
+    return Sort(right_case_order)
+
+
+POST_JOIN_INSTR = {
+    TITLE: parse_title,
+    START: parse_start,
+    aent.MISSING_DATA: parse_missing_data,
+    ORIENT: parse_orient,
+    SORT: parse_sort
+}
+
+
+def parse_post_join_instr(instr, param):
+    if instr not in POST_JOIN_INSTR:
+        raise ValueError(f"Unknown post-join instr: {instr}")
+    return POST_JOIN_INSTR[instr](param)
+
+
+def parse_post_join(section: dict) -> aent.AQLDict:
+    """
+    A post-join section is a dict of post-join instructions.
+    """
+    if not section:
+        raise ValueError("Post-join contains no post-join instr.")
+    pj_instrs = dict()
+    for instr, param in section.items():
+        pj_instrs[instr] = parse_post_join_instr(instr, param)
+    return PostJoin(POST_JOIN, pj_instrs)

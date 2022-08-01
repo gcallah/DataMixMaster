@@ -10,8 +10,6 @@ from typing import Union
 
 import yaml
 
-import datasource.sort_order as sord
-
 from common.log import log_info
 
 import aql.aql_entities as aent
@@ -20,55 +18,11 @@ import aql.aql_post_join as apj
 import aql.aql_query as aqry
 import aql.col_transforms as ctrn
 
-ASC = sord.ASC
 sample_valid_close = aent.sample_valid_close
 sample_func = aent.sample_func
 
 FREQ = aent.FREQ
 ORIGIN = aent.ORIGIN
-
-
-"""
-For this next set of parse functions (and many others below),
-the object constructors check for good input, so we won't check here.
-"""
-
-
-def parse_missing_data(md_hndlr: str) -> apj.MissingData:
-    return apj.MissingData(md_hndlr)
-
-
-def parse_start(date: str) -> apj.Start:
-    return apj.Start(date)
-
-
-def parse_title(title: str) -> apj.Title:
-    return apj.Title(title)
-
-
-def parse_orient(orient: str) -> apj.Orient:
-    return apj.Orient(orient)
-
-
-START = apj.START
-TITLE = apj.TITLE
-ORIENT = apj.ORIENT
-SORT = apj.SORT
-
-
-def parse_sort(order: str) -> apj.Sort:
-    """
-    `order` must be in sord.get_valid_orders()
-    It appears we allow AQL to be case insensitive
-    """
-    right_case_order = order
-    if sord.get_order_code_case() == sord.LOWER:
-        right_case_order = order.lower()
-    else:
-        right_case_order = order.upper()
-    if right_case_order not in sord.get_valid_orders():
-        raise ValueError(f'Bad sort order in parse_sort: {order=}')
-    return apj.Sort(right_case_order)
 
 
 def parse_rename(new_name: str) -> ctrn.RenameColTI:
@@ -343,33 +297,6 @@ def parse_consts(section: None) -> aent.AQLDict:
     return aent.AQLDict(aqlp.CONSTS, {aqlp.CONSTS: aent.AQLObject(section)})
 
 
-POST_JOIN_INSTR = {
-    TITLE: parse_title,
-    START: parse_start,
-    aent.MISSING_DATA: parse_missing_data,
-    ORIENT: parse_orient,
-    SORT: parse_sort
-}
-
-
-def parse_post_join_instr(instr, param):
-    if instr not in POST_JOIN_INSTR:
-        raise ValueError(f"Unknown post-join instr: {instr}")
-    return POST_JOIN_INSTR[instr](param)
-
-
-def parse_post_join(section: dict) -> aent.AQLDict:
-    """
-    A post-join section is a dict of post-join instructions.
-    """
-    if not section:
-        raise ValueError("Post-join contains no post-join instr.")
-    pj_instrs = dict()
-    for instr, param in section.items():
-        pj_instrs[instr] = parse_post_join_instr(instr, param)
-    return apj.PostJoin(apj.POST_JOIN, pj_instrs)
-
-
 def replace_var_w_no_default(yaml_str: str, **kwargs) -> str:
     """
     Expressions of the form ${VAR} are replaced by the kwargs variable
@@ -423,7 +350,7 @@ SECTION_PARSERS = {
     aqlp.CONSTS: parse_consts,
     aqlp.BEFORE_QUERIES: parse_before_queries,
     aqry.QUERIES: parse_queries,
-    aqlp.POST_JOIN: parse_post_join
+    aqlp.POST_JOIN: apj.parse_post_join
 }
 
 
