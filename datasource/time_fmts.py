@@ -301,3 +301,11 @@ def stripday(date: str, fmt: str):
     Get day from string.
     """
     return str(time.strptime(str(date), fmt).tm_mday).zfill(2)
+
+
+def month_name_to_num(month_nm: str) -> str:
+    try:
+        month_num = str(dt.datetime.strptime(month_nm, '%B').month)
+    except Exception:
+        raise ValueError(f'Bad arg to month_name_to_num: {month_nm=}')
+    return month_num.zfill(2)

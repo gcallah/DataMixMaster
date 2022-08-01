@@ -160,9 +160,9 @@ class DataSet(object):
         elif isinstance(cols, ColSet):
             self.cols = cols
         else:
-            raise(TypeError(f'Bad type for DataSet cols: {type(cols)=}'))
+            raise TypeError(f'Bad type for DataSet cols: {type(cols)=}')
         if not dtyp.is_valid_dtype(dtype):
-            raise(ValueError(f'Bad value for dtype: {dtype=}'))
+            raise ValueError(f'Bad value for dtype: {dtype=}')
         self.dtype = dtype
         # This ridiculous bit of freq instancing should go away soon!
         # if freq is None:
@@ -487,35 +487,10 @@ class DataSet(object):
 
     def strip_nan(self):
         """
-        Remove rows with NaN entries from top and bottom.
-        Rows with NaNs "in the middle" will remain.
-        We must return self to use this as a filter!
+        Remove rows with NaN entries from dataframe.
         """
-        self._remove_nan_from_top()
-        self._remove_nan_from_bottom()
+        self.dframe.drop_bad_data_rows()
         return self
-
-    def _remove_nan_from_top(self):
-        """
-        Support for strip_nan().
-        Remove rows with NaN from the top of the DataFrame until a row
-        is reached without a NaN entry.
-        """
-        for index, row in self.dframe.iterrows():
-            if row.isnull().values.any():
-                self.dframe.drop_row(index)
-                continue
-
-    def _remove_nan_from_bottom(self):
-        """
-        Support for strip_nan().
-        Remove rows with NaN from the bottom of the DataFrame until a row
-        without a NaN entry is reached.
-        Q: Are these two reversals expensive?
-        """
-        self.dframe.reverse_rows()
-        self._remove_nan_from_top()
-        self.dframe.reverse_rows()
 
     def orient(self, orientation: str):
         """
@@ -846,13 +821,6 @@ TEST_DS1 = DataSet(TEST_DS1_NM, dfr.TEST_DFR, frq.MONTHLY,
 # An empty AQL program will return this:
 EMPTY_DS_NAME = 'Empty DataSet'
 EMPTY_DATA_SET = DataSet(EMPTY_DS_NAME, dfr.EMPTY_DATA_FRAME, frq.MONTHLY)
-
-
-def get_test_dseries(dsers: dsrs.DataSeries):
-    """
-    Does a deepcopy so one test doesn't f*(& up another one.
-    """
-    return copy.deepcopy(dsers)
 
 
 def get_test_dset(dset: DataSet):

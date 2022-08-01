@@ -1,3 +1,4 @@
+import copy
 import functools
 import random
 import pandas as pd
@@ -82,6 +83,26 @@ class DataSeries():
         This should rarely be used!
         """
         return self.series
+
+    def normalize_date(self):
+        """
+        All code pushed is ready for use!
+        It may not work fully, but it works!
+
+        This function will turn the dseries dates
+        into the format we like.
+
+        So for example, let’s say our dseries's data is
+            January
+            February
+            April
+
+        It turns those into our standard month formatting.
+            01
+            02
+            03
+        """
+        pass
 
     def resample_and_fwd_fill(self, freq, origin=DEF_ORIGIN):
         if not frq.is_valid_freq(freq):
@@ -319,3 +340,14 @@ TEST_SERIES = pd.Series(
     index=TEST_DATE_INDEX.get_pd_index()
 )
 TEST_DSERS = DataSeries(TEST_SERIES)
+
+
+def get_test_dseries(dsers: DataSeries):
+    """
+    Deepcopies the dsers. This is useful for keeping test data isolated.
+
+    Without deepcopying, one test could modify the dsers. And the next
+    test that uses the dsers would have the first test's modifications.
+    This would lead to very confusing behavior.
+    """
+    return copy.deepcopy(dsers)

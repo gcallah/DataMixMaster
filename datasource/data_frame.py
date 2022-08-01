@@ -149,6 +149,9 @@ class DataFrame():
         """
         self.pd_df.query(cond, inplace=True)
 
+    def drop_bad_data_rows(self):
+        self.pd_df.dropna(inplace=True)
+
     def filter_start(self, start):
         """
         Filter out rows where index < start.

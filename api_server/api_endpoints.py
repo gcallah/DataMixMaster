@@ -97,7 +97,7 @@ COUNTRIES = '/Countries'
 STYPES = '/STypes'
 KEY_TYPES = '/KeyTypes'
 DOMAINS = '/Domains'
-MISSING_DATA = '/MissingData'
+MDATA_EP = '/MissingData'
 HELLO = '/hello'
 CHECKOUT_SESSION = f'/checkout_session/{CREATE}'
 PAY_PROV_WEBHOOK = '/pay_prov_webhook'
@@ -152,7 +152,7 @@ CATS_W_NS = f'/{API_TYPES}{CATS}'
 COUNTRIES_W_NS = f'/{API_TYPES}{COUNTRIES}'
 KEY_TYPES_W_NS = f'/{API_TYPES}{KEY_TYPES}'
 STYPES_W_NS = f'/{API_TYPES}{STYPES}'
-MISSING_DATA_W_NS = f'/{API_TYPES}{MISSING_DATA}'
+MISSING_DATA_W_NS = f'/{API_TYPES}{MDATA_EP}'
 CREATE_API_W_NS = f'/{ADD_API}{CREATE_API}'
 API_FORM_W_NS = f'/{ADD_API}{API_FORM}'
 API_FORM_LIST_W_NS = f'/{ADD_API}{API_FORM}/{LIST}'
@@ -160,7 +160,6 @@ API_FORM_LIST_W_NS = f'/{ADD_API}{API_FORM}/{LIST}'
 # For the frontend:
 ENDPOINTS_MAP = {
     # These first two are being re-considered:
-    'Navbar': '/menubar',
     'QueryForm': '/query/form',
     'APIs': f'/{APIS}',
     'AddAPI-form': API_FORM_W_NS,
@@ -597,7 +596,7 @@ class FreqMap(Resource):
 MISSING_DATA_MAP = 'Missing Data Map'
 
 
-@api_types.route(f'{MISSING_DATA}/{MAP}')
+@api_types.route(f'{MDATA_EP}/{MAP}')
 class MissingDataMap(Resource):
     """
     This endpoint maps key types to their meaning in English.
@@ -831,9 +830,11 @@ class FetchData(Resource):
                              'dataset.',
                      rq.ORIGIN: 'A date the data should pass through.',
                      rq.SORT: f'The sort order: {sord.get_valid_orders()}',
-                     rq.FILTER: f"Which rows should be filtered, if any. "
-                                f"Currently two options are supported: "
-                                f"{rq.STRIP_NAN} and {rq.NO_FILTER}."})
+                     rq.MISSING_DATA: 'What we should do with missing data.'
+                                      'Currently two options are supported: '
+                                      f'{rq.STRIP_NAN} and {rq.NO_FILTER}.',
+                     rq.FILTER: 'Now despised, should substitute '
+                                f'{rq.MISSING_DATA}'})
     def get(self):
         """
         Create a report.

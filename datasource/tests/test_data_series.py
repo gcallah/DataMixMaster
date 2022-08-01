@@ -12,7 +12,7 @@ import datasource.data_series as dsrs
 
 @pytest.fixture(scope='function')
 def new_dsrs():
-    return dsrs.DataSeries(dsrs.TEST_SERIES)
+    return dsrs.get_test_dseries(dsrs.TEST_DSERS)
 
 
 def test_good_init():
@@ -52,3 +52,10 @@ def test_get_pd_series():
 def test_get_values():
     for i, val in enumerate(dsrs.TEST_DSERS.get_values()):
         assert val == dsrs.TEST_DATA_LIST[i]
+
+
+@pytest.mark.skip('This test is under development ...')
+def test_normalized_date():
+    time_format = 'To be defined ...'
+    ret = dsrs.normalized_date(dsrs.TEST_DSERS, time_format)
+    assert isinstance(ret, dsrs.DataSeries)

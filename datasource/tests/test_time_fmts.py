@@ -173,3 +173,21 @@ def test_stripday():
 def test_stripday_zero_fill():
     day = tfmt.stripday('12-1-2021', '%m-%d-%Y')
     assert day == '01'
+
+
+def test_month_name_to_num():
+    """
+    The month names and numbers should be pretty stable, so
+    I feel safe hard-coding them here!
+    We can pretty much assume if Jan and Dec work, the rest will
+    also, pending future trouble.
+    """
+    month_num = tfmt.month_name_to_num('January')
+    assert month_num == '01'
+    month_num = tfmt.month_name_to_num('December')
+    assert month_num == '12'
+
+
+def test_month_name_to_num_bad_month():
+    with pytest.raises(ValueError):
+        tfmt.month_name_to_num("This ain't a month name in any language!")

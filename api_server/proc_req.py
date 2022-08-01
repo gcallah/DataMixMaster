@@ -13,11 +13,10 @@ import common.str_utils as sutl
 import common.log as lg
 import common.params as cp
 
-from aql.aql_entities import (
-    QUERIES, BEFORE_QUERIES, ID, POST_JOIN
-)
+import aql.aql_prog as aqlp
+import aql.aql_query as aqry
 from aql.parse import (
-    parse_aql, FILTER, ORIGIN, SORT, FREQ
+    parse_aql, SORT, FREQ, ORIGIN
 )
 import aql.implemented as impl
 import aql as aql
@@ -25,6 +24,7 @@ from exceptions.exceptions import (
     ExceptionWithCodeAndMsg,
 )
 import report.data_set as ds
+import report.rpt_params as rparams
 
 # subprocess response from the rest of stdout
 RESP_SEP = '|?|'
@@ -71,12 +71,16 @@ def _get_query_str(params):
             else:
                 apis = params.get(cp.API_IDS, '')
                 api_list = apis.split(',')
+            # SPECIAL TEMPORARY KLUDGE TIME:
+            if rparams.FILTER in params and params[rparams.FILTER]:
+                params[rparams.MISSING_DATA] = params[rparams.FILTER]
+                del params[rparams.FILTER]
             ret = _make_query_str(api_list,
                                   client_req,
                                   params.get(FREQ, ''),
                                   params.get(ORIGIN, ''),
                                   params.get(SORT, ''),
-                                  params.get(FILTER, ''))
+                                  params.get(rparams.MISSING_DATA, ''))
     return ret
 
 
@@ -100,15 +104,15 @@ def _make_query_str(
         freq: Optional[str] = None,
         origin: Optional[str] = None,
         sort: Optional[str] = None,
-        filtr: Optional[str] = None
+        missing_data: Optional[str] = None
 ):
     aql_dct = {}
     if freq:
-        aql_dct[BEFORE_QUERIES] = {FREQ: freq}
+        aql_dct[aqlp.BEFORE_QUERIES] = {FREQ: freq}
     if origin:
-        aql_dct[BEFORE_QUERIES][ORIGIN] = origin
-    aql_dct[QUERIES] = [{ID: id_} for id_ in api_ids]
-    _add_post_join(aql_dct, client_req, sort, filtr)
+        aql_dct[aqlp.BEFORE_QUERIES][ORIGIN] = origin
+    aql_dct[aqry.QUERIES] = [{aqry.ID: id_} for id_ in api_ids]
+    _add_post_join(aql_dct, client_req, sort, missing_data)
     return yaml.dump(aql_dct)
 
 
@@ -116,16 +120,16 @@ def _add_post_join(
         aql_dct,
         client_req: Optional[bool] = None,
         sort: Optional[str] = None,
-        filtr: Optional[str] = None
+        missing_data: Optional[str] = None
 ):
-    aql_dct[POST_JOIN] = {}
+    aql_dct[aqlp.POST_JOIN] = {}
     if client_req:
-        if filtr != NO_FILTER:
-            aql_dct[POST_JOIN][FILTER] = filtr or STRIP_NAN
+        if missing_data and missing_data != NO_FILTER:
+            aql_dct[aqlp.POST_JOIN][rparams.MISSING_DATA] = missing_data
         if sort:
-            aql_dct[POST_JOIN][SORT] = sort
-    if not aql_dct[POST_JOIN]:
-        aql_dct.pop(POST_JOIN)
+            aql_dct[aqlp.POST_JOIN][SORT] = sort
+    if not aql_dct[aqlp.POST_JOIN]:
+        aql_dct.pop(aqlp.POST_JOIN)
 
 
 def _get_query_str_and_params(params: dict):
