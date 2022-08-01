@@ -6,6 +6,7 @@ Module dealing with AQL post join instructions.
 import datasource.sort_order as sord
 import datasource.data_frame as dfr
 import datasource.time_fmts as tfmt
+import datasource.missing_data as md
 import report.rpt_params as rparam
 import aql.aql_entities as aent
 
@@ -96,19 +97,14 @@ class Start(aent.AQLField):
         return kwargs[DS].filter_start(self.value)
 
 
-VALID_MD_HANDLERS = [STRIP_NAN]
-
-
-def is_valid_md_handler(md_handler):
-    return md_handler in VALID_MD_HANDLERS
-
-
 class MissingData(aent.AQLField):
     """
     How do we handle missing data?
     """
     def __init__(self, md_handler):
-        if not is_valid_md_handler(md_handler):
+        if md_handler == STRIP_NAN:  # temporary kludge!
+            md_handler = md.REMOVE
+        if not md.is_valid_md_handling(md_handler):
             raise ValueError(f'Bad param in MissingData: {md_handler=}')
         super().__init__(MISSING_DATA, md_handler)
 
@@ -118,8 +114,10 @@ class MissingData(aent.AQLField):
         """
         aent._check_for_data_set(self.name, kwargs)
         dset = kwargs[DS]
-        if self.value == STRIP_NAN:
+        if self.value == md.REMOVE:
             dset.strip_nan()
+        else:
+            dset.fill_missing_data(method=self.value)
         return dset
 
 

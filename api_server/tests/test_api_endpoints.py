@@ -17,7 +17,7 @@ import pytest
 import data.apis as apis
 import datasource.freq as frq
 import datasource.data_source_repo as dsrc_repo
-import report.missing_data as md
+import datasource.missing_data as md
 from common.params import API_IDS
 import api_server.api_endpoints as ep
 

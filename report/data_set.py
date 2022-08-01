@@ -485,6 +485,9 @@ class DataSet(object):
         self.dframe.filter_start(start)
         return self
 
+    def fill_missing_data(self, method):
+        self.dframe.fill_missing_data(method)
+
     def strip_nan(self):
         """
         Remove rows with NaN entries from dataframe.

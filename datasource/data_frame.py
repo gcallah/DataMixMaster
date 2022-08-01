@@ -18,9 +18,11 @@ import datasource.data_series as dsrs
 import datasource.discover_key as dkey
 import datasource.dtype as dtyp
 import datasource.freq as frq
+import datasource.missing_data as md
 import datasource.primary_key as pk
 import datasource.time_fmts as tfmt
 import datasource.sort_order as sord
+
 
 # Pandas constants:
 IDX_AXIS = 0
@@ -151,6 +153,14 @@ class DataFrame():
 
     def drop_bad_data_rows(self):
         self.pd_df.dropna(inplace=True)
+
+    def fill_missing_data(self, method):
+        if method == md.ZERO:
+            self.pd_df.fillna(value=0.0, inplace=True)
+        elif method == md.PREV:
+            self.pd_df.fillna(method='ffill', inplace=True)
+        elif method == md.NEXT:
+            self.pd_df.fillna(method='bfill', inplace=True)
 
     def filter_start(self, start):
         """

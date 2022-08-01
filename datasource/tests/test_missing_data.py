@@ -2,7 +2,7 @@
 """
 Tests for our missing data handlers module.
 """
-import report.missing_data as md
+import datasource.missing_data as md
 
 PREV_VAL = 1
 NEXT_VAL = 2
