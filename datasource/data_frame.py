@@ -155,6 +155,7 @@ class DataFrame():
         self.pd_df.dropna(inplace=True)
 
     def fill_missing_data(self, method):
+        print(f'Filling with {method=}')
         if method == md.ZERO:
             self.pd_df.fillna(value=0.0, inplace=True)
         elif method == md.PREV:
@@ -478,19 +479,21 @@ TEST_DSERS = dsrs.TEST_DSERS
 
 TEST_START_DATE = di.TEST_START_DATE
 TEST_DFR_LEN = di.TEST_DFR_LEN
-TEST_COL_NM = di.TEST_COL_NM
+TEST_COL_NM = dsrs.TEST_COL_NM
 
 TEST_DATE_INDEX = di.TEST_DATE_INDEX
 
-TEST_PD_DF = pd.DataFrame(columns=[TEST_COL_NM],
-                          data=[1, 2],
-                          index=deepcopy(TEST_DATE_INDEX).get_pd_index())
-
 TEST_DFR_VAL1 = 1
 TEST_DFR_VAL2 = 2
+
+TEST_PD_DF = pd.DataFrame(columns=[TEST_COL_NM],
+                          data=[TEST_DFR_VAL1, TEST_DFR_VAL2],
+                          index=deepcopy(TEST_DATE_INDEX).get_pd_index())
+
 TEST_LAST_VAL = TEST_DFR_VAL2
 TEST_DFR = DataFrame(cols=[TEST_COL_NM],
                      data=[TEST_DFR_VAL1, TEST_DFR_VAL2],
                      index=deepcopy(TEST_DATE_INDEX))
+
 # We return this from an empty AQL program:
 EMPTY_DATA_FRAME = DataFrame()

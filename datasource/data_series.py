@@ -329,7 +329,7 @@ def s2l_col(colmn: col.Col,  # noqa CFQ002
 
 
 TEST_START_DATE = di.TEST_START_DATE
-TEST_COL_NM = di.TEST_COL_NM
+TEST_COL_NM = 'a'
 TEST_DATA_LIST = [1, 2]
 
 TEST_DATE_INDEX = di.TEST_DATE_INDEX

@@ -14,6 +14,11 @@ DESCR = 'description'
 HANDLER = 'handler'
 
 
+"""
+I think these handlers will go away and we will use Pandas methods!
+"""
+
+
 def remove(prev_val, next_val):
     """
     We will use a return of `None` as a sign to remove the row.
@@ -49,15 +54,15 @@ MD_HANDLERS = {
     REMOVE:
         {DESCR: 'Remove the row with missing data',
          HANDLER: remove},
-    NAN:
-        {DESCR: 'Insert a NaN (not a number)',
-         HANDLER: use_nan},
+    # NAN:
+    #     {DESCR: 'Insert a NaN (not a number)',
+    #      HANDLER: use_nan},
+    # INTER:
+    #     {DESCR: 'Interpolate between surrounding values',
+    #      HANDLER: interpolate},
     ZERO:
         {DESCR: 'Insert a zero',
          HANDLER: use_zero},
-    INTER:
-        {DESCR: 'Interpolate between surrounding values',
-         HANDLER: interpolate},
     PREV:
         {DESCR: 'Use the previous value',
          HANDLER: use_prev},

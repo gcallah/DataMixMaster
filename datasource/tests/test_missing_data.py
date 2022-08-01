@@ -14,7 +14,7 @@ def test_get_missing_data_map():
 
 
 def test_is_valid_md_handling():
-    assert md.is_valid_md_handling(md.NAN)
+    assert md.is_valid_md_handling(md.REMOVE)
 
 
 def test_is_not_valid_md_handling():
