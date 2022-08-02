@@ -540,7 +540,7 @@ def test_fill_missing_data_prev(new_dset_w_nan):
     """
     new_dset_w_nan.fill_missing_data(md.PREV)
     new_val = new_dset_w_nan.get_val(dfr.TEST_COL_NM, ds.NAN_ROW)
-    assert new_val == dfr.TEST_DFR_VAL1
+    assert new_val == ds.NAN_TEST_VAL_PREV
 
 
 def test_fill_missing_data_next(new_dset_w_nan):
@@ -549,6 +549,6 @@ def test_fill_missing_data_next(new_dset_w_nan):
     """
     new_dset_w_nan.fill_missing_data(md.NEXT)
     new_val = new_dset_w_nan.get_val(dfr.TEST_COL_NM, ds.NAN_ROW)
-    assert new_val == dfr.TEST_DFR_VAL2
+    assert new_val == ds.NAN_TEST_VAL_NEXT
 
 

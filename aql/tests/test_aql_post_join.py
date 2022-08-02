@@ -49,6 +49,16 @@ def new_missing_data_zero():
     return apj.MissingData(md.ZERO)
 
 
+@pytest.fixture(scope='function')
+def new_missing_data_next():
+    return apj.MissingData(md.NEXT)
+
+
+@pytest.fixture(scope='function')
+def new_missing_data_prev():
+    return apj.MissingData(md.PREV)
+
+
 def test_miss_data_init():
     """
     We must construct this with a valid filter.
@@ -82,6 +92,28 @@ def test_miss_data_exec_zero(new_missing_data_zero, new_dset_w_nan):
               aent.DSS: [new_dset_w_nan]}
     new_ds = new_missing_data_zero.exec(**kwargs)
     assert new_ds.get_val(ds.TEST_COL_NM, ds.NAN_ROW) == 0.0
+
+
+def test_miss_data_exec_prev(new_missing_data_prev, new_dset_w_nan):
+    """
+    This one should use the previous value for the NaN entry.
+    """
+    kwargs = {aent.DS: new_dset_w_nan,
+              aent.DSS: [new_dset_w_nan]}
+    new_ds = new_missing_data_prev.exec(**kwargs)
+    # check that we got the previous entry:
+    assert new_ds.get_val(ds.TEST_COL_NM, ds.NAN_ROW) == ds.NAN_TEST_VAL_PREV
+
+
+def test_miss_data_exec_next(new_missing_data_next, new_dset_w_nan):
+    """
+    This one should use the next value for the NaN entry.
+    """
+    kwargs = {aent.DS: new_dset_w_nan,
+              aent.DSS: [new_dset_w_nan]}
+    new_ds = new_missing_data_next.exec(**kwargs)
+    # check that we got the next entry:
+    assert new_ds.get_val(ds.TEST_COL_NM, ds.NAN_ROW) == ds.NAN_TEST_VAL_NEXT
 
 
 def test_miss_data_exec_leave(new_missing_data_leave, new_dset_w_nan):

@@ -834,11 +834,13 @@ TEST_DSET_DESCR = 'test dset descr'
 # these refer to test_dset_w_nan:
 ROWS_WO_NANS = 2
 NAN_ROW = 1
+NAN_TEST_VAL_PREV = dfr.TEST_DFR_VAL1
+NAN_TEST_VAL_NEXT = dfr.TEST_DFR_VAL2
 
 
 def test_dset_w_nan():
     dframe = dfr.DataFrame(cols=[TEST_COL_NM],
-                           data=[dfr.TEST_DFR_VAL1, np.nan, dfr.TEST_DFR_VAL2],
+                           data=[NAN_TEST_VAL_PREV, np.nan, NAN_TEST_VAL_NEXT],
                            index=deepcopy(di.TEST_DATE_INDEX3))
     return DataSet('Test dset with NaN', dframe, frq.MONTHLY,
                    descr="test", dtype=dtyp.TIME_SERIES,
