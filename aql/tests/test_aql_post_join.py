@@ -35,7 +35,7 @@ def new_sort():
 
 
 @pytest.fixture(scope='function')
-def new_missing_data():
+def new_missing_data_remove():
     return apj.MissingData(md.REMOVE)
 
 
@@ -59,13 +59,14 @@ def test_miss_data_bad_init():
         apj.MissingData('Not a filter')
 
 
-def test_miss_data_exec(new_missing_data):
-    assert isinstance(new_missing_data.exec(**GOOD_DS_KWARGS), aent.DataSet)
+def test_miss_data_exec(new_missing_data_remove):
+    assert isinstance(new_missing_data_remove.exec(**GOOD_DS_KWARGS),
+                      aent.DataSet)
 
 
-def test_miss_data_exec_bad_kwargs(new_missing_data):
+def test_miss_data_exec_bad_kwargs(new_missing_data_remove):
     with pytest.raises(ValueError):
-        new_missing_data.exec(floobie='woobie', scooby='doo')
+        new_missing_data_remove.exec(floobie='woobie', scooby='doo')
 
 
 def test_miss_data_exec_leave(new_missing_data_leave, new_dset_w_nan):
@@ -76,6 +77,18 @@ def test_miss_data_exec_leave(new_missing_data_leave, new_dset_w_nan):
               aent.DSS: [new_dset_w_nan]}
     new_ds = new_missing_data_leave.exec(**kwargs)
     assert new_ds == new_dset_w_nan
+
+
+def test_miss_data_exec_remove(new_missing_data_remove, new_dset_w_nan):
+    """
+    This one should leave the dataset as is.
+    """
+    kwargs = {aent.DS: new_dset_w_nan,
+              aent.DSS: [new_dset_w_nan]}
+    old_len = len(new_dset_w_nan)
+    new_ds = new_missing_data_remove.exec(**kwargs)
+    # assert we removed at least one row:
+    assert len(new_ds) < old_len
 
 
 def test_orient_init():
