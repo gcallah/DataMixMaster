@@ -7,15 +7,17 @@ import copy
 import os
 from copy import deepcopy
 import pathlib
+
+import numpy as np
 import pytest
 
 import datasource.domain as dom
 import datasource.dtype as dtyp
 import datasource.freq as frq
-import datasource.primary_key as pk
-import datasource.time_fmts as tfmt
 import datasource.date_index as di
 import datasource.data_frame as dfr
+import datasource.missing_data as md
+import datasource.sort_order as sord
 import report.data_set as ds
 
 from datasource.col import Col
@@ -32,6 +34,24 @@ ABS_ERROR_TOL = .01
 CUMULATIVE_DOM = dom.Domain(dom.CUMULATIVE)
 TOTAL_DOM = dom.Domain(dom.TOTAL)
 PCNT_CHANGE_DOM = dom.Domain(dom.PCNT_CHANGE)
+
+# these refer to new_dset_w_nan:
+ROWS_WO_NANS = 2
+NAN_ROW = 1
+
+
+@pytest.fixture(scope='function')
+def new_dset_w_nan():
+    dframe = dfr.DataFrame(cols=[dfr.TEST_COL_NM],
+                           data=[dfr.TEST_DFR_VAL1, np.nan, dfr.TEST_DFR_VAL2],
+                           index=deepcopy(di.TEST_DATE_INDEX3))
+    return DataSet('Test dset with NaN', dframe, frq.MONTHLY,
+                   descr="test", dtype=dtyp.TIME_SERIES,
+                   order=sord.ASC,
+                   cols=[Col(name=TEST_COL_NM,
+                             type_=dfr.FLOAT64,
+                             footnotes=dict())])
+
 
 TEST_COL_NM = 'a'
 
@@ -351,7 +371,8 @@ def test_s2l_cumulative():
     dset = copy.deepcopy(ds.TEST_DS1)
     dset.get_col_by_nm(dfr.TEST_COL_NM).domain = CUMULATIVE_DOM
     dset.shorter_time_to_longer(freq_str=frq.ANNUALLY)
-    assert dset.get_val(dfr.TEST_COL_NM, ds.TEST_START_DATE) == ds.TEST_DS1_VAL2
+    assert dset.get_val(dfr.TEST_COL_NM,
+                        ds.TEST_START_DATE) == ds.TEST_DS1_VAL2
 
 
 def test_s2l_pcnt_change():
@@ -368,7 +389,8 @@ def test_s2l_pcnt_change():
     )
     dset.get_col_by_nm(dfr.TEST_COL_NM).domain = PCNT_CHANGE_DOM
     dset.shorter_time_to_longer(freq_str=frq.QUARTERLY)
-    assert 0.495 == pytest.approx(dset.get_val(dfr.TEST_COL_NM, ds.TEST_START_DATE),
+    assert 0.495 == pytest.approx(dset.get_val(dfr.TEST_COL_NM,
+                                               ds.TEST_START_DATE),
                                   ABS_ERROR_TOL)
     assert 1.680 == pytest.approx(
         dset.get_val(dfr.TEST_COL_NM, '2020-04-01'), ABS_ERROR_TOL
@@ -424,7 +446,8 @@ def test_l2s_pcnt_change():
     )
     dset.get_col_by_nm(dfr.TEST_COL_NM).domain = PCNT_CHANGE_DOM
     dset.longer_time_to_shorter(freq_str=frq.DAILY)
-    assert 0.003 == pytest.approx(dset.get_val(dfr.TEST_COL_NM, ds.TEST_START_DATE),
+    assert 0.003 == pytest.approx(dset.get_val(dfr.TEST_COL_NM,
+                                               ds.TEST_START_DATE),
                                   abs=ABS_ERROR_TOL)
     assert 0.016 == pytest.approx(dset.get_val(dfr.TEST_COL_NM, '2020-02-01'),
                                   abs=ABS_ERROR_TOL)
@@ -505,3 +528,39 @@ def test_closed_left():
     Test that we can adjust which end interval will be closed as we downsample.
     """
     pass
+
+
+def test_remove_missing_data(new_dset_w_nan):
+    """
+    Remove NaN rows.
+    """
+    new_dset_w_nan.fill_missing_data(md.REMOVE)
+    assert len(new_dset_w_nan) == ROWS_WO_NANS
+
+
+def test_fill_missing_data_zero(new_dset_w_nan):
+    """
+    Fill NaNs with 0.0.
+    """
+    new_dset_w_nan.fill_missing_data(md.ZERO)
+    assert new_dset_w_nan.get_val(dfr.TEST_COL_NM, NAN_ROW) == 0.0
+
+
+def test_fill_missing_data_prev(new_dset_w_nan):
+    """
+    Fill NaNs with previous value.
+    """
+    new_dset_w_nan.fill_missing_data(md.PREV)
+    new_val = new_dset_w_nan.get_val(dfr.TEST_COL_NM, NAN_ROW)
+    assert new_val == dfr.TEST_DFR_VAL1
+
+
+def test_fill_missing_data_next(new_dset_w_nan):
+    """
+    Fill NaNs with next value.
+    """
+    new_dset_w_nan.fill_missing_data(md.NEXT)
+    new_val = new_dset_w_nan.get_val(dfr.TEST_COL_NM, NAN_ROW)
+    assert new_val == dfr.TEST_DFR_VAL2
+
+

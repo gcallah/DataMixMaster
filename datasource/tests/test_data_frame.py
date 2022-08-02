@@ -23,6 +23,9 @@ import datasource.missing_data as md
 """
 DataFrame tests.
 """
+
+# these refer to new_dframe_w_nan:
+ROWS_WO_NANS = 2
 NAN_ROW = 1
 
 
@@ -61,14 +64,20 @@ def test_is_not_valid_orient():
 
 def test_set_get_item(new_dframe):
     new_dframe[dfr.TEST_COL_NM] = dfr.TEST_DSERS
-    print(f'{dfr.TEST_DSERS.get_values()=}')
-    print(f'{new_dframe[dfr.TEST_COL_NM].get_values()=}')
     assert new_dframe[dfr.TEST_COL_NM] == dfr.TEST_DSERS
+
+
+def test_remove_missing_data(new_dframe_w_nan):
+    """
+    Remove NaN rows.
+    """
+    new_dframe_w_nan.fill_missing_data(md.REMOVE)
+    assert len(new_dframe_w_nan) == ROWS_WO_NANS
 
 
 def test_fill_missing_data_zero(new_dframe_w_nan):
     """
-    Fill NaN with 0.0.
+    Fill NaNs with 0.0.
     """
     new_dframe_w_nan.fill_missing_data(md.ZERO)
     assert new_dframe_w_nan.get_val(dfr.TEST_COL_NM, NAN_ROW) == 0.0
@@ -76,7 +85,7 @@ def test_fill_missing_data_zero(new_dframe_w_nan):
 
 def test_fill_missing_data_prev(new_dframe_w_nan):
     """
-    Fill NaN with previous value.
+    Fill NaNs with previous value.
     """
     new_dframe_w_nan.fill_missing_data(md.PREV)
     new_val = new_dframe_w_nan.get_val(dfr.TEST_COL_NM, NAN_ROW)
@@ -85,7 +94,7 @@ def test_fill_missing_data_prev(new_dframe_w_nan):
 
 def test_fill_missing_data_next(new_dframe_w_nan):
     """
-    Fill NaN with previous value.
+    Fill NaNs with next value.
     """
     new_dframe_w_nan.fill_missing_data(md.NEXT)
     new_val = new_dframe_w_nan.get_val(dfr.TEST_COL_NM, NAN_ROW)
@@ -156,7 +165,6 @@ def test_create_prim_key(new_dframe):
     """
     new_dframe.create_prim_key(dsrc.GOOD_DSRC_JSON)
     dindex = new_dframe.get_index()
-    print(f'{type(dindex)=}')
     assert isinstance(dindex, pd.DatetimeIndex)
 
 

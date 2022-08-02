@@ -151,17 +151,15 @@ class DataFrame():
         """
         self.pd_df.query(cond, inplace=True)
 
-    def drop_bad_data_rows(self):
-        self.pd_df.dropna(inplace=True)
-
     def fill_missing_data(self, method):
-        print(f'Filling with {method=}')
         if method == md.ZERO:
             self.pd_df.fillna(value=0.0, inplace=True)
         elif method == md.PREV:
             self.pd_df.fillna(method='ffill', inplace=True)
         elif method == md.NEXT:
             self.pd_df.fillna(method='bfill', inplace=True)
+        elif method == md.REMOVE:
+            self.pd_df.dropna(inplace=True)
 
     def filter_start(self, start):
         """

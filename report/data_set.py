@@ -486,14 +486,8 @@ class DataSet(object):
         return self
 
     def fill_missing_data(self, method):
+        print(f'passing {method=} to dframe.')
         self.dframe.fill_missing_data(method)
-
-    def strip_nan(self):
-        """
-        Remove rows with NaN entries from dataframe.
-        """
-        self.dframe.drop_bad_data_rows()
-        return self
 
     def orient(self, orientation: str):
         """

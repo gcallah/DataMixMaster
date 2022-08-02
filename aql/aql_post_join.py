@@ -114,10 +114,7 @@ class MissingData(aent.AQLField):
         """
         aent._check_for_data_set(self.name, kwargs)
         dset = kwargs[DS]
-        if self.value == md.REMOVE:
-            dset.strip_nan()
-        else:
-            dset.fill_missing_data(method=self.value)
+        dset.fill_missing_data(method=self.value)
         return dset
 
 
