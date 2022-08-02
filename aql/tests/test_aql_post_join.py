@@ -44,6 +44,11 @@ def new_missing_data_leave():
     return apj.MissingData(md.LEAVE)
 
 
+@pytest.fixture(scope='function')
+def new_missing_data_zero():
+    return apj.MissingData(md.ZERO)
+
+
 def test_miss_data_init():
     """
     We must construct this with a valid filter.
@@ -67,6 +72,16 @@ def test_miss_data_exec(new_missing_data_remove):
 def test_miss_data_exec_bad_kwargs(new_missing_data_remove):
     with pytest.raises(ValueError):
         new_missing_data_remove.exec(floobie='woobie', scooby='doo')
+
+
+def test_miss_data_exec_zero(new_missing_data_zero, new_dset_w_nan):
+    """
+    This one should zero the NaN entry.
+    """
+    kwargs = {aent.DS: new_dset_w_nan,
+              aent.DSS: [new_dset_w_nan]}
+    new_ds = new_missing_data_zero.exec(**kwargs)
+    assert new_ds.get_val(ds.TEST_COL_NM, ds.NAN_ROW) == 0.0
 
 
 def test_miss_data_exec_leave(new_missing_data_leave, new_dset_w_nan):

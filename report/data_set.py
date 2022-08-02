@@ -831,8 +831,13 @@ TEST_DSET_NM = 'test dset'
 TEST_DSET_DESCR = 'test dset descr'
 
 
+# these refer to test_dset_w_nan:
+ROWS_WO_NANS = 2
+NAN_ROW = 1
+
+
 def test_dset_w_nan():
-    dframe = dfr.DataFrame(cols=[dfr.TEST_COL_NM],
+    dframe = dfr.DataFrame(cols=[TEST_COL_NM],
                            data=[dfr.TEST_DFR_VAL1, np.nan, dfr.TEST_DFR_VAL2],
                            index=deepcopy(di.TEST_DATE_INDEX3))
     return DataSet('Test dset with NaN', dframe, frq.MONTHLY,

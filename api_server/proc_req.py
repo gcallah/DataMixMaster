@@ -120,7 +120,7 @@ def _add_post_join(
 ):
     aql_dct[aqlp.POST_JOIN] = {}
     if client_req:
-        if missing_data and missing_data != NO_FILTER:
+        if missing_data:
             aql_dct[aqlp.POST_JOIN][rparam.MISSING_DATA] = missing_data
         if sort:
             aql_dct[aqlp.POST_JOIN][rparam.SORT] = sort

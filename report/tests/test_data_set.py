@@ -35,10 +35,6 @@ CUMULATIVE_DOM = dom.Domain(dom.CUMULATIVE)
 TOTAL_DOM = dom.Domain(dom.TOTAL)
 PCNT_CHANGE_DOM = dom.Domain(dom.PCNT_CHANGE)
 
-# these refer to new_dset_w_nan:
-ROWS_WO_NANS = 2
-NAN_ROW = 1
-
 
 @pytest.fixture(scope='function')
 def new_dset_w_nan():
@@ -527,7 +523,7 @@ def test_remove_missing_data(new_dset_w_nan):
     Remove NaN rows.
     """
     new_dset_w_nan.fill_missing_data(md.REMOVE)
-    assert len(new_dset_w_nan) == ROWS_WO_NANS
+    assert len(new_dset_w_nan) == ds.ROWS_WO_NANS
 
 
 def test_fill_missing_data_zero(new_dset_w_nan):
@@ -535,7 +531,7 @@ def test_fill_missing_data_zero(new_dset_w_nan):
     Fill NaNs with 0.0.
     """
     new_dset_w_nan.fill_missing_data(md.ZERO)
-    assert new_dset_w_nan.get_val(dfr.TEST_COL_NM, NAN_ROW) == 0.0
+    assert new_dset_w_nan.get_val(dfr.TEST_COL_NM, ds.NAN_ROW) == 0.0
 
 
 def test_fill_missing_data_prev(new_dset_w_nan):
@@ -543,7 +539,7 @@ def test_fill_missing_data_prev(new_dset_w_nan):
     Fill NaNs with previous value.
     """
     new_dset_w_nan.fill_missing_data(md.PREV)
-    new_val = new_dset_w_nan.get_val(dfr.TEST_COL_NM, NAN_ROW)
+    new_val = new_dset_w_nan.get_val(dfr.TEST_COL_NM, ds.NAN_ROW)
     assert new_val == dfr.TEST_DFR_VAL1
 
 
@@ -552,7 +548,7 @@ def test_fill_missing_data_next(new_dset_w_nan):
     Fill NaNs with next value.
     """
     new_dset_w_nan.fill_missing_data(md.NEXT)
-    new_val = new_dset_w_nan.get_val(dfr.TEST_COL_NM, NAN_ROW)
+    new_val = new_dset_w_nan.get_val(dfr.TEST_COL_NM, ds.NAN_ROW)
     assert new_val == dfr.TEST_DFR_VAL2
 
 

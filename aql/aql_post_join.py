@@ -23,7 +23,8 @@ DESC = sord.DESC
 
 MISSING_DATA = rparam.MISSING_DATA
 STRIP_NAN = 'strip_nan'
-TEST_MD = STRIP_NAN
+NO_FILTER = 'no_filter'
+TEST_MD = md.REMOVE
 
 POST_JOIN = 'post-join'
 
@@ -104,6 +105,8 @@ class MissingData(aent.AQLField):
     def __init__(self, md_handler):
         if md_handler == STRIP_NAN:  # temporary kludge!
             md_handler = md.REMOVE
+        elif md_handler == NO_FILTER:  # temporary kludge!
+            md_handler = md.LEAVE
         if not md.is_valid_md_handling(md_handler):
             raise ValueError(f'Bad param in MissingData: {md_handler=}')
         super().__init__(MISSING_DATA, md_handler)
