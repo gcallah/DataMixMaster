@@ -4,6 +4,8 @@ Tests for aql_post_join code.
 
 import pytest
 
+import datasource.missing_data as md
+import report.data_set as ds
 import aql.aql_entities as aent
 import aql.aql_post_join as apj
 
@@ -18,6 +20,11 @@ VALID_POST_JOIN_DICT = {apj.TITLE: 'Some name', apj.SORT: apj.ASC}
 
 
 @pytest.fixture(scope='function')
+def new_dset_w_nan():
+    return ds.test_dset_w_nan()
+
+
+@pytest.fixture(scope='function')
 def new_start():
     return apj.Start('01/01/2020')
 
@@ -29,7 +36,12 @@ def new_sort():
 
 @pytest.fixture(scope='function')
 def new_missing_data():
-    return apj.MissingData(apj.STRIP_NAN)
+    return apj.MissingData(md.REMOVE)
+
+
+@pytest.fixture(scope='function')
+def new_missing_data_leave():
+    return apj.MissingData(md.LEAVE)
 
 
 def test_miss_data_init():
@@ -54,6 +66,16 @@ def test_miss_data_exec(new_missing_data):
 def test_miss_data_exec_bad_kwargs(new_missing_data):
     with pytest.raises(ValueError):
         new_missing_data.exec(floobie='woobie', scooby='doo')
+
+
+def test_miss_data_exec_leave(new_missing_data_leave, new_dset_w_nan):
+    """
+    This one should leave the dataset as is.
+    """
+    kwargs = {aent.DS: new_dset_w_nan,
+              aent.DSS: [new_dset_w_nan]}
+    new_ds = new_missing_data_leave.exec(**kwargs)
+    assert new_ds == new_dset_w_nan
 
 
 def test_orient_init():

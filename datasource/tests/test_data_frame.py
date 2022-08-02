@@ -67,6 +67,16 @@ def test_set_get_item(new_dframe):
     assert new_dframe[dfr.TEST_COL_NM] == dfr.TEST_DSERS
 
 
+def test_leave_missing_data(new_dframe_w_nan):
+    """
+    Leave NaN rows.
+    This ought to leave the dframe the same as it was!
+    """
+    orig_state = deepcopy(new_dframe_w_nan)
+    new_dframe_w_nan.fill_missing_data(md.LEAVE)
+    assert new_dframe_w_nan == orig_state
+
+
 def test_remove_missing_data(new_dframe_w_nan):
     """
     Remove NaN rows.

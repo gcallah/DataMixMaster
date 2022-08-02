@@ -160,6 +160,9 @@ class DataFrame():
             self.pd_df.fillna(method='bfill', inplace=True)
         elif method == md.REMOVE:
             self.pd_df.dropna(inplace=True)
+        elif method == md.LEAVE:
+            # just leave the data as-is!
+            pass
 
     def filter_start(self, start):
         """

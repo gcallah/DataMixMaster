@@ -42,15 +42,7 @@ NAN_ROW = 1
 
 @pytest.fixture(scope='function')
 def new_dset_w_nan():
-    dframe = dfr.DataFrame(cols=[dfr.TEST_COL_NM],
-                           data=[dfr.TEST_DFR_VAL1, np.nan, dfr.TEST_DFR_VAL2],
-                           index=deepcopy(di.TEST_DATE_INDEX3))
-    return DataSet('Test dset with NaN', dframe, frq.MONTHLY,
-                   descr="test", dtype=dtyp.TIME_SERIES,
-                   order=sord.ASC,
-                   cols=[Col(name=TEST_COL_NM,
-                             type_=dfr.FLOAT64,
-                             footnotes=dict())])
+    return ds.test_dset_w_nan()
 
 
 TEST_COL_NM = 'a'
@@ -356,7 +348,7 @@ def test_shorter_time_to_longer_for_total():
     column entries when converting from a shorter time period to a
     longer one.
     """
-    dset = copy.deepcopy(ds.TEST_DS1)
+    dset = deepcopy(ds.TEST_DS1)
     dset.get_col_by_nm(dfr.TEST_COL_NM).domain = TOTAL_DOM
     dset.shorter_time_to_longer(freq_str=frq.ANNUALLY)
     assert dset.get_val(dfr.TEST_COL_NM, ds.TEST_START_DATE) == 3
@@ -368,7 +360,7 @@ def test_s2l_cumulative():
     transforming from shorter time periods to longer ones, we pick
     the last shorter period's value to represent the longer periods value.
     """
-    dset = copy.deepcopy(ds.TEST_DS1)
+    dset = deepcopy(ds.TEST_DS1)
     dset.get_col_by_nm(dfr.TEST_COL_NM).domain = CUMULATIVE_DOM
     dset.shorter_time_to_longer(freq_str=frq.ANNUALLY)
     assert dset.get_val(dfr.TEST_COL_NM,
@@ -454,7 +446,7 @@ def test_l2s_pcnt_change():
 
 
 def test_set_period():
-    dset = copy.deepcopy(ds.TEST_DS1)
+    dset = deepcopy(ds.TEST_DS1)
     dset.set_period(frq.MONTHLY)
     assert dset.get_time_unit() == 'M'
     assert dset.get_time_freq() == 1

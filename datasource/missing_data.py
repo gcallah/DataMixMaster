@@ -4,7 +4,7 @@ What to do with missing data in a data set?
 """
 
 REMOVE = 'REMOVE'
-NAN = 'NAN'
+LEAVE = 'LEAVE'
 ZERO = 'ZERO'
 INTER = 'INTER'
 PREV = 'PREV'
@@ -54,9 +54,9 @@ MD_HANDLERS = {
     REMOVE:
         {DESCR: 'Remove the row with missing data',
          HANDLER: remove},
-    # NAN:
-    #     {DESCR: 'Insert a NaN (not a number)',
-    #      HANDLER: use_nan},
+    LEAVE:
+        {DESCR: 'Leave the row as is.',
+         HANDLER: use_nan},
     # INTER:
     #     {DESCR: 'Interpolate between surrounding values',
     #      HANDLER: interpolate},

@@ -5,7 +5,7 @@ This is our fundamental class for representing the data
 we get from an API, as well as the new data sets we
 get from combining APIs.
 """
-import copy
+from copy import deepcopy
 import json
 import functools
 import pathlib
@@ -584,7 +584,7 @@ class DataSet(object):
         col = self.get_col_by_nm(col_nm)
         # out of caution, make a deep copy of the series
         # todo: determine if this is really necessary
-        series = copy.deepcopy(self.dframe[col_nm])
+        series = deepcopy(self.dframe[col_nm])
         # todo: use the func arg if given one
         func = _L2S_METHODS[col.get_domain()]
         return func(series, dtype, freq_str, self.freq, origin)
@@ -824,11 +824,23 @@ def get_test_dset(dset: DataSet):
     """
     Does a deepcopy so one test doesn't f*(& up another one.
     """
-    return copy.deepcopy(dset)
+    return deepcopy(dset)
 
 
 TEST_DSET_NM = 'test dset'
 TEST_DSET_DESCR = 'test dset descr'
+
+
+def test_dset_w_nan():
+    dframe = dfr.DataFrame(cols=[dfr.TEST_COL_NM],
+                           data=[dfr.TEST_DFR_VAL1, np.nan, dfr.TEST_DFR_VAL2],
+                           index=deepcopy(di.TEST_DATE_INDEX3))
+    return DataSet('Test dset with NaN', dframe, frq.MONTHLY,
+                   descr="test", dtype=dtyp.TIME_SERIES,
+                   order=sord.ASC,
+                   cols=[Col(name=TEST_COL_NM,
+                             type_=dfr.FLOAT64,
+                             footnotes={})])
 
 
 def make_test_dset(
