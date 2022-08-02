@@ -54,8 +54,9 @@ def test_get_values():
         assert val == dsrs.TEST_DATA_LIST[i]
 
 
-@pytest.mark.skip('This test is under development ...')
-def test_normalized_date():
-    time_format = 'To be defined ...'
-    ret = dsrs.normalized_date(dsrs.TEST_DSERS, time_format)
-    assert isinstance(ret, dsrs.DataSeries)
+def test_normalized_months():
+    """
+    Testing that we can merely call this function for now.
+    This test will be elaborated soon.
+    """
+    dsrs.TEST_DSERS.normalize_months()

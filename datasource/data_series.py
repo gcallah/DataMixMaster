@@ -84,12 +84,9 @@ class DataSeries():
         """
         return self.series
 
-    def normalize_date(self):
+    def normalize_months(self):
         """
-        All code pushed is ready for use!
-        It may not work fully, but it works!
-
-        This function will turn the dseries dates
+        This function will turn the dseries containing months
         into the format we like.
 
         So for example, let’s say our dseries's data is
