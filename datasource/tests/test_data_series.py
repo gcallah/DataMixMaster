@@ -8,6 +8,7 @@ import pandas as pd
 
 import datasource.col as col
 import datasource.data_series as dsrs
+import datasource.time_fmts as tfmt
 
 
 @pytest.fixture(scope='function')
@@ -59,8 +60,12 @@ def test_normalized_months():
     Testing that we can merely call this function for now.
     This test will be elaborated soon.
     """
-    dsrs.TEST_DSERS.normalize_months()
+    dsers = dsrs.make_test_dsers(['January', 'February', 'March'])
+    dsers.normalize_months()
+    assert tfmt.month_name_to_num('January') in dsers.get_values()
+    assert tfmt.month_name_to_num('February') in dsers.get_values()
+    assert tfmt.month_name_to_num('March') in dsers.get_values()
 
 
 def test_make_test_dseries():
-    assert isinstance(dsrs.make_test_dseries([1,2,3]), dsrs.DataSeries)
+    assert isinstance(dsrs.make_test_dsers([1,2,3]), dsrs.DataSeries)
