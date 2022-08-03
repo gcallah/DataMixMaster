@@ -348,3 +348,8 @@ def get_test_dseries(dsers: DataSeries):
     This would lead to very confusing behavior.
     """
     return copy.deepcopy(dsers)
+
+
+def make_test_dseries(values):
+    assert isinstance(values, list)
+    return DataSeries(pd.Series(data=values))
