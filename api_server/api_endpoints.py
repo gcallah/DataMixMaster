@@ -814,8 +814,15 @@ class APISearch(Resource):
         return apis.search_APIs(args.get(SEARCH_FOR))
 
 
+def missing_data_descr():
+    descr = ''
+    for handler, hdescr in md.get_missing_data_map().items():
+        descr += f'{handler}: {hdescr}\n'
+    return descr
+
+
 @report.route(f'/{CREATE}')
-class FetchData(Resource):
+class CreateReport(Resource):
     """
     Create a report.
     Class name will be changed, but one thing at a time!
@@ -831,8 +838,8 @@ class FetchData(Resource):
                      rq.ORIGIN: 'A date the data should pass through.',
                      rq.SORT: f'The sort order: {sord.get_valid_orders()}',
                      rq.MISSING_DATA: 'What we should do with missing data.'
-                                      'Currently two options are supported: '
-                                      f'{rq.STRIP_NAN} and {rq.NO_FILTER}.',
+                                      'Options currently supported:\n'
+                                      f'{missing_data_descr()}.',
                      rq.FILTER: 'Now despised, should substitute '
                                 f'{rq.MISSING_DATA}'})
     def get(self):
