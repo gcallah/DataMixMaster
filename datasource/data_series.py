@@ -99,7 +99,7 @@ class DataSeries():
             02
             03
         """
-        pass
+        self.series = self.series.apply(tfmt.month_name_to_num)
 
     def resample_and_fwd_fill(self, freq, origin=DEF_ORIGIN):
         if not frq.is_valid_freq(freq):
@@ -350,6 +350,6 @@ def get_test_dseries(dsers: DataSeries):
     return copy.deepcopy(dsers)
 
 
-def make_test_dseries(values):
+def make_test_dsers(values):
     assert isinstance(values, list)
     return DataSeries(pd.Series(data=values))
