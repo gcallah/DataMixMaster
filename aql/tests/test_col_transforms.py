@@ -127,3 +127,87 @@ def test_default_type_col_bad_exec2(new_def_type_col):
     kwargs = {aent.DS: 'Not a DataSet!'}
     with pytest.raises(TypeError):
         new_def_type_col.exec(**kwargs)
+
+
+"""
+Test the col TI parse functions.
+"""
+TEST_FORMAT = '%f'
+
+
+def test_parse_rename():
+    assert isinstance(ctrn.parse_rename('New name'), ctrn.RenameColTI)
+
+
+def test_parse_format():
+    assert isinstance(ctrn.parse_format(TEST_FORMAT), ctrn.FormatColTI)
+
+
+def test_parse_type():
+    good_type = ctrn.sample_col_type()
+    assert isinstance(ctrn.parse_type(good_type), ctrn.TypeColTI)
+
+
+def test_parse_name():
+    assert isinstance(ctrn.parse_name("Any string should do."),
+                      ctrn.NameTI)
+
+
+def test_parse_label():
+    assert isinstance(ctrn.parse_label('LABEL'), aent.AQLField)
+
+
+def test_parse_closed():
+    close = aent.sample_valid_close()
+    assert isinstance(ctrn.parse_closed(close), ctrn.Close)
+
+
+def test_parse_func():
+    func = ctrn.sample_func()
+    assert isinstance(ctrn.parse_func(func), ctrn.AQLFunc)
+
+
+def test_parse_resample_ti():
+    """
+    Make sure this returns a function.
+    """
+    func = ctrn.sample_func()
+    resample_ti = ctrn.parse_resample_ti(ctrn.VALID_RESAMPLE_FUNC, func)
+    assert resample_ti.is_callable()
+
+
+def test_parse_resamples():
+    resamples = {ctrn.LABEL: 'Some label'}
+    assert isinstance(ctrn.parse_resamples(resamples),
+                      ctrn.ResampleColTI)
+
+
+def test_parse_resamples_no_resamples():
+    with pytest.raises(ValueError):
+        ctrn.parse_resamples(None)
+
+
+def test_func_init():
+    """
+    We get a random valid func so we test various args.
+    """
+    func = aent.sample_func()
+    assert isinstance(ctrn.AQLFunc('func', func), ctrn.AQLFunc)
+
+
+def test_func_bad_init():
+    with pytest.raises(ValueError):
+        ctrn.AQLFunc('func', 'Not a good func value!')
+
+
+def test_close_init():
+    """
+    We get a random valid close so we test various args.
+    """
+    close = aent.sample_valid_close()
+    assert isinstance(ctrn.Close('close', close), ctrn.Close)
+
+
+def test_close_bad_init():
+    with pytest.raises(ValueError):
+        ctrn.Close('close', 'Not a good close value!')

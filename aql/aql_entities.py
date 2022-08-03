@@ -130,22 +130,6 @@ class AQLField(AQLObject):
         return dsrs.is_valid_sampling_func(self.value)
 
 
-class AQLFunc(AQLField):
-    """
-    Holds a key-value pair. "name" is the key.
-    `func` must be the name of a function we know about.
-    """
-    def __init__(self, name, func):
-        """
-        This field should hold the name of a function.
-        Right now, the only functions whose names we use like this
-        are sampling functions, so we'll just check there.
-        """
-        if not dsrs.is_valid_sampling_func(func):
-            raise ValueError(f'Bad func passed to AQLFunc: {func=}')
-        super().__init__(name, func)
-
-
 """
 Report parameters:
 """
@@ -170,18 +154,6 @@ class Freq(AQLField):
         if not frq.is_valid_freq(freq):
             raise ValueError(f'Invalid {freq=} in Freq constructor.')
         super().__init__(FREQ, freq)
-
-
-class Close(AQLField):
-    """
-    `close` must be the name of a valid closed parameter.
-    """
-    def __init__(self, name, close):
-        """
-        """
-        if not dfr.is_valid_close(close):
-            raise ValueError(f'Bad close passed to AQLClose: {close=}')
-        super().__init__(name, close)
 
 
 def _validate_comps(name, comps, valid_comps, mandatory=None):

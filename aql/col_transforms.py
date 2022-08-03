@@ -4,11 +4,14 @@ This module contains AQL entities dealing with transforming data columns.
 import random
 
 import datasource.col as col
+import datasource.data_frame as dfr
+import datasource.data_series as dsrs
 import report.data_set as ds
 import aql.aql_entities as aent
 import aql.new_ds_from_old as newds
 
 FUNC = aent.FUNC
+sample_func = aent.sample_func
 
 COL_TI = 'ColumnTransformInstruction'
 
@@ -114,6 +117,34 @@ class RenameColTI(ColTI):
         """
         dset = kwargs[aent.DS]
         return newds.rename_col(dset, dset.get_col_name(0), self.value)
+
+
+class Close(aent.AQLField):
+    """
+    `close` must be the name of a valid closed parameter.
+    """
+    def __init__(self, name, close):
+        """
+        """
+        if not dfr.is_valid_close(close):
+            raise ValueError(f'Bad close passed to AQLClose: {close=}')
+        super().__init__(name, close)
+
+
+class AQLFunc(aent.AQLField):
+    """
+    Holds a key-value pair. "name" is the key.
+    `func` must be the name of a function we know about.
+    """
+    def __init__(self, name, func):
+        """
+        This field should hold the name of a function.
+        Right now, the only functions whose names we use like this
+        are sampling functions, so we'll just check there.
+        """
+        if not dsrs.is_valid_sampling_func(func):
+            raise ValueError(f'Bad func passed to AQLFunc: {func=}')
+        super().__init__(name, func)
 
 
 class ColSpec(aent.PipelineAQLDict):
@@ -237,3 +268,91 @@ class DefaultTypeCol(aent.AQLObject):
             return dset
         # typecast failed; return original DataSet:
         return kwargs[aent.DS]
+
+
+def parse_rename(new_name: str) -> RenameColTI:
+    """
+    A rename transformation instruction can be any string.
+    It will rename a column with that name.
+    """
+    return RenameColTI(RENAME, new_name)
+
+
+def parse_format(fmt: str) -> FormatColTI:
+    """
+    Creates an AQL object to format a column.
+    `fmt` must be a valid Python string formatter.
+    These instructions are always applied to single-col
+    DataSets, so no need to specify the column.
+    """
+    return FormatColTI(FORMAT, fmt)
+
+
+def parse_type(col_type: str) -> TypeColTI:
+    """
+    A type TI should be a valid column type (see col.py).
+    """
+    return TypeColTI(col_type)
+
+
+def parse_name(name: str) -> NameTI:
+    return NameTI(name)
+
+
+def parse_label(label: str) -> aent.AQLField:
+    return aent.AQLField(LABEL, label)
+
+
+def parse_closed(closed: str) -> aent.AQLField:
+    return Close(CLOSED, closed)
+
+
+def parse_func(func: str) -> AQLFunc:
+    return AQLFunc(aent.FUNC, func)
+
+
+FUNC = aent.FUNC
+CLOSED = aent.CLOSED
+LABEL = aent.LABEL
+RESAMPLE_PARAM = {
+    FUNC: parse_func,
+    CLOSED: parse_closed,
+    LABEL: parse_label,
+}
+VALID_RESAMPLE_FUNC = FUNC  # for testing!
+
+
+def is_valid_resample(nm):
+    return nm in RESAMPLE_PARAM
+
+
+def parse_resample_ti(nm, param):
+    """
+    The args are the name of the resample parameter and its value.
+    """
+    if not is_valid_resample(nm):
+        raise ValueError(f"Unknown resample TI {nm=}")
+    return RESAMPLE_PARAM[nm](param)
+
+
+def parse_resamples(resamples: dict):
+    """
+    A resample spec is one or more of
+        RESAMPLE_PARAM_NAME: RESAMPLE PARAM
+    """
+    # print(f"In parse_query_sect")
+    if not resamples:
+        raise ValueError("Resample has no instructions.")
+    resample_tis = dict()
+    for nm, param in resamples.items():
+        resample_tis[nm] = parse_resample_ti(nm, param)
+    return ResampleColTI(RESAMPLE, resample_tis)
+
+
+COL_PARSERS = {
+    aent.NAME: parse_name,
+    TYPE: parse_type,
+    RESAMPLE: parse_resamples,
+    FORMAT: parse_format,
+    RENAME: parse_rename
+}
