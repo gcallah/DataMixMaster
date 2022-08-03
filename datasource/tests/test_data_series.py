@@ -60,3 +60,7 @@ def test_normalized_months():
     This test will be elaborated soon.
     """
     dsrs.TEST_DSERS.normalize_months()
+
+
+def test_make_test_dseries():
+    assert isinstance(dsrs.make_test_dseries([1,2,3]), dsrs.DataSeries)
