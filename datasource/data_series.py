@@ -30,8 +30,6 @@ FWD_FILL = 'ffill'
 
 VALID_SAMPLING_FUNCS = [LINEAR, MEAN, LAST, FIRST, SUM]
 
-MONTH_NORMALIZERS = [tfmt.month_num_to_num, tfmt.month_name_to_num]
-
 
 def is_valid_sampling_func(f):
     return f in VALID_SAMPLING_FUNCS
@@ -118,15 +116,21 @@ class DataSeries():
             02
             03
         """
-        for month_normalizer in MONTH_NORMALIZERS:
-            try:
-                # exit function after successful month normalization
-                self.series = self.series.apply(month_normalizer)
-                return
-            except ValueError:
-                continue
-        # if we didn't return earlier, no normalizer worked
-        raise ValueError()
+        first_val = self.series.iloc[0]
+        print(f'{first_val=}')
+        try:
+            if isinstance(first_val, int):
+                self.series = self.series.apply(tfmt.int_month_to_num_str)
+            # else it had better be a string!
+            elif first_val.isnumeric():
+                print('Applying pad_month_num_str')
+                self.series = self.series.apply(tfmt.pad_month_num_str)
+            # else it should be full month name:
+            else:
+                self.series = self.series.apply(tfmt.month_name_to_num_str)
+        except Exception as e:
+            print(e)
+            raise ValueError(f'Invalid month column: {first_val=}')
 
     def resample_and_fwd_fill(self, freq, origin=DEF_ORIGIN):
         if not frq.is_valid_freq(freq):

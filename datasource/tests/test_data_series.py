@@ -74,18 +74,14 @@ def test_normalize_months_long_names():
     dsers = dsrs.make_test_dsers(['January', 'February', 'March'])
     dsers.normalize_months()
     dsers_values = dsers.get_values()
-    assert tfmt.month_name_to_num('January') in dsers_values
-    assert tfmt.month_name_to_num('February') in dsers_values
-    assert tfmt.month_name_to_num('March') in dsers_values
+    assert '01' in dsers_values
 
 
 def test_normalize_months_digits():
     dsers = dsrs.make_test_dsers(['1', '2', '3'])
     dsers.normalize_months()
     dsers_values = dsers.get_values()
-    assert tfmt.month_num_to_num('1') in dsers_values
-    assert tfmt.month_num_to_num('2') in dsers_values
-    assert tfmt.month_num_to_num('3') in dsers_values
+    assert '01' in dsers_values
 
 
 def test_normalize_months_value_error():

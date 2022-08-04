@@ -185,22 +185,22 @@ def test_year_num_to_num_bad_input():
         assert tfmt.year_num_to_num("I'm not a year.")
 
 
-def test_month_name_to_num():
+def test_month_name_to_num_str():
     """
     The month names and numbers should be pretty stable, so
     I feel safe hard-coding them here!
     We can pretty much assume if Jan and Dec work, the rest will
     also, pending future trouble.
     """
-    month_num = tfmt.month_name_to_num('January')
+    month_num = tfmt.month_name_to_num_str('January')
     assert month_num == '01'
-    month_num = tfmt.month_name_to_num('December')
+    month_num = tfmt.month_name_to_num_str('December')
     assert month_num == '12'
 
 
 def test_month_name_to_num_bad_month():
     with pytest.raises(ValueError):
-        tfmt.month_name_to_num("This ain't a month name in any language!")
+        tfmt.month_name_to_num_str("This ain't a month name in any language!")
 
 
 def test_is_valid_month():

@@ -316,12 +316,16 @@ def year_num_to_num(year_num: typing.Union[str, int]) -> str:
     return str(year_int)
 
 
-def month_name_to_num(month_nm: str) -> str:
+def month_name_to_num_str(month_nm: str) -> str:
     try:
         month_num = str(dt.datetime.strptime(month_nm, '%B').month)
     except Exception:
         raise ValueError(f'Bad arg to month_name_to_num: {month_nm=}')
-    return month_num.zfill(2)
+    return month_num.zfill(DESIRED_MON_LEN)
+
+
+def pad_month_num_str(month_str: str) -> str:
+    return month_str.zfill(DESIRED_MON_LEN)
 
 
 def is_valid_month(month_num: int) -> bool:
