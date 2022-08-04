@@ -293,6 +293,26 @@ class RowSpec(AQLList):
         return kwargs[DS]
 
 
+"""
+A common parsing routine:
+"""
+
+
+def parse_aql_level(level_nm: str, subcomps: dict, parse_funcs: dict) -> dict:
+    """
+    Given we are at level X of our tokenized YAML, this parses level
+    X + 1.
+    It returns a dictionary containing the parsed components.
+    """
+    aql_objs = dict()
+    for key in subcomps:
+        print(f'in parse_aql_level, {key=}')
+        if key not in parse_funcs:
+            raise ValueError(f"Invalid component in {level_nm}: {key}")
+        aql_objs[key] = parse_funcs[key](subcomps[key])
+    return aql_objs
+
+
 def main():
     """
     Executing this module can't involve importing a yaml file

@@ -28,6 +28,12 @@ def new_name_ti():
     return ctrn.NameTI(aent.TEST_COL_NM)
 
 
+@pytest.fixture(scope='function')
+def valid_specs():
+    return [{ctrn.NAME: 'a', ctrn.RENAME: 'b'},
+            {ctrn.NAME: 'c', ctrn.RENAME: 'd'}]
+
+
 def test_name_ti_exec(new_name_ti):
     assert isinstance(new_name_ti.exec(**GOOD_DS_KWARGS), aent.DataSet)
 
@@ -211,3 +217,16 @@ def test_close_init():
 def test_close_bad_init():
     with pytest.raises(ValueError):
         ctrn.Close('close', 'Not a good close value!')
+
+
+def test_parse_col_TIs():
+    valid_dict = {ctrn.NAME: 'a', ctrn.RENAME: 'b'}
+    assert isinstance(ctrn.parse_col_TIs(valid_dict), ctrn.ColSpec)
+
+
+def test_parse_col_specs(valid_specs):
+    assert isinstance(ctrn.parse_col_specs(valid_specs), ctrn.ColSpecs)
+
+
+def test_parse_col_specs_len(valid_specs):
+    assert len(ctrn.parse_col_specs(valid_specs)) == len(valid_specs)

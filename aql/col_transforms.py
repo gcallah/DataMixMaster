@@ -22,9 +22,10 @@ DEF_ORIGIN = aent.DEF_ORIGIN
 
 TYPE = 'type'
 RENAME = 'rename'
+NAME = 'name'
 FORMAT = 'format'
 RESAMPLE = 'resample'
-COL_TIS_ORDER = [aent.NAME, TYPE, RESAMPLE, FORMAT, RENAME]
+COL_TIS_ORDER = [NAME, TYPE, RESAMPLE, FORMAT, RENAME]
 
 
 class ColTI(aent.AQLField):
@@ -40,7 +41,7 @@ class NameTI(ColTI):
     Holds a column name, to be used for selecting a col.
     """
     def __init__(self, col_name):
-        super().__init__(aent.NAME, col_name)
+        super().__init__(NAME, col_name)
 
     def exec(self, **kwargs):
         """
@@ -153,7 +154,7 @@ class ColSpec(aent.PipelineAQLDict):
     """
     def __init__(self, components, order=COL_TIS_ORDER):
         aent._validate_comps(COL_TI, components, COL_TIS_ORDER,
-                             mandatory=aent.NAME)
+                             mandatory=NAME)
         super().__init__(COL_TI, components, order)
 
     def exec(self, **kwargs):
@@ -350,9 +351,29 @@ def parse_resamples(resamples: dict):
 
 
 COL_PARSERS = {
-    aent.NAME: parse_name,
+    NAME: parse_name,
     TYPE: parse_type,
     RESAMPLE: parse_resamples,
     FORMAT: parse_format,
     RENAME: parse_rename
 }
+
+
+def parse_col_TIs(subcomps: dict) -> ColSpec:
+    """
+    Col Transformation Instructions are a dictionary of col instructions. So:
+        COL_PARSERS_NAME: COL_PARSERS_ARG
+    """
+    col_tis = aent.parse_aql_level("Column transforms", subcomps,
+                                   COL_PARSERS)
+    return ColSpec(col_tis)
+
+
+def parse_col_specs(col_specs: dict) -> ColSpecs:
+    """
+    The column specs are a list of columns and their respective TIs.
+    """
+    parsed_specs = []
+    for col_tis in col_specs:
+        parsed_specs.append(parse_col_TIs(col_tis))
+    return ColSpecs(parsed_specs)

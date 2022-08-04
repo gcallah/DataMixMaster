@@ -26,41 +26,6 @@ NAME = aent.NAME
 RENAME = ctrn.RENAME
 
 
-def parse_aql_level(level_nm: str, subcomps: dict, parse_funcs: dict) -> dict:
-    """
-    Given we are at level X of our tokenized YAML, this parses level
-    X + 1.
-    It returns a dictionary containing the parsed components.
-    """
-    aql_objs = dict()
-    for key in subcomps:
-        print(f'in parse_aql_level, {key=}')
-        if key not in parse_funcs:
-            raise ValueError(f"Invalid component in {level_nm}: {key}")
-        aql_objs[key] = parse_funcs[key](subcomps[key])
-    return aql_objs
-
-
-def parse_col_TIs(subcomps: dict) -> ctrn.ColSpec:
-    """
-    Col Transformation Instructions are a dictionary of col instructions. So:
-        COL_PARSERS_NAME: COL_PARSERS_ARG
-    """
-    col_tis = parse_aql_level("Column transforms", subcomps,
-                              ctrn.COL_PARSERS)
-    return ctrn.ColSpec(col_tis)
-
-
-def parse_col_specs(col_specs: dict) -> ctrn.ColSpecs:
-    """
-    The column specs are a list of columns and their respective TIs.
-    """
-    parsed_specs = []
-    for col_tis in col_specs:
-        parsed_specs.append(parse_col_TIs(col_tis))
-    return ctrn.ColSpecs(parsed_specs)
-
-
 def parse_row_cond(ti: str) -> aent.RowCond:
     return aent.RowCond(aent.ROW_COND, ti)
 
@@ -94,8 +59,8 @@ def parse_index_spec(index_spec: dict) -> aent.AQLDict:
         INDEX_TRANS_NAME: INDEX_TRANS_ARG
     """
     # print(f"In parse_index {index_spec}")
-    sub_components = parse_aql_level("Index section", index_spec,
-                                     INDEX_PARSERS)
+    sub_components = aent.parse_aql_level("Index section", index_spec,
+                                          INDEX_PARSERS)
     return aent.IndexSpec(aent.INDEX, sub_components)
 
 
@@ -110,7 +75,7 @@ QUERY_PARSERS = {
     aqry.ID: parse_source_id,
     aent.INDEX: parse_index_spec,
     aent.ROWS: parse_row_spec,
-    aent.COLS: parse_col_specs,
+    aent.COLS: ctrn.parse_col_specs,
 }
 TEST_QUERY_SPEC_NM = aqry.ID
 TEST_QUERY_SPEC_VAL = 'SOME_API_ID'
@@ -269,8 +234,8 @@ def parse_aql(yaml_text: str, **kwargs) -> aqlp.AQLProg:
         Section
     """
     yaml_prog = load_yaml(yaml_text, **kwargs)
-    sub_components = parse_aql_level("Section parsing", yaml_prog,
-                                     SECTION_PARSERS)
+    sub_components = aent.parse_aql_level("Section parsing", yaml_prog,
+                                          SECTION_PARSERS)
     return aqlp.AQLProg(sub_components)
 
 

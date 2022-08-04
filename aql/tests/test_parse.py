@@ -39,32 +39,6 @@ GOOD_YAML = """
 """
 
 
-@pytest.fixture(scope='function')
-def valid_specs():
-    return [{prs.NAME: 'a', prs.RENAME: 'b'},
-            {prs.NAME: 'c', prs.RENAME: 'd'}]
-
-
-"""
-For many of these subsequent tests, the object constructor checks values,
-and our tests of aql_entities checks feeding in bad values.
-So here we're really just making sure the code runs.
-"""
-
-
-def test_parse_col_TIs():
-    valid_dict = {prs.NAME: 'a', prs.RENAME: 'b'}
-    assert isinstance(prs.parse_col_TIs(valid_dict), ctrn.ColSpec)
-
-
-def test_parse_col_specs(valid_specs):
-    assert isinstance(prs.parse_col_specs(valid_specs), ctrn.ColSpecs)
-
-
-def test_parse_col_specs_len(valid_specs):
-    assert len(prs.parse_col_specs(valid_specs)) == len(valid_specs)
-
-
 def test_parse_index_shift():
     """
     We might think up a better way to generate a valid shift for this test.
