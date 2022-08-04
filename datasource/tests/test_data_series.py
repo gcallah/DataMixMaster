@@ -64,6 +64,12 @@ def test_normalize_years():
     assert '2002' in dsers_values
 
 
+def test_normalize_years_value_error():
+    dsers = dsrs.make_test_dsers(['These', "aren't", 'years.'])
+    with pytest.raises(ValueError):
+        dsers.normalize_years()
+
+
 def test_normalize_months_long_names():
     dsers = dsrs.make_test_dsers(['January', 'February', 'March'])
     dsers.normalize_months()
@@ -82,7 +88,7 @@ def test_normalize_months_digits():
     assert tfmt.month_num_to_num('3') in dsers_values
 
 
-def test_normalize_months_bad_input():
+def test_normalize_months_value_error():
     dsers = dsrs.make_test_dsers(['These', "are't", 'months.'])
     with pytest.raises(ValueError):
         dsers.normalize_months()

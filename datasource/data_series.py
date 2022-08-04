@@ -101,7 +101,7 @@ class DataSeries():
             2001
             2002
         """
-        self.series = self.series.apply(str)
+        self.series = self.series.apply(tfmt.year_num_to_num)
 
     def normalize_months(self):
         """
