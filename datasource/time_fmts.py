@@ -76,6 +76,12 @@ PERIOD_SECS = {
      END_YEAR: YRS
 }
 
+NUM_MONTHS = 12
+
+DESIRED_YR_LEN = 4
+DESIRED_MON_LEN = 2
+DESIRED_DAY_LEN = 2
+
 FUTURE_DATA_YRS = 1  # just a guess! adjust based on data.
 
 
@@ -285,21 +291,21 @@ def stripyear(date: str, fmt: str):
     """
     Get year from string.
     """
-    return str(time.strptime(str(date), fmt).tm_year).zfill(4)
+    return str(time.strptime(str(date), fmt).tm_year).zfill(DESIRED_YR_LEN)
 
 
 def stripmonth(date: str, fmt: str):
     """
     Get month from string.
     """
-    return str(time.strptime(str(date), fmt).tm_mon).zfill(2)
+    return str(time.strptime(str(date), fmt).tm_mon).zfill(DESIRED_MON_LEN)
 
 
 def stripday(date: str, fmt: str):
     """
     Get day from string.
     """
-    return str(time.strptime(str(date), fmt).tm_mday).zfill(2)
+    return str(time.strptime(str(date), fmt).tm_mday).zfill(DESIRED_DAY_LEN)
 
 
 def year_num_to_num(year_num: typing.Union[str, int]) -> str:
@@ -318,14 +324,22 @@ def month_name_to_num(month_nm: str) -> str:
     return month_num.zfill(2)
 
 
-def month_num_to_num(month_num: typing.Union[str, int]):
-    """
-    Converts a month number to the format we like.
-    """
+def is_valid_month(month_num: int) -> bool:
+    return month_num > 0 and month_num <= NUM_MONTHS
+
+
+def is_valid_num_str_month(month_str: str) -> bool:
     try:
-        month_int = int(month_num)
-    except Exception:
-        raise ValueError(f'Bad arg to month_num_to_num: {month_num=}')
-    if month_int <= 0 or month_int >= 32:
-        raise ValueError(f'Bad arg to month_num_to_num: {month_num=}')
-    return str(month_int).zfill(2)
+        int_month = int(month_str)
+    except ValueError:
+        return False
+    return is_valid_month(int_month)
+
+
+def int_month_to_num_str(month_num: int) -> str:
+    """
+    Converts an int month number to a numeric string
+    """
+    if not is_valid_month(month_num):
+        raise ValueError(f'Bad arg to int_month_to_str_num: {month_num=}')
+    return str(month_num).zfill(2)
