@@ -73,7 +73,7 @@ class DataSeries():
         return self.series.dtype
 
     def get_values(self):
-        return self.series.values
+        return self.series.tolist()
 
     def get_index(self):
         return self.series.index
