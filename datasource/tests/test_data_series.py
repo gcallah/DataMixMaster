@@ -55,16 +55,18 @@ def test_get_values():
         assert val == dsrs.TEST_DATA_LIST[i]
 
 
-def test_normalized_months():
-    """
-    Testing that we can merely call this function for now.
-    This test will be elaborated soon.
-    """
+def test_normalize_months():
     dsers = dsrs.make_test_dsers(['January', 'February', 'March'])
     dsers.normalize_months()
     assert tfmt.month_name_to_num('January') in dsers.get_values()
     assert tfmt.month_name_to_num('February') in dsers.get_values()
     assert tfmt.month_name_to_num('March') in dsers.get_values()
+
+
+def test_normalize_months_bad_input():
+    dsers = dsrs.make_test_dsers(['These', "are't", 'months.'])
+    with pytest.raises(ValueError):
+        dsers.normalize_months()
 
 
 def test_make_test_dseries():
