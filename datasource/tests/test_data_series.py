@@ -64,7 +64,6 @@ def test_normalize_months_long_names():
     assert tfmt.month_name_to_num('March') in dsers_values
 
 
-@pytest.mark.skip("This feature isn't developed yet.")
 def test_normalize_months_digits():
     dsers = dsrs.make_test_dsers(['1', '2', '3'])
     dsers.normalize_months()
