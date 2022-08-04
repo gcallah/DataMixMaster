@@ -52,58 +52,6 @@ So here we're really just making sure the code runs.
 """
 
 
-def test_parse_rename():
-    assert isinstance(prs.parse_rename(TEST_NAME), ctrn.RenameColTI)
-
-
-def test_parse_format():
-    assert isinstance(prs.parse_format(TEST_NAME), ctrn.FormatColTI)
-
-
-def test_parse_label():
-    assert isinstance(prs.parse_label(TEST_NAME), aent.AQLField)
-
-
-def test_parse_closed():
-    close = prs.sample_valid_close()
-    assert isinstance(prs.parse_closed(close), aent.Close)
-
-
-def test_parse_func():
-    func = prs.sample_func()
-    assert isinstance(prs.parse_func(func), aent.AQLFunc)
-
-
-def test_parse_resample_ti():
-    """
-    Make sure this returns a function.
-    """
-    func = prs.sample_func()
-    resample_ti = prs.parse_resample_ti(prs.VALID_RESAMPLE_FUNC, func)
-    assert resample_ti.is_callable()
-
-
-def test_parse_resample():
-    resamples = {prs.LABEL: 'Some label'}
-    assert isinstance(prs.parse_resample(resamples),
-                      ctrn.ResampleColTI)
-
-
-def test_parse_type():
-    good_type = ctrn.sample_col_type()
-    assert isinstance(prs.parse_type(good_type), ctrn.TypeColTI)
-
-
-def test_parse_resample_no_resamples():
-    with pytest.raises(ValueError):
-        prs.parse_resample(None)
-
-
-def test_parse_name():
-    assert isinstance(prs.parse_name("Any string should do."),
-                      ctrn.NameTI)
-
-
 def test_parse_col_TIs():
     valid_dict = {prs.NAME: 'a', prs.RENAME: 'b'}
     assert isinstance(prs.parse_col_TIs(valid_dict), ctrn.ColSpec)

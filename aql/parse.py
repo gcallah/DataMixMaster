@@ -19,89 +19,11 @@ import aql.aql_query as aqry
 import aql.col_transforms as ctrn
 
 sample_valid_close = aent.sample_valid_close
-sample_func = aent.sample_func
 
 FREQ = aent.FREQ
 ORIGIN = aent.ORIGIN
-
-
-def parse_rename(new_name: str) -> ctrn.RenameColTI:
-    """
-    A rename transformation instruction can be any string.
-    It will rename a column with that name.
-    """
-    return ctrn.RenameColTI(RENAME, new_name)
-
-
-def parse_format(fmt: str) -> ctrn.FormatColTI:
-    """
-    Creates an AQL object to format a column.
-    `fmt` must be a valid Python string formatter.
-    These instructions are always applied to single-col
-    DataSets, so no need to specify the column.
-    """
-    return ctrn.FormatColTI(FORMAT, fmt)
-
-
-def parse_label(label: str) -> aent.AQLField:
-    return aent.AQLField(LABEL, label)
-
-
-def parse_closed(closed: str) -> aent.AQLField:
-    return aent.Close(CLOSED, closed)
-
-
-def parse_func(func: str) -> aent.AQLFunc:
-    return aent.AQLFunc(aent.FUNC, func)
-
-
-FUNC = aent.FUNC
-CLOSED = aent.CLOSED
-LABEL = aent.LABEL
-RESAMPLE_PARAM = {
-    FUNC: parse_func,
-    CLOSED: parse_closed,
-    LABEL: parse_label,
-}
-VALID_RESAMPLE_FUNC = FUNC  # for testing!
-
-
-def is_valid_resample(nm):
-    return nm in RESAMPLE_PARAM
-
-
-def parse_resample_ti(nm, param):
-    """
-    The args are the name of the resample parameter and its value.
-    """
-    if not is_valid_resample(nm):
-        raise ValueError(f"Unknown resample TI {nm=}")
-    return RESAMPLE_PARAM[nm](param)
-
-
-def parse_resample(resamples: dict):
-    """
-    A resample spec is one or more of
-        RESAMPLE_PARAM_NAME: RESAMPLE PARAM
-    """
-    # print(f"In parse_query_sect")
-    if not resamples:
-        raise ValueError("Resample has no instructions.")
-    resample_tis = dict()
-    for nm, param in resamples.items():
-        resample_tis[nm] = parse_resample_ti(nm, param)
-    return ctrn.ResampleColTI(RESAMPLE, resample_tis)
-
-
-def parse_type(col_type: str) -> ctrn.TypeColTI:
-    """
-    A type TI should be a valid column type (see col.py).
-    """
-    return ctrn.TypeColTI(col_type)
-
-
-def parse_name(name: str) -> ctrn.NameTI:
-    return ctrn.NameTI(name)
+NAME = aent.NAME
+RENAME = ctrn.RENAME
 
 
 def parse_aql_level(level_nm: str, subcomps: dict, parse_funcs: dict) -> dict:
@@ -119,26 +41,13 @@ def parse_aql_level(level_nm: str, subcomps: dict, parse_funcs: dict) -> dict:
     return aql_objs
 
 
-NAME = aent.NAME
-TYPE = ctrn.TYPE
-RENAME = ctrn.RENAME
-FORMAT = ctrn.FORMAT
-RESAMPLE = ctrn.RESAMPLE
-COL_PARSERS = {
-    NAME: parse_name,
-    TYPE: parse_type,
-    RESAMPLE: parse_resample,
-    FORMAT: parse_format,
-    RENAME: parse_rename
-}
-
-
 def parse_col_TIs(subcomps: dict) -> ctrn.ColSpec:
     """
     Col Transformation Instructions are a dictionary of col instructions. So:
         COL_PARSERS_NAME: COL_PARSERS_ARG
     """
-    col_tis = parse_aql_level("Column transforms", subcomps, COL_PARSERS)
+    col_tis = parse_aql_level("Column transforms", subcomps,
+                              ctrn.COL_PARSERS)
     return ctrn.ColSpec(col_tis)
 
 
