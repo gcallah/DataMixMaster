@@ -55,6 +55,15 @@ def test_get_values():
         assert val == dsrs.TEST_DATA_LIST[i]
 
 
+def test_normalize_years():
+    dsers = dsrs.make_test_dsers(['2000', '2001', '2002'])
+    dsers.normalize_years()
+    dsers_values = dsers.get_values()
+    assert '2000' in dsers_values
+    assert '2001' in dsers_values
+    assert '2002' in dsers_values
+
+
 def test_normalize_months_long_names():
     dsers = dsrs.make_test_dsers(['January', 'February', 'March'])
     dsers.normalize_months()

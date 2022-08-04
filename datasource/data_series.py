@@ -86,9 +86,26 @@ class DataSeries():
         """
         return self.series
 
+    def normalize_years(self):
+        """
+        This function will turn the dseries containing years
+        into the format we like.
+
+        So for example, let’s say our dseries's data is
+            00
+            01
+            02
+
+        It will turn those into our standard year formatting.
+            2000
+            2001
+            2002
+        """
+        self.series = self.series.apply(str)
+
     def normalize_months(self):
         """
-        This function will turn the dseries containing months
+        This function turns the dseries containing months
         into the format we like.
 
         So for example, let’s say our dseries's data is
