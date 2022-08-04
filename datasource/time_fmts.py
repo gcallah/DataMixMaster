@@ -5,13 +5,12 @@ Date and time formatting.
 Probably this should move to common.
 """
 import time  # don't we wish we could!
+import typing
 import datetime as dt
 # for validating string dates:
 from dateutil.parser import parse
 
 import numpy as np
-
-import typing
 
 SECOND = 'S'
 MINUTE = 'Min'
@@ -309,3 +308,16 @@ def month_name_to_num(month_nm: str) -> str:
     except Exception:
         raise ValueError(f'Bad arg to month_name_to_num: {month_nm=}')
     return month_num.zfill(2)
+
+
+def month_num_to_num(month_num: typing.Union[str, int]):
+    """
+    Converts a month number to the format we like.
+    """
+    try:
+        month_int = int(month_num)
+    except Exception:
+        raise ValueError(f'Bad arg to month_num_to_num: {month_num=}')
+    if month_int <= 0 or month_int >= 32:
+        raise ValueError(f'Bad arg to month_num_to_num: {month_num=}')
+    return str(month_int).zfill(2)
