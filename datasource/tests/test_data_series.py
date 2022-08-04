@@ -77,9 +77,9 @@ def test_normalize_months_digits():
     dsers = dsrs.make_test_dsers(['1', '2', '3'])
     dsers.normalize_months()
     dsers_values = dsers.get_values()
-    assert '01' in dsers_values
-    assert '02' in dsers_values
-    assert '03' in dsers_values
+    assert tfmt.month_num_to_num('1') in dsers_values
+    assert tfmt.month_num_to_num('2') in dsers_values
+    assert tfmt.month_num_to_num('3') in dsers_values
 
 
 def test_normalize_months_bad_input():
