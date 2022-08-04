@@ -175,6 +175,16 @@ def test_stripday_zero_fill():
     assert day == '01'
 
 
+def test_year_num_to_num():
+    assert tfmt.year_num_to_num('2003') == '2003'
+    assert tfmt.year_num_to_num('0103') == '103'
+
+
+def test_year_num_to_num_bad_input():
+    with pytest.raises(ValueError):
+        assert tfmt.year_num_to_num("I'm not a year.")
+
+
 def test_month_name_to_num():
     """
     The month names and numbers should be pretty stable, so
@@ -191,3 +201,26 @@ def test_month_name_to_num():
 def test_month_name_to_num_bad_month():
     with pytest.raises(ValueError):
         tfmt.month_name_to_num("This ain't a month name in any language!")
+
+
+def test_month_num_to_num_int_input():
+    month_num = tfmt.month_num_to_num(1)
+    assert month_num == '01'
+    month_num = tfmt.month_num_to_num(9)
+    assert month_num == '09'
+    month_num = tfmt.month_num_to_num(31)
+    assert month_num == '31'
+
+
+def test_month_num_to_num_str_input():
+    month_num = tfmt.month_num_to_num('1')
+    assert month_num == '01'
+    month_num = tfmt.month_num_to_num('9')
+    assert month_num == '09'
+    month_num = tfmt.month_num_to_num('31')
+    assert month_num == '31'
+
+
+def test_month_num_to_num_bad_input():
+    with pytest.raises(ValueError):
+        tfmt.month_name_to_num('hello')

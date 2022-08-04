@@ -30,6 +30,8 @@ FWD_FILL = 'ffill'
 
 VALID_SAMPLING_FUNCS = [LINEAR, MEAN, LAST, FIRST, SUM]
 
+MONTH_NORMALIZERS = [tfmt.month_num_to_num, tfmt.month_name_to_num]
+
 
 def is_valid_sampling_func(f):
     return f in VALID_SAMPLING_FUNCS
@@ -73,7 +75,7 @@ class DataSeries():
         return self.series.dtype
 
     def get_values(self):
-        return self.series.values
+        return self.series.tolist()
 
     def get_index(self):
         return self.series.index
@@ -84,9 +86,26 @@ class DataSeries():
         """
         return self.series
 
+    def normalize_years(self):
+        """
+        This function will turn the dseries containing years
+        into the format we like.
+
+        So for example, let’s say our dseries's data is
+            00
+            01
+            02
+
+        It will turn those into our standard year formatting.
+            2000
+            2001
+            2002
+        """
+        self.series = self.series.apply(tfmt.year_num_to_num)
+
     def normalize_months(self):
         """
-        This function will turn the dseries containing months
+        This function turns the dseries containing months
         into the format we like.
 
         So for example, let’s say our dseries's data is
@@ -99,7 +118,15 @@ class DataSeries():
             02
             03
         """
-        self.series = self.series.apply(tfmt.month_name_to_num)
+        for month_normalizer in MONTH_NORMALIZERS:
+            try:
+                # exit function after successful month normalization
+                self.series = self.series.apply(month_normalizer)
+                return
+            except ValueError:
+                continue
+        # if we didn't return earlier, no normalizer worked
+        raise ValueError()
 
     def resample_and_fwd_fill(self, freq, origin=DEF_ORIGIN):
         if not frq.is_valid_freq(freq):

@@ -55,16 +55,43 @@ def test_get_values():
         assert val == dsrs.TEST_DATA_LIST[i]
 
 
-def test_normalized_months():
-    """
-    Testing that we can merely call this function for now.
-    This test will be elaborated soon.
-    """
+def test_normalize_years():
+    dsers = dsrs.make_test_dsers(['2000', '2001', '2002'])
+    dsers.normalize_years()
+    dsers_values = dsers.get_values()
+    assert '2000' in dsers_values
+    assert '2001' in dsers_values
+    assert '2002' in dsers_values
+
+
+def test_normalize_years_value_error():
+    dsers = dsrs.make_test_dsers(['These', "aren't", 'years.'])
+    with pytest.raises(ValueError):
+        dsers.normalize_years()
+
+
+def test_normalize_months_long_names():
     dsers = dsrs.make_test_dsers(['January', 'February', 'March'])
     dsers.normalize_months()
-    assert tfmt.month_name_to_num('January') in dsers.get_values()
-    assert tfmt.month_name_to_num('February') in dsers.get_values()
-    assert tfmt.month_name_to_num('March') in dsers.get_values()
+    dsers_values = dsers.get_values()
+    assert tfmt.month_name_to_num('January') in dsers_values
+    assert tfmt.month_name_to_num('February') in dsers_values
+    assert tfmt.month_name_to_num('March') in dsers_values
+
+
+def test_normalize_months_digits():
+    dsers = dsrs.make_test_dsers(['1', '2', '3'])
+    dsers.normalize_months()
+    dsers_values = dsers.get_values()
+    assert tfmt.month_num_to_num('1') in dsers_values
+    assert tfmt.month_num_to_num('2') in dsers_values
+    assert tfmt.month_num_to_num('3') in dsers_values
+
+
+def test_normalize_months_value_error():
+    dsers = dsrs.make_test_dsers(['These', "are't", 'months.'])
+    with pytest.raises(ValueError):
+        dsers.normalize_months()
 
 
 def test_make_test_dseries():
