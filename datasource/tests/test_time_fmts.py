@@ -203,24 +203,23 @@ def test_month_name_to_num_bad_month():
         tfmt.month_name_to_num("This ain't a month name in any language!")
 
 
-def test_month_num_to_num_int_input():
-    month_num = tfmt.month_num_to_num(1)
-    assert month_num == '01'
-    month_num = tfmt.month_num_to_num(9)
-    assert month_num == '09'
-    month_num = tfmt.month_num_to_num(31)
-    assert month_num == '31'
+def test_is_valid_month():
+    assert tfmt.is_valid_month(1)
+    assert tfmt.is_valid_month(12)
 
 
-def test_month_num_to_num_str_input():
-    month_num = tfmt.month_num_to_num('1')
+def test_is_not_valid_month():
+    assert not tfmt.is_valid_month(0)
+    assert not tfmt.is_valid_month(13)
+
+
+def test_int_month_to_num_str():
+    month_num = tfmt.int_month_to_num_str(1)
     assert month_num == '01'
-    month_num = tfmt.month_num_to_num('9')
+    month_num = tfmt.int_month_to_num_str(9)
     assert month_num == '09'
-    month_num = tfmt.month_num_to_num('31')
-    assert month_num == '31'
 
 
 def test_month_num_to_num_bad_input():
     with pytest.raises(ValueError):
-        tfmt.month_name_to_num('hello')
+        tfmt.int_month_to_num_str(474)
