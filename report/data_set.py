@@ -682,6 +682,21 @@ class DataSet(object):
             func = _FLOOR_METHODS[(self.dtype, self.get_time_unit())]
             func(self)
 
+    def resample(self, period: str, func: str = None, origin: str = DEF_ORIGIN,
+                 label: str = None, closed: str = None):
+        diff = tfmt.freq_diff(self.get_time_unit(),
+                              self.get_time_freq(),
+                              period[frq.UNIT_LOC],
+                              int(period[frq.FREQ_LOC]))
+        if diff < 0:
+            # customers requested more features for s2l
+            self.shorter_time_to_longer(period, func, origin, label, closed)
+        elif diff > 0:
+            # than they have for l2s, thus fewer params here:
+            self.longer_time_to_shorter(period, func, origin)
+        if tfmt.is_isodate(origin):
+            self.shift_align_origin(origin)
+
 
 def dset_from_raw_data(api_id: str) -> Optional[DataSet]:
     """
@@ -1080,3 +1095,10 @@ _L2S_METHODS = {
     dom.DEFAULT: dsrs.fwd_fill,
     None: dsrs.fwd_fill
 }
+
+
+def new_ds(dset: DataSet):
+    """
+    Just in case we don't use deepcopy one day...
+    """
+    return deepcopy(dset)

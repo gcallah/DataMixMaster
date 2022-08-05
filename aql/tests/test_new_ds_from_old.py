@@ -4,14 +4,6 @@ import report.data_set as ds
 NEW_COL_NM = "q"
 
 
-def test_new_ds():
-    """
-    Test copying a dataset makes a true duplicate.
-    """
-    new_dset = newds.new_ds(ds.TEST_DS1)
-    assert new_dset == ds.TEST_DS1
-
-
 def test_select_rows():
     """
     Test whether are select rows func returns a subset of the original.

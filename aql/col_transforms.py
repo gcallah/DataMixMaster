@@ -49,7 +49,7 @@ class NameTI(ColTI):
         selected by name.
         """
         dset = aent._check_for_data_set(self.name, kwargs)
-        dset = newds.new_ds(dset)
+        dset = ds.new_ds(dset)
         dset.select_col(self.value)
         return dset
 
@@ -84,17 +84,17 @@ class ResampleColTI(aent.AQLDict):
         """
         Resamples a DataSet column.
         """
-        kwargs.copy()
         resample_params = super().exec(**kwargs)
         kwargs.update(resample_params)
-        return newds.resample(
-            kwargs[aent.DS],
+        dset = aent._check_for_data_set(self.name, kwargs)
+        dset.resample(
             period=kwargs.get(aent.FREQ),
             func=kwargs.get(FUNC),
             origin=kwargs.get(aent.ORIGIN, aent.DEF_ORIGIN),
             label=kwargs.get(aent.LABEL),
             closed=kwargs.get(aent.CLOSED)
         )
+        return dset
 
 
 class FormatColTI(ColTI):
@@ -105,7 +105,9 @@ class FormatColTI(ColTI):
         """
         Applies string format to a DataSet column.
         """
-        return newds.format_cols(kwargs[aent.DS], self.value)
+        dset = aent._check_for_data_set(self.name, kwargs)
+        dset.format_cols(self.value)
+        return dset
 
 
 class RenameColTI(ColTI):
@@ -116,7 +118,7 @@ class RenameColTI(ColTI):
         """
         Rename a DataSet's column.
         """
-        dset = kwargs[aent.DS]
+        dset = aent._check_for_data_set(self.name, kwargs)
         return newds.rename_col(dset, dset.get_col_name(0), self.value)
 
 
@@ -162,9 +164,9 @@ class ColSpec(aent.PipelineAQLDict):
         Copies DataSet, selects one column from it, and applies transformations
         to it.
         """
-        aent._check_for_data_set(self.name, kwargs)
+        dset = aent._check_for_data_set(self.name, kwargs)
         ret = kwargs.copy()
-        ret[aent.DS] = ret[aent.DS].copy()
+        ret[aent.DS] = dset.copy()
         for k in self.order:
             ret[aent.DS] = self.components[k].exec(**ret)
         return ret[aent.DS]
@@ -242,9 +244,10 @@ class DefaultColSpecs(aent.AQLObject):
         Selects all the DataSet's columns.
         If the target frequency differs from the
         DataSet's frequency, then applies a default transformation.
+        Why the copy()?
         """
-        aent._check_for_data_set(self.name, kwargs)
-        dset = kwargs[aent.DS].copy()
+        dset = aent._check_for_data_set(self.name, kwargs)
+        dset = dset.copy()
         if not (freq := kwargs.get(aent.FREQ)):
             return dset
         dset = _type_all(dset)
@@ -263,8 +266,8 @@ class DefaultTypeCol(aent.AQLObject):
         At this point, the DataSet is a single column entity.
         Thus we can just check col 0!
         """
-        aent._check_for_data_set(self.name, kwargs)
-        dset = newds.retype_cols(kwargs[aent.DS], aent.DEF_TYPE)
+        dset = aent._check_for_data_set(self.name, kwargs)
+        dset.retype_cols(aent.DEF_TYPE)
         if not dset.is_col_all_null(0):
             return dset
         # typecast failed; return original DataSet:
