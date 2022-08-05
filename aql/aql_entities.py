@@ -13,7 +13,6 @@ import datasource.freq as frq
 import datasource.time_fmts as tfmt
 import report.data_set as ds
 import report.rpt_params as rparams
-import aql.new_ds_from_old as newds
 
 
 DS = 'DataSet'
@@ -272,8 +271,9 @@ class RowCond(AQLField):
         """
         Filters rows by condition.
         """
-        _check_for_data_set(self.name, kwargs)
-        return newds.select_rows(kwargs[DS], self.value)
+        dset = _check_for_data_set(self.name, kwargs)
+        dset.select_rows(self.value)
+        return dset
 
 
 class RowSpec(AQLList):

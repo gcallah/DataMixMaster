@@ -8,7 +8,6 @@ import datasource.data_frame as dfr
 import datasource.data_series as dsrs
 import report.data_set as ds
 import aql.aql_entities as aent
-import aql.new_ds_from_old as newds
 
 FUNC = aent.FUNC
 sample_func = aent.sample_func
@@ -119,7 +118,8 @@ class RenameColTI(ColTI):
         Rename a DataSet's column.
         """
         dset = aent._check_for_data_set(self.name, kwargs)
-        return newds.rename_col(dset, dset.get_col_name(0), self.value)
+        dset.rename_col(dset.get_col_name(0), self.value)
+        return dset
 
 
 class Close(aent.AQLField):
@@ -194,11 +194,10 @@ def _resample_one(dset: ds.DataSet,
     """
     Resample one column.
     """
-    return newds.resample(
-        newds.select_col(dset.copy(), col_nm),
-        period=freq,
-        origin=origin,
-    )
+    dset = ds.new_ds(dset)
+    dset.select_col(col_nm)
+    dset.resample(period=freq, origin=origin)
+    return dset
 
 
 def _resample_all(dset: ds.DataSet,
@@ -214,9 +213,11 @@ def _resample_all(dset: ds.DataSet,
 
 
 def _type_one(dset: ds.DataSet, col_nm: str) -> ds.DataSet:
+    dset = ds.new_ds(dset)
+    dset.select_col(col_nm)
     return DefaultTypeCol(
         name=DEF_COL_TYPE_TI_NM
-    ).exec(**{aent.DS: newds.select_col(dset, col_nm)})
+    ).exec(**{aent.DS: dset})
 
 
 def _type_all(dset: ds.DataSet) -> ds.DataSet:

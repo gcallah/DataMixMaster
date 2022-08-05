@@ -75,8 +75,7 @@ class Sort(aent.AQLField):
         """
         Returns a sorted DataSet.
         """
-        aent._check_for_data_set(self.name, kwargs)
-        dset = kwargs[DS]
+        dset = aent._check_for_data_set(self.name, kwargs)
         dset.sort(self.value)
         return dset
 
