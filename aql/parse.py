@@ -6,7 +6,6 @@ Module for parsing an AQL string into an AQL Program.
 """
 import re
 import sys
-from typing import Union
 
 import yaml
 
@@ -16,12 +15,13 @@ import aql.aql_entities as aent
 import aql.aql_prog as aqlp
 import aql.aql_post_join as apj
 import aql.aql_query as aqry
+import aql.before_queries as bqry
 import aql.col_transforms as ctrn
 
 sample_valid_close = aent.sample_valid_close
 
-FREQ = aent.FREQ
-ORIGIN = aent.ORIGIN
+FREQ = bqry.FREQ
+ORIGIN = bqry.ORIGIN
 NAME = aent.NAME
 RENAME = ctrn.RENAME
 
@@ -119,50 +119,6 @@ def parse_queries(section: list) -> aqry.AQLQueries:
     return aqry.AQLQueries(query_sects)
 
 
-def parse_origin(origin: str) -> aent.Origin:
-    return aent.Origin(origin)
-
-
-def parse_freq(freq: str) -> aent.Freq:
-    return aent.Freq(freq)
-
-
-RPT_PARAMS = {
-    FREQ: parse_freq,
-    ORIGIN: parse_origin
-}
-VALID_RPT_PARAM = aent.FREQ  # for testing
-
-
-def parse_rpt_param(name: str, rpt_param: Union[str, dict]) -> aent.AQLField:
-    """
-    A rpt_param is a string name and its associated value.
-    """
-    if name not in RPT_PARAMS:
-        raise ValueError(f"Unknown rpt_param name: {name}")
-    return RPT_PARAMS[name](rpt_param)
-
-
-# modify the following if we add more!
-ALL_BEFORE_QUERIES = {aent.FREQ: aent.VALID_FREQ, aent.ORIGIN: '2020-02-01'}
-
-
-def parse_before_queries(section: dict) -> aent.AQLDict:
-    """
-    The before-queries section consists of either
-        (1) Nothing
-        or
-        (2) One or more of:
-            RptParamName: RptParamBody
-    """
-    if not section:
-        return aent.AQLDict(aqlp.BEFORE_QUERIES, {aqlp.BEFORE_QUERIES: None})
-    before_queries = dict()
-    for nm, rpt_param in section.items():
-        before_queries[nm] = parse_rpt_param(nm, rpt_param)
-    return aent.AQLDict(aqlp.BEFORE_QUERIES, before_queries)
-
-
 def parse_consts(section: None) -> aent.AQLDict:
     """
     The consts section merely defines the NO_CHANGE const. So the section
@@ -222,7 +178,7 @@ def load_yaml(yaml_str: str, **kwargs):
 
 SECTION_PARSERS = {
     aqlp.CONSTS: parse_consts,
-    aqlp.BEFORE_QUERIES: parse_before_queries,
+    aqlp.BEFORE_QUERIES: bqry.parse_before_queries,
     aqry.QUERIES: parse_queries,
     aqlp.POST_JOIN: apj.parse_post_join
 }

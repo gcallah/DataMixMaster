@@ -10,7 +10,6 @@ import datasource.col as col
 import datasource.data_frame as dfr
 import datasource.data_series as dsrs
 import datasource.freq as frq
-import datasource.time_fmts as tfmt
 import report.data_set as ds
 import report.rpt_params as rparams
 
@@ -26,9 +25,9 @@ TAB_STOP = 4
 DEF_COL_SPECS_NM = "def_column_specs"
 DEF_TYPE = col.FLOAT64
 
-FUNC = 'func'
 FREQ = 'freq'
 ORIGIN = 'origin'
+FUNC = 'func'
 CLOSED = 'closed'
 LABEL = 'label'
 NAME = 'name'
@@ -37,7 +36,6 @@ MISSING_DATA = rparams.MISSING_DATA
 
 sample_valid_close = dfr.sample_valid_close
 sample_func = dsrs.sample_func
-VALID_FREQ = frq.DAILY
 
 
 class AQLObject:
@@ -127,32 +125,6 @@ class AQLField(AQLObject):
         are sampling functions, so we'll just check there.
         """
         return dsrs.is_valid_sampling_func(self.value)
-
-
-"""
-Report parameters:
-"""
-
-
-class Origin(AQLField):
-    """
-    Holds the DataSet's desired... date orientation? The idea is that we might
-    one day be able to use 'Monday' or 'Friday' as an origin value.
-    """
-    def __init__(self, date):
-        if not tfmt.is_valid_date(date):
-            raise ValueError(f'Invalid {date=} in Origin constructor.')
-        super().__init__(ORIGIN, date)
-
-
-class Freq(AQLField):
-    """
-    Holds the DataSet's desired date frequency.
-    """
-    def __init__(self, freq):
-        if not frq.is_valid_freq(freq):
-            raise ValueError(f'Invalid {freq=} in Freq constructor.')
-        super().__init__(FREQ, freq)
 
 
 def _validate_comps(name, comps, valid_comps, mandatory=None):

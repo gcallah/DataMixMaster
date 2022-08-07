@@ -107,63 +107,6 @@ def test_bad_parse_queries():
         prs.parse_queries('Bad argument!')
 
 
-"""
-Again, aql constructors should catch bad input here:
-"""
-
-
-def test_parse_origin():
-    assert isinstance(prs.parse_origin('2020-02-01'), aent.Origin)
-
-
-def test_parse_freq():
-    assert isinstance(prs.parse_freq(aent.VALID_FREQ), aent.Freq)
-
-
-def test_parse_rpt_param():
-    """
-    All valid report params are instances of AQLField.
-    """
-    assert isinstance(prs.parse_rpt_param(aent.FREQ, aent.VALID_FREQ),
-                      aent.AQLField)
-
-
-def test_bad_parse_rpt_param():
-    """
-    A valid param must appear in prs.RPT_PARAMS.
-    """
-    with pytest.raises(ValueError):
-        # second param does not matter if name is bad.
-        prs.parse_rpt_param('An invalid name!', aent.VALID_FREQ)
-
-
-def test_empty_parse_before_queries():
-    """
-    An empty section here is A-OK!
-    """
-    assert isinstance(prs.parse_before_queries({}), aent.AQLDict)
-
-
-def test_full_parse_before_queries():
-    """
-    Test that we can parse a before-queries section that has
-    all the fields we support.
-    """
-    assert isinstance(prs.parse_before_queries(prs.ALL_BEFORE_QUERIES),
-                      aent.AQLDict)
-
-
-def test_unknown_before_queries_field():
-    """
-    Test that we raise an error if before-queries section has a key we
-    don't support.
-    """
-    section = dict(freq=frq.WEEKLY, origin='2020-02-01',
-                   unknown='whoops')
-    with pytest.raises(ValueError):
-        prs.parse_before_queries(section)
-
-
 def test_replace_var_w_no_default():
     yaml = '${X}'
     yaml = prs.replace_var_w_no_default(yaml, **{'X': 'Y'})
