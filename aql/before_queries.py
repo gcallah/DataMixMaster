@@ -91,3 +91,10 @@ def parse_before_queries(section: dict) -> aent.AQLDict:
     for nm, rpt_param in section.items():
         before_queries[nm] = parse_rpt_param(nm, rpt_param)
     return BeforeQueries(before_queries)
+
+
+def create_empty_before_queries():
+    """
+    To be used in creating empty parse tree.
+    """
+    return BeforeQueries({})
