@@ -29,7 +29,7 @@ FLD_SEP = '|||'
 
 CLIENT_REQ = 'client_req'
 
-STRIP_NAN = 'strip_nan'
+STRIP_NAN = rparam.STRIP_NAN
 PROJ_DIR = os.getenv('PROJ_DIR')
 AQL_DIR = os.getenv('AQL_DIR', default=f"{PROJ_DIR}/queries")
 DEF_NOT_IMPL_MSG = "This join is not yet implemented."
@@ -46,6 +46,7 @@ def print_response(http_code, payload):
 
 def fetch_ds(param_src) -> ds.DataSet:
     (query_str, params) = _get_query_str_and_params(param_src)
+    print(f'{query_str=}')
     prog = parse_aql(query_str, **params)
     if impl.implemented(prog):
         print("About to exec AQL program.")
@@ -103,8 +104,9 @@ def _make_query_str(
         missing_data: Optional[str] = None
 ):
     aql_dct = {}
+    aql_dct[aqlp.BEFORE_QUERIES] = {}
     if freq:
-        aql_dct[aqlp.BEFORE_QUERIES] = {FREQ: freq}
+        aql_dct[aqlp.BEFORE_QUERIES][FREQ] = freq
     if origin:
         aql_dct[aqlp.BEFORE_QUERIES][ORIGIN] = origin
     aql_dct[aqry.QUERIES] = [{aqry.ID: id_} for id_ in api_ids]

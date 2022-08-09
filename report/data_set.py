@@ -36,9 +36,6 @@ import datasource.date_index as di
 
 import datasource.sort_order as sord
 
-
-from exceptions.exceptions import DTypeMismatchError
-
 # the next two will be filled in later:
 _FLOOR_METHODS = None
 _L2S_METHODS = None
@@ -486,7 +483,6 @@ class DataSet(object):
         return self
 
     def fill_missing_data(self, method):
-        print(f'passing {method=} to dframe.')
         self.dframe.fill_missing_data(method)
 
     def orient(self, orientation: str):
@@ -1005,12 +1001,12 @@ def _validate_join(data_sets: List[DataSet]):
     freq = data_sets[0].freq
     if any(dtype != dset.dtype for dset in data_sets):
         names = [dset.name for dset in data_sets]
-        raise DTypeMismatchError(f"Could not join the DataSets {names} due to"
-                                 f"mismatch in dtypes.")
+        raise ValueError(f"Could not join the DataSets {names} due to"
+                         "mismatch in dtypes.")
     if any(freq != dset.freq for dset in data_sets):
         names = [dset.name for dset in data_sets]
         raise ValueError(f"Could not join DataSets {names} due to "
-                         f"mismatch in freq.")
+                         "mismatch in freq.")
     if _no_common_index(data_sets):
         raise NotImplementedError("This join is not yet implemented.")
 
@@ -1021,9 +1017,7 @@ def merge_dsets(ds1: DataSet,
     Merge two DataSets.
     """
     join_key = pk.get_common_pk_nm(ds1.dtype, ds2.freq)
-    print(f'{join_key=}')
     _disamb_col_names(ds1, ds2)
-    print(f'{ds1.dframe.get_index_name()=}; {ds2.dframe.get_index_name()=}')
     dframe = dfr.merge_dframes(ds1.dframe, ds2.dframe, join_key)
     cols = ds1.cols + ds2.cols
     return DataSet(

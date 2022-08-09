@@ -86,6 +86,7 @@ class ResampleColTI(aent.AQLDict):
         resample_params = super().exec(**kwargs)
         kwargs.update(resample_params)
         dset = aent._check_for_data_set(self.name, kwargs)
+        dset = ds.new_ds(dset)
         dset.resample(
             period=kwargs.get(aent.FREQ),
             func=kwargs.get(FUNC),
@@ -194,10 +195,10 @@ def _resample_one(dset: ds.DataSet,
     """
     Resample one column.
     """
-    dset = ds.new_ds(dset)
-    dset.select_col(col_nm)
-    dset.resample(period=freq, origin=origin)
-    return dset
+    this_col = ds.new_ds(dset)
+    this_col.select_col(col_nm)
+    this_col.resample(period=freq, origin=origin)
+    return this_col
 
 
 def _resample_all(dset: ds.DataSet,
@@ -248,9 +249,10 @@ class DefaultColSpecs(aent.AQLObject):
         Why the copy()?
         """
         dset = aent._check_for_data_set(self.name, kwargs)
-        dset = dset.copy()
-        if not (freq := kwargs.get(aent.FREQ)):
+        freq = kwargs.get(aent.FREQ)
+        if not freq:
             return dset
+        dset = dset.copy()
         dset = _type_all(dset)
         return _resample_all(
             dset, freq, origin=_get_origin(**kwargs)
@@ -268,6 +270,7 @@ class DefaultTypeCol(aent.AQLObject):
         Thus we can just check col 0!
         """
         dset = aent._check_for_data_set(self.name, kwargs)
+        dset = ds.new_ds(dset)
         dset.retype_cols(aent.DEF_TYPE)
         if not dset.is_col_all_null(0):
             return dset
@@ -345,7 +348,6 @@ def parse_resamples(resamples: dict):
     A resample spec is one or more of
         RESAMPLE_PARAM_NAME: RESAMPLE PARAM
     """
-    # print(f"In parse_query_sect")
     if not resamples:
         raise ValueError("Resample has no instructions.")
     resample_tis = dict()

@@ -1,8 +1,6 @@
 """
 Handle the before queries section of an AQL program.
 """
-from typing import Union
-
 import datasource.freq as frq
 import datasource.time_fmts as tfmt
 
@@ -56,7 +54,7 @@ RPT_PARAMS = {
 VALID_RPT_PARAM = FREQ  # for testing
 
 
-def parse_rpt_param(name: str, rpt_param: Union[str, dict]) -> aent.AQLField:
+def parse_rpt_param(name: str, rpt_param) -> aent.AQLField:
     """
     A rpt_param is a string name and its associated value.
     """

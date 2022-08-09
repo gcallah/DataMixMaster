@@ -197,3 +197,7 @@ def parse_post_join(section: dict) -> aent.AQLDict:
     for instr, param in section.items():
         pj_instrs[instr] = parse_post_join_instr(instr, param)
     return PostJoin(POST_JOIN, pj_instrs)
+
+
+def create_empty_post_join() -> PostJoin:
+    return PostJoin(POST_JOIN, {})
