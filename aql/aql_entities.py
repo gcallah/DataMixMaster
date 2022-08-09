@@ -59,6 +59,26 @@ class AQLObject:
         return self.name
 
 
+class AQLField(AQLObject):
+    """
+    Holds a key-value pair. "name" is the key.
+    """
+    def __init__(self, name, value):
+        super().__init__(name)
+        self.value = value
+
+    def exec(self, **kwargs):
+        return self.value
+
+    def is_callable(self):
+        """
+        Determine if this field holds the name of a function.
+        Right now, the only functions whose names we use like this
+        are sampling functions, so we'll just check there.
+        """
+        return dsrs.is_valid_sampling_func(self.value)
+
+
 class AQLDict(AQLObject):
     """
     A dict AQLObject.
@@ -69,6 +89,13 @@ class AQLDict(AQLObject):
         if not isinstance(components, dict):
             raise TypeError(f'Bad type in AQLDict init: {type(components)=}')
         self.components = components
+
+    def add_comp(self, comp_nm, comp_val):
+        """
+        Descendants of this class can valid the comp pieces if they need/want
+        to.
+        """
+        self.components[comp_nm] = comp_val
 
     def __eq__(self, other):
         ret = super().__eq__(other)
@@ -98,33 +125,13 @@ class PipelineAQLDict(AQLDict):
         if len(components) > len(order):
             raise ValueError(f'In PipelineAQLDict, {len(components)=} must be '
                              + f'<= {len(order)=}.')
-        self.order = [k for k in order if k in components]
+        self.order = [comp for comp in order if comp in components]
 
     def exec(self, **kwargs):
         ret = kwargs.copy()
         for key in self.order:
             ret[key] = self.components[key].exec(**ret)
         return ret
-
-
-class AQLField(AQLObject):
-    """
-    Holds a key-value pair. "name" is the key.
-    """
-    def __init__(self, name, value):
-        super().__init__(name)
-        self.value = value
-
-    def exec(self, **kwargs):
-        return self.value
-
-    def is_callable(self):
-        """
-        Determine if this field holds the name of a function.
-        Right now, the only functions whose names we use like this
-        are sampling functions, so we'll just check there.
-        """
-        return dsrs.is_valid_sampling_func(self.value)
 
 
 def _validate_comps(name, comps, valid_comps, mandatory=None):
