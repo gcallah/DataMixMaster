@@ -308,19 +308,19 @@ def stripday(date: str, fmt: str):
     return str(time.strptime(str(date), fmt).tm_mday).zfill(DESIRED_DAY_LEN)
 
 
-def year_num_to_num(year_num: typing.Union[str, int]) -> str:
+def pad_year_num_str(year_num: str) -> str:
     try:
         year_int = int(year_num)
     except Exception:
-        raise ValueError(f'Bad arg to year_num_to_num: {year_num=}')
-    return str(year_int)
+        raise ValueError(f'Bad arg to pad_year_num_str: {year_num=}')
+    return str(year_int).zfill(DESIRED_YR_LEN)
 
 
 def month_name_to_num_str(month_nm: str) -> str:
     try:
         month_num = str(dt.datetime.strptime(month_nm, '%B').month)
     except Exception:
-        raise ValueError(f'Bad arg to month_name_to_num: {month_nm=}')
+        raise ValueError(f'Bad arg to month_name_to_num_str: {month_nm=}')
     return month_num.zfill(DESIRED_MON_LEN)
 
 
