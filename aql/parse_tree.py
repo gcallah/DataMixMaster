@@ -3,6 +3,7 @@ This module will create an executable AQL parse tree.
 """
 import aql.aql_prog as aqlp
 import aql.aql_post_join as apj
+import aql.aql_query as aqry
 import aql.before_queries as bqry
 
 ADDED = 0
@@ -13,14 +14,20 @@ SAMPLE_NAME = apj.TITLE
 
 # PROG_EXEC_ORDER = [CONSTS, BEFORE_QUERIES, QUERIES, JOIN, POST_JOIN]
 EMPTY_PROG_CREATORS = {
-    bqry.BEFORE_QUERIES: bqry.create_empty_before_queries,
+    aqry.QUERIES: aqry.create_empty_queries,
     apj.POST_JOIN: apj.create_empty_post_join,
+    bqry.BEFORE_QUERIES: bqry.create_empty_before_queries,
 }
 
 SECTION = 'section'
-CLASS = 'class'
+CREATOR = 'creator'
 COMP_TO_SECTION_MAP = {
-    apj.TITLE: {SECTION: apj.POST_JOIN, CLASS: apj.Title}
+    bqry.ORIGIN: {SECTION: bqry.BEFORE_QUERIES, CREATOR: bqry.Origin},
+    bqry.FREQ: {SECTION: bqry.BEFORE_QUERIES, CREATOR: bqry.Freq},
+    aqry.ID: {SECTION: aqry.QUERIES, CREATOR: aqry.create_query_from_id},
+    apj.MISSING_DATA: {SECTION: apj.POST_JOIN, CREATOR: apj.MissingData},
+    apj.TITLE: {SECTION: apj.POST_JOIN, CREATOR: apj.Title},
+    apj.SORT: {SECTION: apj.POST_JOIN, CREATOR: apj.Sort},
 }
 
 
@@ -40,14 +47,21 @@ def add_comp(tree: aqlp.AQLProg, comp_nm: str, comp_val):
     else:
         add_instr = COMP_TO_SECTION_MAP[comp_nm]
         section = add_instr[SECTION]
-        tree[section].add_comp(comp_nm, add_instr[CLASS](comp_val))
+        tree[section].add_comp(comp_nm, add_instr[CREATOR](comp_val))
         return ADDED
 
 
 def main():
     tree = create_tree()
-    add_comp(tree, SAMPLE_NAME, 'A Title')
+    add_comp(tree, bqry.ORIGIN, '01/01/2020')
+    add_comp(tree, bqry.FREQ, bqry.VALID_FREQ)
+    add_comp(tree, aqry.ID, '200')
+    add_comp(tree, apj.TITLE, 'A Title')
+    add_comp(tree, apj.SORT, apj.ASC)
+    add_comp(tree, apj.MISSING_DATA, apj.TEST_MD)
     print(str(tree))
+    result = tree.exec()
+    print(result)
 
 
 if __name__ == "__main__":

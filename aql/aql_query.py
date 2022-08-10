@@ -59,6 +59,11 @@ class AQLQuery(aent.PipelineAQLDict):
         return ret[aent.DS]
 
 
+def create_query_from_id(src_id: str) -> AQLQuery:
+    comps = {ID: SourceID(src_id)}
+    return AQLQuery(comps)
+
+
 class AQLQueries(aent.AQLList):
     """
     List of AQL queries.
@@ -79,3 +84,7 @@ class AQLQueries(aent.AQLList):
         for comp in self.components:
             kwargs[aent.DSS].append(comp.exec(**kwargs))
         return kwargs
+
+
+def create_empty_queries():
+    return AQLQueries([])

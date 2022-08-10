@@ -8,7 +8,7 @@ import aql.aql_entities as aent
 
 BEFORE_QUERIES = 'before-queries'
 FREQ = aent.FREQ
-VALID_FREQ = frq.DAILY
+VALID_FREQ = frq.ANNUALLY
 ORIGIN = aent.ORIGIN
 
 

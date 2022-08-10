@@ -131,7 +131,6 @@ class AQLDict(AQLObject):
         Descendants of this class can valid the comp pieces if they need/want
         to.
         """
-        print(f'Adding {comp_nm=}: {comp_val=} to {self.name}')
         self.components[comp_nm] = comp_val
 
 
@@ -187,7 +186,7 @@ class AQLList(AQLObject):
     def __str__(self):
         ret = f'{self.name}:{NEWLINE}'
         for comp in self.components:
-            ret += f'{str(comp)}{NEWLINE}'
+            ret += f'{TAB}{str(comp)}{NEWLINE}'
         return ret
 
     def __len__(self):
@@ -202,6 +201,14 @@ class AQLList(AQLObject):
         for comp in self.components:
             ret.append(comp.exec(**kwargs))
         return ret
+
+    def add_comp(self, comp_nm, comp_val):
+        """
+        Descendants of this class can valid the comp pieces if they need/want
+        to.
+        We don't need the name here!
+        """
+        self.components.append(comp_val)
 
 
 COLS = 'cols'
