@@ -175,14 +175,14 @@ def test_stripday_zero_fill():
     assert day == '01'
 
 
-def test_year_num_to_num():
-    assert tfmt.year_num_to_num('2003') == '2003'
-    assert tfmt.year_num_to_num('0103') == '103'
+def test_pad_year_num_str():
+    assert tfmt.pad_year_num_str('2003') == '2003'
+    assert tfmt.pad_year_num_str('103') == '0103'
 
 
-def test_year_num_to_num_bad_input():
+def test_pad_year_num_str_bad_input():
     with pytest.raises(ValueError):
-        assert tfmt.year_num_to_num("I'm not a year.")
+        assert tfmt.pad_year_num_str("I'm not a year.")
 
 
 def test_month_name_to_num_str():
