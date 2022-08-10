@@ -32,6 +32,11 @@ CLOSED = 'closed'
 LABEL = 'label'
 NAME = 'name'
 
+NEWLINE = '\n'
+TAB = '\t'
+
+print(f'newline: {NEWLINE}')
+
 MISSING_DATA = rparams.MISSING_DATA
 
 sample_valid_close = dfr.sample_valid_close
@@ -67,6 +72,9 @@ class AQLField(AQLObject):
         super().__init__(name)
         self.value = value
 
+    def __str__(self):
+        return f'{self.name}: {str(self.value)}'
+
     def exec(self, **kwargs):
         return self.value
 
@@ -90,12 +98,11 @@ class AQLDict(AQLObject):
             raise TypeError(f'Bad type in AQLDict init: {type(components)=}')
         self.components = components
 
-    def add_comp(self, comp_nm, comp_val):
-        """
-        Descendants of this class can valid the comp pieces if they need/want
-        to.
-        """
-        self.components[comp_nm] = comp_val
+    def __str__(self):
+        ret = f'{self.name}:{NEWLINE}'
+        for comp in self.components:
+            ret += f'{TAB}{str(self.components[comp])}{NEWLINE}'
+        return ret
 
     def __eq__(self, other):
         ret = super().__eq__(other)
@@ -104,11 +111,28 @@ class AQLDict(AQLObject):
             ret = ret and self.components[k] == other.components[k]
         return ret
 
+    def __contains__(self, key):
+        return key in self.components
+
+    def __getitem__(self, key):
+        return self.components[key]
+
+    def __setitem__(self, key, val):
+        self.components[key] = val
+
     def exec(self, **kwargs) -> dict:
         ret = dict()
         for key in self.components:
             ret[key] = self.components[key].exec(**kwargs)
         return ret
+
+    def add_comp(self, comp_nm, comp_val):
+        """
+        Descendants of this class can valid the comp pieces if they need/want
+        to.
+        """
+        print(f'Adding {comp_nm=}: {comp_val=} to {self.name}')
+        self.components[comp_nm] = comp_val
 
 
 class PipelineAQLDict(AQLDict):
@@ -160,6 +184,15 @@ class AQLList(AQLObject):
                 raise TypeError(f'Bad type in AQLList: {type(comp)=}')
         self.components = components
 
+    def __str__(self):
+        ret = f'{self.name}:{NEWLINE}'
+        for comp in self.components:
+            ret += f'{str(comp)}{NEWLINE}'
+        return ret
+
+    def __len__(self):
+        return len(self.components)
+
     def exec(self, **kwargs) -> list:
         """
         Executes each element of the list independently of the others. Returns
@@ -169,9 +202,6 @@ class AQLList(AQLObject):
         for comp in self.components:
             ret.append(comp.exec(**kwargs))
         return ret
-
-    def __len__(self):
-        return len(self.components)
 
 
 COLS = 'cols'

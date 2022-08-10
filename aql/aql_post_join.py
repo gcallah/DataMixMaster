@@ -40,8 +40,8 @@ class Title(aent.AQLField):
         """
         Gives the DataSet a new title.
         """
-        aent._check_for_data_set(self.name, kwargs)
-        return kwargs[DS].set_title(self.value)
+        dset = aent._check_for_data_set(self.name, kwargs)
+        return dset.set_title(self.value)
 
 
 class Orient(aent.AQLField):
@@ -129,8 +129,8 @@ class PostJoin(aent.AQLDict):
         Modifies a DataSet after it's been joined.
         """
         aent._check_for_data_set(self.name, kwargs)
-        for k in self.components:
-            kwargs[DS] = self.components[k].exec(**kwargs)
+        for comp in self.components:
+            kwargs[DS] = self.components[comp].exec(**kwargs)
         return kwargs
 
 
