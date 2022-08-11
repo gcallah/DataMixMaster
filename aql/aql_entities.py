@@ -35,8 +35,6 @@ NAME = 'name'
 NEWLINE = '\n'
 TAB = '\t'
 
-print(f'newline: {NEWLINE}')
-
 MISSING_DATA = rparams.MISSING_DATA
 
 sample_valid_close = dfr.sample_valid_close

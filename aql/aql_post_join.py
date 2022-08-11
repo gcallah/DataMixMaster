@@ -24,6 +24,7 @@ DESC = sord.DESC
 MISSING_DATA = rparam.MISSING_DATA
 STRIP_NAN = 'strip_nan'
 NO_FILTER = 'no_filter'
+DEF_MD = md.REMOVE
 TEST_MD = md.REMOVE
 
 POST_JOIN = 'post-join'

@@ -21,13 +21,22 @@ EMPTY_PROG_CREATORS = {
 
 SECTION = 'section'
 CREATOR = 'creator'
+ORIGIN = bqry.ORIGIN
+FREQ = bqry.FREQ
+ID = aqry.ID
+MISSING_DATA = apj.MISSING_DATA
+DEF_MD = apj.DEF_MD
+TITLE = apj.TITLE
+SORT = apj.SORT
+DEF_SORT = apj.DESC
+
 COMP_TO_SECTION_MAP = {
-    bqry.ORIGIN: {SECTION: bqry.BEFORE_QUERIES, CREATOR: bqry.Origin},
-    bqry.FREQ: {SECTION: bqry.BEFORE_QUERIES, CREATOR: bqry.Freq},
-    aqry.ID: {SECTION: aqry.QUERIES, CREATOR: aqry.create_query_from_id},
-    apj.MISSING_DATA: {SECTION: apj.POST_JOIN, CREATOR: apj.MissingData},
-    apj.TITLE: {SECTION: apj.POST_JOIN, CREATOR: apj.Title},
-    apj.SORT: {SECTION: apj.POST_JOIN, CREATOR: apj.Sort},
+    ORIGIN: {SECTION: bqry.BEFORE_QUERIES, CREATOR: bqry.Origin},
+    FREQ: {SECTION: bqry.BEFORE_QUERIES, CREATOR: bqry.Freq},
+    ID: {SECTION: aqry.QUERIES, CREATOR: aqry.create_query_from_id},
+    MISSING_DATA: {SECTION: apj.POST_JOIN, CREATOR: apj.MissingData},
+    TITLE: {SECTION: apj.POST_JOIN, CREATOR: apj.Title},
+    SORT: {SECTION: apj.POST_JOIN, CREATOR: apj.Sort},
 }
 
 
@@ -58,7 +67,7 @@ def main():
     add_comp(tree, aqry.ID, '200')
     add_comp(tree, apj.TITLE, 'A Title')
     add_comp(tree, apj.SORT, apj.ASC)
-    add_comp(tree, apj.MISSING_DATA, apj.TEST_MD)
+    add_comp(tree, apj.MISSING_DATA, DEF_MD)
     print(str(tree))
     result = tree.exec()
     print(result)

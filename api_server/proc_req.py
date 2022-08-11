@@ -2,22 +2,18 @@
 
 # Copyright 2020-2021 API MixMaster LLC. All rights reserved.
 import json
-import yaml
 import os
-import werkzeug.exceptions as wz
 from http.client import OK
 from pathlib import Path
-from typing import Optional
 
-import common.str_utils as sutl
+import werkzeug as wz
+
 import common.log as lg
 import common.params as cp
 
-import aql.aql_prog as aqlp
-import aql.aql_query as aqry
-from aql.parse import parse_aql, FREQ, ORIGIN
-import aql.implemented as impl
+from aql.parse import parse_aql
 import aql as aql
+import aql.parse_tree as ptr
 from exceptions.exceptions import ExceptionWithCodeAndMsg
 import report.data_set as ds
 import report.rpt_params as rparam
@@ -45,43 +41,36 @@ def print_response(http_code, payload):
 
 
 def fetch_ds(param_src) -> ds.DataSet:
-    (query_str, params) = _get_query_str_and_params(param_src)
-    print(f'{query_str=}')
-    prog = parse_aql(query_str, **params)
-    if impl.implemented(prog):
-        print("About to exec AQL program.")
-        return prog.exec()
+    params = get_params(param_src)
+    aql_str = params.get(SPEC_STR)
+    if not aql_str:
+        aql_str = read_aql_file(params.get(SPEC_FILE_NM))
+    print(f'{aql_str=}')
+    if aql_str:
+        prog = parse_aql(aql_str, **params)
     else:
-        # No, no raising wz errors except in endpoints file!
-        raise wz.NotImplemented(DEF_NOT_IMPL_MSG)
+        prog = ptr.create_tree()
+        prog = add_params(prog, params)
+    print("About to exec AQL program.")
+    return prog.exec()
 
 
-def _get_query_str(params):
-    ret = params.get(SPEC_STR, '')
-    if not ret:
-        ret = _get_from_file(params.get(SPEC_FILE_NM, ''))
-        if not ret:
-            client_req = sutl.is_true(cp.get_prop(CLIENT_REQ)),
-            api_id = params.get(cp.API_ID)
-            if api_id:
-                api_list = [api_id]
-            else:
-                apis = params.get(cp.API_IDS, '')
-                api_list = apis.split(',')
-            # SPECIAL TEMPORARY KLUDGE TIME:
-            if rparam.FILTER in params and params[rparam.FILTER]:
-                params[rparam.MISSING_DATA] = params[rparam.FILTER]
-                del params[rparam.FILTER]
-            ret = _make_query_str(api_list,
-                                  client_req,
-                                  params.get(FREQ, ''),
-                                  params.get(ORIGIN, ''),
-                                  params.get(rparam.SORT, ''),
-                                  params.get(rparam.MISSING_DATA, ''))
-    return ret
+def add_params(prog, params):
+    src_ids = params.get(cp.API_IDS)
+    if src_ids:
+        for src_id in src_ids.split(','):
+            ptr.add_comp(prog, ptr.ID, src_id)
+    freq = params.get(ptr.FREQ)
+    if freq:
+        ptr.add_comp(prog, ptr.FREQ, freq)
+    ptr.add_comp(prog, ptr.MISSING_DATA, params.get(ptr.MISSING_DATA,
+                                                    ptr.DEF_MD))
+    ptr.add_comp(prog, ptr.TITLE, params.get(ptr.TITLE, ''))
+    ptr.add_comp(prog, ptr.SORT, params.get(ptr.SORT, ptr.DEF_SORT))
+    return prog
 
 
-def _get_from_file(file_nm):
+def read_aql_file(file_nm):
     if not file_nm:
         return ''
     file_dir = Path(AQL_DIR)
@@ -95,46 +84,10 @@ def _get_from_file(file_nm):
     return query_str
 
 
-def _make_query_str(
-        api_ids: list,
-        client_req: Optional[bool] = None,
-        freq: Optional[str] = None,
-        origin: Optional[str] = None,
-        sort: Optional[str] = None,
-        missing_data: Optional[str] = None
-):
-    aql_dct = {}
-    aql_dct[aqlp.BEFORE_QUERIES] = {}
-    if freq:
-        aql_dct[aqlp.BEFORE_QUERIES][FREQ] = freq
-    if origin:
-        aql_dct[aqlp.BEFORE_QUERIES][ORIGIN] = origin
-    aql_dct[aqry.QUERIES] = [{aqry.ID: id_} for id_ in api_ids]
-    _add_post_join(aql_dct, client_req, sort, missing_data)
-    return yaml.dump(aql_dct)
-
-
-def _add_post_join(
-        aql_dct,
-        client_req: Optional[bool] = None,
-        sort: Optional[str] = None,
-        missing_data: Optional[str] = None
-):
-    aql_dct[aqlp.POST_JOIN] = {}
-    if client_req:
-        if missing_data:
-            aql_dct[aqlp.POST_JOIN][rparam.MISSING_DATA] = missing_data
-        if sort:
-            aql_dct[aqlp.POST_JOIN][rparam.SORT] = sort
-    if not aql_dct[aqlp.POST_JOIN]:
-        aql_dct.pop(aqlp.POST_JOIN)
-
-
-def _get_query_str_and_params(params: dict):
+def get_params(params: dict):
     props = cp.create_props('props',
                             contents=cp.dict2params(params))
-    query_str = _get_query_str(params)
-    return (query_str, cp.to_dict(props))
+    return cp.to_dict(props)
 
 
 def main():
