@@ -839,9 +839,7 @@ class CreateReport(Resource):
                      rq.SORT: f'The sort order: {sord.get_valid_orders()}',
                      rq.MISSING_DATA: 'What we should do with missing data.'
                                       'Options currently supported:\n'
-                                      f'{missing_data_descr()}.',
-                     rq.FILTER: 'Now despised, should substitute '
-                                f'{rq.MISSING_DATA}'})
+                                      f'{missing_data_descr()}.'})
     def get(self):
         """
         Create a report.

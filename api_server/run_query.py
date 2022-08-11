@@ -6,21 +6,15 @@ itself.
 """
 
 import os
-import subprocess
-from http.client import OK
 from pathlib import Path
 
 from flask import Response, make_response, Request
 
-import common.log as lg
+from common.str_utils import is_true
 import datasource.sort_order as sord
+import report.data_set as ds
 import report.rpt_params as rparam
 import report.rpt as rpt
-from report.data_set import DataSet
-from exceptions.exceptions import (
-    UnknownSubprocessError, SubprocessError
-    )
-from common.str_utils import is_true
 import api_server.api_common as acmn
 
 import api_server.proc_req as pr
@@ -34,32 +28,23 @@ PY_EXEC = os.getenv('PY_EXEC', default='python')
 # where will subprocess response be in the output?
 RESP_FLD = 1
 
-FMT = 'fmt'
-PAGE = 'page'
-TITLE = 'title'
-MISSING_DATA = rparam.MISSING_DATA
-FILTER = 'filter'  # Will go away soon!
-NO_FILTER = pr.NO_FILTER
+FMT = rparam.FMT
+PAGE = rparam.PAGE
 SORT = rparam.SORT
-STRIP_NAN = rparam.STRIP_NAN
 ORIGIN = rparam.ORIGIN
-CLIENT_REQ = pr.CLIENT_REQ
-RESP_SEP = pr.RESP_SEP
-FLD_SEP = pr.FLD_SEP
+TITLE = rparam.TITLE
+MISSING_DATA = rparam.MISSING_DATA
 
 
-def handle_fetch_req(request: Request, as_subprocess=True):
+def handle_fetch_req(request: Request, as_subprocess=False):
     """
     Handle requests to fetch data.
+    We used to run this as a subprocess... no more! The flag
+    can be removed whenever...
     """
     args = acmn.get_args(request)
     sort_order = args.get(SORT, sord.get_def_order())
-    if as_subprocess:
-        env = _create_subproc_env(args)
-        env[CLIENT_REQ] = 'True'
-        dset = fetch(env, as_subprocess)
-    else:
-        dset = fetch(args, as_subprocess)
+    dset = fetch(args, as_subprocess)
     title = args.get(TITLE)
     # Why is this done here?
     if title is not None:
@@ -75,62 +60,14 @@ def _get_resp_format(args):
     return fmt
 
 
-def subproc_fetch(env):
-    result = _run_subproc(env)
-    print(f'result in subproc_fetch {result=}')
-    if result.stderr:
-        lg.log_debug(f'Ran subprocess with result:\n{result.stderr}')
-    try:
-        resp_parts = result.stdout.split(RESP_SEP)
-        if len(resp_parts) <= RESP_FLD:
-            raise UnknownSubprocessError(f'\n{resp_parts=}')
-        response = resp_parts[RESP_FLD]
-        http_code, content = response.split(FLD_SEP)
-        http_code = int(http_code)
-    except ValueError as err:
-        lg.log_error(err)
-        raise UnknownSubprocessError(
-            f'\n{result.stderr=}'
-            f'\n{str(err)=}'
-            f'\n{response=}'
-        )
-    if http_code != OK:
-        lg.log_error(content)
-        raise SubprocessError(http_code, content)
-    return content
-
-
-def fetch(args, as_subprocess=True) -> DataSet:
+def fetch(args, as_subprocess=True) -> ds.DataSet:
     """
     Fetches the requested data. Returns content as a string.
     """
-    content = None
-    if as_subprocess:
-        content = subproc_fetch(args)
-        return DataSet.from_json(content)
-    else:
-        return pr.fetch_ds(args)
+    return pr.fetch_ds(args)
 
 
-def _run_subproc(env: dict) -> subprocess.CompletedProcess:
-    source_dir = Path(PROC_REQ_DIR)
-    return subprocess.run([PY_EXEC, source_dir / 'proc_req.py'],
-                          stdout=subprocess.PIPE,
-                          stderr=subprocess.PIPE,
-                          env=env,
-                          text=True)
-
-
-def _create_subproc_env(args):
-    """
-    Returns dict with env for subprocess to run on.
-    """
-    env = os.environ.copy()
-    env.update(args)
-    return env
-
-
-def _fmt_ds_resp(ds: DataSet, fmt: str, page: bool, sort=True) -> Response:
+def _fmt_ds_resp(ds: ds.DataSet, fmt: str, page: bool, sort=True) -> Response:
     """
     Returns DataSet in Flask Response according to the prescribed format.
     """
