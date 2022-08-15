@@ -60,8 +60,6 @@ def test_normalize_years():
     dsers.normalize_years()
     dsers_values = dsers.get_values()
     assert '2000' in dsers_values
-    assert '2001' in dsers_values
-    assert '2002' in dsers_values
 
 
 def test_normalize_years_value_error():
@@ -88,6 +86,19 @@ def test_normalize_months_value_error():
     dsers = dsrs.make_test_dsers(['These', "are't", 'months.'])
     with pytest.raises(ValueError):
         dsers.normalize_months()
+
+
+def test_normalize_days():
+    dsers = dsrs.make_test_dsers(['1', '2', '3'])
+    dsers.normalize_days()
+    dsers_values = dsers.get_values()
+    assert '01' in dsers_values
+
+
+def test_normalize_days_value_error():
+    dsers = dsrs.make_test_dsers(['These', "aren't", 'days.'])
+    with pytest.raises(ValueError):
+        dsers.normalize_days()
 
 
 def test_make_test_dseries():

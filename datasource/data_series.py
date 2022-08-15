@@ -132,6 +132,23 @@ class DataSeries():
             print(e)
             raise ValueError(f'Invalid month column: {first_val=}')
 
+    def normalize_days(self):
+        """
+        This function will turn the dseries containing days
+        into the format we like.
+
+        So for example, let’s say our dseries's data is
+            1
+            2
+            3
+
+        It will turn those into our standard day formatting.
+            01
+            02
+            03
+        """
+        self.series = self.series.apply(tfmt.pad_day_num_str)
+
     def resample_and_fwd_fill(self, freq, origin=DEF_ORIGIN):
         if not frq.is_valid_freq(freq):
             raise ValueError(f'Bad frequency in to_period: {freq=}')

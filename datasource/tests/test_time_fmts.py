@@ -223,3 +223,13 @@ def test_int_month_to_num_str():
 def test_month_num_to_num_bad_input():
     with pytest.raises(ValueError):
         tfmt.int_month_to_num_str(474)
+
+
+def test_pad_day_num_str():
+    assert tfmt.pad_day_num_str('1') == '01'
+    assert tfmt.pad_day_num_str('31') == '31'
+
+
+def test_pad_day_num_str_bad_input():
+    with pytest.raises(ValueError):
+        assert tfmt.pad_day_num_str("I'm not a day.")

@@ -340,6 +340,14 @@ def is_valid_num_str_month(month_str: str) -> bool:
     return is_valid_month(int_month)
 
 
+def pad_day_num_str(day_num: str) -> str:
+    try:
+        day_int = int(day_num)
+    except Exception:
+        raise ValueError(f'Bad arg to pad_day_num_str: {day_num=}')
+    return str(day_int).zfill(DESIRED_DAY_LEN)
+
+
 def int_month_to_num_str(month_num: int) -> str:
     """
     Converts an int month number to a numeric string
