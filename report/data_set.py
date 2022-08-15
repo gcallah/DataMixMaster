@@ -5,7 +5,7 @@ This is our fundamental class for representing the data
 we get from an API, as well as the new data sets we
 get from combining APIs.
 """
-import copy
+from copy import deepcopy
 import json
 import functools
 import pathlib
@@ -35,9 +35,6 @@ import datasource.data_frame as dfr
 import datasource.date_index as di
 
 import datasource.sort_order as sord
-
-
-from exceptions.exceptions import DTypeMismatchError
 
 # the next two will be filled in later:
 _FLOOR_METHODS = None
@@ -485,12 +482,8 @@ class DataSet(object):
         self.dframe.filter_start(start)
         return self
 
-    def strip_nan(self):
-        """
-        Remove rows with NaN entries from dataframe.
-        """
-        self.dframe.drop_bad_data_rows()
-        return self
+    def fill_missing_data(self, method):
+        self.dframe.fill_missing_data(method)
 
     def orient(self, orientation: str):
         """
@@ -587,7 +580,7 @@ class DataSet(object):
         col = self.get_col_by_nm(col_nm)
         # out of caution, make a deep copy of the series
         # todo: determine if this is really necessary
-        series = copy.deepcopy(self.dframe[col_nm])
+        series = deepcopy(self.dframe[col_nm])
         # todo: use the func arg if given one
         func = _L2S_METHODS[col.get_domain()]
         return func(series, dtype, freq_str, self.freq, origin)
@@ -684,6 +677,21 @@ class DataSet(object):
         if (self.dtype, self.get_time_unit()) in _FLOOR_METHODS:
             func = _FLOOR_METHODS[(self.dtype, self.get_time_unit())]
             func(self)
+
+    def resample(self, period: str, func: str = None, origin: str = DEF_ORIGIN,
+                 label: str = None, closed: str = None):
+        diff = tfmt.freq_diff(self.get_time_unit(),
+                              self.get_time_freq(),
+                              period[frq.UNIT_LOC],
+                              int(period[frq.FREQ_LOC]))
+        if diff < 0:
+            # customers requested more features for s2l
+            self.shorter_time_to_longer(period, func, origin, label, closed)
+        elif diff > 0:
+            # than they have for l2s, thus fewer params here:
+            self.longer_time_to_shorter(period, func, origin)
+        if tfmt.is_isodate(origin):
+            self.shift_align_origin(origin)
 
 
 def dset_from_raw_data(api_id: str) -> Optional[DataSet]:
@@ -827,11 +835,30 @@ def get_test_dset(dset: DataSet):
     """
     Does a deepcopy so one test doesn't f*(& up another one.
     """
-    return copy.deepcopy(dset)
+    return deepcopy(dset)
 
 
 TEST_DSET_NM = 'test dset'
 TEST_DSET_DESCR = 'test dset descr'
+
+
+# these refer to test_dset_w_nan:
+ROWS_WO_NANS = 2
+NAN_ROW = 1
+NAN_TEST_VAL_PREV = dfr.TEST_DFR_VAL1
+NAN_TEST_VAL_NEXT = dfr.TEST_DFR_VAL2
+
+
+def test_dset_w_nan():
+    dframe = dfr.DataFrame(cols=[TEST_COL_NM],
+                           data=[NAN_TEST_VAL_PREV, np.nan, NAN_TEST_VAL_NEXT],
+                           index=deepcopy(di.TEST_DATE_INDEX3))
+    return DataSet('Test dset with NaN', dframe, frq.MONTHLY,
+                   descr="test", dtype=dtyp.TIME_SERIES,
+                   order=sord.ASC,
+                   cols=[Col(name=TEST_COL_NM,
+                             type_=dfr.FLOAT64,
+                             footnotes={})])
 
 
 def make_test_dset(
@@ -974,12 +1001,12 @@ def _validate_join(data_sets: List[DataSet]):
     freq = data_sets[0].freq
     if any(dtype != dset.dtype for dset in data_sets):
         names = [dset.name for dset in data_sets]
-        raise DTypeMismatchError(f"Could not join the DataSets {names} due to"
-                                 f"mismatch in dtypes.")
+        raise ValueError(f"Could not join the DataSets {names} due to"
+                         "mismatch in dtypes.")
     if any(freq != dset.freq for dset in data_sets):
         names = [dset.name for dset in data_sets]
         raise ValueError(f"Could not join DataSets {names} due to "
-                         f"mismatch in freq.")
+                         "mismatch in freq.")
     if _no_common_index(data_sets):
         raise NotImplementedError("This join is not yet implemented.")
 
@@ -990,9 +1017,7 @@ def merge_dsets(ds1: DataSet,
     Merge two DataSets.
     """
     join_key = pk.get_common_pk_nm(ds1.dtype, ds2.freq)
-    print(f'{join_key=}')
     _disamb_col_names(ds1, ds2)
-    print(f'{ds1.dframe.get_index_name()=}; {ds2.dframe.get_index_name()=}')
     dframe = dfr.merge_dframes(ds1.dframe, ds2.dframe, join_key)
     cols = ds1.cols + ds2.cols
     return DataSet(
@@ -1064,3 +1089,10 @@ _L2S_METHODS = {
     dom.DEFAULT: dsrs.fwd_fill,
     None: dsrs.fwd_fill
 }
+
+
+def new_ds(dset: DataSet):
+    """
+    Just in case we don't use deepcopy one day...
+    """
+    return deepcopy(dset)

@@ -4,7 +4,7 @@ What to do with missing data in a data set?
 """
 
 REMOVE = 'REMOVE'
-NAN = 'NAN'
+LEAVE = 'LEAVE'
 ZERO = 'ZERO'
 INTER = 'INTER'
 PREV = 'PREV'
@@ -12,6 +12,11 @@ NEXT = 'NEXT'
 
 DESCR = 'description'
 HANDLER = 'handler'
+
+
+"""
+I think these handlers will go away and we will use Pandas methods!
+"""
 
 
 def remove(prev_val, next_val):
@@ -49,15 +54,15 @@ MD_HANDLERS = {
     REMOVE:
         {DESCR: 'Remove the row with missing data',
          HANDLER: remove},
-    NAN:
-        {DESCR: 'Insert a NaN (not a number)',
+    LEAVE:
+        {DESCR: 'Leave the row as is.',
          HANDLER: use_nan},
+    # INTER:
+    #     {DESCR: 'Interpolate between surrounding values',
+    #      HANDLER: interpolate},
     ZERO:
         {DESCR: 'Insert a zero',
          HANDLER: use_zero},
-    INTER:
-        {DESCR: 'Interpolate between surrounding values',
-         HANDLER: interpolate},
     PREV:
         {DESCR: 'Use the previous value',
          HANDLER: use_prev},

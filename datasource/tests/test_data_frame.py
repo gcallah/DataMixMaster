@@ -9,17 +9,32 @@ import datetime as dt
 import json
 import pytest
 
+import numpy as np
 # the following import must disappear!
 import pandas as pd
 
 import datasource.dtype as dtyp
 import datasource.data_source as dsrc
 import datasource.data_frame as dfr
+import datasource.date_index as di
+import datasource.missing_data as md
 
 
 """
 DataFrame tests.
 """
+
+# these refer to new_dframe_w_nan:
+ROWS_WO_NANS = 2
+NAN_ROW = 1
+
+
+@pytest.fixture(scope='function')
+def new_dframe_w_nan():
+    return dfr.DataFrame(cols=[dfr.TEST_COL_NM],
+                         data=[dfr.TEST_DFR_VAL1, np.nan,
+                         dfr.TEST_DFR_VAL2],
+                         index=deepcopy(di.TEST_DATE_INDEX3))
 
 
 @pytest.fixture(scope='function')
@@ -49,14 +64,57 @@ def test_is_not_valid_orient():
 
 def test_set_get_item(new_dframe):
     new_dframe[dfr.TEST_COL_NM] = dfr.TEST_DSERS
-    print(f'{dfr.TEST_DSERS.get_values()=}')
-    print(f'{new_dframe[dfr.TEST_COL_NM].get_values()=}')
     assert new_dframe[dfr.TEST_COL_NM] == dfr.TEST_DSERS
+
+
+def test_leave_missing_data(new_dframe_w_nan):
+    """
+    Leave NaN rows.
+    This ought to leave the dframe the same as it was!
+    """
+    orig_state = deepcopy(new_dframe_w_nan)
+    new_dframe_w_nan.fill_missing_data(md.LEAVE)
+    assert new_dframe_w_nan == orig_state
+
+
+def test_remove_missing_data(new_dframe_w_nan):
+    """
+    Remove NaN rows.
+    """
+    new_dframe_w_nan.fill_missing_data(md.REMOVE)
+    assert len(new_dframe_w_nan) == ROWS_WO_NANS
+
+
+def test_fill_missing_data_zero(new_dframe_w_nan):
+    """
+    Fill NaNs with 0.0.
+    """
+    new_dframe_w_nan.fill_missing_data(md.ZERO)
+    assert new_dframe_w_nan.get_val(dfr.TEST_COL_NM, NAN_ROW) == 0.0
+
+
+def test_fill_missing_data_prev(new_dframe_w_nan):
+    """
+    Fill NaNs with previous value.
+    """
+    new_dframe_w_nan.fill_missing_data(md.PREV)
+    new_val = new_dframe_w_nan.get_val(dfr.TEST_COL_NM, NAN_ROW)
+    assert new_val == dfr.TEST_DFR_VAL1
+
+
+def test_fill_missing_data_next(new_dframe_w_nan):
+    """
+    Fill NaNs with next value.
+    """
+    new_dframe_w_nan.fill_missing_data(md.NEXT)
+    new_val = new_dframe_w_nan.get_val(dfr.TEST_COL_NM, NAN_ROW)
+    assert new_val == dfr.TEST_DFR_VAL2
 
 
 def test_bad_set_item(new_dframe):
     with pytest.raises(TypeError):
         new_dframe[dfr.TEST_COL_NM] = 17  # anything but a DataSeries!
+
 
 def test_get_col_names(new_dframe):
     """
@@ -117,7 +175,6 @@ def test_create_prim_key(new_dframe):
     """
     new_dframe.create_prim_key(dsrc.GOOD_DSRC_JSON)
     dindex = new_dframe.get_index()
-    print(f'{type(dindex)=}')
     assert isinstance(dindex, pd.DatetimeIndex)
 
 

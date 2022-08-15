@@ -73,7 +73,7 @@ class DataSeries():
         return self.series.dtype
 
     def get_values(self):
-        return self.series.values
+        return self.series.tolist()
 
     def get_index(self):
         return self.series.index
@@ -84,12 +84,26 @@ class DataSeries():
         """
         return self.series
 
-    def normalize_date(self):
+    def normalize_years(self):
         """
-        All code pushed is ready for use!
-        It may not work fully, but it works!
+        This function will turn the dseries containing years
+        into the format we like.
 
-        This function will turn the dseries dates
+        So for example, let’s say our dseries's data is
+            00
+            01
+            02
+
+        It will turn those into our standard year formatting.
+            2000
+            2001
+            2002
+        """
+        self.series = self.series.apply(tfmt.pad_year_num_str)
+
+    def normalize_months(self):
+        """
+        This function turns the dseries containing months
         into the format we like.
 
         So for example, let’s say our dseries's data is
@@ -102,7 +116,38 @@ class DataSeries():
             02
             03
         """
-        pass
+        first_val = self.series.iloc[0]
+        print(f'{first_val=}')
+        try:
+            if isinstance(first_val, int):
+                self.series = self.series.apply(tfmt.int_month_to_num_str)
+            # else it had better be a string!
+            elif first_val.isnumeric():
+                print('Applying pad_month_num_str')
+                self.series = self.series.apply(tfmt.pad_month_num_str)
+            # else it should be full month name:
+            else:
+                self.series = self.series.apply(tfmt.month_name_to_num_str)
+        except Exception as e:
+            print(e)
+            raise ValueError(f'Invalid month column: {first_val=}')
+
+    def normalize_days(self):
+        """
+        This function will turn the dseries containing days
+        into the format we like.
+
+        So for example, let’s say our dseries's data is
+            1
+            2
+            3
+
+        It will turn those into our standard day formatting.
+            01
+            02
+            03
+        """
+        self.series = self.series.apply(tfmt.pad_day_num_str)
 
     def resample_and_fwd_fill(self, freq, origin=DEF_ORIGIN):
         if not frq.is_valid_freq(freq):
@@ -329,7 +374,7 @@ def s2l_col(colmn: col.Col,  # noqa CFQ002
 
 
 TEST_START_DATE = di.TEST_START_DATE
-TEST_COL_NM = di.TEST_COL_NM
+TEST_COL_NM = 'a'
 TEST_DATA_LIST = [1, 2]
 
 TEST_DATE_INDEX = di.TEST_DATE_INDEX
@@ -351,3 +396,8 @@ def get_test_dseries(dsers: DataSeries):
     This would lead to very confusing behavior.
     """
     return copy.deepcopy(dsers)
+
+
+def make_test_dsers(values):
+    assert isinstance(values, list)
+    return DataSeries(pd.Series(data=values))

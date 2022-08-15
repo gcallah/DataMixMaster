@@ -102,28 +102,6 @@ def test_aql_field_exec():
     assert af.exec() == 'arbitrary value'
 
 
-def test_origin_init():
-    assert isinstance(aent.Origin('01/01/2020'), aent.Origin)
-
-
-def test_origin_bad_init():
-    with pytest.raises(ValueError):
-        aent.Origin('66/66/2020')
-
-
-def test_freq_init():
-    """
-    We COULD test against all valid freqs here... but I think better
-    that is tested elsewhere.
-    """
-    assert isinstance(aent.Freq(aent.VALID_FREQ), aent.Freq)
-
-
-def test_freq_bad_init():
-    with pytest.raises(ValueError):
-        aent.Freq('Not a valid freq!')
-
-
 def test_aql_list_init():
     assert isinstance(aent.AQLList(TEST_NAME, [TEST_OBJ, TEST_OBJ, TEST_OBJ]),
                       aent.AQLList)
@@ -252,32 +230,6 @@ def test_row_spec_bad_init():
     """
     with pytest.raises(TypeError):
         aent.RowSpec('RowSpec', [7, 8, 9])
-
-
-def test_func_init():
-    """
-    We get a random valid func so we test various args.
-    """
-    func = aent.sample_func()
-    assert isinstance(aent.AQLFunc('func', func), aent.AQLFunc)
-
-
-def test_func_bad_init():
-    with pytest.raises(ValueError):
-        aent.AQLFunc('func', 'Not a good func value!')
-
-
-def test_close_init():
-    """
-    We get a random valid close so we test various args.
-    """
-    close = aent.sample_valid_close()
-    assert isinstance(aent.Close('close', close), aent.Close)
-
-
-def test_close_bad_init():
-    with pytest.raises(ValueError):
-        aent.Close('close', 'Not a good close value!')
 
 
 @pytest.mark.skip('Problems with RowJoin given DataSet refactor.')

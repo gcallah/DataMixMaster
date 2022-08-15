@@ -18,9 +18,11 @@ import datasource.data_series as dsrs
 import datasource.discover_key as dkey
 import datasource.dtype as dtyp
 import datasource.freq as frq
+import datasource.missing_data as md
 import datasource.primary_key as pk
 import datasource.time_fmts as tfmt
 import datasource.sort_order as sord
+
 
 # Pandas constants:
 IDX_AXIS = 0
@@ -149,8 +151,18 @@ class DataFrame():
         """
         self.pd_df.query(cond, inplace=True)
 
-    def drop_bad_data_rows(self):
-        self.pd_df.dropna(inplace=True)
+    def fill_missing_data(self, method):
+        if method == md.ZERO:
+            self.pd_df.fillna(value=0.0, inplace=True)
+        elif method == md.PREV:
+            self.pd_df.fillna(method='ffill', inplace=True)
+        elif method == md.NEXT:
+            self.pd_df.fillna(method='bfill', inplace=True)
+        elif method == md.REMOVE:
+            self.pd_df.dropna(inplace=True)
+        elif method == md.LEAVE:
+            # just leave the data as-is!
+            pass
 
     def filter_start(self, start):
         """
@@ -468,19 +480,21 @@ TEST_DSERS = dsrs.TEST_DSERS
 
 TEST_START_DATE = di.TEST_START_DATE
 TEST_DFR_LEN = di.TEST_DFR_LEN
-TEST_COL_NM = di.TEST_COL_NM
+TEST_COL_NM = dsrs.TEST_COL_NM
 
 TEST_DATE_INDEX = di.TEST_DATE_INDEX
 
-TEST_PD_DF = pd.DataFrame(columns=[TEST_COL_NM],
-                          data=[1, 2],
-                          index=deepcopy(TEST_DATE_INDEX).get_pd_index())
-
 TEST_DFR_VAL1 = 1
 TEST_DFR_VAL2 = 2
+
+TEST_PD_DF = pd.DataFrame(columns=[TEST_COL_NM],
+                          data=[TEST_DFR_VAL1, TEST_DFR_VAL2],
+                          index=deepcopy(TEST_DATE_INDEX).get_pd_index())
+
 TEST_LAST_VAL = TEST_DFR_VAL2
 TEST_DFR = DataFrame(cols=[TEST_COL_NM],
                      data=[TEST_DFR_VAL1, TEST_DFR_VAL2],
                      index=deepcopy(TEST_DATE_INDEX))
+
 # We return this from an empty AQL program:
 EMPTY_DATA_FRAME = DataFrame()

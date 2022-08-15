@@ -6,6 +6,7 @@ Module dealing with AQL post join instructions.
 import datasource.sort_order as sord
 import datasource.data_frame as dfr
 import datasource.time_fmts as tfmt
+import datasource.missing_data as md
 import report.rpt_params as rparam
 import aql.aql_entities as aent
 
@@ -22,7 +23,9 @@ DESC = sord.DESC
 
 MISSING_DATA = rparam.MISSING_DATA
 STRIP_NAN = 'strip_nan'
-TEST_MD = STRIP_NAN
+NO_FILTER = 'no_filter'
+DEF_MD = md.REMOVE
+TEST_MD = md.REMOVE
 
 POST_JOIN = 'post-join'
 
@@ -38,8 +41,8 @@ class Title(aent.AQLField):
         """
         Gives the DataSet a new title.
         """
-        aent._check_for_data_set(self.name, kwargs)
-        return kwargs[DS].set_title(self.value)
+        dset = aent._check_for_data_set(self.name, kwargs)
+        return dset.set_title(self.value)
 
 
 class Orient(aent.AQLField):
@@ -73,8 +76,7 @@ class Sort(aent.AQLField):
         """
         Returns a sorted DataSet.
         """
-        aent._check_for_data_set(self.name, kwargs)
-        dset = kwargs[DS]
+        dset = aent._check_for_data_set(self.name, kwargs)
         dset.sort(self.value)
         return dset
 
@@ -96,19 +98,16 @@ class Start(aent.AQLField):
         return kwargs[DS].filter_start(self.value)
 
 
-VALID_MD_HANDLERS = [STRIP_NAN]
-
-
-def is_valid_md_handler(md_handler):
-    return md_handler in VALID_MD_HANDLERS
-
-
 class MissingData(aent.AQLField):
     """
     How do we handle missing data?
     """
     def __init__(self, md_handler):
-        if not is_valid_md_handler(md_handler):
+        if md_handler == STRIP_NAN:  # temporary kludge!
+            md_handler = md.REMOVE
+        elif md_handler == NO_FILTER:  # temporary kludge!
+            md_handler = md.LEAVE
+        if not md.is_valid_md_handling(md_handler):
             raise ValueError(f'Bad param in MissingData: {md_handler=}')
         super().__init__(MISSING_DATA, md_handler)
 
@@ -118,8 +117,7 @@ class MissingData(aent.AQLField):
         """
         aent._check_for_data_set(self.name, kwargs)
         dset = kwargs[DS]
-        if self.value == STRIP_NAN:
-            dset.strip_nan()
+        dset.fill_missing_data(method=self.value)
         return dset
 
 
@@ -132,6 +130,75 @@ class PostJoin(aent.AQLDict):
         Modifies a DataSet after it's been joined.
         """
         aent._check_for_data_set(self.name, kwargs)
-        for k in self.components:
-            kwargs[DS] = self.components[k].exec(**kwargs)
+        for comp in self.components:
+            kwargs[DS] = self.components[comp].exec(**kwargs)
         return kwargs
+
+
+"""
+Here are the parsers for these instructions:
+For this next set of parse functions (and many others),
+the object constructors check for good input, so we won't check here.
+"""
+
+
+def parse_missing_data(md_hndlr: str) -> MissingData:
+    return MissingData(md_hndlr)
+
+
+def parse_start(date: str) -> Start:
+    return Start(date)
+
+
+def parse_title(title: str) -> Title:
+    return Title(title)
+
+
+def parse_orient(orient: str) -> Orient:
+    return Orient(orient)
+
+
+def parse_sort(order: str) -> Sort:
+    """
+    `order` must be in sord.get_valid_orders()
+    It appears we allow AQL to be case insensitive
+    """
+    right_case_order = order
+    if sord.get_order_code_case() == sord.LOWER:
+        right_case_order = order.lower()
+    else:
+        right_case_order = order.upper()
+    if right_case_order not in sord.get_valid_orders():
+        raise ValueError(f'Bad sort order in parse_sort: {order=}')
+    return Sort(right_case_order)
+
+
+POST_JOIN_INSTR = {
+    TITLE: parse_title,
+    START: parse_start,
+    aent.MISSING_DATA: parse_missing_data,
+    ORIENT: parse_orient,
+    SORT: parse_sort
+}
+
+
+def parse_post_join_instr(instr, param):
+    if instr not in POST_JOIN_INSTR:
+        raise ValueError(f"Unknown post-join instr: {instr}")
+    return POST_JOIN_INSTR[instr](param)
+
+
+def parse_post_join(section: dict) -> aent.AQLDict:
+    """
+    A post-join section is a dict of post-join instructions.
+    """
+    if not section:
+        raise ValueError("Post-join contains no post-join instr.")
+    pj_instrs = dict()
+    for instr, param in section.items():
+        pj_instrs[instr] = parse_post_join_instr(instr, param)
+    return PostJoin(POST_JOIN, pj_instrs)
+
+
+def create_empty_post_join() -> PostJoin:
+    return PostJoin(POST_JOIN, {})

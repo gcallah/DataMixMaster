@@ -8,6 +8,7 @@ import pandas as pd
 
 import datasource.col as col
 import datasource.data_series as dsrs
+import datasource.time_fmts as tfmt
 
 
 @pytest.fixture(scope='function')
@@ -54,8 +55,51 @@ def test_get_values():
         assert val == dsrs.TEST_DATA_LIST[i]
 
 
-@pytest.mark.skip('This test is under development ...')
-def test_normalized_date():
-    time_format = 'To be defined ...'
-    ret = dsrs.normalized_date(dsrs.TEST_DSERS, time_format)
-    assert isinstance(ret, dsrs.DataSeries)
+def test_normalize_years():
+    dsers = dsrs.make_test_dsers(['2000', '2001', '2002'])
+    dsers.normalize_years()
+    dsers_values = dsers.get_values()
+    assert '2000' in dsers_values
+
+
+def test_normalize_years_value_error():
+    dsers = dsrs.make_test_dsers(['These', "aren't", 'years.'])
+    with pytest.raises(ValueError):
+        dsers.normalize_years()
+
+
+def test_normalize_months_long_names():
+    dsers = dsrs.make_test_dsers(['January', 'February', 'March'])
+    dsers.normalize_months()
+    dsers_values = dsers.get_values()
+    assert '01' in dsers_values
+
+
+def test_normalize_months_digits():
+    dsers = dsrs.make_test_dsers(['1', '2', '3'])
+    dsers.normalize_months()
+    dsers_values = dsers.get_values()
+    assert '01' in dsers_values
+
+
+def test_normalize_months_value_error():
+    dsers = dsrs.make_test_dsers(['These', "are't", 'months.'])
+    with pytest.raises(ValueError):
+        dsers.normalize_months()
+
+
+def test_normalize_days():
+    dsers = dsrs.make_test_dsers(['1', '2', '3'])
+    dsers.normalize_days()
+    dsers_values = dsers.get_values()
+    assert '01' in dsers_values
+
+
+def test_normalize_days_value_error():
+    dsers = dsrs.make_test_dsers(['These', "aren't", 'days.'])
+    with pytest.raises(ValueError):
+        dsers.normalize_days()
+
+
+def test_make_test_dseries():
+    assert isinstance(dsrs.make_test_dsers([1,2,3]), dsrs.DataSeries)

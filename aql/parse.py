@@ -6,11 +6,8 @@ Module for parsing an AQL string into an AQL Program.
 """
 import re
 import sys
-from typing import Union
 
 import yaml
-
-import datasource.sort_order as sord
 
 from common.log import log_info
 
@@ -18,184 +15,15 @@ import aql.aql_entities as aent
 import aql.aql_prog as aqlp
 import aql.aql_post_join as apj
 import aql.aql_query as aqry
+import aql.before_queries as bqry
 import aql.col_transforms as ctrn
 
-ASC = sord.ASC
 sample_valid_close = aent.sample_valid_close
-sample_func = aent.sample_func
 
-FREQ = aent.FREQ
-ORIGIN = aent.ORIGIN
-
-
-"""
-For this next set of parse functions (and many others below),
-the object constructors check for good input, so we won't check here.
-"""
-
-
-def parse_missing_data(md_hndlr: str) -> apj.MissingData:
-    return apj.MissingData(md_hndlr)
-
-
-def parse_start(date: str) -> apj.Start:
-    return apj.Start(date)
-
-
-def parse_title(title: str) -> apj.Title:
-    return apj.Title(title)
-
-
-def parse_orient(orient: str) -> apj.Orient:
-    return apj.Orient(orient)
-
-
-START = apj.START
-TITLE = apj.TITLE
-ORIENT = apj.ORIENT
-SORT = apj.SORT
-
-
-def parse_sort(order: str) -> apj.Sort:
-    """
-    `order` must be in sord.get_valid_orders()
-    It appears we allow AQL to be case insensitive
-    """
-    right_case_order = order
-    if sord.get_order_code_case() == sord.LOWER:
-        right_case_order = order.lower()
-    else:
-        right_case_order = order.upper()
-    if right_case_order not in sord.get_valid_orders():
-        raise ValueError(f'Bad sort order in parse_sort: {order=}')
-    return apj.Sort(right_case_order)
-
-
-def parse_rename(new_name: str) -> ctrn.RenameColTI:
-    """
-    A rename transformation instruction can be any string.
-    It will rename a column with that name.
-    """
-    return ctrn.RenameColTI(RENAME, new_name)
-
-
-def parse_format(fmt: str) -> ctrn.FormatColTI:
-    """
-    Creates an AQL object to format a column.
-    `fmt` must be a valid Python string formatter.
-    These instructions are always applied to single-col
-    DataSets, so no need to specify the column.
-    """
-    return ctrn.FormatColTI(FORMAT, fmt)
-
-
-def parse_label(label: str) -> aent.AQLField:
-    return aent.AQLField(LABEL, label)
-
-
-def parse_closed(closed: str) -> aent.AQLField:
-    return aent.Close(CLOSED, closed)
-
-
-def parse_func(func: str) -> aent.AQLFunc:
-    return aent.AQLFunc(aent.FUNC, func)
-
-
-FUNC = aent.FUNC
-CLOSED = aent.CLOSED
-LABEL = aent.LABEL
-RESAMPLE_PARAM = {
-    FUNC: parse_func,
-    CLOSED: parse_closed,
-    LABEL: parse_label,
-}
-VALID_RESAMPLE_FUNC = FUNC  # for testing!
-
-
-def is_valid_resample(nm):
-    return nm in RESAMPLE_PARAM
-
-
-def parse_resample_ti(nm, param):
-    """
-    The args are the name of the resample parameter and its value.
-    """
-    if not is_valid_resample(nm):
-        raise ValueError(f"Unknown resample TI {nm=}")
-    return RESAMPLE_PARAM[nm](param)
-
-
-def parse_resample(resamples: dict):
-    """
-    A resample spec is one or more of
-        RESAMPLE_PARAM_NAME: RESAMPLE PARAM
-    """
-    # print(f"In parse_query_sect")
-    if not resamples:
-        raise ValueError("Resample has no instructions.")
-    resample_tis = dict()
-    for nm, param in resamples.items():
-        resample_tis[nm] = parse_resample_ti(nm, param)
-    return ctrn.ResampleColTI(RESAMPLE, resample_tis)
-
-
-def parse_type(col_type: str) -> ctrn.TypeColTI:
-    """
-    A type TI should be a valid column type (see col.py).
-    """
-    return ctrn.TypeColTI(col_type)
-
-
-def parse_name(name: str) -> ctrn.NameTI:
-    return ctrn.NameTI(name)
-
-
-def parse_aql_level(level_nm: str, subcomps: dict, parse_funcs: dict) -> dict:
-    """
-    Given we are at level X of our tokenized YAML, this parses level
-    X + 1.
-    It returns a dictionary containing the parsed components.
-    """
-    aql_objs = dict()
-    for key in subcomps:
-        print(f'in parse_aql_level, {key=}')
-        if key not in parse_funcs:
-            raise ValueError(f"Invalid component in {level_nm}: {key}")
-        aql_objs[key] = parse_funcs[key](subcomps[key])
-    return aql_objs
-
-
+FREQ = bqry.FREQ
+ORIGIN = bqry.ORIGIN
 NAME = aent.NAME
-TYPE = ctrn.TYPE
 RENAME = ctrn.RENAME
-FORMAT = ctrn.FORMAT
-RESAMPLE = ctrn.RESAMPLE
-COL_PARSERS = {
-    NAME: parse_name,
-    TYPE: parse_type,
-    RESAMPLE: parse_resample,
-    FORMAT: parse_format,
-    RENAME: parse_rename
-}
-
-
-def parse_col_TIs(subcomps: dict) -> ctrn.ColSpec:
-    """
-    Col Transformation Instructions are a dictionary of col instructions. So:
-        COL_PARSERS_NAME: COL_PARSERS_ARG
-    """
-    col_tis = parse_aql_level("Column transforms", subcomps, COL_PARSERS)
-    return ctrn.ColSpec(col_tis)
-
-
-def parse_col_specs(col_specs: dict) -> ctrn.ColSpecs:
-    """
-    The column specs are a list of columns and their respective TIs.
-    """
-    parsed_specs = []
-    for col_tis in col_specs:
-        parsed_specs.append(parse_col_TIs(col_tis))
-    return ctrn.ColSpecs(parsed_specs)
 
 
 def parse_row_cond(ti: str) -> aent.RowCond:
@@ -231,8 +59,8 @@ def parse_index_spec(index_spec: dict) -> aent.AQLDict:
         INDEX_TRANS_NAME: INDEX_TRANS_ARG
     """
     # print(f"In parse_index {index_spec}")
-    sub_components = parse_aql_level("Index section", index_spec,
-                                     INDEX_PARSERS)
+    sub_components = aent.parse_aql_level("Index section", index_spec,
+                                          INDEX_PARSERS)
     return aent.IndexSpec(aent.INDEX, sub_components)
 
 
@@ -247,7 +75,7 @@ QUERY_PARSERS = {
     aqry.ID: parse_source_id,
     aent.INDEX: parse_index_spec,
     aent.ROWS: parse_row_spec,
-    aent.COLS: parse_col_specs,
+    aent.COLS: ctrn.parse_col_specs,
 }
 TEST_QUERY_SPEC_NM = aqry.ID
 TEST_QUERY_SPEC_VAL = 'SOME_API_ID'
@@ -291,83 +119,12 @@ def parse_queries(section: list) -> aqry.AQLQueries:
     return aqry.AQLQueries(query_sects)
 
 
-def parse_origin(origin: str) -> aent.Origin:
-    return aent.Origin(origin)
-
-
-def parse_freq(freq: str) -> aent.Freq:
-    return aent.Freq(freq)
-
-
-RPT_PARAMS = {
-    FREQ: parse_freq,
-    ORIGIN: parse_origin
-}
-VALID_RPT_PARAM = aent.FREQ  # for testing
-
-
-def parse_rpt_param(name: str, rpt_param: Union[str, dict]) -> aent.AQLField:
-    """
-    A rpt_param is a string name and its associated value.
-    """
-    if name not in RPT_PARAMS:
-        raise ValueError(f"Unknown rpt_param name: {name}")
-    return RPT_PARAMS[name](rpt_param)
-
-
-# modify the following if we add more!
-ALL_BEFORE_QUERIES = {aent.FREQ: aent.VALID_FREQ, aent.ORIGIN: '2020-02-01'}
-
-
-def parse_before_queries(section: dict) -> aent.AQLDict:
-    """
-    The before-queries section consists of either
-        (1) Nothing
-        or
-        (2) One or more of:
-            RptParamName: RptParamBody
-    """
-    if not section:
-        return aent.AQLDict(aqlp.BEFORE_QUERIES, {aqlp.BEFORE_QUERIES: None})
-    before_queries = dict()
-    for nm, rpt_param in section.items():
-        before_queries[nm] = parse_rpt_param(nm, rpt_param)
-    return aent.AQLDict(aqlp.BEFORE_QUERIES, before_queries)
-
-
 def parse_consts(section: None) -> aent.AQLDict:
     """
     The consts section merely defines the NO_CHANGE const. So the section
     is merely a null value.
     """
     return aent.AQLDict(aqlp.CONSTS, {aqlp.CONSTS: aent.AQLObject(section)})
-
-
-POST_JOIN_INSTR = {
-    TITLE: parse_title,
-    START: parse_start,
-    aent.MISSING_DATA: parse_missing_data,
-    ORIENT: parse_orient,
-    SORT: parse_sort
-}
-
-
-def parse_post_join_instr(instr, param):
-    if instr not in POST_JOIN_INSTR:
-        raise ValueError(f"Unknown post-join instr: {instr}")
-    return POST_JOIN_INSTR[instr](param)
-
-
-def parse_post_join(section: dict) -> aent.AQLDict:
-    """
-    A post-join section is a dict of post-join instructions.
-    """
-    if not section:
-        raise ValueError("Post-join contains no post-join instr.")
-    pj_instrs = dict()
-    for instr, param in section.items():
-        pj_instrs[instr] = parse_post_join_instr(instr, param)
-    return apj.PostJoin(apj.POST_JOIN, pj_instrs)
 
 
 def replace_var_w_no_default(yaml_str: str, **kwargs) -> str:
@@ -421,9 +178,9 @@ def load_yaml(yaml_str: str, **kwargs):
 
 SECTION_PARSERS = {
     aqlp.CONSTS: parse_consts,
-    aqlp.BEFORE_QUERIES: parse_before_queries,
+    aqlp.BEFORE_QUERIES: bqry.parse_before_queries,
     aqry.QUERIES: parse_queries,
-    aqlp.POST_JOIN: parse_post_join
+    aqlp.POST_JOIN: apj.parse_post_join
 }
 
 
@@ -433,8 +190,8 @@ def parse_aql(yaml_text: str, **kwargs) -> aqlp.AQLProg:
         Section
     """
     yaml_prog = load_yaml(yaml_text, **kwargs)
-    sub_components = parse_aql_level("Section parsing", yaml_prog,
-                                     SECTION_PARSERS)
+    sub_components = aent.parse_aql_level("Section parsing", yaml_prog,
+                                          SECTION_PARSERS)
     return aqlp.AQLProg(sub_components)
 
 

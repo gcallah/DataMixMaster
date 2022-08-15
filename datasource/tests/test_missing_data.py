@@ -2,7 +2,7 @@
 """
 Tests for our missing data handlers module.
 """
-import report.missing_data as md
+import datasource.missing_data as md
 
 PREV_VAL = 1
 NEXT_VAL = 2
@@ -13,8 +13,13 @@ def test_get_missing_data_map():
     assert isinstance(md.get_missing_data_map(), dict)
 
 
+"""
+Most of these tests probably aren't needed as we'll have pandas do this work.
+"""
+
+
 def test_is_valid_md_handling():
-    assert md.is_valid_md_handling(md.NAN)
+    assert md.is_valid_md_handling(md.REMOVE)
 
 
 def test_is_not_valid_md_handling():

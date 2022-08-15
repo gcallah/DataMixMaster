@@ -4,11 +4,13 @@ This module contains AQL entities dealing with transforming data columns.
 import random
 
 import datasource.col as col
+import datasource.data_frame as dfr
+import datasource.data_series as dsrs
 import report.data_set as ds
 import aql.aql_entities as aent
-import aql.new_ds_from_old as newds
 
 FUNC = aent.FUNC
+sample_func = aent.sample_func
 
 COL_TI = 'ColumnTransformInstruction'
 
@@ -19,9 +21,10 @@ DEF_ORIGIN = aent.DEF_ORIGIN
 
 TYPE = 'type'
 RENAME = 'rename'
+NAME = 'name'
 FORMAT = 'format'
 RESAMPLE = 'resample'
-COL_TIS_ORDER = [aent.NAME, TYPE, RESAMPLE, FORMAT, RENAME]
+COL_TIS_ORDER = [NAME, TYPE, RESAMPLE, FORMAT, RENAME]
 
 
 class ColTI(aent.AQLField):
@@ -37,7 +40,7 @@ class NameTI(ColTI):
     Holds a column name, to be used for selecting a col.
     """
     def __init__(self, col_name):
-        super().__init__(aent.NAME, col_name)
+        super().__init__(NAME, col_name)
 
     def exec(self, **kwargs):
         """
@@ -45,7 +48,7 @@ class NameTI(ColTI):
         selected by name.
         """
         dset = aent._check_for_data_set(self.name, kwargs)
-        dset = newds.new_ds(dset)
+        dset = ds.new_ds(dset)
         dset.select_col(self.value)
         return dset
 
@@ -80,17 +83,18 @@ class ResampleColTI(aent.AQLDict):
         """
         Resamples a DataSet column.
         """
-        kwargs.copy()
         resample_params = super().exec(**kwargs)
         kwargs.update(resample_params)
-        return newds.resample(
-            kwargs[aent.DS],
+        dset = aent._check_for_data_set(self.name, kwargs)
+        dset = ds.new_ds(dset)
+        dset.resample(
             period=kwargs.get(aent.FREQ),
             func=kwargs.get(FUNC),
             origin=kwargs.get(aent.ORIGIN, aent.DEF_ORIGIN),
             label=kwargs.get(aent.LABEL),
             closed=kwargs.get(aent.CLOSED)
         )
+        return dset
 
 
 class FormatColTI(ColTI):
@@ -101,7 +105,9 @@ class FormatColTI(ColTI):
         """
         Applies string format to a DataSet column.
         """
-        return newds.format_cols(kwargs[aent.DS], self.value)
+        dset = aent._check_for_data_set(self.name, kwargs)
+        dset.format_cols(self.value)
+        return dset
 
 
 class RenameColTI(ColTI):
@@ -112,8 +118,37 @@ class RenameColTI(ColTI):
         """
         Rename a DataSet's column.
         """
-        dset = kwargs[aent.DS]
-        return newds.rename_col(dset, dset.get_col_name(0), self.value)
+        dset = aent._check_for_data_set(self.name, kwargs)
+        dset.rename_col(dset.get_col_name(0), self.value)
+        return dset
+
+
+class Close(aent.AQLField):
+    """
+    `close` must be the name of a valid closed parameter.
+    """
+    def __init__(self, name, close):
+        """
+        """
+        if not dfr.is_valid_close(close):
+            raise ValueError(f'Bad close passed to AQLClose: {close=}')
+        super().__init__(name, close)
+
+
+class AQLFunc(aent.AQLField):
+    """
+    Holds a key-value pair. "name" is the key.
+    `func` must be the name of a function we know about.
+    """
+    def __init__(self, name, func):
+        """
+        This field should hold the name of a function.
+        Right now, the only functions whose names we use like this
+        are sampling functions, so we'll just check there.
+        """
+        if not dsrs.is_valid_sampling_func(func):
+            raise ValueError(f'Bad func passed to AQLFunc: {func=}')
+        super().__init__(name, func)
 
 
 class ColSpec(aent.PipelineAQLDict):
@@ -122,7 +157,7 @@ class ColSpec(aent.PipelineAQLDict):
     """
     def __init__(self, components, order=COL_TIS_ORDER):
         aent._validate_comps(COL_TI, components, COL_TIS_ORDER,
-                             mandatory=aent.NAME)
+                             mandatory=NAME)
         super().__init__(COL_TI, components, order)
 
     def exec(self, **kwargs):
@@ -130,9 +165,9 @@ class ColSpec(aent.PipelineAQLDict):
         Copies DataSet, selects one column from it, and applies transformations
         to it.
         """
-        aent._check_for_data_set(self.name, kwargs)
+        dset = aent._check_for_data_set(self.name, kwargs)
         ret = kwargs.copy()
-        ret[aent.DS] = ret[aent.DS].copy()
+        ret[aent.DS] = dset.copy()
         for k in self.order:
             ret[aent.DS] = self.components[k].exec(**ret)
         return ret[aent.DS]
@@ -160,11 +195,10 @@ def _resample_one(dset: ds.DataSet,
     """
     Resample one column.
     """
-    return newds.resample(
-        newds.select_col(dset.copy(), col_nm),
-        period=freq,
-        origin=origin,
-    )
+    this_col = ds.new_ds(dset)
+    this_col.select_col(col_nm)
+    this_col.resample(period=freq, origin=origin)
+    return this_col
 
 
 def _resample_all(dset: ds.DataSet,
@@ -180,9 +214,11 @@ def _resample_all(dset: ds.DataSet,
 
 
 def _type_one(dset: ds.DataSet, col_nm: str) -> ds.DataSet:
+    dset = ds.new_ds(dset)
+    dset.select_col(col_nm)
     return DefaultTypeCol(
         name=DEF_COL_TYPE_TI_NM
-    ).exec(**{aent.DS: newds.select_col(dset, col_nm)})
+    ).exec(**{aent.DS: dset})
 
 
 def _type_all(dset: ds.DataSet) -> ds.DataSet:
@@ -210,11 +246,13 @@ class DefaultColSpecs(aent.AQLObject):
         Selects all the DataSet's columns.
         If the target frequency differs from the
         DataSet's frequency, then applies a default transformation.
+        Why the copy()?
         """
-        aent._check_for_data_set(self.name, kwargs)
-        dset = kwargs[aent.DS].copy()
-        if not (freq := kwargs.get(aent.FREQ)):
+        dset = aent._check_for_data_set(self.name, kwargs)
+        freq = kwargs.get(aent.FREQ)
+        if not freq:
             return dset
+        dset = dset.copy()
         dset = _type_all(dset)
         return _resample_all(
             dset, freq, origin=_get_origin(**kwargs)
@@ -231,9 +269,117 @@ class DefaultTypeCol(aent.AQLObject):
         At this point, the DataSet is a single column entity.
         Thus we can just check col 0!
         """
-        aent._check_for_data_set(self.name, kwargs)
-        dset = newds.retype_cols(kwargs[aent.DS], aent.DEF_TYPE)
+        dset = aent._check_for_data_set(self.name, kwargs)
+        dset = ds.new_ds(dset)
+        dset.retype_cols(aent.DEF_TYPE)
         if not dset.is_col_all_null(0):
             return dset
         # typecast failed; return original DataSet:
         return kwargs[aent.DS]
+
+
+def parse_rename(new_name: str) -> RenameColTI:
+    """
+    A rename transformation instruction can be any string.
+    It will rename a column with that name.
+    """
+    return RenameColTI(RENAME, new_name)
+
+
+def parse_format(fmt: str) -> FormatColTI:
+    """
+    Creates an AQL object to format a column.
+    `fmt` must be a valid Python string formatter.
+    These instructions are always applied to single-col
+    DataSets, so no need to specify the column.
+    """
+    return FormatColTI(FORMAT, fmt)
+
+
+def parse_type(col_type: str) -> TypeColTI:
+    """
+    A type TI should be a valid column type (see col.py).
+    """
+    return TypeColTI(col_type)
+
+
+def parse_name(name: str) -> NameTI:
+    return NameTI(name)
+
+
+def parse_label(label: str) -> aent.AQLField:
+    return aent.AQLField(LABEL, label)
+
+
+def parse_closed(closed: str) -> aent.AQLField:
+    return Close(CLOSED, closed)
+
+
+def parse_func(func: str) -> AQLFunc:
+    return AQLFunc(aent.FUNC, func)
+
+
+FUNC = aent.FUNC
+CLOSED = aent.CLOSED
+LABEL = aent.LABEL
+RESAMPLE_PARAM = {
+    FUNC: parse_func,
+    CLOSED: parse_closed,
+    LABEL: parse_label,
+}
+VALID_RESAMPLE_FUNC = FUNC  # for testing!
+
+
+def is_valid_resample(nm):
+    return nm in RESAMPLE_PARAM
+
+
+def parse_resample_ti(nm, param):
+    """
+    The args are the name of the resample parameter and its value.
+    """
+    if not is_valid_resample(nm):
+        raise ValueError(f"Unknown resample TI {nm=}")
+    return RESAMPLE_PARAM[nm](param)
+
+
+def parse_resamples(resamples: dict):
+    """
+    A resample spec is one or more of
+        RESAMPLE_PARAM_NAME: RESAMPLE PARAM
+    """
+    if not resamples:
+        raise ValueError("Resample has no instructions.")
+    resample_tis = dict()
+    for nm, param in resamples.items():
+        resample_tis[nm] = parse_resample_ti(nm, param)
+    return ResampleColTI(RESAMPLE, resample_tis)
+
+
+COL_PARSERS = {
+    NAME: parse_name,
+    TYPE: parse_type,
+    RESAMPLE: parse_resamples,
+    FORMAT: parse_format,
+    RENAME: parse_rename
+}
+
+
+def parse_col_TIs(subcomps: dict) -> ColSpec:
+    """
+    Col Transformation Instructions are a dictionary of col instructions. So:
+        COL_PARSERS_NAME: COL_PARSERS_ARG
+    """
+    col_tis = aent.parse_aql_level("Column transforms", subcomps,
+                                   COL_PARSERS)
+    return ColSpec(col_tis)
+
+
+def parse_col_specs(col_specs: dict) -> ColSpecs:
+    """
+    The column specs are a list of columns and their respective TIs.
+    """
+    parsed_specs = []
+    for col_tis in col_specs:
+        parsed_specs.append(parse_col_TIs(col_tis))
+    return ColSpecs(parsed_specs)

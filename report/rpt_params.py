@@ -4,9 +4,10 @@ What a client needs to send to get a report.
 import common.form_filler as ff
 import datasource.data_fmts as dfmt
 import datasource.freq as frq
+import datasource.missing_data as md
 import datasource.sort_order as sord
 
-# These should be eliminated once we cutover to form_filler style.
+# Most of these should be eliminated once we cutover to form_filler style.
 TYPE = 'type'
 FORM = 'form'
 BOOL = 'bool'
@@ -18,36 +19,40 @@ URL = 'url'
 METHOD = 'method'
 SORT = 'sort'
 MISSING_DATA = 'missing-data'
-FILTER = 'filter'  # going away!
-STRIP_NAN = 'strip_nan'
 
+API_IDS = 'api_ids'
+FMT = 'fmt'
+PAGE = 'page'
+FREQ = 'freq'
+ORIGIN = 'origin'
+TITLE = 'title'
 
 REPORT_PARAMS = {
     TYPE: FORM,
     FORM: [
         {
-            NAME: 'api_ids',
+            NAME: API_IDS,
             TYPE: STR,
             LIST: True,
             VAL: [],
         },
         {
-            NAME: 'fmt',
+            NAME: FMT,
             TYPE: STR,
-            VAL: 'json'
+            VAL: dfmt.JSON,
         },
         {
-            NAME: 'page',
+            NAME: PAGE,
             TYPE: BOOL,
             VAL: False
         },
         {
-            NAME: 'freq',
+            NAME: FREQ,
             TYPE: STR,
             VAL: None
         },
         {
-            NAME: 'origin',
+            NAME: ORIGIN,
             TYPE: STR,
             VAL: None
         },
@@ -59,7 +64,7 @@ REPORT_PARAMS = {
         {
             NAME: MISSING_DATA,
             TYPE: STR,
-            VAL: STRIP_NAN
+            VAL: md.REMOVE
         }
     ],
     URL: "/fetch_data",
@@ -104,9 +109,9 @@ RPT_PARAMS = [
     },
     {
         ff.FLD_NM: MISSING_DATA,
-        ff.QSTN: "Should we drop rows with missing data?",
-        ff.CHOICES: {STRIP_NAN: 'Yes', None: 'No'},
-        ff.DEFAULT: STRIP_NAN,
+        ff.QSTN: "What should we do with rows with missing data?",
+        ff.DEFAULT: md.REMOVE,
+        ff.CHOICES: md.get_missing_data_map(),
     }
 ]
 

@@ -10,10 +10,8 @@ import datasource.col as col
 import datasource.data_frame as dfr
 import datasource.data_series as dsrs
 import datasource.freq as frq
-import datasource.time_fmts as tfmt
 import report.data_set as ds
 import report.rpt_params as rparams
-import aql.new_ds_from_old as newds
 
 
 DS = 'DataSet'
@@ -27,18 +25,20 @@ TAB_STOP = 4
 DEF_COL_SPECS_NM = "def_column_specs"
 DEF_TYPE = col.FLOAT64
 
-FUNC = 'func'
 FREQ = 'freq'
 ORIGIN = 'origin'
+FUNC = 'func'
 CLOSED = 'closed'
 LABEL = 'label'
 NAME = 'name'
+
+NEWLINE = '\n'
+TAB = '\t'
 
 MISSING_DATA = rparams.MISSING_DATA
 
 sample_valid_close = dfr.sample_valid_close
 sample_func = dsrs.sample_func
-VALID_FREQ = frq.DAILY
 
 
 class AQLObject:
@@ -62,6 +62,29 @@ class AQLObject:
         return self.name
 
 
+class AQLField(AQLObject):
+    """
+    Holds a key-value pair. "name" is the key.
+    """
+    def __init__(self, name, value):
+        super().__init__(name)
+        self.value = value
+
+    def __str__(self):
+        return f'{self.name}: {str(self.value)}'
+
+    def exec(self, **kwargs):
+        return self.value
+
+    def is_callable(self):
+        """
+        Determine if this field holds the name of a function.
+        Right now, the only functions whose names we use like this
+        are sampling functions, so we'll just check there.
+        """
+        return dsrs.is_valid_sampling_func(self.value)
+
+
 class AQLDict(AQLObject):
     """
     A dict AQLObject.
@@ -73,6 +96,12 @@ class AQLDict(AQLObject):
             raise TypeError(f'Bad type in AQLDict init: {type(components)=}')
         self.components = components
 
+    def __str__(self):
+        ret = f'{self.name}:{NEWLINE}'
+        for comp in self.components:
+            ret += f'{TAB}{str(self.components[comp])}{NEWLINE}'
+        return ret
+
     def __eq__(self, other):
         ret = super().__eq__(other)
         ret = ret and set(self.components) == set(other.components)
@@ -80,11 +109,27 @@ class AQLDict(AQLObject):
             ret = ret and self.components[k] == other.components[k]
         return ret
 
+    def __contains__(self, key):
+        return key in self.components
+
+    def __getitem__(self, key):
+        return self.components[key]
+
+    def __setitem__(self, key, val):
+        self.components[key] = val
+
     def exec(self, **kwargs) -> dict:
         ret = dict()
         for key in self.components:
             ret[key] = self.components[key].exec(**kwargs)
         return ret
+
+    def add_comp(self, comp_nm, comp_val):
+        """
+        Descendants of this class can valid the comp pieces if they need/want
+        to.
+        """
+        self.components[comp_nm] = comp_val
 
 
 class PipelineAQLDict(AQLDict):
@@ -101,87 +146,13 @@ class PipelineAQLDict(AQLDict):
         if len(components) > len(order):
             raise ValueError(f'In PipelineAQLDict, {len(components)=} must be '
                              + f'<= {len(order)=}.')
-        self.order = [k for k in order if k in components]
+        self.order = [comp for comp in order if comp in components]
 
     def exec(self, **kwargs):
         ret = kwargs.copy()
         for key in self.order:
             ret[key] = self.components[key].exec(**ret)
         return ret
-
-
-class AQLField(AQLObject):
-    """
-    Holds a key-value pair. "name" is the key.
-    """
-    def __init__(self, name, value):
-        super().__init__(name)
-        self.value = value
-
-    def exec(self, **kwargs):
-        return self.value
-
-    def is_callable(self):
-        """
-        Determine if this field holds the name of a function.
-        Right now, the only functions whose names we use like this
-        are sampling functions, so we'll just check there.
-        """
-        return dsrs.is_valid_sampling_func(self.value)
-
-
-class AQLFunc(AQLField):
-    """
-    Holds a key-value pair. "name" is the key.
-    `func` must be the name of a function we know about.
-    """
-    def __init__(self, name, func):
-        """
-        This field should hold the name of a function.
-        Right now, the only functions whose names we use like this
-        are sampling functions, so we'll just check there.
-        """
-        if not dsrs.is_valid_sampling_func(func):
-            raise ValueError(f'Bad func passed to AQLFunc: {func=}')
-        super().__init__(name, func)
-
-
-"""
-Report parameters:
-"""
-
-
-class Origin(AQLField):
-    """
-    Holds the DataSet's desired... date orientation? The idea is that we might
-    one day be able to use 'Monday' or 'Friday' as an origin value.
-    """
-    def __init__(self, date):
-        if not tfmt.is_valid_date(date):
-            raise ValueError(f'Invalid {date=} in Origin constructor.')
-        super().__init__(ORIGIN, date)
-
-
-class Freq(AQLField):
-    """
-    Holds the DataSet's desired date frequency.
-    """
-    def __init__(self, freq):
-        if not frq.is_valid_freq(freq):
-            raise ValueError(f'Invalid {freq=} in Freq constructor.')
-        super().__init__(FREQ, freq)
-
-
-class Close(AQLField):
-    """
-    `close` must be the name of a valid closed parameter.
-    """
-    def __init__(self, name, close):
-        """
-        """
-        if not dfr.is_valid_close(close):
-            raise ValueError(f'Bad close passed to AQLClose: {close=}')
-        super().__init__(name, close)
 
 
 def _validate_comps(name, comps, valid_comps, mandatory=None):
@@ -210,6 +181,15 @@ class AQLList(AQLObject):
                 raise TypeError(f'Bad type in AQLList: {type(comp)=}')
         self.components = components
 
+    def __str__(self):
+        ret = f'{self.name}:{NEWLINE}'
+        for comp in self.components:
+            ret += f'{TAB}{str(comp)}{NEWLINE}'
+        return ret
+
+    def __len__(self):
+        return len(self.components)
+
     def exec(self, **kwargs) -> list:
         """
         Executes each element of the list independently of the others. Returns
@@ -220,8 +200,13 @@ class AQLList(AQLObject):
             ret.append(comp.exec(**kwargs))
         return ret
 
-    def __len__(self):
-        return len(self.components)
+    def add_comp(self, comp_nm, comp_val):
+        """
+        Descendants of this class can valid the comp pieces if they need/want
+        to.
+        We don't need the name here!
+        """
+        self.components.append(comp_val)
 
 
 COLS = 'cols'
@@ -300,8 +285,9 @@ class RowCond(AQLField):
         """
         Filters rows by condition.
         """
-        _check_for_data_set(self.name, kwargs)
-        return newds.select_rows(kwargs[DS], self.value)
+        dset = _check_for_data_set(self.name, kwargs)
+        dset.select_rows(self.value)
+        return dset
 
 
 class RowSpec(AQLList):
@@ -319,6 +305,26 @@ class RowSpec(AQLList):
         for row_cond in self.components:
             kwargs[DS] = row_cond.exec(**kwargs)
         return kwargs[DS]
+
+
+"""
+A common parsing routine:
+"""
+
+
+def parse_aql_level(level_nm: str, subcomps: dict, parse_funcs: dict) -> dict:
+    """
+    Given we are at level X of our tokenized YAML, this parses level
+    X + 1.
+    It returns a dictionary containing the parsed components.
+    """
+    aql_objs = dict()
+    for key in subcomps:
+        print(f'in parse_aql_level, {key=}')
+        if key not in parse_funcs:
+            raise ValueError(f"Invalid component in {level_nm}: {key}")
+        aql_objs[key] = parse_funcs[key](subcomps[key])
+    return aql_objs
 
 
 def main():
