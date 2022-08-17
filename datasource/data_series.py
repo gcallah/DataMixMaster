@@ -99,7 +99,7 @@ class DataSeries():
             2001
             2002
         """
-        self.series = self.series.apply(tfmt.pad_year_num_str)
+        self.series = self.series.apply(tfmt.pad_num_str_year)
 
     def normalize_months(self):
         """
@@ -123,8 +123,8 @@ class DataSeries():
                 self.series = self.series.apply(tfmt.int_month_to_num_str)
             # else it had better be a string!
             elif first_val.isnumeric():
-                print('Applying pad_month_num_str')
-                self.series = self.series.apply(tfmt.pad_month_num_str)
+                print('Applying pad_num_str_month')
+                self.series = self.series.apply(tfmt.pad_num_str_month)
             # else it should be full month name:
             else:
                 self.series = self.series.apply(tfmt.month_name_to_num_str)
