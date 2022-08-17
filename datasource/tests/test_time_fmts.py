@@ -225,6 +225,16 @@ def test_month_num_to_num_bad_input():
         tfmt.int_month_to_num_str(474)
 
 
+def test_pad_month_num_str():
+    assert tfmt.pad_month_num_str('1') == '01'
+    assert tfmt.pad_month_num_str('12') == '12'
+
+
+def test_pad_month_num_str_bad_input():
+    with pytest.raises(ValueError):
+        tfmt.pad_month_num_str('13')
+
+
 def test_pad_day_num_str():
     assert tfmt.pad_day_num_str('1') == '01'
     assert tfmt.pad_day_num_str('31') == '31'

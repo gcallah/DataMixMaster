@@ -325,7 +325,10 @@ def month_name_to_num_str(month_nm: str) -> str:
 
 
 def pad_month_num_str(month_str: str) -> str:
-    return month_str.zfill(DESIRED_MON_LEN)
+    if is_valid_num_str_month(month_str):
+        return month_str.zfill(DESIRED_MON_LEN)
+    else:
+        raise ValueError(f'Bad arg to pad_month_num_str: {month_str=}')
 
 
 def is_valid_month(month_num: int) -> bool:
