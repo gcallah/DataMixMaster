@@ -76,6 +76,7 @@ PERIOD_SECS = {
      END_YEAR: YRS
 }
 
+MAX_NUM_DAYS = 31
 NUM_MONTHS = 12
 
 DESIRED_YR_LEN = 4
@@ -343,14 +344,6 @@ def is_valid_num_str_month(month_str: str) -> bool:
     return is_valid_month(int_month)
 
 
-def pad_day_num_str(day_num: str) -> str:
-    try:
-        day_int = int(day_num)
-    except Exception:
-        raise ValueError(f'Bad arg to pad_day_num_str: {day_num=}')
-    return str(day_int).zfill(DESIRED_DAY_LEN)
-
-
 def int_month_to_num_str(month_num: int) -> str:
     """
     Converts an int month number to a numeric string
@@ -358,3 +351,22 @@ def int_month_to_num_str(month_num: int) -> str:
     if not is_valid_month(month_num):
         raise ValueError(f'Bad arg to int_month_to_str_num: {month_num=}')
     return str(month_num).zfill(2)
+
+
+def pad_day_num_str(day_num: str) -> str:
+    if is_valid_num_str_day(day_num):
+        return day_num.zfill(DESIRED_DAY_LEN)
+    else:
+        raise ValueError(f'Bad arg to pad_day_num_str: {day_num=}')
+
+
+def is_valid_day(day_num: int) -> bool:
+    return day_num > 0 and day_num <= MAX_NUM_DAYS
+
+
+def is_valid_num_str_day(day_str) -> bool:
+    try:
+        int_day = int(day_str)
+    except ValueError:
+        return False
+    return is_valid_day(int_day)

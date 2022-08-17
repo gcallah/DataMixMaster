@@ -242,4 +242,6 @@ def test_pad_day_num_str():
 
 def test_pad_day_num_str_bad_input():
     with pytest.raises(ValueError):
-        assert tfmt.pad_day_num_str("I'm not a day.")
+        assert tfmt.pad_day_num_str("I'm not even a num str.")
+    with pytest.raises(ValueError):
+        assert tfmt.pad_day_num_str("32")
