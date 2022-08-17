@@ -235,13 +235,13 @@ def test_pad_month_num_str_bad_input():
         tfmt.pad_month_num_str('13')
 
 
-def test_pad_day_num_str():
-    assert tfmt.pad_day_num_str('1') == '01'
-    assert tfmt.pad_day_num_str('31') == '31'
+def test_pad_num_str_day():
+    assert tfmt.pad_num_str_day('1') == '01'
+    assert tfmt.pad_num_str_day('31') == '31'
 
 
-def test_pad_day_num_str_bad_input():
+def test_pad_num_str_day_bad_input():
     with pytest.raises(ValueError):
-        assert tfmt.pad_day_num_str("I'm not even a num str.")
+        assert tfmt.pad_num_str_day("I'm not even a num str.")
     with pytest.raises(ValueError):
-        assert tfmt.pad_day_num_str("32")
+        assert tfmt.pad_num_str_day("32")

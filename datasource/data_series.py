@@ -147,7 +147,7 @@ class DataSeries():
             02
             03
         """
-        self.series = self.series.apply(tfmt.pad_day_num_str)
+        self.series = self.series.apply(tfmt.pad_num_str_day)
 
     def resample_and_fwd_fill(self, freq, origin=DEF_ORIGIN):
         if not frq.is_valid_freq(freq):

@@ -353,11 +353,11 @@ def int_month_to_num_str(month_num: int) -> str:
     return str(month_num).zfill(2)
 
 
-def pad_day_num_str(day_num: str) -> str:
+def pad_num_str_day(day_num: str) -> str:
     if is_valid_num_str_day(day_num):
         return day_num.zfill(DESIRED_DAY_LEN)
     else:
-        raise ValueError(f'Bad arg to pad_day_num_str: {day_num=}')
+        raise ValueError(f'Bad arg to pad_num_str_day: {day_num=}')
 
 
 def is_valid_day(day_num: int) -> bool:
