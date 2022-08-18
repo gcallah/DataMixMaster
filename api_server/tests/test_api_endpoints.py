@@ -18,10 +18,9 @@ import data.apis as apis
 import datasource.freq as frq
 import datasource.data_source_repo as dsrc_repo
 import datasource.missing_data as md
-from common.params import API_IDS
+from common.params import API_IDS, KOUKOU_API
 import api_server.api_endpoints as ep
 
-KOUKOU_API = 'KOUKOU_TEST_API'
 NON_EXISTENT_API = -1
 
 TEST_CLIENT = ep.app.test_client()

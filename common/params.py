@@ -12,6 +12,7 @@ import propargs.propargs as pa
 
 API_ID = 'api_id'
 API_IDS = 'api_ids'
+KOUKOU_API = 'KOUKOU_TEST_API'
 
 
 def create_props(name, contents=None):

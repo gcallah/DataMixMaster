@@ -2,10 +2,15 @@
 
 import pytest
 
+import common.params as cp
+import report.data_set as ds
 import api_server.proc_req as preq
 
-# for now I am duping this: we should find it a single home!
-KOUKOU_API = 'KOUKOU_TEST_API'
+
+
+def test_fetch_ds():
+    params = {cp.API_IDS: cp.KOUKOU_API}
+    assert isinstance(preq.fetch_ds(params), ds.DataSet)
 
 
 def test_add_params():
