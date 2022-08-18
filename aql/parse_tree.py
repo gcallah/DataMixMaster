@@ -1,6 +1,7 @@
 """
 This module will create an executable AQL parse tree.
 """
+import aql.aql_entities as aent
 import aql.aql_prog as aqlp
 import aql.aql_post_join as apj
 import aql.aql_query as aqry
@@ -58,6 +59,10 @@ def add_comp(tree: aqlp.AQLProg, comp_nm: str, comp_val):
         section = add_instr[SECTION]
         tree[section].add_comp(comp_nm, add_instr[CREATOR](comp_val))
         return ADDED
+
+
+def tree_contains(tree: aent.AQLObject, comp_nm: str) -> bool:
+    return tree.contains(comp_nm)
 
 
 def main():
