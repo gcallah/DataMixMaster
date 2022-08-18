@@ -22,8 +22,7 @@ create_tree = ptr.create_tree
 FREQ = ptr.FREQ
 
 
-def fetch_ds(param_src) -> ds.DataSet:
-    params = get_params(param_src)
+def fetch_ds(params) -> ds.DataSet:
     aql_str = params.get(SPEC_STR)
     if not aql_str:
         aql_str = read_aql_file(params.get(SPEC_FILE_NM))
@@ -63,9 +62,3 @@ def read_aql_file(file_nm, path=AQL_DIR):
             f"Could not find an AQL file with the following name: {file_nm}"
         )
     return query_str
-
-
-def get_params(params: dict):
-    props = cp.create_props('props',
-                            contents=cp.dict2params(params))
-    return cp.to_dict(props)
