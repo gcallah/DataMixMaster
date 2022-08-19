@@ -167,15 +167,16 @@ def get_data_source_json(api_id: str, repo=data_srcs) -> dict:
         return ds.to_json()
 
 
-def get_data_source_data(api_id: str, repo=data_srcs) -> dict:
+def get_data_source_data(api_id: str, repo=data_srcs, data_src=None) -> dict:
     """
     We have a `repo` param so we can have test repos.
     """
-    ds = get_data_source(api_id, repo)
-    if not ds:
+    if not data_src:
+        data_src = get_data_source(api_id, repo)
+    if not data_src:
         return None
     else:
-        return ds.get_data()
+        return data_src.get_data()
 
 
 def get_data_sources(cat_code=None, subset=None, repo=data_srcs):

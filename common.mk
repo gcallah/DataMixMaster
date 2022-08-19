@@ -48,7 +48,7 @@ pytests: FORCE
 # test a python file:
 %.py: FORCE
 	$(PYLINT) $(PYLINTFLAGS) $@
-	pytest tests/test_$*.py
+	pytest -s tests/test_$*.py
 
 nocrud:
 	-rm *~

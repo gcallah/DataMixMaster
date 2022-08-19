@@ -707,13 +707,17 @@ def dset_from_raw_data(api_id: str) -> Optional[DataSet]:
     DataSet
         Constructed from the API's configuration and API's data.
     """
+    print('getting data source')
     api_info = dsrc_repo.get_data_source(api_id)
+    print('got data source')
     if not api_info:
         raise APINotFoundError(f"No API found with id = {api_id}.")
-    api_data = dsrc_repo.get_data_source_data(api_id)
+    api_data = dsrc_repo.get_data_source_data(api_id, data_src=api_info)
+    print('got source data')
     if not api_data:
         return None
     dframe = prsp.extract_df(api_id, api_info, api_data)
+    print('made data frame')
     if dframe is None:
         raise ValueError(f'No data found for {api_id=}')
     if api_info.get(API_COLS):

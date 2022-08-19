@@ -7,7 +7,6 @@ import report.data_set as ds
 import api_server.proc_req as preq
 
 
-
 def test_fetch_ds():
     params = {cp.API_IDS: cp.KOUKOU_API}
     assert isinstance(preq.fetch_ds(params), ds.DataSet)
