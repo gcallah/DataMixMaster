@@ -26,14 +26,6 @@ NAME = aent.NAME
 RENAME = ctrn.RENAME
 
 
-def parse_consts(section: None) -> aent.AQLDict:
-    """
-    The consts section merely defines the NO_CHANGE const. So the section
-    is merely a null value.
-    """
-    return aent.AQLDict(aqlp.CONSTS, {aqlp.CONSTS: aent.AQLObject(section)})
-
-
 def replace_var_w_no_default(yaml_str: str, **kwargs) -> str:
     """
     Expressions of the form ${VAR} are replaced by the kwargs variable
@@ -84,7 +76,6 @@ def load_yaml(yaml_str: str, **kwargs):
 
 
 SECTION_PARSERS = {
-    aqlp.CONSTS: parse_consts,
     aqlp.BEFORE_QUERIES: bqry.parse_before_queries,
     aqry.QUERIES: aqry.parse_queries,
     aqlp.POST_JOIN: apj.parse_post_join

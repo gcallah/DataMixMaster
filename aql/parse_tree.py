@@ -13,7 +13,6 @@ NOT_ADDED = -1
 SAMPLE_COMP = apj.Title
 SAMPLE_NAME = apj.TITLE
 
-# PROG_EXEC_ORDER = [CONSTS, BEFORE_QUERIES, QUERIES, JOIN, POST_JOIN]
 EMPTY_PROG_CREATORS = {
     aqry.QUERIES: aqry.create_empty_queries,
     apj.POST_JOIN: apj.create_empty_post_join,

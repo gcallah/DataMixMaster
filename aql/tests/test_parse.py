@@ -68,9 +68,6 @@ def test_load_yaml():
 
 
 VALID_YAML = '''
-consts:
-  &NO_CHANGE null
-
 queries:
   - "id": 15
   - "id": 16
