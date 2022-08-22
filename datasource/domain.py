@@ -6,14 +6,27 @@ This contains domain info and the Domain class.
 TOTAL = 'total'
 CUMULATIVE = 'cumulative'
 PCNT_CHANGE = 'percent change'
-DEFAULT = 'default'  # different for short-2-long and long-2-short
+DEFAULT = 'default'
+PCNT_OR_RATING = DEFAULT  # we should cut over to this!
 VALID_DOMAINS = [TOTAL, CUMULATIVE, PCNT_CHANGE, DEFAULT]
 
+# Domain map, with handling in comments:
 DOMAIN_MAP = {
+    # TOTAL means we add 'em up to go to a longer period, and
+    # divide to go to a shorter one:
     TOTAL: 'The column contains total amounts for the period.',
+    # CUMULATIVE means we take the last value to go to a longer period,
+    # and to go to a shorter period we do a linear interpolation
+    # between the longer periods.
     CUMULATIVE: 'The column is a cumulative total up to that period.',
+    # PCNT_CHANGE acts just like TOTAL when going from longer period
+    # to a shorter one. When going from shorter to longer we treat
+    # it like compounding interest.
     PCNT_CHANGE: 'The column is a percent change from the previous period.',
-    DEFAULT: 'The column is a percentage or a rating for that period.',
+    # DEFAULT means just take the value of the longer period and use
+    # it for each of the shorter periods, or take the average of values
+    # for the shorter periods and use it for the longer period.
+    PCNT_OR_RATING: 'The column is a percentage or a rating for that period.',
 }
 
 

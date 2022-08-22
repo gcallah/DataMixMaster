@@ -337,9 +337,32 @@ def fwd_fill(series: DataSeries,
     return series
 
 
-# maps domain types to the default method used to transform
+# maps domain types to the method used to transform
+# a dataset from a longer time to a shorter one.
+L2S_METHODS = {
+    # dom.TOTAL: dfr.l2s_div,
+    dom.CUMULATIVE: linear,
+    # dom.PCNT_CHANGE: dfr.l2s_div,
+    dom.DEFAULT: fwd_fill,
+}
+
+
+def l2s_col(colmn: col.Col,  # noqa CFQ002
+            series: DataSeries,
+            freq: str,
+            func: str = None,
+            origin: str = DEF_ORIGIN,
+            label: str = None,
+            closed: str = None):
+    """
+    Convert column from a shorter to a longer period column.
+    """
+    pass
+
+
+# maps domain types to the method used to transform
 # a dataset from a shorter time to a longer one.
-DOMAIN_TO_S2L_METHOD = {
+S2L_METHODS = {
     dom.TOTAL: SUM,
     dom.CUMULATIVE: LAST,
     dom.PCNT_CHANGE: agg_pcnt_change,
@@ -361,7 +384,7 @@ def s2l_col(colmn: col.Col,  # noqa CFQ002
     if not isinstance(series, DataSeries):
         raise TypeError(f'Bad series param in s2l_col: {type(series)=}')
     if not func:
-        func = DOMAIN_TO_S2L_METHOD[colmn.get_domain()]
+        func = S2L_METHODS[colmn.get_domain()]
     try:
         series.typecast(FLOAT64)
         colmn.set_type(FLOAT64)
