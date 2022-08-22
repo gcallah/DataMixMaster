@@ -42,7 +42,7 @@ PANDAS_TABLE_ORIENT_DATA = 'data'
 KEY_TYPE = pk.KEY_TYPE
 DISCOVER = pk.DISCOVER
 BY_COL_NM = pk.BY_COL_NM
-MULTI_COL_DATETIME = pk.MULTI_COL_DATETIME
+MULTI_COL_DATE = pk.MULTI_COL_DATE
 NO_OP = pk.NO_OP
 DEF_KEY_TYPE = pk.DEF_KEY_TYPE
 PK_FMT = 'pk_fmt'
@@ -265,8 +265,11 @@ class DataFrame():
             self.pd_df = dkey.discover(api_info, self.pd_df)
         elif key_type == BY_COL_NM:
             self.pd_df = _by_column_name(api_info, self.pd_df)
-        elif key_type == MULTI_COL_DATETIME:
-            self.pd_df = _multi_col_datetime(api_info, self.pd_df)
+        elif key_type == MULTI_COL_DATE:
+            self.pd_df = multi_col_date(
+                api_info.get(PK_TOKENS),
+                self.pd_df
+            )
         self.pd_df = _format(api_info, self.pd_df)
         self.pd_df = self.pd_df.sort_index()
 
@@ -353,13 +356,6 @@ def _by_column_name(api_info: dict, df: pd.DataFrame) -> pd.DataFrame:
     return pk.pk_by_col_nm(col_nm=api_info.get('pk_nm'), df=df)
 
 
-def _multi_col_datetime(api_info: dict, df: pd.DataFrame) -> pd.DataFrame:
-    return multi_col_date(
-        api_info=api_info,
-        df=df
-    )
-
-
 def _format(api_info: dict, df: pd.DataFrame) -> pd.DataFrame:
     """
     We rename the primary key to a common name to easily
@@ -407,12 +403,11 @@ FMT_DATE_PART = {
 ISO_DATE_FMT = '%Y-%m-%d'
 
 
-def multi_col_date(api_info: dict, df: pd.DataFrame) -> pd.DataFrame:
+def multi_col_date(pk_toks: dict, df: pd.DataFrame) -> pd.DataFrame:
     """
     Sets DataFrame index for Time Series DataSets where the index is spread
     over multiple columns.
     """
-    pk_toks = api_info.get(PK_TOKENS)
     dt = pd.to_datetime(
         _dt_str(df, pk_toks),
         format=ISO_DATE_FMT
