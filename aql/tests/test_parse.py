@@ -39,74 +39,6 @@ GOOD_YAML = """
 """
 
 
-def test_parse_index_shift():
-    """
-    We might think up a better way to generate a valid shift for this test.
-    """
-    assert isinstance(prs.parse_index_shift(TEST_SHIFT), aent.IndexShift)
-
-
-def test_parse_index_spec():
-    """
-    This section only has one valid instruction.
-    """
-    valid_specs = {aent.SHIFT: TEST_SHIFT}
-    assert isinstance(prs.parse_index_spec(valid_specs), aent.IndexSpec)
-
-
-def test_parse_source_id():
-    """
-    The input is a string with no (current) constraints.
-    """
-    assert isinstance(prs.parse_source_id('TEST_API_ID'), aqry.SourceID)
-
-
-def test_parse_query_spec():
-    """
-    A good name and spec should return a SourceID.
-    Query: why a source ID?
-    """
-    assert isinstance(prs.parse_query_spec(prs.TEST_QUERY_SPEC_NM,
-                                           prs.TEST_QUERY_SPEC_VAL),
-                      aqry.SourceID)
-
-
-def test_bad_parse_query_spec():
-    """
-    Test for a bad spec name: the dictionary passed won't matter.
-    """
-    with pytest.raises(ValueError):
-        prs.parse_query_spec('A naughty spec name!', {})
-
-
-def test_empty_parse_query_sect():
-    with pytest.raises(ValueError):
-        prs.parse_query_sect({})
-
-
-def test_parse_query_sect():
-    assert isinstance(prs.parse_query_sect(prs.TEST_QUERY_SECT),
-                      aqry.AQLQuery)
-
-
-def test_parse_queries():
-    assert isinstance(prs.parse_queries(prs.TEST_QUERIES_SECT),
-                      aqry.AQLQueries)
-
-
-def test_empty_parse_queries():
-    """
-    This should work: an empty query list is OK.
-    """
-    assert isinstance(prs.parse_queries([]),
-                      aqry.AQLQueries)
-
-
-def test_bad_parse_queries():
-    with pytest.raises(TypeError):
-        prs.parse_queries('Bad argument!')
-
-
 def test_replace_var_w_no_default():
     yaml = '${X}'
     yaml = prs.replace_var_w_no_default(yaml, **{'X': 'Y'})
@@ -136,9 +68,6 @@ def test_load_yaml():
 
 
 VALID_YAML = '''
-consts:
-  &NO_CHANGE null
-
 queries:
   - "id": 15
   - "id": 16

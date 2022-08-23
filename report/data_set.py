@@ -38,7 +38,8 @@ import datasource.sort_order as sord
 
 # the next two will be filled in later:
 _FLOOR_METHODS = None
-_L2S_METHODS = None
+L2S_METHODS = None
+S2L_METHODS = None
 
 SIMPLE = 'simple'
 METHOD = 'method'
@@ -556,6 +557,32 @@ class DataSet(object):
         ], axis=dfr.COL_AXIS)
         self.freq = frq.Freq(freq_str)
 
+    def _s2l_col(self,  # noqa CFQ002
+                 col_nm: str,
+                 freq: str,
+                 func: str = None,
+                 origin: str = DEF_ORIGIN,
+                 label: str = None,
+                 closed: str = None):
+        """
+        Convert column from a shorter to a longer period column.
+        """
+        col = self.get_col_by_nm(col_nm)
+        # out of caution, make a deep copy of the series
+        # todo: determine if this is really necessary
+        series = deepcopy(self.dframe[col_nm])
+        if not func:
+            func = S2L_METHODS[col.get_domain()]
+        try:
+            series.typecast(dfr.FLOAT64)
+            col.set_type(dfr.FLOAT64)
+        except ValueError:
+            series.resample_and_agg(freq, dsrs.FIRST, origin=DEF_ORIGIN)
+        else:
+            series.resample_and_agg(freq, func, origin=origin, label=label,
+                                    closed=closed)
+        return series
+
     def _l2s_col(self,
                  col_nm: str,
                  dtype: str,
@@ -582,7 +609,7 @@ class DataSet(object):
         # todo: determine if this is really necessary
         series = deepcopy(self.dframe[col_nm])
         # todo: use the func arg if given one
-        func = _L2S_METHODS[col.get_domain()]
+        func = L2S_METHODS[col.get_domain()]
         return func(series, dtype, freq_str, self.freq, origin)
 
     def _prepare_origin(self, origin: str):
@@ -617,9 +644,9 @@ class DataSet(object):
 
         self.freq = frq.Freq(freq_str)
         origin = self._prepare_origin(origin)
-        self.dframe = dfr.concat([dsrs.s2l_col(self.get_col_by_nm(col_nm),
-                                               self.dframe[col_nm], freq_str,
-                                               func, origin, label, closed) for
+        self.dframe = dfr.concat([self._s2l_col(col_nm, freq_str,
+                                                func, origin,
+                                                label, closed) for
                                   col_nm in self.dframe], axis=dfr.COL_AXIS)
         self.floor()
 
@@ -707,13 +734,17 @@ def dset_from_raw_data(api_id: str) -> Optional[DataSet]:
     DataSet
         Constructed from the API's configuration and API's data.
     """
+    print('getting data source')
     api_info = dsrc_repo.get_data_source(api_id)
+    print('got data source')
     if not api_info:
         raise APINotFoundError(f"No API found with id = {api_id}.")
-    api_data = dsrc_repo.get_data_source_data(api_id)
+    api_data = dsrc_repo.get_data_source_data(api_id, data_src=api_info)
+    print('got source data')
     if not api_data:
         return None
     dframe = prsp.extract_df(api_id, api_info, api_data)
+    print('made data frame')
     if dframe is None:
         raise ValueError(f'No data found for {api_id=}')
     if api_info.get(API_COLS):
@@ -1080,14 +1111,26 @@ _FLOOR_METHODS = {
     (dtyp.TIME_SERIES, tfmt.YEAR): DataSet._floor_year,
     (dtyp.TIME_SERIES, tfmt.QUARTER): DataSet._floor_quarter,
 }
+
 # maps domain types to the default method used to transform
 # a dataset from a longer time to a shorter one.
-_L2S_METHODS = {
+L2S_METHODS = {
     dom.TOTAL: dfr.l2s_div,
     dom.CUMULATIVE: dsrs.linear,
     dom.PCNT_CHANGE: dfr.l2s_div,
     dom.DEFAULT: dsrs.fwd_fill,
     None: dsrs.fwd_fill
+}
+
+
+# maps domain types to the method used to transform
+# a dataset from a shorter time to a longer one.
+S2L_METHODS = {
+    dom.TOTAL: dsrs.SUM,
+    dom.CUMULATIVE: dsrs.LAST,
+    dom.PCNT_CHANGE: dsrs.agg_pcnt_change,
+    dom.DEFAULT: dsrs.MEAN,
+    None: dsrs.MEAN,
 }
 
 

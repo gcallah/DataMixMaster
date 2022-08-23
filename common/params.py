@@ -1,6 +1,6 @@
 # Copyright 2020 API MixMaster LLC. All rights reserved.
 """
-This module contains all knowledge about outside params (or props)
+This module contains knowledge about outside params (or props)
 we need in our programs.
 Currently we use the prop_args pypi package to manage these.
 But the main developer of that package is VERY unreliable,
@@ -12,6 +12,7 @@ import propargs.propargs as pa
 
 API_ID = 'api_id'
 API_IDS = 'api_ids'
+KOUKOU_API = 'KOUKOU_TEST_API'
 
 
 def create_props(name, contents=None):

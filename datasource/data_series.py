@@ -6,7 +6,6 @@ import pandas as pd
 import datasource.col as col
 import datasource.dtype as dtyp
 import datasource.date_index as di
-import datasource.domain as dom
 import datasource.primary_key as pk
 import datasource.freq as frq
 import datasource.time_fmts as tfmt
@@ -99,7 +98,7 @@ class DataSeries():
             2001
             2002
         """
-        self.series = self.series.apply(tfmt.pad_year_num_str)
+        self.series = self.series.apply(tfmt.pad_num_str_year)
 
     def normalize_months(self):
         """
@@ -123,8 +122,8 @@ class DataSeries():
                 self.series = self.series.apply(tfmt.int_month_to_num_str)
             # else it had better be a string!
             elif first_val.isnumeric():
-                print('Applying pad_month_num_str')
-                self.series = self.series.apply(tfmt.pad_month_num_str)
+                print('Applying pad_num_str_month')
+                self.series = self.series.apply(tfmt.pad_num_str_month)
             # else it should be full month name:
             else:
                 self.series = self.series.apply(tfmt.month_name_to_num_str)
@@ -147,7 +146,7 @@ class DataSeries():
             02
             03
         """
-        self.series = self.series.apply(tfmt.pad_day_num_str)
+        self.series = self.series.apply(tfmt.pad_num_str_day)
 
     def resample_and_fwd_fill(self, freq, origin=DEF_ORIGIN):
         if not frq.is_valid_freq(freq):
@@ -334,42 +333,6 @@ def fwd_fill(series: DataSeries,
     series.resample_and_fwd_fill(new_freq, origin=origin)
     # convert period index back to date index in pandas:
     series.to_dateindex()
-    return series
-
-
-# maps domain types to the default method used to transform
-# a dataset from a shorter time to a longer one.
-DOMAIN_TO_S2L_METHOD = {
-    dom.TOTAL: SUM,
-    dom.CUMULATIVE: LAST,
-    dom.PCNT_CHANGE: agg_pcnt_change,
-    dom.DEFAULT: MEAN,
-    None: MEAN,
-}
-
-
-def s2l_col(colmn: col.Col,  # noqa CFQ002
-            series: DataSeries,
-            freq: str,
-            func: str = None,
-            origin: str = DEF_ORIGIN,
-            label: str = None,
-            closed: str = None):
-    """
-    Convert column from a shorter to a longer period column.
-    """
-    if not isinstance(series, DataSeries):
-        raise TypeError(f'Bad series param in s2l_col: {type(series)=}')
-    if not func:
-        func = DOMAIN_TO_S2L_METHOD[colmn.get_domain()]
-    try:
-        series.typecast(FLOAT64)
-        colmn.set_type(FLOAT64)
-    except ValueError:
-        series.resample_and_agg(freq, FIRST, origin=DEF_ORIGIN)
-    else:
-        series.resample_and_agg(freq, func, origin=origin, label=label,
-                                closed=closed)
     return series
 
 

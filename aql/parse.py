@@ -26,107 +26,6 @@ NAME = aent.NAME
 RENAME = ctrn.RENAME
 
 
-def parse_row_cond(ti: str) -> aent.RowCond:
-    return aent.RowCond(aent.ROW_COND, ti)
-
-
-def parse_row_spec(row_spec: list) -> aent.RowSpec:
-    """
-    The row spec is a list of row conditions.
-    """
-    conds = []
-    for cond in row_spec:
-        conds.append(parse_row_cond(cond))
-    return aent.RowSpec(aent.ROWS, conds)
-
-
-def parse_index_shift(shift: str) -> aent.IndexShift:
-    """
-    An index shift is a string.
-    """
-    return aent.IndexShift(aent.SHIFT, shift)
-
-
-INDEX_PARSERS = {
-    aent.SHIFT: parse_index_shift
-}
-
-
-def parse_index_spec(index_spec: dict) -> aent.AQLDict:
-    """
-    The index spec is a dictionary of index transformation instructions.
-    So one or more of
-        INDEX_TRANS_NAME: INDEX_TRANS_ARG
-    """
-    # print(f"In parse_index {index_spec}")
-    sub_components = aent.parse_aql_level("Index section", index_spec,
-                                          INDEX_PARSERS)
-    return aent.IndexSpec(aent.INDEX, sub_components)
-
-
-def parse_source_id(dsrc_id: str) -> aqry.SourceID:
-    """
-    The dsrc_id identifies a data source.
-    """
-    return aqry.SourceID(dsrc_id)
-
-
-QUERY_PARSERS = {
-    aqry.ID: parse_source_id,
-    aent.INDEX: parse_index_spec,
-    aent.ROWS: parse_row_spec,
-    aent.COLS: ctrn.parse_col_specs,
-}
-TEST_QUERY_SPEC_NM = aqry.ID
-TEST_QUERY_SPEC_VAL = 'SOME_API_ID'
-TEST_QUERY_SECT = {TEST_QUERY_SPEC_NM: TEST_QUERY_SPEC_VAL}
-TEST_QUERIES_SECT = [{TEST_QUERY_SPEC_NM: TEST_QUERY_SPEC_VAL}]
-
-
-def parse_query_spec(spec_nm: str, spec) -> aent.AQLObject:
-    """
-    An Query Specification is dictionary with one or more of
-        SPEC_NAME: SPEC_BODY
-    """
-    if spec_nm not in QUERY_PARSERS:
-        raise ValueError(f'Bad query specification: {spec_nm=}')
-    return QUERY_PARSERS[spec_nm](spec)
-
-
-def parse_query_sect(query_specs: dict) -> aqry.AQLQuery:
-    """
-    An Query Section is comprised of one or more Query Specifications
-    """
-    if not query_specs:
-        raise ValueError("Query contains no query information.")
-    parsed_specs = dict()
-    for spec_nm, spec in query_specs.items():
-        parsed_specs[spec_nm] = parse_query_spec(spec_nm, spec)
-    return aqry.AQLQuery(parsed_specs)
-
-
-def parse_queries(section: list) -> aqry.AQLQueries:
-    """
-    The Queries Section is a list of of zero or more Query Sections.
-    """
-    if not section:
-        return aqry.AQLQueries([])
-    if not isinstance(section, list):
-        raise TypeError(f'Bad type in parse_queries: {section=}')
-    query_sects = []
-    for spec in section:
-        query_sects.append(parse_query_sect(spec))
-    return aqry.AQLQueries(query_sects)
-
-
-def parse_consts(section: None) -> aent.AQLDict:
-    """
-    The consts section merely defines the NO_CHANGE const. So the section
-    is merely a null value.
-    """
-    return aent.AQLDict(aqlp.CONSTS, {aqlp.CONSTS: aent.AQLObject(section)})
-
-
 def replace_var_w_no_default(yaml_str: str, **kwargs) -> str:
     """
     Expressions of the form ${VAR} are replaced by the kwargs variable
@@ -177,9 +76,8 @@ def load_yaml(yaml_str: str, **kwargs):
 
 
 SECTION_PARSERS = {
-    aqlp.CONSTS: parse_consts,
     aqlp.BEFORE_QUERIES: bqry.parse_before_queries,
-    aqry.QUERIES: parse_queries,
+    aqry.QUERIES: aqry.parse_queries,
     aqlp.POST_JOIN: apj.parse_post_join
 }
 

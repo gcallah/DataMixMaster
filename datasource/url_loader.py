@@ -74,13 +74,20 @@ def make_data_req(api_info: dict, mock=False) -> Response:
         return custom_resp(MOCK_RESP_DATA)
     url = _bld_url(api_info)
     headers = api_info.get(HEADERS)
-    payload = json.dumps(api_info.get(PAYLOAD))
+    payload = _get_payload(api_info)
     method = api_info.get(METHOD, 'GET')
     return requests.request(
         method=method,
         url=url,
         headers=headers,
         data=payload)
+
+
+def _get_payload(api_info):
+    if PAYLOAD in api_info:
+        return json.dumps(api_info.get(PAYLOAD))
+    else:
+        return None
 
 
 def _bld_url(api_info: dict) -> str:

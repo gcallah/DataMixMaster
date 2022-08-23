@@ -175,14 +175,14 @@ def test_stripday_zero_fill():
     assert day == '01'
 
 
-def test_pad_year_num_str():
-    assert tfmt.pad_year_num_str('2003') == '2003'
-    assert tfmt.pad_year_num_str('103') == '0103'
+def test_pad_num_str_year():
+    assert tfmt.pad_num_str_year('2003') == '2003'
+    assert tfmt.pad_num_str_year('103') == '0103'
 
 
-def test_pad_year_num_str_bad_input():
+def test_pad_num_str_year_bad_input():
     with pytest.raises(ValueError):
-        assert tfmt.pad_year_num_str("I'm not a year.")
+        assert tfmt.pad_num_str_year("I'm not a year.")
 
 
 def test_month_name_to_num_str():
@@ -225,11 +225,23 @@ def test_month_num_to_num_bad_input():
         tfmt.int_month_to_num_str(474)
 
 
-def test_pad_day_num_str():
-    assert tfmt.pad_day_num_str('1') == '01'
-    assert tfmt.pad_day_num_str('31') == '31'
+def test_pad_num_str_month():
+    assert tfmt.pad_num_str_month('1') == '01'
+    assert tfmt.pad_num_str_month('12') == '12'
 
 
-def test_pad_day_num_str_bad_input():
+def test_pad_num_str_month_bad_input():
     with pytest.raises(ValueError):
-        assert tfmt.pad_day_num_str("I'm not a day.")
+        tfmt.pad_num_str_month('13')
+
+
+def test_pad_num_str_day():
+    assert tfmt.pad_num_str_day('1') == '01'
+    assert tfmt.pad_num_str_day('31') == '31'
+
+
+def test_pad_num_str_day_bad_input():
+    with pytest.raises(ValueError):
+        assert tfmt.pad_num_str_day("I'm not even a num str.")
+    with pytest.raises(ValueError):
+        assert tfmt.pad_num_str_day("32")

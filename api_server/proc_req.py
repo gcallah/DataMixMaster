@@ -18,17 +18,18 @@ SPEC_FILE_NM = 'SPEC_FILE_NM'
 
 FAILED_API_CALL_EX_CODE = 500
 
+create_tree = ptr.create_tree
+FREQ = ptr.FREQ
 
-def fetch_ds(param_src) -> ds.DataSet:
-    params = get_params(param_src)
+
+def fetch_ds(params) -> ds.DataSet:
     aql_str = params.get(SPEC_STR)
     if not aql_str:
         aql_str = read_aql_file(params.get(SPEC_FILE_NM))
-    print(f'{aql_str=}')
     if aql_str:
         prog = parse_aql(aql_str, **params)
     else:
-        prog = ptr.create_tree()
+        prog = create_tree()
         prog = add_params(prog, params)
     print("About to exec AQL program.")
     return prog.exec()
@@ -39,9 +40,9 @@ def add_params(prog, params):
     if src_ids:
         for src_id in src_ids.split(','):
             ptr.add_comp(prog, ptr.ID, src_id)
-    freq = params.get(ptr.FREQ)
+    freq = params.get(FREQ)
     if freq:
-        ptr.add_comp(prog, ptr.FREQ, freq)
+        ptr.add_comp(prog, FREQ, freq)
     ptr.add_comp(prog, ptr.MISSING_DATA, params.get(ptr.MISSING_DATA,
                                                     ptr.DEF_MD))
     ptr.add_comp(prog, ptr.TITLE, params.get(ptr.TITLE, ''))
@@ -49,10 +50,10 @@ def add_params(prog, params):
     return prog
 
 
-def read_aql_file(file_nm):
+def read_aql_file(file_nm, path=AQL_DIR):
     if not file_nm:
-        return ''
-    file_dir = Path(AQL_DIR)
+        return None
+    file_dir = Path(path)
     file = file_dir / file_nm
     try:
         query_str = file.read_text()
@@ -61,9 +62,3 @@ def read_aql_file(file_nm):
             f"Could not find an AQL file with the following name: {file_nm}"
         )
     return query_str
-
-
-def get_params(params: dict):
-    props = cp.create_props('props',
-                            contents=cp.dict2params(params))
-    return cp.to_dict(props)

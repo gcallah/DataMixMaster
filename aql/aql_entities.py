@@ -61,6 +61,17 @@ class AQLObject:
     def exec(self, **kwargs):
         return self.name
 
+    def get_name(self) -> str:
+        return self.name
+
+    def contains(self, comp_nm: str) -> bool:
+        """
+        This is not a mistaken version of __contains__:
+        it is for tree searching.
+        The objects of the base class never contain anything.
+        """
+        return False
+
 
 class AQLField(AQLObject):
     """
@@ -117,6 +128,18 @@ class AQLDict(AQLObject):
 
     def __setitem__(self, key, val):
         self.components[key] = val
+
+    def contains(self, comp_nm: str) -> bool:
+        """
+        This is like a recursive version of __contains__.
+        """
+        if comp_nm in self.components:
+            return True
+        else:
+            for comp in self.components.values():
+                if comp.contains(comp_nm):
+                    return True
+        return False
 
     def exec(self, **kwargs) -> dict:
         ret = dict()
@@ -189,6 +212,17 @@ class AQLList(AQLObject):
 
     def __len__(self):
         return len(self.components)
+
+    def contains(self, comp_nm: str) -> bool:
+        """
+        This is like a recursive version of __contains__.
+        """
+        for comp in self.components:
+            if comp.get_name() == comp_nm:
+                return True
+            if comp.contains(comp_nm):
+                return True
+        return False
 
     def exec(self, **kwargs) -> list:
         """
