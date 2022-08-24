@@ -568,11 +568,10 @@ class DataSet(object):
         Convert column from a shorter to a longer period column.
         """
         col = self.get_col_by_nm(col_nm)
-        # out of caution, make a deep copy of the series
-        # todo: determine if this is really necessary
-        series = deepcopy(self.dframe[col_nm])
+        series = self.dframe[col_nm]
         if not func:
             func = S2L_METHODS[col.get_domain()]
+            print(f'We have chosen {func=} based on {col.get_domain()=}')
         try:
             series.typecast(dfr.FLOAT64)
             col.set_type(dfr.FLOAT64)
@@ -605,9 +604,7 @@ class DataSet(object):
             the desired frequency
         """
         col = self.get_col_by_nm(col_nm)
-        # out of caution, make a deep copy of the series
-        # todo: determine if this is really necessary
-        series = deepcopy(self.dframe[col_nm])
+        series = self.dframe[col_nm]
         # todo: use the func arg if given one
         func = L2S_METHODS[col.get_domain()]
         return func(series, dtype, freq_str, self.freq, origin)

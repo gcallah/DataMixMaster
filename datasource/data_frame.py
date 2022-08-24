@@ -334,6 +334,7 @@ def make_col_numeric(col, errors=MAKE_NAN):
     """
     Must write test for this!
     """
+    print('In make col numeric.')
     return dsrs.DataSeries(pd.to_numeric(col, errors=errors))
 
 

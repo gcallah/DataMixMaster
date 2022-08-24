@@ -64,9 +64,15 @@ class DataSeries():
         return self.series.equals(other.series)
 
     def typecast(self, new_type):
+        print('In typecast')
         if not col.is_valid_type(new_type):
             raise TypeError(f'Bad type for typecast: {type(new_type)=}')
-        self.series = self.series.astype(new_type)
+        print(f'In typecast past type error, {new_type=}')
+        try:
+            self.series = self.series.astype(new_type)
+        except Exception as e:
+            print(f'Error type casting: {str(e)=}')
+            raise e
 
     def get_type(self):
         return self.series.dtype
