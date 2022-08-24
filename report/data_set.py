@@ -513,7 +513,7 @@ class DataSet(object):
         """
         self.cols.retype_cols(new_type)
         if col.is_numeric_type(new_type):
-            self._cast_cols_to_numeric()
+            self.make_cols_numeric()
             # There is a Pandas bug with converting strings to Int64.
             # Thus we first have to make the col FLOAT64...
             self.dframe.change_type(dfr.FLOAT64)
@@ -522,12 +522,12 @@ class DataSet(object):
         # TODO: seek less kludgy work-around;
         # check if pandas fixed this
 
-    def _cast_cols_to_numeric(self):
+    def make_cols_numeric(self):
         """
         Casts columns to numeric. Non-numeric entries are changed to NaN.
         """
         for col_nm in self.dframe:
-            self.dframe[col_nm] = dfr.make_col_numeric(self.dframe[col_nm])
+            self.dframe.make_col_numeric(col_nm)
 
     def format_cols(self, fmt):
         for col_nm in self.dframe:

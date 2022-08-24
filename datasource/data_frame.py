@@ -211,6 +211,9 @@ class DataFrame():
     def get_index_name(self):
         return self.pd_df.index.name
 
+    def is_index_datetime(self):
+        return isinstance(self.pd_df.index, pd.DatetimeIndex)
+
     def get_val(self, col_nm, row_idx):
         return self.pd_df[col_nm][row_idx]
 
@@ -219,6 +222,14 @@ class DataFrame():
 
     def change_type(self, new_type):
         self.pd_df = self.pd_df.astype(new_type)
+
+    def make_col_numeric(self, col_nm, errors=MAKE_NAN):
+        """
+        Must write test for this!
+        """
+        print('In make col numeric.')
+        col = self.pd_df[col_nm]
+        self.pd_df[col_nm] = pd.to_numeric(col, errors=errors)
 
     def format_origin(self, fmt):
         return self.pd_df.index[0].strftime(fmt)
@@ -328,14 +339,6 @@ def fix_col_types(cols, df):
             if coltype == PANDAS_INT64:
                 df[col_name].typecast(FLOAT64)
             df[col_name].typecast(coltype)
-
-
-def make_col_numeric(col, errors=MAKE_NAN):
-    """
-    Must write test for this!
-    """
-    print('In make col numeric.')
-    return dsrs.DataSeries(pd.to_numeric(col, errors=errors))
 
 
 def merge_dframes(left, right, on, how=OUTER_JOIN):
@@ -491,6 +494,7 @@ TEST_LAST_VAL = TEST_DFR_VAL2
 TEST_DFR = DataFrame(cols=[TEST_COL_NM],
                      data=[TEST_DFR_VAL1, TEST_DFR_VAL2],
                      index=deepcopy(TEST_DATE_INDEX))
+
 
 # We return this from an empty AQL program:
 EMPTY_DATA_FRAME = DataFrame()

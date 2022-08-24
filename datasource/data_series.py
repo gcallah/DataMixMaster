@@ -63,6 +63,9 @@ class DataSeries():
     def __eq__(self, other):
         return self.series.equals(other.series)
 
+    def __getitem__(self, key):
+        return self.series[key]
+
     def typecast(self, new_type):
         print('In typecast')
         if not col.is_valid_type(new_type):
