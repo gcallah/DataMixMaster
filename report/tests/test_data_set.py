@@ -256,15 +256,15 @@ def test_col_set():
     Tests that sets of Columns behave in the expected manner.
     """
     col1 = Col(name=dfr.TEST_COL_NM,
-               type_="object",
+               col_type="object",
                footnotes={'fn1': 'squirrel',
                           'fn2': 'turtle'})
     col2 = Col(name='b',
-               type_="int64",
+               col_type="int64",
                footnotes={'fn1': 'squirrel',
                           'fn2': 'turtle'})
     col3 = Col(name=dfr.TEST_COL_NM,
-               type_="object",
+               col_type="object",
                footnotes={'fn1': 'squirrel',
                           'fn2': 'turtle'})
     assert {col1, col2, col3} == {col1, col2}
@@ -337,7 +337,6 @@ def test_shift_origin_later():
     assert NEW_ORIGIN in dset.get_index()
 
 
-@pytest.mark.skip("temp skip to debug other test.")
 def test_shorter_time_to_longer_for_total():
     """
     Assert that columns with "total" domain type, by default, sum
@@ -345,8 +344,8 @@ def test_shorter_time_to_longer_for_total():
     longer one.
     """
     dset = deepcopy(ds.TEST_DS1)
-    dset.get_col_by_nm(dfr.TEST_COL_NM).domain = TOTAL_DOM
-    dset.shorter_time_to_longer(freq_str=frq.ANNUALLY)
+    dset.set_dom_for_col(dfr.TEST_COL_NM, dom.TOTAL)
+    dset.shorter_time_to_longer(freq_str=frq.QUARTERLY)
     assert dset.get_val(dfr.TEST_COL_NM, ds.TEST_START_DATE) == 3
 
 

@@ -171,7 +171,7 @@ class DataFrame():
         self.pd_df = self.pd_df[self.pd_df.index >= start]
 
     def rename_col(self, old_nm, new_nm):
-        self.pd_df = self.pd_df.rename(columns={old_nm: new_nm})
+        self.pd_df.rename(columns={old_nm: new_nm}, inplace=True)
 
     def reduce_to_1_col(self, name):
         self.pd_df = self.pd_df[[name]]
