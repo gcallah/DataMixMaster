@@ -270,18 +270,15 @@ def linear(series: pd.Series,
     return dsers.series
 
 
-AGG_PCNT_CHANGE_INITIAL = 1
+INITIAL_VAL = 1
 
 
 def agg_pcnt_change(series: pd.Series):
     """
     Aggregates the net percent change over a time series.
     """
-    return functools.reduce(
-        lambda x, y: x + x*y,
-        series,
-        AGG_PCNT_CHANGE_INITIAL
-    )
+    new_val = functools.reduce(lambda x, y: x + x*y, series, INITIAL_VAL)
+    return new_val - 1
 
 
 def l2s_div_beg(dsers: DataSeries, freq_str: str,

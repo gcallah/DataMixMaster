@@ -834,6 +834,7 @@ def entry_is_null(entry):
 # to make it east for other modules to create a DataSet for
 # testing, we are going to build some scaffolding here:
 TEST_START_DATE = '2020-01-01'
+TEST_Q2_START_DATE = '2020-04-01'
 
 TEST_COL_NM = prsp.TEST_COL_NM
 TEST_COL2_NM = prsp.TEST_COL2_NM
@@ -848,6 +849,8 @@ TEST_DATE_INDEX = di.DateIndex(start=TEST_START_DATE,
 
 TEST_DS1_VAL1 = dfr.TEST_DFR_VAL1
 TEST_DS1_VAL2 = dfr.TEST_DFR_VAL2
+LAST_TEST_VAL = TEST_DS1_VAL2
+
 # todo: these datasets have an end-of-month frequency
 #   we typically work with beginning-of-month frequencies.
 #   It's probably worth changing these test datasets so they fall

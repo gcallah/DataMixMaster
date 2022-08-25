@@ -337,9 +337,9 @@ def test_shift_origin_later():
     assert NEW_ORIGIN in dset.get_index()
 
 
-def test_shorter_time_to_longer_for_total():
+def test_shorter_time_to_longer_for_total_domain():
     """
-    Assert that columns with "total" domain type, by default, sum
+    Assert that for columns with "total" domain type we sum
     column entries when converting from a shorter time period to a
     longer one.
     """
@@ -349,17 +349,17 @@ def test_shorter_time_to_longer_for_total():
     assert dset.get_val(dfr.TEST_COL_NM, ds.TEST_START_DATE) == 3
 
 
-def test_s2l_cumulative():
+def test_shorter_time_to_longer_for_cumulative_domain():
     """
-    Assert that columns with "cumulative" domain type, by default, when
+    Assert that for columns with "cumulative" domain type when
     transforming from shorter time periods to longer ones, we pick
-    the last shorter period's value to represent the longer periods value.
+    the last value of the shorter periods to be the longer periods value.
     """
     dset = deepcopy(ds.TEST_DS1)
-    dset.get_col_by_nm(dfr.TEST_COL_NM).domain = CUMULATIVE_DOM
-    dset.shorter_time_to_longer(freq_str=frq.ANNUALLY)
+    dset.set_dom_for_col(dfr.TEST_COL_NM, dom.CUMULATIVE)
+    dset.shorter_time_to_longer(freq_str=frq.QUARTERLY)
     assert dset.get_val(dfr.TEST_COL_NM,
-                        ds.TEST_START_DATE) == ds.TEST_DS1_VAL2
+                        ds.TEST_START_DATE) == ds.LAST_TEST_VAL
 
 
 def test_s2l_pcnt_change():
@@ -367,6 +367,7 @@ def test_s2l_pcnt_change():
     Assert that columns with "percent change" domain type, by default, when
     transforming from shorter time periods to longer ones, we correctly
     aggregate the net percent change over the period.
+    This test is way too complicated, but I can't change it now!
     """
     dset = ds.make_test_dset(
         col_nms=[dfr.TEST_COL_NM],
@@ -374,14 +375,17 @@ def test_s2l_pcnt_change():
         start_date=ds.TEST_START_DATE,
         freq=frq.MONTHLY,
     )
-    dset.get_col_by_nm(dfr.TEST_COL_NM).domain = PCNT_CHANGE_DOM
+    dset.set_dom_for_col(dfr.TEST_COL_NM, dom.PCNT_CHANGE)
     dset.shorter_time_to_longer(freq_str=frq.QUARTERLY)
-    assert 0.495 == pytest.approx(dset.get_val(dfr.TEST_COL_NM,
-                                               ds.TEST_START_DATE),
-                                  ABS_ERROR_TOL)
-    assert 1.680 == pytest.approx(
-        dset.get_val(dfr.TEST_COL_NM, '2020-04-01'), ABS_ERROR_TOL
-    )
+    new_q1_val = 1 * 1.1 * 1.5 * .3
+    agg_pcnt_change_q1 = new_q1_val - 1
+    assert agg_pcnt_change_q1 == pytest.approx(dset.get_val(dfr.TEST_COL_NM,
+                                                            ds.TEST_START_DATE),
+                                               ABS_ERROR_TOL)
+    new_q2_val = 1.0 * 2.1 * .8
+    agg_pcnt_change_q2 = new_q2_val - 1
+    assert agg_pcnt_change_q2 == pytest.approx(
+        dset.get_val(dfr.TEST_COL_NM, ds.TEST_Q2_START_DATE), ABS_ERROR_TOL)
 
 
 def test_s2l_week_origin():
@@ -392,7 +396,7 @@ def test_s2l_week_origin():
     """
     dset = ds.make_test_dset(
         col_nms=[dfr.TEST_COL_NM],
-        data=[1] * 24,
+        data=[1] * 24,   # what is this 24????
         start_date=ds.TEST_START_DATE,
         freq=frq.DAILY,
     )
