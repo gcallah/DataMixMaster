@@ -514,7 +514,6 @@ class DataSet(object):
         When we get the cols in from an API call, they may not have
         the correct type. Thus this method.
         """
-        print('In retype_cols')
         self.cols.retype_cols(new_type)
         if col.is_numeric_type(new_type):
             self.make_cols_numeric()
@@ -602,7 +601,6 @@ class DataSet(object):
         series = self.dframe[col_nm]
         if not func:
             func = S2L_METHODS[col.get_domain()]
-            print(f'We have chosen {func=} based on {col.get_domain()=}')
         try:
             series.typecast(dfr.FLOAT64)
             col.set_type(dfr.FLOAT64)
@@ -737,15 +735,12 @@ def dset_from_raw_data(api_id: str) -> Optional[DataSet]:
     """
     print('getting data source')
     api_info = dsrc_repo.get_data_source(api_id)
-    print('got data source')
     if not api_info:
         raise APINotFoundError(f"No API found with id = {api_id}.")
     api_data = dsrc_repo.get_data_source_data(api_id, data_src=api_info)
-    print('got source data')
     if not api_data:
         return None
     dframe = prsp.extract_df(api_id, api_info, api_data)
-    print('made data frame')
     if dframe is None:
         raise ValueError(f'No data found for {api_id=}')
     if api_info.get(API_COLS):
@@ -834,6 +829,7 @@ def entry_is_null(entry):
 # to make it east for other modules to create a DataSet for
 # testing, we are going to build some scaffolding here:
 TEST_START_DATE = '2020-01-01'
+TEST_START_DATE_PLUS_1MON = '2020-02-01'
 TEST_Q2_START_DATE = '2020-04-01'
 
 TEST_COL_NM = prsp.TEST_COL_NM

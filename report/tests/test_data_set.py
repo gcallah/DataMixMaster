@@ -31,10 +31,6 @@ COL2 = "col2"
 
 ABS_ERROR_TOL = .01
 
-CUMULATIVE_DOM = dom.Domain(dom.CUMULATIVE)
-TOTAL_DOM = dom.Domain(dom.TOTAL)
-PCNT_CHANGE_DOM = dom.Domain(dom.PCNT_CHANGE)
-
 
 @pytest.fixture(scope='function')
 def new_dset_w_nan():
@@ -417,11 +413,14 @@ def test_l2s_for_total():
         start_date=ds.TEST_START_DATE,
         freq=frq.ANNUALLY,
     )
-    dset.get_col_by_nm(dfr.TEST_COL_NM).domain = TOTAL_DOM
+    dset.set_dom_for_col(dfr.TEST_COL_NM, dom.TOTAL)
     dset.longer_time_to_shorter(freq_str=frq.MONTHLY)
     assert MONTHLY_TOTAL == pytest.approx(dset.get_val(dfr.TEST_COL_NM,
                                                        ds.TEST_START_DATE),
                                           abs=ABS_ERROR_TOL)
+
+
+ROUGHLY_ONE_MONTH = 30  # should be good enough for these calcs!
 
 
 def test_l2s_pcnt_change():
@@ -435,13 +434,16 @@ def test_l2s_pcnt_change():
         start_date=ds.TEST_START_DATE,
         freq=frq.MONTHLY,
     )
-    dset.get_col_by_nm(dfr.TEST_COL_NM).domain = PCNT_CHANGE_DOM
+    dset.set_dom_for_col(dfr.TEST_COL_NM, dom.PCNT_CHANGE)
     dset.longer_time_to_shorter(freq_str=frq.DAILY)
-    assert 0.003 == pytest.approx(dset.get_val(dfr.TEST_COL_NM,
-                                               ds.TEST_START_DATE),
-                                  abs=ABS_ERROR_TOL)
-    assert 0.016 == pytest.approx(dset.get_val(dfr.TEST_COL_NM, '2020-02-01'),
-                                  abs=ABS_ERROR_TOL)
+    start_pcnt_change = .1 / ROUGHLY_ONE_MONTH
+    assert start_pcnt_change == pytest.approx(dset.get_val(dfr.TEST_COL_NM,
+                                                           ds.TEST_START_DATE),
+                                              abs=ABS_ERROR_TOL)
+    month1_pcnt_change = .5 / ROUGHLY_ONE_MONTH
+    assert month1_pcnt_change == pytest.approx(dset.get_val(dfr.TEST_COL_NM,
+                                                            ds.TEST_START_DATE_PLUS_1MON),
+                                               abs=ABS_ERROR_TOL)
 
 
 def test_set_period():
