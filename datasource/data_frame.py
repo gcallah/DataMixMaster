@@ -227,7 +227,7 @@ class DataFrame():
         """
         Must write test for this!
         """
-        print('In make col numeric.')
+        # print('In make col numeric.')
         col = self.pd_df[col_nm]
         self.pd_df[col_nm] = pd.to_numeric(col, errors=errors)
 
