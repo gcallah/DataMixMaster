@@ -413,16 +413,8 @@ def multi_col_date(col_date_part_map: dict, df: pd.DataFrame) -> pd.DataFrame:
     """
     # single_datetime_series = combine_date_parts(col_date_part_map, df)
     # df = df.set_index(single_datetime_series)
-    # return _drop_date_cols(col_date_part_map, df)
+    df.drop_cols([col_nm for col_nm in col_date_part_map])
     return df
-
-
-def _drop_date_cols(col_date_part_map: dict, df: pd.DataFrame) -> pd.DataFrame:
-    """
-    Drops columns that were used to build the primary key.
-    """
-    cols_to_drop = [col_nm for col_nm in col_date_part_map]
-    return df.drop(cols_to_drop, axis=COL_AXIS)
 
 
 TEST_DSERS = dsrs.TEST_DSERS
