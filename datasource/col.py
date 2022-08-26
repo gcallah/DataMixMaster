@@ -50,7 +50,7 @@ class Col(object):
     ----------
     name: str
         The column's name.
-    type_: str
+    col_type: str
         The column's data type. (e.g. 'float64', 'int64', 'obj', etc.)
     domain: str
         The column's domain, which is how is is dealt with when merging
@@ -60,17 +60,17 @@ class Col(object):
     @classmethod
     def from_json(cls, json_dict):
         return cls(name=json_dict.get(NAME),
-                   type_=json_dict.get(COL_TYPE),
+                   col_type=json_dict.get(COL_TYPE),
                    domain=json_dict.get(DOMAIN),
                    footnotes=json_dict.get(FOOTNOTES))
 
     def __init__(self,
                  name: str,
-                 type_: str = None,
+                 col_type: str = None,
                  domain=dom.DEFAULT,
                  footnotes: dict = None):
         self.name = name
-        self.set_type(type_ or UNKNOWN)
+        self.set_type(col_type or UNKNOWN)
         if isinstance(domain, str):
             self.domain = dom.Domain(domain)
         elif domain is None:
@@ -87,28 +87,28 @@ class Col(object):
 
     def __eq__(self, other):
         return all([self.name == other.name,
-                    self.type_ == other.type_,
+                    self.col_type == other.col_type,
                     self.domain == other.domain,
                     self.footnotes == other.footnotes])
 
     def __hash__(self):
         return hash(
             (self.name,
-             self.type_ or "",
+             self.col_type or "",
              self.domain or "",
              str(self.footnotes) or "")
         )
 
     def to_json(self) -> dict:
         return {NAME: self.name,
-                COL_TYPE: self.type_,
+                COL_TYPE: self.col_type,
                 DOMAIN: self.domain.to_json(),
                 FOOTNOTES: self.footnotes}
 
     def copy(self):
         return Col(
             name=self.name,
-            type_=self.type_,
+            col_type=self.col_type,
             domain=self.domain,
             footnotes=self.footnotes.copy()
         )
@@ -124,10 +124,13 @@ class Col(object):
     def get_domain(self):
         return str(self.domain)
 
+    def set_domain(self, domain: str):
+        self.domain = dom.Domain(domain)
+
     def get_type(self):
-        return self.type_
+        return self.col_type
 
     def set_type(self, new_type):
         if not is_valid_type(new_type):
             raise TypeError(f'Bad type for new_type: {type(new_type)=}')
-        self.type_ = new_type
+        self.col_type = new_type

@@ -10,8 +10,6 @@ import json
 import pytest
 
 import numpy as np
-# the following import must disappear!
-import pandas as pd
 
 import datasource.dtype as dtyp
 import datasource.data_source as dsrc
@@ -111,6 +109,18 @@ def test_fill_missing_data_next(new_dframe_w_nan):
     assert new_val == dfr.TEST_DFR_VAL2
 
 
+def test_make_col_numeric():
+    dfr_w_dot = dfr.DataFrame(cols=['a'],
+                              data=['0', '.', '2'],
+                              index=di.TEST_DATE_INDEX3)
+    dfr_w_dot.make_col_numeric('a')
+    assert dfr_w_dot['a'][0] == 0
+    print(f'type({dfr_w_dot["a"][1]=})')
+    print(f'{dfr_w_dot["a"][1]=}')
+    assert np.isnan(dfr_w_dot['a'][1])
+    assert dfr_w_dot['a'][2] == 2
+
+
 def test_bad_set_item(new_dframe):
     with pytest.raises(TypeError):
         new_dframe[dfr.TEST_COL_NM] = 17  # anything but a DataSeries!
@@ -174,8 +184,7 @@ def test_create_prim_key(new_dframe):
     Make sure that after we make the primary key, we have a DatetimeIndex.
     """
     new_dframe.create_prim_key(dsrc.GOOD_DSRC_JSON)
-    dindex = new_dframe.get_index()
-    assert isinstance(dindex, pd.DatetimeIndex)
+    assert new_dframe.is_index_datetime()
 
 
 def test_merge_dframes():

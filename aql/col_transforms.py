@@ -64,6 +64,7 @@ class TypeColTI(ColTI):
     def __init__(self, col_type):
         if not col.is_valid_type(col_type):
             raise ValueError(f'Bad column type in TypeColTI: {col_type=}')
+        # print(f'Initing a TypeColTI with {col_type=}')
         super().__init__(TYPE, col_type)
 
     def exec(self, **kwargs):
@@ -118,6 +119,7 @@ class RenameColTI(ColTI):
         """
         Rename a DataSet's column.
         """
+        # print('In RenameColTI')
         dset = aent._check_for_data_set(self.name, kwargs)
         dset.rename_col(dset.get_col_name(0), self.value)
         return dset

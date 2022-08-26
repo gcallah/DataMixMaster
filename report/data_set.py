@@ -153,7 +153,7 @@ class DataSet(object):
         self.tag = tag
         # This isinstance should go away soon!
         if cols is None or isinstance(cols, list):
-            lg.log_debug('Setting cols by initing a ColSet.')
+            lg.log_debug(f'Setting cols by initing a ColSet with {cols=}.')
             self.cols = ColSet(cols)
         elif isinstance(cols, ColSet):
             self.cols = cols
@@ -163,8 +163,7 @@ class DataSet(object):
             raise ValueError(f'Bad value for dtype: {dtype=}')
         self.dtype = dtype
         # This ridiculous bit of freq instancing should go away soon!
-        # if freq is None:
-        #     self.freq = None
+        self.freq = None
         if isinstance(freq, str):
             self.freq = frq.Freq(freq)
         elif isinstance(freq, frq.Freq):
@@ -244,6 +243,10 @@ class DataSet(object):
         Gets a column by name.
         """
         return self.cols.get_col_by_nm(nm)
+
+    def set_dom_for_col(self, col_nm, domain):
+        col = self.get_col_by_nm(col_nm)
+        col.set_domain(domain)
 
     def get_col_names(self):
         return self.cols.get_col_names()
@@ -513,7 +516,7 @@ class DataSet(object):
         """
         self.cols.retype_cols(new_type)
         if col.is_numeric_type(new_type):
-            self._cast_cols_to_numeric()
+            self.make_cols_numeric()
             # There is a Pandas bug with converting strings to Int64.
             # Thus we first have to make the col FLOAT64...
             self.dframe.change_type(dfr.FLOAT64)
@@ -522,12 +525,12 @@ class DataSet(object):
         # TODO: seek less kludgy work-around;
         # check if pandas fixed this
 
-    def _cast_cols_to_numeric(self):
+    def make_cols_numeric(self):
         """
         Casts columns to numeric. Non-numeric entries are changed to NaN.
         """
         for col_nm in self.dframe:
-            self.dframe[col_nm] = dfr.make_col_numeric(self.dframe[col_nm])
+            self.dframe.make_col_numeric(col_nm)
 
     def format_cols(self, fmt):
         for col_nm in self.dframe:
@@ -535,6 +538,33 @@ class DataSet(object):
                                                           f'{x:{fmt}}')
             # why do we make the new type OBJECT?
             self.get_col_by_nm(col_nm).set_type(col.OBJECT)
+
+    def _l2s_col(self,
+                 col_nm: str,
+                 dtype: str,
+                 func: str,
+                 freq_str: str,
+                 origin: str):
+        """
+        Convert column from a longer to a shorter period column.
+
+        Parameters
+        ----------
+        col_nm: str
+            the name of the column we are converting
+        dtype: str
+            the DataSet's dtype
+        func: str
+            the name of the func we wish to use to resample (if none is given
+            we try to apply an appropriate default.)
+        freq_str: str
+            the desired frequency
+        """
+        col = self.get_col_by_nm(col_nm)
+        series = self.dframe[col_nm]
+        # todo: use the func arg if given one
+        func = L2S_METHODS[col.get_domain()]
+        return func(series, dtype, freq_str, self.freq, origin)
 
     def longer_time_to_shorter(
             self,
@@ -568,9 +598,7 @@ class DataSet(object):
         Convert column from a shorter to a longer period column.
         """
         col = self.get_col_by_nm(col_nm)
-        # out of caution, make a deep copy of the series
-        # todo: determine if this is really necessary
-        series = deepcopy(self.dframe[col_nm])
+        series = self.dframe[col_nm]
         if not func:
             func = S2L_METHODS[col.get_domain()]
         try:
@@ -582,35 +610,6 @@ class DataSet(object):
             series.resample_and_agg(freq, func, origin=origin, label=label,
                                     closed=closed)
         return series
-
-    def _l2s_col(self,
-                 col_nm: str,
-                 dtype: str,
-                 func: str,
-                 freq_str: str,
-                 origin: str):
-        """
-        Convert column from a longer to a shorter period column.
-
-        Parameters
-        ----------
-        col_nm: str
-            the name of the column we are converting
-        dtype: str
-            the DataSet's dtype
-        func: str
-            the name of the func we wish to use to resample (if none is given
-            we try to apply an appropriate default.)
-        freq_str: str
-            the desired frequency
-        """
-        col = self.get_col_by_nm(col_nm)
-        # out of caution, make a deep copy of the series
-        # todo: determine if this is really necessary
-        series = deepcopy(self.dframe[col_nm])
-        # todo: use the func arg if given one
-        func = L2S_METHODS[col.get_domain()]
-        return func(series, dtype, freq_str, self.freq, origin)
 
     def _prepare_origin(self, origin: str):
         """
@@ -734,17 +733,14 @@ def dset_from_raw_data(api_id: str) -> Optional[DataSet]:
     DataSet
         Constructed from the API's configuration and API's data.
     """
-    print('getting data source')
+    # print('getting data source')
     api_info = dsrc_repo.get_data_source(api_id)
-    print('got data source')
     if not api_info:
         raise APINotFoundError(f"No API found with id = {api_id}.")
     api_data = dsrc_repo.get_data_source_data(api_id, data_src=api_info)
-    print('got source data')
     if not api_data:
         return None
     dframe = prsp.extract_df(api_id, api_info, api_data)
-    print('made data frame')
     if dframe is None:
         raise ValueError(f'No data found for {api_id=}')
     if api_info.get(API_COLS):
@@ -833,6 +829,8 @@ def entry_is_null(entry):
 # to make it east for other modules to create a DataSet for
 # testing, we are going to build some scaffolding here:
 TEST_START_DATE = '2020-01-01'
+TEST_START_DATE_PLUS_1MON = '2020-02-01'
+TEST_Q2_START_DATE = '2020-04-01'
 
 TEST_COL_NM = prsp.TEST_COL_NM
 TEST_COL2_NM = prsp.TEST_COL2_NM
@@ -847,6 +845,8 @@ TEST_DATE_INDEX = di.DateIndex(start=TEST_START_DATE,
 
 TEST_DS1_VAL1 = dfr.TEST_DFR_VAL1
 TEST_DS1_VAL2 = dfr.TEST_DFR_VAL2
+LAST_TEST_VAL = TEST_DS1_VAL2
+
 # todo: these datasets have an end-of-month frequency
 #   we typically work with beginning-of-month frequencies.
 #   It's probably worth changing these test datasets so they fall
@@ -855,7 +855,7 @@ TEST_DS1_NM = "test dataset 1"
 TEST_DS1 = DataSet(TEST_DS1_NM, dfr.TEST_DFR, frq.MONTHLY,
                    descr="test", dtype=dtyp.TIME_SERIES,
                    cols=[Col(name=TEST_COL_NM,
-                             type_=dfr.FLOAT64,
+                             col_type=dfr.FLOAT64,
                              footnotes=dict())])
 # An empty AQL program will return this:
 EMPTY_DS_NAME = 'Empty DataSet'
@@ -883,12 +883,12 @@ NAN_TEST_VAL_NEXT = dfr.TEST_DFR_VAL2
 def test_dset_w_nan():
     dframe = dfr.DataFrame(cols=[TEST_COL_NM],
                            data=[NAN_TEST_VAL_PREV, np.nan, NAN_TEST_VAL_NEXT],
-                           index=deepcopy(di.TEST_DATE_INDEX3))
+                           index=deepcopy(TEST_DATE_INDEX))
     return DataSet('Test dset with NaN', dframe, frq.MONTHLY,
                    descr="test", dtype=dtyp.TIME_SERIES,
                    order=sord.ASC,
                    cols=[Col(name=TEST_COL_NM,
-                             type_=dfr.FLOAT64,
+                             col_type=dfr.FLOAT64,
                              footnotes={})])
 
 
@@ -964,7 +964,7 @@ def from_csv_file(file_path: typing.Union[str, pathlib.Path]) -> DataSet:
         df=df,
         cols=[
             Col(name=col_nm,
-                type_=col.UNKNOWN) for col_nm in df
+                col_type=col.UNKNOWN) for col_nm in df
         ]
     )
 

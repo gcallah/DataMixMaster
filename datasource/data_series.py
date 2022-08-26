@@ -63,10 +63,17 @@ class DataSeries():
     def __eq__(self, other):
         return self.series.equals(other.series)
 
+    def __getitem__(self, key):
+        return self.series[key]
+
     def typecast(self, new_type):
         if not col.is_valid_type(new_type):
             raise TypeError(f'Bad type for typecast: {type(new_type)=}')
-        self.series = self.series.astype(new_type)
+        try:
+            self.series = self.series.astype(new_type)
+        except Exception as e:
+            print(f'Error type casting: {str(e)=}')
+            raise e
 
     def get_type(self):
         return self.series.dtype
@@ -263,18 +270,15 @@ def linear(series: pd.Series,
     return dsers.series
 
 
-AGG_PCNT_CHANGE_INITIAL = 1
+INITIAL_VAL = 1
 
 
 def agg_pcnt_change(series: pd.Series):
     """
     Aggregates the net percent change over a time series.
     """
-    return functools.reduce(
-        lambda x, y: x + x*y,
-        series,
-        AGG_PCNT_CHANGE_INITIAL
-    )
+    new_val = functools.reduce(lambda x, y: x + x*y, series, INITIAL_VAL)
+    return new_val - 1
 
 
 def l2s_div_beg(dsers: DataSeries, freq_str: str,

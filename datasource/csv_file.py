@@ -77,7 +77,6 @@ class CsvFileSource(csvsrc.CsvSource):
         For user uploaded files the data is always there, so just return
         it with no further fuss.
         """
-        print(f'in csv file get_data; {self.data=}')
         return self.data
 
     def populate(self):
