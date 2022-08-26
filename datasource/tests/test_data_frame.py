@@ -259,3 +259,25 @@ GOOD_HTML = """
 
 def test_from_html():
     assert isinstance(dfr.DataFrame.from_html(GOOD_HTML), dfr.DataFrame)
+
+
+
+YEAR_COL = 'year_col'
+MONTH_COL = 'month_col'
+DAY_COL = 'day_col'
+TEST_MULTI_COL_DATE_DF = dfr.DataFrame(
+    cols=[YEAR_COL, MONTH_COL, DAY_COL],
+    data=[['2021', '01', '01'],['2021', '01', '02']],
+)
+
+
+def test_multi_col_date():
+    res = dfr.multi_col_date(
+        {
+            YEAR_COL: 'year',
+            MONTH_COL: 'month',
+            DAY_COL: 'day',
+        },
+        TEST_MULTI_COL_DATE_DF
+    )
+    assert isinstance(res, dfr.DataFrame)
