@@ -7,7 +7,6 @@ pandas DataFrame) should be hidden from all the rest of the code.
 
 import random
 from copy import deepcopy
-from datetime import datetime
 import json
 
 import pandas as pd
@@ -46,6 +45,7 @@ MULTI_COL_DATE = pk.MULTI_COL_DATE
 NO_OP = pk.NO_OP
 DEF_KEY_TYPE = pk.DEF_KEY_TYPE
 PK_FMT = 'pk_fmt'
+COL_DATE_PART_MAP = 'col_date_part_map'
 
 DTYPE = dtyp.DTYPE
 STYPE = frq.STYPE
@@ -278,7 +278,7 @@ class DataFrame():
             self.pd_df = _by_column_name(api_info, self.pd_df)
         elif key_type == MULTI_COL_DATE:
             self.pd_df = multi_col_date(
-                api_info.get(PK_TOKENS),
+                api_info.get(COL_DATE_PART_MAP),
                 self.pd_df
             )
         self.pd_df = _format(api_info, self.pd_df)
@@ -387,7 +387,6 @@ def _type_index(dtype, freq_str, df, pk_fmt):
     return df
 
 
-PK_TOKENS = 'pk_tokens'
 COL = 'col'
 FMT = 'fmt'
 Y = 'year'
@@ -407,72 +406,15 @@ FMT_DATE_PART = {
 ISO_DATE_FMT = '%Y-%m-%d'
 
 
-def multi_col_date(pk_toks: dict, df: pd.DataFrame) -> pd.DataFrame:
+def multi_col_date(col_date_part_map: dict, df: pd.DataFrame) -> pd.DataFrame:
     """
     Sets DataFrame index for Time Series DataSets where the index is spread
     over multiple columns.
     """
-    dt = pd.to_datetime(
-        _dt_str(df, pk_toks),
-        format=ISO_DATE_FMT
-    )
-    df = df.set_index(dt)
-    return _drop_date_cols(pk_toks, df)
-
-
-def _drop_date_cols(pk_toks: dict, df: pd.DataFrame) -> pd.DataFrame:
-    """
-    Drops columns that were used to build the primary key.
-    """
-    return df.drop([token[COL] for token in pk_toks], axis=COL_AXIS)
-
-
-def _dt_str(df: pd.DataFrame, pk_toks: dict) -> str:
-    """
-    Extract a string column that will serve as the DataFrame's index.
-
-    The tokens tell us where to find the date parts in the DataFrame.
-    We return the column in the ISO standard format for datetimes.
-    """
-    date_parts = {}
-    for pk_tok in pk_toks:
-        for dp in get_date_parts(pk_tok):
-            date_parts[dp] = extract_date_part(
-                df, pk_tok[COL], pk_tok[FMT], dp
-            )
-    set_defaults(date_parts)
-    return date_parts[Y] + '-' + date_parts[M] + '-' + date_parts[D]
-
-
-def get_date_parts(pk_tok) -> list:
-    """
-    Return list of date parts in this pk token.
-    """
-    return [FMT_DATE_PART[fmt] for fmt in FMT_DATE_PART if fmt in pk_tok[FMT]]
-
-
-def extract_date_part(df: pd.DataFrame, col_nm: str, fmt: str, date_part: str):
-    """
-    Extract date part from DataFrame.
-    """
-    return df[col_nm].apply(STRIP_FUNCS[date_part], args=(fmt))
-
-
-STRIP_FUNCS = {
-    Y: tfmt.stripyear,
-    M: tfmt.stripmonth,
-    D: tfmt.stripday
-}
-
-
-def set_defaults(date_parts: dict):
-    """
-    If a date part wasn't specified, use current datetime to set default.
-
-    # todo: consider if using "now" for months, days, etc is appropriate
-    """
-    if Y not in date_parts:
-        date_parts[Y] = str(datetime.today().year)
+    # single_datetime_series = combine_date_parts(col_date_part_map, df)
+    # df = df.set_index(single_datetime_series)
+    df.drop_cols([col_nm for col_nm in col_date_part_map])
+    return df
 
 
 TEST_DSERS = dsrs.TEST_DSERS
