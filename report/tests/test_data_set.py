@@ -333,6 +333,19 @@ def test_shift_origin_later():
     assert NEW_ORIGIN in dset.get_index()
 
 
+def test_shorter_time_to_longer_for_mean_domain():
+    """
+    Assert that for columns with "mean" domain type we average
+    column entries when converting from a shorter time period to a
+    longer one.
+    """
+    dset = deepcopy(ds.TEST_DS1)
+    dset.set_dom_for_col(dfr.TEST_COL_NM, dom.PCNT_OR_RATING)
+    dset.shorter_time_to_longer(freq_str=frq.QUARTERLY)
+    res_should_be = (ds.TEST_DS1_VAL1 + ds.TEST_DS1_VAL2) / 2
+    assert dset.get_val(dfr.TEST_COL_NM, ds.TEST_START_DATE) == res_should_be
+
+
 def test_shorter_time_to_longer_for_total_domain():
     """
     Assert that for columns with "total" domain type we sum
@@ -342,7 +355,8 @@ def test_shorter_time_to_longer_for_total_domain():
     dset = deepcopy(ds.TEST_DS1)
     dset.set_dom_for_col(dfr.TEST_COL_NM, dom.TOTAL)
     dset.shorter_time_to_longer(freq_str=frq.QUARTERLY)
-    assert dset.get_val(dfr.TEST_COL_NM, ds.TEST_START_DATE) == 3
+    res_should_be = ds.TEST_DS1_VAL1 + ds.TEST_DS1_VAL2
+    assert dset.get_val(dfr.TEST_COL_NM, ds.TEST_START_DATE) == res_should_be
 
 
 def test_shorter_time_to_longer_for_cumulative_domain():
@@ -358,7 +372,7 @@ def test_shorter_time_to_longer_for_cumulative_domain():
                         ds.TEST_START_DATE) == ds.LAST_TEST_VAL
 
 
-def test_s2l_pcnt_change():
+def test_shorter_time_to_longer_for_pcnt_change_domain():
     """
     Assert that columns with "percent change" domain type, by default, when
     transforming from shorter time periods to longer ones, we correctly
