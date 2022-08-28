@@ -103,3 +103,10 @@ def test_normalize_days_value_error():
 
 def test_make_test_dseries():
     assert isinstance(dsrs.make_test_dsers([1,2,3]), dsrs.DataSeries)
+
+
+def test_iter():
+    input_data = ['a','b','c']
+    dsers = dsrs.make_test_dsers(input_data)
+    iter_result = [x for x in iter(dsers)]
+    assert iter_result == input_data

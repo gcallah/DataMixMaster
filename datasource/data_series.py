@@ -66,6 +66,10 @@ class DataSeries():
     def __getitem__(self, key):
         return self.series[key]
 
+    def __iter__(self):
+        for x in self.series:
+            yield x
+
     def typecast(self, new_type):
         if not col.is_valid_type(new_type):
             raise TypeError(f'Bad type for typecast: {type(new_type)=}')
