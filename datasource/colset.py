@@ -51,18 +51,23 @@ class ColSet():
             raise TypeError(f'Adding bad type to ColSet: {type(other)=}')
 
     def __getitem__(self, index):
-        """
-        This one should definitely go away soon!
-        """
         return self.cols[index]
 
     # Now here are the methods we really want outsiders to use:
     def copy(self):
         return ColSet(cols=[colmn.copy() for colmn in self.cols])
 
-    def retype_cols(self, new_type):
-        for colmn in self.cols:
-            colmn.set_type(new_type)
+    def retype_col(self, new_type, dframe, col_nm=None):
+        """
+        Unfortunately, at present we need to pass down a dframe from
+        above to make this work!
+        We often have single col ColSets... then `col_nm` is not needed.
+        """
+        if col_nm:
+            colmn = self.get_col_by_nm(col_nm)
+        else:  # must be one col ColSet!
+            colmn = self.cols[0]
+        colmn.retype(new_type, dframe)
 
     def add_col(self, new_col):
         if isinstance(new_col, col.Col):
@@ -70,10 +75,9 @@ class ColSet():
         else:
             raise TypeError(self._bad_col_msg(new_col))
 
-    def get_col_by_nm(self, nm):
+    def get_col_by_nm(self, col_nm):
         for colmn in self.cols:
-            col_nm = colmn.get_name()
-            if col_nm == nm:
+            if col_nm == colmn.get_name():
                 return colmn
         return None
 

@@ -114,6 +114,7 @@ def test_make_col_numeric():
                               data=['0', '.', '2'],
                               index=di.TEST_DATE_INDEX3)
     dfr_w_dot.make_col_numeric('a')
+    print(f"{dfr_w_dot['a'][0]=}")
     assert dfr_w_dot['a'][0] == 0
     print(f'type({dfr_w_dot["a"][1]=})')
     print(f'{dfr_w_dot["a"][1]=}')

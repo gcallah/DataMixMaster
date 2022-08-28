@@ -220,14 +220,7 @@ class DataFrame():
     def get_last_date(self):
         return tfmt.np_dt_to_str(self.pd_df.index.values[-1])
 
-    def change_type(self, new_type):
-        self.pd_df = self.pd_df.astype(new_type)
-
     def make_col_numeric(self, col_nm, errors=MAKE_NAN):
-        """
-        Must write test for this!
-        """
-        # print('In make col numeric.')
         col = self.pd_df[col_nm]
         self.pd_df[col_nm] = pd.to_numeric(col, errors=errors)
 

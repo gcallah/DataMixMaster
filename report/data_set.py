@@ -509,34 +509,24 @@ class DataSet(object):
         """
         return self.order == order
 
-    def retype_cols(self, new_type):
+    def retype_col(self, new_type, col_nm=None):
         """
         When we get the cols in from an API call, they may not have
-        the correct type. Thus this method.
+        the correct type. For instance, numbers may come in like
+        "64.6". Thus this method.
+        We sometimes break the DataSet into single columns... then we don't
+        need the col_nm!
+        For now, unfortunately, we need to pass our dframe down to make this
+        work!
         """
-        self.cols.retype_cols(new_type)
-        if col.is_numeric_type(new_type):
-            self.make_cols_numeric()
-            # There is a Pandas bug with converting strings to Int64.
-            # Thus we first have to make the col FLOAT64...
-            self.dframe.change_type(dfr.FLOAT64)
-        # and NOW we make it the type we really want:
-        self.dframe.change_type(new_type)
-        # TODO: seek less kludgy work-around;
-        # check if pandas fixed this
-
-    def make_cols_numeric(self):
-        """
-        Casts columns to numeric. Non-numeric entries are changed to NaN.
-        """
-        for col_nm in self.dframe:
-            self.dframe.make_col_numeric(col_nm)
+        self.cols.retype_col(new_type, self.dframe, col_nm=col_nm)
 
     def format_cols(self, fmt):
         for col_nm in self.dframe:
             self.dframe[col_nm] = self.dframe[col_nm].map(lambda x:
                                                           f'{x:{fmt}}')
-            # why do we make the new type OBJECT?
+            # why are we setting a type here at all?
+            # and why do we make the new type OBJECT?
             self.get_col_by_nm(col_nm).set_type(col.OBJECT)
 
     def _l2s_col(self,
