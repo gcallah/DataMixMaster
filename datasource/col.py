@@ -19,6 +19,7 @@ DEF_DATA_DESCR = 'unmodified'
 # Col types:
 FLOAT64 = 'float64'
 OBJECT = 'object'
+PD_STRING = OBJECT
 INT64 = 'int64'
 PANDAS_INT64 = 'Int64'
 UNKNOWN = None
@@ -100,15 +101,15 @@ class Col(object):
         )
 
     def to_json(self) -> dict:
-        return {NAME: self.name,
-                COL_TYPE: self.col_type,
+        return {NAME: self.get_name(),
+                COL_TYPE: self.get_type(),
                 DOMAIN: self.domain.to_json(),
                 FOOTNOTES: self.footnotes}
 
     def copy(self):
         return Col(
-            name=self.name,
-            col_type=self.col_type,
+            name=self.get_name(),
+            col_type=self.get_type(),
             domain=self.domain,
             footnotes=self.footnotes.copy()
         )
@@ -140,9 +141,11 @@ class Col(object):
         Unfortunately, for now, we need to pass in a dframe from above
         to do this!
         """
+        print(f'In retype; {new_type=}, {dframe=}')
         self.set_type(new_type)
         if is_numeric(new_type):
             # this will fill in NaN where some entry is not numeric!
+            print('In is_numeric block.')
             dframe.make_col_numeric(self.name)
         else:
             # we don't really change to non-numeric types, so for now,

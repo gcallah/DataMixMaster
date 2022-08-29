@@ -521,13 +521,25 @@ class DataSet(object):
         """
         self.cols.retype_col(new_type, self.dframe, col_nm=col_nm)
 
+    def retype_cols(self):
+        """
+        A little kludgy, but we retype to cols own type to get make numeric
+        working. We need to pass a dframe to make it work for now!
+        """
+        for col_nm in self.dframe:
+            print(f'Handling {col_nm=}')
+            colmn = self.get_col_by_nm(col_nm)
+            print(f'{colmn=}')
+            print(f'{type(colmn)=}')
+            colmn.retype(colmn.get_type(), self.dframe)
+        print('Through retype_cols loop')
+
     def format_cols(self, fmt):
         for col_nm in self.dframe:
             self.dframe[col_nm] = self.dframe[col_nm].map(lambda x:
                                                           f'{x:{fmt}}')
             # why are we setting a type here at all?
-            # and why do we make the new type OBJECT?
-            self.get_col_by_nm(col_nm).set_type(col.OBJECT)
+            self.get_col_by_nm(col_nm).set_type(col.PD_STRING)
 
     def _l2s_col(self,
                  col_nm: str,
@@ -738,32 +750,32 @@ def dset_from_raw_data(api_id: str) -> Optional[DataSet]:
         dframe.create_prim_key(api_info)
         cols = _get_col_info(api_info, dframe)
         _gen_new_col_nms(api_info, dframe, cols)
+        print('Past get col names')
     else:
         raise ValueError(f'cols missing in dset_from_raw_data() for {api_id=}')
-    return DataSet(
-        api_info.get(NAME),
-        dframe,
-        api_info.get(STYPE),
-        descr=api_info.get(DESCR),
-        tag=str(api_id),
-        dtype=api_info.get(DTYPE),
-        our_hdrs=api_info.get('headers'),
-        cols=cols,
-        orientation=api_info.get(prsp.ORIENTATION)
-    )
+    dset = DataSet(api_info.get(NAME), dframe, api_info.get(STYPE),
+                   descr=api_info.get(DESCR), tag=str(api_id),
+                   dtype=api_info.get(DTYPE), our_hdrs=api_info.get('headers'),
+                   cols=cols, orientation=api_info.get(prsp.ORIENTATION))
+    print('About to call retype_cols()')
+    dset.retype_cols()
+    print('Past retype_cols()')
+    return dset
 
 
-def _get_col_info(api: dict, dframe: dfr.DataFrame):
+def _get_col_info(dsrc_info: dict, dframe: dfr.DataFrame):
     col_nms = dframe.get_col_names()
     footnotes = {
-        col.SOURCE: api.get(col.SOURCE) or api.get(DESCR),
-        col.LINK: api.get(col.LINK) or api.get(URL),
-        col.DATA_DESCR: api.get(col.DATA_DESCR, col.DEF_DATA_DESCR)
+        col.SOURCE: dsrc_info.get(col.SOURCE) or dsrc_info.get(DESCR),
+        col.LINK: dsrc_info.get(col.LINK) or dsrc_info.get(URL),
+        col.DATA_DESCR: dsrc_info.get(col.DATA_DESCR, col.DEF_DATA_DESCR)
     }
+    dsrc_cols = dsrc_info.get(API_COLS, {})
     cols = [
         Col(
             name=col_nm,
-            domain=get_domain(col_nm, api.get(API_COLS, {})),
+            domain=_get_domain(col_nm, dsrc_cols),
+            col_type=_get_col_type(col_nm, dsrc_cols),
             footnotes=footnotes
         )
         for col_nm in col_nms
@@ -771,10 +783,16 @@ def _get_col_info(api: dict, dframe: dfr.DataFrame):
     return cols
 
 
-def get_domain(col_nm: str, api_cols: dict):
-    if col_nm in api_cols:
-        return api_cols[col_nm].get(col.DOMAIN, dom.DEFAULT)
-    return None
+def _get_col_type(col_nm, dsrc_cols):
+    if col_nm in dsrc_cols:
+        return dsrc_cols[col_nm].get(col.COL_TYPE, col.UNKNOWN)
+    return col.UNKNOWN
+
+
+def _get_domain(col_nm: str, dsrc_cols: dict):
+    if col_nm in dsrc_cols:
+        return dsrc_cols[col_nm].get(col.DOMAIN, dom.DEFAULT)
+    return dom.DEFAULT
 
 
 DROP_COLS = 'drop_cols'
