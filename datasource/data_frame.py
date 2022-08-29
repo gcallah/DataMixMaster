@@ -8,7 +8,6 @@ pandas DataFrame) should be hidden from all the rest of the code.
 import random
 from copy import deepcopy
 import json
-
 import pandas as pd
 
 import datasource.col as col
@@ -276,6 +275,17 @@ class DataFrame():
             )
         self.pd_df = _format(api_info, self.pd_df)
         self.pd_df = self.pd_df.sort_index()
+
+    def apply_func_row_wise(self, func, cols_to_include):
+        dserss = [self[col_nm] for col_nm in cols_to_include]
+        rows = zip(*dserss)
+        new_col_nm = 'result'  # Not sure about what name to use.
+        self[new_col_nm] = dsrs.DataSeries(pd.Series(
+            name=new_col_nm,
+            data=[func(*row) for row in rows],
+            index=self.pd_df.index
+        ))
+        return new_col_nm
 
 
 def is_null(thing):
