@@ -63,11 +63,13 @@ class ColSet():
         above to make this work!
         We often have single col ColSets... then `col_nm` is not needed.
         """
+        colmn = None
         if col_nm:
             colmn = self.get_col_by_nm(col_nm)
-        else:  # must be one col ColSet!
+        elif len(self.cols) > 0:
             colmn = self.cols[0]
-        colmn.retype(new_type, dframe)
+        if colmn:
+            colmn.retype(new_type, dframe)
 
     def add_col(self, new_col):
         if isinstance(new_col, col.Col):

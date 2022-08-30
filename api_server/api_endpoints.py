@@ -213,10 +213,14 @@ class TestAPI(Resource):
         Responds with contents of TEST_JSON.
         Used for KouKou internal testing.
         """
+        print('Getting json file')
         json_file = open(TEST_JSON, 'r')
+        print('Got json file')
         json_str = json_file.read()
+        print(f'Got {json_str=}')
         json_file.close()
         json_data = json.loads(json_str)
+        print(f'Loaded {json_data=}')
         return json_data
 
 

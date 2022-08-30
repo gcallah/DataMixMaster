@@ -150,7 +150,9 @@ class SourceCol():
         The cols will be members of a `cols` dict, so we return a tuple
         of the name (which will be the key) and the value of the key.
         """
-        vals = {DOMAIN: self.domain, COL_TYPE: self.col_type}
+        vals = {DOMAIN: self.domain}
+        if self.col_type:
+            vals[COL_TYPE] = self.col_type
         if self.drop:
             vals[DROP] = True
         if self.rename:

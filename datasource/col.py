@@ -142,11 +142,9 @@ class Col(object):
         Unfortunately, for now, we need to pass in a dframe from above
         to do this!
         """
-        print(f'In retype; {new_type=}, {dframe=}')
         self.set_type(new_type)
         if is_numeric(new_type):
             # this will fill in NaN where some entry is not numeric!
-            print('In is_numeric block.')
             dframe.make_col_numeric(self.name)
         else:
             # we don't really change to non-numeric types, so for now,

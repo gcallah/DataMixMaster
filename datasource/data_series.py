@@ -127,13 +127,11 @@ class DataSeries():
             03
         """
         first_val = self.series.iloc[0]
-        print(f'{first_val=}')
         try:
             if isinstance(first_val, int):
                 self.series = self.series.apply(tfmt.int_month_to_num_str)
             # else it had better be a string!
             elif first_val.isnumeric():
-                print('Applying pad_num_str_month')
                 self.series = self.series.apply(tfmt.pad_num_str_month)
             # else it should be full month name:
             else:
