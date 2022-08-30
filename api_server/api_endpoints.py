@@ -735,7 +735,8 @@ class APIs(Resource):
     @api.response(HTTPStatus.NOT_FOUND, 'Not Found')
     def get(self):
         """
-        Responds with a full listing of all active APIs.
+        Responds with a full listing of all active APIs, or
+        filtered by CAT and/or SUBSET if present.
         """
         args = acmn.get_args(request)
         return dsrc_repo.get_data_sources(cat_code=args.get(CAT),
