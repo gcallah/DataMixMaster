@@ -14,9 +14,10 @@ import common.form_filler as ff
 import data.apis as apis
 import data.auth as auth
 import data.cats as cats
+import datasource.col as col
+import datasource.country_repo as crepo
 import datasource.data_fmts as dfmts
 import datasource.data_repo as repo
-import datasource.country_repo as crepo
 import datasource.domain as dom
 import datasource.dtype as dtyp
 import datasource.freq as frq
@@ -42,7 +43,6 @@ DTYPE = dtyp.DTYPE
 STYPE = frq.STYPE
 CITE = 'cite'
 DESCR = 'descr'
-DOMAIN = 'domain'
 AUTH_KEY = 'auth_key'
 CREATOR = 'creator'
 ACTIVE = 'active'
@@ -64,9 +64,10 @@ DATA_KIND = 'data_kind'
 HDR_LINE_NO = 'header_line_no'
 
 # col fields:
-DROP = 'drop'
-RENAME = 'rename'
-DOMAIN_TYPE = 'domain'  # eliminating old 'domain_type'!
+DROP = col.DROP
+RENAME = col.RENAME
+DOMAIN = col.DOMAIN
+COL_TYPE = col.COL_TYPE
 
 # in a col description:
 DICT_POS = 1
@@ -107,11 +108,13 @@ class SourceCol():
         So from_json takes name as a separate param.
         """
         return cls(name,
-                   flds.get(DROP, False),
-                   flds.get(RENAME, None),
-                   flds.get(DOMAIN, DOM_DEFAULT))
+                   drop=flds.get(DROP, False),
+                   rename=flds.get(RENAME, None),
+                   domain=flds.get(DOMAIN, DOM_DEFAULT),
+                   col_type=flds.get(COL_TYPE, col.UNKNOWN))
 
-    def __init__(self, name, drop=False, rename=None, domain=DOM_DEFAULT):
+    def __init__(self, name, drop=False, rename=None, domain=DOM_DEFAULT,
+                 col_type=col.UNKNOWN):
         if not isinstance(name, str):
             raise ValueError(f'SourceCol name must be str; is {type(name)=}')
         if rename is not None and not isinstance(rename, str):
@@ -125,6 +128,7 @@ class SourceCol():
         self.drop = drop
         self.rename = rename
         self.domain = domain
+        self.col_type = col_type
 
     def get(self, key, default=None):
         """
@@ -136,6 +140,8 @@ class SourceCol():
             return self.get_drop()
         elif key == RENAME:
             return self.get_rename()
+        elif key == COL_TYPE:
+            return self.get_col_type()
         else:
             raise KeyError(f'Bad col key: {key=}')
 
@@ -144,7 +150,7 @@ class SourceCol():
         The cols will be members of a `cols` dict, so we return a tuple
         of the name (which will be the key) and the value of the key.
         """
-        vals = {DOMAIN: self.domain}
+        vals = {DOMAIN: self.domain, COL_TYPE: self.col_type}
         if self.drop:
             vals[DROP] = True
         if self.rename:
@@ -153,6 +159,9 @@ class SourceCol():
 
     def get_domain(self):
         return self.domain
+
+    def get_col_type(self):
+        return self.col_type
 
     def get_rename(self):
         return self.rename

@@ -59,8 +59,8 @@ class WBankSource(jsrc.JsonSource):
         # we want to make sure we don't change WB_CONST_COLS:
         all_cols = dict(WB_CONST_COLS)
         all_cols['value'] = {dsrc.RENAME: flds[dsrc.NAME],
-                             dsrc.DOMAIN_TYPE: flds.get(dsrc.DOMAIN,
-                                                        dom.DEFAULT)}
+                             dsrc.DOMAIN: flds.get(dsrc.DOMAIN,
+                                                   dom.DEFAULT)}
         self.flds[dsrc.COLS] = dsrc.SourceColSet(all_cols)
         self.flds[dsrc.PARAMS] = WB_CONST_PARAMS
         self.flds[dsrc.APISUBSET] = {'KouKou': 1, 'SFA': 1, 'Africa': 1}

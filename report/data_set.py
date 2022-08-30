@@ -527,12 +527,9 @@ class DataSet(object):
         working. We need to pass a dframe to make it work for now!
         """
         for col_nm in self.dframe:
-            print(f'Handling {col_nm=}')
             colmn = self.get_col_by_nm(col_nm)
             print(f'{colmn=}')
-            print(f'{type(colmn)=}')
             colmn.retype(colmn.get_type(), self.dframe)
-        print('Through retype_cols loop')
 
     def format_cols(self, fmt):
         for col_nm in self.dframe:
@@ -750,7 +747,6 @@ def dset_from_raw_data(api_id: str) -> Optional[DataSet]:
         dframe.create_prim_key(api_info)
         cols = _get_col_info(api_info, dframe)
         _gen_new_col_nms(api_info, dframe, cols)
-        print('Past get col names')
     else:
         raise ValueError(f'cols missing in dset_from_raw_data() for {api_id=}')
     dset = DataSet(api_info.get(NAME), dframe, api_info.get(STYPE),
@@ -785,6 +781,7 @@ def _get_col_info(dsrc_info: dict, dframe: dfr.DataFrame):
 
 def _get_col_type(col_nm, dsrc_cols):
     if col_nm in dsrc_cols:
+        print(f'{col_nm=}: {dsrc_cols[col_nm]=}')
         return dsrc_cols[col_nm].get(col.COL_TYPE, col.UNKNOWN)
     return col.UNKNOWN
 

@@ -29,8 +29,9 @@ class SourceID(aent.AQLField):
         try:
             print('about to fetch data set.')
             dset = ds.dset_from_raw_data(self.value)
-        except Exception:
-            pass
+        except Exception as e:
+            print(f'Exception handling src_id: {self.value}')
+            print(f'Exception message: {str(e)}')
         if not dset:
             # If we could not construct a DataSet from an API call,
             # we immediately stop exec'ing our AQL program.
