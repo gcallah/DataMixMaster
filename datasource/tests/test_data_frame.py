@@ -272,16 +272,15 @@ TEST_MULTI_COL_DATE_DF = dfr.DataFrame(
 )
 
 
-def test_multi_col_date():
-    res = dfr.multi_col_date(
+def test_multi_col_date_prim_key():
+    df = deepcopy(TEST_MULTI_COL_DATE_DF)
+    df.multi_col_date_prim_key(
         {
             YEAR_COL: 'year',
             MONTH_COL: 'month',
             DAY_COL: 'day',
         },
-        deepcopy(TEST_MULTI_COL_DATE_DF)
     )
-    assert isinstance(res, dfr.DataFrame)
 
 
 def test_apply_func_row_wise():
@@ -290,5 +289,5 @@ def test_apply_func_row_wise():
         lambda y, m, d: f'{y}-{m}-{d}',
         [YEAR_COL, MONTH_COL, DAY_COL],
     )
-    assert '2021-01-01' in df[result_col_nm].get_values()
-    assert '2021-01-02' in df[result_col_nm].get_values()
+    assert '2021-01-01' in df[dfr.ROW_WISE_RESULT_COL_NM].get_values()
+    assert '2021-01-02' in df[dfr.ROW_WISE_RESULT_COL_NM].get_values()

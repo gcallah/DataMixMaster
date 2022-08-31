@@ -58,6 +58,9 @@ VALID_ORIENTS = ['split', 'records', DEF_DF_JSON_ORIENT,
                  'columns', 'values', 'table']
 
 
+ROW_WISE_RESULT_COL_NM = 'row-wise-result'
+
+
 def sample_valid_close():
     return random.choice(VALID_CLOSED)
 
@@ -269,23 +272,32 @@ class DataFrame():
         elif key_type == BY_COL_NM:
             self.pd_df = _by_column_name(api_info, self.pd_df)
         elif key_type == MULTI_COL_DATE:
-            self.pd_df = multi_col_date(
+            self.pd_df = self.multi_col_date_prim_key(
                 api_info.get(COL_DATE_PART_MAP),
                 self.pd_df
             )
         self.pd_df = _format(api_info, self.pd_df)
         self.pd_df = self.pd_df.sort_index()
 
+    def multi_col_date_prim_key(self, col_date_part_map: dict) -> pd.DataFrame:
+        """
+        Sets DataFrame index for Time Series DataSets where the index is spread
+        over multiple columns.
+        """
+        # self.normalize_date_parts(col_date_part_map)
+        # self.set_index(single_datetime_series)
+        self.drop_cols([col_nm for col_nm in col_date_part_map])
+
     def apply_func_row_wise(self, func, cols_to_include):
         dserss = [self[col_nm] for col_nm in cols_to_include]
         rows = zip(*dserss)
-        new_col_nm = 'result'  # Not sure about what name to use.
-        self[new_col_nm] = dsrs.DataSeries(pd.Series(
-            name=new_col_nm,
+        # doubtful that we want to have a single name for the
+        # new column but it gets us going for now
+        self[ROW_WISE_RESULT_COL_NM] = dsrs.DataSeries(pd.Series(
+            name=ROW_WISE_RESULT_COL_NM,
             data=[func(*row) for row in rows],
             index=self.pd_df.index
         ))
-        return new_col_nm
 
 
 def is_null(thing):
@@ -407,18 +419,6 @@ FMT_DATE_PART = {
 }
 
 ISO_DATE_FMT = '%Y-%m-%d'
-
-
-def multi_col_date(col_date_part_map: dict, df: pd.DataFrame) -> pd.DataFrame:
-    """
-    Sets DataFrame index for Time Series DataSets where the index is spread
-    over multiple columns.
-    """
-    # single_datetime_series = combine_date_parts(col_date_part_map, df)
-    # df = df.set_index(single_datetime_series)
-    df.drop_cols([col_nm for col_nm in col_date_part_map])
-    return df
-
 
 TEST_DSERS = dsrs.TEST_DSERS
 
