@@ -58,6 +58,9 @@ VALID_ORIENTS = ['split', 'records', DEF_DF_JSON_ORIENT,
                  'columns', 'values', 'table']
 
 
+ROW_WISE_RESULT_COL_NM = 'row-wise-result'
+
+
 def sample_valid_close():
     return random.choice(VALID_CLOSED)
 
@@ -279,13 +282,13 @@ class DataFrame():
     def apply_func_row_wise(self, func, cols_to_include):
         dserss = [self[col_nm] for col_nm in cols_to_include]
         rows = zip(*dserss)
-        new_col_nm = 'result'  # Not sure about what name to use.
-        self[new_col_nm] = dsrs.DataSeries(pd.Series(
-            name=new_col_nm,
+        # doubtful that we want to have a single name for the
+        # new column but it gets us going for now
+        self[ROW_WISE_RESULT_COL_NM] = dsrs.DataSeries(pd.Series(
+            name=ROW_WISE_RESULT_COL_NM,
             data=[func(*row) for row in rows],
             index=self.pd_df.index
         ))
-        return new_col_nm
 
 
 def is_null(thing):

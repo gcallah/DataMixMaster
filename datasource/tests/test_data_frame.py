@@ -290,5 +290,5 @@ def test_apply_func_row_wise():
         lambda y, m, d: f'{y}-{m}-{d}',
         [YEAR_COL, MONTH_COL, DAY_COL],
     )
-    assert '2021-01-01' in df[result_col_nm].get_values()
-    assert '2021-01-02' in df[result_col_nm].get_values()
+    assert '2021-01-01' in df[dfr.ROW_WISE_RESULT_COL_NM].get_values()
+    assert '2021-01-02' in df[dfr.ROW_WISE_RESULT_COL_NM].get_values()
