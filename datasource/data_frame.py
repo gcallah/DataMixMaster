@@ -270,7 +270,7 @@ class DataFrame():
         if key_type == DISCOVER:
             self.pd_df = dkey.discover(api_info, self.pd_df)
         elif key_type == BY_COL_NM:
-            self.pd_df = self.by_column_name(api_info)
+            self.pd_df = self.get_key_by_col_nm(api_info)
         elif key_type == MULTI_COL_DATE:
             self.pd_df = self.multi_col_date_prim_key(
                 api_info.get(COL_DATE_PART_MAP),
@@ -279,7 +279,10 @@ class DataFrame():
         self.pd_df = _format(api_info, self.pd_df)
         self.pd_df = self.pd_df.sort_index()
 
-    def by_column_name(self, api_info: dict):
+    def set_date_range(self, start_date, end_date):
+        self.pd_df = self.pd_df.loc[start_date:end_date]
+
+    def get_key_by_col_nm(self, api_info: dict):
         return pk.pk_by_col_nm(col_nm=api_info.get('pk_nm'), df=self.pd_df)
 
     def multi_col_date_prim_key(self, col_date_part_map: dict) -> pd.DataFrame:

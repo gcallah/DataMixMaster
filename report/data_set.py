@@ -321,6 +321,9 @@ class DataSet(object):
             ret = str(val)
         return ret
 
+    def set_date_range(self, start_date, end_date):
+        self.dframe.set_date_range(start_date, end_date)
+
     def prep_for_delivery(self, order=sord.get_def_order()):
         """
         The intention here is to have a method that does any last
@@ -829,6 +832,7 @@ def entry_is_null(entry):
 # to make it east for other modules to create a DataSet for
 # testing, we are going to build some scaffolding here:
 TEST_START_DATE = '2020-01-01'
+TEST_START_DATE_PLUS_1DAY = '2020-01-02'
 TEST_START_DATE_PLUS_1MON = '2020-02-01'
 TEST_Q2_START_DATE = '2020-04-01'
 

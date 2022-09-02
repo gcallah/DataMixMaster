@@ -53,6 +53,10 @@ def handle_fetch_req(request: Request, as_subprocess=False):
     # Why is this done here?
     if title is not None:
         dset.set_title(args.get(TITLE))
+    start_date = args.get(START_DATE, None)
+    end_date = args.get(END_DATE, None)
+    if start_date or end_date:
+        dset.set_date_range(start_date, end_date)
     dset.prep_for_delivery(order=sort_order)
     return _fmt_ds_resp(dset,
                         fmt=_get_resp_format(args),
