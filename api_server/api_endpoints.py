@@ -832,16 +832,19 @@ class CreateReport(Resource):
     Create a report.
     Class name will be changed, but one thing at a time!
     """
-    @api.doc(params={prms.API_IDS: 'Comma separated list of API IDs',
+    @api.doc(params={prms.API_IDS: 'Comma separated list of data source IDs',
                      FMT: FMT_DESCR,
-                     'page': 'whether we return full html page or just '
-                             'table (applies only where fmt=html)',
-                     'spec_file_nm': 'the name of the join spec yaml file',
-                     'title': 'The title of the resulting DataSet',
-                     'freq': 'The desired result frequency of the result '
-                             'dataset.',
-                     rq.ORIGIN: 'A date the data should pass through.',
+                     rq.PAGE: 'Whether we should return a full html page or '
+                              'just a table (applies only where fmt=html)',
+                     rq.SPEC_FILE_NM: 'The name of the yaml file describing '
+                                      'the report (opt.)',
+                     rq.TITLE: 'The title of the report.',
+                     rq.FREQ: 'The desired result frequency of the result '
+                              'report.',
+                     rq.ORIGIN: 'A date the data should pass through (opt.)',
                      rq.SORT: f'The sort order: {sord.get_valid_orders()}',
+                     rq.START_DATE: 'The starting date for the report.',
+                     rq.END_DATE: 'The ending date for the report.',
                      rq.MISSING_DATA: 'What we should do with missing data.'
                                       'Options currently supported:\n'
                                       f'{missing_data_descr()}.'})

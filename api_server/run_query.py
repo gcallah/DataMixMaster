@@ -29,11 +29,15 @@ PY_EXEC = os.getenv('PY_EXEC', default='python')
 RESP_FLD = 1
 
 FMT = rparam.FMT
+FREQ = rparam.FREQ
 PAGE = rparam.PAGE
 SORT = rparam.SORT
 ORIGIN = rparam.ORIGIN
 TITLE = rparam.TITLE
+SPEC_FILE_NM = rparam.SPEC_FILE_NM
 MISSING_DATA = rparam.MISSING_DATA
+START_DATE = rparam.START_DATE
+END_DATE = rparam.END_DATE
 
 
 def handle_fetch_req(request: Request, as_subprocess=False):

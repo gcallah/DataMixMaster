@@ -26,6 +26,9 @@ PAGE = 'page'
 FREQ = 'freq'
 ORIGIN = 'origin'
 TITLE = 'title'
+SPEC_FILE_NM = 'spec_file_nm'
+START_DATE = 'start_date'
+END_DATE = 'end_date'
 
 REPORT_PARAMS = {
     TYPE: FORM,
