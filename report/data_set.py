@@ -528,7 +528,6 @@ class DataSet(object):
         """
         for col_nm in self.dframe:
             colmn = self.get_col_by_nm(col_nm)
-            print(f'{colmn=}')
             colmn.retype(colmn.get_type(), self.dframe)
 
     def format_cols(self, fmt):
@@ -732,25 +731,19 @@ def dset_from_raw_data(api_id: str) -> Optional[DataSet]:
     DataSet
         Constructed from the API's configuration and API's data.
     """
-    print('getting data source')
     api_info = dsrc_repo.get_data_source(api_id)
-    print('got data source')
     if not api_info:
         raise APINotFoundError(f"No API found with id = {api_id}.")
     api_data = dsrc_repo.get_data_source_data(api_id, data_src=api_info)
-    print('got data source data')
     if not api_data:
         return None
     dframe = prsp.extract_df(api_id, api_info, api_data)
-    print('extracted dframe')
     if dframe is None:
         raise ValueError(f'No data found for {api_id=}')
     if api_info.get(API_COLS):
         _drop_cols(api_info, dframe)
         dframe.create_prim_key(api_info)
-        print('getting col info')
         cols = _get_col_info(api_info, dframe)
-        print('backk from getting col info')
         _gen_new_col_nms(api_info, dframe, cols)
     else:
         raise ValueError(f'Cols missing in dset_from_raw_data() for {api_id=}')
@@ -758,9 +751,7 @@ def dset_from_raw_data(api_id: str) -> Optional[DataSet]:
                    descr=api_info.get(DESCR), tag=str(api_id),
                    dtype=api_info.get(DTYPE), our_hdrs=api_info.get('headers'),
                    cols=cols, orientation=api_info.get(prsp.ORIENTATION))
-    print('About to call retype_cols()')
     dset.retype_cols()
-    print('Past retype_cols()')
     return dset
 
 
@@ -786,7 +777,6 @@ def _get_col_info(dsrc_info: dict, dframe: dfr.DataFrame):
 
 def _get_col_type(col_nm, dsrc_cols):
     if col_nm in dsrc_cols:
-        print(f'{col_nm=}: {dsrc_cols[col_nm]=}')
         return dsrc_cols[col_nm].get(col.COL_TYPE, col.UNKNOWN)
     return col.UNKNOWN
 
