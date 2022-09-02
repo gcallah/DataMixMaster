@@ -276,11 +276,14 @@ def test_multi_col_date_prim_key():
     df = deepcopy(TEST_MULTI_COL_DATE_DF)
     df.multi_col_date_prim_key(
         {
-            YEAR_COL: 'year',
-            MONTH_COL: 'month',
-            DAY_COL: 'day',
+            YEAR_COL: dfr.YEAR,
+            MONTH_COL: dfr.MONTH,
+            DAY_COL: dfr.DAY,
         },
     )
+    # will assert this the below, right
+    # now the test just exercises the code
+    # assert df.is_index_datetime()
 
 
 def test_apply_func_row_wise():
