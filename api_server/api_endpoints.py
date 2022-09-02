@@ -32,6 +32,7 @@ import datasource.domain as dom
 import datasource.freq as frq
 import datasource.primary_key as pk
 import datasource.ds_adder as adder
+import datasource.data_fmts as dfmt
 import datasource.data_repo as repo
 import datasource.data_source_repo as dsrc_repo
 import datasource.country_repo as cnt_repo
@@ -106,7 +107,7 @@ DASHBOARD = '/dashboard'
 CREATE_API = f'/{CREATE}'
 API_FORM = f'/{FORM}'
 FMT = 'fmt'
-FMT_DESCR = '"json", "csv" or "html" (defaults to "json")'
+FMT_DESCR = f'Valid formats: {dfmt.get_valid_fmts()}, default: json'
 # prefix in JSON return:
 API_PRE = 'APIs'
 MESSAGE = 'message'
@@ -843,9 +844,9 @@ class CreateReport(Resource):
                               'report.',
                      rq.ORIGIN: 'A date the data should pass through (opt.)',
                      rq.SORT: f'The sort order: {sord.get_valid_orders()}',
-                     rq.START_DATE: 'The starting date for the report.',
-                     rq.END_DATE: 'The ending date for the report.',
-                     rq.MISSING_DATA: 'What we should do with missing data.'
+                     rq.START_DATE: 'The starting date for the report (opt.).',
+                     rq.END_DATE: 'The ending date for the report (opt.).',
+                     rq.MISSING_DATA: 'What we should do with missing data. '
                                       'Options currently supported:\n'
                                       f'{missing_data_descr()}.'})
     def get(self):

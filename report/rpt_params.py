@@ -22,6 +22,7 @@ MISSING_DATA = 'missing-data'
 
 API_IDS = 'api_ids'
 FMT = 'fmt'
+FORMAT = 'fmt'
 PAGE = 'page'
 FREQ = 'freq'
 ORIGIN = 'origin'
@@ -65,6 +66,16 @@ REPORT_PARAMS = {
             VAL: None
         },
         {
+            NAME: START_DATE,
+            TYPE: STR,
+            VAL: None
+        },
+        {
+            NAME: END_DATE,
+            TYPE: STR,
+            VAL: None
+        },
+        {
             NAME: MISSING_DATA,
             TYPE: STR,
             VAL: md.REMOVE
@@ -74,12 +85,8 @@ REPORT_PARAMS = {
     METHOD: "GET"
 }
 
+
 # cutting over to the newer form_filler style:
-API_IDS = 'api_ids'
-FORMAT = 'fmt'
-PAGE = 'page'
-FREQ = 'freq'
-ORIGIN = 'origin'
 
 RPT_PARAMS = [
     {
@@ -115,7 +122,17 @@ RPT_PARAMS = [
         ff.QSTN: "What should we do with rows with missing data?",
         ff.DEFAULT: md.REMOVE,
         ff.CHOICES: md.get_missing_data_map(),
-    }
+    },
+    {
+        ff.FLD_NM: START_DATE,
+        ff.QSTN: "What is the report's start date?",
+        ff.OPT: True,
+    },
+    {
+        ff.FLD_NM: END_DATE,
+        ff.QSTN: "What is the report's end date?",
+        ff.OPT: True,
+    },
 ]
 
 
