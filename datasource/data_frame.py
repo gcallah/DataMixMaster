@@ -404,21 +404,9 @@ def _type_index(dtype, freq_str, df, pk_fmt):
 
 COL = 'col'
 FMT = 'fmt'
-Y = 'year'
-M = 'month'
-D = 'day'
-
-FMT_DATE_PART = {
-    '%Y': Y,
-    '%y': Y,
-    '%m': M,
-    '%B': M,
-    '%b': M,
-    '%d': D,
-    '%j': D
-}
-
-ISO_DATE_FMT = '%Y-%m-%d'
+YEAR = 'year'
+MONTH = 'month'
+DAY = 'day'
 
 TEST_DSERS = dsrs.TEST_DSERS
 
