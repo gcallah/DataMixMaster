@@ -29,6 +29,8 @@ FWD_FILL = 'ffill'
 
 VALID_SAMPLING_FUNCS = [LINEAR, MEAN, LAST, FIRST, SUM]
 
+NORMALIZED_YEAR_LEN = 4
+
 
 def is_valid_sampling_func(f):
     return f in VALID_SAMPLING_FUNCS
@@ -93,6 +95,18 @@ class DataSeries():
         This should rarely be used!
         """
         return self.series
+
+    def is_year_normalized(self):
+        """
+        Checks that the DataSeries' data contains years in the
+        format we like.
+        """
+        for value in self.get_values():
+            if not tfmt.is_valid_num_str_year(value):
+                return False
+            if len(value) != NORMALIZED_YEAR_LEN:
+                return False
+        return True
 
     def normalize_years(self):
         """
