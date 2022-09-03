@@ -203,6 +203,12 @@ def test_month_name_to_num_bad_month():
         tfmt.month_name_to_num_str("This ain't a month name in any language!")
 
 
+def test_is_valid_year():
+    assert tfmt.is_valid_year(2000)
+    assert tfmt.is_valid_year(1880)
+    assert not tfmt.is_valid_year('Not  a year')
+
+
 def test_is_valid_month():
     assert tfmt.is_valid_month(1)
     assert tfmt.is_valid_month(12)
