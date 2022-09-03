@@ -209,6 +209,11 @@ def test_is_valid_year():
     assert not tfmt.is_valid_year('Not  a year')
 
 
+def test_is_valid_num_str_year():
+    assert tfmt.is_valid_num_str_year('2000')
+    assert not tfmt.is_valid_num_str_year('Not a year')
+
+
 def test_is_valid_month():
     assert tfmt.is_valid_month(1)
     assert tfmt.is_valid_month(12)
