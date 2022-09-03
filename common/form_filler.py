@@ -17,6 +17,7 @@ LIST = 'list'
 INPUT_TYPE = 'input_type'
 # some input types:
 FILE_LOADER = 'file_loader'
+DATE = 'date'
 PASSWORD = 'password'
 # for strings, we might want non-default input box sizes:
 FLD_LEN = 'fld_len'

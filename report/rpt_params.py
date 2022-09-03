@@ -66,6 +66,11 @@ REPORT_PARAMS = {
             VAL: None
         },
         {
+            NAME: MISSING_DATA,
+            TYPE: STR,
+            VAL: md.REMOVE
+        },
+        {
             NAME: START_DATE,
             TYPE: STR,
             VAL: None
@@ -75,11 +80,6 @@ REPORT_PARAMS = {
             TYPE: STR,
             VAL: None
         },
-        {
-            NAME: MISSING_DATA,
-            TYPE: STR,
-            VAL: md.REMOVE
-        }
     ],
     URL: "/fetch_data",
     METHOD: "GET"
@@ -127,11 +127,13 @@ RPT_PARAMS = [
         ff.FLD_NM: START_DATE,
         ff.QSTN: "What is the report's start date?",
         ff.OPT: True,
+        ff.INPUT_TYPE: ff.DATE,
     },
     {
         ff.FLD_NM: END_DATE,
         ff.QSTN: "What is the report's end date?",
         ff.OPT: True,
+        ff.INPUT_TYPE: ff.DATE,
     },
 ]
 
