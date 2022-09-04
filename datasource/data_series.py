@@ -31,6 +31,7 @@ VALID_SAMPLING_FUNCS = [LINEAR, MEAN, LAST, FIRST, SUM]
 
 NORMALIZED_YEAR_LEN = 4
 NORMALIZED_MONTH_LEN = 2
+NORMALIZED_DAY_LEN = 2
 
 
 def is_valid_sampling_func(f):
@@ -118,6 +119,18 @@ class DataSeries():
             if not tfmt.is_valid_num_str_month(value):
                 return False
             if len(value) != NORMALIZED_MONTH_LEN:
+                return False
+        return True
+
+    def is_day_normalized(self):
+        """
+        Checks that the DataSeries' data contains days in the
+        format we like.
+        """
+        for value in self.get_values():
+            if not tfmt.is_valid_num_str_day(value):
+                return False
+            if len(value) != NORMALIZED_DAY_LEN:
                 return False
         return True
 

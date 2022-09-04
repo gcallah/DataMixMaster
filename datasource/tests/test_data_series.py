@@ -70,7 +70,6 @@ def test_normalize_years_value_error():
 
 def test_is_year_normalized():
     dsers = dsrs.make_test_dsers(['2000', '2001', '2002'])
-    dsers.normalize_years()
     assert dsers.is_year_normalized()
 
 
@@ -85,8 +84,7 @@ def test_is_year_normalized_not_padded_enough():
 
 
 def test_is_month_normalized():
-    dsers = dsrs.make_test_dsers(['January', 'February', 'March'])
-    dsers.normalize_months()
+    dsers = dsrs.make_test_dsers(['01', '02', '03'])
     assert dsers.is_month_normalized()
 
 
@@ -98,6 +96,21 @@ def test_is_month_normalized_not_month():
 def test_is_month_normalized_not_padded_enough():
     dsers = dsrs.make_test_dsers(['1'])
     assert not dsers.is_month_normalized()
+
+
+def test_is_day_normalized():
+    dsers = dsrs.make_test_dsers(['01', '02', '03'])
+    assert dsers.is_day_normalized()
+
+
+def test_is_day_normalized_not_day():
+    dsers = dsrs.make_test_dsers(["These", "aren't", "days"])
+    assert not dsers.is_day_normalized()
+
+
+def test_is_day_normalized_not_padded_enough():
+    dsers = dsrs.make_test_dsers(['1'])
+    assert not dsers.is_day_normalized()
 
 
 def test_normalize_months_long_names():
