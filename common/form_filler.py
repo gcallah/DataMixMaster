@@ -15,6 +15,8 @@ INT = 'int'
 BOOL = 'bool'
 LIST = 'list'
 INPUT_TYPE = 'input_type'
+RECOMMENDED_PAGE = 'recommended_page'
+URL = 'url'
 # some input types:
 FILE_LOADER = 'file_loader'
 DATE = 'date'
