@@ -182,6 +182,9 @@ class DataFrame():
         self.pd_df.drop(index, inplace=True)
 
     def drop_cols(self, col_list):
+        """
+        Remove specified columns from the DataFrame.
+        """
         return self.pd_df.drop(labels=col_list, axis=COL_AXIS, inplace=True)
 
     def rename_cols(self, rename_dict):
@@ -219,8 +222,18 @@ class DataFrame():
     def get_val(self, col_nm, row_idx):
         return self.pd_df[col_nm][row_idx]
 
+    def get_first_date(self):
+        return tfmt.np_dt_to_str(self.get_first_np_date())
+
     def get_last_date(self):
-        return tfmt.np_dt_to_str(self.pd_df.index.values[-1])
+        return tfmt.np_dt_to_str(self.get_last_np_date())
+
+    def get_first_np_date(self):
+        print(f'{self.pd_df=}')
+        return self.pd_df.index.values[0]
+
+    def get_last_np_date(self):
+        return self.pd_df.index.values[-1]
 
     def make_col_numeric(self, col_nm, errors=MAKE_NAN):
         col = self.pd_df[col_nm]

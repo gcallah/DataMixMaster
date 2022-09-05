@@ -26,10 +26,8 @@ from report.data_set import DataSet
 TEST_DATA_DIR = pathlib.Path(os.getenv('TEST_DATA_DIR', '../test_data'))
 NON_EXISTENT_API = "-1"
 
-COL1 = "col1"
-COL2 = "col2"
-
 ABS_ERROR_TOL = .01
+TEST_COL_NM = ds.TEST_COL_NM
 
 
 @pytest.fixture(scope='function')
@@ -45,7 +43,12 @@ def new_dset():
     return deepcopy(ds.TEST_DS1)
 
 
-TEST_COL_NM = 'a'
+@pytest.fixture(scope='function')
+def new_dframe():
+    """
+    Does a deepcopy so one test doesn't f*(& up another one.
+    """
+    return deepcopy(dfr.TEST_DFR)
 
 
 def test_get_col_names(new_dset):
@@ -82,14 +85,12 @@ def test_corrs(new_dset):
         assert ds.STATS_SEP in corrs
 
 
-def test_get_last_date():
-    dset = ds.make_test_dset(
-        col_nms=[TEST_COL_NM],
-        data=[[1], [2]],
-        start_date=ds.TEST_START_DATE,
-        freq=frq.MONTHLY,
-    )
-    assert dset.get_last_date() == '2020-02-29'
+def test_get_first_date(new_dset):
+    assert new_dset.get_first_date() == ds.TEST_START_DATE_EOM
+
+
+def test_get_last_date(new_dset):
+    assert new_dset.get_last_date() == ds.TEST_DI_LAST_DATE
 
 
 def test_floor_month():
@@ -126,13 +127,6 @@ def test_floor_quarter():
     )
     dset.floor()
     assert ds.TEST_START_DATE in str(dset)
-
-
-def test_ds_str():
-    """
-    Test must be rewritten from scratch.
-    """
-    assert True
 
 
 def test_to_json(new_dset):
@@ -197,33 +191,9 @@ def test_not_eq():
     assert dset1 != dset2
 
 
-def test_user_supplied_column():
-    """
-    Rubbish test: must rewrite.
-    """
-    assert True
-
-
-def test_weekly_json():
-    """
-    Test getting a weekly time series json response.
-    """
-    assert True
-
-
-def test_quarterly_json():
-    """
-    Test getting a quarterly time series json response.
-    Test must be re-written from scratch.
-    """
-    assert True
-
-
-def test_drop_cols():
-    """
-    Test must be re-written from scratch.
-    """
-    assert True
+def test_drop_cols(new_dframe):
+    ds.drop_cols(ds.DROP_TEST_DSRC_INFO, new_dframe)
+    assert ds.COL_TO_DROP not in new_dframe
 
 
 def test_rename_cols():

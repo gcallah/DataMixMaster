@@ -75,6 +75,8 @@ DEF_ORIGIN = 'start_day'
 
 ADD_COLS = 'add_cols'
 
+TEST_COL_NM = prsp.TEST_COL_NM
+
 
 class DataSet(object):
     """This class represents a distinct collection of data.
@@ -355,7 +357,16 @@ class DataSet(object):
         if len(self.cols) >= MIN_CORR_COLS:
             self.corrs = self.dframe.calc_corrs()
 
+    def get_first_date(self):
+        """
+        Gets the first date in the data set as a string.
+        """
+        return self.dframe.get_first_date()
+
     def get_last_date(self):
+        """
+        Gets the last date in the data set as a string.
+        """
         return self.dframe.get_last_date()
 
     def _fmt_pd_entry_for_json(self, entry):
@@ -744,7 +755,7 @@ def dset_from_raw_data(api_id: str) -> Optional[DataSet]:
     if dframe is None:
         raise ValueError(f'No data found for {api_id=}')
     if api_info.get(API_COLS):
-        _drop_cols(api_info, dframe)
+        drop_cols(api_info, dframe)
         dframe.create_prim_key(api_info)
         cols = _get_col_info(api_info, dframe)
         _gen_new_col_nms(api_info, dframe, cols)
@@ -756,6 +767,30 @@ def dset_from_raw_data(api_id: str) -> Optional[DataSet]:
                    cols=cols, orientation=api_info.get(prsp.ORIENTATION))
     dset.retype_cols()
     return dset
+
+
+# sample data to test _drop_cols():
+DROP_TEST_DSRC_INFO = {
+    API_COLS: {
+        TEST_COL_NM: {
+            DROP: True
+        }
+    }
+}
+COL_TO_DROP = TEST_COL_NM
+
+
+def drop_cols(dsrc_info: dict, dframe: dfr.DataFrame):
+    """
+    Remove specified columns from the DataFrame.
+    """
+    dsrc_cols = dsrc_info.get(API_COLS, {})
+    cols_to_drop = [
+        col_nm for col_nm in dsrc_cols
+        if dsrc_cols[col_nm].get(DROP, False)
+    ]
+    if cols_to_drop:
+        dframe.drop_cols(cols_to_drop)
 
 
 def _get_col_info(dsrc_info: dict, dframe: dfr.DataFrame):
@@ -790,23 +825,6 @@ def _get_domain(col_nm: str, dsrc_cols: dict):
     return dom.DEFAULT
 
 
-DROP_COLS = 'drop_cols'
-RENAME_COLS = 'rename_cols'
-
-
-def _drop_cols(api: dict, dframe: dfr.DataFrame):
-    """
-    Remove specified columns from the DataFrame.
-    """
-    api_cols = api.get(API_COLS, {})
-    cols_to_drop = [
-        col_nm for col_nm in api_cols
-        if api_cols[col_nm].get(DROP, False)
-    ]
-    if cols_to_drop:
-        dframe.drop_cols(cols_to_drop)
-
-
 def _gen_new_col_nms(
         api: dict,
         dframe: dfr.DataFrame,
@@ -832,11 +850,12 @@ def entry_is_null(entry):
 # to make it east for other modules to create a DataSet for
 # testing, we are going to build some scaffolding here:
 TEST_START_DATE = '2020-01-01'
+TEST_START_DATE_EOM = '2020-01-31'
+TEST_DI_LAST_DATE = '2020-02-29'
 TEST_START_DATE_PLUS_1DAY = '2020-01-02'
 TEST_START_DATE_PLUS_1MON = '2020-02-01'
 TEST_Q2_START_DATE = '2020-04-01'
 
-TEST_COL_NM = prsp.TEST_COL_NM
 TEST_COL2_NM = prsp.TEST_COL2_NM
 TEST_RESP_JSON = prsp.TEST_RESP_JSON
 
@@ -858,6 +877,7 @@ LAST_TEST_VAL = TEST_DS1_VAL2
 TEST_DS1_NM = "test dataset 1"
 TEST_DS1 = DataSet(TEST_DS1_NM, dfr.TEST_DFR, frq.MONTHLY,
                    descr="test", dtype=dtyp.TIME_SERIES,
+                   order=sord.ASC,
                    cols=[Col(name=TEST_COL_NM,
                              col_type=dfr.FLOAT64,
                              footnotes=dict())])
