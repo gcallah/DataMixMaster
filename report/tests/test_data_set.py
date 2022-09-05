@@ -196,6 +196,12 @@ def test_drop_cols(new_dframe):
     assert ds.COL_TO_DROP not in new_dframe
 
 
+def test_rename_cols(new_dframe):
+    cols = ds.get_col_list(ds.RENAME_TEST_DSRC_INFO, new_dframe)
+    ds.rename_cols(ds.RENAME_TEST_DSRC_INFO, new_dframe, cols)
+    assert ds.COL_NEW_NM in new_dframe
+
+
 def test_gen_new_col_nms():
     """
     Test that the user can rename columns in the DataSet.

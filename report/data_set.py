@@ -758,7 +758,7 @@ def dset_from_raw_data(api_id: str) -> Optional[DataSet]:
         drop_cols(api_info, dframe)
         dframe.create_prim_key(api_info)
         cols = get_col_list(api_info, dframe)
-        gen_new_col_nms(api_info, dframe, cols)
+        rename_cols(api_info, dframe, cols)
     else:
         raise ValueError(f'Cols missing in dset_from_raw_data() for {api_id=}')
     dset = DataSet(api_info.get(NAME), dframe, api_info.get(STYPE),
@@ -825,9 +825,9 @@ def _get_domain(col_nm: str, dsrc_cols: dict):
     return dom.DEFAULT
 
 
-# sample data to test drop_cols():
+# sample data to test rename_cols():
 COL_NEW_NM = 'unlikely to be the old name'
-NEW_NM_TEST_DSRC_INFO = {
+RENAME_TEST_DSRC_INFO = {
     API_COLS: {
         TEST_COL_NM: {
             col.RENAME: COL_NEW_NM
@@ -836,7 +836,7 @@ NEW_NM_TEST_DSRC_INFO = {
 }
 
 
-def gen_new_col_nms(api: dict, dframe: dfr.DataFrame, cols: list):
+def rename_cols(api: dict, dframe: dfr.DataFrame, cols: list):
     """
     Rename the report's columns.
     """
