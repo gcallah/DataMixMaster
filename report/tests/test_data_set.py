@@ -31,6 +31,16 @@ TEST_COL_NM = ds.TEST_COL_NM
 
 
 @pytest.fixture(scope='function')
+def new_date_shift_dset():
+    return ds.make_test_dset(
+        col_nms=[TEST_COL_NM],
+        data=[[24], [20], [16], [8], [4], [0]],
+        start_date=ds.TEST_START_DATE,
+        freq=frq.MONTHLY,
+    )
+
+
+@pytest.fixture(scope='function')
 def new_dset_w_nan():
     return ds.test_dset_w_nan()
 
@@ -210,7 +220,6 @@ def test_gen_new_col_nms():
     assert True
 
 
-@pytest.mark.skip('Temporarily while debugging another test.')
 def test_data_set_copy():
     """
     Test that we can copy DataSets.
@@ -228,9 +237,6 @@ def test_data_set_copy():
     )
     ds2 = ds1.copy()
     assert ds1 == ds2
-    for ds1_col in ds1.cols:
-        ds2_col = ds2.get_col_by_nm(ds1_col.name)
-        assert id(ds1_col) != id(ds2_col)
 
 
 def test_col_set():
@@ -481,52 +487,33 @@ def test_reading_cols_from_apis_db():
     - needs investigation.
     """
 )
-def test_label_right():
+def test_label_right(new_date_shift_dset):
     """
     Test that we can adjust which end of the interval will serve to label
     the index.
     """
-    # TODO: check that this works right
-    dset = ds.make_test_dset(
-        col_nms=[TEST_COL_NM],
-        data=[[24], [20], [16], [8], [4], [0]],
-        start_date=ds.TEST_START_DATE,
-        freq=frq.MONTHLY,
-    )
-    dset.shorter_time_to_longer(frq.QUARTERLY, label='right')
-    assert '2020-03-31' in str(dset)
-    assert '2020-06-30' in str(dset)
+    new_date_shift_dset.shorter_time_to_longer(frq.QUARTERLY, label='right')
+    assert ds.TEST_Q1_END_DATE in str(new_date_shift_dset)
+    assert ds.TEST_Q2_END_DATE in str(new_date_shift_dset)
 
 
-def test_label_left():
+def test_label_left(new_date_shift_dset):
     """
     Test that we can adjust which end of the interval will be serve to label
     the index.
     """
-    dset = ds.make_test_dset(
-        col_nms=[TEST_COL_NM],
-        data=[[24], [20], [16], [8], [4], [0]],
-        start_date=ds.TEST_START_DATE,
-        freq=frq.MONTHLY,
-    )
-    dset.shorter_time_to_longer(frq.QUARTERLY, label='left')
-    assert '2019-10-01' in str(dset)
-    assert ds.TEST_START_DATE in str(dset)
+    new_date_shift_dset.shorter_time_to_longer(frq.QUARTERLY, label='left')
+    assert ds.TEST_START_DATE_MINUS_1Q in str(new_date_shift_dset)
+    assert ds.TEST_START_DATE in str(new_date_shift_dset)
 
 
-def test_closed_right():
+def test_closed_right(new_date_shift_dset):
     """
     Test that we can adjust which end interval will be closed as we downsample.
     """
-    dset = ds.make_test_dset(
-        col_nms=[TEST_COL_NM],
-        data=[[24], [20], [16], [8], [4], [0]],
-        start_date=ds.TEST_START_DATE,
-        freq=frq.MONTHLY,
-    )
-    dset.shorter_time_to_longer(frq.QUARTERLY, closed='right')
-    assert ds.TEST_START_DATE in str(dset)
-    assert '2020-04-01' in str(dset)
+    new_date_shift_dset.shorter_time_to_longer(frq.QUARTERLY, closed='right')
+    assert ds.TEST_START_DATE in str(new_date_shift_dset)
+    assert ds.TEST_Q2_START_DATE in str(new_date_shift_dset)
 
 
 @pytest.mark.skip("This test is broken after moving to new test dset setup")
