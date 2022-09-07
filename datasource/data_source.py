@@ -39,6 +39,7 @@ OBJ_ID_NM = '_id'
 API_ID = 'API_ID'
 NAME = 'name'
 CAT_CODE = 'cat_code'
+UNITS = 'units'
 DTYPE = dtyp.DTYPE
 STYPE = frq.STYPE
 CITE = 'cite'

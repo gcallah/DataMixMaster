@@ -779,9 +779,6 @@ class APIData(Resource):
     """
     Fetch data from an API with no processing.
     """
-    @api.doc(params={
-        FMT: FMT_DESCR,
-    })
     def get(self, api_id):
         """
         Fetches data from api_id with no processing.
