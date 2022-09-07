@@ -8,6 +8,7 @@ import datasource.domain as dom
 # Col fields
 NAME = 'name'
 RENAME = 'rename'
+DROP = 'drop'
 COL_TYPE = 'type'
 DOMAIN = 'domain'
 FOOTNOTES = 'footnotes'
@@ -19,9 +20,10 @@ DEF_DATA_DESCR = 'unmodified'
 # Col types:
 FLOAT64 = 'float64'
 OBJECT = 'object'
+PD_STRING = OBJECT
 INT64 = 'int64'
 PANDAS_INT64 = 'Int64'
-UNKNOWN = 'unkown'
+UNKNOWN = None
 # we'd like to replace `None` with its meaning here:
 VALID_TYPES = [FLOAT64, OBJECT, INT64, PANDAS_INT64, UNKNOWN]
 NUMERIC_TYPES = [FLOAT64, INT64, PANDAS_INT64]
@@ -38,7 +40,7 @@ def is_valid_type(candidate: str):
     return candidate in get_valid_types()
 
 
-def is_numeric_type(candidate: str):
+def is_numeric(candidate: str):
     return candidate in NUMERIC_TYPES
 
 
@@ -70,7 +72,7 @@ class Col(object):
                  domain=dom.DEFAULT,
                  footnotes: dict = None):
         self.name = name
-        self.set_type(col_type or UNKNOWN)
+        self.set_type(col_type)
         if isinstance(domain, str):
             self.domain = dom.Domain(domain)
         elif domain is None:
@@ -100,15 +102,15 @@ class Col(object):
         )
 
     def to_json(self) -> dict:
-        return {NAME: self.name,
-                COL_TYPE: self.col_type,
+        return {NAME: self.get_name(),
+                COL_TYPE: self.get_type(),
                 DOMAIN: self.domain.to_json(),
                 FOOTNOTES: self.footnotes}
 
     def copy(self):
         return Col(
-            name=self.name,
-            col_type=self.col_type,
+            name=self.get_name(),
+            col_type=self.get_type(),
             domain=self.domain,
             footnotes=self.footnotes.copy()
         )
@@ -130,7 +132,21 @@ class Col(object):
     def get_type(self):
         return self.col_type
 
-    def set_type(self, new_type):
-        if not is_valid_type(new_type):
-            raise TypeError(f'Bad type for new_type: {type(new_type)=}')
-        self.col_type = new_type
+    def set_type(self, col_type):
+        if not is_valid_type(col_type):
+            raise TypeError(f'Bad type for col.set_type: {type(col_type)=}')
+        self.col_type = col_type
+
+    def retype(self, new_type, dframe):
+        """
+        Unfortunately, for now, we need to pass in a dframe from above
+        to do this!
+        """
+        self.set_type(new_type)
+        if is_numeric(new_type):
+            # this will fill in NaN where some entry is not numeric!
+            dframe.make_col_numeric(self.name)
+        else:
+            # we don't really change to non-numeric types, so for now,
+            # just pass!
+            pass

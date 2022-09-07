@@ -32,6 +32,7 @@ import datasource.domain as dom
 import datasource.freq as frq
 import datasource.primary_key as pk
 import datasource.ds_adder as adder
+import datasource.data_fmts as dfmt
 import datasource.data_repo as repo
 import datasource.data_source_repo as dsrc_repo
 import datasource.country_repo as cnt_repo
@@ -106,7 +107,7 @@ DASHBOARD = '/dashboard'
 CREATE_API = f'/{CREATE}'
 API_FORM = f'/{FORM}'
 FMT = 'fmt'
-FMT_DESCR = '"json", "csv" or "html" (defaults to "json")'
+FMT_DESCR = f'Valid formats: {dfmt.get_valid_fmts()}, default: json'
 # prefix in JSON return:
 API_PRE = 'APIs'
 MESSAGE = 'message'
@@ -213,10 +214,14 @@ class TestAPI(Resource):
         Responds with contents of TEST_JSON.
         Used for KouKou internal testing.
         """
+        print('Getting json file')
         json_file = open(TEST_JSON, 'r')
+        print('Got json file')
         json_str = json_file.read()
+        print(f'Got {json_str=}')
         json_file.close()
         json_data = json.loads(json_str)
+        print(f'Loaded {json_data=}')
         return json_data
 
 
@@ -731,7 +736,8 @@ class APIs(Resource):
     @api.response(HTTPStatus.NOT_FOUND, 'Not Found')
     def get(self):
         """
-        Responds with a full listing of all active APIs.
+        Responds with a full listing of all active APIs, or
+        filtered by CAT and/or SUBSET if present.
         """
         args = acmn.get_args(request)
         return dsrc_repo.get_data_sources(cat_code=args.get(CAT),
@@ -773,9 +779,6 @@ class APIData(Resource):
     """
     Fetch data from an API with no processing.
     """
-    @api.doc(params={
-        FMT: FMT_DESCR,
-    })
     def get(self, api_id):
         """
         Fetches data from api_id with no processing.
@@ -827,17 +830,20 @@ class CreateReport(Resource):
     Create a report.
     Class name will be changed, but one thing at a time!
     """
-    @api.doc(params={prms.API_IDS: 'Comma separated list of API IDs',
+    @api.doc(params={prms.API_IDS: 'Comma separated list of data source IDs',
                      FMT: FMT_DESCR,
-                     'page': 'whether we return full html page or just '
-                             'table (applies only where fmt=html)',
-                     'spec_file_nm': 'the name of the join spec yaml file',
-                     'title': 'The title of the resulting DataSet',
-                     'freq': 'The desired result frequency of the result '
-                             'dataset.',
-                     rq.ORIGIN: 'A date the data should pass through.',
+                     rq.PAGE: 'Whether we should return a full html page or '
+                              'just a table (applies only where fmt=html)',
+                     rq.SPEC_FILE_NM: 'The name of the yaml file describing '
+                                      'the report (opt.)',
+                     rq.TITLE: 'The title of the report.',
+                     rq.FREQ: 'The desired result frequency of the result '
+                              'report.',
+                     rq.ORIGIN: 'A date the data should pass through (opt.)',
                      rq.SORT: f'The sort order: {sord.get_valid_orders()}',
-                     rq.MISSING_DATA: 'What we should do with missing data.'
+                     rq.START_DATE: 'The starting date for the report (opt.).',
+                     rq.END_DATE: 'The ending date for the report (opt.).',
+                     rq.MISSING_DATA: 'What we should do with missing data. '
                                       'Options currently supported:\n'
                                       f'{missing_data_descr()}.'})
     def get(self):

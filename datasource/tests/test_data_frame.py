@@ -114,6 +114,7 @@ def test_make_col_numeric():
                               data=['0', '.', '2'],
                               index=di.TEST_DATE_INDEX3)
     dfr_w_dot.make_col_numeric('a')
+    print(f"{dfr_w_dot['a'][0]=}")
     assert dfr_w_dot['a'][0] == 0
     print(f'type({dfr_w_dot["a"][1]=})')
     print(f'{dfr_w_dot["a"][1]=}')
@@ -259,3 +260,37 @@ GOOD_HTML = """
 
 def test_from_html():
     assert isinstance(dfr.DataFrame.from_html(GOOD_HTML), dfr.DataFrame)
+
+
+
+YEAR_COL = 'year_col'
+MONTH_COL = 'month_col'
+DAY_COL = 'day_col'
+TEST_MULTI_COL_DATE_DF = dfr.DataFrame(
+    cols=[YEAR_COL, MONTH_COL, DAY_COL],
+    data=[['2021', '01', '01'],['2021', '01', '02']],
+)
+
+
+def test_multi_col_date_prim_key():
+    df = deepcopy(TEST_MULTI_COL_DATE_DF)
+    df.multi_col_date_prim_key(
+        {
+            YEAR_COL: dfr.YEAR,
+            MONTH_COL: dfr.MONTH,
+            DAY_COL: dfr.DAY,
+        },
+    )
+    # will assert this the below, right
+    # now the test just exercises the code
+    # assert df.is_index_datetime()
+
+
+def test_apply_func_row_wise():
+    df = deepcopy(TEST_MULTI_COL_DATE_DF)
+    result_col_nm = df.apply_func_row_wise(
+        lambda y, m, d: f'{y}-{m}-{d}',
+        [YEAR_COL, MONTH_COL, DAY_COL],
+    )
+    assert '2021-01-01' in df[dfr.ROW_WISE_RESULT_COL_NM].get_values()
+    assert '2021-01-02' in df[dfr.ROW_WISE_RESULT_COL_NM].get_values()

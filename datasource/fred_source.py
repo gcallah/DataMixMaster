@@ -34,11 +34,17 @@ class FredSource(jsrc.JsonSource):
     Used for data sources from FRED.
     We are a JSON source with a URL mixin.
     """
+    def _get_series_id(self, flds):
+        if SERIES_ID in flds:
+            return flds[SERIES_ID]
+        else:
+            return flds[dsrc.PARAMS][SERIES_ID]
+
     def _fred_defaults(self, flds):
         """
         No series id will raise key error.
         """
-        self.flds[API_ID] = flds[SERIES_ID]
+        self.flds[API_ID] = self._get_series_id(flds)
         self.flds[URL] = FRED_URL
         # COL_HDR_PATH is a list because some APIs require traversing levels:
         self.flds[COL_HDR_PATH] = [FRED_OBSERVATIONS]
@@ -94,9 +100,14 @@ FRED_FORM = (dsrc.DSRC_COMMON_FLDS
                      ff.DEFAULT: 'St. Louis Federal Reserve Economic Data'
                  },
                  {
+                     ff.FLD_NM: dsrc.UNITS,
+                     ff.QSTN: 'What are the units?',
+                 },
+                 {
                      ff.FLD_NM: dsrc.COUNTRY,
                      ff.QSTN: 'Do you want to add a country (optional)?',
                      ff.CHOICES: crepo.fetch_countries(),
+                     ff.OPT: True,
                      ff.DEFAULT: ''
                  },
              ])

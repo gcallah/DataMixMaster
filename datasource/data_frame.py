@@ -7,9 +7,7 @@ pandas DataFrame) should be hidden from all the rest of the code.
 
 import random
 from copy import deepcopy
-from datetime import datetime
 import json
-
 import pandas as pd
 
 import datasource.col as col
@@ -46,6 +44,7 @@ MULTI_COL_DATE = pk.MULTI_COL_DATE
 NO_OP = pk.NO_OP
 DEF_KEY_TYPE = pk.DEF_KEY_TYPE
 PK_FMT = 'pk_fmt'
+COL_DATE_PART_MAP = 'col_date_part_map'
 
 DTYPE = dtyp.DTYPE
 STYPE = frq.STYPE
@@ -57,6 +56,9 @@ DEF_DF_JSON_ORIENT = 'index'
 # Write constants for the rest of these as needed:
 VALID_ORIENTS = ['split', 'records', DEF_DF_JSON_ORIENT,
                  'columns', 'values', 'table']
+
+
+ROW_WISE_RESULT_COL_NM = 'row-wise-result'
 
 
 def sample_valid_close():
@@ -180,6 +182,9 @@ class DataFrame():
         self.pd_df.drop(index, inplace=True)
 
     def drop_cols(self, col_list):
+        """
+        Remove specified columns from the DataFrame.
+        """
         return self.pd_df.drop(labels=col_list, axis=COL_AXIS, inplace=True)
 
     def rename_cols(self, rename_dict):
@@ -217,17 +222,20 @@ class DataFrame():
     def get_val(self, col_nm, row_idx):
         return self.pd_df[col_nm][row_idx]
 
-    def get_last_date(self):
-        return tfmt.np_dt_to_str(self.pd_df.index.values[-1])
+    def get_first_date(self):
+        return tfmt.np_dt_to_str(self.get_first_np_date())
 
-    def change_type(self, new_type):
-        self.pd_df = self.pd_df.astype(new_type)
+    def get_last_date(self):
+        return tfmt.np_dt_to_str(self.get_last_np_date())
+
+    def get_first_np_date(self):
+        print(f'{self.pd_df=}')
+        return self.pd_df.index.values[0]
+
+    def get_last_np_date(self):
+        return self.pd_df.index.values[-1]
 
     def make_col_numeric(self, col_nm, errors=MAKE_NAN):
-        """
-        Must write test for this!
-        """
-        # print('In make col numeric.')
         col = self.pd_df[col_nm]
         self.pd_df[col_nm] = pd.to_numeric(col, errors=errors)
 
@@ -275,14 +283,40 @@ class DataFrame():
         if key_type == DISCOVER:
             self.pd_df = dkey.discover(api_info, self.pd_df)
         elif key_type == BY_COL_NM:
-            self.pd_df = _by_column_name(api_info, self.pd_df)
+            self.pd_df = self.get_key_by_col_nm(api_info)
         elif key_type == MULTI_COL_DATE:
-            self.pd_df = multi_col_date(
-                api_info.get(PK_TOKENS),
+            self.pd_df = self.multi_col_date_prim_key(
+                api_info.get(COL_DATE_PART_MAP),
                 self.pd_df
             )
         self.pd_df = _format(api_info, self.pd_df)
         self.pd_df = self.pd_df.sort_index()
+
+    def set_date_range(self, start_date, end_date):
+        self.pd_df = self.pd_df.loc[start_date:end_date]
+
+    def get_key_by_col_nm(self, api_info: dict):
+        return pk.pk_by_col_nm(col_nm=api_info.get('pk_nm'), df=self.pd_df)
+
+    def multi_col_date_prim_key(self, col_date_part_map: dict) -> pd.DataFrame:
+        """
+        Sets DataFrame index for Time Series DataSets where the index is spread
+        over multiple columns.
+        """
+        # self.normalize_date_parts(col_date_part_map)
+        # self.set_index(single_datetime_series)
+        self.drop_cols([col_nm for col_nm in col_date_part_map])
+
+    def apply_func_row_wise(self, func, cols_to_include):
+        dserss = [self[col_nm] for col_nm in cols_to_include]
+        rows = zip(*dserss)
+        # doubtful that we want to have a single name for the
+        # new column but it gets us going for now
+        self[ROW_WISE_RESULT_COL_NM] = dsrs.DataSeries(pd.Series(
+            name=ROW_WISE_RESULT_COL_NM,
+            data=[func(*row) for row in rows],
+            index=self.pd_df.index
+        ))
 
 
 def is_null(thing):
@@ -356,10 +390,6 @@ def add_cols(cols_to_add: dict, df: pd.DataFrame):
     return df
 
 
-def _by_column_name(api_info: dict, df: pd.DataFrame) -> pd.DataFrame:
-    return pk.pk_by_col_nm(col_nm=api_info.get('pk_nm'), df=df)
-
-
 def _format(api_info: dict, df: pd.DataFrame) -> pd.DataFrame:
     """
     We rename the primary key to a common name to easily
@@ -387,93 +417,11 @@ def _type_index(dtype, freq_str, df, pk_fmt):
     return df
 
 
-PK_TOKENS = 'pk_tokens'
 COL = 'col'
 FMT = 'fmt'
-Y = 'year'
-M = 'month'
-D = 'day'
-
-FMT_DATE_PART = {
-    '%Y': Y,
-    '%y': Y,
-    '%m': M,
-    '%B': M,
-    '%b': M,
-    '%d': D,
-    '%j': D
-}
-
-ISO_DATE_FMT = '%Y-%m-%d'
-
-
-def multi_col_date(pk_toks: dict, df: pd.DataFrame) -> pd.DataFrame:
-    """
-    Sets DataFrame index for Time Series DataSets where the index is spread
-    over multiple columns.
-    """
-    dt = pd.to_datetime(
-        _dt_str(df, pk_toks),
-        format=ISO_DATE_FMT
-    )
-    df = df.set_index(dt)
-    return _drop_date_cols(pk_toks, df)
-
-
-def _drop_date_cols(pk_toks: dict, df: pd.DataFrame) -> pd.DataFrame:
-    """
-    Drops columns that were used to build the primary key.
-    """
-    return df.drop([token[COL] for token in pk_toks], axis=COL_AXIS)
-
-
-def _dt_str(df: pd.DataFrame, pk_toks: dict) -> str:
-    """
-    Extract a string column that will serve as the DataFrame's index.
-
-    The tokens tell us where to find the date parts in the DataFrame.
-    We return the column in the ISO standard format for datetimes.
-    """
-    date_parts = {}
-    for pk_tok in pk_toks:
-        for dp in get_date_parts(pk_tok):
-            date_parts[dp] = extract_date_part(
-                df, pk_tok[COL], pk_tok[FMT], dp
-            )
-    set_defaults(date_parts)
-    return date_parts[Y] + '-' + date_parts[M] + '-' + date_parts[D]
-
-
-def get_date_parts(pk_tok) -> list:
-    """
-    Return list of date parts in this pk token.
-    """
-    return [FMT_DATE_PART[fmt] for fmt in FMT_DATE_PART if fmt in pk_tok[FMT]]
-
-
-def extract_date_part(df: pd.DataFrame, col_nm: str, fmt: str, date_part: str):
-    """
-    Extract date part from DataFrame.
-    """
-    return df[col_nm].apply(STRIP_FUNCS[date_part], args=(fmt))
-
-
-STRIP_FUNCS = {
-    Y: tfmt.stripyear,
-    M: tfmt.stripmonth,
-    D: tfmt.stripday
-}
-
-
-def set_defaults(date_parts: dict):
-    """
-    If a date part wasn't specified, use current datetime to set default.
-
-    # todo: consider if using "now" for months, days, etc is appropriate
-    """
-    if Y not in date_parts:
-        date_parts[Y] = str(datetime.today().year)
-
+YEAR = 'year'
+MONTH = 'month'
+DAY = 'day'
 
 TEST_DSERS = dsrs.TEST_DSERS
 

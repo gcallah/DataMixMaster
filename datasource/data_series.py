@@ -29,6 +29,10 @@ FWD_FILL = 'ffill'
 
 VALID_SAMPLING_FUNCS = [LINEAR, MEAN, LAST, FIRST, SUM]
 
+NORMALIZED_YEAR_LEN = 4
+NORMALIZED_MONTH_LEN = 2
+NORMALIZED_DAY_LEN = 2
+
 
 def is_valid_sampling_func(f):
     return f in VALID_SAMPLING_FUNCS
@@ -66,6 +70,10 @@ class DataSeries():
     def __getitem__(self, key):
         return self.series[key]
 
+    def __iter__(self):
+        for x in self.series:
+            yield x
+
     def typecast(self, new_type):
         if not col.is_valid_type(new_type):
             raise TypeError(f'Bad type for typecast: {type(new_type)=}')
@@ -89,6 +97,42 @@ class DataSeries():
         This should rarely be used!
         """
         return self.series
+
+    def is_year_normalized(self):
+        """
+        Checks that the DataSeries' data contains years in the
+        format we like.
+        """
+        for value in self.get_values():
+            if not tfmt.is_valid_num_str_year(value):
+                return False
+            if len(value) != NORMALIZED_YEAR_LEN:
+                return False
+        return True
+
+    def is_month_normalized(self):
+        """
+        Checks that the DataSeries' data contains months in the
+        format we like.
+        """
+        for value in self.get_values():
+            if not tfmt.is_valid_num_str_month(value):
+                return False
+            if len(value) != NORMALIZED_MONTH_LEN:
+                return False
+        return True
+
+    def is_day_normalized(self):
+        """
+        Checks that the DataSeries' data contains days in the
+        format we like.
+        """
+        for value in self.get_values():
+            if not tfmt.is_valid_num_str_day(value):
+                return False
+            if len(value) != NORMALIZED_DAY_LEN:
+                return False
+        return True
 
     def normalize_years(self):
         """
@@ -123,13 +167,11 @@ class DataSeries():
             03
         """
         first_val = self.series.iloc[0]
-        print(f'{first_val=}')
         try:
             if isinstance(first_val, int):
                 self.series = self.series.apply(tfmt.int_month_to_num_str)
             # else it had better be a string!
             elif first_val.isnumeric():
-                print('Applying pad_num_str_month')
                 self.series = self.series.apply(tfmt.pad_num_str_month)
             # else it should be full month name:
             else:

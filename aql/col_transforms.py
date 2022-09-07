@@ -70,9 +70,10 @@ class TypeColTI(ColTI):
     def exec(self, **kwargs):
         """
         Type-casts a DataSet column.
+        The DataSet here is guaranteed to be a single column!
         """
         dset = aent._check_for_data_set(self.name, kwargs)
-        dset.retype_cols(self.value)
+        dset.retype_col(self.value)
         return dset
 
 
@@ -170,8 +171,8 @@ class ColSpec(aent.PipelineAQLDict):
         dset = aent._check_for_data_set(self.name, kwargs)
         ret = kwargs.copy()
         ret[aent.DS] = dset.copy()
-        for k in self.order:
-            ret[aent.DS] = self.components[k].exec(**ret)
+        for instruction in self.order:
+            ret[aent.DS] = self.components[instruction].exec(**ret)
         return ret[aent.DS]
 
 
@@ -273,7 +274,7 @@ class DefaultTypeCol(aent.AQLObject):
         """
         dset = aent._check_for_data_set(self.name, kwargs)
         dset = ds.new_ds(dset)
-        dset.retype_cols(aent.DEF_TYPE)
+        dset.retype_col(aent.DEF_TYPE)
         if not dset.is_col_all_null(0):
             return dset
         # typecast failed; return original DataSet:

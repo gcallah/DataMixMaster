@@ -105,8 +105,8 @@ def test_custom_footnotes():
         freq='1M',
         df=TEST_DFR,
         cols=[
-            Col(name='a', footnotes={DATA_DESCR: "i will be replaced :'( "}),
-            Col(name='b', footnotes={DATA_DESCR: "i will stay :) "})
+            Col('a', footnotes={DATA_DESCR: "i will be replaced :'( "}),
+            Col('b', footnotes={DATA_DESCR: "i will stay :) "})
         ]
     )
 

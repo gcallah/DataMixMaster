@@ -68,6 +68,51 @@ def test_normalize_years_value_error():
         dsers.normalize_years()
 
 
+def test_is_year_normalized():
+    dsers = dsrs.make_test_dsers(['2000', '2001', '2002'])
+    assert dsers.is_year_normalized()
+
+
+def test_is_year_normalized_not_year():
+    dsers = dsrs.make_test_dsers(["These", "aren't", "years"])
+    assert not dsers.is_year_normalized()
+
+
+def test_is_year_normalized_not_padded_enough():
+    dsers = dsrs.make_test_dsers(['354'])
+    assert not dsers.is_year_normalized()
+
+
+def test_is_month_normalized():
+    dsers = dsrs.make_test_dsers(['01', '02', '03'])
+    assert dsers.is_month_normalized()
+
+
+def test_is_month_normalized_not_month():
+    dsers = dsrs.make_test_dsers(["These", "aren't", "months"])
+    assert not dsers.is_month_normalized()
+
+
+def test_is_month_normalized_not_padded_enough():
+    dsers = dsrs.make_test_dsers(['1'])
+    assert not dsers.is_month_normalized()
+
+
+def test_is_day_normalized():
+    dsers = dsrs.make_test_dsers(['01', '02', '03'])
+    assert dsers.is_day_normalized()
+
+
+def test_is_day_normalized_not_day():
+    dsers = dsrs.make_test_dsers(["These", "aren't", "days"])
+    assert not dsers.is_day_normalized()
+
+
+def test_is_day_normalized_not_padded_enough():
+    dsers = dsrs.make_test_dsers(['1'])
+    assert not dsers.is_day_normalized()
+
+
 def test_normalize_months_long_names():
     dsers = dsrs.make_test_dsers(['January', 'February', 'March'])
     dsers.normalize_months()
@@ -103,3 +148,10 @@ def test_normalize_days_value_error():
 
 def test_make_test_dseries():
     assert isinstance(dsrs.make_test_dsers([1,2,3]), dsrs.DataSeries)
+
+
+def test_iter():
+    input_data = ['a','b','c']
+    dsers = dsrs.make_test_dsers(input_data)
+    iter_result = [x for x in iter(dsers)]
+    assert iter_result == input_data

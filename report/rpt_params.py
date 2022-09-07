@@ -7,25 +7,33 @@ import datasource.freq as frq
 import datasource.missing_data as md
 import datasource.sort_order as sord
 
-# Most of these should be eliminated once we cutover to form_filler style.
-TYPE = 'type'
-FORM = 'form'
-BOOL = 'bool'
+# Some of these should be eliminated once we cutover to form_filler style.
 STR = 'str'
 VAL = 'val'
+TYPE = 'type'
+FORM = 'form'
+METHOD = 'method'
+URL = 'url'
+
+# These probably remain:
+BOOL = 'bool'
 NAME = 'name'
 LIST = 'list'
-URL = 'url'
-METHOD = 'method'
+
 SORT = 'sort'
 MISSING_DATA = 'missing-data'
 
 API_IDS = 'api_ids'
 FMT = 'fmt'
+FORMAT = 'fmt'
 PAGE = 'page'
 FREQ = 'freq'
 ORIGIN = 'origin'
 TITLE = 'title'
+SPEC_FILE_NM = 'spec_file_nm'
+START_DATE = 'start_date'
+END_DATE = 'end_date'
+STYPES = 'STypes'
 
 REPORT_PARAMS = {
     TYPE: FORM,
@@ -65,54 +73,81 @@ REPORT_PARAMS = {
             NAME: MISSING_DATA,
             TYPE: STR,
             VAL: md.REMOVE
-        }
+        },
+        {
+            NAME: START_DATE,
+            TYPE: STR,
+            VAL: None
+        },
+        {
+            NAME: END_DATE,
+            TYPE: STR,
+            VAL: None
+        },
     ],
     URL: "/fetch_data",
     METHOD: "GET"
 }
 
+
 # cutting over to the newer form_filler style:
-API_IDS = 'api_ids'
-FORMAT = 'fmt'
-PAGE = 'page'
-FREQ = 'freq'
-ORIGIN = 'origin'
 
 RPT_PARAMS = [
     {
         ff.FLD_NM: API_IDS,
         ff.QSTN: "What data sources are in your report?",
         ff.TYPECAST: ff.LIST,
+        ff.RECOMMENDED_PAGE: 1,
     },
     {
         ff.FLD_NM: FORMAT,
         ff.QSTN: "What is the data format for your report?",
         ff.DEFAULT: dfmt.JSON,
         ff.CHOICES: dfmt.get_valid_fmts(),
+        ff.RECOMMENDED_PAGE: 3,
     },
     {
         ff.FLD_NM: PAGE,
         ff.QSTN: "Do you want the report paged?",
         ff.TYPECAST: ff.BOOL,
-        ff.DEFAULT: False
+        ff.DEFAULT: False,
+        ff.RECOMMENDED_PAGE: 3,
     },
     {
         ff.FLD_NM: FREQ,
         ff.QSTN: "What is the report's calendar frequency?",
-        ff.CHOICES: frq.get_freq_map()
+        ff.CHOICES: frq.get_freq_map(),
+        ff.RECOMMENDED_PAGE: 2,
+        ff.URL: STYPES,
     },
     {
         ff.FLD_NM: SORT,
         ff.QSTN: "How do you want the report sorted?",
         ff.DEFAULT: sord.get_def_order(),
         ff.CHOICES: sord.get_order_map(),
+        ff.RECOMMENDED_PAGE: 2,
     },
     {
         ff.FLD_NM: MISSING_DATA,
         ff.QSTN: "What should we do with rows with missing data?",
         ff.DEFAULT: md.REMOVE,
         ff.CHOICES: md.get_missing_data_map(),
-    }
+        ff.RECOMMENDED_PAGE: 2,
+    },
+    {
+        ff.FLD_NM: START_DATE,
+        ff.QSTN: "What is the report's start date?",
+        ff.OPT: True,
+        ff.INPUT_TYPE: ff.DATE,
+        ff.RECOMMENDED_PAGE: 2,
+    },
+    {
+        ff.FLD_NM: END_DATE,
+        ff.QSTN: "What is the report's end date?",
+        ff.OPT: True,
+        ff.INPUT_TYPE: ff.DATE,
+        ff.RECOMMENDED_PAGE: 2,
+    },
 ]
 
 

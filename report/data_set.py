@@ -75,6 +75,8 @@ DEF_ORIGIN = 'start_day'
 
 ADD_COLS = 'add_cols'
 
+TEST_COL_NM = prsp.TEST_COL_NM
+
 
 class DataSet(object):
     """This class represents a distinct collection of data.
@@ -321,6 +323,9 @@ class DataSet(object):
             ret = str(val)
         return ret
 
+    def set_date_range(self, start_date, end_date):
+        self.dframe.set_date_range(start_date, end_date)
+
     def prep_for_delivery(self, order=sord.get_def_order()):
         """
         The intention here is to have a method that does any last
@@ -352,8 +357,20 @@ class DataSet(object):
         if len(self.cols) >= MIN_CORR_COLS:
             self.corrs = self.dframe.calc_corrs()
 
+    def get_first_date(self):
+        """
+        Gets the first date in the data set as a string.
+        """
+        return self.dframe.get_first_date()
+
     def get_last_date(self):
+        """
+        Gets the last date in the data set as a string.
+        """
         return self.dframe.get_last_date()
+
+    def is_date_in_index(self, date: str) -> bool:
+        return self.dframe.is_date_in_index()
 
     def _fmt_pd_entry_for_json(self, entry):
         if isinstance(entry, np.int64):
@@ -509,35 +526,33 @@ class DataSet(object):
         """
         return self.order == order
 
-    def retype_cols(self, new_type):
+    def retype_col(self, new_type, col_nm=None):
         """
         When we get the cols in from an API call, they may not have
-        the correct type. Thus this method.
+        the correct type. For instance, numbers may come in like
+        "64.6". Thus this method.
+        We sometimes break the DataSet into single columns... then we don't
+        need the col_nm!
+        For now, unfortunately, we need to pass our dframe down to make this
+        work!
         """
-        self.cols.retype_cols(new_type)
-        if col.is_numeric_type(new_type):
-            self.make_cols_numeric()
-            # There is a Pandas bug with converting strings to Int64.
-            # Thus we first have to make the col FLOAT64...
-            self.dframe.change_type(dfr.FLOAT64)
-        # and NOW we make it the type we really want:
-        self.dframe.change_type(new_type)
-        # TODO: seek less kludgy work-around;
-        # check if pandas fixed this
+        self.cols.retype_col(new_type, self.dframe, col_nm=col_nm)
 
-    def make_cols_numeric(self):
+    def retype_cols(self):
         """
-        Casts columns to numeric. Non-numeric entries are changed to NaN.
+        A little kludgy, but we retype to cols own type to get make numeric
+        working. We need to pass a dframe to make it work for now!
         """
         for col_nm in self.dframe:
-            self.dframe.make_col_numeric(col_nm)
+            colmn = self.get_col_by_nm(col_nm)
+            colmn.retype(colmn.get_type(), self.dframe)
 
     def format_cols(self, fmt):
         for col_nm in self.dframe:
             self.dframe[col_nm] = self.dframe[col_nm].map(lambda x:
                                                           f'{x:{fmt}}')
-            # why do we make the new type OBJECT?
-            self.get_col_by_nm(col_nm).set_type(col.OBJECT)
+            # why are we setting a type here at all?
+            self.get_col_by_nm(col_nm).set_type(col.PD_STRING)
 
     def _l2s_col(self,
                  col_nm: str,
@@ -733,7 +748,6 @@ def dset_from_raw_data(api_id: str) -> Optional[DataSet]:
     DataSet
         Constructed from the API's configuration and API's data.
     """
-    # print('getting data source')
     api_info = dsrc_repo.get_data_source(api_id)
     if not api_info:
         raise APINotFoundError(f"No API found with id = {api_id}.")
@@ -744,36 +758,57 @@ def dset_from_raw_data(api_id: str) -> Optional[DataSet]:
     if dframe is None:
         raise ValueError(f'No data found for {api_id=}')
     if api_info.get(API_COLS):
-        _drop_cols(api_info, dframe)
+        drop_cols(api_info, dframe)
         dframe.create_prim_key(api_info)
-        cols = _get_col_info(api_info, dframe)
-        _gen_new_col_nms(api_info, dframe, cols)
+        cols = get_col_list(api_info, dframe)
+        rename_cols(api_info, dframe, cols)
     else:
-        raise ValueError(f'cols missing in dset_from_raw_data() for {api_id=}')
-    return DataSet(
-        api_info.get(NAME),
-        dframe,
-        api_info.get(STYPE),
-        descr=api_info.get(DESCR),
-        tag=str(api_id),
-        dtype=api_info.get(DTYPE),
-        our_hdrs=api_info.get('headers'),
-        cols=cols,
-        orientation=api_info.get(prsp.ORIENTATION)
-    )
+        raise ValueError(f'Cols missing in dset_from_raw_data() for {api_id=}')
+    dset = DataSet(api_info.get(NAME), dframe, api_info.get(STYPE),
+                   descr=api_info.get(DESCR), tag=str(api_id),
+                   dtype=api_info.get(DTYPE), our_hdrs=api_info.get('headers'),
+                   cols=cols, orientation=api_info.get(prsp.ORIENTATION))
+    dset.retype_cols()
+    return dset
 
 
-def _get_col_info(api: dict, dframe: dfr.DataFrame):
+# sample data to test drop_cols():
+DROP_TEST_DSRC_INFO = {
+    API_COLS: {
+        TEST_COL_NM: {
+            DROP: True
+        }
+    }
+}
+COL_TO_DROP = TEST_COL_NM
+
+
+def drop_cols(dsrc_info: dict, dframe: dfr.DataFrame):
+    """
+    Remove specified columns from the DataFrame.
+    """
+    dsrc_cols = dsrc_info.get(API_COLS, {})
+    cols_to_drop = [
+        col_nm for col_nm in dsrc_cols
+        if dsrc_cols[col_nm].get(DROP, False)
+    ]
+    if cols_to_drop:
+        dframe.drop_cols(cols_to_drop)
+
+
+def get_col_list(dsrc_info: dict, dframe: dfr.DataFrame):
     col_nms = dframe.get_col_names()
     footnotes = {
-        col.SOURCE: api.get(col.SOURCE) or api.get(DESCR),
-        col.LINK: api.get(col.LINK) or api.get(URL),
-        col.DATA_DESCR: api.get(col.DATA_DESCR, col.DEF_DATA_DESCR)
+        col.SOURCE: dsrc_info.get(col.SOURCE) or dsrc_info.get(DESCR),
+        col.LINK: dsrc_info.get(col.LINK) or dsrc_info.get(URL),
+        col.DATA_DESCR: dsrc_info.get(col.DATA_DESCR, col.DEF_DATA_DESCR)
     }
+    dsrc_cols = dsrc_info.get(API_COLS, {})
     cols = [
         Col(
             name=col_nm,
-            domain=get_domain(col_nm, api.get(API_COLS, {})),
+            domain=_get_domain(col_nm, dsrc_cols),
+            col_type=_get_col_type(col_nm, dsrc_cols),
             footnotes=footnotes
         )
         for col_nm in col_nms
@@ -781,34 +816,30 @@ def _get_col_info(api: dict, dframe: dfr.DataFrame):
     return cols
 
 
-def get_domain(col_nm: str, api_cols: dict):
-    if col_nm in api_cols:
-        return api_cols[col_nm].get(col.DOMAIN, dom.DEFAULT)
-    return None
+def _get_col_type(col_nm, dsrc_cols):
+    if col_nm in dsrc_cols:
+        return dsrc_cols[col_nm].get(col.COL_TYPE, col.UNKNOWN)
+    return col.UNKNOWN
 
 
-DROP_COLS = 'drop_cols'
-RENAME_COLS = 'rename_cols'
+def _get_domain(col_nm: str, dsrc_cols: dict):
+    if col_nm in dsrc_cols:
+        return dsrc_cols[col_nm].get(col.DOMAIN, dom.DEFAULT)
+    return dom.DEFAULT
 
 
-def _drop_cols(api: dict, dframe: dfr.DataFrame):
-    """
-    Remove specified columns from the DataFrame.
-    """
-    api_cols = api.get(API_COLS, {})
-    cols_to_drop = [
-        col_nm for col_nm in api_cols
-        if api_cols[col_nm].get(DROP, False)
-    ]
-    if cols_to_drop:
-        dframe.drop_cols(cols_to_drop)
+# sample data to test rename_cols():
+COL_NEW_NM = 'unlikely to be the old name'
+RENAME_TEST_DSRC_INFO = {
+    API_COLS: {
+        TEST_COL_NM: {
+            col.RENAME: COL_NEW_NM
+        }
+    }
+}
 
 
-def _gen_new_col_nms(
-        api: dict,
-        dframe: dfr.DataFrame,
-        cols: typing.List[Col]
-):
+def rename_cols(api: dict, dframe: dfr.DataFrame, cols: list):
     """
     Rename the report's columns.
     """
@@ -829,10 +860,15 @@ def entry_is_null(entry):
 # to make it east for other modules to create a DataSet for
 # testing, we are going to build some scaffolding here:
 TEST_START_DATE = '2020-01-01'
+TEST_START_DATE_EOM = '2020-01-31'
+TEST_DI_LAST_DATE = '2020-02-29'
+TEST_START_DATE_PLUS_1DAY = '2020-01-02'
 TEST_START_DATE_PLUS_1MON = '2020-02-01'
+TEST_Q1_END_DATE = '2020-03-31'
 TEST_Q2_START_DATE = '2020-04-01'
+TEST_Q2_END_DATE = '2020-06-30'
+TEST_START_DATE_MINUS_1Q = '2019-10-01'
 
-TEST_COL_NM = prsp.TEST_COL_NM
 TEST_COL2_NM = prsp.TEST_COL2_NM
 TEST_RESP_JSON = prsp.TEST_RESP_JSON
 
@@ -854,6 +890,7 @@ LAST_TEST_VAL = TEST_DS1_VAL2
 TEST_DS1_NM = "test dataset 1"
 TEST_DS1 = DataSet(TEST_DS1_NM, dfr.TEST_DFR, frq.MONTHLY,
                    descr="test", dtype=dtyp.TIME_SERIES,
+                   order=sord.ASC,
                    cols=[Col(name=TEST_COL_NM,
                              col_type=dfr.FLOAT64,
                              footnotes=dict())])

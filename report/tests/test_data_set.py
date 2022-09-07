@@ -26,10 +26,18 @@ from report.data_set import DataSet
 TEST_DATA_DIR = pathlib.Path(os.getenv('TEST_DATA_DIR', '../test_data'))
 NON_EXISTENT_API = "-1"
 
-COL1 = "col1"
-COL2 = "col2"
-
 ABS_ERROR_TOL = .01
+TEST_COL_NM = ds.TEST_COL_NM
+
+
+@pytest.fixture(scope='function')
+def new_date_shift_dset():
+    return ds.make_test_dset(
+        col_nms=[TEST_COL_NM],
+        data=[[24], [20], [16], [8], [4], [0]],
+        start_date=ds.TEST_START_DATE,
+        freq=frq.MONTHLY,
+    )
 
 
 @pytest.fixture(scope='function')
@@ -37,55 +45,62 @@ def new_dset_w_nan():
     return ds.test_dset_w_nan()
 
 
-TEST_COL_NM = 'a'
+@pytest.fixture(scope='function')
+def new_dset():
+    """
+    Does a deepcopy so one test doesn't f*(& up another one.
+    """
+    return deepcopy(ds.TEST_DS1)
 
 
-def test_get_col_names():
-    dset = ds.get_test_dset(ds.TEST_DS1)
-    for col_nm in dset.get_col_names():
-        assert col_nm in dset
+@pytest.fixture(scope='function')
+def new_dframe():
+    """
+    Does a deepcopy so one test doesn't f*(& up another one.
+    """
+    return deepcopy(dfr.TEST_DFR)
 
 
-def test_get_dset_name():
+def test_get_col_names(new_dset):
+    for col_nm in new_dset.get_col_names():
+        assert col_nm in new_dset
+
+
+def test_get_dset_name(new_dset):
     """
     Tests the DataSet get_name method.
     """
-    dset = ds.get_test_dset(ds.TEST_DS1)
-    assert dset.get_name() == ds.TEST_DS1_NM
+    assert new_dset.get_name() == ds.TEST_DS1_NM
 
 
-def test_stats():
+def test_stats(new_dset):
     """
     The data set's stats should be a STATS_SEP delimited string.
     """
-    dset = ds.get_test_dset(ds.TEST_DS1)
-    dset.calc_stats()
-    stats = dset.get_stats()
+    new_dset.calc_stats()
+    stats = new_dset.get_stats()
     assert isinstance(stats, str)
     assert ds.STATS_SEP in stats
 
 
-def test_corrs():
+def test_corrs(new_dset):
     """
     The data set's correlations should be a STATS_SEP delimited string.
     If there is only one data column, then it will be an empty string.
     """
-    dset = ds.get_test_dset(ds.TEST_DS1)
-    dset.calc_corrs()
-    corrs = dset.get_corrs()
+    new_dset.calc_corrs()
+    corrs = new_dset.get_corrs()
     assert isinstance(corrs, str)
     if corrs:
         assert ds.STATS_SEP in corrs
 
 
-def test_get_last_date():
-    dset = ds.make_test_dset(
-        col_nms=[TEST_COL_NM],
-        data=[[1], [2]],
-        start_date=ds.TEST_START_DATE,
-        freq=frq.MONTHLY,
-    )
-    assert dset.get_last_date() == '2020-02-29'
+def test_get_first_date(new_dset):
+    assert new_dset.get_first_date() == ds.TEST_START_DATE_EOM
+
+
+def test_get_last_date(new_dset):
+    assert new_dset.get_last_date() == ds.TEST_DI_LAST_DATE
 
 
 def test_floor_month():
@@ -124,18 +139,11 @@ def test_floor_quarter():
     assert ds.TEST_START_DATE in str(dset)
 
 
-def test_ds_str():
-    """
-    Test must be rewritten from scratch.
-    """
-    assert True
-
-
-def test_to_json():
+def test_to_json(new_dset):
     """
     Testing whether to_json() successfully creates a dictionary.
     """
-    assert type(ds.TEST_DS1.to_json()) is dict
+    assert type(new_dset.to_json()) is dict
 
 
 def test_bad_dtype():
@@ -178,56 +186,43 @@ def test_not_eq():
     """
     Test DataSet __eq__ method where two DS don't ==.
     """
+    dset1 = ds.make_test_dset(
+        col_nms=['Some other name'],
+        data=[[4], [5]],
+        start_date=ds.TEST_START_DATE,
+        freq=frq.MONTHLY,
+    )
     dset2 = ds.make_test_dset(
         col_nms=[TEST_COL_NM],
         data=[[3], [2]],
         start_date=ds.TEST_START_DATE,
         freq=frq.MONTHLY,
     )
-    assert ds.TEST_DS1 != dset2
+    assert dset1 != dset2
 
 
-def test_user_supplied_column():
+def test_drop_cols(new_dframe):
+    ds.drop_cols(ds.DROP_TEST_DSRC_INFO, new_dframe)
+    assert ds.COL_TO_DROP not in new_dframe
+
+
+def test_rename_cols(new_dframe):
+    cols = ds.get_col_list(ds.RENAME_TEST_DSRC_INFO, new_dframe)
+    ds.rename_cols(ds.RENAME_TEST_DSRC_INFO, new_dframe, cols)
+    assert ds.COL_NEW_NM in new_dframe
+
+
+def test_gen_new_col_nms():
     """
-    Rubbish test: must rewrite.
-    """
-    assert True
-
-
-def test_weekly_json():
-    """
-    Test getting a weekly time series json response.
-    """
-    assert True
-
-
-def test_quarterly_json():
-    """
-    Test getting a quarterly time series json response.
+    Test that the user can rename columns in the DataSet.
     Test must be re-written from scratch.
     """
     assert True
 
 
-def test_drop_cols():
-    """
-    Test must be re-written from scratch.
-    """
-    assert True
-
-
-def test_rename_cols():
-    """
-    Test that the user can rename columns in the API DB.
-    Test must be re-written from scratch.
-    """
-    assert True
-
-
-@pytest.mark.skip('Temporarily while debugging another test.')
 def test_data_set_copy():
     """
-    Test that we can deep copy DataSets.
+    Test that we can copy DataSets.
     """
     ds1 = DataSet(
         'test',
@@ -242,9 +237,6 @@ def test_data_set_copy():
     )
     ds2 = ds1.copy()
     assert ds1 == ds2
-    for ds1_col in ds1.cols:
-        ds2_col = ds2.get_col_by_nm(ds1_col.name)
-        assert id(ds1_col) != id(ds2_col)
 
 
 def test_col_set():
@@ -333,32 +325,43 @@ def test_shift_origin_later():
     assert NEW_ORIGIN in dset.get_index()
 
 
-def test_shorter_time_to_longer_for_total_domain():
+def test_shorter_time_to_longer_for_mean_domain(new_dset):
+    """
+    Assert that for columns with "mean" domain type we average
+    column entries when converting from a shorter time period to a
+    longer one.
+    """
+    new_dset.set_dom_for_col(dfr.TEST_COL_NM, dom.PCNT_OR_RATING)
+    new_dset.shorter_time_to_longer(freq_str=frq.QUARTERLY)
+    res_should_be = (ds.TEST_DS1_VAL1 + ds.TEST_DS1_VAL2) / 2
+    assert new_dset.get_val(dfr.TEST_COL_NM, ds.TEST_START_DATE) == res_should_be
+
+
+def test_shorter_time_to_longer_for_total_domain(new_dset):
     """
     Assert that for columns with "total" domain type we sum
     column entries when converting from a shorter time period to a
     longer one.
     """
-    dset = deepcopy(ds.TEST_DS1)
-    dset.set_dom_for_col(dfr.TEST_COL_NM, dom.TOTAL)
-    dset.shorter_time_to_longer(freq_str=frq.QUARTERLY)
-    assert dset.get_val(dfr.TEST_COL_NM, ds.TEST_START_DATE) == 3
+    new_dset.set_dom_for_col(dfr.TEST_COL_NM, dom.TOTAL)
+    new_dset.shorter_time_to_longer(freq_str=frq.QUARTERLY)
+    res_should_be = ds.TEST_DS1_VAL1 + ds.TEST_DS1_VAL2
+    assert new_dset.get_val(dfr.TEST_COL_NM, ds.TEST_START_DATE) == res_should_be
 
 
-def test_shorter_time_to_longer_for_cumulative_domain():
+def test_shorter_time_to_longer_for_cumulative_domain(new_dset):
     """
     Assert that for columns with "cumulative" domain type when
     transforming from shorter time periods to longer ones, we pick
     the last value of the shorter periods to be the longer periods value.
     """
-    dset = deepcopy(ds.TEST_DS1)
-    dset.set_dom_for_col(dfr.TEST_COL_NM, dom.CUMULATIVE)
-    dset.shorter_time_to_longer(freq_str=frq.QUARTERLY)
-    assert dset.get_val(dfr.TEST_COL_NM,
-                        ds.TEST_START_DATE) == ds.LAST_TEST_VAL
+    new_dset.set_dom_for_col(dfr.TEST_COL_NM, dom.CUMULATIVE)
+    new_dset.shorter_time_to_longer(freq_str=frq.QUARTERLY)
+    assert new_dset.get_val(dfr.TEST_COL_NM,
+                            ds.TEST_START_DATE) == ds.LAST_TEST_VAL
 
 
-def test_s2l_pcnt_change():
+def test_shorter_time_to_longer_for_pcnt_change_domain():
     """
     Assert that columns with "percent change" domain type, by default, when
     transforming from shorter time periods to longer ones, we correctly
@@ -446,11 +449,28 @@ def test_l2s_pcnt_change():
                                                abs=ABS_ERROR_TOL)
 
 
-def test_set_period():
-    dset = deepcopy(ds.TEST_DS1)
-    dset.set_period(frq.MONTHLY)
-    assert dset.get_time_unit() == 'M'
-    assert dset.get_time_freq() == 1
+def test_set_period(new_dset):
+    new_dset.set_period(frq.MONTHLY)
+    assert new_dset.get_time_unit() == 'M'
+    assert new_dset.get_time_freq() == 1
+
+
+def test_set_start_date(new_dset):
+    """
+    This should trim off the first row of the data set.
+    """
+    old_len = len(new_dset)
+    new_dset.set_date_range(ds.TEST_START_DATE_PLUS_1MON, None)
+    assert len(new_dset) == old_len - 1
+
+
+def test_set_end_date(new_dset):
+    """
+    This should trim off the first row of the data set.
+    """
+    old_len = len(new_dset)
+    new_dset.set_date_range(None, ds.TEST_START_DATE_PLUS_1MON)
+    assert len(new_dset) == old_len - 1
 
 
 def test_reading_cols_from_apis_db():
@@ -467,52 +487,33 @@ def test_reading_cols_from_apis_db():
     - needs investigation.
     """
 )
-def test_label_right():
+def test_label_right(new_date_shift_dset):
+    """
+    Test that we can adjust which end of the interval will serve to label
+    the index.
+    """
+    new_date_shift_dset.shorter_time_to_longer(frq.QUARTERLY, label='right')
+    assert ds.TEST_Q1_END_DATE in str(new_date_shift_dset)
+    assert ds.TEST_Q2_END_DATE in str(new_date_shift_dset)
+
+
+def test_label_left(new_date_shift_dset):
     """
     Test that we can adjust which end of the interval will be serve to label
     the index.
     """
-    # TODO: check that this works right
-    dset = ds.make_test_dset(
-        col_nms=[TEST_COL_NM],
-        data=[[24], [20], [16], [8], [4], [0]],
-        start_date=ds.TEST_START_DATE,
-        freq=frq.MONTHLY,
-    )
-    dset.shorter_time_to_longer(frq.QUARTERLY, label='right')
-    assert '2020-03-31' in str(dset)
-    assert '2020-06-30' in str(dset)
+    new_date_shift_dset.shorter_time_to_longer(frq.QUARTERLY, label='left')
+    assert ds.TEST_START_DATE_MINUS_1Q in str(new_date_shift_dset)
+    assert ds.TEST_START_DATE in str(new_date_shift_dset)
 
 
-def test_label_left():
-    """
-    Test that we can adjust which end of the interval will be serve to label
-    the index.
-    """
-    dset = ds.make_test_dset(
-        col_nms=[TEST_COL_NM],
-        data=[[24], [20], [16], [8], [4], [0]],
-        start_date=ds.TEST_START_DATE,
-        freq=frq.MONTHLY,
-    )
-    dset.shorter_time_to_longer(frq.QUARTERLY, label='left')
-    assert '2019-10-01' in str(dset)
-    assert ds.TEST_START_DATE in str(dset)
-
-
-def test_closed_right():
+def test_closed_right(new_date_shift_dset):
     """
     Test that we can adjust which end interval will be closed as we downsample.
     """
-    dset = ds.make_test_dset(
-        col_nms=[TEST_COL_NM],
-        data=[[24], [20], [16], [8], [4], [0]],
-        start_date=ds.TEST_START_DATE,
-        freq=frq.MONTHLY,
-    )
-    dset.shorter_time_to_longer(frq.QUARTERLY, closed='right')
-    assert ds.TEST_START_DATE in str(dset)
-    assert '2020-04-01' in str(dset)
+    new_date_shift_dset.shorter_time_to_longer(frq.QUARTERLY, closed='right')
+    assert ds.TEST_START_DATE in str(new_date_shift_dset)
+    assert ds.TEST_Q2_START_DATE in str(new_date_shift_dset)
 
 
 @pytest.mark.skip("This test is broken after moving to new test dset setup")
@@ -555,5 +556,3 @@ def test_fill_missing_data_next(new_dset_w_nan):
     new_dset_w_nan.fill_missing_data(md.NEXT)
     new_val = new_dset_w_nan.get_val(dfr.TEST_COL_NM, ds.NAN_ROW)
     assert new_val == ds.NAN_TEST_VAL_NEXT
-
-

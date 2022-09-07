@@ -131,17 +131,19 @@ developing = {
 ds_info = {
     AUTH_KEY: os.environ['DS_ADDER_KEY'],
     'creator': source,
-    'indicator': 'SM.POP.NETM',
-    'name': 'Net Migration',
-    'descr': 'Net migration is the net total of migrants during '
-             + 'the period, that is, the total number of '
-             + 'immigrants less the annual number of emigrants, '
-             + 'including both citizens and noncitizens. '
-             + 'Data are five-year estimates.',
+    'indicator': 'SH.H2O.SMDW.ZS',
+    'name': 'People Using Safely Managed Drinking Water (% of pop.)',
+    'descr': """
+The percentage of people using drinking water from an improved source that is
+accessible on premises, available when needed and free from faecal and
+priority chemical contamination. Improved water sources include piped
+water, boreholes or tubewells, protected dug wells, protected springs, and
+packaged or delivered water.
+    """,
     'cite': 'World Bank ESG Data',
-    'cat_code': 'DEMOG',
+    'cat_code': 'POLLU',
     'stype': '1Y',
-    'domain': 'total',
+    'domain': 'default',
 }
 
 
@@ -157,6 +159,9 @@ def main():
         del this_ds[AUTH_KEY]
         ret = dsrc.to_db(pass_phrase=auth_key)
         print(f'{ret=}')
+        if ret != 0:
+            print(f"Stopping due to error adding: {this_ds['name']=}")
+            exit(1)
 
 
 if __name__ == "__main__":
