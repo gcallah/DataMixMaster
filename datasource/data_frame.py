@@ -228,8 +228,11 @@ class DataFrame():
     def get_last_date(self):
         return tfmt.np_dt_to_str(self.get_last_np_date())
 
+    def is_date_in_index(self, date: str) -> bool:
+        pd_date = pd.to_datetime(date)
+        return pd_date in self.pd_df.index
+
     def get_first_np_date(self):
-        print(f'{self.pd_df=}')
         return self.pd_df.index.values[0]
 
     def get_last_np_date(self):

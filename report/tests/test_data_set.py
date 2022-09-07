@@ -103,6 +103,17 @@ def test_get_last_date(new_dset):
     assert new_dset.get_last_date() == ds.TEST_DI_LAST_DATE
 
 
+def test_is_date_in_index(new_dset):
+    assert new_dset.is_date_in_index(ds.TEST_START_DATE_EOM)
+
+
+def test_not_is_date_in_index(new_dset):
+    """
+    Test some random date surely not in the index.
+    """
+    assert not new_dset.is_date_in_index('1900/01/01')
+
+
 def test_floor_month():
     dset = ds.make_test_dset(
         col_nms=[dfr.TEST_COL_NM],
@@ -111,7 +122,7 @@ def test_floor_month():
         freq=frq.MONTHLY,
     )
     dset.floor()
-    assert '2020-02-01' in str(dset)
+    assert dset.is_date_in_index('2020-02-01')
 
 
 def test_floor_year():
@@ -125,7 +136,7 @@ def test_floor_year():
         freq=frq.ANNUALLY,
     )
     dset.floor()
-    assert ds.TEST_START_DATE in str(dset)
+    assert dset.is_date_in_index(ds.TEST_START_DATE)
 
 
 def test_floor_quarter():
@@ -136,7 +147,7 @@ def test_floor_quarter():
         freq=frq.QUARTERLY,
     )
     dset.floor()
-    assert ds.TEST_START_DATE in str(dset)
+    assert dset.is_date_in_index(ds.TEST_START_DATE)
 
 
 def test_to_json(new_dset):
@@ -481,20 +492,16 @@ def test_reading_cols_from_apis_db():
     assert True
 
 
-@pytest.mark.skip(
-    """
-    This test is broken after moving to new test dset setup
-    - needs investigation.
-    """
-)
+@pytest.mark.skip('Investigating why this is broken.')
 def test_label_right(new_date_shift_dset):
     """
     Test that we can adjust which end of the interval will serve to label
     the index.
     """
     new_date_shift_dset.shorter_time_to_longer(frq.QUARTERLY, label='right')
-    assert ds.TEST_Q1_END_DATE in str(new_date_shift_dset)
-    assert ds.TEST_Q2_END_DATE in str(new_date_shift_dset)
+    print(new_date_shift_dset)
+    assert new_date_shift_dset.is_date_in_index(ds.TEST_Q1_END_DATE)
+    assert new_date_shift_dset.is_date_in_index(ds.TEST_Q2_END_DATE)
 
 
 def test_label_left(new_date_shift_dset):
@@ -503,8 +510,8 @@ def test_label_left(new_date_shift_dset):
     the index.
     """
     new_date_shift_dset.shorter_time_to_longer(frq.QUARTERLY, label='left')
-    assert ds.TEST_START_DATE_MINUS_1Q in str(new_date_shift_dset)
-    assert ds.TEST_START_DATE in str(new_date_shift_dset)
+    assert new_date_shift_dset.is_date_in_index(ds.TEST_START_DATE_MINUS_1Q)
+    assert new_date_shift_dset.is_date_in_index(ds.TEST_START_DATE)
 
 
 def test_closed_right(new_date_shift_dset):
@@ -512,8 +519,8 @@ def test_closed_right(new_date_shift_dset):
     Test that we can adjust which end interval will be closed as we downsample.
     """
     new_date_shift_dset.shorter_time_to_longer(frq.QUARTERLY, closed='right')
-    assert ds.TEST_START_DATE in str(new_date_shift_dset)
-    assert ds.TEST_Q2_START_DATE in str(new_date_shift_dset)
+    assert new_date_shift_dset.is_date_in_index(ds.TEST_START_DATE)
+    assert new_date_shift_dset.is_date_in_index(ds.TEST_Q2_START_DATE)
 
 
 @pytest.mark.skip("This test is broken after moving to new test dset setup")
