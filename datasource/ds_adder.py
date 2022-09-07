@@ -20,7 +20,7 @@ NCEI = nsrc.NCEI
 INTRIN = isrc.INTRIN
 CSVFILE = csrc.CSVFILE
 
-VALID_SOURCES = [FRED, NCEI, WBANK, CSVFILE]
+VALID_SOURCES = [FRED, NCEI, WBANK, CSVFILE, INTRIN]
 
 SOURCE_MAP = {
     FRED: 'St. Louis Fed',
@@ -42,7 +42,7 @@ SOURCE_FUNCS = {
     },
     INTRIN: {
         FORM_FLDS: isrc.get_form_flds,
-        FROM_JSON: isrc.IntrinioSource.from_json,
+        FROM_JSON: isrc.IntrinSource.from_json,
     },
     NCEI: {
         FORM_FLDS: nsrc.get_form_flds,

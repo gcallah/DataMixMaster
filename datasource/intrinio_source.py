@@ -20,6 +20,7 @@ BASE_URL = 'https://api-v2.intrinio.com/companies/'
 HISTORICAL_URL = 'historical_data/close_price'
 INTRIN_DATA_COL = 'value'
 CLOSE_PRICE_TEXT = ' closing price'
+COMPANY_NAME = 'company_name'
 
 
 class IntrinSource(jsrc.JsonSource):
@@ -30,8 +31,8 @@ class IntrinSource(jsrc.JsonSource):
     def _construct_url(self, ticker):
         return BASE_URL + ticker + '/' + HISTORICAL_URL
 
-    def _get_name(self, ticker):
-        return ticker + CLOSE_PRICE_TEXT
+    def _get_name(self, company_name):
+        return company_name + CLOSE_PRICE_TEXT
 
     def __init__(self, flds):
         """
@@ -40,12 +41,13 @@ class IntrinSource(jsrc.JsonSource):
         self.flds[APISUBSET] = dsrc.DEF_API_SUBSET
         self.flds[API_ID] = INTRIN + flds[TICKER]
         self.flds[TICKER] = flds[TICKER]
-        name = self._get_name(flds[TICKER])
-        self.flds[NAME] = name
+        self.flds[COMPANY_NAME] = flds[COMPANY_NAME]
+        self.flds[NAME] = flds[NAME]
         self.flds[CITE] = INTRIN
         self.flds[URL] = self._construct_url(flds[TICKER])
+        fld_name = self._get_name(flds[COMPANY_NAME])
         self.flds[COLS] = SourceColSet(
-            {INTRIN_DATA_COL: {dsrc.RENAME: name,
+            {INTRIN_DATA_COL: {dsrc.RENAME: fld_name,
                                dsrc.DOMAIN:
                                flds.get(DOMAIN, DOM_DEFAULT)}, })
         self.flds[dsrc.PARAMS] = {API_KEY_FLD: INTRIN_API_KEY,
@@ -58,6 +60,7 @@ BAD_INTRIN_JSON = {
     dsrc.NAME: 'A fine INTRIN name',
     dsrc.CAT_CODE: dsrc.A_KNOWN_CAT_CODE,
     dsrc.STYPE: dsrc.DAILY,
+    COMPANY_NAME: 'Gadzooks!'
 }
 GOOD_INTRIN_JSON = BAD_INTRIN_JSON.copy()
 # Add necessary field:
@@ -72,7 +75,11 @@ INTRIN_FORM = (dsrc.DSRC_COMMON_FLDS
                    },
                    {
                        ff.FLD_NM: TICKER,
-                       ff.QSTN: 'What is the stock ticker you want to add?',
+                       ff.QSTN: 'What is the stock ticker you want to add',
+                   },
+                   {
+                       ff.FLD_NM: COMPANY_NAME,
+                       ff.QSTN: 'What is the name of the company',
                    },
                ])
 
