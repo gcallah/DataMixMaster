@@ -370,7 +370,7 @@ class DataSet(object):
         return self.dframe.get_last_date()
 
     def is_date_in_index(self, date: str) -> bool:
-        return self.dframe.is_date_in_index()
+        return self.dframe.is_date_in_index(date)
 
     def _fmt_pd_entry_for_json(self, entry):
         if isinstance(entry, np.int64):

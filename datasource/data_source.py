@@ -427,33 +427,33 @@ class DataSource():
 DSRC_COMMON_FLDS = [
     {
         ff.FLD_NM: AUTH_KEY,
-        ff.QSTN: 'Enter your authorization key:',
+        ff.QSTN: 'Enter your authorization key',
         ff.INPUT_TYPE: ff.PASSWORD,
     },
     {
         ff.FLD_NM: NAME,
-        ff.QSTN: 'What is the name of this data source?'
+        ff.QSTN: 'What is the name of this data source'
     },
     {
         ff.FLD_NM: CAT_CODE,
-        ff.QSTN: 'What category does this fall under?',
+        ff.QSTN: 'What category does this fall under',
         ff.CHOICES: repo.fetch_cats()
     },
     {
         ff.FLD_NM: STYPE,
-        ff.QSTN: 'What is its time period?',
+        ff.QSTN: 'What is its time period',
         ff.CHOICES: frq.get_freq_map()
     },
     {
         ff.FLD_NM: DOMAIN,
         ff.QSTN: 'Enter the type of data the source contains, if there is '
-                 + 'just one data type:',
+                 + 'just one data type',
         ff.CHOICES: dom.get_domain_map(),
         ff.DEFAULT: DOM_DEFAULT,
     },
     {
         ff.FLD_NM: DESCR,
-        ff.QSTN: 'Do you want to provide more description?',
+        ff.QSTN: 'Do you want to provide more description',
         ff.OPT: True,
         # the length is just guidance to the front end:
         ff.FLD_LEN: DESCR_LEN,

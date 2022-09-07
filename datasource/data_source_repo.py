@@ -5,6 +5,7 @@ import datasource.data_repo as repo
 import datasource.data_source as dsrc
 import datasource.wbank_source as wsrc
 import datasource.fred_source as fsrc
+import datasource.intrinio_source as isrc
 import datasource.ncei_source as nsrc
 import datasource.csv_file as csrc
 
@@ -18,6 +19,7 @@ CREATOR_MAP = {
     dsrc.DATASOURCE: dsrc.DataSource,
     nsrc.NCEI: nsrc.NceiSource,
     fsrc.FRED: fsrc.FredSource,
+    isrc.INTRIN: isrc.IntrinSource,
     wsrc.WBANK: wsrc.WBankSource,
     csrc.CSVFILE: csrc.CsvFileSource,
 }

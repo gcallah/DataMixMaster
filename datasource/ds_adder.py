@@ -6,6 +6,7 @@ This module supports adders outside this package adding APIs.
 import common.form_filler as ff
 import datasource.data_source as dsrc
 import datasource.fred_source as fsrc
+import datasource.intrinio_source as isrc
 import datasource.ncei_source as nsrc
 import datasource.wbank_source as wsrc
 import datasource.csv_file as csrc
@@ -16,12 +17,14 @@ NO_PERMISSION = dsrc.NO_PERMISSION
 WBANK = wsrc.WBANK
 FRED = fsrc.FRED
 NCEI = nsrc.NCEI
+INTRIN = isrc.INTRIN
 CSVFILE = csrc.CSVFILE
 
-VALID_SOURCES = [FRED, NCEI, WBANK, CSVFILE]
+VALID_SOURCES = [FRED, NCEI, WBANK, CSVFILE, INTRIN]
 
 SOURCE_MAP = {
     FRED: 'St. Louis Fed',
+    INTRIN: 'Intrinio',
     NCEI: 'National Center for Environmental Information',
     WBANK: 'The World Bank',
     CSVFILE: 'Upload a CSV file',
@@ -36,6 +39,10 @@ SOURCE_FUNCS = {
     FRED: {
         FORM_FLDS: fsrc.get_form_flds,
         FROM_JSON: fsrc.FredSource.from_json,
+    },
+    INTRIN: {
+        FORM_FLDS: isrc.get_form_flds,
+        FROM_JSON: isrc.IntrinSource.from_json,
     },
     NCEI: {
         FORM_FLDS: nsrc.get_form_flds,
