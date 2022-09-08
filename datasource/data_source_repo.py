@@ -112,7 +112,6 @@ class DataSources(repo.Repo):
             return None
 
     def load_all(self):
-        print(f'{repo.LOAD_MSG} DataSources')
         data_srcs = db_api.fetch_APIs_as_dict()
         for dsrc_id in data_srcs:
             self.insert(data_srcs[dsrc_id])

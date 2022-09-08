@@ -16,7 +16,7 @@ from typing import List, Optional
 import numpy as np
 import typing
 
-import common.log as lg
+# import common.log as lg
 from exceptions.exceptions import APINotFoundError
 
 import datasource.domain as dom
@@ -155,7 +155,6 @@ class DataSet(object):
         self.tag = tag
         # This isinstance should go away soon!
         if cols is None or isinstance(cols, list):
-            lg.log_debug(f'Setting cols by initing a ColSet with {cols=}.')
             self.cols = ColSet(cols)
         elif isinstance(cols, ColSet):
             self.cols = cols
