@@ -273,8 +273,6 @@ class DataSource():
         Many of these fields have no meaningful default, so we just
         throw up a key error if they are missing!
         Callers must catch this!
-        We are going to remove fields from dict once we have "used"
-        them, just for cleanliness.
         """
         return cls(flds)
 
