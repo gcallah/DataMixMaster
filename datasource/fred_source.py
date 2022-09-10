@@ -10,6 +10,7 @@ from datasource.data_source import NAME, APISUBSET, CREATOR, SourceColSet
 from datasource.data_source import API_ID, CITE, COLS, DOMAIN, DOM_DEFAULT
 from datasource.data_source import COL_HDR_PATH, COL_HDR_KIND, URL
 from datasource.data_source import DATA_PATH, DATA_KIND, API_KEY_FLD
+import datasource.primary_key as pk
 
 
 # A bunch o' constants for FRED:
@@ -53,6 +54,8 @@ class FredSource(jsrc.JsonSource):
         self.flds[DATA_PATH] = [FRED_OBSERVATIONS]
         self.flds[DATA_KIND] = FRED_DATA_KIND
         self.flds[APISUBSET] = dsrc.DEF_API_SUBSET
+        self.flds[pk.PK_NM] = pk.DEF_PK_NM
+        self.flds[pk.KEY_TYPE] = pk.BY_COL_NM
 
     def __init__(self, flds):
         """

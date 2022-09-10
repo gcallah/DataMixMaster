@@ -8,7 +8,7 @@ import datasource.freq as frq
 import datasource.time_fmts as tfmt
 
 
-DEF_DATE_INDEX_NM = 'Date'
+DEF_DATE_INDEX_NM = 'date'
 MONTHLY = frq.MONTHLY
 
 

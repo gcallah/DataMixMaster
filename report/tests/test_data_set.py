@@ -278,8 +278,6 @@ def test_from_csv_file():
     dset = ds.from_csv_file(TEST_DATA_DIR / 'ds.csv')
     assert isinstance(dset, ds.DataSet)
     assert len(dset.cols) > 0
-    assert len(dset.freq) is not None
-    assert len(dset.dtype) is not None
 
 
 TEST_WEEKLY_INDEX = di.DateIndex(start=ds.TEST_START_DATE, end='2020-01-31',
