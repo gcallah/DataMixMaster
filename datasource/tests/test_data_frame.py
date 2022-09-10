@@ -11,11 +11,11 @@ import pytest
 
 import numpy as np
 
-import datasource.dtype as dtyp
 import datasource.data_source as dsrc
 import datasource.data_frame as dfr
 import datasource.date_index as di
 import datasource.missing_data as md
+import datasource.primary_key as pk
 
 
 """
@@ -197,7 +197,7 @@ def test_create_prim_key(new_dframe):
 def test_merge_dframes():
     this_df1 = deepcopy(dfr.TEST_DFR)
     this_df2 = deepcopy(dfr.TEST_DFR)
-    res_df = dfr.merge_dframes(this_df1, this_df2, dtyp.DATE)
+    res_df = dfr.merge_dframes(this_df1, this_df2, pk.DEF_PK_NM)
     assert isinstance(res_df, dfr.DataFrame)
 
 

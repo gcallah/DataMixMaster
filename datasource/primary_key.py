@@ -7,6 +7,11 @@ import pandas as pd
 import datasource.dtype as dtyp
 import datasource.time_fmts as tfmt
 
+# db field name:
+PK_NM = 'pk_nm'
+PK_FMT = 'pk_fmt'
+DEF_PK_NM = 'date'
+
 # key types:
 KEY_TYPE = 'key_type'
 DISCOVER = 'DISC'
@@ -36,13 +41,13 @@ def get_key_type_map():
 #  a dict mapping (dtype, freq) to the standard API primary key name
 #   for that dtype and freq
 _TYPE_TO_PRIMARY_KEY = {
-    (dtyp.TIME_SERIES, tfmt.DAY): dtyp.DATE,
-    (dtyp.TIME_SERIES, tfmt.WEEK): dtyp.DATE,
-    (dtyp.TIME_SERIES, tfmt.BEG_MONTH): dtyp.DATE,
-    (dtyp.TIME_SERIES, tfmt.END_MONTH): dtyp.DATE,
-    (dtyp.TIME_SERIES, tfmt.QUARTER): dtyp.DATE,
-    (dtyp.TIME_SERIES, tfmt.BEG_YEAR): dtyp.DATE,
-    (dtyp.TIME_SERIES, tfmt.END_YEAR): dtyp.DATE,
+    (dtyp.TIME_SERIES, tfmt.DAY): DEF_PK_NM,
+    (dtyp.TIME_SERIES, tfmt.WEEK): DEF_PK_NM,
+    (dtyp.TIME_SERIES, tfmt.BEG_MONTH): DEF_PK_NM,
+    (dtyp.TIME_SERIES, tfmt.END_MONTH): DEF_PK_NM,
+    (dtyp.TIME_SERIES, tfmt.QUARTER): DEF_PK_NM,
+    (dtyp.TIME_SERIES, tfmt.BEG_YEAR): DEF_PK_NM,
+    (dtyp.TIME_SERIES, tfmt.END_YEAR): DEF_PK_NM,
     (dtyp.GEOGRAPHIC, dtyp.POSTAL_CODE): dtyp.POSTAL_CODE,
     (dtyp.AGE, tfmt.END_YEAR): dtyp.AGE
 }
@@ -59,7 +64,7 @@ def get_common_pk_nm(dtype=dtyp.TIME_SERIES, freq=tfmt.BEG_MONTH) -> str:
 
 def get_pk_nm(dtype=dtyp.TIME_SERIES, freq=tfmt.BEG_MONTH) -> str:
     """
-    Returns the primary key name for a data set of the given type.
+    Returns the default primary key name for a data set of the given type.
 
     Parameters
     ----------
@@ -74,7 +79,7 @@ def get_pk_nm(dtype=dtyp.TIME_SERIES, freq=tfmt.BEG_MONTH) -> str:
         The name of the DataSet's primary key.
         We don't handle anything other than time series for now!
     """
-    return dtyp.DATE
+    return DEF_PK_NM
 
 
 def pk_by_col_nm(col_nm: str, df: pd.DataFrame):

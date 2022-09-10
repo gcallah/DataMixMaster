@@ -23,7 +23,8 @@ import datasource.domain as dom
 from datasource.col import Col
 import datasource.col as col
 from datasource.colset import ColSet
-import datasource.primary_key as pk
+import datasource.data_frame as dfr
+import datasource.date_index as di
 import datasource.dtype as dtyp
 import datasource.freq as frq
 import datasource.data_series as dsrs
@@ -31,8 +32,7 @@ from datasource.data_source import URL
 import datasource.data_source_repo as dsrc_repo
 import datasource.time_fmts as tfmt
 import datasource.parse_resp as prsp
-import datasource.data_frame as dfr
-import datasource.date_index as di
+import datasource.primary_key as pk
 
 import datasource.sort_order as sord
 
@@ -879,7 +879,7 @@ TEST_DATA_LIST = [1, 2, 3]
 TEST_DATE_INDEX = di.DateIndex(start=TEST_START_DATE,
                                periods=len(TEST_DATA_LIST),
                                freq=frq.ALT_MONTHLY,
-                               name=dtyp.DATE)
+                               name=pk.DEF_PK_NM)
 
 TEST_DS1_VAL1 = dfr.TEST_DFR_VAL1
 TEST_DS1_VAL2 = dfr.TEST_DFR_VAL2
@@ -938,6 +938,7 @@ def make_test_dset(
     freq: typing.Union[str, frq.Freq] = frq.MONTHLY,
     order=sord.ASC,
     start_date=None,
+    name=None
 ) -> DataSet:
     """
     This function creates a time series DataSet for a test to use.
@@ -957,6 +958,8 @@ def make_test_dset(
     order: from sort_order: the default has changed, so we need to
         set it here to the old default to pass tests.
     """
+    if name is None:
+        name = TEST_DSET_NM
     this_index = None
     if dindex is not None:
         this_index = dindex
@@ -964,7 +967,7 @@ def make_test_dset(
         this_index = di.DateIndex(start=start_date, periods=len(data),
                                   freq=str(freq))
     return DataSet(
-        TEST_DSET_NM,
+        name,
         dfr.DataFrame(data=data, cols=col_nms, index=this_index),
         freq,
         descr=TEST_DSET_DESCR,
@@ -994,7 +997,7 @@ def from_csv_file(file_path: typing.Union[str, pathlib.Path]) -> DataSet:
     """
     Creates a DataSet from a CSV file.
     """
-    df = dfr.DataFrame.from_csv(file_path, index_col=dtyp.DATE)
+    df = dfr.DataFrame.from_csv(file_path, index_col=pk.DEF_PK_NM)
     return DataSet(
         name=str(file_path),
         descr=str(file_path),
