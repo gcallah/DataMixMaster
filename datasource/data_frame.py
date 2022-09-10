@@ -420,8 +420,6 @@ def _type_index(dtype, freq_str, df, pk_fmt):
     return df
 
 
-COL = 'col'
-FMT = 'fmt'
 YEAR = 'year'
 MONTH = 'month'
 DAY = 'day'
