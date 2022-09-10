@@ -758,11 +758,14 @@ def dset_from_raw_data(api_id: str) -> Optional[DataSet]:
         raise ValueError(f'No data found for {api_id=}')
     if api_info.get(API_COLS):
         drop_cols(api_info, dframe)
+        print('create prim key')
         dframe.create_prim_key(api_info)
+        print('get col list')
         cols = get_col_list(api_info, dframe)
         rename_cols(api_info, dframe, cols)
     else:
         raise ValueError(f'Cols missing in dset_from_raw_data() for {api_id=}')
+    print('initing data set dframe')
     dset = DataSet(api_info.get(NAME), dframe, api_info.get(STYPE),
                    descr=api_info.get(DESCR), tag=str(api_id),
                    dtype=api_info.get(DTYPE), our_hdrs=api_info.get('headers'),

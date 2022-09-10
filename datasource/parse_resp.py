@@ -53,7 +53,8 @@ def extract_df(api_id: str, api_info: dict,
     """
     pd_df = _create_pd_df(api_id, api_info, api_data)
     pd_df = _orient(pd_df, api_info.get(ORIENTATION, VERTICAL))
-    return dfr.DataFrame(pd_df=pd_df)
+    dframe = dfr.DataFrame(pd_df=pd_df)
+    return dframe
 
 
 def _get_hdr_line_num(api_info: dict) -> int:
