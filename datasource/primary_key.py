@@ -9,10 +9,10 @@ import datasource.time_fmts as tfmt
 
 # key types:
 KEY_TYPE = 'key_type'
-DISCOVER = 1
-BY_COL_NM = 2
-MULTI_COL_DATE = 3
-NO_OP = 4  # This means special handling for this key.
+DISCOVER = 'DISC'
+BY_COL_NM = 'BY_NAME'
+MULTI_COL_DATE = 'MULTI_COL'
+NO_OP = 'NO_OP'  # This means special handling for this key.
 DEF_KEY_TYPE = DISCOVER
 
 KEY_TYPES = [DISCOVER, BY_COL_NM, MULTI_COL_DATE]
@@ -81,4 +81,5 @@ def pk_by_col_nm(col_nm: str, df: pd.DataFrame):
     """
     Set col with col_nm as the DataFrame's index.
     """
+    print('trying to set index')
     return df.set_index(col_nm)

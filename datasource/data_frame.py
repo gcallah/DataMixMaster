@@ -420,8 +420,6 @@ def _type_index(dtype, freq_str, df, pk_fmt):
     return df
 
 
-COL = 'col'
-FMT = 'fmt'
 YEAR = 'year'
 MONTH = 'month'
 DAY = 'day'
@@ -449,3 +447,18 @@ TEST_DFR = DataFrame(cols=[TEST_COL_NM],
 
 # We return this from an empty AQL program:
 EMPTY_DATA_FRAME = DataFrame()
+
+
+def make_test_dframe(cols, data):
+    """
+    Handy method for creating a DataFrame for tests.
+
+    cols : List[str]
+        A list of column names. Should match the number of columns in the data.
+    data : List[List[str]]
+        A list of lists. Each sub-list represents a row in the result
+        DataSet.
+    """
+    assert isinstance(cols, list)
+    assert isinstance(data, list)
+    return DataFrame(cols=cols, data=data)

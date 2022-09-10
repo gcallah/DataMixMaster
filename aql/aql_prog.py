@@ -57,7 +57,8 @@ class AQLProg(aent.PipelineAQLDict):
 
     def exec(self) -> ds.DataSet:
         result = dict()
-        for k in self.order:
-            ret = self.components[k].exec(**result)
+        for comp in self.order:
+            print(f'Execing {comp=}')
+            ret = self.components[comp].exec(**result)
             result.update(ret)
         return result.get(DS)
