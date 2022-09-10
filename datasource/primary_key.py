@@ -53,16 +53,7 @@ _TYPE_TO_PRIMARY_KEY = {
 }
 
 
-def get_common_pk_nm(dtype=dtyp.TIME_SERIES, freq=tfmt.BEG_MONTH) -> str:
-    """
-    This func name is too long, and the meaning of "common" unclear.
-    But I don't want to change lots of code all at once, so this exists as
-    a pass-through that should go away.
-    """
-    return get_pk_nm(dtype=dtype, freq=freq)
-
-
-def get_pk_nm(dtype=dtyp.TIME_SERIES, freq=tfmt.BEG_MONTH) -> str:
+def get_default_pk_nm(dtype=dtyp.TIME_SERIES, freq=tfmt.BEG_MONTH) -> str:
     """
     Returns the default primary key name for a data set of the given type.
 

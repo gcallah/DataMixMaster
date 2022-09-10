@@ -253,7 +253,7 @@ class DataSeries():
         start = tfmt.beg_period(old_freq.get_unit(), old_freq.get_freq(),
                                 self.series.index[0].to_pydatetime())
         dt_range = di.DateIndex(start=start, end=end, freq=freq_str)
-        dt_range.set_name(pk.get_common_pk_nm(dtype, old_freq))
+        dt_range.set_name(pk.get_default_pk_nm(dtype, old_freq))
         self.series = self.series.reindex(
             dt_range.get_index(),
             method=REINDEX_METHOD,

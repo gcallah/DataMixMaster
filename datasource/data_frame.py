@@ -398,9 +398,8 @@ def _format(api_info: dict, df: pd.DataFrame) -> pd.DataFrame:
     We rename the primary key to a common name to easily
     merge DataFrames later on.
     """
-    common_pk_nm = pk.get_common_pk_nm(api_info.get(DTYPE),
-                                       api_info.get(STYPE))
-    df.index = df.index.rename(common_pk_nm)
+    pk_nm = pk.get_default_pk_nm(freq=api_info.get(STYPE))
+    df.index = df.index.rename(pk_nm)
     _type_index(api_info.get(DTYPE),
                 api_info.get(STYPE),
                 df,
