@@ -145,6 +145,7 @@ class DataFrame():
         return DataFrame(pd_df=self.pd_df.copy())
 
     def iterrows(self):
+        # TODO: We should hide Pandas knowledge here.
         return self.pd_df.iterrows()
 
     def select_rows(self, cond):
