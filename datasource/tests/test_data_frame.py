@@ -151,6 +151,12 @@ def test_drop_row(new_dframe):
     assert len(new_dframe) == 0
 
 
+def test_get_col_index(new_dframe):
+    assert new_dframe.get_col_index(dfr.TEST_COL_NM) == 0
+    with pytest.raises(KeyError):
+        new_dframe.get_col_index('Theres no column with this name.')
+
+
 def test_data_frame_to_json(new_dframe):
     """
     If the JSON ain't valid, dumps() will throw an exception.
