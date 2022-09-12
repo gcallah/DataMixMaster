@@ -144,7 +144,11 @@ class DataFrame():
     def copy(self):
         return DataFrame(pd_df=self.pd_df.copy())
 
+    def get_col_index(self, col_nm):
+        return self.pd_df.columns.get_loc(col_nm)
+
     def iterrows(self):
+        # TODO: We should hide Pandas knowledge here.
         return self.pd_df.iterrows()
 
     def select_rows(self, cond):

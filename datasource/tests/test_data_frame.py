@@ -151,6 +151,12 @@ def test_drop_row(new_dframe):
     assert len(new_dframe) == 0
 
 
+def test_get_col_index(new_dframe):
+    assert new_dframe.get_col_index(dfr.TEST_COL_NM) == 0
+    with pytest.raises(KeyError):
+        new_dframe.get_col_index('Theres no column with this name.')
+
+
 def test_data_frame_to_json(new_dframe):
     """
     If the JSON ain't valid, dumps() will throw an exception.
@@ -294,7 +300,7 @@ def test_multi_col_date_prim_key():
 
 def test_apply_func_row_wise():
     df = deepcopy(TEST_MULTI_COL_DATE_DF)
-    result_col_nm = df.apply_func_row_wise(
+    df.apply_func_row_wise(
         lambda y, m, d: f'{y}-{m}-{d}',
         [YEAR_COL, MONTH_COL, DAY_COL],
     )
