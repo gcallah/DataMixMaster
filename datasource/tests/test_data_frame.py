@@ -300,7 +300,7 @@ def test_multi_col_date_prim_key():
 
 def test_apply_func_row_wise():
     df = deepcopy(TEST_MULTI_COL_DATE_DF)
-    result_col_nm = df.apply_func_row_wise(
+    df.apply_func_row_wise(
         lambda y, m, d: f'{y}-{m}-{d}',
         [YEAR_COL, MONTH_COL, DAY_COL],
     )
