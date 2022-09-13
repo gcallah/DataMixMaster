@@ -33,8 +33,6 @@ UNIT_LOC = 1
 # VALID_PERIODS is used for testing:
 VALID_PERIODS = [DAY, WEEK, MONTH, QUARTER, YEAR]
 
-VALID_FMT_PARTS = ['%d', '%a', '%A', '%b', '%B', '%m', '%y', '%Y']
-
 # an initial cut at providing a variety of date formats:
 DAY_MON_YEAR4 = '%d/%m/%Y'
 DAY_MON_YEAR2 = '%d/%m/%y'
