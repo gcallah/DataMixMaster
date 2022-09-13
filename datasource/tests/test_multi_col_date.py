@@ -10,6 +10,8 @@ NOT_A_VALID_DATE_PART = 'Not a valid date part'
 GOOD_DAY_COL_DESCR = mcd.ColDescr(mcd.DAY, TEST_DAY_COL_NM, '%d')
 GOOD_MON_COL_DESCR = mcd.ColDescr(mcd.MONTH, TEST_MON_COL_NM, '%m')
 
+GOOD_MULTI_COL_DATE = mcd.MultiColDate([GOOD_DAY_COL_DESCR, GOOD_MON_COL_DESCR])
+
 
 def test_is_valid_date_part():
     assert mcd.is_valid_date_part(mcd.get_sample_date_part())
@@ -61,4 +63,14 @@ def test_bad_multi_col_date_init_not_col_descr():
 
 
 def test_multi_col_date_init():
-    mcd.MultiColDate([GOOD_DAY_COL_DESCR, GOOD_MON_COL_DESCR])
+    multi_col_date = mcd.MultiColDate([GOOD_DAY_COL_DESCR, GOOD_MON_COL_DESCR])
+    assert isinstance(multi_col_date, mcd.MultiColDate)
+
+
+def test_multi_col_date_to_json():
+    """
+    If the JSON ain't valid, dumps() will throw an exception.
+    """
+    mcd = GOOD_MULTI_COL_DATE
+    json_str = json.dumps(mcd.to_json())
+    assert(isinstance(json_str, str))

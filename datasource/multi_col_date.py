@@ -69,3 +69,15 @@ class MultiColDate():
             if not isinstance(descr, ColDescr):
                 raise TypeError(f'Bad type for col descr: {type(descr)}')
         self.col_descrs = col_descrs
+
+    def __str__(self):
+        return repr(self)
+
+    def __repr__(self):
+        return json.dumps(self.to_json(), indent=4)
+
+    def to_json(self):
+        json_ret = []
+        for col in self.col_descrs:
+            json_ret.append(col.to_json())
+        return json_ret
