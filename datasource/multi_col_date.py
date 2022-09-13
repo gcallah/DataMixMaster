@@ -6,6 +6,8 @@ give us the ability to collapse such dates into a single column.
 import random  # for testing
 import json
 
+import pandas as pd
+
 from time_fmts import DAY, MONTH, YEAR
 
 MULTI_COL_DATE_PARTS = 'multi_col_date_parts'
@@ -80,6 +82,10 @@ class MultiColDate():
     def __repr__(self):
         return json.dumps(self.to_json(), indent=4)
 
+    def multi_col_to_pd_date(self, year, mon, day):
+        pd_date = pd.to_datetime(f'{year}-{mon}-{day}')
+        return pd_date
+
     def to_json(self):
         cols = []
         json_ret = {MULTI_COL_DATE_PARTS: cols}
@@ -102,6 +108,7 @@ GOOD_MULTI_COL_DATE = MultiColDate(GOOD_COL_LIST)
 def main():
     mcdate = MultiColDate(GOOD_COL_LIST)
     print(mcdate.to_json())
+    print(mcdate.multi_col_to_pd_date('2020', '01', '01'))
 
 
 if __name__ == '__main__':
