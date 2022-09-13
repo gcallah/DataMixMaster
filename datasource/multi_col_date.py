@@ -8,8 +8,12 @@ import json
 
 from time_fmts import DAY, MONTH, YEAR
 
+MULTI_COL_DATE_PARTS = 'multi_col_date_parts'
 COL_NM = 'col_nm'
 FMT = 'fmt'
+MIN_DATE_PARTS = 3
+
+DATE_PART_SEP = '-'
 
 VALID_DATE_PARTS = [DAY, MONTH, YEAR]
 VALID_DATE_FMTS_FOR_DATE_PART = {
@@ -63,8 +67,8 @@ class ColDescr():
 class MultiColDate():
     def __init__(self, col_descrs: list):
         # if we only have one col descriptor, it ain't a multi-col-date!
-        if len(col_descrs) < 2:
-            raise ValueError('Must have a least two ColDescrs')
+        if len(col_descrs) < MIN_DATE_PARTS:
+            raise ValueError(f'Must have a least {MIN_DATE_PARTS} ColDescrs')
         for descr in col_descrs:
             if not isinstance(descr, ColDescr):
                 raise TypeError(f'Bad type for col descr: {type(descr)}')
@@ -77,7 +81,28 @@ class MultiColDate():
         return json.dumps(self.to_json(), indent=4)
 
     def to_json(self):
-        json_ret = []
+        cols = []
+        json_ret = {MULTI_COL_DATE_PARTS: cols}
         for col in self.col_descrs:
-            json_ret.append(col.to_json())
+            cols.append(col.to_json())
         return json_ret
+
+
+TEST_DAY_COL_NM = 'day'
+TEST_MON_COL_NM = 'month'
+TEST_YR_COL_NM = 'year'
+GOOD_DAY_COL_DESCR = ColDescr(DAY, TEST_DAY_COL_NM, '%d')
+GOOD_MON_COL_DESCR = ColDescr(MONTH, TEST_MON_COL_NM, '%m')
+GOOD_YR_COL_DESCR = ColDescr(YEAR, TEST_YR_COL_NM, '%Y')
+GOOD_COL_LIST = [GOOD_DAY_COL_DESCR, GOOD_MON_COL_DESCR, GOOD_YR_COL_DESCR]
+
+GOOD_MULTI_COL_DATE = MultiColDate(GOOD_COL_LIST)
+
+
+def main():
+    mcdate = MultiColDate(GOOD_COL_LIST)
+    print(mcdate.to_json())
+
+
+if __name__ == '__main__':
+    main()
