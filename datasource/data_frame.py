@@ -314,16 +314,20 @@ class DataFrame():
         # self.set_index(single_datetime_series)
         self.drop_cols([col_nm for col_nm in col_date_part_map])
 
-    def apply_func_row_wise(self, func, cols_to_include):
-        dserss = [self[col_nm] for col_nm in cols_to_include]
-        rows = zip(*dserss)
-        # doubtful that we want to have a single name for the
-        # new column but it gets us going for now
+    def apply_func_row_wise(self, func, col_nms):
+        result_data = [
+            func(*self._select_row_entries_by_col_nms(row, col_nms))
+            for _, row in self.iterrows()
+        ]
         self[ROW_WISE_RESULT_COL_NM] = dsrs.DataSeries(pd.Series(
             name=ROW_WISE_RESULT_COL_NM,
-            data=[func(*row) for row in rows],
+            data=result_data,
             index=self.pd_df.index
         ))
+
+    def _select_row_entries_by_col_nms(self, row, col_nms):
+        col_idxs = [self.get_col_index(col_nm) for col_nm in col_nms]
+        return row[col_idxs]
 
 
 def is_null(thing):
