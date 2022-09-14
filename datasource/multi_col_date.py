@@ -90,13 +90,13 @@ class MultiColDate():
     def __repr__(self):
         return json.dumps(self.to_json(), indent=4)
 
-    def normalize_cols(self, cols: list):
+    def normalize_cols(self, cols: dict):
         """
         Convert the data in the cols to our 'normal'
         (yyy-mm-dd) format.
-        `cols` should be a list of dicts of the form {col_nm: col_val}
+        `cols` should be a dict of the form {col_nm: col_val}
         """
-        # norm_data = []
+        norm_data = []
         if YEAR in self.date_parts:
             if self.date_parts[YEAR][COL_NM] not in cols:
                 raise ValueError(f'year missing from {cols=}')
@@ -106,6 +106,7 @@ class MultiColDate():
         if DAY in self.date_parts:
             if self.date_parts[DAY][COL_NM] not in cols:
                 raise ValueError(f'day missing from {cols=}')
+        return norm_data
 
     def multi_col_to_pd_date(self, year, mon, day):
         pd_date = pd.to_datetime(f'{year}-{mon}-{day}')
