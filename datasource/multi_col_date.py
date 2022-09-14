@@ -98,8 +98,13 @@ class MultiColDate():
         """
         norm_data = []
         if YEAR in self.date_parts:
-            if self.date_parts[YEAR][COL_NM] not in cols:
+            yr_col_nm = self.date_parts[YEAR][COL_NM]
+            if yr_col_nm not in cols:
                 raise ValueError(f'year missing from {cols=}')
+            elif self.date_parts[YEAR][FMT] == '%y':
+                pass
+            else:
+                norm_data.append(cols[yr_col_nm])
         if MONTH in self.date_parts:
             if self.date_parts[MONTH][COL_NM] not in cols:
                 raise ValueError(f'month missing from {cols=}')

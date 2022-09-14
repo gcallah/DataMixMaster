@@ -120,6 +120,13 @@ def test_normalize_cols_parts_present(mcdate):
     assert isinstance(ret, list)
 
 
+def test_normalize_cols_year_appears(mcdate):
+    ret = mcdate.normalize_cols({mcd.TEST_MON_COL_NM: '01',
+                                mcd.TEST_DAY_COL_NM: '01',
+                                mcd.TEST_YR_COL_NM: '2000'})
+    assert '2000' in ret
+
+
 def test_multi_col_date_to_json(mcdate):
     """
     If the JSON ain't valid, dumps() will throw an exception.
