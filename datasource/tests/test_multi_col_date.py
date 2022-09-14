@@ -6,10 +6,21 @@ import datasource.multi_col_date as mcd
 
 NOT_A_VALID_DATE_PART = 'Not a valid date part'
 
+TEST_YEAR = '2000'
+TEST_MON = '01'
+TEST_DAY = '02'
+
 
 @pytest.fixture(scope='function')
 def mcdate():
     return deepcopy(mcd.GOOD_MULTI_COL_DATE)
+
+
+@pytest.fixture(scope='function')
+def test_cols():
+    return {mcd.TEST_MON_COL_NM: TEST_MON,
+            mcd.TEST_DAY_COL_NM: TEST_DAY,
+            mcd.TEST_YR_COL_NM: TEST_YEAR}
 
 
 def test_is_valid_date_part():
@@ -79,7 +90,7 @@ def test_multi_col_to_pd_date(mcdate):
     We assert that if we format the pandas Timestamp
     object correctly, it will match the data we input.
     """
-    pd_date = mcdate.multi_col_to_pd_date('2020', '01', '01')
+    pd_date = mcdate.multi_col_to_pd_date('2020', TEST_MON, '01')
     assert pd_date.strftime('%Y-%m-%d') == '2020-01-01'
 
 
@@ -88,8 +99,8 @@ def test_normalize_cols_missing_year(mcdate):
     If a required year field is missing, we should raise a ValueError.
     """
     with pytest.raises(ValueError):
-        mcdate.normalize_cols({mcd.TEST_DAY_COL_NM: '01',
-                               mcd.TEST_MON_COL_NM: '01'})
+        mcdate.normalize_cols({mcd.TEST_DAY_COL_NM: TEST_MON,
+                               mcd.TEST_MON_COL_NM: TEST_MON})
 
 
 def test_normalize_cols_missing_month(mcdate):
@@ -97,8 +108,8 @@ def test_normalize_cols_missing_month(mcdate):
     If a required month field is missing, we should raise a ValueError.
     """
     with pytest.raises(ValueError):
-        mcdate.normalize_cols({mcd.TEST_DAY_COL_NM: '01',
-                              mcd.TEST_YR_COL_NM: '2000'})
+        mcdate.normalize_cols({mcd.TEST_DAY_COL_NM: TEST_MON,
+                              mcd.TEST_YR_COL_NM: TEST_YEAR})
 
 
 def test_normalize_cols_missing_day(mcdate):
@@ -106,25 +117,31 @@ def test_normalize_cols_missing_day(mcdate):
     If a required day field is missing, we should raise a ValueError.
     """
     with pytest.raises(ValueError):
-        mcdate.normalize_cols({mcd.TEST_MON_COL_NM: '01',
-                               mcd.TEST_YR_COL_NM: '2000'})
+        mcdate.normalize_cols({mcd.TEST_MON_COL_NM: TEST_MON,
+                               mcd.TEST_YR_COL_NM: TEST_YEAR})
 
 
-def test_normalize_cols_parts_present(mcdate):
+def test_normalize_cols_parts_present(mcdate, test_cols):
     """
     If all parts are present, we get a list back.
     """
-    ret = mcdate.normalize_cols({mcd.TEST_MON_COL_NM: '01',
-                                mcd.TEST_DAY_COL_NM: '01',
-                                mcd.TEST_YR_COL_NM: '2000'})
+    ret = mcdate.normalize_cols(test_cols)
     assert isinstance(ret, list)
 
 
-def test_normalize_cols_year_appears(mcdate):
-    ret = mcdate.normalize_cols({mcd.TEST_MON_COL_NM: '01',
-                                mcd.TEST_DAY_COL_NM: '01',
-                                mcd.TEST_YR_COL_NM: '2000'})
-    assert '2000' in ret
+def test_normalize_cols_year_appears(mcdate, test_cols):
+    ret = mcdate.normalize_cols(test_cols)
+    assert TEST_YEAR in ret
+
+
+def test_normalize_cols_month_appears(mcdate, test_cols):
+    ret = mcdate.normalize_cols(test_cols)
+    assert TEST_MON in ret
+
+
+def test_normalize_cols_day_appears(mcdate, test_cols):
+    ret = mcdate.normalize_cols(test_cols)
+    assert TEST_DAY in ret
 
 
 def test_multi_col_date_to_json(mcdate):

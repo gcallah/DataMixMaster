@@ -100,17 +100,23 @@ class MultiColDate():
         if YEAR in self.date_parts:
             yr_col_nm = self.date_parts[YEAR][COL_NM]
             if yr_col_nm not in cols:
-                raise ValueError(f'year missing from {cols=}')
+                raise ValueError(f'Year missing from {cols=}')
             elif self.date_parts[YEAR][FMT] == '%y':
                 pass
             else:
                 norm_data.append(cols[yr_col_nm])
         if MONTH in self.date_parts:
-            if self.date_parts[MONTH][COL_NM] not in cols:
-                raise ValueError(f'month missing from {cols=}')
+            mon_col_nm = self.date_parts[MONTH][COL_NM]
+            if mon_col_nm not in cols:
+                raise ValueError(f'Month missing from {cols=}')
+            elif self.date_parts[MONTH][FMT] == '%m':
+                norm_data.append(cols[mon_col_nm])
         if DAY in self.date_parts:
-            if self.date_parts[DAY][COL_NM] not in cols:
+            day_col_nm = self.date_parts[DAY][COL_NM]
+            if day_col_nm not in cols:
                 raise ValueError(f'day missing from {cols=}')
+            elif self.date_parts[DAY][FMT] == '%d':
+                norm_data.append(cols[day_col_nm])
         return norm_data
 
     def multi_col_to_pd_date(self, year, mon, day):
