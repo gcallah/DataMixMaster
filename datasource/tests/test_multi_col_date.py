@@ -1,9 +1,15 @@
 import json
 import pytest
+from copy import deepcopy
 
 import datasource.multi_col_date as mcd
 
 NOT_A_VALID_DATE_PART = 'Not a valid date part'
+
+
+@pytest.fixture(scope='function')
+def mcdate():
+    return deepcopy(mcd.GOOD_MULTI_COL_DATE)
 
 
 def test_is_valid_date_part():
@@ -46,11 +52,17 @@ def test_col_descr_to_json():
 
 
 def test_bad_multi_col_date_init_no_cols():
+    """
+    We have to have some columns to format!
+    """
     with pytest.raises(ValueError):
         mcd.MultiColDate([])
 
 
 def test_bad_multi_col_date_init_not_col_descr():
+    """
+    Test that we reject a list of things that aren't ColDescrs.
+    """
     with pytest.raises(TypeError):
         mcd.MultiColDate([1, 2, 3])
 
@@ -62,10 +74,35 @@ def test_multi_col_date_init():
     assert isinstance(multi_col_date, mcd.MultiColDate)
 
 
-def test_multi_col_date_to_json():
+def test_multi_col_to_pd_date(mcdate):
+    """
+    We assert that if we format the pandas Timestamp
+    object correctly, it will match the data we input.
+    """
+    pd_date = mcdate.multi_col_to_pd_date('2020', '01', '01')
+    assert pd_date.strftime('%Y-%m-%d') == '2020-01-01'
+
+
+def test_normalize_cols_missing_year(mcdate):
+    with pytest.raises(ValueError):
+        mcdate.normalize_cols([{mcd.TEST_DAY_COL_NM: '01'},
+                               {mcd.TEST_MON_COL_NM: '01'}])
+
+
+def test_normalize_cols_missing_month(mcdate):
+    with pytest.raises(ValueError):
+        mcdate.normalize_cols([{mcd.TEST_DAY_COL_NM: '01'},
+                               {mcd.TEST_YR_COL_NM: '2000'}])
+
+
+def test_normalize_cols_missing_day(mcdate):
+    with pytest.raises(ValueError):
+        mcdate.normalize_cols([{mcd.TEST_MON_COL_NM: '01'},
+                               {mcd.TEST_YR_COL_NM: '2000'}])
+
+def test_multi_col_date_to_json(mcdate):
     """
     If the JSON ain't valid, dumps() will throw an exception.
     """
-    mcdate = mcd.GOOD_MULTI_COL_DATE
     json_str = json.dumps(mcdate.to_json())
     assert(isinstance(json_str, str))

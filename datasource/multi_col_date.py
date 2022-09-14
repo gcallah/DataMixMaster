@@ -62,8 +62,14 @@ class ColDescr():
     def __repr__(self):
         return json.dumps(self.to_json(), indent=4)
 
+    def get_col_details(self):
+        return {COL_NM: self.col_nm, FMT: self.fmt}
+
+    def get_date_part(self):
+        return self.date_part
+
     def to_json(self):
-        return {self.date_part: {COL_NM: self.col_nm, FMT: self.fmt}}
+        return {self.date_part: self.get_col_details()}
 
 
 class MultiColDate():
@@ -74,7 +80,9 @@ class MultiColDate():
         for descr in col_descrs:
             if not isinstance(descr, ColDescr):
                 raise TypeError(f'Bad type for col descr: {type(descr)}')
-        self.col_descrs = col_descrs
+        self.date_parts = {}
+        for col in col_descrs:
+            self.date_parts[col.get_date_part()] = col.get_col_details()
 
     def __str__(self):
         return repr(self)
@@ -82,15 +90,29 @@ class MultiColDate():
     def __repr__(self):
         return json.dumps(self.to_json(), indent=4)
 
+    def normalize_cols(self, cols: list):
+        """
+        Convert the data in the cols to our 'normal'
+        (yyy-mm-dd) format.
+        `cols` should be a list of dicts of the form {col_nm: col_val}
+        """
+        # norm_data = []
+        if YEAR in self.date_parts:
+            if self.date_parts[YEAR][COL_NM] not in cols:
+                raise ValueError(f'year missing from {cols=}')
+        if MONTH in self.date_parts:
+            if self.date_parts[MONTH][COL_NM] not in cols:
+                raise ValueError(f'month missing from {cols=}')
+        if DAY in self.date_parts:
+            if self.date_parts[DAY][COL_NM] not in cols:
+                raise ValueError(f'day missing from {cols=}')
+
     def multi_col_to_pd_date(self, year, mon, day):
         pd_date = pd.to_datetime(f'{year}-{mon}-{day}')
         return pd_date
 
     def to_json(self):
-        cols = []
-        json_ret = {MULTI_COL_DATE_PARTS: cols}
-        for col in self.col_descrs:
-            cols.append(col.to_json())
+        json_ret = {MULTI_COL_DATE_PARTS: self.date_parts}
         return json_ret
 
 
