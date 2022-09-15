@@ -8,6 +8,7 @@ import json
 
 import pandas as pd
 
+import time_fmts as tfmt
 from time_fmts import DAY, MONTH, YEAR
 
 MULTI_COL_DATE_PARTS = 'multi_col_date_parts'
@@ -95,7 +96,7 @@ class MultiColDate():
         if yr_col_nm not in cols:
             raise ValueError(f'Year missing from {cols=}')
         elif self.date_parts[YEAR][FMT] == '%y':
-            pass
+            return tfmt.two_dig_yr_to_4(cols[yr_col_nm])
         else:
             return cols[yr_col_nm]
 
@@ -145,9 +146,12 @@ TEST_YR_COL_NM = 'year'
 GOOD_DAY_COL_DESCR = ColDescr(DAY, TEST_DAY_COL_NM, '%d')
 GOOD_MON_COL_DESCR = ColDescr(MONTH, TEST_MON_COL_NM, '%m')
 GOOD_YR_COL_DESCR = ColDescr(YEAR, TEST_YR_COL_NM, '%Y')
+GOOD_YR2_COL_DESCR = ColDescr(YEAR, TEST_YR_COL_NM, '%y')
 GOOD_COL_LIST = [GOOD_DAY_COL_DESCR, GOOD_MON_COL_DESCR, GOOD_YR_COL_DESCR]
+GOOD_COL_LIST2 = [GOOD_DAY_COL_DESCR, GOOD_MON_COL_DESCR, GOOD_YR2_COL_DESCR]
 
 GOOD_MULTI_COL_DATE = MultiColDate(GOOD_COL_LIST)
+GOOD_MULTI_COL_DATE2 = MultiColDate(GOOD_COL_LIST2)
 
 
 def main():

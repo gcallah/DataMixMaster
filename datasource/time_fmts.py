@@ -126,7 +126,7 @@ def now() -> dt.datetime:
 
 def two_dig_yr_to_4(yr2: str) -> str:
     """
-    Guess what 4 digit year should correspond to a 2-digit year.
+    Decide what 4 digit year should correspond to a 2-digit year.
     xx <= current + N do '20xx'
     xx > current + N do '19xx'
     We judge it slighlty more likely we get 2022

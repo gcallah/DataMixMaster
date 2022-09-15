@@ -6,14 +6,23 @@ import datasource.multi_col_date as mcd
 
 NOT_A_VALID_DATE_PART = 'Not a valid date part'
 
-TEST_YEAR = '2000'
+TEST_2DIG_YEAR = '20'
+TEST_YEAR = '2020'
 TEST_MON = '01'
 TEST_DAY = '02'
 
 
 @pytest.fixture(scope='function')
 def mcdate():
+    """
+    deepcopy just in case a test changes something in the structure!
+    """
     return deepcopy(mcd.GOOD_MULTI_COL_DATE)
+
+
+@pytest.fixture(scope='function')
+def mcdate2():
+    return deepcopy(mcd.GOOD_MULTI_COL_DATE2)
 
 
 @pytest.fixture(scope='function')
@@ -21,6 +30,13 @@ def test_cols():
     return {mcd.TEST_MON_COL_NM: TEST_MON,
             mcd.TEST_DAY_COL_NM: TEST_DAY,
             mcd.TEST_YR_COL_NM: TEST_YEAR}
+
+
+@pytest.fixture(scope='function')
+def test_cols_2dig_year():
+    return {mcd.TEST_MON_COL_NM: TEST_MON,
+            mcd.TEST_DAY_COL_NM: TEST_DAY,
+            mcd.TEST_YR_COL_NM: TEST_2DIG_YEAR}
 
 
 def test_is_valid_date_part():
@@ -131,6 +147,14 @@ def test_normalize_cols_parts_present(mcdate, test_cols):
 
 def test_normalize_cols_year_appears(mcdate, test_cols):
     ret = mcdate.normalize_cols(test_cols)
+    assert TEST_YEAR in ret
+
+
+def test_normalize_cols_2dig_year_appears(mcdate2, test_cols_2dig_year):
+    """
+    We want to make sure we expand 2-digit years properly.
+    """
+    ret = mcdate2.normalize_cols(test_cols_2dig_year)
     assert TEST_YEAR in ret
 
 
