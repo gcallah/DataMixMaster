@@ -175,16 +175,6 @@ def test_stripday_zero_fill():
     assert day == '01'
 
 
-def test_pad_num_str_year():
-    assert tfmt.pad_num_str_year('2003') == '2003'
-    assert tfmt.pad_num_str_year('103') == '0103'
-
-
-def test_pad_num_str_year_bad_input():
-    with pytest.raises(ValueError):
-        assert tfmt.pad_num_str_year("I'm not a year.")
-
-
 def test_month_name_to_num_str():
     """
     The month names and numbers should be pretty stable, so

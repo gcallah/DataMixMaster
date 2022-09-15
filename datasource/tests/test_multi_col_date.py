@@ -9,7 +9,9 @@ NOT_A_VALID_DATE_PART = 'Not a valid date part'
 TEST_2DIG_YEAR = '20'
 TEST_YEAR = '2020'
 TEST_MON = '01'
+TEST_MON1 = '1'  # we'll have to turn this into '01'
 TEST_DAY = '02'
+TEST_DAY1 = '2'  # we'll have to turn this into '02'
 
 
 @pytest.fixture(scope='function')
@@ -29,6 +31,20 @@ def mcdate2():
 def test_cols():
     return {mcd.TEST_MON_COL_NM: TEST_MON,
             mcd.TEST_DAY_COL_NM: TEST_DAY,
+            mcd.TEST_YR_COL_NM: TEST_YEAR}
+
+
+@pytest.fixture(scope='function')
+def test_cols_mon1():
+    return {mcd.TEST_MON_COL_NM: TEST_MON1,
+            mcd.TEST_DAY_COL_NM: TEST_DAY,
+            mcd.TEST_YR_COL_NM: TEST_YEAR}
+
+
+@pytest.fixture(scope='function')
+def test_cols_day1():
+    return {mcd.TEST_MON_COL_NM: TEST_MON,
+            mcd.TEST_DAY_COL_NM: TEST_DAY1,
             mcd.TEST_YR_COL_NM: TEST_YEAR}
 
 
@@ -163,8 +179,24 @@ def test_normalize_cols_month_appears(mcdate, test_cols):
     assert TEST_MON in ret
 
 
+def test_normalize_cols_month1_appears(mcdate, test_cols_mon1):
+    """
+    Test that if we get a 1-digit month, we convert it to 2.
+    """
+    ret = mcdate.normalize_cols(test_cols_mon1)
+    assert TEST_MON in ret
+
+
 def test_normalize_cols_day_appears(mcdate, test_cols):
     ret = mcdate.normalize_cols(test_cols)
+    assert TEST_DAY in ret
+
+
+def test_normalize_cols_day1_appears(mcdate, test_cols_day1):
+    """
+    Test that if we get a 1-digit day, we convert it to 2.
+    """
+    ret = mcdate.normalize_cols(test_cols_day1)
     assert TEST_DAY in ret
 
 

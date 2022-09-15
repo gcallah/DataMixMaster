@@ -309,13 +309,6 @@ def stripday(date: str, fmt: str):
     return str(time.strptime(str(date), fmt).tm_mday).zfill(DESIRED_DAY_LEN)
 
 
-def pad_num_str_year(year_str: str) -> str:
-    if is_valid_num_str_year(year_str):
-        return year_str.zfill(DESIRED_YR_LEN)
-    else:
-        raise ValueError(f'Bad arg to pad_num_str_year: {year_str=}')
-
-
 def is_valid_num_str_year(year_str: str) -> bool:
     try:
         int_year = int(year_str)

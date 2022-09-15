@@ -105,19 +105,21 @@ class MultiColDate():
         if mon_col_nm not in cols:
             raise ValueError(f'Month missing from {cols=}')
         elif self.date_parts[MONTH][FMT] == '%m':
-            return cols[mon_col_nm]
+            # in case we get '1' turn it to '01' etc.
+            return tfmt.pad_num_str_month(cols[mon_col_nm])
 
     def normalize_day(self, cols: dict):
         day_col_nm = self.date_parts[DAY][COL_NM]
         if day_col_nm not in cols:
             raise ValueError(f'day missing from {cols=}')
         elif self.date_parts[DAY][FMT] == '%d':
-            return cols[day_col_nm]
+            # in case we get '1' turn it to '01' etc.
+            return tfmt.pad_num_str_day(cols[day_col_nm])
 
     def normalize_cols(self, cols: dict):
         """
         Convert the data in the cols to our 'normal'
-        (yyy-mm-dd) format.
+        (yyyy-mm-dd) format.
         `cols` should be a dict of the form {col_nm: col_val}
         For the moment, we will just program the format strings
         we have actually seen in practice! Add more as we find them!
