@@ -90,33 +90,44 @@ class MultiColDate():
     def __repr__(self):
         return json.dumps(self.to_json(), indent=4)
 
+    def normalize_year(self, cols: dict):
+        yr_col_nm = self.date_parts[YEAR][COL_NM]
+        if yr_col_nm not in cols:
+            raise ValueError(f'Year missing from {cols=}')
+        elif self.date_parts[YEAR][FMT] == '%y':
+            pass
+        else:
+            return cols[yr_col_nm]
+
+    def normalize_month(self, cols: dict):
+        mon_col_nm = self.date_parts[MONTH][COL_NM]
+        if mon_col_nm not in cols:
+            raise ValueError(f'Month missing from {cols=}')
+        elif self.date_parts[MONTH][FMT] == '%m':
+            return cols[mon_col_nm]
+
+    def normalize_day(self, cols: dict):
+        day_col_nm = self.date_parts[DAY][COL_NM]
+        if day_col_nm not in cols:
+            raise ValueError(f'day missing from {cols=}')
+        elif self.date_parts[DAY][FMT] == '%d':
+            return cols[day_col_nm]
+
     def normalize_cols(self, cols: dict):
         """
         Convert the data in the cols to our 'normal'
         (yyy-mm-dd) format.
         `cols` should be a dict of the form {col_nm: col_val}
+        For the moment, we will just program the format strings
+        we have actually seen in practice! Add more as we find them!
         """
         norm_data = []
         if YEAR in self.date_parts:
-            yr_col_nm = self.date_parts[YEAR][COL_NM]
-            if yr_col_nm not in cols:
-                raise ValueError(f'Year missing from {cols=}')
-            elif self.date_parts[YEAR][FMT] == '%y':
-                pass
-            else:
-                norm_data.append(cols[yr_col_nm])
+            norm_data.append(self.normalize_year(cols))
         if MONTH in self.date_parts:
-            mon_col_nm = self.date_parts[MONTH][COL_NM]
-            if mon_col_nm not in cols:
-                raise ValueError(f'Month missing from {cols=}')
-            elif self.date_parts[MONTH][FMT] == '%m':
-                norm_data.append(cols[mon_col_nm])
+            norm_data.append(self.normalize_month(cols))
         if DAY in self.date_parts:
-            day_col_nm = self.date_parts[DAY][COL_NM]
-            if day_col_nm not in cols:
-                raise ValueError(f'day missing from {cols=}')
-            elif self.date_parts[DAY][FMT] == '%d':
-                norm_data.append(cols[day_col_nm])
+            norm_data.append(self.normalize_day(cols))
         return norm_data
 
     def multi_col_to_pd_date(self, year, mon, day):
