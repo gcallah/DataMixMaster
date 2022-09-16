@@ -1089,7 +1089,7 @@ def merge_dsets(ds1: DataSet,
     """
     Merge two DataSets.
     """
-    join_key = pk.get_common_pk_nm(ds1.dtype, ds2.freq)
+    join_key = pk.get_default_pk_nm(freq=ds2.freq)
     _disamb_col_names(ds1, ds2)
     dframe = dfr.merge_dframes(ds1.dframe, ds2.dframe, join_key)
     cols = ds1.cols + ds2.cols

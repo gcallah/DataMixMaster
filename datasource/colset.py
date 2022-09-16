@@ -97,6 +97,7 @@ class ColSet():
         for colmn in self.cols:
             json_ret.append(colmn.to_json())
         if sort:
-            index_col = col.Col(name=pk.get_pk_nm(freq=freq)).to_json()
+            name = pk.get_default_pk_nm(freq=freq)
+            index_col = col.Col(name=name).to_json()
             json_ret = [index_col] + json_ret
         return json_ret

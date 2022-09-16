@@ -1,0 +1,166 @@
+
+"""
+This module will deal with dates that stretch across multiple columns, and
+give us the ability to collapse such dates into a single column.
+"""
+import random  # for testing
+import json
+
+import pandas as pd
+
+import time_fmts as tfmt
+from time_fmts import DAY, MONTH, YEAR
+
+MULTI_COL_DATE_PARTS = 'multi_col_date_parts'
+COL_NM = 'col_nm'
+FMT = 'fmt'
+MIN_DATE_PARTS = 3
+
+DATE_PART_SEP = '-'
+
+VALID_DATE_PARTS = [DAY, MONTH, YEAR]
+VALID_DATE_FMTS_FOR_DATE_PART = {
+    DAY: ['%d', '%a', '%A'],
+    MONTH: ['%b', '%B', '%m'],
+    YEAR: ['%y', '%Y'],
+}
+
+
+def is_valid_date_part(date_part):
+    return date_part in VALID_DATE_PARTS
+
+
+def get_sample_date_part():
+    return random.choice(VALID_DATE_PARTS)
+
+
+def get_sample_date_fmt(date_part):
+    return random.choice(VALID_DATE_FMTS_FOR_DATE_PART[date_part])
+
+
+def is_valid_fmt_part(date_part, fmt):
+    return fmt in VALID_DATE_FMTS_FOR_DATE_PART[date_part]
+
+
+class ColDescr():
+    """
+    Class to handle column descriptions for MultiColDate.
+    Checks if date part is OK, and whether format is appropriate for the date
+    part in question.
+    """
+    def __init__(self, date_part: str, col_nm: str, fmt: str):
+        self.col_nm = col_nm
+        if not is_valid_date_part(date_part):
+            raise ValueError(f'Bad date part: {date_part}')
+        self.date_part = date_part
+        if not is_valid_fmt_part(date_part, fmt):
+            raise ValueError(f'Bad date {fmt=} for {date_part=}')
+        self.fmt = fmt
+
+    def __str__(self):
+        return repr(self)
+
+    def __repr__(self):
+        return json.dumps(self.to_json(), indent=4)
+
+    def get_col_details(self):
+        return {COL_NM: self.col_nm, FMT: self.fmt}
+
+    def get_date_part(self):
+        return self.date_part
+
+    def to_json(self):
+        return {self.date_part: self.get_col_details()}
+
+
+class MultiColDate():
+    def __init__(self, col_descrs: list):
+        # if we only have one col descriptor, it ain't a multi-col-date!
+        if len(col_descrs) < MIN_DATE_PARTS:
+            raise ValueError(f'Must have a least {MIN_DATE_PARTS} ColDescrs')
+        for descr in col_descrs:
+            if not isinstance(descr, ColDescr):
+                raise TypeError(f'Bad type for col descr: {type(descr)}')
+        self.date_parts = {}
+        for col in col_descrs:
+            self.date_parts[col.get_date_part()] = col.get_col_details()
+
+    def __str__(self):
+        return repr(self)
+
+    def __repr__(self):
+        return json.dumps(self.to_json(), indent=4)
+
+    def normalize_year(self, cols: dict):
+        yr_col_nm = self.date_parts[YEAR][COL_NM]
+        if yr_col_nm not in cols:
+            raise ValueError(f'Year missing from {cols=}')
+        elif self.date_parts[YEAR][FMT] == '%y':
+            return tfmt.two_dig_yr_to_4(cols[yr_col_nm])
+        else:
+            return cols[yr_col_nm]
+
+    def normalize_month(self, cols: dict):
+        mon_col_nm = self.date_parts[MONTH][COL_NM]
+        if mon_col_nm not in cols:
+            raise ValueError(f'Month missing from {cols=}')
+        elif self.date_parts[MONTH][FMT] == '%m':
+            # in case we get '1' turn it to '01' etc.
+            return tfmt.pad_num_str_month(cols[mon_col_nm])
+
+    def normalize_day(self, cols: dict):
+        day_col_nm = self.date_parts[DAY][COL_NM]
+        if day_col_nm not in cols:
+            raise ValueError(f'day missing from {cols=}')
+        elif self.date_parts[DAY][FMT] == '%d':
+            # in case we get '1' turn it to '01' etc.
+            return tfmt.pad_num_str_day(cols[day_col_nm])
+
+    def normalize_cols(self, cols: dict):
+        """
+        Convert the data in the cols to our 'normal'
+        (yyyy-mm-dd) format.
+        `cols` should be a dict of the form {col_nm: col_val}
+        For the moment, we will just program the format strings
+        we have actually seen in practice! Add more as we find them!
+        """
+        norm_data = []
+        if YEAR in self.date_parts:
+            norm_data.append(self.normalize_year(cols))
+        if MONTH in self.date_parts:
+            norm_data.append(self.normalize_month(cols))
+        if DAY in self.date_parts:
+            norm_data.append(self.normalize_day(cols))
+        return norm_data
+
+    def multi_col_to_pd_date(self, year, mon, day):
+        pd_date = pd.to_datetime(f'{year}-{mon}-{day}')
+        return pd_date
+
+    def to_json(self):
+        json_ret = {MULTI_COL_DATE_PARTS: self.date_parts}
+        return json_ret
+
+
+TEST_DAY_COL_NM = 'day'
+TEST_MON_COL_NM = 'month'
+TEST_YR_COL_NM = 'year'
+GOOD_DAY_COL_DESCR = ColDescr(DAY, TEST_DAY_COL_NM, '%d')
+GOOD_MON_COL_DESCR = ColDescr(MONTH, TEST_MON_COL_NM, '%m')
+GOOD_YR_COL_DESCR = ColDescr(YEAR, TEST_YR_COL_NM, '%Y')
+GOOD_YR2_COL_DESCR = ColDescr(YEAR, TEST_YR_COL_NM, '%y')
+GOOD_COL_LIST = [GOOD_DAY_COL_DESCR, GOOD_MON_COL_DESCR, GOOD_YR_COL_DESCR]
+GOOD_COL_LIST2 = [GOOD_DAY_COL_DESCR, GOOD_MON_COL_DESCR, GOOD_YR2_COL_DESCR]
+
+GOOD_MULTI_COL_DATE = MultiColDate(GOOD_COL_LIST)
+GOOD_MULTI_COL_DATE2 = MultiColDate(GOOD_COL_LIST2)
+
+
+def main():
+    mcdate = MultiColDate(GOOD_COL_LIST)
+    print(mcdate.to_json())
+    print(mcdate.multi_col_to_pd_date('2020', '01', '01'))
+
+
+if __name__ == '__main__':
+    main()

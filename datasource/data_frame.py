@@ -144,7 +144,11 @@ class DataFrame():
     def copy(self):
         return DataFrame(pd_df=self.pd_df.copy())
 
+    def get_col_index(self, col_nm):
+        return self.pd_df.columns.get_loc(col_nm)
+
     def iterrows(self):
+        # TODO: We should hide Pandas knowledge here.
         return self.pd_df.iterrows()
 
     def select_rows(self, cond):
@@ -310,16 +314,20 @@ class DataFrame():
         # self.set_index(single_datetime_series)
         self.drop_cols([col_nm for col_nm in col_date_part_map])
 
-    def apply_func_row_wise(self, func, cols_to_include):
-        dserss = [self[col_nm] for col_nm in cols_to_include]
-        rows = zip(*dserss)
-        # doubtful that we want to have a single name for the
-        # new column but it gets us going for now
+    def apply_func_row_wise(self, func, col_nms):
+        result_data = [
+            func(*self._select_row_entries_by_col_nms(row, col_nms))
+            for _, row in self.iterrows()
+        ]
         self[ROW_WISE_RESULT_COL_NM] = dsrs.DataSeries(pd.Series(
             name=ROW_WISE_RESULT_COL_NM,
-            data=[func(*row) for row in rows],
+            data=result_data,
             index=self.pd_df.index
         ))
+
+    def _select_row_entries_by_col_nms(self, row, col_nms):
+        col_idxs = [self.get_col_index(col_nm) for col_nm in col_nms]
+        return row[col_idxs]
 
 
 def is_null(thing):
@@ -398,9 +406,8 @@ def _format(api_info: dict, df: pd.DataFrame) -> pd.DataFrame:
     We rename the primary key to a common name to easily
     merge DataFrames later on.
     """
-    common_pk_nm = pk.get_common_pk_nm(api_info.get(DTYPE),
-                                       api_info.get(STYPE))
-    df.index = df.index.rename(common_pk_nm)
+    pk_nm = pk.get_default_pk_nm(freq=api_info.get(STYPE))
+    df.index = df.index.rename(pk_nm)
     _type_index(api_info.get(DTYPE),
                 api_info.get(STYPE),
                 df,
