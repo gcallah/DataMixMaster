@@ -40,11 +40,9 @@ def find_pk(dtype, freq, df: pd.DataFrame) -> str:
     # remove null measurements
     dists = filter(lambda dist: dist[DIST_IDX] is not None, dists)
     # find the one with minimum distance
-    print('about to do min col dist')
     min_col_dist = min(dists,
                        default=None,
                        key=lambda dist: dist[DIST_IDX])
-    print('back from min col dist')
     if not min_col_dist:
         raise Exception("Could not find primary key for DataSet.")
     # from that one, return the column name:

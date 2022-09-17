@@ -17,6 +17,7 @@ import datasource.discover_key as dkey
 import datasource.dtype as dtyp
 import datasource.freq as frq
 import datasource.missing_data as md
+from datasource.multi_col_date import MULTI_COL_DATE_PARTS
 import datasource.primary_key as pk
 import datasource.time_fmts as tfmt
 import datasource.sort_order as sord
@@ -44,7 +45,6 @@ MULTI_COL_DATE = pk.MULTI_COL_DATE
 NO_OP = pk.NO_OP
 DEF_KEY_TYPE = pk.DEF_KEY_TYPE
 PK_FMT = 'pk_fmt'
-COL_DATE_PART_MAP = 'col_date_part_map'
 
 DTYPE = dtyp.DTYPE
 STYPE = frq.STYPE
@@ -290,10 +290,10 @@ class DataFrame():
         if key_type == DISCOVER:
             self.pd_df = dkey.discover(api_info, self.pd_df)
         elif key_type == BY_COL_NM:
-            self.pd_df = self.get_key_by_col_nm(api_info)
+            self.get_key_by_col_nm(api_info)
         elif key_type == MULTI_COL_DATE:
             self.pd_df = self.multi_col_date_prim_key(
-                api_info.get(COL_DATE_PART_MAP),
+                api_info.get(MULTI_COL_DATE_PARTS),
                 self.pd_df
             )
         self.pd_df = _format(api_info, self.pd_df)
@@ -305,14 +305,20 @@ class DataFrame():
     def get_key_by_col_nm(self, api_info: dict):
         return pk.pk_by_col_nm(col_nm=api_info.get('pk_nm'), df=self.pd_df)
 
-    def multi_col_date_prim_key(self, col_date_part_map: dict) -> pd.DataFrame:
+    def multi_col_date_prim_key(self, date_parts: dict) -> pd.DataFrame:
         """
         Sets DataFrame index for Time Series DataSets where the index is spread
         over multiple columns.
         """
-        # self.normalize_date_parts(col_date_part_map)
-        # self.set_index(single_datetime_series)
-        self.drop_cols([col_nm for col_nm in col_date_part_map])
+        # 0. create a vector to hold the new, unified dates
+        # new_dates = []
+        # 1. loop through the rows
+        # 2. normalize the date parts in each row
+        # 3. turn those parts into a single date
+        # 4. store that new date in DATE
+        # 5. drop the old date columns:
+        self.drop_cols([col_nm for col_nm in date_parts])
+        # di.DEF_DATE_INDEX_NM
 
     def apply_func_row_wise(self, func, col_nms):
         result_data = [
