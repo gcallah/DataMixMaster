@@ -18,6 +18,7 @@ import datasource.dtype as dtyp
 import datasource.freq as frq
 import datasource.missing_data as md
 from datasource.multi_col_date import MULTI_COL_DATE_PARTS
+import datasource.multi_col_date as mcd
 import datasource.primary_key as pk
 import datasource.time_fmts as tfmt
 import datasource.sort_order as sord
@@ -292,7 +293,7 @@ class DataFrame():
         elif key_type == BY_COL_NM:
             self.get_key_by_col_nm(api_info)
         elif key_type == MULTI_COL_DATE:
-            self.pd_df = self.multi_col_date_prim_key(
+            self.pd_df = self.multi_col_date_key(
                 api_info.get(MULTI_COL_DATE_PARTS),
                 self.pd_df
             )
@@ -305,19 +306,46 @@ class DataFrame():
     def get_key_by_col_nm(self, api_info: dict):
         return pk.pk_by_col_nm(col_nm=api_info.get('pk_nm'), df=self.pd_df)
 
-    def multi_col_date_prim_key(self, date_parts: dict) -> pd.DataFrame:
+    def _del_nondate_cols(self, date_parts: mcd.MultiColDate, df_json):
+        # get rid of cols that don't contain date parts:
+        for record in df_json:
+            print(f'{record=}')
+            del_cols = []
+            delete = True
+            for col_nm in record:
+                for part in date_parts:
+                    print(f'{part=}')
+                    if col_nm in part:
+                        delete = False
+                if delete:
+                    del_cols.append(col_nm)
+            for col_nm in del_cols:
+                del record[col_nm]
+
+    def multi_col_date_key(self, date_parts: dict) -> pd.DataFrame:
         """
         Sets DataFrame index for Time Series DataSets where the index is spread
         over multiple columns.
         """
-        # 0. create a vector to hold the new, unified dates
-        # new_dates = []
+        # 0. create a list to hold the new, unified dates
+        new_dates = []
+        print(f'{date_parts=}')
         # 1. loop through the rows
+        df_json_str = self.pd_df.to_json(orient='records')
+        df_json = json.loads(df_json_str)
+        print(f'{df_json=}')
+        # get rid of unnecessary cols:
+        mcol_date = mcd.MultiColDate.from_json(date_parts)
+        print(f'{mcol_date=}')
+        self._del_nondate_cols(mcol_date, df_json)
+        print(f'{df_json=}')
         # 2. normalize the date parts in each row
         # 3. turn those parts into a single date
-        # 4. store that new date in DATE
-        # 5. drop the old date columns:
-        self.drop_cols([col_nm for col_nm in date_parts])
+        # 4. store that new date list in DATE
+        print(f'{new_dates=}')
+        # 5. turn the new date into an index
+        # 6. drop the old date columns:
+        # self.drop_cols([col_nm for col_nm in date_parts])
         # di.DEF_DATE_INDEX_NM
 
     def apply_func_row_wise(self, func, col_nms):
@@ -442,6 +470,7 @@ TEST_DSERS = dsrs.TEST_DSERS
 TEST_START_DATE = di.TEST_START_DATE
 TEST_DFR_LEN = di.TEST_DFR_LEN
 TEST_COL_NM = dsrs.TEST_COL_NM
+TEST_COL_NM2 = 'b'
 
 TEST_DATE_INDEX = di.TEST_DATE_INDEX
 
@@ -474,4 +503,5 @@ def make_test_dframe(cols, data):
     """
     assert isinstance(cols, list)
     assert isinstance(data, list)
+    assert len(cols) == len(data[0])
     return DataFrame(cols=cols, data=data)

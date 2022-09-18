@@ -48,6 +48,10 @@ class ColDescr():
     Checks if date part is OK, and whether format is appropriate for the date
     part in question.
     """
+    @classmethod
+    def from_json(cls, date_part, json_dict):
+        return cls(date_part, json_dict[COL_NM], json_dict[FMT])
+
     def __init__(self, date_part: str, col_nm: str, fmt: str):
         self.col_nm = col_nm
         if not is_valid_date_part(date_part):
@@ -74,6 +78,14 @@ class ColDescr():
 
 
 class MultiColDate():
+    @classmethod
+    def from_json(cls, json_dict):
+        col_descrs = []
+        for date_part in json_dict:
+            col_descrs.append(ColDescr.from_json(date_part,
+                                                 json_dict[date_part]))
+        return cls(col_descrs)
+
     def __init__(self, col_descrs: list):
         # if we only have one col descriptor, it ain't a multi-col-date!
         if len(col_descrs) < MIN_DATE_PARTS:
@@ -91,7 +103,21 @@ class MultiColDate():
     def __repr__(self):
         return json.dumps(self.to_json(), indent=4)
 
-    def normalize_year(self, cols: dict):
+    def __iter__(self):
+        return iter(self.date_parts)
+
+    def __contains__(self, col_nm):
+        """
+        We're going to write contains to mean "contains col_nm"
+        because that is what is most useful from outside the class.
+        """
+        for date_part in self.data_parts.values():
+            col_details = date_part.get_col_details()
+            if col_details[COL_NM] == col_nm:
+                return True
+        return False
+
+    def norm_year(self, cols: dict):
         yr_col_nm = self.date_parts[YEAR][COL_NM]
         if yr_col_nm not in cols:
             raise ValueError(f'Year missing from {cols=}')
@@ -100,7 +126,7 @@ class MultiColDate():
         else:
             return cols[yr_col_nm]
 
-    def normalize_month(self, cols: dict):
+    def norm_month(self, cols: dict):
         mon_col_nm = self.date_parts[MONTH][COL_NM]
         if mon_col_nm not in cols:
             raise ValueError(f'Month missing from {cols=}')
@@ -108,7 +134,7 @@ class MultiColDate():
             # in case we get '1' turn it to '01' etc.
             return tfmt.pad_num_str_month(cols[mon_col_nm])
 
-    def normalize_day(self, cols: dict):
+    def norm_day(self, cols: dict):
         day_col_nm = self.date_parts[DAY][COL_NM]
         if day_col_nm not in cols:
             raise ValueError(f'day missing from {cols=}')
@@ -116,7 +142,7 @@ class MultiColDate():
             # in case we get '1' turn it to '01' etc.
             return tfmt.pad_num_str_day(cols[day_col_nm])
 
-    def normalize_cols(self, cols: dict):
+    def norm_cols(self, cols: dict):
         """
         Convert the data in the cols to our 'normal'
         (yyyy-mm-dd) format.
@@ -124,13 +150,13 @@ class MultiColDate():
         For the moment, we will just program the format strings
         we have actually seen in practice! Add more as we find them!
         """
-        norm_data = []
+        norm_data = {}
         if YEAR in self.date_parts:
-            norm_data.append(self.normalize_year(cols))
+            norm_data[self.date_parts[YEAR][COL_NM]] = self.norm_year(cols)
         if MONTH in self.date_parts:
-            norm_data.append(self.normalize_month(cols))
+            norm_data[self.date_parts[MONTH][COL_NM]] = self.norm_month(cols)
         if DAY in self.date_parts:
-            norm_data.append(self.normalize_day(cols))
+            norm_data[self.date_parts[DAY][COL_NM]] = self.norm_day(cols)
         return norm_data
 
     def multi_col_to_pd_date(self, year, mon, day):
@@ -154,6 +180,10 @@ GOOD_COL_LIST2 = [GOOD_DAY_COL_DESCR, GOOD_MON_COL_DESCR, GOOD_YR2_COL_DESCR]
 
 GOOD_MULTI_COL_DATE = MultiColDate(GOOD_COL_LIST)
 GOOD_MULTI_COL_DATE2 = MultiColDate(GOOD_COL_LIST2)
+
+GOOD_MULTI_COL_DATE_JSON = {DAY: {COL_NM: TEST_DAY_COL_NM, FMT: '%d'},
+                            MONTH: {COL_NM: TEST_MON_COL_NM, FMT: '%m'},
+                            YEAR: {COL_NM: TEST_YR_COL_NM, FMT: '%Y'}}
 
 
 def main():
