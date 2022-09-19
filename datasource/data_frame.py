@@ -327,26 +327,25 @@ class DataFrame():
         Sets DataFrame index for Time Series DataSets where the index is spread
         over multiple columns.
         """
-        # 0. create a list to hold the new, unified dates
-        new_dates = []
-        print(f'{date_parts=}')
-        # 1. loop through the rows
         df_json_str = self.pd_df.to_json(orient='records')
         df_json = json.loads(df_json_str)
         print(f'{df_json=}')
-        # get rid of unnecessary cols:
         mcol_date = mcd.MultiColDate.from_json(date_parts)
         print(f'{mcol_date=}')
-        self._del_nondate_cols(mcol_date, df_json)
-        print(f'{df_json=}')
-        # 2. normalize the date parts in each row
-        # 3. turn those parts into a single date
-        # 4. store that new date list in DATE
+        new_dates = []
+        for record in df_json:
+            # 2. normalize the date parts in each row
+            # 3. turn those parts into a single date
+            new_date = mcol_date.cols_to_pd_date(mcol_date.norm_cols(record))
+            new_dates.append(new_date)
         print(f'{new_dates=}')
+        # 4. store that new date list in DATE
+        self.pd_df.insert(0, di.DEF_DATE_INDEX_NM, new_dates)
         # 5. turn the new date into an index
+        self.pd_df.set_index(di.DEF_DATE_INDEX_NM, inplace=True)
         # 6. drop the old date columns:
-        # self.drop_cols([col_nm for col_nm in date_parts])
-        # di.DEF_DATE_INDEX_NM
+        self.drop_cols(mcol_date.get_col_names())
+        print(f'{self.pd_df=}')
 
     def apply_func_row_wise(self, func, col_nms):
         result_data = [

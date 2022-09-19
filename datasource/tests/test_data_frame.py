@@ -206,9 +206,15 @@ def test_create_prim_key(new_dframe):
     assert new_dframe.is_index_datetime()
 
 
-def test_multi_col_date_key(new_dframe):  # will have to generate multi-col!
-    new_dframe.multi_col_date_key(mcd.GOOD_MULTI_COL_DATE_JSON)
-    # assert False
+def test_multi_col_date_key():
+    cols = [mcd.TEST_YR_COL_NM, mcd.TEST_MON_COL_NM, mcd.TEST_DAY_COL_NM,
+            dfr.TEST_COL_NM]
+    data = [['2020', '01', '01', 47],
+            ['21', '1', '1', 49]]
+    mcd_dframe = dfr.make_test_dframe(cols, data)
+    mcd_dframe.multi_col_date_key(mcd.GOOD_MULTI_COL_DATE_JSON)
+    assert mcd_dframe.is_date_in_index('2020-01-01')
+    assert mcd_dframe.is_date_in_index('2021-01-01')
 
 
 def test_merge_dframes():

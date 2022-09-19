@@ -96,6 +96,10 @@ class MultiColDate():
         self.date_parts = {}
         for col in col_descrs:
             self.date_parts[col.get_date_part()] = col.get_col_details()
+        # for convenience we do this once:
+        self.yr_col_nm = self.date_parts[YEAR][COL_NM]
+        self.mon_col_nm = self.date_parts[MONTH][COL_NM]
+        self.day_col_nm = self.date_parts[DAY][COL_NM]
 
     def __str__(self):
         return repr(self)
@@ -117,30 +121,32 @@ class MultiColDate():
                 return True
         return False
 
+    def get_col_names(self):
+        return [self.yr_col_nm, self.mon_col_nm, self.day_col_nm]
+
     def norm_year(self, cols: dict):
-        yr_col_nm = self.date_parts[YEAR][COL_NM]
-        if yr_col_nm not in cols:
+        if self.yr_col_nm not in cols:
             raise ValueError(f'Year missing from {cols=}')
-        elif self.date_parts[YEAR][FMT] == '%y':
-            return tfmt.two_dig_yr_to_4(cols[yr_col_nm])
+        # in case a 2-digit year snuck in, we add the or:
+        elif (self.date_parts[YEAR][FMT] == '%y'
+              or len(cols[self.yr_col_nm]) <= 2):
+            return tfmt.two_dig_yr_to_4(cols[self.yr_col_nm])
         else:
-            return cols[yr_col_nm]
+            return cols[self.yr_col_nm]
 
     def norm_month(self, cols: dict):
-        mon_col_nm = self.date_parts[MONTH][COL_NM]
-        if mon_col_nm not in cols:
+        if self.mon_col_nm not in cols:
             raise ValueError(f'Month missing from {cols=}')
         elif self.date_parts[MONTH][FMT] == '%m':
             # in case we get '1' turn it to '01' etc.
-            return tfmt.pad_num_str_month(cols[mon_col_nm])
+            return tfmt.pad_num_str_month(cols[self.mon_col_nm])
 
     def norm_day(self, cols: dict):
-        day_col_nm = self.date_parts[DAY][COL_NM]
-        if day_col_nm not in cols:
+        if self.day_col_nm not in cols:
             raise ValueError(f'day missing from {cols=}')
         elif self.date_parts[DAY][FMT] == '%d':
             # in case we get '1' turn it to '01' etc.
-            return tfmt.pad_num_str_day(cols[day_col_nm])
+            return tfmt.pad_num_str_day(cols[self.day_col_nm])
 
     def norm_cols(self, cols: dict):
         """
@@ -152,12 +158,20 @@ class MultiColDate():
         """
         norm_data = {}
         if YEAR in self.date_parts:
-            norm_data[self.date_parts[YEAR][COL_NM]] = self.norm_year(cols)
+            norm_data[self.yr_col_nm] = self.norm_year(cols)
         if MONTH in self.date_parts:
-            norm_data[self.date_parts[MONTH][COL_NM]] = self.norm_month(cols)
+            norm_data[self.mon_col_nm] = self.norm_month(cols)
         if DAY in self.date_parts:
-            norm_data[self.date_parts[DAY][COL_NM]] = self.norm_day(cols)
+            norm_data[self.day_col_nm] = self.norm_day(cols)
         return norm_data
+
+    def cols_to_pd_date(self, norm_cols):
+        """
+        The columns are normalized, so now:
+        """
+        return self.multi_col_to_pd_date(norm_cols[self.yr_col_nm],
+                                         norm_cols[self.mon_col_nm],
+                                         norm_cols[self.day_col_nm])
 
     def multi_col_to_pd_date(self, year, mon, day):
         pd_date = pd.to_datetime(f'{year}-{mon}-{day}')
