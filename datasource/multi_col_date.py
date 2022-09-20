@@ -96,10 +96,13 @@ class MultiColDate():
         self.date_parts = {}
         for col in col_descrs:
             self.date_parts[col.get_date_part()] = col.get_col_details()
-        # for convenience we do this once:
+        # for convenience we do these once:
         self.yr_col_nm = self.date_parts[YEAR][COL_NM]
         self.mon_col_nm = self.date_parts[MONTH][COL_NM]
         self.day_col_nm = self.date_parts[DAY][COL_NM]
+        self.yr_fmt = self.date_parts[YEAR][FMT]
+        self.mon_fmt = self.date_parts[MONTH][FMT]
+        self.day_fmt = self.date_parts[DAY][FMT]
 
     def __str__(self):
         return repr(self)
@@ -125,32 +128,31 @@ class MultiColDate():
         return [self.yr_col_nm, self.mon_col_nm, self.day_col_nm]
 
     def norm_year(self, cols: dict):
-        # make sure it's a string:
-        cols[self.yr_col_nm] = str(cols[self.yr_col_nm])
         if self.yr_col_nm not in cols:
             raise ValueError(f'Year missing from {cols=}')
+        # make sure it's a string:
+        cols[self.yr_col_nm] = str(cols[self.yr_col_nm])
         # in case a 2-digit year snuck in, we add the or:
-        elif (self.date_parts[YEAR][FMT] == '%y'
-              or len(cols[self.yr_col_nm]) <= 2):
+        if (self.yr_fmt == '%y' or len(cols[self.yr_col_nm]) <= 2):
             return tfmt.two_dig_yr_to_4(cols[self.yr_col_nm])
         else:
             return cols[self.yr_col_nm]
 
     def norm_month(self, cols: dict):
-        # make sure it's a string:
-        cols[self.mon_col_nm] = str(cols[self.mon_col_nm])
         if self.mon_col_nm not in cols:
             raise ValueError(f'Month missing from {cols=}')
-        elif self.date_parts[MONTH][FMT] == '%m':
+        # make sure it's a string:
+        cols[self.mon_col_nm] = str(cols[self.mon_col_nm])
+        if self.mon_fmt == '%m':
             # in case we get '1' turn it to '01' etc.
             return tfmt.pad_num_str_month(cols[self.mon_col_nm])
 
     def norm_day(self, cols: dict):
-        # make sure it's a string:
-        cols[self.day_col_nm] = str(cols[self.day_col_nm])
         if self.day_col_nm not in cols:
             raise ValueError(f'day missing from {cols=}')
-        elif self.date_parts[DAY][FMT] == '%d':
+        # make sure it's a string:
+        cols[self.day_col_nm] = str(cols[self.day_col_nm])
+        if self.day_fmt == '%d':
             # in case we get '1' turn it to '01' etc.
             return tfmt.pad_num_str_day(cols[self.day_col_nm])
 

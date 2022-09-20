@@ -213,7 +213,6 @@ def test_multi_col_date_key():
             ['21', '1', '1', 49]]
     mcd_dframe = dfr.make_test_dframe(cols, data)
     mcd_dframe.multi_col_date_key(mcd.GOOD_MULTI_COL_DATE_JSON)
-    assert False
     assert mcd_dframe.is_date_in_index('2020-01-01')
     assert mcd_dframe.is_date_in_index('2021-01-01')
 
