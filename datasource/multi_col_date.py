@@ -125,6 +125,8 @@ class MultiColDate():
         return [self.yr_col_nm, self.mon_col_nm, self.day_col_nm]
 
     def norm_year(self, cols: dict):
+        # make sure it's a string:
+        cols[self.yr_col_nm] = str(cols[self.yr_col_nm])
         if self.yr_col_nm not in cols:
             raise ValueError(f'Year missing from {cols=}')
         # in case a 2-digit year snuck in, we add the or:
@@ -135,6 +137,8 @@ class MultiColDate():
             return cols[self.yr_col_nm]
 
     def norm_month(self, cols: dict):
+        # make sure it's a string:
+        cols[self.mon_col_nm] = str(cols[self.mon_col_nm])
         if self.mon_col_nm not in cols:
             raise ValueError(f'Month missing from {cols=}')
         elif self.date_parts[MONTH][FMT] == '%m':
@@ -142,6 +146,8 @@ class MultiColDate():
             return tfmt.pad_num_str_month(cols[self.mon_col_nm])
 
     def norm_day(self, cols: dict):
+        # make sure it's a string:
+        cols[self.day_col_nm] = str(cols[self.day_col_nm])
         if self.day_col_nm not in cols:
             raise ValueError(f'day missing from {cols=}')
         elif self.date_parts[DAY][FMT] == '%d':
