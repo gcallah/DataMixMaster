@@ -26,7 +26,7 @@ DOMAIN_MAP = {
     # DEFAULT means just take the value of the longer period and use
     # it for each of the shorter periods, or take the average of values
     # for the shorter periods and use it for the longer period.
-    PCNT_OR_RATING: 'The column is a percent, rating or average.',
+    PCNT_OR_RATING: 'The column is a rate, price, percent, rating or average.',
 }
 
 
