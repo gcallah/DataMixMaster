@@ -15,6 +15,7 @@ import datasource.data_source as dsrc
 import datasource.data_frame as dfr
 import datasource.date_index as di
 import datasource.missing_data as md
+import datasource.multi_col_date as mcd
 import datasource.primary_key as pk
 
 
@@ -43,8 +44,13 @@ def new_dframe():
 
 
 def test_make_test_dframe():
-    res = dfr.make_test_dframe(cols=[dfr.TEST_COL_NM],
-                               data=[[dfr.TEST_DFR_VAL1]])
+    """
+    How to make a test data frame.
+    We can repeat the col values!
+    """
+    res = dfr.make_test_dframe(cols=[dfr.TEST_COL_NM, dfr.TEST_COL_NM2],
+                               data=[[dfr.TEST_DFR_VAL1, dfr.TEST_DFR_VAL2],
+                                     [dfr.TEST_DFR_VAL1, dfr.TEST_DFR_VAL2]])
     assert isinstance(res, dfr.DataFrame)
 
 
@@ -200,6 +206,17 @@ def test_create_prim_key(new_dframe):
     assert new_dframe.is_index_datetime()
 
 
+def test_multi_col_date_key():
+    cols = [mcd.TEST_YR_COL_NM, mcd.TEST_MON_COL_NM, mcd.TEST_DAY_COL_NM,
+            dfr.TEST_COL_NM]
+    data = [['2020', '01', '01', 47],
+            ['21', '1', '1', 49]]
+    mcd_dframe = dfr.make_test_dframe(cols, data)
+    mcd_dframe.multi_col_date_key(mcd.GOOD_MULTI_COL_DATE_JSON)
+    assert mcd_dframe.is_date_in_index('2020-01-01')
+    assert mcd_dframe.is_date_in_index('2021-01-01')
+
+
 def test_merge_dframes():
     this_df1 = deepcopy(dfr.TEST_DFR)
     this_df2 = deepcopy(dfr.TEST_DFR)
@@ -272,37 +289,3 @@ GOOD_HTML = """
 
 def test_from_html():
     assert isinstance(dfr.DataFrame.from_html(GOOD_HTML), dfr.DataFrame)
-
-
-
-YEAR_COL = 'year_col'
-MONTH_COL = 'month_col'
-DAY_COL = 'day_col'
-TEST_MULTI_COL_DATE_DF = dfr.DataFrame(
-    cols=[YEAR_COL, MONTH_COL, DAY_COL],
-    data=[['2021', '01', '01'],['2021', '01', '02']],
-)
-
-
-def test_multi_col_date_prim_key():
-    df = deepcopy(TEST_MULTI_COL_DATE_DF)
-    df.multi_col_date_prim_key(
-        {
-            YEAR_COL: dfr.YEAR,
-            MONTH_COL: dfr.MONTH,
-            DAY_COL: dfr.DAY,
-        },
-    )
-    # will assert this the below, right
-    # now the test just exercises the code
-    # assert df.is_index_datetime()
-
-
-def test_apply_func_row_wise():
-    df = deepcopy(TEST_MULTI_COL_DATE_DF)
-    df.apply_func_row_wise(
-        lambda y, m, d: f'{y}-{m}-{d}',
-        [YEAR_COL, MONTH_COL, DAY_COL],
-    )
-    assert '2021-01-01' in df[dfr.ROW_WISE_RESULT_COL_NM].get_values()
-    assert '2021-01-02' in df[dfr.ROW_WISE_RESULT_COL_NM].get_values()

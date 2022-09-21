@@ -21,9 +21,9 @@ queries:
           closed: right
           label: right
         rename: New Covid Deaths
-  - id: "38"
+  - id: "TXICLAIMS"
     cols:
-      - name: "Initial Claims in Texas"
+      - name: "Texas: Initial Unemployment Claims"
         type: Int64
         rename: "Initial Jobless Claims"
   - id: "39"

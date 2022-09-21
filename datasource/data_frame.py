@@ -10,6 +10,8 @@ from copy import deepcopy
 import json
 import pandas as pd
 
+from data.apis import API_ID
+
 import datasource.col as col
 import datasource.date_index as di
 import datasource.data_series as dsrs
@@ -17,6 +19,8 @@ import datasource.discover_key as dkey
 import datasource.dtype as dtyp
 import datasource.freq as frq
 import datasource.missing_data as md
+from datasource.multi_col_date import MULTI_COL_DATE_PARTS
+import datasource.multi_col_date as mcd
 import datasource.primary_key as pk
 import datasource.time_fmts as tfmt
 import datasource.sort_order as sord
@@ -44,7 +48,6 @@ MULTI_COL_DATE = pk.MULTI_COL_DATE
 NO_OP = pk.NO_OP
 DEF_KEY_TYPE = pk.DEF_KEY_TYPE
 PK_FMT = 'pk_fmt'
-COL_DATE_PART_MAP = 'col_date_part_map'
 
 DTYPE = dtyp.DTYPE
 STYPE = frq.STYPE
@@ -92,7 +95,9 @@ class DataFrame():
         Read CSV return a DataFrame.
         """
         pd_df = pd.read_csv(path, header=header, index_col=index_col)
-        pd_df.index = pd.to_datetime(pd_df.index)
+        # some data frames may not have an index yet!
+        if index_col:
+            pd_df.index = pd.to_datetime(pd_df.index)
         return cls(pd_df=pd_df)
 
     @classmethod
@@ -111,6 +116,11 @@ class DataFrame():
     def __init__(self, cols=None, data=None, index=None, pd_df=None):
         self.dindex = None
         if pd_df is not None:
+            # we could get passed a pd.DataFrame OR a pd.Series
+            if not isinstance(pd_df, pd.DataFrame):
+                if not isinstance(pd_df, pd.core.series.Series):
+                    raise ValueError('Bad type for DataFrame pd_df: '
+                                     + f'{type(pd_df)=}')
             self.pd_df = pd_df
         else:
             pd_index = None
@@ -290,14 +300,15 @@ class DataFrame():
         if key_type == DISCOVER:
             self.pd_df = dkey.discover(api_info, self.pd_df)
         elif key_type == BY_COL_NM:
-            self.pd_df = self.get_key_by_col_nm(api_info)
+            self.get_key_by_col_nm(api_info)
         elif key_type == MULTI_COL_DATE:
-            self.pd_df = self.multi_col_date_prim_key(
-                api_info.get(COL_DATE_PART_MAP),
-                self.pd_df
-            )
+            date_parts = api_info.get(MULTI_COL_DATE_PARTS)
+            if not date_parts:
+                raise ValueError(f'{MULTI_COL_DATE_PARTS=} missing for '
+                                 + f'{api_info[API_ID]=}')
+            self.multi_col_date_key(date_parts)
         self.pd_df = _format(api_info, self.pd_df)
-        self.pd_df = self.pd_df.sort_index()
+        self.pd_df.sort_index(inplace=True)
 
     def set_date_range(self, start_date, end_date):
         self.pd_df = self.pd_df.loc[start_date:end_date]
@@ -305,14 +316,26 @@ class DataFrame():
     def get_key_by_col_nm(self, api_info: dict):
         return pk.pk_by_col_nm(col_nm=api_info.get('pk_nm'), df=self.pd_df)
 
-    def multi_col_date_prim_key(self, col_date_part_map: dict) -> pd.DataFrame:
+    def multi_col_date_key(self, date_parts: dict) -> pd.DataFrame:
         """
         Sets DataFrame index for Time Series DataSets where the index is spread
         over multiple columns.
         """
-        # self.normalize_date_parts(col_date_part_map)
-        # self.set_index(single_datetime_series)
-        self.drop_cols([col_nm for col_nm in col_date_part_map])
+        df_json_str = self.pd_df.to_json(orient='records')
+        df_json = json.loads(df_json_str)
+        mcol_date = mcd.MultiColDate.from_json(date_parts)
+        new_dates = []
+        for record in df_json:
+            # 2. normalize the date parts in each row
+            # 3. turn those parts into a single date
+            new_date = mcol_date.cols_to_pd_date(mcol_date.norm_cols(record))
+            new_dates.append(new_date)
+        # 4. store that new date list in DATE
+        self.pd_df.insert(0, di.DEF_DATE_INDEX_NM, new_dates)
+        # 5. turn the new date into an index
+        self.pd_df.set_index(di.DEF_DATE_INDEX_NM, inplace=True)
+        # 6. drop the old date columns:
+        self.drop_cols(mcol_date.get_col_names())
 
     def apply_func_row_wise(self, func, col_nms):
         result_data = [
@@ -436,6 +459,7 @@ TEST_DSERS = dsrs.TEST_DSERS
 TEST_START_DATE = di.TEST_START_DATE
 TEST_DFR_LEN = di.TEST_DFR_LEN
 TEST_COL_NM = dsrs.TEST_COL_NM
+TEST_COL_NM2 = 'b'
 
 TEST_DATE_INDEX = di.TEST_DATE_INDEX
 
@@ -468,4 +492,5 @@ def make_test_dframe(cols, data):
     """
     assert isinstance(cols, list)
     assert isinstance(data, list)
+    assert len(cols) == len(data[0])
     return DataFrame(cols=cols, data=data)

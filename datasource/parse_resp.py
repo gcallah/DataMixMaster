@@ -46,14 +46,20 @@ DEF_ORIENTATION = HORIZONTAL
 DEF_HDR_LINE = 1
 
 
-def extract_df(api_id: str, api_info: dict,
-               api_data) -> dfr.DataFrame:
+def extract_df(api_id: str, api_info: dict, api_data) -> dfr.DataFrame:
     """
-    Returns JSON (or other format) data as pandas DataFrame
+    Returns JSON (or other format) data as our DataFrame.
     """
-    pd_df = _create_pd_df(api_id, api_info, api_data)
-    pd_df = _orient(pd_df, api_info.get(ORIENTATION, VERTICAL))
-    dframe = dfr.DataFrame(pd_df=pd_df)
+    fmt = api_info.get(FORMAT, DEF_FORMAT)
+    if fmt == JSON:
+        pd_df = extract_from_json(api_id, api_info, api_data)
+        pd_df = _orient(pd_df, api_info.get(ORIENTATION, VERTICAL))
+        dframe = dfr.DataFrame(pd_df=pd_df)
+    elif fmt == CSV:
+        dframe = extract_from_csv(_get_hdr_line_num(api_info),
+                                  api_data)
+    elif fmt == HTML:
+        dframe = extract_from_html(api_data)
     return dframe
 
 
@@ -62,21 +68,6 @@ def _get_hdr_line_num(api_info: dict) -> int:
     if hdr_line_num:
         hdr_line_num -= 1  # kludge because code counts from 0
     return hdr_line_num
-
-
-def _create_pd_df(api_id: str, api_info: dict, api_data):
-    """
-    Extracts a Pandas DataFrame from some data.
-    """
-    fmt = api_info.get(FORMAT, DEF_FORMAT)
-    if fmt == JSON:
-        dset = extract_from_json(api_id, api_info, api_data)
-    elif fmt == CSV:
-        dset = extract_from_csv(_get_hdr_line_num(api_info),
-                                api_data)
-    elif fmt == HTML:
-        dset = extract_from_html(api_data)
-    return dset
 
 
 def _orient(df: pd.DataFrame, orientation: str) -> pd.DataFrame:
