@@ -6,9 +6,11 @@ This contains domain info and the Domain class.
 TOTAL = 'total'
 CUMULATIVE = 'cumulative'
 PCNT_CHANGE = 'percent change'
+# we should eliminate all 'default' domains.
 DEFAULT = 'default'
-PCNT_OR_RATING = DEFAULT  # we should cut over to this!
-VALID_DOMAINS = [TOTAL, CUMULATIVE, PCNT_CHANGE, DEFAULT]
+PCNT_OR_RATING = DEFAULT
+PERCENT = 'percentage'
+VALID_DOMAINS = [TOTAL, CUMULATIVE, PCNT_CHANGE, PERCENT, DEFAULT]
 
 # Domain map, with handling in comments:
 DOMAIN_MAP = {
@@ -26,7 +28,8 @@ DOMAIN_MAP = {
     # DEFAULT means just take the value of the longer period and use
     # it for each of the shorter periods, or take the average of values
     # for the shorter periods and use it for the longer period.
-    PCNT_OR_RATING: 'The column is a rate, price, percent, rating or average.',
+    DEFAULT: 'The column is a rate, price, percent, rating or average.',
+    PERCENT: 'The column is a percentage.',
 }
 
 
