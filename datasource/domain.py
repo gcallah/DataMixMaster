@@ -10,7 +10,8 @@ PCNT_CHANGE = 'percent change'
 DEFAULT = 'default'
 PCNT_OR_RATING = DEFAULT
 PERCENT = 'percentage'
-VALID_DOMAINS = [TOTAL, CUMULATIVE, PCNT_CHANGE, PERCENT, DEFAULT]
+PRICE = 'price'
+VALID_DOMAINS = [TOTAL, CUMULATIVE, PCNT_CHANGE, PERCENT, PRICE, DEFAULT]
 
 # Domain map, with handling in comments:
 DOMAIN_MAP = {
@@ -30,6 +31,7 @@ DOMAIN_MAP = {
     # for the shorter periods and use it for the longer period.
     DEFAULT: 'The column is a rate, price, percent, rating or average.',
     PERCENT: 'The column is a percentage.',
+    PRICE: 'The column is a price.',
 }
 
 

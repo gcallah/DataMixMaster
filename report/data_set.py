@@ -1162,6 +1162,7 @@ L2S_METHODS = {
     dom.PCNT_CHANGE: dfr.l2s_div,
     dom.DEFAULT: dsrs.fwd_fill,
     dom.PERCENT: dsrs.fwd_fill,
+    dom.PRICE: dsrs.fwd_fill,
     None: dsrs.fwd_fill
 }
 
@@ -1174,6 +1175,7 @@ S2L_METHODS = {
     dom.PCNT_CHANGE: dsrs.agg_pcnt_change,
     dom.DEFAULT: dsrs.MEAN,
     dom.PERCENT: dsrs.MEAN,
+    dom.PRICE: dsrs.MEAN,
     None: dsrs.MEAN,
 }
 
