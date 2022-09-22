@@ -161,6 +161,9 @@ class DataSeries():
             limit=REINDEX_LIMIT
         )
 
+    def apply_func(self, func):
+        self.series = self.series.map(func)
+
     def is_unique(self):
         return self.series.is_unique
 

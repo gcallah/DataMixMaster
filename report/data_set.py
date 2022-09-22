@@ -548,8 +548,9 @@ class DataSet(object):
 
     def format_cols(self, fmt):
         for col_nm in self.dframe:
-            self.dframe[col_nm] = self.dframe[col_nm].map(lambda x:
-                                                          f'{x:{fmt}}')
+            # print(f'before {self.dframe[col_nm].get_values()=}')
+            self.dframe[col_nm].apply_func(lambda x: f'{x:{fmt}}')
+            # print(f'after {self.dframe[col_nm].get_values()=}')
             # why are we setting a type here at all?
             self.get_col_by_nm(col_nm).set_type(col.PD_STRING)
 

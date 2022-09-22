@@ -32,8 +32,7 @@ queries:
     cols:
       - name: bg_posts
         type: float64
-# This format instruction is broken. We must fix.
-#        format: ".1%"
+        format: ".1%"
         rename: "Percent Change in Job Postings Compared to Jan 2020"
     index:
       shift: '1D'
