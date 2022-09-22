@@ -78,7 +78,8 @@ def _set_custom_footnotes(ds: DataSet, state_col_info):
 def _get_env(state: State):
     env = os.environ.copy()
     env['state'] = state.abbr
-    env['full_state'] = state.full_nm
+    env['FULL_STATE'] = state.full_nm
+    env['STATE_ABBR'] = state.abbr
     env[pg.OUT_FILES] = f'{PTML_DIR}/covid_unemp_{state.abbr}.ptml,{OUT_DIR}/covid_unemp_{state.abbr}.csv'
     env['FIPS'] = state.fips
     env['series_id'] = f'{state.abbr}ICLAIMS'

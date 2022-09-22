@@ -21,9 +21,9 @@ queries:
           closed: right
           label: right
         rename: New Covid Deaths
-  - id: "TXICLAIMS"
+  - id: "${STATE_ABBR:TX}ICLAIMS"
     cols:
-      - name: "Texas: Initial Unemployment Claims"
+      - name: "${FULL_STATE:Texas}: Initial Unemployment Claims"
         type: Int64
         rename: "Initial Jobless Claims"
   - id: "39"
@@ -32,12 +32,13 @@ queries:
     cols:
       - name: bg_posts
         type: float64
-        format: ".1%"
+# This format instruction is broken. We must fix.
+#        format: ".1%"
         rename: "Percent Change in Job Postings Compared to Jan 2020"
     index:
       shift: '1D'
 
 post-join:
-  title: '${full_state:TX} Covid Cases, Deaths, and Initial Unemployment Claims'
+  title: '${FULL_STATE:Texas} Covid Cases, Deaths, and Initial Unemployment Claims'
   start: '2020-02-01'
   missing-data: strip_nan
