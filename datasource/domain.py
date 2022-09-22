@@ -12,6 +12,9 @@ PCNT_OR_RATING = DEFAULT
 PERCENT = 'percentage'
 PRICE = 'price'
 INDEX = 'index'
+AVERAGE = 'average'
+RATING = 'rating'
+RATE = 'rate'
 
 # Domain map, with handling in comments:
 DOMAIN_MAP = {
@@ -26,13 +29,17 @@ DOMAIN_MAP = {
     # to a shorter one. When going from shorter to longer we treat
     # it like compounding interest.
     PCNT_CHANGE: 'The column is a percent change from the previous period.',
-    # DEFAULT means just take the value of the longer period and use
+    # The rest mean take the value of the longer period and use
     # it for each of the shorter periods, or take the average of values
     # for the shorter periods and use it for the longer period.
-    DEFAULT: 'The column is a rate, rating or average.',
+    # (As of now.)
     PERCENT: 'The column is a percentage.',
     PRICE: 'The column is a price.',
     INDEX: 'The column is an index.',
+    AVERAGE: 'The column is an average.',
+    RATING: 'The column is a rating.',
+    RATE: 'The column is a rate.',
+    DEFAULT: "I'm not sure.",
 }
 VALID_DOMAINS = list(DOMAIN_MAP.keys())
 
