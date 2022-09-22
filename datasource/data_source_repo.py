@@ -1,4 +1,6 @@
 
+import common.log as lg
+
 import data.apis as db_api
 import datasource.data_repo as repo
 
@@ -114,7 +116,10 @@ class DataSources(repo.Repo):
     def load_all(self):
         data_srcs = db_api.fetch_APIs_as_dict()
         for dsrc_id in data_srcs:
-            self.insert(data_srcs[dsrc_id])
+            try:
+                self.insert(data_srcs[dsrc_id])
+            except Exception as e:
+                lg.log_error(f'Error loading {dsrc_id}: {e}')
 
     def to_json(self):
         return self.json
