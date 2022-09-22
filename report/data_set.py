@@ -1165,6 +1165,9 @@ L2S_METHODS = {
     dom.PERCENT: dsrs.fwd_fill,
     dom.PRICE: dsrs.fwd_fill,
     dom.INDEX: dsrs.fwd_fill,
+    dom.AVERAGE: dsrs.fwd_fill,
+    dom.RATING: dsrs.fwd_fill,
+    dom.RATE: dsrs.fwd_fill,
     None: dsrs.fwd_fill
 }
 
@@ -1179,6 +1182,9 @@ S2L_METHODS = {
     dom.PERCENT: dsrs.MEAN,
     dom.PRICE: dsrs.MEAN,
     dom.INDEX: dsrs.MEAN,
+    dom.AVERAGE: dsrs.MEAN,
+    dom.RATING: dsrs.MEAN,
+    dom.RATE: dsrs.MEAN,
     None: dsrs.MEAN,
 }
 

@@ -8,8 +8,6 @@ ASC = 'asc'
 DESC = 'desc'
 DEF_ORDER = DESC
 
-VALID_ORDERS = [ASC, DESC]
-
 # case of orders (AQL seems to need this!)
 UPPER = 'U'
 LOWER = 'L'
@@ -19,6 +17,7 @@ ORDER_MAP = {
     ASC: 'Oldest data first.',
     DESC: 'Newest data first.',
 }
+VALID_ORDERS = list(ORDER_MAP.keys())
 
 
 def get_order_map():
