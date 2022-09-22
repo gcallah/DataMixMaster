@@ -548,8 +548,9 @@ class DataSet(object):
 
     def format_cols(self, fmt):
         for col_nm in self.dframe:
-            self.dframe[col_nm] = self.dframe[col_nm].map(lambda x:
-                                                          f'{x:{fmt}}')
+            # print(f'before {self.dframe[col_nm].get_values()=}')
+            self.dframe[col_nm].apply_func(lambda x: f'{x:{fmt}}')
+            # print(f'after {self.dframe[col_nm].get_values()=}')
             # why are we setting a type here at all?
             self.get_col_by_nm(col_nm).set_type(col.PD_STRING)
 
@@ -1163,6 +1164,7 @@ L2S_METHODS = {
     dom.DEFAULT: dsrs.fwd_fill,
     dom.PERCENT: dsrs.fwd_fill,
     dom.PRICE: dsrs.fwd_fill,
+    dom.INDEX: dsrs.fwd_fill,
     None: dsrs.fwd_fill
 }
 
@@ -1176,6 +1178,7 @@ S2L_METHODS = {
     dom.DEFAULT: dsrs.MEAN,
     dom.PERCENT: dsrs.MEAN,
     dom.PRICE: dsrs.MEAN,
+    dom.INDEX: dsrs.MEAN,
     None: dsrs.MEAN,
 }
 
