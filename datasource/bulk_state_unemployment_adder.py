@@ -3,9 +3,6 @@ This is a rough first cut with data hard-coded.
 We will refine this as it proves useful.
 """
 import os
-
-from datasource.country import CNTRY_CODE, CNTRY_NM, CNTRY_CODE2
-import datasource.country_repo as crepo
 import datasource.ds_adder as dadd
 
 AUTH_KEY = dadd.AUTH_KEY
@@ -13,7 +10,7 @@ AUTH_KEY = dadd.AUTH_KEY
 SOURCE = dadd.FRED
 
 STATES = {
-#    "AL": "Alabama",
+    "AL": "Alabama",
     "AK": "Alaska",
     "AZ": "Arizona",
     "AR": "Arkansas",
@@ -56,7 +53,7 @@ STATES = {
     "SC": "South Carolina",
     "SD": "South Dakota",
     "TN": "Tennessee",
-    #"TX": "Texas",
+    "TX": "Texas",
     "UT": "Utah",
     "VT": "Vermont",
     "VA": "Virginia",
@@ -70,7 +67,10 @@ ds_info = {
     AUTH_KEY: os.environ['DS_ADDER_KEY'],
     'creator': SOURCE,
     'name': 'Initial Unemployment Claims',
-    'descr': 'An initial claim is a claim filed by an unemployed individual after a separation from an employer. The claim requests a determination of basic eligibility for the Unemployment Insurance program.',
+    'descr': 'An initial claim is a claim filed by an unemployed individual '
+             + 'after a separation from an employer. The claim requests a '
+             + 'determination of basic eligibility for the Unemployment '
+             + 'Insurance program.',
     'cite': 'St. Louis Federal Reserve Economic Data',
     'cat_code': 'LABOR',
     'stype': '7D',
