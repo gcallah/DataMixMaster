@@ -64,3 +64,10 @@ def test_iter():
     dsers = dsrs.make_test_dsers(input_data)
     iter_result = [x for x in iter(dsers)]
     assert iter_result == input_data
+
+
+def test_apply_func():
+    dsers = dsrs.make_test_dsers([1, 2])
+    dsers.apply_func(lambda x: 2*x)
+    assert 2 in dsers
+    assert 4 in dsers
