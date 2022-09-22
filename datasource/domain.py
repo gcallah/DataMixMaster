@@ -11,7 +11,7 @@ DEFAULT = 'default'
 PCNT_OR_RATING = DEFAULT
 PERCENT = 'percentage'
 PRICE = 'price'
-VALID_DOMAINS = [TOTAL, CUMULATIVE, PCNT_CHANGE, PERCENT, PRICE, DEFAULT]
+INDEX = 'index'
 
 # Domain map, with handling in comments:
 DOMAIN_MAP = {
@@ -29,10 +29,12 @@ DOMAIN_MAP = {
     # DEFAULT means just take the value of the longer period and use
     # it for each of the shorter periods, or take the average of values
     # for the shorter periods and use it for the longer period.
-    DEFAULT: 'The column is a rate, price, percent, rating or average.',
+    DEFAULT: 'The column is a rate, rating or average.',
     PERCENT: 'The column is a percentage.',
     PRICE: 'The column is a price.',
+    INDEX: 'The column is an index.',
 }
+VALID_DOMAINS = list(DOMAIN_MAP.keys())
 
 
 def get_valid_domains() -> list:
