@@ -28,6 +28,7 @@ import datasource.date_index as di
 import datasource.dtype as dtyp
 import datasource.freq as frq
 import datasource.data_series as dsrs
+import datasource.data_source as dsrc
 from datasource.data_source import URL
 import datasource.data_source_repo as dsrc_repo
 import datasource.time_fmts as tfmt
@@ -799,14 +800,41 @@ def drop_cols(dsrc_info: dict, dframe: dfr.DataFrame):
         dframe.drop_cols(cols_to_drop)
 
 
+def _get_source(dsrc_info: dict):
+    """
+    This must be modified to work per col!
+    """
+    return dsrc_info.get(dsrc.CITE, '')
+
+
+def _get_descr(dsrc_info: dict):
+    """
+    This must be modified to work per col!
+    """
+    return dsrc_info.get(dsrc.DESCR, '')
+
+
+def _get_units(dsrc_info: dict):
+    """
+    This must be modified to work per col!
+    """
+    return dsrc_info.get(dsrc.UNITS, '')
+
+
 def get_col_list(dsrc_info: dict, dframe: dfr.DataFrame):
-    col_nms = dframe.get_col_names()
+    """
+    This is only called for single data sources, not when they are being
+    combined!
+    The footnotes must be moved into the list comprehension!
+    """
     footnotes = {
-        col.SOURCE: dsrc_info.get(col.SOURCE) or dsrc_info.get(DESCR),
-        col.LINK: dsrc_info.get(col.LINK) or dsrc_info.get(URL),
-        col.DATA_DESCR: dsrc_info.get(col.DATA_DESCR, col.DEF_DATA_DESCR)
+        col.SOURCE: _get_source(dsrc_info),
+        col.LINK: dsrc_info.get(URL),
+        col.DATA_DESCR: _get_descr(dsrc_info),
+        dsrc.UNITS: _get_units(dsrc_info),
     }
     dsrc_cols = dsrc_info.get(API_COLS, {})
+    col_nms = dframe.get_col_names()
     cols = [
         Col(
             name=col_nm,
@@ -932,7 +960,7 @@ def test_dset_w_nan():
                              footnotes={})])
 
 
-def make_test_dset(
+def make_test_dset(  # noqa: CFQ002
     col_nms: List[str],
     data: List[List[str]],
     dindex: di.DateIndex = None,
