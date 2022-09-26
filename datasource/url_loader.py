@@ -106,12 +106,13 @@ def build_full_url(api_info: dict, exclude=None) -> str:
     url: str
         The URL to be called, complete with query string.
     """
+    url = api_info.get(URL, '')
     _sub_var_params(api_info)
     params = api_info.get(PARAMS, None)
-    if exclude and exclude in params:
-        del params[exclude]
-    url = api_info[URL]
     if params:
+        if exclude and exclude in params:
+            del params[exclude]
+    if params:  # do we still have params after exclude?
         url += '?'
         for k, v in params.items():
             url += f'&{k}={v}'

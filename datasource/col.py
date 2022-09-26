@@ -15,7 +15,7 @@ FOOTNOTES = 'footnotes'
 SOURCE = 'source'
 UNITS = 'units'
 LINK = 'link'
-DATA_DESCR = 'Data Description'
+DATA_DESCR = 'description'
 DEF_DATA_DESCR = 'unmodified'
 
 # Col types:
