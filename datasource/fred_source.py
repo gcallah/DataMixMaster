@@ -104,10 +104,6 @@ FRED_FORM = (dsrc.DSRC_COMMON_FLDS
                      ff.DEFAULT: 'St. Louis Federal Reserve Economic Data'
                  },
                  {
-                     ff.FLD_NM: dsrc.UNITS,
-                     ff.QSTN: 'What are the units?',
-                 },
-                 {
                      ff.FLD_NM: dsrc.COUNTRY,
                      ff.QSTN: 'Do you want to add a country (optional)?',
                      ff.CHOICES: crepo.fetch_countries(),

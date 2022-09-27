@@ -828,10 +828,10 @@ def get_col_list(dsrc_info: dict, dframe: dfr.DataFrame):
     The footnotes must be moved into the list comprehension!
     """
     footnotes = {
+        dsrc.UNITS: _get_units(dsrc_info),
         col.SOURCE: _get_source(dsrc_info),
         col.LINK: uldr.build_full_url(dsrc_info, exclude=dsrc.API_KEY_FLD),
         col.DATA_DESCR: _get_descr(dsrc_info),
-        dsrc.UNITS: _get_units(dsrc_info),
     }
     dsrc_cols = dsrc_info.get(API_COLS, {})
     col_nms = dframe.get_col_names()

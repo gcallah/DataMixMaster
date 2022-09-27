@@ -450,6 +450,10 @@ DSRC_COMMON_FLDS = [
         ff.DEFAULT: DOM_DEFAULT,
     },
     {
+        ff.FLD_NM: UNITS,
+        ff.QSTN: 'What are the units?',
+    },
+    {
         ff.FLD_NM: DESCR,
         ff.QSTN: 'Do you want to provide more description',
         ff.OPT: True,
