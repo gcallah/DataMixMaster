@@ -29,11 +29,11 @@ import datasource.dtype as dtyp
 import datasource.freq as frq
 import datasource.data_series as dsrs
 import datasource.data_source as dsrc
-from datasource.data_source import URL
 import datasource.data_source_repo as dsrc_repo
 import datasource.time_fmts as tfmt
 import datasource.parse_resp as prsp
 import datasource.primary_key as pk
+import datasource.url_loader as uldr
 
 import datasource.sort_order as sord
 
@@ -829,7 +829,7 @@ def get_col_list(dsrc_info: dict, dframe: dfr.DataFrame):
     """
     footnotes = {
         col.SOURCE: _get_source(dsrc_info),
-        col.LINK: dsrc_info.get(URL),
+        col.LINK: uldr.build_full_url(dsrc_info, exclude=dsrc.API_KEY_FLD),
         col.DATA_DESCR: _get_descr(dsrc_info),
         dsrc.UNITS: _get_units(dsrc_info),
     }

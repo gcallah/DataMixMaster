@@ -72,7 +72,7 @@ def make_data_req(api_info: dict, mock=False) -> Response:
     """
     if mock:
         return custom_resp(MOCK_RESP_DATA)
-    url = _bld_url(api_info)
+    url = build_full_url(api_info)
     headers = api_info.get(HEADERS)
     payload = _get_payload(api_info)
     method = api_info.get(METHOD, 'GET')
@@ -90,24 +90,29 @@ def _get_payload(api_info):
         return None
 
 
-def _bld_url(api_info: dict) -> str:
+def build_full_url(api_info: dict, exclude=None) -> str:
     """
-    Build the URL for the API.
+    Build the URL for the API, from the stored URL plus possible parameters.
 
     Parameters
     ----------
-    api_info : dict
-        The API to be called.
+    api_info: dict
+        Info about the API to be called.
+    exclude: When putting this out to users, we may need to exclude something
+    like our API key.
 
     Returns
     -------
-    url : str
+    url: str
         The URL to be called, complete with query string.
     """
+    url = api_info.get(URL, '')
     _sub_var_params(api_info)
     params = api_info.get(PARAMS, None)
-    url = api_info[URL]
     if params:
+        if exclude and exclude in params:
+            del params[exclude]
+    if params:  # do we still have params after exclude?
         url += '?'
         for k, v in params.items():
             url += f'&{k}={v}'
