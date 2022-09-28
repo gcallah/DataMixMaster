@@ -48,3 +48,12 @@ def fetch_states(fmt=DICT):
         return states.fetch_dict()
     elif fmt == LIST:
         return states.fetch_list()
+
+
+def main():
+    print("Interactive test of state repo load.")
+    print(f'{fetch_states()=}')
+
+
+if __name__ == '__main__':
+    main()

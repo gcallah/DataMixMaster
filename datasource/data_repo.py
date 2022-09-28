@@ -119,6 +119,7 @@ def refresh_all():
 
 def main():
     print("Interactive test of data repo load.")
+    print(f'{fetch_cats()=}')
 
 
 if __name__ == '__main__':

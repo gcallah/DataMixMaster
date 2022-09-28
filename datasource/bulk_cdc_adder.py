@@ -4,115 +4,57 @@ This is a rough first cut with data hard-coded.
 We will refine this as it proves useful.
 """
 import os
+import json
 
-from datasource.country import CNTRY_CODE, CNTRY_NM, CNTRY_CODE2
-import datasource.country_repo as crepo
+import datasource.state_repo as srepo
 import datasource.ds_adder as dadd
 
 AUTH_KEY = dadd.AUTH_KEY
 
 source = dadd.FRED
 
-country_info = crepo.fetch_countries(fmt=crepo.LIST)
+state_info = srepo.fetch_states()
 
-targets = [
-    # 'CHN',
-    'ARE',  # UAE
-    'ARG',
-    'AUS',
-    'AUT',
-    'BEL',
-    'BGR',
-    # 'BRA',
-    # 'CAN',
-    # 'CHE',
-    'CHL',
-    'COL',
-    'CRI',
-    'CYP',
-    'CZE',
-    'DNK',
-    'DZA',  # Algeria!
-    'ESP',
-    'EST',
-    'FIN',
-    'FRA',
-    'GAB',
-    # 'GBR',
-    'GRC',
-    # 'IND',
-    'IDN',
-    'ITA',
-    'HRV',
-    'HUN',
-    'IRL',
-    'ISL',
-    'ISR',
-    # 'JAP',
-    # 'KOR',
-    'LVA',
-    'LTU',
-    'LUX',
-    'MLT',
-    # 'MEX',
-    'NLD',
-    'NOR',
-    'NZL',
-    'PER',
-    'PHL',
-    'POL',
-    'PRT',
-    'ROU',  # Romania
-    'RUS',
-    'SAU',
-    'SGP',
-    'SWE',
-    'SVN',
-    'SVK',
-    'THA',
-    'TWN',
-    'TUR',
-    'UKR',
-    # 'USA',
-    'ZAF',
-]
+cols = {
+    'state': {'rename': 'State'},
+    'tot_cases': {'rename': 'Total Cases', 'domain': 'cumulative'},
+    'new_case': {'rename': 'New Cases', 'domain': 'total'},
+    'pnew_case': {'rename': 'New Probable Cases', 'domain': 'total'},
+    'tot_death': {'rename': 'Total Deaths', 'domain': 'cumulative'},
+    'new_death': {'rename': 'New Deaths', 'domain': 'total'},
+    'pnew_death': {'rename': 'New Probable Deaths', 'domain': 'total'},
+    'created_at': {'drop': 'true'},
+    'consent_cases': {'drop': 'true'},
+    'consent_deaths': {'drop': 'true'}
+}
 
 ds_info = {
     AUTH_KEY: os.environ['DS_ADDER_KEY'],
-    'creator': source,
-    'name': '$ Exchange Rate (market+estimated)',
-    'descr': 'This is a yearly average of daily rates.',
-    'cite': 'St. Louis Federal Reserve Economic Data',
-    'cat_code': 'CURRE',
-    'stype': '1Y',
-    'domain': 'default',
+    'creator': 'bulk load',
+    'name': 'COVID-19 Cases and Deaths',
+    'descr': 'The Center for Disease Control tracks these numbers per state.',
+    'cite': 'Center for Disease Control',
+    'cat_code': 'HEALT',
+    'dtype': 'time series',
+    'stype': '1D',
+    'col_hdr_path': [],
+    'col_hdr_kind': 'key',
+    'data_path': [],
+    'data_kind': 'value',
+    'cols': cols,
 }
-SERIES_PRE = 'FXRATE'
-SERIES_POST = 'A618NUPN'
-
-
-def find_country(code3):
-    for country in country_info:
-        if country[CNTRY_CODE] == code3:
-            return country
+SERIES_PRE = 'CDC.COVID.'
 
 
 def main():
-    for code3 in targets:
-        country = find_country(code3)
-        if country:
-            this_ds = ds_info.copy()
-            this_ds['country'] = code3
-            this_ds['name'] = f'{country[CNTRY_NM]}: {ds_info["name"]}'
-            this_ds['series_id'] = (SERIES_PRE
-                                    + country[CNTRY_CODE2]
-                                    + SERIES_POST)
-            dsrc = dadd.from_dict(source, this_ds)
-            print(dsrc)
-            auth_key = this_ds[AUTH_KEY]
-            del this_ds[AUTH_KEY]
-            ret = dsrc.to_db(pass_phrase=auth_key)
-            print(f'{ret=}')
+    print(f'{state_info=}')
+    for abbrev in state_info:
+        this_ds = ds_info.copy()
+        this_ds['state'] = state_info[abbrev]
+        this_ds['name'] = f'{state_info[abbrev]}: {ds_info["name"]}'
+        this_ds['API_ID'] = (SERIES_PRE + abbrev)
+        this_ds_str = json.dumps(this_ds, indent=4)
+        print(this_ds_str)
 
 
 if __name__ == "__main__":

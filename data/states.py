@@ -48,5 +48,15 @@ def fetch_states_as_dict():
     state_list = fetch_states()
     state_dict = {}
     for state in state_list:
-        state_dict[state[STATE_ABBREV]] = state
+        state_dict[state[STATE_ABBREV]] = state[STATE_NM]
     return state_dict
+
+
+def main():
+    print("Interactive test of state data module.")
+    print(f'{fetch_states()=}')
+    print(f'{fetch_states_as_dict()=}')
+
+
+if __name__ == '__main__':
+    main()
