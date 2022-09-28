@@ -3,34 +3,27 @@
 A very simple class to describe our states.
 """
 import common.to_json as tjs
-import data.countries as db_cnts
+import data.states as db_sts
 # constant forwarding:
-CNTRY_CODE = db_cnts.CNTRY_CODE
-CNTRY_NM = db_cnts.CNTRY_NM
-CNTRY_CODE2 = db_cnts.CNTRY_CODE2
+STATE_ABBREV = db_sts.STATE_ABBREV
+STATE_NM = db_sts.STATE_NM
 
-A_GOOD_COUNTRY = 'BEL'
+A_GOOD_STATE = 'AL'
 
 
-class Country():
-    def __init__(self, code: str, name: str, code2: str):
+class State():
+    def __init__(self, abbrev: str, name: str):
         """
-        We just need a few of the ISO fields for our purposes.
-        To start, country name, 3-char code, and 2-char code.
         """
         self.flds = {}
-        self.flds[CNTRY_CODE] = code
-        self.flds[CNTRY_NM] = name
-        self.flds[CNTRY_CODE2] = code2
+        self.flds[STATE_ABBREV] = abbrev
+        self.flds[STATE_NM] = name
 
     def get_id(self):
-        return self.flds[CNTRY_CODE]
+        return self.flds[STATE_ABBREV]
 
     def get_descr(self):
-        return self.flds[CNTRY_NM]
-
-    def get_code2(self):
-        return self.flds[CNTRY_CODE2]
+        return self.flds[STATE_NM]
 
     def to_json(self):
         return tjs.to_json(self)

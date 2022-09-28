@@ -1,50 +1,50 @@
 
 """
-Our country data repo.
+Our state data repo.
 """
 
-import data.countries as db_cnt
-import datasource.country as cnt
+import data.states as db_sts
+import datasource.state as st
 import datasource.data_repo as repo
 
 DICT = repo.DICT
 LIST = repo.LIST
 
 
-class Countries(repo.Repo):
+class States(repo.Repo):
     def __init__(self):
         """
-        Loads all countries automatically.
+        Loads all states automatically.
         """
         super().__init__()
         self.load_all()
 
-    def _new_country(self, doc_id, doc):
-        return cnt.Country(doc_id, doc[cnt.CNTRY_NM], doc[cnt.CNTRY_CODE2])
+    def _new_state(self, doc_id, doc):
+        return st.State(doc_id, doc)
 
-    def insert(self, country):
-        if not isinstance(country, cnt.Country):
-            raise TypeError('Invalid type for country repo: '
-                            + f'{type(country)=}')
+    def insert(self, state):
+        if not isinstance(state, st.State):
+            raise TypeError('Invalid type for state repo: '
+                            + f'{type(state)=}')
         else:
-            super().insert(country.get_id(), country)
+            super().insert(state.get_id(), state)
 
     def load_all(self):
-        print(f'{repo.LOAD_MSG} countries')
-        cnts = db_cnt.fetch_countries_as_dict()
-        for cnt_id in cnts:
-            self.insert(self._new_country(cnt_id, cnts[cnt_id]))
+        print(f'{repo.LOAD_MSG} states')
+        states = db_sts.fetch_states_as_dict()
+        for state_abbrev in states:
+            self.insert(self._new_state(state_abbrev, states[state_abbrev]))
 
 
-countries = Countries()
+states = States()
 
 
-def country_exists(cnt_code):
-    return cnt_code in countries
+def state_exists(state_abbrev):
+    return state_abbrev in states
 
 
-def fetch_countries(fmt=DICT):
+def fetch_states(fmt=DICT):
     if fmt == DICT:
-        return countries.fetch_dict()
+        return states.fetch_dict()
     elif fmt == LIST:
-        return countries.fetch_list()
+        return states.fetch_list()
