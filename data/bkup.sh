@@ -11,4 +11,5 @@ $EXP --collection=users --db=userDB --out=$BKUP_DIR/users.json $USER_CONNECT_STR
 $EXP --collection=categories --db=apiDB --out=$BKUP_DIR/categories.json $API_CONNECT_STR --username $USER --password $MONGO_PASSWD
 $EXP --collection=APIs --db=apiDB --out=$BKUP_DIR/APIs.json $API_CONNECT_STR --username $USER --password $MONGO_PASSWD
 $EXP --collection=countries --db=apiDB --out=$BKUP_DIR/countries.json $API_CONNECT_STR --username $USER --password $MONGO_PASSWD
+$EXP --collection=states --db=apiDB --out=$BKUP_DIR/states.json $API_CONNECT_STR --username $USER --password $MONGO_PASSWD
 cd $DATA_DIR; git commit $BKUP_DIR/*.json -m "Mongo DB backup"; git pull origin staging; git push origin staging
