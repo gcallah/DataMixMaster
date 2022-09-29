@@ -46,9 +46,9 @@ NEW_COL_NM = 'new_col_nm'
 LIB = [
 # TODO: "connection reset by peer" responses cause the covid
 # reports to fail. We should investigate and fix.
-#     Page(descr_nm='Covid Unemployment Data by State',
-#          script=Path('covid_unemp.sh'),
-#          add_env={}),
+     Page(descr_nm='Covid Unemployment Data by State',
+          script=Path('covid_unemp.sh'),
+          add_env={}),
 # TODO: Remove HMDA
 #     Page(descr_nm='HMDA by State, Sex, and Race',
 #          script=Path('hmda.sh'),

@@ -5,7 +5,7 @@ before-queries:
   origin: '2020-02-01'
 
 queries:
-  - id: "37"
+  - id: "CDC.COVID.${STATE_ABBR}"
     cols:
       - name: "New Cases"
         type: Int64
