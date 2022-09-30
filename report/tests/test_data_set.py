@@ -61,6 +61,17 @@ def new_dframe():
     return deepcopy(dfr.TEST_DFR)
 
 
+def test_format_col(new_dset):
+    """
+    Test formatting a column.
+    """
+    new_dset.format_col(ds.TEST_COL_NM, '.1%')
+    res_should_be = str(ds.TEST_DS1_VAL1 * 100) + '.0%'
+    # pandas seems to shift our dates to the end of the month,
+    # so we have to fetch the value using ds.TEST_START_DATE_EOM
+    assert new_dset.get_val(ds.TEST_COL_NM, ds.TEST_START_DATE_EOM) == res_should_be
+
+
 def test_get_col_names(new_dset):
     for col_nm in new_dset.get_col_names():
         assert col_nm in new_dset

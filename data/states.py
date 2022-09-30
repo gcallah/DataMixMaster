@@ -53,6 +53,9 @@ def fetch_states_as_dict():
 
 
 def main():
+    """
+    Run this as a program to see the output formats!
+    """
     print("Interactive test of state data module.")
     print(f'{fetch_states()=}')
     print(f'{fetch_states_as_dict()=}')
