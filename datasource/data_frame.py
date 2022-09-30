@@ -189,6 +189,10 @@ class DataFrame():
     def rename_col(self, old_nm, new_nm):
         self.pd_df.rename(columns={old_nm: new_nm}, inplace=True)
 
+    def format_col(self, col_nm, fmt):
+        fmt_str = '{:,' + fmt + '}'
+        self.pd_df[col_nm] = self.pd_df[col_nm].map(fmt_str.format)
+
     def reduce_to_1_col(self, name):
         self.pd_df = self.pd_df[[name]]
 

@@ -445,6 +445,9 @@ class DataSet(object):
         colmn.set_name(new_nm)
         self.dframe.rename_col(old_nm, new_nm)
 
+    def format_col(self, col_nm, fmt):
+        self.dframe.format_col(col_nm, fmt)
+
     def shift_dates(self, period: str):
         """
         Shifts the data sets dates by the given period.
@@ -546,14 +549,6 @@ class DataSet(object):
         for col_nm in self.dframe:
             colmn = self.get_col_by_nm(col_nm)
             colmn.retype(colmn.get_type(), self.dframe)
-
-    def format_cols(self, fmt):
-        for col_nm in self.dframe:
-            # print(f'before {self.dframe[col_nm].get_values()=}')
-            self.dframe[col_nm].apply_func(lambda x: f'{x:{fmt}}')
-            # print(f'after {self.dframe[col_nm].get_values()=}')
-            # why are we setting a type here at all?
-            self.get_col_by_nm(col_nm).set_type(col.PD_STRING)
 
     def _l2s_col(self,
                  col_nm: str,

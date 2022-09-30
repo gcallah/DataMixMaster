@@ -26,6 +26,9 @@ FORMAT = 'format'
 RESAMPLE = 'resample'
 COL_TIS_ORDER = [NAME, TYPE, RESAMPLE, FORMAT, RENAME]
 
+# AQL breaks up datasets into single columns, so we can say that:
+DATA_COL = 0
+
 
 class ColTI(aent.AQLField):
     """
@@ -108,7 +111,7 @@ class FormatColTI(ColTI):
         Applies string format to a DataSet column.
         """
         dset = aent._check_for_data_set(self.name, kwargs)
-        dset.format_cols(self.value)
+        dset.format_col(dset.get_col_name(DATA_COL), self.value)
         return dset
 
 
@@ -122,7 +125,7 @@ class RenameColTI(ColTI):
         """
         # print('In RenameColTI')
         dset = aent._check_for_data_set(self.name, kwargs)
-        dset.rename_col(dset.get_col_name(0), self.value)
+        dset.rename_col(dset.get_col_name(DATA_COL), self.value)
         return dset
 
 
