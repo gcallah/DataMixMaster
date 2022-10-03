@@ -84,6 +84,7 @@ LIST = 'list'
 MAP = 'map'
 REFRESH = 'refresh'
 DATA = 'data'
+DATES = 'dates'
 CREATE = 'create'
 FORM = 'form'
 SIGNUP = '/signup'
@@ -134,7 +135,7 @@ api.add_namespace(account)
 # api.add_namespace(dashboard)
 add_api = Namespace(ADD_API, 'Adding APIs')
 api.add_namespace(add_api)
-api_data = Namespace(APIS, 'Getting data from APIs')
+api_data = Namespace(APIS, 'Getting info about APIs')
 api.add_namespace(api_data)
 report = Namespace(REPORT, 'Specifying and creating a report')
 api.add_namespace(report)
@@ -153,6 +154,7 @@ CATS_W_NS = f'/{API_TYPES}{CATS}'
 COUNTRIES_W_NS = f'/{API_TYPES}{COUNTRIES}'
 KEY_TYPES_W_NS = f'/{API_TYPES}{KEY_TYPES}'
 STYPES_W_NS = f'/{API_TYPES}{STYPES}'
+DATE_RANGE_W_NS = f'/{APIS}/{DATES}'
 MISSING_DATA_W_NS = f'/{API_TYPES}{MDATA_EP}'
 CREATE_API_W_NS = f'/{ADD_API}{CREATE_API}'
 API_FORM_W_NS = f'/{ADD_API}{API_FORM}'
@@ -178,6 +180,7 @@ ENDPOINTS_MAP = {
     'MissingData': f'{MISSING_DATA_W_NS}/{MAP}',
     'CreateReport': CREATE_RPT_W_NS,
     'ReportForm': RPT_FORM_W_NS,
+    'DateRange': DATE_RANGE_W_NS,
 }
 
 # The following is for our tests... don't put an endpoint
@@ -772,6 +775,22 @@ class APIInfo(Resource):
             return {"API info": data_src.to_json()}
         else:
             raise wz.NotFound(f'No data source with {api_id=}')
+
+
+DATE_RANGE = "Date Range"
+
+
+@api_data.route(f'/{DATES}')
+class APIDates(Resource):
+    """
+    Find out start and end dates for a set of APIs.
+    """
+    @api.doc(params={prms.API_IDS: 'Comma separated list of data source IDs'})
+    def get(self):
+        """
+        Return start and end dates for a set of APIs.
+        """
+        return {DATE_RANGE: {prms.START_DATE: None, prms.END_DATE: None}}
 
 
 @api_data.route(f'/{DATA}/<api_id>')

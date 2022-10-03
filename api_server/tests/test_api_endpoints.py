@@ -18,7 +18,8 @@ import data.apis as apis
 import datasource.freq as frq
 import datasource.data_source_repo as dsrc_repo
 import datasource.missing_data as md
-from common.params import API_IDS, KOUKOU_API
+import datasource.time_fmts as tfmt
+from common.params import API_IDS, KOUKOU_API, START_DATE, END_DATE
 import api_server.api_endpoints as ep
 
 NON_EXISTENT_API = -1
@@ -173,6 +174,18 @@ def test_get_api_by_id(api):
         assert resp.status_code == OK
 
 
+def test_get_date_range():
+    print(f'{ep.DATE_RANGE_W_NS}?{API_IDS}={KOUKOU_API}')
+    resp = TEST_CLIENT.get(f'{ep.DATE_RANGE_W_NS}?{API_IDS}={KOUKOU_API}')
+    assert resp.status_code == OK
+    resp_json = resp.get_json()
+    assert ep.DATE_RANGE in resp_json
+    start_date = resp_json[ep.DATE_RANGE][START_DATE]
+    end_date = resp_json[ep.DATE_RANGE][END_DATE]
+    assert start_date is None or tfmt.is_valid_date(start_date)
+    assert end_date is None or tfmt.is_valid_date(end_date)
+
+
 def test_csv_fetch(api):
     if TRAVIS:
         assert True
@@ -205,7 +218,6 @@ def test_get_apis_by_subset(api):
     """
     resp = TEST_CLIENT.get(f'{ep.APIS}?{ep.SUBSET}={apis.TEST_SUBSET}')
     api_dict = resp.get_json()
-    print(f'{api_dict=}')
     assert len(api_dict) > 0
     for api_id in api_dict:
         assert api_dict[api_id][apis.SUBSET][apis.TEST_SUBSET] == 1
