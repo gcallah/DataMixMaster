@@ -136,16 +136,23 @@ def add_data_source(jdata, repo=data_srcs):
     return repo.insert(jdata)
 
 
-def load_data_source(api_id, repo=data_srcs):
+def load_data_source(dsrc_id, repo=data_srcs):
     """
     Loads a data source from the db.
     """
-    return repo.load_one(api_id)
+    return repo.load_one(dsrc_id)
 
 
-def get_ds_freq(api_id: str, repo=data_srcs) -> dict:
-    if api_id in repo:
-        return repo.get_doc(api_id).get_freq()
+def get_ds_freq(dsrc_id: str, repo=data_srcs) -> dict:
+    if dsrc_id in repo:
+        return repo.get_doc(dsrc_id).get_freq()
+    else:
+        return None
+
+
+def get_ds_start_date(dsrc_id: str, repo=data_srcs) -> dict:
+    if dsrc_id in repo:
+        return repo.get_doc(dsrc_id).get_start_date()
     else:
         return None
 

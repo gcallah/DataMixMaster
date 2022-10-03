@@ -179,9 +179,9 @@ def test_get_date_range():
     resp = TEST_CLIENT.get(f'{ep.DATE_RANGE_W_NS}?{API_IDS}={KOUKOU_API}')
     assert resp.status_code == OK
     resp_json = resp.get_json()
-    assert ep.DATE_RANGE in resp_json
-    start_date = resp_json[ep.DATE_RANGE][START_DATE]
-    end_date = resp_json[ep.DATE_RANGE][END_DATE]
+    assert ep.DATE_RANGE_NM in resp_json
+    start_date = resp_json[ep.DATE_RANGE_NM][START_DATE]
+    end_date = resp_json[ep.DATE_RANGE_NM][END_DATE]
     assert start_date is None or tfmt.is_valid_date(start_date)
     assert end_date is None or tfmt.is_valid_date(end_date)
 

@@ -84,7 +84,7 @@ LIST = 'list'
 MAP = 'map'
 REFRESH = 'refresh'
 DATA = 'data'
-DATES = 'dates'
+DATE_RANGE = 'DateRange'
 CREATE = 'create'
 FORM = 'form'
 SIGNUP = '/signup'
@@ -154,7 +154,7 @@ CATS_W_NS = f'/{API_TYPES}{CATS}'
 COUNTRIES_W_NS = f'/{API_TYPES}{COUNTRIES}'
 KEY_TYPES_W_NS = f'/{API_TYPES}{KEY_TYPES}'
 STYPES_W_NS = f'/{API_TYPES}{STYPES}'
-DATE_RANGE_W_NS = f'/{APIS}/{DATES}'
+DATE_RANGE_W_NS = f'/{APIS}/{DATE_RANGE}'
 MISSING_DATA_W_NS = f'/{API_TYPES}{MDATA_EP}'
 CREATE_API_W_NS = f'/{ADD_API}{CREATE_API}'
 API_FORM_W_NS = f'/{ADD_API}{API_FORM}'
@@ -559,7 +559,7 @@ class CountryMap(Resource):
 
 
 @api_types.route(f'{STYPES}/{LIST}')
-class STypes(Resource):
+class Frequencies(Resource):
     """
     This endpoint lists all valid freqs: these are varieties of date
     series our system can handle.
@@ -777,10 +777,10 @@ class APIInfo(Resource):
             raise wz.NotFound(f'No data source with {api_id=}')
 
 
-DATE_RANGE = "Date Range"
+DATE_RANGE_NM = "Date Range"
 
 
-@api_data.route(f'/{DATES}')
+@api_data.route(f'/{DATE_RANGE}')
 class APIDates(Resource):
     """
     Find out start and end dates for a set of APIs.
@@ -789,8 +789,20 @@ class APIDates(Resource):
     def get(self):
         """
         Return start and end dates for a set of APIs.
+        A return a `None` means "use all dates."
+        We are getting `start_date` done first, as that is by far the more
+        important field.
         """
-        return {DATE_RANGE: {prms.START_DATE: None, prms.END_DATE: None}}
+        args = acmn.get_args(request)
+        earliest_start = None
+        latest_end = None
+        for dsrc_id in args[prms.API_IDS].split(','):
+            start_date = dsrc_repo.get_ds_start_date(dsrc_id)
+            if earliest_start is None or start_date < earliest_start:
+                earliest_start = start_date
+        return {DATE_RANGE_NM:
+                {prms.START_DATE: earliest_start,
+                 prms.END_DATE: latest_end}}
 
 
 @api_data.route(f'/{DATA}/<api_id>')
@@ -802,9 +814,6 @@ class APIData(Resource):
         """
         Fetches data from api_id with no processing.
         """
-        # let's see if we need format!
-        # args = acmn.get_args(request)
-        # fmt = args.get(FMT, dfmt.JSON)
         try:
             data = dsrc_repo.get_data_source_data(api_id)
             if not data:

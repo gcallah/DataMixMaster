@@ -8,6 +8,7 @@ import string
 import json
 from datetime import date
 
+import common.params as prms
 import common.to_json as tjs
 import common.form_filler as ff
 
@@ -391,6 +392,9 @@ class DataSource():
 
     def get_id(self):
         return self.flds[API_ID]
+
+    def get_start_date(self):
+        return self.flds.get(prms.START_DATE, None)
 
     def get_freq(self):
         return str(self.flds[STYPE])
