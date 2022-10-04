@@ -363,7 +363,7 @@ class DataSource():
         if CREATE_DATE in flds:
             self.create_date = flds[CREATE_DATE]
         else:
-            self.create_date = date.today().strftime("%d/%m/%Y")
+            self.create_date = date.today().strftime(prms.STD_DATE_FORMAT)
 
     def to_json(self):
         """
