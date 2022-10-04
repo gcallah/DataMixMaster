@@ -12,6 +12,8 @@ import propargs.propargs as pa
 
 API_ID = 'api_id'
 API_IDS = 'api_ids'
+START_DATE = 'start_date'
+END_DATE = 'end_date'
 KOUKOU_API = 'KOUKOU_TEST_API'
 
 
