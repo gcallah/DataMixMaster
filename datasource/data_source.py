@@ -396,6 +396,9 @@ class DataSource():
     def get_start_date(self):
         return self.flds.get(prms.START_DATE, None)
 
+    def get_end_date(self):
+        return self.flds.get(prms.END_DATE, None)
+
     def get_freq(self):
         return str(self.flds[STYPE])
 

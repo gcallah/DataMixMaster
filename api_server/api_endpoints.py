@@ -740,7 +740,7 @@ class APIs(Resource):
     def get(self):
         """
         Responds with a full listing of all active APIs, or
-        filtered by CAT and/or SUBSET if present.
+        filtered by `CAT` and/or `SUBSET` if present.
         """
         args = acmn.get_args(request)
         return dsrc_repo.get_data_sources(cat_code=args.get(CAT),
@@ -790,8 +790,6 @@ class APIDates(Resource):
         """
         Return start and end dates for a set of APIs.
         A return a `None` means "use all dates."
-        We are getting `start_date` done first, as that is by far the more
-        important field.
         """
         args = acmn.get_args(request)
         earliest_start = None
@@ -800,6 +798,9 @@ class APIDates(Resource):
             start_date = dsrc_repo.get_ds_start_date(dsrc_id)
             if earliest_start is None or start_date < earliest_start:
                 earliest_start = start_date
+            end_date = dsrc_repo.get_ds_end_date(dsrc_id)
+            if latest_end is None or end_date > latest_end:
+                latest_end = end_date
         return {DATE_RANGE_NM:
                 {prms.START_DATE: earliest_start,
                  prms.END_DATE: latest_end}}
@@ -920,5 +921,5 @@ def _handle_exception_with_code_and_msg(error):
 
 
 if __name__ == "__main__":
-    log_info("Warning: you should use api.sh to run the server.")
-    app.run(host=LOCAL_HOST, port=DEF_PORT, debug=True)
+    log_info("Warning: you should use local.sh to run the server.")
+    app.run(host=LOCAL_HOST, port=DEF_PORT, threaded=False, processes=1)

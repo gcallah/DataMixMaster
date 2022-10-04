@@ -157,6 +157,13 @@ def get_ds_start_date(dsrc_id: str, repo=data_srcs) -> dict:
         return None
 
 
+def get_ds_end_date(dsrc_id: str, repo=data_srcs) -> dict:
+    if dsrc_id in repo:
+        return repo.get_doc(dsrc_id).get_end_date()
+    else:
+        return None
+
+
 def get_data_source(api_id: str, repo=data_srcs) -> dict:
     """
     We have a `repo` param so we can have test repos.
