@@ -16,6 +16,8 @@ START_DATE = 'start_date'
 END_DATE = 'end_date'
 KOUKOU_API = 'KOUKOU_TEST_API'
 
+STD_DATE_FORMAT = '%Y/%m/%d'
+
 
 def create_props(name, contents=None):
     return pa.PropArgs.create_props('props', prop_dict=contents)
