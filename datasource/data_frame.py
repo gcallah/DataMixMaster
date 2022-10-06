@@ -8,6 +8,7 @@ pandas DataFrame) should be hidden from all the rest of the code.
 import random
 from copy import deepcopy
 import json
+import numpy as np
 import pandas as pd
 
 from data.apis import API_ID
@@ -189,9 +190,19 @@ class DataFrame():
     def rename_col(self, old_nm, new_nm):
         self.pd_df.rename(columns={old_nm: new_nm}, inplace=True)
 
+    def _adj_fmt(self, fmt_str):
+        def _col_formatter(cell):
+            if cell is None or np.isnan(cell) or cell == '':
+                print('in NaN branch')
+                return ''
+            else:
+                return fmt_str.format(cell)
+        return _col_formatter
+
     def format_col(self, col_nm, fmt):
+        print('in format col')
         fmt_str = '{:,' + fmt + '}'
-        self.pd_df[col_nm] = self.pd_df[col_nm].map(fmt_str.format)
+        self.pd_df[col_nm] = self.pd_df[col_nm].map(self._adj_fmt(fmt_str))
 
     def reduce_to_1_col(self, name):
         self.pd_df = self.pd_df[[name]]
