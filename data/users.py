@@ -2,7 +2,8 @@
 This is our interface to our user data.
 """
 from datetime import datetime
-import common.log as lg
+# import common.log as lg
+import common.time_fmts as tfmt
 
 import data.db_connect as dbc
 
@@ -74,8 +75,8 @@ def create_user(email: str, firstname: str, lastname: str,
                         ORG: org,
                         KEY: "",
                         NUM_LOGINS: 0,
-                        LAST_LOGIN: "",
-                        ISSUE_TIME: "",
+                        LAST_LOGIN: tfmt.get_today(),
+                        ISSUE_TIME: tfmt.get_today(),
                         PW_RES_TOK: "",
                         PW_RES_TOK_ISS_TIME: "",
                         PW_RES_SALT: ""})
@@ -107,7 +108,6 @@ def user_exists(user_email: str):
     Returns True is so, else False.
     """
     user = fetch_user(user_email)
-    lg.log_debug(f"{user=}")
     return user is not None
 
 
