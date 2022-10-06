@@ -12,6 +12,8 @@ from dateutil.parser import parse
 
 import numpy as np
 
+import common.params as prms
+
 SECOND = 'S'
 MINUTE = 'Min'
 HOUR = 'H'
@@ -196,6 +198,10 @@ def get_date_fmt(stype):
         or None if date_code is not valid.
     """
     return TYPE_TO_DATE_FORMAT.get(stype.get_unit(), None)
+
+
+def get_today():
+    return dt.date.today().strftime(prms.STD_DATE_FORMAT)
 
 
 def beg_period(

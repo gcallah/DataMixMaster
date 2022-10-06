@@ -20,6 +20,7 @@ PASSWD = 'password'
 ORG = 'org'
 KEY = 'key'
 NUM_LOGINS = 'num_logins'
+LAST_LOGIN = 'last_login'
 ISSUE_TIME = 'issue_time'
 PW_RES_TOK = 'pw_reset_tok'
 PW_RES_TOK_ISS_TIME = 'pw_reset_tok_issue_time'
@@ -73,6 +74,7 @@ def create_user(email: str, firstname: str, lastname: str,
                         ORG: org,
                         KEY: "",
                         NUM_LOGINS: 0,
+                        LAST_LOGIN: "",
                         ISSUE_TIME: "",
                         PW_RES_TOK: "",
                         PW_RES_TOK_ISS_TIME: "",
