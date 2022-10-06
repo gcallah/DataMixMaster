@@ -5,7 +5,8 @@ import pytest
 
 import datetime as dt
 
-import datasource.time_fmts as tfmt
+import common.time_fmts as tfmt
+
 import datasource.date_index as di
 
 BAD_START = dt.datetime(2024, 1, 1)

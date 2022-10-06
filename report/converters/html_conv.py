@@ -11,7 +11,7 @@ from common.html_out import (
     metadata, style
 )
 
-import datasource.time_fmts as tfmt
+import common.time_fmts as tfmt
 import report.data_set as ds
 
 CSS_DIR = os.getenv("CSS_DIR", default="static/css")

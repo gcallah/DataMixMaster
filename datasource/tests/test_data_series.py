@@ -6,9 +6,10 @@ import pytest
 
 import pandas as pd
 
+import common.time_fmts as tfmt
+
 import datasource.col as col
 import datasource.data_series as dsrs
-import datasource.time_fmts as tfmt
 
 
 @pytest.fixture(scope='function')

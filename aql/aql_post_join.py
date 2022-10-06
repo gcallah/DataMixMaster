@@ -3,9 +3,9 @@
 Module dealing with AQL post join instructions.
 """
 
+import common.time_fmts as tfmt
 import datasource.sort_order as sord
 import datasource.data_frame as dfr
-import datasource.time_fmts as tfmt
 import datasource.missing_data as md
 import report.rpt_params as rparam
 import aql.aql_entities as aent

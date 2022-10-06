@@ -10,6 +10,7 @@ import json
 import common.params as prms
 import common.to_json as tjs
 import common.form_filler as ff
+import common.time_fmts as tfmt
 
 import data.apis as apis
 import data.auth as auth
@@ -21,7 +22,6 @@ import datasource.data_repo as repo
 import datasource.domain as dom
 import datasource.dtype as dtyp
 import datasource.freq as frq
-import datasource.time_fmts as tfmt
 import datasource.url_loader as uldr
 
 RAND_ID_LEN = 12

@@ -1,8 +1,6 @@
 """
 Copyright 2021 API MixMaster LLC. All rights reserved.
 Date and time formatting.
-
-Probably this should move to common.
 """
 import time  # don't we wish we could!
 import typing

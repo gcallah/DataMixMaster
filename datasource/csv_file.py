@@ -5,10 +5,11 @@ from random import randint
 
 import common.form_filler as ff
 import common.to_json as tjs
+import common.time_fmts as tfmt
+
 import datasource.data_source as dsrc
 import datasource.file_loader as fldr
 import datasource.csv_source as csvsrc
-import datasource.time_fmts as tfmt
 
 # Constants for importing CSV files.
 BIG_NUM = 1000000000000

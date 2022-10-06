@@ -9,7 +9,7 @@ from random import choice
 
 import pytest
 
-import datasource.time_fmts as tfmt
+import common.time_fmts as tfmt
 
 TEST_RUNS = 20
 BIG_ENOUGH = 2
@@ -65,7 +65,7 @@ def test_two_dig_yr_to_4():
     assert tfmt.two_dig_yr_to_4('01') == '2001'
 
 
-@mock.patch('datasource.time_fmts.now')
+@mock.patch('common.time_fmts.now')
 def test_beg_current_period(mock_now):
     """
     Test that we can get the beginning of the current period.
@@ -85,7 +85,7 @@ def test_period_conv_factor():
     assert year_to_day * day_to_year == 1
 
 
-@mock.patch('datasource.time_fmts.now')
+@mock.patch('common.time_fmts.now')
 def test_pcnt_through_period(mock_now):
     today = dt.date.today()
     mock_now.return_value = dt.datetime(today.year, 6, 1)

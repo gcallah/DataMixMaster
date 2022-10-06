@@ -1,8 +1,8 @@
 """
 Handle the before queries section of an AQL program.
 """
+import common.time_fmts as tfmt
 import datasource.freq as frq
-import datasource.time_fmts as tfmt
 
 import aql.aql_entities as aent
 
