@@ -4,9 +4,12 @@ Tests login.py
 """
 import pytest
 
+import common.time_fmts as tfmt
+
+import data.users as usr
+
 from user_auth.login import login
 from user_auth.tests.helpers import gen_email, TEST_PW, create_test_user
-import data.users as usr
 
 
 def test_login_success():
@@ -15,6 +18,7 @@ def test_login_success():
     """
     user = create_test_user()
     assert login(user[usr.EMAIL], TEST_PW) is not None
+    usr.del_user(user[usr.EMAIL])  # cleanup!
 
 
 def test_login_no_user():
@@ -31,14 +35,17 @@ def test_login_bad_pw():
     """
     user = create_test_user()
     assert login(user[usr.EMAIL], 'wrong password') is None
+    usr.del_user(user[usr.EMAIL])  # cleanup!
 
 
-def test_incr_num_logins():
+def test_record_login():
     """
-    Test that when a user logs-in, we increase the user's login count.
+    Test that when a user logs-in, we record the date.
     """
     user = create_test_user()
     email = user[usr.EMAIL]
-    orig_login_count = usr.fetch_user(email)[usr.NUM_LOGINS]
+    today = tfmt.get_today()
     login(email, TEST_PW)
-    assert usr.fetch_user(email)[usr.NUM_LOGINS] == orig_login_count + 1
+    user = usr.fetch_user(email)
+    assert today in user[usr.LOGINS]
+    usr.del_user(email)  # cleanup!

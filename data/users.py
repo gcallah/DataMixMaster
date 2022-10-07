@@ -1,7 +1,6 @@
 """
 This is our interface to our user data.
 """
-from datetime import datetime
 # import common.log as lg
 import common.time_fmts as tfmt
 
@@ -20,8 +19,7 @@ SALT = 'salt'
 PASSWD = 'password'
 ORG = 'org'
 KEY = 'key'
-NUM_LOGINS = 'num_logins'
-LAST_LOGIN = 'last_login'
+LOGINS = 'logins'
 ISSUE_TIME = 'issue_time'
 PW_RES_TOK = 'pw_reset_tok'
 PW_RES_TOK_ISS_TIME = 'pw_reset_tok_issue_time'
@@ -33,10 +31,6 @@ PAY_PROV_USER_ID = 'pay_prov_user_id'
 
 # In the future, maybe we handle this differently.
 db_nm = dbc.setup_connection(dbc.USER_DB)
-
-
-def now():
-    return datetime.utcnow()
 
 
 def fetch_user(user_email: str):
@@ -74,8 +68,7 @@ def create_user(email: str, firstname: str, lastname: str,
                         SALT: salt,
                         ORG: org,
                         KEY: "",
-                        NUM_LOGINS: 0,
-                        LAST_LOGIN: tfmt.get_today(),
+                        LOGINS: [tfmt.get_today()],
                         ISSUE_TIME: tfmt.get_today(),
                         PW_RES_TOK: "",
                         PW_RES_TOK_ISS_TIME: "",
@@ -124,14 +117,14 @@ def get_user_key(email: str):
         return ''
 
 
-def incr_login(email: str):
+def add_login(email: str):
     """
-    adds 1 to the user's login counter
+    Records a new login.
     """
     user = fetch_user(email)
-    if user and NUM_LOGINS in user:
-        dbc.update_fld(db_nm, USER_COLLECT, {EMAIL: email},
-                       NUM_LOGINS, user.get(NUM_LOGINS, 0) + 1)
+    if user:
+        dbc.append_to_list(db_nm, USER_COLLECT, EMAIL, email,
+                           LOGINS, tfmt.get_today())
 
 
 def update_key(email: str, new_key):
@@ -141,7 +134,7 @@ def update_key(email: str, new_key):
     dbc.update_fld(db_nm, USER_COLLECT, {EMAIL: email},
                    KEY, new_key)
     dbc.update_fld(db_nm, USER_COLLECT, {EMAIL: email},
-                   ISSUE_TIME, now())
+                   ISSUE_TIME, tfmt.now())
 
 
 def update_pw_reset_token(email: str, salt: str, hashed_token: str):
@@ -155,7 +148,7 @@ def update_pw_reset_token(email: str, salt: str, hashed_token: str):
     # TODO: this code should not decide the issue time -
     # that's the user auth code's responsibility
     dbc.update_fld(db_nm, USER_COLLECT, {EMAIL: email},
-                   PW_RES_TOK_ISS_TIME, now())
+                   PW_RES_TOK_ISS_TIME, tfmt.now())
     return hashed_token, email
 
 
