@@ -5,10 +5,13 @@ from random import randint
 
 import common.form_filler as ff
 import common.to_json as tjs
+import common.time_fmts as tfmt
+
+import data.auth as auth
+
 import datasource.data_source as dsrc
 import datasource.file_loader as fldr
 import datasource.csv_source as csvsrc
-import datasource.time_fmts as tfmt
 
 # Constants for importing CSV files.
 BIG_NUM = 1000000000000
@@ -69,8 +72,12 @@ class CsvFileSource(csvsrc.CsvSource):
         """
         We don't write user data files to our DB.
         Return 0 to mean "success" (at doing nothing!)
+        All we do here is check their passphrase.
         """
-        return 0
+        if auth.phrase_ok(type(self).__name__, pass_phrase):
+            return 0
+        else:
+            return dsrc.NO_PERMISSION
 
     def get_data(self):
         """

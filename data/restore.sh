@@ -6,12 +6,19 @@ export LOCAL_MONGO=1
 BKUP_DIR=bkup
 IMP=/usr/local/bin/mongoimport
 
-$IMP --db apiDB --collection categories --drop --file $BKUP_DIR/categories.json
-$IMP --db apiDB --collection APIs --drop --file $BKUP_DIR/APIs.json
-$IMP --db apiDB --collection countries --drop --file $BKUP_DIR/countries.json
-$IMP --db apiDB --collection states --drop --file $BKUP_DIR/states.json
-# also do the test database:
-$IMP --db test_apiDB --collection categories --drop --file $BKUP_DIR/categories.json
-$IMP --db test_apiDB --collection APIs --drop --file $BKUP_DIR/APIs.json
-$IMP --db test_apiDB --collection countries --drop --file $BKUP_DIR/countries.json
-$IMP --db test_apiDB --collection states --drop --file $BKUP_DIR/states.json
+declare -a APICollections=("categories" "APIs" "countries" "states")
+declare -a UserCollections=("auth_keys" "users")
+
+for collection in ${APICollections[@]}; do
+    echo "Restoring $collection"
+    $IMP --db apiDB --collection $collection --drop --file $BKUP_DIR/$collection.json
+    # also do the test database:
+    $IMP --db test_apiDB --collection $collection --drop --file $BKUP_DIR/$collection.json
+done
+
+for collection in ${UserCollections[@]}; do
+    echo "Restoring $collection"
+    $IMP --db userDB --collection $collection --drop --file $BKUP_DIR/$collection.json
+    # also do the test database:
+    $IMP --db test_userDB --collection $collection --drop --file $BKUP_DIR/$collection.json
+done

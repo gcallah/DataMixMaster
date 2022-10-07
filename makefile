@@ -7,6 +7,8 @@ REACT_STATIC_DIR ?= $(DASH_OUT_DIR)/static/react
 nightly_sfa_build: sfa_data
 
 sfa_data: FORCE
+	git submodule init koukou_frontend
+	git submodule update koukou_frontend
 	BUILD_VARIANT='sfa' make web_build
 	cd $(SCRIPTS_DIR); make sfa_data
 	cd $(SFA_DIR); make all_local

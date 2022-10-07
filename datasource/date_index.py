@@ -4,8 +4,8 @@ DateIndex wrapper around Pandas indices.
 """
 import pandas as pd
 
+import common.time_fmts as tfmt
 import datasource.freq as frq
-import datasource.time_fmts as tfmt
 
 
 DEF_DATE_INDEX_NM = 'date'

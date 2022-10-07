@@ -4,8 +4,8 @@ Functions to deal with the primary key of a dataset.
 """
 import pandas as pd
 
+import common.time_fmts as tfmt
 import datasource.dtype as dtyp
-import datasource.time_fmts as tfmt
 
 # db field name:
 PK_NM = 'pk_nm'

@@ -1,8 +1,6 @@
 """
 Copyright 2021 API MixMaster LLC. All rights reserved.
 Date and time formatting.
-
-Probably this should move to common.
 """
 import time  # don't we wish we could!
 import typing
@@ -11,6 +9,8 @@ import datetime as dt
 from dateutil.parser import parse
 
 import numpy as np
+
+import common.params as prms
 
 SECOND = 'S'
 MINUTE = 'Min'
@@ -196,6 +196,10 @@ def get_date_fmt(stype):
         or None if date_code is not valid.
     """
     return TYPE_TO_DATE_FORMAT.get(stype.get_unit(), None)
+
+
+def get_today():
+    return dt.date.today().strftime(prms.STD_DATE_FORMAT)
 
 
 def beg_period(

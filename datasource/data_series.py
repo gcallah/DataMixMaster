@@ -3,12 +3,12 @@ import functools
 import random
 import pandas as pd
 
+import common.time_fmts as tfmt
 import datasource.col as col
 import datasource.dtype as dtyp
 import datasource.date_index as di
 import datasource.primary_key as pk
 import datasource.freq as frq
-import datasource.time_fmts as tfmt
 
 REINDEX_METHOD = 'bfill'
 REINDEX_LIMIT = 1

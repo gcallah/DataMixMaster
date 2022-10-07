@@ -21,12 +21,8 @@ def login(email, password):
 
     """
     if correct_pw(email, password):
-        incr_login(email)
         ret = set_auth_key(email)
+        usr.add_login(email)
         return ret
     else:
         return None
-
-
-def incr_login(email: str):
-    usr.incr_login(email)

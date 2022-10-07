@@ -14,6 +14,8 @@ RECS_TO_TEST = 10  # 10 is arbitrary!
 DEF_FLD = 'fld0'
 DEF_VAL = 'def_val'
 
+LIST_FLD = 'a_list'
+
 NEW_FLD = 'fld1'
 NEW_VAL = 'flooby!'
 
@@ -48,7 +50,7 @@ def a_doc():
     General mongo test fixture.
     Creates one doc, then deletes it after test runs.
     """
-    dbc.insert_doc(TEST_DB, TEST_COLLECT, {DEF_FLD: DEF_VAL})
+    dbc.insert_doc(TEST_DB, TEST_COLLECT, {DEF_FLD: DEF_VAL, LIST_FLD: []})
     yield
     dbc.del_one(TEST_DB, TEST_COLLECT, filters={DEF_FLD: DEF_VAL})
 
@@ -144,6 +146,18 @@ def test_add_fld_to_all(some_docs):
     for i in range(RECS_TO_TEST):
         rec = dbc.fetch_one(TEST_DB, TEST_COLLECT)
         assert rec[NEW_FLD] == NEW_VAL
+
+
+def test_append_to_list(a_doc):
+    """
+    Test appending to an interior doc list.
+    `a_doc` initiliazes an empty list, so our new val should be
+    at `[LIST_FLD][0]`.
+    """
+    dbc.append_to_list(TEST_DB, TEST_COLLECT, DEF_FLD, DEF_VAL,
+                       LIST_FLD, 1)  # any old val will do!
+    rec = dbc.fetch_one(TEST_DB, TEST_COLLECT, filters={DEF_FLD: DEF_VAL})
+    assert rec[LIST_FLD][0] == 1
 
 
 def test_rename_fld(some_docs):

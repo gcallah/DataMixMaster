@@ -228,3 +228,10 @@ def search_collection(db_nm, collect_nm, fld_nm, regex, active=False):
         if append:
             match_list.append(to_json(doc))
     return match_list
+
+
+def append_to_list(db_nm, collect_nm, filter_fld_nm, filter_fld_val,
+                   list_nm, new_list_item):
+    collect = get_collect(db_nm, collect_nm)
+    collect.update_one({filter_fld_nm: filter_fld_val},
+                       {'$push': {list_nm: new_list_item}})

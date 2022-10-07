@@ -6,11 +6,11 @@ for all data sources.
 import random
 import string
 import json
-from datetime import date
 
 import common.params as prms
 import common.to_json as tjs
 import common.form_filler as ff
+import common.time_fmts as tfmt
 
 import data.apis as apis
 import data.auth as auth
@@ -136,16 +136,18 @@ class SourceCol():
         """
         For backwards compatibility!
         """
+        ret = None
         if key == DOMAIN:
-            return self.get_domain()
+            ret = self.get_domain()
         elif key == DROP:
-            return self.get_drop()
+            ret = self.get_drop()
         elif key == RENAME:
-            return self.get_rename()
+            ret = self.get_rename()
         elif key == COL_TYPE:
-            return self.get_col_type()
+            ret = self.get_col_type()
         else:
             raise KeyError(f'Bad col key: {key=}')
+        return ret
 
     def to_json(self):
         """
@@ -363,7 +365,7 @@ class DataSource():
         if CREATE_DATE in flds:
             self.create_date = flds[CREATE_DATE]
         else:
-            self.create_date = date.today().strftime(prms.STD_DATE_FORMAT)
+            self.create_date = tfmt.get_today()
 
     def to_json(self):
         """
