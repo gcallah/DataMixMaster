@@ -4,6 +4,7 @@ This file contains some common MongoDB code.
 import os
 import json
 import pymongo as pm
+from bson.objectid import ObjectId
 import common.log as lg
 import common.env_utils as envu
 from pymongo.server_api import ServerApi
@@ -41,6 +42,8 @@ PA_SETTINGS = {
     CONNECT: os.getenv('MONGO_CONNECT', False),
     MAX_POOL_SIZE: os.getenv('MONGO_MAX_POOL_SIZE', 1),
 }
+
+MONGO_ID_NM = '_id'
 
 REMOTE = "0"
 LOCAL = "1"
@@ -131,6 +134,14 @@ def fetch_one(db_nm, collect_nm, filters={}):
     """
     Fetch one record that meets filters.
     """
+    return client[db_nm][collect_nm].find_one(filters)
+
+
+def fetch_by_id(db_nm, collect_nm, _id):
+    """
+    Fetch the record identified by _id if it exists.
+    """
+    filters = {MONGO_ID_NM: ObjectId(_id)}
     return client[db_nm][collect_nm].find_one(filters)
 
 

@@ -72,6 +72,13 @@ def test_get_db_variant():
     assert db_var == dbc.TEST_PREFIX + dbc.API_DB
 
 
+def test_fetch_by_id(a_doc):
+    rec1 = dbc.fetch_one(TEST_DB, TEST_COLLECT)
+    rec_id = rec1[str(dbc.DB_ID)]
+    rec2 = dbc.fetch_by_id(TEST_DB, TEST_COLLECT, str(rec_id))
+    assert rec1 == rec2
+
+
 def test_select_no_filter(some_docs):
     """
     This should return all records in a collection.
