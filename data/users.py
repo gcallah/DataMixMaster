@@ -1,5 +1,7 @@
 """
 This is our interface to our user data.
+AT PRESENT, the user's id is their email.
+We should not assume that is true forever!
 """
 # import common.log as lg
 import common.time_fmts as tfmt
@@ -33,13 +35,13 @@ PAY_PROV_USER_ID = 'pay_prov_user_id'
 db_nm = dbc.setup_connection(dbc.USER_DB)
 
 
-def fetch_user(user_email: str):
+def fetch_user(user_id: str):
     """
-    Emails must be unique in our db, so we can fetch a unique
-    record based on just email.
+    User IDs must be unique in our db, so we can fetch a unique
+    record based on just user_id.
     """
     return dbc.fetch_one(db_nm, USER_COLLECT,
-                         filters={EMAIL: user_email})
+                         filters={EMAIL: user_id})
 
 
 def fetch_user_by_key(new_key):
@@ -95,86 +97,86 @@ def del_user(email: str):
         return SUCCESS
 
 
-def user_exists(user_email: str):
+def user_exists(user_id: str):
     """
-    Is this email already in the user DB?
+    Is this id already in the user DB?
     Returns True is so, else False.
     """
-    user = fetch_user(user_email)
+    user = fetch_user(user_id)
     return user is not None
 
 
-def get_user_key(email: str):
+def get_user_key(user_id: str):
     """
     Return a key this user can use to "stay logged in."
     (Whatever the app decides that means.)
     Return None if bad credentials.
     """
-    user = fetch_user(email)
+    user = fetch_user(user_id)
     if user:
         return user.get(KEY, "")
     else:
         return ''
 
 
-def add_login(email: str):
+def add_login(user_id: str):
     """
     Records a new login.
     """
-    user = fetch_user(email)
+    user = fetch_user(user_id)
     if user:
-        dbc.append_to_list(db_nm, USER_COLLECT, EMAIL, email,
+        dbc.append_to_list(db_nm, USER_COLLECT, EMAIL, user_id,
                            LOGINS, tfmt.get_today())
 
 
-def update_key(email: str, new_key):
+def update_key(user_id: str, new_key):
     """
     helper for updating a user's given login key
     """
-    dbc.update_fld(db_nm, USER_COLLECT, {EMAIL: email},
+    dbc.update_fld(db_nm, USER_COLLECT, {EMAIL: user_id},
                    KEY, new_key)
-    dbc.update_fld(db_nm, USER_COLLECT, {EMAIL: email},
+    dbc.update_fld(db_nm, USER_COLLECT, {EMAIL: user_id},
                    ISSUE_TIME, tfmt.now())
 
 
-def update_pw_reset_token(email: str, salt: str, hashed_token: str):
+def update_pw_reset_token(user_id: str, salt: str, hashed_token: str):
     """
-    Updates password resets for a given user email
+    Updates password resets for a given user user_id
     """
-    dbc.update_fld(db_nm, USER_COLLECT, {EMAIL: email},
+    dbc.update_fld(db_nm, USER_COLLECT, {EMAIL: user_id},
                    PW_RES_SALT, salt)
-    dbc.update_fld(db_nm, USER_COLLECT, {EMAIL: email},
+    dbc.update_fld(db_nm, USER_COLLECT, {EMAIL: user_id},
                    PW_RES_TOK, hashed_token)
     # TODO: this code should not decide the issue time -
     # that's the user auth code's responsibility
-    dbc.update_fld(db_nm, USER_COLLECT, {EMAIL: email},
+    dbc.update_fld(db_nm, USER_COLLECT, {EMAIL: user_id},
                    PW_RES_TOK_ISS_TIME, tfmt.now())
-    return hashed_token, email
+    return hashed_token, user_id
 
 
-def update_pw(email, salt, hashed_pw):
+def update_pw(user_id, salt, hashed_pw):
     """
-    Updates a user's password (given an email)
+    Updates a user's password (given an user_id)
     and then nullifies the reset salt/token/issue_time
     """
-    dbc.update_fld(db_nm, USER_COLLECT, {EMAIL: email},
+    dbc.update_fld(db_nm, USER_COLLECT, {EMAIL: user_id},
                    SALT, salt)
-    dbc.update_fld(db_nm, USER_COLLECT, {EMAIL: email},
+    dbc.update_fld(db_nm, USER_COLLECT, {EMAIL: user_id},
                    PASSWD, hashed_pw)
     # nullify
-    dbc.update_fld(db_nm, USER_COLLECT, {EMAIL: email},
+    dbc.update_fld(db_nm, USER_COLLECT, {EMAIL: user_id},
                    PW_RES_SALT, "")
-    dbc.update_fld(db_nm, USER_COLLECT, {EMAIL: email},
+    dbc.update_fld(db_nm, USER_COLLECT, {EMAIL: user_id},
                    PW_RES_TOK, "")
-    dbc.update_fld(db_nm, USER_COLLECT, {EMAIL: email},
+    dbc.update_fld(db_nm, USER_COLLECT, {EMAIL: user_id},
                    PW_RES_TOK_ISS_TIME, "")
 
 
-def update_pay_prov_sid(email, session_id):
+def update_pay_prov_sid(user_id, session_id):
     return dbc.update_fld(
         db_nm,
         USER_COLLECT,
-        {EMAIL: email},
+        {EMAIL: user_id},
         PAY_PROV_SID,
         session_id
     )

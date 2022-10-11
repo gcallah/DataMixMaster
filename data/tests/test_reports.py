@@ -1,3 +1,9 @@
+"""
+Test suite for stored reports.
+"""
+
+from copy import deepcopy
+
 import pytest
 
 import data.db_connect as dbc
@@ -5,9 +11,11 @@ import data.reports as rpts
 
 TEST_DB = dbc.API_DB
 
+TEST_QRY_STR = 'report/create?api_ids=200'
+GOOD_USER_ID = 'gcallah@mac.com'
 TEST_RPT = {
-    rpts.QRY_STR: 'report/create?api_ids=200',
-    rpts.USER: 'gcallah@mac.com',
+    rpts.QRY_STR: TEST_QRY_STR,
+    rpts.USER: GOOD_USER_ID,
     rpts.CREATE_DATE: '2022/10/10',
     rpts.EXPIRE_DATE: None,
 }
@@ -18,11 +26,30 @@ def a_rpt():
     """
     Mongo test fixture.
     Creates one rpt, then deletes it after test runs.
+    We deepcopy TEST_RPT so a test adding to the dict
+    does not blow up other tests.
     """
-    dbc.insert_doc(rpts.db_nm, rpts.RPT_COLLECTION, TEST_RPT)
+    test_rpt = deepcopy(TEST_RPT)
+    dbc.insert_doc(rpts.db_nm, rpts.RPT_COLLECTION, test_rpt)
     yield
     dbc.del_one(rpts.db_nm, rpts.RPT_COLLECTION,
                 filters={rpts.QRY_STR: TEST_RPT[rpts.QRY_STR]})
+
+
+def test_create_rpt_bad_user():
+    with pytest.raises(ValueError):
+        rpts.create_rpt(TEST_QRY_STR, 'An invalid user id!')
+
+
+def test_create_rpt_bad_expire():
+    with pytest.raises(ValueError):
+        rpts.create_rpt(TEST_QRY_STR, GOOD_USER_ID,
+                        expire_date='An invalid date!')
+
+
+def test_create_rpt():
+    ret = rpts.create_rpt(TEST_QRY_STR, GOOD_USER_ID, expire_date='2022/10/10')
+    assert ret == dbc.SUCCESS
 
 
 def test_fetch_rpt(a_rpt):
