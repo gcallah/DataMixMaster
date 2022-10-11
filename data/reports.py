@@ -33,6 +33,10 @@ def create_rpt(qry_str: str, user: str, expire_date=None):
     return dbc.insert_doc(db_nm, RPT_COLLECTION, rpt)
 
 
+def del_rpt(rpt_id: str):
+    pass
+
+
 def get_rpt_id(rpt: dict):
     return rpt[str(RPT_ID)]
 
