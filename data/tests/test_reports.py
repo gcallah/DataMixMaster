@@ -3,7 +3,7 @@ import pytest
 import data.db_connect as dbc
 import data.reports as rpts
 
-TEST_DB = dbc.API_DB 
+TEST_DB = dbc.API_DB
 
 TEST_RPT = {
     rpts.QRY_STR: 'report/create?api_ids=200',
@@ -25,8 +25,14 @@ def a_rpt():
                 filters={rpts.QRY_STR: TEST_RPT[rpts.QRY_STR]})
 
 
-def test_fetch_report(a_rpt):
+def test_fetch_rpt(a_rpt):
     rec1 = dbc.fetch_one(rpts.db_nm, rpts.RPT_COLLECTION)
-    rec_id = rec1[str(dbc.DB_ID)]
-    rec2 = rpts.fetch_report(rec_id)
+    rec_id = rpts.get_rpt_id(rec1)
+    rec2 = rpts.fetch_rpt(rec_id)
     assert rec1 == rec2
+
+
+def test_is_rpt_valid(a_rpt):
+    rec1 = dbc.fetch_one(rpts.db_nm, rpts.RPT_COLLECTION,
+                         filters={rpts.QRY_STR: TEST_RPT[rpts.QRY_STR]})
+    assert rpts.is_rpt_valid(rpts.get_rpt_id(rec1))

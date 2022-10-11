@@ -15,7 +15,11 @@ QRY_STR = 'qry_str'
 db_nm = dbc.setup_connection(dbc.API_DB)
 
 
-def fetch_report(rpt_id: str):
+def get_rpt_id(rpt: dict):
+    return rpt[str(RPT_ID)]
+
+
+def fetch_rpt(rpt_id: str):
     """
     rpt_id must be unique in our db, so we can fetch a unique
     record based on just rpt_id.
@@ -28,7 +32,7 @@ def rpt_exists(rpt_id: str):
     Is this email already in the user DB?
     Returns True is so, else False.
     """
-    return fetch_report(rpt_id) is not None
+    return fetch_rpt(rpt_id) is not None
 
 
 def is_rpt_valid(rpt_id: str):
