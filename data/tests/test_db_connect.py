@@ -75,7 +75,7 @@ def test_get_db_variant():
 def test_fetch_by_id(a_doc):
     rec1 = dbc.fetch_one(TEST_DB, TEST_COLLECT)
     rec_id = rec1[str(dbc.DB_ID)]
-    rec2 = dbc.fetch_by_id(TEST_DB, TEST_COLLECT, str(rec_id))
+    rec2 = dbc.fetch_by_id(TEST_DB, TEST_COLLECT, rec_id)
     assert rec1 == rec2
 
 

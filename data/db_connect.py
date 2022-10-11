@@ -137,9 +137,10 @@ def fetch_one(db_nm, collect_nm, filters={}):
     return client[db_nm][collect_nm].find_one(filters)
 
 
-def fetch_by_id(db_nm, collect_nm, _id):
+def fetch_by_id(db_nm, collect_nm, _id: str):
     """
     Fetch the record identified by _id if it exists.
+    We convert the passed in string to an ID for our user.
     """
     filters = {MONGO_ID_NM: ObjectId(_id)}
     return client[db_nm][collect_nm].find_one(filters)
