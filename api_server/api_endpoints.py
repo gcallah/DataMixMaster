@@ -30,7 +30,7 @@ from common.log import log_info
 
 import data.apis as apis
 import data.utils.api_summary as apisum
-# import data.reports as rpts
+import data.reports as rpts
 
 import datasource.domain as dom
 import datasource.freq as frq
@@ -88,6 +88,7 @@ DATA = 'data'
 DATE_RANGE = 'DateRange'
 CREATE = 'create'
 RETRIEVE = 'retrieve'
+SAVE = 'save'
 FORM = 'form'
 SIGNUP = '/signup'
 LOGIN = '/login'
@@ -151,6 +152,7 @@ PW_RESET_TOK_W_NS = f'/{ACCOUNT}{PW_RESET_TOK}'
 RESET_PW_W_NS = f'/{ACCOUNT}{RESET_PW}'
 VALID_KEY_W_NS = f'/{ACCOUNT}{VALID_KEY}'
 CREATE_RPT_W_NS = f'/{REPORT}/{CREATE}'
+SAVE_RPT_W_NS = f'/{REPORT}/{SAVE}'
 RETRIEVE_RPT_W_NS = f'/{REPORT}/{RETRIEVE}'
 RPT_FORM_W_NS = f'/{REPORT}/{FORM}'
 CATS_W_NS = f'/{API_TYPES}{CATS}'
@@ -185,6 +187,7 @@ ENDPOINTS_MAP = {
     'ReportForm': RPT_FORM_W_NS,
     'DateRange': DATE_RANGE_W_NS,
     'RetrieveReport': RETRIEVE_RPT_W_NS,
+    'SaveReport': SAVE_RPT_W_NS,
 }
 
 # The following is for our tests... don't put an endpoint
@@ -221,14 +224,10 @@ class TestAPI(Resource):
         Responds with contents of TEST_JSON.
         Used for KouKou internal testing.
         """
-        print('Getting json file')
         json_file = open(TEST_JSON, 'r')
-        print('Got json file')
         json_str = json_file.read()
-        print(f'Got {json_str=}')
         json_file.close()
         json_data = json.loads(json_str)
-        print(f'Loaded {json_data=}')
         return json_data
 
 
@@ -704,7 +703,6 @@ class ListAPIForms(Resource):
     Find out here!
     """
     def get(self):
-        print('In list API forms')
         return {'Add APIs Menu':
                 adder.get_source_map()}
 
@@ -718,7 +716,6 @@ class APIForm(Resource):
         """
         Fetches form for creating a new API.
         """
-        print('In APIForm')
         return {
             "Add API form": adder.get_form_flds(source),
         }
@@ -892,12 +889,35 @@ class CreateReport(Resource):
                                         + 'temporarily unavailable.')
 
 
+save_rpt_fields = api.model('Save report', {
+    rpts.USER: fields.String,
+    rpts.QRY_STR: fields.String,
+})
+
+
+@report.route(f'/{SAVE}')
+class SaveReport(Resource):
+    """
+    Save a report.
+    """
+    @api.expect(save_rpt_fields)
+    @api.response(HTTPStatus.OK, 'Success')
+    @api.response(HTTPStatus.FORBIDDEN, 'Forbidden')
+    def post(self):
+        """
+        Save a report for later viewing.
+        """
+        pass
+
+
 @report.route(f'/{RETRIEVE}')
 class RetrieveReport(Resource):
     """
     retrieve a report.
     """
-    # @api.doc(params={rpts.RPT_ID: 'ID of the report to retrieve'}),
+    @api.doc(params={rpts.RPT_ID: 'ID of the report to retrieve'})
+    @api.response(HTTPStatus.OK, 'Success')
+    @api.response(HTTPStatus.NOT_FOUND, 'Not Found')
     def get(self):
         """
         Retrieve a report.
