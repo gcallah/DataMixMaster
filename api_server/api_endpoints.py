@@ -28,6 +28,10 @@ import common.params as prms
 from exceptions.exceptions import ExceptionWithCodeAndMsg, APINotFoundError
 from common.log import log_info
 
+import data.apis as apis
+import data.utils.api_summary as apisum
+# import data.reports as rpts
+
 import datasource.domain as dom
 import datasource.freq as frq
 import datasource.primary_key as pk
@@ -38,9 +42,6 @@ import datasource.data_source_repo as dsrc_repo
 import datasource.country_repo as cnt_repo
 import datasource.missing_data as md
 import datasource.sort_order as sord
-
-import data.apis as apis
-import data.utils.api_summary as apisum
 
 import report.data_set as ds
 import report.rpt_params as rparam
@@ -86,6 +87,7 @@ REFRESH = 'refresh'
 DATA = 'data'
 DATE_RANGE = 'DateRange'
 CREATE = 'create'
+RETRIEVE = 'retrieve'
 FORM = 'form'
 SIGNUP = '/signup'
 LOGIN = '/login'
@@ -149,6 +151,7 @@ PW_RESET_TOK_W_NS = f'/{ACCOUNT}{PW_RESET_TOK}'
 RESET_PW_W_NS = f'/{ACCOUNT}{RESET_PW}'
 VALID_KEY_W_NS = f'/{ACCOUNT}{VALID_KEY}'
 CREATE_RPT_W_NS = f'/{REPORT}/{CREATE}'
+RETRIEVE_RPT_W_NS = f'/{REPORT}/{RETRIEVE}'
 RPT_FORM_W_NS = f'/{REPORT}/{FORM}'
 CATS_W_NS = f'/{API_TYPES}{CATS}'
 COUNTRIES_W_NS = f'/{API_TYPES}{COUNTRIES}'
@@ -181,6 +184,7 @@ ENDPOINTS_MAP = {
     'CreateReport': CREATE_RPT_W_NS,
     'ReportForm': RPT_FORM_W_NS,
     'DateRange': DATE_RANGE_W_NS,
+    'RetrieveReport': RETRIEVE_RPT_W_NS,
 }
 
 # The following is for our tests... don't put an endpoint
@@ -886,6 +890,19 @@ class CreateReport(Resource):
         except Exception:  # probably external API down or somefin'
             raise wz.ServiceUnavailable('This service is '
                                         + 'temporarily unavailable.')
+
+
+@report.route(f'/{RETRIEVE}')
+class RetrieveReport(Resource):
+    """
+    retrieve a report.
+    """
+    # @api.doc(params={rpts.RPT_ID: 'ID of the report to retrieve'}),
+    def get(self):
+        """
+        Retrieve a report.
+        """
+        pass
 
 
 RPT_FORM = 'Report form'
