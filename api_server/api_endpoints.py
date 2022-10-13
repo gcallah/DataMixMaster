@@ -593,7 +593,7 @@ class FreqMap(Resource):
         Returns a map of freqs to their meaning.
         """
         freq_map = frq.get_freq_map().copy()
-        args = acmn.get_args(request)
+        args = acmn.get_args_from_req(request)
         if prms.API_IDS in args:
             seen_freqs = []
             for dsrc_id in args[prms.API_IDS].split(','):
@@ -748,7 +748,7 @@ class APIs(Resource):
         Responds with a full listing of all active APIs, or
         filtered by `CAT` and/or `SUBSET` if present.
         """
-        args = acmn.get_args(request)
+        args = acmn.get_args_from_req(request)
         return dsrc_repo.get_data_sources(cat_code=args.get(CAT),
                                           subset=args.get(SUBSET))
 
@@ -797,7 +797,7 @@ class APIDates(Resource):
         Return start and end dates for a set of APIs.
         A return a `None` means "use all dates."
         """
-        args = acmn.get_args(request)
+        args = acmn.get_args_from_req(request)
         earliest_start = None
         latest_end = None
         for dsrc_id in args[prms.API_IDS].split(','):
@@ -848,7 +848,7 @@ class APISearch(Resource):
         """
         Responds with all APIs where the name contains the search string.
         """
-        args = acmn.get_args(request)
+        args = acmn.get_args_from_req(request)
         return apis.search_APIs(args.get(SEARCH_FOR))
 
 
@@ -886,7 +886,7 @@ class CreateReport(Resource):
         Create a report.
         """
         try:
-            args = acmn.get_args(request)
+            args = acmn.get_args_from_req(request)
             return rq.handle_fetch_req(args, as_subprocess=False)
         except APINotFoundError:
             raise wz.NotFound('One or more data source is not found.')
@@ -935,7 +935,7 @@ class RetrieveReport(Resource):
         """
         Retrieve a report.
         """
-        args = acmn.get_args(request)
+        args = acmn.get_args_from_req(request)
         print(f'{args=}')
         rpt_id = args.get(rpts.RPT_ID)
         ret = rpts.fetch_rpt(rpt_id)
