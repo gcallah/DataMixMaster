@@ -15,12 +15,17 @@ from io import StringIO
 import pytest
 
 import common.time_fmts as tfmt
+from common.params import API_IDS, KOUKOU_API, START_DATE, END_DATE
+
 import data.apis as apis
 import data.reports as rpts
+
 import datasource.freq as frq
 import datasource.data_source_repo as dsrc_repo
 import datasource.missing_data as md
-from common.params import API_IDS, KOUKOU_API, START_DATE, END_DATE
+
+import user_auth as ua
+
 import api_server.api_endpoints as ep
 
 NON_EXISTENT_API = -1
@@ -260,11 +265,10 @@ def create_user():
     signup_flds = copy.deepcopy(ep.SAMPLE_SIGNUP_FLDS)
     email = gen_email()
     signup_flds[ep.EMAIL] = email
-    TEST_CLIENT.post(ep.SIGNUP_W_NS, json=signup_flds)
+    ua.signup(signup_flds)
     return email
 
 
-@pytest.mark.skip("This test can't keep inserting the same user!")
 def test_login_success():
     """
     Tests if a login that ought to be good is successful.
