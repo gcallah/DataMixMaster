@@ -16,6 +16,7 @@ import pytest
 
 import common.time_fmts as tfmt
 import data.apis as apis
+import data.reports as rpts
 import datasource.freq as frq
 import datasource.data_source_repo as dsrc_repo
 import datasource.missing_data as md
@@ -223,6 +224,18 @@ def test_get_apis_by_subset(api):
         assert api_dict[api_id][apis.SUBSET][apis.TEST_SUBSET] == 1
 
 
+def test_save_report():
+    """
+    Tests a successful login.
+    """
+    rpt_flds = {
+        rpts.USER: 'gcallah@mac.com',
+        rpts.QRY_PARAMS: 'api_ids=200',
+    }
+    resp = TEST_CLIENT.post(ep.SAVE_RPT_W_NS, json=rpt_flds)
+    assert resp.status_code == HTTPStatus.OK
+
+
 # big enough we're never going to get it twice in our lives:
 BIG_INT = 1000000000
 
@@ -247,13 +260,14 @@ def create_user():
     signup_flds = copy.deepcopy(ep.SAMPLE_SIGNUP_FLDS)
     email = gen_email()
     signup_flds[ep.EMAIL] = email
-    response = TEST_CLIENT.post(ep.SIGNUP_W_NS, json=signup_flds)
+    TEST_CLIENT.post(ep.SIGNUP_W_NS, json=signup_flds)
     return email
 
 
+@pytest.mark.skip("This test can't keep inserting the same user!")
 def test_login_success():
     """
-    Tests a successful login.
+    Tests if a login that ought to be good is successful.
     """
     email = create_user()
     login_flds = {

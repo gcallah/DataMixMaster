@@ -460,7 +460,7 @@ DSRC_COMMON_FLDS = [
     },
     {
         ff.FLD_NM: UNITS,
-        ff.QSTN: 'What are the units?',
+        ff.QSTN: 'What are the units',
     },
     {
         ff.FLD_NM: DESCR,

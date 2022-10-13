@@ -11,10 +11,10 @@ import data.reports as rpts
 
 TEST_DB = dbc.API_DB
 
-TEST_QRY_STR = 'report/create?api_ids=200'
+TEST_QRY_PARAMS = 'api_ids=200'
 GOOD_USER_ID = 'gcallah@mac.com'
 TEST_RPT = {
-    rpts.QRY_STR: TEST_QRY_STR,
+    rpts.QRY_PARAMS: TEST_QRY_PARAMS,
     rpts.USER: GOOD_USER_ID,
     rpts.CREATE_DATE: '2022/10/10',
     rpts.EXPIRE_DATE: None,
@@ -33,25 +33,25 @@ def a_rpt():
     dbc.insert_doc(rpts.db_nm, rpts.RPT_COLLECTION, test_rpt)
     yield
     dbc.del_one(rpts.db_nm, rpts.RPT_COLLECTION,
-                filters={rpts.QRY_STR: TEST_RPT[rpts.QRY_STR]})
+                filters={rpts.QRY_PARAMS: TEST_RPT[rpts.QRY_PARAMS]})
 
 
 def test_create_rpt_bad_user():
     with pytest.raises(ValueError):
-        rpts.create_rpt(TEST_QRY_STR, 'An invalid user id!')
+        rpts.create_rpt(TEST_QRY_PARAMS, 'An invalid user id!')
 
 
 def test_create_rpt_bad_expire():
     with pytest.raises(ValueError):
-        rpts.create_rpt(TEST_QRY_STR, GOOD_USER_ID,
+        rpts.create_rpt(TEST_QRY_PARAMS, GOOD_USER_ID,
                         expire_date='An invalid date!')
 
 
 def test_create_rpt():
-    ret = rpts.create_rpt(TEST_QRY_STR, GOOD_USER_ID, expire_date='2022/10/10')
+    ret = rpts.create_rpt(TEST_QRY_PARAMS, GOOD_USER_ID, expire_date='2022/10/10')
     assert ret == dbc.SUCCESS
     dbc.del_one(rpts.db_nm, rpts.RPT_COLLECTION,
-                filters={rpts.QRY_STR: TEST_RPT[rpts.QRY_STR]})
+                filters={rpts.QRY_PARAMS: TEST_RPT[rpts.QRY_PARAMS]})
 
 
 def test_fetch_rpt(a_rpt):
@@ -63,5 +63,5 @@ def test_fetch_rpt(a_rpt):
 
 def test_is_rpt_valid(a_rpt):
     rec1 = dbc.fetch_one(rpts.db_nm, rpts.RPT_COLLECTION,
-                         filters={rpts.QRY_STR: TEST_RPT[rpts.QRY_STR]})
+                         filters={rpts.QRY_PARAMS: TEST_RPT[rpts.QRY_PARAMS]})
     assert rpts.is_rpt_valid(rpts.get_rpt_id(rec1))

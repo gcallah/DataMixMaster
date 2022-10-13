@@ -11,23 +11,23 @@ RPT_ID = '_id'
 USER = 'user'
 CREATE_DATE = 'create_date'
 EXPIRE_DATE = 'expire_date'
-QRY_STR = 'qry_str'
+QRY_PARAMS = 'qry_params'
 
 
 # In the future, maybe we handle this differently.
 db_nm = dbc.setup_connection(dbc.API_DB)
 
 
-def create_rpt(qry_str: str, user: str, expire_date=None):
+def create_rpt(qry_params: str, user: str, expire_date=None):
     rpt = {}
     # We probably should validate the query string somehow.
-    rpt[QRY_STR] = qry_str
+    rpt[QRY_PARAMS] = qry_params
     if not usr.user_exists(user):
         raise ValueError(f'Invalid {user=}')
     rpt[USER] = user
     rpt[CREATE_DATE] = tfmt.get_today()
     # If we have an expire_date, it must be a date!
-    if expire_date is not None and not tfmt.is_valid_date(expire_date):
+    if expire_date and not tfmt.is_valid_date(expire_date):
         raise ValueError(f'Invalid {expire_date=}')
     rpt[EXPIRE_DATE] = expire_date
     return dbc.insert_doc(db_nm, RPT_COLLECTION, rpt)

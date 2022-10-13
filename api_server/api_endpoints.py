@@ -428,6 +428,8 @@ class ReqPwReset(Resource):
     Handles requests for a token to reset a user's password.
     """
     @api.expect(req_pw_reset_fields)
+    @api.response(HTTPStatus.OK, 'Success')
+    @api.response(HTTPStatus.NOT_ACCEPTABLE, 'Not acceptable')
     def post(self):
         """
         Sends password reset link to user.
@@ -451,6 +453,8 @@ class ResetPw(Resource):
     Code for resetting a password.
     """
     @api.expect(reset_pw_fields)
+    @api.response(HTTPStatus.OK, 'Success')
+    @api.response(HTTPStatus.NOT_ACCEPTABLE, 'Not acceptable')
     def patch(self):
         """
         Resets the user's password if they have a valid token.
@@ -668,8 +672,9 @@ class AddNewDataSource(Resource):
     """
     Add a new data source to the db.
     """
-    @api.response(200, 'Success')
-    @api.response(400, 'Validation Error')
+    @api.response(HTTPStatus.OK, 'Success')
+    @api.response(HTTPStatus.FORBIDDEN, 'Forbidden')
+    @api.response(HTTPStatus.NOT_ACCEPTABLE, 'Not acceptable')
     @api.expect(NEW_DS_FLDS)
     def put(self, source):
         """
@@ -890,8 +895,9 @@ class CreateReport(Resource):
 
 
 save_rpt_fields = api.model('Save report', {
+    rpts.QRY_PARAMS: fields.String,
     rpts.USER: fields.String,
-    rpts.QRY_STR: fields.String,
+    rpts.EXPIRE_DATE: fields.String,
 })
 
 
@@ -902,12 +908,18 @@ class SaveReport(Resource):
     """
     @api.expect(save_rpt_fields)
     @api.response(HTTPStatus.OK, 'Success')
-    @api.response(HTTPStatus.FORBIDDEN, 'Forbidden')
+    @api.response(HTTPStatus.NOT_ACCEPTABLE, 'Not acceptable')
     def post(self):
         """
         Save a report for later viewing.
         """
-        pass
+        prms = request.json  # just to reduce clutter!
+        try:
+            rpts.create_rpt(prms[rpts.QRY_PARAMS],
+                            prms[rpts.USER],
+                            prms.get(rpts.EXPIRE_DATE, None))
+        except ValueError as err:
+            raise wz.NotAcceptable(f'Save report error: {err=}')
 
 
 @report.route(f'/{RETRIEVE}')
