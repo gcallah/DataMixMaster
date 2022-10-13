@@ -24,8 +24,6 @@ import datasource.freq as frq
 import datasource.data_source_repo as dsrc_repo
 import datasource.missing_data as md
 
-import user_auth as ua
-
 import api_server.api_endpoints as ep
 
 NON_EXISTENT_API = -1
@@ -265,7 +263,7 @@ def create_user():
     signup_flds = copy.deepcopy(ep.SAMPLE_SIGNUP_FLDS)
     email = gen_email()
     signup_flds[ep.EMAIL] = email
-    ua.signup(signup_flds)
+    ep.signup(signup_flds)
     return email
 
 

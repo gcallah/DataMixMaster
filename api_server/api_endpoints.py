@@ -380,6 +380,13 @@ SAMPLE_SIGNUP_FLDS = {
 }
 
 
+def signup(req_json):
+    """
+    Little func to share with tests.
+    """
+    return ua.signup(req_json)
+
+
 @account.route(SIGNUP)
 class SignUp(Resource):
     """
@@ -390,7 +397,7 @@ class SignUp(Resource):
         """
         Create user and return an auth key.
         """
-        return ua.signup(request.json)
+        return signup(request.json)
 
 
 login_fields = api.model('Login', {
