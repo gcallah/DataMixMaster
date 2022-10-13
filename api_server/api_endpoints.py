@@ -945,9 +945,11 @@ class RetrieveReport(Resource):
         args = acmn.get_args_from_req(request)
         print(f'{args=}')
         rpt_id = args.get(rpts.RPT_ID)
-        ret = rpts.fetch_rpt(rpt_id)
-        if ret is None:
+        rpt_specs = rpts.fetch_rpt(rpt_id)
+        if rpt_specs is None:
             raise wz.NotFound(f'Report ID {rpt_id} is not in our DB.')
+        args = acmn.get_args_from_str(rpt_specs[rpts.QRY_PARAMS])
+        return rq.handle_fetch_req(args, as_subprocess=False)
 
 
 RPT_FORM = 'Report form'
