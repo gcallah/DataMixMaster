@@ -46,7 +46,11 @@ def fetch_rpt(rpt_id: str):
     rpt_id must be unique in our db, so we can fetch a unique
     record based on just rpt_id.
     """
-    return dbc.fetch_by_id(db_nm, RPT_COLLECTION, rpt_id)
+    try:
+        return dbc.fetch_by_id(db_nm, RPT_COLLECTION, rpt_id)
+    except Exception as err:
+        print(err)
+        return None
 
 
 def rpt_exists(rpt_id: str):

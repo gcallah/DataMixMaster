@@ -886,7 +886,8 @@ class CreateReport(Resource):
         Create a report.
         """
         try:
-            return rq.handle_fetch_req(request, as_subprocess=False)
+            args = acmn.get_args(request)
+            return rq.handle_fetch_req(args, as_subprocess=False)
         except APINotFoundError:
             raise wz.NotFound('One or more data source is not found.')
         except Exception:  # probably external API down or somefin'
@@ -934,7 +935,12 @@ class RetrieveReport(Resource):
         """
         Retrieve a report.
         """
-        pass
+        args = acmn.get_args(request)
+        print(f'{args=}')
+        rpt_id = args.get(rpts.RPT_ID)
+        ret = rpts.fetch_rpt(rpt_id)
+        if ret is None:
+            raise wz.NotFound(f'Report ID {rpt_id} is not in our DB.')
 
 
 RPT_FORM = 'Report form'
