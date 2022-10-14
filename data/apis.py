@@ -152,7 +152,7 @@ def create_api(api_flds):
 
     If an API already has the given code, return API_EXISTS.
     Freq errors should be checked before calling this!
-    Otherwise, return SUCCESS
+    Otherwise, return DB ID of new record.
     """
     lg.log_debug(f'{api_flds=}')
     if API_exists(api_flds[API_ID]):
@@ -161,7 +161,6 @@ def create_api(api_flds):
     elif not cats.cat_exists(api_flds[CAT_CODE]):
         return INVALID_CAT_CODE
     else:
-        # This code assumes the insert works... we might want to check!
         return dbc.insert_doc(db_nm, API_COLLECT, api_flds)
 
 

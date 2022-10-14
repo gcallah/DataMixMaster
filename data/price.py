@@ -31,8 +31,7 @@ def fetch_price(price_id: str):
     Emails must be unique in our db, so we can fetch a unique
     record based on just email.
     """
-    return dbc.fetch_one(db_nm, PRICE_COLLECT,
-                         filters={PRICE_ID: price_id})
+    return dbc.fetch_one(db_nm, PRICE_COLLECT, filters={PRICE_ID: price_id})
 
 
 def price_exists(price_id: str):

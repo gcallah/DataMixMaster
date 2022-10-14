@@ -65,9 +65,8 @@ def create_tier(tier_id: str, price_id: str, pay_prov_id: str, tier_nm: str):
     if tier_exists(tier_id):
         return TIER_EXISTS
     else:
-        dbc.insert_doc(db_nm, TIER_COLLECT,
-                       {TIER_ID: tier_id,
-                        PRICE_ID: price_id,
-                        PAY_PROV_ID: pay_prov_id,
-                        TIER_NM: tier_nm})
-        return SUCCESS
+        return dbc.insert_doc(db_nm, TIER_COLLECT,
+                              {TIER_ID: tier_id,
+                               PRICE_ID: price_id,
+                               PAY_PROV_ID: pay_prov_id,
+                               TIER_NM: tier_nm})

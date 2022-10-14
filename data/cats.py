@@ -66,10 +66,7 @@ def create_cat(code: str, nm: str):
     if cat_exists(code):
         return CAT_EXISTS
     else:
-        dbc.insert_doc(db_nm, CAT_COLLECT,
-                       {CAT_CODE: code,
-                        CAT_NM: nm})
-        return SUCCESS
+        return dbc.insert_doc(db_nm, CAT_COLLECT, {CAT_CODE: code, CAT_NM: nm})
 
 
 def del_cat(code: str):
@@ -82,8 +79,7 @@ def del_cat(code: str):
     if not cat_exists(code):
         return CAT_DOESNT_EXIST
     else:
-        dbc.del_one(db_nm, CAT_COLLECT,
-                    {CAT_CODE: code})
+        dbc.del_one(db_nm, CAT_COLLECT, {CAT_CODE: code})
         return SUCCESS
 
 

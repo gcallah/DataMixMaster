@@ -28,6 +28,10 @@ import common.params as prms
 from exceptions.exceptions import ExceptionWithCodeAndMsg, APINotFoundError
 from common.log import log_info
 
+import data.apis as apis
+import data.utils.api_summary as apisum
+import data.reports as rpts
+
 import datasource.domain as dom
 import datasource.freq as frq
 import datasource.primary_key as pk
@@ -39,11 +43,9 @@ import datasource.country_repo as cnt_repo
 import datasource.missing_data as md
 import datasource.sort_order as sord
 
-import data.apis as apis
-import data.utils.api_summary as apisum
-
 import report.data_set as ds
 import report.rpt_params as rparam
+
 import api_server.api_common as acmn
 from api_server.client import get_page
 import api_server.run_query as rq
@@ -84,8 +86,11 @@ LIST = 'list'
 MAP = 'map'
 REFRESH = 'refresh'
 DATA = 'data'
-DATE_RANGE = 'DateRange'
+DATE_RANGE = rparam.DATE_RANGE
+STYPES = rparam.STYPES
 CREATE = 'create'
+RETRIEVE = 'retrieve'
+SAVE = 'save'
 FORM = 'form'
 SIGNUP = '/signup'
 LOGIN = '/login'
@@ -96,7 +101,6 @@ APISEARCH = '/search'
 CATS = '/Categories'
 TEST_API = '/TestAPI/'
 COUNTRIES = '/Countries'
-STYPES = '/STypes'
 KEY_TYPES = '/KeyTypes'
 DOMAINS = '/Domains'
 MDATA_EP = '/MissingData'
@@ -149,6 +153,8 @@ PW_RESET_TOK_W_NS = f'/{ACCOUNT}{PW_RESET_TOK}'
 RESET_PW_W_NS = f'/{ACCOUNT}{RESET_PW}'
 VALID_KEY_W_NS = f'/{ACCOUNT}{VALID_KEY}'
 CREATE_RPT_W_NS = f'/{REPORT}/{CREATE}'
+SAVE_RPT_W_NS = f'/{REPORT}/{SAVE}'
+RETRIEVE_RPT_W_NS = f'/{REPORT}/{RETRIEVE}'
 RPT_FORM_W_NS = f'/{REPORT}/{FORM}'
 CATS_W_NS = f'/{API_TYPES}{CATS}'
 COUNTRIES_W_NS = f'/{API_TYPES}{COUNTRIES}'
@@ -181,6 +187,8 @@ ENDPOINTS_MAP = {
     'CreateReport': CREATE_RPT_W_NS,
     'ReportForm': RPT_FORM_W_NS,
     'DateRange': DATE_RANGE_W_NS,
+    'RetrieveReport': RETRIEVE_RPT_W_NS,
+    'SaveReport': SAVE_RPT_W_NS,
 }
 
 # The following is for our tests... don't put an endpoint
@@ -217,14 +225,10 @@ class TestAPI(Resource):
         Responds with contents of TEST_JSON.
         Used for KouKou internal testing.
         """
-        print('Getting json file')
         json_file = open(TEST_JSON, 'r')
-        print('Got json file')
         json_str = json_file.read()
-        print(f'Got {json_str=}')
         json_file.close()
         json_data = json.loads(json_str)
-        print(f'Loaded {json_data=}')
         return json_data
 
 
@@ -377,6 +381,13 @@ SAMPLE_SIGNUP_FLDS = {
 }
 
 
+def signup(req_json):
+    """
+    Little func to share with tests.
+    """
+    return ua.signup(req_json)
+
+
 @account.route(SIGNUP)
 class SignUp(Resource):
     """
@@ -387,7 +398,7 @@ class SignUp(Resource):
         """
         Create user and return an auth key.
         """
-        return ua.signup(request.json)
+        return signup(request.json)
 
 
 login_fields = api.model('Login', {
@@ -425,6 +436,8 @@ class ReqPwReset(Resource):
     Handles requests for a token to reset a user's password.
     """
     @api.expect(req_pw_reset_fields)
+    @api.response(HTTPStatus.OK, 'Success')
+    @api.response(HTTPStatus.NOT_ACCEPTABLE, 'Not acceptable')
     def post(self):
         """
         Sends password reset link to user.
@@ -448,6 +461,8 @@ class ResetPw(Resource):
     Code for resetting a password.
     """
     @api.expect(reset_pw_fields)
+    @api.response(HTTPStatus.OK, 'Success')
+    @api.response(HTTPStatus.NOT_ACCEPTABLE, 'Not acceptable')
     def patch(self):
         """
         Resets the user's password if they have a valid token.
@@ -586,7 +601,7 @@ class FreqMap(Resource):
         Returns a map of freqs to their meaning.
         """
         freq_map = frq.get_freq_map().copy()
-        args = acmn.get_args(request)
+        args = acmn.get_args_from_req(request)
         if prms.API_IDS in args:
             seen_freqs = []
             for dsrc_id in args[prms.API_IDS].split(','):
@@ -665,8 +680,9 @@ class AddNewDataSource(Resource):
     """
     Add a new data source to the db.
     """
-    @api.response(200, 'Success')
-    @api.response(400, 'Validation Error')
+    @api.response(HTTPStatus.OK, 'Success')
+    @api.response(HTTPStatus.FORBIDDEN, 'Forbidden')
+    @api.response(HTTPStatus.NOT_ACCEPTABLE, 'Not acceptable')
     @api.expect(NEW_DS_FLDS)
     def put(self, source):
         """
@@ -700,7 +716,6 @@ class ListAPIForms(Resource):
     Find out here!
     """
     def get(self):
-        print('In list API forms')
         return {'Add APIs Menu':
                 adder.get_source_map()}
 
@@ -714,7 +729,6 @@ class APIForm(Resource):
         """
         Fetches form for creating a new API.
         """
-        print('In APIForm')
         return {
             "Add API form": adder.get_form_flds(source),
         }
@@ -742,7 +756,7 @@ class APIs(Resource):
         Responds with a full listing of all active APIs, or
         filtered by `CAT` and/or `SUBSET` if present.
         """
-        args = acmn.get_args(request)
+        args = acmn.get_args_from_req(request)
         return dsrc_repo.get_data_sources(cat_code=args.get(CAT),
                                           subset=args.get(SUBSET))
 
@@ -791,7 +805,7 @@ class APIDates(Resource):
         Return start and end dates for a set of APIs.
         A return a `None` means "use all dates."
         """
-        args = acmn.get_args(request)
+        args = acmn.get_args_from_req(request)
         earliest_start = None
         latest_end = None
         for dsrc_id in args[prms.API_IDS].split(','):
@@ -842,7 +856,7 @@ class APISearch(Resource):
         """
         Responds with all APIs where the name contains the search string.
         """
-        args = acmn.get_args(request)
+        args = acmn.get_args_from_req(request)
         return apis.search_APIs(args.get(SEARCH_FOR))
 
 
@@ -880,12 +894,63 @@ class CreateReport(Resource):
         Create a report.
         """
         try:
-            return rq.handle_fetch_req(request, as_subprocess=False)
+            args = acmn.get_args_from_req(request)
+            return rq.handle_fetch_req(args, as_subprocess=False)
         except APINotFoundError:
             raise wz.NotFound('One or more data source is not found.')
         except Exception:  # probably external API down or somefin'
             raise wz.ServiceUnavailable('This service is '
                                         + 'temporarily unavailable.')
+
+
+save_rpt_fields = api.model('Save report', {
+    rpts.QRY_PARAMS: fields.String,
+    rpts.USER: fields.String,
+    rpts.EXPIRE_DATE: fields.String,
+})
+
+
+@report.route(f'/{SAVE}')
+class SaveReport(Resource):
+    """
+    Save a report.
+    """
+    @api.expect(save_rpt_fields)
+    @api.response(HTTPStatus.OK, 'Success')
+    @api.response(HTTPStatus.NOT_ACCEPTABLE, 'Not acceptable')
+    def post(self):
+        """
+        Save a report for later viewing.
+        """
+        prms = request.json  # just to reduce clutter!
+        try:
+            return rpts.create_rpt(prms[rpts.QRY_PARAMS],
+                                   prms[rpts.USER],
+                                   prms.get(rpts.EXPIRE_DATE, None))
+        except ValueError as err:
+            raise wz.NotAcceptable(f'Save report error: {err=}')
+
+
+@report.route(f'/{RETRIEVE}')
+class RetrieveReport(Resource):
+    """
+    retrieve a report.
+    """
+    @api.doc(params={rpts.RPT_ID: 'ID of the report to retrieve'})
+    @api.response(HTTPStatus.OK, 'Success')
+    @api.response(HTTPStatus.NOT_FOUND, 'Not Found')
+    def get(self):
+        """
+        Retrieve a report.
+        """
+        args = acmn.get_args_from_req(request)
+        print(f'{args=}')
+        rpt_id = args.get(rpts.RPT_ID)
+        rpt_specs = rpts.fetch_rpt(rpt_id)
+        if rpt_specs is None:
+            raise wz.NotFound(f'Report ID {rpt_id} is not in our DB.')
+        args = acmn.get_args_from_str(rpt_specs[rpts.QRY_PARAMS])
+        return rq.handle_fetch_req(args, as_subprocess=False)
 
 
 RPT_FORM = 'Report form'

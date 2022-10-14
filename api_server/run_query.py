@@ -8,14 +8,13 @@ itself.
 import os
 from pathlib import Path
 
-from flask import Response, make_response, Request
+from flask import Response, make_response
 
 from common.str_utils import is_true
 import datasource.sort_order as sord
 import report.data_set as ds
 import report.rpt_params as rparam
 import report.rpt as rpt
-import api_server.api_common as acmn
 
 import api_server.proc_req as pr
 
@@ -40,13 +39,12 @@ START_DATE = rparam.START_DATE
 END_DATE = rparam.END_DATE
 
 
-def handle_fetch_req(request: Request, as_subprocess=False):
+def handle_fetch_req(args: dict, as_subprocess=False):
     """
     Handle requests to fetch data.
     We used to run this as a subprocess... no more! The flag
     can be removed whenever...
     """
-    args = acmn.get_args(request)
     sort_order = args.get(SORT, sord.get_def_order())
     dset = fetch(args, as_subprocess)
     title = args.get(TITLE)

@@ -18,8 +18,7 @@ FEATURE = 'feature'
 
 def fetch_auth_key(auth_key: str):
     """
-    Emails must be unique in our db, so we can fetch a unique
-    record based on just email.
+    Fetch a record based upon a unique auth key.
     """
     db_nm = dbc.setup_connection(dbc.USER_DB)
     return dbc.fetch_one(db_nm, AUTH_COLLECTION,
@@ -28,7 +27,7 @@ def fetch_auth_key(auth_key: str):
 
 def key_exists(auth_key: str):
     """
-    Is this email already in the user DB?
+    Is this auth key already in the user DB?
     Returns True is so, else False.
     """
     return fetch_auth_key(auth_key) is not None
