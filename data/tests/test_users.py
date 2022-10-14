@@ -56,7 +56,7 @@ def test_create_user():
     ret = usr.create_user(KNOWN_TEST_USER, TEST_FN,
                           TEST_LN, VALID_PASSWD,
                           TEST_SALT, TEST_ORG)
-    assert ret == usr.SUCCESS
+    assert ret is not None
     usr.del_user(KNOWN_TEST_USER)
 
 

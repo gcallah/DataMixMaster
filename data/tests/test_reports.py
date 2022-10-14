@@ -49,7 +49,7 @@ def test_create_rpt_bad_expire():
 
 def test_create_rpt():
     ret = rpts.create_rpt(TEST_QRY_PARAMS, GOOD_USER_ID, expire_date='2022/10/10')
-    assert ret == dbc.SUCCESS
+    assert ret is not None
     dbc.del_one(rpts.db_nm, rpts.RPT_COLLECTION,
                 filters={rpts.QRY_PARAMS: TEST_RPT[rpts.QRY_PARAMS]})
 

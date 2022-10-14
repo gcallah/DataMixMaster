@@ -207,11 +207,11 @@ def rename(db_nm: str, collect_nm: str, nm_map: dict):
 
 
 def insert_doc(db_nm, collect_nm, doc):
+    """
+    Returns the str() of the inserted ID, or None on failure.
+    """
     ret = client[db_nm][collect_nm].insert_one(doc)
-    if ret.inserted_id is None:
-        return FAILURE
-    else:
-        return SUCCESS
+    return str(ret.inserted_id)
 
 
 def add_fld_to_all(db_nm, collect_nm, new_fld, value):

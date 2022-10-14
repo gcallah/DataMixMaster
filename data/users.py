@@ -62,22 +62,21 @@ def create_user(email: str, firstname: str, lastname: str,
     if user_exists(email):
         return EMAIL_EXISTS
     else:
-        dbc.insert_doc(db_nm, USER_COLLECT,
-                       {EMAIL: email,
-                        FIRST_NM: firstname,
-                        LAST_NM: lastname,
-                        PASSWD: passwd,
-                        SALT: salt,
-                        ORG: org,
-                        KEY: "",
-                        LOGINS: [tfmt.get_today()],
-                        ISSUE_TIME: tfmt.get_today(),
-                        PW_RES_TOK: "",
-                        PW_RES_TOK_ISS_TIME: "",
-                        PW_RES_SALT: ""})
+        return dbc.insert_doc(db_nm, USER_COLLECT,
+                              {EMAIL: email,
+                               FIRST_NM: firstname,
+                               LAST_NM: lastname,
+                               PASSWD: passwd,
+                               SALT: salt,
+                               ORG: org,
+                               KEY: "",
+                               LOGINS: [tfmt.get_today()],
+                               ISSUE_TIME: tfmt.get_today(),
+                               PW_RES_TOK: "",
+                               PW_RES_TOK_ISS_TIME: "",
+                               PW_RES_SALT: ""})
         # TODO: check if empty string is proper default
         #       datetime that wont break auth_key
-        return SUCCESS
 
 
 def del_user(email: str):
