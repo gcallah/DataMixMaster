@@ -33,7 +33,8 @@ TITLE = 'title'
 SPEC_FILE_NM = 'spec_file_nm'
 START_DATE = 'start_date'
 END_DATE = 'end_date'
-STYPES = 'STypes'
+STYPE = 'SType'
+DATE_RANGE = 'DateRange'
 
 REPORT_PARAMS = {
     TYPE: FORM,
@@ -118,7 +119,7 @@ RPT_PARAMS = [
         ff.QSTN: "What is the report's calendar frequency?",
         ff.CHOICES: frq.get_freq_map(),
         ff.RECOMMENDED_PAGE: 2,
-        ff.URL: STYPES,
+        ff.URL: STYPE,
     },
     {
         ff.FLD_NM: SORT,
@@ -140,6 +141,7 @@ RPT_PARAMS = [
         ff.OPT: True,
         ff.INPUT_TYPE: ff.DATE,
         ff.RECOMMENDED_PAGE: 2,
+        ff.URL: DATE_RANGE,
     },
     {
         ff.FLD_NM: END_DATE,
@@ -147,6 +149,7 @@ RPT_PARAMS = [
         ff.OPT: True,
         ff.INPUT_TYPE: ff.DATE,
         ff.RECOMMENDED_PAGE: 2,
+        ff.URL: DATE_RANGE,
     },
 ]
 

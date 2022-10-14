@@ -45,6 +45,7 @@ import datasource.sort_order as sord
 
 import report.data_set as ds
 import report.rpt_params as rparam
+
 import api_server.api_common as acmn
 from api_server.client import get_page
 import api_server.run_query as rq
@@ -85,7 +86,8 @@ LIST = 'list'
 MAP = 'map'
 REFRESH = 'refresh'
 DATA = 'data'
-DATE_RANGE = 'DateRange'
+DATE_RANGE = rparam.DATE_RANGE
+STYPES = rparam.STYPE
 CREATE = 'create'
 RETRIEVE = 'retrieve'
 SAVE = 'save'
@@ -99,7 +101,6 @@ APISEARCH = '/search'
 CATS = '/Categories'
 TEST_API = '/TestAPI/'
 COUNTRIES = '/Countries'
-STYPES = '/STypes'
 KEY_TYPES = '/KeyTypes'
 DOMAINS = '/Domains'
 MDATA_EP = '/MissingData'
