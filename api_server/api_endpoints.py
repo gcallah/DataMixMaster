@@ -924,9 +924,9 @@ class SaveReport(Resource):
         """
         prms = request.json  # just to reduce clutter!
         try:
-            rpts.create_rpt(prms[rpts.QRY_PARAMS],
-                            prms[rpts.USER],
-                            prms.get(rpts.EXPIRE_DATE, None))
+            return rpts.create_rpt(prms[rpts.QRY_PARAMS],
+                                   prms[rpts.USER],
+                                   prms.get(rpts.EXPIRE_DATE, None))
         except ValueError as err:
             raise wz.NotAcceptable(f'Save report error: {err=}')
 
