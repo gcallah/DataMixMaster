@@ -159,7 +159,7 @@ RPT_FORM_W_NS = f'/{REPORT}/{FORM}'
 CATS_W_NS = f'/{API_TYPES}{CATS}'
 COUNTRIES_W_NS = f'/{API_TYPES}{COUNTRIES}'
 KEY_TYPES_W_NS = f'/{API_TYPES}{KEY_TYPES}'
-STYPES_W_NS = f'/{API_TYPES}{STYPES}'
+STYPES_W_NS = f'/{API_TYPES}/{STYPES}'
 DATE_RANGE_W_NS = f'/{APIS}/{DATE_RANGE}'
 MISSING_DATA_W_NS = f'/{API_TYPES}{MDATA_EP}'
 CREATE_API_W_NS = f'/{ADD_API}{CREATE_API}'
@@ -573,7 +573,7 @@ class CountryMap(Resource):
         return {"Countries": cnt_repo.fetch_countries()}
 
 
-@api_types.route(f'{STYPES}/{LIST}')
+@api_types.route(f'/{STYPES}/{LIST}')
 class Frequencies(Resource):
     """
     This endpoint lists all valid freqs: these are varieties of date
@@ -589,7 +589,7 @@ class Frequencies(Resource):
 STYPE_MAP = "SType Map"
 
 
-@api_types.route(f'{STYPES}/{MAP}')
+@api_types.route(f'/{STYPES}/{MAP}')
 class FreqMap(Resource):
     """
     This endpoint maps valid freqs to their meaning in English.
