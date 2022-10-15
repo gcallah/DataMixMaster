@@ -96,23 +96,23 @@ FRED_FORM = (dsrc.DSRC_COMMON_FLDS
                  },
                  {
                      ff.FLD_NM: SERIES_ID,
-                     ff.QSTN: 'What is the series ID?',
+                     ff.QSTN: 'What is the series ID',
                  },
                  {
                      ff.FLD_NM: CITE,
-                     ff.QSTN: 'How should we cite this API?',
+                     ff.QSTN: 'How should we cite this API',
                      ff.DEFAULT: 'St. Louis Federal Reserve Economic Data'
                  },
                  {
                      ff.FLD_NM: dsrc.COUNTRY,
-                     ff.QSTN: 'Do you want to add a country (optional)?',
+                     ff.QSTN: 'Do you want to add a country (optional)',
                      ff.CHOICES: crepo.fetch_countries(),
                      ff.OPT: True,
                      ff.DEFAULT: ''
                  },
                  {
                      ff.FLD_NM: ANALYZER,
-                     ff.QSTN: 'Do you want to add a series analyzer (opt.)?',
+                     ff.QSTN: 'Do you want to add a series analyzer (opt.)',
                      ff.OPT: True,
                      ff.DEFAULT: ''
                  },
