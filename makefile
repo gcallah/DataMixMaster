@@ -2,7 +2,8 @@
 include common.mk
 
 DASH_OUT_DIR ?= $(DASH_DIR)/$(WHICH_DASH)
-REACT_STATIC_DIR ?= $(DASH_OUT_DIR)/static/react
+REACT_BUILD_DIR ?= $(DASH_OUT_DIR)/build
+WEB_BUILD_PUBLIC_URL ?= /static/react
 # "nightly" should be removed from target name:
 nightly_sfa_build: sfa_data
 
@@ -24,9 +25,9 @@ react_demo_data:
 	cd $(REACT_DEMO_DIR); make all_local
 
 web_build:
-	rm -rf $(REACT_STATIC_DIR)
-	mkdir -p $(REACT_STATIC_DIR)
-	cd koukou_frontend; PUBLIC_URL='/static/react' INDEX_OUT_DIR=$(DASH_OUT_DIR)/query_interface.html BUILD_OUT_DIR=$(REACT_STATIC_DIR) make build
+	rm -rf $(REACT_BUILD_DIR)
+	mkdir -p $(REACT_BUILD_DIR)
+	cd koukou_frontend; PUBLIC_URL=$(WEB_BUILD_PUBLIC_URL) BUILD_OUT_DIR=$(REACT_BUILD_DIR) make build
 
 user_report: FORCE
 	cd $(REPORTS_DIR); make user_report
