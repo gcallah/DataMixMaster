@@ -2,6 +2,7 @@
 <html>
 
 <head>
+  <link rel="stylesheet" href="/static/react/static/css/main.graph_build.chunk.css">
 <!--include head.txt -->
   <title>
     SFA Data Dashboard
@@ -53,10 +54,10 @@
               ></div>
             </div>
 
-          <script src="./build/static/js/runtime-main.2142a495.js"></script>
-          <script src="./build/static/js/main.a24f7821.chunk.js"></script>
-          <script src="./build/static/js/3.1ef5f719.chunk.js"></script>
-          <script src="./build/static/js/2.11323df0.chunk.js"></script>
+          <script src="/static/react/static/js/runtime-main.graph_build.js"></script>
+          <script src="/static/react/static/js/main.graph_build.chunk.js"></script>
+          <script src="/static/react/static/js/3.graph_build.chunk.js"></script>
+          <script src="/static/react/static/js/2.graph_build.chunk.js"></script>
         </div>
     </div>
 </body>

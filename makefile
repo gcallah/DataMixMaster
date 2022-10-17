@@ -1,8 +1,6 @@
 # Copyright 2020 API MixMaster LLC. All rights reserved.
 include common.mk
 
-DASH_OUT_DIR ?= $(DASH_DIR)/$(WHICH_DASH)
-REACT_BUILD_DIR ?= $(DASH_OUT_DIR)/build
 WEB_BUILD_PUBLIC_URL ?= /static/react
 # "nightly" should be removed from target name:
 nightly_sfa_build: sfa_data

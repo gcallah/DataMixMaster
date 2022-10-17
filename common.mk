@@ -28,6 +28,9 @@ export PANDOC = pandoc
 export HEROKU_APP = kou-kou-api
 export PYLINT = flake8
 export PYLINTFLAGS = --exclude=__main__.py
+export DASH_OUT_DIR = $(DASH_DIR)/$(WHICH_DASH)
+export REACT_BUILD_DIR = $(DASH_OUT_DIR)/static/react
+
 PYTHONFILES = $(shell ls *.py)
 PYLINTFLAGS = --max-returns-amount=4 --max-parameters-amount=12 --max-function-length=40
 PYTESTFLAGS = -vv --verbose --cov-config=.coveragerc --tb=short -W ignore::FutureWarning
