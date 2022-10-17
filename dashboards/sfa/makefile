@@ -1,8 +1,6 @@
 # Copyright 2020 API MixMaster LLC. All rights reserved.
 include ../common.mk
 
-DASH_OUT_DIR = $(DASH_DIR)/$(WHICH_DASH)
-REACT_BUILD_DIR = $(DASH_OUT_DIR)/static/react
 GRAPH_ARTIFACT_DIR = $(REACT_BUILD_DIR)
 GRAPH_CSS_DIR = $(GRAPH_ARTIFACT_DIR)/static/css
 GRAPH_JS_DIR = $(GRAPH_ARTIFACT_DIR)/static/js
