@@ -3,6 +3,9 @@ include ../common.mk
 
 DASH_OUT_DIR = $(DASH_DIR)/$(WHICH_DASH)
 REACT_BUILD_DIR = $(DASH_OUT_DIR)/static/react
+GRAPH_ARTIFACT_DIR = $(REACT_BUILD_DIR)
+GRAPH_CSS_DIR = $(GRAPH_ARTIFACT_DIR)/static/css
+GRAPH_JS_DIR = $(GRAPH_ARTIFACT_DIR)/static/js
 SFA_DIR = $(DASH_DIR)/sfa
 TEMPLATE_DIR = $(SFA_DIR)/templates
 INCS = $(TEMPLATE_DIR)/*.txt
@@ -17,11 +20,11 @@ all_local: rename_graph_artifacts menu clean
 # should rename one and only one file. The wildcard * searching is
 # to get around not knowing the react artifacts' names a priori.
 rename_graph_artifacts:
-	mv $(REACT_BUILD_DIR)/static/css/main.*.chunk.css $(REACT_BUILD_DIR)/static/css/main.graph_build.chunk.css
-	mv $(REACT_BUILD_DIR)/static/js/main.*.chunk.js $(REACT_BUILD_DIR)/static/js/main.graph_build.chunk.js
-	mv $(REACT_BUILD_DIR)/static/js/2.*.chunk.js $(REACT_BUILD_DIR)/static/js/2.graph_build.chunk.js
-	mv $(REACT_BUILD_DIR)/static/js/3.*.chunk.js $(REACT_BUILD_DIR)/static/js/3.graph_build.chunk.js
-	mv $(REACT_BUILD_DIR)/static/js/runtime-main.*.js $(REACT_BUILD_DIR)/static/js/runtime-main.graph_build.js
+	mv $(GRAPH_CSS_DIR)/main.*.chunk.css $(GRAPH_CSS_DIR)/main.graph_build.chunk.css
+	mv $(GRAPH_JS_DIR)/main.*.chunk.js $(GRAPH_JS_DIR)/main.graph_build.chunk.js
+	mv $(GRAPH_JS_DIR)/2.*.chunk.js $(GRAPH_JS_DIR)/2.graph_build.chunk.js
+	mv $(GRAPH_JS_DIR)/3.*.chunk.js $(GRAPH_JS_DIR)/3.graph_build.chunk.js
+	mv $(GRAPH_JS_DIR)/runtime-main.*.js $(GRAPH_JS_DIR)/runtime-main.graph_build.js
 
 menu:
 	cd ..; sh create_menu.sh $(TEMPLATE_DIR)/struct.txt > $(TEMPLATE_DIR)/sidebar.txt

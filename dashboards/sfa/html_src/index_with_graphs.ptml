@@ -2,6 +2,7 @@
 <html>
 
 <head>
+  <!-- Ideally this stylesheet should be in head.txt. But this stylesheet does not play nicely other the other pages' stylesheets. When it does, we should consider placing it in head.txt -->
   <link rel="stylesheet" href="/static/react/static/css/main.graph_build.chunk.css">
 <!--include head.txt -->
   <title>
