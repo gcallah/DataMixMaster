@@ -636,3 +636,7 @@ CSV Download Button
   color: white;
   border-color: white;
 }
+
+button {
+  color: white !important;
+}

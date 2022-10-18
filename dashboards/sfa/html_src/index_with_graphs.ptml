@@ -25,6 +25,11 @@
             <div class="grid_container" style="display: grid; grid-template-rows: 1fr 1fr; grid-template-columns: 1fr 1fr 1fr; grid-gap: 25px;">
               <div
                 class="graph_container"
+                data-title="Total Consumer Credit Owned and Securitized vs. Nonfinancial Corporate Business; Debt Securities and Loans"
+                data-url="https://sfadashboard.pythonanywhere.com/report/create?api_ids=TOTALSL,26&fmt=json&freq=1M&sort=desc&missing-data=REMOVE"
+              ></div>
+              <div
+                class="graph_container"
                 data-title="Oil vs All Commodities"
                 data-url="https://sfadashboard.pythonanywhere.com/report/create?api_ids=DCOILBRENTEU,PALLFNFINDEXQ&fmt=json&freq=1M&sort=desc&missing-data=REMOVE"
               ></div>
@@ -37,11 +42,6 @@
                 class="graph_container"
                 data-title="US: Total Consumer Credit Owned and Securitized, Flow"
                 data-url="https://sfadashboard.pythonanywhere.com/report/create?api_ids=FLTOTALSL"
-              ></div>
-              <div
-                class="graph_container"
-                data-title="South Africa GNI per Capita in US$, Atlas Method"
-                data-url="https://sfadashboard.pythonanywhere.com/report/create?api_ids=200"
               ></div>
               <div
                 class="graph_container"
