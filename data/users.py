@@ -40,6 +40,10 @@ RPT_RECIPIENTS = 'rpt_recipients'
 db_nm = dbc.setup_connection(dbc.USER_DB)
 
 
+def list_users():
+    return dbc.fetch_all(db_nm, USER_COLLECT)
+
+
 def fetch_user(user_id: str):
     """
     User IDs must be unique in our db, so we can fetch a unique
