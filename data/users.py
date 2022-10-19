@@ -20,6 +20,7 @@ USER_COLLECT = 'users'
 FIRST_NM = 'first_name'
 LAST_NM = 'last_name'
 EMAIL = 'email'
+USER_ID = EMAIL
 SALT = 'salt'
 PASSWD = 'password'
 ORG = 'org'
@@ -38,6 +39,14 @@ RPT_RECIPIENTS = 'rpt_recipients'
 
 # In the future, maybe we handle this differently.
 db_nm = dbc.setup_connection(dbc.USER_DB)
+
+
+def list_users():
+    users = dbc.fetch_all(db_nm, USER_COLLECT)
+    user_list = []
+    for user in users:
+        user_list.append(user[USER_ID])
+    return user_list
 
 
 def fetch_user(user_id: str):

@@ -31,6 +31,7 @@ from common.log import log_info
 import data.apis as apis
 import data.utils.api_summary as apisum
 import data.reports as rpts
+import data.users as usr
 
 import datasource.domain as dom
 import datasource.freq as frq
@@ -97,6 +98,7 @@ LOGIN = '/login'
 PW_RESET_TOK = '/pw_reset_token'
 RESET_PW = '/reset_pw'
 VALID_KEY = '/valid_key'
+ADD_RECIP = '/add_recip'
 APISEARCH = '/search'
 CATS = '/Categories'
 TEST_API = '/TestAPI/'
@@ -152,6 +154,7 @@ LOGIN_W_NS = f'/{ACCOUNT}{LOGIN}'
 PW_RESET_TOK_W_NS = f'/{ACCOUNT}{PW_RESET_TOK}'
 RESET_PW_W_NS = f'/{ACCOUNT}{RESET_PW}'
 VALID_KEY_W_NS = f'/{ACCOUNT}{VALID_KEY}'
+ADD_RECIP_W_NS = f'/{ACCOUNT}{ADD_RECIP}'
 CREATE_RPT_W_NS = f'/{REPORT}/{CREATE}'
 SAVE_RPT_W_NS = f'/{REPORT}/{SAVE}'
 RETRIEVE_RPT_W_NS = f'/{REPORT}/{RETRIEVE}'
@@ -180,6 +183,7 @@ ENDPOINTS_MAP = {
     'Login': LOGIN_W_NS,
     'Signup': SIGNUP_W_NS,
     'AuthKey': VALID_KEY_W_NS,
+    'AddRecip': ADD_RECIP_W_NS,
     'ResetTok': PW_RESET_TOK_W_NS,
     'ResetPW': RESET_PW_W_NS,
     'STypes': f'{STYPES_W_NS}/{MAP}',
@@ -388,10 +392,19 @@ def signup(req_json):
     return ua.signup(req_json)
 
 
+@account.route(f'/{LIST}')
+class ListUsers(Resource):
+    """
+    This endpoint lists all our users.
+    """
+    def get(self):
+        return usr.list_users()
+
+
 @account.route(SIGNUP)
 class SignUp(Resource):
     """
-    For user signup.
+    For signing up a user.
     """
     @api.expect(signup_fields)
     def post(self):
@@ -485,6 +498,27 @@ class ValidKey(Resource):
         401-unauthorized otherwise.
         """
         return ua.valid_key(get_req_headers())
+
+
+RECIP_EMAIL = 'recip_email'
+add_recip_fields = api.model('AddRecip', {
+    ua.USER_ID: fields.String,
+    RECIP_EMAIL: fields.String,
+})
+
+
+@account.route(ADD_RECIP)
+class AddRecip(Resource):
+    """
+    Add a report recipient to a user's account.
+    """
+    @api.expect(add_recip_fields)
+    @api.response(HTTPStatus.OK, 'Success')
+    @api.response(HTTPStatus.NOT_ACCEPTABLE, 'Not acceptable')
+    def post(self):
+        user_id = request.json[ua.USER_ID]
+        new_recip = request.json[RECIP_EMAIL]
+        return usr.add_rpt_recip(user_id, new_recip)
 
 
 @api.route(f'/{sfa.SFA_DIR}')
