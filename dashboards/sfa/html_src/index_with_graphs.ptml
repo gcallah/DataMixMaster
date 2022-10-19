@@ -30,28 +30,28 @@
               ></div>
               <div
                 class="graph_container"
-                data-title="Oil vs All Commodities"
-                data-url="https://sfadashboard.pythonanywhere.com/report/create?api_ids=DCOILBRENTEU,PALLFNFINDEXQ&fmt=json&freq=1M&sort=desc&missing-data=REMOVE"
+                data-title="Unemployment Rate vs. Delinquency Rate on All Loans, All Commercial Banks"
+                data-url="https://sfadashboard.pythonanywhere.com/report/create?api_ids=UNRATE,DRALACBS&fmt=json&freq=1M&sort=desc&missing-data=REMOVE"
               ></div>
               <div
                 class="graph_container"
-                data-title="North America Forestation"
-                data-url="https://sfadashboard.pythonanywhere.com/report/create?api_ids=WB1860109,CAN.AG.LND.FRST.ZS,MEX.AG.LND.FRST.ZS&fmt=json&freq=1Y&sort=desc&missing-data=REMOVE"
+                data-title="Savings Rate vs. Median Income vs CPI"
+                data-url="https://sfadashboard.pythonanywhere.com/report/create?api_ids=35,MEHOINUSA646N,USA.FP.CPI.TOTL&fmt=json&freq=1M&sort=desc&missing-data=REMOVE"
               ></div>
               <div
                 class="graph_container"
-                data-title="US: Total Consumer Credit Owned and Securitized, Flow"
-                data-url="https://sfadashboard.pythonanywhere.com/report/create?api_ids=FLTOTALSL"
+                data-title="Securitization: Studen Loans vs Commercial Mortgages"
+                data-url="https://sfadashboard.pythonanywhere.com/report/create?api_ids=SLOAS,BOGZ1FL643065543Q&fmt=json&freq=1Q&missing-data=REMOVE"
               ></div>
               <div
                 class="graph_container"
-                data-title="South Africa GNI per Capita in US$, Atlas Method"
-                data-url="https://sfadashboard.pythonanywhere.com/report/create?api_ids=200"
+                data-title="Bank Prime Loan Rate vs Overnight Bank funding Rate"
+                data-url="https://sfadashboard.pythonanywhere.com/report/create?api_ids=CES0500000003,OBFR&freq=1Q&missing-data=REMOVE&fmt=json"
               ></div>
               <div
                 class="graph_container"
-                data-title="South Africa GNI per Capita in US$, Atlas Method"
-                data-url="https://sfadashboard.pythonanywhere.com/report/create?api_ids=200"
+                data-title="US Debt"
+                data-url="https://sfadashboard.pythonanywhere.com/report/create?api_ids=MVMTD027MNFRBDAL,GFDEGDQ188S&freq=1M&missing-data=REMOVE&fmt=json"
               ></div>
             </div>
 
