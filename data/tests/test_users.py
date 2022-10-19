@@ -28,24 +28,9 @@ def gen_new_user_email():
             + EMAIL_SUFFIX)
 
 
-# def test_get_user_key():
-#     new_email = gen_new_user_email()
-#     assert(usr.get_user_key(new_email) is None)
-#     # usr.create_user(new_email, VALID_PASSWD)
-
-
-# def test_are_creds_ok():
-#     new_email = gen_new_user_email()
-#     assert(usr.are_creds_ok(new_email, VALID_PASSWD) == False)
-#     usr.create_user(new_email, VALID_PASSWD)
-#     assert(usr.are_creds_ok(new_email, VALID_PASSWD))
-#     assert(usr.are_creds_ok(new_email, CRAP_PASSWD) == False)
-
-
 def test_user_exists():
     usr.del_user(KNOWN_TEST_USER)
-    usr.create_user(KNOWN_TEST_USER, TEST_FN,
-                    TEST_LN, VALID_PASSWD,
+    usr.create_user(KNOWN_TEST_USER, TEST_FN, TEST_LN, VALID_PASSWD,
                     TEST_SALT, TEST_ORG)
     assert(usr.user_exists(KNOWN_TEST_USER))
     assert(usr.user_exists(GARBAGE_TEST_USER) == False)
@@ -58,6 +43,19 @@ def test_create_user():
                           TEST_SALT, TEST_ORG)
     assert ret is not None
     usr.del_user(KNOWN_TEST_USER)
+
+
+def test_add_rpt_recip():
+    usr.create_user(KNOWN_TEST_USER, TEST_FN, TEST_LN, VALID_PASSWD,
+                    TEST_SALT, TEST_ORG)
+    recips = usr.add_rpt_recip(KNOWN_TEST_USER, 'fred@mac.com')
+    assert 'fred@mac.com' in recips
+    usr.del_user(KNOWN_TEST_USER)
+
+
+def test_add_rpt_recip_bad_user():
+    recips = usr.add_rpt_recip(GARBAGE_TEST_USER, 'fred@mac.com')
+    assert recips is None
 
 
 TEST_PAY_PROV_USER_ID = 'test pay prov user id'

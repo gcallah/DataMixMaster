@@ -2,16 +2,19 @@
 This is our interface to our user data.
 AT PRESENT, the user's id is their email.
 We should not assume that is true forever!
+Thus, we are cutting over from calling the ID
+field `email` to calling it `user_id`.
+Also, the repeated calls to `update_fld` should
+be replaced by a single call to `update_doc`.
 """
-# import common.log as lg
 import common.time_fmts as tfmt
 
 import data.db_connect as dbc
 
 
 SUCCESS = 0
-EMAIL_EXISTS = -1
-EMAIL_DOESNT_EXIST = -2
+USER_EXISTS = -1
+NO_SUCH_USER = -2
 
 USER_COLLECT = 'users'
 FIRST_NM = 'first_name'
@@ -29,6 +32,8 @@ PW_RES_SALT = 'pw_reset_salt'
 PAY_PROV_ID = 'pay_prov_id'
 PAY_PROV_SID = 'pay_prov_session_id'
 PAY_PROV_USER_ID = 'pay_prov_user_id'
+# some users may record email addresses they wish to send reports to:
+RPT_RECIPIENTS = 'rpt_recipients'
 
 
 # In the future, maybe we handle this differently.
@@ -56,11 +61,11 @@ def create_user(email: str, firstname: str, lastname: str,
                 passwd: str, salt: str, org: str):
     """
     Creates a new user.
-    If the user email exists, return EMAIL_EXISTS.
+    If the user email exists, return USER_EXISTS.
     Otherwise, return SUCCESS
     """
     if user_exists(email):
-        return EMAIL_EXISTS
+        return USER_EXISTS
     else:
         return dbc.insert_doc(db_nm, USER_COLLECT,
                               {EMAIL: email,
@@ -71,27 +76,26 @@ def create_user(email: str, firstname: str, lastname: str,
                                ORG: org,
                                KEY: "",
                                LOGINS: [tfmt.get_today()],
+                               RPT_RECIPIENTS: [],
                                ISSUE_TIME: tfmt.get_today(),
                                PW_RES_TOK: "",
                                PW_RES_TOK_ISS_TIME: "",
                                PW_RES_SALT: ""})
-        # TODO: check if empty string is proper default
-        #       datetime that wont break auth_key
 
 
-def del_user(email: str):
+def del_user(user_id: str):
     """
     Deletes a user.
-    If the user email doesn't exist,
-        return EMAIL_DOESNT_EXIST.
+    If the user user_id doesn't exist,
+        return NO_SUCH_USER.
     Otherwise, return SUCCESS
     """
-    if not user_exists(email):
-        return EMAIL_DOESNT_EXIST
+    if not user_exists(user_id):
+        return NO_SUCH_USER
     else:
         dbc.del_one(db_nm, USER_COLLECT,
-                    {EMAIL: email})
-        # Note: since emails are unique we
+                    {EMAIL: user_id})
+        # Note: since user_id are unique we
         # dont need to filter for password
         return SUCCESS
 
@@ -128,9 +132,27 @@ def add_login(user_id: str):
                            LOGINS, tfmt.get_today())
 
 
+def add_rpt_recip(user_id: str, rec_email: str):
+    """
+    Adds a report recipient to a user doc.
+    Return the new list of recipients, or None
+    if the user doesn't exist.
+    Of course the `else` clause isn't needed...
+    but it makes the code clearer.
+    """
+    user = fetch_user(user_id)
+    if user:
+        if RPT_RECIPIENTS not in user:
+            user[RPT_RECIPIENTS] = []
+        user[RPT_RECIPIENTS].append(rec_email)
+        return user[RPT_RECIPIENTS]
+    else:
+        return None
+
+
 def update_key(user_id: str, new_key):
     """
-    helper for updating a user's given login key
+    Update a user's login key
     """
     dbc.update_fld(db_nm, USER_COLLECT, {EMAIL: user_id},
                    KEY, new_key)
@@ -140,7 +162,7 @@ def update_key(user_id: str, new_key):
 
 def update_pw_reset_token(user_id: str, salt: str, hashed_token: str):
     """
-    Updates password resets for a given user user_id
+    Updates password resets for a user_id.
     """
     dbc.update_fld(db_nm, USER_COLLECT, {EMAIL: user_id},
                    PW_RES_SALT, salt)
