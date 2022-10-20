@@ -165,6 +165,19 @@ def add_rpt_recip(user_id: str, rec_email: str):
         return None
 
 
+def get_rpt_recips(user_id: str):
+    """
+    Lists report recipients for a user.
+    """
+    user = fetch_user(user_id)
+    if user:
+        if RPT_RECIPS not in user:
+            user[RPT_RECIPS] = []
+        return user[RPT_RECIPS]
+    else:
+        return None
+
+
 def update_key(user_id: str, new_key):
     """
     Update a user's login key

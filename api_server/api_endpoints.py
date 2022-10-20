@@ -105,6 +105,7 @@ RESET_PW = '/reset_pw'
 VALID_KEY = '/valid_key'
 RPT_RECIPS = usr.RPT_RECIPS
 ADD_RECIP = f'/{RPT_RECIPS}/{ADD}'
+LIST_RECIPS = f'/{RPT_RECIPS}/{LIST}'
 APISEARCH = '/search'
 CATS = '/Categories'
 TEST_API = '/TestAPI/'
@@ -193,6 +194,7 @@ ENDPOINTS_MAP = {
     'Signup': SIGNUP_W_NS,
     'AuthKey': VALID_KEY_W_NS,
     'AddRecip': ADD_RECIP_W_NS,
+    'ListRecips': LIST_RECIP_W_NS,
     'ResetTok': PW_RESET_TOK_W_NS,
     'ResetPW': RESET_PW_W_NS,
     'STypes': f'{STYPES_W_NS}/{MAP}',
@@ -534,6 +536,21 @@ class AddRecip(Resource):
         new_recip = request.json[RECIP_EMAIL]
         if not usr.add_rpt_recip(user_id, new_recip):
             raise wz.NotAcceptable(f'No such user: {user_id=}')
+
+
+@account.route(f'{LIST_RECIPS}/<user_id>')
+class ListRecips(Resource):
+    """
+    Add a report recipient to a user's account.
+    """
+    @api.response(HTTPStatus.OK, 'Success')
+    @api.response(HTTPStatus.NOT_FOUND, 'Not found')
+    def get(self, user_id):
+        recips = usr.get_rpt_recips(user_id)
+        if recips is None:
+            raise wz.NotFound(f'{user_id=} not found')
+        else:
+            return recips
 
 
 @api.route(f'/{sfa.SFA_DIR}')

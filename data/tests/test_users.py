@@ -58,6 +58,13 @@ def test_add_rpt_recip_bad_user():
     assert recips is None
 
 
+def test_get_rpt_recips():
+    usr.create_user(KNOWN_TEST_USER, TEST_FN, TEST_LN, VALID_PASSWD,
+                    TEST_SALT, TEST_ORG)
+    recips = usr.get_rpt_recips(KNOWN_TEST_USER)
+    assert isinstance(recips, list)
+
+
 TEST_PAY_PROV_USER_ID = 'test pay prov user id'
 
 
