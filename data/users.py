@@ -45,7 +45,11 @@ def list_users():
     users = dbc.fetch_all(db_nm, USER_COLLECT)
     user_list = []
     for user in users:
-        user_list.append(user[USER_ID])
+        last = ''
+        logins = user.get(LOGINS, None)
+        if logins:
+            last = logins[-1]
+        user_list.append({'id': user[USER_ID], 'last login': last})
     return user_list
 
 
