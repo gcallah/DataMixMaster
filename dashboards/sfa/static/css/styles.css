@@ -616,7 +616,7 @@ CSV Download Button
   display: flex;
   justify-content: center;
   background-color: rgb(234, 230, 223);
-  color: rgb(17, 14, 57);
+  color: rgb(17, 14, 57) !important;
   padding: 16px;
   margin-top: 20px;
   margin-right: auto;
@@ -633,10 +633,16 @@ CSV Download Button
 
 .download:hover {
   background-color: rgb(224, 102, 85);
-  color: white;
+  color: white !important;
   border-color: white;
 }
 
+
+/*
+ TODO: The color styling here is marked as important.
+ This is kludge to force-style the text on the SFA page buttons.
+ We should eventually stop using the important annotation.
+*/
 button {
   color: white !important;
 }
