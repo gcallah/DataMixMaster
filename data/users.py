@@ -34,7 +34,7 @@ PAY_PROV_ID = 'pay_prov_id'
 PAY_PROV_SID = 'pay_prov_session_id'
 PAY_PROV_USER_ID = 'pay_prov_user_id'
 # some users may record email addresses they wish to send reports to:
-RPT_RECIPIENTS = 'rpt_recipients'
+RPT_RECIPS = 'rpt_recipients'
 
 
 # In the future, maybe we handle this differently.
@@ -89,7 +89,7 @@ def create_user(email: str, firstname: str, lastname: str,
                                ORG: org,
                                KEY: "",
                                LOGINS: [tfmt.get_today()],
-                               RPT_RECIPIENTS: [],
+                               RPT_RECIPS: [],
                                ISSUE_TIME: tfmt.get_today(),
                                PW_RES_TOK: "",
                                PW_RES_TOK_ISS_TIME: "",
@@ -155,10 +155,12 @@ def add_rpt_recip(user_id: str, rec_email: str):
     """
     user = fetch_user(user_id)
     if user:
-        if RPT_RECIPIENTS not in user:
-            user[RPT_RECIPIENTS] = []
-        user[RPT_RECIPIENTS].append(rec_email)
-        return user[RPT_RECIPIENTS]
+        if RPT_RECIPS not in user:
+            user[RPT_RECIPS] = []
+        user[RPT_RECIPS].append(rec_email)
+        dbc.update_fld(db_nm, USER_COLLECT, {EMAIL: user_id},
+                       RPT_RECIPS, user[RPT_RECIPS])
+        return user[RPT_RECIPS]
     else:
         return None
 
