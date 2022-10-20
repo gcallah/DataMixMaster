@@ -29,6 +29,7 @@ from exceptions.exceptions import ExceptionWithCodeAndMsg, APINotFoundError
 from common.log import log_info
 
 import data.apis as apis
+import data.auth as auth
 import data.utils.api_summary as apisum
 import data.reports as rpts
 import data.users as usr
@@ -55,13 +56,15 @@ app = Flask(__name__, static_folder=wd.STATIC_DIR)
 app.config['RESTX_ERROR_404_HELP'] = False
 app.config['JSON_SORT_KEYS'] = False
 
+AUTH_KEY = ua.AUTH_KEY
+
 SWAG_AUTH_TYPE_FIELD = 'type'
 SWAG_AUTH_TYPE = 'apiKey'
 SWAG_AUTH_LOC_FIELD = 'in'
 SWAG_AUTH_LOC = 'in'
 SWAG_AUTH_NM_FIELD = 'name'
 authorizations = {
-    ua.AUTH_KEY: {
+    AUTH_KEY: {
         SWAG_AUTH_TYPE_FIELD: SWAG_AUTH_TYPE,
         SWAG_AUTH_LOC_FIELD: SWAG_AUTH_LOC,
         SWAG_AUTH_NM_FIELD: ua.AUTH_KEY
@@ -148,7 +151,9 @@ api.add_namespace(report)
 endpoints = Namespace(ENDPOINTS, 'Getting data about our endpoints.')
 api.add_namespace(endpoints)
 
-# Now the namespace (NS) to the endpoints:
+# Now add the namespace (NS) to the endpoints:
+# We must figure out why some of these need a / and some don't!
+USER_LIST_W_NS = f'/{ACCOUNT}/{LIST}'
 SIGNUP_W_NS = f'/{ACCOUNT}{SIGNUP}'
 LOGIN_W_NS = f'/{ACCOUNT}{LOGIN}'
 PW_RESET_TOK_W_NS = f'/{ACCOUNT}{PW_RESET_TOK}'
@@ -397,8 +402,15 @@ class ListUsers(Resource):
     """
     This endpoint lists all our users.
     """
+    @api.doc(params={ua.AUTH_KEY: 'Authorization key'})
+    @api.response(HTTPStatus.OK, 'Success')
+    @api.response(HTTPStatus.FORBIDDEN, 'Forbidden')
     def get(self):
-        return usr.list_users()
+        args = acmn.get_args_from_req(request)
+        if auth.phrase_ok(type(self).__name__, args.get(AUTH_KEY, '')):
+            return usr.list_users()
+        else:
+            raise wz.Forbidden('You are not allowed access to this feature.')
 
 
 @account.route(SIGNUP)
@@ -433,9 +445,7 @@ class Login(Resource):
         if auth := ua.login(request.json):
             return auth
         else:
-            raise wz.Unauthorized(
-                "Your email and password combination is not recognized."
-            )
+            raise wz.Unauthorized("Your email or password is invalid.")
 
 
 req_pw_reset_fields = api.model('RequestPasswordReset', {
@@ -491,7 +501,7 @@ class ValidKey(Resource):
     """
     Indicates whether the provided auth key is valid.
     """
-    @api.doc(security=ua.AUTH_KEY)
+    @api.doc(security=AUTH_KEY)
     def get(self):
         """
         If the headers contain a valid key, responds with 200-OK;
