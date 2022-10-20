@@ -30,8 +30,8 @@
               ></div>
               <div
                 class="graph_container"
-                data-title="Unemployment Rate vs. Delinquency Rate on All Loans, All Commercial Banks"
-                data-url="https://sfadashboard.pythonanywhere.com/report/create?api_ids=UNRATE,DRALACBS&fmt=json&freq=1M&sort=desc&missing-data=REMOVE"
+                data-title="Unemployment Rate vs. Delinquency Rate on Single-Family Residential Mortgages vs. Delinquency Rate on All Loans, All Commercial Banks"
+                data-url="https://sfadashboard.pythonanywhere.com/report/create?api_ids=UNRATE,DRSFRMACBS,DRALACBS&fmt=json&freq=1M&sort=desc&missing-data=REMOVE"
               ></div>
               <div
                 class="graph_container"
