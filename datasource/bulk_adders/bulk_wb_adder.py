@@ -137,18 +137,21 @@ developing = {
 ds_info = {
     AUTH_KEY: os.environ['DS_ADDER_KEY'],
     'creator': source,
-    'indicator': 'NY.ADJ.DMIN.GN.ZS',
-    'name': 'Adjusted savings: mineral depletion (% of GNI)',
-    'descr': """
-Mineral depletion is the ratio of the value of the stock of mineral \
-resources to the remaining reserve lifetime. It covers tin, gold, lead, \
-zinc, iron, copper, nickel, silver, bauxite, and phosphate. \
-    """,
+    'indicator': 'EG.IMP.CONS.ZS',
+    'name': 'Net Energy Imports',
+    'descr': """Net energy imports are estimated as energy use
+less production, both measured \
+in oil equivalents. A negative value indicates that the country is a net \
+exporter. Energy use refers to use of primary energy before transformation \
+to other end-use fuels, which is equal to indigenous production plus \
+imports and stock changes, minus exports and fuels supplied to ships and \
+aircraft engaged in international transport. """,
     'cite': 'World Bank Data Catalog',
-    'cat_code': 'NATUR',
+    'cat_code': 'ENERG',
     'stype': '1Y',
     'domain': 'percentage',
-    'units': 'Percent of GNI',
+    'start_date': '1990',
+    'units': 'Percent of total energy usage',
 }
 
 
@@ -164,7 +167,7 @@ def main():
         del this_ds[AUTH_KEY]
         ret = dsrc.to_db(pass_phrase=auth_key)
         print(f'{ret=}')
-        if ret != 0:
+        if ret is None:
             print(f"Stopping due to error adding: {this_ds['name']=}")
             exit(1)
 

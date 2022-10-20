@@ -90,16 +90,16 @@ WBANK_FORM = (dsrc.DSRC_COMMON_FLDS
                     },
                     {
                         ff.FLD_NM: INDICATOR,
-                        ff.QSTN: 'What is the indicator (data series)?',
+                        ff.QSTN: 'What is the indicator (data series)',
                     },
                     {
                         ff.FLD_NM: COUNTRY,
-                        ff.QSTN: 'What is the country?',
+                        ff.QSTN: 'What is the country',
                         ff.CHOICES: crepo.fetch_countries(),
                     },
                     {
                         ff.FLD_NM: dsrc.CITE,
-                        ff.QSTN: 'How should we cite this API?',
+                        ff.QSTN: 'How should we cite this API',
                         ff.DEFAULT: 'World Bank ESG Dataset',
                     },
                 ])

@@ -8,6 +8,7 @@ import data.users as usr
 
 RPT_COLLECTION = 'reports'
 RPT_ID = '_id'
+RPT_TEXT = 'rpt_text'
 USER = 'user'
 CREATE_DATE = 'create_date'
 EXPIRE_DATE = 'expire_date'
@@ -18,7 +19,7 @@ QRY_PARAMS = 'qry_params'
 db_nm = dbc.setup_connection(dbc.API_DB)
 
 
-def create_rpt(qry_params: str, user: str, expire_date=None):
+def create_rpt(qry_params: str, user: str, expire_date=None, rpt_text=None):
     rpt = {}
     # We probably should validate the query string somehow.
     rpt[QRY_PARAMS] = qry_params
@@ -30,6 +31,7 @@ def create_rpt(qry_params: str, user: str, expire_date=None):
     if expire_date and not tfmt.is_valid_date(expire_date):
         raise ValueError(f'Invalid {expire_date=}')
     rpt[EXPIRE_DATE] = expire_date
+    rpt[RPT_TEXT] = rpt_text
     return dbc.insert_doc(db_nm, RPT_COLLECTION, rpt)
 
 

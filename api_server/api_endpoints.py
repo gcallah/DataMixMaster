@@ -31,6 +31,7 @@ from common.log import log_info
 import data.apis as apis
 import data.utils.api_summary as apisum
 import data.reports as rpts
+import data.users as usr
 
 import datasource.domain as dom
 import datasource.freq as frq
@@ -97,6 +98,7 @@ LOGIN = '/login'
 PW_RESET_TOK = '/pw_reset_token'
 RESET_PW = '/reset_pw'
 VALID_KEY = '/valid_key'
+ADD_RECIP = '/add_recip'
 APISEARCH = '/search'
 CATS = '/Categories'
 TEST_API = '/TestAPI/'
@@ -152,6 +154,7 @@ LOGIN_W_NS = f'/{ACCOUNT}{LOGIN}'
 PW_RESET_TOK_W_NS = f'/{ACCOUNT}{PW_RESET_TOK}'
 RESET_PW_W_NS = f'/{ACCOUNT}{RESET_PW}'
 VALID_KEY_W_NS = f'/{ACCOUNT}{VALID_KEY}'
+ADD_RECIP_W_NS = f'/{ACCOUNT}{ADD_RECIP}'
 CREATE_RPT_W_NS = f'/{REPORT}/{CREATE}'
 SAVE_RPT_W_NS = f'/{REPORT}/{SAVE}'
 RETRIEVE_RPT_W_NS = f'/{REPORT}/{RETRIEVE}'
@@ -159,7 +162,7 @@ RPT_FORM_W_NS = f'/{REPORT}/{FORM}'
 CATS_W_NS = f'/{API_TYPES}{CATS}'
 COUNTRIES_W_NS = f'/{API_TYPES}{COUNTRIES}'
 KEY_TYPES_W_NS = f'/{API_TYPES}{KEY_TYPES}'
-STYPES_W_NS = f'/{API_TYPES}{STYPES}'
+STYPES_W_NS = f'/{API_TYPES}/{STYPES}'
 DATE_RANGE_W_NS = f'/{APIS}/{DATE_RANGE}'
 MISSING_DATA_W_NS = f'/{API_TYPES}{MDATA_EP}'
 CREATE_API_W_NS = f'/{ADD_API}{CREATE_API}'
@@ -180,6 +183,7 @@ ENDPOINTS_MAP = {
     'Login': LOGIN_W_NS,
     'Signup': SIGNUP_W_NS,
     'AuthKey': VALID_KEY_W_NS,
+    'AddRecip': ADD_RECIP_W_NS,
     'ResetTok': PW_RESET_TOK_W_NS,
     'ResetPW': RESET_PW_W_NS,
     'STypes': f'{STYPES_W_NS}/{MAP}',
@@ -388,10 +392,19 @@ def signup(req_json):
     return ua.signup(req_json)
 
 
+@account.route(f'/{LIST}')
+class ListUsers(Resource):
+    """
+    This endpoint lists all our users.
+    """
+    def get(self):
+        return usr.list_users()
+
+
 @account.route(SIGNUP)
 class SignUp(Resource):
     """
-    For user signup.
+    For signing up a user.
     """
     @api.expect(signup_fields)
     def post(self):
@@ -487,6 +500,27 @@ class ValidKey(Resource):
         return ua.valid_key(get_req_headers())
 
 
+RECIP_EMAIL = 'recip_email'
+add_recip_fields = api.model('AddRecip', {
+    ua.USER_ID: fields.String,
+    RECIP_EMAIL: fields.String,
+})
+
+
+@account.route(ADD_RECIP)
+class AddRecip(Resource):
+    """
+    Add a report recipient to a user's account.
+    """
+    @api.expect(add_recip_fields)
+    @api.response(HTTPStatus.OK, 'Success')
+    @api.response(HTTPStatus.NOT_ACCEPTABLE, 'Not acceptable')
+    def post(self):
+        user_id = request.json[ua.USER_ID]
+        new_recip = request.json[RECIP_EMAIL]
+        return usr.add_rpt_recip(user_id, new_recip)
+
+
 @api.route(f'/{sfa.SFA_DIR}')
 @api.route(f'/{sfa.SFA_DIR}/<path:path>')
 class SFAHome(Resource):
@@ -573,7 +607,7 @@ class CountryMap(Resource):
         return {"Countries": cnt_repo.fetch_countries()}
 
 
-@api_types.route(f'{STYPES}/{LIST}')
+@api_types.route(f'/{STYPES}/{LIST}')
 class Frequencies(Resource):
     """
     This endpoint lists all valid freqs: these are varieties of date
@@ -589,7 +623,7 @@ class Frequencies(Resource):
 STYPE_MAP = "SType Map"
 
 
-@api_types.route(f'{STYPES}/{MAP}')
+@api_types.route(f'/{STYPES}/{MAP}')
 class FreqMap(Resource):
     """
     This endpoint maps valid freqs to their meaning in English.
@@ -895,7 +929,7 @@ class CreateReport(Resource):
         """
         try:
             args = acmn.get_args_from_req(request)
-            return rq.handle_fetch_req(args, as_subprocess=False)
+            return rq.handle_fetch_req(args)
         except APINotFoundError:
             raise wz.NotFound('One or more data source is not found.')
         except Exception:  # probably external API down or somefin'
@@ -907,6 +941,7 @@ save_rpt_fields = api.model('Save report', {
     rpts.QRY_PARAMS: fields.String,
     rpts.USER: fields.String,
     rpts.EXPIRE_DATE: fields.String,
+    rpts.RPT_TEXT: fields.String,
 })
 
 
@@ -926,9 +961,13 @@ class SaveReport(Resource):
         try:
             return rpts.create_rpt(prms[rpts.QRY_PARAMS],
                                    prms[rpts.USER],
-                                   prms.get(rpts.EXPIRE_DATE, None))
+                                   prms.get(rpts.EXPIRE_DATE, None),
+                                   prms.get(rpts.RPT_TEXT, ''))
         except ValueError as err:
             raise wz.NotAcceptable(f'Save report error: {err=}')
+
+
+RPT_DATA = 'rpt_data'
 
 
 @report.route(f'/{RETRIEVE}')
@@ -944,13 +983,16 @@ class RetrieveReport(Resource):
         Retrieve a report.
         """
         args = acmn.get_args_from_req(request)
-        print(f'{args=}')
         rpt_id = args.get(rpts.RPT_ID)
         rpt_specs = rpts.fetch_rpt(rpt_id)
         if rpt_specs is None:
             raise wz.NotFound(f'Report ID {rpt_id} is not in our DB.')
         args = acmn.get_args_from_str(rpt_specs[rpts.QRY_PARAMS])
-        return rq.handle_fetch_req(args, as_subprocess=False)
+        dset = rq.get_ret_data(args)
+        ret_data = dset.to_json()
+        ret = {rpts.RPT_TEXT: rpt_specs.get(rpts.RPT_TEXT, ''),
+               RPT_DATA: ret_data, }
+        return ret
 
 
 RPT_FORM = 'Report form'

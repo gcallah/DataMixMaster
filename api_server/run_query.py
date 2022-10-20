@@ -39,14 +39,9 @@ START_DATE = rparam.START_DATE
 END_DATE = rparam.END_DATE
 
 
-def handle_fetch_req(args: dict, as_subprocess=False):
-    """
-    Handle requests to fetch data.
-    We used to run this as a subprocess... no more! The flag
-    can be removed whenever...
-    """
+def get_ret_data(args: dict):
     sort_order = args.get(SORT, sord.get_def_order())
-    dset = fetch(args, as_subprocess)
+    dset = fetch(args)
     title = args.get(TITLE)
     # Why is this done here?
     if title is not None:
@@ -56,6 +51,16 @@ def handle_fetch_req(args: dict, as_subprocess=False):
     if start_date or end_date:
         dset.set_date_range(start_date, end_date)
     dset.prep_for_delivery(order=sort_order)
+    return dset
+
+
+def handle_fetch_req(args: dict, as_subprocess=False):
+    """
+    Handle requests to fetch data.
+    We used to run this as a subprocess... no more! The flag
+    can be removed whenever...
+    """
+    dset = get_ret_data(args)
     return _fmt_ds_resp(dset,
                         fmt=_get_resp_format(args),
                         page=is_true(args.get(PAGE, 'true')))
@@ -66,7 +71,7 @@ def _get_resp_format(args):
     return fmt
 
 
-def fetch(args, as_subprocess=True) -> ds.DataSet:
+def fetch(args, as_subprocess=False) -> ds.DataSet:
     """
     Fetches the requested data. Returns content as a string.
     """
