@@ -9,6 +9,3 @@ sfa_data:
 
 africa_data:
 	cd africa; make africa_data
-
-react_demo_data:
-	cd react_demo; make react_demo_data

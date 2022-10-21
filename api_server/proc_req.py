@@ -23,10 +23,11 @@ FREQ = ptr.FREQ
 
 
 def fetch_ds(params) -> ds.DataSet:
-    aql_str = params.get(SPEC_STR)
-    if not aql_str:
+    if SPEC_STR in params:
+        aql_str = params.get(SPEC_STR)
+        prog = parse_aql(aql_str, **params)
+    elif SPEC_FILE_NM in params:
         aql_str = read_aql_file(params.get(SPEC_FILE_NM))
-    if aql_str:
         prog = parse_aql(aql_str, **params)
     else:
         prog = create_tree()
@@ -51,12 +52,10 @@ def add_params(prog, params):
 
 
 def read_aql_file(file_nm, path=AQL_DIR):
-    if not file_nm:
-        return None
     file_dir = Path(path)
-    file = file_dir / file_nm
+    f = file_dir / file_nm
     try:
-        query_str = file.read_text()
+        query_str = f.read_text()
     except FileNotFoundError:
         raise FileNotFoundError(
             f"Could not find an AQL file with the following name: {file_nm}"

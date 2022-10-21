@@ -6,8 +6,8 @@ WEB_BUILD_PUBLIC_URL ?= /static/react
 nightly_sfa_build: sfa_data
 
 sfa_data: FORCE
-	git submodule init koukou_frontend
-	git submodule update koukou_frontend
+	# git submodule init koukou_frontend
+	# git submodule update koukou_frontend
 	BUILD_VARIANT='sfa' make web_build
 	cd $(SCRIPTS_DIR); make sfa_data
 	cd $(SFA_DIR); make all_local
@@ -16,11 +16,6 @@ africa_data:
 	BUILD_VARIANT='africa' make web_build
 	cd $(SCRIPTS_DIR); make africa_data
 	cd $(AFRICA_DIR); make all_local
-
-react_demo_data:
-	BUILD_VARIANT='react_demo' make web_build
-	cd $(SCRIPTS_DIR); make react_demo_data
-	cd $(REACT_DEMO_DIR); make all_local
 
 web_build:
 	rm -rf $(REACT_BUILD_DIR)
