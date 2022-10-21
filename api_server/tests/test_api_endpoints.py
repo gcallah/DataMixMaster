@@ -212,6 +212,15 @@ def test_add_recip():
     assert resp.status_code == OK
 
 
+def test_replace_recips():
+    replace_flds = {
+        ep.USER_ID: 'gcallah@mac.com',
+        ep.NEW_RECIPS: 'fred@sunsetpark.com,',
+    }
+    resp = TEST_CLIENT.post(ep.REPLACE_RECIPS_W_NS, json=replace_flds)
+    assert resp.status_code == OK
+
+
 def test_add_recip_bad_user():
     add_flds = {
         ep.USER_ID: 'bad_user@bad_url.com',

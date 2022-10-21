@@ -94,6 +94,7 @@ DATA = 'data'
 DATE_RANGE = rparam.DATE_RANGE
 STYPES = rparam.STYPES
 ADD = 'add'
+REPLACE = 'replace'
 CREATE = 'create'
 RETRIEVE = 'retrieve'
 SAVE = 'save'
@@ -105,6 +106,7 @@ RESET_PW = '/reset_pw'
 VALID_KEY = '/valid_key'
 RPT_RECIPS = usr.RPT_RECIPS
 ADD_RECIP = f'/{RPT_RECIPS}/{ADD}'
+REPLACE_RECIPS = f'/{RPT_RECIPS}/{REPLACE}'
 LIST_RECIPS = f'/{RPT_RECIPS}/{LIST}'
 APISEARCH = '/search'
 CATS = '/Categories'
@@ -164,6 +166,7 @@ PW_RESET_TOK_W_NS = f'/{ACCOUNT}{PW_RESET_TOK}'
 RESET_PW_W_NS = f'/{ACCOUNT}{RESET_PW}'
 VALID_KEY_W_NS = f'/{ACCOUNT}{VALID_KEY}'
 ADD_RECIP_W_NS = f'/{ACCOUNT}/{RPT_RECIPS}/{ADD}'
+REPLACE_RECIPS_W_NS = f'/{ACCOUNT}/{RPT_RECIPS}/{REPLACE}'
 LIST_RECIP_W_NS = f'/{ACCOUNT}/{RPT_RECIPS}/{LIST}'
 CREATE_RPT_W_NS = f'/{REPORT}/{CREATE}'
 SAVE_RPT_W_NS = f'/{REPORT}/{SAVE}'
@@ -194,6 +197,7 @@ ENDPOINTS_MAP = {
     'Signup': SIGNUP_W_NS,
     'AuthKey': VALID_KEY_W_NS,
     'AddRecip': ADD_RECIP_W_NS,
+    'ReplaceRecip': REPLACE_RECIPS_W_NS,
     'ListRecips': LIST_RECIP_W_NS,
     'ResetTok': PW_RESET_TOK_W_NS,
     'ResetPW': RESET_PW_W_NS,
@@ -535,6 +539,30 @@ class AddRecip(Resource):
         user_id = request.json[USER_ID]
         new_recip = request.json[RECIP_EMAIL]
         if not usr.add_rpt_recip(user_id, new_recip):
+            raise wz.NotAcceptable(f'No such user: {user_id=}')
+
+
+NEW_RECIPS = 'new_recips'
+replace_recips_fields = api.model('ReplaceRecips', {
+    USER_ID: fields.String,
+    NEW_RECIPS: fields.String,
+})
+
+
+@account.route(REPLACE_RECIPS)
+class ReplaceRecips(Resource):
+    """
+    Add a report recipient to a user's account.
+    """
+    @api.expect(replace_recips_fields)
+    @api.response(HTTPStatus.OK, 'Success')
+    @api.response(HTTPStatus.NOT_ACCEPTABLE, 'Not acceptable')
+    def post(self):
+        user_id = request.json[USER_ID]
+        new_recips_str = request.json[NEW_RECIPS]
+        new_recips = acmn.list_from_sep_args(new_recips_str)
+        print(f'{new_recips=}')
+        if not usr.replace_rpt_recips(user_id, new_recips):
             raise wz.NotAcceptable(f'No such user: {user_id=}')
 
 

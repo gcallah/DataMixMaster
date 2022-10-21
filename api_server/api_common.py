@@ -9,6 +9,13 @@ KEY = 0
 VAL = 1
 
 
+def list_from_sep_args(args, sep=','):
+    """
+    Return a list from some (comma?) separated args.
+    """
+    return args.split(sep)
+
+
 def get_args_from_req(request) -> dict:
     """
     Gets the relevant args from the request.
