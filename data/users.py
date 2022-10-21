@@ -118,8 +118,7 @@ def user_exists(user_id: str):
     Is this id already in the user DB?
     Returns True is so, else False.
     """
-    user = fetch_user(user_id)
-    return user is not None
+    return fetch_user(user_id) is not None
 
 
 def get_user_key(user_id: str):
@@ -153,6 +152,8 @@ def add_rpt_recip(user_id: str, rec_email: str):
     Of course the `else` clause isn't needed...
     but it makes the code clearer.
     """
+    if not isinstance(rec_email, str):
+        raise TypeError(f'Recipient email must be a str; {rec_email=}')
     user = fetch_user(user_id)
     if user:
         if RPT_RECIPS not in user:
@@ -161,6 +162,24 @@ def add_rpt_recip(user_id: str, rec_email: str):
         dbc.update_fld(db_nm, USER_COLLECT, {EMAIL: user_id},
                        RPT_RECIPS, user[RPT_RECIPS])
         return user[RPT_RECIPS]
+    else:
+        return None
+
+
+def replace_rpt_recips(user_id: str, recips: list):
+    """
+    Adds a report recipient to a user doc.
+    Return the new list of recipients, or None
+    if the user doesn't exist.
+    Of course the `else` clause isn't needed...
+    but it makes the code clearer.
+    """
+    if not isinstance(recips, list):
+        raise TypeError(f'Recipients must be a list: {recips=}')
+    if user_exists(user_id):
+        ret = dbc.update_fld(db_nm, USER_COLLECT, {EMAIL: user_id},
+                             RPT_RECIPS, recips)
+        return ret
     else:
         return None
 
@@ -207,6 +226,7 @@ def update_pw(user_id, salt, hashed_pw):
     """
     Updates a user's password (given an user_id)
     and then nullifies the reset salt/token/issue_time
+    Must eliminate this "update field" nonsense:
     """
     dbc.update_fld(db_nm, USER_COLLECT, {EMAIL: user_id},
                    SALT, salt)
