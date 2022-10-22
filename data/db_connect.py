@@ -222,9 +222,19 @@ def add_fld_to_all(db_nm, collect_nm, new_fld, value):
 
 
 def update_fld(db_nm, collect_nm, filters, fld_nm, fld_val):
+    """
+    This should only be used when we just want to update a single
+    field.
+    To update more than one field in a doc, use `update_doc`.
+    """
     collect = get_collect(db_nm, collect_nm)
     return collect.update_one(filters, {'$set': {fld_nm: fld_val}},
                               upsert=False)
+
+
+def update_doc(db_nm, collect_nm, filters, update_dict):
+    collect = get_collect(db_nm, collect_nm)
+    return collect.update_one(filters, {'$set': update_dict}, upsert=False)
 
 
 def search_collection(db_nm, collect_nm, fld_nm, regex, active=False):
