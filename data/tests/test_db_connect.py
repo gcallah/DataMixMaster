@@ -87,6 +87,15 @@ def test_update_fld(a_doc):
     assert len(recs) == 1
 
 
+def test_update_doc(a_doc):
+    unique_val = rand_fld_val()
+    dbc.update_doc(TEST_DB, TEST_COLLECT, {DEF_FLD: DEF_VAL},
+                   {DEF_FLD: unique_val, LIST_FLD: ['something']})
+    recs = dbc.select(TEST_DB, TEST_COLLECT,
+                      filters={DEF_FLD: unique_val, LIST_FLD: ['something']})
+    assert len(recs) == 1
+
+
 def test_select_no_filter(some_docs):
     """
     This should return all records in a collection.
