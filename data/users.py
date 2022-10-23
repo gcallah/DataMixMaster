@@ -209,34 +209,25 @@ def update_pw_reset_token(user_id: str, salt: str, hashed_token: str):
     """
     Updates password resets for a user_id.
     """
-    dbc.update_fld(db_nm, USER_COLLECT, {EMAIL: user_id},
-                   PW_RES_SALT, salt)
-    dbc.update_fld(db_nm, USER_COLLECT, {EMAIL: user_id},
-                   PW_RES_TOK, hashed_token)
-    # TODO: this code should not decide the issue time -
-    # that's the user auth code's responsibility
-    dbc.update_fld(db_nm, USER_COLLECT, {EMAIL: user_id},
-                   PW_RES_TOK_ISS_TIME, tfmt.now())
+    dbc.update_doc(db_nm, USER_COLLECT, {EMAIL: user_id},
+                   {PW_RES_SALT: salt,
+                    PW_RES_TOK: hashed_token,
+                    PW_RES_TOK_ISS_TIME: tfmt.now()})
     return hashed_token, user_id
 
 
 def update_pw(user_id, salt, hashed_pw):
     """
     Updates a user's password (given an user_id)
-    and then nullifies the reset salt/token/issue_time
-    Must eliminate this "update field" nonsense:
+    and then blanks out the reset salt/token/issue_time,
+    so that if they need to reset again, they must get a new token.
     """
-    dbc.update_fld(db_nm, USER_COLLECT, {EMAIL: user_id},
-                   SALT, salt)
-    dbc.update_fld(db_nm, USER_COLLECT, {EMAIL: user_id},
-                   PASSWD, hashed_pw)
-    # nullify
-    dbc.update_fld(db_nm, USER_COLLECT, {EMAIL: user_id},
-                   PW_RES_SALT, "")
-    dbc.update_fld(db_nm, USER_COLLECT, {EMAIL: user_id},
-                   PW_RES_TOK, "")
-    dbc.update_fld(db_nm, USER_COLLECT, {EMAIL: user_id},
-                   PW_RES_TOK_ISS_TIME, "")
+    dbc.update_doc(db_nm, USER_COLLECT, {EMAIL: user_id},
+                   {SALT: salt,
+                    PASSWD: hashed_pw,
+                    PW_RES_SALT: '',
+                    PW_RES_TOK: '',
+                    PW_RES_TOK_ISS_TIME: ''})
 
 
 def update_pay_prov_sid(user_id, session_id):

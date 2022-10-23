@@ -12,6 +12,7 @@ PW_RESET_SENDER_PW = os.getenv('PW_RESET_SENDER_PW')
 BASE_URL = 'https://www.koukoudata.com/reset_password'
 PW_RES_SUBJ = 'Reset Your KouKou Password'
 SMTP_SERV_HOST = os.getenv('SMTP_SERV_HOST')
+print(f'{SMTP_SERV_HOST=}')
 
 
 def send_pw_reset(
