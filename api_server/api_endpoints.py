@@ -57,6 +57,7 @@ app.config['RESTX_ERROR_404_HELP'] = False
 app.config['JSON_SORT_KEYS'] = False
 
 AUTH_KEY = ua.AUTH_KEY
+USER_ID = ua.USER_ID
 
 SWAG_AUTH_TYPE_FIELD = 'type'
 SWAG_AUTH_TYPE = 'apiKey'
@@ -92,6 +93,8 @@ REFRESH = 'refresh'
 DATA = 'data'
 DATE_RANGE = rparam.DATE_RANGE
 STYPES = rparam.STYPES
+ADD = 'add'
+REPLACE = 'replace'
 CREATE = 'create'
 RETRIEVE = 'retrieve'
 SAVE = 'save'
@@ -101,7 +104,10 @@ LOGIN = '/login'
 PW_RESET_TOK = '/pw_reset_token'
 RESET_PW = '/reset_pw'
 VALID_KEY = '/valid_key'
-ADD_RECIP = '/add_recip'
+RPT_RECIPS = usr.RPT_RECIPS
+ADD_RECIP = f'/{RPT_RECIPS}/{ADD}'
+REPLACE_RECIPS = f'/{RPT_RECIPS}/{REPLACE}'
+LIST_RECIPS = f'/{RPT_RECIPS}/{LIST}'
 APISEARCH = '/search'
 CATS = '/Categories'
 TEST_API = '/TestAPI/'
@@ -152,14 +158,16 @@ endpoints = Namespace(ENDPOINTS, 'Getting data about our endpoints.')
 api.add_namespace(endpoints)
 
 # Now add the namespace (NS) to the endpoints:
-# We must figure out why some of these need a / and some don't!
+# We must sort out why some of these need a / and some don't!
 USER_LIST_W_NS = f'/{ACCOUNT}/{LIST}'
 SIGNUP_W_NS = f'/{ACCOUNT}{SIGNUP}'
 LOGIN_W_NS = f'/{ACCOUNT}{LOGIN}'
 PW_RESET_TOK_W_NS = f'/{ACCOUNT}{PW_RESET_TOK}'
 RESET_PW_W_NS = f'/{ACCOUNT}{RESET_PW}'
 VALID_KEY_W_NS = f'/{ACCOUNT}{VALID_KEY}'
-ADD_RECIP_W_NS = f'/{ACCOUNT}{ADD_RECIP}'
+ADD_RECIP_W_NS = f'/{ACCOUNT}/{RPT_RECIPS}/{ADD}'
+REPLACE_RECIPS_W_NS = f'/{ACCOUNT}/{RPT_RECIPS}/{REPLACE}'
+LIST_RECIP_W_NS = f'/{ACCOUNT}/{RPT_RECIPS}/{LIST}'
 CREATE_RPT_W_NS = f'/{REPORT}/{CREATE}'
 SAVE_RPT_W_NS = f'/{REPORT}/{SAVE}'
 RETRIEVE_RPT_W_NS = f'/{REPORT}/{RETRIEVE}'
@@ -189,6 +197,8 @@ ENDPOINTS_MAP = {
     'Signup': SIGNUP_W_NS,
     'AuthKey': VALID_KEY_W_NS,
     'AddRecip': ADD_RECIP_W_NS,
+    'ReplaceRecip': REPLACE_RECIPS_W_NS,
+    'ListRecips': LIST_RECIP_W_NS,
     'ResetTok': PW_RESET_TOK_W_NS,
     'ResetPW': RESET_PW_W_NS,
     'STypes': f'{STYPES_W_NS}/{MAP}',
@@ -472,7 +482,7 @@ class ReqPwReset(Resource):
 
 
 reset_pw_fields = api.model('ResetPassword', {
-    ua.USER_ID: fields.String,
+    USER_ID: fields.String,
     ua.PW_RESET_TOK: fields.String,
     ua.NEW_PW: fields.String,
 })
@@ -512,7 +522,7 @@ class ValidKey(Resource):
 
 RECIP_EMAIL = 'recip_email'
 add_recip_fields = api.model('AddRecip', {
-    ua.USER_ID: fields.String,
+    USER_ID: fields.String,
     RECIP_EMAIL: fields.String,
 })
 
@@ -526,9 +536,49 @@ class AddRecip(Resource):
     @api.response(HTTPStatus.OK, 'Success')
     @api.response(HTTPStatus.NOT_ACCEPTABLE, 'Not acceptable')
     def post(self):
-        user_id = request.json[ua.USER_ID]
+        user_id = request.json[USER_ID]
         new_recip = request.json[RECIP_EMAIL]
-        return usr.add_rpt_recip(user_id, new_recip)
+        if not usr.add_rpt_recip(user_id, new_recip):
+            raise wz.NotAcceptable(f'No such user: {user_id=}')
+
+
+NEW_RECIPS = 'new_recips'
+replace_recips_fields = api.model('ReplaceRecips', {
+    USER_ID: fields.String,
+    NEW_RECIPS: fields.String,
+})
+
+
+@account.route(REPLACE_RECIPS)
+class ReplaceRecips(Resource):
+    """
+    Add a report recipient to a user's account.
+    """
+    @api.expect(replace_recips_fields)
+    @api.response(HTTPStatus.OK, 'Success')
+    @api.response(HTTPStatus.NOT_ACCEPTABLE, 'Not acceptable')
+    def post(self):
+        user_id = request.json[USER_ID]
+        new_recips_str = request.json[NEW_RECIPS]
+        new_recips = acmn.list_from_sep_args(new_recips_str)
+        print(f'{new_recips=}')
+        if not usr.replace_rpt_recips(user_id, new_recips):
+            raise wz.NotAcceptable(f'No such user: {user_id=}')
+
+
+@account.route(f'{LIST_RECIPS}/<user_id>')
+class ListRecips(Resource):
+    """
+    Add a report recipient to a user's account.
+    """
+    @api.response(HTTPStatus.OK, 'Success')
+    @api.response(HTTPStatus.NOT_FOUND, 'Not found')
+    def get(self, user_id):
+        recips = usr.get_rpt_recips(user_id)
+        if recips is None:
+            raise wz.NotFound(f'{user_id=} not found')
+        else:
+            return recips
 
 
 @api.route(f'/{sfa.SFA_DIR}')

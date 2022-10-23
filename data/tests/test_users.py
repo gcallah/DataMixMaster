@@ -5,6 +5,8 @@ This module tests our code for managing users.
 import os
 import random
 
+import pytest
+
 import data.db_connect as dbc
 import data.users as usr
 
@@ -45,6 +47,16 @@ def test_create_user():
     usr.del_user(KNOWN_TEST_USER)
 
 
+def test_replace_rpt_recips():
+    usr.create_user(KNOWN_TEST_USER, TEST_FN, TEST_LN, VALID_PASSWD,
+                    TEST_SALT, TEST_ORG)
+    new_recips = ['fred@mac.com', 'bean@gmail.com']
+    ret = usr.replace_rpt_recips(KNOWN_TEST_USER, new_recips)
+    user = usr.fetch_user(KNOWN_TEST_USER)
+    assert user[usr.RPT_RECIPS] == new_recips
+    usr.del_user(KNOWN_TEST_USER)
+
+
 def test_add_rpt_recip():
     usr.create_user(KNOWN_TEST_USER, TEST_FN, TEST_LN, VALID_PASSWD,
                     TEST_SALT, TEST_ORG)
@@ -56,6 +68,18 @@ def test_add_rpt_recip():
 def test_add_rpt_recip_bad_user():
     recips = usr.add_rpt_recip(GARBAGE_TEST_USER, 'fred@mac.com')
     assert recips is None
+
+
+def test_add_rpt_recip_bad_recip():
+    with pytest.raises(TypeError):
+        recips = usr.add_rpt_recip(KNOWN_TEST_USER, 7)
+
+
+def test_get_rpt_recips():
+    usr.create_user(KNOWN_TEST_USER, TEST_FN, TEST_LN, VALID_PASSWD,
+                    TEST_SALT, TEST_ORG)
+    recips = usr.get_rpt_recips(KNOWN_TEST_USER)
+    assert isinstance(recips, list)
 
 
 TEST_PAY_PROV_USER_ID = 'test pay prov user id'

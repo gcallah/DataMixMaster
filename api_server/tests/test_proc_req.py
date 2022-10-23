@@ -22,13 +22,6 @@ def test_add_params():
     assert tree.contains(preq.FREQ)
 
 
-def test_read_aql_file_no_file_name():
-    """
-    Should return None if passed no file name.
-    """
-    assert preq.read_aql_file('') is None
-
-
 def test_read_aql_file_bad_path():
     """
     Should return None if passed no file name.

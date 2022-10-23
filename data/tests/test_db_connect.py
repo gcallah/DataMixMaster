@@ -79,6 +79,23 @@ def test_fetch_by_id(a_doc):
     assert rec1 == rec2
 
 
+def test_update_fld(a_doc):
+    unique_val = rand_fld_val()
+    dbc.update_fld(TEST_DB, TEST_COLLECT, {DEF_FLD: DEF_VAL},
+                   DEF_FLD, unique_val)
+    recs = dbc.select(TEST_DB, TEST_COLLECT, filters={DEF_FLD: unique_val})
+    assert len(recs) == 1
+
+
+def test_update_doc(a_doc):
+    unique_val = rand_fld_val()
+    dbc.update_doc(TEST_DB, TEST_COLLECT, {DEF_FLD: DEF_VAL},
+                   {DEF_FLD: unique_val, LIST_FLD: ['something']})
+    recs = dbc.select(TEST_DB, TEST_COLLECT,
+                      filters={DEF_FLD: unique_val, LIST_FLD: ['something']})
+    assert len(recs) == 1
+
+
 def test_select_no_filter(some_docs):
     """
     This should return all records in a collection.
@@ -91,7 +108,8 @@ def test_select_no_filter(some_docs):
 
 def test_select_w_filter(some_docs):
     """
-    This should return all records in a collection.
+    This should return all records in a collection matching the
+    filter.
     This record should be unique except for a 1 in BIG_INT
     chance. Enough for our lifetimes.
     """

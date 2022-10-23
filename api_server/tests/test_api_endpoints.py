@@ -6,7 +6,7 @@ This file contains the tests for our app's endpoints.
 import copy
 import os
 from http import HTTPStatus
-from http.client import OK, NOT_FOUND, FORBIDDEN
+from http.client import OK, NOT_FOUND, FORBIDDEN, NOT_ACCEPTABLE
 import html5lib
 import csv
 import random
@@ -201,6 +201,33 @@ def test_list_users_bad_auth():
     url = f'{ep.USER_LIST_W_NS}?{ep.AUTH_KEY}=Bad%20pass%20phrase!'
     resp = TEST_CLIENT.get(url)
     assert resp.status_code == FORBIDDEN
+
+
+def test_add_recip():
+    add_flds = {
+        ep.USER_ID: 'gcallah@mac.com',
+        ep.RECIP_EMAIL: 'fred@sunsetpark.com',
+    }
+    resp = TEST_CLIENT.post(ep.ADD_RECIP_W_NS, json=add_flds)
+    assert resp.status_code == OK
+
+
+def test_replace_recips():
+    replace_flds = {
+        ep.USER_ID: 'gcallah@mac.com',
+        ep.NEW_RECIPS: 'fred@sunsetpark.com,',
+    }
+    resp = TEST_CLIENT.post(ep.REPLACE_RECIPS_W_NS, json=replace_flds)
+    assert resp.status_code == OK
+
+
+def test_add_recip_bad_user():
+    add_flds = {
+        ep.USER_ID: 'bad_user@bad_url.com',
+        ep.RECIP_EMAIL: 'fred@sunsetpark.com',
+    }
+    resp = TEST_CLIENT.post(ep.ADD_RECIP_W_NS, json=add_flds)
+    assert resp.status_code == NOT_ACCEPTABLE
 
 
 def test_csv_fetch(api):

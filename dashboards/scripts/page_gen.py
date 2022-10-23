@@ -14,8 +14,7 @@ import common.html_out as html_out
 import common.log as lg
 import report.rpt as rpt
 
-from exceptions.exceptions import SubprocessError, UnknownSubprocessError
-from api_server.run_query import fetch
+from api_server.proc_req import fetch_ds
 
 
 OUTPUT_DIR = os.getenv("OUTPUT_DIR")
@@ -33,14 +32,14 @@ MAX_RETRY = 3
 
 def fetch_retry(env) -> typ.Optional[ds.DataSet]:
     """
-    Tries to fetch the DataSet for the state. If that fetch fails, wait, then
+    Tries to fetch the DataSet for the report. If that fetch fails, wait, then
     try again. Each subsequent call, up to the max number of retries, we wait
     longer.
     """
     n = 0
     outfiles = env.get(OUT_FILES) or env.get(OUT_FILE)
     lg.log_info(f'Fetching DataSet: outfiles={outfiles}')
-    while not (dset := _fetch(env)):
+    while not (dset := fetch_ds(env)):
         if (n := n + 1) > MAX_RETRY:
             return None
         time.sleep(_sleep_period(n))
@@ -49,17 +48,6 @@ def fetch_retry(env) -> typ.Optional[ds.DataSet]:
 
 def _sleep_period(n):
     return n ** 2 + 4
-
-
-def _fetch(env):
-    """
-    Fetches DataSet. Logs and returns None if subprocess error is raised.
-    """
-    try:
-        return fetch(env, as_subprocess=False)
-    except (SubprocessError, UnknownSubprocessError) as ex:
-        lg.log_error(f'Exception: {ex.http_code} {ex.message=}.')
-        return None
 
 
 def get_includes() -> dict:
