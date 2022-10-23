@@ -201,10 +201,8 @@ def update_key(user_id: str, new_key):
     """
     Update a user's login key
     """
-    dbc.update_fld(db_nm, USER_COLLECT, {EMAIL: user_id},
-                   KEY, new_key)
-    dbc.update_fld(db_nm, USER_COLLECT, {EMAIL: user_id},
-                   ISSUE_TIME, tfmt.now())
+    dbc.update_doc(db_nm, USER_COLLECT, {EMAIL: user_id},
+                   {KEY: new_key, ISSUE_TIME: tfmt.now()})
 
 
 def update_pw_reset_token(user_id: str, salt: str, hashed_token: str):
