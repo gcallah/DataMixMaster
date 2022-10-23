@@ -2,6 +2,7 @@
 What a client needs to send to get a report.
 """
 import common.form_filler as ff
+
 import datasource.data_fmts as dfmt
 import datasource.freq as frq
 import datasource.missing_data as md
@@ -14,6 +15,7 @@ TYPE = 'type'
 FORM = 'form'
 METHOD = 'method'
 URL = 'url'
+URL_NAME = 'url_name'
 
 # These probably remain:
 BOOL = 'bool'
@@ -95,61 +97,72 @@ REPORT_PARAMS = {
 
 RPT_PARAMS = [
     {
+        ff.FLD_NM: TITLE,
+        ff.QSTN: "Choose a title for your report",
+        ff.RECOMMENDED_PAGE: 1,
+    },
+    {
         ff.FLD_NM: API_IDS,
-        ff.QSTN: "What data sources are in your report?",
+        ff.QSTN: "Select the data sources for your report",
         ff.TYPECAST: ff.LIST,
         ff.RECOMMENDED_PAGE: 1,
     },
     {
         ff.FLD_NM: FORMAT,
-        ff.QSTN: "What is the data format for your report?",
+        ff.QSTN: "What is the data format for your report",
         ff.DEFAULT: dfmt.JSON,
         ff.CHOICES: dfmt.get_valid_fmts(),
-        ff.RECOMMENDED_PAGE: 3,
+        ff.RECOMMENDED_PAGE: 2,
     },
     {
         ff.FLD_NM: PAGE,
-        ff.QSTN: "Do you want the report paged?",
+        ff.QSTN: "Do you want the report paged",
         ff.TYPECAST: ff.BOOL,
         ff.DEFAULT: False,
-        ff.RECOMMENDED_PAGE: 3,
+        ff.RECOMMENDED_PAGE: 2,
     },
     {
         ff.FLD_NM: FREQ,
-        ff.QSTN: "What is the report's calendar frequency?",
+        ff.QSTN: "Choose the report's calendar frequency",
         ff.CHOICES: frq.get_freq_map(),
         ff.RECOMMENDED_PAGE: 2,
-        ff.URL: STYPES,
+        URL_NAME: STYPES,
     },
     {
         ff.FLD_NM: SORT,
-        ff.QSTN: "How do you want the report sorted?",
+        ff.QSTN: "How do you want the report sorted",
         ff.DEFAULT: sord.get_def_order(),
         ff.CHOICES: sord.get_order_map(),
         ff.RECOMMENDED_PAGE: 2,
     },
     {
         ff.FLD_NM: MISSING_DATA,
-        ff.QSTN: "What should we do with rows with missing data?",
+        ff.QSTN: "What should we do with rows with missing data",
         ff.DEFAULT: md.REMOVE,
         ff.CHOICES: md.get_missing_data_map(),
         ff.RECOMMENDED_PAGE: 2,
     },
     {
         ff.FLD_NM: START_DATE,
-        ff.QSTN: "What is the report's start date?",
+        ff.QSTN: "What is the report's start date",
         ff.OPT: True,
         ff.INPUT_TYPE: ff.DATE,
         ff.RECOMMENDED_PAGE: 2,
-        ff.URL: DATE_RANGE,
+        URL_NAME: DATE_RANGE,
+        ff.PARAMS: {
+            ff.FLD_NM: API_IDS
+        }
     },
     {
         ff.FLD_NM: END_DATE,
-        ff.QSTN: "What is the report's end date?",
+        ff.QSTN: "What is the report's end date",
         ff.OPT: True,
         ff.INPUT_TYPE: ff.DATE,
         ff.RECOMMENDED_PAGE: 2,
-        ff.URL: DATE_RANGE,
+        URL_NAME: DATE_RANGE,
+        ff.PARAMS: {
+            ff.FLD_NM: API_IDS
+        }
     },
 ]
 

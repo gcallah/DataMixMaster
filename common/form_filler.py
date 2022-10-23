@@ -23,6 +23,7 @@ DATE = 'date'
 PASSWORD = 'password'
 # for strings, we might want non-default input box sizes:
 FLD_LEN = 'fld_len'
+PARAMS = 'params'
 
 
 def form(fld_descrips):
