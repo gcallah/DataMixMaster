@@ -13,7 +13,7 @@ on:
   workflow_dispatch:
 
 env:
-  DEMO_HOME: /home/runner/work/APIMixMaster/APIMixMaster/
+  KOUKOU_HOME: /home/runner/work/APIMixMaster/APIMixMaster/
   PYTHONPATH: /home/runner/work/APIMixMaster/APIMixMaster/
   MONGO_PASSWD: ${{secrets.MONGO_PASSWD}}
 
