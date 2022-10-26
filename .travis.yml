@@ -68,5 +68,4 @@ notifications:
     email:
         recipients:
             - gcallah@mac.com
-            - nathan.conroy@protonmail.com
         on_failure: always

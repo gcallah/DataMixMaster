@@ -1,7 +1,7 @@
 from exceptions.exceptions import UserAlreadyExists
 
 from user_auth.login import login
-from user_auth.password import hash_pw
+import user_auth.password as pwd
 import user_auth.utils as utils
 
 import data.users as usr
@@ -55,11 +55,5 @@ def _create_user(email: str,
     Creates a user with a hashed password.
     """
     salt = utils.gen_salt()
-    usr.create_user(
-        email.lower(),
-        fname,
-        lname,
-        hash_pw(salt, pw),
-        salt,
-        org
-    )
+    usr.create_user(email.lower(), fname, lname,
+                    pwd.hash_str_and_salt(pw, salt), salt, org)

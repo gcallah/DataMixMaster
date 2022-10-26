@@ -82,4 +82,4 @@ def reset_pw(args: dict):
     """
     Resets a user's password.
     """
-    pw.reset_pw(args[USER_ID], args[PW_RESET_TOK], args[NEW_PW])
+    return pw.reset_pw(args[USER_ID], args[PW_RESET_TOK], args[NEW_PW])

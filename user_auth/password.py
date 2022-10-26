@@ -3,20 +3,24 @@ Contains user password utilities.
 """
 from hashlib import sha256
 
-import werkzeug.exceptions as wz
 import uuid
-import typing
 import user_auth.utils as utils
 from user_auth.settings import PW_RESET_TOK_TTL
 
 import data.users as usr
 
 
-def hash_pw(salt: str, pw: str) -> str:
+def hash_str_and_salt(targ_str: str, salt: str) -> str:
     """
-    Hashes password.
+    Hashes a string along with some salt.
     """
-    salted_password = pw + salt
+    if not isinstance(targ_str, str):
+        raise TypeError(f'Target string must be a string: {targ_str=}')
+    if not isinstance(salt, str):
+        raise TypeError(f'Salt must be a string: {salt=}')
+    if not targ_str:
+        raise ValueError('Target string cannot be an empty string.')
+    salted_password = targ_str + salt
     return sha256(salted_password.encode('utf-8')).hexdigest()
 
 
@@ -24,14 +28,6 @@ def correct_pw(email: str, pw: str) -> True:
     """
     Checks that the user's entered password is correct.
     """
-    return _mongo_valid_pw(email, pw)
-
-
-def pw_matches(password_hash, password, salt):
-    return password_hash == hash_pw(salt, password)
-
-
-def _mongo_valid_pw(email: str, pw: str):
     user = usr.fetch_user(email)
     if not user:
         return False
@@ -42,8 +38,11 @@ def _mongo_valid_pw(email: str, pw: str):
     )
 
 
-def create_pw_reset_token(email: str) -> \
-        typing.Tuple[typing.Optional[str], typing.Optional[int]]:
+def pw_matches(password_hash, password, salt):
+    return password_hash == hash_str_and_salt(password, salt)
+
+
+def create_pw_reset_token(email: str):
     """
     Generates a password reset token and saves it to the user.
     """
@@ -51,7 +50,7 @@ def create_pw_reset_token(email: str) -> \
         return None
     token = _gen_token()
     salt = utils.gen_salt()
-    hashed_token = hash_pw(salt, token)
+    hashed_token = hash_str_and_salt(token, salt)
     usr.update_pw_reset_token(email, salt, hashed_token)
     return token
 
@@ -65,9 +64,9 @@ def reset_pw(email: str, token: str, new_pw: str):
     Resets the user's password.
     """
     if not _valid_reset_tok(email, token):
-        raise wz.Unauthorized("Invalid authorization token.")
+        raise ValueError("Invalid authorization token.")
     salt = utils.gen_salt()
-    hashed_pw = hash_pw(salt, new_pw)
+    hashed_pw = hash_str_and_salt(new_pw, salt)
     usr.update_pw(email, salt, hashed_pw)
 
 
@@ -80,7 +79,7 @@ def _valid_reset_tok(email: str, token: str) -> bool:
     salt = user.get(usr.PW_RES_SALT)
     if not pw_res_tok or not issue_time or not salt:
         return False
-    hashed_token = hash_pw(salt, token)
+    hashed_token = hash_str_and_salt(token, salt)
     if hashed_token != pw_res_tok:
         return False
     return utils.now() - issue_time <= PW_RESET_TOK_TTL
