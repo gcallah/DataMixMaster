@@ -1,0 +1,59 @@
+
+"""
+Our state data repo.
+"""
+
+import data.states as db_sts
+import datasource.state as st
+import datasource.data_repo as repo
+
+DICT = repo.DICT
+LIST = repo.LIST
+
+
+class States(repo.Repo):
+    def __init__(self):
+        """
+        Loads all states automatically.
+        """
+        super().__init__()
+        self.load_all()
+
+    def _new_state(self, doc_id, doc):
+        return st.State(doc_id, doc)
+
+    def insert(self, state):
+        if not isinstance(state, st.State):
+            raise TypeError('Invalid type for state repo: '
+                            + f'{type(state)=}')
+        else:
+            super().insert(state.get_id(), state)
+
+    def load_all(self):
+        print(f'{repo.LOAD_MSG} states')
+        states = db_sts.fetch_states_as_dict()
+        for state_abbrev in states:
+            self.insert(self._new_state(state_abbrev, states[state_abbrev]))
+
+
+states = States()
+
+
+def state_exists(state_abbrev):
+    return state_abbrev in states
+
+
+def fetch_states(fmt=DICT):
+    if fmt == DICT:
+        return states.fetch_dict()
+    elif fmt == LIST:
+        return states.fetch_list()
+
+
+def main():
+    print("Interactive test of state repo load.")
+    print(f'{fetch_states()=}')
+
+
+if __name__ == '__main__':
+    main()

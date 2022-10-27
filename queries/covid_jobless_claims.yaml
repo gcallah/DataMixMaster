@@ -1,35 +1,32 @@
 # Copyright © 2021 API MixMaster LLC. All rights reserved.
 
-consts:
-  &NO_CHANGE null
-
 before-queries:
   freq: 7D
   origin: '2020-02-01'
 
 queries:
-  - id: 37
+  - id: "CDC.COVID.${STATE_ABBR}"
     cols:
-      - name: new_case
+      - name: "New Cases"
         type: Int64
         resample:
           func: sum
           closed: right
           label: right
         rename: New Covid Cases
-      - name: new_death
+      - name: "New Deaths"
         type: Int64
         resample:
           func: sum
           closed: right
           label: right
         rename: New Covid Deaths
-  - id: 38
+  - id: "${STATE_ABBR:TX}ICLAIMS"
     cols:
-      - name: value
+      - name: "${FULL_STATE:Texas}: Initial Unemployment Claims"
         type: Int64
         rename: "Initial Jobless Claims"
-  - id: 39
+  - id: "39"
     rows:
       - "statefips == ${FIPS:48}"
     cols:
@@ -41,6 +38,6 @@ queries:
       shift: '1D'
 
 post-join:
-  title: '${full_state:TX} Covid Cases, Deaths, and Initial Unemployment Claims'
+  title: '${FULL_STATE:Texas} Covid Cases, Deaths, and Initial Unemployment Claims'
   start: '2020-02-01'
-  filter: strip_nan
+  missing-data: strip_nan

@@ -1,0 +1,51 @@
+# Copyright 2020 API MixMaster LLC. All rights reserved.
+import os
+import pathlib
+import copy
+
+import pytest
+
+from datasource.col import Col
+import datasource.dtype as dtyp
+import datasource.data_frame as dfr
+import datasource.freq as frq
+import datasource.primary_key as pk
+import report.data_set as ds
+
+TEST_DATA_DIR = pathlib.Path(os.getenv('TEST_DATA_DIR', '../test_data'))
+
+
+def test_join_cols_dont_repeat_title():
+    """
+    Test that if we join columns of two DataSets with the same name
+    then we don't repeat the name.
+    """
+    dset1 = ds.from_csv_file(TEST_DATA_DIR / 'ds.csv')
+    dset2 = ds.from_csv_file(TEST_DATA_DIR / 'ds.csv')
+    dset = ds.join_cols([dset1, dset2])
+    assert dset1.name not in dset.name.replace(dset1.name, "", 1)
+
+
+def test_join_cols_with_repeat_names():
+    """
+    When we join columns, if two columns have the same name, make sure
+    we rename these columns so they don't conflict and make sure the new
+    names are updated wherever the column names are stored.
+    """
+    dset1 = ds.make_test_dset(
+        col_nms=['a'],
+        data=[[1], [2]],
+        start_date='2020-01-01',
+        freq=frq.MONTHLY,
+        name='first dset'
+    )
+    dset2 = ds.make_test_dset(
+        col_nms=['a'],
+        data=[[3], [2]],
+        start_date='2020-01-01',
+        freq=frq.MONTHLY,
+        name='second dset'
+    )
+    dset = ds.join_cols([dset1, dset2])
+    print(f'{dset=}')
+    assert dset.get_col_name(0) != dset.get_col_name(1)

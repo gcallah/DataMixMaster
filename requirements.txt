@@ -1,4 +1,5 @@
 python-dotenv
+markupsafe==2.0.1
 flask==1.1.4
 flask-cors
 flask-restx
@@ -12,3 +13,6 @@ gunicorn
 virtualenvwrapper
 SQLAlchemy
 alembic
+stripe
+pymongo[srv]
+validators

@@ -4,81 +4,81 @@ consts:
   &NO_CHANGE null
 
 queries:
-  - id: 81
+  - id: "81"
     cols:
-      - name: emp
+      - name: "Employment level-all workers"
         type: float64
         format: ".2%"
-      - name: emp_incq1
+      - name: "empl level - bottom quartile income distr"
         type: float64
         format: ".2%"
-      - name: emp_incq2
+      - name: "empl level - 2nd quartile income distr"
         type: float64
         format: ".2%"
-      - name: emp_incmiddle
+      - name: "empl level - mid 2 quartiles income distr"
         type: float64
         format: ".2%"
-      - name: emp_incq3
+      - name: "empl level - 3rd quartile income distr"
         type: float64
         format: ".2%"
-      - name: emp_incq4
+      - name: "empl level - 4th quartile income distr"
         type: float64
         format: ".2%"
-      - name: emp_incbelowmed
+      - name: "empl level - bottom 1/2 income distr"
         type: float64
         format: ".2%"
-      - name: emp_incabovemed
+      - name: "empl level - top 1/2 income distr"
         type: float64
         format: ".2%"
-      - name: emp_ss40
+      - name: "empl level - trade, transportation and utilities"
         type: float64
         format: ".2%"
-      - name: emp_ss60
+      - name: "empl level - professional and business services"
         type: float64
         format: ".2%"
-      - name: emp_ss65
+      - name: "empl level - education and health services"
         type: float64
         format: ".2%"
-      - name: emp_ss70
+      - name: "empl level - leisure and hospitality"
         type: float64
         format: ".2%"
-      - name: emp_s72
+      - name: "empl level - accomodation and food service"
         type: float64
         format: ".2%"
-      - name: emp_retail
+      - name: "empl level - retail"
         type: float64
         format: ".2%"
-      - name: emp_retail_inclow
+      - name: "empl level - retail - bottom quartile inc distr"
         type: float64
         format: ".2%"
-      - name: emp_retail_incmiddle
+      - name: "empl level - retail - mid 2 quartiles inc distr"
         type: float64
         format: ".2%"
-      - name: emp_retail_inchigh
+      - name: "empl level - retail - top quartile inc distr"
         type: float64
         format: ".2%"
-      - name: emp_subset_unweighted_q1
+      - name: "bottom quartile inc distr for county & industry with nonzero employment for all four income quartiles"
         type: float64
         format: ".2%"
-      - name: emp_subset_unweighted_q2
+      - name: "2nd quartile inc distr for county & industry with nonzero employment for all four income quartiles"
         type: float64
         format: ".2%"
-      - name: emp_subset_unweighted_q3
+      - name: "3rd quartile inc distr for county & industry with nonzero employment for all four income quartiles"
         type: float64
         format: ".2%"
-      - name: emp_subset_unweighted_q4
+      - name: "4th quartile inc distr for county & industry with nonzero employment for all four income quartiles"
         type: float64
         format: ".2%"
-      - name: emp_subset_reweighted_q1
+      - name: "bottom quartile inc distr reweight for county & industry of workers in top quartile of income distr"
         type: float64
         format: ".2%"
       - name: emp_subset_reweighted_q2
         type: float64
         format: ".2%"
-      - name: emp_subset_reweighted_q3
+      - name: "bottom quartile inc distr for county & industry of workers with nonzero employment for all four income quartiles, reweighting for county & industry of workers in the top quartile of the inc distr"
         type: float64
         format: ".2%"
-      - name: emp_advance
+      - name: "forecasted empl level (0 or 1)"
 
 post-join:
   title: "Employment levels relative to Jan 4-31 2020"

@@ -6,6 +6,9 @@ __pycache__/
 # Vim files
 *.swp
 
+# Zip files
+*.zip
+
 # C extensions
 *.so
 
@@ -133,10 +136,23 @@ dmypy.json
 # vim files:
 *~
 
-# client html output files
+# client dashboard output files
 sfa/**/*.html
 sfa/**/*.csv
 sfa/**/*_links.txt
+dashboards/**/*.html
+dashboards/**/*.csv
+dashboards/**/*.ptml
+!dashboards/**/index.ptml
+!dashboards/**/about.ptml
+!dashboards/**/query.ptml
+!dashboards/**/contact.ptml
+dashboards/**/sidebar.txt
+dashboards/**/templates/sidebar.txt
 
 # database
 **/prod.db
+
+# web build output
+dashboards/africa/static/
+dashboards/sfa/static/

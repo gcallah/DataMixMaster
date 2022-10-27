@@ -1,0 +1,6267 @@
+{
+    "0": {
+        "active": true,
+        "name": "Unemployment Rate [FRED]",
+        "descr": "Monthly U.S. Unemployment rate since Jan 1st 1948",
+        "cat": "LABOR",
+        "dtype": "time series",
+        "stype": "1M",
+        "url": "https://api.stlouisfed.org/fred/series/observations",
+        "col_hdr_path": [
+            "observations"
+        ],
+        "col_hdr_kind": "key",
+        "data_path": [
+            "observations"
+        ],
+        "data_kind": "value",
+        "rename_cols": {
+            "value": "Unemployment Rate"
+        },
+        "params": {
+            "series_id": "UNRATE",
+            "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
+            "file_type": "json"
+        },
+        "drop_cols": [
+            "realtime_start",
+            "realtime_end"
+        ]
+    },
+    "1": {
+        "active": false,
+        "name": "BLS Alabama Unemployment",
+        "descr": "BLS Monthly Alabama Unemployment Since Jan 2018",
+        "cat": "LABOR",
+        "dtype": "time series",
+        "stype": "1M",
+        "url": "https://api.bls.gov/publicAPI/v1/timeseries/data/",
+        "col_hdr_path": [
+            "Results",
+            "series",
+            0,
+            "data"
+        ],
+        "col_hdr_kind": "key",
+        "data_path": [
+            "Results",
+            "series",
+            0,
+            "data"
+        ],
+        "data_kind": "value",
+        "payload": "LASST010000000000003",
+        "headers": {
+            "Content-type": "application/json"
+        }
+    },
+    "2": {
+        "active": false,
+        "method": "POST",
+        "name": "Civilian Labor Force Level & Participation Rate",
+        "descr": "Jan 2018 to Now: BLS Monthly Civilian Labor Force Level (In Thousands) & Participation Rate",
+        "cat": "LABOR",
+        "dtype": "time series",
+        "stype": "1M",
+        "url": "https://api.bls.gov/publicAPI/v1/timeseries/data/",
+        "payload": {
+            "seriesid": [
+                "LNS11000000",
+                "LNS11300000"
+            ]
+        },
+        "headers": {
+            "Content-type": "application/json"
+        }
+    },
+    "3": {
+        "active": false,
+        "name": "2014 Austin Housing Market Analysis Data by Zip Code",
+        "descr": "Various Statistics on the 2014 Austin Housing Market by Zip Code",
+        "dtype": "geographic",
+        "stype": "postal code",
+        "url": "https://data.austintexas.gov/resource/hcnj-rei3.json",
+        "col_hdr_path": [],
+        "col_hdr_kind": "key",
+        "data_path": [],
+        "data_kind": "value",
+        "headers": {
+            "X-App-Token": "7rBEipF3uzGg9hQJTU3ovm7eY"
+        }
+    },
+    "4": {
+        "active": true,
+        "name": "Yearly Contributions to Financial Intermediary Funds by Spain",
+        "descr": "Yearly Contributions to Financial Intermediary Funds by Spain from 1994 to 2013",
+        "dtype": "time series",
+        "stype": "1Y",
+        "url": "https://finances.worldbank.org/resource/yyub-va94.json",
+        "col_hdr_path": [],
+        "col_hdr_kind": "key",
+        "data_path": [],
+        "data_kind": "value",
+        "rename_cols": {
+            "amount_in_usd": "Intermediary Funds: Spain"
+        },
+        "headers": {
+            "X-App-Token": "7rBEipF3uzGg9hQJTU3ovm7eY"
+        }
+    },
+    "5": {
+        "active": true,
+        "name": "Intrinio IBM Closing Stock Price over 20 years",
+        "descr": "Intrinio IBM Daily Closing Stock Price over 20 years (paginated)",
+        "cat": "EQUIT",
+        "dtype": "time series",
+        "stype": "1D",
+        "col_hdr_path": [
+            "historical_data"
+        ],
+        "col_hdr_kind": "key",
+        "data_path": [
+            "historical_data"
+        ],
+        "data_kind": "value",
+        "rename_cols": {
+            "value": "IBM closing stock price"
+        },
+        "url": "https://api-v2.intrinio.com/companies/IBM/historical_data/close_price",
+        "params": {
+            "api_key": "Ojg3NWE2OTRjNDI3YzQ5MmM3NzE5MDVjMzE1ZTJjODhj"
+        }
+    },
+    "7": {
+        "active": false,
+        "name": "IBM EOD Historical Data",
+        "descr": "IBM Previous Year's End-of-Day Market Info",
+        "cat": "EQUIT",
+        "dtype": "time series",
+        "stype": "1D",
+        "col_hdr_path": [],
+        "col_hdr_kind": "key",
+        "data_path": [],
+        "data_kind": "value",
+        "url": "https://eodhistoricaldata.com/api/eod/IBM.US",
+        "params": {
+            "fmt": "json",
+            "api_token": "5f165690214c28.04966857"
+        },
+        "comment": "contact eodhistoricaldata before activating"
+    },
+    "8": {
+        "active": false,
+        "name": "Bureau of Economic Analysis - 2018 Agriculture, etc GDP Annual & Quarterly",
+        "descr": "Bureau of Economic Analysis - 2018 Agriculture, forestry, fishing, and hunting GDP Annual & Quarterly",
+        "cat": "GROWT",
+        "dtype": "time series",
+        "stype": "annual and quarterly",
+        "col_hdr_path": [
+            "BEAAPI",
+            "Results",
+            0,
+            "Data"
+        ],
+        "col_hdr_kind": "key",
+        "data_path": [
+            "BEAAPI",
+            "Results",
+            0,
+            "Data"
+        ],
+        "data_kind": "value",
+        "url": "http://apps.bea.gov/api/data/",
+        "params": {
+            "method": "GetData",
+            "DataSetName": "GDPbyIndustry",
+            "Year": "2018",
+            "Industry": "11",
+            "tableID": "ALL",
+            "Frequency": "A,Q",
+            "ResultFormat": "json",
+            "UserID": "51FA2546-BCC2-4B07-B4FC-1891150AD02D"
+        }
+    },
+    "9": {
+        "active": false,
+        "name": "US Census - 2012 Age Stratification",
+        "descr": "US Census - 2012 US Population by Age (in years)",
+        "cat": "DEMOG",
+        "dtype": "age",
+        "stype": "1Y",
+        "col_hdr_path": [],
+        "col_hdr_kind": "first data element",
+        "data_path": [],
+        "data_kind": "subsequent data elements",
+        "url": "https://api.census.gov/data/timeseries/idb/1year",
+        "params": {
+            "get": "NAME,AGE,POP",
+            "FIPS": "US",
+            "time": "2012"
+        }
+    },
+    "11": {
+        "active": false,
+        "comment": "Need to fix l2s resample for quarterly data before reactivating.",
+        "name": "Quarterly Iowa Agriculture GDP",
+        "descr": "Quarterly Iowa GDP (in millions of current dollars) from Agriculture, Forestry, Fishing and Hunting",
+        "cat": "GROWT",
+        "dtype": "time series",
+        "stype": "1Q",
+        "col_hdr_path": [],
+        "col_hdr_kind": "key",
+        "data_path": [],
+        "data_kind": "value",
+        "url": "https://mydata.iowa.gov/resource/kpc8-jmed.json",
+        "params": {
+            "industry": "Agriculture, forestry, fishing and hunting",
+            "period_type": "quarter",
+            "variable_unit": "Millions of current dollars"
+        },
+        "cols": {
+            "row_id": {
+                "drop": true
+            },
+            "table_name": {
+                "drop": true
+            },
+            "table_code": {
+                "drop": true
+            },
+            "variable_code": {
+                "drop": true
+            },
+            "variable": {
+                "drop": true
+            },
+            "industry": {
+                "drop": true
+            },
+            "value": {
+                "rename": "Iowa GDP: Agriculture, Forestry, Fishing, and Hunting (In Millions of USD)",
+                "domain_type": "total"
+            },
+            "variable_unit": {
+                "drop": true
+            },
+            "period_type": {
+                "drop": true
+            }
+        }
+    },
+    "12": {
+        "active": true,
+        "name": "US 10-Year Breakeven Inflation Rate [FRED]",
+        "descr": "FRED US 10-Year Breakeven Inflation Rate - Daily Since Jan 2003",
+        "cat": "MONET",
+        "dtype": "time series",
+        "stype": "1D",
+        "col_hdr_path": [
+            "observations"
+        ],
+        "col_hdr_kind": "key",
+        "data_path": [
+            "observations"
+        ],
+        "data_kind": "value",
+        "url": "https://api.stlouisfed.org/fred/series/observations",
+        "rename_cols": {
+            "10-Year Breakeven Inflation Rate": "10-Year Breakeven Inflation Rate(%)"
+        },
+        "params": {
+            "series_id": "T10YIE",
+            "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
+            "file_type": "json"
+        },
+        "drop_cols": [
+            "realtime_start",
+            "realtime_end"
+        ]
+    },
+    "13": {
+        "active": true,
+        "name": "Texas Labor Force Participation Rate [FRED]",
+        "descr": "FRED Texas Labor Force Participation Rate - Monthly Since Jan 1976",
+        "cat": "LABOR",
+        "dtype": "time series",
+        "stype": "1M",
+        "col_hdr_path": [
+            "observations"
+        ],
+        "col_hdr_kind": "key",
+        "data_path": [
+            "observations"
+        ],
+        "data_kind": "value",
+        "url": "https://api.stlouisfed.org/fred/series/observations",
+        "rename_cols": {
+            "value": "Labor Force Participation Rate for Texas"
+        },
+        "params": {
+            "series_id": "LBSSA48",
+            "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
+            "file_type": "json"
+        },
+        "drop_cols": [
+            "realtime_start",
+            "realtime_end"
+        ]
+    },
+    "14": {
+        "active": true,
+        "name": "Travis County Home Price Index [FRED]",
+        "descr": "FRED Travis County Home Price Index - Yearly Since 1975",
+        "cat": "REALE",
+        "dtype": "time series",
+        "stype": "1Y",
+        "col_hdr_path": [
+            "observations"
+        ],
+        "col_hdr_kind": "key",
+        "data_path": [
+            "observations"
+        ],
+        "data_kind": "value",
+        "url": "https://api.stlouisfed.org/fred/series/observations",
+        "rename_cols": {
+            "value": "All-Transactions House Price Index for Travis County, TX"
+        },
+        "params": {
+            "series_id": "ATNHPIUS48453A",
+            "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
+            "file_type": "json"
+        },
+        "drop_cols": [
+            "realtime_start",
+            "realtime_end"
+        ]
+    },
+    "15": {
+        "active": true,
+        "name": "Non-Hispanic White Homeownership Rate [FRED]",
+        "descr": "FRED Non-Hispanic White Homeownership Rate - Trimonthly Since Jan 1994",
+        "cat": "REALE",
+        "dtype": "time series",
+        "stype": "1Q",
+        "col_hdr_path": [
+            "observations"
+        ],
+        "col_hdr_kind": "key",
+        "data_path": [
+            "observations"
+        ],
+        "data_kind": "value",
+        "url": "https://api.stlouisfed.org/fred/series/observations",
+        "rename_cols": {
+            "value": "Homeownership Rate for the US: Non-Hispanic White Alone"
+        },
+        "params": {
+            "series_id": "NHWAHORUSQ156N",
+            "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
+            "file_type": "json"
+        },
+        "drop_cols": [
+            "realtime_start",
+            "realtime_end"
+        ]
+    },
+    "16": {
+        "active": true,
+        "name": "Black or African American Homeownership Rate [FRED]",
+        "descr": "FRED Black or African American Homeownership Rate - Trimonthly Since Jan 1994",
+        "cat": "REALE",
+        "dtype": "time series",
+        "stype": "1Q",
+        "col_hdr_path": [
+            "observations"
+        ],
+        "col_hdr_kind": "key",
+        "data_path": [
+            "observations"
+        ],
+        "data_kind": "value",
+        "url": "https://api.stlouisfed.org/fred/series/observations",
+        "rename_cols": {
+            "value": "Homeownership Rate for the US: Black or African American Alone"
+        },
+        "params": {
+            "series_id": "BOAAAHORUSQ156N",
+            "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
+            "file_type": "json"
+        },
+        "drop_cols": [
+            "realtime_start",
+            "realtime_end"
+        ]
+    },
+    "18": {
+        "active": false,
+        "name": "Unemployment Rate [FRED]",
+        "descr": "FRED Unemployment Rate",
+        "cat": "LABOR",
+        "dtype": "time series",
+        "stype": "1M",
+        "col_hdr_path": [
+            "observations"
+        ],
+        "col_hdr_kind": "key",
+        "data_path": [
+            "observations"
+        ],
+        "data_kind": "value",
+        "url": "https://api.stlouisfed.org/fred/series/observations",
+        "params": {
+            "series_id": "UNRATE",
+            "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
+            "file_type": "json"
+        },
+        "drop_cols": [
+            "realtime_start",
+            "realtime_end"
+        ],
+        "comment": "repeat of API 0"
+    },
+    "19": {
+        "active": true,
+        "name": "4-Week Moving Average of Continued Claims (Insured Unemployment) [FRED]",
+        "descr": "FRED 4-Week Moving Average of Continued Claims (Insured Unemployment)",
+        "cat": "LABOR",
+        "dtype": "time series",
+        "stype": "7D",
+        "col_hdr_path": [
+            "observations"
+        ],
+        "col_hdr_kind": "key",
+        "data_path": [
+            "observations"
+        ],
+        "data_kind": "value",
+        "url": "https://api.stlouisfed.org/fred/series/observations",
+        "params": {
+            "series_id": "CC4WSA",
+            "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
+            "file_type": "json"
+        },
+        "cols": {
+            "value": {
+		"rename": "4-Week Moving Average of Continued Claims (Insured Unemployment)"
+            },
+            "realtime_start": {
+                "drop": true
+            },
+            "realtime_end": {
+                "drop": true
+            }
+        }
+    },
+    "21": {
+        "active": true,
+        "name": "Advance Real Retail and Food Services Sales [FRED]",
+        "descr": "FRED Advance Real Retail and Food Services Sales",
+        "cat": "MACRO",
+        "dtype": "time series",
+        "stype": "1M",
+        "col_hdr_path": [
+            "observations"
+        ],
+        "col_hdr_kind": "key",
+        "data_path": [
+            "observations"
+        ],
+        "data_kind": "value",
+        "url": "https://api.stlouisfed.org/fred/series/observations",
+        "cols": {
+            "value": {
+		"rename": "Advance Real Retail and Food Services Sales",
+                "domain_type": "total"
+            },
+            "realtime_start": {
+                "drop": true
+            },
+            "realtime_end": {
+                "drop": true
+            }
+        },
+        "params": {
+            "series_id": "RRSFS",
+            "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
+            "file_type": "json"
+        }
+    },
+    "22": {
+        "active": true,
+        "name": "4-Week Moving Avg. of Init. Jobless Claims [FRED]",
+        "descr": "FRED 4-Week Moving Average of Initial Jobless Claims",
+        "cat": "LABOR",
+        "dtype": "time series",
+        "stype": "7D",
+        "col_hdr_path": [
+            "observations"
+        ],
+        "col_hdr_kind": "key",
+        "data_path": [
+            "observations"
+        ],
+        "data_kind": "value",
+        "url": "https://api.stlouisfed.org/fred/series/observations",
+        "params": {
+            "series_id": "IC4WSA",
+            "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
+            "file_type": "json"
+        },
+        "cols": {
+            "value": {
+                "rename": "4-Week Moving Avg. of Init. Jobless Claims"
+            },
+            "realtime_start": {
+                "drop": true
+            },
+            "realtime_end": {
+                "drop": true
+            }
+        }
+    },
+    "23": {
+        "active": true,
+        "name": "Initial Jobless Claims [FRED]",
+        "descr": "FRED Initial Jobless Claims",
+        "cat": "LABOR",
+        "dtype": "time series",
+        "stype": "7D",
+        "col_hdr_path": [
+            "observations"
+        ],
+        "col_hdr_kind": "key",
+        "data_path": [
+            "observations"
+        ],
+        "data_kind": "value",
+        "url": "https://api.stlouisfed.org/fred/series/observations",
+        "params": {
+            "series_id": "ICSA",
+            "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
+            "file_type": "json"
+        },
+        "cols": {
+            "value": {
+                "rename": "Initial Jobless Claims"
+            },
+            "realtime_start": {
+                "drop": true
+            },
+            "realtime_end": {
+                "drop": true
+            }
+        }
+    },
+    "24": {
+        "active": true,
+        "name": "Continued Claims (Insured Unemployment) [FRED]",
+        "descr": "FRED Continued Claims (Insured Unemployment)",
+        "cat": "LABOR",
+        "dtype": "time series",
+        "stype": "7D",
+        "col_hdr_path": [
+            "observations"
+        ],
+        "col_hdr_kind": "key",
+        "data_path": [
+            "observations"
+        ],
+        "data_kind": "value",
+        "url": "https://api.stlouisfed.org/fred/series/observations",
+        "params": {
+            "series_id": "CCSA",
+            "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
+            "file_type": "json"
+        },
+        "cols": {
+            "value": {
+                "rename": "Continued Claims (Insured Unemployment)"
+            },
+            "realtime_start": {
+                "drop": true
+            },
+            "realtime_end": {
+                "drop": true
+            }
+        }
+    },
+    "25": {
+        "active": true,
+        "name": "Households and Nonprofit Debt [FRED]",
+        "descr": "FRED Households and Nonprofit Debt (Quarterly)",
+        "cat": "CONSU",
+        "dtype": "time series",
+        "stype": "1Q",
+        "col_hdr_path": [
+            "observations"
+        ],
+        "col_hdr_kind": "key",
+        "data_path": [
+            "observations"
+        ],
+        "data_kind": "value",
+        "url": "https://api.stlouisfed.org/fred/series/observations",
+        "params": {
+            "series_id": "CMDEBT",
+            "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
+            "file_type": "json"
+        },
+        "cols": {
+            "value": {
+                "rename": "Households and Nonprofit Debt"
+            },
+            "realtime_start": {
+                "drop": true
+            },
+            "realtime_end": {
+                "drop": true
+            }
+        }
+    },
+    "26": {
+        "active": true,
+        "name": "Nonfinancial Corporate Debt [FRED]",
+        "descr": "FRED Nonfinancial Corporate Debt (Quarterly)",
+        "cat": "MACRO",
+        "dtype": "time series",
+        "stype": "1Q",
+        "col_hdr_path": [
+            "observations"
+        ],
+        "col_hdr_kind": "key",
+        "data_path": [
+            "observations"
+        ],
+        "data_kind": "value",
+        "url": "https://api.stlouisfed.org/fred/series/observations",
+        "params": {
+            "series_id": "BCNSDODNS",
+            "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
+            "file_type": "json"
+        },
+        "cols": {
+            "value": {
+                "rename": "US Nonfinancial Corporate Business Debt (In Billions)"
+            },
+            "realtime_start": {
+                "drop": true
+            },
+            "realtime_end": {
+                "drop": true
+            }
+        }
+    },
+    "27": {
+        "active": true,
+        "name": "Current General Business Conditions; Diffusion Index for New York [FRED]",
+        "descr": "FRED Current General Business Conditions; Diffusion Index for New York",
+        "cat": "PRODU",
+        "dtype": "time series",
+        "stype": "1M",
+        "col_hdr_path": [
+            "observations"
+        ],
+        "col_hdr_kind": "key",
+        "data_path": [
+            "observations"
+        ],
+        "data_kind": "value",
+        "url": "https://api.stlouisfed.org/fred/series/observations",
+        "params": {
+            "series_id": "GACDISA066MSFRBNY",
+            "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
+            "file_type": "json"
+        },
+        "cols": {
+            "value": {
+                "rename": "Current General Business Conditions; Diffusion Idx for NY"
+            },
+            "realtime_start": {
+                "drop": true
+            },
+            "realtime_end": {
+                "drop": true
+            }
+        }
+    },
+    "28": {
+        "active": true,
+        "name": "Future General Business Conditions; Diffusion Index for New York [FRED]",
+        "descr": "FRED Future General Business Conditions; Diffusion Index for New York",
+        "cat": "PRODU",
+        "dtype": "time series",
+        "stype": "1M",
+        "col_hdr_path": [
+            "observations"
+        ],
+        "col_hdr_kind": "key",
+        "data_path": [
+            "observations"
+        ],
+        "data_kind": "value",
+        "url": "https://api.stlouisfed.org/fred/series/observations",
+        "params": {
+            "series_id": "GAFDISA066MSFRBNY",
+            "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
+            "file_type": "json"
+        },
+        "cols": {
+            "value": {
+                "rename": "Future General Business Conditions; Diffusion Idx for NY"
+            },
+            "realtime_start": {
+                "drop": true
+            },
+            "realtime_end": {
+                "drop": true
+            }
+        }
+    },
+    "29": {
+        "active": true,
+        "name": "Business Leaders Survey Current Employment Diffusion Index for FRB - NY District [FRED]",
+        "descr": "FRED Business Leaders Survey Current Employment Diffusion Index for FRB - NY District",
+        "cat": "LABOR",
+        "dtype": "time series",
+        "stype": "1M",
+        "col_hdr_path": [
+            "observations"
+        ],
+        "col_hdr_kind": "key",
+        "data_path": [
+            "observations"
+        ],
+        "data_kind": "value",
+        "url": "https://api.stlouisfed.org/fred/series/observations",
+        "params": {
+            "series_id": "EMCDINA066MNFRBNY",
+            "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
+            "file_type": "json"
+        },
+        "cols": {
+            "value": {
+                "rename": "Business Leaders Survey Current Employment Diffusion Idx for FRB - NY District"
+            },
+            "realtime_start": {
+                "drop": true
+            },
+            "realtime_end": {
+                "drop": true
+            }
+        }
+    },
+    "30": {
+        "active": true,
+        "name": "Empire State Manufacturing Survey Current Number of Employees Diffusion Index for New York [FRED]",
+        "descr": "FRED Empire State Manufacturing Survey Current Number of Employees Diffusion Index for New York",
+        "cat": "LABOR",
+        "dtype": "time series",
+        "stype": "1M",
+        "col_hdr_path": [
+            "observations"
+        ],
+        "col_hdr_kind": "key",
+        "data_path": [
+            "observations"
+        ],
+        "data_kind": "value",
+        "url": "https://api.stlouisfed.org/fred/series/observations",
+        "params": {
+            "series_id": "NECDISA066MSFRBNY",
+            "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
+            "file_type": "json"
+        },
+        "cols": {
+            "value": {
+                "rename": "Empire State Manufacturing Survey Current # of Employees Diffusion Idx for NY"
+            },
+            "realtime_start": {
+                "drop": true
+            },
+            "realtime_end": {
+                "drop": true
+            }
+        }
+    },
+    "31": {
+        "active": true,
+        "name": "H.8 Assets and Liabilities of Commercial Banks: Loans and Leases in Bank Credit; All Commercial Banks [FRED]",
+        "descr": "FRED H.8 Assets and Liabilities of Commercial Banks: Loans and Leases in Bank Credit; All Commercial Banks",
+        "cat": "MACRO",
+        "dtype": "time series",
+        "stype": "7D",
+        "col_hdr_path": [
+            "observations"
+        ],
+        "col_hdr_kind": "key",
+        "data_path": [
+            "observations"
+        ],
+        "data_kind": "value",
+        "url": "https://api.stlouisfed.org/fred/series/observations",
+        "params": {
+            "series_id": "TOTLL",
+            "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
+            "file_type": "json"
+        },
+        "cols": {
+            "value": {
+                "rename": "H.8 Assets and Liabilities of Commercial Banks: Loans and Leases in Bank Credit; All Commercial Banks"
+            },
+            "realtime_start": {
+                "drop": true
+            },
+            "realtime_end": {
+                "drop": true
+            }
+        }
+    },
+    "32": {
+        "active": true,
+        "name": "University of Michigan: Consumer Sentiment [FRED]",
+        "descr": "FRED University of Michigan: Consumer Sentiment",
+        "cat": "CONSU",
+        "dtype": "time series",
+        "stype": "1M",
+        "col_hdr_path": [
+            "observations"
+        ],
+        "col_hdr_kind": "key",
+        "data_path": [
+            "observations"
+        ],
+        "data_kind": "value",
+        "url": "https://api.stlouisfed.org/fred/series/observations",
+        "params": {
+            "series_id": "UMCSENT",
+            "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
+            "file_type": "json"
+        },
+        "cols": {
+            "value": {
+                "rename": "University of Michigan: Consumer Sentiment"
+            },
+            "realtime_start": {
+                "drop": true
+            },
+            "realtime_end": {
+                "drop": true
+            }
+        }
+    },
+    "33": {
+        "active": true,
+        "name": "Senior Loan Officer Survey: Net % of Domestic Banks Tightening Standards on Consumer Loans, Credit Cards [FRED]",
+        "descr": "FRED Senior Loan Officer Survey: Net % of Domestic Banks Tightening Standards on Consumer Loans, Credit Cards (Quarterly)",
+        "cat": "MACRO",
+        "dtype": "time series",
+        "stype": "1Q",
+        "col_hdr_path": [
+            "observations"
+        ],
+        "col_hdr_kind": "key",
+        "data_path": [
+            "observations"
+        ],
+        "data_kind": "value",
+        "url": "https://api.stlouisfed.org/fred/series/observations",
+        "params": {
+            "series_id": "DRTSCLCC",
+            "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
+            "file_type": "json"
+        },
+        "cols": {
+            "value": {
+                "rename": "Senior Loan Officer Survey: Net % of Domestic Banks Tightening Standards on Consumer Loans, Credit Cards"
+            },
+            "realtime_start": {
+                "drop": true
+            },
+            "realtime_end": {
+                "drop": true
+            }
+        }
+    },
+    "34": {
+        "active": true,
+        "name": "Senior Loan Officer Survey: Net % of Domestic Banks Tightening Standards for Auto Loans [FRED]",
+        "descr": "FRED Senior Loan Officer Survey: Net % of Domestic Banks Tightening Standards for Auto Loans",
+        "cat": "MACRO",
+        "dtype": "time series",
+        "stype": "1Q",
+        "col_hdr_path": [
+            "observations"
+        ],
+        "col_hdr_kind": "key",
+        "data_path": [
+            "observations"
+        ],
+        "data_kind": "value",
+        "url": "https://api.stlouisfed.org/fred/series/observations",
+        "params": {
+            "series_id": "STDSAUTO",
+            "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
+            "file_type": "json"
+        },
+        "cols": {
+            "value": {
+                "rename": "Senior Loan Officer Survey: Net % of Domestic Banks Tightening Standards for Auto Loans"
+            },
+            "realtime_start": {
+                "drop": true
+            },
+            "realtime_end": {
+                "drop": true
+            }
+        }
+    },
+    "35": {
+        "active": true,
+        "name": "Personal Saving Rate [FRED]",
+        "descr": "FRED Personal Saving Rate",
+        "cat": "MACRO",
+        "dtype": "time series",
+        "stype": "1M",
+        "col_hdr_path": [
+            "observations"
+        ],
+        "col_hdr_kind": "key",
+        "data_path": [
+            "observations"
+        ],
+        "data_kind": "value",
+        "url": "https://api.stlouisfed.org/fred/series/observations",
+        "params": {
+            "series_id": "PSAVERT",
+            "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
+            "file_type": "json"
+        },
+        "cols": {
+            "value": {
+                "rename": "Personal Saving Rate"
+            },
+            "realtime_start": {
+                "drop": true
+            },
+            "realtime_end": {
+                "drop": true
+            }
+        }
+    },
+    "36": {
+        "active": true,
+        "name": "Personal Consumption Expenditures [FRED]",
+        "descr": "FRED Personal Consumption Expenditures",
+        "cat": "CONSU",
+        "dtype": "time series",
+        "stype": "1M",
+        "col_hdr_path": [
+            "observations"
+        ],
+        "col_hdr_kind": "key",
+        "data_path": [
+            "observations"
+        ],
+        "data_kind": "value",
+        "url": "https://api.stlouisfed.org/fred/series/observations",
+        "params": {
+            "series_id": "PCE",
+            "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
+            "file_type": "json"
+        },
+        "cols": {
+            "value": {
+                "rename": "Personal Consumption Expenditures (In Billions of Dollars)",
+                "domain_type": "total"
+            },
+            "realtime_start": {
+                "drop": true
+            },
+            "realtime_end": {
+                "drop": true
+            }
+        }
+    },
+    "37": {
+        "active": true,
+        "name": "CDC - Texas COVID-19 Cases and Deaths by State over Time",
+        "descr": "CDC - Texas COVID-19 Cases and Deaths by State over Time",
+        "cat": "HEALT",
+        "dtype": "time series",
+        "stype": "1D",
+        "col_hdr_path": [],
+        "col_hdr_kind": "key",
+        "data_path": [],
+        "data_kind": "value",
+        "url": "https://data.cdc.gov/resource/9mfq-cb36.json",
+        "cols": {
+            "state": {
+                "rename": "State"
+            },
+            "tot_cases": {
+                "rename": "Total Cases",
+                "domain_type": "cumulative"
+            },
+            "new_case": {
+                "rename": "New Cases",
+                "domain_type": "total"
+            },
+            "pnew_case": {
+                "rename": "New Probable Cases",
+                "domain_type": "total"
+            },
+            "tot_death": {
+                "rename": "Total Deaths",
+                "domain_type": "cumulative"
+            },
+            "new_death": {
+                "rename": "New Deaths",
+                "domain_type": "total"
+            },
+            "pnew_death": {
+                "rename": "New Probable Deaths",
+                "domain_type": "total"
+            },
+            "created_at": {
+                "drop": true
+            },
+            "consent_cases": {
+                "drop": true
+            },
+            "consent_deaths": {
+                "drop": true
+            }
+        },
+        "variable_params": {
+            "state": "TX"
+        }
+    },
+    "38": {
+        "active": true,
+        "name": "Init. Jobless Claims in TX [FRED]",
+        "descr": "FRED Initial Jobless Claims in Texas",
+        "cat": "LABOR",
+        "dtype": "time series",
+        "stype": "7D",
+        "col_hdr_path": [
+            "observations"
+        ],
+        "col_hdr_kind": "key",
+        "data_path": [
+            "observations"
+        ],
+        "data_kind": "value",
+        "url": "https://api.stlouisfed.org/fred/series/observations",
+        "params": {
+            "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
+            "file_type": "json"
+        },
+        "variable_params": {
+            "series_id": "TXICLAIMS"
+        },
+        "cols": {
+            "value": {
+                "domain_type": "total",
+                "rename": "Initial Claims in Texas"
+            },
+            "realtime_start": {
+                "drop": true
+            },
+            "realtime_end": {
+                "drop": true
+            }
+        }
+    },
+    "39": {
+        "active": false,
+        "name": "Opportunity Insights Job Postings",
+        "descr": "Opportunity Insights Job Postings",
+        "cat": "LABOR",
+        "format": "csv",
+        "dtype": "time series",
+        "stype": "7D",
+        "url": "https://raw.githubusercontent.com/OpportunityInsights/EconomicTracker/main/data/Burning%20Glass%20-%20State%20-%20Weekly.csv",
+        "key_type": 3,
+        "pk_tokens": [
+            {
+                "col": "year",
+                "fmt": "%Y"
+            },
+            {
+                "col": "month",
+                "fmt": "%m"
+            },
+            {
+                "col": "day_endofweek",
+                "fmt": "%d"
+            }
+        ]
+    },
+    "40": {
+        "active": false,
+        "name": "HMDA Agg 2018",
+        "descr": "HMDA Agg 2018",
+        "cat": "DEMOG",
+        "dtype": null,
+        "stype": null,
+        "col_hdr_path": [
+            "aggregations"
+        ],
+        "col_hdr_kind": "key",
+        "data_path": [
+            "aggregations"
+        ],
+        "data_kind": "value",
+        "url": "https://ffiec.cfpb.gov/v2/data-browser-api/view/aggregations",
+        "key_type": 4,
+        "add_cols": {
+            "year": "2018"
+        },
+        "params": {
+            "years": "2018",
+            "sexes": "Male,Female,Joint,Sex Not Available",
+            "races": "White,Asian,Joint,Native Hawaiian or Other Pacific Islander,Race Not Available,Free Form Text Only,American Indian or Alaska Native,Black or African American,2 or more minority races"
+        },
+        "variable_params": {
+            "states": "TX"
+        }
+    },
+    "41": {
+        "active": false,
+        "name": "HMDA Agg 2019",
+        "descr": "HMDA Agg 2019",
+        "cat": "DEMOG",
+        "dtype": null,
+        "stype": null,
+        "col_hdr_path": [
+            "aggregations"
+        ],
+        "col_hdr_kind": "key",
+        "data_path": [
+            "aggregations"
+        ],
+        "data_kind": "value",
+        "url": "https://ffiec.cfpb.gov/v2/data-browser-api/view/aggregations",
+        "key_type": 4,
+        "add_cols": {
+            "year": "2019"
+        },
+        "params": {
+            "years": "2019",
+            "sexes": "Male,Female,Joint,Sex Not Available",
+            "races": "White,Asian,Joint,Native Hawaiian or Other Pacific Islander,Race Not Available,Free Form Text Only,American Indian or Alaska Native,Black or African American,2 or more minority races"
+        },
+        "variable_params": {
+            "states": "TX"
+        }
+    },
+    "42": {
+        "active": true,
+        "name": "Net % of Domestic Banks Tightening Standards for Commercial and Industrial Loans to Large and Middle-Market Firms [FRED]",
+        "descr": "FRED Net % of Domestic Banks Tightening Standards for Commercial and Industrial Loans to Large and Middle-Market Firms",
+        "cat": "MACRO",
+        "dtype": "time series",
+        "stype": "1Q",
+        "col_hdr_path": [
+            "observations"
+        ],
+        "col_hdr_kind": "key",
+        "data_path": [
+            "observations"
+        ],
+        "data_kind": "value",
+        "url": "https://api.stlouisfed.org/fred/series/observations",
+        "params": {
+            "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
+            "file_type": "json",
+            "series_id": "DRTSCILM"
+        },
+        "cols": {
+            "value": {
+                "rename": "Net % of Domestic Banks Tightening Standards for Commercial and Industrial Loans to Large and Middle-Market Firms"
+            },
+            "realtime_start": {
+                "drop": true
+            },
+            "realtime_end": {
+                "drop": true
+            }
+        }
+    },
+    "43": {
+        "active": true,
+        "name": "Net % of Domestic Banks Tightening Standards for Commercial and Industrial Loans to Small Firms [FRED]",
+        "descr": "FRED Net % of Domestic Banks Tightening Standards for Commercial and Industrial Loans to Small Firms",
+        "cat": "MACRO",
+        "dtype": "time series",
+        "stype": "1Q",
+        "col_hdr_path": [
+            "observations"
+        ],
+        "col_hdr_kind": "key",
+        "data_path": [
+            "observations"
+        ],
+        "data_kind": "value",
+        "url": "https://api.stlouisfed.org/fred/series/observations",
+        "params": {
+            "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
+            "file_type": "json",
+            "series_id": "DRTSCIS"
+        },
+        "cols": {
+            "value": {
+                "rename": "Net % of Domestic Banks Tightening Standards for Commercial and Industrial Loans to Small Firms"
+            },
+            "realtime_start": {
+                "drop": true
+            },
+            "realtime_end": {
+                "drop": true
+            }
+        }
+    },
+    "44": {
+        "active": true,
+        "name": "Total Unemployed, Plus All Persons Marginally Attached to the Labor Force, Plus Total Employed Part Time for Economic Reasons, as a % of the Civilian Labor Force Plus All Persons Marginally Attached to the Labor Force (U-6) [FRED]",
+        "descr": "FRED Total Unemployed, Plus All Persons Marginally Attached to the Labor Force, Plus Total Employed Part Time for Economic Reasons, as a % of the Civilian Labor Force Plus All Persons Marginally Attached to the Labor Force (U-6)",
+        "cat": "LABOR",
+        "dtype": "time series",
+        "stype": "1M",
+        "col_hdr_path": [
+            "observations"
+        ],
+        "col_hdr_kind": "key",
+        "data_path": [
+            "observations"
+        ],
+        "data_kind": "value",
+        "url": "https://api.stlouisfed.org/fred/series/observations",
+        "params": {
+            "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
+            "file_type": "json",
+            "series_id": "U6RATE"
+        },
+        "cols": {
+            "value": {
+                "rename": "Total Unemployed (U-6)"
+            },
+            "realtime_start": {
+                "drop": true
+            },
+            "realtime_end": {
+                "drop": true
+            }
+        }
+    },
+    "46": {
+        "active": true,
+        "name": "Commercial and Industrial Loans, All Commercial Banks [FRED]",
+        "descr": "FRED Commercial and Industrial Loans, All Commercial Banks",
+        "cat": "PRODU",
+        "dtype": "time series",
+        "stype": "7D",
+        "col_hdr_path": [
+            "observations"
+        ],
+        "col_hdr_kind": "key",
+        "data_path": [
+            "observations"
+        ],
+        "data_kind": "value",
+        "url": "https://api.stlouisfed.org/fred/series/observations",
+        "params": {
+            "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
+            "file_type": "json",
+            "series_id": "TOTCI"
+        },
+        "cols": {
+            "value": {
+                "rename": "Commercial and Industrial Loans (Billions of USD)",
+                "domain_type": "total"
+            },
+            "realtime_start": {
+                "drop": true
+            },
+            "realtime_end": {
+                "drop": true
+            }
+        }
+    },
+    "47": {
+        "active": true,
+        "name": "Housing Starts: Total: New Privately Owned Housing Units Started [FRED]",
+        "descr": "FRED Housing Starts: Total: New Privately Owned Housing Units Started",
+        "cat": "REALE",
+        "dtype": "time series",
+        "stype": "1M",
+        "col_hdr_path": [
+            "observations"
+        ],
+        "col_hdr_kind": "key",
+        "data_path": [
+            "observations"
+        ],
+        "data_kind": "value",
+        "url": "https://api.stlouisfed.org/fred/series/observations",
+        "params": {
+            "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
+            "file_type": "json",
+            "series_id": "HOUST"
+        },
+        "cols": {
+            "value": {
+                "rename": "New Housing Units (In Thousands)",
+                "domain_type": "total"
+            },
+            "realtime_start": {
+                "drop": true
+            },
+            "realtime_end": {
+                "drop": true
+            }
+        }
+    },
+    "48": {
+        "active": true,
+        "name": "Producer Price Index by Commodity: All Commodities [FRED]",
+        "descr": "FRED Producer Price Index by Commodity: All Commodities",
+        "cat": "PRODU",
+        "dtype": "time series",
+        "stype": "1M",
+        "col_hdr_path": [
+            "observations"
+        ],
+        "col_hdr_kind": "key",
+        "data_path": [
+            "observations"
+        ],
+        "data_kind": "value",
+        "url": "https://api.stlouisfed.org/fred/series/observations",
+        "params": {
+            "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
+            "file_type": "json",
+            "series_id": "PPIACO"
+        },
+        "cols": {
+            "value": {
+                "rename": "PPI: All Commodities"
+            },
+            "realtime_start": {
+                "drop": true
+            },
+            "realtime_end": {
+                "drop": true
+            }
+        }
+    },
+    "49": {
+        "active": true,
+        "name": "Industrial Production: Total Index [FRED]",
+        "descr": "FRED Industrial Production: Total Index",
+        "cat": "PRODU",
+        "dtype": "time series",
+        "stype": "1M",
+        "col_hdr_path": [
+            "observations"
+        ],
+        "col_hdr_kind": "key",
+        "data_path": [
+            "observations"
+        ],
+        "data_kind": "value",
+        "url": "https://api.stlouisfed.org/fred/series/observations",
+        "params": {
+            "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
+            "file_type": "json",
+            "series_id": "INDPRO"
+        },
+        "cols": {
+            "value": {
+                "rename": "Industrial Production: Total Index"
+            },
+            "realtime_start": {
+                "drop": true
+            },
+            "realtime_end": {
+                "drop": true
+            }
+        }
+    },
+    "50": {
+        "active": false,
+        "name": "TSA checkpoint travel data",
+        "descr": "TSA checkpoint travel data",
+        "dtype": "time series",
+        "stype": "1D",
+        "format": "html",
+        "url": "https://www.tsa.gov/coronavirus/passenger-throughput"
+    },
+    "51": {
+        "active": true,
+        "name": "OpenTable Seated diners from online, phone, and walk-in reservations (compared to 2019)",
+        "descr": "OpenTable Seated diners from online, phone, and walk-in reservations",
+        "cat": "CONSU",
+        "orientation": "horizontal",
+        "dtype": "time series",
+        "stype": "1D",
+        "format": "html",
+        "key_type": 3,
+        "pk_tokens": [
+            {
+                "col": "Name",
+                "fmt": "%m/%d"
+            }
+        ],
+        "url": "https://www.opentable.com/state-of-industry"
+    },
+    "52": {
+        "active": true,
+        "name": "Existing Home Sales [FRED]",
+        "descr": "FRED Existing Home Sales",
+        "cat": "REALE",
+        "dtype": "time series",
+        "stype": "1M",
+        "col_hdr_path": [
+            "observations"
+        ],
+        "col_hdr_kind": "key",
+        "data_path": [
+            "observations"
+        ],
+        "data_kind": "value",
+        "url": "https://api.stlouisfed.org/fred/series/observations",
+        "params": {
+            "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
+            "file_type": "json",
+            "series_id": "EXHOSLUSM495S"
+        },
+        "cols": {
+            "value": {
+                "rename": "Number of Home Sales",
+                "domain_type": "total"
+            },
+            "realtime_start": {
+                "drop": true
+            },
+            "realtime_end": {
+                "drop": true
+            }
+        }
+    },
+    "53": {
+        "active": true,
+        "name": "Total Vehicle Sales [FRED]",
+        "descr": "FRED Total Vehicle Sales",
+        "cat": "CONSU",
+        "dtype": "time series",
+        "stype": "1M",
+        "col_hdr_path": [
+            "observations"
+        ],
+        "col_hdr_kind": "key",
+        "data_path": [
+            "observations"
+        ],
+        "data_kind": "value",
+        "url": "https://api.stlouisfed.org/fred/series/observations",
+        "params": {
+            "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
+            "file_type": "json",
+            "series_id": "TOTALSA"
+        },
+        "cols": {
+            "value": {
+                "rename": "Number of Vehicle Sales (In Millions)",
+                "domain_type": "total"
+            },
+            "realtime_start": {
+                "drop": true
+            },
+            "realtime_end": {
+                "drop": true
+            }
+        }
+    },
+    "54": {
+        "active": true,
+        "name": "Retail Sales: Retail and Food Services, Total [FRED]",
+        "descr": "FRED Retail Sales: Retail and Food Services, Total",
+        "cat": "CONSU",
+        "dtype": "time series",
+        "stype": "1M",
+        "col_hdr_path": [
+            "observations"
+        ],
+        "col_hdr_kind": "key",
+        "data_path": [
+            "observations"
+        ],
+        "data_kind": "value",
+        "url": "https://api.stlouisfed.org/fred/series/observations",
+        "params": {
+            "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
+            "file_type": "json",
+            "series_id": "MRTSSM44X72USS"
+        },
+        "cols": {
+            "value": {
+                "rename": "Retail Trade and Food Services Sales (In Millions)",
+                "domain_type": "total"
+            },
+            "realtime_start": {
+                "drop": true
+            },
+            "realtime_end": {
+                "drop": true
+            }
+        }
+    },
+    "55": {
+        "active": false,
+        "name": "USA Vaccine Doses Administered",
+        "descr": "Bloomberg USA Vaccine Doses Administered",
+        "cat": "HEALT",
+        "format": "csv",
+        "dtype": "time series",
+        "stype": "1D",
+        "url": "https://raw.githubusercontent.com/BloombergGraphics/covid-vaccine-tracker-data/master/data/historical-global-doses-administered.csv",
+        "key_type": 2,
+        "pk_nm": "date"
+    },
+    "56": {
+        "active": true,
+        "name": "Real Gross Domestic Product [FRED]",
+        "descr": "FRED Real Gross Domestic Product",
+        "cat": "GROWT",
+        "dtype": "time series",
+        "stype": "1Q",
+        "col_hdr_path": [
+            "observations"
+        ],
+        "col_hdr_kind": "key",
+        "data_path": [
+            "observations"
+        ],
+        "data_kind": "value",
+        "url": "https://api.stlouisfed.org/fred/series/observations",
+        "params": {
+            "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
+            "file_type": "json",
+            "series_id": "A191RL1Q225SBEA"
+        },
+        "cols": {
+            "value": {
+                "rename": "Real Gross Domestic Product"
+            },
+            "realtime_start": {
+                "drop": true
+            },
+            "realtime_end": {
+                "drop": true
+            }
+        }
+    },
+    "57": {
+        "active": true,
+        "name": "Real Personal Consumption Expenditures [FRED]",
+        "descr": "FRED Real Personal Consumption Expenditures",
+        "cat": "CONSU",
+        "dtype": "time series",
+        "stype": "1Q",
+        "col_hdr_path": [
+            "observations"
+        ],
+        "col_hdr_kind": "key",
+        "data_path": [
+            "observations"
+        ],
+        "data_kind": "value",
+        "url": "https://api.stlouisfed.org/fred/series/observations",
+        "params": {
+            "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
+            "file_type": "json",
+            "series_id": "DPCERL1Q225SBEA"
+        },
+        "cols": {
+            "value": {
+                "rename": "Real Personal Consumption Expenditures"
+            },
+            "realtime_start": {
+                "drop": true
+            },
+            "realtime_end": {
+                "drop": true
+            }
+        }
+    },
+    "58": {
+        "active": true,
+        "name": "Real Personal Consumption Expenditures: Goods [FRED]",
+        "descr": "FRED Real Personal Consumption Expenditures: Goods",
+        "cat": "CONSU",
+        "dtype": "time series",
+        "stype": "1Q",
+        "col_hdr_path": [
+            "observations"
+        ],
+        "col_hdr_kind": "key",
+        "data_path": [
+            "observations"
+        ],
+        "data_kind": "value",
+        "url": "https://api.stlouisfed.org/fred/series/observations",
+        "params": {
+            "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
+            "file_type": "json",
+            "series_id": "DGDSRL1Q225SBEA"
+        },
+        "cols": {
+            "value": {
+                "rename": "Real Personal Consumption Expenditures: Goods"
+            },
+            "realtime_start": {
+                "drop": true
+            },
+            "realtime_end": {
+                "drop": true
+            }
+        }
+    },
+    "59": {
+        "active": true,
+        "name": "Real Personal Consumption Expenditures: Goods: Durable Goods [FRED]",
+        "descr": "FRED Real Personal Consumption Expenditures: Goods: Durable Goods",
+        "cat": "CONSU",
+        "dtype": "time series",
+        "stype": "1Q",
+        "col_hdr_path": [
+            "observations"
+        ],
+        "col_hdr_kind": "key",
+        "data_path": [
+            "observations"
+        ],
+        "data_kind": "value",
+        "url": "https://api.stlouisfed.org/fred/series/observations",
+        "params": {
+            "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
+            "file_type": "json",
+            "series_id": "DDURRL1Q225SBEA"
+        },
+        "cols": {
+            "value": {
+                "rename": "Real Personal Consumption Expenditures: Goods: Durable Goods"
+            },
+            "realtime_start": {
+                "drop": true
+            },
+            "realtime_end": {
+                "drop": true
+            }
+        }
+    },
+    "60": {
+        "active": true,
+        "name": "Real Personal Consumption Expenditures: Goods: Nondurable Goods [FRED]",
+        "descr": "FRED Real Personal Consumption Expenditures: Goods: Nondurable Goods",
+        "cat": "CONSU",
+        "dtype": "time series",
+        "stype": "1Q",
+        "col_hdr_path": [
+            "observations"
+        ],
+        "col_hdr_kind": "key",
+        "data_path": [
+            "observations"
+        ],
+        "data_kind": "value",
+        "url": "https://api.stlouisfed.org/fred/series/observations",
+        "params": {
+            "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
+            "file_type": "json",
+            "series_id": "DNDGRL1Q225SBEA"
+        },
+        "cols": {
+            "value": {
+                "rename": "Real Personal Consumption Expenditures: Goods: Nondurable Goods"
+            },
+            "realtime_start": {
+                "drop": true
+            },
+            "realtime_end": {
+                "drop": true
+            }
+        }
+    },
+    "61": {
+        "active": true,
+        "name": "Real Personal Consumption Expenditures: Services [FRED]",
+        "descr": "FRED Real Personal Consumption Expenditures: Services",
+        "cat": "CONSU",
+        "dtype": "time series",
+        "stype": "1Q",
+        "col_hdr_path": [
+            "observations"
+        ],
+        "col_hdr_kind": "key",
+        "data_path": [
+            "observations"
+        ],
+        "data_kind": "value",
+        "url": "https://api.stlouisfed.org/fred/series/observations",
+        "params": {
+            "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
+            "file_type": "json",
+            "series_id": "DSERRL1Q225SBEA"
+        },
+        "cols": {
+            "value": {
+                "rename": "Real Personal Consumption Expenditures: Services"
+            },
+            "realtime_start": {
+                "drop": true
+            },
+            "realtime_end": {
+                "drop": true
+            }
+        }
+    },
+    "62": {
+        "active": true,
+        "name": "Real Gross Private Domestic Investment [FRED]",
+        "descr": "FRED Real Gross Private Domestic Investment",
+        "cat": "GROWT",
+        "dtype": "time series",
+        "stype": "1Q",
+        "col_hdr_path": [
+            "observations"
+        ],
+        "col_hdr_kind": "key",
+        "data_path": [
+            "observations"
+        ],
+        "data_kind": "value",
+        "url": "https://api.stlouisfed.org/fred/series/observations",
+        "params": {
+            "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
+            "file_type": "json",
+            "series_id": "A006RL1Q225SBEA"
+        },
+        "cols": {
+            "value": {
+                "rename": "Real Gross Private Domestic Investment"
+            },
+            "realtime_start": {
+                "drop": true
+            },
+            "realtime_end": {
+                "drop": true
+            }
+        }
+    },
+    "63": {
+        "active": true,
+        "name": "Real Gross Private Domestic Investment: Fixed Investment [FRED]",
+        "descr": "FRED Real Gross Private Domestic Investment: Fixed Investment",
+        "cat": "GROWT",
+        "dtype": "time series",
+        "stype": "1Q",
+        "col_hdr_path": [
+            "observations"
+        ],
+        "col_hdr_kind": "key",
+        "data_path": [
+            "observations"
+        ],
+        "data_kind": "value",
+        "url": "https://api.stlouisfed.org/fred/series/observations",
+        "params": {
+            "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
+            "file_type": "json",
+            "series_id": "A007RL1Q225SBEA"
+        },
+        "cols": {
+            "value": {
+                "rename": "Real Gross Private Domestic Investment: Fixed Investment"
+            },
+            "realtime_start": {
+                "drop": true
+            },
+            "realtime_end": {
+                "drop": true
+            }
+        }
+    },
+    "64": {
+        "active": true,
+        "name": "Real Gross Private Domestic Investment: Fixed Investment: Nonresidential [FRED]",
+        "descr": "FRED Real Gross Private Domestic Investment: Fixed Investment: Nonresidential",
+        "cat": "GROWT",
+        "dtype": "time series",
+        "stype": "1Q",
+        "col_hdr_path": [
+            "observations"
+        ],
+        "col_hdr_kind": "key",
+        "data_path": [
+            "observations"
+        ],
+        "data_kind": "value",
+        "url": "https://api.stlouisfed.org/fred/series/observations",
+        "params": {
+            "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
+            "file_type": "json",
+            "series_id": "A008RL1Q225SBEA"
+        },
+        "cols": {
+            "value": {
+                "rename": "Real Gross Private Domestic Investment: Fixed Investment: Nonresidential"
+            },
+            "realtime_start": {
+                "drop": true
+            },
+            "realtime_end": {
+                "drop": true
+            }
+        }
+    },
+    "65": {
+        "active": true,
+        "name": "Real Gross Private Domestic Investment: Fixed Investment: Nonresidential: Structures [FRED]",
+        "descr": "FRED Real Gross Private Domestic Investment: Fixed Investment: Nonresidential: Structures",
+        "cat": "REALE",
+        "dtype": "time series",
+        "stype": "1Q",
+        "col_hdr_path": [
+            "observations"
+        ],
+        "col_hdr_kind": "key",
+        "data_path": [
+            "observations"
+        ],
+        "data_kind": "value",
+        "url": "https://api.stlouisfed.org/fred/series/observations",
+        "params": {
+            "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
+            "file_type": "json",
+            "series_id": "A009RL1Q225SBEA"
+        },
+        "cols": {
+            "value": {
+                "rename": "Real Gross Private Domestic Investment: Fixed Investment: Nonresidential: Structures"
+            },
+            "realtime_start": {
+                "drop": true
+            },
+            "realtime_end": {
+                "drop": true
+            }
+        }
+    },
+    "66": {
+        "active": true,
+        "name": "Real Gross Private Domestic Investment: Fixed Investment: Nonresidential: Equipment [FRED]",
+        "descr": "FRED Real Gross Private Domestic Investment: Fixed Investment: Nonresidential: Equipment",
+        "cat": "GROWT",
+        "dtype": "time series",
+        "stype": "1Q",
+        "col_hdr_path": [
+            "observations"
+        ],
+        "col_hdr_kind": "key",
+        "data_path": [
+            "observations"
+        ],
+        "data_kind": "value",
+        "url": "https://api.stlouisfed.org/fred/series/observations",
+        "params": {
+            "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
+            "file_type": "json",
+            "series_id": "Y033RL1Q225SBEA"
+        },
+        "cols": {
+            "value": {
+                "rename": "Real Gross Private Domestic Investment: Fixed Investment: Nonresidential: Equipment"
+            },
+            "realtime_start": {
+                "drop": true
+            },
+            "realtime_end": {
+                "drop": true
+            }
+        }
+    },
+    "67": {
+        "active": true,
+        "name": "Real Gross Private Domestic Investment: Fixed Investment: Nonresidential: Intellectual Property Products [FRED]",
+        "descr": "FRED Real Gross Private Domestic Investment: Fixed Investment: Nonresidential: Intellectual Property Products",
+        "cat": "GROWT",
+        "dtype": "time series",
+        "stype": "1Q",
+        "col_hdr_path": [
+            "observations"
+        ],
+        "col_hdr_kind": "key",
+        "data_path": [
+            "observations"
+        ],
+        "data_kind": "value",
+        "url": "https://api.stlouisfed.org/fred/series/observations",
+        "params": {
+            "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
+            "file_type": "json",
+            "series_id": "Y001RL1Q225SBEA"
+        },
+        "cols": {
+            "value": {
+                "rename": "Real Gross Private Domestic Investment: Fixed Investment: Nonresidential: Intellectual Property Products"
+            },
+            "realtime_start": {
+                "drop": true
+            },
+            "realtime_end": {
+                "drop": true
+            }
+        }
+    },
+    "68": {
+        "active": true,
+        "name": "Real Gross Private Domestic Investment: Fixed Investment: Residential [FRED]",
+        "descr": "FRED Real Gross Private Domestic Investment: Fixed Investment: Residential",
+        "cat": "REALE",
+        "dtype": "time series",
+        "stype": "1Q",
+        "col_hdr_path": [
+            "observations"
+        ],
+        "col_hdr_kind": "key",
+        "data_path": [
+            "observations"
+        ],
+        "data_kind": "value",
+        "url": "https://api.stlouisfed.org/fred/series/observations",
+        "params": {
+            "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
+            "file_type": "json",
+            "series_id": "A011RL1Q225SBEA"
+        },
+        "cols": {
+            "value": {
+                "rename": "Real Gross Private Domestic Investment: Fixed Investment: Residential"
+            },
+            "realtime_start": {
+                "drop": true
+            },
+            "realtime_end": {
+                "drop": true
+            }
+        }
+    },
+    "69": {
+        "active": true,
+        "name": "Real Exports of Goods and Services [FRED]",
+        "descr": "FRED Real Exports of Goods and Services",
+        "cat": "TRADE",
+        "dtype": "time series",
+        "stype": "1Q",
+        "col_hdr_path": [
+            "observations"
+        ],
+        "col_hdr_kind": "key",
+        "data_path": [
+            "observations"
+        ],
+        "data_kind": "value",
+        "url": "https://api.stlouisfed.org/fred/series/observations",
+        "params": {
+            "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
+            "file_type": "json",
+            "series_id": "A020RL1Q158SBEA"
+        },
+        "cols": {
+            "value": {
+                "rename": "Real Exports of Goods and Services"
+            },
+            "realtime_start": {
+                "drop": true
+            },
+            "realtime_end": {
+                "drop": true
+            }
+        }
+    },
+    "70": {
+        "active": true,
+        "name": "Real Exports of Goods [FRED]",
+        "descr": "FRED Real Exports of Goods",
+        "cat": "TRADE",
+        "dtype": "time series",
+        "stype": "1Q",
+        "col_hdr_path": [
+            "observations"
+        ],
+        "col_hdr_kind": "key",
+        "data_path": [
+            "observations"
+        ],
+        "data_kind": "value",
+        "url": "https://api.stlouisfed.org/fred/series/observations",
+        "params": {
+            "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
+            "file_type": "json",
+            "series_id": "A253RL1Q225SBEA"
+        },
+        "cols": {
+            "value": {
+                "rename": "Real Exports of Goods"
+            },
+            "realtime_start": {
+                "drop": true
+            },
+            "realtime_end": {
+                "drop": true
+            }
+        }
+    },
+    "71": {
+        "active": true,
+        "name": "Real Exports of Services [FRED]",
+        "descr": "FRED Real Exports of Services",
+        "cat": "TRADE",
+        "dtype": "time series",
+        "stype": "1Q",
+        "col_hdr_path": [
+            "observations"
+        ],
+        "col_hdr_kind": "key",
+        "data_path": [
+            "observations"
+        ],
+        "data_kind": "value",
+        "url": "https://api.stlouisfed.org/fred/series/observations",
+        "params": {
+            "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
+            "file_type": "json",
+            "series_id": "A646RL1Q225SBEA"
+        },
+        "cols": {
+            "value": {
+                "rename": "Real Exports of Services"
+            },
+            "realtime_start": {
+                "drop": true
+            },
+            "realtime_end": {
+                "drop": true
+            }
+        }
+    },
+    "72": {
+        "active": true,
+        "name": "Real Imports of Goods and Services [FRED]",
+        "descr": "FRED Real Imports of Goods and Services",
+        "cat": "TRADE",
+        "dtype": "time series",
+        "stype": "1Q",
+        "col_hdr_path": [
+            "observations"
+        ],
+        "col_hdr_kind": "key",
+        "data_path": [
+            "observations"
+        ],
+        "data_kind": "value",
+        "url": "https://api.stlouisfed.org/fred/series/observations",
+        "params": {
+            "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
+            "file_type": "json",
+            "series_id": "A021RL1Q158SBEA"
+        },
+        "cols": {
+            "value": {
+                "rename": "Real Imports of Goods and Services"
+            },
+            "realtime_start": {
+                "drop": true
+            },
+            "realtime_end": {
+                "drop": true
+            }
+        }
+    },
+    "73": {
+        "active": true,
+        "name": "Real Imports of Goods [FRED]",
+        "descr": "FRED Real Imports of Goods",
+        "cat": "TRADE",
+        "dtype": "time series",
+        "stype": "1Q",
+        "col_hdr_path": [
+            "observations"
+        ],
+        "col_hdr_kind": "key",
+        "data_path": [
+            "observations"
+        ],
+        "data_kind": "value",
+        "url": "https://api.stlouisfed.org/fred/series/observations",
+        "params": {
+            "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
+            "file_type": "json",
+            "series_id": "A255RL1Q225SBEA"
+        },
+        "cols": {
+            "value": {
+                "rename": "Real Imports of Goods"
+            },
+            "realtime_start": {
+                "drop": true
+            },
+            "realtime_end": {
+                "drop": true
+            }
+        }
+    },
+    "74": {
+        "active": true,
+        "name": "Real Imports of Services [FRED]",
+        "descr": "FRED Real Imports of Services",
+        "cat": "TRADE",
+        "dtype": "time series",
+        "stype": "1Q",
+        "col_hdr_path": [
+            "observations"
+        ],
+        "col_hdr_kind": "key",
+        "data_path": [
+            "observations"
+        ],
+        "data_kind": "value",
+        "url": "https://api.stlouisfed.org/fred/series/observations",
+        "params": {
+            "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
+            "file_type": "json",
+            "series_id": "A656RL1Q225SBEA"
+        },
+        "cols": {
+            "value": {
+                "rename": "Real Imports of Services"
+            },
+            "realtime_start": {
+                "drop": true
+            },
+            "realtime_end": {
+                "drop": true
+            }
+        }
+    },
+    "75": {
+        "active": true,
+        "name": "Real Government Consumption Expenditures and Gross Investment [FRED]",
+        "descr": "FRED Real Government Consumption Expenditures and Gross Investment",
+        "cat": "MACRO",
+        "dtype": "time series",
+        "stype": "1Q",
+        "col_hdr_path": [
+            "observations"
+        ],
+        "col_hdr_kind": "key",
+        "data_path": [
+            "observations"
+        ],
+        "data_kind": "value",
+        "url": "https://api.stlouisfed.org/fred/series/observations",
+        "params": {
+            "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
+            "file_type": "json",
+            "series_id": "A822RL1Q225SBEA"
+        },
+        "cols": {
+            "value": {
+                "rename": "Real Gov Consumption Expenditures & Gross Investment (% Change)"
+            },
+            "realtime_start": {
+                "drop": true
+            },
+            "realtime_end": {
+                "drop": true
+            }
+        }
+    },
+    "76": {
+        "active": true,
+        "name": "Real Government Consumption Expenditures and Gross Investment: Federal [FRED]",
+        "descr": "FRED Real Government Consumption Expenditures and Gross Investment: Federal",
+        "cat": "MACRO",
+        "dtype": "time series",
+        "stype": "1Q",
+        "col_hdr_path": [
+            "observations"
+        ],
+        "col_hdr_kind": "key",
+        "data_path": [
+            "observations"
+        ],
+        "data_kind": "value",
+        "url": "https://api.stlouisfed.org/fred/series/observations",
+        "params": {
+            "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
+            "file_type": "json",
+            "series_id": "A823RL1Q225SBEA"
+        },
+        "cols": {
+            "value": {
+                "rename": "Real Gov Consumption Expenditures & Gross Investment: Federal (% Change)"
+            },
+            "realtime_start": {
+                "drop": true
+            },
+            "realtime_end": {
+                "drop": true
+            }
+        }
+    },
+    "77": {
+        "active": true,
+        "name": "Real Government Consumption Expenditures and Gross Investment: Federal: National Defense [FRED]",
+        "descr": "FRED Real Government Consumption Expenditures and Gross Investment: Federal: National Defense",
+        "cat": "MACRO",
+        "dtype": "time series",
+        "stype": "1Q",
+        "col_hdr_path": [
+            "observations"
+        ],
+        "col_hdr_kind": "key",
+        "data_path": [
+            "observations"
+        ],
+        "data_kind": "value",
+        "url": "https://api.stlouisfed.org/fred/series/observations",
+        "params": {
+            "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
+            "file_type": "json",
+            "series_id": "A824RL1Q225SBEA"
+        },
+        "cols": {
+            "value": {
+                "rename": "Real Gov Consumption Expenditures & Gross Investment: Federal: National Defense (% Change)"
+            },
+            "realtime_start": {
+                "drop": true
+            },
+            "realtime_end": {
+                "drop": true
+            }
+        }
+    },
+    "78": {
+        "active": true,
+        "name": "Real Government Consumption Expenditures and Gross Investment: Federal: Nondefense [FRED]",
+        "descr": "FRED Real Government Consumption Expenditures and Gross Investment: Federal: Nondefense",
+        "cat": "MACRO",
+        "dtype": "time series",
+        "stype": "1Q",
+        "col_hdr_path": [
+            "observations"
+        ],
+        "col_hdr_kind": "key",
+        "data_path": [
+            "observations"
+        ],
+        "data_kind": "value",
+        "url": "https://api.stlouisfed.org/fred/series/observations",
+        "rename_cols": {
+            "value": "Real Government Consumption Expenditures and Gross Investment: Federal: Nondefense"
+        },
+        "params": {
+            "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
+            "file_type": "json",
+            "series_id": "A825RL1Q225SBEA"
+        },
+        "drop_cols": [
+            "realtime_start",
+            "realtime_end"
+        ]
+    },
+    "79": {
+        "active": true,
+        "name": "Real Government Consumption Expenditures and Gross Investment: State and Local [FRED]",
+        "descr": "FRED Real Government Consumption Expenditures and Gross Investment: State and Local",
+        "cat": "MACRO",
+        "dtype": "time series",
+        "stype": "1Q",
+        "col_hdr_path": [
+            "observations"
+        ],
+        "col_hdr_kind": "key",
+        "data_path": [
+            "observations"
+        ],
+        "data_kind": "value",
+        "url": "https://api.stlouisfed.org/fred/series/observations",
+        "rename_cols": {
+            "value": "Real Government Consumption Expenditures and Gross Investment: State and Local"
+        },
+        "params": {
+            "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
+            "file_type": "json",
+            "series_id": "A829RL1Q225SBEA"
+        },
+        "drop_cols": [
+            "realtime_start",
+            "realtime_end"
+        ]
+    },
+    "80": {
+        "active": true,
+        "name": "Gross Domestic Product [FRED]",
+        "descr": "FRED Gross Domestic Product",
+        "cat": "GROWT",
+        "dtype": "time series",
+        "stype": "1Q",
+        "col_hdr_path": [
+            "observations"
+        ],
+        "col_hdr_kind": "key",
+        "data_path": [
+            "observations"
+        ],
+        "data_kind": "value",
+        "url": "https://api.stlouisfed.org/fred/series/observations",
+        "rename_cols": {
+            "value": "Real Gross Domestic Product"
+        },
+        "params": {
+            "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
+            "file_type": "json",
+            "series_id": "A191RP1Q027SBEA"
+        },
+        "drop_cols": [
+            "realtime_start",
+            "realtime_end"
+        ]
+    },
+    "81": {
+        "active": true,
+        "name": "Emp. levels relative to Jan 4-31 2020",
+        "descr": "TrackTheRecovery: Employment levels relative to Jan 4-31 2020 from Paychex, Intuit, Earnin and Kronos",
+        "cat": "LABOR",
+        "dtype": "time series",
+        "stype": "1D",
+        "format": "csv",
+        "url": "https://raw.githubusercontent.com/OpportunityInsights/EconomicTracker/main/data/Employment%20-%20National%20-%20Daily.csv",
+        "key_type": 3,
+        "pk_tokens": [
+            {
+                "col": "year",
+                "fmt": "%Y"
+            },
+            {
+                "col": "month",
+                "fmt": "%m"
+            },
+            {
+                "col": "day",
+                "fmt": "%d"
+            }
+        ],
+        "rename_cols": {
+            "emp": "Employment level-all workers",
+            "emp_advance": "forecasted empl level (0 or 1)",
+            "emp_incabovemed": "empl level - top 1/2 income distr",
+            "emp_incbelowmed": "empl level - bottom 1/2 income distr",
+            "emp_incmiddle": "empl level - mid 2 quartiles income distr",
+            "emp_incq1": "empl level - bottom quartile income distr",
+            "emp_incq2": "empl level - 2nd quartile income distr",
+            "emp_incq3": "empl level - 3rd quartile income distr",
+            "emp_incq4": "empl level - 4th quartile income distr",
+            "emp_retail": "empl level - retail",
+            "emp_retail_inchigh": "empl level - retail - top quartile inc distr",
+            "emp_retail_inclow": "empl level - retail - bottom quartile inc distr",
+            "emp_retail_incmiddle": "empl level - retail - mid 2 quartiles inc distr",
+            "emp_s72": "empl level - accomodation and food service",
+            "emp_ss40": "empl level - trade, transportation and utilities",
+            "emp_ss60": "empl level - professional and business services",
+            "emp_ss65": "empl level - education and health services",
+            "emp_ss70": "empl level - leisure and hospitality",
+            "emp_subset_reweighted_q1": "bottom quartile inc distr reweight for county & industry of workers in top quartile of income distr",
+            "emp_subset_reweighted_q2": "emp_subset_reweighted_q2",
+            "emp_subset_reweighted_q3": "bottom quartile inc distr for county & industry of workers with nonzero employment for all four income quartiles, reweighting for county & industry of workers in the top quartile of the inc distr",
+            "emp_subset_unweighted_q1": "bottom quartile inc distr for county & industry with nonzero employment for all four income quartiles",
+            "emp_subset_unweighted_q2": "2nd quartile inc distr for county & industry with nonzero employment for all four income quartiles",
+            "emp_subset_unweighted_q3": "3rd quartile inc distr for county & industry with nonzero employment for all four income quartiles",
+            "emp_subset_unweighted_q4": "4th quartile inc distr for county & industry with nonzero employment for all four income quartiles"
+        },
+        "Data Description": "On June 30th 2021, the employment data was revised retroactively due to methodological updates, which have improved the accuracy of the posted data. Click <a href=\"https://www.tracktherecovery.org/\">here</a> for a detailed description of the revisions."
+    },
+    "110": {
+        "active": true,
+        "name": "Gold, London A.M. Fixing prices since 1999",
+        "descr": "Prices of gold in the London Bullion Market since 1999",
+        "cat": "COMMO",
+        "dtype": "time series",
+        "stype": "1D",
+        "col_hdr_path": [
+            "dataset",
+            "column_names"
+        ],
+        "col_hdr_kind": "separate list",
+        "data_path": [
+            "dataset",
+            "data"
+        ],
+        "data_kind": "separate list",
+        "url": "https://www.quandl.com/api/v3/datasets/LBMA/GOLD",
+        "params": {
+            "start_date": "1999-01-01",
+            "api_key": "1xraoQ42iokcesu6HSi9"
+        },
+        "cols": {
+            "USD (AM)": {
+                "rename": "Gold USD"
+            },
+            "GBP (AM)": {
+                "rename": "Gold GBP"
+            },
+            "EURO (AM)": {
+                "rename": "Gold EURO"
+            },
+            "USD (PM)": {
+                "drop": true
+            },
+            "GBP (PM)": {
+                "drop": true
+            },
+            "EURO (PM)": {
+                "drop": true
+            }
+        }
+    },
+    "111": {
+        "active": true,
+        "name": "Market Stack AAPL EOD History",
+        "descr": "Previous 100 Market Days APPL EOD Market Info",
+        "cat": "EQUIT",
+        "dtype": "time series",
+        "stype": "1D",
+        "col_hdr_path": [
+            "data"
+        ],
+        "col_hdr_kind": "key",
+        "data_path": [
+            "data"
+        ],
+        "data_kind": "value",
+        "url": "http://api.marketstack.com/v1/eod",
+        "drop_cols": [
+            "high",
+            "low",
+            "volume",
+            "adj_high",
+            "adj_low",
+            "adj_close",
+            "adj_open",
+            "adj_volume",
+            "split_factor",
+            "symbol",
+            "exchange"
+        ],
+        "rename_cols": {
+            "open": "APPL open price",
+            "close": "APPL close price"
+        },
+        "params": {
+            "symbols": "AAPL",
+            "access_key": "7dde4c16a8e6108a8ca92e5ebe24e51f"
+        }
+    },
+    "112": {
+        "active": false,
+        "name": "Total USA Vehicle Sales (in millions of units) [FRED]",
+        "descr": "FRED Total USA Vehicle Sales (in millions of units)",
+        "cat": "MACRO",
+        "dtype": "time series",
+        "stype": "1M",
+        "col_hdr_path": [
+            "observations"
+        ],
+        "col_hdr_kind": "key",
+        "data_path": [
+            "observations"
+        ],
+        "data_kind": "value",
+        "url": "https://api.stlouisfed.org/fred/series/observations",
+        "cols": {
+            "value": {
+                "rename": "Total USA Vehicle Sales (in millions of units)",
+                "domain_type": "total"
+            },
+            "realtime_start": {
+                "drop": true
+            },
+            "realtime_end": {
+                "drop": true
+            }
+        },
+        "params": {
+            "series_id": "TOTALSA",
+            "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
+            "file_type": "json"
+        }
+    },
+    "113": {
+        "active": true,
+        "name": "USA Civilian Labor Force Level (in 1000s of persons) [FRED]",
+        "descr": "USA Civilian Labor Force Level (in 1000s of persons)",
+        "cat": "LABOR",
+        "dtype": "time series",
+        "stype": "1M",
+        "col_hdr_path": [
+            "observations"
+        ],
+        "col_hdr_kind": "key",
+        "data_path": [
+            "observations"
+        ],
+        "data_kind": "value",
+        "url": "https://api.stlouisfed.org/fred/series/observations",
+        "rename_cols": {
+            "value": "USA Civilian Labor Force Level (in 1000s of persons)"
+        },
+        "params": {
+            "series_id": "CLF16OV",
+            "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
+            "file_type": "json"
+        },
+        "drop_cols": [
+            "realtime_start",
+            "realtime_end"
+        ]
+    },
+    "114": {
+        "active": true,
+        "name": "USA Employment Level (in 1000s of persons) [FRED]",
+        "descr": "USA Employment Level (in 1000s of persons)",
+        "cat": "LABOR",
+        "dtype": "time series",
+        "stype": "1M",
+        "col_hdr_path": [
+            "observations"
+        ],
+        "col_hdr_kind": "key",
+        "data_path": [
+            "observations"
+        ],
+        "data_kind": "value",
+        "url": "https://api.stlouisfed.org/fred/series/observations",
+        "rename_cols": {
+            "value": "USA Employment Level (in 1000s of persons)"
+        },
+        "params": {
+            "series_id": "CE16OV",
+            "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
+            "file_type": "json"
+        },
+        "drop_cols": [
+            "realtime_start",
+            "realtime_end"
+        ]
+    },
+    "115": {
+        "active": true,
+        "name": "USA Number Not in Labor Force (in 1000s of persons) [FRED]",
+        "descr": "USA Number Not in Labor Force (in 1000s of persons)",
+        "cat": "LABOR",
+        "dtype": "time series",
+        "stype": "1M",
+        "col_hdr_path": [
+            "observations"
+        ],
+        "col_hdr_kind": "key",
+        "data_path": [
+            "observations"
+        ],
+        "data_kind": "value",
+        "url": "https://api.stlouisfed.org/fred/series/observations",
+        "cols": {
+            "value": {
+                "rename": "USA Number Not in Labor Force (in 1000s of persons)"
+            },
+            "realtime_start": {
+                "drop": true
+            },
+            "realtime_end": {
+                "drop": true
+            }
+        },
+        "params": {
+            "series_id": "LNU05000000",
+            "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
+            "file_type": "json"
+        }
+    },
+    "116": {
+        "active": true,
+        "name": "Coinbase Bitcoin (in US Dollars) [FRED]",
+        "descr": "Coinbase Bitcoin (in US Dollars)",
+        "cat": "CURRE",
+        "dtype": "time series",
+        "stype": "1D",
+        "col_hdr_path": [
+            "observations"
+        ],
+        "col_hdr_kind": "key",
+        "data_path": [
+            "observations"
+        ],
+        "data_kind": "value",
+        "url": "https://api.stlouisfed.org/fred/series/observations",
+        "rename_cols": {
+            "value": "Coinbase Bitcoin (in US Dollars)"
+        },
+        "params": {
+            "series_id": "CBBTCUSD",
+            "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
+            "file_type": "json"
+        },
+        "drop_cols": [
+            "realtime_start",
+            "realtime_end"
+        ]
+    },
+    "117": {
+        "active": true,
+        "name": "Homeownership Rate for the US [FRED]",
+        "descr": "Homeownership Rate for the US",
+        "cat": "REALE",
+        "dtype": "time series",
+        "stype": "1Y",
+        "col_hdr_path": [
+            "observations"
+        ],
+        "col_hdr_kind": "key",
+        "data_path": [
+            "observations"
+        ],
+        "data_kind": "value",
+        "url": "https://api.stlouisfed.org/fred/series/observations",
+        "rename_cols": {
+            "value": "Homeownership Rate for the US (%)"
+        },
+        "params": {
+            "series_id": "USHOWN",
+            "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
+            "file_type": "json"
+        },
+        "drop_cols": [
+            "realtime_start",
+            "realtime_end"
+        ]
+    },
+    "118": {
+        "active": true,
+        "name": "Crude oil, Dubai Fateh 32\u00b0 API | Dubai",
+        "descr": "Crude oil price by barrel since 1960-01-31",
+        "cat": "COMMO",
+        "dtype": "time series",
+        "stype": "1M",
+        "col_hdr_path": [
+            "data",
+            "request",
+            "column_names"
+        ],
+        "col_hdr_kind": "separate list",
+        "data_path": [
+            "data",
+            "request",
+            "dataseries"
+        ],
+        "data_kind": "separate list",
+        "url": "https://api.commoprices.com/v2/dataseries/RFW9X/data",
+        "params": {
+            "lang": "en",
+            "start_date": "1960-01-31",
+            "currency": "USD"
+        },
+        "headers": {
+            "Authorization": "Bearer kaZBeb8Q5fKX7jMJGXM7YSFGh0SAyBkkFJJ3HI3TgITzCj9VhofyY53ld3nM",
+            "Accept": "application/json"
+        },
+        "cols": {
+            "value": {
+                "rename": "Price per barrel (in USD)"
+            }
+        }
+    },
+    "119": {
+        "active": false,
+        "name": "Monthly Prices of Euro to USD",
+        "descr": "Historical monthly prices of Euro to USD since 2002-08-30",
+        "cat": "CURRE",
+        "dtype": "time series",
+        "stype": "1M",
+        "col_hdr_path": [
+            "Time Series FX (Monthly)"
+        ],
+        "col_hdr_kind": "first index keyed dict",
+        "data_path": [
+            "Time Series FX (Monthly)"
+        ],
+        "data_kind": "index keyed",
+        "url": "https://www.alphavantage.co/query",
+        "params": {
+            "function": "FX_MONTHLY",
+            "from_symbol": "EUR",
+            "to_symbol": "USD",
+            "apikey": "CZNNQVHZWPZAJCNP"
+        },
+        "comment": "Requests to this API fail due to a connection problem. TODO: investigate."
+    },
+    "120": {
+        "active": true,
+        "name": "Daily Price Conversion of GBP to USD for 2020",
+        "descr": "Daily Price Conversion of GBP to USD for 2020",
+        "cat": "CURRE",
+        "dtype": "time series",
+        "stype": "1D",
+        "col_hdr_path": [
+            "rates"
+        ],
+        "col_hdr_kind": "first index keyed dict",
+        "data_path": [
+            "rates"
+        ],
+        "data_kind": "index keyed",
+        "url": "https://api.exchangerate.host/timeseries",
+        "params": {
+            "start_date": "2020-01-01",
+            "end_date": "2020-12-31",
+            "base": "USD",
+            "symbols": "GBP"
+        },
+        "cols": {
+            "GBP": {
+                "rename": "GBP per 1 USD"
+            }
+        }
+    },
+    "121": {
+        "active": false,
+        "name": "Daily Price of Google Over the Past Year",
+        "descr": "Historical price of GOOG in the last year.",
+        "cat": "EQUIT",
+        "dtype": "time series",
+        "stype": "1D",
+        "col_hdr_path": [],
+        "col_hdr_kind": "key",
+        "data_path": [],
+        "data_kind": "value",
+        "url": "https://eodhistoricaldata.com/api/eod/GOOG.US",
+        "params": {
+            "fmt": "json",
+            "api_token": "5f165690214c28.04966857",
+            "period": "d"
+        },
+        "cols": {
+            "open": {
+                "rename": "GOOG Open"
+            },
+            "high": {
+                "rename": "GOOG High"
+            },
+            "low": {
+                "rename": "GOOG Low"
+            },
+            "close": {
+                "rename": "GOOG Close"
+            },
+            "adjusted_close": {
+                "rename": "GOOG Adjusted Close"
+            },
+            "volume": {
+                "rename": "GOOG Volume"
+            }
+        },
+        "comment": "contact eodhistoricaldata before activating"
+    },
+    "122": {
+        "active": true,
+        "name": "EUR to USD 2020",
+        "descr": "Daily Price Conversion of EUR to USD for 2020",
+        "cat": "CURRE",
+        "dtype": "time series",
+        "stype": "1D",
+        "col_hdr_path": [
+            "rates"
+        ],
+        "col_hdr_kind": "first index keyed dict",
+        "data_path": [
+            "rates"
+        ],
+        "data_kind": "index keyed",
+        "url": "https://api.exchangerate.host/timeseries",
+        "params": {
+            "start_date": "2020-01-01",
+            "end_date": "2020-12-31",
+            "base": "USD",
+            "symbols": "EUR"
+        },
+        "cols": {
+            "EUR": {
+                "rename": "EUR per 1 USD"
+            }
+        }
+    },
+    "123": {
+        "active": true,
+        "name": "CHF to USD 2020",
+        "descr": "Daily Price Conversion of CHF to USD for 2020",
+        "cat": "CURRE",
+        "dtype": "time series",
+        "stype": "1D",
+        "col_hdr_path": [
+            "rates"
+        ],
+        "col_hdr_kind": "first index keyed dict",
+        "data_path": [
+            "rates"
+        ],
+        "data_kind": "index keyed",
+        "url": "https://api.exchangerate.host/timeseries",
+        "params": {
+            "start_date": "2020-01-01",
+            "end_date": "2020-12-31",
+            "base": "USD",
+            "symbols": "CHF"
+        },
+        "cols": {
+            "CHF": {
+                "rename": "CHF per 1 USD"
+            }
+        }
+    },
+    "124": {
+        "active": true,
+        "name": "JPY to USD 2020",
+        "descr": "Daily Price Conversion of JPY to USD for 2020",
+        "cat": "CURRE",
+        "dtype": "time series",
+        "stype": "1D",
+        "col_hdr_path": [
+            "rates"
+        ],
+        "col_hdr_kind": "first index keyed dict",
+        "data_path": [
+            "rates"
+        ],
+        "data_kind": "index keyed",
+        "url": "https://api.exchangerate.host/timeseries",
+        "params": {
+            "start_date": "2020-01-01",
+            "end_date": "2020-12-31",
+            "base": "USD",
+            "symbols": "JPY"
+        },
+        "cols": {
+            "JPY": {
+                "rename": "JPY per 1 USD"
+            }
+        }
+    },
+    "125": {
+        "active": true,
+        "name": "Copper, Grade A",
+        "descr": "Grade A Copper Price Since 1960",
+        "cat": "COMMO",
+        "dtype": "time series",
+        "stype": "1M",
+        "col_hdr_path": [
+            "data",
+            "request",
+            "column_names"
+        ],
+        "col_hdr_kind": "separate list",
+        "data_path": [
+            "data",
+            "request",
+            "dataseries"
+        ],
+        "data_kind": "separate list",
+        "url": "https://api.commoprices.com/v2/dataseries/YBPBV/data",
+        "params": {
+            "lang": "en",
+            "start_date": "1960-01-31",
+            "currency": "USD"
+        },
+        "headers": {
+            "Authorization": "Bearer kaZBeb8Q5fKX7jMJGXM7YSFGh0SAyBkkFJJ3HI3TgITzCj9VhofyY53ld3nM",
+            "Accept": "application/json"
+        },
+        "cols": {
+            "value": {
+                "rename": "$ per Metric Ton of Copper"
+            }
+        }
+    },
+    "126": {
+        "active": true,
+        "name": "Silver, 99.9% Refined",
+        "descr": "Refined Silver Price Since 1960",
+        "cat": "COMMO",
+        "dtype": "time series",
+        "stype": "1M",
+        "col_hdr_path": [
+            "data",
+            "request",
+            "column_names"
+        ],
+        "col_hdr_kind": "separate list",
+        "data_path": [
+            "data",
+            "request",
+            "dataseries"
+        ],
+        "data_kind": "separate list",
+        "url": "https://api.commoprices.com/v2/dataseries/VDN72/data",
+        "params": {
+            "lang": "en",
+            "start_date": "1960-01-31",
+            "currency": "USD"
+        },
+        "headers": {
+            "Authorization": "Bearer kaZBeb8Q5fKX7jMJGXM7YSFGh0SAyBkkFJJ3HI3TgITzCj9VhofyY53ld3nM",
+            "Accept": "application/json"
+        },
+        "cols": {
+            "value": {
+                "rename": "$ per Troy Ounce of Silver"
+            }
+        }
+    },
+    "127": {
+        "active": true,
+        "name": "Natural Gas (U.S.)",
+        "descr": "US Natural Gas price since 1960",
+        "cat": "COMMO",
+        "dtype": "time series",
+        "stype": "1M",
+        "col_hdr_path": [
+            "data",
+            "request",
+            "column_names"
+        ],
+        "col_hdr_kind": "separate list",
+        "data_path": [
+            "data",
+            "request",
+            "dataseries"
+        ],
+        "data_kind": "separate list",
+        "url": "https://api.commoprices.com/v2/dataseries/NVY9C/data",
+        "params": {
+            "lang": "en",
+            "start_date": "1960-01-31",
+            "currency": "USD"
+        },
+        "headers": {
+            "Authorization": "Bearer kaZBeb8Q5fKX7jMJGXM7YSFGh0SAyBkkFJJ3HI3TgITzCj9VhofyY53ld3nM",
+            "Accept": "application/json"
+        },
+        "cols": {
+            "value": {
+                "rename": "$ per MMBTU Natural Gas"
+            }
+        }
+    },
+    "128": {
+        "active": true,
+        "name": "Corn, CBOT Corn Futures",
+        "descr": "Price of Corn since 1968",
+        "cat": "COMMO",
+        "dtype": "time series",
+        "stype": "1D",
+        "col_hdr_path": [
+            "dataset_data",
+            "column_names"
+        ],
+        "col_hdr_kind": "separate list",
+        "data_path": [
+            "dataset_data",
+            "data"
+        ],
+        "data_kind": "separate list",
+        "url": "https://www.quandl.com/api/v3/datasets/CHRIS/CME_C1/data.json",
+        "params": {
+            "api_key": "1xraoQ42iokcesu6HSi9"
+        },
+        "cols": {
+            "Open": {
+                "rename": "Corn Open in Cents"
+            },
+            "High": {
+                "rename": "Corn High in Cents"
+            },
+            "Low": {
+                "rename": "Corn Low in Cents"
+            },
+            "Last": {
+                "rename": "Corn Last in Cents"
+            },
+            "Change": {
+                "drop": true
+            },
+            "Previous Day Open Interest": {
+                "drop": true
+            },
+            "Volume": {
+                "rename": "Corn Volume"
+            },
+            "Settle": {
+                "rename": "Corn Settle"
+            }
+        }
+    },
+    "129": {
+        "active": true,
+        "name": "Soybean Price (USD)",
+        "descr": "Soybeans (US) | CIF Rotterdam (Netherlands)",
+        "cat": "COMMO",
+        "dtype": "time series",
+        "stype": "1M",
+        "col_hdr_path": [
+            "data",
+            "request",
+            "column_names"
+        ],
+        "col_hdr_kind": "separate list",
+        "data_path": [
+            "data",
+            "request",
+            "dataseries"
+        ],
+        "data_kind": "separate list",
+        "url": "https://api.commoprices.com/v2/dataseries/SK6RP/data",
+        "params": {
+            "lang": "en",
+            "start_date": "1960-01-31",
+            "currency": "USD"
+        },
+        "headers": {
+            "Authorization": "Bearer kaZBeb8Q5fKX7jMJGXM7YSFGh0SAyBkkFJJ3HI3TgITzCj9VhofyY53ld3nM",
+            "Accept": "application/json"
+        },
+        "cols": {
+            "value": {
+                "rename": "Soybeans - USD per metric ton"
+            }
+        }
+    },
+    "130": {
+        "active": true,
+        "name": "Robustas Coffee Price",
+        "descr": "Coffee, Robustas, average New York and Le Havre/Marseilles markets, ex-dock",
+        "cat": "COMMO",
+        "dtype": "time series",
+        "stype": "1M",
+        "col_hdr_path": [
+            "data",
+            "request",
+            "column_names"
+        ],
+        "col_hdr_kind": "separate list",
+        "data_path": [
+            "data",
+            "request",
+            "dataseries"
+        ],
+        "data_kind": "separate list",
+        "url": "https://api.commoprices.com/v2/dataseries/INQJK/data",
+        "params": {
+            "lang": "en",
+            "start_date": "1960-01-31",
+            "currency": "USD"
+        },
+        "headers": {
+            "Authorization": "Bearer kaZBeb8Q5fKX7jMJGXM7YSFGh0SAyBkkFJJ3HI3TgITzCj9VhofyY53ld3nM",
+            "Accept": "application/json"
+        },
+        "cols": {
+            "value": {
+                "rename": "Coffee - USD per kg"
+            }
+        }
+    },
+    "131": {
+        "active": true,
+        "name": "Wheat Price (USD)",
+        "descr": "Wheat (US), no. 1, hard red winter, ordinary protein",
+        "cat": "COMMO",
+        "dtype": "time series",
+        "stype": "1M",
+        "col_hdr_path": [
+            "data",
+            "request",
+            "column_names"
+        ],
+        "col_hdr_kind": "separate list",
+        "data_path": [
+            "data",
+            "request",
+            "dataseries"
+        ],
+        "data_kind": "separate list",
+        "url": "https://api.commoprices.com/v2/dataseries/FK36G/data",
+        "params": {
+            "lang": "en",
+            "start_date": "1960-01-31",
+            "currency": "USD"
+        },
+        "headers": {
+            "Authorization": "Bearer kaZBeb8Q5fKX7jMJGXM7YSFGh0SAyBkkFJJ3HI3TgITzCj9VhofyY53ld3nM",
+            "Accept": "application/json"
+        },
+        "cols": {
+            "value": {
+                "rename": "Wheat - USD per metric ton"
+            }
+        }
+    },
+    "132": {
+        "active": true,
+        "name": "Cotton Price (USD)",
+        "descr": "Coffee, Robustas, average New York and Le Havre/Marseilles markets, ex-dock",
+        "cat": "COMMO",
+        "dtype": "time series",
+        "stype": "1M",
+        "col_hdr_path": [
+            "data",
+            "request",
+            "column_names"
+        ],
+        "col_hdr_kind": "separate list",
+        "data_path": [
+            "data",
+            "request",
+            "dataseries"
+        ],
+        "data_kind": "separate list",
+        "url": "https://api.commoprices.com/v2/dataseries/UGNZX/data",
+        "params": {
+            "lang": "en",
+            "start_date": "1960-01-31",
+            "currency": "USD"
+        },
+        "headers": {
+            "Authorization": "Bearer kaZBeb8Q5fKX7jMJGXM7YSFGh0SAyBkkFJJ3HI3TgITzCj9VhofyY53ld3nM",
+            "Accept": "application/json"
+        },
+        "cols": {
+            "value": {
+                "rename": "Cotton - USD per kg"
+            }
+        }
+    },
+    "133": {
+        "active": true,
+        "name": "Sugar Price (USD)",
+        "descr": "Sugar (world), International Sugar Agreement (ISA) daily price, raw",
+        "cat": "COMMO",
+        "dtype": "time series",
+        "stype": "1M",
+        "col_hdr_path": [
+            "data",
+            "request",
+            "column_names"
+        ],
+        "col_hdr_kind": "separate list",
+        "data_path": [
+            "data",
+            "request",
+            "dataseries"
+        ],
+        "data_kind": "separate list",
+        "url": "https://api.commoprices.com/v2/dataseries/E397H/data",
+        "params": {
+            "lang": "en",
+            "start_date": "1960-01-31",
+            "currency": "USD"
+        },
+        "headers": {
+            "Authorization": "Bearer kaZBeb8Q5fKX7jMJGXM7YSFGh0SAyBkkFJJ3HI3TgITzCj9VhofyY53ld3nM",
+            "Accept": "application/json"
+        },
+        "cols": {
+            "value": {
+                "rename": "Sugar - USD per kg"
+            }
+        }
+    },
+    "134": {
+        "active": true,
+        "name": "S&P 500 [FRED]",
+        "descr": "S&P 500 FRED - 10 years daily history",
+        "cat": "EQUIT",
+        "dtype": "time series",
+        "stype": "1D",
+        "url": "https://api.stlouisfed.org/fred/series/observations",
+        "col_hdr_path": [
+            "observations"
+        ],
+        "col_hdr_kind": "key",
+        "data_path": [
+            "observations"
+        ],
+        "data_kind": "value",
+        "params": {
+            "series_id": "SP500",
+            "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
+            "file_type": "json"
+        },
+        "cols": {
+            "value": {
+                "rename": "S&P 500"
+            },
+            "realtime_start": {
+                "drop": true
+            },
+            "realtime_end": {
+                "drop": true
+            }
+        }
+    },
+    "135": {
+        "active": true,
+        "name": "Dow Jones Industrial Average [FRED]",
+        "descr": "Dow Jones Industrial Average FRED",
+        "cat": "EQUIT",
+        "dtype": "time series",
+        "stype": "1D",
+        "url": "https://api.stlouisfed.org/fred/series/observations",
+        "col_hdr_path": [
+            "observations"
+        ],
+        "col_hdr_kind": "key",
+        "data_path": [
+            "observations"
+        ],
+        "data_kind": "value",
+        "params": {
+            "series_id": "DJIA",
+            "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
+            "file_type": "json"
+        },
+        "cols": {
+            "value": {
+                "rename": "DJIA"
+            },
+            "realtime_start": {
+                "drop": true
+            },
+            "realtime_end": {
+                "drop": true
+            }
+        }
+    },
+    "136": {
+        "active": true,
+        "name": "NASDAQ Composite Index [FRED]",
+        "descr": "NASDAQ Composite Index FRED",
+        "cat": "EQUIT",
+        "dtype": "time series",
+        "stype": "1D",
+        "url": "https://api.stlouisfed.org/fred/series/observations",
+        "col_hdr_path": [
+            "observations"
+        ],
+        "col_hdr_kind": "key",
+        "data_path": [
+            "observations"
+        ],
+        "data_kind": "value",
+        "params": {
+            "series_id": "NASDAQCOM",
+            "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
+            "file_type": "json"
+        },
+        "cols": {
+            "value": {
+                "rename": "NASDAQ Composite Index"
+            },
+            "realtime_start": {
+                "drop": true
+            },
+            "realtime_end": {
+                "drop": true
+            }
+        }
+    },
+    "137": {
+        "active": true,
+        "name": "Global Sea Ice Extent",
+        "descr": "Global Sea Ice Extent",
+        "cat": "CLIMA",
+        "format": "csv",
+        "header_line_no": 3,
+        "dtype": "time series",
+        "stype": "1Y",
+        "url": "https://www.ncdc.noaa.gov/snow-and-ice/extent/sea-ice/G/3/data.csv",
+        "key_type": 2,
+        "pk_nm": "Date",
+        "pk_fmt": "%Y",
+        "cols": {
+            "Value": {
+                "rename": "Global March Ice Extent - MM km\u00b2"
+            },
+            "Anomaly": {
+                "rename": "Global March Ice Anomaly (rel. 1981-2010 avg.) - MM km\u00b2"
+            }
+        }
+    },
+    "138": {
+        "active": true,
+        "name": "Global Surface Temperature Anomalies",
+        "descr": "Global Surface Temperature Anomalies",
+        "cat": "CLIMA",
+        "format": "csv",
+        "header_line_no": 4,
+        "dtype": "time series",
+        "stype": "1M",
+        "url": "https://www.ncdc.noaa.gov/cag/time-series/global/globe/land_ocean/all/12/1880-2021.csv",
+        "key_type": 2,
+        "pk_nm": "Year",
+        "pk_fmt": "%Y%m",
+        "cols": {
+            "Value": {
+                "rename": "Global Surface Temp. Anomaly (\u00baC) [rel 20th century avg]"
+            }
+        },
+        "comment": "Source: https://www.ncdc.noaa.gov/monitoring-references/faq/anomalies.php#anomalies"
+    },
+    "139": {
+        "active": true,
+        "name": "US Infant Mortality Rate [FRED]",
+        "descr": "FRED US Infant Mortality Rate",
+        "cat": "GOVER",
+        "dtype": "time series",
+        "stype": "1Y",
+        "col_hdr_path": [
+            "observations"
+        ],
+        "col_hdr_kind": "key",
+        "data_path": [
+            "observations"
+        ],
+        "data_kind": "value",
+        "url": "https://api.stlouisfed.org/fred/series/observations",
+        "cols": {
+            "value": {
+                "rename": "US Infant Mortality Rate"
+            },
+            "realtime_start": {
+                "drop": true
+            },
+            "realtime_end": {
+                "drop": true
+            }
+        },
+        "params": {
+            "series_id": "SPDYNIMRTINUSA",
+            "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
+            "file_type": "json"
+        }
+    },
+    "140": {
+        "active": true,
+        "name": "US Population Count [FRED]",
+        "descr": "FRED US Population Count",
+        "cat": "DEMOG",
+        "dtype": "time series",
+        "stype": "1Y",
+        "col_hdr_path": [
+            "observations"
+        ],
+        "col_hdr_kind": "key",
+        "data_path": [
+            "observations"
+        ],
+        "data_kind": "value",
+        "url": "https://api.stlouisfed.org/fred/series/observations",
+        "cols": {
+            "value": {
+                "rename": "US Population Count"
+            },
+            "realtime_start": {
+                "drop": true
+            },
+            "realtime_end": {
+                "drop": true
+            }
+        },
+        "params": {
+            "series_id": "POPTOTUSA647NWDB",
+            "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
+            "file_type": "json"
+        }
+    },
+    "141": {
+        "active": true,
+        "name": "Singapore Incarceration Rate",
+        "descr": "Singapore Incarceration Rate",
+        "cat": "GOVER",
+        "dtype": "time series",
+        "stype": "1Y",
+        "col_hdr_path": [
+            "result",
+            "records"
+        ],
+        "col_hdr_kind": "key",
+        "data_path": [
+            "result",
+            "records"
+        ],
+        "data_kind": "value",
+        "url": "https://data.gov.sg/api/action/datastore_search",
+        "params": {
+            "resource_id": "76085429-a8d1-4fcf-8949-3749ebeb9e18"
+        },
+        "cols": {
+            "_id": {
+                "drop": true
+            },
+            "incarceration_rate_per_100000_inmates": {
+                "rename": "Singapore Incarceration Rate per 100000 Inmates"
+            }
+        }
+    },
+    "142": {
+        "active": true,
+        "name": "US Outstanding Public Debt",
+        "descr": "US Outstanding Public Debt",
+        "cat": "MACRO",
+        "dtype": "time series",
+        "stype": "1D",
+        "col_hdr_path": [
+            "data"
+        ],
+        "col_hdr_kind": "key",
+        "data_path": [
+            "data"
+        ],
+        "data_kind": "value",
+        "url": "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v2/accounting/od/debt_to_penny",
+        "key_type": 2,
+        "pk_nm": "record_date",
+        "params": {
+            "page[size]": 3650,
+            "sort": "-record_date",
+            "fields": "record_date,tot_pub_debt_out_amt"
+        },
+        "cols": {
+            "tot_pub_debt_out_amt": {
+                "rename": "Total Public Debt Outstanding (US)"
+            }
+        }
+    },
+    "143": {
+        "active": true,
+        "name": "UK Debt as % of GDP (from UK's ONS)",
+        "descr": "UK Debt as % of GDP (from UK's ONS)",
+        "cat": "MACRO",
+        "format": "csv",
+        "header_line_no": 6,
+        "dtype": "time series",
+        "stype": "1Y",
+        "url": "https://www.ons.gov.uk/generator",
+        "key_type": 2,
+        "pk_nm": "Period",
+        "pk_fmt": "%Y/%y",
+        "params": {
+            "uri": "/economy/governmentpublicsectorandtaxes/publicspending/bulletins/ukgovernmentdebtanddeficitforeurostatmaast/march2021/137a2818",
+            "format": "csv"
+        },
+        "cols": {
+            "Percentage of GDP": {
+                "rename": "UK Debt as % of GDP"
+            }
+        },
+        "comment": "Source: https://www.ncdc.noaa.gov/monitoring-references/faq/anomalies.php#anomalies"
+    },
+    "144": {
+        "active": true,
+        "name": "CDC - US COVID-19 Vaccination Trends",
+        "descr": "CDC - US COVID-19 Vaccination Trends",
+        "cat": "HEALT",
+        "dtype": "time series",
+        "stype": "1D",
+        "col_hdr_path": [],
+        "col_hdr_kind": "key",
+        "data_path": [],
+        "data_kind": "value",
+        "url": "https://data.cdc.gov/resource/rh2h-3yt2.json",
+        "pk_nm": "date",
+        "key_type": 2,
+        "params": {
+            "location": "US",
+            "date_type": "Admin"
+        },
+        "cols": {
+            "location": {
+                "drop": true
+            },
+            "mmwr_week": {
+                "drop": true
+            },
+            "series_complete_day_rolling": {
+                "drop": true
+            },
+            "series_complete_daily": {
+                "rename": "C19 Daily Total Count Fully Vaccinated",
+                "domain_type": "total"
+            },
+            "series_complete_cumulative": {
+                "rename": "C19 Cumulative Fully Vaccinated",
+                "domain_type": "cumulative"
+            },
+            "administered_daily": {
+                "drop": true
+            },
+            "administered_cumulative": {
+                "drop": true
+            },
+            "administered_7_day_rolling": {
+                "drop": true
+            },
+            "admin_dose_1_daily": {
+                "drop": true
+            },
+            "admin_dose_1_cumulative": {
+                "drop": true
+            },
+            "admin_dose_1_day_rolling": {
+                "drop": true
+            },
+            "date_type": {
+                "drop": true
+            },
+            "administered_daily_change": {
+                "drop": true
+            },
+            "administered_daily_change_1": {
+                "drop": true
+            }
+        }
+    },
+    "145": {
+        "active": true,
+        "name": "CDC BRFSS - US Obesity Rate",
+        "descr": "CDC BRFSS - US Obesity Rate",
+        "cat": "HEALT",
+        "dtype": "time series",
+        "stype": "1Y",
+        "col_hdr_path": [],
+        "col_hdr_kind": "key",
+        "data_path": [],
+        "data_kind": "value",
+        "url": "https://data.cdc.gov/resource/fqb7-mgjf.json",
+        "pk_nm": "year",
+        "pk_fmt": "%Y",
+        "key_type": 2,
+        "params": {
+            "locationabbr": "US",
+            "break_out_category": "Overall",
+            "response": "Overweight (BMI 25.0-29.9)"
+        },
+        "cols": {
+            "locationabbr": {
+                "drop": true
+            },
+            "locationdesc": {
+                "drop": true
+            },
+            "class": {
+                "drop": true
+            },
+            "topic": {
+                "drop": true
+            },
+            "question": {
+                "drop": true
+            },
+            "response": {
+                "drop": true
+            },
+            "break_out": {
+                "drop": true
+            },
+            "break_out_category": {
+                "drop": true
+            },
+            "responseid": {
+                "drop": true
+            },
+            "breakoutid": {
+                "drop": true
+            },
+            "breakoutcategoryid": {
+                "drop": true
+            },
+            "datasource": {
+                "drop": true
+            },
+            "data_value_unit": {
+                "drop": true
+            },
+            "locationid": {
+                "drop": true
+            },
+            "display_order": {
+                "drop": true
+            },
+            "questionid": {
+                "drop": true
+            },
+            "classid": {
+                "drop": true
+            },
+            "data_value_type": {
+                "drop": true
+            },
+            "topicid": {
+                "drop": true
+            },
+            "sample_size": {
+                "drop": true
+            },
+            "data_value": {
+                "rename": "US % Obese"
+            }
+        }
+    },
+    "146": {
+        "active": true,
+        "name": "ICE BofA BBB US Corporate Index Effective Yield [Ice Data Indices, FRED]",
+        "descr": "ICE BofA BBB US Corporate Index Effective Yield [Ice Data Indices, FRED]",
+        "cat": "FIXED",
+        "dtype": "time series",
+        "stype": "1D",
+        "url": "https://api.stlouisfed.org/fred/series/observations",
+        "col_hdr_path": [
+            "observations"
+        ],
+        "col_hdr_kind": "key",
+        "data_path": [
+            "observations"
+        ],
+        "data_kind": "value",
+        "rename_cols": {
+            "value": "ICE BofA BBB US Corporate Index Effective Yield (%)"
+        },
+        "params": {
+            "series_id": "BAMLC0A4CBBBEY",
+            "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
+            "file_type": "json"
+        },
+        "drop_cols": [
+            "realtime_start",
+            "realtime_end"
+        ]
+    },
+    "147": {
+        "active": true,
+        "name": "State and Local Governments; Municipal Bond Offering for Refunding; Liability, Transactions [FRED]",
+        "descr": "State and Local Governments; Municipal Bond Offering for Refunding; Liability, Transactions [FRED]",
+        "cat": "FIXED",
+        "dtype": "time series",
+        "stype": "1Q",
+        "url": "https://api.stlouisfed.org/fred/series/observations",
+        "col_hdr_path": [
+            "observations"
+        ],
+        "col_hdr_kind": "key",
+        "data_path": [
+            "observations"
+        ],
+        "data_kind": "value",
+        "rename_cols": {
+            "value": "State and Local Govs; Mun. Bond Offering (MM $)"
+        },
+        "params": {
+            "series_id": "BOGZ1FA213162703Q",
+            "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
+            "file_type": "json"
+        },
+        "drop_cols": [
+            "realtime_start",
+            "realtime_end"
+        ]
+    },
+    "148": {
+        "active": true,
+        "name": "US 30-Year Treasury [FRED]",
+        "descr": "US 30-Year Treasury [FRED]",
+        "cat": "SOVER",
+        "dtype": "time series",
+        "stype": "1D",
+        "url": "https://api.stlouisfed.org/fred/series/observations",
+        "col_hdr_path": [
+            "observations"
+        ],
+        "col_hdr_kind": "key",
+        "data_path": [
+            "observations"
+        ],
+        "data_kind": "value",
+        "rename_cols": {
+            "value": "30-Year Treasury Constant Maturity Rate"
+        },
+        "params": {
+            "series_id": "DGS30",
+            "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
+            "file_type": "json"
+        },
+        "drop_cols": [
+            "realtime_start",
+            "realtime_end"
+        ]
+    },
+    "149": {
+        "active": true,
+        "name": "US 3-Month T-Bill [FRED]",
+        "descr": "US 3-Month T-Bill [FRED]",
+        "cat": "SOVER",
+        "dtype": "time series",
+        "stype": "1D",
+        "url": "https://api.stlouisfed.org/fred/series/observations",
+        "col_hdr_path": [
+            "observations"
+        ],
+        "col_hdr_kind": "key",
+        "data_path": [
+            "observations"
+        ],
+        "data_kind": "value",
+        "rename_cols": {
+            "value": "US 3-Month T-Bill: Secondary Market Rate"
+        },
+        "params": {
+            "series_id": "DTB3",
+            "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
+            "file_type": "json"
+        },
+        "drop_cols": [
+            "realtime_start",
+            "realtime_end"
+        ]
+    },
+    "150": {
+        "active": true,
+        "name": "10-Year UK Bond Yields",
+        "descr": "10-Year UK Bond Yields [FRED]",
+        "cat": "SOVER",
+        "dtype": "time series",
+        "stype": "1M",
+        "url": "https://api.stlouisfed.org/fred/series/observations",
+        "col_hdr_path": [
+            "observations"
+        ],
+        "col_hdr_kind": "key",
+        "data_path": [
+            "observations"
+        ],
+        "data_kind": "value",
+        "rename_cols": {
+            "value": "10-Year UK Bond Yields"
+        },
+        "params": {
+            "series_id": "IRLTLT01GBM156N",
+            "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
+            "file_type": "json"
+        },
+        "drop_cols": [
+            "realtime_start",
+            "realtime_end"
+        ]
+    },
+    "151": {
+        "active": true,
+        "name": "10-Year Japanese Bond Yields",
+        "descr": "10-Year Japanese Bond Yields [FRED]",
+        "cat": "SOVER",
+        "dtype": "time series",
+        "stype": "1M",
+        "url": "https://api.stlouisfed.org/fred/series/observations",
+        "col_hdr_path": [
+            "observations"
+        ],
+        "col_hdr_kind": "key",
+        "data_path": [
+            "observations"
+        ],
+        "data_kind": "value",
+        "rename_cols": {
+            "value": "10-Year Japanese Bond Yields"
+        },
+        "params": {
+            "series_id": "IRLTLT01JPM156N",
+            "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
+            "file_type": "json"
+        },
+        "drop_cols": [
+            "realtime_start",
+            "realtime_end"
+        ]
+    },
+    "152": {
+        "active": true,
+        "name": "10-Year German Bond Yields [FRED]",
+        "descr": "10-Year German Bond Yields [FRED]",
+        "cat": "SOVER",
+        "dtype": "time series",
+        "stype": "1M",
+        "url": "https://api.stlouisfed.org/fred/series/observations",
+        "col_hdr_path": [
+            "observations"
+        ],
+        "col_hdr_kind": "key",
+        "data_path": [
+            "observations"
+        ],
+        "data_kind": "value",
+        "rename_cols": {
+            "value": "10-Year German Bond Yields [FRED]"
+        },
+        "params": {
+            "series_id": "IRLTLT01DEM156N",
+            "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
+            "file_type": "json"
+        },
+        "drop_cols": [
+            "realtime_start",
+            "realtime_end"
+        ]
+    },
+    "153": {
+        "active": true,
+        "name": "10-Year Indian Bond Yields [FRED]",
+        "descr": "10-Year Indian Bond Yields [FRED]",
+        "cat": "SOVER",
+        "dtype": "time series",
+        "stype": "1M",
+        "url": "https://api.stlouisfed.org/fred/series/observations",
+        "col_hdr_path": [
+            "observations"
+        ],
+        "col_hdr_kind": "key",
+        "data_path": [
+            "observations"
+        ],
+        "data_kind": "value",
+        "rename_cols": {
+            "value": "10-Year Indian Bond Yields [FRED]"
+        },
+        "params": {
+            "series_id": "INDIRLTLT01STM",
+            "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
+            "file_type": "json"
+        },
+        "drop_cols": [
+            "realtime_start",
+            "realtime_end"
+        ]
+    },
+    "154": {
+        "active": true,
+        "name": "Nikkei 225 [FRED]",
+        "descr": "Nikkei 225 [FRED]",
+        "cat": "EQUIT",
+        "dtype": "time series",
+        "stype": "1D",
+        "url": "https://api.stlouisfed.org/fred/series/observations",
+        "col_hdr_path": [
+            "observations"
+        ],
+        "col_hdr_kind": "key",
+        "data_path": [
+            "observations"
+        ],
+        "data_kind": "value",
+        "rename_cols": {
+            "value": "Nikkei Stock Average, Nikkei 225 [FRED]"
+        },
+        "params": {
+            "series_id": "NIKKEI225",
+            "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
+            "file_type": "json"
+        },
+        "drop_cols": [
+            "realtime_start",
+            "realtime_end"
+        ]
+    },
+    "155": {
+        "active": true,
+        "name": "US Poverty Rate (Est.) [FRED]",
+        "descr": "US Poverty Rate (Est.) [FRED]",
+        "cat": "DEMOG",
+        "dtype": "time series",
+        "stype": "1Y",
+        "url": "https://api.stlouisfed.org/fred/series/observations",
+        "col_hdr_path": [
+            "observations"
+        ],
+        "col_hdr_kind": "key",
+        "data_path": [
+            "observations"
+        ],
+        "data_kind": "value",
+        "rename_cols": {
+            "value": "US Poverty Rate (Est.) [FRED]"
+        },
+        "params": {
+            "series_id": "PPAAUS00000A156NCEN",
+            "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
+            "file_type": "json"
+        },
+        "drop_cols": [
+            "realtime_start",
+            "realtime_end"
+        ]
+    },
+    "156": {
+        "active": true,
+        "name": "Ghana: CPI [FRED]",
+        "descr": "Ghana: Consumer Price Inflation [FRED]",
+        "cat": "MONET",
+        "dtype": "time series",
+        "stype": "1Y",
+        "url": "https://api.stlouisfed.org/fred/series/observations",
+        "col_hdr_path": [
+            "observations"
+        ],
+        "col_hdr_kind": "key",
+        "data_path": [
+            "observations"
+        ],
+        "data_kind": "value",
+        "params": {
+            "series_id": "FPCPITOTLZGGHA",
+            "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
+            "file_type": "json"
+        },
+        "cols": {
+            "value": {
+                "rename": "CPI for Ghana (Not Seasonally Adjusted) [FRED]"
+            },
+            "realtime_start": {
+                "drop": true
+            },
+            "realtime_end": {
+                "drop": true
+            }
+        }
+    },
+    "157": {
+        "active": true,
+        "name": "Ghana: GNI [FRED]",
+        "descr": "Gross National Income for Ghana [FRED]",
+        "cat": "GROWT",
+        "dtype": "time series",
+        "stype": "1Y",
+        "url": "https://api.stlouisfed.org/fred/series/observations",
+        "col_hdr_path": [
+            "observations"
+        ],
+        "col_hdr_kind": "key",
+        "data_path": [
+            "observations"
+        ],
+        "data_kind": "value",
+        "params": {
+            "series_id": "MKTGNIGHA646NWDB",
+            "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
+            "file_type": "json"
+        },
+        "cols": {
+            "value": {
+                "rename": "Ghana GNI (In Current USD; Not Seasonally Adjusted) [FRED]"
+            },
+            "realtime_start": {
+                "drop": true
+            },
+            "realtime_end": {
+                "drop": true
+            }
+        }
+    },
+    "158": {
+        "active": true,
+        "name": "Ghana: Crude Birth Rate [FRED]",
+        "descr": "Ghana: Crude Birth Rate [FRED]",
+        "cat": "DEMOG",
+        "dtype": "time series",
+        "stype": "1Y",
+        "url": "https://api.stlouisfed.org/fred/series/observations",
+        "col_hdr_path": [
+            "observations"
+        ],
+        "col_hdr_kind": "key",
+        "data_path": [
+            "observations"
+        ],
+        "data_kind": "value",
+        "params": {
+            "series_id": "SPDYNCBRTINGHA",
+            "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
+            "file_type": "json"
+        },
+        "cols": {
+            "value": {
+                "rename": "Ghana Births per 1,000 people [FRED]"
+            },
+            "realtime_start": {
+                "drop": true
+            },
+            "realtime_end": {
+                "drop": true
+            }
+        }
+    },
+    "159": {
+        "active": true,
+        "name": "Ghana: Real GDP Per Capita [FRED]",
+        "descr": "Ghana: Real GDP Per Capita [FRED]",
+        "cat": "GROWT",
+        "dtype": "time series",
+        "stype": "1Y",
+        "url": "https://api.stlouisfed.org/fred/series/observations",
+        "col_hdr_path": [
+            "observations"
+        ],
+        "col_hdr_kind": "key",
+        "data_path": [
+            "observations"
+        ],
+        "data_kind": "value",
+        "params": {
+            "series_id": "GHANGDPRPCPCPPPT",
+            "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
+            "file_type": "json"
+        },
+        "cols": {
+            "value": {
+                "rename": "Ghana: Real GDP Per Capita (% Change from Preceding Period; Not Seasonally Adjusted) [FRED]",
+                "domain_type": "percent change"
+            },
+            "realtime_start": {
+                "drop": true
+            },
+            "realtime_end": {
+                "drop": true
+            }
+        }
+    },
+    "160": {
+        "active": true,
+        "name": "Kenya - Exports of Goods and Services [The World Bank]",
+        "descr": "Kenya - Exports of Goods and Services [The World Bank]",
+        "dtype": "time series",
+        "stype": "1Y",
+        "cat": "TRADE",
+        "url": "https://api.worldbank.org/v2/country/KE/indicator/NE.EXP.GNFS.CD",
+        "col_hdr_path": [],
+        "col_hdr_kind": "subsequent list dict keys",
+        "data_path": [],
+        "data_kind": "subsequent list dict values",
+        "params": {
+            "format": "json"
+        },
+        "cols": {
+            "value": {
+                "rename": "Kenya Exports of Goods and Services (in $)"
+            },
+            "indicator": {
+                "drop": true
+            },
+            "country": {
+                "drop": true
+            },
+            "countryiso3code": {
+                "drop": true
+            },
+            "unit": {
+                "drop": true
+            },
+            "obs_status": {
+                "drop": true
+            },
+            "decimal": {
+                "drop": true
+            }
+        }
+    },
+    "161": {
+        "active": true,
+        "name": "Ghana - Exports of Goods and Services [The World Bank]",
+        "descr": "Ghana - Exports of Goods and Services [The World Bank]",
+        "dtype": "time series",
+        "stype": "1Y",
+        "cat": "TRADE",
+        "url": "https://api.worldbank.org/v2/country/GH/indicator/NE.EXP.GNFS.CD",
+        "col_hdr_path": [],
+        "col_hdr_kind": "subsequent list dict keys",
+        "data_path": [],
+        "data_kind": "subsequent list dict values",
+        "params": {
+            "format": "json"
+        },
+        "cols": {
+            "value": {
+                "rename": "Ghana Exports of Goods and Services (in $)"
+            },
+            "indicator": {
+                "drop": true
+            },
+            "country": {
+                "drop": true
+            },
+            "countryiso3code": {
+                "drop": true
+            },
+            "unit": {
+                "drop": true
+            },
+            "obs_status": {
+                "drop": true
+            },
+            "decimal": {
+                "drop": true
+            }
+        }
+    },
+    "162": {
+        "active": true,
+        "name": "Uganda - Exports of Goods and Services [The World Bank]",
+        "descr": "Uganda  - Exports of Goods and Services [The World Bank]",
+        "dtype": "time series",
+        "stype": "1Y",
+        "cat": "TRADE",
+        "url": "https://api.worldbank.org/v2/country/UG/indicator/NE.EXP.GNFS.CD",
+        "col_hdr_path": [],
+        "col_hdr_kind": "subsequent list dict keys",
+        "data_path": [],
+        "data_kind": "subsequent list dict values",
+        "params": {
+            "format": "json"
+        },
+        "cols": {
+            "value": {
+                "rename": "Uganda Exports of Goods and Services (in $)"
+            },
+            "indicator": {
+                "drop": true
+            },
+            "country": {
+                "drop": true
+            },
+            "countryiso3code": {
+                "drop": true
+            },
+            "unit": {
+                "drop": true
+            },
+            "obs_status": {
+                "drop": true
+            },
+            "decimal": {
+                "drop": true
+            }
+        }
+    },
+    "163": {
+        "active": true,
+        "name": "Egypt - Exports of Goods and Services [The World Bank]",
+        "descr": "Egypt - Exports of Goods and Services [The World Bank]",
+        "dtype": "time series",
+        "stype": "1Y",
+        "cat": "TRADE",
+        "url": "https://api.worldbank.org/v2/country/EG/indicator/NE.EXP.GNFS.CD",
+        "col_hdr_path": [],
+        "col_hdr_kind": "subsequent list dict keys",
+        "data_path": [],
+        "data_kind": "subsequent list dict values",
+        "params": {
+            "format": "json"
+        },
+        "cols": {
+            "value": {
+                "rename": "Egypt Exports of Goods and Services (in $)"
+            },
+            "indicator": {
+                "drop": true
+            },
+            "country": {
+                "drop": true
+            },
+            "countryiso3code": {
+                "drop": true
+            },
+            "unit": {
+                "drop": true
+            },
+            "obs_status": {
+                "drop": true
+            },
+            "decimal": {
+                "drop": true
+            }
+        }
+    },
+    "164": {
+        "active": true,
+        "name": "Nigeria - Exports of Goods and Services [The World Bank]",
+        "descr": "Nigeria - Exports of Goods and Services [The World Bank]",
+        "dtype": "time series",
+        "stype": "1Y",
+        "cat": "TRADE",
+        "url": "https://api.worldbank.org/v2/country/NG/indicator/NE.EXP.GNFS.CD",
+        "col_hdr_path": [],
+        "col_hdr_kind": "subsequent list dict keys",
+        "data_path": [],
+        "data_kind": "subsequent list dict values",
+        "params": {
+            "format": "json"
+        },
+        "cols": {
+            "value": {
+                "rename": "Nigeria Exports of Goods and Services (in $)"
+            },
+            "indicator": {
+                "drop": true
+            },
+            "country": {
+                "drop": true
+            },
+            "countryiso3code": {
+                "drop": true
+            },
+            "unit": {
+                "drop": true
+            },
+            "obs_status": {
+                "drop": true
+            },
+            "decimal": {
+                "drop": true
+            }
+        }
+    },
+    "165": {
+        "active": true,
+        "name": "South Africa - Exports of Goods and Services [The World Bank]",
+        "descr": "South Africa - Exports of Goods and Services [The World Bank]",
+        "dtype": "time series",
+        "stype": "1Y",
+        "cat": "TRADE",
+        "url": "https://api.worldbank.org/v2/country/ZA/indicator/NE.EXP.GNFS.CD",
+        "col_hdr_path": [],
+        "col_hdr_kind": "subsequent list dict keys",
+        "data_path": [],
+        "data_kind": "subsequent list dict values",
+        "params": {
+            "format": "json"
+        },
+        "cols": {
+            "value": {
+                "rename": "South Africa Exports of Goods and Services (in $)"
+            },
+            "indicator": {
+                "drop": true
+            },
+            "country": {
+                "drop": true
+            },
+            "countryiso3code": {
+                "drop": true
+            },
+            "unit": {
+                "drop": true
+            },
+            "obs_status": {
+                "drop": true
+            },
+            "decimal": {
+                "drop": true
+            }
+        }
+    },
+    "166": {
+        "active": true,
+        "name": "Botswana - Exports of Goods and Services [The World Bank]",
+        "descr": "Botswana - Exports of Goods and Services [The World Bank]",
+        "dtype": "time series",
+        "stype": "1Y",
+        "cat": "TRADE",
+        "url": "https://api.worldbank.org/v2/country/BW/indicator/NE.EXP.GNFS.CD",
+        "col_hdr_path": [],
+        "col_hdr_kind": "subsequent list dict keys",
+        "data_path": [],
+        "data_kind": "subsequent list dict values",
+        "params": {
+            "format": "json"
+        },
+        "cols": {
+            "value": {
+                "rename": "Botswana Exports of Goods and Services (in $)"
+            },
+            "indicator": {
+                "drop": true
+            },
+            "country": {
+                "drop": true
+            },
+            "countryiso3code": {
+                "drop": true
+            },
+            "unit": {
+                "drop": true
+            },
+            "obs_status": {
+                "drop": true
+            },
+            "decimal": {
+                "drop": true
+            }
+        }
+    },
+    "167": {
+        "active": true,
+        "name": "Kenyan Shilling to USD [The World Bank]",
+        "descr": "Kenyan Shilling to USD [The World Bank]",
+        "dtype": "time series",
+        "stype": "1Y",
+        "cat": "TRADE",
+        "url": "https://api.worldbank.org/v2/country/KE/indicator/PA.NUS.FCRF",
+        "col_hdr_path": [],
+        "col_hdr_kind": "subsequent list dict keys",
+        "data_path": [],
+        "data_kind": "subsequent list dict values",
+        "params": {
+            "format": "json"
+        },
+        "cols": {
+            "value": {
+                "rename": "Kenyan Shilling to USD"
+            },
+            "indicator": {
+                "drop": true
+            },
+            "country": {
+                "drop": true
+            },
+            "countryiso3code": {
+                "drop": true
+            },
+            "unit": {
+                "drop": true
+            },
+            "obs_status": {
+                "drop": true
+            },
+            "decimal": {
+                "drop": true
+            }
+        }
+    },
+    "168": {
+        "active": true,
+        "name": "Ghanaian Cedi to USD [The World Bank]",
+        "descr": "Ghanaian Cedi to USD [The World Bank]",
+        "dtype": "time series",
+        "stype": "1Y",
+        "cat": "TRADE",
+        "url": "https://api.worldbank.org/v2/country/GH/indicator/PA.NUS.FCRF",
+        "col_hdr_path": [],
+        "col_hdr_kind": "subsequent list dict keys",
+        "data_path": [],
+        "data_kind": "subsequent list dict values",
+        "params": {
+            "format": "json"
+        },
+        "cols": {
+            "value": {
+                "rename": "Ghanaian Cedi to USD"
+            },
+            "indicator": {
+                "drop": true
+            },
+            "country": {
+                "drop": true
+            },
+            "countryiso3code": {
+                "drop": true
+            },
+            "unit": {
+                "drop": true
+            },
+            "obs_status": {
+                "drop": true
+            },
+            "decimal": {
+                "drop": true
+            }
+        }
+    },
+    "169": {
+        "active": true,
+        "name": "Ugandan Shilling to USD [The World Bank]",
+        "descr": "Ugandan Shilling to USD [The World Bank]",
+        "dtype": "time series",
+        "stype": "1Y",
+        "cat": "TRADE",
+        "url": "https://api.worldbank.org/v2/country/UG/indicator/PA.NUS.FCRF",
+        "col_hdr_path": [],
+        "col_hdr_kind": "subsequent list dict keys",
+        "data_path": [],
+        "data_kind": "subsequent list dict values",
+        "params": {
+            "format": "json"
+        },
+        "cols": {
+            "value": {
+                "rename": "Ugandan Shilling to USD"
+            },
+            "indicator": {
+                "drop": true
+            },
+            "country": {
+                "drop": true
+            },
+            "countryiso3code": {
+                "drop": true
+            },
+            "unit": {
+                "drop": true
+            },
+            "obs_status": {
+                "drop": true
+            },
+            "decimal": {
+                "drop": true
+            }
+        }
+    },
+    "170": {
+        "active": true,
+        "name": "Egyptian Pound to USD [The World Bank]",
+        "descr": "Egyptian Pound to USD [The World Bank]",
+        "dtype": "time series",
+        "stype": "1Y",
+        "cat": "TRADE",
+        "url": "https://api.worldbank.org/v2/country/EG/indicator/PA.NUS.FCRF",
+        "col_hdr_path": [],
+        "col_hdr_kind": "subsequent list dict keys",
+        "data_path": [],
+        "data_kind": "subsequent list dict values",
+        "params": {
+            "format": "json"
+        },
+        "cols": {
+            "value": {
+                "rename": "Egyptian Pound to USD"
+            },
+            "indicator": {
+                "drop": true
+            },
+            "country": {
+                "drop": true
+            },
+            "countryiso3code": {
+                "drop": true
+            },
+            "unit": {
+                "drop": true
+            },
+            "obs_status": {
+                "drop": true
+            },
+            "decimal": {
+                "drop": true
+            }
+        }
+    },
+    "171": {
+        "active": true,
+        "name": "Nigerian Naira to USD [The World Bank]",
+        "descr": "Nigerian Naira to USD [The World Bank]",
+        "dtype": "time series",
+        "stype": "1Y",
+        "cat": "TRADE",
+        "url": "https://api.worldbank.org/v2/country/NG/indicator/PA.NUS.FCRF",
+        "col_hdr_path": [],
+        "col_hdr_kind": "subsequent list dict keys",
+        "data_path": [],
+        "data_kind": "subsequent list dict values",
+        "params": {
+            "format": "json"
+        },
+        "cols": {
+            "value": {
+                "rename": "Nigerian Naira to USD"
+            },
+            "indicator": {
+                "drop": true
+            },
+            "country": {
+                "drop": true
+            },
+            "countryiso3code": {
+                "drop": true
+            },
+            "unit": {
+                "drop": true
+            },
+            "obs_status": {
+                "drop": true
+            },
+            "decimal": {
+                "drop": true
+            }
+        }
+    },
+    "172": {
+        "active": true,
+        "name": "South African Rand to USD [The World Bank]",
+        "descr": "South African Rand to USD [The World Bank]",
+        "dtype": "time series",
+        "stype": "1Y",
+        "cat": "TRADE",
+        "url": "https://api.worldbank.org/v2/country/ZA/indicator/PA.NUS.FCRF",
+        "col_hdr_path": [],
+        "col_hdr_kind": "subsequent list dict keys",
+        "data_path": [],
+        "data_kind": "subsequent list dict values",
+        "params": {
+            "format": "json"
+        },
+        "cols": {
+            "value": {
+                "rename": "South African Rand to USD"
+            },
+            "indicator": {
+                "drop": true
+            },
+            "country": {
+                "drop": true
+            },
+            "countryiso3code": {
+                "drop": true
+            },
+            "unit": {
+                "drop": true
+            },
+            "obs_status": {
+                "drop": true
+            },
+            "decimal": {
+                "drop": true
+            }
+        }
+    },
+    "173": {
+        "active": true,
+        "name": "Botswana Pula to USD [The World Bank]",
+        "descr": "Botswana Pula to USD [The World Bank]",
+        "dtype": "time series",
+        "stype": "1Y",
+        "cat": "TRADE",
+        "url": "https://api.worldbank.org/v2/country/BW/indicator/PA.NUS.FCRF",
+        "col_hdr_path": [],
+        "col_hdr_kind": "subsequent list dict keys",
+        "data_path": [],
+        "data_kind": "subsequent list dict values",
+        "params": {
+            "format": "json"
+        },
+        "cols": {
+            "value": {
+                "rename": "Botswana Pula to USD"
+            },
+            "indicator": {
+                "drop": true
+            },
+            "country": {
+                "drop": true
+            },
+            "countryiso3code": {
+                "drop": true
+            },
+            "unit": {
+                "drop": true
+            },
+            "obs_status": {
+                "drop": true
+            },
+            "decimal": {
+                "drop": true
+            }
+        }
+    },
+    "174": {
+        "active": true,
+        "name": "Kenya GDP Growth (annual %) [The World Bank]",
+        "descr": "Kenya GDP Growth (annual %) [The World Bank]",
+        "dtype": "time series",
+        "stype": "1Y",
+        "cat": "GROWT",
+        "url": "https://api.worldbank.org/v2/country/KE/indicator/NY.GDP.MKTP.KD.ZG",
+        "col_hdr_path": [],
+        "col_hdr_kind": "subsequent list dict keys",
+        "data_path": [],
+        "data_kind": "subsequent list dict values",
+        "params": {
+            "format": "json"
+        },
+        "cols": {
+            "value": {
+                "rename": "Kenya GDP Growth (annual %) [The World Bank]"
+            },
+            "indicator": {
+                "drop": true
+            },
+            "country": {
+                "drop": true
+            },
+            "countryiso3code": {
+                "drop": true
+            },
+            "unit": {
+                "drop": true
+            },
+            "obs_status": {
+                "drop": true
+            },
+            "decimal": {
+                "drop": true
+            }
+        }
+    },
+    "175": {
+        "active": true,
+        "name": "Ghana GDP Growth (annual %) [The World Bank]",
+        "descr": "Ghana GDP Growth (annual %) [The World Bank]",
+        "dtype": "time series",
+        "stype": "1Y",
+        "cat": "GROWT",
+        "url": "https://api.worldbank.org/v2/country/GH/indicator/NY.GDP.MKTP.KD.ZG",
+        "col_hdr_path": [],
+        "col_hdr_kind": "subsequent list dict keys",
+        "data_path": [],
+        "data_kind": "subsequent list dict values",
+        "params": {
+            "format": "json"
+        },
+        "cols": {
+            "value": {
+                "rename": "Ghana GDP Growth (annual %) [The World Bank]"
+            },
+            "indicator": {
+                "drop": true
+            },
+            "country": {
+                "drop": true
+            },
+            "countryiso3code": {
+                "drop": true
+            },
+            "unit": {
+                "drop": true
+            },
+            "obs_status": {
+                "drop": true
+            },
+            "decimal": {
+                "drop": true
+            }
+        }
+    },
+    "176": {
+        "active": true,
+        "name": "Uganda GDP Growth (annual %) [The World Bank]",
+        "descr": "Uganda GDP Growth (annual %) [The World Bank]",
+        "dtype": "time series",
+        "stype": "1Y",
+        "cat": "GROWT",
+        "url": "https://api.worldbank.org/v2/country/UG/indicator/NY.GDP.MKTP.KD.ZG",
+        "col_hdr_path": [],
+        "col_hdr_kind": "subsequent list dict keys",
+        "data_path": [],
+        "data_kind": "subsequent list dict values",
+        "params": {
+            "format": "json"
+        },
+        "cols": {
+            "value": {
+                "rename": "Uganda GDP Growth (annual %) [The World Bank]"
+            },
+            "indicator": {
+                "drop": true
+            },
+            "country": {
+                "drop": true
+            },
+            "countryiso3code": {
+                "drop": true
+            },
+            "unit": {
+                "drop": true
+            },
+            "obs_status": {
+                "drop": true
+            },
+            "decimal": {
+                "drop": true
+            }
+        }
+    },
+    "177": {
+        "active": true,
+        "name": "Egypt GDP Growth (annual %) [The World Bank]",
+        "descr": "Egypt GDP Growth (annual %) [The World Bank]",
+        "dtype": "time series",
+        "stype": "1Y",
+        "cat": "GROWT",
+        "url": "https://api.worldbank.org/v2/country/EG/indicator/NY.GDP.MKTP.KD.ZG",
+        "col_hdr_path": [],
+        "col_hdr_kind": "subsequent list dict keys",
+        "data_path": [],
+        "data_kind": "subsequent list dict values",
+        "params": {
+            "format": "json"
+        },
+        "cols": {
+            "value": {
+                "rename": "Egypt GDP Growth (annual %) [The World Bank]"
+            },
+            "indicator": {
+                "drop": true
+            },
+            "country": {
+                "drop": true
+            },
+            "countryiso3code": {
+                "drop": true
+            },
+            "unit": {
+                "drop": true
+            },
+            "obs_status": {
+                "drop": true
+            },
+            "decimal": {
+                "drop": true
+            }
+        }
+    },
+    "178": {
+        "active": true,
+        "name": "Nigeria GDP Growth (annual %) [The World Bank]",
+        "descr": "Nigeria  GDP Growth (annual %) [The World Bank]",
+        "dtype": "time series",
+        "stype": "1Y",
+        "cat": "GROWT",
+        "url": "https://api.worldbank.org/v2/country/NG/indicator/NY.GDP.MKTP.KD.ZG",
+        "col_hdr_path": [],
+        "col_hdr_kind": "subsequent list dict keys",
+        "data_path": [],
+        "data_kind": "subsequent list dict values",
+        "params": {
+            "format": "json"
+        },
+        "cols": {
+            "value": {
+                "rename": "Nigeria GDP Growth (annual %) [The World Bank]"
+            },
+            "indicator": {
+                "drop": true
+            },
+            "country": {
+                "drop": true
+            },
+            "countryiso3code": {
+                "drop": true
+            },
+            "unit": {
+                "drop": true
+            },
+            "obs_status": {
+                "drop": true
+            },
+            "decimal": {
+                "drop": true
+            }
+        }
+    },
+    "179": {
+        "active": true,
+        "name": "South Africa GDP Growth (annual %) [The World Bank]",
+        "descr": "South Africa GDP Growth (annual %) [The World Bank]",
+        "dtype": "time series",
+        "stype": "1Y",
+        "cat": "GROWT",
+        "url": "https://api.worldbank.org/v2/country/ZA/indicator/NY.GDP.MKTP.KD.ZG",
+        "col_hdr_path": [],
+        "col_hdr_kind": "subsequent list dict keys",
+        "data_path": [],
+        "data_kind": "subsequent list dict values",
+        "params": {
+            "format": "json"
+        },
+        "cols": {
+            "value": {
+                "rename": "South Africa GDP Growth (annual %) [The World Bank]"
+            },
+            "indicator": {
+                "drop": true
+            },
+            "country": {
+                "drop": true
+            },
+            "countryiso3code": {
+                "drop": true
+            },
+            "unit": {
+                "drop": true
+            },
+            "obs_status": {
+                "drop": true
+            },
+            "decimal": {
+                "drop": true
+            }
+        }
+    },
+    "180": {
+        "active": true,
+        "name": "Botswana GDP Growth (annual %) [The World Bank]",
+        "descr": "Botswana GDP Growth (annual %) [The World Bank]",
+        "dtype": "time series",
+        "stype": "1Y",
+        "cat": "GROWT",
+        "url": "https://api.worldbank.org/v2/country/BW/indicator/NY.GDP.MKTP.KD.ZG",
+        "col_hdr_path": [],
+        "col_hdr_kind": "subsequent list dict keys",
+        "data_path": [],
+        "data_kind": "subsequent list dict values",
+        "params": {
+            "format": "json"
+        },
+        "cols": {
+            "value": {
+                "rename": "Botswana GDP Growth (annual %) [The World Bank]"
+            },
+            "indicator": {
+                "drop": true
+            },
+            "country": {
+                "drop": true
+            },
+            "countryiso3code": {
+                "drop": true
+            },
+            "unit": {
+                "drop": true
+            },
+            "obs_status": {
+                "drop": true
+            },
+            "decimal": {
+                "drop": true
+            }
+        }
+    },
+    "181": {
+        "active": true,
+        "name": "Kenya Adult Literacy Rate [FRED]",
+        "descr": "Kenya Adult Literacy Rate [FRED]",
+        "cat": "GOVER",
+        "dtype": "time series",
+        "stype": "1Y",
+        "col_hdr_path": [
+            "observations"
+        ],
+        "col_hdr_kind": "key",
+        "data_path": [
+            "observations"
+        ],
+        "data_kind": "value",
+        "url": "https://api.stlouisfed.org/fred/series/observations",
+        "cols": {
+            "value": {
+                "rename": "Kenya Adult Literacy Rate [FRED]"
+            },
+            "realtime_start": {
+                "drop": true
+            },
+            "realtime_end": {
+                "drop": true
+            }
+        },
+        "params": {
+            "series_id": "SEADTLITRZSKEN",
+            "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
+            "file_type": "json"
+        }
+    },
+    "182": {
+        "active": true,
+        "name": "Ghana Adult Literacy Rate [FRED]",
+        "descr": "Ghana Adult Literacy Rate [FRED]",
+        "cat": "GOVER",
+        "dtype": "time series",
+        "stype": "1Y",
+        "col_hdr_path": [
+            "observations"
+        ],
+        "col_hdr_kind": "key",
+        "data_path": [
+            "observations"
+        ],
+        "data_kind": "value",
+        "url": "https://api.stlouisfed.org/fred/series/observations",
+        "cols": {
+            "value": {
+                "rename": "Ghana Adult Literacy Rate [FRED]"
+            },
+            "realtime_start": {
+                "drop": true
+            },
+            "realtime_end": {
+                "drop": true
+            }
+        },
+        "params": {
+            "series_id": "SEADTLITRZSGHA",
+            "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
+            "file_type": "json"
+        }
+    },
+    "183": {
+        "active": true,
+        "name": "Uganda Adult Literacy Rate [FRED]",
+        "descr": "Uganda Adult Literacy Rate [FRED]",
+        "cat": "GOVER",
+        "dtype": "time series",
+        "stype": "1Y",
+        "col_hdr_path": [
+            "observations"
+        ],
+        "col_hdr_kind": "key",
+        "data_path": [
+            "observations"
+        ],
+        "data_kind": "value",
+        "url": "https://api.stlouisfed.org/fred/series/observations",
+        "cols": {
+            "value": {
+                "rename": "Uganda Adult Literacy Rate [FRED]"
+            },
+            "realtime_start": {
+                "drop": true
+            },
+            "realtime_end": {
+                "drop": true
+            }
+        },
+        "params": {
+            "series_id": "SEADTLITRZSUGA",
+            "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
+            "file_type": "json"
+        }
+    },
+    "184": {
+        "active": true,
+        "name": "Egypt Adult Literacy Rate [FRED]",
+        "descr": "Egypt Adult Literacy Rate [FRED]",
+        "cat": "GOVER",
+        "dtype": "time series",
+        "stype": "1Y",
+        "col_hdr_path": [
+            "observations"
+        ],
+        "col_hdr_kind": "key",
+        "data_path": [
+            "observations"
+        ],
+        "data_kind": "value",
+        "url": "https://api.stlouisfed.org/fred/series/observations",
+        "cols": {
+            "value": {
+                "rename": "Egypt Adult Literacy Rate [FRED]"
+            },
+            "realtime_start": {
+                "drop": true
+            },
+            "realtime_end": {
+                "drop": true
+            }
+        },
+        "params": {
+            "series_id": "SEADTLITRZSEGY",
+            "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
+            "file_type": "json"
+        }
+    },
+    "185": {
+        "active": true,
+        "name": "Nigeria Adult Literacy Rate [FRED]",
+        "descr": "Nigeria Adult Literacy Rate [FRED]",
+        "cat": "GOVER",
+        "dtype": "time series",
+        "stype": "1Y",
+        "col_hdr_path": [
+            "observations"
+        ],
+        "col_hdr_kind": "key",
+        "data_path": [
+            "observations"
+        ],
+        "data_kind": "value",
+        "url": "https://api.stlouisfed.org/fred/series/observations",
+        "cols": {
+            "value": {
+                "rename": "Nigeria Adult Literacy Rate [FRED]"
+            },
+            "realtime_start": {
+                "drop": true
+            },
+            "realtime_end": {
+                "drop": true
+            }
+        },
+        "params": {
+            "series_id": "SEADTLITRZSNGA",
+            "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
+            "file_type": "json"
+        }
+    },
+    "186": {
+        "active": true,
+        "name": "South Africa Adult Literacy Rate [FRED]",
+        "descr": "South Africa Adult Literacy Rate [FRED]",
+        "cat": "GOVER",
+        "dtype": "time series",
+        "stype": "1Y",
+        "col_hdr_path": [
+            "observations"
+        ],
+        "col_hdr_kind": "key",
+        "data_path": [
+            "observations"
+        ],
+        "data_kind": "value",
+        "url": "https://api.stlouisfed.org/fred/series/observations",
+        "cols": {
+            "value": {
+                "rename": "South Africa Adult Literacy Rate [FRED]"
+            },
+            "realtime_start": {
+                "drop": true
+            },
+            "realtime_end": {
+                "drop": true
+            }
+        },
+        "params": {
+            "series_id": "SEADTLITRZSZAF",
+            "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
+            "file_type": "json"
+        }
+    },
+    "187": {
+        "active": true,
+        "name": "Botswana Adult Literacy Rate [FRED]",
+        "descr": "Botswana Adult Literacy Rate [FRED]",
+        "cat": "GOVER",
+        "dtype": "time series",
+        "stype": "1Y",
+        "col_hdr_path": [
+            "observations"
+        ],
+        "col_hdr_kind": "key",
+        "data_path": [
+            "observations"
+        ],
+        "data_kind": "value",
+        "url": "https://api.stlouisfed.org/fred/series/observations",
+        "cols": {
+            "value": {
+                "rename": "Botswana Adult Literacy Rate [FRED]"
+            },
+            "realtime_start": {
+                "drop": true
+            },
+            "realtime_end": {
+                "drop": true
+            }
+        },
+        "params": {
+            "series_id": "SEADTLITRZSBWA",
+            "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
+            "file_type": "json"
+        }
+    },
+    "188": {
+        "active": true,
+        "name": "Kenya Inflation, Consumer Prices (Annual %) [The World Bank]",
+        "descr": "Kenya Inflation, Consumer Prices (Annual %) [The World Bank]",
+        "dtype": "time series",
+        "stype": "1Y",
+        "cat": "MONET",
+        "url": "https://api.worldbank.org/v2/country/KE/indicator/FP.CPI.TOTL.ZG",
+        "col_hdr_path": [],
+        "col_hdr_kind": "subsequent list dict keys",
+        "data_path": [],
+        "data_kind": "subsequent list dict values",
+        "params": {
+            "format": "json"
+        },
+        "cols": {
+            "value": {
+                "rename": "Kenya Inflation, Consumer Prices (Annual %) [The World Bank]"
+            },
+            "indicator": {
+                "drop": true
+            },
+            "country": {
+                "drop": true
+            },
+            "countryiso3code": {
+                "drop": true
+            },
+            "unit": {
+                "drop": true
+            },
+            "obs_status": {
+                "drop": true
+            },
+            "decimal": {
+                "drop": true
+            }
+        }
+    },
+    "189": {
+        "active": true,
+        "name": "Ghana Inflation, Consumer Prices (Annual %) [The World Bank]",
+        "descr": "Ghana Inflation, Consumer Prices (Annual %) [The World Bank]",
+        "dtype": "time series",
+        "stype": "1Y",
+        "cat": "MONET",
+        "url": "https://api.worldbank.org/v2/country/GH/indicator/FP.CPI.TOTL.ZG",
+        "col_hdr_path": [],
+        "col_hdr_kind": "subsequent list dict keys",
+        "data_path": [],
+        "data_kind": "subsequent list dict values",
+        "params": {
+            "format": "json"
+        },
+        "cols": {
+            "value": {
+                "rename": "Ghana Inflation, Consumer Prices (Annual %) [The World Bank]"
+            },
+            "indicator": {
+                "drop": true
+            },
+            "country": {
+                "drop": true
+            },
+            "countryiso3code": {
+                "drop": true
+            },
+            "unit": {
+                "drop": true
+            },
+            "obs_status": {
+                "drop": true
+            },
+            "decimal": {
+                "drop": true
+            }
+        }
+    },
+    "190": {
+        "active": true,
+        "name": "Uganda Inflation, Consumer Prices (Annual %) [The World Bank]",
+        "descr": "Uganda Inflation, Consumer Prices (Annual %) [The World Bank]",
+        "dtype": "time series",
+        "stype": "1Y",
+        "cat": "MONET",
+        "url": "https://api.worldbank.org/v2/country/UG/indicator/FP.CPI.TOTL.ZG",
+        "col_hdr_path": [],
+        "col_hdr_kind": "subsequent list dict keys",
+        "data_path": [],
+        "data_kind": "subsequent list dict values",
+        "params": {
+            "format": "json"
+        },
+        "cols": {
+            "value": {
+                "rename": "Uganda Inflation, Consumer Prices (Annual %) [The World Bank]"
+            },
+            "indicator": {
+                "drop": true
+            },
+            "country": {
+                "drop": true
+            },
+            "countryiso3code": {
+                "drop": true
+            },
+            "unit": {
+                "drop": true
+            },
+            "obs_status": {
+                "drop": true
+            },
+            "decimal": {
+                "drop": true
+            }
+        }
+    },
+    "191": {
+        "active": true,
+        "name": "Egypt Inflation, Consumer Prices (Annual %) [The World Bank]",
+        "descr": "Egypt Inflation, Consumer Prices (Annual %) [The World Bank]",
+        "dtype": "time series",
+        "stype": "1Y",
+        "cat": "MONET",
+        "url": "https://api.worldbank.org/v2/country/EG/indicator/FP.CPI.TOTL.ZG",
+        "col_hdr_path": [],
+        "col_hdr_kind": "subsequent list dict keys",
+        "data_path": [],
+        "data_kind": "subsequent list dict values",
+        "params": {
+            "format": "json"
+        },
+        "cols": {
+            "value": {
+                "rename": "Egypt Inflation, Consumer Prices (Annual %) [The World Bank]"
+            },
+            "indicator": {
+                "drop": true
+            },
+            "country": {
+                "drop": true
+            },
+            "countryiso3code": {
+                "drop": true
+            },
+            "unit": {
+                "drop": true
+            },
+            "obs_status": {
+                "drop": true
+            },
+            "decimal": {
+                "drop": true
+            }
+        }
+    },
+    "192": {
+        "active": true,
+        "name": "Nigeria Inflation, Consumer Prices (Annual %) [The World Bank]",
+        "descr": "Nigeria Inflation, Consumer Prices (Annual %) [The World Bank]",
+        "dtype": "time series",
+        "stype": "1Y",
+        "cat": "MONET",
+        "url": "https://api.worldbank.org/v2/country/NG/indicator/FP.CPI.TOTL.ZG",
+        "col_hdr_path": [],
+        "col_hdr_kind": "subsequent list dict keys",
+        "data_path": [],
+        "data_kind": "subsequent list dict values",
+        "params": {
+            "format": "json"
+        },
+        "cols": {
+            "value": {
+                "rename": "Nigeria Inflation, Consumer Prices (Annual %) [The World Bank]"
+            },
+            "indicator": {
+                "drop": true
+            },
+            "country": {
+                "drop": true
+            },
+            "countryiso3code": {
+                "drop": true
+            },
+            "unit": {
+                "drop": true
+            },
+            "obs_status": {
+                "drop": true
+            },
+            "decimal": {
+                "drop": true
+            }
+        }
+    },
+    "193": {
+        "active": true,
+        "name": "South Africa Inflation, Consumer Prices (Annual %) [The World Bank]",
+        "descr": "South Africa Inflation, Consumer Prices (Annual %) [The World Bank]",
+        "dtype": "time series",
+        "stype": "1Y",
+        "cat": "MONET",
+        "url": "https://api.worldbank.org/v2/country/ZA/indicator/FP.CPI.TOTL.ZG",
+        "col_hdr_path": [],
+        "col_hdr_kind": "subsequent list dict keys",
+        "data_path": [],
+        "data_kind": "subsequent list dict values",
+        "params": {
+            "format": "json"
+        },
+        "cols": {
+            "value": {
+                "rename": "South Africa Inflation, Consumer Prices (Annual %) [The World Bank]"
+            },
+            "indicator": {
+                "drop": true
+            },
+            "country": {
+                "drop": true
+            },
+            "countryiso3code": {
+                "drop": true
+            },
+            "unit": {
+                "drop": true
+            },
+            "obs_status": {
+                "drop": true
+            },
+            "decimal": {
+                "drop": true
+            }
+        }
+    },
+    "194": {
+        "active": true,
+        "name": "Botswana Inflation, Consumer Prices (Annual %) [The World Bank]",
+        "descr": "Botswana Inflation, Consumer Prices (Annual %) [The World Bank]",
+        "dtype": "time series",
+        "stype": "1Y",
+        "cat": "MONET",
+        "url": "https://api.worldbank.org/v2/country/BW/indicator/FP.CPI.TOTL.ZG",
+        "col_hdr_path": [],
+        "col_hdr_kind": "subsequent list dict keys",
+        "data_path": [],
+        "data_kind": "subsequent list dict values",
+        "params": {
+            "format": "json"
+        },
+        "cols": {
+            "value": {
+                "rename": "Botswana Inflation, Consumer Prices (Annual %) [The World Bank]"
+            },
+            "indicator": {
+                "drop": true
+            },
+            "country": {
+                "drop": true
+            },
+            "countryiso3code": {
+                "drop": true
+            },
+            "unit": {
+                "drop": true
+            },
+            "obs_status": {
+                "drop": true
+            },
+            "decimal": {
+                "drop": true
+            }
+        }
+    },
+    "195": {
+        "active": true,
+        "name": "Kenya GNI per Capita in US$, Atlas Method [The World Bank]",
+        "descr": "Kenya GNI per Capita in US$, Atlas Method [The World Bank]",
+        "dtype": "time series",
+        "stype": "1Y",
+        "cat": "GROWT",
+        "url": "https://api.worldbank.org/v2/country/KE/indicator/NY.GNP.PCAP.CD",
+        "col_hdr_path": [],
+        "col_hdr_kind": "subsequent list dict keys",
+        "data_path": [],
+        "data_kind": "subsequent list dict values",
+        "params": {
+            "format": "json"
+        },
+        "cols": {
+            "value": {
+                "rename": "Kenya GNI per Capita in US$, Atlas Method [The World Bank]"
+            },
+            "indicator": {
+                "drop": true
+            },
+            "country": {
+                "drop": true
+            },
+            "countryiso3code": {
+                "drop": true
+            },
+            "unit": {
+                "drop": true
+            },
+            "obs_status": {
+                "drop": true
+            },
+            "decimal": {
+                "drop": true
+            }
+        }
+    },
+    "196": {
+        "active": true,
+        "name": "Ghana GNI per Capita in US$, Atlas Method [The World Bank]",
+        "descr": "Ghana GNI per Capita in US$, Atlas Method [The World Bank]",
+        "dtype": "time series",
+        "stype": "1Y",
+        "cat": "GROWT",
+        "url": "https://api.worldbank.org/v2/country/GH/indicator/NY.GNP.PCAP.CD",
+        "col_hdr_path": [],
+        "col_hdr_kind": "subsequent list dict keys",
+        "data_path": [],
+        "data_kind": "subsequent list dict values",
+        "params": {
+            "format": "json"
+        },
+        "cols": {
+            "value": {
+                "rename": "Ghana GNI per Capita in US$, Atlas Method [The World Bank]"
+            },
+            "indicator": {
+                "drop": true
+            },
+            "country": {
+                "drop": true
+            },
+            "countryiso3code": {
+                "drop": true
+            },
+            "unit": {
+                "drop": true
+            },
+            "obs_status": {
+                "drop": true
+            },
+            "decimal": {
+                "drop": true
+            }
+        }
+    },
+    "197": {
+        "active": true,
+        "name": "Uganda GNI per Capita in US$, Atlas Method [The World Bank]",
+        "descr": "Uganda GNI per Capita in US$, Atlas Method [The World Bank]",
+        "dtype": "time series",
+        "stype": "1Y",
+        "cat": "GROWT",
+        "url": "https://api.worldbank.org/v2/country/UG/indicator/NY.GNP.PCAP.CD",
+        "col_hdr_path": [],
+        "col_hdr_kind": "subsequent list dict keys",
+        "data_path": [],
+        "data_kind": "subsequent list dict values",
+        "params": {
+            "format": "json"
+        },
+        "cols": {
+            "value": {
+                "rename": "Uganda GNI per Capita in US$, Atlas Method [The World Bank]"
+            },
+            "indicator": {
+                "drop": true
+            },
+            "country": {
+                "drop": true
+            },
+            "countryiso3code": {
+                "drop": true
+            },
+            "unit": {
+                "drop": true
+            },
+            "obs_status": {
+                "drop": true
+            },
+            "decimal": {
+                "drop": true
+            }
+        }
+    },
+    "198": {
+        "active": true,
+        "name": "Egypt GNI per Capita in US$, Atlas Method [The World Bank]",
+        "descr": "Egypt GNI per Capita in US$, Atlas Method [The World Bank]",
+        "dtype": "time series",
+        "stype": "1Y",
+        "cat": "GROWT",
+        "url": "https://api.worldbank.org/v2/country/EG/indicator/NY.GNP.PCAP.CD",
+        "col_hdr_path": [],
+        "col_hdr_kind": "subsequent list dict keys",
+        "data_path": [],
+        "data_kind": "subsequent list dict values",
+        "params": {
+            "format": "json"
+        },
+        "cols": {
+            "value": {
+                "rename": "Egypt GNI per Capita in US$, Atlas Method [The World Bank]"
+            },
+            "indicator": {
+                "drop": true
+            },
+            "country": {
+                "drop": true
+            },
+            "countryiso3code": {
+                "drop": true
+            },
+            "unit": {
+                "drop": true
+            },
+            "obs_status": {
+                "drop": true
+            },
+            "decimal": {
+                "drop": true
+            }
+        }
+    },
+    "199": {
+        "active": true,
+        "name": "Nigeria GNI per Capita in US$, Atlas Method [The World Bank]",
+        "descr": "Nigeria GNI per Capita in US$, Atlas Method [The World Bank]",
+        "dtype": "time series",
+        "stype": "1Y",
+        "cat": "GROWT",
+        "url": "https://api.worldbank.org/v2/country/NG/indicator/NY.GNP.PCAP.CD",
+        "col_hdr_path": [],
+        "col_hdr_kind": "subsequent list dict keys",
+        "data_path": [],
+        "data_kind": "subsequent list dict values",
+        "params": {
+            "format": "json"
+        },
+        "cols": {
+            "value": {
+                "rename": "Nigeria GNI per Capita in US$, Atlas Method [The World Bank]"
+            },
+            "indicator": {
+                "drop": true
+            },
+            "country": {
+                "drop": true
+            },
+            "countryiso3code": {
+                "drop": true
+            },
+            "unit": {
+                "drop": true
+            },
+            "obs_status": {
+                "drop": true
+            },
+            "decimal": {
+                "drop": true
+            }
+        }
+    },
+    "200": {
+        "active": true,
+        "name": "South Africa GNI per Capita in US$, Atlas Method [The World Bank]",
+        "descr": "South Africa GNI per Capita in US$, Atlas Method [The World Bank]",
+        "dtype": "time series",
+        "stype": "1Y",
+        "cat": "GROWT",
+        "url": "https://api.worldbank.org/v2/country/ZA/indicator/NY.GNP.PCAP.CD",
+        "col_hdr_path": [],
+        "col_hdr_kind": "subsequent list dict keys",
+        "data_path": [],
+        "data_kind": "subsequent list dict values",
+        "params": {
+            "format": "json"
+        },
+        "cols": {
+            "value": {
+                "rename": "South Africa GNI per Capita in US$, Atlas Method [The World Bank]"
+            },
+            "indicator": {
+                "drop": true
+            },
+            "country": {
+                "drop": true
+            },
+            "countryiso3code": {
+                "drop": true
+            },
+            "unit": {
+                "drop": true
+            },
+            "obs_status": {
+                "drop": true
+            },
+            "decimal": {
+                "drop": true
+            }
+        }
+    },
+    "201": {
+        "active": true,
+        "name": "Botswana GNI per Capita in US$, Atlas Method [The World Bank]",
+        "descr": "Botswana GNI per Capita in US$, Atlas Method [The World Bank]",
+        "dtype": "time series",
+        "stype": "1Y",
+        "cat": "GROWT",
+        "url": "https://api.worldbank.org/v2/country/BW/indicator/NY.GNP.PCAP.CD",
+        "col_hdr_path": [],
+        "col_hdr_kind": "subsequent list dict keys",
+        "data_path": [],
+        "data_kind": "subsequent list dict values",
+        "params": {
+            "format": "json"
+        },
+        "cols": {
+            "value": {
+                "rename": "Botswana GNI per Capita in US$, Atlas Method [The World Bank]"
+            },
+            "indicator": {
+                "drop": true
+            },
+            "country": {
+                "drop": true
+            },
+            "countryiso3code": {
+                "drop": true
+            },
+            "unit": {
+                "drop": true
+            },
+            "obs_status": {
+                "drop": true
+            },
+            "decimal": {
+                "drop": true
+            }
+        }
+    },
+    "202": {
+        "active": true,
+        "name": "Silver, London noon fixing price [FRED]",
+        "descr": "Silver, London noon fixing price",
+        "cat": "COMMO",
+        "dtype": "time series",
+        "stype": "1D",
+        "col_hdr_path": [
+            "observations"
+        ],
+        "col_hdr_kind": "key",
+        "data_path": [
+            "observations"
+        ],
+        "data_kind": "value",
+        "url": "https://api.stlouisfed.org/fred/series/observations",
+        "cols": {
+            "value": {
+                "rename": "Silver, London noon fixing price"
+            },
+            "realtime_start": {
+                "drop": true
+            },
+            "realtime_end": {
+                "drop": true
+            }
+        },
+        "params": {
+            "series_id": "SLVPRUSD",
+            "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
+            "file_type": "json"
+        }
+    },
+    "203": {
+        "active": true,
+        "name": "Market Yield on U.S. Treasury Securities at 10-Year Constant Maturity, Inflation-Indexed [FRED]",
+        "descr": "Market Yield on U.S. Treasury Securities at 10-Year Constant Maturity, Inflation-Indexed",
+        "cat": "SOVER",
+        "dtype": "time series",
+        "stype": "1D",
+        "col_hdr_path": [
+            "observations"
+        ],
+        "col_hdr_kind": "key",
+        "data_path": [
+            "observations"
+        ],
+        "data_kind": "value",
+        "url": "https://api.stlouisfed.org/fred/series/observations",
+        "cols": {
+            "value": {
+                "rename": "U.S. Treasury 10-Year Yield, I.I."
+            },
+            "realtime_start": {
+                "drop": true
+            },
+            "realtime_end": {
+                "drop": true
+            }
+        },
+        "params": {
+            "series_id": "DFII10",
+            "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
+            "file_type": "json"
+        }
+    },
+    "204": {
+        "active": true,
+        "name": "Kenya Net ODA received (% of GNI) [The World Bank]",
+        "descr": "Kenya Net ODA received (% of GNI) [The World Bank]",
+        "dtype": "time series",
+        "stype": "1Y",
+        "cat": "MACRO",
+        "url": "https://api.worldbank.org/v2/country/KE/indicator/DT.ODA.ODAT.GN.ZS",
+        "col_hdr_path": [],
+        "col_hdr_kind": "subsequent list dict keys",
+        "data_path": [],
+        "data_kind": "subsequent list dict values",
+        "params": {
+            "format": "json"
+        },
+        "cols": {
+            "value": {
+                "rename": "Kenya Net ODA received (% of GNI)"
+            },
+            "indicator": {
+                "drop": true
+            },
+            "country": {
+                "drop": true
+            },
+            "countryiso3code": {
+                "drop": true
+            },
+            "unit": {
+                "drop": true
+            },
+            "obs_status": {
+                "drop": true
+            },
+            "decimal": {
+                "drop": true
+            }
+        }
+    },
+    "205": {
+        "active": true,
+        "name": "Ghana Net ODA received (% of GNI) [The World Bank]",
+        "descr": "Ghana Net ODA received (% of GNI) [The World Bank]",
+        "dtype": "time series",
+        "stype": "1Y",
+        "cat": "MACRO",
+        "url": "https://api.worldbank.org/v2/country/GH/indicator/DT.ODA.ODAT.GN.ZS",
+        "col_hdr_path": [],
+        "col_hdr_kind": "subsequent list dict keys",
+        "data_path": [],
+        "data_kind": "subsequent list dict values",
+        "params": {
+            "format": "json"
+        },
+        "cols": {
+            "value": {
+                "rename": "Ghana Net ODA received (% of GNI)"
+            },
+            "indicator": {
+                "drop": true
+            },
+            "country": {
+                "drop": true
+            },
+            "countryiso3code": {
+                "drop": true
+            },
+            "unit": {
+                "drop": true
+            },
+            "obs_status": {
+                "drop": true
+            },
+            "decimal": {
+                "drop": true
+            }
+        }
+    },
+    "206": {
+        "active": true,
+        "name": "Uganda Net ODA received (% of GNI) [The World Bank]",
+        "descr": "Uganda Net ODA received (% of GNI) [The World Bank]",
+        "dtype": "time series",
+        "stype": "1Y",
+        "cat": "MACRO",
+        "url": "https://api.worldbank.org/v2/country/UG/indicator/DT.ODA.ODAT.GN.ZS",
+        "col_hdr_path": [],
+        "col_hdr_kind": "subsequent list dict keys",
+        "data_path": [],
+        "data_kind": "subsequent list dict values",
+        "params": {
+            "format": "json"
+        },
+        "cols": {
+            "value": {
+                "rename": "Uganda Net ODA received (% of GNI)"
+            },
+            "indicator": {
+                "drop": true
+            },
+            "country": {
+                "drop": true
+            },
+            "countryiso3code": {
+                "drop": true
+            },
+            "unit": {
+                "drop": true
+            },
+            "obs_status": {
+                "drop": true
+            },
+            "decimal": {
+                "drop": true
+            }
+        }
+    },
+    "207": {
+        "active": true,
+        "name": "Egypt Net ODA received (% of GNI) [The World Bank]",
+        "descr": "Egypt Net ODA received (% of GNI) [The World Bank]",
+        "dtype": "time series",
+        "stype": "1Y",
+        "cat": "MACRO",
+        "url": "https://api.worldbank.org/v2/country/EG/indicator/DT.ODA.ODAT.GN.ZS",
+        "col_hdr_path": [],
+        "col_hdr_kind": "subsequent list dict keys",
+        "data_path": [],
+        "data_kind": "subsequent list dict values",
+        "params": {
+            "format": "json"
+        },
+        "cols": {
+            "value": {
+                "rename": "Egypt Net ODA received (% of GNI)"
+            },
+            "indicator": {
+                "drop": true
+            },
+            "country": {
+                "drop": true
+            },
+            "countryiso3code": {
+                "drop": true
+            },
+            "unit": {
+                "drop": true
+            },
+            "obs_status": {
+                "drop": true
+            },
+            "decimal": {
+                "drop": true
+            }
+        }
+    },
+    "208": {
+        "active": true,
+        "name": "Nigeria Net ODA received (% of GNI) [The World Bank]",
+        "descr": "Nigeria Net ODA received (% of GNI) [The World Bank]",
+        "dtype": "time series",
+        "stype": "1Y",
+        "cat": "MACRO",
+        "url": "https://api.worldbank.org/v2/country/NG/indicator/DT.ODA.ODAT.GN.ZS",
+        "col_hdr_path": [],
+        "col_hdr_kind": "subsequent list dict keys",
+        "data_path": [],
+        "data_kind": "subsequent list dict values",
+        "params": {
+            "format": "json"
+        },
+        "cols": {
+            "value": {
+                "rename": "Nigeria Net ODA received (% of GNI)"
+            },
+            "indicator": {
+                "drop": true
+            },
+            "country": {
+                "drop": true
+            },
+            "countryiso3code": {
+                "drop": true
+            },
+            "unit": {
+                "drop": true
+            },
+            "obs_status": {
+                "drop": true
+            },
+            "decimal": {
+                "drop": true
+            }
+        }
+    },
+    "209": {
+        "active": true,
+        "name": "South Africa Net ODA received (% of GNI) [The World Bank]",
+        "descr": "South Africa Net ODA received (% of GNI) [The World Bank]",
+        "dtype": "time series",
+        "stype": "1Y",
+        "cat": "MACRO",
+        "url": "https://api.worldbank.org/v2/country/ZA/indicator/DT.ODA.ODAT.GN.ZS",
+        "col_hdr_path": [],
+        "col_hdr_kind": "subsequent list dict keys",
+        "data_path": [],
+        "data_kind": "subsequent list dict values",
+        "params": {
+            "format": "json"
+        },
+        "cols": {
+            "value": {
+                "rename": "South Africa Net ODA received (% of GNI)"
+            },
+            "indicator": {
+                "drop": true
+            },
+            "country": {
+                "drop": true
+            },
+            "countryiso3code": {
+                "drop": true
+            },
+            "unit": {
+                "drop": true
+            },
+            "obs_status": {
+                "drop": true
+            },
+            "decimal": {
+                "drop": true
+            }
+        }
+    },
+    "210": {
+        "active": true,
+        "name": "Botswana Net ODA received (% of GNI) [The World Bank]",
+        "descr": "Botswana Net ODA received (% of GNI) [The World Bank]",
+        "dtype": "time series",
+        "stype": "1Y",
+        "cat": "MACRO",
+        "url": "https://api.worldbank.org/v2/country/BW/indicator/DT.ODA.ODAT.GN.ZS",
+        "col_hdr_path": [],
+        "col_hdr_kind": "subsequent list dict keys",
+        "data_path": [],
+        "data_kind": "subsequent list dict values",
+        "params": {
+            "format": "json"
+        },
+        "cols": {
+            "value": {
+                "rename": "Botswana Net ODA received (% of GNI)"
+            },
+            "indicator": {
+                "drop": true
+            },
+            "country": {
+                "drop": true
+            },
+            "countryiso3code": {
+                "drop": true
+            },
+            "unit": {
+                "drop": true
+            },
+            "obs_status": {
+                "drop": true
+            },
+            "decimal": {
+                "drop": true
+            }
+        }
+    },
+    "211": {
+        "active": true,
+        "name": "Ivory Coast - Exports of Goods and Services [The World Bank]",
+        "descr": "Ivory Coast - Exports of Goods and Services [The World Bank]",
+        "dtype": "time series",
+        "stype": "1Y",
+        "cat": "TRADE",
+        "url": "https://api.worldbank.org/v2/country/CI/indicator/NE.EXP.GNFS.CD",
+        "col_hdr_path": [],
+        "col_hdr_kind": "subsequent list dict keys",
+        "data_path": [],
+        "data_kind": "subsequent list dict values",
+        "params": {
+            "format": "json"
+        },
+        "cols": {
+            "value": {
+                "rename": "Ivory Coast Exports of Goods and Services (in $)"
+            },
+            "indicator": {
+                "drop": true
+            },
+            "country": {
+                "drop": true
+            },
+            "countryiso3code": {
+                "drop": true
+            },
+            "unit": {
+                "drop": true
+            },
+            "obs_status": {
+                "drop": true
+            },
+            "decimal": {
+                "drop": true
+            }
+        }
+    },
+    "212": {
+        "active": true,
+        "name": "West African CFA Franc to USD [The World Bank]",
+        "descr": "West African CFA Franc to USD [The World Bank]",
+        "dtype": "time series",
+        "stype": "1Y",
+        "cat": "TRADE",
+        "url": "https://api.worldbank.org/v2/country/CI/indicator/PA.NUS.FCRF",
+        "col_hdr_path": [],
+        "col_hdr_kind": "subsequent list dict keys",
+        "data_path": [],
+        "data_kind": "subsequent list dict values",
+        "params": {
+            "format": "json"
+        },
+        "cols": {
+            "value": {
+                "rename": "West African CFA Franc to USD"
+            },
+            "indicator": {
+                "drop": true
+            },
+            "country": {
+                "drop": true
+            },
+            "countryiso3code": {
+                "drop": true
+            },
+            "unit": {
+                "drop": true
+            },
+            "obs_status": {
+                "drop": true
+            },
+            "decimal": {
+                "drop": true
+            }
+        }
+    },
+    "213": {
+        "active": true,
+        "name": "Ivory Coast GNI per Capita in US$, Atlas Method [The World Bank]",
+        "descr": "Ivory Coast GNI per Capita in US$, Atlas Method [The World Bank]",
+        "dtype": "time series",
+        "stype": "1Y",
+        "cat": "TRADE",
+        "url": "https://api.worldbank.org/v2/country/CI/indicator/NY.GNP.PCAP.CD",
+        "col_hdr_path": [],
+        "col_hdr_kind": "subsequent list dict keys",
+        "data_path": [],
+        "data_kind": "subsequent list dict values",
+        "params": {
+            "format": "json"
+        },
+        "cols": {
+            "value": {
+                "rename": "Ivory Coast GNI per Capita in US$, Atlas Method [The World Bank]"
+            },
+            "indicator": {
+                "drop": true
+            },
+            "country": {
+                "drop": true
+            },
+            "countryiso3code": {
+                "drop": true
+            },
+            "unit": {
+                "drop": true
+            },
+            "obs_status": {
+                "drop": true
+            },
+            "decimal": {
+                "drop": true
+            }
+        }
+    },
+    "214": {
+        "active": true,
+        "name": "Ivory Coast GDP Growth (annual %) [The World Bank]",
+        "descr": "Ivory Coast GDP Growth (annual %) [The World Bank]",
+        "dtype": "time series",
+        "stype": "1Y",
+        "cat": "GROWT",
+        "url": "https://api.worldbank.org/v2/country/CI/indicator/NY.GDP.MKTP.KD.ZG",
+        "col_hdr_path": [],
+        "col_hdr_kind": "subsequent list dict keys",
+        "data_path": [],
+        "data_kind": "subsequent list dict values",
+        "params": {
+            "format": "json"
+        },
+        "cols": {
+            "value": {
+                "rename": "Ivory Coast GDP Growth (annual %) [The World Bank]"
+            },
+            "indicator": {
+                "drop": true
+            },
+            "country": {
+                "drop": true
+            },
+            "countryiso3code": {
+                "drop": true
+            },
+            "unit": {
+                "drop": true
+            },
+            "obs_status": {
+                "drop": true
+            },
+            "decimal": {
+                "drop": true
+            }
+        }
+    },
+    "215": {
+        "active": true,
+        "name": "Ivory Coast Inflation, Consumer Prices (Annual %) [The World Bank]",
+        "descr": "Ivory Coast Inflation, Consumer Prices (Annual %) [The World Bank]",
+        "dtype": "time series",
+        "stype": "1Y",
+        "cat": "MONET",
+        "url": "https://api.worldbank.org/v2/country/CI/indicator/FP.CPI.TOTL.ZG",
+        "col_hdr_path": [],
+        "col_hdr_kind": "subsequent list dict keys",
+        "data_path": [],
+        "data_kind": "subsequent list dict values",
+        "params": {
+            "format": "json"
+        },
+        "cols": {
+            "value": {
+                "rename": "Ivory Coast Inflation, Consumer Prices (Annual %) [The World Bank]"
+            },
+            "indicator": {
+                "drop": true
+            },
+            "country": {
+                "drop": true
+            },
+            "countryiso3code": {
+                "drop": true
+            },
+            "unit": {
+                "drop": true
+            },
+            "obs_status": {
+                "drop": true
+            },
+            "decimal": {
+                "drop": true
+            }
+        }
+    },
+    "216": {
+        "active": true,
+        "name": "Ivory Coast Net ODA received (% of GNI) [The World Bank]",
+        "descr": "Ivory Coast Net ODA received (% of GNI) [The World Bank]",
+        "dtype": "time series",
+        "stype": "1Y",
+        "cat": "MACRO",
+        "url": "https://api.worldbank.org/v2/country/CI/indicator/DT.ODA.ODAT.GN.ZS",
+        "col_hdr_path": [],
+        "col_hdr_kind": "subsequent list dict keys",
+        "data_path": [],
+        "data_kind": "subsequent list dict values",
+        "params": {
+            "format": "json"
+        },
+        "cols": {
+            "value": {
+                "rename": "Ivory Coast Net ODA received (% of GNI)"
+            },
+            "indicator": {
+                "drop": true
+            },
+            "country": {
+                "drop": true
+            },
+            "countryiso3code": {
+                "drop": true
+            },
+            "unit": {
+                "drop": true
+            },
+            "obs_status": {
+                "drop": true
+            },
+            "decimal": {
+                "drop": true
+            }
+        }
+    },
+    "217": {
+        "active": true,
+        "name": "Net % of Domestic Banks Tightening Standards for Qualified Mortgage Non-Jumbo, Non-GSE-Eligible Mortgage Loans [FRED]",
+        "descr": "Net % of Domestic Banks Tightening Standards for Qualified Mortgage Non-Jumbo, Non-GSE-Eligible Mortgage Loans [FRED]",
+        "cat": "CONSU",
+        "dtype": "time series",
+        "stype": "1Q",
+        "col_hdr_path": [
+            "observations"
+        ],
+        "col_hdr_kind": "key",
+        "data_path": [
+            "observations"
+        ],
+        "data_kind": "value",
+        "url": "https://api.stlouisfed.org/fred/series/observations",
+        "cols": {
+            "value": {
+                "rename": "Net % of Domestic Banks Tightening Standards for Qualified Mortgage Non-Jumbo, Non-GSE-Eligible Mortgage Loans [FRED]"
+            },
+            "realtime_start": {
+                "drop": true
+            },
+            "realtime_end": {
+                "drop": true
+            }
+        },
+        "params": {
+            "series_id": "SUBLPDHMSQNQ",
+            "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
+            "file_type": "json"
+        }
+    }
+}

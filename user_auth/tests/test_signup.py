@@ -4,12 +4,12 @@ Tests user_auth/signup.py
 import pytest
 
 from exceptions.exceptions import UserAlreadyExists
-from user_auth.models import User
 from user_auth.signup import signup
 from user_auth.tests.helpers import gen_email
+import data.users as usr
 
 
-def test_signup_happy_path(tables):
+def test_signup_happy_path():
     """
     Tests that we can successfully signup a user if valid information is
     given.
@@ -21,22 +21,20 @@ def test_signup_happy_path(tables):
         fname='g',
         lname='c'
     )
-    assert User.get(email) is not None
+    assert usr.fetch_user(email)
 
-
-def test_singup_already_exists(session):
+def test_signup_already_exists():
     """
     Tests that we raise an error if the client tries to signup a user
     who already exists.
     """
     email = gen_email()
-    User(
+    signup(
         email=email,
-        first_name='s',
-        last_name='c',
-        password='pw',
-        salt='salt',
-    ).save()
+        pw='someotherpw',
+        fname='s',
+        lname='c',
+    )
     with pytest.raises(UserAlreadyExists):
         signup(
             email=email,

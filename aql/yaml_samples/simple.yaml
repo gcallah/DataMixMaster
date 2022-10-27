@@ -1,8 +1,5 @@
 # Copyright © 2020 API MixMaster LLC. All rights reserved.
 
-consts:
-  &NO_CHANGE null
-
 queries:
   - "id": 15
   - "id": 16

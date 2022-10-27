@@ -1,0 +1,53 @@
+
+"""
+A utility for filling in a form in a notebook or
+from the command line.
+"""
+FLD_NM = 'fld_nm'
+QSTN = 'question'
+OPT = 'optional'
+CHOICES = 'choices'
+DEFAULT = 'default'
+TYPECAST = 'typecast'
+LOW_VAL = 'low_val'
+HI_VAL = 'hi_val'
+INT = 'int'
+BOOL = 'bool'
+LIST = 'list'
+INPUT_TYPE = 'input_type'
+RECOMMENDED_PAGE = 'recommended_page'
+URL = 'url'
+# some input types:
+FILE_LOADER = 'file_loader'
+DATE = 'date'
+PASSWORD = 'password'
+# for strings, we might want non-default input box sizes:
+FLD_LEN = 'fld_len'
+PARAMS = 'params'
+
+
+def form(fld_descrips):
+    print('For optional fields just hit Enter if you do not want a value.')
+    print('For fields with a default just hit Enter if you want the default.')
+    fld_vals = {}
+    for fld in fld_descrips:
+        opt = ''
+        dflt = ''
+        if CHOICES in fld:
+            print(f'Options: {fld[CHOICES]}')
+        if OPT in fld:
+            opt = '(OPTIONAL) '
+        if DEFAULT in fld:
+            dflt = f'(DEFAULT: {fld["default"]}) '
+        # no question means don't ask:
+        if QSTN in fld:
+            fld_vals[fld[FLD_NM]] = input(f'{dflt}{opt}{fld[QSTN]} ')
+            if TYPECAST in fld:
+                if fld[TYPECAST] == INT:
+                    fld_vals[fld[FLD_NM]] = int(fld_vals[fld[FLD_NM]])
+        else:
+            fld_vals[fld[FLD_NM]] = ''
+        # See if we should fill in default val:
+        if DEFAULT in fld and not fld_vals[fld[FLD_NM]]:
+            fld_vals[fld[FLD_NM]] = fld["default"]
+    return fld_vals

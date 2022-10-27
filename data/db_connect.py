@@ -1,0 +1,259 @@
+"""
+This file contains some common MongoDB code.
+"""
+import os
+import json
+import pymongo as pm
+from bson.objectid import ObjectId
+import common.log as lg
+import common.env_utils as envu
+from pymongo.server_api import ServerApi
+import bson.json_util as bsutil
+
+
+# all of these will eventually be put in the env:
+user_nm = os.getenv('MONGO_USER_NM', 'gcallah')
+cloud_svc = os.getenv('MONGO_HOST', 'koukoumongo1.yud9b.mongodb.net')
+passwd = os.environ.get("MONGO_PASSWD", '')
+cloud_mdb = "mongodb+srv"
+db_params = "retryWrites=true&w=majority"
+
+DB_ID = '_id'  # what our db uses as an ID
+
+API_DB = os.getenv("API_DB", "apiDB")
+USER_DB = os.getenv("USER_DB", "userDB")
+
+TEST_PREFIX = 'test_'
+
+# parameter names of mongo client settings
+SERVER_API_PARAM = 'server_api'
+CONN_TIMEOUT = 'connectTimeoutMS'
+SOCK_TIMEOUT = 'socketTimeoutMS'
+CONNECT = 'connect'
+MAX_POOL_SIZE = 'maxPoolSize'
+
+# Recommended Python Anywhere settings.
+# We will use them eveywhere for now, until we determine some
+# other site needs different settings.
+PA_MONGO = os.getenv('PA_MONGO', True)
+PA_SETTINGS = {
+    CONN_TIMEOUT: os.getenv('MONGO_CONN_TIMEOUT', 30000),
+    SOCK_TIMEOUT: os.getenv('MONGO_SOCK_TIMEOUT', None),
+    CONNECT: os.getenv('MONGO_CONNECT', False),
+    MAX_POOL_SIZE: os.getenv('MONGO_MAX_POOL_SIZE', 1),
+}
+
+MONGO_ID_NM = '_id'
+
+REMOTE = "0"
+LOCAL = "1"
+
+DESC = -1
+NO_SORT = 0
+ASC = 1
+
+SUCCESS = 0
+FAILURE = -1
+
+# For now, client is a global singleton.
+# Maybe one day we will need a... client per thread? I dunno.
+client = None
+
+
+def to_json(doc):
+    """
+    Turn doc to json.
+    """
+    return json.loads(bsutil.dumps(doc))
+
+
+def get_collect(db_nm, collect_nm):
+    """
+    Just some syntactic sugar:
+    """
+    return client[db_nm][collect_nm]
+
+
+def get_db_variant(db_nm):
+    """
+    Test DB name is always TEST_PREFIX + DB
+    """
+    if envu.flag_on("TEST_DB"):
+        db_nm = TEST_PREFIX + db_nm
+        print('Using test database')
+    return db_nm
+
+
+def get_server_settings():
+    settings = {}
+    SERVER_API = os.getenv("MONGO_SERVER_API")
+    if SERVER_API:
+        settings[SERVER_API_PARAM] = ServerApi(SERVER_API)
+    if PA_MONGO:
+        settings.update(PA_SETTINGS)
+    return settings
+
+
+def connectDB():
+    """
+    This provides a uniform way to connect to the DB across all uses.
+    Returns a mongo client object... maybe we shouldn't?
+    Also set global client variable.
+    We should probably either return a client OR set a
+    client global.
+    """
+    global client
+    if client is None:  # not connected yet!
+        lg.log_debug("Setting client because it is None.")
+        if os.environ.get("LOCAL_MONGO", REMOTE) == LOCAL:
+            lg.log_debug("Connecting to Mongo locally.")
+            client = pm.MongoClient()
+        else:
+            lg.log_debug("Connecting to Mongo remotely.")
+            settings = get_server_settings()
+            # do we need a default DB?
+            # some of the below params are just Mongo default:
+            # we don't know what they mean!
+            client = pm.MongoClient(f"{cloud_mdb}://{user_nm}:{passwd}@"
+                                    + f"{cloud_svc}/{API_DB}?"
+                                    + "retryWrites=true&w=majority",
+                                    **settings)
+    return client
+
+
+def setup_connection(db_nm):
+    """
+    We were repeatedly connecting AND getting the db name...
+    so do them together.
+    """
+    connectDB()
+    return get_db_variant(db_nm)
+
+
+def fetch_one(db_nm, collect_nm, filters={}):
+    """
+    Fetch one record that meets filters.
+    """
+    return client[db_nm][collect_nm].find_one(filters)
+
+
+def fetch_by_id(db_nm, collect_nm, _id: str):
+    """
+    Fetch the record identified by _id if it exists.
+    We convert the passed in string to an ID for our user.
+    """
+    filters = {MONGO_ID_NM: ObjectId(_id)}
+    return client[db_nm][collect_nm].find_one(filters)
+
+
+def del_one(db_nm, collect_nm, filters={}):
+    """
+    Delete one record that meets filters.
+    """
+    return client[db_nm][collect_nm].delete_one(filters)
+
+
+def _asmbl_sort_cond(sort=NO_SORT, sort_fld='_id'):
+    sort_cond = []
+    if sort != NO_SORT:
+        sort_cond.append((f'{sort_fld}', sort))
+    return sort_cond
+
+
+def fetch_all(db_nm, collect_nm, sort=NO_SORT, sort_fld='_id'):
+    """
+    Returns all docs from a collection.
+    `sort` can be DESC, NO_SORT, or ASC.
+    """
+    all_docs = []
+    sort_cond = _asmbl_sort_cond(sort=sort, sort_fld=sort_fld)
+    for doc in client[db_nm][collect_nm].find(sort=sort_cond):
+        all_docs.append(json.loads(bsutil.dumps(doc)))
+    return all_docs
+
+
+def select(db_nm, collect_nm, filters={}, sort=NO_SORT, sort_fld='_id'):
+    """
+    Select records from a collection matching filters.
+    """
+    selected_docs = []
+    sort_cond = _asmbl_sort_cond(sort=sort, sort_fld=sort_fld)
+    for doc in client[db_nm][collect_nm].find(filters, sort=sort_cond):
+        selected_docs.append(json.loads(bsutil.dumps(doc)))
+    return selected_docs
+
+
+def rename(db_nm: str, collect_nm: str, nm_map: dict):
+    """
+    Renames specified fields on all documents in a collection.
+
+    Parameters
+    ----------
+    db_nm: str
+        The database name.
+    collect_nm: str
+        The name of the database collection.
+    nm_map: dict
+        A dictionary. The keys are the current field names. Each key maps
+        to the desired field name:
+        {
+            "old_nm1": "new_nm1",
+            "old_nm2": "new_nm2",
+        }
+    """
+    collect = client[db_nm][collect_nm]
+    return collect.update_many({},
+                               {'$rename': nm_map})
+
+
+def insert_doc(db_nm, collect_nm, doc):
+    """
+    Returns the str() of the inserted ID, or None on failure.
+    """
+    ret = client[db_nm][collect_nm].insert_one(doc)
+    return str(ret.inserted_id)
+
+
+def add_fld_to_all(db_nm, collect_nm, new_fld, value):
+    collect = get_collect(db_nm, collect_nm)
+    return collect.update_many({},
+                               {'$set': {new_fld: value}},
+                               upsert=False)
+
+
+def update_fld(db_nm, collect_nm, filters, fld_nm, fld_val):
+    """
+    This should only be used when we just want to update a single
+    field.
+    To update more than one field in a doc, use `update_doc`.
+    """
+    collect = get_collect(db_nm, collect_nm)
+    return collect.update_one(filters, {'$set': {fld_nm: fld_val}},
+                              upsert=False)
+
+
+def update_doc(db_nm, collect_nm, filters, update_dict):
+    collect = get_collect(db_nm, collect_nm)
+    return collect.update_one(filters, {'$set': update_dict}, upsert=False)
+
+
+def search_collection(db_nm, collect_nm, fld_nm, regex, active=False):
+    """
+    Searches a collection for occurences of regex in fld_nm.
+    """
+    match_list = []
+    collect = get_collect(db_nm, collect_nm)
+    for doc in collect.find({fld_nm: {"$regex": regex, "$options": 'i'}}):
+        append = True
+        if active:
+            append = doc['active']
+        if append:
+            match_list.append(to_json(doc))
+    return match_list
+
+
+def append_to_list(db_nm, collect_nm, filter_fld_nm, filter_fld_val,
+                   list_nm, new_list_item):
+    collect = get_collect(db_nm, collect_nm)
+    collect.update_one({filter_fld_nm: filter_fld_val},
+                       {'$push': {list_nm: new_list_item}})

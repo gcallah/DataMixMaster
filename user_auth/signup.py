@@ -1,16 +1,19 @@
-import secrets
-import string
-
 from exceptions.exceptions import UserAlreadyExists
+
 from user_auth.login import login
-from user_auth.models import User
-from user_auth.password import hash_pw
+import user_auth.password as pwd
+import user_auth.utils as utils
 
-SALT_LEN = 256
+import data.users as usr
 
 
-def signup(email: str, pw: str, fname: str, lname: str) -> str:
+def signup(email: str,
+           pw: str,
+           fname: str,
+           lname: str,
+           org: str = None) -> str:
     """
+    Create user.
 
     Parameters
     ----------
@@ -22,6 +25,8 @@ def signup(email: str, pw: str, fname: str, lname: str) -> str:
         User's first name.
     lname: str
         User's last name
+    org: str
+        User's organization
     Returns
     -------
     auth_key: str
@@ -32,29 +37,23 @@ def signup(email: str, pw: str, fname: str, lname: str) -> str:
     UserAlreadyExists
     """
     _check_if_exists(email)
-    _create_user(email, pw, fname, lname)
+    _create_user(email, pw, fname, lname, org)
     return login(email, pw)
 
 
-def _check_if_exists(email: str) -> None:
-    if User.get(email):
+def _check_if_exists(email: str):
+    if usr.user_exists(email):
         raise UserAlreadyExists("A user with that email already exists.")
 
 
-def _gen_salt() -> str:
-    alphanum = string.ascii_letters + string.digits
-    return ''.join(secrets.choice(alphanum) for _ in range(SALT_LEN))
-
-
-def _create_user(email: str, pw: str, fname: str, lname: str) -> None:
+def _create_user(email: str,
+                 pw: str,
+                 fname: str,
+                 lname: str,
+                 org: str = None) -> None:
     """
     Creates a user with a hashed password.
     """
-    salt = _gen_salt()
-    User(
-        email=email.lower(),
-        first_name=fname,
-        last_name=lname,
-        password=hash_pw(salt, pw),
-        salt=salt
-    ).save()
+    salt = utils.gen_salt()
+    usr.create_user(email.lower(), fname, lname,
+                    pwd.hash_str_and_salt(pw, salt), salt, org)

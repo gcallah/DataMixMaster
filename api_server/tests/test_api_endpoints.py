@@ -1,0 +1,339 @@
+# Copyright © 2020 API MixMaster LLC. All rights reserved.
+
+"""
+This file contains the tests for our app's endpoints.
+"""
+import copy
+import os
+from http import HTTPStatus
+from http.client import OK, NOT_FOUND, FORBIDDEN, NOT_ACCEPTABLE
+import html5lib
+import csv
+import random
+from io import StringIO
+
+import pytest
+
+import common.time_fmts as tfmt
+from common.params import API_IDS, KOUKOU_API, START_DATE, END_DATE
+
+import data.apis as apis
+import data.reports as rpts
+
+import datasource.freq as frq
+import datasource.data_source_repo as dsrc_repo
+import datasource.missing_data as md
+
+import api_server.api_endpoints as ep
+
+NON_EXISTENT_API = -1
+
+TEST_CLIENT = ep.app.test_client()
+
+TRAVIS = os.environ.get('TRAVIS', False)
+
+
+@pytest.fixture(scope='function')
+def api():
+    """
+    Creates an active API for the tests. Deletes it after the test is finished.
+    Also deletes it to start, in case a test crashed.
+    """
+    apis.del_api(apis.TEST_API_ID)
+    apis.create_test_api()
+    dsrc_repo.load_data_source(apis.TEST_API_ID)
+    yield
+    apis.del_api(apis.TEST_API_ID)
+
+
+def test_hello():
+    """
+    See if Hello works.
+    """
+    resp_json = TEST_CLIENT.get(ep.HELLO).get_json()
+    assert isinstance(resp_json['message'], str)
+
+
+def test_endpoints():
+    """
+    Test that we can call the "endpoints" endpoint.
+    """
+    resp = TEST_CLIENT.get(f'{ep.ENDPOINTS}/{ep.LIST}')
+    resp_json = resp.get_json()
+    for endpt in ep.VALID_ENDPOINTS:
+        assert endpt in resp_json[ep.ENDPOINT_STR]
+
+
+def test_endpoints_map():
+    """
+    Test that the endpoint map is a dictionary.
+    """
+    resp_json = TEST_CLIENT.get(f'{ep.ENDPOINTS}/{ep.MAP}').get_json()
+    assert isinstance(resp_json[ep.EP_MAP], dict)
+
+
+def test_keytypes_map():
+    """
+    Test that the keytype map is a dictionary.
+    """
+    resp_json = TEST_CLIENT.get(f'{ep.KEY_TYPES_W_NS}/{ep.MAP}').get_json()
+    assert isinstance(resp_json[ep.KEYTYPE_MAP], dict)
+
+
+def test_missing_data_map():
+    resp_json = TEST_CLIENT.get(f'{ep.MISSING_DATA_W_NS}/{ep.MAP}').get_json()
+    for mdata in resp_json[ep.MISSING_DATA_MAP]:
+        assert md.is_valid_md_handling(mdata)
+
+
+STYPE_MAP_EP = f'{ep.STYPES_W_NS}/{ep.MAP}'
+# we need a good test db with known values in it, but for
+# now, we can use these:
+YEARLY_DS = KOUKOU_API
+MONTHLY_DS = '138'
+QUARTERLY_DS = 'GFDEGDQ188S'
+
+
+def test_freqs_map():
+    resp_json = TEST_CLIENT.get(f'{STYPE_MAP_EP}').get_json()
+    for st in resp_json[ep.STYPE_MAP]:
+        assert frq.is_valid_freq(st)
+
+
+def test_freqs_map_w_1_freq():
+    """
+    If we have one ID, only that data set's freq should be included.
+    """
+    resp_json = TEST_CLIENT.get(f'{STYPE_MAP_EP}?api_ids={YEARLY_DS}').get_json()
+    for freq in resp_json[ep.STYPE_MAP]:
+        assert freq == dsrc_repo.get_ds_freq(YEARLY_DS)
+
+
+def test_freqs_map_w_many_freqs():
+    """
+    If we have one ID, only that data set's freq should be included.
+    """
+    DS_IDS = [YEARLY_DS, MONTHLY_DS, QUARTERLY_DS]
+    ds_id_str = ''
+    correct_freqs = []
+    for ds_id in DS_IDS:
+        correct_freqs.append(dsrc_repo.get_ds_freq(ds_id))
+        ds_id_str += f'{ds_id},'
+
+    resp_json = TEST_CLIENT.get(f'{STYPE_MAP_EP}?api_ids={ds_id_str}').get_json()
+    for freq in resp_json[ep.STYPE_MAP]:
+        assert freq in correct_freqs
+
+
+def test_apis_summary_list(api):
+    """
+    Test returning an API list.
+    """
+    resp = TEST_CLIENT.get(f'{ep.APIS}/{ep.LIST}')
+    resp_json = resp.get_json()
+    assert isinstance(resp_json[ep.API_PRE], list)
+    assert len(resp_json) > 0  # should have at least 1 ds!
+
+
+def test_api_not_found():
+    """
+    Check if user selected API that doesn't exist raises an error.
+    """
+    result = TEST_CLIENT.get(f'{ep.CREATE_RPT_W_NS}?{API_IDS}={NON_EXISTENT_API}')
+    assert result.status_code != OK
+
+
+def test_get_api_data(api):
+    """
+    Test that we can fetch the "raw" data from a data source.
+    """
+    resp = TEST_CLIENT.get(f'{ep.APIS}/{ep.DATA}/{KOUKOU_API}')
+    assert resp.status_code == OK
+
+
+def test_get_api_info(api):
+    """
+    Test that we can fetch the info about a data source.
+    """
+    resp = TEST_CLIENT.get(f'{ep.APIS}/{KOUKOU_API}')
+    assert resp.status_code == OK
+
+
+def test_get_api_by_id(api):
+    """
+    Test that we can fetch from a single api from GET /fetch_data
+    We are getting rate throttled sometimes, so:
+    """
+    if TRAVIS:
+        assert True
+    else:
+        resp = TEST_CLIENT.get(f'{ep.CREATE_RPT_W_NS}?{API_IDS}={KOUKOU_API}')
+        assert resp.status_code == OK
+
+
+def test_get_date_range():
+    resp = TEST_CLIENT.get(f'{ep.DATE_RANGE_W_NS}?{API_IDS}={KOUKOU_API}')
+    assert resp.status_code == OK
+    resp_json = resp.get_json()
+    assert ep.DATE_RANGE_NM in resp_json
+    start_date = resp_json[ep.DATE_RANGE_NM][START_DATE]
+    end_date = resp_json[ep.DATE_RANGE_NM][END_DATE]
+    assert start_date is None or tfmt.is_valid_date(start_date)
+    assert end_date is None or tfmt.is_valid_date(end_date)
+
+
+def test_list_users():
+    """
+    Test listing users.
+    I friggin' hard-coded the auth-key for the moment!
+    Very bad! Must devise new method.
+    But the whole auth_key system must be designed, so fixing this
+    will be part of that.
+    """
+    url = f'{ep.USER_LIST_W_NS}?{ep.AUTH_KEY}=Come%20on%2C%20Beanie!'
+    resp = TEST_CLIENT.get(url)
+    assert resp.status_code == OK
+
+
+def test_list_users_bad_auth():
+    """
+    """
+    url = f'{ep.USER_LIST_W_NS}?{ep.AUTH_KEY}=Bad%20pass%20phrase!'
+    resp = TEST_CLIENT.get(url)
+    assert resp.status_code == FORBIDDEN
+
+
+def test_add_recip():
+    add_flds = {
+        ep.USER_ID: 'gcallah@mac.com',
+        ep.RECIP_EMAIL: 'fred@sunsetpark.com',
+    }
+    resp = TEST_CLIENT.post(ep.ADD_RECIP_W_NS, json=add_flds)
+    assert resp.status_code == OK
+
+
+def test_replace_recips():
+    replace_flds = {
+        ep.USER_ID: 'gcallah@mac.com',
+        ep.NEW_RECIPS: 'fred@sunsetpark.com,',
+    }
+    resp = TEST_CLIENT.post(ep.REPLACE_RECIPS_W_NS, json=replace_flds)
+    assert resp.status_code == OK
+
+
+def test_add_recip_bad_user():
+    add_flds = {
+        ep.USER_ID: 'bad_user@bad_url.com',
+        ep.RECIP_EMAIL: 'fred@sunsetpark.com',
+    }
+    resp = TEST_CLIENT.post(ep.ADD_RECIP_W_NS, json=add_flds)
+    assert resp.status_code == NOT_ACCEPTABLE
+
+
+def test_csv_fetch(api):
+    if TRAVIS:
+        assert True
+    else:
+        resp = TEST_CLIENT.get(f'{ep.CREATE_RPT_W_NS}?{API_IDS}={KOUKOU_API}&fmt=csv')
+        assert resp.status_code == OK
+        f = StringIO(str(resp.get_data()))
+        # let's try to run it through the csv reader:
+        reader = csv.reader(f)
+        for row in reader:
+            assert isinstance(row, list)
+
+
+def test_html_fetch(api):
+    if TRAVIS:
+        assert True
+    else:
+        resp = TEST_CLIENT.get(f'{ep.CREATE_RPT_W_NS}?{API_IDS}={KOUKOU_API}&fmt=html')
+        assert resp.status_code == OK
+        parser = html5lib.HTMLParser(strict=True)
+        # The parser will raise an exception for bad HTML, no need for assertion.
+        parser.parse(resp.get_data())
+
+
+@pytest.mark.skip("We have to handle the fact the mongo object IDs "
+                  + "are not JSON serializable.")
+def test_get_apis_by_subset(api):
+    """
+    Test that we can fetch APIs that belong to a subset.
+    """
+    resp = TEST_CLIENT.get(f'{ep.APIS}?{ep.SUBSET}={apis.TEST_SUBSET}')
+    api_dict = resp.get_json()
+    assert len(api_dict) > 0
+    for api_id in api_dict:
+        assert api_dict[api_id][apis.SUBSET][apis.TEST_SUBSET] == 1
+
+
+def test_save_report():
+    """
+    Tests a successful login.
+    """
+    rpt_flds = {
+        rpts.USER: 'gcallah@mac.com',
+        rpts.QRY_PARAMS: 'api_ids=200',
+    }
+    resp = TEST_CLIENT.post(ep.SAVE_RPT_W_NS, json=rpt_flds)
+    assert resp.status_code == HTTPStatus.OK
+
+
+# big enough we're never going to get it twice in our lives:
+BIG_INT = 1000000000
+
+
+def gen_email():
+    return f'name{str(random.randint(0, BIG_INT))}@erols.com'
+
+
+def test_404():
+    """
+    Tests that we properly return a 404 status code if a url we don't support
+    was called.
+    """
+    resp = TEST_CLIENT.get('/aCrazyURLWeWouldNeverUseForOurSite')
+    assert resp.status_code == NOT_FOUND
+
+
+def create_user():
+    """
+    Creates a user and returns the user's email.
+    """
+    signup_flds = copy.deepcopy(ep.SAMPLE_SIGNUP_FLDS)
+    email = gen_email()
+    signup_flds[ep.EMAIL] = email
+    ep.signup(signup_flds)
+    return email
+
+
+def test_login_success():
+    """
+    Tests if a login that ought to be good is successful.
+    """
+    email = create_user()
+    login_flds = {
+        ep.EMAIL: email,
+        ep.PASSWORD: ep.SAMPLE_PASSWORD,
+    }
+    resp = TEST_CLIENT.post(ep.LOGIN_W_NS, json=login_flds)
+    assert resp.status_code == HTTPStatus.OK
+
+
+def test_login_failure():
+    """
+    Tests a successful login.
+    """
+    email = create_user()
+    login_flds = {
+        ep.EMAIL: email,
+        ep.PASSWORD: 'incorrect_password',
+    }
+    resp = TEST_CLIENT.post(ep.LOGIN_W_NS, json=login_flds)
+    assert resp.status_code == HTTPStatus.UNAUTHORIZED
+
+
+@pytest.mark.skip("Need to mock out testing stripe calls.")
+def test_create_checkout_session():
+    resp = TEST_CLIENT.post(ep.CHECKOUT_SESSION)
+    assert resp.status_code == HTTPStatus.SEE_OTHER

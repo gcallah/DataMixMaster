@@ -1,0 +1,1092 @@
+# Copyright 2020 API MixMaster LLC. All rights reserved.
+"""
+This module contains all of our endpoints, and their documentation.
+We are cutting over from using `stype` to using `freq` to name our
+frequency variables. This module still uses `stype` where the clients
+depend upon that, but has cut over where they don't.
+"""
+import os
+from http import HTTPStatus
+import json
+
+from flask import (
+    Flask, request, make_response, redirect,
+)
+from flask_cors import CORS
+import flask_restx as frx
+from flask_restx import Resource, Api, fields, Namespace
+import werkzeug.exceptions as wz
+from werkzeug.routing import Rule
+
+import dashboards.sfa as sfa
+import dashboards.which_dash as wd
+import user_auth as ua
+import user_auth.interface as uai
+import subscription as sb
+
+import common.params as prms
+from exceptions.exceptions import ExceptionWithCodeAndMsg, APINotFoundError
+from common.log import log_info
+
+import data.apis as apis
+import data.auth as auth
+import data.utils.api_summary as apisum
+import data.reports as rpts
+import data.users as usr
+
+import datasource.domain as dom
+import datasource.freq as frq
+import datasource.primary_key as pk
+import datasource.ds_adder as adder
+import datasource.data_fmts as dfmt
+import datasource.data_repo as repo
+import datasource.data_source_repo as dsrc_repo
+import datasource.country_repo as cnt_repo
+import datasource.missing_data as md
+import datasource.sort_order as sord
+
+import report.data_set as ds
+import report.rpt_params as rparam
+
+import api_server.api_common as acmn
+from api_server.client import get_page
+import api_server.run_query as rq
+
+app = Flask(__name__, static_folder=wd.STATIC_DIR)
+app.config['RESTX_ERROR_404_HELP'] = False
+app.config['JSON_SORT_KEYS'] = False
+
+AUTH_KEY = ua.AUTH_KEY
+USER_ID = ua.USER_ID
+
+SWAG_AUTH_TYPE_FIELD = 'type'
+SWAG_AUTH_TYPE = 'apiKey'
+SWAG_AUTH_LOC_FIELD = 'in'
+SWAG_AUTH_LOC = 'in'
+SWAG_AUTH_NM_FIELD = 'name'
+authorizations = {
+    AUTH_KEY: {
+        SWAG_AUTH_TYPE_FIELD: SWAG_AUTH_TYPE,
+        SWAG_AUTH_LOC_FIELD: SWAG_AUTH_LOC,
+        SWAG_AUTH_NM_FIELD: ua.AUTH_KEY
+    }
+}
+
+CORS(app)
+api = Api(app, authorizations=authorizations)
+
+DEF_PORT = 8000
+LOCAL_HOST = '127.0.0.1'
+
+ENDPOINT_STR = "Available endpoints"
+PROJ_DIR = os.getenv('PROJ_DIR', default='')
+
+REQ_API_FLDS = [ds.NAME, ds.DESCR, ds.DTYPE, ds.STYPE, ds.OUR_HDRS,
+                ds.API_RESP_HDRS, ds.COLS, ds.DATA]
+
+# Endpoint constants
+EMAIL = ua.EMAIL
+PASSWORD = ua.PASSWORD
+LIST = 'list'
+MAP = 'map'
+REFRESH = 'refresh'
+DATA = 'data'
+DATE_RANGE = rparam.DATE_RANGE
+STYPES = rparam.STYPES
+ADD = 'add'
+REPLACE = 'replace'
+CREATE = 'create'
+RETRIEVE = 'retrieve'
+SAVE = 'save'
+FORM = 'form'
+SIGNUP = '/signup'
+LOGIN = '/login'
+PW_RESET_TOK = '/pw_reset_token'
+RESET_PW = '/reset_pw'
+VALID_KEY = '/valid_key'
+RPT_RECIPS = usr.RPT_RECIPS
+ADD_RECIP = f'/{RPT_RECIPS}/{ADD}'
+REPLACE_RECIPS = f'/{RPT_RECIPS}/{REPLACE}'
+LIST_RECIPS = f'/{RPT_RECIPS}/{LIST}'
+APISEARCH = '/search'
+CATS = '/Categories'
+TEST_API = '/TestAPI/'
+COUNTRIES = '/Countries'
+KEY_TYPES = '/KeyTypes'
+DOMAINS = '/Domains'
+MDATA_EP = '/MissingData'
+HELLO = '/hello'
+CHECKOUT_SESSION = f'/checkout_session/{CREATE}'
+PAY_PROV_WEBHOOK = '/pay_prov_webhook'
+CUSTOMER_PORTAL = f'/customer_portal_session/{CREATE}'
+DASHBOARD = '/dashboard'
+CREATE_API = f'/{CREATE}'
+API_FORM = f'/{FORM}'
+FMT = 'fmt'
+FMT_DESCR = f'Valid formats: {dfmt.get_valid_fmts()}, default: json'
+# prefix in JSON return:
+API_PRE = 'APIs'
+MESSAGE = 'message'
+
+# Endpoint categories
+PAYMENT = 'payment'
+API_TYPES = 'api_types'
+ACCOUNT = 'account'
+ADD_API = 'add_api'
+APIS = 'APIs'
+REPORT = 'report'
+ENDPOINTS = 'endpoints'
+ADMIN = 'admin'
+
+admin = Namespace(ADMIN, 'Admin')
+api.add_namespace(admin)
+payment = Namespace(PAYMENT, 'Payments')
+api.add_namespace(payment, path='')
+api_types = Namespace(API_TYPES, 'API type info')
+api.add_namespace(api_types)
+account = Namespace(ACCOUNT, 'User Accounts')
+api.add_namespace(account)
+# dashboard = Namespace('dashboard', 'Dashboards')
+# api.add_namespace(dashboard)
+add_api = Namespace(ADD_API, 'Adding APIs')
+api.add_namespace(add_api)
+api_data = Namespace(APIS, 'Getting info about APIs')
+api.add_namespace(api_data)
+report = Namespace(REPORT, 'Specifying and creating a report')
+api.add_namespace(report)
+endpoints = Namespace(ENDPOINTS, 'Getting data about our endpoints.')
+api.add_namespace(endpoints)
+
+# Now add the namespace (NS) to the endpoints:
+# We must sort out why some of these need a / and some don't!
+USER_LIST_W_NS = f'/{ACCOUNT}/{LIST}'
+SIGNUP_W_NS = f'/{ACCOUNT}{SIGNUP}'
+LOGIN_W_NS = f'/{ACCOUNT}{LOGIN}'
+PW_RESET_TOK_W_NS = f'/{ACCOUNT}{PW_RESET_TOK}'
+RESET_PW_W_NS = f'/{ACCOUNT}{RESET_PW}'
+VALID_KEY_W_NS = f'/{ACCOUNT}{VALID_KEY}'
+ADD_RECIP_W_NS = f'/{ACCOUNT}/{RPT_RECIPS}/{ADD}'
+REPLACE_RECIPS_W_NS = f'/{ACCOUNT}/{RPT_RECIPS}/{REPLACE}'
+LIST_RECIP_W_NS = f'/{ACCOUNT}/{RPT_RECIPS}/{LIST}'
+CREATE_RPT_W_NS = f'/{REPORT}/{CREATE}'
+SAVE_RPT_W_NS = f'/{REPORT}/{SAVE}'
+RETRIEVE_RPT_W_NS = f'/{REPORT}/{RETRIEVE}'
+RPT_FORM_W_NS = f'/{REPORT}/{FORM}'
+CATS_W_NS = f'/{API_TYPES}{CATS}'
+COUNTRIES_W_NS = f'/{API_TYPES}{COUNTRIES}'
+KEY_TYPES_W_NS = f'/{API_TYPES}{KEY_TYPES}'
+STYPES_W_NS = f'/{API_TYPES}/{STYPES}'
+DATE_RANGE_W_NS = f'/{APIS}/{DATE_RANGE}'
+MISSING_DATA_W_NS = f'/{API_TYPES}{MDATA_EP}'
+CREATE_API_W_NS = f'/{ADD_API}{CREATE_API}'
+API_FORM_W_NS = f'/{ADD_API}{API_FORM}'
+API_FORM_LIST_W_NS = f'/{ADD_API}{API_FORM}/{LIST}'
+
+# For the frontend:
+ENDPOINTS_MAP = {
+    # These first two are being re-considered:
+    'QueryForm': '/query/form',
+    'APIs': f'/{APIS}',
+    'AddAPI-form': API_FORM_W_NS,
+    'AddAPI-form-list': API_FORM_LIST_W_NS,
+    'CreateAPI': CREATE_API_W_NS,
+    'Search': APISEARCH,
+    'Categories': CATS_W_NS,
+    'Countries': COUNTRIES_W_NS,
+    'Login': LOGIN_W_NS,
+    'Signup': SIGNUP_W_NS,
+    'AuthKey': VALID_KEY_W_NS,
+    'AddRecip': ADD_RECIP_W_NS,
+    'ReplaceRecip': REPLACE_RECIPS_W_NS,
+    'ListRecips': LIST_RECIP_W_NS,
+    'ResetTok': PW_RESET_TOK_W_NS,
+    'ResetPW': RESET_PW_W_NS,
+    'STypes': f'{STYPES_W_NS}/{MAP}',
+    'MissingData': f'{MISSING_DATA_W_NS}/{MAP}',
+    'CreateReport': CREATE_RPT_W_NS,
+    'ReportForm': RPT_FORM_W_NS,
+    'DateRange': DATE_RANGE_W_NS,
+    'RetrieveReport': RETRIEVE_RPT_W_NS,
+    'SaveReport': SAVE_RPT_W_NS,
+}
+
+# The following is for our tests... don't put an endpoint
+# in here if you don't mean to test it:
+VALID_ENDPOINTS = [SIGNUP_W_NS, LOGIN_W_NS, CREATE_RPT_W_NS, HELLO,
+                   CATS_W_NS, f'{STYPES_W_NS}/{LIST}']
+
+SUCCESS = 0
+TEST_JSON = 'api_server/test.json'
+
+
+def get_req_headers():
+    return dict(request.headers)
+
+
+@admin.route(f'/{REFRESH}')
+class Refresh(Resource):
+    """
+    Refresh the data caches.
+    """
+    def post(self):
+        repo.refresh_all()
+        dsrc_repo.refresh_all()
+        return {MESSAGE: 'Data repos refreshed!'}
+
+
+@api.route(TEST_API)
+class TestAPI(Resource):
+    """
+    An endpoint to use for testing API fetching code.
+    """
+    def get(self):
+        """
+        Responds with contents of TEST_JSON.
+        Used for KouKou internal testing.
+        """
+        json_file = open(TEST_JSON, 'r')
+        json_str = json_file.read()
+        json_file.close()
+        json_data = json.loads(json_str)
+        return json_data
+
+
+@api.route(HELLO)
+class Hello(Resource):
+    """
+    A simple endpoint to ping and see if the server is running.
+    """
+    def get(self):
+        """
+        Responds with {MESSAGE: "Hello, World!"}
+        """
+        return {MESSAGE: "Hello, World!"}
+
+    def post(self):
+        """
+        Just testing having post and get in the same class.
+        """
+        return {MESSAGE: "Hello, World!"}
+
+
+EP_MAP = 'Endpoint Map'
+
+
+@endpoints.route(f'/{MAP}')
+class EndpointsMap(Resource):
+    """
+    A mapping of names to endpoints for the front end.
+    """
+    def get(self):
+        """
+        Returns a map of meaningful names for endpoints to URLs.
+        """
+        return {EP_MAP: ENDPOINTS_MAP}
+
+
+@endpoints.route(f'/{LIST}')
+class Endpoints(Resource):
+    """
+    This endpoint lists all of our endpoints.
+    For this endpoint only, it is OK to have lots of code in here, since
+    this endpoint deals with endpoints.
+    """
+    def get(self):
+        """
+        List our endpoints and their documentation.
+        """
+        invalid_rules = [
+            "/",
+            "/swagger.json",
+            "/swaggerui/<path:filename>",
+            "/static/<path:filename>"
+        ]
+
+        rules = list(rule for rule in app.url_map.iter_rules())
+        rules = filter(lambda r: r.rule not in invalid_rules, rules)
+
+        endpoints = dict()
+        for rule in rules:
+            endpoints[rule.rule] = self._rule_docs(rule)
+
+        return {ENDPOINT_STR: endpoints}
+
+    @staticmethod
+    def _rule_docs(rule: Rule):
+        """
+        For the given rule, assemble all supported HTTP methods and their
+        documentation.
+        """
+        rule_class = app.view_functions[rule.endpoint].view_class
+        methods = list(app.view_functions[rule.endpoint].methods)
+        methods = map(lambda x: x.lower(), methods)
+
+        method_dict = {}
+        for m in methods:
+            rule_func = getattr(rule_class, m)
+            doc = rule_func.__doc__.strip() if rule_func.__doc__ else None
+            method_dict[m] = doc
+
+        return method_dict
+
+
+@payment.route(PAY_PROV_WEBHOOK)
+class PayProvWebhook(frx.Resource):
+    """
+    Webhook for our payment provider's use.
+    """
+    def post(self):
+        return sb.pay_prov_webhook(
+            request.headers,
+            request.get_data(as_text=True)
+        )
+
+
+CUSTOMER_PORTAL_FIELDS = api.model('CustomerPortal', {
+    sb.USER_EMAIL: fields.String,
+})
+
+
+@payment.route(CUSTOMER_PORTAL)
+class CustomerPortal(frx.Resource):
+    """
+    For handling our customer portal.
+    """
+    @api.expect(CUSTOMER_PORTAL_FIELDS)
+    def post(self):
+        """
+        Redirects to our payment provider's customer portal page.
+        """
+        ua.valid_key(get_req_headers())
+        return sb.redirect_to_customer_portal(request.json)
+
+
+checkout_session_fields = api.model('CheckoutSession', {
+    sb.USER_EMAIL: fields.String,
+    sb.TIER_ID: fields.Integer,
+})
+
+
+@payment.route(CHECKOUT_SESSION)
+class CheckoutSession(Resource):
+    """
+    For creating a Stripe checkout session.
+    """
+    @api.doc(security=ua.AUTH_KEY)
+    @api.expect(checkout_session_fields)
+    def post(self):
+        ua.valid_key(get_req_headers())
+        return sb.redirect_to_pay_prov(request.json)
+
+
+signup_fields = api.model('SignUp', {
+    EMAIL: fields.String,
+    PASSWORD: fields.String,
+    ua.FIRST_NAME: fields.String,
+    ua.LAST_NAME: fields.String,
+    ua.ORG: fields.String
+})
+
+
+SAMPLE_PASSWORD = 'valid_password'
+
+
+SAMPLE_SIGNUP_FLDS = {
+    EMAIL: 'valid_email@validurl.com',
+    PASSWORD: SAMPLE_PASSWORD,
+    ua.FIRST_NAME: 'George',
+    ua.LAST_NAME: 'Stephanopolous',
+    ua.ORG: 'Your Company',
+}
+
+
+def signup(req_json):
+    """
+    Little func to share with tests.
+    """
+    return ua.signup(req_json)
+
+
+@account.route(f'/{LIST}')
+class ListUsers(Resource):
+    """
+    This endpoint lists all our users.
+    """
+    @api.doc(params={ua.AUTH_KEY: 'Authorization key'})
+    @api.response(HTTPStatus.OK, 'Success')
+    @api.response(HTTPStatus.FORBIDDEN, 'Forbidden')
+    def get(self):
+        args = acmn.get_args_from_req(request)
+        if auth.phrase_ok(type(self).__name__, args.get(AUTH_KEY, '')):
+            return usr.list_users()
+        else:
+            raise wz.Forbidden('You are not allowed access to this feature.')
+
+
+@account.route(SIGNUP)
+class SignUp(Resource):
+    """
+    For signing up a user.
+    """
+    @api.expect(signup_fields)
+    def post(self):
+        """
+        Create user and return an auth key.
+        """
+        return signup(request.json)
+
+
+login_fields = api.model('Login', {
+    ua.EMAIL: fields.String,
+    PASSWORD: fields.String
+})
+
+
+@account.route(LOGIN)
+class Login(Resource):
+    """
+    For user login.
+    """
+    @api.expect(login_fields)
+    def post(self):
+        """
+        Login and return an auth key.
+        """
+        if auth := ua.login(request.json):
+            return auth
+        else:
+            raise wz.Unauthorized("Your email or password is invalid.")
+
+
+req_pw_reset_fields = api.model('RequestPasswordReset', {
+    ua.EMAIL: fields.String
+})
+
+
+@account.route(PW_RESET_TOK)
+class ReqPwReset(Resource):
+    """
+    Handles requests for a token to reset a user's password.
+    """
+    @api.expect(req_pw_reset_fields)
+    @api.response(HTTPStatus.OK, 'Success')
+    @api.response(HTTPStatus.NOT_ACCEPTABLE, 'Not acceptable')
+    def post(self):
+        """
+        Sends password reset link to user.
+        """
+        try:
+            return ua.pw_reset_tok(request.json)
+        except Exception as err:
+            raise wz.NotAcceptable(f'Password reset error: {str(err)}')
+
+
+reset_pw_fields = api.model('ResetPassword', {
+    USER_ID: fields.String,
+    ua.PW_RESET_TOK: fields.String,
+    ua.NEW_PW: fields.String,
+})
+
+
+@account.route(RESET_PW)
+class ResetPw(Resource):
+    """
+    Code for resetting a password.
+    """
+    @api.expect(reset_pw_fields)
+    @api.response(HTTPStatus.OK, 'Success')
+    @api.response(HTTPStatus.NOT_ACCEPTABLE, 'Not acceptable')
+    def patch(self):
+        """
+        Resets the user's password if they have a valid token.
+        """
+        try:
+            return uai.reset_pw(request.json)
+        except Exception as err:
+            raise wz.NotAcceptable(f'Password reset error: {str(err)}')
+
+
+@account.route(VALID_KEY)
+class ValidKey(Resource):
+    """
+    Indicates whether the provided auth key is valid.
+    """
+    @api.doc(security=AUTH_KEY)
+    def get(self):
+        """
+        If the headers contain a valid key, responds with 200-OK;
+        401-unauthorized otherwise.
+        """
+        return ua.valid_key(get_req_headers())
+
+
+RECIP_EMAIL = 'recip_email'
+add_recip_fields = api.model('AddRecip', {
+    USER_ID: fields.String,
+    RECIP_EMAIL: fields.String,
+})
+
+
+@account.route(ADD_RECIP)
+class AddRecip(Resource):
+    """
+    Add a report recipient to a user's account.
+    """
+    @api.expect(add_recip_fields)
+    @api.response(HTTPStatus.OK, 'Success')
+    @api.response(HTTPStatus.NOT_ACCEPTABLE, 'Not acceptable')
+    def post(self):
+        user_id = request.json[USER_ID]
+        new_recip = request.json[RECIP_EMAIL]
+        if not usr.add_rpt_recip(user_id, new_recip):
+            raise wz.NotAcceptable(f'No such user: {user_id=}')
+
+
+NEW_RECIPS = 'new_recips'
+replace_recips_fields = api.model('ReplaceRecips', {
+    USER_ID: fields.String,
+    NEW_RECIPS: fields.String,
+})
+
+
+@account.route(REPLACE_RECIPS)
+class ReplaceRecips(Resource):
+    """
+    Add a report recipient to a user's account.
+    """
+    @api.expect(replace_recips_fields)
+    @api.response(HTTPStatus.OK, 'Success')
+    @api.response(HTTPStatus.NOT_ACCEPTABLE, 'Not acceptable')
+    def post(self):
+        user_id = request.json[USER_ID]
+        new_recips_str = request.json[NEW_RECIPS]
+        new_recips = acmn.list_from_sep_args(new_recips_str)
+        print(f'{new_recips=}')
+        if not usr.replace_rpt_recips(user_id, new_recips):
+            raise wz.NotAcceptable(f'No such user: {user_id=}')
+
+
+@account.route(f'{LIST_RECIPS}/<user_id>')
+class ListRecips(Resource):
+    """
+    Add a report recipient to a user's account.
+    """
+    @api.response(HTTPStatus.OK, 'Success')
+    @api.response(HTTPStatus.NOT_FOUND, 'Not found')
+    def get(self, user_id):
+        recips = usr.get_rpt_recips(user_id)
+        if recips is None:
+            raise wz.NotFound(f'{user_id=} not found')
+        else:
+            return recips
+
+
+@api.route(f'/{sfa.SFA_DIR}')
+@api.route(f'/{sfa.SFA_DIR}/<path:path>')
+class SFAHome(Resource):
+    """
+    Our class for handling static web pages served from our flaskrestx server.
+    """
+    def get(self, path=None):
+        """
+        Return a page from the sfa dashboard.
+        """
+        if not path:
+            return redirect(f'{DASHBOARD}/{wd.DEF_PAGE}')
+        return redirect(f'{DASHBOARD}/{path}')
+
+
+@api.route(f'{DASHBOARD}')
+@api.route(f'{DASHBOARD}/<path:path>')
+class Dashboard(Resource):
+    """
+    Our class for handling static web pages served from our flaskrestx server.
+    """
+    def get(self, path=None):
+        """
+        Return a page from a dashboard.
+        """
+        if not path:
+            return redirect(f'{DASHBOARD}/{wd.DEF_PAGE}')
+        return make_response(
+            wd.get_page(
+                topdir=PROJ_DIR,
+                path=path
+            ).read_bytes()
+        )
+
+
+@api_types.route(CATS)
+@api_types.route(f'{CATS}/{MAP}')
+class CatMap(Resource):
+    """
+    This endpoint lists all data source categories, mapped
+    by cat_code.
+    """
+    def get(self):
+        """
+        Returns our data source categories as a dictionary.
+        """
+        return repo.fetch_cats()
+
+
+@api_types.route(f'{CATS}/{LIST}')
+class CatList(Resource):
+    """
+    This endpoint lists all data source categories.
+    """
+    def get(self):
+        """
+        Returns our data source categories as a list.
+        """
+        return {"Categories": repo.fetch_cats(fmt=repo.LIST)}
+
+
+@api_types.route(f'{CATS}/{REFRESH}')
+class CatRefresh(Resource):
+    """
+    This endpoint lists all data source categories.
+    """
+    def put(self):
+        """
+        Returns our data source categories as a list.
+        """
+        return repo.refresh_cats()
+
+
+@api_types.route(f'{COUNTRIES}/{MAP}')
+class CountryMap(Resource):
+    """
+    This endpoint lists all data source countries, mapping
+    ISO 3 country codes to country name.
+    """
+    def get(self):
+        """
+        Returns our data source countries as a dictionary.
+        """
+        return {"Countries": cnt_repo.fetch_countries()}
+
+
+@api_types.route(f'/{STYPES}/{LIST}')
+class Frequencies(Resource):
+    """
+    This endpoint lists all valid freqs: these are varieties of date
+    series our system can handle.
+    """
+    def get(self):
+        """
+        Returns a list of valid freqs.
+        """
+        return {"STypes": frq.get_valid_freqs()}
+
+
+STYPE_MAP = "SType Map"
+
+
+@api_types.route(f'/{STYPES}/{MAP}')
+class FreqMap(Resource):
+    """
+    This endpoint maps valid freqs to their meaning in English.
+    We could add a `lang` param to get other languages.
+    """
+    @api.doc(params={prms.API_IDS: 'Optional, comma sep. list of API IDs'})
+    def get(self):
+        """
+        Returns a map of freqs to their meaning.
+        """
+        freq_map = frq.get_freq_map().copy()
+        args = acmn.get_args_from_req(request)
+        if prms.API_IDS in args:
+            seen_freqs = []
+            for dsrc_id in args[prms.API_IDS].split(','):
+                freq_id = dsrc_repo.get_ds_freq(dsrc_id)
+                seen_freqs.append(freq_id)
+            to_del = []
+            for freq_id in freq_map:
+                if freq_id not in seen_freqs:
+                    to_del.append(freq_id)
+            for freq_id in to_del:
+                del freq_map[freq_id]
+        return {STYPE_MAP: freq_map}
+
+
+MISSING_DATA_MAP = 'Missing Data Map'
+
+
+@api_types.route(f'{MDATA_EP}/{MAP}')
+class MissingDataMap(Resource):
+    """
+    This endpoint maps key types to their meaning in English.
+    We could add a `lang` param to get other languages.
+    """
+    def get(self):
+        """
+        Returns a map of missing data handlers to their meaning.
+        """
+        return {MISSING_DATA_MAP: md.get_missing_data_map()}
+
+
+KEYTYPE_MAP = 'KeyType Map'
+
+
+@api_types.route(f'{KEY_TYPES}/{MAP}')
+class KeyTypeMap(Resource):
+    """
+    This endpoint maps key types to their meaning in English.
+    We could add a `lang` param to get other languages.
+    """
+    def get(self):
+        """
+        Returns a map of key types to their meaning.
+        """
+        return {KEYTYPE_MAP: pk.get_key_type_map()}
+
+
+@api_types.route(f'{DOMAINS}/{LIST}')
+class Domains(Resource):
+    """
+    This endpoint lists all valid domains: these are
+    ways of interpolating and expanding data.
+    """
+    def get(self):
+        """
+        Returns a list of valid domains.
+        """
+        return {"Domains": dom.get_valid_domains()}
+
+
+# This is a sample: other fields are possible.
+# We do not validate against this model.
+NEW_DS_FLDS = api.model('AddNewDataSource', {
+    "auth_key": fields.String,
+    "name": fields.String,
+    "cat_code": fields.String,
+    "freq": fields.String,
+    "domain": fields.String,
+    "descr": fields.String,
+    "creator": fields.String,
+    "cite": fields.String,
+})
+
+
+@add_api.route(f'/{CREATE}/<source>')
+class AddNewDataSource(Resource):
+    """
+    Add a new data source to the db.
+    """
+    @api.response(HTTPStatus.OK, 'Success')
+    @api.response(HTTPStatus.FORBIDDEN, 'Forbidden')
+    @api.response(HTTPStatus.NOT_ACCEPTABLE, 'Not acceptable')
+    @api.expect(NEW_DS_FLDS)
+    def put(self, source):
+        """
+        Add a new data source.
+        Should be idempotent!
+        The model offered is only a sample: other fields are possible.
+        """
+        new_dsrc = None
+        jdata = request.json
+        try:
+            new_dsrc = adder.from_dict(source, jdata)
+        except Exception as err:
+            raise wz.NotAcceptable(f'Data source initialization error: {err=}')
+        # to_db should be wrapped into repo code!
+        ret = new_dsrc.to_db(pass_phrase=jdata[adder.AUTH_KEY])
+        if ret == adder.NO_PERMISSION:
+            raise wz.Forbidden("You don't have permission to "
+                               + "create this data source.")
+
+        elif ret != SUCCESS:
+            raise wz.NotAcceptable("New data source not accepted.")
+        print(f'Adding {new_dsrc.get_id()=} to repo.')
+        dsrc_repo.add_data_source(new_dsrc.to_json())
+        return {MESSAGE: 'Data source added!'}
+
+
+@add_api.route(f'/{FORM}/{LIST}')
+class ListAPIForms(Resource):
+    """
+    What types of APIs can a user add?
+    Find out here!
+    """
+    def get(self):
+        return {'Add APIs Menu':
+                adder.get_source_map()}
+
+
+@add_api.route(f'{API_FORM}/<source>')
+class APIForm(Resource):
+    """
+    Fetches form for creating a new API.
+    """
+    def get(self, source):
+        """
+        Fetches form for creating a new API.
+        """
+        return {
+            "Add API form": adder.get_form_flds(source),
+        }
+
+
+CAT = 'cat'
+SUBSET = 'subset'
+
+
+@api_data.route('')
+class APIs(Resource):
+    """
+    This endpoint lists all available external APIs.
+    If `cat` is present get APIs only for that category.
+    If `subset` is present get APIs only for that subset.
+    """
+    @api.doc(params={
+        CAT: "If not None, get just this category.",
+        SUBSET: "If not None, get APIs belonging to just this subset.",
+    })
+    @api.response(HTTPStatus.OK, 'Success')
+    @api.response(HTTPStatus.NOT_FOUND, 'Not Found')
+    def get(self):
+        """
+        Responds with a full listing of all active APIs, or
+        filtered by `CAT` and/or `SUBSET` if present.
+        """
+        args = acmn.get_args_from_req(request)
+        return dsrc_repo.get_data_sources(cat_code=args.get(CAT),
+                                          subset=args.get(SUBSET))
+
+
+@api_data.route(f'/{LIST}')
+class APISummary(Resource):
+    """
+    This endpoint summarizes all available external APIs.
+    """
+    @api.response(HTTPStatus.OK, 'Success')
+    @api.response(HTTPStatus.NOT_FOUND, 'Not Found')
+    def get(self):
+        """
+        Responds with summary information on all APIs.
+        """
+        return {API_PRE: apisum.get_summary()}
+
+
+@api_data.route('/<api_id>')
+class APIInfo(Resource):
+    """
+    Fetch our info about a data source.
+    """
+    def get(self, api_id):
+        """
+        Fetch our info about a data source.
+        """
+        data_src = dsrc_repo.get_data_source(api_id)
+        if data_src:
+            return {"API info": data_src.to_json()}
+        else:
+            raise wz.NotFound(f'No data source with {api_id=}')
+
+
+DATE_RANGE_NM = "Date Range"
+
+
+@api_data.route(f'/{DATE_RANGE}')
+class APIDates(Resource):
+    """
+    Find out start and end dates for a set of APIs.
+    """
+    @api.doc(params={prms.API_IDS: 'Comma separated list of data source IDs'})
+    def get(self):
+        """
+        Return start and end dates for a set of APIs.
+        A return a `None` means "use all dates."
+        """
+        args = acmn.get_args_from_req(request)
+        earliest_start = None
+        latest_end = None
+        for dsrc_id in args[prms.API_IDS].split(','):
+            start_date = dsrc_repo.get_ds_start_date(dsrc_id)
+            if earliest_start is None or start_date < earliest_start:
+                earliest_start = start_date
+            end_date = dsrc_repo.get_ds_end_date(dsrc_id)
+            if latest_end is None or end_date > latest_end:
+                latest_end = end_date
+        return {DATE_RANGE_NM:
+                {prms.START_DATE: earliest_start,
+                 prms.END_DATE: latest_end}}
+
+
+@api_data.route(f'/{DATA}/<api_id>')
+class APIData(Resource):
+    """
+    Fetch data from an API with no processing.
+    """
+    def get(self, api_id):
+        """
+        Fetches data from api_id with no processing.
+        """
+        try:
+            data = dsrc_repo.get_data_source_data(api_id)
+            if not data:
+                raise wz.NotFound(f'No data for {api_id=}')
+            return {"API data": data}
+        except Exception:  # probably external API down or somefin'
+            raise wz.ServiceUnavailable('This service is '
+                                        + 'temporarily unavailable.')
+
+
+SEARCH_FOR = 'search_for'
+
+
+@api_data.route(APISEARCH)
+class APISearch(Resource):
+    """
+    This endpoint searches for an API with a particular string in its name.
+    """
+    @api.doc(params={
+        SEARCH_FOR: "Find APIs with this in their name.",
+    })
+    @api.response(HTTPStatus.OK, 'Success')
+    @api.response(HTTPStatus.NOT_FOUND, 'Not Found')
+    def get(self):
+        """
+        Responds with all APIs where the name contains the search string.
+        """
+        args = acmn.get_args_from_req(request)
+        return apis.search_APIs(args.get(SEARCH_FOR))
+
+
+def missing_data_descr():
+    descr = ''
+    for handler, hdescr in md.get_missing_data_map().items():
+        descr += f'{handler}: {hdescr}\n'
+    return descr
+
+
+@report.route(f'/{CREATE}')
+class CreateReport(Resource):
+    """
+    Create a report.
+    Class name will be changed, but one thing at a time!
+    """
+    @api.doc(params={prms.API_IDS: 'Comma separated list of data source IDs',
+                     FMT: FMT_DESCR,
+                     rq.PAGE: 'Whether we should return a full html page or '
+                              'just a table (applies only where fmt=html)',
+                     rq.SPEC_FILE_NM: 'The name of the yaml file describing '
+                                      'the report (opt.)',
+                     rq.TITLE: 'The title of the report.',
+                     rq.FREQ: 'The desired result frequency of the result '
+                              'report.',
+                     rq.ORIGIN: 'A date the data should pass through (opt.)',
+                     rq.SORT: f'The sort order: {sord.get_valid_orders()}',
+                     rq.START_DATE: 'The starting date for the report (opt.).',
+                     rq.END_DATE: 'The ending date for the report (opt.).',
+                     rq.MISSING_DATA: 'What we should do with missing data. '
+                                      'Options currently supported:\n'
+                                      f'{missing_data_descr()}.'})
+    def get(self):
+        """
+        Create a report.
+        """
+        try:
+            args = acmn.get_args_from_req(request)
+            return rq.handle_fetch_req(args)
+        except APINotFoundError:
+            raise wz.NotFound('One or more data source is not found.')
+        except Exception:  # probably external API down or somefin'
+            raise wz.ServiceUnavailable('This service is '
+                                        + 'temporarily unavailable.')
+
+
+save_rpt_fields = api.model('Save report', {
+    rpts.QRY_PARAMS: fields.String,
+    rpts.USER: fields.String,
+    rpts.EXPIRE_DATE: fields.String,
+    rpts.RPT_TEXT: fields.String,
+})
+
+
+@report.route(f'/{SAVE}')
+class SaveReport(Resource):
+    """
+    Save a report.
+    """
+    @api.expect(save_rpt_fields)
+    @api.response(HTTPStatus.OK, 'Success')
+    @api.response(HTTPStatus.NOT_ACCEPTABLE, 'Not acceptable')
+    def post(self):
+        """
+        Save a report for later viewing.
+        """
+        prms = request.json  # just to reduce clutter!
+        try:
+            return rpts.create_rpt(prms[rpts.QRY_PARAMS],
+                                   prms[rpts.USER],
+                                   prms.get(rpts.EXPIRE_DATE, None),
+                                   prms.get(rpts.RPT_TEXT, ''))
+        except ValueError as err:
+            raise wz.NotAcceptable(f'Save report error: {err=}')
+
+
+RPT_DATA = 'rpt_data'
+
+
+@report.route(f'/{RETRIEVE}')
+class RetrieveReport(Resource):
+    """
+    retrieve a report.
+    """
+    @api.doc(params={rpts.RPT_ID: 'ID of the report to retrieve'})
+    @api.response(HTTPStatus.OK, 'Success')
+    @api.response(HTTPStatus.NOT_FOUND, 'Not Found')
+    def get(self):
+        """
+        Retrieve a report.
+        """
+        args = acmn.get_args_from_req(request)
+        rpt_id = args.get(rpts.RPT_ID)
+        rpt_specs = rpts.fetch_rpt(rpt_id)
+        if rpt_specs is None:
+            raise wz.NotFound(f'Report ID {rpt_id} is not in our DB.')
+        args = acmn.get_args_from_str(rpt_specs[rpts.QRY_PARAMS])
+        dset = rq.get_ret_data(args)
+        ret_data = dset.to_json()
+        ret = {rpts.RPT_TEXT: rpt_specs.get(rpts.RPT_TEXT, ''),
+               RPT_DATA: ret_data, }
+        return ret
+
+
+RPT_FORM = 'Report form'
+
+
+@report.route(f'/{FORM}')
+class ReportForm(Resource):
+    """
+    Get a description of the form to fill out to generate a report.
+    """
+    def get(self):
+        """
+        Get the form needed to generate a report.
+        """
+        return {RPT_FORM: rparam.get_rpt_params()}
+
+
+@api.route('/<path:path>')
+class ClientPage(Resource):
+    """
+    A catch-all path. Do we really want this?
+    """
+    def get(self, path=None):
+        """
+        Returns menu bar options, their descriptions, their links, etc.
+        """
+        return get_page(path)
+
+
+@api.errorhandler(ExceptionWithCodeAndMsg)
+def _handle_exception_with_code_and_msg(error):
+    return {MESSAGE: error.message}, int(error.http_code)
+
+
+if __name__ == "__main__":
+    log_info("Warning: you should use local.sh to run the server.")
+    app.run(host=LOCAL_HOST, port=DEF_PORT, threaded=False, processes=1)

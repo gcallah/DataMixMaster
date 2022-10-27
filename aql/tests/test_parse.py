@@ -1,95 +1,81 @@
 # Copyright © 2021 API MixMaster LLC. All rights reserved.
+"""
+Tests for parse.py
+"""
 
 import os
 from pathlib import Path
 
 import pytest
 
-from aql.obj import AQLDict, AQLObject
-from aql.parse import (
-    parse_aql, load_yaml, parse_before_queries,
-    BEFORE_QUERIES, FREQ, COLS, QUERIES, ID, CONSTS, NAME, TYPE, FUNC
-)
-from exceptions.exceptions import BadQueryError
+import datasource.freq as frq
 
-"""
-Tests parse.py
-"""
+import aql.aql_entities as aent
+import aql.aql_prog as aqlp
+import aql.aql_post_join as apj
+import aql.aql_query as aqry
+import aql.col_transforms as ctrn
+import aql.parse as prs
+
 AQL_DIR = os.getenv("AQL_DIR", default="aql")
 SAMPLES_DIR = "yaml_samples"
 
+TEST_NAME = 'parse test'
 
-def test_full_before_queries():
-    """
-    Test that we can parse a before-queries section that has all the fields we
-    support.
-    """
-    section = dict(freq='7D', origin='2020-02-01')
-    res = parse_before_queries(section)
-    assert res == AQLDict(
-        BEFORE_QUERIES,
-        dict(freq=AQLObject('7D'),
-             origin=AQLObject('2020-02-01'))
-    )
+TEST_SHIFT = '1D'
 
-
-def test_unknown_before_queries_field():
-    """
-    Test that we raise an error if before-queries section has a key we
-    don't support.
-    """
-    section = dict(freq='7D', origin='2020-02-01', unknown='whoops')
-    with pytest.raises(BadQueryError):
-        parse_before_queries(section)
+GOOD_YAML = """
+---
+ doe: "a deer, a female deer"
+ ray: "a drop of golden sun"
+ pi: 3.14159
+ xmas: true
+ french-hens: 3
+ calling-birds:
+   - huey
+   - dewey
+   - louie
+   - fred
+"""
 
 
-def test_yaml_params():
-    """
-    Test that we can load a yaml str with parameters.
+def test_replace_var_w_no_default():
+    yaml = '${X}'
+    yaml = prs.replace_var_w_no_default(yaml, **{'X': 'Y'})
+    assert yaml == 'Y'
 
-    In particular we test four ways a parameter may be loaded:
-    (1) A parameter (no default) is given. It is replaced by an ENV var.
-    (2) A parameter with default is given. It is replaced by an ENV var.
-    (3) A parameter (no default) is given. There is no matching ENV var, and
-    it is replaced by "null".
-    (4) A parameter with default is given. There is no matching ENV var, and
-    it is replaced by the default.
-    """
-    yaml_str = '''
-    consts:
-      &NO_CHANGE null
 
-    before-queries:
-        freq: ${FREQ:2Y}
+def test_replace_var_w_default_var_exists():
+    yaml = '${X:Z}'
+    yaml = prs.replace_var_w_default(yaml, **{'X': 'Y'})
+    assert yaml == 'Y'
 
-    queries:
-      - id: ${API_1}
-        cols:
-          - name: ${COL:col 1}
-            type: ${TYPE}
-            func: ${NO_VAL:mean}
-      - id: 14
-    '''
-    kwargs = {'API_1': '999', 'FREQ': '1D'}
-    d = load_yaml(yaml_str, **kwargs)
-    assert d == {
-        CONSTS: None,
-        BEFORE_QUERIES: {
-            FREQ: '1D'
-        },
-        QUERIES: [
-            {ID: 999,
-             COLS: [
-                 {
-                     NAME: 'col 1',
-                     TYPE: None,
-                     FUNC: 'mean'
-                 }
-             ]},
-            {ID: 14
-             }
-        ]
-    }
+
+def test_replace_var_w_default_var_not_exists():
+    yaml = '${X:Z}'
+    yaml = prs.replace_var_w_default(yaml, **{})
+    assert yaml == 'Z'
+
+
+def test_load_vars():
+    yaml = '${X:Z}${A}'
+    yaml = prs.load_vars(yaml, **{'A': 'B'})
+    assert yaml == 'ZB'
+
+
+def test_load_yaml():
+    assert prs.load_yaml(GOOD_YAML) is not None
+
+
+VALID_YAML = '''
+queries:
+  - "id": 15
+  - "id": 16
+'''
+
+
+def test_parse_aql():
+    assert isinstance(prs.parse_aql(VALID_YAML, **{}), aqlp.AQLProg)
 
 
 def test_yaml_samples():
@@ -98,4 +84,4 @@ def test_yaml_samples():
     """
     dir_path = Path(AQL_DIR) / SAMPLES_DIR
     for file in dir_path.glob('*.yaml'):
-        parse_aql(file.read_text())
+        prs.parse_aql(file.read_text())

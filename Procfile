@@ -1,1 +1,1 @@
-web: gunicorn source.api_endpoints:app
+web: gunicorn api_server.api_endpoints:app

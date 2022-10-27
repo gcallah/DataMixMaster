@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<!--include head.txt -->
+  <title>
+    Africa Cross-Country Data
+  </title>
+</head>
+
+<body>
+  <div class="wrapper">
+<!--include sidebar.txt -->
+    <div class="content">
+      <h1>
+        Query
+      </h1>
+      <div class="main-body">
+        <object type="text/html" data="query_interface.html">
+        </object>
+      </div>
+    </div>
+  </div>
+</body>
+
+</html>

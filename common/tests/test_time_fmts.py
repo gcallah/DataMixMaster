@@ -3,7 +3,11 @@ Copyright 2021 API MixMaster LLC. All rights reserved.
 
 Test module for time_fmts.py.
 """
+import unittest.mock as mock
+import datetime as dt
 from random import choice
+
+import pytest
 
 import common.time_fmts as tfmt
 
@@ -11,16 +15,85 @@ TEST_RUNS = 20
 BIG_ENOUGH = 2
 
 RAND_CHARS = ['a', 'v', '4', 'y', 'D', '#', '!', '0', 'W', 'A', 'm', '@', '3']
+ABS_ERROR_TOL = 1
 
 
-def test_get_unit():
-    assert tfmt.get_unit('7D') == 'D'
-    assert tfmt.get_unit('3M') == 'M'
+def test_is_valid_date1():
+    assert tfmt.is_valid_date('01/01/2001')
 
 
-def test_get_freq():
-    assert tfmt.get_freq('7D') == 7
-    assert tfmt.get_freq('3M') == 3
+def test_is_valid_date2():
+    assert tfmt.is_valid_date('January 1, 2001')
+
+
+def test_is_valid_date3():
+    assert tfmt.is_valid_date('Jan. 1, 2001')
+
+
+def test_is_not_valid_date1():
+    assert not tfmt.is_valid_date('Floob. 1, 2001')
+
+
+def test_is_not_valid_date2():
+    assert not tfmt.is_valid_date('43/45/2001')
+
+
+def test_is_not_valid_date3():
+    assert not tfmt.is_valid_date('January 35, 2001')
+
+
+def test_is_valid_date_fmt():
+    assert tfmt.is_valid_date_fmt(tfmt.YEAR4_MON_DAY)
+
+
+def test_is_not_valid_date_fmt():
+    assert not tfmt.is_valid_date_fmt('nonsense date format')
+
+
+def test_get_date_fmt_map():
+    assert isinstance(tfmt.get_date_fmt_map(), dict)
+
+
+def test_two_dig_yr_to_4():
+    """
+    Should take '99' -> '1999' and '02' -> 2002, etc.
+    xx <= current + 1 do '20xx'
+    xx > current + 1 do '19xx'
+    As written, these tests will fail about 80 years from now!
+    """
+    assert tfmt.two_dig_yr_to_4('99') == '1999'  # tonight we're gonna party like it's...
+    assert tfmt.two_dig_yr_to_4('01') == '2001'
+
+
+@mock.patch('common.time_fmts.now')
+def test_beg_current_period(mock_now):
+    """
+    Test that we can get the beginning of the current period.
+    """
+    today = dt.date.today()
+    mock_now.return_value = dt.datetime(today.year, 6, 1)
+    assert tfmt.beg_period('Y', 1) == dt.datetime(today.year, 1, 1)
+
+
+def test_period_conv_factor():
+    """
+    Test the period conversion factor function.
+    """
+    year_to_day = tfmt.period_conv_factor(tfmt.DAY, 1, tfmt.YEAR, 1)
+    day_to_year = tfmt.period_conv_factor(tfmt.YEAR, 1, tfmt.DAY, 1)
+    assert year_to_day != 1
+    assert year_to_day * day_to_year == 1
+
+
+@mock.patch('common.time_fmts.now')
+def test_pcnt_through_period(mock_now):
+    today = dt.date.today()
+    mock_now.return_value = dt.datetime(today.year, 6, 1)
+    assert 6/12 == pytest.approx(tfmt.pcnt_through_period('Y', 1),
+                                 ABS_ERROR_TOL)
+    mock_now.return_value = dt.datetime(today.year, today.month, 10)
+    assert 10/30 == pytest.approx(tfmt.pcnt_through_period('M', 1),
+                                  ABS_ERROR_TOL)
 
 
 def test_period_seconds():
@@ -58,29 +131,118 @@ def test_freq_diff_eq():
     assert tfmt.freq_diff(tfmt.MONTH, 3, tfmt.QUARTER, 1) == 0
 
 
-def test_good_date_code():
-    for valid_char in tfmt.VALID_PERIODS:
-        good_code = ''
-        for i in range(tfmt.UNIT_LOC + BIG_ENOUGH):
-            if i == tfmt.UNIT_LOC:
-                next_char = valid_char
-            else:
-                next_char = choice(RAND_CHARS)
-            good_code += next_char
-        fmt = tfmt.get_date_fmt(good_code)
-        assert isinstance(fmt, str)
-        # Python format strings must start with %
-        assert fmt[0] == '%'
+def test_day_of_week_origin():
+    date = tfmt.day_of_week_origin(weekday='Monday', ref_date='2021-08-04')
+    assert date == '2021-08-09'
 
 
-def test_bad_date_code():
-    for i in range(TEST_RUNS):
-        bad_code = ''
-        for rand_char in RAND_CHARS:
-            while len(bad_code) < tfmt.UNIT_LOC + BIG_ENOUGH:
-                next_char = choice(RAND_CHARS)
-                if next_char in tfmt.VALID_PERIODS:
-                    continue
-                bad_code += next_char
-            print(f"{bad_code=}")
-            assert tfmt.get_date_fmt(bad_code) is None
+def test_is_isodate():
+    """
+    Test that we can determine if a string is an ISO-formatted date.
+    """
+    # test good date
+    assert tfmt.is_isodate('1992-01-01')
+    # test not at all date
+    assert not tfmt.is_isodate('hello')
+    # test input a 13th month
+    assert not tfmt.is_isodate('1992-13-01')
+    # test input a 13th month
+    assert not tfmt.is_isodate('1992-01-32')
+
+
+def test_stripyear():
+    year = tfmt.stripyear('12-01-2021', '%m-%d-%Y')
+    assert year == '2021'
+
+
+def test_stripmonth():
+    month = tfmt.stripmonth('12-01-2021', '%m-%d-%Y')
+    assert month == '12'
+
+
+def test_stripmonth_zero_fill():
+    month = tfmt.stripmonth('2-01-2021', '%m-%d-%Y')
+    assert month == '02'
+
+
+def test_stripday():
+    day = tfmt.stripday('12-01-2021', '%m-%d-%Y')
+    assert day == '01'
+
+
+def test_stripday_zero_fill():
+    day = tfmt.stripday('12-1-2021', '%m-%d-%Y')
+    assert day == '01'
+
+
+def test_month_name_to_num_str():
+    """
+    The month names and numbers should be pretty stable, so
+    I feel safe hard-coding them here!
+    We can pretty much assume if Jan and Dec work, the rest will
+    also, pending future trouble.
+    """
+    month_num = tfmt.month_name_to_num_str('January')
+    assert month_num == '01'
+    month_num = tfmt.month_name_to_num_str('December')
+    assert month_num == '12'
+
+
+def test_month_name_to_num_bad_month():
+    with pytest.raises(ValueError):
+        tfmt.month_name_to_num_str("This ain't a month name in any language!")
+
+
+def test_is_valid_year():
+    assert tfmt.is_valid_year(2000)
+    assert tfmt.is_valid_year(1880)
+    assert not tfmt.is_valid_year('Not  a year')
+
+
+def test_is_valid_num_str_year():
+    assert tfmt.is_valid_num_str_year('2000')
+    assert not tfmt.is_valid_num_str_year('Not a year')
+
+
+def test_is_valid_month():
+    assert tfmt.is_valid_month(1)
+    assert tfmt.is_valid_month(12)
+
+
+def test_is_not_valid_month():
+    assert not tfmt.is_valid_month(0)
+    assert not tfmt.is_valid_month(13)
+
+
+def test_int_month_to_num_str():
+    month_num = tfmt.int_month_to_num_str(1)
+    assert month_num == '01'
+    month_num = tfmt.int_month_to_num_str(9)
+    assert month_num == '09'
+
+
+def test_month_num_to_num_bad_input():
+    with pytest.raises(ValueError):
+        tfmt.int_month_to_num_str(474)
+
+
+def test_pad_num_str_month():
+    assert tfmt.pad_num_str_month('1') == '01'
+    assert tfmt.pad_num_str_month('12') == '12'
+
+
+def test_pad_num_str_month_bad_input():
+    with pytest.raises(ValueError):
+        tfmt.pad_num_str_month('13')
+
+
+def test_pad_num_str_day():
+    assert tfmt.pad_num_str_day('1') == '01'
+    assert tfmt.pad_num_str_day('31') == '31'
+
+
+def test_pad_num_str_day_bad_input():
+    with pytest.raises(ValueError):
+        assert tfmt.pad_num_str_day("I'm not even a num str.")
+    with pytest.raises(ValueError):
+        assert tfmt.pad_num_str_day("32")

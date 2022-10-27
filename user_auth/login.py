@@ -2,10 +2,10 @@
 """
 Contains login methods.
 """
-from exceptions.exceptions import NoSuchUser
 from user_auth.auth_key import set_auth_key
-from user_auth.models import User
-from user_auth.password import valid_pw
+from user_auth.password import correct_pw
+
+import data.users as usr
 
 
 def login(email, password):
@@ -20,12 +20,9 @@ def login(email, password):
     -------
 
     """
-    _user_exists(email)
-    valid_pw(email, password)
-    return set_auth_key(email)
-
-
-def _user_exists(email):
-    user = User.get(email)
-    if not user:
-        raise NoSuchUser("No user found with given email.")
+    if correct_pw(email, password):
+        ret = set_auth_key(email)
+        usr.add_login(email)
+        return ret
+    else:
+        return None

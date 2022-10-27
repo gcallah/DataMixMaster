@@ -1,0 +1,45 @@
+
+queries:
+  - id: '188'
+    cols:
+      - name: Kenya Inflation, Consumer Prices (Annual %) [The World Bank]
+        rename: Kenya
+        format: ".2f"
+  - id: '189'
+    cols:
+      - name: Ghana Inflation, Consumer Prices (Annual %) [The World Bank]
+        rename: Ghana
+        format: ".2f"
+  - id: '190'
+    cols:
+      - name: Uganda Inflation, Consumer Prices (Annual %) [The World Bank]
+        rename: Uganda
+        format: ".2f"
+  - id: '191'
+    cols:
+      - name: Egypt Inflation, Consumer Prices (Annual %) [The World Bank]
+        rename: Egypt
+        format: ".2f"
+  - id: '192'
+    cols:
+      - name: Nigeria Inflation, Consumer Prices (Annual %) [The World Bank]
+        rename: Nigeria
+        format: ".2f"
+  - id: '193'
+    cols:
+      - name: South Africa Inflation, Consumer Prices (Annual %) [The World Bank]
+        rename: South Africa
+        format: ".2f"
+  - id: '194'
+    cols:
+      - name: Botswana Inflation, Consumer Prices (Annual %) [The World Bank]
+        rename: Botswana
+        format: ".2f"
+  - id: '215'
+    cols:
+      - name: Ivory Coast Inflation, Consumer Prices (Annual %) [The World Bank]
+        rename: Ivory Coast
+        format: ".2f"
+
+post-join:
+  title: Consumer Price Inflation (Annual %)

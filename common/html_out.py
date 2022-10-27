@@ -29,6 +29,7 @@ DROP_ITEMS_CLS = 'dropdown-content'
 DOWNLOAD = 'download'
 DOWNLOAD_CLASS = 'download'
 TYPE = 'type'
+DOCTYPE = '<!DOCTYPE html>'
 
 
 def _add_attr(attr, val, attrs):
@@ -44,9 +45,10 @@ def _add_attr(attr, val, attrs):
 
 def html_doc(text, attrs=None):
     """
-    Return text tagged with HTML, possibly including attrs.
+    Return text surrounded by HTML tag, possibly including attrs.
+    NOTE: Doctype ought to come before HTML tag.
     """
-    return tag_wrap(HTML_TAG, text, attrs=attrs)
+    return f'{DOCTYPE}\n{tag_wrap(HTML_TAG, text, attrs=attrs)}'
 
 
 def metadata(text, attrs=None):

@@ -1,0 +1,149 @@
+0:  (?)             Not sure how annual unemployment rate is/should be calculated.
+                    Is it measuring many people were unemployed at any time that year, or
+                    how many people were unemployed on an average day that year.
+1:  (?)             Same as 0
+2:                  
+3:                  
+4:                  
+5:  mean (?)        I think you actually care about end of year value here
+6:                  No entry
+7:  mean (?)        I think you actually care about end of year value here
+8:                  
+9:                  
+10:                 No entry
+11: total           
+12: geom mean       
+13: mean            
+14:                 
+15: mean            
+16: mean            
+17:                 
+18: (?)             Same as 0
+19: mean            DO NOT ANNUALIZE on a weekly basis, data is a 4-week moving average,
+                    should instead report the mean of every fourth month. 
+20:                 
+21: total           
+22: mean            DO NOT ANNUALIZE on a weekly basis, data is a 4-week moving average,
+                    should instead report the mean of every fourth month. 
+23: mean            SUGGESTION: 22 should use 23 for data analytics instead.
+                    22 is a moving average based on 23.
+24: (?)             Same as 0                
+25: mean            UNIT: what's the unit here, thousand dollars, million dollars, something else?
+                    SUGGESTION: convert to dollars
+26: mean            UNIT: what's the unit here, thousand dollars, million dollars, something else?
+                    SUGGESTION: convert to dollars
+27: (?)             I need to look into what a diffusion index is/how it is calculated
+28: (?)             Same as 27
+29: (?)             Same as 27
+30: (?)             Same as 27
+31: mean            End of year value might also be wanted here, but that data can be inflated/deflated by
+                    yearly seasonal trends that tends high/low.
+32: mean            
+33: total (?)       If one bank (out of, say 100 total banks) tightens its standards Q1 and Q2, then
+                    only one bank (1% of all banks) has tightened its standards that year.
+		    Sum does not always work here, but might be the best approximator.
+34: total (?)       Same as 33
+35: geom mean       
+36: total
+37: tot_cases:  end of year (cumulative)
+    new_case:   total
+    pnew_case:  total
+    tot_death:  end of year (cumulative)
+    new_death:  total
+    pnew_death: total
+		    column renaming seems necessary, suggested column headings, in order, are as follows:
+		      Total Cases
+		      New Confirmed Cases
+		      New Probable Cases
+		      Total Deaths
+		      New Confirmed Deaths
+		      New Probable Deaths
+		    Table rename/description change seems necessary as well, only Texas data shown.
+38: total           
+39: total (??)      ERROR raised when attempting to view data
+                    I personally cannot make sense out of the source data.
+40:                 Annual aggregate possible with more information.
+                    DATA CLEANING: More data cleaning necessary
+                    UNIT: What's the unit for sum? Cents?
+41:                 Same as 40
+42: total (?)       Same as 33
+43: total (?)       Same as 33
+44: mean (?)        Same as 1
+45:                 No entry
+46: total           
+47: total           
+48: mean            June 1982 chosen as 100.0 base
+49: mean            No 100.0 base? 
+50: total           DO NOT AGGREGATE AUTOMATICALLY
+                    Rows correspond to dates, column to years.
+					Likely done by TSA to compare seasonal travel patterns.
+51: mean            
+52: total
+53: total           UNIT: What's the unit here, thousands?
+54: total           What is this data actually counting, number of sales made?
+55: total           ERROR raised when attempting to view data
+56: total           Assuming this is change in RGDP,
+                    only interpretation for Q2, Q3 2020 data to make sense to me 
+                    [Nathan: I don't think "total" makes sense here. In general, x(p_1) + x(p_1)(p_2) != x(p_1 + p_2) ]
+57: total           UNIT: Assuming this is percent change in RPCE, for same reason as 56
+58: total           ^Ditto
+59: total           ^Ditto
+60: total           ^Ditto
+61: total           ^Ditto
+62: total           What's with the 1947 Q4 spike? Cold War?
+                    Also the entirety of 1950
+63:                 
+64:                 
+65:                 
+66:                 
+67:                 
+68:                 
+69:                 
+70:                 
+71:                 
+72:                 
+73:                 
+74:                 
+75:                 
+76:                 
+77:                 
+78:                 
+79:                 
+80:                 
+81:                 
+82:                 
+83:                 
+84:                 
+85:                 
+86:                 
+87:                 
+88:                 
+89:                 
+90:                 
+91:                 
+92:                 
+93:                 
+94:                 
+95:                 
+96:                 
+97:                 
+98:                 
+99:                 
+100:                
+101:                
+102:                
+103:                
+104:                
+105:                
+106:                
+107:                
+108:                
+109:                
+110:                
+111:                
+112:                
+113:                
+114:                
+115:                
+116:                
+117:                

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<!--include head.txt -->
+  <title>
+    Contact
+  </title>
+</head>
+
+<body>
+<!--include logo-menu.txt -->
+  <h1>
+    Contact Information
+  </h1>
+  <div class="main-body">
+      <p>
+        Please contact us with questions or comments about our dashboard using
+        the link below.
+      </p>
+
+      <a href="mailto:support@koukoudata.com">
+        <button class="download" type="button">
+          Send email
+        </button>
+      </a>
+  </div>
+</body>
+
+</html>

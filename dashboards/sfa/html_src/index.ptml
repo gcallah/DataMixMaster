@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <!-- Ideally this stylesheet should be in head.txt. But this stylesheet does not play nicely other the other pages' stylesheets. When it does, we should consider placing it in head.txt -->
+  <link rel="stylesheet" href="/static/react/static/css/main.graph_build.chunk.css">
+<!--include head.txt -->
+  <title>
+    SFA Data Dashboard
+  </title>
+</head>
+
+<body>
+    <div class="wrapper">
+<!--include sidebar.txt -->
+        <div class="content">
+            <h1>
+               SFA Data Dashboard
+            </h1>
+            <div class="main-body">
+              <p>
+                Welcome to the SFA Data Dashboard
+              </p>
+            </div>
+            <div class="grid_container" style="display: grid; grid-template-rows: 1fr 1fr; grid-template-columns: 1fr 1fr 1fr; grid-gap: 25px;">
+              <div
+                class="graph_container"
+                data-title="Total Consumer Credit Owned and Securitized vs. Nonfinancial Corporate Business; Debt Securities and Loans"
+                data-url="https://sfadashboard.pythonanywhere.com/report/create?api_ids=TOTALSL,26&fmt=json&freq=1M&sort=desc&missing-data=REMOVE"
+              ></div>
+              <div
+                class="graph_container"
+                data-title="Unemployment Rate vs. Delinquency Rate on Single-Family Residential Mortgages vs. Delinquency Rate on All Loans, All Commercial Banks"
+                data-url="https://sfadashboard.pythonanywhere.com/report/create?api_ids=UNRATE,DRSFRMACBS,DRALACBS&fmt=json&freq=1M&sort=desc&missing-data=REMOVE"
+              ></div>
+              <div
+                class="graph_container"
+                data-title="Savings Rate vs. Median Income vs CPI"
+                data-url="https://sfadashboard.pythonanywhere.com/report/create?api_ids=35,MEHOINUSA646N,USA.FP.CPI.TOTL&fmt=json&freq=1M&sort=desc&missing-data=REMOVE"
+              ></div>
+              <div
+                class="graph_container"
+                data-title="Securitization: Studen Loans vs Commercial Mortgages"
+                data-url="https://sfadashboard.pythonanywhere.com/report/create?api_ids=SLOAS,BOGZ1FL643065543Q&fmt=json&freq=1Q&missing-data=REMOVE"
+              ></div>
+              <div
+                class="graph_container"
+                data-title="Bank Prime Loan Rate vs Overnight Bank funding Rate"
+                data-url="https://sfadashboard.pythonanywhere.com/report/create?api_ids=CES0500000003,OBFR&freq=1Q&missing-data=REMOVE&fmt=json"
+              ></div>
+              <div
+                class="graph_container"
+                data-title="US Debt"
+                data-url="https://sfadashboard.pythonanywhere.com/report/create?api_ids=MVMTD027MNFRBDAL,GFDEGDQ188S&freq=1M&missing-data=REMOVE&fmt=json"
+              ></div>
+            </div>
+
+          <script src="/static/react/static/js/runtime-main.graph_build.js"></script>
+          <script src="/static/react/static/js/main.graph_build.chunk.js"></script>
+          <script src="/static/react/static/js/3.graph_build.chunk.js"></script>
+          <script src="/static/react/static/js/2.graph_build.chunk.js"></script>
+        </div>
+    </div>
+</body>
+
+</html>

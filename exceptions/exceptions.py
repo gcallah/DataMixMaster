@@ -33,15 +33,6 @@ class InactiveAPIError(ExceptionWithCodeAndMsg):
         super().__init__(FORBIDDEN, message)
 
 
-class UnknownDataSetFormatError(ExceptionWithCodeAndMsg):
-    """
-    Raised when a user requests that a DataSet
-    be converted into an unknown format.
-    """
-    def __init__(self, message):
-        super().__init__(BAD_REQUEST, message)
-
-
 class APINotFoundError(ExceptionWithCodeAndMsg):
     """
     Raised when an API with the requested id is not in the DB.
@@ -74,28 +65,12 @@ class APIConfigurationError(ExceptionWithCodeAndMsg):
         super().__init__(INTERNAL_SERVER_ERROR, message)
 
 
-class MethodNotAllowedError(ExceptionWithCodeAndMsg):
-    """
-    Raised when the API configuration leads to some error.
-    """
-    def __init__(self, message):
-        super().__init__(METHOD_NOT_ALLOWED, message)
-
-
 class FetchDataRequestError(ExceptionWithCodeAndMsg):
     """
     Raised when the client sent a bad request.
     """
     def __init__(self, message):
         super().__init__(INTERNAL_SERVER_ERROR, message)
-
-
-class FileNotFoundErrorWithMsg(ExceptionWithCodeAndMsg):
-    """
-    Raised when a file is not found.
-    """
-    def __init__(self, message):
-        super().__init__(BAD_REQUEST, message)
 
 
 class SubprocessError(ExceptionWithCodeAndMsg):
@@ -109,14 +84,6 @@ class SubprocessError(ExceptionWithCodeAndMsg):
 class UnknownSubprocessError(ExceptionWithCodeAndMsg):
     """
     Used when subprocess does not return a status code.
-    """
-    def __init__(self, message):
-        super().__init__(BAD_REQUEST, message)
-
-
-class BadQueryError(ExceptionWithCodeAndMsg):
-    """
-    Raised when we try to process a bad AQL query.
     """
     def __init__(self, message):
         super().__init__(BAD_REQUEST, message)

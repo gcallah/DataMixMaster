@@ -1,0 +1,125 @@
+"""
+This file tests our API database code.
+Test `test_create_api_bad_cat` demonstrates that frequencies must move into the
+data layer!
+"""
+import random
+import pytest
+
+import data.apis as apis
+import data.cats as cats
+
+
+GARBAGE_API_ID = 'an api id we would never use'
+GARBAGE_API_NM = 'You dont have to be a prostitute, Jemaine!'
+VERY_BIG_NUM = 10000000000
+
+
+def gen_api_id():
+    return str(random.randint(0, VERY_BIG_NUM) + VERY_BIG_NUM)
+
+
+@pytest.fixture(scope='function')
+def api():
+    """
+    Creates an active API for the tests. Deletes it after the test is finished.
+    """
+    apis.create_test_api()
+    yield
+    apis.del_api(apis.TEST_API_ID)
+
+
+# @pytest.mark.skip("Cat code checking not working yet.")
+def test_create_api_bad_cat():
+    """
+    Test creating an API with a bad cat code.
+    """
+    assert (apis.create_api({apis.API_ID: gen_api_id(),
+                             apis.STYPE: '1D',
+                             apis.CAT_CODE: "Garbage Cat!!!!"})
+            == apis.INVALID_CAT_CODE)
+
+def test_API_exists(api):
+    """
+    Test whether we can tell that an API exists or not.
+    """
+    assert apis.API_exists(apis.TEST_API_ID)
+    assert not apis.API_exists(GARBAGE_API_ID)
+
+
+def test_del_api():
+    """
+    Test whether we can delete an API.
+    """
+    apis.create_api(apis.TEST_API_FLDS)
+    assert apis.API_exists(apis.TEST_API_ID)
+    apis.del_api(apis.TEST_API_ID)
+    assert not apis.API_exists(apis.TEST_API_ID)
+
+
+def test_fetch_APIs(api):
+    """
+    We assume the API db must have at least one API!
+    """
+    api_list = apis.fetch_APIs()
+    assert(isinstance(api_list, list))
+    assert(len(api_list) > 0)
+
+
+def test_fetch_APIs_as_dict(api):
+    """
+    We assume the API db must have at least one API!
+    """
+    api_dict = apis.fetch_APIs_as_dict()
+    assert(isinstance(api_dict, dict))
+    assert(len(api_dict) > 0)
+
+
+def test_fetch_APIs_by_cat(api):
+    """
+    We will use a known API cat here.
+
+    TODO: create API that does not belong to this category
+    """
+    api_list = apis.fetch_APIs(cat_code=cats.A_KNOWN_CAT_CODE)
+    assert(isinstance(api_list, list))
+    assert len(api_list) > 0
+    for doc in api_list:
+        # every api fetched should be of this cat:
+        assert(doc[cats.CAT_CODE] == cats.A_KNOWN_CAT_CODE)
+
+
+def test_fetch_APIs_by_subset(api):
+    """
+    We will use a known API subset here.
+
+    TODO: create API that does not belong to this subset
+    """
+    api_list = apis.fetch_APIs(subset_nm=apis.TEST_SUBSET)
+    assert(isinstance(api_list, list))
+    assert len(api_list) > 0
+    for doc in api_list:
+        # every api fetched should be of this cat:
+        assert(doc[apis.SUBSET][apis.TEST_SUBSET] == 1)
+
+
+def test_fetch_APIs_by_subset_as_dict(api):
+    """
+    Test that we can return a subset of APIs as a dict.
+    """
+    api_dict = apis.fetch_APIs_as_dict(subset_nm=apis.TEST_SUBSET)
+    assert(isinstance(api_dict, dict))
+    assert len(api_dict) > 0
+
+
+def test_search_APIs(api):
+    """
+    See if we can search using regex. First look for whole string,
+    then a portion, then nonsense.
+    """
+    api_list = apis.search_APIs(apis.TEST_API_NM)
+    assert len(api_list) >= 1
+    api_list = apis.search_APIs(apis.TEST_API_NM[2:6])
+    assert len(api_list) >= 1
+    api_list = apis.search_APIs(GARBAGE_API_NM)
+    assert len(api_list) == 0

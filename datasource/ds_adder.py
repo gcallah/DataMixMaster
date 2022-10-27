@@ -1,0 +1,108 @@
+
+"""
+This module supports adders outside this package adding APIs.
+"""
+
+import common.form_filler as ff
+import datasource.data_source as dsrc
+import datasource.fred_source as fsrc
+import datasource.intrinio_source as isrc
+import datasource.ncei_source as nsrc
+import datasource.wbank_source as wsrc
+import datasource.csv_file as csrc
+
+
+NO_PERMISSION = dsrc.NO_PERMISSION
+
+WBANK = wsrc.WBANK
+FRED = fsrc.FRED
+NCEI = nsrc.NCEI
+INTRIN = isrc.INTRIN
+CSVFILE = csrc.CSVFILE
+
+VALID_SOURCES = [FRED, NCEI, WBANK, CSVFILE, INTRIN]
+
+SOURCE_MAP = {
+    FRED: 'St. Louis Fed',
+    INTRIN: 'Intrinio',
+    NCEI: 'National Center for Environmental Information',
+    WBANK: 'The World Bank',
+    CSVFILE: 'Upload a CSV file',
+}
+
+FORM_FLDS = 'form fields'
+FROM_JSON = 'from json'
+
+AUTH_KEY = dsrc.AUTH_KEY
+
+SOURCE_FUNCS = {
+    FRED: {
+        FORM_FLDS: fsrc.get_form_flds,
+        FROM_JSON: fsrc.FredSource.from_json,
+    },
+    INTRIN: {
+        FORM_FLDS: isrc.get_form_flds,
+        FROM_JSON: isrc.IntrinSource.from_json,
+    },
+    NCEI: {
+        FORM_FLDS: nsrc.get_form_flds,
+        FROM_JSON: nsrc.NceiSource.from_json,
+    },
+    WBANK: {
+        FORM_FLDS: wsrc.get_form_flds,
+        FROM_JSON: wsrc.WBankSource.from_json,
+    },
+    CSVFILE: {
+        FORM_FLDS: csrc.get_form_flds,
+        FROM_JSON: csrc.CsvFileSource.from_json,
+    },
+}
+
+
+def get_valid_sources():
+    return VALID_SOURCES
+
+
+def get_source_map():
+    return SOURCE_MAP
+
+
+def get_form_flds(source: str) -> list:
+    """
+    Get the form fields for `source`.
+    """
+    if source not in get_valid_sources():
+        raise KeyError(f'Invalid form: {source}')
+    return SOURCE_FUNCS[source][FORM_FLDS]()
+
+
+def from_dict(source: str, flds: dict) -> list:
+    """
+    Create a `source` object from a dict.
+    """
+    if source not in get_valid_sources():
+        raise KeyError(f'Invalid form: {source}')
+    return SOURCE_FUNCS[source][FROM_JSON](flds)
+
+
+def nb_interface():
+    """
+    This will help us set up an instance from a notebook.
+    Could be used from the command line as well.
+    """
+    print(f'Sources: {get_source_map()}')
+    source = input('Please enter the code for your source: ')
+    form_flds = ff.form(get_form_flds(source))
+    for fld in form_flds:
+        if isinstance(form_flds[fld], str):
+            # allow newlines in input:
+            form_flds[fld] = form_flds[fld].replace('\\n', '\n')
+    auth_key = form_flds[AUTH_KEY]
+    del form_flds[AUTH_KEY]
+    new_dsrc = from_dict(source, form_flds)
+    print(new_dsrc)
+    y_n = input('If the data source looks OK, press "y".')
+    ret = 'Not added.'
+    if y_n == 'y':
+        ret = new_dsrc.to_db(pass_phrase=auth_key)
+    return ret

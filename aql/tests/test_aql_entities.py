@@ -1,0 +1,238 @@
+# Copyright 2021 API MixMaster LLC. All rights reserved.
+import pytest
+
+import aql.aql_entities as aent
+
+TEST_NAME = 'AQL test object'
+TEST_DICT = {TEST_NAME: aent.AQLObject(TEST_NAME)}
+TEST_ORDER = [TEST_NAME]
+TEST_OBJ = aent.AQLObject(TEST_NAME)
+TEST_AQL_DICT = aent.AQLDict('A dict obj', TEST_DICT)
+
+# when your exec() needs a DataSet:
+GOOD_DS_KWARGS = {aent.DS: aent.TEST_DATA_SET,
+                  aent.DSS: [aent.TEST_DATA_SET]}
+
+
+@pytest.fixture(scope='function')
+def new_aql_obj():
+    return aent.AQLObject(TEST_NAME)
+
+
+@pytest.fixture(scope='function')
+def new_index_spec():
+    return aent.IndexSpec(TEST_NAME, {'shift': GOOD_INDEX_SHIFT})
+
+
+def test_aql_obj_init():
+    assert isinstance(aent.AQLObject(TEST_NAME), aent.AQLObject)
+
+
+def test_aql_obj_bad_init():
+    """
+    name not a string? punt!
+    """
+    with pytest.raises(TypeError):
+        aent.AQLObject(453)
+
+
+def test_aql_obj_str(new_aql_obj):
+    assert isinstance(str(new_aql_obj), str)
+
+
+def test_aql_obj_eq(new_aql_obj):
+    assert new_aql_obj == aent.AQLObject(TEST_NAME)
+
+
+def test_aql_obj_exec(new_aql_obj):
+    assert new_aql_obj.exec() is not None
+
+
+def test_aql_dict_init():
+    assert isinstance(aent.AQLDict(TEST_NAME, TEST_DICT), aent.AQLDict)
+
+
+def test_aql_dict_bad_init():
+    """
+    components not a dict? punt!
+    """
+    with pytest.raises(TypeError):
+        aent.AQLDict(TEST_NAME, 453)
+
+
+def test_aql_dict_exec():
+    exec_res = TEST_AQL_DICT.exec()
+    for key in exec_res:
+        assert exec_res[key] is not None
+
+
+def test_aql_pipe_dict_init():
+    assert isinstance(aent.PipelineAQLDict(TEST_NAME, TEST_DICT, TEST_ORDER),
+                      aent.PipelineAQLDict)
+
+
+def test_aql_pipe_dict_init_bad_list():
+    with pytest.raises(TypeError):
+        aent.PipelineAQLDict(TEST_NAME, TEST_DICT, 'Not a list!')
+
+
+def test_aql_pipe_dict_init_bad_len():
+    """
+    We can't have more components than orders.
+    """
+    with pytest.raises(ValueError):
+        aent.PipelineAQLDict(TEST_NAME, TEST_DICT, [])
+
+
+def test_aql_pipe_dict_exec():
+    """
+    Every component should be execed, and get its own entry in result.
+    """
+    ap = aent.PipelineAQLDict(TEST_NAME, TEST_DICT, TEST_ORDER)
+    result = ap.exec()
+    for key in TEST_DICT:
+        assert key in result
+
+
+def test_aql_field_exec():
+    """
+    These objects, when exec'ed, return their value.
+    """
+    af = aent.AQLField(TEST_NAME, 'arbitrary value')
+    assert af.exec() == 'arbitrary value'
+
+
+def test_aql_list_init():
+    assert isinstance(aent.AQLList(TEST_NAME, [TEST_OBJ, TEST_OBJ, TEST_OBJ]),
+                      aent.AQLList)
+
+
+def test_aql_list_len():
+    components = [TEST_OBJ, TEST_OBJ, TEST_OBJ]
+    assert len(aent.AQLList(TEST_NAME, components)) == len(components)
+
+
+def test_aql_list_init_bad_not_list():
+    with pytest.raises(TypeError):
+        aent.AQLList(TEST_NAME, TEST_DICT)
+
+
+def test_aql_list_init_bad_list_item():
+    with pytest.raises(TypeError):
+        aent.AQLList(TEST_NAME, [TEST_OBJ, 17, TEST_OBJ])
+
+
+def test_aql_list_exe():
+    al = aent.AQLList(TEST_NAME, [TEST_OBJ, TEST_OBJ])
+    assert isinstance(al.exec(), list)
+
+
+def test_shift_index_init1():
+    assert isinstance(aent.IndexShift(TEST_NAME, '1M'),
+                      aent.IndexShift)
+
+
+def test_shift_index_init2():
+    assert isinstance(aent.IndexShift(TEST_NAME, '-1M'),
+                      aent.IndexShift)
+
+
+def test_shift_index_init3():
+    assert isinstance(aent.IndexShift(TEST_NAME, '377Q'),
+                      aent.IndexShift)
+
+
+def test_shift_index_init_bad_shift1():
+    """
+    Extra trailing chars.
+    """
+    with pytest.raises(ValueError):
+        aent.IndexShift(TEST_NAME, '1MM')
+
+
+def test_shift_index_init_bad_shift2():
+    """
+    Missing a frequency.
+    """
+    with pytest.raises(ValueError):
+        aent.IndexShift(TEST_NAME, 'Q')
+
+
+def test_shift_index_init_bad_shift3():
+    """
+    Missing a unit.
+    """
+    with pytest.raises(ValueError):
+        aent.IndexShift(TEST_NAME, '377')
+
+
+GOOD_INDEX_SHIFT = aent.IndexShift('IndexShift', '1M')
+
+
+def test_index_spec_init():
+    assert isinstance(aent.IndexSpec(TEST_NAME, {'shift': GOOD_INDEX_SHIFT}),
+                      aent.IndexSpec)
+
+
+def test_index_spec_bad_init():
+    with pytest.raises(TypeError):
+        aent.IndexSpec(TEST_NAME, {'shift': 'Something bad!'})
+
+
+def test_index_spec_bad_exec1(new_index_spec):
+    """
+    Test exec() missing a 'DS' key value.
+    """
+    with pytest.raises(ValueError):
+        new_index_spec.exec(floobie='woobie', scooby='doo')
+
+
+def test_index_spec_bad_exec2(new_index_spec):
+    """
+    exec() 'DS' key value does not point to a DataSet.
+    """
+    kwargs = {aent.DS: 'Not a DataSet!'}
+    with pytest.raises(TypeError):
+        new_index_spec.exec(**kwargs)
+
+
+def test_index_spec_exec(new_index_spec):
+    kwargs = {aent.DS: aent.TEST_DATA_SET}
+    assert isinstance(new_index_spec.exec(**kwargs), aent.DataSet)
+
+
+def test_row_cond_init():
+    assert isinstance(aent.RowCond(TEST_NAME, 'x < 5'), aent.RowCond)
+
+
+def test_row_cond_bad_init():
+    with pytest.raises(ValueError):
+        aent.RowCond(TEST_NAME, 'Nathan is boss!')
+
+
+def test_row_cond_bad_kwargs():
+    row_cond = aent.RowCond(TEST_NAME, 'x < 5')
+    with pytest.raises(ValueError):
+        row_cond.exec(floobie='woobie', scooby='doo')
+
+
+def test_row_spec_init():
+    """
+    The list passed must consist of RowConds.
+    """
+    row_spec = aent.RowSpec(TEST_NAME, [aent.RowCond(TEST_NAME, 'x < 5')])
+    assert isinstance(row_spec, aent.RowSpec)
+
+
+def test_row_spec_bad_init():
+    """
+    The list passed must consist of RowConds.
+    """
+    with pytest.raises(TypeError):
+        aent.RowSpec('RowSpec', [7, 8, 9])
+
+
+@pytest.mark.skip('Problems with RowJoin given DataSet refactor.')
+def test_row_join_exec():
+    rj = aent.RowJoin('RowJoin', [aent.AQLObject(aent.TEST_DS1_NM)])
+    assert isinstance(rj.exec(**GOOD_DS_KWARGS), aent.DataSet)

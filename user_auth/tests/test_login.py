@@ -4,41 +4,48 @@ Tests login.py
 """
 import pytest
 
-import werkzeug.exceptions as wz
-from exceptions.exceptions import NoSuchUser
+import common.time_fmts as tfmt
+
+import data.users as usr
+
 from user_auth.login import login
-from user_auth.models import User
-from user_auth.signup import signup
-from user_auth.tests.helpers import gen_email
+from user_auth.tests.helpers import gen_email, TEST_PW, create_test_user
 
 
-def test_login_success(tables):
+def test_login_success():
     """
-    Test that a successful login returns the user's auth key.
+    Tests a successful login.
     """
-    email = gen_email()
-    pw = 'password'
-    signup(email=email, pw=pw, fname='first', lname='last')
-    key = login(email, pw)
-    user = User.get(email)
-    assert user.key == key
+    user = create_test_user()
+    assert login(user[usr.EMAIL], TEST_PW) is not None
+    usr.del_user(user[usr.EMAIL])  # cleanup!
 
 
-def test_login_no_user(tables):
+def test_login_no_user():
     """
     Test that we raise an error when client tries to login a non-existent user.
     """
     email = gen_email()
-    with pytest.raises(NoSuchUser):
-        login(email, 'some password')
+    assert login(email, 'some password') is None
 
 
-def test_login_bad_pw(tables):
+def test_login_bad_pw():
     """
-    Test that we raise an error when we login a user with a invalid password.
+    Test that we return None when we get a bad password.
     """
-    email = gen_email()
-    pw = 'password'
-    signup(email=email, pw=pw, fname='first', lname='last')
-    with pytest.raises(wz.Unauthorized):
-        login(email, 'wrong password')
+    user = create_test_user()
+    assert login(user[usr.EMAIL], 'wrong password') is None
+    usr.del_user(user[usr.EMAIL])  # cleanup!
+
+
+def test_record_login():
+    """
+    Test that when a user logs-in, we record the date.
+    """
+    user = create_test_user()
+    email = user[usr.EMAIL]
+    today = tfmt.get_today()
+    login(email, TEST_PW)
+    user = usr.fetch_user(email)
+    assert today in user[usr.LOGINS]
+    usr.del_user(email)  # cleanup!
