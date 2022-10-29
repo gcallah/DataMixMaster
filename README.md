@@ -1,6 +1,8 @@
-# APIMixMaster
+# DataMixMaster
 
-KouKou Data is a tool that enables the easy combining of multiple data sources:
+DataMixMaster is a tool that enables the easy combining of multiple data sources:
 from APIs, your own data files, and your own database.
 
-*Copyright © 2020, 2021, 2022 API MixMaster LLC. All rights reserved.*
+## Some documentation:
+
+- [Backend server documentation](api_server/server.md)
