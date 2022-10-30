@@ -6,6 +6,12 @@ STAGING_DIRS=DataMixMasterStaging
 # The following MAY be a security concern... we can hide it if necessary:
 API_TOKEN=b3491d4481acb8ea8beba4443d6fa4ea9e9ffb0e
 
+if [ -z "$PA_PWD" ]
+then
+    echo "The PythonAnywhere password var (PA_PWD) must be set in the env."
+    exit 1
+fi
+
 if [ -z "$1" ]
 then
     echo "Must choose prod, staging, or SFA for deployment target."
@@ -36,6 +42,6 @@ fi
 echo $PA_USER
 
 echo "SSHing to PythonAnywhere."
-#sshpass -p $PA_PWD ssh -o "StrictHostKeyChecking no" $PA_USER@ssh.pythonanywhere.com << EOF
-#    cd ~/$PROJ_DIR; PROJ_DIR=~/$PROJ_DIR API_TOKEN=$API_TOKEN VENV=$VENV PA_DOMAIN=$PA_DOMAIN ./rebuild.sh
-#EOF
+sshpass -p $PA_PWD ssh -o "StrictHostKeyChecking no" $PA_USER@ssh.pythonanywhere.com << EOF
+    cd ~/$PROJ_DIR; PROJ_DIR=~/$PROJ_DIR API_TOKEN=$API_TOKEN VENV=$VENV PA_DOMAIN=$PA_DOMAIN ./rebuild.sh
+EOF
