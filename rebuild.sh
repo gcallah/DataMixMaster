@@ -5,8 +5,8 @@
 touch rebuild
 echo "Rebuilding in $PWD ..."
 
-echo "pulling code from $ORIG_BRANCH"
-git pull origin $ORIG_BRANCH
+echo "pulling code from master"
+git pull origin master
 
 echo "activate our virtual env"
 source /home/$PA_USER/.virtualenvs/$VENV/bin/activate

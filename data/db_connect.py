@@ -106,10 +106,10 @@ def connectDB():
     if client is None:  # not connected yet!
         lg.log_debug("Setting client because it is None.")
         if os.environ.get("LOCAL_MONGO", REMOTE) == LOCAL:
-            lg.log_debug("Connecting to Mongo locally.")
+            lg.log_info("Connecting to Mongo locally.")
             client = pm.MongoClient()
         else:
-            lg.log_debug("Connecting to Mongo remotely.")
+            lg.log_info("Connecting to Mongo remotely.")
             settings = get_server_settings()
             # do we need a default DB?
             # some of the below params are just Mongo default:
