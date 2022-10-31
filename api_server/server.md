@@ -24,6 +24,8 @@ The virtual envs live in `/home/athenakoukou/.virtualenvs` and are named:
 - prod: `APIMixMasterProd`
 - staging: `DataMixMasterStaging`
 
+## Deploying
+
 The root directory of the repo contains two files relevant to rebuilding a
 server:
 
@@ -44,4 +46,8 @@ implemented yet! of course, except in emergencies, we should always deploy to
 staging and check the front end and back end still are friendly before
 deploying to prod.
 
+## Creating a New Server
 
+The script `api_server/new_server.sh` just needs the directory name for the new
+server, and `PA_PWD` set in your env, to proceed. You must have a valid SSH key
+for your account stored on GitHub for the repo clone to work.
