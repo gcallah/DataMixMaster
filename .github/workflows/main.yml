@@ -40,7 +40,9 @@ jobs:
 
       # Deploy to PythonAnywhere
       - name: Deploy to PythonAnywhere
-        run: ./deploy.sh staging
+        run:
+          echo "PA_PWD = $PA_PWD"
+          ./deploy.sh staging
         
       # Deploy to Heroku?
       #  - uses: akhileshns/heroku-deploy@v3.12.12
