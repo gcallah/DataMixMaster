@@ -32,7 +32,6 @@ ptml: $(PTMLFILES)
 
 # we MIGHT need sfa_data dependency: test on next guinea pig
 dev_env:  # sfa_data
-	apt-get install sshpass
 	pip3 install --upgrade pip
 	pip3 install --user -r $(REQ_DIR)/requirements-dev.txt
 
