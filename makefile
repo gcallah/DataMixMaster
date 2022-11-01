@@ -61,7 +61,12 @@ github:
 	-git commit -a
 	git push origin master
 
+# GitHub Actions deploys the staging branch for us.
 staging: all_tests github
+
+# Prod we must deploy ourselves (for now).
+prod: all_tests github
+	./deploy.sh prod
 
 db_bkup:
 	cd $(DATA_DIR); ./bkup.sh
