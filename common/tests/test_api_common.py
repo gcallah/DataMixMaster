@@ -4,7 +4,7 @@ Tests for api_common.py.
 """
 import pytest
 
-import api_server.api_common as acmn
+import common.api_common as acmn
 
 
 def test_get_args_from_str():

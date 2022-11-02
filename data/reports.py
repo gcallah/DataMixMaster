@@ -1,6 +1,7 @@
 """
 Handles stored reports.
 """
+import common.api_common as acmn
 import common.time_fmts as tfmt
 
 import data.db_connect as dbc
@@ -21,7 +22,8 @@ db_nm = dbc.setup_connection(dbc.API_DB)
 
 def create_rpt(qry_params: str, user: str, expire_date=None, rpt_text=None):
     rpt = {}
-    # We probably should validate the query string somehow.
+    # We will validate the query string with this:
+    acmn.get_args_from_str(qry_params)  # will throw exception if invalid
     rpt[QRY_PARAMS] = qry_params
     if not usr.user_exists(user):
         raise ValueError(f'Invalid {user=}')

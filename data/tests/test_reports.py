@@ -47,6 +47,11 @@ def add_rpt():
     dbc.insert_doc(rpts.db_nm, rpts.RPT_COLLECT, test_rpt)
 
 
+def test_create_rpt_bad_params():
+    with pytest.raises(ValueError):
+        rpts.create_rpt('api_ids:200', GOOD_USER_ID)
+
+
 def test_create_rpt_bad_user():
     with pytest.raises(ValueError):
         rpts.create_rpt(TEST_QRY_PARAMS, 'An invalid user id!')
