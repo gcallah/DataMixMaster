@@ -284,9 +284,9 @@ def good_rpt():
     """
     Creates a saved report for a test. Deletes it after that test is finished.
     """
-    rpts.create_rpt('api_ids=200', 'gcallah@mac.com')
+    _id = rpts.create_rpt('api_ids=200', 'gcallah@mac.com')
     yield
-    rpts.del_rpt(apis.TEST_API_ID)
+    rpts.del_rpt(_id)
 
 
 def test_retrieve_report(good_rpt):

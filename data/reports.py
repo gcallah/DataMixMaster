@@ -6,7 +6,7 @@ import common.time_fmts as tfmt
 import data.db_connect as dbc
 import data.users as usr
 
-RPT_COLLECTION = 'reports'
+RPT_COLLECT = 'reports'
 RPT_ID = '_id'
 RPT_TEXT = 'rpt_text'
 USER = 'user'
@@ -32,12 +32,11 @@ def create_rpt(qry_params: str, user: str, expire_date=None, rpt_text=None):
         raise ValueError(f'Invalid {expire_date=}')
     rpt[EXPIRE_DATE] = expire_date
     rpt[RPT_TEXT] = rpt_text
-    return dbc.insert_doc(db_nm, RPT_COLLECTION, rpt)
+    return dbc.insert_doc(db_nm, RPT_COLLECT, rpt)
 
 
 def del_rpt(rpt_id: str):
-    pass
-    # return dbc.del_one_by_id(db_nm, RPT_COLLECTION, rpt_id)
+    return dbc.del_by_id(db_nm, RPT_COLLECT, rpt_id)
 
 
 def get_rpt_id(rpt: dict):
@@ -50,7 +49,7 @@ def fetch_rpt(rpt_id: str):
     record based on just rpt_id.
     """
     try:
-        return dbc.fetch_by_id(db_nm, RPT_COLLECTION, rpt_id)
+        return dbc.fetch_by_id(db_nm, RPT_COLLECT, rpt_id)
     except Exception as err:
         print(err)
         return None
