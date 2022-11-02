@@ -37,6 +37,7 @@ def create_rpt(qry_params: str, user: str, expire_date=None, rpt_text=None):
 
 def del_rpt(rpt_id: str):
     pass
+    # return dbc.del_one_by_id(db_nm, RPT_COLLECTION, rpt_id)
 
 
 def get_rpt_id(rpt: dict):

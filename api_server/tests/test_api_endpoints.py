@@ -36,7 +36,7 @@ TRAVIS = os.environ.get('TRAVIS', False)
 @pytest.fixture(scope='function')
 def api():
     """
-    Creates an active API for the tests. Deletes it after the test is finished.
+    Creates an active API for a test. Deletes it after that test is finished.
     Also deletes it to start, in case a test crashed.
     """
     apis.del_api(apis.TEST_API_ID)
@@ -277,6 +277,23 @@ def test_save_report():
     }
     resp = TEST_CLIENT.post(ep.SAVE_RPT_W_NS, json=rpt_flds)
     assert resp.status_code == HTTPStatus.OK
+
+
+@pytest.fixture(scope='function')
+def good_rpt():
+    """
+    Creates a saved report for a test. Deletes it after that test is finished.
+    """
+    rpts.create_rpt('api_ids=200', 'gcallah@mac.com')
+    yield
+    rpts.del_rpt(apis.TEST_API_ID)
+
+
+def test_retrieve_report(good_rpt):
+    """
+    Can we successfully retrieve a report we have saved?
+    """
+    assert True
 
 
 # big enough we're never going to get it twice in our lives:

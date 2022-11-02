@@ -998,7 +998,8 @@ class CreateReport(Resource):
 
 
 save_rpt_fields = api.model('Save report', {
-    rpts.QRY_PARAMS: fields.String,
+    # description doesn't seem to get used in Swagger!
+    rpts.QRY_PARAMS: fields.String(description='Like param1=val1&param2=val2'),
     rpts.USER: fields.String,
     rpts.EXPIRE_DATE: fields.String,
     rpts.RPT_TEXT: fields.String,
@@ -1038,6 +1039,7 @@ class RetrieveReport(Resource):
     @api.doc(params={rpts.RPT_ID: 'ID of the report to retrieve'})
     @api.response(HTTPStatus.OK, 'Success')
     @api.response(HTTPStatus.NOT_FOUND, 'Not Found')
+    @api.response(HTTPStatus.BAD_REQUEST, 'Bad Request')
     def get(self):
         """
         Retrieve a report.
@@ -1047,7 +1049,10 @@ class RetrieveReport(Resource):
         rpt_specs = rpts.fetch_rpt(rpt_id)
         if rpt_specs is None:
             raise wz.NotFound(f'Report ID {rpt_id} is not in our DB.')
-        args = acmn.get_args_from_str(rpt_specs[rpts.QRY_PARAMS])
+        try:
+            args = acmn.get_args_from_str(rpt_specs[rpts.QRY_PARAMS])
+        except ValueError as e:
+            raise wz.BadRequest(str(e))
         dset = rq.get_ret_data(args)
         ret_data = dset.to_json()
         ret = {rpts.RPT_TEXT: rpt_specs.get(rpts.RPT_TEXT, ''),
