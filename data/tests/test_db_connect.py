@@ -55,6 +55,16 @@ def a_doc():
     dbc.del_one(TEST_DB, TEST_COLLECT, filters={DEF_FLD: DEF_VAL})
 
 
+@pytest.fixture(scope='function')
+def new_doc():
+    """
+    General mongo test fixture.
+    Creates one doc, but does NOT delete it after test runs:
+        needed for testing delete functions!
+    """
+    dbc.insert_doc(TEST_DB, TEST_COLLECT, {DEF_FLD: DEF_VAL, LIST_FLD: []})
+
+
 def test_connectDB():
     """
     We should be able to connect to our DB!
@@ -77,6 +87,13 @@ def test_fetch_by_id(a_doc):
     rec_id = rec1[str(dbc.DB_ID)]
     rec2 = dbc.fetch_by_id(TEST_DB, TEST_COLLECT, rec_id)
     assert rec1 == rec2
+
+
+def test_del_by_id(new_doc):
+    rec1 = dbc.fetch_one(TEST_DB, TEST_COLLECT)
+    rec_id = rec1[str(dbc.DB_ID)]
+    dbc.del_by_id(TEST_DB, TEST_COLLECT, rec_id)
+    assert dbc.fetch_by_id(TEST_DB, TEST_COLLECT, rec_id) is None
 
 
 def test_update_fld(a_doc):

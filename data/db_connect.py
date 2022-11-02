@@ -137,13 +137,17 @@ def fetch_one(db_nm, collect_nm, filters={}):
     return client[db_nm][collect_nm].find_one(filters)
 
 
+def _create_id_filter(_id: str):
+    return {MONGO_ID_NM: ObjectId(_id)}
+
+
 def fetch_by_id(db_nm, collect_nm, _id: str):
     """
     Fetch the record identified by _id if it exists.
     We convert the passed in string to an ID for our user.
     """
-    filters = {MONGO_ID_NM: ObjectId(_id)}
-    return client[db_nm][collect_nm].find_one(filters)
+    filter = _create_id_filter(_id)
+    return client[db_nm][collect_nm].find_one(filter)
 
 
 def del_one(db_nm, collect_nm, filters={}):
@@ -151,6 +155,15 @@ def del_one(db_nm, collect_nm, filters={}):
     Delete one record that meets filters.
     """
     return client[db_nm][collect_nm].delete_one(filters)
+
+
+def del_by_id(db_nm, collect_nm, _id: str):
+    """
+    Delete one record identified by id.
+    We convert the passed in string to an ID for our user.
+    """
+    filter = _create_id_filter(_id)
+    return client[db_nm][collect_nm].delete_one(filter)
 
 
 def _asmbl_sort_cond(sort=NO_SORT, sort_fld='_id'):
