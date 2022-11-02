@@ -279,29 +279,28 @@ def test_save_report():
     assert resp.status_code == HTTPStatus.OK
 
 
+GOOD_RPT_QRY = 'api_ids=200'
+GOOD_RPT_EMAIL = 'gcallah@mac.com'
+
+
 @pytest.fixture(scope='function')
-def good_rpt():
+def good_rpt_id():
     """
-    Creates a saved report for a test. Deletes it after that test is finished.
+    Creates a saved report for a test.
     """
-    _id = rpts.create_rpt('api_ids=200', 'gcallah@mac.com')
-    yield
-    rpts.del_rpt(_id)
+    return rpts.create_rpt(GOOD_RPT_QRY, GOOD_RPT_EMAIL)
 
 
-def test_retrieve_report(good_rpt):
+def test_retrieve_report(good_rpt_id):
     """
     Can we successfully retrieve a report we have saved?
     """
-    assert True
+    resp = TEST_CLIENT.get(f'{ep.RETRIEVE_RPT_W_NS}?_id={good_rpt_id}')
+    assert resp.status_code == HTTPStatus.OK
 
 
 # big enough we're never going to get it twice in our lives:
 BIG_INT = 1000000000
-
-
-def gen_email():
-    return f'name{str(random.randint(0, BIG_INT))}@erols.com'
 
 
 def test_404():
@@ -311,6 +310,10 @@ def test_404():
     """
     resp = TEST_CLIENT.get('/aCrazyURLWeWouldNeverUseForOurSite')
     assert resp.status_code == NOT_FOUND
+
+
+def gen_email():
+    return f'name{str(random.randint(0, BIG_INT))}@erols.com'
 
 
 def create_user():
