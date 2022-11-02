@@ -281,6 +281,7 @@ def test_save_report():
 
 GOOD_RPT_QRY = 'api_ids=200'
 GOOD_RPT_EMAIL = 'gcallah@mac.com'
+BAD_ID = '000000000000'
 
 
 @pytest.fixture(scope='function')
@@ -295,8 +296,16 @@ def test_retrieve_report(good_rpt_id):
     """
     Can we successfully retrieve a report we have saved?
     """
-    resp = TEST_CLIENT.get(f'{ep.RETRIEVE_RPT_W_NS}?_id={good_rpt_id}')
+    resp = TEST_CLIENT.get(f'{ep.RETRIEVE_RPT_W_NS}/{good_rpt_id}')
     assert resp.status_code == HTTPStatus.OK
+
+
+def test_retrieve_report_bad_id():
+    """
+    Can we successfully retrieve a report we have saved?
+    """
+    resp = TEST_CLIENT.get(f'{ep.RETRIEVE_RPT_W_NS}/{BAD_ID}')
+    assert resp.status_code == HTTPStatus.NOT_FOUND
 
 
 # big enough we're never going to get it twice in our lives:
