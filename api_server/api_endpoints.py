@@ -585,7 +585,7 @@ class ListRecips(Resource):
 @api.route(f'/{sfa.SFA_DIR}/<path:path>')
 class SFAHome(Resource):
     """
-    Our class for handling static web pages served from our flaskrestx server.
+    Not clear how this is different from Dashboard?
     """
     def get(self, path=None):
         """
@@ -601,19 +601,21 @@ class SFAHome(Resource):
 class Dashboard(Resource):
     """
     Our class for handling static web pages served from our flaskrestx server.
+    The code here is horrific: what is this `get_page`?
+    And why is `read_bytes` called on its return?
     """
     def get(self, path=None):
         """
         Return a page from a dashboard.
         """
+        print(f'{path=}')
         if not path:
             return redirect(f'{DASHBOARD}/{wd.DEF_PAGE}')
-        return make_response(
-            wd.get_page(
-                topdir=PROJ_DIR,
-                path=path
-            ).read_bytes()
-        )
+        else:
+            full_path = wd.get_path(topdir=PROJ_DIR, path=path)
+            print(f'{full_path=}')
+            with open(full_path, 'rb') as page:
+                return make_response(page.read())
 
 
 @api_types.route(CATS)
