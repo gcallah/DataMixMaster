@@ -10,6 +10,7 @@ import data.users as usr
 RPT_COLLECT = 'reports'
 RPT_ID = '_id'
 RPT_TEXT = 'rpt_text'
+RPT_TITLE = 'rpt_title'
 USER = 'user'
 CREATE_DATE = 'create_date'
 EXPIRE_DATE = 'expire_date'
@@ -20,7 +21,8 @@ QRY_PARAMS = 'qry_params'
 db_nm = dbc.setup_connection(dbc.API_DB)
 
 
-def create_rpt(qry_params: str, user: str, expire_date=None, rpt_text=None):
+def create_rpt(qry_params: str, user: str, expire_date=None, rpt_text=None,
+               rpt_title=None):
     rpt = {}
     # We will validate the query string with this:
     acmn.get_args_from_str(qry_params)  # will throw exception if invalid
@@ -34,6 +36,7 @@ def create_rpt(qry_params: str, user: str, expire_date=None, rpt_text=None):
         raise ValueError(f'Invalid {expire_date=}')
     rpt[EXPIRE_DATE] = expire_date
     rpt[RPT_TEXT] = rpt_text
+    rpt[RPT_TITLE] = rpt_title
     return dbc.insert_doc(db_nm, RPT_COLLECT, rpt)
 
 

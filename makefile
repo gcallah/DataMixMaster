@@ -15,7 +15,7 @@ sfa: FORCE
 web_build:
 	rm -rf $(REACT_BUILD_DIR)
 	mkdir -p $(REACT_BUILD_DIR)
-	cd koukou_frontend; PUBLIC_URL=$(WEB_BUILD_PUBLIC_URL) BUILD_OUT_DIR=$(REACT_BUILD_DIR) make build
+	cd koukou_frontend; PUBLIC_URL=$(WEB_BUILD_PUBLIC_URL) BUILD_OUT_DIR=$(REACT_BUILD_DIR) make prod_build
 
 user_report: FORCE
 	cd $(REPORTS_DIR); make user_report
