@@ -3,4 +3,4 @@ export WHICH_DASH=sfa
 
 cd $KOUKOU_HOME
 
-TEST_MODE=0 make sfa_data
+TEST_MODE=0 make sfa
