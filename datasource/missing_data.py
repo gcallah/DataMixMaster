@@ -57,9 +57,6 @@ MD_HANDLERS = {
     LEAVE:
         {DESCR: 'Leave the row as is.',
          HANDLER: use_nan},
-    # INTER:
-    #     {DESCR: 'Interpolate between surrounding values',
-    #      HANDLER: interpolate},
     ZERO:
         {DESCR: 'Insert a zero',
          HANDLER: use_zero},

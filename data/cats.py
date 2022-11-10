@@ -14,15 +14,12 @@ CAT_NM = 'cat_name'
 A_KNOWN_CAT_CODE = 'MACRO'
 
 
-# In the future, maybe we handle this differently.
-db_nm = dbc.setup_connection(dbc.API_DB)
-
-
 def fetch_cat(code: str):
     """
     Category codes must be unique in our db, so we can fetch a unique
     record based on just the code.
     """
+    db_nm = dbc.setup_connection(dbc.API_DB)
     return dbc.fetch_one(db_nm, CAT_COLLECT,
                          filters={CAT_CODE: code})
 
@@ -36,6 +33,7 @@ def fetch_cats():
     """
     Fetch all categories: returns a list.
     """
+    db_nm = dbc.setup_connection(dbc.API_DB)
     raw_cat_list = dbc.fetch_all(db_nm, CAT_COLLECT,
                                  sort=dbc.ASC, sort_fld=CAT_NM)
     filt_cat_list = []
@@ -63,6 +61,7 @@ def create_cat(code: str, nm: str):
     If a category already has the given code, return CAT_EXISTS.
     Otherwise, return SUCCESS
     """
+    db_nm = dbc.setup_connection(dbc.API_DB)
     if cat_exists(code):
         return CAT_EXISTS
     else:
@@ -76,6 +75,7 @@ def del_cat(code: str):
         return CAT_DOESNT_EXIST.
     Otherwise, return SUCCESS
     """
+    db_nm = dbc.setup_connection(dbc.API_DB)
     if not cat_exists(code):
         return CAT_DOESNT_EXIST
     else:
