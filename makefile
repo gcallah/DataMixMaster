@@ -8,7 +8,7 @@ nightly_sfa_build: sfa
 sfa: FORCE
 	# git submodule init koukou_frontend
 	# git submodule update koukou_frontend
-	BUILD_VARIANT='sfa' make web_build
+	REACT_BUILD_DIR="$(SFA_DIR)/static/react" BUILD_VARIANT='sfa' make web_build
 	cd $(SCRIPTS_DIR); make sfa_data
 	cd $(SFA_DIR); make all_local
 
