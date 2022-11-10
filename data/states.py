@@ -15,10 +15,6 @@ STATE_NM = 'name'
 A_KNOWN_STATE_ABBREV = 'AL'  # for testing
 
 
-# In the future, maybe we handle this differently.
-db_nm = dbc.setup_connection(dbc.API_DB)
-
-
 def state_as_dict(state):
     """
     This function feels a little fishy to me:
@@ -32,6 +28,7 @@ def fetch_states():
     """
     Fetch all states: returns a list.
     """
+    db_nm = dbc.setup_connection(dbc.API_DB)
     raw_state_list = dbc.fetch_all(db_nm, STATE_COLLECT,
                                    sort=dbc.ASC, sort_fld=STATE_NM)
     filt_state_list = []
