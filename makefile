@@ -59,9 +59,17 @@ docs: $(PYTHONFILES)
 	rm -rf $(HTML_DOCS_DIR)
 	pydoc3 -f --html -o $(DOCS_DIR) -c show_source_code=False --skip-errors $(AQL_DIR) $(API_SERVER_DIR) $(LIB_DIR) $(SCRIPTS_DIR)
 
-staging: all_tests
+github:
 	-git commit -a
 	git push origin staging
+
+# just a shortcut:
+staging: staging_deploy
+
+staging_deploy: all_tests github
+
+prod_deploy: all_tests github
+	./deploy.sh prod
 
 db_bkup:
 	cd $(DATA_DIR); ./bkup.sh
