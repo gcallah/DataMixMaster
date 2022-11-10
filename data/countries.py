@@ -16,10 +16,6 @@ CNTRY_NM = 'name'
 A_KNOWN_CNT_CODE = 'BGD'  # for testing
 
 
-# In the future, maybe we handle this differently.
-db_nm = dbc.setup_connection(dbc.API_DB)
-
-
 def cntry_as_dict(cntry):
     """
     This function feels a little fishy to me:
@@ -34,6 +30,7 @@ def fetch_countries():
     """
     Fetch all countries: returns a list.
     """
+    db_nm = dbc.setup_connection(dbc.API_DB)
     raw_cntry_list = dbc.fetch_all(db_nm, CNTRY_COLLECT,
                                    sort=dbc.ASC, sort_fld=CNTRY_NM)
     filt_cntry_list = []
@@ -52,3 +49,16 @@ def fetch_countries_as_dict():
     for cntry in cntry_list:
         cntry_dict[cntry[CNTRY_CODE]] = cntry
     return cntry_dict
+
+
+def main():
+    """
+    Run this as a program to see the output formats!
+    """
+    print("Interactive test of country data module.")
+    print(f'{fetch_countries()=}')
+    print(f'{fetch_countries_as_dict()=}')
+
+
+if __name__ == '__main__':
+    main()

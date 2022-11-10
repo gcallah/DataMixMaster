@@ -37,11 +37,8 @@ PAY_PROV_USER_ID = 'pay_prov_user_id'
 RPT_RECIPS = 'rpt_recipients'
 
 
-# In the future, maybe we handle this differently.
-db_nm = dbc.setup_connection(dbc.USER_DB)
-
-
 def list_users():
+    db_nm = dbc.setup_connection(dbc.USER_DB)
     users = dbc.fetch_all(db_nm, USER_COLLECT)
     user_list = []
     for user in users:
@@ -58,6 +55,7 @@ def fetch_user(user_id: str):
     User IDs must be unique in our db, so we can fetch a unique
     record based on just user_id.
     """
+    db_nm = dbc.setup_connection(dbc.USER_DB)
     return dbc.fetch_one(db_nm, USER_COLLECT,
                          filters={EMAIL: user_id})
 
@@ -66,6 +64,7 @@ def fetch_user_by_key(new_key):
     """
     Fetch a user by their key (helper for auth_key)
     """
+    db_nm = dbc.setup_connection(dbc.USER_DB)
     return dbc.fetch_one(db_nm, USER_COLLECT,
                          filters={KEY: new_key})
 
@@ -77,6 +76,7 @@ def create_user(email: str, firstname: str, lastname: str,
     If the user email exists, return USER_EXISTS.
     Otherwise, return SUCCESS
     """
+    db_nm = dbc.setup_connection(dbc.USER_DB)
     if user_exists(email):
         return USER_EXISTS
     else:
@@ -103,6 +103,7 @@ def del_user(user_id: str):
         return NO_SUCH_USER.
     Otherwise, return SUCCESS
     """
+    db_nm = dbc.setup_connection(dbc.USER_DB)
     if not user_exists(user_id):
         return NO_SUCH_USER
     else:
@@ -138,6 +139,7 @@ def add_login(user_id: str):
     """
     Records a new login.
     """
+    db_nm = dbc.setup_connection(dbc.USER_DB)
     user = fetch_user(user_id)
     if user:
         dbc.append_to_list(db_nm, USER_COLLECT, EMAIL, user_id,
@@ -152,6 +154,7 @@ def add_rpt_recip(user_id: str, rec_email: str):
     Of course the `else` clause isn't needed...
     but it makes the code clearer.
     """
+    db_nm = dbc.setup_connection(dbc.USER_DB)
     if not isinstance(rec_email, str):
         raise TypeError(f'Recipient email must be a str; {rec_email=}')
     user = fetch_user(user_id)
@@ -174,6 +177,7 @@ def replace_rpt_recips(user_id: str, recips: list):
     Of course the `else` clause isn't needed...
     but it makes the code clearer.
     """
+    db_nm = dbc.setup_connection(dbc.USER_DB)
     if not isinstance(recips, list):
         raise TypeError(f'Recipients must be a list: {recips=}')
     if user_exists(user_id):
@@ -201,6 +205,7 @@ def update_key(user_id: str, new_key):
     """
     Update a user's login key
     """
+    db_nm = dbc.setup_connection(dbc.USER_DB)
     dbc.update_doc(db_nm, USER_COLLECT, {EMAIL: user_id},
                    {KEY: new_key, ISSUE_TIME: tfmt.now()})
 
@@ -209,6 +214,7 @@ def update_pw_reset_token(user_id: str, salt: str, hashed_token: str):
     """
     Updates password resets for a user_id.
     """
+    db_nm = dbc.setup_connection(dbc.USER_DB)
     dbc.update_doc(db_nm, USER_COLLECT, {EMAIL: user_id},
                    {PW_RES_SALT: salt,
                     PW_RES_TOK: hashed_token,
@@ -222,6 +228,7 @@ def update_pw(user_id, salt, hashed_pw):
     and then blanks out the reset salt/token/issue_time,
     so that if they need to reset again, they must get a new token.
     """
+    db_nm = dbc.setup_connection(dbc.USER_DB)
     dbc.update_doc(db_nm, USER_COLLECT, {EMAIL: user_id},
                    {SALT: salt,
                     PASSWD: hashed_pw,
@@ -231,6 +238,7 @@ def update_pw(user_id, salt, hashed_pw):
 
 
 def update_pay_prov_sid(user_id, session_id):
+    db_nm = dbc.setup_connection(dbc.USER_DB)
     return dbc.update_fld(
         db_nm,
         USER_COLLECT,
@@ -242,6 +250,7 @@ def update_pay_prov_sid(user_id, session_id):
 
 def clear_pay_prov_sid(sid):
     assert isinstance(sid, str)
+    db_nm = dbc.setup_connection(dbc.USER_DB)
     return dbc.update_fld(
         db_nm,
         USER_COLLECT,
@@ -255,6 +264,7 @@ def update_pay_prov_user_id(sid: str, pay_prov_user_id: str):
     """
     Identifies a user by his session id and sets his payment provider id.
     """
+    db_nm = dbc.setup_connection(dbc.USER_DB)
     return dbc.update_fld(
         db_nm,
         USER_COLLECT,
@@ -282,6 +292,7 @@ def create_test_user():
 
 
 def create_test_user_with_pay_prov_sid(sid=TEST_PAY_PROV_SID):
+    db_nm = dbc.setup_connection(dbc.USER_DB)
     create_user(
         TEST_EMAIL,
         'test',
