@@ -80,7 +80,8 @@ def _get_env(state: State):
     env['state'] = state.abbr
     env['FULL_STATE'] = state.full_nm
     env['STATE_ABBR'] = state.abbr
-    env[pg.OUT_FILES] = f'{PTML_DIR}/covid_unemp_{state.abbr}.ptml,{OUT_DIR}/covid_unemp_{state.abbr}.csv'
+    env[pg.OUT_FILES] = f'{PTML_DIR}/covid_unemp_{state.abbr}.ptml,'
+    f'{OUT_DIR}/covid_unemp_{state.abbr}.csv'
     env['FIPS'] = state.fips
     env['series_id'] = f'{state.abbr}ICLAIMS'
     env[pg.AQL_FILE_NM] = 'covid_jobless_claims.yaml'

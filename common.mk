@@ -7,7 +7,6 @@ export PROC_REQ_DIR = $(PROJ_DIR)/api_server
 export REPORT_DIR = $(PROJ_DIR)/report
 export CONV_DIR = $(REPORT_DIR)/converters
 export USER_AUTH_DIR = $(PROJ_DIR)/user_auth
-export SFA_DIR = $(PROJ_DIR)/sfa
 export REPORTS_DIR = $(PROJ_DIR)/admin
 export LIB_DIR = $(PROJ_DIR)/common
 export DOCS_DIR = $(PROJ_DIR)/docs

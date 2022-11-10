@@ -5,4 +5,4 @@ include ../../../common.mk
 export HTML_TEMPLATES = $(PROJ_DIR)/sfa/templates
 
 sfa_data:
-	sh main.sh
+	./main.sh

@@ -52,6 +52,8 @@ RPCEG_FILE = 'dgdsrl1q225sbea'
 RPCEDG_FILE = 'ddurrl1q225sbea'
 
 RPCE = 'Real Personal Consumption Expenditures'
+RGPDI = 'Real Gross Private Domestic Investment'
+RGCEGI = 'Real Gov Consumption Expenditures & Gross Investment'
 
 LIB = [
     # TODO: "connection reset by peer" responses cause the covid
@@ -73,7 +75,8 @@ LIB = [
                               + 'Large and Middle-Market Firms',
                   NEW_COL_NM: 'Percent',
                   pg.OUT_FILES:
-                  f'{PTML_DIR}/drtscilm.ptml,{OUT_DIR}/drtscilm.csv'}),
+                  f'{PTML_DIR}/drtscilm.ptml,'
+                  f'{OUT_DIR}/drtscilm.csv'}),
     Page(descr_nm='Senior Loan Officer Opinion Survey - Commercial Loans '
                   '- Small Firms',
          script=Path(STD_SCRIPT),
@@ -84,7 +87,8 @@ LIB = [
                   NEW_COL_NM: 'Percent',
                   API_ID: '43',
                   pg.OUT_FILES:
-                  f'{PTML_DIR}/drtscis.ptml,{OUT_DIR}/drtscis.csv'}),
+                  f'{PTML_DIR}/drtscis.ptml,'
+                  f'{OUT_DIR}/drtscis.csv'}),
     Page(descr_nm='Senior Loan Officer Opinion Survey - Consumer Loans',
          script=Path(STD_SCRIPT),
          add_env={pg.AQL_FILE_NM: SFA_FRED,
@@ -94,7 +98,8 @@ LIB = [
                   NEW_COL_NM: 'Percent',
                   API_ID: '33',
                   pg.OUT_FILES:
-                  f'{PTML_DIR}/drtsclcc.ptml,{OUT_DIR}/drtsclcc.csv'}),
+                  f'{PTML_DIR}/drtsclcc.ptml,'
+                  f'{OUT_DIR}/drtsclcc.csv'}),
     Page(descr_nm='Unemployment Rate',
          script=Path(STD_SCRIPT),
          add_env={pg.AQL_FILE_NM: SFA_FRED,
@@ -102,7 +107,8 @@ LIB = [
                   NEW_COL_NM: 'Percent',
                   API_ID: 'UNRATE',
                   pg.OUT_FILES:
-                  f'{PTML_DIR}/unrate.ptml,{OUT_DIR}/unrate.csv'}),
+                  f'{PTML_DIR}/unrate.ptml,'
+                  f'{OUT_DIR}/unrate.csv'}),
     Page(descr_nm='Total Unemployment Rate',
          script=Path(STD_SCRIPT),
          add_env={pg.AQL_FILE_NM: SFA_FRED,
@@ -110,7 +116,8 @@ LIB = [
                   NEW_COL_NM: 'Percent',
                   API_ID: '44',
                   pg.OUT_FILES:
-                  f'{PTML_DIR}/u6rate.ptml,{OUT_DIR}/u6rate.csv'}),
+                  f'{PTML_DIR}/u6rate.ptml,'
+                  f'{OUT_DIR}/u6rate.csv'}),
     Page(descr_nm='Housing Starts',
          script=Path(STD_SCRIPT),
          add_env={pg.AQL_FILE_NM: SFA_FRED,
@@ -118,7 +125,8 @@ LIB = [
                   OLD_COL_NM: 'Housing Starts: Total: New Privately Owned '
                               + 'Housing Units Started',
                   NEW_COL_NM: 'Thousands of Units',
-                  pg.OUT_FILES: f'{PTML_DIR}/houst.ptml,{OUT_DIR}/houst.csv'}),
+                  pg.OUT_FILES: f'{PTML_DIR}/houst.ptml,'
+                  f'{OUT_DIR}/houst.csv'}),
     Page(descr_nm='US Producer Price Index',
          script=Path(STD_SCRIPT),
          add_env={pg.AQL_FILE_NM: SFA_FRED,
@@ -127,7 +135,8 @@ LIB = [
                               + 'All Commodities',
                   NEW_COL_NM: 'Index 1982=100',
                   pg.OUT_FILES:
-                  f'{PTML_DIR}/ppiaco.ptml,{OUT_DIR}/ppiaco.csv'}),
+                  f'{PTML_DIR}/ppiaco.ptml,'
+                  f'{OUT_DIR}/ppiaco.csv'}),
     Page(descr_nm='US Industrial Production Index',
          script=Path(STD_SCRIPT),
          add_env={pg.AQL_FILE_NM: SFA_FRED,
@@ -135,7 +144,8 @@ LIB = [
                   OLD_COL_NM: 'Industrial Production: Total Index',
                   NEW_COL_NM: 'Index 2012=100',
                   pg.OUT_FILES:
-                  f'{PTML_DIR}/indpro.ptml,{OUT_DIR}/indpro.csv'}),
+                  f'{PTML_DIR}/indpro.ptml,'
+                  f'{OUT_DIR}/indpro.csv'}),
     Page(descr_nm='Real Gross Domestic Product',
          script=Path(STD_SCRIPT),
          add_env={pg.AQL_FILE_NM: SFA_FRED,
@@ -144,7 +154,8 @@ LIB = [
                   NEW_COL_NM: 'Percent Change from Preceding Period, '
                               'Seasonally Adjusted Annual Rate',
                   pg.OUT_FILES:
-                  f'{PTML_DIR}/{RGDP_FILE}.ptml,{OUT_DIR}/{RGDP_FILE}.csv'}),
+                  f'{PTML_DIR}/{RGDP_FILE}.ptml,'
+                  f'{OUT_DIR}/{RGDP_FILE}.csv'}),
     Page(descr_nm=f'{RPCE}',
          script=Path(STD_SCRIPT),
          add_env={pg.AQL_FILE_NM: SFA_FRED,
@@ -153,7 +164,8 @@ LIB = [
                   NEW_COL_NM: 'Percent Change from Preceding Period, '
                               'Seasonally Adjusted Annual Rate',
                   pg.OUT_FILES:
-                  f'{PTML_DIR}/RPCE_FILE.ptml,{OUT_DIR}/RPCE_FILE.csv'}),
+                  f'{PTML_DIR}/RPCE_FILE.ptml,'
+                  f'{OUT_DIR}/RPCE_FILE.csv'}),
     Page(descr_nm=f'{RPCE}: Goods',
          script=Path(STD_SCRIPT),
          add_env={pg.AQL_FILE_NM: SFA_FRED,
@@ -162,7 +174,8 @@ LIB = [
                   NEW_COL_NM: 'Percent Change from Preceding Period, '
                               'Seasonally Adjusted Annual Rate',
                   pg.OUT_FILES:
-                  f'{PTML_DIR}/RPCEG_FILE.ptml,{OUT_DIR}/RPCEG_FILE.csv'}),
+                  f'{PTML_DIR}/RPCEG_FILE.ptml,'
+                  f'{OUT_DIR}/RPCEG_FILE.csv'}),
     Page(descr_nm=f'{RPCE}: Durable Goods',
          script=Path(STD_SCRIPT),
          add_env={pg.AQL_FILE_NM: SFA_FRED,
@@ -171,7 +184,8 @@ LIB = [
                   NEW_COL_NM: 'Percent Change from Preceding Period, '
                               'Seasonally Adjusted Annual Rate',
                   pg.OUT_FILES:
-                  f'{PTML_DIR}/RPCEDG_FILE.ptml,{OUT_DIR}/RPCEDG_FILE.csv'}),
+                  f'{PTML_DIR}/RPCEDG_FILE.ptml,'
+                  f'{OUT_DIR}/RPCEDG_FILE.csv'}),
     Page(descr_nm=f'{RPCE}: Non-Durable Goods',
          script=Path(STD_SCRIPT),
          add_env={pg.AQL_FILE_NM: SFA_FRED,
@@ -179,7 +193,8 @@ LIB = [
                   OLD_COL_NM: f'{RPCE}: Goods: Nondurable Goods',
                   NEW_COL_NM: 'Percent Change from Preceding Period, '
                               'Seasonally Adjusted Annual Rate',
-                  pg.OUT_FILES: f'{PTML_DIR}/dndgrl1q225sbea.ptml,{OUT_DIR}/dndgrl1q225sbea.csv'}),
+                  pg.OUT_FILES: f'{PTML_DIR}/dndgrl1q225sbea.ptml,'
+                  f'{OUT_DIR}/dndgrl1q225sbea.csv'}),
     Page(descr_nm=f'{RPCE}: Services',
          script=Path(STD_SCRIPT),
          add_env={pg.AQL_FILE_NM: SFA_FRED,
@@ -187,67 +202,78 @@ LIB = [
                   OLD_COL_NM: f'{RPCE}: Services',
                   NEW_COL_NM: 'Percent Change from Preceding Period, '
                               'Seasonally Adjusted Annual Rate',
-                  pg.OUT_FILES: f'{PTML_DIR}/dserrl1q225sbea.ptml,{OUT_DIR}/dserrl1q225sbea.csv'}),
-    Page(descr_nm='Real Gross Private Domestic Investment',
+                  pg.OUT_FILES: f'{PTML_DIR}/dserrl1q225sbea.ptml,'
+                  f'{OUT_DIR}/dserrl1q225sbea.csv'}),
+    Page(descr_nm='{RGPDI}',
          script=Path(STD_SCRIPT),
          add_env={pg.AQL_FILE_NM: SFA_FRED,
                   API_ID: '62',
-                  OLD_COL_NM: 'Real Gross Private Domestic Investment',
+                  OLD_COL_NM: f'{RGPDI}',
                   NEW_COL_NM: 'Percent Change from Preceding Period, '
                               'Seasonally Adjusted Annual Rate',
-                  pg.OUT_FILES: f'{PTML_DIR}/a006rl1q225sbea.ptml,{OUT_DIR}/a006rl1q225sbea.csv'}),
-    Page(descr_nm='Real Gross Private Domestic Investment: Fixed Investment',
+                  pg.OUT_FILES: f'{PTML_DIR}/a006rl1q225sbea.ptml,'
+                  f'{OUT_DIR}/a006rl1q225sbea.csv'}),
+    Page(descr_nm='{RGPDI}: Fixed Investment',
          script=Path(STD_SCRIPT),
          add_env={pg.AQL_FILE_NM: SFA_FRED,
                   API_ID: '63',
-                  OLD_COL_NM: 'Real Gross Private Domestic Investment: Fixed Investment',
+                  OLD_COL_NM: f'{RGPDI}: Fixed Investment',
                   NEW_COL_NM: 'Percent Change from Preceding Period, '
                               'Seasonally Adjusted Annual Rate',
-                  pg.OUT_FILES: f'{PTML_DIR}/a007rl1q225sbea.ptml,{OUT_DIR}/a007rl1q225sbea.csv'}),
-    Page(descr_nm='Real Gross Private Domestic Investment: Fixed Investment: '
+                  pg.OUT_FILES: f'{PTML_DIR}/a007rl1q225sbea.ptml,'
+                  f'{OUT_DIR}/a007rl1q225sbea.csv'}),
+    Page(descr_nm='{RGPDI}: Fixed Investment: '
                   'Nonresidential',
          script=Path(STD_SCRIPT),
          add_env={pg.AQL_FILE_NM: SFA_FRED,
                   API_ID: '64',
-                  OLD_COL_NM: 'Real Gross Private Domestic Investment: Fixed Investment: Nonresidential',
+                  OLD_COL_NM: f'{RGPDI}: Fixed Investment: Nonresidential',
                   NEW_COL_NM: 'Percent Change from Preceding Period, '
                               'Seasonally Adjusted Annual Rate',
-                  pg.OUT_FILES: f'{PTML_DIR}/a008rl1q225sbea.ptml,{OUT_DIR}/a008rl1q225sbea.csv'}),
-    Page(descr_nm='Real Gross Private Domestic Investment: Fixed Investment: '
+                  pg.OUT_FILES: f'{PTML_DIR}/a008rl1q225sbea.ptml,'
+                  f'{OUT_DIR}/a008rl1q225sbea.csv'}),
+    Page(descr_nm='{RGPDI}: Fixed Investment: '
                   'Nonresidential: Structures',
          script=Path(STD_SCRIPT),
          add_env={pg.AQL_FILE_NM: SFA_FRED,
                   API_ID: '65',
-                  OLD_COL_NM: 'Real Gross Private Domestic Investment: Fixed Investment: Nonresidential: Structures',
+                  OLD_COL_NM: f'{RGPDI}: Fixed Investment: '
+                  + 'Nonresidential: Structures',
                   NEW_COL_NM: 'Percent Change from Preceding Period, '
                               'Seasonally Adjusted Annual Rate',
-                  pg.OUT_FILES: f'{PTML_DIR}/a009rl1q225sbea.ptml,{OUT_DIR}/a009rl1q225sbea.csv'}),
-    Page(descr_nm='Real Gross Private Domestic Investment: Fixed Investment: '
+                  pg.OUT_FILES: f'{PTML_DIR}/a009rl1q225sbea.ptml,'
+                  f'{OUT_DIR}/a009rl1q225sbea.csv'}),
+    Page(descr_nm='{RGPDI}: Fixed Investment: '
                   'Nonresidential: Equipment',
          script=Path(STD_SCRIPT),
          add_env={pg.AQL_FILE_NM: SFA_FRED,
                   API_ID: '66',
-                  OLD_COL_NM: 'Real Gross Private Domestic Investment: Fixed Investment: Nonresidential: Equipment',
+                  OLD_COL_NM: f'{RGPDI}: Fixed Investment: '
+                  + 'Nonresidential: Equipment',
                   NEW_COL_NM: 'Percent Change from Preceding Period, '
                               'Seasonally Adjusted Annual Rate',
-                  pg.OUT_FILES: f'{PTML_DIR}/y033rl1q225sbea.ptml,{OUT_DIR}/y033rl1q225sbea.csv'}),
-    Page(descr_nm='Real Gross Private Domestic Investment: Fixed Investment: '
+                  pg.OUT_FILES: f'{PTML_DIR}/y033rl1q225sbea.ptml,'
+                  f'{OUT_DIR}/y033rl1q225sbea.csv'}),
+    Page(descr_nm='{RGPDI}: Fixed Investment: '
                   'Nonresidential: Intellectual Property Products',
          script=Path(STD_SCRIPT),
          add_env={pg.AQL_FILE_NM: SFA_FRED,
                   API_ID: '67',
-                  OLD_COL_NM: 'Real Gross Private Domestic Investment: Fixed Investment: Nonresidential: Intellectual Property Products',
+                  OLD_COL_NM: f'{RGPDI}: Fixed Investment: '
+                  + 'Nonresidential: Intellectual Property Products',
                   NEW_COL_NM: 'Percent Change from Preceding Period, '
                               'Seasonally Adjusted Annual Rate',
-                  pg.OUT_FILES: f'{PTML_DIR}/y001rl1q225sbea.ptml,{OUT_DIR}/y001rl1q225sbea.csv'}),
-    Page(descr_nm='Real Gross Private Domestic Investment: Fixed Investment: Residential',
+                  pg.OUT_FILES: f'{PTML_DIR}/y001rl1q225sbea.ptml,'
+                  f'{OUT_DIR}/y001rl1q225sbea.csv'}),
+    Page(descr_nm='{RGPDI}: Fixed Investment: Residential',
          script=Path(STD_SCRIPT),
          add_env={pg.AQL_FILE_NM: SFA_FRED,
                   API_ID: '68',
-                  OLD_COL_NM: 'Real Gross Private Domestic Investment: Fixed Investment: Residential',
+                  OLD_COL_NM: f'{RGPDI}: Fixed Investment: Residential',
                   NEW_COL_NM: 'Percent Change from Preceding Period, '
                               'Seasonally Adjusted Annual Rate',
-                  pg.OUT_FILES: f'{PTML_DIR}/a011rl1q225sbea.ptml,{OUT_DIR}/a011rl1q225sbea.csv'}),
+                  pg.OUT_FILES: f'{PTML_DIR}/a011rl1q225sbea.ptml,'
+                  f'{OUT_DIR}/a011rl1q225sbea.csv'}),
     Page(descr_nm='Real Exports of Goods and Services',
          script=Path(STD_SCRIPT),
          add_env={pg.AQL_FILE_NM: SFA_FRED,
@@ -255,7 +281,8 @@ LIB = [
                   OLD_COL_NM: 'Real Exports of Goods and Services',
                   NEW_COL_NM: 'Percent Change from Preceding Period, '
                               'Seasonally Adjusted Annual Rate',
-                  pg.OUT_FILES: f'{PTML_DIR}/a020rl1q158sbea.ptml,{OUT_DIR}/a020rl1q158sbea.csv'}),
+                  pg.OUT_FILES: f'{PTML_DIR}/a020rl1q158sbea.ptml,'
+                  f'{OUT_DIR}/a020rl1q158sbea.csv'}),
     Page(descr_nm='Real Exports of Goods',
          script=Path(STD_SCRIPT),
          add_env={pg.AQL_FILE_NM: SFA_FRED,
@@ -263,7 +290,8 @@ LIB = [
                   OLD_COL_NM: 'Real Exports of Goods',
                   NEW_COL_NM: 'Percent Change from Preceding Period, '
                               'Seasonally Adjusted Annual Rate',
-                  pg.OUT_FILES: f'{PTML_DIR}/a253rl1q225sbea.ptml,{OUT_DIR}/a253rl1q225sbea.csv'}),
+                  pg.OUT_FILES: f'{PTML_DIR}/a253rl1q225sbea.ptml,'
+                  f'{OUT_DIR}/a253rl1q225sbea.csv'}),
     Page(descr_nm='Real Exports of Services',
          script=Path(STD_SCRIPT),
          add_env={pg.AQL_FILE_NM: SFA_FRED,
@@ -271,7 +299,8 @@ LIB = [
                   OLD_COL_NM: 'Real Exports of Services',
                   NEW_COL_NM: 'Percent Change from Preceding Period, '
                               'Seasonally Adjusted Annual Rate',
-                  pg.OUT_FILES: f'{PTML_DIR}/a646rl1q225sbea.ptml,{OUT_DIR}/a646rl1q225sbea.csv'}),
+                  pg.OUT_FILES: f'{PTML_DIR}/a646rl1q225sbea.ptml,'
+                  f'{OUT_DIR}/a646rl1q225sbea.csv'}),
     Page(descr_nm='Real Imports of Goods and Services',
          script=Path(STD_SCRIPT),
          add_env={pg.AQL_FILE_NM: SFA_FRED,
@@ -279,7 +308,8 @@ LIB = [
                   OLD_COL_NM: 'Real Imports of Goods and Services',
                   NEW_COL_NM: 'Percent Change from Preceding Period, '
                               'Seasonally Adjusted Annual Rate',
-                  pg.OUT_FILES: f'{PTML_DIR}/a021rl1q158sbea.ptml,{OUT_DIR}/a021rl1q158sbea.csv'}),
+                  pg.OUT_FILES: f'{PTML_DIR}/a021rl1q158sbea.ptml,'
+                  f'{OUT_DIR}/a021rl1q158sbea.csv'}),
     Page(descr_nm='Real Imports of Goods',
          script=Path(STD_SCRIPT),
          add_env={pg.AQL_FILE_NM: SFA_FRED,
@@ -287,7 +317,8 @@ LIB = [
                   OLD_COL_NM: 'Real Imports of Goods',
                   NEW_COL_NM: 'Percent Change from Preceding Period, '
                               'Seasonally Adjusted Annual Rate',
-                  pg.OUT_FILES: f'{PTML_DIR}/a255rl1q225sbea.ptml,{OUT_DIR}/a255rl1q225sbea.csv'}),
+                  pg.OUT_FILES: f'{PTML_DIR}/a255rl1q225sbea.ptml,'
+                  f'{OUT_DIR}/a255rl1q225sbea.csv'}),
     Page(descr_nm='Real Imports of Services',
          script=Path(STD_SCRIPT),
          add_env={pg.AQL_FILE_NM: SFA_FRED,
@@ -295,76 +326,89 @@ LIB = [
                   OLD_COL_NM: 'Real Imports of Services',
                   NEW_COL_NM: 'Percent Change from Preceding Period, '
                               'Seasonally Adjusted Annual Rate',
-                  pg.OUT_FILES: f'{PTML_DIR}/a656rl1q225sbea.ptml,{OUT_DIR}/a656rl1q225sbea.csv'}),
+                  pg.OUT_FILES: f'{PTML_DIR}/a656rl1q225sbea.ptml,'
+                  f'{OUT_DIR}/a656rl1q225sbea.csv'}),
     Page(descr_nm='Real Government Consumption Expenditures and Gross '
                   'Investment',
          script=Path(STD_SCRIPT),
          add_env={pg.AQL_FILE_NM: SFA_FRED,
                   API_ID: '75',
-                  OLD_COL_NM: 'Real Gov Consumption Expenditures & Gross Investment (% Change)',
+                  OLD_COL_NM: f'{RGCEGI} (% Change)',
                   NEW_COL_NM: 'Percent Change from Preceding Period, '
                               'Seasonally Adjusted Annual Rate',
-                  pg.OUT_FILES: f'{PTML_DIR}/a822rl1q225sbea.ptml,{OUT_DIR}/a822rl1q225sbea.csv'}),
+                  pg.OUT_FILES: f'{PTML_DIR}/a822rl1q225sbea.ptml,'
+                  f'{OUT_DIR}/a822rl1q225sbea.csv'}),
     Page(descr_nm='Real Government Consumption Expenditures and Gross '
                   'Investment: Federal',
          script=Path(STD_SCRIPT),
          add_env={pg.AQL_FILE_NM: SFA_FRED,
                   API_ID: '76',
-                  OLD_COL_NM: 'Real Gov Consumption Expenditures & Gross Investment: Federal (% Change)',
+                  OLD_COL_NM: f'{RGCEGI}: Federal (% Change)',
                   NEW_COL_NM: 'Percent Change from Preceding Period, '
                               'Seasonally Adjusted Annual Rate',
-                  pg.OUT_FILES: f'{PTML_DIR}/a823rl1q225sbea.ptml,{OUT_DIR}/a823rl1q225sbea.csv'}),
+                  pg.OUT_FILES: f'{PTML_DIR}/a823rl1q225sbea.ptml,'
+                  f'{OUT_DIR}/a823rl1q225sbea.csv'}),
     Page(descr_nm='Real Government Consumption Expenditures and Gross '
                   'Investment: Federal: National Defense',
          script=Path(STD_SCRIPT),
          add_env={pg.AQL_FILE_NM: SFA_FRED,
                   API_ID: '77',
-                  OLD_COL_NM: 'Real Gov Consumption Expenditures & Gross Investment: Federal: National Defense (% Change)',
+                  OLD_COL_NM: f'{RGCEGI}: Federal: '
+                  + 'National Defense (% Change)',
                   NEW_COL_NM: 'Percent Change from Preceding Period, '
                               'Seasonally Adjusted Annual Rate',
-                  pg.OUT_FILES: f'{PTML_DIR}/a824rl1q225sbea.ptml,{OUT_DIR}/a824rl1q225sbea.csv'}),
+                  pg.OUT_FILES: f'{PTML_DIR}/a824rl1q225sbea.ptml,'
+                  f'{OUT_DIR}/a824rl1q225sbea.csv'}),
     Page(descr_nm='Real Government Consumption Expenditures and Gross '
                   'Investment: Federal: Nondefense',
          script=Path(STD_SCRIPT),
          add_env={pg.AQL_FILE_NM: SFA_FRED,
                   API_ID: 'A825RL1Q225SBEA',
-                  OLD_COL_NM: APIs['A825RL1Q225SBEA'][ds.COLS]['value'][ds.API_RENAME],
+                  OLD_COL_NM:
+                  APIs['A825RL1Q225SBEA'][ds.COLS]['value'][ds.API_RENAME],
                   NEW_COL_NM: 'Percent Change from Preceding Period, '
-                                'Seasonally Adjusted Annual Rate',
-                  pg.OUT_FILES: f'{PTML_DIR}/a825rl1q225sbea.ptml,{OUT_DIR}/a825rl1q225sbea.csv'}),
+                              'Seasonally Adjusted Annual Rate',
+                  pg.OUT_FILES: f'{PTML_DIR}/a825rl1q225sbea.ptml,'
+                  f'{OUT_DIR}/a825rl1q225sbea.csv'}),
     Page(descr_nm='Real Government Consumption Expenditures and Gross '
                   'Investment: State and Local',
          script=Path(STD_SCRIPT),
          add_env={pg.AQL_FILE_NM: SFA_FRED,
                   API_ID: 'A829RL1Q225SBEA',
-                  OLD_COL_NM: APIs['A829RL1Q225SBEA'][ds.COLS]['value'][ds.API_RENAME],
+                  OLD_COL_NM:
+                  APIs['A829RL1Q225SBEA'][ds.COLS]['value'][ds.API_RENAME],
                   NEW_COL_NM: 'Percent Change from Preceding Period, '
-                                'Seasonally Adjusted Annual Rate',
-                  pg.OUT_FILES: f'{PTML_DIR}/a829rl1q225sbea.ptml,{OUT_DIR}/a829rl1q225sbea.csv'}),
+                              'Seasonally Adjusted Annual Rate',
+                  pg.OUT_FILES: f'{PTML_DIR}/a829rl1q225sbea.ptml,'
+                                f'{OUT_DIR}/a829rl1q225sbea.csv'}),
     Page(descr_nm='Gross Domestic Product',
          script=Path(STD_SCRIPT),
          add_env={pg.AQL_FILE_NM: SFA_FRED,
                   API_ID: 'A191RP1Q027SBEA',
-                  OLD_COL_NM: APIs['A191RP1Q027SBEA'][ds.COLS]['value'][ds.API_RENAME],
+                  OLD_COL_NM:
+                  APIs['A191RP1Q027SBEA'][ds.COLS]['value'][ds.API_RENAME],
                   NEW_COL_NM: 'Percent Change from Preceding Period, '
-                                'Seasonally Adjusted Annual Rate',
-                  pg.OUT_FILES: f'{PTML_DIR}/a191rp1q027sbea.ptml,{OUT_DIR}/a191rp1q027sbea.csv'}),
-# It appears the TSA site is blocking our read of their page.
-#    Page(descr_nm='TSA checkpoint travel data',
-#         script=Path(STD_SCRIPT),
-#         add_env={'api_ids': '50',
-#                  pg.OUT_FILES: f'{PTML_DIR}/tsa.ptml,{OUT_DIR}/tsa.csv'}),
+                              'Seasonally Adjusted Annual Rate',
+                  pg.OUT_FILES: f'{PTML_DIR}/a191rp1q027sbea.ptml,'
+                  f'{OUT_DIR}/a191rp1q027sbea.csv'}),
+# It appears the TSA site is blocking our read of their page.  # noqa E122
+#    Page(descr_nm='TSA checkpoint travel data',  # noqa E122
+#         script=Path(STD_SCRIPT),  # noqa E122
+#         add_env={'api_ids': '50',  # noqa E122
+#                  pg.OUT_FILES: f'{PTML_DIR}/tsa.ptml,{OUT_DIR}/tsa.csv'}),  # noqa E122
     Page(descr_nm='Existing Home Sales',
          script=Path(STD_SCRIPT),
          add_env={pg.AQL_FILE_NM: 'exhoslusm495s.yaml',
-                  pg.OUT_FILES: f'{PTML_DIR}/exhoslusm495s.ptml,{OUT_DIR}/exhoslusm495s.csv'}),
+                  pg.OUT_FILES: f'{PTML_DIR}/exhoslusm495s.ptml,'
+                  + '{OUT_DIR}/exhoslusm495s.csv'}),
     Page(descr_nm='Vehicle Sales',
          script=Path(STD_SCRIPT),
          add_env={pg.AQL_FILE_NM: SFA_FRED,
                   API_ID: '53',
                   OLD_COL_NM: 'Number of Vehicle Sales (In Millions)',
                   NEW_COL_NM: 'Millions of Units',
-                  pg.OUT_FILES: f'{PTML_DIR}/totalsa.ptml,{OUT_DIR}/totalsa.csv'}),
+                  pg.OUT_FILES: f'{PTML_DIR}/totalsa.ptml,'
+                  + '{OUT_DIR}/totalsa.csv'}),
     Page(descr_nm='Retail and Food Sales',
          script=Path(STD_SCRIPT),
          add_env={
@@ -372,31 +416,39 @@ LIB = [
              API_ID: '54',
              OLD_COL_NM: 'Retail Trade and Food Services Sales (In Millions)',
              NEW_COL_NM: 'Millions of Dollars',
-             pg.OUT_FILES: f'{PTML_DIR}/mrtssm44x72uss.ptml,{OUT_DIR}/mrtssm44x72uss.csv'}),
-# The data source either moved or removed their data for this.
-#    Page(descr_nm='Vaccine Doses Administered',
-#         script=Path(STD_SCRIPT),
-#         add_env={pg.AQL_FILE_NM: 'vacc_doses.yaml',
-#                  pg.OUT_FILES: f'{PTML_DIR}/vacc_doses.ptml,{OUT_DIR}/vacc_doses.csv'}),
-# TODO: Figure out why this is broken.
-#    Page(descr_nm='Open Table seated diners data series',
-#         script=Path(STD_SCRIPT),
-#         add_env={pg.AQL_FILE_NM: 'opentable.yaml',
-#                  API_ID: '51',
-#                  pg.OUT_FILES: f'{PTML_DIR}/opentable.ptml,{OUT_DIR}/opentable.csv'}),
-# TODO: Fix
-#    Page(descr_nm='Employment levels relative to Jan 4-31 2020',
-#         script=Path(STD_SCRIPT),
-#         add_env={pg.AQL_FILE_NM: 'employment.yaml',
-#                  pg.OUT_FILES: f'{PTML_DIR}/employment.ptml,{OUT_DIR}/employment.csv'}),
-    Page(descr_nm='Net % of Domestic Banks Tightening Standards for Qualified '
-                  + 'Mortgage Non-Jumbo, Non-GSE-Eligible Mortgage Loans',
-         script=Path(STD_SCRIPT),
-         add_env={pg.AQL_FILE_NM: SFA_FRED,
-                  API_ID: '217',
-                  OLD_COL_NM: 'Net % of Domestic Banks Tightening Standards for Qualified Mortgage Non-Jumbo, Non-GSE-Eligible Mortgage Loans [FRED]',
-                  NEW_COL_NM: 'Net % of Domestic Banks',
-                  pg.OUT_FILES: f'{PTML_DIR}/sublpdhmsqnq.ptml,{OUT_DIR}/sublpdhmsqnq.csv'}),
+             pg.OUT_FILES: f'{PTML_DIR}/mrtssm44x72uss.ptml,'
+             + '{OUT_DIR}/mrtssm44x72uss.csv'}),
+# The data source either moved or removed their data for this.  # noqa E122
+#    Page(descr_nm='Vaccine Doses Administered',  # noqa E122
+#         script=Path(STD_SCRIPT),  # noqa E122
+#         add_env={pg.AQL_FILE_NM: 'vacc_doses.yaml',  # noqa E122
+#                  pg.OUT_FILES: f'{PTML_DIR}/vacc_doses.ptml,'  # noqa E122
+#                                f'{OUT_DIR}/vacc_doses.csv'}),  # noqa E122
+# TODO: Figure out why this is broken.  # noqa E122
+#    Page(descr_nm='Open Table seated diners data series',  # noqa E122
+#         script=Path(STD_SCRIPT),  # noqa E122
+#         add_env={pg.AQL_FILE_NM: 'opentable.yaml',  # noqa E122
+#                  API_ID: '51',  # noqa E122
+#                  pg.OUT_FILES: f'{PTML_DIR}/opentable.ptml,'  # noqa E122
+#                                f'{OUT_DIR}/opentable.csv'}),  # noqa E122
+# TODO: Fix  # noqa E122
+#    Page(descr_nm='Employment levels relative to Jan 4-31 2020',  # noqa E122
+#         script=Path(STD_SCRIPT),  # noqa E122
+#         add_env={pg.AQL_FILE_NM: 'employment.yaml',  # noqa E122
+#                  pg.OUT_FILES: f'{PTML_DIR}/employment.ptml,'  # noqa E122
+#                                f'{OUT_DIR}/employment.csv'}),  # noqa E122
+#    Page(descr_nm='Net % of Domestic Banks Tightening '  # noqa E122
+#                  + 'Standards for Qualified '  # noqa E122
+#                  + 'Mortgage Non-Jumbo, Non-GSE-Eligible Mortgage Loans',  # noqa E122
+#         script=Path(STD_SCRIPT),  # noqa E122
+#         add_env={pg.AQL_FILE_NM: SFA_FRED,  # noqa E122
+#                  API_ID: '217',  # noqa E122
+#                  OLD_COL_NM: 'Net % of Domestic Banks Tightening Standards '  # noqa E122
+#                              + 'for Qualified Mortgage Non-Jumbo, '  # noqa E122
+#                              + 'Non-GSE-Eligible Mortgage Loans [FRED]',  # noqa E122
+#                  NEW_COL_NM: 'Net % of Domestic Banks',  # noqa E122
+#                  pg.OUT_FILES: f'{PTML_DIR}/sublpdhmsqnq.ptml,'  # noqa E122
+#                                f'{OUT_DIR}/sublpdhmsqnq.csv'}),  # noqa E122
 ]
 
 
