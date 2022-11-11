@@ -1,18 +1,31 @@
 import pytest
 import data.auth as auth
 
+TEST_GOOD_KEY = 'This should be a fine key 2day!'
+TEST_BAD_KEY = '2short'
+
 
 @pytest.fixture(scope='function')
 def temp_key():
-    pass
+    _id = auth.add_auth_key(TEST_GOOD_KEY, 'gcallah@mac.com')
+    yield
+    auth.del_auth_key_by_id(_id)
+
+
+def test_fetch_by_auth_key(temp_key):
+    assert auth.fetch_by_auth_key(TEST_GOOD_KEY) is not None
+
+
+def test_fetch_by_bad_auth_key(temp_key):
+    assert auth.fetch_by_auth_key(TEST_BAD_KEY) is None
 
 
 def test_is_valid_key():
-    assert auth.is_valid_auth_key(auth.TEST_GOOD_PHRASE)
+    assert auth.is_valid_auth_key(TEST_GOOD_KEY)
 
 
 def test_is_not_valid_key_too_short():
-    assert not auth.is_valid_auth_key('2short')
+    assert not auth.is_valid_auth_key(TEST_BAD_KEY)
 
 
 def test_is_not_valid_key_bad_type():
@@ -27,20 +40,17 @@ def test_is_not_valid_feature():
     assert not auth.is_valid_feature('Surely not a feature!')
 
 
-def test_good_phrase():
-    assert auth.phrase_ok(auth.ADD_DATASET, auth.TEST_GOOD_PHRASE)
+def test_good_phrase(temp_key):
+    assert auth.phrase_ok(auth.ADD_DATASET, TEST_GOOD_KEY)
 
 
 def test_bad_phrase():
-    """
-    The nonsense used here is an extremely unlikely passphrase.
-    """
-    assert not auth.phrase_ok(auth.ADD_DATASET, '734t375ewyufgfggef')
+    assert not auth.phrase_ok(auth.ADD_DATASET, TEST_BAD_KEY)
 
 
 def test_add_auth_key():
-    assert auth.add_auth_key(auth.TEST_GOOD_PHRASE, 'gcallah@mac.com') is not None
+    assert auth.add_auth_key(TEST_GOOD_KEY, 'gcallah@mac.com') is not None
 
 
 def test_add_bad_auth_key():
-    assert auth.add_auth_key('2short', 'gcallah@mac.com') is None
+    assert auth.add_auth_key(TEST_BAD_KEY, 'gcallah@mac.com') is None
