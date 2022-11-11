@@ -4,9 +4,11 @@ Will connect to our db to authenticate...
 for now we just have a single OK phrase,
 since we just have a single use case.
 """
+import common.time_fmts as tfmt
+
 import data.db_connect as dbc
 
-TEST_RESOURCE = 'Test'
+MIN_PHRASE_LEN = 12
 TEST_GOOD_PHRASE = 'Come on, Beanie!'
 AUTH_COLLECTION = 'auth_keys'
 KEY = 'key'
@@ -15,14 +17,55 @@ CREATE_DATE = 'create_date'
 EXPIRE_DATE = 'expire_date'
 FEATURE = 'feature'
 
+ADD_DATASET = 'Add DataSet'
+
+FEATURES = [ADD_DATASET]  # just one as of now
+
+AUTH_DB = dbc.USER_DB  # in case we ever move it!
+
 
 def fetch_auth_key(auth_key: str):
     """
     Fetch a record based upon a unique auth key.
     """
-    db_nm = dbc.setup_connection(dbc.USER_DB)
+    db_nm = dbc.setup_connection(AUTH_DB)
     return dbc.fetch_one(db_nm, AUTH_COLLECTION,
                          filters={KEY: auth_key})
+
+
+def is_valid_auth_key(auth_key):
+    """
+    Capture our requirements here.
+    """
+    if not isinstance(auth_key, str):
+        return False
+    if len(auth_key) < MIN_PHRASE_LEN:
+        return False
+    return True
+
+
+def is_valid_feature(feature):
+    return feature in FEATURES
+
+
+def add_auth_key(auth_key: str, user: str,
+                 expire_date=None, feature=ADD_DATASET):
+    """
+    Add an auth key and return the object id, or
+    None if we fail.
+    """
+    if not is_valid_auth_key(auth_key):
+        return None
+    # we may want to validate user exists, but we need to think it
+    # through carefully!
+    if not is_valid_feature(feature):
+        return None
+    db_nm = dbc.setup_connection(AUTH_DB)
+    return dbc.insert_doc(db_nm, AUTH_COLLECTION, {KEY: auth_key, USER: user,
+                                                   CREATE_DATE:
+                                                   tfmt.get_today(),
+                                                   EXPIRE_DATE: None, FEATURE:
+                                                   feature})
 
 
 def key_exists(auth_key: str):
@@ -33,6 +76,7 @@ def key_exists(auth_key: str):
     return fetch_auth_key(auth_key) is not None
 
 
-def phrase_ok(resource, phrase):
-    # In the future, maybe we handle this differently.
+def phrase_ok(feature, phrase, user=None):
+    # In the future, we will handle this differently.
+    # So don't eliminate it and call `key_exists` instead!
     return key_exists(phrase)

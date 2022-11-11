@@ -60,13 +60,13 @@ def fetch_user(user_id: str):
                          filters={EMAIL: user_id})
 
 
-def fetch_user_by_key(new_key):
+def fetch_user_by_key(key):
     """
-    Fetch a user by their key (helper for auth_key)
+    Fetch a user by their key.
     """
     db_nm = dbc.setup_connection(dbc.USER_DB)
     return dbc.fetch_one(db_nm, USER_COLLECT,
-                         filters={KEY: new_key})
+                         filters={KEY: key})
 
 
 def create_user(email: str, firstname: str, lastname: str,
