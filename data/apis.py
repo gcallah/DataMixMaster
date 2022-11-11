@@ -42,10 +42,6 @@ SUBSET = 'APIsubset'
 IS_SUBSET_MBR = 1  # marks API a member of an API subset
 
 
-# In the future, maybe we handle this differently.
-db_nm = dbc.setup_connection(dbc.API_DB)
-
-
 def _get_filters(
     active_only: bool,
     cat_code: t.Optional[str],
@@ -82,6 +78,7 @@ def fetch_APIs(
                If a string, returns APIs only belonging to the subset.
     """
     filters = _get_filters(active_only, cat_code, subset_nm)
+    db_nm = dbc.setup_connection(dbc.API_DB)
     return dbc.select(db_nm, API_COLLECT, filters=filters,
                       sort=dbc.ASC, sort_fld=API_NM)
 
@@ -96,6 +93,7 @@ def search_APIs(regex: str):
         a little inefficient, but we get a much more efficient return.
     We might look to improve this later.
     """
+    db_nm = dbc.setup_connection(dbc.API_DB)
     matching_apis = dbc.search_collection(db_nm,
                                           API_COLLECT,
                                           API_NM,
@@ -118,6 +116,7 @@ def fetch_API(api_id: str):
     """
     Fetch the info for one API by id.
     """
+    db_nm = dbc.setup_connection(dbc.API_DB)
     return dbc.fetch_one(db_nm, API_COLLECT,
                          filters={API_ID: api_id})
 
@@ -161,6 +160,7 @@ def create_api(api_flds):
     elif not cats.cat_exists(api_flds[CAT_CODE]):
         return INVALID_CAT_CODE
     else:
+        db_nm = dbc.setup_connection(dbc.API_DB)
         return dbc.insert_doc(db_nm, API_COLLECT, api_flds)
 
 
@@ -184,6 +184,7 @@ def del_api(api_id: str):
     if not API_exists(api_id):
         return API_DOESNT_EXIST
     else:
+        db_nm = dbc.setup_connection(dbc.API_DB)
         dbc.del_one(db_nm, API_COLLECT,
                     {API_ID: api_id})
         return SUCCESS
