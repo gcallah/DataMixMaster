@@ -22,15 +22,12 @@ TEST_PAY_PROV_ID = 'test pay prov id'
 NON_EXTANT_PRICE_ID = 'non extant price'
 
 
-# In the future, maybe we handle this differently.
-db_nm = dbc.setup_connection(dbc.USER_DB)
-
-
 def fetch_price(price_id: str):
     """
     Emails must be unique in our db, so we can fetch a unique
     record based on just email.
     """
+    db_nm = dbc.setup_connection(dbc.USER_DB)
     return dbc.fetch_one(db_nm, PRICE_COLLECT, filters={PRICE_ID: price_id})
 
 
@@ -48,6 +45,7 @@ def del_price(price_id: str):
     if not price_exists(price_id):
         return PRICE_DOESNT_EXIST
     else:
+        db_nm = dbc.setup_connection(dbc.USER_DB)
         dbc.del_one(db_nm, PRICE_COLLECT,
                     {PRICE_ID: price_id})
         return SUCCESS
@@ -62,6 +60,7 @@ def create_price(price_id: str, amt_cents: int, payment_provider_id: str):
     if price_exists(price_id):
         return PRICE_EXISTS
     else:
+        db_nm = dbc.setup_connection(dbc.USER_DB)
         dbc.insert_doc(db_nm, PRICE_COLLECT,
                        {PRICE_ID: price_id,
                         AMT_CENTS: amt_cents,

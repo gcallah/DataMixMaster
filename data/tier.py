@@ -17,15 +17,12 @@ PAY_PROV_ID = 'pay_prov_id'
 TIER_NM = 'name'
 
 
-# In the future, maybe we handle this differently.
-db_nm = dbc.setup_connection(dbc.USER_DB)
-
-
 def fetch_tier(tier_id: str):
     """
     Emails must be unique in our db, so we can fetch a unique
     record based on just email.
     """
+    db_nm = dbc.setup_connection(dbc.USER_DB)
     return dbc.fetch_one(db_nm, TIER_COLLECT,
                          filters={TIER_ID: tier_id})
 
@@ -51,6 +48,7 @@ def del_tier(tier_id: str):
     if not tier_exists(tier_id):
         return TIER_DOESNT_EXIST
     else:
+        db_nm = dbc.setup_connection(dbc.USER_DB)
         dbc.del_one(db_nm, TIER_COLLECT,
                     {TIER_ID: tier_id})
         return SUCCESS
@@ -65,6 +63,7 @@ def create_tier(tier_id: str, price_id: str, pay_prov_id: str, tier_nm: str):
     if tier_exists(tier_id):
         return TIER_EXISTS
     else:
+        db_nm = dbc.setup_connection(dbc.USER_DB)
         return dbc.insert_doc(db_nm, TIER_COLLECT,
                               {TIER_ID: tier_id,
                                PRICE_ID: price_id,
