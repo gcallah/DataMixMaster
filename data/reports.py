@@ -17,10 +17,6 @@ EXPIRE_DATE = 'expire_date'
 QRY_PARAMS = 'qry_params'
 
 
-# In the future, maybe we handle this differently.
-db_nm = dbc.setup_connection(dbc.API_DB)
-
-
 def create_rpt(qry_params: str, user: str, expire_date=None, rpt_text=None,
                rpt_title=None):
     rpt = {}
@@ -37,10 +33,12 @@ def create_rpt(qry_params: str, user: str, expire_date=None, rpt_text=None,
     rpt[EXPIRE_DATE] = expire_date
     rpt[RPT_TEXT] = rpt_text
     rpt[RPT_TITLE] = rpt_title
+    db_nm = dbc.setup_connection(dbc.API_DB)
     return dbc.insert_doc(db_nm, RPT_COLLECT, rpt)
 
 
 def del_rpt(rpt_id: str):
+    db_nm = dbc.setup_connection(dbc.API_DB)
     return dbc.del_by_id(db_nm, RPT_COLLECT, rpt_id)
 
 
@@ -53,6 +51,7 @@ def fetch_rpt(rpt_id: str):
     rpt_id must be unique in our db, so we can fetch a unique
     record based on just rpt_id.
     """
+    db_nm = dbc.setup_connection(dbc.API_DB)
     try:
         return dbc.fetch_by_id(db_nm, RPT_COLLECT, rpt_id)
     except Exception as err:

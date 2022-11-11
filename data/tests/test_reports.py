@@ -9,8 +9,6 @@ import pytest
 import data.db_connect as dbc
 import data.reports as rpts
 
-TEST_DB = dbc.API_DB
-
 TEST_QRY_PARAMS = 'api_ids=200'
 GOOD_USER_ID = 'gcallah@mac.com'
 TEST_RPT = {
@@ -19,6 +17,9 @@ TEST_RPT = {
     rpts.CREATE_DATE: '2022/10/10',
     rpts.EXPIRE_DATE: None,
 }
+
+# We can do this globally here because it's not running on the server.
+db_nm = dbc.setup_connection(dbc.API_DB)
 
 
 @pytest.fixture(scope='function')
@@ -29,9 +30,9 @@ def a_rpt():
     does not blow up other tests.
     """
     test_rpt = deepcopy(TEST_RPT)
-    dbc.insert_doc(rpts.db_nm, rpts.RPT_COLLECT, test_rpt)
+    dbc.insert_doc(db_nm, rpts.RPT_COLLECT, test_rpt)
     yield
-    dbc.del_one(rpts.db_nm, rpts.RPT_COLLECT,
+    dbc.del_one(db_nm, rpts.RPT_COLLECT,
                 filters={rpts.QRY_PARAMS: TEST_RPT[rpts.QRY_PARAMS]})
 
 
@@ -44,7 +45,7 @@ def add_rpt():
     does not blow up other tests.
     """
     test_rpt = deepcopy(TEST_RPT)
-    dbc.insert_doc(rpts.db_nm, rpts.RPT_COLLECT, test_rpt)
+    dbc.insert_doc(db_nm, rpts.RPT_COLLECT, test_rpt)
 
 
 def test_create_rpt_bad_params():
@@ -66,25 +67,25 @@ def test_create_rpt_bad_expire():
 def test_create_rpt():
     ret = rpts.create_rpt(TEST_QRY_PARAMS, GOOD_USER_ID, expire_date='2022/10/10')
     assert ret is not None
-    dbc.del_one(rpts.db_nm, rpts.RPT_COLLECT,
+    dbc.del_one(db_nm, rpts.RPT_COLLECT,
                 filters={rpts.QRY_PARAMS: TEST_RPT[rpts.QRY_PARAMS]})
 
 
 def test_fetch_rpt(a_rpt):
-    rec1 = dbc.fetch_one(rpts.db_nm, rpts.RPT_COLLECT)
+    rec1 = dbc.fetch_one(db_nm, rpts.RPT_COLLECT)
     rec_id = rpts.get_rpt_id(rec1)
     rec2 = rpts.fetch_rpt(rec_id)
     assert rec1 == rec2
 
 
 def test_del_rpt(add_rpt):
-    rec1 = dbc.fetch_one(rpts.db_nm, rpts.RPT_COLLECT)
+    rec1 = dbc.fetch_one(db_nm, rpts.RPT_COLLECT)
     rpt_id = rpts.get_rpt_id(rec1)
     rpts.del_rpt(rpt_id)
-    assert dbc.fetch_by_id(rpts.db_nm, rpts.RPT_COLLECT, rpt_id) is None
+    assert dbc.fetch_by_id(db_nm, rpts.RPT_COLLECT, rpt_id) is None
 
 
 def test_is_rpt_valid(a_rpt):
-    rec1 = dbc.fetch_one(rpts.db_nm, rpts.RPT_COLLECT,
+    rec1 = dbc.fetch_one(db_nm, rpts.RPT_COLLECT,
                          filters={rpts.QRY_PARAMS: TEST_RPT[rpts.QRY_PARAMS]})
     assert rpts.is_rpt_valid(rpts.get_rpt_id(rec1))
