@@ -10,6 +10,8 @@ import datasource.data_repo as repo
 DICT = repo.DICT
 LIST = repo.LIST
 
+countries = None
+
 
 class Countries(repo.Repo):
     def __init__(self):
@@ -36,14 +38,36 @@ class Countries(repo.Repo):
             self.insert(self._new_country(cnt_id, cnts[cnt_id]))
 
 
-countries = Countries()
+def load_repos():
+    """
+    Load all repos for this module.
+    """
+    global countries
+    if not countries:
+        countries = Countries()
+
+
+def clear_repos():
+    global countries
+    countries = None
+
+
+def repos_are_loaded():
+    if not countries:
+        return False
+    else:
+        return countries.is_loaded()
 
 
 def country_exists(cnt_code):
+    if not countries:
+        load_repos()
     return cnt_code in countries
 
 
 def fetch_countries(fmt=DICT):
+    if not countries:
+        load_repos()
     if fmt == DICT:
         return countries.fetch_dict()
     elif fmt == LIST:

@@ -11,6 +11,9 @@ DICT = repo.DICT
 LIST = repo.LIST
 
 
+states = None
+
+
 class States(repo.Repo):
     def __init__(self):
         """
@@ -36,7 +39,25 @@ class States(repo.Repo):
             self.insert(self._new_state(state_abbrev, states[state_abbrev]))
 
 
-states = States()
+def load_repos():
+    """
+    Load all repos for this module.
+    """
+    global states
+    if not states:
+        states = States()
+
+
+def clear_repos():
+    global states
+    states = None
+
+
+def repos_are_loaded():
+    if not states:
+        return False
+    else:
+        return states.is_loaded()
 
 
 def state_exists(state_abbrev):
@@ -44,6 +65,8 @@ def state_exists(state_abbrev):
 
 
 def fetch_states(fmt=DICT):
+    if not states:
+        load_repos()
     if fmt == DICT:
         return states.fetch_dict()
     elif fmt == LIST:

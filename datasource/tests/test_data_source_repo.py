@@ -89,8 +89,7 @@ def test_ds_doesnt_contain():
 
 def test_ds_good_get_json():
     TEST_DS_REPO.insert(TEST_DSRC)
-    ret = dsrc_repo.get_data_source_json(TEST_DSRC[dsrc.API_ID],
-                                         TEST_DS_REPO)
+    ret = dsrc_repo.get_data_source_json(TEST_DSRC[dsrc.API_ID])
     assert isinstance(ret, dict)
     TEST_DS_REPO.clear()
 

@@ -26,6 +26,8 @@ CREATOR_MAP = {
     csrc.CSVFILE: csrc.CsvFileSource,
 }
 
+data_srcs = None
+
 
 def dsrc_factory(api_info: dict) -> dsrc.DataSource:
     """
@@ -114,6 +116,7 @@ class DataSources(repo.Repo):
             return None
 
     def load_all(self):
+        print(f'{repo.LOAD_MSG} data sources')
         data_srcs = db_api.fetch_APIs_as_dict()
         for dsrc_id in data_srcs:
             try:
@@ -125,85 +128,94 @@ class DataSources(repo.Repo):
         return self.json
 
 
-data_srcs = DataSources()
+def load_repos():
+    """
+    Load all repos for this module.
+    """
+    global data_srcs
+    data_srcs = DataSources()
 
 
-def add_data_source(jdata, repo=data_srcs):
+def clear_repos():
+    global data_srcs
+    data_srcs = None
+
+
+def repos_are_loaded():
+    if not data_srcs:
+        return False
+    else:
+        return data_srcs.is_loaded()
+
+
+def add_data_source(jdata):
     """
     Adds a data source with no connection to the db.
     (For a user file, for instance.)
     """
-    return repo.insert(jdata)
+    return data_srcs.insert(jdata)
 
 
-def load_data_source(dsrc_id, repo=data_srcs):
+def load_data_source(dsrc_id):
     """
     Loads a data source from the db.
     """
-    return repo.load_one(dsrc_id)
+    return data_srcs.load_one(dsrc_id)
 
 
-def get_ds_freq(dsrc_id: str, repo=data_srcs) -> dict:
-    if dsrc_id in repo:
-        return repo.get_doc(dsrc_id).get_freq()
+def get_ds_freq(dsrc_id: str) -> dict:
+    if dsrc_id in data_srcs:
+        return data_srcs.get_doc(dsrc_id).get_freq()
     else:
         return None
 
 
-def get_ds_start_date(dsrc_id: str, repo=data_srcs) -> dict:
-    if dsrc_id in repo:
-        return repo.get_doc(dsrc_id).get_start_date()
+def get_ds_start_date(dsrc_id: str) -> dict:
+    if dsrc_id in data_srcs:
+        return data_srcs.get_doc(dsrc_id).get_start_date()
     else:
         return None
 
 
-def get_ds_end_date(dsrc_id: str, repo=data_srcs) -> dict:
-    if dsrc_id in repo:
-        return repo.get_doc(dsrc_id).get_end_date()
+def get_ds_end_date(dsrc_id: str) -> dict:
+    if dsrc_id in data_srcs:
+        return data_srcs.get_doc(dsrc_id).get_end_date()
     else:
         return None
 
 
-def get_data_source(api_id: str, repo=data_srcs) -> dict:
-    """
-    We have a `repo` param so we can have test repos.
-    """
-    if api_id in repo:
-        return repo.get_doc(api_id)
+def get_data_source(api_id: str) -> dict:
+    if not data_srcs:
+        load_repos()
+    if api_id in data_srcs:
+        return data_srcs.get_doc(api_id)
     else:
         # This branch must attempt a fetch from the db.
         # The data source may have been added since the repo was loaded!
         return load_data_source(api_id)
 
 
-def get_data_source_json(api_id: str, repo=data_srcs) -> dict:
-    """
-    We have a `repo` param so we can have test repos.
-    """
-    ds = get_data_source(api_id, repo)
+def get_data_source_json(api_id: str) -> dict:
+    if not data_srcs:
+        load_repos()
+    ds = get_data_source(api_id)
     if not ds:
         return None
     else:
         return ds.to_json()
 
 
-def get_data_source_data(api_id: str, repo=data_srcs, data_src=None) -> dict:
-    """
-    We have a `repo` param so we can have test repos.
-    """
+def get_data_source_data(api_id: str, data_src=None) -> dict:
     if not data_src:
-        data_src = get_data_source(api_id, repo)
+        data_src = get_data_source(api_id)
     if not data_src:
         return None
     else:
         return data_src.get_data()
 
 
-def get_data_sources(cat_code=None, subset=None, repo=data_srcs):
-    """
-    We have a `repo` param so we can have test repos.
-    """
-    return repo.find(cat_code, subset)
+def get_data_sources(cat_code=None, subset=None):
+    return data_srcs.find(cat_code, subset)
 
 
 def refresh_all():

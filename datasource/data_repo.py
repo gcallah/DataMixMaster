@@ -13,6 +13,8 @@ LIST = 'list'
 
 LOAD_MSG = 'Loading all'
 
+cats = None
+
 
 class Repo(ABC):
     def __init__(self):
@@ -77,6 +79,7 @@ class Categories(Repo):
     def __init__(self):
         """
         Since the cats collection is small, we will load all automatically.
+        We probably should move this into its own module.
         """
         super().__init__()
         self.load_all()
@@ -105,14 +108,36 @@ class Categories(Repo):
             super().insert(categ.get_id(), categ)
 
 
-cats = Categories()
+def load_repos():
+    """
+    Load all repos for this module.
+    """
+    global cats
+    if not cats:
+        cats = Categories()
+
+
+def clear_repos():
+    global cats
+    cats = None
+
+
+def repos_are_loaded():
+    if not cats:
+        return False
+    else:
+        return cats.is_loaded()
 
 
 def cat_exists(cat_code):
+    if not cats:
+        load_repos()
     return cat_code in cats
 
 
 def fetch_cats(fmt=DICT):
+    if not cats:
+        load_repos()
     if fmt == DICT:
         return cats.fetch_dict()
     elif fmt == LIST:
