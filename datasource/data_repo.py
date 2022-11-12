@@ -36,6 +36,12 @@ class Repo(ABC):
     def __contains__(self, doc_id):
         return doc_id in self.docs
 
+    def is_loaded(self):
+        """
+        We are assuming we never have a repo of size 0!
+        """
+        return len(self.docs) > 0
+
     def remove(self, doc_id):
         del self.docs[doc_id]
 

@@ -24,7 +24,7 @@ import datasource.freq as frq
 import datasource.data_source_repo as dsrc_repo
 import datasource.missing_data as md
 
-import api_server.api_endpoints as ep
+import api_server.endpoints as ep
 
 NON_EXISTENT_API = -1
 

@@ -8,7 +8,7 @@ import warnings
 from http.client import OK
 from pathlib import Path
 
-import api_server.api_endpoints as ep
+import api_server.endpoints as ep
 
 AQL_DIR = os.getenv('AQL_DIR', default='../queries')
 
