@@ -10,10 +10,16 @@ import datasource.ncei_source as nsrc
 BAD_ID = 'We should never get this as an ID!'
 BAD_CREATOR = 'This is a rubbish creator!'
 
-TEST_DS_REPO = dsrc_repo.DataSources()
+TEST_DS_REPO = dsrc_repo.load_repos()
 # These get random huge IDs so they should be different!
 TEST_DSRC = dsrc.GOOD_DSRC_JSON
-TEST_DSRC2 = dsrc.GOOD_DSRC_JSON
+
+
+@pytest.fixture(scope='function')
+def new_repo_w_one_dsrc():
+    TEST_DS_REPO.insert(TEST_DSRC)
+    yield
+    TEST_DS_REPO.clear()
 
 
 def test_dsrc_factory():
@@ -53,16 +59,23 @@ def test_dsrc_factory_ncei():
     assert isinstance(ns, nsrc.NceiSource)
 
 
+def test_ds_get_data_source(new_repo_w_one_dsrc):
+    ret = dsrc_repo.get_data_source(dsrc.TEST_API_ID)
+    assert isinstance(ret, dsrc.DataSource)
+
+
+def test_ds_get_good_json(new_repo_w_one_dsrc):
+    ret = dsrc_repo.get_data_source_json(dsrc.TEST_API_ID)
+    assert isinstance(ret, dict)
+
+
 def test_dsrc_factory_bad_ncei():
     with pytest.raises(KeyError):
         bds = dsrc_repo.dsrc_factory(nsrc.bad_ncei_json)
 
 
-def test_good_ds_insert():
-    TEST_DS_REPO.insert(TEST_DSRC)
-    TEST_DS_REPO.insert(TEST_DSRC2)
-    assert TEST_DSRC[dsrc.API_ID] in TEST_DS_REPO
-    TEST_DS_REPO.clear()
+def test_good_ds_insert(new_repo_w_one_dsrc):
+    assert dsrc.TEST_API_ID in TEST_DS_REPO
 
 
 def test_bad_ds_insert():
@@ -77,35 +90,23 @@ def test_ds_clear():
     assert len(TEST_DS_REPO) == 0
 
 
-def test_ds_contains():
-    TEST_DS_REPO.insert(TEST_DSRC)
+def test_ds_contains(new_repo_w_one_dsrc):
     assert TEST_DSRC[dsrc.API_ID] in TEST_DS_REPO
-    TEST_DS_REPO.clear()
 
 
-def test_ds_doesnt_contain():
+def test_ds_doesnt_contain(new_repo_w_one_dsrc):
     assert BAD_ID not in TEST_DS_REPO
 
 
-def test_ds_good_get_json():
-    TEST_DS_REPO.insert(TEST_DSRC)
-    ret = dsrc_repo.get_data_source_json(TEST_DSRC[dsrc.API_ID])
-    assert isinstance(ret, dict)
-    TEST_DS_REPO.clear()
-
-
-def test_ds_good_get():
-    TEST_DS_REPO.insert(TEST_DSRC)
+def test_ds_get_doc(new_repo_w_one_dsrc):
     ret = TEST_DS_REPO.get_doc(TEST_DSRC[dsrc.API_ID])
     assert isinstance(ret, dsrc.DataSource)
-    TEST_DS_REPO.clear()
 
 
-def test_ds_bad_get():
+def test_ds_get_bad_doc():
     assert TEST_DS_REPO.get_doc(BAD_ID) is None
 
 
-def test_ds_remove():
-    TEST_DS_REPO.insert(TEST_DSRC)
+def test_ds_remove(new_repo_w_one_dsrc):
     TEST_DS_REPO.remove(TEST_DSRC[dsrc.API_ID])
     assert TEST_DSRC[dsrc.API_ID] not in TEST_DS_REPO

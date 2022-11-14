@@ -134,6 +134,7 @@ def load_repos():
     """
     global data_srcs
     data_srcs = DataSources()
+    return data_srcs
 
 
 def clear_repos():
@@ -163,7 +164,13 @@ def load_data_source(dsrc_id):
     return data_srcs.load_one(dsrc_id)
 
 
+def load_if_needed():
+    if not data_srcs:
+        load_repos()
+
+
 def get_ds_freq(dsrc_id: str) -> dict:
+    load_if_needed()
     if dsrc_id in data_srcs:
         return data_srcs.get_doc(dsrc_id).get_freq()
     else:
@@ -171,6 +178,7 @@ def get_ds_freq(dsrc_id: str) -> dict:
 
 
 def get_ds_start_date(dsrc_id: str) -> dict:
+    load_if_needed()
     if dsrc_id in data_srcs:
         return data_srcs.get_doc(dsrc_id).get_start_date()
     else:
@@ -178,6 +186,7 @@ def get_ds_start_date(dsrc_id: str) -> dict:
 
 
 def get_ds_end_date(dsrc_id: str) -> dict:
+    load_if_needed()
     if dsrc_id in data_srcs:
         return data_srcs.get_doc(dsrc_id).get_end_date()
     else:
@@ -185,10 +194,11 @@ def get_ds_end_date(dsrc_id: str) -> dict:
 
 
 def get_data_source(api_id: str) -> dict:
-    if not data_srcs:
-        load_repos()
+    load_if_needed()
     if api_id in data_srcs:
-        return data_srcs.get_doc(api_id)
+        ret = data_srcs.get_doc(api_id)
+        print(f'In get_data_source is {ret=}')
+        return ret
     else:
         # This branch must attempt a fetch from the db.
         # The data source may have been added since the repo was loaded!
@@ -196,8 +206,6 @@ def get_data_source(api_id: str) -> dict:
 
 
 def get_data_source_json(api_id: str) -> dict:
-    if not data_srcs:
-        load_repos()
     ds = get_data_source(api_id)
     if not ds:
         return None
@@ -206,6 +214,7 @@ def get_data_source_json(api_id: str) -> dict:
 
 
 def get_data_source_data(api_id: str, data_src=None) -> dict:
+    load_if_needed()
     if not data_src:
         data_src = get_data_source(api_id)
     if not data_src:
@@ -215,6 +224,7 @@ def get_data_source_data(api_id: str, data_src=None) -> dict:
 
 
 def get_data_sources(cat_code=None, subset=None):
+    load_if_needed()
     return data_srcs.find(cat_code, subset)
 
 

@@ -472,7 +472,8 @@ DSRC_COMMON_FLDS = [
 ]
 
 
-GOOD_DSRC_JSON = {API_ID: '111111',
+TEST_API_ID = '111111'
+GOOD_DSRC_JSON = {API_ID: TEST_API_ID,
                   NAME: 'hello world',
                   CAT_CODE: A_KNOWN_CAT_CODE,
                   DTYPE: TIME_SERIES,
