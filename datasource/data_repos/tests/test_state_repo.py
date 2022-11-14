@@ -4,9 +4,8 @@ Tests for our state repo.
 """
 import pytest
 
-import data.states as db_st
 import datasource.state as st
-import datasource.state_repo as srepo
+import datasource.data_repos.state_repo as srepo
 
 TEST_STATE_REPO = srepo.States()
 TEST_CODE = 'TST'

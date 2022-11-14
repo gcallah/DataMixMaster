@@ -6,7 +6,7 @@ This module exists other knowledge of what reposed to load is in one place.
 import datasource.data_repo as repo
 import datasource.data_source_repo as dsrc_repo
 import datasource.country_repo as crepo
-import datasource.state_repo as srepo
+import datasource.data_repos.state_repo as srepo
 
 
 def load_repos():
