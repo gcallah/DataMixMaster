@@ -2,7 +2,7 @@
 import common.log as lg
 
 import data.apis as db_api
-import datasource.data_repo as repo
+import datasource.data_repos.data_repo as repo
 
 import datasource.data_source as dsrc
 import datasource.wbank_source as wsrc

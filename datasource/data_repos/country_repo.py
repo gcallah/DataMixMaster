@@ -5,7 +5,7 @@ Our country data repo.
 
 import data.countries as db_cnt
 import datasource.country as cnt
-import datasource.data_repo as repo
+import datasource.data_repos.data_repo as repo
 
 DICT = repo.DICT
 LIST = repo.LIST

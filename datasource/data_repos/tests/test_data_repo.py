@@ -6,7 +6,7 @@ a higher-level abstraction! (To be realized!)
 """
 import pytest
 import datasource.category as cat
-import datasource.data_repo as repo
+import datasource.data_repos.data_repo as repo
 
 
 TEST_CAT_REPO = repo.Categories()

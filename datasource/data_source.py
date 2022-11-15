@@ -16,9 +16,9 @@ import data.apis as apis
 import data.auth as auth
 import data.cats as cats
 import datasource.col as col
+import datasource.data_repos.data_repo as repo
 import datasource.data_repos.country_repo as crepo
 import datasource.data_fmts as dfmts
-import datasource.data_repo as repo
 import datasource.domain as dom
 import datasource.dtype as dtyp
 import datasource.freq as frq
