@@ -41,7 +41,7 @@ import datasource.primary_key as pk
 import datasource.ds_adder as adder
 import datasource.data_fmts as dfmt
 import datasource.data_repo as repo
-import datasource.data_source_repo as dsrc_repo
+import datasource.data_repos.data_source_repo as dsrc_repo
 import datasource.data_repos.country_repo as cnt_repo
 import datasource.missing_data as md
 import datasource.sort_order as sord

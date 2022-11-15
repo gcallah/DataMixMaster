@@ -1,6 +1,6 @@
 import pytest
 
-import datasource.data_source_repo as dsrc_repo
+import datasource.data_repos.data_source_repo as dsrc_repo
 import datasource.data_source as dsrc
 import datasource.fred_source as fsrc
 import datasource.wbank_source as wsrc

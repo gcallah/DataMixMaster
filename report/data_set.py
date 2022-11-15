@@ -31,7 +31,7 @@ import datasource.dtype as dtyp
 import datasource.freq as frq
 import datasource.data_series as dsrs
 import datasource.data_source as dsrc
-import datasource.data_source_repo as dsrc_repo
+import datasource.data_repos.data_source_repo as dsrc_repo
 import datasource.parse_resp as prsp
 import datasource.primary_key as pk
 import datasource.url_loader as uldr
