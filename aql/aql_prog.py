@@ -33,7 +33,6 @@ class ProgJoin(aent.PipelineAQLDict):
         super().__init__(name, components, order)
 
     def exec(self, **kwargs):
-        print("Exec'ing ProgJoin")
         for join in self.order:
             kwargs[DSS] = self.components[join].exec(**kwargs)
         if DSS in kwargs:
@@ -58,7 +57,6 @@ class AQLProg(aent.PipelineAQLDict):
     def exec(self) -> ds.DataSet:
         result = dict()
         for comp in self.order:
-            print(f'Execing {comp=}')
             ret = self.components[comp].exec(**result)
             result.update(ret)
         return result.get(DS)

@@ -27,7 +27,6 @@ class SourceID(aent.AQLField):
         """
         dset = None
         try:
-            print('about to fetch data set.')
             dset = ds.dset_from_raw_data(self.value)
         except Exception as e:
             print(f'Exception handling src_id: {self.value}')
@@ -37,8 +36,8 @@ class SourceID(aent.AQLField):
             # we immediately stop exec'ing our AQL program.
             # TODO: we should add the data source's name to this message.
             raise NotImplementedError(
-                "A data source you called is currently unavailable. "
-                "Our team has been notified and is looking into this."
+                f'A data source {self.value} you included is unavailable. '
+                'Our team has been notified and is looking into this.'
             )
         return dset
 
