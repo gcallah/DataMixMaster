@@ -5,4 +5,4 @@ include ../common.mk
 export TEST_MODE = 0
 
 tests: lint pytests
-	cd data_repos; make tests
+	cd data_repos; make lint
