@@ -12,4 +12,4 @@ export HOST=127.0.0.1
 export PORT=8000
 export USE_INACT_APIS=True
 
-FLASK_APP=api_server.api_endpoints flask run --host=$HOST --port=$PORT
+FLASK_APP=api_server.endpoints flask run --host=$HOST --port=$PORT
