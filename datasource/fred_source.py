@@ -3,7 +3,7 @@ This is our class that describes FRED data sources.
 (FRED is the St. Louis Fed's data site.)
 """
 import common.form_filler as ff
-import datasource.country_repo as crepo
+import datasource.data_repos.country_repo as crepo
 import datasource.data_source as dsrc
 import datasource.json_source as jsrc
 from datasource.data_source import NAME, APISUBSET, CREATOR, SourceColSet

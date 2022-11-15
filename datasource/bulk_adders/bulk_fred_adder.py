@@ -6,7 +6,7 @@ We will refine this as it proves useful.
 import os
 
 from datasource.country import CNTRY_CODE, CNTRY_NM, CNTRY_CODE2
-import datasource.country_repo as crepo
+import datasource.data_repos.country_repo as crepo
 import datasource.ds_adder as dadd
 
 AUTH_KEY = dadd.AUTH_KEY

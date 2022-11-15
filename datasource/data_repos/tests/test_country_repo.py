@@ -6,7 +6,7 @@ import pytest
 
 import data.countries as db_cnt
 import datasource.country as cnt
-import datasource.country_repo as crepo
+import datasource.data_repos.country_repo as crepo
 
 TEST_CNT_REPO = crepo.Countries()
 TEST_CODE = 'TST'
