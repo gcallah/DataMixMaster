@@ -197,7 +197,6 @@ def get_data_source(api_id: str) -> dict:
     load_if_needed()
     if api_id in data_srcs:
         ret = data_srcs.get_doc(api_id)
-        print(f'In get_data_source is {ret=}')
         return ret
     else:
         # This branch must attempt a fetch from the db.
