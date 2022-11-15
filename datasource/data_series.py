@@ -150,9 +150,12 @@ class DataSeries():
         """
         Reindexes a *series* to the new freq.
         """
+        print(f'{self.series.index[-1]=}')
         end = self.series.index[-1].to_pydatetime()
+        print(f'{self.series.index[0]=}')
+        approx_start = self.series.index[0].to_pydatetime()
         start = tfmt.beg_period(old_freq.get_unit(), old_freq.get_freq(),
-                                self.series.index[0].to_pydatetime())
+                                approx_start)
         dt_range = di.DateIndex(start=start, end=end, freq=freq_str)
         dt_range.set_name(pk.get_default_pk_nm(dtype, old_freq))
         self.series = self.series.reindex(
@@ -241,7 +244,7 @@ def l2s_div_beg(dsers: DataSeries, freq_str: str,
 
 
 def l2s_div_current(dsers: DataSeries, new_freq: str,
-                    old_freq: str) -> pd.Series:
+                    old_freq: frq.Freq) -> pd.Series:
     """
     ** DEVELOPMENT IN PROGRESS **
 
@@ -255,18 +258,15 @@ def l2s_div_current(dsers: DataSeries, new_freq: str,
     """
     old_unit = old_freq.get_unit()
     old_freq = old_freq.get_freq()
-    # this relying on specific indices must disappear soon!
-    new_unit = new_freq[frq.UNIT_LOC]
-    new_freq = int(new_freq[frq.FREQ_LOC])
-    pcf = tfmt.period_conv_factor(
+    new_unit = frq.get_unit(new_freq)
+    new_freq = frq.get_freq(new_freq)
+    conv_factor = tfmt.period_conv_factor(
         old_unit=old_unit,
         old_freq=old_freq,
         new_unit=new_unit,
-        new_freq=new_freq
-    ) / tfmt.pcnt_through_period(
-        unit=old_unit,
-        freq=old_freq,
-    )
+        new_freq=new_freq)
+    pcnt_through = tfmt.pcnt_through_period(unit=old_unit, freq=old_freq)
+    pcf = conv_factor / pcnt_through
     beg = tfmt.beg_period(old_unit, old_freq)
     dsers.series = dsers.series[dsers.series.index < str(tfmt.now())]
     return dsers.series[dsers.series.index >= str(beg)] * pcf

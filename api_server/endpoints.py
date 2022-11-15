@@ -963,6 +963,13 @@ def missing_data_descr():
     return descr
 
 
+def freq_descr():
+    descr = ''
+    for val, fdescr in frq.get_freq_map().items():
+        descr += f'{val}: {fdescr}\n'
+    return descr
+
+
 @report.route(f'/{CREATE}')
 class CreateReport(Resource):
     """
@@ -977,14 +984,15 @@ class CreateReport(Resource):
                                       'the report (opt.)',
                      rq.TITLE: 'The title of the report.',
                      rq.FREQ: 'The desired result frequency of the result '
-                              'report.',
+                              'report. Options currently supported:\n'
+                              f'{freq_descr()}',
                      rq.ORIGIN: 'A date the data should pass through (opt.)',
                      rq.SORT: f'The sort order: {sord.get_valid_orders()}',
                      rq.START_DATE: 'The starting date for the report (opt.).',
                      rq.END_DATE: 'The ending date for the report (opt.).',
                      rq.MISSING_DATA: 'What we should do with missing data. '
                                       'Options currently supported:\n'
-                                      f'{missing_data_descr()}.'})
+                                      f'{missing_data_descr()}'})
     def get(self):
         """
         Create a report.

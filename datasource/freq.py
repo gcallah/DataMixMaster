@@ -96,6 +96,14 @@ def adj_freq(fval):
     return fval
 
 
+def get_freq(freq: str) -> int:
+    return int(freq[FREQ_LOC])
+
+
+def get_unit(freq: str):
+    return freq[UNIT_LOC]
+
+
 class Freq():
     """
     Frequencies act like strings, but are wrapped in a class to ensure

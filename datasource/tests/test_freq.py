@@ -15,6 +15,24 @@ BAD_FREQ = 'BAD FREQ!!!!'
 FREQ_LEN = 2  # all freqs should map to 2 char strings
 
 
+def test_get_unit():
+    """
+    Just testing a handful of these is plenty:
+    """
+    assert frq.get_unit('1M') == 'M'
+    assert frq.get_unit('1Q') == 'Q'
+    assert frq.get_unit('1Y') == 'Y'
+
+
+def test_get_freq():
+    """
+    Just testing a handful of these is plenty:
+    """
+    assert frq.get_freq('1M') == 1
+    assert frq.get_freq('3M') == 3
+    assert frq.get_freq('7Y') == 7
+
+
 def test_is_valid_date_shift1():
     assert frq.is_valid_date_shift('1M')
 
