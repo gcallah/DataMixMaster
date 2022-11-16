@@ -21,12 +21,6 @@ def hash_str_and_salt(targ_str: str, salt: str) -> str:
     if not targ_str:
         raise ValueError('Target string cannot be an empty string.')
     salted_str = targ_str + salt
-    print(f'{salted_str=}')
-    encoded_str = salted_str.encode('utf-8')
-    print(f'{encoded_str=}')
-    sha_hash = sha256(salted_str.encode('utf-8'))
-    hex_str = sha_hash.hexdigest()
-    print(f'{hex_str=}')
     return sha256(salted_str.encode('utf-8')).hexdigest()
 
 
