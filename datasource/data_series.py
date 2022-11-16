@@ -139,7 +139,7 @@ Some funcs involving data series.
 """
 
 
-def day_diff(from_day):
+def get_delta(from_day):
     return pd.to_timedelta(from_day, unit=PD_DAY)
 
 
@@ -147,7 +147,7 @@ def floor_month(series):
     """
     Adjust index dates back to the first of the month.
     """
-    series.index = (series.index - day_diff(series.index.day - 1))
+    series.index = (series.index - get_delta(series.index.day - 1))
 
 
 def floor_year(series):
@@ -295,6 +295,11 @@ TEST_SERIES = pd.Series(
     index=TEST_DATE_INDEX.get_pd_index()
 )
 TEST_DSERS = DataSeries(TEST_SERIES)
+
+TEST_MIDMONTH_SERIES = pd.Series(
+    name=TEST_COL_NM,
+    data=TEST_DATA_LIST,
+    index=di.TEST_MIDMONTH_DATE_INDEX.get_pd_index())
 
 TEST_MIDYEAR_SERIES = pd.Series(
     name=TEST_COL_NM,
