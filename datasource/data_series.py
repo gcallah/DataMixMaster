@@ -5,7 +5,6 @@ import pandas as pd
 
 import common.time_fmts as tfmt
 import datasource.col as col
-import datasource.dtype as dtyp
 import datasource.date_index as di
 import datasource.primary_key as pk
 import datasource.freq as frq
@@ -42,13 +41,12 @@ def sample_func():
     return random.choice(VALID_SAMPLING_FUNCS)
 
 
-def get_day_diff(from_day):
-    return pd.to_timedelta(from_day, unit=PD_DAY)
-
-
 class DataSeries():
     """
     Our wrapper around a pandas (for now) Series.
+    This is pretty much BS: doesn't really wrap pd.Series
+    at all, since it both takes on as input and emits them.
+    Should just be turned into funcitons for dealing with pd.Series.
     """
     def __init__(self, series=None):
         if isinstance(series, pd.Series):
@@ -59,10 +57,6 @@ class DataSeries():
             except Exception:
                 raise TypeError('Bad type for initing DataSeries: '
                                 + f'{type(series)=}')
-        self._FLOOR_METHODS = {
-            (dtyp.TIME_SERIES, 'M'): self._floor_month,
-            (dtyp.TIME_SERIES, 'Y'): self._floor_year
-        }
 
     def __eq__(self, other):
         return self.series.equals(other.series)
@@ -133,79 +127,79 @@ class DataSeries():
         """
         self.series = self.series.agg(func)
 
-    def interpolate(self, freq_str, dtype, old_freq, method=LINEAR):
-        """
-        Transforms a series to the given frequency by applying the given
-        interpolation method. For transforming from l2s.
-        """
-        diff = 0
-        if len(self.series) >= 2:
-            diff = self.series.iloc[1] - self.series.iloc[0]
-        self._reindex(freq_str, dtype, old_freq)
-        self.floor(dtype, frq.Freq(freq_str))
-        self.series.iloc[0] = diff
-        self.series.interpolate(method, inplace=True)
-
-    def _reindex(self, freq_str: str, dtype: str, old_freq: frq.Freq):
-        """
-        Reindexes a *series* to the new freq.
-        """
-        print(f'{self.series.index[-1]=}')
-        end = self.series.index[-1].to_pydatetime()
-        print(f'{self.series.index[0]=}')
-        approx_start = self.series.index[0].to_pydatetime()
-        start = tfmt.beg_period(old_freq.get_unit(), old_freq.get_freq(),
-                                approx_start)
-        dt_range = di.DateIndex(start=start, end=end, freq=freq_str)
-        dt_range.set_name(pk.get_default_pk_nm(dtype, old_freq))
-        self.series = self.series.reindex(
-            dt_range.get_index(),
-            method=REINDEX_METHOD,
-            limit=REINDEX_LIMIT
-        )
-
     def apply_func(self, func):
         self.series = self.series.map(func)
 
     def is_unique(self):
         return self.series.is_unique
 
-    def floor(self, dtype, freq: frq.Freq):
-        """
-        This changes a DataSeries's start date to the beginning
-        of the new period. This might cause problems!
-
-        For instance, the day does not matter for a Monthly dataset.
-        But Pandas requires the year, month, and day to be specified.
-        So for ease of joining two DataSets after transformation,
-        we pick the first date we can without changing the important
-        date parts. For example, if '2020-01-21' is in the index,
-        it will be normalized to `2020-01-01'.
-
-        # TODO: add tests
-        """
-        unit = freq.get_unit()
-        if (dtype, unit) in self._FLOOR_METHODS:
-            self._FLOOR_METHODS[(dtype, unit)]()
-
-    def _floor_month(self):
-        """
-        Adjust index dates back to the first of the month.
-        """
-        self.series.index = (self.series.index
-                             - get_day_diff(self.series.index.day - 1))
-
-    def _floor_year(self):
-        """
-        Adjust index dates back to the first of the year.
-        """
-        self.series.index = self.series.index - YEAR_BEGIN_OFFSET
-
 
 """
-Some random funcs involving data series, all should be converted to
-use the above class.
+Some funcs involving data series.
 """
+
+
+def day_diff(from_day):
+    return pd.to_timedelta(from_day, unit=PD_DAY)
+
+
+def floor_month(series):
+    """
+    Adjust index dates back to the first of the month.
+    """
+    series.index = (series.index - day_diff(series.index.day - 1))
+
+
+def floor_year(series):
+    """
+    Adjust index dates back to the first of the year.
+    """
+    series.index = series.index - YEAR_BEGIN_OFFSET
+
+
+FLOOR_METHODS = {
+    # Where is 'Q'?
+    'M': floor_month,
+    'Y': floor_year
+}
+
+
+def floor(series, freq: frq.Freq):
+    """
+    This changes a DataSeries's start date to the beginning
+    of the new period. This might cause problems!
+
+    For instance, the day does not matter for a Monthly dataset.
+    But Pandas requires the year, month, and day to be specified.
+    So for ease of joining two DataSets after transformation,
+    we pick the first date we can without changing the important
+    date parts. For example, if '2020-01-21' is in the index,
+    it will be normalized to `2020-01-01'.
+
+    # TODO: add tests
+    """
+    unit = freq.get_unit()
+    if unit in FLOOR_METHODS:
+        FLOOR_METHODS[unit](series)
+
+
+def reindex(series, freq_str: str, dtype: str, old_freq: frq.Freq):
+    """
+    Reindexes a *series* to the new freq.
+    """
+    print(f'{series.index[-1]=}')
+    print(f'{series.index[0]=}')
+    end = series.index[-1].to_pydatetime()
+    approx_start = series.index[0].to_pydatetime()
+    start = tfmt.beg_period(old_freq.get_unit(), old_freq.get_freq(),
+                            approx_start)
+    dt_range = di.DateIndex(start=start, end=end, freq=freq_str)
+    dt_range.set_name(pk.get_default_pk_nm(dtype, old_freq))
+    return series.reindex(
+        dt_range.get_index(),
+        method=REINDEX_METHOD,
+        limit=REINDEX_LIMIT
+    )
 
 
 def linear(series: pd.Series,
@@ -213,10 +207,13 @@ def linear(series: pd.Series,
            freq_str: str,
            old_freq: str,
            origin: str) -> pd.Series:
-    # todo: use origin parameter
-    dsers = DataSeries(series=series)
-    dsers.interpolate(freq_str=freq_str, dtype=dtype, old_freq=old_freq)
-    return dsers.series
+    """
+    reindex the dates, find the new floor date for the time period,
+    and then interpolate the data.
+    """
+    reindex(freq_str, dtype, old_freq)
+    floor(series, dtype, frq.Freq(freq_str))
+    return series.interpolate(LINEAR)
 
 
 INITIAL_VAL = 1
@@ -298,6 +295,11 @@ TEST_SERIES = pd.Series(
     index=TEST_DATE_INDEX.get_pd_index()
 )
 TEST_DSERS = DataSeries(TEST_SERIES)
+
+TEST_MIDYEAR_SERIES = pd.Series(
+    name=TEST_COL_NM,
+    data=TEST_DATA_LIST,
+    index=di.TEST_MIDYEAR_DATE_INDEX.get_pd_index())
 
 
 def get_test_dseries(dsers: DataSeries):

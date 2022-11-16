@@ -299,7 +299,7 @@ class DataFrame():
 
     def floor_month(self):
         idx = self.pd_df.index
-        self.pd_df.index = (idx - dsrs.get_day_diff(idx.day - 1))
+        self.pd_df.index = (idx - dsrs.day_diff(idx.day - 1))
 
     def floor_quarter(self):
         self.pd_df.index = self.pd_df.index.to_period(f'1{tfmt.QUARTER}')
