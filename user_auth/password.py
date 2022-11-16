@@ -20,8 +20,14 @@ def hash_str_and_salt(targ_str: str, salt: str) -> str:
         raise TypeError(f'Salt must be a string: {salt=}')
     if not targ_str:
         raise ValueError('Target string cannot be an empty string.')
-    salted_password = targ_str + salt
-    return sha256(salted_password.encode('utf-8')).hexdigest()
+    salted_str = targ_str + salt
+    print(f'{salted_str=}')
+    encoded_str = salted_str.encode('utf-8')
+    print(f'{encoded_str=}')
+    sha_hash = sha256(salted_str.encode('utf-8'))
+    hex_str = sha_hash.hexdigest()
+    print(f'{hex_str=}')
+    return sha256(salted_str.encode('utf-8')).hexdigest()
 
 
 def correct_pw(email: str, pw: str) -> True:

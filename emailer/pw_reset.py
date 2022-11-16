@@ -21,6 +21,13 @@ def send_pw_reset(
         user_email: str,
         tok_ttl_minutes: int
 ):
+    if not PW_RESET_SENDER:
+        raise ValueError(f'In send_pw_reset, no sender: {PW_RESET_SENDER=}')
+    if not PW_RESET_SENDER_PW:
+        raise ValueError(f'In send_pw_reset, no sender pw: '
+                         '{PW_RESET_SENDER_PW=}')
+    if not reset_tok:
+        raise ValueError(f'In send_pw_reset, no reset token: {reset_tok=}')
     print('Sending password reset email.')
     sm.send_mail(smtp_serv_host=SMTP_SERV_HOST, sender=PW_RESET_SENDER,
                  sender_pw=PW_RESET_SENDER_PW, subject=PW_RES_SUBJ,

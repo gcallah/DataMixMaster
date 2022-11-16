@@ -458,25 +458,19 @@ class Login(Resource):
             raise wz.Unauthorized("Your email or password is invalid.")
 
 
-req_pw_reset_fields = api.model('RequestPasswordReset', {
-    ua.EMAIL: fields.String
-})
-
-
-@account.route(PW_RESET_TOK)
+@account.route(f'{PW_RESET_TOK}/<email>')
 class ReqPwReset(Resource):
     """
     Handles requests for a token to reset a user's password.
     """
-    @api.expect(req_pw_reset_fields)
     @api.response(HTTPStatus.OK, 'Success')
     @api.response(HTTPStatus.NOT_ACCEPTABLE, 'Not acceptable')
-    def post(self):
+    def get(self, email):
         """
         Sends password reset link to user.
         """
         try:
-            return ua.pw_reset_tok(request.json)
+            return uai.pw_reset_tok(email)
         except Exception as err:
             raise wz.NotAcceptable(f'Password reset error: {str(err)}')
 

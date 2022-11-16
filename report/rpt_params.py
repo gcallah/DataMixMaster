@@ -38,6 +38,8 @@ END_DATE = 'end_date'
 STYPES = 'STypes'
 DATE_RANGE = 'DateRange'
 
+NO_PAGE = -1
+
 REPORT_PARAMS = {
     TYPE: FORM,
     FORM: [
@@ -112,14 +114,14 @@ RPT_PARAMS = [
         ff.QSTN: "What is the data format for your report",
         ff.DEFAULT: dfmt.JSON,
         ff.CHOICES: dfmt.get_valid_fmts(),
-        ff.RECOMMENDED_PAGE: 2,
+        ff.RECOMMENDED_PAGE: NO_PAGE,
     },
     {
         ff.FLD_NM: PAGE,
         ff.QSTN: "Do you want the report paged",
         ff.TYPECAST: ff.BOOL,
         ff.DEFAULT: False,
-        ff.RECOMMENDED_PAGE: 2,
+        ff.RECOMMENDED_PAGE: NO_PAGE,
     },
     {
         ff.FLD_NM: FREQ,

@@ -64,18 +64,14 @@ def valid_key(headers: dict):
     ak.valid_key(headers[AUTH_KEY])
 
 
-def pw_reset_tok(args: dict):
+def pw_reset_tok(email: str):
     """
     Generates and emails new password reset token.
     """
-    tok = pw.create_pw_reset_token(args[EMAIL])
+    tok = pw.create_pw_reset_token(email)
     if not tok:
         raise ValueError('Could not create password reset token')
-    emailer.send_pw_reset(
-        tok,
-        args[EMAIL],
-        settings.PW_RESET_TOK_TTL.seconds // 60
-    )
+    emailer.send_pw_reset(tok, email, settings.PW_RESET_TOK_TTL.seconds // 60)
 
 
 def reset_pw(args: dict):
