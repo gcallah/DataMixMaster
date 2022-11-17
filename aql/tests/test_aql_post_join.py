@@ -220,11 +220,11 @@ def test_parse_orient():
     assert isinstance(apj.parse_orient(apj.DEF_ORIENT), apj.Orient)
 
 
-def test_parse_sort1():
+def test_parse_sort_asc():
     assert isinstance(apj.parse_sort(apj.ASC), apj.Sort)
 
 
-def test_parse_sort2():
+def test_parse_sort_desc():
     assert isinstance(apj.parse_sort(apj.DESC), apj.Sort)
 
 

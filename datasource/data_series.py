@@ -199,7 +199,7 @@ def reindex(series, freq_str: str, dtype: str, old_freq: frq.Freq):
     print(f'{start=}')
     dt_range = di.DateIndex(start=start, end=end, freq=freq_str)
     dt_range.set_name(pk.get_default_pk_nm(dtype, old_freq))
-    return series.reindex(series, dt_range.get_index(), method=REINDEX_METHOD,
+    return series.reindex(dt_range.get_pd_index(), method=REINDEX_METHOD,
                           limit=REINDEX_LIMIT)
 
 
@@ -214,7 +214,7 @@ def linear(series: DataSeries,
     """
     pd_series = series.get_pd_series()
     reindex(pd_series, freq_str, dtype, old_freq)
-    floor(pd_series, dtype, frq.Freq(freq_str))
+    floor(pd_series, frq.Freq(freq_str))
     pd_series.interpolate(LINEAR, in_place=True)
     return series
 

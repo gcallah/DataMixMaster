@@ -6,7 +6,7 @@ Mini-module managing sort orders.
 # sort orders
 ASC = 'asc'
 DESC = 'desc'
-DEF_ORDER = DESC
+DEF_ORDER = ASC
 
 # case of orders (AQL seems to need this!)
 UPPER = 'U'
