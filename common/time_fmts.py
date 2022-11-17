@@ -3,7 +3,6 @@ Copyright 2021 API MixMaster LLC. All rights reserved.
 Date and time formatting.
 """
 import time  # don't we wish we could!
-import typing
 import datetime as dt
 # for validating string dates:
 from dateutil.parser import parse
@@ -202,10 +201,22 @@ def get_today():
     return dt.date.today().strftime(prms.STD_DATE_FORMAT)
 
 
+def month2qtr(month: int):
+    return ((month - 1) // MONTHS_PER_QTR) + 1
+
+
+def qtr2beg_month(qtr: int):
+    return ((qtr - 1) * MONTHS_PER_QTR) + 1
+
+
+def month2qtr_beg_month(month: int):
+    return qtr2beg_month(month2qtr(month))
+
+
 def beg_period(
         unit: str,
         freq: int,
-        date: typing.Optional[dt.datetime] = None
+        date=None
 ) -> dt.datetime:
     """
     Return the date beginning the period that "date" belongs to.
@@ -213,16 +224,22 @@ def beg_period(
     For example, If the period is "1M" and today is Feb 27th 2020, we return
     the date for Feb 1st, 2020
 
-    TODO: determine what to do with periods with freq > 1
+    `freq` looks like a useless parameter here!
     """
     if not date:
         date = now().today()
     if unit == YEAR:
-        return dt.datetime(date.year, 1, 1)
-    if unit == MONTH:
-        return dt.datetime(date.year, date.month, 1)
-    if unit == DAY:
-        return dt.datetime(date.year, date.month, date.day)
+        beg = dt.datetime(date.year, 1, 1)
+    elif unit == QUARTER:
+        month = month2qtr_beg_month(date.month)
+        beg = dt.datetime(date.year, month, 1)
+    elif unit == MONTH:
+        beg = dt.datetime(date.year, date.month, 1)
+    elif (unit == DAY) or (unit == WEEK):
+        beg = dt.datetime(date.year, date.month, date.day)
+    else:
+        raise ValueError(f'Bad unit for beg_period: {unit=}')
+    return beg
 
 
 DOW_TO_ISO_CODE = {

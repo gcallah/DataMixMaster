@@ -520,6 +520,7 @@ class DataSet(object):
         """
         Sort this DataSet.
         """
+        print('Sort called on dataset.')
         self.dframe.sort(order)
         self.order = order
 

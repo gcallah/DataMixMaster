@@ -11,14 +11,21 @@ import datasource.freq as frq
 DEF_DATE_INDEX_NM = 'date'
 MONTHLY = frq.MONTHLY
 
+REQ_PARAMS = 3  # a pandas requirement
+
 
 class DateIndex():
     """
     This class holds date indices, which, right now, happen
     to be pandas indices.
     """
-    def __init__(self, dates=None, start=None, end=None, freq=None,
+    def __init__(self, start=None, end=None, freq=None,
                  periods=None, name=DEF_DATE_INDEX_NM):
+        params = ((start is not None) + (end is not None)
+                  + (freq is not None) + (periods is not None))
+        if params != REQ_PARAMS:
+            raise ValueError(f'{REQ_PARAMS} required for pandas; we got '
+                             + f'{start=}; {end=}; {freq=}; {periods=}')
         if freq:
             if not frq.is_valid_freq(freq):
                 raise ValueError(f'Bad freq sent to DateIndex: {freq}')

@@ -65,14 +65,65 @@ def test_two_dig_yr_to_4():
     assert tfmt.two_dig_yr_to_4('01') == '2001'
 
 
-@mock.patch('common.time_fmts.now')
-def test_beg_current_period(mock_now):
+def test_month2qtr():
+    """
+    Check that we can get right qtr for each month.
+    No sense writing separate tests for all 12 months!
+    """
+    assert tfmt.month2qtr(1) == 1
+    assert tfmt.month2qtr(2) == 1
+    assert tfmt.month2qtr(3) == 1
+    assert tfmt.month2qtr(4) == 2
+    assert tfmt.month2qtr(5) == 2
+    assert tfmt.month2qtr(6) == 2
+    assert tfmt.month2qtr(7) == 3
+    assert tfmt.month2qtr(8) == 3
+    assert tfmt.month2qtr(9) == 3
+    assert tfmt.month2qtr(10) == 4
+    assert tfmt.month2qtr(11) == 4
+    assert tfmt.month2qtr(12) == 4
+
+
+def test_qtr2beg_month():
+    """
+    Check that we can get right beginning for each qtr.
+    No sense writing separate tests for all 4 qtrs!
+    """
+    assert tfmt.qtr2beg_month(1) == 1
+    assert tfmt.qtr2beg_month(2) == 4
+    assert tfmt.qtr2beg_month(3) == 7
+    assert tfmt.qtr2beg_month(4) == 10
+
+
+def test_month2qtr_beg_month():
+    assert tfmt.month2qtr_beg_month(1) == 1
+    assert tfmt.month2qtr_beg_month(2) == 1
+    assert tfmt.month2qtr_beg_month(3) == 1
+    assert tfmt.month2qtr_beg_month(4) == 4
+    assert tfmt.month2qtr_beg_month(5) == 4
+    assert tfmt.month2qtr_beg_month(6) == 4
+    assert tfmt.month2qtr_beg_month(7) == 7
+    assert tfmt.month2qtr_beg_month(8) == 7
+    assert tfmt.month2qtr_beg_month(9) == 7
+    assert tfmt.month2qtr_beg_month(10) == 10
+    assert tfmt.month2qtr_beg_month(11) == 10
+    assert tfmt.month2qtr_beg_month(12) == 10
+
+
+def test_beg_current_period_year():
     """
     Test that we can get the beginning of the current period.
     """
     today = dt.date.today()
-    mock_now.return_value = dt.datetime(today.year, 6, 1)
     assert tfmt.beg_period('Y', 1) == dt.datetime(today.year, 1, 1)
+
+
+def test_beg_current_period_month():
+    """
+    Test that we can get the beginning of the current period.
+    """
+    today = dt.date.today()
+    assert tfmt.beg_period('M', 1) == dt.datetime(today.year, today.month, 1)
 
 
 def test_period_conv_factor():

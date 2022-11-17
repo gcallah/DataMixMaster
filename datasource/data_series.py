@@ -46,7 +46,7 @@ class DataSeries():
     Our wrapper around a pandas (for now) Series.
     This is pretty much BS: doesn't really wrap pd.Series
     at all, since it both takes on as input and emits them.
-    Should just be turned into funcitons for dealing with pd.Series.
+    Should just be turned into functions for dealing with pd.Series.
     """
     def __init__(self, series=None):
         if isinstance(series, pd.Series):
@@ -175,45 +175,48 @@ def floor(series, freq: frq.Freq):
     we pick the first date we can without changing the important
     date parts. For example, if '2020-01-21' is in the index,
     it will be normalized to `2020-01-01'.
-
-    # TODO: add tests
     """
     unit = freq.get_unit()
     if unit in FLOOR_METHODS:
         FLOOR_METHODS[unit](series)
+    else:
+        raise ValueError(f'Invalid arg to floor(): {freq=}')
 
 
 def reindex(series, freq_str: str, dtype: str, old_freq: frq.Freq):
     """
     Reindexes a *series* to the new freq.
+    Why is this only called if the data is cumulative??
     """
     print(f'{series.index[-1]=}')
     print(f'{series.index[0]=}')
+    print(f'{series.index=}')
+    print(f'{series=}')
     end = series.index[-1].to_pydatetime()
     approx_start = series.index[0].to_pydatetime()
     start = tfmt.beg_period(old_freq.get_unit(), old_freq.get_freq(),
                             approx_start)
+    print(f'{start=}')
     dt_range = di.DateIndex(start=start, end=end, freq=freq_str)
     dt_range.set_name(pk.get_default_pk_nm(dtype, old_freq))
-    return series.reindex(
-        dt_range.get_index(),
-        method=REINDEX_METHOD,
-        limit=REINDEX_LIMIT
-    )
+    return series.reindex(series, dt_range.get_index(), method=REINDEX_METHOD,
+                          limit=REINDEX_LIMIT)
 
 
-def linear(series: pd.Series,
+def linear(series: DataSeries,
            dtype: str,
            freq_str: str,
            old_freq: str,
-           origin: str) -> pd.Series:
+           origin: str) -> DataSeries:
     """
     reindex the dates, find the new floor date for the time period,
     and then interpolate the data.
     """
-    reindex(freq_str, dtype, old_freq)
-    floor(series, dtype, frq.Freq(freq_str))
-    return series.interpolate(LINEAR)
+    pd_series = series.get_pd_series()
+    reindex(pd_series, freq_str, dtype, old_freq)
+    floor(pd_series, dtype, frq.Freq(freq_str))
+    pd_series.interpolate(LINEAR, in_place=True)
+    return series
 
 
 INITIAL_VAL = 1
