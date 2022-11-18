@@ -11,7 +11,6 @@ import datasource.freq as frq
 
 REINDEX_METHOD = 'bfill'
 REINDEX_LIMIT = 1
-YEAR_BEGIN_OFFSET = pd.tseries.offsets.YearBegin(1)
 PD_DAY = 'd'
 # Sampling functions:
 LINEAR = 'linear'
@@ -31,6 +30,8 @@ VALID_SAMPLING_FUNCS = [LINEAR, MEAN, LAST, FIRST, SUM]
 NORMALIZED_YEAR_LEN = 4
 NORMALIZED_MONTH_LEN = 2
 NORMALIZED_DAY_LEN = 2
+
+DONT_NEED_FLOOR = [frq.DAILY, frq.WEEKLY]
 
 
 def is_valid_sampling_func(f):
@@ -150,16 +151,27 @@ def floor_month(series):
     series.index = (series.index - get_delta(series.index.day - 1))
 
 
+def floor_quarter(series):
+    """
+    Adjust index dates back to the first of the quarter.
+    """
+    pass
+
+
+def year_offset():
+    return pd.tseries.offsets.YearBegin(1)
+
+
 def floor_year(series):
     """
     Adjust index dates back to the first of the year.
     """
-    series.index = series.index - YEAR_BEGIN_OFFSET
+    series.index = series.index - year_offset()
 
 
 FLOOR_METHODS = {
-    # Where is 'Q'?
     'M': floor_month,
+    'Q': floor_quarter,
     'Y': floor_year
 }
 
@@ -183,24 +195,24 @@ def floor(series, freq: frq.Freq):
         raise ValueError(f'Invalid arg to floor(): {freq=}')
 
 
-def reindex(series, freq_str: str, dtype: str, old_freq: frq.Freq):
+def reindex(pd_series, freq_str: str, dtype: str, old_freq: frq.Freq):
     """
-    Reindexes a *series* to the new freq.
+    Reindexes a *pd_series* to the new freq.
     Why is this only called if the data is cumulative??
     """
-    print(f'{series.index[-1]=}')
-    print(f'{series.index[0]=}')
-    print(f'{series.index=}')
-    print(f'{series=}')
-    end = series.index[-1].to_pydatetime()
-    approx_start = series.index[0].to_pydatetime()
+    print(f'{pd_series.index[-1]=}')
+    print(f'{pd_series.index[0]=}')
+    print(f'{pd_series.index=}')
+    print(f'{pd_series=}')
+    end = pd_series.index[-1].to_pydatetime()
+    approx_start = pd_series.index[0].to_pydatetime()
     start = tfmt.beg_period(old_freq.get_unit(), old_freq.get_freq(),
                             approx_start)
     print(f'{start=}')
     dt_range = di.DateIndex(start=start, end=end, freq=freq_str)
     dt_range.set_name(pk.get_default_pk_nm(dtype, old_freq))
-    return series.reindex(dt_range.get_pd_index(), method=REINDEX_METHOD,
-                          limit=REINDEX_LIMIT)
+    return pd_series.reindex(dt_range.get_pd_index(), method=REINDEX_METHOD,
+                             limit=REINDEX_LIMIT)
 
 
 def linear(series: DataSeries,
@@ -214,7 +226,8 @@ def linear(series: DataSeries,
     """
     pd_series = series.get_pd_series()
     reindex(pd_series, freq_str, dtype, old_freq)
-    floor(pd_series, frq.Freq(freq_str))
+    if freq_str not in DONT_NEED_FLOOR:
+        floor(pd_series, frq.Freq(freq_str))
     pd_series.interpolate(LINEAR, in_place=True)
     return series
 

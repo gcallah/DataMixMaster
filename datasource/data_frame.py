@@ -38,7 +38,6 @@ VALID_CLOSED = VALID_LABELS
 CSV_HDR_DEFAULT = 'infer'
 MAKE_NAN = 'coerce'
 OUTER_JOIN = 'outer'
-YEAR_BEGIN_OFFSET = dsrs.YEAR_BEGIN_OFFSET
 PANDAS_TABLE_ORIENT_DATA = 'data'
 
 # constants dealing with keys:
@@ -302,11 +301,11 @@ class DataFrame():
         self.pd_df.index = (idx - dsrs.get_delta(idx.day - 1))
 
     def floor_quarter(self):
-        self.pd_df.index = self.pd_df.index.to_period(f'1{tfmt.QUARTER}')
+        self.pd_df.index = self.pd_df.index.to_period(f'{frq.QUARTERLY}')
         self.pd_df.index = self.pd_df.index.to_timestamp()
 
     def floor_year(self):
-        self.pd_df.index = self.pd_df.index - YEAR_BEGIN_OFFSET
+        self.pd_df.index = self.pd_df.index - dsrs.year_offset()
 
     def create_prim_key(self, api_info):
         key_type = api_info.get(KEY_TYPE, DEF_KEY_TYPE)
@@ -322,7 +321,7 @@ class DataFrame():
                 raise ValueError(f'{MULTI_COL_DATE_PARTS=} missing for '
                                  + f'{api_info[API_ID]=}')
             self.multi_col_date_key(date_parts)
-        self.pd_df = _format(api_info, self.pd_df)
+        self.pd_df = get_common_key_name(api_info, self.pd_df)
         self.pd_df.sort_index(inplace=True)
 
     def set_date_range(self, start_date, end_date):
@@ -439,7 +438,7 @@ def add_cols(cols_to_add: dict, df: pd.DataFrame):
     return df
 
 
-def _format(api_info: dict, df: pd.DataFrame) -> pd.DataFrame:
+def get_common_key_name(api_info: dict, df: pd.DataFrame) -> pd.DataFrame:
     """
     We rename the primary key to a common name to easily
     merge DataFrames later on.
