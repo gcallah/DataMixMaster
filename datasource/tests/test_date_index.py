@@ -27,6 +27,28 @@ def test_floor_month():
     assert di.TEST_START_DATE in str(index[0])
 
 
+def test_floor_quarter1():
+    """
+    Since the start of a year is also the start of a quarter, we'll
+    use that for our first test.
+    """
+    index = get_pd_index_copy(di.TEST_MIDMONTH_DATE_INDEX)
+    assert di.TEST_START_DATE not in str(index[0])
+    index = di.floor_quarter(index)
+    assert di.TEST_START_DATE in str(index[0])
+
+
+def test_floor_quarter2():
+    """
+    Since the start of a year is also the start of a quarter, we'll
+    use that for our first test.
+    """
+    index = get_pd_index_copy(di.TEST_MIDQTR2_DATE_INDEX)
+    assert di.TEST_Q2_START_DATE not in str(index[0])
+    index = di.floor_quarter(index)
+    assert di.TEST_Q2_START_DATE in str(index[0])
+
+
 def test_floor_year():
     index = get_pd_index_copy(di.TEST_MIDYEAR_DATE_INDEX)
     assert di.TEST_START_DATE not in str(index[0])

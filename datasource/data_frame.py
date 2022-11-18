@@ -300,8 +300,7 @@ class DataFrame():
         self.pd_df.index = di.floor_month(self.pd_df.index)
 
     def floor_quarter(self):
-        self.pd_df.index = self.pd_df.index.to_period(f'{frq.QUARTERLY}')
-        self.pd_df.index = self.pd_df.index.to_timestamp()
+        self.pd_df.index = di.floor_quarter(self.pd_df.index)
 
     def floor_year(self):
         self.pd_df.index = di.floor_year(self.pd_df.index)

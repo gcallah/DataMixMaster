@@ -35,8 +35,10 @@ def floor_month(index):
 def floor_quarter(index):
     """
     Adjust index dates back to the first of the quarter.
+    Exploring why this one is done differently!
     """
-    pass
+    index = index.to_period(f'{frq.QUARTERLY}')
+    return index.to_timestamp()
 
 
 def year_offset():
@@ -124,6 +126,8 @@ class DateIndex():
 TEST_START_DATE = '2020-01-01'
 TEST_MIDYEAR_START_DATE = '2020-07-01'
 TEST_MIDMONTH_START_DATE = '2020-01-15'
+TEST_Q2_START_DATE = '2020-04-01'
+TEST_MIDQTR2_START_DATE = '2020-05-15'
 TEST_DFR_LEN = 2
 
 TEST_DATE_INDEX = DateIndex(start=TEST_START_DATE, periods=TEST_DFR_LEN,
@@ -134,4 +138,7 @@ TEST_MIDYEAR_DATE_INDEX = DateIndex(start=TEST_MIDYEAR_START_DATE,
 TEST_MIDMONTH_DATE_INDEX = DateIndex(start=TEST_MIDMONTH_START_DATE,
                                      periods=TEST_DFR_LEN,
                                      freq=MONTHLY)
+TEST_MIDQTR2_DATE_INDEX = DateIndex(start=TEST_MIDQTR2_START_DATE,
+                                    periods=TEST_DFR_LEN,
+                                    freq=frq.QUARTERLY)
 TEST_DATE_INDEX3 = DateIndex(start=TEST_START_DATE, periods=3, freq=MONTHLY)
