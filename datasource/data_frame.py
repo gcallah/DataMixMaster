@@ -297,15 +297,14 @@ class DataFrame():
         self.pd_df.index = self.pd_df.index.strftime(fmt)
 
     def floor_month(self):
-        idx = self.pd_df.index
-        self.pd_df.index = (idx - di.month_offset(idx.day - 1))
+        self.pd_df.index = di.floor_month(self.pd_df.index)
 
     def floor_quarter(self):
         self.pd_df.index = self.pd_df.index.to_period(f'{frq.QUARTERLY}')
         self.pd_df.index = self.pd_df.index.to_timestamp()
 
     def floor_year(self):
-        self.pd_df.index = self.pd_df.index - di.year_offset()
+        self.pd_df.index = di.floor_year(self.pd_df.index)
 
     def create_prim_key(self, api_info):
         key_type = api_info.get(KEY_TYPE, DEF_KEY_TYPE)
