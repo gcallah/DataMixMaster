@@ -8,10 +8,72 @@ import common.time_fmts as tfmt
 import datasource.freq as frq
 
 
+PD_DAY = 'd'
+
 DEF_DATE_INDEX_NM = 'date'
 MONTHLY = frq.MONTHLY
 
 REQ_PARAMS = 3  # a pandas requirement
+
+
+"""
+Some functions manipulating date indices.
+"""
+
+
+def month_offset(from_day):
+    return pd.to_timedelta(from_day, unit=PD_DAY)
+
+
+def floor_month(index):
+    """
+    Adjust index dates back to the first of the month.
+    """
+    return index - month_offset(index.day - 1)
+
+
+def floor_quarter(index):
+    """
+    Adjust index dates back to the first of the quarter.
+    """
+    pass
+
+
+def year_offset():
+    return pd.tseries.offsets.YearBegin(1)
+
+
+def floor_year(index):
+    """
+    Adjust index dates back to the first of the year.
+    """
+    return index - year_offset()
+
+
+FLOOR_FUNCS = {
+    'M': floor_month,
+    'Q': floor_quarter,
+    'Y': floor_year
+}
+
+
+def floor(index, freq: frq.Freq):
+    """
+    This changes a DataSeries's start date to the beginning
+    of the new period. This might cause problems!
+
+    For instance, the day does not matter for a Monthly dataset.
+    But Pandas requires the year, month, and day to be specified.
+    So for ease of joining two DataSets after transformation,
+    we pick the first date we can without changing the important
+    date parts. For example, if '2020-01-21' is in the index,
+    it will be normalized to `2020-01-01'.
+    """
+    unit = freq.get_unit()
+    if unit in FLOOR_FUNCS:
+        return FLOOR_FUNCS[unit](index)
+    else:
+        raise ValueError(f'Invalid arg to floor(): {freq=}')
 
 
 class DateIndex():

@@ -11,7 +11,7 @@ import datasource.freq as frq
 
 REINDEX_METHOD = 'bfill'
 REINDEX_LIMIT = 1
-PD_DAY = 'd'
+
 # Sampling functions:
 LINEAR = 'linear'
 MEAN = 'mean'
@@ -140,61 +140,6 @@ Some funcs involving data series.
 """
 
 
-def get_delta(from_day):
-    return pd.to_timedelta(from_day, unit=PD_DAY)
-
-
-def floor_month(series):
-    """
-    Adjust index dates back to the first of the month.
-    """
-    series.index = (series.index - get_delta(series.index.day - 1))
-
-
-def floor_quarter(series):
-    """
-    Adjust index dates back to the first of the quarter.
-    """
-    pass
-
-
-def year_offset():
-    return pd.tseries.offsets.YearBegin(1)
-
-
-def floor_year(series):
-    """
-    Adjust index dates back to the first of the year.
-    """
-    series.index = series.index - year_offset()
-
-
-FLOOR_METHODS = {
-    'M': floor_month,
-    'Q': floor_quarter,
-    'Y': floor_year
-}
-
-
-def floor(series, freq: frq.Freq):
-    """
-    This changes a DataSeries's start date to the beginning
-    of the new period. This might cause problems!
-
-    For instance, the day does not matter for a Monthly dataset.
-    But Pandas requires the year, month, and day to be specified.
-    So for ease of joining two DataSets after transformation,
-    we pick the first date we can without changing the important
-    date parts. For example, if '2020-01-21' is in the index,
-    it will be normalized to `2020-01-01'.
-    """
-    unit = freq.get_unit()
-    if unit in FLOOR_METHODS:
-        FLOOR_METHODS[unit](series)
-    else:
-        raise ValueError(f'Invalid arg to floor(): {freq=}')
-
-
 def reindex(pd_series, freq_str: str, dtype: str, old_freq: frq.Freq):
     """
     Reindexes a *pd_series* to the new freq.
@@ -227,7 +172,7 @@ def linear(series: DataSeries,
     pd_series = series.get_pd_series()
     reindex(pd_series, freq_str, dtype, old_freq)
     if freq_str not in DONT_NEED_FLOOR:
-        floor(pd_series, frq.Freq(freq_str))
+        di.floor(pd_series.index, frq.Freq(freq_str))
     pd_series.interpolate(LINEAR, in_place=True)
     return series
 
@@ -311,16 +256,6 @@ TEST_SERIES = pd.Series(
     index=TEST_DATE_INDEX.get_pd_index()
 )
 TEST_DSERS = DataSeries(TEST_SERIES)
-
-TEST_MIDMONTH_SERIES = pd.Series(
-    name=TEST_COL_NM,
-    data=TEST_DATA_LIST,
-    index=di.TEST_MIDMONTH_DATE_INDEX.get_pd_index())
-
-TEST_MIDYEAR_SERIES = pd.Series(
-    name=TEST_COL_NM,
-    data=TEST_DATA_LIST,
-    index=di.TEST_MIDYEAR_DATE_INDEX.get_pd_index())
 
 
 def get_test_dseries(dsers: DataSeries):

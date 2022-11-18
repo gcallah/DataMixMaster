@@ -36,20 +36,6 @@ def test_is_not_valid_sampling_func():
     assert not dsrs.is_valid_sampling_func(test_is_not_valid_sampling_func)
 
 
-def test_floor_month():
-    series = dsrs.TEST_MIDMONTH_SERIES.copy()
-    assert dsrs.TEST_START_DATE not in str(series.index[0])
-    dsrs.floor_month(series)
-    assert dsrs.TEST_START_DATE in str(series.index[0])
-
-
-def test_floor_year():
-    series = dsrs.TEST_MIDYEAR_SERIES.copy()
-    assert dsrs.TEST_START_DATE not in str(series.index[0])
-    dsrs.floor_year(series)
-    assert dsrs.TEST_START_DATE in str(series.index[0])
-
-
 def test_bad_period(new_dsrs):
     with pytest.raises(ValueError):
         new_dsrs.to_period('Not a good period!')

@@ -1,6 +1,8 @@
 """
 DateIndex tests.
 """
+from copy import deepcopy
+
 import pytest
 
 import datetime as dt
@@ -12,6 +14,24 @@ import datasource.date_index as di
 START = dt.datetime(2020, 1, 1)
 BAD_START = dt.datetime(2024, 1, 1)
 END = dt.datetime(2022, 1, 1)
+
+
+def get_pd_index_copy(date_index):
+    return deepcopy(date_index.get_pd_index())
+
+
+def test_floor_month():
+    index = get_pd_index_copy(di.TEST_MIDMONTH_DATE_INDEX)
+    assert di.TEST_START_DATE not in str(index[0])
+    index = di.floor_month(index)
+    assert di.TEST_START_DATE in str(index[0])
+
+
+def test_floor_year():
+    index = get_pd_index_copy(di.TEST_MIDYEAR_DATE_INDEX)
+    assert di.TEST_START_DATE not in str(index[0])
+    index = di.floor_year(index)
+    assert di.TEST_START_DATE in str(index[0])
 
 
 def test_len():
