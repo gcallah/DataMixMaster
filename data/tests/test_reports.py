@@ -18,8 +18,22 @@ TEST_RPT = {
     rpts.EXPIRE_DATE: None,
 }
 
+SAMPLE_SECT = {rpts.NAME: rpts.GRAPH, rpts.TEXT: 'Yo graph!',
+               rpts.ENABLED: True}
+SAMPLE_SECTS = [SAMPLE_SECT]
+
 # We can do this globally here because it's not running on the server.
 db_nm = dbc.setup_connection(dbc.API_DB)
+
+
+@pytest.fixture(scope='function')
+def sample_sects():
+    return deepcopy(SAMPLE_SECTS)
+
+
+@pytest.fixture(scope='function')
+def rpt_sections():
+    return rpts.RptSections(deepcopy(SAMPLE_SECTS))
 
 
 @pytest.fixture(scope='function')
@@ -50,22 +64,24 @@ def add_rpt():
 
 def test_create_rpt_bad_params():
     with pytest.raises(ValueError):
-        rpts.create_rpt('api_ids:200', GOOD_USER_ID)
+        rpts.create_rpt('api_ids:200', GOOD_USER_ID, rpt_sections)
 
 
 def test_create_rpt_bad_user():
     with pytest.raises(ValueError):
-        rpts.create_rpt(TEST_QRY_PARAMS, 'An invalid user id!')
+        rpts.create_rpt(TEST_QRY_PARAMS, 'An invalid user id!',
+                       rpt_sections)
 
 
 def test_create_rpt_bad_expire():
     with pytest.raises(ValueError):
-        rpts.create_rpt(TEST_QRY_PARAMS, GOOD_USER_ID,
+        rpts.create_rpt(TEST_QRY_PARAMS, GOOD_USER_ID, rpt_sections,
                         expire_date='An invalid date!')
 
 
-def test_create_rpt():
-    ret = rpts.create_rpt(TEST_QRY_PARAMS, GOOD_USER_ID, expire_date='2022/10/10')
+def test_create_rpt(rpt_sections):
+    ret = rpts.create_rpt(TEST_QRY_PARAMS, GOOD_USER_ID, rpt_sections,
+                          expire_date='2022/10/10')
     assert ret is not None
     dbc.del_one(db_nm, rpts.RPT_COLLECT,
                 filters={rpts.QRY_PARAMS: TEST_RPT[rpts.QRY_PARAMS]})
@@ -89,3 +105,45 @@ def test_is_rpt_valid(a_rpt):
     rec1 = dbc.fetch_one(db_nm, rpts.RPT_COLLECT,
                          filters={rpts.QRY_PARAMS: TEST_RPT[rpts.QRY_PARAMS]})
     assert rpts.is_rpt_valid(rpts.get_rpt_id(rec1))
+
+
+def test_rpt_sections_init(sample_sects):
+    assert isinstance(rpts.RptSections(sample_sects), rpts.RptSections)
+
+
+def test_rpt_sections_init_no_sections():
+    """
+    Can't pass an empty list of sections.
+    """
+    with pytest.raises(ValueError):
+        rpts.RptSections([])
+
+
+def test_rpt_sections_init_missing_name(sample_sects):
+    del sample_sects[0][rpts.NAME]
+    with pytest.raises(ValueError):
+        rpts.RptSections(sample_sects)
+
+
+def test_rpt_sections_init_missing_text(sample_sects):
+    del sample_sects[0][rpts.TEXT]
+    with pytest.raises(ValueError):
+        rpts.RptSections(sample_sects)
+
+
+def test_rpt_sections_init_missing_enabled(sample_sects):
+    del sample_sects[0][rpts.ENABLED]
+    with pytest.raises(ValueError):
+        rpts.RptSections(sample_sects)
+
+
+def test_rpt_sections_init_bad_enabled(sample_sects):
+    sample_sects[0][rpts.ENABLED] = 17
+    with pytest.raises(TypeError):
+        rpts.RptSections(sample_sects)
+
+
+def test_get_sections(rpt_sections):
+    ret = rpt_sections.get_sections()
+    assert isinstance(ret, list)
+    assert len(ret) > 0

@@ -1027,6 +1027,7 @@ class SaveReport(Resource):
         try:
             return rpts.create_rpt(prms[rpts.QRY_PARAMS],
                                    prms[rpts.USER],
+                                   prms[rpts.SECTIONS],
                                    prms.get(rpts.EXPIRE_DATE, None),
                                    prms.get(rpts.RPT_TEXT, ''),
                                    prms.get(rpts.RPT_TITLE, ''))

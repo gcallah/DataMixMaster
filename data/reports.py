@@ -15,10 +15,11 @@ USER = 'user'
 CREATE_DATE = 'create_date'
 EXPIRE_DATE = 'expire_date'
 QRY_PARAMS = 'qry_params'
+SECTIONS = 'sections'
 
 
-def create_rpt(qry_params: str, user: str, expire_date=None, rpt_text=None,
-               rpt_title=None):
+def create_rpt(qry_params: str, user: str, sections,
+               expire_date=None, rpt_text=None, rpt_title=None):
     rpt = {}
     # We will validate the query string with this:
     acmn.get_args_from_str(qry_params)  # will throw exception if invalid
@@ -69,3 +70,54 @@ def rpt_exists(rpt_id: str):
 
 def is_rpt_valid(rpt_id: str):
     return rpt_exists(rpt_id)
+
+
+"""
+The class RptSections will deal with recording the order and selection status
+of the various sections of a report (e.g., graph, data, stats, etc.).
+"""
+
+NAME = 'name'
+TEXT = 'text'
+ENABLED = 'enabled'
+MAND_FLDS = [NAME, TEXT, ENABLED]
+
+GRAPH = 'Graph'
+DATA_TABLE = 'Data Table'
+STAT_SUMM = 'Statistical Summary'
+CORR = 'Correlations'
+SECT_NAMES = [GRAPH, DATA_TABLE, STAT_SUMM, CORR]
+
+# We only need one section for sections to be valid.
+GOOD_SECTIONS = [
+    {NAME: GRAPH, TEXT: 'A graph', ENABLED: True}
+]
+
+
+def is_valid_sect_name(sect_name):
+    return sect_name in SECT_NAMES
+
+
+class RptSections:
+    """
+    Tracks what sections the user wants for their report.
+    We will take the order that the sections are in the list passed
+    to the constructor to represent the order the user has chosen.
+    I'm not really sure we need a class here. Maybe we'll turn this into a
+    function that checks the list.
+    """
+    def __init__(self, sects_in_order: list):
+        if not sects_in_order:
+            raise ValueError('At least one section must be passed to '
+                             'make a report.')
+        for sect in sects_in_order:
+            for fld in MAND_FLDS:
+                if fld not in sect:
+                    raise ValueError(f'Mandatory field {fld=} missing '
+                                     'from report sections.')
+            if fld == ENABLED and not isinstance(sect[fld], bool):
+                raise TypeError('Enabled must be a bool.')
+        self.sections = sects_in_order
+
+    def get_sections(self):
+        return self.sections

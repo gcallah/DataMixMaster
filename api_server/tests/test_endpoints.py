@@ -269,11 +269,12 @@ def test_get_apis_by_subset(api):
 
 def test_save_report():
     """
-    Tests a successful login.
+    Tests saving a report.
     """
     rpt_flds = {
         rpts.USER: 'gcallah@mac.com',
         rpts.QRY_PARAMS: 'api_ids=200',
+        rpts.SECTIONS: rpts.GOOD_SECTIONS
     }
     resp = TEST_CLIENT.post(ep.SAVE_RPT_W_NS, json=rpt_flds)
     assert resp.status_code == HTTPStatus.OK
@@ -289,7 +290,7 @@ def good_rpt_id():
     """
     Creates a saved report for a test.
     """
-    return rpts.create_rpt(GOOD_RPT_QRY, GOOD_RPT_EMAIL)
+    return rpts.create_rpt(GOOD_RPT_QRY, GOOD_RPT_EMAIL, rpts.GOOD_SECTIONS)
 
 
 def test_retrieve_report(good_rpt_id):
@@ -351,7 +352,7 @@ def test_login_success():
 
 def test_login_failure():
     """
-    Tests a successful login.
+    A bad password should give us a failed login.
     """
     email = create_user()
     login_flds = {
