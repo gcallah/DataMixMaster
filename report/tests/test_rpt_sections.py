@@ -14,6 +14,15 @@ def sample_sects():
     return deepcopy(SAMPLE_SECTS)
 
 
+@pytest.fixture(scope='function')
+def rpt_sections():
+    return rsects.RptSections(deepcopy(SAMPLE_SECTS))
+
+
+def test_rpt_sections_init(sample_sects):
+    assert isinstance(rsects.RptSections(sample_sects), rsects.RptSections)
+
+
 def test_rpt_sections_init_no_sections():
     """
     Can't pass an empty list of sections.
@@ -40,5 +49,13 @@ def test_rpt_sections_init_missing_enabled(sample_sects):
         rsects.RptSections(sample_sects)
 
 
-def test_rpt_sections_init(sample_sects):
-    assert isinstance(rsects.RptSections(sample_sects), rsects.RptSections)
+def test_rpt_sections_init_bad_enabled(sample_sects):
+    sample_sects[0][rsects.ENABLED] = 17
+    with pytest.raises(TypeError):
+        rsects.RptSections(sample_sects)
+
+
+def test_get_sections(rpt_sections):
+    ret = rpt_sections.get_sections()
+    assert isinstance(ret, list)
+    assert len(ret) > 0

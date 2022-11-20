@@ -18,6 +18,13 @@ def is_valid_sect_name(sect_name):
 
 
 class RptSections:
+    """
+    Tracks what sections the user wants for their report.
+    We will take the order that the sections are in the list passed
+    to the constructor to represent the order the user has chosen.
+    I'm not really sure we need a class here. Maybe we'll turn this into a
+    function that checks the list.
+    """
     def __init__(self, sects_in_order: list):
         if not sects_in_order:
             raise ValueError('At least one section must be passed to '
@@ -27,3 +34,9 @@ class RptSections:
                 if fld not in sect:
                     raise ValueError(f'Mandatory field {fld=} missing '
                                      'from report sections.')
+            if fld == ENABLED and not isinstance(sect[fld], bool):
+                raise TypeError('Enabled must be a bool.')
+        self.sections = sects_in_order
+
+    def get_sections(self):
+        return self.sections
