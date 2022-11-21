@@ -62,25 +62,25 @@ def add_rpt():
     dbc.insert_doc(db_nm, rpts.RPT_COLLECT, test_rpt)
 
 
-def test_create_rpt_bad_params():
+def test_create_rpt_bad_params(sample_sects):
     with pytest.raises(ValueError):
-        rpts.create_rpt('api_ids:200', GOOD_USER_ID, rpt_sections)
+        rpts.create_rpt('api_ids:200', GOOD_USER_ID, sample_sects)
 
 
-def test_create_rpt_bad_user():
+def test_create_rpt_bad_user(sample_sects):
     with pytest.raises(ValueError):
         rpts.create_rpt(TEST_QRY_PARAMS, 'An invalid user id!',
-                       rpt_sections)
+                       sample_sects)
 
 
-def test_create_rpt_bad_expire():
+def test_create_rpt_bad_expire(sample_sects):
     with pytest.raises(ValueError):
-        rpts.create_rpt(TEST_QRY_PARAMS, GOOD_USER_ID, rpt_sections,
+        rpts.create_rpt(TEST_QRY_PARAMS, GOOD_USER_ID, sample_sects,
                         expire_date='An invalid date!')
 
 
-def test_create_rpt(rpt_sections):
-    ret = rpts.create_rpt(TEST_QRY_PARAMS, GOOD_USER_ID, rpt_sections,
+def test_create_rpt(sample_sects):
+    ret = rpts.create_rpt(TEST_QRY_PARAMS, GOOD_USER_ID, sample_sects,
                           expire_date='2022/10/10')
     assert ret is not None
     dbc.del_one(db_nm, rpts.RPT_COLLECT,
@@ -147,3 +147,7 @@ def test_get_sections(rpt_sections):
     ret = rpt_sections.get_sections()
     assert isinstance(ret, list)
     assert len(ret) > 0
+
+
+def test_validate_sections(sample_sects):
+    assert rpts.validate_sections(sample_sects) == sample_sects

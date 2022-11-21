@@ -1001,10 +1001,17 @@ class CreateReport(Resource):
                                         + 'temporarily unavailable.')
 
 
+rpt_sections_fields = api.model('Report sections', {
+    rpts.NAME: fields.String,
+    rpts.TEXT: fields.String,
+    rpts.ENABLED: fields.Boolean
+})
+
 save_rpt_fields = api.model('Save report', {
     # description doesn't seem to get used in Swagger!
     rpts.QRY_PARAMS: fields.String(description='Like param1=val1&param2=val2'),
     rpts.USER: fields.String,
+    rpts.SECTIONS: fields.List(fields.Nested(rpt_sections_fields)),
     rpts.EXPIRE_DATE: fields.String,
     rpts.RPT_TEXT: fields.String,
     rpts.RPT_TITLE: fields.String,
@@ -1061,6 +1068,7 @@ class RetrieveReport(Resource):
         ret_data = dset.to_json()
         ret = {rpts.RPT_TITLE: rpt_specs.get(rpts.RPT_TITLE, ''),
                rpts.RPT_TEXT: rpt_specs.get(rpts.RPT_TEXT, ''),
+               rpts.SECTIONS: rpt_specs.get(rpts.SECTIONS),
                RPT_DATA: ret_data, }
         return ret
 

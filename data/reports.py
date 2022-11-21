@@ -18,7 +18,12 @@ QRY_PARAMS = 'qry_params'
 SECTIONS = 'sections'
 
 
-def create_rpt(qry_params: str, user: str, sections,
+def validate_sections(sections: list):
+    sects_obj = RptSections(sections)
+    return sects_obj.get_sections()
+
+
+def create_rpt(qry_params: str, user: str, sections: list,
                expire_date=None, rpt_text=None, rpt_title=None):
     rpt = {}
     # We will validate the query string with this:
@@ -34,6 +39,7 @@ def create_rpt(qry_params: str, user: str, sections,
     rpt[EXPIRE_DATE] = expire_date
     rpt[RPT_TEXT] = rpt_text
     rpt[RPT_TITLE] = rpt_title
+    rpt[SECTIONS] = validate_sections(sections)
     db_nm = dbc.setup_connection(dbc.API_DB)
     return dbc.insert_doc(db_nm, RPT_COLLECT, rpt)
 
