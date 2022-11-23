@@ -323,6 +323,10 @@ class DataFrame():
         self.pd_df.sort_index(inplace=True)
 
     def set_date_range(self, start_date, end_date):
+        """
+        This method of doing this is deprecated!
+        Must find new method.
+        """
         self.pd_df = self.pd_df.loc[start_date:end_date]
 
     def get_key_by_col_nm(self, api_info: dict):

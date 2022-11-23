@@ -39,7 +39,7 @@ import datasource.url_loader as uldr
 import datasource.sort_order as sord
 
 # the next two will be filled in later:
-_FLOOR_METHODS = None
+FLOOR_METHODS = None
 L2S_METHODS = None
 S2L_METHODS = None
 
@@ -671,9 +671,11 @@ class DataSet(object):
             raise TypeError(f'Invalid freq: {type(freq)}')
 
     def get_time_unit(self):
+        print(f'{self.freq.get_unit()=}')
         return self.freq.get_unit()
 
     def get_time_freq(self):
+        print(f'{self.freq.get_freq()=}')
         return self.freq.get_freq()
 
     def get_col_name(self, col_idx):
@@ -713,22 +715,26 @@ class DataSet(object):
         date parts. For example, if '2020-01-21' is in the index,
         it will be normalized to `2020-01-01'.
         """
-        if (self.dtype, self.get_time_unit()) in _FLOOR_METHODS:
-            func = _FLOOR_METHODS[(self.dtype, self.get_time_unit())]
+        if self.get_time_unit() in FLOOR_METHODS:
+            func = FLOOR_METHODS[self.get_time_unit()]
             func(self)
 
-    def resample(self, period: str, func: str = None, origin: str = DEF_ORIGIN,
-                 label: str = None, closed: str = None):
+    def adj_freq(self, new_freq: str, func: str = None,
+                 origin: str = DEF_ORIGIN, label: str = None,
+                 closed: str = None):
+        print(f'In adj_freq, {new_freq=}, {self.get_time_unit()=} '
+              '{self.get_time_freq()=}')
         diff = tfmt.freq_diff(self.get_time_unit(),
                               self.get_time_freq(),
-                              period[frq.UNIT_LOC],
-                              int(period[frq.FREQ_LOC]))
+                              frq.get_unit(new_freq),
+                              frq.get_freq(new_freq))
+        print(f'Adjusting frequency, {diff=}')
         if diff < 0:
             # customers requested more features for s2l
-            self.shorter_time_to_longer(period, func, origin, label, closed)
+            self.shorter_time_to_longer(new_freq, func, origin, label, closed)
         elif diff > 0:
             # than they have for l2s, thus fewer params here:
-            self.longer_time_to_shorter(period, func, origin)
+            self.longer_time_to_shorter(new_freq, func, origin)
         if tfmt.is_isodate(origin):
             self.shift_align_origin(origin)
 
@@ -1171,17 +1177,17 @@ def _no_common_index(dss: List[DataSet]) -> bool:
     return len(shared_idx) == 0
 
 
-_FLOOR_METHODS = {
-    (dtyp.TIME_SERIES, tfmt.MONTH): DataSet._floor_month,
-    (dtyp.TIME_SERIES, tfmt.YEAR): DataSet._floor_year,
-    (dtyp.TIME_SERIES, tfmt.QUARTER): DataSet._floor_quarter,
+FLOOR_METHODS = {
+    tfmt.MONTH: DataSet._floor_month,
+    tfmt.YEAR: DataSet._floor_year,
+    tfmt.QUARTER: DataSet._floor_quarter,
 }
 
 # maps domain types to the default method used to transform
 # a dataset from a longer time to a shorter one.
 L2S_METHODS = {
     dom.TOTAL: dfr.l2s_div,
-    dom.CUMULATIVE: dsrs.linear,
+    dom.CUMULATIVE: dsrs.linear_interp,
     dom.PCNT_CHANGE: dfr.l2s_div,
     dom.DEFAULT: dsrs.fwd_fill,
     dom.PERCENT: dsrs.fwd_fill,

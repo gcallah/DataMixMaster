@@ -31,11 +31,8 @@ class Origin(aent.AQLField):
 class Freq(aent.AQLField):
     """
     Holds the DataSet's desired date frequency.
-    Fill in a default if nothing passed.
     """
     def __init__(self, freq):
-        if freq is None:
-            freq = frq.DEF_FREQ
         if not frq.is_valid_freq(freq):
             raise ValueError(f'Invalid {freq=} in Freq constructor.')
         super().__init__(FREQ, freq)

@@ -82,16 +82,18 @@ class TypeColTI(ColTI):
 class ResampleColTI(aent.AQLDict):
     """
     Holds name of func that will resample a DataSet.
+    The DataSet here is guaranteed to be a single column!
     """
     def exec(self, **kwargs):
         """
         Resamples a DataSet column.
+        The DataSet here is guaranteed to be a single column!
         """
         resample_params = super().exec(**kwargs)
         kwargs.update(resample_params)
         dset = aent._check_for_data_set(self.name, kwargs)
         dset = ds.new_ds(dset)
-        dset.resample(
+        dset.adj_freq(
             period=kwargs.get(aent.FREQ),
             func=kwargs.get(FUNC),
             origin=kwargs.get(aent.ORIGIN, aent.DEF_ORIGIN),
@@ -192,27 +194,27 @@ class ColSpecs(aent.AQLList):
         return ds.join_cols(cols)
 
 
-def _resample_one(dset: ds.DataSet,
-                  col_nm,
-                  freq: str,
-                  origin: str) -> ds.DataSet:
+def adj_col_freq(dset: ds.DataSet,
+                 col_nm,
+                 freq: str,
+                 origin: str) -> ds.DataSet:
     """
     Resample one column.
     """
-    this_col = ds.new_ds(dset)
-    this_col.select_col(col_nm)
-    this_col.resample(period=freq, origin=origin)
-    return this_col
+    ds_just_this_col = ds.new_ds(dset)
+    ds_just_this_col.select_col(col_nm)
+    ds_just_this_col.adj_freq(freq, origin=origin)
+    return ds_just_this_col
 
 
-def _resample_all(dset: ds.DataSet,
+def adj_col_freqs(dset: ds.DataSet,
                   freq: str,
                   origin: str) -> ds.DataSet:
     """
-    Resample all columns.
+    Adjust the frequency for all columns.
     """
     return ds.join_cols([
-        _resample_one(dset, col_nm, freq, origin)
+        adj_col_freq(dset, col_nm, freq, origin)
         for col_nm in dset.get_col_names()
     ])
 
@@ -258,7 +260,7 @@ class DefaultColSpecs(aent.AQLObject):
             return dset
         dset = dset.copy()
         dset = _type_all(dset)
-        return _resample_all(
+        return adj_col_freqs(
             dset, freq, origin=_get_origin(**kwargs)
         )
 

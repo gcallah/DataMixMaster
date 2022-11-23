@@ -64,6 +64,8 @@ MONS = int(DAYS * AVG_DAYS_PER_MON)
 QTRS = MONS * MONTHS_PER_QTR
 YRS = DAYS * 365
 
+LONGEST_PERIOD = 365  # the longest # days we deal with in a period
+
 PERIOD_SECS = {
      SECOND: 1,
      MINUTE: MINS,

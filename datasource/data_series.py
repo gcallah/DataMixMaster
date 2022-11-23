@@ -93,6 +93,12 @@ class DataSeries():
         """
         return self.series
 
+    def set_pd_series(self, pd_series):
+        """
+        This should rarely be used!
+        """
+        self.series = pd_series
+
     def resample_and_fwd_fill(self, freq, origin=DEF_ORIGIN):
         if not frq.is_valid_freq(freq):
             raise ValueError(f'Bad frequency in to_period: {freq=}')
@@ -140,40 +146,37 @@ Some funcs involving data series.
 """
 
 
-def reindex(pd_series, freq_str: str, dtype: str, old_freq: frq.Freq):
+def reindex(pd_series, new_freq: str, dtype: str, old_freq: frq.Freq):
     """
     Reindexes a *pd_series* to the new freq.
     Why is this only called if the data is cumulative??
     """
-    print(f'{pd_series.index[-1]=}')
-    print(f'{pd_series.index[0]=}')
-    print(f'{pd_series.index=}')
-    print(f'{pd_series=}')
     end = pd_series.index[-1].to_pydatetime()
     approx_start = pd_series.index[0].to_pydatetime()
     start = tfmt.beg_period(old_freq.get_unit(), old_freq.get_freq(),
                             approx_start)
-    print(f'{start=}')
-    dt_range = di.DateIndex(start=start, end=end, freq=freq_str)
+    dt_range = di.DateIndex(start=start, end=end, freq=new_freq)
     dt_range.set_name(pk.get_default_pk_nm(dtype, old_freq))
     return pd_series.reindex(dt_range.get_pd_index(), method=REINDEX_METHOD,
                              limit=REINDEX_LIMIT)
 
 
-def linear(series: DataSeries,
-           dtype: str,
-           freq_str: str,
-           old_freq: str,
-           origin: str) -> DataSeries:
+def linear_interp(series: DataSeries,
+                  dtype: str,
+                  new_freq: str,
+                  old_freq: frq.Freq,
+                  origin: str) -> DataSeries:
     """
     reindex the dates, find the new floor date for the time period,
     and then interpolate the data.
+    NB: new_freq is a frequency string, while old_freq is a Frequency object.
     """
     pd_series = series.get_pd_series()
-    reindex(pd_series, freq_str, dtype, old_freq)
-    if freq_str not in DONT_NEED_FLOOR:
-        di.floor(pd_series.index, frq.Freq(freq_str))
-    pd_series.interpolate(LINEAR, in_place=True)
+    pd_series = reindex(pd_series, new_freq, dtype, old_freq)
+    if new_freq not in DONT_NEED_FLOOR:
+        pd_series.index = di.floor(pd_series.index, frq.Freq(new_freq))
+    pd_series = pd_series.interpolate(LINEAR, limit=tfmt.LONGEST_PERIOD)
+    series.set_pd_series(pd_series)
     return series
 
 
