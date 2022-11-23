@@ -26,7 +26,10 @@ class ColSet():
     def _bad_col_msg(self, colmn):
         return f'Attempt to add {type(colmn)=} to ColSet.'
 
-    # Here begin list dunder methods:
+    # Here begin dunder methods:
+    def __eq__(self, other):
+        return self.cols == other.cols
+
     def __str__(self):
         return str(self.cols)
 
