@@ -10,6 +10,7 @@ import common.time_fmts as tfmt
 
 import datasource.col as col
 import datasource.data_series as dsrs
+import datasource.freq as frq
 
 
 @pytest.fixture(scope='function')
@@ -36,9 +37,31 @@ def test_is_not_valid_sampling_func():
     assert not dsrs.is_valid_sampling_func(test_is_not_valid_sampling_func)
 
 
-def test_bad_period(new_dsrs):
+def test_bad_to_period(new_dsrs):
     with pytest.raises(ValueError):
         new_dsrs.to_period('Not a good period!')
+
+
+def test_to_period_month(new_dsrs):
+    new_dsrs.to_period(frq.MONTHLY)
+    assert new_dsrs.get_time_unit() == tfmt.MONTH
+
+
+def test_to_period_quarter(new_dsrs):
+    """
+    The pandas value for the time unit for a quarter is a longer
+    string than just 'Q', thus the `startswith`.
+    """
+    new_dsrs.to_period(frq.QUARTERLY)
+    assert new_dsrs.get_time_unit().startswith(tfmt.QUARTER)
+
+
+def test_to_period_year(new_dsrs):
+    """
+    Pandas here starts the correct string with an 'A'.
+    """
+    new_dsrs.to_period(frq.ANNUALLY)
+    assert new_dsrs.get_time_unit().startswith(tfmt.ANNUAL)
 
 
 def test_good_typecast(new_dsrs):
@@ -62,6 +85,10 @@ def test_get_pd_series():
 def test_get_values():
     for i, val in enumerate(dsrs.TEST_DSERS.get_values()):
         assert val == dsrs.TEST_DATA_LIST[i]
+
+
+def test_get_index(new_dsrs):
+    assert isinstance(new_dsrs.get_index(), pd.Index)
 
 
 def test_make_test_dseries():

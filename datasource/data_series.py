@@ -69,6 +69,9 @@ class DataSeries():
         for x in self.series:
             yield x
 
+    def __str__(self):
+        return str(self.series)
+
     def typecast(self, new_type):
         if not col.is_valid_type(new_type):
             raise TypeError(f'Bad type for typecast: {type(new_type)=}')
@@ -81,6 +84,9 @@ class DataSeries():
     def get_type(self):
         return self.series.dtype
 
+    def get_time_unit(self):
+        return self.series.index.freqstr
+
     def get_values(self):
         return self.series.tolist()
 
@@ -90,12 +96,14 @@ class DataSeries():
     def get_pd_series(self):
         """
         This should rarely be used!
+        And should be eliminated over time.
         """
         return self.series
 
     def set_pd_series(self, pd_series):
         """
         This should rarely be used!
+        And should be eliminated over time.
         """
         self.series = pd_series
 

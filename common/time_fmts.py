@@ -21,6 +21,7 @@ BEG_MONTH = 'MS'
 END_MONTH = 'M'
 QUARTER = 'Q'
 YEAR = 'Y'
+ANNUAL = 'A'
 BEG_YEAR = 'YS'
 END_YEAR = 'Y'
 
