@@ -255,11 +255,8 @@ TEST_DATA_LIST = [1, 2]
 
 TEST_DATE_INDEX = di.TEST_DATE_INDEX
 
-TEST_SERIES = pd.Series(
-    name=TEST_COL_NM,
-    data=TEST_DATA_LIST,
-    index=TEST_DATE_INDEX.get_pd_index()
-)
+TEST_SERIES = pd.Series(name=TEST_COL_NM, data=TEST_DATA_LIST,
+                        index=TEST_DATE_INDEX.get_pd_index())
 TEST_DSERS = DataSeries(TEST_SERIES)
 TEST_TIME_UNIT = di.MONTHLY
 
@@ -275,6 +272,11 @@ def get_test_dseries(dsers: DataSeries):
     return copy.deepcopy(dsers)
 
 
-def make_test_dsers(values):
+def make_test_dsers3(values):
+    """
+    Right now this makes series of length three.
+    We should make this more flexible in the future.
+    """
     assert isinstance(values, list)
-    return DataSeries(pd.Series(data=values))
+    return DataSeries(pd.Series(data=values,
+                      index=di.TEST_DATE_INDEX3.get_pd_index()))
