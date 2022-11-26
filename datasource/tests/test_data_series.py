@@ -111,8 +111,17 @@ def test_iter():
     assert iter_result == input_data
 
 
+def test_resample(new_dsrs):
+    """
+    This method returns a deferred operation, so we can't actually check more
+    than that we get the right type back.
+    """
+    resampler = new_dsrs.resample(frq.WEEKLY)
+    assert isinstance(resampler, pd.core.resample.DatetimeIndexResampler)
+
+
 def test_apply_func():
     dsers = dsrs.make_test_dsers([1, 2])
-    dsers.apply_func(lambda x: 2*x)
+    dsers.apply_func(lambda x: 2 * x)
     assert 2 in dsers
     assert 4 in dsers

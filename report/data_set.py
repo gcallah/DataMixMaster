@@ -609,6 +609,8 @@ class DataSet(object):
                  closed: str = None):
         """
         Convert column from a shorter to a longer period column.
+        I don't have any idea what this nonsense is with try and except
+        stuff, but I aim to find out!
         """
         col = self.get_col_by_nm(col_nm)
         series = self.dframe[col_nm]
@@ -618,11 +620,12 @@ class DataSet(object):
             series.typecast(dfr.FLOAT64)
             col.set_type(dfr.FLOAT64)
         except ValueError:
-            series.resample_and_agg(freq, dsrs.FIRST, origin=DEF_ORIGIN)
+            resampler = series.resample(freq, origin=DEF_ORIGIN)
+            func = dsrs.FIRST
         else:
-            series.resample_and_agg(freq, func, origin=origin, label=label,
-                                    closed=closed)
-        return series
+            resampler = series.resample(freq, origin=origin,
+                                        label=label, closed=closed)
+        return series.aggregate(resampler, func)
 
     def _prepare_origin(self, origin: str):
         """
@@ -653,7 +656,6 @@ class DataSet(object):
             assert label in dfr.VALID_LABELS
         if closed is not None:
             assert closed in dfr.VALID_CLOSED
-
         self.freq = frq.Freq(freq_str)
         origin = self._prepare_origin(origin)
         self.dframe = dfr.concat([self._s2l_col(col_nm, freq_str,

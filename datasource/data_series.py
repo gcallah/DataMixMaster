@@ -107,19 +107,19 @@ class DataSeries():
         """
         self.series = pd_series
 
-    def resample_and_fwd_fill(self, freq, origin=DEF_ORIGIN):
+    def resample(self, freq, origin=DEF_ORIGIN, label=None, closed=None):
         if not frq.is_valid_freq(freq):
             raise ValueError(f'Bad frequency in to_period: {freq=}')
-        resampler = self.series.resample(freq, origin=origin)
-        self.series = resampler.ffill()
+        return self.series.resample(freq, origin=origin, label=label,
+                                    closed=closed)
 
-    def resample_and_agg(self, freq, agg_func, origin=DEF_ORIGIN, label=None,
-                         closed=None):
-        if not frq.is_valid_freq(freq):
-            raise ValueError(f'Bad frequency in to_period: {freq=}')
-        resampler = self.series.resample(freq, origin=origin, label=label,
-                                         closed=closed)
+    def fwd_fill(self, resampler):
+        self.series = resampler.ffill()
+        return self.series
+
+    def aggregate(self, resampler, agg_func):
         self.series = resampler.agg(agg_func)
+        return self.series
 
     def to_period(self, freq):
         if not frq.is_valid_freq(freq):
@@ -134,13 +134,6 @@ class DataSeries():
 
     def fill_missing(self, method=FWD_FILL):
         self.series.fillna(method=method, inplace=True)
-
-    def aggregate(self, func):
-        """
-        Pandas series.agg() has more possible params:
-            we will add 'em if we need 'em.
-        """
-        self.series = self.series.agg(func)
 
     def apply_func(self, func):
         self.series = self.series.map(func)
@@ -249,7 +242,8 @@ def fwd_fill(series: DataSeries,
     # convert date index to period index:
     series.to_period(freq=str(old_freq))
     # because we need a period index to do this:
-    series.resample_and_fwd_fill(new_freq, origin=origin)
+    resampler = series.resample(new_freq, origin=origin)
+    series.fwd_fill(resampler)
     # convert period index back to date index in pandas:
     series.to_dateindex()
     return series
