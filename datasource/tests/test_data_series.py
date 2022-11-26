@@ -123,6 +123,20 @@ def test_aggregate():
     assert dseries[0] == 1 + 2 + 4
 
 
+def test_fwd_fill():
+    """
+    We are going from a monthly to a weekly series.
+    Therefore, at least elements two and three should have the value of the
+    first month. We can't say a lot more, because of the variable number of
+    weeks in a month.
+    """
+    dseries = dsrs.make_test_dsers3([1, 2, 4])
+    resampler = dseries.resample(frq.WEEKLY)
+    dseries.fwd_fill(resampler)
+    assert dseries[1] == 1
+    assert dseries[2] == 1
+
+
 def test_apply_func():
     dsers = dsrs.make_test_dsers3([1, 2, 3])
     dsers.apply_func(lambda x: 2 * x)
