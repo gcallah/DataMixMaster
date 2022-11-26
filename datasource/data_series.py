@@ -267,6 +267,7 @@ TEST_SERIES = pd.Series(
     index=TEST_DATE_INDEX.get_pd_index()
 )
 TEST_DSERS = DataSeries(TEST_SERIES)
+TEST_TIME_UNIT = di.MONTHLY
 
 
 def get_test_dseries(dsers: DataSeries):

@@ -37,6 +37,10 @@ def test_is_not_valid_sampling_func():
     assert not dsrs.is_valid_sampling_func(test_is_not_valid_sampling_func)
 
 
+def test_get_time_unit(new_dsrs):
+    assert new_dsrs.get_time_unit() == frq.get_unit(dsrs.TEST_TIME_UNIT)
+
+
 def test_bad_to_period(new_dsrs):
     with pytest.raises(ValueError):
         new_dsrs.to_period('Not a good period!')
@@ -64,9 +68,14 @@ def test_to_period_year(new_dsrs):
     assert new_dsrs.get_time_unit().startswith(tfmt.ANNUAL)
 
 
+def test_get_type(new_dsrs):
+    assert new_dsrs.get_type() == col.INT64
+
+
 def test_good_typecast(new_dsrs):
-    new_dsrs.typecast(col.FLOAT64)
-    assert new_dsrs.get_type() == col.FLOAT64
+    for new_type in col.get_valid_types():
+        new_dsrs.typecast(new_type)
+        assert new_dsrs.get_type() == new_type
 
 
 def test_bad_typecast(new_dsrs):
