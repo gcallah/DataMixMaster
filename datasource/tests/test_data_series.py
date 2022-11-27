@@ -160,8 +160,90 @@ def test_fill_missing_back_fill():
 
 
 def test_apply_func():
-    dsers = dsrs.make_test_dsers3([1, 2, 3])
-    dsers.apply_func(lambda x: 2 * x)
-    assert 2 in dsers
-    assert 4 in dsers
-    assert 6 in dsers
+    dseries = dsrs.make_test_dsers3([1, 2, 3])
+    dseries.apply_func(lambda x: 2 * x)
+    dseries[0] == 2
+    dseries[1] == 4
+    dseries[2] == 6
+
+
+"""
+OK, we're going to test a good sampling of conversion factors, and give an
+idea of approximately what kind of accuracy we are dealing with.
+"""
+
+
+def test_get_conv_factor_q2m():
+    cfact = dsrs.get_conv_factor(frq.Freq(frq.QUARTERLY),
+                                 frq.Freq(frq.MONTHLY))
+    assert cfact == pytest.approx(tfmt.MONTHS_PER_QTR)
+
+
+def test_get_conv_factor_m2q():
+    cfact = dsrs.get_conv_factor(frq.Freq(frq.MONTHLY),
+                                 frq.Freq(frq.QUARTERLY))
+    assert cfact == pytest.approx(1 / tfmt.MONTHS_PER_QTR)
+
+
+def test_get_conv_factor_y2m():
+    cfact = dsrs.get_conv_factor(frq.Freq(frq.ANNUALLY),
+                                 frq.Freq(frq.MONTHLY))
+    assert cfact == pytest.approx(tfmt.MONTHS_PER_YEAR, .01)
+
+
+def test_get_conv_factor_m2y():
+    cfact = dsrs.get_conv_factor(frq.Freq(frq.MONTHLY),
+                                 frq.Freq(frq.ANNUALLY))
+    assert cfact == pytest.approx(1 / tfmt.MONTHS_PER_YEAR, .01)
+
+
+def test_get_conv_factor_y2q():
+    cfact = dsrs.get_conv_factor(frq.Freq(frq.ANNUALLY),
+                                 frq.Freq(frq.QUARTERLY))
+    assert cfact == pytest.approx(4, .01)
+
+
+def test_get_conv_factor_q2y():
+    cfact = dsrs.get_conv_factor(frq.Freq(frq.QUARTERLY),
+                                 frq.Freq(frq.ANNUALLY))
+    assert cfact == pytest.approx(1 / 4, .01)
+
+
+def test_get_conv_factor_y2w():
+    cfact = dsrs.get_conv_factor(frq.Freq(frq.ANNUALLY),
+                                 frq.Freq(frq.WEEKLY))
+    assert cfact == pytest.approx(tfmt.WEEKS_PER_YEAR, .01)
+
+
+def test_get_conv_factor_w2y():
+    cfact = dsrs.get_conv_factor(frq.Freq(frq.WEEKLY),
+                                 frq.Freq(frq.ANNUALLY))
+    assert cfact == pytest.approx(1 / tfmt.WEEKS_PER_YEAR, .01)
+
+
+def test_get_conv_factor_y2d():
+    cfact = dsrs.get_conv_factor(frq.Freq(frq.ANNUALLY),
+                                 frq.Freq(frq.DAILY))
+    assert cfact == pytest.approx(tfmt.DAYS_PER_YEAR, .01)
+
+
+def test_get_conv_factor_d2y():
+    cfact = dsrs.get_conv_factor(frq.Freq(frq.DAILY),
+                                 frq.Freq(frq.ANNUALLY))
+    assert cfact == pytest.approx(1 / tfmt.DAYS_PER_YEAR, .01)
+
+
+def test_get_conv_factor_m2d():
+    cfact = dsrs.get_conv_factor(frq.Freq(frq.MONTHLY),
+                                 frq.Freq(frq.DAILY))
+    assert cfact == pytest.approx(tfmt.DAYS_PER_MONTH, .01)
+
+
+def test_get_conv_factor_d2m():
+    cfact = dsrs.get_conv_factor(frq.Freq(frq.DAILY),
+                                 frq.Freq(frq.MONTHLY))
+    assert cfact == pytest.approx(1 / tfmt.DAYS_PER_MONTH, .01)
+
+"""
+OK, that's enough of that: if all of those work, everything should be OK.
+"""

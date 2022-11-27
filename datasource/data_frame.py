@@ -396,18 +396,15 @@ def concat(objs, axis=IDX_AXIS, ignore_index=False):
                                      ignore_index=ignore_index))
 
 
-def l2s_div(series: dsrs.DataSeries,
-            dtype: str,
-            new_freq: str,
-            old_freq,
-            origin: str) -> pd.Series:
+def l2s_div(series: dsrs.DataSeries, dtype: str, new_freq: str, old_freq,
+            origin: str):
     """
     Evenly divides the longer period's values into the smaller period's.
     """
     dseries = dsrs.fwd_fill(series, dtype, new_freq, old_freq, origin)
     return concat(
-        [dsrs.l2s_div_beg(dseries, new_freq, old_freq),
-         dsrs.l2s_div_current(dseries, new_freq, old_freq)]
+        [dsrs.l2s_div_completed(dseries, new_freq, old_freq),
+         dsrs.l2s_div_partial(dseries, new_freq, old_freq)]
     )
 
 
@@ -426,6 +423,9 @@ def fix_col_types(cols, df):
 
 
 def merge_dframes(left, right, on, how=OUTER_JOIN):
+    """
+    Why is the default `how` `OUTER_JOIN`?
+    """
     pd_df = pd.merge(left.pd_df, right.pd_df, how=how, on=on)
     return DataFrame(pd_df=pd_df)
 

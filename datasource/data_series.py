@@ -188,29 +188,37 @@ INITIAL_VAL = 1
 def agg_pcnt_change(series: pd.Series):
     """
     Aggregates the net percent change over a time series.
+    We do a minus one at the end since the new val answer will be something
+    like 1.05, but we want just the .05.
     """
     new_val = functools.reduce(lambda x, y: x + x*y, series, INITIAL_VAL)
-    return new_val - 1
+    return new_val - INITIAL_VAL
 
 
-def l2s_div_beg(dsers: DataSeries, freq_str: str,
-                old_freq: frq.Freq) -> pd.Series:
-    new_freq = frq.Freq(freq_str)
-    pcf = tfmt.period_conv_factor(
+def get_conv_factor(new_freq: frq.Freq, old_freq: frq.Freq):
+    return tfmt.period_conv_factor(
         old_unit=old_freq.get_unit(),
         old_freq=old_freq.get_freq(),
         new_unit=new_freq.get_unit(),
         new_freq=new_freq.get_freq()
     )
-    beg = tfmt.beg_period(old_freq.get_unit(), old_freq.get_freq())
-    return dsers.series[dsers.series.index < str(beg)] * pcf
 
 
-def l2s_div_current(dsers: DataSeries, new_freq: str,
-                    old_freq: frq.Freq) -> pd.Series:
+def l2s_div_completed(dsers: DataSeries, new_freq: str, old_freq: frq.Freq):
     """
-    ** DEVELOPMENT IN PROGRESS **
+    For periods already completed, we don't have to worry about % completed.
+    And really we should just roll this and the subsequent function into a
+    single function, where the percent through is 100 for past periods.
+    But one improvement at a time!
+    """
+    new_freq = frq.Freq(new_freq)
+    conv_fact = get_conv_factor(new_freq, old_freq)
+    beg = tfmt.beg_period(old_freq.get_unit(), old_freq.get_freq())
+    return dsers.series[dsers.series.index < str(beg)] * conv_fact
 
+
+def l2s_div_partial(dseries: DataSeries, new_freq: str, old_freq: frq.Freq):
+    """
     If we are part-way through a period, evenly divide into shorter
     component periods up to "now."
 
@@ -219,20 +227,14 @@ def l2s_div_current(dsers: DataSeries, new_freq: str,
     value into 12 equal portions. Rather, we should divide them into seven
     equal parts ending in July.
     """
-    old_unit = old_freq.get_unit()
-    old_freq = old_freq.get_freq()
-    new_unit = frq.get_unit(new_freq)
-    new_freq = frq.get_freq(new_freq)
-    conv_factor = tfmt.period_conv_factor(
-        old_unit=old_unit,
-        old_freq=old_freq,
-        new_unit=new_unit,
-        new_freq=new_freq)
-    pcnt_through = tfmt.pcnt_through_period(unit=old_unit, freq=old_freq)
-    pcf = conv_factor / pcnt_through
-    beg = tfmt.beg_period(old_unit, old_freq)
-    dsers.series = dsers.series[dsers.series.index < str(tfmt.now())]
-    return dsers.series[dsers.series.index >= str(beg)] * pcf
+    new_freq = frq.Freq(new_freq)
+    conv_factor = get_conv_factor(new_freq, old_freq)
+    pcnt_through = tfmt.pcnt_through_period(unit=old_freq.get_unit(),
+                                            freq=old_freq.get_freq())
+    adj_conv_factor = conv_factor / pcnt_through
+    beg = tfmt.beg_period(old_freq.get_unit(), old_freq.get_freq())
+    dseries.series = dseries.series[dseries.series.index < str(tfmt.now())]
+    return dseries.series[dseries.series.index >= str(beg)] * adj_conv_factor
 
 
 def fwd_fill(series: DataSeries,
