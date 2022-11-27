@@ -24,6 +24,7 @@ DEF_ORIGIN = 'start_day'
 FLOAT64 = col.FLOAT64
 
 FWD_FILL = 'ffill'
+BACK_FILL = 'backfill'
 
 VALID_SAMPLING_FUNCS = [LINEAR, MEAN, LAST, FIRST, SUM]
 

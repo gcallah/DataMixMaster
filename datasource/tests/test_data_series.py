@@ -2,6 +2,7 @@
 """
 Test for data_series.py
 """
+import numpy as np
 import pytest
 
 import pandas as pd
@@ -135,6 +136,27 @@ def test_fwd_fill():
     dseries.fwd_fill(resampler)
     assert dseries[1] == 1
     assert dseries[2] == 1
+
+
+def test_to_dateindex(new_dseries):
+    """
+    Change new_dseries to have a period index, then see if changing it back works.
+    """
+    new_dseries.to_period(freq=frq.QUARTERLY)
+    new_dseries.to_dateindex()
+    assert isinstance(new_dseries.get_index(), pd.DatetimeIndex)
+
+
+def test_fill_missing_fwd_fill():
+    dseries = dsrs.make_test_dsers3([1, np.NaN, 4])
+    dseries.fill_missing(method=dsrs.FWD_FILL)
+    assert dseries[1] == 1
+
+
+def test_fill_missing_back_fill():
+    dseries = dsrs.make_test_dsers3([1, np.NaN, 4])
+    dseries.fill_missing(method=dsrs.BACK_FILL)
+    assert dseries[1] == 4
 
 
 def test_apply_func():

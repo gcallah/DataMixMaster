@@ -520,7 +520,6 @@ class DataSet(object):
         """
         Sort this DataSet.
         """
-        print('Sort called on dataset.')
         self.dframe.sort(order)
         self.order = order
 
@@ -673,11 +672,9 @@ class DataSet(object):
             raise TypeError(f'Invalid freq: {type(freq)}')
 
     def get_time_unit(self):
-        print(f'{self.freq.get_unit()=}')
         return self.freq.get_unit()
 
     def get_time_freq(self):
-        print(f'{self.freq.get_freq()=}')
         return self.freq.get_freq()
 
     def get_col_name(self, col_idx):
@@ -724,13 +721,10 @@ class DataSet(object):
     def adj_freq(self, new_freq: str, func: str = None,
                  origin: str = DEF_ORIGIN, label: str = None,
                  closed: str = None):
-        print(f'In adj_freq, {new_freq=}, {self.get_time_unit()=} '
-              '{self.get_time_freq()=}')
         diff = tfmt.freq_diff(self.get_time_unit(),
                               self.get_time_freq(),
                               frq.get_unit(new_freq),
                               frq.get_freq(new_freq))
-        print(f'Adjusting frequency, {diff=}')
         if diff < 0:
             # customers requested more features for s2l
             self.shorter_time_to_longer(new_freq, func, origin, label, closed)
