@@ -7,6 +7,12 @@ DATA_DIR=/Users/gcallah/Business/APIMixMaster/data
 BKUP_DIR=$DATA_DIR/bkup
 EXP=/usr/local/bin/mongoexport
 
+if [ -z $MONGO_PASSWD ]
+then
+    echo "You must set MONGO_PASSWD in your env before running this script."
+    exit 1
+fi
+
 declare -a APICollections=("categories" "APIs" "countries" "states")
 declare -a UserCollections=("auth_keys" "users")
 
@@ -20,4 +26,4 @@ for collection in ${UserCollections[@]}; do
     $EXP --collection=$collection --db=userDB --out=$BKUP_DIR/$collection.json $USER_CONNECT_STR --username $USER --password $MONGO_PASSWD
 done
 
-cd $DATA_DIR; git commit $BKUP_DIR/*.json -m "Mongo DB backup"; git pull origin staging; git push origin staging
+cd $DATA_DIR; git commit $BKUP_DIR/*.json -m "Mongo DB backup"; git pull origin master; git push origin master

@@ -204,7 +204,7 @@ def get_conv_factor(new_freq: frq.Freq, old_freq: frq.Freq):
     )
 
 
-def l2s_div_completed(dsers: DataSeries, new_freq: str, old_freq: frq.Freq):
+def l2s_div_completed(dseries: DataSeries, new_freq: str, old_freq: frq.Freq):
     """
     For periods already completed, we don't have to worry about % completed.
     And really we should just roll this and the subsequent function into a
@@ -213,8 +213,8 @@ def l2s_div_completed(dsers: DataSeries, new_freq: str, old_freq: frq.Freq):
     """
     new_freq = frq.Freq(new_freq)
     conv_fact = get_conv_factor(new_freq, old_freq)
-    beg = tfmt.beg_period(old_freq.get_unit(), old_freq.get_freq())
-    return dsers.series[dsers.series.index < str(beg)] * conv_fact
+    completed = tfmt.beg_period(old_freq.get_unit(), old_freq.get_freq())
+    return dseries.series[dseries.series.index < str(completed)] * conv_fact
 
 
 def l2s_div_partial(dseries: DataSeries, new_freq: str, old_freq: frq.Freq):
@@ -232,9 +232,10 @@ def l2s_div_partial(dseries: DataSeries, new_freq: str, old_freq: frq.Freq):
     pcnt_through = tfmt.pcnt_through_period(unit=old_freq.get_unit(),
                                             freq=old_freq.get_freq())
     adj_conv_factor = conv_factor / pcnt_through
-    beg = tfmt.beg_period(old_freq.get_unit(), old_freq.get_freq())
+    completed = tfmt.beg_period(old_freq.get_unit(), old_freq.get_freq())
     dseries.series = dseries.series[dseries.series.index < str(tfmt.now())]
-    return dseries.series[dseries.series.index >= str(beg)] * adj_conv_factor
+    return (dseries.series[dseries.series.index >= str(completed)] *
+            adj_conv_factor)
 
 
 def fwd_fill(series: DataSeries,
