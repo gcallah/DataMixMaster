@@ -207,12 +207,8 @@ def get_conv_factor(new_freq: frq.Freq, old_freq: frq.Freq):
 def l2s_div_completed(dseries: DataSeries, new_freq: str, old_freq: frq.Freq):
     """
     For periods already completed, we don't have to worry about % completed.
-    And really we should just roll this and the subsequent function into a
-    single function, where the percent through is 100 for past periods.
-    But one improvement at a time!
     """
-    new_freq = frq.Freq(new_freq)
-    conv_fact = get_conv_factor(new_freq, old_freq)
+    conv_fact = get_conv_factor(frq.Freq(new_freq), old_freq)
     completed = tfmt.beg_period(old_freq.get_unit(), old_freq.get_freq())
     return dseries.series[dseries.series.index < str(completed)] * conv_fact
 
@@ -227,11 +223,9 @@ def l2s_div_partial(dseries: DataSeries, new_freq: str, old_freq: frq.Freq):
     value into 12 equal portions. Rather, we should divide them into seven
     equal parts ending in July.
     """
-    new_freq = frq.Freq(new_freq)
-    conv_factor = get_conv_factor(new_freq, old_freq)
-    pcnt_through = tfmt.pcnt_through_period(unit=old_freq.get_unit(),
-                                            freq=old_freq.get_freq())
-    adj_conv_factor = conv_factor / pcnt_through
+    conv_factor = get_conv_factor(frq.Freq(new_freq), old_freq)
+    portion = tfmt.portion_through_period(old_freq.get_unit())
+    adj_conv_factor = conv_factor / portion
     completed = tfmt.beg_period(old_freq.get_unit(), old_freq.get_freq())
     dseries.series = dseries.series[dseries.series.index < str(tfmt.now())]
     return (dseries.series[dseries.series.index >= str(completed)] *
@@ -276,11 +270,10 @@ def get_test_dseries(dsers: DataSeries):
     return copy.deepcopy(dsers)
 
 
-def make_test_dsers3(values):
+def make_test_dsers(values, index=di.TEST_DATE_INDEX3):
     """
     Right now this makes series of length three.
     We should make this more flexible in the future.
     """
     assert isinstance(values, list)
-    return DataSeries(pd.Series(data=values,
-                      index=di.TEST_DATE_INDEX3.get_pd_index()))
+    return DataSeries(pd.Series(data=values, index=index.get_pd_index()))

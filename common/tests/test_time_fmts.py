@@ -137,13 +137,16 @@ def test_period_conv_factor():
 
 
 @mock.patch('common.time_fmts.now')
-def test_pcnt_through_period(mock_now):
+def test_portion_through_period(mock_now):
+    """
+    We shouldn't need the mock because the function should take a date.
+    """
     today = dt.date.today()
     mock_now.return_value = dt.datetime(today.year, 6, 1)
-    assert 6/12 == pytest.approx(tfmt.pcnt_through_period('Y', 1),
+    assert 6/12 == pytest.approx(tfmt.portion_through_period('Y'),
                                  ABS_ERROR_TOL)
     mock_now.return_value = dt.datetime(today.year, today.month, 10)
-    assert 10/30 == pytest.approx(tfmt.pcnt_through_period('M', 1),
+    assert 10/30 == pytest.approx(tfmt.portion_through_period('M'),
                                   ABS_ERROR_TOL)
 
 

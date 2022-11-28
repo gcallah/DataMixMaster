@@ -162,18 +162,16 @@ def period_conv_factor(old_unit: str,
     return np_sec / op_sec
 
 
-def pcnt_through_period(unit: str,
-                        freq: int):
+def portion_through_period(unit: str):
     """
-    Returns the percent "now" is through the time period.
+    Returns the portion "now" is through the time period.
 
     For example, if "now" is halfway through the year, return 0.5.
 
-    Currently applies only to units "Y", "M" and "D".
-    TODO: raise a "Not Implemented" exception when the unit code does not apply
+    Any reason that now is hardcoded here? Why not any time?
     """
-    secs = (now() - beg_period(unit, freq)).total_seconds()
-    return secs / period_seconds(unit, freq)
+    secs = (now() - beg_period(unit, 1)).total_seconds()
+    return secs / period_seconds(unit, 1)
 
 
 def period_seconds(unit: str, freq: int) -> int:

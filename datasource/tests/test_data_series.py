@@ -103,7 +103,7 @@ def test_get_index(new_dseries):
 
 def test_iter():
     input_data = ['a','b','c']
-    dsers = dsrs.make_test_dsers3(input_data)
+    dsers = dsrs.make_test_dsers(input_data)
     iter_result = [x for x in iter(dsers)]
     assert iter_result == input_data
 
@@ -118,7 +118,7 @@ def test_resample(new_dseries):
 
 
 def test_aggregate():
-    dseries = dsrs.make_test_dsers3([1, 2, 4])
+    dseries = dsrs.make_test_dsers([1, 2, 4])
     resampler = dseries.resample(frq.QUARTERLY)
     dseries.aggregate(resampler, dsrs.SUM)
     assert dseries[0] == 1 + 2 + 4
@@ -131,7 +131,7 @@ def test_fwd_fill():
     first month. We can't say a lot more, because of the variable number of
     weeks in a month.
     """
-    dseries = dsrs.make_test_dsers3([1, 2, 4])
+    dseries = dsrs.make_test_dsers([1, 2, 4])
     resampler = dseries.resample(frq.WEEKLY)
     dseries.fwd_fill(resampler)
     assert dseries[1] == 1
@@ -148,19 +148,19 @@ def test_to_dateindex(new_dseries):
 
 
 def test_fill_missing_fwd_fill():
-    dseries = dsrs.make_test_dsers3([1, np.NaN, 4])
+    dseries = dsrs.make_test_dsers([1, np.NaN, 4])
     dseries.fill_missing(method=dsrs.FWD_FILL)
     assert dseries[1] == 1
 
 
 def test_fill_missing_back_fill():
-    dseries = dsrs.make_test_dsers3([1, np.NaN, 4])
+    dseries = dsrs.make_test_dsers([1, np.NaN, 4])
     dseries.fill_missing(method=dsrs.BACK_FILL)
     assert dseries[1] == 4
 
 
 def test_apply_func():
-    dseries = dsrs.make_test_dsers3([1, 2, 3])
+    dseries = dsrs.make_test_dsers([1, 2, 3])
     dseries.apply_func(lambda x: 2 * x)
     dseries[0] == 2
     dseries[1] == 4
