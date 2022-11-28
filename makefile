@@ -1,4 +1,4 @@
-# Copyright 2020 API MixMaster LLC. All rights reserved.
+# Make sure you have KOUKOU_HOME set before running this.
 include common.mk
 
 WEB_BUILD_PUBLIC_URL ?= /static/react
