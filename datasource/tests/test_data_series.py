@@ -244,6 +244,21 @@ def test_get_conv_factor_d2m():
                                  frq.Freq(frq.MONTHLY))
     assert cfact == pytest.approx(1 / tfmt.DAYS_PER_MONTH, .01)
 
+
 """
-OK, that's enough of that: if all of those work, everything should be OK.
+OK, that's enough of that: if all of those conv_factor tests
+above work, everything should be OK.
 """
+
+
+def test_l2s_div_completed(new_dseries):
+    """
+    This function is called after the series has already been chopped up.
+    So we're just going to pretend that this data came from a quarterly series,
+    and see if we get the right values for each month.
+    """
+    rev_series = dsrs.l2s_div_completed(new_dseries, frq.MONTHLY,
+                                             frq.Freq(frq.QUARTERLY))
+    for i in range(len(dsrs.TEST_DATA_LIST)):
+        assert rev_series[i] == pytest.approx(new_dseries[i] /
+                                              tfmt.MONTHS_PER_QTR)

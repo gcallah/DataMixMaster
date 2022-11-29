@@ -1,6 +1,7 @@
 import copy
 import functools
 import random
+
 import pandas as pd
 
 import common.time_fmts as tfmt
@@ -206,7 +207,10 @@ def get_conv_factor(new_freq: frq.Freq, old_freq: frq.Freq):
 
 def l2s_div_completed(dseries: DataSeries, new_freq: str, old_freq: frq.Freq):
     """
-    For periods already completed, we don't have to worry about % completed.
+    Here are the shorter periods have already been forwarded filled with the
+    value for the longer period. Now we are going to divide them by the
+    conversion factor to get the actual value.  For periods already completed,
+    we don't have to worry about % completed.
     """
     conv_fact = get_conv_factor(frq.Freq(new_freq), old_freq)
     completed = tfmt.beg_period(old_freq.get_unit(), old_freq.get_freq())

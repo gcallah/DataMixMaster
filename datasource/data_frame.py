@@ -381,6 +381,8 @@ def infer_freq(df) -> frq.Freq:
 def concat(objs, axis=IDX_AXIS, ignore_index=False):
     """
     This typecasting should go away once we have fully encapsulated pandas!
+    Also, this function is very awkward as it operates at different pandas
+    levels, DataFrame and DataSeries, so doesn't have a "correct" home.
     """
     pd_objs = objs
     if isinstance(objs[0], DataFrame):  # We assume all objs are the same type!
@@ -396,12 +398,15 @@ def concat(objs, axis=IDX_AXIS, ignore_index=False):
                                      ignore_index=ignore_index))
 
 
-def l2s_div(series: dsrs.DataSeries, dtype: str, new_freq: str, old_freq,
+def l2s_div(dseries: dsrs.DataSeries, dtype: str, new_freq: str, old_freq,
             origin: str):
     """
     Evenly divides the longer period's values into the smaller period's.
+    fwd_fill() is called to fill in the rows with the longer periods value,
+    which is then divided by a conversion factor. This is a kind of messed up
+    way to do this, and we should find a better one.
     """
-    dseries = dsrs.fwd_fill(series, dtype, new_freq, old_freq, origin)
+    dseries = dsrs.fwd_fill(dseries, dtype, new_freq, old_freq, origin)
     return concat(
         [dsrs.l2s_div_completed(dseries, new_freq, old_freq),
          dsrs.l2s_div_partial(dseries, new_freq, old_freq)]
