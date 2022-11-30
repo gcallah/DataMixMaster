@@ -39,6 +39,7 @@ CSV_HDR_DEFAULT = 'infer'
 MAKE_NAN = 'coerce'
 OUTER_JOIN = 'outer'
 PANDAS_TABLE_ORIENT_DATA = 'data'
+INCLUDE_ROW_NAMES = True
 
 # constants dealing with keys:
 KEY_TYPE = pk.KEY_TYPE
@@ -287,11 +288,19 @@ class DataFrame():
 
     def calc_stats(self):
         stats = self.pd_df.describe()
-        return stats.to_csv(sep=STATS_SEP, index=1)
+        return stats.to_csv(sep=STATS_SEP, index=INCLUDE_ROW_NAMES)
 
     def calc_corrs(self):
         corr_df = self.pd_df.corr()
-        return corr_df.to_csv(sep=STATS_SEP, index=1)
+        return corr_df.to_csv(sep=STATS_SEP, index=INCLUDE_ROW_NAMES)
+
+    def calc_skew(self):
+        skew_df = self.pd_df.skew()
+        return skew_df.to_csv(sep=STATS_SEP, index=INCLUDE_ROW_NAMES)
+
+    def calc_kurt(self):
+        kurt_df = self.pd_df.kurt()
+        return kurt_df.to_csv(sep=STATS_SEP, index=INCLUDE_ROW_NAMES)
 
     def format_dates(self, fmt):
         self.pd_df.index = self.pd_df.index.strftime(fmt)
@@ -408,8 +417,8 @@ def l2s_div(dseries: dsrs.DataSeries, dtype: str, new_freq: str, old_freq,
     """
     dseries = dsrs.fwd_fill(dseries, dtype, new_freq, old_freq, origin)
     return concat(
-        [dsrs.l2s_div_completed(dseries, new_freq, old_freq),
-         dsrs.l2s_div_partial(dseries, new_freq, old_freq)]
+        [dsrs.div_completed(dseries, new_freq, old_freq),
+         dsrs.div_partial(dseries, new_freq, old_freq)]
     )
 
 

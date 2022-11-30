@@ -162,7 +162,7 @@ def period_conv_factor(old_unit: str,
     return np_sec / op_sec
 
 
-def portion_through_period(unit: str):
+def portion_through_period(unit: str, curr_date=None):
     """
     Returns the portion "now" is through the time period.
 
@@ -170,7 +170,9 @@ def portion_through_period(unit: str):
 
     Any reason that now is hardcoded here? Why not any time?
     """
-    secs = (now() - beg_period(unit, 1)).total_seconds()
+    if curr_date is None:
+        curr_date = now()
+    secs = (curr_date - beg_period(unit, 1)).total_seconds()
     return secs / period_seconds(unit, 1)
 
 

@@ -94,6 +94,26 @@ def test_stats(new_dset):
     assert ds.STATS_SEP in stats
 
 
+def test_skew(new_dset):
+    """
+    The data set's skew should be a STATS_SEP delimited string.
+    """
+    new_dset.calc_skew()
+    skew = new_dset.get_skew()
+    assert isinstance(skew, str)
+    assert ds.STATS_SEP in skew
+
+
+def test_kurt(new_dset):
+    """
+    The data set's kurt should be a STATS_SEP delimited string.
+    """
+    new_dset.calc_kurt()
+    kurt = new_dset.get_kurt()
+    assert isinstance(kurt, str)
+    assert ds.STATS_SEP in kurt
+
+
 def test_corrs(new_dset):
     """
     The data set's correlations should be a STATS_SEP delimited string.

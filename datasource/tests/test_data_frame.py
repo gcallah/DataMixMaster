@@ -224,6 +224,24 @@ def test_merge_dframes():
     assert isinstance(res_df, dfr.DataFrame)
 
 
+def test_calc_stats(new_dframe):
+    stats = new_dframe.calc_stats()
+    assert isinstance(stats, str)
+    assert dfr.STATS_SEP in stats
+
+
+def test_calc_skew(new_dframe):
+    skew = new_dframe.calc_skew()
+    assert isinstance(skew, str)
+    assert dfr.STATS_SEP in skew
+
+
+def test_calc_kurt(new_dframe):
+    kurt = new_dframe.calc_kurt()
+    assert isinstance(kurt, str)
+    assert dfr.STATS_SEP in kurt
+
+
 GOOD_CSV = StringIO(
 """
 Year, Porgie Tirebiter References

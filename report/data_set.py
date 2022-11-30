@@ -59,8 +59,10 @@ COLS = 'cols'
 DATA = 'data'
 STATS = 'stats'
 CORRS = 'corrs'
+SKEW = 'skew'
+KURT = 'kurt'
 MIN_CORR_COLS = 2  # at least two data cols needed for correlation!
-STATS_SEP = '\t'
+STATS_SEP = dfr.STATS_SEP
 
 # API Fields
 API_COLS = 'cols'
@@ -184,6 +186,8 @@ class DataSet(object):
         self.dframe.sort(self.order)
         self.stats = None
         self.corrs = None
+        self.skew = None
+        self.kurt = None
 
     def __contains__(self, col_nm):
         """
@@ -266,6 +270,12 @@ class DataSet(object):
     def get_corrs(self):
         return self.corrs
 
+    def get_skew(self):
+        return self.skew
+
+    def get_kurt(self):
+        return self.kurt
+
     def get_val(self, col_nm, row_idx):
         return self.dframe.get_val(col_nm, row_idx)
 
@@ -292,6 +302,8 @@ class DataSet(object):
             DATA: data,
             STATS: self.stats,
             CORRS: self.corrs,
+            SKEW: self.skew,
+            KURT: self.kurt,
             prsp.ORIENTATION: self.orientation,
             ORDER: self.order
         }
@@ -337,15 +349,29 @@ class DataSet(object):
         self.sort(order)
         self.calc_stats()
         self.calc_corrs()
+        self.calc_skew()
+        self.calc_kurt()
 
     def calc_stats(self):
         """
         Calculate some common stats for the DataSet.
         Use pandas default set for now.
         They get returned as a DataFrame;
-        we'll turn them into a delimited string.
+        we turn them into a delimited string.
         """
         self.stats = self.dframe.calc_stats()
+
+    def calc_skew(self):
+        """
+        Calculate the skew for the DataSet.
+        """
+        self.skew = self.dframe.calc_skew()
+
+    def calc_kurt(self):
+        """
+        Calculate the skew for the DataSet.
+        """
+        self.kurt = self.dframe.calc_kurt()
 
     def calc_corrs(self):
         """

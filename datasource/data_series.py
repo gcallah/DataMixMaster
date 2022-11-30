@@ -205,7 +205,7 @@ def get_conv_factor(new_freq: frq.Freq, old_freq: frq.Freq):
     )
 
 
-def l2s_div_completed(dseries: DataSeries, new_freq: str, old_freq: frq.Freq):
+def div_completed(dseries: DataSeries, new_freq: str, old_freq: frq.Freq):
     """
     Here are the shorter periods have already been forwarded filled with the
     value for the longer period. Now we are going to divide them by the
@@ -217,7 +217,8 @@ def l2s_div_completed(dseries: DataSeries, new_freq: str, old_freq: frq.Freq):
     return dseries.series[dseries.series.index < str(completed)] * conv_fact
 
 
-def l2s_div_partial(dseries: DataSeries, new_freq: str, old_freq: frq.Freq):
+def div_partial(dseries: DataSeries, new_freq: str, old_freq: frq.Freq,
+                curr_date=None):
     """
     If we are part-way through a period, evenly divide into shorter
     component periods up to "now."
@@ -228,7 +229,7 @@ def l2s_div_partial(dseries: DataSeries, new_freq: str, old_freq: frq.Freq):
     equal parts ending in July.
     """
     conv_factor = get_conv_factor(frq.Freq(new_freq), old_freq)
-    portion = tfmt.portion_through_period(old_freq.get_unit())
+    portion = tfmt.portion_through_period(old_freq.get_unit(), curr_date)
     adj_conv_factor = conv_factor / portion
     completed = tfmt.beg_period(old_freq.get_unit(), old_freq.get_freq())
     dseries.series = dseries.series[dseries.series.index < str(tfmt.now())]
