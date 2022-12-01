@@ -59,6 +59,7 @@ COLS = 'cols'
 DATA = 'data'
 STATS = 'stats'
 CORRS = 'corrs'
+VAR = 'var'
 SKEW = 'skew'
 KURT = 'kurt'
 MIN_CORR_COLS = 2  # at least two data cols needed for correlation!
@@ -186,6 +187,7 @@ class DataSet(object):
         self.dframe.sort(self.order)
         self.stats = None
         self.corrs = None
+        self.var = None
         self.skew = None
         self.kurt = None
 
@@ -270,6 +272,9 @@ class DataSet(object):
     def get_corrs(self):
         return self.corrs
 
+    def get_var(self):
+        return self.var
+
     def get_skew(self):
         return self.skew
 
@@ -302,6 +307,7 @@ class DataSet(object):
             DATA: data,
             STATS: self.stats,
             CORRS: self.corrs,
+            VAR: self.var,
             SKEW: self.skew,
             KURT: self.kurt,
             prsp.ORIENTATION: self.orientation,
@@ -349,6 +355,7 @@ class DataSet(object):
         self.sort(order)
         self.calc_stats()
         self.calc_corrs()
+        self.calc_var()
         self.calc_skew()
         self.calc_kurt()
 
@@ -361,6 +368,12 @@ class DataSet(object):
         """
         self.stats = self.dframe.calc_stats()
 
+    def calc_var(self):
+        """
+        Calculate the var for the DataSet.
+        """
+        self.var = self.dframe.calc_var()
+
     def calc_skew(self):
         """
         Calculate the skew for the DataSet.
@@ -369,7 +382,7 @@ class DataSet(object):
 
     def calc_kurt(self):
         """
-        Calculate the skew for the DataSet.
+        Calculate the kurtosis for the DataSet.
         """
         self.kurt = self.dframe.calc_kurt()
 

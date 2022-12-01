@@ -94,6 +94,16 @@ def test_stats(new_dset):
     assert ds.STATS_SEP in stats
 
 
+def test_var(new_dset):
+    """
+    The data set's variance should be a STATS_SEP delimited string.
+    """
+    new_dset.calc_var()
+    var = new_dset.get_var()
+    assert isinstance(var, str)
+    assert ds.STATS_SEP in var
+
+
 def test_skew(new_dset):
     """
     The data set's skew should be a STATS_SEP delimited string.

@@ -294,6 +294,10 @@ class DataFrame():
         corr_df = self.pd_df.corr()
         return corr_df.to_csv(sep=STATS_SEP, index=INCLUDE_ROW_NAMES)
 
+    def calc_var(self):
+        var_df = self.pd_df.var()
+        return var_df.to_csv(sep=STATS_SEP)
+
     def calc_skew(self):
         skew_df = self.pd_df.skew()
         return skew_df.to_csv(sep=STATS_SEP, index=INCLUDE_ROW_NAMES)

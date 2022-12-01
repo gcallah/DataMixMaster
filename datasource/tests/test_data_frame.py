@@ -230,6 +230,12 @@ def test_calc_stats(new_dframe):
     assert dfr.STATS_SEP in stats
 
 
+def test_calc_var(new_dframe):
+    var = new_dframe.calc_var()
+    assert isinstance(var, str)
+    assert dfr.STATS_SEP in var
+
+
 def test_calc_skew(new_dframe):
     skew = new_dframe.calc_skew()
     assert isinstance(skew, str)
