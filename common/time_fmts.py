@@ -284,11 +284,11 @@ def is_weekly(unit: str, freq: int) -> bool:
     return f'{freq}{unit}' == f'7{DAY}'
 
 
-def dow_diff(date1, date2):
+def weekday_diff(date1, date2):
     """
     Returns the number of days of the week between two dates.
     """
-    return weekday(date2) - weekday(date1)
+    return weekday(date1) - weekday(date2)
 
 
 def weekday(date_str):

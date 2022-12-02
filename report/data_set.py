@@ -519,12 +519,10 @@ class DataSet(object):
         *** Currently works only for weekly datasets. ***
         Code is either "production ready," or it never makes it to GitHub.
         """
-        if tfmt.is_weekly(
-                self.freq.get_unit(),
-                self.freq.get_freq()
-        ):
-            dist = f'{tfmt.dow_diff(self.get_last_date(), origin)}D'
-            self.shift_dates(dist)
+        if tfmt.is_weekly(self.freq.get_unit(), self.freq.get_freq()):
+            freq = tfmt.weekday_diff(origin, self.get_last_date())
+            shift = f'{freq}{tfmt.DAY}'  # so we get, e.g., '4D'
+            self.shift_dates(shift)
 
     def copy(self):
         return DataSet(

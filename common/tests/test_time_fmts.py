@@ -32,6 +32,16 @@ def test_weekday():
         assert tfmt.weekday(date) == SOME_KNOWN_WEEKDAYS[date]
 
 
+def test_weekday_diff():
+    """
+    See SOME_KNOWN_WEEKDAYS above to understand the outcomes below.
+    """
+    assert tfmt.weekday_diff('1959-04-21', '1967-09-25') == 1
+    assert tfmt.weekday_diff('1967-09-25', '1959-04-21') == -1
+    assert tfmt.weekday_diff('1999-03-03', '1967-09-25') == 2
+    assert tfmt.weekday_diff('1967-09-25', '1999-03-03') == -2
+
+
 def test_period_days():
     assert tfmt.period_days(tfmt.DAY) == 1
     assert tfmt.period_days(tfmt.WEEK) == 7
