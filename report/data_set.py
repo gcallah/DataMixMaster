@@ -514,8 +514,10 @@ class DataSet(object):
         "origin" is a date on a "Wednesday", we add one day to each index
         value.
 
+        We should NEVER see a comment like this in our code:
         *** NOT PRODUCTION READY ***
         *** Currently works only for weekly datasets. ***
+        Code is either "production ready," or it never makes it to GitHub.
         """
         if tfmt.is_weekly(
                 self.freq.get_unit(),
@@ -770,7 +772,8 @@ class DataSet(object):
         elif diff > 0:
             # than they have for l2s, thus fewer params here:
             self.longer_time_to_shorter(new_freq, func, origin)
-        if tfmt.is_isodate(origin):
+        if tfmt.is_our_date_fmt(origin):
+            # Why do we need to restrict this to one date format?
             self.shift_align_origin(origin)
 
 

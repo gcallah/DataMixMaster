@@ -18,6 +18,14 @@ RAND_CHARS = ['a', 'v', '4', 'y', 'D', '#', '!', '0', 'W', 'A', 'm', '@', '3']
 ABS_ERROR_TOL = 1
 
 
+def test_period_days():
+    assert tfmt.period_days(tfmt.DAY) == 1
+    assert tfmt.period_days(tfmt.WEEK) == 7
+    assert tfmt.period_days(tfmt.MONTH) == pytest.approx(30, .1)
+    assert tfmt.period_days(tfmt.QUARTER) == pytest.approx(30 * 3, .1)
+    assert tfmt.period_days(tfmt.YEAR) == pytest.approx(365, .3)
+
+
 def test_is_valid_date1():
     assert tfmt.is_valid_date('01/01/2001')
 
@@ -115,7 +123,7 @@ def test_beg_current_period_year():
     Test that we can get the beginning of the current period.
     """
     today = dt.date.today()
-    assert tfmt.beg_period('Y', 1) == dt.datetime(today.year, 1, 1)
+    assert tfmt.beg_period('Y', 1) == dt.date(today.year, 1, 1)
 
 
 def test_beg_current_period_month():
@@ -123,38 +131,97 @@ def test_beg_current_period_month():
     Test that we can get the beginning of the current period.
     """
     today = dt.date.today()
-    assert tfmt.beg_period('M', 1) == dt.datetime(today.year, today.month, 1)
+    assert tfmt.beg_period('M', 1) == dt.date(today.year, today.month, 1)
 
 
-def test_period_conv_factor():
+def test_period_conv_factor_y2d():
     """
-    Test the period conversion factor function.
+    Test the period conversion factor for years to days.
     """
-    year_to_day = tfmt.period_conv_factor(tfmt.DAY, 1, tfmt.YEAR, 1)
-    day_to_year = tfmt.period_conv_factor(tfmt.YEAR, 1, tfmt.DAY, 1)
-    assert year_to_day != 1
-    assert year_to_day * day_to_year == 1
+    y2d = tfmt.period_conv_factor(tfmt.YEAR, 1, tfmt.DAY, 1)
+    assert y2d == pytest.approx(1 / tfmt.DAYS_PER_YEAR)
+
+
+def test_period_conv_factor_d2y():
+    """
+    Test the period conversion factor for days to years.
+    """
+    d2y = tfmt.period_conv_factor(tfmt.DAY, 1, tfmt.YEAR, 1)
+    assert d2y == pytest.approx(tfmt.DAYS_PER_YEAR)
+
+
+def test_period_conv_factor_y2m():
+    """
+    Test the period conversion factor for years to months.
+    """
+    y2m = tfmt.period_conv_factor(tfmt.YEAR, 1, tfmt.MONTH, 1)
+    assert y2m == pytest.approx(1 / tfmt.MONTHS_PER_YEAR)
+
+
+def test_period_conv_factor_m2y():
+    """
+    Test the period conversion factor for months to years.
+    """
+    m2y = tfmt.period_conv_factor(tfmt.MONTH, 1, tfmt.YEAR, 1)
+    assert m2y == tfmt.MONTHS_PER_YEAR
+
+
+def test_period_conv_factor_y2q():
+    """
+    Test the period conversion factor for years to quarters.
+    """
+    y2q = tfmt.period_conv_factor(tfmt.YEAR, 1, tfmt.QUARTER, 1)
+    assert y2q == pytest.approx(1 / tfmt.QTRS_PER_YEAR)
+
+
+def test_period_conv_factor_q2y():
+    """
+    Test the period conversion factor for quarters to years.
+    """
+    q2y = tfmt.period_conv_factor(tfmt.QUARTER, 1, tfmt.YEAR, 1)
+    assert q2y == tfmt.QTRS_PER_YEAR
+
+
+def test_period_conv_factor_q2d():
+    """
+    Test the period conversion factor for quarters to days.
+    """
+    q2d = tfmt.period_conv_factor(tfmt.QUARTER, 1, tfmt.DAY, 1)
+    assert q2d == pytest.approx(1 / tfmt.DAYS_PER_QTR)
+
+
+def test_period_conv_factor_d2q():
+    """
+    Test the period conversion factor for days to quarters.
+    """
+    d2q = tfmt.period_conv_factor(tfmt.DAY, 1, tfmt.QUARTER, 1)
+    assert d2q == tfmt.DAYS_PER_QTR
+
+
+def test_period_conv_factor_y2w():
+    """
+    Test the period conversion factor for quarters to days.
+    """
+    y2w = tfmt.period_conv_factor(tfmt.YEAR, 1, tfmt.WEEK, 1)
+    assert y2w == pytest.approx(1 / tfmt.WEEKS_PER_YEAR, .1)
+
+
+def test_period_conv_factor_w2y():
+    """
+    Test the period conversion factor for days to quarters.
+    """
+    w2y = tfmt.period_conv_factor(tfmt.WEEK, 1, tfmt.YEAR, 1)
+    assert w2y == pytest.approx(tfmt.WEEKS_PER_YEAR, .1)
 
 
 def test_portion_through_period():
     today = dt.date.today()
-    halfway = dt.datetime(today.year, 6, 1)
+    halfway = dt.date(today.year, 6, 1)
     assert 6/12 == pytest.approx(tfmt.portion_through_period('Y', halfway),
                                  ABS_ERROR_TOL)
-    thirdway = dt.datetime(today.year, today.month, 10)
+    thirdway = dt.date(today.year, today.month, 10)
     assert 10/30 == pytest.approx(tfmt.portion_through_period('M', thirdway),
                                   ABS_ERROR_TOL)
-
-
-def test_period_seconds():
-    assert (tfmt.period_seconds(tfmt.MONTH, 1)
-            > tfmt.period_seconds(tfmt.DAY, 1))
-    assert (tfmt.period_seconds(tfmt.WEEK, 1)
-            < tfmt.period_seconds(tfmt.YEAR, 1))
-    assert (tfmt.period_seconds(tfmt.WEEK, 8)
-            > tfmt.period_seconds(tfmt.MONTH, 1))
-    assert (tfmt.period_seconds(tfmt.QUARTER, 1)
-            < tfmt.period_seconds(tfmt.MONTH, 6))
 
 
 def test_freq_diff_pos():
@@ -186,43 +253,18 @@ def test_day_of_week_origin():
     assert date == '2021-08-09'
 
 
-def test_is_isodate():
+def test_is_our_date_fmt():
     """
     Test that we can determine if a string is an ISO-formatted date.
     """
     # test good date
-    assert tfmt.is_isodate('1992-01-01')
+    assert tfmt.is_our_date_fmt('1992-01-01')
     # test not at all date
-    assert not tfmt.is_isodate('hello')
+    assert not tfmt.is_our_date_fmt('hello')
     # test input a 13th month
-    assert not tfmt.is_isodate('1992-13-01')
-    # test input a 13th month
-    assert not tfmt.is_isodate('1992-01-32')
-
-
-def test_stripyear():
-    year = tfmt.stripyear('12-01-2021', '%m-%d-%Y')
-    assert year == '2021'
-
-
-def test_stripmonth():
-    month = tfmt.stripmonth('12-01-2021', '%m-%d-%Y')
-    assert month == '12'
-
-
-def test_stripmonth_zero_fill():
-    month = tfmt.stripmonth('2-01-2021', '%m-%d-%Y')
-    assert month == '02'
-
-
-def test_stripday():
-    day = tfmt.stripday('12-01-2021', '%m-%d-%Y')
-    assert day == '01'
-
-
-def test_stripday_zero_fill():
-    day = tfmt.stripday('12-1-2021', '%m-%d-%Y')
-    assert day == '01'
+    assert not tfmt.is_our_date_fmt('1992-13-01')
+    # test input a 32nd day
+    assert not tfmt.is_our_date_fmt('1992-01-32')
 
 
 def test_month_name_to_num_str():
