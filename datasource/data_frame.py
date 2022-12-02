@@ -64,6 +64,9 @@ VALID_ORIENTS = ['split', 'records', DEF_DF_JSON_ORIENT,
 
 ROW_WISE_RESULT_COL_NM = 'row-wise-result'
 
+# some nonsense pandas sticks at the beginning of some stats:
+CHARS_TO_TRIM = '\\t0\\n: '
+
 
 def sample_valid_close():
     return random.choice(VALID_CLOSED)
@@ -75,6 +78,14 @@ def is_valid_close(close):
 
 def is_valid_orient(orient):
     return orient in VALID_ORIENTS
+
+
+def clean_csv(csv_data: str):
+    """
+    Some of the pandas stats functions put nonsense at the start:
+    eliminate it.
+    """
+    return csv_data[len(CHARS_TO_TRIM):]
 
 
 class DataFrame():
@@ -288,23 +299,26 @@ class DataFrame():
 
     def calc_stats(self):
         stats = self.pd_df.describe()
-        return stats.to_csv(sep=STATS_SEP, index=INCLUDE_ROW_NAMES)
+        return clean_csv(stats.to_csv(sep=STATS_SEP, index=INCLUDE_ROW_NAMES))
 
     def calc_corrs(self):
         corr_df = self.pd_df.corr()
-        return corr_df.to_csv(sep=STATS_SEP, index=INCLUDE_ROW_NAMES)
+        return clean_csv(corr_df.to_csv(sep=STATS_SEP,
+                                        index=INCLUDE_ROW_NAMES))
 
     def calc_var(self):
         var_df = self.pd_df.var()
-        return var_df.to_csv(sep=STATS_SEP)
+        return clean_csv(var_df.to_csv(sep=STATS_SEP))
 
     def calc_skew(self):
         skew_df = self.pd_df.skew()
-        return skew_df.to_csv(sep=STATS_SEP, index=INCLUDE_ROW_NAMES)
+        return clean_csv(skew_df.to_csv(sep=STATS_SEP,
+                                        index=INCLUDE_ROW_NAMES))
 
     def calc_kurt(self):
         kurt_df = self.pd_df.kurt()
-        return kurt_df.to_csv(sep=STATS_SEP, index=INCLUDE_ROW_NAMES)
+        return clean_csv(kurt_df.to_csv(sep=STATS_SEP,
+                                        index=INCLUDE_ROW_NAMES))
 
     def format_dates(self, fmt):
         self.pd_df.index = self.pd_df.index.strftime(fmt)

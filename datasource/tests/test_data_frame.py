@@ -54,6 +54,11 @@ def test_make_test_dframe():
     assert isinstance(res, dfr.DataFrame)
 
 
+def test_clean_csv():
+    cleaned_csv = dfr.clean_csv(f'{dfr.CHARS_TO_TRIM} other text')
+    assert cleaned_csv == ' other text'
+
+
 def test_is_valid_close():
     for close in dfr.VALID_CLOSED:
         assert dfr.is_valid_close(close)
@@ -230,22 +235,23 @@ def test_calc_stats(new_dframe):
     assert dfr.STATS_SEP in stats
 
 
+"""
+For the next three tests, if there is no column name
+there will be no tab, so we can't look for that.
+"""
 def test_calc_var(new_dframe):
     var = new_dframe.calc_var()
     assert isinstance(var, str)
-    assert dfr.STATS_SEP in var
 
 
 def test_calc_skew(new_dframe):
     skew = new_dframe.calc_skew()
     assert isinstance(skew, str)
-    assert dfr.STATS_SEP in skew
 
 
 def test_calc_kurt(new_dframe):
     kurt = new_dframe.calc_kurt()
     assert isinstance(kurt, str)
-    assert dfr.STATS_SEP in kurt
 
 
 GOOD_CSV = StringIO(
