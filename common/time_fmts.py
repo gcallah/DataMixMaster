@@ -98,6 +98,15 @@ DATE_FMT_MAP = {
     MON_DAY_YEAR2: 'month number/day number/2 digit year',
 }
 
+# integer values for days of the week:
+MONDAY = 0
+TUESDAY = 1
+WEDNESDAY = 2
+THURSDAY = 3
+FRIDAY = 4
+SATURDAY = 5
+SUNDAY = 6
+
 
 def period_days(unit: str, freq=1) -> float:
     return freq * PERIOD_DAYS[unit]
@@ -279,14 +288,15 @@ def dow_diff(date1, date2):
     """
     Returns the number of days of the week between two dates.
     """
-    return dow_num(date2) - dow_num(date1)
+    return weekday(date2) - weekday(date1)
 
 
-def dow_num(date_str):
+def weekday(date_str):
     """
-    Returns an integer. Monday is 1. Sunday is 7.
+    Returns an integer, where Monday = 0 and Sunday = 6.
     """
-    return dt.datetime.strptime(date_str, OUR_DATE_FMT).isoweekday()
+    date = dt.date.fromisoformat(date_str)
+    return date.weekday()
 
 
 def np_dt_to_str(dt: np.datetime64):

@@ -17,6 +17,20 @@ BIG_ENOUGH = 2
 RAND_CHARS = ['a', 'v', '4', 'y', 'D', '#', '!', '0', 'W', 'A', 'm', '@', '3']
 ABS_ERROR_TOL = 1
 
+# These weekday values were looked up in an online day calculator.
+SOME_KNOWN_WEEKDAYS = {
+    '1959-04-21': tfmt.TUESDAY,
+    '1967-09-25': tfmt.MONDAY,
+    '1997-01-20': tfmt.MONDAY,
+    '1999-03-03': tfmt.WEDNESDAY,
+    '2000-05-24': tfmt.WEDNESDAY,
+}
+
+
+def test_weekday():
+    for date in SOME_KNOWN_WEEKDAYS:
+        assert tfmt.weekday(date) == SOME_KNOWN_WEEKDAYS[date]
+
 
 def test_period_days():
     assert tfmt.period_days(tfmt.DAY) == 1
