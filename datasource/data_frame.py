@@ -85,7 +85,10 @@ def clean_csv(csv_data: str):
     Some of the pandas stats functions put nonsense at the start:
     eliminate it.
     """
-    return csv_data[len(CHARS_TO_TRIM):]
+    if csv_data.startswith(CHARS_TO_TRIM):
+        return csv_data[len(CHARS_TO_TRIM):]
+    else:
+        return csv_data
 
 
 class DataFrame():
@@ -299,12 +302,11 @@ class DataFrame():
 
     def calc_stats(self):
         stats = self.pd_df.describe()
-        return clean_csv(stats.to_csv(sep=STATS_SEP, index=INCLUDE_ROW_NAMES))
+        return stats.to_csv(sep=STATS_SEP, index=INCLUDE_ROW_NAMES)
 
     def calc_corrs(self):
         corr_df = self.pd_df.corr()
-        return clean_csv(corr_df.to_csv(sep=STATS_SEP,
-                                        index=INCLUDE_ROW_NAMES))
+        return corr_df.to_csv(sep=STATS_SEP, index=INCLUDE_ROW_NAMES)
 
     def calc_var(self):
         var_df = self.pd_df.var()
