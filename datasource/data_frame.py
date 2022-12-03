@@ -310,17 +310,21 @@ class DataFrame():
 
     def calc_var(self):
         var_df = self.pd_df.var()
-        return clean_csv(var_df.to_csv(sep=STATS_SEP))
+        clean = clean_csv(var_df.to_csv(sep=STATS_SEP,
+                                        index=INCLUDE_ROW_NAMES))
+        return "Data\tVariance\n" + clean
 
     def calc_skew(self):
         skew_df = self.pd_df.skew()
-        return clean_csv(skew_df.to_csv(sep=STATS_SEP,
-                                        index=INCLUDE_ROW_NAMES))
+        clean = clean_csv(skew_df.to_csv(sep=STATS_SEP,
+                                         index=INCLUDE_ROW_NAMES))
+        return "Data\tSkew\n" + clean
 
     def calc_kurt(self):
         kurt_df = self.pd_df.kurt()
-        return clean_csv(kurt_df.to_csv(sep=STATS_SEP,
-                                        index=INCLUDE_ROW_NAMES))
+        clean = clean_csv(kurt_df.to_csv(sep=STATS_SEP,
+                                         index=INCLUDE_ROW_NAMES))
+        return "Data\tKurtosis\n" + clean
 
     def format_dates(self, fmt):
         self.pd_df.index = self.pd_df.index.strftime(fmt)
