@@ -274,7 +274,7 @@ def test_div_partial(new_dseries):
     So we're just going to pretend that this data came from a quarterly series,
     and see if we get the right values for each month.
     """
-    test_date = dt.datetime(2020, 2, 1)
+    test_date = dt.date(2020, 2, 1)
     rev_series = dsrs.div_partial(new_dseries, frq.MONTHLY,
                                   frq.Freq(frq.QUARTERLY),
                                   curr_date=test_date)

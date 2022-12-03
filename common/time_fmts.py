@@ -180,7 +180,11 @@ def portion_through_period(unit: str, curr_date=None):
     """
     if curr_date is None:
         curr_date = today()
-    delta = curr_date - beg_period(unit, 1)
+    elif isinstance(curr_date, dt.datetime):
+        curr_date = curr_date.date()
+    delta = curr_date - beg_period(unit, 1, curr_date)
+    print(f'{delta=}')
+    print(f'{period_days(unit, 1)=}')
     return delta.days / period_days(unit, 1)
 
 
@@ -224,7 +228,7 @@ def month2qtr_beg_month(month: int):
     return qtr2beg_month(month2qtr(month))
 
 
-def beg_period(unit: str, freq: int, date=None) -> dt.date:
+def beg_period(unit: str, freq: int, curr_date=None) -> dt.date:
     """
     Return the date beginning the period that "date" belongs to.
 
@@ -233,17 +237,17 @@ def beg_period(unit: str, freq: int, date=None) -> dt.date:
 
     `freq` looks like a useless parameter here!
     """
-    if not date:
-        date = today()
+    if not curr_date:
+        curr_date = today()
     if unit == YEAR:
-        beg = dt.date(date.year, 1, 1)
+        beg = dt.date(curr_date.year, 1, 1)
     elif unit == QUARTER:
-        month = month2qtr_beg_month(date.month)
-        beg = dt.date(date.year, month, 1)
+        month = month2qtr_beg_month(curr_date.month)
+        beg = dt.date(curr_date.year, month, 1)
     elif unit == MONTH:
-        beg = dt.date(date.year, date.month, 1)
+        beg = dt.date(curr_date.year, curr_date.month, 1)
     elif (unit == DAY) or (unit == WEEK):
-        beg = dt.date(date.year, date.month, date.day)
+        beg = dt.date(curr_date.year, curr_date.month, curr_date.day)
     else:
         raise ValueError(f'Bad unit for beg_period: {unit=}')
     return beg

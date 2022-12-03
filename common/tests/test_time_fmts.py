@@ -144,7 +144,7 @@ def test_month2qtr_beg_month():
 
 def test_beg_current_period_year():
     """
-    Test that we can get the beginning of the current period.
+    Test that we can get the beginning of the current year.
     """
     today = dt.date.today()
     assert tfmt.beg_period('Y', 1) == dt.date(today.year, 1, 1)
@@ -152,10 +152,18 @@ def test_beg_current_period_year():
 
 def test_beg_current_period_month():
     """
-    Test that we can get the beginning of the current period.
+    Test that we can get the beginning of the current month.
     """
     today = dt.date.today()
     assert tfmt.beg_period('M', 1) == dt.date(today.year, today.month, 1)
+
+
+def test_beg_other_period_qtr():
+    """
+    Test that we can get the beginning of an arbitrary quarter.
+    """
+    td = dt.date(1917, 2, 15)
+    assert tfmt.beg_period('Q', 1, curr_date=td) == dt.date(td.year, 1, 1)
 
 
 def test_period_conv_factor_y2d():
