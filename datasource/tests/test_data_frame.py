@@ -59,11 +59,6 @@ def test_clean_csv():
     assert cleaned_csv == ' other text'
 
 
-def test_clean_csv_nothing_to_clean():
-    cleaned_csv = dfr.clean_csv(f'Nothing to trim here!')
-    assert cleaned_csv == 'Nothing to trim here!'
-
-
 def test_is_valid_close():
     for close in dfr.VALID_CLOSED:
         assert dfr.is_valid_close(close)

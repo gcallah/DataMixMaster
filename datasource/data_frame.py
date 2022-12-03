@@ -65,7 +65,7 @@ VALID_ORIENTS = ['split', 'records', DEF_DF_JSON_ORIENT,
 ROW_WISE_RESULT_COL_NM = 'row-wise-result'
 
 # some nonsense pandas sticks at the beginning of some stats:
-CHARS_TO_TRIM = '\\t0\\n: '
+CHARS_TO_TRIM = '\t0\n'
 
 
 def sample_valid_close():
@@ -85,10 +85,7 @@ def clean_csv(csv_data: str):
     Some of the pandas stats functions put nonsense at the start:
     eliminate it.
     """
-    if csv_data.startswith(CHARS_TO_TRIM):
-        return csv_data[len(CHARS_TO_TRIM):]
-    else:
-        return csv_data
+    return csv_data[len(CHARS_TO_TRIM):]
 
 
 class DataFrame():
@@ -310,8 +307,10 @@ class DataFrame():
 
     def calc_var(self):
         var_df = self.pd_df.var()
-        clean = clean_csv(var_df.to_csv(sep=STATS_SEP,
-                                        index=INCLUDE_ROW_NAMES))
+        dirty_csv = var_df.to_csv(sep=STATS_SEP, index=INCLUDE_ROW_NAMES)
+        print(f'{dirty_csv=}')
+        clean = clean_csv(dirty_csv)
+        print(f'{clean=}')
         return "Data\tVariance\n" + clean
 
     def calc_skew(self):
