@@ -15,6 +15,12 @@ def test_get_valid_sources():
     assert len(sources) > 0
 
 
+def test_get_source_map():
+    sources = adder.get_source_map()
+    assert isinstance(sources, dict)
+    assert len(sources) > 0
+
+
 def test_get_form_flds():
     sources = adder.get_valid_sources()
     form_flds = adder.get_form_flds(choice(sources))  # pick a random source
