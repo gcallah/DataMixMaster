@@ -267,19 +267,23 @@ def test_div_completed(new_dseries):
                                               tfmt.MONTHS_PER_QTR)
 
 
-@pytest.mark.skip('Cannot figure out how to make this pass!')
+# @pytest.mark.skip('Cannot figure out how to make this pass!')
 def test_div_partial(new_dseries):
     """
     This function is called after the series has already been chopped up.
     So we're just going to pretend that this data came from a quarterly series,
     and see if we get the right values for each month.
+    We're going to check for a very rough approximation in the result, since
+    pandas will move the dates in the data series around at its own whim.
+    NB: If you change the values in the data set, you may have to change the
+    tolerance in the pytest approximation!
     """
-    test_date = dt.date(2020, 2, 1)
+    test_date = dt.date(2020, 2, 27)
     rev_series = dsrs.div_partial(new_dseries, frq.MONTHLY,
                                   frq.Freq(frq.QUARTERLY),
                                   curr_date=test_date)
-    print(f'{rev_series=}')
-    # for i in range(len(dsrs.TEST_DATA_LIST)):
-    #     assert rev_series[i] == pytest.approx(new_dseries[i] /
-    #                                           tfmt.MONTHS_PER_QTR)
-    assert False
+    rough_portion_through = 2 / 3  # We're about 2/3 of the way through the qtr
+    rough_result_adj = (1 / tfmt.MONTHS_PER_QTR) / rough_portion_through
+    for i in range(len(dsrs.TEST_DATA_LIST)):
+        assert rev_series[i] == pytest.approx(new_dseries[i] *
+                                              rough_result_adj, .1)

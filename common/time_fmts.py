@@ -174,17 +174,15 @@ def period_conv_factor(old_unit: str,
 
 def portion_through_period(unit: str, curr_date=None):
     """
-    Returns the portion "today" is through the time period.
-
-    For example, if "today" is halfway through the year, return 0.5.
+    Returns the portion curr_date is through the time period.
+    For example, if curr_date is halfway through the year, return 0.5.
+    We will default to today if there is no curr_date.
     """
     if curr_date is None:
         curr_date = today()
     elif isinstance(curr_date, dt.datetime):
         curr_date = curr_date.date()
-    delta = curr_date - beg_period(unit, 1, curr_date)
-    print(f'{delta=}')
-    print(f'{period_days(unit, 1)=}')
+    delta = curr_date - beg_period(unit, 1, curr_date=curr_date)
     return delta.days / period_days(unit, 1)
 
 
