@@ -54,7 +54,7 @@ def test_from_json():
     assert isinstance(colmn, col.Col)
 
 
-def test_bad_type():
+def test_set_bad_type():
     """
     Is a junk type rejected?
     """
@@ -62,10 +62,18 @@ def test_bad_type():
         TEST_COL.set_type("Blah blah blah")
 
 
-def test_good_type():
+def test_set_good_type():
     """
     Is a good type not rejected?
     If it is, this will blow up.
     """
     good_type = random.choice(col.get_valid_types())
     TEST_COL.set_type(good_type)
+
+
+def test_retype():
+    """
+    I don't want to passing data frames into this test suite, so for now we
+    can't really test this.
+    """
+    pass

@@ -76,13 +76,15 @@ def distance(dtype, freq, series: pd.Series) -> float or None:
     """
     Determine how "far away" some column is from matching what we want for
     a key.
+    All of our actual dtypes are time series. We will just ignore the other
+    possible types for now.
     """
     if dtype == dtyp.TIME_SERIES:
         return time_series_dist(freq, series)
     elif dtype == dtyp.GEOGRAPHIC:
-        return postal_code_dist(series)
+        return None
     elif dtype == dtyp.AGE:
-        return age_dist(series)
+        return None
     else:
         return None
 
@@ -113,34 +115,3 @@ def time_series_dist(freq: str, series: pd.Series) -> float or None:
     period = np.timedelta64(n, p)
     dists = abs(delta / period) - 1
     return abs(dists.mean())
-
-
-def postal_code_dist(series: pd.Series):
-    """
-    U.S. Postal codes are either five digits or ten digits w/ dash.
-    If it matches this criterion, return 0, else None.
-    """
-    try:
-        is_zip = series.apply(lambda x: x is None or len(x) == 5
-                              or (len(x) == 10 and '-' in x)).all()
-    except TypeError:  # raised if len(...) does not apply
-        return None
-    if is_zip:
-        return 0
-    return None
-
-
-def age_dist(freq: str, series: pd.Series) -> float or None:
-    """
-    This calculates how far the data series is from the ideal age series
-    which has each unit 1 apart.
-    """
-    try:
-        int_series = series.astype('int64')
-    except (ValueError, TypeError):
-        # can't convert; therefore column probably isn't the primary key
-        return None
-    # from each element of the series subtract the next element
-    delta = int_series.subtract(int_series.shift(-1))
-    dists = delta - int(freq[tfmt.FREQ_LOC])
-    return dists.mean()

@@ -85,6 +85,12 @@ def from_dict(source: str, flds: dict) -> list:
     return SOURCE_FUNCS[source][FROM_JSON](flds)
 
 
+def extract_auth_key(form_flds):
+    auth_key = form_flds[AUTH_KEY]
+    del form_flds[AUTH_KEY]
+    return auth_key
+
+
 def nb_interface():
     """
     This will help us set up an instance from a notebook.
@@ -97,8 +103,7 @@ def nb_interface():
         if isinstance(form_flds[fld], str):
             # allow newlines in input:
             form_flds[fld] = form_flds[fld].replace('\\n', '\n')
-    auth_key = form_flds[AUTH_KEY]
-    del form_flds[AUTH_KEY]
+    auth_key = extract_auth_key(form_flds)
     new_dsrc = from_dict(source, form_flds)
     print(new_dsrc)
     y_n = input('If the data source looks OK, press "y".')

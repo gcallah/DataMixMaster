@@ -43,6 +43,16 @@ def new_dframe():
                          index=deepcopy(dfr.TEST_DATE_INDEX))
 
 
+@pytest.fixture(scope='function')
+def new_dframe2():
+    """
+    Just a dupe of the above to test ==
+    """
+    return dfr.DataFrame(cols=[dfr.TEST_COL_NM],
+                         data=[dfr.TEST_DFR_VAL1, dfr.TEST_DFR_VAL2],
+                         index=deepcopy(dfr.TEST_DATE_INDEX))
+
+
 def test_make_test_dframe():
     """
     How to make a test data frame.
@@ -52,6 +62,14 @@ def test_make_test_dframe():
                                data=[[dfr.TEST_DFR_VAL1, dfr.TEST_DFR_VAL2],
                                      [dfr.TEST_DFR_VAL1, dfr.TEST_DFR_VAL2]])
     assert isinstance(res, dfr.DataFrame)
+
+
+def test_data_frame_eq(new_dframe, new_dframe2):
+    assert new_dframe == new_dframe2
+
+
+def test_data_frame_not_eq(new_dframe, new_dframe_w_nan):
+    assert not new_dframe == new_dframe_w_nan
 
 
 def test_clean_csv():
