@@ -44,6 +44,19 @@ def add_stats_for_api(api_id: str):
     return dbc.insert_doc(db_nm, API_STATS_COLLECT, new_stats_dict(api_id))
 
 
+def update_stats_for_api(api_id: str, error=False):
+    """
+    We will update an API.
+    Always increment access count.
+    If error is True, update both error counts.
+    If error is False, zero out consecutive errors.
+    """
+    db_nm = dbc.setup_connection(dbc.API_DB)
+    stats = dbc.fetch_one(db_nm, API_STATS_COLLECT, {API_ID: api_id})
+    print(f'{stats =}')
+    # return dbc.insert_doc(db_nm, API_STATS_COLLECT, new_stats_dict(api_id))
+
+
 def del_stats_for_api(api_id: str):
     """
     We will delete an API from the stats.
