@@ -23,14 +23,14 @@ def new_dseries():
 
 
 def test_good_init():
-    new_dseries = dsrs.DataSeries(dsrs.TEST_SERIES)
-    assert isinstance(new_dseries, dsrs.DataSeries)
+    dseries = dsrs.DataSeries(dsrs.TEST_SERIES)
+    assert isinstance(dseries, dsrs.DataSeries)
 
 
 @pytest.mark.skip('Must figure out what can make pandas fail here!')
 def test_bad_init():
     with pytest.raises(TypeError):
-        new_dseries = dsrs.DataSeries(17)
+        dsrs.DataSeries(17)
 
 
 def test_is_valid_sampling_func():

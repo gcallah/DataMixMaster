@@ -29,7 +29,6 @@ def api():
     apis.del_api(apis.TEST_API_ID)
 
 
-# @pytest.mark.skip("Cat code checking not working yet.")
 def test_create_api_bad_cat():
     """
     Test creating an API with a bad cat code.
@@ -114,12 +113,23 @@ def test_fetch_APIs_by_subset_as_dict(api):
 
 def test_search_APIs(api):
     """
-    See if we can search using regex. First look for whole string,
-    then a portion, then nonsense.
+    See if we can search using regex. Look for whole string.
     """
     api_list = apis.search_APIs(apis.TEST_API_NM)
     assert len(api_list) >= 1
+
+
+def test_search_APIs_partial(api):
+    """
+    See if we can search using regex. Look for part of a string.
+    """
     api_list = apis.search_APIs(apis.TEST_API_NM[2:6])
     assert len(api_list) >= 1
+
+
+def test_search_APIs_bad_str():
+    """
+    Assert we don't match bad API names.
+    """
     api_list = apis.search_APIs(GARBAGE_API_NM)
     assert len(api_list) == 0

@@ -219,7 +219,7 @@ def rename(db_nm: str, collect_nm: str, nm_map: dict):
                                {'$rename': nm_map})
 
 
-def insert_doc(db_nm, collect_nm, doc):
+def insert_doc(db_nm: str, collect_nm: str, doc: dict):
     """
     Returns the str() of the inserted ID, or None on failure.
     """
