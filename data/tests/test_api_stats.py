@@ -50,6 +50,19 @@ def test_update_stats_for_api_w_error(api, stats):
     assert new_stats[astats.CONSEC_ERRORS] == 1
 
 
+def test_update_stats_for_api_first_time(api):
+    """
+    Make sure that we add the stats record if it's not already in the DB.
+    We first make sure the stats are in the DB, then we do an update, and then
+    make sure they are subsequently in the DB.
+    (We don't use the `stats` fixture so that there are not stats for this API.
+    """
+    assert not astats.stats_exist_for_api(apis.TEST_API_ID)
+    astats.update_stats_for_api(apis.TEST_API_ID)
+    assert astats.stats_exist_for_api(apis.TEST_API_ID)
+    astats.del_stats_for_api(apis.TEST_API_ID)
+
+
 def test_fetch_stats_for_api(api, stats):
     assert astats.fetch_stats_for_api(apis.TEST_API_ID) is not None
 

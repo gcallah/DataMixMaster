@@ -51,13 +51,17 @@ def fetch_stats_for_api(api_id: str):
 
 def update_stats_for_api(api_id: str, error=False):
     """
-    We will update an API.
+    We will update an API's stats.
+    If it has no stats, add them to the DB.
     Always increment access count.
     If error is True, update both error counts.
     If error is False, zero out consecutive errors.
     """
     db_nm = dbc.setup_connection(dbc.API_DB)
-    prev_totals = dbc.fetch_one(db_nm, API_STATS_COLLECT, {API_ID: api_id})
+    prev_totals = fetch_stats_for_api(api_id)
+    if not prev_totals:
+        add_stats_for_api(api_id)
+        prev_totals = fetch_stats_for_api(api_id)
     update_dict = {}
     update_dict[FETCHES] = prev_totals[FETCHES] + 1
     if error:
@@ -65,7 +69,6 @@ def update_stats_for_api(api_id: str, error=False):
         update_dict[CONSEC_ERRORS] = prev_totals[CONSEC_ERRORS] + 1
     else:
         update_dict[CONSEC_ERRORS] = 0
-    print(f'{update_dict=}')
     return dbc.update_doc(db_nm, API_STATS_COLLECT,
                           {API_ID: api_id}, update_dict)
 
