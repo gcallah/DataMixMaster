@@ -25,6 +25,39 @@ def stats():
     astats.del_stats_for_api(apis.TEST_API_ID)
 
 
+def test_update_stats_for_api(api, stats):
+    """
+    Fetches are 0 when we create the stats, so should be one after update.
+    Since we aren't setting the error flag, the error totals should still be
+    zero.
+    """
+    astats.update_stats_for_api(apis.TEST_API_ID)
+    new_stats = astats.fetch_stats_for_api(apis.TEST_API_ID)
+    assert new_stats[astats.FETCHES] == 1
+    assert new_stats[astats.ERRORS] == 0
+    assert new_stats[astats.CONSEC_ERRORS] == 0
+
+
+def test_update_stats_for_api_w_error(api, stats):
+    """
+    Fetches are 0 when we create the stats, so should be one after update.
+    Since we are setting the error flag, the error totals should be 1.
+    """
+    astats.update_stats_for_api(apis.TEST_API_ID, error=True)
+    new_stats = astats.fetch_stats_for_api(apis.TEST_API_ID)
+    assert new_stats[astats.FETCHES] == 1
+    assert new_stats[astats.ERRORS] == 1
+    assert new_stats[astats.CONSEC_ERRORS] == 1
+
+
+def test_fetch_stats_for_api(api, stats):
+    assert astats.fetch_stats_for_api(apis.TEST_API_ID) is not None
+
+
+def test_fetch_stats_for_bad_api(api, stats):
+    assert astats.fetch_stats_for_api(BAD_API_ID) is None
+
+
 def test_fetch_API_stats(api, stats):
     all_stats = astats.fetch_API_stats()
     assert len(all_stats) > 0
