@@ -925,7 +925,7 @@ class APIData(Resource):
                 raise wz.NotFound(f'No data for {api_id=}')
             return {"API data": data}
         except Exception:  # probably external API down or somefin'
-            raise wz.ServiceUnavailable('This service is '
+            raise wz.ServiceUnavailable('This data is '
                                         + 'temporarily unavailable.')
 
 
@@ -997,7 +997,7 @@ class CreateReport(Resource):
         except APINotFoundError:
             raise wz.NotFound('One or more data source is not found.')
         except Exception:  # probably external API down or somefin'
-            raise wz.ServiceUnavailable('This service is '
+            raise wz.ServiceUnavailable('This data is '
                                         + 'temporarily unavailable.')
 
 

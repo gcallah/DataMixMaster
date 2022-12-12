@@ -2,6 +2,8 @@
 import common.log as lg
 
 import data.apis as db_api
+import data.api_stats as astats
+
 import datasource.data_repos.data_repo as repo
 
 import datasource.data_source as dsrc
@@ -219,7 +221,10 @@ def get_data_source_data(api_id: str, data_src=None) -> dict:
     if not data_src:
         return None
     else:
-        return data_src.get_data()
+        data = data_src.get_data()
+        error = not data
+        astats.update_stats_for_api(api_id, error=error)
+        return data
 
 
 def get_data_sources(cat_code=None, subset=None):

@@ -60,6 +60,7 @@ def update_stats_for_api(api_id: str, error=False):
     db_nm = dbc.setup_connection(dbc.API_DB)
     prev_totals = fetch_stats_for_api(api_id)
     if not prev_totals:
+        # first time: create stats, then update them.
         add_stats_for_api(api_id)
         prev_totals = fetch_stats_for_api(api_id)
     update_dict = {}
