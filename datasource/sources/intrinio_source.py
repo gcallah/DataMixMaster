@@ -3,7 +3,7 @@ This is our class that describes Intrinio data sources.
 """
 import common.form_filler as ff
 import datasource.data_source as dsrc
-import datasource.json_source as jsrc
+import datasource.sources.json_source as jsrc
 from datasource.data_source import NAME, APISUBSET, CREATOR, SourceColSet
 from datasource.data_source import API_ID, CITE, COLS, DOMAIN, DOM_DEFAULT
 from datasource.data_source import URL, COL_HDR_PATH, DATA_PATH, DATA_KIND

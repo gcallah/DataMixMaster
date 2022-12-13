@@ -1,7 +1,7 @@
 import pytest
 
-import datasource.csv_source as csrc
 import datasource.data_source as dsrc
+import datasource.sources.csv_source as csrc
 
 bad_json = dsrc.GOOD_DSRC_JSON.copy()
 bad_json[csrc.HDR_LINE_NO] = {}  # any non-int will do!

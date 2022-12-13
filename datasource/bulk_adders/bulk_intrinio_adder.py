@@ -6,7 +6,7 @@ We will refine this as it proves useful.
 import os
 
 import datasource.ds_adder as dadd
-import datasource.intrinio_source as isrc
+import datasource.sources.intrinio_source as isrc
 
 AUTH_KEY = dadd.AUTH_KEY
 

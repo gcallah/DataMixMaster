@@ -1,7 +1,7 @@
 import pytest
 
 from datasource.data_source import URL
-import datasource.ncei_source as nsrc
+import datasource.sources.ncei_source as nsrc
 
 
 def test_init_ncei_source():

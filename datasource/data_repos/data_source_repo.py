@@ -7,10 +7,10 @@ import data.api_stats as astats
 import datasource.data_repos.data_repo as repo
 
 import datasource.data_source as dsrc
-import datasource.wbank_source as wsrc
-import datasource.fred_source as fsrc
-import datasource.intrinio_source as isrc
-import datasource.ncei_source as nsrc
+import datasource.sources.wbank_source as wsrc
+import datasource.sources.fred_source as fsrc
+import datasource.sources.intrinio_source as isrc
+import datasource.sources.ncei_source as nsrc
 import datasource.csv_file as csrc
 
 

@@ -1,6 +1,6 @@
 import pytest
 
-import datasource.fred_source as fsrc
+import datasource.sources.fred_source as fsrc
 
 
 def test_good_fsrc_init():

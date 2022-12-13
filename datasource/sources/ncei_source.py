@@ -6,7 +6,7 @@ from random import randint
 import common.form_filler as ff
 import datasource.primary_key as pk
 import datasource.data_source as dsrc
-import datasource.csv_source as csvsrc
+import datasource.sources.csv_source as csvsrc
 from datasource.data_source import CREATOR, URL, APISUBSET
 from datasource.data_source import KEY_TYPE, CITE
 

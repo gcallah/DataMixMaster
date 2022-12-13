@@ -11,7 +11,7 @@ import data.auth as auth
 
 import datasource.data_source as dsrc
 import datasource.file_loader as fldr
-import datasource.csv_source as csvsrc
+import datasource.sources.csv_source as csvsrc
 
 # Constants for importing CSV files.
 BIG_NUM = 1000000000000

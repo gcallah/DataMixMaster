@@ -7,7 +7,7 @@ import datasource.country as cnt
 import datasource.data_repos.country_repo as crepo
 import datasource.domain as dom
 import datasource.data_source as dsrc
-import datasource.json_source as jsrc
+import datasource.sources.json_source as jsrc
 import datasource.url_loader as uldr
 
 

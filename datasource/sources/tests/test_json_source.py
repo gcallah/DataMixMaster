@@ -1,7 +1,7 @@
 import pytest
 
-import datasource.json_source as jsrc
 import datasource.data_source as dsrc
+import datasource.sources.json_source as jsrc
 
 
 def test_json_init():

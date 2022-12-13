@@ -1,6 +1,6 @@
 import pytest
 
-import datasource.intrinio_source as isrc
+import datasource.sources.intrinio_source as isrc
 
 
 def test_good_isrc_init():

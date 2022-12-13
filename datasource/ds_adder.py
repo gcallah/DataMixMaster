@@ -5,10 +5,10 @@ This module supports adders outside this package adding APIs.
 
 import common.form_filler as ff
 import datasource.data_source as dsrc
-import datasource.fred_source as fsrc
-import datasource.intrinio_source as isrc
-import datasource.ncei_source as nsrc
-import datasource.wbank_source as wsrc
+import datasource.sources.fred_source as fsrc
+import datasource.sources.intrinio_source as isrc
+import datasource.sources.ncei_source as nsrc
+import datasource.sources.wbank_source as wsrc
 import datasource.csv_file as csrc
 
 
