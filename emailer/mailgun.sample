@@ -1,0 +1,9 @@
+def send_simple_message():
+	return requests.post(
+		"https://api.mailgun.net/v3/sandbox4c0c5bade4d149a89f05e8c0a3923e7e.mailgun.org/messages",
+		auth=("api", "40cddc1415e0b82166874bcab98a8c99-48d7d97c-9b7f03e5"),
+		data={"from": "Mailgun Sandbox <postmaster@sandbox4c0c5bade4d149a89f05e8c0a3923e7e.mailgun.org>",
+			"to": "Eugene J Callahan <gcallah@mac.com>",
+			"subject": "Hello Eugene J Callahan",
+			"text": "Congratulations Eugene J Callahan, you just sent an email with Mailgun!  You are truly awesome!"})
+
