@@ -14,7 +14,7 @@ source /home/$PA_USER/.virtualenvs/$VENV/bin/activate
 echo "Install packages"
 pip install --upgrade -r requirements.txt
 
-echo "Going to reboot the webserver"
+echo "Going to reboot the webserver for $PA_DOMAIN"
 pa_reload_webapp.py $PA_DOMAIN
 
 touch reboot
