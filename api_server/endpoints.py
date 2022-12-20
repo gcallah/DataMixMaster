@@ -900,9 +900,13 @@ class APIDates(Resource):
         latest_end = None
         for dsrc_id in args[prms.API_IDS].split(','):
             start_date = dsrc_repo.get_ds_start_date(dsrc_id)
+            if start_date is None:
+                continue
             if earliest_start is None or start_date < earliest_start:
                 earliest_start = start_date
             end_date = dsrc_repo.get_ds_end_date(dsrc_id)
+            if end_date is None:
+                continue
             if latest_end is None or end_date > latest_end:
                 latest_end = end_date
         return {DATE_RANGE_NM:
@@ -993,6 +997,7 @@ class CreateReport(Resource):
         """
         try:
             args = acmn.get_args_from_req(request)
+            print(f'Running query with {args=}')
             return rq.handle_fetch_req(args)
         except APINotFoundError:
             raise wz.NotFound('One or more data source is not found.')
