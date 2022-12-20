@@ -31,6 +31,26 @@ TEST_COL_NM = ds.TEST_COL_NM
 
 
 @pytest.fixture(scope='function')
+def new_qtrly_dset():
+    return ds.make_test_dset(
+        col_nms=[TEST_COL_NM],
+        data=[3],
+        start_date='2020-02-15',
+        freq=frq.QUARTERLY,
+    )
+
+
+@pytest.fixture(scope='function')
+def new_yearly_dset():
+    return ds.make_test_dset(
+        col_nms=[TEST_COL_NM],
+        data=[24],
+        start_date='2020-03-15',
+        freq=frq.ANNUALLY,
+    )
+
+
+@pytest.fixture(scope='function')
 def new_date_shift_dset():
     return ds.make_test_dset(
         col_nms=[TEST_COL_NM],
@@ -166,29 +186,26 @@ def test_floor_month():
     assert dset.is_date_in_index('2020-02-01')
 
 
-def test_floor_year():
+def test_floor_year(new_yearly_dset):
     """
     See if we bring year to its `floor` properly.
     """
-    dset = ds.make_test_dset(
-        col_nms=[TEST_COL_NM],
-        data=[24],
-        start_date='2020-03-15',
-        freq=frq.ANNUALLY,
-    )
-    dset.floor()
-    assert dset.is_date_in_index(ds.TEST_START_DATE)
+    new_yearly_dset.floor()
+    assert new_yearly_dset.is_date_in_index(ds.TEST_START_DATE)
 
 
-def test_floor_quarter():
-    dset = ds.make_test_dset(
-        col_nms=[TEST_COL_NM],
-        data=[3],
-        start_date='2020-02-15',
-        freq=frq.QUARTERLY,
-    )
-    dset.floor()
-    assert dset.is_date_in_index(ds.TEST_START_DATE)
+def test_floor_quarter(new_qtrly_dset):
+    new_qtrly_dset.floor()
+    assert new_qtrly_dset.is_date_in_index(ds.TEST_START_DATE)
+
+
+def test_check_one_freq(new_yearly_dset):
+    assert ds.check_one_freq([new_yearly_dset, new_yearly_dset])
+
+
+def test_check_not_one_freq(new_qtrly_dset, new_yearly_dset):
+    with pytest.raises(ValueError):
+        ds.check_one_freq([new_qtrly_dset, new_yearly_dset])
 
 
 def test_to_json(new_dset):

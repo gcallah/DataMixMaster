@@ -456,6 +456,12 @@ class DataSet(object):
     def get_data(self):
         return self.dframe
 
+    def get_data_type(self):
+        """
+        Time series, geographical, etc.
+        """
+        return self.dtype
+
     def set_title(self, new_title):
         """
         Why does this return self?
@@ -1111,6 +1117,47 @@ def concat(dss: List[DataSet]) -> DataSet:
     )
 
 
+"""
+These next two funcxtions should be merged into a common
+`check_all_match()` function.
+"""
+
+
+def check_one_data_type(data_sets):
+    first_data_type = data_sets[0].get_data_type()
+    for dset in data_sets:
+        if first_data_type != dset.get_data_type():
+            raise ValueError('Data type mismatch between '
+                             + f'{data_sets[0].get_name()} '
+                             + f'and {dset.get_name()}: '
+                             + f'{first_data_type} != '
+                             + f'{dset.get_data_type()} ')
+    return True
+
+
+def check_one_freq(data_sets):
+    first_freq = data_sets[0].get_freq()
+    for dset in data_sets:
+        if first_freq != dset.get_freq():
+            raise ValueError('Frequency mismatch between '
+                             + f'{data_sets[0].get_name()} '
+                             + f'and {dset.get_name()}: '
+                             + f'{first_freq} != '
+                             + f'{dset.get_freq()} ')
+    return True
+
+
+def validate_join(data_sets: List[DataSet]):
+    """
+    Validate that all the to-be-joined data sets have
+    the same data type, freq, and a common index.
+    """
+    check_one_data_type(data_sets)
+    check_one_freq(data_sets)
+    if no_common_index(data_sets):
+        raise NotImplementedError("This join is not yet implemented.")
+
+
 def join_cols(data_sets: List[DataSet]) -> DataSet:
     """
     Joins any number datasets of like dtype and freq.
@@ -1127,26 +1174,8 @@ def join_cols(data_sets: List[DataSet]) -> DataSet:
     """
     if len(data_sets) == 1:
         return data_sets[0]
-    _validate_join(data_sets)
+    validate_join(data_sets)
     return functools.reduce(merge_dsets, data_sets)
-
-
-def _validate_join(data_sets: List[DataSet]):
-    """
-    Validate that all the to-be-joined data sets have like dtype and freq.
-    """
-    dtype = data_sets[0].dtype
-    freq = data_sets[0].freq
-    if any(dtype != dset.dtype for dset in data_sets):
-        names = [dset.name for dset in data_sets]
-        raise ValueError(f"Could not join the DataSets {names} due to"
-                         "mismatch in dtypes.")
-    if any(freq != dset.freq for dset in data_sets):
-        names = [dset.name for dset in data_sets]
-        raise ValueError(f"Could not join DataSets {names} due to "
-                         "mismatch in freq.")
-    if _no_common_index(data_sets):
-        raise NotImplementedError("This join is not yet implemented.")
 
 
 def merge_dsets(ds1: DataSet,
@@ -1162,7 +1191,7 @@ def merge_dsets(ds1: DataSet,
         _get_merge_name(ds1, ds2),
         dframe,
         ds1.freq,
-        descr=_get_merge_descr(ds1, ds2),
+        descr=get_merge_descr(ds1, ds2),
         dtype=ds1.dtype,
         our_hdrs=None,
         api_resp_hdrs=None,
@@ -1198,14 +1227,15 @@ def _get_merge_name(ds1: DataSet, ds2: DataSet):
     return ds1.name
 
 
-def _get_merge_descr(ds1: DataSet, ds2: DataSet):
+def get_merge_descr(ds1: DataSet, ds2: DataSet):
+    descr = ds1.descr
     if ds1.descr != ds2.descr:
-        return f'{ds1.descr} + {ds2.descr}'
-    return ds1.descr
+        descr += f' + {ds2.descr}'
+    return descr
 
 
-def _no_common_index(dss: List[DataSet]) -> bool:
-    indices = [dset.get_index() for dset in dss]
+def no_common_index(dsets: List[DataSet]) -> bool:
+    indices = [dset.get_index() for dset in dsets]
     shared_idx = functools.reduce(
         lambda idx, other_idx: idx.intersection(other_idx),
         indices

@@ -8,12 +8,12 @@ import emailer.send as sm
 
 PW_RESET_SENDER = os.getenv('PW_RESET_SENDER')
 PW_RESET_SENDER_PW = os.getenv('PW_RESET_SENDER_PW')
+SMTP_SERV_HOST = os.getenv('SMTP_SERV_HOST')
+print(f'{SMTP_SERV_HOST=}')
+SMTP_USER_NAME=os.getenv('SMTP_USER_NAME')
 
 BASE_URL = 'https://www.koukoudata.com/reset_password'
-PW_RES_SUBJ = 'Reset Your KouKou Password'
-# temporarily set a default to get through testing this:
-SMTP_SERV_HOST = os.getenv('SMTP_SERV_HOST', 'smtp.office365.com')
-print(f'{SMTP_SERV_HOST=}')
+PW_RES_SUBJ = 'Reset Your DataMixMaster Password'
 
 
 def send_pw_reset(
