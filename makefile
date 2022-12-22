@@ -60,15 +60,15 @@ github:
 staging: all_tests github
 
 # Prod we must deploy ourselves (for now).
-prod: all_tests github
+prod_deploy: github
 	./deploy.sh prod
+
+prod: all_tests prod_deploy
 
 # just a shortcut:
 staging: staging_deploy
 
 staging_deploy: all_tests github
-
-prod_deploy: all_tests github
 	./deploy.sh prod
 
 db_bkup:

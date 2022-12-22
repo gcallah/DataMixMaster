@@ -28,8 +28,9 @@ else
         PA_DOMAIN="athenakoukou.pythonanywhere.com"
     fi
 fi
-echo $PROJ_DIR
-echo $PA_DOMAIN
+echo "Project dir = $PROJ_DIR"
+echo "PA domain = $PA_DOMAIN"
+echo "Virtual env = $VENV"
 
 if [ -z "$2" ]
 then
