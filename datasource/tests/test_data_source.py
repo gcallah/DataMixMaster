@@ -25,7 +25,7 @@ def test_source_col_init():
 
 
 def test_bad_nm_source_col_init():
-    with pytest.raises(Exception):
+    with pytest.raises(ValueError):
         source_col = dsrc.SourceCol(3.14)
 
 
