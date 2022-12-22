@@ -1,0 +1,2 @@
+{"_id":{"$oid":"63a4746b505f0c9550430142"},"query":{"title":"None","api_ids":"CZE.NE.GDI.STKB.CD,CHL.NE.GDI.STKB.CD,136","fmt":"json","page":"None","freq":"1D","sort":"asc","missing-data":"REMOVE"},"date":"2022-12-22"}
+{"_id":{"$oid":"63a474878bab94acbd430142"},"query":{"title":"None","api_ids":"CZE.NE.GDI.STKB.CD,CHL.NE.GDI.STKB.CD,136","fmt":"json","page":"None","freq":"1D","sort":"asc","missing-data":"REMOVE"},"date":"2022-12-22"}
