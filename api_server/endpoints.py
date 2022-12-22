@@ -31,9 +31,10 @@ from common.log import log_info
 
 import data.apis as apis
 import data.auth as auth
-import data.utils.api_summary as apisum
+import data.queries as qrys
 import data.reports as rpts
 import data.users as usr
+import data.utils.api_summary as apisum
 
 import datasource.domain as dom
 import datasource.freq as frq
@@ -997,7 +998,7 @@ class CreateReport(Resource):
         """
         try:
             args = acmn.get_args_from_req(request)
-            print(f'Running query with {args=}')
+            qrys.add_query(args)
             return rq.handle_fetch_req(args)
         except APINotFoundError:
             raise wz.NotFound('One or more data source is not found.')
