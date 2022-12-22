@@ -1,7 +1,7 @@
 #!/bin/bash
 # This shell script deploys a new version to a server.
 
-PROD_DIRS=APIMixMasterProd
+PROD_DIRS=DataMixMasterProd
 STAGING_DIRS=DataMixMasterStaging
 
 if [ -z "$PA_PWD" ]
