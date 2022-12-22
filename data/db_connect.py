@@ -5,8 +5,9 @@ import os
 import json
 import pymongo as pm
 from bson.objectid import ObjectId
-import common.log as lg
 import common.env_utils as envu
+import common.log as lg
+import common.time_fmts as tfmt
 from pymongo.server_api import ServerApi
 import bson.json_util as bsutil
 
@@ -44,6 +45,7 @@ PA_SETTINGS = {
 }
 
 MONGO_ID_NM = '_id'
+DATE = 'date'
 
 REMOTE = "0"
 LOCAL = "1"
@@ -219,10 +221,13 @@ def rename(db_nm: str, collect_nm: str, nm_map: dict):
                                {'$rename': nm_map})
 
 
-def insert_doc(db_nm: str, collect_nm: str, doc: dict):
+def insert_doc(db_nm: str, collect_nm: str, doc: dict, with_date=False):
     """
     Returns the str() of the inserted ID, or None on failure.
+    `with_date=True` adds the current date to any inserted doc.
     """
+    if with_date:
+        doc[DATE] = str(tfmt.today())
     ret = client[db_nm][collect_nm].insert_one(doc)
     return str(ret.inserted_id)
 

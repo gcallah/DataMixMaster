@@ -26,8 +26,9 @@ def add_query(query: dict):
     """
     We will add query to the collection.
     """
+    qry_doc = {QUERY: query}
     db_nm = dbc.setup_connection(dbc.API_DB)
-    return dbc.insert_doc(db_nm, QUERIES_COLLECT, query)
+    return dbc.insert_doc(db_nm, QUERIES_COLLECT, qry_doc, with_date=True)
 
 
 def del_query(query_id: str):
