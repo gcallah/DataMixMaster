@@ -16,3 +16,4 @@ alembic
 stripe
 pymongo[srv]
 validators
+sendgrid

@@ -34,6 +34,8 @@ PYTHONFILES = $(shell ls *.py)
 PYLINTFLAGS = --max-returns-amount=4 --max-parameters-amount=12 --max-function-length=40
 PYTESTFLAGS = -vv --verbose --cov-config=.coveragerc --tb=short -W ignore::FutureWarning
 
+MAIL_METHOD = api
+
 FORCE:
 
 tests: lint pytests

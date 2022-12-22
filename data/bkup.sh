@@ -13,7 +13,7 @@ then
     exit 1
 fi
 
-declare -a APICollections=("categories" "APIs" "countries" "states", "api_stats")
+declare -a APICollections=("categories" "APIs" "countries" "states" "api_stats" "queries")
 declare -a UserCollections=("auth_keys" "users")
 
 for collection in ${APICollections[@]}; do

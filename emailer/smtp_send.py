@@ -1,7 +1,6 @@
 import smtplib
 import ssl
 import email
-import typing
 import sys
 
 from contextlib import contextmanager
@@ -18,7 +17,7 @@ def send_mail(
         sender: str,
         sender_pw: str,
         subject: str,
-        recipients: typing.List[str],
+        recipients: list,
         html_body: str = None,
         attachment: str = None
 ):

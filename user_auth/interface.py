@@ -2,7 +2,7 @@
 """
 The interface for the user_auth package.
 """
-import emailer
+import emailer.pw_reset as pwr
 
 import user_auth.auth_key as ak
 import user_auth.login as lgn
@@ -71,7 +71,7 @@ def pw_reset_tok(email: str):
     tok = pw.create_pw_reset_token(email)
     if not tok:
         raise ValueError('Could not create password reset token')
-    emailer.send_pw_reset(tok, email, settings.PW_RESET_TOK_TTL.seconds // 60)
+    pwr.send_pw_reset(tok, email, settings.PW_RESET_TOK_TTL.seconds // 60)
 
 
 def reset_pw(args: dict):
