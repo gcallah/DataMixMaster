@@ -38,9 +38,15 @@ then
 else
     PA_USER=$2
 fi
-echo $PA_USER
+if [ -z "$PA_USER" ]
+then
+    echo "PA_USER must be set"
+    exit 1
+else
+    echo "PA user = $PA_USER"
+fi
 
 echo "SSHing to PythonAnywhere."
 sshpass -p $PA_PWD ssh -o "StrictHostKeyChecking no" $PA_USER@ssh.pythonanywhere.com << EOF
-    cd ~/$PROJ_DIR; PROJ_DIR=~/$PROJ_DIR VENV=$VENV PA_DOMAIN=$PA_DOMAIN ./rebuild.sh
+    cd ~/$PROJ_DIR; PA_USER=$PA_USER PROJ_DIR=~/$PROJ_DIR VENV=$VENV PA_DOMAIN=$PA_DOMAIN ./rebuild.sh
 EOF

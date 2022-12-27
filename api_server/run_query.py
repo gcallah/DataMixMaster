@@ -6,7 +6,6 @@ itself.
 """
 
 import os
-from pathlib import Path
 
 from flask import Response, make_response
 
@@ -17,9 +16,6 @@ import report.rpt_params as rparam
 import report.rpt as rpt
 
 import api_server.proc_req as pr
-
-PROC_REQ_DIR = os.getenv('PROC_REQ_DIR',
-                         default=Path(__file__).parent.absolute())
 
 # python executable
 PY_EXEC = os.getenv('PY_EXEC', default='python')
