@@ -4,7 +4,7 @@ Contains all of our custom exceptions.
 """
 from http.client import (
     FORBIDDEN, BAD_REQUEST, NOT_FOUND,
-    INTERNAL_SERVER_ERROR, METHOD_NOT_ALLOWED, CONFLICT, UNAUTHORIZED
+    INTERNAL_SERVER_ERROR, CONFLICT, UNAUTHORIZED
 )
 
 
