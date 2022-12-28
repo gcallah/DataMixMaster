@@ -45,16 +45,9 @@ jobs:
           PA_PWD: ${{secrets.PA_PWD}}
 
       - name: Send mail on failure.
-        uses: dawidd6/action-send-mail@v3
         if: failure()
+        uses: dawidd6/action-send-mail@v3
         with:
-          # Specify connection via URL (replaces server_address, server_port, secure,
-          # username and password)
-          #
-          # Format:
-          #
-          #  * smtp://user:password@server:port
-          #  * smtp+starttls://user:password@server:port
           connection_url: smtp.sendgrid.net
           # Required mail server address if not connection_url:
           server_address: smtp.sendgrid.net
