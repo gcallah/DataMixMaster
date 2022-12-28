@@ -39,7 +39,7 @@ all_tests: FORCE
 	cd $(DATA_DIR); make tests
 	cd $(DSRC_DIR); make tests
 	cd $(DASH_DIR); make tests
-	# cd $(EXCEP_DIR); make tests
+	cd $(EXCEP_DIR); make tests
 	cd $(USER_AUTH_DIR); make tests
 	cd $(LIB_DIR); make tests
 	cd $(CONV_DIR); make tests
