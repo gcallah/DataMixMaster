@@ -34,17 +34,17 @@ dev_container: Dockerfile  $(REQ_DIR)/requirements-dev.txt
 	docker build -t apimm-dev $(PROJ_DIR)
 
 all_tests: FORCE
+	cd $(EXCEP_DIR); make tests
 	cd $(AQL_DIR); make tests
 	cd $(API_SERVER_DIR); make tests
+	cd $(CONV_DIR); make tests
 	cd $(DATA_DIR); make tests
 	cd $(DSRC_DIR); make tests
 	cd $(DASH_DIR); make tests
-	cd $(EXCEP_DIR); make tests
-	cd $(USER_AUTH_DIR); make tests
 	cd $(LIB_DIR); make tests
-	cd $(CONV_DIR); make tests
 	cd $(REPORT_DIR); make tests
 	cd $(SUBSCRIPTION_DIR); make tests
+	cd $(USER_AUTH_DIR); make tests
 
 tests: FORCE
 	echo "Run make all_tests from top level dir."
