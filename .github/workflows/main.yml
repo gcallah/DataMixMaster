@@ -43,27 +43,3 @@ jobs:
         run: ./deploy.sh staging
         env:
           PA_PWD: ${{secrets.PA_PWD}}
-
-      - name: Send mail on failure.
-        if: failure()
-        uses: dawidd6/action-send-mail@v3
-        with:
-          connection_url: smtp.sendgrid.net
-          # Required mail server address if not connection_url:
-          server_address: smtp.sendgrid.net
-          # Server port, default 25:
-          server_port: 465
-          # Optional whether this connection use TLS (default is true if server_port is 465)
-          secure: true
-          # Optional (recommended): mail server username:
-          username: api
-          # Optional (recommended) mail server password:
-          password: ${{secrets.SENDGRID_API_KEY}}
-          # Required mail subject:
-          subject: Github Actions job result
-          # Required recipients' addresses:
-          to: gcallah@mac.com,kristian.d.nikolov@gmail.com
-          # Required sender full name (address can be skipped):
-          from: GitHub Actions
-          # Optional plain body:
-          body: Build job for DataMixMaster server failed.
