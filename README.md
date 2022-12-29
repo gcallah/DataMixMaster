@@ -16,9 +16,8 @@ From that directory, run `make dev_env`.
 
 At that point, `./local.sh` should bring up a server locally.
 
-
 ## More documentation:
 
 - [Backend server documentation](api_server/server.md)
-- [Dashboards](dashboards/dashboard.md)
+- At this time, our dashboards are not active, but: [Dashboards](dashboards/dashboard.md)
 - [Branching](docs/branching.md)
