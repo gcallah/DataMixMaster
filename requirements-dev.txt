@@ -1,6 +1,5 @@
 -r requirements.txt
 flake8
-flake8-functions
 pytest
 pytest-cov
 html5lib
