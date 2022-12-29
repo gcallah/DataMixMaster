@@ -30,7 +30,6 @@ export DASH_OUT_DIR = $(DASH_DIR)/$(WHICH_DASH)
 export REACT_BUILD_DIR = $(DASH_OUT_DIR)/static/react
 
 PYTHONFILES = $(shell ls *.py)
-PYLINTFLAGS = --max-returns-amount=4 --max-parameters-amount=12 --max-function-length=40
 PYTESTFLAGS = -vv --verbose --cov-config=.coveragerc --tb=short -W ignore::FutureWarning
 
 MAIL_METHOD = api
