@@ -66,12 +66,6 @@ prod_deploy: github
 
 prod: all_tests prod_deploy
 
-# just a shortcut:
-staging: staging_deploy
-
-staging_deploy: all_tests github
-	./deploy.sh prod
-
 db_bkup:
 	cd $(DATA_DIR); ./bkup.sh
 
