@@ -11,7 +11,7 @@
 {"_id":{"$oid":"6397ecc38d50cfe1beeaac54"},"API_ID":"125","fetches":4,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"6397ecc48d50cfe1beeaac55"},"API_ID":"ARG.EN.POP.DNST","fetches":1,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"6397ecd58d50cfe1beeaac56"},"API_ID":"AFG.AG.PRD.CREL.MT","fetches":1,"errors":0,"consec_errors":0}
-{"_id":{"$oid":"6397ecde3551f8df07eaac5a"},"API_ID":"132","fetches":5,"errors":0,"consec_errors":0}
+{"_id":{"$oid":"6397ecde3551f8df07eaac5a"},"API_ID":"132","fetches":7,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"6397ecde3551f8df07eaac5b"},"API_ID":"RBARBIS","fetches":2,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"6397eda83551f8df07eaac5c"},"API_ID":"BGD.NE.GDI.STKB.CD","fetches":9,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"6397f0cd3551f8df07eaac5d"},"API_ID":"ARG.SP.POP.65UP.TO.ZS","fetches":1,"errors":0,"consec_errors":0}
@@ -59,7 +59,7 @@
 {"_id":{"$oid":"639bbcac8973563e044d38f9"},"API_ID":"AFG.PV.EST","fetches":1,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"639bbcb16edc1ece2c4d3904"},"API_ID":"IRLTLT01ATM156N","fetches":1,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"639bbcb68973563e044d38fa"},"API_ID":"AFG.IP.PAT.RESD","fetches":1,"errors":0,"consec_errors":0}
-{"_id":{"$oid":"639bbe2d8973563e044d38fb"},"API_ID":"HDTGPDUSQ163N","fetches":1,"errors":0,"consec_errors":0}
+{"_id":{"$oid":"639bbe2d8973563e044d38fb"},"API_ID":"HDTGPDUSQ163N","fetches":2,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"639bbe2e8973563e044d38fc"},"API_ID":"123","fetches":1,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"639bc07e8973563e044d38fd"},"API_ID":"CHN.NE.GDI.STKB.CD","fetches":2,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"639dfa620150143c9060119d"},"API_ID":"RECPROUSM156N","fetches":1,"errors":0,"consec_errors":0}
@@ -110,4 +110,6 @@
 {"_id":{"$oid":"63ad1e000db055f7fa49d9a6"},"API_ID":"COL.FS.AST.DOMS.GD.ZS","fetches":2,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"63ad1e420db055f7fa49d9a9"},"API_ID":"AFG.SH.H2O.SMDW.ZS","fetches":1,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"63ad1eb70db055f7fa49d9ab"},"API_ID":"JAM.DT.ODA.ODAT.GN.ZS","fetches":1,"errors":0,"consec_errors":0}
-{"_id":{"$oid":"63ad1ef00db055f7fa49d9ad"},"API_ID":"GVZCLS","fetches":3,"errors":0,"consec_errors":0}
+{"_id":{"$oid":"63ad1ef00db055f7fa49d9ad"},"API_ID":"GVZCLS","fetches":5,"errors":0,"consec_errors":0}
+{"_id":{"$oid":"63ae9ab0cf9acda6035ce645"},"API_ID":"ISRATIO","fetches":1,"errors":0,"consec_errors":0}
+{"_id":{"$oid":"63ae9b68cf9acda6035ce647"},"API_ID":"PRUBBUSDM","fetches":2,"errors":0,"consec_errors":0}

@@ -93,3 +93,6 @@
 {"_id":{"$oid":"63ad1faa609d906e0c49d99a"},"query":{"title":"None","api_ids":"KHM.EG.IMP.CONS.ZS","fmt":"json","page":"None","freq":"1D","sort":"asc","missing-data":"ZERO"},"date":"2022-12-29"}
 {"_id":{"$oid":"63ad2053609d906e0c49d99b"},"query":{"title":"None","api_ids":"BGD.NE.GDI.STKB.CD","fmt":"json","page":"None","freq":"1Y","sort":"desc","missing-data":"PREV"},"date":"2022-12-29"}
 {"_id":{"$oid":"63ad205c0db055f7fa49d9b1"},"query":{"title":"None","api_ids":"BGD.NE.GDI.STKB.CD","fmt":"json","page":"None","freq":"1D","sort":"asc","missing-data":"PREV"},"date":"2022-12-29"}
+{"_id":{"$oid":"63ae9aafcf9acda6035ce644"},"query":{"title":"None","api_ids":"HDTGPDUSQ163N,ISRATIO","fmt":"json","page":"None","freq":"1M","sort":"asc","missing-data":"REMOVE"},"date":"2022-12-30"}
+{"_id":{"$oid":"63ae9b67cf9acda6035ce646"},"query":{"title":"None","api_ids":"GVZCLS,132,PRUBBUSDM","fmt":"json","page":"None","freq":"1D","sort":"asc","missing-data":"REMOVE"},"date":"2022-12-30"}
+{"_id":{"$oid":"63ae9c5acf9acda6035ce648"},"query":{"title":"None","api_ids":"GVZCLS,132,PRUBBUSDM","fmt":"json","page":"None","freq":"1D","sort":"asc","missing-data":"REMOVE"},"date":"2022-12-30"}
