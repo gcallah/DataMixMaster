@@ -127,3 +127,7 @@
 {"_id":{"$oid":"63b235658f47feb1d97c4ef5"},"query":{"api_ids":"CAN.SE.ENR.PRSC.FM.ZS,APPL"},"date":"2023-01-02"}
 {"_id":{"$oid":"63b23573ac2710a5bd7c4eea"},"query":{"api_ids":"BGD.AG.LND.FRST.ZS,CAN.SE.ENR.PRSC.FM.ZS,CIV.DT.ODA.ODAT.GN.ZS"},"date":"2023-01-02"}
 {"_id":{"$oid":"63b2357eac2710a5bd7c4eeb"},"query":{"api_ids":"BGD.AG.LND.FRST.ZS,CAN.SE.ENR.PRSC.FM.ZS,APPL,CIV.DT.ODA.ODAT.GN.ZS"},"date":"2023-01-02"}
+{"_id":{"$oid":"63b31cfe6feae3039fa8050a"},"query":{"api_ids":"APPL"},"date":"2023-01-02"}
+{"_id":{"$oid":"63b31df06feae3039fa8050b"},"query":{"api_ids":"APPL,200","freq":"1Y"},"date":"2023-01-02"}
+{"_id":{"$oid":"63b31e65487f9814e461b694"},"query":{"api_ids":"AAPL,200"},"date":"2023-01-02"}
+{"_id":{"$oid":"63b31f7f487f9814e461b696"},"query":{"api_ids":"CDC.COVID.WY,200","freq":"1Y"},"date":"2023-01-02"}

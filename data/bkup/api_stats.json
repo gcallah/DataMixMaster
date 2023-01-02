@@ -85,7 +85,7 @@
 {"_id":{"$oid":"63a34c10329ec0c787642d03"},"API_ID":"IntrinioAMGN","fetches":3,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"63a3546e329ec0c787642d04"},"API_ID":"ALB.SH.H2O.SMDW.ZS","fetches":3,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"63a35dd802d12444ac642d01"},"API_ID":"IntrinioAAPL","fetches":1,"errors":0,"consec_errors":0}
-{"_id":{"$oid":"63a4a1cca72e8454817fe571"},"API_ID":"200","fetches":4,"errors":0,"consec_errors":0}
+{"_id":{"$oid":"63a4a1cca72e8454817fe571"},"API_ID":"200","fetches":7,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"63a4a1cca72e8454817fe572"},"API_ID":"201","fetches":4,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"63a9be997b6e0261e401eda6"},"API_ID":"RBDZBIS","fetches":3,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"63abc0293f97d0c978b6075c"},"API_ID":"CIV.DT.ODA.ODAT.GN.ZS","fetches":9,"errors":0,"consec_errors":0}
@@ -116,4 +116,6 @@
 {"_id":{"$oid":"63afc921515b594e8c79e15c"},"API_ID":"KHM.EN.CLC.MDAT.ZS","fetches":4,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"63afc922515b594e8c79e15d"},"API_ID":"CAN.EG.ELC.ACCS.ZS","fetches":4,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"63b234998f47feb1d97c4ee9"},"API_ID":"BGD.AG.LND.FRST.ZS","fetches":7,"errors":0,"consec_errors":0}
-{"_id":{"$oid":"63b2349a8f47feb1d97c4eea"},"API_ID":"APPL","fetches":10,"errors":0,"consec_errors":0}
+{"_id":{"$oid":"63b2349a8f47feb1d97c4eea"},"API_ID":"APPL","fetches":13,"errors":0,"consec_errors":0}
+{"_id":{"$oid":"63b31e69487f9814e461b695"},"API_ID":"AAPL","fetches":1,"errors":0,"consec_errors":0}
+{"_id":{"$oid":"63b31f7f487f9814e461b697"},"API_ID":"CDC.COVID.WY","fetches":1,"errors":0,"consec_errors":0}
