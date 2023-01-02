@@ -131,3 +131,4 @@
 {"_id":{"$oid":"63b31df06feae3039fa8050b"},"query":{"api_ids":"APPL,200","freq":"1Y"},"date":"2023-01-02"}
 {"_id":{"$oid":"63b31e65487f9814e461b694"},"query":{"api_ids":"AAPL,200"},"date":"2023-01-02"}
 {"_id":{"$oid":"63b31f7f487f9814e461b696"},"query":{"api_ids":"CDC.COVID.WY,200","freq":"1Y"},"date":"2023-01-02"}
+{"_id":{"$oid":"63b31fca487f9814e461b698"},"query":{"api_ids":"AAPL,200","freq":"1Y"},"date":"2023-01-02"}
