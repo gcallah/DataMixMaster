@@ -132,3 +132,35 @@
 {"_id":{"$oid":"63b31e65487f9814e461b694"},"query":{"api_ids":"AAPL,200"},"date":"2023-01-02"}
 {"_id":{"$oid":"63b31f7f487f9814e461b696"},"query":{"api_ids":"CDC.COVID.WY,200","freq":"1Y"},"date":"2023-01-02"}
 {"_id":{"$oid":"63b31fca487f9814e461b698"},"query":{"api_ids":"AAPL,200","freq":"1Y"},"date":"2023-01-02"}
+{"_id":{"$oid":"63b344cc357b84788029e243"},"query":{"title":"None","api_ids":"AFG.AG.LND.AGRI.K2","fmt":"json","page":"None","freq":"1Y","sort":"asc","missing-data":"REMOVE"},"date":"2023-01-02"}
+{"_id":{"$oid":"63b34627357b84788029e244"},"query":{"title":"None","api_ids":"BGD.NE.GDI.STKB.CD,IntrinioMCD","fmt":"json","page":"None","freq":"1D","sort":"asc","missing-data":"REMOVE","start_date":"2022-10-05","end_date":"2023-01-01"},"date":"2023-01-02"}
+{"_id":{"$oid":"63b3463e357b84788029e246"},"query":{"title":"None","api_ids":"BGD.NE.GDI.STKB.CD,IntrinioMCD","fmt":"json","page":"None","freq":"1D","sort":"asc","missing-data":"REMOVE","start_date":"2022-10-05","end_date":"2023-01-01"},"date":"2023-01-02"}
+{"_id":{"$oid":"63b346445bdb65a64529e243"},"query":{"title":"None","api_ids":"BGD.NE.GDI.STKB.CD,BOL.EG.ELC.ACCS.ZS","fmt":"json","page":"None","freq":"1D","sort":"asc","missing-data":"REMOVE","start_date":"2022-10-05","end_date":"2023-01-01"},"date":"2023-01-02"}
+{"_id":{"$oid":"63b348df5bdb65a64529e245"},"query":{"title":"None","api_ids":"BGD.NE.GDI.STKB.CD,BOL.EG.ELC.ACCS.ZS","fmt":"json","page":"None","freq":"1D","sort":"asc","missing-data":"REMOVE","start_date":"2022-12-12","end_date":"2023-01-01"},"date":"2023-01-02"}
+{"_id":{"$oid":"63b348e65bdb65a64529e246"},"query":{"title":"None","api_ids":"BGD.FS.AST.DOMS.GD.ZS,ECOMPCTSA","fmt":"json","page":"None","freq":"1D","sort":"asc","missing-data":"REMOVE","start_date":"2022-12-12","end_date":"2023-01-01"},"date":"2023-01-02"}
+{"_id":{"$oid":"63b348ed357b84788029e247"},"query":{"title":"None","api_ids":"RSAFS,FXRATEBGA618NUPN","fmt":"json","page":"None","freq":"1D","sort":"asc","missing-data":"REMOVE","start_date":"2022-12-12","end_date":"2023-01-01"},"date":"2023-01-02"}
+{"_id":{"$oid":"63b348f35bdb65a64529e248"},"query":{"title":"None","api_ids":"RSAFS,BGR.SH.DYN.MORT","fmt":"json","page":"None","freq":"1D","sort":"asc","missing-data":"REMOVE","start_date":"2022-12-12","end_date":"2023-01-01"},"date":"2023-01-02"}
+{"_id":{"$oid":"63b348fa357b84788029e249"},"query":{"title":"None","api_ids":"ARG.NE.GDI.STKB.CD,BGR.SH.DYN.MORT","fmt":"json","page":"None","freq":"1D","sort":"asc","missing-data":"REMOVE","start_date":"2022-12-12","end_date":"2023-01-01"},"date":"2023-01-02"}
+{"_id":{"$oid":"63b348fd5bdb65a64529e24a"},"query":{"title":"None","api_ids":"ARG.NE.GDI.STKB.CD,BGR.SH.DYN.MORT","fmt":"json","page":"None","freq":"1D","sort":"desc","missing-data":"REMOVE","start_date":"2022-12-12","end_date":"2023-01-01"},"date":"2023-01-02"}
+{"_id":{"$oid":"63b34902357b84788029e24a"},"query":{"title":"None","api_ids":"ARG.NE.GDI.STKB.CD,CZE.FS.AST.DOMS.GD.ZS","fmt":"json","page":"None","freq":"1D","sort":"desc","missing-data":"REMOVE","start_date":"2022-12-12","end_date":"2023-01-01"},"date":"2023-01-02"}
+{"_id":{"$oid":"63b34908357b84788029e24c"},"query":{"title":"None","api_ids":"AFG.EN.ATM.CO2E.PC,CZE.FS.AST.DOMS.GD.ZS","fmt":"json","page":"None","freq":"1D","sort":"desc","missing-data":"REMOVE","start_date":"2022-12-12","end_date":"2023-01-01"},"date":"2023-01-02"}
+{"_id":{"$oid":"63b3490e357b84788029e24d"},"query":{"title":"None","api_ids":"AFG.EN.ATM.CO2E.PC,KHM.SH.MED.BEDS.ZS","fmt":"json","page":"None","freq":"1D","sort":"desc","missing-data":"REMOVE","start_date":"2022-12-12","end_date":"2023-01-01"},"date":"2023-01-02"}
+{"_id":{"$oid":"63b349185bdb65a64529e24b"},"query":{"title":"None","api_ids":"ARG.NE.GDI.STKB.CD,BOL.RL.EST","fmt":"json","page":"None","freq":"1Y","sort":"asc","missing-data":"REMOVE"},"date":"2023-01-02"}
+{"_id":{"$oid":"63b34956357b84788029e24f"},"query":{"title":"None","api_ids":"ARG.AG.LND.AGRI.K2,BOL.AG.LND.CROP.ZS","fmt":"json","page":"None","freq":"1Y","sort":"asc","missing-data":"REMOVE"},"date":"2023-01-02"}
+{"_id":{"$oid":"63b34a9e357b84788029e252"},"query":{"title":"None","api_ids":"AFG.NV.AGR.TOTL.ZS","fmt":"json","page":"None","freq":"1Y","sort":"asc","missing-data":"REMOVE"},"date":"2023-01-02"}
+{"_id":{"$oid":"63b3b9235bdb65a64529e24d"},"query":{"title":"None","api_ids":"None","fmt":"json","page":"None","sort":"asc","missing-data":"REMOVE"},"date":"2023-01-03"}
+{"_id":{"$oid":"63b3cef48b31313a4f18b8a0"},"query":{"api_ids":"DTBNERNM, DRSFRMACBS","freq":"1M"},"date":"2023-01-03"}
+{"_id":{"$oid":"63b3cf65b96b14abb98a5a93"},"query":{"api_ids":"DTBNERNM, DRSFRMACBS","freq":"1M"},"date":"2023-01-03"}
+{"_id":{"$oid":"63b3cf8391565f5cf9d0d55c"},"query":{"api_ids":"DTBNERNM, DRSFRMACBS","freq":"1M"},"date":"2023-01-03"}
+{"_id":{"$oid":"63b3cf9691565f5cf9d0d55d"},"query":{"api_ids":"DTBNERNM,DRSFRMACBS","freq":"1M"},"date":"2023-01-03"}
+{"_id":{"$oid":"63b3cfbaa6a1d5221eb2f2b7"},"query":{"api_ids":"DTBNERNM,DRSFRMACBS","freq":"1M"},"date":"2023-01-03"}
+{"_id":{"$oid":"63b3d0823bb434f989e052ae"},"query":{"api_ids":"DTBNERNM,DRSFRMACBS","freq":"1M"},"date":"2023-01-03"}
+{"_id":{"$oid":"63b438c0514f7f78839e05c9"},"query":{"title":"None","api_ids":"35","fmt":"json","page":"None","freq":"1M","sort":"asc","missing-data":"REMOVE"},"date":"2023-01-03"}
+{"_id":{"$oid":"63b4390f7f7cf0ae2d9e05c9"},"query":{"title":"None","api_ids":"35,DSPI","fmt":"json","page":"None","freq":"1M","sort":"asc","missing-data":"REMOVE"},"date":"2023-01-03"}
+{"_id":{"$oid":"63b4398f514f7f78839e05ca"},"query":{"title":"None","api_ids":"35,DSPI","fmt":"json","page":"None","freq":"1M","sort":"asc","missing-data":"REMOVE"},"date":"2023-01-03"}
+{"_id":{"$oid":"63b439b8514f7f78839e05cb"},"query":{"title":"None","api_ids":"35,DSPI","fmt":"json","page":"None","freq":"1M","sort":"asc","missing-data":"REMOVE"},"date":"2023-01-03"}
+{"_id":{"$oid":"63b439d9514f7f78839e05cc"},"query":{"title":"None","api_ids":"35,DSPI","fmt":"json","page":"None","freq":"1M","sort":"asc","missing-data":"REMOVE"},"date":"2023-01-03"}
+{"_id":{"$oid":"63b43a02514f7f78839e05cd"},"query":{"title":"None","api_ids":"35,DSPI","fmt":"json","page":"None","freq":"1M","sort":"asc","missing-data":"REMOVE"},"date":"2023-01-03"}
+{"_id":{"$oid":"63b43a15514f7f78839e05ce"},"query":{"title":"None","api_ids":"35,DSPI,EFFR","fmt":"json","page":"None","freq":"1M","sort":"asc","missing-data":"REMOVE"},"date":"2023-01-03"}
+{"_id":{"$oid":"63b43a46514f7f78839e05d0"},"query":{"title":"None","api_ids":"35,DSPI,EFFR","fmt":"json","page":"None","freq":"1M","sort":"asc","missing-data":"REMOVE"},"date":"2023-01-03"}
+{"_id":{"$oid":"63b43c6da5a12739b4f7a519"},"query":{"title":"None","api_ids":"35","fmt":"json","page":"None","freq":"1M","sort":"asc","missing-data":"REMOVE"},"date":"2023-01-03"}
