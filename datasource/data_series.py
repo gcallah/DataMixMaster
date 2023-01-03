@@ -241,13 +241,17 @@ def div_partial(dseries: DataSeries, new_freq: str, old_freq: frq.Freq,
 def fwd_fill(series: DataSeries,
              dtype: str,
              new_freq: str,
-             old_freq: str,
+             old_freq,
              origin: str) -> DataSeries:
+    old_freq_str = str(old_freq)
     # convert date index to period index:
-    series.to_period(freq=str(old_freq))
+    series.to_period(freq=old_freq_str)
     # because we need a period index to do this:
     resampler = series.resample(new_freq, origin=origin)
     series.fwd_fill(resampler)
+    # rolling_avg_num = frq.get_rolling_avg_num(old_freq_str, new_freq)
+    # if rolling_avg_num is not None:
+    #     series = series.rolling(rolling_avg_num).mean()
     # convert period index back to date index in pandas:
     series.to_dateindex()
     return series

@@ -58,12 +58,21 @@ valid_shifts = re.compile(rf'-*[0-9]+[{valid_units_str}]')
 
 
 def is_valid_date_shift(shift: str):  # noqa CFQ004
-    """
-    This probably all could (and should) be done with a regex!
-    """
     if valid_shifts.fullmatch(shift) is not None:
         return True
     return False
+
+
+# what number should we use for a rolling average when going from
+# longer to shorter time periods?
+ROLLING_AVG_MAP = {
+    (QUARTERLY, MONTHLY): 4,
+}
+
+
+def get_rolling_avg_num(longer_freq, shorter_freq):
+    if (longer_freq, shorter_freq) in ROLLING_AVG_MAP:
+        return ROLLING_AVG_MAP[(longer_freq, shorter_freq)]
 
 
 def get_freq_map() -> dict:

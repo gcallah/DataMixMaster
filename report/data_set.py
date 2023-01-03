@@ -596,12 +596,8 @@ class DataSet(object):
             colmn = self.get_col_by_nm(col_nm)
             colmn.retype(colmn.get_type(), self.dframe)
 
-    def _l2s_col(self,
-                 col_nm: str,
-                 dtype: str,
-                 func: str,
-                 freq_str: str,
-                 origin: str):
+    def _l2s_col(self, col_nm: str, dtype: str,
+                 freq_str: str, func=None, origin=None):
         """
         Convert column from a longer to a shorter period column.
 
@@ -619,15 +615,15 @@ class DataSet(object):
         """
         col = self.get_col_by_nm(col_nm)
         series = self.dframe[col_nm]
-        # todo: use the func arg if given one
-        func = L2S_METHODS[col.get_domain()]
+        if func is None:
+            func = L2S_METHODS[col.get_domain()]
         return func(series, dtype, freq_str, self.freq, origin)
 
     def longer_time_to_shorter(
             self,
             freq_str: str,
-            func: str = None,
-            origin: str = None
+            func=None,
+            origin=None
     ):
         """
         Breakout data to fit a shorter time frame.
@@ -636,8 +632,8 @@ class DataSet(object):
             self._l2s_col(
                 col_nm,
                 self.dtype,
-                func,
                 freq_str,
+                func,
                 origin
             )
             for col_nm in self.dframe
@@ -1155,7 +1151,8 @@ def validate_join(data_sets: List[DataSet]):
     check_one_data_type(data_sets)
     check_one_freq(data_sets)
     if no_common_index(data_sets):
-        raise NotImplementedError("This join is not yet implemented.")
+        raise NotImplementedError('This join is not yet implemented: '
+                                  + 'no common index.')
 
 
 def join_cols(data_sets: List[DataSet]) -> DataSet:
