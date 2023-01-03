@@ -15,12 +15,12 @@ BAD_FREQ = 'BAD FREQ!!!!'
 FREQ_LEN = 2  # all freqs should map to 2 char strings
 
 
-def test_get_rolling_avg_num():
-    assert frq.get_rolling_avg_num(frq.QUARTERLY, frq.MONTHLY) > 0
+def test_get_rolling_window_sz():
+    assert frq.get_rolling_window_sz(frq.QUARTERLY, frq.MONTHLY) > 0
 
 
-def test_get_rolling_avg_num_bad_freq():
-    assert frq.get_rolling_avg_num(BAD_FREQ, frq.MONTHLY) is None
+def test_get_rolling_window_sz_bad_freq():
+    assert frq.get_rolling_window_sz(BAD_FREQ, frq.MONTHLY) is None
 
 
 def test_get_unit():

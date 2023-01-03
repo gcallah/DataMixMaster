@@ -143,6 +143,9 @@ class DataSeries():
     def is_unique(self):
         return self.series.is_unique
 
+    def rolling_mean(self, window_sz):
+        self.series = self.series.rolling(window_sz).mean()
+
 
 """
 Some funcs involving data series.
@@ -238,20 +241,19 @@ def div_partial(dseries: DataSeries, new_freq: str, old_freq: frq.Freq,
             adj_conv_factor)
 
 
-def fwd_fill(series: DataSeries,
-             dtype: str,
-             new_freq: str,
-             old_freq,
-             origin: str) -> DataSeries:
+def fwd_fill(series: DataSeries, dtype: str, new_freq: str,
+             old_freq, origin: str, rolling=True) -> DataSeries:
     old_freq_str = str(old_freq)
     # convert date index to period index:
     series.to_period(freq=old_freq_str)
     # because we need a period index to do this:
     resampler = series.resample(new_freq, origin=origin)
     series.fwd_fill(resampler)
-    # rolling_avg_num = frq.get_rolling_avg_num(old_freq_str, new_freq)
-    # if rolling_avg_num is not None:
-    #     series = series.rolling(rolling_avg_num).mean()
+    if rolling:
+        window_sz = frq.get_rolling_window_sz(old_freq_str, new_freq)
+        if window_sz is not None:
+            print(str(series))
+            series.rolling_mean(window_sz)
     # convert period index back to date index in pandas:
     series.to_dateindex()
     return series

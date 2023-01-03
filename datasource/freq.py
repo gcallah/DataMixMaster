@@ -70,7 +70,7 @@ ROLLING_AVG_MAP = {
 }
 
 
-def get_rolling_avg_num(longer_freq, shorter_freq):
+def get_rolling_window_sz(longer_freq, shorter_freq):
     if (longer_freq, shorter_freq) in ROLLING_AVG_MAP:
         return ROLLING_AVG_MAP[(longer_freq, shorter_freq)]
 

@@ -127,7 +127,7 @@ def test_aggregate():
     assert dseries[0] == 1 + 2 + 4
 
 
-def test_fwd_fill():
+def test_fwd_fill_monthly_to_weekly():
     """
     We are going from a monthly to a weekly series.
     Therefore, at least elements two and three should have the value of the
