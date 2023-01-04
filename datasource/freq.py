@@ -6,12 +6,11 @@ might survive a little while.
 """
 import re
 
-# we'll need all these so ignore F401 for the moment
-from common.time_fmts import WEEKS_PER_YEAR, MONTHS_PER_YEAR  # noqa F401
-from common.time_fmts import DAYS_PER_WEEK, MONTHS_PER_QTR  # noqa F401
-from common.time_fmts import QTRS_PER_YEAR, DAYS_PER_YEAR  # noqa F401
-from common.time_fmts import DAYS_PER_MONTH, WEEKS_PER_MONTH  # noqa F401
-from common.time_fmts import DAYS_PER_QTR  # noqa F401
+from common.time_fmts import WEEKS_PER_YEAR, MONTHS_PER_YEAR
+from common.time_fmts import DAYS_PER_WEEK, MONTHS_PER_QTR
+from common.time_fmts import QTRS_PER_YEAR, DAYS_PER_YEAR
+from common.time_fmts import DAYS_PER_MONTH, WEEKS_PER_MONTH
+from common.time_fmts import DAYS_PER_QTR, WEEKS_PER_QTR
 
 STYPE = 'stype'
 FREQ = 'freq'
@@ -64,19 +63,25 @@ for unit in VALID_DATE_UNITS:
 valid_shifts = re.compile(rf'-*[0-9]+[{valid_units_str}]')
 
 
-def is_valid_date_shift(shift: str):  # noqa CFQ004
-    if valid_shifts.fullmatch(shift) is not None:
-        return True
-    return False
+def is_valid_date_shift(shift: str):
+    return valid_shifts.fullmatch(shift) is not None
 
 
 # what number should we use for a rolling average when going from
 # longer to shorter time periods?
+# we want to extend the window into the next period...
 # we sometimes add 2 to account for rounding.
 ROLLING_AVG_MAP = {
     (ANNUALLY, QUARTERLY): QTRS_PER_YEAR + 1,
+    (ANNUALLY, MONTHLY): MONTHS_PER_YEAR + 1,
+    (ANNUALLY, WEEKLY): int(WEEKS_PER_YEAR) + 2,
+    (ANNUALLY, DAILY): int(DAYS_PER_YEAR) + 2,
     (QUARTERLY, MONTHLY): MONTHS_PER_QTR + 1,
+    (QUARTERLY, WEEKLY): int(WEEKS_PER_QTR) + 2,
+    (QUARTERLY, DAILY): int(DAYS_PER_QTR) + 2,
+    (MONTHLY, WEEKLY): int(WEEKS_PER_MONTH) + 2,
     (MONTHLY, DAILY): int(DAYS_PER_MONTH) + 2,
+    (WEEKLY, DAILY): int(DAYS_PER_WEEK) + 2,
 }
 
 

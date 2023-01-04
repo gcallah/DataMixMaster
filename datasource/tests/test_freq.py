@@ -15,8 +15,95 @@ BAD_FREQ = 'BAD FREQ!!!!'
 FREQ_LEN = 2  # all freqs should map to 2 char strings
 
 
-def test_get_rolling_window_sz():
-    assert frq.get_rolling_window_sz(frq.QUARTERLY, frq.MONTHLY) > 0
+def test_get_rolling_window_sz_y2q():
+    """
+    These windows always need to be ints!
+    """
+    window_sz = frq.get_rolling_window_sz(frq.ANNUALLY, frq.QUARTERLY)
+    assert isinstance(window_sz, int)
+    assert window_sz >= frq.QTRS_PER_YEAR
+
+
+def test_get_rolling_window_sz_y2m():
+    """
+    These windows always need to be ints!
+    """
+    window_sz = frq.get_rolling_window_sz(frq.ANNUALLY, frq.MONTHLY)
+    assert isinstance(window_sz, int)
+    assert window_sz >= frq.MONTHS_PER_YEAR
+
+
+def test_get_rolling_window_sz_y2w():
+    """
+    These windows always need to be ints!
+    """
+    window_sz = frq.get_rolling_window_sz(frq.ANNUALLY, frq.WEEKLY)
+    assert isinstance(window_sz, int)
+    assert window_sz >= frq.WEEKS_PER_YEAR
+
+
+def test_get_rolling_window_sz_y2d():
+    """
+    These windows always need to be ints!
+    """
+    window_sz = frq.get_rolling_window_sz(frq.ANNUALLY, frq.DAILY)
+    assert isinstance(window_sz, int)
+    assert window_sz >= frq.DAYS_PER_YEAR
+
+
+def test_get_rolling_window_sz_q2m():
+    """
+    These windows always need to be ints!
+    """
+    window_sz = frq.get_rolling_window_sz(frq.QUARTERLY, frq.MONTHLY)
+    assert isinstance(window_sz, int)
+    assert window_sz >= frq.MONTHS_PER_QTR
+
+
+def test_get_rolling_window_sz_q2w():
+    """
+    These windows always need to be ints!
+    """
+    window_sz = frq.get_rolling_window_sz(frq.QUARTERLY, frq.WEEKLY)
+    assert isinstance(window_sz, int)
+    assert window_sz >= frq.WEEKS_PER_QTR
+
+
+def test_get_rolling_window_sz_q2d():
+    """
+    These windows always need to be ints!
+    """
+    window_sz = frq.get_rolling_window_sz(frq.QUARTERLY, frq.DAILY)
+    assert isinstance(window_sz, int)
+    assert window_sz >= frq.DAYS_PER_QTR
+
+
+def test_get_rolling_window_sz_m2w():
+    """
+    These windows always need to be ints!
+    """
+    window_sz = frq.get_rolling_window_sz(frq.MONTHLY, frq.WEEKLY)
+    assert isinstance(window_sz, int)
+    assert window_sz >= frq.WEEKS_PER_MONTH
+
+
+def test_get_rolling_window_sz_m2d():
+    """
+    These windows always need to be ints!
+    """
+    window_sz = frq.get_rolling_window_sz(frq.MONTHLY, frq.DAILY)
+    assert isinstance(window_sz, int)
+    assert window_sz > 28
+    assert window_sz < 33
+
+
+def test_get_rolling_window_sz_w2d():
+    """
+    These windows always need to be ints!
+    """
+    window_sz = frq.get_rolling_window_sz(frq.WEEKLY, frq.DAILY)
+    assert isinstance(window_sz, int)
+    assert window_sz >= frq.DAYS_PER_WEEK
 
 
 def test_get_rolling_window_sz_bad_freq():
@@ -77,12 +164,12 @@ def test_freq_bad_init():
 
 def test_freq_str():
     for freq in frq.VALID_FREQS:
-        assert(frq.is_valid_freq(str(frq.Freq(freq))))
+        assert frq.is_valid_freq(str(frq.Freq(freq)))
 
 
 def test_freq_len():
     for freq in frq.VALID_FREQS:
-        assert(len(frq.Freq(freq)) == FREQ_LEN)
+        assert len(frq.Freq(freq)) == FREQ_LEN
 
 
 def test_get_freq_map():
@@ -91,8 +178,8 @@ def test_get_freq_map():
     one valid type.
     """
     fmap = frq.get_freq_map()
-    assert(isinstance(fmap, dict))
-    assert(len(fmap) > 0)
+    assert isinstance(fmap, dict)
+    assert len(fmap) > 0
 
 
 def test_get_valid_freqs():
@@ -101,17 +188,17 @@ def test_get_valid_freqs():
     one valid type.
     """
     types = frq.get_valid_freqs()
-    assert(isinstance(types, list))
-    assert(len(types) > 0)
+    assert isinstance(types, list)
+    assert len(types) > 0
 
 
 def test_is_invalid_freq():
-    assert(frq.is_valid_freq(BAD_FREQ) is False)
+    assert frq.is_valid_freq(BAD_FREQ) is False
 
 
 def test_is_valid_freq():
     good_freq = random.choice(frq.get_valid_freqs())
-    assert(frq.is_valid_freq(good_freq) is True)
+    assert frq.is_valid_freq(good_freq) is True
 
 
 def test_adj_freq():

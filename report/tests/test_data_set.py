@@ -482,7 +482,7 @@ def test_l2s_for_total():
         freq=frq.ANNUALLY,
     )
     dset.set_dom_for_col(dfr.TEST_COL_NM, dom.TOTAL)
-    dset.longer_time_to_shorter(freq_str=frq.MONTHLY)
+    dset.longer_time_to_shorter(freq_str=frq.MONTHLY, rolling=False)
     assert MONTHLY_TOTAL == pytest.approx(dset.get_val(dfr.TEST_COL_NM,
                                                        ds.TEST_START_DATE),
                                           abs=ABS_ERROR_TOL)
