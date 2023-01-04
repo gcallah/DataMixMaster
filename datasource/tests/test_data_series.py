@@ -127,7 +127,7 @@ def test_aggregate():
     assert dseries[0] == 1 + 2 + 4
 
 
-def test_fwd_fill_monthly_to_weekly():
+def test_fwd_fill_method_m2w():
     """
     We are going from a monthly to a weekly series.
     Therefore, at least elements two and three should have the value of the
@@ -141,6 +141,39 @@ def test_fwd_fill_monthly_to_weekly():
     assert dseries[2] == 1
 
 
+def test_fwd_fill_func_m2w():
+    """
+    We are going from a monthly to a weekly series.
+    Therefore, at least elements two and three should have the value of the
+    first month. We can't say a lot more, because of the variable number of
+    weeks in a month.
+    """
+    dseries = dsrs.make_test_dsers([1, 2, 4])
+    # dsrs.fwd_fill(dseries, 
+    # resampler = dseries.resample(frq.WEEKLY)
+    # dseries.fwd_fill(resampler)
+    # assert dseries[1] == 1
+    # assert dseries[2] == 1
+
+
+def test_fill_missing_fwd_fill():
+    """
+    The missing value should be filled in from the previous.
+    """
+    dseries = dsrs.make_test_dsers([1, np.NaN, 4])
+    dseries.fill_missing(method=dsrs.FWD_FILL)
+    assert dseries[1] == 1
+
+
+def test_fill_missing_back_fill():
+    """
+    The missing value should be filled in from the next one.
+    """
+    dseries = dsrs.make_test_dsers([1, np.NaN, 4])
+    dseries.fill_missing(method=dsrs.BACK_FILL)
+    assert dseries[1] == 4
+
+
 def test_to_dateindex(new_dseries):
     """
     Change new_dseries to have a period index, then see if changing it back works.
@@ -148,18 +181,6 @@ def test_to_dateindex(new_dseries):
     new_dseries.to_period(freq=frq.QUARTERLY)
     new_dseries.to_dateindex()
     assert isinstance(new_dseries.get_index(), pd.DatetimeIndex)
-
-
-def test_fill_missing_fwd_fill():
-    dseries = dsrs.make_test_dsers([1, np.NaN, 4])
-    dseries.fill_missing(method=dsrs.FWD_FILL)
-    assert dseries[1] == 1
-
-
-def test_fill_missing_back_fill():
-    dseries = dsrs.make_test_dsers([1, np.NaN, 4])
-    dseries.fill_missing(method=dsrs.BACK_FILL)
-    assert dseries[1] == 4
 
 
 def test_apply_func():

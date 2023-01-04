@@ -27,6 +27,22 @@ SOME_KNOWN_WEEKDAYS = {
 }
 
 
+# we're going to sanity check our calculations for some constants:
+def test_days_per_month():
+    assert tfmt.DAYS_PER_MONTH > 28
+    assert tfmt.DAYS_PER_MONTH < 32
+
+
+def test_weeks_per_month():
+    assert tfmt.WEEKS_PER_MONTH > 4
+    assert tfmt.WEEKS_PER_MONTH < 5
+
+
+def test_days_per_qtr():
+    assert tfmt.DAYS_PER_QTR > tfmt.DAYS_PER_MONTH * 2
+    assert tfmt.DAYS_PER_QTR < tfmt.DAYS_PER_MONTH * 4
+
+
 def test_weekday():
     for date in SOME_KNOWN_WEEKDAYS:
         assert tfmt.weekday(date) == SOME_KNOWN_WEEKDAYS[date]

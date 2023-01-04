@@ -6,6 +6,13 @@ might survive a little while.
 """
 import re
 
+# we'll need all these so ignore F401 for the moment
+from common.time_fmts import WEEKS_PER_YEAR, MONTHS_PER_YEAR  # noqa F401
+from common.time_fmts import DAYS_PER_WEEK, MONTHS_PER_QTR  # noqa F401
+from common.time_fmts import QTRS_PER_YEAR, DAYS_PER_YEAR  # noqa F401
+from common.time_fmts import DAYS_PER_MONTH, WEEKS_PER_MONTH  # noqa F401
+from common.time_fmts import DAYS_PER_QTR  # noqa F401
+
 STYPE = 'stype'
 FREQ = 'freq'
 
@@ -65,8 +72,11 @@ def is_valid_date_shift(shift: str):  # noqa CFQ004
 
 # what number should we use for a rolling average when going from
 # longer to shorter time periods?
+# we sometimes add 2 to account for rounding.
 ROLLING_AVG_MAP = {
-    (QUARTERLY, MONTHLY): 4,
+    (ANNUALLY, QUARTERLY): QTRS_PER_YEAR + 1,
+    (QUARTERLY, MONTHLY): MONTHS_PER_QTR + 1,
+    (MONTHLY, DAILY): int(DAYS_PER_MONTH) + 2,
 }
 
 

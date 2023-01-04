@@ -7,8 +7,9 @@ import pandas as pd
 import common.time_fmts as tfmt
 import datasource.col as col
 import datasource.date_index as di
-import datasource.primary_key as pk
+import datasource.dtype as dtyp
 import datasource.freq as frq
+import datasource.primary_key as pk
 
 REINDEX_METHOD = 'bfill'
 REINDEX_LIMIT = 1
@@ -152,7 +153,7 @@ Some funcs involving data series.
 """
 
 
-def reindex(pd_series, new_freq: str, dtype: str, old_freq: frq.Freq):
+def reindex(pd_series, new_freq: str, old_freq: frq.Freq):
     """
     Reindexes a *pd_series* to the new freq.
     Why is this only called if the data is cumulative??
@@ -162,23 +163,21 @@ def reindex(pd_series, new_freq: str, dtype: str, old_freq: frq.Freq):
     start = tfmt.beg_period(old_freq.get_unit(), old_freq.get_freq(),
                             approx_start)
     dt_range = di.DateIndex(start=start, end=end, freq=new_freq)
-    dt_range.set_name(pk.get_default_pk_nm(dtype, old_freq))
+    dt_range.set_name(pk.get_default_pk_nm(dtyp.TIME_SERIES, old_freq))
     return pd_series.reindex(dt_range.get_pd_index(), method=REINDEX_METHOD,
                              limit=REINDEX_LIMIT)
 
 
-def linear_interp(series: DataSeries,
-                  dtype: str,
-                  new_freq: str,
-                  old_freq: frq.Freq,
-                  origin: str) -> DataSeries:
+def linear_interp(series: DataSeries, new_freq: str,
+                  old_freq: frq.Freq, origin: str,
+                  rolling=False) -> DataSeries:
     """
     reindex the dates, find the new floor date for the time period,
     and then interpolate the data.
     NB: new_freq is a frequency string, while old_freq is a Frequency object.
     """
     pd_series = series.get_pd_series()
-    pd_series = reindex(pd_series, new_freq, dtype, old_freq)
+    pd_series = reindex(pd_series, new_freq, old_freq)
     if new_freq not in DONT_NEED_FLOOR:
         pd_series.index = di.floor(pd_series.index, frq.Freq(new_freq))
     pd_series = pd_series.interpolate(LINEAR, limit=tfmt.LONGEST_PERIOD)
@@ -241,7 +240,7 @@ def div_partial(dseries: DataSeries, new_freq: str, old_freq: frq.Freq,
             adj_conv_factor)
 
 
-def fwd_fill(series: DataSeries, dtype: str, new_freq: str,
+def fwd_fill(series: DataSeries, new_freq: str,
              old_freq, origin: str, rolling=True) -> DataSeries:
     old_freq_str = str(old_freq)
     # convert date index to period index:
@@ -251,8 +250,8 @@ def fwd_fill(series: DataSeries, dtype: str, new_freq: str,
     series.fwd_fill(resampler)
     if rolling:
         window_sz = frq.get_rolling_window_sz(old_freq_str, new_freq)
-        if window_sz is not None:
-            print(str(series))
+        print(f'{window_sz =}')
+        if window_sz:
             series.rolling_mean(window_sz)
     # convert period index back to date index in pandas:
     series.to_dateindex()

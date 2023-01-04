@@ -596,8 +596,9 @@ class DataSet(object):
             colmn = self.get_col_by_nm(col_nm)
             colmn.retype(colmn.get_type(), self.dframe)
 
-    def _l2s_col(self, col_nm: str, dtype: str,
-                 freq_str: str, func=None, origin=None):
+    def _l2s_col(self, col_nm: str,
+                 freq_str: str, func=None, origin=None,
+                 rolling=True):
         """
         Convert column from a longer to a shorter period column.
 
@@ -617,13 +618,14 @@ class DataSet(object):
         series = self.dframe[col_nm]
         if func is None:
             func = L2S_METHODS[col.get_domain()]
-        return func(series, dtype, freq_str, self.freq, origin)
+        return func(series, freq_str, self.freq, origin, rolling)
 
     def longer_time_to_shorter(
             self,
             freq_str: str,
             func=None,
-            origin=None
+            origin=None,
+            rolling=True
     ):
         """
         Breakout data to fit a shorter time frame.
@@ -631,10 +633,10 @@ class DataSet(object):
         self.dframe = dfr.concat([
             self._l2s_col(
                 col_nm,
-                self.dtype,
                 freq_str,
                 func,
-                origin
+                origin,
+                rolling
             )
             for col_nm in self.dframe
         ], axis=dfr.COL_AXIS)
@@ -958,8 +960,7 @@ LAST_TEST_VAL = TEST_DS1_VAL2
 #   on the first days of their periods.
 TEST_DS1_NM = "test dataset 1"
 TEST_DS1 = DataSet(TEST_DS1_NM, dfr.TEST_DFR, frq.MONTHLY,
-                   descr="test", dtype=dtyp.TIME_SERIES,
-                   order=sord.ASC,
+                   descr="test", order=sord.ASC,
                    cols=[Col(name=TEST_COL_NM,
                              col_type=dfr.FLOAT64,
                              footnotes=dict())])
@@ -991,8 +992,7 @@ def test_dset_w_nan():
                            data=[NAN_TEST_VAL_PREV, np.nan, NAN_TEST_VAL_NEXT],
                            index=deepcopy(TEST_DATE_INDEX))
     return DataSet('Test dset with NaN', dframe, frq.MONTHLY,
-                   descr="test", dtype=dtyp.TIME_SERIES,
-                   order=sord.ASC,
+                   descr="test", order=sord.ASC,
                    cols=[Col(name=TEST_COL_NM,
                              col_type=dfr.FLOAT64,
                              footnotes={})])
@@ -1039,7 +1039,6 @@ def make_test_dset(  # noqa: CFQ002
         freq,
         descr=TEST_DSET_DESCR,
         cols=[Col(name=col_nm) for col_nm in col_nms],
-        dtype=dtyp.TIME_SERIES,
         order=order,
     )
 
@@ -1068,7 +1067,6 @@ def from_csv_file(file_path: typing.Union[str, pathlib.Path]) -> DataSet:
     return DataSet(
         name=str(file_path),
         descr=str(file_path),
-        dtype=dtyp.TIME_SERIES,
         freq=dfr.infer_freq(df),
         df=df,
         cols=[

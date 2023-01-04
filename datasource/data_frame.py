@@ -430,15 +430,15 @@ def concat(objs, axis=IDX_AXIS, ignore_index=False):
                                      ignore_index=ignore_index))
 
 
-def l2s_div(dseries: dsrs.DataSeries, dtype: str, new_freq: str, old_freq,
-            origin: str):
+def l2s_div(dseries: dsrs.DataSeries, new_freq: str, old_freq,
+            origin: str, rolling=True):
     """
     Evenly divides the longer period's values into the smaller period's.
     fwd_fill() is called to fill in the rows with the longer periods value,
     which is then divided by a conversion factor. This is a kind of messed up
     way to do this, and we should find a better one.
     """
-    dseries = dsrs.fwd_fill(dseries, dtype, new_freq, old_freq, origin)
+    dseries = dsrs.fwd_fill(dseries, new_freq, old_freq, origin, rolling)
     return concat(
         [dsrs.div_completed(dseries, new_freq, old_freq),
          dsrs.div_partial(dseries, new_freq, old_freq)]

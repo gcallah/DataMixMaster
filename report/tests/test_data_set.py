@@ -233,8 +233,7 @@ def test_len_w_data():
     col_nms = [TEST_COL_NM]
     df = dfr.DataFrame(data=data, index=dindex, cols=col_nms)
     ds = DataSet('test', df, frq.DAILY,
-                 descr='test ds that starts on jan 1st 2020',
-                 dtype=dtyp.TIME_SERIES)
+                 descr='test ds that starts on jan 1st 2020')
     assert len(ds) == len(data)
 
 
@@ -299,7 +298,6 @@ def test_data_set_copy():
         frq.DAILY,
         descr='test descr',
         tag='tag',
-        dtype=dtyp.TIME_SERIES,
         our_hdrs=dict(hdr='val'),
         api_resp_hdrs=dict(resp_code='things went well!'),
         cols=[Col(name=dfr.TEST_COL_NM), Col(name='b')],
@@ -505,7 +503,7 @@ def test_l2s_pcnt_change():
         freq=frq.MONTHLY,
     )
     dset.set_dom_for_col(dfr.TEST_COL_NM, dom.PCNT_CHANGE)
-    dset.longer_time_to_shorter(freq_str=frq.DAILY)
+    dset.longer_time_to_shorter(freq_str=frq.DAILY, rolling=False)
     start_pcnt_change = .1 / ROUGHLY_ONE_MONTH
     assert start_pcnt_change == pytest.approx(dset.get_val(dfr.TEST_COL_NM,
                                                            ds.TEST_START_DATE),
