@@ -178,6 +178,34 @@ def test_fwd_fill_func_m2w_rolling():
         assert dseries[i] >= lower_val
 
 
+def test_fwd_fill_func_q2m():
+    """
+    We are going from a quarterly to a monthly series.
+    """
+    MONTHS_PER_QTR = 3
+    test_data = [1, 2, 4]
+    dseries = dsrs.make_test_dsers(test_data, index=di.TEST_QTR_DATE_INDEX)
+    dsrs.fwd_fill(dseries, frq.MONTHLY, frq.QUARTERLY, '', rolling=False)
+    for i in range(len(dseries)):
+        assert dseries[i] == test_data[i // MONTHS_PER_QTR]
+
+
+def test_fwd_fill_func_q2m_rolling():
+    """
+    We are going from a quarterly to a monthly series.
+    """
+    MONTHS_PER_QTR = 3
+    test_data = [1, 2, 4]
+    dseries = dsrs.make_test_dsers(test_data, index=di.TEST_QTR_DATE_INDEX)
+    dsrs.fwd_fill(dseries, frq.MONTHLY, frq.QUARTERLY, '', rolling=True)
+    for i in range(len(dseries)):
+        assert dseries[i] >= test_data[0]
+        if i < len(dseries) - MONTHS_PER_QTR:  # can't do this for last qtr!
+            assert dseries[i] <= test_data[(i + 1) // MONTHS_PER_QTR]
+        else:
+            assert dseries[i] <= test_data[-1]
+
+
 def test_fill_missing_fwd_fill():
     """
     The missing value should be filled in from the previous.
