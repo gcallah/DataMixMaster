@@ -136,6 +136,9 @@ TEST_DATE_INDEX = DateIndex(start=TEST_START_DATE, periods=TEST_DFR_LEN,
 TEST_QTR_DATE_INDEX = DateIndex(start=TEST_START_DATE,
                                 periods=3,
                                 freq=frq.QUARTERLY)
+TEST_YEAR_DATE_INDEX = DateIndex(start=TEST_START_DATE,
+                                 periods=3,
+                                 freq=frq.ANNUALLY)
 TEST_MIDYEAR_DATE_INDEX = DateIndex(start=TEST_MIDYEAR_START_DATE,
                                     periods=TEST_DFR_LEN,
                                     freq=MONTHLY)

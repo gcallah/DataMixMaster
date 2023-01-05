@@ -201,7 +201,39 @@ def test_fwd_fill_func_q2m_rolling():
     for i in range(len(dseries)):
         assert dseries[i] >= test_data[0]
         if i < len(dseries) - MONTHS_PER_QTR:  # can't do this for last qtr!
-            assert dseries[i] <= test_data[(i + 1) // MONTHS_PER_QTR]
+            assert dseries[i] <= test_data[(i // MONTHS_PER_QTR) + 1]
+        else:
+            assert dseries[i] <= test_data[-1]
+
+
+def test_fwd_fill_func_y2m_rolling():
+    """
+    We are going from a yearly to a monthly series.
+    """
+    MONTHS_PER_YEAR = 12
+    test_data = [1, 2, 4]
+    dseries = dsrs.make_test_dsers(test_data, index=di.TEST_YEAR_DATE_INDEX)
+    dsrs.fwd_fill(dseries, frq.MONTHLY, frq.ANNUALLY, '', rolling=True)
+    for i in range(len(dseries)):
+        assert dseries[i] >= test_data[0]
+        if i < len(dseries) - MONTHS_PER_YEAR:  # can't do this for last month!
+            assert dseries[i] <= test_data[(i // MONTHS_PER_YEAR) + 1]
+        else:
+            assert dseries[i] <= test_data[-1]
+
+
+def test_fwd_fill_func_y2q_rolling():
+    """
+    We are going from a yearly to a quarterly series.
+    """
+    QTRS_PER_YEAR = 4
+    test_data = [1, 2, 4]
+    dseries = dsrs.make_test_dsers(test_data, index=di.TEST_YEAR_DATE_INDEX)
+    dsrs.fwd_fill(dseries, frq.QUARTERLY, frq.ANNUALLY, '', rolling=True)
+    for i in range(len(dseries)):
+        assert dseries[i] >= test_data[0]
+        if i < len(dseries) - QTRS_PER_YEAR:  # can't do this for last month!
+            assert dseries[i] <= test_data[(i // QTRS_PER_YEAR) + 1]
         else:
             assert dseries[i] <= test_data[-1]
 
