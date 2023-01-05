@@ -149,11 +149,33 @@ def test_fwd_fill_func_m2w():
     weeks in a month.
     """
     dseries = dsrs.make_test_dsers([1, 2, 4])
-    # dsrs.fwd_fill(dseries, 
-    # resampler = dseries.resample(frq.WEEKLY)
-    # dseries.fwd_fill(resampler)
-    # assert dseries[1] == 1
-    # assert dseries[2] == 1
+    dsrs.fwd_fill(dseries, frq.WEEKLY, frq.MONTHLY, '', rolling=False)
+    assert dseries[1] == 1
+    assert dseries[2] == 1
+
+
+def test_fwd_fill_func_m2w_rolling():
+    """
+    We are going from a monthly to a weekly series.
+    Testing rolling average forward fill. The numbers here should come in
+    between the earlier values.
+    But the first four will all be only the init value, so we need a minus
+    one in the comp.
+    """
+    WEEKS_PER_MONTH = 4
+    init_values = [1, 2, 4]
+    dseries = dsrs.make_test_dsers(init_values)
+    # It's weird we have to keep flooring these series: we must come
+    # to understand why pandas shifts them to the end of the month.
+    dseries.floor(frq.MONTHLY)
+    dsrs.fwd_fill(dseries, frq.WEEKLY, frq.MONTHLY, '', rolling=True)
+    for i in range(len(dseries) - 2):
+        upper_val = init_values[i // WEEKS_PER_MONTH]
+        assert dseries[i] <= upper_val
+        lower_val = init_values[0]
+        if i >= WEEKS_PER_MONTH:
+            lower_val = init_values[(i // WEEKS_PER_MONTH) - 1]
+        assert dseries[i] >= lower_val
 
 
 def test_fill_missing_fwd_fill():

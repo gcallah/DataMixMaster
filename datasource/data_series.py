@@ -75,6 +75,9 @@ class DataSeries():
     def __str__(self):
         return str(self.series)
 
+    def __len__(self):
+        return len(self.series)
+
     def typecast(self, new_type):
         if not col.is_valid_type(new_type):
             raise TypeError(f'Bad type for typecast: {type(new_type)=}')
@@ -145,43 +148,53 @@ class DataSeries():
         return self.series.is_unique
 
     def rolling_mean(self, window_sz):
-        self.series = self.series.rolling(window_sz).mean()
+        self.series = self.series.rolling(window_sz,
+                                          min_periods=1,
+                                          center=True).mean()
+
+    def reindex(self, new_freq: str, old_freq: frq.Freq):
+        """
+        Reindexes to the new freq.
+        """
+        pd_series = self.series
+        end = pd_series.index[-1].to_pydatetime()
+        approx_start = pd_series.index[0].to_pydatetime()
+        start = tfmt.beg_period(old_freq.get_unit(), old_freq.get_freq(),
+                                approx_start)
+        dt_range = di.DateIndex(start=start, end=end, freq=new_freq)
+        dt_range.set_name(pk.get_default_pk_nm(dtyp.TIME_SERIES, old_freq))
+        self.series = pd_series.reindex(dt_range.get_pd_index(),
+                                        method=REINDEX_METHOD,
+                                        limit=REINDEX_LIMIT)
+
+    def floor(self, new_freq):
+        self.series.index = di.floor(self.series.index, frq.Freq(new_freq))
+
+    def linear_interp(self, new_freq: str, old_freq: frq.Freq,
+                      origin: str = None, rolling=False):
+        self.reindex(new_freq, old_freq)
+        if new_freq not in DONT_NEED_FLOOR:
+            self.floor(frq.Freq(new_freq))
+        pd_series = self.series.interpolate(LINEAR, limit=tfmt.LONGEST_PERIOD)
+        self.set_pd_series(pd_series)
 
 
 """
 Some funcs involving data series.
+Some of these perhaps should NOT be funcs, but methods.
+Or at least the bulk of their code should be methods.
 """
-
-
-def reindex(pd_series, new_freq: str, old_freq: frq.Freq):
-    """
-    Reindexes a *pd_series* to the new freq.
-    Why is this only called if the data is cumulative??
-    """
-    end = pd_series.index[-1].to_pydatetime()
-    approx_start = pd_series.index[0].to_pydatetime()
-    start = tfmt.beg_period(old_freq.get_unit(), old_freq.get_freq(),
-                            approx_start)
-    dt_range = di.DateIndex(start=start, end=end, freq=new_freq)
-    dt_range.set_name(pk.get_default_pk_nm(dtyp.TIME_SERIES, old_freq))
-    return pd_series.reindex(dt_range.get_pd_index(), method=REINDEX_METHOD,
-                             limit=REINDEX_LIMIT)
 
 
 def linear_interp(series: DataSeries, new_freq: str,
                   old_freq: frq.Freq, origin: str,
                   rolling=False) -> DataSeries:
     """
-    reindex the dates, find the new floor date for the time period,
+    Reindex the dates, find the new floor date for the time period,
     and then interpolate the data.
     NB: new_freq is a frequency string, while old_freq is a Frequency object.
     """
-    pd_series = series.get_pd_series()
-    pd_series = reindex(pd_series, new_freq, old_freq)
-    if new_freq not in DONT_NEED_FLOOR:
-        pd_series.index = di.floor(pd_series.index, frq.Freq(new_freq))
-    pd_series = pd_series.interpolate(LINEAR, limit=tfmt.LONGEST_PERIOD)
-    series.set_pd_series(pd_series)
+    series.linear_interp(new_freq, old_freq, rolling=rolling)
     return series
 
 
