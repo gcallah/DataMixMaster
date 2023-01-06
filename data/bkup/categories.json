@@ -4,7 +4,7 @@
 {"_id":{"$oid":"61cd253886026aa7d87fa6a8"},"cat_code":"PRODU","cat_name":"Producer Data"}
 {"_id":{"$oid":"61cd253786026aa7d87fa69d"},"cat_code":"CONSU","cat_name":"Consumer Data"}
 {"_id":{"$oid":"61cd253786026aa7d87fa6a2"},"cat_code":"GOVER","cat_name":"Governance Data"}
-{"_id":{"$oid":"61cd253886026aa7d87fa6a6"},"cat_code":"MACRO","cat_name":"Macroeconomic Data"}
+{"_id":{"$oid":"61cd253886026aa7d87fa6a6"},"cat_code":"MACRO","cat_name":"US Macro Data"}
 {"_id":{"$oid":"61cd253786026aa7d87fa6a0"},"cat_code":"EQUIT","cat_name":"Equity Markets"}
 {"_id":{"$oid":"61cd253886026aa7d87fa6a9"},"cat_code":"REALE","cat_name":"Real Estate Markets"}
 {"_id":{"$oid":"61cd253886026aa7d87fa6ab"},"cat_code":"TRADE","cat_name":"International Trade"}
@@ -20,7 +20,7 @@
 {"_id":{"$oid":"6297b7bcf2ffa167ef1e48e0"},"cat_code":"EDUCA","cat_name":"Education"}
 {"_id":{"$oid":"62985a338e44bb725606219f"},"cat_code":"HEALT","cat_name":"Health factors"}
 {"_id":{"$oid":"6298d3898e44bb72560621a0"},"cat_code":"POLLU","cat_name":"Air and Water Pollution"}
-{"_id":{"$oid":"6298e1ee8e44bb72560621a1"},"cat_code":"NATIO","cat_name":"National Economies"}
+{"_id":{"$oid":"6298e1ee8e44bb72560621a1"},"cat_code":"NATIO","cat_name":"Non-US Macro Data"}
 {"_id":{"$oid":"6298e38d8e44bb72560621a3"},"cat_code":"NATUR","cat_name":"Natural Resources"}
 {"_id":{"$oid":"6298e4868e44bb72560621a4"},"cat_code":"FOREI","cat_name":"Foreign Aid"}
 {"_id":{"$oid":"629a2f658e44bb72560621a5"},"cat_code":"ENERG","cat_name":"Energy Usage"}
