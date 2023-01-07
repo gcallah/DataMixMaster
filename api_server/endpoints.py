@@ -793,8 +793,8 @@ class AddNewDataSource(Resource):
             raise wz.Forbidden("You don't have permission to "
                                + "create this data source.")
 
-        elif ret != SUCCESS:
-            raise wz.NotAcceptable("New data source not accepted.")
+        elif ret is None:
+            raise wz.NotAcceptable(f'New data source not accepted: {ret=}.')
         print(f'Adding {new_dsrc.get_id()=} to repo.')
         dsrc_repo.add_data_source(new_dsrc.to_json())
         return {MESSAGE: 'Data source added!'}

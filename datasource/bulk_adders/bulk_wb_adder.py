@@ -137,17 +137,19 @@ developing = {
 ds_info = {
     AUTH_KEY: os.environ['DS_ADDER_KEY'],
     'creator': source,
-    'indicator': 'EG.IMP.CONS.ZS',
-    'name': 'Net Energy Imports',
-    'descr': """Net energy imports are estimated as energy use
-less production, both measured \
-in oil equivalents. A negative value indicates that the country is a net \
-exporter. Energy use refers to use of primary energy before transformation \
-to other end-use fuels, which is equal to indigenous production plus \
-imports and stock changes, minus exports and fuels supplied to ships and \
-aircraft engaged in international transport. """,
+    'indicator': 'EG.ELC.FOSL.ZS',
+    'name': 'Electricity production from oil, gas and coal sources (% of total)',
+    'descr': """Sources of electricity refer to the inputs used to \
+    generate electricity. Oil \
+    refers to crude oil and petroleum products. Gas refers to natural gas but \
+    excludes natural gas liquids. Coal \
+    refers to all coal and brown coal, both \
+    primary (including hard coal and lignite-brown coal) and derived fuels \
+    (including patent fuel, coke oven coke, \
+    gas coke, coke oven gas, and blast \
+     furnace gas). Peat is also included in this category.. """,
     'cite': 'World Bank Data Catalog',
-    'cat_code': 'ENERG',
+    'cat_code': 'ELECT',
     'stype': '1Y',
     'domain': 'percentage',
     'start_date': '1990',
