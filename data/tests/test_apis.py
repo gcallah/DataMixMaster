@@ -33,10 +33,10 @@ def test_create_api_bad_cat():
     """
     Test creating an API with a bad cat code.
     """
-    assert (apis.create_api({apis.API_ID: gen_api_id(),
-                             apis.STYPE: '1D',
-                             apis.CAT_CODE: "Garbage Cat!!!!"})
-            == apis.INVALID_CAT_CODE)
+    with pytest.raises(ValueError):
+        apis.create_api({apis.API_ID: gen_api_id(),
+                         apis.STYPE: '1D',
+                         apis.CAT_CODE: "Garbage Cat!!!!"})
 
 def test_API_exists(api):
     """

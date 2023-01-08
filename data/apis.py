@@ -155,10 +155,9 @@ def create_api(api_flds):
     """
     lg.log_debug(f'{api_flds=}')
     if API_exists(api_flds[API_ID]):
-        print(f'Attempt to add duplicate API: {api_flds[API_ID]}')
-        return API_EXISTS
+        raise ValueError(f'Attempt to add duplicate API: {api_flds[API_ID]}')
     elif not cats.cat_exists(api_flds[CAT_CODE]):
-        return INVALID_CAT_CODE
+        raise ValueError(f'Invalid cat code: {api_flds[CAT_CODE]}')
     else:
         db_nm = dbc.setup_connection(dbc.API_DB)
         return dbc.insert_doc(db_nm, API_COLLECT, api_flds)

@@ -788,13 +788,16 @@ class AddNewDataSource(Resource):
         except Exception as err:
             raise wz.NotAcceptable(f'Data source initialization error: {err=}')
         # to_db should be wrapped into repo code!
-        ret = new_dsrc.to_db(pass_phrase=jdata[adder.AUTH_KEY])
-        if ret == adder.NO_PERMISSION:
-            raise wz.Forbidden("You don't have permission to "
-                               + "create this data source.")
+        try:
+            ret = new_dsrc.to_db(pass_phrase=jdata[adder.AUTH_KEY])
+            if ret == adder.NO_PERMISSION:
+                raise wz.Forbidden("You don't have permission to "
+                                   + "create this data source.")
 
-        elif ret is None:
-            raise wz.NotAcceptable(f'New data source not accepted: {ret=}.')
+            elif ret is None:
+                raise wz.NotAcceptable(f'Data source not accepted: {ret=}.')
+        except ValueError as e:
+            raise wz.NotAcceptable(str(e))
         print(f'Adding {new_dsrc.get_id()=} to repo.')
         dsrc_repo.add_data_source(new_dsrc.to_json())
         return {MESSAGE: 'Data source added!'}
