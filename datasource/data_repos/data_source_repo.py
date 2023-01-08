@@ -156,6 +156,7 @@ def add_data_source(jdata):
     Adds a data source with no connection to the db.
     (For a user file, for instance.)
     """
+    load_if_needed()
     return data_srcs.insert(jdata)
 
 
@@ -163,6 +164,7 @@ def load_data_source(dsrc_id):
     """
     Loads a data source from the db.
     """
+    load_if_needed()
     return data_srcs.load_one(dsrc_id)
 
 
