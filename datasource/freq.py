@@ -52,7 +52,7 @@ FREQ_MAP = {
     WEEKLY: 'Weekly',
     MONTHLY: 'Monthly',
     QUARTERLY: 'Quarterly',
-    ANNUALLY: 'Annually',
+    ANNUALLY: 'Annual',
 }
 
 VALID_FREQS = list(ALT_VAL_TO_VAL.keys())
