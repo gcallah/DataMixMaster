@@ -1257,6 +1257,7 @@ L2S_METHODS = {
     dom.AVERAGE: dsrs.fwd_fill,
     dom.RATING: dsrs.fwd_fill,
     dom.RATE: dsrs.fwd_fill,
+    dom.RATIO: dsrs.fwd_fill,
     None: dsrs.fwd_fill
 }
 
@@ -1274,6 +1275,7 @@ S2L_METHODS = {
     dom.AVERAGE: dsrs.MEAN,
     dom.RATING: dsrs.MEAN,
     dom.RATE: dsrs.MEAN,
+    dom.RATIO: dsrs.MEAN,
     None: dsrs.MEAN,
 }
 

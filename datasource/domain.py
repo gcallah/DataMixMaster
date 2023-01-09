@@ -15,6 +15,7 @@ INDEX = 'index'
 AVERAGE = 'average'
 RATING = 'rating'
 RATE = 'rate'
+RATIO = 'ratio'
 
 # Domain map, with handling in comments:
 DOMAIN_MAP = {
@@ -39,6 +40,7 @@ DOMAIN_MAP = {
     AVERAGE: 'The column is an average.',
     RATING: 'The column is a rating.',
     RATE: 'The column is a rate.',
+    RATIO: 'The column is a ratio.',
     DEFAULT: "I'm not sure.",
 }
 VALID_DOMAINS = list(DOMAIN_MAP.keys())
