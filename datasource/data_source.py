@@ -26,6 +26,7 @@ import datasource.url_loader as uldr
 
 RAND_ID_LEN = 12
 # guide number for front end forms:
+NAME_LEN = 80
 DESCR_LEN = 255
 
 TIME_SERIES = dtyp.TIME_SERIES
@@ -439,17 +440,18 @@ DSRC_COMMON_FLDS = [
     },
     {
         ff.FLD_NM: NAME,
-        ff.QSTN: 'What is the name of this data source'
+        ff.QSTN: 'What is the name of this data source',
+        ff.FLD_LEN: NAME_LEN,
     },
     {
         ff.FLD_NM: CAT_CODE,
         ff.QSTN: 'What category does this fall under',
-        ff.CHOICES: repo.fetch_cats()
+        ff.CHOICES: repo.fetch_cats(),
     },
     {
         ff.FLD_NM: STYPE,
         ff.QSTN: 'What is its time period',
-        ff.CHOICES: frq.get_freq_map()
+        ff.CHOICES: frq.get_freq_map(),
     },
     {
         ff.FLD_NM: DOMAIN,
@@ -464,7 +466,7 @@ DSRC_COMMON_FLDS = [
     },
     {
         ff.FLD_NM: DESCR,
-        ff.QSTN: 'Do you want to provide more description',
+        ff.QSTN: 'Do you want to provide more description (opt.)',
         ff.OPT: True,
         # the length is just guidance to the front end:
         ff.FLD_LEN: DESCR_LEN,

@@ -193,3 +193,8 @@
 {"_id":{"$oid":"63b792d1a2ac62308ff926cf"},"query":{"title":"None","api_ids":"ARG.NE.GDI.STKB.CD","fmt":"json","page":"None","freq":"1Y","sort":"asc","missing-data":"REMOVE"},"date":"2023-01-06"}
 {"_id":{"$oid":"63b793e8f4ba452407f926c8"},"query":{"title":"None","api_ids":"BOL.NE.GDI.STKB.CD","fmt":"json","page":"None","freq":"1Y","sort":"asc","missing-data":"REMOVE"},"date":"2023-01-06"}
 {"_id":{"$oid":"63b79402f4ba452407f926ca"},"query":{"title":"None","api_ids":"25","fmt":"json","page":"None","freq":"1Q","sort":"asc","missing-data":"REMOVE"},"date":"2023-01-06"}
+{"_id":{"$oid":"63b8feaf417d04067c487f42"},"query":{"title":"None","api_ids":"USA.NV.MNF.CHEM.ZS.UN","fmt":"json","page":"None","freq":"1Y","sort":"asc","missing-data":"REMOVE"},"date":"2023-01-07"}
+{"_id":{"$oid":"63b902deb31a6c9a14dd2c48"},"query":{"title":"None","api_ids":"A25SVS","fmt":"json","page":"None","freq":"1M","sort":"asc","missing-data":"REMOVE"},"date":"2023-01-07"}
+{"_id":{"$oid":"63b90e479b01376bf8f2e6db"},"query":{"title":"None","api_ids":"ILCHEMMANNGSP,PACHEMMANNGSP","fmt":"json","page":"None","freq":"1Y","sort":"asc","missing-data":"REMOVE"},"date":"2023-01-07"}
+{"_id":{"$oid":"63bc1608873fbabd1c1f780c"},"query":{"title":"None","api_ids":"110,126,None","fmt":"json","page":"None","freq":"1M","sort":"asc","missing-data":"REMOVE","start_date":"2006-01-01","end_date":"2022-12-31"},"date":"2023-01-09"}
+{"_id":{"$oid":"63bc169b359b5d8af71f780c"},"query":{"title":"None","api_ids":"110,126,None","fmt":"json","page":"None","freq":"1M","sort":"asc","missing-data":"REMOVE","start_date":"2006-01-01","end_date":"2022-12-31"},"date":"2023-01-09"}

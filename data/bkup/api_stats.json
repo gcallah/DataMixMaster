@@ -85,7 +85,7 @@
 {"_id":{"$oid":"63a34c10329ec0c787642d03"},"API_ID":"IntrinioAMGN","fetches":3,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"63a3546e329ec0c787642d04"},"API_ID":"ALB.SH.H2O.SMDW.ZS","fetches":3,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"63a35dd802d12444ac642d01"},"API_ID":"IntrinioAAPL","fetches":1,"errors":0,"consec_errors":0}
-{"_id":{"$oid":"63a4a1cca72e8454817fe571"},"API_ID":"200","fetches":8,"errors":0,"consec_errors":0}
+{"_id":{"$oid":"63a4a1cca72e8454817fe571"},"API_ID":"200","fetches":9,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"63a4a1cca72e8454817fe572"},"API_ID":"201","fetches":4,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"63a9be997b6e0261e401eda6"},"API_ID":"RBDZBIS","fetches":3,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"63abc0293f97d0c978b6075c"},"API_ID":"CIV.DT.ODA.ODAT.GN.ZS","fetches":9,"errors":0,"consec_errors":0}
@@ -127,7 +127,7 @@
 {"_id":{"$oid":"63b34902357b84788029e24b"},"API_ID":"CZE.FS.AST.DOMS.GD.ZS","fetches":2,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"63b3490e357b84788029e24e"},"API_ID":"KHM.SH.MED.BEDS.ZS","fetches":1,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"63b349185bdb65a64529e24c"},"API_ID":"BOL.RL.EST","fetches":1,"errors":0,"consec_errors":0}
-{"_id":{"$oid":"63b34956357b84788029e250"},"API_ID":"ARG.AG.LND.AGRI.K2","fetches":3,"errors":0,"consec_errors":0}
+{"_id":{"$oid":"63b34956357b84788029e250"},"API_ID":"ARG.AG.LND.AGRI.K2","fetches":4,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"63b34956357b84788029e251"},"API_ID":"BOL.AG.LND.CROP.ZS","fetches":1,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"63b3cef78b31313a4f18b8a1"},"API_ID":"DTBNERNM","fetches":7,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"63b3cf338b31313a4f18b8a2"},"API_ID":"DRSFRMACBS","fetches":5,"errors":0,"consec_errors":0}
@@ -150,3 +150,9 @@
 {"_id":{"$oid":"63b792a2f4ba452407f926c7"},"API_ID":"BRA.NE.GDI.STKB.CD","fetches":2,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"63b793e8f4ba452407f926c9"},"API_ID":"BOL.NE.GDI.STKB.CD","fetches":1,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"63b79403f4ba452407f926cb"},"API_ID":"25","fetches":2,"errors":0,"consec_errors":0}
+{"_id":{"$oid":"63b8feb0417d04067c487f43"},"API_ID":"USA.NV.MNF.CHEM.ZS.UN","fetches":1,"errors":0,"consec_errors":0}
+{"_id":{"$oid":"63b902deb31a6c9a14dd2c49"},"API_ID":"A25SVS","fetches":1,"errors":0,"consec_errors":0}
+{"_id":{"$oid":"63b90e479b01376bf8f2e6dc"},"API_ID":"ILCHEMMANNGSP","fetches":1,"errors":0,"consec_errors":0}
+{"_id":{"$oid":"63b90e479b01376bf8f2e6dd"},"API_ID":"PACHEMMANNGSP","fetches":1,"errors":0,"consec_errors":0}
+{"_id":{"$oid":"63bc1609873fbabd1c1f780d"},"API_ID":"110","fetches":2,"errors":0,"consec_errors":0}
+{"_id":{"$oid":"63bc160a873fbabd1c1f780e"},"API_ID":"126","fetches":2,"errors":0,"consec_errors":0}
