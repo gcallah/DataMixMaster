@@ -198,3 +198,6 @@
 {"_id":{"$oid":"63b90e479b01376bf8f2e6db"},"query":{"title":"None","api_ids":"ILCHEMMANNGSP,PACHEMMANNGSP","fmt":"json","page":"None","freq":"1Y","sort":"asc","missing-data":"REMOVE"},"date":"2023-01-07"}
 {"_id":{"$oid":"63bc1608873fbabd1c1f780c"},"query":{"title":"None","api_ids":"110,126,None","fmt":"json","page":"None","freq":"1M","sort":"asc","missing-data":"REMOVE","start_date":"2006-01-01","end_date":"2022-12-31"},"date":"2023-01-09"}
 {"_id":{"$oid":"63bc169b359b5d8af71f780c"},"query":{"title":"None","api_ids":"110,126,None","fmt":"json","page":"None","freq":"1M","sort":"asc","missing-data":"REMOVE","start_date":"2006-01-01","end_date":"2022-12-31"},"date":"2023-01-09"}
+{"_id":{"$oid":"63bc3c029f414d5eaed24490"},"query":{"title":"None","api_ids":"CAN.NV.MNF.CHEM.ZS.UN","fmt":"json","page":"None","freq":"1Y","sort":"asc","missing-data":"REMOVE"},"date":"2023-01-09"}
+{"_id":{"$oid":"63bcec046dd25c797ce52b9a"},"query":{"title":"None","api_ids":"126,110,T30YIEM","fmt":"json","page":"None","freq":"1M","sort":"asc","missing-data":"REMOVE"},"date":"2023-01-10"}
+{"_id":{"$oid":"63bcec496dd25c797ce52b9c"},"query":{"title":"None","api_ids":"126,110,T30YIEM","fmt":"json","page":"None","freq":"1D","sort":"asc","missing-data":"REMOVE"},"date":"2023-01-10"}

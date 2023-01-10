@@ -154,5 +154,7 @@
 {"_id":{"$oid":"63b902deb31a6c9a14dd2c49"},"API_ID":"A25SVS","fetches":1,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"63b90e479b01376bf8f2e6dc"},"API_ID":"ILCHEMMANNGSP","fetches":1,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"63b90e479b01376bf8f2e6dd"},"API_ID":"PACHEMMANNGSP","fetches":1,"errors":0,"consec_errors":0}
-{"_id":{"$oid":"63bc1609873fbabd1c1f780d"},"API_ID":"110","fetches":2,"errors":0,"consec_errors":0}
-{"_id":{"$oid":"63bc160a873fbabd1c1f780e"},"API_ID":"126","fetches":2,"errors":0,"consec_errors":0}
+{"_id":{"$oid":"63bc1609873fbabd1c1f780d"},"API_ID":"110","fetches":3,"errors":0,"consec_errors":0}
+{"_id":{"$oid":"63bc160a873fbabd1c1f780e"},"API_ID":"126","fetches":4,"errors":0,"consec_errors":0}
+{"_id":{"$oid":"63bc3c029f414d5eaed24491"},"API_ID":"CAN.NV.MNF.CHEM.ZS.UN","fetches":2,"errors":0,"consec_errors":0}
+{"_id":{"$oid":"63bcec066dd25c797ce52b9b"},"API_ID":"T30YIEM","fetches":1,"errors":0,"consec_errors":0}

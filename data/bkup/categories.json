@@ -30,3 +30,4 @@
 {"_id":{"$oid":"63b913420064cde2579581f4"},"cat_code":"ELECT","cat_name":"Electrical Industry"}
 {"_id":{"$oid":"63b9144c0064cde2579581f5"},"cat_code":"AIRTR","cat_name":"Airline Industry"}
 {"_id":{"$oid":"63b99eed0064cde2579581f6"},"cat_code":"COMPU","cat_name":"Computer Industry"}
+{"_id":{"$oid":"63bc360d0064cde2579581f7"},"cat_code":"AUTOM","cat_name":"Automotive Industry"}
