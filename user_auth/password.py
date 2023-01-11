@@ -10,17 +10,18 @@ from user_auth.settings import PW_RESET_TOK_TTL
 import data.users as usr
 
 
-def hash_str_and_salt(targ_str: str, salt: str) -> str:
+def hash_str_and_salt(str_to_hash: str, salt: str) -> str:
     """
     Hashes a string along with some salt.
     """
-    if not isinstance(targ_str, str):
-        raise TypeError(f'Target string must be a string: {targ_str=}')
+    if not isinstance(str_to_hash, str):
+        raise TypeError('String to hash must be a string: '
+                        + f'{type(str_to_hash)=}')
     if not isinstance(salt, str):
-        raise TypeError(f'Salt must be a string: {salt=}')
-    if not targ_str:
-        raise ValueError('Target string cannot be an empty string.')
-    salted_str = targ_str + salt
+        raise TypeError(f'Salt must be a string: {type(salt)=}')
+    if not str_to_hash:
+        raise ValueError('String to hash cannot be empty.')
+    salted_str = str_to_hash + salt
     return sha256(salted_str.encode('utf-8')).hexdigest()
 
 
