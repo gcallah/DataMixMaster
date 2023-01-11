@@ -201,3 +201,12 @@
 {"_id":{"$oid":"63bc3c029f414d5eaed24490"},"query":{"title":"None","api_ids":"CAN.NV.MNF.CHEM.ZS.UN","fmt":"json","page":"None","freq":"1Y","sort":"asc","missing-data":"REMOVE"},"date":"2023-01-09"}
 {"_id":{"$oid":"63bcec046dd25c797ce52b9a"},"query":{"title":"None","api_ids":"126,110,T30YIEM","fmt":"json","page":"None","freq":"1M","sort":"asc","missing-data":"REMOVE"},"date":"2023-01-10"}
 {"_id":{"$oid":"63bcec496dd25c797ce52b9c"},"query":{"title":"None","api_ids":"126,110,T30YIEM","fmt":"json","page":"None","freq":"1D","sort":"asc","missing-data":"REMOVE"},"date":"2023-01-10"}
+{"_id":{"$oid":"63be30ca910c4c3bd3bca17e"},"query":{"title":"None","api_ids":"AFG.SH.H2O.SMDW.ZS","fmt":"json","page":"None","freq":"1Y","sort":"asc","missing-data":"REMOVE"},"date":"2023-01-11"}
+{"_id":{"$oid":"63be318a5d05d588b7bca17e"},"query":{"title":"None","api_ids":"AUTSACRMISMEI,BGR.EG.ELC.FOSL.ZS","fmt":"json","page":"None","freq":"1M","sort":"asc","missing-data":"REMOVE"},"date":"2023-01-11"}
+{"_id":{"$oid":"63be319d910c4c3bd3bca17f"},"query":{"title":"None","api_ids":"BGD.IS.AIR.GOOD.MT.K1","fmt":"json","page":"None","freq":"1Y","sort":"asc","missing-data":"REMOVE"},"date":"2023-01-11"}
+{"_id":{"$oid":"63be372e5d05d588b7bca181"},"query":{"title":"None","api_ids":"AFG.SH.H2O.SMDW.ZS","fmt":"json","page":"None","freq":"1Y","sort":"asc","missing-data":"REMOVE"},"date":"2023-01-11"}
+{"_id":{"$oid":"63be3741910c4c3bd3bca181"},"query":{"title":"None","api_ids":"AFG.AG.LND.CROP.ZS","fmt":"json","page":"None","freq":"1Y","sort":"asc","missing-data":"REMOVE"},"date":"2023-01-11"}
+{"_id":{"$oid":"63be3755910c4c3bd3bca182"},"query":{"title":"None","api_ids":"CHLSACRMISMEI","fmt":"json","page":"None","freq":"1M","sort":"asc","missing-data":"REMOVE"},"date":"2023-01-11"}
+{"_id":{"$oid":"63be376c910c4c3bd3bca184"},"query":{"title":"None","api_ids":"AUS.IS.AIR.GOOD.MT.K1","fmt":"json","page":"None","freq":"1Y","sort":"asc","missing-data":"REMOVE"},"date":"2023-01-11"}
+{"_id":{"$oid":"63be37a7910c4c3bd3bca186"},"query":{"title":"None","api_ids":"CANSACRMISMEI","fmt":"json","page":"None","freq":"1M","sort":"asc","missing-data":"REMOVE"},"date":"2023-01-11"}
+{"_id":{"$oid":"63be38ad5d05d588b7bca182"},"query":{"title":"None","api_ids":"ARG.IS.AIR.PSGR","fmt":"json","page":"None","freq":"1Y","sort":"asc","missing-data":"REMOVE"},"date":"2023-01-11"}
