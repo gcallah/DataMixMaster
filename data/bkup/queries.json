@@ -210,3 +210,12 @@
 {"_id":{"$oid":"63be376c910c4c3bd3bca184"},"query":{"title":"None","api_ids":"AUS.IS.AIR.GOOD.MT.K1","fmt":"json","page":"None","freq":"1Y","sort":"asc","missing-data":"REMOVE"},"date":"2023-01-11"}
 {"_id":{"$oid":"63be37a7910c4c3bd3bca186"},"query":{"title":"None","api_ids":"CANSACRMISMEI","fmt":"json","page":"None","freq":"1M","sort":"asc","missing-data":"REMOVE"},"date":"2023-01-11"}
 {"_id":{"$oid":"63be38ad5d05d588b7bca182"},"query":{"title":"None","api_ids":"ARG.IS.AIR.PSGR","fmt":"json","page":"None","freq":"1Y","sort":"asc","missing-data":"REMOVE"},"date":"2023-01-11"}
+{"_id":{"$oid":"63bee9d70f09e5d20243c0d8"},"query":{"title":"None","api_ids":"AUSSACRMISMEI,DAUTOSAAR","fmt":"json","page":"None","freq":"1M","sort":"asc","missing-data":"REMOVE"},"date":"2023-01-11"}
+{"_id":{"$oid":"63bee9fe0f09e5d20243c0db"},"query":{"title":"None","api_ids":"AUSSACRMISMEI,FAUTOSAAR","fmt":"json","page":"None","freq":"1M","sort":"asc","missing-data":"REMOVE"},"date":"2023-01-11"}
+{"_id":{"$oid":"63beed6b27dd7e3a5a0df6e4"},"query":{"title":"None","api_ids":"126,110","fmt":"json","page":"None","freq":"1D","sort":"asc","missing-data":"REMOVE"},"date":"2023-01-11"}
+{"_id":{"$oid":"63beee433b2234aa7e49beeb"},"query":{"title":"None","api_ids":"126,110","fmt":"json","page":"None","freq":"1D","sort":"asc","missing-data":"REMOVE"},"date":"2023-01-11"}
+{"_id":{"$oid":"63beee6d3b2234aa7e49beec"},"query":{"title":"None","api_ids":"126,110","fmt":"json","page":"None","freq":"1D","sort":"asc","missing-data":"REMOVE"},"date":"2023-01-11"}
+{"_id":{"$oid":"63bf427dfbce016e949f0ee0"},"query":{"title":"None","api_ids":"DRTSSP","fmt":"json","page":"None","freq":"1Q","sort":"asc","missing-data":"REMOVE"},"date":"2023-01-11"}
+{"_id":{"$oid":"63bf4db5e3e95cf6dba13527"},"query":{"title":"None","api_ids":"ARG.SH.H2O.SMDW.ZS,ITMTCIM133S","fmt":"json","page":"None","freq":"1M","sort":"asc","missing-data":"REMOVE"},"date":"2023-01-12"}
+{"_id":{"$oid":"63bf4dbc0efa68f5b3a13527"},"query":{"title":"None","api_ids":"ARG.SH.H2O.SMDW.ZS,ALB.NV.AGR.TOTL.ZS","fmt":"json","page":"None","freq":"1M","sort":"asc","missing-data":"REMOVE"},"date":"2023-01-12"}
+{"_id":{"$oid":"63bf4dc20efa68f5b3a13529"},"query":{"title":"None","api_ids":"AFG.AG.LND.CROP.ZS,ALB.NV.AGR.TOTL.ZS","fmt":"json","page":"None","freq":"1M","sort":"asc","missing-data":"REMOVE"},"date":"2023-01-12"}
