@@ -10,14 +10,16 @@ import pytest
 import pandas as pd
 
 import common.time_fmts as tfmt
+from common.time_fmts import DAYS_PER_WEEK, MONTHS_PER_QTR, MONTHS_PER_YEAR
+from common.time_fmts import QTRS_PER_YEAR, DAYS_PER_YEAR, WEEKS_PER_YEAR
+from common.time_fmts import DAYS_PER_MONTH, WEEKS_PER_MONTH, WEEKS_PER_QTR
+from common.time_fmts import DAYS_PER_QTR
 
 import datasource.col as col
 import datasource.date_index as di
 import datasource.data_series as dsrs
 import datasource.freq as frq
 
-MONTHS_PER_QTR = 3
-WEEKS_PER_MONTH = 4
 
 @pytest.fixture(scope='function')
 def new_dseries():
@@ -156,6 +158,10 @@ def test_fwd_fill_func_m2w():
     assert dseries[2] == 1
 
 
+ASC_TEST_DATA = [1, 2, 4]
+DESC_TEST_DATA = [4, 2, 1]
+
+
 def test_fwd_fill_func_m2w_rolling():
     """
     We are going from a monthly to a weekly series.
@@ -164,18 +170,18 @@ def test_fwd_fill_func_m2w_rolling():
     But the first four will all be only the init value, so we need a minus
     one in the comp.
     """
-    init_values = [1, 2, 4]
-    dseries = dsrs.make_test_dsers(init_values)
+    dseries = dsrs.make_test_dsers(ASC_TEST_DATA)
     # It's weird we have to keep flooring these series: we must come
     # to understand why pandas shifts them to the end of the month.
     dseries.floor(frq.MONTHLY)
     dsrs.fwd_fill(dseries, frq.WEEKLY, frq.MONTHLY, '', rolling=True)
     for i in range(len(dseries) - 2):
-        upper_val = init_values[i // WEEKS_PER_MONTH]
+        data_index = i // int(WEEKS_PER_MONTH)
+        upper_val = ASC_TEST_DATA[data_index]
         assert dseries[i] <= upper_val
-        lower_val = init_values[0]
+        lower_val = ASC_TEST_DATA[0]
         if i >= WEEKS_PER_MONTH:
-            lower_val = init_values[(i // WEEKS_PER_MONTH) - 1]
+            lower_val = ASC_TEST_DATA[data_index - 1]
         assert dseries[i] >= lower_val
 
 
@@ -183,77 +189,118 @@ def test_fwd_fill_func_q2m():
     """
     We are going from a quarterly to a monthly series.
     """
-    MONTHS_PER_QTR = 3
-    test_data = [1, 2, 4]
-    dseries = dsrs.make_test_dsers(test_data, index=di.TEST_QTR_DATE_INDEX)
+    dseries = dsrs.make_test_dsers(ASC_TEST_DATA, index=di.TEST_QTR_DATE_INDEX)
     dsrs.fwd_fill(dseries, frq.MONTHLY, frq.QUARTERLY, '', rolling=False)
     for i in range(len(dseries)):
-        assert dseries[i] == test_data[i // MONTHS_PER_QTR]
+        assert dseries[i] == ASC_TEST_DATA[i // MONTHS_PER_QTR]
 
 
 def test_fwd_fill_func_q2m_rolling():
     """
     We are going from a quarterly to a monthly series.
     """
-    test_data = [1, 2, 4]
-    dseries = dsrs.make_test_dsers(test_data, index=di.TEST_QTR_DATE_INDEX)
+    dseries = dsrs.make_test_dsers(ASC_TEST_DATA, index=di.TEST_QTR_DATE_INDEX)
     dsrs.fwd_fill(dseries, frq.MONTHLY, frq.QUARTERLY, '', rolling=True)
     for i in range(len(dseries)):
-        assert dseries[i] >= test_data[0]
+        assert dseries[i] >= ASC_TEST_DATA[0]
         if i < len(dseries) - MONTHS_PER_QTR:  # can't do this for last qtr!
-            assert dseries[i] <= test_data[(i // MONTHS_PER_QTR) + 1]
+            assert dseries[i] <= ASC_TEST_DATA[(i // MONTHS_PER_QTR) + 1]
         else:
-            assert dseries[i] <= test_data[-1]
+            assert dseries[i] <= ASC_TEST_DATA[-1]
 
 
 def test_fwd_fill_func_q2w_rolling():
     """
     We are going from a quarterly to a weekly series.
     """
-    WEEKS_PER_QTR = MONTHS_PER_QTR * WEEKS_PER_MONTH
-    test_data = [1, 2, 4]
-    dseries = dsrs.make_test_dsers(test_data, index=di.TEST_QTR_DATE_INDEX)
+    dseries = dsrs.make_test_dsers(ASC_TEST_DATA, index=di.TEST_QTR_DATE_INDEX)
     dsrs.fwd_fill(dseries, frq.WEEKLY, frq.QUARTERLY, '', rolling=True)
     for i in range(len(dseries)):
-        assert dseries[i] >= test_data[0]
+        assert dseries[i] >= ASC_TEST_DATA[0]
         if i < len(dseries) - WEEKS_PER_QTR - 1:  # can't do this for last qtr!
-            test_data_idx = (i // WEEKS_PER_QTR) + 1
-            if test_data_idx < len(test_data):
-                assert dseries[i] <= test_data[(i // WEEKS_PER_QTR) + 1]
+            test_data_idx = int(i // WEEKS_PER_QTR) + 1
+            if test_data_idx < len(ASC_TEST_DATA):
+                assert dseries[i] <= ASC_TEST_DATA[test_data_idx]
         else:
-            assert dseries[i] <= test_data[-1]
+            assert dseries[i] <= ASC_TEST_DATA[-1]
 
 
-def test_fwd_fill_func_y2m_rolling():
+def test_fwd_fill_func_q2d_rolling():
     """
-    We are going from a yearly to a monthly series.
+    We are going from a quarterly to a daily series.
     """
-    MONTHS_PER_YEAR = 12
-    test_data = [1, 2, 4]
-    dseries = dsrs.make_test_dsers(test_data, index=di.TEST_YEAR_DATE_INDEX)
-    dsrs.fwd_fill(dseries, frq.MONTHLY, frq.ANNUALLY, '', rolling=True)
+    dseries = dsrs.make_test_dsers(ASC_TEST_DATA, index=di.TEST_QTR_DATE_INDEX)
+    dsrs.fwd_fill(dseries, frq.WEEKLY, frq.QUARTERLY, '', rolling=True)
     for i in range(len(dseries)):
-        assert dseries[i] >= test_data[0]
-        if i < len(dseries) - MONTHS_PER_YEAR:  # can't do this for last month!
-            assert dseries[i] <= test_data[(i // MONTHS_PER_YEAR) + 1]
+        assert dseries[i] >= ASC_TEST_DATA[0]
+        if i < len(dseries) - DAYS_PER_QTR - 1:  # can't do this for last qtr!
+            test_data_idx = (i // DAYS_PER_QTR) + 1
+            if test_data_idx < len(ASC_TEST_DATA):
+                assert dseries[i] <= ASC_TEST_DATA[test_data_idx]
         else:
-            assert dseries[i] <= test_data[-1]
+            assert dseries[i] <= ASC_TEST_DATA[-1]
 
 
 def test_fwd_fill_func_y2q_rolling():
     """
     We are going from a yearly to a quarterly series.
     """
-    QTRS_PER_YEAR = 4
-    test_data = [1, 2, 4]
-    dseries = dsrs.make_test_dsers(test_data, index=di.TEST_YEAR_DATE_INDEX)
+    dseries = dsrs.make_test_dsers(ASC_TEST_DATA, index=di.TEST_YEAR_DATE_INDEX)
     dsrs.fwd_fill(dseries, frq.QUARTERLY, frq.ANNUALLY, '', rolling=True)
     for i in range(len(dseries)):
-        assert dseries[i] >= test_data[0]
-        if i < len(dseries) - QTRS_PER_YEAR:  # can't do this for last month!
-            assert dseries[i] <= test_data[(i // QTRS_PER_YEAR) + 1]
+        assert dseries[i] >= ASC_TEST_DATA[0]
+        if i < len(dseries) - QTRS_PER_YEAR:  # can't do this for last year!
+            assert dseries[i] <= ASC_TEST_DATA[(i // QTRS_PER_YEAR) + 1]
         else:
-            assert dseries[i] <= test_data[-1]
+            assert dseries[i] <= ASC_TEST_DATA[-1]
+
+
+def test_fwd_fill_func_y2m_rolling():
+    """
+    We are going from a yearly to a monthly series.
+    """
+    dseries = dsrs.make_test_dsers(ASC_TEST_DATA, index=di.TEST_YEAR_DATE_INDEX)
+    dsrs.fwd_fill(dseries, frq.MONTHLY, frq.ANNUALLY, '', rolling=True)
+    for i in range(len(dseries)):
+        assert dseries[i] >= ASC_TEST_DATA[0]
+        if i < len(dseries) - MONTHS_PER_YEAR:  # can't do this for last year!
+            assert dseries[i] <= ASC_TEST_DATA[(i // MONTHS_PER_YEAR) + 1]
+        else:
+            assert dseries[i] <= ASC_TEST_DATA[-1]
+
+
+def test_fwd_fill_func_y2w_rolling():
+    """
+    We are going from a yearly to a weekly series.
+    """
+    weeks_per_year = int(WEEKS_PER_YEAR)
+    dseries = dsrs.make_test_dsers(ASC_TEST_DATA, index=di.TEST_YEAR_DATE_INDEX)
+    dsrs.fwd_fill(dseries, frq.WEEKLY, frq.ANNUALLY, '', rolling=True)
+    for i in range(len(dseries)):
+        assert dseries[i] >= ASC_TEST_DATA[0]
+        if i < len(dseries) - weeks_per_year:  # can't do this for last year!
+            test_data_idx = (i // weeks_per_year) + 1
+            if test_data_idx < len(ASC_TEST_DATA):
+                assert dseries[i] <= ASC_TEST_DATA[test_data_idx]
+        else:
+            assert dseries[i] <= ASC_TEST_DATA[-1]
+
+
+def test_fwd_fill_func_y2d_rolling():
+    """
+    We are going from a yearly to a daily series.
+    """
+    days_per_year = int(DAYS_PER_YEAR)
+    dseries = dsrs.make_test_dsers(ASC_TEST_DATA, index=di.TEST_YEAR_DATE_INDEX)
+    dsrs.fwd_fill(dseries, frq.DAILY, frq.ANNUALLY, '', rolling=True)
+    for i in range(len(dseries)):
+        assert dseries[i] >= ASC_TEST_DATA[0]
+        if i < len(dseries) - days_per_year:  # can't do this for last year!
+            test_data_idx = (i // days_per_year) + 1
+            if test_data_idx < len(ASC_TEST_DATA):
+                assert dseries[i] <= ASC_TEST_DATA[test_data_idx]
+        else:
+            assert dseries[i] <= ASC_TEST_DATA[-1]
 
 
 def test_fill_missing_fwd_fill():
@@ -300,73 +347,73 @@ idea of approximately what kind of accuracy we are dealing with.
 def test_get_conv_factor_q2m():
     cfact = dsrs.get_conv_factor(frq.Freq(frq.QUARTERLY),
                                  frq.Freq(frq.MONTHLY))
-    assert cfact == pytest.approx(tfmt.MONTHS_PER_QTR)
+    assert cfact == pytest.approx(MONTHS_PER_QTR)
 
 
 def test_get_conv_factor_m2q():
     cfact = dsrs.get_conv_factor(frq.Freq(frq.MONTHLY),
                                  frq.Freq(frq.QUARTERLY))
-    assert cfact == pytest.approx(1 / tfmt.MONTHS_PER_QTR)
+    assert cfact == pytest.approx(1 / MONTHS_PER_QTR)
 
 
 def test_get_conv_factor_y2m():
     cfact = dsrs.get_conv_factor(frq.Freq(frq.ANNUALLY),
                                  frq.Freq(frq.MONTHLY))
-    assert cfact == pytest.approx(tfmt.MONTHS_PER_YEAR, .01)
+    assert cfact == pytest.approx(MONTHS_PER_YEAR, .01)
 
 
 def test_get_conv_factor_m2y():
     cfact = dsrs.get_conv_factor(frq.Freq(frq.MONTHLY),
                                  frq.Freq(frq.ANNUALLY))
-    assert cfact == pytest.approx(1 / tfmt.MONTHS_PER_YEAR, .01)
+    assert cfact == pytest.approx(1 / MONTHS_PER_YEAR, .01)
 
 
 def test_get_conv_factor_y2q():
     cfact = dsrs.get_conv_factor(frq.Freq(frq.ANNUALLY),
                                  frq.Freq(frq.QUARTERLY))
-    assert cfact == pytest.approx(4, .01)
+    assert cfact == pytest.approx(QTRS_PER_YEAR, .01)
 
 
 def test_get_conv_factor_q2y():
     cfact = dsrs.get_conv_factor(frq.Freq(frq.QUARTERLY),
                                  frq.Freq(frq.ANNUALLY))
-    assert cfact == pytest.approx(1 / 4, .01)
+    assert cfact == pytest.approx(1 / QTRS_PER_YEAR, .01)
 
 
 def test_get_conv_factor_y2w():
     cfact = dsrs.get_conv_factor(frq.Freq(frq.ANNUALLY),
                                  frq.Freq(frq.WEEKLY))
-    assert cfact == pytest.approx(tfmt.WEEKS_PER_YEAR, .01)
+    assert cfact == pytest.approx(WEEKS_PER_YEAR, .01)
 
 
 def test_get_conv_factor_w2y():
     cfact = dsrs.get_conv_factor(frq.Freq(frq.WEEKLY),
                                  frq.Freq(frq.ANNUALLY))
-    assert cfact == pytest.approx(1 / tfmt.WEEKS_PER_YEAR, .01)
+    assert cfact == pytest.approx(1 / WEEKS_PER_YEAR, .01)
 
 
 def test_get_conv_factor_y2d():
     cfact = dsrs.get_conv_factor(frq.Freq(frq.ANNUALLY),
                                  frq.Freq(frq.DAILY))
-    assert cfact == pytest.approx(tfmt.DAYS_PER_YEAR, .01)
+    assert cfact == pytest.approx(DAYS_PER_YEAR, .01)
 
 
 def test_get_conv_factor_d2y():
     cfact = dsrs.get_conv_factor(frq.Freq(frq.DAILY),
                                  frq.Freq(frq.ANNUALLY))
-    assert cfact == pytest.approx(1 / tfmt.DAYS_PER_YEAR, .01)
+    assert cfact == pytest.approx(1 / DAYS_PER_YEAR, .01)
 
 
 def test_get_conv_factor_m2d():
     cfact = dsrs.get_conv_factor(frq.Freq(frq.MONTHLY),
                                  frq.Freq(frq.DAILY))
-    assert cfact == pytest.approx(tfmt.DAYS_PER_MONTH, .01)
+    assert cfact == pytest.approx(DAYS_PER_MONTH, .01)
 
 
 def test_get_conv_factor_d2m():
     cfact = dsrs.get_conv_factor(frq.Freq(frq.DAILY),
                                  frq.Freq(frq.MONTHLY))
-    assert cfact == pytest.approx(1 / tfmt.DAYS_PER_MONTH, .01)
+    assert cfact == pytest.approx(1 / DAYS_PER_MONTH, .01)
 
 
 """
@@ -384,8 +431,7 @@ def test_div_completed(new_dseries):
     rev_series = dsrs.div_completed(new_dseries, frq.MONTHLY,
                                     frq.Freq(frq.QUARTERLY))
     for i in range(len(dsrs.TEST_DATA_LIST)):
-        assert rev_series[i] == pytest.approx(new_dseries[i] /
-                                              tfmt.MONTHS_PER_QTR)
+        assert rev_series[i] == pytest.approx(new_dseries[i] / MONTHS_PER_QTR)
 
 
 # @pytest.mark.skip('Cannot figure out how to make this pass!')
@@ -404,7 +450,7 @@ def test_div_partial(new_dseries):
                                   frq.Freq(frq.QUARTERLY),
                                   curr_date=test_date)
     rough_portion_through = 2 / 3  # We're about 2/3 of the way through the qtr
-    rough_result_adj = (1 / tfmt.MONTHS_PER_QTR) / rough_portion_through
+    rough_result_adj = (1 / MONTHS_PER_QTR) / rough_portion_through
     for i in range(len(dsrs.TEST_DATA_LIST)):
         assert rev_series[i] == pytest.approx(new_dseries[i] *
                                               rough_result_adj, .1)

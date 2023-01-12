@@ -263,7 +263,6 @@ def fwd_fill(series: DataSeries, new_freq: str,
     series.fwd_fill(resampler)
     if rolling:
         window_sz = frq.get_rolling_window_sz(old_freq_str, new_freq)
-        print(f'{window_sz =}')
         if window_sz:
             series.rolling_mean(window_sz)
     # convert period index back to date index in pandas:
