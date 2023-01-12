@@ -1,0 +1,19 @@
+{
+    'API_ID': 'Test insert',
+    'active': true,
+    'name': 'Fake API',
+    'descr': 'Fake API to test our template.',
+    'cat_code': 'COMMO',
+    'dtype': 'time series',
+    'stype': '1M',
+    'col_hdr_path': [],
+    'col_hdr_kind': 'separate list',
+    'data_path': [],
+    'data_kind': 'separate list',
+    'url': 'https://',
+    'params': {},
+    'headers': {},
+    'cols': {},
+    'APIsubset': { 'KouKou': 1, 'SFA': 1, 'Africa': 0, 'Test': 1 }
+}
+

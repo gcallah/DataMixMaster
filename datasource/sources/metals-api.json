@@ -1,0 +1,26 @@
+# possible record for metals api:
+{
+    'API_ID': 'SILVER_HIST',
+    'active': false,
+    'name': 'Historical price of silver',
+    'descr': '',
+    'cat_code': 'COMMO'
+    'dtype': 'time series',
+    'stype': '1M',
+    'col_hdr_path': [],
+    'col_hdr_kind': 'separate list',
+    'data_path': []
+    'data_kind': 'separate list',
+    'url': 'https://metals-api.com/api/timeseries',
+    'params': {
+        'access_key': 'zy37gg86c5f8c32nr2hw68jsg1ynvhi74i9wdc73pxzorg9djju5nyas48hv',
+        'base': 'USD',
+        'start_date': '1990-01-01',
+        'end_date': '2023-12-31',
+        'symbols': 'XAG'
+    },
+    'headers': {},
+    'cols': {},
+    'APIsubset': { 'KouKou': 1, 'SFA': 1, 'Africa': 0, 'Test': 1 },
+}
+

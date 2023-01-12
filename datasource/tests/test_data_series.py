@@ -16,6 +16,8 @@ import datasource.date_index as di
 import datasource.data_series as dsrs
 import datasource.freq as frq
 
+MONTHS_PER_QTR = 3
+WEEKS_PER_MONTH = 4
 
 @pytest.fixture(scope='function')
 def new_dseries():
@@ -162,7 +164,6 @@ def test_fwd_fill_func_m2w_rolling():
     But the first four will all be only the init value, so we need a minus
     one in the comp.
     """
-    WEEKS_PER_MONTH = 4
     init_values = [1, 2, 4]
     dseries = dsrs.make_test_dsers(init_values)
     # It's weird we have to keep flooring these series: we must come
@@ -194,7 +195,6 @@ def test_fwd_fill_func_q2m_rolling():
     """
     We are going from a quarterly to a monthly series.
     """
-    MONTHS_PER_QTR = 3
     test_data = [1, 2, 4]
     dseries = dsrs.make_test_dsers(test_data, index=di.TEST_QTR_DATE_INDEX)
     dsrs.fwd_fill(dseries, frq.MONTHLY, frq.QUARTERLY, '', rolling=True)
@@ -202,6 +202,24 @@ def test_fwd_fill_func_q2m_rolling():
         assert dseries[i] >= test_data[0]
         if i < len(dseries) - MONTHS_PER_QTR:  # can't do this for last qtr!
             assert dseries[i] <= test_data[(i // MONTHS_PER_QTR) + 1]
+        else:
+            assert dseries[i] <= test_data[-1]
+
+
+def test_fwd_fill_func_q2w_rolling():
+    """
+    We are going from a quarterly to a weekly series.
+    """
+    WEEKS_PER_QTR = MONTHS_PER_QTR * WEEKS_PER_MONTH
+    test_data = [1, 2, 4]
+    dseries = dsrs.make_test_dsers(test_data, index=di.TEST_QTR_DATE_INDEX)
+    dsrs.fwd_fill(dseries, frq.WEEKLY, frq.QUARTERLY, '', rolling=True)
+    for i in range(len(dseries)):
+        assert dseries[i] >= test_data[0]
+        if i < len(dseries) - WEEKS_PER_QTR - 1:  # can't do this for last qtr!
+            test_data_idx = (i // WEEKS_PER_QTR) + 1
+            if test_data_idx < len(test_data):
+                assert dseries[i] <= test_data[(i // WEEKS_PER_QTR) + 1]
         else:
             assert dseries[i] <= test_data[-1]
 
