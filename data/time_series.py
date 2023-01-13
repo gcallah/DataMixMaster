@@ -36,6 +36,9 @@ def create_time_series(tseries_flds):
     Otherwise, return DB ID of new record.
     """
     print(f'{tseries_flds=}')
+    for fld_nm in REQ_FLDS:
+        if fld_nm not in tseries_flds:
+            raise ValueError(f'Missing field for tseries: {fld_nm}')
     if time_series_exists(tseries_flds[NAME]):
         raise ValueError(f"{dbc.DUP} time series: {tseries_flds[NAME]}")
     else:

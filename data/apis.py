@@ -166,7 +166,6 @@ def API_exists(api_id: str):
     Returns True is so, else False.
     """
     API = fetch_API(api_id)
-    lg.log_debug(f"{API=}")
     return API is not None
 
 
