@@ -58,6 +58,9 @@ ASC = 1
 SUCCESS = 0
 FAILURE = -1
 
+# DB messages:
+DUP = "Can't add duplicate"
+
 # For now, client is a global singleton.
 # Maybe one day we will need a... client per thread? I dunno.
 client = None

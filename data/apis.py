@@ -147,14 +147,12 @@ def fetch_APIs_as_dict(
 def create_api(api_flds):
     """
     Creates a new API doc in the db.
-
-    If an API already has the given code, return API_EXISTS.
     Freq errors should be checked before calling this!
-    Otherwise, return DB ID of new record.
+    Return DB ID of new record.
     """
     lg.log_debug(f'{api_flds=}')
     if API_exists(api_flds[API_ID]):
-        raise ValueError(f'Attempt to add duplicate API: {api_flds[API_ID]}')
+        raise ValueError(f'{dbc.DUP} API: {api_flds[API_ID]}')
     elif not cats.cat_exists(api_flds[CAT_CODE]):
         raise ValueError(f'Invalid cat code: {api_flds[CAT_CODE]}')
     else:

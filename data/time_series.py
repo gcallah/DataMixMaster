@@ -9,6 +9,12 @@ TIME_SERIES_COLLECT = 'time_series'
 
 # times series fields:
 NAME = 'name'
+FREQ = 'freq'
+DATA_TYPE = 'data_type'
+COL_HDRS = 'col_headers'
+DATA = 'data'
+
+REQ_FLDS = [NAME, FREQ, DATA_TYPE, COL_HDRS, DATA]
 
 
 def fetch_time_series(name):
@@ -17,6 +23,24 @@ def fetch_time_series(name):
     """
     db_nm = dbc.setup_connection(dbc.TIME_SERIES_DB)
     return dbc.fetch_one(db_nm, TIME_SERIES_COLLECT, filters={NAME: name})
+
+
+def time_series_exists(name):
+    return fetch_time_series(name) is not None
+
+
+def create_time_series(tseries_flds):
+    """
+    Creates a new time_series doc in the db.
+
+    Otherwise, return DB ID of new record.
+    """
+    print(f'{tseries_flds=}')
+    if time_series_exists(tseries_flds[NAME]):
+        raise ValueError(f"{dbc.DUP} time series: {tseries_flds[NAME]}")
+    else:
+        db_nm = dbc.setup_connection(dbc.TIME_SERIES_DB)
+        return dbc.insert_doc(db_nm, TIME_SERIES_COLLECT, tseries_flds)
 
 
 def main():
