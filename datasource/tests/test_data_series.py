@@ -162,6 +162,22 @@ ASC_TEST_DATA = [1, 2, 4]
 DESC_TEST_DATA = [4, 2, 1]
 
 
+def test_fwd_fill_func_w2d_rolling():
+    """
+    We are going from a weekly to a daily series.
+    """
+    dseries = dsrs.make_test_dsers(ASC_TEST_DATA, index=di.TEST_QTR_DATE_INDEX)
+    dsrs.fwd_fill(dseries, frq.DAILY, frq.WEEKLY, '', rolling=True)
+    for i in range(len(dseries)):
+        assert dseries[i] >= ASC_TEST_DATA[0]
+        if i < len(dseries) - DAYS_PER_WEEK - 1:  # can't do this for last month!
+            test_data_idx = int(i // DAYS_PER_WEEK) + 1
+            if test_data_idx < len(ASC_TEST_DATA):
+                assert dseries[i] <= ASC_TEST_DATA[test_data_idx]
+        else:
+            assert dseries[i] <= ASC_TEST_DATA[-1]
+
+
 def test_fwd_fill_func_m2w_rolling():
     """
     We are going from a monthly to a weekly series.
@@ -183,6 +199,47 @@ def test_fwd_fill_func_m2w_rolling():
         if i >= WEEKS_PER_MONTH:
             lower_val = ASC_TEST_DATA[data_index - 1]
         assert dseries[i] >= lower_val
+
+
+def test_fwd_fill_func_m2w_rolling_desc():
+    """
+    We are just going to test one descending series, since the ascending ones
+    are thoroughly tested, so this should suffice.
+    We are going from a monthly to a weekly series.
+    Testing rolling average forward fill. The numbers here should come in
+    between the earlier values.
+    But the first four will all be only the init value, so we need a minus
+    one in the comp.
+    """
+    dseries = dsrs.make_test_dsers(DESC_TEST_DATA)
+    # It's weird we have to keep flooring these series: we must come
+    # to understand why pandas shifts them to the end of the month.
+    dseries.floor(frq.MONTHLY)
+    dsrs.fwd_fill(dseries, frq.WEEKLY, frq.MONTHLY, '', rolling=True)
+    for i in range(len(dseries) - 2):
+        data_index = i // int(WEEKS_PER_MONTH)
+        lower_val = DESC_TEST_DATA[data_index]
+        assert dseries[i] >= lower_val
+        upper_val = DESC_TEST_DATA[0]
+        if i >= WEEKS_PER_MONTH:
+            upper_val = DESC_TEST_DATA[data_index - 1]
+        assert dseries[i] <= upper_val
+
+
+def test_fwd_fill_func_m2d_rolling():
+    """
+    We are going from a monthly to a daily series.
+    """
+    dseries = dsrs.make_test_dsers(ASC_TEST_DATA, index=di.TEST_QTR_DATE_INDEX)
+    dsrs.fwd_fill(dseries, frq.DAILY, frq.QUARTERLY, '', rolling=True)
+    for i in range(len(dseries)):
+        assert dseries[i] >= ASC_TEST_DATA[0]
+        if i < len(dseries) - DAYS_PER_MONTH - 1:  # can't do this for last month!
+            test_data_idx = int(i // DAYS_PER_MONTH) + 1
+            if test_data_idx < len(ASC_TEST_DATA):
+                assert dseries[i] <= ASC_TEST_DATA[test_data_idx]
+        else:
+            assert dseries[i] <= ASC_TEST_DATA[-1]
 
 
 def test_fwd_fill_func_q2m():
@@ -230,11 +287,11 @@ def test_fwd_fill_func_q2d_rolling():
     We are going from a quarterly to a daily series.
     """
     dseries = dsrs.make_test_dsers(ASC_TEST_DATA, index=di.TEST_QTR_DATE_INDEX)
-    dsrs.fwd_fill(dseries, frq.WEEKLY, frq.QUARTERLY, '', rolling=True)
+    dsrs.fwd_fill(dseries, frq.DAILY, frq.QUARTERLY, '', rolling=True)
     for i in range(len(dseries)):
         assert dseries[i] >= ASC_TEST_DATA[0]
         if i < len(dseries) - DAYS_PER_QTR - 1:  # can't do this for last qtr!
-            test_data_idx = (i // DAYS_PER_QTR) + 1
+            test_data_idx = int(i // DAYS_PER_QTR) + 1
             if test_data_idx < len(ASC_TEST_DATA):
                 assert dseries[i] <= ASC_TEST_DATA[test_data_idx]
         else:
