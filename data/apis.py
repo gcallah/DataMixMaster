@@ -117,8 +117,7 @@ def fetch_API(api_id: str):
     Fetch the info for one API by id.
     """
     db_nm = dbc.setup_connection(dbc.API_DB)
-    return dbc.fetch_one(db_nm, API_COLLECT,
-                         filters={API_ID: api_id})
+    return dbc.fetch_one(db_nm, API_COLLECT, filters={API_ID: api_id})
 
 
 def API_list_to_API_dict(API_list):

@@ -23,6 +23,7 @@ DB_ID = '_id'  # what our db uses as an ID
 
 API_DB = os.getenv("API_DB", "apiDB")
 USER_DB = os.getenv("USER_DB", "userDB")
+TIME_SERIES_DB = os.getenv("TIME_SERIES_DB", "time_seriesDB")
 
 TEST_PREFIX = 'test_'
 
