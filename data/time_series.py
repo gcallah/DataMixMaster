@@ -4,6 +4,8 @@ We never expect our users to add or delete countries (unless
 Putin signs up!) so we make no provisions for that.
 """
 import data.db_connect as dbc
+import data.domain as dom
+import data.freq as frq
 
 TIME_SERIES_COLLECT = 'time_series'
 
@@ -41,9 +43,18 @@ def create_time_series(tseries_flds):
             raise ValueError(f'Missing field for tseries: {fld_nm}')
     if time_series_exists(tseries_flds[NAME]):
         raise ValueError(f"{dbc.DUP} time series: {tseries_flds[NAME]}")
+    elif not frq.is_valid_freq(tseries_flds[FREQ]):
+        raise ValueError(f'Invalid freq: {tseries_flds[FREQ]=}')
+    elif not dom.is_valid_domain(tseries_flds[DATA_TYPE]):
+        raise ValueError(f'Invalid data type: {tseries_flds[DATA_TYPE]=}')
     else:
         db_nm = dbc.setup_connection(dbc.TIME_SERIES_DB)
         return dbc.insert_doc(db_nm, TIME_SERIES_COLLECT, tseries_flds)
+
+
+def del_time_series(name):
+    db_nm = dbc.setup_connection(dbc.TIME_SERIES_DB)
+    return dbc.del_one(db_nm, TIME_SERIES_COLLECT, {NAME: name})
 
 
 def main():
