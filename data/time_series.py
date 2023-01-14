@@ -24,7 +24,10 @@ def fetch_time_series(name):
     Fetch a time series by name.
     """
     db_nm = dbc.setup_connection(dbc.TIME_SERIES_DB)
-    return dbc.fetch_one(db_nm, TIME_SERIES_COLLECT, filters={NAME: name})
+    rec = dbc.fetch_one(db_nm, TIME_SERIES_COLLECT, filters={NAME: name})
+    if rec is not None:
+        rec[dbc.DB_ID] = str(rec[dbc.DB_ID])
+    return rec
 
 
 def time_series_exists(name):

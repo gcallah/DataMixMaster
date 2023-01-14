@@ -35,6 +35,7 @@ import data.domain as dom
 import data.freq as frq
 import data.queries as qrys
 import data.reports as rpts
+import data.time_series as ts
 import data.users as usr
 import data.utils.api_summary as apisum
 
@@ -115,6 +116,7 @@ TEST_API = '/TestAPI/'
 COUNTRIES = '/Countries'
 KEY_TYPES = '/KeyTypes'
 DOMAINS = '/Domains'
+TIME_SERIES = '/TimeSeries'
 MDATA_EP = '/MissingData'
 HELLO = '/hello'
 CHECKOUT_SESSION = f'/checkout_session/{CREATE}'
@@ -138,6 +140,7 @@ APIS = 'APIs'
 REPORT = 'report'
 ENDPOINTS = 'endpoints'
 ADMIN = 'admin'
+DMM_DATA = 'DMMData'
 
 admin = Namespace(ADMIN, 'Admin')
 api.add_namespace(admin)
@@ -151,6 +154,8 @@ api.add_namespace(account)
 # api.add_namespace(dashboard)
 add_api = Namespace(ADD_API, 'Adding APIs')
 api.add_namespace(add_api)
+dmm_data = Namespace(DMM_DATA, 'Data our company stores')
+api.add_namespace(dmm_data)
 api_data = Namespace(APIS, 'Getting info about APIs')
 api.add_namespace(api_data)
 report = Namespace(REPORT, 'Specifying and creating a report')
@@ -243,7 +248,7 @@ class TestAPI(Resource):
     def get(self):
         """
         Responds with contents of TEST_JSON.
-        Used for KouKou internal testing.
+        Used for DMM internal testing.
         """
         json_file = open(TEST_JSON, 'r')
         json_str = json_file.read()
@@ -596,8 +601,6 @@ class SFAHome(Resource):
 class Dashboard(Resource):
     """
     Our class for handling static web pages served from our flaskrestx server.
-    The code here is horrific: what is this `get_page`?
-    And why is `read_bytes` called on its return?
     """
     def get(self, path=None):
         """
@@ -970,6 +973,18 @@ def freq_descr():
     for val, fdescr in frq.get_freq_map().items():
         descr += f'{val}: {fdescr}\n'
     return descr
+
+
+@dmm_data.route('/<name>')
+class DMMData(Resource):
+    """
+    Fetch data from our own DB with no processing.
+    """
+    def get(self, name):
+        """
+        Fetches data from our own DB with no processing.
+        """
+        return ts.fetch_time_series(name)
 
 
 @report.route(f'/{CREATE}')

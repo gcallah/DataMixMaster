@@ -61,7 +61,7 @@ def test_reset_wrong_token(user):
         pwd.reset_pw(email=user[usr.EMAIL], token="incorrect", new_pw='new pw')
 
 
-@pytest.mark.skip('This test is total horseshit.')
+@pytest.mark.skip('This test is way too complicated.')
 def test_expired_pw_reset_tok():
     """
     Test that we raise an error if the user's password reset token has expired.
