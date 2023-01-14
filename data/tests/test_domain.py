@@ -6,7 +6,7 @@ Tests for domain.py.
 import pytest
 import random
 
-import datasource.domain as dom
+import data.domain as dom
 
 
 def test_get_domain_map():

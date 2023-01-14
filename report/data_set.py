@@ -21,7 +21,7 @@ from exceptions.exceptions import APINotFoundError
 
 import common.time_fmts as tfmt
 
-import datasource.domain as dom
+import data.domain as dom
 from datasource.col import Col
 import datasource.col as col
 from datasource.colset import ColSet

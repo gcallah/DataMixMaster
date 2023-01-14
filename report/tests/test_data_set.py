@@ -11,7 +11,7 @@ import pathlib
 import numpy as np
 import pytest
 
-import datasource.domain as dom
+import data.domain as dom
 import datasource.dtype as dtyp
 import datasource.freq as frq
 import datasource.date_index as di

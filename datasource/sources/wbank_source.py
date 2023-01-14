@@ -2,10 +2,10 @@
 This is our class that describes World Bank's data sources.
 """
 import common.form_filler as ff
+import data.domain as dom
 import datasource.parse_resp as prsp
 import datasource.country as cnt
 import datasource.data_repos.country_repo as crepo
-import datasource.domain as dom
 import datasource.data_source as dsrc
 import datasource.sources.json_source as jsrc
 import datasource.url_loader as uldr

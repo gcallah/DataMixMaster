@@ -1,8 +1,7 @@
 
 import json
 
-# import common.log as lg
-import datasource.domain as dom
+import data.domain as dom
 
 
 # Col fields
