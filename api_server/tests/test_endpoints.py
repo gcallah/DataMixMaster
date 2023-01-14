@@ -18,9 +18,9 @@ import common.time_fmts as tfmt
 from common.params import API_IDS, KOUKOU_API, START_DATE, END_DATE
 
 import data.apis as apis
+import data.freq as frq
 import data.reports as rpts
 
-import datasource.freq as frq
 import datasource.data_repos.data_source_repo as dsrc_repo
 import datasource.missing_data as md
 

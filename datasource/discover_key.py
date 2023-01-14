@@ -3,8 +3,8 @@ import numpy as np
 import pandas as pd
 
 import common.time_fmts as tfmt
+import data.freq as frq
 import datasource.dtype as dtyp
-import datasource.freq as frq
 
 COL_NM_IDX = 0
 SERIES_IDX = 1

@@ -12,8 +12,8 @@ import numpy as np
 import pytest
 
 import data.domain as dom
+import data.freq as frq
 import datasource.dtype as dtyp
-import datasource.freq as frq
 import datasource.date_index as di
 import datasource.data_frame as dfr
 import datasource.missing_data as md

@@ -12,6 +12,9 @@ reboot
 # Zip files
 *.zip
 
+# numbers files
+*.numbers
+
 # C extensions
 *.so
 

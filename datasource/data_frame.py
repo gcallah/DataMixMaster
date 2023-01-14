@@ -12,14 +12,15 @@ import numpy as np
 import pandas as pd
 
 import common.time_fmts as tfmt
+
 from data.apis import API_ID
+import data.freq as frq
 
 import datasource.col as col
 import datasource.date_index as di
 import datasource.data_series as dsrs
 import datasource.discover_key as dkey
 import datasource.dtype as dtyp
-import datasource.freq as frq
 import datasource.missing_data as md
 from datasource.multi_col_date import MULTI_COL_DATE_PARTS
 import datasource.multi_col_date as mcd

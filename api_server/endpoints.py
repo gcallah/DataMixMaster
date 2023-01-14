@@ -32,12 +32,12 @@ from common.log import log_info
 import data.apis as apis
 import data.auth as auth
 import data.domain as dom
+import data.freq as frq
 import data.queries as qrys
 import data.reports as rpts
 import data.users as usr
 import data.utils.api_summary as apisum
 
-import datasource.freq as frq
 import datasource.primary_key as pk
 import datasource.ds_adder as adder
 import datasource.data_fmts as dfmt

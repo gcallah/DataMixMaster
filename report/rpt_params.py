@@ -3,8 +3,9 @@ What a client needs to send to get a report.
 """
 import common.form_filler as ff
 
+import data.freq as frq
+
 import datasource.data_fmts as dfmt
-import datasource.freq as frq
 import datasource.missing_data as md
 import datasource.sort_order as sord
 

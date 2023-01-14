@@ -5,7 +5,7 @@ DateIndex wrapper around Pandas indices.
 import pandas as pd
 
 import common.time_fmts as tfmt
-import datasource.freq as frq
+import data.freq as frq
 
 
 PD_DAY = 'd'

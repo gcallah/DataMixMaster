@@ -2,7 +2,7 @@
 
 import pytest
 
-import datasource.freq as frq
+import data.freq as frq
 import datasource.dtype as dtyp
 import datasource.data_frame as dfr
 import datasource.parse_resp as rp

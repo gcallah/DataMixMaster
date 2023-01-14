@@ -3,8 +3,8 @@ from copy import deepcopy
 import pytest
 import pandas as pd
 
+import data.freq as frq
 import datasource.dtype as dtyp
-import datasource.freq as frq
 import datasource.data_frame as dfr
 import datasource.data_series as dsrs
 import datasource.discover_key as disc

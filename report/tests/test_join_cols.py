@@ -5,10 +5,10 @@ import copy
 
 import pytest
 
+import data.freq as frq
 from datasource.col import Col
 import datasource.dtype as dtyp
 import datasource.data_frame as dfr
-import datasource.freq as frq
 import datasource.primary_key as pk
 import report.data_set as ds
 

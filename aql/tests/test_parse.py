@@ -8,7 +8,7 @@ from pathlib import Path
 
 import pytest
 
-import datasource.freq as frq
+import data.freq as frq
 
 import aql.aql_entities as aent
 import aql.aql_prog as aqlp

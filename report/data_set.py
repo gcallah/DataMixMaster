@@ -22,13 +22,13 @@ from exceptions.exceptions import APINotFoundError
 import common.time_fmts as tfmt
 
 import data.domain as dom
+import data.freq as frq
 from datasource.col import Col
 import datasource.col as col
 from datasource.colset import ColSet
 import datasource.data_frame as dfr
 import datasource.date_index as di
 import datasource.dtype as dtyp
-import datasource.freq as frq
 import datasource.data_series as dsrs
 import datasource.data_source as dsrc
 import datasource.data_repos.data_source_repo as dsrc_repo

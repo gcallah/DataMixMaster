@@ -16,12 +16,12 @@ import data.apis as apis
 import data.auth as auth
 import data.cats as cats
 import data.domain as dom
+import data.freq as frq
 import datasource.col as col
 import datasource.data_repos.data_repo as repo
 import datasource.data_repos.country_repo as crepo
 import datasource.data_fmts as dfmts
 import datasource.dtype as dtyp
-import datasource.freq as frq
 import datasource.url_loader as uldr
 
 RAND_ID_LEN = 12

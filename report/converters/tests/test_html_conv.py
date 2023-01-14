@@ -3,8 +3,8 @@ Test suite for html_conv.py
 """
 
 import common.html_out as hout
+import data.freq as frq
 import datasource.data_frame as dfr
-import datasource.freq as frq
 import report.data_set as ds
 import report.converters.html_conv as hconv
 

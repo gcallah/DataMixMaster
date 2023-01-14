@@ -5,10 +5,10 @@ import random
 import pandas as pd
 
 import common.time_fmts as tfmt
+import data.freq as frq
 import datasource.col as col
 import datasource.date_index as di
 import datasource.dtype as dtyp
-import datasource.freq as frq
 import datasource.primary_key as pk
 
 REINDEX_METHOD = 'bfill'

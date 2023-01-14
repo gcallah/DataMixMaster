@@ -6,10 +6,10 @@ File contains classes AQL program.
 """
 from typing import List
 
+import data.freq as frq
 import datasource.col as col
 import datasource.data_frame as dfr
 import datasource.data_series as dsrs
-import datasource.freq as frq
 import report.data_set as ds
 import report.rpt_params as rparams
 

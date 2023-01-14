@@ -15,10 +15,10 @@ from common.time_fmts import QTRS_PER_YEAR, DAYS_PER_YEAR, WEEKS_PER_YEAR
 from common.time_fmts import DAYS_PER_MONTH, WEEKS_PER_MONTH, WEEKS_PER_QTR
 from common.time_fmts import DAYS_PER_QTR
 
+import data.freq as frq
 import datasource.col as col
 import datasource.date_index as di
 import datasource.data_series as dsrs
-import datasource.freq as frq
 
 
 @pytest.fixture(scope='function')

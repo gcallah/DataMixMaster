@@ -6,7 +6,7 @@ Tests for freq.py.
 import pytest
 import random
 
-import datasource.freq as frq
+import data.freq as frq
 
 # We'd better hope "BAD FREQ!!!!" is never a valid freq!
 BAD_FREQ = 'BAD FREQ!!!!'
