@@ -242,3 +242,5 @@
 {"_id":{"$oid":"63c0a5abfcbbc3c627972360"},"query":{"title":"None","api_ids":"BRA.NV.MNF.CHEM.ZS.UN","fmt":"json","page":"None","freq":"1Y","sort":"asc","missing-data":"REMOVE"},"date":"2023-01-13"}
 {"_id":{"$oid":"63c0a71afcbbc3c627972362"},"query":{"title":"None","api_ids":"USA.FP.CPI.TOTL","fmt":"json","page":"None","freq":"1Y","sort":"asc","missing-data":"REMOVE"},"date":"2023-01-13"}
 {"_id":{"$oid":"63c0a7451d7307451d97235f"},"query":{"title":"None","api_ids":"USA.FP.CPI.TOTL","fmt":"json","page":"None","freq":"1Y","sort":"asc","missing-data":"REMOVE"},"date":"2023-01-13"}
+{"_id":{"$oid":"63c242ca9c5eabf0a9f57252"},"query":{"title":"None","api_ids":"AUSSACRMISMEI,POLSACRMISMEI,FAUTOSAAR","fmt":"json","page":"None","freq":"1M","sort":"asc","missing-data":"REMOVE"},"date":"2023-01-14"}
+{"_id":{"$oid":"63c243449c5eabf0a9f57254"},"query":{"title":"None","api_ids":"CES6054150001,A34SNO","fmt":"json","page":"None","freq":"1M","sort":"asc","missing-data":"REMOVE"},"date":"2023-01-14"}
