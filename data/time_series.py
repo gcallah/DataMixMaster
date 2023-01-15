@@ -12,14 +12,32 @@ TIME_SERIES_COLLECT = 'time_series'
 
 # times series fields:
 NAME = 'name'
+TITLE = 'title'
 FREQ = 'freq'
 DATA_TYPE = 'data_type'
 COL_HDRS = 'col_headers'
 DATA = 'data'
+DESCR = 'descr'  # optional
 
-REQ_FLDS = [NAME, FREQ, DATA_TYPE, COL_HDRS, DATA]
+REQ_FLDS = [NAME, TITLE, FREQ, DATA_TYPE, COL_HDRS, DATA]
 
 KNOWN_TIME_SERIES = 'daily_silver_prices'
+
+
+def time_series_to_csv(json_rec):
+    csv_str = f'{json_rec[TITLE]}'
+    csv_str += '\n'
+    for col_hdr in json_rec[COL_HDRS]:
+        csv_str += f'{col_hdr},'
+    # get rid of last comma
+    csv_str.rstrip(',')
+    csv_str += '\n'
+    # get data fields
+    for rec in json_rec[DATA]:
+        for fld in rec:
+            csv_str += f'{fld},{rec[fld]}'
+        csv_str += '\n'
+    return csv_str
 
 
 def fetch_time_series(name, fmt=dfmt.JSON):
@@ -31,11 +49,11 @@ def fetch_time_series(name, fmt=dfmt.JSON):
     if rec is not None:
         if fmt == dfmt.JSON:
             rec[dbc.DB_ID] = str(rec[dbc.DB_ID])
+            return rec
         elif fmt == dfmt.CSV:
-            pass
+            return time_series_to_csv(rec)
         else:
             raise ValueError(f'(Invalid format for time series: {fmt=}')
-    return rec
 
 
 def time_series_exists(name):
@@ -48,7 +66,6 @@ def create_time_series(tseries_flds):
 
     Otherwise, return DB ID of new record.
     """
-    print(f'{tseries_flds=}')
     for fld_nm in REQ_FLDS:
         if fld_nm not in tseries_flds:
             raise ValueError(f'Missing field for tseries: {fld_nm}')

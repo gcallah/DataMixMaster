@@ -14,10 +14,11 @@ BAD_TS_NAME = 'Surely not a time series name!'
 
 TEST_TS = {
     ts.NAME: TEST_TS_NAME,
+    ts.TITLE: 'A time series',
     ts.FREQ: frq.MONTHLY,
     ts.DATA_TYPE: dom.PRICE,
     ts.COL_HDRS: ['Date', 'Price'],
-    ts.DATA: {'2022-01-01': 34.56, '2022-01-02': 34.56},
+    ts.DATA: [{'2022-01-01': 34.56}, {'2022-01-02': 34.56}],
 }
 
 
@@ -49,10 +50,10 @@ def test_fetch_time_series_json(temp_tseries):
     assert is_valid_json(rec)
 
 
-def test_fetch_time_series_json(temp_tseries):
+def test_fetch_time_series_csv(temp_tseries):
     rec = ts.fetch_time_series(TEST_TS_NAME, fmt=dfmt.CSV)
-    # assert rec is not None
-    # assert is_valid_csv(rec)
+    assert rec is not None
+    assert isinstance(rec, str)
 
 
 def test_fetch_time_series_bad_fmt(temp_tseries):
