@@ -11,7 +11,7 @@ rpt.py:
     It contains a functional interface to the converters for
     backwards compatibility.
 """
-import datasource.data_fmts as dfmt
+import data.data_fmts as dfmt
 import report.converters.convert as cvrt
 import report.converters.ptml_conv as pvrt
 import report.data_set as ds

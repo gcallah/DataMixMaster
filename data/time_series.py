@@ -4,6 +4,7 @@ We never expect our users to add or delete countries (unless
 Putin signs up!) so we make no provisions for that.
 """
 import data.db_connect as dbc
+import data.data_fmts as dfmt
 import data.domain as dom
 import data.freq as frq
 
@@ -19,7 +20,7 @@ DATA = 'data'
 REQ_FLDS = [NAME, FREQ, DATA_TYPE, COL_HDRS, DATA]
 
 
-def fetch_time_series(name):
+def fetch_time_series(name, fmt=dfmt.JSON):
     """
     Fetch a time series by name.
     """

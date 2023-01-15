@@ -11,7 +11,7 @@ from requests.models import Response
 import common.params as prms
 from common.custom_resp import custom_resp
 
-import datasource.data_fmts as dfmts
+import data.data_fmts as dfmts
 
 # local names from data_fmts:
 JSON = dfmts.JSON

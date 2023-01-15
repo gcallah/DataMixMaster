@@ -31,6 +31,7 @@ from common.log import log_info
 
 import data.apis as apis
 import data.auth as auth
+import data.data_fmts as dfmt
 import data.domain as dom
 import data.freq as frq
 import data.queries as qrys
@@ -41,7 +42,6 @@ import data.utils.api_summary as apisum
 
 import datasource.primary_key as pk
 import datasource.ds_adder as adder
-import datasource.data_fmts as dfmt
 import datasource.data_repos.data_repo as repo
 import datasource.data_repos.data_source_repo as dsrc_repo
 import datasource.data_repos.country_repo as cnt_repo
@@ -978,13 +978,18 @@ def freq_descr():
 @dmm_data.route('/<name>')
 class DMMData(Resource):
     """
-    Fetch data from our own DB with no processing.
+    Fetch data from our own DB.
     """
+    @api.doc(params={FMT: FMT_DESCR})
     def get(self, name):
         """
         Fetches data from our own DB with no processing.
         """
-        return ts.fetch_time_series(name)
+        fmt = dfmt.CSV
+        args = acmn.get_args_from_req(request)
+        if FMT in args:
+            fmt = args[FMT]
+        return ts.fetch_time_series(name, fmt)
 
 
 @report.route(f'/{CREATE}')

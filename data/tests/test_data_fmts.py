@@ -2,7 +2,7 @@
 """
 Tests for data_fmts.py.
 """
-import datasource.data_fmts as dfmt
+import data.data_fmts as dfmt
 
 
 def test_get_valid_fmts():

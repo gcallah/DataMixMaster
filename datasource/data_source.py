@@ -15,12 +15,12 @@ import common.time_fmts as tfmt
 import data.apis as apis
 import data.auth as auth
 import data.cats as cats
+import data.data_fmts as dfmts
 import data.domain as dom
 import data.freq as frq
 import datasource.col as col
 import datasource.data_repos.data_repo as repo
 import datasource.data_repos.country_repo as crepo
-import datasource.data_fmts as dfmts
 import datasource.dtype as dtyp
 import datasource.url_loader as uldr
 
