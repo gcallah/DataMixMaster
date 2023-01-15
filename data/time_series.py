@@ -19,6 +19,8 @@ DATA = 'data'
 
 REQ_FLDS = [NAME, FREQ, DATA_TYPE, COL_HDRS, DATA]
 
+KNOWN_TIME_SERIES = 'daily_silver_prices'
+
 
 def fetch_time_series(name, fmt=dfmt.JSON):
     """
@@ -27,7 +29,12 @@ def fetch_time_series(name, fmt=dfmt.JSON):
     db_nm = dbc.setup_connection(dbc.TIME_SERIES_DB)
     rec = dbc.fetch_one(db_nm, TIME_SERIES_COLLECT, filters={NAME: name})
     if rec is not None:
-        rec[dbc.DB_ID] = str(rec[dbc.DB_ID])
+        if fmt == dfmt.JSON:
+            rec[dbc.DB_ID] = str(rec[dbc.DB_ID])
+        elif fmt == dfmt.CSV:
+            pass
+        else:
+            raise ValueError(f'(Invalid format for time series: {fmt=}')
     return rec
 
 

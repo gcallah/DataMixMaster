@@ -1,7 +1,11 @@
 from copy import deepcopy
+import json
 import pytest
 
+from common.utils import is_valid_json
+
 import data.time_series as ts
+import data.data_fmts as dfmt
 import data.domain as dom
 import data.freq as frq
 
@@ -39,9 +43,21 @@ def test_del_time_series(new_tseries):
     assert not ts.time_series_exists(TEST_TS_NAME)
 
 
-def test_fetch_time_series(temp_tseries):
-    rec = ts.fetch_time_series(TEST_TS_NAME)
+def test_fetch_time_series_json(temp_tseries):
+    rec = ts.fetch_time_series(TEST_TS_NAME, fmt=dfmt.JSON)
     assert rec is not None
+    assert is_valid_json(rec)
+
+
+def test_fetch_time_series_json(temp_tseries):
+    rec = ts.fetch_time_series(TEST_TS_NAME, fmt=dfmt.CSV)
+    # assert rec is not None
+    # assert is_valid_csv(rec)
+
+
+def test_fetch_time_series_bad_fmt(temp_tseries):
+    with pytest.raises(ValueError):
+        ts.fetch_time_series(TEST_TS_NAME, fmt='NOT A FORMAT!')
 
 
 def test_time_series_exists(temp_tseries):

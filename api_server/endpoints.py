@@ -980,7 +980,7 @@ class DMMData(Resource):
     """
     Fetch data from our own DB.
     """
-    @api.doc(params={FMT: FMT_DESCR})
+    @api.doc(params={FMT: 'JSON or CSV (opt, def=CSV)'})
     def get(self, name):
         """
         Fetches data from our own DB with no processing.

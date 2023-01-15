@@ -18,8 +18,10 @@ import common.time_fmts as tfmt
 from common.params import API_IDS, KOUKOU_API, START_DATE, END_DATE
 
 import data.apis as apis
+import data.data_fmts as dfmt
 import data.freq as frq
 import data.reports as rpts
+import data.time_series as ts
 
 import datasource.data_repos.data_source_repo as dsrc_repo
 import datasource.missing_data as md
@@ -70,6 +72,13 @@ def test_endpoints_map():
     """
     resp_json = TEST_CLIENT.get(f'{ep.ENDPOINTS}/{ep.MAP}').get_json()
     assert isinstance(resp_json[ep.EP_MAP], dict)
+
+
+def test_get_dmm_data_get_json():
+    url = f'{ep.DMM_DATA}/{ts.KNOWN_TIME_SERIES}?fmt={dfmt.JSON}'
+    print(f'{url=}')
+    resp_json = TEST_CLIENT.get(f'{url}').get_json()
+    assert ts.NAME in resp_json
 
 
 def test_keytypes_map():
