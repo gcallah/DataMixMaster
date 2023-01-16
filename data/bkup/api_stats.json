@@ -187,3 +187,4 @@
 {"_id":{"$oid":"63c242cb9c5eabf0a9f57253"},"API_ID":"POLSACRMISMEI","fetches":1,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"63c243459c5eabf0a9f57255"},"API_ID":"CES6054150001","fetches":1,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"63c243459c5eabf0a9f57256"},"API_ID":"A34SNO","fetches":1,"errors":0,"consec_errors":0}
+{"_id":{"$oid":"63c55afeaec2558c0789cc94"},"API_ID":"RRVRUSQ156N","fetches":2,"errors":0,"consec_errors":0}
