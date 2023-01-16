@@ -5,7 +5,6 @@ from random import randint
 
 import common.form_filler as ff
 import common.to_json as tjs
-import common.time_fmts as tfmt
 
 import data.auth as auth
 
@@ -35,9 +34,6 @@ class CsvFileSource(csvsrc.CsvSource):
     def _gen_id(self):
         return CSVFILE + str(randint(0, BIG_NUM) + BIG_NUM)
 
-    def _csvfile_defaults(self, flds):
-        pass
-
     def _csvfile_mand_flds(self, flds):
         """
         These HAVE to be passed: KeyError if not.
@@ -46,7 +42,7 @@ class CsvFileSource(csvsrc.CsvSource):
 
     def _create_loader(self, flds):
         """
-        So descendants with special URL construction can override.
+        Load data from a file.
         """
         self.loader = fldr.FileLoader()
 
@@ -58,7 +54,6 @@ class CsvFileSource(csvsrc.CsvSource):
         self.data = flds[dsrc.DATA]
         self.flds[dsrc.API_ID] = self._gen_id()
         self._csvfile_mand_flds(flds)
-        self._csvfile_defaults(flds)
 
     def to_json(self):
         """
@@ -90,22 +85,17 @@ class CsvFileSource(csvsrc.CsvSource):
         # should be populated always!
         return self.data
 
+    def is_temp_data(self):
+        """
+        This data is not permanent so treated differently sometimes.
+        """
+        return True
+
 
 CSVFILE_FORM = (
-    dsrc.DSRC_COMMON_FLDS
+    csvsrc.CSV_FORM
     + [
         {ff.FLD_NM: dsrc.CREATOR, ff.DEFAULT: CSVFILE, },
-        {ff.FLD_NM: dsrc.HDR_LINE_NO,
-         ff.QSTN: 'On what line are the column names found',
-         ff.TYPECAST: ff.INT,
-         ff.DEFAULT: 1,
-         ff.LOW_VAL: 1,
-         ff.HI_VAL: 20, },
-        {ff.FLD_NM: csvsrc.PK_NM,
-         ff.QSTN: 'What is the name of the date column', },
-        {ff.FLD_NM: csvsrc.PK_FMT,
-         ff.QSTN: 'What is the format of the date column',
-         ff.CHOICES: tfmt.get_date_fmt_map()},
         {ff.FLD_NM: dsrc.DATA,
          ff.QSTN: 'Please provide your CSV file here',
          ff.FLD_LEN: CSV_LEN,

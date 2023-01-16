@@ -9,7 +9,7 @@ import datasource.sources.fred_source as fsrc
 import datasource.sources.intrinio_source as isrc
 import datasource.sources.ncei_source as nsrc
 import datasource.sources.wbank_source as wsrc
-import datasource.csv_file as csrc
+import datasource.sources.csv_file as csrc
 
 
 NO_PERMISSION = dsrc.NO_PERMISSION

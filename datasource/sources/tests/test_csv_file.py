@@ -6,7 +6,7 @@ This file contains the tests for csv_file.py.
 import pytest
 
 from datasource.data_source import DATA
-import datasource.csv_file as csvf
+import datasource.sources.csv_file as csvf
 
 
 def test_init_csv_file():

@@ -431,6 +431,12 @@ class DataSource():
             self.data = self.loader.load(self.to_json())
         return self.data
 
+    def is_temp_data(self):
+        """
+        Some data is not permanent so treated differently sometimes.
+        """
+        return False
+
 
 DSRC_COMMON_FLDS = [
     {

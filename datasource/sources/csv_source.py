@@ -2,6 +2,8 @@
 """
 The parent of all CSV data sources.
 """
+import common.form_filler as ff
+import common.time_fmts as tfmt
 
 import datasource.data_source as dsrc
 import datasource.primary_key as pk
@@ -33,3 +35,21 @@ class CsvSource(dsrc.DataSource):
                 raise ValueError(f'Invalid {flds[dsrc.KEY_TYPE]}.')
         else:
             self.flds[dsrc.KEY_TYPE] = pk.BY_COL_NM
+
+
+CSV_FORM = (
+    dsrc.DSRC_COMMON_FLDS
+    + [
+        {ff.FLD_NM: dsrc.HDR_LINE_NO,
+         ff.QSTN: 'On what line are the column names found',
+         ff.TYPECAST: ff.INT,
+         ff.DEFAULT: 1,
+         ff.LOW_VAL: 1,
+         ff.HI_VAL: 20, },
+        {ff.FLD_NM: PK_NM,
+         ff.QSTN: 'What is the name of the date column', },
+        {ff.FLD_NM: PK_FMT,
+         ff.QSTN: 'What is the format of the date column',
+         ff.CHOICES: tfmt.get_date_fmt_map()},
+    ]
+)

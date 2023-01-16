@@ -34,7 +34,6 @@ class SourceID(aent.AQLField):
         if not dset:
             # If we could not construct a DataSet from an API call,
             # we immediately stop exec'ing our AQL program.
-            # TODO: we should add the data source's name to this message.
             raise NotImplementedError(
                 f'A data source {self.value} you included is unavailable. '
                 'Our team has been notified and is looking into this.'

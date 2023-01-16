@@ -11,7 +11,7 @@ import datasource.sources.wbank_source as wsrc
 import datasource.sources.fred_source as fsrc
 import datasource.sources.intrinio_source as isrc
 import datasource.sources.ncei_source as nsrc
-import datasource.csv_file as csrc
+import datasource.sources.csv_file as csrc
 
 
 """
@@ -225,7 +225,8 @@ def get_data_source_data(api_id: str, data_src=None) -> dict:
     else:
         data = data_src.get_data()
         error = not data
-        astats.update_stats_for_api(api_id, error=error)
+        if not data_src.is_temp_data():
+            astats.update_stats_for_api(api_id, error=error)
         return data
 
 
