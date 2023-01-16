@@ -794,20 +794,24 @@ def dset_from_raw_data(api_id: str) -> Optional[DataSet]:
     """
     api_info = dsrc_repo.get_data_source(api_id)
     if not api_info:
-        raise APINotFoundError(f"No API found with id = {api_id}.")
+        raise APINotFoundError(f"No API found with {api_id=}.")
     api_data = dsrc_repo.get_data_source_data(api_id, data_src=api_info)
     if not api_data:
-        return None
-    dframe = prsp.extract_df(api_id, api_info, api_data)
-    if dframe is None:
-        raise ValueError(f'No data found for {api_id=}')
-    if api_info.get(API_COLS):
-        drop_cols(api_info, dframe)
-        dframe.create_prim_key(api_info)
-        cols = get_col_list(api_info, dframe)
-        rename_cols(api_info, dframe, cols)
-    else:
-        raise ValueError(f'Cols missing in dset_from_raw_data() for {api_id=}')
+        raise ValueError(f"No data found for {api_id=}.")
+    try:
+        dframe = prsp.extract_df(api_id, api_info, api_data)
+    except Exception as e:
+        raise ValueError(f'Unable to extract df for {api_id=}; {str(e)}')
+    try:
+        if api_info.get(API_COLS):
+            drop_cols(api_info, dframe)
+            dframe.create_prim_key(api_info)
+            cols = get_col_list(api_info, dframe)
+            rename_cols(api_info, dframe, cols)
+        else:
+            raise ValueError(f'Cols missing in raw data for {api_id=}')
+    except Exception as e:
+        raise ValueError(f'Unable to format cols for {api_id=}; {str(e)}')
     dset = DataSet(api_info.get(NAME), dframe, api_info.get(STYPE),
                    descr=api_info.get(DESCR), tag=str(api_id),
                    dtype=api_info.get(DTYPE), our_hdrs=api_info.get('headers'),
