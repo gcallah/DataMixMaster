@@ -45,6 +45,7 @@ UNITS = col.UNITS
 DTYPE = dtyp.DTYPE
 STYPE = frq.STYPE
 CITE = 'cite'
+USER = 'user'
 DESCR = 'descr'
 AUTH_KEY = 'auth_key'
 CREATOR = 'creator'

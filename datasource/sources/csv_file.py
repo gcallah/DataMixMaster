@@ -1,5 +1,6 @@
 """
-This is our class that describes NCEI's data sources.
+This is our class that describes CSV data loaded from a
+user supplied file.
 """
 from random import randint
 
@@ -96,6 +97,7 @@ CSVFILE_FORM = (
     csvsrc.CSV_FORM
     + [
         {ff.FLD_NM: dsrc.CREATOR, ff.DEFAULT: CSVFILE, },
+        {ff.FLD_NM: dsrc.USER, },
         {ff.FLD_NM: dsrc.DATA,
          ff.QSTN: 'Please provide your CSV file here',
          ff.FLD_LEN: CSV_LEN,
