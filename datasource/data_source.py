@@ -40,6 +40,7 @@ DOM_DEFAULT = dom.DEFAULT
 OBJ_ID_NM = '_id'
 API_ID = 'API_ID'
 NAME = 'name'
+TITLE = 'title'  # in case different from name
 CAT_CODE = 'cat_code'
 UNITS = col.UNITS
 DTYPE = dtyp.DTYPE
