@@ -9,7 +9,8 @@ import datasource.sources.fred_source as fsrc
 import datasource.sources.intrinio_source as isrc
 import datasource.sources.ncei_source as nsrc
 import datasource.sources.wbank_source as wsrc
-import datasource.sources.csv_file as csrc
+import datasource.sources.csv_file as cfsrc
+import datasource.sources.csv_url as cusrc
 
 
 NO_PERMISSION = dsrc.NO_PERMISSION
@@ -18,16 +19,16 @@ WBANK = wsrc.WBANK
 FRED = fsrc.FRED
 NCEI = nsrc.NCEI
 INTRIN = isrc.INTRIN
-CSVFILE = csrc.CSVFILE
-
-VALID_SOURCES = [FRED, NCEI, WBANK, CSVFILE, INTRIN]
+CSVFILE = cfsrc.CSVFILE
+CSVURL = cusrc.CSVURL
 
 SOURCE_MAP = {
-    FRED: 'St. Louis Fed',
+    CSVFILE: 'Upload a CSV file',
     INTRIN: 'Intrinio',
     NCEI: 'National Center for Environmental Information',
+    CSVURL: 'Fetch CSV from a URL',
     WBANK: 'The World Bank',
-    CSVFILE: 'Upload a CSV file',
+    FRED: 'St. Louis Fed',
 }
 
 FORM_FLDS = 'form fields'
@@ -53,14 +54,18 @@ SOURCE_FUNCS = {
         FROM_JSON: wsrc.WBankSource.from_json,
     },
     CSVFILE: {
-        FORM_FLDS: csrc.get_form_flds,
-        FROM_JSON: csrc.CsvFileSource.from_json,
+        FORM_FLDS: cfsrc.get_form_flds,
+        FROM_JSON: cfsrc.CsvFileSource.from_json,
+    },
+    CSVURL: {
+        FORM_FLDS: cusrc.get_form_flds,
+        FROM_JSON: cusrc.CsvUrlSource.from_json,
     },
 }
 
 
 def get_valid_sources():
-    return VALID_SOURCES
+    return list(SOURCE_MAP.keys())
 
 
 def get_source_map():

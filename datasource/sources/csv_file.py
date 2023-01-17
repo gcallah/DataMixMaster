@@ -18,7 +18,6 @@ BIG_NUM = 1000000000000
 
 CITE_DEFAULT = 'User CSV file'
 CSVFILE = 'CSVFILE'
-CSV_LEN = 10000
 
 
 class CsvFileSource(csvsrc.CsvSource):
@@ -100,7 +99,6 @@ CSVFILE_FORM = (
         {ff.FLD_NM: dsrc.USER, },
         {ff.FLD_NM: dsrc.DATA,
          ff.QSTN: 'Please provide your CSV file here',
-         ff.FLD_LEN: CSV_LEN,
          ff.INPUT_TYPE: ff.FILE_LOADER},
     ]
 )

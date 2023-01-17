@@ -53,7 +53,6 @@ class IntrinSource(jsrc.JsonSource):
         """
         """
         super().__init__(flds)
-        self._get_defaults(flds)
         self.flds[API_ID] = INTRIN + flds[TICKER]
         self.flds[TICKER] = flds[TICKER]
         self.flds[COMPANY_NAME] = flds[COMPANY_NAME]

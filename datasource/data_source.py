@@ -320,7 +320,7 @@ class DataSource():
             if not crepo.country_exists(flds[COUNTRY]):
                 raise ValueError(f'Bad value for country: {flds[COUNTRY]=}')
 
-    def _fill_defaults(self, flds):
+    def _defaults(self, flds):
         if API_ID not in flds:
             # child classes probably have their own ID method, but...
             self.flds[API_ID] = self._gen_id()
@@ -346,6 +346,9 @@ class DataSource():
         """
         self.loader = uldr.UrlLoader(flds.get(URL, ''))
 
+    def _check_mand_flds(self, flds):
+        return True
+
     def __init__(self, flds):
         """
         We are going to use a `flds` dictionary for the data source
@@ -362,7 +365,7 @@ class DataSource():
         # default is load from URL; sub-classes can use a different loader:
         self._create_loader(flds)
         self.data = None  # Where to put the data.
-        self._fill_defaults(flds)
+        self._defaults(flds)
         self._validate_flds(flds)
         # note when the record was created:
         if CREATE_DATE in flds:

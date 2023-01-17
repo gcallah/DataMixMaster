@@ -51,7 +51,8 @@ class WBankSource(jsrc.JsonSource):
     """
     Used for data from the World Bank.
     """
-    def _wbank_defaults(self, flds):
+    def _defaults(self, flds):
+        super()._defaults(flds)
         self.flds[dsrc.COL_HDR_PATH] = WBANK_COL_HDR_PATH
         self.flds[dsrc.COL_HDR_KIND] = WBANK_COL_HDR_KIND
         self.flds[dsrc.DATA_PATH] = WBANK_DATA_PATH
@@ -63,7 +64,6 @@ class WBankSource(jsrc.JsonSource):
                                                    dom.DEFAULT)}
         self.flds[dsrc.COLS] = dsrc.SourceColSet(all_cols)
         self.flds[dsrc.PARAMS] = WB_CONST_PARAMS
-        self.flds[dsrc.APISUBSET] = {'KouKou': 1, 'SFA': 1, 'Africa': 1}
 
     def _create_loader(self, flds):
         if dsrc.URL not in self.flds:
@@ -76,10 +76,9 @@ class WBankSource(jsrc.JsonSource):
         Missing COUNTRY or INDICATOR will raise KeyError, if we don't already
         have URL.
         """
-        super().__init__(flds)
         if not flds.get(dsrc.API_ID, None):
             self.flds[dsrc.API_ID] = flds[COUNTRY] + '.' + flds[INDICATOR]
-        self._wbank_defaults(flds)
+        super().__init__(flds)
 
 
 WBANK_FORM = (dsrc.DSRC_COMMON_FLDS

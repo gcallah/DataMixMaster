@@ -42,10 +42,11 @@ class FredSource(jsrc.JsonSource):
         else:
             return flds[dsrc.PARAMS][SERIES_ID]
 
-    def _fred_defaults(self, flds):
+    def _defaults(self, flds):
         """
         No series id will raise key error.
         """
+        super()._defaults(flds)
         self.flds[API_ID] = self._get_series_id(flds)
         self.flds[URL] = FRED_URL
         # COL_HDR_PATH is a list because some APIs require traversing levels:
@@ -62,7 +63,7 @@ class FredSource(jsrc.JsonSource):
         """
         """
         super().__init__(flds)
-        self._fred_defaults(flds)
+        self._defaults(flds)
         self.flds[COLS] = SourceColSet({FRED_DATA_COL: {dsrc.RENAME:
                                                         flds[NAME],
                                                         dsrc.DOMAIN:

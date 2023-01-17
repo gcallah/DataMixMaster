@@ -30,11 +30,7 @@ class CsvSource(dsrc.DataSource):
                 raise TypeError(f'{HDR_LINE_NO} must be an int.')
         else:
             self.flds[HDR_LINE_NO] = 1
-        if dsrc.KEY_TYPE in flds:
-            if not pk.is_valid_key_type(flds[dsrc.KEY_TYPE]):
-                raise ValueError(f'Invalid {flds[dsrc.KEY_TYPE]}.')
-        else:
-            self.flds[dsrc.KEY_TYPE] = pk.BY_COL_NM
+        self.flds[dsrc.KEY_TYPE] = pk.BY_COL_NM
 
 
 CSV_FORM = (
