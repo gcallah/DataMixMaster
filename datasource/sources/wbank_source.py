@@ -76,6 +76,7 @@ class WBankSource(jsrc.JsonSource):
         Missing COUNTRY or INDICATOR will raise KeyError, if we don't already
         have URL.
         """
+        self.flds = flds  # must init these before the next line!
         if not flds.get(dsrc.API_ID, None):
             self.flds[dsrc.API_ID] = flds[COUNTRY] + '.' + flds[INDICATOR]
         super().__init__(flds)

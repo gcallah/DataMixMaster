@@ -106,7 +106,7 @@ FRED_FORM = (dsrc.DSRC_COMMON_FLDS
                  },
                  {
                      ff.FLD_NM: dsrc.COUNTRY,
-                     ff.QSTN: 'Do you want to add a country (optional)',
+                     ff.QSTN: 'Do you want to add a country (opt.)',
                      ff.CHOICES: crepo.fetch_countries(),
                      ff.OPT: True,
                      ff.DEFAULT: ''

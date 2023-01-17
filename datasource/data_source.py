@@ -359,8 +359,12 @@ class DataSource():
         keys existence in flds, but just allow the key error to
         be raised.
         """
-        self.flds = flds.copy()
-        if not flds.get(API_ID, None):
+        self.flds = {}
+        # we might have filled in a field in the child, so:
+        for fld in flds:
+            if fld not in self.flds:
+                self.flds[fld] = flds[fld]
+        if not self.flds.get(API_ID, None):
             self.flds[API_ID] = self._gen_id()
         # default is load from URL; sub-classes can use a different loader:
         self._create_loader(flds)
