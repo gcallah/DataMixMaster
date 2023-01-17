@@ -1,0 +1,30 @@
+
+"""
+Tests for the csv_url module.
+It deals with fetching CSV data from a URL.
+"""
+from copy import deepcopy
+import pytest
+
+import datasource.data_source as dsrc
+import datasource.sources.csv_url as csvu
+
+
+@pytest.fixture(scope='function')
+def new_csv_data():
+    return deepcopy(csvu.GOOD_CSV_JSON)
+
+
+def test_init_csv_url(new_csv_data):
+    new_csvu = csvu.CsvUrlSource(csvu.GOOD_CSV_JSON)
+    assert isinstance(new_csvu, csvu.CsvUrlSource)
+
+
+def test_bad_init_csv_url(new_csv_data):
+    del new_csv_data[dsrc.NAME]
+    with pytest.raises(KeyError):
+        new_csvu = csvu.CsvUrlSource(new_csv_data)
+
+
+def test_get_form_flds():
+    assert isinstance(csvu.get_form_flds(), list)
