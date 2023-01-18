@@ -246,3 +246,11 @@
 {"_id":{"$oid":"63c243449c5eabf0a9f57254"},"query":{"title":"None","api_ids":"CES6054150001,A34SNO","fmt":"json","page":"None","freq":"1M","sort":"asc","missing-data":"REMOVE"},"date":"2023-01-14"}
 {"_id":{"$oid":"63c55afeaec2558c0789cc93"},"query":{"title":"None","api_ids":"RRVRUSQ156N,None","fmt":"json","page":"None","freq":"1Q","sort":"asc","missing-data":"REMOVE"},"date":"2023-01-16"}
 {"_id":{"$oid":"63c55b2aaec2558c0789cc95"},"query":{"title":"None","api_ids":"RRVRUSQ156N","fmt":"json","page":"None","freq":"1Q","sort":"asc","missing-data":"REMOVE"},"date":"2023-01-16"}
+{"_id":{"$oid":"63c6d24f944f73dfb4d0e64f"},"query":{"title":"None","api_ids":"None","fmt":"json","page":"None","sort":"asc","missing-data":"REMOVE"},"date":"2023-01-17"}
+{"_id":{"$oid":"63c6d8d7d2e263d250d0e64f"},"query":{"title":"None","api_ids":"None","fmt":"json","page":"None","sort":"asc","missing-data":"REMOVE"},"date":"2023-01-17"}
+{"_id":{"$oid":"63c6d8dd944f73dfb4d0e650"},"query":{"title":"None","api_ids":"AFG.AG.AGR.TRAC.NO","fmt":"json","page":"None","freq":"1Y","sort":"asc","missing-data":"REMOVE"},"date":"2023-01-17"}
+{"_id":{"$oid":"63c71322066e208306a07853"},"query":{"title":"None","api_ids":"COMREPAUQ159N,QAUR368BIS","fmt":"json","page":"None","freq":"1Q","sort":"asc","missing-data":"REMOVE"},"date":"2023-01-17"}
+{"_id":{"$oid":"63c71a9ba04b0c8be0f873e4"},"query":{"title":"None","api_ids":"IND.FM.LBL.BMNY.GD.ZS,CHN.FM.LBL.BMNY.GD.ZS","fmt":"json","page":"None","freq":"1Y","sort":"asc","missing-data":"REMOVE"},"date":"2023-01-17"}
+{"_id":{"$oid":"63c7220b9173f0ed8a984e8a"},"query":{"title":"None","api_ids":"PMAIZMTUSDM,PBARLUSDM,POILBREUSDM","fmt":"json","page":"None","freq":"1M","sort":"asc","missing-data":"REMOVE"},"date":"2023-01-17"}
+{"_id":{"$oid":"63c72693520663f36557ff9a"},"query":{"title":"None","api_ids":"PPOULTUSDM,PNICKUSDM","fmt":"json","page":"None","freq":"1M","sort":"asc","missing-data":"REMOVE"},"date":"2023-01-17"}
+{"_id":{"$oid":"63c7284f600f83f9fddcc161"},"query":{"title":"None","api_ids":"PCOCOUSDM","fmt":"json","page":"None","freq":"1M","sort":"asc","missing-data":"REMOVE"},"date":"2023-01-17"}

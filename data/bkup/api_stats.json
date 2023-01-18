@@ -22,7 +22,7 @@
 {"_id":{"$oid":"6397f0f63551f8df07eaac61"},"API_ID":"DTBNVXDFBANA","fetches":1,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"6397f0fc8d50cfe1beeaac58"},"API_ID":"AFG.EG.ELC.ACCS.ZS","fetches":1,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"6399fdfb6edc1ece2c4d38ec"},"API_ID":"AFG.AG.LND.AGRI.K2","fetches":34,"errors":0,"consec_errors":0}
-{"_id":{"$oid":"6399fdfb6edc1ece2c4d38ed"},"API_ID":"AFG.AG.AGR.TRAC.NO","fetches":18,"errors":0,"consec_errors":0}
+{"_id":{"$oid":"6399fdfb6edc1ece2c4d38ed"},"API_ID":"AFG.AG.AGR.TRAC.NO","fetches":19,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"639aa3116edc1ece2c4d38f0"},"API_ID":"AUS.EN.CLC.HEAT.XD","fetches":7,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"639aa3126edc1ece2c4d38f1"},"API_ID":"PAK.DT.ODA.ODAT.GN.ZS","fetches":17,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"639aa31d6edc1ece2c4d38f2"},"API_ID":"AUS.EN.CLC.MDAT.ZS","fetches":1,"errors":0,"consec_errors":0}
@@ -188,3 +188,13 @@
 {"_id":{"$oid":"63c243459c5eabf0a9f57255"},"API_ID":"CES6054150001","fetches":1,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"63c243459c5eabf0a9f57256"},"API_ID":"A34SNO","fetches":1,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"63c55afeaec2558c0789cc94"},"API_ID":"RRVRUSQ156N","fetches":2,"errors":0,"consec_errors":0}
+{"_id":{"$oid":"63c71323066e208306a07854"},"API_ID":"COMREPAUQ159N","fetches":1,"errors":0,"consec_errors":0}
+{"_id":{"$oid":"63c71323066e208306a07855"},"API_ID":"QAUR368BIS","fetches":1,"errors":0,"consec_errors":0}
+{"_id":{"$oid":"63c71a9ba04b0c8be0f873e5"},"API_ID":"IND.FM.LBL.BMNY.GD.ZS","fetches":1,"errors":0,"consec_errors":0}
+{"_id":{"$oid":"63c71a9ba04b0c8be0f873e6"},"API_ID":"CHN.FM.LBL.BMNY.GD.ZS","fetches":1,"errors":0,"consec_errors":0}
+{"_id":{"$oid":"63c7220b9173f0ed8a984e8b"},"API_ID":"PMAIZMTUSDM","fetches":1,"errors":0,"consec_errors":0}
+{"_id":{"$oid":"63c7220b9173f0ed8a984e8c"},"API_ID":"PBARLUSDM","fetches":1,"errors":0,"consec_errors":0}
+{"_id":{"$oid":"63c7220c9173f0ed8a984e8d"},"API_ID":"POILBREUSDM","fetches":1,"errors":0,"consec_errors":0}
+{"_id":{"$oid":"63c72693520663f36557ff9b"},"API_ID":"PPOULTUSDM","fetches":1,"errors":0,"consec_errors":0}
+{"_id":{"$oid":"63c72693520663f36557ff9c"},"API_ID":"PNICKUSDM","fetches":1,"errors":0,"consec_errors":0}
+{"_id":{"$oid":"63c7284f600f83f9fddcc162"},"API_ID":"PCOCOUSDM","fetches":1,"errors":0,"consec_errors":0}

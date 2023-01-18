@@ -5,7 +5,7 @@
 {"_id":{"$oid":"61cd253786026aa7d87fa6a2"},"cat_code":"GOVER","cat_name":"Governance Data"}
 {"_id":{"$oid":"61cd253886026aa7d87fa6a6"},"cat_code":"MACRO","cat_name":"US Macro Data"}
 {"_id":{"$oid":"61cd253786026aa7d87fa6a0"},"cat_code":"EQUIT","cat_name":"Equity Markets"}
-{"_id":{"$oid":"61cd253886026aa7d87fa6a9"},"cat_code":"REALE","cat_name":"Real Estate Markets"}
+{"_id":{"$oid":"61cd253886026aa7d87fa6a9"},"cat_code":"REALE","cat_name":"Housing & Other Real Estate"}
 {"_id":{"$oid":"61cd253886026aa7d87fa6ab"},"cat_code":"TRADE","cat_name":"International Trade"}
 {"_id":{"$oid":"61cd253886026aa7d87fa6aa"},"cat_code":"SOVER","cat_name":"Sovereign Debt Markets"}
 {"_id":{"$oid":"61cd253786026aa7d87fa6a1"},"cat_code":"FIXED","cat_name":"Fixed Income Markets"}
