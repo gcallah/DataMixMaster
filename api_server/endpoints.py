@@ -986,6 +986,8 @@ class DMMData(Resource):
         Fetches data from our own DB.
         """
         data = ts.fetch_time_series(name, fmt=dfmt.CSV)
+        if data is None:
+            raise wz.NotFound(f'Time series {name=} not found')
         resp = app.make_response(data)
         resp.headers['Content-Type'] = 'text/csv'
         return resp

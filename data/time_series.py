@@ -38,7 +38,7 @@ def time_series_to_csv(json_rec):
     return f'{csv_str}'
 
 
-def fetch_time_series(name, fmt=dfmt.JSON):
+def fetch_time_series(name, fmt=dfmt.CSV):
     """
     Fetch a time series by name.
     """
@@ -51,7 +51,8 @@ def fetch_time_series(name, fmt=dfmt.JSON):
         elif fmt == dfmt.CSV:
             return time_series_to_csv(rec)
         else:
-            raise ValueError(f'(Invalid format for time series: {fmt=}')
+            raise ValueError(f'Invalid format for time series: {fmt=}')
+    return None
 
 
 def time_series_exists(name):
