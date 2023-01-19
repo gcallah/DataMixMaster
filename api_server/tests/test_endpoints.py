@@ -74,13 +74,6 @@ def test_endpoints_map():
     assert isinstance(resp_json[ep.EP_MAP], dict)
 
 
-def test_get_dmm_data_get_json():
-    url = f'{ep.DMM_DATA}/{ts.KNOWN_TIME_SERIES}?fmt={dfmt.JSON}'
-    print(f'{url=}')
-    resp_json = TEST_CLIENT.get(f'{url}').get_json()
-    assert ts.NAME in resp_json
-
-
 def test_keytypes_map():
     """
     Test that the keytype map is a dictionary.

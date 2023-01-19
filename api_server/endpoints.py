@@ -980,16 +980,15 @@ class DMMData(Resource):
     """
     Fetch data from our own DB.
     """
-    @api.doc(params={FMT: 'json or csv (opt, def=csv)'})
+    @api.representation('text/csv')
     def get(self, name):
         """
-        Fetches data from our own DB with no processing.
+        Fetches data from our own DB.
         """
-        fmt = dfmt.CSV
-        args = acmn.get_args_from_req(request)
-        if FMT in args:
-            fmt = args[FMT]
-        return ts.fetch_time_series(name, fmt)
+        data = ts.fetch_time_series(name, fmt=dfmt.CSV)
+        resp = app.make_response(data)
+        resp.headers['Content-Type'] = 'text/csv'
+        return resp
 
 
 @report.route(f'/{CREATE}')

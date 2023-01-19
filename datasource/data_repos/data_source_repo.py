@@ -12,6 +12,7 @@ import datasource.sources.fred_source as fsrc
 import datasource.sources.intrinio_source as isrc
 import datasource.sources.ncei_source as nsrc
 import datasource.sources.csv_file as csrc
+import datasource.sources.csv_url as cusrc
 
 
 """
@@ -26,6 +27,7 @@ CREATOR_MAP = {
     isrc.INTRIN: isrc.IntrinSource,
     wsrc.WBANK: wsrc.WBankSource,
     csrc.CSVFILE: csrc.CsvFileSource,
+    cusrc.CSVURL: cusrc.CsvUrlSource,
 }
 
 data_srcs = None

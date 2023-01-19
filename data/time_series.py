@@ -1,7 +1,5 @@
 """
-This is our interface to our countries data.
-We never expect our users to add or delete countries (unless
-Putin signs up!) so we make no provisions for that.
+Our interface to our own time series data.
 """
 import data.db_connect as dbc
 import data.data_fmts as dfmt
@@ -25,19 +23,19 @@ KNOWN_TIME_SERIES = 'daily_silver_prices'
 
 
 def time_series_to_csv(json_rec):
-    csv_str = f'{json_rec[TITLE]}'
+    csv_str = f'"{json_rec[TITLE]}"'
     csv_str += '\n'
     for col_hdr in json_rec[COL_HDRS]:
-        csv_str += f'{col_hdr},'
+        csv_str += f'"{col_hdr}",'
     # get rid of last comma
     csv_str.rstrip(',')
     csv_str += '\n'
     # get data fields
     for rec in json_rec[DATA]:
         for fld in rec:
-            csv_str += f'{fld},{rec[fld]}'
+            csv_str += f'"{fld}",{rec[fld]}'
         csv_str += '\n'
-    return csv_str
+    return f'{csv_str}'
 
 
 def fetch_time_series(name, fmt=dfmt.JSON):

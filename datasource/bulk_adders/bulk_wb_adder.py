@@ -91,15 +91,30 @@ Africa:
     'UGA': 'Uganda',
 """
 
+# sort of list of 1st world... really just another list to add
 first = {
-    'AUS': 'Australia',
-    'CAN': 'Canada',
-    'FIN': 'Finland',
-    'GER': 'Germany',
+    # AUS': 'Australia',
+    # BRA': 'Brazil',
+    # CAN': 'Canada',
+    # FIN': 'Finland',
+    'DEU': 'Germany',
+    'IDN': 'Indonesia',
+    'IRL': 'Ireland',
+    'ITA': 'Italy',
     'JPN': 'Japan',
+    'MEX': 'Mexico',
+    'NLD': 'Netherlands',
+    'NZL': 'New Zealand',
     'NOR': 'Norway',
+    'PHL': 'Philippines',
+    'RUS': 'Russia',
     'SGP': 'Singapore',
+    'ZAF': 'South Africa',
+    'SWE': 'Sweden',
+    'CHE': 'Switzerland',
+    'TUR': 'Turkey',
     'GBR': 'UK',
+    'USA': 'US',
 }
 
 developing = {
@@ -137,28 +152,26 @@ developing = {
 ds_info = {
     AUTH_KEY: os.environ['DS_ADDER_KEY'],
     'creator': source,
-    'indicator': 'EG.ELC.FOSL.ZS',
-    'name': 'Electricity production from oil, gas and coal sources (% of total)',
-    'descr': """Sources of electricity refer to the inputs used to \
-    generate electricity. Oil \
-    refers to crude oil and petroleum products. Gas refers to natural gas but \
-    excludes natural gas liquids. Coal \
-    refers to all coal and brown coal, both \
-    primary (including hard coal and lignite-brown coal) and derived fuels \
-    (including patent fuel, coke oven coke, \
-    gas coke, coke oven gas, and blast \
-     furnace gas). Peat is also included in this category.. """,
+    'indicator': 'FM.LBL.BMNY.GD.ZS',
+    'name': 'Broad Money (% of GDP)',
+    'descr': """Broad money is the sum of currency outside banks; \
+demand deposits other than those of the central government; \
+the time, savings, and foreign currency deposits of resident \
+sectors other than the central government; bank and traveler’s \
+checks; and other securities such as certificates of deposit \
+and commercial paper.
+    """,
     'cite': 'World Bank Data Catalog',
-    'cat_code': 'ELECT',
+    'cat_code': 'MONET',
     'stype': '1Y',
     'domain': 'percentage',
     'start_date': '1990',
-    'units': 'Percent of total energy usage',
+    'units': 'Percent of GDP',
 }
 
 
 def main():
-    ctry_list = countries
+    ctry_list = first
     for code in ctry_list:
         this_ds = ds_info.copy()
         this_ds['country'] = code
