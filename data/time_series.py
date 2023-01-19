@@ -1,5 +1,6 @@
 """
 Our interface to our own time series data.
+For now we are limiting this to series with a date and a single value.
 """
 import data.db_connect as dbc
 import data.data_fmts as dfmt
@@ -17,6 +18,9 @@ COL_HDRS = 'col_headers'
 DATA = 'data'
 DESCR = 'descr'  # optional
 
+DATE_IDX = 0
+VAL_IDX = 1
+
 REQ_FLDS = [NAME, TITLE, FREQ, DATA_TYPE, COL_HDRS, DATA]
 
 KNOWN_TIME_SERIES = 'daily_silver_prices'
@@ -25,10 +29,8 @@ KNOWN_TIME_SERIES = 'daily_silver_prices'
 def time_series_to_csv(json_rec):
     csv_str = f'"{json_rec[TITLE]}"'
     csv_str += '\n'
-    for col_hdr in json_rec[COL_HDRS]:
-        csv_str += f'"{col_hdr}",'
-    # get rid of last comma
-    csv_str.rstrip(',')
+    col_hdrs = json_rec[COL_HDRS]
+    csv_str += f'"{col_hdrs[DATE_IDX]}","{col_hdrs[VAL_IDX]}"'
     csv_str += '\n'
     # get data fields
     for rec in json_rec[DATA]:
@@ -43,6 +45,7 @@ def fetch_time_series(name, fmt=dfmt.CSV):
     Fetch a time series by name.
     """
     db_nm = dbc.setup_connection(dbc.TIME_SERIES_DB)
+    print(f'fetching time series from {db_nm=} and {TIME_SERIES_COLLECT=}')
     rec = dbc.fetch_one(db_nm, TIME_SERIES_COLLECT, filters={NAME: name})
     if rec is not None:
         if fmt == dfmt.JSON:

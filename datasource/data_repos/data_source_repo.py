@@ -227,7 +227,6 @@ def get_data_source_data(api_id: str, data_src=None) -> dict:
     else:
         data = data_src.get_data()
         error = not data
-        print(f'Data fetch from repo: {data=}')
         if not data_src.is_temp_data():
             astats.update_stats_for_api(api_id, error=error)
         return data
