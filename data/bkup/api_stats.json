@@ -207,3 +207,5 @@
 {"_id":{"$oid":"63c89cdb1b985c79c63bfca3"},"API_ID":"FXRATEFRA618NUPN","fetches":1,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"63c89ce41b985c79c63bfca5"},"API_ID":"RBATBIS","fetches":1,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"63c89ce68b63b4cea73bfca7"},"API_ID":"FXRATEATA618NUPN","fetches":1,"errors":0,"consec_errors":0}
+{"_id":{"$oid":"63c97cf5c85e9f55e7e8edf9"},"API_ID":"JPNSACRMISMEI","fetches":1,"errors":0,"consec_errors":0}
+{"_id":{"$oid":"63c9a288c7294f97ba7e088e"},"API_ID":"CSVURL1576134195","fetches":2,"errors":0,"consec_errors":0}

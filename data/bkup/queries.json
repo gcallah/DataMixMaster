@@ -275,3 +275,6 @@
 {"_id":{"$oid":"63c89ce31b985c79c63bfca4"},"query":{"title":"None","api_ids":"RBATBIS","fmt":"json","page":"None","freq":"1M","sort":"asc","missing-data":"REMOVE"},"date":"2023-01-19"}
 {"_id":{"$oid":"63c89ce68b63b4cea73bfca6"},"query":{"title":"None","api_ids":"FXRATEATA618NUPN","fmt":"json","page":"None","freq":"1M","sort":"asc","missing-data":"REMOVE"},"date":"2023-01-19"}
 {"_id":{"$oid":"63c89d741b985c79c63bfca6"},"query":{"title":"None","api_ids":"PNICKUSDM","fmt":"json","page":"None","freq":"1M","sort":"asc","missing-data":"REMOVE"},"date":"2023-01-19"}
+{"_id":{"$oid":"63c97cf4c85e9f55e7e8edf8"},"query":{"title":"None","api_ids":"JPNSACRMISMEI","fmt":"json","page":"None","freq":"1M","sort":"asc","missing-data":"REMOVE"},"date":"2023-01-19"}
+{"_id":{"$oid":"63c9a287c7294f97ba7e088d"},"query":{"title":"None","api_ids":"CSVURL1576134195","fmt":"json","page":"None","freq":"1D","sort":"asc","missing-data":"REMOVE"},"date":"2023-01-19"}
+{"_id":{"$oid":"63c9a3d22aa31ce21deadde6"},"query":{"title":"None","api_ids":"CSVURL1576134195","fmt":"json","page":"None","freq":"1D","sort":"asc","missing-data":"REMOVE"},"date":"2023-01-19"}
