@@ -4,7 +4,6 @@ The interface for the user_auth package.
 """
 import emailer.pw_reset as pwr
 
-import user_auth.auth_key as ak
 import user_auth.login as lgn
 import user_auth.signup as sgn
 import user_auth.password as pw
@@ -52,15 +51,6 @@ def login(args: dict) -> dict:
     }
 
 
-def is_valid_key(headers: dict):
-    """
-    Returns True if the key is valid, False otherwise.
-    """
-    if AUTH_KEY not in headers:
-        return False
-    return ak.is_valid_key(headers[AUTH_KEY])
-
-
 def pw_reset_tok(email: str):
     """
     Generates and emails new password reset token.
@@ -69,10 +59,3 @@ def pw_reset_tok(email: str):
     if not tok:
         raise ValueError('Could not create password reset token')
     pwr.send_pw_reset(tok, email, settings.PW_RESET_TOK_TTL.seconds // 60)
-
-
-def reset_pw(args: dict):
-    """
-    Resets a user's password.
-    """
-    return pw.reset_pw(args[USER_ID], args[PW_RESET_TOK], args[NEW_PW])

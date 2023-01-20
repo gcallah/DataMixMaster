@@ -453,6 +453,9 @@ reset_pw_fields = api.model('ResetPassword', {
 })
 
 
+NEW_PW = 'new_password'
+
+
 @account.route(RESET_PW)
 class ResetPw(Resource):
     """
@@ -466,7 +469,8 @@ class ResetPw(Resource):
         Resets the user's password if they have a valid token.
         """
         try:
-            return uai.reset_pw(request.json)
+            args = request.json
+            return ua.reset_pw(args[USER_ID], args[PW_RESET_TOK], args[NEW_PW])
         except Exception as err:
             raise wz.NotAcceptable(f'Password reset error: {str(err)}')
 
