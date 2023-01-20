@@ -363,9 +363,3 @@ def test_login_failure():
     }
     resp = TEST_CLIENT.post(ep.LOGIN_W_NS, json=login_flds)
     assert resp.status_code == HTTPStatus.UNAUTHORIZED
-
-
-@pytest.mark.skip("Need to mock out testing stripe calls.")
-def test_create_checkout_session():
-    resp = TEST_CLIENT.post(ep.CHECKOUT_SESSION)
-    assert resp.status_code == HTTPStatus.SEE_OTHER

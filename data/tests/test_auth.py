@@ -20,15 +20,15 @@ def test_fetch_by_bad_auth_key(temp_key):
     assert auth.fetch_by_auth_key(TEST_BAD_KEY) is None
 
 
-def test_is_valid_key():
+def test_is_valid_auth_key():
     assert auth.is_valid_auth_key(TEST_GOOD_KEY)
 
 
-def test_is_not_valid_key_too_short():
+def test_is_not_valid_auth_key_too_short():
     assert not auth.is_valid_auth_key(TEST_BAD_KEY)
 
 
-def test_is_not_valid_key_bad_type():
+def test_is_not_valid_auth_key_bad_type():
     assert not auth.is_valid_auth_key(17)
 
 

@@ -10,8 +10,6 @@ import user_auth.signup as sgn
 import user_auth.password as pw
 import user_auth.settings as settings
 
-from exceptions.exceptions import Unauthorized
-
 EMAIL = 'email'
 PASSWORD = 'password'
 FIRST_NAME = 'first_name'
@@ -54,14 +52,13 @@ def login(args: dict) -> dict:
     }
 
 
-def valid_key(headers: dict):
+def is_valid_key(headers: dict):
     """
-    Validates an authorization key. Raises "Unauthorized" exception if
-    the key is missing or invalid.
+    Returns True if the key is valid, False otherwise.
     """
     if AUTH_KEY not in headers:
-        raise Unauthorized("No authentication key provided.")
-    ak.valid_key(headers[AUTH_KEY])
+        return False
+    return ak.is_valid_key(headers[AUTH_KEY])
 
 
 def pw_reset_tok(email: str):

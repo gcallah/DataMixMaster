@@ -7,8 +7,7 @@ from unittest import mock
 
 import pytest
 
-from exceptions.exceptions import Unauthorized
-from user_auth.auth_key import set_auth_key, valid_key
+from user_auth.auth_key import set_auth_key, is_valid_key
 from user_auth.settings import AUTH_KEY_TTL
 from user_auth.tests.helpers import create_test_user
 import data.users as usr
@@ -30,7 +29,7 @@ def test_set_auth_key():
     assert datetime.utcnow() - timedelta(minutes=1) <= user[usr.ISSUE_TIME]
 
 
-def test_valid_key():
+def test_is_valid_key():
     """
     Test that we can see if a User with a given key is in the table.
     """
@@ -42,21 +41,20 @@ def test_valid_key():
         mock_now.return_value = user[usr.ISSUE_TIME] + AUTH_KEY_TTL - timedelta(
             minutes=1
         )
-        valid_key(user[usr.KEY])
+        is_valid_key(user[usr.KEY])
 
 
-def test_invalid_key():
+def test_is_invalid_key():
     """
     Test that we raise an error if we test that a key is valid and no row
     matches the key.
     """
-    with pytest.raises(Unauthorized):
-        valid_key("invalid key")
+    assert not is_valid_key("invalid key")
 
 
-def test_expired_key():
+def test_is_expired_key():
     """
-    Test that we raise an error if the user's key has expired.
+    Test that we return False if the user's key has expired.
     """
     user = create_test_user()
     email = user[usr.EMAIL]
@@ -65,6 +63,5 @@ def test_expired_key():
         mock_now.return_value = user[usr.ISSUE_TIME] + AUTH_KEY_TTL + timedelta(
             minutes=1
         )
-        with pytest.raises(Unauthorized):
-            user = usr.fetch_user(email)
-            valid_key(user[usr.KEY])
+        user = usr.fetch_user(email)
+        assert not is_valid_key(user[usr.KEY])

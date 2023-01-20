@@ -4,6 +4,8 @@ This module contains all of our endpoints, and their documentation.
 We are cutting over from using `stype` to using `freq` to name our
 frequency variables. This module still uses `stype` where the clients
 depend upon that, but has cut over where they don't.
+This module naturally will import from lots of places, but I do hope we can cut
+back some of these imports!
 """
 import os
 from http import HTTPStatus
@@ -225,7 +227,7 @@ SUCCESS = 0
 TEST_JSON = 'api_server/test.json'
 
 
-def get_req_headers():
+def get_req_headers(request):
     return dict(request.headers)
 
 
@@ -346,43 +348,6 @@ class PayProvWebhook(frx.Resource):
             request.headers,
             request.get_data(as_text=True)
         )
-
-
-CUSTOMER_PORTAL_FIELDS = api.model('CustomerPortal', {
-    sb.USER_EMAIL: fields.String,
-})
-
-
-@payment.route(CUSTOMER_PORTAL)
-class CustomerPortal(frx.Resource):
-    """
-    For handling our customer portal.
-    """
-    @api.expect(CUSTOMER_PORTAL_FIELDS)
-    def post(self):
-        """
-        Redirects to our payment provider's customer portal page.
-        """
-        ua.valid_key(get_req_headers())
-        return sb.redirect_to_customer_portal(request.json)
-
-
-checkout_session_fields = api.model('CheckoutSession', {
-    sb.USER_EMAIL: fields.String,
-    sb.TIER_ID: fields.Integer,
-})
-
-
-@payment.route(CHECKOUT_SESSION)
-class CheckoutSession(Resource):
-    """
-    For creating a Stripe checkout session.
-    """
-    @api.doc(security=ua.AUTH_KEY)
-    @api.expect(checkout_session_fields)
-    def post(self):
-        ua.valid_key(get_req_headers())
-        return sb.redirect_to_pay_prov(request.json)
 
 
 signup_fields = api.model('SignUp', {
@@ -507,7 +472,7 @@ class ResetPw(Resource):
 
 
 @account.route(VALID_KEY)
-class ValidKey(Resource):
+class IsValidKey(Resource):
     """
     Indicates whether the provided auth key is valid.
     """
@@ -517,7 +482,8 @@ class ValidKey(Resource):
         If the headers contain a valid key, responds with 200-OK;
         401-unauthorized otherwise.
         """
-        return ua.valid_key(get_req_headers())
+        if not ua.is_valid_key(get_req_headers(request)):
+            raise wz.Unauthorized('Invalid login key')
 
 
 RECIP_EMAIL = 'recip_email'

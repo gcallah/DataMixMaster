@@ -4,7 +4,6 @@ Authorization key methods.
 """
 import uuid
 
-from exceptions.exceptions import Unauthorized
 from user_auth.settings import AUTH_KEY_TTL
 import data.users as usr
 import user_auth.utils as utils
@@ -26,35 +25,29 @@ def _gen_auth_key():
     return str(uuid.uuid4())
 
 
-def valid_key(key):
+def is_valid_key(key):
     """
-    Raises error if provided auth key is invalid.
+    Returns whether key is valid.
 
     Parameters
     ----------
     key: str
 
-    Raises
-    ------
-    InvalidAuthKey
     """
-    # TODO: This function should return a boolean. The user
-    # auth package shouldn't know about HTTP statuses.
-    if _no_user_with_key(key) or _key_expired(key):
-        raise Unauthorized("Invalid authorization key.")
+    return (exists_user_with_key(key) and key_not_expired(key))
 
 
-def _no_user_with_key(key):
+def exists_user_with_key(key):
     """
-    Returns true iff no user with the given key exists.
+    Returns true if user with the given key exists.
     """
-    return usr.fetch_user_by_key(key) is None
+    return usr.fetch_user_by_key(key) is not None
 
 
-def _key_expired(key):
+def key_not_expired(key):
     """
-    Returns true iff the key has expired.
+    Returns true if the key has not expired.
     """
     user = usr.fetch_user_by_key(key)
     issue_time = user.get(usr.ISSUE_TIME)
-    return utils.now() - issue_time > AUTH_KEY_TTL
+    return utils.now() - issue_time <= AUTH_KEY_TTL
