@@ -1,13 +1,10 @@
 # Copyright 2021 API MixMaster LLC. All rights reserved.
 """
 The interface for the user_auth package.
+This should go away!
 """
-import emailer.pw_reset as pwr
-
 import user_auth.login as lgn
 import user_auth.signup as sgn
-import user_auth.password as pw
-import user_auth.settings as settings
 
 EMAIL = 'email'
 PASSWORD = 'password'
@@ -49,13 +46,3 @@ def login(args: dict) -> dict:
     return {
         AUTH_KEY: auth_key
     }
-
-
-def pw_reset_tok(email: str):
-    """
-    Generates and emails new password reset token.
-    """
-    tok = pw.create_pw_reset_token(email)
-    if not tok:
-        raise ValueError('Could not create password reset token')
-    pwr.send_pw_reset(tok, email, settings.PW_RESET_TOK_TTL.seconds // 60)

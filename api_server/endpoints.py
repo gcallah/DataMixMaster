@@ -23,7 +23,6 @@ from werkzeug.routing import Rule
 import dashboards.sfa as sfa
 import dashboards.which_dash as wd
 import user_auth as ua
-import user_auth.interface as uai
 import subscription as sb
 
 import common.api_common as acmn
@@ -49,6 +48,8 @@ import datasource.data_repos.data_source_repo as dsrc_repo
 import datasource.data_repos.country_repo as cnt_repo
 import datasource.missing_data as md
 import datasource.sort_order as sord
+
+import emailer.pw_reset as spr
 
 import report.data_set as ds
 import report.rpt_params as rparam
@@ -440,10 +441,10 @@ class ReqPwReset(Resource):
         """
         Sends password reset link to user.
         """
-        try:
-            return uai.pw_reset_tok(email)
-        except Exception as err:
-            raise wz.NotAcceptable(f'Password reset error: {str(err)}')
+        tok = ua.create_pw_reset_token(email)
+        if not tok:
+            raise wz.NotAcceptable(f"Couldn't create pw reset token: {email=}")
+        spr.send_pw_reset(tok, email, ua.PW_RESET_TOK_TTL.seconds // 60)
 
 
 reset_pw_fields = api.model('ResetPassword', {
