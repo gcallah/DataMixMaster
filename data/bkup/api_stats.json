@@ -89,7 +89,7 @@
 {"_id":{"$oid":"63a4a1cca72e8454817fe572"},"API_ID":"201","fetches":4,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"63a9be997b6e0261e401eda6"},"API_ID":"RBDZBIS","fetches":3,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"63abc0293f97d0c978b6075c"},"API_ID":"CIV.DT.ODA.ODAT.GN.ZS","fetches":9,"errors":0,"consec_errors":0}
-{"_id":{"$oid":"63abc150d9bac8c46eb60764"},"API_ID":"IntrinioINTC","fetches":7,"errors":0,"consec_errors":0}
+{"_id":{"$oid":"63abc150d9bac8c46eb60764"},"API_ID":"IntrinioINTC","fetches":8,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"63abc249d9bac8c46eb60769"},"API_ID":"KHM.EG.USE.PCAP.KG.OE","fetches":6,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"63abc2be3f97d0c978b60765"},"API_ID":"CHN.FS.AST.DOMS.GD.ZS","fetches":3,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"63abc2c7d9bac8c46eb6076b"},"API_ID":"IND.DT.ODA.ODAT.GN.ZS","fetches":2,"errors":0,"consec_errors":0}
@@ -209,3 +209,4 @@
 {"_id":{"$oid":"63c89ce68b63b4cea73bfca7"},"API_ID":"FXRATEATA618NUPN","fetches":1,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"63c97cf5c85e9f55e7e8edf9"},"API_ID":"JPNSACRMISMEI","fetches":1,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"63c9a288c7294f97ba7e088e"},"API_ID":"CSVURL1576134195","fetches":2,"errors":0,"consec_errors":0}
+{"_id":{"$oid":"63cb0bbde21410e60071a27b"},"API_ID":"BGD.IS.AIR.PSGR","fetches":1,"errors":0,"consec_errors":0}
