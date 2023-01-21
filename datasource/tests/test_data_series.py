@@ -16,6 +16,7 @@ from common.time_fmts import DAYS_PER_MONTH, WEEKS_PER_MONTH, WEEKS_PER_QTR
 from common.time_fmts import DAYS_PER_QTR
 
 import data.freq as frq
+
 import datasource.col as col
 import datasource.date_index as di
 import datasource.data_series as dsrs
@@ -46,6 +47,7 @@ def test_is_not_valid_sampling_func():
 
 
 def test_get_time_unit(new_dseries):
+    print(new_dseries)
     assert new_dseries.get_time_unit() == frq.get_unit(dsrs.TEST_TIME_UNIT)
 
 

@@ -100,7 +100,7 @@ class DateIndex():
                                  + f'{start=}, {end=}')
         self.index = pd.date_range(start=start, end=end,
                                    freq=freq, periods=periods,
-                                   name=name)
+                                   name=name, inclusive='left')
 
     def __iter__(self):
         return iter(self.index)

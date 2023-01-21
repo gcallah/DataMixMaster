@@ -332,16 +332,26 @@ def create_user():
     """
     Creates a user and returns the user's email.
     """
-    signup_flds = copy.deepcopy(ep.SAMPLE_SIGNUP_FLDS)
+    args = copy.deepcopy(ep.SAMPLE_SIGNUP_FLDS)
     email = gen_email()
-    signup_flds[ep.EMAIL] = email
-    ep.signup(signup_flds)
+    ep.signup(email, args[ep.PASSWORD], args[ep.FIRST_NAME],
+              args[ep.LAST_NAME], args.get(ep.ORG))
     return email
+
+
+def test_signup():
+    args = copy.deepcopy(ep.SAMPLE_SIGNUP_FLDS)
+    email = gen_email()
+    args[ep.EMAIL] = email
+    resp = TEST_CLIENT.post(ep.SIGNUP_W_NS, json=args)
+    assert resp.status_code == HTTPStatus.OK
+    assert ep.AUTH_KEY in resp.json
 
 
 def test_login_success():
     """
     Tests if a login that ought to be good is successful.
+    We must get an auth_key back.
     """
     email = create_user()
     login_flds = {
@@ -350,6 +360,7 @@ def test_login_success():
     }
     resp = TEST_CLIENT.post(ep.LOGIN_W_NS, json=login_flds)
     assert resp.status_code == HTTPStatus.OK
+    assert ep.AUTH_KEY in resp.json
 
 
 def test_login_failure():

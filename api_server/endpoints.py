@@ -61,8 +61,7 @@ app = Flask(__name__, static_folder=wd.STATIC_DIR)
 app.config['RESTX_ERROR_404_HELP'] = False
 app.config['JSON_SORT_KEYS'] = False
 
-AUTH_KEY = ua.AUTH_KEY
-USER_ID = ua.USER_ID
+AUTH_KEY = 'auth_key'
 
 SWAG_AUTH_TYPE_FIELD = 'type'
 SWAG_AUTH_TYPE = 'apiKey'
@@ -73,7 +72,7 @@ authorizations = {
     AUTH_KEY: {
         SWAG_AUTH_TYPE_FIELD: SWAG_AUTH_TYPE,
         SWAG_AUTH_LOC_FIELD: SWAG_AUTH_LOC,
-        SWAG_AUTH_NM_FIELD: ua.AUTH_KEY
+        SWAG_AUTH_NM_FIELD: AUTH_KEY
     }
 }
 
@@ -90,8 +89,12 @@ REQ_API_FLDS = [ds.NAME, ds.DESCR, ds.DTYPE, ds.STYPE, ds.OUR_HDRS,
                 ds.API_RESP_HDRS, ds.COLS, ds.DATA]
 
 # Endpoint constants
-EMAIL = ua.EMAIL
-PASSWORD = ua.PASSWORD
+USER_ID = 'user_id'
+EMAIL = 'email'
+PASSWORD = 'password'
+FIRST_NAME = 'first_name'
+LAST_NAME = 'last_name'
+ORG = 'org'
 LIST = 'list'
 MAP = 'map'
 REFRESH = 'refresh'
@@ -354,9 +357,9 @@ class PayProvWebhook(frx.Resource):
 signup_fields = api.model('SignUp', {
     EMAIL: fields.String,
     PASSWORD: fields.String,
-    ua.FIRST_NAME: fields.String,
-    ua.LAST_NAME: fields.String,
-    ua.ORG: fields.String
+    FIRST_NAME: fields.String,
+    LAST_NAME: fields.String,
+    ORG: fields.String
 })
 
 
@@ -366,17 +369,17 @@ SAMPLE_PASSWORD = 'valid_password'
 SAMPLE_SIGNUP_FLDS = {
     EMAIL: 'valid_email@validurl.com',
     PASSWORD: SAMPLE_PASSWORD,
-    ua.FIRST_NAME: 'George',
-    ua.LAST_NAME: 'Stephanopolous',
-    ua.ORG: 'Your Company',
+    FIRST_NAME: 'George',
+    LAST_NAME: 'Stephanopolous',
+    ORG: 'Your Company',
 }
 
 
-def signup(req_json):
+def signup(email, passwd, fname, lname, org=None):
     """
     Little func to share with tests.
     """
-    return ua.signup(req_json)
+    return ua.signup(email, passwd, fname, lname, org=org)
 
 
 @account.route(f'/{LIST}')
@@ -384,7 +387,7 @@ class ListUsers(Resource):
     """
     This endpoint lists all our users.
     """
-    @api.doc(params={ua.AUTH_KEY: 'Authorization key'})
+    @api.doc(params={AUTH_KEY: 'Authorization key'})
     @api.response(HTTPStatus.OK, 'Success')
     @api.response(HTTPStatus.FORBIDDEN, 'Forbidden')
     def get(self):
@@ -405,11 +408,14 @@ class SignUp(Resource):
         """
         Create user and return an auth key.
         """
-        return signup(request.json)
+        args = request.json
+        auth_key = signup(args[EMAIL], args[PASSWORD], args[FIRST_NAME],
+                          args[LAST_NAME], args.get(ORG))
+        return {AUTH_KEY: auth_key}
 
 
 login_fields = api.model('Login', {
-    ua.EMAIL: fields.String,
+    EMAIL: fields.String,
     PASSWORD: fields.String
 })
 
@@ -424,8 +430,8 @@ class Login(Resource):
         """
         Login and return an auth key.
         """
-        if auth := ua.login(request.json):
-            return auth
+        if auth_key := ua.login(request.json[EMAIL], request.json[PASSWORD]):
+            return {AUTH_KEY: auth_key}
         else:
             raise wz.Unauthorized("Your email or password is invalid.")
 
@@ -447,14 +453,14 @@ class ReqPwReset(Resource):
         spr.send_pw_reset(tok, email, ua.PW_RESET_TOK_TTL.seconds // 60)
 
 
+NEW_PW = 'new_password'
+
+
 reset_pw_fields = api.model('ResetPassword', {
     USER_ID: fields.String,
-    ua.PW_RESET_TOK: fields.String,
-    ua.NEW_PW: fields.String,
+    PW_RESET_TOK: fields.String,
+    NEW_PW: fields.String,
 })
-
-
-NEW_PW = 'new_password'
 
 
 @account.route(RESET_PW)
@@ -763,7 +769,7 @@ class AddNewDataSource(Resource):
             raise wz.NotAcceptable(f'Data source initialization error: {err=}')
         # to_db should be wrapped into repo code!
         try:
-            ret = new_dsrc.to_db(pass_phrase=jdata[adder.AUTH_KEY])
+            ret = new_dsrc.to_db(pass_phrase=jdata[AUTH_KEY])
             if ret == adder.NO_PERMISSION:
                 raise wz.Forbidden("You don't have permission to "
                                    + "create this data source.")
