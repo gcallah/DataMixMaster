@@ -493,7 +493,12 @@ class IsValidKey(Resource):
         If the headers contain a valid key, responds with 200-OK;
         401-unauthorized otherwise.
         """
-        if not ua.is_valid_key(get_req_headers(request)):
+        hdrs = get_req_headers(request)
+        valid = False
+        if AUTH_KEY in hdrs:
+            print(hdrs[AUTH_KEY])
+            valid = ua.is_valid_key(hdrs[AUTH_KEY])
+        if not valid:
             raise wz.Unauthorized('Invalid login key')
 
 
