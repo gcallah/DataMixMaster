@@ -6,7 +6,7 @@ This file contains the tests for our app's endpoints.
 import copy
 import os
 from http import HTTPStatus
-from http.client import OK, NOT_FOUND, FORBIDDEN, NOT_ACCEPTABLE
+from http.client import OK, NOT_FOUND, FORBIDDEN, NOT_ACCEPTABLE, BAD_REQUEST
 import html5lib
 import csv
 import random
@@ -184,6 +184,11 @@ def test_get_date_range():
     assert end_date is None or tfmt.is_valid_date(end_date)
 
 
+def test_get_date_range_no_apis():
+    resp = TEST_CLIENT.get(f'{ep.DATE_RANGE_W_NS}?{API_IDS}=')
+    assert resp.status_code == BAD_REQUEST
+
+
 def test_list_users():
     """
     Test listing users.
@@ -346,6 +351,7 @@ def test_signup():
     resp = TEST_CLIENT.post(ep.SIGNUP_W_NS, json=args)
     assert resp.status_code == HTTPStatus.OK
     assert ep.AUTH_KEY in resp.json
+    assert isinstance(resp.json[ep.AUTH_KEY], str)
 
 
 def test_login_success():
@@ -361,6 +367,7 @@ def test_login_success():
     resp = TEST_CLIENT.post(ep.LOGIN_W_NS, json=login_flds)
     assert resp.status_code == HTTPStatus.OK
     assert ep.AUTH_KEY in resp.json
+    assert isinstance(resp.json[ep.AUTH_KEY], str)
 
 
 def test_login_failure():

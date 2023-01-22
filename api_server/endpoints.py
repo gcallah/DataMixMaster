@@ -882,7 +882,10 @@ class APIDates(Resource):
         args = acmn.get_args_from_req(request)
         earliest_start = None
         latest_end = None
-        for dsrc_id in args[prms.API_IDS].split(','):
+        dsrc_ids = args[prms.API_IDS]
+        if not dsrc_ids:
+            raise wz.BadRequest('No API IDs in date range request.')
+        for dsrc_id in dsrc_ids.split(','):
             start_date = dsrc_repo.get_ds_start_date(dsrc_id)
             if start_date is None:
                 continue
