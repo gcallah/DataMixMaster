@@ -62,6 +62,9 @@ app.config['RESTX_ERROR_404_HELP'] = False
 app.config['JSON_SORT_KEYS'] = False
 
 AUTH_KEY = 'auth_key'
+# Axios seems to reformat the auth key before sending, so we need the next
+# constant also:
+ALT_AUTH_KEY = 'Auth-Key'
 
 SWAG_AUTH_TYPE_FIELD = 'type'
 SWAG_AUTH_TYPE = 'apiKey'
@@ -486,6 +489,9 @@ class ResetPw(Resource):
 class IsValidKey(Resource):
     """
     Indicates whether the provided auth key is valid.
+    There is some trouble here with Axios reformatting the key name before
+    sending it.
+    That is why we have this funny business with the two dictionary keys.
     """
     @api.doc(security=AUTH_KEY)
     def get(self):
@@ -494,12 +500,20 @@ class IsValidKey(Resource):
         401-unauthorized otherwise.
         """
         hdrs = get_req_headers(request)
-        valid = False
+        print(hdrs)
+        auth_key = ''
         if AUTH_KEY in hdrs:
-            print(hdrs[AUTH_KEY])
-            valid = ua.is_valid_key(hdrs[AUTH_KEY])
+            auth_key = AUTH_KEY
+        elif ALT_AUTH_KEY in hdrs:
+            auth_key = ALT_AUTH_KEY
+        else:
+            raise wz.Unauthorized('Login key missing from headers.')
+        print(hdrs[auth_key])
+        valid = ua.is_valid_key(hdrs[auth_key])
         if not valid:
-            raise wz.Unauthorized('Invalid login key')
+            raise wz.Unauthorized(f'Invalid login key: {auth_key=}')
+        else:
+            return {AUTH_KEY: 'valid'}
 
 
 RECIP_EMAIL = 'recip_email'
