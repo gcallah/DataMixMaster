@@ -1074,7 +1074,7 @@ class SaveReport(Resource):
 RPT_DATA = 'rpt_data'
 
 
-@report.route(f'/{RETRIEVE}/<rpt_id>')
+@report.route(f'/{RETRIEVE}/<rpt_key>')
 class RetrieveReport(Resource):
     """
     retrieve a report.
@@ -1082,13 +1082,13 @@ class RetrieveReport(Resource):
     @api.response(HTTPStatus.OK, 'Success')
     @api.response(HTTPStatus.NOT_FOUND, 'Not Found')
     @api.response(HTTPStatus.BAD_REQUEST, 'Bad Request')
-    def get(self, rpt_id):
+    def get(self, rpt_key):
         """
         Retrieve a report.
         """
-        rpt_specs = rpts.fetch_rpt(rpt_id)
+        rpt_specs = rpts.fetch_rpt(rpt_key)
         if rpt_specs is None:
-            raise wz.NotFound(f'Report ID {rpt_id} is not in our DB.')
+            raise wz.NotFound(f'Report ID {rpt_key} is not in our DB.')
         try:
             args = acmn.get_args_from_str(rpt_specs[rpts.QRY_PARAMS])
         except ValueError as e:
