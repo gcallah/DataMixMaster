@@ -24,7 +24,8 @@ def validate_sections(sections: list):
 
 
 def create_rpt(qry_params: str, user: str, sections: list,
-               expire_date=None, rpt_text=None, rpt_title=None):
+               expire_date=None, rpt_text=None, rpt_title=None,
+               rpt_dest=None):
     rpt = {}
     # We will validate the query string with this:
     acmn.get_args_from_str(qry_params)  # will throw exception if invalid
