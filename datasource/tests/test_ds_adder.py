@@ -7,7 +7,7 @@ import pytest
 import datasource.ds_adder as adder
 
 BAD_SOURCE = "A very, very bad source!"
-A_KEY = 'Some key'
+A_PHRASE = 'Some phrase'
 
 
 def test_get_valid_sources():
@@ -34,15 +34,15 @@ def test_get_form_flds_bad_src():
         adder.get_form_flds(BAD_SOURCE)
 
 
-def test_extract_auth_key():
+def test_extract_pass_phrase():
     """
-    This function should remove the authorization key from the dictionary, and
+    This function should remove the pass phrase from the dictionary, and
     return it.
     """
     form_fields = {
         'name': 'Any name',
-        adder.AUTH_KEY: A_KEY
+        adder.PASS_PHRASE: A_PHRASE
     }
-    key = adder.extract_auth_key(form_fields)
-    assert key == A_KEY
-    assert adder.AUTH_KEY not in form_fields
+    phrase = adder.extract_pass_phrase(form_fields)
+    assert phrase == A_PHRASE
+    assert adder.PASS_PHRASE not in form_fields

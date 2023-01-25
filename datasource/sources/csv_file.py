@@ -61,7 +61,7 @@ class CsvFileSource(csvsrc.CsvSource):
         So we need to NOT put it in excludes.
         And 'auth_key' is private.
         """
-        return tjs.to_json(self, excludes=[dsrc.AUTH_KEY, dsrc.OBJ_ID_NM])
+        return tjs.to_json(self, excludes=[dsrc.PASS_PHRASE, dsrc.OBJ_ID_NM])
 
     def to_db(self, pass_phrase):
         """

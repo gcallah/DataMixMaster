@@ -197,7 +197,7 @@ def test_list_users():
     But the whole auth_key system must be designed, so fixing this
     will be part of that.
     """
-    url = f'{ep.USER_LIST_W_NS}?{ep.AUTH_KEY}=Come%20on%2C%20Beanie!'
+    url = f'{ep.USER_LIST_W_NS}?{ep.PASS_PHRASE}=Come%20on%2C%20Beanie!'
     resp = TEST_CLIENT.get(url)
     assert resp.status_code == OK
 

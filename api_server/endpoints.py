@@ -42,6 +42,7 @@ import data.users as usr
 import data.utils.api_summary as apisum
 
 import datasource.primary_key as pk
+import datasource.data_source as dsrc
 import datasource.ds_adder as adder
 import datasource.data_repos.data_repo as repo
 import datasource.data_repos.data_source_repo as dsrc_repo
@@ -75,6 +76,8 @@ authorizations = {
         SWAG_AUTH_NM_FIELD: AUTH_KEY
     }
 }
+
+PASS_PHRASE = dsrc.PASS_PHRASE
 
 CORS(app)
 api = Api(app, authorizations=authorizations)
@@ -387,12 +390,12 @@ class ListUsers(Resource):
     """
     This endpoint lists all our users.
     """
-    @api.doc(params={AUTH_KEY: 'Authorization key'})
+    @api.doc(params={PASS_PHRASE: 'Authorization key'})
     @api.response(HTTPStatus.OK, 'Success')
     @api.response(HTTPStatus.FORBIDDEN, 'Forbidden')
     def get(self):
         args = acmn.get_args_from_req(request)
-        if auth.phrase_ok(type(self).__name__, args.get(AUTH_KEY, '')):
+        if auth.phrase_ok(type(self).__name__, args.get(PASS_PHRASE, '')):
             return usr.list_users()
         else:
             raise wz.Forbidden('You are not allowed access to this feature.')
@@ -780,7 +783,7 @@ class AddNewDataSource(Resource):
             raise wz.NotAcceptable(f'Data source initialization error: {err=}')
         # to_db should be wrapped into repo code!
         try:
-            ret = new_dsrc.to_db(pass_phrase=jdata[AUTH_KEY])
+            ret = new_dsrc.to_db(pass_phrase=jdata[PASS_PHRASE])
             if ret == adder.NO_PERMISSION:
                 raise wz.Forbidden("You don't have permission to "
                                    + "create this data source.")

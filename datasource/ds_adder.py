@@ -34,7 +34,7 @@ SOURCE_MAP = {
 FORM_FLDS = 'form fields'
 FROM_JSON = 'from json'
 
-AUTH_KEY = dsrc.AUTH_KEY
+PASS_PHRASE = dsrc.PASS_PHRASE
 
 SOURCE_FUNCS = {
     FRED: {
@@ -90,10 +90,10 @@ def from_dict(source: str, flds: dict) -> list:
     return SOURCE_FUNCS[source][FROM_JSON](flds)
 
 
-def extract_auth_key(form_flds):
-    auth_key = form_flds[AUTH_KEY]
-    del form_flds[AUTH_KEY]
-    return auth_key
+def extract_pass_phrase(form_flds):
+    pass_phrase = form_flds[PASS_PHRASE]
+    del form_flds[PASS_PHRASE]
+    return pass_phrase
 
 
 def nb_interface():
@@ -108,7 +108,7 @@ def nb_interface():
         if isinstance(form_flds[fld], str):
             # allow newlines in input:
             form_flds[fld] = form_flds[fld].replace('\\n', '\n')
-    auth_key = extract_auth_key(form_flds)
+    auth_key = extract_pass_phrase(form_flds)
     new_dsrc = from_dict(source, form_flds)
     print(new_dsrc)
     y_n = input('If the data source looks OK, press "y".')

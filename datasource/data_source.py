@@ -48,7 +48,7 @@ STYPE = frq.STYPE
 CITE = 'cite'
 USER = 'user'
 DESCR = 'descr'
-AUTH_KEY = 'auth_key'
+PASS_PHRASE = 'pass_phrase'
 CREATOR = 'creator'
 ACTIVE = 'active'
 COLS = 'cols'
@@ -385,7 +385,7 @@ class DataSource():
         the DB!
         And 'auth_key' is private.
         """
-        return tjs.to_json(self, excludes=[DATA, AUTH_KEY, OBJ_ID_NM])
+        return tjs.to_json(self, excludes=[DATA, PASS_PHRASE, OBJ_ID_NM])
 
     def __getitem__(self, key):
         return self.flds[key]
@@ -449,8 +449,8 @@ class DataSource():
 
 DSRC_COMMON_FLDS = [
     {
-        ff.FLD_NM: AUTH_KEY,
-        ff.QSTN: 'Enter your authorization key',
+        ff.FLD_NM: PASS_PHRASE,
+        ff.QSTN: 'Enter your pass phrase',
         ff.INPUT_TYPE: ff.PASSWORD,
     },
     {
