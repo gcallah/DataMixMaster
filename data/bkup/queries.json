@@ -279,3 +279,11 @@
 {"_id":{"$oid":"63c9a287c7294f97ba7e088d"},"query":{"title":"None","api_ids":"CSVURL1576134195","fmt":"json","page":"None","freq":"1D","sort":"asc","missing-data":"REMOVE"},"date":"2023-01-19"}
 {"_id":{"$oid":"63c9a3d22aa31ce21deadde6"},"query":{"title":"None","api_ids":"CSVURL1576134195","fmt":"json","page":"None","freq":"1D","sort":"asc","missing-data":"REMOVE"},"date":"2023-01-19"}
 {"_id":{"$oid":"63cb0bbde21410e60071a27a"},"query":{"title":"None","api_ids":"BGD.IS.AIR.PSGR,IntrinioINTC","fmt":"json","page":"None","freq":"1D","sort":"asc","missing-data":"REMOVE"},"date":"2023-01-20"}
+{"_id":{"$oid":"63cffe9925d9320ff29bf2e5"},"query":{},"date":"2023-01-24"}
+{"_id":{"$oid":"63cffe99e7d2979d709bf2e5"},"query":{},"date":"2023-01-24"}
+{"_id":{"$oid":"63cfff11e7d2979d709bf2e6"},"query":{},"date":"2023-01-24"}
+{"_id":{"$oid":"63cfff1125d9320ff29bf2e6"},"query":{},"date":"2023-01-24"}
+{"_id":{"$oid":"63d0024ce7d2979d709bf2e7"},"query":{},"date":"2023-01-24"}
+{"_id":{"$oid":"63d0046625d9320ff29bf2e7"},"query":{},"date":"2023-01-24"}
+{"_id":{"$oid":"63d00488e7d2979d709bf2e8"},"query":{},"date":"2023-01-24"}
+{"_id":{"$oid":"63d004b7e7d2979d709bf2e9"},"query":{},"date":"2023-01-24"}
