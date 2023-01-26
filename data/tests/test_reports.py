@@ -79,6 +79,12 @@ def test_create_rpt_bad_expire(sample_sects):
                         expire_date='An invalid date!')
 
 
+def test_create_rpt_bad_rpt_dest(sample_sects):
+    with pytest.raises(ValueError):
+        rpts.create_rpt(TEST_QRY_PARAMS, GOOD_USER_ID, sample_sects,
+                        rpt_dest='An invalid report destination!')
+
+
 def test_create_rpt(sample_sects):
     ret = rpts.create_rpt(TEST_QRY_PARAMS, GOOD_USER_ID, sample_sects,
                           expire_date='2022/10/10')

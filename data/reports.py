@@ -5,6 +5,7 @@ import common.api_common as acmn
 import common.time_fmts as tfmt
 
 import data.db_connect as dbc
+import data.rpt_dest as rd
 import data.users as usr
 
 RPT_COLLECT = 'reports'
@@ -41,6 +42,12 @@ def create_rpt(qry_params: str, user: str, sections: list,
     rpt[RPT_TEXT] = rpt_text
     rpt[RPT_TITLE] = rpt_title
     rpt[SECTIONS] = validate_sections(sections)
+    # If we have a rpt_dest, it must be in our db!
+    if rpt_dest:
+        if not rd.rpt_dest_exists(rpt_dest):
+            raise ValueError(f'{rpt_dest} is not in the DB')
+        else:
+            rpt[rd.DEST_NM] = rpt_dest
     db_nm = dbc.setup_connection(dbc.API_DB)
     return dbc.insert_doc(db_nm, RPT_COLLECT, rpt)
 

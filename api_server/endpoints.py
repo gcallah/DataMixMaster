@@ -37,6 +37,7 @@ import data.domain as dom
 import data.freq as frq
 import data.queries as qrys
 import data.reports as rpts
+import data.rpt_dest as rd
 import data.time_series as ts
 import data.users as usr
 import data.utils.api_summary as apisum
@@ -85,13 +86,14 @@ api = Api(app, authorizations=authorizations)
 DEF_PORT = 8000
 LOCAL_HOST = '127.0.0.1'
 
-ENDPOINT_STR = "Available endpoints"
 PROJ_DIR = os.getenv('PROJ_DIR', default='')
 
 REQ_API_FLDS = [ds.NAME, ds.DESCR, ds.DTYPE, ds.STYPE, ds.OUR_HDRS,
                 ds.API_RESP_HDRS, ds.COLS, ds.DATA]
 
 # Endpoint constants
+ENDPOINT_STR = 'Available endpoints'
+RPT_DEST_STR = 'Report destinations'
 USER_ID = 'user_id'
 EMAIL = 'email'
 PASSWORD = 'password'
@@ -115,6 +117,7 @@ LOGIN = '/login'
 PW_RESET_TOK = '/pw_reset_token'
 RESET_PW = '/reset_pw'
 VALID_KEY = '/valid_key'
+RPT_DESTS = '/rpt_dests'
 RPT_RECIPS = usr.RPT_RECIPS
 ADD_RECIP = f'/{RPT_RECIPS}/{ADD}'
 REPLACE_RECIPS = f'/{RPT_RECIPS}/{REPLACE}'
@@ -159,6 +162,7 @@ api_types = Namespace(API_TYPES, 'API type info')
 api.add_namespace(api_types)
 account = Namespace(ACCOUNT, 'User Accounts')
 api.add_namespace(account)
+# dashboards defunct for now!
 # dashboard = Namespace('dashboard', 'Dashboards')
 # api.add_namespace(dashboard)
 add_api = Namespace(ADD_API, 'Adding APIs')
@@ -183,6 +187,7 @@ VALID_KEY_W_NS = f'/{ACCOUNT}{VALID_KEY}'
 ADD_RECIP_W_NS = f'/{ACCOUNT}/{RPT_RECIPS}/{ADD}'
 REPLACE_RECIPS_W_NS = f'/{ACCOUNT}/{RPT_RECIPS}/{REPLACE}'
 LIST_RECIP_W_NS = f'/{ACCOUNT}/{RPT_RECIPS}/{LIST}'
+LIST_RPT_DESTS_W_NS = f'/{ACCOUNT}/{RPT_DESTS}/{LIST}'
 CREATE_RPT_W_NS = f'/{REPORT}/{CREATE}'
 SAVE_RPT_W_NS = f'/{REPORT}/{SAVE}'
 RETRIEVE_RPT_W_NS = f'/{REPORT}/{RETRIEVE}'
@@ -214,6 +219,7 @@ ENDPOINTS_MAP = {
     'AddRecip': ADD_RECIP_W_NS,
     'ReplaceRecip': REPLACE_RECIPS_W_NS,
     'ListRecips': LIST_RECIP_W_NS,
+    'RptDests': LIST_RPT_DESTS_W_NS,
     'ResetTok': PW_RESET_TOK_W_NS,
     'ResetPW': RESET_PW_W_NS,
     'STypes': f'{STYPES_W_NS}/{MAP}',
@@ -1095,6 +1101,22 @@ class RetrieveReport(Resource):
                rpts.SECTIONS: rpt_specs.get(rpts.SECTIONS),
                RPT_DATA: ret_data, }
         return ret
+
+
+@report.route(f'{RPT_DESTS}/{LIST}')
+class ListRptDests(Resource):
+    """
+    List possible report destinations.
+    """
+    @api.response(HTTPStatus.OK, 'Success')
+    @api.response(HTTPStatus.NOT_FOUND, 'Not Found')
+    @api.response(HTTPStatus.BAD_REQUEST, 'Bad Request')
+    def get(self):
+        """
+        List possible report destinations.
+        """
+        dests = rd.fetch_rpt_dests()
+        return {RPT_DEST_STR: dests}
 
 
 RPT_FORM = 'Report form'
