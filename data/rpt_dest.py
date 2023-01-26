@@ -23,6 +23,16 @@ def create_rpt_dest(dest_nm: str, auth_users):
     return dbc.insert_doc(db_nm, RPT_DEST_COLLECT, rpt_dest)
 
 
+def fetch_rpt_dests():
+    db_nm = dbc.setup_connection(dbc.API_DB)
+    raw_rpt_dest_list = dbc.fetch_all(db_nm, RPT_DEST_COLLECT,
+                                      sort=dbc.ASC, sort_fld=DEST_NM)
+    rpt_dest_list = []
+    for dest in raw_rpt_dest_list:
+        rpt_dest_list.append(dest[DEST_NM])
+    return rpt_dest_list
+
+
 def fetch_rpt_dest(dest_nm: str):
     """
     dest_nm must be unique in our db, so we can fetch a unique

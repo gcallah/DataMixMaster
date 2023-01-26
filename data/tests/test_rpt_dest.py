@@ -58,6 +58,14 @@ def test_create_rpt_dest_bad_type():
         rd.create_rpt_dest(TEST_DEST, {'users': TEST_USER})
 
 
+def test_fetch_rpt_dests(a_rpt_dest):
+    assert len(rd.fetch_rpt_dests()) >= 1
+
+
 def test_rpt_dest_fetch(a_rpt_dest):
     assert rd.fetch_rpt_dest(TEST_DEST) is not None
+
+
+def test_rpt_dest_fetch_not_there():
+    assert rd.fetch_rpt_dest('Bad destination name!') is None
 
