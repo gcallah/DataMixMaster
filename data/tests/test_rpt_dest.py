@@ -27,10 +27,23 @@ def a_rpt_dest():
     dbc.del_one(db_nm, rd.RPT_DEST_COLLECT, filters=TEST_RPT_DEST)
 
 
+def test_rpt_dest_exists(a_rpt_dest):
+    assert rd.rpt_dest_exists(TEST_DEST)
+
+
+def test_rpt_dest_not_exists(a_rpt_dest):
+    assert not rd.rpt_dest_exists('Not a good report destination!')
+
+
 def test_create_rpt_dest():
     ret = rd.create_rpt_dest(TEST_DEST, TEST_USER)
     assert ret is not None
     dbc.del_one(db_nm, rd.RPT_DEST_COLLECT, filters=TEST_RPT_DEST)
+
+
+def test_create_dup_rpt_dest(a_rpt_dest):
+    with pytest.raises(ValueError):
+        rd.create_rpt_dest(TEST_DEST, TEST_USER)
 
 
 def test_rpt_dest_fetch(a_rpt_dest):
