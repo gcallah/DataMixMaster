@@ -8,11 +8,15 @@ import data.db_connect as dbc
 
 RPT_DEST_COLLECT = 'report_destinations'
 DEST_NM = 'dest_nm'
-AUTH_USER = 'auth_user'
+AUTH_USERS = 'auth_users'
 
 
-def create_rpt_dest(dest_nm: str, auth_user: str):
-    rpt_dest = {DEST_NM: dest_nm, AUTH_USER: auth_user}
+def create_rpt_dest(dest_nm: str, auth_users):
+    if isinstance(auth_users, str):
+        auth_users = [auth_users]
+    elif not isinstance(auth_users, list):
+        raise TypeError(f'Bad auth_users type: {type(auth_users)}')
+    rpt_dest = {DEST_NM: dest_nm, AUTH_USERS: auth_users}
     db_nm = dbc.setup_connection(dbc.API_DB)
     if rpt_dest_exists(dest_nm):
         raise ValueError(f'{dest_nm} already exists in {RPT_DEST_COLLECT}')
