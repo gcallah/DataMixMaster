@@ -51,14 +51,19 @@ def create_rpt(qry_params: str, user: str, sections: list,
     if rpt_dest:
         if not rd.rpt_dest_exists(rpt_dest):
             raise ValueError(f'{rpt_dest} is not in the DB')
+        elif not rd.is_valid_user(rpt_dest, user):
+            raise PermissionError(f'{user} does not have permission '
+                                  + 'to save {rpt_dest}')
         else:
             rpt[rd.DEST_NM] = rpt_dest
             # And we update, not insert, cause we want only one
             # of these! But set `upsert = True` in case it is the first
             # save
-            return dbc.update_doc(db_nm, RPT_COLLECT,
-                                  {rd.DEST_NM: rpt_dest},
-                                  rpt, upsert=True)
+            ret = dbc.update_doc(db_nm, RPT_COLLECT,
+                                 {rd.DEST_NM: rpt_dest},
+                                 rpt, upsert=True)
+            print(f'{ret=}')
+            return ret.modified_count
     else:
         return dbc.insert_doc(db_nm, RPT_COLLECT, rpt)
 
@@ -72,14 +77,17 @@ def get_rpt_id(rpt: dict):
     return rpt[str(RPT_ID)]
 
 
-def fetch_rpt(rpt_id: str):
+def fetch_rpt(rpt_key: str):
     """
-    rpt_id must be unique in our db, so we can fetch a unique
-    record based on just rpt_id.
+    rpt_key must be unique in our db, so we can fetch a unique
+    record based on just rpt_key.
     """
     db_nm = dbc.setup_connection(dbc.API_DB)
     try:
-        return dbc.fetch_by_id(db_nm, RPT_COLLECT, rpt_id)
+        if rd.rpt_dest_exists(rpt_key):
+            return dbc.fetch_one(db_nm, RPT_COLLECT, {RPT_DEST: rpt_key})
+        else:
+            return dbc.fetch_by_id(db_nm, RPT_COLLECT, rpt_key)
     except Exception as err:
         print(err)
         return None

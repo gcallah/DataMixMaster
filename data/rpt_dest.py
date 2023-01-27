@@ -54,6 +54,6 @@ def rpt_dest_exists(dest_nm: str):
     return fetch_rpt_dest(dest_nm) is not None
 
 
-def is_valid_rpt_dest_user(dest_nm: str, user: str):
+def is_valid_user(dest_nm: str, user: str):
     rpt_dest = fetch_rpt_dest(dest_nm)
     return user in rpt_dest[AUTH_USERS]

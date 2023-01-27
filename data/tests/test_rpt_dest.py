@@ -70,5 +70,9 @@ def test_rpt_dest_fetch_not_there():
     assert rd.fetch_rpt_dest('Bad destination name!') is None
 
 
-def test_is_valid_rpt_dest_user(a_rpt_dest):
-    assert rd.is_valid_rpt_dest_user(TEST_DEST, TEST_USER)
+def test_is_valid_user(a_rpt_dest):
+    assert rd.is_valid_user(TEST_DEST, TEST_USER)
+
+
+def test_is_not_valid_user(a_rpt_dest):
+    assert not rd.is_valid_user(TEST_DEST, 'NotARealUser@fake.com')
