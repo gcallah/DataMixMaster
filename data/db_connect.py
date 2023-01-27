@@ -254,9 +254,9 @@ def update_fld(db_nm, collect_nm, filters, fld_nm, fld_val):
                               upsert=False)
 
 
-def update_doc(db_nm, collect_nm, filters, update_dict):
+def update_doc(db_nm, collect_nm, filters, update_dict, upsert=False):
     collect = get_collect(db_nm, collect_nm)
-    return collect.update_one(filters, {'$set': update_dict}, upsert=False)
+    return collect.update_one(filters, {'$set': update_dict}, upsert=upsert)
 
 
 def search_collection(db_nm, collect_nm, fld_nm, regex, active=False):

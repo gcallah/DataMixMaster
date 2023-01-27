@@ -6,7 +6,7 @@ export LOCAL_MONGO=1
 BKUP_DIR=bkup
 IMP=/usr/local/bin/mongoimport
 
-declare -a APICollections=("categories" "APIs" "countries" "states" "api_stats" "queries" "reports")
+declare -a APICollections=("categories" "APIs" "countries" "states" "api_stats" "queries" "reports" "report_destinations")
 declare -a UserCollections=("auth_keys" "users")
 declare -a TimeSeriesCollections=("time_series")
 

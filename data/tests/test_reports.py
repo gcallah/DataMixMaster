@@ -111,6 +111,23 @@ def test_create_rpt_otiose_section():
                 filters={rpts.QRY_PARAMS: TEST_RPT[rpts.QRY_PARAMS]})
 
 
+def test_create_rpt_w_bad_dest(sample_sects):
+    dest = 'Not a good destination!'
+    with pytest.raises(ValueError):
+        rpts.create_rpt(TEST_QRY_PARAMS, GOOD_USER_ID, sample_sects,
+                        rpt_dest=dest)
+
+
+def test_create_rpt_w_good_dest(sample_sects):
+    """
+    We will just use the first destination returned by fetch_rpt_dests.
+    """
+    dests = rpts.fetch_rpt_dests()
+    ret = rpts.create_rpt(TEST_QRY_PARAMS, GOOD_USER_ID, sample_sects,
+                          rpt_dest=dests[0])
+    assert ret is not None
+
+
 def test_fetch_rpt(a_rpt):
     rec1 = dbc.fetch_one(db_nm, rpts.RPT_COLLECT)
     rpt_id = rpts.get_rpt_id(rec1)

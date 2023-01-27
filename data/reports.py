@@ -17,7 +17,10 @@ CREATE_DATE = 'create_date'
 EXPIRE_DATE = 'expire_date'
 QRY_PARAMS = 'qry_params'
 SECTIONS = 'sections'
+
+# hide the rd module from the outside world:
 RPT_DEST = rd.DEST_NM
+fetch_rpt_dests = rd.fetch_rpt_dests
 
 
 def create_sections(sections: list):
@@ -28,6 +31,7 @@ def create_sections(sections: list):
 def create_rpt(qry_params: str, user: str, sections: list,
                exp_date=None, rpt_text=None, rpt_title=None,
                rpt_dest=None):
+    db_nm = dbc.setup_connection(dbc.API_DB)
     rpt = {}
     # We will validate the query string with this:
     acmn.get_args_from_str(qry_params)  # will throw exception if invalid
@@ -49,8 +53,14 @@ def create_rpt(qry_params: str, user: str, sections: list,
             raise ValueError(f'{rpt_dest} is not in the DB')
         else:
             rpt[rd.DEST_NM] = rpt_dest
-    db_nm = dbc.setup_connection(dbc.API_DB)
-    return dbc.insert_doc(db_nm, RPT_COLLECT, rpt)
+            # And we update, not insert, cause we want only one
+            # of these! But set `upsert = True` in case it is the first
+            # save
+            return dbc.update_doc(db_nm, RPT_COLLECT,
+                                  {rd.DEST_NM: rpt_dest},
+                                  rpt, upsert=True)
+    else:
+        return dbc.insert_doc(db_nm, RPT_COLLECT, rpt)
 
 
 def del_rpt(rpt_id: str):
