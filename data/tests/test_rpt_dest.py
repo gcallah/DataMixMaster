@@ -69,3 +69,6 @@ def test_rpt_dest_fetch(a_rpt_dest):
 def test_rpt_dest_fetch_not_there():
     assert rd.fetch_rpt_dest('Bad destination name!') is None
 
+
+def test_is_valid_rpt_dest_user(a_rpt_dest):
+    assert rd.is_valid_rpt_dest_user(TEST_DEST, TEST_USER)

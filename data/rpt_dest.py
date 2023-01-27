@@ -52,3 +52,8 @@ def rpt_dest_exists(dest_nm: str):
     Don't need db connect, since the fetch does that for us.
     """
     return fetch_rpt_dest(dest_nm) is not None
+
+
+def is_valid_rpt_dest_user(dest_nm: str, user: str):
+    rpt_dest = fetch_rpt_dest(dest_nm)
+    return user in rpt_dest[AUTH_USERS]
