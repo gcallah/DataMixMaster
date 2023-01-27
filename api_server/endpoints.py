@@ -1045,6 +1045,7 @@ save_rpt_fields = api.model('Save report', {
     rpts.EXPIRE_DATE: fields.String,
     rpts.RPT_TEXT: fields.String,
     rpts.RPT_TITLE: fields.String,
+    rpts.RPT_DEST: fields.String,
 })
 
 
@@ -1065,9 +1066,10 @@ class SaveReport(Resource):
             return rpts.create_rpt(prms[rpts.QRY_PARAMS],
                                    prms[rpts.USER],
                                    prms[rpts.SECTIONS],
-                                   prms.get(rpts.EXPIRE_DATE, None),
-                                   prms.get(rpts.RPT_TEXT, ''),
-                                   prms.get(rpts.RPT_TITLE, ''))
+                                   exp_date=prms.get(rpts.EXPIRE_DATE, None),
+                                   rpt_text=prms.get(rpts.RPT_TEXT, ''),
+                                   rpt_title=prms.get(rpts.RPT_TITLE, ''),
+                                   rpt_dest=prms.get(rpts.RPT_DEST, ''))
         except ValueError as err:
             raise wz.NotAcceptable(f'Save report error: {err=}')
 

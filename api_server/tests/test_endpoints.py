@@ -284,7 +284,7 @@ def test_save_report():
         rpts.SECTIONS: rpts.GOOD_SECTIONS
     }
     resp = TEST_CLIENT.post(ep.SAVE_RPT_W_NS, json=rpt_flds)
-    assert resp.status_code == HTTPStatus.OK
+    assert resp.status_code == OK
 
 
 GOOD_RPT_QRY = 'api_ids=200'
@@ -305,7 +305,7 @@ def test_retrieve_report(good_rpt_id):
     Can we successfully retrieve a report we have saved?
     """
     resp = TEST_CLIENT.get(f'{ep.RETRIEVE_RPT_W_NS}/{good_rpt_id}')
-    assert resp.status_code == HTTPStatus.OK
+    assert resp.status_code == OK
 
 
 def test_retrieve_report_bad_id():
@@ -313,7 +313,7 @@ def test_retrieve_report_bad_id():
     Can we successfully retrieve a report we have saved?
     """
     resp = TEST_CLIENT.get(f'{ep.RETRIEVE_RPT_W_NS}/{BAD_ID}')
-    assert resp.status_code == HTTPStatus.NOT_FOUND
+    assert resp.status_code == NOT_FOUND
 
 
 # big enough we're never going to get it twice in our lives:
@@ -349,7 +349,7 @@ def test_signup():
     email = gen_email()
     args[ep.EMAIL] = email
     resp = TEST_CLIENT.post(ep.SIGNUP_W_NS, json=args)
-    assert resp.status_code == HTTPStatus.OK
+    assert resp.status_code == OK
     assert ep.AUTH_KEY in resp.json
     assert isinstance(resp.json[ep.AUTH_KEY], str)
 
@@ -365,7 +365,7 @@ def test_login_success():
         ep.PASSWORD: ep.SAMPLE_PASSWORD,
     }
     resp = TEST_CLIENT.post(ep.LOGIN_W_NS, json=login_flds)
-    assert resp.status_code == HTTPStatus.OK
+    assert resp.status_code == OK
     assert ep.AUTH_KEY in resp.json
     assert isinstance(resp.json[ep.AUTH_KEY], str)
 

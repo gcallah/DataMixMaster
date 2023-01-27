@@ -18,9 +18,14 @@ TEST_RPT = {
     rpts.EXPIRE_DATE: None,
 }
 
+OTIOSE = 'otiose'
+
 SAMPLE_SECT = {rpts.NAME: rpts.GRAPH, rpts.TEXT: 'Yo graph!',
                rpts.ENABLED: True}
 SAMPLE_SECTS = [SAMPLE_SECT]
+SAMPLE_SECT_W_EXTRA = {rpts.NAME: rpts.GRAPH, rpts.TEXT: 'Yo graph!',
+                       rpts.ENABLED: True, OTIOSE: 'Not needed'}
+SAMPLE_SECTS_W_EXTRA = [SAMPLE_SECT_W_EXTRA]
 
 # We can do this globally here because it's not running on the server.
 db_nm = dbc.setup_connection(dbc.API_DB)
@@ -76,7 +81,7 @@ def test_create_rpt_bad_user(sample_sects):
 def test_create_rpt_bad_expire(sample_sects):
     with pytest.raises(ValueError):
         rpts.create_rpt(TEST_QRY_PARAMS, GOOD_USER_ID, sample_sects,
-                        expire_date='An invalid date!')
+                        exp_date='An invalid date!')
 
 
 def test_create_rpt_bad_rpt_dest(sample_sects):
@@ -87,16 +92,29 @@ def test_create_rpt_bad_rpt_dest(sample_sects):
 
 def test_create_rpt(sample_sects):
     ret = rpts.create_rpt(TEST_QRY_PARAMS, GOOD_USER_ID, sample_sects,
-                          expire_date='2022/10/10')
+                          exp_date='2022/10/10')
     assert ret is not None
+    dbc.del_one(db_nm, rpts.RPT_COLLECT,
+                filters={rpts.QRY_PARAMS: TEST_RPT[rpts.QRY_PARAMS]})
+
+
+def test_create_rpt_otiose_section():
+    """
+    Test we don't store sections that aren't valid.
+    """
+    rpt_id = rpts.create_rpt(TEST_QRY_PARAMS,
+                             GOOD_USER_ID, SAMPLE_SECTS_W_EXTRA,
+                             exp_date='2022/10/10')
+    rpt = rpts.fetch_rpt(rpt_id)
+    assert not rpts.is_section_in_rpt(rpt, OTIOSE)
     dbc.del_one(db_nm, rpts.RPT_COLLECT,
                 filters={rpts.QRY_PARAMS: TEST_RPT[rpts.QRY_PARAMS]})
 
 
 def test_fetch_rpt(a_rpt):
     rec1 = dbc.fetch_one(db_nm, rpts.RPT_COLLECT)
-    rec_id = rpts.get_rpt_id(rec1)
-    rec2 = rpts.fetch_rpt(rec_id)
+    rpt_id = rpts.get_rpt_id(rec1)
+    rec2 = rpts.fetch_rpt(rpt_id)
     assert rec1 == rec2
 
 
@@ -155,5 +173,5 @@ def test_get_sections(rpt_sections):
     assert len(ret) > 0
 
 
-def test_validate_sections(sample_sects):
-    assert rpts.validate_sections(sample_sects) == sample_sects
+def test_create_sections(sample_sects):
+    assert rpts.create_sections(sample_sects) == sample_sects

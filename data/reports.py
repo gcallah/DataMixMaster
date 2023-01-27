@@ -17,15 +17,16 @@ CREATE_DATE = 'create_date'
 EXPIRE_DATE = 'expire_date'
 QRY_PARAMS = 'qry_params'
 SECTIONS = 'sections'
+RPT_DEST = rd.DEST_NM
 
 
-def validate_sections(sections: list):
+def create_sections(sections: list):
     sects_obj = RptSections(sections)
     return sects_obj.get_sections()
 
 
 def create_rpt(qry_params: str, user: str, sections: list,
-               expire_date=None, rpt_text=None, rpt_title=None,
+               exp_date=None, rpt_text=None, rpt_title=None,
                rpt_dest=None):
     rpt = {}
     # We will validate the query string with this:
@@ -36,12 +37,12 @@ def create_rpt(qry_params: str, user: str, sections: list,
     rpt[USER] = user
     rpt[CREATE_DATE] = tfmt.get_today()
     # If we have an expire_date, it must be a date!
-    if expire_date and not tfmt.is_valid_date(expire_date):
-        raise ValueError(f'Invalid {expire_date=}')
-    rpt[EXPIRE_DATE] = expire_date
+    if exp_date and not tfmt.is_valid_date(exp_date):
+        raise ValueError(f'Invalid {exp_date=}')
+    rpt[EXPIRE_DATE] = exp_date
     rpt[RPT_TEXT] = rpt_text
     rpt[RPT_TITLE] = rpt_title
-    rpt[SECTIONS] = validate_sections(sections)
+    rpt[SECTIONS] = create_sections(sections)
     # If we have a rpt_dest, it must be in our db!
     if rpt_dest:
         if not rd.rpt_dest_exists(rpt_dest):
@@ -74,6 +75,18 @@ def fetch_rpt(rpt_id: str):
         return None
 
 
+def get_rpt_sections(rpt):
+    return rpt[SECTIONS]
+
+
+def is_section_in_rpt(rpt, sect_nm):
+    sections = get_rpt_sections(rpt)
+    for section in sections:
+        if section[NAME] == sect_nm:
+            return True
+    return False
+
+
 def rpt_exists(rpt_id: str):
     """
     Is this email already in the user DB?
@@ -100,7 +113,8 @@ GRAPH = 'Graph'
 DATA_TABLE = 'Data Table'
 STAT_SUMM = 'Statistical Summary'
 CORR = 'Correlations'
-SECT_NAMES = [GRAPH, DATA_TABLE, STAT_SUMM, CORR]
+HIGHER_MOMENTS = 'Higher Moments'
+SECT_NAMES = [GRAPH, DATA_TABLE, STAT_SUMM, CORR, HIGHER_MOMENTS]
 
 # We only need one section for sections to be valid.
 GOOD_SECTIONS = [
@@ -124,6 +138,7 @@ class RptSections:
         if not sects_in_order:
             raise ValueError('At least one section must be passed to '
                              'make a report.')
+        remove_sects = []
         for sect in sects_in_order:
             for fld in MAND_FLDS:
                 if fld not in sect:
@@ -131,6 +146,10 @@ class RptSections:
                                      'from report sections.')
             if fld == ENABLED and not isinstance(sect[fld], bool):
                 raise TypeError('Enabled must be a bool.')
+            if not is_valid_sect_name(sect[NAME]):
+                remove_sects.append(sect)
+        for bad_sect in remove_sects:
+            sects_in_order.remove(bad_sect)
         self.sections = sects_in_order
 
     def get_sections(self):
