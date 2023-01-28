@@ -289,7 +289,8 @@ def test_save_report():
 
 GOOD_RPT_QRY = 'api_ids=200'
 GOOD_RPT_EMAIL = 'gcallah@mac.com'
-BAD_ID = '000000000000'
+# A Mongo ID must be 24 characters:
+BAD_ID = '000000000000000000000000'
 
 
 @pytest.fixture(scope='function')

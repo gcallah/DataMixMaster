@@ -62,7 +62,6 @@ def create_rpt(qry_params: str, user: str, sections: list,
             ret = dbc.update_doc(db_nm, RPT_COLLECT,
                                  {rd.DEST_NM: rpt_dest},
                                  rpt, upsert=True)
-            print(f'{ret=}')
             return ret.modified_count
     else:
         return dbc.insert_doc(db_nm, RPT_COLLECT, rpt)
@@ -83,14 +82,10 @@ def fetch_rpt(rpt_key: str):
     record based on just rpt_key.
     """
     db_nm = dbc.setup_connection(dbc.API_DB)
-    try:
-        if rd.rpt_dest_exists(rpt_key):
-            return dbc.fetch_one(db_nm, RPT_COLLECT, {RPT_DEST: rpt_key})
-        else:
-            return dbc.fetch_by_id(db_nm, RPT_COLLECT, rpt_key)
-    except Exception as err:
-        print(err)
-        return None
+    if rd.rpt_dest_exists(rpt_key):
+        return dbc.fetch_one(db_nm, RPT_COLLECT, {RPT_DEST: rpt_key})
+    else:
+        return dbc.fetch_by_id(db_nm, RPT_COLLECT, rpt_key)
 
 
 def get_rpt_sections(rpt):
@@ -99,6 +94,7 @@ def get_rpt_sections(rpt):
 
 def is_section_in_rpt(rpt, sect_nm):
     sections = get_rpt_sections(rpt)
+    print(f'{sections =}')
     for section in sections:
         if section[NAME] == sect_nm:
             return True
