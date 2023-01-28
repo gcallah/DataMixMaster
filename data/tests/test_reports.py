@@ -126,7 +126,7 @@ def test_create_rpt(sample_sects):
                 filters={rpts.QRY_PARAMS: TEST_RPT[rpts.QRY_PARAMS]})
 
 
-@pytest.mark.skip('Test is flakey: must debug!')
+# @pytest.mark.skip('Test is flakey: must debug!')
 def test_is_section_in_rpt(a_rpt):
     rec = fetch_a_rpt()
     print(f'{rec =}')
@@ -176,6 +176,7 @@ def test_fetch_rpt(a_rpt):
 
 
 def test_fetch_report_by_dest_nm(good_dest):
+    print(f'{good_dest=}')
     assert rpts.fetch_rpt(good_dest) is not None
 
 

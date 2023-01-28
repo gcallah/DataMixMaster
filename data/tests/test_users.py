@@ -10,6 +10,9 @@ import pytest
 import data.db_connect as dbc
 import data.users as usr
 
+TEST_EMAIL = 'test1729@koukoudata.com'
+# KNOWN_TEST_USER is for tests not using a fixture:
+# should be gradually eliminated.
 KNOWN_TEST_USER = 'test999@koukoudata.com'
 GARBAGE_TEST_USER = 'suhdfhjgfh'  # not even valid email addr!
 GIANT_INT = 10 ** 20
@@ -30,13 +33,36 @@ def gen_new_user_email():
             + EMAIL_SUFFIX)
 
 
-def test_user_exists():
-    usr.del_user(KNOWN_TEST_USER)
-    usr.create_user(KNOWN_TEST_USER, TEST_FN, TEST_LN, VALID_PASSWD,
-                    TEST_SALT, TEST_ORG)
-    assert(usr.user_exists(KNOWN_TEST_USER))
-    assert(usr.user_exists(GARBAGE_TEST_USER) == False)
-    usr.del_user(KNOWN_TEST_USER)
+@pytest.fixture(scope='function')
+def a_user():
+    usr.create_user(TEST_EMAIL, TEST_FN, TEST_LN, VALID_PASSWD, TEST_SALT)
+    yield
+    usr.del_user(TEST_EMAIL)
+
+
+def test_list_users():
+    users = usr.list_users()
+    assert isinstance(users, list)
+    assert len(users) > 0
+
+
+def test_get_user_key(a_user):
+    key = usr.get_user_key(TEST_EMAIL)
+    assert key is not None
+    assert isinstance(key, str)
+
+
+def test_get_bad_user_key():
+    key = usr.get_user_key(GARBAGE_TEST_USER)
+    assert key is None
+
+
+def test_user_exists(a_user):
+    assert usr.user_exists(TEST_EMAIL)
+
+
+def test_user_not_exists(a_user):
+    assert not usr.user_exists(GARBAGE_TEST_USER)
 
 
 def test_create_user():

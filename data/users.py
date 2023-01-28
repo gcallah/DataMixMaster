@@ -70,11 +70,11 @@ def fetch_user_by_key(key):
 
 
 def create_user(email: str, firstname: str, lastname: str,
-                passwd: str, salt: str, org: str):
+                passwd: str, salt: str, org: str = None):
     """
     Creates a new user.
     If the user email exists, return USER_EXISTS.
-    Otherwise, return SUCCESS
+    Otherwise, return the new user's id.
     """
     db_nm = dbc.setup_connection(dbc.USER_DB)
     if user_exists(email):
@@ -124,15 +124,15 @@ def user_exists(user_id: str):
 
 def get_user_key(user_id: str):
     """
-    Return a key this user can use to "stay logged in."
-    (Whatever the app decides that means.)
+    Return a (string) key this user can use to "stay logged in."
+    (Whatever an app decides that means.)
     Return None if bad credentials.
     """
     user = fetch_user(user_id)
     if user:
-        return user.get(KEY, "")
+        return user.get(KEY, None)
     else:
-        return ''
+        return None
 
 
 def add_login(user_id: str):
