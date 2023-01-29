@@ -10,7 +10,7 @@
 {"_id":{"$oid":"6397ec903551f8df07eaac59"},"API_ID":"ALB.EN.ATM.PM25.MC.M3","fetches":10,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"6397ecc38d50cfe1beeaac54"},"API_ID":"125","fetches":4,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"6397ecc48d50cfe1beeaac55"},"API_ID":"ARG.EN.POP.DNST","fetches":1,"errors":0,"consec_errors":0}
-{"_id":{"$oid":"6397ecd58d50cfe1beeaac56"},"API_ID":"AFG.AG.PRD.CREL.MT","fetches":4,"errors":0,"consec_errors":0}
+{"_id":{"$oid":"6397ecd58d50cfe1beeaac56"},"API_ID":"AFG.AG.PRD.CREL.MT","fetches":5,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"6397ecde3551f8df07eaac5a"},"API_ID":"132","fetches":10,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"6397ecde3551f8df07eaac5b"},"API_ID":"RBARBIS","fetches":3,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"6397eda83551f8df07eaac5c"},"API_ID":"BGD.NE.GDI.STKB.CD","fetches":16,"errors":0,"consec_errors":0}
@@ -20,7 +20,7 @@
 {"_id":{"$oid":"6397f0e73551f8df07eaac5f"},"API_ID":"A191RP1Q027SBEA","fetches":1,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"6397f0ed3551f8df07eaac60"},"API_ID":"ARG.PV.EST","fetches":1,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"6397f0f63551f8df07eaac61"},"API_ID":"DTBNVXDFBANA","fetches":1,"errors":0,"consec_errors":0}
-{"_id":{"$oid":"6397f0fc8d50cfe1beeaac58"},"API_ID":"AFG.EG.ELC.ACCS.ZS","fetches":1,"errors":0,"consec_errors":0}
+{"_id":{"$oid":"6397f0fc8d50cfe1beeaac58"},"API_ID":"AFG.EG.ELC.ACCS.ZS","fetches":2,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"6399fdfb6edc1ece2c4d38ec"},"API_ID":"AFG.AG.LND.AGRI.K2","fetches":36,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"6399fdfb6edc1ece2c4d38ed"},"API_ID":"AFG.AG.AGR.TRAC.NO","fetches":21,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"639aa3116edc1ece2c4d38f0"},"API_ID":"AUS.EN.CLC.HEAT.XD","fetches":7,"errors":0,"consec_errors":0}
@@ -154,7 +154,7 @@
 {"_id":{"$oid":"63b902deb31a6c9a14dd2c49"},"API_ID":"A25SVS","fetches":1,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"63b90e479b01376bf8f2e6dc"},"API_ID":"ILCHEMMANNGSP","fetches":1,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"63b90e479b01376bf8f2e6dd"},"API_ID":"PACHEMMANNGSP","fetches":1,"errors":0,"consec_errors":0}
-{"_id":{"$oid":"63bc1609873fbabd1c1f780d"},"API_ID":"110","fetches":4,"errors":0,"consec_errors":0}
+{"_id":{"$oid":"63bc1609873fbabd1c1f780d"},"API_ID":"110","fetches":5,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"63bc160a873fbabd1c1f780e"},"API_ID":"126","fetches":7,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"63bc3c029f414d5eaed24491"},"API_ID":"CAN.NV.MNF.CHEM.ZS.UN","fetches":3,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"63bcec066dd25c797ce52b9b"},"API_ID":"T30YIEM","fetches":1,"errors":0,"consec_errors":0}
@@ -187,7 +187,7 @@
 {"_id":{"$oid":"63c242cb9c5eabf0a9f57253"},"API_ID":"POLSACRMISMEI","fetches":1,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"63c243459c5eabf0a9f57255"},"API_ID":"CES6054150001","fetches":1,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"63c243459c5eabf0a9f57256"},"API_ID":"A34SNO","fetches":1,"errors":0,"consec_errors":0}
-{"_id":{"$oid":"63c55afeaec2558c0789cc94"},"API_ID":"RRVRUSQ156N","fetches":157,"errors":0,"consec_errors":0}
+{"_id":{"$oid":"63c55afeaec2558c0789cc94"},"API_ID":"RRVRUSQ156N","fetches":197,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"63c71323066e208306a07854"},"API_ID":"COMREPAUQ159N","fetches":1,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"63c71323066e208306a07855"},"API_ID":"QAUR368BIS","fetches":1,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"63c71a9ba04b0c8be0f873e5"},"API_ID":"IND.FM.LBL.BMNY.GD.ZS","fetches":2,"errors":0,"consec_errors":0}
@@ -213,10 +213,13 @@
 {"_id":{"$oid":"63d161b1f3759cec692ebc3d"},"API_ID":"BGR.IS.AIR.PSGR","fetches":1,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"63d16cb317fae3cb3359e9a8"},"API_ID":"PSHRIUSDM","fetches":1,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"63d27cd7be7a9a0c16b52659"},"API_ID":"BOGZ1FL643065543Q","fetches":8,"errors":0,"consec_errors":0}
-{"_id":{"$oid":"63d27fb0fd1bee5fdcec059b"},"API_ID":"47","fetches":153,"errors":0,"consec_errors":0}
-{"_id":{"$oid":"63d280770190197454b5265b"},"API_ID":"MSPUS","fetches":152,"errors":0,"consec_errors":0}
+{"_id":{"$oid":"63d27fb0fd1bee5fdcec059b"},"API_ID":"47","fetches":193,"errors":0,"consec_errors":0}
+{"_id":{"$oid":"63d280770190197454b5265b"},"API_ID":"MSPUS","fetches":192,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"63d32649f4beda4feea1c2b0"},"API_ID":"PLAMBUSDM","fetches":2,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"63d3271ebe7a9a0c16b5265f"},"API_ID":"COL.AG.AGR.TRAC.NO","fetches":1,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"63d3eb242b8b54be94dff542"},"API_ID":"BGR.NE.GDI.STKB.CD","fetches":1,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"63d3ed3043b175ca76dff542"},"API_ID":"BRA.EN.CLC.MDAT.ZS","fetches":1,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"63d3ed3043b175ca76dff543"},"API_ID":"BOL.SM.POP.NETM","fetches":1,"errors":0,"consec_errors":0}
+{"_id":{"$oid":"63d4a53b54b96198f3e45253"},"API_ID":"19","fetches":1,"errors":0,"consec_errors":0}
+{"_id":{"$oid":"63d5afb20bc75972d98cee32"},"API_ID":"IRLTLT01DEM156N","fetches":1,"errors":0,"consec_errors":0}
+{"_id":{"$oid":"63d5f2e776226389c48cee33"},"API_ID":"DEXUSEU","fetches":1,"errors":0,"consec_errors":0}
