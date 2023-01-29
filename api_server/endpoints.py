@@ -9,7 +9,6 @@ back some of these imports!
 """
 import os
 from http import HTTPStatus
-import json
 
 from flask import (
     Flask, request, make_response, redirect,
@@ -124,7 +123,6 @@ REPLACE_RECIPS = f'/{RPT_RECIPS}/{REPLACE}'
 LIST_RECIPS = f'/{RPT_RECIPS}/{LIST}'
 APISEARCH = '/search'
 CATS = '/Categories'
-TEST_API = '/TestAPI/'
 COUNTRIES = '/Countries'
 KEY_TYPES = '/KeyTypes'
 DOMAINS = '/Domains'
@@ -253,23 +251,6 @@ class Refresh(Resource):
         repo.refresh_all()
         dsrc_repo.refresh_all()
         return {MESSAGE: 'Data repos refreshed!'}
-
-
-@api.route(TEST_API)
-class TestAPI(Resource):
-    """
-    An endpoint to use for testing API fetching code.
-    """
-    def get(self):
-        """
-        Responds with contents of TEST_JSON.
-        Used for DMM internal testing.
-        """
-        json_file = open(TEST_JSON, 'r')
-        json_str = json_file.read()
-        json_file.close()
-        json_data = json.loads(json_str)
-        return json_data
 
 
 @api.route(HELLO)
@@ -458,7 +439,7 @@ class ReqPwReset(Resource):
         """
         tok = ua.create_pw_reset_token(email)
         if not tok:
-            raise wz.NotAcceptable(f"Couldn't create pw reset token: {email=}")
+            raise wz.NotAcceptable(f"Can't create password reset: {email=}")
         spr.send_pw_reset(tok, email, ua.PW_RESET_TOK_TTL.seconds // 60)
 
 
@@ -475,7 +456,7 @@ reset_pw_fields = api.model('ResetPassword', {
 @account.route(RESET_PW)
 class ResetPw(Resource):
     """
-    Code for resetting a password.
+    Resets a user's password.
     """
     @api.expect(reset_pw_fields)
     @api.response(HTTPStatus.OK, 'Success')

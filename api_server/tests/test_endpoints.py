@@ -382,3 +382,14 @@ def test_login_failure():
     }
     resp = TEST_CLIENT.post(ep.LOGIN_W_NS, json=login_flds)
     assert resp.status_code == HTTPStatus.UNAUTHORIZED
+
+
+def test_req_pw_reset():
+    email = create_user()
+    resp = TEST_CLIENT.get(f'{ep.PW_RESET_TOK_W_NS}/{email}')
+    assert resp.status_code == OK
+
+
+def test_req_pw_reset_not_ok():
+    resp = TEST_CLIENT.get(f'{ep.PW_RESET_TOK_W_NS}/bad_email')
+    assert resp.status_code == NOT_ACCEPTABLE
