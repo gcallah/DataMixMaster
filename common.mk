@@ -50,7 +50,7 @@ pytests: FORCE
 # test a python file:
 %.py: FORCE
 	$(PYLINT) $(PYLINTFLAGS) $@
-	pytest -s tests/test_$*.py
+	export TEST_DB=1; pytest $(PYTESTFLAGS) tests/test_$*.py
 
 nocrud:
 	-rm *~

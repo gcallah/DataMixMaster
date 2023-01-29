@@ -10,7 +10,8 @@ import pytest
 import data.db_connect as dbc
 import data.users as usr
 
-TEST_EMAIL = 'test1729@koukoudata.com'
+# email for the a_user fixture:
+A_USERS_EMAIL = 'test1729@koukoudata.com'
 # KNOWN_TEST_USER is for tests not using a fixture:
 # should be gradually eliminated.
 KNOWN_TEST_USER = 'test999@koukoudata.com'
@@ -24,6 +25,9 @@ EMAIL_SUFFIX = '@someplace.com'
 VALID_PASSWD = 'Fl000by!'
 CRAP_PASSWD = ''  # should never be allowed!
 
+# We can do this globally here because it's not running on the server.
+db_nm = dbc.setup_connection(dbc.USER_DB)
+
 
 def gen_new_user_email():
     """
@@ -35,9 +39,9 @@ def gen_new_user_email():
 
 @pytest.fixture(scope='function')
 def a_user():
-    usr.create_user(TEST_EMAIL, TEST_FN, TEST_LN, VALID_PASSWD, TEST_SALT)
+    usr.create_user(A_USERS_EMAIL, TEST_FN, TEST_LN, VALID_PASSWD, TEST_SALT)
     yield
-    usr.del_user(TEST_EMAIL)
+    usr.del_user(A_USERS_EMAIL)
 
 
 def test_list_users():
@@ -47,7 +51,7 @@ def test_list_users():
 
 
 def test_get_user_key(a_user):
-    key = usr.get_user_key(TEST_EMAIL)
+    key = usr.get_user_key(A_USERS_EMAIL)
     assert key is not None
     assert isinstance(key, str)
 
@@ -57,12 +61,42 @@ def test_get_bad_user_key():
     assert key is None
 
 
+def test_fetch_user_by_key(a_user):
+    user = usr.fetch_user(A_USERS_EMAIL)
+    assert usr.fetch_user_by_key(user[usr.KEY]) is not None
+
+
 def test_user_exists(a_user):
-    assert usr.user_exists(TEST_EMAIL)
+    assert usr.user_exists(A_USERS_EMAIL)
 
 
 def test_user_not_exists(a_user):
     assert not usr.user_exists(GARBAGE_TEST_USER)
+
+
+def test_fetch_logins(a_user):
+    logins = usr.fetch_logins(A_USERS_EMAIL)
+    assert isinstance(logins, list)
+
+
+def test_add_login(a_user):
+    """
+    Adding a login had better increase the number of logins.
+    """
+    num_logins1 = len(usr.fetch_logins(A_USERS_EMAIL))
+    usr.add_login(A_USERS_EMAIL)
+    num_logins2 = len(usr.fetch_logins(A_USERS_EMAIL))
+    assert num_logins2 > num_logins1
+
+
+def test_update_pw_reset_token(a_user):
+    """
+    See if we reset token ok: any token value will do.
+    """
+    TEST_TOKEN = '55b748d1-0162-486d-90ab-0d6cd84b4201'
+    usr.update_pw_reset_token(A_USERS_EMAIL, TEST_SALT, TEST_TOKEN)
+    user = usr.fetch_user(A_USERS_EMAIL)
+    assert user[usr.PW_RES_TOK] == TEST_TOKEN
 
 
 def test_create_user():
@@ -71,6 +105,34 @@ def test_create_user():
                           TEST_SALT, TEST_ORG)
     assert ret is not None
     usr.del_user(KNOWN_TEST_USER)
+
+
+def test_del_no_such_user():
+    assert usr.del_user(GARBAGE_TEST_USER) == usr.NO_SUCH_USER
+
+
+def test_update_key(a_user):
+    """
+    Test updating a user's auth key.
+    Any key value will do.
+    """
+    TEST_KEY = '55b748d1-0162-486d-90ab-0d6cd84b4201'
+    usr.update_key(A_USERS_EMAIL, TEST_KEY)
+    user = usr.fetch_user(A_USERS_EMAIL)
+    assert user[usr.KEY] == TEST_KEY
+
+
+def test_update_pw(a_user):
+    """
+    See if the password was updated properly.
+    Rather than try to sort through all the encryption,
+    we'll just make sure their rest token is blanked out.
+    """
+    dbc.update_fld(db_nm, usr.USER_COLLECT, {usr.EMAIL: A_USERS_EMAIL},
+                   usr.PW_RES_TOK, 'some token value')
+    usr.update_pw(A_USERS_EMAIL, TEST_SALT, 'ff3d599da14a41add6f74')
+    user = usr.fetch_user(A_USERS_EMAIL)
+    assert user[usr.PW_RES_TOK] == ''
 
 
 def test_replace_rpt_recips():

@@ -62,7 +62,7 @@ def fetch_user(user_id: str):
 
 def fetch_user_by_key(key):
     """
-    Fetch a user by their key.
+    Fetch a user by their authorization key.
     """
     db_nm = dbc.setup_connection(dbc.USER_DB)
     return dbc.fetch_one(db_nm, USER_COLLECT,
@@ -146,6 +146,15 @@ def add_login(user_id: str):
                            LOGINS, tfmt.get_today())
 
 
+def fetch_logins(user_id: str):
+    """
+    Fetches all logins for a user as a list.
+    """
+    user = fetch_user(user_id)
+    if user:
+        return user[LOGINS]
+
+
 def add_rpt_recip(user_id: str, rec_email: str):
     """
     Adds a report recipient to a user doc.
@@ -201,13 +210,13 @@ def get_rpt_recips(user_id: str):
         return None
 
 
-def update_key(user_id: str, new_key):
+def update_key(user_id: str, new_key: str):
     """
-    Update a user's login key
+    Update a user's auth key
     """
     db_nm = dbc.setup_connection(dbc.USER_DB)
-    dbc.update_doc(db_nm, USER_COLLECT, {EMAIL: user_id},
-                   {KEY: new_key, ISSUE_TIME: tfmt.now()})
+    return dbc.update_doc(db_nm, USER_COLLECT, {EMAIL: user_id},
+                          {KEY: new_key, ISSUE_TIME: tfmt.now()})
 
 
 def update_pw_reset_token(user_id: str, salt: str, hashed_token: str):
@@ -215,11 +224,10 @@ def update_pw_reset_token(user_id: str, salt: str, hashed_token: str):
     Updates password resets for a user_id.
     """
     db_nm = dbc.setup_connection(dbc.USER_DB)
-    dbc.update_doc(db_nm, USER_COLLECT, {EMAIL: user_id},
-                   {PW_RES_SALT: salt,
-                    PW_RES_TOK: hashed_token,
-                    PW_RES_TOK_ISS_TIME: tfmt.now()})
-    return hashed_token, user_id
+    return dbc.update_doc(db_nm, USER_COLLECT, {EMAIL: user_id},
+                          {PW_RES_SALT: salt,
+                           PW_RES_TOK: hashed_token,
+                           PW_RES_TOK_ISS_TIME: tfmt.now()})
 
 
 def update_pw(user_id, salt, hashed_pw):
@@ -229,12 +237,12 @@ def update_pw(user_id, salt, hashed_pw):
     so that if they need to reset again, they must get a new token.
     """
     db_nm = dbc.setup_connection(dbc.USER_DB)
-    dbc.update_doc(db_nm, USER_COLLECT, {EMAIL: user_id},
-                   {SALT: salt,
-                    PASSWD: hashed_pw,
-                    PW_RES_SALT: '',
-                    PW_RES_TOK: '',
-                    PW_RES_TOK_ISS_TIME: ''})
+    return dbc.update_doc(db_nm, USER_COLLECT, {EMAIL: user_id},
+                          {SALT: salt,
+                          PASSWD: hashed_pw,
+                          PW_RES_SALT: '',
+                          PW_RES_TOK: '',
+                          PW_RES_TOK_ISS_TIME: ''})
 
 
 def update_pay_prov_sid(user_id, session_id):
