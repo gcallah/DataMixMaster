@@ -35,19 +35,6 @@ TEST_CLIENT = ep.app.test_client()
 TRAVIS = os.environ.get('TRAVIS', False)
 
 
-@pytest.fixture(scope='function')
-def api():
-    """
-    Creates an active API for a test. Deletes it after that test is finished.
-    Also deletes it to start, in case a test crashed.
-    """
-    apis.del_api(apis.TEST_API_ID)
-    apis.create_test_api()
-    dsrc_repo.load_data_source(apis.TEST_API_ID)
-    yield
-    apis.del_api(apis.TEST_API_ID)
-
-
 def test_hello():
     """
     See if Hello works.
@@ -127,7 +114,7 @@ def test_freqs_map_w_many_freqs():
         assert freq in correct_freqs
 
 
-def test_apis_summary_list(api):
+def test_apis_summary_list():
     """
     Test returning an API list.
     """
@@ -145,7 +132,7 @@ def test_api_not_found():
     assert result.status_code != OK
 
 
-def test_get_api_data(api):
+def test_get_api_data():
     """
     Test that we can fetch the "raw" data from a data source.
     """
@@ -153,7 +140,7 @@ def test_get_api_data(api):
     assert resp.status_code == OK
 
 
-def test_get_api_info(api):
+def test_get_api_info():
     """
     Test that we can fetch the info about a data source.
     """
@@ -161,7 +148,7 @@ def test_get_api_info(api):
     assert resp.status_code == OK
 
 
-def test_get_api_by_id(api):
+def test_get_api_by_id():
     """
     Test that we can fetch from a single api from GET /fetch_data
     We are getting rate throttled sometimes, so:
@@ -237,7 +224,7 @@ def test_add_recip_bad_user():
     assert resp.status_code == NOT_ACCEPTABLE
 
 
-def test_csv_fetch(api):
+def test_csv_fetch():
     if TRAVIS:
         assert True
     else:
@@ -250,7 +237,7 @@ def test_csv_fetch(api):
             assert isinstance(row, list)
 
 
-def test_html_fetch(api):
+def test_html_fetch():
     if TRAVIS:
         assert True
     else:
@@ -263,7 +250,7 @@ def test_html_fetch(api):
 
 @pytest.mark.skip("We have to handle the fact the mongo object IDs "
                   + "are not JSON serializable.")
-def test_get_apis_by_subset(api):
+def test_get_apis_by_subset():
     """
     Test that we can fetch APIs that belong to a subset.
     """
