@@ -85,7 +85,7 @@
 {"_id":{"$oid":"63a34c10329ec0c787642d03"},"API_ID":"IntrinioAMGN","fetches":3,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"63a3546e329ec0c787642d04"},"API_ID":"ALB.SH.H2O.SMDW.ZS","fetches":3,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"63a35dd802d12444ac642d01"},"API_ID":"IntrinioAAPL","fetches":1,"errors":0,"consec_errors":0}
-{"_id":{"$oid":"63a4a1cca72e8454817fe571"},"API_ID":"200","fetches":9,"errors":0,"consec_errors":0}
+{"_id":{"$oid":"63a4a1cca72e8454817fe571"},"API_ID":"200","fetches":10,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"63a4a1cca72e8454817fe572"},"API_ID":"201","fetches":4,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"63a9be997b6e0261e401eda6"},"API_ID":"RBDZBIS","fetches":3,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"63abc0293f97d0c978b6075c"},"API_ID":"CIV.DT.ODA.ODAT.GN.ZS","fetches":9,"errors":0,"consec_errors":0}
@@ -164,7 +164,7 @@
 {"_id":{"$oid":"63be3755910c4c3bd3bca183"},"API_ID":"CHLSACRMISMEI","fetches":1,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"63be376c910c4c3bd3bca185"},"API_ID":"AUS.IS.AIR.GOOD.MT.K1","fetches":1,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"63be37a8910c4c3bd3bca187"},"API_ID":"CANSACRMISMEI","fetches":1,"errors":0,"consec_errors":0}
-{"_id":{"$oid":"63bee9d70f09e5d20243c0d9"},"API_ID":"AUSSACRMISMEI","fetches":3,"errors":0,"consec_errors":0}
+{"_id":{"$oid":"63bee9d70f09e5d20243c0d9"},"API_ID":"AUSSACRMISMEI","fetches":4,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"63bee9d80f09e5d20243c0da"},"API_ID":"DAUTOSAAR","fetches":1,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"63bee9ff0f09e5d20243c0dc"},"API_ID":"FAUTOSAAR","fetches":2,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"63bf427dfbce016e949f0ee1"},"API_ID":"DRTSSP","fetches":3,"errors":0,"consec_errors":0}
@@ -187,7 +187,7 @@
 {"_id":{"$oid":"63c242cb9c5eabf0a9f57253"},"API_ID":"POLSACRMISMEI","fetches":1,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"63c243459c5eabf0a9f57255"},"API_ID":"CES6054150001","fetches":1,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"63c243459c5eabf0a9f57256"},"API_ID":"A34SNO","fetches":1,"errors":0,"consec_errors":0}
-{"_id":{"$oid":"63c55afeaec2558c0789cc94"},"API_ID":"RRVRUSQ156N","fetches":197,"errors":0,"consec_errors":0}
+{"_id":{"$oid":"63c55afeaec2558c0789cc94"},"API_ID":"RRVRUSQ156N","fetches":198,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"63c71323066e208306a07854"},"API_ID":"COMREPAUQ159N","fetches":1,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"63c71323066e208306a07855"},"API_ID":"QAUR368BIS","fetches":1,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"63c71a9ba04b0c8be0f873e5"},"API_ID":"IND.FM.LBL.BMNY.GD.ZS","fetches":2,"errors":0,"consec_errors":0}
@@ -213,8 +213,8 @@
 {"_id":{"$oid":"63d161b1f3759cec692ebc3d"},"API_ID":"BGR.IS.AIR.PSGR","fetches":1,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"63d16cb317fae3cb3359e9a8"},"API_ID":"PSHRIUSDM","fetches":1,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"63d27cd7be7a9a0c16b52659"},"API_ID":"BOGZ1FL643065543Q","fetches":8,"errors":0,"consec_errors":0}
-{"_id":{"$oid":"63d27fb0fd1bee5fdcec059b"},"API_ID":"47","fetches":193,"errors":0,"consec_errors":0}
-{"_id":{"$oid":"63d280770190197454b5265b"},"API_ID":"MSPUS","fetches":192,"errors":0,"consec_errors":0}
+{"_id":{"$oid":"63d27fb0fd1bee5fdcec059b"},"API_ID":"47","fetches":194,"errors":0,"consec_errors":0}
+{"_id":{"$oid":"63d280770190197454b5265b"},"API_ID":"MSPUS","fetches":193,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"63d32649f4beda4feea1c2b0"},"API_ID":"PLAMBUSDM","fetches":2,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"63d3271ebe7a9a0c16b5265f"},"API_ID":"COL.AG.AGR.TRAC.NO","fetches":1,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"63d3eb242b8b54be94dff542"},"API_ID":"BGR.NE.GDI.STKB.CD","fetches":1,"errors":0,"consec_errors":0}
@@ -223,3 +223,4 @@
 {"_id":{"$oid":"63d4a53b54b96198f3e45253"},"API_ID":"19","fetches":1,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"63d5afb20bc75972d98cee32"},"API_ID":"IRLTLT01DEM156N","fetches":1,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"63d5f2e776226389c48cee33"},"API_ID":"DEXUSEU","fetches":1,"errors":0,"consec_errors":0}
+{"_id":{"$oid":"63d7d39f9489ffd3eb3046bb"},"API_ID":"KOUKOU_TEST_API","fetches":1,"errors":0,"consec_errors":0}

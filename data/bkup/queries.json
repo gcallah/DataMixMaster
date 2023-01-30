@@ -317,3 +317,4 @@
 {"_id":{"$oid":"63d5a7b276226389c48cee31"},"query":{"title":"None","api_ids":"AFG.AG.PRD.CREL.MT","fmt":"json","page":"None","freq":"1Y","sort":"asc","missing-data":"REMOVE"},"date":"2023-01-28"}
 {"_id":{"$oid":"63d5afb20bc75972d98cee31"},"query":{"title":"None","api_ids":"AFG.EG.ELC.ACCS.ZS,IRLTLT01DEM156N","fmt":"json","page":"None","freq":"1M","sort":"asc","missing-data":"REMOVE"},"date":"2023-01-28"}
 {"_id":{"$oid":"63d5f2e576226389c48cee32"},"query":{"title":"None","api_ids":"110,DEXUSEU","fmt":"json","page":"None","freq":"1D","sort":"asc","missing-data":"REMOVE","start_date":"1999-01-04","end_date":"2023-01-27"},"date":"2023-01-29"}
+{"_id":{"$oid":"63d7d33fd284be60aa3046bb"},"query":{"title":"None","api_ids":"AUSSACRMISMEI","fmt":"json","page":"None","freq":"1M","sort":"asc","missing-data":"REMOVE"},"date":"2023-01-30"}
