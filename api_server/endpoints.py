@@ -103,6 +103,7 @@ LIST = 'list'
 MAP = 'map'
 REFRESH = 'refresh'
 DATA = 'data'
+AUTH_USERS = 'auth_users'
 DATE_RANGE = rparam.DATE_RANGE
 STYPES = rparam.STYPES
 ADD = 'add'
@@ -116,7 +117,7 @@ LOGIN = '/login'
 PW_RESET_TOK = '/pw_reset_token'
 RESET_PW = '/reset_pw'
 VALID_KEY = '/valid_key'
-RPT_DESTS = '/rpt_dests'
+RPT_DESTS = 'rpt_dests'
 RPT_RECIPS = usr.RPT_RECIPS
 ADD_RECIP = f'/{RPT_RECIPS}/{ADD}'
 REPLACE_RECIPS = f'/{RPT_RECIPS}/{REPLACE}'
@@ -185,11 +186,11 @@ VALID_KEY_W_NS = f'/{ACCOUNT}{VALID_KEY}'
 ADD_RECIP_W_NS = f'/{ACCOUNT}/{RPT_RECIPS}/{ADD}'
 REPLACE_RECIPS_W_NS = f'/{ACCOUNT}/{RPT_RECIPS}/{REPLACE}'
 LIST_RECIP_W_NS = f'/{ACCOUNT}/{RPT_RECIPS}/{LIST}'
-LIST_RPT_DESTS_W_NS = f'/{ACCOUNT}/{RPT_DESTS}/{LIST}'
 CREATE_RPT_W_NS = f'/{REPORT}/{CREATE}'
 SAVE_RPT_W_NS = f'/{REPORT}/{SAVE}'
 RETRIEVE_RPT_W_NS = f'/{REPORT}/{RETRIEVE}'
 RPT_FORM_W_NS = f'/{REPORT}/{FORM}'
+RPT_DESTS_W_NS = f'/{REPORT}/{RPT_DESTS}'
 CATS_W_NS = f'/{API_TYPES}{CATS}'
 COUNTRIES_W_NS = f'/{API_TYPES}{COUNTRIES}'
 KEY_TYPES_W_NS = f'/{API_TYPES}{KEY_TYPES}'
@@ -217,7 +218,7 @@ ENDPOINTS_MAP = {
     'AddRecip': ADD_RECIP_W_NS,
     'ReplaceRecip': REPLACE_RECIPS_W_NS,
     'ListRecips': LIST_RECIP_W_NS,
-    'RptDests': LIST_RPT_DESTS_W_NS,
+    'RptDests': f'{RPT_DESTS_W_NS}/{LIST}',
     'ResetTok': PW_RESET_TOK_W_NS,
     'ResetPW': RESET_PW_W_NS,
     'STypes': f'{STYPES_W_NS}/{MAP}',
@@ -1086,19 +1087,31 @@ class RetrieveReport(Resource):
         return ret
 
 
-@report.route(f'{RPT_DESTS}/{LIST}')
+@report.route(f'/{RPT_DESTS}/{LIST}')
 class ListRptDests(Resource):
     """
     List possible report destinations.
     """
     @api.response(HTTPStatus.OK, 'Success')
-    @api.response(HTTPStatus.NOT_FOUND, 'Not Found')
-    @api.response(HTTPStatus.BAD_REQUEST, 'Bad Request')
     def get(self):
         """
         List possible report destinations.
         """
         dests = rd.fetch_rpt_dests()
+        return {RPT_DEST_STR: dests}
+
+
+@report.route(f'/{RPT_DESTS}/{AUTH_USERS}/{LIST}')
+class ListRptDestsWAuths(Resource):
+    """
+    List possible report destinations with authorized users.
+    """
+    @api.response(HTTPStatus.OK, 'Success')
+    def get(self):
+        """
+        List possible report destinations with authorized users.
+        """
+        dests = rd.fetch_rpt_dests_w_auth()
         return {RPT_DEST_STR: dests}
 
 

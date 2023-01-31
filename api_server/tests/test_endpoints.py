@@ -75,6 +75,18 @@ def test_missing_data_map():
         assert md.is_valid_md_handling(mdata)
 
 
+def test_rpt_dest_list():
+    url = f'{ep.RPT_DESTS_W_NS}/{ep.LIST}'
+    resp_json = TEST_CLIENT.get(url).get_json()
+    assert isinstance(resp_json[ep.RPT_DEST_STR], list)
+
+
+def test_rpt_dest_list_w_auth():
+    url = f'{ep.RPT_DESTS_W_NS}/{ep.AUTH_USERS}/{ep.LIST}'
+    resp_json = TEST_CLIENT.get(url).get_json()
+    assert isinstance(resp_json[ep.RPT_DEST_STR], list)
+
+
 STYPE_MAP_EP = f'{ep.STYPES_W_NS}/{ep.MAP}'
 # we need a good test db with known values in it, but for
 # now, we can use these:
