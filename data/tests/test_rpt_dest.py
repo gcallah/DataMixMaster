@@ -62,6 +62,18 @@ def test_fetch_rpt_dests(a_rpt_dest):
     assert len(rd.fetch_rpt_dests()) >= 1
 
 
+def test_fetch_rpt_dests_w_auth(a_rpt_dest):
+    """
+    We must see the AUTH_USERS in the result, or the `w_auth`
+    part is a lie!
+    """
+    dest_w_auth = rd.fetch_rpt_dests_w_auth()
+    assert len(dest_w_auth) >= 1
+    for dest in dest_w_auth:
+        assert rd.AUTH_USERS in dest
+
+
+
 def test_rpt_dest_fetch(a_rpt_dest):
     assert rd.fetch_rpt_dest(TEST_DEST) is not None
 

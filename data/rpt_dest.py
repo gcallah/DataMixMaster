@@ -33,6 +33,17 @@ def fetch_rpt_dests():
     return rpt_dest_list
 
 
+def fetch_rpt_dests_w_auth():
+    db_nm = dbc.setup_connection(dbc.API_DB)
+    raw_rpt_dest_list = dbc.fetch_all(db_nm, RPT_DEST_COLLECT,
+                                      sort=dbc.ASC, sort_fld=DEST_NM)
+    rpt_dest_list = []
+    for dest in raw_rpt_dest_list:
+        dest_rec = {DEST_NM: dest[DEST_NM], AUTH_USERS: dest[AUTH_USERS]}
+        rpt_dest_list.append(dest_rec)
+    return rpt_dest_list
+
+
 def fetch_rpt_dest(dest_nm: str):
     """
     dest_nm must be unique in our db, so we can fetch a unique
@@ -57,3 +68,11 @@ def rpt_dest_exists(dest_nm: str):
 def is_valid_user(dest_nm: str, user: str):
     rpt_dest = fetch_rpt_dest(dest_nm)
     return user in rpt_dest[AUTH_USERS]
+
+
+def main():
+    print(fetch_rpt_dests_w_auth())
+
+
+if __name__ == "__main__":
+    main()
