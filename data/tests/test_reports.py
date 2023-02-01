@@ -46,15 +46,6 @@ def good_dest():
 
 
 @pytest.fixture(scope='function')
-def good_dest():
-    """
-    We will just grab the first destination and return that.
-    """
-    dests = rpts.fetch_rpt_dests()
-    return dests[0]
-
-
-@pytest.fixture(scope='function')
 def sample_sects():
     return deepcopy(SAMPLE_SECTS)
 
@@ -129,7 +120,7 @@ def test_create_rpt(sample_sects):
 # @pytest.mark.skip('Test is flakey: must debug!')
 def test_is_section_in_rpt(a_rpt):
     rec = fetch_a_rpt()
-    print(f'{rec =}')
+    # print(f'{rec =}')
     assert rpts.is_section_in_rpt(rec, rpts.GRAPH)
 
 
