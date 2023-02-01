@@ -22,6 +22,7 @@ API_COLLECT = 'APIs'
 API_ID = 'API_ID'
 API_NM = 'name'
 CAT_CODE = cats.CAT_CODE
+CAT_CODE2 = f'{cats.CAT_CODE}2'
 DTYPE = 'dtype'
 STYPE = 'stype'
 ACTIVE = 'active'
@@ -106,7 +107,8 @@ def search_APIs(regex: str):
                 dbc.DB_ID: api[dbc.DB_ID],
                 API_ID: api[API_ID],
                 API_NM: api[API_NM],
-                CAT_CODE: api[CAT_CODE]
+                CAT_CODE: api[CAT_CODE],
+                CAT_CODE2: api.get(CAT_CODE2, '')
             }
         )
     return ret
@@ -154,7 +156,12 @@ def create_api(api_flds):
     if API_exists(api_flds[API_ID]):
         raise ValueError(f'{dbc.DUP} API: {api_flds[API_ID]}')
     elif not cats.cat_exists(api_flds[CAT_CODE]):
-        raise ValueError(f'Invalid cat code: {api_flds[CAT_CODE]}')
+        raise ValueError(f'Invalid category: {api_flds[CAT_CODE]}')
+    elif CAT_CODE2 in api_flds:
+        if not cats.cat_exists(api_flds[CAT_CODE2]):
+            raise ValueError(f'Invalid category: {api_flds[CAT_CODE2]}')
+        elif api_flds[CAT_CODE2] == api_flds[CAT_CODE]:
+            raise ValueError('First category cannot be the same as second.')
     else:
         db_nm = dbc.setup_connection(dbc.API_DB)
         return dbc.insert_doc(db_nm, API_COLLECT, api_flds)

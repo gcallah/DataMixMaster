@@ -8,6 +8,7 @@ import pytest
 
 import data.apis as apis
 import data.cats as cats
+import data.freq as frq
 
 
 GARBAGE_API_ID = 'an api id we would never use'
@@ -29,14 +30,48 @@ def api():
     apis.del_api(apis.TEST_API_ID)
 
 
+def test_create_api():
+    """
+    Test creating an API with everything OK.
+    """
+    api_id = gen_api_id()
+    apis.create_api({apis.API_ID: api_id,
+                     apis.STYPE: frq.DAILY,
+                     apis.CAT_CODE: cats.A_KNOWN_CAT_CODE})
+    assert apis.API_exists(api_id)
+
+
 def test_create_api_bad_cat():
     """
     Test creating an API with a bad cat code.
     """
     with pytest.raises(ValueError):
         apis.create_api({apis.API_ID: gen_api_id(),
-                         apis.STYPE: '1D',
+                         apis.STYPE: frq.DAILY,
                          apis.CAT_CODE: "Garbage Cat!!!!"})
+
+
+def test_create_api_bad_cat2():
+    """
+    Test creating an API with a bad secondary cat code.
+    """
+    with pytest.raises(ValueError):
+        apis.create_api({apis.API_ID: gen_api_id(),
+                         apis.STYPE: frq.DAILY,
+                         apis.CAT_CODE: cats.A_KNOWN_CAT_CODE,
+                         apis.CAT_CODE2: "Garbage Cat!!!!"})
+
+
+def test_create_api_dup_cat2():
+    """
+    Test creating an API with a 2nd cat code the same as the 1st.
+    """
+    with pytest.raises(ValueError):
+        apis.create_api({apis.API_ID: gen_api_id(),
+                         apis.STYPE: frq.DAILY,
+                         apis.CAT_CODE: cats.A_KNOWN_CAT_CODE,
+                         apis.CAT_CODE2: cats.A_KNOWN_CAT_CODE})
+
 
 def test_API_exists(api):
     """

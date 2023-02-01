@@ -245,7 +245,9 @@ def div_partial(dseries: DataSeries, new_freq: str, old_freq: frq.Freq,
     """
     conv_factor = get_conv_factor(frq.Freq(new_freq), old_freq)
     portion = tfmt.portion_through_period(old_freq.get_unit(), curr_date)
-    adj_conv_factor = conv_factor / portion
+    adj_conv_factor = conv_factor
+    if portion != 0:
+        adj_conv_factor = conv_factor / portion
     completed = tfmt.beg_period(old_freq.get_unit(), old_freq.get_freq(),
                                 curr_date=curr_date)
     dseries.series = dseries.series[dseries.series.index < str(tfmt.now())]
