@@ -134,7 +134,7 @@ CHECKOUT_SESSION = f'/checkout_session/{CREATE}'
 PAY_PROV_WEBHOOK = '/pay_prov_webhook'
 CUSTOMER_PORTAL = f'/customer_portal_session/{CREATE}'
 DASHBOARD = '/dashboard'
-CREATE_API = f'/{CREATE}'
+ADD_API = f'/{ADD}'
 API_FORM = f'/{FORM}'
 FMT = 'fmt'
 FMT_DESCR = f'Valid formats: {dfmt.get_valid_fmts()}, default: json'
@@ -197,7 +197,7 @@ KEY_TYPES_W_NS = f'/{API_TYPES}{KEY_TYPES}'
 STYPES_W_NS = f'/{API_TYPES}/{STYPES}'
 DATE_RANGE_W_NS = f'/{APIS}/{DATE_RANGE}'
 MISSING_DATA_W_NS = f'/{API_TYPES}{MDATA_EP}'
-CREATE_API_W_NS = f'/{ADD_API}{CREATE_API}'
+ADD_API_W_NS = f'/{ADD_API}{ADD_API}'
 API_FORM_W_NS = f'/{ADD_API}{API_FORM}'
 API_FORM_LIST_W_NS = f'/{ADD_API}{API_FORM}/{LIST}'
 
@@ -208,7 +208,7 @@ ENDPOINTS_MAP = {
     'APIs': f'/{APIS}',
     'AddAPI-form': API_FORM_W_NS,
     'AddAPI-form-list': API_FORM_LIST_W_NS,
-    'CreateAPI': CREATE_API_W_NS,
+    'CreateAPI': ADD_API_W_NS,
     'Search': APISEARCH,
     'Categories': CATS_W_NS,
     'Countries': COUNTRIES_W_NS,
@@ -748,7 +748,7 @@ NEW_DS_FLDS = api.model('AddNewDataSource', {
 })
 
 
-@add_api.route(f'/{CREATE}/<source>')
+@add_api.route(f'/{ADD}/<source>')
 class AddNewDataSource(Resource):
     """
     Add a new data source to the db.
@@ -777,7 +777,7 @@ class AddNewDataSource(Resource):
                                    + "create this data source.")
 
             elif ret is None:
-                raise wz.NotAcceptable(f'Data source not accepted: {ret=}.')
+                raise wz.NotAcceptable(f'Data source not accepted.')
         except ValueError as e:
             raise wz.NotAcceptable(str(e))
         print(f'Adding {new_dsrc.get_id()=} to repo.')

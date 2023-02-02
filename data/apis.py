@@ -152,6 +152,7 @@ def create_api(api_flds):
     Freq errors should be checked before calling this!
     Return DB ID of new record.
     """
+    db_nm = dbc.setup_connection(dbc.API_DB)
     lg.log_debug(f'{api_flds=}')
     if API_exists(api_flds[API_ID]):
         raise ValueError(f'{dbc.DUP} API: {api_flds[API_ID]}')
@@ -163,7 +164,6 @@ def create_api(api_flds):
         elif api_flds[CAT_CODE2] == api_flds[CAT_CODE]:
             raise ValueError('First category cannot be the same as second.')
     else:
-        db_nm = dbc.setup_connection(dbc.API_DB)
         return dbc.insert_doc(db_nm, API_COLLECT, api_flds)
 
 

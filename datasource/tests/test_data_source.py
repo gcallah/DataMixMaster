@@ -25,22 +25,22 @@ def test_source_col_init():
 
 
 def test_bad_nm_source_col_init():
-    with pytest.raises(ValueError):
+    with pytest.raises(TypeError):
         source_col = dsrc.SourceCol(3.14)
 
 
 def test_bad_renm_source_col_init():
-    with pytest.raises(Exception):
+    with pytest.raises(TypeError):
         source_col = dsrc.SourceCol('good', rename=3.14)
 
 
 def test_bad_dom_source_col_init():
-    with pytest.raises(Exception):
+    with pytest.raises(ValueError):
         source_col = dsrc.SourceCol('good', domain='a rubbish domain!!!')
 
 
 def test_bad_drop_source_col_init():
-    with pytest.raises(Exception):
+    with pytest.raises(ValueError):
         # we can't both drop and rename a column!
         source_col = dsrc.SourceCol('good', drop=True, rename='No!')
 

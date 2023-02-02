@@ -38,10 +38,11 @@ DOM_DEFAULT = dom.DEFAULT
 
 # fields (since we are using a dictionary for most of them):
 OBJ_ID_NM = '_id'
-API_ID = 'API_ID'
+API_ID = apis.API_ID
 NAME = 'name'
 TITLE = 'title'  # in case different from name
-CAT_CODE = 'cat_code'
+CAT_CODE = cats.CAT_CODE
+CAT_CODE2 = apis.CAT_CODE2
 UNITS = col.UNITS
 DTYPE = dtyp.DTYPE
 STYPE = frq.STYPE
@@ -121,9 +122,9 @@ class SourceCol():
     def __init__(self, name, drop=False, rename=None, domain=DOM_DEFAULT,
                  col_type=col.UNKNOWN):
         if not isinstance(name, str):
-            raise ValueError(f'SourceCol name must be str; is {type(name)=}')
+            raise TypeError(f'SourceCol name must be str; is {type(name)=}')
         if rename is not None and not isinstance(rename, str):
-            raise ValueError(f'SourceCol rename must be str or None; is \
+            raise TypeError(f'SourceCol rename must be str or None; is \
                              {type(rename)=}')
         if not dom.is_valid_domain(domain):
             raise ValueError(f'SourceCol domain not valid; {domain=}')
@@ -462,6 +463,12 @@ DSRC_COMMON_FLDS = [
         ff.FLD_NM: CAT_CODE,
         ff.QSTN: 'What category does this fall under',
         ff.CHOICES: repo.fetch_cats(),
+    },
+    {
+        ff.FLD_NM: CAT_CODE2,
+        ff.QSTN: 'Do you want to add a secondary category',
+        ff.CHOICES: repo.fetch_cats(),
+        ff.OPT: True,
     },
     {
         ff.FLD_NM: STYPE,
