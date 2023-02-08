@@ -27,6 +27,7 @@ import datasource.data_repos.data_source_repo as dsrc_repo
 import datasource.missing_data as md
 
 import api_server.endpoints as ep
+import user_auth as ua
 
 NON_EXISTENT_API = -1
 
@@ -392,3 +393,17 @@ def test_req_pw_reset():
 def test_req_pw_reset_not_ok():
     resp = TEST_CLIENT.get(f'{ep.PW_RESET_TOK_W_NS}/bad_email')
     assert resp.status_code == NOT_ACCEPTABLE
+
+def test_pw_reset_ok():
+    """
+    Tests if a password with a properly created reset token can reset
+    """
+    email = create_user()
+    tok = ua.create_pw_reset_token(email)
+    reset_flds = {
+        ep.USER_ID : email,
+        ep.NEW_PW : 'test',
+        ep.PW_RESET_TOK : tok,
+    }
+    resp = TEST_CLIENT.patch(ep.RESET_PW_W_NS, json=reset_flds)
+    assert resp.status_code == OK
