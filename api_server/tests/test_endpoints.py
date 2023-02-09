@@ -13,6 +13,7 @@ import random
 from io import StringIO
 
 import pytest
+from flask import Request
 
 import common.time_fmts as tfmt
 from common.params import API_IDS, KOUKOU_API, START_DATE, END_DATE
@@ -407,3 +408,12 @@ def test_pw_reset_ok():
     }
     resp = TEST_CLIENT.patch(ep.RESET_PW_W_NS, json=reset_flds)
     assert resp.status_code == OK
+
+def test_get_req_headers():
+    """
+    Tests if get_req_headers returns a dictionary of header values 
+    """
+    request = Request({})
+    test_headers = {'test1' : 'test1', 'test2' : 'test2'}
+    request.headers = test_headers
+    assert ep.get_req_headers(request) == test_headers
