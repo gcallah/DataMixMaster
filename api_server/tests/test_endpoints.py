@@ -394,18 +394,25 @@ def test_login_failure():
 
 
 def test_req_pw_reset():
+    """
+    Test if a registered email can request a password reset.
+    """
     email = create_user()
     resp = TEST_CLIENT.get(f'{ep.PW_RESET_TOK_W_NS}/{email}')
     assert resp.status_code == OK
 
 
 def test_req_pw_reset_not_ok():
+    """
+    An invalid email should fail a password reset request.
+    """
     resp = TEST_CLIENT.get(f'{ep.PW_RESET_TOK_W_NS}/bad_email')
     assert resp.status_code == NOT_ACCEPTABLE
 
+
 def test_pw_reset_ok():
     """
-    Tests if a password with a properly created reset token can reset
+    Tests if a password reset request with a properly created reset token works
     """
     email = create_user()
     tok = ua.create_pw_reset_token(email)
@@ -416,6 +423,54 @@ def test_pw_reset_ok():
     }
     resp = TEST_CLIENT.patch(ep.RESET_PW_W_NS, json=reset_flds)
     assert resp.status_code == OK
+
+
+def test_pw_reset_bad_email():
+    """
+    Tests if a password reset request with an invalid email fails
+    """
+    email = create_user()
+    tok = ua.create_pw_reset_token(email)
+    reset_flds = {
+        ep.USER_ID : 'invalid email',
+        ep.NEW_PW : 'test',
+        ep.PW_RESET_TOK : tok,
+    }
+    resp = TEST_CLIENT.patch(ep.RESET_PW_W_NS, json=reset_flds)
+    assert resp.status_code == NOT_ACCEPTABLE
+
+
+def test_pw_reset_bad_token():
+    """
+    Tests if a password reset request with an invalid email fails
+    """
+    email = create_user()
+    tok = ua.create_pw_reset_token(email)
+    reset_flds = {
+        ep.USER_ID : email,
+        ep.NEW_PW : 'test',
+        ep.PW_RESET_TOK : 'invalid_token',
+    }
+    resp = TEST_CLIENT.patch(ep.RESET_PW_W_NS, json=reset_flds)
+    assert resp.status_code == NOT_ACCEPTABLE
+
+
+def test_pw_reset_other_token():
+    """
+    Tests if a password reset request with an different users reset token fails
+    """
+    email = create_user()
+    email2 = create_user()
+    tok = ua.create_pw_reset_token(email)
+    tok2 = ua.create_pw_reset_token(email2)
+    reset_flds = {
+        ep.USER_ID : email,
+        ep.NEW_PW : 'test',
+        ep.PW_RESET_TOK : tok2,
+    }
+    resp = TEST_CLIENT.patch(ep.RESET_PW_W_NS, json=reset_flds)
+    assert resp.status_code == NOT_ACCEPTABLE
+
 
 def test_get_req_headers():
     """
