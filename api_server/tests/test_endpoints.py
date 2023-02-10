@@ -37,11 +37,19 @@ TEST_CLIENT = ep.app.test_client()
 TRAVIS = os.environ.get('TRAVIS', False)
 
 
-def test_hello():
+def test_hello_get():
     """
-    See if Hello works.
+    See if get request on Hello works.
     """
     resp_json = TEST_CLIENT.get(ep.HELLO).get_json()
+    assert isinstance(resp_json['message'], str)
+
+
+def test_hello_post():
+    """
+    See if post request on Hello works.
+    """
+    resp_json = TEST_CLIENT.post(ep.HELLO).get_json()
     assert isinstance(resp_json['message'], str)
 
 
