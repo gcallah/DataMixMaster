@@ -480,3 +480,17 @@ def test_get_req_headers():
     test_headers = {'test1' : 'test1', 'test2' : 'test2'}
     request.headers = test_headers
     assert ep.get_req_headers(request) == test_headers
+
+
+def test_correct_auth_key():
+    """
+    Tests if the auth_key returned from a login returns a valid key
+    """
+    email = create_user()
+    login_flds = {
+        ep.EMAIL: email,
+        ep.PASSWORD: ep.SAMPLE_PASSWORD,
+    }
+    auth_key = TEST_CLIENT.post(ep.LOGIN_W_NS, json=login_flds).json
+    resp = TEST_CLIENT.get(ep.VALID_KEY_W_NS, headers=auth_key)
+    assert resp.status_code == OK
