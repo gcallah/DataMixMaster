@@ -1,5 +1,4 @@
-
-# Put "# noqa F401" in front of the import statements. The linter otherwise
+# Put "# noqa F401" after the import statements. The linter otherwise
 # will complain about unused imports.
 
 from user_auth.auth_key import is_valid_key  # noqa F401

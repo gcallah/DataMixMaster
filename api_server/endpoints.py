@@ -777,7 +777,7 @@ class AddNewDataSource(Resource):
                                    + "create this data source.")
 
             elif ret is None:
-                raise wz.NotAcceptable(f'Data source not accepted.')
+                raise wz.NotAcceptable(f'Data source {source} not accepted.')
         except ValueError as e:
             raise wz.NotAcceptable(str(e))
         print(f'Adding {new_dsrc.get_id()=} to repo.')
