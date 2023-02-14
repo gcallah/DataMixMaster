@@ -104,6 +104,22 @@ def test_get_dset_name(new_dset):
     assert new_dset.get_name() == ds.TEST_DS1_NM
 
 
+def test_get_dset_title(new_dset):
+    """
+    Tests the DataSet get_title method.
+    """
+    assert new_dset.get_title() == ds.TEST_DS1_NM
+
+
+def test_set_dset_title(new_dset):
+    """
+    Tests the DataSet set_title method.
+    """
+    NEW_TITLE = 'test'
+    new_dset.set_title(NEW_TITLE)
+    assert new_dset.get_title() == NEW_TITLE
+
+
 def test_stats(new_dset):
     """
     The data set's stats should be a STATS_SEP delimited string.

@@ -48,7 +48,7 @@ REPORT_PARAMS = {
             NAME: API_IDS,
             TYPE: STR,
             LIST: True,
-            VAL: [],
+            VAL: [None],
         },
         {
             NAME: FMT,

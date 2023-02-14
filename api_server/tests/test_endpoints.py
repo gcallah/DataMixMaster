@@ -13,6 +13,7 @@ import random
 from io import StringIO
 
 import pytest
+from flask import Request
 
 import common.time_fmts as tfmt
 from common.params import API_IDS, KOUKOU_API, START_DATE, END_DATE
@@ -27,6 +28,7 @@ import datasource.data_repos.data_source_repo as dsrc_repo
 import datasource.missing_data as md
 
 import api_server.endpoints as ep
+import user_auth as ua
 
 NON_EXISTENT_API = -1
 
@@ -35,11 +37,19 @@ TEST_CLIENT = ep.app.test_client()
 TRAVIS = os.environ.get('TRAVIS', False)
 
 
-def test_hello():
+def test_hello_get():
     """
-    See if Hello works.
+    See if get request on Hello works.
     """
     resp_json = TEST_CLIENT.get(ep.HELLO).get_json()
+    assert isinstance(resp_json['message'], str)
+
+
+def test_hello_post():
+    """
+    See if post request on Hello works.
+    """
+    resp_json = TEST_CLIENT.post(ep.HELLO).get_json()
     assert isinstance(resp_json['message'], str)
 
 
@@ -384,11 +394,103 @@ def test_login_failure():
 
 
 def test_req_pw_reset():
+    """
+    Test if a registered email can request a password reset.
+    """
     email = create_user()
     resp = TEST_CLIENT.get(f'{ep.PW_RESET_TOK_W_NS}/{email}')
     assert resp.status_code == OK
 
 
 def test_req_pw_reset_not_ok():
+    """
+    An invalid email should fail a password reset request.
+    """
     resp = TEST_CLIENT.get(f'{ep.PW_RESET_TOK_W_NS}/bad_email')
     assert resp.status_code == NOT_ACCEPTABLE
+
+
+def test_pw_reset_ok():
+    """
+    Tests if a password reset request with a properly created reset token works
+    """
+    email = create_user()
+    tok = ua.create_pw_reset_token(email)
+    reset_flds = {
+        ep.USER_ID : email,
+        ep.NEW_PW : 'test',
+        ep.PW_RESET_TOK : tok,
+    }
+    resp = TEST_CLIENT.patch(ep.RESET_PW_W_NS, json=reset_flds)
+    assert resp.status_code == OK
+
+
+def test_pw_reset_bad_email():
+    """
+    Tests if a password reset request with an invalid email fails
+    """
+    email = create_user()
+    tok = ua.create_pw_reset_token(email)
+    reset_flds = {
+        ep.USER_ID : 'invalid email',
+        ep.NEW_PW : 'test',
+        ep.PW_RESET_TOK : tok,
+    }
+    resp = TEST_CLIENT.patch(ep.RESET_PW_W_NS, json=reset_flds)
+    assert resp.status_code == NOT_ACCEPTABLE
+
+
+def test_pw_reset_bad_token():
+    """
+    Tests if a password reset request with an invalid email fails
+    """
+    email = create_user()
+    tok = ua.create_pw_reset_token(email)
+    reset_flds = {
+        ep.USER_ID : email,
+        ep.NEW_PW : 'test',
+        ep.PW_RESET_TOK : 'invalid_token',
+    }
+    resp = TEST_CLIENT.patch(ep.RESET_PW_W_NS, json=reset_flds)
+    assert resp.status_code == NOT_ACCEPTABLE
+
+
+def test_pw_reset_other_token():
+    """
+    Tests if a password reset request with an different users reset token fails
+    """
+    email = create_user()
+    email2 = create_user()
+    tok = ua.create_pw_reset_token(email)
+    tok2 = ua.create_pw_reset_token(email2)
+    reset_flds = {
+        ep.USER_ID : email,
+        ep.NEW_PW : 'test',
+        ep.PW_RESET_TOK : tok2,
+    }
+    resp = TEST_CLIENT.patch(ep.RESET_PW_W_NS, json=reset_flds)
+    assert resp.status_code == NOT_ACCEPTABLE
+
+
+def test_get_req_headers():
+    """
+    Tests if get_req_headers returns a dictionary of header values 
+    """
+    request = Request({})
+    test_headers = {'test1' : 'test1', 'test2' : 'test2'}
+    request.headers = test_headers
+    assert ep.get_req_headers(request) == test_headers
+
+
+def test_correct_auth_key():
+    """
+    Tests if the auth_key returned from a login returns a valid key
+    """
+    email = create_user()
+    login_flds = {
+        ep.EMAIL: email,
+        ep.PASSWORD: ep.SAMPLE_PASSWORD,
+    }
+    auth_key = TEST_CLIENT.post(ep.LOGIN_W_NS, json=login_flds).json
+    resp = TEST_CLIENT.get(ep.VALID_KEY_W_NS, headers=auth_key)
+    assert resp.status_code == OK
