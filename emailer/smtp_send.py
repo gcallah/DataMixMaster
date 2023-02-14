@@ -79,7 +79,7 @@ def slugify(s: str):
 @contextmanager
 def _stmp_conn(smtp_serv_host, sender, sender_pw):
     conn = _open_connection(smtp_serv_host)
-    login_ok = conn.login(sender, sender_pw)
+    conn.login(sender, sender_pw)
     try:
         yield conn
     finally:
@@ -117,9 +117,9 @@ BODY_IDX = 6
 
 if __name__ == '__main__':
     if len(sys.argv) < 4:
-        lg.log_info(f"Not enough arguments. Must supply - in this order - "
-                    f"smtp server, sender, sender password, subject, "
-                    f"(comma-separated) list of recipients, and html body.")
+        lg.log_info("Not enough arguments. Must supply - in this order - "
+                    "smtp server, sender, sender password, subject, "
+                    "(comma-separated) list of recipients, and html body.")
         sys.exit(1)
     send_mail(
         smtp_serv_host=sys.argv[SMTP_SERV_HOST_IDX],
