@@ -5,6 +5,7 @@ export AQL_DIR = $(PROJ_DIR)/aql
 export API_SERVER_DIR = $(PROJ_DIR)/api_server
 export DATA_DIR = $(PROJ_DIR)/data
 export DSRC_DIR = $(PROJ_DIR)/datasource
+export EMAILER_DIR = $(PROJ_DIR)/emailer
 export EXCEP_DIR = $(PROJ_DIR)/exceptions
 export LIB_DIR = $(PROJ_DIR)/common
 export REPORT_DIR = $(PROJ_DIR)/report
