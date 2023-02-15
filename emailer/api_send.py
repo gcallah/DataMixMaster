@@ -20,9 +20,10 @@ def send_mail(to_emails: str, subject: str, content: str,
         # for debugging:
         # print(response.body)
         # print(response.headers)
+        return response.status_code
     except Exception as e:
         print(str(e))
-    return response.status_code
+        return None
 
 
 def main():
