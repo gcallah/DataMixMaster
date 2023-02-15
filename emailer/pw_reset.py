@@ -15,8 +15,6 @@ SMTP = 'smtp'
 API = 'api'
 VALID_MAIL_METHODS = [SMTP, API]
 MAIL_METHOD = os.getenv('MAIL_METHOD', API)
-if MAIL_METHOD not in VALID_MAIL_METHODS:
-    raise ValueError(f'Invalid mail method: {MAIL_METHOD}')
 PW_RESET_SENDER = os.getenv('PW_RESET_SENDER')
 PW_RESET_SENDER_PW = os.getenv('PW_RESET_SENDER_PW')
 SMTP_SERV_HOST = os.getenv('SMTP_SERV_HOST')
@@ -26,13 +24,19 @@ BASE_URL = f'{urls.FRONTEND_BASE_URL}/reset_password'
 PW_RES_SUBJ = f'Reset Your {cnm.OUR_NAME} password'
 
 
+def is_valid_mail_method(method):
+    return method in VALID_MAIL_METHODS
+
+
 def send_pw_reset(
         reset_tok: str,
         user_email: str,
-        tok_ttl_minutes: int
+        tok_ttl_minutes: int,
+        mail_method=MAIL_METHOD
 ):
     if not reset_tok:
         raise ValueError(f'In send_pw_reset, no reset token: {reset_tok=}')
+
     MESSAGE = f"""
 <p>
   Hello,
@@ -55,7 +59,7 @@ def send_pw_reset(
 </p>
 """
     print('Sending password reset email.')
-    if MAIL_METHOD == SMTP:
+    if mail_method == SMTP:
         print('Using SMTP to send password reset email')
         if not PW_RESET_SENDER_PW:
             raise ValueError('In send_pw_reset, no sender pw: '
