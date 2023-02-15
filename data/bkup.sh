@@ -4,7 +4,10 @@ USER=gcallah
 USER_CONNECT_STR="mongodb+srv://koukoumongo1.yud9b.mongodb.net/userDB"
 API_CONNECT_STR="mongodb+srv://koukoumongo1.yud9b.mongodb.net/apiDB"
 TIME_SERIES_CONNECT_STR="mongodb+srv://koukoumongo1.yud9b.mongodb.net/time_seriesDB"
-DATA_DIR=/Users/gcallah/Business/APIMixMaster/data
+if [ -z $DATA_DIR ]
+then
+    DATA_DIR=/Users/gcallah/Business/APIMixMaster/data
+fi
 BKUP_DIR=$DATA_DIR/bkup
 EXP=/usr/local/bin/mongoexport
 
