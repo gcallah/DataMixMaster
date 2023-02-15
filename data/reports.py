@@ -83,8 +83,10 @@ def fetch_rpt(rpt_key: str):
     """
     db_nm = dbc.setup_connection(dbc.API_DB)
     if rd.rpt_dest_exists(rpt_key):
+        print(f'fetching report by dest: {rpt_key=}')
         return dbc.fetch_one(db_nm, RPT_COLLECT, {RPT_DEST: rpt_key})
     else:
+        print(f'fetching report by id: {rpt_key=}')
         return dbc.fetch_by_id(db_nm, RPT_COLLECT, rpt_key)
 
 

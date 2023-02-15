@@ -17,6 +17,7 @@ USER_EXISTS = -1
 NO_SUCH_USER = -2
 
 USER_COLLECT = 'users'
+LOGIN_COLLECT = 'logins'
 FIRST_NM = 'first_name'
 LAST_NM = 'last_name'
 EMAIL = 'email'
@@ -140,9 +141,9 @@ def add_login(user_id: str):
     Records a new login.
     """
     db_nm = dbc.setup_connection(dbc.USER_DB)
-    user = fetch_user(user_id)
-    if user:
-        dbc.append_to_list(db_nm, USER_COLLECT, EMAIL, user_id,
+    if user_exists(user_id):
+        print(f'adding login for {user_id=}')
+        dbc.append_to_list(db_nm, LOGIN_COLLECT, EMAIL, user_id,
                            LOGINS, tfmt.get_today())
 
 
@@ -150,9 +151,11 @@ def fetch_logins(user_id: str):
     """
     Fetches all logins for a user as a list.
     """
-    user = fetch_user(user_id)
-    if user:
-        return user[LOGINS]
+    db_nm = dbc.setup_connection(dbc.USER_DB)
+    print('Calling fetch_logins')
+    if user_exists(user_id):
+        return dbc.fetch_one(db_nm, LOGIN_COLLECT,
+                             filters={EMAIL: user_id})
 
 
 def add_rpt_recip(user_id: str, rec_email: str):

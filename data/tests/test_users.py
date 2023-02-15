@@ -44,6 +44,11 @@ def a_user():
     usr.del_user(A_USERS_EMAIL)
 
 
+@pytest.fixture(scope='function')
+def some_logins():
+    usr.add_login(A_USERS_EMAIL)
+
+
 def test_list_users():
     users = usr.list_users()
     assert isinstance(users, list)
@@ -74,18 +79,20 @@ def test_user_not_exists(a_user):
     assert not usr.user_exists(GARBAGE_TEST_USER)
 
 
-def test_fetch_logins(a_user):
+def test_fetch_logins(a_user, some_logins):
     logins = usr.fetch_logins(A_USERS_EMAIL)
-    assert isinstance(logins, list)
+    assert isinstance(logins[usr.LOGINS], list)
 
 
-def test_add_login(a_user):
+def test_add_login(a_user, some_logins):
     """
     Adding a login had better increase the number of logins.
     """
-    num_logins1 = len(usr.fetch_logins(A_USERS_EMAIL))
+    logins1 = usr.fetch_logins(A_USERS_EMAIL)
+    num_logins1 = len(logins1[usr.LOGINS])
     usr.add_login(A_USERS_EMAIL)
-    num_logins2 = len(usr.fetch_logins(A_USERS_EMAIL))
+    logins2 = usr.fetch_logins(A_USERS_EMAIL)
+    num_logins2 = len(logins2[usr.LOGINS])
     assert num_logins2 > num_logins1
 
 
