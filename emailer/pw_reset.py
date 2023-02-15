@@ -32,11 +32,12 @@ def send_pw_reset(
         reset_tok: str,
         user_email: str,
         tok_ttl_minutes: int,
-        mail_method=MAIL_METHOD
+        method=MAIL_METHOD
 ):
     if not reset_tok:
         raise ValueError(f'In send_pw_reset, no reset token: {reset_tok=}')
-
+    if not is_valid_mail_method(method):
+        raise ValueError(f'Bad mail method: {method}')
     MESSAGE = f"""
 <p>
   Hello,
@@ -59,7 +60,7 @@ def send_pw_reset(
 </p>
 """
     print('Sending password reset email.')
-    if mail_method == SMTP:
+    if method == SMTP:
         print('Using SMTP to send password reset email')
         if not PW_RESET_SENDER_PW:
             raise ValueError('In send_pw_reset, no sender pw: '
