@@ -33,10 +33,10 @@ all_tests: FORCE
 	cd $(AQL_DIR); make tests
 	cd $(API_SERVER_DIR); make tests
 	cd $(CONV_DIR); make tests
+	cd $(EMAILER_DIR); make tests
 	cd $(DATA_DIR); make tests
 	cd $(DSRC_DIR); make tests
 	cd $(DASH_DIR); make tests
-	cd $(EMAILER_DIR); make tests
 	cd $(LIB_DIR); make tests
 	cd $(REPORT_DIR); make tests
 	cd $(SUBSCRIPTION_DIR); make tests
