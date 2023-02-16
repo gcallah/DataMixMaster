@@ -91,6 +91,7 @@ def fetch_rpt(rpt_key: str):
 
 
 def get_rpt_sections(rpt):
+    print(f'In get_rpt_sections, {rpt=}')
     return rpt[SECTIONS]
 
 
