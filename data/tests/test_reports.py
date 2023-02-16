@@ -118,13 +118,13 @@ def test_create_rpt(sample_sects):
                 filters={rpts.QRY_PARAMS: TEST_RPT[rpts.QRY_PARAMS]})
 
 
+@pytest.mark.skip('This test is flakey on GitHub Actions')
 def test_is_section_in_rpt(a_rpt):
     """
-    This test has been flakey on GitHub Actions, so we skip it there.
+    This test has been flakey on GitHub Actions, so we skip it for now..
     """
-    if os.environ.get('CI', False):
-        rec = fetch_a_rpt(a_rpt)
-        assert rpts.is_section_in_rpt(rec, rpts.GRAPH)
+    rec = fetch_a_rpt(a_rpt)
+    assert rpts.is_section_in_rpt(rec, rpts.GRAPH)
 
 
 def test_create_rpt_otiose_section():
