@@ -97,7 +97,6 @@ def get_rpt_sections(rpt):
 
 def is_section_in_rpt(rpt, sect_nm):
     sections = get_rpt_sections(rpt)
-    print(f'{sections =}')
     for section in sections:
         if section[NAME] == sect_nm:
             return True

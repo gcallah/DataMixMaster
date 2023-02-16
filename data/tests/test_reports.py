@@ -81,7 +81,7 @@ def add_rpt():
     dbc.insert_doc(db_nm, rpts.RPT_COLLECT, test_rpt)
 
 
-def fetch_a_rpt():
+def fetch_a_rpt(a_rpt):
     return dbc.fetch_one(db_nm, rpts.RPT_COLLECT,
                          filters={rpts.QRY_PARAMS: TEST_RPT[rpts.QRY_PARAMS]})
 
@@ -119,7 +119,7 @@ def test_create_rpt(sample_sects):
 
 # @pytest.mark.skip('Test is flakey: must debug!')
 def test_is_section_in_rpt(a_rpt):
-    rec = fetch_a_rpt()
+    rec = fetch_a_rpt(a_rpt)
     # print(f'{rec =}')
     assert rpts.is_section_in_rpt(rec, rpts.GRAPH)
 
@@ -179,7 +179,7 @@ def test_del_rpt(add_rpt):
 
 
 def test_is_rpt_valid(a_rpt):
-    rec = fetch_a_rpt()
+    rec = fetch_a_rpt(a_rpt)
     assert rpts.is_rpt_valid(rpts.get_rpt_id(rec))
 
 
