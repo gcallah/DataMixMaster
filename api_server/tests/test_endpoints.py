@@ -347,6 +347,8 @@ def gen_email():
 def a_user_email():
     """
     Creates a user and returns the user's email.
+    We should add code to delete the user after they are
+    used in a test!
     """
     args = copy.deepcopy(ep.SAMPLE_SIGNUP_FLDS)
     email = gen_email()
