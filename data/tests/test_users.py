@@ -24,6 +24,9 @@ TEST_ORG = "koukour inc"
 EMAIL_SUFFIX = '@someplace.com'
 VALID_PASSWD = 'Fl000by!'
 CRAP_PASSWD = ''  # should never be allowed!
+SOME_PAST_DATE = '2020/01/01'
+A_LATER_PAST_DATE = '2022/01/01'
+
 
 # We can do this globally here because it's not running on the server.
 db_nm = dbc.setup_connection(dbc.USER_DB)
@@ -39,17 +42,18 @@ def gen_new_user_email():
 
 @pytest.fixture(scope='function')
 def a_user():
-    usr.create_user(A_USERS_EMAIL, TEST_FN, TEST_LN, VALID_PASSWD, TEST_SALT)
-    yield
+    user = usr.create_user(A_USERS_EMAIL, TEST_FN, TEST_LN, VALID_PASSWD, TEST_SALT)
+    yield user
     usr.del_user(A_USERS_EMAIL)
 
 
 @pytest.fixture(scope='function')
 def some_logins():
-    usr.add_login(A_USERS_EMAIL)
+    usr.add_login(A_USERS_EMAIL, date=SOME_PAST_DATE)
+    usr.add_login(A_USERS_EMAIL, date=A_LATER_PAST_DATE)
 
 
-def test_list_users():
+def test_list_users(a_user):
     users = usr.list_users()
     assert isinstance(users, list)
     assert len(users) > 0
@@ -94,6 +98,17 @@ def test_add_login(a_user, some_logins):
     logins2 = usr.fetch_logins(A_USERS_EMAIL)
     num_logins2 = len(logins2[usr.LOGINS])
     assert num_logins2 > num_logins1
+
+
+def test_get_last_login(a_user, some_logins):
+    assert usr.get_last_login(A_USERS_EMAIL) == A_LATER_PAST_DATE
+
+
+def test_get_last_login_bad_user():
+    """
+    We should get a blank string for bad requests.
+    """
+    assert usr.get_last_login(A_USERS_EMAIL) == ''
 
 
 def test_update_pw_reset_token(a_user):

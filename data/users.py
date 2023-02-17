@@ -43,10 +43,7 @@ def list_users():
     users = dbc.fetch_all(db_nm, USER_COLLECT)
     user_list = []
     for user in users:
-        last = ''
-        logins = user.get(LOGINS, None)
-        if logins:
-            last = logins[-1]
+        last = get_last_login(user[USER_ID])
         user_list.append({'id': user[USER_ID], 'last login': last})
     return user_list
 
@@ -136,15 +133,17 @@ def get_user_key(user_id: str):
         return None
 
 
-def add_login(user_id: str):
+def add_login(user_id: str, date=None):
     """
     Records a new login.
+    Potentially passing a date is useful for testing.
     """
     db_nm = dbc.setup_connection(dbc.USER_DB)
     if user_exists(user_id):
         print(f'adding login for {user_id=}')
-        dbc.append_to_list(db_nm, LOGIN_COLLECT, EMAIL, user_id,
-                           LOGINS, tfmt.get_today())
+        if date is None:
+            date = tfmt.get_today()
+        dbc.append_to_list(db_nm, LOGIN_COLLECT, EMAIL, user_id, LOGINS, date)
 
 
 def fetch_logins(user_id: str):
@@ -156,6 +155,14 @@ def fetch_logins(user_id: str):
     if user_exists(user_id):
         return dbc.fetch_one(db_nm, LOGIN_COLLECT,
                              filters={EMAIL: user_id})
+
+
+def get_last_login(user_id):
+    logins = fetch_logins(user_id)
+    if logins and len(logins[LOGINS]):
+        return logins[LOGINS][-1]
+    else:
+        return ''
 
 
 def add_rpt_recip(user_id: str, rec_email: str):
