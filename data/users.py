@@ -13,8 +13,6 @@ import data.db_connect as dbc
 
 
 SUCCESS = 0
-USER_EXISTS = -1
-NO_SUCH_USER = -2
 
 USER_COLLECT = 'users'
 LOGIN_COLLECT = 'logins'
@@ -71,12 +69,12 @@ def create_user(email: str, firstname: str, lastname: str,
                 passwd: str, salt: str, org: str = None):
     """
     Creates a new user.
-    If the user email exists, return USER_EXISTS.
+    If the user email exists, raise ValueError.
     Otherwise, return the new user's id.
     """
     db_nm = dbc.setup_connection(dbc.USER_DB)
     if user_exists(email):
-        return USER_EXISTS
+        raise ValueError(f'{email=} already exists in userDB')
     else:
         return dbc.insert_doc(db_nm, USER_COLLECT,
                               {EMAIL: email,
@@ -97,18 +95,14 @@ def create_user(email: str, firstname: str, lastname: str,
 def del_user(user_id: str):
     """
     Deletes a user.
-    If the user user_id doesn't exist,
-        return NO_SUCH_USER.
+    If the user user_id doesn't exist, raise ValueError.
     Otherwise, return SUCCESS
     """
     db_nm = dbc.setup_connection(dbc.USER_DB)
     if not user_exists(user_id):
-        return NO_SUCH_USER
+        raise ValueError(f'{user_id=} is not in the database.')
     else:
-        dbc.del_one(db_nm, USER_COLLECT,
-                    {EMAIL: user_id})
-        # Note: since user_id are unique we
-        # dont need to filter for password
+        dbc.del_one(db_nm, USER_COLLECT, {EMAIL: user_id})
         return SUCCESS
 
 

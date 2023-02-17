@@ -12,20 +12,16 @@ import data.users as usr
 
 # email for the a_user fixture:
 A_USERS_EMAIL = 'test1729@koukoudata.com'
-# KNOWN_TEST_USER is for tests not using a fixture:
-# should be gradually eliminated.
-KNOWN_TEST_USER = 'test999@koukoudata.com'
 GARBAGE_TEST_USER = 'suhdfhjgfh'  # not even valid email addr!
 GIANT_INT = 10 ** 20
 TEST_LN = "ln"
 TEST_FN = "fn"
 TEST_SALT = "fiaklsnfef"
-TEST_ORG = "koukour inc"
+TEST_ORG = "koukou inc"
 EMAIL_SUFFIX = '@someplace.com'
 VALID_PASSWD = 'Fl000by!'
-CRAP_PASSWD = ''  # should never be allowed!
 SOME_PAST_DATE = '2020/01/01'
-A_LATER_PAST_DATE = '2022/01/01'
+LAST_LOGIN_DATE = '2022/01/01'
 
 
 # We can do this globally here because it's not running on the server.
@@ -50,7 +46,7 @@ def a_user():
 @pytest.fixture(scope='function')
 def some_logins():
     usr.add_login(A_USERS_EMAIL, date=SOME_PAST_DATE)
-    usr.add_login(A_USERS_EMAIL, date=A_LATER_PAST_DATE)
+    usr.add_login(A_USERS_EMAIL, date=LAST_LOGIN_DATE)
 
 
 def test_list_users(a_user):
@@ -101,7 +97,7 @@ def test_add_login(a_user, some_logins):
 
 
 def test_get_last_login(a_user, some_logins):
-    assert usr.get_last_login(A_USERS_EMAIL) == A_LATER_PAST_DATE
+    assert usr.get_last_login(A_USERS_EMAIL) == LAST_LOGIN_DATE
 
 
 def test_get_last_login_bad_user():
@@ -122,15 +118,28 @@ def test_update_pw_reset_token(a_user):
 
 
 def test_create_user():
-    ret = usr.create_user(KNOWN_TEST_USER, TEST_FN,
-                          TEST_LN, VALID_PASSWD,
-                          TEST_SALT, TEST_ORG)
+    """
+    Can we create a new user?
+    """
+    ret = usr.create_user(A_USERS_EMAIL, TEST_FN,
+                          TEST_LN, VALID_PASSWD, TEST_SALT, TEST_ORG)
     assert ret is not None
-    usr.del_user(KNOWN_TEST_USER)
+    usr.del_user(A_USERS_EMAIL)
+
+
+def test_create_dup_user(a_user):
+    """
+    Make sure we can't add a 2nd user with an existing user id.
+    (Ids are currently email addresses.)
+    """
+    with pytest.raises(ValueError):
+        usr.create_user(A_USERS_EMAIL, TEST_FN, TEST_LN,
+                        VALID_PASSWD, TEST_SALT, TEST_ORG)
 
 
 def test_del_no_such_user():
-    assert usr.del_user(GARBAGE_TEST_USER) == usr.NO_SUCH_USER
+    with pytest.raises(ValueError):
+        usr.del_user(GARBAGE_TEST_USER)
 
 
 def test_update_key(a_user):
@@ -157,22 +166,16 @@ def test_update_pw(a_user):
     assert user[usr.PW_RES_TOK] == ''
 
 
-def test_replace_rpt_recips():
-    usr.create_user(KNOWN_TEST_USER, TEST_FN, TEST_LN, VALID_PASSWD,
-                    TEST_SALT, TEST_ORG)
+def test_replace_rpt_recips(a_user):
     new_recips = ['fred@mac.com', 'bean@gmail.com']
-    ret = usr.replace_rpt_recips(KNOWN_TEST_USER, new_recips)
-    user = usr.fetch_user(KNOWN_TEST_USER)
+    ret = usr.replace_rpt_recips(A_USERS_EMAIL, new_recips)
+    user = usr.fetch_user(A_USERS_EMAIL)
     assert user[usr.RPT_RECIPS] == new_recips
-    usr.del_user(KNOWN_TEST_USER)
 
 
-def test_add_rpt_recip():
-    usr.create_user(KNOWN_TEST_USER, TEST_FN, TEST_LN, VALID_PASSWD,
-                    TEST_SALT, TEST_ORG)
-    recips = usr.add_rpt_recip(KNOWN_TEST_USER, 'fred@mac.com')
+def test_add_rpt_recip(a_user):
+    recips = usr.add_rpt_recip(A_USERS_EMAIL, 'fred@mac.com')
     assert 'fred@mac.com' in recips
-    usr.del_user(KNOWN_TEST_USER)
 
 
 def test_add_rpt_recip_bad_user():
@@ -182,13 +185,11 @@ def test_add_rpt_recip_bad_user():
 
 def test_add_rpt_recip_bad_recip():
     with pytest.raises(TypeError):
-        recips = usr.add_rpt_recip(KNOWN_TEST_USER, 7)
+        recips = usr.add_rpt_recip(A_USERS_EMAIL, 7)
 
 
-def test_get_rpt_recips():
-    usr.create_user(KNOWN_TEST_USER, TEST_FN, TEST_LN, VALID_PASSWD,
-                    TEST_SALT, TEST_ORG)
-    recips = usr.get_rpt_recips(KNOWN_TEST_USER)
+def test_get_rpt_recips(a_user):
+    recips = usr.get_rpt_recips(A_USERS_EMAIL)
     assert isinstance(recips, list)
 
 
