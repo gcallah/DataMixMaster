@@ -27,6 +27,8 @@ from report.data_set import DataSet
 TEST_DATA_DIR = pathlib.Path(os.getenv('TEST_DATA_DIR', '../test_data'))
 NON_EXISTENT_API = "-1"
 
+TEST_API_JSON = 'API200.json'
+
 ABS_ERROR_TOL = .01
 TEST_COL_NM = ds.TEST_COL_NM
 
@@ -80,6 +82,14 @@ def new_dframe():
     Does a deepcopy so one test doesn't f*(& up another one.
     """
     return deepcopy(dfr.TEST_DFR)
+
+
+@pytest.mark.skip('Must figure out proper json format to feed to from_json().')
+def test_dset_from_json():
+    fl = open(f'{TEST_DATA_DIR}/{TEST_API_JSON}')
+    json_dict = json.load(fl)
+    dset = ds.DataSet.from_json(json.dumps(json_dict))
+    assert isinstance(dset, ds.DataSet)
 
 
 def test_dset_from_json_bad_dtype():
