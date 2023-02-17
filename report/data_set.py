@@ -129,13 +129,12 @@ class DataSet(object):
         DataSet
         """
         ds_json = json.loads(ds_json)
-        dtype = ds_json[DTYPE]
+        dtype = ds_json.get(DTYPE, dtyp.TIME_SERIES)
+        if not dtyp.is_valid_dtype(dtype):
+            raise ValueError(f'Invalid dtype in from_json: {dtype=}')
         freq = frq.Freq(ds_json[STYPE])
         df_json_str = json.dumps(ds_json[DATA])
         df = dfr.DataFrame.from_json(df_json_str)
-        # TODO: If the index doesn't get a name from the json
-        # find and use the common primary key name for it
-        # Query: how will getting this help us?
         cols = [Col.from_json(col_json) for col_json in ds_json[COLS]]
         dfr.fix_col_types(cols, df)
         return cls(ds_json[NAME], df, freq,

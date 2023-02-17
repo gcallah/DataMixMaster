@@ -7,6 +7,7 @@ import copy
 import os
 from copy import deepcopy
 import pathlib
+import json
 
 import numpy as np
 import pytest
@@ -79,6 +80,20 @@ def new_dframe():
     Does a deepcopy so one test doesn't f*(& up another one.
     """
     return deepcopy(dfr.TEST_DFR)
+
+
+def test_dset_from_json_bad_dtype():
+    json_dict = {}
+    json_dict[ds.DTYPE] = 'Bad dtype!'
+    with pytest.raises(ValueError):
+        ds.DataSet.from_json(json.dumps(json_dict))
+
+
+def test_dset_from_json_bad_stype():
+    json_dict = {}
+    json_dict[ds.STYPE] = 'Bad stype!'
+    with pytest.raises(ValueError):
+        ds.DataSet.from_json(json.dumps(json_dict))
 
 
 def test_format_col(new_dset):
