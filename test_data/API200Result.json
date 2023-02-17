@@ -1,0 +1,237 @@
+{
+  "name": "",
+  "descr": "GNI per capita (formerly GNP per capita) is the gross national income, converted to U.S. dollars using the World Bank Atlas method, divided by the midyear population. GNI is the sum of value added by all resident producers plus any product taxes (less subsidies) not included in the valuation of output plus net receipts of primary income (compensation of employees and property income) from abroad. GNI, calculated in national currency, is usually converted to U.S. dollars at official exchange rates for comparisons across economies, although an alternative rate is used when the official exchange rate is judged to diverge by an exceptionally large margin from the rate actually applied in international transactions. To smooth fluctuations in prices and exchange rates, a special Atlas method of conversion is used by the World Bank. This applies a conversion factor that averages the exchange rate for a given year and the two preceding years, adjusted for differences in rates of inflation between the country, and through 2000, the G-5 countries (France, Germany, Japan, the United Kingdom, and the United States). From 2001, these countries include the Euro area, Japan, the United Kingdom, and the United States.",
+  "tag": "200",
+  "dtype": "time series",
+  "stype": "1Y",
+  "our_hdrs": null,
+  "api_resp_hdrs": null,
+  "cols": [
+    {
+      "name": "date",
+      "type": null,
+      "domain": "default",
+      "footnotes": {}
+    },
+    {
+      "name": "South Africa GNI per Capita in US$, Atlas Method [The World Bank]",
+      "type": null,
+      "domain": "average",
+      "footnotes": {
+        "units": "Per capita US dollars.",
+        "source": "",
+        "link": "https://api.worldbank.org/v2/country/ZA/indicator/NY.GNP.PCAP.CD?&format=json",
+        "description": "GNI per capita (formerly GNP per capita) is the gross national income, converted to U.S. dollars using the World Bank Atlas method, divided by the midyear population. GNI is the sum of value added by all resident producers plus any product taxes (less subsidies) not included in the valuation of output plus net receipts of primary income (compensation of employees and property income) from abroad. GNI, calculated in national currency, is usually converted to U.S. dollars at official exchange rates for comparisons across economies, although an alternative rate is used when the official exchange rate is judged to diverge by an exceptionally large margin from the rate actually applied in international transactions. To smooth fluctuations in prices and exchange rates, a special Atlas method of conversion is used by the World Bank. This applies a conversion factor that averages the exchange rate for a given year and the two preceding years, adjusted for differences in rates of inflation between the country, and through 2000, the G-5 countries (France, Germany, Japan, the United Kingdom, and the United States). From 2001, these countries include the Euro area, Japan, the United Kingdom, and the United States."
+      }
+    }
+  ],
+  "data": [
+    [
+      "1972",
+      1040
+    ],
+    [
+      "1973",
+      1250
+    ],
+    [
+      "1974",
+      1570
+    ],
+    [
+      "1975",
+      1790
+    ],
+    [
+      "1976",
+      1720
+    ],
+    [
+      "1977",
+      1650
+    ],
+    [
+      "1978",
+      1750
+    ],
+    [
+      "1979",
+      2080
+    ],
+    [
+      "1980",
+      2660
+    ],
+    [
+      "1981",
+      3050
+    ],
+    [
+      "1982",
+      2940
+    ],
+    [
+      "1983",
+      2700
+    ],
+    [
+      "1984",
+      2640
+    ],
+    [
+      "1985",
+      2270
+    ],
+    [
+      "1986",
+      2090
+    ],
+    [
+      "1987",
+      2290
+    ],
+    [
+      "1988",
+      2730
+    ],
+    [
+      "1989",
+      2880
+    ],
+    [
+      "1990",
+      2890
+    ],
+    [
+      "1991",
+      3020
+    ],
+    [
+      "1992",
+      3290
+    ],
+    [
+      "1993",
+      3440
+    ],
+    [
+      "1994",
+      3610
+    ],
+    [
+      "1995",
+      3780
+    ],
+    [
+      "1996",
+      3830
+    ],
+    [
+      "1997",
+      3790
+    ],
+    [
+      "1998",
+      3420
+    ],
+    [
+      "1999",
+      3330
+    ],
+    [
+      "2000",
+      3280
+    ],
+    [
+      "2001",
+      3080
+    ],
+    [
+      "2002",
+      2890
+    ],
+    [
+      "2003",
+      3180
+    ],
+    [
+      "2004",
+      4070
+    ],
+    [
+      "2005",
+      5480
+    ],
+    [
+      "2006",
+      6180
+    ],
+    [
+      "2007",
+      6510
+    ],
+    [
+      "2008",
+      6560
+    ],
+    [
+      "2009",
+      6420
+    ],
+    [
+      "2010",
+      6810
+    ],
+    [
+      "2011",
+      7700
+    ],
+    [
+      "2012",
+      8320
+    ],
+    [
+      "2013",
+      8050
+    ],
+    [
+      "2014",
+      7340
+    ],
+    [
+      "2015",
+      6550
+    ],
+    [
+      "2016",
+      5960
+    ],
+    [
+      "2017",
+      5950
+    ],
+    [
+      "2018",
+      6390
+    ],
+    [
+      "2019",
+      6730
+    ],
+    [
+      "2020",
+      6090
+    ],
+    [
+      "2021",
+      6530
+    ]
+  ],
+  "stats": "\tSouth Africa GNI per Capita in US$, Atlas Method [The World Bank]\ncount\t50.0\nmean\t4071.4\nstd\t2045.4279628039726\nmin\t1040.0\n25%\t2670.0\n50%\t3310.0\n75%\t6157.5\nmax\t8320.0\n",
+  "corrs": "",
+  "var": "Data\tVariance\nSouth Africa GNI per Capita in US$, Atlas Method [The World Bank]\t4183775.5510204094\n",
+  "skew": "Data\tSkew\nSouth Africa GNI per Capita in US$, Atlas Method [The World Bank]\t0.5291345472883565\n",
+  "kurt": "Data\tKurtosis\nSouth Africa GNI per Capita in US$, Atlas Method [The World Bank]\t-1.043974429662013\n",
+  "orientation": null,
+  "order": "asc"
+}
