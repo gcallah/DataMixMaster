@@ -129,7 +129,7 @@ GRAPH = 'Graph'
 DATA_TABLE = 'Data Table'
 STAT_SUMM = 'Statistical Summary'
 CORR = 'Correlations'
-HIGHER_MOMENTS = 'Higher Moments'
+HIGHER_MOMENTS = 'Notable Moments'
 SECT_NAMES = [GRAPH, DATA_TABLE, STAT_SUMM, CORR, HIGHER_MOMENTS]
 
 # We only need one section for sections to be valid.
