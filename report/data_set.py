@@ -114,34 +114,6 @@ class DataSet(object):
     order: str
         The intended sort order.
     """
-    @classmethod
-    def from_json(cls, ds_json: str):
-        """
-        Constructs a DataSet from a JSON string.
-
-        Parameters
-        ----------
-        ds_json : str
-            A JSON string.
-
-        Returns
-        -------
-        DataSet
-        """
-        ds_json = json.loads(ds_json)
-        dtype = ds_json.get(DTYPE, dtyp.TIME_SERIES)
-        if not dtyp.is_valid_dtype(dtype):
-            raise ValueError(f'Invalid dtype in from_json: {dtype=}')
-        freq = frq.Freq(ds_json[STYPE])
-        df_json_str = json.dumps(ds_json[DATA])
-        df = dfr.DataFrame.from_json(df_json_str)
-        cols = [Col.from_json(col_json) for col_json in ds_json[COLS]]
-        dfr.fix_col_types(cols, df)
-        return cls(ds_json[NAME], df, freq,
-                   descr=ds_json[DESCR], dtype=dtype, cols=cols,
-                   orientation=ds_json.get(prsp.ORIENTATION),
-                   order=ds_json.get(ORDER))
-
     def __init__(self,  # noqa CFQ002
                  name: str,
                  df,

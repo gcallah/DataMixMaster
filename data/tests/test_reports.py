@@ -64,8 +64,8 @@ def a_rpt():
     does not blow up other tests.
     """
     test_rpt = deepcopy(TEST_RPT)
-    dbc.insert_doc(db_nm, rpts.RPT_COLLECT, test_rpt)
-    yield
+    rpt_id = dbc.insert_doc(db_nm, rpts.RPT_COLLECT, test_rpt)
+    yield rpt_id
     dbc.del_one(db_nm, rpts.RPT_COLLECT,
                 filters={rpts.QRY_PARAMS: TEST_RPT[rpts.QRY_PARAMS]})
 
@@ -79,7 +79,7 @@ def add_rpt():
     does not blow up other tests.
     """
     test_rpt = deepcopy(TEST_RPT)
-    dbc.insert_doc(db_nm, rpts.RPT_COLLECT, test_rpt)
+    return dbc.insert_doc(db_nm, rpts.RPT_COLLECT, test_rpt)
 
 
 def fetch_a_rpt(a_rpt):

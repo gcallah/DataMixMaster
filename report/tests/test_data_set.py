@@ -84,29 +84,6 @@ def new_dframe():
     return deepcopy(dfr.TEST_DFR)
 
 
-@pytest.mark.skip('Must figure out proper json format to feed to from_json().')
-def test_dset_from_json():
-    fl = open(f'{TEST_DATA_DIR}/{TEST_API_JSON}')
-    json_dict = json.load(fl)
-    json_dict[ds.DATA] = [["1972", 1040], ["1973", 1250]]
-    dset = ds.DataSet.from_json(json.dumps(json_dict))
-    assert isinstance(dset, ds.DataSet)
-
-
-def test_dset_from_json_bad_dtype():
-    json_dict = {}
-    json_dict[ds.DTYPE] = 'Bad dtype!'
-    with pytest.raises(ValueError):
-        ds.DataSet.from_json(json.dumps(json_dict))
-
-
-def test_dset_from_json_bad_stype():
-    json_dict = {}
-    json_dict[ds.STYPE] = 'Bad stype!'
-    with pytest.raises(ValueError):
-        ds.DataSet.from_json(json.dumps(json_dict))
-
-
 def test_format_col(new_dset):
     """
     Test formatting a column.

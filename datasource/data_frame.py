@@ -307,11 +307,13 @@ class DataFrame():
         return corr_df.to_csv(sep=STATS_SEP, index=INCLUDE_ROW_NAMES)
 
     def calc_var(self):
+        """
+        The whole "dirty" / "clean" CSV business is because some pandas
+        functions need their csv cleaned up.
+        """
         var_df = self.pd_df.var()
         dirty_csv = var_df.to_csv(sep=STATS_SEP, index=INCLUDE_ROW_NAMES)
-        print(f'{dirty_csv=}')
         clean = clean_csv(dirty_csv)
-        print(f'{clean=}')
         return "Data\tVariance\n" + clean
 
     def calc_skew(self):
