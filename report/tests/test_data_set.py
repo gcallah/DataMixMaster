@@ -636,3 +636,17 @@ def test_fill_missing_data_next(new_dset_w_nan):
     new_dset_w_nan.fill_missing_data(md.NEXT)
     new_val = new_dset_w_nan.get_val(dfr.TEST_COL_NM, ds.NAN_ROW)
     assert new_val == ds.NAN_TEST_VAL_NEXT
+
+
+def test_fmt_val_for_json_int64():
+    ret = ds.fmt_val_for_json(np.int64(1729))
+    assert isinstance(ret, int)
+
+
+def test_fmt_val_for_json_float64():
+    ret = ds.fmt_val_for_json(np.float64(3.142998923849))
+    assert isinstance(ret, float)
+
+
+def test_str(new_dset):
+    assert isinstance(str(new_dset), str)

@@ -83,6 +83,20 @@ ADD_COLS = 'add_cols'
 TEST_COL_NM = prsp.TEST_COL_NM
 
 
+def fmt_val_for_json(val):
+    ret = None
+    if isinstance(val, np.int64):
+        ret = int(val)
+    elif isinstance(val, np.float64):
+        if np.isnan(val):
+            ret = None
+        else:
+            ret = float(val)
+    else:
+        ret = str(val)
+    return ret
+
+
 class DataSet(object):
     """This class represents a distinct collection of data.
 
@@ -298,20 +312,8 @@ class DataSet(object):
         return [index_str]
 
     def _sorted_row_values(self, row, cols_json) -> List:
-        return [self._fmt_val_for_json(row[colmn[NAME]])
+        return [fmt_val_for_json(row[colmn[NAME]])
                 for colmn in cols_json[IDX_COL_POSITION + 1:]]
-
-    def _fmt_val_for_json(self, val):
-        if isinstance(val, np.int64):
-            ret = int(val)
-        elif isinstance(val, np.float64):
-            if np.isnan(val):
-                ret = None
-            else:
-                ret = float(val)
-        else:
-            ret = str(val)
-        return ret
 
     def set_date_range(self, start_date, end_date):
         self.dframe.set_date_range(start_date, end_date)
