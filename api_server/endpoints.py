@@ -219,6 +219,7 @@ ENDPOINTS_MAP = {
     'ReplaceRecip': REPLACE_RECIPS_W_NS,
     'ListRecips': LIST_RECIP_W_NS,
     'RptDests': f'{RPT_DESTS_W_NS}/{LIST}',
+    'RptDestsAuthList': f'/{RPT_DESTS}/{AUTH_USERS}/{LIST}',
     'ResetTok': PW_RESET_TOK_W_NS,
     'ResetPW': RESET_PW_W_NS,
     'STypes': f'{STYPES_W_NS}/{MAP}',
