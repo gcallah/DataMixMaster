@@ -531,7 +531,7 @@ replace_recips_fields = api.model('ReplaceRecips', {
 @account.route(REPLACE_RECIPS)
 class ReplaceRecips(Resource):
     """
-    Add a report recipient to a user's account.
+    Replace report recipients for a user's account.
     """
     @api.expect(replace_recips_fields)
     @api.response(HTTPStatus.OK, 'Success')
@@ -548,7 +548,7 @@ class ReplaceRecips(Resource):
 @account.route(f'{LIST_RECIPS}/<user_id>')
 class ListRecips(Resource):
     """
-    Add a report recipient to a user's account.
+    List recipients associated to a user's account.
     """
     @api.response(HTTPStatus.OK, 'Success')
     @api.response(HTTPStatus.NOT_FOUND, 'Not found')
