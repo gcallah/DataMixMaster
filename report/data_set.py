@@ -84,6 +84,10 @@ TEST_COL_NM = prsp.TEST_COL_NM
 
 
 def fmt_val_for_json(val):
+    """
+    Perhaps this is a comprehensive list of conversions we need:
+    but I am not convinced.
+    """
     ret = None
     if isinstance(val, np.int64):
         ret = int(val)

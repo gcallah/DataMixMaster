@@ -84,6 +84,10 @@ def new_dframe():
     return deepcopy(dfr.TEST_DFR)
 
 
+def test_str(new_dset):
+    assert isinstance(str(new_dset), str)
+
+
 def test_format_col(new_dset):
     """
     Test formatting a column.
@@ -648,5 +652,10 @@ def test_fmt_val_for_json_float64():
     assert isinstance(ret, float)
 
 
-def test_str(new_dset):
-    assert isinstance(str(new_dset), str)
+def test_prep_for_delivery(new_dset):
+    new_dset.prep_for_delivery()
+    assert new_dset.stats is not None
+    assert new_dset.corrs is not None
+    assert new_dset.var is not None
+    assert new_dset.skew is not None
+    assert new_dset.kurt is not None
