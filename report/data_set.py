@@ -9,15 +9,10 @@ from copy import deepcopy
 import json
 import functools
 import pathlib
-import contextlib as ctxt
-import unittest.mock as mock
-from typing import List, Optional
+from typing import List
 
 import numpy as np
 import typing
-
-# import common.log as lg
-from exceptions.exceptions import APINotFoundError
 
 import common.time_fmts as tfmt
 
@@ -31,7 +26,6 @@ import datasource.date_index as di
 import datasource.dtype as dtyp
 import datasource.data_series as dsrs
 import datasource.data_source as dsrc
-import datasource.data_repos.data_source_repo as dsrc_repo
 import datasource.parse_resp as prsp
 import datasource.primary_key as pk
 import datasource.url_loader as uldr
@@ -756,7 +750,7 @@ class DataSet(object):
             self.shift_align_origin(origin)
 
 
-def dset_from_raw_data(api_id: str) -> Optional[DataSet]:
+def dset_from_raw_data(api_id, api_info, api_data):
     """
     Return a DataSet from a data source's data.
     Parameters
@@ -769,12 +763,6 @@ def dset_from_raw_data(api_id: str) -> Optional[DataSet]:
     DataSet
         Constructed from the API's configuration and API's data.
     """
-    api_info = dsrc_repo.get_data_source(api_id)
-    if not api_info:
-        raise APINotFoundError(f"No API found with {api_id=}.")
-    api_data = dsrc_repo.get_data_source_data(api_id, data_src=api_info)
-    if not api_data:
-        raise ValueError(f"No data found for {api_id=}.")
     try:
         dframe = prsp.extract_df(api_id, api_info, api_data)
     except Exception as e:
@@ -1022,22 +1010,6 @@ def make_test_dset(  # noqa: CFQ002
         cols=[Col(name=col_nm) for col_nm in col_nms],
         order=order,
     )
-
-
-@ctxt.contextmanager
-def mock_dset_from_raw_data(dset: DataSet):
-    """
-    For use in tests. Mocks the DataSet.dset_from_raw_data(...) method so that
-    it returns the given dset.
-
-    Syntax for use:
-
-    with mock_dset_from_raw_data(<dset>):
-    <code that relies on dset returned from DataSet.dset_from_raw_data(...)>
-    """
-    with mock.patch("dataset.dset_from_raw_data") as dset_from_raw_data:
-        dset_from_raw_data.return_value = dset
-        yield
 
 
 def from_csv_file(file_path: typing.Union[str, pathlib.Path]) -> DataSet:
