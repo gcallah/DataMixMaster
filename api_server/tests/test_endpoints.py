@@ -486,7 +486,7 @@ def test_get_req_headers():
     assert ep.get_req_headers(request) == test_headers
 
 
-def test_correct_auth_key(a_user_email):
+def test_correct_auth_key_validation(a_user_email):
     """
     Tests if the auth_key returned from a login returns a valid key
     """
@@ -498,3 +498,31 @@ def test_correct_auth_key(a_user_email):
     auth_key = TEST_CLIENT.post(ep.LOGIN_W_NS, json=login_flds).json
     resp = TEST_CLIENT.get(ep.VALID_KEY_W_NS, headers=auth_key)
     assert resp.status_code == OK
+
+
+def test_missing_auth_key_validation(a_user_email):
+    """
+    Tests if the sending a request to key validation without a key in the header returns the
+    proper error.
+    """
+    email = a_user_email
+    login_flds = {
+        ep.EMAIL: email,
+        ep.PASSWORD: ep.SAMPLE_PASSWORD,
+    }
+    resp = TEST_CLIENT.get(ep.VALID_KEY_W_NS)
+    assert resp.status_code == HTTPStatus.UNAUTHORIZED
+
+
+def test_invalid_auth_key_validation(a_user_email):
+    """
+    Tests if the auth_key returned from a login returns a valid key
+    """
+    email = a_user_email
+    login_flds = {
+        ep.EMAIL: email,
+        ep.PASSWORD: ep.SAMPLE_PASSWORD,
+    }
+    auth_key = {'Auth-Key': 'invalid_key'}
+    resp = TEST_CLIENT.get(ep.VALID_KEY_W_NS, headers=auth_key)
+    assert resp.status_code == HTTPStatus.UNAUTHORIZED
