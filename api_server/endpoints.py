@@ -548,7 +548,7 @@ class ReplaceRecips(Resource):
 @account.route(f'{LIST_RECIPS}/<user_id>')
 class ListRecips(Resource):
     """
-    Add a report recipient to a user's account.
+    List recipients associated to a user's account.
     """
     @api.response(HTTPStatus.OK, 'Success')
     @api.response(HTTPStatus.NOT_FOUND, 'Not found')

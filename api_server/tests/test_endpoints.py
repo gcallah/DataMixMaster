@@ -229,12 +229,27 @@ def test_add_recip():
 
 
 def test_replace_recips():
+    """
+    Tests adding a recipient to a user's mailing list.
+    """
     replace_flds = {
         ep.USER_ID: 'gcallah@mac.com',
         ep.NEW_RECIPS: 'fred@sunsetpark.com,',
     }
     resp = TEST_CLIENT.post(ep.REPLACE_RECIPS_W_NS, json=replace_flds)
     assert resp.status_code == OK
+
+
+def test_replace_recips_invalid_user():
+    """ 
+    Tests that sending an invalid user_id to REPLACE_RECIP fails
+    """
+    replace_flds = {
+        ep.USER_ID: 'invalid_user',
+        ep.NEW_RECIPS: 'fred@sunsetpark.com,',
+    }
+    resp = TEST_CLIENT.post(ep.REPLACE_RECIPS_W_NS, json=replace_flds)
+    assert resp.status_code == NOT_ACCEPTABLE
 
 
 def test_add_recip_bad_user():
