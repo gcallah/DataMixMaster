@@ -3,6 +3,8 @@
 Holds AQL classes related to the query section.
 """
 
+import datasource.data_repos.data_source_repo as dsrc_repo
+
 import report.data_set as ds
 
 import aql.aql_entities as aent
@@ -27,7 +29,15 @@ class SourceID(aent.AQLField):
         """
         dset = None
         try:
-            dset = ds.dset_from_raw_data(self.value)
+            api_id = self.value
+            api_info = dsrc_repo.get_data_source(api_id)
+            if not api_info:
+                raise ValueError(f"No API found with {api_id=}.")
+            api_data = dsrc_repo.get_data_source_data(api_id,
+                                                      data_src=api_info)
+            if not api_data:
+                raise ValueError(f"No data found for {api_id=}.")
+            dset = ds.dset_from_raw_data(api_id, api_info, api_data)
         except Exception as e:
             print(f'Exception handling src_id: {self.value}')
             print(f'Exception message: {str(e)}')
