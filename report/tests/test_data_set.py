@@ -76,6 +76,9 @@ def new_dset():
     return deepcopy(ds.TEST_DS1)
 
 
+new_dset2 = new_dset
+
+
 @pytest.fixture(scope='function')
 def new_dframe():
     """
@@ -222,13 +225,13 @@ def test_floor_quarter(new_qtrly_dset):
     assert new_qtrly_dset.is_date_in_index(ds.TEST_START_DATE)
 
 
-def test_check_one_freq(new_yearly_dset):
-    assert ds.check_one_freq([new_yearly_dset, new_yearly_dset])
+def test_is_same_freq(new_yearly_dset):
+    assert ds.is_same_freq([new_yearly_dset, new_yearly_dset])
 
 
-def test_check_not_one_freq(new_qtrly_dset, new_yearly_dset):
+def test_is_not_same_freq(new_qtrly_dset, new_yearly_dset):
     with pytest.raises(ValueError):
-        ds.check_one_freq([new_qtrly_dset, new_yearly_dset])
+        ds.is_same_freq([new_qtrly_dset, new_yearly_dset])
 
 
 def test_to_json(new_dset):
@@ -683,3 +686,17 @@ def test_rename_col(new_dset):
 def test_rename_col_bad_name(new_dset):
     with pytest.raises(IndexError):
         new_dset.rename_col('Not a col name', 'A new name')
+
+
+def test_adj_freq_longer(new_dset):
+    new_dset.adj_freq(frq.QUARTERLY)
+    assert new_dset.get_freq() == frq.QUARTERLY
+
+
+def test_adj_freq_shorter(new_dset):
+    new_dset.adj_freq(frq.DAILY)
+    assert new_dset.get_freq() == frq.DAILY
+
+
+def test_is_same_data_type(new_dset, new_dset2):
+    assert ds.is_same_data_type([new_dset, new_dset2])

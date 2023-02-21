@@ -1059,7 +1059,7 @@ These next two funcxtions should be merged into a common
 """
 
 
-def check_one_data_type(data_sets):
+def is_same_data_type(data_sets):
     first_data_type = data_sets[0].get_data_type()
     for dset in data_sets:
         if first_data_type != dset.get_data_type():
@@ -1071,7 +1071,7 @@ def check_one_data_type(data_sets):
     return True
 
 
-def check_one_freq(data_sets):
+def is_same_freq(data_sets):
     first_freq = data_sets[0].get_freq()
     for dset in data_sets:
         if first_freq != dset.get_freq():
@@ -1088,8 +1088,8 @@ def validate_join(data_sets: List[DataSet]):
     Validate that all the to-be-joined data sets have
     the same data type, freq, and a common index.
     """
-    check_one_data_type(data_sets)
-    check_one_freq(data_sets)
+    is_same_data_type(data_sets)
+    is_same_freq(data_sets)
     if no_common_index(data_sets):
         raise NotImplementedError('This join is not yet implemented: '
                                   + 'no common index.')
