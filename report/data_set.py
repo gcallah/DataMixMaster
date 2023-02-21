@@ -383,17 +383,6 @@ class DataSet(object):
     def is_date_in_index(self, date: str) -> bool:
         return self.dframe.is_date_in_index(date)
 
-    def _fmt_pd_entry_for_json(self, entry):
-        if isinstance(entry, np.int64):
-            ret = int(entry)
-        elif isinstance(entry, np.float64):
-            if np.isnan(entry):
-                ret = None
-            ret = float(entry)
-        else:
-            ret = str(entry)
-        return ret
-
     def to_csv(self) -> str:
         """
         Returns

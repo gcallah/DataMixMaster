@@ -669,3 +669,17 @@ def test_prep_for_delivery(new_dset):
     assert new_dset.var is not None
     assert new_dset.skew is not None
     assert new_dset.kurt is not None
+
+
+def test_to_csv(new_dset):
+    assert isinstance(new_dset.to_csv(), str)
+
+
+def test_rename_col(new_dset):
+    new_dset.rename_col(TEST_COL_NM, 'A new name')
+    assert new_dset.get_col_by_nm('A new name') is not None
+
+
+def test_rename_col_bad_name(new_dset):
+    with pytest.raises(IndexError):
+        new_dset.rename_col('Not a col name', 'A new name')
