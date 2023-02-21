@@ -49,7 +49,7 @@ class DataSeries():
     """
     Our wrapper around a pandas (for now) Series.
     This is pretty much BS: doesn't really wrap pd.Series
-    at all, since it both takes on as input and emits them.
+    at all, since it both takes one as input and emits them.
     Should just be turned into functions for dealing with pd.Series.
     """
     def __init__(self, series=None):

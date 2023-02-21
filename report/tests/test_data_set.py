@@ -704,3 +704,7 @@ def test_adj_freq_shorter(new_dset):
 
 def test_is_same_data_type(new_dset, new_dset2):
     assert ds.is_same_data_type([new_dset, new_dset2])
+
+
+def test_concat(new_dset, new_dset2):
+    assert isinstance(ds.concat([new_dset, new_dset2]), ds.DataSet)

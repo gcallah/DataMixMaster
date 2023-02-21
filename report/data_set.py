@@ -85,13 +85,10 @@ def fmt_val_for_json(val):
     ret = None
     if isinstance(val, np.int64):
         ret = int(val)
-    elif isinstance(val, np.float64):
-        if np.isnan(val):
-            ret = None
-        else:
-            ret = float(val)
     elif np.isnan(val):
         return None
+    elif isinstance(val, np.float64):
+        ret = float(val)
     else:
         ret = str(val)
     return ret
@@ -1051,7 +1048,7 @@ def concat(dss: List[DataSet]) -> DataSet:
         df,
         dss[0].get_freq(),
         descr=" + ".join(ds.descr for ds in dss),
-        cols=dss[0].cols,  # todo: reduce columns here
+        cols=dss[0].cols,
     )
 
 
