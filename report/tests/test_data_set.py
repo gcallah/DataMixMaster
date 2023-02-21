@@ -24,12 +24,12 @@ import report.data_set as ds
 from datasource.col import Col
 from report.data_set import DataSet
 
-TEST_DATA_DIR = pathlib.Path(os.getenv('TEST_DATA_DIR', '../test_data'))
-NON_EXISTENT_API = "-1"
-
-TEST_API_JSON = 'API200Source.json'
+TEST_DATA_DIR = './tests/data'
+API_INFO_FILE = 'test_api_info.json'
+API_DATA_FILE = 'test_api_data.json'
 
 ABS_ERROR_TOL = .01
+
 TEST_COL_NM = ds.TEST_COL_NM
 
 
@@ -354,7 +354,7 @@ def test_from_csv_file():
     """
     Test creating a DataSet from a CSV file.
     """
-    dset = ds.from_csv_file(TEST_DATA_DIR / 'ds.csv')
+    dset = ds.from_csv_file(f'{TEST_DATA_DIR}/ds.csv')
     assert isinstance(dset, ds.DataSet)
     assert len(dset.cols) > 0
 
@@ -650,6 +650,16 @@ def test_fmt_val_for_json_int64():
 def test_fmt_val_for_json_float64():
     ret = ds.fmt_val_for_json(np.float64(3.142998923849))
     assert isinstance(ret, float)
+
+
+def test_dset_from_raw_data():
+    API_ID = 'FakeAPI'
+    with open(f'{TEST_DATA_DIR}/{API_INFO_FILE}', 'r') as fl:
+        info_json = json.load(fl)
+    with open(f'{TEST_DATA_DIR}/{API_DATA_FILE}', 'r') as fl:
+        data_json = json.load(fl)
+    assert isinstance(ds.dset_from_raw_data(API_ID, info_json, data_json),
+                      ds.DataSet)
 
 
 def test_prep_for_delivery(new_dset):

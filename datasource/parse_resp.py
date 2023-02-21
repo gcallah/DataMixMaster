@@ -100,8 +100,7 @@ def extract_from_html(text, table_num=0) -> pd.DataFrame:
     return dfr.DataFrame.from_html(text, table_num)
 
 
-def find_data(api_data, api_id,
-              data_path: list) -> Union[dict, list]:
+def find_data(api_id, api_data, data_path: list):
     """
     Returns the dict or list in the json that matches the response's
     data.
@@ -167,7 +166,7 @@ def extract_from_json(api_id, api_info, api_data) -> pd.DataFrame:
                               api_info.get(COL_HDR_PATH),
                               api_info.get(COL_HDR_KIND),
                               api_data)
-    data = find_data(api_data, api_id, data_path)
+    data = find_data(api_id, api_data, data_path)
     df_dict = _assemble_df_dict(data_kind, data, col_names)
     return pd.DataFrame(df_dict)
 

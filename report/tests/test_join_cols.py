@@ -12,7 +12,8 @@ import datasource.data_frame as dfr
 import datasource.primary_key as pk
 import report.data_set as ds
 
-TEST_DATA_DIR = pathlib.Path(os.getenv('TEST_DATA_DIR', '../test_data'))
+TEST_DATA_DIR = './tests/data'
+TEST_CSV = f'{TEST_DATA_DIR}/ds.csv'
 
 
 def test_join_cols_dont_repeat_title():
@@ -20,8 +21,8 @@ def test_join_cols_dont_repeat_title():
     Test that if we join columns of two DataSets with the same name
     then we don't repeat the name.
     """
-    dset1 = ds.from_csv_file(TEST_DATA_DIR / 'ds.csv')
-    dset2 = ds.from_csv_file(TEST_DATA_DIR / 'ds.csv')
+    dset1 = ds.from_csv_file(TEST_CSV)
+    dset2 = ds.from_csv_file(TEST_CSV)
     dset = ds.join_cols([dset1, dset2])
     assert dset1.name not in dset.name.replace(dset1.name, "", 1)
 
