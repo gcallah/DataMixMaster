@@ -90,6 +90,8 @@ def fmt_val_for_json(val):
             ret = None
         else:
             ret = float(val)
+    elif np.isnan(val):
+        return None
     else:
         ret = str(val)
     return ret

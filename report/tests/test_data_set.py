@@ -645,6 +645,10 @@ def test_fill_missing_data_next(new_dset_w_nan):
     assert new_val == ds.NAN_TEST_VAL_NEXT
 
 
+def test_fmt_val_for_json_nan():
+    assert ds.fmt_val_for_json(np.NAN) is None
+
+
 def test_fmt_val_for_json_int64():
     ret = ds.fmt_val_for_json(np.int64(1729))
     assert isinstance(ret, int)
