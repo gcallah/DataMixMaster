@@ -85,6 +85,11 @@ def test_missing_data_map():
         assert md.is_valid_md_handling(mdata)
 
 
+def test_rpt_list():
+    resp = TEST_CLIENT.get(f'{ep.LIST_RPT_W_NS}/gcallah@mac.com')
+    assert resp.status_code == OK
+
+
 def test_rpt_dest_list():
     url = f'{ep.RPT_DESTS_W_NS}/{ep.LIST}'
     resp_json = TEST_CLIENT.get(url).get_json()
@@ -221,7 +226,7 @@ def test_list_users_bad_auth():
 
 def test_add_recip():
     add_flds = {
-        ep.USER_ID: 'gcallah@mac.com',
+        ep.USER_ID: 'george@mac.com',
         ep.RECIP_EMAIL: 'fred@sunsetpark.com',
     }
     resp = TEST_CLIENT.post(ep.ADD_RECIP_W_NS, json=add_flds)
@@ -233,7 +238,7 @@ def test_replace_recips():
     Tests replacing a user's mailing list.
     """
     replace_flds = {
-        ep.USER_ID: 'gcallah@mac.com',
+        ep.USER_ID: 'george@mac.com',
         ep.NEW_RECIPS: 'fred@sunsetpark.com,',
     }
     resp = TEST_CLIENT.post(ep.REPLACE_RECIPS_W_NS, json=replace_flds)
@@ -241,7 +246,7 @@ def test_replace_recips():
 
 
 def test_replace_recips_invalid_user():
-    """ 
+    """
     Tests that sending an invalid user_id to REPLACE_RECIP fails
     """
     replace_flds = {
@@ -318,6 +323,7 @@ def test_save_report():
     rpt_flds = {
         rpts.USER: 'gcallah@mac.com',
         rpts.QRY_PARAMS: 'api_ids=200',
+        rpts.RPT_TITLE: 'Test title',
         rpts.SECTIONS: rpts.GOOD_SECTIONS
     }
     resp = TEST_CLIENT.post(ep.SAVE_RPT_W_NS, json=rpt_flds)
@@ -335,7 +341,10 @@ def good_rpt_id():
     """
     Creates a saved report for a test.
     """
-    return rpts.create_rpt(GOOD_RPT_QRY, GOOD_RPT_EMAIL, rpts.GOOD_SECTIONS)
+    rpt_id = rpts.create_rpt(GOOD_RPT_QRY, GOOD_RPT_EMAIL, rpts.GOOD_SECTIONS,
+                             rpt_title='Test title!')
+    yield rpt_id
+    rpts.del_rpt(rpt_id)
 
 
 def test_retrieve_report(good_rpt_id):

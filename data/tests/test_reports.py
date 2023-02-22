@@ -92,30 +92,36 @@ def fetch_a_rpt(a_rpt):
 
 def test_create_rpt_bad_params(sample_sects):
     with pytest.raises(ValueError):
-        rpts.create_rpt('api_ids:200', GOOD_USER, sample_sects)
+        rpts.create_rpt('api_ids:200', GOOD_USER, sample_sects, rpt_title='Title')
 
 
 def test_create_rpt_bad_user(sample_sects):
     with pytest.raises(ValueError):
         rpts.create_rpt(TEST_QRY_PARAMS, 'An invalid user id!',
-                       sample_sects)
+                       sample_sects, rpt_title='Title',)
+
+
+def test_create_rpt_no_title(sample_sects):
+    with pytest.raises(ValueError):
+        rpts.create_rpt(TEST_QRY_PARAMS, GOOD_USER, sample_sects)
 
 
 def test_create_rpt_bad_expire(sample_sects):
     with pytest.raises(ValueError):
         rpts.create_rpt(TEST_QRY_PARAMS, GOOD_USER, sample_sects,
-                        exp_date='An invalid date!')
+                        exp_date='An invalid date!', rpt_title='Title',)
 
 
 def test_create_rpt_bad_rpt_dest(sample_sects):
     with pytest.raises(ValueError):
         rpts.create_rpt(TEST_QRY_PARAMS, GOOD_USER, sample_sects,
-                        rpt_dest='An invalid report destination!')
+                        rpt_dest='An invalid report destination!',
+                        rpt_title='Title')
 
 
 def test_create_rpt(sample_sects):
     ret = rpts.create_rpt(TEST_QRY_PARAMS, GOOD_USER, sample_sects,
-                          exp_date='2022/10/10')
+                          exp_date='2022/10/10', rpt_title='Title')
     assert ret is not None
     dbc.del_one(db_nm, rpts.RPT_COLLECT,
                 filters={rpts.QRY_PARAMS: TEST_RPT[rpts.QRY_PARAMS]})
@@ -136,7 +142,8 @@ def test_create_rpt_otiose_section():
     """
     rpt_id = rpts.create_rpt(TEST_QRY_PARAMS,
                              GOOD_USER, SAMPLE_SECTS_W_EXTRA,
-                             exp_date='2022/10/10')
+                             exp_date='2022/10/10',
+                             rpt_title='Title')
     rpt = rpts.fetch_rpt(rpt_id)
     assert not rpts.is_section_in_rpt(rpt, OTIOSE)
     dbc.del_one(db_nm, rpts.RPT_COLLECT,
@@ -153,7 +160,8 @@ def test_create_rpt_w_bad_dest(sample_sects):
 def test_create_rpt_w_bad_user(sample_sects, good_dest):
     with pytest.raises(PermissionError):
         rpts.create_rpt(TEST_QRY_PARAMS, BAD_USER,
-                        sample_sects, rpt_dest=good_dest)
+                        sample_sects, rpt_dest=good_dest,
+                        rpt_title='Title')
 
 
 def test_create_rpt_w_good_dest(sample_sects, good_dest):
@@ -161,7 +169,7 @@ def test_create_rpt_w_good_dest(sample_sects, good_dest):
     We will just use the first destination returned by fetch_rpt_dests.
     """
     ret = rpts.create_rpt(TEST_QRY_PARAMS, GOOD_USER, sample_sects,
-                          rpt_dest=good_dest)
+                          rpt_dest=good_dest, rpt_title='Title')
     assert ret is not None
 
 

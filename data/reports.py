@@ -31,6 +31,7 @@ def create_sections(sections: list):
 def create_rpt(qry_params: str, user: str, sections: list,
                exp_date=None, rpt_text=None, rpt_title=None,
                rpt_dest=None):
+    print(f'{rpt_title=}')
     db_nm = dbc.setup_connection(dbc.API_DB)
     rpt = {}
     # We will validate the query string with this:
@@ -45,6 +46,9 @@ def create_rpt(qry_params: str, user: str, sections: list,
         raise ValueError(f'Invalid {exp_date=}')
     rpt[EXPIRE_DATE] = exp_date
     rpt[RPT_TEXT] = rpt_text
+    if not rpt_title:
+        print(f'{rpt_title=}')
+        raise ValueError('A report must have a title.')
     rpt[RPT_TITLE] = rpt_title
     rpt[SECTIONS] = create_sections(sections)
     # If we have a rpt_dest, it must be in our db!
@@ -95,8 +99,12 @@ def fetch_rpts_by_user(user_id: str):
     rpt_list = []
     rpts = dbc.select(db_nm, RPT_COLLECT, {USER: user_id})
     for rpt in rpts:
-        print(f'{rpt =}')
-        rpt_list.append(rpt[RPT_TITLE])
+        # Don't return reports with missing or empty titles.
+        if RPT_TITLE in rpt and rpt[RPT_TITLE]:
+            ret_rpt = {}
+            ret_rpt[RPT_ID] = rpt[RPT_ID]["$oid"]
+            ret_rpt[RPT_TITLE] = rpt[RPT_TITLE]
+            rpt_list.append(ret_rpt)
     return rpt_list
 
 

@@ -93,6 +93,7 @@ REQ_API_FLDS = [ds.NAME, ds.DESCR, ds.DTYPE, ds.STYPE, ds.OUR_HDRS,
 # Endpoint constants
 ENDPOINT_STR = 'Available endpoints'
 RPT_DEST_STR = 'Report destinations'
+RPT_LIST_STR = 'Reports'
 USER_ID = 'user_id'
 EMAIL = 'email'
 PASSWORD = 'password'
@@ -187,6 +188,7 @@ ADD_RECIP_W_NS = f'/{ACCOUNT}/{RPT_RECIPS}/{ADD}'
 REPLACE_RECIPS_W_NS = f'/{ACCOUNT}/{RPT_RECIPS}/{REPLACE}'
 LIST_RECIP_W_NS = f'/{ACCOUNT}/{RPT_RECIPS}/{LIST}'
 CREATE_RPT_W_NS = f'/{REPORT}/{CREATE}'
+LIST_RPT_W_NS = f'/{REPORT}/{LIST}'
 SAVE_RPT_W_NS = f'/{REPORT}/{SAVE}'
 RETRIEVE_RPT_W_NS = f'/{REPORT}/{RETRIEVE}'
 RPT_FORM_W_NS = f'/{REPORT}/{FORM}'
@@ -225,6 +227,7 @@ ENDPOINTS_MAP = {
     'STypes': f'{STYPES_W_NS}/{MAP}',
     'MissingData': f'{MISSING_DATA_W_NS}/{MAP}',
     'CreateReport': CREATE_RPT_W_NS,
+    'ListReports': LIST_RPT_W_NS,
     'ReportForm': RPT_FORM_W_NS,
     'DateRange': DATE_RANGE_W_NS,
     'RetrieveReport': RETRIEVE_RPT_W_NS,
@@ -974,6 +977,16 @@ class DMMData(Resource):
         resp = app.make_response(data)
         resp.headers['Content-Type'] = 'text/csv'
         return resp
+
+
+@report.route(f'/{LIST}/<user_id>')
+class ListReports(Resource):
+    def get(self, user_id):
+        """
+        Retrieves all reports for `user_id`.
+        """
+        reports = rpts.fetch_rpts_by_user(user_id)
+        return {RPT_LIST_STR: reports}
 
 
 @report.route(f'/{CREATE}')
