@@ -163,6 +163,13 @@ def del_one(db_nm, collect_nm, filters={}):
     return client[db_nm][collect_nm].delete_one(filters)
 
 
+def del_many(db_nm, collect_nm, filters={}):
+    """
+    Delete one record that meets filters.
+    """
+    return client[db_nm][collect_nm].delete_many(filters)
+
+
 def del_by_id(db_nm, collect_nm, _id: str):
     """
     Delete one record identified by id.

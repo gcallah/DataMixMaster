@@ -167,8 +167,7 @@ def test_del_one_that_exists(a_doc):
     """
     Make sure deleting a doc that exists deletes 1 record.
     """
-    result = dbc.del_one(TEST_DB, TEST_COLLECT,
-                         filters={DEF_FLD: DEF_VAL})
+    result = dbc.del_one(TEST_DB, TEST_COLLECT, filters={DEF_FLD: DEF_VAL})
     assert result.deleted_count == 1
 
 
@@ -176,9 +175,16 @@ def test_del_one_that_dont_exist(a_doc):
     """
     Make sure deleting a doc that doesn't exist deletes 0 records.
     """
-    result = dbc.del_one(TEST_DB, TEST_COLLECT,
-                         filters={DEF_FLD: BAD_VAL})
+    result = dbc.del_one(TEST_DB, TEST_COLLECT, filters={DEF_FLD: BAD_VAL})
     assert result.deleted_count == 0
+
+
+def test_del_many(a_doc):
+    """
+    Make sure deleting many docs leaves none behind.
+    """
+    dbc.del_many(TEST_DB, TEST_COLLECT, filters={DEF_FLD: DEF_VAL})
+    assert dbc.fetch_one(TEST_DB, TEST_COLLECT, filters={DEF_FLD: DEF_VAL}) is None
 
 
 def test_add_fld_to_all(some_docs):

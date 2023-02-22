@@ -90,6 +90,16 @@ def fetch_rpt(rpt_key: str):
         return dbc.fetch_by_id(db_nm, RPT_COLLECT, rpt_key)
 
 
+def fetch_rpts_by_user(user_id: str):
+    db_nm = dbc.setup_connection(dbc.API_DB)
+    rpt_list = []
+    rpts = dbc.select(db_nm, RPT_COLLECT, {USER: user_id})
+    for rpt in rpts:
+        print(f'{rpt =}')
+        rpt_list.append(rpt[RPT_TITLE])
+    return rpt_list
+
+
 def get_rpt_sections(rpt):
     print(f'In get_rpt_sections, {rpt=}')
     return rpt[SECTIONS]
@@ -105,7 +115,7 @@ def is_section_in_rpt(rpt, sect_nm):
 
 def rpt_exists(rpt_id: str):
     """
-    Is this email already in the user DB?
+    Is this rpt_id already in the reports collection?
     Returns True is so, else False.
     """
     return fetch_rpt(rpt_id) is not None

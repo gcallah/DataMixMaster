@@ -27,10 +27,12 @@ SAMPLE_SECTS_W_EXTRA = [SAMPLE_SECT_W_EXTRA]
 
 TEST_RPT = {
     rpts.QRY_PARAMS: TEST_QRY_PARAMS,
+    rpts.RPT_TITLE: 'Test report',
     rpts.USER: GOOD_USER,
     rpts.CREATE_DATE: '2022/10/10',
     rpts.EXPIRE_DATE: None,
-    rpts.SECTIONS: deepcopy(SAMPLE_SECTS)
+    rpts.SECTIONS: deepcopy(SAMPLE_SECTS),
+    rpts.RPT_DEST: rpts.fetch_rpt_dests()[0],
 }
 
 # We can do this globally here because it's not running on the server.
@@ -63,11 +65,12 @@ def a_rpt():
     We deepcopy TEST_RPT so a test adding to the dict
     does not blow up other tests.
     """
+    # clear out other reports for the test user:
+    dbc.del_many(db_nm, rpts.RPT_COLLECT, filters={rpts.USER: GOOD_USER})
     test_rpt = deepcopy(TEST_RPT)
     rpt_id = dbc.insert_doc(db_nm, rpts.RPT_COLLECT, test_rpt)
     yield rpt_id
-    dbc.del_one(db_nm, rpts.RPT_COLLECT,
-                filters={rpts.QRY_PARAMS: TEST_RPT[rpts.QRY_PARAMS]})
+    dbc.del_by_id(db_nm, rpts.RPT_COLLECT, rpt_id)
 
 
 @pytest.fixture(scope='function')
@@ -169,8 +172,7 @@ def test_fetch_rpt(a_rpt):
     assert rec1 == rec2
 
 
-def test_fetch_report_by_dest_nm(good_dest):
-    print(f'{good_dest=}')
+def test_fetch_report_by_dest_nm(a_rpt, good_dest):
     assert rpts.fetch_rpt(good_dest) is not None
 
 
@@ -230,3 +232,8 @@ def test_get_sections(rpt_sections):
 
 def test_create_sections(sample_sects):
     assert rpts.create_sections(sample_sects) == sample_sects
+
+
+def test_fetch_rpts_by_user(a_rpt):
+    ret = rpts.fetch_rpts_by_user(GOOD_USER)
+    assert isinstance(ret, list)
