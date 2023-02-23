@@ -135,7 +135,7 @@ CHECKOUT_SESSION = f'/checkout_session/{CREATE}'
 PAY_PROV_WEBHOOK = '/pay_prov_webhook'
 CUSTOMER_PORTAL = f'/customer_portal_session/{CREATE}'
 DASHBOARD = '/dashboard'
-ADD_API = f'/{ADD}'
+CREATE_API = f'/{CREATE}'
 API_FORM = f'/{FORM}'
 FMT = 'fmt'
 FMT_DESCR = f'Valid formats: {dfmt.get_valid_fmts()}, default: json'
@@ -199,7 +199,7 @@ KEY_TYPES_W_NS = f'/{API_TYPES}{KEY_TYPES}'
 STYPES_W_NS = f'/{API_TYPES}/{STYPES}'
 DATE_RANGE_W_NS = f'/{APIS}/{DATE_RANGE}'
 MISSING_DATA_W_NS = f'/{API_TYPES}{MDATA_EP}'
-ADD_API_W_NS = f'/{ADD_API}{ADD_API}'
+ADD_API_W_NS = f'/{ADD_API}{CREATE_API}'
 API_FORM_W_NS = f'/{ADD_API}{API_FORM}'
 API_FORM_LIST_W_NS = f'/{ADD_API}{API_FORM}/{LIST}'
 
@@ -752,7 +752,7 @@ NEW_DS_FLDS = api.model('AddNewDataSource', {
 })
 
 
-@add_api.route(f'/{ADD}/<source>')
+@add_api.route(f'/{CREATE}/<source>')
 class AddNewDataSource(Resource):
     """
     Add a new data source to the db.
@@ -781,7 +781,7 @@ class AddNewDataSource(Resource):
                                    + "create this data source.")
 
             elif ret is None:
-                raise wz.NotAcceptable(f'Data source {source} not accepted.')
+                raise wz.NotAcceptable(f'Data for {source} was not accepted.')
         except ValueError as e:
             raise wz.NotAcceptable(str(e))
         print(f'Adding {new_dsrc.get_id()=} to repo.')

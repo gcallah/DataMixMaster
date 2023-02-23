@@ -163,8 +163,8 @@ def create_api(api_flds):
             raise ValueError(f'Invalid category: {api_flds[CAT_CODE2]}')
         elif api_flds[CAT_CODE2] == api_flds[CAT_CODE]:
             raise ValueError('First category cannot be the same as second.')
-    else:
-        return dbc.insert_doc(db_nm, API_COLLECT, api_flds)
+    ret = dbc.insert_doc(db_nm, API_COLLECT, api_flds)
+    return ret
 
 
 def API_exists(api_id: str):
