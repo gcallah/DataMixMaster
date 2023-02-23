@@ -226,7 +226,7 @@ def test_list_users_bad_auth():
 
 def test_add_recip():
     add_flds = {
-        ep.USER_ID: 'george@mac.com',
+        ep.USER_ID: 'gcallah@mac.com',
         ep.RECIP_EMAIL: 'fred@sunsetpark.com',
     }
     resp = TEST_CLIENT.post(ep.ADD_RECIP_W_NS, json=add_flds)
@@ -238,7 +238,7 @@ def test_replace_recips():
     Tests replacing a user's mailing list.
     """
     replace_flds = {
-        ep.USER_ID: 'george@mac.com',
+        ep.USER_ID: 'gcallah@mac.com',
         ep.NEW_RECIPS: 'fred@sunsetpark.com,',
     }
     resp = TEST_CLIENT.post(ep.REPLACE_RECIPS_W_NS, json=replace_flds)
