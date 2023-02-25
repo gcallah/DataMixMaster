@@ -56,10 +56,14 @@ class DataSources(repo.Repo):
     """
     def __init__(self):
         super().__init__()
+        self.json = {}
         self.cats = {}
         self.subsets = {}
-        self.json = {}
         self.load_all()
+
+    def clear(self):
+        super().clear()
+        self.json = {}
 
     def insert(self, jdata):
         """
@@ -121,10 +125,10 @@ class DataSources(repo.Repo):
 
     def load_all(self):
         print(f'{repo.LOAD_MSG} data sources')
-        data_srcs = db_api.fetch_APIs_as_dict()
-        for dsrc_id in data_srcs:
+        data_src_dicts = db_api.fetch_APIs_as_dict()
+        for dsrc_id in data_src_dicts:
             try:
-                self.insert(data_srcs[dsrc_id])
+                self.insert(data_src_dicts[dsrc_id])
             except Exception as e:
                 lg.log_error(f'Error loading {dsrc_id}: {e}')
 
