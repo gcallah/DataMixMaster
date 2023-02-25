@@ -103,11 +103,9 @@ class DataSources(repo.Repo):
             ret = self.json.copy()
             for dsrc_id in self.json:
                 if cat_code is not None:
-                    if cat_code not in self.cats:
-                        pass  # unknow cat code? don't filter.
-                    else:
-                        if dsrc_id not in self.cats[cat_code]:
-                            del ret[dsrc_id]
+                    if cat_code not in self.cats \
+                       or dsrc_id not in self.cats[cat_code]:
+                        del ret[dsrc_id]
                 if subset is not None:
                     if subset not in self.subsets:
                         pass  # unknow subset? don't filter.
