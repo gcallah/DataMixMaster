@@ -3,11 +3,29 @@
 Tests for api_adder.py.
 """
 from random import choice
+
 import pytest
+
 import datasource.ds_adder as adder
 
 BAD_SOURCE = "A very, very bad source!"
 A_PHRASE = 'Some phrase'
+
+SAMPLE_FLDS = {
+    'auth_key': 'FAKE AUTH KEY',
+    'creator': 'FRED',
+    'name': '$ Exchange Rate (market+estimated)',
+    'descr': 'This is a yearly average of daily rates.',
+    'cite': 'St. Louis Federal Reserve Economic Data',
+    'cat_code': 'CURRE',
+    'stype': '1Y',
+    'domain': 'default',
+}
+
+
+def test_from_dict_bad_src():
+    with pytest.raises(KeyError):
+        adder.from_dict(BAD_SOURCE, SAMPLE_FLDS)
 
 
 def test_get_valid_sources():
