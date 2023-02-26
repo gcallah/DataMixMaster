@@ -3,19 +3,49 @@
 """
 This file contains the tests for csv_file.py.
 """
+from copy import deepcopy
+
 import pytest
+
+from common.constants import SUCCESS
+from common.utils import is_valid_json
 
 from datasource.data_source import DATA
 import datasource.sources.csv_file as csvf
 
 
-def test_init_csv_file():
-    new_csvf = csvf.CsvFileSource(csvf.GOOD_CSV_JSON)
+@pytest.fixture(scope='function')
+def good_csv():
+    return deepcopy(csvf.GOOD_CSV_JSON)
+
+
+@pytest.fixture(scope='function')
+def a_csv_file():
+    return csvf.CsvFileSource(csvf.GOOD_CSV_JSON)
+
+
+def test_init_csv_file(good_csv):
+    new_csvf = csvf.CsvFileSource(good_csv)
     assert isinstance(new_csvf, csvf.CsvFileSource)
 
 
-def test_bad_init_csv_file():
-    bad_csv_json = csvf.GOOD_CSV_JSON
-    del csvf.GOOD_CSV_JSON[DATA]
+def test_bad_data_init_csv_file(good_csv):
+    bad_csv_json = good_csv
+    del bad_csv_json[DATA]
     with pytest.raises(KeyError):
         new_csvf = csvf.CsvFileSource(bad_csv_json)
+
+
+def test_bad_line_no_init_csv_file(good_csv):
+    bad_csv_json = good_csv
+    del bad_csv_json[csvf.HDR_LINE_NO]
+    with pytest.raises(KeyError):
+        new_csvf = csvf.CsvFileSource(bad_csv_json)
+
+
+def test_csv_file_to_json(a_csv_file):
+    assert is_valid_json(a_csv_file.to_json())
+
+
+def test_csv_file_to_db(a_csv_file):
+    assert a_csv_file.to_db('A bad passphrase') == csvf.NO_PERMISSION

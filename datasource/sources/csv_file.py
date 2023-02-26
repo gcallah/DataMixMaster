@@ -4,6 +4,7 @@ user supplied file.
 """
 from random import randint
 
+from common.constants import SUCCESS
 import common.form_filler as ff
 import common.to_json as tjs
 
@@ -16,6 +17,9 @@ import datasource.sources.csv_source as csvsrc
 # Constants for importing CSV files.
 BIG_NUM = 1000000000000
 
+HDR_LINE_NO = csvsrc.HDR_LINE_NO
+NO_PERMISSION = dsrc.NO_PERMISSION
+
 CITE_DEFAULT = 'User CSV file'
 CSVFILE = 'CSVFILE'
 
@@ -24,13 +28,6 @@ class CsvFileSource(csvsrc.CsvSource):
     """
     Data from a user's own CSV file.
     """
-    @classmethod
-    def from_json(cls, flds):
-        """
-        Do we need this override?
-        """
-        return cls(flds)
-
     def _gen_id(self):
         return CSVFILE + str(randint(0, BIG_NUM) + BIG_NUM)
 
@@ -66,13 +63,12 @@ class CsvFileSource(csvsrc.CsvSource):
     def to_db(self, pass_phrase):
         """
         We don't write user data files to our DB.
-        Return 0 to mean "success" (at doing nothing!)
         All we do here is check their passphrase.
         """
         if auth.phrase_ok(type(self).__name__, pass_phrase):
-            return 0
+            return SUCCESS
         else:
-            return dsrc.NO_PERMISSION
+            return NO_PERMISSION
 
     def get_data(self):
         """
@@ -110,7 +106,7 @@ def get_form_flds() -> list:
 
 GOOD_CSV = 'Year, Value\n1990, 45.32\n'
 GOOD_CSV_JSON = dsrc.GOOD_DSRC_JSON.copy()
-GOOD_CSV_JSON[csvsrc.HDR_LINE_NO] = 1
+GOOD_CSV_JSON[HDR_LINE_NO] = 1
 GOOD_CSV_JSON[dsrc.DATA] = GOOD_CSV
 
 

@@ -1038,7 +1038,7 @@ save_rpt_fields = api.model('Save report', {
     rpts.QRY_PARAMS: fields.String(description='Like param1=val1&param2=val2'),
     rpts.USER: fields.String,
     rpts.SECTIONS: fields.List(fields.Nested(rpt_sections_fields)),
-    rpts.EXPIRE_DATE: fields.String,
+    rpts.EXPIRE_DATE: fields.String(description='YYYY/MM/DD'),
     rpts.RPT_TEXT: fields.String,
     rpts.RPT_TITLE: fields.String,
     rpts.RPT_DEST: fields.String,
