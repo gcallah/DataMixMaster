@@ -55,3 +55,19 @@ def test_csv_file_to_db_no_permission(a_csv_file):
 @patch("data.auth.phrase_ok", return_value=True, autospec=True)
 def test_csv_file_to_db_permission(mock_phrase_ok, a_csv_file):
     assert a_csv_file.to_db('A good passphrase') == SUCCESS
+
+
+def test_get_data(a_csv_file):
+    assert is_valid_json(a_csv_file.get_data())
+
+
+def test_populate(a_csv_file):
+    assert is_valid_json(a_csv_file.populate())
+
+
+def test_is_temp_data(a_csv_file):
+    assert a_csv_file.is_temp_data()
+
+
+def test_get_form_flds():
+    assert isinstance(csvf.get_form_flds(), list)
