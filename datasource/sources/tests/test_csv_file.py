@@ -4,6 +4,7 @@
 This file contains the tests for csv_file.py.
 """
 from copy import deepcopy
+from unittest.mock import patch
 
 import pytest
 
@@ -47,5 +48,10 @@ def test_csv_file_to_json(a_csv_file):
     assert is_valid_json(a_csv_file.to_json())
 
 
-def test_csv_file_to_db(a_csv_file):
+def test_csv_file_to_db_no_permission(a_csv_file):
     assert a_csv_file.to_db('A bad passphrase') == csvf.NO_PERMISSION
+
+
+@patch("data.auth.phrase_ok", return_value=True, autospec=True)
+def test_csv_file_to_db_permission(mock_phrase_ok, a_csv_file):
+    assert a_csv_file.to_db('A good passphrase') == SUCCESS
