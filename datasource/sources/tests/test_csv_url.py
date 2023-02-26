@@ -16,8 +16,26 @@ def new_csv_data():
 
 
 def test_init_csv_url(new_csv_data):
-    new_csvu = csvu.CsvUrlSource(csvu.GOOD_CSV_JSON)
+    new_csvu = csvu.CsvUrlSource(new_csv_data)
     assert isinstance(new_csvu, csvu.CsvUrlSource)
+
+
+def test_init_csv_missing_url(new_csv_data):
+    del new_csv_data[dsrc.URL]
+    with pytest.raises(KeyError):
+        csvu.CsvUrlSource(new_csv_data)
+
+
+def test_init_csv_missing_pk_nm(new_csv_data):
+    del new_csv_data[csvu.PK_NM]
+    with pytest.raises(KeyError):
+        csvu.CsvUrlSource(new_csv_data)
+
+
+def test_init_csv_missing_pk_fmt(new_csv_data):
+    del new_csv_data[csvu.PK_FMT]
+    with pytest.raises(KeyError):
+        csvu.CsvUrlSource(new_csv_data)
 
 
 def test_bad_init_csv_url(new_csv_data):

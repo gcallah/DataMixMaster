@@ -13,6 +13,9 @@ BIG_NUM = 1000000000
 CSVURL = 'CSVURL'
 CSV_LEN = 10000
 
+PK_NM = csvsrc.PK_NM
+PK_FMT = csvsrc.PK_FMT
+
 
 class CsvUrlSource(csvsrc.CsvSource):
     """
@@ -25,9 +28,9 @@ class CsvUrlSource(csvsrc.CsvSource):
         super()._validate_flds(flds)
         if dsrc.URL not in flds:
             raise KeyError(f'Missing {dsrc.URL} in CsvUrlSource init.')
-        if csvsrc.PK_NM not in flds:
+        if PK_NM not in flds:
             raise KeyError(f'Missing {csvsrc.PK_NM} in CsvUrlSource init.')
-        if csvsrc.PK_FMT not in flds:
+        if PK_FMT not in flds:
             raise KeyError(f'Missing {csvsrc.PK_FMT} in CsvUrlSource init.')
 
     def __init__(self, flds):
