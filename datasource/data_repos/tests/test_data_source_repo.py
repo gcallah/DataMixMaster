@@ -2,6 +2,10 @@ from copy import deepcopy
 
 import pytest
 
+from unittest.mock import patch
+
+import data.apis as db_api
+
 import datasource.data_repos.data_source_repo as dsrc_repo
 import datasource.data_source as dsrc
 import datasource.sources.fred_source as fsrc
@@ -15,6 +19,7 @@ BAD_CREATOR = 'This is a rubbish creator!'
 TEST_DS_REPO = dsrc_repo.load_repos()
 TEST_DSRC = dsrc.GOOD_DSRC_JSON
 TEST_CAT_CODE = dsrc.A_KNOWN_CAT_CODE
+TEST_API_ID = dsrc.TEST_API_ID
 CAT_CODE_NOT_IN_REPO = 'COMPU'
 BAD_CAT_CODE = 'Not a real cat code!'
 
@@ -25,6 +30,15 @@ def new_repo_w_one_dsrc():
     dsrc_repo.data_srcs = this_repo
     this_repo.clear()
     this_repo.insert(TEST_DSRC)
+    yield this_repo
+    this_repo.clear()
+
+
+@pytest.fixture(scope='function')
+def new_repo_w_no_dsrc():
+    this_repo = deepcopy(TEST_DS_REPO)
+    dsrc_repo.data_srcs = this_repo
+    this_repo.clear()
     yield this_repo
     this_repo.clear()
 
@@ -67,8 +81,13 @@ def test_dsrc_factory_ncei():
 
 
 def test_ds_get_data_source(new_repo_w_one_dsrc):
-    ret = dsrc_repo.get_data_source(dsrc.TEST_API_ID)
+    ret = dsrc_repo.get_data_source(TEST_API_ID)
     assert isinstance(ret, dsrc.DataSource)
+
+
+def test_ds_load_one(new_repo_w_no_dsrc):
+    ret = new_repo_w_no_dsrc.load_one(TEST_API_ID)
+    assert ret is not None
 
 
 def test_ds_find(new_repo_w_one_dsrc):
@@ -82,7 +101,7 @@ def test_ds_find_cat_code_not_there(new_repo_w_one_dsrc):
 
 
 def test_ds_get_good_json(new_repo_w_one_dsrc):
-    ret = dsrc_repo.get_data_source_json(dsrc.TEST_API_ID)
+    ret = dsrc_repo.get_data_source_json(TEST_API_ID)
     assert isinstance(ret, dict)
 
 
@@ -92,7 +111,7 @@ def test_dsrc_factory_bad_ncei():
 
 
 def test_good_ds_insert(new_repo_w_one_dsrc):
-    assert dsrc.TEST_API_ID in new_repo_w_one_dsrc
+    assert TEST_API_ID in new_repo_w_one_dsrc
 
 
 def test_bad_ds_insert():

@@ -2,6 +2,7 @@
 import common.log as lg
 
 import data.apis as db_api
+from data.apis import fetch_API
 import data.api_stats as astats
 
 import datasource.data_repos.data_repo as repo
@@ -115,7 +116,7 @@ class DataSources(repo.Repo):
             return ret
 
     def load_one(self, doc_id):
-        data_src = db_api.fetch_API(doc_id)
+        data_src = fetch_API(doc_id)
         if data_src:
             return self.insert(data_src)
         else:
