@@ -22,6 +22,7 @@ TEST_DS_REPO = dsrc_repo.load_repos()
 TEST_DSRC = dsrc.GOOD_DSRC_JSON
 TEST_CAT_CODE = dsrc.A_KNOWN_CAT_CODE
 TEST_API_ID = dsrc.TEST_API_ID
+BAD_API_ID = 'Surely this is not an API id'
 CAT_CODE_NOT_IN_REPO = 'COMPU'
 BAD_CAT_CODE = 'Not a real cat code!'
 SUBSET_NOT_IN_REPO = 'Not a real subset!'
@@ -67,6 +68,16 @@ def test_repos_are_loaded(new_repo_w_one_dsrc):
 
 def test_repos_arent_loaded(no_repos):
     assert not dsrc_repo.repos_are_loaded()
+
+
+def test_get_ds_freq(new_repo_w_one_dsrc):
+    ret = dsrc_repo.get_ds_freq(TEST_API_ID)
+    assert ret is not None
+
+
+def test_get_ds_freq_bad_api(new_repo_w_one_dsrc):
+    ret = dsrc_repo.get_ds_freq(BAD_API_ID)
+    assert ret is None
 
 
 def test_dsrc_factory():
