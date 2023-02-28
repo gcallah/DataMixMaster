@@ -96,10 +96,12 @@ def extract_pass_phrase(form_flds):
     return pass_phrase
 
 
-def nb_interface():
+def nb_interface():  # pragma: no cover
     """
     This will help us set up an instance from a notebook.
     Could be used from the command line as well.
+    We don't need to test this, as it is a little-used capability,
+    and difficult to test!
     """
     print(f'Sources: {get_source_map()}')
     source = input('Please enter the code for your source: ')

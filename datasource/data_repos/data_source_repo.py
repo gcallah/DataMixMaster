@@ -108,11 +108,9 @@ class DataSources(repo.Repo):
                        or dsrc_id not in self.cats[cat_code]:
                         del ret[dsrc_id]
                 if subset is not None:
-                    if subset not in self.subsets:
-                        pass  # unknow subset? don't filter.
-                    else:
-                        if dsrc_id not in self.subsets[subset]:
-                            del ret[dsrc_id]
+                    if subset not in self.subsets \
+                       or dsrc_id not in self.subsets[subset]:
+                        del ret[dsrc_id]
             return ret
 
     def load_one(self, doc_id):

@@ -24,6 +24,12 @@ TEST_CAT_CODE = dsrc.A_KNOWN_CAT_CODE
 TEST_API_ID = dsrc.TEST_API_ID
 CAT_CODE_NOT_IN_REPO = 'COMPU'
 BAD_CAT_CODE = 'Not a real cat code!'
+SUBSET_NOT_IN_REPO = 'Not a real subset!'
+
+
+@pytest.fixture(scope='function')
+def no_repos():
+    dsrc_repo.data_srcs = None
 
 
 @pytest.fixture(scope='function')
@@ -53,6 +59,14 @@ def temp_api():
     if del_ret != SUCCESS:
         # if it wasn't there when we started, remove it:
         db_api.del_api(TEST_API_ID)
+
+
+def test_repos_are_loaded(new_repo_w_one_dsrc):
+    assert dsrc_repo.repos_are_loaded()
+
+
+def test_repos_arent_loaded(no_repos):
+    assert not dsrc_repo.repos_are_loaded()
 
 
 def test_dsrc_factory():
@@ -109,6 +123,11 @@ def test_ds_find(new_repo_w_one_dsrc):
 
 def test_ds_find_cat_code_not_there(new_repo_w_one_dsrc):
     ret = new_repo_w_one_dsrc.find(cat_code=CAT_CODE_NOT_IN_REPO)
+    assert len(ret) == 0
+
+
+def test_ds_find_subset_not_there(new_repo_w_one_dsrc):
+    ret = new_repo_w_one_dsrc.find(subset=SUBSET_NOT_IN_REPO)
     assert len(ret) == 0
 
 

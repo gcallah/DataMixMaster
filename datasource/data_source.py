@@ -86,7 +86,7 @@ DEF_FMT = JSON
 
 BAD_VAL_FOR = 'Bad value for '
 
-DEF_API_SUBSET = {'KouKou': 1, 'SFA': 0, 'Africa': 0, 'Test': 0}
+DEF_API_SUBSET = {'KouKou': 1, 'SFA': 0, 'Africa': 0, 'Test': 1}
 
 
 def get_and_del_fld(flds, fld_nm, default=None):
@@ -502,7 +502,8 @@ GOOD_DSRC_JSON = {API_ID: TEST_API_ID,
                   CAT_CODE: A_KNOWN_CAT_CODE,
                   DTYPE: TIME_SERIES,
                   STYPE: DAILY,
-                  COLS: GOOD_COL_DICT}
+                  COLS: GOOD_COL_DICT,
+                  APISUBSET: DEF_API_SUBSET}
 
 
 def get_test_data_source():
