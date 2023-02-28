@@ -3,6 +3,7 @@ This is our interface to our api data.
 """
 import typing as t
 
+from common.constants import SUCCESS
 import common.log as lg
 
 import data.db_connect as dbc
@@ -10,7 +11,6 @@ import data.cats as cats
 
 TIME_SERIES = 'time series'
 
-SUCCESS = 0
 API_EXISTS = -1
 API_DOESNT_EXIST = -2
 INVALID_STYPE = -3

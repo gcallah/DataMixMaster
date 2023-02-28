@@ -4,6 +4,8 @@ import pytest
 
 from unittest.mock import patch
 
+from common.constants import SUCCESS
+
 import data.apis as db_api
 
 import datasource.data_repos.data_source_repo as dsrc_repo
@@ -41,6 +43,16 @@ def new_repo_w_no_dsrc():
     this_repo.clear()
     yield this_repo
     this_repo.clear()
+
+
+@pytest.fixture(scope='function')
+def temp_api():
+    del_ret = db_api.del_api(TEST_API_ID)
+    ret = db_api.create_api(TEST_DSRC)
+    yield ret
+    if del_ret != SUCCESS:
+        # if it wasn't there when we started, remove it:
+        db_api.del_api(TEST_API_ID)
 
 
 def test_dsrc_factory():
@@ -85,7 +97,7 @@ def test_ds_get_data_source(new_repo_w_one_dsrc):
     assert isinstance(ret, dsrc.DataSource)
 
 
-def test_ds_load_one(new_repo_w_no_dsrc):
+def test_ds_load_one(new_repo_w_no_dsrc, temp_api):
     ret = new_repo_w_no_dsrc.load_one(TEST_API_ID)
     assert ret is not None
 
