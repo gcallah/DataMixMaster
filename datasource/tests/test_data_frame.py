@@ -289,26 +289,6 @@ def test_from_csv():
     assert isinstance(dfr.DataFrame.from_csv(GOOD_CSV), dfr.DataFrame)
 
 
-GOOD_JSON = {
-    "observations": [
-        {"date": dfr.TEST_START_DATE,
-         'a': 1,
-         'b': 3,
-         },
-        {"date": "2020-02-01",
-         'a': 2,
-         'b': 4,
-         }
-    ]
-}
-
-
-def test_from_json():
-    assert isinstance(dfr.DataFrame.from_json(json.dumps(GOOD_JSON),
-                                              adj_index=False),
-                      dfr.DataFrame)
-
-
 GOOD_HTML = """
 <html>
 <body>

@@ -113,19 +113,6 @@ class DataFrame():
             pd_df.index = pd.to_datetime(pd_df.index)
         return cls(pd_df=pd_df)
 
-    @classmethod
-    def from_json(cls, json_str, adj_index=True, dtype=dtyp.TIME_SERIES,
-                  orient=DEF_DF_JSON_ORIENT):
-        """
-        Read JSON return a DataFrame.
-        """
-        pd_df = pd.read_json(json_str, orient=orient)
-        if adj_index:
-            pd_df.index = pd_df.index.astype('string')
-            if dtype == dtyp.TIME_SERIES:
-                pd_df.index = pd.to_datetime(pd_df.index)
-        return cls(pd_df=pd_df)
-
     def __init__(self, cols=None, data=None, index=None, pd_df=None):
         self.dindex = None
         if pd_df is not None:
@@ -347,7 +334,7 @@ class DataFrame():
         if key_type == DISCOVER:
             self.pd_df = dkey.discover(api_info, self.pd_df)
         elif key_type == BY_COL_NM:
-            self.get_key_by_col_nm(api_info)
+            self.get_key_by_col_nm(api_info.get(pk.PK_NM))
         elif key_type == MULTI_COL_DATE:
             date_parts = api_info.get(MULTI_COL_DATE_PARTS)
             if not date_parts:
@@ -364,8 +351,9 @@ class DataFrame():
         """
         self.pd_df = self.pd_df.loc[start_date:end_date]
 
-    def get_key_by_col_nm(self, api_info: dict):
-        return pk.pk_by_col_nm(col_nm=api_info.get('pk_nm'), df=self.pd_df)
+    def get_key_by_col_nm(self, pk_nm: str):
+        print('in get_key_by_col_nm')
+        return pk.pk_by_col_nm(col_nm=pk_nm, df=self.pd_df)
 
     def multi_col_date_key(self, date_parts: dict) -> pd.DataFrame:
         """
