@@ -13,6 +13,38 @@ import user_auth.password as pwd
 from user_auth.tests.helpers import gen_email, create_test_user, TEST_PW
 from user_auth.settings import PW_RESET_TOK_TTL
 
+def test_hash_str_and_salt():
+    """
+    Tests that we receive a string from the hash_str_and_salt function.
+    """
+    assert isinstance(pwd.hash_str_and_salt('pswd', 'salt'), str)
+
+
+def test_hash_str_and_salt_wrong_str():
+    """
+    Tests that sending something other than a string to hash to the hash_str_and_salt function
+    returns a TypeError.
+    """
+    with pytest.raises(TypeError):
+        pwd.hash_str_and_salt(123, 'salt')
+
+
+def test_hash_str_and_salt_no_str():
+    """
+    Tests that sending an empty string to the hash_str_and_salt function returns a ValueError
+    """
+    with pytest.raises(ValueError):
+        pwd.hash_str_and_salt('', 'salt')
+
+
+def test_hash_str_and_salt_wrong_salt():
+    """
+    Tests that a salt that isn't a string sent to the hash_str_and_salt function
+    returns a TypeError.
+    """
+    with pytest.raises(TypeError):
+        pwd.hash_str_and_salt('pswd', 123)
+
 
 def test_check_password():
     """
