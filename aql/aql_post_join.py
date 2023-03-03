@@ -39,10 +39,14 @@ class Title(aent.AQLField):
 
     def exec(self, **kwargs):
         """
-        Gives the DataSet a new title.
+        Gives the DataSet a new title, if one exists in the
+        Title object.
         """
         dset = aent._check_for_data_set(self.name, kwargs)
-        return dset.set_title(self.value)
+        if self.value:
+            print(f'Setting name to {self.value=}')
+            dset.set_name(self.value)
+        return dset
 
 
 class Orient(aent.AQLField):

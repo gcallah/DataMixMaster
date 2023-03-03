@@ -328,8 +328,6 @@ class DataSource():
         # If new, we assume we are adding an active data source!
         if ACTIVE not in flds:
             self.flds[ACTIVE] = True
-        if CREATOR not in flds:
-            self.flds[CREATOR] = type(self).__name__
         if COLS not in flds:
             flds[COLS] = {}
         self.flds[COLS] = SourceColSet(flds[COLS])

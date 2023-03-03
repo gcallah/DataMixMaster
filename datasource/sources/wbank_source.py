@@ -18,7 +18,6 @@ WBANK_COL_HDR_KIND = prsp.SUBSEQ_LIST_DICT_KEYS
 WBANK_DATA_PATH = []
 WBANK_DATA_KIND = prsp.SUBSEQ_LIST_DICT_VALS
 WBANK_DATA_COL = 'value'
-WBANK_CITE = ' [World Bank]'
 WBANK_BASE_URL = 'https://api.worldbank.org/v2'
 COUNTRY_SPEC = 'country'
 INDIC_SPEC = 'indicator'

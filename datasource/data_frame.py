@@ -334,7 +334,8 @@ class DataFrame():
         if key_type == DISCOVER:
             self.pd_df = dkey.discover(api_info, self.pd_df)
         elif key_type == BY_COL_NM:
-            self.get_key_by_col_nm(api_info.get(pk.PK_NM))
+            print('Using BY_COL_NM method')
+            pk.pk_by_col_nm(col_nm=api_info.get(pk.PK_NM), df=self.pd_df)
         elif key_type == MULTI_COL_DATE:
             date_parts = api_info.get(MULTI_COL_DATE_PARTS)
             if not date_parts:
@@ -351,10 +352,6 @@ class DataFrame():
         """
         self.pd_df = self.pd_df.loc[start_date:end_date]
 
-    def get_key_by_col_nm(self, pk_nm: str):
-        print('in get_key_by_col_nm')
-        return pk.pk_by_col_nm(col_nm=pk_nm, df=self.pd_df)
-
     def multi_col_date_key(self, date_parts: dict) -> pd.DataFrame:
         """
         Sets DataFrame index for Time Series DataSets where the index is spread
@@ -365,15 +362,15 @@ class DataFrame():
         mcol_date = mcd.MultiColDate.from_json(date_parts)
         new_dates = []
         for record in df_json:
-            # 2. normalize the date parts in each row
-            # 3. turn those parts into a single date
+            # 1. normalize the date parts in each row
+            # 2. turn those parts into a single date
             new_date = mcol_date.cols_to_pd_date(mcol_date.norm_cols(record))
             new_dates.append(new_date)
-        # 4. store that new date list in DATE
+        # 3. store that new date list in DATE
         self.pd_df.insert(0, di.DEF_DATE_INDEX_NM, new_dates)
-        # 5. turn the new date into an index
+        # 4. turn the new date into an index
         self.pd_df.set_index(di.DEF_DATE_INDEX_NM, inplace=True)
-        # 6. drop the old date columns:
+        # 5. drop the old date columns:
         self.drop_cols(mcol_date.get_col_names())
 
     def apply_func_row_wise(self, func, col_nms):

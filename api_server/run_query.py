@@ -36,13 +36,14 @@ END_DATE = rparam.END_DATE
 
 
 def get_ret_data(args: dict):
-    sort_order = args.get(SORT, sord.get_def_order())
     dset = pr.fetch_ds(args)
-    dset.set_title(args.get(TITLE, ''))
+    # we should remove the name / title ambiguity
+    dset.set_name(args.get(TITLE, dset.get_name()))
     start_date = args.get(START_DATE, None)
     end_date = args.get(END_DATE, None)
     if start_date or end_date:
         dset.set_date_range(start_date, end_date)
+    sort_order = args.get(SORT, sord.get_def_order())
     dset.prep_for_delivery(order=sort_order)
     return dset
 

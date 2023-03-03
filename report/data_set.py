@@ -172,6 +172,7 @@ class DataSet(object):
         self.var = None
         self.skew = None
         self.kurt = None
+        print(f'{self.name=} after init')
 
     def __contains__(self, col_nm):
         """
@@ -277,6 +278,7 @@ class DataSet(object):
         cols = self.cols.to_json(True, self.freq)
         data = [self._sorted_row(index, row, cols) for index, row in
                 self.iterrows()]
+        print(f'{self.name=} in to_json')
         return {
             NAME: self.name,
             DESCR: self.descr,
@@ -421,12 +423,9 @@ class DataSet(object):
         """
         return self.dtype
 
-    def set_title(self, new_title):
-        """
-        Why does this return self?
-        """
-        self.name = new_title
-        return self
+    def set_name(self, new_name):
+        print(f'{new_name=}')
+        self.name = new_name
 
     def select_rows(self, cond):
         """
@@ -766,7 +765,7 @@ def dset_from_raw_data(api_id, api_info, api_data):
     except Exception as e:
         raise ValueError(f'Unable to format cols for {api_id=}; {str(e)}')
     dset = DataSet(api_info.get(NAME), dframe, api_info.get(STYPE),
-                   descr=api_info.get(DESCR), tag=str(api_id),
+                   descr=api_info.get(DESCR), tag=api_id,
                    dtype=api_info.get(DTYPE), our_hdrs=api_info.get('headers'),
                    cols=cols, orientation=api_info.get(prsp.ORIENTATION))
     dset.retype_cols()
