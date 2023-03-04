@@ -36,6 +36,8 @@ TEST_CLIENT = ep.app.test_client()
 
 TRAVIS = os.environ.get('TRAVIS', False)
 
+GOOD_API_ID = 201
+
 
 def test_hello_get():
     """
@@ -322,7 +324,7 @@ def test_save_report():
     """
     rpt_flds = {
         rpts.USER: 'gcallah@mac.com',
-        rpts.QRY_PARAMS: 'api_ids=200',
+        rpts.QRY_PARAMS: f'api_ids={GOOD_API_ID}',
         rpts.RPT_TITLE: 'Test title',
         rpts.SECTIONS: rpts.GOOD_SECTIONS
     }
@@ -330,7 +332,7 @@ def test_save_report():
     assert resp.status_code == OK
 
 
-GOOD_RPT_QRY = 'api_ids=200'
+GOOD_RPT_QRY = f'api_ids={GOOD_API_ID}'
 GOOD_RPT_EMAIL = 'gcallah@mac.com'
 # A Mongo ID must be 24 characters:
 BAD_ID = '000000000000000000000000'

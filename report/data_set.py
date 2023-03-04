@@ -172,7 +172,6 @@ class DataSet(object):
         self.var = None
         self.skew = None
         self.kurt = None
-        print(f'{self.name=} after init')
 
     def __contains__(self, col_nm):
         """
@@ -278,7 +277,6 @@ class DataSet(object):
         cols = self.cols.to_json(True, self.freq)
         data = [self._sorted_row(index, row, cols) for index, row in
                 self.iterrows()]
-        print(f'{self.name=} in to_json')
         return {
             NAME: self.name,
             DESCR: self.descr,
@@ -424,7 +422,6 @@ class DataSet(object):
         return self.dtype
 
     def set_name(self, new_name):
-        print(f'{new_name=}')
         self.name = new_name
 
     def select_rows(self, cond):
