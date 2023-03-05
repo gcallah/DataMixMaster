@@ -112,6 +112,7 @@ REPLACE = 'replace'
 CREATE = 'create'
 RETRIEVE = 'retrieve'
 SAVE = 'save'
+DELETE = 'delete'
 FORM = 'form'
 SIGNUP = '/signup'
 LOGIN = '/login'
@@ -188,6 +189,7 @@ ADD_RECIP_W_NS = f'/{ACCOUNT}/{RPT_RECIPS}/{ADD}'
 REPLACE_RECIPS_W_NS = f'/{ACCOUNT}/{RPT_RECIPS}/{REPLACE}'
 LIST_RECIP_W_NS = f'/{ACCOUNT}/{RPT_RECIPS}/{LIST}'
 CREATE_RPT_W_NS = f'/{REPORT}/{CREATE}'
+DELETE_RPT_W_NS = f'/{REPORT}/{DELETE}'
 LIST_RPT_W_NS = f'/{REPORT}/{LIST}'
 SAVE_RPT_W_NS = f'/{REPORT}/{SAVE}'
 RETRIEVE_RPT_W_NS = f'/{REPORT}/{RETRIEVE}'
@@ -1045,6 +1047,24 @@ save_rpt_fields = api.model('Save report', {
 })
 
 
+@report.route(f'/{DELETE}/<rpt_id>')
+class DeleteReport(Resource):
+    """
+    Delete a report.
+    """
+    @api.response(HTTPStatus.OK, 'Success')
+    @api.response(HTTPStatus.NOT_FOUND, 'Report not found')
+    def delete(self, rpt_id):
+        """
+        Delete a previously saved report.
+        """
+        try:
+            rpts.del_rpt(rpt_id)
+            return {MESSAGE: 'Report successfully deleted'}
+        except ValueError:
+            raise wz.NotFound(f'Report ID not found: {rpt_id}')
+
+
 @report.route(f'/{SAVE}')
 class SaveReport(Resource):
     """
@@ -1087,7 +1107,7 @@ class RetrieveReport(Resource):
         """
         rpt_specs = rpts.fetch_rpt(rpt_key)
         if rpt_specs is None:
-            raise wz.NotFound(f'Report ID {rpt_key} is not in our DB.')
+            raise wz.NotFound(f'Report ID {rpt_key} not found.')
         try:
             args = acmn.get_args_from_str(rpt_specs[rpts.QRY_PARAMS])
         except ValueError as e:

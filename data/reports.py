@@ -74,6 +74,7 @@ def create_rpt(qry_params: str, user: str, sections: list,
 def del_rpt(rpt_id: str):
     db_nm = dbc.setup_connection(dbc.API_DB)
     if not rpt_exists(rpt_id):
+        print(f'{rpt_id=}')
         raise ValueError(f'{rpt_id} is not in the database')
     return dbc.del_by_id(db_nm, RPT_COLLECT, rpt_id)
 
@@ -129,10 +130,6 @@ def rpt_exists(rpt_id: str):
     Returns True is so, else False.
     """
     return fetch_rpt(rpt_id) is not None
-
-
-def is_rpt_valid(rpt_id: str):
-    return rpt_exists(rpt_id)
 
 
 """

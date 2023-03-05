@@ -197,9 +197,13 @@ def test_del_rpt_bad_id():
         rpts.del_rpt(BAD_ID)
 
 
-def test_is_rpt_valid(a_rpt):
+def test_rpt_exists(a_rpt):
     rec = fetch_a_rpt(a_rpt)
-    assert rpts.is_rpt_valid(rpts.get_rpt_id(rec))
+    assert rpts.rpt_exists(rpts.get_rpt_id(rec))
+
+
+def test_rpt_not_exists():
+    assert not rpts.rpt_exists(BAD_ID)
 
 
 def test_rpt_sections_init(sample_sects):

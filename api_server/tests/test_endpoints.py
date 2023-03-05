@@ -365,6 +365,24 @@ def test_retrieve_report_bad_id():
     assert resp.status_code == NOT_FOUND
 
 
+@pytest.mark.skip()
+def test_del_report(good_rpt_id):
+    """
+    Can we successfully delete a report we have saved?
+    """
+    resp = TEST_CLIENT.delete(f'{ep.DELETE_RPT_W_NS}/{good_rpt_id}')
+    assert resp.status_code == OK
+
+
+def test_del_bad_report():
+    """
+    Do we return NOT_FOUND when trying to delete a report that
+    has not been saved?
+    """
+    resp = TEST_CLIENT.delete(f'{ep.DELETE_RPT_W_NS}/{BAD_ID}')
+    assert resp.status_code == NOT_FOUND
+
+
 # big enough we're never going to get it twice in our lives:
 BIG_INT = 1000000000
 
