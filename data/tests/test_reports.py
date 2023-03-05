@@ -17,6 +17,7 @@ BAD_USER = 'fuzzygroup@gmail.com'
 GOOD_USER = 'gcallah@mac.com'
 TEST_QRY_PARAMS = 'api_ids=200'
 OTIOSE = 'otiose'
+BAD_ID = '000000000000000000000000'
 
 SAMPLE_SECT = {rpts.NAME: rpts.GRAPH, rpts.TEXT: 'Yo graph!',
                rpts.ENABLED: True}
@@ -189,6 +190,11 @@ def test_del_rpt(add_rpt):
     rpt_id = rpts.get_rpt_id(rec1)
     rpts.del_rpt(rpt_id)
     assert dbc.fetch_by_id(db_nm, rpts.RPT_COLLECT, rpt_id) is None
+
+
+def test_del_rpt_bad_id():
+    with pytest.raises(ValueError):
+        rpts.del_rpt(BAD_ID)
 
 
 def test_is_rpt_valid(a_rpt):

@@ -73,6 +73,8 @@ def create_rpt(qry_params: str, user: str, sections: list,
 
 def del_rpt(rpt_id: str):
     db_nm = dbc.setup_connection(dbc.API_DB)
+    if not rpt_exists(rpt_id):
+        raise ValueError(f'{rpt_id} is not in the database')
     return dbc.del_by_id(db_nm, RPT_COLLECT, rpt_id)
 
 
