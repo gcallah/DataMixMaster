@@ -339,9 +339,10 @@ BAD_ID = '000000000000000000000000'
 
 
 @pytest.fixture(scope='function')
-def good_rpt_id():
+def temp_rpt():
     """
-    Creates a saved report for a test.
+    Creates a saved report for a test, and then
+    deletes it.
     """
     rpt_id = rpts.create_rpt(GOOD_RPT_QRY, GOOD_RPT_EMAIL, rpts.GOOD_SECTIONS,
                              rpt_title='Test title!')
@@ -349,11 +350,21 @@ def good_rpt_id():
     rpts.del_rpt(rpt_id)
 
 
-def test_retrieve_report(good_rpt_id):
+@pytest.fixture(scope='function')
+def a_rpt():
+    """
+    Creates a saved report for a test.
+    """
+    rpt_id = rpts.create_rpt(GOOD_RPT_QRY, GOOD_RPT_EMAIL, rpts.GOOD_SECTIONS,
+                             rpt_title='Test title!')
+    return rpt_id
+
+
+def test_retrieve_report(temp_rpt):
     """
     Can we successfully retrieve a report we have saved?
     """
-    resp = TEST_CLIENT.get(f'{ep.RETRIEVE_RPT_W_NS}/{good_rpt_id}')
+    resp = TEST_CLIENT.get(f'{ep.RETRIEVE_RPT_W_NS}/{temp_rpt}')
     assert resp.status_code == OK
 
 
@@ -365,12 +376,11 @@ def test_retrieve_report_bad_id():
     assert resp.status_code == NOT_FOUND
 
 
-@pytest.mark.skip()
-def test_del_report(good_rpt_id):
+def test_del_report(a_rpt):
     """
     Can we successfully delete a report we have saved?
     """
-    resp = TEST_CLIENT.delete(f'{ep.DELETE_RPT_W_NS}/{good_rpt_id}')
+    resp = TEST_CLIENT.delete(f'{ep.DELETE_RPT_W_NS}/{a_rpt}')
     assert resp.status_code == OK
 
 

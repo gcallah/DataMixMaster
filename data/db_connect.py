@@ -153,7 +153,9 @@ def fetch_by_id(db_nm, collect_nm, _id: str):
     We convert the passed in string to an ID for our user.
     """
     filter = _create_id_filter(_id)
-    return client[db_nm][collect_nm].find_one(filter)
+    ret = client[db_nm][collect_nm].find_one(filter)
+    print(f'{ret=}')
+    return ret
 
 
 def del_one(db_nm, collect_nm, filters={}):

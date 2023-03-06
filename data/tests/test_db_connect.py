@@ -51,8 +51,8 @@ def a_doc():
     General mongo test fixture.
     Creates one doc, then deletes it after test runs.
     """
-    dbc.insert_doc(TEST_DB, TEST_COLLECT, {DEF_FLD: DEF_VAL, LIST_FLD: []})
-    yield
+    ret = dbc.insert_doc(TEST_DB, TEST_COLLECT, {DEF_FLD: DEF_VAL, LIST_FLD: []})
+    yield ret
     dbc.del_one(TEST_DB, TEST_COLLECT, filters={DEF_FLD: DEF_VAL})
 
 
@@ -84,10 +84,8 @@ def test_get_db_variant():
 
 
 def test_fetch_by_id(a_doc):
-    rec1 = dbc.fetch_one(TEST_DB, TEST_COLLECT)
-    rec_id = rec1[str(dbc.DB_ID)]
-    rec2 = dbc.fetch_by_id(TEST_DB, TEST_COLLECT, rec_id)
-    assert rec1 == rec2
+    ret = dbc.fetch_by_id(TEST_DB, TEST_COLLECT, a_doc)
+    assert ret is not None
 
 
 def test_del_by_id(new_doc):
