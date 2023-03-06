@@ -20,7 +20,7 @@ PW_RESET_SENDER_PW = os.getenv('PW_RESET_SENDER_PW')
 SMTP_SERV_HOST = os.getenv('SMTP_SERV_HOST')
 SMTP_USER_NAME = os.getenv('SMTP_USER_NAME')
 
-BASE_URL = f'{urls.FRONTEND_BASE_URL}/reset_password'
+BASE_URL = f'{urls.FRONTEND_BASE_URL}reset_password'
 PW_RES_SUBJ = f'Reset Your {cnm.OUR_NAME} password'
 
 
