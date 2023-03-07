@@ -129,8 +129,8 @@ RPT_RECIPS = usr.RPT_RECIPS
 ADD_RECIP = f'/{RPT_RECIPS}/{ADD}'
 REPLACE_RECIPS = f'/{RPT_RECIPS}/{REPLACE}'
 LIST_RECIPS = f'/{RPT_RECIPS}/{LIST}'
-APISEARCH = '/search'
-CATS = '/Categories'
+APISEARCH = 'search'
+CATS = 'Categories'
 COUNTRIES = '/Countries'
 KEY_TYPES = '/KeyTypes'
 DOMAINS = '/Domains'
@@ -200,7 +200,7 @@ SAVE_RPT_W_NS = f'/{REPORT}/{SAVE}'
 RETRIEVE_RPT_W_NS = f'/{REPORT}/{RETRIEVE}'
 RPT_FORM_W_NS = f'/{REPORT}/{FORM}'
 RPT_DESTS_W_NS = f'/{REPORT}/{RPT_DESTS}'
-CATS_W_NS = f'/{API_TYPES}{CATS}'
+CATS_W_NS = f'/{API_TYPES}/{CATS}'
 COUNTRIES_W_NS = f'/{API_TYPES}{COUNTRIES}'
 KEY_TYPES_W_NS = f'/{API_TYPES}{KEY_TYPES}'
 STYPES_W_NS = f'/{API_TYPES}/{STYPES}'
@@ -218,7 +218,7 @@ ENDPOINTS_MAP = {
     'AddAPI-form': API_FORM_W_NS,
     'AddAPI-form-list': API_FORM_LIST_W_NS,
     'CreateAPI': ADD_API_W_NS,
-    'Search': APISEARCH,
+    'Search': f'/{APISEARCH}',
     'Categories': CATS_W_NS,
     'Countries': COUNTRIES_W_NS,
     'Login': LOGIN_W_NS,
@@ -610,8 +610,8 @@ class Dashboard(Resource):
                 return make_response(page.read())
 
 
-@api_types.route(CATS)
-@api_types.route(f'{CATS}/{MAP}')
+@api_types.route(f'/{CATS}')
+@api_types.route(f'/{CATS}/{MAP}')
 class CatMap(Resource):
     """
     This endpoint lists all data source categories, mapped
@@ -624,7 +624,7 @@ class CatMap(Resource):
         return repo.fetch_cats()
 
 
-@api_types.route(f'{CATS}/{LIST}')
+@api_types.route(f'/{CATS}/{LIST}')
 class CatList(Resource):
     """
     This endpoint lists all data source categories.
@@ -940,7 +940,7 @@ class APIData(Resource):
 SEARCH_FOR = 'search_for'
 
 
-@api_data.route(APISEARCH)
+@api_data.route(f'/{APISEARCH}')
 class APISearch(Resource):
     """
     This endpoint searches for an API with a particular string in its name.
