@@ -234,6 +234,7 @@ ENDPOINTS_MAP = {
     'STypes': f'{STYPES_W_NS}/{MAP}',
     'MissingData': f'{MISSING_DATA_W_NS}/{MAP}',
     'CreateReport': CREATE_RPT_W_NS,
+    'DeleteReport': DELETE_RPT_W_NS,
     'ListReports': LIST_RPT_W_NS,
     'ReportForm': RPT_FORM_W_NS,
     'DateRange': DATE_RANGE_W_NS,
