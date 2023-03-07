@@ -1,5 +1,3 @@
-from exceptions.exceptions import UserAlreadyExists
-
 from user_auth.login import login
 import user_auth.password as pwd
 import user_auth.utils as utils
@@ -34,16 +32,16 @@ def signup(email: str,
 
     Raises
     -------
-    UserAlreadyExists
+    ValueError if user already exists.
     """
-    _check_if_exists(email)
+    _exists(email)
     _create_user(email, pw, fname, lname, org)
     return login(email, pw)
 
 
-def _check_if_exists(email: str):
+def _exists(email: str):
     if usr.user_exists(email):
-        raise UserAlreadyExists("A user with that email already exists.")
+        raise ValueError("A user with that email already exists.")
 
 
 def _create_user(email: str,

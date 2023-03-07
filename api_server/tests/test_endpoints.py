@@ -7,6 +7,7 @@ import copy
 import os
 from http import HTTPStatus
 from http.client import OK, NOT_FOUND, FORBIDDEN, NOT_ACCEPTABLE, BAD_REQUEST
+from http.client import CONFLICT
 import html5lib
 import csv
 import random
@@ -410,6 +411,12 @@ def gen_email():
     return f'name{str(random.randint(0, BIG_INT))}@erols.com'
 
 
+def signup_w_email(email=None):
+    args = copy.deepcopy(ep.SAMPLE_SIGNUP_FLDS)
+    args[ep.EMAIL] = gen_email() if not email else email
+    return args
+
+
 @pytest.fixture
 def a_user_email():
     """
@@ -417,22 +424,28 @@ def a_user_email():
     We should add code to delete the user after they are
     used in a test!
     """
-    args = copy.deepcopy(ep.SAMPLE_SIGNUP_FLDS)
-    email = gen_email()
-    ep.signup(email, args[ep.PASSWORD], args[ep.FIRST_NAME],
+    args = signup_w_email()
+    ep.signup(args[ep.EMAIL], args[ep.PASSWORD], args[ep.FIRST_NAME],
               args[ep.LAST_NAME], args.get(ep.ORG))
-    return email
+    return args[ep.EMAIL]
 
 
 def test_signup():
-    args = copy.deepcopy(ep.SAMPLE_SIGNUP_FLDS)
-    email = gen_email()
-    args[ep.EMAIL] = email
-    print(f'{ep.SIGNUP_W_NS=}')
+    """
+    Tests if a signup that ought to be good is successful.
+    We must get an auth_key back.
+    """
+    args = signup_w_email()
     resp = TEST_CLIENT.post(ep.SIGNUP_W_NS, json=args)
     assert resp.status_code == OK
     assert ep.AUTH_KEY in resp.json
     assert isinstance(resp.json[ep.AUTH_KEY], str)
+
+
+def test_signup_dup_user(a_user_email):
+    args = signup_w_email(email=a_user_email)
+    resp = TEST_CLIENT.post(ep.SIGNUP_W_NS, json=args)
+    assert resp.status_code == CONFLICT
 
 
 def test_login_success(a_user_email):

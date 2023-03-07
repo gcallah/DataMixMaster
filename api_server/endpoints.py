@@ -409,11 +409,15 @@ class SignUp(Resource):
     def post(self):
         """
         Create user and return an auth key.
+        The major failure we anticipate is when the user already exists.
         """
         args = request.json
-        auth_key = signup(args[EMAIL], args[PASSWORD], args[FIRST_NAME],
-                          args[LAST_NAME], args.get(ORG))
-        return {AUTH_KEY: auth_key}
+        try:
+            auth_key = signup(args[EMAIL], args[PASSWORD], args[FIRST_NAME],
+                              args[LAST_NAME], args.get(ORG))
+            return {AUTH_KEY: auth_key}
+        except ValueError as e:
+            raise wz.Conflict(f'Could not sign up user: {str(e)}')
 
 
 login_fields = api.model('Login', {
