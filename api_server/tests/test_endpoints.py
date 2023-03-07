@@ -428,6 +428,7 @@ def test_signup():
     args = copy.deepcopy(ep.SAMPLE_SIGNUP_FLDS)
     email = gen_email()
     args[ep.EMAIL] = email
+    print(f'{ep.SIGNUP_W_NS=}')
     resp = TEST_CLIENT.post(ep.SIGNUP_W_NS, json=args)
     assert resp.status_code == OK
     assert ep.AUTH_KEY in resp.json
@@ -553,13 +554,12 @@ def test_get_req_headers():
     assert ep.get_req_headers(request) == test_headers
 
 
-def test_correct_auth_key_validation(a_user_email):
+def test_valid_key(a_user_email):
     """
     Tests if the auth_key returned from a login returns a valid key
     """
-    email = a_user_email
     login_flds = {
-        ep.EMAIL: email,
+        ep.EMAIL: a_user_email,
         ep.PASSWORD: ep.SAMPLE_PASSWORD,
     }
     auth_key = TEST_CLIENT.post(ep.LOGIN_W_NS, json=login_flds).json
@@ -567,27 +567,25 @@ def test_correct_auth_key_validation(a_user_email):
     assert resp.status_code == OK
 
 
-def test_missing_auth_key_validation(a_user_email):
+def test_missing_valid_key(a_user_email):
     """
     Tests if the sending a request to key validation without a key in the header returns the
     proper error.
     """
-    email = a_user_email
     login_flds = {
-        ep.EMAIL: email,
+        ep.EMAIL: a_user_email,
         ep.PASSWORD: ep.SAMPLE_PASSWORD,
     }
     resp = TEST_CLIENT.get(ep.VALID_KEY_W_NS)
     assert resp.status_code == HTTPStatus.UNAUTHORIZED
 
 
-def test_invalid_auth_key_validation(a_user_email):
+def test_invalid_key(a_user_email):
     """
     Tests if the auth_key returned from a login returns a valid key
     """
-    email = a_user_email
     login_flds = {
-        ep.EMAIL: email,
+        ep.EMAIL: a_user_email,
         ep.PASSWORD: ep.SAMPLE_PASSWORD,
     }
     auth_key = {'Auth-Key': 'invalid_key'}

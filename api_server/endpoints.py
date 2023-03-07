@@ -114,11 +114,16 @@ RETRIEVE = 'retrieve'
 SAVE = 'save'
 DELETE = 'delete'
 FORM = 'form'
-SIGNUP = '/signup'
-LOGIN = '/login'
-PW_RESET_TOK = '/pw_reset_token'
-RESET_PW = '/reset_pw'
-VALID_KEY = '/valid_key'
+TOKEN = 'pw_reset_token'
+
+# new rule: the slashes (/) should NEVER be in constants
+# unless the constant is a cat of two constants and needs the slash
+# in between. The existing slashes will be eliminated CAUTIOUSLY.
+PW_RESET_TOK = 'pw_reset_token'
+SIGNUP = 'signup'
+LOGIN = 'login'
+RESET_PW = 'reset_pw'
+VALID_KEY = 'valid_key'
 RPT_DESTS = 'rpt_dests'
 RPT_RECIPS = usr.RPT_RECIPS
 ADD_RECIP = f'/{RPT_RECIPS}/{ADD}'
@@ -180,11 +185,11 @@ api.add_namespace(endpoints)
 # Now add the namespace (NS) to the endpoints:
 # We must sort out why some of these need a / and some don't!
 USER_LIST_W_NS = f'/{ACCOUNT}/{LIST}'
-SIGNUP_W_NS = f'/{ACCOUNT}{SIGNUP}'
-LOGIN_W_NS = f'/{ACCOUNT}{LOGIN}'
-PW_RESET_TOK_W_NS = f'/{ACCOUNT}{PW_RESET_TOK}'
-RESET_PW_W_NS = f'/{ACCOUNT}{RESET_PW}'
-VALID_KEY_W_NS = f'/{ACCOUNT}{VALID_KEY}'
+SIGNUP_W_NS = f'/{ACCOUNT}/{SIGNUP}'
+LOGIN_W_NS = f'/{ACCOUNT}/{LOGIN}'
+PW_RESET_TOK_W_NS = f'/{ACCOUNT}/{PW_RESET_TOK}'
+RESET_PW_W_NS = f'/{ACCOUNT}/{RESET_PW}'
+VALID_KEY_W_NS = f'/{ACCOUNT}/{VALID_KEY}'
 ADD_RECIP_W_NS = f'/{ACCOUNT}/{RPT_RECIPS}/{ADD}'
 REPLACE_RECIPS_W_NS = f'/{ACCOUNT}/{RPT_RECIPS}/{REPLACE}'
 LIST_RECIP_W_NS = f'/{ACCOUNT}/{RPT_RECIPS}/{LIST}'
@@ -395,7 +400,7 @@ class ListUsers(Resource):
             raise wz.Forbidden('You are not allowed access to this feature.')
 
 
-@account.route(SIGNUP)
+@account.route(f'/{SIGNUP}')
 class SignUp(Resource):
     """
     For signing up a user.
@@ -417,7 +422,7 @@ login_fields = api.model('Login', {
 })
 
 
-@account.route(LOGIN)
+@account.route(f'/{LOGIN}')
 class Login(Resource):
     """
     For user login.
@@ -433,7 +438,7 @@ class Login(Resource):
             raise wz.Unauthorized("Your email or password is invalid.")
 
 
-@account.route(f'{PW_RESET_TOK}/<email>')
+@account.route(f'/{PW_RESET_TOK}/<email>')
 class ReqPwReset(Resource):
     """
     Handles requests for a token to reset a user's password.
@@ -455,12 +460,12 @@ NEW_PW = 'new_password'
 
 reset_pw_fields = api.model('ResetPassword', {
     USER_ID: fields.String,
-    PW_RESET_TOK: fields.String,
+    TOKEN: fields.String,
     NEW_PW: fields.String,
 })
 
 
-@account.route(RESET_PW)
+@account.route(f'/{RESET_PW}')
 class ResetPw(Resource):
     """
     Resets a user's password.
@@ -474,12 +479,12 @@ class ResetPw(Resource):
         """
         try:
             args = request.json
-            return ua.reset_pw(args[USER_ID], args[PW_RESET_TOK], args[NEW_PW])
+            return ua.reset_pw(args[USER_ID], args[TOKEN], args[NEW_PW])
         except Exception as err:
             raise wz.NotAcceptable(f'Password reset error: {str(err)}')
 
 
-@account.route(VALID_KEY)
+@account.route(f'/{VALID_KEY}')
 class IsValidKey(Resource):
     """
     Indicates whether the provided auth key is valid.
