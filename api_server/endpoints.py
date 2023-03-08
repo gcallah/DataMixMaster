@@ -26,7 +26,6 @@ import subscription as sb
 
 import common.api_common as acmn
 import common.params as prms
-from exceptions.exceptions import ExceptionWithCodeAndMsg, APINotFoundError
 from common.log import log_info
 
 import data.apis as apis
@@ -1038,11 +1037,10 @@ class CreateReport(Resource):
             args = acmn.get_args_from_req(request)
             qrys.add_query(args)
             return rq.handle_fetch_req(args)
-        except APINotFoundError:
-            raise wz.NotFound('One or more data source is not found.')
-        except Exception:  # probably external API down or somefin'
+        except Exception as e:  # probably external API down or somefin'
             raise wz.ServiceUnavailable('This data is '
-                                        + 'temporarily unavailable.')
+                                        + 'temporarily unavailable:'
+                                        + str(e))
 
 
 rpt_sections_fields = api.model('Report sections', {
@@ -1190,11 +1188,6 @@ class ClientPage(Resource):
         Returns menu bar options, their descriptions, their links, etc.
         """
         return get_page(path)
-
-
-@api.errorhandler(ExceptionWithCodeAndMsg)
-def _handle_exception_with_code_and_msg(error):
-    return {MESSAGE: error.message}, int(error.http_code)
 
 
 if __name__ == "__main__":
