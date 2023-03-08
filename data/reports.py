@@ -107,6 +107,7 @@ def fetch_rpts_by_user(user_id: str):
             ret_rpt = {}
             ret_rpt[RPT_ID] = rpt[RPT_ID]["$oid"]
             ret_rpt[RPT_TITLE] = rpt[RPT_TITLE]
+            ret_rpt[CREATE_DATE] = rpt[CREATE_DATE]
             rpt_list.append(ret_rpt)
     return rpt_list
 
