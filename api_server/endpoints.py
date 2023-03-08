@@ -126,16 +126,13 @@ RESET_PW = 'reset_pw'
 VALID_KEY = 'valid_key'
 RPT_DESTS = 'rpt_dests'
 RPT_RECIPS = usr.RPT_RECIPS
-ADD_RECIP = f'/{RPT_RECIPS}/{ADD}'
-REPLACE_RECIPS = f'/{RPT_RECIPS}/{REPLACE}'
-LIST_RECIPS = f'/{RPT_RECIPS}/{LIST}'
 APISEARCH = 'search'
 CATS = 'Categories'
-COUNTRIES = '/Countries'
-KEY_TYPES = '/KeyTypes'
-DOMAINS = '/Domains'
+COUNTRIES = 'Countries'
+KEY_TYPES = 'KeyTypes'
+DOMAINS = 'Domains'
 TIME_SERIES = '/TimeSeries'
-MDATA_EP = '/MissingData'
+MDATA_EP = 'MissingData'
 HELLO = '/hello'
 CHECKOUT_SESSION = f'/checkout_session/{CREATE}'
 PAY_PROV_WEBHOOK = '/pay_prov_webhook'
@@ -201,11 +198,11 @@ RETRIEVE_RPT_W_NS = f'/{REPORT}/{RETRIEVE}'
 RPT_FORM_W_NS = f'/{REPORT}/{FORM}'
 RPT_DESTS_W_NS = f'/{REPORT}/{RPT_DESTS}'
 CATS_W_NS = f'/{API_TYPES}/{CATS}'
-COUNTRIES_W_NS = f'/{API_TYPES}{COUNTRIES}'
-KEY_TYPES_W_NS = f'/{API_TYPES}{KEY_TYPES}'
+COUNTRIES_W_NS = f'/{API_TYPES}/{COUNTRIES}'
+KEY_TYPES_W_NS = f'/{API_TYPES}/{KEY_TYPES}'
 STYPES_W_NS = f'/{API_TYPES}/{STYPES}'
 DATE_RANGE_W_NS = f'/{APIS}/{DATE_RANGE}'
-MISSING_DATA_W_NS = f'/{API_TYPES}{MDATA_EP}'
+MISSING_DATA_W_NS = f'/{API_TYPES}/{MDATA_EP}'
 ADD_API_W_NS = f'/{ADD_API}{CREATE_API}'
 API_FORM_W_NS = f'/{ADD_API}{API_FORM}'
 API_FORM_LIST_W_NS = f'/{ADD_API}{API_FORM}/{LIST}'
@@ -522,7 +519,7 @@ add_recip_fields = api.model('AddRecip', {
 })
 
 
-@account.route(ADD_RECIP)
+@account.route(f'/{RPT_RECIPS}/{ADD}')
 class AddRecip(Resource):
     """
     Add a report recipient to a user's account.
@@ -535,6 +532,8 @@ class AddRecip(Resource):
         new_recip = request.json[RECIP_EMAIL]
         if not usr.add_rpt_recip(user_id, new_recip):
             raise wz.NotAcceptable(f'No such user: {user_id=}')
+        else:
+            return {'Recipient added': new_recip}
 
 
 NEW_RECIPS = 'new_recips'
@@ -544,7 +543,7 @@ replace_recips_fields = api.model('ReplaceRecips', {
 })
 
 
-@account.route(REPLACE_RECIPS)
+@account.route(f'/{RPT_RECIPS}/{REPLACE}')
 class ReplaceRecips(Resource):
     """
     Replace report recipients for a user's account.
@@ -555,13 +554,17 @@ class ReplaceRecips(Resource):
     def post(self):
         user_id = request.json[USER_ID]
         new_recips_str = request.json[NEW_RECIPS]
-        new_recips = acmn.list_from_sep_args(new_recips_str)
-        print(f'{new_recips=}')
+        if not new_recips_str:
+            new_recips = []
+        else:
+            new_recips = acmn.list_from_sep_args(new_recips_str)
         if not usr.replace_rpt_recips(user_id, new_recips):
             raise wz.NotAcceptable(f'No such user: {user_id=}')
+        else:
+            return {'New recipients': new_recips}
 
 
-@account.route(f'{LIST_RECIPS}/<user_id>')
+@account.route(f'/{RPT_RECIPS}/{LIST}/<user_id>')
 class ListRecips(Resource):
     """
     List recipients associated to a user's account.
@@ -649,7 +652,7 @@ class CatRefresh(Resource):
         return repo.refresh_cats()
 
 
-@api_types.route(f'{COUNTRIES}/{MAP}')
+@api_types.route(f'/{COUNTRIES}/{MAP}')
 class CountryMap(Resource):
     """
     This endpoint lists all data source countries, mapping
@@ -708,7 +711,7 @@ class FreqMap(Resource):
 MISSING_DATA_MAP = 'Missing Data Map'
 
 
-@api_types.route(f'{MDATA_EP}/{MAP}')
+@api_types.route(f'/{MDATA_EP}/{MAP}')
 class MissingDataMap(Resource):
     """
     This endpoint maps key types to their meaning in English.
@@ -724,7 +727,7 @@ class MissingDataMap(Resource):
 KEYTYPE_MAP = 'KeyType Map'
 
 
-@api_types.route(f'{KEY_TYPES}/{MAP}')
+@api_types.route(f'/{KEY_TYPES}/{MAP}')
 class KeyTypeMap(Resource):
     """
     This endpoint maps key types to their meaning in English.
@@ -737,7 +740,7 @@ class KeyTypeMap(Resource):
         return {KEYTYPE_MAP: pk.get_key_type_map()}
 
 
-@api_types.route(f'{DOMAINS}/{LIST}')
+@api_types.route(f'/{DOMAINS}/{LIST}')
 class Domains(Resource):
     """
     This endpoint lists all valid domains: these are
