@@ -2,6 +2,8 @@
 
 # This script runs the API server.
 
+export PYTHONPATH=$PYTHONPATH:$(pwd)
+
 export LOCAL_MONGO=
 export FLASK_ENV=development
 export PROJ_DIR=$PWD
