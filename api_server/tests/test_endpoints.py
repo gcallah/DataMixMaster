@@ -355,6 +355,7 @@ def temp_rpt():
 def a_rpt():
     """
     Creates a saved report for a test.
+    Useful for testing deletion endpoint.
     """
     rpt_id = rpts.create_rpt(GOOD_RPT_QRY, GOOD_RPT_EMAIL, rpts.GOOD_SECTIONS,
                              rpt_title='Test title!')
