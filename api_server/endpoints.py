@@ -94,6 +94,9 @@ REQ_API_FLDS = [ds.NAME, ds.DESCR, ds.DTYPE, ds.STYPE, ds.OUR_HDRS,
 ENDPOINT_STR = 'Available endpoints'
 RPT_DEST_STR = 'Report destinations'
 RPT_LIST_STR = 'Reports'
+NEW_RECIPS_KEY = 'New recipients'
+
+# Fields:
 USER_ID = 'user_id'
 EMAIL = 'email'
 PASSWORD = 'password'
@@ -561,7 +564,7 @@ class ReplaceRecips(Resource):
         if not usr.replace_rpt_recips(user_id, new_recips):
             raise wz.NotAcceptable(f'No such user: {user_id=}')
         else:
-            return {'New recipients': new_recips}
+            return {NEW_RECIPS_KEY: new_recips}
 
 
 @account.route(f'/{RPT_RECIPS}/{LIST}/<user_id>')

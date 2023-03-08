@@ -248,6 +248,22 @@ def test_replace_recips():
     assert resp.status_code == OK
 
 
+def test_replace_recips_no_recips():
+    """
+    Tests replacing a user's mailing list with a blank string.
+    This should create an empty recips list.
+    """
+    TEST_EMAIL = 'gcallah@mac.com'
+    replace_flds = {
+        ep.USER_ID: TEST_EMAIL,
+        ep.NEW_RECIPS: '',
+    }
+    resp = TEST_CLIENT.post(ep.REPLACE_RECIPS_W_NS, json=replace_flds)
+    assert resp.status_code == OK
+    resp2 = TEST_CLIENT.get(f'{ep.LIST_RECIP_W_NS}/{TEST_EMAIL}')
+    assert resp2.json == []
+
+
 def test_replace_recips_invalid_user():
     """
     Tests that sending an invalid user_id to REPLACE_RECIP fails
