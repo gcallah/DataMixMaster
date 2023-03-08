@@ -133,13 +133,12 @@ CATS = 'Categories'
 COUNTRIES = 'Countries'
 KEY_TYPES = 'KeyTypes'
 DOMAINS = 'Domains'
-TIME_SERIES = '/TimeSeries'
 MDATA_EP = 'MissingData'
 HELLO = '/hello'
 CHECKOUT_SESSION = f'/checkout_session/{CREATE}'
 PAY_PROV_WEBHOOK = '/pay_prov_webhook'
 CUSTOMER_PORTAL = f'/customer_portal_session/{CREATE}'
-DASHBOARD = '/dashboard'
+DASHBOARD = 'dashboard'
 CREATE_API = f'/{CREATE}'
 API_FORM = f'/{FORM}'
 FMT = 'fmt'
@@ -592,12 +591,12 @@ class SFAHome(Resource):
         Return a page from the sfa dashboard.
         """
         if not path:
-            return redirect(f'{DASHBOARD}/{wd.DEF_PAGE}')
-        return redirect(f'{DASHBOARD}/{path}')
+            return redirect(f'/{DASHBOARD}/{wd.DEF_PAGE}')
+        return redirect(f'/{DASHBOARD}/{path}')
 
 
-@api.route(f'{DASHBOARD}')
-@api.route(f'{DASHBOARD}/<path:path>')
+@api.route(f'/{DASHBOARD}')
+@api.route(f'/{DASHBOARD}/<path:path>')
 class Dashboard(Resource):
     """
     Our class for handling static web pages served from our flaskrestx server.
@@ -608,7 +607,7 @@ class Dashboard(Resource):
         """
         print(f'{path=}')
         if not path:
-            return redirect(f'{DASHBOARD}/{wd.DEF_PAGE}')
+            return redirect(f'/{DASHBOARD}/{wd.DEF_PAGE}')
         else:
             full_path = wd.get_path(topdir=PROJ_DIR, path=path)
             print(f'{full_path=}')
