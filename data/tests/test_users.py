@@ -188,6 +188,11 @@ def test_add_rpt_recip_bad_recip():
         recips = usr.add_rpt_recip(A_USERS_EMAIL, 7)
 
 
+def test_add_rpt_recip_bad_email_format():
+    with pytest.raises(ValueError):
+        recips = usr.add_rpt_recip(A_USERS_EMAIL, 'string with no at sign')
+
+
 def test_get_rpt_recips(a_user):
     recips = usr.get_rpt_recips(A_USERS_EMAIL)
     assert isinstance(recips, list)

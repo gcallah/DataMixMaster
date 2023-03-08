@@ -170,6 +170,8 @@ def add_rpt_recip(user_id: str, rec_email: str):
     db_nm = dbc.setup_connection(dbc.USER_DB)
     if not isinstance(rec_email, str):
         raise TypeError(f'Recipient email must be a str; {rec_email=}')
+    if '@' not in rec_email:
+        raise ValueError(f'Recipient email must contain an @ {rec_email=}')
     user = fetch_user(user_id)
     if user:
         if RPT_RECIPS not in user:

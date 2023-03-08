@@ -531,10 +531,13 @@ class AddRecip(Resource):
     def post(self):
         user_id = request.json[USER_ID]
         new_recip = request.json[RECIP_EMAIL]
-        if not usr.add_rpt_recip(user_id, new_recip):
-            raise wz.NotAcceptable(f'No such user: {user_id=}')
-        else:
-            return {'Recipient added': new_recip}
+        try:
+            if not usr.add_rpt_recip(user_id, new_recip):
+                raise wz.NotAcceptable('The user email does not exit.')
+            else:
+                return {'Recipient added': new_recip}
+        except Exception as e:
+            raise wz.NotAcceptable(f'Bad data: {str(e)}')
 
 
 NEW_RECIPS = 'new_recips'
