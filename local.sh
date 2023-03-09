@@ -4,7 +4,12 @@
 
 export PYTHONPATH=$PYTHONPATH:$(pwd)
 
-export LOCAL_MONGO=
+if [ -z $1 ]
+then
+    export LOCAL_MONGO=
+else
+    export LOCAL_MONGO=$1
+fi
 export FLASK_ENV=development
 export PROJ_DIR=$PWD
 export DEBUG=1
