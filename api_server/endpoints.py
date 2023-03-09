@@ -28,7 +28,6 @@ import common.api_common as acmn
 import common.params as prms
 from common.log import log_info
 
-import data.apis as apis
 import data.data_fmts as dfmt
 import data.domain as dom
 import data.freq as frq
@@ -925,27 +924,6 @@ class APIData(Resource):
         except Exception:  # probably external API down or somefin'
             raise wz.ServiceUnavailable('This data is '
                                         + 'temporarily unavailable.')
-
-
-SEARCH_FOR = 'search_for'
-
-
-@api_data.route(f'/{APISEARCH}')
-class APISearch(Resource):
-    """
-    This endpoint searches for an API with a particular string in its name.
-    """
-    @api.doc(params={
-        SEARCH_FOR: "Find APIs with this in their name.",
-    })
-    @api.response(HTTPStatus.OK, 'Success')
-    @api.response(HTTPStatus.NOT_FOUND, 'Not Found')
-    def get(self):
-        """
-        Responds with all APIs where the name contains the search string.
-        """
-        args = acmn.get_args_from_req(request)
-        return apis.search_APIs(args.get(SEARCH_FOR))
 
 
 def missing_data_descr():
