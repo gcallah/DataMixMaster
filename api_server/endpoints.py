@@ -52,7 +52,6 @@ import emailer.pw_reset as spr
 import report.data_set as ds
 import report.rpt_params as rparam
 
-from api_server.client import get_page
 import api_server.run_query as rq
 
 app = Flask(__name__, static_folder=wd.STATIC_DIR)
@@ -1138,18 +1137,6 @@ class ReportForm(Resource):
         Get the form needed to generate a report.
         """
         return {RPT_FORM: rparam.get_rpt_params()}
-
-
-@api.route('/<path:path>')
-class ClientPage(Resource):
-    """
-    A catch-all path. Do we really want this?
-    """
-    def get(self, path=None):
-        """
-        Returns menu bar options, their descriptions, their links, etc.
-        """
-        return get_page(path)
 
 
 if __name__ == "__main__":
