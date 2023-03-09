@@ -152,11 +152,8 @@ ADD_API = 'add_api'
 APIS = 'APIs'
 REPORT = 'report'
 ENDPOINTS = 'endpoints'
-ADMIN = 'admin'
 DMM_DATA = 'DMMData'
 
-admin = Namespace(ADMIN, 'Admin')
-api.add_namespace(admin)
 payment = Namespace(PAYMENT, 'Payments')
 api.add_namespace(payment, path='')
 api_types = Namespace(API_TYPES, 'API type info')
@@ -247,17 +244,6 @@ TEST_JSON = 'api_server/test.json'
 
 def get_req_headers(request):
     return dict(request.headers)
-
-
-@admin.route(f'/{REFRESH}')
-class Refresh(Resource):
-    """
-    Refresh the data caches.
-    """
-    def post(self):
-        repo.refresh_all()
-        dsrc_repo.refresh_all()
-        return {MESSAGE: 'Data repos refreshed!'}
 
 
 @api.route(HELLO)
