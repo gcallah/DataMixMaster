@@ -206,27 +206,6 @@ def test_get_date_range_no_apis():
     assert resp.status_code == BAD_REQUEST
 
 
-def test_list_users():
-    """
-    Test listing users.
-    I friggin' hard-coded the auth-key for the moment!
-    Very bad! Must devise new method.
-    But the whole auth_key system must be designed, so fixing this
-    will be part of that.
-    """
-    url = f'{ep.USER_LIST_W_NS}?{ep.PASS_PHRASE}=Come%20on%2C%20Beanie!'
-    resp = TEST_CLIENT.get(url)
-    assert resp.status_code == OK
-
-
-def test_list_users_bad_auth():
-    """
-    """
-    url = f'{ep.USER_LIST_W_NS}?{ep.AUTH_KEY}=Bad%20pass%20phrase!'
-    resp = TEST_CLIENT.get(url)
-    assert resp.status_code == FORBIDDEN
-
-
 def test_add_recip():
     add_flds = {
         ep.USER_ID: 'gcallah@mac.com',

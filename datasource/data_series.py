@@ -1,6 +1,7 @@
 import copy
 import functools
 import random
+from traceback import print_stack
 
 import pandas as pd
 
@@ -82,6 +83,9 @@ class DataSeries():
         if not col.is_valid_type(new_type):
             raise TypeError(f'Bad type for typecast: {type(new_type)=}')
         try:
+            if isinstance(new_type, str):
+                print('Found a str for astype.')
+                print_stack()
             self.series = self.series.astype(new_type)
         except Exception as e:
             print(f'Error type casting: {str(e)=}')

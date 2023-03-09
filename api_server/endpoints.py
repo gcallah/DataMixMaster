@@ -29,7 +29,6 @@ import common.params as prms
 from common.log import log_info
 
 import data.apis as apis
-import data.auth as auth
 import data.data_fmts as dfmt
 import data.domain as dom
 import data.freq as frq
@@ -182,7 +181,6 @@ api.add_namespace(endpoints)
 
 # Now add the namespace (NS) to the endpoints:
 # We must sort out why some of these need a / and some don't!
-USER_LIST_W_NS = f'/{ACCOUNT}/{LIST}'
 SIGNUP_W_NS = f'/{ACCOUNT}/{SIGNUP}'
 LOGIN_W_NS = f'/{ACCOUNT}/{LOGIN}'
 PW_RESET_TOK_W_NS = f'/{ACCOUNT}/{PW_RESET_TOK}'
@@ -381,22 +379,6 @@ def signup(email, passwd, fname, lname, org=None):
     Little func to share with tests.
     """
     return ua.signup(email, passwd, fname, lname, org=org)
-
-
-@account.route(f'/{LIST}')
-class ListUsers(Resource):
-    """
-    This endpoint lists all our users.
-    """
-    @api.doc(params={PASS_PHRASE: 'Authorization key'})
-    @api.response(HTTPStatus.OK, 'Success')
-    @api.response(HTTPStatus.FORBIDDEN, 'Forbidden')
-    def get(self):
-        args = acmn.get_args_from_req(request)
-        if auth.phrase_ok(type(self).__name__, args.get(PASS_PHRASE, '')):
-            return usr.list_users()
-        else:
-            raise wz.Forbidden('You are not allowed access to this feature.')
 
 
 @account.route(f'/{SIGNUP}')
