@@ -1,7 +1,6 @@
 """
 Loader class for data that comes from URLs.
 """
-import validators
 import json
 from http.client import OK
 
@@ -10,6 +9,7 @@ from requests.models import Response
 
 import common.params as prms
 from common.custom_resp import custom_resp
+import common.validators as vld
 
 import data.data_fmts as dfmts
 
@@ -45,7 +45,7 @@ class UrlLoader():
     url -- duh! NOT an optional parameter for a URLSource.
     """
     def __init__(self, url):
-        if url and not validators.url(url):
+        if url and not vld.is_valid_url(url):
             raise ValueError(f'Invalid URL: {url=}')
 
     def to_json(self):

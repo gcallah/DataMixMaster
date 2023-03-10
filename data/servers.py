@@ -43,11 +43,15 @@ SERVERS = {
         USE: DEV,
     },
     'MONGOB': {
-        URL: 'koukoumongo1.yud9b.mongodb.net',
+        URL: 'https://koukoumongo1.yud9b.mongodb.net/',
         TYPE: DB,
         USE: PROD,
     },
 }
+
+
+def get_url(server):
+    return SERVERS[server][URL]
 
 
 def get_valid_servers():
