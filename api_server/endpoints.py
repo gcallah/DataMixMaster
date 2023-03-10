@@ -427,10 +427,12 @@ class ReqPwReset(Resource):
         """
         Sends password reset link to user.
         """
+        args = acmn.get_args_from_req(request)
         tok = ua.create_pw_reset_token(email)
         if not tok:
             raise wz.NotAcceptable(f"Can't create password reset: {email=}")
-        spr.send_pw_reset(tok, email, ua.PW_RESET_TOK_TTL.seconds // 60)
+        spr.send_pw_reset(tok, email, ua.PW_RESET_TOK_TTL.seconds,
+                          base_url=args.get(SERVER, None))
 
 
 NEW_PW = 'new_password'

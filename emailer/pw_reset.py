@@ -39,7 +39,7 @@ def set_base_url(base_url):
 def send_pw_reset(
         reset_tok: str,
         user_email: str,
-        tok_ttl_minutes: int,
+        tok_ttl_seconds: int,
         method=MAIL_METHOD,
         base_url=None
 ):
@@ -48,6 +48,7 @@ def send_pw_reset(
         raise ValueError(f'In send_pw_reset, no reset token: {reset_tok=}')
     if not is_valid_mail_method(method):
         raise ValueError(f'Bad mail method: {method}')
+    tok_ttl_minutes = tok_ttl_seconds // 60
     MESSAGE = f"""
 <p>
   Hello,
