@@ -23,6 +23,7 @@ import data.apis as apis
 import data.data_fmts as dfmt
 import data.freq as frq
 import data.reports as rpts
+import data.servers as svr
 import data.time_series as ts
 
 import datasource.data_repos.data_source_repo as dsrc_repo
@@ -71,7 +72,7 @@ def test_endpoints_map():
     Test that the endpoint map is a dictionary.
     """
     resp_json = TEST_CLIENT.get(f'{ep.ENDPOINTS}/{ep.MAP}').get_json()
-    assert isinstance(resp_json[ep.EP_MAP], dict)
+    assert isinstance(resp_json[ep.EP_MAP_KEY], dict)
 
 
 def test_keytypes_map():
@@ -103,6 +104,12 @@ def test_rpt_dest_list_w_auth():
     url = f'{ep.RPT_DESTS_W_NS}/{ep.AUTH_USERS}/{ep.LIST}'
     resp_json = TEST_CLIENT.get(url).get_json()
     assert isinstance(resp_json[ep.RPT_DEST_STR], list)
+
+
+def test_servers_map():
+    resp_json = TEST_CLIENT.get(f'{ep.SERVERS_W_NS}/{ep.MAP}').get_json()
+    for server in resp_json[ep.SERVERS_KEY]:
+        assert svr.is_valid_server(server)
 
 
 STYPE_MAP_EP = f'{ep.STYPES_W_NS}/{ep.MAP}'

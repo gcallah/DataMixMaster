@@ -34,6 +34,7 @@ import data.freq as frq
 import data.queries as qrys
 import data.reports as rpts
 import data.rpt_dest as rd
+import data.servers as srv
 import data.time_series as ts
 import data.users as usr
 import data.utils.api_summary as apisum
@@ -131,6 +132,8 @@ COUNTRIES = 'Countries'
 KEY_TYPES = 'KeyTypes'
 DOMAINS = 'Domains'
 MDATA_EP = 'MissingData'
+SERVERS = 'Servers'
+
 HELLO = '/hello'
 CHECKOUT_SESSION = f'/checkout_session/{CREATE}'
 PAY_PROV_WEBHOOK = '/pay_prov_webhook'
@@ -152,6 +155,7 @@ ADD_API = 'add_api'
 APIS = 'APIs'
 REPORT = 'report'
 ENDPOINTS = 'endpoints'
+INFRA = 'infrastruct'
 DMM_DATA = 'DMMData'
 
 payment = Namespace(PAYMENT, 'Payments')
@@ -160,9 +164,6 @@ api_types = Namespace(API_TYPES, 'API type info')
 api.add_namespace(api_types)
 account = Namespace(ACCOUNT, 'User Accounts')
 api.add_namespace(account)
-# dashboards defunct for now!
-# dashboard = Namespace('dashboard', 'Dashboards')
-# api.add_namespace(dashboard)
 add_api = Namespace(ADD_API, 'Adding APIs')
 api.add_namespace(add_api)
 dmm_data = Namespace(DMM_DATA, 'Data our company stores')
@@ -173,6 +174,8 @@ report = Namespace(REPORT, 'Specifying and creating a report')
 api.add_namespace(report)
 endpoints = Namespace(ENDPOINTS, 'Getting data about our endpoints.')
 api.add_namespace(endpoints)
+infra = Namespace(INFRA, 'Getting data about our infrastructure.')
+api.add_namespace(infra)
 
 # Now add the namespace (NS) to the endpoints:
 # We must sort out why some of these need a / and some don't!
@@ -193,6 +196,7 @@ RPT_FORM_W_NS = f'/{REPORT}/{FORM}'
 RPT_DESTS_W_NS = f'/{REPORT}/{RPT_DESTS}'
 CATS_W_NS = f'/{API_TYPES}/{CATS}'
 COUNTRIES_W_NS = f'/{API_TYPES}/{COUNTRIES}'
+SERVERS_W_NS = f'/{INFRA}/{SERVERS}'
 KEY_TYPES_W_NS = f'/{API_TYPES}/{KEY_TYPES}'
 STYPES_W_NS = f'/{API_TYPES}/{STYPES}'
 DATE_RANGE_W_NS = f'/{APIS}/{DATE_RANGE}'
@@ -231,6 +235,7 @@ ENDPOINTS_MAP = {
     'DateRange': DATE_RANGE_W_NS,
     'RetrieveReport': RETRIEVE_RPT_W_NS,
     'SaveReport': SAVE_RPT_W_NS,
+    'ServerMap': f'{SERVERS_W_NS}/{MAP}',
 }
 
 # The following is for our tests... don't put an endpoint
@@ -264,7 +269,7 @@ class Hello(Resource):
         return {MESSAGE: "Hello, World!"}
 
 
-EP_MAP = 'Endpoint Map'
+EP_MAP_KEY = 'Endpoint Map'
 
 
 @endpoints.route(f'/{MAP}')
@@ -276,7 +281,7 @@ class EndpointsMap(Resource):
         """
         Returns a map of meaningful names for endpoints to URLs.
         """
-        return {EP_MAP: ENDPOINTS_MAP}
+        return {EP_MAP_KEY: ENDPOINTS_MAP}
 
 
 @endpoints.route(f'/{LIST}')
@@ -407,6 +412,9 @@ class Login(Resource):
             raise wz.Unauthorized("Your email or password is invalid.")
 
 
+SERVER = 'server'
+
+
 @account.route(f'/{PW_RESET_TOK}/<email>')
 class ReqPwReset(Resource):
     """
@@ -414,6 +422,7 @@ class ReqPwReset(Resource):
     """
     @api.response(HTTPStatus.OK, 'Success')
     @api.response(HTTPStatus.NOT_ACCEPTABLE, 'Not acceptable')
+    @api.doc(params={SERVER: 'Optional server to use in reset link.'})
     def get(self, email):
         """
         Sends password reset link to user.
@@ -584,11 +593,24 @@ class Dashboard(Resource):
                 return make_response(page.read())
 
 
+SERVERS_KEY = 'Servers'
+
+
+@infra.route(f'/{SERVERS}/{MAP}')
+class ServerMap(Resource):
+    """
+    Get a map of our servers.
+    """
+    def get(self):
+        servers = srv.get_servers_map()
+        return {SERVERS_KEY: servers}
+
+
 @api_types.route(f'/{CATS}')
 @api_types.route(f'/{CATS}/{MAP}')
 class CatMap(Resource):
     """
-    This endpoint lists all data source categories, mapped
+    This endpoint returns all data source categories, mapped
     by cat_code.
     """
     def get(self):
