@@ -8,6 +8,7 @@ Also, the repeated calls to `update_fld` should
 be replaced by a single call to `update_doc`.
 """
 import common.time_fmts as tfmt
+import common.validators as vld
 
 import data.db_connect as dbc
 
@@ -170,8 +171,8 @@ def add_rpt_recip(user_id: str, rec_email: str):
     db_nm = dbc.setup_connection(dbc.USER_DB)
     if not isinstance(rec_email, str):
         raise TypeError(f'Recipient email must be a str; {rec_email=}')
-    if '@' not in rec_email:
-        raise ValueError(f'Recipient email must contain an @ {rec_email=}')
+    if not vld.is_valid_email(rec_email):
+        raise ValueError(f'Invalid recipient email: {rec_email=}')
     user = fetch_user(user_id)
     if user:
         if RPT_RECIPS not in user:

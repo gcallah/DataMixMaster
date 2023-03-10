@@ -190,7 +190,7 @@ def test_add_rpt_recip_bad_recip():
 
 def test_add_rpt_recip_bad_email_format():
     with pytest.raises(ValueError):
-        recips = usr.add_rpt_recip(A_USERS_EMAIL, 'string with no at sign')
+        recips = usr.add_rpt_recip(A_USERS_EMAIL, 'Not a valid email')
 
 
 def test_get_rpt_recips(a_user):
