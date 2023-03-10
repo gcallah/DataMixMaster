@@ -10,6 +10,16 @@ ABRITARY_RESET_TIME = 10
 FAKE_RESET_TOKEN = 'kjshjkaskashf'
 BAD_METHOD = 'Bad method!'
 
+NEW_BASE_URL = 'https://some.server.com'
+
+
+def test_set_base_url_none():
+    assert pwr.BASE_URL in pwr.set_base_url(None)
+
+
+def test_set_base_url_not_none():
+    assert NEW_BASE_URL in pwr.set_base_url(NEW_BASE_URL)
+
 
 def test_send_pw_reset():
     ret = pwr.send_pw_reset(FAKE_RESET_TOKEN, TEST_EMAIL, ABRITARY_RESET_TIME)

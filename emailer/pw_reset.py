@@ -20,7 +20,8 @@ PW_RESET_SENDER_PW = os.getenv('PW_RESET_SENDER_PW')
 SMTP_SERV_HOST = os.getenv('SMTP_SERV_HOST')
 SMTP_USER_NAME = os.getenv('SMTP_USER_NAME')
 
-BASE_URL = f'{urls.FRONTEND_BASE_URL}reset_password'
+RESET = 'reset_password'
+BASE_URL = f'{urls.FRONTEND_BASE_URL}'
 PW_RES_SUBJ = f'Reset Your {cnm.OUR_NAME} password'
 
 
@@ -28,12 +29,21 @@ def is_valid_mail_method(method):
     return method in VALID_MAIL_METHODS
 
 
+def set_base_url(base_url):
+    if not base_url:
+        base_url = BASE_URL
+    base_url += RESET
+    return base_url
+
+
 def send_pw_reset(
         reset_tok: str,
         user_email: str,
         tok_ttl_minutes: int,
-        method=MAIL_METHOD
+        method=MAIL_METHOD,
+        base_url=None
 ):
+    base_url = set_base_url(base_url)
     if not reset_tok:
         raise ValueError(f'In send_pw_reset, no reset token: {reset_tok=}')
     if not is_valid_mail_method(method):
@@ -50,7 +60,7 @@ def send_pw_reset(
 </p>
 
 <p>
-  <a href="{BASE_URL}?id={user_email}&pw_reset_token={reset_tok}">
+  <a href="{base_url}?id={user_email}&pw_reset_token={reset_tok}">
   Click here to reset your password.
   </a>
 </p>
