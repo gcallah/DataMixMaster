@@ -61,7 +61,7 @@ def send_pw_reset(
 </p>
 
 <p>
-  <a href="{base_url}?id={user_email}&pw_reset_token={reset_tok}">
+  <a href="{base_url}/?id={user_email}&pw_reset_token={reset_tok}">
   Click here to reset your password.
   </a>
 </p>
