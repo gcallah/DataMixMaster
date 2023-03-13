@@ -26,9 +26,11 @@ SAMPLE_SECT_W_EXTRA = {rpts.NAME: rpts.GRAPH, rpts.TEXT: 'Yo graph!',
                        rpts.ENABLED: True, OTIOSE: 'Not needed'}
 SAMPLE_SECTS_W_EXTRA = [SAMPLE_SECT_W_EXTRA]
 
+TEST_TITLE = 'Test report'
+
 TEST_RPT = {
     rpts.QRY_PARAMS: TEST_QRY_PARAMS,
-    rpts.RPT_TITLE: 'Test report',
+    rpts.RPT_TITLE: TEST_TITLE,
     rpts.USER: GOOD_USER,
     rpts.CREATE_DATE: '2022/10/10',
     rpts.EXPIRE_DATE: None,
@@ -123,7 +125,15 @@ def test_create_rpt_bad_rpt_dest(sample_sects):
 def test_create_rpt(sample_sects):
     ret = rpts.create_rpt(TEST_QRY_PARAMS, GOOD_USER, sample_sects,
                           exp_date='2022/10/10', rpt_title='Title')
-    assert ret is not None
+    assert ret
+    dbc.del_one(db_nm, rpts.RPT_COLLECT,
+                filters={rpts.QRY_PARAMS: TEST_RPT[rpts.QRY_PARAMS]})
+
+
+def test_update_rpt(a_rpt, sample_sects):
+    ret = rpts.create_rpt(TEST_QRY_PARAMS, GOOD_USER, sample_sects,
+                          exp_date='2023/10/10', rpt_title=TEST_TITLE)
+    assert ret == 1  # modified count!
     dbc.del_one(db_nm, rpts.RPT_COLLECT,
                 filters={rpts.QRY_PARAMS: TEST_RPT[rpts.QRY_PARAMS]})
 

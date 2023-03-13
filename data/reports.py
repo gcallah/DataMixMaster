@@ -54,7 +54,7 @@ def create_rpt(qry_params: str, user: str, sections: list,
     # If we have a rpt_dest, it must be in our db!
     if rpt_dest:
         if not rd.rpt_dest_exists(rpt_dest):
-            raise ValueError(f'{rpt_dest} is not in the DB')
+            raise ValueError(f'{rpt_dest} is not a valid report dest')
         elif not rd.is_valid_user(rpt_dest, user):
             raise PermissionError(f'{user} does not have permission '
                                   + 'to save {rpt_dest}')
@@ -66,9 +66,16 @@ def create_rpt(qry_params: str, user: str, sections: list,
             ret = dbc.update_doc(db_nm, RPT_COLLECT,
                                  {rd.DEST_NM: rpt_dest},
                                  rpt, upsert=True)
-            return ret.modified_count
     else:
-        return dbc.insert_doc(db_nm, RPT_COLLECT, rpt)
+        # We're going to update, not insert, because we need one
+        # saved report per user/rpt_name combo.
+        # upsert will insert the first one.
+        ret = dbc.update_doc(db_nm, RPT_COLLECT,
+                             {USER: user, RPT_TITLE: rpt_title},
+                             rpt, upsert=True)
+    # tricky return because is upsert inserted, modified_count is
+    # 0... thus there `or` here.
+    return ret.modified_count or str(ret.upserted_id)
 
 
 def del_rpt(rpt_id: str):
