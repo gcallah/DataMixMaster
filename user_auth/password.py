@@ -9,6 +9,8 @@ from user_auth.settings import PW_RESET_TOK_TTL
 
 import data.users as usr
 
+import emailer.pw_reset as pwr
+
 
 def hash_str_and_salt(str_to_hash: str, salt: str) -> str:
     """
@@ -54,6 +56,11 @@ def create_pw_reset_token(email: str):
     hashed_token = hash_str_and_salt(token, salt)
     usr.update_pw_reset_token(email, salt, hashed_token)
     return token
+
+
+def send_pw_reset(tok, email, base_url=None):
+    pwr.send_pw_reset(tok, email, PW_RESET_TOK_TTL.seconds,
+                      base_url=base_url)
 
 
 def _gen_token() -> str:

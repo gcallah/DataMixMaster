@@ -48,8 +48,6 @@ import datasource.data_repos.country_repo as cnt_repo
 import datasource.missing_data as md
 import datasource.sort_order as sord
 
-import emailer.pw_reset as spr
-
 import report.data_set as ds
 import report.rpt_params as rparam
 
@@ -431,8 +429,7 @@ class ReqPwReset(Resource):
         tok = ua.create_pw_reset_token(email)
         if not tok:
             raise wz.NotAcceptable(f"Can't create password reset: {email=}")
-        spr.send_pw_reset(tok, email, ua.PW_RESET_TOK_TTL.seconds,
-                          base_url=args.get(SERVER, None))
+        ua.send_pw_reset(tok, email, base_url=args.get(SERVER, None))
 
 
 NEW_PW = 'new_password'
