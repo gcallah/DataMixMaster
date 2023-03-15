@@ -24,13 +24,13 @@ FEATURES = [ADD_DATASET]  # just one as of now
 AUTH_DB = dbc.USER_DB  # in case we ever move it!
 
 
-def fetch_by_auth_key(auth_key: str):
+def fetch_by_auth_key(auth_key: str, user: str):
     """
     Fetch a record based upon a unique auth key.
     """
     db_nm = dbc.setup_connection(AUTH_DB)
     return dbc.fetch_one(db_nm, AUTH_COLLECTION,
-                         filters={KEY: auth_key})
+                         filters={KEY: auth_key, USER: user})
 
 
 def is_valid_auth_key(auth_key):
@@ -73,15 +73,15 @@ def add_auth_key(auth_key: str, user: str,
                                                    feature})
 
 
-def key_exists(auth_key: str):
+def key_exists(auth_key: str, user: str):
     """
     Is this auth key already in the user DB?
     Returns True is so, else False.
     """
-    return fetch_by_auth_key(auth_key) is not None
+    return fetch_by_auth_key(auth_key, user) is not None
 
 
-def phrase_ok(feature, phrase, user=None):
+def phrase_ok(feature, phrase, user):
     # In the future, we will handle this differently.
     # So don't eliminate it and call `key_exists` instead!
-    return key_exists(phrase)
+    return key_exists(phrase, user)

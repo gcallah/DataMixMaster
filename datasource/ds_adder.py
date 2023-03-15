@@ -13,8 +13,6 @@ import datasource.sources.csv_file as cfsrc
 import datasource.sources.csv_url as cusrc
 
 
-NO_PERMISSION = dsrc.NO_PERMISSION
-
 WBANK = wsrc.WBANK
 FRED = fsrc.FRED
 NCEI = nsrc.NCEI

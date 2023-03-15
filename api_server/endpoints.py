@@ -73,6 +73,7 @@ authorizations = {
 }
 
 PASS_PHRASE = dsrc.PASS_PHRASE
+USER = dsrc.USER
 
 CORS(app)
 api = Api(app, authorizations=authorizations)
@@ -747,6 +748,7 @@ class Domains(Resource):
 # This is a sample: other fields are possible.
 # We do not validate against this model.
 NEW_DS_FLDS = api.model('AddNewDataSource', {
+    "user": fields.String,
     "auth_key": fields.String,
     "name": fields.String,
     "cat_code": fields.String,
@@ -781,12 +783,10 @@ class AddNewDataSource(Resource):
             raise wz.NotAcceptable(f'Data source initialization error: {err=}')
         # to_db should be wrapped into repo code!
         try:
-            ret = new_dsrc.to_db(pass_phrase=jdata[PASS_PHRASE])
-            if ret == adder.NO_PERMISSION:
-                raise wz.Forbidden("You don't have permission to "
-                                   + "create this data source.")
-
-            elif ret is None:
+            # temporarily use hard-coded email until frontend can send it
+            ret = new_dsrc.to_db(pass_phrase=jdata[PASS_PHRASE],
+                                 user=jdata.get(USER, 'gcallah@mac.com'))
+            if ret is None:
                 raise wz.NotAcceptable(f'Data for {source} was not accepted.')
         except ValueError as e:
             raise wz.NotAcceptable(str(e))

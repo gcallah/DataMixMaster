@@ -4,6 +4,8 @@ import data.auth as auth
 TEST_GOOD_KEY = 'This should be a fine key 2day!'
 TEST_BAD_KEY = '2short'
 
+TEST_GOOD_USER = 'gcallah@mac.com'
+
 
 @pytest.fixture(scope='function')
 def temp_key():
@@ -13,11 +15,11 @@ def temp_key():
 
 
 def test_fetch_by_auth_key(temp_key):
-    assert auth.fetch_by_auth_key(TEST_GOOD_KEY) is not None
+    assert auth.fetch_by_auth_key(TEST_GOOD_KEY, TEST_GOOD_USER) is not None
 
 
 def test_fetch_by_bad_auth_key(temp_key):
-    assert auth.fetch_by_auth_key(TEST_BAD_KEY) is None
+    assert auth.fetch_by_auth_key(TEST_BAD_KEY, TEST_GOOD_USER) is None
 
 
 def test_is_valid_auth_key():
@@ -41,16 +43,16 @@ def test_is_not_valid_feature():
 
 
 def test_good_phrase(temp_key):
-    assert auth.phrase_ok(auth.ADD_DATASET, TEST_GOOD_KEY)
+    assert auth.phrase_ok(auth.ADD_DATASET, TEST_GOOD_KEY, TEST_GOOD_USER)
 
 
 def test_bad_phrase():
-    assert not auth.phrase_ok(auth.ADD_DATASET, TEST_BAD_KEY)
+    assert not auth.phrase_ok(auth.ADD_DATASET, TEST_BAD_KEY, TEST_GOOD_USER)
 
 
 def test_add_auth_key():
-    assert auth.add_auth_key(TEST_GOOD_KEY, 'gcallah@mac.com') is not None
+    assert auth.add_auth_key(TEST_GOOD_KEY, TEST_GOOD_USER) is not None
 
 
 def test_add_bad_auth_key():
-    assert auth.add_auth_key(TEST_BAD_KEY, 'gcallah@mac.com') is None
+    assert auth.add_auth_key(TEST_BAD_KEY, TEST_GOOD_USER) is None

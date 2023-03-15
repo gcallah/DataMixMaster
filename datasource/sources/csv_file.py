@@ -18,7 +18,6 @@ import datasource.sources.csv_source as csvsrc
 BIG_NUM = 1000000000000
 
 HDR_LINE_NO = csvsrc.HDR_LINE_NO
-NO_PERMISSION = dsrc.NO_PERMISSION
 
 CITE_DEFAULT = 'User CSV file'
 CSVFILE = 'CSVFILE'
@@ -60,15 +59,15 @@ class CsvFileSource(csvsrc.CsvSource):
         """
         return tjs.to_json(self, excludes=[dsrc.PASS_PHRASE, dsrc.OBJ_ID_NM])
 
-    def to_db(self, pass_phrase):
+    def to_db(self, pass_phrase, user):
         """
         We don't write user data files to our DB.
         All we do here is check their passphrase.
         """
-        if auth.phrase_ok(type(self).__name__, pass_phrase):
+        if auth.phrase_ok(type(self).__name__, pass_phrase, user):
             return SUCCESS
         else:
-            return NO_PERMISSION
+            raise ValueError(dsrc.NO_AUTH_MSG)
 
     def get_data(self):
         """

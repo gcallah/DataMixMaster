@@ -30,7 +30,6 @@ NAME_LEN = 80
 DESCR_LEN = 255
 
 TIME_SERIES = dtyp.TIME_SERIES
-NO_PERMISSION = -5
 
 A_KNOWN_CAT_CODE = cats.A_KNOWN_CAT_CODE
 DAILY = frq.DAILY
@@ -85,6 +84,8 @@ JSON = dfmts.JSON
 DEF_FMT = JSON
 
 BAD_VAL_FOR = 'Bad value for '
+
+NO_AUTH_MSG = 'Pass phrase / user combination invalid'
 
 DEF_API_SUBSET = {'KouKou': 1, 'SFA': 0, 'Africa': 0, 'Test': 1}
 
@@ -422,14 +423,15 @@ class DataSource():
             self.populate()
         return self.data
 
-    def to_db(self, pass_phrase=None):
+    def to_db(self, pass_phrase, user):
         """
         This is going to write this source to our db.
         """
-        if auth.phrase_ok(type(self).__name__, pass_phrase):
+        if auth.phrase_ok(type(self).__name__, pass_phrase,
+                          user):
             return apis.create_api(self.to_json())
         else:
-            return NO_PERMISSION
+            raise ValueError(NO_AUTH_MSG)
 
     def populate(self):
         """

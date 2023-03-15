@@ -49,12 +49,13 @@ def test_csv_file_to_json(a_csv_file):
 
 
 def test_csv_file_to_db_no_permission(a_csv_file):
-    assert a_csv_file.to_db('A bad passphrase') == csvf.NO_PERMISSION
+    with pytest.raises(ValueError):
+        a_csv_file.to_db('A bad passphrase', 'Some user')
 
 
 @patch("data.auth.phrase_ok", return_value=True, autospec=True)
 def test_csv_file_to_db_permission(mock_phrase_ok, a_csv_file):
-    assert a_csv_file.to_db('A good passphrase') == SUCCESS
+    assert a_csv_file.to_db('A good passphrase', 'A good user') == SUCCESS
 
 
 def test_get_data(a_csv_file):
