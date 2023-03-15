@@ -33,7 +33,7 @@ SERVERS = {
         USE: DEV,
     },
     'BE_DMM': {
-        URL: 'https://api.koukoudata.com/',
+        URL: 'https://api.datamixmaster.com/',
         TYPE: BACKEND,
         USE: PROD,
     },

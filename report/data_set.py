@@ -129,8 +129,8 @@ class DataSet(object):
                  name: str,
                  df,
                  freq,
-                 descr: str = None,
-                 tag: str = None,
+                 descr: str = '',
+                 tag: str = '',
                  dtype: str = dtyp.TIME_SERIES,
                  our_hdrs: dict = None,
                  api_resp_hdrs: dict = None,
@@ -1123,7 +1123,7 @@ def merge_dsets(ds1: DataSet,
         _get_merge_name(ds1, ds2),
         dframe,
         ds1.freq,
-        descr=get_merge_descr(ds1, ds2),
+        descr='',  # no description for merged sets
         dtype=ds1.dtype,
         our_hdrs=None,
         api_resp_hdrs=None,
@@ -1157,13 +1157,6 @@ def _get_merge_name(ds1: DataSet, ds2: DataSet):
     if ds1.name != ds2.name:
         return f'{ds1.name} + {ds2.name}'
     return ds1.name
-
-
-def get_merge_descr(ds1: DataSet, ds2: DataSet):
-    descr = ds1.descr
-    if ds1.descr != ds2.descr:
-        descr += f' + {ds2.descr}'
-    return descr
 
 
 def no_common_index(dsets: List[DataSet]) -> bool:
