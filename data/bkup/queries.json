@@ -583,3 +583,6 @@
 {"_id":{"$oid":"641118f2863e7f932af85b93"},"query":{"title":"None","api_ids":"PCU3251993251991,WPU072,WPU0613020T1,None","fmt":"json","page":"None","freq":"1M","sort":"asc","missing-data":"REMOVE"},"date":"2023-03-15"}
 {"_id":{"$oid":"64111913863e7f932af85b94"},"query":{"title":"None","api_ids":"PCU3251993251991,WPU072,WPU0613020T1,FINSACRMISMEI","fmt":"json","page":"None","freq":"1M","sort":"asc","missing-data":"REMOVE"},"date":"2023-03-15"}
 {"_id":{"$oid":"6411194c863e7f932af85b96"},"query":{"title":"None","api_ids":"None,CZE.FS.AST.DOMS.GD.ZS","fmt":"json","page":"None","freq":"1Y","sort":"asc","missing-data":"REMOVE"},"date":"2023-03-15"}
+{"_id":{"$oid":"64114f477e29cae4fff85b87"},"query":{"title":"None","api_ids":"WPS0662,WPU0613020T1,PCU3251993251991,WPU06130302","fmt":"json","page":"None","freq":"1M","sort":"asc","missing-data":"REMOVE"},"date":"2023-03-15"}
+{"_id":{"$oid":"6411500746cf647d3c20f966"},"query":{"title":"None","api_ids":"WPS0662,WPU0613020T1,PCU3251993251991,WPU06130302","fmt":"json","page":"None","freq":"1M","sort":"asc","missing-data":"REMOVE"},"date":"2023-03-15"}
+{"_id":{"$oid":"6411507546cf647d3c20f967"},"query":{"title":"None","api_ids":"AFG.AG.LND.AGRI.K2","fmt":"json","page":"None","freq":"1Y","sort":"asc","missing-data":"REMOVE"},"date":"2023-03-15"}
