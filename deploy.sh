@@ -21,7 +21,7 @@ else
     then
         PROJ_DIR=$PROD_DIRS
         VENV=$PROD_DIRS
-        PA_DOMAIN="api.koukoudata.com"
+        PA_DOMAIN="api.datamixmaster.com"
     else
         PROJ_DIR=$STAGING_DIRS
         VENV=$STAGING_DIRS
