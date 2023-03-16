@@ -63,19 +63,17 @@ def create_rpt(qry_params: str, user: str, sections: list,
             # And we update, not insert, cause we want only one
             # of these! But set `upsert = True` in case it is the first
             # save
-            ret = dbc.update_doc(db_nm, RPT_COLLECT,
-                                 {rd.DEST_NM: rpt_dest},
-                                 rpt, upsert=True)
+            rpt_id = dbc.upsert_doc(db_nm, RPT_COLLECT,
+                                    {rd.DEST_NM: rpt_dest}, rpt)
     else:
         # We're going to update, not insert, because we need one
         # saved report per user/rpt_name combo.
         # upsert will insert the first one.
-        ret = dbc.update_doc(db_nm, RPT_COLLECT,
-                             {USER: user, RPT_TITLE: rpt_title},
-                             rpt, upsert=True)
-    # tricky return because is upsert inserted, modified_count is
-    # 0... thus there `or` here.
-    return ret.modified_count or str(ret.upserted_id)
+        rpt_id = dbc.upsert_doc(db_nm, RPT_COLLECT,
+                                {USER: user, RPT_TITLE: rpt_title},
+                                rpt)
+
+    return rpt_id
 
 
 def del_rpt(rpt_id: str):

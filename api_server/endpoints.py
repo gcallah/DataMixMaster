@@ -632,7 +632,7 @@ class CatList(Resource):
         return {"Categories": repo.fetch_cats(fmt=repo.LIST)}
 
 
-@api_types.route(f'{CATS}/{REFRESH}')
+@api_types.route(f'/{CATS}/{REFRESH}')
 class CatRefresh(Resource):
     """
     This endpoint lists all data source categories.

@@ -249,8 +249,7 @@ def insert_doc(db_nm: str, collect_nm: str, doc: dict, with_date=False):
 
 def add_fld_to_all(db_nm, collect_nm, new_fld, value):
     collect = get_collect(db_nm, collect_nm)
-    return collect.update_many({},
-                               {'$set': {new_fld: value}},
+    return collect.update_many({}, {'$set': {new_fld: value}},
                                upsert=False)
 
 
@@ -261,13 +260,22 @@ def update_fld(db_nm, collect_nm, filters, fld_nm, fld_val):
     To update more than one field in a doc, use `update_doc`.
     """
     collect = get_collect(db_nm, collect_nm)
-    return collect.update_one(filters, {'$set': {fld_nm: fld_val}},
-                              upsert=False)
+    return collect.update_one(filters, {'$set': {fld_nm: fld_val}})
 
 
-def update_doc(db_nm, collect_nm, filters, update_dict, upsert=False):
+def update_doc(db_nm, collect_nm, filters, update_dict):
     collect = get_collect(db_nm, collect_nm)
-    return collect.update_one(filters, {'$set': update_dict}, upsert=upsert)
+    return collect.update_one(filters, {'$set': update_dict})
+
+
+def upsert_doc(db_nm, collect_nm, filters, update_dict):
+    collect = get_collect(db_nm, collect_nm)
+    ret = collect.update_one(filters, {'$set': update_dict}, upsert=True)
+    rec_id = str(ret.upserted_id)
+    if not rec_id:  # we updated, not inserted
+        rec = collect.find_one(update_dict)
+        rec_id = str(rec[DB_ID])
+    return rec_id
 
 
 def search_collection(db_nm, collect_nm, fld_nm, regex, active=False):
