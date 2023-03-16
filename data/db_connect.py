@@ -20,6 +20,7 @@ cloud_mdb = "mongodb+srv"
 db_params = "retryWrites=true&w=majority"
 
 DB_ID = '_id'  # what our db uses as an ID
+DB_ID_LEN = 24
 
 API_DB = os.getenv("API_DB", "apiDB")
 USER_DB = os.getenv("USER_DB", "userDB")
@@ -64,6 +65,10 @@ DUP = "Can't add duplicate"
 # For now, client is a global singleton.
 # Maybe one day we will need a... client per thread? I dunno.
 client = None
+
+
+def is_valid_id(rec_id: str):
+    return isinstance(rec_id, str) and (len(rec_id) == DB_ID_LEN)
 
 
 def to_json(doc):

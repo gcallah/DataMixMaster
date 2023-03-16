@@ -125,7 +125,7 @@ def test_create_rpt_bad_rpt_dest(sample_sects):
 def test_create_rpt(sample_sects):
     ret = rpts.create_rpt(TEST_QRY_PARAMS, GOOD_USER, sample_sects,
                           exp_date='2022/10/10', rpt_title='Title')
-    assert ret
+    assert dbc.is_valid_id(ret)
     dbc.del_one(db_nm, rpts.RPT_COLLECT,
                 filters={rpts.QRY_PARAMS: TEST_RPT[rpts.QRY_PARAMS]})
 

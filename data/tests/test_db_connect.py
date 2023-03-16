@@ -66,6 +66,18 @@ def new_doc():
     dbc.insert_doc(TEST_DB, TEST_COLLECT, {DEF_FLD: DEF_VAL, LIST_FLD: []})
 
 
+GOOD_ID = '1' * dbc.DB_ID_LEN
+BAD_ID = '1' * (dbc.DB_ID_LEN - 1)
+
+
+def test_is_valid_id():
+    assert dbc.is_valid_id(GOOD_ID)
+
+
+def test_is_not_valid_id():
+    assert not dbc.is_valid_id(BAD_ID)
+
+
 def test_connectDB():
     """
     We should be able to connect to our DB!
