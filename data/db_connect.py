@@ -246,9 +246,7 @@ def insert_doc(db_nm: str, collect_nm: str, doc: dict, with_date=False):
     """
     if with_date:
         doc[DATE] = str(tfmt.today())
-    print(f'About to insert {doc=}')
     ret = client[db_nm][collect_nm].insert_one(doc)
-    print(f'{ret =}')
     return str(ret.inserted_id)
 
 

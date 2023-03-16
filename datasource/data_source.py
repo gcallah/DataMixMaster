@@ -22,6 +22,7 @@ import datasource.col as col
 import datasource.data_repos.data_repo as repo
 import datasource.data_repos.country_repo as crepo
 import datasource.dtype as dtyp
+import datasource.primary_key as pk
 import datasource.url_loader as uldr
 
 RAND_ID_LEN = 12
@@ -52,7 +53,9 @@ PASS_PHRASE = 'pass_phrase'
 CREATOR = 'creator'
 ACTIVE = 'active'
 COLS = 'cols'
-KEY_TYPE = 'key_type'
+PK_NM = pk.PK_NM
+KEY_TYPE = pk.KEY_TYPE
+BY_NAME = pk.BY_COL_NM
 API_KEY_FLD = 'api_key'
 URL = 'url'
 PARAMS = 'params'

@@ -19,6 +19,8 @@ WBANK_DATA_PATH = []
 WBANK_DATA_KIND = prsp.SUBSEQ_LIST_DICT_VALS
 WBANK_DATA_COL = 'value'
 WBANK_BASE_URL = 'https://api.worldbank.org/v2'
+WBANK_KEY_TYPE = dsrc.BY_NAME
+WBANK_PK_NM = 'date'
 COUNTRY_SPEC = 'country'
 INDIC_SPEC = 'indicator'
 FORMAT = 'format'
@@ -56,6 +58,8 @@ class WBankSource(jsrc.JsonSource):
         self.flds[dsrc.COL_HDR_KIND] = WBANK_COL_HDR_KIND
         self.flds[dsrc.DATA_PATH] = WBANK_DATA_PATH
         self.flds[dsrc.DATA_KIND] = WBANK_DATA_KIND
+        self.flds[dsrc.KEY_TYPE] = WBANK_KEY_TYPE
+        self.flds[dsrc.PK_NM] = WBANK_PK_NM
         # we want to make sure we don't change WB_CONST_COLS:
         all_cols = dict(WB_CONST_COLS)
         all_cols['value'] = {dsrc.RENAME: flds[dsrc.NAME],

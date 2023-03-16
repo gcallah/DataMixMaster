@@ -7,78 +7,118 @@ import os
 
 import datasource.ds_adder as dadd
 
-AUTH_KEY = dadd.AUTH_KEY
+PASS_PHRASE = dadd.PASS_PHRASE
 
 source = dadd.WBANK
 
 countries = {
-    'ALB': 'Albania',
-    'AFG': 'Afghanistan',
-    'ARG': 'Argentina',
-    'AUS': 'Australia',
-    'BGD': 'Bangladesh',
-    'BRB': 'Barbados',
-    'BOL': 'Bolivia',
-    'BRA': 'Brazil',
-    'BGR': 'Bulgaria',
-    'KHM': 'Cambodia',
-    'CAN': 'Canada',
-    'CHL': 'Chile',
-    'CHN': 'China',
-    'COL': 'Columbia',
-    'COG': 'Rep. of the Congo',
-    'CRI': 'Costa Rica',
-    'HRV': 'Croatia',
-    'CUB': 'Cuba',
-    'CZE': 'Czechia',
-    'ECU': 'Ecuador',
-    'EGY': 'Egypt',
-    'FIN': 'Finland',
-    'FRA': 'France',
-    'DEU': 'Germany',
-    'GHA': 'Ghana',
-    'GRC': 'Greece',
-    'HTI': 'Haiti',
-    'HUN': 'Hungary',
-    'IND': 'India',
-    'IDN': 'Indonesia',
-    'IRL': 'Ireland',
-    'ITA': 'Italy',
-    'CIV': 'Ivory Coast',
-    'JAM': 'Jamaica',
-    'JPN': 'Japan',
-    'KEN': 'Kenya',
-    'KOR': 'S. Korea',
-    'LAO': 'Laos',
-    'LBY': 'Libya',
-    'MEX': 'Mexico',
-    'MNG': 'Mongolia',
-    'MOZ': 'Mozambique',
-    'NLD': 'Netherlands',
-    'NZL': 'New Zealand',
-    'NGA': 'Nigeria',
-    'NOR': 'Norway',
-    'PAK': 'Pakistan',
-    'PHL': 'Philippines',
-    'NOR': 'Norway',
-    'RUS': 'Russia',
-    'RWA': 'Rwanda',
-    'SAU': 'Saudi Arabia',
-    'SGP': 'Singapore',
-    'SOM': 'Somalia',
-    'ESP': 'Spain',
-    'SDN': 'Sudan',
-    'SWE': 'Sweden',
-    'CHE': 'Switzerland',
-    'THA': 'Thailand',
-    'TUR': 'Turkey',
-    'UGA': 'Uganda',
-    'UKR': 'Ukraine',
-    'GBR': 'UK',
-    'USA': 'US',
-    'VNM': 'Vietnam',
-    'ZAF': 'South Africa',
-    'ZMB': 'Zambia',
+    "ALB": "Albania",
+    "AFG": "Afghanistan",
+    "AGO": "Angola",
+    "ARG": "Argentina",
+    # "AUS": "Australia",
+    "AUT": "Austria",
+    "BGD": "Bangladesh",
+    "BRB": "Barbados",
+    "BLR": "Belarus",
+    "BEL": "Belgium",
+    "BOL": "Bolivia",
+    "BWA": "Botswana",
+    "BRA": "Brazil",
+    # "BGR": "Bulgaria",
+    "KHM": "Cambodia",
+    "CMR": "Cameroon",
+    # "CAN": "Canada",
+    "CAF": "Central African Republic",
+    "TCD": "Chad",
+    "CHL": "Chile",
+    # "CHN": "China",
+    "COL": "Columbia",
+    "COG": "Rep. of the Congo",
+    "CRI": "Costa Rica",
+    "HRV": "Croatia",
+    "CUB": "Cuba",
+    "CZE": "Czechia",
+    "CIV": "Côte d'Ivoire",
+    "DNK": "Denmark",
+    "DJI": "Djibouti",
+    "DMA": "Dominica",
+    "DOM": "Dominican Republic",
+    "ECU": "Ecuador",
+    "EGY": "Egypt",
+    "SLV": "El Salvador",
+    "GNQ": "Equatorial Guinea",
+    "ERI": "Eritrea",
+    "EST": "Estonia",
+    "ETH": "Ethiopia",
+    # "FIN": "Finland",
+    # "FRA": "France",
+    "DEU": "Germany",
+    # "GHA": "Ghana",
+    "GRC": "Greece",
+    # "HTI": "Haiti",
+    "HUN": "Hungary",
+    # "IND": "India",
+    "IDN": "Indonesia",
+    "IRN": "Iran",
+    "IRQ": "Iraq",
+    "IRL": "Ireland",
+    "ISR": "Israel",
+    "ITA": "Italy",
+    "CIV": "Ivory Coast",
+    "JAM": "Jamaica",
+    "JPN": "Japan",
+    "KEN": "Kenya",
+    "KOR": "S. Korea",
+    "LAO": "Laos",
+    "LVA": "Latvia",
+    "LBN": "Lebanon",
+    "LSO": "Lesotho",
+    "LBR": "Liberia",
+    "LBY": "Libya",
+    "MKD": "Macedonia",
+    "MDG": "Madagascar",
+    "MWI": "Malawi",
+    "MYS": "Malaysia",
+    # "MEX": "Mexico",
+    "MNG": "Mongolia",
+    "MOZ": "Mozambique",
+    # "NLD": "Netherlands",
+    "NZL": "New Zealand",
+    # "NGA": "Nigeria",
+    "NOR": "Norway",
+    "PAK": "Pakistan",
+    # "PHL": "Philippines",
+    "POL": "Poland",
+    "PRT": "Portugal",
+    "NOR": "Norway",
+    # "RUS": "Russia",
+    "RWA": "Rwanda",
+    "SAU": "Saudi Arabia",
+    "SEN": "Senegal",
+    "SRB": "Serbia",
+    # "SGP": "Singapore",
+    "SOM": "Somalia",
+    "ESP": "Spain",
+    "SDN": "Sudan",
+    # "SWE": "Sweden",
+    "CHE": "Switzerland",
+    "TWN": "Taiwan",
+    "TJK": "Tajikistan",
+    "THA": "Thailand",
+    "TUR": "Turkey",
+    "UGA": "Uganda",
+    # "UKR": "Ukraine",
+    # "GBR": "UK",
+    # "USA": "US",
+    "URY": "Uruguay",
+    "UZB": "Uzbekistan",
+    "VUT": "Vanuatu",
+    "VEN": "Venezuela",
+    "VNM": "Vietnam",
+    "ZAF": "South Africa",
+    "ZMB": "Zambia",
+    "ZWE": "Zimbabwe",
 }
 
 """
@@ -150,37 +190,36 @@ developing = {
 """
 
 ds_info = {
-    AUTH_KEY: os.environ['DS_ADDER_KEY'],
+    PASS_PHRASE: os.environ['DS_ADDER_KEY'],
     'creator': source,
-    'indicator': 'FM.LBL.BMNY.GD.ZS',
-    'name': 'Broad Money (% of GDP)',
-    'descr': """Broad money is the sum of currency outside banks; \
-demand deposits other than those of the central government; \
-the time, savings, and foreign currency deposits of resident \
-sectors other than the central government; bank and traveler’s \
-checks; and other securities such as certificates of deposit \
-and commercial paper.
+    'indicator': 'SI.POV.GINI',
+    'name': 'Gini index (World Bank estimate)',
+    'descr': """Gini index measures the extent to which \
+the distribution of income (or, in some \
+cases, consumption expenditure) among individuals or households within an \
+economy deviates from a perfectly equal distribution.
     """,
-    'cite': 'World Bank Data Catalog',
-    'cat_code': 'MONET',
+    'cite': 'World Bank ESG Data',
+    'source': 'The World Bank',
+    'cat_code': 'SOCIA',
     'stype': '1Y',
-    'domain': 'percentage',
-    'start_date': '1990',
-    'units': 'Percent of GDP',
+    'domain': 'index',
+    'start_date': '1974',
+    'units': 'Index number between 0 and 100',
 }
 
 
 def main():
-    ctry_list = first
+    ctry_list = countries
     for code in ctry_list:
         this_ds = ds_info.copy()
         this_ds['country'] = code
         this_ds['name'] = f'{ctry_list[code]}: {ds_info["name"]}'
         dsrc = dadd.from_dict(source, this_ds)
-        print(dsrc)
-        auth_key = this_ds[AUTH_KEY]
-        del this_ds[AUTH_KEY]
-        ret = dsrc.to_db(pass_phrase=auth_key)
+        # print(dsrc)
+        auth_key = this_ds[PASS_PHRASE]
+        del this_ds[PASS_PHRASE]
+        ret = dsrc.to_db(pass_phrase=auth_key, user='gcallah@mac.com')
         print(f'{ret=}')
         if ret is None:
             print(f"Stopping due to error adding: {this_ds['name']=}")
