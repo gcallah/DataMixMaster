@@ -32,6 +32,8 @@ def is_valid_mail_method(method):
 def set_base_url(base_url):
     if not base_url:
         base_url = BASE_URL
+    if not base_url.endswith('/'):
+        base_url += '/'
     base_url += RESET
     return base_url
 
@@ -61,7 +63,7 @@ def send_pw_reset(
 </p>
 
 <p>
-  <a href="{base_url}/?id={user_email}&pw_reset_token={reset_tok}">
+  <a href="{base_url}?id={user_email}&pw_reset_token={reset_tok}">
   Click here to reset your password.
   </a>
 </p>
