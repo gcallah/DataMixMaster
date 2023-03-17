@@ -223,8 +223,19 @@ def test_is_same_freq(new_yearly_dset):
 
 
 def test_is_not_same_freq(new_qtrly_dset, new_yearly_dset):
-    with pytest.raises(ValueError):
-        ds.is_same_freq([new_qtrly_dset, new_yearly_dset])
+    assert not ds.is_same_freq([new_qtrly_dset, new_yearly_dset])
+
+
+def test_exists_index_overlap(new_dset, new_dset2):
+    assert ds.exists_index_overlap([new_dset, new_dset2])
+
+
+def test_exists_index_overlap(new_dset):
+    """
+    These data sets have no common dates, so we can't join 'em!
+    """
+    later_dset = ds.test_dset_plus3()
+    assert not ds.exists_index_overlap([new_dset, later_dset])
 
 
 def test_to_json(new_dset):
@@ -695,8 +706,8 @@ def test_adj_freq_shorter(new_dset):
     assert new_dset.get_freq() == frq.DAILY
 
 
-def test_is_same_data_type(new_dset, new_dset2):
-    assert ds.is_same_data_type([new_dset, new_dset2])
+def test_is_same_series_type(new_dset, new_dset2):
+    assert ds.is_same_series_type([new_dset, new_dset2])
 
 
 def test_concat(new_dset, new_dset2):

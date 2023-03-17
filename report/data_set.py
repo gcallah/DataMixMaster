@@ -415,7 +415,7 @@ class DataSet(object):
     def get_data(self):
         return self.dframe
 
-    def get_data_type(self):
+    def get_series_type(self):
         """
         Time series, geographical, etc.
         """
@@ -884,6 +884,7 @@ def entry_is_null(entry):
 # to make it east for other modules to create a DataSet for
 # testing, we are going to build some scaffolding here:
 TEST_START_DATE = '2020-01-01'
+TEST_START_DATE_PLUS_3YEARS = '2023-01-01'
 TEST_START_DATE_EOM = '2020-01-31'
 TEST_DI_LAST_DATE = '2020-02-29'
 TEST_START_DATE_PLUS_1DAY = '2020-01-02'
@@ -903,6 +904,11 @@ TEST_DATE_INDEX = di.DateIndex(start=TEST_START_DATE,
                                freq=frq.ALT_MONTHLY,
                                name=pk.DEF_PK_NM)
 
+TEST_DATE_INDEX_PLUS3 = di.DateIndex(start=TEST_START_DATE_PLUS_3YEARS,
+                                     periods=len(TEST_DATA_LIST),
+                                     freq=frq.ALT_MONTHLY,
+                                     name=pk.DEF_PK_NM)
+
 TEST_DS1_VAL1 = dfr.TEST_DFR_VAL1
 TEST_DS1_VAL2 = dfr.TEST_DFR_VAL2
 LAST_TEST_VAL = TEST_DS1_VAL2
@@ -912,6 +918,11 @@ LAST_TEST_VAL = TEST_DS1_VAL2
 #   It's probably worth changing these test datasets so they fall
 #   on the first days of their periods.
 TEST_DS1_NM = "test dataset 1"
+TEST_DS1 = DataSet(TEST_DS1_NM, dfr.TEST_DFR, frq.MONTHLY,
+                   descr="test", order=sord.ASC,
+                   cols=[Col(name=TEST_COL_NM,
+                             col_type=dfr.FLOAT64,
+                             footnotes=dict())])
 TEST_DS1 = DataSet(TEST_DS1_NM, dfr.TEST_DFR, frq.MONTHLY,
                    descr="test", order=sord.ASC,
                    cols=[Col(name=TEST_COL_NM,
@@ -938,6 +949,17 @@ ROWS_WO_NANS = 2
 NAN_ROW = 1
 NAN_TEST_VAL_PREV = dfr.TEST_DFR_VAL1
 NAN_TEST_VAL_NEXT = dfr.TEST_DFR_VAL2
+
+
+def test_dset_plus3():
+    dframe = dfr.DataFrame(cols=[TEST_COL_NM],
+                           data=[NAN_TEST_VAL_PREV, np.nan, NAN_TEST_VAL_NEXT],
+                           index=deepcopy(TEST_DATE_INDEX_PLUS3))
+    return DataSet('Test dset plus 3 years', dframe, frq.MONTHLY,
+                   descr="test", order=sord.ASC,
+                   cols=[Col(name=TEST_COL_NM,
+                             col_type=dfr.FLOAT64,
+                             footnotes={})])
 
 
 def test_dset_w_nan():
@@ -1054,15 +1076,11 @@ These next two funcxtions should be merged into a common
 """
 
 
-def is_same_data_type(data_sets):
-    first_data_type = data_sets[0].get_data_type()
+def is_same_series_type(data_sets):
+    first_data_type = data_sets[0].get_series_type()
     for dset in data_sets:
-        if first_data_type != dset.get_data_type():
-            raise ValueError('Data type mismatch between '
-                             + f'{data_sets[0].get_name()} '
-                             + f'and {dset.get_name()}: '
-                             + f'{first_data_type} != '
-                             + f'{dset.get_data_type()} ')
+        if first_data_type != dset.get_series_type():
+            return False
     return True
 
 
@@ -1070,11 +1088,7 @@ def is_same_freq(data_sets):
     first_freq = data_sets[0].get_freq()
     for dset in data_sets:
         if first_freq != dset.get_freq():
-            raise ValueError('Frequency mismatch between '
-                             + f'{data_sets[0].get_name()} '
-                             + f'and {dset.get_name()}: '
-                             + f'{first_freq} != '
-                             + f'{dset.get_freq()} ')
+            return False
     return True
 
 
@@ -1083,11 +1097,13 @@ def validate_join(data_sets: List[DataSet]):
     Validate that all the to-be-joined data sets have
     the same data type, freq, and a common index.
     """
-    is_same_data_type(data_sets)
-    is_same_freq(data_sets)
-    if no_common_index(data_sets):
+    if not is_same_series_type(data_sets):
+        raise ValueError('Series type mismatch.')
+    if not is_same_freq(data_sets):
+        raise ValueError('Frequency mismatch.')
+    if not exists_index_overlap(data_sets):
         raise NotImplementedError('This join is not yet implemented: '
-                                  + 'no common index.')
+                                  + 'no index overlap.')
 
 
 def join_cols(data_sets: List[DataSet]) -> DataSet:
@@ -1159,13 +1175,12 @@ def _get_merge_name(ds1: DataSet, ds2: DataSet):
     return ds1.name
 
 
-def no_common_index(dsets: List[DataSet]) -> bool:
+def exists_index_overlap(dsets: List[DataSet]) -> bool:
     indices = [dset.get_index() for dset in dsets]
     shared_idx = functools.reduce(
-        lambda idx, other_idx: idx.intersection(other_idx),
-        indices
+        lambda idx, other_idx: idx.intersection(other_idx), indices
     )
-    return len(shared_idx) == 0
+    return len(shared_idx) > 0
 
 
 FLOOR_METHODS = {
