@@ -3,7 +3,6 @@ What a client needs to send to get a report.
 """
 import common.form_filler as ff
 
-import data.data_fmts as dfmt
 import data.freq as frq
 
 import datasource.missing_data as md
@@ -41,60 +40,6 @@ DATE_RANGE = 'DateRange'
 
 NO_PAGE = -1
 
-REPORT_PARAMS = {
-    TYPE: FORM,
-    FORM: [
-        {
-            NAME: API_IDS,
-            TYPE: STR,
-            LIST: True,
-            VAL: [None],
-        },
-        {
-            NAME: FMT,
-            TYPE: STR,
-            VAL: dfmt.JSON,
-        },
-        {
-            NAME: PAGE,
-            TYPE: BOOL,
-            VAL: False
-        },
-        {
-            NAME: FREQ,
-            TYPE: STR,
-            VAL: None
-        },
-        {
-            NAME: ORIGIN,
-            TYPE: STR,
-            VAL: None
-        },
-        {
-            NAME: SORT,
-            TYPE: STR,
-            VAL: None
-        },
-        {
-            NAME: MISSING_DATA,
-            TYPE: STR,
-            VAL: md.REMOVE
-        },
-        {
-            NAME: START_DATE,
-            TYPE: STR,
-            VAL: None
-        },
-        {
-            NAME: END_DATE,
-            TYPE: STR,
-            VAL: None
-        },
-    ],
-    URL: "/fetch_data",
-    METHOD: "GET"
-}
-
 
 # cutting over to the newer form_filler style:
 
@@ -109,20 +54,6 @@ RPT_PARAMS = [
         ff.QSTN: "Select the data sources for your report",
         ff.TYPECAST: ff.LIST,
         ff.RECOMMENDED_PAGE: 1,
-    },
-    {
-        ff.FLD_NM: FORMAT,
-        ff.QSTN: "What is the data format for your report",
-        ff.DEFAULT: dfmt.JSON,
-        ff.CHOICES: dfmt.get_valid_fmts(),
-        ff.RECOMMENDED_PAGE: NO_PAGE,
-    },
-    {
-        ff.FLD_NM: PAGE,
-        ff.QSTN: "Do you want the report paged",
-        ff.TYPECAST: ff.BOOL,
-        ff.DEFAULT: False,
-        ff.RECOMMENDED_PAGE: NO_PAGE,
     },
     {
         ff.FLD_NM: FREQ,
