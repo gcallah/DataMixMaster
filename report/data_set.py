@@ -58,6 +58,7 @@ SKEW = 'skew'
 KURT = 'kurt'
 MIN_CORR_COLS = 2  # at least two data cols needed for correlation!
 STATS_SEP = dfr.STATS_SEP
+PARAMS = dsrc.PARAMS
 
 # API Fields
 API_COLS = 'cols'
@@ -138,6 +139,7 @@ class DataSet(object):
                  orientation: str = prsp.DEF_ORIENTATION,
                  order: str = sord.get_def_order()):
         self.name = name
+        self.params = {}
         self.descr = descr
         self.tag = tag
         # This isinstance should go away soon!
@@ -223,6 +225,12 @@ class DataSet(object):
         ret = ret and self.order == other.order
         return ret
 
+    def set_params(self, params: str):
+        """
+        What query parameters created this data set?
+        """
+        self.params = params
+
     def set_index(self, new_index: str):
         return self.dframe.set_index(new_index)
 
@@ -279,6 +287,7 @@ class DataSet(object):
                 self.iterrows()]
         return {
             NAME: self.name,
+            PARAMS: self.params,
             DESCR: self.descr,
             TAG: self.tag,
             DTYPE: self.dtype,

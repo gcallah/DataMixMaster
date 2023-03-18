@@ -35,19 +35,6 @@ START_DATE = rparam.START_DATE
 END_DATE = rparam.END_DATE
 
 
-def get_ret_data(args: dict):
-    dset = pr.fetch_ds(args)
-    # we should remove the name / title ambiguity
-    dset.set_name(args.get(TITLE, dset.get_name()))
-    start_date = args.get(START_DATE, None)
-    end_date = args.get(END_DATE, None)
-    if start_date or end_date:
-        dset.set_date_range(start_date, end_date)
-    sort_order = args.get(SORT, sord.get_def_order())
-    dset.prep_for_delivery(order=sort_order)
-    return dset
-
-
 def handle_fetch_req(args: dict):
     """
     Handle requests to fetch data.
@@ -58,6 +45,20 @@ def handle_fetch_req(args: dict):
     return _fmt_ds_resp(dset,
                         fmt=_get_resp_format(args),
                         page=is_true(args.get(PAGE, 'true')))
+
+
+def get_ret_data(args: dict):
+    dset = pr.fetch_ds(args)
+    # we should remove the name / title ambiguity
+    dset.set_name(args.get(TITLE, dset.get_name()))
+    dset.set_params(args)
+    start_date = args.get(START_DATE, None)
+    end_date = args.get(END_DATE, None)
+    if start_date or end_date:
+        dset.set_date_range(start_date, end_date)
+    sort_order = args.get(SORT, sord.get_def_order())
+    dset.prep_for_delivery(order=sort_order)
+    return dset
 
 
 def _get_resp_format(args):
