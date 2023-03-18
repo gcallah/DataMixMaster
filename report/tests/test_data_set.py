@@ -32,6 +32,11 @@ ABS_ERROR_TOL = .01
 
 TEST_COL_NM = ds.TEST_COL_NM
 
+# It doesn't really matter what fields are here: we just send them
+# whatever they may be!
+TITLE = 'title'
+SAMPLE_PARAMS = {TITLE: 'Just a sample'}
+
 
 @pytest.fixture(scope='function')
 def new_qtrly_dset():
@@ -85,6 +90,12 @@ def new_dframe():
     Does a deepcopy so one test doesn't f*(& up another one.
     """
     return deepcopy(dfr.TEST_DFR)
+
+
+def test_set_params(new_dset):
+    new_dset.set_params(SAMPLE_PARAMS)
+    ds_json = new_dset.to_json()
+    assert TITLE in ds_json[ds.PARAMS]
 
 
 def test_str(new_dset):
