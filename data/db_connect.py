@@ -274,11 +274,11 @@ def update_doc(db_nm, collect_nm, filters, update_dict):
 def upsert_doc(db_nm, collect_nm, filters, update_dict):
     collect = get_collect(db_nm, collect_nm)
     ret = collect.update_one(filters, {'$set': update_dict}, upsert=True)
-    rec_id = str(ret.upserted_id)
-    if not rec_id or rec_id == 'None':  # we updated, not inserted
+    rec_id = ret.upserted_id
+    if not rec_id:  # we updated, not inserted
         rec = collect.find_one(update_dict)
-        rec_id = str(rec[DB_ID])
-    return rec_id
+        rec_id = rec[DB_ID]
+    return str(rec_id)
 
 
 def search_collection(db_nm, collect_nm, fld_nm, regex, active=False):
