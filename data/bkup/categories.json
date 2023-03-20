@@ -4,7 +4,7 @@
 {"_id":{"$oid":"61cd253786026aa7d87fa6a0"},"cat_code":"EQUIT","cat_name":"Equity Markets"}
 {"_id":{"$oid":"61cd253786026aa7d87fa6a1"},"cat_code":"FIXED","cat_name":"Fixed Income Markets"}
 {"_id":{"$oid":"61cd253786026aa7d87fa6a2"},"cat_code":"GOVER","cat_name":"Governance Data"}
-{"_id":{"$oid":"61cd253786026aa7d87fa6a5"},"cat_code":"LABOR","cat_name":"Labor Market"}
+{"_id":{"$oid":"61cd253786026aa7d87fa6a5"},"cat_code":"LABOR","cat_name":"Non-US Labor Market"}
 {"_id":{"$oid":"61cd253886026aa7d87fa6a6"},"cat_code":"MACRO","cat_name":"US Macro Data"}
 {"_id":{"$oid":"61cd253886026aa7d87fa6a7"},"cat_code":"MONET","cat_name":"Monetary Data"}
 {"_id":{"$oid":"61cd253886026aa7d87fa6a9"},"cat_code":"REALE","cat_name":"Housing & Other Real Estate"}
@@ -31,3 +31,4 @@
 {"_id":{"$oid":"63b9144c0064cde2579581f5"},"cat_code":"AIRTR","cat_name":"Airline Industry"}
 {"_id":{"$oid":"63b99eed0064cde2579581f6"},"cat_code":"COMPU","cat_name":"Computer Industry"}
 {"_id":{"$oid":"63bc360d0064cde2579581f7"},"cat_code":"AUTOM","cat_name":"Automotive Industry"}
+{"_id":{"$oid":"64132c9e4f12821944cb9c69"},"cat_code":"LABUS","cat_name":"US Labor Market"}
