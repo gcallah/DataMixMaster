@@ -99,7 +99,6 @@ def fmt_val_for_json(val):
     converted = False
     ret = str_to_num(val)
     if ret is None:
-        print(f'in np if; {ret =}')
         if isinstance(val, np.int64):
             ret = int(val)
             converted = True
