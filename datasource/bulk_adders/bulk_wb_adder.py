@@ -191,24 +191,21 @@ developing = {
 ds_info = {
     PASS_PHRASE: os.environ['DS_ADDER_KEY'],
     'creator': source,
-    'indicator': 'IC.BUS.EASE.XQ',
-    'name': 'Percent of Children Employed',
-    'descr': """Ease of doing business ranks economies \
-from 1 to 190, with first place \
-being the best. A high ranking (a low numerical rank) means that the \
-regulatory environment is conducive to business operation. The index \
-averages the country's percentile rankings on 10 topics covered in the \
-World Bank's Doing Business. The ranking on each topic is the simple \
-average of the percentile rankings on its component indicators.
+    'indicator': 'NY.ADJ.AEDU.GN.ZS',
+    'name': 'Education Expenditures',
+    'descr': """Education expenditure refers to the current \
+operating expenditures in
+education, including wages and salaries and excluding capital investments
+in buildings and equipment.
     """,
     'cite': 'World Bank ESG Data',
     'source': 'The World Bank',
-    'cat_code': 'GOVER',
+    'cat_code': 'EDUCA',
     'cat_code2': 'SOCIA',
     'stype': '1Y',
-    'domain': 'percent',
-    'start_date': '1972',
-    'units': 'Percent of Children Aged 7-14',
+    'domain': 'percentage',
+    'start_date': '1990',
+    'units': 'Percent of GNI',
 }
 
 

@@ -61,7 +61,7 @@ def is_valid_domain(candidate: str) -> bool:
 
 
 def get_domain_map():
-    return DOMAIN_MAP
+    return DOMAIN_MAP  # I absolutely needed to make this a really long line that needs to keep going  # noqa E501
 
 
 class Domain():

@@ -132,11 +132,12 @@ def test_create_rpt(sample_sects):
 
 def test_update_rpt(a_rpt, sample_sects):
     """
+    This is a test of create_rpt().
     When the report already exists create updates it.
     """
     ret = rpts.create_rpt(TEST_QRY_PARAMS, GOOD_USER, sample_sects,
                           exp_date='2023/10/10', rpt_title=TEST_TITLE)
-    assert ret is not None  # should be a report id: write test for this!
+    assert dbc.is_valid_id(ret)
     dbc.del_one(db_nm, rpts.RPT_COLLECT,
                 filters={rpts.QRY_PARAMS: TEST_RPT[rpts.QRY_PARAMS]})
 
