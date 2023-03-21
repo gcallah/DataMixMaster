@@ -660,6 +660,18 @@ def test_fill_missing_data_next(new_dset_w_nan):
     assert new_val == ds.NAN_TEST_VAL_NEXT
 
 
+def test_str_to_num_int():
+    assert isinstance(ds.str_to_num("34"), int)
+
+
+def test_str_to_num_float():
+    assert isinstance(ds.str_to_num("34.78"), float)
+
+
+def test_str_to_num_not_numeric():
+    assert ds.str_to_num("Not a number") is None
+
+
 def test_fmt_val_for_json_nan():
     assert ds.fmt_val_for_json(np.NAN) is None
 

@@ -78,25 +78,45 @@ ADD_COLS = 'add_cols'
 TEST_COL_NM = prsp.TEST_COL_NM
 
 
+def str_to_num(val):
+    ret = None
+    if isinstance(val, str):
+        try:  # maybe we have a string that just converts to an int...
+            ret = int(val)
+        except Exception:
+            try:
+                ret = float(val)
+            except Exception:
+                pass
+    return ret
+
+
 def fmt_val_for_json(val):
     """
-    Perhaps this is a comprehensive list of conversions we need:
-    but I am not convinced.
+    Perhaps this is a comprehensive list of conversions we need,
+    but I am not convinced: GC
     """
-    ret = None
-    if isinstance(val, np.int64):
-        ret = int(val)
-    elif np.isnan(val):
-        return None
-    elif isinstance(val, np.float64):
-        ret = float(val)
-    else:
+    converted = False
+    ret = str_to_num(val)
+    if ret is None:
+        print(f'in np if; {ret =}')
+        if isinstance(val, np.int64):
+            ret = int(val)
+            converted = True
+        elif np.isnan(val):
+            ret = None
+            converted = True
+        elif isinstance(val, np.float64):
+            ret = float(val)
+            converted = True
+    if not converted:
         ret = str(val)
     return ret
 
 
 class DataSet(object):
-    """This class represents a distinct collection of data.
+    """
+    This class represents a distinct collection of data.
 
     API responses, user-uploaded data, or merges of two DataSets all
     are parsed and stored as a DataSet.
