@@ -14,13 +14,11 @@ DEF_PK_NM = 'date'
 
 # key types:
 KEY_TYPE = 'key_type'
-DISCOVER = 'DISC'
 BY_COL_NM = 'BY_NAME'
 MULTI_COL_DATE = 'MULTI_COL'
 NO_OP = 'NO_OP'  # This means special handling for this key.
-DEF_KEY_TYPE = DISCOVER
 
-KEY_TYPES = [DISCOVER, BY_COL_NM, MULTI_COL_DATE]
+KEY_TYPES = [BY_COL_NM, MULTI_COL_DATE]
 
 
 def is_valid_key_type(key_type):
@@ -28,7 +26,6 @@ def is_valid_key_type(key_type):
 
 
 KEY_TYPE_MAP = {
-    DISCOVER: 'Use AI to discover the key.',
     BY_COL_NM: 'Get the primary key by column name.',
     MULTI_COL_DATE: 'The key stretches across several date columns.',
 }

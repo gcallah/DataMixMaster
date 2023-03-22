@@ -19,7 +19,6 @@ import data.freq as frq
 import datasource.col as col
 import datasource.date_index as di
 import datasource.data_series as dsrs
-import datasource.discover_key as dkey
 import datasource.dtype as dtyp
 import datasource.missing_data as md
 from datasource.multi_col_date import MULTI_COL_DATE_PARTS
@@ -44,11 +43,9 @@ INCLUDE_ROW_NAMES = True
 
 # constants dealing with keys:
 KEY_TYPE = pk.KEY_TYPE
-DISCOVER = pk.DISCOVER
 BY_COL_NM = pk.BY_COL_NM
 MULTI_COL_DATE = pk.MULTI_COL_DATE
 NO_OP = pk.NO_OP
-DEF_KEY_TYPE = pk.DEF_KEY_TYPE
 PK_FMT = 'pk_fmt'
 
 DTYPE = dtyp.DTYPE
@@ -328,13 +325,10 @@ class DataFrame():
         self.pd_df.index = di.floor_year(self.pd_df.index)
 
     def create_prim_key(self, api_info):
-        key_type = api_info.get(KEY_TYPE, DEF_KEY_TYPE)
+        key_type = api_info.get(KEY_TYPE)
         if key_type == NO_OP:
             return
-        if key_type == DISCOVER:
-            self.pd_df = dkey.discover(api_info, self.pd_df)
         elif key_type == BY_COL_NM:
-            print('Using BY_COL_NM method')
             pk.pk_by_col_nm(col_nm=api_info.get(pk.PK_NM), df=self.pd_df)
         elif key_type == MULTI_COL_DATE:
             date_parts = api_info.get(MULTI_COL_DATE_PARTS)
