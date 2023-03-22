@@ -17,6 +17,9 @@ CREATE_DATE = 'create_date'
 EXPIRE_DATE = 'expire_date'
 QRY_PARAMS = 'qry_params'
 SECTIONS = 'sections'
+USER_COLS = 'user_cols'
+COL_NAME = 'col_name'
+COL_FORMULA = 'col_formula'
 
 # hide the rd module from the outside world:
 RPT_DEST = rd.DEST_NM
@@ -28,11 +31,9 @@ def create_sections(sections: list):
     return sects_obj.get_sections()
 
 
-def create_rpt(qry_params: str, user: str, sections: list,
-               exp_date=None, rpt_text=None, rpt_title=None,
-               rpt_dest=None):
-    print(f'{rpt_title=}')
-    db_nm = dbc.setup_connection(dbc.API_DB)
+def _get_rpt_fields(qry_params: str, user: str, sections: list,
+                    rpt_title: str, exp_date=None, rpt_text=None,
+                    user_cols=None, rpt_dest=None):
     rpt = {}
     # We will validate the query string with this:
     acmn.get_args_from_str(qry_params)  # will throw exception if invalid
@@ -50,7 +51,20 @@ def create_rpt(qry_params: str, user: str, sections: list,
         print(f'{rpt_title=}')
         raise ValueError('A report must have a title.')
     rpt[RPT_TITLE] = rpt_title
+    rpt[USER_COLS] = user_cols
     rpt[SECTIONS] = create_sections(sections)
+    return rpt
+
+
+def create_rpt(qry_params: str, user: str, sections: list,
+               rpt_title: str, exp_date=None, rpt_text=None,
+               user_cols=None, rpt_dest=None):
+    print(f'{rpt_title=}')
+    db_nm = dbc.setup_connection(dbc.API_DB)
+    rpt = _get_rpt_fields(qry_params, user, sections,
+                          rpt_title, user_cols=user_cols,
+                          exp_date=exp_date, rpt_text=rpt_text,
+                          rpt_dest=rpt_dest)
     # If we have a rpt_dest, it must be in our db!
     if rpt_dest:
         if not rd.rpt_dest_exists(rpt_dest):

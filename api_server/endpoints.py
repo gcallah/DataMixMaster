@@ -1011,24 +1011,6 @@ class CreateReport(Resource):
                                         + str(e))
 
 
-rpt_sections_fields = api.model('Report sections', {
-    rpts.NAME: fields.String,
-    rpts.TEXT: fields.String,
-    rpts.ENABLED: fields.Boolean
-})
-
-save_rpt_fields = api.model('Save report', {
-    # description doesn't seem to get used in Swagger!
-    rpts.QRY_PARAMS: fields.String(description='Like param1=val1&param2=val2'),
-    rpts.USER: fields.String,
-    rpts.SECTIONS: fields.List(fields.Nested(rpt_sections_fields)),
-    rpts.EXPIRE_DATE: fields.String(description='YYYY/MM/DD'),
-    rpts.RPT_TEXT: fields.String,
-    rpts.RPT_TITLE: fields.String,
-    rpts.RPT_DEST: fields.String,
-})
-
-
 @report.route(f'/{DELETE}/<rpt_id>')
 class DeleteReport(Resource):
     """
@@ -1045,6 +1027,30 @@ class DeleteReport(Resource):
             return {MESSAGE: 'Report successfully deleted'}
         except ValueError:
             raise wz.NotFound(f'Report ID not found: {rpt_id}')
+
+
+rpt_sections_fields = api.model('Report sections', {
+    rpts.NAME: fields.String,
+    rpts.TEXT: fields.String,
+    rpts.ENABLED: fields.Boolean
+})
+
+user_col_flds = api.model('User columns', {
+    rpts.COL_NAME: fields.String,
+    rpts.COL_FORMULA: fields.String
+})
+
+save_rpt_fields = api.model('Save report', {
+    # description doesn't seem to get used in Swagger!
+    rpts.QRY_PARAMS: fields.String(description='Like param1=val1&param2=val2'),
+    rpts.USER: fields.String,
+    rpts.SECTIONS: fields.List(fields.Nested(rpt_sections_fields)),
+    rpts.EXPIRE_DATE: fields.String(description='YYYY/MM/DD'),
+    rpts.RPT_TEXT: fields.String,
+    rpts.RPT_TITLE: fields.String,
+    rpts.RPT_DEST: fields.String,
+    rpts.USER_COLS: fields.List(fields.Nested(user_col_flds)),
+})
 
 
 @report.route(f'/{SAVE}')
@@ -1064,9 +1070,10 @@ class SaveReport(Resource):
             return rpts.create_rpt(prms[rpts.QRY_PARAMS],
                                    prms[rpts.USER],
                                    prms[rpts.SECTIONS],
+                                   prms[rpts.RPT_TITLE],
+                                   user_cols=prms.get(rpts.USER_COLS, None),
                                    exp_date=prms.get(rpts.EXPIRE_DATE, None),
                                    rpt_text=prms.get(rpts.RPT_TEXT, ''),
-                                   rpt_title=prms.get(rpts.RPT_TITLE, ''),
                                    rpt_dest=prms.get(rpts.RPT_DEST, ''))
         except ValueError as err:
             raise wz.NotAcceptable(f'Save report error: {err=}')
