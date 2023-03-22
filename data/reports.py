@@ -18,8 +18,8 @@ EXPIRE_DATE = 'expire_date'
 QRY_PARAMS = 'qry_params'
 SECTIONS = 'sections'
 USER_COLS = 'user_cols'
-COL_NAME = 'col_name'
-COL_FORMULA = 'col_formula'
+COL_NAME = 'name'
+COL_FORMULA = 'expression'
 
 # hide the rd module from the outside world:
 RPT_DEST = rd.DEST_NM
@@ -123,11 +123,8 @@ def fetch_rpts_by_user(user_id: str):
     for rpt in rpts:
         # Don't return reports with missing or empty titles.
         if RPT_TITLE in rpt and rpt[RPT_TITLE]:
-            ret_rpt = {}
-            ret_rpt[RPT_ID] = rpt[RPT_ID]["$oid"]
-            ret_rpt[RPT_TITLE] = rpt[RPT_TITLE]
-            ret_rpt[CREATE_DATE] = rpt[CREATE_DATE]
-            rpt_list.append(ret_rpt)
+            rpt[RPT_ID] = rpt[RPT_ID]["$oid"]
+            rpt_list.append(rpt)
     return rpt_list
 
 
