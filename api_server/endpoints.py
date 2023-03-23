@@ -1106,6 +1106,7 @@ class RetrieveReport(Resource):
         ret = {rpts.RPT_TITLE: rpt_specs.get(rpts.RPT_TITLE, ''),
                rpts.RPT_TEXT: rpt_specs.get(rpts.RPT_TEXT, ''),
                rpts.SECTIONS: rpt_specs.get(rpts.SECTIONS),
+               rpts.USER_COLS: rpt_specs.get(rpts.USER_COLS),
                RPT_DATA: ret_data, }
         return ret
 
