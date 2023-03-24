@@ -90,7 +90,7 @@ BAD_VAL_FOR = 'Bad value for '
 
 NO_AUTH_MSG = 'Pass phrase / user combination invalid'
 
-DEF_API_SUBSET = {'KouKou': 1, 'SFA': 0, 'Africa': 0, 'Test': 1}
+DEF_API_SUBSET = {'KouKou': 1, 'SFA': 1, 'Africa': 0, 'Test': 1}
 
 
 def get_and_del_fld(flds, fld_nm, default=None):
