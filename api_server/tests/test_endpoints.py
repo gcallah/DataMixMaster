@@ -25,6 +25,7 @@ import data.freq as frq
 import data.reports as rpts
 import data.servers as svr
 import data.time_series as ts
+import data.users as usr
 
 import datasource.data_repos.data_source_repo as dsrc_repo
 import datasource.missing_data as md
@@ -430,7 +431,8 @@ def a_user_email():
     args = signup_w_email()
     ep.signup(args[ep.EMAIL], args[ep.PASSWORD], args[ep.FIRST_NAME],
               args[ep.LAST_NAME], args.get(ep.ORG))
-    return args[ep.EMAIL]
+    yield args[ep.EMAIL]
+    usr.del_user(args[ep.EMAIL])
 
 
 def test_signup():
