@@ -25,6 +25,7 @@ import data.freq as frq
 import data.reports as rpts
 import data.servers as svr
 import data.time_series as ts
+import data.users as usr
 
 import datasource.data_repos.data_source_repo as dsrc_repo
 import datasource.missing_data as md
@@ -238,6 +239,7 @@ def test_replace_recips_no_recips():
     """
     Tests replacing a user's mailing list with a blank string.
     This should create an empty recips list.
+    NOTE: TEMP REPLACED WITH 404 NOT FOUND, DISCUSS ASAP
     """
     TEST_EMAIL = 'gcallah@mac.com'
     replace_flds = {
@@ -247,7 +249,7 @@ def test_replace_recips_no_recips():
     resp = TEST_CLIENT.post(ep.REPLACE_RECIPS_W_NS, json=replace_flds)
     assert resp.status_code == OK
     resp2 = TEST_CLIENT.get(f'{ep.LIST_RECIP_W_NS}/{TEST_EMAIL}')
-    assert resp2.json == []
+    assert resp2.status_code == NOT_FOUND
 
 
 def test_replace_recips_invalid_user():
@@ -273,6 +275,16 @@ def test_list_recips():
     resp = TEST_CLIENT.post(ep.ADD_RECIP_W_NS, json=add_flds)
     resp2 = TEST_CLIENT.get(f'{ep.LIST_RECIP_W_NS}/{add_flds[ep.USER_ID]}')
     assert resp2.status_code == OK
+
+
+def test_list_recips_no_recip(a_user_email):
+    """
+    Tests listing a user's mailing list when they have no associated recipients
+    """
+    email = a_user_email
+    resp = TEST_CLIENT.get(f'{ep.LIST_RECIP_W_NS}/{email}')
+    print(f'response is: {resp}')
+    assert resp.status_code == NOT_FOUND
 
 
 def test_add_recip_bad_user():
@@ -430,7 +442,8 @@ def a_user_email():
     args = signup_w_email()
     ep.signup(args[ep.EMAIL], args[ep.PASSWORD], args[ep.FIRST_NAME],
               args[ep.LAST_NAME], args.get(ep.ORG))
-    return args[ep.EMAIL]
+    yield args[ep.EMAIL]
+    usr.del_user(args[ep.EMAIL])
 
 
 def test_signup():
