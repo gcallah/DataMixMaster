@@ -239,7 +239,6 @@ def test_replace_recips_no_recips():
     """
     Tests replacing a user's mailing list with a blank string.
     This should create an empty recips list.
-    NOTE: TEMP REPLACED WITH 404 NOT FOUND, DISCUSS ASAP
     """
     TEST_EMAIL = 'gcallah@mac.com'
     replace_flds = {
@@ -249,7 +248,7 @@ def test_replace_recips_no_recips():
     resp = TEST_CLIENT.post(ep.REPLACE_RECIPS_W_NS, json=replace_flds)
     assert resp.status_code == OK
     resp2 = TEST_CLIENT.get(f'{ep.LIST_RECIP_W_NS}/{TEST_EMAIL}')
-    assert resp2.status_code == NOT_FOUND
+    assert resp2.json == []
 
 
 def test_replace_recips_invalid_user():
@@ -280,11 +279,12 @@ def test_list_recips():
 def test_list_recips_no_recip(a_user_email):
     """
     Tests listing a user's mailing list when they have no associated recipients
+    After initially creating an account they should have an empty mailing list
     """
     email = a_user_email
     resp = TEST_CLIENT.get(f'{ep.LIST_RECIP_W_NS}/{email}')
     print(f'response is: {resp}')
-    assert resp.status_code == NOT_FOUND
+    assert resp.json == []
 
 
 def test_add_recip_bad_user():
