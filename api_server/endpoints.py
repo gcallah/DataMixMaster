@@ -552,7 +552,7 @@ class ListRecips(Resource):
     @api.response(HTTPStatus.NOT_FOUND, 'Not found')
     def get(self, user_id):
         recips = usr.get_rpt_recips(user_id)
-        if recips is None or len(recips) == 0:
+        if recips is None:
             raise wz.NotFound(f'{user_id=} not found')
         else:
             return recips
