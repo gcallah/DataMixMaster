@@ -5,17 +5,25 @@ We will refine this as it proves useful.
 """
 import os
 
+from datasource.data_source import COUNTRY, NAME
 from datasource.country import CNTRY_CODE, CNTRY_NM, CNTRY_CODE2
 import datasource.data_repos.country_repo as crepo
+import datasource.data_repos.state_repo as srepo
 import datasource.ds_adder as dadd
+from datasource.sources.fred_source import SERIES_ID
 
 PASS_PHRASE = dadd.PASS_PHRASE
 
 source = dadd.FRED
+STATES = 'states'
+COUNTRIES = 'countries'
+
+LOAD_REGION = STATES
 
 country_info = crepo.fetch_countries(fmt=crepo.LIST)
+state_info = srepo.fetch_states()
 
-targets = [
+countries = [
     # 'CHN',
     # 'ARE',  # UAE
     # 'ARG',
@@ -81,7 +89,7 @@ targets = [
 ds_info = {
     PASS_PHRASE: os.environ['DS_ADDER_KEY'],
     'creator': source,
-    'name': 'New Job Postings',
+    NAME: 'Job Postings on Indeed',
     'descr': """Indeed calculates the index change \
 in seasonally-adjusted job postings \
 since February 1, 2020, the pre-pandemic baseline. Indeed seasonally \
@@ -95,13 +103,13 @@ new methodology applies a detrended seasonal adjustment factor to the index \
 change in job postings. For more information, see Frequently Asked \
 Questions regarding Indeed Data.
 """,
-    'cite': 'Indeed: New Job Postings on Indeed, retrieved from FRED',
+    'cite': 'Indeed: Job Postings on Indeed, retrieved from FRED',
     'units': 'Index Feb, 1 2020=100, Not Seasonally Adjusted',
-    'cat_code': 'LABOR',
+    'cat_code': 'LABUS',
     'stype': '1D',
     'domain': 'index',
 }
-SERIES_PRE = 'IHLIDXNEWNSA'
+SERIES_PRE = 'IHLIDXUS'
 SERIES_POST = ''
 
 
@@ -111,24 +119,39 @@ def find_country(code3):
             return country
 
 
+def add_to_db(dsrc_info):
+    dsrc = dadd.from_dict(source, dsrc_info)
+    print(dsrc)
+    auth_key = dsrc_info[PASS_PHRASE]
+    del dsrc_info[PASS_PHRASE]
+    ret = dsrc.to_db(pass_phrase=auth_key, user='gcallah@mac.com')
+    if not ret:
+        print(f'Exiting due to error in {dsrc_info=}')
+    print(f'{ret=}')
+
+
 def main():
-    for code3 in targets:
-        country = find_country(code3)
-        if country:
+    if LOAD_REGION == COUNTRIES:
+        for code3 in countries:
+            country = find_country(code3)
+            if country:
+                this_ds = ds_info.copy()
+                this_ds[COUNTRY] = code3
+                this_ds[NAME] = f'{country[CNTRY_NM]}: {ds_info[NAME]}'
+                this_ds[SERIES_ID] = (SERIES_PRE
+                                      + country[CNTRY_CODE2]
+                                      + SERIES_POST)
+                add_to_db(this_ds)
+    elif LOAD_REGION == STATES:
+        print(f'{LOAD_REGION =}')
+        for abbrev in state_info:
             this_ds = ds_info.copy()
-            this_ds['country'] = code3
-            this_ds['name'] = f'{country[CNTRY_NM]}: {ds_info["name"]}'
-            this_ds['series_id'] = (SERIES_PRE
-                                    + country[CNTRY_CODE2]
-                                    + SERIES_POST)
-            dsrc = dadd.from_dict(source, this_ds)
-            # print(dsrc)
-            auth_key = this_ds[PASS_PHRASE]
-            del this_ds[PASS_PHRASE]
-            ret = dsrc.to_db(pass_phrase=auth_key, user='gcallah@mac.com')
-            if not ret:
-                print(f'Exiting due to error on: {country[CNTRY_NM]}')
-            print(f'{ret=}')
+            this_ds['state'] = abbrev
+            state_nm = state_info[abbrev]
+            this_ds[NAME] = f'{state_nm}: {ds_info[NAME]}'
+            this_ds[SERIES_ID] = (SERIES_PRE + abbrev)
+            print(f'{this_ds=}')
+            add_to_db(this_ds)
 
 
 if __name__ == "__main__":
