@@ -664,3 +664,8 @@
 {"_id":{"$oid":"641b6e784fa14758e1e5545f"},"query":{"api_ids":"IHLIDXNSACA","freq":"1D","sort":"asc","missing-data":"REMOVE"},"date":"2023-03-22"}
 {"_id":{"$oid":"641b6fdfa1bb564929a3bd27"},"query":{"api_ids":"IHLIDXNSAAU,IHLIDXNSACA","freq":"1D","sort":"asc","missing-data":"REMOVE"},"date":"2023-03-22"}
 {"_id":{"$oid":"641b73e2a1bb564929a3bd29"},"query":{"api_ids":"IHLIDXNSAAU","freq":"1D","sort":"asc","missing-data":"REMOVE"},"date":"2023-03-22"}
+{"_id":{"$oid":"641c6da9a1bb564929a3bd2a"},"query":{"api_ids":"201","freq":"1Y","sort":"asc","missing-data":"REMOVE"},"date":"2023-03-23"}
+{"_id":{"$oid":"641cb814fc1fa3a25048d4b7"},"query":{"api_ids":"IHLIDXNEWNSAAU,IHLIDXNEWNSACA,IHLIDXNEWNSADE","freq":"1D","sort":"asc","missing-data":"REMOVE"},"date":"2023-03-23"}
+{"_id":{"$oid":"641cd3e6fc1fa3a25048d4bb"},"query":{"api_ids":"ALB.EN.ATM.CO2E.PC","freq":"1Y","sort":"asc","missing-data":"REMOVE"},"date":"2023-03-23"}
+{"_id":{"$oid":"641d108786669ae00f460392"},"query":{"api_ids":"AFG.EN.ATM.CO2E.PC","freq":"1Y","sort":"asc","missing-data":"REMOVE"},"date":"2023-03-23"}
+{"_id":{"$oid":"641de410e123d13238f56d61"},"query":{"api_ids":"IHLIDXUSSC","freq":"1D","sort":"asc","missing-data":"REMOVE"},"date":"2023-03-24"}
