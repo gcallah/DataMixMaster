@@ -1,6 +1,7 @@
 """
 This is our interface to our categories data.
 """
+import common.api_consts as apic
 import data.db_connect as dbc
 
 SUCCESS = 0
@@ -8,7 +9,7 @@ CAT_EXISTS = -1
 CAT_DOESNT_EXIST = -2
 
 CAT_COLLECT = 'categories'
-CAT_CODE = 'cat_code'
+CAT_CODE = apic.CAT_CODE
 CAT_NM = 'cat_name'
 
 A_KNOWN_CAT_CODE = 'MACRO'

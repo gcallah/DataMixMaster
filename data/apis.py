@@ -4,6 +4,7 @@ This is our interface to our api data.
 import typing as t
 
 from common.constants import SUCCESS
+import common.api_consts as apic
 import common.log as lg
 
 import data.db_connect as dbc
@@ -34,7 +35,7 @@ COL_HDR_KIND = 'col_hdr_kind'
 DATA_PATH = 'data_path'
 DATA_KIND = 'data_kind'
 COLS = 'cols'
-DOMAIN = 'domain'
+DOMAIN = apic.DOMAIN
 DOMAIN_TYPE = DOMAIN  # eliminating old domain_type!
 DROP = 'drop'
 RENAME = 'rename'

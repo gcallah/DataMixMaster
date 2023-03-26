@@ -5,7 +5,9 @@ We will refine this as it proves useful.
 """
 import os
 
-from datasource.data_source import COUNTRY, NAME
+from common.api_consts import CAT_CODE, CAT_CODE2, CITE
+from common.api_consts import UNITS, DOMAIN, STYPE
+from common.api_consts import COUNTRY, NAME
 from datasource.country import CNTRY_CODE, CNTRY_NM, CNTRY_CODE2
 import datasource.data_repos.country_repo as crepo
 import datasource.data_repos.state_repo as srepo
@@ -18,7 +20,7 @@ source = dadd.FRED
 STATES = 'states'
 COUNTRIES = 'countries'
 
-LOAD_REGION = STATES
+LOAD_REGION = COUNTRIES
 
 country_info = crepo.fetch_countries(fmt=crepo.LIST)
 state_info = srepo.fetch_states()
@@ -54,7 +56,7 @@ countries = [
     # 'ITA',
     # 'HRV',
     # 'HUN',
-    'IRL',
+    # 'IRL',
     # 'ISL',
     # 'ISR',
     # # 'JAP',
@@ -82,35 +84,36 @@ countries = [
     # 'TWN',
     # 'TUR',
     # 'UKR',
-    # # 'USA',
+    'USA',
     # 'ZAF',
 ]
 
 ds_info = {
     PASS_PHRASE: os.environ['DS_ADDER_KEY'],
     'creator': source,
-    NAME: 'Job Postings on Indeed',
+    NAME: 'Software Development Job Postings on Indeed',
     'descr': """Indeed calculates the index change \
 in seasonally-adjusted job postings \
 since February 1, 2020, the pre-pandemic baseline. Indeed seasonally \
 adjusts each series based on historical patterns in 2017, 2018, and 2019. \
 Each series, including the national trend, occupational sectors, and \
 sub-national geographies, is seasonally adjusted separately. Indeed \
-switched to this new methodology in December 2022 and now reports all \
-historical data using this new methodology. Historical numbers have been \
+switched to this new method in December 2022 and now reports all \
+historical data using this new method. Historical numbers have been \
 revised and may differ significantly from originally reported values. The \
-new methodology applies a detrended seasonal adjustment factor to the index \
+new method applies a detrended seasonal adjustment factor to the index \
 change in job postings. For more information, see Frequently Asked \
 Questions regarding Indeed Data.
 """,
-    'cite': 'Indeed: Job Postings on Indeed, retrieved from FRED',
-    'units': 'Index Feb, 1 2020=100, Not Seasonally Adjusted',
-    'cat_code': 'LABUS',
-    'stype': '1D',
-    'domain': 'index',
+    CITE: 'Indeed: Job Postings on Indeed, retrieved from FRED',
+    UNITS: 'Index Feb, 1 2020=100, Seasonally Adjusted',
+    CAT_CODE: 'COMPU',
+    CAT_CODE2: 'LABOR',
+    STYPE: '1D',
+    DOMAIN: 'index',
 }
-SERIES_PRE = 'IHLIDXUS'
-SERIES_POST = ''
+SERIES_PRE = 'IHLIDX'
+SERIES_POST = 'TPSOFTDEVE'
 
 
 def find_country(code3):
@@ -132,25 +135,31 @@ def add_to_db(dsrc_info):
 
 def main():
     if LOAD_REGION == COUNTRIES:
+        print(f'{LOAD_REGION =}')
+        input("Press Enter to continue...")
         for code3 in countries:
             country = find_country(code3)
             if country:
                 this_ds = ds_info.copy()
+                if code3 == 'USA':
+                    this_ds[CAT_CODE2] = 'LABUS'
                 this_ds[COUNTRY] = code3
                 this_ds[NAME] = f'{country[CNTRY_NM]}: {ds_info[NAME]}'
                 this_ds[SERIES_ID] = (SERIES_PRE
                                       + country[CNTRY_CODE2]
                                       + SERIES_POST)
+                # print(f'{this_ds=}')
                 add_to_db(this_ds)
     elif LOAD_REGION == STATES:
         print(f'{LOAD_REGION =}')
+        input("Press Enter to continue...")
         for abbrev in state_info:
             this_ds = ds_info.copy()
             this_ds['state'] = abbrev
             state_nm = state_info[abbrev]
             this_ds[NAME] = f'{state_nm}: {ds_info[NAME]}'
             this_ds[SERIES_ID] = (SERIES_PRE + abbrev)
-            print(f'{this_ds=}')
+            # print(f'{this_ds=}')
             add_to_db(this_ds)
 
 

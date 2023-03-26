@@ -1,21 +1,21 @@
 
 import json
 
+import common.api_consts as apic
 import data.domain as dom
 
 
 # Col fields
-NAME = 'name'
-RENAME = 'rename'
-DROP = 'drop'
-COL_TYPE = 'type'
-DOMAIN = 'domain'
-FOOTNOTES = 'footnotes'
-SOURCE = 'source'
-UNITS = 'units'
-LINK = 'link'
-DATA_DESCR = 'description'
-DEF_DATA_DESCR = 'unmodified'
+NAME = apic.NAME
+RENAME = apic.RENAME
+DROP = apic.DROP
+COL_TYPE = apic.COL_TYPE
+DOMAIN = apic.DOMAIN
+FOOTNOTES = apic.FOOTNOTES
+SOURCE = apic.SOURCE
+UNITS = apic.UNITS
+LINK = apic.LINK
+DATA_DESCR = apic.DATA_DESCR
 
 # Col types:
 FLOAT64 = 'float64'
