@@ -21,7 +21,7 @@
 {"_id":{"$oid":"6397f0ed3551f8df07eaac60"},"API_ID":"ARG.PV.EST","fetches":1,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"6397f0f63551f8df07eaac61"},"API_ID":"DTBNVXDFBANA","fetches":1,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"6397f0fc8d50cfe1beeaac58"},"API_ID":"AFG.EG.ELC.ACCS.ZS","fetches":2,"errors":0,"consec_errors":0}
-{"_id":{"$oid":"6399fdfb6edc1ece2c4d38ec"},"API_ID":"AFG.AG.LND.AGRI.K2","fetches":52,"errors":0,"consec_errors":0}
+{"_id":{"$oid":"6399fdfb6edc1ece2c4d38ec"},"API_ID":"AFG.AG.LND.AGRI.K2","fetches":56,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"6399fdfb6edc1ece2c4d38ed"},"API_ID":"AFG.AG.AGR.TRAC.NO","fetches":22,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"639aa3116edc1ece2c4d38f0"},"API_ID":"AUS.EN.CLC.HEAT.XD","fetches":9,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"639aa3126edc1ece2c4d38f1"},"API_ID":"PAK.DT.ODA.ODAT.GN.ZS","fetches":19,"errors":0,"consec_errors":0}
@@ -180,7 +180,7 @@
 {"_id":{"$oid":"63c085d41d7307451d97235a"},"API_ID":"SUBLPDHMSMNQ","fetches":2,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"63c085d41d7307451d97235b"},"API_ID":"SUBLPDHMSJNQ","fetches":2,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"63c085d51d7307451d97235c"},"API_ID":"SUBLPDRCSC","fetches":3,"errors":0,"consec_errors":0}
-{"_id":{"$oid":"63c088f4fcbbc3c62797235d"},"API_ID":"FEDFUNDS","fetches":24,"errors":0,"consec_errors":0}
+{"_id":{"$oid":"63c088f4fcbbc3c62797235d"},"API_ID":"FEDFUNDS","fetches":25,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"63c088f4fcbbc3c62797235e"},"API_ID":"USA.SL.UEM.TOTL.ZS","fetches":1,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"63c0a58b1d7307451d97235e"},"API_ID":"ARG.IS.AIR.GOOD.MT.K1","fetches":4,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"63c0a5abfcbbc3c627972361"},"API_ID":"BRA.NV.MNF.CHEM.ZS.UN","fetches":1,"errors":0,"consec_errors":0}
@@ -332,9 +332,9 @@
 {"_id":{"$oid":"6407a6e753674fe8d64a1b28"},"API_ID":"REVOLSL","fetches":7,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"6407a6e753674fe8d64a1b29"},"API_ID":"NREVNSEC","fetches":5,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"64082cdca24c3239437e92f1"},"API_ID":"AUS.AG.LND.AGRI.K2","fetches":2,"errors":0,"consec_errors":0}
-{"_id":{"$oid":"6408c9e0201307d573bdf89a"},"API_ID":"TOTALSEC","fetches":25,"errors":0,"consec_errors":0}
-{"_id":{"$oid":"6408ca1647aacfa929bdf89b"},"API_ID":"DGS30","fetches":21,"errors":0,"consec_errors":0}
-{"_id":{"$oid":"6408ca1747aacfa929bdf89c"},"API_ID":"DGS3","fetches":21,"errors":0,"consec_errors":0}
+{"_id":{"$oid":"6408c9e0201307d573bdf89a"},"API_ID":"TOTALSEC","fetches":26,"errors":0,"consec_errors":0}
+{"_id":{"$oid":"6408ca1647aacfa929bdf89b"},"API_ID":"DGS30","fetches":22,"errors":0,"consec_errors":0}
+{"_id":{"$oid":"6408ca1747aacfa929bdf89c"},"API_ID":"DGS3","fetches":22,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"640e4b73798f1b059b0292c8"},"API_ID":"AIRRPMTSID11","fetches":133,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"640e4b73798f1b059b0292c9"},"API_ID":"GBR.IS.AIR.PSGR","fetches":133,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"640ffd52d4cab453a3ffa148"},"API_ID":"WPU0614","fetches":6,"errors":0,"consec_errors":0}
@@ -398,9 +398,9 @@
 {"_id":{"$oid":"64155798ee1fed953dcb2182"},"API_ID":"160","fetches":3,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"64155798ee1fed953dcb2183"},"API_ID":"BGD.NE.IMP.GNFS.CD","fetches":3,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"6415db603dadeec60e81d42a"},"API_ID":"RIFSPPAAAD30NB","fetches":3,"errors":0,"consec_errors":0}
-{"_id":{"$oid":"641679eb3dadeec60e81d42c"},"API_ID":"T10YIE","fetches":126,"errors":0,"consec_errors":0}
-{"_id":{"$oid":"641679eb3dadeec60e81d42d"},"API_ID":"UNRATE","fetches":126,"errors":0,"consec_errors":0}
-{"_id":{"$oid":"641679eb3dadeec60e81d42e"},"API_ID":"135","fetches":126,"errors":0,"consec_errors":0}
+{"_id":{"$oid":"641679eb3dadeec60e81d42c"},"API_ID":"T10YIE","fetches":143,"errors":0,"consec_errors":0}
+{"_id":{"$oid":"641679eb3dadeec60e81d42d"},"API_ID":"UNRATE","fetches":143,"errors":0,"consec_errors":0}
+{"_id":{"$oid":"641679eb3dadeec60e81d42e"},"API_ID":"135","fetches":143,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"64188f189c1fb13f719c33ec"},"API_ID":"PHL.NY.ADJ.AEDU.GN.ZS","fetches":4,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"64188f199c1fb13f719c33ed"},"API_ID":"USA.NY.ADJ.AEDU.GN.ZS","fetches":4,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"64188f199c1fb13f719c33ee"},"API_ID":"PHL.NY.GNP.PCAP.CD","fetches":4,"errors":0,"consec_errors":0}
@@ -424,3 +424,10 @@
 {"_id":{"$oid":"641cb815fc1fa3a25048d4ba"},"API_ID":"IHLIDXNEWNSADE","fetches":1,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"641cd3e6fc1fa3a25048d4bc"},"API_ID":"ALB.EN.ATM.CO2E.PC","fetches":1,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"641de411e123d13238f56d62"},"API_ID":"IHLIDXUSSC","fetches":1,"errors":0,"consec_errors":0}
+{"_id":{"$oid":"641f10e8960550361c6aa18e"},"API_ID":"56","fetches":15,"errors":0,"consec_errors":0}
+{"_id":{"$oid":"641f10e8960550361c6aa18f"},"API_ID":"A011RL1Q225SBEA","fetches":14,"errors":0,"consec_errors":0}
+{"_id":{"$oid":"641f10e8960550361c6aa190"},"API_ID":"65","fetches":14,"errors":0,"consec_errors":0}
+{"_id":{"$oid":"641fd50aa407385c9e1f85d1"},"API_ID":"IHLIDXAUTPSOFTDEVE","fetches":4,"errors":0,"consec_errors":0}
+{"_id":{"$oid":"641fd50aa407385c9e1f85d2"},"API_ID":"IHLIDXUSTPSOFTDEVE","fetches":4,"errors":0,"consec_errors":0}
+{"_id":{"$oid":"641fd56aa407385c9e1f85d4"},"API_ID":"IHLIDXCATPSOFTDEVE","fetches":3,"errors":0,"consec_errors":0}
+{"_id":{"$oid":"641fd56aa407385c9e1f85d5"},"API_ID":"IHLIDXFRTPSOFTDEVE","fetches":3,"errors":0,"consec_errors":0}

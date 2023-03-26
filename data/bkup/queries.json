@@ -669,3 +669,8 @@
 {"_id":{"$oid":"641cd3e6fc1fa3a25048d4bb"},"query":{"api_ids":"ALB.EN.ATM.CO2E.PC","freq":"1Y","sort":"asc","missing-data":"REMOVE"},"date":"2023-03-23"}
 {"_id":{"$oid":"641d108786669ae00f460392"},"query":{"api_ids":"AFG.EN.ATM.CO2E.PC","freq":"1Y","sort":"asc","missing-data":"REMOVE"},"date":"2023-03-23"}
 {"_id":{"$oid":"641de410e123d13238f56d61"},"query":{"api_ids":"IHLIDXUSSC","freq":"1D","sort":"asc","missing-data":"REMOVE"},"date":"2023-03-24"}
+{"_id":{"$oid":"641f0349226e52c6d3c416a4"},"query":{"api_ids":"AFG.AG.LND.AGRI.K2","freq":"1Y","sort":"asc","missing-data":"REMOVE"},"date":"2023-03-25"}
+{"_id":{"$oid":"641f0fdb960550361c6aa18c"},"query":{"api_ids":"AFG.AG.LND.AGRI.K2","freq":"1Y","sort":"asc","missing-data":"REMOVE"},"date":"2023-03-25"}
+{"_id":{"$oid":"641f10e8960550361c6aa18d"},"query":{"api_ids":"56,A011RL1Q225SBEA,65","freq":"1Q","sort":"asc","missing-data":"REMOVE"},"date":"2023-03-25"}
+{"_id":{"$oid":"641fd50aa407385c9e1f85d0"},"query":{"api_ids":"IHLIDXAUTPSOFTDEVE,IHLIDXUSTPSOFTDEVE","freq":"1D","sort":"asc","missing-data":"REMOVE"},"date":"2023-03-26"}
+{"_id":{"$oid":"641fd569a407385c9e1f85d3"},"query":{"api_ids":"IHLIDXAUTPSOFTDEVE,IHLIDXUSTPSOFTDEVE,IHLIDXCATPSOFTDEVE,IHLIDXFRTPSOFTDEVE","freq":"1D","sort":"asc","missing-data":"REMOVE"},"date":"2023-03-26"}
