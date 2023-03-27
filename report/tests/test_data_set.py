@@ -39,6 +39,12 @@ SAMPLE_PARAMS = {TITLE: 'Just a sample'}
 
 
 @pytest.fixture(scope='function')
+def dsrc_info():
+    with open(f'{TEST_DATA_DIR}/{API_INFO_FILE}', 'r') as fl:
+        return json.load(fl)
+
+
+@pytest.fixture(scope='function')
 def new_qtrly_dset():
     return ds.make_test_dset(
         col_nms=[TEST_COL_NM],
@@ -90,6 +96,18 @@ def new_dframe():
     Does a deepcopy so one test doesn't f*(& up another one.
     """
     return deepcopy(dfr.TEST_DFR)
+
+
+def test_get_source(dsrc_info):
+    assert isinstance(ds._get_source(dsrc_info), str)
+
+
+def test_get_descr(dsrc_info):
+    assert isinstance(ds._get_descr(dsrc_info), str)
+
+
+def test_get_units(dsrc_info):
+    assert isinstance(ds._get_units(dsrc_info), str)
 
 
 def test_set_params(new_dset):
@@ -686,13 +704,11 @@ def test_fmt_val_for_json_float64():
     assert isinstance(ret, float)
 
 
-def test_dset_from_raw_data():
+def test_dset_from_raw_data(dsrc_info):
     API_ID = 'FakeAPI'
-    with open(f'{TEST_DATA_DIR}/{API_INFO_FILE}', 'r') as fl:
-        info_json = json.load(fl)
     with open(f'{TEST_DATA_DIR}/{API_DATA_FILE}', 'r') as fl:
         data_json = json.load(fl)
-    assert isinstance(ds.dset_from_raw_data(API_ID, info_json, data_json),
+    assert isinstance(ds.dset_from_raw_data(API_ID, dsrc_info, data_json),
                       ds.DataSet)
 
 
