@@ -3,15 +3,14 @@ This is our interface to our countries data.
 We never expect our users to add or delete countries (unless
 Putin signs up!) so we make no provisions for that.
 """
+from common.api_consts import CNTRY_CODE, CNTRY_CODE2, CNTRY_NM
+
 import data.db_connect as dbc
 
 SUCCESS = 0
 CNTRY_DOESNT_EXIST = -2
 
 CNTRY_COLLECT = 'countries'
-CNTRY_CODE = 'three_char_code'  # we default to using the 3-char codes
-CNTRY_CODE2 = 'two_char_code'  # but store these as well
-CNTRY_NM = 'name'
 
 A_KNOWN_CNT_CODE = 'BGD'  # for testing
 

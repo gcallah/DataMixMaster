@@ -25,6 +25,7 @@ import user_auth as ua
 import subscription as sb
 
 import common.api_common as acmn
+from common.api_consts import USER
 import common.params as prms
 from common.log import log_info
 
@@ -73,7 +74,6 @@ authorizations = {
 }
 
 PASS_PHRASE = dsrc.PASS_PHRASE
-USER = dsrc.USER
 
 CORS(app)
 api = Api(app, authorizations=authorizations)

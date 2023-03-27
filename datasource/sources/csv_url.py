@@ -3,6 +3,8 @@ This is our class that describes CSV data loaded from a URL.
 """
 from random import randint
 
+from common.api_consts import CREATOR, URL
+
 import common.form_filler as ff
 
 import datasource.data_source as dsrc
@@ -43,8 +45,8 @@ class CsvUrlSource(csvsrc.CsvSource):
 CSVURL_FORM = (
     csvsrc.CSV_FORM
     + [
-        {ff.FLD_NM: dsrc.CREATOR, ff.DEFAULT: CSVURL, },
-        {ff.FLD_NM: dsrc.URL,
+        {ff.FLD_NM: CREATOR, ff.DEFAULT: CSVURL, },
+        {ff.FLD_NM: URL,
          ff.QSTN: 'What is the URL of this data source?', },
     ]
 )

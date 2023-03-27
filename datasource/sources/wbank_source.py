@@ -1,6 +1,10 @@
 """
 This is our class that describes World Bank's data sources.
 """
+from common.api_consts import (
+    CITE, COL_HDR_PATH, COL_HDR_KIND, CREATOR,
+    DATA_PATH, DATA_KIND
+)
 import common.form_filler as ff
 import data.domain as dom
 import datasource.parse_resp as prsp
@@ -54,10 +58,10 @@ class WBankSource(jsrc.JsonSource):
     """
     def _defaults(self, flds):
         super()._defaults(flds)
-        self.flds[dsrc.COL_HDR_PATH] = WBANK_COL_HDR_PATH
-        self.flds[dsrc.COL_HDR_KIND] = WBANK_COL_HDR_KIND
-        self.flds[dsrc.DATA_PATH] = WBANK_DATA_PATH
-        self.flds[dsrc.DATA_KIND] = WBANK_DATA_KIND
+        self.flds[COL_HDR_PATH] = WBANK_COL_HDR_PATH
+        self.flds[COL_HDR_KIND] = WBANK_COL_HDR_KIND
+        self.flds[DATA_PATH] = WBANK_DATA_PATH
+        self.flds[DATA_KIND] = WBANK_DATA_KIND
         self.flds[dsrc.KEY_TYPE] = WBANK_KEY_TYPE
         self.flds[dsrc.PK_NM] = WBANK_PK_NM
         # we want to make sure we don't change WB_CONST_COLS:
@@ -88,7 +92,7 @@ class WBankSource(jsrc.JsonSource):
 WBANK_FORM = (dsrc.DSRC_COMMON_FLDS
               + [
                     {
-                        ff.FLD_NM: dsrc.CREATOR,
+                        ff.FLD_NM: CREATOR,
                         ff.DEFAULT: WBANK,
                     },
                     {
@@ -101,7 +105,7 @@ WBANK_FORM = (dsrc.DSRC_COMMON_FLDS
                         ff.CHOICES: crepo.fetch_countries(),
                     },
                     {
-                        ff.FLD_NM: dsrc.CITE,
+                        ff.FLD_NM: CITE,
                         ff.QSTN: 'How should we cite this API',
                         ff.DEFAULT: 'World Bank ESG Dataset',
                     },
@@ -112,10 +116,10 @@ TEST_INDICATOR = 'T.E.S.T'
 good_wsrc_json = dsrc.GOOD_DSRC_JSON.copy()
 good_wsrc_json[COUNTRY] = TEST_COUNTRY
 good_wsrc_json[INDICATOR] = TEST_INDICATOR
-good_wsrc_json[dsrc.CREATOR] = WBANK
+good_wsrc_json[CREATOR] = WBANK
 # This bad one is missing the COUNTRY and INDICATOR fields:
 bad_wsrc_json = dsrc.GOOD_DSRC_JSON.copy()
-bad_wsrc_json[dsrc.CREATOR] = WBANK
+bad_wsrc_json[CREATOR] = WBANK
 
 
 def get_form_flds() -> list:

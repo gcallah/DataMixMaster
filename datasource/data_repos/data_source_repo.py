@@ -1,4 +1,9 @@
 
+
+from common.api_consts import (
+    API_ID, API_SUBSET, CAT_CODE, CREATOR
+)
+
 import common.log as lg
 
 import data.apis as db_api
@@ -38,12 +43,12 @@ def dsrc_factory(api_info: dict) -> dsrc.DataSource:
     """
     Build the correct type of DataSource based upon its creator.
     """
-    creator = api_info.get(dsrc.CREATOR, None)
+    creator = api_info.get(CREATOR, None)
     if creator not in CREATOR_MAP:
         raise KeyError(f'In dsrc_factory, bad {creator=}')
     created = CREATOR_MAP[creator](api_info)
     if not isinstance(created, dsrc.DataSource):
-        print(f'Repo create failed for {api_info[dsrc.API_ID]=}')
+        print(f'Repo create failed for {api_info[API_ID]=}')
         return None
     else:
         return created
@@ -72,18 +77,17 @@ class DataSources(repo.Repo):
         We use the factory from above to determine which type
         of DataSource we need.
         """
-        dsrc_id = jdata[dsrc.API_ID]
+        dsrc_id = jdata[API_ID]
         self.json[dsrc_id] = jdata
         new_dsrc = dsrc_factory(jdata)
         if not new_dsrc:
             return None
         super().insert(dsrc_id, new_dsrc)
-        if dsrc.CAT_CODE in jdata:
-            self._add_dsrc_to_cat(jdata[dsrc.CAT_CODE],
-                                  dsrc_id)
-        if dsrc.APISUBSET in jdata:
-            for subset in jdata[dsrc.APISUBSET]:
-                if jdata[dsrc.APISUBSET][subset]:
+        if CAT_CODE in jdata:
+            self._add_dsrc_to_cat(jdata[CAT_CODE], dsrc_id)
+        if API_SUBSET in jdata:
+            for subset in jdata[API_SUBSET]:
+                if jdata[API_SUBSET][subset]:
                     self._add_dsrc_to_subset(subset, dsrc_id)
         return new_dsrc
 

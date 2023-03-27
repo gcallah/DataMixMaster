@@ -4,6 +4,9 @@ user supplied file.
 """
 from random import randint
 
+from common.api_consts import (
+    CREATOR, DATA, HDR_LINE_NO, USER
+)
 from common.constants import SUCCESS
 import common.form_filler as ff
 import common.to_json as tjs
@@ -16,8 +19,6 @@ import datasource.sources.csv_source as csvsrc
 
 # Constants for importing CSV files.
 BIG_NUM = 1000000000000
-
-HDR_LINE_NO = csvsrc.HDR_LINE_NO
 
 CITE_DEFAULT = 'User CSV file'
 CSVFILE = 'CSVFILE'
@@ -34,7 +35,7 @@ class CsvFileSource(csvsrc.CsvSource):
         """
         These HAVE to be passed: KeyError if not.
         """
-        self.flds[dsrc.HDR_LINE_NO] = flds[dsrc.HDR_LINE_NO]
+        self.flds[HDR_LINE_NO] = flds[HDR_LINE_NO]
 
     def _create_loader(self, flds):
         """
@@ -90,9 +91,9 @@ class CsvFileSource(csvsrc.CsvSource):
 CSVFILE_FORM = (
     csvsrc.CSV_FORM
     + [
-        {ff.FLD_NM: dsrc.CREATOR, ff.DEFAULT: CSVFILE, },
-        {ff.FLD_NM: dsrc.USER, },
-        {ff.FLD_NM: dsrc.DATA,
+        {ff.FLD_NM: CREATOR, ff.DEFAULT: CSVFILE, },
+        {ff.FLD_NM: USER, },
+        {ff.FLD_NM: DATA,
          ff.QSTN: 'Please provide your CSV file here',
          ff.INPUT_TYPE: ff.FILE_LOADER},
     ]

@@ -1,13 +1,14 @@
 """
 This is our class that describes Intrinio data sources.
 """
+from common.api_consts import NAME, API_SUBSET, CREATOR
+from common.api_consts import API_ID, CITE, COLS, DOMAIN
+from common.api_consts import URL, COL_HDR_PATH, DATA_PATH, DATA_KIND
+from common.api_consts import API_KEY_FLD, COL_HDR_KIND
 import common.form_filler as ff
 import datasource.data_source as dsrc
 import datasource.sources.json_source as jsrc
-from datasource.data_source import NAME, APISUBSET, CREATOR, SourceColSet
-from datasource.data_source import API_ID, CITE, COLS, DOMAIN, DOM_DEFAULT
-from datasource.data_source import URL, COL_HDR_PATH, DATA_PATH, DATA_KIND
-from datasource.data_source import API_KEY_FLD, COL_HDR_KIND
+from datasource.data_source import SourceColSet, DOM_DEFAULT
 
 
 # A bunch o' constants for Intrinio:
@@ -38,7 +39,7 @@ class IntrinSource(jsrc.JsonSource):
         return company_name + CLOSE_PRICE_TEXT
 
     def _get_defaults(self, flds):
-        self.flds[APISUBSET] = dsrc.DEF_API_SUBSET
+        self.flds[API_SUBSET] = dsrc.DEF_API_SUBSET
         self.flds[CITE] = INTRIN
         self.flds[dsrc.PARAMS] = {API_KEY_FLD: INTRIN_API_KEY,
                                   PAGE_SIZE: NUM_RECS}

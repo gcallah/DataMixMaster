@@ -2,14 +2,15 @@
 This is our class that describes FRED data sources.
 (FRED is the St. Louis Fed's data site.)
 """
+from common.api_consts import NAME, API_SUBSET, CREATOR
+from common.api_consts import API_ID, CITE, COLS, DOMAIN
+from common.api_consts import COL_HDR_PATH, COL_HDR_KIND, URL
+from common.api_consts import DATA_PATH, DATA_KIND, API_KEY_FLD
 import common.form_filler as ff
 import datasource.data_repos.country_repo as crepo
 import datasource.data_source as dsrc
 import datasource.sources.json_source as jsrc
-from datasource.data_source import NAME, APISUBSET, CREATOR, SourceColSet
-from datasource.data_source import API_ID, CITE, COLS, DOMAIN, DOM_DEFAULT
-from datasource.data_source import COL_HDR_PATH, COL_HDR_KIND, URL
-from datasource.data_source import DATA_PATH, DATA_KIND, API_KEY_FLD
+from datasource.data_source import SourceColSet
 import datasource.primary_key as pk
 
 
@@ -55,7 +56,7 @@ class FredSource(jsrc.JsonSource):
         # DATA_PATH is a list because some APIs require traversing levels:
         self.flds[DATA_PATH] = [FRED_OBSERVATIONS]
         self.flds[DATA_KIND] = FRED_DATA_KIND
-        self.flds[APISUBSET] = dsrc.DEF_API_SUBSET
+        self.flds[API_SUBSET] = dsrc.DEF_API_SUBSET
         self.flds[pk.PK_NM] = pk.DEF_PK_NM
         self.flds[pk.KEY_TYPE] = pk.BY_COL_NM
 
@@ -64,13 +65,12 @@ class FredSource(jsrc.JsonSource):
         """
         super().__init__(flds)
         self._defaults(flds)
-        self.flds[COLS] = SourceColSet({FRED_DATA_COL: {dsrc.RENAME:
-                                                        flds[NAME],
-                                                        dsrc.DOMAIN:
-                                                        flds.get(DOMAIN,
-                                                                 DOM_DEFAULT)},
-                                        RT_START: {dsrc.DROP: True},
-                                        RT_END: {dsrc.DROP: True}})
+        self.flds[COLS] = (
+            SourceColSet({FRED_DATA_COL: {dsrc.RENAME: flds[NAME], dsrc.DOMAIN:
+                                          flds.get(DOMAIN, dsrc.DOM_DEFAULT)},
+                          RT_START: {dsrc.DROP: True}, RT_END: {dsrc.DROP:
+                                                                True}})
+        )
         self.flds[dsrc.PARAMS] = {SERIES_ID: self.flds[SERIES_ID],
                                   API_KEY_FLD: FRED_API_KEY,
                                   FILE_TYPE_FLD: FILE_TYPE,

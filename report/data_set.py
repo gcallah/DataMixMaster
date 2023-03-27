@@ -14,6 +14,7 @@ from typing import List
 import numpy as np
 import typing
 
+from common.api_consts import API_KEY_FLD
 import common.time_fmts as tfmt
 
 import data.domain as dom
@@ -851,7 +852,7 @@ def get_col_list(dsrc_info: dict, dframe: dfr.DataFrame):
     footnotes = {
         dsrc.UNITS: _get_units(dsrc_info),
         col.SOURCE: _get_source(dsrc_info),
-        col.LINK: uldr.build_full_url(dsrc_info, exclude=dsrc.API_KEY_FLD),
+        col.LINK: uldr.build_full_url(dsrc_info, exclude=API_KEY_FLD),
         col.DATA_DESCR: _get_descr(dsrc_info),
     }
     dsrc_cols = dsrc_info.get(API_COLS, {})

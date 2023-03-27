@@ -9,10 +9,13 @@ from typing import Union
 import numpy as np
 import pandas as pd
 
+from common.api_consts import (
+    COL_HDR_PATH, COL_HDR_KIND, DATA_PATH, DATA_KIND, HDR_LINE_NO
+)
+
 from exceptions.exceptions import APIConfigurationError
 
 import datasource.data_frame as dfr
-import datasource.data_source as dsrc
 
 TEMP_IDX_NM = "temporary index"
 
@@ -23,11 +26,6 @@ CSV = 'csv'
 HTML = 'html'
 FORMAT = 'format'
 DEF_FORMAT = JSON
-
-COL_HDR_PATH = dsrc.COL_HDR_PATH
-COL_HDR_KIND = dsrc.COL_HDR_KIND
-DATA_PATH = dsrc.DATA_PATH
-DATA_KIND = dsrc.DATA_KIND
 
 KEY = 'key'
 VALUE = 'value'
@@ -64,7 +62,7 @@ def extract_df(api_id: str, api_info: dict, api_data) -> dfr.DataFrame:
 
 
 def _get_hdr_line_num(api_info: dict) -> int:
-    hdr_line_num = api_info.get(dsrc.HDR_LINE_NO, DEF_HDR_LINE)
+    hdr_line_num = api_info.get(HDR_LINE_NO, DEF_HDR_LINE)
     if hdr_line_num:
         hdr_line_num -= 1  # kludge because code counts from 0
     return hdr_line_num

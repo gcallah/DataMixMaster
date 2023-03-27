@@ -4,6 +4,7 @@ import pytest
 
 from unittest.mock import patch
 
+from common.api_consts import CREATOR
 from common.constants import SUCCESS
 
 import data.apis as db_api
@@ -87,7 +88,7 @@ def test_dsrc_factory():
 
 def test_dsrc_factory_bad_creator():
     bad_dsrc = TEST_DSRC.copy()
-    bad_dsrc[dsrc.CREATOR] = BAD_CREATOR
+    bad_dsrc[CREATOR] = BAD_CREATOR
     with pytest.raises(KeyError):
         bds = dsrc_repo.dsrc_factory(bad_dsrc)
 

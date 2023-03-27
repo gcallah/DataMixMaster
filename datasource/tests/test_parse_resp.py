@@ -5,11 +5,12 @@ import pytest
 import data.freq as frq
 import datasource.dtype as dtyp
 import datasource.data_frame as dfr
-import datasource.parse_resp as rp
+import datasource.parse_resp as pr
 from datasource.parse_resp import (
     COL_HDR_PATH, COL_HDR_KIND,
     get_col_names, KEY, VALUE,
-    SEPARATE_LIST, FIRST_DATA_ELEMENT, SUBSEQUENT_DATA_ELEMENTS, extract_df)
+    SEPARATE_LIST, FIRST_DATA_ELEMENT, SUBSEQUENT_DATA_ELEMENTS,
+    extract_df)
 
 HTTP_OK = 200
 CLIENT_ERROR = 400
@@ -49,7 +50,8 @@ LIST_2ND_DICT = [
 ]
 
 
-def _get_test_api() -> dict:
+@pytest.fixture(scope='function')
+def test_api() -> dict:
     return dict(
         active=True,
         name="a fake api",
@@ -58,10 +60,18 @@ def _get_test_api() -> dict:
         stype=frq.MONTHLY,
         url="https://test.col.get.url.com",
         col_hdr_path=[],
-        col_hdr_kind=rp.FIRST_INDEX_KEYED_DICT,
+        col_hdr_kind=pr.FIRST_INDEX_KEYED_DICT,
         data_path=["irrelevant", "path"],
-        data_kind=rp.INDEX_KEYED,
+        data_kind=pr.INDEX_KEYED,
     )
+
+
+def test_get_hdr_line_num(test_api):
+    """
+    Minus one kludge exists because of dumb idea that the first line
+    is line 0.
+    """
+    assert pr._get_hdr_line_num(test_api) == pr.DEF_HDR_LINE - 1
 
 
 def test_get_cols_from_first_index_keyed_dict():
@@ -77,9 +87,9 @@ def test_get_cols_from_first_index_keyed_dict():
         stype=frq.MONTHLY,
         url="https://test.col.get.url.com",
         col_hdr_path=[],
-        col_hdr_kind=rp.FIRST_INDEX_KEYED_DICT,
+        col_hdr_kind=pr.FIRST_INDEX_KEYED_DICT,
         data_path=["irrelevant", "path"],
-        data_kind=rp.INDEX_KEYED,
+        data_kind=pr.INDEX_KEYED,
     )
     mock_resp_json = INDEX_KEYED_JSON
     col_nms = get_col_names(FAKE_API_ID, api.get(COL_HDR_PATH),
@@ -113,9 +123,9 @@ def test_extract_list_2nd_dict_keys():
         stype=frq.MONTHLY,
         url="https://test.col.get.url.com",
         col_hdr_path=[],
-        col_hdr_kind=rp.SUBSEQ_LIST_DICT_KEYS,
+        col_hdr_kind=pr.SUBSEQ_LIST_DICT_KEYS,
         data_path=["irrelevant", "path"],
-        data_kind=rp.INDEX_KEYED,
+        data_kind=pr.INDEX_KEYED,
     )
     mock_resp_json = LIST_2ND_DICT
     col_nms = get_col_names(FAKE_API_ID, api.get(COL_HDR_PATH), api.get(COL_HDR_KIND), mock_resp_json)
@@ -449,13 +459,13 @@ def test_get_data_from_index_keyed():
         stype=frq.MONTHLY,
         url="https://test.col.get.url.com",
         col_hdr_path=[],
-        col_hdr_kind=rp.FIRST_INDEX_KEYED_DICT,
+        col_hdr_kind=pr.FIRST_INDEX_KEYED_DICT,
         data_path=[],
-        data_kind=rp.INDEX_KEYED,
+        data_kind=pr.INDEX_KEYED,
     )
     expected_df = dfr.DataFrame(data=[["2020-01-01", 1, 2], ["2020-01-02", 0,
                                                              3]],
-                                cols=[rp.TEMP_IDX_NM, "col a", "col b"])
+                                cols=[pr.TEMP_IDX_NM, "col a", "col b"])
     actual_df = extract_df(FAKE_API_ID, api, INDEX_KEYED_JSON)
     assert actual_df == expected_df
 
@@ -830,9 +840,9 @@ def test_extract_list_2nd_dict_vals():
         stype=frq.DAILY,
         url="https://test.col.get.url.com",
         col_hdr_path=[],
-        col_hdr_kind=rp.SUBSEQ_LIST_DICT_KEYS,
+        col_hdr_kind=pr.SUBSEQ_LIST_DICT_KEYS,
         data_path=[],
-        data_kind=rp.SUBSEQ_LIST_DICT_VALS,
+        data_kind=pr.SUBSEQ_LIST_DICT_VALS,
     )
     df = extract_df(
         FAKE_API_ID,

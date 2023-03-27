@@ -7,6 +7,10 @@ import random
 import string
 import json
 
+from common.api_consts import (
+    API_SUBSET, CITE, COLS,
+    DATA, DESCR, NAME, URL
+)
 import common.params as prms
 import common.to_json as tjs
 import common.form_filler as ff
@@ -39,37 +43,19 @@ DOM_DEFAULT = dom.DEFAULT
 # fields (since we are using a dictionary for most of them):
 OBJ_ID_NM = '_id'
 API_ID = apis.API_ID
-NAME = 'name'
-TITLE = 'title'  # in case different from name
 CAT_CODE = cats.CAT_CODE
 CAT_CODE2 = apis.CAT_CODE2
 UNITS = col.UNITS
 DTYPE = dtyp.DTYPE
 STYPE = frq.STYPE
-CITE = 'cite'
-USER = 'user'
-DESCR = 'descr'
 PASS_PHRASE = 'pass_phrase'
-CREATOR = 'creator'
 ACTIVE = 'active'
-COLS = 'cols'
 PK_NM = pk.PK_NM
 KEY_TYPE = pk.KEY_TYPE
 BY_NAME = pk.BY_COL_NM
-API_KEY_FLD = 'api_key'
-URL = 'url'
 PARAMS = 'params'
-APISUBSET = 'APIsubset'
 COUNTRY = 'country'
 CREATE_DATE = 'create_date'
-
-COL_HDR_PATH = 'col_hdr_path'
-COL_HDR_KIND = 'col_hdr_kind'
-DATA = 'data'
-DATA_PATH = 'data_path'
-DATA_KIND = 'data_kind'
-
-HDR_LINE_NO = 'header_line_no'
 
 # col fields:
 DROP = col.DROP
@@ -335,8 +321,8 @@ class DataSource():
         if COLS not in flds:
             flds[COLS] = {}
         self.flds[COLS] = SourceColSet(flds[COLS])
-        if APISUBSET not in flds:
-            self.flds[APISUBSET] = DEF_API_SUBSET
+        if API_SUBSET not in flds:
+            self.flds[API_SUBSET] = DEF_API_SUBSET
 
     def _gen_id(self, prefix=''):
         start_str = string.ascii_uppercase + string.digits
@@ -506,7 +492,7 @@ GOOD_DSRC_JSON = {API_ID: TEST_API_ID,
                   DTYPE: TIME_SERIES,
                   STYPE: DAILY,
                   COLS: GOOD_COL_DICT,
-                  APISUBSET: DEF_API_SUBSET}
+                  API_SUBSET: DEF_API_SUBSET}
 
 
 def get_test_data_source():

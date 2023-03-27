@@ -2,13 +2,13 @@
 """
 The parent of all CSV data sources.
 """
+from common.api_consts import HDR_LINE_NO
 import common.form_filler as ff
 import common.time_fmts as tfmt
 
 import datasource.data_source as dsrc
 import datasource.primary_key as pk
 
-HDR_LINE_NO = 'header_line_no'
 PK_NM = pk.PK_NM
 PK_FMT = pk.PK_FMT
 
@@ -36,7 +36,7 @@ class CsvSource(dsrc.DataSource):
 CSV_FORM = (
     dsrc.DSRC_COMMON_FLDS
     + [
-        {ff.FLD_NM: dsrc.HDR_LINE_NO,
+        {ff.FLD_NM: HDR_LINE_NO,
          ff.QSTN: 'On what line are the column names found',
          ff.TYPECAST: ff.INT,
          ff.DEFAULT: 1,

@@ -5,10 +5,12 @@ We will refine this as it proves useful.
 """
 import os
 
-from common.api_consts import CAT_CODE, CAT_CODE2, CITE
-from common.api_consts import UNITS, DOMAIN, STYPE
-from common.api_consts import COUNTRY, NAME
-from datasource.country import CNTRY_CODE, CNTRY_NM, CNTRY_CODE2
+from common.api_consts import (
+    CAT_CODE, CAT_CODE2, CITE,
+    CNTRY_CODE, CNTRY_NM, CNTRY_CODE2,
+    COUNTRY, DOMAIN, NAME, STYPE, UNITS
+)
+
 import datasource.data_repos.country_repo as crepo
 import datasource.data_repos.state_repo as srepo
 import datasource.ds_adder as dadd
@@ -134,9 +136,12 @@ def add_to_db(dsrc_info):
 
 
 def main():
-    if LOAD_REGION == COUNTRIES:
+    if not LOAD_REGION:
+        print('You must set a load region.')
+        return 1
+    elif LOAD_REGION == COUNTRIES:
         print(f'{LOAD_REGION =}')
-        input("Press Enter to continue...")
+        # input("Press Enter to continue...")
         for code3 in countries:
             country = find_country(code3)
             if country:
@@ -152,7 +157,7 @@ def main():
                 add_to_db(this_ds)
     elif LOAD_REGION == STATES:
         print(f'{LOAD_REGION =}')
-        input("Press Enter to continue...")
+        # input("Press Enter to continue...")
         for abbrev in state_info:
             this_ds = ds_info.copy()
             this_ds['state'] = abbrev
@@ -161,6 +166,7 @@ def main():
             this_ds[SERIES_ID] = (SERIES_PRE + abbrev)
             # print(f'{this_ds=}')
             add_to_db(this_ds)
+    return 0
 
 
 if __name__ == "__main__":

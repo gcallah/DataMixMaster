@@ -4,12 +4,12 @@ This is our class that describes NCEI's data sources.
 from random import randint
 from copy import deepcopy
 
+from common.api_consts import CREATOR, URL
+from common.api_consts import CITE
 import common.form_filler as ff
 import datasource.data_source as dsrc
 import datasource.sources.csv_source as csvsrc
 import datasource.sources.csv_url as cusrc
-from datasource.data_source import CREATOR, URL
-from datasource.data_source import CITE
 
 # A bunch o' constants for the National Center for Environmental Information:
 NCEI = 'NCEI'

@@ -3,7 +3,7 @@ import json
 
 import pytest
 
-from datasource.data_source import API_KEY_FLD
+from common.api_consts import API_KEY_FLD
 import datasource.url_loader as uldr
 
 
