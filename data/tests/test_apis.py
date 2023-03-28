@@ -134,7 +134,7 @@ def test_fetch_APIs_by_subset(api):
     assert len(api_list) > 0
     for doc in api_list:
         # every api fetched should be of this cat:
-        assert(doc[apis.SUBSET][apis.TEST_SUBSET] == 1)
+        assert(doc[apis.API_SUBSET][apis.TEST_SUBSET] == 1)
 
 
 def test_fetch_APIs_by_subset_as_dict(api):

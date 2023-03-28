@@ -8,8 +8,10 @@ import string
 import json
 
 from common.api_consts import (
-    API_SUBSET, CITE, COLS,
-    DATA, DESCR, NAME, URL
+    ACTIVE, API_ID, API_SUBSET,
+    CAT_CODE, CAT_CODE2, CITE, COLS,
+    COUNTRY, CREATE_DATE, DATA, DESCR, DTYPE, NAME,
+    STYPE, UNITS, URL
 )
 import common.params as prms
 import common.to_json as tjs
@@ -42,20 +44,11 @@ DOM_DEFAULT = dom.DEFAULT
 
 # fields (since we are using a dictionary for most of them):
 OBJ_ID_NM = '_id'
-API_ID = apis.API_ID
-CAT_CODE = cats.CAT_CODE
-CAT_CODE2 = apis.CAT_CODE2
-UNITS = col.UNITS
-DTYPE = dtyp.DTYPE
-STYPE = frq.STYPE
 PASS_PHRASE = 'pass_phrase'
-ACTIVE = 'active'
 PK_NM = pk.PK_NM
 KEY_TYPE = pk.KEY_TYPE
 BY_NAME = pk.BY_COL_NM
 PARAMS = 'params'
-COUNTRY = 'country'
-CREATE_DATE = 'create_date'
 
 # col fields:
 DROP = col.DROP

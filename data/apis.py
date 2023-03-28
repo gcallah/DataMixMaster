@@ -3,8 +3,12 @@ This is our interface to our api data.
 """
 import typing as t
 
+from common.api_consts import (
+    ACTIVE, API_ID, API_NM, API_SUBSET, CAT_CODE, CAT_CODE2,
+    COL_HDR_PATH, COL_HDR_KIND, DATA_PATH, DATA_KIND,
+    DESCR, DOMAIN, DTYPE, PARAMS, STYPE, URL
+)
 from common.constants import SUCCESS
-import common.api_consts as apic
 import common.log as lg
 
 import data.db_connect as dbc
@@ -20,27 +24,7 @@ INVALID_CAT_CODE = -4
 API_COLLECT = 'APIs'
 
 # API fields
-API_ID = 'API_ID'
-API_NM = 'name'
-CAT_CODE = cats.CAT_CODE
-CAT_CODE2 = f'{cats.CAT_CODE}2'
-DTYPE = 'dtype'
-STYPE = 'stype'
-ACTIVE = 'active'
-DESCR = 'descr'
-URL = 'url'
-CITE = 'cite'
-COL_HDR_PATH = 'col_hdr_path'
-COL_HDR_KIND = 'col_hdr_kind'
-DATA_PATH = 'data_path'
-DATA_KIND = 'data_kind'
-COLS = 'cols'
-DOMAIN = apic.DOMAIN
 DOMAIN_TYPE = DOMAIN  # eliminating old domain_type!
-DROP = 'drop'
-RENAME = 'rename'
-PARAMS = 'params'
-SUBSET = 'APIsubset'
 IS_SUBSET_MBR = 1  # marks API a member of an API subset
 
 
@@ -58,7 +42,7 @@ def _get_filters(
     if cat_code:
         filters[CAT_CODE] = cat_code
     if subset_nm:
-        filters[f'{SUBSET}.{subset_nm}'] = IS_SUBSET_MBR
+        filters[f'{API_SUBSET}.{subset_nm}'] = IS_SUBSET_MBR
     return filters
 
 
@@ -226,7 +210,7 @@ TEST_API_FLDS = {
     DATA_KIND: TEST_DATA_KIND,
     URL: TEST_URL,
     PARAMS: TEST_PARAMS,
-    SUBSET: {TEST_SUBSET: IS_SUBSET_MBR},
+    API_SUBSET: {TEST_SUBSET: IS_SUBSET_MBR},
 }
 
 

@@ -24,7 +24,7 @@ def set_access(api_id, client_nm, state):
     """
     return dbc.update_fld(db_nm, apis.API_COLLECT,
                           {apis.API_ID: api_id},
-                          f'{apis.SUBSET}.{client_nm}', state)
+                          f'{apis.API_SUBSET}.{client_nm}', state)
 
 
 def main():

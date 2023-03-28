@@ -55,9 +55,9 @@ API_FLDS = {
     apis.API_NM: lambda api: api[apis.API_NM],
     apis.CAT_CODE: lambda api: api.get(apis.CAT_CODE, ''),
     apis.STYPE: lambda api: api.get(apis.STYPE, ''),
-    KOUKOU_SS: lambda api: api[apis.SUBSET].get(KOUKOU_SS, ''),
-    AFRICA_SS: lambda api: api[apis.SUBSET].get(AFRICA_SS, ''),
-    SFA_SS: lambda api: api[apis.SUBSET].get(SFA_SS, ''),
+    KOUKOU_SS: lambda api: api[apis.API_SUBSET].get(KOUKOU_SS, ''),
+    AFRICA_SS: lambda api: api[apis.API_SUBSET].get(AFRICA_SS, ''),
+    SFA_SS: lambda api: api[apis.API_SUBSET].get(SFA_SS, ''),
 }
 
 
