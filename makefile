@@ -2,23 +2,9 @@
 include common.mk
 
 WEB_BUILD_PUBLIC_URL ?= /static/react
-# "nightly" should be removed from target name:
-nightly_sfa_build: sfa
-
-sfa: FORCE
-	# git submodule init koukou_frontend
-	# git submodule update koukou_frontend
-	REACT_BUILD_DIR="$(SFA_DIR)/static/react" BUILD_VARIANT='sfa' make web_build
-	cd $(SCRIPTS_DIR); make sfa_data
-	cd $(SFA_DIR); make all_local
 
 user_report: FORCE
 	cd $(REPORTS_DIR); make user_report
-
-$(PTML_DIR)/%.ptml: $(MD_DIR)/%.md
-	$(PANDOC) -t html5 <$< >$@
-
-ptml: $(PTMLFILES)
 
 # we MIGHT need sfa_data dependency: test on next guinea pig
 dev_env:  # sfa_data
