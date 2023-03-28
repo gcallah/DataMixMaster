@@ -8,10 +8,10 @@ from unittest.mock import patch
 
 import pytest
 
+from common.api_consts import DATA
 from common.constants import SUCCESS
 from common.utils import is_valid_json
 
-from datasource.data_source import DATA
 import datasource.sources.csv_file as csvf
 
 

@@ -1,6 +1,6 @@
 import pytest
 
-from datasource.data_source import URL
+from common.api_consts import URL
 import datasource.sources.ncei_source as nsrc
 
 
@@ -9,7 +9,6 @@ def test_init_ncei_source():
     assert isinstance(new_nsrc, nsrc.NceiSource)
 
 
-@pytest.mark.skip('Must re-think blank URLs.')
 def test_init_ncei_source_missing_url():
     bad_json = nsrc.good_ncei_json
     del bad_json[URL]

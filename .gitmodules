@@ -7,6 +7,3 @@
 [submodule "web"]
 	path = web
 	url = git@github.com:AthenaKouKou/APIFrontEnd.git
-[submodule "koukou_frontend"]
-	path = koukou_frontend
-	url = git@github.com:AthenaKouKou/APIFrontEnd.git
