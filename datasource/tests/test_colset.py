@@ -19,6 +19,23 @@ def col_set():
     return colset.ColSet([TEST_COL])
 
 
+@pytest.fixture(scope='function')
+def col_set2():
+    """
+    Just created to test the add dunder method.
+    """
+    return colset.ColSet([TEST_COL])
+
+
+def test_add(col_set, col_set2):
+    assert isinstance(col_set + col_set2, colset.ColSet)
+
+
+def test_bad_add(col_set):
+    with pytest.raises(TypeError):
+        col_set + 17
+
+
 def test_get_col_by_nm(col_set):
     assert isinstance(col_set.get_col_by_nm(TEST_NM), col.Col)
 
