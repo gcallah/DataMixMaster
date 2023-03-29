@@ -2,16 +2,17 @@
 This is our class that describes FRED data sources.
 (FRED is the St. Louis Fed's data site.)
 """
-from common.api_consts import NAME, API_SUBSET, CREATOR
-from common.api_consts import API_ID, CITE, COLS, DOMAIN
-from common.api_consts import COL_HDR_PATH, COL_HDR_KIND, URL
-from common.api_consts import DATA_PATH, DATA_KIND, API_KEY_FLD
+from common.api_consts import (
+    API_ID, API_KEY_FLD, API_SUBSET, BY_COL_NM, CREATOR,
+    CITE, COL_HDR_PATH, COL_HDR_KIND, COLS,
+    DATA_PATH, DATA_KIND, DEF_PK_NM, DOMAIN, KEY_TYPE,
+    NAME, PARAMS, PK_NM, URL
+)
 import common.form_filler as ff
 import datasource.data_repos.country_repo as crepo
 import datasource.data_source as dsrc
 import datasource.sources.json_source as jsrc
 from datasource.data_source import SourceColSet
-import datasource.primary_key as pk
 
 
 # A bunch o' constants for FRED:
@@ -41,7 +42,7 @@ class FredSource(jsrc.JsonSource):
         if SERIES_ID in flds:
             return flds[SERIES_ID]
         else:
-            return flds[dsrc.PARAMS][SERIES_ID]
+            return flds[PARAMS][SERIES_ID]
 
     def _defaults(self, flds):
         """
@@ -57,8 +58,8 @@ class FredSource(jsrc.JsonSource):
         self.flds[DATA_PATH] = [FRED_OBSERVATIONS]
         self.flds[DATA_KIND] = FRED_DATA_KIND
         self.flds[API_SUBSET] = dsrc.DEF_API_SUBSET
-        self.flds[pk.PK_NM] = pk.DEF_PK_NM
-        self.flds[pk.KEY_TYPE] = pk.BY_COL_NM
+        self.flds[PK_NM] = DEF_PK_NM
+        self.flds[KEY_TYPE] = BY_COL_NM
 
     def __init__(self, flds):
         """
@@ -71,10 +72,10 @@ class FredSource(jsrc.JsonSource):
                           RT_START: {dsrc.DROP: True}, RT_END: {dsrc.DROP:
                                                                 True}})
         )
-        self.flds[dsrc.PARAMS] = {SERIES_ID: self.flds[SERIES_ID],
-                                  API_KEY_FLD: FRED_API_KEY,
-                                  FILE_TYPE_FLD: FILE_TYPE,
-                                  LIMIT: RECORD_LIMIT}
+        self.flds[PARAMS] = {SERIES_ID: self.flds[SERIES_ID],
+                             API_KEY_FLD: FRED_API_KEY,
+                             FILE_TYPE_FLD: FILE_TYPE,
+                             LIMIT: RECORD_LIMIT}
 
 
 FAKE_FRED_ID = 'YEEGADS67'

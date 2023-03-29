@@ -6,15 +6,13 @@ import typing as t
 from common.api_consts import (
     ACTIVE, API_ID, API_NM, API_SUBSET, CAT_CODE, CAT_CODE2,
     COL_HDR_PATH, COL_HDR_KIND, DATA_PATH, DATA_KIND,
-    DESCR, DOMAIN, DTYPE, PARAMS, STYPE, URL
+    DESCR, DTYPE, PARAMS, STYPE, URL
 )
 from common.constants import SUCCESS
 import common.log as lg
 
 import data.db_connect as dbc
 import data.cats as cats
-
-TIME_SERIES = 'time series'
 
 API_EXISTS = -1
 API_DOESNT_EXIST = -2
@@ -24,7 +22,6 @@ INVALID_CAT_CODE = -4
 API_COLLECT = 'APIs'
 
 # API fields
-DOMAIN_TYPE = DOMAIN  # eliminating old domain_type!
 IS_SUBSET_MBR = 1  # marks API a member of an API subset
 
 

@@ -2,15 +2,13 @@
 """
 The parent of all CSV data sources.
 """
-from common.api_consts import HDR_LINE_NO
+from common.api_consts import (
+    BY_COL_NM, HDR_LINE_NO, KEY_TYPE, PK_FMT, PK_NM
+)
 import common.form_filler as ff
 import common.time_fmts as tfmt
 
 import datasource.data_source as dsrc
-import datasource.primary_key as pk
-
-PK_NM = pk.PK_NM
-PK_FMT = pk.PK_FMT
 
 
 class CsvSource(dsrc.DataSource):
@@ -30,7 +28,7 @@ class CsvSource(dsrc.DataSource):
                 raise TypeError(f'{HDR_LINE_NO} must be an int.')
         else:
             self.flds[HDR_LINE_NO] = 1
-        self.flds[dsrc.KEY_TYPE] = pk.BY_COL_NM
+        self.flds[KEY_TYPE] = BY_COL_NM
 
 
 CSV_FORM = (

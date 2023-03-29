@@ -9,9 +9,11 @@ import json
 
 from common.api_consts import (
     ACTIVE, API_ID, API_SUBSET,
-    CAT_CODE, CAT_CODE2, CITE, COLS,
-    COUNTRY, CREATE_DATE, DATA, DESCR, DTYPE, NAME,
-    STYPE, UNITS, URL
+    CAT_CODE, CAT_CODE2, CITE, COL_TYPE, COLS,
+    COUNTRY, CREATE_DATE, DATA, DESCR,
+    DOMAIN, DROP, DTYPE, NAME,
+    OBJ_ID_NM, PASS_PHRASE, RENAME,
+    STYPE, TIME_SERIES, UNITS, URL
 )
 import common.params as prms
 import common.to_json as tjs
@@ -28,7 +30,6 @@ import datasource.col as col
 import datasource.data_repos.data_repo as repo
 import datasource.data_repos.country_repo as crepo
 import datasource.dtype as dtyp
-import datasource.primary_key as pk
 import datasource.url_loader as uldr
 
 RAND_ID_LEN = 12
@@ -36,25 +37,9 @@ RAND_ID_LEN = 12
 NAME_LEN = 80
 DESCR_LEN = 255
 
-TIME_SERIES = dtyp.TIME_SERIES
-
 A_KNOWN_CAT_CODE = cats.A_KNOWN_CAT_CODE
 DAILY = frq.DAILY
 DOM_DEFAULT = dom.DEFAULT
-
-# fields (since we are using a dictionary for most of them):
-OBJ_ID_NM = '_id'
-PASS_PHRASE = 'pass_phrase'
-PK_NM = pk.PK_NM
-KEY_TYPE = pk.KEY_TYPE
-BY_NAME = pk.BY_COL_NM
-PARAMS = 'params'
-
-# col fields:
-DROP = col.DROP
-RENAME = col.RENAME
-DOMAIN = col.DOMAIN
-COL_TYPE = col.COL_TYPE
 
 # in a col description:
 DICT_POS = 1

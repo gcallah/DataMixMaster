@@ -11,9 +11,12 @@ import json
 import numpy as np
 import pandas as pd
 
+from common.api_consts import (
+    API_ID, BY_COL_NM, DTYPE, KEY_TYPE,
+    MULTI_COL_DATE, PK_FMT, PK_NM, STYPE
+)
 import common.time_fmts as tfmt
 
-from data.apis import API_ID
 import data.freq as frq
 
 import datasource.col as col
@@ -41,18 +44,7 @@ OUTER_JOIN = 'outer'
 PANDAS_TABLE_ORIENT_DATA = 'data'
 INCLUDE_ROW_NAMES = True
 
-# constants dealing with keys:
-KEY_TYPE = pk.KEY_TYPE
-BY_COL_NM = pk.BY_COL_NM
-MULTI_COL_DATE = pk.MULTI_COL_DATE
-NO_OP = pk.NO_OP
-PK_FMT = 'pk_fmt'
-
-DTYPE = dtyp.DTYPE
-STYPE = frq.STYPE
-
 STATS_SEP = '\t'
-
 
 DEF_DF_JSON_ORIENT = 'index'
 # Write constants for the rest of these as needed:
@@ -326,10 +318,8 @@ class DataFrame():
 
     def create_prim_key(self, api_info):
         key_type = api_info.get(KEY_TYPE)
-        if key_type == NO_OP:
-            return
-        elif key_type == BY_COL_NM:
-            pk.pk_by_col_nm(col_nm=api_info.get(pk.PK_NM), df=self.pd_df)
+        if key_type == BY_COL_NM:
+            self.pd_df.set_index(api_info.get(PK_NM), inplace=True)
         elif key_type == MULTI_COL_DATE:
             date_parts = api_info.get(MULTI_COL_DATE_PARTS)
             if not date_parts:

@@ -14,7 +14,9 @@ from typing import List
 import numpy as np
 import typing
 
-from common.api_consts import API_KEY_FLD
+from common.api_consts import (
+    API_KEY_FLD, DTYPE, PARAMS, STYPE
+)
 import common.time_fmts as tfmt
 
 import data.domain as dom
@@ -46,8 +48,6 @@ POSTAL_CODE = 'postal code'
 NAME = 'name'
 DESCR = 'descr'
 TAG = 'tag'
-DTYPE = dtyp.DTYPE
-STYPE = frq.STYPE
 API_RESP_HDRS = 'api_resp_hdrs'
 OUR_HDRS = 'our_hdrs'
 COLS = 'cols'
@@ -59,7 +59,6 @@ SKEW = 'skew'
 KURT = 'kurt'
 MIN_CORR_COLS = 2  # at least two data cols needed for correlation!
 STATS_SEP = dfr.STATS_SEP
-PARAMS = dsrc.PARAMS
 
 # API Fields
 API_COLS = 'cols'

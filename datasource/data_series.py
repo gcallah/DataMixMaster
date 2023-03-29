@@ -5,11 +5,13 @@ from traceback import print_stack
 
 import pandas as pd
 
+from common.api_consts import (
+    TIME_SERIES
+)
 import common.time_fmts as tfmt
 import data.freq as frq
 import datasource.col as col
 import datasource.date_index as di
-import datasource.dtype as dtyp
 import datasource.primary_key as pk
 
 REINDEX_METHOD = 'bfill'
@@ -166,7 +168,7 @@ class DataSeries():
         start = tfmt.beg_period(old_freq.get_unit(), old_freq.get_freq(),
                                 approx_start)
         dt_range = di.DateIndex(start=start, end=end, freq=new_freq)
-        dt_range.set_name(pk.get_default_pk_nm(dtyp.TIME_SERIES, old_freq))
+        dt_range.set_name(pk.get_default_pk_nm(TIME_SERIES, old_freq))
         self.series = pd_series.reindex(dt_range.get_pd_index(),
                                         method=REINDEX_METHOD,
                                         limit=REINDEX_LIMIT)

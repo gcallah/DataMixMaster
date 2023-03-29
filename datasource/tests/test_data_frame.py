@@ -11,12 +11,14 @@ import pytest
 
 import numpy as np
 
+from common.api_consts import (
+    DEF_PK_NM
+)
 import datasource.data_source as dsrc
 import datasource.data_frame as dfr
 import datasource.date_index as di
 import datasource.missing_data as md
 import datasource.multi_col_date as mcd
-import datasource.primary_key as pk
 
 
 """
@@ -243,7 +245,7 @@ def test_multi_col_date_key():
 def test_merge_dframes():
     this_df1 = deepcopy(dfr.TEST_DFR)
     this_df2 = deepcopy(dfr.TEST_DFR)
-    res_df = dfr.merge_dframes(this_df1, this_df2, pk.DEF_PK_NM)
+    res_df = dfr.merge_dframes(this_df1, this_df2, DEF_PK_NM)
     assert isinstance(res_df, dfr.DataFrame)
 
 
