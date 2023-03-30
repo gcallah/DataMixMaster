@@ -333,6 +333,18 @@ def test_get_apis_by_subset():
         assert api_dict[api_id][apis.SUBSET][apis.TEST_SUBSET] == 1
 
 
+# A Mongo ID must be 24 characters:
+BAD_ID = '0' * 24
+
+
+def test_is_not_valid_ed():
+    """
+    Test that we get FORBIDDEN for a bad report / user combo.
+    """
+    resp = TEST_CLIENT.get(f'{ep.IS_VALID_ED_W_NS}?{ep.RPT_ID}={BAD_ID}&{ep.USER}=BadUser')
+    assert resp.status_code == FORBIDDEN
+
+
 def test_save_report():
     """
     Tests saving a report.
@@ -349,8 +361,6 @@ def test_save_report():
 
 GOOD_RPT_QRY = f'api_ids={GOOD_API_ID}'
 GOOD_RPT_EMAIL = 'gcallah@mac.com'
-# A Mongo ID must be 24 characters:
-BAD_ID = '000000000000000000000000'
 
 
 @pytest.fixture(scope='function')

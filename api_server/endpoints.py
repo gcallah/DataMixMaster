@@ -114,7 +114,7 @@ SAVE = 'save'
 DELETE = 'delete'
 FORM = 'form'
 TOKEN = 'pw_reset_token'
-IS_VALID = 'is_valid'
+IS_VALID_ED = 'is_valid_ed'
 RPT_ID = 'rpt_id'
 
 # new rule: the slashes (/) should NEVER be in constants
@@ -195,6 +195,7 @@ SAVE_RPT_W_NS = f'/{REPORT}/{SAVE}'
 RETRIEVE_RPT_W_NS = f'/{REPORT}/{RETRIEVE}'
 RPT_FORM_W_NS = f'/{REPORT}/{FORM}'
 RPT_DESTS_W_NS = f'/{REPORT}/{RPT_DESTS}'
+IS_VALID_ED_W_NS = f'/{REPORT}/{IS_VALID_ED}'
 CATS_W_NS = f'/{API_TYPES}/{CATS}'
 COUNTRIES_W_NS = f'/{API_TYPES}/{COUNTRIES}'
 SERVERS_W_NS = f'/{INFRA}/{SERVERS}'
@@ -211,32 +212,33 @@ ENDPOINTS_MAP = {
     # These first two are being re-considered:
     'QueryForm': '/query/form',
     'APIs': f'/{APIS}',
-    'AddAPI-form': API_FORM_W_NS,
-    'AddAPI-form-list': API_FORM_LIST_W_NS,
-    'CreateAPI': ADD_API_W_NS,
-    'Search': f'/{APISEARCH}',
-    'Categories': CATS_W_NS,
-    'Countries': COUNTRIES_W_NS,
-    'Login': LOGIN_W_NS,
-    'Signup': SIGNUP_W_NS,
     'AuthKey': VALID_KEY_W_NS,
     'AddRecip': ADD_RECIP_W_NS,
-    'ReplaceRecip': REPLACE_RECIPS_W_NS,
+    'AddAPI-form': API_FORM_W_NS,
+    'AddAPI-form-list': API_FORM_LIST_W_NS,
+    'Categories': CATS_W_NS,
+    'Countries': COUNTRIES_W_NS,
+    'CreateAPI': ADD_API_W_NS,
+    'CreateReport': CREATE_RPT_W_NS,
+    'DateRange': DATE_RANGE_W_NS,
+    'DeleteReport': DELETE_RPT_W_NS,
+    'IsValidEditor': IS_VALID_ED_W_NS,
+    'Login': LOGIN_W_NS,
     'ListRecips': LIST_RECIP_W_NS,
+    'ListReports': LIST_RPT_W_NS,
+    'MissingData': f'{MISSING_DATA_W_NS}/{MAP}',
+    'ReplaceRecip': REPLACE_RECIPS_W_NS,
     'RptDests': f'{RPT_DESTS_W_NS}/{LIST}',
     'RptDestsAuthList': f'{RPT_DESTS_W_NS}/{AUTH_USERS}/{LIST}',
     'ResetTok': PW_RESET_TOK_W_NS,
     'ResetPW': RESET_PW_W_NS,
-    'STypes': f'{STYPES_W_NS}/{MAP}',
-    'MissingData': f'{MISSING_DATA_W_NS}/{MAP}',
-    'CreateReport': CREATE_RPT_W_NS,
-    'DeleteReport': DELETE_RPT_W_NS,
-    'ListReports': LIST_RPT_W_NS,
     'ReportForm': RPT_FORM_W_NS,
-    'DateRange': DATE_RANGE_W_NS,
     'RetrieveReport': RETRIEVE_RPT_W_NS,
     'SaveReport': SAVE_RPT_W_NS,
+    'Search': f'/{APISEARCH}',
     'ServerMap': f'{SERVERS_W_NS}/{MAP}',
+    'Signup': SIGNUP_W_NS,
+    'STypes': f'{STYPES_W_NS}/{MAP}',
 }
 
 # The following is for our tests... don't put an endpoint
@@ -1111,7 +1113,7 @@ class RetrieveReport(Resource):
         return ret
 
 
-@report.route(f'/{IS_VALID}')
+@report.route(f'/{IS_VALID_ED}')
 class IsValidEditor(Resource):
     """
     Can user edit rpt_id?
