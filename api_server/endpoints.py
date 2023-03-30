@@ -222,7 +222,7 @@ ENDPOINTS_MAP = {
     'CreateReport': CREATE_RPT_W_NS,
     'DateRange': DATE_RANGE_W_NS,
     'DeleteReport': DELETE_RPT_W_NS,
-    'IsValidEditor': IS_VALID_ED_W_NS,
+    'ValidEditor': IS_VALID_ED_W_NS,
     'Login': LOGIN_W_NS,
     'ListRecips': LIST_RECIP_W_NS,
     'ListReports': LIST_RPT_W_NS,
