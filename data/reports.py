@@ -150,7 +150,15 @@ def rpt_exists(rpt_id: str):
 
 
 def is_valid_editor(rpt_id: str, user: str) -> bool:
-    pass
+    """
+    For now, only the creator of a report may edit it.
+    But someday, we may record teams of users who can edit a report.
+    """
+    rpt = fetch_rpt(rpt_id)
+    if rpt:
+        return rpt[USER] == user
+    else:
+        return False
 
 
 """

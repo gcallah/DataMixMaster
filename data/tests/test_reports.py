@@ -90,7 +90,11 @@ def add_rpt():
 
 
 def test_is_valid_editor(a_rpt):
-    assert True  # rpts.is_valid_editor(rpt_id, GOOD_USER)
+    assert rpts.is_valid_editor(a_rpt, GOOD_USER)
+
+
+def test_is_not_valid_editor(a_rpt):
+    assert not rpts.is_valid_editor(a_rpt, BAD_USER)
 
 
 def test_get_rpt_fields(sample_sects):
