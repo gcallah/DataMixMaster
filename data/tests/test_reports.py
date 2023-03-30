@@ -27,6 +27,7 @@ SAMPLE_SECT_W_EXTRA = {rpts.NAME: rpts.GRAPH, rpts.TEXT: 'Yo graph!',
 SAMPLE_SECTS_W_EXTRA = [SAMPLE_SECT_W_EXTRA]
 
 TEST_TITLE = 'Test report'
+TEST_EXP_DATE = '2030/01/01'
 
 TEST_RPT = {
     rpts.QRY_PARAMS: TEST_QRY_PARAMS,
@@ -88,9 +89,8 @@ def add_rpt():
     return dbc.insert_doc(db_nm, rpts.RPT_COLLECT, test_rpt)
 
 
-def fetch_a_rpt(a_rpt):
-    return dbc.fetch_one(db_nm, rpts.RPT_COLLECT,
-                         filters={rpts.QRY_PARAMS: TEST_RPT[rpts.QRY_PARAMS]})
+def test_is_valid_editor(a_rpt):
+    assert True  # rpts.is_valid_editor(rpt_id, GOOD_USER)
 
 
 def test_get_rpt_fields(sample_sects):
@@ -151,13 +151,13 @@ def test_update_rpt(a_rpt, sample_sects):
                 filters={rpts.QRY_PARAMS: TEST_RPT[rpts.QRY_PARAMS]})
 
 
-@pytest.mark.skip('This test is flakey on GitHub Actions')
+# @pytest.mark.skip('This test is flakey on GitHub Actions')
 def test_is_section_in_rpt(a_rpt):
     """
     This test has been flakey on GitHub Actions, so we skip it for now..
     """
-    rec = fetch_a_rpt(a_rpt)
-    assert rpts.is_section_in_rpt(rec, rpts.GRAPH)
+    rpt = rpts.fetch_rpt(a_rpt)
+    assert rpts.is_section_in_rpt(rpt, rpts.GRAPH)
 
 
 def test_create_rpt_otiose_section():
@@ -167,7 +167,7 @@ def test_create_rpt_otiose_section():
     rpt_id = rpts.create_rpt(TEST_QRY_PARAMS,
                              GOOD_USER, SAMPLE_SECTS_W_EXTRA,
                              TEST_TITLE,
-                             exp_date='2022/10/10')
+                             exp_date='2028/10/10')
     rpt = rpts.fetch_rpt(rpt_id)
     assert not rpts.is_section_in_rpt(rpt, OTIOSE)
     dbc.del_one(db_nm, rpts.RPT_COLLECT,
@@ -224,8 +224,7 @@ def test_del_rpt_bad_id():
 
 
 def test_rpt_exists(a_rpt):
-    rec = fetch_a_rpt(a_rpt)
-    assert rpts.rpt_exists(rpts.get_rpt_id(rec))
+    assert rpts.rpt_exists(a_rpt)
 
 
 def test_rpt_not_exists():

@@ -149,6 +149,10 @@ def rpt_exists(rpt_id: str):
     return fetch_rpt(rpt_id) is not None
 
 
+def is_valid_editor(rpt_id: str, user: str) -> bool:
+    pass
+
+
 """
 The class RptSections will deal with recording the order and selection status
 of the various sections of a report (e.g., graph, data, stats, etc.).
