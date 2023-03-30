@@ -114,6 +114,8 @@ SAVE = 'save'
 DELETE = 'delete'
 FORM = 'form'
 TOKEN = 'pw_reset_token'
+IS_VALID = 'is_valid'
+RPT_ID = 'rpt_id'
 
 # new rule: the slashes (/) should NEVER be in constants
 # unless the constant is a cat of two constants and needs the slash
@@ -766,7 +768,6 @@ class AddNewDataSource(Resource):
     Add a new data source to the db.
     """
     @api.response(HTTPStatus.OK, 'Success')
-    @api.response(HTTPStatus.FORBIDDEN, 'Forbidden')
     @api.response(HTTPStatus.NOT_ACCEPTABLE, 'Not acceptable')
     @api.expect(NEW_DS_FLDS)
     def put(self, source):
@@ -783,9 +784,8 @@ class AddNewDataSource(Resource):
             raise wz.NotAcceptable(f'Data source initialization error: {err=}')
         # to_db should be wrapped into repo code!
         try:
-            # temporarily use hard-coded email until frontend can send it
             ret = new_dsrc.to_db(pass_phrase=jdata[PASS_PHRASE],
-                                 user=jdata.get(USER, 'gcallah@mac.com'))
+                                 user=jdata.get(USER, ''))
             if ret is None:
                 raise wz.NotAcceptable(f'Data for {source} was not accepted.')
         except ValueError as e:
@@ -1109,6 +1109,22 @@ class RetrieveReport(Resource):
                rpts.USER_COLS: rpt_specs.get(rpts.USER_COLS),
                RPT_DATA: ret_data, }
         return ret
+
+
+@report.route(f'/{IS_VALID}')
+class IsValidEditor(Resource):
+    """
+    Can user edit rpt_id?
+    """
+    @api.response(HTTPStatus.OK, 'Success')
+    @api.response(HTTPStatus.FORBIDDEN, 'Forbidden')
+    @api.doc(params={RPT_ID: 'Report ID',
+                     USER: 'User ID'})
+    def get(self):
+        args = acmn.get_args_from_req(request)
+        if not rpts.is_valid_editor(args[RPT_ID], args[USER]):
+            raise wz.Forbidden(f'{args[USER]} cannot edit this report.')
+        return 'Valid editor'
 
 
 @report.route(f'/{RPT_DESTS}/{LIST}')
