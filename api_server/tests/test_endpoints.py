@@ -13,6 +13,7 @@ import csv
 import random
 from io import StringIO
 
+from unittest.mock import patch
 import pytest
 from flask import Request
 
@@ -34,13 +35,10 @@ import datasource.missing_data as md
 import api_server.endpoints as ep
 import user_auth as ua
 
-NON_EXISTENT_API = -1
-
 TEST_CLIENT = ep.app.test_client()
 
-TRAVIS = os.environ.get('TRAVIS', False)
-
-GOOD_API_ID = 201
+GOOD_API_ID = '201'
+BAD_API_ID = 'AVeryVeryBadAPIID!'
 
 
 def gen_email():
@@ -213,8 +211,10 @@ def test_apis_summary_list():
 def test_api_not_found():
     """
     Check if user selected API that doesn't exist raises an error.
+    Right now, we are raising 503, but we probably want to make that
+    404... so let's just test not OK for now!
     """
-    result = TEST_CLIENT.get(f'{ep.CREATE_RPT_W_NS}?{API_IDS}={NON_EXISTENT_API}')
+    result = TEST_CLIENT.get(f'{ep.CREATE_RPT_W_NS}?{API_IDS}={BAD_API_ID}')
     assert result.status_code != OK
 
 
@@ -391,7 +391,8 @@ def test_is_not_valid_ed():
     assert resp.status_code == FORBIDDEN
 
 
-def test_save_report():
+@patch("data.reports.create_rpt", return_value=True)
+def test_save_report(mock_create_rpt):
     """
     Tests saving a report.
     """
@@ -403,6 +404,21 @@ def test_save_report():
     }
     resp = TEST_CLIENT.post(ep.SAVE_RPT_W_NS, json=rpt_flds)
     assert resp.status_code == OK
+
+
+@patch("data.reports.create_rpt", side_effect=ValueError())
+def test_save_report_bad_id(mock_create_rpt):
+    """
+    Tests saving a report.
+    """
+    rpt_flds = {
+        rpts.USER: 'gcallah@mac.com',
+        rpts.QRY_PARAMS: f'api_ids={BAD_API_ID}',
+        rpts.RPT_TITLE: 'Test title',
+        rpts.SECTIONS: rpts.GOOD_SECTIONS
+    }
+    resp = TEST_CLIENT.post(ep.SAVE_RPT_W_NS, json=rpt_flds)
+    assert resp.status_code == NOT_ACCEPTABLE
 
 
 GOOD_RPT_QRY = f'api_ids={GOOD_API_ID}'
