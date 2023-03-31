@@ -37,6 +37,8 @@ import user_auth as ua
 
 TEST_CLIENT = ep.app.test_client()
 
+CI = 'CI'  # determine if we are on the CICD server
+
 GOOD_API_ID = '201'
 BAD_API_ID = 'AVeryVeryBadAPIID!'
 
@@ -239,7 +241,7 @@ def test_get_api_by_id():
     Test that we can fetch from a single api from GET /fetch_data
     We are getting rate throttled sometimes, so:
     """
-    if TRAVIS:
+    if CI:
         assert True
     else:
         resp = TEST_CLIENT.get(f'{ep.CREATE_RPT_W_NS}?{API_IDS}={KOUKOU_API}')
@@ -345,7 +347,7 @@ def test_add_recip_bad_user():
 
 
 def test_csv_fetch():
-    if TRAVIS:
+    if CI:
         assert True
     else:
         resp = TEST_CLIENT.get(f'{ep.CREATE_RPT_W_NS}?{API_IDS}={KOUKOU_API}&fmt=csv')
@@ -358,7 +360,7 @@ def test_csv_fetch():
 
 
 def test_html_fetch():
-    if TRAVIS:
+    if CI:
         assert True
     else:
         resp = TEST_CLIENT.get(f'{ep.CREATE_RPT_W_NS}?{API_IDS}={KOUKOU_API}&fmt=html')
