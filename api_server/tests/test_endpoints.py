@@ -16,6 +16,7 @@ from io import StringIO
 import pytest
 from flask import Request
 
+from common.api_consts import API_SUBSET
 import common.time_fmts as tfmt
 from common.params import API_IDS, KOUKOU_API, START_DATE, END_DATE
 
@@ -40,6 +41,53 @@ TEST_CLIENT = ep.app.test_client()
 TRAVIS = os.environ.get('TRAVIS', False)
 
 GOOD_API_ID = 201
+
+
+def gen_email():
+    return f'name{str(random.randint(0, BIG_INT))}@erols.com'
+
+
+def signup_w_email(email=None):
+    args = copy.deepcopy(ep.SAMPLE_SIGNUP_FLDS)
+    args[ep.EMAIL] = gen_email() if not email else email
+    return args
+
+
+@pytest.fixture(scope='function')
+def temp_rpt():
+    """
+    Creates a saved report for a test, and then
+    deletes it.
+    """
+    rpt_id = rpts.create_rpt(GOOD_RPT_QRY, GOOD_RPT_EMAIL, rpts.GOOD_SECTIONS,
+                             rpt_title='Test title!')
+    yield rpt_id
+    rpts.del_rpt(rpt_id)
+
+
+@pytest.fixture(scope='function')
+def a_rpt():
+    """
+    Creates a saved report for a test.
+    Useful for testing deletion endpoint.
+    """
+    rpt_id = rpts.create_rpt(GOOD_RPT_QRY, GOOD_RPT_EMAIL, rpts.GOOD_SECTIONS,
+                             rpt_title='Test title!')
+    return rpt_id
+
+
+@pytest.fixture
+def a_user_email():
+    """
+    Creates a user and returns the user's email.
+    """
+    args = signup_w_email()
+    ep.signup(args[ep.EMAIL], args[ep.PASSWORD], args[ep.FIRST_NAME],
+              args[ep.LAST_NAME], args.get(ep.ORG))
+    yield args[ep.EMAIL]
+    usr.del_user(args[ep.EMAIL])
+
+another_user_email = a_user_email
 
 
 def test_hello_get():
@@ -320,8 +368,6 @@ def test_html_fetch():
         parser.parse(resp.get_data())
 
 
-@pytest.mark.skip("We have to handle the fact the mongo object IDs "
-                  + "are not JSON serializable.")
 def test_get_apis_by_subset():
     """
     Test that we can fetch APIs that belong to a subset.
@@ -330,7 +376,7 @@ def test_get_apis_by_subset():
     api_dict = resp.get_json()
     assert len(api_dict) > 0
     for api_id in api_dict:
-        assert api_dict[api_id][apis.SUBSET][apis.TEST_SUBSET] == 1
+        assert api_dict[api_id][API_SUBSET][apis.TEST_SUBSET] == 1
 
 
 # A Mongo ID must be 24 characters:
@@ -361,29 +407,6 @@ def test_save_report():
 
 GOOD_RPT_QRY = f'api_ids={GOOD_API_ID}'
 GOOD_RPT_EMAIL = 'gcallah@mac.com'
-
-
-@pytest.fixture(scope='function')
-def temp_rpt():
-    """
-    Creates a saved report for a test, and then
-    deletes it.
-    """
-    rpt_id = rpts.create_rpt(GOOD_RPT_QRY, GOOD_RPT_EMAIL, rpts.GOOD_SECTIONS,
-                             rpt_title='Test title!')
-    yield rpt_id
-    rpts.del_rpt(rpt_id)
-
-
-@pytest.fixture(scope='function')
-def a_rpt():
-    """
-    Creates a saved report for a test.
-    Useful for testing deletion endpoint.
-    """
-    rpt_id = rpts.create_rpt(GOOD_RPT_QRY, GOOD_RPT_EMAIL, rpts.GOOD_SECTIONS,
-                             rpt_title='Test title!')
-    return rpt_id
 
 
 def test_retrieve_report(temp_rpt):
@@ -425,35 +448,11 @@ BIG_INT = 1000000000
 
 def test_404():
     """
-    Tests that we properly return a 404 status code if a url we don't support
-    was called.
+    Tests that we properly return a 404 status code if a url we don't use
+    is invoked.
     """
     resp = TEST_CLIENT.get('/aCrazyURLWeWouldNeverUseForOurSite')
     assert resp.status_code == NOT_FOUND
-
-
-def gen_email():
-    return f'name{str(random.randint(0, BIG_INT))}@erols.com'
-
-
-def signup_w_email(email=None):
-    args = copy.deepcopy(ep.SAMPLE_SIGNUP_FLDS)
-    args[ep.EMAIL] = gen_email() if not email else email
-    return args
-
-
-@pytest.fixture
-def a_user_email():
-    """
-    Creates a user and returns the user's email.
-    We should add code to delete the user after they are
-    used in a test!
-    """
-    args = signup_w_email()
-    ep.signup(args[ep.EMAIL], args[ep.PASSWORD], args[ep.FIRST_NAME],
-              args[ep.LAST_NAME], args.get(ep.ORG))
-    yield args[ep.EMAIL]
-    usr.del_user(args[ep.EMAIL])
 
 
 def test_signup():
@@ -565,17 +564,16 @@ def test_pw_reset_bad_token(a_user_email):
     assert resp.status_code == NOT_ACCEPTABLE
 
 
-@pytest.mark.skip('Must figure out howe to do this with fixtures.')
-def test_pw_reset_other_token():
+def test_pw_reset_other_token(a_user_email, another_user_email):
     """
-    Tests if a password reset request with an different users reset token fails
+    Tests if a password reset request with a different users reset token fails
     """
-    email = create_user()
-    email2 = create_user()
-    tok = ua.create_pw_reset_token(email)
+    email1 = a_user_email
+    email2 = another_user_email
+    tok = ua.create_pw_reset_token(email1)
     tok2 = ua.create_pw_reset_token(email2)
     reset_flds = {
-        ep.USER_ID : email,
+        ep.USER_ID : email1,
         ep.NEW_PW : 'test',
         ep.PW_RESET_TOK : tok2,
     }
