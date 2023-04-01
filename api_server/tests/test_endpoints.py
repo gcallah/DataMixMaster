@@ -4,7 +4,6 @@
 This file contains the tests for our app's endpoints.
 """
 import copy
-import os
 from http import HTTPStatus
 from http.client import OK, NOT_FOUND, FORBIDDEN, NOT_ACCEPTABLE, BAD_REQUEST
 from http.client import CONFLICT
@@ -18,19 +17,20 @@ import pytest
 from flask import Request
 
 from common.api_consts import API_SUBSET
+from common.constants import DB_ID_LEN
 import common.time_fmts as tfmt
 from common.params import API_IDS, KOUKOU_API, START_DATE, END_DATE
 
 import data.apis as apis
-import data.data_fmts as dfmt
 import data.freq as frq
 import data.reports as rpts
 import data.servers as svr
-import data.time_series as ts
 import data.users as usr
 
 import datasource.data_repos.data_source_repo as dsrc_repo
 import datasource.missing_data as md
+
+from report.data_set import TEST_DS1
 
 import api_server.endpoints as ep
 import user_auth as ua
@@ -39,8 +39,10 @@ TEST_CLIENT = ep.app.test_client()
 
 CI = 'CI'  # determine if we are on the CICD server
 
-GOOD_API_ID = '201'
+GOOD_API_ID = '1201'
 BAD_API_ID = 'AVeryVeryBadAPIID!'
+
+TEST_RPT_ID = '1' * DB_ID_LEN
 
 
 def gen_email():
@@ -56,8 +58,7 @@ def signup_w_email(email=None):
 @pytest.fixture(scope='function')
 def temp_rpt():
     """
-    Creates a saved report for a test, and then
-    deletes it.
+    Creates a saved report for a test, and then deletes it.
     """
     rpt_id = rpts.create_rpt(GOOD_RPT_QRY, GOOD_RPT_EMAIL, rpts.GOOD_SECTIONS,
                              rpt_title='Test title!')
@@ -86,6 +87,7 @@ def a_user_email():
               args[ep.LAST_NAME], args.get(ep.ORG))
     yield args[ep.EMAIL]
     usr.del_user(args[ep.EMAIL])
+
 
 another_user_email = a_user_email
 
@@ -179,7 +181,8 @@ def test_freqs_map_w_1_freq():
     """
     If we have one ID, only that data set's freq should be included.
     """
-    resp_json = TEST_CLIENT.get(f'{STYPE_MAP_EP}?api_ids={YEARLY_DS}').get_json()
+    resp_json = (
+        TEST_CLIENT.get(f'{STYPE_MAP_EP}?api_ids={YEARLY_DS}').get_json())
     for freq in resp_json[ep.STYPE_MAP]:
         assert freq == dsrc_repo.get_ds_freq(YEARLY_DS)
 
@@ -195,7 +198,8 @@ def test_freqs_map_w_many_freqs():
         correct_freqs.append(dsrc_repo.get_ds_freq(ds_id))
         ds_id_str += f'{ds_id},'
 
-    resp_json = TEST_CLIENT.get(f'{STYPE_MAP_EP}?api_ids={ds_id_str}').get_json()
+    resp_json = (
+        TEST_CLIENT.get(f'{STYPE_MAP_EP}?api_ids={ds_id_str}').get_json())
     for freq in resp_json[ep.STYPE_MAP]:
         assert freq in correct_freqs
 
@@ -321,7 +325,7 @@ def test_list_recips():
         ep.USER_ID: 'gcallah@mac.com',
         ep.RECIP_EMAIL: 'fred@sunsetpark.com',
     }
-    resp = TEST_CLIENT.post(ep.ADD_RECIP_W_NS, json=add_flds)
+    TEST_CLIENT.post(ep.ADD_RECIP_W_NS, json=add_flds)
     resp2 = TEST_CLIENT.get(f'{ep.LIST_RECIP_W_NS}/{add_flds[ep.USER_ID]}')
     assert resp2.status_code == OK
 
@@ -350,7 +354,8 @@ def test_csv_fetch():
     if CI:
         assert True
     else:
-        resp = TEST_CLIENT.get(f'{ep.CREATE_RPT_W_NS}?{API_IDS}={KOUKOU_API}&fmt=csv')
+        resp = TEST_CLIENT.get(
+            f'{ep.CREATE_RPT_W_NS}?{API_IDS}={KOUKOU_API}&fmt=csv')
         assert resp.status_code == OK
         f = StringIO(str(resp.get_data()))
         # let's try to run it through the csv reader:
@@ -363,10 +368,11 @@ def test_html_fetch():
     if CI:
         assert True
     else:
-        resp = TEST_CLIENT.get(f'{ep.CREATE_RPT_W_NS}?{API_IDS}={KOUKOU_API}&fmt=html')
+        resp = TEST_CLIENT.get(
+            f'{ep.CREATE_RPT_W_NS}?{API_IDS}={KOUKOU_API}&fmt=html')
         assert resp.status_code == OK
         parser = html5lib.HTMLParser(strict=True)
-        # The parser will raise an exception for bad HTML, no need for assertion.
+        # The parser will raise an exception for bad HTML.
         parser.parse(resp.get_data())
 
 
@@ -389,26 +395,29 @@ def test_is_not_valid_ed():
     """
     Test that we get FORBIDDEN for a bad report / user combo.
     """
-    resp = TEST_CLIENT.get(f'{ep.IS_VALID_ED_W_NS}?{ep.RPT_ID}={BAD_ID}&{ep.USER}=BadUser')
+    resp = TEST_CLIENT.get(
+        f'{ep.IS_VALID_ED_W_NS}?{ep.RPT_ID}={BAD_ID}&{ep.USER}=BadUser')
     assert resp.status_code == FORBIDDEN
 
 
-@patch("data.reports.create_rpt", return_value=True)
+GOOD_RPT_DICT = {
+    rpts.USER: 'gcallah@mac.com',
+    rpts.QRY_PARAMS: f'api_ids={GOOD_API_ID}',
+    rpts.RPT_TITLE: 'Test title',
+    rpts.SECTIONS: rpts.GOOD_SECTIONS
+}
+
+
+@patch("data.reports.create_rpt", return_value=True, auto_spec=True)
 def test_save_report(mock_create_rpt):
     """
     Tests saving a report.
     """
-    rpt_flds = {
-        rpts.USER: 'gcallah@mac.com',
-        rpts.QRY_PARAMS: f'api_ids={GOOD_API_ID}',
-        rpts.RPT_TITLE: 'Test title',
-        rpts.SECTIONS: rpts.GOOD_SECTIONS
-    }
-    resp = TEST_CLIENT.post(ep.SAVE_RPT_W_NS, json=rpt_flds)
+    resp = TEST_CLIENT.post(ep.SAVE_RPT_W_NS, json=GOOD_RPT_DICT)
     assert resp.status_code == OK
 
 
-@patch("data.reports.create_rpt", side_effect=ValueError())
+@patch("data.reports.create_rpt", side_effect=ValueError(), auto_spec=True)
 def test_save_report_bad_id(mock_create_rpt):
     """
     Tests saving a report.
@@ -427,7 +436,9 @@ GOOD_RPT_QRY = f'api_ids={GOOD_API_ID}'
 GOOD_RPT_EMAIL = 'gcallah@mac.com'
 
 
-def test_retrieve_report(temp_rpt):
+@patch("data.reports.fetch_rpt", return_value=GOOD_RPT_DICT)
+@patch("api_server.run_query.get_ret_data", return_value=TEST_DS1)
+def test_retrieve_report(mock_fetch_rpt, mock_get_ret_data):
     """
     Can we successfully retrieve a report we have saved?
     """
@@ -437,7 +448,7 @@ def test_retrieve_report(temp_rpt):
 
 def test_retrieve_report_bad_id():
     """
-    Can we successfully retrieve a report we have saved?
+    Do we get the right status code if the report doesn't exist?
     """
     resp = TEST_CLIENT.get(f'{ep.RETRIEVE_RPT_W_NS}/{BAD_ID}')
     assert resp.status_code == NOT_FOUND
@@ -544,9 +555,9 @@ def test_pw_reset_ok(a_user_email):
     email = a_user_email
     tok = ua.create_pw_reset_token(email)
     reset_flds = {
-        ep.USER_ID : email,
-        ep.NEW_PW : 'test',
-        ep.PW_RESET_TOK : tok,
+        ep.USER_ID: email,
+        ep.NEW_PW: 'test',
+        ep.PW_RESET_TOK: tok,
     }
     resp = TEST_CLIENT.patch(ep.RESET_PW_W_NS, json=reset_flds)
     assert resp.status_code == OK
@@ -559,9 +570,9 @@ def test_pw_reset_bad_email(a_user_email):
     email = a_user_email
     tok = ua.create_pw_reset_token(email)
     reset_flds = {
-        ep.USER_ID : 'invalid email',
-        ep.NEW_PW : 'test',
-        ep.PW_RESET_TOK : tok,
+        ep.USER_ID: 'invalid email',
+        ep.NEW_PW: 'test',
+        ep.PW_RESET_TOK: tok,
     }
     resp = TEST_CLIENT.patch(ep.RESET_PW_W_NS, json=reset_flds)
     assert resp.status_code == NOT_ACCEPTABLE
@@ -572,11 +583,11 @@ def test_pw_reset_bad_token(a_user_email):
     Tests if a password reset request with an invalid email fails
     """
     email = a_user_email
-    tok = ua.create_pw_reset_token(email)
+    ua.create_pw_reset_token(email)
     reset_flds = {
-        ep.USER_ID : email,
-        ep.NEW_PW : 'test',
-        ep.PW_RESET_TOK : 'invalid_token',
+        ep.USER_ID: email,
+        ep.NEW_PW: 'test',
+        ep.PW_RESET_TOK: 'invalid_token',
     }
     resp = TEST_CLIENT.patch(ep.RESET_PW_W_NS, json=reset_flds)
     assert resp.status_code == NOT_ACCEPTABLE
@@ -588,12 +599,12 @@ def test_pw_reset_other_token(a_user_email, another_user_email):
     """
     email1 = a_user_email
     email2 = another_user_email
-    tok = ua.create_pw_reset_token(email1)
+    ua.create_pw_reset_token(email1)
     tok2 = ua.create_pw_reset_token(email2)
     reset_flds = {
-        ep.USER_ID : email1,
-        ep.NEW_PW : 'test',
-        ep.PW_RESET_TOK : tok2,
+        ep.USER_ID: email1,
+        ep.NEW_PW: 'test',
+        ep.PW_RESET_TOK: tok2,
     }
     resp = TEST_CLIENT.patch(ep.RESET_PW_W_NS, json=reset_flds)
     assert resp.status_code == NOT_ACCEPTABLE
@@ -601,10 +612,10 @@ def test_pw_reset_other_token(a_user_email, another_user_email):
 
 def test_get_req_headers():
     """
-    Tests if get_req_headers returns a dictionary of header values 
+    Tests if get_req_headers returns a dictionary of header values
     """
     request = Request({})
-    test_headers = {'test1' : 'test1', 'test2' : 'test2'}
+    test_headers = {'test1': 'test1', 'test2': 'test2'}
     request.headers = test_headers
     assert ep.get_req_headers(request) == test_headers
 
@@ -624,13 +635,9 @@ def test_valid_key(a_user_email):
 
 def test_missing_valid_key(a_user_email):
     """
-    Tests if the sending a request to key validation without a key in the header returns the
-    proper error.
+    Tests if the sending a request to key validation without a key
+    in the header returns UNAUTHORIZED
     """
-    login_flds = {
-        ep.EMAIL: a_user_email,
-        ep.PASSWORD: ep.SAMPLE_PASSWORD,
-    }
     resp = TEST_CLIENT.get(ep.VALID_KEY_W_NS)
     assert resp.status_code == HTTPStatus.UNAUTHORIZED
 
@@ -639,10 +646,6 @@ def test_invalid_key(a_user_email):
     """
     Tests if the auth_key returned from a login returns a valid key
     """
-    login_flds = {
-        ep.EMAIL: a_user_email,
-        ep.PASSWORD: ep.SAMPLE_PASSWORD,
-    }
     auth_key = {'Auth-Key': 'invalid_key'}
     resp = TEST_CLIENT.get(ep.VALID_KEY_W_NS, headers=auth_key)
     assert resp.status_code == HTTPStatus.UNAUTHORIZED
