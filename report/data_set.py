@@ -352,15 +352,17 @@ class DataSet(object):
     def get_sort_order(self):
         return self.order
 
-    def prep_for_delivery(self, order=sord.get_def_order()):
+    def set_sort_order(self, order):
+        self.order = order
+        self.sort(order)
+
+    def prep_for_delivery(self):
         """
         The intention here is to have a method that does any last
         moment preparation before the DataSet is "sent off" to a
         client. Right now, that means getting the stats and getting
         the sort order correct.
         """
-        self.order = order
-        self.sort(order)
         self.calc_stats()
         self.calc_corrs()
         self.calc_var()

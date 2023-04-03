@@ -43,7 +43,7 @@ def handle_fetch_req(args: dict):
     """
     dset = get_ret_data(args)
     return _fmt_ds_resp(dset,
-                        fmt=_get_resp_format(args),
+                        fmt=args.get(FMT, rpt.JSON),
                         page=is_true(args.get(PAGE, 'true')))
 
 
@@ -53,7 +53,7 @@ def _set_date_range(dset, start_date, end_date):
 
 
 def _set_sort_order(dset, sort_order):
-    pass
+    dset.set_sort_order(sort_order)
 
 
 def get_ret_data(args: dict):
@@ -62,19 +62,16 @@ def get_ret_data(args: dict):
     dset.set_name(args.get(TITLE, dset.get_name()))
     dset.set_params(args)
     _set_date_range(dset, args.get(START_DATE), args.get(END_DATE))
-    sort_order = args.get(SORT, sord.get_def_order())
-    dset.prep_for_delivery(order=sort_order)
+    _set_sort_order(dset, args.get(SORT, sord.get_def_order()))
+    dset.prep_for_delivery()
     return dset
-
-
-def _get_resp_format(args):
-    fmt = args.get(FMT, rpt.JSON)
-    return fmt
 
 
 def _fmt_ds_resp(ds: ds.DataSet, fmt: str, page: bool, sort=True) -> Response:
     """
     Returns DataSet in Flask Response according to the prescribed format.
+    ERROR: this module should NOT have to know about Flask!
+    But we'll sort this out later; right now, let's just get it tested.
     """
     fmtd_ds = rpt.convert(dset=ds, fmt=fmt, sort=sort, page=page)
     resp = make_response(fmtd_ds)

@@ -4,7 +4,7 @@ import pytest
 
 import api_server.run_query as rq
 
-from datasource.sort_order import ASC
+from datasource.sort_order import DESC
 
 from report.data_set import TEST_DS1
 
@@ -25,5 +25,5 @@ def test_set_date_range(a_dset):
 
 
 def test_set_sort_order(a_dset):
-    rq._set_sort_order(a_dset, ASC)
-    assert a_dset.get_sort_order() == ASC
+    rq._set_sort_order(a_dset, DESC)
+    assert a_dset.get_sort_order() == DESC
