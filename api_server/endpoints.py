@@ -11,7 +11,7 @@ import os
 from http import HTTPStatus
 
 from flask import (
-    Flask, request, make_response, redirect,
+    Flask, request, make_response, redirect, Response
 )
 from flask_cors import CORS
 import flask_restx as frx
@@ -50,6 +50,7 @@ import datasource.missing_data as md
 import datasource.sort_order as sord
 
 import report.data_set as ds
+import report.rpt as rpt
 import report.rpt_params as rparam
 
 import api_server.run_query as rq
@@ -976,6 +977,31 @@ class ListReports(Resource):
         return {RPT_LIST_STR: reports}
 
 
+def json_resp(resp, ds) -> Response:
+    resp.mimetype = 'application/json'
+    return resp
+
+
+def csv_resp(resp, ds) -> Response:
+    resp.mimetype = 'text/csv'
+    resp.headers['Content-Disposition'] = \
+        f'attachment; filename={ds.name}.csv'
+    return resp
+
+
+def html_resp(resp, ds) -> Response:
+    resp.mimetype = 'text/html'
+    return resp
+
+
+RESP_META = {
+    rpt.JSON: json_resp,
+    rpt.CSV: csv_resp,
+    rpt.HTML: html_resp,
+    rpt.PTML: html_resp,
+}
+
+
 @report.route(f'/{CREATE}')
 class CreateReport(Resource):
     """
@@ -1006,7 +1032,10 @@ class CreateReport(Resource):
         try:
             args = acmn.get_args_from_req(request)
             qrys.add_query(args)
-            return rq.handle_fetch_req(args)
+            dset = rq.handle_fetch_req(args)
+            resp = make_response(dset)
+            fmt = args.get(FMT, rpt.JSON)
+            return RESP_META[fmt](resp, dset)
         except Exception as e:  # probably external API down or somefin'
             raise wz.ServiceUnavailable('This data is '
                                         + 'temporarily unavailable:'
@@ -1169,6 +1198,23 @@ class ReportForm(Resource):
         Get the form needed to generate a report.
         """
         return {RPT_FORM: rparam.get_rpt_params()}
+
+
+def json_resp(resp, ds) -> Response:
+    resp.mimetype = 'application/json'
+    return resp
+
+
+def csv_resp(resp, ds) -> Response:
+    resp.mimetype = 'text/csv'
+    resp.headers['Content-Disposition'] = \
+        f'attachment; filename={ds.name}.csv'
+    return resp
+
+
+def html_resp(resp, ds) -> Response:
+    resp.mimetype = 'text/html'
+    return resp
 
 
 if __name__ == "__main__":

@@ -7,8 +7,6 @@ itself.
 
 import os
 
-from flask import Response, make_response
-
 from common.str_utils import is_true
 import datasource.sort_order as sord
 import report.data_set as ds
@@ -67,40 +65,7 @@ def get_ret_data(args: dict):
     return dset
 
 
-def _fmt_ds_resp(ds: ds.DataSet, fmt: str, page: bool, sort=True) -> Response:
+def _fmt_ds_resp(ds: ds.DataSet, fmt: str, page: bool, sort=True):
     """
-    Returns DataSet in Flask Response according to the prescribed format.
-    ERROR: this module should NOT have to know about Flask!
-    But we'll sort this out later; right now, let's just get it tested.
     """
-    fmtd_ds = rpt.convert(dset=ds, fmt=fmt, sort=sort, page=page)
-    resp = make_response(fmtd_ds)
-    try:
-        return RESP_META[fmt](resp, ds)
-    except KeyError:
-        raise KeyError(f"Unknown DataSet format: {fmt}")
-
-
-def json_resp(resp, ds) -> Response:
-    resp.mimetype = 'application/json'
-    return resp
-
-
-def csv_resp(resp, ds) -> Response:
-    resp.mimetype = 'text/csv'
-    resp.headers['Content-Disposition'] = \
-        f'attachment; filename={ds.name}.csv'
-    return resp
-
-
-def html_resp(resp, ds) -> Response:
-    resp.mimetype = 'text/html'
-    return resp
-
-
-RESP_META = {
-    rpt.JSON: json_resp,
-    rpt.CSV: csv_resp,
-    rpt.HTML: html_resp,
-    rpt.PTML: html_resp,
-}
+    return rpt.convert(dset=ds, fmt=fmt, sort=sort, page=page)
