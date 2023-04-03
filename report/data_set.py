@@ -343,6 +343,15 @@ class DataSet(object):
     def set_date_range(self, start_date, end_date):
         self.dframe.set_date_range(start_date, end_date)
 
+    def get_start_date(self):
+        return self.dframe.get_start_date()
+
+    def get_end_date(self):
+        return self.dframe.get_end_date()
+
+    def get_sort_order(self):
+        return self.order
+
     def prep_for_delivery(self, order=sord.get_def_order()):
         """
         The intention here is to have a method that does any last
@@ -350,6 +359,7 @@ class DataSet(object):
         client. Right now, that means getting the stats and getting
         the sort order correct.
         """
+        self.order = order
         self.sort(order)
         self.calc_stats()
         self.calc_corrs()

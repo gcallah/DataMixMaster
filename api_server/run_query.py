@@ -47,15 +47,21 @@ def handle_fetch_req(args: dict):
                         page=is_true(args.get(PAGE, 'true')))
 
 
+def _set_date_range(dset, start_date, end_date):
+    if start_date or end_date:
+        dset.set_date_range(start_date, end_date)
+
+
+def _set_sort_order(dset, sort_order):
+    pass
+
+
 def get_ret_data(args: dict):
     dset = pr.fetch_ds(args)
     # we should remove the name / title ambiguity
     dset.set_name(args.get(TITLE, dset.get_name()))
     dset.set_params(args)
-    start_date = args.get(START_DATE, None)
-    end_date = args.get(END_DATE, None)
-    if start_date or end_date:
-        dset.set_date_range(start_date, end_date)
+    _set_date_range(dset, args.get(START_DATE), args.get(END_DATE))
     sort_order = args.get(SORT, sord.get_def_order())
     dset.prep_for_delivery(order=sort_order)
     return dset

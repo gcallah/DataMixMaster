@@ -1067,16 +1067,15 @@ class SaveReport(Resource):
         """
         Save a report for later viewing.
         """
-        prms = request.json  # just to reduce clutter!
+        params = request.json  # just to reduce clutter!
         try:
-            return rpts.create_rpt(prms[rpts.QRY_PARAMS],
-                                   prms[rpts.USER],
-                                   prms[rpts.SECTIONS],
-                                   prms[rpts.RPT_TITLE],
-                                   user_cols=prms.get(rpts.USER_COLS, None),
-                                   exp_date=prms.get(rpts.EXPIRE_DATE, None),
-                                   rpt_text=prms.get(rpts.RPT_TEXT, ''),
-                                   rpt_dest=prms.get(rpts.RPT_DEST, ''))
+            return rpts.create_rpt(
+                params[rpts.QRY_PARAMS], params[rpts.USER],
+                params[rpts.SECTIONS], params[rpts.RPT_TITLE],
+                user_cols=params.get(rpts.USER_COLS, None),
+                exp_date=params.get(rpts.EXPIRE_DATE, None),
+                rpt_text=params.get(rpts.RPT_TEXT, ''),
+                rpt_dest=params.get(rpts.RPT_DEST, ''))
         except ValueError as err:
             raise wz.NotAcceptable(f'Save report error: {err=}')
 

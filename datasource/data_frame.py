@@ -103,6 +103,8 @@ class DataFrame():
         return cls(pd_df=pd_df)
 
     def __init__(self, cols=None, data=None, index=None, pd_df=None):
+        self.start_date = None
+        self.end_date = None
         self.dindex = None
         if pd_df is not None:
             # we could get passed a pd.DataFrame OR a pd.Series
@@ -334,7 +336,15 @@ class DataFrame():
         This method of doing this is deprecated!
         Must find new method.
         """
+        self.start_date = start_date
+        self.end_date = end_date
         self.pd_df = self.pd_df.loc[start_date:end_date]
+
+    def get_start_date(self):
+        return self.start_date
+
+    def get_end_date(self):
+        return self.end_date
 
     def multi_col_date_key(self, date_parts: dict) -> pd.DataFrame:
         """

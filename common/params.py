@@ -3,8 +3,6 @@
 This module contains knowledge about outside params (or props)
 we need in our programs.
 Currently we use the prop_args pypi package to manage these.
-But the main developer of that package is VERY unreliable,
-and liable to fits of madness, so let's not count on it elsewhere:
 Wrap all calls to it here!
 """
 
