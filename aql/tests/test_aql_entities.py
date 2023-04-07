@@ -196,7 +196,10 @@ def test_index_spec_bad_exec2(new_index_spec):
         new_index_spec.exec(**kwargs)
 
 
-def test_index_spec_exec(new_index_spec):
+def test_index_shift_exec(new_index_spec):
+    """
+    Test moving an index backwards or forwards in time.
+    """
     kwargs = {aent.DS: aent.TEST_DATA_SET}
     assert isinstance(new_index_spec.exec(**kwargs), aent.DataSet)
 

@@ -10,7 +10,7 @@ from common.time_fmts import WEEKS_PER_YEAR, MONTHS_PER_YEAR
 from common.time_fmts import DAYS_PER_WEEK, MONTHS_PER_QTR
 from common.time_fmts import QTRS_PER_YEAR, DAYS_PER_YEAR
 from common.time_fmts import DAYS_PER_MONTH, WEEKS_PER_MONTH
-from common.time_fmts import DAYS_PER_QTR, WEEKS_PER_QTR
+from common.time_fmts import DAYS_PER_QTR, WEEKS_PER_QTR, period_days
 
 STYPE = 'stype'
 FREQ = 'freq'
@@ -126,6 +126,20 @@ def get_freq(freq: str) -> int:
 
 def get_unit(freq: str):
     return freq[UNIT_LOC]
+
+
+def get_days_in_period(period):
+    """
+    Sometimes these periods are negative shifts... so we gotta check for that
+    first!
+    """
+    direction = 1
+    if period[0] == '-':
+        direction = -1
+        period = period[1:]  # delete the '-'
+    unit = get_unit(period)
+    freq = get_freq(period)
+    return period_days(unit) * freq * direction
 
 
 class Freq():

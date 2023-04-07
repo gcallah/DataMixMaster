@@ -7,6 +7,7 @@ pandas DataFrame) should be hidden from all the rest of the code.
 
 import random
 from copy import deepcopy
+from datetime import timedelta
 import json
 import numpy as np
 import pandas as pd
@@ -271,7 +272,8 @@ class DataFrame():
         return self.pd_df[col_nm].isnull().all()
 
     def shift_dates(self, period: str):
-        self.pd_df.index = self.pd_df.index + pd.Timedelta(period)
+        days_to_shift = frq.get_days_in_period(period)
+        self.pd_df.index = self.pd_df.index + timedelta(days=days_to_shift)
 
     def sort(self, order):
         self.pd_df = self.pd_df.sort_index(ascending=(sord.is_asc(order)))

@@ -15,6 +15,39 @@ BAD_FREQ = 'BAD FREQ!!!!'
 FREQ_LEN = 2  # all freqs should map to 2 char strings
 
 
+"""
+A variety of tests for get_days_in_period():
+should be plenty to ensure it is correct.
+"""
+
+def test_get_days_in_period_days():
+    assert frq.get_days_in_period('3D') == 3
+
+
+def test_get_days_in_period_days_neg():
+    assert frq.get_days_in_period('-3D') == -3
+
+
+def test_get_days_in_period_week():
+    assert frq.get_days_in_period('1W') == frq.DAYS_PER_WEEK
+
+
+def test_get_days_in_period_month():
+    assert frq.get_days_in_period('1M') == frq.DAYS_PER_MONTH
+
+
+def test_get_days_in_period_2months():
+    assert frq.get_days_in_period('2M') == frq.DAYS_PER_MONTH * 2
+
+
+def test_get_days_in_period_qtr():
+    assert frq.get_days_in_period('1Q') == frq.DAYS_PER_QTR
+
+
+def test_get_days_in_period_year():
+    assert frq.get_days_in_period('4Y') == frq.DAYS_PER_YEAR * 4
+
+
 def test_get_rolling_window_sz_y2q():
     """
     These windows always need to be ints!
