@@ -38,6 +38,9 @@ jobs:
           python-version: '3.9'
           cache: 'pip'
 
+      - name: Install MongoDB
+        uses: supercharge/mongodb-github-action@1.8.0
+
       - name: Install necessary packages.
         run: make dev_env
 
