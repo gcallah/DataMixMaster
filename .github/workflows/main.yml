@@ -13,7 +13,8 @@ on:
   workflow_dispatch:
 
 env:
-  LOCAL_MONGO: 1
+  # put this next line back to see remaining DB test problems:
+  # LOCAL_MONGO: 1
   KOUKOU_HOME: /home/runner/work/APIMixMaster/APIMixMaster/
   PYTHONPATH: /home/runner/work/APIMixMaster/APIMixMaster/
   MONGO_PASSWD: ${{secrets.MONGO_PASSWD}}
