@@ -537,11 +537,9 @@ class ReplaceRecips(Resource):
     @api.response(HTTPStatus.NOT_ACCEPTABLE, 'Not acceptable')
     def post(self):
         user_id = request.json[USER_ID]
-        new_recips_str = request.json[NEW_RECIPS]
-        if not new_recips_str:
-            new_recips = []
-        else:
-            new_recips = acmn.list_from_sep_args(new_recips_str)
+        new_recips = request.json.get(NEW_RECIPS, [])
+        if new_recips:
+            new_recips = acmn.list_from_sep_args(new_recips)
         if not usr.replace_rpt_recips(user_id, new_recips):
             raise wz.NotAcceptable(f'No such user: {user_id=}')
         else:

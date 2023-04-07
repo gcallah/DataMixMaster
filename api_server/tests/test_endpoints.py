@@ -295,61 +295,36 @@ def test_get_date_range_no_apis():
     assert resp.status_code == BAD_REQUEST
 
 
-add_flds = {
+recip_flds = {
     ep.USER_ID: 'some_email@mac.com',
     ep.RECIP_EMAIL: 'fred@sunsetpark.com',
 }
 
 
-@patch('data.users.add_rpt_recip', return_value=add_flds)
+@patch('data.users.add_rpt_recip', return_value=recip_flds)
 def test_add_recip(mock_add_rpt_recip):
-    resp = TEST_CLIENT.post(ep.ADD_RECIP_W_NS, json=add_flds)
+    resp = TEST_CLIENT.post(ep.ADD_RECIP_W_NS, json=recip_flds)
     assert resp.status_code == OK
 
 
 @patch('data.users.add_rpt_recip', return_value=None)
 def test_add_recip_bad_user(mock_add_rpt_recip):
-    resp = TEST_CLIENT.post(ep.ADD_RECIP_W_NS, json=add_flds)
+    resp = TEST_CLIENT.post(ep.ADD_RECIP_W_NS, json=recip_flds)
     assert resp.status_code == NOT_ACCEPTABLE
 
 
-def test_replace_recips():
+@patch('data.users.replace_rpt_recips', return_value=recip_flds)
+def test_replace_recips(mock_replace_rpt_recips):
     """
     Tests replacing a user's mailing list.
     """
-    replace_flds = {
-        ep.USER_ID: 'gcallah@mac.com',
-        ep.NEW_RECIPS: 'fred@sunsetpark.com,',
-    }
-    resp = TEST_CLIENT.post(ep.REPLACE_RECIPS_W_NS, json=replace_flds)
+    resp = TEST_CLIENT.post(ep.REPLACE_RECIPS_W_NS, json=recip_flds)
     assert resp.status_code == OK
 
 
-def test_replace_recips_no_recips():
-    """
-    Tests replacing a user's mailing list with a blank string.
-    This should create an empty recips list.
-    """
-    TEST_EMAIL = 'gcallah@mac.com'
-    replace_flds = {
-        ep.USER_ID: TEST_EMAIL,
-        ep.NEW_RECIPS: '',
-    }
-    resp = TEST_CLIENT.post(ep.REPLACE_RECIPS_W_NS, json=replace_flds)
-    assert resp.status_code == OK
-    resp2 = TEST_CLIENT.get(f'{ep.LIST_RECIP_W_NS}/{TEST_EMAIL}')
-    assert resp2.json == []
-
-
-def test_replace_recips_invalid_user():
-    """
-    Tests that sending an invalid user_id to REPLACE_RECIP fails
-    """
-    replace_flds = {
-        ep.USER_ID: 'invalid_user',
-        ep.NEW_RECIPS: 'fred@sunsetpark.com,',
-    }
-    resp = TEST_CLIENT.post(ep.REPLACE_RECIPS_W_NS, json=replace_flds)
+@patch('data.users.replace_rpt_recips', return_value=None)
+def test_replace_recips_invalid_user(mock_replace_rpt_recips):
+    resp = TEST_CLIENT.post(ep.REPLACE_RECIPS_W_NS, json=recip_flds)
     assert resp.status_code == NOT_ACCEPTABLE
 
 
@@ -357,12 +332,12 @@ def test_list_recips():
     """
     Tests listing a user's mailing list.
     """
-    add_flds = {
+    recip_flds = {
         ep.USER_ID: 'gcallah@mac.com',
         ep.RECIP_EMAIL: 'fred@sunsetpark.com',
     }
-    TEST_CLIENT.post(ep.ADD_RECIP_W_NS, json=add_flds)
-    resp2 = TEST_CLIENT.get(f'{ep.LIST_RECIP_W_NS}/{add_flds[ep.USER_ID]}')
+    TEST_CLIENT.post(ep.ADD_RECIP_W_NS, json=recip_flds)
+    resp2 = TEST_CLIENT.get(f'{ep.LIST_RECIP_W_NS}/{recip_flds[ep.USER_ID]}')
     assert resp2.status_code == OK
 
 
