@@ -454,15 +454,17 @@ def test_retrieve_report_bad_id():
     assert resp.status_code == NOT_FOUND
 
 
-def test_del_report(a_rpt):
+@patch("data.reports.del_rpt", return_value=0)
+def test_del_report(mock_del_rpt):
     """
-    Can we successfully delete a report we have saved?
+    Can we successfully delete a report?
     """
     resp = TEST_CLIENT.delete(f'{ep.DELETE_RPT_W_NS}/{a_rpt}')
     assert resp.status_code == OK
 
 
-def test_del_bad_report():
+@patch("data.reports.del_rpt", side_effect=ValueError)
+def test_del_bad_report(mock_del_rpt):
     """
     Do we return NOT_FOUND when trying to delete a report that
     has not been saved?
