@@ -873,9 +873,9 @@ class APIInfo(Resource):
         """
         Fetch our info about a data source.
         """
-        data_src = dsrc_repo.get_data_source(api_id)
-        if data_src:
-            return {"API info": data_src.to_json()}
+        data_src_json = dsrc_repo.get_data_source_json(api_id)
+        if data_src_json:
+            return {"API info": data_src_json}
         else:
             raise wz.NotFound(f'No data source with {api_id=}')
 

@@ -247,12 +247,24 @@ def test_get_api_data_bad_api(mock_get_data_source_data):
     assert resp.status_code == NOT_FOUND
 
 
-def test_get_api_info():
+@patch('datasource.data_repos.data_source_repo.get_data_source_json',
+       return_value={'Some json': {'fld': 1}})
+def test_get_api_info(mock_get_data_source_json):
     """
     Test that we can fetch the info about a data source.
     """
     resp = TEST_CLIENT.get(f'{ep.APIS}/{KOUKOU_API}')
     assert resp.status_code == OK
+
+
+@patch('datasource.data_repos.data_source_repo.get_data_source_json',
+       return_value=None)
+def test_get_api_info_no_such_api(mock_get_data_source_json):
+    """
+    Test that we can fetch the info about a data source.
+    """
+    resp = TEST_CLIENT.get(f'{ep.APIS}/NoSuchAPI')
+    assert resp.status_code == NOT_FOUND
 
 
 def test_get_api_by_id():
@@ -283,13 +295,22 @@ def test_get_date_range_no_apis():
     assert resp.status_code == BAD_REQUEST
 
 
-def test_add_recip():
-    add_flds = {
-        ep.USER_ID: 'gcallah@mac.com',
-        ep.RECIP_EMAIL: 'fred@sunsetpark.com',
-    }
+add_flds = {
+    ep.USER_ID: 'some_email@mac.com',
+    ep.RECIP_EMAIL: 'fred@sunsetpark.com',
+}
+
+
+@patch('data.users.add_rpt_recip', return_value=add_flds)
+def test_add_recip(mock_add_rpt_recip):
     resp = TEST_CLIENT.post(ep.ADD_RECIP_W_NS, json=add_flds)
     assert resp.status_code == OK
+
+
+@patch('data.users.add_rpt_recip', return_value=None)
+def test_add_recip_bad_user(mock_add_rpt_recip):
+    resp = TEST_CLIENT.post(ep.ADD_RECIP_W_NS, json=add_flds)
+    assert resp.status_code == NOT_ACCEPTABLE
 
 
 def test_replace_recips():
@@ -354,15 +375,6 @@ def test_list_recips_no_recip(a_user_email):
     resp = TEST_CLIENT.get(f'{ep.LIST_RECIP_W_NS}/{email}')
     print(f'response is: {resp}')
     assert resp.json == []
-
-
-def test_add_recip_bad_user():
-    add_flds = {
-        ep.USER_ID: 'bad_user@bad_url.com',
-        ep.RECIP_EMAIL: 'fred@sunsetpark.com',
-    }
-    resp = TEST_CLIENT.post(ep.ADD_RECIP_W_NS, json=add_flds)
-    assert resp.status_code == NOT_ACCEPTABLE
 
 
 def test_csv_fetch():
