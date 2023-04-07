@@ -12,6 +12,8 @@ import csv
 import random
 from io import StringIO
 
+import werkzeug.exceptions as wz
+
 from unittest.mock import patch
 import pytest
 from flask import Request
@@ -224,12 +226,25 @@ def test_api_not_found():
     assert result.status_code != OK
 
 
-def test_get_api_data():
+@patch('datasource.data_repos.data_source_repo.get_data_source_data',
+       return_value='Some data')
+def test_get_api_data(mock_get_data_source_data):
     """
     Test that we can fetch the "raw" data from a data source.
     """
     resp = TEST_CLIENT.get(f'{ep.APIS}/{ep.DATA}/{KOUKOU_API}')
     assert resp.status_code == OK
+
+
+@patch('datasource.data_repos.data_source_repo.get_data_source_data',
+       return_value=None)
+def test_get_api_data_bad_api(mock_get_data_source_data):
+    """
+    Test that we get the right error back fetching a 'bad' data source.
+    """
+    resp = TEST_CLIENT.get(f'{ep.APIS}/{ep.DATA}/BadAPI')
+    print(f'{resp =}')
+    assert resp.status_code == NOT_FOUND
 
 
 def test_get_api_info():

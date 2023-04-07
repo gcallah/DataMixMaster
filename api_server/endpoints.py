@@ -925,14 +925,12 @@ class APIData(Resource):
         """
         Fetches data from api_id with no processing.
         """
-        try:
-            data = dsrc_repo.get_data_source_data(api_id)
-            if not data:
-                raise wz.NotFound(f'No data for {api_id=}')
-            return {"API data": data}
-        except Exception:  # probably external API down or somefin'
-            raise wz.ServiceUnavailable('This data is '
-                                        + 'temporarily unavailable.')
+        data = dsrc_repo.get_data_source_data(api_id)
+        print(f'{data =}')
+        if not data:
+            print('Raising not found')
+            raise wz.NotFound(f'No data for {api_id=}')
+        return {"API data": data}
 
 
 def missing_data_descr():
