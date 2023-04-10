@@ -49,6 +49,7 @@ import datasource.data_repos.country_repo as cnt_repo
 import datasource.missing_data as md
 import datasource.sort_order as sord
 
+import hmda.state_query as sq
 import hmda.state_query_form as sqf
 
 import report.data_set as ds
@@ -213,6 +214,7 @@ ADD_API_W_NS = f'/{ADD_API}{CREATE_API}'
 API_FORM_W_NS = f'/{ADD_API}{API_FORM}'
 API_FORM_LIST_W_NS = f'/{ADD_API}{API_FORM}/{LIST}'
 HMDA_FORM_W_NS = f'/{HMDA_DATA}/{FORM}'
+HMDA_LIST_W_NS = f'/{HMDA_DATA}/{LIST}'
 
 # For the frontend:
 ENDPOINTS_MAP = {
@@ -230,6 +232,7 @@ ENDPOINTS_MAP = {
     'DateRange': DATE_RANGE_W_NS,
     'DeleteReport': DELETE_RPT_W_NS,
     'HMDAStateForm': HMDA_FORM_W_NS,
+    'HMDAStateQuery': HMDA_LIST_W_NS,
     'Login': LOGIN_W_NS,
     'ListRecips': LIST_RECIP_W_NS,
     'ListReports': LIST_RPT_W_NS,
@@ -984,6 +987,23 @@ class HMDAData(Resource):
         """
         form = sqf.get_form()
         return {HMDA_STATE_FORM: form}
+
+
+@hmda_data.route(f'/{LIST}/<state_code>')
+class HMDAStateList(Resource):
+    """
+    This endpoint lists mortgages from a state.
+    """
+    @api.response(HTTPStatus.OK, 'Success')
+    @api.response(HTTPStatus.NOT_FOUND, 'State not found')
+    def get(self, state_code):
+        """
+        Returns our data source categories as a list.
+        """
+        loans = sq.fetch_loans(state_code)
+        if not loans:
+            raise wz.NotFound(f'No such state: {state_code}')
+        return {"Mortgages": loans}
 
 
 @report.route(f'/{LIST}/<user_id>')
