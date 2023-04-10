@@ -328,28 +328,35 @@ def test_replace_recips_invalid_user(mock_replace_rpt_recips):
     assert resp.status_code == NOT_ACCEPTABLE
 
 
-def test_list_recips():
+@patch('data.users.get_rpt_recips', return_value=['user1@dmm.com',
+                                                  'user2@dmm.com'])
+def test_list_recips(mock_get_rpt_recips):
     """
     Tests listing a user's mailing list.
     """
-    recip_flds = {
-        ep.USER_ID: 'gcallah@mac.com',
-        ep.RECIP_EMAIL: 'fred@sunsetpark.com',
-    }
-    TEST_CLIENT.post(ep.ADD_RECIP_W_NS, json=recip_flds)
-    resp2 = TEST_CLIENT.get(f'{ep.LIST_RECIP_W_NS}/{recip_flds[ep.USER_ID]}')
-    assert resp2.status_code == OK
+    resp = TEST_CLIENT.get(f'{ep.LIST_RECIP_W_NS}/some_user@dmm.com')
+    assert resp.status_code == OK
+    assert len(resp.json) == 2
 
 
-def test_list_recips_no_recip(a_user_email):
+@patch('data.users.get_rpt_recips', return_value=[])
+def test_list_recips_no_recip(mock_get_rpt_recips):
     """
     Tests listing a user's mailing list when they have no associated recipients
     After initially creating an account they should have an empty mailing list
     """
-    email = a_user_email
-    resp = TEST_CLIENT.get(f'{ep.LIST_RECIP_W_NS}/{email}')
-    print(f'response is: {resp}')
+    resp = TEST_CLIENT.get(f'{ep.LIST_RECIP_W_NS}/some_user@dmm.com')
     assert resp.json == []
+
+
+@patch('data.users.get_rpt_recips', return_value=None)
+def test_list_recips_bad_user(mock_get_rpt_recips):
+    """
+    Tests listing a user's mailing list when they have no associated recipients
+    After initially creating an account they should have an empty mailing list
+    """
+    resp = TEST_CLIENT.get(f'{ep.LIST_RECIP_W_NS}/some_user@dmm.com')
+    assert resp.status_code == NOT_FOUND
 
 
 def test_csv_fetch():
