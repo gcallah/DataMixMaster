@@ -1,5 +1,6 @@
 # Copyright © 2020 API MixMaster LLC. All rights reserved.
 
+from unittest.mock import patch
 import pytest
 
 import common.params as cp
@@ -7,7 +8,8 @@ import report.data_set as ds
 import api_server.proc_req as preq
 
 
-def test_fetch_ds():
+@patch('aql.aql_prog.AQLProg.exec', return_value=ds.TEST_DS1)
+def test_fetch_ds(mock_exec):
     params = {cp.API_IDS: cp.KOUKOU_API}
     assert isinstance(preq.fetch_ds(params), ds.DataSet)
 

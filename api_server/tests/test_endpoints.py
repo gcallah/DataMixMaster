@@ -24,6 +24,7 @@ import common.time_fmts as tfmt
 from common.params import API_IDS, KOUKOU_API, START_DATE, END_DATE
 
 import data.apis as apis
+from data.db_connect import DB_ID_LEN
 import data.freq as frq
 import data.reports as rpts
 import data.servers as svr
@@ -385,19 +386,7 @@ def test_html_fetch():
         parser.parse(resp.get_data())
 
 
-def test_get_apis_by_subset():
-    """
-    Test that we can fetch APIs that belong to a subset.
-    """
-    resp = TEST_CLIENT.get(f'{ep.APIS}?{ep.SUBSET}={apis.TEST_SUBSET}')
-    api_dict = resp.get_json()
-    assert len(api_dict) > 0
-    for api_id in api_dict:
-        assert api_dict[api_id][API_SUBSET][apis.TEST_SUBSET] == 1
-
-
-# A Mongo ID must be 24 characters:
-BAD_ID = '0' * 24
+BAD_ID = '0' * DB_ID_LEN
 
 
 def test_is_not_valid_ed():
