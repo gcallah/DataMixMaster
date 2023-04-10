@@ -132,7 +132,8 @@ def test_create_rpt_bad_rpt_dest(sample_sects):
                         rpt_dest='An invalid report destination!')
 
 
-def test_create_rpt(sample_sects):
+@patch('data.rpt_dest.is_valid_user', return_value=True)
+def test_create_rpt(mock_is_valid_user, sample_sects):
     ret = rpts.create_rpt(TEST_QRY_PARAMS, GOOD_USER, sample_sects,
                           TEST_TITLE,
                           exp_date='2022/10/10')
@@ -141,7 +142,8 @@ def test_create_rpt(sample_sects):
                 filters={rpts.QRY_PARAMS: TEST_RPT[rpts.QRY_PARAMS]})
 
 
-def test_update_rpt(a_rpt, sample_sects):
+@patch('data.rpt_dest.is_valid_user', return_value=True)
+def test_update_rpt(mock_is_valid_user, a_rpt, sample_sects):
     """
     This is a test of create_rpt().
     When the report already exists create updates it.

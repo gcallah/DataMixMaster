@@ -37,7 +37,7 @@ def add_stats_for_api(api_id: str):
     We will add a new API to the stats with all zero counts.
     """
     db_nm = dbc.setup_connection(dbc.API_DB)
-    if not apis.API_exists(api_id):
+    if not apis.api_exists(api_id):
         raise ValueError(f"Can't add stats for non-existent API {api_id}")
     if stats_exist_for_api(api_id):
         raise ValueError(f"Can't insert duplicate stats for {api_id}")
