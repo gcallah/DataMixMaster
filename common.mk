@@ -5,6 +5,7 @@ export DASH_DIR = $(PROJ_DIR)/dashboards
 export AFRICA_DIR = $(DASH_DIR)/africa
 export AQL_DIR = $(PROJ_DIR)/aql
 export API_SERVER_DIR = $(PROJ_DIR)/api_server
+export CSS_DIR = $(PROJ_DIR)/static/css
 export DATA_DIR = $(PROJ_DIR)/data
 export DSRC_DIR = $(PROJ_DIR)/datasource
 export EMAILER_DIR = $(PROJ_DIR)/emailer

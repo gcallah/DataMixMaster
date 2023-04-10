@@ -11,9 +11,9 @@ VALID_LTV_RANGES = {
 }
 
 
-def is_valid_ltv_range(ltv_range: int):
-    return ltv_range in VALID_LTV_RANGES
-
-
-def get_valid_ltv_ranges():
+def get_ltv_ranges():
     return VALID_LTV_RANGES
+
+
+def is_valid_ltv_range(ltv_range: int):
+    return ltv_range in get_ltv_ranges()

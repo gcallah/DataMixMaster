@@ -129,6 +129,12 @@ def test_endpoints_map():
     assert isinstance(resp_json[ep.EP_MAP_KEY], dict)
 
 
+@patch('hmda.state_query_form.get_form', return_value=[])
+def test_get_hmda_form(mock_get_form):
+    resp = TEST_CLIENT.get(f'{ep.HMDA_FORM_W_NS}')
+    assert resp.status_code == OK
+
+
 def test_keytypes_map():
     """
     Test that the keytype map is a dictionary.

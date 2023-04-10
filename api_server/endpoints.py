@@ -49,6 +49,8 @@ import datasource.data_repos.country_repo as cnt_repo
 import datasource.missing_data as md
 import datasource.sort_order as sord
 
+import hmda.state_query_form as sqf
+
 import report.data_set as ds
 import report.rpt as rpt
 import report.rpt_params as rparam
@@ -159,6 +161,7 @@ REPORT = 'report'
 ENDPOINTS = 'endpoints'
 INFRA = 'infrastruct'
 DMM_DATA = 'DMMData'
+HMDA_DATA = 'HMDAData'
 
 payment = Namespace(PAYMENT, 'Payments')
 api.add_namespace(payment, path='')
@@ -170,6 +173,8 @@ add_api = Namespace(ADD_API, 'Adding APIs')
 api.add_namespace(add_api)
 dmm_data = Namespace(DMM_DATA, 'Data our company stores')
 api.add_namespace(dmm_data)
+hmda_data = Namespace(HMDA_DATA, 'Data from the Home Mortgage Disclosure Act')
+api.add_namespace(hmda_data)
 api_data = Namespace(APIS, 'Getting info about APIs')
 api.add_namespace(api_data)
 report = Namespace(REPORT, 'Specifying and creating a report')
@@ -207,6 +212,7 @@ MISSING_DATA_W_NS = f'/{API_TYPES}/{MDATA_EP}'
 ADD_API_W_NS = f'/{ADD_API}{CREATE_API}'
 API_FORM_W_NS = f'/{ADD_API}{API_FORM}'
 API_FORM_LIST_W_NS = f'/{ADD_API}{API_FORM}/{LIST}'
+HMDA_FORM_W_NS = f'/{HMDA_DATA}/{FORM}'
 
 # For the frontend:
 ENDPOINTS_MAP = {
@@ -223,7 +229,7 @@ ENDPOINTS_MAP = {
     'CreateReport': CREATE_RPT_W_NS,
     'DateRange': DATE_RANGE_W_NS,
     'DeleteReport': DELETE_RPT_W_NS,
-    'ValidEditor': IS_VALID_ED_W_NS,
+    'HMDAStateForm': HMDA_FORM_W_NS,
     'Login': LOGIN_W_NS,
     'ListRecips': LIST_RECIP_W_NS,
     'ListReports': LIST_RPT_W_NS,
@@ -240,6 +246,7 @@ ENDPOINTS_MAP = {
     'ServerMap': f'{SERVERS_W_NS}/{MAP}',
     'Signup': SIGNUP_W_NS,
     'STypes': f'{STYPES_W_NS}/{MAP}',
+    'ValidEditor': IS_VALID_ED_W_NS,
 }
 
 # The following is for our tests... don't put an endpoint
@@ -961,6 +968,22 @@ class DMMData(Resource):
         resp = app.make_response(data)
         resp.headers['Content-Type'] = 'text/csv'
         return resp
+
+
+HMDA_STATE_FORM = 'HMDA state form'
+
+
+@hmda_data.route(f'/{FORM}')
+class HMDAData(Resource):
+    """
+    Get the form for querying the HMDA data.
+    """
+    def get(self):
+        """
+        Get the form for querying the HMDA data.
+        """
+        form = sqf.get_form()
+        return {HMDA_STATE_FORM: form}
 
 
 @report.route(f'/{LIST}/<user_id>')
