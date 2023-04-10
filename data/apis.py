@@ -136,7 +136,7 @@ def create_api(api_flds):
     """
     db_nm = dbc.setup_connection(dbc.API_DB)
     lg.log_debug(f'{api_flds=}')
-    if API_exists(api_flds[API_ID]):
+    if api_exists(api_flds[API_ID]):
         raise ValueError(f'{dbc.DUP} API: {api_flds[API_ID]}')
     elif not cats.cat_exists(api_flds[CAT_CODE]):
         raise ValueError(f'Invalid category: {api_flds[CAT_CODE]}')
@@ -149,7 +149,7 @@ def create_api(api_flds):
     return ret
 
 
-def API_exists(api_id: str):
+def api_exists(api_id: str):
     """
     Is an API with this id already in the DB?
     Returns True is so, else False.
@@ -165,7 +165,7 @@ def del_api(api_id: str):
         return API_DOESNT_EXIST.
     Otherwise, return SUCCESS
     """
-    if not API_exists(api_id):
+    if not api_exists(api_id):
         return API_DOESNT_EXIST
     else:
         db_nm = dbc.setup_connection(dbc.API_DB)

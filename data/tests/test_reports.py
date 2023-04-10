@@ -196,7 +196,7 @@ def test_create_rpt_w_bad_user(mock_rpt_dest_exists, mock_fetch_rpt_dest, sample
 
 
 @patch('data.rpt_dest.rpt_dest_exists', return_value=True)
-@patch('data.rpt_dest.fetch_rpt_dest', return_value={rd.AUTH_USERS: []})
+@patch('data.rpt_dest.fetch_rpt_dest', return_value={rd.AUTH_USERS: [GOOD_USER]})
 @patch('data.rpt_dest.is_valid_user', return_value=True)
 def test_create_rpt_w_good_dest(mock_rpt_dest_exists, mock_fetch_rpt_dest,
                                 mock_is_valid_user, sample_sects):

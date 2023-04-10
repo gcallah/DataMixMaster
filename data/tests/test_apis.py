@@ -1,9 +1,8 @@
 """
 This file tests our API database code.
-Test `test_create_api_bad_cat` demonstrates that frequencies must move into the
-data layer!
 """
 import random
+from unittest.mock import patch
 import pytest
 
 import data.apis as apis
@@ -30,15 +29,16 @@ def api():
     apis.del_api(apis.TEST_API_ID)
 
 
-def test_create_api():
+@patch('data.cats.cat_exists', return_value=True)
+def test_create_api(mock_cat_exists):
     """
     Test creating an API with everything OK.
     """
     api_id = gen_api_id()
     apis.create_api({apis.API_ID: api_id,
                      apis.STYPE: frq.DAILY,
-                     apis.CAT_CODE: cats.A_KNOWN_CAT_CODE})
-    assert apis.API_exists(api_id)
+                     apis.CAT_CODE: 'AGoodCat'})
+    assert apis.api_exists(api_id)
 
 
 def test_create_api_bad_cat():
@@ -73,22 +73,29 @@ def test_create_api_dup_cat2():
                          apis.CAT_CODE2: cats.A_KNOWN_CAT_CODE})
 
 
-def test_API_exists(api):
+def test_api_exists(api):
     """
-    Test whether we can tell that an API exists or not.
+    Test whether we can tell that an API exists.
     """
-    assert apis.API_exists(apis.TEST_API_ID)
-    assert not apis.API_exists(GARBAGE_API_ID)
+    assert apis.api_exists(apis.TEST_API_ID)
 
 
-def test_del_api():
+def test_api_not_exists(api):
+    """
+    Test whether we can tell that an API does not exist.
+    """
+    assert not apis.api_exists(GARBAGE_API_ID)
+
+
+@patch('data.cats.cat_exists', return_value=True)
+def test_del_api(mock_cat_exists):
     """
     Test whether we can delete an API.
     """
     apis.create_api(apis.TEST_API_FLDS)
-    assert apis.API_exists(apis.TEST_API_ID)
+    assert apis.api_exists(apis.TEST_API_ID)
     apis.del_api(apis.TEST_API_ID)
-    assert not apis.API_exists(apis.TEST_API_ID)
+    assert not apis.api_exists(apis.TEST_API_ID)
 
 
 def test_fetch_APIs(api):
