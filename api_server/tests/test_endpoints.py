@@ -139,15 +139,15 @@ def test_get_hmda_form(mock_get_form):
 
 @patch('hmda.state_query.fetch_loans', return_value=TEST_LOANS)
 @patch('datasource.data_repos.state_repo.state_exists', return_value=True)
-def test_get_hmda_form(mock_fetch_loans, mock_state_exists):
-    resp = TEST_CLIENT.get(f'{ep.HMDA_LIST_W_NS}/CT')
+def test_get_hmda_list(mock_fetch_loans, mock_state_exists):
+    resp = TEST_CLIENT.get(f'{ep.HMDA_LIST_W_NS}/CT/2021')
     assert resp.status_code == OK
     assert isinstance(resp.json[ep.MORTGAGES], list)
 
 
 @patch('datasource.data_repos.state_repo.state_exists', return_value=False)
-def test_get_hmda_form_bad_state(mock_state_exists):
-    resp = TEST_CLIENT.get(f'{ep.HMDA_LIST_W_NS}/ZZ')
+def test_get_hmda_list_bad_state(mock_state_exists):
+    resp = TEST_CLIENT.get(f'{ep.HMDA_LIST_W_NS}/ZZ/2021')
     assert resp.status_code == NOT_FOUND
 
 

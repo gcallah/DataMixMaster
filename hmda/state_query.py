@@ -30,7 +30,7 @@ TEST_LOANS = [
 ]
 
 
-def fetch_loans(state_code: str) -> list:
+def fetch_loans(state_code: str, year: str) -> list:
     if not srepo.state_exists(state_code):
         return None
     return TEST_LOANS

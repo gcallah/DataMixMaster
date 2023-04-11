@@ -27,6 +27,11 @@ HMDA_FORM_FLDS = [
         ff.CHOICES: fldc.get_choices(fldc.YEAR),
     },
     {
+        ff.FLD_NM: fldc.COUNTY,
+        ff.QSTN: 'Do you want to view just one county?',
+        ff.OPT: True,
+    },
+    {
         ff.FLD_NM: fldc.LTV,
         ff.QSTN: 'What Loan-To_Value ratios do you want to see?',
         ff.CHOICES: fldc.get_choices(fldc.LTV),

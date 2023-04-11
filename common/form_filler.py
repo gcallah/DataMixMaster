@@ -24,6 +24,23 @@ PASSWORD = 'password'
 # for strings, we might want non-default input box sizes:
 FLD_LEN = 'fld_len'
 PARAMS = 'params'
+ALL = 'All'
+PARAM_TYPE = 'param_type'
+
+TEST_FLD_DESCRIPS = [
+    {
+        FLD_NM: 'test field',
+        DEFAULT: 'test default',
+    }
+]
+
+INTERACTIVE_FLD_DESCRIPS = [
+    {
+        FLD_NM: 'test field',
+        QSTN: 'Is this really a question?',
+        DEFAULT: 'test default',
+    }
+]
 
 
 def form(fld_descrips):
@@ -51,3 +68,12 @@ def form(fld_descrips):
         if DEFAULT in fld and not fld_vals[fld[FLD_NM]]:
             fld_vals[fld[FLD_NM]] = fld["default"]
     return fld_vals
+
+
+def main():
+    result = form(INTERACTIVE_FLD_DESCRIPS)
+    print(result)
+
+
+if __name__ == "__main__":
+    main()

@@ -992,18 +992,18 @@ class HMDAForm(Resource):
 MORTGAGES = 'Mortgages'
 
 
-@hmda_data.route(f'/{LIST}/<state_code>')
+@hmda_data.route(f'/{LIST}/<state_code>/<year>')
 class HMDAStateList(Resource):
     """
     This endpoint lists mortgages from a state.
     """
     @api.response(HTTPStatus.OK, 'Success')
     @api.response(HTTPStatus.NOT_FOUND, 'State not found')
-    def get(self, state_code):
+    def get(self, state_code, year):
         """
         Returns our data source categories as a list.
         """
-        loans = sq.fetch_loans(state_code)
+        loans = sq.fetch_loans(state_code, year)
         if not loans:
             raise wz.NotFound(f'No such state: {state_code}')
         return {MORTGAGES: loans}

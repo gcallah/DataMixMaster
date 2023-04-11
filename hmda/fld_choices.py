@@ -8,6 +8,7 @@ STATE = 'state_code'
 LTV = 'loan_to_value_ratio'
 LOAN_AMT = 'loan_amount'
 INT_RATE = 'interest_rate'
+COUNTY = 'county_code'
 
 FLD_CHOICES = {
     LTV: {
