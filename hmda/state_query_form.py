@@ -1,33 +1,47 @@
 """
 This is our base class that describes the interface
 for all data sources.
+Debating whether to put all of the field range functions in here...
 """
 
 import common.form_filler as ff
 
 import datasource.data_repos.state_repo as srepo
 
-import hmda.ltv_ranges as ltv
+import hmda.fld_choices as fldc
 
 # guide number for front end forms:
 NAME_LEN = 80
 DESCR_LEN = 255
 
-# For now, let's match the HMDA field names.
-STATE = 'state_code'
-LTV = 'loan_to_value_ratio'
-
 
 HMDA_FORM_FLDS = [
     {
-        ff.FLD_NM: STATE,
+        ff.FLD_NM: fldc.STATE,
         ff.QSTN: 'Please choose a state:',
         ff.CHOICES: srepo.fetch_states(),
     },
     {
-        ff.FLD_NM: LTV,
-        ff.QSTN: 'What Loan-To_Value ratio do you want to see?',
-        ff.CHOICES: ltv.get_ltv_ranges(),
+        ff.FLD_NM: fldc.YEAR,
+        ff.QSTN: 'Please choose a year:',
+        ff.CHOICES: fldc.get_choices(fldc.YEAR),
+    },
+    {
+        ff.FLD_NM: fldc.LTV,
+        ff.QSTN: 'What Loan-To_Value ratios do you want to see?',
+        ff.CHOICES: fldc.get_choices(fldc.LTV),
+        ff.OPT: True,
+    },
+    {
+        ff.FLD_NM: fldc.LOAN_AMT,
+        ff.QSTN: 'What loan amounts do you want to see?',
+        ff.CHOICES: fldc.get_choices(fldc.LOAN_AMT),
+        ff.OPT: True,
+    },
+    {
+        ff.FLD_NM: fldc.INT_RATE,
+        ff.QSTN: 'What interest rates do you want to see?',
+        ff.CHOICES: fldc.get_choices(fldc.INT_RATE),
         ff.OPT: True,
     },
 ]
