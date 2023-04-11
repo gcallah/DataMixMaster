@@ -977,7 +977,7 @@ HMDA_STATE_FORM = 'HMDA state form'
 
 
 @hmda_data.route(f'/{FORM}')
-class HMDAData(Resource):
+class HMDAForm(Resource):
     """
     Get the form for querying the HMDA data.
     """
@@ -987,6 +987,9 @@ class HMDAData(Resource):
         """
         form = sqf.get_form()
         return {HMDA_STATE_FORM: form}
+
+
+MORTGAGES = 'Mortgages'
 
 
 @hmda_data.route(f'/{LIST}/<state_code>')
@@ -1003,7 +1006,7 @@ class HMDAStateList(Resource):
         loans = sq.fetch_loans(state_code)
         if not loans:
             raise wz.NotFound(f'No such state: {state_code}')
-        return {"Mortgages": loans}
+        return {MORTGAGES: loans}
 
 
 @report.route(f'/{LIST}/<user_id>')

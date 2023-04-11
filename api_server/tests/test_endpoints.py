@@ -33,6 +33,8 @@ import data.users as usr
 import datasource.data_repos.data_source_repo as dsrc_repo
 import datasource.missing_data as md
 
+from hmda.state_query import TEST_LOANS
+
 from report.data_set import TEST_DS1
 
 import api_server.endpoints as ep
@@ -133,6 +135,20 @@ def test_endpoints_map():
 def test_get_hmda_form(mock_get_form):
     resp = TEST_CLIENT.get(f'{ep.HMDA_FORM_W_NS}')
     assert resp.status_code == OK
+
+
+@patch('hmda.state_query.fetch_loans', return_value=TEST_LOANS)
+@patch('datasource.data_repos.state_repo.state_exists', return_value=True)
+def test_get_hmda_form(mock_fetch_loans, mock_state_exists):
+    resp = TEST_CLIENT.get(f'{ep.HMDA_LIST_W_NS}/CT')
+    assert resp.status_code == OK
+    assert isinstance(resp.json[ep.MORTGAGES], list)
+
+
+@patch('datasource.data_repos.state_repo.state_exists', return_value=False)
+def test_get_hmda_form_bad_state(mock_state_exists):
+    resp = TEST_CLIENT.get(f'{ep.HMDA_LIST_W_NS}/ZZ')
+    assert resp.status_code == NOT_FOUND
 
 
 def test_keytypes_map():

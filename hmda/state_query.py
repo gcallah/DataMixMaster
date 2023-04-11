@@ -1,6 +1,6 @@
 import datasource.data_repos.state_repo as srepo
 
-TEMP_DATA = [
+TEST_LOANS = [
     {
         'activity_year': '2021',
         'lei': '54930034MNPILHP25H80',
@@ -33,4 +33,4 @@ TEMP_DATA = [
 def fetch_loans(state_code: str) -> list:
     if not srepo.state_exists(state_code):
         return None
-    return TEMP_DATA
+    return TEST_LOANS
