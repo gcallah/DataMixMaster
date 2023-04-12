@@ -17,6 +17,10 @@ LIST = 'list'
 INPUT_TYPE = 'input_type'
 RECOMMENDED_PAGE = 'recommended_page'
 URL = 'url'
+PARAM_TYPE = 'param_type'
+# two parameter types:
+PATH = 'path'
+QUERY_STR = 'query_string'
 # some input types:
 FILE_LOADER = 'file_loader'
 DATE = 'date'
@@ -24,8 +28,8 @@ PASSWORD = 'password'
 # for strings, we might want non-default input box sizes:
 FLD_LEN = 'fld_len'
 PARAMS = 'params'
+# sometimes we don't want 'None' as the default in a pick list:
 ALL = 'All'
-PARAM_TYPE = 'param_type'
 
 TEST_FLD_DESCRIPS = [
     {

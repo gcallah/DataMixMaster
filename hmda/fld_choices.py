@@ -9,8 +9,40 @@ LTV = 'loan_to_value_ratio'
 LOAN_AMT = 'loan_amount'
 INT_RATE = 'interest_rate'
 COUNTY = 'county_code'
+PROD_TYPE = 'derived_loan_product_type'
+PURPOSE = 'loan_purpose'
+RACE = 'derived_race'
 
 FLD_CHOICES = {
+    RACE: {
+        'AI': 'American Indian or Alaska Native',
+        'AS': 'Asian',
+        'BL': 'Black or African American',
+        'PI': 'Native Hawaiian or Other Pacific Islander',
+        'WH': 'White',
+        '2M': '2 or more minority races',
+        'JO': 'Joint',
+        'FF': 'Free Form Text Only',
+        'NA': 'Race Not Available',
+    },
+    PURPOSE: {
+        '1': 'Home purchase',
+        '2': 'Home improvement',
+        '31': 'Refinancing',
+        '32': 'Cash-out refinancing',
+        '4': 'Other purpose',
+        '5': 'Not applicable',
+    },
+    PROD_TYPE: {
+        'CFL': 'Conventional:First Lien',
+        'FFL': 'FHA:First Lien',
+        'VFL': 'VA:First Lien',
+        'FRFL': 'FSA/RHS:First Lien',
+        'CSL': 'Conventional:Subordinate Lien',
+        'FSL': 'FHA:Subordinate Lien',
+        'VSL': 'VA:Subordinate Lien',
+        'FRSL': 'FSA/RHS:Subordinate Lien',
+    },
     LTV: {
         0: 'Under 50%',
         50: '50% to 70%',
