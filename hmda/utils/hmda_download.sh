@@ -1,5 +1,5 @@
 declare -a STATES=$(sed 's/.[^A-Z]//' fips_codes.py)
-YEAR=2018
+YEAR=2021
 
 for state in ${STATES[@]}; do
 	# touch raw_data/${state}_${YEAR}.csv
