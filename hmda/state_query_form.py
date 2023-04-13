@@ -8,7 +8,7 @@ import common.form_filler as ff
 
 import datasource.data_repos.state_repo as srepo
 
-import hmda.fld_choices as fldc
+import hmda.fields as flds
 
 # guide number for front end forms:
 NAME_LEN = 80
@@ -17,66 +17,66 @@ DESCR_LEN = 255
 
 HMDA_FORM_FLDS = [
     {
-        ff.FLD_NM: fldc.STATE,
+        ff.FLD_NM: flds.STATE,
         ff.QSTN: 'Please choose a state:',
         ff.CHOICES: srepo.fetch_states(),
         ff.PARAM_TYPE: ff.PATH,
     },
     {
-        ff.FLD_NM: fldc.YEAR,
+        ff.FLD_NM: flds.YEAR,
         ff.QSTN: 'Please choose a year:',
-        ff.CHOICES: fldc.get_choices(fldc.YEAR),
+        ff.CHOICES: flds.get_choices(flds.YEAR),
         ff.PARAM_TYPE: ff.PATH,
     },
     # {
-    #     ff.FLD_NM: fldc.COUNTY,
+    #     ff.FLD_NM: flds.COUNTY,
     #     ff.QSTN: 'Do you want to view just one county?',
     #     ff.OPT: True,
     # },
     {
-        ff.FLD_NM: fldc.LTV,
+        ff.FLD_NM: flds.LTV,
         ff.QSTN: 'What Loan-To-Value ratios do you want to see?',
-        ff.CHOICES: fldc.get_choices(fldc.LTV),
+        ff.CHOICES: flds.get_choices(flds.LTV),
         ff.OPT: True,
         ff.DEFAULT: ff.ALL,
         ff.PARAM_TYPE: ff.QUERY_STR,
     },
     {
-        ff.FLD_NM: fldc.LOAN_AMT,
+        ff.FLD_NM: flds.LOAN_AMT,
         ff.QSTN: 'What loan amounts do you want to see?',
-        ff.CHOICES: fldc.get_choices(fldc.LOAN_AMT),
+        ff.CHOICES: flds.get_choices(flds.LOAN_AMT),
         ff.OPT: True,
         ff.DEFAULT: ff.ALL,
         ff.PARAM_TYPE: ff.QUERY_STR,
     },
     {
-        ff.FLD_NM: fldc.INT_RATE,
+        ff.FLD_NM: flds.INT_RATE,
         ff.QSTN: 'What interest rates do you want to see?',
-        ff.CHOICES: fldc.get_choices(fldc.INT_RATE),
+        ff.CHOICES: flds.get_choices(flds.INT_RATE),
         ff.OPT: True,
         ff.DEFAULT: ff.ALL,
         ff.PARAM_TYPE: ff.QUERY_STR,
     },
     {
-        ff.FLD_NM: fldc.PROD_TYPE,
+        ff.FLD_NM: flds.PROD_TYPE,
         ff.QSTN: 'What types of loans do you want to see?',
-        ff.CHOICES: fldc.get_choices(fldc.PROD_TYPE),
+        ff.CHOICES: flds.get_choices(flds.PROD_TYPE),
         ff.OPT: True,
         ff.DEFAULT: ff.ALL,
         ff.PARAM_TYPE: ff.QUERY_STR,
     },
     {
-        ff.FLD_NM: fldc.PURPOSE,
+        ff.FLD_NM: flds.PURPOSE,
         ff.QSTN: 'View loans for purpose:',
-        ff.CHOICES: fldc.get_choices(fldc.PURPOSE),
+        ff.CHOICES: flds.get_choices(flds.PURPOSE),
         ff.OPT: True,
         ff.DEFAULT: ff.ALL,
         ff.PARAM_TYPE: ff.QUERY_STR,
     },
     {
-        ff.FLD_NM: fldc.RACE,
+        ff.FLD_NM: flds.RACE,
         ff.QSTN: 'View loans by race of borrower:',
-        ff.CHOICES: fldc.get_choices(fldc.RACE),
+        ff.CHOICES: flds.get_choices(flds.RACE),
         ff.OPT: True,
         ff.DEFAULT: ff.ALL,
         ff.PARAM_TYPE: ff.QUERY_STR,
@@ -89,8 +89,8 @@ def get_form():
 
 
 def main():
-    flds = get_form()
-    print(f'{flds=}')
+    fields = get_form()
+    print(f'{fields=}')
 
 
 if __name__ == "__main__":

@@ -1,3 +1,5 @@
+from unittest.mock import patch
+
 import pytest
 
 import data.apis as apis
@@ -25,6 +27,8 @@ def stats():
     astats.del_stats_for_api(apis.TEST_API_ID)
 
 
+# @patch('data.apis.api_exists', return_value=True)
+# @patch('data.cats.cat_exists', return_value=False)
 def test_update_stats_for_api(api, stats):
     """
     Fetches are 0 when we create the stats, so should be one after update.
@@ -53,7 +57,7 @@ def test_update_stats_for_api_w_error(api, stats):
 def test_update_stats_for_api_first_time(api):
     """
     Make sure that we add the stats record if it's not already in the DB.
-    We first make sure the stats are in the DB, then we do an update, and then
+    We first make sure the stats aren't in the DB, then we do an update, and then
     make sure they are subsequently in the DB.
     (We don't use the `stats` fixture so that there are not stats for this API.
     """
