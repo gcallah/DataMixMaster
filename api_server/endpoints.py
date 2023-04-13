@@ -186,7 +186,7 @@ infra = Namespace(INFRA, 'Getting data about our infrastructure.')
 api.add_namespace(infra)
 
 # Now add the namespace (NS) to the endpoints:
-# We must sort out why some of these need a / and some don't!
+DMM_DATA_W_NS = f'{DMM_DATA}'
 SIGNUP_W_NS = f'/{ACCOUNT}/{SIGNUP}'
 LOGIN_W_NS = f'/{ACCOUNT}/{LOGIN}'
 PW_RESET_TOK_W_NS = f'/{ACCOUNT}/{PW_RESET_TOK}'
@@ -596,12 +596,10 @@ class Dashboard(Resource):
         """
         Return a page from a dashboard.
         """
-        print(f'{path=}')
         if not path:
             return redirect(f'/{DASHBOARD}/{wd.DEF_PAGE}')
         else:
             full_path = wd.get_path(topdir=PROJ_DIR, path=path)
-            print(f'{full_path=}')
             with open(full_path, 'rb') as page:
                 return make_response(page.read())
 

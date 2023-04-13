@@ -131,6 +131,22 @@ def test_endpoints_map():
     assert isinstance(resp_json[ep.EP_MAP_KEY], dict)
 
 
+SOME_CSV = 'Year,Value\n2021,19'
+
+
+@patch('data.time_series.fetch_time_series', return_value=SOME_CSV)
+def test_get_dmm_data(mock_fetch_time_series):
+    resp = TEST_CLIENT.get(f'{ep.DMM_DATA_W_NS}/some_data_id')
+    assert resp.status_code == OK
+
+
+@patch('data.time_series.fetch_time_series', return_value=None)
+def test_get_dmm_data_bad_series(mock_fetch_time_series):
+    resp = TEST_CLIENT.get(f'{ep.DMM_DATA_W_NS}/some_data_id')
+    assert resp.status_code == NOT_FOUND
+
+
+
 @patch('hmda.state_query_form.get_form', return_value=[])
 def test_get_hmda_form(mock_get_form):
     resp = TEST_CLIENT.get(f'{ep.HMDA_FORM_W_NS}')
