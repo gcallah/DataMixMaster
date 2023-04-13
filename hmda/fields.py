@@ -1,8 +1,8 @@
 """
-fld_choices.py: manages HMDA field choices.
+fields.py: manages HMDA fields.
 """
 
-# For now, let's match the HMDA field names.
+# Let's match the HMDA field names.
 YEAR = 'activity_year'
 STATE = 'state_code'
 LTV = 'loan_to_value_ratio'
