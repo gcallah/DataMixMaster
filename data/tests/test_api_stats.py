@@ -27,7 +27,7 @@ def stats():
     astats.del_stats_for_api(apis.TEST_API_ID)
 
 
-# @patch('data.apis.api_exists', return_value=True)
+# @patch('data.apis.api_exists', return_value=False)
 # @patch('data.cats.cat_exists', return_value=False)
 def test_update_stats_for_api(api, stats):
     """

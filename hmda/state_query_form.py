@@ -18,13 +18,13 @@ DESCR_LEN = 255
 HMDA_FORM_FLDS = [
     {
         ff.FLD_NM: flds.STATE,
-        ff.QSTN: 'Please choose a state:',
+        ff.QSTN: 'State:',
         ff.CHOICES: srepo.fetch_states(),
         ff.PARAM_TYPE: ff.PATH,
     },
     {
         ff.FLD_NM: flds.YEAR,
-        ff.QSTN: 'Please choose a year:',
+        ff.QSTN: 'Year:',
         ff.CHOICES: flds.get_choices(flds.YEAR),
         ff.PARAM_TYPE: ff.PATH,
     },
@@ -35,7 +35,7 @@ HMDA_FORM_FLDS = [
     # },
     {
         ff.FLD_NM: flds.LTV,
-        ff.QSTN: 'What Loan-To-Value ratios do you want to see?',
+        ff.QSTN: 'Loan-To-Value ratio:',
         ff.CHOICES: flds.get_choices(flds.LTV),
         ff.OPT: True,
         ff.DEFAULT: ff.ALL,
@@ -43,7 +43,7 @@ HMDA_FORM_FLDS = [
     },
     {
         ff.FLD_NM: flds.LOAN_AMT,
-        ff.QSTN: 'What loan amounts do you want to see?',
+        ff.QSTN: 'Loan amount:',
         ff.CHOICES: flds.get_choices(flds.LOAN_AMT),
         ff.OPT: True,
         ff.DEFAULT: ff.ALL,
@@ -51,7 +51,7 @@ HMDA_FORM_FLDS = [
     },
     {
         ff.FLD_NM: flds.INT_RATE,
-        ff.QSTN: 'What interest rates do you want to see?',
+        ff.QSTN: 'Interest rate:',
         ff.CHOICES: flds.get_choices(flds.INT_RATE),
         ff.OPT: True,
         ff.DEFAULT: ff.ALL,
@@ -59,7 +59,7 @@ HMDA_FORM_FLDS = [
     },
     {
         ff.FLD_NM: flds.PROD_TYPE,
-        ff.QSTN: 'What types of loans do you want to see?',
+        ff.QSTN: 'Loan type:',
         ff.CHOICES: flds.get_choices(flds.PROD_TYPE),
         ff.OPT: True,
         ff.DEFAULT: ff.ALL,
@@ -67,15 +67,31 @@ HMDA_FORM_FLDS = [
     },
     {
         ff.FLD_NM: flds.PURPOSE,
-        ff.QSTN: 'View loans for purpose:',
+        ff.QSTN: 'Loan purpose:',
         ff.CHOICES: flds.get_choices(flds.PURPOSE),
         ff.OPT: True,
         ff.DEFAULT: ff.ALL,
         ff.PARAM_TYPE: ff.QUERY_STR,
     },
     {
+        ff.FLD_NM: flds.PURCH_TYPE,
+        ff.QSTN: 'Loan purchaser:',
+        ff.CHOICES: flds.get_choices(flds.PURCH_TYPE),
+        ff.OPT: True,
+        ff.DEFAULT: ff.ALL,
+        ff.PARAM_TYPE: ff.QUERY_STR,
+    },
+    {
+        ff.FLD_NM: flds.ACTION,
+        ff.QSTN: 'Action taken:',
+        ff.CHOICES: flds.get_choices(flds.ACTION),
+        ff.OPT: True,
+        ff.DEFAULT: ff.ALL,
+        ff.PARAM_TYPE: ff.QUERY_STR,
+    },
+    {
         ff.FLD_NM: flds.RACE,
-        ff.QSTN: 'View loans by race of borrower:',
+        ff.QSTN: 'Race of borrower:',
         ff.CHOICES: flds.get_choices(flds.RACE),
         ff.OPT: True,
         ff.DEFAULT: ff.ALL,
