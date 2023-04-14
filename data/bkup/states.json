@@ -1,30 +1,30 @@
-{"_id":{"$oid":"6333c45cb81b8a4496a6f7e7"},"abbrevation":"AL","name":"Alabama"}
-{"_id":{"$oid":"6333c45db81b8a4496a6f7e8"},"abbrevation":"AK","name":"Alaska"}
-{"_id":{"$oid":"6333c45db81b8a4496a6f7e9"},"abbrevation":"AZ","name":"Arizona"}
-{"_id":{"$oid":"6333c45db81b8a4496a6f7ea"},"abbrevation":"AR","name":"Arkansas"}
-{"_id":{"$oid":"6333c45db81b8a4496a6f7eb"},"abbrevation":"CA","name":"California"}
-{"_id":{"$oid":"6333c45db81b8a4496a6f7ec"},"abbrevation":"CO","name":"Colorado"}
-{"_id":{"$oid":"6333c45db81b8a4496a6f7ed"},"abbrevation":"CT","name":"Connecticut"}
-{"_id":{"$oid":"6333c45db81b8a4496a6f7ee"},"abbrevation":"DE","name":"Delaware"}
-{"_id":{"$oid":"6333c45db81b8a4496a6f7ef"},"abbrevation":"DC","name":"Washington D.C."}
-{"_id":{"$oid":"6333c45db81b8a4496a6f7f0"},"abbrevation":"FL","name":"Florida"}
-{"_id":{"$oid":"6333c45db81b8a4496a6f7f1"},"abbrevation":"GA","name":"Georgia"}
-{"_id":{"$oid":"6333c45db81b8a4496a6f7f2"},"abbrevation":"HI","name":"Hawaii"}
-{"_id":{"$oid":"6333c45db81b8a4496a6f7f3"},"abbrevation":"ID","name":"Idaho"}
-{"_id":{"$oid":"6333c45db81b8a4496a6f7f4"},"abbrevation":"IL","name":"Illinois"}
-{"_id":{"$oid":"6333c45db81b8a4496a6f7f5"},"abbrevation":"IN","name":"Indiana"}
-{"_id":{"$oid":"6333c45db81b8a4496a6f7f6"},"abbrevation":"IA","name":"Iowa"}
-{"_id":{"$oid":"6333c45db81b8a4496a6f7f7"},"abbrevation":"KS","name":"Kansas"}
-{"_id":{"$oid":"6333c45db81b8a4496a6f7f8"},"abbrevation":"KY","name":"Kentucky"}
-{"_id":{"$oid":"6333c45eb81b8a4496a6f7f9"},"abbrevation":"LA","name":"Louisiana"}
-{"_id":{"$oid":"6333c45eb81b8a4496a6f7fa"},"abbrevation":"ME","name":"Maine"}
-{"_id":{"$oid":"6333c45eb81b8a4496a6f7fb"},"abbrevation":"MD","name":"Maryland"}
-{"_id":{"$oid":"6333c45eb81b8a4496a6f7fc"},"abbrevation":"MA","name":"Massachusetts"}
-{"_id":{"$oid":"6333c45eb81b8a4496a6f7fd"},"abbrevation":"MI","name":"Michigan"}
-{"_id":{"$oid":"6333c45eb81b8a4496a6f7fe"},"abbrevation":"MN","name":"Minnesota"}
-{"_id":{"$oid":"6333c45eb81b8a4496a6f7ff"},"abbrevation":"MS","name":"Mississippi"}
-{"_id":{"$oid":"6333c45eb81b8a4496a6f800"},"abbrevation":"MO","name":"Missouri"}
-{"_id":{"$oid":"6333c45eb81b8a4496a6f801"},"abbrevation":"MT","name":"Montana"}
+{"_id":{"$oid":"6333c45cb81b8a4496a6f7e7"},"abbrevation":"AL","name":"Alabama","fips_code":"01"}
+{"_id":{"$oid":"6333c45db81b8a4496a6f7e8"},"abbrevation":"AK","name":"Alaska","fips_code":"02"}
+{"_id":{"$oid":"6333c45db81b8a4496a6f7e9"},"abbrevation":"AZ","name":"Arizona","fips_code":"04"}
+{"_id":{"$oid":"6333c45db81b8a4496a6f7ea"},"abbrevation":"AR","name":"Arkansas","fips_code":"05"}
+{"_id":{"$oid":"6333c45db81b8a4496a6f7eb"},"abbrevation":"CA","name":"California","fips_code":"06"}
+{"_id":{"$oid":"6333c45db81b8a4496a6f7ec"},"abbrevation":"CO","name":"Colorado","fips_code":"08"}
+{"_id":{"$oid":"6333c45db81b8a4496a6f7ed"},"abbrevation":"CT","name":"Connecticut","fips_code":"09"}
+{"_id":{"$oid":"6333c45db81b8a4496a6f7ee"},"abbrevation":"DE","name":"Delaware","fips_code":"10"}
+{"_id":{"$oid":"6333c45db81b8a4496a6f7ef"},"abbrevation":"DC","name":"Washington D.C.","fips_code":"11"}
+{"_id":{"$oid":"6333c45db81b8a4496a6f7f0"},"abbrevation":"FL","name":"Florida","fips_code":"12"}
+{"_id":{"$oid":"6333c45db81b8a4496a6f7f1"},"abbrevation":"GA","name":"Georgia","fips_code":"13"}
+{"_id":{"$oid":"6333c45db81b8a4496a6f7f2"},"abbrevation":"HI","name":"Hawaii","fips_code":"15"}
+{"_id":{"$oid":"6333c45db81b8a4496a6f7f3"},"abbrevation":"ID","name":"Idaho","fips_code":"16"}
+{"_id":{"$oid":"6333c45db81b8a4496a6f7f4"},"abbrevation":"IL","name":"Illinois","fips_code":"17"}
+{"_id":{"$oid":"6333c45db81b8a4496a6f7f5"},"abbrevation":"IN","name":"Indiana","fips_code":"18"}
+{"_id":{"$oid":"6333c45db81b8a4496a6f7f6"},"abbrevation":"IA","name":"Iowa","fips_code":"19"}
+{"_id":{"$oid":"6333c45db81b8a4496a6f7f7"},"abbrevation":"KS","name":"Kansas","fips_code":"20"}
+{"_id":{"$oid":"6333c45db81b8a4496a6f7f8"},"abbrevation":"KY","name":"Kentucky","fips_code":"21"}
+{"_id":{"$oid":"6333c45eb81b8a4496a6f7f9"},"abbrevation":"LA","name":"Louisiana","fips_code":"22"}
+{"_id":{"$oid":"6333c45eb81b8a4496a6f7fa"},"abbrevation":"ME","name":"Maine","fips_code":"23"}
+{"_id":{"$oid":"6333c45eb81b8a4496a6f7fb"},"abbrevation":"MD","name":"Maryland","fips_code":"24"}
+{"_id":{"$oid":"6333c45eb81b8a4496a6f7fc"},"abbrevation":"MA","name":"Massachusetts","fips_code":"25"}
+{"_id":{"$oid":"6333c45eb81b8a4496a6f7fd"},"abbrevation":"MI","name":"Michigan","fips_code":"26"}
+{"_id":{"$oid":"6333c45eb81b8a4496a6f7fe"},"abbrevation":"MN","name":"Minnesota","fips_code":"27"}
+{"_id":{"$oid":"6333c45eb81b8a4496a6f7ff"},"abbrevation":"MS","name":"Mississippi","fips_code":"28"}
+{"_id":{"$oid":"6333c45eb81b8a4496a6f800"},"abbrevation":"MO","name":"Missouri","fips_code":"29"}
+{"_id":{"$oid":"6333c45eb81b8a4496a6f801"},"abbrevation":"MT","name":"Montana","fips_code":"30"}
 {"_id":{"$oid":"6333c45eb81b8a4496a6f802"},"abbrevation":"NE","name":"Nebraska"}
 {"_id":{"$oid":"6333c45eb81b8a4496a6f803"},"abbrevation":"NV","name":"Nevada"}
 {"_id":{"$oid":"6333c45eb81b8a4496a6f804"},"abbrevation":"NH","name":"New Hampshire"}
@@ -33,19 +33,19 @@
 {"_id":{"$oid":"6333c45eb81b8a4496a6f807"},"abbrevation":"NY","name":"New York"}
 {"_id":{"$oid":"6333c45eb81b8a4496a6f808"},"abbrevation":"NC","name":"North Carolina"}
 {"_id":{"$oid":"6333c45eb81b8a4496a6f809"},"abbrevation":"ND","name":"North Dakota"}
-{"_id":{"$oid":"6333c45eb81b8a4496a6f80a"},"abbrevation":"OH","name":"Ohio"}
-{"_id":{"$oid":"6333c45eb81b8a4496a6f80b"},"abbrevation":"OK","name":"Oklahoma"}
-{"_id":{"$oid":"6333c45eb81b8a4496a6f80c"},"abbrevation":"OR","name":"Oregon"}
-{"_id":{"$oid":"6333c45eb81b8a4496a6f80d"},"abbrevation":"PA","name":"Pennsylvania"}
-{"_id":{"$oid":"6333c45eb81b8a4496a6f80e"},"abbrevation":"RI","name":"Rhode Island"}
-{"_id":{"$oid":"6333c45eb81b8a4496a6f80f"},"abbrevation":"SC","name":"South Carolina"}
-{"_id":{"$oid":"6333c45eb81b8a4496a6f810"},"abbrevation":"SD","name":"South Dakota"}
-{"_id":{"$oid":"6333c45fb81b8a4496a6f811"},"abbrevation":"TN","name":"Tennessee"}
-{"_id":{"$oid":"6333c45fb81b8a4496a6f812"},"abbrevation":"TX","name":"Texas"}
-{"_id":{"$oid":"6333c45fb81b8a4496a6f813"},"abbrevation":"UT","name":"Utah"}
-{"_id":{"$oid":"6333c45fb81b8a4496a6f814"},"abbrevation":"VT","name":"Vermont"}
-{"_id":{"$oid":"6333c45fb81b8a4496a6f815"},"abbrevation":"VA","name":"Virginia"}
-{"_id":{"$oid":"6333c45fb81b8a4496a6f816"},"abbrevation":"WA","name":"Washington"}
-{"_id":{"$oid":"6333c45fb81b8a4496a6f817"},"abbrevation":"WV","name":"West Virginia"}
-{"_id":{"$oid":"6333c45fb81b8a4496a6f818"},"abbrevation":"WI","name":"Wisconsin"}
-{"_id":{"$oid":"6333c45fb81b8a4496a6f819"},"abbrevation":"WY","name":"Wyoming"}
+{"_id":{"$oid":"6333c45eb81b8a4496a6f80a"},"abbrevation":"OH","name":"Ohio","fips_code":"39"}
+{"_id":{"$oid":"6333c45eb81b8a4496a6f80b"},"abbrevation":"OK","name":"Oklahoma","fips_code":"40"}
+{"_id":{"$oid":"6333c45eb81b8a4496a6f80c"},"abbrevation":"OR","name":"Oregon","fips_code":"41"}
+{"_id":{"$oid":"6333c45eb81b8a4496a6f80d"},"abbrevation":"PA","name":"Pennsylvania","fips_code":"42"}
+{"_id":{"$oid":"6333c45eb81b8a4496a6f80e"},"abbrevation":"RI","name":"Rhode Island","fips_code":"44"}
+{"_id":{"$oid":"6333c45eb81b8a4496a6f80f"},"abbrevation":"SC","name":"South Carolina","fips_code":"45"}
+{"_id":{"$oid":"6333c45eb81b8a4496a6f810"},"abbrevation":"SD","name":"South Dakota","fips_code":"46"}
+{"_id":{"$oid":"6333c45fb81b8a4496a6f811"},"abbrevation":"TN","name":"Tennessee","fips_code":"47"}
+{"_id":{"$oid":"6333c45fb81b8a4496a6f812"},"abbrevation":"TX","name":"Texas","fips_code":"48"}
+{"_id":{"$oid":"6333c45fb81b8a4496a6f813"},"abbrevation":"UT","name":"Utah","fips_code":"49"}
+{"_id":{"$oid":"6333c45fb81b8a4496a6f814"},"abbrevation":"VT","name":"Vermont","fips_code":"50"}
+{"_id":{"$oid":"6333c45fb81b8a4496a6f815"},"abbrevation":"VA","name":"Virginia","fips_code":"51"}
+{"_id":{"$oid":"6333c45fb81b8a4496a6f816"},"abbrevation":"WA","name":"Washington","fips_code":"53"}
+{"_id":{"$oid":"6333c45fb81b8a4496a6f817"},"abbrevation":"WV","name":"West Virginia","fips_code":"54"}
+{"_id":{"$oid":"6333c45fb81b8a4496a6f818"},"abbrevation":"WI","name":"Wisconsin","fips_code":"55"}
+{"_id":{"$oid":"6333c45fb81b8a4496a6f819"},"abbrevation":"WY","name":"Wyoming","fips_code":"56"}

@@ -704,3 +704,8 @@
 {"_id":{"$oid":"642b200954e390df9db517da"},"query":{"api_ids":"KHM.NE.GDI.STKB.CD","freq":"1Y","sort":"asc","missing-data":"REMOVE"},"date":"2023-04-03"}
 {"_id":{"$oid":"642c52bcc4967b82b934d40e"},"query":{"api_ids":"AFG.AG.AGR.TRAC.NO","freq":"1Y","sort":"asc","missing-data":"REMOVE","start_date":"1972","end_date":"2008"},"date":"2023-04-04"}
 {"_id":{"$oid":"642d892bd555073958bc5149"},"query":{"api_ids":"AFG.AG.AGR.TRAC.NO","freq":"1Y","sort":"asc","missing-data":"REMOVE","start_date":"1972","end_date":"2008"},"date":"2023-04-05"}
+{"_id":{"$oid":"64371448f37b545af74653cd"},"query":{"api_ids":"USSLIND,DGORDER,TOTRESNS","freq":"1M","sort":"asc","missing-data":"REMOVE","start_date":"1959/01/01"},"date":"2023-04-12"}
+{"_id":{"$oid":"64371548f37b545af74653cf"},"query":{"api_ids":"19,24,IHLIDXUSCT","freq":"1D","sort":"asc","missing-data":"REMOVE","start_date":"1967/01/07"},"date":"2023-04-12"}
+{"_id":{"$oid":"6437991cc19abf36a3a98ad9"},"query":{"api_ids":"TCU,RECPROUSM156N,SAHMREALTIME","freq":"1M","sort":"asc","missing-data":"REMOVE","start_date":"1959/12/01"},"date":"2023-04-13"}
+{"_id":{"$oid":"64384ea214a6866fd592c563"},"query":{"api_ids":"TOTRESNS,RECPROUSM156N","freq":"1M","sort":"asc","missing-data":"REMOVE","start_date":"1959/01/01"},"date":"2023-04-13"}
+{"_id":{"$oid":"6438e1126d4c75e96249b4c6"},"query":{"api_ids":"RIFSPPAAAD30NB,DTCNRVHFNM","freq":"1M","sort":"asc","missing-data":"REMOVE","start_date":"1990/06/01"},"date":"2023-04-14"}
