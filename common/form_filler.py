@@ -5,6 +5,7 @@ from the command line.
 """
 FLD_NM = 'fld_nm'
 QSTN = 'question'
+DESCR = 'description'
 OPT = 'optional'
 CHOICES = 'choices'
 DEFAULT = 'default'

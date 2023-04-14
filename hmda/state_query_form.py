@@ -104,9 +104,19 @@ def get_form():
     return HMDA_FORM_FLDS
 
 
+def get_form_descr():
+    descr = {}
+    for fld in HMDA_FORM_FLDS:
+        fld_nm = fld[ff.FLD_NM]
+        descr[fld_nm] = fld[ff.QSTN]
+        if ff.CHOICES in fld:
+            descr[fld_nm] += f'\nChoices: {fld[ff.CHOICES]}'
+    return descr
+
+
 def main():
-    fields = get_form()
-    print(f'{fields=}')
+    # print(get_form())
+    print(f'Form Description: {get_form_descr()=}')
 
 
 if __name__ == "__main__":

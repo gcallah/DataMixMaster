@@ -86,3 +86,10 @@ def get_missing_data_map():
     for key, val in MD_HANDLERS.items():
         handling_map[key] = val[DESCR]
     return handling_map
+
+
+def missing_data_descr():
+    descr = ''
+    for handler, hdescr in get_missing_data_map().items():
+        descr += f'{handler}: {hdescr}\n'
+    return descr

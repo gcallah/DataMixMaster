@@ -142,6 +142,13 @@ def get_days_in_period(period):
     return period_days(unit) * freq * direction
 
 
+def freq_descr():
+    descr = ''
+    for val, fdescr in get_freq_map().items():
+        descr += f'{val}: {fdescr}\n'
+    return descr
+
+
 class Freq():
     """
     Frequencies act like strings, but are wrapped in a class to ensure

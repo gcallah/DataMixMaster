@@ -939,20 +939,6 @@ class APIData(Resource):
         return {"API data": data}
 
 
-def missing_data_descr():
-    descr = ''
-    for handler, hdescr in md.get_missing_data_map().items():
-        descr += f'{handler}: {hdescr}\n'
-    return descr
-
-
-def freq_descr():
-    descr = ''
-    for val, fdescr in frq.get_freq_map().items():
-        descr += f'{val}: {fdescr}\n'
-    return descr
-
-
 @dmm_data.route('/<name>')
 class DMMData(Resource):
     """
@@ -997,6 +983,7 @@ class HMDAStateList(Resource):
     """
     @api.response(HTTPStatus.OK, 'Success')
     @api.response(HTTPStatus.NOT_FOUND, 'State not found')
+    @api.doc(params=sqf.get_form_descr())
     def get(self, state_code, year):
         """
         Returns our data source categories as a list.
@@ -1057,14 +1044,14 @@ class CreateReport(Resource):
                      rq.TITLE: 'The title of the report.',
                      rq.FREQ: 'The desired result frequency of the result '
                               'report. Options currently supported:\n'
-                              f'{freq_descr()}',
+                              f'{frq.freq_descr()}',
                      rq.ORIGIN: 'A date the data should pass through (opt.)',
                      rq.SORT: f'The sort order: {sord.get_valid_orders()}',
                      rq.START_DATE: 'The starting date for the report (opt.).',
                      rq.END_DATE: 'The ending date for the report (opt.).',
                      rq.MISSING_DATA: 'What we should do with missing data. '
                                       'Options currently supported:\n'
-                                      f'{missing_data_descr()}'})
+                                      f'{md.missing_data_descr()}'})
     def get(self):
         """
         Create a report.
