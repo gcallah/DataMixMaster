@@ -1,4 +1,5 @@
 #!/bin/sh
+USER=gcallah
 
 if [ -z $MONGO_PASSWD ]
 then
