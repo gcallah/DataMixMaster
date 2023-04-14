@@ -488,13 +488,11 @@ class IsValidKey(Resource):
         401-unauthorized otherwise.
         """
         hdrs = get_req_headers(request)
-        print(hdrs)
         auth_key = ''
         if AUTH_KEY in hdrs:
             auth_key = AUTH_KEY
         else:
             raise wz.Unauthorized('Login key missing from headers.')
-        print(hdrs[auth_key])
         valid = ua.is_valid_key(hdrs[auth_key])
         if not valid:
             raise wz.Unauthorized(f'Invalid login key: {auth_key=}')
@@ -798,7 +796,6 @@ class AddNewDataSource(Resource):
                 raise wz.NotAcceptable(f'Data for {source} was not accepted.')
         except ValueError as e:
             raise wz.NotAcceptable(str(e))
-        print(f'Adding {new_dsrc.get_id()=} to repo.')
         dsrc_repo.add_data_source(new_dsrc.to_json())
         return {MESSAGE: 'Data source added!'}
 
@@ -931,9 +928,7 @@ class APIData(Resource):
         Fetches data from api_id with no processing.
         """
         data = dsrc_repo.get_data_source_data(api_id)
-        print(f'{data =}')
         if not data:
-            print('Raising not found')
             raise wz.NotFound(f'No data for {api_id=}')
         return {"API data": data}
 
@@ -987,8 +982,8 @@ class HMDAStateList(Resource):
         """
         Returns our data source categories as a list.
         """
-        loans = sq.fetch_loans(state_code, year)
-        if not loans:
+        loans = sq.fetch_loans(state_code, year, limit=1000)
+        if loans is None:
             raise wz.NotFound(f'No such state: {state_code}')
         return {MORTGAGES: loans}
 
