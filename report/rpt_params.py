@@ -48,12 +48,14 @@ RPT_PARAMS = [
         ff.FLD_NM: TITLE,
         ff.QSTN: "Choose a title for your report",
         ff.RECOMMENDED_PAGE: 1,
+        ff.PARAM_TYPE: ff.QUERY_STR,
     },
     {
         ff.FLD_NM: API_IDS,
         ff.QSTN: "Select the data sources for your report",
         ff.TYPECAST: ff.LIST,
         ff.RECOMMENDED_PAGE: 1,
+        ff.PARAM_TYPE: ff.QUERY_STR,
     },
     {
         ff.FLD_NM: FREQ,
@@ -61,6 +63,7 @@ RPT_PARAMS = [
         ff.CHOICES: frq.get_freq_map(),
         ff.RECOMMENDED_PAGE: 2,
         URL_NAME: STYPES,
+        ff.PARAM_TYPE: ff.QUERY_STR,
     },
     {
         ff.FLD_NM: SORT,
@@ -68,6 +71,7 @@ RPT_PARAMS = [
         ff.DEFAULT: sord.get_def_order(),
         ff.CHOICES: sord.get_order_map(),
         ff.RECOMMENDED_PAGE: 2,
+        ff.PARAM_TYPE: ff.QUERY_STR,
     },
     {
         ff.FLD_NM: MISSING_DATA,
@@ -75,6 +79,7 @@ RPT_PARAMS = [
         ff.DEFAULT: md.REMOVE,
         ff.CHOICES: md.get_missing_data_map(),
         ff.RECOMMENDED_PAGE: 2,
+        ff.PARAM_TYPE: ff.QUERY_STR,
     },
     {
         ff.FLD_NM: START_DATE,
@@ -85,7 +90,8 @@ RPT_PARAMS = [
         URL_NAME: DATE_RANGE,
         ff.PARAMS: {
             ff.FLD_NM: API_IDS
-        }
+        },
+        ff.PARAM_TYPE: ff.QUERY_STR,
     },
     {
         ff.FLD_NM: END_DATE,
@@ -96,9 +102,14 @@ RPT_PARAMS = [
         URL_NAME: DATE_RANGE,
         ff.PARAMS: {
             ff.FLD_NM: API_IDS
-        }
+        },
+        ff.PARAM_TYPE: ff.QUERY_STR,
     },
 ]
+
+
+def get_form_descr():
+    return ff.get_form_descr(RPT_PARAMS)
 
 
 def get_rpt_params():

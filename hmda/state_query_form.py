@@ -105,14 +105,7 @@ def get_form():
 
 
 def get_form_descr():
-    descr = {}
-    for fld in HMDA_FORM_FLDS:
-        if fld[ff.PARAM_TYPE] == ff.QUERY_STR:
-            fld_nm = fld[ff.FLD_NM]
-            descr[fld_nm] = fld[ff.QSTN]
-            if ff.CHOICES in fld:
-                descr[fld_nm] += f'\nChoices: {fld[ff.CHOICES]}'
-    return descr
+    return ff.get_form_descr(HMDA_FORM_FLDS)
 
 
 def main():

@@ -48,6 +48,17 @@ INTERACTIVE_FLD_DESCRIPS = [
 ]
 
 
+def get_form_descr(fld_descrips):
+    descr = {}
+    for fld in fld_descrips:
+        if fld[PARAM_TYPE] == QUERY_STR:
+            fld_nm = fld[FLD_NM]
+            descr[fld_nm] = fld[QSTN]
+            if CHOICES in fld:
+                descr[fld_nm] += f'\nChoices: {fld[CHOICES]}'
+    return descr
+
+
 def form(fld_descrips):
     print('For optional fields just hit Enter if you do not want a value.')
     print('For fields with a default just hit Enter if you want the default.')

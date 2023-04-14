@@ -47,7 +47,6 @@ import datasource.data_repos.data_repo as repo
 import datasource.data_repos.data_source_repo as dsrc_repo
 import datasource.data_repos.country_repo as cnt_repo
 import datasource.missing_data as md
-import datasource.sort_order as sord
 
 import hmda.state_query as sq
 import hmda.state_query_form as sqf
@@ -1035,23 +1034,7 @@ class CreateReport(Resource):
     Create a report.
     Class name will be changed, but one thing at a time!
     """
-    @api.doc(params={prms.API_IDS: 'Comma separated list of data source IDs',
-                     FMT: FMT_DESCR,
-                     rq.PAGE: 'Whether we should return a full html page or '
-                              'just a table (applies only where fmt=html)',
-                     rq.SPEC_FILE_NM: 'The name of the yaml file describing '
-                                      'the report (opt.)',
-                     rq.TITLE: 'The title of the report.',
-                     rq.FREQ: 'The desired result frequency of the result '
-                              'report. Options currently supported:\n'
-                              f'{frq.freq_descr()}',
-                     rq.ORIGIN: 'A date the data should pass through (opt.)',
-                     rq.SORT: f'The sort order: {sord.get_valid_orders()}',
-                     rq.START_DATE: 'The starting date for the report (opt.).',
-                     rq.END_DATE: 'The ending date for the report (opt.).',
-                     rq.MISSING_DATA: 'What we should do with missing data. '
-                                      'Options currently supported:\n'
-                                      f'{md.missing_data_descr()}'})
+    @api.doc(params=rparam.get_form_descr())
     def get(self):
         """
         Create a report.
