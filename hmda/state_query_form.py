@@ -30,7 +30,7 @@ HMDA_FORM_FLDS = [
     },
     # {
     #     ff.FLD_NM: flds.COUNTY,
-    #     ff.QSTN: 'Do you want to view just one county?',
+    #     ff.QSTN: 'County:',
     #     ff.OPT: True,
     # },
     {
