@@ -1,4 +1,6 @@
-declare -a STATES=$(sed 's/.[^A-Z]//' fips_codes.py)
+# We should just download a list of states to this dir.
+declare -a STATES='AL'
+# declare -a STATES=$(cat state_codes.txt)
 YEAR=2021
 
 for state in ${STATES[@]}; do

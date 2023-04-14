@@ -1,9 +1,19 @@
-IMP=/usr/bin/mongoimport
-DB="test_hmda"
+IMP=mongoimport
+MONGO_USER='gcallah'
+DB="hmdaDB"
 
-declare -a STATES=$(sed 's/.[^A-Z]//' fips_codes.py)
+CONNECT_STR="mongodb+srv://koukoumongo1.yud9b.mongodb.net/hmdaDB"
+
+if [ -z $MONGO_PASSWD ]
+then
+    echo "You must set MONGO_PASSWD in your env before running this script."
+    exit 1
+fi
+
+# declare -a STATES=$(cat state_codes.txt)
+declare -a STATES='AL'
 YEAR=2021
 
 for state in ${STATES[@]}; do
-	$IMP --db $DB --collection ${state} --type "csv" --headerline --file ../raw_data/${state}_$YEAR.csv
+	$IMP $CONNECT_STR --username $MONGO_USER --password $MONGO_PASSWD --db $DB --collection ${state} --type "csv" --headerline --file ../raw_data/${state}_$YEAR.csv
 done
