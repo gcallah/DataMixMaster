@@ -4,7 +4,7 @@ DB='hmdaDB'
 LOCAL=true
 
 declare -a STATES=$(cat state_codes.txt)
-YEAR=2021
+declare -a YEARS=(2018 2019 2020 2021)
 
 CONNECT_STR="mongodb://localhost:27017"
 
@@ -24,18 +24,19 @@ while getopts 'xs:y:' OPTION; do
 			;;
 		s)
 			declare -a STATES=$OPTARG
-			svalue="$OPTARG"
 			;;
 		y)
-			YEAR="$OPTARG"
+			declare -a YEARS="$OPTARG"
 			;;
 	esac
 done
 
 for state in ${STATES[@]}; do
-	if [ $LOCAL = true ] ; then
-		$IMP --db $DB --collection ${state} --type "csv" --headerline --file ../raw_data/${state}_$YEAR.csv
-	else
-		$IMP $CONNECT_STR --username $MONGO_USER --password $MONGO_PASSWD --db $DB --collection ${state} --type "csv" --headerline --file ../raw_data/${state}_$YEAR.csv
-	fi
+	for year in ${YEARS[@]}; do
+		if [ $LOCAL = true ] ; then
+			$IMP --db $DB --collection ${state} --type "csv" --headerline --file ../raw_data/${state}_$year.csv
+		else
+			$IMP $CONNECT_STR --username $MONGO_USER --password $MONGO_PASSWD --db $DB --collection ${state} --type "csv" --headerline --file ../raw_data/${state}_$year.csv
+		fi
+	done
 done
