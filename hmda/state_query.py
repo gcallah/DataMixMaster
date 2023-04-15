@@ -1,4 +1,9 @@
+import data.db_connect as dbc
+
 import datasource.data_repos.state_repo as srepo
+
+import hmda.fields as flds
+HMDA_DB = 'hmdaDB'
 
 TEST_LOANS = [
     {
@@ -56,7 +61,12 @@ TEST_LOANS = [
 ]
 
 
-def fetch_loans(state_code: str, year: str) -> list:
+def fetch_loans(state_code: str, year: str, limit: int = dbc.DOC_LIMIT,
+                other_params: dict = None) -> list:
     if not srepo.state_exists(state_code):
         return None
-    return TEST_LOANS
+    collection = state_code
+    params = {flds.YEAR: int(year)}
+    db_nm = dbc.setup_connection(HMDA_DB)
+    return dbc.select(db_nm, collection, filters=params, limit=limit,
+                      no_id=True)

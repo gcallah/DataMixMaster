@@ -418,47 +418,55 @@ class DataSource():
 DSRC_COMMON_FLDS = [
     {
         ff.FLD_NM: PASS_PHRASE,
-        ff.QSTN: 'Enter your pass phrase',
+        ff.QSTN: 'Enter your pass phrase:',
         ff.INPUT_TYPE: ff.PASSWORD,
+        ff.PARAM_TYPE: ff.QUERY_STR,
     },
     {
         ff.FLD_NM: NAME,
-        ff.QSTN: 'What is the name of this data source',
+        ff.QSTN: 'What is the name of this data source?',
         ff.FLD_LEN: NAME_LEN,
+        ff.PARAM_TYPE: ff.QUERY_STR,
     },
     {
         ff.FLD_NM: CAT_CODE,
-        ff.QSTN: 'What category does this fall under',
+        ff.QSTN: 'What category does this fall under?',
         ff.CHOICES: repo.fetch_cats(),
+        ff.PARAM_TYPE: ff.QUERY_STR,
     },
     {
         ff.FLD_NM: CAT_CODE2,
-        ff.QSTN: 'Do you want to add a secondary category',
+        ff.QSTN: 'Do you want to add a secondary category?',
         ff.CHOICES: repo.fetch_cats(),
         ff.OPT: True,
+        ff.PARAM_TYPE: ff.QUERY_STR,
     },
     {
         ff.FLD_NM: STYPE,
-        ff.QSTN: 'What is its time period',
+        ff.QSTN: 'What is its time period?',
         ff.CHOICES: frq.get_freq_map(),
+        ff.PARAM_TYPE: ff.QUERY_STR,
     },
     {
         ff.FLD_NM: DOMAIN,
         ff.QSTN: 'Enter the type of data the source contains, if there is '
-                 + 'just one data type',
+                 + 'just one data type:',
         ff.CHOICES: dom.get_domain_map(),
         ff.DEFAULT: DOM_DEFAULT,
+        ff.PARAM_TYPE: ff.QUERY_STR,
     },
     {
         ff.FLD_NM: UNITS,
-        ff.QSTN: 'What are the units',
+        ff.QSTN: 'What are the units?',
+        ff.PARAM_TYPE: ff.QUERY_STR,
     },
     {
         ff.FLD_NM: DESCR,
-        ff.QSTN: 'Do you want to provide more description (opt.)',
+        ff.QSTN: 'Do you want to provide more description (opt.)?',
         ff.OPT: True,
         # the length is just guidance to the front end:
         ff.FLD_LEN: DESCR_LEN,
+        ff.PARAM_TYPE: ff.QUERY_STR,
     },
 ]
 
@@ -471,6 +479,10 @@ GOOD_DSRC_JSON = {API_ID: TEST_API_ID,
                   STYPE: DAILY,
                   COLS: GOOD_COL_DICT,
                   API_SUBSET: DEF_API_SUBSET}
+
+
+def get_form_descr():
+    return ff.get_form_descr(DSRC_COMMON_FLDS)
 
 
 def get_test_data_source():

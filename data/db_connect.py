@@ -28,6 +28,8 @@ TIME_SERIES_DB = os.getenv("TIME_SERIES_DB", "time_seriesDB")
 
 TEST_PREFIX = 'test_'
 
+DOC_LIMIT = 100000
+
 # parameter names of mongo client settings
 SERVER_API_PARAM = 'server_api'
 CONN_TIMEOUT = 'connectTimeoutMS'
@@ -200,19 +202,25 @@ def fetch_all(db_nm, collect_nm, sort=NO_SORT, sort_fld='_id'):
     """
     all_docs = []
     sort_cond = _asmbl_sort_cond(sort=sort, sort_fld=sort_fld)
-    for doc in client[db_nm][collect_nm].find(sort=sort_cond):
+    for doc in client[db_nm][collect_nm].find(sort=sort_cond).limit(DOC_LIMIT):
         all_docs.append(json.loads(bsutil.dumps(doc)))
     return all_docs
 
 
-def select(db_nm, collect_nm, filters={}, sort=NO_SORT, sort_fld='_id'):
+def select(db_nm, collect_nm, filters={}, sort=NO_SORT, sort_fld='_id',
+           limit=DOC_LIMIT, no_id=False):
     """
     Select records from a collection matching filters.
     """
+    print(f'{filters=}')
     selected_docs = []
     sort_cond = _asmbl_sort_cond(sort=sort, sort_fld=sort_fld)
-    for doc in client[db_nm][collect_nm].find(filters, sort=sort_cond):
-        selected_docs.append(json.loads(bsutil.dumps(doc)))
+    for doc in client[db_nm][collect_nm].find(filters,
+                                              sort=sort_cond).limit(limit):
+        rec = json.loads(bsutil.dumps(doc))
+        if no_id:
+            del rec[DB_ID]
+        selected_docs.append(rec)
     return selected_docs
 
 
