@@ -982,7 +982,8 @@ class HMDAStateList(Resource):
         """
         Returns our data source categories as a list.
         """
-        loans = sq.fetch_loans(state_code, year, limit=1000)
+        args = acmn.get_args_from_req(request)
+        loans = sq.fetch_loans(state_code, year, opt_params=args, limit=1000)
         if loans is None:
             raise wz.NotFound(f'No such state: {state_code}')
         return {MORTGAGES: loans}
