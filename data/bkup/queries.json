@@ -709,3 +709,4 @@
 {"_id":{"$oid":"6437991cc19abf36a3a98ad9"},"query":{"api_ids":"TCU,RECPROUSM156N,SAHMREALTIME","freq":"1M","sort":"asc","missing-data":"REMOVE","start_date":"1959/12/01"},"date":"2023-04-13"}
 {"_id":{"$oid":"64384ea214a6866fd592c563"},"query":{"api_ids":"TOTRESNS,RECPROUSM156N","freq":"1M","sort":"asc","missing-data":"REMOVE","start_date":"1959/01/01"},"date":"2023-04-13"}
 {"_id":{"$oid":"6438e1126d4c75e96249b4c6"},"query":{"api_ids":"RIFSPPAAAD30NB,DTCNRVHFNM","freq":"1M","sort":"asc","missing-data":"REMOVE","start_date":"1990/06/01"},"date":"2023-04-14"}
+{"_id":{"$oid":"643ab2235eda25f8627cc987"},"query":{"api_ids":"AFG.AG.AGR.TRAC.NO,BLR.NY.ADJ.AEDU.GN.ZS","freq":"1Y","sort":"asc","missing-data":"REMOVE","start_date":"1972","end_date":"2008"},"date":"2023-04-15"}
