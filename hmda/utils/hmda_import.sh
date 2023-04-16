@@ -1,3 +1,5 @@
+#!/bin/bash
+
 IMP=mongoimport
 MONGO_USER='test'
 DB='hmdaDB'
@@ -23,10 +25,10 @@ while getopts 'xs:y:' OPTION; do
 			PASSWORD="$MONGO_PASSWD"
 			;;
 		s)
-			declare -a STATES=$OPTARG
+			STATES=($OPTARG)
 			;;
 		y)
-			declare -a YEARS="$OPTARG"
+			YEARS=($OPTARG)
 			;;
 	esac
 done
@@ -34,9 +36,9 @@ done
 for state in ${STATES[@]}; do
 	for year in ${YEARS[@]}; do
 		if [ $LOCAL = true ] ; then
-			$IMP --db $DB --collection ${state} --type "csv" --headerline --file ../raw_data/${state}_$year.csv
+			$IMP --db $DB --collection ${state} --type "csv" --headerline --mode upsert --file ../raw_data/${state}_$year.csv
 		else
-			$IMP $CONNECT_STR --username $MONGO_USER --password $MONGO_PASSWD --db $DB --collection ${state} --type "csv" --headerline --file ../raw_data/${state}_$year.csv
+			$IMP $CONNECT_STR --username $MONGO_USER --password $MONGO_PASSWD --db $DB --collection ${state} --type "csv" --headerline --mode upsert --file ../raw_data/${state}_$year.csv
 		fi
 	done
 done
