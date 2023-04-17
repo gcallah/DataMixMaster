@@ -1,5 +1,6 @@
 
 
+import hmda.fields as flds
 import hmda.state_query_form as sqf
 
 
@@ -9,3 +10,15 @@ def test_get_form():
 
 def test_get_form_descr():
     assert isinstance(sqf.get_form_descr(), dict)
+
+
+def test_get_fld_names():
+    ret = sqf.get_fld_names()
+    assert isinstance(ret, list)
+    assert flds.STATE in ret
+
+
+def test_get_states():
+    ret = sqf.get_states()
+    assert isinstance(ret, dict)
+    assert 'NY' in ret

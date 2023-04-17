@@ -32,16 +32,20 @@ PARAMS = 'params'
 # sometimes we don't want 'None' as the default in a pick list:
 ALL = 'All'
 
+TEST_FLD = 'test field'
+
 TEST_FLD_DESCRIPS = [
     {
-        FLD_NM: 'test field',
+        FLD_NM: TEST_FLD,
         DEFAULT: 'test default',
+        PARAM_TYPE: QUERY_STR,
+        QSTN: 'Why do we never get an answer?',
     }
 ]
 
 INTERACTIVE_FLD_DESCRIPS = [
     {
-        FLD_NM: 'test field',
+        FLD_NM: TEST_FLD,
         QSTN: 'Is this really a question?',
         DEFAULT: 'test default',
     }
@@ -51,12 +55,26 @@ INTERACTIVE_FLD_DESCRIPS = [
 def get_form_descr(fld_descrips):
     descr = {}
     for fld in fld_descrips:
-        if fld[PARAM_TYPE] == QUERY_STR:
+        if fld.get(PARAM_TYPE, '') == QUERY_STR:
             fld_nm = fld[FLD_NM]
             descr[fld_nm] = fld[QSTN]
             if CHOICES in fld:
                 descr[fld_nm] += f'\nChoices: {fld[CHOICES]}'
     return descr
+
+
+def get_fld_names(fld_descrips):
+    fld_nms = []
+    for fld in fld_descrips:
+        fld_nms.append(fld[FLD_NM])  # every field MUST have a name!
+    return fld_nms
+
+
+def get_input(dflt, opt, qstn):
+    """
+    So we can mock patch this.
+    """
+    return input(f'{dflt}{opt}{qstn} ')
 
 
 def form(fld_descrips):
@@ -74,7 +92,7 @@ def form(fld_descrips):
             dflt = f'(DEFAULT: {fld["default"]}) '
         # no question means don't ask:
         if QSTN in fld:
-            fld_vals[fld[FLD_NM]] = input(f'{dflt}{opt}{fld[QSTN]} ')
+            fld_vals[fld[FLD_NM]] = get_input(dflt, opt, fld[QSTN])
             if TYPECAST in fld:
                 if fld[TYPECAST] == INT:
                     fld_vals[fld[FLD_NM]] = int(fld_vals[fld[FLD_NM]])

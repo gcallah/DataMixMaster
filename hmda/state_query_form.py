@@ -108,8 +108,18 @@ def get_form_descr():
     return ff.get_form_descr(HMDA_FORM_FLDS)
 
 
+def get_fld_names():
+    return ff.get_fld_names(HMDA_FORM_FLDS)
+
+
+def get_states():
+    """
+    In case the HDMA list ever differs from the standard state list:
+    """
+    return srepo.fetch_states()
+
+
 def main():
-    # print(get_form())
     print(f'Form Description: {get_form_descr()=}')
 
 
