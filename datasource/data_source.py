@@ -458,6 +458,7 @@ DSRC_COMMON_FLDS = [
     {
         ff.FLD_NM: UNITS,
         ff.QSTN: 'What are the units?',
+        ff.FLD_LEN: NAME_LEN,
         ff.PARAM_TYPE: ff.QUERY_STR,
     },
     {
