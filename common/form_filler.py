@@ -8,6 +8,7 @@ QSTN = 'question'
 DESCR = 'description'
 OPT = 'optional'
 CHOICES = 'choices'
+MULTI = 'multiple'  # choice field that allows > 1 choice
 DEFAULT = 'default'
 TYPECAST = 'typecast'
 LOW_VAL = 'low_val'
@@ -40,14 +41,6 @@ TEST_FLD_DESCRIPS = [
         DEFAULT: 'test default',
         PARAM_TYPE: QUERY_STR,
         QSTN: 'Why do we never get an answer?',
-    }
-]
-
-INTERACTIVE_FLD_DESCRIPS = [
-    {
-        FLD_NM: TEST_FLD,
-        QSTN: 'Is this really a question?',
-        DEFAULT: 'test default',
     }
 ]
 
@@ -90,7 +83,7 @@ def form(fld_descrips):
             opt = '(OPTIONAL) '
         if DEFAULT in fld:
             dflt = f'(DEFAULT: {fld["default"]}) '
-        # no question means don't ask:
+        # no question means don't ask the user:
         if QSTN in fld:
             fld_vals[fld[FLD_NM]] = get_input(dflt, opt, fld[QSTN])
             if TYPECAST in fld:
@@ -105,7 +98,7 @@ def form(fld_descrips):
 
 
 def main():
-    result = form(INTERACTIVE_FLD_DESCRIPS)
+    result = form(TEST_FLD_DESCRIPS)
     print(result)
 
 

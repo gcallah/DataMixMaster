@@ -1,7 +1,5 @@
 """
-This is our base class that describes the interface
-for all data sources.
-Debating whether to put all of the field range functions in here...
+This module provides the HMDA state query form.
 """
 
 import common.form_filler as ff
@@ -15,11 +13,18 @@ NAME_LEN = 80
 DESCR_LEN = 255
 
 
+def get_states():
+    """
+    In case the HDMA list ever differs from the standard state list:
+    """
+    return srepo.fetch_states()
+
+
 HMDA_FORM_FLDS = [
     {
         ff.FLD_NM: flds.STATE,
         ff.QSTN: 'State:',
-        ff.CHOICES: srepo.fetch_states(),
+        ff.CHOICES: get_states(),
         ff.PARAM_TYPE: ff.PATH,
     },
     {
@@ -110,13 +115,6 @@ def get_form_descr():
 
 def get_fld_names():
     return ff.get_fld_names(HMDA_FORM_FLDS)
-
-
-def get_states():
-    """
-    In case the HDMA list ever differs from the standard state list:
-    """
-    return srepo.fetch_states()
 
 
 def main():
