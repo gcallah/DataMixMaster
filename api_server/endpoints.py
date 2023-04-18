@@ -50,6 +50,7 @@ import datasource.missing_data as md
 
 import hmda.state_query as sq
 import hmda.state_query_form as sqf
+import hmda.aggr_query_form as aqf
 
 import report.data_set as ds
 import report.rpt as rpt
@@ -162,6 +163,9 @@ ENDPOINTS = 'endpoints'
 INFRA = 'infrastruct'
 DMM_DATA = 'DMMData'
 HMDA_DATA = 'HMDAData'
+# types of HMDA data
+STATE = 'state'
+AGGR = 'aggregate'
 
 payment = Namespace(PAYMENT, 'Payments')
 api.add_namespace(payment, path='')
@@ -212,8 +216,9 @@ MISSING_DATA_W_NS = f'/{API_TYPES}/{MDATA_EP}'
 ADD_API_W_NS = f'/{ADD_API}{CREATE_API}'
 API_FORM_W_NS = f'/{ADD_API}{API_FORM}'
 API_FORM_LIST_W_NS = f'/{ADD_API}{API_FORM}/{LIST}'
-HMDA_FORM_W_NS = f'/{HMDA_DATA}/{FORM}'
-HMDA_LIST_W_NS = f'/{HMDA_DATA}/{LIST}'
+HMDA_STATE_FORM_W_NS = f'/{HMDA_DATA}/{STATE}/{FORM}'
+HMDA_STATE_LIST_W_NS = f'/{HMDA_DATA}/{STATE}/{LIST}'
+HMDA_AGGR_FORM_W_NS = f'/{HMDA_DATA}/{AGGR}/{FORM}'
 
 # For the frontend:
 ENDPOINTS_MAP = {
@@ -230,8 +235,8 @@ ENDPOINTS_MAP = {
     'CreateReport': CREATE_RPT_W_NS,
     'DateRange': DATE_RANGE_W_NS,
     'DeleteReport': DELETE_RPT_W_NS,
-    'HMDAStateForm': HMDA_FORM_W_NS,
-    'HMDAStateQuery': HMDA_LIST_W_NS,
+    'HMDAStateForm': HMDA_STATE_FORM_W_NS,
+    'HMDAStateQuery': HMDA_STATE_LIST_W_NS,
     'Login': LOGIN_W_NS,
     'ListRecips': LIST_RECIP_W_NS,
     'ListReports': LIST_RPT_W_NS,
@@ -951,13 +956,29 @@ class DMMData(Resource):
         return resp
 
 
+HMDA_AGGR_FORM = 'HMDA aggregate form'
+
+
+@hmda_data.route(f'/{AGGR}/{FORM}')
+class HMDAAggrForm(Resource):
+    """
+    Get the form for querying the HMDA aggregate data.
+    """
+    def get(self):
+        """
+        Get the form for querying the HMDA aggregate data.
+        """
+        form = aqf.get_form()
+        return {HMDA_AGGR_FORM: form}
+
+
 HMDA_STATE_FORM = 'HMDA state form'
 
 
-@hmda_data.route(f'/{FORM}')
-class HMDAForm(Resource):
+@hmda_data.route(f'/{STATE}/{FORM}')
+class HMDAStateForm(Resource):
     """
-    Get the form for querying the HMDA data.
+    Get the form for querying the HMDA state-level mortgage data.
     """
     def get(self):
         """
@@ -970,7 +991,7 @@ class HMDAForm(Resource):
 MORTGAGES = 'Mortgages'
 
 
-@hmda_data.route(f'/{LIST}/<state_code>/<year>')
+@hmda_data.route(f'/{STATE}/{LIST}/<state_code>/<year>')
 class HMDAStateList(Resource):
     """
     This endpoint lists mortgages from a state.
