@@ -1,0 +1,47 @@
+"""
+This class provides the HMDA aggregate query form.
+"""
+
+import common.form_filler as ff
+
+import hmda.state_query_form as sqf
+
+# guide number for front end forms:
+NAME_LEN = 80
+DESCR_LEN = 255
+
+STATES = 'states'
+FIELDS = 'fields'
+
+AGGR_FORM_FLDS = [
+    {
+        ff.FLD_NM: STATES,
+        ff.QSTN: 'Which states do you want to include?',
+        ff.CHOICES: sqf.get_states(),
+        ff.MULTI: True,  # user can pick more than one state!
+        ff.PARAM_TYPE: ff.QUERY_STR,
+    },
+    {
+        ff.FLD_NM: FIELDS,
+        ff.QSTN: 'Which fields do you want to include?',
+        ff.CHOICES: sqf.get_fld_names(),
+        ff.MULTI: True,  # user can pick more than one field!
+        ff.PARAM_TYPE: ff.QUERY_STR,
+    },
+]
+
+
+def get_form():
+    return AGGR_FORM_FLDS
+
+
+def get_form_descr():
+    return ff.get_form_descr(AGGR_FORM_FLDS)
+
+
+def main():
+    print(f'Form Description: {get_form_descr()=}')
+
+
+if __name__ == "__main__":
+    main()
