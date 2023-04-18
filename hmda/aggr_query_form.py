@@ -24,7 +24,7 @@ AGGR_FORM_FLDS = [
     {
         ff.FLD_NM: FIELDS,
         ff.QSTN: 'Which fields do you want to include?',
-        ff.CHOICES: sqf.get_fld_names(),
+        ff.CHOICES: sqf.get_query_fld_names(),
         ff.MULTI: True,  # user can pick more than one field!
         ff.PARAM_TYPE: ff.QUERY_STR,
     },

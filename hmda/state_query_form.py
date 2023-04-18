@@ -117,6 +117,10 @@ def get_fld_names():
     return ff.get_fld_names(HMDA_FORM_FLDS)
 
 
+def get_query_fld_names():
+    return ff.get_query_fld_names(HMDA_FORM_FLDS)
+
+
 def main():
     print(f'Form Description: {get_form_descr()=}')
 
