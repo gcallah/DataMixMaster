@@ -38,6 +38,12 @@ def gen_new_user_email():
 
 @pytest.fixture(scope='function')
 def a_user():
+    # let's try deleting the user first, in case some earlier test failure 
+    # left this user in the db.
+    try:
+        usr.del_user(A_USERS_EMAIL)
+    except ValueError:
+        pass
     user = usr.create_user(A_USERS_EMAIL, TEST_FN, TEST_LN, VALID_PASSWD, TEST_SALT)
     yield user
     usr.del_user(A_USERS_EMAIL)
