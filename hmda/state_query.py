@@ -3,7 +3,7 @@ import data.db_connect as dbc
 import datasource.data_repos.state_repo as srepo
 
 import hmda.fields as flds
-HMDA_DB = 'hmdaDB'
+HMDA_DB = dbc.HMDA_DB
 
 TEST_LOANS = [
     {

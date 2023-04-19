@@ -9,6 +9,7 @@ DESCR = 'description'
 OPT = 'optional'
 CHOICES = 'choices'
 MULTI = 'multiple'  # choice field that allows > 1 choice
+RANGE = 'range'  # designates a field that selects a range of values
 DEFAULT = 'default'
 TYPECAST = 'typecast'
 LOW_VAL = 'low_val'

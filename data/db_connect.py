@@ -22,9 +22,14 @@ db_params = "retryWrites=true&w=majority"
 DB_ID = '_id'  # what our db uses as an ID
 DB_ID_LEN = 24
 
+MAX_DB_INT = 9223372036854775807
+
+# Not sure we need these `getenv` calls!
 API_DB = os.getenv("API_DB", "apiDB")
 USER_DB = os.getenv("USER_DB", "userDB")
 TIME_SERIES_DB = os.getenv("TIME_SERIES_DB", "time_seriesDB")
+HMDA_DB = 'hmdaDB'
+
 
 TEST_PREFIX = 'test_'
 
