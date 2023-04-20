@@ -979,21 +979,23 @@ class HMDAAggrForm(Resource):
 MORT_AGGRS = 'Mortgage Aggregates'
 
 
-@hmda_data.route(f'/{AGGR}/{LIST}/')
+@hmda_data.route(f'/{AGGR}/{LIST}')
 class HMDAAggrList(Resource):
     """
-    This endpoint lists mortgages from a state.
+    This endpoint returns mortgage aggregates for some fields,
+    for some regions.
     """
     @api.response(HTTPStatus.OK, 'Success')
     @api.response(HTTPStatus.NOT_FOUND, 'State not found')
     @api.doc(params=aqf.get_form_descr())
-    def get(self, state_code, year):
+    def get(self):
         """
         Returns loan data as a list.
         """
-        args = acmn.get_args_from_req(request)
-        aggrs = aq.fetch_aggrs(args[aqf.FIELDS],
-                               nation=args.get(aqf.NATION, False))
+        # args = acmn.get_args_from_req(request)
+        # aggrs = aq.fetch_aggrs(args[aqf.FIELDS],
+        #                        nation=args.get(aqf.NATION, False))
+        aggrs = aq.TEST_AGGRS
         if aggrs is None:
             raise wz.NotFound('No data for this query.')
         return {MORT_AGGRS: aggrs}

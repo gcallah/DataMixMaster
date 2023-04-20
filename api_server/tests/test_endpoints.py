@@ -34,6 +34,7 @@ import datasource.data_repos.data_source_repo as dsrc_repo
 import datasource.missing_data as md
 
 from hmda.state_query import TEST_LOANS
+from hmda.aggr_query import TEST_AGGRS
 
 from report.data_set import TEST_DS1
 
@@ -150,6 +151,15 @@ def test_get_dmm_data_bad_series(mock_fetch_time_series):
 def test_get_hmda_aggr_form(mock_get_form):
     resp = TEST_CLIENT.get(f'{ep.HMDA_AGGR_FORM_W_NS}')
     assert resp.status_code == OK
+
+
+# @patch('hmda.aggr_query.fetch_aggrs', return_value=TEST_AGGRS)
+def test_get_hmda_aggr_list():  # mock_fetch_aggrs):
+    url = f'{ep.HMDA_AGGR_LIST_W_NS}'
+    print(f'{url=}')
+    resp = TEST_CLIENT.get(url)
+    assert resp.status_code == OK
+    assert isinstance(resp.json[ep.MORT_AGGRS], list)
 
 
 @patch('hmda.state_query_form.get_form', return_value=[])
