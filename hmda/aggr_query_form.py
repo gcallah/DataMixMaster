@@ -10,23 +10,31 @@ import hmda.state_query_form as sqf
 NAME_LEN = 80
 DESCR_LEN = 255
 
+NATION = 'nation'
 STATES = 'states'
 FIELDS = 'fields'
 
 AGGR_FORM_FLDS = [
-    {
-        ff.FLD_NM: STATES,
-        ff.QSTN: 'Which states do you want to include?',
-        ff.CHOICES: sqf.get_states(),
-        ff.MULTI: True,  # user can pick more than one state!
-        ff.PARAM_TYPE: ff.QUERY_STR,
-    },
     {
         ff.FLD_NM: FIELDS,
         ff.QSTN: 'Which fields do you want to include?',
         ff.CHOICES: sqf.get_query_fld_names(),
         ff.MULTI: True,  # user can pick more than one field!
         ff.PARAM_TYPE: ff.QUERY_STR,
+    },
+    {
+        ff.FLD_NM: NATION,
+        ff.QSTN: 'Do you want to include national aggregates?',
+        ff.PARAM_TYPE: ff.QUERY_STR,
+        ff.OPT: True,
+    },
+    {
+        ff.FLD_NM: STATES,
+        ff.QSTN: 'Which states do you want to include?',
+        ff.CHOICES: sqf.get_states(),
+        ff.MULTI: True,  # user can pick more than one state!
+        ff.PARAM_TYPE: ff.QUERY_STR,
+        ff.OPT: True,
     },
 ]
 

@@ -50,6 +50,7 @@ import datasource.missing_data as md
 
 import hmda.state_query as sq
 import hmda.state_query_form as sqf
+import hmda.aggr_query as aq
 import hmda.aggr_query_form as aqf
 
 import report.data_set as ds
@@ -219,6 +220,7 @@ API_FORM_LIST_W_NS = f'/{ADD_API}{API_FORM}/{LIST}'
 HMDA_STATE_FORM_W_NS = f'/{HMDA_DATA}/{STATE}/{FORM}'
 HMDA_STATE_LIST_W_NS = f'/{HMDA_DATA}/{STATE}/{LIST}'
 HMDA_AGGR_FORM_W_NS = f'/{HMDA_DATA}/{AGGR}/{FORM}'
+HMDA_AGGR_LIST_W_NS = f'/{HMDA_DATA}/{AGGR}/{LIST}'
 
 # For the frontend:
 ENDPOINTS_MAP = {
@@ -237,6 +239,8 @@ ENDPOINTS_MAP = {
     'DeleteReport': DELETE_RPT_W_NS,
     'HMDAStateForm': HMDA_STATE_FORM_W_NS,
     'HMDAStateQuery': HMDA_STATE_LIST_W_NS,
+    'HMDAAggrForm': HMDA_AGGR_FORM_W_NS,
+    'HMDAAggrQuery': HMDA_AGGR_LIST_W_NS,
     'Login': LOGIN_W_NS,
     'ListRecips': LIST_RECIP_W_NS,
     'ListReports': LIST_RPT_W_NS,
@@ -972,6 +976,29 @@ class HMDAAggrForm(Resource):
         return {HMDA_AGGR_FORM: form}
 
 
+MORT_AGGRS = 'Mortgage Aggregates'
+
+
+@hmda_data.route(f'/{AGGR}/{LIST}/')
+class HMDAAggrList(Resource):
+    """
+    This endpoint lists mortgages from a state.
+    """
+    @api.response(HTTPStatus.OK, 'Success')
+    @api.response(HTTPStatus.NOT_FOUND, 'State not found')
+    @api.doc(params=aqf.get_form_descr())
+    def get(self, state_code, year):
+        """
+        Returns loan data as a list.
+        """
+        args = acmn.get_args_from_req(request)
+        aggrs = aq.fetch_aggrs(args[aqf.FIELDS],
+                               nation=args.get(aqf.NATION, False))
+        if aggrs is None:
+            raise wz.NotFound('No data for this query.')
+        return {MORT_AGGRS: aggrs}
+
+
 HMDA_STATE_FORM = 'HMDA state form'
 
 
@@ -1001,7 +1028,7 @@ class HMDAStateList(Resource):
     @api.doc(params=sqf.get_form_descr())
     def get(self, state_code, year):
         """
-        Returns our data source categories as a list.
+        Returns loan data as a list.
         """
         args = acmn.get_args_from_req(request)
         loans = sq.fetch_loans(state_code, year, opt_params=args, limit=1000)

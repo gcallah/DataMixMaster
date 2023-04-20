@@ -102,6 +102,7 @@ FRED_FORM = (dsrc.DSRC_COMMON_FLDS
                  },
                  {
                      ff.FLD_NM: CITE,
+                     ff.FLD_LEN: dsrc.NAME_LEN,
                      ff.QSTN: 'How should we cite this API',
                      ff.DEFAULT: 'St. Louis Federal Reserve Economic Data'
                  },

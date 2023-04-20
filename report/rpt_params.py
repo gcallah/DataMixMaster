@@ -8,19 +8,7 @@ import data.freq as frq
 import datasource.missing_data as md
 import datasource.sort_order as sord
 
-# Some of these should be eliminated once we cutover to form_filler style.
-STR = 'str'
-VAL = 'val'
-TYPE = 'type'
-FORM = 'form'
-METHOD = 'method'
-URL = 'url'
 URL_NAME = 'url_name'
-
-# These probably remain:
-BOOL = 'bool'
-NAME = 'name'
-LIST = 'list'
 
 SORT = 'sort'
 MISSING_DATA = 'missing-data'
