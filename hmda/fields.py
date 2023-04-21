@@ -165,6 +165,7 @@ def is_range_fld(fld_nm):
 
 def get_low_val(fld_nm, key):
     if is_range_fld(fld_nm):
+        key = int(key)
         return FIELDS[fld_nm][key][LOW_VAL]
     else:
         return None
@@ -172,6 +173,7 @@ def get_low_val(fld_nm, key):
 
 def get_high_val(fld_nm, key):
     if is_range_fld(fld_nm):
+        key = int(key)
         return FIELDS[fld_nm][key][HI_VAL]
     else:
         return None

@@ -36,6 +36,21 @@ TEST_LOANS = [
 
 
 def handle_range_params(params, opt_params):
+    """
+    Create range parameter query specs.
+    """
+    del_list = []
+    for param in opt_params:
+        if flds.is_range_fld(param):
+            print(f'{param=} is range field')
+            low_val = flds.get_low_val(param, opt_params[param])
+            print(f'{low_val =}')
+            hi_val = flds.get_high_val(param, opt_params[param])
+            print(f'{hi_val =}')
+            params[param] = {dbc.GTE: low_val, dbc.LTE: hi_val}
+            del_list.append(param)
+    for param in del_list:
+        del opt_params[param]
     return params
 
 
@@ -56,6 +71,7 @@ def fetch_loans(state_code: str, year: str, limit: int = dbc.DOC_LIMIT,
     collection = state_code
     params = {flds.YEAR: int(year)}
     if opt_params:
+        params = handle_range_params(params, opt_params)
         params = handle_int_params(params, opt_params)
     db_nm = dbc.setup_connection(HMDA_DB)
     return dbc.select(db_nm, collection, filters=params, limit=limit,

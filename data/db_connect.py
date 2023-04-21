@@ -19,6 +19,9 @@ passwd = os.environ.get("MONGO_PASSWD", '')
 cloud_mdb = "mongodb+srv"
 db_params = "retryWrites=true&w=majority"
 
+LTE = '$lte'
+GTE = '$gte'
+
 DB_ID = '_id'  # what our db uses as an ID
 DB_ID_LEN = 24
 
