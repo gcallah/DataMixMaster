@@ -9,13 +9,13 @@ STR_INT_KEY = 'An int as str'
 STR_KEY = 'Just a string.'
 
 
-def test_handle_opt_params_convert_int():
-    new_params = sq.handle_opt_params({}, {STR_INT_KEY: '54'})
+def test_handle_int_params_convert_int():
+    new_params = sq.handle_int_params({}, {STR_INT_KEY: '54'})
     assert new_params[STR_INT_KEY] == 54
 
 
-def test_handle_opt_params_dont_convert_str():
-    new_params = sq.handle_opt_params({}, {STR_KEY: 'Not an int'})
+def test_handle_int_params_dont_convert_str():
+    new_params = sq.handle_int_params({}, {STR_KEY: 'Not an int'})
     assert new_params[STR_KEY] == 'Not an int'
 
 

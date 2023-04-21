@@ -19,7 +19,7 @@ PURCH_TYPE = 'purchaser_type'
 
 # field characteristics:
 DESCR = 'description'
-LO_VAL = 'low_value'
+LOW_VAL = 'low_value'
 HI_VAL = 'high_value'
 
 FIELDS = {
@@ -91,32 +91,32 @@ FIELDS = {
     LOAN_AMT: {
         0: {
             DESCR: 'Under $100,000',
-            LO_VAL: 0,
+            LOW_VAL: 0,
             HI_VAL: 99999.99,
         },
         100000: {
             DESCR: '$100,000 - $200,000',
-            LO_VAL: 100000,
+            LOW_VAL: 100000,
             HI_VAL: 199999.99,
         },
         200000: {
             DESCR: '$200,000 - $300,000',
-            LO_VAL: 200000,
+            LOW_VAL: 200000,
             HI_VAL: 299999.99,
         },
         300000: {
             DESCR: '$300,000 - $400,000',
-            LO_VAL: 300000,
+            LOW_VAL: 300000,
             HI_VAL: 399999.99,
         },
         400000: {
             DESCR: '$400,000 - $500,000',
-            LO_VAL: 400000,
+            LOW_VAL: 400000,
             HI_VAL: 499999.99,
         },
         500000: {
             DESCR: 'Over $500,000',
-            LO_VAL: 500000,
+            LOW_VAL: 500000,
             HI_VAL: MAX_DB_INT,
         },
     },
@@ -150,3 +150,28 @@ def get_choices(fld_nm: str) -> dict:
 
 def is_valid_choice(fld_nm, choice) -> bool:
     return choice in get_choices(fld_nm)
+
+
+def is_range_fld(fld_nm):
+    """
+    If ANY value is a range, all must be.
+    """
+    for key in FIELDS[fld_nm]:
+        # we could just as well check for HI_VAL!
+        if LOW_VAL in FIELDS[fld_nm][key]:
+            return True
+    return False
+
+
+def get_low_val(fld_nm, key):
+    if is_range_fld(fld_nm):
+        return FIELDS[fld_nm][key][LOW_VAL]
+    else:
+        return None
+
+
+def get_high_val(fld_nm, key):
+    if is_range_fld(fld_nm):
+        return FIELDS[fld_nm][key][HI_VAL]
+    else:
+        return None

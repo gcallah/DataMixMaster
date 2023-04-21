@@ -35,7 +35,11 @@ TEST_LOANS = [
 ]
 
 
-def handle_opt_params(params, opt_params):
+def handle_range_params(params, opt_params):
+    return params
+
+
+def handle_int_params(params, opt_params):
     # must change the strings passed from endpoint into ints if possible:
     for param in opt_params:
         try:
@@ -52,7 +56,7 @@ def fetch_loans(state_code: str, year: str, limit: int = dbc.DOC_LIMIT,
     collection = state_code
     params = {flds.YEAR: int(year)}
     if opt_params:
-        params = handle_opt_params(params, opt_params)
+        params = handle_int_params(params, opt_params)
     db_nm = dbc.setup_connection(HMDA_DB)
     return dbc.select(db_nm, collection, filters=params, limit=limit,
                       no_id=True)
