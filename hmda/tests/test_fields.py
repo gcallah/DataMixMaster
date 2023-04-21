@@ -8,7 +8,7 @@ import hmda.fields as flds
 
 
 def test_is_valid_choice():
-    for fld in flds.FLD_CHOICES:
+    for fld in flds.FIELDS:
         for choice in flds.get_choices(fld):
             assert flds.is_valid_choice(fld, choice)
 

@@ -990,7 +990,7 @@ class HMDAAggrList(Resource):
     @api.doc(params=aqf.get_form_descr())
     def get(self):
         """
-        Returns loan data as a list.
+        Returns aggregate loan data as a list.
         """
         # args = acmn.get_args_from_req(request)
         # aggrs = aq.fetch_aggrs(args[aqf.FIELDS],

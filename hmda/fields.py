@@ -1,6 +1,8 @@
 """
 fields.py: manages HMDA fields.
 """
+from data.db_connect import MAX_DB_INT
+
 
 # Let's match the HMDA field names.
 YEAR = 'activity_year'
@@ -15,96 +17,136 @@ RACE = 'derived_race'
 ACTION = 'action_taken'
 PURCH_TYPE = 'purchaser_type'
 
-FLD_CHOICES = {
+# field characteristics:
+DESCR = 'description'
+LO_VAL = 'low_value'
+HI_VAL = 'high_value'
+
+FIELDS = {
     PURCH_TYPE: {
-        0: 'Not applicable',
-        1: 'Fannie Mae',
-        2: 'Ginnie Mae',
-        3: 'Freddie Mac',
-        4: 'Farmer Mac',
-        5: 'Private securitizer',
-        6: 'Commercial bank, savings bank, or savings association',
-        71: 'Credit union, mortgage company, or finance company',
-        72: 'Life insurance company',
-        8: 'Affiliate institution',
-        9: 'Other type of purchaser',
+        0: {DESCR: 'Not applicable', },
+        1: {DESCR: 'Fannie Mae', },
+        2: {DESCR: 'Ginnie Mae', },
+        3: {DESCR: 'Freddie Mac', },
+        4: {DESCR: 'Farmer Mac', },
+        5: {DESCR: 'Private securitizer', },
+        6: {DESCR: 'Commercial bank, savings bank, or savings association', },
+        71: {DESCR: 'Credit union, mortgage company, or finance company', },
+        72: {DESCR: 'Life insurance company', },
+        8: {DESCR: 'Affiliate institution', },
+        9: {DESCR: 'Other type of purchaser', },
     },
     ACTION: {
-        1: 'Loan originated',
-        2: 'Application approved but not accepted',
-        3: 'Application denied',
-        4: 'Application withdrawn by applicant',
-        5: 'File closed for incompleteness',
-        6: 'Purchased loan',
-        7: 'Preapproval request denied',
-        8: 'Preapproval request approved but not accepted',
+        1: {DESCR: 'Loan originated', },
+        2: {DESCR: 'Application approved but not accepted', },
+        3: {DESCR: 'Application denied', },
+        4: {DESCR: 'Application withdrawn by applicant', },
+        5: {DESCR: 'File closed for incompleteness', },
+        6: {DESCR: 'Purchased loan', },
+        7: {DESCR: 'Preapproval request denied', },
+        8: {DESCR: 'Preapproval request approved but not accepted', },
     },
-    RACE: [
-         'American Indian or Alaska Native',
-         'Asian',
-         'Black or African American',
-         'Native Hawaiian or Other Pacific Islander',
-         'White',
-         '2 or more minority races',
-         'Joint',
-         'Free Form Text Only',
-         'Race Not Available',
-    ],
+    RACE: {
+        'American Indian or Alaska Native': {
+            DESCR: 'American Indian or Alaska Native'
+        },
+        'Asian': {DESCR: 'Asian'},
+        'Black or African American': {DESCR: 'Black or African American'},
+        'Native Hawaiian or Other Pacific Islander': {
+            DESCR: 'Native Hawaiian or Other Pacific Islander'
+        },
+        'White': {DESCR: 'White'},
+        '2 or more minority races': {DESCR: '2 or more minority races'},
+        'Joint': {DESCR: 'Joint'},
+        'Free Form Text Only': {DESCR: 'Free Form Text Only'},
+        'Race Not Available': {DESCR: 'Race Not Available'},
+    },
     PURPOSE: {
-        1: 'Home purchase',
-        2: 'Home improvement',
-        31: 'Refinancing',
-        32: 'Cash-out refinancing',
-        4: 'Other purpose',
-        5: 'Not applicable',
+        1: {DESCR: 'Home purchase', },
+        2: {DESCR: 'Home improvement', },
+        31: {DESCR: 'Refinancing', },
+        32: {DESCR: 'Cash-out refinancing', },
+        4: {DESCR: 'Other purpose', },
+        5: {DESCR: 'Not applicable', },
     },
-    PROD_TYPE: [
-         'Conventional:First Lien',
-         'FHA:First Lien',
-         'VA:First Lien',
-         'FSA/RHS:First Lien',
-         'Conventional:Subordinate Lien',
-         'FHA:Subordinate Lien',
-         'VA:Subordinate Lien',
-         'FSA/RHS:Subordinate Lien',
-    ],
+    PROD_TYPE: {
+         'Conventional:First Lien': {DESCR: 'Conventional:First Lien'},
+         'FHA:First Lien': {DESCR: 'FHA:First Lien'},
+         'VA:First Lien': {DESCR: 'VA:First Lien'},
+         'FSA/RHS:First Lien': {DESCR: 'FSA/RHS:First Lien'},
+         'Conventional:Subordinate Lien': {
+             DESCR: 'Conventional:Subordinate Lien'
+         },
+         'FHA:Subordinate Lien': {DESCR: 'FHA:Subordinate Lien'},
+         'VA:Subordinate Lien': {DESCR: 'VA:Subordinate Lien'},
+         'FSA/RHS:Subordinate Lien': {DESCR: 'FSA/RHS:Subordinate Lien'},
+    },
     LTV: {
-        0: 'Under 50%',
-        50: '50% to 70%',
-        70: '70% to 90%',
-        90: '90% to 100%',
-        100: 'Over 100%',
+        0: {DESCR: 'Under 50%', },
+        50: {DESCR: '50% to 70%', },
+        70: {DESCR: '70% to 90%', },
+        90: {DESCR: '90% to 100%', },
+        100: {DESCR: 'Over 100%', },
     },
     LOAN_AMT: {
-        0: 'Under $100,000',
-        100000: '$100,000 - $200,000',
-        200000: '$200,000 - $300,000',
-        300000: '$300,000 - $400,000',
-        400000: '$400,000 - $500,000',
-        500000: 'Over $500,000',
+        0: {
+            DESCR: 'Under $100,000',
+            LO_VAL: 0,
+            HI_VAL: 99999.99,
+        },
+        100000: {
+            DESCR: '$100,000 - $200,000',
+            LO_VAL: 100000,
+            HI_VAL: 199999.99,
+        },
+        200000: {
+            DESCR: '$200,000 - $300,000',
+            LO_VAL: 200000,
+            HI_VAL: 299999.99,
+        },
+        300000: {
+            DESCR: '$300,000 - $400,000',
+            LO_VAL: 300000,
+            HI_VAL: 399999.99,
+        },
+        400000: {
+            DESCR: '$400,000 - $500,000',
+            LO_VAL: 400000,
+            HI_VAL: 499999.99,
+        },
+        500000: {
+            DESCR: 'Over $500,000',
+            LO_VAL: 500000,
+            HI_VAL: MAX_DB_INT,
+        },
     },
     YEAR: {
-        2018: 2018,
-        2019: 2019,
-        2020: 2020,
-        2021: 2021,
-        # 2022: '2022',  # not available yet!
+        2018: {DESCR: '2018', },
+        2019: {DESCR: '2019', },
+        2020: {DESCR: '2020', },
+        2021: {DESCR: '2021', },
+        # 2022: {DESCR: '2022',  # not available yet!
     },
     INT_RATE: {
-        0: '0% - 1%',
-        1: '1% - 2%',
-        2: '2% - 3%',
-        3: '3% - 4%',
-        4: '4% - 5%',
-        5: '5% - 6%',
-        6: 'Greater than 6%',
+        0: {DESCR: '0% - 1%', },
+        1: {DESCR: '1% - 2%', },
+        2: {DESCR: '2% - 3%', },
+        3: {DESCR: '3% - 4%', },
+        4: {DESCR: '4% - 5%', },
+        5: {DESCR: '5% - 6%', },
+        6: {DESCR: 'Greater than 6%', },
     },
 }
 
 
-def get_choices(fld: str) -> dict:
-    return FLD_CHOICES[fld]
+def get_choices(fld_nm: str) -> dict:
+    choices = {}
+    if fld_nm in FIELDS:
+        fld = FIELDS[fld_nm]
+        for key in fld:
+            choices[key] = fld[key][DESCR]
+    return choices
 
 
-def is_valid_choice(fld, choice) -> bool:
-    return choice in get_choices(fld)
+def is_valid_choice(fld_nm, choice) -> bool:
+    return choice in get_choices(fld_nm)
