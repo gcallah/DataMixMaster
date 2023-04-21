@@ -82,11 +82,31 @@ FIELDS = {
          'FSA/RHS:Subordinate Lien': {DESCR: 'FSA/RHS:Subordinate Lien'},
     },
     LTV: {
-        0: {DESCR: 'Under 50%', },
-        50: {DESCR: '50% to 70%', },
-        70: {DESCR: '70% to 90%', },
-        90: {DESCR: '90% to 100%', },
-        100: {DESCR: 'Over 100%', },
+        0: {
+            DESCR: 'Under 50%',
+            LOW_VAL: 0,
+            HI_VAL: 49.99,
+        },
+        50: {
+            DESCR: '50% to 70%',
+            LOW_VAL: 50,
+            HI_VAL: 69.99,
+        },
+        70: {
+            DESCR: '70% to 90%',
+            LOW_VAL: 70,
+            HI_VAL: 89.99,
+        },
+        90: {
+            DESCR: '90% to 100%',
+            LOW_VAL: 90,
+            HI_VAL: 99.99,
+        },
+        100: {
+            DESCR: 'Over 100%',
+            LOW_VAL: 100,
+            HI_VAL: MAX_DB_INT,
+        },
     },
     LOAN_AMT: {
         0: {
@@ -128,13 +148,41 @@ FIELDS = {
         # 2022: {DESCR: '2022',  # not available yet!
     },
     INT_RATE: {
-        0: {DESCR: '0% - 1%', },
-        1: {DESCR: '1% - 2%', },
-        2: {DESCR: '2% - 3%', },
-        3: {DESCR: '3% - 4%', },
-        4: {DESCR: '4% - 5%', },
-        5: {DESCR: '5% - 6%', },
-        6: {DESCR: 'Greater than 6%', },
+        0: {
+            DESCR: '0% - 1%',
+            LOW_VAL: 0.000,
+            HI_VAL: .999,
+        },
+        1: {
+            DESCR: '1% - 2%',
+            LOW_VAL: 1.000,
+            HI_VAL: 1.999,
+        },
+        2: {
+            DESCR: '2% - 3%',
+            LOW_VAL: 2.000,
+            HI_VAL: 2.999,
+        },
+        3: {
+            DESCR: '3% - 4%',
+            LOW_VAL: 3.000,
+            HI_VAL: 3.999,
+        },
+        4: {
+            DESCR: '4% - 5%',
+            LOW_VAL: 4.000,
+            HI_VAL: 4.999,
+        },
+        5: {
+            DESCR: '5% - 6%',
+            LOW_VAL: 5.000,
+            HI_VAL: 5.999,
+        },
+        6: {
+            DESCR: 'Greater than 6%',
+            LOW_VAL: 6.000,
+            HI_VAL: MAX_DB_INT,
+        },
     },
 }
 
