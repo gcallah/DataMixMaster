@@ -1013,7 +1013,6 @@ class HMDAFieldsList(Resource):
     List of HMDA fields with descriptions of values.
     """
     @api.response(HTTPStatus.OK, 'Success')
-    @api.response(HTTPStatus.NOT_FOUND, 'State not found')
     def get(self):
         """
         Returns HMDA fields.
