@@ -18,6 +18,12 @@ reboot
 # C extensions
 *.so
 
+# CSV files
+*.csv
+
+# DB files
+*.db
+
 # Distribution / packaging
 .Python
 build/
