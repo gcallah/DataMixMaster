@@ -18,6 +18,7 @@ ACTION = 'action_taken'
 PURCH_TYPE = 'purchaser_type'
 
 # field characteristics:
+DISP_NAME = 'display_name'
 DESCR = 'description'
 LOW_VAL = 'low_value'
 HI_VAL = 'high_value'
