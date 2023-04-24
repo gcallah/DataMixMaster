@@ -6,12 +6,24 @@ Tests for ltv_ranges.py.
 
 import hmda.fields as flds
 
-RANGE_EXAMPLE = flds.LOAN_AMT
+RANGE_EXAMPLE = flds.LTV
 NOT_RANGE_EXAMPLE = flds.RACE
 
 
 def test_get_flds():
     assert isinstance(flds.get_flds(), dict)
+
+
+def test_get_disp_name():
+    assert flds.get_disp_name(flds.LTV) == flds.LTV_DISP_NAME
+
+
+def test_get_disp_name_no_such_fld():
+    assert not flds.get_disp_name('This is not a field name!')
+
+
+def test_get_choice():
+    assert isinstance(flds.get_choice(NOT_RANGE_EXAMPLE, flds.TEST_RACE), dict)
 
 
 def test_is_range_fld():
@@ -23,8 +35,8 @@ def test_is_not_range_fld():
 
 
 def test_get_low_val():
-    for key in flds.get_choices(RANGE_EXAMPLE):
-        assert isinstance(flds.get_low_val(RANGE_EXAMPLE, key), (int, float))
+    for choice in flds.get_full_choices_dict(RANGE_EXAMPLE):
+        assert isinstance(flds.get_low_val(RANGE_EXAMPLE, choice), (int, float))
 
 
 def test_get_low_val_not_range():
