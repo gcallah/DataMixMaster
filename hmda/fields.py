@@ -187,6 +187,10 @@ FIELDS = {
 }
 
 
+def get_flds():
+    return FIELDS
+
+
 def get_choices(fld_nm: str) -> dict:
     choices = {}
     if fld_nm in FIELDS:

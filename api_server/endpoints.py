@@ -48,6 +48,7 @@ import datasource.data_repos.data_source_repo as dsrc_repo
 import datasource.data_repos.country_repo as cnt_repo
 import datasource.missing_data as md
 
+import hmda.fields as flds
 import hmda.state_query as sq
 import hmda.state_query_form as sqf
 import hmda.aggr_query as aq
@@ -167,6 +168,7 @@ HMDA_DATA = 'HMDAData'
 # types of HMDA data
 STATE = 'state'
 AGGR = 'aggregate'
+FIELDS = 'fields'
 
 payment = Namespace(PAYMENT, 'Payments')
 api.add_namespace(payment, path='')
@@ -221,6 +223,7 @@ HMDA_STATE_FORM_W_NS = f'/{HMDA_DATA}/{STATE}/{FORM}'
 HMDA_STATE_LIST_W_NS = f'/{HMDA_DATA}/{STATE}/{LIST}'
 HMDA_AGGR_FORM_W_NS = f'/{HMDA_DATA}/{AGGR}/{FORM}'
 HMDA_AGGR_LIST_W_NS = f'/{HMDA_DATA}/{AGGR}/{LIST}'
+HMDA_FIELDS_LIST_W_NS = f'/{HMDA_DATA}/{FIELDS}/{LIST}'
 
 # For the frontend:
 ENDPOINTS_MAP = {
@@ -999,6 +1002,23 @@ class HMDAAggrList(Resource):
         if aggrs is None:
             raise wz.NotFound('No data for this query.')
         return {MORT_AGGRS: aggrs}
+
+
+HMDA_FIELDS = 'HMDA fields'
+
+
+@hmda_data.route(f'/{FIELDS}/{LIST}')
+class HMDAFieldsList(Resource):
+    """
+    List of HMDA fields with descriptions of values.
+    """
+    @api.response(HTTPStatus.OK, 'Success')
+    @api.response(HTTPStatus.NOT_FOUND, 'State not found')
+    def get(self):
+        """
+        Returns HMDA fields.
+        """
+        return {HMDA_FIELDS: flds.get_flds()}
 
 
 HMDA_STATE_FORM = 'HMDA state form'

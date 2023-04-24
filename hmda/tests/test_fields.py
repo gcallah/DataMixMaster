@@ -10,6 +10,10 @@ RANGE_EXAMPLE = flds.LOAN_AMT
 NOT_RANGE_EXAMPLE = flds.RACE
 
 
+def test_get_flds():
+    assert isinstance(flds.get_flds(), dict)
+
+
 def test_is_range_fld():
     assert flds.is_range_fld(RANGE_EXAMPLE)
 

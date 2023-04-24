@@ -46,6 +46,12 @@ TEST_FLD_DESCRIPS = [
 ]
 
 
+BOOL_CHOICES = {
+    True: 'Yes',
+    False: 'No',
+}
+
+
 def get_form_descr(fld_descrips):
     descr = {}
     for fld in fld_descrips:
