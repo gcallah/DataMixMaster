@@ -14,6 +14,13 @@ def test_get_flds():
     assert isinstance(flds.get_flds(), dict)
 
 
+def test_get_col_hrd_nm():
+    name = flds.get_col_hrd_nm(flds.LTV, 0)
+    assert isinstance(name, str)
+    assert flds.LTV_DISP_NAME in name
+    assert 'Under 50%' in name
+
+
 def test_get_disp_name():
     assert flds.get_disp_name(flds.LTV) == flds.LTV_DISP_NAME
 

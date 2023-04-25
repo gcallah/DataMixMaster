@@ -276,6 +276,13 @@ def get_choice(fld_nm, choice):
     return FIELDS[fld_nm][CHOICES][choice]
 
 
+def get_col_hrd_nm(fld_nm, choice):
+    choice_dict = get_choice(fld_nm, choice)
+    choice_descr = choice_dict[DESCR]
+    print(f'{choice_descr=}')
+    return f'{get_disp_name(fld_nm)}: {choice_descr}'
+
+
 def is_valid_choice(fld_nm, choice) -> bool:
     return choice in get_choices(fld_nm)
 
