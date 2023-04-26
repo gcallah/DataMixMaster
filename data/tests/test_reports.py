@@ -16,7 +16,8 @@ import data.rpt_dest as rd
 # to a home page. This should be made more sophisticated down the road by
 # adding the user in the test.
 BAD_USER = 'fuzzygroup@gmail.com'
-GOOD_USER = 'gcallah@mac.com'
+GOOD_USER = 'george123@mac.com'
+# GOOD_USER = 'gcallah@mac.com'
 TEST_QRY_PARAMS = 'api_ids=200'
 OTIOSE = 'otiose'
 BAD_ID = '0' * dbc.DB_ID_LEN
