@@ -27,9 +27,8 @@ def stats():
     astats.del_stats_for_api(apis.TEST_API_ID)
 
 
-# @patch('data.apis.api_exists', return_value=False)
-# @patch('data.cats.cat_exists', return_value=False)
-def test_update_stats_for_api(api, stats):
+@patch('data.cats.cat_exists', return_value=True)
+def test_update_stats_for_api(mock_cat_exists, api, stats):
     """
     Fetches are 0 when we create the stats, so should be one after update.
     Since we aren't setting the error flag, the error totals should still be
@@ -42,7 +41,8 @@ def test_update_stats_for_api(api, stats):
     assert new_stats[astats.CONSEC_ERRORS] == 0
 
 
-def test_update_stats_for_api_w_error(api, stats):
+@patch('data.cats.cat_exists', return_value=True)
+def test_update_stats_for_api_w_error(mock_cat_exists, api, stats):
     """
     Fetches are 0 when we create the stats, so should be one after update.
     Since we are setting the error flag, the error totals should be 1.
@@ -54,12 +54,14 @@ def test_update_stats_for_api_w_error(api, stats):
     assert new_stats[astats.CONSEC_ERRORS] == 1
 
 
-def test_update_stats_for_api_first_time(api):
+@patch('data.cats.cat_exists', return_value=True)
+def test_update_stats_for_api_first_time(mock_cat_exists, api):
     """
     Make sure that we add the stats record if it's not already in the DB.
     We first make sure the stats aren't in the DB, then we do an update, and then
     make sure they are subsequently in the DB.
-    (We don't use the `stats` fixture so that there are not stats for this API.
+    (We don't use the `stats` fixture so that there are not stats for this
+    API.)
     """
     assert not astats.stats_exist_for_api(apis.TEST_API_ID)
     astats.update_stats_for_api(apis.TEST_API_ID)
@@ -67,25 +69,30 @@ def test_update_stats_for_api_first_time(api):
     astats.del_stats_for_api(apis.TEST_API_ID)
 
 
-def test_fetch_stats_for_api(api, stats):
+@patch('data.cats.cat_exists', return_value=True)
+def test_fetch_stats_for_api(mock_cat_exists, api, stats):
     assert astats.fetch_stats_for_api(apis.TEST_API_ID) is not None
 
 
-def test_fetch_stats_for_bad_api(api, stats):
+@patch('data.cats.cat_exists', return_value=True)
+def test_fetch_stats_for_bad_api(mock_cat_exists, api, stats):
     assert astats.fetch_stats_for_api(BAD_API_ID) is None
 
 
-def test_fetch_API_stats(api, stats):
+@patch('data.cats.cat_exists', return_value=True)
+def test_fetch_API_stats(mock_cat_exists, api, stats):
     all_stats = astats.fetch_API_stats()
     assert len(all_stats) > 0
     assert isinstance(all_stats, list)
 
 
-def test_stats_exist_for_api(api, stats):
+@patch('data.cats.cat_exists', return_value=True)
+def test_stats_exist_for_api(mock_cat_exists, api, stats):
     assert astats.stats_exist_for_api(apis.TEST_API_ID)
 
 
-def test_stats_exist_for_bad_api(api, stats):
+@patch('data.cats.cat_exists', return_value=True)
+def test_stats_exist_for_bad_api(mock_cat_exists, api, stats):
     assert not astats.stats_exist_for_api(BAD_API_ID)
 
 
@@ -94,7 +101,8 @@ def test_add_stats_for_bad_api():
         astats.add_stats_for_api(BAD_API_ID)
 
 
-def test_add_stats_for_dup_api(api, stats):
+@patch('data.cats.cat_exists', return_value=True)
+def test_add_stats_for_dup_api(mock_cat_exists, api, stats):
     """
     We can't add two stats records for the same API.
     """
@@ -102,13 +110,15 @@ def test_add_stats_for_dup_api(api, stats):
         astats.add_stats_for_api(apis.TEST_API_ID)
 
 
-def test_add_stats_for_api(api):
+@patch('data.cats.cat_exists', return_value=True)
+def test_add_stats_for_api(mock_cat_exists, api):
     astats.del_stats_for_api(apis.TEST_API_ID)
     assert astats.add_stats_for_api(apis.TEST_API_ID) is not None
     astats.del_stats_for_api(apis.TEST_API_ID)
 
 
-def test_del_stats_for_api(api):
+@patch('data.cats.cat_exists', return_value=True)
+def test_del_stats_for_api(mock_cat_exists, api):
     """
     First put the stats in the db.
     Then delete them.
@@ -117,4 +127,3 @@ def test_del_stats_for_api(api):
     astats.add_stats_for_api(apis.TEST_API_ID)
     astats.del_stats_for_api(apis.TEST_API_ID)
     assert not astats.stats_exist_for_api(apis.TEST_API_ID)
-
