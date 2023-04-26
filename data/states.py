@@ -8,11 +8,17 @@ import data.db_connect as dbc
 SUCCESS = 0
 STATE_DOESNT_EXIST = -2
 
+STATE_DB = dbc.API_DB
 STATE_COLLECT = 'states'
 STATE_ABBREV = 'abbrevation'
+FIPS_CODE = 'fips_code'
 STATE_NM = 'name'
 
-A_KNOWN_STATE_ABBREV = 'AL'  # for testing
+TEST_STATE = {
+    STATE_ABBREV: 'XY',
+    STATE_NM: 'Xanadu',
+    FIPS_CODE: '99',
+}
 
 
 def state_as_dict(state):
@@ -28,7 +34,7 @@ def fetch_states():
     """
     Fetch all states: returns a list.
     """
-    db_nm = dbc.setup_connection(dbc.API_DB)
+    db_nm = dbc.setup_connection(STATE_DB)
     raw_state_list = dbc.fetch_all(db_nm, STATE_COLLECT,
                                    sort=dbc.ASC, sort_fld=STATE_NM)
     filt_state_list = []
@@ -47,6 +53,22 @@ def fetch_states_as_dict():
     for state in state_list:
         state_dict[state[STATE_ABBREV]] = state[STATE_NM]
     return state_dict
+
+
+"""
+Right now add and del state are only used by tests, and
+so don't need tests themselves.
+"""
+
+
+def add_state(state):
+    db_nm = dbc.setup_connection(STATE_DB)
+    return dbc.insert_doc(db_nm, STATE_COLLECT, state)
+
+
+def del_state(state):
+    db_nm = dbc.setup_connection(STATE_DB)
+    return dbc.del_one(db_nm, STATE_COLLECT, state)
 
 
 def main():

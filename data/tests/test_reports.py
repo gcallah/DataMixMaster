@@ -96,7 +96,8 @@ def test_is_not_valid_editor(a_rpt):
     assert not rpts.is_valid_editor(a_rpt, BAD_USER)
 
 
-def test_get_rpt_fields(sample_sects):
+@patch('data.users.user_exists', return_value=True)
+def test_get_rpt_fields(mock_user_exists, sample_sects):
     ret = rpts._get_rpt_fields('api_ids=201', GOOD_USER, sample_sects,
                               TEST_TITLE)
     assert isinstance(ret, dict)
@@ -132,8 +133,9 @@ def test_create_rpt_bad_rpt_dest(sample_sects):
                         rpt_dest='An invalid report destination!')
 
 
+@patch('data.users.user_exists', return_value=True)
 @patch('data.rpt_dest.is_valid_user', return_value=True)
-def test_create_rpt(mock_is_valid_user, sample_sects):
+def test_create_rpt(mock_user_exists, mock_is_valid_user, sample_sects):
     ret = rpts.create_rpt(TEST_QRY_PARAMS, GOOD_USER, sample_sects,
                           TEST_TITLE,
                           exp_date='2022/10/10')

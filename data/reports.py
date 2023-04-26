@@ -48,7 +48,6 @@ def _get_rpt_fields(qry_params: str, user: str, sections: list,
     rpt[EXPIRE_DATE] = exp_date
     rpt[RPT_TEXT] = rpt_text
     if not rpt_title:
-        print(f'{rpt_title=}')
         raise ValueError('A report must have a title.')
     rpt[RPT_TITLE] = rpt_title
     rpt[USER_COLS] = user_cols
@@ -59,7 +58,6 @@ def _get_rpt_fields(qry_params: str, user: str, sections: list,
 def create_rpt(qry_params: str, user: str, sections: list,
                rpt_title: str, exp_date=None, rpt_text=None,
                user_cols=None, rpt_dest=None):
-    print(f'{rpt_title=}')
     db_nm = dbc.setup_connection(dbc.API_DB)
     rpt = _get_rpt_fields(qry_params, user, sections,
                           rpt_title, user_cols=user_cols,
@@ -93,7 +91,6 @@ def create_rpt(qry_params: str, user: str, sections: list,
 def del_rpt(rpt_id: str):
     db_nm = dbc.setup_connection(dbc.API_DB)
     if not rpt_exists(rpt_id):
-        print(f'{rpt_id=}')
         raise ValueError(f'{rpt_id} is not in the database')
     return dbc.del_by_id(db_nm, RPT_COLLECT, rpt_id)
 
@@ -109,10 +106,8 @@ def fetch_rpt(rpt_key: str):
     """
     db_nm = dbc.setup_connection(dbc.API_DB)
     if rd.rpt_dest_exists(rpt_key):
-        print(f'fetching report by dest: {rpt_key=}')
         return dbc.fetch_one(db_nm, RPT_COLLECT, {RPT_DEST: rpt_key})
     else:
-        print(f'fetching report by id: {rpt_key=}')
         return dbc.fetch_by_id(db_nm, RPT_COLLECT, rpt_key)
 
 

@@ -10,10 +10,8 @@ import data.db_connect as dbc
 SUCCESS = 0
 CNTRY_DOESNT_EXIST = -2
 
+CNTRY_DB = dbc.API_DB
 CNTRY_COLLECT = 'countries'
-
-A_KNOWN_CNT_CODE = 'BGD'  # for testing
-
 
 TEST_COUNTRY = {
     CNTRY_CODE: 'FDN',
@@ -32,13 +30,19 @@ def cntry_as_dict(cntry):
             CNTRY_CODE2: cntry[CNTRY_CODE2]}
 
 
+"""
+Right now add and del country are only used by tests, and
+so don't need tests themselves.
+"""
+
+
 def add_country(cntry):
-    db_nm = dbc.setup_connection(dbc.API_DB)
+    db_nm = dbc.setup_connection(CNTRY_DB)
     return dbc.insert_doc(db_nm, CNTRY_COLLECT, cntry)
 
 
 def del_country(cntry):
-    db_nm = dbc.setup_connection(dbc.API_DB)
+    db_nm = dbc.setup_connection(CNTRY_DB)
     return dbc.del_one(db_nm, CNTRY_COLLECT, cntry)
 
 
@@ -46,7 +50,7 @@ def fetch_countries():
     """
     Fetch all countries: returns a list.
     """
-    db_nm = dbc.setup_connection(dbc.API_DB)
+    db_nm = dbc.setup_connection(CNTRY_DB)
     raw_cntry_list = dbc.fetch_all(db_nm, CNTRY_COLLECT,
                                    sort=dbc.ASC, sort_fld=CNTRY_NM)
     filt_cntry_list = []

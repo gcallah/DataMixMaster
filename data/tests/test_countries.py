@@ -9,7 +9,7 @@ import data.countries as cntries
 @pytest.fixture(scope='function')
 def temp_country():
     """
-    Category fixture. Creates a category, then deletes it after test runs.
+    Creates a country, then deletes it after test runs.
     """
     cntries.add_country(cntries.TEST_COUNTRY)
     yield
