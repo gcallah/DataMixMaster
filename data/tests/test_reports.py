@@ -144,8 +144,9 @@ def test_create_rpt(mock_user_exists, mock_is_valid_user, sample_sects):
                 filters={rpts.QRY_PARAMS: TEST_RPT[rpts.QRY_PARAMS]})
 
 
+@patch('data.users.user_exists', return_value=True)
 @patch('data.rpt_dest.is_valid_user', return_value=True)
-def test_update_rpt(mock_is_valid_user, a_rpt, sample_sects):
+def test_update_rpt(mock_user_exists, mock_is_valid_user, a_rpt, sample_sects):
     """
     This is a test of create_rpt().
     When the report already exists create updates it.
@@ -159,14 +160,12 @@ def test_update_rpt(mock_is_valid_user, a_rpt, sample_sects):
 
 
 def test_is_section_in_rpt(a_rpt):
-    """
-    This test has been flakey on GitHub Actions, so we skip it for now..
-    """
     rpt = rpts.fetch_rpt(a_rpt)
     assert rpts.is_section_in_rpt(rpt, rpts.GRAPH)
 
 
-def test_create_rpt_otiose_section():
+@patch('data.users.user_exists', return_value=True)
+def test_create_rpt_otiose_section(mock_user_exists):
     """
     Test we don't store sections that aren't valid.
     """
@@ -188,9 +187,11 @@ def test_create_rpt_w_bad_dest(mock_rpt_dest_exists, sample_sects):
                         TEST_TITLE, rpt_dest=dest)
 
 
+@patch('data.users.user_exists', return_value=True)
 @patch('data.rpt_dest.rpt_dest_exists', return_value=True)
 @patch('data.rpt_dest.fetch_rpt_dest', return_value={rd.AUTH_USERS: []})
-def test_create_rpt_w_bad_user(mock_rpt_dest_exists, mock_fetch_rpt_dest, sample_sects):
+def test_create_rpt_w_bad_user(mock_user_exists, mock_rpt_dest_exists,
+                               mock_fetch_rpt_dest, sample_sects):
     with pytest.raises(PermissionError):
         rpts.create_rpt(TEST_QRY_PARAMS, BAD_USER,
                         sample_sects,
@@ -199,10 +200,12 @@ def test_create_rpt_w_bad_user(mock_rpt_dest_exists, mock_fetch_rpt_dest, sample
                        )
 
 
+@patch('data.users.user_exists', return_value=True)
 @patch('data.rpt_dest.rpt_dest_exists', return_value=True)
 @patch('data.rpt_dest.fetch_rpt_dest', return_value={rd.AUTH_USERS: [GOOD_USER]})
 @patch('data.rpt_dest.is_valid_user', return_value=True)
-def test_create_rpt_w_good_dest(mock_rpt_dest_exists, mock_fetch_rpt_dest,
+def test_create_rpt_w_good_dest(mock_user_exists, mock_rpt_dest_exists,
+                                mock_fetch_rpt_dest,
                                 mock_is_valid_user, sample_sects):
     ret = rpts.create_rpt(TEST_QRY_PARAMS, GOOD_USER, sample_sects,
                           TEST_TITLE,
