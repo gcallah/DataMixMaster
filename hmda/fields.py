@@ -30,6 +30,8 @@ HI_VAL = 'high_value'
 
 TEST_RACE = 'Asian'
 
+LTV_0_DESCR = 'Under 50%'
+
 
 FIELDS = {
     PURCH_TYPE: {
@@ -127,7 +129,7 @@ FIELDS = {
         DISP_NAME: LTV_DISP_NAME,
         CHOICES: {
             0: {
-                DESCR: 'Under 50%',
+                DESCR: LTV_0_DESCR,
                 LOW_VAL: 0,
                 HI_VAL: 49.99,
             },
@@ -276,11 +278,13 @@ def get_choice(fld_nm, choice):
     return FIELDS[fld_nm][CHOICES][choice]
 
 
-def get_col_hrd_nm(fld_nm, choice):
+def get_choice_descr(fld_nm, choice):
     choice_dict = get_choice(fld_nm, choice)
-    choice_descr = choice_dict[DESCR]
-    print(f'{choice_descr=}')
-    return f'{get_disp_name(fld_nm)}: {choice_descr}'
+    return choice_dict[DESCR]
+
+
+def get_col_hrd_nm(fld_nm, choice):
+    return f'{get_disp_name(fld_nm)}: {get_choice_descr(fld_nm, choice)}'
 
 
 def is_valid_choice(fld_nm, choice) -> bool:

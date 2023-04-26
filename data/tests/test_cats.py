@@ -28,13 +28,13 @@ def new_cat():
     cats.create_cat(TEST_CAT_CODE, TEST_CAT_NM)
 
 
-def test_fetch_cats():
+def test_fetch_cats(temp_cat):
     categories = cats.fetch_cats()
     assert(isinstance(categories, list))
     assert(len(categories) > 0)
 
 
-def test_fetch_cats_as_dict():
+def test_fetch_cats_as_dict(temp_cat):
     categories = cats.fetch_cats_as_dict()
     assert(isinstance(categories, dict))
     assert(len(categories) > 0)

@@ -15,6 +15,13 @@ CNTRY_COLLECT = 'countries'
 A_KNOWN_CNT_CODE = 'BGD'  # for testing
 
 
+TEST_COUNTRY = {
+    CNTRY_CODE: 'FDN',
+    CNTRY_NM: 'Freedonia',
+    CNTRY_CODE2: 'FD',
+}
+
+
 def cntry_as_dict(cntry):
     """
     This function feels a little fishy to me:
@@ -23,6 +30,16 @@ def cntry_as_dict(cntry):
     return {CNTRY_CODE: cntry[CNTRY_CODE],
             CNTRY_NM: cntry[CNTRY_NM],
             CNTRY_CODE2: cntry[CNTRY_CODE2]}
+
+
+def add_country(cntry):
+    db_nm = dbc.setup_connection(dbc.API_DB)
+    return dbc.insert_doc(db_nm, CNTRY_COLLECT, cntry)
+
+
+def del_country(cntry):
+    db_nm = dbc.setup_connection(dbc.API_DB)
+    return dbc.del_one(db_nm, CNTRY_COLLECT, cntry)
 
 
 def fetch_countries():
