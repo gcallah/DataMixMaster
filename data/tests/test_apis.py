@@ -129,19 +129,17 @@ def test_fetch_APIs_as_dict(api):
     assert(len(api_dict) > 0)
 
 
-@pytest.mark.skip("We aren't using this feature and we need to figure out how to mock it."
+# @pytest.mark.skip("We aren't using this feature and we need to figure out how to mock it."
 def test_fetch_APIs_by_cat(api):
     """
     We will use a known API cat here.
-
-    TODO: create API that does not belong to this category
     """
-    api_list = apis.fetch_APIs(cat_code=cats.A_KNOWN_CAT_CODE)
+    api_list = apis.fetch_APIs(cat_code=apis.TEST_CAT_CODE)
     assert(isinstance(api_list, list))
     assert len(api_list) > 0
     for doc in api_list:
         # every api fetched should be of this cat:
-        assert(doc[cats.CAT_CODE] == cats.A_KNOWN_CAT_CODE)
+        assert(doc[cats.CAT_CODE] == apis.TEST_CAT_CODE)
 
 
 def test_fetch_APIs_by_subset(api):
