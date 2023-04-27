@@ -192,7 +192,7 @@ TEST_PARAMS = {
     "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
     "file_type": "json"
 }
-TEST_CAT_CODE = 'MACRO'
+TEST_CAT_CODE = 'MICRO'
 
 
 TEST_API_FLDS = {
