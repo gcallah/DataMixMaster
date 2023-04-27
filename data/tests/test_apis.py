@@ -129,6 +129,7 @@ def test_fetch_APIs_as_dict(api):
     assert(len(api_dict) > 0)
 
 
+@pytest.mark.skip("We aren't using this feature and we need to figure out how to mock it."
 def test_fetch_APIs_by_cat(api):
     """
     We will use a known API cat here.
