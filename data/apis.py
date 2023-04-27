@@ -211,15 +211,3 @@ TEST_API_FLDS = {
     PARAMS: TEST_PARAMS,
     API_SUBSET: {TEST_SUBSET: IS_SUBSET_MBR},
 }
-
-
-def create_test_api() -> str:
-    """
-    Inserts an API into our database. Returns the API's id.
-    """
-    ret = create_api(TEST_API_FLDS)
-    # If we try to insert an API that already exists while testing,
-    # that is definitly an error that should break the test.
-    if ret == API_EXISTS:
-        raise ValueError(f"An API with id (id={TEST_API_ID}) already exists!")
-    return TEST_API_ID

@@ -15,6 +15,19 @@ GARBAGE_API_NM = 'You dont have to be a prostitute, Jemaine!'
 VERY_BIG_NUM = 10000000000
 
 
+@patch('data.cats.cat_exists', return_value=True)
+def create_test_api(mock_cat_exists) -> str:
+    """
+    Inserts an API into our database. Returns the API's id.
+    """
+    ret = apis.create_api(apis.TEST_API_FLDS)
+    # If we try to insert an API that already exists while testing,
+    # that is definitly an error that should break the test.
+    if ret == apis.API_EXISTS:
+        raise ValueError(f"An API with id (id={TEST_API_ID}) already exists!")
+    return apis.TEST_API_ID
+
+
 def gen_api_id():
     return str(random.randint(0, VERY_BIG_NUM) + VERY_BIG_NUM)
 
@@ -24,7 +37,8 @@ def api():
     """
     Creates an active API for the tests. Deletes it after the test is finished.
     """
-    apis.create_test_api()
+    apis.del_api(apis.TEST_API_ID)
+    create_test_api()
     yield
     apis.del_api(apis.TEST_API_ID)
 
@@ -87,12 +101,11 @@ def test_api_not_exists(api):
     assert not apis.api_exists(GARBAGE_API_ID)
 
 
-@patch('data.cats.cat_exists', return_value=True)
-def test_del_api(mock_cat_exists):
+def test_del_api():
     """
     Test whether we can delete an API.
     """
-    apis.create_api(apis.TEST_API_FLDS)
+    create_test_api()
     assert apis.api_exists(apis.TEST_API_ID)
     apis.del_api(apis.TEST_API_ID)
     assert not apis.api_exists(apis.TEST_API_ID)
