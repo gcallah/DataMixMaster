@@ -4,6 +4,7 @@ Tests for the csv_url module.
 It deals with fetching CSV data from a URL.
 """
 from copy import deepcopy
+from unittest.mock import patch
 import pytest
 
 import datasource.data_source as dsrc
@@ -15,30 +16,35 @@ def new_csv_data():
     return deepcopy(csvu.GOOD_CSV_JSON)
 
 
-def test_init_csv_url(new_csv_data):
+@patch('datasource.data_repos.data_repo.cat_exists', return_value=True)
+def test_init_csv_url(mock_cat_exists, new_csv_data):
     new_csvu = csvu.CsvUrlSource(new_csv_data)
     assert isinstance(new_csvu, csvu.CsvUrlSource)
 
 
-def test_init_csv_missing_url(new_csv_data):
+@patch('datasource.data_repos.data_repo.cat_exists', return_value=True)
+def test_init_csv_missing_url(mock_cat_exists, new_csv_data):
     del new_csv_data[dsrc.URL]
     with pytest.raises(KeyError):
         csvu.CsvUrlSource(new_csv_data)
 
 
-def test_init_csv_missing_pk_nm(new_csv_data):
+@patch('datasource.data_repos.data_repo.cat_exists', return_value=True)
+def test_init_csv_missing_pk_nm(mock_cat_exists, new_csv_data):
     del new_csv_data[csvu.PK_NM]
     with pytest.raises(KeyError):
         csvu.CsvUrlSource(new_csv_data)
 
 
-def test_init_csv_missing_pk_fmt(new_csv_data):
+@patch('datasource.data_repos.data_repo.cat_exists', return_value=True)
+def test_init_csv_missing_pk_fmt(mock_cat_exists, new_csv_data):
     del new_csv_data[csvu.PK_FMT]
     with pytest.raises(KeyError):
         csvu.CsvUrlSource(new_csv_data)
 
 
-def test_bad_init_csv_url(new_csv_data):
+@patch('datasource.data_repos.data_repo.cat_exists', return_value=True)
+def test_bad_init_csv_url(mock_cat_exists, new_csv_data):
     del new_csv_data[dsrc.NAME]
     with pytest.raises(KeyError):
         new_csvu = csvu.CsvUrlSource(new_csv_data)
