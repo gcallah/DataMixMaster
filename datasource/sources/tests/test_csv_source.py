@@ -1,3 +1,4 @@
+from unittest.mock import patch
 import pytest
 
 import datasource.data_source as dsrc
@@ -7,23 +8,27 @@ bad_json = dsrc.GOOD_DSRC_JSON.copy()
 bad_json[csrc.HDR_LINE_NO] = {}  # any non-int will do!
 
 
-def test_csv_init():
+@patch('datasource.data_repos.data_repo.cat_exists', return_value=True)
+def test_csv_init(mock_cat_exists):
     my_json = dsrc.GOOD_DSRC_JSON.copy()
     my_json[csrc.HDR_LINE_NO] = 4  # any int will do!
     new_csrc = csrc.CsvSource(my_json)
     assert isinstance(new_csrc, csrc.CsvSource)
 
 
-def test_csv_bad_init():
+@patch('datasource.data_repos.data_repo.cat_exists', return_value=True)
+def test_csv_bad_init(mock_cat_exists):
     with pytest.raises(TypeError):
         new_csrc = csrc.CsvSource(bad_json)
 
 
-def test_csv_from_json():
+@patch('datasource.data_repos.data_repo.cat_exists', return_value=True)
+def test_csv_from_json(mock_cat_exists):
     new_csrc = csrc.CsvSource.from_json(dsrc.GOOD_DSRC_JSON)
     assert isinstance(new_csrc, csrc.CsvSource)
 
 
-def test_csv_bad_from_json():
+@patch('datasource.data_repos.data_repo.cat_exists', return_value=True)
+def test_csv_bad_from_json(mock_cat_exists):
     with pytest.raises(TypeError):
         new_csrc = csrc.CsvSource.from_json(bad_json)
