@@ -2,13 +2,15 @@
 """
 World Bank API handler.
 """
+from unittest.mock import patch
 import pytest
 
 import datasource.data_source as dsrc
 import datasource.sources.wbank_source as wsrc
 
 
-def test_good_wsrc_init():
+@patch('datasource.data_repos.data_repo.cat_exists', return_value=True)
+def test_good_wsrc_init(mock_cat_exists):
     new_ws = wsrc.WBankSource(wsrc.good_wsrc_json)
     assert isinstance(new_ws, wsrc.WBankSource)
 
