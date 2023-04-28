@@ -39,6 +39,11 @@ CREATOR_MAP = {
 data_srcs = None
 
 
+def set_dsrc_repo(new_repo):
+    global data_srcs
+    data_srcs = new_repo
+
+
 def dsrc_factory(api_info: dict) -> dsrc.DataSource:
     """
     Build the correct type of DataSource based upon its creator.
@@ -67,6 +72,9 @@ class DataSources(repo.Repo):
         self.subsets = {}
         self.load_all()
 
+    def __str__(self):
+        return f'Repo JSON: {self.json}'
+
     def clear(self):
         super().clear()
         self.json = {}
@@ -77,6 +85,7 @@ class DataSources(repo.Repo):
         We use the factory from above to determine which type
         of DataSource we need.
         """
+        print('Calling DataSources insert')
         dsrc_id = jdata[API_ID]
         self.json[dsrc_id] = jdata
         new_dsrc = dsrc_factory(jdata)
