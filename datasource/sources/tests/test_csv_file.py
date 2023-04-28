@@ -15,6 +15,11 @@ from common.utils import is_valid_json
 import datasource.sources.csv_file as csvf
 
 
+@patch('datasource.data_repos.data_repo.cat_exists', return_value=True)
+def get_csv_file_src(csv_json, mock_cat_exists):
+    return csvf.CsvFileSource(csv_json)
+
+
 @pytest.fixture(scope='function')
 def good_csv():
     return deepcopy(csvf.GOOD_CSV_JSON)
@@ -22,33 +27,38 @@ def good_csv():
 
 @pytest.fixture(scope='function')
 def a_csv_file():
-    return csvf.CsvFileSource(csvf.GOOD_CSV_JSON)
+    return get_csv_file_src(csvf.GOOD_CSV_JSON)
 
 
-def test_init_csv_file(good_csv):
+@patch('datasource.data_repos.data_repo.cat_exists', return_value=True)
+def test_init_csv_file(mock_cat_exists, good_csv):
     new_csvf = csvf.CsvFileSource(good_csv)
     assert isinstance(new_csvf, csvf.CsvFileSource)
 
 
-def test_bad_data_init_csv_file(good_csv):
+@patch('datasource.data_repos.data_repo.cat_exists', return_value=True)
+def test_bad_data_init_csv_file(mock_cat_exists, good_csv):
     bad_csv_json = good_csv
     del bad_csv_json[DATA]
     with pytest.raises(KeyError):
         new_csvf = csvf.CsvFileSource(bad_csv_json)
 
 
-def test_bad_line_no_init_csv_file(good_csv):
+@patch('datasource.data_repos.data_repo.cat_exists', return_value=True)
+def test_bad_line_no_init_csv_file(mock_cat_exists, good_csv):
     bad_csv_json = good_csv
     del bad_csv_json[csvf.HDR_LINE_NO]
     with pytest.raises(KeyError):
         new_csvf = csvf.CsvFileSource(bad_csv_json)
 
 
-def test_csv_file_to_json(a_csv_file):
+@patch('datasource.data_repos.data_repo.cat_exists', return_value=True)
+def test_csv_file_to_json(mock_cat_exists, a_csv_file):
     assert is_valid_json(a_csv_file.to_json())
 
 
-def test_csv_file_to_db_no_permission(a_csv_file):
+@patch('datasource.data_repos.data_repo.cat_exists', return_value=True)
+def test_csv_file_to_db_no_permission(mock_cat_exists, a_csv_file):
     with pytest.raises(ValueError):
         a_csv_file.to_db('A bad passphrase', 'Some user')
 
