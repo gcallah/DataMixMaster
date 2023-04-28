@@ -21,7 +21,7 @@ BAD_CREATOR = 'This is a rubbish creator!'
 
 TEST_DS_REPO = dsrc_repo.load_repos()
 TEST_DSRC = dsrc.GOOD_DSRC_JSON
-TEST_DSRC[CAT_CODE] = 'Should not matter'
+TEST_DSRC[CAT_CODE] = 'MACRO'
 TEST_CAT_CODE = dsrc.A_KNOWN_CAT_CODE
 TEST_API_ID = dsrc.TEST_API_ID
 BAD_API_ID = 'Surely this is not an API id'
@@ -115,7 +115,8 @@ def test_dsrc_factory_bad_fred():
         bds = dsrc_repo.dsrc_factory(fsrc.BAD_FRED_JSON)
 
 
-def test_dsrc_factory_wbank():
+@patch('datasource.data_repos.data_repo.cat_exists', return_value=True)
+def test_dsrc_factory_wbank(mock_cat_exists):
     ws = dsrc_repo.dsrc_factory(wsrc.good_wsrc_json)
     assert isinstance(ws, wsrc.WBankSource)
 
@@ -125,9 +126,16 @@ def test_dsrc_factory_bad_wbank():
         bds = dsrc_repo.dsrc_factory(wsrc.bad_wsrc_json)
 
 
-def test_dsrc_factory_ncei():
+@patch('datasource.data_repos.data_repo.cat_exists', return_value=True)
+def test_dsrc_factory_ncei(mock_cat_exists):
     ns = dsrc_repo.dsrc_factory(nsrc.good_ncei_json)
     assert isinstance(ns, nsrc.NceiSource)
+
+
+@patch('datasource.data_repos.data_repo.cat_exists', return_value=True)
+def test_dsrc_factory_bad_ncei(mock_cat_exists):
+    with pytest.raises(KeyError):
+        bds = dsrc_repo.dsrc_factory(nsrc.bad_ncei_json)
 
 
 def test_ds_get_data_source(new_repo_w_one_dsrc):
@@ -160,11 +168,6 @@ def test_ds_find_subset_not_there(new_repo_w_one_dsrc):
 def test_ds_get_good_json(new_repo_w_one_dsrc):
     ret = dsrc_repo.get_data_source_json(TEST_API_ID)
     assert isinstance(ret, dict)
-
-
-def test_dsrc_factory_bad_ncei():
-    with pytest.raises(KeyError):
-        bds = dsrc_repo.dsrc_factory(nsrc.bad_ncei_json)
 
 
 def test_good_ds_insert(new_repo_w_one_dsrc):
