@@ -70,7 +70,7 @@ FAKE_INTRIN_TICKER = 'YEEGADS67'
 BAD_INTRIN_JSON = {
     CREATOR: INTRIN,
     dsrc.NAME: 'A fine INTRIN name',
-    dsrc.CAT_CODE: dsrc.A_KNOWN_CAT_CODE,
+    dsrc.CAT_CODE: 'ANY_CODE',
     dsrc.STYPE: dsrc.DAILY,
     COMPANY_NAME: 'Gadzooks!'
 }

@@ -21,8 +21,8 @@ BAD_CREATOR = 'This is a rubbish creator!'
 
 TEST_DS_REPO = dsrc_repo.load_repos()
 TEST_DSRC = dsrc.GOOD_DSRC_JSON
-TEST_DSRC[CAT_CODE] = 'MICRO'  # 'MACRO'
-TEST_CAT_CODE = 'MICRO'  # dsrc.A_KNOWN_CAT_CODE
+TEST_DSRC[CAT_CODE] = 'ANY_CODE'
+TEST_CAT_CODE = 'ANY_CODE'
 TEST_API_ID = dsrc.TEST_API_ID
 BAD_API_ID = 'Surely this is not an API id'
 CAT_CODE_NOT_IN_REPO = 'COMPU'

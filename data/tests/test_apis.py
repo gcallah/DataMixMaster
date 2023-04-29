@@ -76,7 +76,8 @@ def test_create_api_bad_cat2():
                          apis.CAT_CODE2: "Garbage Cat!!!!"})
 
 
-def test_create_api_dup_cat2():
+@patch('data.cats.cat_exists', return_value=True)
+def test_create_api_dup_cat2(mock_cat_exists):
     """
     Test creating an API with a 2nd cat code the same as the 1st.
     """
