@@ -19,7 +19,7 @@ def test_get_fld_names():
 
 
 @patch('datasource.data_repos.state_repo.fetch_states',
-       return_value={'CT': 'Connecticut', 'NY': 'New York'}
+       return_value={'CT': 'Connecticut', 'NY': 'New York'})
 def test_get_states(mock_fetch_states):
     ret = sqf.get_states()
     assert isinstance(ret, dict)
