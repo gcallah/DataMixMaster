@@ -105,7 +105,8 @@ def test_dsrc_factory_bad_creator():
         bds = dsrc_repo.dsrc_factory(bad_dsrc)
 
 
-def test_dsrc_factory_fred():
+@patch('datasource.data_repos.data_repo.cat_exists', return_value=True)
+def test_dsrc_factory_fred(mock_cat_exists):
     fs = dsrc_repo.dsrc_factory(fsrc.GOOD_FRED_JSON)
     assert isinstance(fs, fsrc.FredSource)
 

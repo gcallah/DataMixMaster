@@ -10,7 +10,8 @@ def test_good_isrc_init(mock_cat_exists):
     assert isinstance(new_is, isrc.IntrinSource)
 
 
-def test_bad_isrc_no_series_id():
+@patch('datasource.data_repos.data_repo.cat_exists', return_value=True)
+def test_bad_isrc_no_series_id(mock_cat_exists):
     bad_intrin_json = isrc.GOOD_INTRIN_JSON.copy()
     del bad_intrin_json[isrc.TICKER]
     with pytest.raises(KeyError):
