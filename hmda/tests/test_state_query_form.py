@@ -1,4 +1,4 @@
-
+from unittest.mock import patch
 
 import hmda.fields as flds
 import hmda.state_query_form as sqf
@@ -18,7 +18,9 @@ def test_get_fld_names():
     assert flds.STATE in ret
 
 
-def test_get_states():
+@patch('datasource.data_repos.state_repo.fetch_states',
+       return_value={'CT': 'Connecticut', 'NY': 'New York'}
+def test_get_states(mock_fetch_states):
     ret = sqf.get_states()
     assert isinstance(ret, dict)
     assert 'NY' in ret
