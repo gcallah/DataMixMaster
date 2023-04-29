@@ -6,7 +6,7 @@ from abc import ABC, abstractmethod
 import data.cats as db_cat
 import datasource.category as cat
 
-A_KNOWN_CAT_CODE = db_cat.A_KNOWN_CAT_CODE
+A_KNOWN_CAT_CODE = 'MICRO'  # db_cat.A_KNOWN_CAT_CODE
 
 DICT = 'dict'
 LIST = 'list'

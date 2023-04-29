@@ -10,7 +10,8 @@ import datasource.sources.wbank_source as wsrc
 
 
 @patch('datasource.data_repos.data_repo.cat_exists', return_value=True)
-def test_good_wsrc_init(mock_cat_exists):
+@patch('datasource.data_repos.country_repo.country_exists', return_value=True)
+def test_good_wsrc_init(mock_cat_exists, mock_country_exist):
     new_ws = wsrc.WBankSource(wsrc.good_wsrc_json)
     assert isinstance(new_ws, wsrc.WBankSource)
 

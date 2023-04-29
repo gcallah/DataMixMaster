@@ -1,9 +1,11 @@
+from unittest.mock import patch
 import pytest
 
 import datasource.sources.fred_source as fsrc
 
 
-def test_good_fsrc_init():
+@patch('datasource.data_repos.data_repo.cat_exists', return_value=True)
+def test_good_fsrc_init(mock_cat_exists):
     new_fs = fsrc.FredSource(fsrc.GOOD_FRED_JSON)
     assert isinstance(new_fs, fsrc.FredSource)
 

@@ -1,3 +1,4 @@
+from unittest.mock import patch
 import pytest
 import json
 
@@ -83,11 +84,13 @@ def test_source_cols_to_json():
     json_str = json.dumps(src_cols.to_json())
 
 
-def test_ds_get_data():
+@patch('datasource.data_repos.data_repo.cat_exists', return_value=True)
+def test_ds_get_data(mock_cat_exists):
     new_ds = dsrc.DataSource.from_json(GOOD_DSRC_JSON)
 
 
-def test_dsrc_from_json():
+@patch('datasource.data_repos.data_repo.cat_exists', return_value=True)
+def test_dsrc_from_json(mock_cat_exists):
     new_ds = dsrc.DataSource.from_json(GOOD_DSRC_JSON)
     assert isinstance(new_ds, dsrc.DataSource)
 
@@ -95,7 +98,8 @@ def test_dsrc_from_json():
 ADDED_FLD = 'added_fld'
 
 
-def test_dsrc_from_json_w_added_flds():
+@patch('datasource.data_repos.data_repo.cat_exists', return_value=True)
+def test_dsrc_from_json_w_added_flds(mock_cat_exists):
     # do a copy cause from_json() deletes dict fields.
     good_dsrc_copy = GOOD_DSRC_JSON.copy()
     good_dsrc_copy[ADDED_FLD] = 'Added value!'
@@ -119,7 +123,8 @@ def test_dsrc_from_json_bad_cat_code():
         new_ds = dsrc.DataSource.from_json(bad_dsrc_json)
 
 
-def test_dsrc_to_json():
+@patch('datasource.data_repos.data_repo.cat_exists', return_value=True)
+def test_dsrc_to_json(mock_cat_exists):
     """
     If to_json() fails, dumps() will raise an exception.
     """

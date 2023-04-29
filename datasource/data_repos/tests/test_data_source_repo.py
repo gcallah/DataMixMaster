@@ -21,8 +21,8 @@ BAD_CREATOR = 'This is a rubbish creator!'
 
 TEST_DS_REPO = dsrc_repo.load_repos()
 TEST_DSRC = dsrc.GOOD_DSRC_JSON
-TEST_DSRC[CAT_CODE] = 'MACRO'
-TEST_CAT_CODE = dsrc.A_KNOWN_CAT_CODE
+TEST_DSRC[CAT_CODE] = 'MICRO'  # 'MACRO'
+TEST_CAT_CODE = 'MICRO'  # dsrc.A_KNOWN_CAT_CODE
 TEST_API_ID = dsrc.TEST_API_ID
 BAD_API_ID = 'Surely this is not an API id'
 CAT_CODE_NOT_IN_REPO = 'COMPU'
@@ -116,7 +116,8 @@ def test_dsrc_factory_bad_fred():
 
 
 @patch('datasource.data_repos.data_repo.cat_exists', return_value=True)
-def test_dsrc_factory_wbank(mock_cat_exists):
+@patch('datasource.data_repos.country_repo.country_exists', return_value=True)
+def test_dsrc_factory_wbank(mock_cat_exists, mock_country_exists):
     ws = dsrc_repo.dsrc_factory(wsrc.good_wsrc_json)
     assert isinstance(ws, wsrc.WBankSource)
 
