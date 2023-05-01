@@ -15,9 +15,9 @@ from common.api_consts import (
     OBJ_ID_NM, PASS_PHRASE, RENAME,
     STYPE, TIME_SERIES, UNITS, URL
 )
-import common.params as prms
-import common.to_json as tjs
+from common.constants import START_DATE, END_DATE
 import common.form_filler as ff
+import common.to_json as tjs
 import common.time_fmts as tfmt
 
 import data.apis as apis
@@ -373,10 +373,10 @@ class DataSource():
         return self.flds[API_ID]
 
     def get_start_date(self):
-        return self.flds.get(prms.START_DATE, None)
+        return self.flds.get(START_DATE, None)
 
     def get_end_date(self):
-        return self.flds.get(prms.END_DATE, None)
+        return self.flds.get(END_DATE, None)
 
     def get_freq(self):
         return str(self.flds[STYPE])

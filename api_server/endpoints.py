@@ -26,7 +26,7 @@ import subscription as sb
 
 import common.api_common as acmn
 from common.api_consts import USER
-import common.params as prms
+from common.constants import START_DATE, END_DATE
 from common.log import log_info
 
 import data.data_fmts as dfmt
@@ -110,6 +110,7 @@ MAP = 'map'
 REFRESH = 'refresh'
 DATA = 'data'
 AUTH_USERS = 'auth_users'
+API_IDS = rparam.API_IDS
 DATE_RANGE = rparam.DATE_RANGE
 STYPES = rparam.STYPES
 ADD = 'add'
@@ -699,16 +700,16 @@ class FreqMap(Resource):
     This endpoint maps valid freqs to their meaning in English.
     We could add a `lang` param to get other languages.
     """
-    @api.doc(params={prms.API_IDS: 'Optional, comma sep. list of API IDs'})
+    @api.doc(params={API_IDS: 'Optional, comma sep. list of API IDs'})
     def get(self):
         """
         Returns a map of freqs to their meaning.
         """
         freq_map = frq.get_freq_map().copy()
         args = acmn.get_args_from_req(request)
-        if prms.API_IDS in args:
+        if API_IDS in args:
             seen_freqs = []
-            for dsrc_id in args[prms.API_IDS].split(','):
+            for dsrc_id in args[API_IDS].split(','):
                 freq_id = dsrc_repo.get_ds_freq(dsrc_id)
                 seen_freqs.append(freq_id)
             to_del = []
@@ -902,7 +903,7 @@ class APIDates(Resource):
     """
     Find out start and end dates for a set of APIs.
     """
-    @api.doc(params={prms.API_IDS: 'Comma separated list of data source IDs'})
+    @api.doc(params={API_IDS: 'Comma separated list of data source IDs'})
     def get(self):
         """
         Return start and end dates for a set of APIs.
@@ -911,7 +912,7 @@ class APIDates(Resource):
         args = acmn.get_args_from_req(request)
         earliest_start = None
         latest_end = None
-        dsrc_ids = args[prms.API_IDS]
+        dsrc_ids = args[API_IDS]
         if not dsrc_ids:
             raise wz.BadRequest('No API IDs in date range request.')
         for dsrc_id in dsrc_ids.split(','):
@@ -926,8 +927,8 @@ class APIDates(Resource):
             if latest_end is None or end_date > latest_end:
                 latest_end = end_date
         return {DATE_RANGE_NM:
-                {prms.START_DATE: earliest_start,
-                 prms.END_DATE: latest_end}}
+                {START_DATE: earliest_start,
+                 END_DATE: latest_end}}
 
 
 @api_data.route(f'/{DATA}/<api_id>')

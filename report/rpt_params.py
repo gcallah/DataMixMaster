@@ -2,6 +2,7 @@
 What a client needs to send to get a report.
 """
 import common.form_filler as ff
+from common.constants import START_DATE, END_DATE
 
 import data.freq as frq
 
@@ -21,8 +22,6 @@ FREQ = 'freq'
 ORIGIN = 'origin'
 TITLE = 'title'
 SPEC_FILE_NM = 'spec_file_nm'
-START_DATE = 'start_date'
-END_DATE = 'end_date'
 STYPES = 'STypes'
 DATE_RANGE = 'DateRange'
 

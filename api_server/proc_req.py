@@ -4,11 +4,10 @@
 import os
 from pathlib import Path
 
-import common.params as cp
-
 from aql.parse import parse_aql
 import aql.parse_tree as ptr
 import report.data_set as ds
+from report.rpt_params import API_IDS
 
 PROJ_DIR = os.getenv('PROJ_DIR')
 AQL_DIR = os.getenv('AQL_DIR', default=f"{PROJ_DIR}/queries")
@@ -37,7 +36,7 @@ def fetch_ds(params) -> ds.DataSet:
 
 
 def add_params(prog, params):
-    src_ids = params.get(cp.API_IDS)
+    src_ids = params.get(API_IDS)
     if src_ids:
         for src_id in src_ids.split(','):
             ptr.add_comp(prog, ptr.ID, src_id)

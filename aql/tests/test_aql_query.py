@@ -1,13 +1,12 @@
 
 import pytest
 
-import common.params as cp
 import report.data_set as ds
 
 import aql.aql_entities as aent
 import aql.aql_query as aqry
 
-STABLE_TEST_API = cp.KOUKOU_API
+STABLE_TEST_API = 'CSVURL1576134195'
 TEST_SHIFT = '1D'
 
 

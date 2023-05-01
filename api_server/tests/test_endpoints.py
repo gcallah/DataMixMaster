@@ -21,7 +21,6 @@ from flask import Request
 from common.api_consts import API_SUBSET
 from common.constants import DB_ID_LEN
 import common.time_fmts as tfmt
-from common.params import API_IDS, KOUKOU_API, START_DATE, END_DATE
 
 import data.apis as apis
 from data.db_connect import DB_ID_LEN
@@ -37,6 +36,8 @@ from hmda.state_query import TEST_LOANS
 from hmda.aggr_query import TEST_AGGRS
 
 from report.data_set import TEST_DS1
+from report.rpt_params import API_IDS, START_DATE, END_DATE
+KOUKOU_API = 'CSVURL1576134195'
 
 import api_server.endpoints as ep
 import user_auth as ua

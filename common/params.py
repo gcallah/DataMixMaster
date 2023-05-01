@@ -8,16 +8,6 @@ Wrap all calls to it here!
 
 import propargs.propargs as pa
 
-API_ID = 'api_id'
-API_IDS = 'api_ids'
-START_DATE = 'start_date'
-END_DATE = 'end_date'
-# we will use our daily silver prices collections for a "always"
-# available data source
-KOUKOU_API = 'CSVURL1576134195'
-
-STD_DATE_FORMAT = '%Y/%m/%d'
-
 
 def create_props(name, contents=None):
     return pa.PropArgs.create_props('props', prop_dict=contents)

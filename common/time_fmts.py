@@ -8,7 +8,7 @@ from dateutil.parser import parse
 
 import numpy as np
 
-import common.params as prms
+from common.constants import STD_DATE_FORMAT
 
 SECOND = 'S'
 MINUTE = 'Min'
@@ -213,7 +213,7 @@ def get_date_fmt(stype):
 
 
 def get_today():
-    return dt.date.today().strftime(prms.STD_DATE_FORMAT)
+    return dt.date.today().strftime(STD_DATE_FORMAT)
 
 
 def month2qtr(month: int):

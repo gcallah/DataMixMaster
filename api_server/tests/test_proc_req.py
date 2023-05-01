@@ -7,10 +7,12 @@ import common.params as cp
 import report.data_set as ds
 import api_server.proc_req as preq
 
+KOUKOU_API = 'CSVURL1576134195'
+
 
 @patch('aql.aql_prog.AQLProg.exec', return_value=ds.TEST_DS1)
 def test_fetch_ds(mock_exec):
-    params = {cp.API_IDS: cp.KOUKOU_API}
+    params = {preq.API_IDS: KOUKOU_API}
     assert isinstance(preq.fetch_ds(params), ds.DataSet)
 
 
