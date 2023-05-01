@@ -34,7 +34,13 @@ while getopts 'xs:y:' OPTION; do
 done
 
 for state in ${STATES[@]}; do
+    echo "========================"
+    echo "Loading $state"
+    echo "========================"
 	for year in ${YEARS[@]}; do
+        echo "************************"
+        echo "Loading $state: $year"
+        echo "************************"
 		if [ $LOCAL = true ] ; then
 			$IMP --db $DB --collection ${state} --type "csv" --headerline --mode upsert --file ../raw_data/${state}_$year.csv
 		else

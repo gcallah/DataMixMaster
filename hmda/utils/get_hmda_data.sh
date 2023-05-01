@@ -4,7 +4,7 @@ show_help() {
 cat << EOF
 Usage: get_hmda_data [-xh] [-s STATE] [-y YEAR]
 Runs hmda_download, then hmda_install. Default options are every year and every state.
-By default runs on local database, -x runs the install on the actual database server
+By default runs on local database, -x runs the install on the cloud database server
 EOF
 }
 
