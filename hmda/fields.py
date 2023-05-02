@@ -5,7 +5,7 @@ from copy import deepcopy
 
 from common.form_filler import CHOICES
 
-from hmda.fields_text import FIELDS, DISP_NAME, DESCR, LOW_VAL, HI_VAL
+from hmda.fields_descr import FIELDS, DISP_NAME, DESCR, LOW_VAL, HI_VAL
 
 
 def get_flds():

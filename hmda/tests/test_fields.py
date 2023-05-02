@@ -5,13 +5,13 @@ Tests for ltv_ranges.py.
 
 
 import hmda.fields as flds
-import hmda.fields_text as flds_txt
+import hmda.fields_descr as flds_dsc
 
-RANGE_EXAMPLE = flds_txt.LTV
-NOT_RANGE_EXAMPLE = flds_txt.RACE
-LTV_0_EXAMPLE = flds_txt.LTV_0_DESCR
-LTV_DISP_NAME_EXAMPLE = flds_txt.LTV_DISP_NAME
-TEST_RACE_EXAMPLE = flds_txt.TEST_RACE
+RANGE_EXAMPLE = flds_dsc.LTV
+NOT_RANGE_EXAMPLE = flds_dsc.RACE
+LTV_0_EXAMPLE = flds_dsc.LTV_0_DESCR
+LTV_DISP_NAME_EXAMPLE = flds_dsc.LTV_DISP_NAME
+TEST_RACE_EXAMPLE = flds_dsc.TEST_RACE
 
 
 def test_get_flds():
@@ -70,7 +70,7 @@ def test_get_high_val_not_range():
 
 
 def test_is_valid_choice():
-    for fld in flds_txt.FIELDS:
+    for fld in flds_dsc.FIELDS:
         for choice in flds.get_choices(fld):
             assert flds.is_valid_choice(fld, choice)
 
