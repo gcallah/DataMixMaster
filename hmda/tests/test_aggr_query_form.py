@@ -1,6 +1,3 @@
-
-
-import hmda.fields as flds
 import hmda.aggr_query_form as aqf
 
 

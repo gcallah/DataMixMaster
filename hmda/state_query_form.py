@@ -7,6 +7,7 @@ import common.form_filler as ff
 import datasource.data_repos.state_repo as srepo
 
 import hmda.fields as flds
+import hmda.fields_text as flds_txt
 
 # guide number for front end forms:
 NAME_LEN = 80
@@ -22,15 +23,15 @@ def get_states():
 
 HMDA_FORM_FLDS = [
     {
-        ff.FLD_NM: flds.STATE,
+        ff.FLD_NM: flds_txt.STATE,
         ff.QSTN: 'State:',
         ff.CHOICES: get_states(),
         ff.PARAM_TYPE: ff.PATH,
     },
     {
-        ff.FLD_NM: flds.YEAR,
+        ff.FLD_NM: flds_txt.YEAR,
         ff.QSTN: 'Year:',
-        ff.CHOICES: flds.get_choices(flds.YEAR),
+        ff.CHOICES: flds.get_choices(flds_txt.YEAR),
         ff.PARAM_TYPE: ff.PATH,
     },
     # {
@@ -39,68 +40,68 @@ HMDA_FORM_FLDS = [
     #     ff.OPT: True,
     # },
     {
-        ff.FLD_NM: flds.LTV,
+        ff.FLD_NM: flds_txt.LTV,
         ff.QSTN: 'Loan-To-Value ratio:',
-        ff.CHOICES: flds.get_choices(flds.LTV),
+        ff.CHOICES: flds.get_choices(flds_txt.LTV),
         ff.OPT: True,
         ff.RANGE: True,
         ff.DEFAULT: ff.ALL,
         ff.PARAM_TYPE: ff.QUERY_STR,
     },
     {
-        ff.FLD_NM: flds.LOAN_AMT,
+        ff.FLD_NM: flds_txt.LOAN_AMT,
         ff.QSTN: 'Loan amount:',
-        ff.CHOICES: flds.get_choices(flds.LOAN_AMT),
+        ff.CHOICES: flds.get_choices(flds_txt.LOAN_AMT),
         ff.OPT: True,
         ff.RANGE: True,
         ff.DEFAULT: ff.ALL,
         ff.PARAM_TYPE: ff.QUERY_STR,
     },
     {
-        ff.FLD_NM: flds.INT_RATE,
+        ff.FLD_NM: flds_txt.INT_RATE,
         ff.QSTN: 'Interest rate:',
-        ff.CHOICES: flds.get_choices(flds.INT_RATE),
+        ff.CHOICES: flds.get_choices(flds_txt.INT_RATE),
         ff.OPT: True,
         ff.RANGE: True,
         ff.DEFAULT: ff.ALL,
         ff.PARAM_TYPE: ff.QUERY_STR,
     },
     {
-        ff.FLD_NM: flds.PROD_TYPE,
+        ff.FLD_NM: flds_txt.PROD_TYPE,
         ff.QSTN: 'Loan type:',
-        ff.CHOICES: flds.get_choices(flds.PROD_TYPE),
+        ff.CHOICES: flds.get_choices(flds_txt.PROD_TYPE),
         ff.OPT: True,
         ff.DEFAULT: ff.ALL,
         ff.PARAM_TYPE: ff.QUERY_STR,
     },
     {
-        ff.FLD_NM: flds.PURPOSE,
+        ff.FLD_NM: flds_txt.PURPOSE,
         ff.QSTN: 'Loan purpose:',
-        ff.CHOICES: flds.get_choices(flds.PURPOSE),
+        ff.CHOICES: flds.get_choices(flds_txt.PURPOSE),
         ff.OPT: True,
         ff.DEFAULT: ff.ALL,
         ff.PARAM_TYPE: ff.QUERY_STR,
     },
     {
-        ff.FLD_NM: flds.PURCH_TYPE,
+        ff.FLD_NM: flds_txt.PURCH_TYPE,
         ff.QSTN: 'Loan purchaser:',
-        ff.CHOICES: flds.get_choices(flds.PURCH_TYPE),
+        ff.CHOICES: flds.get_choices(flds_txt.PURCH_TYPE),
         ff.OPT: True,
         ff.DEFAULT: ff.ALL,
         ff.PARAM_TYPE: ff.QUERY_STR,
     },
     {
-        ff.FLD_NM: flds.ACTION,
+        ff.FLD_NM: flds_txt.ACTION,
         ff.QSTN: 'Action taken:',
-        ff.CHOICES: flds.get_choices(flds.ACTION),
+        ff.CHOICES: flds.get_choices(flds_txt.ACTION),
         ff.OPT: True,
         ff.DEFAULT: ff.ALL,
         ff.PARAM_TYPE: ff.QUERY_STR,
     },
     {
-        ff.FLD_NM: flds.RACE,
+        ff.FLD_NM: flds_txt.RACE,
         ff.QSTN: 'Race of borrower:',
-        ff.CHOICES: flds.get_choices(flds.RACE),
+        ff.CHOICES: flds.get_choices(flds_txt.RACE),
         ff.OPT: True,
         ff.DEFAULT: ff.ALL,
         ff.PARAM_TYPE: ff.QUERY_STR,
