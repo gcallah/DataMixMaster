@@ -1,6 +1,6 @@
 from unittest.mock import patch
 
-import hmda.fields as flds
+import hmda.fields_text as flds
 import hmda.state_query_form as sqf
 
 
