@@ -3,7 +3,7 @@ import data.db_connect as dbc
 import datasource.data_repos.state_repo as srepo
 
 import hmda.fields as flds
-import hmda.fields_text as flds_txt
+import hmda.fields_descr as flds_dsc
 HMDA_DB = dbc.HMDA_DB
 
 TEST_LOANS = [
@@ -67,7 +67,7 @@ def fetch_loans(state_code: str, year: str, limit: int = dbc.DOC_LIMIT,
     if not srepo.state_exists(state_code):
         return None
     collection = state_code
-    params = {flds_txt.YEAR: int(year)}
+    params = {flds_dsc.YEAR: int(year)}
     if opt_params:
         params = handle_range_params(params, opt_params)
         params = handle_int_params(params, opt_params)

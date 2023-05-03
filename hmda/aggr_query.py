@@ -1,7 +1,7 @@
 import data.db_connect as dbc
 
-import hmda.fields_text as flds
 import hmda.state_query_form as sqf
+import hmda.fields_descr as flds
 
 HMDA_DB = dbc.HMDA_DB
 REGIONS = 'regions'
