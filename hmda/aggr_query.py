@@ -1,6 +1,7 @@
 import data.db_connect as dbc
 
 import hmda.fields_text as flds
+import hmda.state_query_form as sqf
 
 HMDA_DB = dbc.HMDA_DB
 REGIONS = 'regions'
@@ -59,8 +60,27 @@ TEST_AGGRS = [
 ]
 
 
+EXCLUDE_FLDS = [flds.STATE, flds.YEAR]
+
+
+def get_aggr_flds():
+    aggr_flds = []
+    for fld_nm in sqf.get_fld_names():
+        if fld_nm not in EXCLUDE_FLDS:
+            aggr_flds.append(fld_nm)
+    return aggr_flds
+
+
 def fetch_aggrs(flds: list, nation: bool = True, states: list = None) -> list:
     """
     More geo specs coming!
     """
     return TEST_AGGRS
+
+
+def main():
+    print(get_aggr_flds())
+
+
+if __name__ == '__main__':
+    main()
