@@ -12,11 +12,15 @@ def get_flds():
     return FIELDS
 
 
+def get_fld_names() -> list:
+    return list(FIELDS.keys())
+
+
 def get_disp_name(fld_nm):
     ret = ''
     fld = FIELDS.get(fld_nm, None)
     if fld:
-        ret = fld[DISP_NAME]
+        ret = fld.get(DISP_NAME, fld_nm)
     return ret
 
 
@@ -45,11 +49,23 @@ def get_choice(fld_nm, choice):
 
 def get_choice_descr(fld_nm, choice):
     choice_dict = get_choice(fld_nm, choice)
-    return choice_dict[DESCR]
+    return choice_dict.get(DESCR, str(choice))
 
 
-def get_col_hrd_nm(fld_nm, choice):
-    return f'{get_disp_name(fld_nm)}: {get_choice_descr(fld_nm, choice)}'
+COL_HDR_NAME_MEMOS = {
+}
+
+
+def get_col_hdr_nm(fld_nm, choice):
+    global COL_HDR_NAME_MEMOS
+    if (fld_nm, choice) in COL_HDR_NAME_MEMOS:
+        print('Using memo')
+        return COL_HDR_NAME_MEMOS[(fld_nm, choice)]
+    else:
+        print('Creating string')
+        name = f'{get_disp_name(fld_nm)}: {get_choice_descr(fld_nm, choice)}'
+        COL_HDR_NAME_MEMOS[(fld_nm, choice)] = name
+        return name
 
 
 def is_valid_choice(fld_nm, choice) -> bool:
@@ -82,3 +98,18 @@ def get_high_val(fld_nm, choice):
         return get_choice(fld_nm, choice)[HI_VAL]
     else:
         return None
+
+
+def main():
+    for fld_nm in get_fld_names():
+        print(f'{fld_nm=}')
+        for choice in get_choices(fld_nm):
+            print(f'{get_col_hdr_nm(fld_nm, choice)}')
+    for fld_nm in get_fld_names():
+        print(f'{fld_nm=}')
+        for choice in get_choices(fld_nm):
+            print(f'{get_col_hdr_nm(fld_nm, choice)}')
+
+
+if __name__ == '__main__':
+    main()

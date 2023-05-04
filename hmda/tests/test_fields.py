@@ -22,8 +22,8 @@ def test_get_choice_descr():
     assert flds.get_choice_descr(RANGE_EXAMPLE, 0) == LTV_0_EXAMPLE
 
 
-def test_get_col_hrd_nm():
-    name = flds.get_col_hrd_nm(RANGE_EXAMPLE, 0)
+def test_get_col_hdr_nm():
+    name = flds.get_col_hdr_nm(RANGE_EXAMPLE, 0)
     assert isinstance(name, str)
     assert LTV_DISP_NAME_EXAMPLE in name
     assert LTV_0_EXAMPLE in name

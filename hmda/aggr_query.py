@@ -79,6 +79,7 @@ def fetch_aggrs(flds: list, nation: bool = True, states: list = None) -> list:
     """
     return TEST_AGGRS
 
+
 def main():
     print(get_aggr_flds())
 
@@ -91,31 +92,36 @@ def create_aggrs():
     """
     Stuff will go here
     """
-    #TESTING FOR NOW :)
+    # TESTING FOR NOW :)
     os.environ["MONGO_LOCAL"] = "1"
     client = dbc.connectDB()
     print(client)
     states = ["AL", "KY", "ND"]
-    years= [2018, 2019]
+    years = [2018, 2019]
 
-    #fields = get_aggr_flds()
+    # fields = get_aggr_flds()
     # TEMPORARY CONST:
-    fields = ['action_taken_1', 'action_taken_2', 'action_taken_3', 'action_taken_4', 'action_taken_5', 'action_taken_6', 'action_taken_7', 'action_taken_8']
+    fields = ['action_taken_1', 'action_taken_2',
+              'action_taken_3', 'action_taken_4',
+              'action_taken_5', 'action_taken_6',
+              'action_taken_7', 'action_taken_8']
     fields_dict = {}
     for field in fields:
         fields_dict[field] = 0
 
     for state in states:
         for year in years:
-            aggr_vals = {'date' : year, 'region': state}
+            aggr_vals = {'date': year, 'region': state}
             aggr_vals.update(fields_dict)
-            docs = dbc.select(db_nm=dbc.HMDA_DB, collect_nm=state, filters={"activity_year" : year})
+            docs = dbc.select(db_nm=dbc.HMDA_DB, collect_nm=state,
+                              filters={"activity_year": year})
             for doc in docs:
-                #TEMP KLUDGE
+                # TEMP KLUDGE
                 aggr_name = 'action_taken_' + str(doc['action_taken'])
                 aggr_vals[aggr_name] += 1
 
             print(aggr_vals)
-            print(dbc.insert_doc(db_nm=dbc.HMDA_DB, collect_nm="aggregates", doc=aggr_vals))
+            print(dbc.insert_doc(db_nm=dbc.HMDA_DB, collect_nm="aggregates",
+                                 doc=aggr_vals))
 
     return True
