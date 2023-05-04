@@ -2,8 +2,8 @@ import data.db_connect as dbc
 
 import datasource.data_repos.state_repo as srepo
 
-import hmda.fields as flds
-import hmda.fields_descr as flds_dsc
+import hmda.flds_interface as flds
+import hmda.flds_descrs as flds_dsc
 HMDA_DB = dbc.HMDA_DB
 
 TEST_LOANS = [

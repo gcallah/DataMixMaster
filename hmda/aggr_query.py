@@ -3,7 +3,7 @@ import os
 import data.db_connect as dbc
 
 import hmda.state_query_form as sqf
-import hmda.fields_descr as flds
+import hmda.flds_descrs as flds
 
 HMDA_DB = dbc.HMDA_DB
 REGIONS = 'regions'
@@ -96,8 +96,8 @@ def create_aggrs():
     os.environ["MONGO_LOCAL"] = "1"
     client = dbc.connectDB()
     print(client)
-    states = ["AL", "KY", "ND"]
-    years = [2018, 2019]
+    states = ["SC", "WI"]
+    years = [2018]
 
     # fields = get_aggr_flds()
     # TEMPORARY CONST:

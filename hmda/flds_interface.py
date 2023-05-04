@@ -1,11 +1,11 @@
 """
-fields.py: manages HMDA fields.
+flds_interface.py: manages HMDA fields.
 """
 from copy import deepcopy
 
 from common.form_filler import CHOICES
 
-from hmda.fields_descr import FIELDS, DISP_NAME, DESCR, LOW_VAL, HI_VAL
+from hmda.flds_descrs import FIELDS, DISP_NAME, DESCR, LOW_VAL, HI_VAL
 
 
 def get_flds():

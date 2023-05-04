@@ -4,8 +4,8 @@ Tests for ltv_ranges.py.
 """
 
 
-import hmda.fields as flds
-import hmda.fields_descr as flds_dsc
+import hmda.flds_interface as flds
+import hmda.flds_descrs as flds_dsc
 
 RANGE_EXAMPLE = flds_dsc.LTV
 NOT_RANGE_EXAMPLE = flds_dsc.RACE
