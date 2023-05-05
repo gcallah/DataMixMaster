@@ -458,4 +458,60 @@ FIELDS = {
             1111: {DESCR: 'Exempt'},
         }
     },
+    'manufactured_home_land_property_interest': {
+        DESCR: 'The applicant’s or borrower’s land '
+               + 'property interest in the land on '
+               + 'which a manufactured home is, or will be, located',
+        CHOICES: {
+            1: {DESCR: 'Direct ownership'},
+            2: {DESCR: 'Indirect ownership'},
+            3: {DESCR: 'Paid leasehold'},
+            4: {DESCR: 'Unpaid leasehold'},
+            5: {DESCR: 'Not applicable'},
+            1111: {DESCR: 'Exempt'}
+        }
+    },
+    'total_units': {
+        DESCR: 'The number of individual dwelling units related '
+               + 'to the property securing the covered loan or, '
+               + 'in the case of an application, '
+               + 'proposed to secure the covered loan'
+    },
+    'ageapplicant': {
+        DESCR: 'The age of the applicant'
+    },
+    'multifamily_affordable_units': {
+        DESCR: 'Reported values as a percentage, rounded '
+               + 'to the nearest whole number, of the '
+               + 'value reported for Total Units'
+    },
+    'income': {
+        DESCR: 'The gross annual income, in thousands of '
+               + 'dollars, relied on in making the credit '
+               + 'decision, or if a credit decision was '
+               + 'not made, the gross annual income relied '
+               + 'on in processing the application'
+    },
+    'debt_to_income_ratio': {
+        DESCR: 'The ratio, as a percentage, of the applicant’s '
+               + 'or borrower’s total monthly debt to the total '
+               + 'monthly income relied on in making the credit decision',
+    },
+    'applicant_credit_score_type': {
+        DESCR: 'The name and version of the credit scoring '
+               + 'model used to generate the credit score, '
+               + 'or scores, relied on in making the credit decision',
+        CHOICES: {
+            1: {DESCR: 'Equifax Beacon 5.0'},
+            2: {DESCR: 'Experian Fair Isaac'},
+            3: {DESCR: 'FICO Risk Score Classic 04'},
+            4: {DESCR: 'FICO Risk Score Classic 98'},
+            5: {DESCR: 'VantageScore 2.0'},
+            6: {DESCR: 'VantageScore 3.0'},
+            7: {DESCR: 'More than one credit scoring model'},
+            8: {DESCR: 'Other credit scoring model'},
+            9: {DESCR: 'Not applicable'},
+            1111: {DESCR: 'Exempt'}
+        }
+    },
 }
