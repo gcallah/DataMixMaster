@@ -26,7 +26,7 @@ def get_disp_name(fld_nm):
 
 def get_full_choices_dict(fld_nm: str) -> dict:
     if fld_nm in FIELDS:
-        return FIELDS[fld_nm][CHOICES]
+        return FIELDS[fld_nm].get(CHOICES, {})
     else:
         return None
 
@@ -37,6 +37,7 @@ def get_choices(fld_nm: str) -> dict:
     """
     choices = {}
     if fld_nm in FIELDS:
+        # we do a deepcopy so we don't change values in FIELDS!
         choices = deepcopy(get_full_choices_dict(fld_nm))
         for key in choices:
             choices[key] = choices[key][DESCR]
