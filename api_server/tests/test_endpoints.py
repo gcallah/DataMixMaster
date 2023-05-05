@@ -465,7 +465,7 @@ GOOD_RPT_DICT = {
 }
 
 
-@patch("data.reports.create_rpt", return_value=TEST_RPT_ID, auto_spec=True)
+@patch("data.reports.create_rpt", return_value=TEST_RPT_ID)
 def test_save_report(mock_create_rpt):
     """
     Tests saving a report.
@@ -474,7 +474,7 @@ def test_save_report(mock_create_rpt):
     assert resp.status_code == OK
 
 
-@patch("data.reports.create_rpt", side_effect=ValueError(), auto_spec=True)
+@patch("data.reports.create_rpt", side_effect=ValueError())
 def test_save_report_bad_id(mock_create_rpt):
     """
     Tests saving a report.
@@ -493,8 +493,8 @@ GOOD_RPT_QRY = f'api_ids={GOOD_API_ID}'
 GOOD_RPT_EMAIL = 'gcallah@mac.com'
 
 
-@patch("data.reports.fetch_rpt", return_value=GOOD_RPT_DICT, auto_spec=True)
-@patch("api_server.run_query.get_ret_data", return_value=TEST_DS1, auto_spec=True)
+@patch("data.reports.fetch_rpt", return_value=GOOD_RPT_DICT)
+@patch("api_server.run_query.get_ret_data", return_value=TEST_DS1)
 def test_retrieve_report(mock_fetch_rpt, mock_get_ret_data):
     """
     Can we successfully retrieve a report we have saved?

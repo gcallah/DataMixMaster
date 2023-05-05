@@ -1,5 +1,5 @@
 # Copyright © 2020 API MixMaster LLC. All rights reserved.
-PKG = reports
+PKG = admin
 include ../common.mk
 
 user_report:
