@@ -112,12 +112,13 @@ def create_aggrs():
             for doc in docs:
                 for fld_nm in get_aggr_flds():
                     full_fld_nm = flds_int.get_disp_name(fld_nm)
+                    choice = doc[fld_nm]
                     if (flds_int.is_range_fld(fld_nm)):
-                        print(flds_int.get_high_val(fld_nm, doc[fld_nm]))
+                        print(flds_int.get_range_choice(fld_nm, choice))
                     else:
                         print(full_fld_nm + ': ' +
                               flds_int.get_choice(
-                                  fld_nm, doc[fld_nm])['description'])
+                                  fld_nm, choice)['description'])
 
             # print(aggr_vals)
             # print(dbc.insert_doc(db_nm=dbc.HMDA_DB, collect_nm="aggregates",
