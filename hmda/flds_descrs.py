@@ -4,7 +4,7 @@ from data.db_connect import MAX_DB_INT
 # Let's match the HMDA field names.
 YEAR = 'activity_year'
 STATE = 'state_code'
-LTV = 'loan_to_value_ratio'
+LTV = 'combined_loan_to_value_ratio'
 LOAN_AMT = 'loan_amount'
 INT_RATE = 'interest_rate'
 COUNTY = 'county_code'
@@ -21,13 +21,27 @@ DESCR = 'description'
 LOW_VAL = 'low_value'
 HI_VAL = 'high_value'
 
+EXEMPT = 'exempt'
+
 TEST_RACE = 'Asian'
 
 LTV_0_DESCR = 'Under 50%'
 
 FIELDS = {
+    YEAR: {
+        DISP_NAME: 'Year',
+        DESCR: 'The calendar year the data submission covers',
+        CHOICES: {
+            2018: {DESCR: '2018', },
+            2019: {DESCR: '2019', },
+            2020: {DESCR: '2020', },
+            2021: {DESCR: '2021', },
+            # 2022: not available yet!
+        },
+    },
     PURCH_TYPE: {
-        DISP_NAME: 'Purchase Type',
+        DISP_NAME: 'Purchaser Type',
+        DESCR: 'Type of entity purchasing a covered loan from the institution',
         CHOICES: {
             0: {DESCR: 'Not applicable', },
             1: {DESCR: 'Fannie Mae', },
@@ -48,6 +62,7 @@ FIELDS = {
     },
     ACTION: {
         DISP_NAME: 'Action Taken',
+        DESCR: 'The action taken on the covered loan or application',
         CHOICES: {
             1: {DESCR: 'Loan originated', },
             2: {DESCR: 'Application approved but not accepted', },
@@ -61,6 +76,8 @@ FIELDS = {
     },
     RACE: {
         DISP_NAME: 'Race',
+        DESCR: 'Single aggregated race categorization derived from '
+               + 'applicant/borrower and co-applicant/co-borrower race fields',
         CHOICES: {
             'American Indian or Alaska Native': {
                 DESCR: 'American Indian or Alaska Native'
@@ -93,6 +110,7 @@ FIELDS = {
     },
     PURPOSE: {
         DISP_NAME: 'Purpose',
+        DESCR: 'The purpose of the covered loan or application',
         CHOICES: {
             1: {DESCR: 'Home purchase', },
             2: {DESCR: 'Home improvement', },
@@ -104,6 +122,8 @@ FIELDS = {
     },
     PROD_TYPE: {
         DISP_NAME: 'Product Type',
+        DESCR: 'Derived loan product type from Loan Type and Lien Status '
+               + 'fields for easier querying of specific records',
         CHOICES: {
             'Conventional:First Lien': {DESCR: 'Conventional:First Lien'},
             'FHA:First Lien': {DESCR: 'FHA:First Lien'},
@@ -119,6 +139,9 @@ FIELDS = {
     },
     LTV: {
         DISP_NAME: LTV_DISP_NAME,
+        DESCR: 'The ratio of the total amount of debt secured by the '
+               + 'property to the value of the property relied on in '
+               + 'making the credit decision.',
         CHOICES: {
             0: {
                 DESCR: LTV_0_DESCR,
@@ -149,6 +172,7 @@ FIELDS = {
     },
     LOAN_AMT: {
         DISP_NAME: 'Loan Amount',
+        DESCR: 'The amount of the covered loan, or the amount applied for',
         CHOICES: {
             0: {
                 DESCR: 'Under $100,000',
@@ -182,18 +206,9 @@ FIELDS = {
             },
         },
     },
-    YEAR: {
-        DISP_NAME: 'Year',
-        CHOICES: {
-            2018: {DESCR: '2018', },
-            2019: {DESCR: '2019', },
-            2020: {DESCR: '2020', },
-            2021: {DESCR: '2021', },
-            # 2022: {DESCR: '2022',  # not available yet!
-        },
-    },
     INT_RATE: {
         DISP_NAME: 'Int. Rate',
+        DESCR: 'The interest rate for the covered loan or application',
         CHOICES: {
             0: {
                 DESCR: '0% - 1%',
@@ -231,5 +246,272 @@ FIELDS = {
                 HI_VAL: MAX_DB_INT,
             },
         },
+    },
+    STATE: {
+        DESCR: 'Two-letter state code',
+    },
+    COUNTY: {
+        DESCR: 'State/county FIPS code',
+    },
+    'lei': {
+        DESCR: 'A financial institution’s Legal Entity Identifier',
+    },
+    'derived_msa-md': {
+        DESCR: 'The 5-digit derived MSA (metropolitan statistical area) '
+               + 'or MD (metropolitan division) code. An MSA/MD is an '
+               + 'area that has at least one urbanized area of 50,000 '
+               + 'or more population.'
+    },
+    'census_tract': {
+        DESCR: 'Eleven-digit census tract number'
+    },
+    'derived_dwelling_category': {
+        DESCR: 'Derived dwelling type from Construction Method and '
+               + 'Total Units fields for easier querying of '
+               + 'specific records'
+    },
+    'conforming_loan_limit': {
+        DESCR: 'Indicates whether the reported loan amount '
+               + 'exceeds the GSE conforming loan limit'
+    },
+    'derived_ethnicity': {
+        DESCR: 'Single aggregated ethnicity categorization derived '
+               + 'from applicant/borrower and '
+               + 'co-applicant/co-borrower ethnicity fields'
+    },
+    'derived_sex': {
+        DESCR: 'Single aggregated sex categorization derived from '
+               + 'applicant/borrower and co-applicant/co-borrower sex fields'
+    },
+    'preapproval': {
+        DESCR: 'Whether the covered loan or application involved a request '
+               + 'for a preapproval of a home purchase loan '
+               + 'under a preapproval program',
+        CHOICES: {
+            1: {DESCR: 'Preapproval requested'},
+            2: {DESCR: 'Preapproval not requested'},
+        },
+    },
+    'loan_type': {
+        DESCR: 'The type of covered loan or application',
+        CHOICES: {
+            1: {DESCR: 'Conventional (not insured or guaranteed by '
+                       + 'FHA, VA, RHS, or FSA)'},
+            2: {DESCR: 'Federal Housing Administration insured (FHA)'},
+            3: {DESCR: 'Veterans Affairs guaranteed (VA)'},
+            4: {DESCR: 'USDA Rural Housing Service or '
+                       + 'Farm Service Agency guaranteed (RHS or FSA)'},
+        }
+    },
+    'lien_status': {
+        DESCR: 'Lien status of the property securing the covered loan, '
+               + 'or in the case of an application, proposed to secure '
+               + 'the covered loan',
+        CHOICES: {
+            1: {DESCR: 'Secured by a first lien'},
+            2: {DESCR: 'Secured by a subordinate lien'},
+        }
+    },
+    'reverse_mortgage': {
+        DESCR: 'Whether the covered loan or application '
+               + 'is for a reverse mortgage',
+        CHOICES: {
+            1: {DESCR: 'Reverse mortgage'},
+            2: {DESCR: 'Not a reverse mortgage'},
+            1111: {DESCR: EXEMPT},
+        }
+    },
+    'open-end_line_of_credit': {
+        DESCR: 'Whether the covered loan or application '
+               + 'is for an open-end line of credit',
+        CHOICES: {
+            1: {DESCR: 'Open-end line of credit'},
+            2: {DESCR: 'Not an open-end line of credit'},
+            1111: {DESCR: EXEMPT},
+        }
+    },
+    'business_or_commercial_purpose': {
+        DESCR: 'Whether the covered loan or application '
+               + 'is primarily for a business or commercial purpose',
+        CHOICES: {
+            1: {DESCR: 'Primarily for a business or commercial purpose'},
+            2: {DESCR: 'Not primarily for a business or commercial purpose'},
+            1111: {DESCR: EXEMPT},
+        }
+    },
+    'rate_spread': {
+        DESCR: 'The difference between the covered loan’s annual '
+               + 'percentage rate (APR) and the '
+               + 'average prime offer rate (APOR) for a comparable '
+               + 'transaction as of the date the interest rate is set'
+    },
+    'hoepa_status': {
+        DESCR: 'Whether the covered loan is a high-cost mortgage',
+        CHOICES: {
+            1: {DESCR: 'High-cost mortgage'},
+            2: {DESCR: 'Not a high-cost mortgage'},
+            3: {DESCR: 'Not applicable'},
+        }
+    },
+    'total_loan_costs': {
+        DESCR: 'The amount, in dollars, of total loan costs'
+    },
+    'total_points_and_fees': {
+        DESCR: 'The total points and fees, in $, '
+               + 'charged in connection with the covered loan'
+    },
+    'origination_charges': {
+        DESCR: 'The total of all itemized amounts, in $, '
+               + 'that are designated borrower-paid at or before closing'
+    },
+    'discount_points': {
+        DESCR: 'The points paid, in $, to the creditor '
+               + 'to reduce the interest rate'
+    },
+    'lender_credits': {
+        DESCR: 'The amount, in $, of lender credits'
+    },
+    'loan_term': {
+        DESCR: 'The number of months after which the legal obligation '
+               + 'will mature or terminate, or would have '
+               + 'matured or terminated'
+    },
+    'prepayment_penalty_term': {
+        DESCR: 'The term, in months, of any prepayment penalty'
+    },
+    'intro_rate_period': {
+        DESCR: 'The number of months, or proposed number of months '
+               + 'in the case of an application, until the first '
+               + 'date the interest rate may change after closing '
+               + 'or account opening'
+    },
+    'negative_amortization': {
+        DESCR: 'Whether the contractual terms include, or would '
+               + 'have included, a term that would cause the '
+               + 'covered loan to be a negative amortization loan',
+        CHOICES: {
+            1: {DESCR: 'Negative amortization'},
+            2: {DESCR: 'No negative amortization'},
+            1111: {DESCR: 'Exempt'},
+        }
+    },
+    'interest_only_payment': {
+        DESCR: 'Whether the contractual terms include, '
+               + 'or would have included, interest-only payments',
+        CHOICES: {
+            1: {DESCR: 'Interest-only payments'},
+            2: {DESCR: 'No interest-only payments'},
+            1111: {DESCR: 'Exempt'},
+        }
+    },
+    'balloon_payment': {
+        DESCR: 'Whether the contractual terms include, '
+               + 'or would have included, a balloon payment',
+        CHOICES: {
+            1: {DESCR: 'Balloon payment'},
+            2: {DESCR: 'No balloon payment'},
+            1111: {DESCR: 'Exempt'},
+        },
+    },
+    'other_nonamortizing_features': {
+        DESCR: 'Whether the contractual terms include, '
+               + 'or would have included, any term, other '
+               + 'than those described in Paragraphs '
+               + '1003.4(a)(27)(i), (ii), and (iii) that '
+               + 'would allow for payments other than '
+               + 'fully amortizing payments during the loan term',
+        CHOICES: {
+            1: {DESCR: 'Other non-fully amortizing features'},
+            2: {DESCR: 'No other non-fully amortizing features'},
+            1111: {DESCR: 'Exempt'},
+        }
+    },
+    'property_value': {
+        DESCR: 'The value of the property securing the covered '
+               + 'loan or, in the case of an application, '
+               + 'proposed to secure the covered loan, '
+               + 'relied on in making the credit decision',
+    },
+    'construction_method': {
+        DESCR: 'Construction method for the dwelling',
+        CHOICES: {
+            1: {DESCR: 'Site-built'},
+            2: {DESCR: 'Manufactured home'},
+        }
+    },
+    'occupancy_type': {
+        DESCR: 'Occupancy type for the dwelling',
+        CHOICES: {
+            1: {DESCR: 'Principal residence'},
+            2: {DESCR: 'Second residence'},
+            3: {DESCR: 'Investment property'},
+        }
+    },
+    'manufactured_home_secured_property_type': {
+        DESCR: 'Whether the covered loan or application is, '
+               + 'or would have been, secured by a manufactured '
+               + 'home and land, or by a manufactured home and not land',
+        CHOICES: {
+            1: {DESCR: 'Manufactured home and land'},
+            2: {DESCR: 'Manufactured home and not land'},
+            3: {DESCR: 'Not applicable'},
+            1111: {DESCR: 'Exempt'},
+        }
+    },
+    'manufactured_home_land_property_interest': {
+        DESCR: 'The applicant’s or borrower’s land '
+               + 'property interest in the land on '
+               + 'which a manufactured home is, or will be, located',
+        CHOICES: {
+            1: {DESCR: 'Direct ownership'},
+            2: {DESCR: 'Indirect ownership'},
+            3: {DESCR: 'Paid leasehold'},
+            4: {DESCR: 'Unpaid leasehold'},
+            5: {DESCR: 'Not applicable'},
+            1111: {DESCR: 'Exempt'}
+        }
+    },
+    'total_units': {
+        DESCR: 'The number of individual dwelling units related '
+               + 'to the property securing the covered loan or, '
+               + 'in the case of an application, '
+               + 'proposed to secure the covered loan'
+    },
+    'ageapplicant': {
+        DESCR: 'The age of the applicant'
+    },
+    'multifamily_affordable_units': {
+        DESCR: 'Reported values as a percentage, rounded '
+               + 'to the nearest whole number, of the '
+               + 'value reported for Total Units'
+    },
+    'income': {
+        DESCR: 'The gross annual income, in thousands of '
+               + 'dollars, relied on in making the credit '
+               + 'decision, or if a credit decision was '
+               + 'not made, the gross annual income relied '
+               + 'on in processing the application'
+    },
+    'debt_to_income_ratio': {
+        DESCR: 'The ratio, as a percentage, of the applicant’s '
+               + 'or borrower’s total monthly debt to the total '
+               + 'monthly income relied on in making the credit decision',
+    },
+    'applicant_credit_score_type': {
+        DESCR: 'The name and version of the credit scoring '
+               + 'model used to generate the credit score, '
+               + 'or scores, relied on in making the credit decision',
+        CHOICES: {
+            1: {DESCR: 'Equifax Beacon 5.0'},
+            2: {DESCR: 'Experian Fair Isaac'},
+            3: {DESCR: 'FICO Risk Score Classic 04'},
+            4: {DESCR: 'FICO Risk Score Classic 98'},
+            5: {DESCR: 'VantageScore 2.0'},
+            6: {DESCR: 'VantageScore 3.0'},
+            7: {DESCR: 'More than one credit scoring model'},
+            8: {DESCR: 'Other credit scoring model'},
+            9: {DESCR: 'Not applicable'},
+            1111: {DESCR: 'Exempt'}
+        }
     },
 }
