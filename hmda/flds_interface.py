@@ -46,15 +46,13 @@ def get_choices(fld_nm: str) -> dict:
 
 def get_choice(fld_nm, choice):
     if is_range_fld(fld_nm):
-        print('in get_choice')
-        print(f'{fld_nm}')
-        print(f'{choice}')
+        print(f'{choice=}')
     return FIELDS[fld_nm][CHOICES][choice]
 
 
 def get_choice_descr(fld_nm, choice):
     choice_dict = get_choice(fld_nm, choice)
-    return choice_dict.get(DESCR, str(choice))
+    return choice_dict.get(DESCR, choice)
 
 
 COL_HDR_NAME_MEMOS = {
@@ -64,7 +62,6 @@ COL_HDR_NAME_MEMOS = {
 def get_col_hdr_nm(fld_nm, choice):
     global COL_HDR_NAME_MEMOS
     if (fld_nm, choice) in COL_HDR_NAME_MEMOS:
-        print('Using memo')
         return COL_HDR_NAME_MEMOS[(fld_nm, choice)]
     else:
         name = f'{get_disp_name(fld_nm)}: {get_choice_descr(fld_nm, choice)}'

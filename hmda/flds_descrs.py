@@ -379,4 +379,83 @@ FIELDS = {
     'prepayment_penalty_term': {
         DESCR: 'The term, in months, of any prepayment penalty'
     },
+    'intro_rate_period': {
+        DESCR: 'The number of months, or proposed number of months '
+               + 'in the case of an application, until the first '
+               + 'date the interest rate may change after closing '
+               + 'or account opening'
+    },
+    'negative_amortization': {
+        DESCR: 'Whether the contractual terms include, or would '
+               + 'have included, a term that would cause the '
+               + 'covered loan to be a negative amortization loan',
+        CHOICES: {
+            1: {DESCR: 'Negative amortization'},
+            2: {DESCR: 'No negative amortization'},
+            1111: {DESCR: 'Exempt'},
+        }
+    },
+    'interest_only_payment': {
+        DESCR: 'Whether the contractual terms include, '
+               + 'or would have included, interest-only payments',
+        CHOICES: {
+            1: {DESCR: 'Interest-only payments'},
+            2: {DESCR: 'No interest-only payments'},
+            1111: {DESCR: 'Exempt'},
+        }
+    },
+    'balloon_payment': {
+        DESCR: 'Whether the contractual terms include, '
+               + 'or would have included, a balloon payment',
+        CHOICES: {
+            1: {DESCR: 'Balloon payment'},
+            2: {DESCR: 'No balloon payment'},
+            1111: {DESCR: 'Exempt'},
+        },
+    },
+    'other_nonamortizing_features': {
+        DESCR: 'Whether the contractual terms include, '
+               + 'or would have included, any term, other '
+               + 'than those described in Paragraphs '
+               + '1003.4(a)(27)(i), (ii), and (iii) that '
+               + 'would allow for payments other than '
+               + 'fully amortizing payments during the loan term',
+        CHOICES: {
+            1: {DESCR: 'Other non-fully amortizing features'},
+            2: {DESCR: 'No other non-fully amortizing features'},
+            1111: {DESCR: 'Exempt'},
+        }
+    },
+    'property_value': {
+        DESCR: 'The value of the property securing the covered '
+               + 'loan or, in the case of an application, '
+               + 'proposed to secure the covered loan, '
+               + 'relied on in making the credit decision',
+    },
+    'construction_method': {
+        DESCR: 'Construction method for the dwelling',
+        CHOICES: {
+            1: {DESCR: 'Site-built'},
+            2: {DESCR: 'Manufactured home'},
+        }
+    },
+    'occupancy_type': {
+        DESCR: 'Occupancy type for the dwelling',
+        CHOICES: {
+            1: {DESCR: 'Principal residence'},
+            2: {DESCR: 'Second residence'},
+            3: {DESCR: 'Investment property'},
+        }
+    },
+    'manufactured_home_secured_property_type': {
+        DESCR: 'Whether the covered loan or application is, '
+               + 'or would have been, secured by a manufactured '
+               + 'home and land, or by a manufactured home and not land',
+        CHOICES: {
+            1: {DESCR: 'Manufactured home and land'},
+            2: {DESCR: 'Manufactured home and not land'},
+            3: {DESCR: 'Not applicable'},
+            1111: {DESCR: 'Exempt'},
+        }
+    },
 }
