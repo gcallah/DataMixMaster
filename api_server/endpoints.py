@@ -48,7 +48,7 @@ import datasource.data_repos.data_source_repo as dsrc_repo
 import datasource.data_repos.country_repo as cnt_repo
 import datasource.missing_data as md
 
-import hmda.fields as flds
+import hmda.flds_interface as flds
 import hmda.state_query as sq
 import hmda.state_query_form as sqf
 import hmda.aggr_query as aq

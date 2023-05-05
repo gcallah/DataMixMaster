@@ -6,8 +6,8 @@ import common.form_filler as ff
 
 import datasource.data_repos.state_repo as srepo
 
-import hmda.fields as flds
-import hmda.fields_descr as flds_txt
+import hmda.flds_interface as flds
+import hmda.flds_descrs as flds_txt
 
 # guide number for front end forms:
 NAME_LEN = 80
