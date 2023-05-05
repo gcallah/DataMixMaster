@@ -4,6 +4,7 @@ import data.db_connect as dbc
 
 import hmda.state_query_form as sqf
 import hmda.flds_descrs as flds
+import hmda.flds_interface as flds_int
 
 HMDA_DB = dbc.HMDA_DB
 REGIONS = 'regions'
@@ -73,19 +74,19 @@ def get_aggr_flds():
     return aggr_flds
 
 
+def get_aggr_dict():
+    fields = {}
+    for fld_nm in get_aggr_flds():
+        for choice in flds_int.get_choices(fld_nm):
+            fields.update({f'{flds_int.get_col_hdr_nm(fld_nm, choice)}': 0})
+    return fields
+
+
 def fetch_aggrs(flds: list, nation: bool = True, states: list = None) -> list:
     """
     More geo specs coming!
     """
     return TEST_AGGRS
-
-
-def main():
-    print(get_aggr_flds())
-
-
-if __name__ == '__main__':
-    main()
 
 
 def create_aggrs():
@@ -96,32 +97,39 @@ def create_aggrs():
     os.environ["MONGO_LOCAL"] = "1"
     client = dbc.connectDB()
     print(client)
-    states = ["SC", "WI"]
+    states = ["WI"]
     years = [2018]
 
-    # fields = get_aggr_flds()
-    # TEMPORARY CONST:
-    fields = ['action_taken_1', 'action_taken_2',
-              'action_taken_3', 'action_taken_4',
-              'action_taken_5', 'action_taken_6',
-              'action_taken_7', 'action_taken_8']
-    fields_dict = {}
-    for field in fields:
-        fields_dict[field] = 0
+    fields_dict = get_aggr_dict()
 
     for state in states:
         for year in years:
             aggr_vals = {'date': year, 'region': state}
             aggr_vals.update(fields_dict)
             docs = dbc.select(db_nm=dbc.HMDA_DB, collect_nm=state,
-                              filters={"activity_year": year})
-            for doc in docs:
-                # TEMP KLUDGE
-                aggr_name = 'action_taken_' + str(doc['action_taken'])
-                aggr_vals[aggr_name] += 1
+                              filters={"activity_year": year}, limit=1)
 
-            print(aggr_vals)
-            print(dbc.insert_doc(db_nm=dbc.HMDA_DB, collect_nm="aggregates",
-                                 doc=aggr_vals))
+            for doc in docs:
+                for fld_nm in get_aggr_flds():
+                    full_fld_nm = flds_int.get_disp_name(fld_nm)
+                    if (flds_int.is_range_fld(fld_nm)):
+                        print(flds_int.get_high_val(fld_nm, doc[fld_nm]))
+                    else:
+                        print(full_fld_nm + ': ' +
+                              flds_int.get_choice(
+                                  fld_nm, doc[fld_nm])['description'])
+
+            # print(aggr_vals)
+            # print(dbc.insert_doc(db_nm=dbc.HMDA_DB, collect_nm="aggregates",
+            #                     doc=aggr_vals))
 
     return True
+
+
+def main():
+    create_aggrs()
+    # print(get_aggr_dict())
+
+
+if __name__ == '__main__':
+    main()

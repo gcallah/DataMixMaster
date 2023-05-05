@@ -45,6 +45,10 @@ def get_choices(fld_nm: str) -> dict:
 
 
 def get_choice(fld_nm, choice):
+    if is_range_fld(fld_nm):
+        print('in get_choice')
+        print(f'{fld_nm}')
+        print(f'{choice}')
     return FIELDS[fld_nm][CHOICES][choice]
 
 
@@ -63,7 +67,6 @@ def get_col_hdr_nm(fld_nm, choice):
         print('Using memo')
         return COL_HDR_NAME_MEMOS[(fld_nm, choice)]
     else:
-        print('Creating string')
         name = f'{get_disp_name(fld_nm)}: {get_choice_descr(fld_nm, choice)}'
         COL_HDR_NAME_MEMOS[(fld_nm, choice)] = name
         return name
@@ -102,10 +105,6 @@ def get_high_val(fld_nm, choice):
 
 
 def main():
-    for fld_nm in get_fld_names():
-        print(f'{fld_nm=}')
-        for choice in get_choices(fld_nm):
-            print(f'{get_col_hdr_nm(fld_nm, choice)}')
     for fld_nm in get_fld_names():
         print(f'{fld_nm=}')
         for choice in get_choices(fld_nm):
