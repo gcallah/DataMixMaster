@@ -26,7 +26,6 @@ EXEMPT = 'exempt'
 TEST_RACE = 'Asian'
 
 LTV_0_DESCR = 'Under 50%'
-LTV_SAMPLE_CHOICE = 67
 
 FIELDS = {
     YEAR: {
@@ -1087,8 +1086,8 @@ FIELDS = {
         }
     },
     'aus-3': {
-        DESCR: 'The automated underwriting system(s) (AUS) used by '
-               + 'the financial institution to evaluate the application',
+        DESCR: 'The automated underwriting system(s) (AUS) used '
+               + 'by the financial institution to evaluate the application',
         CHOICES: {
             1: {DESCR: 'Desktop Underwriter (DU)'},
             2: {DESCR: 'Loan Prospector (LP) or Loan Product Advisor'},
@@ -1129,6 +1128,66 @@ FIELDS = {
             6: {DESCR: 'Not applicable'},
             7: {DESCR: 'Internal Proprietary System'},
             1111: {DESCR: 'Exempt'}
+        }
+    },
+    'denial_reason-1': {
+        DESCR: 'The principal reason, or reasons, for denial',
+        CHOICES: {
+            1: {DESCR: 'Debt-to-income ratio'},
+            2: {DESCR: 'Employment history'},
+            3: {DESCR: 'Credit history'},
+            4: {DESCR: 'Collateral'},
+            5: {DESCR: 'Insufficient cash (downpayment, closing costs)'},
+            6: {DESCR: 'Unverifiable information'},
+            7: {DESCR: 'Credit application incomplete'},
+            8: {DESCR: 'Mortgage insurance denied'},
+            9: {DESCR: 'Other'},
+            10: {DESCR: 'Not applicable'},
+        }
+    },
+    'denial_reason-2': {
+        DESCR: 'The principal reason, or reasons, for denial',
+        CHOICES: {
+            1: {DESCR: 'Debt-to-income ratio'},
+            2: {DESCR: 'Employment history'},
+            3: {DESCR: 'Credit history'},
+            4: {DESCR: 'Collateral'},
+            5: {DESCR: 'Insufficient cash (downpayment, closing costs)'},
+            6: {DESCR: 'Unverifiable information'},
+            7: {DESCR: 'Credit application incomplete'},
+            8: {DESCR: 'Mortgage insurance denied'},
+            9: {DESCR: 'Other'},
+            10: {DESCR: 'Not applicable'},
+        }
+    },
+    'denial_reason-3': {
+        DESCR: 'The principal reason, or reasons, for denial',
+        CHOICES: {
+            1: {DESCR: 'Debt-to-income ratio'},
+            2: {DESCR: 'Employment history'},
+            3: {DESCR: 'Credit history'},
+            4: {DESCR: 'Collateral'},
+            5: {DESCR: 'Insufficient cash (downpayment, closing costs)'},
+            6: {DESCR: 'Unverifiable information'},
+            7: {DESCR: 'Credit application incomplete'},
+            8: {DESCR: 'Mortgage insurance denied'},
+            9: {DESCR: 'Other'},
+            10: {DESCR: 'Not applicable'},
+        }
+    },
+    'denial_reason-4': {
+        DESCR: 'The principal reason, or reasons, for denial',
+        CHOICES: {
+            1: {DESCR: 'Debt-to-income ratio'},
+            2: {DESCR: 'Employment history'},
+            3: {DESCR: 'Credit history'},
+            4: {DESCR: 'Collateral'},
+            5: {DESCR: 'Insufficient cash (downpayment, closing costs)'},
+            6: {DESCR: 'Unverifiable information'},
+            7: {DESCR: 'Credit application incomplete'},
+            8: {DESCR: 'Mortgage insurance denied'},
+            9: {DESCR: 'Other'},
+            10: {DESCR: 'Not applicable'},
         }
     },
 }
