@@ -1191,4 +1191,30 @@ FIELDS = {
             10: {DESCR: 'Not applicable'},
         }
     },
+    'tract_population': {
+        DESCR: 'Total population in tract'
+    },
+    'tract_minority_population_percent': {
+        DESCR: 'Percentage of minority population to total '
+               + 'population for tract, rounded to two decimal places'
+    },
+    'ffiec_msa_md_median_family_income': {
+        DESCR: 'FFIEC Median family income in dollars for the MSA/MD '
+               + 'in which the tract is located '
+               + '(adjusted annually by FFIEC)'
+    },
+    'tract_to_msa_income_percentage': {
+        DESCR: 'Percentage of tract median family income '
+               + 'compared to MSA/MD median family income'
+    },
+    'tract_owner_occupied_units': {
+        DESCR: 'Number of dwellings, including individual '
+               + 'condominiums, that are lived in by the owner'
+    },
+    'tract_one_to_four_family_homes': {
+        DESCR: 'Dwellings that are built to house fewer than 5 families'
+    },
+    'tract_median_age_of_housing_units': {
+        DESCR: 'Tract median age of homes'
+    }
 }
