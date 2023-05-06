@@ -8,6 +8,7 @@ import hmda.flds_interface as flds_int
 
 HMDA_DB = dbc.HMDA_DB
 REGIONS = 'regions'
+AGGR_COLLECTION = 'aggregates'
 
 TEST_FLDS = [flds.ACTION, flds.PURCH_TYPE]
 
@@ -112,23 +113,17 @@ def create_aggrs():
 
             for doc in docs:
                 for fld_nm in get_aggr_flds():
-                    full_fld_nm = flds_int.get_disp_name(fld_nm)
                     choice = doc[fld_nm]
                     if (flds_int.is_range_fld(fld_nm)):
-                        range_choice = flds_int.get_range_choice(
-                                fld_nm, choice)
-                        if (range_choice is not None):
-                            aggr_nm = (full_fld_nm + ': ' +
-                                       flds_int.get_choice(
-                                        fld_nm, range_choice)['description'])
+                        choice = flds_int.get_range_choice(fld_nm, choice)
                     else:
-                        aggr_nm = (full_fld_nm + ': ' +
-                                   flds_int.get_choice(
-                                    fld_nm, choice)['description'])
+                        if not flds_int.is_valid_choice(fld_nm, choice):
+                            choice = None
+                    if choice is not None:
+                        aggr_nm = flds_int.get_col_hdr_nm(fld_nm, choice)
+                        aggr_vals[aggr_nm] += 1
 
-                    aggr_vals[aggr_nm] += 1
-
-            dbc.insert_doc(db_nm=dbc.HMDA_DB, collect_nm="aggregates",
+            dbc.insert_doc(db_nm=dbc.HMDA_DB, collect_nm=AGGR_COLLECTION,
                            doc=aggr_vals)
             print(f'Successfully inserted aggregate for {state} in {year}')
 
