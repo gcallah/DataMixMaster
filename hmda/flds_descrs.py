@@ -4,7 +4,7 @@ from data.db_connect import MAX_DB_INT
 # Let's match the HMDA field names.
 YEAR = 'activity_year'
 STATE = 'state_code'
-LTV = 'combined_loan_to_value_ratio'
+LTV = 'loan_to_value_ratio'
 LOAN_AMT = 'loan_amount'
 INT_RATE = 'interest_rate'
 COUNTY = 'county_code'
@@ -511,6 +511,622 @@ FIELDS = {
             7: {DESCR: 'More than one credit scoring model'},
             8: {DESCR: 'Other credit scoring model'},
             9: {DESCR: 'Not applicable'},
+            1111: {DESCR: 'Exempt'}
+        }
+    },
+    'co-applicant_credit_score_type': {
+        DESCR: 'The name and version of the credit scoring '
+               + 'model used to generate the credit score, '
+               + 'or scores, relied on in making the credit decision',
+        CHOICES: {
+            1: {DESCR: 'Equifax Beacon 5.0'},
+            2: {DESCR: 'Experian Fair Isaac'},
+            3: {DESCR: 'FICO Risk Score Classic 04'},
+            4: {DESCR: 'FICO Risk Score Classic 98'},
+            5: {DESCR: 'VantageScore 2.0'},
+            6: {DESCR: 'VantageScore 3.0'},
+            7: {DESCR: 'More than one credit scoring model'},
+            8: {DESCR: 'Other credit scoring model'},
+            9: {DESCR: 'Not applicable'},
+            1111: {DESCR: 'Exempt'}
+        }
+    },
+    'applicant_ethnicity-1': {
+        DESCR: 'Ethnicity of the applicant or borrower',
+        CHOICES: {
+            1: {DESCR: 'Hispanic or Latino'},
+            11: {DESCR: 'Mexican'},
+            12: {DESCR: 'Puerto Rican'},
+            13: {DESCR: 'Cuban'},
+            14: {DESCR: 'Other Hispanic or Latino'},
+            2: {DESCR: 'Not Hispanic or Latino'},
+            3: {DESCR: 'Information not provided by '
+                       + 'applicant in mail, internet, '
+                       + 'or telephone application'},
+            4: {DESCR: 'Not applicable'}
+        }
+    },
+    'applicant_ethnicity-2': {
+        DESCR: 'Ethnicity of the applicant or borrower',
+        CHOICES: {
+            1: {DESCR: 'Hispanic or Latino'},
+            11: {DESCR: 'Mexican'},
+            12: {DESCR: 'Puerto Rican'},
+            13: {DESCR: 'Cuban'},
+            14: {DESCR: 'Other Hispanic or Latino'},
+            2: {DESCR: 'Not Hispanic or Latino'},
+            3: {DESCR: 'Information not provided by '
+                       + 'applicant in mail, internet, '
+                       + 'or telephone application'},
+            4: {DESCR: 'Not applicable'}
+        }
+    },
+    'applicant_ethnicity-3': {
+        DESCR: 'Ethnicity of the applicant or borrower',
+        CHOICES: {
+            1: {DESCR: 'Hispanic or Latino'},
+            11: {DESCR: 'Mexican'},
+            12: {DESCR: 'Puerto Rican'},
+            13: {DESCR: 'Cuban'},
+            14: {DESCR: 'Other Hispanic or Latino'},
+            2: {DESCR: 'Not Hispanic or Latino'},
+            3: {DESCR: 'Information not provided by '
+                       + 'applicant in mail, internet, '
+                       + 'or telephone application'},
+            4: {DESCR: 'Not applicable'}
+        }
+    },
+    'applicant_ethnicity-4': {
+        DESCR: 'Ethnicity of the applicant or borrower',
+        CHOICES: {
+            1: {DESCR: 'Hispanic or Latino'},
+            11: {DESCR: 'Mexican'},
+            12: {DESCR: 'Puerto Rican'},
+            13: {DESCR: 'Cuban'},
+            14: {DESCR: 'Other Hispanic or Latino'},
+            2: {DESCR: 'Not Hispanic or Latino'},
+            3: {DESCR: 'Information not provided by '
+                       + 'applicant in mail, internet, '
+                       + 'or telephone application'},
+            4: {DESCR: 'Not applicable'}
+        }
+    },
+    'applicant_ethnicity-5': {
+        DESCR: 'Ethnicity of the applicant or borrower',
+        CHOICES: {
+            1: {DESCR: 'Hispanic or Latino'},
+            11: {DESCR: 'Mexican'},
+            12: {DESCR: 'Puerto Rican'},
+            13: {DESCR: 'Cuban'},
+            14: {DESCR: 'Other Hispanic or Latino'},
+            2: {DESCR: 'Not Hispanic or Latino'},
+            3: {DESCR: 'Information not provided by '
+                       + 'applicant in mail, internet, '
+                       + 'or telephone application'},
+            4: {DESCR: 'Not applicable'}
+        }
+    },
+    'co-applicant_ethnicity-1': {
+        DESCR: 'Ethnicity of the first co-applicant or borrower',
+        CHOICES: {
+            1: {DESCR: 'Hispanic or Latino'},
+            11: {DESCR: 'Mexican'},
+            12: {DESCR: 'Puerto Rican'},
+            13: {DESCR: 'Cuban'},
+            14: {DESCR: 'Other Hispanic or Latino'},
+            2: {DESCR: 'Not Hispanic or Latino'},
+            3: {DESCR: 'Information not provided by '
+                       + 'applicant in mail, internet, '
+                       + 'or telephone application'},
+            4: {DESCR: 'Not applicable'}
+        }
+    },
+    'co-applicant_ethnicity-2': {
+        DESCR: 'Ethnicity of the first co-applicant or borrower',
+        CHOICES: {
+            1: {DESCR: 'Hispanic or Latino'},
+            11: {DESCR: 'Mexican'},
+            12: {DESCR: 'Puerto Rican'},
+            13: {DESCR: 'Cuban'},
+            14: {DESCR: 'Other Hispanic or Latino'},
+            2: {DESCR: 'Not Hispanic or Latino'},
+            3: {DESCR: 'Information not provided by '
+                       + 'applicant in mail, internet, '
+                       + 'or telephone application'},
+            4: {DESCR: 'Not applicable'}
+        }
+    },
+    'co-applicant_ethnicity-3': {
+        DESCR: 'Ethnicity of the first co-applicant or borrower',
+        CHOICES: {
+            1: {DESCR: 'Hispanic or Latino'},
+            11: {DESCR: 'Mexican'},
+            12: {DESCR: 'Puerto Rican'},
+            13: {DESCR: 'Cuban'},
+            14: {DESCR: 'Other Hispanic or Latino'},
+            2: {DESCR: 'Not Hispanic or Latino'},
+            3: {DESCR: 'Information not provided by '
+                       + 'applicant in mail, internet, '
+                       + 'or telephone application'},
+            4: {DESCR: 'Not applicable'}
+        }
+    },
+    'co-applicant_ethnicity-4': {
+        DESCR: 'Ethnicity of the first co-applicant or borrower',
+        CHOICES: {
+            1: {DESCR: 'Hispanic or Latino'},
+            11: {DESCR: 'Mexican'},
+            12: {DESCR: 'Puerto Rican'},
+            13: {DESCR: 'Cuban'},
+            14: {DESCR: 'Other Hispanic or Latino'},
+            2: {DESCR: 'Not Hispanic or Latino'},
+            3: {DESCR: 'Information not provided by '
+                       + 'applicant in mail, internet, '
+                       + 'or telephone application'},
+            4: {DESCR: 'Not applicable'}
+        }
+    },
+    'co-applicant_ethnicity-5': {
+        DESCR: 'Ethnicity of the first co-applicant or borrower',
+        CHOICES: {
+            1: {DESCR: 'Hispanic or Latino'},
+            11: {DESCR: 'Mexican'},
+            12: {DESCR: 'Puerto Rican'},
+            13: {DESCR: 'Cuban'},
+            14: {DESCR: 'Other Hispanic or Latino'},
+            2: {DESCR: 'Not Hispanic or Latino'},
+            3: {DESCR: 'Information not provided by '
+                       + 'applicant in mail, internet, '
+                       + 'or telephone application'},
+            4: {DESCR: 'Not applicable'}
+        }
+    },
+    'applicant_ethnicity_observed': {
+        DESCR: 'Whether the ethnicity of the applicant or '
+               + 'borrower was collected on the basis of visual '
+               + 'observation or surname',
+        CHOICES: {
+            1: {DESCR: 'Collected on the basis of '
+                       + 'visual observation or surname'},
+            2: {DESCR: 'Not collected on the basis of '
+                       + 'visual observation or surname'},
+            3: {DESCR: 'Not applicable'}
+        }
+    },
+    'co-applicant_ethnicity_observed': {
+        DESCR: 'Whether the ethnicity of the first '
+               + 'co-applicant or co-borrower was collected '
+               + 'on the basis of visual observation or surname',
+        CHOICES: {
+            1: {DESCR: 'Collected on the basis of '
+                       + 'visual observation or surname'},
+            2: {DESCR: 'Not collected on the basis of '
+                       + 'visual observation or surname'},
+            3: {DESCR: 'Not applicable'},
+            4: {DESCR: 'No co-applicant'}
+        }
+    },
+    'applicant_race-1': {
+        DESCR: 'Race of the applicant or borrower',
+        CHOICES: {
+            1: {DESCR: 'American Indian or Alaska Native'},
+            2: {DESCR: 'Asian'},
+            21: {DESCR: 'Asian Indian'},
+            22: {DESCR: 'Chinese'},
+            23: {DESCR: 'Filipino'},
+            24: {DESCR: 'Japanese'},
+            25: {DESCR: 'Korean'},
+            26: {DESCR: 'Vietnamese'},
+            27: {DESCR: 'Other Asian'},
+            3: {DESCR: 'Black or African American'},
+            4: {DESCR: 'Native Hawaiian or Other Pacific Islander'},
+            41: {DESCR: 'Native Hawaiian'},
+            42: {DESCR: 'Guamanian or Chamorro'},
+            43: {DESCR: 'Samoan'},
+            44: {DESCR: 'Other Pacific Islander'},
+            5: {DESCR: 'White'},
+            6: {DESCR: 'Information not provided by applicant '
+                       + 'in mail, internet, or telephone application'},
+            7: {DESCR: 'Not applicable'}
+        }
+    },
+    'applicant_race-2': {
+        DESCR: 'Race of the applicant or borrower',
+        CHOICES: {
+            1: {DESCR: 'American Indian or Alaska Native'},
+            2: {DESCR: 'Asian'},
+            21: {DESCR: 'Asian Indian'},
+            22: {DESCR: 'Chinese'},
+            23: {DESCR: 'Filipino'},
+            24: {DESCR: 'Japanese'},
+            25: {DESCR: 'Korean'},
+            26: {DESCR: 'Vietnamese'},
+            27: {DESCR: 'Other Asian'},
+            3: {DESCR: 'Black or African American'},
+            4: {DESCR: 'Native Hawaiian or Other Pacific Islander'},
+            41: {DESCR: 'Native Hawaiian'},
+            42: {DESCR: 'Guamanian or Chamorro'},
+            43: {DESCR: 'Samoan'},
+            44: {DESCR: 'Other Pacific Islander'},
+            5: {DESCR: 'White'},
+            6: {DESCR: 'Information not provided by applicant '
+                       + 'in mail, internet, or telephone application'},
+            7: {DESCR: 'Not applicable'}
+        }
+    },
+    'applicant_race-3': {
+        DESCR: 'Race of the applicant or borrower',
+        CHOICES: {
+            1: {DESCR: 'American Indian or Alaska Native'},
+            2: {DESCR: 'Asian'},
+            21: {DESCR: 'Asian Indian'},
+            22: {DESCR: 'Chinese'},
+            23: {DESCR: 'Filipino'},
+            24: {DESCR: 'Japanese'},
+            25: {DESCR: 'Korean'},
+            26: {DESCR: 'Vietnamese'},
+            27: {DESCR: 'Other Asian'},
+            3: {DESCR: 'Black or African American'},
+            4: {DESCR: 'Native Hawaiian or Other Pacific Islander'},
+            41: {DESCR: 'Native Hawaiian'},
+            42: {DESCR: 'Guamanian or Chamorro'},
+            43: {DESCR: 'Samoan'},
+            44: {DESCR: 'Other Pacific Islander'},
+            5: {DESCR: 'White'},
+            6: {DESCR: 'Information not provided by applicant '
+                       + 'in mail, internet, or telephone application'},
+            7: {DESCR: 'Not applicable'}
+        }
+    },
+    'applicant_race-4': {
+        DESCR: 'Race of the applicant or borrower',
+        CHOICES: {
+            1: {DESCR: 'American Indian or Alaska Native'},
+            2: {DESCR: 'Asian'},
+            21: {DESCR: 'Asian Indian'},
+            22: {DESCR: 'Chinese'},
+            23: {DESCR: 'Filipino'},
+            24: {DESCR: 'Japanese'},
+            25: {DESCR: 'Korean'},
+            26: {DESCR: 'Vietnamese'},
+            27: {DESCR: 'Other Asian'},
+            3: {DESCR: 'Black or African American'},
+            4: {DESCR: 'Native Hawaiian or Other Pacific Islander'},
+            41: {DESCR: 'Native Hawaiian'},
+            42: {DESCR: 'Guamanian or Chamorro'},
+            43: {DESCR: 'Samoan'},
+            44: {DESCR: 'Other Pacific Islander'},
+            5: {DESCR: 'White'},
+            6: {DESCR: 'Information not provided by applicant '
+                       + 'in mail, internet, or telephone application'},
+            7: {DESCR: 'Not applicable'}
+        }
+    },
+    'applicant_race-5': {
+        DESCR: 'Race of the applicant or borrower',
+        CHOICES: {
+            1: {DESCR: 'American Indian or Alaska Native'},
+            2: {DESCR: 'Asian'},
+            21: {DESCR: 'Asian Indian'},
+            22: {DESCR: 'Chinese'},
+            23: {DESCR: 'Filipino'},
+            24: {DESCR: 'Japanese'},
+            25: {DESCR: 'Korean'},
+            26: {DESCR: 'Vietnamese'},
+            27: {DESCR: 'Other Asian'},
+            3: {DESCR: 'Black or African American'},
+            4: {DESCR: 'Native Hawaiian or Other Pacific Islander'},
+            41: {DESCR: 'Native Hawaiian'},
+            42: {DESCR: 'Guamanian or Chamorro'},
+            43: {DESCR: 'Samoan'},
+            44: {DESCR: 'Other Pacific Islander'},
+            5: {DESCR: 'White'},
+            6: {DESCR: 'Information not provided by applicant '
+                       + 'in mail, internet, or telephone application'},
+            7: {DESCR: 'Not applicable'},
+        }
+    },
+    'co-applicant_race-1': {
+        DESCR: 'Race of the co-applicant or co-borrower',
+        CHOICES: {
+            1: {DESCR: 'American Indian or Alaska Native'},
+            2: {DESCR: 'Asian'},
+            21: {DESCR: 'Asian Indian'},
+            22: {DESCR: 'Chinese'},
+            23: {DESCR: 'Filipino'},
+            24: {DESCR: 'Japanese'},
+            25: {DESCR: 'Korean'},
+            26: {DESCR: 'Vietnamese'},
+            27: {DESCR: 'Other Asian'},
+            3: {DESCR: 'Black or African American'},
+            4: {DESCR: 'Native Hawaiian or Other Pacific Islander'},
+            41: {DESCR: 'Native Hawaiian'},
+            42: {DESCR: 'Guamanian or Chamorro'},
+            43: {DESCR: 'Samoan'},
+            44: {DESCR: 'Other Pacific Islander'},
+            5: {DESCR: 'White'},
+            6: {DESCR: 'Information not provided by applicant '
+                       + 'in mail, internet, or telephone application'},
+            7: {DESCR: 'Not applicable'},
+            8: {DESCR: 'No co-applicant'},
+        }
+    },
+    'co-applicant_race-2': {
+        DESCR: 'Race of the co-applicant or co-borrower',
+        CHOICES: {
+            1: {DESCR: 'American Indian or Alaska Native'},
+            2: {DESCR: 'Asian'},
+            21: {DESCR: 'Asian Indian'},
+            22: {DESCR: 'Chinese'},
+            23: {DESCR: 'Filipino'},
+            24: {DESCR: 'Japanese'},
+            25: {DESCR: 'Korean'},
+            26: {DESCR: 'Vietnamese'},
+            27: {DESCR: 'Other Asian'},
+            3: {DESCR: 'Black or African American'},
+            4: {DESCR: 'Native Hawaiian or Other Pacific Islander'},
+            41: {DESCR: 'Native Hawaiian'},
+            42: {DESCR: 'Guamanian or Chamorro'},
+            43: {DESCR: 'Samoan'},
+            44: {DESCR: 'Other Pacific Islander'},
+            5: {DESCR: 'White'},
+            6: {DESCR: 'Information not provided by applicant '
+                       + 'in mail, internet, or telephone application'},
+            7: {DESCR: 'Not applicable'},
+            8: {DESCR: 'No co-applicant'},
+        }
+    },
+    'co-applicant_race-3': {
+        DESCR: 'Race of the co-applicant or co-borrower',
+        CHOICES: {
+            1: {DESCR: 'American Indian or Alaska Native'},
+            2: {DESCR: 'Asian'},
+            21: {DESCR: 'Asian Indian'},
+            22: {DESCR: 'Chinese'},
+            23: {DESCR: 'Filipino'},
+            24: {DESCR: 'Japanese'},
+            25: {DESCR: 'Korean'},
+            26: {DESCR: 'Vietnamese'},
+            27: {DESCR: 'Other Asian'},
+            3: {DESCR: 'Black or African American'},
+            4: {DESCR: 'Native Hawaiian or Other Pacific Islander'},
+            41: {DESCR: 'Native Hawaiian'},
+            42: {DESCR: 'Guamanian or Chamorro'},
+            43: {DESCR: 'Samoan'},
+            44: {DESCR: 'Other Pacific Islander'},
+            5: {DESCR: 'White'},
+            6: {DESCR: 'Information not provided by applicant '
+                       + 'in mail, internet, or telephone application'},
+            7: {DESCR: 'Not applicable'},
+            8: {DESCR: 'No co-applicant'},
+        }
+    },
+    'co-applicant_race-4': {
+        DESCR: 'Race of the co-applicant or co-borrower',
+        CHOICES: {
+            1: {DESCR: 'American Indian or Alaska Native'},
+            2: {DESCR: 'Asian'},
+            21: {DESCR: 'Asian Indian'},
+            22: {DESCR: 'Chinese'},
+            23: {DESCR: 'Filipino'},
+            24: {DESCR: 'Japanese'},
+            25: {DESCR: 'Korean'},
+            26: {DESCR: 'Vietnamese'},
+            27: {DESCR: 'Other Asian'},
+            3: {DESCR: 'Black or African American'},
+            4: {DESCR: 'Native Hawaiian or Other Pacific Islander'},
+            41: {DESCR: 'Native Hawaiian'},
+            42: {DESCR: 'Guamanian or Chamorro'},
+            43: {DESCR: 'Samoan'},
+            44: {DESCR: 'Other Pacific Islander'},
+            5: {DESCR: 'White'},
+            6: {DESCR: 'Information not provided by applicant '
+                       + 'in mail, internet, or telephone application'},
+            7: {DESCR: 'Not applicable'},
+            8: {DESCR: 'No co-applicant'},
+        }
+    },
+    'co-applicant_race-5': {
+        DESCR: 'Race of the co-applicant or co-borrower',
+        CHOICES: {
+            1: {DESCR: 'American Indian or Alaska Native'},
+            2: {DESCR: 'Asian'},
+            21: {DESCR: 'Asian Indian'},
+            22: {DESCR: 'Chinese'},
+            23: {DESCR: 'Filipino'},
+            24: {DESCR: 'Japanese'},
+            25: {DESCR: 'Korean'},
+            26: {DESCR: 'Vietnamese'},
+            27: {DESCR: 'Other Asian'},
+            3: {DESCR: 'Black or African American'},
+            4: {DESCR: 'Native Hawaiian or Other Pacific Islander'},
+            41: {DESCR: 'Native Hawaiian'},
+            42: {DESCR: 'Guamanian or Chamorro'},
+            43: {DESCR: 'Samoan'},
+            44: {DESCR: 'Other Pacific Islander'},
+            5: {DESCR: 'White'},
+            6: {DESCR: 'Information not provided by applicant '
+                       + 'in mail, internet, or telephone application'},
+            7: {DESCR: 'Not applicable'},
+            8: {DESCR: 'No co-applicant'},
+        }
+    },
+    'applicant_race_observed': {
+        DESCR: 'Whether the race of the applicant or borrower was '
+               + 'collected on the basis of visual observation or surname',
+        CHOICES: {
+            1: {DESCR: 'Collected on the basis of visual '
+                       + 'observation or surname'},
+            2: {DESCR: 'Not collected on the basis of '
+                       + 'visual observation or surname'},
+            3: {DESCR: 'Not applicable'}
+        }
+    },
+    'co-applicant_race_observed': {
+        DESCR: 'Whether the race of the first co-applicant or '
+               + 'co-borrower was collected on the basis '
+               + 'of visual observation or surname',
+        CHOICES: {
+            1: {DESCR: 'Collected on the basis of visual '
+                       + 'observation or surname'},
+            2: {DESCR: 'Not collected on the basis of '
+                       + 'visual observation or surname'},
+            3: {DESCR: 'Not applicable'},
+            4: {DESCR: 'No co-applicant'}
+        }
+    },
+    'applicant_sex': {
+        DESCR: 'Sex of the applicant or borrower',
+        CHOICES: {
+            1: {DESCR: 'Male'},
+            2: {DESCR: 'Female'},
+            3: {DESCR: 'Information not provided by applicant in '
+                       + 'mail, internet, or telephone application'},
+            4: {DESCR: 'Not applicable'},
+            6: {DESCR: 'Applicant selected both male and female'}
+        }
+    },
+    'co-applicant_sex': {
+        DESCR: 'Sex of the first co-applicant or co-borrower',
+        CHOICES: {
+            1: {DESCR: 'Male'},
+            2: {DESCR: 'Female'},
+            3: {DESCR: 'Information not provided by applicant in '
+                       + 'mail, internet, or telephone application'},
+            4: {DESCR: 'Not applicable'},
+            5: {DESCR: 'No co-applicant'},
+            6: {DESCR: 'Co-applicant selected both male and female'}
+        }
+    },
+    'applicant_sex_observed': {
+        DESCR: 'Whether the sex of the applicant or borrower was '
+               + 'collected on the basis of visual observation or surname',
+        CHOICES: {
+            1: {DESCR: 'Collected on the basis of visual '
+                       + 'observation or surname'},
+            2: {DESCR: 'Not collected on the basis of '
+                       + 'visual observation or surname'},
+            3: {DESCR: 'Not applicable'}
+        }
+    },
+    'co-applicant_sex_observed': {
+        DESCR: 'Whether the sex of the first co-applicant or co-borrower '
+               + 'was collected on the basis of visual '
+               + 'observation or surname',
+        CHOICES: {
+            1: {DESCR: 'Collected on the basis of visual '
+                       + 'observation or surname'},
+            2: {DESCR: 'Not collected on the basis of '
+                       + 'visual observation or surname'},
+            3: {DESCR: 'Not applicable'},
+            4: {DESCR: 'No co-applicant'}
+        }
+    },
+    'applicant_age': {
+        DESCR: 'The age, in years, of the applicant or borrower',
+    },
+    'applicant_age_above_62': {
+        DESCR: 'Whether the applicant or borrower age is above 62',
+    },
+    'co-applicant_age': {
+        DESCR: 'The age, in years, of the first co-applicant or co-borrower',
+    },
+    'co-applicant_age_above_62': {
+        DESCR: 'Whether the first co-applicant or co-borrower age is above 62',
+    },
+    'submission_of_application': {
+        DESCR: 'Whether the applicant or borrower submitted the '
+               + 'application directly to the financial institution',
+        CHOICES: {
+            1: {DESCR: 'Submitted directly to your institution'},
+            2: {DESCR: 'Not submitted directly to your institution'},
+            3: {DESCR: 'Not applicable'},
+            1111: {DESCR: 'Exempt'}
+        }
+    },
+    'initially_payable_to_institution': {
+        DESCR: 'Whether the obligation arising from the covered loan was, '
+               + 'or, in the case of an application, would have been, '
+               + 'initially payable to the financial institution',
+        CHOICES: {
+            1: {DESCR: 'Initially payable to your institution'},
+            2: {DESCR: 'Not initially payable to your institution'},
+            3: {DESCR: 'Not applicable'},
+            1111: {DESCR: 'Exempt'}
+        }
+    },
+    'aus-1': {
+        DESCR: 'The automated underwriting system(s) (AUS) used by '
+               + 'the financial institution to evaluate the application',
+        CHOICES: {
+            1: {DESCR: 'Desktop Underwriter (DU)'},
+            2: {DESCR: 'Loan Prospector (LP) or Loan Product Advisor'},
+            3: {DESCR: 'Technology Open to Approved Lenders '
+                       + '(TOTAL) Scorecard'},
+            4: {DESCR: 'Guaranteed Underwriting System (GUS)'},
+            5: {DESCR: 'Other'},
+            6: {DESCR: 'Not applicable'},
+            7: {DESCR: 'Internal Proprietary System'},
+            1111: {DESCR: 'Exempt'}
+        }
+    },
+    'aus-2': {
+        DESCR: 'The automated underwriting system(s) (AUS) used by '
+               + 'the financial institution to evaluate the application',
+        CHOICES: {
+            1: {DESCR: 'Desktop Underwriter (DU)'},
+            2: {DESCR: 'Loan Prospector (LP) or Loan Product Advisor'},
+            3: {DESCR: 'Technology Open to Approved Lenders '
+                       + '(TOTAL) Scorecard'},
+            4: {DESCR: 'Guaranteed Underwriting System (GUS)'},
+            5: {DESCR: 'Other'},
+            6: {DESCR: 'Not applicable'},
+            7: {DESCR: 'Internal Proprietary System'},
+            1111: {DESCR: 'Exempt'}
+        }
+    },
+    'aus-3': {
+        DESCR: 'The automated underwriting system(s) (AUS) used by '
+               + 'the financial institution to evaluate the application',
+        CHOICES: {
+            1: {DESCR: 'Desktop Underwriter (DU)'},
+            2: {DESCR: 'Loan Prospector (LP) or Loan Product Advisor'},
+            3: {DESCR: 'Technology Open to Approved Lenders '
+                       + '(TOTAL) Scorecard'},
+            4: {DESCR: 'Guaranteed Underwriting System (GUS)'},
+            5: {DESCR: 'Other'},
+            6: {DESCR: 'Not applicable'},
+            7: {DESCR: 'Internal Proprietary System'},
+            1111: {DESCR: 'Exempt'}
+        }
+    },
+    'aus-4': {
+        DESCR: 'The automated underwriting system(s) (AUS) used by '
+               + 'the financial institution to evaluate the application',
+        CHOICES: {
+            1: {DESCR: 'Desktop Underwriter (DU)'},
+            2: {DESCR: 'Loan Prospector (LP) or Loan Product Advisor'},
+            3: {DESCR: 'Technology Open to Approved Lenders '
+                       + '(TOTAL) Scorecard'},
+            4: {DESCR: 'Guaranteed Underwriting System (GUS)'},
+            5: {DESCR: 'Other'},
+            6: {DESCR: 'Not applicable'},
+            7: {DESCR: 'Internal Proprietary System'},
+            1111: {DESCR: 'Exempt'}
+        }
+    },
+    'aus-5': {
+        DESCR: 'The automated underwriting system(s) (AUS) used by '
+               + 'the financial institution to evaluate the application',
+        CHOICES: {
+            1: {DESCR: 'Desktop Underwriter (DU)'},
+            2: {DESCR: 'Loan Prospector (LP) or Loan Product Advisor'},
+            3: {DESCR: 'Technology Open to Approved Lenders '
+                       + '(TOTAL) Scorecard'},
+            4: {DESCR: 'Guaranteed Underwriting System (GUS)'},
+            5: {DESCR: 'Other'},
+            6: {DESCR: 'Not applicable'},
+            7: {DESCR: 'Internal Proprietary System'},
             1111: {DESCR: 'Exempt'}
         }
     },
