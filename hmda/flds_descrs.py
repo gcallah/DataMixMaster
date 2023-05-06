@@ -26,6 +26,7 @@ EXEMPT = 'exempt'
 TEST_RACE = 'Asian'
 
 LTV_0_DESCR = 'Under 50%'
+LTV_SAMPLE_CHOICE = 67
 
 FIELDS = {
     YEAR: {
