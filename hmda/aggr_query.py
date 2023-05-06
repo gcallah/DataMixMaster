@@ -99,6 +99,7 @@ def create_aggrs():
     print(client)
     states = ["WI"]
     years = [2018]
+    LIMIT = 100000
 
     fields_dict = get_aggr_dict()
 
@@ -107,21 +108,29 @@ def create_aggrs():
             aggr_vals = {'date': year, 'region': state}
             aggr_vals.update(fields_dict)
             docs = dbc.select(db_nm=dbc.HMDA_DB, collect_nm=state,
-                              filters={"activity_year": year}, limit=1)
+                              filters={"activity_year": year}, limit=LIMIT)
 
             for doc in docs:
                 for fld_nm in get_aggr_flds():
                     full_fld_nm = flds_int.get_disp_name(fld_nm)
+                    choice = doc[fld_nm]
                     if (flds_int.is_range_fld(fld_nm)):
-                        print(flds_int.get_high_val(fld_nm, doc[fld_nm]))
+                        range_choice = flds_int.get_range_choice(
+                                fld_nm, choice)
+                        if (range_choice is not None):
+                            aggr_nm = (full_fld_nm + ': ' +
+                                       flds_int.get_choice(
+                                        fld_nm, range_choice)['description'])
                     else:
-                        print(full_fld_nm + ': ' +
-                              flds_int.get_choice(
-                                  fld_nm, doc[fld_nm])['description'])
+                        aggr_nm = (full_fld_nm + ': ' +
+                                   flds_int.get_choice(
+                                    fld_nm, choice)['description'])
 
-            # print(aggr_vals)
-            # print(dbc.insert_doc(db_nm=dbc.HMDA_DB, collect_nm="aggregates",
-            #                     doc=aggr_vals))
+                    aggr_vals[aggr_nm] += 1
+
+            dbc.insert_doc(db_nm=dbc.HMDA_DB, collect_nm="aggregates",
+                           doc=aggr_vals)
+            print(f'Successfully inserted aggregate for {state} in {year}')
 
     return True
 

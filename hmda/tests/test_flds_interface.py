@@ -10,6 +10,7 @@ import hmda.flds_descrs as flds_dsc
 RANGE_EXAMPLE = flds_dsc.LTV
 NOT_RANGE_EXAMPLE = flds_dsc.RACE
 LTV_0_EXAMPLE = flds_dsc.LTV_0_DESCR
+LTV_SAMPLE = flds_dsc.LTV_SAMPLE_CHOICE
 LTV_DISP_NAME_EXAMPLE = flds_dsc.LTV_DISP_NAME
 TEST_RACE_EXAMPLE = flds_dsc.TEST_RACE
 
@@ -39,6 +40,10 @@ def test_get_disp_name_no_such_fld():
 
 def test_get_choice():
     assert isinstance(flds.get_choice(NOT_RANGE_EXAMPLE, TEST_RACE_EXAMPLE), dict)
+
+
+def test_get_range_choice():
+    assert isinstance(flds.get_range_choice(RANGE_EXAMPLE, LTV_SAMPLE), int)
 
 
 def test_is_range_fld():

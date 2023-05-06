@@ -101,6 +101,18 @@ def get_high_val(fld_nm, choice):
         return None
 
 
+def get_range_choice(fld_nm, choice):
+    if is_range_fld(fld_nm):
+        ranges = list(get_choices(fld_nm).keys())
+        for curr_range in ranges:
+            if choice in ("NA", "Exempt"):
+                return None
+            if (choice < get_high_val(fld_nm, curr_range)):
+                return curr_range
+    else:
+        return None
+
+
 def main():
     for fld_nm in get_fld_names():
         print(f'{fld_nm=}')
