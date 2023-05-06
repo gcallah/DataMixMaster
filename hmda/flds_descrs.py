@@ -4,7 +4,7 @@ from data.db_connect import MAX_DB_INT
 # Let's match the HMDA field names.
 YEAR = 'activity_year'
 STATE = 'state_code'
-LTV = 'combined_loan_to_value_ratio'
+LTV = 'loan_to_value_ratio'
 LOAN_AMT = 'loan_amount'
 INT_RATE = 'interest_rate'
 COUNTY = 'county_code'
