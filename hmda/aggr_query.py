@@ -1,14 +1,6 @@
-import os
-
-import data.db_connect as dbc
-
 import hmda.state_query_form as sqf
 import hmda.flds_descrs as flds
 import hmda.flds_interface as flds_int
-
-HMDA_DB = dbc.HMDA_DB
-REGIONS = 'regions'
-AGGR_COLLECTION = 'aggregates'
 
 TEST_FLDS = [flds.ACTION, flds.PURCH_TYPE]
 
@@ -90,49 +82,8 @@ def fetch_aggrs(flds: list, nation: bool = True, states: list = None) -> list:
     return TEST_AGGRS
 
 
-def create_aggrs():
-    """
-    Stuff will go here
-    """
-    # TESTING FOR NOW :)
-    os.environ["MONGO_LOCAL"] = "1"
-    client = dbc.connectDB()
-    print(client)
-    states = ["WI"]
-    years = [2018]
-    LIMIT = 100000
-
-    fields_dict = get_aggr_dict()
-
-    for state in states:
-        for year in years:
-            aggr_vals = {'date': year, 'region': state}
-            aggr_vals.update(fields_dict)
-            docs = dbc.select(db_nm=dbc.HMDA_DB, collect_nm=state,
-                              filters={"activity_year": year}, limit=LIMIT)
-
-            for doc in docs:
-                for fld_nm in get_aggr_flds():
-                    choice = doc[fld_nm]
-                    if (flds_int.is_range_fld(fld_nm)):
-                        choice = flds_int.get_range_choice(fld_nm, choice)
-                    else:
-                        if not flds_int.is_valid_choice(fld_nm, choice):
-                            choice = None
-                    if choice is not None:
-                        aggr_nm = flds_int.get_col_hdr_nm(fld_nm, choice)
-                        aggr_vals[aggr_nm] += 1
-
-            dbc.insert_doc(db_nm=dbc.HMDA_DB, collect_nm=AGGR_COLLECTION,
-                           doc=aggr_vals)
-            print(f'Successfully inserted aggregate for {state} in {year}')
-
-    return True
-
-
 def main():
-    create_aggrs()
-    # print(get_aggr_dict())
+    print('Nothing to run!')
 
 
 if __name__ == '__main__':

@@ -45,8 +45,6 @@ def get_choices(fld_nm: str) -> dict:
 
 
 def get_choice(fld_nm, choice):
-    if is_range_fld(fld_nm):
-        print(f'{choice=}')
     return FIELDS[fld_nm][CHOICES][choice]
 
 
@@ -105,7 +103,7 @@ def get_range_choice(fld_nm, choice):
     if is_range_fld(fld_nm):
         ranges = list(get_choices(fld_nm).keys())
         for curr_range in ranges:
-            if choice in ("NA", "Exempt"):
+            if type(choice) == str:
                 return None
             if (choice < get_high_val(fld_nm, curr_range)):
                 return curr_range
