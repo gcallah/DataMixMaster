@@ -1,8 +1,9 @@
 import hmda.state_query_form as sqf
-import hmda.flds_descrs as flds
-import hmda.flds_interface as flds_int
+import hmda.flds_descrs as fldsd
 
-TEST_FLDS = [flds.ACTION, flds.PURCH_TYPE]
+AGGR_COLLECTION = 'aggregates'
+
+TEST_FLDS = [fldsd.ACTION, fldsd.PURCH_TYPE]
 
 TEST_AGGRS = [
     {
@@ -56,7 +57,7 @@ TEST_AGGRS = [
 ]
 
 
-EXCLUDE_FLDS = [flds.STATE, flds.YEAR]
+EXCLUDE_FLDS = [fldsd.STATE, fldsd.YEAR]
 
 
 def get_aggr_flds():
@@ -67,16 +68,9 @@ def get_aggr_flds():
     return aggr_flds
 
 
-def get_aggr_dict():
-    fields = {}
-    for fld_nm in get_aggr_flds():
-        for choice in flds_int.get_choices(fld_nm):
-            fields.update({f'{flds_int.get_col_hdr_nm(fld_nm, choice)}': 0})
-    return fields
-
-
 def fetch_aggrs(flds: list, nation: bool = True, states: list = None) -> list:
     """
+    We should cut this over to use the db!
     More geo specs coming!
     """
     return TEST_AGGRS

@@ -1,10 +1,17 @@
 import data.db_connect as dbc
-import hmda.aggr_query as aggr_q
+import hmda.aggr_query as agq
 import hmda.flds_interface as flds_int
 
 HMDA_DB = dbc.HMDA_DB
 REGIONS = 'regions'
-AGGR_COLLECTION = 'aggregates'
+
+
+def get_aggr_dict():
+    fields = {}
+    for fld_nm in agq.get_aggr_flds():
+        for choice in flds_int.get_choices(fld_nm):
+            fields.update({f'{flds_int.get_col_hdr_nm(fld_nm, choice)}': 0})
+    return fields
 
 
 def create_aggrs():
@@ -18,7 +25,7 @@ def create_aggrs():
     years = [2018, 2019, 2020, 2021]
     LIMIT = 100000
 
-    fields_dict = aggr_q.get_aggr_dict()
+    fields_dict = get_aggr_dict()
 
     for state in states:
         print('-=-=-=-=-=-=-=-=-')
@@ -31,7 +38,7 @@ def create_aggrs():
                               filters={"activity_year": year}, limit=LIMIT)
 
             for doc in docs:
-                for fld_nm in aggr_q.get_aggr_flds():
+                for fld_nm in agq.get_aggr_flds():
                     choice = doc[fld_nm]
                     if (flds_int.is_range_fld(fld_nm)):
                         choice = flds_int.get_range_choice(fld_nm, choice)
@@ -42,7 +49,7 @@ def create_aggrs():
                         aggr_nm = flds_int.get_col_hdr_nm(fld_nm, choice)
                         aggr_vals[aggr_nm] += 1
 
-            dbc.insert_doc(db_nm=dbc.HMDA_DB, collect_nm=AGGR_COLLECTION,
+            dbc.insert_doc(db_nm=dbc.HMDA_DB, collect_nm=agq.AGGR_COLLECTION,
                            doc=aggr_vals)
             print(f'Successfully inserted aggregate for {state} in {year}')
 

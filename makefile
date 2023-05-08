@@ -9,7 +9,7 @@ user_report: FORCE
 # we MIGHT need sfa_data dependency: test on next guinea pig
 dev_env:  # sfa_data
 	pip3 install --upgrade pip
-	pip3 install --user -r $(REQ_DIR)/requirements-dev.txt
+	pip3 install -r $(REQ_DIR)/requirements-dev.txt
 
 dev_container: Dockerfile  $(REQ_DIR)/requirements-dev.txt
 	docker build -t apimm-dev $(PROJ_DIR)
