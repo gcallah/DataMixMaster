@@ -57,7 +57,23 @@ COL_HDR_NAME_MEMOS = {
 }
 
 
-def get_col_hdr_nm(fld_nm, choice):
+REV_COL_HDR_LOOKUP = {
+}
+
+
+def fill_rev_lookups():
+    if len(REV_COL_HDR_LOOKUP) == 0:
+        for fld_nm in get_flds():
+            for choice in get_choices(fld_nm):
+                col_hdr = get_col_hdr(fld_nm, choice)
+                REV_COL_HDR_LOOKUP[col_hdr] = (fld_nm, choice)
+
+
+def col_hdr_rev_lookup(col_hdr: str) -> tuple:
+    return REV_COL_HDR_LOOKUP.get(col_hdr, ())
+
+
+def get_col_hdr(fld_nm, choice):
     global COL_HDR_NAME_MEMOS
     if (fld_nm, choice) in COL_HDR_NAME_MEMOS:
         return COL_HDR_NAME_MEMOS[(fld_nm, choice)]
@@ -105,17 +121,20 @@ def get_range_choice(fld_nm, choice):
         for curr_range in ranges:
             if type(choice) == str:
                 return None
-            if (choice < get_high_val(fld_nm, curr_range)):
+            if choice <= get_high_val(fld_nm, curr_range):
                 return curr_range
-    else:
-        return None
+    return None
+
+
+fill_rev_lookups()
 
 
 def main():
     for fld_nm in get_fld_names():
         print(f'{fld_nm=}')
         for choice in get_choices(fld_nm):
-            print(f'{get_col_hdr_nm(fld_nm, choice)}')
+            print(f'{get_col_hdr(fld_nm, choice)}')
+    print(f'{REV_COL_HDR_LOOKUP=}')
 
 
 if __name__ == '__main__':
