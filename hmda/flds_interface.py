@@ -5,7 +5,10 @@ from copy import deepcopy
 
 from common.form_filler import CHOICES
 
-from hmda.flds_descrs import FIELDS, DISP_NAME, DESCR, LOW_VAL, HI_VAL
+from hmda.flds_descrs import (  # noqa F401
+    FIELDS, DISP_NAME, DESCR, LOW_VAL, HI_VAL,
+    RACE, TEST_RACE,
+)
 
 
 def get_flds():
@@ -92,10 +95,11 @@ def is_range_fld(fld_nm):
     If ANY value is a range, all must be.
     """
     choices = get_full_choices_dict(fld_nm)
-    for choice in choices:
-        # we could just as well check for HI_VAL!
-        if LOW_VAL in choices[choice]:
-            return True
+    if choices:
+        for choice in choices:
+            # we could just as well check for HI_VAL!
+            if LOW_VAL in choices[choice]:
+                return True
     return False
 
 

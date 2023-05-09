@@ -8,10 +8,15 @@ import datasource.data_repos.state_repo as srepo
 
 import hmda.flds_interface as flds
 import hmda.flds_descrs as flds_txt
+import hmda.state_query as sq
 
 # guide number for front end forms:
 NAME_LEN = 80
 DESCR_LEN = 255
+
+
+def get_special_params():
+    return {sq.COL_HDR_PARAM: 'Query based on aggregate col header.'}
 
 
 def get_states():

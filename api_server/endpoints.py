@@ -1039,6 +1039,7 @@ class HMDAStateForm(Resource):
 
 
 MORTGAGES = 'Mortgages'
+HMDA_FETCH_LIMIT = 2000
 
 
 @hmda_data.route(f'/{STATE}/{LIST}/<state_code>/<year>')
@@ -1046,17 +1047,25 @@ class HMDAStateList(Resource):
     """
     This endpoint lists mortgages from a state.
     """
+    params = sqf.get_form_descr()
+    params.update(sqf.get_special_params())
+
     @api.response(HTTPStatus.OK, 'Success')
-    @api.response(HTTPStatus.NOT_FOUND, 'State not found')
-    @api.doc(params=sqf.get_form_descr())
+    @api.response(HTTPStatus.NOT_FOUND, 'Data not found')
+    @api.response(HTTPStatus.BAD_REQUEST, 'Parameter not found')
+    @api.doc(params=params)
     def get(self, state_code, year):
         """
         Returns loan data as a list.
         """
         args = acmn.get_args_from_req(request)
-        loans = sq.fetch_loans(state_code, year, opt_params=args, limit=1000)
-        if loans is None:
-            raise wz.NotFound(f'No such state: {state_code}')
+        try:
+            loans = sq.fetch_loans(state_code, year,
+                                   opt_params=args, limit=HMDA_FETCH_LIMIT)
+            if loans is None:
+                raise wz.NotFound(f'No data for: {state_code}, {year}')
+        except ValueError as e:
+            raise wz.BadRequest(f'Bad param: {str(e)}')
         return {MORTGAGES: loans}
 
 

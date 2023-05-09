@@ -2,9 +2,11 @@ import data.db_connect as dbc
 
 import datasource.data_repos.state_repo as srepo
 
-import hmda.flds_interface as flds
-import hmda.flds_descrs as flds_dsc
+import hmda.flds_interface as fldsi
+import hmda.flds_descrs as fldsd
 HMDA_DB = dbc.HMDA_DB
+COL_HDR_PARAM = 'col_hdr'
+
 
 TEST_LOANS = [
     {
@@ -42,9 +44,9 @@ def handle_range_params(params, opt_params):
     """
     del_list = []
     for param in opt_params:
-        if flds.is_range_fld(param):
-            low_val = flds.get_low_val(param, opt_params[param])
-            hi_val = flds.get_high_val(param, opt_params[param])
+        if fldsi.is_range_fld(param):
+            low_val = fldsi.get_low_val(param, opt_params[param])
+            hi_val = fldsi.get_high_val(param, opt_params[param])
             params[param] = {dbc.GTE: low_val, dbc.LTE: hi_val}
             del_list.append(param)
     for param in del_list:
@@ -52,13 +54,29 @@ def handle_range_params(params, opt_params):
     return params
 
 
+def try_convert_param(value):
+    try:
+        ret = int(value)
+    except ValueError:
+        ret = value
+    return ret
+
+
 def handle_int_params(params, opt_params):
     # must change the strings passed from endpoint into ints if possible:
     for param in opt_params:
-        try:
-            params[param] = int(opt_params[param])
-        except ValueError:
-            params[param] = opt_params[param]
+        params[param] = try_convert_param(opt_params[param])
+    return params
+
+
+def handle_special_params(params, opt_params):
+    if COL_HDR_PARAM in opt_params:
+        (fld_nm, choice) = fldsi.col_hdr_rev_lookup(opt_params[COL_HDR_PARAM])
+        if not fld_nm or not choice:
+            raise ValueError(f'Bad param: {opt_params[COL_HDR_PARAM]}')
+        else:
+            params[fld_nm] = try_convert_param(choice)
+    del opt_params[COL_HDR_PARAM]
     return params
 
 
@@ -67,8 +85,9 @@ def fetch_loans(state_code: str, year: str, limit: int = dbc.DOC_LIMIT,
     if not srepo.state_exists(state_code):
         return None
     collection = state_code
-    params = {flds_dsc.YEAR: int(year)}
+    params = {fldsd.YEAR: int(year)}
     if opt_params:
+        params = handle_special_params(params, opt_params)
         params = handle_range_params(params, opt_params)
         params = handle_int_params(params, opt_params)
     db_nm = dbc.setup_connection(HMDA_DB)
