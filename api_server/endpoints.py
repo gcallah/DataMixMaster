@@ -996,10 +996,11 @@ class HMDAAggrList(Resource):
         """
         Returns aggregate loan data as a list.
         """
-        # args = acmn.get_args_from_req(request)
-        # aggrs = aq.fetch_aggrs(args[aqf.FIELDS],
-        #                        nation=args.get(aqf.NATION, False))
-        aggrs = aq.TEST_AGGRS
+        args = acmn.get_args_from_req(request)
+        aggrs = aq.fetch_aggrs(args.get(aqf.FIELDS, []),
+                               nation=args.get(aqf.NATION, False),
+                               states=args.get(aqf.STATES, []))
+
         if aggrs is None:
             raise wz.NotFound('No data for this query.')
         return {MORT_AGGRS: aggrs}

@@ -160,9 +160,9 @@ def test_get_hmda_aggr_form(mock_get_form):
     assert resp.status_code == OK
 
 
-# @patch('hmda.aggr_query.fetch_aggrs', return_value=TEST_AGGRS)
-def test_get_hmda_aggr_list():  # mock_fetch_aggrs):
-    url = f'{ep.HMDA_AGGR_LIST_W_NS}'
+@patch('hmda.aggr_query.fetch_aggrs', return_value=TEST_AGGRS)
+def test_get_hmda_aggr_list(mock_fetch_aggrs):
+    url = f'{ep.HMDA_AGGR_LIST_W_NS}?fields=loan_amount&nation=No&states=AK'
     resp = TEST_CLIENT.get(url)
     assert resp.status_code == OK
     assert isinstance(resp.json[ep.MORT_AGGRS], list)

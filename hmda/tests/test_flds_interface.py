@@ -15,7 +15,6 @@ LTV_DISP_NAME_EXAMPLE = fldsd.LTV_DISP_NAME
 TEST_RACE_EXAMPLE = fldsd.TEST_RACE
 
 
-
 def test_col_hdr_rev_lookup():
     # fldsi.fill_rev_lookups()
     for col_hdr in fldsi.REV_COL_HDR_LOOKUP:
@@ -47,7 +46,8 @@ def test_get_disp_name_no_such_fld():
 
 
 def test_get_choice():
-    assert isinstance(fldsi.get_choice(NOT_RANGE_EXAMPLE, TEST_RACE_EXAMPLE), dict)
+    assert isinstance(fldsi.get_choice(NOT_RANGE_EXAMPLE,
+                                       TEST_RACE_EXAMPLE), dict)
 
 
 def test_get_range_choice():
@@ -64,7 +64,8 @@ def test_is_not_range_fld():
 
 def test_get_low_val():
     for choice in fldsi.get_full_choices_dict(RANGE_EXAMPLE):
-        assert isinstance(fldsi.get_low_val(RANGE_EXAMPLE, choice), (int, float))
+        assert isinstance(fldsi.get_low_val(RANGE_EXAMPLE, choice),
+                          (int, float))
 
 
 def test_get_low_val_not_range():
