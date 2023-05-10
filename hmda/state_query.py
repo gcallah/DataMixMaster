@@ -76,7 +76,7 @@ def handle_special_params(params, opt_params):
             raise ValueError(f'Bad param: {opt_params[COL_HDR_PARAM]}')
         else:
             params[fld_nm] = try_convert_param(choice)
-    del opt_params[COL_HDR_PARAM]
+        del opt_params[COL_HDR_PARAM]
     return params
 
 
