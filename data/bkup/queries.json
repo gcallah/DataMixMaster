@@ -732,3 +732,5 @@
 {"_id":{"$oid":"645ae34b13773baa688a4c20"},"query":{"api_ids":"AUSSACRMISMEI,IIPFINAAGQ","freq":"1M","sort":"asc","missing-data":"PREV","start_date":"2006/01/01"},"date":"2023-05-10"}
 {"_id":{"$oid":"645ae5ec4b558ed81e3f0fce"},"query":{"api_ids":"BOL.SM.POP.NETM","freq":"1Y","sort":"asc","missing-data":"REMOVE","start_date":"1972"},"date":"2023-05-10"}
 {"_id":{"$oid":"645ae8ad13773baa688a4c23"},"query":{"api_ids":"VIXCLS","freq":"1D","sort":"asc","missing-data":"REMOVE","start_date":"2017/11/10"},"date":"2023-05-10"}
+{"_id":{"$oid":"645b1897ce6f1707c4515414"},"query":{"api_ids":"TTLCONS","freq":"1M","sort":"asc","missing-data":"REMOVE"},"date":"2023-05-10"}
+{"_id":{"$oid":"645b18ebce6f1707c4515416"},"query":{"api_ids":"TLCOMCONS","freq":"1M","sort":"asc","missing-data":"REMOVE"},"date":"2023-05-10"}
