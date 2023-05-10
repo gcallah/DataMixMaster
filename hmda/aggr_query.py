@@ -76,6 +76,9 @@ def fetch_aggrs(flds: list, nation: bool = True, states: list = None) -> list:
     More geo specs coming!
     """
     dbc.connectDB()
+    if (type(states) == str):
+        states = states.split(',')
+        states = {"$in": states}
     return dbc.select(db_nm=dbc.HMDA_DB, collect_nm=AGGR_COLLECTION,
                       filters={ld_agr.REGION: states}, no_id=True)
 

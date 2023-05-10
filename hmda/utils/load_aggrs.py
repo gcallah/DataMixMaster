@@ -27,7 +27,7 @@ def create_aggrs():
     with open('state_codes.txt') as file:
         for line in file:
             states.append(line.rstrip())
-    states=["AK"]
+    states = ["AK"]
 
     years = [2018, 2019, 2020, 2021]
     LIMIT = 99999999
