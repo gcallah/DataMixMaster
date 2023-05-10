@@ -8,7 +8,7 @@ import data.db_connect as dbc
 SUCCESS = 0
 STATE_DOESNT_EXIST = -2
 
-STATE_DB = dbc.API_DB
+STATE_DB = dbc.GEO_DB
 STATE_COLLECT = 'states'
 STATE_ABBREV = 'abbrevation'
 FIPS_CODE = 'fips_code'

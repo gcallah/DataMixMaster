@@ -45,7 +45,8 @@ import datasource.data_source as dsrc
 import datasource.ds_adder as adder
 import datasource.data_repos.data_repo as repo
 import datasource.data_repos.data_source_repo as dsrc_repo
-import datasource.data_repos.country_repo as cnt_repo
+import datasource.data_repos.country_repo as crepo
+import datasource.data_repos.state_repo as srepo
 import datasource.missing_data as md
 
 import hmda.flds_interface as flds
@@ -137,6 +138,7 @@ RPT_RECIPS = usr.RPT_RECIPS
 APISEARCH = 'search'
 CATS = 'Categories'
 COUNTRIES = 'Countries'
+STATES = 'States'
 KEY_TYPES = 'KeyTypes'
 DOMAINS = 'Domains'
 MDATA_EP = 'MissingData'
@@ -161,11 +163,12 @@ API_TYPES = 'api_types'
 ACCOUNT = 'account'
 ADD_API = 'add_api'
 APIS = 'APIs'
-REPORT = 'report'
 ENDPOINTS = 'endpoints'
-INFRA = 'infrastruct'
 DMM_DATA = 'DMMData'
+GEO = 'Geographical'
 HMDA_DATA = 'HMDAData'
+INFRA = 'infrastruct'
+REPORT = 'report'
 # types of HMDA data
 STATE = 'state'
 AGGR = 'aggregate'
@@ -179,18 +182,20 @@ account = Namespace(ACCOUNT, 'User Accounts')
 api.add_namespace(account)
 add_api = Namespace(ADD_API, 'Adding APIs')
 api.add_namespace(add_api)
-dmm_data = Namespace(DMM_DATA, 'Data our company stores')
-api.add_namespace(dmm_data)
-hmda_data = Namespace(HMDA_DATA, 'Data from the Home Mortgage Disclosure Act')
-api.add_namespace(hmda_data)
 api_data = Namespace(APIS, 'Getting info about APIs')
 api.add_namespace(api_data)
-report = Namespace(REPORT, 'Specifying and creating a report')
-api.add_namespace(report)
+dmm_data = Namespace(DMM_DATA, 'Data our company stores')
+api.add_namespace(dmm_data)
 endpoints = Namespace(ENDPOINTS, 'Getting data about our endpoints.')
 api.add_namespace(endpoints)
+geo = Namespace(GEO, 'Getting data about our geographical data.')
+api.add_namespace(geo)
+hmda_data = Namespace(HMDA_DATA, 'Data from the Home Mortgage Disclosure Act')
+api.add_namespace(hmda_data)
 infra = Namespace(INFRA, 'Getting data about our infrastructure.')
 api.add_namespace(infra)
+report = Namespace(REPORT, 'Specifying and creating a report')
+api.add_namespace(report)
 
 # Now add the namespace (NS) to the endpoints:
 DMM_DATA_W_NS = f'{DMM_DATA}'
@@ -211,7 +216,7 @@ RPT_FORM_W_NS = f'/{REPORT}/{FORM}'
 RPT_DESTS_W_NS = f'/{REPORT}/{RPT_DESTS}'
 IS_VALID_ED_W_NS = f'/{REPORT}/{IS_VALID_ED}'
 CATS_W_NS = f'/{API_TYPES}/{CATS}'
-COUNTRIES_W_NS = f'/{API_TYPES}/{COUNTRIES}'
+COUNTRIES_W_NS = f'/{GEO}/{COUNTRIES}'
 SERVERS_W_NS = f'/{INFRA}/{SERVERS}'
 KEY_TYPES_W_NS = f'/{API_TYPES}/{KEY_TYPES}'
 STYPES_W_NS = f'/{API_TYPES}/{STYPES}'
@@ -241,10 +246,11 @@ ENDPOINTS_MAP = {
     'CreateReport': CREATE_RPT_W_NS,
     'DateRange': DATE_RANGE_W_NS,
     'DeleteReport': DELETE_RPT_W_NS,
-    'HMDAStateForm': HMDA_STATE_FORM_W_NS,
-    'HMDAStateQuery': HMDA_STATE_LIST_W_NS,
     'HMDAAggrForm': HMDA_AGGR_FORM_W_NS,
     'HMDAAggrQuery': HMDA_AGGR_LIST_W_NS,
+    'HMDAFieldsList': HMDA_FIELDS_LIST_W_NS,
+    'HMDAStateForm': HMDA_STATE_FORM_W_NS,
+    'HMDAStateQuery': HMDA_STATE_LIST_W_NS,
     'Login': LOGIN_W_NS,
     'ListRecips': LIST_RECIP_W_NS,
     'ListReports': LIST_RPT_W_NS,
@@ -296,6 +302,31 @@ class Hello(Resource):
 
 
 EP_MAP_KEY = 'Endpoint Map'
+
+
+@geo.route(f'/{COUNTRIES}/{MAP}')
+class CountryMap(Resource):
+    """
+    This endpoint lists all countries, mapping
+    ISO 3 country codes to country name.
+    """
+    def get(self):
+        """
+        Returns our countries as a dictionary.
+        """
+        return {"Countries": crepo.fetch_countries()}
+
+
+@geo.route(f'/{STATES}/{MAP}')
+class StateMap(Resource):
+    """
+    This endpoint lists all US states.
+    """
+    def get(self):
+        """
+        Returns our states as a dictionary.
+        """
+        return {"States": srepo.fetch_states()}
 
 
 @endpoints.route(f'/{MAP}')
@@ -663,19 +694,6 @@ class CatRefresh(Resource):
         Returns our data source categories as a list.
         """
         return repo.refresh_cats()
-
-
-@api_types.route(f'/{COUNTRIES}/{MAP}')
-class CountryMap(Resource):
-    """
-    This endpoint lists all data source countries, mapping
-    ISO 3 country codes to country name.
-    """
-    def get(self):
-        """
-        Returns our data source countries as a dictionary.
-        """
-        return {"Countries": cnt_repo.fetch_countries()}
 
 
 @api_types.route(f'/{STYPES}/{LIST}')

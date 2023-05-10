@@ -25,13 +25,13 @@ GTE = '$gte'
 DB_ID = '_id'  # what our db uses as an ID
 DB_ID_LEN = 24
 
-MAX_DB_INT = 9223372036854775807
+MAX_DB_INT = 9_223_372_036_854_775_807
 
-# Not sure we need these `getenv` calls!
-API_DB = os.getenv("API_DB", "apiDB")
-USER_DB = os.getenv("USER_DB", "userDB")
-TIME_SERIES_DB = os.getenv("TIME_SERIES_DB", "time_seriesDB")
+API_DB = 'apiDB'
+GEO_DB = 'geoDB'
 HMDA_DB = 'hmdaDB'
+TIME_SERIES_DB = 'time_seriesDB'
+USER_DB = 'userDB'
 
 
 TEST_PREFIX = 'test_'

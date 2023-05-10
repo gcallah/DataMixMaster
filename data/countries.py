@@ -10,7 +10,7 @@ import data.db_connect as dbc
 SUCCESS = 0
 CNTRY_DOESNT_EXIST = -2
 
-CNTRY_DB = dbc.API_DB
+CNTRY_DB = dbc.GEO_DB
 CNTRY_COLLECT = 'countries'
 
 TEST_COUNTRY = {
