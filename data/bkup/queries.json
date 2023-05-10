@@ -729,3 +729,6 @@
 {"_id":{"$oid":"644d6963fc9ea45eddadc6f6"},"query":{"api_ids":"FIXHAI,RHORUSQ156N,BOGZ1FL643065543Q","freq":"1M","sort":"asc","missing-data":"REMOVE","start_date":"1945/10/01"},"date":"2023-04-29"}
 {"_id":{"$oid":"644d696cfc9ea45eddadc6f7"},"query":{"api_ids":"RRVRUSQ156N,RHORUSQ156N,BOGZ1FL643065543Q","freq":"1Q","sort":"asc","missing-data":"REMOVE","start_date":"1945/10/01"},"date":"2023-04-29"}
 {"_id":{"$oid":"644fc35f60a8d21385fd1cf9"},"query":{"api_ids":"PCU236211236211,ACMSNO","freq":"1M","sort":"asc","missing-data":"REMOVE"},"date":"2023-05-01"}
+{"_id":{"$oid":"645ae34b13773baa688a4c20"},"query":{"api_ids":"AUSSACRMISMEI,IIPFINAAGQ","freq":"1M","sort":"asc","missing-data":"PREV","start_date":"2006/01/01"},"date":"2023-05-10"}
+{"_id":{"$oid":"645ae5ec4b558ed81e3f0fce"},"query":{"api_ids":"BOL.SM.POP.NETM","freq":"1Y","sort":"asc","missing-data":"REMOVE","start_date":"1972"},"date":"2023-05-10"}
+{"_id":{"$oid":"645ae8ad13773baa688a4c23"},"query":{"api_ids":"VIXCLS","freq":"1D","sort":"asc","missing-data":"REMOVE","start_date":"2017/11/10"},"date":"2023-05-10"}
