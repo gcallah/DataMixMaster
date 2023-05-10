@@ -7,7 +7,7 @@ import common.form_filler as ff
 import datasource.data_repos.state_repo as srepo
 
 import hmda.flds_interface as flds
-import hmda.flds_descrs as flds_txt
+import hmda.flds_descrs as fldsd
 import hmda.state_query as sq
 
 # guide number for front end forms:
@@ -28,85 +28,97 @@ def get_states():
 
 HMDA_FORM_FLDS = [
     {
-        ff.FLD_NM: flds_txt.STATE,
+        ff.FLD_NM: fldsd.STATE,
         ff.QSTN: 'State:',
         ff.CHOICES: get_states(),
         ff.PARAM_TYPE: ff.PATH,
+        ff.SUBFIELDS: [
+            {
+                ff.FLD_NM: fldsd.COUNTY,
+                ff.QSTN: 'County:',
+                ff.CHOICES: {
+                    'AL': {
+                        '01001': 'Autauga County',
+                        '01003': 'Baldwin County',
+                    },
+                    'AK': {
+                        '02013': 'Aleutians East Borough',
+                        '02016': 'Aleutians West Census Area',
+                    },
+                },
+                ff.PARAM_TYPE: ff.QUERY_STR,
+            }
+        ],
     },
     {
-        ff.FLD_NM: flds_txt.YEAR,
+        ff.FLD_NM: fldsd.YEAR,
         ff.QSTN: 'Year:',
-        ff.CHOICES: flds.get_choices(flds_txt.YEAR),
+        ff.CHOICES: flds.get_choices(fldsd.YEAR),
         ff.PARAM_TYPE: ff.PATH,
     },
-    # {
-    #     ff.FLD_NM: flds.COUNTY,
-    #     ff.QSTN: 'County:',
-    #     ff.OPT: True,
-    # },
     {
-        ff.FLD_NM: flds_txt.LTV,
+        ff.FLD_NM: fldsd.LTV,
         ff.QSTN: 'Loan-To-Value ratio:',
-        ff.CHOICES: flds.get_choices(flds_txt.LTV),
+        ff.CHOICES: flds.get_choices(fldsd.LTV),
         ff.OPT: True,
         ff.RANGE: True,
         ff.DEFAULT: ff.ALL,
         ff.PARAM_TYPE: ff.QUERY_STR,
     },
     {
-        ff.FLD_NM: flds_txt.LOAN_AMT,
+        ff.FLD_NM: fldsd.LOAN_AMT,
         ff.QSTN: 'Loan amount:',
-        ff.CHOICES: flds.get_choices(flds_txt.LOAN_AMT),
+        ff.CHOICES: flds.get_choices(fldsd.LOAN_AMT),
         ff.OPT: True,
         ff.RANGE: True,
         ff.DEFAULT: ff.ALL,
         ff.PARAM_TYPE: ff.QUERY_STR,
     },
     {
-        ff.FLD_NM: flds_txt.INT_RATE,
+        ff.FLD_NM: fldsd.INT_RATE,
         ff.QSTN: 'Interest rate:',
-        ff.CHOICES: flds.get_choices(flds_txt.INT_RATE),
+        ff.CHOICES: flds.get_choices(fldsd.INT_RATE),
         ff.OPT: True,
         ff.RANGE: True,
         ff.DEFAULT: ff.ALL,
         ff.PARAM_TYPE: ff.QUERY_STR,
     },
     {
-        ff.FLD_NM: flds_txt.PROD_TYPE,
+        ff.FLD_NM: fldsd.PROD_TYPE,
         ff.QSTN: 'Loan type:',
-        ff.CHOICES: flds.get_choices(flds_txt.PROD_TYPE),
+        ff.CHOICES: flds.get_choices(fldsd.PROD_TYPE),
         ff.OPT: True,
         ff.DEFAULT: ff.ALL,
         ff.PARAM_TYPE: ff.QUERY_STR,
     },
     {
-        ff.FLD_NM: flds_txt.PURPOSE,
+        ff.FLD_NM: fldsd.PURPOSE,
         ff.QSTN: 'Loan purpose:',
-        ff.CHOICES: flds.get_choices(flds_txt.PURPOSE),
+        ff.CHOICES: flds.get_choices(fldsd.PURPOSE),
         ff.OPT: True,
         ff.DEFAULT: ff.ALL,
         ff.PARAM_TYPE: ff.QUERY_STR,
     },
     {
-        ff.FLD_NM: flds_txt.PURCH_TYPE,
+        ff.FLD_NM: fldsd.PURCH_TYPE,
         ff.QSTN: 'Loan purchaser:',
-        ff.CHOICES: flds.get_choices(flds_txt.PURCH_TYPE),
+        ff.CHOICES: flds.get_choices(fldsd.PURCH_TYPE),
         ff.OPT: True,
         ff.DEFAULT: ff.ALL,
         ff.PARAM_TYPE: ff.QUERY_STR,
     },
     {
-        ff.FLD_NM: flds_txt.ACTION,
+        ff.FLD_NM: fldsd.ACTION,
         ff.QSTN: 'Action taken:',
-        ff.CHOICES: flds.get_choices(flds_txt.ACTION),
+        ff.CHOICES: flds.get_choices(fldsd.ACTION),
         ff.OPT: True,
         ff.DEFAULT: ff.ALL,
         ff.PARAM_TYPE: ff.QUERY_STR,
     },
     {
-        ff.FLD_NM: flds_txt.RACE,
+        ff.FLD_NM: fldsd.RACE,
         ff.QSTN: 'Race of borrower:',
-        ff.CHOICES: flds.get_choices(flds_txt.RACE),
+        ff.CHOICES: flds.get_choices(fldsd.RACE),
         ff.OPT: True,
         ff.DEFAULT: ff.ALL,
         ff.PARAM_TYPE: ff.QUERY_STR,
