@@ -1,16 +1,17 @@
 import data.db_connect as dbc
 import hmda.aggr_query as agq
 import hmda.flds_interface as flds_int
+import hmda.flds_descrs as fldsd
 
-HMDA_DB = dbc.HMDA_DB
-REGIONS = 'regions'
+HMDA_DB = dbc.HMDA_DBREGIONS = 'regions'
+REGION = 'region'
 
 
 def get_aggr_dict():
     fields = {}
     for fld_nm in agq.get_aggr_flds():
         for choice in flds_int.get_choices(fld_nm):
-            fields.update({f'{flds_int.get_col_hdr_nm(fld_nm, choice)}': 0})
+            fields.update({f'{flds_int.get_col_hdr(fld_nm, choice)}': 0})
     return fields
 
 
@@ -18,12 +19,18 @@ def create_aggrs():
     """
     Create aggregates for the given states and years
     """
-    # TESTING FOR NOW :)
+
     client = dbc.connectDB()
     print(client)
-    states = ["NY"]
+
+    states = []
+    with open('state_codes.txt') as file:
+        for line in file:
+            states.append(line.rstrip())
+    states = ["AK"]
+
     years = [2018, 2019, 2020, 2021]
-    LIMIT = 100000
+    LIMIT = 99999999
 
     fields_dict = get_aggr_dict()
 
@@ -32,10 +39,10 @@ def create_aggrs():
         print(f'Creating aggregate for {state}')
         for year in years:
             print(f'Creating aggregate for {state} in the year {year}')
-            aggr_vals = {'date': year, 'region': state}
+            aggr_vals = {'date': year, REGION: state}
             aggr_vals.update(fields_dict)
             docs = dbc.select(db_nm=dbc.HMDA_DB, collect_nm=state,
-                              filters={"activity_year": year}, limit=LIMIT)
+                              filters={fldsd.YEAR: year}, limit=LIMIT)
 
             for doc in docs:
                 for fld_nm in agq.get_aggr_flds():
@@ -46,7 +53,7 @@ def create_aggrs():
                         if not flds_int.is_valid_choice(fld_nm, choice):
                             choice = None
                     if choice is not None:
-                        aggr_nm = flds_int.get_col_hdr_nm(fld_nm, choice)
+                        aggr_nm = flds_int.get_col_hdr(fld_nm, choice)
                         aggr_vals[aggr_nm] += 1
 
             dbc.insert_doc(db_nm=dbc.HMDA_DB, collect_nm=agq.AGGR_COLLECTION,

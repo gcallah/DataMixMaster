@@ -1,5 +1,7 @@
+import data.db_connect as dbc
 import hmda.state_query_form as sqf
 import hmda.flds_descrs as fldsd
+import hmda.utils.load_aggrs as ld_agr
 
 AGGR_COLLECTION = 'aggregates'
 
@@ -73,11 +75,16 @@ def fetch_aggrs(flds: list, nation: bool = True, states: list = None) -> list:
     We should cut this over to use the db!
     More geo specs coming!
     """
-    return TEST_AGGRS
+    dbc.connectDB()
+    if (type(states) == str):
+        states = states.split(',')
+        states = {"$in": states}
+    return dbc.select(db_nm=dbc.HMDA_DB, collect_nm=AGGR_COLLECTION,
+                      filters={ld_agr.REGION: states}, no_id=True)
 
 
 def main():
-    print('Nothing to run!')
+    print(fetch_aggrs(flds=get_aggr_flds(), states="AL"))
 
 
 if __name__ == '__main__':
