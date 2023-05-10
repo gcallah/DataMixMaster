@@ -59,7 +59,7 @@ TEST_AGGRS = [
 ]
 
 
-EXCLUDE_FLDS = [fldsd.STATE, fldsd.YEAR]
+EXCLUDE_FLDS = [fldsd.STATE, fldsd.YEAR, fldsd.CENSUS_TRACT]
 
 
 def get_aggr_flds():

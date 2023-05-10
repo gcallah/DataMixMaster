@@ -85,7 +85,6 @@ class DataSources(repo.Repo):
         We use the factory from above to determine which type
         of DataSource we need.
         """
-        print('Calling DataSources insert')
         dsrc_id = jdata[API_ID]
         self.json[dsrc_id] = jdata
         new_dsrc = dsrc_factory(jdata)

@@ -26,6 +26,19 @@ def get_states():
     return srepo.fetch_states()
 
 
+def get_counties():
+    return {
+                'AL': {
+                    '01001': 'Autauga County',
+                    '01003': 'Baldwin County',
+                },
+                'AK': {
+                    '02013': 'Aleutians East Borough',
+                    '02016': 'Aleutians West Census Area',
+                },
+           },
+
+
 HMDA_FORM_FLDS = [
     {
         ff.FLD_NM: fldsd.STATE,
@@ -36,16 +49,7 @@ HMDA_FORM_FLDS = [
             {
                 ff.FLD_NM: fldsd.COUNTY,
                 ff.QSTN: 'County:',
-                ff.CHOICES: {
-                    'AL': {
-                        '01001': 'Autauga County',
-                        '01003': 'Baldwin County',
-                    },
-                    'AK': {
-                        '02013': 'Aleutians East Borough',
-                        '02016': 'Aleutians West Census Area',
-                    },
-                },
+                ff.CHOICES: get_counties(),
                 ff.PARAM_TYPE: ff.QUERY_STR,
             }
         ],
@@ -55,6 +59,13 @@ HMDA_FORM_FLDS = [
         ff.QSTN: 'Year:',
         ff.CHOICES: flds.get_choices(fldsd.YEAR),
         ff.PARAM_TYPE: ff.PATH,
+    },
+    {
+        ff.FLD_NM: fldsd.CENSUS_TRACT,
+        ff.QSTN: 'Census tract:',
+        ff.PARAM_TYPE: ff.QUERY_STR,
+        ff.REQ_LEN: fldsd.CENSUS_TRACT_LEN,
+        ff.INPUT_TYPE: ff.NUMERIC,
     },
     {
         ff.FLD_NM: fldsd.LTV,
