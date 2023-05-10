@@ -6,6 +6,11 @@ for collection in ${APICollections[@]}; do
     $EXP --collection=$collection --db=apiDB --out=$BKUP_DIR/$collection.json $CONNECT_STR --username $USER --password $MONGO_PASSWD
 done
 
+for collection in ${GeoCollections[@]}; do
+    echo "Backing up $collection"
+    $EXP --collection=$collection --db=geoDB --out=$BKUP_DIR/$collection.json $CONNECT_STR --username $USER --password $MONGO_PASSWD
+done
+
 for collection in ${UserCollections[@]}; do
     echo "Backing up $collection"
     $EXP --collection=$collection --db=userDB --out=$BKUP_DIR/$collection.json $CONNECT_STR --username $USER --password $MONGO_PASSWD
