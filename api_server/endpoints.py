@@ -1015,6 +1015,10 @@ class HMDAAggrList(Resource):
         Returns aggregate loan data as a list.
         """
         args = acmn.get_args_from_req(request)
+        if (type(args.get(aqf.FIELDS, [])) == str):
+            args[aqf.FIELDS] = args[aqf.FIELDS].split(',')
+        if (type(args.get(aqf.STATES, [])) == str):
+            args[aqf.STATES] = args[aqf.STATES].split(',')
         aggrs = aq.fetch_aggrs(args.get(aqf.FIELDS, []),
                                nation=args.get(aqf.NATION, False),
                                states=args.get(aqf.STATES, []))
