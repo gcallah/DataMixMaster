@@ -251,42 +251,52 @@ FIELDS = {
         },
     },
     STATE: {
+        DISP_NAME: 'State',
         DESCR: 'Two-letter state code',
     },
     COUNTY: {
+        DISP_NAME: 'County',
         DESCR: 'State/county FIPS code',
     },
     'lei': {
+        DISP_NAME: 'LEI',
         DESCR: 'A financial institution’s Legal Entity Identifier',
     },
     'derived_msa-md': {
+        DISP_NAME: 'MSA-MD',
         DESCR: 'The 5-digit derived MSA (metropolitan statistical area) '
                + 'or MD (metropolitan division) code. An MSA/MD is an '
                + 'area that has at least one urbanized area of 50,000 '
                + 'or more population.'
     },
     'census_tract': {
+        DISP_NAME: 'Census Tract',
         DESCR: 'Eleven-digit census tract number'
     },
     'derived_dwelling_category': {
+        DISP_NAME: 'Dwelling Category',
         DESCR: 'Derived dwelling type from Construction Method and '
                + 'Total Units fields for easier querying of '
                + 'specific records'
     },
     'conforming_loan_limit': {
+        DISP_NAME: 'GSE Conforming?',
         DESCR: 'Indicates whether the reported loan amount '
                + 'exceeds the GSE conforming loan limit'
     },
     'derived_ethnicity': {
+        DISP_NAME: 'Ethnicity',
         DESCR: 'Single aggregated ethnicity categorization derived '
                + 'from applicant/borrower and '
                + 'co-applicant/co-borrower ethnicity fields'
     },
     'derived_sex': {
+        DISP_NAME: 'Sex',
         DESCR: 'Single aggregated sex categorization derived from '
                + 'applicant/borrower and co-applicant/co-borrower sex fields'
     },
     'preapproval': {
+        DISP_NAME: 'Preapproval',
         DESCR: 'Whether the covered loan or application involved a request '
                + 'for a preapproval of a home purchase loan '
                + 'under a preapproval program',
@@ -296,6 +306,7 @@ FIELDS = {
         },
     },
     'loan_type': {
+        DISP_NAME: 'Loan Type',
         DESCR: 'The type of covered loan or application',
         CHOICES: {
             1: {DESCR: 'Conventional (not insured or guaranteed by '
@@ -307,6 +318,7 @@ FIELDS = {
         }
     },
     'lien_status': {
+        DISP_NAME: 'Lien Status',
         DESCR: 'Lien status of the property securing the covered loan, '
                + 'or in the case of an application, proposed to secure '
                + 'the covered loan',
@@ -316,6 +328,7 @@ FIELDS = {
         }
     },
     'reverse_mortgage': {
+        DISP_NAME: 'Reverse Mortgage',
         DESCR: 'Whether the covered loan or application '
                + 'is for a reverse mortgage',
         CHOICES: {
@@ -325,6 +338,7 @@ FIELDS = {
         }
     },
     'open-end_line_of_credit': {
+        DISP_NAME: 'Open-ended line of credit?',
         DESCR: 'Whether the covered loan or application '
                + 'is for an open-end line of credit',
         CHOICES: {
@@ -334,6 +348,7 @@ FIELDS = {
         }
     },
     'business_or_commercial_purpose': {
+        DISP_NAME: 'Business or Commercial?',
         DESCR: 'Whether the covered loan or application '
                + 'is primarily for a business or commercial purpose',
         CHOICES: {
@@ -343,12 +358,14 @@ FIELDS = {
         }
     },
     'rate_spread': {
+        DISP_NAME: 'Rate Spread',
         DESCR: 'The difference between the covered loan’s annual '
                + 'percentage rate (APR) and the '
                + 'average prime offer rate (APOR) for a comparable '
                + 'transaction as of the date the interest rate is set'
     },
     'hoepa_status': {
+        DISP_NAME: 'HOEPA Status',
         DESCR: 'Whether the covered loan is a high-cost mortgage',
         CHOICES: {
             1: {DESCR: 'High-cost mortgage'},
@@ -357,38 +374,47 @@ FIELDS = {
         }
     },
     'total_loan_costs': {
+        DISP_NAME: 'Total Loan Costs',
         DESCR: 'The amount, in dollars, of total loan costs'
     },
     'total_points_and_fees': {
+        DISP_NAME: 'Total Points and Fees',
         DESCR: 'The total points and fees, in $, '
                + 'charged in connection with the covered loan'
     },
     'origination_charges': {
+        DISP_NAME: 'Origination Charges',
         DESCR: 'The total of all itemized amounts, in $, '
                + 'that are designated borrower-paid at or before closing'
     },
     'discount_points': {
+        DISP_NAME: 'Discount Points',
         DESCR: 'The points paid, in $, to the creditor '
                + 'to reduce the interest rate'
     },
     'lender_credits': {
+        DISP_NAME: 'Lender Credits',
         DESCR: 'The amount, in $, of lender credits'
     },
     'loan_term': {
+        DISP_NAME: 'Loan Term',
         DESCR: 'The number of months after which the legal obligation '
                + 'will mature or terminate, or would have '
                + 'matured or terminated'
     },
     'prepayment_penalty_term': {
+        DISP_NAME: 'Prepayment Penalty Term',
         DESCR: 'The term, in months, of any prepayment penalty'
     },
     'intro_rate_period': {
+        DISP_NAME: 'Intro Rate Period',
         DESCR: 'The number of months, or proposed number of months '
                + 'in the case of an application, until the first '
                + 'date the interest rate may change after closing '
                + 'or account opening'
     },
     'negative_amortization': {
+        DISP_NAME: 'Negative Amortization?',
         DESCR: 'Whether the contractual terms include, or would '
                + 'have included, a term that would cause the '
                + 'covered loan to be a negative amortization loan',
@@ -399,6 +425,7 @@ FIELDS = {
         }
     },
     'interest_only_payment': {
+        DISP_NAME: 'Interest-Only Payment?',
         DESCR: 'Whether the contractual terms include, '
                + 'or would have included, interest-only payments',
         CHOICES: {
@@ -408,6 +435,7 @@ FIELDS = {
         }
     },
     'balloon_payment': {
+        DISP_NAME: 'Balloon Payment?',
         DESCR: 'Whether the contractual terms include, '
                + 'or would have included, a balloon payment',
         CHOICES: {
@@ -430,12 +458,14 @@ FIELDS = {
         }
     },
     'property_value': {
+        DISP_NAME: 'Property Value',
         DESCR: 'The value of the property securing the covered '
                + 'loan or, in the case of an application, '
                + 'proposed to secure the covered loan, '
                + 'relied on in making the credit decision',
     },
     'construction_method': {
+        DISP_NAME: 'Construction Method',
         DESCR: 'Construction method for the dwelling',
         CHOICES: {
             1: {DESCR: 'Site-built'},
@@ -443,6 +473,7 @@ FIELDS = {
         }
     },
     'occupancy_type': {
+        DISP_NAME: 'Occupancy Type',
         DESCR: 'Occupancy type for the dwelling',
         CHOICES: {
             1: {DESCR: 'Principal residence'},
@@ -475,12 +506,14 @@ FIELDS = {
         }
     },
     'total_units': {
+        DISP_NAME: 'Total Units',
         DESCR: 'The number of individual dwelling units related '
                + 'to the property securing the covered loan or, '
                + 'in the case of an application, '
                + 'proposed to secure the covered loan'
     },
     'ageapplicant': {
+        DISP_NAME: 'Applicant Age',
         DESCR: 'The age of the applicant'
     },
     'multifamily_affordable_units': {
@@ -489,6 +522,7 @@ FIELDS = {
                + 'value reported for Total Units'
     },
     'income': {
+        DISP_NAME: 'Income',
         DESCR: 'The gross annual income, in thousands of '
                + 'dollars, relied on in making the credit '
                + 'decision, or if a credit decision was '
@@ -1134,6 +1168,7 @@ FIELDS = {
         }
     },
     'denial_reason-1': {
+        DISP_NAME: 'Denial Reason 1',
         DESCR: 'The principal reason, or reasons, for denial',
         CHOICES: {
             1: {DESCR: 'Debt-to-income ratio'},
@@ -1149,6 +1184,7 @@ FIELDS = {
         }
     },
     'denial_reason-2': {
+        DISP_NAME: 'Denial Reason 2',
         DESCR: 'The principal reason, or reasons, for denial',
         CHOICES: {
             1: {DESCR: 'Debt-to-income ratio'},
@@ -1164,6 +1200,7 @@ FIELDS = {
         }
     },
     'denial_reason-3': {
+        DISP_NAME: 'Denial Reason 3',
         DESCR: 'The principal reason, or reasons, for denial',
         CHOICES: {
             1: {DESCR: 'Debt-to-income ratio'},
@@ -1179,6 +1216,7 @@ FIELDS = {
         }
     },
     'denial_reason-4': {
+        DISP_NAME: 'Denial Reason 4',
         DESCR: 'The principal reason, or reasons, for denial',
         CHOICES: {
             1: {DESCR: 'Debt-to-income ratio'},
@@ -1194,6 +1232,7 @@ FIELDS = {
         }
     },
     'tract_population': {
+        DISP_NAME: 'Tract Population',
         DESCR: 'Total population in tract'
     },
     'tract_minority_population_percent': {
