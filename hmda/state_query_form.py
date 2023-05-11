@@ -4,6 +4,8 @@ This module provides the HMDA state query form.
 
 import common.form_filler as ff
 
+import data.counties as cnts
+
 import datasource.data_repos.state_repo as srepo
 
 import hmda.flds_interface as flds
@@ -27,7 +29,7 @@ TEST_COUNTIES = {
 
 
 def get_counties():
-    return TEST_COUNTIES
+    return cnts.fetch_counties_as_state_dict()
 
 
 def get_special_params():

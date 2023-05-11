@@ -17,7 +17,7 @@ then
 fi
 
 declare -a APICollections=("categories" "APIs" "api_stats" "queries" "reports" "report_destinations")
-declare -a GeoCollections=("countries" "states")
+declare -a GeoCollections=("countries" "states" "USCounties")
 declare -a UserCollections=("auth_keys" "users")
 declare -a TimeSeriesCollections=("time_series")
 

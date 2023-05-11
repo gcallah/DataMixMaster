@@ -17,4 +17,4 @@ COLLECT=$2
 IMP_FILE=$3
 
 echo "Adding $COLLECT to $TARG_DB"
-$IMP --db=$TARG_DB --collection=$COLLECT --drop --file $IMP_FILE $CONNECT_STR --username $USER --password $MONGO_PASSWD
+$IMP --db=$TARG_DB --collection=$COLLECT --type csv --drop --file $IMP_FILE $CONNECT_STR --username $USER --password $MONGO_PASSWD --headerline --columnsHaveTypes
