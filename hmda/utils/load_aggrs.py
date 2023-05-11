@@ -5,6 +5,7 @@ import hmda.flds_descrs as fldsd
 
 HMDA_DB = dbc.HMDA_DBREGIONS = 'regions'
 REGION = 'region'
+DATE = 'date'
 
 
 def get_aggr_dict():
@@ -39,7 +40,7 @@ def create_aggrs():
         print(f'Creating aggregate for {state}')
         for year in years:
             print(f'Creating aggregate for {state} in the year {year}')
-            aggr_vals = {'date': year, REGION: state}
+            aggr_vals = {DATE: year, REGION: state}
             aggr_vals.update(fields_dict)
             docs = dbc.select(db_nm=dbc.HMDA_DB, collect_nm=state,
                               filters={fldsd.YEAR: year}, limit=LIMIT)

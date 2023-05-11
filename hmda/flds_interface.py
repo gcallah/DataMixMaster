@@ -86,6 +86,13 @@ def get_col_hdr(fld_nm, choice):
         return name
 
 
+def get_all_col_hdr(fld_nm):
+    hdrs = []
+    for choice in get_choices(fld_nm):
+        hdrs.append(get_col_hdr(fld_nm, choice))
+    return hdrs
+
+
 def is_valid_choice(fld_nm, choice) -> bool:
     return choice in get_choices(fld_nm)
 

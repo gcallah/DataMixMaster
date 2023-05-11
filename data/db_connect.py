@@ -64,6 +64,7 @@ LOCAL = "1"
 
 DESC = -1
 NO_SORT = 0
+NO_PROJ = []
 ASC = 1
 
 SUCCESS = 0
@@ -216,15 +217,15 @@ def fetch_all(db_nm, collect_nm, sort=NO_SORT, sort_fld='_id'):
 
 
 def select(db_nm, collect_nm, filters={}, sort=NO_SORT, sort_fld='_id',
-           limit=DOC_LIMIT, no_id=False):
+           proj=NO_PROJ, limit=DOC_LIMIT, no_id=False):
     """
     Select records from a collection matching filters.
     """
     print(f'{filters=}')
     selected_docs = []
     sort_cond = _asmbl_sort_cond(sort=sort, sort_fld=sort_fld)
-    for doc in client[db_nm][collect_nm].find(filters,
-                                              sort=sort_cond).limit(limit):
+    for doc in client[db_nm][collect_nm].find(filters, sort=sort_cond,
+                                              projection=proj).limit(limit):
         rec = json.loads(bsutil.dumps(doc))
         if no_id:
             del rec[DB_ID]
