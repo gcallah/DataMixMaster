@@ -734,3 +734,10 @@
 {"_id":{"$oid":"645ae8ad13773baa688a4c23"},"query":{"api_ids":"VIXCLS","freq":"1D","sort":"asc","missing-data":"REMOVE","start_date":"2017/11/10"},"date":"2023-05-10"}
 {"_id":{"$oid":"645b1897ce6f1707c4515414"},"query":{"api_ids":"TTLCONS","freq":"1M","sort":"asc","missing-data":"REMOVE"},"date":"2023-05-10"}
 {"_id":{"$oid":"645b18ebce6f1707c4515416"},"query":{"api_ids":"TLCOMCONS","freq":"1M","sort":"asc","missing-data":"REMOVE"},"date":"2023-05-10"}
+{"_id":{"$oid":"645b287902d2356a2a462b76"},"query":{"api_ids":"201"},"date":"2023-05-10"}
+{"_id":{"$oid":"645c16fc2e66843475e63d7b"},"query":{"api_ids":"CES2000000003,PCU333120333120","freq":"1M","sort":"asc","missing-data":"REMOVE"},"date":"2023-05-10"}
+{"_id":{"$oid":"645c59de23b3a993a2e63d7c"},"query":{"api_ids":"110,MICH,CBBTCUSD","freq":"1M","sort":"asc","missing-data":"PREV","start_date":"1978/01/01"},"date":"2023-05-11"}
+{"_id":{"$oid":"645c5a9f23b3a993a2e63d7f"},"query":{"api_ids":"110,MICH,COMREPUSQ159N","freq":"1Q","sort":"asc","missing-data":"PREV","start_date":"1978/01/01"},"date":"2023-05-11"}
+{"_id":{"$oid":"645c5feaf2cdd9bc084e4217"},"query":{"api_ids":"TLLODGCONS","freq":"1M","sort":"asc","missing-data":"REMOVE"},"date":"2023-05-10"}
+{"_id":{"$oid":"645c60c2f2cdd9bc084e4219"},"query":{"api_ids":"TLLODGCONS","freq":"1M","sort":"asc","missing-data":"REMOVE"},"date":"2023-05-10"}
+{"_id":{"$oid":"645c68b1984b00ea83952adf"},"query":{"api_ids":"AFG.AG.PRD.CREL.MT","freq":"1Y","sort":"asc","missing-data":"REMOVE","start_date":"1972"},"date":"2023-05-11"}
