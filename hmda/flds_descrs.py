@@ -53,7 +53,7 @@ FIELDS = {
             4: {DESCR: 'Farmer Mac', },
             5: {DESCR: 'Private securitizer', },
             6: {
-                DESCR: 'Commercial bank, savings bank, or savings assoc.',
+                DESCR: 'Commercial bank, savings bank, or savings assoc',
             },
             71: {
                 DESCR: 'Credit union, mortgage company, or finance company',

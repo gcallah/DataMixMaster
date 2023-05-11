@@ -7,7 +7,7 @@ import hmda.utils.load_aggrs as ld_agr
 AGGR_COLLECTION = 'aggregates'
 
 TEST_STATE = ["AL"]
-TEST_FLDS = [fldsd.ACTION, fldsd.LTV]
+TEST_FLDS = [fldsd.ACTION, fldsd.PURCH_TYPE]
 
 TEST_AGGRS = [
     {
