@@ -14,6 +14,21 @@ import hmda.state_query as sq
 NAME_LEN = 80
 DESCR_LEN = 255
 
+TEST_COUNTIES = {
+    'AL': {
+        '01001': 'Autauga County',
+        '01003': 'Baldwin County',
+    },
+    'AK': {
+        '02013': 'Aleutians East Borough',
+        '02016': 'Aleutians West Census Area',
+    },
+}
+
+
+def get_counties():
+    return TEST_COUNTIES
+
 
 def get_special_params():
     return {sq.COL_HDR_PARAM: 'Query based on aggregate col header.'}
@@ -24,19 +39,6 @@ def get_states():
     In case the HDMA list ever differs from the standard state list:
     """
     return srepo.fetch_states()
-
-
-def get_counties():
-    return {
-                'AL': {
-                    '01001': 'Autauga County',
-                    '01003': 'Baldwin County',
-                },
-                'AK': {
-                    '02013': 'Aleutians East Borough',
-                    '02016': 'Aleutians West Census Area',
-                },
-           },
 
 
 HMDA_FORM_FLDS = [

@@ -18,6 +18,17 @@ def test_get_fld_names():
     assert flds.STATE in ret
 
 
+# we will need a patch here soon!
+def test_get_counties():
+    """
+    Should return a dictionary of state-level dictionaries.
+    """
+    counties = sqf.get_counties()
+    assert isinstance(counties, dict)
+    for state in counties:
+        assert isinstance(counties[state], dict)
+
+
 @patch('datasource.data_repos.state_repo.fetch_states',
        return_value={'CT': 'Connecticut', 'NY': 'New York'})
 def test_get_states(mock_fetch_states):
