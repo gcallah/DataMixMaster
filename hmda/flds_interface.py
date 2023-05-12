@@ -73,7 +73,7 @@ def fill_rev_lookups():
 
 
 def col_hdr_rev_lookup(col_hdr: str) -> tuple:
-    return REV_COL_HDR_LOOKUP.get(col_hdr, ())
+    return REV_COL_HDR_LOOKUP.get(col_hdr, (None, None))
 
 
 def get_col_hdr(fld_nm, choice):

@@ -72,7 +72,7 @@ def handle_int_params(params, opt_params):
 def handle_special_params(params, opt_params):
     if COL_HDR_PARAM in opt_params:
         (fld_nm, choice) = fldsi.col_hdr_rev_lookup(opt_params[COL_HDR_PARAM])
-        if not fld_nm or not choice:
+        if (fld_nm is None) or (choice is None):
             raise ValueError(f'Bad param: {opt_params[COL_HDR_PARAM]}')
         else:
             params[fld_nm] = try_convert_param(choice)
