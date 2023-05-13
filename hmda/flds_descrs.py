@@ -536,6 +536,7 @@ FIELDS = {
                + 'monthly income relied on in making the credit decision',
     },
     'applicant_credit_score_type': {
+        DISP_NAME: 'Applicant Credit Score Type',
         DESCR: 'The name and version of the credit scoring '
                + 'model used to generate the credit score, '
                + 'or scores, relied on in making the credit decision',
