@@ -16,10 +16,15 @@ TEST_RACE_EXAMPLE = fldsd.TEST_RACE
 
 
 def test_col_hdr_rev_lookup():
-    # fldsi.fill_rev_lookups()
     for col_hdr in fldsi.REV_COL_HDR_LOOKUP:
         (fld_nm, choice) = fldsi.col_hdr_rev_lookup(col_hdr)
         assert fldsi.get_col_hdr(fld_nm, choice) == col_hdr
+
+
+def test_col_hdr_rev_lookup_bad_hdr():
+    (fld_nm, choice) = fldsi.col_hdr_rev_lookup('Not a real: column header!')
+    assert fld_nm is None
+    assert choice is None
 
 
 def test_get_flds():
