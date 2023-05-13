@@ -30,13 +30,14 @@ SERIES_ID = 'series_id'
 FILE_TYPE_FLD = 'file_type'
 FILE_TYPE = 'json'
 FRED_API_KEY = '26892ccbc0c367e7cbd799c6181ee8d6'
+SERIES_ID_LEN = 20
+
 RECORD_LIMIT = 10000  # so we dunna try to fetch tae much data
 
 
 class FredSource(jsrc.JsonSource):
     """
-    Used for data sources from FRED.
-    We are a JSON source with a URL mixin.
+    Used for adding data sources from FRED.
     """
     def _get_series_id(self, flds):
         if SERIES_ID in flds:
@@ -98,11 +99,12 @@ FRED_FORM = (dsrc.DSRC_COMMON_FLDS
                  },
                  {
                      ff.FLD_NM: SERIES_ID,
+                     ff.FLD_LEN: SERIES_ID_LEN,
                      ff.QSTN: 'What is the series ID',
                  },
                  {
                      ff.FLD_NM: CITE,
-                     ff.FLD_LEN: dsrc.NAME_LEN,
+                     ff.FLD_LEN: dsrc.DESCR_LEN,
                      ff.QSTN: 'How should we cite this API',
                      ff.DEFAULT: 'St. Louis Federal Reserve Economic Data'
                  },
