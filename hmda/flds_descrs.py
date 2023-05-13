@@ -530,6 +530,7 @@ FIELDS = {
                + 'on in processing the application'
     },
     'debt_to_income_ratio': {
+        DISP_NAME: 'Debt to Income Ratio',
         DESCR: 'The ratio, as a percentage, of the applicant’s '
                + 'or borrower’s total monthly debt to the total '
                + 'monthly income relied on in making the credit decision',

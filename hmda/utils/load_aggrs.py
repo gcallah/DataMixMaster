@@ -28,7 +28,7 @@ def create_aggrs():
     with open('state_codes.txt') as file:
         for line in file:
             states.append(line.rstrip())
-    states = ["AK"]
+    states = ["AL"]
 
     years = [2018, 2019, 2020, 2021]
     LIMIT = 99999999
@@ -41,6 +41,15 @@ def create_aggrs():
         for year in years:
             print(f'Creating aggregate for {state} in the year {year}')
             aggr_vals = {DATE: year, REGION: state}
+
+            # Making sure the aggregate does not already exist in the database
+            if (len(dbc.select(db_nm=dbc.HMDA_DB,
+                collect_nm=agq.AGGR_COLLECTION,
+                    filters=aggr_vals)) > 0):
+                print("This aggregate is already present in your database.\n"
+                      "Stopping aggregation.")
+                return False
+
             aggr_vals.update(fields_dict)
             docs = dbc.select(db_nm=dbc.HMDA_DB, collect_nm=state,
                               filters={fldsd.YEAR: year}, limit=LIMIT)
