@@ -1284,22 +1284,27 @@ FIELDS = {
                + 'population for tract, rounded to two decimal places'
     },
     'ffiec_msa_md_median_family_income': {
+        DISP_NAME: 'FFIEC Median Family Income for MSA/MD',
         DESCR: 'FFIEC Median family income in dollars for the MSA/MD '
                + 'in which the tract is located '
                + '(adjusted annually by FFIEC)'
     },
     'tract_to_msa_income_percentage': {
+        DISP_NAME: 'Tract to MSA/MD Income %',
         DESCR: 'Percentage of tract median family income '
                + 'compared to MSA/MD median family income'
     },
     'tract_owner_occupied_units': {
+        DISP_NAME: 'Tract Owner Occupied Units',
         DESCR: 'Number of dwellings, including individual '
                + 'condominiums, that are lived in by the owner'
     },
     'tract_one_to_four_family_homes': {
+        DISP_NAME: 'Tract 1-4 Family Homes',
         DESCR: 'Dwellings that are built to house fewer than 5 families'
     },
     'tract_median_age_of_housing_units': {
+        DISP_NAME: 'Tract Median Age of Homes',
         DESCR: 'Tract median age of homes'
     }
 }
