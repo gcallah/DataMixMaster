@@ -141,7 +141,7 @@ FIELDS = {
         },
     },
     LTV: {
-        DISP_NAME: LTV_DISP_NAME,
+        DISP_NAME: 'LTV',
         DESCR: 'The ratio of the total amount of debt secured by the '
                + 'property to the value of the property relied on in '
                + 'making the credit decision.',
