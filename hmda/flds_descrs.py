@@ -746,7 +746,7 @@ FIELDS = {
         }
     },
     'applicant_race-1': {
-        DISP_NAME: 'Applicant Race',
+        DISP_NAME: 'Applicant Race 1',
         DESCR: 'Race of the applicant or borrower',
         CHOICES: {
             1: {DESCR: 'American Indian or Alaska Native'},
