@@ -445,6 +445,7 @@ FIELDS = {
         },
     },
     'other_nonamortizing_features': {
+        DISP_NAME: 'Other Non-Amortizing Features',
         DESCR: 'Whether the contractual terms include, '
                + 'or would have included, any term, other '
                + 'than those described in Paragraphs '
