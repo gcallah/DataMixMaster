@@ -1134,7 +1134,7 @@ FIELDS = {
         }
     },
     'aus-1': {
-        DISP_NAME: 'AUS System Used 1',
+        DISP_NAME: 'AUS Used 1',
         DESCR: 'The automated underwriting system(s) (AUS) used by '
                + 'the financial institution to evaluate the application',
         CHOICES: {
@@ -1150,7 +1150,7 @@ FIELDS = {
         }
     },
     'aus-2': {
-        DISP_NAME: 'AUS System Used 2',
+        DISP_NAME: 'AUS Used 2',
         DESCR: 'The automated underwriting system(s) (AUS) used by '
                + 'the financial institution to evaluate the application',
         CHOICES: {
@@ -1166,7 +1166,7 @@ FIELDS = {
         }
     },
     'aus-3': {
-        DISP_NAME: 'AUS System Used 3',
+        DISP_NAME: 'AUS Used 3',
         DESCR: 'The automated underwriting system(s) (AUS) used '
                + 'by the financial institution to evaluate the application',
         CHOICES: {
@@ -1182,7 +1182,7 @@ FIELDS = {
         }
     },
     'aus-4': {
-        DISP_NAME: 'AUS System Used 4',
+        DISP_NAME: 'AUS Used 4',
         DESCR: 'The automated underwriting system(s) (AUS) used by '
                + 'the financial institution to evaluate the application',
         CHOICES: {
@@ -1198,7 +1198,7 @@ FIELDS = {
         }
     },
     'aus-5': {
-        DISP_NAME: 'AUS System Used 5',
+        DISP_NAME: 'AUS Used 5',
         DESCR: 'The automated underwriting system(s) (AUS) used by '
                + 'the financial institution to evaluate the application',
         CHOICES: {
