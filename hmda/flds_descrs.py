@@ -376,7 +376,7 @@ FIELDS = {
     'total_loan_costs': {
         DISP_NAME: 'Total Loan Costs',
         DESCR: 'The amount, in dollars, of total loan costs'
-    },
+	    },
     'total_points_and_fees': {
         DISP_NAME: 'Total Points and Fees',
         DESCR: 'The total points and fees, in $, '
@@ -517,6 +517,7 @@ FIELDS = {
         DESCR: 'The age of the applicant'
     },
     'multifamily_affordable_units': {
+        DISP_NAME: 'Multifamily Affordable Units',
         DESCR: 'Reported values as a percentage, rounded '
                + 'to the nearest whole number, of the '
                + 'value reported for Total Units'
@@ -554,6 +555,7 @@ FIELDS = {
         }
     },
     'co-applicant_credit_score_type': {
+        DISP_NAME: 'Co-Applicant Credit Score Type',
         DESCR: 'The name and version of the credit scoring '
                + 'model used to generate the credit score, '
                + 'or scores, relied on in making the credit decision',
@@ -571,6 +573,7 @@ FIELDS = {
         }
     },
     'applicant_ethnicity-1': {
+        DISP_NAME: ' Applicant Ethnicity 1',
         DESCR: 'Ethnicity of the applicant or borrower',
         CHOICES: {
             1: {DESCR: 'Hispanic or Latino'},
@@ -586,6 +589,7 @@ FIELDS = {
         }
     },
     'applicant_ethnicity-2': {
+        DISP_NAME: 'Applicant Ethnicity 2',
         DESCR: 'Ethnicity of the applicant or borrower',
         CHOICES: {
             1: {DESCR: 'Hispanic or Latino'},
@@ -601,6 +605,7 @@ FIELDS = {
         }
     },
     'applicant_ethnicity-3': {
+        DISP_NAME: 'Applicant Ethnicity 3',
         DESCR: 'Ethnicity of the applicant or borrower',
         CHOICES: {
             1: {DESCR: 'Hispanic or Latino'},
@@ -616,6 +621,7 @@ FIELDS = {
         }
     },
     'applicant_ethnicity-4': {
+        DISP_NAME: 'Applicant Ethnicity 4',
         DESCR: 'Ethnicity of the applicant or borrower',
         CHOICES: {
             1: {DESCR: 'Hispanic or Latino'},
@@ -631,6 +637,7 @@ FIELDS = {
         }
     },
     'applicant_ethnicity-5': {
+        DISP_NAME: 'Applicant Ethnicity 5',
         DESCR: 'Ethnicity of the applicant or borrower',
         CHOICES: {
             1: {DESCR: 'Hispanic or Latino'},
@@ -646,6 +653,7 @@ FIELDS = {
         }
     },
     'co-applicant_ethnicity-1': {
+        DISP_NAME: 'Co-Applicant Ethnicity 1',
         DESCR: 'Ethnicity of the first co-applicant or borrower',
         CHOICES: {
             1: {DESCR: 'Hispanic or Latino'},
@@ -661,6 +669,7 @@ FIELDS = {
         }
     },
     'co-applicant_ethnicity-2': {
+        DISP_NAME: 'Co-Applicant Ethnicity 2',
         DESCR: 'Ethnicity of the first co-applicant or borrower',
         CHOICES: {
             1: {DESCR: 'Hispanic or Latino'},
@@ -676,6 +685,7 @@ FIELDS = {
         }
     },
     'co-applicant_ethnicity-3': {
+        DISP_NAME: 'Co-Applicant Ethnicity 3',
         DESCR: 'Ethnicity of the first co-applicant or borrower',
         CHOICES: {
             1: {DESCR: 'Hispanic or Latino'},
@@ -691,6 +701,7 @@ FIELDS = {
         }
     },
     'co-applicant_ethnicity-4': {
+        DISP_NAME: 'Co-Applicant Ethnicity 4',
         DESCR: 'Ethnicity of the first co-applicant or borrower',
         CHOICES: {
             1: {DESCR: 'Hispanic or Latino'},
@@ -706,6 +717,7 @@ FIELDS = {
         }
     },
     'co-applicant_ethnicity-5': {
+        DISP_NAME: 'Co-Applicant Ethnicity 5',
         DESCR: 'Ethnicity of the first co-applicant or borrower',
         CHOICES: {
             1: {DESCR: 'Hispanic or Latino'},
@@ -721,6 +733,7 @@ FIELDS = {
         }
     },
     'applicant_ethnicity_observed': {
+        DISP_NAME: 'Applicant Ethnicity Observed',
         DESCR: 'Whether the ethnicity of the applicant or '
                + 'borrower was collected on the basis of visual '
                + 'observation or surname',
@@ -733,6 +746,7 @@ FIELDS = {
         }
     },
     'co-applicant_ethnicity_observed': {
+        DISP_NAME: 'Co-Applicant Ethnicity Observed',
         DESCR: 'Whether the ethnicity of the first '
                + 'co-applicant or co-borrower was collected '
                + 'on the basis of visual observation or surname',
@@ -771,6 +785,7 @@ FIELDS = {
         }
     },
     'applicant_race-2': {
+        DISP_NAME: 'Applicant Race 2',
         DESCR: 'Race of the applicant or borrower',
         CHOICES: {
             1: {DESCR: 'American Indian or Alaska Native'},
@@ -795,6 +810,7 @@ FIELDS = {
         }
     },
     'applicant_race-3': {
+        DISP_NAME: 'Applicant Race 3',   
         DESCR: 'Race of the applicant or borrower',
         CHOICES: {
             1: {DESCR: 'American Indian or Alaska Native'},
@@ -819,6 +835,7 @@ FIELDS = {
         }
     },
     'applicant_race-4': {
+        DISP_NAME: 'Applicant Race 4',
         DESCR: 'Race of the applicant or borrower',
         CHOICES: {
             1: {DESCR: 'American Indian or Alaska Native'},
@@ -843,6 +860,7 @@ FIELDS = {
         }
     },
     'applicant_race-5': {
+        DISP_NAME: 'Applicant Race 5',
         DESCR: 'Race of the applicant or borrower',
         CHOICES: {
             1: {DESCR: 'American Indian or Alaska Native'},
@@ -867,6 +885,7 @@ FIELDS = {
         }
     },
     'co-applicant_race-1': {
+        DISP_NAME: 'Co-Applicant Race 1',
         DESCR: 'Race of the co-applicant or co-borrower',
         CHOICES: {
             1: {DESCR: 'American Indian or Alaska Native'},
@@ -892,6 +911,7 @@ FIELDS = {
         }
     },
     'co-applicant_race-2': {
+        DISP_NAME: 'Co-Applicant Race 2',
         DESCR: 'Race of the co-applicant or co-borrower',
         CHOICES: {
             1: {DESCR: 'American Indian or Alaska Native'},
@@ -917,6 +937,7 @@ FIELDS = {
         }
     },
     'co-applicant_race-3': {
+        DISP_NAME: 'Co-Applicant Race 3',
         DESCR: 'Race of the co-applicant or co-borrower',
         CHOICES: {
             1: {DESCR: 'American Indian or Alaska Native'},
@@ -942,6 +963,7 @@ FIELDS = {
         }
     },
     'co-applicant_race-4': {
+        DISP_NAME: 'Co-Applicant Race 4',
         DESCR: 'Race of the co-applicant or co-borrower',
         CHOICES: {
             1: {DESCR: 'American Indian or Alaska Native'},
@@ -967,6 +989,7 @@ FIELDS = {
         }
     },
     'co-applicant_race-5': {
+        DISP_NAME: 'Co-Applicant Race 5',
         DESCR: 'Race of the co-applicant or co-borrower',
         CHOICES: {
             1: {DESCR: 'American Indian or Alaska Native'},
@@ -992,6 +1015,7 @@ FIELDS = {
         }
     },
     'applicant_race_observed': {
+        DISP_NAME: 'Applicant Race Observed',
         DESCR: 'Whether the race of the applicant or borrower was '
                + 'collected on the basis of visual observation or surname',
         CHOICES: {
@@ -1003,6 +1027,7 @@ FIELDS = {
         }
     },
     'co-applicant_race_observed': {
+        DISP_NAME: 'Co-Applicant Race Observed',
         DESCR: 'Whether the race of the first co-applicant or '
                + 'co-borrower was collected on the basis '
                + 'of visual observation or surname',
@@ -1016,6 +1041,7 @@ FIELDS = {
         }
     },
     'applicant_sex': {
+        DISP_NAME: 'Applicant Sex',
         DESCR: 'Sex of the applicant or borrower',
         CHOICES: {
             1: {DESCR: 'Male'},
@@ -1027,6 +1053,7 @@ FIELDS = {
         }
     },
     'co-applicant_sex': {
+        DISP_NAME: 'Co-Applicant Sex',
         DESCR: 'Sex of the first co-applicant or co-borrower',
         CHOICES: {
             1: {DESCR: 'Male'},
@@ -1039,6 +1066,7 @@ FIELDS = {
         }
     },
     'applicant_sex_observed': {
+        DISP_NAME: 'Applicant Sex Observed',
         DESCR: 'Whether the sex of the applicant or borrower was '
                + 'collected on the basis of visual observation or surname',
         CHOICES: {
@@ -1050,6 +1078,7 @@ FIELDS = {
         }
     },
     'co-applicant_sex_observed': {
+        DISP_NAME: 'Co-Applicant Sex Observed',
         DESCR: 'Whether the sex of the first co-applicant or co-borrower '
                + 'was collected on the basis of visual '
                + 'observation or surname',
@@ -1063,18 +1092,23 @@ FIELDS = {
         }
     },
     'applicant_age': {
+        DISP_NAME: 'Applicant Age',
         DESCR: 'The age, in years, of the applicant or borrower',
     },
     'applicant_age_above_62': {
+        DISP_NAME: 'Applicant Age Above 62',
         DESCR: 'Whether the applicant or borrower age is above 62',
     },
     'co-applicant_age': {
+        DISP_NAME: 'Co-Applicant Age',
         DESCR: 'The age, in years, of the first co-applicant or co-borrower',
     },
     'co-applicant_age_above_62': {
+        DISP_NAME: 'Co-Applicant Age Above 62',
         DESCR: 'Whether the first co-applicant or co-borrower age is above 62',
     },
     'submission_of_application': {
+        DISP_NAME: 'Submission of Application',
         DESCR: 'Whether the applicant or borrower submitted the '
                + 'application directly to the financial institution',
         CHOICES: {
