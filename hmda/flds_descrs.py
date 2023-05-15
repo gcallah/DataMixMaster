@@ -1279,6 +1279,7 @@ FIELDS = {
         DESCR: 'Total population in tract'
     },
     'tract_minority_population_percent': {
+        DISP_NAME: 'Tract Minority Population %',
         DESCR: 'Percentage of minority population to total '
                + 'population for tract, rounded to two decimal places'
     },
