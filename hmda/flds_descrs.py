@@ -18,7 +18,7 @@ PURCH_TYPE = 'purchaser_type'
 
 # field characteristics:
 DISP_NAME = 'display_name'
-LTV_DISP_NAME = 'LTV Ratio'  # To test get_disp_name()
+LTV_DISP_NAME = 'LTV'  # To test get_disp_name()
 DESCR = 'description'
 LOW_VAL = 'low_value'
 HI_VAL = 'high_value'
@@ -141,7 +141,7 @@ FIELDS = {
         },
     },
     LTV: {
-        DISP_NAME: 'LTV',
+        DISP_NAME: LTV_DISP_NAME,
         DESCR: 'The ratio of the total amount of debt secured by the '
                + 'property to the value of the property relied on in '
                + 'making the credit decision.',
