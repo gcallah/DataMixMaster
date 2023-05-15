@@ -376,7 +376,7 @@ FIELDS = {
     'total_loan_costs': {
         DISP_NAME: 'Total Loan Costs',
         DESCR: 'The amount, in dollars, of total loan costs'
-	    },
+    },
     'total_points_and_fees': {
         DISP_NAME: 'Total Points and Fees',
         DESCR: 'The total points and fees, in $, '
@@ -810,7 +810,7 @@ FIELDS = {
         }
     },
     'applicant_race-3': {
-        DISP_NAME: 'Applicant Race 3',   
+        DISP_NAME: 'Applicant Race 3',
         DESCR: 'Race of the applicant or borrower',
         CHOICES: {
             1: {DESCR: 'American Indian or Alaska Native'},
@@ -1119,6 +1119,7 @@ FIELDS = {
         }
     },
     'initially_payable_to_institution': {
+        DISP_NAME: 'Initially Payable to Institution',
         DESCR: 'Whether the obligation arising from the covered loan was, '
                + 'or, in the case of an application, would have been, '
                + 'initially payable to the financial institution',
