@@ -210,7 +210,7 @@ FIELDS = {
         },
     },
     INT_RATE: {
-        DISP_NAME: 'Int. Rate',
+        DISP_NAME: 'Interest Rate',
         DESCR: 'The interest rate for the covered loan or application',
         CHOICES: {
             0: {
@@ -338,7 +338,7 @@ FIELDS = {
         }
     },
     'open-end_line_of_credit': {
-        DISP_NAME: 'Open-ended line of credit?',
+        DISP_NAME: 'Open-Ended Line of Credit?',
         DESCR: 'Whether the covered loan or application '
                + 'is for an open-end line of credit',
         CHOICES: {
@@ -483,6 +483,7 @@ FIELDS = {
         }
     },
     'manufactured_home_secured_property_type': {
+        DISP_NAME: 'Manufactured Home Secured Property Type',
         DESCR: 'Whether the covered loan or application is, '
                + 'or would have been, secured by a manufactured '
                + 'home and land, or by a manufactured home and not land',
@@ -494,6 +495,7 @@ FIELDS = {
         }
     },
     'manufactured_home_land_property_interest': {
+        DISP_NAME: 'Manufactured Home Land Property Interest',
         DESCR: 'The applicant’s or borrower’s land '
                + 'property interest in the land on '
                + 'which a manufactured home is, or will be, located',
