@@ -3,9 +3,8 @@ import hmda.aggr_query as agq
 import hmda.flds_interface as flds_int
 import hmda.flds_descrs as fldsd
 
-HMDA_DB = dbc.HMDA_DBREGIONS = 'regions'
-REGION = 'region'
-DATE = 'date'
+STATE = 'State'
+YEAR = 'Year'
 
 
 def get_aggr_dict():
@@ -40,7 +39,7 @@ def create_aggrs():
         print(f'Creating aggregate for {state}')
         for year in years:
             print(f'Creating aggregate for {state} in the year {year}')
-            aggr_vals = {DATE: year, REGION: state}
+            aggr_vals = {YEAR: year, STATE: state}
 
             # Making sure the aggregate does not already exist in the database
             if (len(dbc.select(db_nm=dbc.HMDA_DB,
