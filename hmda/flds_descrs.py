@@ -18,6 +18,8 @@ PURCH_TYPE = 'purchaser_type'
 INCOME = 'income'
 APP_SEX_OBS = 'applicant_sex_observed'
 CO_APP_SEX_OBS = 'co-applicant_sex_observed'
+DENIAL_REASON1 = 'denial_reason-1'
+DENIAL_REASON2 = 'denial_reason-2'
 DENIAL_REASON3 = 'denial_reason-3'
 DENIAL_REASON4 = 'denial_reason-4'
 AUS3 = 'aus-3'
@@ -1281,7 +1283,7 @@ FIELDS = {
             1111: {DESCR: 'Exempt'}
         }
     },
-    'denial_reason-1': {
+    DENIAL_REASON1: {
         DISP_NAME: 'Denial Reason 1',
         DESCR: 'The principal reason, or reasons, for denial',
         CHOICES: {
@@ -1297,7 +1299,7 @@ FIELDS = {
             10: {DESCR: 'Not applicable'},
         }
     },
-    'denial_reason-2': {
+    DENIAL_REASON2: {
         DISP_NAME: 'Denial Reason 2',
         DESCR: 'The principal reason, or reasons, for denial',
         CHOICES: {

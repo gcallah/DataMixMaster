@@ -140,6 +140,22 @@ HMDA_FORM_FLDS = [
         ff.PARAM_TYPE: ff.QUERY_STR,
     },
     {
+        ff.FLD_NM: fldsd.DENIAL_REASON1,
+        ff.QSTN: 'Main denial reason:',
+        ff.CHOICES: flds.get_choices(fldsd.DENIAL_REASON1),
+        ff.OPT: True,
+        ff.DEFAULT: ff.ALL,
+        ff.PARAM_TYPE: ff.QUERY_STR,
+    },
+    {
+        ff.FLD_NM: fldsd.DENIAL_REASON2,
+        ff.QSTN: 'Secondary denial reason:',
+        ff.CHOICES: flds.get_choices(fldsd.DENIAL_REASON2),
+        ff.OPT: True,
+        ff.DEFAULT: ff.ALL,
+        ff.PARAM_TYPE: ff.QUERY_STR,
+    },
+    {
         ff.FLD_NM: fldsd.RACE,
         ff.QSTN: 'Race of borrower:',
         ff.CHOICES: flds.get_choices(fldsd.RACE),
