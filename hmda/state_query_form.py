@@ -90,6 +90,15 @@ HMDA_FORM_FLDS = [
         ff.PARAM_TYPE: ff.QUERY_STR,
     },
     {
+        ff.FLD_NM: fldsd.INCOME,
+        ff.QSTN: 'Income:',
+        ff.CHOICES: flds.get_choices(fldsd.INCOME),
+        ff.OPT: True,
+        ff.RANGE: True,
+        ff.DEFAULT: ff.ALL,
+        ff.PARAM_TYPE: ff.QUERY_STR,
+    },
+    {
         ff.FLD_NM: fldsd.INT_RATE,
         ff.QSTN: 'Interest rate:',
         ff.CHOICES: flds.get_choices(fldsd.INT_RATE),

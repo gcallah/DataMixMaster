@@ -15,6 +15,7 @@ PURPOSE = 'loan_purpose'
 RACE = 'derived_race'
 ACTION = 'action_taken'
 PURCH_TYPE = 'purchaser_type'
+INCOME = 'income'
 
 # field characteristics:
 DISP_NAME = 'display_name'
@@ -27,7 +28,7 @@ EXEMPT = 'exempt'
 
 TEST_RACE = 'Asian'
 
-LTV_0_DESCR = 'Under 50%'
+LTV_0_DESCR = 'Under 65%'
 LTV_SAMPLE_VALUE = 67.45
 
 FIELDS = {
@@ -149,21 +150,41 @@ FIELDS = {
             0: {
                 DESCR: LTV_0_DESCR,
                 LOW_VAL: 0,
-                HI_VAL: 49.99,
+                HI_VAL: 64.99,
             },
-            50: {
-                DESCR: '50% to 70%',
-                LOW_VAL: 50,
+            65: {
+                DESCR: '65% to 70%',
+                LOW_VAL: 65,
                 HI_VAL: 69.99,
             },
             70: {
-                DESCR: '70% to 90%',
+                DESCR: '70% to 75%',
                 LOW_VAL: 70,
+                HI_VAL: 74.99,
+            },
+            75: {
+                DESCR: '75% to 80%',
+                LOW_VAL: 75,
+                HI_VAL: 79.99,
+            },
+            80: {
+                DESCR: '80% to 85%',
+                LOW_VAL: 80,
+                HI_VAL: 84.99,
+            },
+            85: {
+                DESCR: '85% to 90%',
+                LOW_VAL: 85,
                 HI_VAL: 89.99,
             },
             90: {
-                DESCR: '90% to 100%',
+                DESCR: '90% to 95%',
                 LOW_VAL: 90,
+                HI_VAL: 94.99,
+            },
+            95: {
+                DESCR: '95% to 100%',
+                LOW_VAL: 95,
                 HI_VAL: 99.99,
             },
             100: {
@@ -178,33 +199,28 @@ FIELDS = {
         DESCR: 'The amount of the covered loan, or the amount applied for',
         CHOICES: {
             0: {
-                DESCR: 'Under $100,000',
+                DESCR: 'Under $70,000',
                 LOW_VAL: 0,
-                HI_VAL: 99999.99,
+                HI_VAL: 69_999.99,
             },
-            100000: {
-                DESCR: '$100,000 - $200,000',
-                LOW_VAL: 100000,
-                HI_VAL: 199999.99,
+            70_000: {
+                DESCR: '$70,000 - $150,000',
+                LOW_VAL: 70_000,
+                HI_VAL: 149_999.99,
             },
-            200000: {
-                DESCR: '$200,000 - $300,000',
-                LOW_VAL: 200000,
-                HI_VAL: 299999.99,
+            150_000: {
+                DESCR: '$150,000 - $300,000',
+                LOW_VAL: 150_000,
+                HI_VAL: 299_999.99,
             },
-            300000: {
-                DESCR: '$300,000 - $400,000',
-                LOW_VAL: 300000,
-                HI_VAL: 399999.99,
+            300_000: {
+                DESCR: '$300,000 - $726,000',
+                LOW_VAL: 300_000,
+                HI_VAL: 725_000.99,
             },
-            400000: {
-                DESCR: '$400,000 - $500,000',
-                LOW_VAL: 400000,
-                HI_VAL: 499999.99,
-            },
-            500000: {
-                DESCR: 'Over $500,000',
-                LOW_VAL: 500000,
+            726_000: {
+                DESCR: 'Over $726,000',
+                LOW_VAL: 726_000,
                 HI_VAL: MAX_DB_INT,
             },
         },
@@ -249,6 +265,53 @@ FIELDS = {
                 HI_VAL: MAX_DB_INT,
             },
         },
+    },
+    INCOME: {
+        # the data is in $1000s!
+        DISP_NAME: 'Income',
+        DESCR: 'The gross annual income, in thousands of '
+               + 'dollars, relied on in making the credit '
+               + 'decision, or if a credit decision was '
+               + 'not made, the gross annual income relied '
+               + 'on in processing the application',
+        CHOICES: {
+            0: {
+                DESCR: 'Under $50,000',
+                LOW_VAL: 0.000,
+                HI_VAL: 49.99,
+            },
+            50: {
+                DESCR: '$50,000 - $75,000',
+                LOW_VAL: 50,
+                HI_VAL: 74.99,
+            },
+            75: {
+                DESCR: '$75,000 - $100,000',
+                LOW_VAL: 75,
+                HI_VAL: 99.99,
+            },
+            100: {
+                DESCR: '$100,000 - $150,000',
+                LOW_VAL: 100,
+                HI_VAL: 149.99,
+            },
+            150: {
+                DESCR: '$150,000 - $200,000',
+                LOW_VAL: 150,
+                HI_VAL: 199.99,
+            },
+            200: {
+                DESCR: 'Gereater than $200,000',
+                LOW_VAL: 200,
+                HI_VAL: MAX_DB_INT,
+            },
+        },
+    },
+    'debt_to_income_ratio': {
+        DISP_NAME: 'Debt to Income Ratio',
+        DESCR: 'The ratio, as a percentage, of the applicant’s '
+               + 'or borrower’s total monthly debt to the total '
+               + 'monthly income relied on in making the credit decision',
     },
     STATE: {
         DISP_NAME: 'State',
@@ -524,20 +587,6 @@ FIELDS = {
         DESCR: 'Reported values as a percentage, rounded '
                + 'to the nearest whole number, of the '
                + 'value reported for Total Units'
-    },
-    'income': {
-        DISP_NAME: 'Income',
-        DESCR: 'The gross annual income, in thousands of '
-               + 'dollars, relied on in making the credit '
-               + 'decision, or if a credit decision was '
-               + 'not made, the gross annual income relied '
-               + 'on in processing the application'
-    },
-    'debt_to_income_ratio': {
-        DISP_NAME: 'Debt to Income Ratio',
-        DESCR: 'The ratio, as a percentage, of the applicant’s '
-               + 'or borrower’s total monthly debt to the total '
-               + 'monthly income relied on in making the credit decision',
     },
     'applicant_credit_score_type': {
         DISP_NAME: 'Applicant Credit Score Type',
