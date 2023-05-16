@@ -7,7 +7,6 @@ import hmda.flds_descrs as fldsd
 HMDA_DB = dbc.HMDA_DB
 COL_HDR_PARAM = 'col_hdr'
 
-
 TEST_LOANS = [
     {
         'activity_year': '2021',
@@ -35,6 +34,28 @@ TEST_LOANS = [
         'loan_to_value_ratio': 'NA',
         'interest_rate': 'NA',
     },
+]
+
+EXCLUDE_FLDS = [
+    fldsd.APP_SEX_OBS,
+    fldsd.CO_APP_SEX_OBS,
+    fldsd.DENIAL_REASON3,
+    fldsd.DENIAL_REASON4,
+    fldsd.AUS3,
+    fldsd.AUS4,
+    fldsd.AUS5,
+    fldsd.APP_ETHN3,
+    fldsd.APP_ETHN4,
+    fldsd.APP_ETHN5,
+    fldsd.CO_APP_ETHN3,
+    fldsd.CO_APP_ETHN4,
+    fldsd.CO_APP_ETHN5,
+    fldsd.APP_RACE3,
+    fldsd.APP_RACE4,
+    fldsd.APP_RACE5,
+    fldsd.CO_APP_RACE3,
+    fldsd.CO_APP_RACE4,
+    fldsd.CO_APP_RACE5,
 ]
 
 
@@ -91,5 +112,6 @@ def fetch_loans(state_code: str, year: str, limit: int = dbc.DOC_LIMIT,
         params = handle_range_params(params, opt_params)
         params = handle_int_params(params, opt_params)
     db_nm = dbc.setup_connection(HMDA_DB)
-    return dbc.select(db_nm, collection, filters=params, limit=limit,
-                      no_id=True)
+    loans = dbc.select(db_nm, collection, filters=params, limit=limit,
+                       no_id=True, exclude_flds=EXCLUDE_FLDS)
+    return loans

@@ -217,7 +217,7 @@ def fetch_all(db_nm, collect_nm, sort=NO_SORT, sort_fld='_id'):
 
 
 def select(db_nm, collect_nm, filters={}, sort=NO_SORT, sort_fld='_id',
-           proj=NO_PROJ, limit=DOC_LIMIT, no_id=False):
+           proj=NO_PROJ, limit=DOC_LIMIT, no_id=False, exclude_flds=None):
     """
     Select records from a collection matching filters.
     """
@@ -229,6 +229,9 @@ def select(db_nm, collect_nm, filters={}, sort=NO_SORT, sort_fld='_id',
         rec = json.loads(bsutil.dumps(doc))
         if no_id:
             del rec[DB_ID]
+        if exclude_flds:
+            for fld_nm in exclude_flds:
+                del rec[fld_nm]
         selected_docs.append(rec)
     return selected_docs
 

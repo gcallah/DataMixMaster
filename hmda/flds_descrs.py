@@ -16,6 +16,25 @@ RACE = 'derived_race'
 ACTION = 'action_taken'
 PURCH_TYPE = 'purchaser_type'
 INCOME = 'income'
+APP_SEX_OBS = 'applicant_sex_observed'
+CO_APP_SEX_OBS = 'co-applicant_sex_observed'
+DENIAL_REASON3 = 'denial_reason-3'
+DENIAL_REASON4 = 'denial_reason-4'
+AUS3 = 'aus-3'
+AUS4 = 'aus-4'
+AUS5 = 'aus-5'
+APP_ETHN3 = 'applicant_ethnicity-3'
+APP_ETHN4 = 'applicant_ethnicity-4'
+APP_ETHN5 = 'applicant_ethnicity-5'
+CO_APP_ETHN3 = 'co-applicant_ethnicity-3'
+CO_APP_ETHN4 = 'co-applicant_ethnicity-4'
+CO_APP_ETHN5 = 'co-applicant_ethnicity-5'
+APP_RACE3 = 'applicant_race-3'
+APP_RACE4 = 'applicant_race-4'
+APP_RACE5 = 'applicant_race-5'
+CO_APP_RACE3 = 'co-applicant_race-3'
+CO_APP_RACE4 = 'co-applicant_race-4'
+CO_APP_RACE5 = 'co-applicant_race-5'
 
 # field characteristics:
 DISP_NAME = 'display_name'
@@ -656,7 +675,7 @@ FIELDS = {
             4: {DESCR: 'Not applicable'}
         }
     },
-    'applicant_ethnicity-3': {
+    APP_ETHN3: {
         DISP_NAME: 'Applicant Ethnicity 3',
         DESCR: 'Ethnicity of the applicant or borrower',
         CHOICES: {
@@ -672,7 +691,7 @@ FIELDS = {
             4: {DESCR: 'Not applicable'}
         }
     },
-    'applicant_ethnicity-4': {
+    APP_ETHN4: {
         DISP_NAME: 'Applicant Ethnicity 4',
         DESCR: 'Ethnicity of the applicant or borrower',
         CHOICES: {
@@ -688,7 +707,7 @@ FIELDS = {
             4: {DESCR: 'Not applicable'}
         }
     },
-    'applicant_ethnicity-5': {
+    APP_ETHN5: {
         DISP_NAME: 'Applicant Ethnicity 5',
         DESCR: 'Ethnicity of the applicant or borrower',
         CHOICES: {
@@ -736,7 +755,7 @@ FIELDS = {
             4: {DESCR: 'Not applicable'}
         }
     },
-    'co-applicant_ethnicity-3': {
+    CO_APP_ETHN3: {
         DISP_NAME: 'Co-Applicant Ethnicity 3',
         DESCR: 'Ethnicity of the first co-applicant or borrower',
         CHOICES: {
@@ -752,7 +771,7 @@ FIELDS = {
             4: {DESCR: 'Not applicable'}
         }
     },
-    'co-applicant_ethnicity-4': {
+    CO_APP_ETHN4: {
         DISP_NAME: 'Co-Applicant Ethnicity 4',
         DESCR: 'Ethnicity of the first co-applicant or borrower',
         CHOICES: {
@@ -768,7 +787,7 @@ FIELDS = {
             4: {DESCR: 'Not applicable'}
         }
     },
-    'co-applicant_ethnicity-5': {
+    CO_APP_ETHN5: {
         DISP_NAME: 'Co-Applicant Ethnicity 5',
         DESCR: 'Ethnicity of the first co-applicant or borrower',
         CHOICES: {
@@ -861,7 +880,7 @@ FIELDS = {
             7: {DESCR: 'Not applicable'}
         }
     },
-    'applicant_race-3': {
+    APP_RACE3: {
         DISP_NAME: 'Applicant Race 3',
         DESCR: 'Race of the applicant or borrower',
         CHOICES: {
@@ -886,7 +905,7 @@ FIELDS = {
             7: {DESCR: 'Not applicable'}
         }
     },
-    'applicant_race-4': {
+    APP_RACE4: {
         DISP_NAME: 'Applicant Race 4',
         DESCR: 'Race of the applicant or borrower',
         CHOICES: {
@@ -911,7 +930,7 @@ FIELDS = {
             7: {DESCR: 'Not applicable'}
         }
     },
-    'applicant_race-5': {
+    APP_RACE5: {
         DISP_NAME: 'Applicant Race 5',
         DESCR: 'Race of the applicant or borrower',
         CHOICES: {
@@ -988,7 +1007,7 @@ FIELDS = {
             8: {DESCR: 'No co-applicant'},
         }
     },
-    'co-applicant_race-3': {
+    CO_APP_RACE3: {
         DISP_NAME: 'Co-Applicant Race 3',
         DESCR: 'Race of the co-applicant or co-borrower',
         CHOICES: {
@@ -1014,7 +1033,7 @@ FIELDS = {
             8: {DESCR: 'No co-applicant'},
         }
     },
-    'co-applicant_race-4': {
+    CO_APP_RACE4: {
         DISP_NAME: 'Co-Applicant Race 4',
         DESCR: 'Race of the co-applicant or co-borrower',
         CHOICES: {
@@ -1040,7 +1059,7 @@ FIELDS = {
             8: {DESCR: 'No co-applicant'},
         }
     },
-    'co-applicant_race-5': {
+    CO_APP_RACE5: {
         DISP_NAME: 'Co-Applicant Race 5',
         DESCR: 'Race of the co-applicant or co-borrower',
         CHOICES: {
@@ -1117,7 +1136,7 @@ FIELDS = {
             6: {DESCR: 'Co-applicant selected both male and female'}
         }
     },
-    'applicant_sex_observed': {
+    APP_SEX_OBS: {
         DISP_NAME: 'Applicant Sex Observed',
         DESCR: 'Whether the sex of the applicant or borrower was '
                + 'collected on the basis of visual observation or surname',
@@ -1129,7 +1148,7 @@ FIELDS = {
             3: {DESCR: 'Not applicable'}
         }
     },
-    'co-applicant_sex_observed': {
+    CO_APP_SEX_OBS: {
         DISP_NAME: 'Co-Applicant Sex Observed',
         DESCR: 'Whether the sex of the first co-applicant or co-borrower '
                + 'was collected on the basis of visual '
@@ -1294,7 +1313,7 @@ FIELDS = {
             10: {DESCR: 'Not applicable'},
         }
     },
-    'denial_reason-3': {
+    DENIAL_REASON3: {
         DISP_NAME: 'Denial Reason 3',
         DESCR: 'The principal reason, or reasons, for denial',
         CHOICES: {
@@ -1310,7 +1329,7 @@ FIELDS = {
             10: {DESCR: 'Not applicable'},
         }
     },
-    'denial_reason-4': {
+    DENIAL_REASON4: {
         DISP_NAME: 'Denial Reason 4',
         DESCR: 'The principal reason, or reasons, for denial',
         CHOICES: {
