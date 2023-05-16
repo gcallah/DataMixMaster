@@ -31,12 +31,16 @@ APP_ETHN5 = 'applicant_ethnicity-5'
 CO_APP_ETHN3 = 'co-applicant_ethnicity-3'
 CO_APP_ETHN4 = 'co-applicant_ethnicity-4'
 CO_APP_ETHN5 = 'co-applicant_ethnicity-5'
+APP_ETHN_OBS = 'applicant_ethnicity_observed'
+CO_APP_ETHN_OBS = 'co-applicant_ethnicity_observed'
 APP_RACE3 = 'applicant_race-3'
 APP_RACE4 = 'applicant_race-4'
 APP_RACE5 = 'applicant_race-5'
 CO_APP_RACE3 = 'co-applicant_race-3'
 CO_APP_RACE4 = 'co-applicant_race-4'
 CO_APP_RACE5 = 'co-applicant_race-5'
+APP_RACE_OBS = 'applicant_race_observed'
+CO_APP_RACE_OBS = 'co-applicant_race_observed'
 
 # field characteristics:
 DISP_NAME = 'display_name'
@@ -805,7 +809,7 @@ FIELDS = {
             4: {DESCR: 'Not applicable'}
         }
     },
-    'applicant_ethnicity_observed': {
+    APP_ETHN_OBS: {
         DISP_NAME: 'Applicant Ethnicity Observed',
         DESCR: 'Whether the ethnicity of the applicant or '
                + 'borrower was collected on the basis of visual '
@@ -818,7 +822,7 @@ FIELDS = {
             3: {DESCR: 'Not applicable'}
         }
     },
-    'co-applicant_ethnicity_observed': {
+    CO_APP_ETHN_OBS: {
         DISP_NAME: 'Co-Applicant Ethnicity Observed',
         DESCR: 'Whether the ethnicity of the first '
                + 'co-applicant or co-borrower was collected '
@@ -1087,7 +1091,7 @@ FIELDS = {
             8: {DESCR: 'No co-applicant'},
         }
     },
-    'applicant_race_observed': {
+    APP_RACE_OBS: {
         DISP_NAME: 'Applicant Race Observed',
         DESCR: 'Whether the race of the applicant or borrower was '
                + 'collected on the basis of visual observation or surname',
@@ -1099,7 +1103,7 @@ FIELDS = {
             3: {DESCR: 'Not applicable'}
         }
     },
-    'co-applicant_race_observed': {
+    CO_APP_RACE_OBS: {
         DISP_NAME: 'Co-Applicant Race Observed',
         DESCR: 'Whether the race of the first co-applicant or '
                + 'co-borrower was collected on the basis '
@@ -1235,7 +1239,7 @@ FIELDS = {
             1111: {DESCR: 'Exempt'}
         }
     },
-    'aus-3': {
+    AUS3: {
         DISP_NAME: 'AUS Used 3',
         DESCR: 'The automated underwriting system(s) (AUS) used '
                + 'by the financial institution to evaluate the application',
@@ -1251,7 +1255,7 @@ FIELDS = {
             1111: {DESCR: 'Exempt'}
         }
     },
-    'aus-4': {
+    AUS4: {
         DISP_NAME: 'AUS Used 4',
         DESCR: 'The automated underwriting system(s) (AUS) used by '
                + 'the financial institution to evaluate the application',
@@ -1267,7 +1271,7 @@ FIELDS = {
             1111: {DESCR: 'Exempt'}
         }
     },
-    'aus-5': {
+    AUS5: {
         DISP_NAME: 'AUS Used 5',
         DESCR: 'The automated underwriting system(s) (AUS) used by '
                + 'the financial institution to evaluate the application',

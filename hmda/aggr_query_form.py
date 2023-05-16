@@ -10,7 +10,7 @@ import hmda.state_query_form as sqf
 NAME_LEN = 80
 DESCR_LEN = 255
 
-NATION = 'nation'
+NATIONAL = 'national'
 STATES = 'states'
 FIELDS = 'fields'
 
@@ -24,7 +24,7 @@ AGGR_FORM_FLDS = [
         ff.PARAM_TYPE: ff.QUERY_STR,
     },
     {
-        ff.FLD_NM: NATION,
+        ff.FLD_NM: NATIONAL,
         ff.QSTN: 'Do you want to include national aggregates?',
         ff.CHOICES: ff.BOOL_CHOICES,
         ff.PARAM_TYPE: ff.QUERY_STR,

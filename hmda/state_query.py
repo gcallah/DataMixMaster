@@ -50,12 +50,16 @@ EXCLUDE_FLDS = [
     fldsd.CO_APP_ETHN3,
     fldsd.CO_APP_ETHN4,
     fldsd.CO_APP_ETHN5,
+    fldsd.APP_ETHN_OBS,
+    fldsd.CO_APP_ETHN_OBS,
     fldsd.APP_RACE3,
     fldsd.APP_RACE4,
     fldsd.APP_RACE5,
     fldsd.CO_APP_RACE3,
     fldsd.CO_APP_RACE4,
     fldsd.CO_APP_RACE5,
+    fldsd.APP_RACE_OBS,
+    fldsd.CO_APP_RACE_OBS,
 ]
 
 

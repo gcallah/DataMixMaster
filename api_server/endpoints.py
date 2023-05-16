@@ -1020,7 +1020,7 @@ class HMDAAggrList(Resource):
         if (type(args.get(aqf.STATES, [])) == str):
             args[aqf.STATES] = args[aqf.STATES].split(',')
         aggrs = aq.fetch_aggrs(args.get(aqf.FIELDS, []),
-                               nation=args.get(aqf.NATION, False),
+                               nation=args.get(aqf.NATIONAL, False),
                                states=args.get(aqf.STATES, []))
 
         if aggrs is None:
