@@ -2,7 +2,7 @@ import data.db_connect as dbc
 import hmda.aggr_query as agq
 import hmda.utils.load_aggrs as ldagr
 
-COUNTRY = "country"
+COUNTRY = "Country"
 US = "US"
 
 

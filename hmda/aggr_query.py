@@ -3,6 +3,7 @@ import hmda.state_query_form as sqf
 import hmda.flds_descrs as fldsd
 import hmda.flds_interface as fldsi
 import hmda.utils.load_aggrs as ld_agr
+import hmda.utils.load_nat_aggrs as ld_n_agr
 
 AGGR_COLLECTION = 'aggregates'
 
@@ -82,13 +83,21 @@ def fetch_aggrs(flds: list, nation: bool = True, states: list = None) -> list:
     proj_flds = []
     filters = []
 
+    states_filter = {ld_agr.STATE: {'$exists': False}}
+    national_filter = {ld_n_agr.COUNTRY: {'$exists': False}}
+
     if (len(flds) > 0):
         proj_flds = [ld_agr.STATE, ld_agr.YEAR]
         for field in flds:
             proj_flds.extend(fldsi.get_all_col_hdr(field))
 
     if (states is not None and len(states) > 0):
-        filters = {ld_agr.STATE: {'$in': states}}
+        states_filter = {ld_agr.STATE: {'$in': states}}
+
+    if (nation == 'true' or nation is True):
+        national_filter = {ld_n_agr.COUNTRY: {'$exists': True}}
+
+    filters = {'$or': [national_filter, states_filter]}
 
     return dbc.select(db_nm=dbc.HMDA_DB, collect_nm=AGGR_COLLECTION,
                       filters=filters,
