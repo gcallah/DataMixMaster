@@ -1,5 +1,7 @@
 #!/bin/bash
-. ./common.sh
+export UTILS_DIR="$KOUKOU_HOME/data_utils"
+
+. $UTILS_DIR/common.sh
 
 for collection in ${APICollections[@]}; do
     echo "Backing up $collection"
