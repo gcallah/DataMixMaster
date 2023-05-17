@@ -2,12 +2,9 @@
 
 # Fills cloud test DB with prod data.
 
-DB='test_apiDB'
-CONNECT_STR="mongodb+srv://koukoumongo1.yud9b.mongodb.net/$DB"
-USER=gcallah
+. ./common.sh
 
-BKUP_DIR=bkup
-IMP=/usr/local/bin/mongoimport
+DB='test_apiDB'
 
 # Fill the cloud test database:
 $IMP --db $DB --collection categories --drop --file $BKUP_DIR/categories.json $CONNECT_STR --username $USER --password $MONGO_PASSWD

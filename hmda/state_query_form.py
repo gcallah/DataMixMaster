@@ -16,17 +16,6 @@ import hmda.state_query as sq
 NAME_LEN = 80
 DESCR_LEN = 255
 
-TEST_COUNTIES = {
-    'AL': {
-        '01001': 'Autauga County',
-        '01003': 'Baldwin County',
-    },
-    'AK': {
-        '02013': 'Aleutians East Borough',
-        '02016': 'Aleutians West Census Area',
-    },
-}
-
 
 def get_counties():
     return cnts.fetch_counties_as_state_dict()

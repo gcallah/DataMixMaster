@@ -37,6 +37,11 @@ PARAMS = 'params'
 # sometimes we don't want 'None' as the default in a pick list:
 ALL = 'All'
 
+DISP_NAME = 'display_name'
+DESCR = 'description'
+LOW_VAL = 'low_value'
+HI_VAL = 'high_value'
+
 TEST_FLD = 'test field'
 
 TEST_FLD_DESCRIPS = [

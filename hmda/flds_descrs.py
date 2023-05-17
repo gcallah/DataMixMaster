@@ -1,4 +1,7 @@
-from common.form_filler import CHOICES
+from common.form_filler import (
+    CHOICES, DISP_NAME, DESCR, LOW_VAL, HI_VAL
+)
+
 from data.db_connect import MAX_DB_INT
 
 # Let's match the HMDA field names.
@@ -43,11 +46,7 @@ APP_RACE_OBS = 'applicant_race_observed'
 CO_APP_RACE_OBS = 'co-applicant_race_observed'
 
 # field characteristics:
-DISP_NAME = 'display_name'
 LTV_DISP_NAME = 'LTV'  # To test get_disp_name()
-DESCR = 'description'
-LOW_VAL = 'low_value'
-HI_VAL = 'high_value'
 
 EXEMPT = 'exempt'
 
@@ -56,7 +55,7 @@ TEST_RACE = 'Asian'
 LTV_0_DESCR = 'Under 65%'
 LTV_SAMPLE_VALUE = 67.45
 
-FIELDS = {
+HMDA_FIELDS = {
     YEAR: {
         DISP_NAME: 'Year',
         DESCR: 'The calendar year the data submission covers',

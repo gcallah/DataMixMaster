@@ -1,6 +1,6 @@
 
 """
-Tests for ltv_ranges.py.
+Tests for flds_interface.py.
 """
 
 
@@ -89,7 +89,7 @@ def test_get_high_val_not_range():
 
 
 def test_is_valid_choice():
-    for fld in fldsd.FIELDS:
+    for fld in fldsd.HMDA_FIELDS:
         for choice in fldsi.get_choices(fld):
             assert fldsi.is_valid_choice(fld, choice)
 
