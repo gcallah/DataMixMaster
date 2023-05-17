@@ -113,7 +113,7 @@ def get_choices(flds: dict, fld_nm: str) -> dict:
 
 
 def get_choice(flds: dict, fld_nm: str, choice):
-    return flds[fld_nm][CHOICES][choice]
+    return flds[fld_nm][CHOICES].get(choice, None)
 
 
 def get_choice_descr(flds: dict, fld_nm: str, choice):
