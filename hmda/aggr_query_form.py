@@ -22,6 +22,7 @@ AGGR_FORM_FLDS = [
         ff.MULTI: True,  # user can pick more than one field!
         ff.OPT: True,
         ff.PARAM_TYPE: ff.QUERY_STR,
+        ff.DEFAULT: ff.ALL,
     },
     {
         ff.FLD_NM: NATIONAL,
@@ -35,6 +36,7 @@ AGGR_FORM_FLDS = [
         ff.CHOICES: sqf.get_states(),
         ff.MULTI: True,  # user can pick more than one state!
         ff.PARAM_TYPE: ff.QUERY_STR,
+        ff.DEFAULT: ff.ALL,
         ff.OPT: True,
     },
 ]
