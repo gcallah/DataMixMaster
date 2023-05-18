@@ -1,6 +1,6 @@
 #!/bin/sh
 
-. ./common.sh
+. $KOUKOU_HOME/data_utils/common.sh
 
 # import a collection to a db
 
