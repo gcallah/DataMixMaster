@@ -3,6 +3,7 @@ export PROJ_DIR = $(KOUKOU_HOME)
 export REQ_DIR = $(PROJ_DIR)
 export DASH_DIR = $(PROJ_DIR)/dashboards
 export AFRICA_DIR = $(DASH_DIR)/africa
+export AMI_DIR = $(PROJ_DIR)/ami
 export AQL_DIR = $(PROJ_DIR)/aql
 export API_SERVER_DIR = $(PROJ_DIR)/api_server
 export CSS_DIR = $(PROJ_DIR)/static/css

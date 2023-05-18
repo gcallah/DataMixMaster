@@ -15,7 +15,7 @@ dev_container: Dockerfile  $(REQ_DIR)/requirements-dev.txt
 	docker build -t apimm-dev $(PROJ_DIR)
 
 all_tests: FORCE
-	# cd $(EXCEP_DIR); make tests
+	cd $(AMI_DIR); make tests
 	cd $(AQL_DIR); make tests
 	cd $(API_SERVER_DIR); make tests
 	cd $(CONV_DIR); make tests
