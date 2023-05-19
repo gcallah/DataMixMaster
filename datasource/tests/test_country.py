@@ -5,6 +5,7 @@ import datasource.country as cnt
 TEST_CODE3 = 'iua'
 TEST_CODE2 = 'iu'
 
+
 def test_create_country():
     new_cntry = cnt.Country(TEST_CODE3, 'Test name', TEST_CODE2)
     assert new_cntry.get_id() == TEST_CODE3

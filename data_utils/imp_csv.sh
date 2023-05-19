@@ -21,7 +21,11 @@ if [ $# -gt 3 ]
 then
     COLS_HAVE_TYPES="--columnsHaveTypes"
 fi
-
+DROP=""
+if [ $# -gt 4 ]
+then
+    DROP="--drop"
+fi
 
 echo "Adding $COLLECT to $TARG_DB"
-$IMP --db=$TARG_DB --collection=$COLLECT --type csv --drop --file $IMP_FILE $CONNECT_STR --username $USER --password $MONGO_PASSWD --headerline $COLS_HAVE_TYPES
+$IMP --db=$TARG_DB --collection=$COLLECT --type csv $DROP --file $IMP_FILE $CONNECT_STR --username $USER --password $MONGO_PASSWD --headerline $COLS_HAVE_TYPES

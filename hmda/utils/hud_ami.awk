@@ -1,10 +1,11 @@
 #!/usr/bin/awk -f
 #
 # Process HUD AMI files into a good format for our DB.
+# They move the median income from year-to-year!
 
 BEGIN {
     FS = ","
-    HEADER = "year,state,county_fips,median_income"
+    HEADER = "year.int32(),state.string(),county_fips.string(),median_income.int32()"
     YEAR = ARGV[1]
     delete ARGV  # so awk won't try to open the year as a file
 }
@@ -18,7 +19,7 @@ BEGIN {
 
 # process fips down to 5-digit
 /[0-9]{9}/ {
-    $2 = substr($2, 5)
+    $2 = substr($2, 0, 5)
 }
 
 # eliminate naughty states without county data
@@ -27,5 +28,5 @@ $1 == "CT" || $1 == "ME" || $1 == "MA" || $1 == "NH" || $1 == "RI" || $1 == "VT"
 }
 
 {
-    print YEAR "," $1 "," $2 "," $4
+    print YEAR "," $1 "," $2 "," $7
 }

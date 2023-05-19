@@ -31,6 +31,7 @@ import datasource.data_repos.data_repo as repo
 import datasource.data_repos.country_repo as crepo
 import datasource.dtype as dtyp
 import datasource.url_loader as uldr
+from datasource.repo_obj import RepoObj
 
 RAND_ID_LEN = 12
 # guide number for front end forms:
@@ -208,7 +209,7 @@ GOOD_COL_JSON = {DROP: False,
 DATASOURCE = 'DataSource'
 
 
-class DataSource():
+class DataSource(RepoObj):
     """
     To adequately describe a datasource, we need to know:
         - What is the data format of that source?
@@ -326,7 +327,7 @@ class DataSource():
         keys existence in flds, but just allow the key error to
         be raised.
         """
-        self.flds = {}
+        super().__init__()
         # we might have filled in a field in the child, so:
         for fld in flds:
             if fld not in self.flds:
@@ -350,12 +351,9 @@ class DataSource():
         our data sources, because we are going to put this into the DB, and
         if we happen to have loaded the source's data, THAT should not go in
         the DB!
-        And 'auth_key' is private.
+        And PASS_PHRASE is private.
         """
         return tjs.to_json(self, excludes=[DATA, PASS_PHRASE, OBJ_ID_NM])
-
-    def __getitem__(self, key):
-        return self.flds[key]
 
     def __repr__(self):
         return json.dumps(self.to_json(), indent=4)

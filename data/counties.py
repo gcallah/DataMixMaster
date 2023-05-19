@@ -11,13 +11,15 @@ COUNTY_DOESNT_EXIST = -2
 COUNTY_DB = dbc.GEO_DB
 COUNTY_COLLECT = 'USCounties'
 FIPS_CODE = 'fips_code'
+FIPS_LEN = 5
 COUNTY_NM = 'name'
 STATE = 'state'
+STATE_LEN = 2
 
 TEST_COUNTY = {
     STATE: 'XY',
     COUNTY_NM: 'Xanadu',
-    FIPS_CODE: '99999',
+    FIPS_CODE: '9' * FIPS_LEN,
 }
 
 
