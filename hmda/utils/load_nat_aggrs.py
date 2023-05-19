@@ -1,8 +1,8 @@
 import data.db_connect as dbc
 import hmda.aggr_query as agq
 import hmda.utils.load_aggrs as ldagr
+import hmda.flds_descrs as fldsd
 
-COUNTRY = "Country"
 US = "US"
 
 
@@ -10,9 +10,9 @@ def create_nat_aggrs():
     years = [2018, 2019, 2020, 2021]
     LIMIT = 1000000
     for year in years:
-        yearly_aggregate = {ldagr.YEAR: year, COUNTRY: US}
-        projection = {ldagr.STATE: 0, ldagr.YEAR: 0}
-        filters = {ldagr.STATE: {'$exists': True}, ldagr.YEAR: year}
+        yearly_aggregate = {ldagr.YEAR: year, fldsd.COUNTRY: US}
+        projection = {fldsd.STATE: 0, ldagr.fldsd: 0}
+        filters = {fldsd.STATE: {'$exists': True}, fldsd.YEAR: year}
         docs = dbc.select(db_nm=dbc.HMDA_DB, collect_nm=agq.AGGR_COLLECTION,
                           filters=filters, limit=LIMIT, proj=projection,
                           no_id=True)

@@ -3,9 +3,6 @@ import hmda.aggr_query as agq
 import hmda.flds_interface as flds_int
 import hmda.flds_descrs as fldsd
 
-STATE = 'State'
-YEAR = 'Year'
-
 
 def get_aggr_dict():
     fields = {}
@@ -27,7 +24,7 @@ def create_aggrs():
     with open('state_codes.txt') as file:
         for line in file:
             states.append(line.rstrip())
-    states = ["AZ"]
+    states = ["SD"]
 
     years = [2020, 2021]
     LIMIT = 99999999
@@ -39,7 +36,7 @@ def create_aggrs():
         print(f'Creating aggregate for {state}')
         for year in years:
             print(f'Creating aggregate for {state} in the year {year}')
-            aggr_vals = {YEAR: year, STATE: state}
+            aggr_vals = {fldsd.YEAR: year, fldsd.STATE: state}
 
             # Making sure the aggregate does not already exist in the database
             if (len(dbc.select(db_nm=dbc.HMDA_DB,
