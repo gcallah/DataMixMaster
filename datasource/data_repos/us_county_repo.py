@@ -3,7 +3,7 @@
 Our county data repo.
 """
 
-# import data.counties as cnts
+import data.counties as cnts
 import datasource.county as ct
 import datasource.data_repos.data_repo as repo
 
@@ -17,7 +17,7 @@ counties = None
 class Counties(repo.Repo):
     def __init__(self):
         """
-        Loads all states automatically.
+        Loads all counties automatically.
         """
         super().__init__()
         self.load_all()
@@ -33,7 +33,10 @@ class Counties(repo.Repo):
             super().insert(county.get_id(), county)
 
     def load_all(self):
-        pass
+        print(f'{repo.LOAD_MSG} counties')
+        counties = cnts.fetch_counties()
+        for fips in counties:
+            self.insert(self._new_county(fips, counties[fips]))
 
 
 def load_repos():

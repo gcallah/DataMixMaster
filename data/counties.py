@@ -25,11 +25,18 @@ TEST_COUNTY = {
 
 def fetch_counties():
     """
-    Fetch all counties: returns a list.
+    Fetch all counties: returns a dict keyed by fips
     """
     db_nm = dbc.setup_connection(COUNTY_DB)
-    return dbc.fetch_all(db_nm, COUNTY_COLLECT,
-                         sort=dbc.ASC, sort_fld=COUNTY_NM)
+    county_list = dbc.fetch_all(db_nm, COUNTY_COLLECT,
+                                sort=dbc.ASC, sort_fld=COUNTY_NM)
+    county_dict = {}
+    for county in county_list:
+        county_dict[county[FIPS_CODE]] = {
+            STATE: county[STATE],
+            COUNTY_NM: county[COUNTY_NM],
+        }
+    return county_dict
 
 
 def fetch_counties_as_state_dict():
@@ -70,8 +77,8 @@ def main():
     Run this as a program to see the output formats!
     """
     print("Interactive test of county data module.")
-    # print(f'{fetch_counties()=}')
-    print(f'{fetch_counties_as_state_dict()=}')
+    print(f'{fetch_counties()=}')
+    # print(f'{fetch_counties_as_state_dict()=}')
 
 
 if __name__ == '__main__':

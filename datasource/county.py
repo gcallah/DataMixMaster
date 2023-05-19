@@ -11,7 +11,7 @@ from datasource.repo_obj import RepoObj
 
 
 class County(RepoObj):
-    def __init__(self, name: str, state: str, fips: str):
+    def __init__(self, fips: str, name: str, state: str):
         """
         """
         super().__init__()
