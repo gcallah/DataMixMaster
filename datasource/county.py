@@ -23,6 +23,10 @@ class County(RepoObj):
         self.flds[FIPS_CODE] = fips
         self.flds[COUNTY_NM] = name
 
+    def __str__(self):
+        return (f'{self.flds[FIPS_CODE]}: '
+                + f'{self.flds[COUNTY_NM]}, {self.flds[STATE]}')
+
     def get_id(self):
         return self.flds[FIPS_CODE]
 

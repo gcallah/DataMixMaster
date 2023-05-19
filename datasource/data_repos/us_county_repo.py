@@ -20,10 +20,11 @@ class Counties(repo.Repo):
         Loads all counties automatically.
         """
         super().__init__()
+        self.counties_by_state = {}
         self.load_all()
 
     def _new_county(self, doc_id, doc):
-        return ct.County(doc_id, doc)
+        return ct.County(doc_id, doc[ct.COUNTY_NM], doc[ct.STATE])
 
     def insert(self, county):
         if not isinstance(county, ct.County):
@@ -34,9 +35,13 @@ class Counties(repo.Repo):
 
     def load_all(self):
         print(f'{repo.LOAD_MSG} counties')
+        self.counties_by_state = cnts.fetch_counties_by_state()
         counties = cnts.fetch_counties()
         for fips in counties:
             self.insert(self._new_county(fips, counties[fips]))
+
+    def get_counties_by_state(self):
+        return self.counties_by_state
 
 
 def load_repos():
@@ -46,6 +51,7 @@ def load_repos():
     global counties
     if not counties:
         counties = Counties()
+    return counties
 
 
 def clear_repos():
@@ -64,6 +70,21 @@ def county_exists(fips_code):
     return fips_code in counties
 
 
+def fetch_counties_by_state():
+    if not counties:
+        load_repos()
+    return counties.get_counties_by_state()
+
+
+def fetch_county(fips_code):
+    """
+    alt_repo just used for testing
+    """
+    if not counties:
+        load_repos()
+    return counties.get_doc(fips_code)
+
+
 def fetch_counties(fmt=DICT):
     if not counties:
         load_repos()
@@ -75,7 +96,10 @@ def fetch_counties(fmt=DICT):
 
 def main():
     print("Interactive test of county repo load.")
-    print(f'{fetch_counties()=}')
+    fetch_counties()
+    county = fetch_county("16001")
+    print(str(county))
+    print(fetch_counties_by_state())
 
 
 if __name__ == '__main__':

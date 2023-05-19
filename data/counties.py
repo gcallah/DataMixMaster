@@ -39,16 +39,17 @@ def fetch_counties():
     return county_dict
 
 
-def fetch_counties_as_state_dict():
+def fetch_counties_by_state():
     """
     This will return a dictionary of counties organized by state.
     """
     state_dict = {}
-    for county in fetch_counties():
+    counties = fetch_counties()
+    for fips in counties:
         this_county = {
-            county[FIPS_CODE]: county[COUNTY_NM]
+            fips: counties[fips][COUNTY_NM]
         }
-        this_state = county[STATE]
+        this_state = counties[fips][STATE]
         if this_state not in state_dict:
             state_dict[this_state] = this_county
         else:
@@ -78,7 +79,7 @@ def main():
     """
     print("Interactive test of county data module.")
     print(f'{fetch_counties()=}')
-    # print(f'{fetch_counties_as_state_dict()=}')
+    print(f'{fetch_counties_by_state()=}')
 
 
 if __name__ == '__main__':

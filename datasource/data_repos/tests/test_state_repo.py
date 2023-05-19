@@ -20,7 +20,7 @@ def test_good_state_insert():
 
 def test_bad_state_insert():
     with pytest.raises(TypeError):
-        # anything inserted besides a Country should fail!
+        # anything inserted besides a State should fail!
         TEST_STATE_REPO.insert(7)
 
 
