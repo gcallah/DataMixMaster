@@ -204,7 +204,8 @@ def _asmbl_sort_cond(sort=NO_SORT, sort_fld='_id'):
     return sort_cond
 
 
-def fetch_all(db_nm, collect_nm, sort=NO_SORT, sort_fld='_id'):
+def fetch_all(db_nm, collect_nm, sort=NO_SORT, sort_fld='_id',
+              no_id=False):
     """
     Returns all docs from a collection.
     `sort` can be DESC, NO_SORT, or ASC.
@@ -212,7 +213,10 @@ def fetch_all(db_nm, collect_nm, sort=NO_SORT, sort_fld='_id'):
     all_docs = []
     sort_cond = _asmbl_sort_cond(sort=sort, sort_fld=sort_fld)
     for doc in client[db_nm][collect_nm].find(sort=sort_cond).limit(DOC_LIMIT):
-        all_docs.append(json.loads(bsutil.dumps(doc)))
+        rec = to_json(doc)
+        if no_id:
+            del rec[DB_ID]
+        all_docs.append(rec)
     return all_docs
 
 
@@ -226,7 +230,7 @@ def select(db_nm, collect_nm, filters={}, sort=NO_SORT, sort_fld='_id',
     sort_cond = _asmbl_sort_cond(sort=sort, sort_fld=sort_fld)
     for doc in client[db_nm][collect_nm].find(filters, sort=sort_cond,
                                               projection=proj).limit(limit):
-        rec = json.loads(bsutil.dumps(doc))
+        rec = to_json(doc)
         if no_id:
             del rec[DB_ID]
         if exclude_flds:

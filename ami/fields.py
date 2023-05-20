@@ -7,14 +7,7 @@ YEAR = 'year'
 YEAR_DISP_NM = 'Year'
 FIPS = 'fips'
 STATE = 'state'
-COUNTY = 'county'
-AMI = 'ami'
-VERY_LOW = 'very_low'
-LOW = 'low'
-HP_ELIG = 'hp_elig'
-PREV_YEAR_AMI = 'prev_year_ami'
-CHANGE_FROM_PREV_YEAR = 'change_from_prev_year'
-TOTAL_TRACTS = 'total_tracts'
+AMI = 'median_income'
 
 SAMPLE_YEAR = 2022
 
@@ -38,39 +31,11 @@ AMI_FIELDS = {
         DISP_NAME: 'State',
         DESCR: 'The state the county is in',
     },
-    COUNTY: {
-        DISP_NAME: 'County',
-        DESCR: 'The county name',
-    },
     AMI: {
         DISP_NAME: 'Area Median Income',
         DESCR: 'Area median income is the midpoint of an area’s income '
                + 'distribution. It is calculated annually by the Dept. '
                + 'of Housing and Urban Development. ',
-    },
-    VERY_LOW: {
-        DISP_NAME: 'Very Low Income',
-        DESCR: 'Very Low Income (at or below 50% of AMI)',
-    },
-    LOW: {
-        DISP_NAME: 'Low Income',
-        DESCR: 'Low Income (at or below 80% of AMI)',
-    },
-    HP_ELIG: {
-        DISP_NAME: 'Low Income',
-        DESCR: '',
-    },
-    PREV_YEAR_AMI: {
-        DISP_NAME: "Previous Year's AMI",
-        DESCR: '',
-    },
-    CHANGE_FROM_PREV_YEAR: {
-        DISP_NAME: 'Change from Previous Year',
-        DESCR: '',
-    },
-    TOTAL_TRACTS: {
-        DISP_NAME: 'Total Tracts',
-        DESCR: '',
     },
 }
 
