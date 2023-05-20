@@ -1,6 +1,6 @@
 import pytest
 
-import ami.ami_db as ami
+import ami.ami_query as ami
 
 TEST_YEAR = 2018
 TEST_FIPS = '99999'

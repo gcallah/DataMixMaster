@@ -4,7 +4,7 @@ This module provides the HMDA state query form.
 
 import common.form_filler as ff
 
-import data.counties as cnts
+import datasource.data_repos.us_county_repo as uscrepo
 
 import datasource.data_repos.state_repo as srepo
 
@@ -16,7 +16,7 @@ DESCR_LEN = 255
 
 
 def get_counties():
-    return cnts.fetch_counties_as_state_dict()
+    return uscrepo.fetch_counties_by_state()
 
 
 def get_states():
@@ -32,11 +32,11 @@ AMI_FORM_FLDS = [
         ff.QSTN: 'State:',
         ff.CHOICES: get_states(),
         ff.MULTI: True,  # user can pick more than one field!
-        ff.PARAM_TYPE: ff.PATH,
+        ff.PARAM_TYPE: None,
         ff.DEFAULT: ff.ALL,
         ff.SUBFIELDS: [
             {
-                ff.FLD_NM: flds.COUNTY,
+                ff.FLD_NM: flds.FIPS,
                 ff.QSTN: 'County:',
                 ff.CHOICES: get_counties(),
                 ff.MULTI: True,  # user can pick more than one field!
@@ -56,15 +56,15 @@ AMI_FORM_FLDS = [
 ]
 
 
-def get_form():
+def get_form() -> list:
     return AMI_FORM_FLDS
 
 
-def get_fld_names():
+def get_fld_names() -> list:
     return ff.get_fld_names(AMI_FORM_FLDS)
 
 
-def get_query_fld_names():
+def get_query_fld_names() -> list:
     return ff.get_query_fld_names(AMI_FORM_FLDS)
 
 
