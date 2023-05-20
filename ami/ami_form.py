@@ -32,7 +32,7 @@ AMI_FORM_FLDS = [
         ff.QSTN: 'State:',
         ff.CHOICES: get_states(),
         ff.MULTI: True,  # user can pick more than one field!
-        ff.PARAM_TYPE: None,
+        ff.PARAM_TYPE: ff.QUERY_STR,
         ff.DEFAULT: ff.ALL,
         ff.SUBFIELDS: [
             {
@@ -50,7 +50,7 @@ AMI_FORM_FLDS = [
         ff.QSTN: 'Year:',
         ff.CHOICES: flds.get_choices(flds.YEAR),
         ff.MULTI: True,  # user can pick more than one field!
-        ff.PARAM_TYPE: ff.PATH,
+        ff.PARAM_TYPE: ff.QUERY_STR,
         ff.DEFAULT: ff.ALL,
     },
 ]
@@ -58,6 +58,10 @@ AMI_FORM_FLDS = [
 
 def get_form() -> list:
     return AMI_FORM_FLDS
+
+
+def get_form_descr():
+    return ff.get_form_descr(AMI_FORM_FLDS)
 
 
 def get_fld_names() -> list:
@@ -70,6 +74,7 @@ def get_query_fld_names() -> list:
 
 def main():
     print(f'Form: {get_form()=}')
+    print(f'Form: {get_form_descr()=}')
     print(f'Field names: {get_fld_names()=}')
 
 

@@ -12,18 +12,13 @@ import csv
 import random
 from io import StringIO
 
-import werkzeug.exceptions as wz
-
 from unittest.mock import patch
 import pytest
 from flask import Request
 
-from common.api_consts import API_SUBSET
 from common.constants import DB_ID_LEN
 import common.time_fmts as tfmt
 
-import data.apis as apis
-from data.db_connect import DB_ID_LEN
 import data.freq as frq
 import data.reports as rpts
 import data.servers as svr
@@ -37,11 +32,11 @@ from hmda.aggr_query import TEST_AGGRS
 
 from report.data_set import TEST_DS1
 from report.rpt_params import API_IDS, START_DATE, END_DATE
-KOUKOU_API = 'CSVURL1576134195'
 
 import api_server.endpoints as ep
 import user_auth as ua
 
+KOUKOU_API = 'CSVURL1576134195'
 TEST_CLIENT = ep.app.test_client()
 
 CI = 'CI'  # determine if we are on the CICD server
@@ -133,6 +128,25 @@ def test_endpoints_map():
     assert isinstance(resp_json[ep.EP_MAP_KEY], dict)
 
 
+@patch('ami.ami_form.get_form', return_value=[])
+def test_get_ami_form(mock_get_form):
+    resp = TEST_CLIENT.get(f'{ep.AMI_FORM_W_NS}')
+    assert resp.status_code == OK
+
+
+def test_get_ami_fields():
+    resp = TEST_CLIENT.get(f'{ep.AMI_FIELDS_W_NS}')
+    assert resp.status_code == OK
+    assert isinstance(resp.json[ep.AMI_FIELDS], dict)
+
+
+@patch('ami.ami_query.fetch_amis', return_value=[])
+def test_get_ami_list(mock_fetch_amis):
+    resp = TEST_CLIENT.get(f'{ep.AMI_LIST_W_NS}')
+    assert resp.status_code == OK
+    assert isinstance(resp.json[ep.AMIS], list)
+
+
 SOME_CSV = 'Year,Value\n2021,19'
 
 
@@ -149,7 +163,7 @@ def test_get_dmm_data_bad_series(mock_fetch_time_series):
 
 
 def test_get_hmda_field_list():
-    resp = TEST_CLIENT.get(f'{ep.HMDA_FIELDS_LIST_W_NS}')
+    resp = TEST_CLIENT.get(f'{ep.HMDA_FIELDS_W_NS}')
     assert resp.status_code == OK
     assert isinstance(resp.json[ep.HMDA_FIELDS], dict)
 

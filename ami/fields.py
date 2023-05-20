@@ -40,6 +40,10 @@ AMI_FIELDS = {
 }
 
 
+def get_flds() -> dict:
+    return AMI_FIELDS
+
+
 def get_fld_names() -> list:
     return cflds.get_fld_names(AMI_FIELDS)
 

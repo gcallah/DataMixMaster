@@ -55,9 +55,9 @@ import hmda.state_query_form as sqf
 import hmda.aggr_query as aq
 import hmda.aggr_query_form as aqf
 
-# import ami.fields as amiflds
+import ami.fields as amiflds
 import ami.ami_form as aform
-# import ami.ami_query as amiq
+import ami.ami_query as amiq
 
 import report.data_set as ds
 import report.rpt as rpt
@@ -234,8 +234,10 @@ HMDA_STATE_FORM_W_NS = f'/{HMDA_DATA}/{STATE}/{FORM}'
 HMDA_STATE_LIST_W_NS = f'/{HMDA_DATA}/{STATE}/{LIST}'
 HMDA_AGGR_FORM_W_NS = f'/{HMDA_DATA}/{AGGR}/{FORM}'
 HMDA_AGGR_LIST_W_NS = f'/{HMDA_DATA}/{AGGR}/{LIST}'
-HMDA_FIELDS_LIST_W_NS = f'/{HMDA_DATA}/{FIELDS}/{LIST}'
+HMDA_FIELDS_W_NS = f'/{HMDA_DATA}/{FIELDS}'
 AMI_FORM_W_NS = f'/{DMM_DATA}/{AMI}/{FORM}'
+AMI_FIELDS_W_NS = f'/{DMM_DATA}/{AMI}/{FIELDS}'
+AMI_LIST_W_NS = f'/{DMM_DATA}/{AMI}/{LIST}'
 
 # For the frontend:
 ENDPOINTS_MAP = {
@@ -247,6 +249,8 @@ ENDPOINTS_MAP = {
     'AddAPI-form': API_FORM_W_NS,
     'AddAPI-form-list': API_FORM_LIST_W_NS,
     'AMIForm': AMI_FORM_W_NS,
+    'AMIFields': AMI_FIELDS_W_NS,
+    'AMIList': AMI_LIST_W_NS,
     'Categories': CATS_W_NS,
     'Countries': COUNTRIES_W_NS,
     'CreateAPI': ADD_API_W_NS,
@@ -255,7 +259,7 @@ ENDPOINTS_MAP = {
     'DeleteReport': DELETE_RPT_W_NS,
     'HMDAAggrForm': HMDA_AGGR_FORM_W_NS,
     'HMDAAggrQuery': HMDA_AGGR_LIST_W_NS,
-    'HMDAFieldsList': HMDA_FIELDS_LIST_W_NS,
+    'HMDAFieldsList': HMDA_FIELDS_W_NS,
     'HMDAStateForm': HMDA_STATE_FORM_W_NS,
     'HMDAStateQuery': HMDA_STATE_LIST_W_NS,
     'Login': LOGIN_W_NS,
@@ -989,20 +993,62 @@ class DMMData(Resource):
         return resp
 
 
+AMI_FIELDS = 'AMI fields'
+
+
+@dmm_data.route(f'/{AMI}/{FIELDS}')
+class AmiFields(Resource):
+    """
+    Get the AMI fields.
+    """
+    def get(self):
+        """
+        Get the AMI fields.
+        """
+        fields = amiflds.get_flds()
+        return {AMI_FIELDS: fields}
+
+
 AMI_FORM = 'AMI form'
 
 
 @dmm_data.route(f'/{AMI}/{FORM}')
 class AmiForm(Resource):
     """
-    Get the form for querying the AMI aggregate data.
+    Get the form for querying the AMI data.
     """
     def get(self):
         """
-        Get the form for querying the AMI aggregate data.
+        Get the form for querying the AMI data.
         """
         form = aform.get_form()
         return {AMI_FORM: form}
+
+
+AMIS = 'Area Median Incomes'
+
+
+@dmm_data.route(f'/{AMI}/{LIST}')
+class AMIList(Resource):
+    """
+    This endpoint lists AMI data.
+    """
+
+    @api.response(HTTPStatus.OK, 'Success')
+    @api.response(HTTPStatus.NOT_FOUND, 'Data not found')
+    @api.doc(params=aform.get_form_descr())
+    def get(self):
+        """
+        Returns loan data as a list.
+        """
+        args = acmn.get_args_from_req(request)
+        try:
+            amis = amiq.fetch_amis(params=args)
+            if amis is None:
+                raise wz.NotFound(f'No data for: {args}')
+        except ValueError as e:
+            raise wz.BadRequest(f'Bad param: {str(e)}')
+        return {AMIS: amis}
 
 
 HMDA_AGGR_FORM = 'HMDA aggregate form'
@@ -1054,8 +1100,8 @@ class HMDAAggrList(Resource):
 HMDA_FIELDS = 'HMDA fields'
 
 
-@hmda_data.route(f'/{FIELDS}/{LIST}')
-class HMDAFieldsList(Resource):
+@hmda_data.route(f'/{FIELDS}')
+class HMDAFields(Resource):
     """
     List of HMDA fields with descriptions of values.
     """

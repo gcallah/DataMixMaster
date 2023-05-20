@@ -30,13 +30,16 @@ def fetch_ami(year: int, fips: str):
         return rec.get(AMI, None)
 
 
-def fetch_amis():
+def fetch_amis(params={}):
     """
     Fetch all AMIs: returns a list.
     """
     db_nm = dbc.setup_connection(AMI_DB)
-    return dbc.fetch_all(db_nm, AMI_COLLECT, no_id=True,
-                         sort=dbc.ASC, sort_fld=FIPS)
+    if YEAR in params:
+        params[YEAR] = int(params[YEAR])
+    return dbc.select(db_nm, AMI_COLLECT, no_id=True,
+                      filters=params,
+                      sort=dbc.ASC, sort_fld=FIPS)
 
 
 def create_ami(year: int, fips: str, state: str, ami: int):
