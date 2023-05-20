@@ -49,11 +49,15 @@ import datasource.data_repos.country_repo as crepo
 import datasource.data_repos.state_repo as srepo
 import datasource.missing_data as md
 
-import hmda.flds_interface as flds
+import hmda.flds_interface as hmdaflds
 import hmda.state_query as sq
 import hmda.state_query_form as sqf
 import hmda.aggr_query as aq
 import hmda.aggr_query_form as aqf
+
+# import ami.fields as amiflds
+import ami.ami_form as aform
+# import ami.ami_query as amiq
 
 import report.data_set as ds
 import report.rpt as rpt
@@ -143,6 +147,7 @@ KEY_TYPES = 'KeyTypes'
 DOMAINS = 'Domains'
 MDATA_EP = 'MissingData'
 SERVERS = 'Servers'
+AMI = 'AMI'
 
 HELLO = '/hello'
 CHECKOUT_SESSION = f'/checkout_session/{CREATE}'
@@ -230,6 +235,7 @@ HMDA_STATE_LIST_W_NS = f'/{HMDA_DATA}/{STATE}/{LIST}'
 HMDA_AGGR_FORM_W_NS = f'/{HMDA_DATA}/{AGGR}/{FORM}'
 HMDA_AGGR_LIST_W_NS = f'/{HMDA_DATA}/{AGGR}/{LIST}'
 HMDA_FIELDS_LIST_W_NS = f'/{HMDA_DATA}/{FIELDS}/{LIST}'
+AMI_FORM_W_NS = f'/{DMM_DATA}/{AMI}/{FORM}'
 
 # For the frontend:
 ENDPOINTS_MAP = {
@@ -240,6 +246,7 @@ ENDPOINTS_MAP = {
     'AddRecip': ADD_RECIP_W_NS,
     'AddAPI-form': API_FORM_W_NS,
     'AddAPI-form-list': API_FORM_LIST_W_NS,
+    'AMIForm': AMI_FORM_W_NS,
     'Categories': CATS_W_NS,
     'Countries': COUNTRIES_W_NS,
     'CreateAPI': ADD_API_W_NS,
@@ -982,6 +989,22 @@ class DMMData(Resource):
         return resp
 
 
+AMI_FORM = 'AMI form'
+
+
+@dmm_data.route(f'/{AMI}/{FORM}')
+class AmiForm(Resource):
+    """
+    Get the form for querying the AMI aggregate data.
+    """
+    def get(self):
+        """
+        Get the form for querying the AMI aggregate data.
+        """
+        form = aform.get_form()
+        return {AMI_FORM: form}
+
+
 HMDA_AGGR_FORM = 'HMDA aggregate form'
 
 
@@ -1041,7 +1064,7 @@ class HMDAFieldsList(Resource):
         """
         Returns HMDA fields.
         """
-        return {HMDA_FIELDS: flds.get_flds()}
+        return {HMDA_FIELDS: hmdaflds.get_flds()}
 
 
 HMDA_STATE_FORM = 'HMDA state form'
@@ -1061,7 +1084,7 @@ class HMDAStateForm(Resource):
 
 
 MORTGAGES = 'Mortgages'
-HMDA_FETCH_LIMIT = 2000
+HMDA_FETCH_LIMIT = 4000
 
 
 @hmda_data.route(f'/{STATE}/{LIST}/<state_code>/<year>')
