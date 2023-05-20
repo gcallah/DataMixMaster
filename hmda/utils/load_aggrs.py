@@ -26,7 +26,7 @@ def create_aggrs():
             states.append(line.rstrip())
 
     years = [2018, 2019, 2020, 2021]
-    states = ['AL']
+    states = ['AK']
     LIMIT = 99999999
 
     fields_dict = get_aggr_dict()
@@ -48,9 +48,11 @@ def create_aggrs():
 
             aggr_vals.update(fields_dict)
 
+            proj = agq.get_aggr_flds()
+
             client = dbc.connectDB()
             docs = client[dbc.HMDA_DB][state].find(
-                    {fldsd.YEAR: year}).limit(LIMIT)
+                    {fldsd.YEAR: year}, projection=proj).limit(LIMIT)
 
             for doc in docs:
                 for fld_nm in agq.get_aggr_flds():
