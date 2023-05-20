@@ -1,5 +1,3 @@
-#!/usr/bin/python3
-
 import data.db_connect as dbc
 import hmda.aggr_query as agq
 import hmda.flds_interface as flds_int
@@ -26,9 +24,9 @@ def create_aggrs():
     with open('state_codes.txt') as file:
         for line in file:
             states.append(line.rstrip())
-    states = ["FL"]
 
     years = [2018, 2019, 2020, 2021]
+    states = ['AL']
     LIMIT = 99999999
 
     fields_dict = get_aggr_dict()
@@ -49,8 +47,10 @@ def create_aggrs():
                 return False
 
             aggr_vals.update(fields_dict)
-            docs = dbc.select(db_nm=dbc.HMDA_DB, collect_nm=state,
-                              filters={fldsd.YEAR: year}, limit=LIMIT)
+
+            client = dbc.connectDB()
+            docs = client[dbc.HMDA_DB][state].find(
+                    {fldsd.YEAR: year}).limit(LIMIT)
 
             for doc in docs:
                 for fld_nm in agq.get_aggr_flds():
