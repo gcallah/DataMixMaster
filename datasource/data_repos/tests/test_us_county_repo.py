@@ -12,7 +12,8 @@ import datasource.data_repos.us_county_repo as crepo
 crepo.load_repos()
 TEST_CODE = '9' * ct.FIPS_LEN
 TEST_STATE = 'CT'
-TEST_COUNTY = ct.County(TEST_CODE, 'Some God-forsaken county', TEST_STATE)
+TEST_NAME = 'Some God-forsaken county'
+TEST_COUNTY = ct.County(TEST_CODE, TEST_NAME, TEST_STATE)
 TEST_STATE2 = 'DC'
 
 
@@ -25,6 +26,14 @@ def temp_county():
 
 def test_fetch_county(temp_county):
     assert crepo.fetch_county(TEST_CODE) is not None
+
+
+def test_get_county_nm(temp_county):
+    assert crepo.get_county_nm(TEST_CODE) == TEST_NAME
+
+
+def test_get_county_nm_not_there():
+    assert crepo.get_county_nm('88888') is None
 
 
 def test_good_county_insert():

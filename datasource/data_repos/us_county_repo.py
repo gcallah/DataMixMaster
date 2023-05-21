@@ -66,8 +66,8 @@ def repos_are_loaded():
         return counties.is_loaded()
 
 
-def county_exists(fips_code):
-    return fips_code in counties
+def county_exists(fips: str):
+    return fips in counties
 
 
 def fetch_counties_by_state():
@@ -76,13 +76,18 @@ def fetch_counties_by_state():
     return counties.get_counties_by_state()
 
 
-def fetch_county(fips_code):
-    """
-    alt_repo just used for testing
-    """
+def fetch_county(fips: str):
     if not counties:
         load_repos()
-    return counties.get_doc(fips_code)
+    return counties.get_doc(fips)
+
+
+def get_county_nm(fips: str):
+    county = fetch_county(fips)
+    if county:
+        return county[cnts.COUNTY_NM]
+    else:
+        return None
 
 
 def fetch_counties(fmt=DICT):
