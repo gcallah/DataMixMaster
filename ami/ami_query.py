@@ -4,8 +4,10 @@ Interface to the Area Median Income data store.
 """
 
 import data.db_connect as dbc
-from ami.fields import (  # noqa F401
-    YEAR, FIPS, AMI, STATE
+from datasource.data_repos.us_county_repo import get_county_nm
+
+from ami.fields import (
+    YEAR, FIPS, AMI, STATE, COUNTY_NM,
 )
 
 AMI_DB = dbc.HMDA_DB
@@ -33,13 +35,18 @@ def fetch_ami(year: int, fips: str):
 def fetch_amis(params={}):
     """
     Fetch all AMIs: returns a list.
+    One day we might look to do this without a loop to get county names, but
+    that only adds a constant factor and there are only ~3000 rows.
     """
     db_nm = dbc.setup_connection(AMI_DB)
     if YEAR in params:
         params[YEAR] = int(params[YEAR])
-    return dbc.select(db_nm, AMI_COLLECT, no_id=True,
+    amis = dbc.select(db_nm, AMI_COLLECT, no_id=True,
                       filters=params,
                       sort=dbc.ASC, sort_fld=FIPS)
+    for ami in amis:
+        ami[COUNTY_NM] = get_county_nm(ami[FIPS])
+    return amis
 
 
 def create_ami(year: int, fips: str, state: str, ami: int):

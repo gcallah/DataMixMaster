@@ -3,6 +3,8 @@ from common.form_filler import (
 )
 import common.fields as cflds
 
+from data.counties import COUNTY_NM
+
 YEAR = 'year'
 YEAR_DISP_NM = 'Year'
 FIPS = 'fips'
@@ -26,6 +28,10 @@ AMI_FIELDS = {
     FIPS: {
         DISP_NAME: 'FIPS',
         DESCR: 'FIPS code for the county',
+    },
+    COUNTY_NM: {
+        DISP_NAME: 'County',
+        DESCR: 'The name of the county',
     },
     STATE: {
         DISP_NAME: 'State',
