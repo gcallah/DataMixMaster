@@ -45,6 +45,7 @@ CO_APP_RACE4 = 'co-applicant_race-4'
 CO_APP_RACE5 = 'co-applicant_race-5'
 APP_RACE_OBS = 'applicant_race_observed'
 CO_APP_RACE_OBS = 'co-applicant_race_observed'
+INC_DIV_AMI = 'income_div_ami'
 
 # field characteristics:
 LTV_DISP_NAME = 'LTV'  # To test get_disp_name()
