@@ -220,16 +220,25 @@ def fetch_all(db_nm, collect_nm, sort=NO_SORT, sort_fld='_id',
     return all_docs
 
 
+def select_cursor(db_nm, collect_nm, filters={}, sort=NO_SORT,
+                  sort_fld='_id', proj=NO_PROJ, limit=MAX_DB_INT):
+    """
+    A select that directly returns the mongo cursor.
+    """
+    sort_cond = _asmbl_sort_cond(sort=sort, sort_fld=sort_fld)
+    return client[db_nm][collect_nm].find(filters, sort=sort_cond,
+                                          projection=proj).limit(limit)
+
+
 def select(db_nm, collect_nm, filters={}, sort=NO_SORT, sort_fld='_id',
            proj=NO_PROJ, limit=DOC_LIMIT, no_id=False, exclude_flds=None):
     """
     Select records from a collection matching filters.
     """
-    print(f'{filters=}')
     selected_docs = []
-    sort_cond = _asmbl_sort_cond(sort=sort, sort_fld=sort_fld)
-    for doc in client[db_nm][collect_nm].find(filters, sort=sort_cond,
-                                              projection=proj).limit(limit):
+    cursor = select_cursor(db_nm, collect_nm, filters=filters, sort=sort,
+                           proj=proj, limit=limit)
+    for doc in cursor:
         rec = to_json(doc)
         if no_id:
             del rec[DB_ID]

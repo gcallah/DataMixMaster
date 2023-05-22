@@ -4,6 +4,8 @@ This module tests our code for managing API categories.
 import random
 import pytest
 
+import pymongo
+
 import data.db_connect as dbc
 
 TEST_DB = 'test_db'
@@ -122,6 +124,16 @@ def test_update_doc(a_doc):
     recs = dbc.select(TEST_DB, TEST_COLLECT,
                       filters={DEF_FLD: unique_val, LIST_FLD: ['something']})
     assert len(recs) == 1
+
+
+def test_select_cursor_no_filter(some_docs):
+    """
+    This should return all records in a collection.
+    We test with >= since someone may have left other docs
+    in our test_db.
+    """
+    cursor = dbc.select_cursor(TEST_DB, TEST_COLLECT, filters={})
+    assert isinstance(cursor, pymongo.cursor.Cursor)
 
 
 def test_select_no_filter(some_docs):
