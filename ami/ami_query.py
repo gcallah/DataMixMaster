@@ -24,8 +24,10 @@ def get_ami(year: int, fips: str):
     record based on just the combo.
     """
     db_nm = dbc.setup_connection(AMI_DB)
+    print(f'{db_nm=}, {YEAR=}')
     rec = dbc.fetch_one(db_nm, AMI_COLLECT,
                         filters={YEAR: year, FIPS: fips})
+    print(f'{rec=}')
     if rec is None:
         return None
     else:
