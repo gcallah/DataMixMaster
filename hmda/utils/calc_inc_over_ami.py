@@ -13,7 +13,7 @@ import hmda.flds_interface as fldsi
 import hmda.flds_descrs as fldsd
 
 MAND_ARGS = 2
-USAGE = 'calc_inc_over_ami [year] [state]'
+USAGE = 'calc_inc_over_ami [state] [year]'
 STATE_ARG = 1
 YEAR_ARG = 2
 YEAR_LEN = 4
