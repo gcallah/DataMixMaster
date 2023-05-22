@@ -50,7 +50,6 @@ def create_aggrs():
 
             proj = agq.get_aggr_flds()
 
-            client = dbc.connectDB()
             docs = client[dbc.HMDA_DB][state].find(
                     {fldsd.YEAR: year}, projection=proj).limit(LIMIT)
 
