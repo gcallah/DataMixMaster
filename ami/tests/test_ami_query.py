@@ -15,8 +15,8 @@ def temp_ami():
     ami.del_ami(TEST_YEAR, TEST_FIPS)
 
 
-def test_fetch_ami(temp_ami):
-    assert ami.fetch_ami(TEST_YEAR, TEST_FIPS) == TEST_AMI
+def test_get_ami(temp_ami):
+    assert ami.get_ami(TEST_YEAR, TEST_FIPS) == TEST_AMI
 
 
 def test_fetch_amis(temp_ami):

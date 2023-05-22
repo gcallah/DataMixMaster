@@ -18,7 +18,7 @@ AMI_EXISTS = -1
 AMI_DOESNT_EXIST = -2
 
 
-def fetch_ami(year: int, fips: str):
+def get_ami(year: int, fips: str):
     """
     year/fips must be unique in our db, so we can fetch a unique
     record based on just the combo.
@@ -29,7 +29,8 @@ def fetch_ami(year: int, fips: str):
     if rec is None:
         return None
     else:
-        return rec.get(AMI, None)
+        ret = rec.get(AMI, None)
+        return ret
 
 
 def fetch_amis(params={}):
@@ -90,7 +91,7 @@ def ami_exists(year: int, fips: str):
     Is a AMI with this fips already in the AMI DB?
     Returns True if so, else False.
     """
-    return fetch_ami(year, fips) is not None
+    return get_ami(year, fips) is not None
 
 
 def main():
@@ -98,7 +99,7 @@ def main():
     Interactive test for ami data interface.
     """
     print(fetch_amis())
-    print(f'{fetch_ami(2018, "78030")=}')
+    print(f'{get_ami(2018, "78030")=}')
 
 
 if __name__ == '__main__':

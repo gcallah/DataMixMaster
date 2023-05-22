@@ -61,6 +61,8 @@ def repos_are_loaded():
 
 
 def state_exists(state_abbrev):
+    if not states:
+        load_repos()
     return state_abbrev in states
 
 
