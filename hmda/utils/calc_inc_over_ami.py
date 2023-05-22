@@ -30,7 +30,12 @@ def get_fips(rec):
 
 
 def get_ami(year, fips):
+    print(f'getting ami')
     return aqry.get_ami(year, str(fips))
+
+
+def inc_filter(income):
+    return {'fldsd.INCOME': income}
 
 
 def calc(year: int, state: str):
@@ -38,14 +43,19 @@ def calc(year: int, state: str):
     Calcs income / AMI for all HMDA data.
     """
     db_nm = dbc.setup_connection(dbc.HMDA_DB)
-    recs = dbc.select(db_nm, state,
-                      filters={fldsd.YEAR: year})
+    recs = dbc.select_cursor(db_nm, state,
+                             filters={fldsd.YEAR: year})
+    print(f'{recs=}')
     i = 0
     for rec in recs:
         i += 1
         income = get_income(rec) * INCOME_MULT
+        print(f'{income=}')
         ami = get_ami(year, get_fips(rec))
-        print(f'{income/ami=}')
+        print(f'{ami=}')
+        inc_ami = income / ami
+        print(f'{inc_ami=}')
+        update_fld(db_nm, state, filters, INC_DIV_AMI, inc_ami)
         if i > 10:
             break
 
