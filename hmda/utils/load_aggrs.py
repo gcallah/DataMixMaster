@@ -19,9 +19,9 @@ def aggr_exists(aggr_vals):
             filters=aggr_vals)) > 0):
         print("This aggregate is already present in your database.\n"
               "Stopping aggregation.")
-        return False
-    else:
         return True
+    else:
+        return False
 
 
 def create_aggrs():
@@ -38,7 +38,7 @@ def create_aggrs():
             states.append(line.rstrip())
 
     years = [2018, 2019, 2020, 2021]
-    states = ['OH']
+    states = ['CO', 'CT', 'DE', 'DC', 'FL', 'GA', 'HI', 'ID', 'IL', 'IN', 'IA', 'KS', 'KY', 'LA']
     LIMIT = 99999999
 
     fields_dict = get_aggr_dict()
@@ -51,26 +51,34 @@ def create_aggrs():
             aggr_vals = {fldsd.YEAR: year, fldsd.STATE: state}
 
             if aggr_exists(aggr_vals):
-                aggr_vals.update(fields_dict)
-                proj = agq.get_aggr_flds()
-                docs = client[dbc.HMDA_DB][state].find(
-                        {fldsd.YEAR: year}, projection=proj).limit(LIMIT)
+                return False
 
-                for doc in docs:
-                    for fld_nm in agq.get_aggr_flds():
-                        choice = doc[fld_nm]
-                        if (flds_int.is_range_fld(fld_nm)):
-                            choice = flds_int.get_range_choice(fld_nm, choice)
-                        else:
-                            if not flds_int.is_valid_choice(fld_nm, choice):
-                                choice = None
-                        if choice is not None:
-                            aggr_nm = flds_int.get_col_hdr(fld_nm, choice)
-                            aggr_vals[aggr_nm] += 1
+            aggr_vals.update(fields_dict)
+            proj = agq.get_aggr_flds()
+            docs = client[dbc.HMDA_DB][state].find(
+                    {fldsd.YEAR: year}, projection=proj).limit(LIMIT)
 
+            has_docs = False
+
+            for doc in docs:
+                for fld_nm in agq.get_aggr_flds():
+                    choice = doc[fld_nm]
+                    if (flds_int.is_range_fld(fld_nm)):
+                        choice = flds_int.get_range_choice(fld_nm, choice)
+                    else:
+                        if not flds_int.is_valid_choice(fld_nm, choice):
+                            choice = None
+                    if choice is not None:
+                        has_docs = True
+                        aggr_nm = flds_int.get_col_hdr(fld_nm, choice)
+                        aggr_vals[aggr_nm] += 1
+
+            if has_docs:
                 dbc.insert_doc(db_nm=dbc.HMDA_DB,
                                collect_nm=agq.AGGR_COLLECTION, doc=aggr_vals)
                 print(f'Successfully inserted aggregate for {state} in {year}')
+            else:
+                print(f'There are no values availalbe for {state} in {year}')
 
     return True
 

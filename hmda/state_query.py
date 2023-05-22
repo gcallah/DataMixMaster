@@ -100,7 +100,10 @@ def handle_special_params(params, opt_params):
         if (fld_nm is None) or (choice is None):
             raise ValueError(f'Bad param: {opt_params[COL_HDR_PARAM]}')
         else:
-            params[fld_nm] = try_convert_param(choice)
+            params[fld_nm] = choice
+            # We have to add the value to opt_params so we get proper range
+            # and int handling.
+            opt_params[fld_nm] = choice
         del opt_params[COL_HDR_PARAM]
     return params
 
