@@ -13,6 +13,7 @@ LTV = 'loan_to_value_ratio'
 LOAN_AMT = 'loan_amount'
 INT_RATE = 'interest_rate'
 COUNTY = 'county_code'
+COUNTY_LEN = 5
 COUNTRY = 'country'
 PROD_TYPE = 'derived_loan_product_type'
 PURPOSE = 'loan_purpose'
@@ -46,6 +47,8 @@ CO_APP_RACE5 = 'co-applicant_race-5'
 APP_RACE_OBS = 'applicant_race_observed'
 CO_APP_RACE_OBS = 'co-applicant_race_observed'
 INC_DIV_AMI = 'income_div_ami'
+MSA_MD = 'derived_msa-md'
+MSA_MD_LEN = 5
 
 # field characteristics:
 LTV_DISP_NAME = 'LTV'  # To test get_disp_name()
@@ -355,7 +358,7 @@ HMDA_FIELDS = {
         DISP_NAME: 'LEI',
         DESCR: 'A financial institution’s Legal Entity Identifier',
     },
-    'derived_msa-md': {
+    MSA_MD: {
         DISP_NAME: 'MSA-MD',
         DESCR: 'The 5-digit derived MSA (metropolitan statistical area) '
                + 'or MD (metropolitan division) code. An MSA/MD is an '
