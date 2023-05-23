@@ -299,6 +299,16 @@ def update_fld(db_nm, collect_nm, filters, fld_nm, fld_val):
     return collect.update_one(filters, {'$set': {fld_nm: fld_val}})
 
 
+def update_fld_for_many(db_nm, collect_nm, filters, fld_nm, fld_val):
+    """
+    This should only be used when we just want to update a single
+    field in many records.
+    To update more than one field in a doc, use `update_doc`.
+    """
+    collect = get_collect(db_nm, collect_nm)
+    return collect.update_many(filters, {'$set': {fld_nm: fld_val}})
+
+
 def update_doc(db_nm, collect_nm, filters, update_dict):
     collect = get_collect(db_nm, collect_nm)
     return collect.update_one(filters, {'$set': update_dict})

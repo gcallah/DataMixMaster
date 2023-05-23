@@ -333,6 +333,10 @@ HMDA_FIELDS = {
             },
         },
     },
+    INC_DIV_AMI: {
+        DISP_NAME: 'Income / AMI',
+        DESCR: "Applicant's income divided by the Are Median Income",
+    },
     'debt_to_income_ratio': {
         DISP_NAME: 'Debt to Income Ratio',
         DESCR: 'The ratio, as a percentage, of the applicant’s '
