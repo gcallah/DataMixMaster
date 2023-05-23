@@ -1,9 +1,11 @@
 import data.db_connect as dbc
 import hmda.flds_descrs as fldsd
 
+
 def _add_leading_(length, string):
     # Add enough leading 0s to the string to reach the matched length
     return ((length - len(string))*'0' + string)
+
 
 def fix_ints():
     dbc.connectDB()
