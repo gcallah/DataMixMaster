@@ -11,6 +11,7 @@ def fix_ints():
             states.append(line.rstrip())
 
     for state in states:
+        print(f'Working on state {state}')
         proj_flds = [fldsd.COUNTY]
         docs = dbc.select(db_nm=dbc.HMDA_DB, collect_nm=state, proj=proj_flds)
         for doc in docs:
