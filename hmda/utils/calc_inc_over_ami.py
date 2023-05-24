@@ -43,7 +43,7 @@ def get_filters(year, fips, income):
         income = income // INCOME_MULT
     return {
         fldsd.YEAR: year,
-        fldsd.COUNTY: int(fips),
+        fldsd.COUNTY: fips,
         fldsd.INCOME: income
     }
 

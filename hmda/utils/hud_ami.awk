@@ -6,6 +6,10 @@
 BEGIN {
     FS = ","
     HEADER = "year.int32(),state.string(),county_fips.string(),median_income.int32()"
+    if (ARGC < 2) {
+        print "You must pass in the year for the data." > "/dev/stderr"
+        exit 1
+    }
     YEAR = ARGV[1]
     delete ARGV  # so awk won't try to open the year as a file
 }
