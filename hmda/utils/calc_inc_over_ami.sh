@@ -1,7 +1,7 @@
 #!/bin/sh
 
-declare -a YEARS=(2018 2019 2020 2021)
-# declare -a YEARS=(2020 2021)
+# declare -a YEARS=(2018 2019 2020 2021)
+declare -a YEARS=(2021)
 
 if [ -z $1 ]
 then

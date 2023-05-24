@@ -13,10 +13,11 @@ import hmda.flds_interface as fldsi
 import hmda.flds_descrs as fldsd
 
 MAND_ARGS = 2
-USAGE = 'calc_inc_over_ami [year] [state]'
+USAGE = 'calc_inc_over_ami [state] [year]'
 STATE_ARG = 1
 YEAR_ARG = 2
 YEAR_LEN = 4
+FIPS_LEN = 5
 
 INCOME_MULT = 1000
 INC_DIV_AMI_DIGITS = 3
@@ -27,11 +28,14 @@ def get_income(rec):
 
 
 def get_fips(rec):
-    return rec[fldsd.COUNTY]
+    fips = str(rec[fldsd.COUNTY])
+    while len(fips) < FIPS_LEN:
+        fips = '0' + fips
+    return fips
 
 
 def get_ami(year, fips):
-    return aqry.get_ami(year, str(fips))
+    return aqry.get_ami(year, fips)
 
 
 def get_filters(year, fips, income):
@@ -52,33 +56,34 @@ def calc(year: int, state: str):
     Calcs income / AMI for all HMDA data.
     """
     db_nm = dbc.setup_connection(dbc.HMDA_DB)
+    print(f'{db_nm=}')
     recs = dbc.select(db_nm, state,
                       filters={fldsd.YEAR: year})
     i = 0
     for rec in recs:
         i += 1
+        fips = get_fips(rec)
         income = get_income(rec)
-        if income in incomes_processed:
+        if (fips, income) in incomes_processed:
             continue
         else:
-            incomes_processed[income] = 1
-        fips = get_fips(rec)
+            incomes_processed[(fips, income)] = 1
+        # print(f'{fips=}')
         ami = get_ami(year, fips)
+        # print(f'{ami=}')
         if ami and isinstance(income, (int, float)):
             income *= INCOME_MULT
+            if income <= 0:
+                continue
             inc_ami = round(income / ami, INC_DIV_AMI_DIGITS)
-        else:
-            inc_ami = 0
-        try:
-            filters = get_filters(year, fips, income)
-            # print(f'{filters=}')
-            dbc.update_fld_for_many(db_nm, state, filters,
-                                    fldsd.INC_DIV_AMI, inc_ami)
-            print('.', end='')
-            # if i > 100:
-            #     break
-        except ValueError:
-            print(f'Saw fips of {fips=}')
+            # print(f'{inc_ami=}')
+            try:
+                filters = get_filters(year, fips, income)
+                dbc.update_fld_for_many(db_nm, state, filters,
+                                        fldsd.INC_DIV_AMI, inc_ami)
+                print('.', end='')
+            except ValueError:
+                print(f'Saw fips of {fips=}')
     print(f'Processed {i} records')
 
 
@@ -87,6 +92,7 @@ def main():
         print(USAGE)
         exit(1)
     state = sys.argv[STATE_ARG]
+    print(f'Running AMI calcs for {state=}')
     assert srepo.state_exists(state)
     year = sys.argv[YEAR_ARG]
     assert len(year) == YEAR_LEN
