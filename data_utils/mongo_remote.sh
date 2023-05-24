@@ -1,6 +1,6 @@
 #!/bin/sh
 
-. ./common.sh
+. $KOUKOU_HOME/data_utils/common.sh
 
 if [ -z $MONGO_USER ]
 then

@@ -1,6 +1,6 @@
 #!/bin/sh
 
-. ./common.sh
+. $KOUKOU_HOME/data_utils/common.sh
 
 # Restores our prod DB to your local mongo instance.
 

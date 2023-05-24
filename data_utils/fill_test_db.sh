@@ -2,7 +2,7 @@
 
 # Fills cloud test DB with prod data.
 
-. ./common.sh
+. $KOUKOU_HOME/data_utils/common.sh
 
 DB='test_apiDB'
 
