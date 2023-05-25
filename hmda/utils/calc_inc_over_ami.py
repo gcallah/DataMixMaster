@@ -9,7 +9,6 @@ import datasource.data_repos.state_repo as srepo
 
 import ami.ami_query as aqry
 
-import hmda.flds_interface as fldsi
 import hmda.flds_descrs as fldsd
 
 MAND_ARGS = 2
@@ -79,6 +78,9 @@ def calc(year: int, state: str):
             # print(f'{inc_ami=}')
             try:
                 filters = get_filters(year, fips, income)
+                ami_filter = dbc.create_exists_filter(fldsd.INC_DIV_AM,
+                                                      predicate=False)
+                filters = filters | ami_filter
                 dbc.update_fld_for_many(db_nm, state, filters,
                                         fldsd.INC_DIV_AMI, inc_ami)
                 print('.', end='')

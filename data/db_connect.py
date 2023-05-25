@@ -167,8 +167,8 @@ def create_in_filter(fld_nm: str, values: list):
     return {fld_nm: {'$in': values}}
 
 
-def create_exists_filter(fld_nm: str):
-    return {fld_nm: {'$exists': True}}
+def create_exists_filter(fld_nm: str, predicate: bool = True):
+    return {fld_nm: {'$exists': predicate}}
 
 
 def create_or_filter(filt1: dict, filt2: dict):
