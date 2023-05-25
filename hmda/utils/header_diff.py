@@ -13,14 +13,26 @@ s_c = 0
 for header in std_hdrs:
     s_c += 1
 print('The number of std_hdrs is: ' + str(s_c))
-
 print('The difference should be: ' + str(s_c - l_c))
 
+print('-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-')
+
+print('The headers not in lar_hdrs that are in std_hdrs found are:')
 count = 0
 for header in std_hdrs:
     if header not in lar_hdrs:
         count += 1
-        print('The header not found is: ')
         print(header)
 
 print('The number of headers not included in the lar data is: ' + str(count))
+print('-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-')
+
+print('The headers not in std_hdrs that are in lar_hdrs found are:')
+count = 0
+for header in lar_hdrs:
+    if header not in std_hdrs:
+        count += 1
+        print(header)
+
+
+print('The number of headers not included in the std data is: ' + str(count))
