@@ -294,6 +294,12 @@ def get_req_headers(request):
     return dict(request.headers)
 
 
+def split_list(args, fld_nm):
+    if isinstance(args.get(fld_nm), str):
+        args[fld_nm] = args[fld_nm].split(',')
+    return args.get(fld_nm)
+
+
 @api.route(HELLO)
 class Hello(Resource):
     """
@@ -1033,19 +1039,20 @@ class AMIList(Resource):
     """
     This endpoint lists AMI data.
     """
+    params = aform.get_form_descr()
+    params = params | {amiq.FIPS: 'FIPS county code'}
 
     @api.response(HTTPStatus.OK, 'Success')
     @api.response(HTTPStatus.NOT_FOUND, 'Data not found')
-    @api.doc(params=aform.get_form_descr())
+    @api.doc(params=params)
     def get(self):
         """
         Returns AMI data.
         """
         args = acmn.get_args_from_req(request)
-        if isinstance(args.get(amiq.STATE, []), str):
-            args[amiq.STATE] = args[amiq.STATE].split(',')
-        if isinstance(args.get(amiq.YEAR, []), str):
-            args[amiq.YEAR] = args[amiq.YEAR].split(',')
+        split_list(args, amiq.STATE)
+        split_list(args, amiq.YEAR)
+        split_list(args, amiq.FIPS)
         try:
             amis = amiq.fetch_amis(params=args)
             if amis is None:
@@ -1088,10 +1095,8 @@ class HMDAAggrList(Resource):
         Returns aggregate loan data as a list.
         """
         args = acmn.get_args_from_req(request)
-        if isinstance(args.get(aqf.FIELDS, []), str):
-            args[aqf.FIELDS] = args[aqf.FIELDS].split(',')
-        if isinstance(args.get(aqf.STATES, []), str):
-            args[aqf.STATES] = args[aqf.STATES].split(',')
+        split_list(args, aqf.FIELDS)
+        split_list(args, aqf.STATES)
         aggrs = aq.fetch_aggrs(args.get(aqf.FIELDS, []),
                                nation=args.get(aqf.NATIONAL, False),
                                states=args.get(aqf.STATES, []))

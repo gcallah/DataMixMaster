@@ -33,7 +33,7 @@ def get_ami(year: int, fips: str):
         return ret
 
 
-def get_years_filter(years: list):
+def get_year_filter(years: list):
     if (years is not None and len(years) > 0):
         int_years = []
         for year in years:
@@ -50,6 +50,13 @@ def get_state_filter(states: list):
         return {}
 
 
+def get_county_filter(counties: list):
+    if (counties is not None and len(counties) > 0):
+        return dbc.create_in_filter(FIPS, counties)
+    else:
+        return {}
+
+
 def fetch_amis(params={}):
     """
     Fetch all AMIs: returns a list.
@@ -57,9 +64,14 @@ def fetch_amis(params={}):
     that only adds a constant factor and there are only ~3000 rows.
     """
     db_nm = dbc.setup_connection(AMI_DB)
-    states_filter = get_state_filter(params.get(STATE))
-    years_filter = get_years_filter(params.get(YEAR))
-    filters = states_filter | years_filter
+    state_filter = get_state_filter(params.get(STATE))
+    year_filter = get_year_filter(params.get(YEAR))
+    print(f'{params.get(FIPS)=}')
+    county_filter = get_county_filter(params.get(FIPS))
+    print(f'{county_filter=}')
+    filters = state_filter | year_filter | county_filter
+    filters = filters | county_filter
+    print(f'{filters=}')
     amis = dbc.select(db_nm, AMI_COLLECT, no_id=True,
                       filters=filters,
                       sort=dbc.ASC, sort_fld=FIPS)

@@ -94,6 +94,14 @@ def a_user_email():
 another_user_email = a_user_email
 
 
+def test_split_list():
+    lst = ep.split_list({'test': '1,2,3'}, 'test')
+    assert isinstance(lst, list)
+    assert '1' in lst
+    assert '2' in lst
+    assert '3' in lst
+
+
 def test_hello_get():
     """
     See if get request on Hello works.
@@ -178,6 +186,7 @@ def test_get_hmda_aggr_form(mock_get_form):
 def test_get_hmda_aggr_list(mock_fetch_aggrs):
     url = f'{ep.HMDA_AGGR_LIST_W_NS}?fields=loan_amount&nation=No&states=AK'
     resp = TEST_CLIENT.get(url)
+    print(f'{resp=}')
     assert resp.status_code == OK
     assert isinstance(resp.json[ep.MORT_AGGRS], list)
 

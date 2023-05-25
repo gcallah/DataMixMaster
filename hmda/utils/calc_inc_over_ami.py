@@ -47,6 +47,11 @@ def get_filters(year, fips, income):
     }
 
 
+def get_ami_filter():
+    return dbc.create_exists_filter(fldsd.INC_DIV_AMI,
+                                    predicate=False)
+
+
 incomes_processed = {}
 
 
@@ -56,8 +61,8 @@ def calc(year: int, state: str):
     """
     db_nm = dbc.setup_connection(dbc.HMDA_DB)
     print(f'{db_nm=}')
-    recs = dbc.select(db_nm, state,
-                      filters={fldsd.YEAR: year})
+    filters = {fldsd.YEAR: year} | get_ami_filter()
+    recs = dbc.select(db_nm, state, filters=filters)
     i = 0
     for rec in recs:
         i += 1
@@ -78,9 +83,6 @@ def calc(year: int, state: str):
             # print(f'{inc_ami=}')
             try:
                 filters = get_filters(year, fips, income)
-                ami_filter = dbc.create_exists_filter(fldsd.INC_DIV_AM,
-                                                      predicate=False)
-                filters = filters | ami_filter
                 dbc.update_fld_for_many(db_nm, state, filters,
                                         fldsd.INC_DIV_AMI, inc_ami)
                 print('.', end='')
