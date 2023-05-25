@@ -159,8 +159,20 @@ def fetch_one(db_nm, collect_nm, filters={}):
     return client[db_nm][collect_nm].find_one(filters)
 
 
-def _create_id_filter(_id: str):
+def create_id_filter(_id: str):
     return {MONGO_ID_NM: ObjectId(_id)}
+
+
+def create_in_filter(fld_nm: str, values: list):
+    return {fld_nm: {'$in': values}}
+
+
+def create_exists_filter(fld_nm: str):
+    return {fld_nm: {'$exists': True}}
+
+
+def create_or_filter(filt1: dict, filt2: dict):
+    return {'$or': [filt1, filt2]}
 
 
 def fetch_by_id(db_nm, collect_nm, _id: str):
@@ -168,7 +180,7 @@ def fetch_by_id(db_nm, collect_nm, _id: str):
     Fetch the record identified by _id if it exists.
     We convert the passed in string to an ID for our user.
     """
-    filter = _create_id_filter(_id)
+    filter = create_id_filter(_id)
     ret = client[db_nm][collect_nm].find_one(filter)
     print(f'{ret=}')
     return ret
@@ -193,7 +205,7 @@ def del_by_id(db_nm, collect_nm, _id: str):
     Delete one record identified by id.
     We convert the passed in string to an ID for our user.
     """
-    filter = _create_id_filter(_id)
+    filter = create_id_filter(_id)
     return client[db_nm][collect_nm].delete_one(filter)
 
 

@@ -73,30 +73,26 @@ def get_aggr_flds():
 
 def fetch_aggrs(flds: list, nation: bool = True, states: list = None) -> list:
     """
-    We should cut this over to use the db!
     More geo specs coming!
     """
-
     dbc.connectDB()
     proj_flds = []
     filters = []
 
     states_filter = {fldsd.STATE: {'$exists': False}}
     national_filter = {fldsd.COUNTRY: {'$exists': False}}
-
     if (len(flds) > 0):
-        proj_flds = ["state_code", "activity_year", "country"]
+        proj_flds = [fldsd.STATE, fldsd.YEAR, fldsd.COUNTRY]
         for field in flds:
             proj_flds.extend(fldsi.get_all_col_hdr(field))
 
     if (states is not None and len(states) > 0):
-        states_filter = {fldsd.STATE: {'$in': states}}
+        states_filter = dbc.create_in_filter(fldsd.STATE, states)
 
     if (nation == 'true' or nation is True):
-        national_filter = {fldsd.COUNTRY: {'$exists': True}}
+        national_filter = dbc.create_exists_filter(fldsd.COUNTRY)
 
-    filters = {'$or': [national_filter, states_filter]}
-
+    filters = dbc.create_or_filter(national_filter, states_filter)
     return dbc.select(db_nm=dbc.HMDA_DB, collect_nm=AGGR_COLLECTION,
                       filters=filters,
                       proj=proj_flds, no_id=True)

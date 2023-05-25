@@ -1039,9 +1039,13 @@ class AMIList(Resource):
     @api.doc(params=aform.get_form_descr())
     def get(self):
         """
-        Returns loan data as a list.
+        Returns AMI data.
         """
         args = acmn.get_args_from_req(request)
+        if isinstance(args.get(amiq.STATE, []), str):
+            args[amiq.STATE] = args[amiq.STATE].split(',')
+        if isinstance(args.get(amiq.YEAR, []), str):
+            args[amiq.YEAR] = args[amiq.YEAR].split(',')
         try:
             amis = amiq.fetch_amis(params=args)
             if amis is None:
@@ -1084,9 +1088,9 @@ class HMDAAggrList(Resource):
         Returns aggregate loan data as a list.
         """
         args = acmn.get_args_from_req(request)
-        if (type(args.get(aqf.FIELDS, [])) == str):
+        if isinstance(args.get(aqf.FIELDS, []), str):
             args[aqf.FIELDS] = args[aqf.FIELDS].split(',')
-        if (type(args.get(aqf.STATES, [])) == str):
+        if isinstance(args.get(aqf.STATES, []), str):
             args[aqf.STATES] = args[aqf.STATES].split(',')
         aggrs = aq.fetch_aggrs(args.get(aqf.FIELDS, []),
                                nation=args.get(aqf.NATIONAL, False),

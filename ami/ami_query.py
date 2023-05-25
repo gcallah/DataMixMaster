@@ -40,8 +40,14 @@ def fetch_amis(params={}):
     that only adds a constant factor and there are only ~3000 rows.
     """
     db_nm = dbc.setup_connection(AMI_DB)
-    if YEAR in params:
-        params[YEAR] = int(params[YEAR])
+    states = params.get(fldsd.STATE)
+    if (states is not None and len(states) > 0):
+        states_filter = dbc.create_in_filter(fldsd.STATE, states)
+    years = params.get(fldsd.YEAR)
+    if (years is not None and len(years) > 0):
+        for year in years:
+            pass
+        years_filter = dbc.create_in_filter(fldsd.STATE, states)
     amis = dbc.select(db_nm, AMI_COLLECT, no_id=True,
                       filters=params,
                       sort=dbc.ASC, sort_fld=FIPS)
