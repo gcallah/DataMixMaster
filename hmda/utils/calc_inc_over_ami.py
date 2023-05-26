@@ -11,8 +11,8 @@ import ami.ami_query as aqry
 
 import hmda.flds_descrs as fldsd
 
-MAND_ARGS = 2
-USAGE = 'calc_inc_over_ami [state] [year]'
+MAND_ARGS = 3
+USAGE = 'calc_inc_over_ami [state] [year] [County_fips'
 STATE_ARG = 1
 YEAR_ARG = 2
 YEAR_LEN = 4
@@ -64,29 +64,28 @@ def calc(year: int, state: str, county: str = None):
     print(f'{db_nm=}')
     filters = {fldsd.YEAR: year}  # | get_ami_filter()
     print(f'{county=}')
-    if county is not None:
-        filters = filters | {fldsd.COUNTY: county}
+    filters = filters | {fldsd.COUNTY: county}
     print(f'{filters=}')
+    fips = county
+    ami = get_ami(year, fips)
+    print(f'{ami=}')
+    if not ami:
+        print(f'No AMI for {year=}, {state=}, {county=}')
+        exit(1)
     recs = dbc.select(db_nm, state, filters=filters)
     i = 0
     for rec in recs:
         print('.', end='')
-        fips = get_fips(rec)
         income = get_income(rec)
-        if (fips, income) in incomes_processed:
-            print('Continuing due to income processed')
+        if (income) in incomes_processed:
             continue
         else:
-            incomes_processed[(fips, income)] = 1
-        print(f'{fips=}')
-        ami = get_ami(year, fips)
-        print(f'{ami=}')
+            incomes_processed[income] = 1
         if ami and isinstance(income, (int, float)):
             income *= INCOME_MULT
             if income <= 0:
                 continue
             inc_ami = round(income / ami, INC_DIV_AMI_DIGITS)
-            # print(f'{inc_ami=}')
             try:
                 filters = get_filters(year, fips, income)
                 dbc.update_fld_for_many(db_nm, state, filters,
@@ -107,9 +106,7 @@ def main():
     year = sys.argv[YEAR_ARG]
     assert len(year) == YEAR_LEN
     year = int(year)
-    county = None
-    if len(sys.argv) > MAND_ARGS + 1:
-        county = sys.argv[COUNTY_ARG]
+    county = sys.argv[COUNTY_ARG]
     print(f'{county=}')
     calc(year, state, county)
 
