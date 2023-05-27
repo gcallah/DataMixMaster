@@ -1,0 +1,38 @@
+from common.form_filler import (
+    DESCR, DISP_NAME
+)
+import common.fields as cflds
+
+FIPS = 'fips_code'
+FIPS_DISP_NM = 'FIPS'
+COUNTY_NM = 'name'
+STATE = 'state'
+TEST_FLD_NM = FIPS
+TEST_FLD_DISP_NM = FIPS_DISP_NM
+
+COUNTY_FIELDS = {
+    FIPS: {
+        DISP_NAME: 'FIPS',
+        DESCR: 'FIPS code for the county',
+    },
+    COUNTY_NM: {
+        DISP_NAME: 'County',
+        DESCR: 'The name of the county',
+    },
+    STATE: {
+        DISP_NAME: 'State',
+        DESCR: 'The state the county is in',
+    },
+}
+
+
+def get_flds() -> dict:
+    return COUNTY_FIELDS
+
+
+def get_fld_names() -> list:
+    return cflds.get_fld_names(COUNTY_FIELDS)
+
+
+def get_disp_name(fld_nm: str) -> dict:
+    return cflds.get_disp_name(COUNTY_FIELDS, fld_nm)
