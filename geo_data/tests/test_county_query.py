@@ -12,3 +12,7 @@ def test_fetch_counties_by_state():
     assert isinstance(state_dict, dict)
     for state in state_dict:
         assert isinstance(state_dict[state], dict)
+
+
+def test_fetch_state_counties():
+    counties = cqry.fetch_state_counties(cqry.TEST_STATE)

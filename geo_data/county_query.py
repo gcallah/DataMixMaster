@@ -16,8 +16,10 @@ COUNTY_NM = 'name'
 STATE = 'state'
 STATE_LEN = 2
 
+TEST_STATE = 'CT'
+
 TEST_COUNTY = {
-    STATE: 'XY',
+    STATE: TEST_STATE,
     COUNTY_NM: 'Xanadu',
     FIPS_CODE: '9' * FIPS_LEN,
 }
@@ -57,6 +59,15 @@ def fetch_counties_by_state():
     return state_dict
 
 
+def fetch_state_counties(state: str) -> list:
+    db_nm = dbc.setup_connection(COUNTY_DB)
+    county_list = dbc.select(db_nm, COUNTY_COLLECT, no_id=True,
+                             filters={STATE: state})
+    for county in county_list:
+        del county[STATE]  # Since we selected by state already!
+    return county_list
+
+
 """
 Right now add and del county are only used by tests, and
 so don't need tests themselves.
@@ -78,8 +89,9 @@ def main():
     Run this as a program to see the output formats!
     """
     print("Interactive test of county data module.")
-    print(f'{fetch_counties()=}')
-    print(f'{fetch_counties_by_state()=}')
+    # print(f'{fetch_counties()=}')
+    # print(f'{fetch_counties_by_state()=}')
+    print(f'{fetch_state_counties("CT")=}')
 
 
 if __name__ == '__main__':
