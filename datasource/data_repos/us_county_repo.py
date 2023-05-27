@@ -3,7 +3,8 @@
 Our county data repo.
 """
 
-import data.counties as cnts
+import geo_data.county_query as cqry
+
 import datasource.county as ct
 import datasource.data_repos.data_repo as repo
 
@@ -35,8 +36,8 @@ class Counties(repo.Repo):
 
     def load_all(self):
         print(f'{repo.LOAD_MSG} counties')
-        self.counties_by_state = cnts.fetch_counties_by_state()
-        counties = cnts.fetch_counties()
+        self.counties_by_state = cqry.fetch_counties_by_state()
+        counties = cqry.fetch_counties()
         for fips in counties:
             self.insert(self._new_county(fips, counties[fips]))
 
@@ -85,7 +86,7 @@ def fetch_county(fips: str):
 def get_county_nm(fips: str):
     county = fetch_county(fips)
     if county:
-        return county[cnts.COUNTY_NM]
+        return county[cqry.COUNTY_NM]
     else:
         return None
 

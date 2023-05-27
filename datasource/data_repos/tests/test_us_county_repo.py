@@ -69,7 +69,7 @@ TEST_COUNTIES_BY_STATE = {
 }
 
 
-@patch('data.counties.fetch_counties_by_state',
+@patch('geo_data.county_query.fetch_counties_by_state',
        return_value=TEST_COUNTIES_BY_STATE)
 def test_fetch_counties_by_state(mock_fetch_counties_by_state):
     counties_by_state = crepo.fetch_counties_by_state()
