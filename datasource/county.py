@@ -3,7 +3,7 @@ A very simple class to describe our states.
 """
 import re
 
-from data.counties import (  # noqa F401
+from geo_data.county_query import (  # noqa F401
     FIPS_CODE, COUNTY_NM, STATE, FIPS_LEN, STATE_LEN,
 )
 

@@ -3,7 +3,7 @@ from common.form_filler import (
 )
 import common.fields as cflds
 
-from data.counties import COUNTY_NM
+from geo_data.county_query import COUNTY_NM
 
 YEAR = 'year'
 YEAR_DISP_NM = 'Year'

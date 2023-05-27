@@ -62,6 +62,10 @@ EXCLUDE_FLDS = [
     fldsd.CO_APP_RACE_OBS,
 ]
 
+NOT_INTS = [
+    fldsd.COUNTY,
+]
+
 
 def handle_range_params(params, opt_params):
     """
@@ -90,7 +94,8 @@ def try_convert_param(value):
 def handle_int_params(params, opt_params):
     # must change the strings passed from endpoint into ints if possible:
     for param in opt_params:
-        params[param] = try_convert_param(opt_params[param])
+        if param not in NOT_INTS:
+            params[param] = try_convert_param(opt_params[param])
     return params
 
 

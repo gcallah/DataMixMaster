@@ -654,6 +654,7 @@ HMDA_FIELDS = {
             7: {DESCR: 'More than one credit scoring model'},
             8: {DESCR: 'Other credit scoring model'},
             9: {DESCR: 'Not applicable'},
+            10: {DESCR: 'No co-applicant'},
             1111: {DESCR: 'Exempt'}
         }
     },
@@ -734,7 +735,7 @@ HMDA_FIELDS = {
             3: {DESCR: 'Information not provided by '
                        + 'applicant in mail, internet, '
                        + 'or telephone application'},
-            4: {DESCR: 'Not applicable'}
+            4: {DESCR: 'Not applicable'},
         }
     },
     'co-applicant_ethnicity-1': {
@@ -750,7 +751,8 @@ HMDA_FIELDS = {
             3: {DESCR: 'Information not provided by '
                        + 'applicant in mail, internet, '
                        + 'or telephone application'},
-            4: {DESCR: 'Not applicable'}
+            4: {DESCR: 'Not applicable'},
+            5: {DESCR: 'No co-applicant'},
         }
     },
     'co-applicant_ethnicity-2': {
@@ -766,7 +768,8 @@ HMDA_FIELDS = {
             3: {DESCR: 'Information not provided by '
                        + 'applicant in mail, internet, '
                        + 'or telephone application'},
-            4: {DESCR: 'Not applicable'}
+            4: {DESCR: 'Not applicable'},
+            5: {DESCR: 'No co-applicant'},
         }
     },
     CO_APP_ETHN3: {
@@ -782,7 +785,8 @@ HMDA_FIELDS = {
             3: {DESCR: 'Information not provided by '
                        + 'applicant in mail, internet, '
                        + 'or telephone application'},
-            4: {DESCR: 'Not applicable'}
+            4: {DESCR: 'Not applicable'},
+            5: {DESCR: 'No co-applicant'},
         }
     },
     CO_APP_ETHN4: {
@@ -798,7 +802,8 @@ HMDA_FIELDS = {
             3: {DESCR: 'Information not provided by '
                        + 'applicant in mail, internet, '
                        + 'or telephone application'},
-            4: {DESCR: 'Not applicable'}
+            4: {DESCR: 'Not applicable'},
+            5: {DESCR: 'No co-applicant'},
         }
     },
     CO_APP_ETHN5: {
@@ -814,7 +819,8 @@ HMDA_FIELDS = {
             3: {DESCR: 'Information not provided by '
                        + 'applicant in mail, internet, '
                        + 'or telephone application'},
-            4: {DESCR: 'Not applicable'}
+            4: {DESCR: 'Not applicable'},
+            5: {DESCR: 'No co-applicant'},
         }
     },
     APP_ETHN_OBS: {
