@@ -74,7 +74,7 @@ def fetch_amis(params={}):
     print(f'{filters=}')
     amis = dbc.select(db_nm, AMI_COLLECT, no_id=True,
                       filters=filters,
-                      sort=dbc.ASC, sort_fld=FIPS)
+                      sort=dbc.ASC, sort_fld=YEAR)
     for ami in amis:
         ami[COUNTY_NM] = get_county_nm(ami[FIPS])
     return amis

@@ -4,7 +4,7 @@
 
 # import a collection to a db
 
-USAGE="imp_csv.sh [db_nm] [collection_name] [import_file] [opt:cols_have_types]"
+USAGE="imp_csv.sh [db_nm] [collection_name] [import_file] [opt:cols_have_types] [opt:drop_collection]"
 
 if [ $# -lt 3 ]
 then

@@ -1,4 +1,4 @@
-2014,﻿State_Alpha,fips2000,median2014
+year.int32(),state.string(),county_fips.string(),median_income.int32()
 2014,AL,01001,59600
 2014,AL,01003,68800
 2014,AL,01005,44700

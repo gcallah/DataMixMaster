@@ -10,7 +10,9 @@ COUNTY_DOESNT_EXIST = -2
 
 COUNTY_DB = dbc.GEO_DB
 COUNTY_COLLECT = 'USCounties'
-FIPS_CODE = 'fips_code'
+FIPS = 'fips'
+# We're leaving FIPS_CODE as an alias for the moment:
+FIPS_CODE = FIPS
 FIPS_LEN = 5
 COUNTY_NM = 'name'
 STATE = 'state'
@@ -68,6 +70,15 @@ def fetch_state_counties(state: str) -> list:
     return county_list
 
 
+def get_state_fips_list(state: str) -> list:
+    counties = fetch_state_counties(state)
+    fips_list = []
+    for county in counties:
+        print(f'{county=}')
+        fips_list.append(county[FIPS])
+    return fips_list
+
+
 """
 Right now add and del county are only used by tests, and
 so don't need tests themselves.
@@ -92,6 +103,7 @@ def main():
     # print(f'{fetch_counties()=}')
     # print(f'{fetch_counties_by_state()=}')
     print(f'{fetch_state_counties("CT")=}')
+    print(f'{get_state_fips_list("CT")=}')
 
 
 if __name__ == '__main__':
