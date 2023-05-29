@@ -5,17 +5,17 @@ so we make no provisions for that.
 """
 import data.db_connect as dbc
 
+from geo_data.county_fields import (
+    FIPS, FIPS_LEN, COUNTY_NM, STATE
+)
+
 SUCCESS = 0
 COUNTY_DOESNT_EXIST = -2
 
 COUNTY_DB = dbc.GEO_DB
 COUNTY_COLLECT = 'USCounties'
-FIPS = 'fips'
 # We're leaving FIPS_CODE as an alias for the moment:
 FIPS_CODE = FIPS
-FIPS_LEN = 5
-COUNTY_NM = 'name'
-STATE = 'state'
 STATE_LEN = 2
 
 TEST_STATE = 'CT'
@@ -23,7 +23,7 @@ TEST_STATE = 'CT'
 TEST_COUNTY = {
     STATE: TEST_STATE,
     COUNTY_NM: 'Xanadu',
-    FIPS_CODE: '9' * FIPS_LEN,
+    FIPS: '9' * FIPS_LEN,
 }
 
 
@@ -36,7 +36,7 @@ def fetch_counties():
                                 sort=dbc.ASC, sort_fld=COUNTY_NM)
     county_dict = {}
     for county in county_list:
-        county_dict[county[FIPS_CODE]] = {
+        county_dict[county[FIPS]] = {
             STATE: county[STATE],
             COUNTY_NM: county[COUNTY_NM],
         }
@@ -74,7 +74,6 @@ def get_state_fips_list(state: str) -> list:
     counties = fetch_state_counties(state)
     fips_list = []
     for county in counties:
-        print(f'{county=}')
         fips_list.append(county[FIPS])
     return fips_list
 
@@ -101,9 +100,9 @@ def main():
     """
     print("Interactive test of county data module.")
     # print(f'{fetch_counties()=}')
-    # print(f'{fetch_counties_by_state()=}')
-    print(f'{fetch_state_counties("CT")=}')
-    print(f'{get_state_fips_list("CT")=}')
+    print(f'{fetch_counties_by_state()=}')
+    # print(f'{fetch_state_counties("CT")=}')
+    # print(f'{get_state_fips_list("CT")=}')
 
 
 if __name__ == '__main__':

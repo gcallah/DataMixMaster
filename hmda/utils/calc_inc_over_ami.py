@@ -2,6 +2,7 @@
 Calculate income / AMI for one state and one year.
 """
 import sys
+from time import sleep
 
 import data.db_connect as dbc
 
@@ -9,14 +10,16 @@ import datasource.data_repos.state_repo as srepo
 
 import ami.ami_query as aqry
 
+import geo_data.county_query as cqry
+
 import hmda.flds_descrs as fldsd
 
-MAND_ARGS = 3
-USAGE = 'calc_inc_over_ami [state] [year] [County_fips'
+MAND_ARGS = 2
+USAGE = 'calc_inc_over_ami.py [state] [year]'
 STATE_ARG = 1
 YEAR_ARG = 2
 YEAR_LEN = 4
-COUNTY_ARG = 3
+# COUNTY_ARG = 3
 FIPS_LEN = 5
 
 INCOME_MULT = 1000
@@ -53,19 +56,18 @@ def get_ami_filter():
                                     predicate=False)
 
 
-incomes_processed = {}
+CHAR_CHOICES = ['|', '/', '-', '\\', ]
 
 
 def calc(year: int, state: str, county: str = None):
     """
     Calcs income / AMI for all HMDA data.
     """
+    incomes_processed = {}
     db_nm = dbc.setup_connection(dbc.HMDA_DB)
-    print(f'{db_nm=}')
-    filters = {fldsd.YEAR: year}  # | get_ami_filter()
-    print(f'{county=}')
+    filters = {fldsd.YEAR: year}  | get_ami_filter()
     filters = filters | {fldsd.COUNTY: county}
-    print(f'{filters=}')
+    filters = filters | {fldsd.INCOME: {'$ne': 'NA'}}
     fips = county
     ami = get_ami(year, fips)
     print(f'{ami=}')
@@ -75,7 +77,7 @@ def calc(year: int, state: str, county: str = None):
     recs = dbc.select(db_nm, state, filters=filters)
     i = 0
     for rec in recs:
-        print('.', end='')
+        print(CHAR_CHOICES[i % len(CHAR_CHOICES)], end='\r')
         income = get_income(rec)
         if (income) in incomes_processed:
             continue
@@ -93,7 +95,7 @@ def calc(year: int, state: str, county: str = None):
                 i += 1
             except ValueError:
                 print(f'Saw fips of {fips=}')
-    print(f'Updated {i} records')
+    print(f'\nUpdated {i} incomes.')
 
 
 def main():
@@ -106,10 +108,31 @@ def main():
     year = sys.argv[YEAR_ARG]
     assert len(year) == YEAR_LEN
     year = int(year)
-    county = sys.argv[COUNTY_ARG]
-    print(f'{county=}')
-    calc(year, state, county)
+    counties = cqry.get_state_fips_list(state)
+    for fips in counties:
+        print(f'{year=}, {fips=}')
+        calc(year, state, fips)
+        sleep(10)
 
 
 if __name__ == '__main__':
     main()
+
+
+#    counties = [
+#        '12105',
+#        '12107',
+#        '12109',
+#        '12111',
+#        '12113',
+#        '12115',
+#        '12117',
+#        '12119',
+#        '12121',
+#        '12123',
+#        '12125',
+#        '12127',
+#        '12129',
+#        '12131',
+#        '12133',
+#    ]

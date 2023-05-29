@@ -3,12 +3,13 @@ from common.form_filler import (
 )
 import common.fields as cflds
 
-FIPS = 'fips_code'
+FIPS = 'fips'
 FIPS_DISP_NM = 'FIPS'
 COUNTY_NM = 'name'
 STATE = 'state'
 TEST_FLD_NM = FIPS
 TEST_FLD_DISP_NM = FIPS_DISP_NM
+FIPS_LEN = 5
 
 COUNTY_FIELDS = {
     FIPS: {
