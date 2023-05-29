@@ -49,6 +49,17 @@ CO_APP_RACE_OBS = 'co-applicant_race_observed'
 INC_DIV_AMI = 'income_div_ami'
 MSA_MD = 'derived_msa-md'
 MSA_MD_LEN = 5
+CON_LOAN_LIM = 'conforming_loan_limit'
+DWELL_CAT = 'derived_dwelling_category'
+ETHN = 'derived_ethnicity'
+SEX = 'derived_sex'
+TRACT_POP = 'tract_population'
+TRACT_MIN_POP = 'tract_minority_population_percent'
+MSA_MED_FAM_INC = 'ffiec_msa_md_median_family_income'
+TRACT_TO_INC = 'tract_to_msa_income_percentage'
+OWNER_UNITS = 'tract_owner_occupied_units'
+TRACT_FOUR_FAM = 'tract_one_to_four_family_homes'
+TRACT_MED_AGE = 'tract_median_age_of_housing_units'
 
 # field characteristics:
 LTV_DISP_NAME = 'LTV'  # To test get_disp_name()
@@ -369,24 +380,24 @@ HMDA_FIELDS = {
         DISP_NAME: 'Census Tract',
         DESCR: 'Eleven-digit census tract number'
     },
-    'derived_dwelling_category': {
+    DWELL_CAT: {
         DISP_NAME: 'Dwelling Category',
         DESCR: 'Derived dwelling type from Construction Method and '
                + 'Total Units fields for easier querying of '
                + 'specific records'
     },
-    'conforming_loan_limit': {
+    CON_LOAN_LIM: {
         DISP_NAME: 'GSE Conforming?',
         DESCR: 'Indicates whether the reported loan amount '
                + 'exceeds the GSE conforming loan limit'
     },
-    'derived_ethnicity': {
+    ETHN: {
         DISP_NAME: 'Ethnicity',
         DESCR: 'Single aggregated ethnicity categorization derived '
                + 'from applicant/borrower and '
                + 'co-applicant/co-borrower ethnicity fields'
     },
-    'derived_sex': {
+    SEX: {
         DISP_NAME: 'Sex',
         DESCR: 'Single aggregated sex categorization derived from '
                + 'applicant/borrower and co-applicant/co-borrower sex fields'
@@ -1365,36 +1376,36 @@ HMDA_FIELDS = {
             10: {DESCR: 'Not applicable'},
         }
     },
-    'tract_population': {
+    TRACT_POP: {
         DISP_NAME: 'Tract Population',
         DESCR: 'Total population in tract'
     },
-    'tract_minority_population_percent': {
+    TRACT_MIN_POP: {
         DISP_NAME: 'Tract Minority Population %',
         DESCR: 'Percentage of minority population to total '
                + 'population for tract, rounded to two decimal places'
     },
-    'ffiec_msa_md_median_family_income': {
+    MSA_MED_FAM_INC: {
         DISP_NAME: 'FFIEC Median Family Income for MSA/MD',
         DESCR: 'FFIEC Median family income in dollars for the MSA/MD '
                + 'in which the tract is located '
                + '(adjusted annually by FFIEC)'
     },
-    'tract_to_msa_income_percentage': {
+    TRACT_TO_INC: {
         DISP_NAME: 'Tract to MSA/MD Income %',
         DESCR: 'Percentage of tract median family income '
                + 'compared to MSA/MD median family income'
     },
-    'tract_owner_occupied_units': {
+    OWNER_UNITS: {
         DISP_NAME: 'Tract Owner Occupied Units',
         DESCR: 'Number of dwellings, including individual '
                + 'condominiums, that are lived in by the owner'
     },
-    'tract_one_to_four_family_homes': {
+    TRACT_FOUR_FAM: {
         DISP_NAME: 'Tract 1-4 Family Homes',
         DESCR: 'Dwellings that are built to house fewer than 5 families'
     },
-    'tract_median_age_of_housing_units': {
+    TRACT_MED_AGE: {
         DISP_NAME: 'Tract Median Age of Homes',
         DESCR: 'Tract median age of homes'
     }
