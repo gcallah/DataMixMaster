@@ -56,8 +56,12 @@ import hmda.aggr_query as aq
 import hmda.aggr_query_form as aqf
 
 import ami.fields as amiflds
-import ami.ami_form as aform
-import ami.ami_query as amiq
+import ami.ami_form as amiform
+import ami.ami_query as amiqry
+
+import geo_data.county_fields as cntflds
+import geo_data.county_form as cntform
+import geo_data.county_query as cntqry
 
 import report.data_set as ds
 import report.rpt as rpt
@@ -148,6 +152,7 @@ DOMAINS = 'Domains'
 MDATA_EP = 'MissingData'
 SERVERS = 'Servers'
 AMI = 'AMI'
+USCNT = 'USCounty'
 
 HELLO = '/hello'
 CHECKOUT_SESSION = f'/checkout_session/{CREATE}'
@@ -193,8 +198,8 @@ dmm_data = Namespace(DMM_DATA, 'Data our company stores')
 api.add_namespace(dmm_data)
 endpoints = Namespace(ENDPOINTS, 'Getting data about our endpoints.')
 api.add_namespace(endpoints)
-geo = Namespace(GEO, 'Getting data about our geographical data.')
-api.add_namespace(geo)
+geo_data = Namespace(GEO, 'Getting data about our geographical data.')
+api.add_namespace(geo_data)
 hmda_data = Namespace(HMDA_DATA, 'Data from the Home Mortgage Disclosure Act')
 api.add_namespace(hmda_data)
 infra = Namespace(INFRA, 'Getting data about our infrastructure.')
@@ -238,6 +243,9 @@ HMDA_FIELDS_W_NS = f'/{HMDA_DATA}/{FIELDS}'
 AMI_FORM_W_NS = f'/{DMM_DATA}/{AMI}/{FORM}'
 AMI_FIELDS_W_NS = f'/{DMM_DATA}/{AMI}/{FIELDS}'
 AMI_LIST_W_NS = f'/{DMM_DATA}/{AMI}/{LIST}'
+USCNT_FORM_W_NS = f'/{GEO}/{USCNT}/{FORM}'
+USCNT_FIELDS_W_NS = f'/{GEO}/{USCNT}/{FIELDS}'
+USCNT_LIST_W_NS = f'/{GEO}/{USCNT}/{LIST}'
 
 # For the frontend:
 ENDPOINTS_MAP = {
@@ -278,6 +286,9 @@ ENDPOINTS_MAP = {
     'ServerMap': f'{SERVERS_W_NS}/{MAP}',
     'Signup': SIGNUP_W_NS,
     'STypes': f'{STYPES_W_NS}/{MAP}',
+    'USCountyForm': USCNT_FORM_W_NS,
+    'USCountyFields': USCNT_FIELDS_W_NS,
+    'USCountyList': USCNT_LIST_W_NS,
     'ValidEditor': IS_VALID_ED_W_NS,
 }
 
@@ -321,7 +332,7 @@ class Hello(Resource):
 EP_MAP_KEY = 'Endpoint Map'
 
 
-@geo.route(f'/{COUNTRIES}/{MAP}')
+@geo_data.route(f'/{COUNTRIES}/{MAP}')
 class CountryMap(Resource):
     """
     This endpoint lists all countries, mapping
@@ -334,7 +345,7 @@ class CountryMap(Resource):
         return {"Countries": crepo.fetch_countries()}
 
 
-@geo.route(f'/{STATES}/{MAP}')
+@geo_data.route(f'/{STATES}/{MAP}')
 class StateMap(Resource):
     """
     This endpoint lists all US states.
@@ -999,6 +1010,65 @@ class DMMData(Resource):
         return resp
 
 
+USCNT_FIELDS = 'US County fields'
+
+
+@geo_data.route(f'/{USCNT}/{FIELDS}')
+class USCountyFields(Resource):
+    """
+    Get the USCNT fields.
+    """
+    def get(self):
+        """
+        Get the USCNT fields.
+        """
+        fields = cntflds.get_flds()
+        return {USCNT_FIELDS: fields}
+
+
+USCNT_FORM = 'US County query form'
+
+
+@geo_data.route(f'/{USCNT}/{FORM}')
+class USCountyForm(Resource):
+    """
+    Get the form for querying the USCNT data.
+    """
+    def get(self):
+        """
+        Get the form for querying the USCNT data.
+        """
+        form = cntform.get_form()
+        return {USCNT_FORM: form}
+
+
+USCNTS = 'US Counties'
+
+
+@geo_data.route(f'/{USCNT}/{LIST}')
+class USCountyList(Resource):
+    """
+    This endpoint lists USCNT data.
+    """
+
+    @api.response(HTTPStatus.OK, 'Success')
+    @api.response(HTTPStatus.NOT_FOUND, 'Data not found')
+    @api.doc(params=cntform.get_form_descr())
+    def get(self):
+        """
+        Returns US County data.
+        """
+        args = acmn.get_args_from_req(request)
+        split_list(args, cntqry.STATE)
+        try:
+            amis = cntqry.fetch_counties()  # params=args)
+            if amis is None:
+                raise wz.NotFound(f'No data for: {args}')
+        except ValueError as e:
+            raise wz.BadRequest(f'Bad param: {str(e)}')
+        return {USCNTS: amis}
+
+
 AMI_FIELDS = 'AMI fields'
 
 
@@ -1027,7 +1097,7 @@ class AmiForm(Resource):
         """
         Get the form for querying the AMI data.
         """
-        form = aform.get_form()
+        form = amiform.get_form()
         return {AMI_FORM: form}
 
 
@@ -1035,12 +1105,12 @@ AMIS = 'Area Median Incomes'
 
 
 @dmm_data.route(f'/{AMI}/{LIST}')
-class AMIList(Resource):
+class AmiList(Resource):
     """
     This endpoint lists AMI data.
     """
-    params = aform.get_form_descr()
-    params = params | {amiq.FIPS: 'FIPS county code'}
+    params = amiform.get_form_descr()
+    params = params | {amiqry.FIPS: 'FIPS county code'}
 
     @api.response(HTTPStatus.OK, 'Success')
     @api.response(HTTPStatus.NOT_FOUND, 'Data not found')
@@ -1050,11 +1120,11 @@ class AMIList(Resource):
         Returns AMI data.
         """
         args = acmn.get_args_from_req(request)
-        split_list(args, amiq.STATE)
-        split_list(args, amiq.YEAR)
-        split_list(args, amiq.FIPS)
+        split_list(args, amiqry.STATE)
+        split_list(args, amiqry.YEAR)
+        split_list(args, amiqry.FIPS)
         try:
-            amis = amiq.fetch_amis(params=args)
+            amis = amiqry.fetch_amis(params=args)
             if amis is None:
                 raise wz.NotFound(f'No data for: {args}')
         except ValueError as e:
