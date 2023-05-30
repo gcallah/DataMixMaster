@@ -30,17 +30,26 @@ DENIAL_REASON4 = 'denial_reason-4'
 AUS3 = 'aus-3'
 AUS4 = 'aus-4'
 AUS5 = 'aus-5'
+ETHN = 'derived_ethnicity'
+APP_ETHN1 = 'applicant_ethnicity-1'
+APP_ETHN2 = 'applicant_ethnicity-2'
 APP_ETHN3 = 'applicant_ethnicity-3'
 APP_ETHN4 = 'applicant_ethnicity-4'
 APP_ETHN5 = 'applicant_ethnicity-5'
+CO_APP_ETHN1 = 'co-applicant_ethnicity-1'
+CO_APP_ETHN2 = 'co-applicant_ethnicity-2'
 CO_APP_ETHN3 = 'co-applicant_ethnicity-3'
 CO_APP_ETHN4 = 'co-applicant_ethnicity-4'
 CO_APP_ETHN5 = 'co-applicant_ethnicity-5'
 APP_ETHN_OBS = 'applicant_ethnicity_observed'
 CO_APP_ETHN_OBS = 'co-applicant_ethnicity_observed'
+APP_RACE1 = 'applicant_race-1'
+APP_RACE2 = 'applicant_race-2'
 APP_RACE3 = 'applicant_race-3'
 APP_RACE4 = 'applicant_race-4'
 APP_RACE5 = 'applicant_race-5'
+CO_APP_RACE1 = 'co-applicant_race-1'
+CO_APP_RACE2 = 'co-applicant_race-2'
 CO_APP_RACE3 = 'co-applicant_race-3'
 CO_APP_RACE4 = 'co-applicant_race-4'
 CO_APP_RACE5 = 'co-applicant_race-5'
@@ -49,13 +58,33 @@ CO_APP_RACE_OBS = 'co-applicant_race_observed'
 INC_DIV_AMI = 'income_div_ami'
 MSA_MD = 'derived_msa-md'
 MSA_MD_LEN = 5
+CON_LOAN_LIM = 'conforming_loan_limit'
+DWELL_CAT = 'derived_dwelling_category'
+SEX = 'derived_sex'
+TRACT_POP = 'tract_population'
+TRACT_MIN_POP = 'tract_minority_population_percent'
+MSA_MED_FAM_INC = 'ffiec_msa_md_median_family_income'
+TRACT_TO_INC = 'tract_to_msa_income_percentage'
+OWNER_UNITS = 'tract_owner_occupied_units'
+TRACT_FOUR_FAM = 'tract_one_to_four_family_homes'
+TRACT_MED_AGE = 'tract_median_age_of_housing_units'
+
+AMIN_ALNAT = 'American Indian or Alaska Native'
+ASIAN = 'Asian'
+BLK_AA = 'Black or African American'
+HWI_PI = 'Native Hawaiian or Other Pacific Islander'
+TWO_MORE_RACE = '2 or more minority races'
+FREE_FORM_TXT = 'Free Form Text Only'
+JOINT = 'joint'
+WHITE = 'White'
+RACE_NA = 'Race Not Available'
 
 # field characteristics:
 LTV_DISP_NAME = 'LTV'  # To test get_disp_name()
 
 EXEMPT = 'exempt'
 
-TEST_RACE = 'Asian'
+TEST_RACE = ASIAN
 
 LTV_0_DESCR = 'Under 65%'
 LTV_SAMPLE_VALUE = 67.45
@@ -112,33 +141,15 @@ HMDA_FIELDS = {
         DESCR: 'Single aggregated race categorization derived from '
                + 'applicant/borrower and co-applicant/co-borrower race fields',
         CHOICES: {
-            'American Indian or Alaska Native': {
-                DESCR: 'American Indian or Alaska Native'
-            },
-            'Asian': {
-                DESCR: 'Asian'
-            },
-            'Black or African American': {
-                DESCR: 'Black or African American'
-            },
-            'Native Hawaiian or Other Pacific Islander': {
-                DESCR: 'Native Hawaiian or Other Pacific Islander'
-            },
-            'White': {
-                DESCR: 'White'
-            },
-            '2 or more minority races': {
-                DESCR: '2 or more minority races'
-            },
-            'Joint': {
-                DESCR: 'Joint'
-            },
-            'Free Form Text Only': {
-                DESCR: 'Free Form Text Only'
-            },
-            'Race Not Available': {
-                DESCR: 'Race Not Available'
-            },
+            AMIN_ALNAT: {DESCR: AMIN_ALNAT},
+            ASIAN: {DESCR: ASIAN},
+            BLK_AA: {DESCR: BLK_AA},
+            HWI_PI: {DESCR: HWI_PI},
+            WHITE: {DESCR: WHITE},
+            TWO_MORE_RACE: {DESCR: TWO_MORE_RACE},
+            JOINT: {DESCR: JOINT},
+            FREE_FORM_TXT: {DESCR: FREE_FORM_TXT},
+            RACE_NA: {DESCR: RACE_NA},
         },
     },
     PURPOSE: {
@@ -369,24 +380,24 @@ HMDA_FIELDS = {
         DISP_NAME: 'Census Tract',
         DESCR: 'Eleven-digit census tract number'
     },
-    'derived_dwelling_category': {
+    DWELL_CAT: {
         DISP_NAME: 'Dwelling Category',
         DESCR: 'Derived dwelling type from Construction Method and '
                + 'Total Units fields for easier querying of '
                + 'specific records'
     },
-    'conforming_loan_limit': {
+    CON_LOAN_LIM: {
         DISP_NAME: 'GSE Conforming?',
         DESCR: 'Indicates whether the reported loan amount '
                + 'exceeds the GSE conforming loan limit'
     },
-    'derived_ethnicity': {
+    ETHN: {
         DISP_NAME: 'Ethnicity',
         DESCR: 'Single aggregated ethnicity categorization derived '
                + 'from applicant/borrower and '
                + 'co-applicant/co-borrower ethnicity fields'
     },
-    'derived_sex': {
+    SEX: {
         DISP_NAME: 'Sex',
         DESCR: 'Single aggregated sex categorization derived from '
                + 'applicant/borrower and co-applicant/co-borrower sex fields'
@@ -658,7 +669,7 @@ HMDA_FIELDS = {
             1111: {DESCR: 'Exempt'}
         }
     },
-    'applicant_ethnicity-1': {
+    APP_ETHN1: {
         DISP_NAME: ' Applicant Ethnicity 1',
         DESCR: 'Ethnicity of the applicant or borrower',
         CHOICES: {
@@ -674,7 +685,7 @@ HMDA_FIELDS = {
             4: {DESCR: 'Not applicable'}
         }
     },
-    'applicant_ethnicity-2': {
+    APP_ETHN2: {
         DISP_NAME: 'Applicant Ethnicity 2',
         DESCR: 'Ethnicity of the applicant or borrower',
         CHOICES: {
@@ -738,7 +749,7 @@ HMDA_FIELDS = {
             4: {DESCR: 'Not applicable'},
         }
     },
-    'co-applicant_ethnicity-1': {
+    CO_APP_ETHN1: {
         DISP_NAME: 'Co-Applicant Ethnicity 1',
         DESCR: 'Ethnicity of the first co-applicant or borrower',
         CHOICES: {
@@ -755,7 +766,7 @@ HMDA_FIELDS = {
             5: {DESCR: 'No co-applicant'},
         }
     },
-    'co-applicant_ethnicity-2': {
+    CO_APP_ETHN2: {
         DISP_NAME: 'Co-Applicant Ethnicity 2',
         DESCR: 'Ethnicity of the first co-applicant or borrower',
         CHOICES: {
@@ -850,7 +861,7 @@ HMDA_FIELDS = {
             4: {DESCR: 'No co-applicant'}
         }
     },
-    'applicant_race-1': {
+    APP_RACE1: {
         DISP_NAME: 'Applicant Race 1',
         DESCR: 'Race of the applicant or borrower',
         CHOICES: {
@@ -875,7 +886,7 @@ HMDA_FIELDS = {
             7: {DESCR: 'Not applicable'}
         }
     },
-    'applicant_race-2': {
+    APP_RACE2: {
         DISP_NAME: 'Applicant Race 2',
         DESCR: 'Race of the applicant or borrower',
         CHOICES: {
@@ -975,7 +986,7 @@ HMDA_FIELDS = {
             7: {DESCR: 'Not applicable'},
         }
     },
-    'co-applicant_race-1': {
+    CO_APP_RACE1: {
         DISP_NAME: 'Co-Applicant Race 1',
         DESCR: 'Race of the co-applicant or co-borrower',
         CHOICES: {
@@ -1001,7 +1012,7 @@ HMDA_FIELDS = {
             8: {DESCR: 'No co-applicant'},
         }
     },
-    'co-applicant_race-2': {
+    CO_APP_RACE2: {
         DISP_NAME: 'Co-Applicant Race 2',
         DESCR: 'Race of the co-applicant or co-borrower',
         CHOICES: {
@@ -1365,36 +1376,36 @@ HMDA_FIELDS = {
             10: {DESCR: 'Not applicable'},
         }
     },
-    'tract_population': {
+    TRACT_POP: {
         DISP_NAME: 'Tract Population',
         DESCR: 'Total population in tract'
     },
-    'tract_minority_population_percent': {
+    TRACT_MIN_POP: {
         DISP_NAME: 'Tract Minority Population %',
         DESCR: 'Percentage of minority population to total '
                + 'population for tract, rounded to two decimal places'
     },
-    'ffiec_msa_md_median_family_income': {
+    MSA_MED_FAM_INC: {
         DISP_NAME: 'FFIEC Median Family Income for MSA/MD',
         DESCR: 'FFIEC Median family income in dollars for the MSA/MD '
                + 'in which the tract is located '
                + '(adjusted annually by FFIEC)'
     },
-    'tract_to_msa_income_percentage': {
+    TRACT_TO_INC: {
         DISP_NAME: 'Tract to MSA/MD Income %',
         DESCR: 'Percentage of tract median family income '
                + 'compared to MSA/MD median family income'
     },
-    'tract_owner_occupied_units': {
+    OWNER_UNITS: {
         DISP_NAME: 'Tract Owner Occupied Units',
         DESCR: 'Number of dwellings, including individual '
                + 'condominiums, that are lived in by the owner'
     },
-    'tract_one_to_four_family_homes': {
+    TRACT_FOUR_FAM: {
         DISP_NAME: 'Tract 1-4 Family Homes',
         DESCR: 'Dwellings that are built to house fewer than 5 families'
     },
-    'tract_median_age_of_housing_units': {
+    TRACT_MED_AGE: {
         DISP_NAME: 'Tract Median Age of Homes',
         DESCR: 'Tract median age of homes'
     }

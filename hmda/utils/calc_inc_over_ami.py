@@ -65,7 +65,7 @@ def calc(year: int, state: str, county: str = None):
     """
     incomes_processed = {}
     db_nm = dbc.setup_connection(dbc.HMDA_DB)
-    filters = {fldsd.YEAR: year}  | get_ami_filter()
+    filters = {fldsd.YEAR: year} | get_ami_filter()
     filters = filters | {fldsd.COUNTY: county}
     filters = filters | {fldsd.INCOME: {'$ne': 'NA'}}
     fips = county

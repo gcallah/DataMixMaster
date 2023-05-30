@@ -38,7 +38,8 @@ def create_aggrs():
             states.append(line.rstrip())
 
     years = [2018, 2019, 2020, 2021]
-    states = ['CO', 'CT', 'DE', 'DC', 'FL', 'GA', 'HI', 'ID', 'IL', 'IN', 'IA', 'KS', 'KY', 'LA']
+    states = ['CO', 'CT', 'DE', 'DC', 'FL', 'GA', 'HI', 'ID', 'IL', 'IN',
+              'IA', 'KS', 'KY', 'LA']
     LIMIT = 99999999
 
     fields_dict = get_aggr_dict()
