@@ -6,7 +6,8 @@ so we make no provisions for that.
 import data.db_connect as dbc
 
 from geo_data.county_fields import (
-    FIPS, FIPS_LEN, COUNTY_NM, STATE
+    FIPS, FIPS_LEN, COUNTY_NM, STATE,
+    POP2020, AREA, CSA,
 )
 
 SUCCESS = 0
@@ -27,18 +28,25 @@ TEST_COUNTY = {
 }
 
 
-def fetch_counties():
+def fetch_counties(state=None):
     """
     Fetch all counties: returns a dict keyed by fips
     """
+    filters = {}
+    if state:
+        filters = {STATE: state}
     db_nm = dbc.setup_connection(COUNTY_DB)
-    county_list = dbc.fetch_all(db_nm, COUNTY_COLLECT,
-                                sort=dbc.ASC, sort_fld=COUNTY_NM)
+    county_list = dbc.select(db_nm, COUNTY_COLLECT, no_id=True,
+                             filters=filters,
+                             sort=dbc.ASC, sort_fld=COUNTY_NM)
     county_dict = {}
     for county in county_list:
         county_dict[county[FIPS]] = {
-            STATE: county[STATE],
-            COUNTY_NM: county[COUNTY_NM],
+            STATE: county.get(STATE, ''),
+            COUNTY_NM: county.get(COUNTY_NM, ''),
+            POP2020: county.get(POP2020, 'NA'),
+            AREA: county.get(AREA, 'NA'),
+            CSA: county.get(CSA, 'NA'),
         }
     return county_dict
 
@@ -65,8 +73,6 @@ def fetch_state_counties(state: str) -> list:
     db_nm = dbc.setup_connection(COUNTY_DB)
     county_list = dbc.select(db_nm, COUNTY_COLLECT, no_id=True,
                              filters={STATE: state})
-    for county in county_list:
-        del county[STATE]  # Since we selected by state already!
     return county_list
 
 
@@ -83,15 +89,25 @@ Right now add and del county are only used by tests, and
 so don't need tests themselves.
 """
 
+TEST_FIPS = '0' * FIPS_LEN
+TEST_COUNTY = {
+    FIPS: TEST_FIPS,
+    COUNTY_NM: 'Marin',
+    STATE: TEST_STATE,
+    POP2020: 2400,
+    AREA: 54.3,
+    CSA: 'Boondocks',
+}
 
-def add_county(county):
+
+def add_county(county_dict):
     db_nm = dbc.setup_connection(COUNTY_DB)
-    return dbc.insert_doc(db_nm, COUNTY_COLLECT, county)
+    return dbc.insert_doc(db_nm, COUNTY_COLLECT, county_dict)
 
 
-def del_county(county):
+def del_county(fips):
     db_nm = dbc.setup_connection(COUNTY_DB)
-    return dbc.del_one(db_nm, COUNTY_COLLECT, county)
+    return dbc.del_one(db_nm, COUNTY_COLLECT, {FIPS: fips})
 
 
 def main():
@@ -99,9 +115,9 @@ def main():
     Run this as a program to see the output formats!
     """
     print("Interactive test of county data module.")
-    # print(f'{fetch_counties()=}')
-    print(f'{fetch_counties_by_state()=}')
-    # print(f'{fetch_state_counties("CT")=}')
+    print(f'{fetch_counties("CT")=}')
+    # print(f'{fetch_counties_by_state()=}')
+    print(f'\n\n{fetch_state_counties("CT")=}')
     # print(f'{get_state_fips_list("CT")=}')
 
 

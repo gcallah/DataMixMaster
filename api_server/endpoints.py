@@ -1059,9 +1059,9 @@ class USCountyList(Resource):
         Returns US County data.
         """
         args = acmn.get_args_from_req(request)
-        split_list(args, cntqry.STATE)
+        state = args.get(cntqry.STATE, None)
         try:
-            amis = cntqry.fetch_counties()  # params=args)
+            amis = cntqry.fetch_counties(state)
             if amis is None:
                 raise wz.NotFound(f'No data for: {args}')
         except ValueError as e:
@@ -1157,9 +1157,12 @@ class HMDAAggrList(Resource):
     This endpoint returns mortgage aggregates for some fields,
     for some regions.
     """
+    params = aqf.get_form_descr()
+    print(f'{params=}')
+
     @api.response(HTTPStatus.OK, 'Success')
     @api.response(HTTPStatus.NOT_FOUND, 'State not found')
-    @api.doc(params=aqf.get_form_descr())
+    @api.doc(params=params)
     def get(self):
         """
         Returns aggregate loan data as a list.
@@ -1168,7 +1171,7 @@ class HMDAAggrList(Resource):
         split_list(args, aqf.FIELDS)
         split_list(args, aqf.STATES)
         aggrs = aq.fetch_aggrs(args.get(aqf.FIELDS, []),
-                               nation=args.get(aqf.NATIONAL, False),
+                               # nation=args.get(aqf.NATIONAL, False),
                                states=args.get(aqf.STATES, []))
 
         if aggrs is None:

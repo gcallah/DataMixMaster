@@ -7,6 +7,9 @@ FIPS = 'fips'
 FIPS_DISP_NM = 'FIPS'
 COUNTY_NM = 'name'
 STATE = 'state'
+POP2020 = 'pop2020'
+AREA = 'area_sqm'
+CSA = 'csa'
 TEST_FLD_NM = FIPS
 TEST_FLD_DISP_NM = FIPS_DISP_NM
 FIPS_LEN = 5
@@ -23,6 +26,18 @@ COUNTY_FIELDS = {
     STATE: {
         DISP_NAME: 'State',
         DESCR: 'The state the county is in',
+    },
+    POP2020: {
+        DISP_NAME: 'Population (2020 census)',
+        DESCR: 'County population according to the 2020 census.',
+    },
+    AREA: {
+        DISP_NAME: 'Area (sq. miles)',
+        DESCR: 'County area in square miles',
+    },
+    CSA: {
+        DISP_NAME: 'Core Statistical Area',
+        DESCR: 'The core statistical area of the county',
     },
 }
 
