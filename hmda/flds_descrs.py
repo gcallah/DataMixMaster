@@ -30,17 +30,26 @@ DENIAL_REASON4 = 'denial_reason-4'
 AUS3 = 'aus-3'
 AUS4 = 'aus-4'
 AUS5 = 'aus-5'
+ETHN = 'derived_ethnicity'
+APP_ETHN1 = 'applicant_ethnicity-1'
+APP_ETHN2 = 'applicant_ethnicity-2'
 APP_ETHN3 = 'applicant_ethnicity-3'
 APP_ETHN4 = 'applicant_ethnicity-4'
 APP_ETHN5 = 'applicant_ethnicity-5'
+CO_APP_ETHN1 = 'co-applicant_ethnicity-1'
+CO_APP_ETHN2 = 'co-applicant_ethnicity-2'
 CO_APP_ETHN3 = 'co-applicant_ethnicity-3'
 CO_APP_ETHN4 = 'co-applicant_ethnicity-4'
 CO_APP_ETHN5 = 'co-applicant_ethnicity-5'
 APP_ETHN_OBS = 'applicant_ethnicity_observed'
 CO_APP_ETHN_OBS = 'co-applicant_ethnicity_observed'
+APP_RACE1 = 'applicant_race-1'
+APP_RACE2 = 'applicant_race-2'
 APP_RACE3 = 'applicant_race-3'
 APP_RACE4 = 'applicant_race-4'
 APP_RACE5 = 'applicant_race-5'
+CO_APP_RACE1 = 'co-applicant_race-1'
+CO_APP_RACE2 = 'co-applicant_race-2'
 CO_APP_RACE3 = 'co-applicant_race-3'
 CO_APP_RACE4 = 'co-applicant_race-4'
 CO_APP_RACE5 = 'co-applicant_race-5'
@@ -51,7 +60,6 @@ MSA_MD = 'derived_msa-md'
 MSA_MD_LEN = 5
 CON_LOAN_LIM = 'conforming_loan_limit'
 DWELL_CAT = 'derived_dwelling_category'
-ETHN = 'derived_ethnicity'
 SEX = 'derived_sex'
 TRACT_POP = 'tract_population'
 TRACT_MIN_POP = 'tract_minority_population_percent'
@@ -61,12 +69,22 @@ OWNER_UNITS = 'tract_owner_occupied_units'
 TRACT_FOUR_FAM = 'tract_one_to_four_family_homes'
 TRACT_MED_AGE = 'tract_median_age_of_housing_units'
 
+AMIN_ALNAT = 'American Indian or Alaska Native'
+ASIAN = 'Asian'
+BLK_AA = 'Black or African American'
+HWI_PI = 'Native Hawaiian or Other Pacific Islander'
+TWO_MORE_RACE = '2 or more minority races'
+FREE_FORM_TXT = 'Free Form Text Only'
+JOINT = 'joint'
+WHITE = 'White'
+RACE_NA = 'Race Not Available'
+
 # field characteristics:
 LTV_DISP_NAME = 'LTV'  # To test get_disp_name()
 
 EXEMPT = 'exempt'
 
-TEST_RACE = 'Asian'
+TEST_RACE = ASIAN
 
 LTV_0_DESCR = 'Under 65%'
 LTV_SAMPLE_VALUE = 67.45
@@ -123,33 +141,15 @@ HMDA_FIELDS = {
         DESCR: 'Single aggregated race categorization derived from '
                + 'applicant/borrower and co-applicant/co-borrower race fields',
         CHOICES: {
-            'American Indian or Alaska Native': {
-                DESCR: 'American Indian or Alaska Native'
-            },
-            'Asian': {
-                DESCR: 'Asian'
-            },
-            'Black or African American': {
-                DESCR: 'Black or African American'
-            },
-            'Native Hawaiian or Other Pacific Islander': {
-                DESCR: 'Native Hawaiian or Other Pacific Islander'
-            },
-            'White': {
-                DESCR: 'White'
-            },
-            '2 or more minority races': {
-                DESCR: '2 or more minority races'
-            },
-            'Joint': {
-                DESCR: 'Joint'
-            },
-            'Free Form Text Only': {
-                DESCR: 'Free Form Text Only'
-            },
-            'Race Not Available': {
-                DESCR: 'Race Not Available'
-            },
+            AMIN_ALNAT: {DESCR: AMIN_ALNAT},
+            ASIAN: {DESCR: ASIAN},
+            BLK_AA: {DESCR: BLK_AA},
+            HWI_PI: {DESCR: HWI_PI},
+            WHITE: {DESCR: WHITE},
+            TWO_MORE_RACE: {DESCR: TWO_MORE_RACE},
+            JOINT: {DESCR: JOINT},
+            FREE_FORM_TXT: {DESCR: FREE_FORM_TXT},
+            RACE_NA: {DESCR: RACE_NA},
         },
     },
     PURPOSE: {
@@ -669,7 +669,7 @@ HMDA_FIELDS = {
             1111: {DESCR: 'Exempt'}
         }
     },
-    'applicant_ethnicity-1': {
+    APP_ETHN1: {
         DISP_NAME: ' Applicant Ethnicity 1',
         DESCR: 'Ethnicity of the applicant or borrower',
         CHOICES: {
@@ -685,7 +685,7 @@ HMDA_FIELDS = {
             4: {DESCR: 'Not applicable'}
         }
     },
-    'applicant_ethnicity-2': {
+    APP_ETHN2: {
         DISP_NAME: 'Applicant Ethnicity 2',
         DESCR: 'Ethnicity of the applicant or borrower',
         CHOICES: {
@@ -749,7 +749,7 @@ HMDA_FIELDS = {
             4: {DESCR: 'Not applicable'},
         }
     },
-    'co-applicant_ethnicity-1': {
+    CO_APP_ETHN1: {
         DISP_NAME: 'Co-Applicant Ethnicity 1',
         DESCR: 'Ethnicity of the first co-applicant or borrower',
         CHOICES: {
@@ -766,7 +766,7 @@ HMDA_FIELDS = {
             5: {DESCR: 'No co-applicant'},
         }
     },
-    'co-applicant_ethnicity-2': {
+    CO_APP_ETHN2: {
         DISP_NAME: 'Co-Applicant Ethnicity 2',
         DESCR: 'Ethnicity of the first co-applicant or borrower',
         CHOICES: {
@@ -861,7 +861,7 @@ HMDA_FIELDS = {
             4: {DESCR: 'No co-applicant'}
         }
     },
-    'applicant_race-1': {
+    APP_RACE1: {
         DISP_NAME: 'Applicant Race 1',
         DESCR: 'Race of the applicant or borrower',
         CHOICES: {
@@ -886,7 +886,7 @@ HMDA_FIELDS = {
             7: {DESCR: 'Not applicable'}
         }
     },
-    'applicant_race-2': {
+    APP_RACE2: {
         DISP_NAME: 'Applicant Race 2',
         DESCR: 'Race of the applicant or borrower',
         CHOICES: {
@@ -986,7 +986,7 @@ HMDA_FIELDS = {
             7: {DESCR: 'Not applicable'},
         }
     },
-    'co-applicant_race-1': {
+    CO_APP_RACE1: {
         DISP_NAME: 'Co-Applicant Race 1',
         DESCR: 'Race of the co-applicant or co-borrower',
         CHOICES: {
@@ -1012,7 +1012,7 @@ HMDA_FIELDS = {
             8: {DESCR: 'No co-applicant'},
         }
     },
-    'co-applicant_race-2': {
+    CO_APP_RACE2: {
         DISP_NAME: 'Co-Applicant Race 2',
         DESCR: 'Race of the co-applicant or co-borrower',
         CHOICES: {

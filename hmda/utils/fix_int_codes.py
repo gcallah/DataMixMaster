@@ -22,7 +22,8 @@ def fix_ints():
             print(f'Working on state {state} in the year {year}')
             fltrs = {fldsd.YEAR: year}
             proj_flds = [fldsd.COUNTY, fldsd.MSA_MD, fldsd.CENSUS_TRACT]
-            docs = dbc.select(db_nm=dbc.HMDA_DB, collect_nm=state, filters=fltrs, proj=proj_flds)
+            docs = dbc.select(db_nm=dbc.HMDA_DB, collect_nm=state,
+                              filters=fltrs, proj=proj_flds)
             print('Select complete')
             count = 0
             for doc in docs:
@@ -32,9 +33,12 @@ def fix_ints():
                 county_str = str(doc[fldsd.COUNTY])
                 msa_str = str(doc[fldsd.MSA_MD])
                 census_str = str(doc[fldsd.CENSUS_TRACT])
-                update_dict = {fldsd.COUNTY: _add_leading_(fldsd.COUNTY_LEN, county_str),
-                               fldsd.MSA_MD: _add_leading_(fldsd.MSA_MD_LEN, msa_str),
-                               fldsd.CENSUS_TRACT: _add_leading_(fldsd.CENSUS_TRACT_LEN, census_str)}
+                update_dict = {fldsd.COUNTY: _add_leading_(
+                                    fldsd.COUNTY_LEN, county_str),
+                               fldsd.MSA_MD: _add_leading_(
+                                   fldsd.MSA_MD_LEN, msa_str),
+                               fldsd.CENSUS_TRACT: _add_leading_(
+                                   fldsd.CENSUS_TRACT_LEN, census_str)}
                 dbc.update_doc(dbc.HMDA_DB, state, filters=doc_id,
                                update_dict=update_dict)
 
