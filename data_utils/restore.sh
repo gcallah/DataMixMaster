@@ -16,12 +16,17 @@ for collection in ${GeoCollections[@]}; do
     $IMP --db=geoDB --collection $collection --drop --file $BKUP_DIR/$collection.json
 done
 
-for collection in ${UserCollections[@]}; do
+for collection in ${HMDACollections[@]}; do
     echo "Restoring $collection"
-    $IMP --db=userDB --collection $collection --drop --file $BKUP_DIR/$collection.json
+    $IMP --db=hmdaDB --collection $collection --drop --file $BKUP_DIR/$collection.json
 done
 
 for collection in ${TimeSeriesCollections[@]}; do
     echo "Restoring $collection"
     $IMP --db=time_seriesDB --collection $collection --drop --file $BKUP_DIR/$collection.json
+done
+
+for collection in ${UserCollections[@]}; do
+    echo "Restoring $collection"
+    $IMP --db=userDB --collection $collection --drop --file $BKUP_DIR/$collection.json
 done

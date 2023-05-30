@@ -13,14 +13,19 @@ for collection in ${GeoCollections[@]}; do
     $EXP --collection=$collection --db=geoDB --out=$BKUP_DIR/$collection.json $CONNECT_STR --username $USER --password $MONGO_PASSWD
 done
 
-for collection in ${UserCollections[@]}; do
+for collection in ${HMDACollections[@]}; do
     echo "Backing up $collection"
-    $EXP --collection=$collection --db=userDB --out=$BKUP_DIR/$collection.json $CONNECT_STR --username $USER --password $MONGO_PASSWD
+    $EXP --collection=$collection --db=hmdaDB --out=$BKUP_DIR/$collection.json $CONNECT_STR --username $USER --password $MONGO_PASSWD
 done
 
 for collection in ${TimeSeriesCollections[@]}; do
     echo "Backing up $collection"
     $EXP --collection=$collection --db=time_seriesDB --out=$BKUP_DIR/$collection.json $CONNECT_STR --username $USER --password $MONGO_PASSWD
+done
+
+for collection in ${UserCollections[@]}; do
+    echo "Backing up $collection"
+    $EXP --collection=$collection --db=userDB --out=$BKUP_DIR/$collection.json $CONNECT_STR --username $USER --password $MONGO_PASSWD
 done
 
 cd $DATA_DIR; git commit $BKUP_DIR/*.json -m "Mongo DB backup"; git pull origin master; git push origin master

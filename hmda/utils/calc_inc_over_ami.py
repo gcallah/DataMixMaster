@@ -110,7 +110,7 @@ def main():
     year = int(year)
     counties = cqry.get_state_fips_list(state)
     for fips in counties:
-        print(f'{year=}, {fips=}')
+        print(f'{state=}, {year=}, {fips=}')
         calc(year, state, fips)
         sleep(10)
 
