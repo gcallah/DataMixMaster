@@ -29,6 +29,18 @@ from common.api_consts import USER
 from common.constants import START_DATE, END_DATE
 from common.log import log_info
 
+import ami.fields as amiflds
+import ami.ami_form as amiform
+import ami.ami_query as amiqry
+
+import api_server.run_query as rq
+from api_server.menus import (
+    AMI, USCNT,
+    AMIS, USCNTS,
+    DMM_DATA, GEO_DATA,
+)
+import api_server.menus as mnu
+
 import data.data_fmts as dfmt
 import data.domain as dom
 import data.freq as frq
@@ -55,10 +67,6 @@ import hmda.state_query_form as sqf
 import hmda.aggr_query as aq
 import hmda.aggr_query_form as aqf
 
-import ami.fields as amiflds
-import ami.ami_form as amiform
-import ami.ami_query as amiqry
-
 import geo_data.county_fields as cntflds
 import geo_data.county_form as cntform
 import geo_data.county_query as cntqry
@@ -66,8 +74,6 @@ import geo_data.county_query as cntqry
 import report.data_set as ds
 import report.rpt as rpt
 import report.rpt_params as rparam
-
-import api_server.run_query as rq
 
 app = Flask(__name__, static_folder=wd.STATIC_DIR)
 app.config['RESTX_ERROR_404_HELP'] = False
@@ -151,8 +157,6 @@ KEY_TYPES = 'KeyTypes'
 DOMAINS = 'Domains'
 MDATA_EP = 'MissingData'
 SERVERS = 'Servers'
-AMI = 'AMI'
-USCNT = 'USCounty'
 
 HELLO = '/hello'
 CHECKOUT_SESSION = f'/checkout_session/{CREATE}'
@@ -174,11 +178,11 @@ ACCOUNT = 'account'
 ADD_API = 'add_api'
 APIS = 'APIs'
 ENDPOINTS = 'endpoints'
-DMM_DATA = 'DMMData'
-GEO = 'Geographical'
 HMDA_DATA = 'HMDAData'
 INFRA = 'infrastruct'
 REPORT = 'report'
+MENUS = 'menus'
+
 # types of HMDA data
 STATE = 'state'
 AGGR = 'aggregate'
@@ -198,7 +202,7 @@ dmm_data = Namespace(DMM_DATA, 'Data our company stores')
 api.add_namespace(dmm_data)
 endpoints = Namespace(ENDPOINTS, 'Getting data about our endpoints.')
 api.add_namespace(endpoints)
-geo_data = Namespace(GEO, 'Getting data about our geographical data.')
+geo_data = Namespace(GEO_DATA, 'Getting data about our geographical data.')
 api.add_namespace(geo_data)
 hmda_data = Namespace(HMDA_DATA, 'Data from the Home Mortgage Disclosure Act')
 api.add_namespace(hmda_data)
@@ -206,6 +210,8 @@ infra = Namespace(INFRA, 'Getting data about our infrastructure.')
 api.add_namespace(infra)
 report = Namespace(REPORT, 'Specifying and creating a report')
 api.add_namespace(report)
+menus = Namespace(MENUS, 'Serving various menus')
+api.add_namespace(menus)
 
 # Now add the namespace (NS) to the endpoints:
 DMM_DATA_W_NS = f'{DMM_DATA}'
@@ -226,7 +232,7 @@ RPT_FORM_W_NS = f'/{REPORT}/{FORM}'
 RPT_DESTS_W_NS = f'/{REPORT}/{RPT_DESTS}'
 IS_VALID_ED_W_NS = f'/{REPORT}/{IS_VALID_ED}'
 CATS_W_NS = f'/{API_TYPES}/{CATS}'
-COUNTRIES_W_NS = f'/{GEO}/{COUNTRIES}'
+COUNTRIES_W_NS = f'/{GEO_DATA}/{COUNTRIES}'
 SERVERS_W_NS = f'/{INFRA}/{SERVERS}'
 KEY_TYPES_W_NS = f'/{API_TYPES}/{KEY_TYPES}'
 STYPES_W_NS = f'/{API_TYPES}/{STYPES}'
@@ -243,9 +249,10 @@ HMDA_FIELDS_W_NS = f'/{HMDA_DATA}/{FIELDS}'
 AMI_FORM_W_NS = f'/{DMM_DATA}/{AMI}/{FORM}'
 AMI_FIELDS_W_NS = f'/{DMM_DATA}/{AMI}/{FIELDS}'
 AMI_LIST_W_NS = f'/{DMM_DATA}/{AMI}/{LIST}'
-USCNT_FORM_W_NS = f'/{GEO}/{USCNT}/{FORM}'
-USCNT_FIELDS_W_NS = f'/{GEO}/{USCNT}/{FIELDS}'
-USCNT_LIST_W_NS = f'/{GEO}/{USCNT}/{LIST}'
+USCNT_FORM_W_NS = f'/{GEO_DATA}/{USCNT}/{FORM}'
+USCNT_FIELDS_W_NS = f'/{GEO_DATA}/{USCNT}/{FIELDS}'
+USCNT_LIST_W_NS = f'/{GEO_DATA}/{USCNT}/{LIST}'
+MENUS_W_NS = f'{MENUS}'
 
 # For the frontend:
 ENDPOINTS_MAP = {
@@ -273,6 +280,7 @@ ENDPOINTS_MAP = {
     'Login': LOGIN_W_NS,
     'ListRecips': LIST_RECIP_W_NS,
     'ListReports': LIST_RPT_W_NS,
+    'Menus': MENUS_W_NS,
     'MissingData': f'{MISSING_DATA_W_NS}/{MAP}',
     'ReplaceRecip': REPLACE_RECIPS_W_NS,
     'RptDests': f'{RPT_DESTS_W_NS}/{LIST}',
@@ -329,7 +337,14 @@ class Hello(Resource):
         return {MESSAGE: "Hello, World!"}
 
 
-EP_MAP_KEY = 'Endpoint Map'
+@menus.route('/<menu_name>')
+class Menus(Resource):
+    def get(self, menu_name):
+        menu = mnu.get_menu(menu_name)
+        if menu == mnu.NOT_FOUND:
+            raise wz.NotFound(f'{menu_name=} not found')
+        else:
+            return menu.to_json()
 
 
 @geo_data.route(f'/{COUNTRIES}/{MAP}')
@@ -355,6 +370,9 @@ class StateMap(Resource):
         Returns our states as a dictionary.
         """
         return {"States": srepo.fetch_states()}
+
+
+EP_MAP_KEY = 'Endpoint Map'
 
 
 @endpoints.route(f'/{MAP}')
@@ -1042,9 +1060,6 @@ class USCountyForm(Resource):
         return {USCNT_FORM: form}
 
 
-USCNTS = 'US Counties'
-
-
 @geo_data.route(f'/{USCNT}/{LIST}')
 class USCountyList(Resource):
     """
@@ -1101,9 +1116,6 @@ class AmiForm(Resource):
         return {AMI_FORM: form}
 
 
-AMIS = 'Area Median Incomes'
-
-
 @dmm_data.route(f'/{AMI}/{LIST}')
 class AmiList(Resource):
     """
@@ -1157,12 +1169,9 @@ class HMDAAggrList(Resource):
     This endpoint returns mortgage aggregates for some fields,
     for some regions.
     """
-    params = aqf.get_form_descr()
-    print(f'{params=}')
-
     @api.response(HTTPStatus.OK, 'Success')
     @api.response(HTTPStatus.NOT_FOUND, 'State not found')
-    @api.doc(params=params)
+    @api.doc(params=aqf.get_form_descr())
     def get(self):
         """
         Returns aggregate loan data as a list.
