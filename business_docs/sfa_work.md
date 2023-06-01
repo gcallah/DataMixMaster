@@ -7,6 +7,7 @@
 - Optimized Income / AMI script
 - Added county endpoints
 - Added menu endpoint
+- New design for Create Report use of HMDA data.
 
 ### Kris
 
