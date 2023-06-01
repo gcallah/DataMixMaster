@@ -16,7 +16,10 @@
 ### Sam
 
 - Added better pick list for HMDA aggregate state choice.
--
+- Implemented new generic Collection and Table components (this should make adding new miscellaneous data easier)
+- Added new "Area Median Income" lookup using new Collection / Table components
+- Added pagination and sorting to the new Table (these features will eventually be added to HMDA Raw and Aggregate data)
+
 
 ### Aman
 
