@@ -17,8 +17,6 @@ def handle_field(doc, key, length, update_dict):
 def fix_ints():
     dbc.connectDB()
 
-    NA = 'NA'
-
     states = []
     years = [2018, 2019, 2020, 2021]
     with open('state_codes.txt') as file:
@@ -44,7 +42,8 @@ def fix_ints():
 
                 handle_field(doc, fldsd.COUNTY, fldsd.COUNTY_LEN, update_dict)
                 handle_field(doc, fldsd.MSA_MD, fldsd.MSA_MD_LEN, update_dict)
-                handle_field(doc, fldsd.CENSUS_TRACT, fldsd.CENSUS_TRACT_LEN, update_dict)
+                handle_field(doc, fldsd.CENSUS_TRACT, fldsd.CENSUS_TRACT_LEN,
+                             update_dict)
 
                 dbc.update_doc(dbc.HMDA_DB, state, filters=doc_id,
                                update_dict=update_dict)
