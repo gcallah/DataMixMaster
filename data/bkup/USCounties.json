@@ -1,17 +1,17 @@
-{"_id":{"$oid":"645c763aabc0f19d5a3d5da6"},"name":"Crenshaw County","state":"AL","fips":"01041"}
-{"_id":{"$oid":"645c763aabc0f19d5a3d5da8"},"name":"Cullman County","state":"AL","fips":"01043"}
-{"_id":{"$oid":"645c763aabc0f19d5a3d5dc2"},"name":"Monroe County","state":"AL","fips":"01099"}
-{"_id":{"$oid":"645c763aabc0f19d5a3d5d94"},"name":"Blount County","state":"AL","fips":"01009"}
-{"_id":{"$oid":"645c763aabc0f19d5a3d5d98"},"name":"Butler County","state":"AL","fips":"01013"}
-{"_id":{"$oid":"645c763aabc0f19d5a3d5db6"},"name":"Lauderdale County","state":"AL","fips":"01077"}
-{"_id":{"$oid":"645c763aabc0f19d5a3d5d9c"},"name":"Baldwin County","state":"AL","fips":"01003"}
-{"_id":{"$oid":"645c763aabc0f19d5a3d5dc6"},"name":"Macon County","state":"AL","fips":"01087"}
-{"_id":{"$oid":"645c763aabc0f19d5a3d5d96"},"name":"Bullock County","state":"AL","fips":"01011"}
-{"_id":{"$oid":"645c763aabc0f19d5a3d5dbe"},"name":"Marion County","state":"AL","fips":"01093"}
-{"_id":{"$oid":"645c763aabc0f19d5a3d5d97"},"name":"Calhoun County","state":"AL","fips":"01015"}
-{"_id":{"$oid":"645c763aabc0f19d5a3d5d9e"},"name":"Cleburne County","state":"AL","fips":"01029"}
-{"_id":{"$oid":"645c763aabc0f19d5a3d5dd1"},"name":"Walker County","state":"AL","fips":"01127"}
-{"_id":{"$oid":"645c763aabc0f19d5a3d5dd7"},"name":"Wilcox County","state":"AL","fips":"01131"}
+{"_id":{"$oid":"645c763aabc0f19d5a3d5da6"},"name":"Crenshaw County","state":"AL","fips":"01041","area_sqm":608.84,"csa":"","pop2020":13194}
+{"_id":{"$oid":"645c763aabc0f19d5a3d5da8"},"name":"Cullman County","state":"AL","fips":"01043","area_sqm":734.84,"csa":"Cullman, AL Micropolitan Statistical Area","pop2020":87866}
+{"_id":{"$oid":"645c763aabc0f19d5a3d5dc2"},"name":"Monroe County","state":"AL","fips":"01099","area_sqm":1025.67,"csa":"","pop2020":19772}
+{"_id":{"$oid":"645c763aabc0f19d5a3d5d94"},"name":"Blount County","state":"AL","fips":"01009","area_sqm":644.78,"csa":"Birmingham-Hoover, AL Metropolitan Statistical Area","pop2020":59134}
+{"_id":{"$oid":"645c763aabc0f19d5a3d5d98"},"name":"Butler County","state":"AL","fips":"01013","area_sqm":776.83,"csa":"","pop2020":19051}
+{"_id":{"$oid":"645c763aabc0f19d5a3d5db6"},"name":"Lauderdale County","state":"AL","fips":"01077","area_sqm":667.7,"csa":"Florence-Muscle Shoals, AL Metropolitan Statistical Area","pop2020":93564}
+{"_id":{"$oid":"645c763aabc0f19d5a3d5d9c"},"name":"Baldwin County","state":"AL","fips":"01003","area_sqm":1589.78,"csa":"Daphne-Fairhope-Foley, AL Metropolitan Statistical Area","pop2020":231767}
+{"_id":{"$oid":"645c763aabc0f19d5a3d5dc6"},"name":"Macon County","state":"AL","fips":"01087","area_sqm":608.89,"csa":"","pop2020":19532}
+{"_id":{"$oid":"645c763aabc0f19d5a3d5d96"},"name":"Bullock County","state":"AL","fips":"01011","area_sqm":622.8,"csa":"","pop2020":10357}
+{"_id":{"$oid":"645c763aabc0f19d5a3d5dbe"},"name":"Marion County","state":"AL","fips":"01093","area_sqm":742.29,"csa":"","pop2020":29341}
+{"_id":{"$oid":"645c763aabc0f19d5a3d5d97"},"name":"Calhoun County","state":"AL","fips":"01015","area_sqm":605.87,"csa":"Anniston-Oxford-Jacksonville, AL Metropolitan Statistical Area","pop2020":116441}
+{"_id":{"$oid":"645c763aabc0f19d5a3d5d9e"},"name":"Cleburne County","state":"AL","fips":"01029","area_sqm":560.1,"csa":"","pop2020":15056}
+{"_id":{"$oid":"645c763aabc0f19d5a3d5dd1"},"name":"Walker County","state":"AL","fips":"01127","area_sqm":791.19,"csa":"Jasper, AL Micropolitan Statistical Area","pop2020":65342}
+{"_id":{"$oid":"645c763aabc0f19d5a3d5dd7"},"name":"Wilcox County","state":"AL","fips":"01131","area_sqm":888.5,"csa":"","pop2020":10600}
 {"_id":{"$oid":"645c763aabc0f19d5a3d5dfd"},"name":"Santa Cruz County","state":"AZ","fips":"04023"}
 {"_id":{"$oid":"645c763aabc0f19d5a3d5e13"},"name":"Dallas County","state":"AR","fips":"05039"}
 {"_id":{"$oid":"645c763aabc0f19d5a3d5e21"},"name":"Jefferson County","state":"AR","fips":"05069"}
@@ -50,9 +50,9 @@
 {"_id":{"$oid":"645c763aabc0f19d5a3d5f6a"},"name":"Jefferson County","state":"GA","fips":"13163"}
 {"_id":{"$oid":"645c763aabc0f19d5a3d5f6e"},"name":"Lowndes County","state":"GA","fips":"13185"}
 {"_id":{"$oid":"645c763aabc0f19d5a3d5f78"},"name":"Miller County","state":"GA","fips":"13201"}
-{"_id":{"$oid":"645c763aabc0f19d5a3d5db7"},"name":"Lawrence County","state":"AL","fips":"01079"}
-{"_id":{"$oid":"645c763aabc0f19d5a3d5dc3"},"name":"Montgomery County","state":"AL","fips":"01101"}
-{"_id":{"$oid":"645c763aabc0f19d5a3d5dd8"},"name":"Winston County","state":"AL","fips":"01133"}
+{"_id":{"$oid":"645c763aabc0f19d5a3d5db7"},"name":"Lawrence County","state":"AL","fips":"01079","area_sqm":690.68,"csa":"Decatur, AL Metropolitan Statistical Area","pop2020":33073}
+{"_id":{"$oid":"645c763aabc0f19d5a3d5dc3"},"name":"Montgomery County","state":"AL","fips":"01101","area_sqm":784.25,"csa":"Montgomery, AL Metropolitan Statistical Area","pop2020":228954}
+{"_id":{"$oid":"645c763aabc0f19d5a3d5dd8"},"name":"Winston County","state":"AL","fips":"01133","area_sqm":612.98,"csa":"","pop2020":23540}
 {"_id":{"$oid":"645c763aabc0f19d5a3d5def"},"name":"Wrangell City and Borough","state":"AK","fips":"02275"}
 {"_id":{"$oid":"645c763aabc0f19d5a3d5df7"},"name":"Cochise County","state":"AZ","fips":"04003"}
 {"_id":{"$oid":"645c763aabc0f19d5a3d5e0c"},"name":"Clay County","state":"AR","fips":"05021"}
@@ -103,11 +103,11 @@
 {"_id":{"$oid":"645c763aabc0f19d5a3d5f5f"},"name":"Haralson County","state":"GA","fips":"13143"}
 {"_id":{"$oid":"645c763aabc0f19d5a3d5f6d"},"name":"Lee County","state":"GA","fips":"13177"}
 {"_id":{"$oid":"645c763aabc0f19d5a3d5f76"},"name":"Long County","state":"GA","fips":"13183"}
-{"_id":{"$oid":"645c763aabc0f19d5a3d5da1"},"name":"Colbert County","state":"AL","fips":"01033"}
-{"_id":{"$oid":"645c763aabc0f19d5a3d5da9"},"name":"Dale County","state":"AL","fips":"01045"}
-{"_id":{"$oid":"645c763aabc0f19d5a3d5dac"},"name":"Elmore County","state":"AL","fips":"01051"}
-{"_id":{"$oid":"645c763aabc0f19d5a3d5dad"},"name":"Franklin County","state":"AL","fips":"01059"}
-{"_id":{"$oid":"645c763aabc0f19d5a3d5dd0"},"name":"Tallapoosa County","state":"AL","fips":"01123"}
+{"_id":{"$oid":"645c763aabc0f19d5a3d5da1"},"name":"Colbert County","state":"AL","fips":"01033","area_sqm":592.62,"csa":"Florence-Muscle Shoals, AL Metropolitan Statistical Area","pop2020":57227}
+{"_id":{"$oid":"645c763aabc0f19d5a3d5da9"},"name":"Dale County","state":"AL","fips":"01045","area_sqm":561.15,"csa":"Ozark, AL Micropolitan Statistical Area","pop2020":49326}
+{"_id":{"$oid":"645c763aabc0f19d5a3d5dac"},"name":"Elmore County","state":"AL","fips":"01051","area_sqm":618.48,"csa":"Montgomery, AL Metropolitan Statistical Area","pop2020":87977}
+{"_id":{"$oid":"645c763aabc0f19d5a3d5dad"},"name":"Franklin County","state":"AL","fips":"01059","area_sqm":633.82,"csa":"","pop2020":32113}
+{"_id":{"$oid":"645c763aabc0f19d5a3d5dd0"},"name":"Tallapoosa County","state":"AL","fips":"01123","area_sqm":716.52,"csa":"Alexander City, AL Micropolitan Statistical Area","pop2020":41311}
 {"_id":{"$oid":"645c763aabc0f19d5a3d5ddb"},"name":"Dillingham Census Area","state":"AK","fips":"02070"}
 {"_id":{"$oid":"645c763aabc0f19d5a3d5de7"},"name":"Prince of Wales-Hyder Census Area","state":"AK","fips":"02198"}
 {"_id":{"$oid":"645c763aabc0f19d5a3d5dea"},"name":"Northwest Arctic Borough","state":"AK","fips":"02188"}
@@ -141,13 +141,13 @@
 {"_id":{"$oid":"645c763aabc0f19d5a3d5f79"},"name":"Monroe County","state":"GA","fips":"13207"}
 {"_id":{"$oid":"645c763aabc0f19d5a3d5f7f"},"name":"Marion County","state":"GA","fips":"13197"}
 {"_id":{"$oid":"645c763aabc0f19d5a3d5f84"},"name":"Pike County","state":"GA","fips":"13231"}
-{"_id":{"$oid":"645c763aabc0f19d5a3d5da5"},"name":"Chilton County","state":"AL","fips":"01021"}
-{"_id":{"$oid":"645c763aabc0f19d5a3d5daa"},"name":"Dallas County","state":"AL","fips":"01047"}
-{"_id":{"$oid":"645c763aabc0f19d5a3d5dbf"},"name":"Marshall County","state":"AL","fips":"01095"}
-{"_id":{"$oid":"645c763aabc0f19d5a3d5dc1"},"name":"Mobile County","state":"AL","fips":"01097"}
-{"_id":{"$oid":"645c763aabc0f19d5a3d5dc4"},"name":"Morgan County","state":"AL","fips":"01103"}
-{"_id":{"$oid":"645c763aabc0f19d5a3d5dcd"},"name":"Shelby County","state":"AL","fips":"01117"}
-{"_id":{"$oid":"645c763aabc0f19d5a3d5dcf"},"name":"Talladega County","state":"AL","fips":"01121"}
+{"_id":{"$oid":"645c763aabc0f19d5a3d5da5"},"name":"Chilton County","state":"AL","fips":"01021","area_sqm":692.85,"csa":"Birmingham-Hoover, AL Metropolitan Statistical Area","pop2020":45014}
+{"_id":{"$oid":"645c763aabc0f19d5a3d5daa"},"name":"Dallas County","state":"AL","fips":"01047","area_sqm":978.69,"csa":"Selma, AL Micropolitan Statistical Area","pop2020":38462}
+{"_id":{"$oid":"645c763aabc0f19d5a3d5dbf"},"name":"Marshall County","state":"AL","fips":"01095","area_sqm":565.84,"csa":"Albertville, AL Micropolitan Statistical Area","pop2020":97612}
+{"_id":{"$oid":"645c763aabc0f19d5a3d5dc1"},"name":"Mobile County","state":"AL","fips":"01097","area_sqm":1229.44,"csa":"Mobile, AL Metropolitan Statistical Area","pop2020":414809}
+{"_id":{"$oid":"645c763aabc0f19d5a3d5dc4"},"name":"Morgan County","state":"AL","fips":"01103","area_sqm":579.34,"csa":"Decatur, AL Metropolitan Statistical Area","pop2020":123421}
+{"_id":{"$oid":"645c763aabc0f19d5a3d5dcd"},"name":"Shelby County","state":"AL","fips":"01117","area_sqm":784.93,"csa":"Birmingham-Hoover, AL Metropolitan Statistical Area","pop2020":223024}
+{"_id":{"$oid":"645c763aabc0f19d5a3d5dcf"},"name":"Talladega County","state":"AL","fips":"01121","area_sqm":736.78,"csa":"Talladega-Sylacauga, AL Micropolitan Statistical Area","pop2020":82149}
 {"_id":{"$oid":"645c763aabc0f19d5a3d5e02"},"name":"Ashley County","state":"AR","fips":"05003"}
 {"_id":{"$oid":"645c763aabc0f19d5a3d5e0f"},"name":"Columbia County","state":"AR","fips":"05027"}
 {"_id":{"$oid":"645c763aabc0f19d5a3d5e15"},"name":"Drew County","state":"AR","fips":"05043"}
@@ -172,9 +172,9 @@
 {"_id":{"$oid":"645c763aabc0f19d5a3d5f31"},"name":"Clay County","state":"GA","fips":"13061"}
 {"_id":{"$oid":"645c763aabc0f19d5a3d5f3f"},"name":"Decatur County","state":"GA","fips":"13087"}
 {"_id":{"$oid":"645c763aabc0f19d5a3d5f7d"},"name":"Muscogee County","state":"GA","fips":"13215"}
-{"_id":{"$oid":"645c763aabc0f19d5a3d5dc8"},"name":"Pike County","state":"AL","fips":"01109"}
-{"_id":{"$oid":"645c763aabc0f19d5a3d5dce"},"name":"Sumter County","state":"AL","fips":"01119"}
-{"_id":{"$oid":"645c763aabc0f19d5a3d5dd2"},"name":"Tuscaloosa County","state":"AL","fips":"01125"}
+{"_id":{"$oid":"645c763aabc0f19d5a3d5dc8"},"name":"Pike County","state":"AL","fips":"01109","area_sqm":672.09,"csa":"Troy, AL Micropolitan Statistical Area","pop2020":33009}
+{"_id":{"$oid":"645c763aabc0f19d5a3d5dce"},"name":"Sumter County","state":"AL","fips":"01119","area_sqm":903.89,"csa":"","pop2020":12345}
+{"_id":{"$oid":"645c763aabc0f19d5a3d5dd2"},"name":"Tuscaloosa County","state":"AL","fips":"01125","area_sqm":1321.75,"csa":"Tuscaloosa, AL Metropolitan Statistical Area","pop2020":227036}
 {"_id":{"$oid":"645c763aabc0f19d5a3d5dd6"},"name":"Anchorage Municipality","state":"AK","fips":"02020"}
 {"_id":{"$oid":"645c763aabc0f19d5a3d5dde"},"name":"Juneau City and Borough","state":"AK","fips":"02110"}
 {"_id":{"$oid":"645c763aabc0f19d5a3d5df4"},"name":"Graham County","state":"AZ","fips":"04009"}
@@ -197,7 +197,7 @@
 {"_id":{"$oid":"645c763aabc0f19d5a3d5f6b"},"name":"Jenkins County","state":"GA","fips":"13165"}
 {"_id":{"$oid":"645c763aabc0f19d5a3d5f7c"},"name":"Murray County","state":"GA","fips":"13213"}
 {"_id":{"$oid":"645c763aabc0f19d5a3d5f7e"},"name":"Newton County","state":"GA","fips":"13217"}
-{"_id":{"$oid":"645c763aabc0f19d5a3d5db9"},"name":"Limestone County","state":"AL","fips":"01083"}
+{"_id":{"$oid":"645c763aabc0f19d5a3d5db9"},"name":"Limestone County","state":"AL","fips":"01083","area_sqm":559.94,"csa":"Huntsville, AL Metropolitan Statistical Area","pop2020":103570}
 {"_id":{"$oid":"645c763aabc0f19d5a3d5de0"},"name":"Kodiak Island Borough","state":"AK","fips":"02150"}
 {"_id":{"$oid":"645c763aabc0f19d5a3d5de4"},"name":"Lake and Peninsula Borough","state":"AK","fips":"02164"}
 {"_id":{"$oid":"645c763aabc0f19d5a3d5df1"},"name":"Yakutat City and Borough","state":"AK","fips":"02282"}
@@ -219,9 +219,9 @@
 {"_id":{"$oid":"645c763aabc0f19d5a3d5f14"},"name":"Atkinson County","state":"GA","fips":"13003"}
 {"_id":{"$oid":"645c763aabc0f19d5a3d5f23"},"name":"Burke County","state":"GA","fips":"13033"}
 {"_id":{"$oid":"645c763aabc0f19d5a3d5f40"},"name":"Crawford County","state":"GA","fips":"13079"}
-{"_id":{"$oid":"645c763aabc0f19d5a3d5d95"},"name":"Barbour County","state":"AL","fips":"01005"}
-{"_id":{"$oid":"645c763aabc0f19d5a3d5da7"},"name":"Covington County","state":"AL","fips":"01039"}
-{"_id":{"$oid":"645c763aabc0f19d5a3d5daf"},"name":"Greene County","state":"AL","fips":"01063"}
+{"_id":{"$oid":"645c763aabc0f19d5a3d5d95"},"name":"Barbour County","state":"AL","fips":"01005","area_sqm":884.88,"csa":"Eufaula, AL-GA Micropolitan Statistical Area","pop2020":25223}
+{"_id":{"$oid":"645c763aabc0f19d5a3d5da7"},"name":"Covington County","state":"AL","fips":"01039","area_sqm":1030.46,"csa":"","pop2020":37570}
+{"_id":{"$oid":"645c763aabc0f19d5a3d5daf"},"name":"Greene County","state":"AL","fips":"01063","area_sqm":647.11,"csa":"Tuscaloosa, AL Metropolitan Statistical Area","pop2020":7720}
 {"_id":{"$oid":"645c763aabc0f19d5a3d5de3"},"name":"Haines Borough","state":"AK","fips":"02100"}
 {"_id":{"$oid":"645c763aabc0f19d5a3d5dec"},"name":"Southeast Fairbanks Census Area","state":"AK","fips":"02240"}
 {"_id":{"$oid":"645c763aabc0f19d5a3d5ded"},"name":"Valdez-Cordova Census Area","state":"AK","fips":"02261"}
@@ -255,11 +255,11 @@
 {"_id":{"$oid":"645c763aabc0f19d5a3d5f48"},"name":"Evans County","state":"GA","fips":"13109"}
 {"_id":{"$oid":"645c763aabc0f19d5a3d5f62"},"name":"Irwin County","state":"GA","fips":"13155"}
 {"_id":{"$oid":"645c763aabc0f19d5a3d5f71"},"name":"Liberty County","state":"GA","fips":"13179"}
-{"_id":{"$oid":"645c763aabc0f19d5a3d5d9b"},"name":"Cherokee County","state":"AL","fips":"01019"}
-{"_id":{"$oid":"645c763aabc0f19d5a3d5db0"},"name":"Hale County","state":"AL","fips":"01065"}
-{"_id":{"$oid":"645c763aabc0f19d5a3d5db4"},"name":"Jefferson County","state":"AL","fips":"01073"}
-{"_id":{"$oid":"645c763aabc0f19d5a3d5db5"},"name":"Lamar County","state":"AL","fips":"01075"}
-{"_id":{"$oid":"645c763aabc0f19d5a3d5dbb"},"name":"Escambia County","state":"AL","fips":"01053"}
+{"_id":{"$oid":"645c763aabc0f19d5a3d5d9b"},"name":"Cherokee County","state":"AL","fips":"01019","area_sqm":553.7,"csa":"","pop2020":24971}
+{"_id":{"$oid":"645c763aabc0f19d5a3d5db0"},"name":"Hale County","state":"AL","fips":"01065","area_sqm":643.94,"csa":"Tuscaloosa, AL Metropolitan Statistical Area","pop2020":14785}
+{"_id":{"$oid":"645c763aabc0f19d5a3d5db4"},"name":"Jefferson County","state":"AL","fips":"01073","area_sqm":1111.28,"csa":"Birmingham-Hoover, AL Metropolitan Statistical Area","pop2020":674721}
+{"_id":{"$oid":"645c763aabc0f19d5a3d5db5"},"name":"Lamar County","state":"AL","fips":"01075","area_sqm":604.85,"csa":"","pop2020":13972}
+{"_id":{"$oid":"645c763aabc0f19d5a3d5dbb"},"name":"Escambia County","state":"AL","fips":"01053","area_sqm":945.08,"csa":"","pop2020":36757}
 {"_id":{"$oid":"645c763aabc0f19d5a3d5de6"},"name":"Petersburg Borough","state":"AK","fips":"02195"}
 {"_id":{"$oid":"645c763aabc0f19d5a3d5df6"},"name":"La Paz County","state":"AZ","fips":"04012"}
 {"_id":{"$oid":"645c763aabc0f19d5a3d5e1b"},"name":"Hempstead County","state":"AR","fips":"05057"}
@@ -285,8 +285,8 @@
 {"_id":{"$oid":"645c763aabc0f19d5a3d5f5b"},"name":"Hart County","state":"GA","fips":"13147"}
 {"_id":{"$oid":"645c763aabc0f19d5a3d5f75"},"name":"Lincoln County","state":"GA","fips":"13181"}
 {"_id":{"$oid":"645c763aabc0f19d5a3d5f7b"},"name":"Morgan County","state":"GA","fips":"13211"}
-{"_id":{"$oid":"645c763aabc0f19d5a3d5dab"},"name":"DeKalb County","state":"AL","fips":"01049"}
-{"_id":{"$oid":"645c763aabc0f19d5a3d5db2"},"name":"Houston County","state":"AL","fips":"01069"}
+{"_id":{"$oid":"645c763aabc0f19d5a3d5dab"},"name":"DeKalb County","state":"AL","fips":"01049","area_sqm":777.09,"csa":"Fort Payne, AL Micropolitan Statistical Area","pop2020":71608}
+{"_id":{"$oid":"645c763aabc0f19d5a3d5db2"},"name":"Houston County","state":"AL","fips":"01069","area_sqm":579.82,"csa":"Dothan, AL Metropolitan Statistical Area","pop2020":107202}
 {"_id":{"$oid":"645c763aabc0f19d5a3d5dd3"},"name":"Aleutians East Borough","state":"AK","fips":"02013"}
 {"_id":{"$oid":"645c763aabc0f19d5a3d5dda"},"name":"Bethel Census Area","state":"AK","fips":"02050"}
 {"_id":{"$oid":"645c763aabc0f19d5a3d5de2"},"name":"Denali Borough","state":"AK","fips":"02068"}
@@ -307,7 +307,7 @@
 {"_id":{"$oid":"645c763aabc0f19d5a3d5f3b"},"name":"Coffee County","state":"GA","fips":"13069"}
 {"_id":{"$oid":"645c763aabc0f19d5a3d5f53"},"name":"Fulton County","state":"GA","fips":"13121"}
 {"_id":{"$oid":"645c763aabc0f19d5a3d5f82"},"name":"Pickens County","state":"GA","fips":"13227"}
-{"_id":{"$oid":"645c763aabc0f19d5a3d5dcc"},"name":"Madison County","state":"AL","fips":"01089"}
+{"_id":{"$oid":"645c763aabc0f19d5a3d5dcc"},"name":"Madison County","state":"AL","fips":"01089","area_sqm":801.59,"csa":"Huntsville, AL Metropolitan Statistical Area","pop2020":388153}
 {"_id":{"$oid":"645c763aabc0f19d5a3d5de1"},"name":"Kenai Peninsula Borough","state":"AK","fips":"02122"}
 {"_id":{"$oid":"645c763aabc0f19d5a3d5e03"},"name":"Arkansas County","state":"AR","fips":"05001"}
 {"_id":{"$oid":"645c763aabc0f19d5a3d5e06"},"name":"Calhoun County","state":"AR","fips":"05013"}
@@ -330,11 +330,11 @@
 {"_id":{"$oid":"645c763aabc0f19d5a3d5f5a"},"name":"Harris County","state":"GA","fips":"13145"}
 {"_id":{"$oid":"645c763aabc0f19d5a3d5f5d"},"name":"Henry County","state":"GA","fips":"13151"}
 {"_id":{"$oid":"645c763aabc0f19d5a3d5f70"},"name":"McDuffie County","state":"GA","fips":"13189"}
-{"_id":{"$oid":"645c763aabc0f19d5a3d5d9f"},"name":"Coffee County","state":"AL","fips":"01031"}
-{"_id":{"$oid":"645c763aabc0f19d5a3d5db3"},"name":"Etowah County","state":"AL","fips":"01055"}
-{"_id":{"$oid":"645c763aabc0f19d5a3d5dc7"},"name":"Pickens County","state":"AL","fips":"01107"}
-{"_id":{"$oid":"645c763aabc0f19d5a3d5dc9"},"name":"Randolph County","state":"AL","fips":"01111"}
-{"_id":{"$oid":"645c763aabc0f19d5a3d5dca"},"name":"Russell County","state":"AL","fips":"01113"}
+{"_id":{"$oid":"645c763aabc0f19d5a3d5d9f"},"name":"Coffee County","state":"AL","fips":"01031","area_sqm":678.97,"csa":"Enterprise, AL Micropolitan Statistical Area","pop2020":53465}
+{"_id":{"$oid":"645c763aabc0f19d5a3d5db3"},"name":"Etowah County","state":"AL","fips":"01055","area_sqm":534.99,"csa":"Gadsden, AL Metropolitan Statistical Area","pop2020":103436}
+{"_id":{"$oid":"645c763aabc0f19d5a3d5dc7"},"name":"Pickens County","state":"AL","fips":"01107","area_sqm":881.41,"csa":"Tuscaloosa, AL Metropolitan Statistical Area","pop2020":19123}
+{"_id":{"$oid":"645c763aabc0f19d5a3d5dc9"},"name":"Randolph County","state":"AL","fips":"01111","area_sqm":580.55,"csa":"","pop2020":21967}
+{"_id":{"$oid":"645c763aabc0f19d5a3d5dca"},"name":"Russell County","state":"AL","fips":"01113","area_sqm":641.14,"csa":"Columbus, GA-AL Metropolitan Statistical Area","pop2020":59183}
 {"_id":{"$oid":"645c763aabc0f19d5a3d5de8"},"name":"Sitka City and Borough","state":"AK","fips":"02220"}
 {"_id":{"$oid":"645c763aabc0f19d5a3d5df8"},"name":"Coconino County","state":"AZ","fips":"04005"}
 {"_id":{"$oid":"645c763aabc0f19d5a3d5dfb"},"name":"Navajo County","state":"AZ","fips":"04017"}
@@ -364,14 +364,14 @@
 {"_id":{"$oid":"645c763aabc0f19d5a3d5f51"},"name":"Glascock County","state":"GA","fips":"13125"}
 {"_id":{"$oid":"645c763aabc0f19d5a3d5f73"},"name":"Macon County","state":"GA","fips":"13193"}
 {"_id":{"$oid":"645c763aabc0f19d5a3d5f74"},"name":"Madison County","state":"GA","fips":"13195"}
-{"_id":{"$oid":"645c763aabc0f19d5a3d5dbc"},"name":"Fayette County","state":"AL","fips":"01057"}
-{"_id":{"$oid":"645c763aabc0f19d5a3d5d93"},"name":"Bibb County","state":"AL","fips":"01007"}
-{"_id":{"$oid":"645c763aabc0f19d5a3d5d99"},"name":"Chambers County","state":"AL","fips":"01017"}
-{"_id":{"$oid":"645c763aabc0f19d5a3d5dae"},"name":"Geneva County","state":"AL","fips":"01061"}
-{"_id":{"$oid":"645c763aabc0f19d5a3d5db1"},"name":"Henry County","state":"AL","fips":"01067"}
-{"_id":{"$oid":"645c763aabc0f19d5a3d5db8"},"name":"Lee County","state":"AL","fips":"01081"}
-{"_id":{"$oid":"645c763aabc0f19d5a3d5dbd"},"name":"Marengo County","state":"AL","fips":"01091"}
-{"_id":{"$oid":"645c763aabc0f19d5a3d5dcb"},"name":"St. Clair County","state":"AL","fips":"01115"}
+{"_id":{"$oid":"645c763aabc0f19d5a3d5dbc"},"name":"Fayette County","state":"AL","fips":"01057","area_sqm":627.66,"csa":"","pop2020":16321}
+{"_id":{"$oid":"645c763aabc0f19d5a3d5d93"},"name":"Bibb County","state":"AL","fips":"01007","area_sqm":622.58,"csa":"Birmingham-Hoover, AL Metropolitan Statistical Area","pop2020":22293}
+{"_id":{"$oid":"645c763aabc0f19d5a3d5d99"},"name":"Chambers County","state":"AL","fips":"01017","area_sqm":596.53,"csa":"LaGrange, GA-AL Micropolitan Statistical Area","pop2020":34772}
+{"_id":{"$oid":"645c763aabc0f19d5a3d5dae"},"name":"Geneva County","state":"AL","fips":"01061","area_sqm":574.41,"csa":"Dothan, AL Metropolitan Statistical Area","pop2020":26659}
+{"_id":{"$oid":"645c763aabc0f19d5a3d5db1"},"name":"Henry County","state":"AL","fips":"01067","area_sqm":561.75,"csa":"Dothan, AL Metropolitan Statistical Area","pop2020":17146}
+{"_id":{"$oid":"645c763aabc0f19d5a3d5db8"},"name":"Lee County","state":"AL","fips":"01081","area_sqm":607.54,"csa":"Auburn-Opelika, AL Metropolitan Statistical Area","pop2020":174241}
+{"_id":{"$oid":"645c763aabc0f19d5a3d5dbd"},"name":"Marengo County","state":"AL","fips":"01091","area_sqm":976.88,"csa":"","pop2020":19323}
+{"_id":{"$oid":"645c763aabc0f19d5a3d5dcb"},"name":"St. Clair County","state":"AL","fips":"01115","area_sqm":631.9,"csa":"Birmingham-Hoover, AL Metropolitan Statistical Area","pop2020":91103}
 {"_id":{"$oid":"645c763aabc0f19d5a3d5ddd"},"name":"Hoonah-Angoon Census Area","state":"AK","fips":"02105"}
 {"_id":{"$oid":"645c763aabc0f19d5a3d5df5"},"name":"Greenlee County","state":"AZ","fips":"04011"}
 {"_id":{"$oid":"645c763aabc0f19d5a3d5dfe"},"name":"Yavapai County","state":"AZ","fips":"04025"}
@@ -400,9 +400,9 @@
 {"_id":{"$oid":"645c763aabc0f19d5a3d5f6c"},"name":"Laurens County","state":"GA","fips":"13175"}
 {"_id":{"$oid":"645c763aabc0f19d5a3d5f77"},"name":"Meriwether County","state":"GA","fips":"13199"}
 {"_id":{"$oid":"645c763aabc0f19d5a3d5f86"},"name":"Peach County","state":"GA","fips":"13225"}
-{"_id":{"$oid":"645c763aabc0f19d5a3d5d9a"},"name":"Autauga County","state":"AL","fips":"01001"}
-{"_id":{"$oid":"645c763aabc0f19d5a3d5dc5"},"name":"Perry County","state":"AL","fips":"01105"}
-{"_id":{"$oid":"645c763aabc0f19d5a3d5dd5"},"name":"Washington County","state":"AL","fips":"01129"}
+{"_id":{"$oid":"645c763aabc0f19d5a3d5d9a"},"name":"Autauga County","state":"AL","fips":"01001","area_sqm":594.44,"csa":"Montgomery, AL Metropolitan Statistical Area","pop2020":58805}
+{"_id":{"$oid":"645c763aabc0f19d5a3d5dc5"},"name":"Perry County","state":"AL","fips":"01105","area_sqm":719.66,"csa":"","pop2020":8511}
+{"_id":{"$oid":"645c763aabc0f19d5a3d5dd5"},"name":"Washington County","state":"AL","fips":"01129","area_sqm":1080.21,"csa":"Mobile, AL Metropolitan Statistical Area","pop2020":15388}
 {"_id":{"$oid":"645c763aabc0f19d5a3d5de9"},"name":"North Slope Borough","state":"AK","fips":"02185"}
 {"_id":{"$oid":"645c763aabc0f19d5a3d5e19"},"name":"Grant County","state":"AR","fips":"05053"}
 {"_id":{"$oid":"645c763aabc0f19d5a3d5e31"},"name":"Newton County","state":"AR","fips":"05101"}
@@ -429,10 +429,10 @@
 {"_id":{"$oid":"645c763aabc0f19d5a3d5f57"},"name":"Grady County","state":"GA","fips":"13131"}
 {"_id":{"$oid":"645c763aabc0f19d5a3d5f63"},"name":"Jasper County","state":"GA","fips":"13159"}
 {"_id":{"$oid":"645c763aabc0f19d5a3d5f7a"},"name":"Montgomery County","state":"GA","fips":"13209"}
-{"_id":{"$oid":"645c763aabc0f19d5a3d5d9d"},"name":"Clay County","state":"AL","fips":"01027"}
-{"_id":{"$oid":"645c763aabc0f19d5a3d5da0"},"name":"Choctaw County","state":"AL","fips":"01023"}
-{"_id":{"$oid":"645c763aabc0f19d5a3d5da2"},"name":"Conecuh County","state":"AL","fips":"01035"}
-{"_id":{"$oid":"645c763aabc0f19d5a3d5dba"},"name":"Lowndes County","state":"AL","fips":"01085"}
+{"_id":{"$oid":"645c763aabc0f19d5a3d5d9d"},"name":"Clay County","state":"AL","fips":"01027","area_sqm":603.96,"csa":"","pop2020":14236}
+{"_id":{"$oid":"645c763aabc0f19d5a3d5da0"},"name":"Choctaw County","state":"AL","fips":"01023","area_sqm":913.5,"csa":"","pop2020":12665}
+{"_id":{"$oid":"645c763aabc0f19d5a3d5da2"},"name":"Conecuh County","state":"AL","fips":"01035","area_sqm":850.16,"csa":"","pop2020":11597}
+{"_id":{"$oid":"645c763aabc0f19d5a3d5dba"},"name":"Lowndes County","state":"AL","fips":"01085","area_sqm":715.91,"csa":"Montgomery, AL Metropolitan Statistical Area","pop2020":10311}
 {"_id":{"$oid":"645c763aabc0f19d5a3d5e14"},"name":"Desha County","state":"AR","fips":"05041"}
 {"_id":{"$oid":"645c763aabc0f19d5a3d5e3a"},"name":"Lawrence County","state":"AR","fips":"05075"}
 {"_id":{"$oid":"645c763aabc0f19d5a3d5e5e"},"name":"Madera County","state":"CA","fips":"06039"}
@@ -457,9 +457,9 @@
 {"_id":{"$oid":"645c763aabc0f19d5a3d5f69"},"name":"Lanier County","state":"GA","fips":"13173"}
 {"_id":{"$oid":"645c763aabc0f19d5a3d5f6f"},"name":"Lumpkin County","state":"GA","fips":"13187"}
 {"_id":{"$oid":"645c763aabc0f19d5a3d5f72"},"name":"McIntosh County","state":"GA","fips":"13191"}
-{"_id":{"$oid":"645c763aabc0f19d5a3d5da3"},"name":"Coosa County","state":"AL","fips":"01037"}
-{"_id":{"$oid":"645c763aabc0f19d5a3d5da4"},"name":"Clarke County","state":"AL","fips":"01025"}
-{"_id":{"$oid":"645c763aabc0f19d5a3d5dc0"},"name":"Jackson County","state":"AL","fips":"01071"}
+{"_id":{"$oid":"645c763aabc0f19d5a3d5da3"},"name":"Coosa County","state":"AL","fips":"01037","area_sqm":650.93,"csa":"Alexander City, AL Micropolitan Statistical Area","pop2020":10387}
+{"_id":{"$oid":"645c763aabc0f19d5a3d5da4"},"name":"Clarke County","state":"AL","fips":"01025","area_sqm":1238.46,"csa":"","pop2020":23087}
+{"_id":{"$oid":"645c763aabc0f19d5a3d5dc0"},"name":"Jackson County","state":"AL","fips":"01071","area_sqm":1077.87,"csa":"Scottsboro, AL Micropolitan Statistical Area","pop2020":52579}
 {"_id":{"$oid":"645c763aabc0f19d5a3d5de5"},"name":"Nome Census Area","state":"AK","fips":"02180"}
 {"_id":{"$oid":"645c763aabc0f19d5a3d5dee"},"name":"Wade Hampton Census Area","state":"AK","fips":"02270"}
 {"_id":{"$oid":"645c763aabc0f19d5a3d5dff"},"name":"Yuma County","state":"AZ","fips":"04027"}

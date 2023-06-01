@@ -15,6 +15,14 @@ def get_derived_race(mortgage):
     co_app_3 = mortgage[fldsd.CO_APP_RACE3]
     co_app_4 = mortgage[fldsd.CO_APP_RACE4]
     co_app_5 = mortgage[fldsd.CO_APP_RACE5]
+    if co_app_5 in [6,7,8,'']:
+        print('NO CO APPLICANT RACE')
+        print(fldsd.HMDA_FIELDS[fldsd.APP_RACE1]['choices'][int(app_1)])
+        #print(f'Applicant race is: {fldsd.HMDA_FIELDS.APP_RACE1[app_1]}')
+    else:
+        print(f'Co-applicant race is: {co_app_1}')
+            
+
     return
 
 
