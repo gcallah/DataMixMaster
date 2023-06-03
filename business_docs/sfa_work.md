@@ -12,6 +12,9 @@
 ### Kris
 
 - Loaded Income / AMI data
+- Began work on script to load 2022 LAR data (adding derived and other fields)
+- Cleaning up various scripts
+- Creating average aggregate for LTV data, and working on it's endpoint implementation
 
 ### Sam
 
