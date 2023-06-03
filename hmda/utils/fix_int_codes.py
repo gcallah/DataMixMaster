@@ -22,7 +22,7 @@ def fix_ints():
     with open('state_codes.txt') as file:
         for line in file:
             states.append(line.rstrip())
-    states = ['WI']
+    states = ['CA']
 
     for state in states:
         print(f'Working on state {state}')
