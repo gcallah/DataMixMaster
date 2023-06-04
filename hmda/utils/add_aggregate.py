@@ -12,7 +12,7 @@ def add_aggr_fld(states):
     field_name = field + "_average"
 
     for state in states:
-        PIPELINE = [{"$match": {field: {'$ne': {"$type": "string"}}}},
+        PIPELINE = [{"$match": {field: {'$ne': {"$type": "string"}, '$lt':150 }}},
                     {'$group': {'_id': (f'${fldsd.YEAR}'),
                      (field_name): {'$avg': f'${field}'}}}]
 
@@ -20,18 +20,18 @@ def add_aggr_fld(states):
                              collect_nm=state,
                              pipeline=PIPELINE)
         for doc in docs:
+            print(doc)
             year = doc['_id']
             filters = {fldsd.YEAR: year, fldsd.STATE: state}
-            val = dbc.update_fld(db_nm=dbc.HMDA_DB,
+            dbc.update_fld(db_nm=dbc.HMDA_DB,
                                  collect_nm=agq.AGGR_COLLECTION,
                                  fld_nm=field_name,
                                  filters=filters, fld_val=doc[field_name])
-            print(val)
     return True
 
 
 def main():
-    print(add_aggr_fld(states=["AK"]))
+    print(add_aggr_fld(states=["AL"]))
 
 
 if __name__ == '__main__':

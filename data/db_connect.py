@@ -175,6 +175,10 @@ def create_or_filter(filt1: dict, filt2: dict):
     return {'$or': [filt1, filt2]}
 
 
+def create_and_filter(filt1: dict, filt2: dict):
+    return {'$and': [filt1, filt2]}
+
+
 def fetch_by_id(db_nm, collect_nm, _id: str):
     """
     Fetch the record identified by _id if it exists.
