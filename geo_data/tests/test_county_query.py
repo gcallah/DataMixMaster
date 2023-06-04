@@ -10,6 +10,11 @@ def temp_county():
     cqry.del_county(cqry.TEST_FIPS)
 
 
+def test_fetch_county_by_fips(temp_county):
+    county = cqry.fetch_county_by_fips(cqry.TEST_FIPS)
+    assert county[cqry.FIPS] == cqry.TEST_FIPS
+
+
 def test_fetch_counties(temp_county):
     counties = cqry.fetch_counties()
     assert isinstance(cqry.fetch_counties(), dict)

@@ -51,6 +51,12 @@ def fetch_counties(state=None):
     return county_dict
 
 
+def fetch_county_by_fips(fips: str) -> dict:
+    db_nm = dbc.setup_connection(COUNTY_DB)
+    return dbc.fetch_one(db_nm, COUNTY_COLLECT, no_id=True,
+                         filters={FIPS: fips})
+
+
 def fetch_counties_by_state():
     """
     This will return a dictionary of counties organized by state.
