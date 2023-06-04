@@ -18,6 +18,10 @@ AMI_FIELDS = {
         DISP_NAME: YEAR_DISP_NM,
         DESCR: 'The calendar year the data submission covers',
         CHOICES: {
+            2014: {DESCR: '2014', },
+            2015: {DESCR: '2015', },
+            2016: {DESCR: '2016', },
+            2017: {DESCR: '2017', },
             2018: {DESCR: '2018', },
             2019: {DESCR: '2019', },
             2020: {DESCR: '2020', },
