@@ -152,11 +152,14 @@ def setup_connection(db_nm):
     return get_db_variant(db_nm)
 
 
-def fetch_one(db_nm, collect_nm, filters={}):
+def fetch_one(db_nm, collect_nm, filters={}, no_id=False):
     """
     Fetch one record that meets filters.
     """
-    return client[db_nm][collect_nm].find_one(filters)
+    rec = client[db_nm][collect_nm].find_one(filters)
+    if rec and no_id:
+        del rec[DB_ID]
+    return rec
 
 
 def create_id_filter(_id: str):
