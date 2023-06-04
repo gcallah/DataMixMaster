@@ -249,6 +249,7 @@ HMDA_FIELDS_W_NS = f'/{HMDA_DATA}/{FIELDS}'
 AMI_FORM_W_NS = f'/{DMM_DATA}/{AMI}/{FORM}'
 AMI_FIELDS_W_NS = f'/{DMM_DATA}/{AMI}/{FIELDS}'
 AMI_LIST_W_NS = f'/{DMM_DATA}/{AMI}/{LIST}'
+USCNT_RETRIEVE_W_NS = f'/{GEO_DATA}/{USCNT}/{RETRIEVE}'
 USCNT_FORM_W_NS = f'/{GEO_DATA}/{USCNT}/{FORM}'
 USCNT_FIELDS_W_NS = f'/{GEO_DATA}/{USCNT}/{FIELDS}'
 USCNT_LIST_W_NS = f'/{GEO_DATA}/{USCNT}/{LIST}'
@@ -294,6 +295,7 @@ ENDPOINTS_MAP = {
     'ServerMap': f'{SERVERS_W_NS}/{MAP}',
     'Signup': SIGNUP_W_NS,
     'STypes': f'{STYPES_W_NS}/{MAP}',
+    'USCountyRetrieve': USCNT_RETRIEVE_W_NS,
     'USCountyForm': USCNT_FORM_W_NS,
     'USCountyFields': USCNT_FIELDS_W_NS,
     'USCountyList': USCNT_LIST_W_NS,
@@ -1031,6 +1033,21 @@ class DMMData(Resource):
         resp = app.make_response(data)
         resp.headers['Content-Type'] = 'text/csv'
         return resp
+
+
+@geo_data.route(f'/{USCNT}/{RETRIEVE}/<fips>')
+class USCountyRetrieve(Resource):
+    """
+    Get a single US county.
+    """
+    @api.response(HTTPStatus.OK, 'Success')
+    @api.response(HTTPStatus.NOT_FOUND, 'Data not found')
+    def get(self, fips):
+        county = cntqry.fetch_county_by_fips(fips)
+        if county:
+            return county
+        else:
+            raise wz.NotFound(f'No county with {fips=}')
 
 
 USCNT_FIELDS = 'US County fields'
