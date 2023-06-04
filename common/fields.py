@@ -3,6 +3,12 @@ from copy import deepcopy
 from common.form_filler import (
     CHOICES, DESCR, DISP_NAME, HI_VAL, LOW_VAL,
 )
+LINK = 'link'
+VAL = '$VAL'
+LINK_TYPE = 'link-type'
+LINK_ACTIVATE = 'link-activate'
+HOVER = 'hover'
+CLICK = 'click'
 
 """
 A sample of what the data for these functions should look like,

@@ -1,3 +1,6 @@
+from common.fields import (
+    LINK, VAL, LINK_ACTIVATE, HOVER
+)
 from common.form_filler import (
     CHOICES, DISP_NAME, DESCR, LOW_VAL, HI_VAL
 )
@@ -368,6 +371,10 @@ HMDA_FIELDS = {
     COUNTY: {
         DISP_NAME: 'County',
         DESCR: 'State/county FIPS code',
+        # For the moment we will hard-code this, while thinking
+        # about how not to hard-code it.
+        LINK: f'/GeoData/USCounty/retrieve/{VAL}',
+        LINK_ACTIVATE: HOVER,
     },
     'lei': {
         DISP_NAME: 'LEI',
