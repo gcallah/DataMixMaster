@@ -81,6 +81,8 @@ JOINT = 'joint'
 WHITE = 'White'
 RACE_NA = 'Race Not Available'
 
+YEARS = [2018, 2019, 2020, 2021]
+
 # field characteristics:
 LTV_DISP_NAME = 'LTV'  # To test get_disp_name()
 

@@ -178,6 +178,10 @@ def create_or_filter(filt1: dict, filt2: dict):
     return {'$or': [filt1, filt2]}
 
 
+def create_and_filter(filt1: dict, filt2: dict):
+    return {'$and': [filt1, filt2]}
+
+
 def fetch_by_id(db_nm, collect_nm, _id: str):
     """
     Fetch the record identified by _id if it exists.
@@ -360,3 +364,7 @@ def append_to_list(db_nm, collect_nm, filter_fld_nm, filter_fld_val,
     collect.update_one({filter_fld_nm: filter_fld_val},
                        {'$push': {list_nm: new_list_item}},
                        upsert=True)
+
+
+def aggregate(db_nm, collect_nm, pipeline):
+    return client[db_nm][collect_nm].aggregate(pipeline)
