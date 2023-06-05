@@ -35,6 +35,8 @@
 
 ### Gene
 
+- Additional data loaded for all counties
+- Backend coding done for field-level links
 
 ### Kris
 
