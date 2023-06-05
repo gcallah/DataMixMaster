@@ -1,6 +1,8 @@
 """
 Tests for pw_rest module.
 """
+from unittest.mock import patch
+
 import pytest
 
 import emailer.pw_reset as pwr
@@ -21,7 +23,8 @@ def test_set_base_url_not_none():
     assert NEW_BASE_URL in pwr.set_base_url(NEW_BASE_URL)
 
 
-def test_send_pw_reset():
+@patch('emailer.api_send.send_mail', return_val='Not none')
+def test_send_pw_reset(mock_send_mail):
     ret = pwr.send_pw_reset(FAKE_RESET_TOKEN, TEST_EMAIL, ABRITARY_RESET_TIME)
     assert ret is not None
 
