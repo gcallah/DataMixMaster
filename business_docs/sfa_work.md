@@ -27,7 +27,9 @@
 ### Aman
 
 - Loaded additional county data
--
+- Periodic status reports will be going out to Jessica
+- Weekly check on client requirements/deliverables status
+- Added FRED railroads data sources
 
 ## June 5 - June 12:
 
