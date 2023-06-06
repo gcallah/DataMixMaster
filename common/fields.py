@@ -9,6 +9,7 @@ LINK_TYPE = 'link-type'
 LINK_ACTIVATE = 'link-activate'
 HOVER = 'hover'
 CLICK = 'click'
+HIDDEN = 'hidden'
 
 """
 A sample of what the data for these functions should look like,

@@ -22,7 +22,10 @@ db_params = "retryWrites=true&w=majority"
 LTE = '$lte'
 GTE = '$gte'
 
+DATE_KEY = '$date'
+
 DB_ID = '_id'  # what our db uses as an ID
+INNER_DB_ID = '$oid'  # it uses a nested structure!
 DB_ID_LEN = 24
 
 MAX_DB_INT = 9_223_372_036_854_775_807
@@ -82,6 +85,10 @@ def is_valid_id(rec_id: str):
     return isinstance(rec_id, str) and (len(rec_id) == DB_ID_LEN)
 
 
+def extract_date(key: str, rec: dict):
+    return rec[key][DATE_KEY]
+
+
 def to_json(doc):
     """
     Turn doc to json.
@@ -89,7 +96,7 @@ def to_json(doc):
     return json.loads(bsutil.dumps(doc))
 
 
-def list_to_dict(key, recs: list) -> dict:
+def list_to_dict(key, recs: list, del_key=False) -> dict:
     """
     Sometimes it is more convenient to have a dictionary
     than a list!
@@ -97,7 +104,8 @@ def list_to_dict(key, recs: list) -> dict:
     new_dict = {}
     for rec in recs:
         new_dict[rec[key]] = rec
-        del rec[key]
+        if del_key:
+            del rec[key]
     return new_dict
 
 
@@ -164,13 +172,23 @@ def setup_connection(db_nm):
     return get_db_variant(db_nm)
 
 
+def _id_handler(rec, no_id):
+    if rec:
+        if no_id:
+            del rec[DB_ID]
+        else:
+            # eliminate the ID nesting:
+            rec[DB_ID] = rec[DB_ID][INNER_DB_ID]
+    return rec
+
+
 def fetch_one(db_nm, collect_nm, filters={}, no_id=False):
     """
     Fetch one record that meets filters.
     """
     rec = client[db_nm][collect_nm].find_one(filters)
-    if rec and no_id:
-        del rec[DB_ID]
+    rec = to_json(rec)
+    rec = _id_handler(rec, no_id)
     return rec
 
 
@@ -194,15 +212,16 @@ def create_and_filter(filt1: dict, filt2: dict):
     return {'$and': [filt1, filt2]}
 
 
-def fetch_by_id(db_nm, collect_nm, _id: str):
+def fetch_by_id(db_nm, collect_nm, _id: str, no_id=False):
     """
     Fetch the record identified by _id if it exists.
     We convert the passed in string to an ID for our user.
     """
     filter = create_id_filter(_id)
     ret = client[db_nm][collect_nm].find_one(filter)
-    print(f'{ret=}')
-    return ret
+    rec = to_json(ret)
+    rec = _id_handler(rec, no_id)
+    return rec
 
 
 def del_one(db_nm, collect_nm, filters={}):
@@ -245,8 +264,7 @@ def fetch_all(db_nm, collect_nm, sort=NO_SORT, sort_fld='_id',
     sort_cond = _asmbl_sort_cond(sort=sort, sort_fld=sort_fld)
     for doc in client[db_nm][collect_nm].find(sort=sort_cond).limit(DOC_LIMIT):
         rec = to_json(doc)
-        if no_id:
-            del rec[DB_ID]
+        rec = _id_handler(rec, no_id)
         all_docs.append(rec)
     return all_docs
 
@@ -271,8 +289,7 @@ def select(db_nm, collect_nm, filters={}, sort=NO_SORT, sort_fld='_id',
                            proj=proj, limit=limit)
     for doc in cursor:
         rec = to_json(doc)
-        if no_id:
-            del rec[DB_ID]
+        rec = _id_handler(rec, no_id)
         if exclude_flds:
             for fld_nm in exclude_flds:
                 del rec[fld_nm]

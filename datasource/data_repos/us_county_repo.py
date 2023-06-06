@@ -37,7 +37,7 @@ class Counties(repo.Repo):
     def load_all(self):
         print(f'{repo.LOAD_MSG} counties')
         self.counties_by_state = cqry.fetch_counties_by_state()
-        counties = cqry.fetch_counties()
+        counties = cqry.fetch_counties_as_dict()
         for fips in counties:
             self.insert(self._new_county(fips, counties[fips]))
 

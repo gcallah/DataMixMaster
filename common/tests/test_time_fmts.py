@@ -392,3 +392,10 @@ def test_aware_time_to_naive_time():
     t = dt.datetime(2023, 6, 6)
     tc = tfmt.aware_time_to_naive_time(t)
     assert str(tc).startswith('2023-06-06')
+
+
+def test_iso_time_from_js_time():
+    js_time = '2023-06-06T17:09:01.598Z'
+    iso_time = tfmt.iso_time_from_js_time(js_time)
+    assert isinstance(iso_time, dt.datetime)
+    assert 'Z' not in str(iso_time)

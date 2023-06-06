@@ -249,6 +249,7 @@ HMDA_FIELDS_W_NS = f'/{HMDA_DATA}/{FIELDS}'
 AMI_FORM_W_NS = f'/{DMM_DATA}/{AMI}/{FORM}'
 AMI_FIELDS_W_NS = f'/{DMM_DATA}/{AMI}/{FIELDS}'
 AMI_LIST_W_NS = f'/{DMM_DATA}/{AMI}/{LIST}'
+AMI_MAP_W_NS = f'/{DMM_DATA}/{AMI}/{MAP}'
 USCNT_RETRIEVE_W_NS = f'/{GEO_DATA}/{USCNT}/{RETRIEVE}'
 USCNT_FORM_W_NS = f'/{GEO_DATA}/{USCNT}/{FORM}'
 USCNT_FIELDS_W_NS = f'/{GEO_DATA}/{USCNT}/{FIELDS}'
@@ -267,6 +268,7 @@ ENDPOINTS_MAP = {
     'AMIForm': AMI_FORM_W_NS,
     'AMIFields': AMI_FIELDS_W_NS,
     'AMIList': AMI_LIST_W_NS,
+    'AMIMap': AMI_MAP_W_NS,
     'Categories': CATS_W_NS,
     'Countries': COUNTRIES_W_NS,
     'CreateAPI': ADD_API_W_NS,
@@ -1098,7 +1100,7 @@ class USCountyMap(Resource):
         args = acmn.get_args_from_req(request)
         state = args.get(cntqry.STATE, None)
         try:
-            amis = cntqry.fetch_counties(state)
+            amis = cntqry.fetch_counties_as_dict(state)
             if amis is None:
                 raise wz.NotFound(f'No data for: {args}')
         except ValueError as e:
@@ -1138,13 +1140,25 @@ class AmiForm(Resource):
         return {AMI_FORM: form}
 
 
+def get_ami_params():
+    params = amiform.get_form_descr()
+    return params | {amiqry.FIPS: 'FIPS county code'}
+
+
+def get_ami_args(request):
+    args = acmn.get_args_from_req(request)
+    split_list(args, amiqry.STATE)
+    split_list(args, amiqry.YEAR)
+    split_list(args, amiqry.FIPS)
+    return args
+
+
 @dmm_data.route(f'/{AMI}/{LIST}')
-class AmiMap(Resource):
+class AmiList(Resource):
     """
     This endpoint lists AMI data.
     """
-    params = amiform.get_form_descr()
-    params = params | {amiqry.FIPS: 'FIPS county code'}
+    params = get_ami_params()
 
     @api.response(HTTPStatus.OK, 'Success')
     @api.response(HTTPStatus.NOT_FOUND, 'Data not found')
@@ -1153,12 +1167,33 @@ class AmiMap(Resource):
         """
         Returns AMI data.
         """
-        args = acmn.get_args_from_req(request)
-        split_list(args, amiqry.STATE)
-        split_list(args, amiqry.YEAR)
-        split_list(args, amiqry.FIPS)
+        args = get_ami_args(request)
         try:
             amis = amiqry.fetch_amis(params=args)
+            if amis is None:
+                raise wz.NotFound(f'No data for: {args}')
+        except ValueError as e:
+            raise wz.BadRequest(f'Bad param: {str(e)}')
+        return {AMIS: amis}
+
+
+@dmm_data.route(f'/{AMI}/{MAP}')
+class AmiMap(Resource):
+    """
+    This endpoint returns AMI data as a dict.
+    """
+    params = get_ami_params()
+
+    @api.response(HTTPStatus.OK, 'Success')
+    @api.response(HTTPStatus.NOT_FOUND, 'Data not found')
+    @api.doc(params=params)
+    def get(self):
+        """
+        Returns AMI data.
+        """
+        args = get_ami_args(request)
+        try:
+            amis = amiqry.fetch_amis_as_dict(params=args)
             if amis is None:
                 raise wz.NotFound(f'No data for: {args}')
         except ValueError as e:

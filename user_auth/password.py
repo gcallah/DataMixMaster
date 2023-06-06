@@ -4,7 +4,7 @@ Contains user password utilities.
 from hashlib import sha256
 
 import uuid
-import user_auth.utils as utils
+import user_auth.utils as utl
 from user_auth.settings import PW_RESET_TOK_TTL
 
 import data.users as usr
@@ -52,7 +52,7 @@ def create_pw_reset_token(email: str):
     if not usr.user_exists(email):
         return None
     token = _gen_token()
-    salt = utils.gen_salt()
+    salt = utl.gen_salt()
     hashed_token = hash_str_and_salt(token, salt)
     usr.update_pw_reset_token(email, salt, hashed_token)
     return token
@@ -71,23 +71,23 @@ def reset_pw(email: str, token: str, new_pw: str):
     """
     Resets the user's password.
     """
-    if not _valid_reset_tok(email, token):
+    if not is_valid_reset_tok(email, token):
         raise ValueError("Invalid authorization token.")
-    salt = utils.gen_salt()
+    salt = utl.gen_salt()
     hashed_pw = hash_str_and_salt(new_pw, salt)
     usr.update_pw(email, salt, hashed_pw)
 
 
-def _valid_reset_tok(email: str, token: str) -> bool:
+def is_valid_reset_tok(email: str, token: str) -> bool:
     user = usr.fetch_user(email)
     if not user:
         return False
     pw_res_tok = user.get(usr.PW_RES_TOK)
-    issue_time = user.get(usr.PW_RES_TOK_ISS_TIME)
+    issue_dt = utl.naive_dt_from_db(usr.PW_RES_TOK_ISS_TIME, user)
     salt = user.get(usr.PW_RES_SALT)
-    if not pw_res_tok or not issue_time or not salt:
+    if not pw_res_tok or not salt:
         return False
     hashed_token = hash_str_and_salt(token, salt)
     if hashed_token != pw_res_tok:
         return False
-    return utils.now() - issue_time <= PW_RESET_TOK_TTL
+    return utl.naive_now() - issue_dt <= PW_RESET_TOK_TTL

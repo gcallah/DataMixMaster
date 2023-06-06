@@ -6,6 +6,10 @@ import secrets
 
 from datetime import datetime
 
+import common.time_fmts as tfmt
+
+import data.db_connect as dbc
+
 SALT_LEN = 256
 
 
@@ -19,3 +23,17 @@ def now() -> datetime:
     Generates "now" in UTC.
     """
     return datetime.utcnow()
+
+
+def naive_now() -> datetime:
+    """
+    Generates "now" as TZ naive datetime.
+    """
+    return datetime.now()
+
+
+def naive_dt_from_db(key, user):
+    js_time = dbc.extract_date(key, user)
+    issue_time = tfmt.iso_time_from_js_time(js_time)
+    aware_time = datetime.fromisoformat(str(issue_time))
+    return tfmt.aware_time_to_naive_time(aware_time)

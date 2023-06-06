@@ -118,7 +118,7 @@ def fetch_rpts_by_user(user_id: str):
     for rpt in rpts:
         # Don't return reports with missing or empty titles.
         if RPT_TITLE in rpt and rpt[RPT_TITLE]:
-            rpt[RPT_ID] = rpt[RPT_ID]["$oid"]
+            rpt[RPT_ID] = rpt[RPT_ID]
             rpt_list.append(rpt)
     return rpt_list
 

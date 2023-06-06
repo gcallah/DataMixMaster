@@ -39,16 +39,12 @@ def fetch_counties(state=None):
     county_list = dbc.select(db_nm, COUNTY_COLLECT, no_id=True,
                              filters=filters,
                              sort=dbc.ASC, sort_fld=COUNTY_NM)
-    county_dict = {}
-    for county in county_list:
-        county_dict[county[FIPS]] = {
-            STATE: county.get(STATE, ''),
-            COUNTY_NM: county.get(COUNTY_NM, ''),
-            POP2020: county.get(POP2020, 'NA'),
-            AREA: county.get(AREA, 'NA'),
-            CSA: county.get(CSA, 'NA'),
-        }
-    return county_dict
+    return county_list
+
+
+def fetch_counties_as_dict(state=None):
+    counties = fetch_counties(state)
+    return dbc.list_to_dict(FIPS, counties)
 
 
 def fetch_county_by_fips(fips: str) -> dict:
@@ -62,7 +58,7 @@ def fetch_counties_by_state():
     This will return a dictionary of counties organized by state.
     """
     state_dict = {}
-    counties = fetch_counties()
+    counties = fetch_counties_as_dict()
     for fips in counties:
         this_county = {
             fips: counties[fips][COUNTY_NM]

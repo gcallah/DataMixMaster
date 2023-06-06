@@ -17,13 +17,25 @@ def test_fetch_county_by_fips(temp_county):
 
 def test_fetch_counties(temp_county):
     counties = cqry.fetch_counties()
-    assert isinstance(cqry.fetch_counties(), dict)
+    assert isinstance(cqry.fetch_counties(), list)
     assert len(counties) > 0
 
 
 def test_fetch_counties_one_state(temp_county):
-    counties = cqry.fetch_counties()
-    assert isinstance(cqry.fetch_counties(cqry.TEST_STATE), dict)
+    counties = cqry.fetch_counties(cqry.TEST_STATE)
+    assert isinstance(counties, list)
+    assert len(counties) > 0
+
+
+def test_fetch_counties_as_dict(temp_county):
+    counties = cqry.fetch_counties_as_dict()
+    assert isinstance(counties, dict)
+    assert len(counties) > 0
+
+
+def test_fetch_counties_as_dict_one_state(temp_county):
+    counties = cqry.fetch_counties_as_dict(cqry.TEST_STATE)
+    assert isinstance(counties, dict)
     assert len(counties) > 0
 
 

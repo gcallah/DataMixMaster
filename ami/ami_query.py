@@ -68,12 +68,16 @@ def fetch_amis(params={}):
     year_filter = get_year_filter(params.get(YEAR))
     county_filter = get_county_filter(params.get(FIPS))
     filters = state_filter | year_filter | county_filter
-    amis = dbc.select(db_nm, AMI_COLLECT, no_id=True,
+    amis = dbc.select(db_nm, AMI_COLLECT, no_id=False,
                       filters=filters,
                       sort=dbc.ASC, sort_fld=YEAR)
     for ami in amis:
         ami[COUNTY_NM] = get_county_nm(ami[FIPS])
     return amis
+
+
+def fetch_amis_as_dict(params={}):
+    return dbc.list_to_dict(dbc.DB_ID, fetch_amis(params=params))
 
 
 def create_ami(year: int, fips: str, state: str, ami: int):

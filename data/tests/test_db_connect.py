@@ -2,8 +2,9 @@
 This module tests our code for managing API categories.
 """
 import random
-import pytest
+from copy import deepcopy
 
+import pytest
 import pymongo
 
 import data.db_connect as dbc
@@ -80,14 +81,49 @@ def test_is_not_valid_id():
     assert not dbc.is_valid_id(BAD_ID)
 
 
+DATE_SAMPLE = '2023-06-06T13:50:23.091Z'
+DATE_REC_SAMPLE = {'issue_time': {dbc.DATE_KEY: DATE_SAMPLE}}
+
+
+def test_extract_date():
+    str_date = dbc.extract_date('issue_time', DATE_REC_SAMPLE)
+    assert str_date == DATE_SAMPLE
+
+
 def test_list_to_dict():
     recs = [
         {'x': 17, 'y': 18},
         {'x': 19, 'y': 20},
     ]
-    new_dict = dbc.list_to_dict('x', recs)
+    new_dict = dbc.list_to_dict('x', recs, del_key=True)
     assert new_dict[17] == {'y': 18}
     assert new_dict[19] == {'y': 20}
+
+
+REC_W_ID = {
+    dbc.DB_ID: {
+        dbc.INNER_DB_ID: '6466b27e3bddcc6a7adc6637'
+    },
+    'other_field': 1,
+}
+
+
+@pytest.fixture(scope='function')
+def rec_w_id():
+    return deepcopy(REC_W_ID)
+
+
+def test_id_handler_without_id(rec_w_id):
+    new_rec = dbc._id_handler(rec_w_id, True)
+    assert dbc.DB_ID not in new_rec
+    assert 'other_field' in new_rec
+
+
+def test_id_handler_with_id(rec_w_id):
+    new_rec = dbc._id_handler(rec_w_id, False)
+    assert dbc.DB_ID in new_rec
+    assert 'other_field' in new_rec
+    assert isinstance(new_rec[dbc.DB_ID], str)
 
 
 def test_connectDB():

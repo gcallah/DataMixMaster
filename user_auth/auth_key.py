@@ -1,12 +1,13 @@
-# Copyright 2021 API MixMaster LLC. All rights reserved.
 """
 Authorization key methods.
 """
 import uuid
 
-from user_auth.settings import AUTH_KEY_TTL
 import data.users as usr
-import user_auth.utils as utils
+
+from user_auth.settings import AUTH_KEY_TTL
+import user_auth.utils as utl
+from user_auth.utils import naive_dt_from_db
 
 
 def set_auth_key(email: str):
@@ -25,16 +26,14 @@ def _gen_auth_key():
     return str(uuid.uuid4())
 
 
-def is_valid_key(key):
+def is_valid_key(key: str):
     """
     Returns whether key is valid.
-
     Parameters
     ----------
     key: str
-
     """
-    return (exists_user_with_key(key) and key_not_expired(key))
+    return (exists_user_with_key(key) and not is_key_expired(key))
 
 
 def exists_user_with_key(key):
@@ -44,10 +43,13 @@ def exists_user_with_key(key):
     return usr.fetch_user_by_key(key) is not None
 
 
-def key_not_expired(key):
+def is_key_expired(key):
     """
-    Returns true if the key has not expired.
+    Returns True if the key has expired.
     """
     user = usr.fetch_user_by_key(key)
-    issue_time = user.get(usr.ISSUE_TIME)
-    return utils.now() - issue_time <= AUTH_KEY_TTL
+    if user:
+        issue_dt = naive_dt_from_db(usr.ISSUE_TIME, user)
+        return utl.now() - issue_dt >= AUTH_KEY_TTL
+    else:
+        return True

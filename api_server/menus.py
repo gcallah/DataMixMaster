@@ -4,6 +4,9 @@ Manages various menus we serve.
 """
 URL = 'url'
 KEY = 'key'
+RETURN = 'return'
+MAP = 'map'
+LIST = 'list'
 
 TEST_MENU_ITEMS = [
     {
@@ -40,20 +43,26 @@ MISC_DATA = 'misc_data'
 MISC_TITLE = 'Miscellaneous Data'
 AMIS = 'Area Median Incomes'
 USCNTS = 'US Counties'
+# DRY violation! The next two are in endpoints.py as well.
+# But that file imports this one. How to avoid circular import?
 DMM_DATA = 'DMMData'
 GEO_DATA = 'GeoData'
 AMI = 'AMI'
 USCNT = 'USCounty'
 NOT_FOUND = -1
+AMI_BASE = f'/{DMM_DATA}/{AMI}'
+COUNTY_BASE = f'/{GEO_DATA}/{USCNT}'
 
 MISC_ITEMS = [
     {
-        URL: f'/{DMM_DATA}/{AMI}',
+        URL: AMI_BASE,
         KEY: AMIS,
+        RETURN: LIST,
     },
     {
-        URL: f'/{GEO_DATA}/{USCNT}',
+        URL: COUNTY_BASE,
         KEY: USCNTS,
+        RETURN: MAP,
     },
 ]
 

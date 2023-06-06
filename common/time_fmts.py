@@ -414,6 +414,14 @@ def tz_convert(t: dt.datetime, tz=pytz.utc):
     return tc
 
 
+def iso_time_from_js_time(js_time: str):
+    """
+    Javascript uses a 'Z' where ISO uses '+00:00'.
+    """
+    issue_time = js_time.replace('Z', '+00:00')
+    return dt.datetime.fromisoformat(issue_time)
+
+
 def main():
     t = dt.datetime.now()
     print(t.isoformat())

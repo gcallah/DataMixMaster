@@ -3,6 +3,8 @@ from common.form_filler import (
 )
 import common.fields as cflds
 
+from data.db_connect import DB_ID
+
 from geo_data.county_query import COUNTY_NM
 
 YEAR = 'year'
@@ -14,6 +16,9 @@ AMI = 'median_income'
 SAMPLE_YEAR = 2022
 
 AMI_FIELDS = {
+    DB_ID: {
+        cflds.HIDDEN: 1,
+    },
     YEAR: {
         DISP_NAME: YEAR_DISP_NM,
         DESCR: 'The calendar year the data submission covers',
