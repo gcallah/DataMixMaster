@@ -3,6 +3,7 @@ Copyright 2021 API MixMaster LLC. All rights reserved.
 Date and time formatting.
 """
 import datetime as dt
+import pytz
 # for validating string dates:
 from dateutil.parser import parse
 
@@ -108,6 +109,10 @@ THURSDAY = 3
 FRIDAY = 4
 SATURDAY = 5
 SUNDAY = 6
+
+# timezone stuff:
+OUR_TZ_STR = 'est'
+OUR_TZ = pytz.timezone('US/Eastern')
 
 
 def period_days(unit: str, freq=1) -> float:
@@ -386,3 +391,38 @@ def is_valid_num_str_day(day_str) -> bool:
     except ValueError:
         return False
     return is_valid_day(int_day)
+
+
+def aware_time_to_naive_time(t: dt.datetime):
+    if not t.tzinfo:
+        tc = t
+    else:
+        tc = t.astimezone(OUR_TZ)
+        tc = tc.replace(tzinfo=None)
+    return tc
+
+
+def tz_convert(t: dt.datetime, tz=pytz.utc):
+    '''
+    Convert a timestamp to the target timezone.
+    If the timestamp is naive, the timezone is set to the target timezone.
+    '''
+    if not t.tzinfo:
+        tc = t.replace(tzinfo=tz)
+    else:
+        tc = t.astimezone(tz)
+    return tc
+
+
+def main():
+    t = dt.datetime.now()
+    print(t.isoformat())
+    tc = tz_convert(t, pytz.timezone('est'))
+    print(tc.isoformat())
+    t = dt.datetime.now(tz=pytz.utc)
+    tc = aware_time_to_naive_time(t)
+    print(tc)
+
+
+if __name__ == '__main__':
+    main()

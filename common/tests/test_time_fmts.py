@@ -386,3 +386,9 @@ def test_pad_num_str_day_bad_input():
         assert tfmt.pad_num_str_day("I'm not even a num str.")
     with pytest.raises(ValueError):
         assert tfmt.pad_num_str_day("32")
+
+
+def test_aware_time_to_naive_time():
+    t = dt.datetime(2023, 6, 6)
+    tc = tfmt.aware_time_to_naive_time(t)
+    assert str(tc).startswith('2023-06-06')
