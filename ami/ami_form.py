@@ -8,7 +8,7 @@ import datasource.data_repos.us_county_repo as uscrepo
 
 import datasource.data_repos.state_repo as srepo
 
-import ami.fields as flds
+import ami.ami_fields as flds
 
 # guide number for front end forms:
 NAME_LEN = 80

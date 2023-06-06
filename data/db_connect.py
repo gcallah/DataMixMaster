@@ -89,6 +89,18 @@ def to_json(doc):
     return json.loads(bsutil.dumps(doc))
 
 
+def list_to_dict(key, recs: list) -> dict:
+    """
+    Sometimes it is more convenient to have a dictionary
+    than a list!
+    """
+    new_dict = {}
+    for rec in recs:
+        new_dict[rec[key]] = rec
+        del rec[key]
+    return new_dict
+
+
 def get_collect(db_nm, collect_nm):
     """
     Just some syntactic sugar:

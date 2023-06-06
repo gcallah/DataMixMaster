@@ -49,10 +49,7 @@ def fetch_cats_as_dict():
     than a list!
     """
     cat_list = fetch_cats()
-    cat_dict = {}
-    for cat in cat_list:
-        cat_dict[cat[CAT_CODE]] = cat[CAT_NM]
-    return cat_dict
+    return dbc.list_to_dict(CAT_CODE, cat_list)
 
 
 def create_cat(code: str, nm: str):

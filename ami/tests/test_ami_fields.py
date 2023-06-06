@@ -1,4 +1,4 @@
-import ami.fields as flds
+import ami.ami_fields as flds
 
 
 def test_get_fld_names():

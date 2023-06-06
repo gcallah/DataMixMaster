@@ -29,7 +29,7 @@ from common.api_consts import USER
 from common.constants import START_DATE, END_DATE
 from common.log import log_info
 
-import ami.fields as amiflds
+import ami.ami_fields as amiflds
 import ami.ami_form as amiform
 import ami.ami_query as amiqry
 

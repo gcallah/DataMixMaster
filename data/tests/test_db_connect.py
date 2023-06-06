@@ -80,6 +80,16 @@ def test_is_not_valid_id():
     assert not dbc.is_valid_id(BAD_ID)
 
 
+def test_list_to_dict():
+    recs = [
+        {'x': 17, 'y': 18},
+        {'x': 19, 'y': 20},
+    ]
+    new_dict = dbc.list_to_dict('x', recs)
+    assert new_dict[17] == {'y': 18}
+    assert new_dict[19] == {'y': 20}
+
+
 def test_connectDB():
     """
     We should be able to connect to our DB!

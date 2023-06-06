@@ -6,7 +6,7 @@ Interface to the Area Median Income data store.
 import data.db_connect as dbc
 from datasource.data_repos.us_county_repo import get_county_nm
 
-from ami.fields import (
+from ami.ami_fields import (
     YEAR, FIPS, AMI, STATE, COUNTY_NM,
 )
 
@@ -66,12 +66,8 @@ def fetch_amis(params={}):
     db_nm = dbc.setup_connection(AMI_DB)
     state_filter = get_state_filter(params.get(STATE))
     year_filter = get_year_filter(params.get(YEAR))
-    print(f'{params.get(FIPS)=}')
     county_filter = get_county_filter(params.get(FIPS))
-    print(f'{county_filter=}')
     filters = state_filter | year_filter | county_filter
-    filters = filters | county_filter
-    print(f'{filters=}')
     amis = dbc.select(db_nm, AMI_COLLECT, no_id=True,
                       filters=filters,
                       sort=dbc.ASC, sort_fld=YEAR)

@@ -59,7 +59,14 @@ def fix_area(area: str) -> float:
 
 
 def fix_county(county: str) -> str:
-    return county.strip() + ' County'
+    county.strip()
+    if (not county.endswith('City')
+            and not county.endswith('city')
+            and not county.endswith('Parish')
+            and not county.endswith('Columbia')
+            and not county.endswith('of')):
+        county += ' County'
+    return county
 
 
 def insert_new_flds(state, counties):
