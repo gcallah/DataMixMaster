@@ -252,7 +252,7 @@ AMI_LIST_W_NS = f'/{DMM_DATA}/{AMI}/{LIST}'
 USCNT_RETRIEVE_W_NS = f'/{GEO_DATA}/{USCNT}/{RETRIEVE}'
 USCNT_FORM_W_NS = f'/{GEO_DATA}/{USCNT}/{FORM}'
 USCNT_FIELDS_W_NS = f'/{GEO_DATA}/{USCNT}/{FIELDS}'
-USCNT_LIST_W_NS = f'/{GEO_DATA}/{USCNT}/{LIST}'
+USCNT_MAP_W_NS = f'/{GEO_DATA}/{USCNT}/{MAP}'
 MENUS_W_NS = f'{MENUS}'
 
 # For the frontend:
@@ -298,7 +298,7 @@ ENDPOINTS_MAP = {
     'USCountyRetrieve': USCNT_RETRIEVE_W_NS,
     'USCountyForm': USCNT_FORM_W_NS,
     'USCountyFields': USCNT_FIELDS_W_NS,
-    'USCountyList': USCNT_LIST_W_NS,
+    'USCountyMap': USCNT_MAP_W_NS,
     'ValidEditor': IS_VALID_ED_W_NS,
 }
 
@@ -1082,10 +1082,10 @@ class USCountyForm(Resource):
         return {USCNT_FORM: form}
 
 
-@geo_data.route(f'/{USCNT}/{LIST}')
-class USCountyList(Resource):
+@geo_data.route(f'/{USCNT}/{MAP}')
+class USCountyMap(Resource):
     """
-    This endpoint lists USCNT data.
+    This endpoint serves US County data as a dict.
     """
 
     @api.response(HTTPStatus.OK, 'Success')
@@ -1139,7 +1139,7 @@ class AmiForm(Resource):
 
 
 @dmm_data.route(f'/{AMI}/{LIST}')
-class AmiList(Resource):
+class AmiMap(Resource):
     """
     This endpoint lists AMI data.
     """

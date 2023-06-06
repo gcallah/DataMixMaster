@@ -48,8 +48,7 @@ def fetch_cats_as_dict():
     Sometimes it is more convenient to have a dictionary
     than a list!
     """
-    cat_list = fetch_cats()
-    return dbc.list_to_dict(CAT_CODE, cat_list)
+    return dbc.list_to_dict(CAT_CODE, fetch_cats())
 
 
 def create_cat(code: str, nm: str):
