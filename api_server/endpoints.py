@@ -33,13 +33,12 @@ import ami.ami_fields as amiflds
 import ami.ami_form as amiform
 import ami.ami_query as amiqry
 
-import api_server.run_query as rq
-from api_server.menus import (
-    AMI, USCNT,
-    AMIS, USCNTS,
-    DMM_DATA, GEO_DATA,
+from api_server.consts import (
+    AMI, AMIS, DMM_DATA, GEO_DATA,
+    MAP, LIST, USCNT, USCNTS,
 )
 import api_server.menus as mnu
+import api_server.run_query as rq
 
 import data.data_fmts as dfmt
 import data.domain as dom
@@ -120,8 +119,6 @@ PASSWORD = 'password'
 FIRST_NAME = 'first_name'
 LAST_NAME = 'last_name'
 ORG = 'org'
-LIST = 'list'
-MAP = 'map'
 REFRESH = 'refresh'
 DATA = 'data'
 AUTH_USERS = 'auth_users'

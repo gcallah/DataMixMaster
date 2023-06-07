@@ -1,12 +1,15 @@
-
 """
 Manages various menus we serve.
 """
+
+from api_server.consts import (
+    AMI, AMIS, DMM_DATA, GEO_DATA,
+    MAP, LIST, USCNT, USCNTS,
+)
+
 URL = 'url'
 KEY = 'key'
 RETURN = 'return'
-MAP = 'map'
-LIST = 'list'
 
 TEST_MENU_ITEMS = [
     {
@@ -41,14 +44,6 @@ class Menu():
 
 MISC_DATA = 'misc_data'
 MISC_TITLE = 'Miscellaneous Data'
-AMIS = 'Area Median Incomes'
-USCNTS = 'US Counties'
-# DRY violation! The next two are in endpoints.py as well.
-# But that file imports this one. How to avoid circular import?
-DMM_DATA = 'DMMData'
-GEO_DATA = 'GeoData'
-AMI = 'AMI'
-USCNT = 'USCounty'
 NOT_FOUND = -1
 AMI_BASE = f'/{DMM_DATA}/{AMI}'
 COUNTY_BASE = f'/{GEO_DATA}/{USCNT}'
