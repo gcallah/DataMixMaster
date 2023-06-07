@@ -39,7 +39,7 @@ import user_auth as ua
 KOUKOU_API = 'CSVURL1576134195'
 TEST_CLIENT = ep.app.test_client()
 
-CI = 'CI'  # determine if we are on the CICD server
+CI = 'CI'
 
 GOOD_API_ID = '1201'
 BAD_API_ID = 'AVeryVeryBadAPIID!'
