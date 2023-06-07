@@ -963,11 +963,6 @@ TEST_DS1 = DataSet(TEST_DS1_NM, dfr.TEST_DFR, frq.MONTHLY,
                    cols=[Col(name=TEST_COL_NM,
                              col_type=dfr.FLOAT64,
                              footnotes=dict())])
-TEST_DS1 = DataSet(TEST_DS1_NM, dfr.TEST_DFR, frq.MONTHLY,
-                   descr="test", order=sord.ASC,
-                   cols=[Col(name=TEST_COL_NM,
-                             col_type=dfr.FLOAT64,
-                             footnotes=dict())])
 # An empty AQL program will return this:
 EMPTY_DS_NAME = 'Empty DataSet'
 EMPTY_DATA_SET = DataSet(EMPTY_DS_NAME, dfr.EMPTY_DATA_FRAME, frq.MONTHLY)

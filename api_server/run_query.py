@@ -40,9 +40,10 @@ def handle_fetch_req(args: dict):
     can be removed whenever...
     """
     dset = get_ret_data(args)
-    return _fmt_ds_resp(dset,
-                        fmt=args.get(FMT, rpt.JSON),
-                        page=is_true(args.get(PAGE, 'true')))
+    ret = _fmt_ds_resp(dset,
+                       fmt=args.get(FMT, rpt.JSON),
+                       page=is_true(args.get(PAGE, 'true')))
+    return ret
 
 
 def _set_date_range(dset, start_date, end_date):

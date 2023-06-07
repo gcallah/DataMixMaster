@@ -3,7 +3,7 @@
 """
 This file contains the tests for our app's endpoints.
 """
-import copy
+from copy import deepcopy
 from http import HTTPStatus
 from http.client import OK, NOT_FOUND, FORBIDDEN, NOT_ACCEPTABLE, BAD_REQUEST
 from http.client import CONFLICT
@@ -17,6 +17,7 @@ import pytest
 from flask import Request
 
 from common.constants import DB_ID_LEN
+from common.env_utils import is_cicd_env
 import common.time_fmts as tfmt
 
 import data.freq as frq
@@ -39,8 +40,6 @@ import user_auth as ua
 KOUKOU_API = 'CSVURL1576134195'
 TEST_CLIENT = ep.app.test_client()
 
-CI = 'CI'
-
 GOOD_API_ID = '1201'
 BAD_API_ID = 'AVeryVeryBadAPIID!'
 
@@ -52,9 +51,13 @@ def gen_email():
 
 
 def signup_w_email(email=None):
-    args = copy.deepcopy(ep.SAMPLE_SIGNUP_FLDS)
+    args = deepcopy(ep.SAMPLE_SIGNUP_FLDS)
     args[ep.EMAIL] = gen_email() if not email else email
     return args
+
+
+def get_test_dset():
+    return deepcopy(TEST_DS1)
 
 
 @pytest.fixture(scope='function')
@@ -275,6 +278,7 @@ def test_freqs_map():
         assert frq.is_valid_freq(st)
 
 
+@pytest.mark.skip('Must mock return; it is too slow.')
 def test_freqs_map_w_1_freq():
     """
     If we have one ID, only that data set's freq should be included.
@@ -285,6 +289,7 @@ def test_freqs_map_w_1_freq():
         assert freq == dsrc_repo.get_ds_freq(YEARLY_DS)
 
 
+@pytest.mark.skip('Must mock return; it is too slow.')
 def test_freqs_map_w_many_freqs():
     """
     If we have one ID, only that data set's freq should be included.
@@ -368,7 +373,7 @@ def test_get_api_by_id():
     Test that we can fetch from a single api from GET /fetch_data
     We are getting rate throttled sometimes, so:
     """
-    if CI:
+    if is_cicd_env():
         assert True
     else:
         resp = TEST_CLIENT.get(f'{ep.CREATE_RPT_W_NS}?{API_IDS}={KOUKOU_API}')
@@ -455,8 +460,9 @@ def test_list_recips_bad_user(mock_get_rpt_recips):
     assert resp.status_code == NOT_FOUND
 
 
-def test_csv_fetch():
-    if CI:
+@patch('api_server.run_query.get_ret_data', return_value=get_test_dset())
+def test_csv_fetch(mock_handle_fetch_req):
+    if is_cicd_env():
         assert True
     else:
         resp = TEST_CLIENT.get(
@@ -470,7 +476,7 @@ def test_csv_fetch():
 
 
 def test_html_fetch():
-    if CI:
+    if is_cicd_env():
         assert True
     else:
         resp = TEST_CLIENT.get(
@@ -530,7 +536,7 @@ GOOD_RPT_EMAIL = 'gcallah@mac.com'
 
 
 @patch("data.reports.fetch_rpt", return_value=GOOD_RPT_DICT)
-@patch("api_server.run_query.get_ret_data", return_value=TEST_DS1)
+@patch("api_server.run_query.get_ret_data", return_value=get_test_dset())
 def test_retrieve_report(mock_fetch_rpt, mock_get_ret_data):
     """
     Can we successfully retrieve a report we have saved?

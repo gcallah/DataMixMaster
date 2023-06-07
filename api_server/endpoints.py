@@ -9,6 +9,7 @@ back some of these imports!
 """
 import os
 from http import HTTPStatus
+import random
 
 from flask import (
     Flask, request, make_response, redirect, Response
@@ -1315,15 +1316,24 @@ class ListReports(Resource):
         return {RPT_LIST_STR: reports}
 
 
-def json_resp(resp, ds) -> Response:
-    resp.mimetype = 'application/json'
-    return resp
+FILE_NM_LEN = 8
+CHOICES = [
+    'A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K'
+]
+
+
+def gen_file_nm():
+    file_nm = ''
+    for i in range(0, FILE_NM_LEN):
+        j = random.randint(0, len(CHOICES) - 1)
+        file_nm += CHOICES[j]
+    return file_nm
 
 
 def csv_resp(resp, ds) -> Response:
     resp.mimetype = 'text/csv'
     resp.headers['Content-Disposition'] = \
-        f'attachment; filename={ds.name}.csv'
+        f'attachment; filename={gen_file_nm()}.csv'
     return resp
 
 
@@ -1332,7 +1342,12 @@ def html_resp(resp, ds) -> Response:
     return resp
 
 
-RESP_META = {
+def json_resp(resp, ds) -> Response:
+    resp.mimetype = 'application/json'
+    return resp
+
+
+RESPONSES = {
     rpt.JSON: json_resp,
     rpt.CSV: csv_resp,
     rpt.HTML: html_resp,
@@ -1357,7 +1372,7 @@ class CreateReport(Resource):
             dset = rq.handle_fetch_req(args)
             resp = make_response(dset)
             fmt = args.get(FMT, rpt.JSON)
-            return RESP_META[fmt](resp, dset)
+            return RESPONSES[fmt](resp, dset)
         except Exception as e:  # probably external API down or somefin'
             raise wz.ServiceUnavailable('This data is '
                                         + 'temporarily unavailable:'
@@ -1520,23 +1535,6 @@ class ReportForm(Resource):
         Get the form needed to generate a report.
         """
         return {RPT_FORM: rparam.get_rpt_params()}
-
-
-def json_resp(resp, ds) -> Response:
-    resp.mimetype = 'application/json'
-    return resp
-
-
-def csv_resp(resp, ds) -> Response:
-    resp.mimetype = 'text/csv'
-    resp.headers['Content-Disposition'] = \
-        f'attachment; filename={ds.name}.csv'
-    return resp
-
-
-def html_resp(resp, ds) -> Response:
-    resp.mimetype = 'text/html'
-    return resp
 
 
 if __name__ == "__main__":
