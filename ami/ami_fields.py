@@ -18,6 +18,7 @@ SAMPLE_YEAR = 2022
 AMI_FIELDS = {
     DB_ID: {
         cflds.HIDDEN: 1,
+        cflds.IS_KEY_FLD: 1,
     },
     YEAR: {
         DISP_NAME: YEAR_DISP_NM,

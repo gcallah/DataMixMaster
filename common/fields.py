@@ -10,6 +10,7 @@ LINK_ACTIVATE = 'link-activate'
 HOVER = 'hover'
 CLICK = 'click'
 HIDDEN = 'hidden'
+IS_KEY_FLD = 'isKeyField'
 
 """
 A sample of what the data for these functions should look like,

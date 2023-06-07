@@ -18,6 +18,7 @@ COUNTY_FIELDS = {
     FIPS: {
         DISP_NAME: 'FIPS',
         DESCR: 'FIPS code for the county',
+        cflds.IS_KEY_FLD: 1,
     },
     COUNTY_NM: {
         DISP_NAME: 'County',
