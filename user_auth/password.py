@@ -1,5 +1,7 @@
 """
-Contains user password utilities.
+Contains user password functions.
+We must devise a time strategy so we use a uniform timezone
+for all datetime objects.
 """
 from hashlib import sha256
 
