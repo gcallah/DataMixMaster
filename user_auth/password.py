@@ -90,4 +90,6 @@ def is_valid_reset_tok(email: str, token: str) -> bool:
     hashed_token = hash_str_and_salt(token, salt)
     if hashed_token != pw_res_tok:
         return False
+    print(f'{utl.naive_now()=}')
+    print(f'{issue_dt=}')
     return utl.naive_now() - issue_dt <= PW_RESET_TOK_TTL
