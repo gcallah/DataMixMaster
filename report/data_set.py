@@ -958,7 +958,8 @@ LAST_TEST_VAL = TEST_DS1_VAL2
 #   It's probably worth changing these test datasets so they fall
 #   on the first days of their periods.
 TEST_DS1_NM = "test dataset 1"
-TEST_DS1 = DataSet(TEST_DS1_NM, dfr.TEST_DFR, frq.MONTHLY,
+TEST_DS1_FREQ = frq.MONTHLY
+TEST_DS1 = DataSet(TEST_DS1_NM, dfr.TEST_DFR, TEST_DS1_FREQ,
                    descr="test", order=sord.ASC,
                    cols=[Col(name=TEST_COL_NM,
                              col_type=dfr.FLOAT64,

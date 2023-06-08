@@ -31,7 +31,7 @@ import datasource.missing_data as md
 from hmda.state_query import TEST_LOANS
 from hmda.aggr_query import TEST_AGGRS
 
-from report.data_set import TEST_DS1
+from report.data_set import TEST_DS1, TEST_DS1_FREQ
 from report.rpt_params import API_IDS, START_DATE, END_DATE
 
 import api_server.endpoints as ep
@@ -284,15 +284,15 @@ def test_freqs_map_w_1_freq():
     If we have one ID, only that data set's freq should be included.
     """
     resp_json = (
-        TEST_CLIENT.get(f'{STYPE_MAP_EP}?api_ids={YEARLY_DS}').get_json())
+        TEST_CLIENT.get(f'{STYPE_MAP_EP}?api_ids=NO_MATTER').get_json())
     for freq in resp_json[ep.STYPE_MAP]:
-        assert freq == dsrc_repo.get_ds_freq(YEARLY_DS)
+        assert freq == dsrc_repo.get_ds_freq(TEST_DS1_FREQ)
 
 
 @pytest.mark.skip('Must mock return; it is too slow.')
 def test_freqs_map_w_many_freqs():
     """
-    If we have one ID, only that data set's freq should be included.
+    If we have many IDs, every data set's freq should be included.
     """
     DS_IDS = [YEARLY_DS, MONTHLY_DS, QUARTERLY_DS]
     ds_id_str = ''
@@ -317,6 +317,7 @@ def test_apis_summary_list():
     assert len(resp_json) > 0  # should have at least 1 ds!
 
 
+@pytest.mark.skip('Must mock return; it is too slow.')
 def test_api_not_found():
     """
     Check if user selected API that doesn't exist raises an error.

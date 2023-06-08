@@ -1,0 +1,34 @@
+"""
+Aggregate all of the api namespaces.
+"""
+
+from flask_restx import Api
+from api_server.apis.geo_data import api as geo_data
+
+AUTH_KEY = 'Auth-Key'
+
+SWAG_AUTH_TYPE_FIELD = 'type'
+SWAG_AUTH_TYPE = 'apiKey'
+SWAG_AUTH_LOC_FIELD = 'in'
+SWAG_AUTH_LOC = 'in'
+SWAG_AUTH_NM_FIELD = 'name'
+authorizations = {
+    AUTH_KEY: {
+        SWAG_AUTH_TYPE_FIELD: SWAG_AUTH_TYPE,
+        SWAG_AUTH_LOC_FIELD: SWAG_AUTH_LOC,
+        SWAG_AUTH_NM_FIELD: AUTH_KEY
+    }
+}
+
+api = Api(
+    title='DataMixMaster API Server',
+    version='1.0',
+    description='A server that aggregates data sources.',
+    contact={
+        'email': 'gcallah@mac.com',
+        'name': 'Gene Callahan',
+    },
+    authorizations=authorizations,
+)
+
+api.add_namespace(geo_data)

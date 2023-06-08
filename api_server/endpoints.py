@@ -16,7 +16,7 @@ from flask import (
 )
 from flask_cors import CORS
 import flask_restx as frx
-from flask_restx import Resource, Api, fields, Namespace
+from flask_restx import Resource, fields, Namespace
 import werkzeug.exceptions as wz
 from werkzeug.routing import Rule
 
@@ -35,8 +35,17 @@ import ami.ami_form as amiform
 import ami.ami_query as amiqry
 
 from api_server.consts import (
-    AMI, AMIS, DMM_DATA, GEO_DATA,
-    MAP, LIST, USCNT, USCNTS,
+    AMI,
+    AMIS,
+    COUNTRIES,
+    DMM_DATA,
+    FIELDS,
+    FORM,
+    GEO_DATA,
+    MAP,
+    LIST,
+    RETRIEVE,
+    USCNT,
 )
 import api_server.menus as mnu
 import api_server.run_query as rq
@@ -57,8 +66,6 @@ import datasource.data_source as dsrc
 import datasource.ds_adder as adder
 import datasource.data_repos.data_repo as repo
 import datasource.data_repos.data_source_repo as dsrc_repo
-import datasource.data_repos.country_repo as crepo
-import datasource.data_repos.state_repo as srepo
 import datasource.missing_data as md
 
 import hmda.flds_interface as hmdaflds
@@ -67,37 +74,20 @@ import hmda.state_query_form as sqf
 import hmda.aggr_query as aq
 import hmda.aggr_query_form as aqf
 
-import geo_data.county_fields as cntflds
-import geo_data.county_form as cntform
-import geo_data.county_query as cntqry
-
 import report.data_set as ds
 import report.rpt as rpt
 import report.rpt_params as rparam
+
+from api_server.apis import api, AUTH_KEY
 
 app = Flask(__name__, static_folder=wd.STATIC_DIR)
 app.config['RESTX_ERROR_404_HELP'] = False
 app.config['JSON_SORT_KEYS'] = False
 
-AUTH_KEY = 'Auth-Key'
-
-SWAG_AUTH_TYPE_FIELD = 'type'
-SWAG_AUTH_TYPE = 'apiKey'
-SWAG_AUTH_LOC_FIELD = 'in'
-SWAG_AUTH_LOC = 'in'
-SWAG_AUTH_NM_FIELD = 'name'
-authorizations = {
-    AUTH_KEY: {
-        SWAG_AUTH_TYPE_FIELD: SWAG_AUTH_TYPE,
-        SWAG_AUTH_LOC_FIELD: SWAG_AUTH_LOC,
-        SWAG_AUTH_NM_FIELD: AUTH_KEY
-    }
-}
-
 PASS_PHRASE = dsrc.PASS_PHRASE
 
 CORS(app)
-api = Api(app, authorizations=authorizations)
+api.init_app(app)
 
 DEF_PORT = 8000
 LOCAL_HOST = '127.0.0.1'
@@ -129,10 +119,8 @@ STYPES = rparam.STYPES
 ADD = 'add'
 REPLACE = 'replace'
 CREATE = 'create'
-RETRIEVE = 'retrieve'
 SAVE = 'save'
 DELETE = 'delete'
-FORM = 'form'
 TOKEN = 'pw_reset_token'
 IS_VALID_ED = 'is_valid_ed'
 RPT_ID = 'rpt_id'
@@ -149,8 +137,6 @@ RPT_DESTS = 'rpt_dests'
 RPT_RECIPS = usr.RPT_RECIPS
 APISEARCH = 'search'
 CATS = 'Categories'
-COUNTRIES = 'Countries'
-STATES = 'States'
 KEY_TYPES = 'KeyTypes'
 DOMAINS = 'Domains'
 MDATA_EP = 'MissingData'
@@ -184,7 +170,6 @@ MENUS = 'menus'
 # types of HMDA data
 STATE = 'state'
 AGGR = 'aggregate'
-FIELDS = 'fields'
 
 payment = Namespace(PAYMENT, 'Payments')
 api.add_namespace(payment, path='')
@@ -200,8 +185,6 @@ dmm_data = Namespace(DMM_DATA, 'Data our company stores')
 api.add_namespace(dmm_data)
 endpoints = Namespace(ENDPOINTS, 'Getting data about our endpoints.')
 api.add_namespace(endpoints)
-geo_data = Namespace(GEO_DATA, 'Getting data about our geographical data.')
-api.add_namespace(geo_data)
 hmda_data = Namespace(HMDA_DATA, 'Data from the Home Mortgage Disclosure Act')
 api.add_namespace(hmda_data)
 infra = Namespace(INFRA, 'Getting data about our infrastructure.')
@@ -230,7 +213,6 @@ RPT_FORM_W_NS = f'/{REPORT}/{FORM}'
 RPT_DESTS_W_NS = f'/{REPORT}/{RPT_DESTS}'
 IS_VALID_ED_W_NS = f'/{REPORT}/{IS_VALID_ED}'
 CATS_W_NS = f'/{API_TYPES}/{CATS}'
-COUNTRIES_W_NS = f'/{GEO_DATA}/{COUNTRIES}'
 SERVERS_W_NS = f'/{INFRA}/{SERVERS}'
 KEY_TYPES_W_NS = f'/{API_TYPES}/{KEY_TYPES}'
 STYPES_W_NS = f'/{API_TYPES}/{STYPES}'
@@ -248,6 +230,7 @@ AMI_FORM_W_NS = f'/{DMM_DATA}/{AMI}/{FORM}'
 AMI_FIELDS_W_NS = f'/{DMM_DATA}/{AMI}/{FIELDS}'
 AMI_LIST_W_NS = f'/{DMM_DATA}/{AMI}/{LIST}'
 AMI_MAP_W_NS = f'/{DMM_DATA}/{AMI}/{MAP}'
+COUNTRIES_W_NS = f'/{GEO_DATA}/{COUNTRIES}'
 USCNT_RETRIEVE_W_NS = f'/{GEO_DATA}/{USCNT}/{RETRIEVE}'
 USCNT_FORM_W_NS = f'/{GEO_DATA}/{USCNT}/{FORM}'
 USCNT_FIELDS_W_NS = f'/{GEO_DATA}/{USCNT}/{FIELDS}'
@@ -352,31 +335,6 @@ class Menus(Resource):
             raise wz.NotFound(f'{menu_name=} not found')
         else:
             return menu.to_json()
-
-
-@geo_data.route(f'/{COUNTRIES}/{MAP}')
-class CountryMap(Resource):
-    """
-    This endpoint lists all countries, mapping
-    ISO 3 country codes to country name.
-    """
-    def get(self):
-        """
-        Returns our countries as a dictionary.
-        """
-        return {"Countries": crepo.fetch_countries()}
-
-
-@geo_data.route(f'/{STATES}/{MAP}')
-class StateMap(Resource):
-    """
-    This endpoint lists all US states.
-    """
-    def get(self):
-        """
-        Returns our states as a dictionary.
-        """
-        return {"States": srepo.fetch_states()}
 
 
 EP_MAP_KEY = 'Endpoint Map'
@@ -1033,77 +991,6 @@ class DMMData(Resource):
         resp = app.make_response(data)
         resp.headers['Content-Type'] = 'text/csv'
         return resp
-
-
-@geo_data.route(f'/{USCNT}/{RETRIEVE}/<fips>')
-class USCountyRetrieve(Resource):
-    """
-    Get a single US county.
-    """
-    @api.response(HTTPStatus.OK, 'Success')
-    @api.response(HTTPStatus.NOT_FOUND, 'Data not found')
-    def get(self, fips):
-        county = cntqry.fetch_county_by_fips(fips)
-        if county:
-            return county
-        else:
-            raise wz.NotFound(f'No county with {fips=}')
-
-
-USCNT_FIELDS = 'US County fields'
-
-
-@geo_data.route(f'/{USCNT}/{FIELDS}')
-class USCountyFields(Resource):
-    """
-    Get the USCNT fields.
-    """
-    def get(self):
-        """
-        Get the USCNT fields.
-        """
-        fields = cntflds.get_flds()
-        return {USCNT_FIELDS: fields}
-
-
-USCNT_FORM = 'US County query form'
-
-
-@geo_data.route(f'/{USCNT}/{FORM}')
-class USCountyForm(Resource):
-    """
-    Get the form for querying the USCNT data.
-    """
-    def get(self):
-        """
-        Get the form for querying the USCNT data.
-        """
-        form = cntform.get_form()
-        return {USCNT_FORM: form}
-
-
-@geo_data.route(f'/{USCNT}/{MAP}')
-class USCountyMap(Resource):
-    """
-    This endpoint serves US County data as a dict.
-    """
-
-    @api.response(HTTPStatus.OK, 'Success')
-    @api.response(HTTPStatus.NOT_FOUND, 'Data not found')
-    @api.doc(params=cntform.get_form_descr())
-    def get(self):
-        """
-        Returns US County data.
-        """
-        args = acmn.get_args_from_req(request)
-        state = args.get(cntqry.STATE, None)
-        try:
-            amis = cntqry.fetch_counties_as_dict(state)
-            if amis is None:
-                raise wz.NotFound(f'No data for: {args}')
-        except ValueError as e:
-            raise wz.BadRequest(f'Bad param: {str(e)}')
-        return {USCNTS: amis}
 
 
 AMI_FIELDS = 'AMI fields'

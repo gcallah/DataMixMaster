@@ -2,11 +2,16 @@
 consts.py: constants for the api_server package.
 """
 
-MAP = 'map'
-LIST = 'list'
-AMIS = 'Area Median Incomes'
-USCNTS = 'US Counties'
-DMM_DATA = 'DMMData'
-GEO_DATA = 'GeoData'
 AMI = 'AMI'
+AMIS = 'Area Median Incomes'
+COUNTRIES = 'Countries'
+DMM_DATA = 'DMMData'
+FIELDS = 'fields'
+FORM = 'form'
+GEO_DATA = 'GeoData'
+LIST = 'list'
+MAP = 'map'
+RETRIEVE = 'retrieve'
+STATES = 'States'
+USCNTS = 'US Counties'
 USCNT = 'USCounty'
