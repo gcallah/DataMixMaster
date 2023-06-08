@@ -33,9 +33,13 @@ from hmda.aggr_query import TEST_AGGRS
 
 from report.data_set import TEST_DS1, TEST_DS1_FREQ
 from report.rpt_params import API_IDS, START_DATE, END_DATE
+import user_auth as ua
 
 import api_server.endpoints as ep
-import user_auth as ua
+from api_server.consts import (
+    AMIS,
+    AMI_FIELDS,
+)
 
 KOUKOU_API = 'CSVURL1576134195'
 TEST_CLIENT = ep.app.test_client()
@@ -97,14 +101,6 @@ def a_user_email():
 another_user_email = a_user_email
 
 
-def test_split_list():
-    lst = ep.split_list({'test': '1,2,3'}, 'test')
-    assert isinstance(lst, list)
-    assert '1' in lst
-    assert '2' in lst
-    assert '3' in lst
-
-
 def test_hello_get():
     """
     See if get request on Hello works.
@@ -161,14 +157,14 @@ def test_get_ami_form(mock_get_form):
 def test_get_ami_fields():
     resp = TEST_CLIENT.get(f'{ep.AMI_FIELDS_W_NS}')
     assert resp.status_code == OK
-    assert isinstance(resp.json[ep.AMI_FIELDS], dict)
+    assert isinstance(resp.json[AMI_FIELDS], dict)
 
 
 @patch('ami.ami_query.fetch_amis', return_value=[])
 def test_get_ami_list(mock_fetch_amis):
     resp = TEST_CLIENT.get(f'{ep.AMI_LIST_W_NS}')
     assert resp.status_code == OK
-    assert isinstance(resp.json[ep.AMIS], list)
+    assert isinstance(resp.json[AMIS], list)
 
 
 SOME_CSV = 'Year,Value\n2021,19'

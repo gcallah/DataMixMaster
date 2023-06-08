@@ -4,7 +4,10 @@ consts.py: constants for the api_server package.
 
 AMI = 'AMI'
 AMIS = 'Area Median Incomes'
+AMI_FIELDS = 'AMI fields'
+CONT_TYPE = 'Content-Type'
 COUNTRIES = 'Countries'
+CSV_REP = 'text/csv'
 DMM_DATA = 'DMMData'
 FIELDS = 'fields'
 FORM = 'form'

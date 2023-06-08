@@ -30,14 +30,10 @@ from common.api_consts import USER
 from common.constants import START_DATE, END_DATE
 from common.log import log_info
 
-import ami.ami_fields as amiflds
-import ami.ami_form as amiform
-import ami.ami_query as amiqry
-
 from api_server.consts import (
     AMI,
-    AMIS,
     COUNTRIES,
+    CSV_REP,
     DMM_DATA,
     FIELDS,
     FORM,
@@ -49,6 +45,7 @@ from api_server.consts import (
 )
 import api_server.menus as mnu
 import api_server.run_query as rq
+from api_server.utils import split_list
 
 import data.data_fmts as dfmt
 import data.domain as dom
@@ -57,7 +54,6 @@ import data.queries as qrys
 import data.reports as rpts
 import data.rpt_dest as rd
 import data.servers as srv
-import data.time_series as ts
 import data.users as usr
 import data.utils.api_summary as apisum
 
@@ -181,8 +177,6 @@ add_api = Namespace(ADD_API, 'Adding APIs')
 api.add_namespace(add_api)
 api_data = Namespace(APIS, 'Getting info about APIs')
 api.add_namespace(api_data)
-dmm_data = Namespace(DMM_DATA, 'Data our company stores')
-api.add_namespace(dmm_data)
 endpoints = Namespace(ENDPOINTS, 'Getting data about our endpoints.')
 api.add_namespace(endpoints)
 hmda_data = Namespace(HMDA_DATA, 'Data from the Home Mortgage Disclosure Act')
@@ -296,12 +290,6 @@ TEST_JSON = 'api_server/test.json'
 
 def get_req_headers(request):
     return dict(request.headers)
-
-
-def split_list(args, fld_nm):
-    if isinstance(args.get(fld_nm), str):
-        args[fld_nm] = args[fld_nm].split(',')
-    return args.get(fld_nm)
 
 
 @api.route(HELLO)
@@ -975,117 +963,6 @@ class APIData(Resource):
         return {"API data": data}
 
 
-@dmm_data.route('/<name>')
-class DMMData(Resource):
-    """
-    Fetch data from our own DB.
-    """
-    @api.representation('text/csv')
-    def get(self, name):
-        """
-        Fetches data from our own DB.
-        """
-        data = ts.fetch_time_series(name, fmt=dfmt.CSV)
-        if data is None:
-            raise wz.NotFound(f'Time series {name=} not found')
-        resp = app.make_response(data)
-        resp.headers['Content-Type'] = 'text/csv'
-        return resp
-
-
-AMI_FIELDS = 'AMI fields'
-
-
-@dmm_data.route(f'/{AMI}/{FIELDS}')
-class AmiFields(Resource):
-    """
-    Get the AMI fields.
-    """
-    def get(self):
-        """
-        Get the AMI fields.
-        """
-        fields = amiflds.get_flds()
-        return {AMI_FIELDS: fields}
-
-
-AMI_FORM = 'AMI form'
-
-
-@dmm_data.route(f'/{AMI}/{FORM}')
-class AmiForm(Resource):
-    """
-    Get the form for querying the AMI data.
-    """
-    def get(self):
-        """
-        Get the form for querying the AMI data.
-        """
-        form = amiform.get_form()
-        return {AMI_FORM: form}
-
-
-def get_ami_params():
-    params = amiform.get_form_descr()
-    return params | {amiqry.FIPS: 'FIPS county code'}
-
-
-def get_ami_args(request):
-    args = acmn.get_args_from_req(request)
-    split_list(args, amiqry.STATE)
-    split_list(args, amiqry.YEAR)
-    split_list(args, amiqry.FIPS)
-    return args
-
-
-@dmm_data.route(f'/{AMI}/{LIST}')
-class AmiList(Resource):
-    """
-    This endpoint lists AMI data.
-    """
-    params = get_ami_params()
-
-    @api.response(HTTPStatus.OK, 'Success')
-    @api.response(HTTPStatus.NOT_FOUND, 'Data not found')
-    @api.doc(params=params)
-    def get(self):
-        """
-        Returns AMI data.
-        """
-        args = get_ami_args(request)
-        try:
-            amis = amiqry.fetch_amis(params=args)
-            if amis is None:
-                raise wz.NotFound(f'No data for: {args}')
-        except ValueError as e:
-            raise wz.BadRequest(f'Bad param: {str(e)}')
-        return {AMIS: amis}
-
-
-@dmm_data.route(f'/{AMI}/{MAP}')
-class AmiMap(Resource):
-    """
-    This endpoint returns AMI data as a dict.
-    """
-    params = get_ami_params()
-
-    @api.response(HTTPStatus.OK, 'Success')
-    @api.response(HTTPStatus.NOT_FOUND, 'Data not found')
-    @api.doc(params=params)
-    def get(self):
-        """
-        Returns AMI data.
-        """
-        args = get_ami_args(request)
-        try:
-            amis = amiqry.fetch_amis_as_dict(params=args)
-            if amis is None:
-                raise wz.NotFound(f'No data for: {args}')
-        except ValueError as e:
-            raise wz.BadRequest(f'Bad param: {str(e)}')
-        return {AMIS: amis}
-
-
 HMDA_AGGR_FORM = 'HMDA aggregate form'
 
 
@@ -1218,7 +1095,7 @@ def gen_file_nm():
 
 
 def csv_resp(resp, ds) -> Response:
-    resp.mimetype = 'text/csv'
+    resp.mimetype = CSV_REP
     resp.headers['Content-Disposition'] = \
         f'attachment; filename={gen_file_nm()}.csv'
     return resp
