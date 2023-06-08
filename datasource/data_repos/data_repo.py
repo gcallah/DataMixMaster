@@ -19,6 +19,7 @@ cats = None
 class Repo(ABC):
     def __init__(self):
         self.docs = {}
+        self.as_dict = None
 
     def __str__(self):
         ret = ''
@@ -63,10 +64,14 @@ class Repo(ABC):
         self.load_all()
 
     def fetch_dict(self):
-        ret = {}
-        for (doc_id, doc) in self.docs.items():
-            ret[doc_id] = doc.get_descr()
-        return ret
+        if self.as_dict:
+            return self.as_dict
+        else:
+            ret = {}
+            for (doc_id, doc) in self.docs.items():
+                ret[doc_id] = doc.get_descr()
+            self.as_dict = ret
+            return ret
 
     def fetch_list(self):
         docs = []

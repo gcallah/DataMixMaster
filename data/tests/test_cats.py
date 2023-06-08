@@ -38,6 +38,8 @@ def test_fetch_cats_as_dict(temp_cat):
     categories = cats.fetch_cats_as_dict()
     assert(isinstance(categories, dict))
     assert(len(categories) > 0)
+    for cat_code in categories:
+        assert isinstance(categories[cat_code], str)
 
 
 def test_del_cat(new_cat):

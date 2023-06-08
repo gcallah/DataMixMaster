@@ -48,7 +48,11 @@ def fetch_cats_as_dict():
     Sometimes it is more convenient to have a dictionary
     than a list!
     """
-    return dbc.list_to_dict(CAT_CODE, fetch_cats(), del_key=True)
+    cat_list = fetch_cats()
+    cat_dict = {}
+    for cat in cat_list:
+        cat_dict[cat[CAT_CODE]] = cat[CAT_NM]
+    return cat_dict
 
 
 def create_cat(code: str, nm: str):
