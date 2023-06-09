@@ -30,7 +30,7 @@ from common.api_consts import USER
 from common.constants import START_DATE, END_DATE
 from common.log import log_info
 
-from api_server.consts import (
+from api_server.consts import (  # noqa F401
     AMI,
     COUNTRIES,
     CSV_REP,
@@ -38,9 +38,12 @@ from api_server.consts import (
     FIELDS,
     FORM,
     GEO_DATA,
+    INFRA,
     MAP,
     LIST,
     RETRIEVE,
+    SERVERS,
+    SERVERS_KEY,
     USCNT,
 )
 import api_server.menus as mnu
@@ -53,7 +56,6 @@ import data.freq as frq
 import data.queries as qrys
 import data.reports as rpts
 import data.rpt_dest as rd
-import data.servers as srv
 import data.users as usr
 import data.utils.api_summary as apisum
 
@@ -136,7 +138,6 @@ CATS = 'Categories'
 KEY_TYPES = 'KeyTypes'
 DOMAINS = 'Domains'
 MDATA_EP = 'MissingData'
-SERVERS = 'Servers'
 
 HELLO = '/hello'
 CHECKOUT_SESSION = f'/checkout_session/{CREATE}'
@@ -159,7 +160,6 @@ ADD_API = 'add_api'
 APIS = 'APIs'
 ENDPOINTS = 'endpoints'
 HMDA_DATA = 'HMDAData'
-INFRA = 'infrastruct'
 REPORT = 'report'
 MENUS = 'menus'
 
@@ -181,8 +181,6 @@ endpoints = Namespace(ENDPOINTS, 'Getting data about our endpoints.')
 api.add_namespace(endpoints)
 hmda_data = Namespace(HMDA_DATA, 'Data from the Home Mortgage Disclosure Act')
 api.add_namespace(hmda_data)
-infra = Namespace(INFRA, 'Getting data about our infrastructure.')
-api.add_namespace(infra)
 report = Namespace(REPORT, 'Specifying and creating a report')
 api.add_namespace(report)
 menus = Namespace(MENUS, 'Serving various menus')
@@ -642,19 +640,6 @@ class Dashboard(Resource):
             full_path = wd.get_path(topdir=PROJ_DIR, path=path)
             with open(full_path, 'rb') as page:
                 return make_response(page.read())
-
-
-SERVERS_KEY = 'Servers'
-
-
-@infra.route(f'/{SERVERS}/{MAP}')
-class ServerMap(Resource):
-    """
-    Get a map of our servers.
-    """
-    def get(self):
-        servers = srv.get_servers_map()
-        return {SERVERS_KEY: servers}
 
 
 @api_types.route(f'/{CATS}')
