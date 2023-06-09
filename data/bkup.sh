@@ -15,7 +15,7 @@ done
 
 for collection in ${HMDACollections[@]}; do
     echo "Backing up $collection"
-    $EXP --collection=$collection --db=hmdaDB --out=$BKUP_DIR/$collection.json $CONNECT_STR --username $USER --password $MONGO_PASSWD
+    $EXP --collection=$collection --db=hmdaDB --out=$BKUP_DIR/$collection.json $CONNECT_STR --limit 1000 --username $USER --password $MONGO_PASSWD
 done
 
 for collection in ${TimeSeriesCollections[@]}; do
