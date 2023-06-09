@@ -40,6 +40,11 @@ from api_server.consts import (
     AMIS,
     AMI_FIELDS,
 )
+from api_server.apis.hmda_data import (
+    HMDA_FIELDS,
+    MORT_AGGRS,
+    MORTGAGES,
+)
 
 KOUKOU_API = 'CSVURL1576134195'
 TEST_CLIENT = ep.app.test_client()
@@ -185,7 +190,7 @@ def test_get_dmm_data_bad_series(mock_fetch_time_series):
 def test_get_hmda_field_list():
     resp = TEST_CLIENT.get(f'{ep.HMDA_FIELDS_W_NS}')
     assert resp.status_code == OK
-    assert isinstance(resp.json[ep.HMDA_FIELDS], dict)
+    assert isinstance(resp.json[HMDA_FIELDS], dict)
 
 
 @patch('hmda.aggr_query_form.get_form', return_value=[])
@@ -200,7 +205,7 @@ def test_get_hmda_aggr_list(mock_fetch_aggrs):
     resp = TEST_CLIENT.get(url)
     print(f'{resp=}')
     assert resp.status_code == OK
-    assert isinstance(resp.json[ep.MORT_AGGRS], list)
+    assert isinstance(resp.json[MORT_AGGRS], list)
 
 
 @patch('hmda.state_query_form.get_form', return_value=[])
@@ -214,7 +219,7 @@ def test_get_hmda_state_form(mock_get_form):
 def test_get_hmda_state_list(mock_fetch_loans, mock_state_exists):
     resp = TEST_CLIENT.get(f'{ep.HMDA_STATE_LIST_W_NS}/CT/2021')
     assert resp.status_code == OK
-    assert isinstance(resp.json[ep.MORTGAGES], list)
+    assert isinstance(resp.json[MORTGAGES], list)
 
 
 @patch('datasource.data_repos.state_repo.state_exists', return_value=False)

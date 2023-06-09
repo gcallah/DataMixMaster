@@ -1,0 +1,136 @@
+"""
+HMDA endpoints.
+"""
+from http import HTTPStatus
+
+from flask import request
+
+from flask_restx import Namespace, Resource
+
+import werkzeug.exceptions as wz
+
+import common.api_common as acmn
+
+import hmda.flds_interface as hmdaflds
+import hmda.state_query as sq
+import hmda.state_query_form as sqf
+import hmda.aggr_query as aq
+import hmda.aggr_query_form as aqf
+
+from api_server.consts import (
+    AGGR,
+    FIELDS,
+    FORM,
+    HMDA_DATA,
+    LIST,
+    STATE,
+)
+from api_server.utils import split_list
+
+api = Namespace(HMDA_DATA, 'Fetching our geographical data.')
+
+HMDA_AGGR_FORM = 'HMDA aggregate form'
+
+
+@api.route(f'/{AGGR}/{FORM}')
+class HMDAAggrForm(Resource):
+    """
+    Get the form for querying the HMDA aggregate data.
+    """
+    def get(self):
+        """
+        Get the form for querying the HMDA aggregate data.
+        """
+        form = aqf.get_form()
+        return {HMDA_AGGR_FORM: form}
+
+
+MORT_AGGRS = 'Mortgage Aggregates'
+
+
+@api.route(f'/{AGGR}/{LIST}')
+class HMDAAggrList(Resource):
+    """
+    This endpoint returns mortgage aggregates for some fields,
+    for some regions.
+    """
+    @api.response(HTTPStatus.OK, 'Success')
+    @api.response(HTTPStatus.NOT_FOUND, 'State not found')
+    @api.doc(params=aqf.get_form_descr())
+    def get(self):
+        """
+        Returns aggregate loan data as a list.
+        """
+        args = acmn.get_args_from_req(request)
+        split_list(args, aqf.FIELDS)
+        split_list(args, aqf.STATES)
+        aggrs = aq.fetch_aggrs(args.get(aqf.FIELDS, []),
+                               # nation=args.get(aqf.NATIONAL, False),
+                               states=args.get(aqf.STATES, []))
+
+        if aggrs is None:
+            raise wz.NotFound('No data for this query.')
+        return {MORT_AGGRS: aggrs}
+
+
+HMDA_FIELDS = 'HMDA fields'
+
+
+@api.route(f'/{FIELDS}')
+class HMDAFields(Resource):
+    """
+    List of HMDA fields with descriptions of values.
+    """
+    @api.response(HTTPStatus.OK, 'Success')
+    def get(self):
+        """
+        Returns HMDA fields.
+        """
+        return {HMDA_FIELDS: hmdaflds.get_flds()}
+
+
+HMDA_STATE_FORM = 'HMDA state form'
+
+
+@api.route(f'/{STATE}/{FORM}')
+class HMDAStateForm(Resource):
+    """
+    Get the form for querying the HMDA state-level mortgage data.
+    """
+    def get(self):
+        """
+        Get the form for querying the HMDA data.
+        """
+        form = sqf.get_form()
+        return {HMDA_STATE_FORM: form}
+
+
+MORTGAGES = 'Mortgages'
+HMDA_FETCH_LIMIT = 8000
+
+
+@api.route(f'/{STATE}/{LIST}/<state_code>/<year>')
+class HMDAStateList(Resource):
+    """
+    This endpoint lists mortgages from a state.
+    """
+    params = sqf.get_form_descr()
+    params.update(sqf.get_special_params())
+
+    @api.response(HTTPStatus.OK, 'Success')
+    @api.response(HTTPStatus.NOT_FOUND, 'Data not found')
+    @api.response(HTTPStatus.BAD_REQUEST, 'Parameter not found')
+    @api.doc(params=params)
+    def get(self, state_code, year):
+        """
+        Returns loan data as a list.
+        """
+        args = acmn.get_args_from_req(request)
+        try:
+            loans = sq.fetch_loans(state_code, year,
+                                   opt_params=args, limit=HMDA_FETCH_LIMIT)
+            if loans is None:
+                raise wz.NotFound(f'No data for: {state_code}, {year}')
+        except ValueError as e:
+            raise wz.BadRequest(f'Bad param: {str(e)}')
+        return {MORTGAGES: loans}
