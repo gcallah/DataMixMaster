@@ -37,6 +37,8 @@
 
 - Additional data loaded for all counties
 - Backend coding done for field-level links
+- Engaged UI/UX consultant
+- Re-organizing endpoints for maintainability
 
 ### Kris
 
