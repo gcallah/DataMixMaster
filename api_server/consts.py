@@ -3,6 +3,7 @@ consts.py: constants for the api_server package.
 """
 import report.rpt_params as rparam
 
+ADD = 'add'
 AMI = 'AMI'
 AMIS = 'Area Median Incomes'
 AMI_FIELDS = 'AMI fields'
@@ -21,13 +22,17 @@ GEO_DATA = 'GeoData'
 HMDA_DATA = 'HMDAData'
 INFRA_DATA = 'InfraData'
 LIST = 'list'
+LOGIN = 'login'
 MAP = 'map'
+REPLACE = 'replace'
 RETRIEVE = 'retrieve'
 SERVERS = 'Servers'
 SERVERS_KEY = SERVERS
+SIGNUP = 'signup'
 STATES = 'States'
 USCNTS = 'US Counties'
 USCNT = 'USCounty'
+USER_DATA = 'UserData'
 
 # from report parameters:
 API_IDS = rparam.API_IDS

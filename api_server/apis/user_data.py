@@ -1,0 +1,255 @@
+
+"""
+User data endpoints.
+"""
+from http import HTTPStatus
+
+from flask import request
+
+from flask_restx import fields, Namespace, Resource
+
+import werkzeug.exceptions as wz
+
+import common.api_common as acmn
+
+import data.users as usr
+import user_auth as ua
+
+from api_server.consts import (
+    ADD,
+    AUTH_KEY,
+    LIST,
+    LOGIN,
+    REPLACE,
+    SIGNUP,
+    USER_DATA,
+)
+
+from api_server.utils import get_req_headers
+
+RPT_RECIPS = usr.RPT_RECIPS
+
+
+api = Namespace(USER_DATA, 'Data about our users.')
+
+EMAIL = 'email'
+PASSWORD = 'password'
+FIRST_NAME = 'first_name'
+LAST_NAME = 'last_name'
+ORG = 'org'
+USER_ID = 'user_id'
+PW_RESET_TOK = 'pw_reset_token'
+RESET_PW = 'reset_pw'
+VALID_KEY = 'valid_key'
+TOKEN = 'pw_reset_token'
+NEW_RECIPS_KEY = 'New recipients'
+
+signup_fields = api.model('SignUp', {
+    EMAIL: fields.String,
+    PASSWORD: fields.String,
+    FIRST_NAME: fields.String,
+    LAST_NAME: fields.String,
+    ORG: fields.String
+})
+
+SAMPLE_PASSWORD = 'valid_password'
+
+SAMPLE_SIGNUP_FLDS = {
+    EMAIL: 'valid_email@validurl.com',
+    PASSWORD: SAMPLE_PASSWORD,
+    FIRST_NAME: 'George',
+    LAST_NAME: 'Stephanopolous',
+    ORG: 'Your Company',
+}
+
+
+def signup(email, passwd, fname, lname, org=None):
+    """
+    Little func to share with tests.
+    """
+    return ua.signup(email, passwd, fname, lname, org=org)
+
+
+@api.route(f'/{SIGNUP}')
+class SignUp(Resource):
+    """
+    For signing up a user.
+    """
+    @api.expect(signup_fields)
+    def post(self):
+        """
+        Create user and return an auth key.
+        The major failure we anticipate is when the user already exists.
+        """
+        args = request.json
+        try:
+            auth_key = signup(args[EMAIL], args[PASSWORD], args[FIRST_NAME],
+                              args[LAST_NAME], args.get(ORG))
+            return {AUTH_KEY: auth_key}
+        except ValueError as e:
+            raise wz.Conflict(f'Could not sign up user: {str(e)}')
+
+
+login_fields = api.model('Login', {
+    EMAIL: fields.String,
+    PASSWORD: fields.String
+})
+
+
+@api.route(f'/{LOGIN}')
+class Login(Resource):
+    """
+    For user login.
+    """
+    @api.expect(login_fields)
+    def post(self):
+        """
+        Login and return an auth key.
+        """
+        if auth_key := ua.login(request.json[EMAIL], request.json[PASSWORD]):
+            return {AUTH_KEY: auth_key}
+        else:
+            raise wz.Unauthorized("Your email or password is invalid.")
+
+
+SERVER = 'server'
+
+
+@api.route(f'/{PW_RESET_TOK}/<email>')
+class ReqPwReset(Resource):
+    """
+    Handles requests for a token to reset a user's password.
+    """
+    @api.response(HTTPStatus.OK, 'Success')
+    @api.response(HTTPStatus.NOT_ACCEPTABLE, 'Not acceptable')
+    @api.doc(params={SERVER: 'Optional server to use in reset link.'})
+    def get(self, email):
+        """
+        Sends password reset link to user.
+        """
+        args = acmn.get_args_from_req(request)
+        tok = ua.create_pw_reset_token(email)
+        if not tok:
+            raise wz.NotAcceptable(f"Can't create password reset: {email=}")
+        ua.send_pw_reset(tok, email, base_url=args.get(SERVER, None))
+
+
+NEW_PW = 'new_password'
+
+
+reset_pw_fields = api.model('ResetPassword', {
+    USER_ID: fields.String,
+    TOKEN: fields.String,
+    NEW_PW: fields.String,
+})
+
+
+@api.route(f'/{RESET_PW}')
+class ResetPw(Resource):
+    """
+    Resets a user's password.
+    """
+    @api.expect(reset_pw_fields)
+    @api.response(HTTPStatus.OK, 'Success')
+    @api.response(HTTPStatus.NOT_ACCEPTABLE, 'Not acceptable')
+    def patch(self):
+        """
+        Resets the user's password if they have a valid token.
+        """
+        try:
+            args = request.json
+            return ua.reset_pw(args[USER_ID], args[TOKEN], args[NEW_PW])
+        except Exception as err:
+            raise wz.NotAcceptable(f'Password reset error: {str(err)}')
+
+
+@api.route(f'/{VALID_KEY}')
+class IsValidKey(Resource):
+    """
+    Indicates whether the provided auth key is valid.
+    """
+    @api.doc(security=AUTH_KEY)
+    def get(self):
+        """
+        If the headers contain a valid key, responds with 200-OK;
+        401-unauthorized otherwise.
+        """
+        hdrs = get_req_headers(request)
+        auth_key = ''
+        if AUTH_KEY in hdrs:
+            auth_key = AUTH_KEY
+        else:
+            raise wz.Unauthorized('Login key missing from headers.')
+        valid = ua.is_valid_key(hdrs[auth_key])
+        if not valid:
+            raise wz.Unauthorized(f'Invalid login key: {auth_key=}')
+        else:
+            return {AUTH_KEY: 'valid'}
+
+
+RECIP_EMAIL = 'recip_email'
+add_recip_fields = api.model('AddRecip', {
+    USER_ID: fields.String,
+    RECIP_EMAIL: fields.String,
+})
+
+
+@api.route(f'/{RPT_RECIPS}/{ADD}')
+class AddRecip(Resource):
+    """
+    Add a report recipient to a user's account.
+    """
+    @api.expect(add_recip_fields)
+    @api.response(HTTPStatus.OK, 'Success')
+    @api.response(HTTPStatus.NOT_ACCEPTABLE, 'Not acceptable')
+    def post(self):
+        user_id = request.json[USER_ID]
+        new_recip = request.json[RECIP_EMAIL]
+        try:
+            if not usr.add_rpt_recip(user_id, new_recip):
+                raise wz.NotAcceptable('The user email does not exit.')
+            else:
+                return {'Recipient added': new_recip}
+        except Exception as e:
+            raise wz.NotAcceptable(f'Bad data: {str(e)}')
+
+
+NEW_RECIPS = 'new_recips'
+replace_recips_fields = api.model('ReplaceRecips', {
+    USER_ID: fields.String,
+    NEW_RECIPS: fields.String,
+})
+
+
+@api.route(f'/{RPT_RECIPS}/{REPLACE}')
+class ReplaceRecips(Resource):
+    """
+    Replace report recipients for a user's account.
+    """
+    @api.expect(replace_recips_fields)
+    @api.response(HTTPStatus.OK, 'Success')
+    @api.response(HTTPStatus.NOT_ACCEPTABLE, 'Not acceptable')
+    def post(self):
+        user_id = request.json[USER_ID]
+        new_recips = request.json.get(NEW_RECIPS, [])
+        if new_recips:
+            new_recips = acmn.list_from_sep_args(new_recips)
+        if not usr.replace_rpt_recips(user_id, new_recips):
+            raise wz.NotAcceptable(f'No such user: {user_id=}')
+        else:
+            return {NEW_RECIPS_KEY: new_recips}
+
+
+@api.route(f'/{RPT_RECIPS}/{LIST}/<user_id>')
+class ListRecips(Resource):
+    """
+    List recipients associated to a user's account.
+    """
+    @api.response(HTTPStatus.OK, 'Success')
+    @api.response(HTTPStatus.NOT_FOUND, 'Not found')
+    def get(self, user_id):
+        recips = usr.get_rpt_recips(user_id)
+        if recips is None:
+            raise wz.NotFound(f'{user_id=} not found')
+        else:
+            return recips

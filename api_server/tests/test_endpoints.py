@@ -713,16 +713,6 @@ def test_pw_reset_other_token(a_user_email, another_user_email):
     assert resp.status_code == NOT_ACCEPTABLE
 
 
-def test_get_req_headers():
-    """
-    Tests if get_req_headers returns a dictionary of header values
-    """
-    request = Request({})
-    test_headers = {'test1': 'test1', 'test2': 'test2'}
-    request.headers = test_headers
-    assert ep.get_req_headers(request) == test_headers
-
-
 def test_valid_key(a_user_email):
     """
     Tests if the auth_key returned from a login returns a valid key

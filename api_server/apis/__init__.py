@@ -3,11 +3,20 @@ Aggregate all of the api namespaces.
 """
 
 from flask_restx import Api
-from api_server.apis.api_info import api as api_info
+from api_server.apis.api_data import api as api_data
 from api_server.apis.dmm_data import api as dmm_data
 from api_server.apis.geo_data import api as geo_data
 from api_server.apis.hmda_data import api as hmda_data
 from api_server.apis.infra import api as infra
+from api_server.apis.user_data import api as user_data
+
+from api_server.apis.user_data import (
+    NEW_RECIPS_KEY,
+    PW_RESET_TOK,
+    RESET_PW,
+    RPT_RECIPS,
+    VALID_KEY,
+)
 
 AUTH_KEY = 'Auth-Key'
 
@@ -35,11 +44,12 @@ api = Api(
     authorizations=authorizations,
 )
 
-api.add_namespace(api_info)
+api.add_namespace(api_data)
 api.add_namespace(dmm_data)
 api.add_namespace(geo_data)
 api.add_namespace(hmda_data)
 api.add_namespace(infra)
+api.add_namespace(user_data)
 
 
 def get_api_obj():
