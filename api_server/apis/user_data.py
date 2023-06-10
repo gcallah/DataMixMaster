@@ -33,16 +33,17 @@ RPT_RECIPS = usr.RPT_RECIPS
 api = Namespace(USER_DATA, 'Data about our users.')
 
 EMAIL = 'email'
-PASSWORD = 'password'
 FIRST_NAME = 'first_name'
 LAST_NAME = 'last_name'
-ORG = 'org'
-USER_ID = 'user_id'
-PW_RESET_TOK = 'pw_reset_token'
-RESET_PW = 'reset_pw'
-VALID_KEY = 'valid_key'
-TOKEN = 'pw_reset_token'
 NEW_RECIPS_KEY = 'New recipients'
+ORG = 'org'
+PASSWORD = 'password'
+PW_RESET_TOK = 'pw_reset_token'
+RECIP_EMAIL = 'recip_email'
+RESET_PW = 'reset_pw'
+TOKEN = 'pw_reset_token'
+USER_ID = 'user_id'
+VALID_KEY = 'valid_key'
 
 signup_fields = api.model('SignUp', {
     EMAIL: fields.String,
@@ -187,7 +188,6 @@ class IsValidKey(Resource):
             return {AUTH_KEY: 'valid'}
 
 
-RECIP_EMAIL = 'recip_email'
 add_recip_fields = api.model('AddRecip', {
     USER_ID: fields.String,
     RECIP_EMAIL: fields.String,

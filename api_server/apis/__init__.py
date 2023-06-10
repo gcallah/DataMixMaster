@@ -3,6 +3,9 @@ Aggregate all of the api namespaces.
 """
 
 from flask_restx import Api
+
+from api_server.consts import AUTH_KEY
+
 from api_server.apis.api_data import api as api_data
 from api_server.apis.dmm_data import api as dmm_data
 from api_server.apis.geo_data import api as geo_data
@@ -10,15 +13,24 @@ from api_server.apis.hmda_data import api as hmda_data
 from api_server.apis.infra import api as infra
 from api_server.apis.user_data import api as user_data
 
-from api_server.apis.user_data import (
+from api_server.apis.user_data import (  # noqa F401
+    signup,
+    EMAIL,
+    FIRST_NAME,
+    LAST_NAME,
+    NEW_PW,
     NEW_RECIPS_KEY,
+    ORG,
+    PASSWORD,
     PW_RESET_TOK,
+    RECIP_EMAIL,
     RESET_PW,
     RPT_RECIPS,
+    SAMPLE_PASSWORD,
+    SAMPLE_SIGNUP_FLDS,
+    USER_ID,
     VALID_KEY,
 )
-
-AUTH_KEY = 'Auth-Key'
 
 SWAG_AUTH_TYPE_FIELD = 'type'
 SWAG_AUTH_TYPE = 'apiKey'

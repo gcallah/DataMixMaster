@@ -29,11 +29,13 @@ from common.api_consts import USER
 from common.log import log_info
 
 from api_server.consts import (  # noqa F401
+    ADD,
     AGGR,
     AMI,
     API_DATA,
     API_IDS,
     API_PRE,
+    AUTH_KEY,
     COUNTRIES,
     CSV_REP,
     DATA,
@@ -80,14 +82,22 @@ import report.data_set as ds
 import report.rpt as rpt
 import report.rpt_params as rparam
 
-from api_server.apis import (
+from api_server.apis import (  # noqa F401
     api,
-    AUTH_KEY,
-    NEW_RECIPS_KEY,
-    RPT_RECIPS,
+    signup,
+    EMAIL,
+    FIRST_NAME,
+    LAST_NAME,
+    NEW_PW,
+    ORG,
+    PASSWORD,
     PW_RESET_TOK,
+    RECIP_EMAIL,
     RESET_PW,
     RPT_RECIPS,
+    SAMPLE_PASSWORD,
+    SAMPLE_SIGNUP_FLDS,
+    USER_ID,
     VALID_KEY,
 )
 
@@ -367,6 +377,8 @@ class PayProvWebhook(frx.Resource):
             request.headers,
             request.get_data(as_text=True)
         )
+
+
 @api.route(f'/{sfa.SFA_DIR}')
 @api.route(f'/{sfa.SFA_DIR}/<path:path>')
 class SFAHome(Resource):
