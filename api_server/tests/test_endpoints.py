@@ -312,7 +312,7 @@ def test_apis_summary_list():
     """
     Test returning an API list.
     """
-    resp = TEST_CLIENT.get(f'{ep.APIS}/{ep.LIST}')
+    resp = TEST_CLIENT.get(f'{ep.API_DATA}/{ep.LIST}')
     resp_json = resp.get_json()
     assert isinstance(resp_json[ep.API_PRE], list)
     assert len(resp_json) > 0  # should have at least 1 ds!
@@ -335,7 +335,7 @@ def test_get_api_data(mock_get_data_source_data):
     """
     Test that we can fetch the "raw" data from a data source.
     """
-    resp = TEST_CLIENT.get(f'{ep.APIS}/{ep.DATA}/{KOUKOU_API}')
+    resp = TEST_CLIENT.get(f'{ep.API_DATA}/{ep.DATA}/{KOUKOU_API}')
     assert resp.status_code == OK
 
 
@@ -345,7 +345,7 @@ def test_get_api_data_bad_api(mock_get_data_source_data):
     """
     Test that we get the right error back fetching a 'bad' data source.
     """
-    resp = TEST_CLIENT.get(f'{ep.APIS}/{ep.DATA}/BadAPI')
+    resp = TEST_CLIENT.get(f'{ep.API_DATA}/{ep.DATA}/BadAPI')
     print(f'{resp =}')
     assert resp.status_code == NOT_FOUND
 
@@ -356,7 +356,7 @@ def test_get_api_info(mock_get_data_source_json):
     """
     Test that we can fetch the info about a data source.
     """
-    resp = TEST_CLIENT.get(f'{ep.APIS}/{KOUKOU_API}')
+    resp = TEST_CLIENT.get(f'{ep.API_DATA}/{KOUKOU_API}')
     assert resp.status_code == OK
 
 
@@ -366,7 +366,7 @@ def test_get_api_info_no_such_api(mock_get_data_source_json):
     """
     Test that we can fetch the info about a data source.
     """
-    resp = TEST_CLIENT.get(f'{ep.APIS}/NoSuchAPI')
+    resp = TEST_CLIENT.get(f'{ep.API_DATA}/NoSuchAPI')
     assert resp.status_code == NOT_FOUND
 
 

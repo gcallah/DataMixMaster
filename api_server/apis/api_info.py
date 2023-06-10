@@ -1,0 +1,129 @@
+"""
+Endpoints describing our infrastructure.
+"""
+from http import HTTPStatus
+
+from flask import request
+from flask_restx import Namespace, Resource
+import werkzeug.exceptions as wz
+
+import common.api_common as acmn
+from common.constants import START_DATE, END_DATE
+import data.utils.api_summary as apisum
+import datasource.data_repos.data_source_repo as dsrc_repo
+
+from api_server.consts import (
+    API_DATA,
+    API_IDS,
+    API_PRE,
+    DATA,
+    DATE_RANGE,
+    DATE_RANGE_NM,
+    LIST,
+)
+
+api = Namespace(API_DATA, 'Getting data about our stored APIs.')
+
+CAT = 'cat'
+SUBSET = 'subset'
+
+
+@api.route('')
+class APIs(Resource):
+    """
+    This endpoint lists all available external APIs.
+    If `cat` is present get APIs only for that category.
+    If `subset` is present get APIs only for that subset.
+    """
+    @api.doc(params={
+        CAT: "If not None, get just this category.",
+        SUBSET: "If not None, get APIs belonging to just this subset.",
+    })
+    @api.response(HTTPStatus.OK, 'Success')
+    @api.response(HTTPStatus.NOT_FOUND, 'Not Found')
+    def get(self):
+        """
+        Responds with a full listing of all active APIs, or
+        filtered by `CAT` and/or `SUBSET` if present.
+        """
+        args = acmn.get_args_from_req(request)
+        return dsrc_repo.get_data_sources(cat_code=args.get(CAT),
+                                          subset=args.get(SUBSET))
+
+
+@api.route(f'/{LIST}')
+class APISummary(Resource):
+    """
+    This endpoint summarizes all available external APIs.
+    """
+    @api.response(HTTPStatus.OK, 'Success')
+    @api.response(HTTPStatus.NOT_FOUND, 'Not Found')
+    def get(self):
+        """
+        Responds with summary information on all APIs.
+        """
+        return {API_PRE: apisum.get_summary()}
+
+
+@api.route('/<api_id>')
+class APIInfo(Resource):
+    """
+    Fetch our info about a data source.
+    """
+    def get(self, api_id):
+        """
+        Fetch our info about a data source.
+        """
+        data_src_json = dsrc_repo.get_data_source_json(api_id)
+        if data_src_json:
+            return {"API info": data_src_json}
+        else:
+            raise wz.NotFound(f'No data source with {api_id=}')
+
+
+@api.route(f'/{DATE_RANGE}')
+class APIDates(Resource):
+    """
+    Find out start and end dates for a set of APIs.
+    """
+    @api.doc(params={API_IDS: 'Comma separated list of data source IDs'})
+    def get(self):
+        """
+        Return start and end dates for a set of APIs.
+        A return a `None` means "use all dates."
+        """
+        args = acmn.get_args_from_req(request)
+        earliest_start = None
+        latest_end = None
+        dsrc_ids = args[API_IDS]
+        if not dsrc_ids:
+            raise wz.BadRequest('No API IDs in date range request.')
+        for dsrc_id in dsrc_ids.split(','):
+            start_date = dsrc_repo.get_ds_start_date(dsrc_id)
+            if start_date is None:
+                continue
+            if earliest_start is None or start_date < earliest_start:
+                earliest_start = start_date
+            end_date = dsrc_repo.get_ds_end_date(dsrc_id)
+            if end_date is None:
+                continue
+            if latest_end is None or end_date > latest_end:
+                latest_end = end_date
+        return {DATE_RANGE_NM:
+                {START_DATE: earliest_start,
+                 END_DATE: latest_end}}
+
+
+@api.route(f'/{DATA}/<api_id>')
+class APIData(Resource):
+    """
+    Fetch data from an API with no processing.
+    """
+    def get(self, api_id):
+        """
+        Fetches data from api_id with no processing.
+        """
+        data = dsrc_repo.get_data_source_data(api_id)
+        if not data:
+            raise wz.NotFound(f'No data for {api_id=}')
+        return {"API data": data}

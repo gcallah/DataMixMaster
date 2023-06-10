@@ -3,6 +3,7 @@ Aggregate all of the api namespaces.
 """
 
 from flask_restx import Api
+from api_server.apis.api_info import api as api_info
 from api_server.apis.dmm_data import api as dmm_data
 from api_server.apis.geo_data import api as geo_data
 from api_server.apis.hmda_data import api as hmda_data
@@ -26,7 +27,7 @@ authorizations = {
 api = Api(
     title='DataMixMaster API Server',
     version='1.0',
-    description='A server that aggregates data sources.',
+    description='A service for aggregating data sources.',
     contact={
         'email': 'gcallah@mac.com',
         'name': 'Gene Callahan',
@@ -34,6 +35,7 @@ api = Api(
     authorizations=authorizations,
 )
 
+api.add_namespace(api_info)
 api.add_namespace(dmm_data)
 api.add_namespace(geo_data)
 api.add_namespace(hmda_data)

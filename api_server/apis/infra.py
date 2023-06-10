@@ -6,13 +6,13 @@ from flask_restx import Namespace, Resource
 import data.servers as srv
 
 from api_server.consts import (
-    INFRA,
+    INFRA_DATA,
     MAP,
     SERVERS,
     SERVERS_KEY,
 )
 
-api = Namespace(INFRA, 'Getting data about our infrastructure.')
+api = Namespace(INFRA_DATA, 'Getting data about our infrastructure.')
 
 
 @api.route(f'/{SERVERS}/{MAP}')

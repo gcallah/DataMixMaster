@@ -27,26 +27,33 @@ import subscription as sb
 
 import common.api_common as acmn
 from common.api_consts import USER
-from common.constants import START_DATE, END_DATE
 from common.log import log_info
 
 from api_server.consts import (  # noqa F401
     AGGR,
     AMI,
+    API_DATA,
+    API_IDS,
+    API_PRE,
     COUNTRIES,
     CSV_REP,
+    DATA,
+    DATE_RANGE,
+    DATE_RANGE_NM,
     DMM_DATA,
-    HMDA_DATA,
+    ENDPOINTS,
     FIELDS,
     FORM,
+    HMDA_DATA,
     GEO_DATA,
-    INFRA,
+    INFRA_DATA,
     MAP,
     LIST,
     RETRIEVE,
     SERVERS,
     SERVERS_KEY,
     STATE,
+    STYPES,
     USCNT,
 )
 import api_server.menus as mnu
@@ -59,7 +66,6 @@ import data.queries as qrys
 import data.reports as rpts
 import data.rpt_dest as rd
 import data.users as usr
-import data.utils.api_summary as apisum
 
 import datasource.primary_key as pk
 import datasource.data_source as dsrc
@@ -105,11 +111,7 @@ FIRST_NAME = 'first_name'
 LAST_NAME = 'last_name'
 ORG = 'org'
 REFRESH = 'refresh'
-DATA = 'data'
 AUTH_USERS = 'auth_users'
-API_IDS = rparam.API_IDS
-DATE_RANGE = rparam.DATE_RANGE
-STYPES = rparam.STYPES
 ADD = 'add'
 REPLACE = 'replace'
 CREATE = 'create'
@@ -144,8 +146,6 @@ CREATE_API = f'/{CREATE}'
 API_FORM = f'/{FORM}'
 FMT = 'fmt'
 FMT_DESCR = f'Valid formats: {dfmt.get_valid_fmts()}, default: json'
-# prefix in JSON return:
-API_PRE = 'APIs'
 MESSAGE = 'message'
 
 # Endpoint categories
@@ -153,8 +153,6 @@ PAYMENT = 'payment'
 API_TYPES = 'api_types'
 ACCOUNT = 'account'
 ADD_API = 'add_api'
-APIS = 'APIs'
-ENDPOINTS = 'endpoints'
 REPORT = 'report'
 MENUS = 'menus'
 
@@ -166,8 +164,6 @@ account = Namespace(ACCOUNT, 'User Accounts')
 api.add_namespace(account)
 add_api = Namespace(ADD_API, 'Adding APIs')
 api.add_namespace(add_api)
-api_data = Namespace(APIS, 'Getting info about APIs')
-api.add_namespace(api_data)
 endpoints = Namespace(ENDPOINTS, 'Getting data about our endpoints.')
 api.add_namespace(endpoints)
 report = Namespace(REPORT, 'Specifying and creating a report')
@@ -194,10 +190,10 @@ RPT_FORM_W_NS = f'/{REPORT}/{FORM}'
 RPT_DESTS_W_NS = f'/{REPORT}/{RPT_DESTS}'
 IS_VALID_ED_W_NS = f'/{REPORT}/{IS_VALID_ED}'
 CATS_W_NS = f'/{API_TYPES}/{CATS}'
-SERVERS_W_NS = f'/{INFRA}/{SERVERS}'
+SERVERS_W_NS = f'/{INFRA_DATA}/{SERVERS}'
 KEY_TYPES_W_NS = f'/{API_TYPES}/{KEY_TYPES}'
 STYPES_W_NS = f'/{API_TYPES}/{STYPES}'
-DATE_RANGE_W_NS = f'/{APIS}/{DATE_RANGE}'
+DATE_RANGE_W_NS = f'/{API_DATA}/{DATE_RANGE}'
 MISSING_DATA_W_NS = f'/{API_TYPES}/{MDATA_EP}'
 ADD_API_W_NS = f'/{ADD_API}{CREATE_API}'
 API_FORM_W_NS = f'/{ADD_API}{API_FORM}'
@@ -222,7 +218,7 @@ MENUS_W_NS = f'{MENUS}'
 ENDPOINTS_MAP = {
     # These first two are being re-considered:
     'QueryForm': '/query/form',
-    'APIs': f'/{APIS}',
+    'APIs': f'/{API_DATA}',
     'AuthKey': VALID_KEY_W_NS,
     'AddRecip': ADD_RECIP_W_NS,
     'AddAPI-form': API_FORM_W_NS,
@@ -827,114 +823,6 @@ class APIForm(Resource):
         return {
             "Add API form": adder.get_form_flds(source),
         }
-
-
-CAT = 'cat'
-SUBSET = 'subset'
-
-
-@api_data.route('')
-class APIs(Resource):
-    """
-    This endpoint lists all available external APIs.
-    If `cat` is present get APIs only for that category.
-    If `subset` is present get APIs only for that subset.
-    """
-    @api.doc(params={
-        CAT: "If not None, get just this category.",
-        SUBSET: "If not None, get APIs belonging to just this subset.",
-    })
-    @api.response(HTTPStatus.OK, 'Success')
-    @api.response(HTTPStatus.NOT_FOUND, 'Not Found')
-    def get(self):
-        """
-        Responds with a full listing of all active APIs, or
-        filtered by `CAT` and/or `SUBSET` if present.
-        """
-        args = acmn.get_args_from_req(request)
-        return dsrc_repo.get_data_sources(cat_code=args.get(CAT),
-                                          subset=args.get(SUBSET))
-
-
-@api_data.route(f'/{LIST}')
-class APISummary(Resource):
-    """
-    This endpoint summarizes all available external APIs.
-    """
-    @api.response(HTTPStatus.OK, 'Success')
-    @api.response(HTTPStatus.NOT_FOUND, 'Not Found')
-    def get(self):
-        """
-        Responds with summary information on all APIs.
-        """
-        return {API_PRE: apisum.get_summary()}
-
-
-@api_data.route('/<api_id>')
-class APIInfo(Resource):
-    """
-    Fetch our info about a data source.
-    """
-    def get(self, api_id):
-        """
-        Fetch our info about a data source.
-        """
-        data_src_json = dsrc_repo.get_data_source_json(api_id)
-        if data_src_json:
-            return {"API info": data_src_json}
-        else:
-            raise wz.NotFound(f'No data source with {api_id=}')
-
-
-DATE_RANGE_NM = "Date Range"
-
-
-@api_data.route(f'/{DATE_RANGE}')
-class APIDates(Resource):
-    """
-    Find out start and end dates for a set of APIs.
-    """
-    @api.doc(params={API_IDS: 'Comma separated list of data source IDs'})
-    def get(self):
-        """
-        Return start and end dates for a set of APIs.
-        A return a `None` means "use all dates."
-        """
-        args = acmn.get_args_from_req(request)
-        earliest_start = None
-        latest_end = None
-        dsrc_ids = args[API_IDS]
-        if not dsrc_ids:
-            raise wz.BadRequest('No API IDs in date range request.')
-        for dsrc_id in dsrc_ids.split(','):
-            start_date = dsrc_repo.get_ds_start_date(dsrc_id)
-            if start_date is None:
-                continue
-            if earliest_start is None or start_date < earliest_start:
-                earliest_start = start_date
-            end_date = dsrc_repo.get_ds_end_date(dsrc_id)
-            if end_date is None:
-                continue
-            if latest_end is None or end_date > latest_end:
-                latest_end = end_date
-        return {DATE_RANGE_NM:
-                {START_DATE: earliest_start,
-                 END_DATE: latest_end}}
-
-
-@api_data.route(f'/{DATA}/<api_id>')
-class APIData(Resource):
-    """
-    Fetch data from an API with no processing.
-    """
-    def get(self, api_id):
-        """
-        Fetches data from api_id with no processing.
-        """
-        data = dsrc_repo.get_data_source_data(api_id)
-        if not data:
-            raise wz.NotFound(f'No data for {api_id=}')
-        return {"API data": data}
 
 
 @report.route(f'/{LIST}/<user_id>')

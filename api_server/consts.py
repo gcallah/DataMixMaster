@@ -1,27 +1,38 @@
 """
 consts.py: constants for the api_server package.
 """
+import report.rpt_params as rparam
 
 AMI = 'AMI'
 AMIS = 'Area Median Incomes'
 AMI_FIELDS = 'AMI fields'
+API_DATA = 'APIData'
+API_PRE = 'APIs'
 CONT_TYPE = 'Content-Type'
 COUNTRIES = 'Countries'
 CSV_REP = 'text/csv'
+DATA = 'data'
+DATE_RANGE_NM = "Date Range"
 DMM_DATA = 'DMMData'
+ENDPOINTS = 'Endpoints'
 FIELDS = 'fields'
 FORM = 'form'
 GEO_DATA = 'GeoData'
 HMDA_DATA = 'HMDAData'
-INFRA = 'Infrastructure'
+INFRA_DATA = 'InfraData'
 LIST = 'list'
 MAP = 'map'
 RETRIEVE = 'retrieve'
 SERVERS = 'Servers'
-SERVERS_KEY = 'Servers'
+SERVERS_KEY = SERVERS
 STATES = 'States'
 USCNTS = 'US Counties'
 USCNT = 'USCounty'
+
+# from report parameters:
+API_IDS = rparam.API_IDS
+DATE_RANGE = rparam.DATE_RANGE
+STYPES = rparam.STYPES
 
 # types of HMDA data
 AGGR = 'aggregate'
