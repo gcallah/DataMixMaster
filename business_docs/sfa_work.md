@@ -41,7 +41,8 @@
 - Re-organizing endpoints for maintainability
 
 ### Kris
-
+- Writing mongodb aggregations for calculations (income over ami, various means)
+- Writing automatic tests for hmda data and batch job running
 
 ### Sam
 
