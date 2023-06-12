@@ -11,6 +11,7 @@ from api_server.apis.dmm_data import api as dmm_data
 from api_server.apis.geo_data import api as geo_data
 from api_server.apis.hmda_data import api as hmda_data
 from api_server.apis.infra import api as infra
+from api_server.apis.menus import api as menu_data
 from api_server.apis.user_data import api as user_data
 
 from api_server.apis.user_data import (  # noqa F401
@@ -61,6 +62,7 @@ api.add_namespace(dmm_data)
 api.add_namespace(geo_data)
 api.add_namespace(hmda_data)
 api.add_namespace(infra)
+api.add_namespace(menu_data)
 api.add_namespace(user_data)
 
 

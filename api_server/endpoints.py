@@ -1,4 +1,3 @@
-# Copyright 2020 API MixMaster LLC. All rights reserved.
 """
 This module contains all of our endpoints, and their documentation.
 We are cutting over from using `stype` to using `freq` to name our
@@ -28,6 +27,8 @@ import common.api_common as acmn
 from common.api_consts import USER
 from common.log import log_info
 
+# We noqa this list because some of these constants are
+# not used here, but forwarded to the tests.
 from api_server.consts import (  # noqa F401
     ADD,
     AGGR,
@@ -48,9 +49,10 @@ from api_server.consts import (  # noqa F401
     HMDA_DATA,
     GEO_DATA,
     INFRA_DATA,
+    LIST,
     LOGIN,
     MAP,
-    LIST,
+    MENUS,
     REPLACE,
     RETRIEVE,
     SERVERS,
@@ -61,7 +63,6 @@ from api_server.consts import (  # noqa F401
     USCNT,
     USER_DATA,
 )
-import api_server.menus as mnu
 import api_server.run_query as rq
 
 import data.data_fmts as dfmt
@@ -158,7 +159,6 @@ PAYMENT = 'payment'
 API_TYPES = 'api_types'
 ADD_API = 'add_api'
 REPORT = 'report'
-MENUS = 'menus'
 
 payment = Namespace(PAYMENT, 'Payments')
 api.add_namespace(payment, path='')
@@ -170,8 +170,6 @@ endpoints = Namespace(ENDPOINTS, 'Getting data about our endpoints.')
 api.add_namespace(endpoints)
 report = Namespace(REPORT, 'Specifying and creating a report')
 api.add_namespace(report)
-menus = Namespace(MENUS, 'Serving various menus')
-api.add_namespace(menus)
 
 # Now add the namespace (NS) to the endpoints:
 DMM_DATA_W_NS = f'{DMM_DATA}'
@@ -289,21 +287,6 @@ class Hello(Resource):
         Just testing having post and get in the same class.
         """
         return {MESSAGE: "Hello, World!"}
-
-
-@menus.route('/<menu_name>')
-class Menus(Resource):
-    @api.response(HTTPStatus.OK, 'Success')
-    @api.response(HTTPStatus.NOT_FOUND, 'Not Found')
-    def get(self, menu_name):
-        """
-        Get a menu based upon an agreed menu name.
-        """
-        menu = mnu.get_menu(menu_name)
-        if menu == mnu.NOT_FOUND:
-            raise wz.NotFound(f'{menu_name=} not found')
-        else:
-            return menu.to_json()
 
 
 EP_MAP_KEY = 'Endpoint Map'
