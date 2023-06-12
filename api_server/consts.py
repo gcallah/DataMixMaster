@@ -1,6 +1,8 @@
 """
 consts.py: constants for the api_server package.
 """
+import data.reports as rpts
+import datasource.data_source as dsrc
 import report.rpt_params as rparam
 
 # We should (but don't completely at present!) put
@@ -17,6 +19,7 @@ API_PRE = 'APIs'
 AUTH_KEY = 'Auth-Key'
 CONT_TYPE = 'Content-Type'
 COUNTRIES = 'Countries'
+CREATE = 'create'
 CSV_REP = 'text/csv'
 DATA = 'data'
 DATE_RANGE_NM = "Date Range"
@@ -25,6 +28,8 @@ FORM = 'form'
 LIST = 'list'
 LOGIN = 'login'
 MAP = 'map'
+MESSAGE = 'message'
+PASS_PHRASE = dsrc.PASS_PHRASE
 REPLACE = 'replace'
 RETRIEVE = 'retrieve'
 SERVERS = 'Servers'
@@ -33,8 +38,10 @@ SIGNUP = 'signup'
 STATES = 'States'
 USCNTS = 'US Counties'
 USCNT = 'USCounty'
+USER = rpts.USER
 
 # Endpoint categories:
+ADD_API = 'AddAPI'
 API_DATA = 'APIData'
 DMM_DATA = 'DMMData'
 ENDPOINTS = 'Endpoints'

@@ -31,6 +31,7 @@ from common.log import log_info
 # not used here, but forwarded to the tests.
 from api_server.consts import (  # noqa F401
     ADD,
+    ADD_API,
     AGGR,
     AMI,
     API_DATA,
@@ -38,6 +39,7 @@ from api_server.consts import (  # noqa F401
     API_PRE,
     AUTH_KEY,
     COUNTRIES,
+    CREATE,
     CSV_REP,
     DATA,
     DATE_RANGE,
@@ -53,6 +55,7 @@ from api_server.consts import (  # noqa F401
     LOGIN,
     MAP,
     MENUS,
+    MESSAGE,
     REPLACE,
     RETRIEVE,
     SERVERS,
@@ -74,7 +77,6 @@ import data.rpt_dest as rd
 
 import datasource.primary_key as pk
 import datasource.data_source as dsrc
-import datasource.ds_adder as adder
 import datasource.data_repos.data_repo as repo
 import datasource.data_repos.data_source_repo as dsrc_repo
 import datasource.missing_data as md
@@ -127,7 +129,6 @@ RPT_LIST_STR = 'Reports'
 # Fields:
 REFRESH = 'refresh'
 AUTH_USERS = 'auth_users'
-CREATE = 'create'
 SAVE = 'save'
 DELETE = 'delete'
 IS_VALID_ED = 'is_valid_ed'
@@ -148,24 +149,18 @@ CHECKOUT_SESSION = f'/checkout_session/{CREATE}'
 PAY_PROV_WEBHOOK = '/pay_prov_webhook'
 CUSTOMER_PORTAL = f'/customer_portal_session/{CREATE}'
 DASHBOARD = 'dashboard'
-CREATE_API = f'/{CREATE}'
-API_FORM = f'/{FORM}'
 FMT = 'fmt'
 FMT_DESCR = f'Valid formats: {dfmt.get_valid_fmts()}, default: json'
-MESSAGE = 'message'
 
 # Endpoint categories
 PAYMENT = 'payment'
 API_TYPES = 'api_types'
-ADD_API = 'add_api'
 REPORT = 'report'
 
 payment = Namespace(PAYMENT, 'Payments')
 api.add_namespace(payment, path='')
 api_types = Namespace(API_TYPES, 'API type info')
 api.add_namespace(api_types)
-add_api = Namespace(ADD_API, 'Adding APIs')
-api.add_namespace(add_api)
 endpoints = Namespace(ENDPOINTS, 'Getting data about our endpoints.')
 api.add_namespace(endpoints)
 report = Namespace(REPORT, 'Specifying and creating a report')
@@ -195,9 +190,9 @@ KEY_TYPES_W_NS = f'/{API_TYPES}/{KEY_TYPES}'
 STYPES_W_NS = f'/{API_TYPES}/{STYPES}'
 DATE_RANGE_W_NS = f'/{API_DATA}/{DATE_RANGE}'
 MISSING_DATA_W_NS = f'/{API_TYPES}/{MDATA_EP}'
-ADD_API_W_NS = f'/{ADD_API}{CREATE_API}'
-API_FORM_W_NS = f'/{ADD_API}{API_FORM}'
-API_FORM_LIST_W_NS = f'/{ADD_API}{API_FORM}/{LIST}'
+ADD_API_W_NS = f'/{ADD_API}/{CREATE}'
+API_FORM_W_NS = f'/{ADD_API}/{FORM}'
+API_FORM_LIST_W_NS = f'/{ADD_API}/{FORM}/{LIST}'
 HMDA_STATE_FORM_W_NS = f'/{HMDA_DATA}/{STATE}/{FORM}'
 HMDA_STATE_LIST_W_NS = f'/{HMDA_DATA}/{STATE}/{LIST}'
 HMDA_AGGR_FORM_W_NS = f'/{HMDA_DATA}/{AGGR}/{FORM}'
@@ -519,78 +514,6 @@ class Domains(Resource):
         Returns a list of valid domains.
         """
         return {"Domains": dom.get_valid_domains()}
-
-
-# This is a sample: other fields are possible.
-# We do not validate against this model.
-NEW_DS_FLDS = api.model('AddNewDataSource', {
-    "user": fields.String,
-    "auth_key": fields.String,
-    "name": fields.String,
-    "cat_code": fields.String,
-    "freq": fields.String,
-    "domain": fields.String,
-    "descr": fields.String,
-    "creator": fields.String,
-    "cite": fields.String,
-})
-
-
-@add_api.route(f'/{CREATE}/<source>')
-class AddNewDataSource(Resource):
-    """
-    Add a new data source to the db.
-    """
-    @api.response(HTTPStatus.OK, 'Success')
-    @api.response(HTTPStatus.NOT_ACCEPTABLE, 'Not acceptable')
-    @api.expect(NEW_DS_FLDS)
-    def put(self, source):
-        """
-        Add a new data source.
-        Should be idempotent!
-        The model offered is only a sample: other fields are possible.
-        """
-        new_dsrc = None
-        jdata = request.json
-        try:
-            new_dsrc = adder.from_dict(source, jdata)
-        except Exception as err:
-            raise wz.NotAcceptable(f'Data source initialization error: {err=}')
-        # to_db should be wrapped into repo code!
-        try:
-            ret = new_dsrc.to_db(pass_phrase=jdata[PASS_PHRASE],
-                                 user=jdata.get(USER, ''))
-            if ret is None:
-                raise wz.NotAcceptable(f'Data for {source} was not accepted.')
-        except ValueError as e:
-            raise wz.NotAcceptable(str(e))
-        dsrc_repo.add_data_source(new_dsrc.to_json())
-        return {MESSAGE: 'Data source added!'}
-
-
-@add_api.route(f'/{FORM}/{LIST}')
-class ListAPIForms(Resource):
-    """
-    What types of APIs can a user add?
-    Find out here!
-    """
-    def get(self):
-        return {'Add APIs Menu':
-                adder.get_source_map()}
-
-
-@add_api.route(f'{API_FORM}/<source>')
-class APIForm(Resource):
-    """
-    Fetches form for creating a new API.
-    """
-    def get(self, source):
-        """
-        Fetches form for creating a new API.
-        """
-        return {
-            "Add API form": adder.get_form_flds(source),
-        }
 
 
 @report.route(f'/{LIST}/<user_id>')
