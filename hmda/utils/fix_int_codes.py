@@ -22,7 +22,7 @@ def fix_ints():
     with open('state_codes.txt') as file:
         for line in file:
             states.append(line.rstrip())
-    states = ['CA']
+    states = ['AL']
 
     for state in states:
         print(f'Working on state {state}')
@@ -31,19 +31,20 @@ def fix_ints():
             fltrs = {fldsd.YEAR: year}
             proj_flds = [fldsd.COUNTY, fldsd.MSA_MD, fldsd.CENSUS_TRACT]
             docs = dbc.select(db_nm=dbc.HMDA_DB, collect_nm=state,
-                              filters=fltrs, proj=proj_flds)
+                              filters=fltrs, proj=proj_flds, limit=99999999)
             print('Select complete')
             count = 0
             for doc in docs:
                 count += 1
                 print(f'Working on document #{count}', end='\r')
-                doc_id = dbc.create_id_filter(doc[dbc.DB_ID]['$oid'])
+                doc_id = dbc.create_id_filter(doc[dbc.DB_ID])
                 update_dict = {}
 
                 handle_field(doc, fldsd.COUNTY, fldsd.COUNTY_LEN, update_dict)
                 handle_field(doc, fldsd.MSA_MD, fldsd.MSA_MD_LEN, update_dict)
                 handle_field(doc, fldsd.CENSUS_TRACT, fldsd.CENSUS_TRACT_LEN,
                              update_dict)
+
 
                 dbc.update_doc(dbc.HMDA_DB, state, filters=doc_id,
                                update_dict=update_dict)
