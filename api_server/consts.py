@@ -3,11 +3,16 @@ consts.py: constants for the api_server package.
 """
 import report.rpt_params as rparam
 
+# We should (but don't completely at present!) put
+# constants here that are shared across multiple API
+# namespaces.
+# Constants for one namespace should be in that namespace,
+# and bubble up from there through apis/__init__.py to
+# endpoints, if needed.
 ADD = 'add'
 AMI = 'AMI'
 AMIS = 'Area Median Incomes'
 AMI_FIELDS = 'AMI fields'
-API_DATA = 'APIData'
 API_PRE = 'APIs'
 AUTH_KEY = 'Auth-Key'
 CONT_TYPE = 'Content-Type'
@@ -15,13 +20,8 @@ COUNTRIES = 'Countries'
 CSV_REP = 'text/csv'
 DATA = 'data'
 DATE_RANGE_NM = "Date Range"
-DMM_DATA = 'DMMData'
-ENDPOINTS = 'Endpoints'
 FIELDS = 'fields'
 FORM = 'form'
-GEO_DATA = 'GeoData'
-HMDA_DATA = 'HMDAData'
-INFRA_DATA = 'InfraData'
 LIST = 'list'
 LOGIN = 'login'
 MAP = 'map'
@@ -33,6 +33,15 @@ SIGNUP = 'signup'
 STATES = 'States'
 USCNTS = 'US Counties'
 USCNT = 'USCounty'
+
+# Endpoint categories:
+API_DATA = 'APIData'
+DMM_DATA = 'DMMData'
+ENDPOINTS = 'Endpoints'
+GEO_DATA = 'GeoData'
+HMDA_DATA = 'HMDAData'
+INFRA_DATA = 'InfraData'
+MENUS = 'Menus'
 USER_DATA = 'UserData'
 
 # from report parameters:

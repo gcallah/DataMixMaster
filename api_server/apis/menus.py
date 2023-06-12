@@ -1,11 +1,25 @@
 """
 Manages various menus we serve.
 """
+from http import HTTPStatus
+
+import werkzeug.exceptions as wz
+
+from flask_restx import Namespace, Resource
 
 from api_server.consts import (
-    AMI, AMIS, DMM_DATA, GEO_DATA,
-    MAP, LIST, USCNT, USCNTS,
+    AMI,
+    AMIS,
+    DMM_DATA,
+    GEO_DATA,
+    LIST,
+    MAP,
+    MENUS,
+    USCNT,
+    USCNTS,
 )
+
+api = Namespace(MENUS, 'Serving various menus info.')
 
 URL = 'url'
 KEY = 'key'
@@ -71,6 +85,21 @@ def get_menu(menu_name):
         return MENUS[menu_name]
     except KeyError:
         return NOT_FOUND
+
+
+@api.route('/<menu_name>')
+class Menus(Resource):
+    @api.response(HTTPStatus.OK, 'Success')
+    @api.response(HTTPStatus.NOT_FOUND, 'Not Found')
+    def get(self, menu_name):
+        """
+        Get a menu based upon an agreed menu name.
+        """
+        menu = get_menu(menu_name)
+        if menu == NOT_FOUND:
+            raise wz.NotFound(f'{menu_name=} not found')
+        else:
+            return menu.to_json()
 
 
 def main():
