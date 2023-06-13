@@ -83,7 +83,7 @@ class ListAPIForms(Resource):
                 adder.get_source_map()}
 
 
-@api.route(f'{FORM}/<source>')
+@api.route(f'/{FORM}/<source>')
 class APIForm(Resource):
     """
     Fetches form for creating a new API.
