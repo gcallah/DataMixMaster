@@ -19,8 +19,8 @@ def create_filter(field, length):
     insert javascript, since this would be significantly more complicated
     if written with mongodb conditionals
     '''
-    return f"(typeof(this['{field}']) == 'string' && (this['{field}'] == 'NA'"
-    " || this['{field}'].length == {length}))"
+    return (f"(typeof(this['{field}']) == 'string' && (this['{field}'] == 'NA'"
+            f" || this['{field}'].length == {length}))")
 
 
 def codes_are_correct(state, year):
@@ -105,8 +105,8 @@ def main():
     assert len(year) == YEAR_LEN
     year = int(year)
 
-    # codes_are_correct(state, year)
-    inc_div_ami_calcd(state, year)
+    codes_are_correct(state, year)
+    # inc_div_ami_calcd(state, year)
 
 
 if __name__ == '__main__':
