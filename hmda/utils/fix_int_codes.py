@@ -22,7 +22,7 @@ def fix_ints():
     with open('state_codes.txt') as file:
         for line in file:
             states.append(line.rstrip())
-    states = ['AL']
+    states = ['AK']
 
     for state in states:
         print(f'Working on state {state}')
@@ -44,7 +44,6 @@ def fix_ints():
                 handle_field(doc, fldsd.MSA_MD, fldsd.MSA_MD_LEN, update_dict)
                 handle_field(doc, fldsd.CENSUS_TRACT, fldsd.CENSUS_TRACT_LEN,
                              update_dict)
-
 
                 dbc.update_doc(dbc.HMDA_DB, state, filters=doc_id,
                                update_dict=update_dict)
