@@ -30,7 +30,7 @@ TEST_COUNTY = {
 
 def fetch_counties(state=None):
     """
-    Fetch all counties: returns a dict keyed by fips
+    Fetch all counties: returns a list
     """
     filters = {}
     if state:
