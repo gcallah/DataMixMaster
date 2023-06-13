@@ -41,7 +41,7 @@ USCNT = 'USCounty'
 USER = rpts.USER
 
 # Endpoint categories:
-ADD_API = 'AddAPI'
+ADD_API = 'AddDataSource'
 API_DATA = 'APIData'
 DMM_DATA = 'DMMData'
 ENDPOINTS = 'Endpoints'
