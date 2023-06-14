@@ -28,6 +28,7 @@ from api_server.consts import (
     GEO_DATA,
     MAP,
     MSA,
+    MSAS,
     RETRIEVE,
     STATES,
     USCNT,
@@ -35,7 +36,6 @@ from api_server.consts import (
 )
 
 COUNTRIES = 'Countries'
-MSAS = 'MSAs'
 
 api = Namespace(GEO_DATA, 'Fetching our geographical data.')
 
@@ -144,7 +144,7 @@ class MSARetrieve(Resource):
     @api.response(HTTPStatus.OK, 'Success')
     @api.response(HTTPStatus.NOT_FOUND, 'Data not found')
     def get(self, fips):
-        county = msaqry.fetch_county_by_fips(fips)
+        county = msaqry.fetch_msa_by_fips(fips)
         if county:
             return county
         else:

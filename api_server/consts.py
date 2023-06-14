@@ -29,6 +29,7 @@ LOGIN = 'login'
 MAP = 'map'
 MESSAGE = 'message'
 MSA = 'MSA'
+MSAS = 'MSAs'
 PASS_PHRASE = dsrc.PASS_PHRASE
 REPLACE = 'replace'
 RETRIEVE = 'retrieve'
