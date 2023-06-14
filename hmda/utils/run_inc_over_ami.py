@@ -1,5 +1,18 @@
 import hmda.utils.hmda_verif as verif
+
 import hmda.utils.fix_int_codes as fix_int
+
+import data.db_connect as dbc
+
+
+def calc_inc_over_ami(state, year):
+    if (verif.codes_are_correct(state, year)):
+        if (verif.inc_div_ami_calcd(state, year)):
+            print('Moving to next...')
+        else:
+    else:
+        print('Codes are incorrect! Trying to fix')
+        fix_int.fix_ints(states=[state], years=[year])
 
 
 def main():
@@ -26,15 +39,7 @@ def main():
 
     for state in states:
         for year in years:
-            if (verif.codes_are_correct(state, year)):
-                if (verif.inc_div_ami_calcd(state, year)):
-                    print('Moving to next...')
-                else:
-                    print('Calculating inc_div_ami')
-                    print('pretend stuff is happening here!')
-            else:
-                print('Codes are incorrect! Trying to fix')
-                fix_int.fix_ints(states=[state], years=[year])
+            calc_inc_over_ami(state, year):
 
 
 if __name__ == '__main__':
