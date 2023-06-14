@@ -15,6 +15,10 @@ from api_server.apis.infra import api as infra
 from api_server.apis.menus import api as menu_data
 from api_server.apis.user_data import api as user_data
 
+from api_server.apis.geo_data import (  # noqa F401
+    COUNTRIES,
+)
+
 from api_server.apis.user_data import (  # noqa F401
     signup,
     EMAIL,

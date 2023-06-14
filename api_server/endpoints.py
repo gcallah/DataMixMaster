@@ -38,7 +38,6 @@ from api_server.consts import (  # noqa F401
     API_IDS,
     API_PRE,
     AUTH_KEY,
-    COUNTRIES,
     CREATE,
     CSV_REP,
     DATA,
@@ -88,6 +87,7 @@ import report.rpt_params as rparam
 from api_server.apis import (  # noqa F401
     api,
     signup,
+    COUNTRIES,
     EMAIL,
     FIRST_NAME,
     LAST_NAME,

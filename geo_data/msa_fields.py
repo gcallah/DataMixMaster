@@ -22,7 +22,7 @@ MSA_FIELDS = {
         DESCR: 'The name of the MSA',
     },
     STATES: {
-        DESCR: 'The state the MSA is in',
+        DESCR: 'The state(s) the MSA is in',
         cflds.HIDDEN: 1,
     },
 }
