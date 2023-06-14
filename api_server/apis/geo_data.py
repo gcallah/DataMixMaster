@@ -18,17 +18,24 @@ import geo_data.county_fields as cntflds
 import geo_data.county_form as cntform
 import geo_data.county_query as cntqry
 
+import geo_data.msa_fields as msaflds
+import geo_data.msa_form as msaform
+import geo_data.msa_query as msaqry
+
 from api_server.consts import (
-    COUNTRIES,
     FIELDS,
     FORM,
     GEO_DATA,
     MAP,
+    MSA,
     RETRIEVE,
     STATES,
     USCNT,
     USCNTS,
 )
+
+COUNTRIES = 'Countries'
+MSAS = 'MSAs'
 
 api = Namespace(GEO_DATA, 'Fetching our geographical data.')
 
@@ -127,3 +134,74 @@ class USCountyMap(Resource):
         except ValueError as e:
             raise wz.BadRequest(f'Bad param: {str(e)}')
         return {USCNTS: amis}
+
+
+@api.route(f'/{MSA}/{RETRIEVE}/<fips>')
+class MSARetrieve(Resource):
+    """
+    Get a single US county.
+    """
+    @api.response(HTTPStatus.OK, 'Success')
+    @api.response(HTTPStatus.NOT_FOUND, 'Data not found')
+    def get(self, fips):
+        county = msaqry.fetch_county_by_fips(fips)
+        if county:
+            return county
+        else:
+            raise wz.NotFound(f'No county with {fips=}')
+
+
+MSA_FIELDS = 'MSA fields'
+
+
+@api.route(f'/{MSA}/{FIELDS}')
+class MSAFields(Resource):
+    """
+    Get the MSA fields.
+    """
+    def get(self):
+        """
+        Get the MSA fields.
+        """
+        fields = msaflds.get_flds()
+        return {MSA_FIELDS: fields}
+
+
+MSA_FORM = 'MSA query form'
+
+
+@api.route(f'/{MSA}/{FORM}')
+class MSAForm(Resource):
+    """
+    Get the form for querying the MSA data.
+    """
+    def get(self):
+        """
+        Get the form for querying the MSA data.
+        """
+        form = msaform.get_form()
+        return {MSA_FORM: form}
+
+
+@api.route(f'/{MSA}/{MAP}')
+class MSAMap(Resource):
+    """
+    This endpoint serves MSA data as a dict.
+    """
+
+    @api.response(HTTPStatus.OK, 'Success')
+    @api.response(HTTPStatus.NOT_FOUND, 'Data not found')
+    @api.doc(params=msaform.get_form_descr())
+    def get(self):
+        """
+        Returns MSA data.
+        """
+        args = acmn.get_args_from_req(request)
+        state = args.get(msaqry.STATES, None)
+        try:
+            amis = msaqry.fetch_msas_as_dict(state)
+            if amis is None:
+                raise wz.NotFound(f'No data for: {args}')
+        except ValueError as e:
+            raise wz.BadRequest(f'Bad param: {str(e)}')
+        return {MSAS: amis}

@@ -18,7 +18,6 @@ AMI_FIELDS = 'AMI fields'
 API_PRE = 'APIs'
 AUTH_KEY = 'Auth-Key'
 CONT_TYPE = 'Content-Type'
-COUNTRIES = 'Countries'
 CREATE = 'create'
 CSV_REP = 'text/csv'
 DATA = 'data'
@@ -29,6 +28,7 @@ LIST = 'list'
 LOGIN = 'login'
 MAP = 'map'
 MESSAGE = 'message'
+MSA = 'MSA'
 PASS_PHRASE = dsrc.PASS_PHRASE
 REPLACE = 'replace'
 RETRIEVE = 'retrieve'
@@ -36,8 +36,8 @@ SERVERS = 'Servers'
 SERVERS_KEY = SERVERS
 SIGNUP = 'signup'
 STATES = 'States'
-USCNTS = 'US Counties'
 USCNT = 'USCounty'
+USCNTS = 'US Counties'
 USER = rpts.USER
 
 # Endpoint categories:
