@@ -45,6 +45,7 @@ from api_server.consts import (  # noqa F401
     DATE_RANGE_NM,
     DMM_DATA,
     ENDPOINTS,
+    ENUMS,
     FIELDS,
     FORM,
     HMDA_DATA,
@@ -68,17 +69,11 @@ from api_server.consts import (  # noqa F401
 import api_server.run_query as rq
 
 import data.data_fmts as dfmt
-import data.domain as dom
-import data.freq as frq
 import data.queries as qrys
 import data.reports as rpts
 import data.rpt_dest as rd
 
-import datasource.primary_key as pk
 import datasource.data_source as dsrc
-import datasource.data_repos.data_repo as repo
-import datasource.data_repos.data_source_repo as dsrc_repo
-import datasource.missing_data as md
 
 import report.data_set as ds
 import report.rpt as rpt
@@ -87,10 +82,16 @@ import report.rpt_params as rparam
 from api_server.apis import (  # noqa F401
     api,
     signup,
+    CATS,
     COUNTRIES,
+    DOMAINS,
     EMAIL,
     FIRST_NAME,
+    KEY_TYPES,
+    KEYTYPE_MAP,
     LAST_NAME,
+    MDATA_EP,
+    MISSING_DATA_MAP,
     NEW_PW,
     ORG,
     PASSWORD,
@@ -100,6 +101,7 @@ from api_server.apis import (  # noqa F401
     RPT_RECIPS,
     SAMPLE_PASSWORD,
     SAMPLE_SIGNUP_FLDS,
+    STYPE_MAP,
     USER_ID,
     VALID_KEY,
 )
@@ -127,7 +129,6 @@ RPT_DEST_STR = 'Report destinations'
 RPT_LIST_STR = 'Reports'
 
 # Fields:
-REFRESH = 'refresh'
 AUTH_USERS = 'auth_users'
 SAVE = 'save'
 DELETE = 'delete'
@@ -139,10 +140,6 @@ RPT_ID = 'rpt_id'
 # in between. The existing slashes will be eliminated CAUTIOUSLY.
 RPT_DESTS = 'rpt_dests'
 APISEARCH = 'search'
-CATS = 'Categories'
-KEY_TYPES = 'KeyTypes'
-DOMAINS = 'Domains'
-MDATA_EP = 'MissingData'
 
 HELLO = '/hello'
 CHECKOUT_SESSION = f'/checkout_session/{CREATE}'
@@ -154,13 +151,10 @@ FMT_DESCR = f'Valid formats: {dfmt.get_valid_fmts()}, default: json'
 
 # Endpoint categories
 PAYMENT = 'payment'
-API_TYPES = 'api_types'
 REPORT = 'report'
 
 payment = Namespace(PAYMENT, 'Payments')
 api.add_namespace(payment, path='')
-api_types = Namespace(API_TYPES, 'API type info')
-api.add_namespace(api_types)
 endpoints = Namespace(ENDPOINTS, 'Getting data about our endpoints.')
 api.add_namespace(endpoints)
 report = Namespace(REPORT, 'Specifying and creating a report')
@@ -168,6 +162,7 @@ api.add_namespace(report)
 
 # Now add the namespace (NS) to the endpoints:
 DMM_DATA_W_NS = f'{DMM_DATA}'
+# User data
 SIGNUP_W_NS = f'/{USER_DATA}/{SIGNUP}'
 LOGIN_W_NS = f'/{USER_DATA}/{LOGIN}'
 PW_RESET_TOK_W_NS = f'/{USER_DATA}/{PW_RESET_TOK}'
@@ -176,6 +171,7 @@ VALID_KEY_W_NS = f'/{USER_DATA}/{VALID_KEY}'
 ADD_RECIP_W_NS = f'/{USER_DATA}/{RPT_RECIPS}/{ADD}'
 REPLACE_RECIPS_W_NS = f'/{USER_DATA}/{RPT_RECIPS}/{REPLACE}'
 LIST_RECIP_W_NS = f'/{USER_DATA}/{RPT_RECIPS}/{LIST}'
+# Report
 CREATE_RPT_W_NS = f'/{REPORT}/{CREATE}'
 DELETE_RPT_W_NS = f'/{REPORT}/{DELETE}'
 LIST_RPT_W_NS = f'/{REPORT}/{LIST}'
@@ -184,24 +180,31 @@ RETRIEVE_RPT_W_NS = f'/{REPORT}/{RETRIEVE}'
 RPT_FORM_W_NS = f'/{REPORT}/{FORM}'
 RPT_DESTS_W_NS = f'/{REPORT}/{RPT_DESTS}'
 IS_VALID_ED_W_NS = f'/{REPORT}/{IS_VALID_ED}'
-CATS_W_NS = f'/{API_TYPES}/{CATS}'
+# Enums
+CATS_W_NS = f'/{ENUMS}/{CATS}'
+MISSING_DATA_W_NS = f'/{ENUMS}/{MDATA_EP}'
+KEY_TYPES_W_NS = f'/{ENUMS}/{KEY_TYPES}'
+STYPES_W_NS = f'/{ENUMS}/{STYPES}'
+# Infrastructure
 SERVERS_W_NS = f'/{INFRA_DATA}/{SERVERS}'
-KEY_TYPES_W_NS = f'/{API_TYPES}/{KEY_TYPES}'
-STYPES_W_NS = f'/{API_TYPES}/{STYPES}'
+# API data
 DATE_RANGE_W_NS = f'/{API_DATA}/{DATE_RANGE}'
-MISSING_DATA_W_NS = f'/{API_TYPES}/{MDATA_EP}'
+# Add API
 ADD_API_W_NS = f'/{ADD_API}/{CREATE}'
 API_FORM_W_NS = f'/{ADD_API}/{FORM}'
 API_FORM_LIST_W_NS = f'/{ADD_API}/{FORM}/{LIST}'
+# HMDA
 HMDA_STATE_FORM_W_NS = f'/{HMDA_DATA}/{STATE}/{FORM}'
 HMDA_STATE_LIST_W_NS = f'/{HMDA_DATA}/{STATE}/{LIST}'
 HMDA_AGGR_FORM_W_NS = f'/{HMDA_DATA}/{AGGR}/{FORM}'
 HMDA_AGGR_LIST_W_NS = f'/{HMDA_DATA}/{AGGR}/{LIST}'
 HMDA_FIELDS_W_NS = f'/{HMDA_DATA}/{FIELDS}'
+# DMM
 AMI_FORM_W_NS = f'/{DMM_DATA}/{AMI}/{FORM}'
 AMI_FIELDS_W_NS = f'/{DMM_DATA}/{AMI}/{FIELDS}'
 AMI_LIST_W_NS = f'/{DMM_DATA}/{AMI}/{LIST}'
 AMI_MAP_W_NS = f'/{DMM_DATA}/{AMI}/{MAP}'
+# Geo data
 COUNTRIES_W_NS = f'/{GEO_DATA}/{COUNTRIES}'
 USCNT_RETRIEVE_W_NS = f'/{GEO_DATA}/{USCNT}/{RETRIEVE}'
 USCNT_FORM_W_NS = f'/{GEO_DATA}/{USCNT}/{FORM}'
@@ -388,132 +391,6 @@ class Dashboard(Resource):
             full_path = wd.get_path(topdir=PROJ_DIR, path=path)
             with open(full_path, 'rb') as page:
                 return make_response(page.read())
-
-
-@api_types.route(f'/{CATS}')
-@api_types.route(f'/{CATS}/{MAP}')
-class CatMap(Resource):
-    """
-    This endpoint returns all data source categories, mapped
-    by cat_code.
-    """
-    def get(self):
-        """
-        Returns our data source categories as a dictionary.
-        """
-        return repo.fetch_cats()
-
-
-@api_types.route(f'/{CATS}/{LIST}')
-class CatList(Resource):
-    """
-    This endpoint lists all data source categories.
-    """
-    def get(self):
-        """
-        Returns our data source categories as a list.
-        """
-        return {"Categories": repo.fetch_cats(fmt=repo.LIST)}
-
-
-@api_types.route(f'/{CATS}/{REFRESH}')
-class CatRefresh(Resource):
-    """
-    This endpoint lists all data source categories.
-    """
-    def put(self):
-        """
-        Returns our data source categories as a list.
-        """
-        return repo.refresh_cats()
-
-
-@api_types.route(f'/{STYPES}/{LIST}')
-class Frequencies(Resource):
-    """
-    This endpoint lists all valid freqs: these are varieties of date
-    series our system can handle.
-    """
-    def get(self):
-        """
-        Returns a list of valid freqs.
-        """
-        return {"STypes": frq.get_valid_freqs()}
-
-
-STYPE_MAP = "SType Map"
-
-
-@api_types.route(f'/{STYPES}/{MAP}')
-class FreqMap(Resource):
-    """
-    This endpoint maps valid freqs to their meaning in English.
-    We could add a `lang` param to get other languages.
-    """
-    @api.doc(params={API_IDS: 'Optional, comma sep. list of API IDs'})
-    def get(self):
-        """
-        Returns a map of freqs to their meaning.
-        """
-        freq_map = frq.get_freq_map().copy()
-        args = acmn.get_args_from_req(request)
-        if API_IDS in args:
-            seen_freqs = []
-            for dsrc_id in args[API_IDS].split(','):
-                freq_id = dsrc_repo.get_ds_freq(dsrc_id)
-                seen_freqs.append(freq_id)
-            to_del = []
-            for freq_id in freq_map:
-                if freq_id not in seen_freqs:
-                    to_del.append(freq_id)
-            for freq_id in to_del:
-                del freq_map[freq_id]
-        return {STYPE_MAP: freq_map}
-
-
-MISSING_DATA_MAP = 'Missing Data Map'
-
-
-@api_types.route(f'/{MDATA_EP}/{MAP}')
-class MissingDataMap(Resource):
-    """
-    This endpoint maps key types to their meaning in English.
-    We could add a `lang` param to get other languages.
-    """
-    def get(self):
-        """
-        Returns a map of missing data handlers to their meaning.
-        """
-        return {MISSING_DATA_MAP: md.get_missing_data_map()}
-
-
-KEYTYPE_MAP = 'KeyType Map'
-
-
-@api_types.route(f'/{KEY_TYPES}/{MAP}')
-class KeyTypeMap(Resource):
-    """
-    This endpoint maps key types to their meaning in English.
-    We could add a `lang` param to get other languages.
-    """
-    def get(self):
-        """
-        Returns a map of key types to their meaning.
-        """
-        return {KEYTYPE_MAP: pk.get_key_type_map()}
-
-
-@api_types.route(f'/{DOMAINS}/{LIST}')
-class Domains(Resource):
-    """
-    This endpoint lists all valid domains: these are
-    ways of interpolating and expanding data.
-    """
-    def get(self):
-        """
-        Returns a list of valid domains.
-        """
-        return {"Domains": dom.get_valid_domains()}
 
 
 @report.route(f'/{LIST}/<user_id>')

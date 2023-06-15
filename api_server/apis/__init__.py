@@ -9,11 +9,22 @@ from api_server.consts import AUTH_KEY
 from api_server.apis.add_api import api as add_api
 from api_server.apis.api_data import api as api_data
 from api_server.apis.dmm_data import api as dmm_data
+from api_server.apis.enums import api as enums
 from api_server.apis.geo_data import api as geo_data
 from api_server.apis.hmda_data import api as hmda_data
 from api_server.apis.infra import api as infra
 from api_server.apis.menus import api as menu_data
 from api_server.apis.user_data import api as user_data
+
+from api_server.apis.enums import (  # noqa F401
+    CATS,
+    DOMAINS,
+    KEY_TYPES,
+    KEYTYPE_MAP,
+    MDATA_EP,
+    MISSING_DATA_MAP,
+    STYPE_MAP,
+)
 
 from api_server.apis.geo_data import (  # noqa F401
     COUNTRIES,
@@ -65,6 +76,7 @@ api = Api(
 api.add_namespace(add_api)
 api.add_namespace(api_data)
 api.add_namespace(dmm_data)
+api.add_namespace(enums)
 api.add_namespace(geo_data)
 api.add_namespace(hmda_data)
 api.add_namespace(infra)
