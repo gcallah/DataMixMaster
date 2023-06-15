@@ -1,8 +1,7 @@
 import data.db_connect as dbc
 import hmda.flds_descrs as fldsd
 import hmda.aggr_query as agq
-
-# EXAMPLE ACTUAL MONGO COMMAND:
+import data.states as st
 
 
 def add_aggr_fld(states):
@@ -12,6 +11,7 @@ def add_aggr_fld(states):
     field_name = field + "_average"
 
     for state in states:
+        print(f'Creating aggregate for: {state}')
         PIPELINE = [{"$match": {field: {'$ne': {"$type": "string"},
                      '$lt': 150}}},
                     {'$group': {'_id': (f'${fldsd.YEAR}'),
@@ -21,7 +21,6 @@ def add_aggr_fld(states):
                              collect_nm=state,
                              pipeline=PIPELINE)
         for doc in docs:
-            print(doc)
             year = doc['_id']
             filters = {fldsd.YEAR: year, fldsd.STATE: state}
             dbc.update_fld(db_nm=dbc.HMDA_DB,
@@ -32,7 +31,8 @@ def add_aggr_fld(states):
 
 
 def main():
-    print(add_aggr_fld(states=["AL"]))
+    STATES = st.fetch_state_codes()
+    add_aggr_fld(states=STATES)
 
 
 if __name__ == '__main__':
