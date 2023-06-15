@@ -5,14 +5,24 @@ import hmda.utils.fix_int_codes as fix_int
 import data.db_connect as dbc
 
 
-def calc_inc_over_ami(state, year):
+def fix_codes(state, year):
     if (verif.codes_are_correct(state, year)):
-        if (verif.inc_div_ami_calcd(state, year)):
-            print('Moving to next...')
-        else:
+        print('Codes are correct!')
     else:
         print('Codes are incorrect! Trying to fix')
         fix_int.fix_ints(states=[state], years=[year])
+
+
+def calc_inc_over_ami(state, year):
+    if (verif.inc_div_ami_calcd(state, year)):
+        print('Income divided by AMI has been calculated. Moving to next...')
+    else:
+        print('Income divided by AMI not calculated. Calculating...')
+        aggregation_pipeline = [{ '$lookup': { 'from': 'ami', 'localField': 'county_code', 'foreignField': 'fips', 'as': 'temp_fips' } }, { '$set': { 'median_income':{'$getField':{'field':'median_income', 'input':{'$arrayElemAt':[{ '$filter': { 'input': '$temp_fips', 'as':'curr', 'cond': { '$eq': ['$$curr.year', '$activity_year']} } },0]} }}}},{'$unset':'temp_fips'},{'$set':{'income_div_ami':{'$cond':{'if':{'$or':[{'$eq':['$county_code', 'NA']},{'$eq':['$income', 'NA']}]}, 'then':'NA', 'else':{'$round':[{'$divide':['$income', {'$divide':['$median_income', 1000]}]},3]}}}}},{'$out':state}]
+
+        dbc.aggregate(db_nm=dbc.HMDA_DB,
+                      collect_nm=state,
+                      pipeline=aggregation_pipeline)
 
 
 def main():
@@ -39,7 +49,8 @@ def main():
 
     for state in states:
         for year in years:
-            calc_inc_over_ami(state, year):
+            fix_codes(state, year)
+            calc_inc_over_ami(state, year)
 
 
 if __name__ == '__main__':
