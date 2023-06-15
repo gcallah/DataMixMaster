@@ -54,6 +54,8 @@
 
 ### Gene
 
+- Imported MSAs to DB and built MSA browser.
+- 
 
 ### Kris
 

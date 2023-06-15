@@ -7,6 +7,13 @@ from common.form_filler import (
 
 from data.db_connect import MAX_DB_INT
 
+from api_server.consts import (
+    GEO_DATA,
+    MSA_DATA,
+    RETRIEVE,
+    USCNT,
+)
+
 # Let's match the HMDA field names.
 YEAR = 'activity_year'
 STATE = 'state_code'
@@ -373,7 +380,7 @@ HMDA_FIELDS = {
         DESCR: 'State/county FIPS code',
         # For the moment we will hard-code this, while thinking
         # about how not to hard-code it.
-        LINK: f'/GeoData/USCounty/retrieve/{VAL}',
+        LINK: f'/{GEO_DATA}/{USCNT}/{RETRIEVE}/{VAL}',
         LINK_ACTIVATE: HOVER,
     },
     'lei': {
@@ -385,7 +392,9 @@ HMDA_FIELDS = {
         DESCR: 'The 5-digit derived MSA (metropolitan statistical area) '
                + 'or MD (metropolitan division) code. An MSA/MD is an '
                + 'area that has at least one urbanized area of 50,000 '
-               + 'or more population.'
+               + 'or more population.',
+        LINK: f'/{GEO_DATA}/{MSA_DATA}/{RETRIEVE}/{VAL}',
+        LINK_ACTIVATE: HOVER,
     },
     'census_tract': {
         DISP_NAME: 'Census Tract',
