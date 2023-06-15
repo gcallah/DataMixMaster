@@ -50,6 +50,7 @@ def main():
     for state in states:
         for year in years:
             fix_codes(state, year)
+        for year in years:
             calc_inc_over_ami(state, year)
 
 
