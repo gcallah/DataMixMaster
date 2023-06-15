@@ -35,11 +35,26 @@ def fetch_states():
     Fetch all states: returns a list.
     """
     db_nm = dbc.setup_connection(STATE_DB)
+
     raw_state_list = dbc.fetch_all(db_nm, STATE_COLLECT,
                                    sort=dbc.ASC, sort_fld=STATE_NM)
     filt_state_list = []
     for state in raw_state_list:
         filt_state_list.append(state_as_dict(state))
+    return filt_state_list
+
+
+def fetch_state_codes():
+    """
+    Fetch all 2 letter states codes: returns a list.
+    """
+    db_nm = dbc.setup_connection(STATE_DB)
+    proj = {STATE_ABBREV: 1}
+
+    raw_state_list = dbc.select(db_nm, STATE_COLLECT, proj=proj, no_id=True)
+    filt_state_list = []
+    for state in raw_state_list:
+        filt_state_list.append(state[STATE_ABBREV])
     return filt_state_list
 
 
