@@ -18,7 +18,7 @@ def calc_inc_over_ami(state, year):
         print('Income divided by AMI has been calculated. Moving to next...')
     else:
         print('Income divided by AMI not calculated. Calculating...')
-        aggregation_pipeline = [{ '$lookup': { 'from': 'ami', 'localField': 'county_code', 'foreignField': 'fips', 'as': 'temp_fips' } }, { '$set': { 'median_income':{'$getField':{'field':'median_income', 'input':{'$arrayElemAt':[{ '$filter': { 'input': '$temp_fips', 'as':'curr', 'cond': { '$eq': ['$$curr.year', '$activity_year']} } },0]} }}}},{'$unset':'temp_fips'},{'$set':{'income_div_ami':{'$cond':{'if':{'$or':[{'$eq':['$county_code', 'NA']},{'$eq':['$income', 'NA']}]}, 'then':'NA', 'else':{'$round':[{'$divide':['$income', {'$divide':['$median_income', 1000]}]},3]}}}}},{'$out':state}]
+        aggregation_pipeline = [{'$lookup': {'from': 'ami', 'localField': 'county_code', 'foreignField': 'fips', 'as': 'temp_fips'}}, {'$set': {'median_income': {'$getField': {'field': 'median_income', 'input': {'$arrayElemAt': [{'$filter': {'input': '$temp_fips', 'as': 'curr', 'cond': {'$eq': ['$$curr.year', '$activity_year']}}}, 0]}}}}}, {'$unset': 'temp_fips'}, {'$set': {'income_div_ami': {'$cond': {'if': {'$or': [{'$eq': ['$county_code', 'NA']}, {'$eq': ['$income', 'NA']}]}, 'then': 'NA', 'else': {'$round': [{'$divide': ['$income', {'$divide': ['$median_income', 1000]}]}, 3]}}}}}, {'$out': state}]
 
         dbc.aggregate(db_nm=dbc.HMDA_DB,
                       collect_nm=state,
