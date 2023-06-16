@@ -1,5 +1,5 @@
 from common.fields import (
-    LINK, VAL, LINK_ACTIVATE, HOVER
+    LINK, VAL, LINK_ACTIVATE, HOVER, HIDDEN,
 )
 from common.form_filler import (
     CHOICES, DISP_NAME, DESCR, LOW_VAL, HI_VAL
@@ -20,6 +20,7 @@ STATE = 'state_code'
 CENSUS_TRACT = 'census_tract'
 CENSUS_TRACT_LEN = 11
 LTV = 'loan_to_value_ratio'
+LTV_AVG = 'loan_to_value_ratio_average'
 LOAN_AMT = 'loan_amount'
 INT_RATE = 'interest_rate'
 COUNTY = 'county_code'
@@ -247,6 +248,16 @@ HMDA_FIELDS = {
                 HI_VAL: MAX_DB_INT,
             },
         },
+    },
+    LTV_AVG: {
+        DISP_NAME: 'LTV Avg.',
+        DESCR: 'LTV Avg.',
+        HIDDEN: True,
+        # CHOICES: {
+        #     'Mean': {
+        #         DESCR: '',
+        #         },
+        # }
     },
     LOAN_AMT: {
         DISP_NAME: 'Loan Amount',

@@ -21,6 +21,7 @@ TYPE = 'type'
 def get_query_fld_names():
     flds = sqf.get_query_fld_names()
     flds.remove(fldsd.CENSUS_TRACT)
+    flds.append(fldsd.LTV_AVG)
     return flds
 
 
@@ -48,16 +49,7 @@ AGGR_FORM_FLDS = [
         ff.PARAM_TYPE: ff.QUERY_STR,
         ff.DEFAULT: ff.ALL,
         ff.OPT: True,
-    },
-    #    {
-    #        ff.FLD_NM: TYPE,
-    #        ff.QSTN: 'What kind of aggregate do you want?',
-    #        ff.CHOICES: ['average','default'],
-    #        ff.MULTI: True,  # user can pick more than one type!
-    #        ff.PARAM_TYPE: ff.QUERY_STR,
-    #        ff.DEFAULT: 'default',
-    #       ff.OPT: True,
-    #     },
+    }
 ]
 
 

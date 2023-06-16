@@ -95,9 +95,15 @@ def get_col_hdr(fld_nm, choice):
 
 def get_all_col_hdr(fld_nm):
     hdrs = []
-    for choice in get_choices(fld_nm):
-        hdrs.append(get_col_hdr(fld_nm, choice))
-    return hdrs
+    choices = get_choices(fld_nm)
+
+    if (len(choices) == 0):
+        # Attempting to use field name as the header if no choices available
+        return [fld_nm]
+    else:
+        for choice in get_choices(fld_nm):
+            hdrs.append(get_col_hdr(fld_nm, choice))
+        return hdrs
 
 
 fill_rev_lookups()
