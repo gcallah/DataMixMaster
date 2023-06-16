@@ -14,14 +14,12 @@ from flask import (
     Flask, request, make_response, redirect, Response
 )
 from flask_cors import CORS
-import flask_restx as frx
 from flask_restx import Resource, fields, Namespace
 import werkzeug.exceptions as wz
 from werkzeug.routing import Rule
 
 import dashboards.sfa as sfa
 import dashboards.which_dash as wd
-import subscription as sb
 
 import common.api_common as acmn
 from common.api_consts import USER
@@ -65,6 +63,7 @@ from api_server.consts import (  # noqa F401
     STYPES,
     USCNT,
     USER_DATA,
+    USER_PAY,
 )
 import api_server.run_query as rq
 
@@ -143,18 +142,14 @@ APISEARCH = 'search'
 
 HELLO = '/hello'
 CHECKOUT_SESSION = f'/checkout_session/{CREATE}'
-PAY_PROV_WEBHOOK = '/pay_prov_webhook'
 CUSTOMER_PORTAL = f'/customer_portal_session/{CREATE}'
 DASHBOARD = 'dashboard'
 FMT = 'fmt'
 FMT_DESCR = f'Valid formats: {dfmt.get_valid_fmts()}, default: json'
 
 # Endpoint categories
-PAYMENT = 'payment'
 REPORT = 'report'
 
-payment = Namespace(PAYMENT, 'Payments')
-api.add_namespace(payment, path='')
 endpoints = Namespace(ENDPOINTS, 'Getting data about our endpoints.')
 api.add_namespace(endpoints)
 report = Namespace(REPORT, 'Specifying and creating a report')
@@ -346,18 +341,6 @@ class Endpoints(Resource):
             method_dict[m] = doc
 
         return method_dict
-
-
-@payment.route(PAY_PROV_WEBHOOK)
-class PayProvWebhook(frx.Resource):
-    """
-    Webhook for our payment provider's use.
-    """
-    def post(self):
-        return sb.pay_prov_webhook(
-            request.headers,
-            request.get_data(as_text=True)
-        )
 
 
 @api.route(f'/{sfa.SFA_DIR}')

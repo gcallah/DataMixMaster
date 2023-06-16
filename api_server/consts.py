@@ -53,6 +53,7 @@ HMDA_DATA = 'HMDAData'
 INFRA_DATA = 'InfraData'
 MENUS = 'Menus'
 USER_DATA = 'UserData'
+USER_PAY = 'UserPayments'
 
 # from report parameters:
 API_IDS = rparam.API_IDS
