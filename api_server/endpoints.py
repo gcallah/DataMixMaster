@@ -8,17 +8,10 @@ back some of these imports!
 """
 import os
 
-from flask import (
-    Flask, make_response, redirect
-)
+from flask import Flask
 from flask_cors import CORS
 from flask_restx import Resource, Namespace
 from werkzeug.routing import Rule
-
-import dashboards.sfa as sfa
-import dashboards.which_dash as wd
-
-from common.log import log_info
 
 # We noqa this list because some of these constants are
 # not used here, but forwarded to the tests.
@@ -103,7 +96,7 @@ from api_server.apis import (  # noqa F401
     VALID_KEY,
 )
 
-app = Flask(__name__, static_folder=wd.STATIC_DIR)
+app = Flask(__name__)
 app.config['RESTX_ERROR_404_HELP'] = False
 app.config['JSON_SORT_KEYS'] = False
 
@@ -325,39 +318,5 @@ class Endpoints(Resource):
         return method_dict
 
 
-@api.route(f'/{sfa.SFA_DIR}')
-@api.route(f'/{sfa.SFA_DIR}/<path:path>')
-class SFAHome(Resource):
-    """
-    Not clear how this is different from Dashboard?
-    """
-    def get(self, path=None):
-        """
-        Return a page from the sfa dashboard.
-        """
-        if not path:
-            return redirect(f'/{DASHBOARD}/{wd.DEF_PAGE}')
-        return redirect(f'/{DASHBOARD}/{path}')
-
-
-@api.route(f'/{DASHBOARD}')
-@api.route(f'/{DASHBOARD}/<path:path>')
-class Dashboard(Resource):
-    """
-    Our class for handling static web pages served from our flaskrestx server.
-    """
-    def get(self, path=None):
-        """
-        Return a page from a dashboard.
-        """
-        if not path:
-            return redirect(f'/{DASHBOARD}/{wd.DEF_PAGE}')
-        else:
-            full_path = wd.get_path(topdir=PROJ_DIR, path=path)
-            with open(full_path, 'rb') as page:
-                return make_response(page.read())
-
-
 if __name__ == "__main__":
-    log_info("Warning: you should use local.sh to run the server.")
-    app.run(host=LOCAL_HOST, port=DEF_PORT, threaded=False, processes=1)
+    print("You should use local.sh or all_local.sh to run the server.")

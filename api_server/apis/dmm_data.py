@@ -33,7 +33,7 @@ from api_server.consts import (
 
 from api_server.utils import split_list
 
-api = Namespace(DMM_DATA, 'Fetching our geographical data.')
+api = Namespace(DMM_DATA, 'Miscellaneous data we store ourselves.')
 
 
 @api.route('/<name>')

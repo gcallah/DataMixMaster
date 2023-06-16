@@ -97,13 +97,12 @@ RESPONSES = {
 @api.route(f'/{CREATE}')
 class CreateReport(Resource):
     """
-    Create a api.
-    Class name will be changed, but one thing at a time!
+    Create a report.
     """
     @api.doc(params=rparam.get_form_descr())
     def get(self):
         """
-        Create a api.
+        Create a report.
         """
         try:
             args = acmn.get_args_from_req(request)
@@ -121,7 +120,7 @@ class CreateReport(Resource):
 @api.route(f'/{DELETE}/<rpt_id>')
 class DeleteReport(Resource):
     """
-    Delete a api.
+    Delete a report.
     """
     @api.response(HTTPStatus.OK, 'Success')
     @api.response(HTTPStatus.NOT_FOUND, 'Report not found')
@@ -163,7 +162,7 @@ save_rpt_fields = api.model('Save report', {
 @api.route(f'/{SAVE}')
 class SaveReport(Resource):
     """
-    Save a api.
+    Save a report.
     """
     @api.expect(save_rpt_fields)
     @api.response(HTTPStatus.OK, 'Success')
@@ -191,14 +190,14 @@ RPT_DATA = 'rpt_data'
 @api.route(f'/{RETRIEVE}/<rpt_key>')
 class RetrieveReport(Resource):
     """
-    retrieve a api.
+    Retrieve a report.
     """
     @api.response(HTTPStatus.OK, 'Success')
     @api.response(HTTPStatus.NOT_FOUND, 'Not Found')
     @api.response(HTTPStatus.BAD_REQUEST, 'Bad Request')
     def get(self, rpt_key):
         """
-        Retrieve a api.
+        Retrieve a report.
         """
         rpt_specs = rpts.fetch_rpt(rpt_key)
         if rpt_specs is None:
@@ -267,10 +266,10 @@ RPT_FORM = 'Report form'
 @api.route(f'/{FORM}')
 class ReportForm(Resource):
     """
-    Get a description of the form to fill out to generate a api.
+    Get a description of the form to fill out to generate a report.
     """
     def get(self):
         """
-        Get the form needed to generate a api.
+        Get the form needed to generate a report.
         """
         return {RPT_FORM: rparam.get_rpt_params()}
