@@ -55,7 +55,7 @@
 ### Gene
 
 - Imported MSAs to DB and built MSA browser.
-- 
+- Enabled links from HMDA listings to county and MSA info.
 
 ### Kris
 

@@ -1,0 +1,276 @@
+"""
+Geographical endpoints.
+"""
+from http import HTTPStatus
+import random
+
+from flask import request, Response, make_response
+
+from flask_restx import Namespace, Resource, fields
+
+import werkzeug.exceptions as wz
+
+import common.api_common as acmn
+
+import data.queries as qrys
+import data.reports as rpts
+import data.rpt_dest as rd
+
+import report.rpt as rpt
+import report.rpt_params as rparam
+
+import api_server.run_query as rq
+
+from api_server.consts import (
+    CREATE,
+    CSV_REP,
+    DELETE,
+    FORM,
+    LIST,
+    MESSAGE,
+    REPORT,
+    RETRIEVE,
+    SAVE,
+    USER,
+)
+
+AUTH_USERS = 'auth_users'
+IS_VALID_ED = 'is_valid_ed'
+FMT = 'fmt'
+RPT_ID = 'rpt_id'
+RPT_DESTS = 'rpt_dests'
+RPT_DEST_STR = 'Report destinations'
+RPT_LIST_STR = 'Reports'
+
+api = Namespace(REPORT, 'Endpoints about generating a report.')
+
+
+@api.route(f'/{LIST}/<user_id>')
+class ListReports(Resource):
+    def get(self, user_id):
+        """
+        Retrieves all reports for `user_id`.
+        """
+        reports = rpts.fetch_rpts_by_user(user_id)
+        return {RPT_LIST_STR: reports}
+
+
+FILE_NM_LEN = 8
+CHOICES = [
+    'A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K'
+]
+
+
+def gen_file_nm():
+    file_nm = ''
+    for i in range(0, FILE_NM_LEN):
+        j = random.randint(0, len(CHOICES) - 1)
+        file_nm += CHOICES[j]
+    return file_nm
+
+
+def csv_resp(resp, ds) -> Response:
+    resp.mimetype = CSV_REP
+    resp.headers['Content-Disposition'] = \
+        f'attachment; filename={gen_file_nm()}.csv'
+    return resp
+
+
+def html_resp(resp, ds) -> Response:
+    resp.mimetype = 'text/html'
+    return resp
+
+
+def json_resp(resp, ds) -> Response:
+    resp.mimetype = 'application/json'
+    return resp
+
+
+RESPONSES = {
+    rpt.JSON: json_resp,
+    rpt.CSV: csv_resp,
+    rpt.HTML: html_resp,
+    rpt.PTML: html_resp,
+}
+
+
+@api.route(f'/{CREATE}')
+class CreateReport(Resource):
+    """
+    Create a api.
+    Class name will be changed, but one thing at a time!
+    """
+    @api.doc(params=rparam.get_form_descr())
+    def get(self):
+        """
+        Create a api.
+        """
+        try:
+            args = acmn.get_args_from_req(request)
+            qrys.add_query(args)
+            dset = rq.handle_fetch_req(args)
+            resp = make_response(dset)
+            fmt = args.get(FMT, rpt.JSON)
+            return RESPONSES[fmt](resp, dset)
+        except Exception as e:  # probably external API down or somefin'
+            raise wz.ServiceUnavailable('This data is '
+                                        + 'temporarily unavailable:'
+                                        + str(e))
+
+
+@api.route(f'/{DELETE}/<rpt_id>')
+class DeleteReport(Resource):
+    """
+    Delete a api.
+    """
+    @api.response(HTTPStatus.OK, 'Success')
+    @api.response(HTTPStatus.NOT_FOUND, 'Report not found')
+    def delete(self, rpt_id):
+        """
+        Delete a previously saved api.
+        """
+        try:
+            rpts.del_rpt(rpt_id)
+            return {MESSAGE: 'Report successfully deleted'}
+        except ValueError:
+            raise wz.NotFound(f'Report ID not found: {rpt_id}')
+
+
+rpt_sections_fields = api.model('Report sections', {
+    rpts.NAME: fields.String,
+    rpts.TEXT: fields.String,
+    rpts.ENABLED: fields.Boolean
+})
+
+user_col_flds = api.model('User columns', {
+    rpts.COL_NAME: fields.String,
+    rpts.COL_FORMULA: fields.String
+})
+
+save_rpt_fields = api.model('Save report', {
+    # description doesn't seem to get used in Swagger!
+    rpts.QRY_PARAMS: fields.String(description='Like param1=val1&param2=val2'),
+    rpts.USER: fields.String,
+    rpts.SECTIONS: fields.List(fields.Nested(rpt_sections_fields)),
+    rpts.EXPIRE_DATE: fields.String(description='YYYY/MM/DD'),
+    rpts.RPT_TEXT: fields.String,
+    rpts.RPT_TITLE: fields.String,
+    rpts.RPT_DEST: fields.String,
+    rpts.USER_COLS: fields.List(fields.Nested(user_col_flds)),
+})
+
+
+@api.route(f'/{SAVE}')
+class SaveReport(Resource):
+    """
+    Save a api.
+    """
+    @api.expect(save_rpt_fields)
+    @api.response(HTTPStatus.OK, 'Success')
+    @api.response(HTTPStatus.NOT_ACCEPTABLE, 'Not acceptable')
+    def post(self):
+        """
+        Save a report for later viewing.
+        """
+        params = request.json  # just to reduce clutter!
+        try:
+            return rpts.create_rpt(
+                params[rpts.QRY_PARAMS], params[rpts.USER],
+                params[rpts.SECTIONS], params[rpts.RPT_TITLE],
+                user_cols=params.get(rpts.USER_COLS, None),
+                exp_date=params.get(rpts.EXPIRE_DATE, None),
+                rpt_text=params.get(rpts.RPT_TEXT, ''),
+                rpt_dest=params.get(rpts.RPT_DEST, ''))
+        except ValueError as err:
+            raise wz.NotAcceptable(f'Save report error: {err=}')
+
+
+RPT_DATA = 'rpt_data'
+
+
+@api.route(f'/{RETRIEVE}/<rpt_key>')
+class RetrieveReport(Resource):
+    """
+    retrieve a api.
+    """
+    @api.response(HTTPStatus.OK, 'Success')
+    @api.response(HTTPStatus.NOT_FOUND, 'Not Found')
+    @api.response(HTTPStatus.BAD_REQUEST, 'Bad Request')
+    def get(self, rpt_key):
+        """
+        Retrieve a api.
+        """
+        rpt_specs = rpts.fetch_rpt(rpt_key)
+        if rpt_specs is None:
+            raise wz.NotFound(f'Report ID {rpt_key} not found.')
+        try:
+            args = acmn.get_args_from_str(rpt_specs[rpts.QRY_PARAMS])
+        except ValueError as e:
+            raise wz.BadRequest(str(e))
+        dset = rq.get_ret_data(args)
+        ret_data = dset.to_json()
+        ret = {rpts.RPT_TITLE: rpt_specs.get(rpts.RPT_TITLE, ''),
+               rpts.RPT_TEXT: rpt_specs.get(rpts.RPT_TEXT, ''),
+               rpts.SECTIONS: rpt_specs.get(rpts.SECTIONS),
+               rpts.USER_COLS: rpt_specs.get(rpts.USER_COLS),
+               RPT_DATA: ret_data, }
+        return ret
+
+
+@api.route(f'/{IS_VALID_ED}')
+class IsValidEditor(Resource):
+    """
+    Can user edit rpt_id?
+    """
+    @api.response(HTTPStatus.OK, 'Success')
+    @api.response(HTTPStatus.FORBIDDEN, 'Forbidden')
+    @api.doc(params={RPT_ID: 'Report ID',
+                     USER: 'User ID'})
+    def get(self):
+        args = acmn.get_args_from_req(request)
+        if not rpts.is_valid_editor(args[RPT_ID], args[USER]):
+            raise wz.Forbidden(f'{args[USER]} cannot edit this api.')
+        return 'Valid editor'
+
+
+@api.route(f'/{RPT_DESTS}/{LIST}')
+class ListRptDests(Resource):
+    """
+    List possible report destinations.
+    """
+    @api.response(HTTPStatus.OK, 'Success')
+    def get(self):
+        """
+        List possible report destinations.
+        """
+        dests = rd.fetch_rpt_dests()
+        return {RPT_DEST_STR: dests}
+
+
+@api.route(f'/{RPT_DESTS}/{AUTH_USERS}/{LIST}')
+class ListRptDestsWAuths(Resource):
+    """
+    List possible report destinations with authorized users.
+    """
+    @api.response(HTTPStatus.OK, 'Success')
+    def get(self):
+        """
+        List possible report destinations with authorized users.
+        """
+        dests = rd.fetch_rpt_dests_w_auth()
+        return {RPT_DEST_STR: dests}
+
+
+RPT_FORM = 'Report form'
+
+
+@api.route(f'/{FORM}')
+class ReportForm(Resource):
+    """
+    Get a description of the form to fill out to generate a api.
+    """
+    def get(self):
+        """
+        Get the form needed to generate a api.
+        """
+        return {RPT_FORM: rparam.get_rpt_params()}
