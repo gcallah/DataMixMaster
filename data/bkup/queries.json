@@ -875,3 +875,8 @@
 {"_id":{"$oid":"6488e8331920c372f3e6e9f1"},"query":{"api_ids":"AFG.SH.H2O.SMDW.ZS","freq":"1Y","sort":"asc","missing-data":"REMOVE","start_date":"2000"},"date":"2023-06-13"}
 {"_id":{"$oid":"6488e85a1920c372f3e6e9f2"},"query":{"api_ids":"ARG.IS.AIR.GOOD.MT.K1","freq":"1Y","sort":"asc","missing-data":"REMOVE","start_date":"1972"},"date":"2023-06-13"}
 {"_id":{"$oid":"6488edef1920c372f3e6e9f3"},"query":{"api_ids":"AFG.SH.H2O.SMDW.ZS","freq":"1Y","sort":"asc","missing-data":"REMOVE","start_date":"2000"},"date":"2023-06-13"}
+{"_id":{"$oid":"648a4e5ff6585b88a5807844"},"query":{"api_ids":"ALB.EN.ATM.CO2E.PC,TTLCONS","freq":"1M","sort":"asc","missing-data":"REMOVE","start_date":"1990"},"date":"2023-06-14"}
+{"_id":{"$oid":"648a85bb136738401a713f4c"},"query":{"api_ids":"AUESA,DAUPSA","freq":"1M","sort":"asc","missing-data":"REMOVE","start_date":"2008-06-13","end_date":"2023-06-13"},"date":"2023-06-15"}
+{"_id":{"$oid":"648b08b9136738401a713f4e"},"query":{"api_ids":"44","freq":"1M","sort":"asc","missing-data":"LEAVE","start_date":"1994/01/01"},"date":"2023-06-15"}
+{"_id":{"$oid":"648b5e39136738401a713f4f"},"query":{"api_ids":"MICH,110","freq":"1M","sort":"asc","missing-data":"REMOVE","start_date":"2008-12-31","end_date":"2023-06-14"},"date":"2023-06-15"}
+{"_id":{"$oid":"648ba97f00d2e3c0f7ae894c"},"query":{"api_ids":"CP0731DEM086NEST,CP0731ATM086NEST","freq":"1M","sort":"asc","missing-data":"REMOVE"},"date":"2023-06-16"}
