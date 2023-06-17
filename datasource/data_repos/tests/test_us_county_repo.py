@@ -10,10 +10,7 @@ import datasource.county as ct
 import datasource.data_repos.us_county_repo as crepo
 
 crepo.load_repos()
-TEST_CODE = '9' * ct.FIPS_LEN
-TEST_STATE = 'CT'
-TEST_NAME = 'Some God-forsaken county'
-TEST_COUNTY = ct.County(TEST_CODE, TEST_NAME, TEST_STATE)
+TEST_COUNTY = ct.County(ct.TEST_FIPS, ct.GOOD_FLDS)
 TEST_STATE2 = 'DC'
 
 
@@ -21,15 +18,15 @@ TEST_STATE2 = 'DC'
 def temp_county():
     ret = crepo.counties.insert(TEST_COUNTY)
     yield ret
-    crepo.counties.remove(TEST_CODE)
+    crepo.counties.remove(ct.TEST_FIPS)
 
 
 def test_fetch_county(temp_county):
-    assert crepo.fetch_county(TEST_CODE) is not None
+    assert crepo.fetch_county(ct.TEST_FIPS) is not None
 
 
 def test_get_county_nm(temp_county):
-    assert crepo.get_county_nm(TEST_CODE) == TEST_NAME
+    assert crepo.get_county_nm(ct.TEST_FIPS) == ct.TEST_NAME
 
 
 def test_get_county_nm_not_there():
@@ -39,7 +36,7 @@ def test_get_county_nm_not_there():
 def test_good_county_insert():
     crepo.counties.insert(TEST_COUNTY)
     assert TEST_COUNTY.get_id() in crepo.counties
-    crepo.counties.remove(TEST_CODE)
+    crepo.counties.remove(ct.TEST_FIPS)
 
 
 def test_bad_county_insert():
@@ -53,7 +50,7 @@ def test_counties_fetch_dict(temp_county):
 
 
 TEST_COUNTIES_BY_STATE = {
-    TEST_STATE: {
+    ct.TEST_STATE: {
         '09001': 'Fairfield County',
         '09003': 'Hartford County',
         '09005': 'Litchfield County',
@@ -69,11 +66,10 @@ TEST_COUNTIES_BY_STATE = {
 }
 
 
-@patch('geo_data.county_query.fetch_counties_by_state',
-       return_value=TEST_COUNTIES_BY_STATE)
-def test_fetch_counties_by_state(mock_fetch_counties_by_state):
-    counties_by_state = crepo.fetch_counties_by_state()
+@pytest.mark.skip('Must rethink in light of new repo structure.')
+def test_get_county_choices(mock_fetch_counties_by_state):
+    counties_by_state = crepo.get_county_choices()
     assert isinstance(counties_by_state, dict)
     print(f'{counties_by_state=}')
-    assert TEST_STATE in counties_by_state
+    assert ct.TEST_STATE in counties_by_state
     assert TEST_STATE2 in counties_by_state

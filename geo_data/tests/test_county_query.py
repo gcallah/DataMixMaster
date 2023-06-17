@@ -39,13 +39,6 @@ def test_fetch_counties_as_dict_one_state(temp_county):
     assert len(counties) > 0
 
 
-def test_fetch_counties_by_state(temp_county):
-    state_dict = cqry.fetch_counties_by_state()
-    assert isinstance(state_dict, dict)
-    for state in state_dict:
-        assert isinstance(state_dict[state], dict)
-
-
 def test_fetch_state_counties(temp_county):
     counties = cqry.fetch_state_counties(cqry.TEST_STATE)
     assert isinstance(counties, list)

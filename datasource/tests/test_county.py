@@ -4,28 +4,31 @@ import pytest
 
 import datasource.county as ct
 
-TEST_STATE = 'CT'
-TEST_NAME = 'Fairfield'
-TEST_FIPS = '01001'  # not the right fips but so what?
+GOOD_FLDS = ct.GOOD_FLDS
+BAD_STATE_FLDS = {
+    ct.COUNTY_NM: ct.TEST_NAME,
+    ct.STATE: 'A bad state',
+    ct.FIPS: ct.TEST_FIPS,
+}
 
 
 @pytest.fixture(scope='function')
 def new_county():
-    return ct.County(TEST_FIPS, TEST_NAME, TEST_STATE)
+    return ct.County(ct.TEST_FIPS, GOOD_FLDS)
 
 
 def test_create_county(new_county):
-    assert new_county.get_id() == TEST_FIPS
+    assert new_county.get_id() == ct.TEST_FIPS
 
 
 def test_create_county_bad_state():
     with pytest.raises(ValueError):
-        ct.County(TEST_FIPS, TEST_NAME, 'A bad state abbrev.')
+        ct.County(ct.TEST_FIPS, BAD_STATE_FLDS)
 
 
 def test_create_county_bad_fips():
     with pytest.raises(ValueError):
-        ct.County('q345345qerwr', TEST_NAME, TEST_STATE)
+        ct.County('q345345qerwr', GOOD_FLDS)
 
 
 def test_to_json(new_county):

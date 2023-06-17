@@ -2,6 +2,7 @@ from common.form_filler import (
     DESCR, DISP_NAME
 )
 import common.fields as cflds
+from common.fields import MORE_INFO
 
 FIPS = 'fips'
 FIPS_DISP_NM = 'FIPS'
@@ -17,16 +18,16 @@ FIPS_LEN = 5
 COUNTY_FIELDS = {
     FIPS: {
         DISP_NAME: 'FIPS',
-        DESCR: 'FIPS code for the county',
+        DESCR: 'FIPS code for the county.',
         cflds.IS_KEY_FLD: 1,
     },
     COUNTY_NM: {
         DISP_NAME: 'County',
-        DESCR: 'The name of the county',
+        DESCR: 'The name of the county.',
     },
     STATE: {
         DISP_NAME: 'State',
-        DESCR: 'The state the county is in',
+        DESCR: 'The state the county is in.',
     },
     POP2020: {
         DISP_NAME: 'Population (2020 census)',
@@ -38,12 +39,17 @@ COUNTY_FIELDS = {
     },
     CSA: {
         DISP_NAME: 'Core Statistical Area',
-        DESCR: 'The core statistical area of the county',
+        DESCR: 'The core statistical area of the county.',
+    },
+    MORE_INFO: {
+        DISP_NAME: 'More info',
+        DESCR: 'A link to more on this county.',
     },
 }
 
 
 def get_flds() -> dict:
+    print(f'{COUNTY_FIELDS=}')
     return COUNTY_FIELDS
 
 

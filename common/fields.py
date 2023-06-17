@@ -12,6 +12,9 @@ CLICK = 'click'
 HIDDEN = 'hidden'
 IS_KEY_FLD = 'isKeyField'
 
+# Common field names:
+MORE_INFO = 'more_info'
+
 """
 A sample of what the data for these functions should look like,
 also used for testing:

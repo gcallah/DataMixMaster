@@ -13,10 +13,10 @@ import common.api_common as acmn
 
 import datasource.data_repos.country_repo as crepo
 import datasource.data_repos.state_repo as srepo
+import datasource.data_repos.us_county_repo as ucrepo
 
 import geo_data.county_fields as cntflds
 import geo_data.county_form as cntform
-import geo_data.county_query as cntqry
 
 import geo_data.msa_fields as msaflds
 import geo_data.msa_form as msaform
@@ -73,7 +73,7 @@ class USCountyRetrieve(Resource):
     @api.response(HTTPStatus.OK, 'Success')
     @api.response(HTTPStatus.NOT_FOUND, 'Data not found')
     def get(self, fips):
-        county = cntqry.fetch_county_by_fips(fips)
+        county = ucrepo.fetch_county_by_fips(fips)
         if county:
             return county
         else:
@@ -92,8 +92,7 @@ class USCountyFields(Resource):
         """
         Get the USCNT fields.
         """
-        fields = cntflds.get_flds()
-        return {USCNT_FIELDS: fields}
+        return {USCNT_FIELDS: cntflds.get_flds()}
 
 
 USCNT_FORM = 'US County query form'
@@ -126,9 +125,9 @@ class USCountyMap(Resource):
         Returns US County data.
         """
         args = acmn.get_args_from_req(request)
-        state = args.get(cntqry.STATE, None)
+        state = args.get(cntflds.STATE, None)
         try:
-            amis = cntqry.fetch_counties_as_dict(state)
+            amis = ucrepo.fetch_counties_as_dict(state)
             if amis is None:
                 raise wz.NotFound(f'No data for: {args}')
         except ValueError as e:

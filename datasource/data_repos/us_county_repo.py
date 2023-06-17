@@ -1,6 +1,8 @@
-
 """
 Our county data repo.
+We would like the repos to have the same function calls that are used
+to get the data straight from the database.
+In the process of cutting over to that at present.
 """
 
 import geo_data.county_query as cqry
@@ -22,10 +24,12 @@ class Counties(repo.Repo):
         """
         super().__init__()
         self.counties_by_state = {}
+        # when we need the counties in a choice field, by state:
+        self.county_choices = {}
         self.load_all()
 
     def _new_county(self, doc_id, doc):
-        return ct.County(doc_id, doc[ct.COUNTY_NM], doc[ct.STATE])
+        return ct.County(doc_id, doc)
 
     def insert(self, county):
         if not isinstance(county, ct.County):
@@ -36,13 +40,23 @@ class Counties(repo.Repo):
 
     def load_all(self):
         print(f'{repo.LOAD_MSG} counties')
-        self.counties_by_state = cqry.fetch_counties_by_state()
         counties = cqry.fetch_counties_as_dict()
         for fips in counties:
-            self.insert(self._new_county(fips, counties[fips]))
+            county = counties[fips]
+            self.insert(self._new_county(fips, county))
+            state = county[ct.STATE]
+            if state not in self.counties_by_state:
+                self.counties_by_state[state] = {}
+            self.counties_by_state[state][fips] = county
+            if state not in self.county_choices:
+                self.county_choices[state] = {}
+            self.county_choices[state][fips] = county[ct.COUNTY_NM]
 
-    def get_counties_by_state(self):
-        return self.counties_by_state
+    def get_counties_by_state(self, state):
+        return self.counties_by_state[state]
+
+    def get_county_choices(self):
+        return self.county_choices
 
 
 def load_repos():
@@ -67,19 +81,27 @@ def repos_are_loaded():
         return counties.is_loaded()
 
 
+def load_if_needed():
+    if not counties:
+        load_repos()
+
+
 def county_exists(fips: str):
+    load_if_needed()
     return fips in counties
 
 
-def fetch_counties_by_state():
-    if not counties:
-        load_repos()
-    return counties.get_counties_by_state()
+def get_county_choices():
+    load_if_needed()
+    return counties.get_county_choices()
+
+
+def fetch_counties_by_state(state):
+    return counties.get_counties_by_state(state)
 
 
 def fetch_county(fips: str):
-    if not counties:
-        load_repos()
+    load_if_needed()
     return counties.get_doc(fips)
 
 
@@ -92,20 +114,39 @@ def get_county_nm(fips: str):
 
 
 def fetch_counties(fmt=DICT):
-    if not counties:
-        load_repos()
+    load_if_needed()
     if fmt == DICT:
         return counties.fetch_dict()
     elif fmt == LIST:
         return counties.fetch_list()
 
 
+"""
+The following functions are bringing this module into naming conformity.
+"""
+
+
+def fetch_counties_as_dict(state=None):
+    if not state:
+        return fetch_counties()
+    else:
+        return fetch_counties_by_state(state)
+
+
+def fetch_county_by_fips(fips: str):
+    return fetch_county(fips)
+
+
 def main():
     print("Interactive test of county repo load.")
     fetch_counties()
-    county = fetch_county("16001")
-    print(str(county))
-    print(fetch_counties_by_state())
+    county_choices = get_county_choices()
+    for state in county_choices:
+        print(f'\n********\n{state}\n')
+        print(f'{county_choices[state]}\n')
+    print(f'{fetch_counties_by_state("CT")}\n\n')
+    county = fetch_county_by_fips("09001")
+    print(repr(county))
 
 
 if __name__ == '__main__':
