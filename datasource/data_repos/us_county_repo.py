@@ -140,7 +140,7 @@ def fetch_counties_as_dict(state=None):
 
 
 def fetch_county_by_fips(fips: str):
-    return fetch_county(fips)
+    return fetch_county(fips).to_json()
 
 
 def main():
