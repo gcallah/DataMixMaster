@@ -38,6 +38,12 @@ class Counties(repo.Repo):
         else:
             super().insert(county.get_id(), county)
 
+    def fetch_dict(self):
+        ret = {}
+        for fips in self.docs:
+            ret[fips] = self.docs[fips].to_json()
+        return ret
+
     def load_all(self):
         print(f'{repo.LOAD_MSG} counties')
         counties = cqry.fetch_counties_as_dict()
@@ -139,7 +145,6 @@ def fetch_county_by_fips(fips: str):
 
 def main():
     print("Interactive test of county repo load.")
-    fetch_counties()
     county_choices = get_county_choices()
     for state in county_choices:
         print(f'\n********\n{state}\n')
@@ -147,6 +152,7 @@ def main():
     print(f'{fetch_counties_by_state("CT")}\n\n')
     county = fetch_county_by_fips("09001")
     print(repr(county))
+    print(fetch_counties_as_dict())
 
 
 if __name__ == '__main__':
