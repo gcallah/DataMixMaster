@@ -58,7 +58,8 @@
 - Enabled links from HMDA listings to county and MSA info.
 
 ### Kris
-
+- Set up LTV Average APIs
+- Continued income over ami calculations
 
 ### Sam
 
