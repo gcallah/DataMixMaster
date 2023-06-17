@@ -45,7 +45,7 @@
 - Writing automatic tests for hmda data and batch job running
 
 ### Sam
-
+- Bugfixes
 
 ### Aman
 
@@ -62,7 +62,8 @@
 - Continued income over ami calculations
 
 ### Sam
-
+- Tables can low have tooltips generated from embedded links (this enables more detail on counties and MSAs)
+- Style improvements
 
 ### Aman
 
