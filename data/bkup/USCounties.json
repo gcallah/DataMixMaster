@@ -1,8 +1,8 @@
 {"_id":{"$oid":"645c763aabc0f19d5a3d5da6"},"name":"Crenshaw County","state":"AL","fips":"01041","area_sqm":608.84,"csa":"","pop2020":13194,"more_info":"[More Info](https://en.wikipedia.org/wiki/Crenshaw_County,_Alabama)"}
-{"_id":{"$oid":"645c763aabc0f19d5a3d5da8"},"name":"Cullman County","state":"AL","fips":"01043","area_sqm":734.84,"csa":"Cullman, AL Micropolitan Statistical Area","pop2020":87866}
-{"_id":{"$oid":"645c763aabc0f19d5a3d5dc2"},"name":"Monroe County","state":"AL","fips":"01099","area_sqm":1025.67,"csa":"","pop2020":19772}
-{"_id":{"$oid":"645c763aabc0f19d5a3d5d94"},"name":"Blount County","state":"AL","fips":"01009","area_sqm":644.78,"csa":"Birmingham-Hoover, AL Metropolitan Statistical Area","pop2020":59134}
-{"_id":{"$oid":"645c763aabc0f19d5a3d5d98"},"name":"Butler County","state":"AL","fips":"01013","area_sqm":776.83,"csa":"","pop2020":19051}
+{"_id":{"$oid":"645c763aabc0f19d5a3d5da8"},"name":"Cullman County","state":"AL","fips":"01043","area_sqm":734.84,"csa":"Cullman, AL Micropolitan Statistical Area","pop2020":87866,"more_info":"[More Info](https://en.wikipedia.org/wiki/Cullman_County,_Alabama)"}
+{"_id":{"$oid":"645c763aabc0f19d5a3d5dc2"},"name":"Monroe County","state":"AL","fips":"01099","area_sqm":1025.67,"csa":"","pop2020":19772,"more_info":"[More Info](https://en.wikipedia.org/wiki/Monroe_County,_Alabama)"}
+{"_id":{"$oid":"645c763aabc0f19d5a3d5d94"},"name":"Blount County","state":"AL","fips":"01009","area_sqm":644.78,"csa":"Birmingham-Hoover, AL Metropolitan Statistical Area","pop2020":59134,"more_info":"[More Info](https://en.wikipedia.org/wiki/Blount_County,_Alabama)"}
+{"_id":{"$oid":"645c763aabc0f19d5a3d5d98"},"name":"Butler County","state":"AL","fips":"01013","area_sqm":776.83,"csa":"","pop2020":19051,"more_info":"[More Info](https://en.wikipedia.org/wiki/Butler_County,_Alabama)"}
 {"_id":{"$oid":"645c763aabc0f19d5a3d5db6"},"name":"Lauderdale County","state":"AL","fips":"01077","area_sqm":667.7,"csa":"Florence-Muscle Shoals, AL Metropolitan Statistical Area","pop2020":93564}
 {"_id":{"$oid":"645c763aabc0f19d5a3d5d9c"},"name":"Baldwin County","state":"AL","fips":"01003","area_sqm":1589.78,"csa":"Daphne-Fairhope-Foley, AL Metropolitan Statistical Area","pop2020":231767}
 {"_id":{"$oid":"645c763aabc0f19d5a3d5dc6"},"name":"Macon County","state":"AL","fips":"01087","area_sqm":608.89,"csa":"","pop2020":19532}
@@ -12,7 +12,7 @@
 {"_id":{"$oid":"645c763aabc0f19d5a3d5d9e"},"name":"Cleburne County","state":"AL","fips":"01029","area_sqm":560.1,"csa":"","pop2020":15056}
 {"_id":{"$oid":"645c763aabc0f19d5a3d5dd1"},"name":"Walker County","state":"AL","fips":"01127","area_sqm":791.19,"csa":"Jasper, AL Micropolitan Statistical Area","pop2020":65342}
 {"_id":{"$oid":"645c763aabc0f19d5a3d5dd7"},"name":"Wilcox County","state":"AL","fips":"01131","area_sqm":888.5,"csa":"","pop2020":10600}
-{"_id":{"$oid":"645c763aabc0f19d5a3d5dfd"},"name":"Santa Cruz County","state":"AZ","fips":"04023","area_sqm":1238.0,"csa":"Nogales, AZ Micropolitan Statistical Area","pop2020":47669}
+{"_id":{"$oid":"645c763aabc0f19d5a3d5dfd"},"name":"Santa Cruz County","state":"AZ","fips":"04023","area_sqm":1238.0,"csa":"Nogales, AZ Micropolitan Statistical Area","pop2020":47669,"more_info":"[More Info](https://en.wikipedia.org/wiki/Santa_Cruz_County,_Arizona)"}
 {"_id":{"$oid":"645c763aabc0f19d5a3d5e13"},"name":"Dallas County","state":"AR","fips":"05039","area_sqm":668.16,"csa":"","pop2020":6482}
 {"_id":{"$oid":"645c763aabc0f19d5a3d5e21"},"name":"Jefferson County","state":"AR","fips":"05069","area_sqm":913.7,"csa":"Pine Bluff, AR Metropolitan Statistical Area","pop2020":67260}
 {"_id":{"$oid":"645c763aabc0f19d5a3d5e22"},"name":"Garland County","state":"AR","fips":"05051","area_sqm":734.57,"csa":"Hot Springs, AR Metropolitan Statistical Area","pop2020":100180}
@@ -54,7 +54,7 @@
 {"_id":{"$oid":"645c763aabc0f19d5a3d5dc3"},"name":"Montgomery County","state":"AL","fips":"01101","area_sqm":784.25,"csa":"Montgomery, AL Metropolitan Statistical Area","pop2020":228954}
 {"_id":{"$oid":"645c763aabc0f19d5a3d5dd8"},"name":"Winston County","state":"AL","fips":"01133","area_sqm":612.98,"csa":"","pop2020":23540}
 {"_id":{"$oid":"645c763aabc0f19d5a3d5def"},"name":"Wrangell City and Borough","state":"AK","fips":"02275","area_sqm":2556.0,"csa":"","pop2020":2127}
-{"_id":{"$oid":"645c763aabc0f19d5a3d5df7"},"name":"Cochise County","state":"AZ","fips":"04003","area_sqm":6219.0,"csa":"Sierra Vista-Douglas, AZ Metropolitan Statistical Area","pop2020":125447}
+{"_id":{"$oid":"645c763aabc0f19d5a3d5df7"},"name":"Cochise County","state":"AZ","fips":"04003","area_sqm":6219.0,"csa":"Sierra Vista-Douglas, AZ Metropolitan Statistical Area","pop2020":125447,"more_info":"[More Info](https://en.wikipedia.org/wiki/Cochise_County,_Arizona)"}
 {"_id":{"$oid":"645c763aabc0f19d5a3d5e0c"},"name":"Clay County","state":"AR","fips":"05021","area_sqm":641.12,"csa":"","pop2020":14552}
 {"_id":{"$oid":"645c763aabc0f19d5a3d5e18"},"name":"Franklin County","state":"AR","fips":"05047","area_sqm":619.69,"csa":"Fort Smith, AR-OK Metropolitan Statistical Area","pop2020":17097}
 {"_id":{"$oid":"645c763aabc0f19d5a3d5e1a"},"name":"Fulton County","state":"AR","fips":"05049","area_sqm":620.32,"csa":"","pop2020":12075}
@@ -90,10 +90,10 @@
 {"_id":{"$oid":"645c763aabc0f19d5a3d5ea6"},"name":"Kit Carson County","state":"CO","fips":"08063","area_sqm":2162.43,"csa":"","pop2020":7087}
 {"_id":{"$oid":"645c763aabc0f19d5a3d5eab"},"name":"Logan County","state":"CO","fips":"08075","area_sqm":1845.31,"csa":"Sterling, CO Micropolitan Statistical Area","pop2020":21528}
 {"_id":{"$oid":"645c763aabc0f19d5a3d5eba"},"name":"Rio Blanco County","state":"CO","fips":"08103","area_sqm":3226.24,"csa":"","pop2020":6529}
-{"_id":{"$oid":"645c763aabc0f19d5a3d5ec7"},"name":"Middlesex County","state":"CT","fips":"09007","area_sqm":369.0,"csa":"Hartford-East Hartford-Middletown, CT Metropolitan Statistical Area","pop2020":164245}
+{"_id":{"$oid":"645c763aabc0f19d5a3d5ec7"},"name":"Middlesex County","state":"CT","fips":"09007","area_sqm":369.0,"csa":"Hartford-East Hartford-Middletown, CT Metropolitan Statistical Area","pop2020":164245,"more_info":"[More Info](https://en.wikipedia.org/wiki/Middlesex_County,_Connecticut)"}
 {"_id":{"$oid":"645c763aabc0f19d5a3d5ec9"},"name":"Weld County","state":"CO","fips":"08123","area_sqm":4013.84,"csa":"Greeley, CO Metropolitan Statistical Area","pop2020":328981}
 {"_id":{"$oid":"645c763aabc0f19d5a3d5ed0"},"name":"Washington County","state":"CO","fips":"08121","area_sqm":2522.9,"csa":"","pop2020":4817}
-{"_id":{"$oid":"645c763aabc0f19d5a3d5ed2"},"name":"District of Columbia","state":"DC","fips":"11001","area_sqm":68.34,"csa":"Washington-Arlington-Alexandria, DC-VA-MD-WV Metropolitan Statistical Area","pop2020":689545}
+{"_id":{"$oid":"645c763aabc0f19d5a3d5ed2"},"name":"District of Columbia","state":"DC","fips":"11001","area_sqm":68.34,"csa":"Washington-Arlington-Alexandria, DC-VA-MD-WV Metropolitan Statistical Area","pop2020":689545,"more_info":"[More Info](https://en.wikipedia.org/wiki/Washington,_D.C.)"}
 {"_id":{"$oid":"645c763aabc0f19d5a3d5ed9"},"name":"Calhoun County","state":"FL","fips":"12013","area_sqm":567.0,"csa":"","pop2020":13648}
 {"_id":{"$oid":"645c763aabc0f19d5a3d5f08"},"name":"Putnam County","state":"FL","fips":"12107","area_sqm":722.0,"csa":"Palatka, FL Micropolitan Statistical Area","pop2020":73321}
 {"_id":{"$oid":"645c763aabc0f19d5a3d5f15"},"name":"Appling County","state":"GA","fips":"13001","area_sqm":509.0,"csa":"","pop2020":18444}
@@ -111,7 +111,7 @@
 {"_id":{"$oid":"645c763aabc0f19d5a3d5ddb"},"name":"Dillingham Census Area","state":"AK","fips":"02070","area_sqm":18334.0,"csa":"","pop2020":4857}
 {"_id":{"$oid":"645c763aabc0f19d5a3d5de7"},"name":"Prince of Wales-Hyder Census Area","state":"AK","fips":"02198","area_sqm":5268.0,"csa":"","pop2020":5753}
 {"_id":{"$oid":"645c763aabc0f19d5a3d5dea"},"name":"Northwest Arctic Borough","state":"AK","fips":"02188","area_sqm":35663.0,"csa":"","pop2020":7793}
-{"_id":{"$oid":"645c763aabc0f19d5a3d5df9"},"name":"Maricopa County","state":"AZ","fips":"04013","area_sqm":9224.0,"csa":"Phoenix-Mesa-Scottsdale, AZ Metropolitan Statistical Area","pop2020":4420568}
+{"_id":{"$oid":"645c763aabc0f19d5a3d5df9"},"name":"Maricopa County","state":"AZ","fips":"04013","area_sqm":9224.0,"csa":"Phoenix-Mesa-Scottsdale, AZ Metropolitan Statistical Area","pop2020":4420568,"more_info":"[More Info](https://en.wikipedia.org/wiki/Maricopa_County,_Arizona)"}
 {"_id":{"$oid":"645c763aabc0f19d5a3d5e05"},"name":"Boone County","state":"AR","fips":"05009","area_sqm":601.82,"csa":"Harrison, AR Micropolitan Statistical Area","pop2020":37373}
 {"_id":{"$oid":"645c763aabc0f19d5a3d5e09"},"name":"Bradley County","state":"AR","fips":"05011","area_sqm":654.38,"csa":"","pop2020":10545}
 {"_id":{"$oid":"645c763aabc0f19d5a3d5e11"},"name":"Crawford County","state":"AR","fips":"05033","area_sqm":604.2,"csa":"Fort Smith, AR-OK Metropolitan Statistical Area","pop2020":60133}
@@ -125,7 +125,7 @@
 {"_id":{"$oid":"645c763aabc0f19d5a3d5e86"},"name":"Alamosa County","state":"CO","fips":"08003","area_sqm":723.21,"csa":"","pop2020":16376}
 {"_id":{"$oid":"645c763aabc0f19d5a3d5eb4"},"name":"Phillips County","state":"CO","fips":"08095","area_sqm":668.3,"csa":"","pop2020":4530}
 {"_id":{"$oid":"645c763aabc0f19d5a3d5eb5"},"name":"Montrose County","state":"CO","fips":"08085","area_sqm":2246.43,"csa":"Montrose, CO Micropolitan Statistical Area","pop2020":42679}
-{"_id":{"$oid":"645c763aabc0f19d5a3d5ec6"},"name":"Litchfield County","state":"CT","fips":"09005","area_sqm":920.0,"csa":"Torrington, CT Micropolitan Statistical Area","pop2020":185186}
+{"_id":{"$oid":"645c763aabc0f19d5a3d5ec6"},"name":"Litchfield County","state":"CT","fips":"09005","area_sqm":920.0,"csa":"Torrington, CT Micropolitan Statistical Area","pop2020":185186,"more_info":"[More Info](https://en.wikipedia.org/wiki/Litchfield_County,_Connecticut)"}
 {"_id":{"$oid":"645c763aabc0f19d5a3d5ee9"},"name":"Hardee County","state":"FL","fips":"12049","area_sqm":637.0,"csa":"Wauchula, FL Micropolitan Statistical Area","pop2020":25327}
 {"_id":{"$oid":"645c763aabc0f19d5a3d5eeb"},"name":"Hillsborough County","state":"FL","fips":"12057","area_sqm":1051.0,"csa":"Tampa-St. Petersburg-Clearwater, FL Metropolitan Statistical Area","pop2020":1459762}
 {"_id":{"$oid":"645c763aabc0f19d5a3d5ef9"},"name":"Madison County","state":"FL","fips":"12079","area_sqm":692.0,"csa":"","pop2020":17968}
@@ -177,7 +177,7 @@
 {"_id":{"$oid":"645c763aabc0f19d5a3d5dd2"},"name":"Tuscaloosa County","state":"AL","fips":"01125","area_sqm":1321.75,"csa":"Tuscaloosa, AL Metropolitan Statistical Area","pop2020":227036}
 {"_id":{"$oid":"645c763aabc0f19d5a3d5dd6"},"name":"Anchorage Municipality","state":"AK","fips":"02020","area_sqm":1707.0,"csa":"Anchorage, AK Metropolitan Statistical Area","pop2020":291247}
 {"_id":{"$oid":"645c763aabc0f19d5a3d5dde"},"name":"Juneau City and Borough","state":"AK","fips":"02110","area_sqm":2704.0,"csa":"Juneau, AK Micropolitan Statistical Area","pop2020":32255}
-{"_id":{"$oid":"645c763aabc0f19d5a3d5df4"},"name":"Graham County","state":"AZ","fips":"04009","area_sqm":4641.0,"csa":"Safford, AZ Micropolitan Statistical Area","pop2020":38533}
+{"_id":{"$oid":"645c763aabc0f19d5a3d5df4"},"name":"Graham County","state":"AZ","fips":"04009","area_sqm":4641.0,"csa":"Safford, AZ Micropolitan Statistical Area","pop2020":38533,"more_info":"[More Info](https://en.wikipedia.org/wiki/Graham_County,_Arizona)"}
 {"_id":{"$oid":"645c763aabc0f19d5a3d5e1e"},"name":"Independence County","state":"AR","fips":"05063","area_sqm":771.57,"csa":"Batesville, AR Micropolitan Statistical Area","pop2020":37938}
 {"_id":{"$oid":"645c763aabc0f19d5a3d5e37"},"name":"Polk County","state":"AR","fips":"05113","area_sqm":862.42,"csa":"","pop2020":19221}
 {"_id":{"$oid":"645c763aabc0f19d5a3d5e48"},"name":"Van Buren County","state":"AR","fips":"05141","area_sqm":724.32,"csa":"","pop2020":15796}
@@ -201,7 +201,7 @@
 {"_id":{"$oid":"645c763aabc0f19d5a3d5de0"},"name":"Kodiak Island Borough","state":"AK","fips":"02150","area_sqm":6689.0,"csa":"","pop2020":13101}
 {"_id":{"$oid":"645c763aabc0f19d5a3d5de4"},"name":"Lake and Peninsula Borough","state":"AK","fips":"02164","area_sqm":23832.0,"csa":"","pop2020":1476}
 {"_id":{"$oid":"645c763aabc0f19d5a3d5df1"},"name":"Yakutat City and Borough","state":"AK","fips":"02282","area_sqm":7623.0,"csa":"","pop2020":662}
-{"_id":{"$oid":"645c763aabc0f19d5a3d5dfa"},"name":"Gila County","state":"AZ","fips":"04007","area_sqm":4796.0,"csa":"Payson, AZ Micropolitan Statistical Area","pop2020":53272}
+{"_id":{"$oid":"645c763aabc0f19d5a3d5dfa"},"name":"Gila County","state":"AZ","fips":"04007","area_sqm":4796.0,"csa":"Payson, AZ Micropolitan Statistical Area","pop2020":53272,"more_info":"[More Info](https://en.wikipedia.org/wiki/Gila_County,_Arizona)"}
 {"_id":{"$oid":"645c763aabc0f19d5a3d5e0a"},"name":"Chicot County","state":"AR","fips":"05017","area_sqm":690.88,"csa":"","pop2020":10208}
 {"_id":{"$oid":"645c763aabc0f19d5a3d5e23"},"name":"Izard County","state":"AR","fips":"05065","area_sqm":584.02,"csa":"","pop2020":13577}
 {"_id":{"$oid":"645c763aabc0f19d5a3d5e36"},"name":"Poinsett County","state":"AR","fips":"05111","area_sqm":763.39,"csa":"Jonesboro, AR Metropolitan Statistical Area","pop2020":22965}
@@ -225,7 +225,7 @@
 {"_id":{"$oid":"645c763aabc0f19d5a3d5de3"},"name":"Haines Borough","state":"AK","fips":"02100","area_sqm":2343.0,"csa":"","pop2020":2080}
 {"_id":{"$oid":"645c763aabc0f19d5a3d5dec"},"name":"Southeast Fairbanks Census Area","state":"AK","fips":"02240","area_sqm":24831.0,"csa":"","pop2020":6808}
 {"_id":{"$oid":"645c763aabc0f19d5a3d5ded"},"name":"Valdez-Cordova Census Area","state":"AK","fips":"02261"}
-{"_id":{"$oid":"645c763aabc0f19d5a3d5e01"},"name":"Pima County","state":"AZ","fips":"04019","area_sqm":9189.0,"csa":"Tucson, AZ Metropolitan Statistical Area","pop2020":1043433}
+{"_id":{"$oid":"645c763aabc0f19d5a3d5e01"},"name":"Pima County","state":"AZ","fips":"04019","area_sqm":9189.0,"csa":"Tucson, AZ Metropolitan Statistical Area","pop2020":1043433,"more_info":"[More Info](https://en.wikipedia.org/wiki/Pima_County,_Arizona)"}
 {"_id":{"$oid":"645c763aabc0f19d5a3d5e0e"},"name":"Cleveland County","state":"AR","fips":"05025","area_sqm":598.8,"csa":"Pine Bluff, AR Metropolitan Statistical Area","pop2020":7550}
 {"_id":{"$oid":"645c763aabc0f19d5a3d5e17"},"name":"Crittenden County","state":"AR","fips":"05035","area_sqm":636.74,"csa":"Memphis, TN-MS-AR Metropolitan Statistical Area","pop2020":48163}
 {"_id":{"$oid":"645c763aabc0f19d5a3d5e1d"},"name":"Greene County","state":"AR","fips":"05055","area_sqm":579.65,"csa":"Paragould, AR Micropolitan Statistical Area","pop2020":45736}
@@ -241,8 +241,8 @@
 {"_id":{"$oid":"645c763aabc0f19d5a3d5e92"},"name":"Conejos County","state":"CO","fips":"08021","area_sqm":1290.22,"csa":"","pop2020":7461}
 {"_id":{"$oid":"645c763aabc0f19d5a3d5ea9"},"name":"Las Animas County","state":"CO","fips":"08071","area_sqm":4773.27,"csa":"","pop2020":14555}
 {"_id":{"$oid":"645c763aabc0f19d5a3d5ec4"},"name":"Fairfield County","state":"CT","fips":"09001","area_sqm":626.0,"csa":"Bridgeport-Stamford-Norwalk, CT Metropolitan Statistical Area","pop2020":957419,"more_info":"[More info](https://en.wikipedia.org/wiki/Fairfield_County,_Connecticut)"}
-{"_id":{"$oid":"645c763aabc0f19d5a3d5ec8"},"name":"New Haven County","state":"CT","fips":"09009","area_sqm":606.0,"csa":"New Haven-Milford, CT Metropolitan Statistical Area","pop2020":864835}
-{"_id":{"$oid":"645c763aabc0f19d5a3d5ece"},"name":"New Castle County","state":"DE","fips":"10003","area_sqm":494.0,"csa":"Philadelphia-Camden-Wilmington, PA-NJ-DE-MD Metropolitan Statistical Area","pop2020":570719}
+{"_id":{"$oid":"645c763aabc0f19d5a3d5ec8"},"name":"New Haven County","state":"CT","fips":"09009","area_sqm":606.0,"csa":"New Haven-Milford, CT Metropolitan Statistical Area","pop2020":864835,"more_info":"[More Info](https://en.wikipedia.org/wiki/New_Haven_County,_Connecticut)"}
+{"_id":{"$oid":"645c763aabc0f19d5a3d5ece"},"name":"New Castle County","state":"DE","fips":"10003","area_sqm":494.0,"csa":"Philadelphia-Camden-Wilmington, PA-NJ-DE-MD Metropolitan Statistical Area","pop2020":570719,"more_info":"[More Info](https://en.wikipedia.org/wiki/New_Castle_County,_Delaware)"}
 {"_id":{"$oid":"645c763aabc0f19d5a3d5ed3"},"name":"Alachua County","state":"FL","fips":"12001","area_sqm":874.0,"csa":"Gainesville, FL Metropolitan Statistical Area","pop2020":278468}
 {"_id":{"$oid":"645c763aabc0f19d5a3d5ed6"},"name":"Bradford County","state":"FL","fips":"12007","area_sqm":293.0,"csa":"","pop2020":28203}
 {"_id":{"$oid":"645c763aabc0f19d5a3d5eda"},"name":"Charlotte County","state":"FL","fips":"12015","area_sqm":694.0,"csa":"Punta Gorda, FL Metropolitan Statistical Area","pop2020":186847}
@@ -261,7 +261,7 @@
 {"_id":{"$oid":"645c763aabc0f19d5a3d5db5"},"name":"Lamar County","state":"AL","fips":"01075","area_sqm":604.85,"csa":"","pop2020":13972}
 {"_id":{"$oid":"645c763aabc0f19d5a3d5dbb"},"name":"Escambia County","state":"AL","fips":"01053","area_sqm":945.08,"csa":"","pop2020":36757}
 {"_id":{"$oid":"645c763aabc0f19d5a3d5de6"},"name":"Petersburg Borough","state":"AK","fips":"02195","area_sqm":2901.0,"csa":"","pop2020":3398}
-{"_id":{"$oid":"645c763aabc0f19d5a3d5df6"},"name":"La Paz County","state":"AZ","fips":"04012","area_sqm":4513.0,"csa":"","pop2020":16557}
+{"_id":{"$oid":"645c763aabc0f19d5a3d5df6"},"name":"La Paz County","state":"AZ","fips":"04012","area_sqm":4513.0,"csa":"","pop2020":16557,"more_info":"[More Info](https://en.wikipedia.org/wiki/La_Paz_County,_Arizona)"}
 {"_id":{"$oid":"645c763aabc0f19d5a3d5e1b"},"name":"Hempstead County","state":"AR","fips":"05057","area_sqm":741.36,"csa":"Hope, AR Micropolitan Statistical Area","pop2020":20065}
 {"_id":{"$oid":"645c763aabc0f19d5a3d5e1f"},"name":"Hot Spring County","state":"AR","fips":"05059","area_sqm":622.16,"csa":"Malvern, AR Micropolitan Statistical Area","pop2020":33040}
 {"_id":{"$oid":"645c763aabc0f19d5a3d5e20"},"name":"Howard County","state":"AR","fips":"05061","area_sqm":595.2,"csa":"","pop2020":12785}
@@ -276,7 +276,7 @@
 {"_id":{"$oid":"645c763aabc0f19d5a3d5eaa"},"name":"Lincoln County","state":"CO","fips":"08073","area_sqm":2585.21,"csa":"","pop2020":5675}
 {"_id":{"$oid":"645c763aabc0f19d5a3d5ead"},"name":"Moffat County","state":"CO","fips":"08081","area_sqm":4755.86,"csa":"Craig, CO Micropolitan Statistical Area","pop2020":13292}
 {"_id":{"$oid":"645c763aabc0f19d5a3d5ebc"},"name":"Rio Grande County","state":"CO","fips":"08105","area_sqm":913.1,"csa":"","pop2020":11539}
-{"_id":{"$oid":"645c763aabc0f19d5a3d5ed1"},"name":"Sussex County","state":"DE","fips":"10005","area_sqm":1196.0,"csa":"Salisbury, MD-DE Metropolitan Statistical Area","pop2020":237378}
+{"_id":{"$oid":"645c763aabc0f19d5a3d5ed1"},"name":"Sussex County","state":"DE","fips":"10005","area_sqm":1196.0,"csa":"Salisbury, MD-DE Metropolitan Statistical Area","pop2020":237378,"more_info":"[More Info](https://en.wikipedia.org/wiki/Sussex_County,_Delaware)"}
 {"_id":{"$oid":"645c763aabc0f19d5a3d5eef"},"name":"Jefferson County","state":"FL","fips":"12065","area_sqm":598.0,"csa":"Tallahassee, FL Metropolitan Statistical Area","pop2020":14510}
 {"_id":{"$oid":"645c763aabc0f19d5a3d5f12"},"name":"Union County","state":"FL","fips":"12125","area_sqm":240.0,"csa":"","pop2020":16147}
 {"_id":{"$oid":"645c763aabc0f19d5a3d5f19"},"name":"Volusia County","state":"FL","fips":"12127","area_sqm":1106.0,"csa":"Deltona-Daytona Beach-Ormond Beach, FL Metropolitan Statistical Area","pop2020":553543}
@@ -292,12 +292,12 @@
 {"_id":{"$oid":"645c763aabc0f19d5a3d5de2"},"name":"Denali Borough","state":"AK","fips":"02068","area_sqm":12641.0,"csa":"","pop2020":1619}
 {"_id":{"$oid":"645c763aabc0f19d5a3d5deb"},"name":"Skagway Municipality","state":"AK","fips":"02230","area_sqm":434.0,"csa":"","pop2020":1240}
 {"_id":{"$oid":"645c763aabc0f19d5a3d5df2"},"name":"Yukon-Koyukuk Census Area","state":"AK","fips":"02290"}
-{"_id":{"$oid":"645c763aabc0f19d5a3d5df3"},"name":"Apache County","state":"AZ","fips":"04001","area_sqm":11218.0,"csa":"","pop2020":66021}
-{"_id":{"$oid":"645c763aabc0f19d5a3d5e00"},"name":"Pinal County","state":"AZ","fips":"04021","area_sqm":5374.0,"csa":"Phoenix-Mesa-Scottsdale, AZ Metropolitan Statistical Area","pop2020":425264}
+{"_id":{"$oid":"645c763aabc0f19d5a3d5df3"},"name":"Apache County","state":"AZ","fips":"04001","area_sqm":11218.0,"csa":"","pop2020":66021,"more_info":"[More Info](https://en.wikipedia.org/wiki/Apache_County,_Arizona)"}
+{"_id":{"$oid":"645c763aabc0f19d5a3d5e00"},"name":"Pinal County","state":"AZ","fips":"04021","area_sqm":5374.0,"csa":"Phoenix-Mesa-Scottsdale, AZ Metropolitan Statistical Area","pop2020":425264,"more_info":"[More Info](https://en.wikipedia.org/wiki/Pinal_County,_Arizona)"}
 {"_id":{"$oid":"645c763aabc0f19d5a3d5e07"},"name":"Carroll County","state":"AR","fips":"05015","area_sqm":638.81,"csa":"","pop2020":28260}
 {"_id":{"$oid":"645c763aabc0f19d5a3d5e2e"},"name":"Monroe County","state":"AR","fips":"05095","area_sqm":621.41,"csa":"","pop2020":6799}
 {"_id":{"$oid":"645c763aabc0f19d5a3d5ebd"},"name":"Routt County","state":"CO","fips":"08107","area_sqm":2362.11,"csa":"Steamboat Springs, CO Micropolitan Statistical Area","pop2020":24829}
-{"_id":{"$oid":"645c763aabc0f19d5a3d5ecb"},"name":"Tolland County","state":"CT","fips":"09013","area_sqm":410.0,"csa":"Hartford-East Hartford-Middletown, CT Metropolitan Statistical Area","pop2020":149788}
+{"_id":{"$oid":"645c763aabc0f19d5a3d5ecb"},"name":"Tolland County","state":"CT","fips":"09013","area_sqm":410.0,"csa":"Hartford-East Hartford-Middletown, CT Metropolitan Statistical Area","pop2020":149788,"more_info":"[More Info](https://en.wikipedia.org/wiki/Tolland_County,_Connecticut)"}
 {"_id":{"$oid":"645c763aabc0f19d5a3d5ecf"},"name":"Summit County","state":"CO","fips":"08117","area_sqm":618.92,"csa":"Breckenridge, CO Micropolitan Statistical Area","pop2020":31055}
 {"_id":{"$oid":"645c763aabc0f19d5a3d5edd"},"name":"Citrus County","state":"FL","fips":"12017","area_sqm":584.0,"csa":"Homosassa Springs, FL Metropolitan Statistical Area","pop2020":153843}
 {"_id":{"$oid":"645c763aabc0f19d5a3d5ee2"},"name":"Franklin County","state":"FL","fips":"12037","area_sqm":534.0,"csa":"","pop2020":12451}
@@ -336,9 +336,9 @@
 {"_id":{"$oid":"645c763aabc0f19d5a3d5dc9"},"name":"Randolph County","state":"AL","fips":"01111","area_sqm":580.55,"csa":"","pop2020":21967}
 {"_id":{"$oid":"645c763aabc0f19d5a3d5dca"},"name":"Russell County","state":"AL","fips":"01113","area_sqm":641.14,"csa":"Columbus, GA-AL Metropolitan Statistical Area","pop2020":59183}
 {"_id":{"$oid":"645c763aabc0f19d5a3d5de8"},"name":"Sitka City and Borough","state":"AK","fips":"02220","area_sqm":2870.0,"csa":"","pop2020":8458}
-{"_id":{"$oid":"645c763aabc0f19d5a3d5df8"},"name":"Coconino County","state":"AZ","fips":"04005","area_sqm":18661.0,"csa":"Flagstaff, AZ Metropolitan Statistical Area","pop2020":145101}
-{"_id":{"$oid":"645c763aabc0f19d5a3d5dfb"},"name":"Navajo County","state":"AZ","fips":"04017","area_sqm":9959.0,"csa":"Show Low, AZ Micropolitan Statistical Area","pop2020":106717}
-{"_id":{"$oid":"645c763aabc0f19d5a3d5dfc"},"name":"Mohave County","state":"AZ","fips":"04015","area_sqm":13470.0,"csa":"Lake Havasu City-Kingman, AZ Metropolitan Statistical Area","pop2020":213267}
+{"_id":{"$oid":"645c763aabc0f19d5a3d5df8"},"name":"Coconino County","state":"AZ","fips":"04005","area_sqm":18661.0,"csa":"Flagstaff, AZ Metropolitan Statistical Area","pop2020":145101,"more_info":"[More Info](https://en.wikipedia.org/wiki/Coconino_County,_Arizona)"}
+{"_id":{"$oid":"645c763aabc0f19d5a3d5dfb"},"name":"Navajo County","state":"AZ","fips":"04017","area_sqm":9959.0,"csa":"Show Low, AZ Micropolitan Statistical Area","pop2020":106717,"more_info":"[More Info](https://en.wikipedia.org/wiki/Navajo_County,_Arizona)"}
+{"_id":{"$oid":"645c763aabc0f19d5a3d5dfc"},"name":"Mohave County","state":"AZ","fips":"04015","area_sqm":13470.0,"csa":"Lake Havasu City-Kingman, AZ Metropolitan Statistical Area","pop2020":213267,"more_info":"[More Info](https://en.wikipedia.org/wiki/Mohave_County,_Arizona)"}
 {"_id":{"$oid":"645c763aabc0f19d5a3d5e04"},"name":"Benton County","state":"AR","fips":"05007","area_sqm":884.86,"csa":"Fayetteville-Springdale-Rogers, AR-MO Metropolitan Statistical Area","pop2020":284333}
 {"_id":{"$oid":"645c763aabc0f19d5a3d5e0d"},"name":"Cleburne County","state":"AR","fips":"05023","area_sqm":591.91,"csa":"","pop2020":24711}
 {"_id":{"$oid":"645c763aabc0f19d5a3d5e2b"},"name":"Marion County","state":"AR","fips":"05089","area_sqm":640.39,"csa":"","pop2020":16826}
@@ -373,8 +373,8 @@
 {"_id":{"$oid":"645c763aabc0f19d5a3d5dbd"},"name":"Marengo County","state":"AL","fips":"01091","area_sqm":976.88,"csa":"","pop2020":19323}
 {"_id":{"$oid":"645c763aabc0f19d5a3d5dcb"},"name":"St. Clair County","state":"AL","fips":"01115","area_sqm":631.9,"csa":"Birmingham-Hoover, AL Metropolitan Statistical Area","pop2020":91103}
 {"_id":{"$oid":"645c763aabc0f19d5a3d5ddd"},"name":"Hoonah-Angoon Census Area","state":"AK","fips":"02105"}
-{"_id":{"$oid":"645c763aabc0f19d5a3d5df5"},"name":"Greenlee County","state":"AZ","fips":"04011","area_sqm":1848.0,"csa":"","pop2020":9563}
-{"_id":{"$oid":"645c763aabc0f19d5a3d5dfe"},"name":"Yavapai County","state":"AZ","fips":"04025","area_sqm":8128.0,"csa":"Prescott, AZ Metropolitan Statistical Area","pop2020":236209}
+{"_id":{"$oid":"645c763aabc0f19d5a3d5df5"},"name":"Greenlee County","state":"AZ","fips":"04011","area_sqm":1848.0,"csa":"","pop2020":9563,"more_info":"[More Info](https://en.wikipedia.org/wiki/Greenlee_County,_Arizona)"}
+{"_id":{"$oid":"645c763aabc0f19d5a3d5dfe"},"name":"Yavapai County","state":"AZ","fips":"04025","area_sqm":8128.0,"csa":"Prescott, AZ Metropolitan Statistical Area","pop2020":236209,"more_info":"[More Info](https://en.wikipedia.org/wiki/Yavapai_County,_Arizona)"}
 {"_id":{"$oid":"645c763aabc0f19d5a3d5e30"},"name":"Nevada County","state":"AR","fips":"05099","area_sqm":620.78,"csa":"Hope, AR Micropolitan Statistical Area","pop2020":8310}
 {"_id":{"$oid":"645c763aabc0f19d5a3d5e3c"},"name":"Lafayette County","state":"AR","fips":"05073","area_sqm":545.07,"csa":"","pop2020":6308}
 {"_id":{"$oid":"645c763aabc0f19d5a3d5e45"},"name":"Union County","state":"AR","fips":"05139","area_sqm":1055.27,"csa":"El Dorado, AR Micropolitan Statistical Area","pop2020":39054}
@@ -419,7 +419,7 @@
 {"_id":{"$oid":"645c763aabc0f19d5a3d5ea5"},"name":"Hinsdale County","state":"CO","fips":"08053","area_sqm":1123.35,"csa":"","pop2020":788}
 {"_id":{"$oid":"645c763aabc0f19d5a3d5ea7"},"name":"Kiowa County","state":"CO","fips":"08061","area_sqm":1785.9,"csa":"","pop2020":1446}
 {"_id":{"$oid":"645c763aabc0f19d5a3d5ec1"},"name":"Sedgwick County","state":"CO","fips":"08115","area_sqm":548.83,"csa":"","pop2020":2404}
-{"_id":{"$oid":"645c763aabc0f19d5a3d5eca"},"name":"New London County","state":"CT","fips":"09011","area_sqm":666.0,"csa":"Norwich-New London, CT Metropolitan Statistical Area","pop2020":268555}
+{"_id":{"$oid":"645c763aabc0f19d5a3d5eca"},"name":"New London County","state":"CT","fips":"09011","area_sqm":666.0,"csa":"Norwich-New London, CT Metropolitan Statistical Area","pop2020":268555,"more_info":"[More Info](https://en.wikipedia.org/wiki/New_London_County,_Connecticut)"}
 {"_id":{"$oid":"645c763aabc0f19d5a3d5ed8"},"name":"Broward County","state":"FL","fips":"12011","area_sqm":1209.0,"csa":"Miami-Fort Lauderdale-West Palm Beach, FL Metropolitan Statistical Area","pop2020":1944375}
 {"_id":{"$oid":"645c763aabc0f19d5a3d5f0f"},"name":"Taylor County","state":"FL","fips":"12123","area_sqm":1042.0,"csa":"","pop2020":21796}
 {"_id":{"$oid":"645c763aabc0f19d5a3d5f27"},"name":"Camden County","state":"GA","fips":"13039","area_sqm":630.0,"csa":"St. Marys, GA Micropolitan Statistical Area","pop2020":54768}
@@ -443,8 +443,8 @@
 {"_id":{"$oid":"645c763aabc0f19d5a3d5ea4"},"name":"Gunnison County","state":"CO","fips":"08051","area_sqm":3259.22,"csa":"","pop2020":16918}
 {"_id":{"$oid":"645c763aabc0f19d5a3d5eb2"},"name":"Ouray County","state":"CO","fips":"08091","area_sqm":542.3,"csa":"","pop2020":4874}
 {"_id":{"$oid":"645c763aabc0f19d5a3d5eb8"},"name":"Pitkin County","state":"CO","fips":"08097","area_sqm":970.37,"csa":"Glenwood Springs, CO Micropolitan Statistical Area","pop2020":17358}
-{"_id":{"$oid":"645c763aabc0f19d5a3d5ecc"},"name":"Windham County","state":"CT","fips":"09015","area_sqm":513.0,"csa":"Worcester, MA-CT Metropolitan Statistical Area","pop2020":116418}
-{"_id":{"$oid":"645c763aabc0f19d5a3d5ecd"},"name":"Kent County","state":"DE","fips":"10001","area_sqm":800.0,"csa":"Dover, DE Metropolitan Statistical Area","pop2020":181851}
+{"_id":{"$oid":"645c763aabc0f19d5a3d5ecc"},"name":"Windham County","state":"CT","fips":"09015","area_sqm":513.0,"csa":"Worcester, MA-CT Metropolitan Statistical Area","pop2020":116418,"more_info":"[More Info](https://en.wikipedia.org/wiki/Windham_County,_Connecticut)"}
+{"_id":{"$oid":"645c763aabc0f19d5a3d5ecd"},"name":"Kent County","state":"DE","fips":"10001","area_sqm":800.0,"csa":"Dover, DE Metropolitan Statistical Area","pop2020":181851,"more_info":"[More Info](https://en.wikipedia.org/wiki/Kent_County,_Delaware)"}
 {"_id":{"$oid":"645c763aabc0f19d5a3d5edb"},"name":"Clay County","state":"FL","fips":"12019","area_sqm":601.0,"csa":"Jacksonville, FL Metropolitan Statistical Area","pop2020":218245}
 {"_id":{"$oid":"645c763aabc0f19d5a3d5f01"},"name":"Okeechobee County","state":"FL","fips":"12093","area_sqm":774.0,"csa":"Okeechobee, FL Micropolitan Statistical Area","pop2020":39644}
 {"_id":{"$oid":"645c763aabc0f19d5a3d5f0b"},"name":"Santa Rosa County","state":"FL","fips":"12113","area_sqm":1016.0,"csa":"Pensacola-Ferry Pass-Brent, FL Metropolitan Statistical Area","pop2020":188000}
@@ -462,7 +462,7 @@
 {"_id":{"$oid":"645c763aabc0f19d5a3d5dc0"},"name":"Jackson County","state":"AL","fips":"01071","area_sqm":1077.87,"csa":"Scottsboro, AL Micropolitan Statistical Area","pop2020":52579}
 {"_id":{"$oid":"645c763aabc0f19d5a3d5de5"},"name":"Nome Census Area","state":"AK","fips":"02180","area_sqm":22969.0,"csa":"","pop2020":10046}
 {"_id":{"$oid":"645c763aabc0f19d5a3d5dee"},"name":"Wade Hampton Census Area","state":"AK","fips":"02270"}
-{"_id":{"$oid":"645c763aabc0f19d5a3d5dff"},"name":"Yuma County","state":"AZ","fips":"04027","area_sqm":5519.0,"csa":"Yuma, AZ Metropolitan Statistical Area","pop2020":203881}
+{"_id":{"$oid":"645c763aabc0f19d5a3d5dff"},"name":"Yuma County","state":"AZ","fips":"04027","area_sqm":5519.0,"csa":"Yuma, AZ Metropolitan Statistical Area","pop2020":203881,"more_info":"[More Info](https://en.wikipedia.org/wiki/Yuma_County,_Arizona)"}
 {"_id":{"$oid":"645c763aabc0f19d5a3d5e08"},"name":"Baxter County","state":"AR","fips":"05005","area_sqm":586.74,"csa":"Mountain Home, AR Micropolitan Statistical Area","pop2020":41627}
 {"_id":{"$oid":"645c763aabc0f19d5a3d5e0b"},"name":"Clark County","state":"AR","fips":"05019","area_sqm":882.6,"csa":"Arkadelphia, AR Micropolitan Statistical Area","pop2020":21446}
 {"_id":{"$oid":"645c763aabc0f19d5a3d5e10"},"name":"Conway County","state":"AR","fips":"05029","area_sqm":566.66,"csa":"","pop2020":20715}
@@ -474,7 +474,7 @@
 {"_id":{"$oid":"645c763aabc0f19d5a3d5e73"},"name":"San Mateo County","state":"CA","fips":"06081","area_sqm":449.0,"csa":"San Francisco-Oakland-Hayward, CA Metropolitan Statistical Area","pop2020":764442}
 {"_id":{"$oid":"645c763aabc0f19d5a3d5e78"},"name":"Santa Clara County","state":"CA","fips":"06085","area_sqm":1291.0,"csa":"San Jose-Sunnyvale-Santa Clara, CA Metropolitan Statistical Area","pop2020":1936259}
 {"_id":{"$oid":"645c763aabc0f19d5a3d5eb3"},"name":"Park County","state":"CO","fips":"08093","area_sqm":2209.36,"csa":"Denver-Aurora-Lakewood, CO Metropolitan Statistical Area","pop2020":17390}
-{"_id":{"$oid":"645c763aabc0f19d5a3d5ec5"},"name":"Hartford County","state":"CT","fips":"09003","area_sqm":736.0,"csa":"Hartford-East Hartford-Middletown, CT Metropolitan Statistical Area","pop2020":899498}
+{"_id":{"$oid":"645c763aabc0f19d5a3d5ec5"},"name":"Hartford County","state":"CT","fips":"09003","area_sqm":736.0,"csa":"Hartford-East Hartford-Middletown, CT Metropolitan Statistical Area","pop2020":899498,"more_info":"[More Info](https://en.wikipedia.org/wiki/Hartford_County,_Connecticut)"}
 {"_id":{"$oid":"645c763aabc0f19d5a3d5ed7"},"name":"Brevard County","state":"FL","fips":"12009","area_sqm":1018.0,"csa":"Palm Bay-Melbourne-Titusville, FL Metropolitan Statistical Area","pop2020":606612}
 {"_id":{"$oid":"645c763aabc0f19d5a3d5ede"},"name":"DeSoto County","state":"FL","fips":"12027","area_sqm":637.0,"csa":"Arcadia, FL Micropolitan Statistical Area","pop2020":33976}
 {"_id":{"$oid":"645c763aabc0f19d5a3d5edf"},"name":"Columbia County","state":"FL","fips":"12023","area_sqm":797.0,"csa":"Lake City, FL Micropolitan Statistical Area","pop2020":69698}
@@ -1020,9 +1020,9 @@
 {"_id":{"$oid":"645c763dabc0f19d5a3d61f2"},"name":"Calcasieu Parish","state":"LA","fips":"22019","area_sqm":1094.0,"csa":"Lake Charles, LA Metropolitan Statistical Area","pop2020":216785}
 {"_id":{"$oid":"645c763dabc0f19d5a3d61fa"},"name":"Acadia Parish","state":"LA","fips":"22001"}
 {"_id":{"$oid":"645c763dabc0f19d5a3d621e"},"name":"Sabine Parish","state":"LA","fips":"22085","area_sqm":1012.0,"csa":"","pop2020":22155}
-{"_id":{"$oid":"645c763dabc0f19d5a3d6236"},"name":"Cumberland County","state":"ME","fips":"23005","area_sqm":1217.0,"csa":"Portland-South Portland, ME Metropolitan Statistical Area","pop2020":303069}
+{"_id":{"$oid":"645c763dabc0f19d5a3d6236"},"name":"Cumberland County","state":"ME","fips":"23005","area_sqm":1217.0,"csa":"Portland-South Portland, ME Metropolitan Statistical Area","pop2020":303069,"more_info":"[More Info](https://en.wikipedia.org/wiki/Cumberland_County,_Maine)"}
 {"_id":{"$oid":"645c763dabc0f19d5a3d623c"},"name":"Calvert County","state":"MD","fips":"24009","area_sqm":92.0,"csa":"Washington-Arlington-Alexandria, DC-VA-MD-WV Metropolitan Statistical Area","pop2020":92783}
-{"_id":{"$oid":"645c763dabc0f19d5a3d623f"},"name":"Somerset County","state":"ME","fips":"23025","area_sqm":4095.0,"csa":"","pop2020":50477}
+{"_id":{"$oid":"645c763dabc0f19d5a3d623f"},"name":"Somerset County","state":"ME","fips":"23025","area_sqm":4095.0,"csa":"","pop2020":50477,"more_info":"[More Info](https://en.wikipedia.org/wiki/Somerset_County,_Maine)"}
 {"_id":{"$oid":"645c763dabc0f19d5a3d624a"},"name":"Montgomery County","state":"MD","fips":"24031","area_sqm":414.0,"csa":"Washington-Arlington-Alexandria, DC-VA-MD-WV Metropolitan Statistical Area","pop2020":1062061}
 {"_id":{"$oid":"645c763dabc0f19d5a3d624b"},"name":"Somerset County","state":"MD","fips":"24039","area_sqm":611.0,"csa":"Salisbury, MD-DE Metropolitan Statistical Area","pop2020":24620}
 {"_id":{"$oid":"645c763dabc0f19d5a3d625b"},"name":"Middlesex County","state":"MA","fips":"25017","area_sqm":824.0,"csa":"Boston-Cambridge-Newton, MA-NH Metropolitan Statistical Area","pop2020":1632002}
@@ -1053,7 +1053,7 @@
 {"_id":{"$oid":"645c763dabc0f19d5a3d6201"},"name":"Iberville Parish","state":"LA","fips":"22047","area_sqm":653.0,"csa":"Baton Rouge, LA Metropolitan Statistical Area","pop2020":30241}
 {"_id":{"$oid":"645c763dabc0f19d5a3d621a"},"name":"St. Landry Parish","state":"LA","fips":"22097","area_sqm":939.0,"csa":"Opelousas, LA Micropolitan Statistical Area","pop2020":82540}
 {"_id":{"$oid":"645c763dabc0f19d5a3d6220"},"name":"Union Parish","state":"LA","fips":"22111","area_sqm":905.0,"csa":"Monroe, LA Metropolitan Statistical Area","pop2020":21107}
-{"_id":{"$oid":"645c763dabc0f19d5a3d622e"},"name":"Kennebec County","state":"ME","fips":"23011","area_sqm":951.0,"csa":"Augusta-Waterville, ME Micropolitan Statistical Area","pop2020":123642}
+{"_id":{"$oid":"645c763dabc0f19d5a3d622e"},"name":"Kennebec County","state":"ME","fips":"23011","area_sqm":951.0,"csa":"Augusta-Waterville, ME Micropolitan Statistical Area","pop2020":123642,"more_info":"[More Info](https://en.wikipedia.org/wiki/Kennebec_County,_Maine)"}
 {"_id":{"$oid":"645c763dabc0f19d5a3d623a"},"name":"Anne Arundel County","state":"MD","fips":"24003","area_sqm":588.0,"csa":"Baltimore-Columbia-Towson, MD Metropolitan Statistical Area","pop2020":588261}
 {"_id":{"$oid":"645c763dabc0f19d5a3d624f"},"name":"Talbot County","state":"MD","fips":"24041","area_sqm":611.0,"csa":"Easton, MD Micropolitan Statistical Area","pop2020":37526}
 {"_id":{"$oid":"645c763dabc0f19d5a3d626f"},"name":"Baraga County","state":"MI","fips":"26013","area_sqm":1069.0,"csa":"","pop2020":8158}
@@ -1079,7 +1079,7 @@
 {"_id":{"$oid":"645c763dabc0f19d5a3d61da"},"name":"Scott County","state":"KY","fips":"21209","area_sqm":285.0,"csa":"Lexington-Fayette, KY Metropolitan Statistical Area","pop2020":57155}
 {"_id":{"$oid":"645c763dabc0f19d5a3d61e5"},"name":"Webster County","state":"KY","fips":"21233","area_sqm":335.0,"csa":"","pop2020":13017}
 {"_id":{"$oid":"645c763dabc0f19d5a3d61fd"},"name":"East Feliciana Parish","state":"LA","fips":"22037","area_sqm":456.0,"csa":"Baton Rouge, LA Metropolitan Statistical Area","pop2020":19539}
-{"_id":{"$oid":"645c763dabc0f19d5a3d6233"},"name":"Oxford County","state":"ME","fips":"23017","area_sqm":2175.0,"csa":"","pop2020":57777}
+{"_id":{"$oid":"645c763dabc0f19d5a3d6233"},"name":"Oxford County","state":"ME","fips":"23017","area_sqm":2175.0,"csa":"","pop2020":57777,"more_info":"[More Info](https://en.wikipedia.org/wiki/Oxford_County,_Maine)"}
 {"_id":{"$oid":"645c763dabc0f19d5a3d624c"},"name":"Queen Anne's County","state":"MD","fips":"24035","area_sqm":498.0,"csa":"Baltimore-Columbia-Towson, MD Metropolitan Statistical Area","pop2020":49874}
 {"_id":{"$oid":"645c763dabc0f19d5a3d6256"},"name":"Dukes County","state":"MA","fips":"25007","area_sqm":104.0,"csa":"Vineyard Haven, MA Micropolitan Statistical Area","pop2020":20600}
 {"_id":{"$oid":"645c763dabc0f19d5a3d6261"},"name":"Allegan County","state":"MI","fips":"26005","area_sqm":1833.0,"csa":"Holland, MI Micropolitan Statistical Area","pop2020":120502}
@@ -1125,8 +1125,8 @@
 {"_id":{"$oid":"645c763dabc0f19d5a3d620c"},"name":"Orleans Parish","state":"LA","fips":"22071","area_sqm":350.0,"csa":"New Orleans-Metairie, LA Metropolitan Statistical Area","pop2020":383997}
 {"_id":{"$oid":"645c763dabc0f19d5a3d6221"},"name":"Vermilion Parish","state":"LA","fips":"22113","area_sqm":1538.0,"csa":"Lafayette, LA Metropolitan Statistical Area","pop2020":57359}
 {"_id":{"$oid":"645c763dabc0f19d5a3d6227"},"name":"Webster Parish","state":"LA","fips":"22119","area_sqm":615.0,"csa":"Shreveport-Bossier City, LA Metropolitan Statistical Area","pop2020":36967}
-{"_id":{"$oid":"645c763dabc0f19d5a3d622a"},"name":"Aroostook County","state":"ME","fips":"23003","area_sqm":6829.0,"csa":"","pop2020":67105}
-{"_id":{"$oid":"645c763dabc0f19d5a3d622f"},"name":"Franklin County","state":"ME","fips":"23007","area_sqm":1744.0,"csa":"","pop2020":29456}
+{"_id":{"$oid":"645c763dabc0f19d5a3d622a"},"name":"Aroostook County","state":"ME","fips":"23003","area_sqm":6829.0,"csa":"","pop2020":67105,"more_info":"[More Info](https://en.wikipedia.org/wiki/Aroostook_County,_Maine)"}
+{"_id":{"$oid":"645c763dabc0f19d5a3d622f"},"name":"Franklin County","state":"ME","fips":"23007","area_sqm":1744.0,"csa":"","pop2020":29456,"more_info":"[More Info](https://en.wikipedia.org/wiki/Franklin_County,_Maine)"}
 {"_id":{"$oid":"645c763dabc0f19d5a3d6259"},"name":"Essex County","state":"MA","fips":"25009","area_sqm":498.0,"csa":"Boston-Cambridge-Newton, MA-NH Metropolitan Statistical Area","pop2020":809829}
 {"_id":{"$oid":"645c763dabc0f19d5a3d6269"},"name":"Berrien County","state":"MI","fips":"26021","area_sqm":1581.0,"csa":"Niles-Benton Harbor, MI Metropolitan Statistical Area","pop2020":154316}
 {"_id":{"$oid":"645c763dabc0f19d5a3d6298"},"name":"Mecosta County","state":"MI","fips":"26107","area_sqm":571.0,"csa":"Big Rapids, MI Micropolitan Statistical Area","pop2020":39714}
@@ -1157,7 +1157,7 @@
 {"_id":{"$oid":"645c763dabc0f19d5a3d621b"},"name":"St. Martin Parish","state":"LA","fips":"22099","area_sqm":817.0,"csa":"Lafayette, LA Metropolitan Statistical Area","pop2020":51767}
 {"_id":{"$oid":"645c763dabc0f19d5a3d621c"},"name":"St. Helena Parish","state":"LA","fips":"22091","area_sqm":409.0,"csa":"Baton Rouge, LA Metropolitan Statistical Area","pop2020":10920}
 {"_id":{"$oid":"645c763dabc0f19d5a3d6224"},"name":"Tangipahoa Parish","state":"LA","fips":"22105","area_sqm":823.0,"csa":"Hammond, LA Metropolitan Statistical Area","pop2020":133157}
-{"_id":{"$oid":"645c763dabc0f19d5a3d6238"},"name":"York County","state":"ME","fips":"23031","area_sqm":1271.0,"csa":"Portland-South Portland, ME Metropolitan Statistical Area","pop2020":211972}
+{"_id":{"$oid":"645c763dabc0f19d5a3d6238"},"name":"York County","state":"ME","fips":"23031","area_sqm":1271.0,"csa":"Portland-South Portland, ME Metropolitan Statistical Area","pop2020":211972,"more_info":"[More Info](https://en.wikipedia.org/wiki/York_County,_Maine)"}
 {"_id":{"$oid":"645c763dabc0f19d5a3d623b"},"name":"Baltimore County","state":"MD","fips":"24005","area_sqm":695.0,"csa":"Baltimore-Columbia-Towson, MD Metropolitan Statistical Area","pop2020":585708}
 {"_id":{"$oid":"645c763dabc0f19d5a3d6249"},"name":"Kent County","state":"MD","fips":"24029","area_sqm":254.0,"csa":"","pop2020":19198}
 {"_id":{"$oid":"645c763dabc0f19d5a3d627d"},"name":"Houghton County","state":"MI","fips":"26061","area_sqm":1502.0,"csa":"Houghton, MI Micropolitan Statistical Area","pop2020":37361}
@@ -1190,7 +1190,7 @@
 {"_id":{"$oid":"645c763dabc0f19d5a3d6212"},"name":"Red River Parish","state":"LA","fips":"22081","area_sqm":402.0,"csa":"","pop2020":7620}
 {"_id":{"$oid":"645c763dabc0f19d5a3d6215"},"name":"Richland Parish","state":"LA","fips":"22083","area_sqm":564.0,"csa":"","pop2020":20043}
 {"_id":{"$oid":"645c763dabc0f19d5a3d6218"},"name":"St. James Parish","state":"LA","fips":"22093","area_sqm":258.0,"csa":"New Orleans-Metairie, LA Metropolitan Statistical Area","pop2020":20192}
-{"_id":{"$oid":"645c763dabc0f19d5a3d6234"},"name":"Penobscot County","state":"ME","fips":"23019","area_sqm":3556.0,"csa":"Bangor, ME Metropolitan Statistical Area","pop2020":152199}
+{"_id":{"$oid":"645c763dabc0f19d5a3d6234"},"name":"Penobscot County","state":"ME","fips":"23019","area_sqm":3556.0,"csa":"Bangor, ME Metropolitan Statistical Area","pop2020":152199,"more_info":"[More Info](https://en.wikipedia.org/wiki/Penobscot_County,_Maine)"}
 {"_id":{"$oid":"645c763dabc0f19d5a3d6239"},"name":"Allegany County","state":"MD","fips":"24001","area_sqm":430.0,"csa":"Cumberland, MD-WV Metropolitan Statistical Area","pop2020":68106}
 {"_id":{"$oid":"645c763dabc0f19d5a3d623d"},"name":"Caroline County","state":"MD","fips":"24011","area_sqm":345.0,"csa":"","pop2020":33293}
 {"_id":{"$oid":"645c763dabc0f19d5a3d6248"},"name":"Prince George's County","state":"MD","fips":"24033","area_sqm":507.0,"csa":"Washington-Arlington-Alexandria, DC-VA-MD-WV Metropolitan Statistical Area","pop2020":967201}
@@ -1216,7 +1216,7 @@
 {"_id":{"$oid":"645c763dabc0f19d5a3d61f4"},"name":"Cameron Parish","state":"LA","fips":"22023","area_sqm":1932.0,"csa":"Lake Charles, LA Metropolitan Statistical Area","pop2020":5617}
 {"_id":{"$oid":"645c763dabc0f19d5a3d6205"},"name":"Lafourche Parish","state":"LA","fips":"22057","area_sqm":1472.0,"csa":"Houma-Thibodaux, LA Metropolitan Statistical Area","pop2020":97557}
 {"_id":{"$oid":"645c763dabc0f19d5a3d620d"},"name":"Jefferson Parish","state":"LA","fips":"22051","area_sqm":642.0,"csa":"New Orleans-Metairie, LA Metropolitan Statistical Area","pop2020":440781}
-{"_id":{"$oid":"645c763dabc0f19d5a3d6237"},"name":"Sagadahoc County","state":"ME","fips":"23023","area_sqm":370.0,"csa":"Portland-South Portland, ME Metropolitan Statistical Area","pop2020":36699}
+{"_id":{"$oid":"645c763dabc0f19d5a3d6237"},"name":"Sagadahoc County","state":"ME","fips":"23023","area_sqm":370.0,"csa":"Portland-South Portland, ME Metropolitan Statistical Area","pop2020":36699,"more_info":"[More Info](https://en.wikipedia.org/wiki/Sagadahoc_County,_Maine)"}
 {"_id":{"$oid":"645c763dabc0f19d5a3d6255"},"name":"Berkshire County","state":"MA","fips":"25003","area_sqm":931.0,"csa":"Pittsfield, MA Metropolitan Statistical Area","pop2020":129026}
 {"_id":{"$oid":"645c763dabc0f19d5a3d6263"},"name":"Alpena County","state":"MI","fips":"26007","area_sqm":1695.0,"csa":"Alpena, MI Micropolitan Statistical Area","pop2020":28907}
 {"_id":{"$oid":"645c763dabc0f19d5a3d626c"},"name":"Calhoun County","state":"MI","fips":"26025","area_sqm":718.0,"csa":"Battle Creek, MI Metropolitan Statistical Area","pop2020":134310}
@@ -1248,7 +1248,7 @@
 {"_id":{"$oid":"645c763dabc0f19d5a3d620e"},"name":"Livingston Parish","state":"LA","fips":"22063","area_sqm":703.0,"csa":"Baton Rouge, LA Metropolitan Statistical Area","pop2020":142282}
 {"_id":{"$oid":"645c763dabc0f19d5a3d621d"},"name":"St. Mary Parish","state":"LA","fips":"22101","area_sqm":612.0,"csa":"Morgan City, LA Micropolitan Statistical Area","pop2020":49406}
 {"_id":{"$oid":"645c763dabc0f19d5a3d6228"},"name":"West Baton Rouge Parish","state":"LA","fips":"22121","area_sqm":203.0,"csa":"Baton Rouge, LA Metropolitan Statistical Area","pop2020":27199}
-{"_id":{"$oid":"645c763dabc0f19d5a3d6231"},"name":"Lincoln County","state":"ME","fips":"23015","area_sqm":700.0,"csa":"","pop2020":35237}
+{"_id":{"$oid":"645c763dabc0f19d5a3d6231"},"name":"Lincoln County","state":"ME","fips":"23015","area_sqm":700.0,"csa":"","pop2020":35237,"more_info":"[More Info](https://en.wikipedia.org/wiki/Lincoln_County,_Maine)"}
 {"_id":{"$oid":"645c763dabc0f19d5a3d6245"},"name":"Frederick County","state":"MD","fips":"24021","area_sqm":540.0,"csa":"Washington-Arlington-Alexandria, DC-VA-MD-WV Metropolitan Statistical Area","pop2020":271717}
 {"_id":{"$oid":"645c763dabc0f19d5a3d625c"},"name":"Norfolk County","state":"MA","fips":"25021","area_sqm":400.0,"csa":"Boston-Cambridge-Newton, MA-NH Metropolitan Statistical Area","pop2020":725981}
 {"_id":{"$oid":"645c763dabc0f19d5a3d6275"},"name":"Bay County","state":"MI","fips":"26017","area_sqm":631.0,"csa":"Bay City, MI Metropolitan Statistical Area","pop2020":103856}
@@ -1280,9 +1280,9 @@
 {"_id":{"$oid":"645c763dabc0f19d5a3d61f8"},"name":"De Soto Parish","state":"LA","fips":"22031","area_sqm":895.0,"csa":"Shreveport-Bossier City, LA Metropolitan Statistical Area","pop2020":26812}
 {"_id":{"$oid":"645c763dabc0f19d5a3d6202"},"name":"Jackson Parish","state":"LA","fips":"22049","area_sqm":580.0,"csa":"","pop2020":15031}
 {"_id":{"$oid":"645c763dabc0f19d5a3d620a"},"name":"Morehouse Parish","state":"LA","fips":"22067","area_sqm":805.0,"csa":"Bastrop, LA Micropolitan Statistical Area","pop2020":25629}
-{"_id":{"$oid":"645c763dabc0f19d5a3d6235"},"name":"Piscataquis County","state":"ME","fips":"23021","area_sqm":4377.0,"csa":"","pop2020":16800}
+{"_id":{"$oid":"645c763dabc0f19d5a3d6235"},"name":"Piscataquis County","state":"ME","fips":"23021","area_sqm":4377.0,"csa":"","pop2020":16800,"more_info":"[More Info](https://en.wikipedia.org/wiki/Piscataquis_County,_Maine)"}
 {"_id":{"$oid":"645c763dabc0f19d5a3d6242"},"name":"Charles County","state":"MD","fips":"24017","area_sqm":418.0,"csa":"Washington-Arlington-Alexandria, DC-VA-MD-WV Metropolitan Statistical Area","pop2020":166617}
-{"_id":{"$oid":"645c763dabc0f19d5a3d6244"},"name":"Washington County","state":"ME","fips":"23029","area_sqm":3255.0,"csa":"","pop2020":31095}
+{"_id":{"$oid":"645c763dabc0f19d5a3d6244"},"name":"Washington County","state":"ME","fips":"23029","area_sqm":3255.0,"csa":"","pop2020":31095,"more_info":"[More Info](https://en.wikipedia.org/wiki/Washington_County,_Maine)"}
 {"_id":{"$oid":"645c763dabc0f19d5a3d6250"},"name":"Wicomico County","state":"MD","fips":"24045","area_sqm":468.0,"csa":"Salisbury, MD-DE Metropolitan Statistical Area","pop2020":103588}
 {"_id":{"$oid":"645c763dabc0f19d5a3d6273"},"name":"Clinton County","state":"MI","fips":"26037","area_sqm":575.0,"csa":"Lansing-East Lansing, MI Metropolitan Statistical Area","pop2020":79128}
 {"_id":{"$oid":"645c763dabc0f19d5a3d627f"},"name":"Gogebic County","state":"MI","fips":"26053","area_sqm":1476.0,"csa":"","pop2020":14380}
@@ -1313,7 +1313,7 @@
 {"_id":{"$oid":"645c763dabc0f19d5a3d61e0"},"name":"Taylor County","state":"KY","fips":"21217","area_sqm":270.0,"csa":"Campbellsville, KY Micropolitan Statistical Area","pop2020":26023}
 {"_id":{"$oid":"645c763dabc0f19d5a3d61e8"},"name":"Todd County","state":"KY","fips":"21219","area_sqm":376.0,"csa":"","pop2020":12243}
 {"_id":{"$oid":"645c763dabc0f19d5a3d61ed"},"name":"Avoyelles Parish","state":"LA","fips":"22009","area_sqm":866.0,"csa":"","pop2020":39693}
-{"_id":{"$oid":"645c763dabc0f19d5a3d622c"},"name":"Androscoggin County","state":"ME","fips":"23001","area_sqm":497.0,"csa":"Lewiston-Auburn, ME Metropolitan Statistical Area","pop2020":111139}
+{"_id":{"$oid":"645c763dabc0f19d5a3d622c"},"name":"Androscoggin County","state":"ME","fips":"23001","area_sqm":497.0,"csa":"Lewiston-Auburn, ME Metropolitan Statistical Area","pop2020":111139,"more_info":"[More Info](https://en.wikipedia.org/wiki/Androscoggin_County,_Maine)"}
 {"_id":{"$oid":"645c763dabc0f19d5a3d6246"},"name":"Garrett County","state":"MD","fips":"24023","area_sqm":667.0,"csa":"","pop2020":28806}
 {"_id":{"$oid":"645c763dabc0f19d5a3d6260"},"name":"Alger County","state":"MI","fips":"26003","area_sqm":5049.0,"csa":"","pop2020":8842}
 {"_id":{"$oid":"645c763dabc0f19d5a3d6264"},"name":"Antrim County","state":"MI","fips":"26009","area_sqm":602.0,"csa":"","pop2020":23431}
@@ -1368,8 +1368,8 @@
 {"_id":{"$oid":"645c763dabc0f19d5a3d61de"},"name":"Rowan County","state":"KY","fips":"21205","area_sqm":281.0,"csa":"","pop2020":24662}
 {"_id":{"$oid":"645c763dabc0f19d5a3d61f0"},"name":"Bossier Parish","state":"LA","fips":"22015","area_sqm":867.0,"csa":"Shreveport-Bossier City, LA Metropolitan Statistical Area","pop2020":128746}
 {"_id":{"$oid":"645c763dabc0f19d5a3d6222"},"name":"Vernon Parish","state":"LA","fips":"22115","area_sqm":1341.0,"csa":"Fort Polk South, LA Micropolitan Statistical Area","pop2020":48750}
-{"_id":{"$oid":"645c763dabc0f19d5a3d6230"},"name":"Knox County","state":"ME","fips":"23013","area_sqm":1142.0,"csa":"","pop2020":40607}
-{"_id":{"$oid":"645c763dabc0f19d5a3d623e"},"name":"Waldo County","state":"ME","fips":"23027","area_sqm":853.0,"csa":"","pop2020":39607}
+{"_id":{"$oid":"645c763dabc0f19d5a3d6230"},"name":"Knox County","state":"ME","fips":"23013","area_sqm":1142.0,"csa":"","pop2020":40607,"more_info":"[More Info](https://en.wikipedia.org/wiki/Knox_County,_Maine)"}
+{"_id":{"$oid":"645c763dabc0f19d5a3d623e"},"name":"Waldo County","state":"ME","fips":"23027","area_sqm":853.0,"csa":"","pop2020":39607,"more_info":"[More Info](https://en.wikipedia.org/wiki/Waldo_County,_Maine)"}
 {"_id":{"$oid":"645c763dabc0f19d5a3d6240"},"name":"Carroll County","state":"MD","fips":"24013","area_sqm":326.0,"csa":"Baltimore-Columbia-Towson, MD Metropolitan Statistical Area","pop2020":172891}
 {"_id":{"$oid":"645c763dabc0f19d5a3d624d"},"name":"Howard County","state":"MD","fips":"24027","area_sqm":527.0,"csa":"Baltimore-Columbia-Towson, MD Metropolitan Statistical Area","pop2020":332317}
 {"_id":{"$oid":"645c763dabc0f19d5a3d6251"},"name":"Baltimore city","state":"MD","fips":"24510"}
@@ -1402,7 +1402,7 @@
 {"_id":{"$oid":"645c763dabc0f19d5a3d61fc"},"name":"Assumption Parish","state":"LA","fips":"22007","area_sqm":364.0,"csa":"Baton Rouge, LA Metropolitan Statistical Area","pop2020":21039}
 {"_id":{"$oid":"645c763dabc0f19d5a3d61fe"},"name":"East Carroll Parish","state":"LA","fips":"22035","area_sqm":442.0,"csa":"","pop2020":7459}
 {"_id":{"$oid":"645c763dabc0f19d5a3d620f"},"name":"Pointe Coupee Parish","state":"LA","fips":"22077","area_sqm":591.0,"csa":"Baton Rouge, LA Metropolitan Statistical Area","pop2020":20758}
-{"_id":{"$oid":"645c763dabc0f19d5a3d6232"},"name":"Hancock County","state":"ME","fips":"23009","area_sqm":2351.0,"csa":"","pop2020":55478}
+{"_id":{"$oid":"645c763dabc0f19d5a3d6232"},"name":"Hancock County","state":"ME","fips":"23009","area_sqm":2351.0,"csa":"","pop2020":55478,"more_info":"[More Info](https://en.wikipedia.org/wiki/Hancock_County,_Maine)"}
 {"_id":{"$oid":"645c763dabc0f19d5a3d6241"},"name":"Cecil County","state":"MD","fips":"24015","area_sqm":452.0,"csa":"Philadelphia-Camden-Wilmington, PA-NJ-DE-MD Metropolitan Statistical Area","pop2020":103725}
 {"_id":{"$oid":"645c763dabc0f19d5a3d6254"},"name":"Bristol County","state":"MA","fips":"25005","area_sqm":556.0,"csa":"Providence-Warwick, RI-MA Metropolitan Statistical Area","pop2020":579200}
 {"_id":{"$oid":"645c763dabc0f19d5a3d6258"},"name":"Washington County","state":"MD","fips":"24043","area_sqm":477.0,"csa":"Hagerstown-Martinsburg, MD-WV Metropolitan Statistical Area","pop2020":154705}

@@ -34,3 +34,4 @@
 {"_id":{"$oid":"64132c9e4f12821944cb9c69"},"cat_code":"LABUS","cat_name":"US Labor Market"}
 {"_id":{"$oid":"643d908fd56d34d2f9924f83"},"cat_code":"CONST","cat_name":"Construction Industry"}
 {"_id":{"$oid":"6470507a541dfb59a105f110"},"cat_code":"RAILR","cat_name":"Railroad Industry"}
+{"_id":{"$oid":"648dc4a3a11032fd66653fbe"},"cat_code":"HMDA","cat_name":"HMDA Data"}
