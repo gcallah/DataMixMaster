@@ -11,6 +11,7 @@ HOVER = 'hover'
 CLICK = 'click'
 HIDDEN = 'hidden'
 IS_KEY_FLD = 'isKeyField'
+MARKDOWN = 'markdown'  # field contains markdown
 
 # Common field names:
 MORE_INFO = 'more_info'
