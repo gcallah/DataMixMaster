@@ -446,6 +446,19 @@ DSRC_COMMON_FLDS = [
         ff.PARAM_TYPE: ff.QUERY_STR,
     },
     {
+        ff.FLD_NM: START_DATE,
+        ff.QSTN: 'What is the start date for this data (YYYY-MM-DD)? (opt.)',
+        ff.OPT: True,
+        ff.PARAM_TYPE: ff.QUERY_STR,
+    },
+    {
+        ff.FLD_NM: END_DATE,
+        ff.QSTN: 'If this data set is not current, you may enter an end date '
+                 + 'for this data (YYYY-MM-DD). (opt.)',
+        ff.OPT: True,
+        ff.PARAM_TYPE: ff.QUERY_STR,
+    },
+    {
         ff.FLD_NM: DOMAIN,
         ff.QSTN: 'Enter the type of data the source contains, if there is '
                  + 'just one data type:',

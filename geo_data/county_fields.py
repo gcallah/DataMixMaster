@@ -44,6 +44,7 @@ COUNTY_FIELDS = {
     MORE_INFO: {
         DISP_NAME: 'More info',
         DESCR: 'A link to more on this county.',
+        cflds.MARKDOWN: 1,
     },
 }
 
