@@ -71,17 +71,17 @@ def get_aggr_flds():
     return aggr_flds
 
 
-def fetch_aggrs(flds: list, states: list = None) -> list:
+def fetch_aggrs(flds: list, states: list = None, nation: bool = False) -> list:
     """
     More geo specs coming!
     We are taking out the national filter for the moment.
     """
     dbc.connectDB()
     proj_flds = []
-    filters = []
+    docs = []
+    states_docs = []
+    national_docs = []
 
-    states_filter = {fldsd.STATE: {'$exists': False}}
-    # national_filter = {fldsd.COUNTRY: {'$exists': False}}
     if (len(flds) > 0):
         proj_flds = [fldsd.STATE, fldsd.YEAR, fldsd.COUNTRY]
         for field in flds:
@@ -89,17 +89,24 @@ def fetch_aggrs(flds: list, states: list = None) -> list:
 
     if (states is not None and len(states) > 0):
         states_filter = dbc.create_in_filter(fldsd.STATE, states)
+        print(f'{states_filter=}')
+        states_docs = dbc.select(db_nm=dbc.HMDA_DB, collect_nm=AGGR_COLLECTION,
+                                 filters=states_filter,
+                                 proj=proj_flds, no_id=True)
 
-    # if (nation == 'true' or nation is True):
-    #     national_filter = dbc.create_exists_filter(fldsd.COUNTRY,
-    #                                                predicate=nation)
+    # NOTE: Nation search must be done seperately in order to control the
+    # order in which values are returned
+    if (nation == 'true' or nation is True):
+        nation_filter = dbc.create_exists_filter(fldsd.COUNTRY,
+                                                 predicate=nation)
+        print(f'{nation_filter=}')
+        national_docs = dbc.select(db_nm=dbc.HMDA_DB,
+                                   collect_nm=AGGR_COLLECTION,
+                                   filters=nation_filter,
+                                   proj=proj_flds, no_id=True)
 
-    # filters = dbc.create_or_filter(national_filter, states_filter)
-    filters = states_filter
-    print(f'{filters=}')
-    return dbc.select(db_nm=dbc.HMDA_DB, collect_nm=AGGR_COLLECTION,
-                      filters=filters,
-                      proj=proj_flds, no_id=True)
+    docs = national_docs + states_docs
+    return docs
 
 
 def main():

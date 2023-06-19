@@ -35,12 +35,12 @@ AGGR_FORM_FLDS = [
         ff.PARAM_TYPE: ff.QUERY_STR,
         ff.DEFAULT: ff.ALL,
     },
-    # {
-    #     ff.FLD_NM: NATIONAL,
-    #     ff.QSTN: 'Do you want to include national aggregates?',
-    #     ff.CHOICES: ff.BOOL_CHOICES,
-    #     ff.PARAM_TYPE: ff.QUERY_STR,
-    # },
+    {
+        ff.FLD_NM: NATIONAL,
+        ff.QSTN: 'Do you want to include national aggregates?',
+        ff.CHOICES: ff.BOOL_CHOICES,
+        ff.PARAM_TYPE: ff.QUERY_STR,
+    },
     {
         ff.FLD_NM: STATES,
         ff.QSTN: 'Which states do you want to include?',
