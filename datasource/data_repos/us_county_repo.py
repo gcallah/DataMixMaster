@@ -103,6 +103,7 @@ def get_county_choices():
 
 
 def fetch_counties_by_state(state):
+    load_if_needed()
     return counties.get_counties_by_state(state)
 
 

@@ -53,6 +53,11 @@ def clear_repos():
     states = None
 
 
+def load_if_needed():
+    if not states:
+        load_repos()
+
+
 def repos_are_loaded():
     if not states:
         return False
@@ -61,23 +66,27 @@ def repos_are_loaded():
 
 
 def state_exists(state_abbrev):
-    if not states:
-        load_repos()
+    load_if_needed()
     return state_abbrev in states
 
 
 def fetch_states(fmt=DICT):
-    if not states:
-        load_repos()
+    load_if_needed()
     if fmt == DICT:
         return states.fetch_dict()
     elif fmt == LIST:
         return states.fetch_list()
 
 
+def get_state_nm(state: str):
+    states = fetch_states()
+    return states.get(state, None)
+
+
 def main():
     print("Interactive test of state repo load.")
     print(f'{fetch_states()=}')
+    print(f'{get_state_nm("CT")=}')
 
 
 if __name__ == '__main__':
