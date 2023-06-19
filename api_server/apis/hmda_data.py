@@ -65,7 +65,7 @@ class HMDAAggrList(Resource):
         split_list(args, aqf.FIELDS)
         split_list(args, aqf.STATES)
         aggrs = aq.fetch_aggrs(args.get(aqf.FIELDS, []),
-                               # nation=args.get(aqf.NATIONAL, False),
+                               nation=args.get(aqf.NATIONAL, False),
                                states=args.get(aqf.STATES, []))
 
         if aggrs is None:
