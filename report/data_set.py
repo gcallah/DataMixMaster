@@ -790,7 +790,8 @@ def dset_from_raw_data(api_id, api_info, api_data):
     try:
         dframe = prsp.extract_df(api_id, api_info, api_data)
     except Exception as e:
-        raise ValueError(f'Unable to extract df for {api_id=}; {str(e)}')
+        raise ValueError(f'Unable to extract dataframe for {api_id=};'
+                         f'{str(e)}')
     try:
         if api_info.get(API_COLS):
             drop_cols(api_info, dframe)
