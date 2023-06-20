@@ -56,6 +56,7 @@
 
 - Imported MSAs to DB and built MSA browser.
 - Enabled links from HMDA listings to county and MSA info.
+- Created "More Info" feature; used in counties, MSAs coming.
 
 ### Kris
 - Set up LTV Average APIs
