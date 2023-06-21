@@ -104,6 +104,8 @@ TEST_RACE = ASIAN
 LTV_0_DESCR = 'Under 65%'
 LTV_SAMPLE_VALUE = 67.45
 
+NA = 'NA'
+
 HMDA_FIELDS = {
     YEAR: {
         DISP_NAME: 'Year',

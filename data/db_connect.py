@@ -297,6 +297,14 @@ def select(db_nm, collect_nm, filters={}, sort=NO_SORT, sort_fld='_id',
     return selected_docs
 
 
+def count_documents(db_nm, collect_nm, filters={}):
+    """
+    Counts the documents in a collection, with an optional filter applied.
+    """
+    print(filters)
+    return client[db_nm][collect_nm].count_documents(filter=filters)
+
+
 def rename(db_nm: str, collect_nm: str, nm_map: dict):
     """
     Renames specified fields on all documents in a collection.

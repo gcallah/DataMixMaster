@@ -19,8 +19,8 @@ def create_filter(field, length):
     insert javascript, since this would be significantly more complicated
     if written with mongodb conditionals
     '''
-    return (f"(typeof(this['{field}']) == 'string' && (this['{field}'] == 'NA'"
-            f" || this['{field}'].length == {length}))")
+    return (f"(typeof(this['{field}']) == 'string' && (this['{field}'] == "
+            f"'{fldsd.NA}'|| this['{field}'].length == {length}))")
 
 
 def codes_are_correct(state, year):
@@ -33,16 +33,16 @@ def codes_are_correct(state, year):
     print(f'Verifying county_code, msa_md, and census_tract for {state}'
           f' in the year {year}')
     fltrs = {fldsd.YEAR: year}
-    full_count = len(dbc.select(db_nm=dbc.HMDA_DB, collect_nm=state,
-                     filters=fltrs, limit=LIMIT))
+    full_count = dbc.count_documents(db_nm=dbc.HMDA_DB, collect_nm=state,
+                                     filters=fltrs)
 
     where_field = create_filter(fldsd.COUNTY, fldsd.COUNTY_LEN)
     where_field += " && " + create_filter(fldsd.MSA_MD, fldsd.MSA_MD_LEN)
     where_field += " && " + create_filter(fldsd.CENSUS_TRACT,
                                           fldsd.CENSUS_TRACT_LEN)
     fltrs['$where'] = where_field
-    filter_count = len(dbc.select(db_nm=dbc.HMDA_DB, collect_nm=state,
-                       filters=fltrs, limit=LIMIT))
+    filter_count = len(list(dbc.select_cursor(db_nm=dbc.HMDA_DB,
+                            collect_nm=state, filters=fltrs, limit=LIMIT)))
 
     count = full_count - filter_count
     if (count == 0):
@@ -67,21 +67,21 @@ def inc_div_ami_calcd(state, year):
           f' calculated for {state} in {year}.')
 
     base_fltr = {fldsd.YEAR: year}
-    num_docs = len(dbc.select(db_nm=dbc.HMDA_DB, collect_nm=state,
-                              filters=base_fltr, limit=LIMIT))
+    num_docs = dbc.count_documents(db_nm=dbc.HMDA_DB, collect_nm=state,
+                                   filters=base_fltr)
     print(f'Total number of mortgages: {num_docs}')
 
     tot_fltr = {fldsd.YEAR: year}
-    tot_fltr[fldsd.INC_DIV_AMI] = {'$ne': 'NA', '$type': 'number'}
+    tot_fltr[fldsd.INC_DIV_AMI] = {'$ne': fldsd.NA, '$type': 'number'}
 
-    tot_count = len(dbc.select(db_nm=dbc.HMDA_DB, collect_nm=state,
-                               filters=tot_fltr, limit=LIMIT))
+    tot_count = dbc.count_documents(db_nm=dbc.HMDA_DB, collect_nm=state,
+                                    filters=tot_fltr)
     print(f'Number of calculations completed: {tot_count}')
 
     ne_fltr = {fldsd.YEAR: year}
-    ne_fltr['$or'] = [{'county_code': 'NA'}, {'income': 'NA'}]
-    ne_count = len(dbc.select(db_nm=dbc.HMDA_DB, collect_nm=state,
-                              filters=ne_fltr, limit=LIMIT))
+    ne_fltr['$or'] = [{'county_code': fldsd.NA}, {'income': fldsd.NA}]
+    ne_count = dbc.count_documents(db_nm=dbc.HMDA_DB, collect_nm=state,
+                                   filters=ne_fltr)
     print(f'Number of mortgages which cannot be calculated: {ne_count}')
 
     diff = num_docs - (ne_count + tot_count)
@@ -106,7 +106,7 @@ def main():
     year = int(year)
 
     codes_are_correct(state, year)
-    # inc_div_ami_calcd(state, year)
+    inc_div_ami_calcd(state, year)
 
 
 if __name__ == '__main__':
