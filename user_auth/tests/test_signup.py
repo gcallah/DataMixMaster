@@ -5,7 +5,7 @@ import pytest
 
 from user_auth.signup import signup
 from user_auth.tests.helpers import gen_email
-import data.users as usr
+import user_data.users as usr
 
 
 def test_signup():

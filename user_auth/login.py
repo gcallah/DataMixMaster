@@ -5,7 +5,7 @@ Contains login methods.
 from user_auth.auth_key import set_auth_key
 from user_auth.password import correct_pw
 
-import data.users as usr
+import user_data.users as usr
 
 
 def login(email, password):

@@ -12,7 +12,7 @@ import werkzeug.exceptions as wz
 
 import common.api_common as acmn
 
-import data.users as usr
+import user_data.users as usr
 import user_auth as ua
 
 from api_server.consts import (

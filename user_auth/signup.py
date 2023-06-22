@@ -2,7 +2,7 @@ from user_auth.login import login
 import user_auth.password as pwd
 import user_auth.utils as utils
 
-import data.users as usr
+import user_data.users as usr
 
 
 def signup(email: str,

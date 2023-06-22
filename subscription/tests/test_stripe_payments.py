@@ -5,7 +5,7 @@ import unittest.mock as mock
 import pytest
 
 import subscription.stripe_payments as sp
-import data.users as usr
+import user_data.users as usr
 
 
 TEST_CHECKOUT_URL = ''

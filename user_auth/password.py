@@ -9,7 +9,7 @@ import uuid
 import user_auth.utils as utl
 from user_auth.settings import PW_RESET_TOK_TTL
 
-import data.users as usr
+import user_data.users as usr
 
 import emailer.pw_reset as pwr
 

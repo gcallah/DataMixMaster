@@ -8,7 +8,7 @@ import random
 import pytest
 
 import data.db_connect as dbc
-import data.users as usr
+import user_data.users as usr
 
 # email for the a_user fixture:
 A_USERS_EMAIL = 'test1729@koukoudata.com'

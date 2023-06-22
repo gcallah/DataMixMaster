@@ -1,0 +1,9 @@
+{"_id":{"$oid":"64927f03e556d34608d3c3e2"},"code":"NEWENG","name":"New England","region":"NE"}
+{"_id":{"$oid":"64927f26e556d34608d3c3e3"},"code":"MIDATL","name":"Middle Atlantic","region":"NE"}
+{"_id":{"$oid":"64927f57e556d34608d3c3e4"},"code":"ENCENT","name":"East North Central","region":"MW"}
+{"_id":{"$oid":"64927fb5e556d34608d3c3e5"},"code":"WNCENT","name":"West North Central","region":"MW"}
+{"_id":{"$oid":"64928023e556d34608d3c3e6"},"code":"SOUATL","name":"South Atlantic","region":"SO"}
+{"_id":{"$oid":"64928048e556d34608d3c3e7"},"code":"ESCENT","name":"East South Central","region":"SO"}
+{"_id":{"$oid":"6492809fe556d34608d3c3e8"},"code":"WSCENT","name":"West South Central","region":"SO"}
+{"_id":{"$oid":"649280dde556d34608d3c3e9"},"code":"MOUNTN","name":"Mountain","region":"WE"}
+{"_id":{"$oid":"649280ffe556d34608d3c3ea"},"code":"PACIFC","name":"Pacific","region":"WE"}

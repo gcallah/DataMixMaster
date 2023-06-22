@@ -27,7 +27,8 @@ MORE_INFO_VAL = 'More Info'
 
 def fix_county_nm(county_nm):
     # 'Parish' to run Louisiana.
-    if not county_nm.endswith('Parish'):
+    # if not county_nm.endswith('Parish'):
+    if not county_nm.endswith('County'):
         return None
     else:
         return county_nm.replace(' ', '_')
