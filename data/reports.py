@@ -128,12 +128,16 @@ def fetch_rpts_by(fld_nm: str, val: str):
     return rpt_list
 
 
-def fetch_rpts_by_user(user_id: str):
-    return fetch_rpts_by(USER, user_id)
-
-
 def fetch_rpts_by_edit_grp(edit_grp: str):
     return fetch_rpts_by(EDIT_GRP, edit_grp)
+
+
+def fetch_rpts_by_user(user_id: str):
+    edit_grp = usr.get_users_edit_grp(user_id)
+    if edit_grp:
+        return fetch_rpts_by_edit_grp(edit_grp)
+    else:
+        return fetch_rpts_by(USER, user_id)
 
 
 def get_rpt_sections(rpt):

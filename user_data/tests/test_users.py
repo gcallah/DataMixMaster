@@ -55,6 +55,11 @@ def some_logins():
     usr.add_login(A_USERS_EMAIL, date=LAST_LOGIN_DATE)
 
 
+def test_get_users_edit_grp(a_user):
+    edit_grp = usr.get_users_edit_grp(A_USERS_EMAIL)
+    assert edit_grp == usr.TEST_EDIT_GRP
+
+
 def test_list_users(a_user):
     users = usr.list_users()
     assert isinstance(users, list)

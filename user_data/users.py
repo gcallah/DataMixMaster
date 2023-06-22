@@ -10,6 +10,9 @@ import common.validators as vld
 
 import data.db_connect as dbc
 
+from user_data.edit_groups import EDIT_GRP_FLD, TEST_NAME
+
+TEST_EDIT_GRP = TEST_NAME
 
 SUCCESS = 0
 
@@ -77,6 +80,7 @@ def create_user(email: str, firstname: str, lastname: str,
     else:
         return dbc.insert_doc(db_nm, USER_COLLECT,
                               {EMAIL: email,
+                               EDIT_GRP_FLD: TEST_EDIT_GRP,
                                FIRST_NM: firstname,
                                LAST_NM: lastname,
                                PASSWD: passwd,
@@ -124,6 +128,14 @@ def get_user_key(user_id: str):
         return user.get(KEY, None)
     else:
         return None
+
+
+def get_users_edit_grp(user_id: str):
+    edit_grp = None
+    user = fetch_user(user_id)
+    if user:
+        edit_grp = user.get(EDIT_GRP_FLD, None)
+    return edit_grp
 
 
 def add_login(user_id: str, date=None):
