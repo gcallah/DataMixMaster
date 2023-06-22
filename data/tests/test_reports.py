@@ -17,6 +17,7 @@ import data.rpt_dest as rd
 # adding the user in the test.
 BAD_USER = 'fuzzygroup@gmail.com'
 GOOD_USER = 'george123@mac.com'
+GOOD_GRP = 'DMM'
 TEST_QRY_PARAMS = 'api_ids=200'
 OTIOSE = 'otiose'
 BAD_ID = '0' * dbc.DB_ID_LEN
@@ -36,6 +37,7 @@ TEST_RPT = {
     rpts.QRY_PARAMS: TEST_QRY_PARAMS,
     rpts.RPT_TITLE: TEST_TITLE,
     rpts.USER: GOOD_USER,
+    rpts.EDIT_GRP: GOOD_GRP,
     rpts.CREATE_DATE: '2022/10/10',
     rpts.EXPIRE_DATE: None,
     rpts.SECTIONS: deepcopy(SAMPLE_SECTS),
@@ -296,3 +298,22 @@ def test_create_sections(sample_sects):
 def test_fetch_rpts_by_user(a_rpt):
     ret = rpts.fetch_rpts_by_user(GOOD_USER)
     assert isinstance(ret, list)
+    assert len(ret) > 0
+
+
+def test_fetch_rpts_by_no_user():
+    ret = rpts.fetch_rpts_by_user(BAD_USER)
+    assert isinstance(ret, list)
+    assert len(ret) == 0
+
+
+def test_fetch_rpts_by_edit_grp(a_rpt):
+    ret = rpts.fetch_rpts_by_edit_grp(GOOD_GRP)
+    assert isinstance(ret, list)
+    assert len(ret) > 0
+
+
+def test_fetch_rpts_by_no_edit_grp():
+    ret = rpts.fetch_rpts_by_user('Not a group')
+    assert isinstance(ret, list)
+    assert len(ret) == 0

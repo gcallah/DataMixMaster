@@ -9,6 +9,8 @@ import data.db_connect as dbc
 import data.rpt_dest as rd
 import user_data as usr
 
+EDIT_GRP = usr.EDIT_GRP_FLD
+
 RPT_COLLECT = 'reports'
 RPT_ID = '_id'
 RPT_TEXT = 'rpt_text'
@@ -74,7 +76,7 @@ def create_rpt(qry_params: str, user: str, sections: list,
         else:
             edit_grp_nm = usr.get_users_edit_group(user)
             if edit_grp_nm is not None:
-                rpt[usr.EDIT_GROUP_FLD] = edit_grp_nm
+                rpt[EDIT_GRP] = edit_grp_nm
             rpt[rd.DEST_NM] = rpt_dest
             # And we update, not insert, cause we want only one
             # of these! But set `upsert = True` in case it is the first
@@ -115,16 +117,23 @@ def fetch_rpt(rpt_key: str):
         return dbc.fetch_by_id(db_nm, RPT_COLLECT, rpt_key)
 
 
-def fetch_rpts_by_user(user_id: str):
+def fetch_rpts_by(fld_nm: str, val: str):
     db_nm = dbc.setup_connection(dbc.API_DB)
     rpt_list = []
-    rpts = dbc.select(db_nm, RPT_COLLECT, {USER: user_id})
+    rpts = dbc.select(db_nm, RPT_COLLECT, {fld_nm: val})
     for rpt in rpts:
         # Don't return reports with missing or empty titles.
         if RPT_TITLE in rpt and rpt[RPT_TITLE]:
-            rpt[RPT_ID] = rpt[RPT_ID]
             rpt_list.append(rpt)
     return rpt_list
+
+
+def fetch_rpts_by_user(user_id: str):
+    return fetch_rpts_by(USER, user_id)
+
+
+def fetch_rpts_by_edit_grp(edit_grp: str):
+    return fetch_rpts_by(EDIT_GRP, edit_grp)
 
 
 def get_rpt_sections(rpt):
