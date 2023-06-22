@@ -1,0 +1,4 @@
+{"_id":{"$oid":"6492835fe556d34608d3c3eb"},"code":"NE","name":"Northeast"}
+{"_id":{"$oid":"64928373e556d34608d3c3ec"},"code":"MW","name":"Midwest"}
+{"_id":{"$oid":"64928385e556d34608d3c3ed"},"code":"SO","name":"South"}
+{"_id":{"$oid":"64928392e556d34608d3c3ee"},"code":"WE","name":"West"}
