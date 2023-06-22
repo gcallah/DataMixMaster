@@ -3,10 +3,11 @@ Handles stored reports.
 """
 import common.api_common as acmn
 import common.time_fmts as tfmt
+from common.api_consts import NAME
 
 import data.db_connect as dbc
 import data.rpt_dest as rd
-import data.users as usr
+import user_data.users as usr
 
 RPT_COLLECT = 'reports'
 RPT_ID = '_id'
@@ -161,7 +162,6 @@ The class RptSections will deal with recording the order and selection status
 of the various sections of a report (e.g., graph, data, stats, etc.).
 """
 
-NAME = 'name'
 TEXT = 'text'
 ENABLED = 'enabled'
 MAND_FLDS = [NAME, TEXT, ENABLED]

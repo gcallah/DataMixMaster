@@ -3,7 +3,7 @@ Authorization key methods.
 """
 import uuid
 
-import data.users as usr
+import user_data.users as usr
 
 from user_auth.settings import AUTH_KEY_TTL
 import user_auth.utils as utl

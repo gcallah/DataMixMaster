@@ -2,7 +2,7 @@ import pytest
 import user_auth.tests.helpers as thlp
 
 from user_auth.signup import signup
-import data.users as usr
+import user_data.users as usr
 
 
 @pytest.fixture(scope='function')

@@ -28,4 +28,4 @@ for collection in ${UserCollections[@]}; do
     $EXP --collection=$collection --db=userDB --out=$BKUP_DIR/$collection.json $CONNECT_STR --username $USER --password $MONGO_PASSWD
 done
 
-cd $DATA_DIR; git commit $BKUP_DIR/*.json -m "Mongo DB backup"; git pull origin master; git push origin master
+cd $DATA_DIR; git add $BKUP_DIR/*.json; git commit $BKUP_DIR/*.json -m "Mongo DB backup"; git pull origin master; git push origin master

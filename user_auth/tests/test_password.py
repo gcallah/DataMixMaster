@@ -7,7 +7,7 @@ from unittest import mock
 
 import pytest
 
-import data.users as usr
+import user_data.users as usr
 
 import user_auth.password as pwd
 from user_auth.tests.helpers import gen_email, create_test_user, TEST_PW

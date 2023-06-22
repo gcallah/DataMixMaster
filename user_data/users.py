@@ -2,11 +2,10 @@
 This is our interface to our user data.
 AT PRESENT, the user's id is their email.
 We should not assume that is true forever!
-Thus, we are cutting over from calling the ID
+Thus, we should cut over from calling the ID
 field `email` to calling it `user_id`.
-Also, the repeated calls to `update_fld` should
-be replaced by a single call to `update_doc`.
 """
+from common.api_consts import NAME
 import common.time_fmts as tfmt
 import common.validators as vld
 
@@ -16,7 +15,9 @@ import data.db_connect as dbc
 SUCCESS = 0
 
 USER_COLLECT = 'users'
+USERS = 'users'
 LOGIN_COLLECT = 'logins'
+EDIT_GRP_COLLECT = 'edit_groups'
 FIRST_NM = 'first_name'
 LAST_NM = 'last_name'
 EMAIL = 'email'
@@ -289,6 +290,13 @@ def update_pay_prov_user_id(sid: str, pay_prov_user_id: str):
     )
 
 
+def fetch_edit_group(name: str):
+    db_nm = dbc.setup_connection(dbc.USER_DB)
+    edit_group = dbc.fetch_one(db_nm, EDIT_GRP_COLLECT,
+                               filters={NAME: name})
+    return edit_group
+
+
 TEST_EMAIL = 'test_user@koukoudata.com'
 TEST_PAY_PROV_SID = 'test pay prov sid'
 
@@ -325,3 +333,12 @@ def create_test_user_with_pay_prov_sid(sid=TEST_PAY_PROV_SID):
         PAY_PROV_SID,
         sid,
     )
+
+
+def main():
+    edit_grp = fetch_edit_group('SFA')
+    print(edit_grp)
+
+
+if __name__ == "__main__":
+    main()

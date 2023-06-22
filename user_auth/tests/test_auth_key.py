@@ -11,7 +11,7 @@ from unittest import mock
 
 import pytest
 
-import data.users as usr
+import user_data.users as usr
 
 import user_auth.auth_key as akey
 from user_auth.settings import AUTH_KEY_TTL

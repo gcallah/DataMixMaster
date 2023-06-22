@@ -11,13 +11,13 @@ STATE_DOESNT_EXIST = -2
 STATE_DB = dbc.GEO_DB
 STATE_COLLECT = 'states'
 STATE_ABBREV = 'abbrevation'
-FIPS_CODE = 'fips_code'
+FIPS = 'fips'
 STATE_NM = 'name'
 
 TEST_STATE = {
     STATE_ABBREV: 'XY',
     STATE_NM: 'Xanadu',
-    FIPS_CODE: '99',
+    FIPS: '99',
 }
 
 

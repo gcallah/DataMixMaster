@@ -96,7 +96,7 @@ def test_is_not_valid_editor(a_rpt):
     assert not rpts.is_valid_editor(a_rpt, BAD_USER)
 
 
-@patch('data.users.user_exists', return_value=True)
+@patch('user_data.users.user_exists', return_value=True)
 def test_get_rpt_fields(mock_user_exists, sample_sects):
     ret = rpts._get_rpt_fields('api_ids=201', GOOD_USER, sample_sects,
                               TEST_TITLE)
@@ -133,7 +133,7 @@ def test_create_rpt_bad_rpt_dest(sample_sects):
                         rpt_dest='An invalid report destination!')
 
 
-@patch('data.users.user_exists', return_value=True)
+@patch('user_data.users.user_exists', return_value=True)
 @patch('data.rpt_dest.is_valid_user', return_value=True)
 def test_create_rpt(mock_user_exists, mock_is_valid_user, sample_sects):
     ret = rpts.create_rpt(TEST_QRY_PARAMS, GOOD_USER, sample_sects,
@@ -144,7 +144,7 @@ def test_create_rpt(mock_user_exists, mock_is_valid_user, sample_sects):
                 filters={rpts.QRY_PARAMS: TEST_RPT[rpts.QRY_PARAMS]})
 
 
-@patch('data.users.user_exists', return_value=True)
+@patch('user_data.users.user_exists', return_value=True)
 @patch('data.rpt_dest.is_valid_user', return_value=True)
 def test_update_rpt(mock_user_exists, mock_is_valid_user, a_rpt, sample_sects):
     """
@@ -164,7 +164,7 @@ def test_is_section_in_rpt(a_rpt):
     assert rpts.is_section_in_rpt(rpt, rpts.GRAPH)
 
 
-@patch('data.users.user_exists', return_value=True)
+@patch('user_data.users.user_exists', return_value=True)
 def test_create_rpt_otiose_section(mock_user_exists):
     """
     Test we don't store sections that aren't valid.
@@ -187,7 +187,7 @@ def test_create_rpt_w_bad_dest(mock_rpt_dest_exists, sample_sects):
                         TEST_TITLE, rpt_dest=dest)
 
 
-@patch('data.users.user_exists', return_value=True)
+@patch('user_data.users.user_exists', return_value=True)
 @patch('data.rpt_dest.rpt_dest_exists', return_value=True)
 @patch('data.rpt_dest.fetch_rpt_dest', return_value={rd.AUTH_USERS: []})
 def test_create_rpt_w_bad_user(mock_user_exists, mock_rpt_dest_exists,
@@ -200,7 +200,7 @@ def test_create_rpt_w_bad_user(mock_user_exists, mock_rpt_dest_exists,
                        )
 
 
-@patch('data.users.user_exists', return_value=True)
+@patch('user_data.users.user_exists', return_value=True)
 @patch('data.rpt_dest.rpt_dest_exists', return_value=True)
 @patch('data.rpt_dest.fetch_rpt_dest', return_value={rd.AUTH_USERS: [GOOD_USER]})
 @patch('data.rpt_dest.is_valid_user', return_value=True)

@@ -5,7 +5,7 @@ import random
 import string
 
 from user_auth.signup import signup
-import data.users as mdb_usr
+import user_data.users as mdb_usr
 
 TEST_PW = 'password'
 RAND_STR_LENGTH = 6
