@@ -7,7 +7,7 @@ from common.api_consts import NAME
 
 import data.db_connect as dbc
 import data.rpt_dest as rd
-import user_data.users as usr
+import user_data as usr
 
 RPT_COLLECT = 'reports'
 RPT_ID = '_id'
@@ -72,6 +72,9 @@ def create_rpt(qry_params: str, user: str, sections: list,
             raise PermissionError(f'{user} does not have permission '
                                   + 'to save {rpt_dest}')
         else:
+            edit_grp_nm = usr.get_users_edit_group(user)
+            if edit_grp_nm is not None:
+                rpt[usr.EDIT_GROUP_FLD] = edit_grp_nm
             rpt[rd.DEST_NM] = rpt_dest
             # And we update, not insert, cause we want only one
             # of these! But set `upsert = True` in case it is the first

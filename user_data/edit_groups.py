@@ -6,6 +6,7 @@ import data.db_connect as dbc
 
 EDIT_GRP_DB = dbc.USER_DB
 EDIT_GRP_COLLECT = 'edit_groups'
+EDIT_GRP_FLD = 'edit_group'
 USERS = 'users'
 
 TEST_NAME = 'test_name'
