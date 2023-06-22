@@ -1,0 +1,26 @@
+import pytest
+
+import user_data.edit_groups as egrp
+
+
+@pytest.fixture(scope='function')
+def edit_grp():
+    egrp.add_edit_grp(egrp.TEST_EDIT_GROUP)
+    yield
+    egrp.del_edit_grp(egrp.TEST_NAME)
+
+
+def test_fetch_edit_group(edit_grp):
+    grp = egrp.fetch_edit_group(egrp.TEST_NAME)
+    assert isinstance(grp, dict)
+    assert grp[egrp.NAME] == egrp.TEST_NAME
+
+
+def test_fetch_edit_group_not_there():
+    assert egrp.fetch_edit_group(egrp.TEST_NAME) is None
+
+
+def test_fetch_edit_group_users(edit_grp):
+    users = egrp.fetch_edit_group_users(egrp.TEST_NAME)
+    assert isinstance(users, list)
+    assert users == egrp.TEST_USERS
