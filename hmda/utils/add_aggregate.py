@@ -17,11 +17,14 @@ def add_aggr_fld(states):
         PIPELINE = [{"$match": {field: {'$ne': {"$type": "string"},
                      '$lt': 150}}},
                     {'$group': {'_id': (f'${fldsd.YEAR}'),
-                     (field_name): {'$avg': f'${field}'}}}]
+                        (field_name): {'$avg': f'${field}'}}},
+                    {'$set':{field_name:{'$round':[f'${field_name}', 2]}}}]
 
         docs = dbc.aggregate(db_nm=dbc.HMDA_DB,
                              collect_nm=state,
                              pipeline=PIPELINE)
+        print(docs)
+
         for doc in docs:
             year = doc['_id']
             filters = {fldsd.YEAR: year, fldsd.STATE: state}
@@ -81,10 +84,10 @@ def add_aggr_api(states):
 
 
 def main():
-    # STATE_CODES = st.fetch_state_codes()
-    # add_aggr_fld(states=STATE_CODES)
+    STATE_CODES = st.fetch_state_codes()
+    add_aggr_fld(STATE_CODES)
     STATES = st.fetch_states()
-    add_aggr_api(states=STATES)
+    add_aggr_api(STATES)
 
 
 if __name__ == '__main__':
