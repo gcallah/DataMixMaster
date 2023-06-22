@@ -301,7 +301,6 @@ def count_documents(db_nm, collect_nm, filters={}):
     """
     Counts the documents in a collection, with an optional filter applied.
     """
-    print(filters)
     return client[db_nm][collect_nm].count_documents(filter=filters)
 
 

@@ -5,6 +5,8 @@ import hmda.aggr_query as agq
 import data.states as st
 import data.apis as apis
 
+COUNT = 'count'
+
 
 def add_aggr_fld(states):
     dbc.connectDB()
@@ -12,26 +14,52 @@ def add_aggr_fld(states):
     field = fldsd.LTV
     field_name = field + "_average"
 
+    national_data = {2018: [], 2019: [], 2020: [], 2021: []}
+
     for state in states:
         print(f'Creating aggregate for: {state}')
         PIPELINE = [{"$match": {field: {'$ne': {"$type": "string"},
                      '$lt': 150}}},
                     {'$group': {'_id': (f'${fldsd.YEAR}'),
-                        (field_name): {'$avg': f'${field}'}}},
-                    {'$set':{field_name:{'$round':[f'${field_name}', 2]}}}]
+                     (field_name): {'$avg': f'${field}'},
+                      COUNT: {'$sum': 1}
+                        }},
+                    {'$set': {field_name: {'$round': [f'${field_name}', 2]}}}]
 
         docs = dbc.aggregate(db_nm=dbc.HMDA_DB,
                              collect_nm=state,
                              pipeline=PIPELINE)
-        print(docs)
 
         for doc in docs:
+            national_data[doc['_id']].append(doc)
             year = doc['_id']
             filters = {fldsd.YEAR: year, fldsd.STATE: state}
             dbc.update_fld(db_nm=dbc.HMDA_DB,
                            collect_nm=agq.AGGR_COLLECTION,
                            fld_nm=field_name,
                            filters=filters, fld_val=doc[field_name])
+
+    # For average aggregates, we keep track of each average for state and
+    # year, as well as the number of mortgages used to calculate it. Then
+    # once all the states are done running, we use those values to calculate
+    # the national aggregate manually
+
+    for year in fldsd.YEARS:
+        dividend = 0
+        divisor = 0
+        for doc in national_data[year]:
+            doc_count = doc[COUNT]
+            divisor += doc_count
+            dividend += doc[field_name]*doc_count
+        national_average = round((dividend/divisor), 2)
+        print(f'In the year {year}, {national_average=}')
+
+        filters = {fldsd.YEAR: year, fldsd.COUNTRY: 'USA'}
+        dbc.update_fld(db_nm=dbc.HMDA_DB,
+                       collect_nm=agq.AGGR_COLLECTION,
+                       fld_nm=field_name,
+                       filters=filters, fld_val=national_average)
+
     return True
 
 
@@ -60,7 +88,7 @@ def add_aggr_api(states):
                 'activity_year': {'rename': 'Year'},
                 'state_code': {'drop': True}
               },
-              'APIsubset': {'KouKou': 1, 'SFA': 1, 'Africa': 0, 'Test': 0},
+              'APIsubset': {'KouKou': 0, 'SFA': 1, 'Africa': 0, 'Test': 0},
               'dtype': 'time series',
               'format': 'json',
               'col_hdr_path': ['Mortgage Aggregates'],
