@@ -96,7 +96,8 @@ def fetch_aggrs(flds: list, states: list = None, nation: bool = False) -> list:
 
     # NOTE: Nation search must be done seperately in order to control the
     # order in which values are returned
-    if (nation == 'true' or nation is True):
+
+    if (nation == 'True' or nation == 'true' or nation is True):
         nation_filter = dbc.create_exists_filter(fldsd.COUNTRY,
                                                  predicate=nation)
         print(f'{nation_filter=}')
