@@ -13,6 +13,7 @@ import werkzeug.exceptions as wz
 import common.api_common as acmn
 
 import user_data.users as usr
+import user_data.edit_groups as egrp
 import user_auth as ua
 
 from api_server.consts import (
@@ -44,6 +45,8 @@ RESET_PW = 'reset_pw'
 TOKEN = 'pw_reset_token'
 USER_ID = 'user_id'
 VALID_KEY = 'valid_key'
+EDIT_GRP_USERS = 'edit_grp_users'
+
 
 signup_fields = api.model('SignUp', {
     EMAIL: fields.String,
@@ -62,6 +65,16 @@ SAMPLE_SIGNUP_FLDS = {
     LAST_NAME: 'Stephanopolous',
     ORG: 'Your Company',
 }
+
+
+EDIT_GRP = 'Edit group'
+
+
+@api.route(f'/{EDIT_GRP_USERS}/<grp>')
+class EditGroups(Resource):
+    def get(self, grp):
+        grp = egrp.fetch_edit_group_users(grp)
+        return {EDIT_GRP: grp}
 
 
 def signup(email, passwd, fname, lname, org=None):
