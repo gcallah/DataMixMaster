@@ -2,7 +2,7 @@
 """
 A very simple class to describe our states.
 """
-import data.states as db_sts
+import geo_data.states as db_sts
 
 from datasource.repo_obj import RepoObj
 

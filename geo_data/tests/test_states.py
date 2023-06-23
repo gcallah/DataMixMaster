@@ -3,7 +3,7 @@ This module tests our code for managing API categories.
 """
 import pytest
 
-import data.states as sts
+import geo_data.states as sts
 
 
 @pytest.fixture(scope='function')
