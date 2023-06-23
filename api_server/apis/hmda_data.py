@@ -18,6 +18,7 @@ import hmda.aggr_query as aq
 import hmda.aggr_query_form as aqf
 
 from api_server.consts import (
+    ACCESS_TOKEN,
     AGGR,
     FIELDS,
     FORM,
@@ -30,6 +31,8 @@ from api_server.utils import split_list
 api = Namespace(HMDA_DATA, 'Fetching our geographical data.')
 
 HMDA_AGGR_FORM = 'HMDA aggregate form'
+
+HMDA_ACCESS_TOKEN = 'EQwJ7Xu9qJAPFNJEdydATj32'
 
 
 @api.route(f'/{AGGR}/{FORM}')
@@ -126,6 +129,8 @@ class HMDAStateList(Resource):
         Returns loan data as a list.
         """
         args = acmn.get_args_from_req(request)
+        if ACCESS_TOKEN in args:
+            del args[ACCESS_TOKEN]
         try:
             loans = sq.fetch_loans(state_code, year,
                                    opt_params=args, limit=HMDA_FETCH_LIMIT)

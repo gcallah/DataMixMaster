@@ -11,6 +11,7 @@ import report.rpt_params as rparam
 # Constants for one namespace should be in that namespace,
 # and bubble up from there through apis/__init__.py to
 # endpoints, if needed.
+ACCESS_TOKEN = 'accessToken'
 ADD = 'add'
 AMI = 'AMI'
 AMIS = 'Area Median Incomes'
@@ -42,6 +43,9 @@ SIGNUP = 'signup'
 STATES = 'States'
 USCNT = 'USCounty'
 USCNTS = 'US Counties'
+USREGION = 'USRegion'
+USREGIONS = 'US Regions'
+
 USER = rpts.USER
 
 # Endpoint categories:

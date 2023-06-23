@@ -3,8 +3,8 @@ from common.form_filler import (
 )
 import common.fields as cflds
 
-REGION_NM = 'region_name'
-REGION_CODE = 'region_code'
+REGION_NM = 'name'
+REGION_CODE = 'code'
 
 REGION_FIELDS = {
     REGION_CODE: {

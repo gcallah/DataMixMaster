@@ -7,18 +7,9 @@ import common.form_filler as ff
 import geo_data.region_fields as rflds
 
 
-def get_regions():
-    return rqry.fetch_regions()
-
-
+# Nothing to pick here!
 REGION_FORM_FLDS = [
     {
-        ff.FLD_NM: rflds.REGION_NM,
-        ff.QSTN: 'Region:',
-        ff.CHOICES: get_regions(),
-        ff.MULTI: True,  # user can pick more than one field!
-        ff.PARAM_TYPE: ff.QUERY_STR,
-        ff.DEFAULT: ff.ALL,
     },
 ]
 
