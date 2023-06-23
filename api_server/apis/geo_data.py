@@ -18,6 +18,10 @@ import datasource.data_repos.us_county_repo as ucrepo
 import geo_data.county_fields as cntflds
 import geo_data.county_form as cntform
 
+import geo_data.division_fields as divflds
+import geo_data.division_form as divform
+import geo_data.division_query as divqry
+
 import geo_data.msa_fields as msaflds
 import geo_data.msa_form as msaform
 import geo_data.msa_query as msaqry
@@ -37,6 +41,8 @@ from api_server.consts import (
     STATES,
     USCNT,
     USCNTS,
+    USDIVISION,
+    USDIVISIONS,
     USREGION,
     USREGIONS,
 )
@@ -209,7 +215,7 @@ class MSAMap(Resource):
         return {MSAS: msas}
 
 
-USRegion_FIELDS = 'USRegion fields'
+USREGION_FIELDS = 'USRegion fields'
 
 
 @api.route(f'/{USREGION}/{FIELDS}')
@@ -222,7 +228,7 @@ class USRegionFields(Resource):
         Get the USRegion fields.
         """
         fields = regflds.get_flds()
-        return {USRegion_FIELDS: fields}
+        return {USREGION_FIELDS: fields}
 
 
 USREGION_FORM = 'USRegion query form'
@@ -255,3 +261,49 @@ class USRegionMap(Resource):
         Returns USRegion data.
         """
         return {USREGIONS: regqry.fetch_regions_as_dict()}
+
+
+USDIVISION_FIELDS = 'USDivision fields'
+
+
+@api.route(f'/{USDIVISION}/{FIELDS}')
+class USDivisionFields(Resource):
+    """
+    Get the USDivision fields.
+    """
+    def get(self):
+        """
+        Get the USDivision fields.
+        """
+        return {USDIVISION_FIELDS: divflds.get_flds()}
+
+
+USDIVISION_FORM = 'USDivision query form'
+
+
+@api.route(f'/{USDIVISION}/{FORM}')
+class USDivisionForm(Resource):
+    """
+    Get the form for querying the USDivision data.
+    """
+    def get(self):
+        """
+        Get the form for querying the USDivision data.
+        """
+        return {USDIVISION_FORM: divform.get_form()}
+
+
+@api.route(f'/{USDIVISION}/{MAP}')
+class USDivisionMap(Resource):
+    """
+    This endpoint serves USDivision data as a dict.
+    """
+
+    @api.response(HTTPStatus.OK, 'Success')
+    @api.response(HTTPStatus.NOT_FOUND, 'Data not found')
+    @api.doc(params=divform.get_form_descr())
+    def get(self):
+        """
+        Returns USDivision data.
+        """
+        return {USDIVISIONS: divqry.fetch_divisions_as_dict()}

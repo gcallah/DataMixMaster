@@ -43,6 +43,8 @@ SIGNUP = 'signup'
 STATES = 'States'
 USCNT = 'USCounty'
 USCNTS = 'US Counties'
+USDIVISION = 'USDivision'
+USDIVISIONS = 'US Divisions'
 USREGION = 'USRegion'
 USREGIONS = 'US Regions'
 
