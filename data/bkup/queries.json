@@ -928,3 +928,5 @@
 {"_id":{"$oid":"6493cb5cfdd8cc67cc06ddb1"},"query":{"api_ids":"JTS2300QUL,LMJVTTUVUSQ647N","freq":"1M","sort":"asc","missing-data":"REMOVE","start_date":"2000"},"date":"2023-06-22"}
 {"_id":{"$oid":"6493cb8cfdd8cc67cc06ddb2"},"query":{"api_ids":"JTS2300QUL,LMJVTTUVUSQ647N,JTS3000QUL","freq":"1M","sort":"asc","missing-data":"REMOVE","start_date":"2000"},"date":"2023-06-22"}
 {"_id":{"$oid":"6493d74948b260f6f7497a29"},"query":{"api_ids":"HMDA_LTV_AVG_USA","freq":"1Y","sort":"asc","missing-data":"REMOVE","start_date":"2018"},"date":"2023-06-22"}
+{"_id":{"$oid":"6494a7233e571176e1923e33"},"query":{"api_ids":"AFG.AG.LND.AGRI.K2,B1448C1A027NBEA","freq":"1Y","sort":"asc","missing-data":"REMOVE","start_date":"1972"},"date":"2023-06-22"}
+{"_id":{"$oid":"6495a262c5fc83a43115b44f"},"query":{"api_ids":"JTS1000QUL,LNS14000006","freq":"1M","sort":"asc","missing-data":"REMOVE","start_date":"1972/01/01"},"date":"2023-06-23"}
