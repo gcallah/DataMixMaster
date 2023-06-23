@@ -17,7 +17,7 @@ def test_fetch_msa_by_fips(temp_msa):
 
 def test_fetch_msas(temp_msa):
     msas = mqry.fetch_msas()
-    assert isinstance(mqry.fetch_msas(), list)
+    assert isinstance(msas, list)
     assert len(msas) > 0
 
 

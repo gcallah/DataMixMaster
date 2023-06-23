@@ -4,9 +4,6 @@ This module provides the HMDA state query form.
 
 import common.form_filler as ff
 
-import geo_data.region_fields as rflds
-
-
 # Nothing to pick here!
 REGION_FORM_FLDS = [
     {

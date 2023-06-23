@@ -18,12 +18,6 @@ STATE_LEN = 2
 
 TEST_STATE = 'CT'
 
-TEST_MSA = {
-    STATES: [TEST_STATE],
-    MSA_NM: 'Xanadu',
-    FIPS: '9' * FIPS_LEN,
-}
-
 
 def fetch_msas(state=None):
     """
