@@ -3,6 +3,8 @@ import hmda.state_query_form as sqf
 import hmda.flds_descrs as fldsd
 import hmda.flds_interface as fldsi
 
+from common.form_filler import (DISP_NAME)
+
 AGGR_COLLECTION = 'aggregates'
 
 TEST_STATE = ["AL"]
@@ -107,6 +109,24 @@ def fetch_aggrs(flds: list, states: list = None, nation: bool = False) -> list:
                                    proj=proj_flds, no_id=True)
 
     docs = national_docs + states_docs
+
+    # This is a kludgy fix to replace non bucketed aggregates with their
+    # display name, instead of their actual key name in the database.
+    # This is due to a discrepency in how we generate names for the bucketed
+    # values. May need to update naming conventions for aggregates
+    for doc in docs:
+        fields_to_update = []
+
+        for field in doc:
+            if ((field in fldsd.HMDA_FIELDS) and (field != fldsd.YEAR)):
+                fields_to_update.append(field)
+
+        for field in fields_to_update:
+            val = doc[field]
+            key = fldsd.HMDA_FIELDS[field][DISP_NAME]
+            doc.pop(field)
+            doc[key] = val
+
     return docs
 
 
