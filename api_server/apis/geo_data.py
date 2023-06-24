@@ -18,9 +18,17 @@ import datasource.data_repos.us_county_repo as ucrepo
 import geo_data.county_fields as cntflds
 import geo_data.county_form as cntform
 
+import geo_data.division_fields as divflds
+import geo_data.division_form as divform
+import geo_data.division_query as divqry
+
 import geo_data.msa_fields as msaflds
 import geo_data.msa_form as msaform
 import geo_data.msa_query as msaqry
+
+import geo_data.region_fields as regflds
+import geo_data.region_form as regform
+import geo_data.region_query as regqry
 
 from api_server.consts import (
     FIELDS,
@@ -33,6 +41,10 @@ from api_server.consts import (
     STATES,
     USCNT,
     USCNTS,
+    USDIVISION,
+    USDIVISIONS,
+    USREGION,
+    USREGIONS,
 )
 
 COUNTRIES = 'Countries'
@@ -107,8 +119,7 @@ class USCountyForm(Resource):
         """
         Get the form for querying the USCNT data.
         """
-        form = cntform.get_form()
-        return {USCNT_FORM: form}
+        return {USCNT_FORM: cntform.get_form()}
 
 
 @api.route(f'/{USCNT}/{MAP}')
@@ -127,12 +138,12 @@ class USCountyMap(Resource):
         args = acmn.get_args_from_req(request)
         state = args.get(cntflds.STATE, None)
         try:
-            amis = ucrepo.fetch_counties_as_dict(state)
-            if amis is None:
+            counties = ucrepo.fetch_counties_as_dict(state)
+            if counties is None:
                 raise wz.NotFound(f'No data for: {args}')
         except ValueError as e:
             raise wz.BadRequest(f'Bad param: {str(e)}')
-        return {USCNTS: amis}
+        return {USCNTS: counties}
 
 
 @api.route(f'/{MSA}/{RETRIEVE}/<fips>')
@@ -143,11 +154,11 @@ class MSARetrieve(Resource):
     @api.response(HTTPStatus.OK, 'Success')
     @api.response(HTTPStatus.NOT_FOUND, 'Data not found')
     def get(self, fips):
-        county = msaqry.fetch_msa_by_fips(fips)
-        if county:
-            return county
+        msa = msaqry.fetch_msa_by_fips(fips)
+        if msa:
+            return msa
         else:
-            raise wz.NotFound(f'No county with {fips=}')
+            raise wz.NotFound(f'No MSA with {fips=}')
 
 
 MSA_FIELDS = 'MSA fields'
@@ -162,8 +173,7 @@ class MSAFields(Resource):
         """
         Get the MSA fields.
         """
-        fields = msaflds.get_flds()
-        return {MSA_FIELDS: fields}
+        return {MSA_FIELDS: msaflds.get_flds()}
 
 
 MSA_FORM = 'MSA query form'
@@ -178,8 +188,7 @@ class MSAForm(Resource):
         """
         Get the form for querying the MSA data.
         """
-        form = msaform.get_form()
-        return {MSA_FORM: form}
+        return {MSA_FORM: msaform.get_form()}
 
 
 @api.route(f'/{MSA}/{MAP}')
@@ -198,9 +207,103 @@ class MSAMap(Resource):
         args = acmn.get_args_from_req(request)
         state = args.get(msaqry.STATES, None)
         try:
-            amis = msaqry.fetch_msas_as_dict(state)
-            if amis is None:
+            msas = msaqry.fetch_msas_as_dict(state)
+            if msas is None:
                 raise wz.NotFound(f'No data for: {args}')
         except ValueError as e:
             raise wz.BadRequest(f'Bad param: {str(e)}')
-        return {MSAS: amis}
+        return {MSAS: msas}
+
+
+USREGION_FIELDS = 'USRegion fields'
+
+
+@api.route(f'/{USREGION}/{FIELDS}')
+class USRegionFields(Resource):
+    """
+    Get the USRegion fields.
+    """
+    def get(self):
+        """
+        Get the USRegion fields.
+        """
+        fields = regflds.get_flds()
+        return {USREGION_FIELDS: fields}
+
+
+USREGION_FORM = 'USRegion query form'
+
+
+@api.route(f'/{USREGION}/{FORM}')
+class USRegionForm(Resource):
+    """
+    Get the form for querying the USRegion data.
+    """
+    def get(self):
+        """
+        Get the form for querying the USRegion data.
+        """
+        form = regform.get_form()
+        return {USREGION_FORM: form}
+
+
+@api.route(f'/{USREGION}/{MAP}')
+class USRegionMap(Resource):
+    """
+    This endpoint serves USRegion data as a dict.
+    """
+
+    @api.response(HTTPStatus.OK, 'Success')
+    @api.response(HTTPStatus.NOT_FOUND, 'Data not found')
+    @api.doc(params=regform.get_form_descr())
+    def get(self):
+        """
+        Returns USRegion data.
+        """
+        return {USREGIONS: regqry.fetch_regions_as_dict()}
+
+
+USDIVISION_FIELDS = 'USDivision fields'
+
+
+@api.route(f'/{USDIVISION}/{FIELDS}')
+class USDivisionFields(Resource):
+    """
+    Get the USDivision fields.
+    """
+    def get(self):
+        """
+        Get the USDivision fields.
+        """
+        return {USDIVISION_FIELDS: divflds.get_flds()}
+
+
+USDIVISION_FORM = 'USDivision query form'
+
+
+@api.route(f'/{USDIVISION}/{FORM}')
+class USDivisionForm(Resource):
+    """
+    Get the form for querying the USDivision data.
+    """
+    def get(self):
+        """
+        Get the form for querying the USDivision data.
+        """
+        return {USDIVISION_FORM: divform.get_form()}
+
+
+@api.route(f'/{USDIVISION}/{MAP}')
+class USDivisionMap(Resource):
+    """
+    This endpoint serves USDivision data as a dict.
+    """
+
+    @api.response(HTTPStatus.OK, 'Success')
+    @api.response(HTTPStatus.NOT_FOUND, 'Data not found')
+    @api.doc(params=divform.get_form_descr())
+    def get(self):
+        """
+        Returns USDivision data.
+        """
+        return {USDIVISIONS: divqry.fetch_divisions_as_dict()}

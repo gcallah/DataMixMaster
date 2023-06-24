@@ -3,7 +3,7 @@
 Our state data repo.
 """
 
-import data.states as db_sts
+import geo_data.states as db_sts
 import datasource.state as st
 import datasource.data_repos.data_repo as repo
 

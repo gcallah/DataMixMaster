@@ -13,7 +13,7 @@
 {"_id":{"$oid":"6333c45fb81b8a4496a6f814"},"abbrevation":"VT","name":"Vermont","fips":"50","division":"NEWENG"}
 {"_id":{"$oid":"6333c45db81b8a4496a6f7ea"},"abbrevation":"AR","name":"Arkansas","fips":"05","division":"WSCENT"}
 {"_id":{"$oid":"6333c45db81b8a4496a6f7f5"},"abbrevation":"IN","name":"Indiana","fips":"18","division":"ENCENT"}
-{"_id":{"$oid":"6333c45cb81b8a4496a6f7e7"},"abbrevation":"AL","name":"Alabama","fips":"01","division":"ESCENT"}
+{"_id":{"$oid":"6333c45cb81b8a4496a6f7e7"},"abbrevation":"AL","name":"Alabama","fips":"01","division":"ESCENT","more_info":"[More Info](https://en.wikipedia.org/wiki/Alabama)"}
 {"_id":{"$oid":"6333c45db81b8a4496a6f7e9"},"abbrevation":"AZ","name":"Arizona","fips":"04","division":"MOUNTN"}
 {"_id":{"$oid":"6333c45db81b8a4496a6f7f3"},"abbrevation":"ID","name":"Idaho","fips":"16","division":"MOUNTN"}
 {"_id":{"$oid":"6333c45eb81b8a4496a6f808"},"abbrevation":"NC","name":"North Carolina","division":"SOUATL","fips":"37"}

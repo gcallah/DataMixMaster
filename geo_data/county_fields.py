@@ -50,7 +50,6 @@ COUNTY_FIELDS = {
 
 
 def get_flds() -> dict:
-    print(f'{COUNTY_FIELDS=}')
     return COUNTY_FIELDS
 
 

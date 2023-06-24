@@ -1,5 +1,5 @@
 #!/bin/bash
-export UTILS_DIR="$KOUKOU_HOME/data_utils"
+export UTILS_DIR="../data_utils"
 
 . $UTILS_DIR/common.sh
 

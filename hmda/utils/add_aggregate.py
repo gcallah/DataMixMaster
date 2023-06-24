@@ -1,9 +1,11 @@
-import data.db_connect as dbc
 from datetime import datetime
+
+import data.apis as apis
+import data.db_connect as dbc
+import geo_data.states as st
+
 import hmda.flds_descrs as fldsd
 import hmda.aggr_query as agq
-import data.states as st
-import data.apis as apis
 
 COUNT = 'count'
 
