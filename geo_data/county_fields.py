@@ -4,7 +4,10 @@ from common.form_filler import (
 import common.fields as cflds
 from common.fields import MORE_INFO
 
-FIPS = 'fips'
+from geo_data.consts import (
+    FIPS,
+)
+
 FIPS_DISP_NM = 'FIPS'
 COUNTY_NM = 'name'
 STATE = 'state'

@@ -2,7 +2,7 @@ from datetime import datetime
 
 import data.apis as apis
 import data.db_connect as dbc
-import geo_data.states as st
+import geo_data.state_query as st
 
 import hmda.flds_descrs as fldsd
 import hmda.aggr_query as agq

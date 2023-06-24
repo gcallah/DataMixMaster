@@ -3,7 +3,10 @@ from common.form_filler import (
 )
 import common.fields as cflds
 
-FIPS = 'fips'
+from geo_data.consts import (
+    FIPS,
+)
+
 FIPS_DISP_NM = 'FIPS'
 MSA_NM = 'name'
 STATES = 'states'

@@ -5,17 +5,22 @@ so we make no provisions for that.
 """
 import data.db_connect as dbc
 
+from geo_data.consts import (
+    FIPS,
+)
+from geo_data.state_fields import (
+    STATE_CODE,
+    STATE_NM,
+)
+
 SUCCESS = 0
 STATE_DOESNT_EXIST = -2
 
 STATE_DB = dbc.GEO_DB
 STATE_COLLECT = 'states'
-STATE_ABBREV = 'code'
-FIPS = 'fips'
-STATE_NM = 'name'
 
 TEST_STATE = {
-    STATE_ABBREV: 'XY',
+    STATE_CODE: 'XY',
     STATE_NM: 'Xanadu',
     FIPS: '99',
 }
@@ -40,12 +45,12 @@ def fetch_state_codes():
     Fetch all 2 letter states codes: returns a list.
     """
     db_nm = dbc.setup_connection(STATE_DB)
-    proj = {STATE_ABBREV: 1}
+    proj = {STATE_CODE: 1}
 
     raw_state_list = dbc.select(db_nm, STATE_COLLECT, proj=proj, no_id=True)
     filt_state_list = []
     for state in raw_state_list:
-        filt_state_list.append(state[STATE_ABBREV])
+        filt_state_list.append(state[STATE_CODE])
     return filt_state_list
 
 
@@ -57,7 +62,7 @@ def fetch_states_as_dict():
     state_list = fetch_states()
     state_dict = {}
     for state in state_list:
-        state_dict[state[STATE_ABBREV]] = state
+        state_dict[state[STATE_CODE]] = state
     return state_dict
 
 

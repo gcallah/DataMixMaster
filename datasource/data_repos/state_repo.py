@@ -3,7 +3,7 @@
 Our state data repo.
 """
 
-import geo_data.states as db_sts
+import geo_data.state_query as sqry
 import datasource.state as st
 import datasource.data_repos.data_repo as repo
 
@@ -35,10 +35,10 @@ class States(repo.Repo):
 
     def load_all(self):
         print(f'{repo.LOAD_MSG} states')
-        states = db_sts.fetch_states_as_dict()
+        states = sqry.fetch_states_as_dict()
         for code in states:
             self.insert(self._new_state(code, states[code]))
-            self.choices[code] = states[code][db_sts.STATE_NM]
+            self.choices[code] = states[code][sqry.STATE_NM]
 
     def get_choices(self):
         return self.choices
