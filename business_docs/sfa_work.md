@@ -74,7 +74,9 @@
 ## June 21 - June 28:
 
 ### Gene
-
+- Put divisions in DB
+- Put regions in DB
+- Implemented browser for all US geographical data
 
 ### Kris
 
