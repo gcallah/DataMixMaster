@@ -53,6 +53,8 @@ from api_server.consts import (  # noqa F401
     STATE,
     STYPES,
     USCNT,
+    USDIVISION,
+    USDIVISIONS,
     USER,
     USER_DATA,
     USER_PAY,
@@ -92,6 +94,7 @@ from api_server.apis import (  # noqa F401
     SAMPLE_PASSWORD,
     SAMPLE_SIGNUP_FLDS,
     STYPE_MAP,
+    USDIVISION_FIELDS,
     USER_ID,
     VALID_KEY,
 )
@@ -180,6 +183,10 @@ USCNT_RETRIEVE_W_NS = f'/{GEO_DATA}/{USCNT}/{RETRIEVE}'
 USCNT_FORM_W_NS = f'/{GEO_DATA}/{USCNT}/{FORM}'
 USCNT_FIELDS_W_NS = f'/{GEO_DATA}/{USCNT}/{FIELDS}'
 USCNT_MAP_W_NS = f'/{GEO_DATA}/{USCNT}/{MAP}'
+USDIVISION_FORM_W_NS = f'/{GEO_DATA}/{USDIVISION}/{FORM}'
+USDIVISION_FIELDS_W_NS = f'/{GEO_DATA}/{USDIVISION}/{FIELDS}'
+USDIVISION_MAP_W_NS = f'/{GEO_DATA}/{USDIVISION}/{MAP}'
+
 MENUS_W_NS = f'{MENUS}'
 
 # For the frontend:
@@ -227,6 +234,9 @@ ENDPOINTS_MAP = {
     'USCountyForm': USCNT_FORM_W_NS,
     'USCountyFields': USCNT_FIELDS_W_NS,
     'USCountyMap': USCNT_MAP_W_NS,
+    'USDivisionForm': USDIVISION_FORM_W_NS,
+    'USDivisionFields': USDIVISION_FIELDS_W_NS,
+    'USDivisionMap': USDIVISION_MAP_W_NS,
     'ValidEditor': IS_VALID_ED_W_NS,
 }
 

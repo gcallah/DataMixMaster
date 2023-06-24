@@ -30,6 +30,7 @@ from api_server.apis.enums import (  # noqa F401
 
 from api_server.apis.geo_data import (  # noqa F401
     COUNTRIES,
+    USDIVISION_FIELDS,
 )
 
 from api_server.apis.report import (  # noqa F401
