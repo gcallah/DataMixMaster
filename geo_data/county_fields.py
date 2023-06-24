@@ -45,7 +45,7 @@ COUNTY_FIELDS = {
         DESCR: 'The core statistical area of the county.',
     },
     MORE_INFO: {
-        DISP_NAME: 'More info',
+        DISP_NAME: cflds.MORE_INFO_DISP_NM,
         DESCR: 'A link to more on this county.',
         cflds.MARKDOWN: 1,
     },
