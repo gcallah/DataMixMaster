@@ -6,7 +6,7 @@ import common.fields as cflds
 
 DIV_NM = 'name'
 DIV_CODE = 'code'
-REGION_CODE = 'reg_code'
+REGION = 'region'
 
 DIV_CODE_DISP = 'Division Code'
 TEST_FLD_NM = DIV_CODE
@@ -21,7 +21,7 @@ DIV_FIELDS = {
         DISP_NAME: 'Division Name',
         DESCR: 'The name of the division',
     },
-    REGION_CODE: {
+    REGION: {
         DISP_NAME: 'Region',
         DESCR: 'The region the division is in',
     }

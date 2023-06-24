@@ -19,6 +19,8 @@ from api_server.consts import (
     MSAS,
     USCNT,
     USCNTS,
+    USDIVISION,
+    USDIVISIONS,
 )
 
 api = Namespace(MENUS, 'Serving various menus info.')
@@ -63,6 +65,7 @@ MISC_TITLE = 'Miscellaneous Data'
 NOT_FOUND = -1
 AMI_BASE = f'/{DMM_DATA}/{AMI}'
 COUNTY_BASE = f'/{GEO_DATA}/{USCNT}'
+DIVISION_BASE = f'/{GEO_DATA}/{USDIVISION}'
 MSA_BASE = f'/{GEO_DATA}/{MSA}'
 
 MISC_ITEMS = [
@@ -74,6 +77,11 @@ MISC_ITEMS = [
     {
         URL: COUNTY_BASE,
         KEY: USCNTS,
+        RETURN: MAP,
+    },
+    {
+        URL: DIVISION_BASE,
+        KEY: USDIVISIONS,
         RETURN: MAP,
     },
     {
