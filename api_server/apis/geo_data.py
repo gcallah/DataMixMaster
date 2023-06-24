@@ -30,6 +30,10 @@ import geo_data.region_fields as regflds
 import geo_data.region_form as regform
 import geo_data.region_query as regqry
 
+import geo_data.state_fields as staflds
+import geo_data.state_form as staform
+import geo_data.state_query as staqry
+
 from api_server.consts import (
     FIELDS,
     FORM,
@@ -45,6 +49,8 @@ from api_server.consts import (
     USDIVISIONS,
     USREGION,
     USREGIONS,
+    USSTATE,
+    USSTATES,
 )
 
 COUNTRIES = 'Countries'
@@ -307,3 +313,49 @@ class USDivisionMap(Resource):
         Returns USDivision data.
         """
         return {USDIVISIONS: divqry.fetch_divisions_as_dict()}
+
+
+USSTATE_FIELDS = 'USState fields'
+
+
+@api.route(f'/{USSTATE}/{FIELDS}')
+class USStateFields(Resource):
+    """
+    Get the USState fields.
+    """
+    def get(self):
+        """
+        Get the USState fields.
+        """
+        return {USSTATE_FIELDS: staflds.get_flds()}
+
+
+USSTATE_FORM = 'USState query form'
+
+
+@api.route(f'/{USSTATE}/{FORM}')
+class USStateForm(Resource):
+    """
+    Get the form for querying the USState data.
+    """
+    def get(self):
+        """
+        Get the form for querying the USState data.
+        """
+        return {USSTATE_FORM: staform.get_form()}
+
+
+@api.route(f'/{USSTATE}/{MAP}')
+class USStateMap(Resource):
+    """
+    This endpoint serves USState data as a dict.
+    """
+
+    @api.response(HTTPStatus.OK, 'Success')
+    @api.response(HTTPStatus.NOT_FOUND, 'Data not found')
+    @api.doc(params=staform.get_form_descr())
+    def get(self):
+        """
+        Returns USState data.
+        """
+        return {USSTATES: staqry.fetch_states_as_dict()}

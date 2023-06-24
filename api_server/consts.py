@@ -47,6 +47,8 @@ USDIVISION = 'USDivision'
 USDIVISIONS = 'US Divisions'
 USREGION = 'USRegion'
 USREGIONS = 'US Regions'
+USSTATE = 'USState'
+USSTATES = 'US States'
 
 USER = rpts.USER
 
