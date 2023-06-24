@@ -20,6 +20,7 @@ class States(repo.Repo):
         Loads all states automatically.
         """
         super().__init__()
+        self.choices = {}
         self.load_all()
 
     def _new_state(self, doc_id, doc):
@@ -35,8 +36,12 @@ class States(repo.Repo):
     def load_all(self):
         print(f'{repo.LOAD_MSG} states')
         states = db_sts.fetch_states_as_dict()
-        for state_abbrev in states:
-            self.insert(self._new_state(state_abbrev, states[state_abbrev]))
+        for code in states:
+            self.insert(self._new_state(code, states[code]))
+            self.choices[code] = states[code][db_sts.STATE_NM]
+
+    def get_choices(self):
+        return self.choices
 
 
 def load_repos():
@@ -65,17 +70,36 @@ def repos_are_loaded():
         return states.is_loaded()
 
 
+def get_choices():
+    load_if_needed()
+    return states.get_choices()
+
+
 def state_exists(state_abbrev):
     load_if_needed()
     return state_abbrev in states
 
 
-def fetch_states(fmt=DICT):
+def fetch_states(choices=True, fmt=DICT):
+    """
+    We should, as we can, replace calls to this func with choices
+    True to calls to get_choices, for clarity.
+    """
     load_if_needed()
-    if fmt == DICT:
+    if choices:
+        return get_choices()
+    elif fmt == DICT:
         return states.fetch_dict()
-    elif fmt == LIST:
+    else:
         return states.fetch_list()
+
+
+def fetch_states_as_dict(div=None):
+    if not div:
+        return fetch_states()
+    else:
+        pass
+        # return y
 
 
 def get_state_nm(state: str):
@@ -85,7 +109,8 @@ def get_state_nm(state: str):
 
 def main():
     print("Interactive test of state repo load.")
-    print(f'{fetch_states()=}')
+    print(f'{fetch_states(choices=False)=}\n\n')
+    print(f'{fetch_states()=}\n\n')
     print(f'{get_state_nm("CT")=}')
 
 

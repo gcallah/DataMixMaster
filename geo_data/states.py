@@ -10,7 +10,7 @@ STATE_DOESNT_EXIST = -2
 
 STATE_DB = dbc.GEO_DB
 STATE_COLLECT = 'states'
-STATE_ABBREV = 'abbrevation'
+STATE_ABBREV = 'code'
 FIPS = 'fips'
 STATE_NM = 'name'
 
@@ -21,26 +21,17 @@ TEST_STATE = {
 }
 
 
-def state_as_dict(state):
-    """
-    This function feels a little fishy to me:
-    couldn't we do this more easily since it is a dict?
-    """
-    return {STATE_ABBREV: state[STATE_ABBREV],
-            STATE_NM: state[STATE_NM]}
-
-
 def fetch_states():
     """
     Fetch all states: returns a list.
     """
     db_nm = dbc.setup_connection(STATE_DB)
 
-    raw_state_list = dbc.fetch_all(db_nm, STATE_COLLECT,
+    raw_state_list = dbc.fetch_all(db_nm, STATE_COLLECT, no_id=True,
                                    sort=dbc.ASC, sort_fld=STATE_NM)
     filt_state_list = []
     for state in raw_state_list:
-        filt_state_list.append(state_as_dict(state))
+        filt_state_list.append(state)
     return filt_state_list
 
 
@@ -66,7 +57,7 @@ def fetch_states_as_dict():
     state_list = fetch_states()
     state_dict = {}
     for state in state_list:
-        state_dict[state[STATE_ABBREV]] = state[STATE_NM]
+        state_dict[state[STATE_ABBREV]] = state
     return state_dict
 
 
