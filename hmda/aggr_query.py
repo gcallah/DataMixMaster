@@ -118,7 +118,9 @@ def fetch_aggrs(flds: list, states: list = None, nation: bool = False) -> list:
         fields_to_update = []
 
         for field in doc:
-            if ((field in fldsd.HMDA_FIELDS) and (field != fldsd.YEAR)):
+            if ((field in fldsd.HMDA_FIELDS) and (field != fldsd.YEAR) and
+               (field != fldsd.STATE)):
+                print(f'UPDATING FIELD: {field}')
                 fields_to_update.append(field)
 
         for field in fields_to_update:
