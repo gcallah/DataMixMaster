@@ -53,7 +53,7 @@ def fetch_county_by_fips(fips: str) -> dict:
                          filters={FIPS: fips})
 
 
-def fetch_state_counties(state: str) -> list:
+def fetch_counties_by_state(state: str) -> list:
     db_nm = dbc.setup_connection(COUNTY_DB)
     county_list = dbc.select(db_nm, COUNTY_COLLECT, no_id=True,
                              filters={STATE: state})
@@ -61,7 +61,7 @@ def fetch_state_counties(state: str) -> list:
 
 
 def get_state_fips_list(state: str) -> list:
-    counties = fetch_state_counties(state)
+    counties = fetch_counties_by_state(state)
     fips_list = []
     for county in counties:
         fips_list.append(county[FIPS])
@@ -101,7 +101,7 @@ def main():
     """
     print("Interactive test of county data module.")
     print(f'{fetch_counties("CT")=}')
-    print(f'\n\n{fetch_state_counties("CT")=}')
+    print(f'\n\n{fetch_counties_by_state("CT")=}')
     # print(f'{get_state_fips_list("CT")=}')
 
 
