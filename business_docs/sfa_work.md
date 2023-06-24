@@ -80,7 +80,9 @@
 
 
 ### Sam
-
+- SFA Frontend now sends codes to backend which allow the backend to determine whether to authorize requests for HMDA data.
+- Bufixes
+- Visual improvements
 
 ### Aman
 
