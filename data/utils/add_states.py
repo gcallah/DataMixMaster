@@ -67,7 +67,7 @@ db_nm = dbc.setup_connection(dbc.API_DB)
 
 def main():
     for abbrev in STATES:
-        state = {'abbrevation': abbrev, 'name': STATES[abbrev]}
+        state = {'code': abbrev, 'name': STATES[abbrev]}
         print(f'Going to insert {state=}')
         dbc.insert_doc(db_nm, COLLECTION, state)
 
