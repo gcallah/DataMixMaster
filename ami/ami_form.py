@@ -16,7 +16,7 @@ DESCR_LEN = 255
 
 
 def get_counties():
-    return uscrepo.get_county_choices()
+    return uscrepo.get_choices()
 
 
 def get_states():

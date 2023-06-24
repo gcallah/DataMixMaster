@@ -67,8 +67,8 @@ TEST_COUNTIES_BY_STATE = {
 
 
 @pytest.mark.skip('Must rethink in light of new repo structure.')
-def test_get_county_choices(mock_fetch_counties_by_state):
-    counties_by_state = crepo.get_county_choices()
+def test_get_choices(mock_fetch_counties_by_state):
+    counties_by_state = crepo.get_choices()
     assert isinstance(counties_by_state, dict)
     print(f'{counties_by_state=}')
     assert ct.TEST_STATE in counties_by_state

@@ -61,7 +61,7 @@ class Counties(repo.Repo):
     def get_counties_by_state(self, state):
         return self.counties_by_state[state]
 
-    def get_county_choices(self):
+    def get_choices(self):
         return self.county_choices
 
 
@@ -97,9 +97,9 @@ def county_exists(fips: str):
     return fips in counties
 
 
-def get_county_choices():
+def get_choices():
     load_if_needed()
-    return counties.get_county_choices()
+    return counties.get_choices()
 
 
 def fetch_counties_by_state(state):
@@ -146,7 +146,7 @@ def fetch_county_by_fips(fips: str):
 
 def main():
     print("Interactive test of county repo load.")
-    county_choices = get_county_choices()
+    county_choices = get_choices()
     for state in county_choices:
         print(f'\n********\n{state}\n')
         print(f'{county_choices[state]}\n')
