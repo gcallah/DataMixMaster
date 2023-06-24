@@ -173,6 +173,46 @@ def test_division_map(mock_fetch_divisions_as_dict):
     assert isinstance(resp.json[ep.USDIVISIONS], dict)
 
 
+@patch('geo_data.region_form.get_form', return_value=[])
+def test_get_region_form(mock_get_form):
+    resp = TEST_CLIENT.get(f'{ep.USREGION_FORM_W_NS}')
+    assert resp.status_code == OK
+
+
+def test_get_region_fields():
+    resp = TEST_CLIENT.get(f'{ep.USREGION_FIELDS_W_NS}')
+    assert resp.status_code == OK
+    assert isinstance(resp.json[ep.USREGION_FIELDS], dict)
+
+
+@patch('geo_data.region_query.fetch_regions_as_dict',
+       return_value={'NE': {'name': 'Northeast'}})
+def test_region_map(mock_fetch_regions_as_dict):
+    resp = TEST_CLIENT.get(f'{ep.USREGION_MAP_W_NS}')
+    assert resp.status_code == OK
+    assert isinstance(resp.json[ep.USREGIONS], dict)
+
+
+@patch('geo_data.state_form.get_form', return_value=[])
+def test_get_state_form(mock_get_form):
+    resp = TEST_CLIENT.get(f'{ep.USSTATE_FORM_W_NS}')
+    assert resp.status_code == OK
+
+
+def test_get_state_fields():
+    resp = TEST_CLIENT.get(f'{ep.USSTATE_FIELDS_W_NS}')
+    assert resp.status_code == OK
+    assert isinstance(resp.json[ep.USSTATE_FIELDS], dict)
+
+
+@patch('geo_data.state_query.fetch_states_as_dict',
+       return_value={'NE': {'name': 'Nebraska'}})
+def test_state_map(mock_fetch_states_as_dict):
+    resp = TEST_CLIENT.get(f'{ep.USSTATE_MAP_W_NS}')
+    assert resp.status_code == OK
+    assert isinstance(resp.json[ep.USSTATES], dict)
+
+
 @patch('ami.ami_form.get_form', return_value=[])
 def test_get_ami_form(mock_get_form):
     resp = TEST_CLIENT.get(f'{ep.AMI_FORM_W_NS}')

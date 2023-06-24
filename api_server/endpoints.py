@@ -57,6 +57,8 @@ from api_server.consts import (  # noqa F401
     USDIVISIONS,
     USREGION,
     USREGIONS,
+    USSTATE,
+    USSTATES,
     USER,
     USER_DATA,
     USER_PAY,
@@ -98,6 +100,7 @@ from api_server.apis import (  # noqa F401
     STYPE_MAP,
     USDIVISION_FIELDS,
     USREGION_FIELDS,
+    USSTATE_FIELDS,
     USER_ID,
     VALID_KEY,
 )
@@ -195,6 +198,9 @@ USDIVISION_MAP_W_NS = f'/{GEO_DATA}/{USDIVISION}/{MAP}'
 USREGION_FORM_W_NS = f'/{GEO_DATA}/{USREGION}/{FORM}'
 USREGION_FIELDS_W_NS = f'/{GEO_DATA}/{USREGION}/{FIELDS}'
 USREGION_MAP_W_NS = f'/{GEO_DATA}/{USREGION}/{MAP}'
+USSTATE_FORM_W_NS = f'/{GEO_DATA}/{USSTATE}/{FORM}'
+USSTATE_FIELDS_W_NS = f'/{GEO_DATA}/{USSTATE}/{FIELDS}'
+USSTATE_MAP_W_NS = f'/{GEO_DATA}/{USSTATE}/{MAP}'
 
 MENUS_W_NS = f'{MENUS}'
 
@@ -249,6 +255,9 @@ ENDPOINTS_MAP = {
     'USRegionForm': USREGION_FORM_W_NS,
     'USRegionFields': USREGION_FIELDS_W_NS,
     'USRegionMap': USREGION_MAP_W_NS,
+    'USStateForm': USSTATE_FORM_W_NS,
+    'USStateFields': USSTATE_FIELDS_W_NS,
+    'USStateMap': USSTATE_MAP_W_NS,
     'ValidEditor': IS_VALID_ED_W_NS,
 }
 

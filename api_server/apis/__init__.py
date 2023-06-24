@@ -32,6 +32,7 @@ from api_server.apis.geo_data import (  # noqa F401
     COUNTRIES,
     USDIVISION_FIELDS,
     USREGION_FIELDS,
+    USSTATE_FIELDS,
 )
 
 from api_server.apis.report import (  # noqa F401
