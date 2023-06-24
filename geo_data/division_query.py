@@ -27,8 +27,16 @@ def fetch_divisions():
 
 
 def fetch_divisions_as_dict():
-    regions = fetch_divisions()
-    return dbc.list_to_dict(DIV_CODE, regions)
+    divs = fetch_divisions()
+    return dbc.list_to_dict(DIV_CODE, divs)
+
+
+def get_choices():
+    choices = {}
+    divs = fetch_divisions_as_dict()
+    for div in divs:
+        choices[div] = divs[div][DIV_NM]
+    return choices
 
 
 """
@@ -59,6 +67,7 @@ def main():
     """
     print("Interactive test of msa data module.")
     print(f'{fetch_divisions()=}')
+    print(f'{get_choices()=}')
 
 
 if __name__ == '__main__':
