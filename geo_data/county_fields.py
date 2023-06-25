@@ -6,12 +6,12 @@ from common.fields import MORE_INFO
 
 from geo_data.consts import (
     FIPS,
+    POP2020,
 )
 
 FIPS_DISP_NM = 'FIPS'
 COUNTY_NM = 'name'
 STATE = 'state'
-POP2020 = 'pop2020'
 AREA = 'area_sqm'
 CSA = 'csa'
 TEST_FLD_NM = FIPS

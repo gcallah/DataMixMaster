@@ -1,17 +1,37 @@
 from common.form_filler import (
     DESCR, DISP_NAME
 )
+
 import common.fields as cflds
+
+from common.fields import (
+    IS_KEY_FLD,
+    HOVER,
+    LINK,
+    LINK_ACTIVATE,
+    MARKDOWN,
+    MORE_INFO,
+    MORE_INFO_DISP_NM,
+    VAL,
+)
+
+from api_server.consts import (
+    GEO_DATA,
+    RETRIEVE,
+    USDIVISION,
+)
 
 from geo_data.consts import (
     FIPS,
     FIPS_DISP_NM,
+    POP2020,
 )
 
+COUNTIES = 'Counties'
+DIVISION = 'division'
 STATE_NM = 'name'
 STATE_CODE = 'code'
 STATE_CODE_DISP_NM = 'State Code'
-DIVISION = 'division'
 
 TEST_FLD_NM = STATE_CODE
 TEST_FLD_DISP_NM = STATE_CODE_DISP_NM
@@ -20,7 +40,7 @@ STATE_FIELDS = {
     STATE_CODE: {
         DISP_NAME: STATE_CODE_DISP_NM,
         DESCR: 'The code for the region',
-        cflds.IS_KEY_FLD: 1,
+        IS_KEY_FLD: 1,
     },
     STATE_NM: {
         DISP_NAME: 'State Name',
@@ -30,14 +50,22 @@ STATE_FIELDS = {
         DISP_NAME: FIPS_DISP_NM,
         DESCR: 'FIPS for this state',
     },
+    POP2020: {
+        DISP_NAME: 'Pop. (2020)',
+        DESCR: 'The population for this state per the 2020 census.',
+    },
     DIVISION: {
         DISP_NAME: 'Division',
         DESCR: 'The US division for this state.',
+        # semi-hardcoding the URL here is unfortunate;
+        # we ought to find a way around this!
+        LINK: f'/{GEO_DATA}/{USDIVISION}/{RETRIEVE}/{VAL}',
+        LINK_ACTIVATE: HOVER,
     },
-    cflds.MORE_INFO: {
-        DISP_NAME: cflds.MORE_INFO_DISP_NM,
+    MORE_INFO: {
+        DISP_NAME: MORE_INFO_DISP_NM,
         DESCR: 'A link to more on this state.',
-        cflds.MARKDOWN: 1,
+        MARKDOWN: 1,
     },
 }
 

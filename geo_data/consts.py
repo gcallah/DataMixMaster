@@ -1,2 +1,3 @@
 FIPS = 'fips'
 FIPS_DISP_NM = 'FIPS'
+POP2020 = 'pop2020'

@@ -315,6 +315,21 @@ class USDivisionMap(Resource):
         return {USDIVISIONS: divqry.fetch_divisions_as_dict()}
 
 
+@api.route(f'/{USDIVISION}/{RETRIEVE}/<code>')
+class USDivisionRetrieve(Resource):
+    """
+    Get a single US division.
+    """
+    @api.response(HTTPStatus.OK, 'Success')
+    @api.response(HTTPStatus.NOT_FOUND, 'Data not found')
+    def get(self, code):
+        div = divqry.fetch_division_by_code(code)
+        if div:
+            return div
+        else:
+            raise wz.NotFound(f'No division with {code=}')
+
+
 USSTATE_FIELDS = 'USState fields'
 
 

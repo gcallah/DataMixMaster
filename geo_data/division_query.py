@@ -31,6 +31,12 @@ def fetch_divisions_as_dict():
     return dbc.list_to_dict(DIV_CODE, divs)
 
 
+def fetch_division_by_code(code: str) -> dict:
+    db_nm = dbc.setup_connection(DIV_DB)
+    return dbc.fetch_one(db_nm, DIV_COLLECT, no_id=True,
+                         filters={DIV_CODE: code})
+
+
 def get_choices():
     choices = {}
     divs = fetch_divisions_as_dict()
@@ -51,9 +57,9 @@ TEST_DIV = {
 }
 
 
-def add_div(division_dict):
+def add_div(div_dict):
     db_nm = dbc.setup_connection(DIV_DB)
-    return dbc.insert_doc(db_nm, DIV_COLLECT, division_dict)
+    return dbc.insert_doc(db_nm, DIV_COLLECT, div_dict)
 
 
 def del_div(reg_code):
@@ -66,8 +72,9 @@ def main():
     Run this as a program to see the output formats!
     """
     print("Interactive test of msa data module.")
-    print(f'{fetch_divisions()=}')
-    print(f'{get_choices()=}')
+    print(f'{fetch_divisions()=}\n\n')
+    print(f'{get_choices()=}\n\n')
+    print(f'{fetch_division_by_code("NEWENG")=}')
 
 
 if __name__ == '__main__':
