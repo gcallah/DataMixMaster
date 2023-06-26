@@ -27,6 +27,7 @@ from geo_data.consts import (
     POP2020,
 )
 
+COUNTY_LINK = 'county_link'
 COUNTIES = 'Counties'
 DIVISION = 'division'
 STATE_NM = 'name'
@@ -65,6 +66,11 @@ STATE_FIELDS = {
     MORE_INFO: {
         DISP_NAME: MORE_INFO_DISP_NM,
         DESCR: 'A link to more on this state.',
+        MARKDOWN: 1,
+    },
+    COUNTY_LINK: {
+        DISP_NAME: COUNTIES,
+        DESCR: 'A link to the counties for this state.',
         MARKDOWN: 1,
     },
 }
