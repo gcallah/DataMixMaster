@@ -3,6 +3,11 @@ from common.form_filler import (
 )
 import common.fields as cflds
 
+from geo_data.consts import (
+    POP2020,
+    POP2020_DESCR,
+    POP2020_DISP_NAME,
+)
 REGION_NM = 'name'
 REGION_CODE = 'code'
 
@@ -15,6 +20,10 @@ REGION_FIELDS = {
     REGION_NM: {
         DISP_NAME: 'Region Name',
         DESCR: 'The name of the region',
+    },
+    POP2020: {
+        DISP_NAME: POP2020_DISP_NAME,
+        DESCR: POP2020_DESCR,
     },
 }
 
