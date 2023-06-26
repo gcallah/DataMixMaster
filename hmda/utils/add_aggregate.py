@@ -8,60 +8,110 @@ import hmda.flds_descrs as fldsd
 import hmda.aggr_query as agq
 
 COUNT = 'count'
+AVG = 'average'
+MED = 'median'
 
 
-def add_aggr_fld(states):
+def add_aggr_fld(states, agg_type, field):
     dbc.connectDB()
 
-    field = fldsd.LTV
-    field_name = field + "_average"
-
-    national_data = {2018: [], 2019: [], 2020: [], 2021: []}
-
-    for state in states:
-        print(f'Creating aggregate for: {state}')
-        PIPELINE = [{"$match": {field: {'$ne': {"$type": "string"},
-                     '$lt': 150}}},
-                    {'$group': {'_id': (f'${fldsd.YEAR}'),
-                     (field_name): {'$avg': f'${field}'},
-                      COUNT: {'$sum': 1}
-                        }},
-                    {'$set': {field_name: {'$round': [f'${field_name}', 2]}}}]
-
-        docs = dbc.aggregate(db_nm=dbc.HMDA_DB,
-                             collect_nm=state,
-                             pipeline=PIPELINE)
-
-        for doc in docs:
-            national_data[doc['_id']].append(doc)
-            year = doc['_id']
-            filters = {fldsd.YEAR: year, fldsd.STATE: state}
+    if (agg_type == AVG):
+    
+        field_name = field + "_average"
+    
+        national_data = {2018: [], 2019: [], 2020: [], 2021: []}
+    
+        for state in states:
+            print(f'Creating aggregate for: {state}')
+            PIPELINE = [{"$match": {field: {'$ne': {"$type": "string"},
+                         '$lt': 150}}},
+                        {'$group': {'_id': (f'${fldsd.YEAR}'),
+                         (field_name): {'$avg': f'${field}'},
+                          COUNT: {'$sum': 1}
+                            }},
+                        {'$set': {field_name: {'$round': [f'${field_name}', 2]}}}]
+    
+            docs = dbc.aggregate(db_nm=dbc.HMDA_DB,
+                                 collect_nm=state,
+                                 pipeline=PIPELINE)
+    
+            for doc in docs:
+                national_data[doc['_id']].append(doc)
+                year = doc['_id']
+                filters = {fldsd.YEAR: year, fldsd.STATE: state}
+                dbc.update_fld(db_nm=dbc.HMDA_DB,
+                               collect_nm=agq.AGGR_COLLECTION,
+                               fld_nm=field_name,
+                               filters=filters, fld_val=doc[field_name])
+    
+        # For average aggregates, we keep track of each average for state and
+        # year, as well as the number of mortgages used to calculate it. Then
+        # once all the states are done running, we use those values to calculate
+        # the national aggregate manually
+    
+        for year in fldsd.YEARS:
+            dividend = 0
+            divisor = 0
+            for doc in national_data[year]:
+                doc_count = doc[COUNT]
+                divisor += doc_count
+                dividend += doc[field_name]*doc_count
+            national_average = round((dividend/divisor), 2)
+            print(f'In the year {year}, {national_average=}')
+    
+            filters = {fldsd.YEAR: year, fldsd.COUNTRY: 'USA'}
             dbc.update_fld(db_nm=dbc.HMDA_DB,
                            collect_nm=agq.AGGR_COLLECTION,
                            fld_nm=field_name,
-                           filters=filters, fld_val=doc[field_name])
+                           filters=filters, fld_val=national_average)
 
-    # For average aggregates, we keep track of each average for state and
-    # year, as well as the number of mortgages used to calculate it. Then
-    # once all the states are done running, we use those values to calculate
-    # the national aggregate manually
+    if (agg_type == MED):
 
-    for year in fldsd.YEARS:
-        dividend = 0
-        divisor = 0
-        for doc in national_data[year]:
-            doc_count = doc[COUNT]
-            divisor += doc_count
-            dividend += doc[field_name]*doc_count
-        national_average = round((dividend/divisor), 2)
-        print(f'In the year {year}, {national_average=}')
+        field_name = field + "_median"
 
-        filters = {fldsd.YEAR: year, fldsd.COUNTRY: 'USA'}
-        dbc.update_fld(db_nm=dbc.HMDA_DB,
-                       collect_nm=agq.AGGR_COLLECTION,
-                       fld_nm=field_name,
-                       filters=filters, fld_val=national_average)
+        agg_ary = 'valueArray'
+        even = 'isEven'
+        size = 'size'
+        midd = 'middle'
+        midd_val = 'middleValue'
+        b_midd_val = 'beforeMiddleValue'
+        b_midd = 'beforeMiddle'
+        midd_avg = 'middleAverage'
+        median = 'median'
 
+        for state in states:
+            PIPELINE = [{"$match": {field: {'$ne': {"$type": "string"}}}},
+                        {"$sort": {field: 1}},
+                        {'$group': {'_id': (f'${fldsd.YEAR}'),
+                         agg_ary: {'$push':f'${field}'}}},
+                        {'$project': {agg_ary:1,
+                                      size: {f'${size}':[f'${agg_ary}']}}},
+                        {'$project': {agg_ary:1, size:1,
+                                      even:{'$eq':[{'$mod':[f'${size}',2]}, 0]},
+                                      midd: {'$trunc': {'$divide': [f'${size}',2]}}}},
+                        {'$project': {agg_ary:1, size:1, even:1, midd:1,
+                                      b_midd: {'$subtract': [f'${midd}', 1]}}},
+                        {'$project': {agg_ary:1, size:1, even:1, midd:1, b_midd:1,
+                                      b_midd_val: {'$arrayElemAt': [f'${agg_ary}', f'${b_midd}']},
+                                      midd_val: {'$arrayElemAt': [f'${agg_ary}', f'${midd}']}}},
+                        {'$project': {agg_ary:1, size:1, even:1, midd:1, midd_val:1, b_midd:1, b_midd_val:1,
+                            midd_avg: {'$divide':[{'$add':[f'${b_midd_val}',f'${midd_val}']},2]}}},
+                        {'$project': {'median': {'$cond': {'if':f'${even}',
+                                                           'then': f'${midd_avg}',
+                                                           'else': {'$arrayElemAt': [f'${agg_ary}', f'${midd}']}}}}}
+                                      
+                            ]
+
+            docs = dbc.aggregate(db_nm=dbc.HMDA_DB,
+                                 collect_nm=state,
+                                 pipeline=PIPELINE)
+            for doc in docs:
+                print('DOCS ARE!!!!!!!!!!!!!!!!!!!!!!!!!')
+                print(doc)
+
+
+
+    
     return True
 
 
@@ -115,9 +165,10 @@ def add_aggr_api(states):
 
 def main():
     STATE_CODES = st.fetch_state_codes()
-    add_aggr_fld(STATE_CODES)
-    STATES = st.fetch_states()
-    add_aggr_api(STATES)
+    STATE_CODES = ['TEST_AK']
+    add_aggr_fld(states=STATE_CODES, agg_type=MED, field=fldsd.LOAN_AMT)
+    # STATES = st.fetch_states()
+    # add_aggr_api(STATES)
 
 
 if __name__ == '__main__':
