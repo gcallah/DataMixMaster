@@ -1,4 +1,5 @@
 import data.db_connect as dbc
+
 import hmda.aggr_query as agq
 import hmda.flds_descrs as fldsd
 
@@ -6,7 +7,7 @@ US = "USA"
 
 
 def create_nat_aggrs():
-    years = [2018, 2019, 2020, 2021]
+    years = fldsd.YEARS
     LIMIT = 999999999
     for year in years:
         yearly_aggregate = {fldsd.YEAR: year, fldsd.COUNTRY: US}

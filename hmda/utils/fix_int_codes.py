@@ -1,5 +1,7 @@
 import data.db_connect as dbc
+
 import hmda.flds_descrs as fldsd
+import geo_data.state_query as st
 
 
 def _add_leading_(length, string):
@@ -18,13 +20,10 @@ def fix_ints(states=None, years=None):
     dbc.connectDB()
 
     if (states is None):
-        states = []
-        with open('state_codes.txt') as file:
-            for line in file:
-                states.append(line.rstrip())
+        states = st.fetch_state_codes()
 
     if (years is None):
-        years = [2018, 2019, 2020, 2021]
+        years = fldsd.YEARS
 
     for state in states:
         print(f'Working on state {state}')

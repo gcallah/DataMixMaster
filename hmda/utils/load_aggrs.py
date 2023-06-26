@@ -1,4 +1,6 @@
 import data.db_connect as dbc
+import geo_data.state_query as st
+
 import hmda.aggr_query as agq
 import hmda.flds_interface as flds_int
 import hmda.flds_descrs as fldsd
@@ -32,14 +34,10 @@ def create_aggrs():
     client = dbc.connectDB()
     print(client)
 
-    states = []
-    with open('state_codes.txt') as file:
-        for line in file:
-            states.append(line.rstrip())
+    states = st.fetch_state_codes()
 
-    years = [2018, 2019, 2020, 2021]
-    states = ['CO', 'CT', 'DE', 'DC', 'FL', 'GA', 'HI', 'ID', 'IL', 'IN',
-              'IA', 'KS', 'KY', 'LA']
+    years = fldsd.YEARS
+
     LIMIT = 99999999
 
     fields_dict = get_aggr_dict()

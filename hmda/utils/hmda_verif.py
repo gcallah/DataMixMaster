@@ -1,5 +1,8 @@
 import sys
+
 import data.db_connect as dbc
+import geo_data.state_query as st
+
 import hmda.flds_descrs as fldsd
 
 YEAR_ARG = 2
@@ -105,8 +108,13 @@ def main():
     assert len(year) == YEAR_LEN
     year = int(year)
 
-    codes_are_correct(state, year)
-    inc_div_ami_calcd(state, year)
+    YEARS = fldsd.YEARS
+    states = st.fetch_state_codes()
+
+    for state in states:
+        for year in YEARS:
+            codes_are_correct(state, year)
+            inc_div_ami_calcd(state, year)
 
 
 if __name__ == '__main__':
