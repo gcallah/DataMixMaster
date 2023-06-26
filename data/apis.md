@@ -16,7 +16,7 @@ And really, we ought to have called these things "data aources," not "APIs,"
 but we didn't know that then.
 
 
-## The Meaning of our fields:
+## The Meaning of Our Fields:
 
 - `API_ID`: We could have just relied on our DB's own ID, but we started out in JSON, so we have this field as well.
 - `active`: A boolean: we can continue to store an API, but de-activate it.
