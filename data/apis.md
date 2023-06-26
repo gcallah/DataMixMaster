@@ -35,14 +35,15 @@ but we didn't know that then.
 - `cols`: What to do with each column. The subfields are:
     - `drop`: Should we eliminate this column from our results (boolean).
     - `rename`: Rename the column to the value of this field.
-    - `domain`: What sort of data this column contains, e.g., a toal, an average, etc.
+    - `domain`: What sort of data this column contains, e.g., a total, an average, etc.
 - `data`: This field will cache the data after the first fetch.
-- `col_hdr_path`: 
-- `col_hdr_kind`: 
-- `data_path`: 
-- `data_kind`: 
+- `col_hdr_path`: This field tells us how to navigate to the column headers.
+- `col_hdr_kind`: This field is a little mysterious!
+- `data_path`: This field tells us how to navigate to the data.
+- `data_kind`: This field is a little mysterious!
 - `APIsubset`: Which of our users should see this API.
-- `indicator`: 
+- `indicator`: This is the World Bank's way to select a particular dataset.
+- `series_id`: This is FRED's way to select a particular dataset. We really ought to have used 1 field for indicator and series_id..
 - `start_date`: When does the data start?
 - `end_date`: When does it end?
 - `key_type`: How do we find the primary key for this data?
