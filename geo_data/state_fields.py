@@ -22,6 +22,9 @@ from api_server.consts import (
 )
 
 from geo_data.consts import (
+    CAPITAL,
+    CAPITAL_DISP_NAME,
+    CAPITAL_DESCR,
     FIPS,
     FIPS_DISP_NM,
     POP2020,
@@ -52,6 +55,10 @@ STATE_FIELDS = {
     FIPS: {
         DISP_NAME: FIPS_DISP_NM,
         DESCR: 'FIPS for this state',
+    },
+    CAPITAL: {
+        DISP_NAME: CAPITAL_DISP_NAME,
+        DESCR: CAPITAL_DESCR,
     },
     POP2020: {
         DISP_NAME: POP2020_DISP_NAME,
