@@ -25,6 +25,8 @@ from geo_data.consts import (
     FIPS,
     FIPS_DISP_NM,
     POP2020,
+    POP2020_DISP_NAME,
+    POP2020_DESCR,
 )
 
 COUNTY_LINK = 'county_link'
@@ -52,8 +54,8 @@ STATE_FIELDS = {
         DESCR: 'FIPS for this state',
     },
     POP2020: {
-        DISP_NAME: 'Pop. (2020)',
-        DESCR: 'The population for this state per the 2020 census.',
+        DISP_NAME: POP2020_DISP_NAME,
+        DESCR: POP2020_DESCR,
     },
     DIVISION: {
         DISP_NAME: 'Division',

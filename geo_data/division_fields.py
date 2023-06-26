@@ -4,6 +4,12 @@ from common.form_filler import (
 )
 import common.fields as cflds
 
+from geo_data.consts import (
+    POP2020,
+    POP2020_DESCR,
+    POP2020_DISP_NAME,
+)
+
 DIV_NM = 'name'
 DIV_CODE = 'code'
 REGION = 'region'
@@ -20,6 +26,10 @@ DIV_FIELDS = {
     DIV_NM: {
         DISP_NAME: 'Division Name',
         DESCR: 'The name of the division',
+    },
+    POP2020: {
+        DISP_NAME: POP2020_DISP_NAME,
+        DESCR: POP2020_DESCR,
     },
     REGION: {
         DISP_NAME: 'Region',
