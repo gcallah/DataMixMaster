@@ -22,6 +22,7 @@ def get_query_fld_names():
     flds = sqf.get_query_fld_names()
     flds.remove(fldsd.CENSUS_TRACT)
     flds.append(fldsd.LTV_AVG)
+    flds.append(fldsd.LOAN_AMT_MED)
     return flds
 
 

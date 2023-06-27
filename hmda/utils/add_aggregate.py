@@ -2,6 +2,7 @@ from datetime import datetime
 
 import data.apis as apis
 import data.db_connect as dbc
+import geo_data.state_fields as stf
 import geo_data.state_query as st
 
 import hmda.aggr_query as agq
@@ -10,13 +11,27 @@ import hmda.flds_descrs as fldsd
 COUNT = 'count'
 AVG = 'average'
 MED = 'median'
+DISP_NAME = 'display_name'
+ABREV = 'abbreviation'
+SUFFIX = 'suffix'
+
+FLD_INF = {
+    AVG: {DISP_NAME: 'Average', ABREV: 'AVG', SUFFIX: '_average'},
+    MED: {DISP_NAME: 'Median', ABREV: 'MED', SUFFIX: '_median'},
+}
 
 
-def add_aggr_fld(states, agg_type, field):
+def combined_fld_nm(field, aggr_type):
+    return field + FLD_INF[aggr_type][SUFFIX]
+
+
+def add_aggr_fld(states, aggr_type, field):
     dbc.connectDB()
 
-    if (agg_type == AVG):
-        field_name = field + "_average"
+    field_name = combined_fld_nm(field, aggr_type)
+    print(field_name)
+
+    if (aggr_type == AVG):
         national_data = {2018: [], 2019: [], 2020: [], 2021: []}
 
         for state in states:
@@ -38,6 +53,8 @@ def add_aggr_fld(states, agg_type, field):
                 national_data[doc['_id']].append(doc)
                 year = doc['_id']
                 filters = {fldsd.YEAR: year, fldsd.STATE: state}
+                print(doc)
+                print(doc[field_name])
                 dbc.update_fld(db_nm=dbc.HMDA_DB,
                                collect_nm=agq.AGGR_COLLECTION,
                                fld_nm=field_name,
@@ -66,9 +83,7 @@ def add_aggr_fld(states, agg_type, field):
                            fld_nm=field_name,
                            filters=filters, fld_val=national_average)
 
-    if (agg_type == MED):
-
-        field_name = field + "_median"
+    if (aggr_type == MED):
 
         agg_ary = 'valueArray'
         even = 'isEven'
@@ -79,8 +94,9 @@ def add_aggr_fld(states, agg_type, field):
         b_mid = 'beforeMiddle'
         mid_avg = 'middleAverage'
         median = 'median'
-csc
+
         for state in states:
+            print(f'Creating {aggr_type} for {field} aggregate for: {state}')
             PIPELINE = [{"$match":
                          {field: {'$ne': {"$type": "string"}}}},
                         {"$sort":
@@ -136,33 +152,52 @@ csc
                                  collect_nm=state,
                                  pipeline=PIPELINE)
             for doc in docs:
-                print('DOCS ARE!!!!!!!!!!!!!!!!!!!!!!!!!')
                 print(doc)
+                year = doc['_id']
+                filters = {fldsd.YEAR: year, fldsd.STATE: state}
+                dbc.update_fld(db_nm=dbc.HMDA_DB,
+                               collect_nm=agq.AGGR_COLLECTION,
+                               fld_nm=field_name,
+                               filters=filters, fld_val=doc[median])
+
+        for year in fldsd.YEARS:
+            filters = {fldsd.YEAR: year, fldsd.COUNTRY: 'USA'}
+            dbc.update_fld(db_nm=dbc.HMDA_DB,
+                           collect_nm=agq.AGGR_COLLECTION,
+                           fld_nm=field_name,
+                           filters=filters, fld_val='NA')
 
     return True
 
 
-def add_aggr_api(states):
+def add_aggr_api(states, aggr_type, field):
     for state in states:
-        state_code = state[st.STATE_ABBREV]
-        state_name = state[st.STATE_NM]
+        state_code = state[stf.STATE_CODE]
+        state_name = state[stf.STATE_NM]
+        print(f'{state_name=}')
+        print(f'{state_code=}')
+        print(f'{field=}')
         print('-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-')
-        print(state_name)
+        type_disp_name = FLD_INF[aggr_type][DISP_NAME]
+        type_abrev_name = FLD_INF[aggr_type][ABREV]
+        fld_disp_name = fldsd.HMDA_FIELDS[field][fldsd.DISP_NAME]
+        combined_field_name = combined_fld_nm(field, aggr_type)
         api = {
-              'name': f'LTV Average for {state_name}',
-              'descr': 'Average LTV percentage for the state.',
+              'name': f'{fld_disp_name} {type_disp_name} for {state_name}',
+              'descr': f'{type_disp_name} {fld_disp_name} for the state.',
               'cite': 'HMDA',
               'cat_code': 'HMDA',
               'stype': '1Y',
-              'domain': 'average',
+              'domain': aggr_type,
               'country': 'USA',
-              'API_ID': f'HMDA_LTV_AVG_{state_code}',
+              'API_ID': f'HMDA_LTV_{type_abrev_name}_{state_code}',
               'url': 'https://api.datamixmaster.com/HMDAData/aggregate/list',
               'active': True,
               'cols': {
-                'loan_to_value_ratio_average': {
-                  'domain': 'average',
-                  'rename': f'{state_name}: Mortg. Loan To Value Avg.'
+                combined_field_name: {
+                  'domain': aggr_type,
+                  'rename':
+                  f'{state_name}: Mortg. Loan To Value {type_abrev_name}.'
                 },
                 'activity_year': {'rename': 'Year'},
                 'state_code': {'drop': True}
@@ -174,7 +209,7 @@ def add_aggr_api(states):
               'col_hdr_kind': 'key',
               'data_path': ['Mortgage Aggregates'],
               'data_kind': 'value',
-              'params': {'fields': 'loan_to_value_ratio_average',
+              'params': {'fields': combined_field_name,
                          'states': state_code},
               'loader': 'UrlLoader',
               'create_date': datetime.today().strftime('%Y/%m/%d'),
@@ -191,11 +226,10 @@ def add_aggr_api(states):
 
 
 def main():
-    STATE_CODES = st.fetch_state_codes()
-    STATE_CODES = ['TEST_AK']
-    add_aggr_fld(states=STATE_CODES, agg_type=MED, field=fldsd.LOAN_AMT)
-    # STATES = st.fetch_states()
-    # add_aggr_api(STATES)
+    state_codes = st.fetch_state_codes()
+    add_aggr_fld(states=state_codes, aggr_type=MED, field=fldsd.LOAN_AMT)
+    states = st.fetch_states()
+    add_aggr_api(states=states, aggr_type=AVG, field=fldsd.LTV)
 
 
 if __name__ == '__main__':

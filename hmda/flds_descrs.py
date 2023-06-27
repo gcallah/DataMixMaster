@@ -22,6 +22,7 @@ CENSUS_TRACT_LEN = 11
 LTV = 'loan_to_value_ratio'
 LTV_AVG = 'loan_to_value_ratio_average'
 LOAN_AMT = 'loan_amount'
+LOAN_AMT_MED = 'loan_amount_median'
 INT_RATE = 'interest_rate'
 COUNTY = 'county_code'
 COUNTY_LEN = 5
@@ -105,6 +106,9 @@ LTV_0_DESCR = 'Under 65%'
 LTV_SAMPLE_VALUE = 67.45
 
 NA = 'NA'
+
+ABREV = 'abbreviation'
+VALUE_TYPE = 'value_type'
 
 HMDA_FIELDS = {
     YEAR: {
@@ -203,6 +207,8 @@ HMDA_FIELDS = {
         DESCR: 'The ratio of the total amount of debt secured by the '
                + 'property to the value of the property relied on in '
                + 'making the credit decision.',
+        ABREV: 'LTV',
+        VALUE_TYPE: 'percentage',
         CHOICES: {
             0: {
                 DESCR: LTV_0_DESCR,
@@ -291,6 +297,11 @@ HMDA_FIELDS = {
                 HI_VAL: MAX_DB_INT,
             },
         },
+    },
+    LOAN_AMT_MED: {
+        DISP_NAME: 'Loan Amount Median',
+        DESCR: 'Loan Amount Median',
+        HIDDEN: True,
     },
     INT_RATE: {
         DISP_NAME: 'Interest Rate',
