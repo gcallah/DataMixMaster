@@ -6,8 +6,6 @@ import common.form_filler as ff
 
 # Nothing to pick here!
 REGION_FORM_FLDS = [
-    {
-    },
 ]
 
 

@@ -182,20 +182,21 @@ def add_aggr_api(states, aggr_type, field):
         type_abrev_name = FLD_INF[aggr_type][ABREV]
         fld_disp_name = fldsd.HMDA_FIELDS[field][fldsd.DISP_NAME]
         combined_field_name = combined_fld_nm(field, aggr_type)
+        AVERAGE = 'average'
         api = {
               'name': f'{fld_disp_name} {type_disp_name} for {state_name}',
               'descr': f'{type_disp_name} {fld_disp_name} for the state.',
               'cite': 'HMDA',
               'cat_code': 'HMDA',
               'stype': '1Y',
-              'domain': aggr_type,
+              'domain': AVERAGE,
               'country': 'USA',
               'API_ID': f'HMDA_LTV_{type_abrev_name}_{state_code}',
               'url': 'https://api.datamixmaster.com/HMDAData/aggregate/list',
               'active': True,
               'cols': {
                 combined_field_name: {
-                  'domain': aggr_type,
+                  'domain': AVERAGE,
                   'rename':
                   f'{state_name}: Mortg. Loan To Value {type_abrev_name}.'
                 },
