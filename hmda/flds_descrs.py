@@ -114,7 +114,7 @@ LTV_SAMPLE_VALUE = 67.45
 NA = 'NA'
 
 ABREV = 'abbreviation'
-VALUE_TYPE = 'value_type'
+UNITS = 'units'
 
 HMDA_FIELDS = {
     YEAR: {
@@ -214,7 +214,7 @@ HMDA_FIELDS = {
                + 'property to the value of the property relied on in '
                + 'making the credit decision.',
         ABREV: 'LTV',
-        VALUE_TYPE: 'percentage',
+        UNITS: 'Percentage',
         CHOICES: {
             0: {
                 DESCR: LTV_0_DESCR,
@@ -273,6 +273,7 @@ HMDA_FIELDS = {
         DISP_NAME: 'Loan Amount',
         DESCR: 'The amount of the covered loan, or the amount applied for',
         ABREV: 'LAMT',
+        UNITS: 'Dollars',
         CHOICES: {
             0: {
                 DESCR: 'Under $70,000',
