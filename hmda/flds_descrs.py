@@ -1,5 +1,11 @@
 from common.fields import (
-    LINK, VAL, LINK_ACTIVATE, HOVER, HIDDEN,
+    GRAPH,
+    HIDDEN,
+    HOVER,
+    LINE,
+    LINK,
+    LINK_ACTIVATE,
+    VAL,
 )
 from common.form_filler import (
     CHOICES, DISP_NAME, DESCR, LOW_VAL, HI_VAL
@@ -259,13 +265,9 @@ HMDA_FIELDS = {
     },
     LTV_AVG: {
         DISP_NAME: 'LTV Avg.',
-        DESCR: 'LTV Avg.',
+        DESCR: 'The mean loan-to-value % for all loans in the region.',
         HIDDEN: True,
-        # CHOICES: {
-        #     'Mean': {
-        #         DESCR: '',
-        #         },
-        # }
+        GRAPH: LINE,
     },
     LOAN_AMT: {
         DISP_NAME: 'Loan Amount',
@@ -300,8 +302,9 @@ HMDA_FIELDS = {
     },
     LOAN_AMT_MED: {
         DISP_NAME: 'Loan Amount Median',
-        DESCR: 'Loan Amount Median',
+        DESCR: 'The median value of all loans in the region.',
         HIDDEN: True,
+        GRAPH: LINE,
     },
     INT_RATE: {
         DISP_NAME: 'Interest Rate',

@@ -12,6 +12,9 @@ CLICK = 'click'
 HIDDEN = 'hidden'
 IS_KEY_FLD = 'isKeyField'
 MARKDOWN = 'markdown'  # field contains markdown
+GRAPH = 'graph'
+BAR = 'bar'
+LINE = 'line'
 
 # Common field names:
 MORE_INFO = 'more_info'
