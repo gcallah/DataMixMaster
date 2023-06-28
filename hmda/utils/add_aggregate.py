@@ -181,6 +181,7 @@ def add_aggr_api(states, aggr_type, field):
         type_disp_name = FLD_INF[aggr_type][DISP_NAME]
         type_abrev_name = FLD_INF[aggr_type][ABREV]
         fld_disp_name = fldsd.HMDA_FIELDS[field][fldsd.DISP_NAME]
+        fld_abrev = fldsd.HMDA_FIELDS[field][fldsd.ABREV]
         combined_field_name = combined_fld_nm(field, aggr_type)
         AVERAGE = 'average'
         api = {
@@ -191,14 +192,14 @@ def add_aggr_api(states, aggr_type, field):
               'stype': '1Y',
               'domain': AVERAGE,
               'country': 'USA',
-              'API_ID': f'HMDA_LTV_{type_abrev_name}_{state_code}',
+              'API_ID': f'HMDA_{fld_abrev}_{type_abrev_name}_{state_code}',
               'url': 'https://api.datamixmaster.com/HMDAData/aggregate/list',
               'active': True,
               'cols': {
                 combined_field_name: {
                   'domain': AVERAGE,
                   'rename':
-                  f'{state_name}: Mortg. Loan To Value {type_abrev_name}.'
+                  f'{state_name}: Mortg. {fld_disp_name} {type_abrev_name}.'
                 },
                 'activity_year': {'rename': 'Year'},
                 'state_code': {'drop': True}
@@ -222,15 +223,15 @@ def add_aggr_api(states, aggr_type, field):
               'pk_fmt': '%Y'
             }
         print(api)
-        dbc.insert_doc(db_nm=dbc.API_DB, collect_nm=apis.API_COLLECT,
-                       doc=api, with_date=False)
+        #dbc.insert_doc(db_nm=dbc.API_DB, collect_nm=apis.API_COLLECT,
+        #               doc=api, with_date=False)
 
 
 def main():
-    state_codes = st.fetch_state_codes()
-    add_aggr_fld(states=state_codes, aggr_type=MED, field=fldsd.LOAN_AMT)
+    # state_codes = st.fetch_state_codes()
+    # add_aggr_fld(states=state_codes, aggr_type=MED, field=fldsd.LOAN_AMT)
     states = st.fetch_states()
-    add_aggr_api(states=states, aggr_type=AVG, field=fldsd.LTV)
+    add_aggr_api(states=states, aggr_type=MED, field=fldsd.LOAN_AMT)
 
 
 if __name__ == '__main__':

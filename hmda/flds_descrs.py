@@ -272,6 +272,7 @@ HMDA_FIELDS = {
     LOAN_AMT: {
         DISP_NAME: 'Loan Amount',
         DESCR: 'The amount of the covered loan, or the amount applied for',
+        ABREV: 'LAMT',
         CHOICES: {
             0: {
                 DESCR: 'Under $70,000',
