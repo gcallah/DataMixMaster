@@ -80,6 +80,13 @@ def state_exists(state_abbrev):
     return state_abbrev in states
 
 
+def fetch_state_by_code(state_code: str) -> dict:
+    state = states.get_doc(state_code)
+    if state:
+        state = state.to_json()
+    return state
+
+
 def fetch_states(choices=True, fmt=DICT):
     """
     We should, as we can, replace calls to this func with choices

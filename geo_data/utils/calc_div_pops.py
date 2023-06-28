@@ -41,11 +41,8 @@ def update_div_pops(div_pops: dict):
 
 def main():
     divs = get_divs()
-    # print(f'******\n{divs=}\n\n')
     states = get_states()
-    # print(f'******\n{states=}')
     div_pops = calc_div_pops(divs, states)
-    print(f'{div_pops=}')
     update_div_pops(div_pops)
 
 

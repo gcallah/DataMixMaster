@@ -1,8 +1,15 @@
 from common.form_filler import (
-    DESCR, DISP_NAME
+    DESCR,
+    DISP_NAME
 )
 import common.fields as cflds
 from common.fields import MORE_INFO
+
+from api_server.consts import (
+    GEO_DATA,
+    RETRIEVE,
+    USSTATE,
+)
 
 from geo_data.consts import (
     FIPS,
@@ -31,6 +38,10 @@ COUNTY_FIELDS = {
     STATE: {
         DISP_NAME: 'State',
         DESCR: 'The state the county is in.',
+        # semi-hardcoding the URL here is unfortunate;
+        # we ought to find a way around this!
+        cflds.LINK: f'/{GEO_DATA}/{USSTATE}/{RETRIEVE}/{cflds.VAL}',
+        cflds.LINK_ACTIVATE: cflds.HOVER,
     },
     POP2020: {
         DISP_NAME: 'Population (2020 census)',

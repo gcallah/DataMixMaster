@@ -66,6 +66,10 @@ def fetch_states_as_dict():
     return state_dict
 
 
+def fetch_state_by_code():
+    pass
+
+
 """
 Right now add and del state are only used by tests, and
 so don't need tests themselves.
