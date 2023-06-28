@@ -10,7 +10,8 @@ from api_server.apis.add_api import api as add_api
 from api_server.apis.api_data import api as api_data
 from api_server.apis.dmm_data import api as dmm_data
 from api_server.apis.enums import api as enums
-from api_server.apis.geo_data import api as geo_data
+# had to change module name for tests to work:
+from api_server.apis.geodata import api as geo_data
 from api_server.apis.hmda_data import api as hmda_data
 from api_server.apis.infra import api as infra
 from api_server.apis.menus import api as menu_data
@@ -28,7 +29,7 @@ from api_server.apis.enums import (  # noqa F401
     STYPE_MAP,
 )
 
-from api_server.apis.geo_data import (  # noqa F401
+from api_server.apis.geodata import (  # noqa F401
     COUNTRIES,
     USDIVISION_FIELDS,
     USREGION_FIELDS,

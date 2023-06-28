@@ -3,10 +3,12 @@ Read county populations and areas per state into our DB.
 """
 import data.db_connect as dbc
 
+from common.fields import ORIGIN
+
 import geo_data.state_query as sqry
 
 USAGE = 'state_county_link.py'
-BASE_URL = 'misc/US_Counties/results?state='
+BASE_URL = '$ORIGIN/misc/US_Counties/results?state='
 COUNTY_FLD = 'county_link'
 COUNTY_STR = 'Counties'
 

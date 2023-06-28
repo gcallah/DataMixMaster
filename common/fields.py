@@ -3,18 +3,20 @@ from copy import deepcopy
 from common.form_filler import (
     CHOICES, DESCR, DISP_NAME, HI_VAL, LOW_VAL,
 )
+
+BAR = 'bar'
+CLICK = 'click'
+GRAPH = 'graph'
+HIDDEN = 'hidden'
+HOVER = 'hover'
+IS_KEY_FLD = 'isKeyField'
+LINE = 'line'
 LINK = 'link'
-VAL = '$VAL'
 LINK_TYPE = 'link-type'
 LINK_ACTIVATE = 'link-activate'
-HOVER = 'hover'
-CLICK = 'click'
-HIDDEN = 'hidden'
-IS_KEY_FLD = 'isKeyField'
 MARKDOWN = 'markdown'  # field contains markdown
-GRAPH = 'graph'
-BAR = 'bar'
-LINE = 'line'
+ORIGIN = '$ORIGIN'
+VAL = '$VAL'
 
 # Common field names:
 MORE_INFO = 'more_info'

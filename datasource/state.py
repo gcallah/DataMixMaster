@@ -2,22 +2,27 @@
 """
 A very simple class to describe our states.
 """
-import geo_data.state_query as db_sts
+from geo_data.state_query import (
+    STATE_CODE,
+    STATE_NM,
+)
 
 from datasource.repo_obj import RepoObj
 
-# constant forwarding:
-STATE_CODE = db_sts.STATE_CODE
-STATE_NM = db_sts.STATE_NM
+TEST_CODE = 'iu'
+
+TEST_STATE_FLDS = {
+    STATE_CODE: TEST_CODE,
+    STATE_NM: 'IU drip',
+}
 
 
 class State(RepoObj):
-    def __init__(self, abbrev: str, name: str):
+    def __init__(self, code: str, doc: dict):
         """
         """
         super().__init__()
-        self.flds[STATE_CODE] = abbrev
-        self.flds[STATE_NM] = name
+        self.flds = doc
 
     def get_id(self):
         return self.flds[STATE_CODE]

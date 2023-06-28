@@ -9,8 +9,7 @@ import datasource.data_repos.state_repo as srepo
 
 srepo.load_repos()
 
-TEST_CODE = 'TST'
-TEST_STATE = st.State(TEST_CODE, 'Some God-forsaken state')
+TEST_STATE = st.State(st.TEST_CODE, st.TEST_STATE_FLDS)
 
 
 @pytest.fixture(scope='function')
@@ -34,12 +33,12 @@ def test_states_fetch_dict():
     assert isinstance(srepo.fetch_states(), dict)
 
 
-def test_fetch_state_by_code(temp_state):
-    state = srepo.fetch_state_by_code(TEST_CODE)
+def test_fetch_by_code(temp_state):
+    state = srepo.fetch_by_code(st.TEST_CODE)
     assert state is not None
     assert isinstance(state, dict)
     assert len(state) > 0
 
 
-def test_fetch_state_by_missing_code(temp_state):
-    assert srepo.fetch_state_by_code('Not a state code!') is None
+def test_fetch_by_missing_code(temp_state):
+    assert srepo.fetch_by_code('Not a state code!') is None

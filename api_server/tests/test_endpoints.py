@@ -213,6 +213,20 @@ def test_state_map(mock_fetch_states_as_dict):
     assert isinstance(resp.json[ep.USSTATES], dict)
 
 
+@patch('datasource.data_repos.state_repo.fetch_by_code',
+       return_value={'code': 'CT', 'name': 'Connecticut'})
+def test_retrieve_state_by_code(mock_fetch_state):
+    resp = TEST_CLIENT.get(f'{ep.USSTATE_RETRIEVE_W_NS}/<CT>')
+    assert resp.status_code == OK
+
+
+@patch('datasource.data_repos.state_repo.fetch_by_code',
+       return_value=None)
+def test_retrieve_state_by_bad_code(mock_fetch_state):
+    resp = TEST_CLIENT.get(f'{ep.USSTATE_RETRIEVE_W_NS}/<JR>')
+    assert resp.status_code == NOT_FOUND
+
+
 @patch('ami.ami_form.get_form', return_value=[])
 def test_get_ami_form(mock_get_form):
     resp = TEST_CLIENT.get(f'{ep.AMI_FORM_W_NS}')

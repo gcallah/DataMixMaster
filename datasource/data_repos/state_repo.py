@@ -80,7 +80,8 @@ def state_exists(state_abbrev):
     return state_abbrev in states
 
 
-def fetch_state_by_code(state_code: str) -> dict:
+def fetch_by_code(state_code: str) -> dict:
+    load_if_needed()
     state = states.get_doc(state_code)
     if state:
         state = state.to_json()

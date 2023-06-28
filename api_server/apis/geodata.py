@@ -11,6 +11,8 @@ import werkzeug.exceptions as wz
 
 import common.api_common as acmn
 
+from common.fields import ORIGIN
+
 import datasource.data_repos.country_repo as crepo
 import datasource.data_repos.state_repo as srepo
 import datasource.data_repos.us_county_repo as ucrepo
@@ -52,6 +54,9 @@ from api_server.consts import (
     USSTATE,
     USSTATES,
 )
+
+# in HTTP header:
+REQ_ORIGIN = 'Origin'
 
 COUNTRIES = 'Countries'
 
@@ -360,17 +365,43 @@ class USStateForm(Resource):
         return {USSTATE_FORM: staform.get_form()}
 
 
+def fill_in_origin(origin: str, data: dict) -> dict:
+    if origin:
+        for entity in data:
+            flds = data[entity]
+            for fld in flds:
+                if isinstance(flds[fld], str) and ORIGIN in flds[fld]:
+                    flds[fld] = flds[fld].replace(ORIGIN, origin)
+    return data
+
+
 @api.route(f'/{USSTATE}/{MAP}')
 class USStateMap(Resource):
     """
     This endpoint serves USState data as a dict.
     """
-
     @api.response(HTTPStatus.OK, 'Success')
-    @api.response(HTTPStatus.NOT_FOUND, 'Data not found')
     @api.doc(params=staform.get_form_descr())
     def get(self):
         """
-        Returns USState data.
+        Returns US state data as a dictionary.
+        We must fill in the request origin in the URL for some links.
         """
-        return {USSTATES: staqry.fetch_states_as_dict()}
+        states = staqry.fetch_states_as_dict()
+        states = fill_in_origin(request.headers.get(REQ_ORIGIN), states)
+        return {USSTATES: states}
+
+
+@api.route(f'/{USSTATE}/{RETRIEVE}/<code>')
+class USStateRetrieve(Resource):
+    """
+    Get a single US state.
+    """
+    @api.response(HTTPStatus.OK, 'Success')
+    @api.response(HTTPStatus.NOT_FOUND, 'Data not found')
+    def get(self, code):
+        state = srepo.fetch_by_code(code)
+        if state:
+            return state
+        else:
+            raise wz.NotFound(f'No state found with {code=}')

@@ -3,7 +3,16 @@ from common.form_filler import (
     DISP_NAME
 )
 import common.fields as cflds
-from common.fields import MORE_INFO
+from common.fields import (
+    HOVER,
+    IS_KEY_FLD,
+    LINK,
+    LINK_ACTIVATE,
+    MARKDOWN,
+    MORE_INFO,
+    MORE_INFO_DISP_NM,
+    VAL,
+)
 
 from api_server.consts import (
     GEO_DATA,
@@ -29,7 +38,7 @@ COUNTY_FIELDS = {
     FIPS: {
         DISP_NAME: 'FIPS',
         DESCR: 'FIPS code for the county.',
-        cflds.IS_KEY_FLD: 1,
+        IS_KEY_FLD: 1,
     },
     COUNTY_NM: {
         DISP_NAME: 'County',
@@ -40,8 +49,8 @@ COUNTY_FIELDS = {
         DESCR: 'The state the county is in.',
         # semi-hardcoding the URL here is unfortunate;
         # we ought to find a way around this!
-        cflds.LINK: f'/{GEO_DATA}/{USSTATE}/{RETRIEVE}/{cflds.VAL}',
-        cflds.LINK_ACTIVATE: cflds.HOVER,
+        LINK: f'/{GEO_DATA}/{USSTATE}/{RETRIEVE}/{VAL}',
+        LINK_ACTIVATE: HOVER,
     },
     POP2020: {
         DISP_NAME: 'Population (2020 census)',
@@ -56,9 +65,9 @@ COUNTY_FIELDS = {
         DESCR: 'The core statistical area of the county.',
     },
     MORE_INFO: {
-        DISP_NAME: cflds.MORE_INFO_DISP_NM,
+        DISP_NAME: MORE_INFO_DISP_NM,
         DESCR: 'A link to more on this county.',
-        cflds.MARKDOWN: 1,
+        MARKDOWN: 1,
     },
 }
 
