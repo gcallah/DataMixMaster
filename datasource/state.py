@@ -3,6 +3,7 @@
 A very simple class to describe our states.
 """
 from geo_data.state_query import (
+    DIVISION,
     STATE_CODE,
     STATE_NM,
 )
@@ -10,8 +11,10 @@ from geo_data.state_query import (
 from datasource.repo_obj import RepoObj
 
 TEST_CODE = 'iu'
+TEST_DIV = 'NEWDIV'
 
 TEST_STATE_FLDS = {
+    DIVISION: TEST_DIV,
     STATE_CODE: TEST_CODE,
     STATE_NM: 'IU drip',
 }

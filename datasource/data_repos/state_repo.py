@@ -1,6 +1,7 @@
 
 """
 Our state data repo.
+The data is stored wrongly: only suitable for fetching choices.
 """
 
 import geo_data.state_query as sqry
@@ -90,8 +91,8 @@ def fetch_by_code(state_code: str) -> dict:
 
 def fetch_states(choices=True, fmt=DICT):
     """
-    We should, as we can, replace calls to this func with choices
-    True to calls to get_choices, for clarity.
+    We should, as we can, replace calls to this func
+    with choices == True to calls to get_choices, for clarity.
     """
     load_if_needed()
     if choices:
@@ -102,12 +103,9 @@ def fetch_states(choices=True, fmt=DICT):
         return states.fetch_list()
 
 
-def fetch_states_as_dict(div=None):
-    if not div:
-        return fetch_states()
-    else:
-        pass
-        # return y
+def fetch_states_as_dict():
+    states = fetch_states(choices=False)
+    return states
 
 
 def get_state_nm(state: str):
@@ -118,7 +116,7 @@ def get_state_nm(state: str):
 def main():
     print("Interactive test of state repo load.")
     print(f'{fetch_states(choices=False)=}\n\n')
-    print(f'{fetch_states()=}\n\n')
+    print(f'{fetch_states(choices=True)=}\n\n')
     print(f'{get_state_nm("CT")=}')
 
 

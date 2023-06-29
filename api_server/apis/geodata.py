@@ -387,7 +387,9 @@ class USStateMap(Resource):
         Returns US state data as a dictionary.
         We must fill in the request origin in the URL for some links.
         """
-        states = staqry.fetch_states_as_dict()
+        args = acmn.get_args_from_req(request)
+        div = args.get(staqry.DIVISION, None)
+        states = staqry.fetch_states_as_dict(div=div)
         states = fill_in_origin(request.headers.get(REQ_ORIGIN), states)
         return {USSTATES: states}
 

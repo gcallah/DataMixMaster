@@ -9,6 +9,7 @@ from geo_data.consts import (
     FIPS,
 )
 from geo_data.state_fields import (
+    DIVISION,
     STATE_CODE,
     STATE_NM,
 )
@@ -19,10 +20,13 @@ STATE_DOESNT_EXIST = -2
 STATE_DB = dbc.GEO_DB
 STATE_COLLECT = 'states'
 
+TEST_DIV = 'OLIVIA'
+
 TEST_STATE = {
     STATE_CODE: 'XY',
     STATE_NM: 'Xanadu',
     FIPS: '99',
+    DIVISION: TEST_DIV,
 }
 
 
@@ -54,7 +58,7 @@ def fetch_state_codes():
     return filt_state_list
 
 
-def fetch_states_as_dict():
+def fetch_states_as_dict(div=None):
     """
     Sometimes it is more convenient to have a dictionary
     than a list!
@@ -62,6 +66,8 @@ def fetch_states_as_dict():
     state_list = fetch_states()
     state_dict = {}
     for state in state_list:
+        if div and div != state[DIVISION]:
+            continue
         state_dict[state[STATE_CODE]] = state
     return state_dict
 
