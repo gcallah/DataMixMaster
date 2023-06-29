@@ -14,9 +14,13 @@ DIV_NM = 'name'
 DIV_CODE = 'code'
 REGION = 'region'
 
+STATE_LINK = 'state_link'
+STATES = 'States'
+
 DIV_CODE_DISP = 'Division Code'
 TEST_FLD_NM = DIV_CODE
 TEST_FLD_DISP_NM = DIV_CODE_DISP
+
 DIV_FIELDS = {
     DIV_CODE: {
         DISP_NAME: DIV_CODE_DISP,
@@ -34,7 +38,12 @@ DIV_FIELDS = {
     REGION: {
         DISP_NAME: 'Region',
         DESCR: 'The region the division is in',
-    }
+    },
+    STATE_LINK: {
+        DISP_NAME: STATES,
+        DESCR: 'A link to the states for this division.',
+        cflds.MARKDOWN: 1,
+    },
 }
 
 

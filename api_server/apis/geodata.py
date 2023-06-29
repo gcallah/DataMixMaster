@@ -63,6 +63,16 @@ COUNTRIES = 'Countries'
 api = Namespace(GEO_DATA, 'Fetching our geographical data.')
 
 
+def fill_in_origin(origin: str, data: dict) -> dict:
+    if origin:
+        for entity in data:
+            flds = data[entity]
+            for fld in flds:
+                if isinstance(flds[fld], str) and ORIGIN in flds[fld]:
+                    flds[fld] = flds[fld].replace(ORIGIN, origin)
+    return data
+
+
 @api.route(f'/{COUNTRIES}/{MAP}')
 class CountryMap(Resource):
     """
@@ -317,7 +327,9 @@ class USDivisionMap(Resource):
         """
         Returns USDivision data.
         """
-        return {USDIVISIONS: divqry.fetch_divisions_as_dict()}
+        divs = divqry.fetch_divisions_as_dict()
+        divs = fill_in_origin(request.headers.get(REQ_ORIGIN), divs)
+        return {USDIVISIONS: divs}
 
 
 @api.route(f'/{USDIVISION}/{RETRIEVE}/<code>')
@@ -365,16 +377,6 @@ class USStateForm(Resource):
         return {USSTATE_FORM: staform.get_form()}
 
 
-def fill_in_origin(origin: str, data: dict) -> dict:
-    if origin:
-        for entity in data:
-            flds = data[entity]
-            for fld in flds:
-                if isinstance(flds[fld], str) and ORIGIN in flds[fld]:
-                    flds[fld] = flds[fld].replace(ORIGIN, origin)
-    return data
-
-
 @api.route(f'/{USSTATE}/{MAP}')
 class USStateMap(Resource):
     """
@@ -387,7 +389,9 @@ class USStateMap(Resource):
         Returns US state data as a dictionary.
         We must fill in the request origin in the URL for some links.
         """
-        states = staqry.fetch_states_as_dict()
+        args = acmn.get_args_from_req(request)
+        div = args.get(staqry.DIVISION, None)
+        states = staqry.fetch_states_as_dict(div=div)
         states = fill_in_origin(request.headers.get(REQ_ORIGIN), states)
         return {USSTATES: states}
 
