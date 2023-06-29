@@ -303,7 +303,7 @@ HMDA_FIELDS = {
         },
     },
     LOAN_AMT_MED: {
-        DISP_NAME: 'Loan Amount Median',
+        DISP_NAME: 'Median Loan Amount',
         DESCR: 'The median value of all loans in the region.',
         HIDDEN: True,
         GRAPH: LINE,
