@@ -7,28 +7,21 @@ import geo_data.state_query as st
 
 import hmda.aggr_query as agq
 import hmda.flds_descrs as fldsd
+import hmda.utils.aggr_flds as agflds
 
 COUNT = 'count'
-AVG = 'average'
-MED = 'median'
-DISP_NAME = 'display_name'
-ABREV = 'abbreviation'
-SUFFIX = 'suffix'
-
-FLD_INF = {
-    AVG: {DISP_NAME: 'Average', ABREV: 'AVG', SUFFIX: '_average'},
-    MED: {DISP_NAME: 'Median', ABREV: 'MED', SUFFIX: '_median'},
-}
 
 
 def combined_fld_nm(field, aggr_type):
-    return field + FLD_INF[aggr_type][SUFFIX]
+    return field + agflds.FLD_INF[aggr_type][agflds.SUFFIX]
 
-def add_median_fld(states, field):
+
+def add_median_fld(states, field, field_name):
     '''
     Calculates the median for a list of states and adds appropriate fields
     to the aggregate collection
     '''
+
     agg_ary = 'valueArray'
     even = 'isEven'
     size = 'size'
@@ -40,7 +33,7 @@ def add_median_fld(states, field):
     median = 'median'
 
     for state in states:
-        print(f'Creating {aggr_type} for {field} aggregate for: {state}')
+        print(f'Creating aggregate for {field} aggregate for: {state}')
         PIPELINE = [{"$match":
                      {field: {'$ne': {"$type": "string"}}}},
                     {"$sort":
@@ -112,7 +105,7 @@ def add_median_fld(states, field):
                        filters=filters, fld_val='NA')
 
 
-def add_mean_fld(states, field):
+def add_mean_fld(states, field, field_name):
     '''
     Calculates the mean for a list of states and adds appropriate fields
     to the aggregate collection
@@ -125,8 +118,8 @@ def add_mean_fld(states, field):
                      '$lt': 150}}},
                     {'$group': {'_id': (f'${fldsd.YEAR}'),
                      (field_name): {'$avg': f'${field}'},
-                      COUNT: {'$sum': 1}
-                        }},
+                     COUNT: {'$sum': 1}
+                     }},
                     {'$set': {field_name: {'$round':
                                            [f'${field_name}', 2]}}}]
 
@@ -168,25 +161,70 @@ def add_mean_fld(states, field):
                        fld_nm=field_name,
                        filters=filters, fld_val=national_average)
 
-def add_median_fld_bucketed(states, field):
+
+def add_median_linear_dist_fld(states, field, field_name):
     '''
     Uses an array to create buckets of fields to calculate the median
     without the use of mongodb aggregates. Need to see if there is a way to
     implement this in the future in mongodb directly
     '''
+    for state in states:
+        for year in fldsd.YEARS:
+            filters = {fldsd.YEAR: year, field: {'$nin': [fldsd.NA, 'Exempt']}}
+            proj = {fldsd.YEAR: 1, field: 1, dbc.DB_ID: 0}
+            docs = dbc.select_cursor(db_nm=dbc.HMDA_DB,
+                                     collect_nm=state,
+                                     filters=filters,
+                                     proj=proj,
+                                     limit=99999999)
+            count_dict = {}
+            num_docs = 0
+            for doc in docs:
+                num_docs += 1
+                curr_val = doc[field]
+                if curr_val in count_dict:
+                    count_dict[curr_val] += 1
+                else:
+                    count_dict[curr_val] = 1
+
+            is_even = ((num_docs % 2) == 0)
+            print(is_even)
+            mid_pos = num_docs // 2
+
+            # Here we use the field choices in field descriptions in order
+            # to sort the count dictionary
+            choices = fldsd.HMDA_FIELDS[field][fldsd.CHOICES]
+            count_list = []
+            curr_count = 0
+            for choice in choices:
+                choice_val = choices[choice][fldsd.DESCR]
+                if choice_val in count_dict:
+                    curr_count += count_dict[choice_val]
+                    count_list.append({choice_val: count_dict[choice_val]})
+                    if curr_count > (mid_pos + 1):
+                        final_val = choice_val
+                        break
+
+            print(f'median if the array is odd: {final_val}')
+            # NOTE: NEED TO IMPLEMENT EVEN, BUT HAVE TO SWITCH TASKS ASAP NOW
+
     return True
+
 
 def add_aggr_fld(states, aggr_type, field):
     dbc.connectDB()
-
     field_name = combined_fld_nm(field, aggr_type)
-    print(field_name)
 
-    if (aggr_type == AVG):
-        add_mean_fld(states, field)
-
-    if (aggr_type == MED):
-        add_median_fld(states, field)
+    match aggr_type:
+        case agflds.AVG:
+            add_mean_fld(states, field, field_name)
+        case agflds.MED:
+            add_median_fld(states, field, field_name)
+        case agflds.MED_LIN_DIST:
+            add_median_linear_dist_fld(states, field, field_name)
+        case _:
+            print('Not a valid aggregation type. Stopping.')
+            return False
 
     return True
 
@@ -199,8 +237,8 @@ def add_aggr_api(states, aggr_type, field):
         print(f'{state_code=}')
         print(f'{field=}')
         print('-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-')
-        type_disp_name = FLD_INF[aggr_type][DISP_NAME]
-        type_abrev_name = FLD_INF[aggr_type][ABREV]
+        type_disp_name = agflds.FLD_INF[aggr_type][agflds.DISP_NAME]
+        type_abrev_name = agflds.FLD_INF[aggr_type][agflds.ABREV]
         fld_disp_name = fldsd.HMDA_FIELDS[field][fldsd.DISP_NAME]
         fld_abrev = fldsd.HMDA_FIELDS[field][fldsd.ABREV]
         combined_field_name = combined_fld_nm(field, aggr_type)
@@ -250,10 +288,12 @@ def add_aggr_api(states, aggr_type, field):
 
 
 def main():
-    # state_codes = st.fetch_state_codes()
-    # add_aggr_fld(states=state_codes, aggr_type=MED, field=fldsd.LOAN_AMT)
+    state_codes = st.fetch_state_codes()
+    add_aggr_fld(states=state_codes,
+                 aggr_type=agflds.MED_LIN_DIST,
+                 field=fldsd.DEBT_TO_INC)
     states = st.fetch_states()
-    add_aggr_api(states=states, aggr_type=MED, field=fldsd.LOAN_AMT)
+    add_aggr_api(states=states, aggr_type=agflds.MED, field=fldsd.LOAN_AMT)
 
 
 if __name__ == '__main__':
