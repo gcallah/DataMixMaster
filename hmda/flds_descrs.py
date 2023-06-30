@@ -88,16 +88,24 @@ TRACT_TO_INC = 'tract_to_msa_income_percentage'
 OWNER_UNITS = 'tract_owner_occupied_units'
 TRACT_FOUR_FAM = 'tract_one_to_four_family_homes'
 TRACT_MED_AGE = 'tract_median_age_of_housing_units'
+DEBT_TO_INC = 'debt_to_income_ratio'
 
+# Races
 AMIN_ALNAT = 'American Indian or Alaska Native'
 ASIAN = 'Asian'
 BLK_AA = 'Black or African American'
 HWI_PI = 'Native Hawaiian or Other Pacific Islander'
 TWO_MORE_RACE = '2 or more minority races'
 FREE_FORM_TXT = 'Free Form Text Only'
-JOINT = 'joint'
+JOINT = 'Joint'
 WHITE = 'White'
 RACE_NA = 'Race Not Available'
+
+# Ethnicities
+HISP = 'Hispanic or Latino'
+N_HISP = 'Not Hispanic or Latino'
+ETHN_NA = 'Ethnicity Not Available'
+
 
 YEARS = [2018, 2019, 2020, 2021]
 
@@ -394,11 +402,70 @@ HMDA_FIELDS = {
         DISP_NAME: 'Income / AMI',
         DESCR: "Applicant's income divided by the Are Median Income",
     },
-    'debt_to_income_ratio': {
+    DEBT_TO_INC: {
         DISP_NAME: 'Debt to Income Ratio',
         DESCR: 'The ratio, as a percentage, of the applicant’s '
                + 'or borrower’s total monthly debt to the total '
                + 'monthly income relied on in making the credit decision',
+        CHOICES: {
+            0: {
+                DESCR: '<20%'
+            },
+            20: {
+                DESCR: '20%-<30%'
+            },
+            30: {
+                DESCR: '30%-<36%'
+            },
+            36: {
+                DESCR: 36
+            },
+            37: {
+                DESCR: 37
+            },
+            38: {
+                DESCR: 38
+            },
+            39: {
+                DESCR: 39
+            },
+            40: {
+                DESCR: 40
+            },
+            41: {
+                DESCR: 41
+            },
+            42: {
+                DESCR: 42
+            },
+            43: {
+                DESCR: 43
+            },
+            44: {
+                DESCR: 44
+            },
+            45: {
+                DESCR: 45
+            },
+            46: {
+                DESCR: 46
+            },
+            47: {
+                DESCR: 47
+            },
+            48: {
+                DESCR: 48
+            },
+            49: {
+                DESCR: 49
+            },
+            50: {
+                DESCR: '50%-60%'
+            },
+            60: {
+                DESCR: '>60%'
+            },
+        },
     },
     STATE: {
         DISP_NAME: 'State',
@@ -444,7 +511,14 @@ HMDA_FIELDS = {
         DISP_NAME: 'Ethnicity',
         DESCR: 'Single aggregated ethnicity categorization derived '
                + 'from applicant/borrower and '
-               + 'co-applicant/co-borrower ethnicity fields'
+               + 'co-applicant/co-borrower ethnicity fields',
+        CHOICES: {
+            HISP: {DESCR: HISP},
+            N_HISP: {DESCR: N_HISP},
+            ETHN_NA: {DESCR: ETHN_NA},
+            JOINT: {DESCR: JOINT},
+            FREE_FORM_TXT: {DESCR: FREE_FORM_TXT},
+        },
     },
     SEX: {
         DISP_NAME: 'Sex',
