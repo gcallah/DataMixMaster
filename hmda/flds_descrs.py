@@ -90,15 +90,22 @@ TRACT_FOUR_FAM = 'tract_one_to_four_family_homes'
 TRACT_MED_AGE = 'tract_median_age_of_housing_units'
 DEBT_TO_INC = 'debt_to_income_ratio'
 
+# Races
 AMIN_ALNAT = 'American Indian or Alaska Native'
 ASIAN = 'Asian'
 BLK_AA = 'Black or African American'
 HWI_PI = 'Native Hawaiian or Other Pacific Islander'
 TWO_MORE_RACE = '2 or more minority races'
 FREE_FORM_TXT = 'Free Form Text Only'
-JOINT = 'joint'
+JOINT = 'Joint'
 WHITE = 'White'
 RACE_NA = 'Race Not Available'
+
+# Ethnicities
+HISP = 'Hispanic or Latino'
+N_HISP = 'Not Hispanic or Latino'
+ETHN_NA = 'Ethnicity Not Available'
+
 
 YEARS = [2018, 2019, 2020, 2021]
 
@@ -504,7 +511,14 @@ HMDA_FIELDS = {
         DISP_NAME: 'Ethnicity',
         DESCR: 'Single aggregated ethnicity categorization derived '
                + 'from applicant/borrower and '
-               + 'co-applicant/co-borrower ethnicity fields'
+               + 'co-applicant/co-borrower ethnicity fields',
+        CHOICES: {
+            HISP: {DESCR: HISP},
+            N_HISP: {DESCR: N_HISP},
+            ETHN_NA: {DESCR: ETHN_NA},
+            JOINT: {DESCR: JOINT},
+            FREE_FORM_TXT: {DESCR: FREE_FORM_TXT},
+        },
     },
     SEX: {
         DISP_NAME: 'Sex',
