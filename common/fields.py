@@ -6,9 +6,12 @@ from common.form_filler import (
 
 BAR = 'bar'
 CLICK = 'click'
+FLD_TYPE = 'field-type'
+FLOAT = 'float'
 GRAPH = 'graph'
 HIDDEN = 'hidden'
 HOVER = 'hover'
+INT = 'int'
 IS_KEY_FLD = 'isKeyField'
 LINE = 'line'
 LINK = 'link'

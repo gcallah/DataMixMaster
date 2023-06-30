@@ -4,7 +4,10 @@ from common.form_filler import (
 )
 import common.fields as cflds
 from common.fields import (
+    FLD_TYPE,
+    FLOAT,
     HOVER,
+    INT,
     IS_KEY_FLD,
     LINK,
     LINK_ACTIVATE,
@@ -55,10 +58,12 @@ COUNTY_FIELDS = {
     POP2020: {
         DISP_NAME: 'Population (2020 census)',
         DESCR: 'County population according to the 2020 census.',
+        FLD_TYPE: INT,
     },
     AREA: {
         DISP_NAME: 'Area (sq. miles)',
         DESCR: 'County area in square miles',
+        FLD_TYPE: FLOAT,
     },
     CSA: {
         DISP_NAME: 'Core Statistical Area',

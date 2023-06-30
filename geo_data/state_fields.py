@@ -5,8 +5,10 @@ from common.form_filler import (
 import common.fields as cflds
 
 from common.fields import (
-    IS_KEY_FLD,
+    FLD_TYPE,
     HOVER,
+    INT,
+    IS_KEY_FLD,
     LINK,
     LINK_ACTIVATE,
     MARKDOWN,
@@ -63,6 +65,7 @@ STATE_FIELDS = {
     POP2020: {
         DISP_NAME: POP2020_DISP_NAME,
         DESCR: POP2020_DESCR,
+        FLD_TYPE: INT,
     },
     DIVISION: {
         DISP_NAME: 'Division',
