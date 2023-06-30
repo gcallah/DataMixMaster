@@ -35,13 +35,12 @@ def aggr_exists(aggr_vals):
 def add_aggr_field(aggr_fld):
     '''
     This updates current aggregates to include an additional field.
-    Takes in an array of field names
+    Takes in a single field name.
     '''
     client = dbc.connectDB()
     print(client)
 
     states = st.fetch_state_codes()
-    states = ['KY']
     years = fldsd.YEARS
 
     for state in states:
@@ -56,7 +55,7 @@ def add_aggr_field(aggr_fld):
             has_docs = False
 
             docs = client[dbc.HMDA_DB][state].find(
-                    filters, projection=proj).limit(999999999)
+                    filters, projection=proj).limit(LIMIT)
             for doc in docs:
                 choice = doc[aggr_fld]
                 if (flds_int.is_range_fld(aggr_fld)):
@@ -70,6 +69,7 @@ def add_aggr_field(aggr_fld):
                     aggr_vals[aggr_nm] += 1
 
             if has_docs:
+                filters[fldsd.STATE] = state
                 dbc.update_doc(db_nm=dbc.HMDA_DB,
                                collect_nm=agq.AGGR_COLLECTION,
                                filters=filters,
