@@ -89,4 +89,24 @@
 ### Aman
 
 
+## June 29 - July 5:
+
+### Gene
+- Added links between geographical entities.
+- Secured HMDA data from non-SFA use.
+- Began loading census tract data.
+- Added field types to API returns for better display of numbers.
+- Added graph hints for fields.
+-
+
+### Kris
+
+
+### Sam
+
+
+### Aman
+
+
+
 
