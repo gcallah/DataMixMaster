@@ -1,7 +1,10 @@
 from common.fields import (
+    FLD_TYPE,
+    FLOAT,
     GRAPH,
     HIDDEN,
     HOVER,
+    INT,
     LINE,
     LINK,
     LINK_ACTIVATE,
@@ -223,6 +226,7 @@ HMDA_FIELDS = {
                + 'making the credit decision.',
         ABREV: 'LTV',
         UNITS: 'Percentage',
+        FLD_TYPE: FLOAT,
         CHOICES: {
             0: {
                 DESCR: LTV_0_DESCR,
@@ -319,6 +323,7 @@ HMDA_FIELDS = {
     INT_RATE: {
         DISP_NAME: 'Interest Rate',
         DESCR: 'The interest rate for the covered loan or application',
+        FLD_TYPE: FLOAT,
         CHOICES: {
             0: {
                 DESCR: '0% - 1%',
@@ -605,43 +610,48 @@ HMDA_FIELDS = {
     },
     'total_loan_costs': {
         DISP_NAME: 'Total Loan Costs',
-        DESCR: 'The amount, in dollars, of total loan costs'
+        DESCR: 'The amount, in dollars, of total loan costs',
+        FLD_TYPE: FLOAT,
     },
     'total_points_and_fees': {
         DISP_NAME: 'Total Points and Fees',
         DESCR: 'The total points and fees, in $, '
-               + 'charged in connection with the covered loan'
+               + 'charged in connection with the covered loan',
     },
     'origination_charges': {
         DISP_NAME: 'Origination Charges',
         DESCR: 'The total of all itemized amounts, in $, '
-               + 'that are designated borrower-paid at or before closing'
+               + 'that are designated borrower-paid at or before closing',
+        FLD_TYPE: FLOAT,
     },
     'discount_points': {
         DISP_NAME: 'Discount Points',
         DESCR: 'The points paid, in $, to the creditor '
-               + 'to reduce the interest rate'
+               + 'to reduce the interest rate',
+        FLD_TYPE: FLOAT,
     },
     'lender_credits': {
         DISP_NAME: 'Lender Credits',
-        DESCR: 'The amount, in $, of lender credits'
+        DESCR: 'The amount, in $, of lender credits',
+        FLD_TYPE: FLOAT,
     },
     'loan_term': {
         DISP_NAME: 'Loan Term',
         DESCR: 'The number of months after which the legal obligation '
                + 'will mature or terminate, or would have '
-               + 'matured or terminated'
+               + 'matured or terminated',
+        FLD_TYPE: INT,
     },
     'prepayment_penalty_term': {
         DISP_NAME: 'Prepayment Penalty Term',
-        DESCR: 'The term, in months, of any prepayment penalty'
+        DESCR: 'The term, in months, of any prepayment penalty',
     },
     'intro_rate_period': {
         DISP_NAME: 'Intro Rate Period',
         DESCR: 'The number of months, or proposed number of months '
                + 'in the case of an application, until the first '
                + 'date the interest rate may change after closing '
-               + 'or account opening'
+               + 'or account opening',
     },
     'negative_amortization': {
         DISP_NAME: 'Negative Amortization?',
