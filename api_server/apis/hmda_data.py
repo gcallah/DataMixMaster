@@ -22,6 +22,7 @@ from api_server.consts import (
     AGGR,
     FIELDS,
     FORM,
+    HMDA_ACCESS_TOKEN,
     HMDA_DATA,
     LIST,
     STATE,
@@ -32,7 +33,19 @@ api = Namespace(HMDA_DATA, 'Fetching our geographical data.')
 
 HMDA_AGGR_FORM = 'HMDA aggregate form'
 
-HMDA_ACCESS_TOKEN = 'EQwJ7Xu9qJAPFNJEdydATj32'
+
+def access_control(args):
+    tok = args.get(ACCESS_TOKEN, None)
+    if not tok or tok != HMDA_ACCESS_TOKEN:
+        raise wz.Forbidden('Access denied')
+    else:
+        del args[ACCESS_TOKEN]
+    return args
+
+
+def add_access_token(params: dict) -> dict:
+    params[ACCESS_TOKEN] = 'Access token'
+    return params
 
 
 @api.route(f'/{AGGR}/{FORM}')
@@ -57,9 +70,12 @@ class HMDAAggrList(Resource):
     This endpoint returns mortgage aggregates for some fields,
     for some regions.
     """
+    params = aqf.get_form_descr()
+    params = add_access_token(params)
+
     @api.response(HTTPStatus.OK, 'Success')
     @api.response(HTTPStatus.NOT_FOUND, 'State not found')
-    @api.doc(params=aqf.get_form_descr())
+    @api.doc(params=params)
     def get(self):
         """
         Returns aggregate loan data as a list.
@@ -67,6 +83,7 @@ class HMDAAggrList(Resource):
         args = acmn.get_args_from_req(request)
         split_list(args, aqf.FIELDS)
         split_list(args, aqf.STATES)
+        args = access_control(args)
         aggrs = aq.fetch_aggrs(args.get(aqf.FIELDS, []),
                                nation=args.get(aqf.NATIONAL, False),
                                states=args.get(aqf.STATES, []))
@@ -119,18 +136,20 @@ class HMDAStateList(Resource):
     """
     params = sqf.get_form_descr()
     params.update(sqf.get_special_params())
+    params = add_access_token(params)
 
     @api.response(HTTPStatus.OK, 'Success')
     @api.response(HTTPStatus.NOT_FOUND, 'Data not found')
     @api.response(HTTPStatus.BAD_REQUEST, 'Parameter not found')
+    @api.response(HTTPStatus.FORBIDDEN,
+                  'You are not allowed access to this data.')
     @api.doc(params=params)
     def get(self, state_code, year):
         """
         Returns loan data as a list.
         """
         args = acmn.get_args_from_req(request)
-        if ACCESS_TOKEN in args:
-            del args[ACCESS_TOKEN]
+        args = access_control(args)
         try:
             loans = sq.fetch_loans(state_code, year,
                                    opt_params=args, limit=HMDA_FETCH_LIMIT)

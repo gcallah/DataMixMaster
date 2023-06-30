@@ -26,6 +26,7 @@ DATE_RANGE_NM = "Date Range"
 DELETE = 'delete'
 FIELDS = 'fields'
 FORM = 'form'
+HMDA_ACCESS_TOKEN = 'EQwJ7Xu9qJAPFNJEdydATj32'
 LIST = 'list'
 LOGIN = 'login'
 MAP = 'map'

@@ -14,7 +14,6 @@ from io import StringIO
 
 from unittest.mock import patch
 import pytest
-from flask import Request
 
 from common.constants import DB_ID_LEN
 from common.env_utils import is_cicd_env
@@ -37,8 +36,10 @@ import user_auth as ua
 
 import api_server.endpoints as ep
 from api_server.consts import (
+    ACCESS_TOKEN,
     AMIS,
     AMI_FIELDS,
+    HMDA_ACCESS_TOKEN,
 )
 from api_server.apis.hmda_data import (
     HMDA_FIELDS,
@@ -67,6 +68,10 @@ def signup_w_email(email=None):
 
 def get_test_dset():
     return deepcopy(TEST_DS1)
+
+
+def add_access_token():
+    return f"{ACCESS_TOKEN}={HMDA_ACCESS_TOKEN}"
 
 
 @pytest.fixture(scope='function')
@@ -147,7 +152,8 @@ def test_retrieve_county_by_fips(mock_fetch_county):
     assert resp.status_code == OK
 
 
-@patch('datasource.data_repos.us_county_repo.fetch_county_by_fips', return_value=None)
+@patch('datasource.data_repos.us_county_repo.fetch_county_by_fips',
+       return_value=None)
 def test_retrieve_county_by_bad_fips(mock_fetch_county):
     resp = TEST_CLIENT.get(f'{ep.USCNT_RETRIEVE_W_NS}/<fake_fips>')
     assert resp.status_code == NOT_FOUND
@@ -275,9 +281,10 @@ def test_get_hmda_aggr_form(mock_get_form):
 
 @patch('hmda.aggr_query.fetch_aggrs', return_value=TEST_AGGRS)
 def test_get_hmda_aggr_list(mock_fetch_aggrs):
-    url = f'{ep.HMDA_AGGR_LIST_W_NS}?fields=loan_amount&nation=No&states=AK'
+    url = f'{ep.HMDA_AGGR_LIST_W_NS}?fields=loan_amount&nation=No'
+    url += f'&states=AK&'
+    url += add_access_token()
     resp = TEST_CLIENT.get(url)
-    print(f'{resp=}')
     assert resp.status_code == OK
     assert isinstance(resp.json[MORT_AGGRS], list)
 
@@ -291,14 +298,18 @@ def test_get_hmda_state_form(mock_get_form):
 @patch('hmda.state_query.fetch_loans', return_value=TEST_LOANS)
 @patch('datasource.data_repos.state_repo.state_exists', return_value=True)
 def test_get_hmda_state_list(mock_fetch_loans, mock_state_exists):
-    resp = TEST_CLIENT.get(f'{ep.HMDA_STATE_LIST_W_NS}/CT/2021')
+    url = f'{ep.HMDA_STATE_LIST_W_NS}/CT/2021?'
+    url += add_access_token()
+    resp = TEST_CLIENT.get(url)
     assert resp.status_code == OK
     assert isinstance(resp.json[MORTGAGES], list)
 
 
 @patch('datasource.data_repos.state_repo.state_exists', return_value=False)
 def test_get_hmda_state_list_bad_state(mock_state_exists):
-    resp = TEST_CLIENT.get(f'{ep.HMDA_STATE_LIST_W_NS}/ZZ/2021')
+    url = f'{ep.HMDA_STATE_LIST_W_NS}/ZZ/2021?'
+    url += add_access_token()
+    resp = TEST_CLIENT.get(url)
     assert resp.status_code == NOT_FOUND
 
 
