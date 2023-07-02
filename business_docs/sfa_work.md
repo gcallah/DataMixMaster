@@ -103,7 +103,8 @@
 
 
 ### Sam
-
+- Formatting improvements for tables
+- Table headers use brand colors
 
 ### Aman
 
