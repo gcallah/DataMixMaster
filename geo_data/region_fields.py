@@ -11,6 +11,9 @@ from geo_data.consts import (
 REGION_NM = 'name'
 REGION_CODE = 'code'
 
+DIV_LINK = 'div_link'
+DIVISIONS = 'Divisions'
+
 REGION_FIELDS = {
     REGION_CODE: {
         DISP_NAME: 'Region Code',
@@ -24,6 +27,11 @@ REGION_FIELDS = {
     POP2020: {
         DISP_NAME: POP2020_DISP_NAME,
         DESCR: POP2020_DESCR,
+    },
+    DIV_LINK: {
+        DISP_NAME: DIVISIONS,
+        DESCR: 'A link to the divisions for this region.',
+        cflds.MARKDOWN: 1,
     },
 }
 

@@ -25,13 +25,21 @@ def test_fetch_divisions_as_dict(temp_div):
     assert len(divs) > 0
 
 
+def test_fetch_divisions_as_dict_w_region(temp_div):
+    divs = dqry.fetch_divisions_as_dict(region=dqry.TEST_REGION)
+    assert isinstance(divs, dict)
+    assert len(divs) > 0
+    for div in divs:
+        assert divs[div][dqry.REGION] == dqry.TEST_REGION
+
+
+
+def test_fetch_divisions_as_dict_w_bad_region(temp_div):
+    divs = dqry.fetch_divisions_as_dict(region='Not a region')
+    assert isinstance(divs, dict)
+    assert len(divs) == 0
+
+
 def test_fetch_division_by_code(temp_div):
     print(f'{dqry.TEST_DIV=}')
     assert dqry.fetch_division_by_code(dqry.TEST_DIV_CODE) == dqry.TEST_DIV
-
-
-@pytest.mark.skip('Not ready for region query yet.')
-def test_fetch_divisions_by_region(temp_div):
-    divs = dqry.fetch_divisions_as_dict(dqry.TEST_STATE)
-    assert isinstance(divs, dict)
-    assert len(divs) > 0
