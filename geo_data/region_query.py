@@ -6,6 +6,7 @@ so we make no provisions for that.
 import data.db_connect as dbc
 
 from geo_data.region_fields import (
+    DIV_LINK,
     REGION_CODE,
     REGION_NM,
 )
@@ -32,6 +33,14 @@ def fetch_regions_as_dict():
     return dbc.list_to_dict(REGION_CODE, regions)
 
 
+def get_choices():
+    choices = {}
+    regs = fetch_regions_as_dict()
+    for reg in regs:
+        choices[reg] = regs[reg][REGION_NM]
+    return choices
+
+
 """
 Right now add and del msa are only used by tests, and
 so don't need tests themselves.
@@ -41,6 +50,7 @@ TEST_REGION_CODE = 'GC'
 TEST_REGION = {
     REGION_CODE: TEST_REGION_CODE,
     REGION_NM: 'Gene Callahan Region',
+    DIV_LINK: '[Divisions]()',
 }
 
 

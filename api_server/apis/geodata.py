@@ -327,7 +327,9 @@ class USDivisionMap(Resource):
         """
         Returns USDivision data.
         """
-        divs = divqry.fetch_divisions_as_dict()
+        args = acmn.get_args_from_req(request)
+        reg = args.get(divqry.REGION, None)
+        divs = divqry.fetch_divisions_as_dict(region=reg)
         divs = fill_in_origin(request.headers.get(REQ_ORIGIN), divs)
         return {USDIVISIONS: divs}
 

@@ -11,7 +11,7 @@ from geo_data.consts import (
 REGION_NM = 'name'
 REGION_CODE = 'code'
 
-DIV_LINK = 'div_link'
+DIV_LINK = 'division_link'
 DIVISIONS = 'Divisions'
 
 REGION_FIELDS = {
