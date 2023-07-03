@@ -188,7 +188,6 @@ def add_median_linear_dist_fld(states, field, field_name):
                     count_dict[curr_val] = 1
 
             is_even = ((num_docs % 2) == 0)
-            print(is_even)
             mid_pos = num_docs // 2
 
             # Here we use the field choices in field descriptions in order
@@ -196,16 +195,27 @@ def add_median_linear_dist_fld(states, field, field_name):
             choices = fldsd.HMDA_FIELDS[field][fldsd.CHOICES]
             count_list = []
             curr_count = 0
+            first_val = 0
+            second_val = 0
             for choice in choices:
+                print(choice)
                 choice_val = choices[choice][fldsd.DESCR]
                 if choice_val in count_dict:
                     curr_count += count_dict[choice_val]
                     count_list.append({choice_val: count_dict[choice_val]})
-                    if curr_count > (mid_pos + 1):
-                        final_val = choice_val
+                    if (curr_count >= mid_pos) and (first_val == 0):
+                        first_val = choices[choice][fldsd.MID_VAL]
+                    if curr_count >= (mid_pos + 1):
+                        second_val = choices[choice][fldsd.MID_VAL]
                         break
 
-            print(f'median if the array is odd: {final_val}')
+            if is_even:
+                median_val = (first_val + second_val) / 2
+            else:
+                median_val = first_val
+
+            print(f'Median is: {median_val}')
+
             # NOTE: NEED TO IMPLEMENT EVEN, BUT HAVE TO SWITCH TASKS ASAP NOW
 
     return True
@@ -292,8 +302,8 @@ def main():
     add_aggr_fld(states=state_codes,
                  aggr_type=agflds.MED_LIN_DIST,
                  field=fldsd.DEBT_TO_INC)
-    states = st.fetch_states()
-    add_aggr_api(states=states, aggr_type=agflds.MED, field=fldsd.LOAN_AMT)
+    # states = st.fetch_states()
+    # add_aggr_api(states=states, aggr_type=agflds.MED, field=fldsd.LOAN_AMT)
 
 
 if __name__ == '__main__':

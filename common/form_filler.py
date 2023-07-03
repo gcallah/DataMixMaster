@@ -14,6 +14,7 @@ RANGE = 'range'  # designates a field that selects a range of values
 DEFAULT = 'default'
 TYPECAST = 'typecast'
 LOW_VAL = 'low_val'
+MID_VAL = 'mid_val'
 HI_VAL = 'hi_val'
 INT = 'int'
 BOOL = 'bool'
