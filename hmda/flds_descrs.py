@@ -11,7 +11,7 @@ from common.fields import (
     VAL,
 )
 from common.form_filler import (
-    CHOICES, DISP_NAME, DESCR, LOW_VAL, HI_VAL
+    CHOICES, DISP_NAME, DESCR, LOW_VAL, MID_VAL, HI_VAL
 )
 
 from data.db_connect import MAX_DB_INT
@@ -414,61 +414,118 @@ HMDA_FIELDS = {
                + 'monthly income relied on in making the credit decision',
         CHOICES: {
             0: {
-                DESCR: '<20%'
+                DESCR: '<20%',
+                LOW_VAL: 0.00,
+                MID_VAL: 9.99,
+                HI_VAL: 19.99,
             },
             20: {
-                DESCR: '20%-<30%'
+                DESCR: '20%-<30%',
+                LOW_VAL: 20.00,
+                MID_VAL: 24.99,
+                HI_VAL: 9.99,
             },
             30: {
-                DESCR: '30%-<36%'
+                DESCR: '30%-<36%',
+                LOW_VAL: 30.00,
+                MID_VAL: 32.99,
+                HI_VAL: 35.99,
             },
             36: {
-                DESCR: 36
+                DESCR: 36,
+                LOW_VAL: 36.00,
+                MID_VAL: 36.49,
+                HI_VAL: 36.99,
             },
             37: {
-                DESCR: 37
+                DESCR: 37,
+                LOW_VAL: 37.00,
+                MID_VAL: 37.49,
+                HI_VAL: 37.99,
             },
             38: {
-                DESCR: 38
+                DESCR: 38,
+                LOW_VAL: 38.00,
+                MID_VAL: 38.49,
+                HI_VAL: 38.99,
             },
             39: {
-                DESCR: 39
+                DESCR: 39,
+                LOW_VAL: 39.00,
+                MID_VAL: 39.49,
+                HI_VAL: 39.99,
             },
             40: {
-                DESCR: 40
+                DESCR: 40,
+                LOW_VAL: 40.00,
+                MID_VAL: 40.49,
+                HI_VAL: 40.99,
             },
             41: {
-                DESCR: 41
+                DESCR: 41,
+                LOW_VAL: 41.00,
+                MID_VAL: 41.49,
+                HI_VAL: 41.99,
             },
             42: {
-                DESCR: 42
+                DESCR: 42,
+                LOW_VAL: 42.00,
+                MID_VAL: 42.49,
+                HI_VAL: 42.99,
             },
             43: {
-                DESCR: 43
+                DESCR: 43,
+                LOW_VAL: 43.00,
+                MID_VAL: 43.49,
+                HI_VAL: 43.99,
             },
             44: {
-                DESCR: 44
+                DESCR: 44,
+                LOW_VAL: 44.00,
+                MID_VAL: 44.49,
+                HI_VAL: 44.99,
             },
             45: {
-                DESCR: 45
+                DESCR: 45,
+                LOW_VAL: 45.00,
+                MID_VAL: 45.49,
+                HI_VAL: 45.99,
             },
             46: {
-                DESCR: 46
+                DESCR: 46,
+                LOW_VAL: 46.00,
+                MID_VAL: 46.49,
+                HI_VAL: 46.99,
             },
             47: {
-                DESCR: 47
+                DESCR: 47,
+                LOW_VAL: 47.00,
+                MID_VAL: 47.49,
+                HI_VAL: 47.99,
             },
             48: {
-                DESCR: 48
+                DESCR: 48,
+                LOW_VAL: 48.00,
+                MID_VAL: 48.49,
+                HI_VAL: 48.99,
             },
             49: {
-                DESCR: 49
+                DESCR: 49,
+                LOW_VAL: 49.00,
+                MID_VAL: 49.49,
+                HI_VAL: 49.99,
             },
             50: {
-                DESCR: '50%-60%'
+                DESCR: '50%-60%',
+                LOW_VAL: 50.00,
+                MID_VAL: 54.99,
+                HI_VAL: 59.99,
             },
             60: {
-                DESCR: '>60%'
+                DESCR: '>60%',
+                LOW_VAL: 60,
+                # MID_VAL: 9.99,
+                # HI_VAL: 19.99,
             },
         },
     },

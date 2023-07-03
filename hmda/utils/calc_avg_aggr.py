@@ -168,8 +168,10 @@ def add_median_linear_dist_fld(states, field, field_name):
     without the use of mongodb aggregates. Need to see if there is a way to
     implement this in the future in mongodb directly
     '''
+    years = fldsd.YEARS
+    years = [2018]
     for state in states:
-        for year in fldsd.YEARS:
+        for year in years:
             filters = {fldsd.YEAR: year, field: {'$nin': [fldsd.NA, 'Exempt']}}
             proj = {fldsd.YEAR: 1, field: 1, dbc.DB_ID: 0}
             docs = dbc.select_cursor(db_nm=dbc.HMDA_DB,
@@ -188,24 +190,35 @@ def add_median_linear_dist_fld(states, field, field_name):
                     count_dict[curr_val] = 1
 
             is_even = ((num_docs % 2) == 0)
-            print(is_even)
-            mid_pos = num_docs // 2
+            mid_pos = num_docs // 2 + 1
 
             # Here we use the field choices in field descriptions in order
             # to sort the count dictionary
             choices = fldsd.HMDA_FIELDS[field][fldsd.CHOICES]
             count_list = []
             curr_count = 0
+            first_val = 0
+            second_val = 0
+            print(count_dict)
             for choice in choices:
+                print(choice)
                 choice_val = choices[choice][fldsd.DESCR]
                 if choice_val in count_dict:
                     curr_count += count_dict[choice_val]
                     count_list.append({choice_val: count_dict[choice_val]})
-                    if curr_count > (mid_pos + 1):
-                        final_val = choice_val
+                    if (curr_count >= mid_pos - 1) and (first_val == 0):
+                        first_val = choices[choice][fldsd.MID_VAL]
+                    if curr_count >= (mid_pos):
+                        second_val = choices[choice][fldsd.MID_VAL]
                         break
 
-            print(f'median if the array is odd: {final_val}')
+            if is_even:
+                median_val = (first_val + second_val) / 2
+            else:
+                median_val = second_val
+
+            print(f'Median is: {median_val}')
+
             # NOTE: NEED TO IMPLEMENT EVEN, BUT HAVE TO SWITCH TASKS ASAP NOW
 
     return True
@@ -289,11 +302,12 @@ def add_aggr_api(states, aggr_type, field):
 
 def main():
     state_codes = st.fetch_state_codes()
+    state_codes = ['TEST_AK']
     add_aggr_fld(states=state_codes,
                  aggr_type=agflds.MED_LIN_DIST,
                  field=fldsd.DEBT_TO_INC)
-    states = st.fetch_states()
-    add_aggr_api(states=states, aggr_type=agflds.MED, field=fldsd.LOAN_AMT)
+    # states = st.fetch_states()
+    # add_aggr_api(states=states, aggr_type=agflds.MED, field=fldsd.LOAN_AMT)
 
 
 if __name__ == '__main__':
