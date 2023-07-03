@@ -15,6 +15,7 @@ STATE_FORM_FLDS = [
         ff.CHOICES: dqry.get_choices(),
         ff.PARAM_TYPE: ff.QUERY_STR,
         ff.DEFAULT: ff.ALL,
+        ff.OPT: True,
     },
 ]
 

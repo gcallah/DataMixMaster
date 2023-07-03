@@ -4,8 +4,19 @@ This module provides the HMDA state query form.
 
 import common.form_filler as ff
 
-# Nothing to pick here!
+from geo_data.division_fields import REGION
+
+import geo_data.region_query as rqry
+
 DIVISION_FORM_FLDS = [
+    {
+        ff.FLD_NM: REGION,
+        ff.QSTN: 'US Region:',
+        ff.CHOICES: rqry.get_choices(),
+        ff.PARAM_TYPE: ff.QUERY_STR,
+        ff.DEFAULT: ff.ALL,
+        ff.OPT: True,
+    },
 ]
 
 

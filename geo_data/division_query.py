@@ -8,6 +8,7 @@ import data.db_connect as dbc
 from geo_data.division_fields import (
     DIV_CODE,
     DIV_NM,
+    REGION,
 )
 
 SUCCESS = 0
@@ -17,17 +18,22 @@ DIV_DB = dbc.GEO_DB
 DIV_COLLECT = 'USDivisions'
 
 
-def fetch_divisions():
+def fetch_divisions(region=None):
     """
     Fetch all regions: returns a list
     """
     db_nm = dbc.setup_connection(DIV_DB)
-    return dbc.fetch_all(db_nm, DIV_COLLECT, no_id=True,
-                         sort=dbc.ASC, sort_fld=DIV_NM)
+    if region:
+        filters = {REGION: region}
+    else:
+        filters = {}
+    return dbc.select(db_nm, DIV_COLLECT, no_id=True,
+                      filters=filters,
+                      sort=dbc.ASC, sort_fld=DIV_NM)
 
 
-def fetch_divisions_as_dict():
-    divs = fetch_divisions()
+def fetch_divisions_as_dict(region=None):
+    divs = fetch_divisions(region=region)
     return dbc.list_to_dict(DIV_CODE, divs)
 
 
@@ -50,10 +56,12 @@ Right now add and del div are only used by tests, and
 so don't need tests themselves.
 """
 TEST_DIV_CODE = 'KASDIV'
+TEST_REGION = 'KA'
 
 TEST_DIV = {
     DIV_CODE: TEST_DIV_CODE,
     DIV_NM: 'Kris and Sam Division',
+    REGION: TEST_REGION,
 }
 
 
@@ -73,6 +81,7 @@ def main():
     """
     print("Interactive test of msa data module.")
     print(f'{fetch_divisions()=}\n\n')
+    print(f'{fetch_divisions_as_dict(region="NE")=}\n\n')
     print(f'{get_choices()=}\n\n')
     print(f'{fetch_division_by_code("NEWENG")=}')
 

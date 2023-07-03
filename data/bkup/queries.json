@@ -937,3 +937,10 @@
 {"_id":{"$oid":"6497788fc458d38fa753d609"},"query":{"api_ids":"110","freq":"1D","sort":"asc","missing-data":"REMOVE"},"date":"2023-06-24"}
 {"_id":{"$oid":"6499046de08507b3a9612447"},"query":{"api_ids":"RRVRUSQ156N,CSUSHPINSA","freq":"1Q","sort":"asc","missing-data":"REMOVE","start_date":"1956/01/01"},"date":"2023-06-26"}
 {"_id":{"$oid":"649919efc458d38fa753d60a"},"query":{"api_ids":"AFG.AG.LND.AGRI.K2,ALB.NV.AGR.TOTL.ZS","freq":"1Y","sort":"asc","missing-data":"REMOVE","start_date":"1972"},"date":"2023-06-26"}
+{"_id":{"$oid":"649c54289c62df6efd9fdce5"},"query":{"api_ids":"COMREPAUQ159N,RRVRUSQ156N,TLOFCONS","freq":"1M","sort":"asc","missing-data":"REMOVE","start_date":"1956/01/01"},"date":"2023-06-28"}
+{"_id":{"$oid":"649d8a7874d7247734a9ca54"},"query":{"api_ids":"QINR368BIS,EXHOSLUSM495S","freq":"1M","sort":"asc","missing-data":"REMOVE","start_date":"2021/09/01"},"date":"2023-06-29"}
+{"_id":{"$oid":"649db52d74d7247734a9ca56"},"query":{"api_ids":"IntrinioMRK,134","freq":"1D","sort":"asc","missing-data":"REMOVE","start_date":"2017-11-30","end_date":"2023-06-28"},"date":"2023-06-29"}
+{"_id":{"$oid":"649db8f2bfe005cfbda74391"},"query":{"api_ids":"HMDA_LAMT_MED_AL","freq":"1Y","sort":"asc","missing-data":"REMOVE","start_date":"2018"},"date":"2023-06-29"}
+{"_id":{"$oid":"649e0a7ce038e0867f23e0d7"},"query":{"api_ids":"USSTHPI","freq":"1Q","sort":"asc","missing-data":"REMOVE","start_date":"1975/01/01"},"date":"2023-06-29"}
+{"_id":{"$oid":"649ef135205e9f8a9c23e0d7"},"query":{"api_ids":"AFG.AG.LND.AGRI.K2,ARG.AG.LND.AGRI.K2","freq":"1Y","sort":"asc","missing-data":"REMOVE","start_date":"1972"},"date":"2023-06-30"}
+{"_id":{"$oid":"64a0333813f8016c124b9b2a"},"query":{"api_ids":"47,MORTGAGE30US","freq":"1M","sort":"asc","missing-data":"REMOVE","start_date":"1959/01/01"},"date":"2023-07-01"}
