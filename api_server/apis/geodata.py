@@ -281,7 +281,9 @@ class USRegionMap(Resource):
         """
         Returns USRegion data.
         """
-        return {USREGIONS: regqry.fetch_regions_as_dict()}
+        regs = regqry.fetch_regions_as_dict()
+        regs = fill_in_origin(request.headers.get(REQ_ORIGIN), regs)
+        return {USREGIONS: regs}
 
 
 USDIVISION_FIELDS = 'USDivision fields'
