@@ -79,6 +79,9 @@
 - Implemented browser for all US geographical data
 
 ### Kris
+- All income over AMI uploaded
+- Standardized mean and median aggregate creation
+- Standardized aggregate API creation
 
 
 ### Sam
@@ -100,6 +103,9 @@
 -
 
 ### Kris
+- Added bucketed linear distrubion median
+- Added ethnicity aggregates
+- Created script for quickly adding future aggregate fields
 
 
 ### Sam
