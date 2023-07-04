@@ -171,9 +171,9 @@ def test_get_division_fields():
     assert isinstance(resp.json[ep.USDIVISION_FIELDS], dict)
 
 
-@patch('geo_data.division_query.fetch_divisions_as_dict',
+@patch('geo_data.division_query.fetch_dict',
        return_value={'NEWENG': {'name': 'New England'}})
-def test_division_map(mock_fetch_divisions_as_dict):
+def test_division_map(mock_fetch_dict):
     resp = TEST_CLIENT.get(f'{ep.USDIVISION_MAP_W_NS}')
     assert resp.status_code == OK
     assert isinstance(resp.json[ep.USDIVISIONS], dict)

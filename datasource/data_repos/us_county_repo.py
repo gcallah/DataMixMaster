@@ -46,7 +46,7 @@ class Counties(repo.Repo):
 
     def load_all(self):
         print(f'{repo.LOAD_MSG} counties')
-        counties = cqry.fetch_counties_as_dict()
+        counties = cqry.fetch_dict()
         for fips in counties:
             county = counties[fips]
             self.insert(self._new_county(fips, county))
@@ -133,7 +133,7 @@ The following functions are bringing this module into naming conformity.
 """
 
 
-def fetch_counties_as_dict(state=None):
+def fetch_dict(state=None):
     if not state:
         return fetch_counties()
     else:
@@ -153,7 +153,7 @@ def main():
     print(f'{fetch_counties_by_state("CT")}\n\n')
     county = fetch_county_by_fips("09001")
     print(repr(county))
-    print(fetch_counties_as_dict())
+    print(fetch_dict())
 
 
 if __name__ == '__main__':

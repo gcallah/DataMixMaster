@@ -159,7 +159,7 @@ class USCountyMap(Resource):
         args = acmn.get_args_from_req(request)
         state = args.get(cntflds.STATE, None)
         try:
-            counties = ucrepo.fetch_counties_as_dict(state)
+            counties = ucrepo.fetch_dict(state)
             if counties is None:
                 raise wz.NotFound(f'No data for: {args}')
         except ValueError as e:
@@ -331,7 +331,7 @@ class USDivisionMap(Resource):
         """
         args = acmn.get_args_from_req(request)
         reg = args.get(divqry.REGION, None)
-        divs = divqry.fetch_divisions_as_dict(region=reg)
+        divs = divqry.fetch_dict(region=reg)
         divs = fill_in_origin(request.headers.get(REQ_ORIGIN), divs)
         return {USDIVISIONS: divs}
 

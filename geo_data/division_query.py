@@ -32,7 +32,7 @@ def fetch_divisions(region=None):
                       sort=dbc.ASC, sort_fld=DIV_NM)
 
 
-def fetch_divisions_as_dict(region=None):
+def fetch_dict(region=None):
     divs = fetch_divisions(region=region)
     return dbc.list_to_dict(DIV_CODE, divs)
 
@@ -45,7 +45,7 @@ def fetch_division_by_code(code: str) -> dict:
 
 def get_choices():
     choices = {}
-    divs = fetch_divisions_as_dict()
+    divs = fetch_dict()
     for div in divs:
         choices[div] = divs[div][DIV_NM]
     return choices
@@ -81,7 +81,7 @@ def main():
     """
     print("Interactive test of msa data module.")
     print(f'{fetch_divisions()=}\n\n')
-    print(f'{fetch_divisions_as_dict(region="NE")=}\n\n')
+    print(f'{fetch_dict(region="NE")=}\n\n')
     print(f'{get_choices()=}\n\n')
     print(f'{fetch_division_by_code("NEWENG")=}')
 

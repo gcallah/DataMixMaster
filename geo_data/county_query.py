@@ -42,7 +42,7 @@ def fetch_counties(state=None):
     return county_list
 
 
-def fetch_counties_as_dict(state=None):
+def fetch_dict(state=None):
     counties = fetch_counties(state)
     return dbc.list_to_dict(FIPS, counties)
 

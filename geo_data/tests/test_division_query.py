@@ -19,14 +19,14 @@ def test_fetch_divisions(temp_div):
     assert len(divs) > 0
 
 
-def test_fetch_divisions_as_dict(temp_div):
-    divs = dqry.fetch_divisions_as_dict()
+def test_fetch_dict(temp_div):
+    divs = dqry.fetch_dict()
     assert isinstance(divs, dict)
     assert len(divs) > 0
 
 
-def test_fetch_divisions_as_dict_w_region(temp_div):
-    divs = dqry.fetch_divisions_as_dict(region=dqry.TEST_REGION)
+def test_fetch_dict_w_region(temp_div):
+    divs = dqry.fetch_dict(region=dqry.TEST_REGION)
     assert isinstance(divs, dict)
     assert len(divs) > 0
     for div in divs:
@@ -34,8 +34,8 @@ def test_fetch_divisions_as_dict_w_region(temp_div):
 
 
 
-def test_fetch_divisions_as_dict_w_bad_region(temp_div):
-    divs = dqry.fetch_divisions_as_dict(region='Not a region')
+def test_fetch_dict_w_bad_region(temp_div):
+    divs = dqry.fetch_dict(region='Not a region')
     assert isinstance(divs, dict)
     assert len(divs) == 0
 

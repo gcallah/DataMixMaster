@@ -27,14 +27,14 @@ def test_fetch_counties_one_state(temp_county):
     assert len(counties) > 0
 
 
-def test_fetch_counties_as_dict(temp_county):
-    counties = cqry.fetch_counties_as_dict()
+def test_fetch_dict(temp_county):
+    counties = cqry.fetch_dict()
     assert isinstance(counties, dict)
     assert len(counties) > 0
 
 
-def test_fetch_counties_as_dict_one_state(temp_county):
-    counties = cqry.fetch_counties_as_dict(cqry.TEST_STATE)
+def test_fetch_dict_one_state(temp_county):
+    counties = cqry.fetch_dict(cqry.TEST_STATE)
     assert isinstance(counties, dict)
     assert len(counties) > 0
 
