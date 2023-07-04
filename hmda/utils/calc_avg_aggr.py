@@ -169,7 +169,6 @@ def add_median_linear_dist_fld(states, field, field_name):
     implement this in the future in mongodb directly
     '''
     years = fldsd.YEARS
-    years = [2018]
     for state in states:
         for year in years:
             filters = {fldsd.YEAR: year, field: {'$nin': [fldsd.NA, 'Exempt']}}
@@ -199,23 +198,33 @@ def add_median_linear_dist_fld(states, field, field_name):
             curr_count = 0
             first_val = 0
             second_val = 0
-            print(count_dict)
             for choice in choices:
-                print(choice)
-                choice_val = choices[choice][fldsd.DESCR]
+                curr_choice = choices[choice]
+                choice_val = curr_choice[fldsd.DESCR]
                 if choice_val in count_dict:
-                    curr_count += count_dict[choice_val]
+                    curr_size = count_dict[choice_val]
+                    prev_count = curr_count
+                    curr_count += curr_size
                     count_list.append({choice_val: count_dict[choice_val]})
                     if (curr_count >= mid_pos - 1) and (first_val == 0):
-                        first_val = choices[choice][fldsd.MID_VAL]
+                        first_val = curr_choice[fldsd.MID_VAL]
                     if curr_count >= (mid_pos):
-                        second_val = choices[choice][fldsd.MID_VAL]
+                        low_val = curr_choice[fldsd.LOW_VAL]
+                        high_val = curr_choice[fldsd.HI_VAL]
+                        second_val = curr_choice[fldsd.MID_VAL]
+                        second_high = high_val
+                        second_low = low_val
+                        local_pos = mid_pos - prev_count
+                        lin_med = ((local_pos)/(curr_size)*(high_val - low_val)) + low_val
                         break
 
             if is_even:
                 median_val = (first_val + second_val) / 2
             else:
                 median_val = second_val
+                print(f'Linear median is: {lin_med}')
+                
+
 
             print(f'Median is: {median_val}')
 
@@ -302,7 +311,7 @@ def add_aggr_api(states, aggr_type, field):
 
 def main():
     state_codes = st.fetch_state_codes()
-    state_codes = ['TEST_AK']
+    state_codes = ['AK']
     add_aggr_fld(states=state_codes,
                  aggr_type=agflds.MED_LIN_DIST,
                  field=fldsd.DEBT_TO_INC)
