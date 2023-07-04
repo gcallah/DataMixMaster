@@ -12,7 +12,7 @@ USAGE = 'calc_div_pops.py'
 
 
 def get_divs():
-    return dqry.fetch_divisions_as_dict()
+    return dqry.fetch_dict()
 
 
 def get_states():

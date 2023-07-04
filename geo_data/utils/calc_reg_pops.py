@@ -13,11 +13,11 @@ USAGE = 'calc_reg_pops.py'
 
 
 def get_divs():
-    return dqry.fetch_divisions_as_dict()
+    return dqry.fetch_dict()
 
 
 def get_regs():
-    return rqry.fetch_regions_as_dict()
+    return rqry.fetch_dict()
 
 
 def calc_reg_pops(regs: dict, divs: dict):
