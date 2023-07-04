@@ -281,7 +281,7 @@ class USRegionMap(Resource):
         """
         Returns USRegion data.
         """
-        regs = regqry.fetch_regions_as_dict()
+        regs = regqry.fetch_dict()
         regs = fill_in_origin(request.headers.get(REQ_ORIGIN), regs)
         return {USREGIONS: regs}
 

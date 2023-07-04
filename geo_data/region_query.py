@@ -16,7 +16,6 @@ REGION_DOESNT_EXIST = -2
 
 REGION_DB = dbc.GEO_DB
 REGION_COLLECT = 'USRegions'
-TEST_REGION = 'SO'
 
 
 def fetch_regions():
@@ -28,14 +27,14 @@ def fetch_regions():
                          sort=dbc.ASC, sort_fld=REGION_NM)
 
 
-def fetch_regions_as_dict():
+def fetch_dict():
     regions = fetch_regions()
     return dbc.list_to_dict(REGION_CODE, regions)
 
 
 def get_choices():
     choices = {}
-    regs = fetch_regions_as_dict()
+    regs = fetch_dict()
     for reg in regs:
         choices[reg] = regs[reg][REGION_NM]
     return choices
@@ -54,12 +53,12 @@ TEST_REGION = {
 }
 
 
-def add_region(region_dict):
+def add_reg(region_dict):
     db_nm = dbc.setup_connection(REGION_DB)
     return dbc.insert_doc(db_nm, REGION_COLLECT, region_dict)
 
 
-def del_region(reg_code):
+def del_reg(reg_code):
     db_nm = dbc.setup_connection(REGION_DB)
     return dbc.del_one(db_nm, REGION_COLLECT, {REGION_CODE: reg_code})
 

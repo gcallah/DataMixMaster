@@ -191,9 +191,9 @@ def test_get_region_fields():
     assert isinstance(resp.json[ep.USREGION_FIELDS], dict)
 
 
-@patch('geo_data.region_query.fetch_regions_as_dict',
+@patch('geo_data.region_query.fetch_dict',
        return_value={'NE': {'name': 'Northeast'}})
-def test_region_map(mock_fetch_regions_as_dict):
+def test_region_map(mock_fetch_dict):
     resp = TEST_CLIENT.get(f'{ep.USREGION_MAP_W_NS}')
     assert resp.status_code == OK
     assert isinstance(resp.json[ep.USREGIONS], dict)
