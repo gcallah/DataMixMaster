@@ -55,16 +55,20 @@ def add_type(fld_nm, census_type, row_num):
 
 flds_seen = {}
 
+def seen_fld(fld_nm):
+    if fld_nm in flds_seen:
+        flds_seen[fld_nm] += 1
+        fld_nm += str(flds_seen[fld_nm])
+    else:
+        flds_seen[fld_nm] = 1
+    return fld_nm
+
 
 def cleanup(flds):
     clean_flds = []
     for fld in flds:
         fld_nm = fld[FLD_NAME]
-        if fld_nm in flds_seen:
-            flds_seen[fld_nm] += 1
-            fld_nm += str(flds_seen[fld_nm])
-        else:
-            flds_seen[fld_nm] = 1
+        fld_nm = seen_fld(fld_nm)
         name = replace_chars(fld_nm)
         name = add_type(name, fld[DATA_TYPE], fld[FLD_NUM])
         clean_flds.append(name)

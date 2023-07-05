@@ -27,45 +27,71 @@ STATE_LEN = 2
 
 TEST_STATE = 'CT'
 
+county_list = None
+choices = None
 
-def fetch_counties(state=None):
+
+def fetch_list(state=None):
     """
     Fetch all counties: returns a list
     """
-    filters = {}
-    if state:
-        filters = {STATE: state}
-    db_nm = dbc.setup_connection(COUNTY_DB)
-    county_list = dbc.select(db_nm, COUNTY_COLLECT, no_id=True,
-                             filters=filters,
-                             sort=dbc.ASC, sort_fld=COUNTY_NM)
+    global county_list
+    if not county_list:
+        filters = {}
+        if state:
+            filters = {STATE: state}
+        db_nm = dbc.setup_connection(COUNTY_DB)
+        county_list = dbc.select(db_nm, COUNTY_COLLECT, no_id=True,
+                                 filters=filters,
+                                 sort=dbc.ASC, sort_fld=COUNTY_NM)
     return county_list
 
 
 def fetch_dict(state=None):
-    counties = fetch_counties(state)
+    counties = fetch_list(state)
     return dbc.list_to_dict(FIPS, counties)
 
 
-def fetch_county_by_fips(fips: str) -> dict:
+def fetch_by_fips(fips: str) -> dict:
     db_nm = dbc.setup_connection(COUNTY_DB)
     return dbc.fetch_one(db_nm, COUNTY_COLLECT, no_id=True,
                          filters={FIPS: fips})
 
 
-def fetch_counties_by_state(state: str) -> list:
+def fetch_by_state(state: str) -> list:
     db_nm = dbc.setup_connection(COUNTY_DB)
     county_list = dbc.select(db_nm, COUNTY_COLLECT, no_id=True,
                              filters={STATE: state})
     return county_list
 
 
+def get_choices() -> dict:
+    global choices
+    if not choices:
+        choices = {}
+        counties = fetch_list()
+        for county in counties:
+            state = county[STATE]
+            if state not in choices:
+                choices[state] = {}
+            choices[state][county[FIPS]] = county[COUNTY_NM]
+    return choices
+
+
 def get_state_fips_list(state: str) -> list:
-    counties = fetch_counties_by_state(state)
+    counties = fetch_by_state(state)
     fips_list = []
     for county in counties:
         fips_list.append(county[FIPS])
     return fips_list
+
+
+def get_county_nm(fips: str):
+    county = fetch_by_fips(fips)
+    if county:
+        return county[COUNTY_NM]
+    else:
+        return None
 
 
 """
@@ -74,9 +100,10 @@ so don't need tests themselves.
 """
 
 TEST_FIPS = '0' * FIPS_LEN
+TEST_COUNTY_NM = 'Marin'
 TEST_COUNTY = {
     FIPS: TEST_FIPS,
-    COUNTY_NM: 'Marin',
+    COUNTY_NM: TEST_COUNTY_NM,
     STATE: TEST_STATE,
     POP2020: 2400,
     AREA: 54.3,
@@ -85,12 +112,12 @@ TEST_COUNTY = {
 }
 
 
-def add_county(county_dict):
+def add(county_dict):
     db_nm = dbc.setup_connection(COUNTY_DB)
     return dbc.insert_doc(db_nm, COUNTY_COLLECT, county_dict)
 
 
-def del_county(fips):
+def delete(fips):
     db_nm = dbc.setup_connection(COUNTY_DB)
     return dbc.del_one(db_nm, COUNTY_COLLECT, {FIPS: fips})
 
@@ -100,8 +127,8 @@ def main():
     Run this as a program to see the output formats!
     """
     print("Interactive test of county data module.")
-    print(f'{fetch_counties("CT")=}')
-    print(f'\n\n{fetch_counties_by_state("CT")=}')
+    print(f'{fetch_list("CT")=}')
+    print(f'\n\n{fetch_by_state("CT")=}')
     # print(f'{get_state_fips_list("CT")=}')
 
 

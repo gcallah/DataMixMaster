@@ -4,7 +4,7 @@ Interface to the Area Median Income data store.
 """
 
 import data.db_connect as dbc
-from datasource.data_repos.us_county_repo import get_county_nm
+from geo_data.county_query import get_county_nm
 
 from ami.ami_fields import (
     YEAR, FIPS, AMI, STATE, COUNTY_NM,

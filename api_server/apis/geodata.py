@@ -15,10 +15,10 @@ from common.fields import ORIGIN
 
 import datasource.data_repos.country_repo as crepo
 import datasource.data_repos.state_repo as srepo
-import datasource.data_repos.us_county_repo as ucrepo
 
 import geo_data.county_fields as cntflds
 import geo_data.county_form as cntform
+import geo_data.county_query as cntqry
 
 import geo_data.division_fields as divflds
 import geo_data.division_form as divform
@@ -106,7 +106,7 @@ class USCountyRetrieve(Resource):
     @api.response(HTTPStatus.OK, 'Success')
     @api.response(HTTPStatus.NOT_FOUND, 'Data not found')
     def get(self, fips):
-        county = ucrepo.fetch_county_by_fips(fips)
+        county = cntqry.fetch_county_by_fips(fips)
         if county:
             return county
         else:
@@ -159,7 +159,7 @@ class USCountyMap(Resource):
         args = acmn.get_args_from_req(request)
         state = args.get(cntflds.STATE, None)
         try:
-            counties = ucrepo.fetch_dict(state)
+            counties = cntqry.fetch_dict(state)
             if counties is None:
                 raise wz.NotFound(f'No data for: {args}')
         except ValueError as e:
