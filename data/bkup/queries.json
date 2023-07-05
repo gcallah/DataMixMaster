@@ -944,3 +944,7 @@
 {"_id":{"$oid":"649e0a7ce038e0867f23e0d7"},"query":{"api_ids":"USSTHPI","freq":"1Q","sort":"asc","missing-data":"REMOVE","start_date":"1975/01/01"},"date":"2023-06-29"}
 {"_id":{"$oid":"649ef135205e9f8a9c23e0d7"},"query":{"api_ids":"AFG.AG.LND.AGRI.K2,ARG.AG.LND.AGRI.K2","freq":"1Y","sort":"asc","missing-data":"REMOVE","start_date":"1972"},"date":"2023-06-30"}
 {"_id":{"$oid":"64a0333813f8016c124b9b2a"},"query":{"api_ids":"47,MORTGAGE30US","freq":"1M","sort":"asc","missing-data":"REMOVE","start_date":"1959/01/01"},"date":"2023-07-01"}
+{"_id":{"$oid":"64a32b2170154b815ed3c885"},"query":{"api_ids":"HMDA_LAMT_MED_MS","freq":"1Y","sort":"asc","missing-data":"REMOVE","start_date":"2018"},"date":"2023-07-03"}
+{"_id":{"$oid":"64a32b2a70154b815ed3c887"},"query":{"api_ids":"HMDA_LAMT_MED_MS","freq":"1Y","sort":"asc","missing-data":"REMOVE","start_date":"2018"},"date":"2023-07-03"}
+{"_id":{"$oid":"64a32b4d70154b815ed3c888"},"query":{"api_ids":"HMDA_LTV_AVG_FL","freq":"1Y","sort":"asc","missing-data":"REMOVE","start_date":"2018"},"date":"2023-07-03"}
+{"_id":{"$oid":"64a32c417c2358e50f632121"},"query":{"api_ids":"AFG.EN.ATM.CO2E.PC,MEX.EN.ATM.CO2E.PC","freq":"1Y","sort":"asc","missing-data":"REMOVE","start_date":"1990"},"date":"2023-07-03"}
