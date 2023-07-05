@@ -27,13 +27,13 @@ def test_fetch_msas_one_state(temp_msa):
     assert len(msas) > 0
 
 
-def test_fetch_msas_as_dict(temp_msa):
-    msas = mqry.fetch_msas_as_dict()
+def test_fetch_dict(temp_msa):
+    msas = mqry.fetch_dict()
     assert isinstance(msas, dict)
     assert len(msas) > 0
 
 
-def test_fetch_msas_as_dict_one_state(temp_msa):
-    msas = mqry.fetch_msas_as_dict(mqry.TEST_STATE)
+def test_fetch_dict_one_state(temp_msa):
+    msas = mqry.fetch_dict(mqry.TEST_STATE)
     assert isinstance(msas, dict)
     assert len(msas) > 0

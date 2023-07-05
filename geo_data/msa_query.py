@@ -33,7 +33,7 @@ def fetch_msas(state=None):
     return msa_list
 
 
-def fetch_msas_as_dict(state=None):
+def fetch_dict(state=None):
     msas = fetch_msas(state)
     return dbc.list_to_dict(FIPS, msas)
 

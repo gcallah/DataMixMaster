@@ -228,7 +228,7 @@ class MSAMap(Resource):
         args = acmn.get_args_from_req(request)
         state = args.get(msaqry.STATES, None)
         try:
-            msas = msaqry.fetch_msas_as_dict(state)
+            msas = msaqry.fetch_dict(state)
             if msas is None:
                 raise wz.NotFound(f'No data for: {args}')
         except ValueError as e:
