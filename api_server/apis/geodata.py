@@ -106,7 +106,7 @@ class USCountyRetrieve(Resource):
     @api.response(HTTPStatus.OK, 'Success')
     @api.response(HTTPStatus.NOT_FOUND, 'Data not found')
     def get(self, fips):
-        county = cntqry.fetch_county_by_fips(fips)
+        county = cntqry.fetch_by_fips(fips)
         if county:
             return county
         else:
