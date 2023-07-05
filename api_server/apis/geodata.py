@@ -395,7 +395,7 @@ class USStateMap(Resource):
         """
         args = acmn.get_args_from_req(request)
         div = args.get(staqry.DIVISION, None)
-        states = staqry.fetch_states_as_dict(div=div)
+        states = staqry.fetch_dict(div=div)
         states = fill_in_origin(request.headers.get(REQ_ORIGIN), states)
         return {USSTATES: states}
 

@@ -36,7 +36,7 @@ class States(repo.Repo):
 
     def load_all(self):
         print(f'{repo.LOAD_MSG} states')
-        states = sqry.fetch_states_as_dict()
+        states = sqry.fetch_dict()
         for code in states:
             self.insert(self._new_state(code, states[code]))
             self.choices[code] = states[code][sqry.STATE_NM]

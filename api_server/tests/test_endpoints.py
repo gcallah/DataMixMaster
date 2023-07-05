@@ -211,7 +211,7 @@ def test_get_state_fields():
     assert isinstance(resp.json[ep.USSTATE_FIELDS], dict)
 
 
-@patch('geo_data.state_query.fetch_states_as_dict',
+@patch('geo_data.state_query.fetch_dict',
        return_value={'NE': {'name': 'Nebraska'}})
 def test_state_map(mock_fetch_states_as_dict):
     resp = TEST_CLIENT.get(f'{ep.USSTATE_MAP_W_NS}')

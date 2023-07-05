@@ -16,7 +16,7 @@ def get_divs():
 
 
 def get_states():
-    return sqry.fetch_states_as_dict()
+    return sqry.fetch_dict()
 
 
 def calc_div_pops(divs: dict, states: dict):

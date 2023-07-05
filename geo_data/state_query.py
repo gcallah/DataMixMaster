@@ -58,7 +58,7 @@ def fetch_state_codes():
     return filt_state_list
 
 
-def fetch_states_as_dict(div=None):
+def fetch_dict(div=None):
     """
     Sometimes it is more convenient to have a dictionary
     than a list!
@@ -72,7 +72,7 @@ def fetch_states_as_dict(div=None):
     return state_dict
 
 
-def fetch_state_by_code():
+def fetch_by_code():
     pass
 
 
@@ -82,12 +82,12 @@ so don't need tests themselves.
 """
 
 
-def add_state(state):
+def add(state):
     db_nm = dbc.setup_connection(STATE_DB)
     return dbc.insert_doc(db_nm, STATE_COLLECT, state)
 
 
-def del_state(state):
+def delete(state):
     db_nm = dbc.setup_connection(STATE_DB)
     return dbc.del_one(db_nm, STATE_COLLECT, state)
 
@@ -98,7 +98,7 @@ def main():
     """
     print("Interactive test of state data module.")
     print(f'{fetch_states()=}')
-    print(f'{fetch_states_as_dict()=}')
+    print(f'{fetch_dict()=}')
 
 
 if __name__ == '__main__':
