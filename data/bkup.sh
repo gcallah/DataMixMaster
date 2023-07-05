@@ -1,5 +1,5 @@
 #!/bin/bash
-export UTILS_DIR="../data_utils"
+export UTILS_DIR="/Users/gcallah/Business/APIMixMaster/data_utils"
 
 . $UTILS_DIR/common.sh
 
