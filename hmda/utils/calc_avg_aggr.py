@@ -13,7 +13,7 @@ COUNT = 'count'
 
 
 def combined_fld_nm(field, aggr_type):
-    return field + agflds.FLD_INF[aggr_type][agflds.SUFFIX]
+    return agflds.FLD_INF[aggr_type][agflds.PREFIX] + field
 
 
 def add_median_fld(states, field, field_name):
@@ -190,6 +190,7 @@ def add_median_linear_dist_fld(states, field, field_name):
 
             is_even = ((num_docs % 2) == 0)
             mid_pos = num_docs // 2 + 1
+            print(f'MID POS IS: {mid_pos}')
 
             # Here we use the field choices in field descriptions in order
             # to sort the count dictionary
@@ -198,6 +199,11 @@ def add_median_linear_dist_fld(states, field, field_name):
             curr_count = 0
             first_val = 0
             second_val = 0
+            first_high = 0
+            second_pos = 0
+            second_high = 0
+            second_low = 0
+            pos_size = 0
             for choice in choices:
                 curr_choice = choices[choice]
                 choice_val = curr_choice[fldsd.DESCR]
@@ -205,30 +211,49 @@ def add_median_linear_dist_fld(states, field, field_name):
                     curr_size = count_dict[choice_val]
                     prev_count = curr_count
                     curr_count += curr_size
+                    low_val = curr_choice[fldsd.LOW_VAL]
+                    high_val = curr_choice[fldsd.HI_VAL]
                     count_list.append({choice_val: count_dict[choice_val]})
                     if (curr_count >= mid_pos - 1) and (first_val == 0):
                         first_val = curr_choice[fldsd.MID_VAL]
+                        first_high = high_val
                     if curr_count >= (mid_pos):
-                        low_val = curr_choice[fldsd.LOW_VAL]
-                        high_val = curr_choice[fldsd.HI_VAL]
                         second_val = curr_choice[fldsd.MID_VAL]
                         second_high = high_val
                         second_low = low_val
-                        local_pos = mid_pos - prev_count
-                        lin_med = ((local_pos)/(curr_size)*(high_val - low_val)) + low_val
+                        second_pos = mid_pos - prev_count
+                        pos_size = curr_size
                         break
 
-            if is_even:
-                median_val = (first_val + second_val) / 2
+            print(count_list)
+            if (len(count_list) == 0):
+                print('There are no valid medians to calculate for the year'
+                      f'{year}')
             else:
-                median_val = second_val
+                if is_even:
+                    if (first_val == second_val):
+                        print('EVEN')
+                        median_val = (first_val + second_val) / 2
+                        lin_med = ((second_pos - 0.5) / (pos_size) *
+                                   (second_high - second_low)) + second_low
+                    else:
+                        print("I WANT TO TEST FOR THIS!")
+                        median_val = (second_low + first_high) / 2
+                        lin_med = (second_low + first_high) / 2
+                else:
+                    print('ODD')
+                    median_val = second_val
+                    lin_med = (second_pos / (pos_size) *
+                               (second_high - second_low)) + second_low
+
+                lin_med = round(lin_med, 2)
+                print(f'Median is: {median_val}')
                 print(f'Linear median is: {lin_med}')
-                
-
-
-            print(f'Median is: {median_val}')
-
-            # NOTE: NEED TO IMPLEMENT EVEN, BUT HAVE TO SWITCH TASKS ASAP NOW
+                filters = {fldsd.YEAR: year, fldsd.STATE: state}
+                dbc.update_fld(db_nm=dbc.HMDA_DB,
+                               collect_nm=agq.AGGR_COLLECTION,
+                               fld_nm=field_name,
+                               filters=filters, fld_val=lin_med)
 
     return True
 

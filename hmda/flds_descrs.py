@@ -29,9 +29,9 @@ STATE = 'state_code'
 CENSUS_TRACT = 'census_tract'
 CENSUS_TRACT_LEN = 11
 LTV = 'loan_to_value_ratio'
-LTV_AVG = 'loan_to_value_ratio_average'
+AVG_LTV = 'average_loan_to_value_ratio'
 LOAN_AMT = 'loan_amount'
-LOAN_AMT_MED = 'loan_amount_median'
+MED_LOAN_AMT = 'median_loan_amount'
 INT_RATE = 'interest_rate'
 COUNTY = 'county_code'
 COUNTY_LEN = 5
@@ -275,8 +275,8 @@ HMDA_FIELDS = {
             },
         },
     },
-    LTV_AVG: {
-        DISP_NAME: 'LTV Avg.',
+    AVG_LTV: {
+        DISP_NAME: 'Avg. LTV',
         DESCR: 'The mean loan-to-value % for all loans in the region.',
         HIDDEN: True,
         GRAPH: LINE,
@@ -314,7 +314,7 @@ HMDA_FIELDS = {
             },
         },
     },
-    LOAN_AMT_MED: {
+    MED_LOAN_AMT: {
         DISP_NAME: 'Median Loan Amount',
         DESCR: 'The median value of all loans in the region.',
         HIDDEN: True,
