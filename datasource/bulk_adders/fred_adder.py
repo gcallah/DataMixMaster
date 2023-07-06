@@ -6,12 +6,19 @@ We will refine this as it proves useful.
 import os
 
 from common.api_consts import (
-    CAT_CODE, CAT_CODE2, CITE,
-    CNTRY_CODE, CNTRY_NM, CNTRY_CODE2,
-    COUNTRY, DOMAIN, NAME, STYPE, UNITS
+    CAT_CODE,
+    CAT_CODE2,
+    CITE,
+    CNTRY_NM,
+    CNTRY_CODE2,
+    COUNTRY,
+    DOMAIN,
+    NAME,
+    STYPE,
+    UNITS
 )
 
-import datasource.data_repos.country_repo as crepo
+import geo_data.country_query as cqry
 import geo_data.state_query as sqry
 import datasource.ds_adder as dadd
 from datasource.sources.fred_source import SERIES_ID
@@ -24,7 +31,7 @@ COUNTRIES = 'countries'
 
 LOAD_REGION = COUNTRIES
 
-country_info = crepo.fetch_countries(fmt=crepo.LIST)
+country_info = cqry.get_choices()
 state_info = sqry.get_choices()
 
 countries = [
@@ -120,8 +127,8 @@ SERIES_POST = 'TPSOFTDEVE'
 
 def find_country(code3):
     for country in country_info:
-        if country[CNTRY_CODE] == code3:
-            return country
+        if country == code3:
+            return country_info[country]
 
 
 def add_to_db(dsrc_info):

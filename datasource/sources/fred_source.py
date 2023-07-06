@@ -9,7 +9,7 @@ from common.api_consts import (
     NAME, PARAMS, PK_NM, URL
 )
 import common.form_filler as ff
-import datasource.data_repos.country_repo as crepo
+import geo_data.country_query as cqry
 import datasource.data_source as dsrc
 import datasource.sources.json_source as jsrc
 from datasource.data_source import SourceColSet
@@ -111,7 +111,7 @@ FRED_FORM = (dsrc.DSRC_COMMON_FLDS
                  {
                      ff.FLD_NM: dsrc.COUNTRY,
                      ff.QSTN: 'Do you want to add a country (opt.)',
-                     ff.CHOICES: crepo.fetch_countries(),
+                     ff.CHOICES: cqry.get_choices(),
                      ff.OPT: True,
                      ff.DEFAULT: ''
                  },

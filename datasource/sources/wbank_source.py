@@ -10,8 +10,7 @@ from common.api_consts import (
 import common.form_filler as ff
 import data.domain as dom
 import datasource.parse_resp as prsp
-import datasource.country as cnt
-import datasource.data_repos.country_repo as crepo
+import geo_data.country_query as cqry
 import datasource.data_source as dsrc
 import datasource.sources.json_source as jsrc
 import datasource.url_loader as uldr
@@ -104,7 +103,7 @@ WBANK_FORM = (dsrc.DSRC_COMMON_FLDS
                     {
                         ff.FLD_NM: COUNTRY,
                         ff.QSTN: 'What is the country',
-                        ff.CHOICES: crepo.fetch_countries(),
+                        ff.CHOICES: cqry.get_choices(),
                     },
                     {
                         ff.FLD_NM: CITE,
@@ -113,7 +112,7 @@ WBANK_FORM = (dsrc.DSRC_COMMON_FLDS
                     },
                 ])
 
-TEST_COUNTRY = cnt.A_GOOD_COUNTRY
+TEST_COUNTRY = cqry.TEST_CNTRY_CODE
 TEST_INDICATOR = 'T.E.S.T'
 good_wsrc_json = dsrc.GOOD_DSRC_JSON.copy()
 good_wsrc_json[COUNTRY] = TEST_COUNTRY

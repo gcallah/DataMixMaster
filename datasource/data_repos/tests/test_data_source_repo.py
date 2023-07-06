@@ -117,7 +117,7 @@ def test_dsrc_factory_bad_fred():
 
 
 @patch('datasource.data_repos.data_repo.cat_exists', return_value=True)
-@patch('datasource.data_repos.country_repo.country_exists', return_value=True)
+@patch('geo_data.country_query.country_exists', return_value=True)
 def test_dsrc_factory_wbank(mock_cat_exists, mock_country_exists):
     ws = dsrc_repo.dsrc_factory(wsrc.good_wsrc_json)
     assert isinstance(ws, wsrc.WBankSource)

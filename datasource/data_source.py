@@ -28,7 +28,7 @@ import data.domain as dom
 import data.freq as frq
 import datasource.col as col
 import datasource.data_repos.data_repo as repo
-import datasource.data_repos.country_repo as crepo
+import geo_data.country_query as cqry
 import datasource.dtype as dtyp
 import datasource.url_loader as uldr
 from datasource.repo_obj import RepoObj
@@ -287,7 +287,7 @@ class DataSource(RepoObj):
                 raise TypeError(f'Bad type for cite: {type(flds[CITE])=}')
         if COUNTRY in flds and flds[COUNTRY]:
             # we will allow blank a country field for now!
-            if not crepo.country_exists(flds[COUNTRY]):
+            if not cqry.country_exists(flds[COUNTRY]):
                 raise ValueError(f'Bad value for country: {flds[COUNTRY]=}')
 
     def _defaults(self, flds):

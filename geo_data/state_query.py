@@ -46,10 +46,10 @@ def fetch_list():
     """
     global state_list
     if not state_list:
+        state_list = []
         db_nm = dbc.setup_connection(STATE_DB)
         raw_state_list = dbc.fetch_all(db_nm, STATE_COLLECT, no_id=True,
                                        sort=dbc.ASC, sort_fld=STATE_NM)
-        state_list = []
         for state in raw_state_list:
             state_list.append(state)
     return deepcopy(state_list)
@@ -76,8 +76,8 @@ def fetch_dict(div=None):
     """
     global state_dict
     if not state_dict:
-        state_list = fetch_list()
         state_dict = {}
+        state_list = fetch_list()
         for state in state_list:
             state_dict[state[STATE_CODE]] = state
     this_dict = deepcopy(state_dict)
@@ -98,7 +98,7 @@ def get_choices() -> dict:
         states = fetch_list()
         for state in states:
             choices[state[STATE_CODE]] = state[STATE_NM]
-    return choices
+    return deepcopy(choices)
 
 
 def state_exists(code):

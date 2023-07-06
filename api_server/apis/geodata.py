@@ -13,11 +13,11 @@ import common.api_common as acmn
 
 from common.fields import ORIGIN
 
-import datasource.data_repos.country_repo as crepo
-
 import geo_data.county_fields as cntflds
 import geo_data.county_form as cntform
 import geo_data.county_query as cntqry
+
+import geo_data.country_query as ctrqry
 
 import geo_data.division_fields as divflds
 import geo_data.division_form as divform
@@ -82,7 +82,7 @@ class CountryMap(Resource):
         """
         Returns our countries as a dictionary.
         """
-        return {"Countries": crepo.fetch_countries()}
+        return {"Countries": ctrqry.fetch_dict()}
 
 
 @api.route(f'/{STATES}/{MAP}')
