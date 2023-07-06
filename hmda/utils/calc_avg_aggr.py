@@ -170,7 +170,9 @@ def add_median_linear_dist_fld(states, field, field_name):
     '''
     years = fldsd.YEARS
     for state in states:
+        print(f'Processing the state {state}')
         for year in years:
+            print(f'Calculating for the year {year}')
             filters = {fldsd.YEAR: year, field: {'$nin': [fldsd.NA, 'Exempt']}}
             proj = {fldsd.YEAR: 1, field: 1, dbc.DB_ID: 0}
             docs = dbc.select_cursor(db_nm=dbc.HMDA_DB,
@@ -190,7 +192,6 @@ def add_median_linear_dist_fld(states, field, field_name):
 
             is_even = ((num_docs % 2) == 0)
             mid_pos = num_docs // 2 + 1
-            print(f'MID POS IS: {mid_pos}')
 
             # Here we use the field choices in field descriptions in order
             # to sort the count dictionary
@@ -225,23 +226,19 @@ def add_median_linear_dist_fld(states, field, field_name):
                         pos_size = curr_size
                         break
 
-            print(count_list)
             if (len(count_list) == 0):
                 print('There are no valid medians to calculate for the year'
                       f'{year}')
             else:
                 if is_even:
                     if (first_val == second_val):
-                        print('EVEN')
                         median_val = (first_val + second_val) / 2
                         lin_med = ((second_pos - 0.5) / (pos_size) *
                                    (second_high - second_low)) + second_low
                     else:
-                        print("I WANT TO TEST FOR THIS!")
                         median_val = (second_low + first_high) / 2
                         lin_med = (second_low + first_high) / 2
                 else:
-                    print('ODD')
                     median_val = second_val
                     lin_med = (second_pos / (pos_size) *
                                (second_high - second_low)) + second_low
@@ -254,6 +251,14 @@ def add_median_linear_dist_fld(states, field, field_name):
                                collect_nm=agq.AGGR_COLLECTION,
                                fld_nm=field_name,
                                filters=filters, fld_val=lin_med)
+
+    # Setting national value to NA for now
+    for year in years:
+        filters = {fldsd.YEAR: year, fldsd.COUNTRY: 'USA'}
+        dbc.update_fld(db_nm=dbc.HMDA_DB,
+                       collect_nm=agq.AGGR_COLLECTION,
+                       fld_nm=field_name,
+                       filters=filters, fld_val='NA')
 
     return True
 
@@ -336,7 +341,6 @@ def add_aggr_api(states, aggr_type, field):
 
 def main():
     state_codes = st.fetch_state_codes()
-    state_codes = ['AK']
     add_aggr_fld(states=state_codes,
                  aggr_type=agflds.MED_LIN_DIST,
                  field=fldsd.DEBT_TO_INC)

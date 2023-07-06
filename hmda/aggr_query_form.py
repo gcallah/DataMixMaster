@@ -24,6 +24,7 @@ def get_query_fld_names():
     flds.append(fldsd.AVG_LTV)
     flds.append(fldsd.MED_LOAN_AMT)
     flds.append(fldsd.ETHN)
+    flds.append(fldsd.LIN_MED_DEBT_TO_INC)
     return flds
 
 

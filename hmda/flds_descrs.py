@@ -92,6 +92,7 @@ OWNER_UNITS = 'tract_owner_occupied_units'
 TRACT_FOUR_FAM = 'tract_one_to_four_family_homes'
 TRACT_MED_AGE = 'tract_median_age_of_housing_units'
 DEBT_TO_INC = 'debt_to_income_ratio'
+LIN_MED_DEBT_TO_INC = 'linear_median_debt_to_income_ratio'
 
 # Races
 AMIN_ALNAT = 'American Indian or Alaska Native'
@@ -528,6 +529,13 @@ HMDA_FIELDS = {
                 # HI_VAL: 19.99,
             },
         },
+    },
+    LIN_MED_DEBT_TO_INC: {
+        DISP_NAME: 'Median Debt to Income Ratio',
+        DESCR: 'The median debt to income % for all loans in the region.'
+               'Calculated using a linear median',
+        HIDDEN: True,
+        GRAPH: LINE,
     },
     STATE: {
         DISP_NAME: 'State',
