@@ -13,7 +13,7 @@ COUNT = 'count'
 
 
 def combined_fld_nm(field, aggr_type):
-    return field + agflds.FLD_INF[aggr_type][agflds.SUFFIX]
+    return agflds.FLD_INF[aggr_type][agflds.PREFIX] + field
 
 
 def add_median_fld(states, field, field_name):
@@ -246,8 +246,14 @@ def add_median_linear_dist_fld(states, field, field_name):
                     lin_med = (second_pos / (pos_size) *
                                (second_high - second_low)) + second_low
 
+                lin_med = round(lin_med, 2)
                 print(f'Median is: {median_val}')
                 print(f'Linear median is: {lin_med}')
+                filters = {fldsd.YEAR: year, fldsd.STATE: state}
+                dbc.update_fld(db_nm=dbc.HMDA_DB,
+                               collect_nm=agq.AGGR_COLLECTION,
+                               fld_nm=field_name,
+                               filters=filters, fld_val=lin_med)
 
     return True
 
