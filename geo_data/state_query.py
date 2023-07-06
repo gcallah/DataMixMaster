@@ -11,7 +11,9 @@ from geo_data.consts import (
     FIPS,
 )
 from geo_data.state_fields import (
+    COUNTY_LINK,
     DIVISION,
+    MORE_INFO,
     STATE_CODE,
     STATE_NM,
 )
@@ -106,7 +108,9 @@ def state_exists(code):
 
 def fetch_by_code(code):
     states = fetch_dict()
-    return states.get(code, None)
+    state = states.get(code, None)
+    del state[MORE_INFO]
+    return state
 
 
 """
