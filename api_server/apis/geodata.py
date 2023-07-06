@@ -14,7 +14,6 @@ import common.api_common as acmn
 from common.fields import ORIGIN
 
 import datasource.data_repos.country_repo as crepo
-import datasource.data_repos.state_repo as srepo
 
 import geo_data.county_fields as cntflds
 import geo_data.county_form as cntform
@@ -95,7 +94,7 @@ class StateMap(Resource):
         """
         Returns our states as a dictionary.
         """
-        return {"States": srepo.fetch_states()}
+        return {"States": staqry.get_choices()}
 
 
 @api.route(f'/{USCNT}/{RETRIEVE}/<fips>')
@@ -158,6 +157,7 @@ class USCountyMap(Resource):
         """
         args = acmn.get_args_from_req(request)
         state = args.get(cntflds.STATE, None)
+        print(f'{state=}')
         try:
             counties = cntqry.fetch_dict(state)
             if counties is None:
@@ -408,7 +408,7 @@ class USStateRetrieve(Resource):
     @api.response(HTTPStatus.OK, 'Success')
     @api.response(HTTPStatus.NOT_FOUND, 'Data not found')
     def get(self, code):
-        state = srepo.fetch_by_code(code)
+        state = staqry.fetch_by_code(code)
         if state:
             return state
         else:

@@ -3,6 +3,8 @@ This is our interface to our county data.
 We never expect our users to add or delete county,
 so we make no provisions for that.
 """
+from copy import deepcopy
+
 import data.db_connect as dbc
 
 from geo_data.county_fields import (
@@ -27,29 +29,42 @@ STATE_LEN = 2
 
 TEST_STATE = 'CT'
 
+county_dict = None
 county_list = None
 choices = None
 
 
-def fetch_list(state=None):
+def fetch_list():
     """
     Fetch all counties: returns a list
     """
     global county_list
     if not county_list:
-        filters = {}
-        if state:
-            filters = {STATE: state}
         db_nm = dbc.setup_connection(COUNTY_DB)
         county_list = dbc.select(db_nm, COUNTY_COLLECT, no_id=True,
-                                 filters=filters,
                                  sort=dbc.ASC, sort_fld=COUNTY_NM)
-    return county_list
+    return deepcopy(county_list)
+
+
+def filter_by_state(state: str, this_dict: dict) -> dict:
+    del_list = []
+    for fips in this_dict:
+        if this_dict[fips][STATE] != state:
+            del_list.append(fips)
+    for fips in del_list:
+        del this_dict[fips]
+    return this_dict
 
 
 def fetch_dict(state=None):
-    counties = fetch_list(state)
-    return dbc.list_to_dict(FIPS, counties)
+    global county_dict
+    if not county_dict:
+        counties = fetch_list()
+        county_dict = dbc.list_to_dict(FIPS, counties)
+    this_dict = deepcopy(county_dict)
+    if state is not None:
+        this_dict = filter_by_state(state, this_dict)
+    return this_dict
 
 
 def fetch_by_fips(fips: str) -> dict:
@@ -127,9 +142,8 @@ def main():
     Run this as a program to see the output formats!
     """
     print("Interactive test of county data module.")
-    print(f'{fetch_list("CT")=}')
+    print(f'{fetch_dict("CT")=}')
     print(f'\n\n{fetch_by_state("CT")=}')
-    # print(f'{get_state_fips_list("CT")=}')
 
 
 if __name__ == '__main__':

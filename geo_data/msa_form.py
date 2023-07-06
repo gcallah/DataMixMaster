@@ -4,7 +4,7 @@ This module provides the HMDA state query form.
 
 import common.form_filler as ff
 
-import datasource.data_repos.state_repo as srepo
+import geo_data.state_query as sqry
 
 import geo_data.msa_fields as mflds
 
@@ -13,7 +13,7 @@ def get_states():
     """
     In case the MSA list ever differs from the standard state list:
     """
-    return srepo.fetch_states()
+    return sqry.get_choices()
 
 
 MSA_FORM_FLDS = [

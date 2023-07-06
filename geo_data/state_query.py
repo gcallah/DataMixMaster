@@ -3,6 +3,8 @@ This is our interface to our state data.
 We never expect our users to add or delete state,
 so we make no provisions for that.
 """
+from copy import deepcopy
+
 import data.db_connect as dbc
 
 from geo_data.consts import (
@@ -21,27 +23,34 @@ STATE_DB = dbc.GEO_DB
 STATE_COLLECT = 'states'
 
 TEST_DIV = 'OLIVIA'
+TEST_STATE_CODE = 'XY'
 
 TEST_STATE = {
-    STATE_CODE: 'XY',
+    STATE_CODE: TEST_STATE_CODE,
     STATE_NM: 'Xanadu',
     FIPS: '99',
     DIVISION: TEST_DIV,
 }
 
 
-def fetch_states():
+state_list = None
+state_dict = None
+choices = None
+
+
+def fetch_list():
     """
     Fetch all states: returns a list.
     """
-    db_nm = dbc.setup_connection(STATE_DB)
-
-    raw_state_list = dbc.fetch_all(db_nm, STATE_COLLECT, no_id=True,
-                                   sort=dbc.ASC, sort_fld=STATE_NM)
-    filt_state_list = []
-    for state in raw_state_list:
-        filt_state_list.append(state)
-    return filt_state_list
+    global state_list
+    if not state_list:
+        db_nm = dbc.setup_connection(STATE_DB)
+        raw_state_list = dbc.fetch_all(db_nm, STATE_COLLECT, no_id=True,
+                                       sort=dbc.ASC, sort_fld=STATE_NM)
+        state_list = []
+        for state in raw_state_list:
+            state_list.append(state)
+    return deepcopy(state_list)
 
 
 def fetch_state_codes():
@@ -63,17 +72,41 @@ def fetch_dict(div=None):
     Sometimes it is more convenient to have a dictionary
     than a list!
     """
-    state_list = fetch_states()
-    state_dict = {}
-    for state in state_list:
-        if div and div != state[DIVISION]:
-            continue
-        state_dict[state[STATE_CODE]] = state
-    return state_dict
+    global state_dict
+    if not state_dict:
+        state_list = fetch_list()
+        state_dict = {}
+        for state in state_list:
+            state_dict[state[STATE_CODE]] = state
+    this_dict = deepcopy(state_dict)
+    if div:
+        del_list = []
+        for code in this_dict:
+            if div != this_dict[code][DIVISION]:
+                del_list.append(code)
+        for code in del_list:
+            del this_dict[code]
+    return this_dict
 
 
-def fetch_by_code():
-    pass
+def get_choices() -> dict:
+    global choices
+    if not choices:
+        choices = {}
+        states = fetch_list()
+        for state in states:
+            choices[state[STATE_CODE]] = state[STATE_NM]
+    return choices
+
+
+def state_exists(code):
+    states = fetch_dict()
+    return code in states
+
+
+def fetch_by_code(code):
+    states = fetch_dict()
+    return states.get(code, None)
 
 
 """
@@ -87,9 +120,9 @@ def add(state):
     return dbc.insert_doc(db_nm, STATE_COLLECT, state)
 
 
-def delete(state):
+def delete(code):
     db_nm = dbc.setup_connection(STATE_DB)
-    return dbc.del_one(db_nm, STATE_COLLECT, state)
+    return dbc.del_one(db_nm, STATE_COLLECT, {STATE_CODE: code})
 
 
 def main():
@@ -97,8 +130,16 @@ def main():
     Run this as a program to see the output formats!
     """
     print("Interactive test of state data module.")
-    print(f'{fetch_states()=}')
+    print('\n***************\n')
+    print(f'{fetch_list()=}')
+    print('\n***************\n')
     print(f'{fetch_dict()=}')
+    print('\n***************\n')
+    print(f'{fetch_dict(div="NEWENG")=}')
+    print('\n***************\n')
+    print(f'{get_choices()=}')
+    print('\n***************\n')
+    print(f'{fetch_by_code("CT")=}')
 
 
 if __name__ == '__main__':

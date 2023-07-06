@@ -29,7 +29,7 @@ def test_get_counties():
         assert isinstance(counties[state], dict)
 
 
-@patch('datasource.data_repos.state_repo.fetch_states',
+@patch('geo_data.state_query.get_choices',
        return_value={'CT': 'Connecticut', 'NY': 'New York'})
 def test_get_states(mock_fetch_states):
     ret = sqf.get_states()

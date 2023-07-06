@@ -12,7 +12,7 @@ from common.api_consts import (
 )
 
 import datasource.data_repos.country_repo as crepo
-import datasource.data_repos.state_repo as srepo
+import geo_data.state_query as sqry
 import datasource.ds_adder as dadd
 from datasource.sources.fred_source import SERIES_ID
 
@@ -25,7 +25,7 @@ COUNTRIES = 'countries'
 LOAD_REGION = COUNTRIES
 
 country_info = crepo.fetch_countries(fmt=crepo.LIST)
-state_info = srepo.fetch_states()
+state_info = sqry.get_choices()
 
 countries = [
     # 'CHN',

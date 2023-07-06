@@ -219,14 +219,14 @@ def test_state_map(mock_fetch_states_as_dict):
     assert isinstance(resp.json[ep.USSTATES], dict)
 
 
-@patch('datasource.data_repos.state_repo.fetch_by_code',
+@patch('geo_data.state_query.fetch_by_code',
        return_value={'code': 'CT', 'name': 'Connecticut'})
 def test_retrieve_state_by_code(mock_fetch_state):
     resp = TEST_CLIENT.get(f'{ep.USSTATE_RETRIEVE_W_NS}/<CT>')
     assert resp.status_code == OK
 
 
-@patch('datasource.data_repos.state_repo.fetch_by_code',
+@patch('geo_data.state_query.fetch_by_code',
        return_value=None)
 def test_retrieve_state_by_bad_code(mock_fetch_state):
     resp = TEST_CLIENT.get(f'{ep.USSTATE_RETRIEVE_W_NS}/<JR>')
@@ -296,7 +296,7 @@ def test_get_hmda_state_form(mock_get_form):
 
 
 @patch('hmda.state_query.fetch_loans', return_value=TEST_LOANS)
-@patch('datasource.data_repos.state_repo.state_exists', return_value=True)
+@patch('geo_data.state_query.state_exists', return_value=True)
 def test_get_hmda_state_list(mock_fetch_loans, mock_state_exists):
     url = f'{ep.HMDA_STATE_LIST_W_NS}/CT/2021?'
     url += add_access_token()
@@ -305,7 +305,7 @@ def test_get_hmda_state_list(mock_fetch_loans, mock_state_exists):
     assert isinstance(resp.json[MORTGAGES], list)
 
 
-@patch('datasource.data_repos.state_repo.state_exists', return_value=False)
+@patch('geo_data.state_query.state_exists', return_value=False)
 def test_get_hmda_state_list_bad_state(mock_state_exists):
     url = f'{ep.HMDA_STATE_LIST_W_NS}/ZZ/2021?'
     url += add_access_token()

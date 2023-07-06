@@ -1,6 +1,6 @@
 import data.db_connect as dbc
 
-import datasource.data_repos.state_repo as srepo
+import geo_data.state_query as sqry
 
 import hmda.flds_interface as fldsi
 import hmda.flds_descrs as fldsd
@@ -115,7 +115,7 @@ def handle_special_params(params, opt_params):
 
 def fetch_loans(state_code: str, year: str, limit: int = dbc.DOC_LIMIT,
                 opt_params: dict = None) -> list:
-    if not srepo.state_exists(state_code):
+    if not sqry.state_exists(state_code):
         return None
     collection = state_code
     params = {fldsd.YEAR: int(year)}

@@ -5,8 +5,7 @@ This module provides the HMDA state query form.
 import common.form_filler as ff
 
 import geo_data.county_query as cqry
-
-import datasource.data_repos.state_repo as srepo
+import geo_data.state_query as sqry
 
 import ami.ami_fields as flds
 
@@ -23,7 +22,7 @@ def get_states():
     """
     In case the AMI list ever differs from the standard state list:
     """
-    return srepo.fetch_states()
+    return sqry.get_choices()
 
 
 AMI_FORM_FLDS = [

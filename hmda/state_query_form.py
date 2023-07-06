@@ -4,9 +4,8 @@ This module provides the HMDA state query form.
 
 import common.form_filler as ff
 
-import datasource.data_repos.state_repo as srepo
-
 import geo_data.county_query as cqry
+import geo_data.state_query as sqry
 
 import hmda.flds_interface as flds
 import hmda.flds_descrs as fldsd
@@ -29,7 +28,7 @@ def get_states():
     """
     In case the HDMA list ever differs from the standard state list:
     """
-    return srepo.fetch_states()
+    return sqry.get_choices()
 
 
 HMDA_FORM_FLDS = [

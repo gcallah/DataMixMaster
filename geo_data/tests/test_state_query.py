@@ -1,6 +1,8 @@
 """
 This module tests our code for managing API categories.
 """
+from copy import deepcopy
+
 import pytest
 
 import geo_data.state_query as sqry
@@ -11,13 +13,31 @@ def temp_state():
     """
     Creates a state, then deletes it after test runs.
     """
-    sqry.add(sqry.TEST_STATE)
+    new_state = deepcopy(sqry.TEST_STATE)
+    sqry.add(new_state)
     yield
-    sqry.delete(sqry.TEST_STATE)
+    sqry.delete(sqry.TEST_STATE_CODE)
+
+
+def test_state_exists(temp_state):
+    assert sqry.state_exists(sqry.TEST_STATE_CODE)
+
+
+def test_state_not_exists(temp_state):
+    assert not sqry.state_exists('A bogus state code')
+
+
+def test_fetch_by_code(temp_state):
+    state = sqry.fetch_by_code(sqry.TEST_STATE_CODE)
+    assert state == sqry.TEST_STATE
+
+
+def test_fetch_by_code_not_there(temp_state):
+    assert sqry.fetch_by_code('A bogus state code') is None
 
 
 def test_fetch_states(temp_state):
-    states = sqry.fetch_states()
+    states = sqry.fetch_list()
     assert(isinstance(states, list))
     assert(len(states) > 0)
 

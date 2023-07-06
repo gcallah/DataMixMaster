@@ -4,16 +4,15 @@ This module provides the HMDA state query form.
 
 import common.form_filler as ff
 
-import datasource.data_repos.state_repo as srepo
-
 import geo_data.county_fields as cflds
+import geo_data.state_query as sqry
 
 
 def get_states():
     """
     In case the COUNTY list ever differs from the standard state list:
     """
-    return srepo.fetch_states()
+    return sqry.get_choices()
 
 
 COUNTY_FORM_FLDS = [
