@@ -28,8 +28,13 @@ def test_state_not_exists(temp_state):
 
 
 def test_fetch_by_code(temp_state):
+    """
+    Can't test with simple equality of the two dicts, cause
+    we drop a field in fetch_by_code().
+    """
     state = sqry.fetch_by_code(sqry.TEST_STATE_CODE)
-    assert state == sqry.TEST_STATE
+    for fld in state:
+        assert state[fld] == sqry.TEST_STATE[fld]
 
 
 def test_fetch_by_code_not_there(temp_state):

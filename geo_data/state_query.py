@@ -13,7 +13,6 @@ from geo_data.consts import (
 from geo_data.state_fields import (
     COUNTY_LINK,
     DIVISION,
-    MORE_INFO,
     STATE_CODE,
     STATE_NM,
 )
@@ -32,6 +31,7 @@ TEST_STATE = {
     STATE_NM: 'Xanadu',
     FIPS: '99',
     DIVISION: TEST_DIV,
+    COUNTY_LINK: '[Some link](https://somewhere.com)'
 }
 
 
@@ -109,7 +109,8 @@ def state_exists(code):
 def fetch_by_code(code):
     states = fetch_dict()
     state = states.get(code, None)
-    del state[MORE_INFO]
+    if state:
+        del state[COUNTY_LINK]
     return state
 
 

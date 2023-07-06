@@ -344,7 +344,7 @@ class USDivisionRetrieve(Resource):
     @api.response(HTTPStatus.OK, 'Success')
     @api.response(HTTPStatus.NOT_FOUND, 'Data not found')
     def get(self, code):
-        div = divqry.fetch_division_by_code(code)
+        div = divqry.fetch_by_code(code)
         if div:
             return div
         else:

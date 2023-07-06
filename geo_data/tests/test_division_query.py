@@ -40,6 +40,7 @@ def test_fetch_dict_w_bad_region(temp_div):
     assert len(divs) == 0
 
 
-def test_fetch_division_by_code(temp_div):
-    print(f'{dqry.TEST_DIV=}')
-    assert dqry.fetch_division_by_code(dqry.TEST_DIV_CODE) == dqry.TEST_DIV
+def test_fetch_by_code(temp_div):
+    div = dqry.fetch_by_code(dqry.TEST_DIV_CODE)
+    for fld in div:
+        assert div[fld] == dqry.TEST_DIV[fld]

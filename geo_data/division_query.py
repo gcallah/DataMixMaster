@@ -9,6 +9,7 @@ from geo_data.division_fields import (
     DIV_CODE,
     DIV_NM,
     REGION,
+    STATE_LINK,
 )
 
 SUCCESS = 0
@@ -37,10 +38,13 @@ def fetch_dict(region=None):
     return dbc.list_to_dict(DIV_CODE, divs)
 
 
-def fetch_division_by_code(code: str) -> dict:
+def fetch_by_code(code: str) -> dict:
     db_nm = dbc.setup_connection(DIV_DB)
-    return dbc.fetch_one(db_nm, DIV_COLLECT, no_id=True,
-                         filters={DIV_CODE: code})
+    div = dbc.fetch_one(db_nm, DIV_COLLECT, no_id=True,
+                        filters={DIV_CODE: code})
+    if div:
+        del div[STATE_LINK]
+    return div
 
 
 def get_choices():
@@ -62,6 +66,7 @@ TEST_DIV = {
     DIV_CODE: TEST_DIV_CODE,
     DIV_NM: 'Kris and Sam Division',
     REGION: TEST_REGION,
+    STATE_LINK: '[Some link](https://somewhere.com)'
 }
 
 
@@ -83,7 +88,7 @@ def main():
     print(f'{fetch_divisions()=}\n\n')
     print(f'{fetch_dict(region="NE")=}\n\n')
     print(f'{get_choices()=}\n\n')
-    print(f'{fetch_division_by_code("NEWENG")=}')
+    print(f'{fetch_by_code("NEWENG")=}')
 
 
 if __name__ == '__main__':
