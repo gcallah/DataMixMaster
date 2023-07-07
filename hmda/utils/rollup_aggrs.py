@@ -1,5 +1,7 @@
 import data.db_connect as dbc
-from geo_data.region_query import REGION_COLLECTION
+import geo_data.division_query as dvq
+import geo_data.region_query as rgq
+import geo_data.state_query as stq
 
 import hmda.aggr_query as agq
 import hmda.flds_descrs as fldsd
@@ -13,6 +15,15 @@ def get_all_sub_levels(level=None):
     Finds all sub regions within a certain region. IE: States in the nation,
     Division in a region, states in a region, etc etc
     '''
+    regs = rgq.fetch_dict()
+    for reg in regs:
+        print('-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-')
+        print(f'In region {reg}')
+        divs = dvq.fetch_dict(reg)
+        for div in divs:
+            print('!!!!!!!!!!!!!!')
+            print(f'In division {div}')
+            print(stq.fetch_dict(div))
 
 
 def create_nat_aggrs(field=None, level=None):
@@ -61,7 +72,8 @@ def create_nat_aggrs(field=None, level=None):
 
 
 def main():
-    create_nat_aggrs(field=fldsd.ETHN)
+    # create_nat_aggrs(field=fldsd.ETHN)
+    get_all_sub_levels()
 
 
 if __name__ == '__main__':
