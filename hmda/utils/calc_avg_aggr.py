@@ -1,5 +1,9 @@
 from datetime import datetime
 
+from api_server.consts import (
+    ACCESS_TOKEN,
+    HMDA_ACCESS_TOKEN,
+)
 import data.apis as apis
 import data.db_connect as dbc
 import geo_data.state_fields as stf
@@ -324,7 +328,9 @@ def add_aggr_api(states, aggr_type, field):
               'data_path': ['Mortgage Aggregates'],
               'data_kind': 'value',
               'params': {'fields': combined_field_name,
-                         'states': state_code},
+                         'states': state_code,
+                         ACCESS_TOKEN: HMDA_ACCESS_TOKEN,
+                         },
               'loader': 'UrlLoader',
               'create_date': datetime.today().strftime('%Y/%m/%d'),
               'units': units,
