@@ -24,6 +24,7 @@ from api_server.consts import (  # noqa F401
     API_IDS,
     API_PRE,
     AUTH_KEY,
+    CHOICES,
     CREATE,
     CSV_REP,
     DATA,
@@ -194,7 +195,10 @@ AMI_LIST_W_NS = f'/{DMM_DATA}/{AMI}/{LIST}'
 AMI_MAP_W_NS = f'/{DMM_DATA}/{AMI}/{MAP}'
 
 # Geo data
-COUNTRIES_W_NS = f'/{GEO_DATA}/{COUNTRIES}'
+COUNTRIES_W_NS = f'/{GEO_DATA}/{COUNTRIES}/{CHOICES}'
+COUNTRIES_FORM_W_NS = f'/{GEO_DATA}/{COUNTRIES}/{FORM}'
+COUNTRIES_FIELDS_W_NS = f'/{GEO_DATA}/{COUNTRIES}/{FIELDS}'
+COUNTRIES_MAP_W_NS = f'/{GEO_DATA}/{COUNTRIES}/{MAP}'
 USCNT_RETRIEVE_W_NS = f'/{GEO_DATA}/{USCNT}/{RETRIEVE}'
 USCNT_FORM_W_NS = f'/{GEO_DATA}/{USCNT}/{FORM}'
 USCNT_FIELDS_W_NS = f'/{GEO_DATA}/{USCNT}/{FIELDS}'
@@ -228,6 +232,9 @@ ENDPOINTS_MAP = {
     'AMIMap': AMI_MAP_W_NS,
     'Categories': CATS_W_NS,
     'Countries': COUNTRIES_W_NS,
+    'CountryForm': COUNTRIES_FORM_W_NS,
+    'CountryFields': COUNTRIES_FIELDS_W_NS,
+    'CountryMap': COUNTRIES_MAP_W_NS,
     'CreateAPI': ADD_API_W_NS,
     'CreateReport': CREATE_RPT_W_NS,
     'DateRange': DATE_RANGE_W_NS,

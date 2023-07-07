@@ -10,6 +10,7 @@ from flask_restx import Namespace, Resource
 from api_server.consts import (
     AMI,
     AMIS,
+    COUNTRIES,
     DMM_DATA,
     GEO_DATA,
     LIST,
@@ -64,21 +65,26 @@ class Menu():
         }
 
 
-MISC_DATA = 'misc_data'
-MISC_TITLE = 'Miscellaneous Data'
+GEO_TITLE = 'Geographical Data'
 NOT_FOUND = -1
 AMI_BASE = f'/{DMM_DATA}/{AMI}'
 COUNTY_BASE = f'/{GEO_DATA}/{USCNT}'
+COUNTRY_BASE = f'/{GEO_DATA}/{COUNTRIES}'
 DIVISION_BASE = f'/{GEO_DATA}/{USDIVISION}'
 MSA_BASE = f'/{GEO_DATA}/{MSA}'
 REGION_BASE = f'/{GEO_DATA}/{USREGION}'
 STATE_BASE = f'/{GEO_DATA}/{USSTATE}'
 
-MISC_ITEMS = [
+GEO_ITEMS = [
     {
         URL: AMI_BASE,
         KEY: AMIS,
         RETURN: LIST,
+    },
+    {
+        URL: COUNTRY_BASE,
+        KEY: COUNTRIES,
+        RETURN: MAP,
     },
     {
         URL: REGION_BASE,
@@ -108,7 +114,7 @@ MISC_ITEMS = [
 ]
 
 MENUS = {
-    MISC_DATA: Menu(MISC_TITLE, MISC_ITEMS)
+    GEO_DATA: Menu(GEO_TITLE, GEO_ITEMS)
 }
 
 

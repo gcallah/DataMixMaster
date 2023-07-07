@@ -51,7 +51,7 @@ def test_to_json(a_menu):
 
 
 def test_get_menu():
-    assert isinstance(mnu.get_menu(mnu.MISC_DATA),
+    assert isinstance(mnu.get_menu(mnu.GEO_DATA),
                       mnu.Menu)
 
 

@@ -17,6 +17,8 @@ import geo_data.county_fields as cntflds
 import geo_data.county_form as cntform
 import geo_data.county_query as cntqry
 
+import geo_data.country_fields as ctrflds
+import geo_data.country_form as ctrform
 import geo_data.country_query as ctrqry
 
 import geo_data.division_fields as divflds
@@ -36,6 +38,8 @@ import geo_data.state_form as staform
 import geo_data.state_query as staqry
 
 from api_server.consts import (
+    CHOICES,
+    COUNTRIES,
     FIELDS,
     FORM,
     GEO_DATA,
@@ -43,7 +47,6 @@ from api_server.consts import (
     MSA,
     MSAS,
     RETRIEVE,
-    STATES,
     USCNT,
     USCNTS,
     USDIVISION,
@@ -56,8 +59,6 @@ from api_server.consts import (
 
 # in HTTP header:
 REQ_ORIGIN = 'Origin'
-
-COUNTRIES = 'Countries'
 
 api = Namespace(GEO_DATA, 'Fetching our geographical data.')
 
@@ -72,29 +73,64 @@ def fill_in_origin(origin: str, data: dict) -> dict:
     return data
 
 
-@api.route(f'/{COUNTRIES}/{MAP}')
-class CountryMap(Resource):
+@api.route(f'/{COUNTRIES}/{CHOICES}')
+class CountryChoices(Resource):
     """
     This endpoint lists all countries, mapping
     ISO 3 country codes to country name.
     """
     def get(self):
         """
-        Returns our countries as a dictionary.
+        This endpoint presents countries as choices for a pick list.
         """
-        return {"Countries": ctrqry.fetch_dict()}
+        return {"Countries": ctrqry.get_choices()}
 
 
-@api.route(f'/{STATES}/{MAP}')
-class StateMap(Resource):
+COUNTRY_FIELDS = 'Country fields'
+
+
+@api.route(f'/{COUNTRIES}/{FIELDS}')
+class CountryFields(Resource):
     """
-    This endpoint lists all US states.
+    Get the Country fields.
     """
     def get(self):
         """
-        Returns our states as a dictionary.
+        Get the Country fields.
         """
-        return {"States": staqry.get_choices()}
+        return {COUNTRY_FIELDS: ctrflds.get_flds()}
+
+
+COUNTRY_FORM = 'Country query form'
+
+
+@api.route(f'/{COUNTRIES}/{FORM}')
+class CountryForm(Resource):
+    """
+    Get the form for querying the Country data.
+    """
+    def get(self):
+        """
+        Get the form for querying the Country data.
+        """
+        return {COUNTRY_FORM: ctrform.get_form()}
+
+
+@api.route(f'/{COUNTRIES}/{MAP}')
+class CountryMap(Resource):
+    """
+    This endpoint serves country data as a dict.
+    """
+
+    @api.response(HTTPStatus.OK, 'Success')
+    @api.response(HTTPStatus.NOT_FOUND, 'Data not found')
+    @api.doc(params=ctrform.get_form_descr())
+    def get(self):
+        """
+        Returns country data.
+        """
+        regs = ctrqry.fetch_dict()
+        return {COUNTRIES: regs}
 
 
 @api.route(f'/{USCNT}/{RETRIEVE}/<fips>')
@@ -248,8 +284,7 @@ class USRegionFields(Resource):
         """
         Get the USRegion fields.
         """
-        fields = regflds.get_flds()
-        return {USREGION_FIELDS: fields}
+        return {USREGION_FIELDS: regflds.get_flds()}
 
 
 USREGION_FORM = 'USRegion query form'
@@ -264,8 +299,7 @@ class USRegionForm(Resource):
         """
         Get the form for querying the USRegion data.
         """
-        form = regform.get_form()
-        return {USREGION_FORM: form}
+        return {USREGION_FORM: regform.get_form()}
 
 
 @api.route(f'/{USREGION}/{MAP}')
@@ -349,6 +383,18 @@ class USDivisionRetrieve(Resource):
             return div
         else:
             raise wz.NotFound(f'No division with {code=}')
+
+
+@api.route(f'/{USSTATE}/{CHOICES}')
+class USStateChoices(Resource):
+    """
+    This endpoint presents US states as choices for a pick list.
+    """
+    def get(self):
+        """
+        Returns our states as a dictionary.
+        """
+        return {"States": staqry.get_choices()}
 
 
 USSTATE_FIELDS = 'USState fields'

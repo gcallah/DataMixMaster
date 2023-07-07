@@ -4,7 +4,11 @@ from common.form_filler import (
 )
 import common.fields as cflds
 
-from common.api_consts import CNTRY_CODE, CNTRY_CODE2, CNTRY_NM
+from common.api_consts import (
+    CNTRY_CODE,
+    CNTRY_CODE2,
+    CNTRY_NM,
+)
 
 from geo_data.consts import (
     POP2020,
@@ -17,21 +21,25 @@ TEST_FLD_DISP_NM = POP2020_DISP_NAME
 
 COUNTRY_FIELDS = {
     CNTRY_CODE: {
-        DISP_NAME: 'Country Code',
+        DISP_NAME: 'Code',
         DESCR: 'The 3-character code for the country',
         cflds.IS_KEY_FLD: 1,
     },
     CNTRY_NM: {
-        DISP_NAME: 'Country Name',
+        DISP_NAME: 'Name',
         DESCR: 'The name of the country',
     },
     CNTRY_CODE2: {
-        DISP_NAME: '2-Char Country Code',
+        DISP_NAME: '2-Code',
         DESCR: 'The 2-character code for the country',
     },
     POP2020: {
         DISP_NAME: POP2020_DISP_NAME,
         DESCR: POP2020_DESCR,
+    },
+    cflds.MORE_INFO: {
+        DISP_NAME: cflds.MORE_INFO_DISP_NM,
+        DESCR: 'A link to more information.',
     },
 }
 
