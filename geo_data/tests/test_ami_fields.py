@@ -1,4 +1,4 @@
-import ami.ami_fields as flds
+import geo_data.ami_fields as flds
 
 
 def test_get_fld_names():

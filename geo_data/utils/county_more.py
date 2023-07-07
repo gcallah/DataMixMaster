@@ -17,7 +17,7 @@ from geo_data.county_fields import (
 )
 
 MAND_ARGS = 1
-USAGE = 'county_pops.py [2-LETTER STATE]'
+USAGE = 'county_more.py [2-LETTER STATE]'
 STATE_ARG = 1
 BASE_URL = 'https://en.wikipedia.org/wiki'
 SAMPLE_URL = f'{BASE_URL}/Fairfield_County%2C_Connecticut'

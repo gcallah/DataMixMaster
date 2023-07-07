@@ -19,6 +19,14 @@ def temp_state():
     sqry.delete(sqry.TEST_STATE_CODE)
 
 
+def test_get_state_nm(temp_state):
+    assert sqry.get_state_nm(sqry.TEST_STATE_CODE) == sqry.TEST_STATE_NM
+
+
+def test_get_state_nm_bad_code(temp_state):
+    assert sqry.get_state_nm('A bogus state code') == None
+
+
 def test_state_exists(temp_state):
     assert sqry.state_exists(sqry.TEST_STATE_CODE)
 

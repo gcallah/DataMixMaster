@@ -6,8 +6,12 @@ Interface to the Area Median Income data store.
 import data.db_connect as dbc
 from geo_data.county_query import get_county_nm
 
-from ami.ami_fields import (
-    YEAR, FIPS, AMI, STATE, COUNTY_NM,
+from geo_data.ami_fields import (
+    AMI,
+    COUNTY_NM,
+    FIPS,
+    STATE,
+    YEAR,
 )
 
 AMI_DB = dbc.HMDA_DB

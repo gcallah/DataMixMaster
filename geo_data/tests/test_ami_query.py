@@ -1,7 +1,7 @@
 import pytest
 
-import ami.ami_fields as aflds
-import ami.ami_query as aqry
+import geo_data.ami_fields as aflds
+import geo_data.ami_query as aqry
 
 TEST_YEAR = 2018
 TEST_FIPS = '99999'

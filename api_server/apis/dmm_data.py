@@ -14,9 +14,9 @@ import common.api_common as acmn
 import data.data_fmts as dfmt
 import data.time_series as ts
 
-import ami.ami_fields as amiflds
-import ami.ami_form as amiform
-import ami.ami_query as amiqry
+import geo_data.ami_fields as amiflds
+import geo_data.ami_form as amiform
+import geo_data.ami_query as amiqry
 
 from api_server.consts import (
     AMI,

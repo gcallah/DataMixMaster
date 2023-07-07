@@ -7,7 +7,7 @@ import common.form_filler as ff
 import geo_data.county_query as cqry
 import geo_data.state_query as sqry
 
-import ami.ami_fields as flds
+import geo_data.ami_fields as flds
 
 # guide number for front end forms:
 NAME_LEN = 80

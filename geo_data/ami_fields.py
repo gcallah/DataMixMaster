@@ -1,5 +1,7 @@
 from common.form_filler import (
-    CHOICES, DESCR, DISP_NAME
+    CHOICES,
+    DESCR,
+    DISP_NAME,
 )
 import common.fields as cflds
 

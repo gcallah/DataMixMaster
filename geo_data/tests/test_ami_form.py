@@ -1,6 +1,6 @@
 import pytest
 
-import ami.ami_form as aform
+import geo_data.ami_form as aform
 
 
 def test_get_form():

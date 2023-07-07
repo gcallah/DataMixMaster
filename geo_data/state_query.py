@@ -25,10 +25,11 @@ STATE_COLLECT = 'states'
 
 TEST_DIV = 'OLIVIA'
 TEST_STATE_CODE = 'XY'
+TEST_STATE_NM = 'Xanadu'
 
 TEST_STATE = {
     STATE_CODE: TEST_STATE_CODE,
-    STATE_NM: 'Xanadu',
+    STATE_NM: TEST_STATE_NM,
     FIPS: '99',
     DIVISION: TEST_DIV,
     COUNTY_LINK: '[Some link](https://somewhere.com)'
@@ -99,6 +100,11 @@ def get_choices() -> dict:
         for state in states:
             choices[state[STATE_CODE]] = state[STATE_NM]
     return deepcopy(choices)
+
+
+def get_state_nm(code):
+    states = get_choices()
+    return states.get(code, None)
 
 
 def state_exists(code):
