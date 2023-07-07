@@ -2,7 +2,14 @@ from common.form_filler import (
     DESCR,
     DISP_NAME
 )
+
 import common.fields as cflds
+from common.fields import (
+    IS_KEY_FLD,
+    MARKDOWN,
+    MORE_INFO,
+    MORE_INFO_DISP_NM,
+)
 
 from common.api_consts import (
     CNTRY_CODE,
@@ -23,7 +30,7 @@ COUNTRY_FIELDS = {
     CNTRY_CODE: {
         DISP_NAME: 'Code',
         DESCR: 'The 3-character code for the country',
-        cflds.IS_KEY_FLD: 1,
+        IS_KEY_FLD: 1,
     },
     CNTRY_NM: {
         DISP_NAME: 'Name',
@@ -37,9 +44,10 @@ COUNTRY_FIELDS = {
         DISP_NAME: POP2020_DISP_NAME,
         DESCR: POP2020_DESCR,
     },
-    cflds.MORE_INFO: {
-        DISP_NAME: cflds.MORE_INFO_DISP_NM,
+    MORE_INFO: {
+        DISP_NAME: MORE_INFO_DISP_NM,
         DESCR: 'A link to more information.',
+        MARKDOWN: 1,
     },
 }
 
