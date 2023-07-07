@@ -1,4 +1,5 @@
 import data.db_connect as dbc
+from geo_data.region_query import REGION_COLLECTION
 
 import hmda.aggr_query as agq
 import hmda.flds_descrs as fldsd
@@ -7,10 +8,20 @@ import hmda.flds_interface as fldsi
 US = "USA"
 
 
-def create_nat_aggrs(field=None):
+def get_all_sub_levels(level=None):
+    '''
+    Finds all sub regions within a certain region. IE: States in the nation,
+    Division in a region, states in a region, etc etc
+    '''
+
+
+def create_nat_aggrs(field=None, level=None):
     '''
     Create national aggregate for bucketed fields.
     If a single field is passed in, only it will be aggregated.
+    Additionally, it can take a region, and a aggregation region field.
+    Region determines what region will have its aggregates calculated,
+    and aggregation region will determine from where it is being aggregated
     '''
     years = fldsd.YEARS
     LIMIT = 999999999

@@ -346,10 +346,10 @@ def add_aggr_api(states, aggr_type, field):
 
 
 def main():
-    #state_codes = st.fetch_state_codes()
-    #add_aggr_fld(states=state_codes,
-    #             aggr_type=agflds.MED_LIN_DIST,
-    #             field=fldsd.DEBT_TO_INC)
+    # state_codes = st.fetch_state_codes()
+    # add_aggr_fld(states=state_codes,
+    #              aggr_type=agflds.MED_LIN_DIST,
+    #              field=fldsd.DEBT_TO_INC)
     states = st.fetch_dict()
     add_aggr_api(states=states, aggr_type=agflds.MED_LIN_DIST, field=fldsd.DEBT_TO_INC)
 
