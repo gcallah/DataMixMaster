@@ -287,8 +287,8 @@ def add_aggr_fld(states, aggr_type, field):
 
 def add_aggr_api(states, aggr_type, field):
     for state in states:
-        state_code = state[stf.STATE_CODE]
-        state_name = state[stf.STATE_NM]
+        state_code = states[state][stf.STATE_CODE]
+        state_name = states[state][stf.STATE_NM]
         print(f'{state_name=}')
         print(f'{state_code=}')
         print(f'{field=}')
@@ -315,7 +315,7 @@ def add_aggr_api(states, aggr_type, field):
                 combined_field_name: {
                   'domain': AVERAGE,
                   'rename':
-                  f'{state_name}: Mortg. {fld_disp_name} {type_abrev_name}.'
+                  f'{state_name}: Mortg. {type_abrev_name} {fld_disp_name}.'
                 },
                 'activity_year': {'rename': 'Year'},
                 'state_code': {'drop': True}
@@ -346,12 +346,12 @@ def add_aggr_api(states, aggr_type, field):
 
 
 def main():
-    state_codes = st.fetch_state_codes()
-    add_aggr_fld(states=state_codes,
-                 aggr_type=agflds.MED_LIN_DIST,
-                 field=fldsd.DEBT_TO_INC)
-    # states = st.fetch_states()
-    # add_aggr_api(states=states, aggr_type=agflds.MED, field=fldsd.LOAN_AMT)
+    #state_codes = st.fetch_state_codes()
+    #add_aggr_fld(states=state_codes,
+    #             aggr_type=agflds.MED_LIN_DIST,
+    #             field=fldsd.DEBT_TO_INC)
+    states = st.fetch_dict()
+    add_aggr_api(states=states, aggr_type=agflds.MED_LIN_DIST, field=fldsd.DEBT_TO_INC)
 
 
 if __name__ == '__main__':

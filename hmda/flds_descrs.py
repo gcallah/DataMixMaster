@@ -413,6 +413,8 @@ HMDA_FIELDS = {
         DESCR: 'The ratio, as a percentage, of the applicant’s '
                + 'or borrower’s total monthly debt to the total '
                + 'monthly income relied on in making the credit decision',
+        ABREV: 'DTI',
+        UNITS: 'Percentage',
         CHOICES: {
             0: {
                 DESCR: '<20%',
