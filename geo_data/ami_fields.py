@@ -55,6 +55,11 @@ AMI_FIELDS = {
                + 'distribution. It is calculated annually by the Dept. '
                + 'of Housing and Urban Development. ',
     },
+    cflds.MORE_INFO: {
+        DISP_NAME: 'County Info',
+        DESCR: 'A link to more on this county.',
+        cflds.MARKDOWN: 1,
+    },
 }
 
 
