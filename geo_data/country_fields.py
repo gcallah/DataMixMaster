@@ -5,6 +5,9 @@ from common.form_filler import (
 
 import common.fields as cflds
 from common.fields import (
+    FLD_TYPE,
+    FLOAT,
+    INT,
     IS_KEY_FLD,
     MARKDOWN,
     MORE_INFO,
@@ -26,6 +29,12 @@ from geo_data.consts import (
 TEST_FLD_NM = POP2020
 TEST_FLD_DISP_NM = POP2020_DISP_NAME
 
+AREA = 'land_area'
+DENSITY = 'pop_density'
+FERT_RATE = 'fertility_rate'
+MED_AGE = 'median_age'
+MIGRANTS = 'net_migrants'
+
 COUNTRY_FIELDS = {
     CNTRY_CODE: {
         DISP_NAME: 'Code',
@@ -43,6 +52,27 @@ COUNTRY_FIELDS = {
     POP2020: {
         DISP_NAME: POP2020_DISP_NAME,
         DESCR: POP2020_DESCR,
+        FLD_TYPE: INT,
+    },
+    AREA: {
+        DISP_NAME: 'Land Area',
+        DESCR: 'The area of the country in square kilometers',
+        FLD_TYPE: INT,
+    },
+    DENSITY: {
+        DISP_NAME: 'Pop. Density',
+        DESCR: 'People per square kilometer',
+        FLD_TYPE: INT,
+    },
+    FERT_RATE: {
+        DISP_NAME: 'Fertility Rate',
+        DESCR: 'The average number of children per female over a lifetime',
+        FLD_TYPE: FLOAT,
+    },
+    MED_AGE: {
+        DISP_NAME: 'Median Age',
+        DESCR: 'Median age for the country',
+        FLD_TYPE: INT,
     },
     MORE_INFO: {
         DISP_NAME: MORE_INFO_DISP_NM,
