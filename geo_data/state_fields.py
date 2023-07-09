@@ -29,6 +29,9 @@ from geo_data.consts import (
     CAPITAL_DESCR,
     FIPS,
     FIPS_DISP_NM,
+    MED_INC2020,
+    MED_INC2020_DESCR,
+    MED_INC2020_DISP_NAME,
     POP2020,
     POP2020_DISP_NAME,
     POP2020_DESCR,
@@ -65,6 +68,11 @@ STATE_FIELDS = {
     POP2020: {
         DISP_NAME: POP2020_DISP_NAME,
         DESCR: POP2020_DESCR,
+        FLD_TYPE: INT,
+    },
+    MED_INC2020: {
+        DISP_NAME: MED_INC2020_DISP_NAME,
+        DESCR: MED_INC2020_DESCR,
         FLD_TYPE: INT,
     },
     DIVISION: {
