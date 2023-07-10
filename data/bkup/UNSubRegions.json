@@ -1,0 +1,22 @@
+{"_id":{"$oid":"64aa28b9d6b94df8ff5dd56d"},"code":"EAFRICA","name":"Eastern Africa","UNRegion":"Africa"}
+{"_id":{"$oid":"64aa2925d6b94df8ff5dd56e"},"code":"MAFRICA","name":"Middle Africa","UNRegion":"Africa"}
+{"_id":{"$oid":"64aa2957d6b94df8ff5dd56f"},"code":"NAFRICA","name":"Northern Africa","UNRegion":"Africa"}
+{"_id":{"$oid":"64aa2987d6b94df8ff5dd570"},"code":"SAFRICA","name":"Southern Africa","UNRegion":"Africa"}
+{"_id":{"$oid":"64aa29cfd6b94df8ff5dd571"},"code":"WAFRICA","name":"Western Africa","UNRegion":"Africa"}
+{"_id":{"$oid":"64aa2a00d6b94df8ff5dd572"},"code":"SAMERICA","name":"South America","UNRegion":"Americas"}
+{"_id":{"$oid":"64aa2a13d6b94df8ff5dd573"},"code":"CAMERICA","name":"Central America","UNRegion":"Americas"}
+{"_id":{"$oid":"64aa2a37d6b94df8ff5dd574"},"code":"NAMERICA","name":"Northern America","UNRegion":"Americas"}
+{"_id":{"$oid":"64aa2af6d6b94df8ff5dd575"},"code":"CARIB","name":"Caribbean","UNRegion":"Americas"}
+{"_id":{"$oid":"64aa2babd6b94df8ff5dd576"},"code":"CASIA","name":"Central Asia","UNRegion":"Asia"}
+{"_id":{"$oid":"64aa2bcfd6b94df8ff5dd577"},"code":"EASIA","name":"Eastern Asia","UNRegion":"Asia"}
+{"_id":{"$oid":"64aa2be4d6b94df8ff5dd578"},"code":"SASIA","name":"Southern Asia","UNRegion":"Asia"}
+{"_id":{"$oid":"64aa2bf5d6b94df8ff5dd579"},"code":"SEASIA","name":"South-Eastern Asia","UNRegion":"Asia"}
+{"_id":{"$oid":"64aa2c12d6b94df8ff5dd57a"},"code":"WASIA","name":"Western Asia","UNRegion":"Asia"}
+{"_id":{"$oid":"64aa2c463e3289aa7b97b9ae"},"code":"EEUROPE","name":"Eastern Europe","UNRegion":"Europe"}
+{"_id":{"$oid":"64aa2c673e3289aa7b97b9af"},"code":"WEUROPE","name":"Western Europe","UNRegion":"Europe"}
+{"_id":{"$oid":"64aa2cb73e3289aa7b97b9b0"},"code":"NEUROPE","name":"Northern Europe","UNRegion":"Europe"}
+{"_id":{"$oid":"64aa2cd13e3289aa7b97b9b1"},"code":"SEUROPE","name":"Southern Europe","UNRegion":"Europe"}
+{"_id":{"$oid":"64aa2d953e3289aa7b97b9b2"},"code":"AUSTR","name":"Australia","UNRegion":"Oceania"}
+{"_id":{"$oid":"64aa2dad3e3289aa7b97b9b3"},"code":"MELAN","name":"Melanesia","UNRegion":"Oceania"}
+{"_id":{"$oid":"64aa2de43e3289aa7b97b9b4"},"code":"MICRO","name":"Micronesia","UNRegion":"Oceania"}
+{"_id":{"$oid":"64aa2df93e3289aa7b97b9b5"},"code":"POLY","name":"Polynesia","UNRegion":"Oceania"}

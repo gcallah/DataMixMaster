@@ -1,0 +1,31 @@
+from common.form_filler import (
+    DESCR, DISP_NAME
+)
+import common.fields as cflds
+
+UN_SUB_REG_NM = 'name'
+UN_SUB_REG_CODE = 'code'
+
+UN_SUB_REG_FIELDS = {
+    UN_SUB_REG_CODE: {
+        DISP_NAME: 'Sub-region Code',
+        DESCR: 'The code for the sub-region',
+        cflds.IS_KEY_FLD: 1,
+    },
+    UN_SUB_REG_NM: {
+        DISP_NAME: 'Sub-region Name',
+        DESCR: 'The name of the sub-region',
+    },
+}
+
+
+def get_flds() -> dict:
+    return UN_SUB_REG_FIELDS
+
+
+def get_fld_names() -> list:
+    return cflds.get_fld_names(UN_SUB_REG_FIELDS)
+
+
+def get_disp_name(fld_nm: str) -> dict:
+    return cflds.get_disp_name(UN_SUB_REG_FIELDS, fld_nm)

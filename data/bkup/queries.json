@@ -959,3 +959,8 @@
 {"_id":{"$oid":"64a7326de6e30b8c2f31f588"},"query":{"api_ids":"HMDA_LTV_AVG_AK","freq":"1Y","sort":"asc","missing-data":"REMOVE","start_date":"2018"},"date":"2023-07-06"}
 {"_id":{"$oid":"64a893adafe72dd121cfc66e"},"query":{"api_ids":"RRVRUSQ156N","freq":"1Q","sort":"asc","missing-data":"REMOVE","start_date":"1956/01/01"},"date":"2023-07-07"}
 {"_id":{"$oid":"64aa44950fee2c7b30589eb7"},"query":{"api_ids":"HMDA_LTV_AVG_AL,HMDA_LTV_AVG_AZ","freq":"1Y","sort":"asc","missing-data":"REMOVE","start_date":"2018"},"date":"2023-07-09"}
+{"_id":{"$oid":"64ac374280c3a6de32e72d15"},"query":{"api_ids":"HMDA_LTV_AVG_AL","freq":"1Y","sort":"asc","missing-data":"REMOVE","start_date":"2018"},"date":"2023-07-10"}
+{"_id":{"$oid":"64ac377e80c3a6de32e72d16"},"query":{"api_ids":"HMDA_LTV_AVG_AL,HMDA_LTV_AVG_AK","freq":"1Y","sort":"asc","missing-data":"REMOVE","start_date":"2018"},"date":"2023-07-10"}
+{"_id":{"$oid":"64ac383c80c3a6de32e72d17"},"query":{"api_ids":"HMDA_LTV_AVG_USA","freq":"1Y","sort":"asc","missing-data":"REMOVE","start_date":"2018"},"date":"2023-07-10"}
+{"_id":{"$oid":"64ac398080c3a6de32e72d18"},"query":{"api_ids":"HMDA_LAMT_MED_ID","freq":"1Y","sort":"asc","missing-data":"REMOVE","start_date":"2018"},"date":"2023-07-10"}
+{"_id":{"$oid":"64ac398180c3a6de32e72d19"},"query":{"api_ids":"AFG.AG.LND.AGRI.K2","freq":"1Y","sort":"asc","missing-data":"REMOVE","start_date":"1972"},"date":"2023-07-10"}
