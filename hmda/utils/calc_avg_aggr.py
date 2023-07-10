@@ -343,15 +343,15 @@ def add_aggr_api(states, aggr_type, field):
               'pk_fmt': '%Y'
             }
         print(api)
-        #dbc.insert_doc(db_nm=dbc.API_DB, collect_nm=apis.API_COLLECT,
-        #               doc=api, with_date=False)
+        dbc.insert_doc(db_nm=dbc.API_DB, collect_nm=apis.API_COLLECT,
+                       doc=api, with_date=False)
 
 
 def main():
-    # state_codes = st.fetch_state_codes()
-    # add_aggr_fld(states=state_codes,
-    #              aggr_type=agflds.MED_LIN_DIST,
-    #              field=fldsd.DEBT_TO_INC)
+    state_codes = st.fetch_state_codes()
+    add_aggr_fld(states=state_codes,
+                 aggr_type=agflds.MED_LIN_DIST,
+                 field=fldsd.DEBT_TO_INC)
     states = st.fetch_dict()
     add_aggr_api(states=states,
                  aggr_type=agflds.MED_LIN_DIST,

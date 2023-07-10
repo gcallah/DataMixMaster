@@ -278,7 +278,8 @@ HMDA_FIELDS = {
     },
     AVG_LTV: {
         DISP_NAME: 'Avg. LTV',
-        DESCR: 'Average mortgage loan to house value percentage for the state.',
+        DESCR: 'Average mortgage loan to house value percentage for the '
+               'state.',
         HIDDEN: True,
         GRAPH: LINE,
     },
