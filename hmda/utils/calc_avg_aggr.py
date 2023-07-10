@@ -293,16 +293,19 @@ def add_aggr_api(states, aggr_type, field):
         print(f'{state_code=}')
         print(f'{field=}')
         print('-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-')
+        fld_data = fldsd.HMDA_FIELDS[field]
         type_disp_name = agflds.FLD_INF[aggr_type][agflds.DISP_NAME]
         type_abrev_name = agflds.FLD_INF[aggr_type][agflds.ABREV]
-        fld_disp_name = fldsd.HMDA_FIELDS[field][fldsd.DISP_NAME]
-        fld_abrev = fldsd.HMDA_FIELDS[field][fldsd.ABREV]
+        fld_disp_name = fld_data[fldsd.DISP_NAME]
+        fld_abrev = fld_data[fldsd.ABREV]
         combined_field_name = combined_fld_nm(field, aggr_type)
-        units = fldsd.HMDA_FIELDS[field][fldsd.UNITS]
+        units = fld_data[fldsd.UNITS]
+        descr = fldsd.HMDA_FIELDS[combined_field_name][fldsd.DESCR]
         AVERAGE = 'average'
+        final_name = f'{state_name}: {type_disp_name} {fld_disp_name}.'
         api = {
-              'name': f'{type_disp_name} {fld_disp_name} for {state_name}',
-              'descr': f'{type_disp_name} {fld_disp_name} for {state_name}.',
+              'name': final_name,
+              'descr': descr,
               'cite': 'HMDA',
               'cat_code': 'HMDA',
               'stype': '1Y',
@@ -314,8 +317,7 @@ def add_aggr_api(states, aggr_type, field):
               'cols': {
                 combined_field_name: {
                   'domain': AVERAGE,
-                  'rename':
-                  f'{state_name}: Mortg. {type_abrev_name} {fld_disp_name}.'
+                  'rename': final_name,
                 },
                 'activity_year': {'rename': 'Year'},
                 'state_code': {'drop': True}
@@ -341,8 +343,8 @@ def add_aggr_api(states, aggr_type, field):
               'pk_fmt': '%Y'
             }
         print(api)
-        dbc.insert_doc(db_nm=dbc.API_DB, collect_nm=apis.API_COLLECT,
-                       doc=api, with_date=False)
+        #dbc.insert_doc(db_nm=dbc.API_DB, collect_nm=apis.API_COLLECT,
+        #               doc=api, with_date=False)
 
 
 def main():
