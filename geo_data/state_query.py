@@ -56,17 +56,23 @@ def fetch_list():
     return deepcopy(state_list)
 
 
-def fetch_state_codes():
+def fetch_state_codes(div=None):
     """
     Fetch all 2 letter states codes: returns a list.
     """
     db_nm = dbc.setup_connection(STATE_DB)
     proj = {STATE_CODE: 1}
+    if (div is not None):
+        proj[DIVISION] = 1
 
     raw_state_list = dbc.select(db_nm, STATE_COLLECT, proj=proj, no_id=True)
     filt_state_list = []
     for state in raw_state_list:
-        filt_state_list.append(state[STATE_CODE])
+        if (div is not None):
+            if (state[DIVISION] == div):
+                filt_state_list.append(state[STATE_CODE])
+        else:
+            filt_state_list.append(state[STATE_CODE])
     return filt_state_list
 
 

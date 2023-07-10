@@ -18,28 +18,28 @@ def get_all_sub_levels(level=None, codes=None):
     '''
 
     if (level == agf.REGION):
+        regs = []
         if (codes is None):
             regs = rgq.fetch_dict()
+        else:
+            regs = codes
+        divs = []
         for reg in regs:
-            print('-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-')
-            print(f'In region {reg}')
-            divs = dvq.fetch_dict(reg)
-            for div in divs:
-                print('!!!!!!!!!!!!!!')
-                print(f'In division {div}')
+            divs.extend(dvq.fetch_dict(reg))
+
+        return divs
 
     if (level == agf.DIVISION):
         divs = []
         if (codes is None):
             divs = dvq.fetch_dict()
-            print('ran this')
-            print(divs)
         else:
-            for code in codes:
-                divs.append(dvq.fetch_dict(code))
-
+            divs = codes
+        states = []
         for div in divs:
-            print(stq.fetch_dict(div))
+            states.extend(stq.fetch_state_codes(div))
+
+        return states
 
 
 def create_nat_aggrs(field=None, level=None):
@@ -89,7 +89,7 @@ def create_nat_aggrs(field=None, level=None):
 
 def main():
     # create_nat_aggrs(field=fldsd.ETHN)
-    get_all_sub_levels(level=agf.DIVISION)
+    print(get_all_sub_levels(level=agf.DIVISION, codes=['NEWENG']))
 
 
 if __name__ == '__main__':

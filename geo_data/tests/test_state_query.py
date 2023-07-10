@@ -74,3 +74,18 @@ def test_fetch_dict_w_div(temp_state):
 def test_fetch_dict_w_bad_div(temp_state):
     states = sqry.fetch_dict(div='Not a div')
     assert len(states) == 0
+
+
+def test_fetch_codes(temp_state):
+    states = sqry.fetch_state_codes()
+    assert type(states) == list
+
+
+def test_fetch_codes_incorrect_div(temp_state):
+    states = sqry.fetch_state_codes(div='incorrect')
+    assert len(states) == 0
+
+
+def test_fetch_codes_correct_div(temp_state):
+    states = sqry.fetch_state_codes(div=sqry.TEST_DIV)
+    assert len(states) > 0
