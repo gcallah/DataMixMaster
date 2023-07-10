@@ -4,6 +4,13 @@ MED_LIN_DIST = 'linear_distribution_mean'
 DISP_NAME = 'display_name'
 ABREV = 'abbreviation'
 PREFIX = 'prefix'
+ST_CODE = 'state_code'
+STATE = 'state'
+CNTRY = 'country'
+DIV_CODE = 'division_code'
+DIVISION = 'division'
+REG_CODE = 'region_code'
+REGION = 'region'
 
 FLD_INF = {
     AVG: {DISP_NAME: 'Average', ABREV: 'Avg', PREFIX: 'average_'},
