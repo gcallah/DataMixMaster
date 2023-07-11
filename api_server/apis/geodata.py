@@ -15,6 +15,7 @@ from common.fields import ORIGIN
 
 import geo_data.census_tract_fields as ctflds
 import geo_data.census_tract_form as ctform
+import geo_data.census_tract_query as ctqry
 
 import geo_data.county_fields as cntflds
 import geo_data.county_form as cntform
@@ -105,6 +106,21 @@ class CensusTractForm(Resource):
         Get the form for querying the census tract data.
         """
         return {CENSUS_TRACT_FORM: ctform.get_form()}
+
+
+@api.route(f'/{CENSUS_TRACTS}/{RETRIEVE}/<code>')
+class CensusTractRetrieve(Resource):
+    """
+    Get a single US census tract.
+    """
+    @api.response(HTTPStatus.OK, 'Success')
+    @api.response(HTTPStatus.NOT_FOUND, 'Data not found')
+    def get(self, code):
+        ctract = ctqry.fetch_by_code(code)
+        if ctract:
+            return ctract
+        else:
+            raise wz.NotFound(f'No census tract with {code=}')
 
 
 COUNTRY_FIELDS = 'Country fields'
