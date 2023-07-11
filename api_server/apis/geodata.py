@@ -92,6 +92,21 @@ class CensusTractFields(Resource):
         return {CENSUS_TRACT_FIELDS: ctflds.get_flds()}
 
 
+CENSUS_TRACT_FORM = 'Census tract query form'
+
+
+@api.route(f'/{CENSUS_TRACTS}/{FORM}')
+class CensusTractForm(Resource):
+    """
+    Get the form for querying the census tract data.
+    """
+    def get(self):
+        """
+        Get the form for querying the census tract data.
+        """
+        return {CENSUS_TRACT_FORM: ctform.get_form()}
+
+
 COUNTRY_FIELDS = 'Country fields'
 
 
