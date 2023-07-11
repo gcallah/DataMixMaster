@@ -3,6 +3,8 @@ This is our interface to our msa data.
 We never expect our users to add or delete msa,
 so we make no provisions for that.
 """
+from copy import deepcopy
+
 import data.db_connect as dbc
 
 from geo_data.census_tract_fields import (
@@ -15,29 +17,43 @@ CTRACT_DOESNT_EXIST = -2
 CTRACT_DB = dbc.GEO_DB
 CTRACT_COLLECT = 'USCensusTracts'
 
+ctract_list = None
+ctract_dict = None
+
 
 def fetch_list():
     """
     Fetch all census tracts: returns a list
     """
-    db_nm = dbc.setup_connection(CTRACT_DB)
-    return dbc.fetch_all(db_nm, CTRACT_COLLECT, no_id=True,
-                         sort=dbc.ASC, sort_fld=CENSUS_TRACT)
+    global ctract_list
+    if not ctract_list:
+        db_nm = dbc.setup_connection(CTRACT_DB)
+        ctract_list = dbc.fetch_all(db_nm, CTRACT_COLLECT, no_id=True,
+                                    sort=dbc.ASC, sort_fld=CENSUS_TRACT)
+    return deepcopy(ctract_list)
 
 
 def fetch_dict():
-    ctracts = fetch_list()
-    return dbc.list_to_dict(CENSUS_TRACT, ctracts)
+    global ctract_dict
+    if not ctract_dict:
+        ctracts = fetch_list()
+        ctract_dict = dbc.list_to_dict(CENSUS_TRACT, ctracts)
+    return deepcopy(ctract_dict)
+
+
+def fetch_by_code(code):
+    this_dict = fetch_dict()
+    return this_dict.get(code, None)
 
 
 """
 Right now add and del are only used by tests, and
 so don't need tests themselves.
 """
-TEST_CENSUS_TRACT = 'GC'
+TEST_CTRACT_CODE = '01009050200'
 
 TEST_CTRACT = {
-    CENSUS_TRACT: TEST_CENSUS_TRACT,
+    CENSUS_TRACT: TEST_CTRACT_CODE,
 }
 
 
