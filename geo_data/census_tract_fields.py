@@ -44,7 +44,7 @@ CTRACT_FIELDS = {
         DESCR: 'The Census Bureau code for this tract',
         IS_KEY_FLD: 1,
     },
-    STATE_CODE: {
+    STATE_FIPS: {
         DISP_NAME: 'State',
         DESCR: 'The 2-char state code for the state that this tract is in',
     },
@@ -52,14 +52,64 @@ CTRACT_FIELDS = {
         DISP_NAME: 'County',
         DESCR: 'The FIPS county code for the county that this tract is in',
     },
+    AVG_INCOME: {
+        DISP_NAME: 'Average family income',
+        DESCR: 'The average income of families in this tract',
+        FLD_TYPE: INT,
+    },
+    WHITE_AVG_INCOME: {
+        DISP_NAME: 'Average white family income',
+        DESCR: 'The average income of white families in this tract',
+        FLD_TYPE: INT,
+    },
+    BLACK_AVG_INCOME: {
+        DISP_NAME: 'Average black family income',
+        DESCR: 'The average income of black families in this tract',
+        FLD_TYPE: INT,
+    },
+    HISP_AVG_INCOME: {
+        DISP_NAME: 'Average Hispanic family income',
+        DESCR: 'The average income of Hispanic families in this tract',
+        FLD_TYPE: INT,
+    },
     TOT_PEOPLE: {
         DISP_NAME: 'Total people',
         DESCR: 'The Census Bureau count of people in this tract',
         FLD_TYPE: INT,
     },
-    AVG_INCOME: {
-        DISP_NAME: 'Average family income',
-        DESCR: 'The average income of families in this tract',
+    TOT_MALES: {
+        DISP_NAME: 'Males',
+        DESCR: 'Number of males in this tract',
+        FLD_TYPE: INT,
+    },
+    TOT_FEMALES: {
+        DISP_NAME: 'Females',
+        DESCR: 'Number of females in this tract',
+        FLD_TYPE: INT,
+    },
+    WHITES: {
+        DISP_NAME: 'Whites',
+        DESCR: 'Number of whites in this tract',
+        FLD_TYPE: INT,
+    },
+    BLACKS: {
+        DISP_NAME: 'Blacks',
+        DESCR: 'Number of blacks in this tract',
+        FLD_TYPE: INT,
+    },
+    ASIANS: {
+        DISP_NAME: 'Asians',
+        DESCR: 'Number of Asians in this tract',
+        FLD_TYPE: INT,
+    },
+    INDIANS: {
+        DISP_NAME: 'American Indians',
+        DESCR: 'Number of American Indians in this tract',
+        FLD_TYPE: INT,
+    },
+    ISLANDS: {
+        DISP_NAME: 'Pacific Islanders',
+        DESCR: 'Number of Pacific Islanders in this tract',
         FLD_TYPE: INT,
     },
 }

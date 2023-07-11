@@ -1,7 +1,5 @@
 """
-This is our interface to our msa data.
-We never expect our users to add or delete msa,
-so we make no provisions for that.
+This is our interface to our census tract data.
 """
 from copy import deepcopy
 
@@ -28,9 +26,11 @@ def fetch_list():
     """
     global ctract_list
     if not ctract_list:
+        print('Loading census tracts.')
         db_nm = dbc.setup_connection(CTRACT_DB)
         ctract_list = dbc.fetch_all(db_nm, CTRACT_COLLECT, no_id=True,
                                     sort=dbc.ASC, sort_fld=CENSUS_TRACT)
+        print('Done loading census tracts.')
     return deepcopy(ctract_list)
 
 
@@ -77,6 +77,14 @@ def add(ctract_dict):
 def delete(ctract):
     db_nm = dbc.setup_connection(CTRACT_DB)
     return dbc.del_one(db_nm, CTRACT_COLLECT, {CENSUS_TRACT: ctract})
+
+
+def preload():
+    # This is a big table, so pre-load it.
+    global ctract_list
+    ctract_list = fetch_list()
+    global ctract_dict
+    ctract_dict = fetch_dict()
 
 
 def main():

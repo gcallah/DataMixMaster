@@ -108,6 +108,33 @@ class CensusTractForm(Resource):
         return {CENSUS_TRACT_FORM: ctform.get_form()}
 
 
+@api.route(f'/{CENSUS_TRACTS}/{MAP}')
+class CensusTractMap(Resource):
+    """
+    This endpoint serves US County data as a dict.
+    """
+
+    @api.response(HTTPStatus.OK, 'Success')
+    @api.response(HTTPStatus.NOT_FOUND, 'Data not found')
+    @api.doc(params={ctflds.COUNTY_CODE: 'County code'})
+    def get(self):
+        """
+        Returns US census tract data.
+        """
+        args = acmn.get_args_from_req(request)
+        county = args.get(ctflds.COUNTY_CODE, None)
+        try:
+            if county:
+                ctracts = ctqry.fetch_by_county(county)
+            else:
+                ctracts = ctqry.fetch_dict()
+            if ctracts is None:
+                raise wz.NotFound(f'No data for: {args}')
+        except ValueError as e:
+            raise wz.BadRequest(f'Bad param: {str(e)}')
+        return {CENSUS_TRACTS: ctracts}
+
+
 @api.route(f'/{CENSUS_TRACTS}/{RETRIEVE}/<code>')
 class CensusTractRetrieve(Resource):
     """
