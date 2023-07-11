@@ -9,6 +9,7 @@ import data.db_connect as dbc
 
 from geo_data.census_tract_fields import (
     CENSUS_TRACT,
+    COUNTY_CODE,
 )
 
 SUCCESS = 0
@@ -41,9 +42,18 @@ def fetch_dict():
     return deepcopy(ctract_dict)
 
 
+def fetch_by_county(county_code):
+    by_county = {}
+    ctracts = fetch_dict()
+    for ctract in ctracts:
+        if ctracts[ctract][COUNTY_CODE] == county_code:
+            by_county[ctract] = ctracts[ctract]
+    return by_county
+
+
 def fetch_by_code(code):
-    this_dict = fetch_dict()
-    return this_dict.get(code, None)
+    ctracts = fetch_dict()
+    return ctracts.get(code, None)
 
 
 """
@@ -51,9 +61,11 @@ Right now add and del are only used by tests, and
 so don't need tests themselves.
 """
 TEST_CTRACT_CODE = '01009050200'
+TEST_COUNTY_CODE = '01009'
 
 TEST_CTRACT = {
     CENSUS_TRACT: TEST_CTRACT_CODE,
+    COUNTY_CODE: TEST_COUNTY_CODE,
 }
 
 
@@ -72,7 +84,7 @@ def main():
     Run this as a program to see the output formats!
     """
     print("Interactive test of census tract data module.")
-    print(f'{fetch_list()=}')
+    print(f'{fetch_by_county("01001")=}')
 
 
 if __name__ == '__main__':

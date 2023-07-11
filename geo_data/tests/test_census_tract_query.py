@@ -14,19 +14,34 @@ def temp_ct():
 
 
 def test_fetch_list(temp_ct):
-    divs = ctqry.fetch_list()
-    assert isinstance(divs, list)
-    assert len(divs) > 0
+    ctracts = ctqry.fetch_list()
+    assert isinstance(ctracts, list)
+    assert len(ctracts) > 0
 
 
 def test_fetch_dict(temp_ct):
-    divs = ctqry.fetch_dict()
-    assert isinstance(divs, dict)
-    assert len(divs) > 0
+    ctracts = ctqry.fetch_dict()
+    assert isinstance(ctracts, dict)
+    assert len(ctracts) > 0
 
 
 def test_fetch_by_code(temp_ct):
-    pass
-    div = ctqry.fetch_by_code(ctqry.TEST_CTRACT_CODE)
-    for fld in div:
-        assert div[fld] == ctqry.TEST_CTRACT[fld]
+    ctract = ctqry.fetch_by_code(ctqry.TEST_CTRACT_CODE)
+    for fld in ctract:
+        assert ctract[fld] == ctqry.TEST_CTRACT[fld]
+
+
+def test_fetch_by_code_not_there(temp_ct):
+    assert ctqry.fetch_by_code('Not a census tract!') is None
+
+
+def test_fetch_by_county(temp_ct):
+    ctracts = ctqry.fetch_by_county(ctqry.TEST_COUNTY_CODE)
+    assert isinstance(ctracts, dict)
+    assert len(ctracts) > 0
+
+
+def test_fetch_by_county_not_there(temp_ct):
+    ctracts = ctqry.fetch_by_county('Not a county code!')
+    assert isinstance(ctracts, dict)
+    assert len(ctracts) == 0
