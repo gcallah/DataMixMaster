@@ -26,6 +26,21 @@ def fetch_regions():
     return dbc.fetch_all(db_nm, REGION_COLLECT, no_id=True,
                          sort=dbc.ASC, sort_fld=REGION_NM)
 
+def fetch_region_codes():
+    """
+    Fetch all region codes
+    """
+    db_nm = dbc.setup_connection(REGION_DB)
+    proj = {REGION_CODE: 1}
+    docs = dbc.select(db_nm, REGION_COLLECT, proj=proj, no_id=True,
+                      sort=dbc.ASC, sort_fld=REGION_NM)
+    ret_array = []
+
+    for doc in docs:
+        ret_array.append(doc[REGION_CODE])
+
+    return ret_array
+
 
 def fetch_dict():
     regions = fetch_regions()
