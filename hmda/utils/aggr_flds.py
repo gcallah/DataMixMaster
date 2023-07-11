@@ -7,6 +7,7 @@ PREFIX = 'prefix'
 ST_CODE = 'state_code'
 STATE = 'state'
 CNTRY = 'country'
+US = "USA"
 DIV_CODE = 'division_code'
 DIVISION = 'division'
 REG_CODE = 'region_code'
