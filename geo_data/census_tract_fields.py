@@ -77,6 +77,16 @@ CTRACT_FIELDS = {
         DESCR: 'The Census Bureau count of people in this tract',
         FLD_TYPE: INT,
     },
+    INC_BELOW_POV: {
+        DISP_NAME: 'Income below poverty level',
+        DESCR: 'Number of people for whom income is below poverty level',
+        FLD_TYPE: INT,
+    },
+    HHOLD_BELOW_POV: {
+        DISP_NAME: 'Households below poverty level',
+        DESCR: 'Number of households for whom income is below poverty level',
+        FLD_TYPE: INT,
+    },
     TOT_MALES: {
         DISP_NAME: 'Males',
         DESCR: 'Number of males in this tract',
