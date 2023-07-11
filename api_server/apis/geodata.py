@@ -13,6 +13,9 @@ import common.api_common as acmn
 
 from common.fields import ORIGIN
 
+import geo_data.census_tract_fields as ctflds
+import geo_data.census_tract_form as ctform
+
 import geo_data.county_fields as cntflds
 import geo_data.county_form as cntform
 import geo_data.county_query as cntqry
@@ -38,6 +41,7 @@ import geo_data.state_form as staform
 import geo_data.state_query as staqry
 
 from api_server.consts import (
+    CENSUS_TRACTS,
     CHOICES,
     COUNTRIES,
     FIELDS,
@@ -73,17 +77,19 @@ def fill_in_origin(origin: str, data: dict) -> dict:
     return data
 
 
-@api.route(f'/{COUNTRIES}/{CHOICES}')
-class CountryChoices(Resource):
+CENSUS_TRACT_FIELDS = 'Census tract fields'
+
+
+@api.route(f'/{CENSUS_TRACTS}/{FIELDS}')
+class CensusTractFields(Resource):
     """
-    This endpoint lists all countries, mapping
-    ISO 3 country codes to country name.
+    Get the CensusTract fields.
     """
     def get(self):
         """
-        This endpoint presents countries as choices for a pick list.
+        Get the CensusTract fields.
         """
-        return {"Countries": ctrqry.get_choices()}
+        return {CENSUS_TRACT_FIELDS: ctflds.get_flds()}
 
 
 COUNTRY_FIELDS = 'Country fields'

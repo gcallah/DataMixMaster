@@ -20,15 +20,15 @@ def get_counties():
     return cqry.get_choices()
 
 
-def get_special_params():
-    return {sq.COL_HDR_PARAM: 'Query based on aggregate col header.'}
-
-
 def get_states():
     """
     In case the HDMA list ever differs from the standard state list:
     """
     return sqry.get_choices()
+
+
+def get_special_params():
+    return {sq.COL_HDR_PARAM: 'Query based on aggregate col header.'}
 
 
 HMDA_FORM_FLDS = [

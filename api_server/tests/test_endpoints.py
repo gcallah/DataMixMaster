@@ -145,6 +145,12 @@ def test_endpoints_map():
     assert isinstance(resp_json[ep.EP_MAP_KEY], dict)
 
 
+def test_get_census_tract_fields():
+    resp = TEST_CLIENT.get(f'{ep.CENSUS_TRACT_FIELDS_W_NS}')
+    assert resp.status_code == OK
+    assert isinstance(resp.json[ep.CENSUS_TRACT_FIELDS], dict)
+
+
 @patch('geo_data.county_query.fetch_by_fips',
        return_value={'fips': '99999', 'state': 'CT'})
 def test_retrieve_county_by_fips(mock_fetch_county):

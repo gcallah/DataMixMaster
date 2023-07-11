@@ -24,6 +24,7 @@ from api_server.consts import (  # noqa F401
     API_IDS,
     API_PRE,
     AUTH_KEY,
+    CENSUS_TRACTS,
     CHOICES,
     CREATE,
     CSV_REP,
@@ -77,6 +78,7 @@ from api_server.apis import (  # noqa F401
     signup,
     AUTH_USERS,
     CATS,
+    CENSUS_TRACT_FIELDS,
     COUNTRIES,
     DOMAINS,
     EMAIL,
@@ -195,6 +197,7 @@ AMI_LIST_W_NS = f'/{DMM_DATA}/{AMI}/{LIST}'
 AMI_MAP_W_NS = f'/{DMM_DATA}/{AMI}/{MAP}'
 
 # Geo data
+CENSUS_TRACT_FIELDS_W_NS = f'/{GEO_DATA}/{CENSUS_TRACTS}/{FIELDS}'
 COUNTRIES_W_NS = f'/{GEO_DATA}/{COUNTRIES}/{CHOICES}'
 COUNTRIES_FORM_W_NS = f'/{GEO_DATA}/{COUNTRIES}/{FORM}'
 COUNTRIES_FIELDS_W_NS = f'/{GEO_DATA}/{COUNTRIES}/{FIELDS}'
@@ -231,6 +234,7 @@ ENDPOINTS_MAP = {
     'AMIList': AMI_LIST_W_NS,
     'AMIMap': AMI_MAP_W_NS,
     'Categories': CATS_W_NS,
+    'CensusTractFields': CENSUS_TRACT_FIELDS_W_NS,
     'Countries': COUNTRIES_W_NS,
     'CountryForm': COUNTRIES_FORM_W_NS,
     'CountryFields': COUNTRIES_FIELDS_W_NS,

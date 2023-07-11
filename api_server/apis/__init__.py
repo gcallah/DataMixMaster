@@ -31,6 +31,7 @@ from api_server.apis.enums import (  # noqa F401
 
 from api_server.apis.geodata import (  # noqa F401
     COUNTRIES,
+    CENSUS_TRACT_FIELDS,
     USDIVISION_FIELDS,
     USREGION_FIELDS,
     USSTATE_FIELDS,

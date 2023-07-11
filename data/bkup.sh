@@ -10,7 +10,7 @@ done
 
 for collection in ${GeoCollections[@]}; do
     echo "Backing up $collection"
-    $EXP --collection=$collection --db=geoDB --out=$BKUP_DIR/$collection.json $CONNECT_STR --username $USER --password $MONGO_PASSWD
+    $EXP --collection=$collection --db=geoDB --out=$BKUP_DIR/$collection.json $CONNECT_STR --limit 4000 --username $USER --password $MONGO_PASSWD
 done
 
 for collection in ${HMDACollections[@]}; do
@@ -27,5 +27,7 @@ for collection in ${UserCollections[@]}; do
     echo "Backing up $collection"
     $EXP --collection=$collection --db=userDB --out=$BKUP_DIR/$collection.json $CONNECT_STR --username $USER --password $MONGO_PASSWD
 done
+
+$EXP --collection=USCensusTractsRaw --db=geoDB --out=$BKUP_DIR/USCensusTractsRaw.json $CONNECT_STR --limit 10 --username $USER --password $MONGO_PASSWD
 
 cd $DATA_DIR; git add $BKUP_DIR/*.json; git commit $BKUP_DIR/*.json -m "Mongo DB backup"; git pull origin master; git push origin master

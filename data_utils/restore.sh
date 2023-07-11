@@ -16,6 +16,8 @@ for collection in ${GeoCollections[@]}; do
     $IMP --db=geoDB --collection $collection --drop --file $BKUP_DIR/$collection.json
 done
 
+$IMP --db=geoDB --collection USCensusTractsRaw --drop --file $BKUP_DIR/USCensusTractsRaw.json
+
 for collection in ${HMDACollections[@]}; do
     echo "Restoring $collection"
     $IMP --db=hmdaDB --collection $collection --drop --file $BKUP_DIR/$collection.json
