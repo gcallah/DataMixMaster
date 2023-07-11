@@ -17,6 +17,7 @@ from common.form_filler import (
 from data.db_connect import MAX_DB_INT
 
 from api_server.consts import (
+    CENSUS_TRACTS,
     GEO_DATA,
     MSA,
     RETRIEVE,
@@ -567,18 +568,22 @@ HMDA_FIELDS = {
     },
     'census_tract': {
         DISP_NAME: 'Census Tract',
-        DESCR: 'Eleven-digit census tract number'
+        DESCR: 'Eleven-digit census tract number',
+        # For the moment we will hard-code this, while thinking
+        # about how not to hard-code it.
+        LINK: f'/{GEO_DATA}/{CENSUS_TRACTS}/{RETRIEVE}/{VAL}',
+        LINK_ACTIVATE: HOVER,
     },
     DWELL_CAT: {
         DISP_NAME: 'Dwelling Category',
         DESCR: 'Derived dwelling type from Construction Method and '
                + 'Total Units fields for easier querying of '
-               + 'specific records'
+               + 'specific records',
     },
     CON_LOAN_LIM: {
         DISP_NAME: 'GSE Conforming?',
         DESCR: 'Indicates whether the reported loan amount '
-               + 'exceeds the GSE conforming loan limit'
+               + 'exceeds the GSE conforming loan limit',
     },
     ETHN: {
         DISP_NAME: 'Ethnicity',
