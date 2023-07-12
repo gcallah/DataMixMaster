@@ -126,7 +126,7 @@ def create_rollup_aggrs(field=None, level=None):
                     projection[header] = 1
             else:
                 projection = {fldsd.STATE: 0, fldsd.YEAR: 0}
-                yearly_aggregate = {fldsd.YEAR: year, level: curr_level}
+                yearly_aggregate = {fldsd.YEAR: year, get_lvl_code(level): curr_level}
             
             sub_code = get_sub_lvl_code(level)
             sub_fields = get_all_sub_lvls(level=level, codes=[curr_level])

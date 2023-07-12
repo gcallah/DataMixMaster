@@ -289,20 +289,21 @@ def add_aggr_api(states, aggr_type, field):
     for state in states:
         state_code = states[state][stf.STATE_CODE]
         state_name = states[state][stf.STATE_NM]
+        print('-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-')
         print(f'{state_name=}')
         print(f'{state_code=}')
         print(f'{field=}')
-        print('-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-')
         fld_data = fldsd.HMDA_FIELDS[field]
         type_disp_name = agflds.FLD_INF[aggr_type][agflds.DISP_NAME]
         type_abrev_name = agflds.FLD_INF[aggr_type][agflds.ABREV]
         fld_disp_name = fld_data[fldsd.DISP_NAME]
         fld_abrev = fld_data[fldsd.ABREV]
-        combined_field_name = combined_fld_nm(field, aggr_type)
+        combined_fld_name = combined_fld_nm(field, aggr_type)
+        combined_disp = fldsd.HMDA_FIELDS[combined_fld_name][fldsd.DISP_NAME]
         units = fld_data[fldsd.UNITS]
-        descr = fldsd.HMDA_FIELDS[combined_field_name][fldsd.DESCR]
+        descr = fldsd.HMDA_FIELDS[combined_fld_name][fldsd.DESCR]
         AVERAGE = 'average'
-        final_name = f'{state_name}: {type_disp_name} {fld_disp_name}.'
+        final_name = f'{state_name}: {type_disp_name} {fld_disp_name}'
         api = {
               'name': final_name,
               'descr': descr,
@@ -315,7 +316,7 @@ def add_aggr_api(states, aggr_type, field):
               'url': 'https://api.datamixmaster.com/HMDAData/aggregate/list',
               'active': True,
               'cols': {
-                combined_field_name: {
+                combined_disp: {
                   'domain': AVERAGE,
                   'rename': final_name,
                 },
@@ -329,7 +330,7 @@ def add_aggr_api(states, aggr_type, field):
               'col_hdr_kind': 'key',
               'data_path': ['Mortgage Aggregates'],
               'data_kind': 'value',
-              'params': {'fields': combined_field_name,
+              'params': {'fields': combined_fld_name,
                          'states': state_code,
                          ACCESS_TOKEN: HMDA_ACCESS_TOKEN,
                          },
@@ -348,10 +349,10 @@ def add_aggr_api(states, aggr_type, field):
 
 
 def main():
-    state_codes = st.fetch_state_codes()
-    add_aggr_fld(states=state_codes,
-                 aggr_type=agflds.MED_LIN_DIST,
-                 field=fldsd.DEBT_TO_INC)
+    # state_codes = st.fetch_state_codes()
+    # add_aggr_fld(states=state_codes,
+    #              aggr_type=agflds.MED_LIN_DIST,
+    #              field=fldsd.DEBT_TO_INC)
     states = st.fetch_dict()
     add_aggr_api(states=states,
                  aggr_type=agflds.MED_LIN_DIST,
