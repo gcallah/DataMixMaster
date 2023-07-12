@@ -1,9 +1,11 @@
 import data.db_connect as dbc
-import hmda.state_query_form as sqf
+from common.form_filler import (DISP_NAME)
+
 import hmda.flds_descrs as fldsd
 import hmda.flds_interface as fldsi
+import hmda.state_query_form as sqf
+import hmda.utils.aggr_flds as agf
 
-from common.form_filler import (DISP_NAME)
 
 AGGR_COLLECTION = 'aggregates'
 
@@ -85,7 +87,11 @@ def fetch_aggrs(flds: list, states: list = None, nation: bool = False) -> list:
     national_docs = []
 
     if (len(flds) > 0):
-        proj_flds = [fldsd.STATE, fldsd.YEAR, fldsd.COUNTRY]
+        proj_flds = [fldsd.STATE,
+                     fldsd.YEAR,
+                     fldsd.COUNTRY,
+                     agf.DIV_CODE,
+                     agf.REG_CODE]
         for field in flds:
             proj_flds.extend(fldsi.get_all_col_hdr(field))
 
@@ -108,7 +114,21 @@ def fetch_aggrs(flds: list, states: list = None, nation: bool = False) -> list:
                                    filters=nation_filter,
                                    proj=proj_flds, no_id=True)
 
-    docs = national_docs + states_docs
+    division_filter = dbc.create_exists_filter(agf.DIV_CODE)
+
+    division_docs = dbc.select(db_nm=dbc.HMDA_DB,
+                               collect_nm=AGGR_COLLECTION,
+                               filters=division_filter,
+                               proj=proj_flds, no_id=True)
+
+    region_filter = dbc.create_exists_filter(agf.REG_CODE)
+
+    region_docs = dbc.select(db_nm=dbc.HMDA_DB,
+                             collect_nm=AGGR_COLLECTION,
+                             filters=region_filter,
+                             proj=proj_flds, no_id=True)
+
+    docs = national_docs + region_docs + division_docs + states_docs
 
     # This is a kludgy fix to replace non bucketed aggregates with their
     # display name, instead of their actual key name in the database.

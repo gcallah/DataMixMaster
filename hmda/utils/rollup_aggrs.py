@@ -8,6 +8,8 @@ import hmda.flds_descrs as fldsd
 import hmda.flds_interface as fldsi
 import hmda.utils.aggr_flds as agf
 
+FLDS_TO_NA = [fldsd.AVG_LTV, fldsd.MED_LOAN_AMT, fldsd.LIN_MED_DEBT_TO_INC]
+
 
 def get_all_sub_lvls(level=None, codes=None):
     """
@@ -51,9 +53,9 @@ def get_all_of_lvl(level):
     Returns all possible values for an aggregation level (state, region, etc..)
     """
 
-    if(level == agf.CNTRY):
+    if (level == agf.CNTRY):
         return [agf.US]
-    
+
     if (level == agf.REGION):
         return rgq.fetch_region_codes()
 
@@ -63,6 +65,7 @@ def get_all_of_lvl(level):
     else:
         print("Not a valid level. Use either country, region or division")
         return False
+
 
 def get_sub_lvl_code(level):
     """
@@ -79,6 +82,7 @@ def get_sub_lvl_code(level):
     else:
         print("Invalid level")
         return False
+
 
 def get_lvl_code(level):
     """
@@ -97,6 +101,7 @@ def get_lvl_code(level):
     else:
         print("Invalid level")
         return False
+
 
 def create_rollup_aggrs(field=None, level=None):
     '''
@@ -118,48 +123,56 @@ def create_rollup_aggrs(field=None, level=None):
         for year in years:
             print(f'In year {year}')
             yearly_aggregate = {}
-    
+            sub_code = get_sub_lvl_code(level)
+
             if field is not None:
                 projection = {}
                 headers = fldsi.get_all_col_hdr(field)
                 for header in headers:
                     projection[header] = 1
             else:
-                projection = {fldsd.STATE: 0, fldsd.YEAR: 0}
-                yearly_aggregate = {fldsd.YEAR: year, get_lvl_code(level): curr_level}
-            
-            sub_code = get_sub_lvl_code(level)
+                projection = {fldsd.STATE: 0, fldsd.YEAR: 0, sub_code: 0}
+                yearly_aggregate = {fldsd.YEAR: year,
+                                    get_lvl_code(level): curr_level}
+
             sub_fields = get_all_sub_lvls(level=level, codes=[curr_level])
             print(f'{sub_code=}')
             print(f'{sub_fields=}')
             filters = {sub_code: {'$in': sub_fields}, fldsd.YEAR: year}
             print(f'{filters=}')
-    
-            docs = dbc.select(db_nm=dbc.HMDA_DB, collect_nm=agq.AGGR_COLLECTION,
-                              filters=filters, limit=LIMIT, proj=projection,
+
+            docs = dbc.select(db_nm=dbc.HMDA_DB,
+                              collect_nm=agq.AGGR_COLLECTION,
+                              filters=filters,
+                              limit=LIMIT,
+                              proj=projection,
                               no_id=True)
             for doc in docs:
                 for val in doc:
-                    if (val in yearly_aggregate):
-                        yearly_aggregate[val] += doc[val]
+                    if val not in FLDS_TO_NA:
+                        if (val in yearly_aggregate):
+                            yearly_aggregate[val] += doc[val]
+                        else:
+                            yearly_aggregate[val] = doc[val]
                     else:
-                        yearly_aggregate[val] = doc[val]
-            
+                        yearly_aggregate[val] = fldsd.NA
+
             print(f'Aggregate of {year} complete')
             print(f'{yearly_aggregate=}')
-            """
             if field is not None:
                 filters = {fldsd.YEAR: year, level: curr_level}
-                #dbc.update_doc(db_nm=dbc.HMDA_DB, collect_nm=agq.AGGR_COLLECTION,
-                #               filters=filters, update_dict=yearly_aggregate)
+                dbc.update_doc(db_nm=dbc.HMDA_DB,
+                               collect_nm=agq.AGGR_COLLECTION,
+                               filters=filters,
+                               update_dict=yearly_aggregate)
             else:
-                #dbc.insert_doc(db_nm=dbc.HMDA_DB, collect_nm=agq.AGGR_COLLECTION,
-                #               doc=yearly_aggregate)
-            """
+                dbc.insert_doc(db_nm=dbc.HMDA_DB,
+                               collect_nm=agq.AGGR_COLLECTION,
+                               doc=yearly_aggregate)
+
 
 def main():
-    create_rollup_aggrs(level=agf.DIVISION)
-    #print(get_all_sub_lvls(level=agf.DIVISION))
+    create_rollup_aggrs(level=agf.REGION)
 
 
 if __name__ == '__main__':
