@@ -79,6 +79,14 @@ def fetch_by_state(state: str) -> list:
     return county_list
 
 
+def get_fips() -> list:
+    fips = []
+    counties = fetch_list()
+    for county in counties:
+        fips.append(county[FIPS])
+    return fips
+
+
 def get_choices() -> dict:
     global choices
     if not choices:
