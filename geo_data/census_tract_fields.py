@@ -16,9 +16,10 @@ from common.fields import (
     VAL,
 )
 
-from api_server.consts import (
+from api_server.consts import (  # noqa F401
     GEO_DATA,
     RETRIEVE,
+    STATE,
     USCNT,
 )
 

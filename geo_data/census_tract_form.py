@@ -20,10 +20,9 @@ def get_states():
 
 CTRACT_FORM_FLDS = [
     {
-        ff.FLD_NM: ctflds.STATE_FIPS,
+        ff.FLD_NM: ctflds.STATE,
         ff.QSTN: 'State:',
         ff.CHOICES: get_states(),
-        ff.PARAM_TYPE: ff.PATH,
         ff.SUBFIELDS: [
             {
                 ff.FLD_NM: ctflds.COUNTY_CODE,
