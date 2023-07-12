@@ -114,7 +114,7 @@ class AmiList(Resource):
         """
         args = get_ami_args(request)
         try:
-            amis = amiqry.fetch_amis(params=args)
+            amis = amiqry.fetch_list(params=args)
             if amis is None:
                 raise wz.NotFound(f'No data for: {args}')
         except ValueError as e:
@@ -138,7 +138,7 @@ class AmiMap(Resource):
         """
         args = get_ami_args(request)
         try:
-            amis = amiqry.fetch_amis_as_dict(params=args)
+            amis = amiqry.fetch_dict(params=args)
             if amis is None:
                 raise wz.NotFound(f'No data for: {args}')
         except ValueError as e:

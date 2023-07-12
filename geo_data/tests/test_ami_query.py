@@ -11,23 +11,23 @@ TEST_AMI = 23423
 
 @pytest.fixture(scope='function')
 def temp_ami():
-    ret = aqry.create_ami(TEST_YEAR, TEST_FIPS, TEST_STATE, TEST_AMI)
+    ret = aqry.add(TEST_YEAR, TEST_FIPS, TEST_STATE, TEST_AMI)
     yield ret
-    aqry.del_ami(TEST_YEAR, TEST_FIPS)
+    aqry.delete(TEST_YEAR, TEST_FIPS)
 
 
 def test_get_ami(temp_ami):
     assert aqry.get_ami(TEST_YEAR, TEST_FIPS) == TEST_AMI
 
 
-def test_fetch_amis(temp_ami):
-    amis = aqry.fetch_amis()
+def test_fetch_list(temp_ami):
+    amis = aqry.fetch_list()
     assert isinstance(amis, list)
     assert len(amis) > 0
 
 
-def test_fetch_amis_as_dict(temp_ami):
-    amis = aqry.fetch_amis_as_dict()
+def test_fetch_dict(temp_ami):
+    amis = aqry.fetch_dict()
     assert isinstance(amis, dict)
     assert len(amis) > 0
     for _id in amis:

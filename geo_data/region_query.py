@@ -26,21 +26,6 @@ def fetch_regions():
     return dbc.fetch_all(db_nm, REGION_COLLECT, no_id=True,
                          sort=dbc.ASC, sort_fld=REGION_NM)
 
-def fetch_region_codes():
-    """
-    Fetch all region codes
-    """
-    db_nm = dbc.setup_connection(REGION_DB)
-    proj = {REGION_CODE: 1}
-    docs = dbc.select(db_nm, REGION_COLLECT, proj=proj, no_id=True,
-                      sort=dbc.ASC, sort_fld=REGION_NM)
-    ret_array = []
-
-    for doc in docs:
-        ret_array.append(doc[REGION_CODE])
-
-    return ret_array
-
 
 def fetch_dict():
     regions = fetch_regions()
@@ -53,6 +38,14 @@ def get_choices():
     for reg in regs:
         choices[reg] = regs[reg][REGION_NM]
     return choices
+
+
+def fetch_region_codes():
+    """
+    Fetch all region codes
+    """
+    choices = get_choices()
+    return list(choices.keys())
 
 
 """
@@ -68,12 +61,12 @@ TEST_REGION = {
 }
 
 
-def add_reg(region_dict):
+def add(region_dict):
     db_nm = dbc.setup_connection(REGION_DB)
     return dbc.insert_doc(db_nm, REGION_COLLECT, region_dict)
 
 
-def del_reg(reg_code):
+def delete(reg_code):
     db_nm = dbc.setup_connection(REGION_DB)
     return dbc.del_one(db_nm, REGION_COLLECT, {REGION_CODE: reg_code})
 

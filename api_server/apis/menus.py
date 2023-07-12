@@ -84,23 +84,13 @@ GEO_ITEMS = [
         RETURN: LIST,
     },
     {
+        URL: CENSUS_TRACT_BASE,
+        KEY: CENSUS_TRACTS,
+        RETURN: MAP,
+    },
+    {
         URL: COUNTRY_BASE,
         KEY: COUNTRIES,
-        RETURN: MAP,
-    },
-    {
-        URL: REGION_BASE,
-        KEY: USREGIONS,
-        RETURN: MAP,
-    },
-    {
-        URL: DIVISION_BASE,
-        KEY: USDIVISIONS,
-        RETURN: MAP,
-    },
-    {
-        URL: STATE_BASE,
-        KEY: USSTATES,
         RETURN: MAP,
     },
     {
@@ -109,13 +99,23 @@ GEO_ITEMS = [
         RETURN: MAP,
     },
     {
+        URL: DIVISION_BASE,
+        KEY: USDIVISIONS,
+        RETURN: MAP,
+    },
+    {
         URL: MSA_BASE,
         KEY: MSAS,
         RETURN: MAP,
     },
     {
-        URL: CENSUS_TRACT_BASE,
-        KEY: CENSUS_TRACTS,
+        URL: REGION_BASE,
+        KEY: USREGIONS,
+        RETURN: MAP,
+    },
+    {
+        URL: STATE_BASE,
+        KEY: USSTATES,
         RETURN: MAP,
     },
 ]

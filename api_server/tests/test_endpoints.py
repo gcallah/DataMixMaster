@@ -264,7 +264,7 @@ def test_get_ami_fields():
     assert isinstance(resp.json[AMI_FIELDS], dict)
 
 
-@patch('geo_data.ami_query.fetch_amis', return_value=[])
+@patch('geo_data.ami_query.fetch_list', return_value=[])
 def test_get_ami_list(mock_fetch_amis):
     resp = TEST_CLIENT.get(f'{ep.AMI_LIST_W_NS}')
     assert resp.status_code == OK
