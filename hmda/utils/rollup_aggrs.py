@@ -17,6 +17,9 @@ def get_all_sub_levels(level=None, codes=None):
     divisions in a region, states in a region.
     '''
 
+    if (level == agf.CNTRY):
+        return rgq.fetch_region_codes()
+
     if (level == agf.REGION):
         regs = []
         if (codes is None):
@@ -42,7 +45,7 @@ def get_all_sub_levels(level=None, codes=None):
         return states
 
 
-def create_nat_aggrs(field=None, level=None):
+def create_rollup_aggrs(field=None, level=None):
     '''
     Create national aggregate for bucketed fields.
     If a single field is passed in, only it will be aggregated.
@@ -89,7 +92,7 @@ def create_nat_aggrs(field=None, level=None):
 
 def main():
     # create_nat_aggrs(field=fldsd.ETHN)
-    print(get_all_sub_levels(level=agf.DIVISION, codes=['NEWENG']))
+    print(get_all_sub_levels(level=agf.CNTRY))
 
 
 if __name__ == '__main__':
