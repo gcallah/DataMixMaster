@@ -18,6 +18,9 @@ Each of the above modules in `geo_data` should have an endpoint, named:
 
 We may also want a `retrieve` endpoint for getting a single item.
 
+**Note**: These endpoints will be tested in `api_server/tests/test_endpoints.py`, because
+it is at that level that their full path is available.
+
 ## Code in `api_server/endpoints.py`
 
 The endpoints will be imported automatically, but we need to describe their full path
@@ -35,6 +38,8 @@ ENDPOINTS_MAP = {
     .
     .
 ```
+
+Also write the tests for the endpoints you are adding in the endpoints test module!
 
 ## Code in `api_server/apis/menus.py`
 
