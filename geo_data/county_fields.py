@@ -33,6 +33,7 @@ COUNTY_NM = 'name'
 STATE = 'state'
 AREA = 'area_sqm'
 CSA = 'csa'
+CTRACT_LINK = 'census_tract_link'
 TEST_FLD_NM = FIPS
 TEST_FLD_DISP_NM = FIPS_DISP_NM
 FIPS_LEN = 5
@@ -68,6 +69,11 @@ COUNTY_FIELDS = {
     CSA: {
         DISP_NAME: 'Core Statistical Area',
         DESCR: 'The core statistical area of the county.',
+    },
+    CTRACT_LINK: {
+        DISP_NAME: 'Census Tracts',
+        DESCR: 'A link to the census tracts in this county.',
+        MARKDOWN: 1,
     },
     MORE_INFO: {
         DISP_NAME: MORE_INFO_DISP_NM,

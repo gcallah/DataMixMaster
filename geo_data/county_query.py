@@ -68,9 +68,8 @@ def fetch_dict(state=None):
 
 
 def fetch_by_fips(fips: str) -> dict:
-    db_nm = dbc.setup_connection(COUNTY_DB)
-    return dbc.fetch_one(db_nm, COUNTY_COLLECT, no_id=True,
-                         filters={FIPS: fips})
+    counties = fetch_dict()
+    return counties.get(fips, None)
 
 
 def fetch_by_state(state: str) -> list:
@@ -78,6 +77,14 @@ def fetch_by_state(state: str) -> list:
     county_list = dbc.select(db_nm, COUNTY_COLLECT, no_id=True,
                              filters={STATE: state})
     return county_list
+
+
+def get_fips() -> list:
+    fips = []
+    counties = fetch_list()
+    for county in counties:
+        fips.append(county[FIPS])
+    return fips
 
 
 def get_choices() -> dict:

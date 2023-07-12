@@ -61,7 +61,7 @@ def get_county_filter(counties: list):
         return {}
 
 
-def fetch_amis(params={}):
+def fetch_list(params={}):
     """
     Fetch all AMIs: returns a list.
     One day we might look to do this without a loop to get county names, but
@@ -76,15 +76,16 @@ def fetch_amis(params={}):
                       filters=filters,
                       sort=dbc.ASC, sort_fld=YEAR)
     for ami in amis:
-        ami[COUNTY_NM] = get_county_nm(ami[FIPS])
+        county_nm = get_county_nm(ami[FIPS])
+        ami[COUNTY_NM] = county_nm
     return amis
 
 
-def fetch_amis_as_dict(params={}):
-    return dbc.list_to_dict(dbc.DB_ID, fetch_amis(params=params))
+def fetch_dict(params={}):
+    return dbc.list_to_dict(dbc.DB_ID, fetch_list(params=params))
 
 
-def create_ami(year: int, fips: str, state: str, ami: int):
+def add(year: int, fips: str, state: str, ami: int):
     """
     Creates a new AMI.
     Used for tests right now.
@@ -104,7 +105,7 @@ def create_ami(year: int, fips: str, state: str, ami: int):
         )
 
 
-def del_ami(year: int, fips: str):
+def delete(year: int, fips: str):
     """
     Deletes a AMI.
     Used for tests right now.
@@ -132,7 +133,7 @@ def main():
     """
     Interactive test for ami data interface.
     """
-    print(fetch_amis())
+    print(fetch_list())
     print(f'{get_ami(2018, "78030")=}')
 
 

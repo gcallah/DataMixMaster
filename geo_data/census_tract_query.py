@@ -56,6 +56,11 @@ def fetch_by_code(code):
     return ctracts.get(code, None)
 
 
+def get_codes():
+    ctracts = fetch_dict()
+    return list(ctracts.keys())
+
+
 """
 Right now add and del are only used by tests, and
 so don't need tests themselves.
@@ -92,7 +97,7 @@ def main():
     Run this as a program to see the output formats!
     """
     print("Interactive test of census tract data module.")
-    print(f'{fetch_by_county("01001")=}')
+    print(f'{get_codes()=}')
 
 
 if __name__ == '__main__':

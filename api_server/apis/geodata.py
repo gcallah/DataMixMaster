@@ -262,6 +262,8 @@ class USCountyMap(Resource):
             counties = cntqry.fetch_dict(state)
             if counties is None:
                 raise wz.NotFound(f'No data for: {args}')
+            counties = fill_in_origin(request.headers.get(REQ_ORIGIN),
+                                      counties)
         except ValueError as e:
             raise wz.BadRequest(f'Bad param: {str(e)}')
         return {USCNTS: counties}

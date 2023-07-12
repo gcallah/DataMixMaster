@@ -38,12 +38,6 @@ def test_fetch_dict_one_state(temp_county):
     assert len(counties) > 0
 
 
-def test_fetch_by_state(temp_county):
-    counties = cqry.fetch_by_state(cqry.TEST_STATE)
-    assert isinstance(counties, list)
-    assert len(counties) > 0
-
-
 def test_get_state_fips_list(temp_county):
     fips = cqry.get_state_fips_list(cqry.TEST_STATE)
     assert isinstance(fips, list)

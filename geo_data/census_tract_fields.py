@@ -5,14 +5,25 @@ import common.fields as cflds
 
 from common.fields import (
     FLD_TYPE,
+    HOVER,
     INT,
     IS_KEY_FLD,
+    LINK,
+    LINK_ACTIVATE,
+    MARKDOWN,
+    MORE_INFO,
+    MORE_INFO_DISP_NM,
+    VAL,
+)
+
+from api_server.consts import (
+    GEO_DATA,
+    RETRIEVE,
+    USCNT,
 )
 
 YEAR = 'year'
 STATE_FIPS = 'state_fips'
-# we store the fips, but we'll look up the code.
-STATE_CODE = 'state_code'
 COUNTY_CODE = 'county_code'
 CENSUS_TRACT = 'census_tract'
 TOT_HOUSEHOLDS = 'total_households'
@@ -32,7 +43,7 @@ HISP_AVG_INCOME = 'avg_hispanic_family_income'
 INC_BELOW_POV = 'income_below_pov_level'
 HHOLD_BELOW_POV = 'households_below_pov_lev'
 
-CENSUS_TRACT_DISP_NM = 'Census Tract Code'
+CENSUS_TRACT_DISP_NM = 'Census Tract'
 
 TEST_FLD_NM = CENSUS_TRACT
 TEST_FLD_DISP_NM = CENSUS_TRACT_DISP_NM
@@ -44,13 +55,18 @@ CTRACT_FIELDS = {
         DESCR: 'The Census Bureau code for this tract',
         IS_KEY_FLD: 1,
     },
-    STATE_FIPS: {
-        DISP_NAME: 'State',
-        DESCR: 'The 2-char state code for the state that this tract is in',
-    },
     COUNTY_CODE: {
         DISP_NAME: 'County',
         DESCR: 'The FIPS county code for the county that this tract is in',
+        # semi-hardcoding the URL here is unfortunate;
+        # we ought to find a way around this!
+        LINK: f'/{GEO_DATA}/{USCNT}/{RETRIEVE}/{VAL}',
+        LINK_ACTIVATE: HOVER,
+    },
+    MORE_INFO: {
+        DISP_NAME: MORE_INFO_DISP_NM,
+        DESCR: 'More information is not available for many census tracts.',
+        MARKDOWN: 1,
     },
     AVG_INCOME: {
         DISP_NAME: 'Average family income',
