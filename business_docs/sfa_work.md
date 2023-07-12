@@ -117,3 +117,18 @@
 
 
 
+## June 6 - July 13:
+
+### Gene
+
+- Loaded 87,000 census tract records
+- Built user interface to census tract data
+
+
+### Kris
+
+### Sam
+
+### Aman
+
+
