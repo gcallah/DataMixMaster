@@ -10,6 +10,9 @@ from common.fields import (
     IS_KEY_FLD,
     LINK,
     LINK_ACTIVATE,
+    MARKDOWN,
+    MORE_INFO,
+    MORE_INFO_DISP_NM,
     VAL,
 )
 
@@ -59,6 +62,11 @@ CTRACT_FIELDS = {
         # we ought to find a way around this!
         LINK: f'/{GEO_DATA}/{USCNT}/{RETRIEVE}/{VAL}',
         LINK_ACTIVATE: HOVER,
+    },
+    MORE_INFO: {
+        DISP_NAME: MORE_INFO_DISP_NM,
+        DESCR: 'More information is not available for many census tracts.',
+        MARKDOWN: 1,
     },
     AVG_INCOME: {
         DISP_NAME: 'Average family income',
