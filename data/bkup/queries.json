@@ -964,3 +964,9 @@
 {"_id":{"$oid":"64ac383c80c3a6de32e72d17"},"query":{"api_ids":"HMDA_LTV_AVG_USA","freq":"1Y","sort":"asc","missing-data":"REMOVE","start_date":"2018"},"date":"2023-07-10"}
 {"_id":{"$oid":"64ac398080c3a6de32e72d18"},"query":{"api_ids":"HMDA_LAMT_MED_ID","freq":"1Y","sort":"asc","missing-data":"REMOVE","start_date":"2018"},"date":"2023-07-10"}
 {"_id":{"$oid":"64ac398180c3a6de32e72d19"},"query":{"api_ids":"AFG.AG.LND.AGRI.K2","freq":"1Y","sort":"asc","missing-data":"REMOVE","start_date":"1972"},"date":"2023-07-10"}
+{"_id":{"$oid":"64ac3dd7f467778fbdcfcf9e"},"query":{"api_ids":"HMDA_LAMT_MED_NY,HMDA_LTV_AVG_AL","freq":"1Y","sort":"asc","missing-data":"REMOVE","start_date":"2018"},"date":"2023-07-10"}
+{"_id":{"$oid":"64ac3e52f467778fbdcfcfa0"},"query":{"api_ids":"HMDA_LTV_AVG_AL","freq":"1Y","sort":"asc","missing-data":"REMOVE","start_date":"2018"},"date":"2023-07-10"}
+{"_id":{"$oid":"64ac3e6ef467778fbdcfcfa1"},"query":{"api_ids":"HMDA_LTV_AVG_AL,HMDA_LTV_AVG_AK","freq":"1Y","sort":"asc","missing-data":"REMOVE","start_date":"2018"},"date":"2023-07-10"}
+{"_id":{"$oid":"64ac6d0a895d450372ae7020"},"query":{"api_ids":"HMDA_LTV_AVG_FL","freq":"1D","sort":"asc","missing-data":"REMOVE"},"date":"2023-07-10"}
+{"_id":{"$oid":"64ac6d0e895d450372ae7021"},"query":{"api_ids":"HMDA_DTI_Median_AL","freq":"1Y","sort":"asc","missing-data":"REMOVE","start_date":"2018"},"date":"2023-07-10"}
+{"_id":{"$oid":"64ac6d1a895d450372ae7023"},"query":{"api_ids":"HMDA_DTI_Median_ID","freq":"1Y","sort":"asc","missing-data":"REMOVE","start_date":"2018"},"date":"2023-07-10"}
