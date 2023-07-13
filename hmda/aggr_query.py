@@ -75,7 +75,8 @@ def get_aggr_flds():
     return aggr_flds
 
 
-def fetch_aggrs(flds: list, states: list = None, nation: bool = False) -> list:
+def fetch_aggrs(flds: list, states: list = None, nation: bool = False,
+                region: bool = False, division: bool = False) -> list:
     """
     More geo specs coming!
     We are taking out the national filter for the moment.
@@ -85,6 +86,8 @@ def fetch_aggrs(flds: list, states: list = None, nation: bool = False) -> list:
     docs = []
     states_docs = []
     national_docs = []
+    region_docs = []
+    division_docs = []
 
     if (len(flds) > 0):
         proj_flds = [fldsd.STATE,
@@ -105,28 +108,27 @@ def fetch_aggrs(flds: list, states: list = None, nation: bool = False) -> list:
     # NOTE: Nation search must be done seperately in order to control the
     # order in which values are returned
 
-    if (nation == 'True' or nation == 'true' or nation is True):
+    if (nation in ['True', 'true', True]):
         nation_filter = dbc.create_exists_filter(fldsd.COUNTRY,
                                                  predicate=nation)
-        print(f'{nation_filter=}')
         national_docs = dbc.select(db_nm=dbc.HMDA_DB,
                                    collect_nm=AGGR_COLLECTION,
                                    filters=nation_filter,
                                    proj=proj_flds, no_id=True)
 
-    division_filter = dbc.create_exists_filter(agf.DIV_CODE)
+    if (division in ['True', 'true', True]):
+        division_filter = dbc.create_exists_filter(agf.DIV_CODE)
+        division_docs = dbc.select(db_nm=dbc.HMDA_DB,
+                                   collect_nm=AGGR_COLLECTION,
+                                   filters=division_filter,
+                                   proj=proj_flds, no_id=True)
 
-    division_docs = dbc.select(db_nm=dbc.HMDA_DB,
-                               collect_nm=AGGR_COLLECTION,
-                               filters=division_filter,
-                               proj=proj_flds, no_id=True)
-
-    region_filter = dbc.create_exists_filter(agf.REG_CODE)
-
-    region_docs = dbc.select(db_nm=dbc.HMDA_DB,
-                             collect_nm=AGGR_COLLECTION,
-                             filters=region_filter,
-                             proj=proj_flds, no_id=True)
+    if (region in ['True', 'true', True]):
+        region_filter = dbc.create_exists_filter(agf.REG_CODE)
+        region_docs = dbc.select(db_nm=dbc.HMDA_DB,
+                                 collect_nm=AGGR_COLLECTION,
+                                 filters=region_filter,
+                                 proj=proj_flds, no_id=True)
 
     docs = national_docs + region_docs + division_docs + states_docs
 

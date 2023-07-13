@@ -86,6 +86,8 @@ class HMDAAggrList(Resource):
         args = access_control(args)
         aggrs = aq.fetch_aggrs(args.get(aqf.FIELDS, []),
                                nation=args.get(aqf.NATIONAL, False),
+                               region=args.get(aqf.REGIONAL, False),
+                               division=args.get(aqf.DIVISIONAL, False),
                                states=args.get(aqf.STATES, []))
 
         if aggrs is None:
