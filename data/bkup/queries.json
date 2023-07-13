@@ -970,3 +970,5 @@
 {"_id":{"$oid":"64ac6d0a895d450372ae7020"},"query":{"api_ids":"HMDA_LTV_AVG_FL","freq":"1D","sort":"asc","missing-data":"REMOVE"},"date":"2023-07-10"}
 {"_id":{"$oid":"64ac6d0e895d450372ae7021"},"query":{"api_ids":"HMDA_DTI_Median_AL","freq":"1Y","sort":"asc","missing-data":"REMOVE","start_date":"2018"},"date":"2023-07-10"}
 {"_id":{"$oid":"64ac6d1a895d450372ae7023"},"query":{"api_ids":"HMDA_DTI_Median_ID","freq":"1Y","sort":"asc","missing-data":"REMOVE","start_date":"2018"},"date":"2023-07-10"}
+{"_id":{"$oid":"64aed2da1dafbdb40978f39d"},"query":{"api_ids":"HMDA_DTI_Median_AL","freq":"1Y","sort":"asc","missing-data":"REMOVE","start_date":"2018"},"date":"2023-07-12"}
+{"_id":{"$oid":"64aed2ea1dafbdb40978f39e"},"query":{"api_ids":"HMDA_DTI_Median_AL,HMDA_LTV_Avg_AL,HMDA_LAMT_Median_AL","freq":"1Y","sort":"asc","missing-data":"REMOVE","start_date":"2018"},"date":"2023-07-12"}
