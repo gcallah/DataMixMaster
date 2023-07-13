@@ -19,6 +19,12 @@ def temp_state():
     sqry.delete(sqry.TEST_STATE_CODE)
 
 
+def test_get_fips(temp_state):
+    fips = sqry.get_fips()
+    assert isinstance(fips, list)
+    assert len(fips) > 0
+
+
 def test_get_state_nm(temp_state):
     assert sqry.get_state_nm(sqry.TEST_STATE_CODE) == sqry.TEST_STATE_NM
 

@@ -56,26 +56,6 @@ def fetch_list():
     return deepcopy(state_list)
 
 
-def fetch_state_codes(div=None):
-    """
-    Fetch all 2 letter states codes: returns a list.
-    """
-    db_nm = dbc.setup_connection(STATE_DB)
-    proj = {STATE_CODE: 1}
-    if (div is not None):
-        proj[DIVISION] = 1
-
-    raw_state_list = dbc.select(db_nm, STATE_COLLECT, proj=proj, no_id=True)
-    filt_state_list = []
-    for state in raw_state_list:
-        if (div is not None):
-            if (state[DIVISION] == div):
-                filt_state_list.append(state[STATE_CODE])
-        else:
-            filt_state_list.append(state[STATE_CODE])
-    return filt_state_list
-
-
 def fetch_dict(div=None):
     """
     Sometimes it is more convenient to have a dictionary
@@ -96,6 +76,27 @@ def fetch_dict(div=None):
         for code in del_list:
             del this_dict[code]
     return this_dict
+
+
+def fetch_state_codes(div=None):
+    # exists to not break existing code
+    return fetch_codes(div=div)
+
+
+def fetch_codes(div=None):
+    """
+    Fetch all 2 letter states codes: returns a list.
+    """
+    state_dict = fetch_dict(div=div)
+    return list(state_dict.keys())
+
+
+def get_fips():
+    fips = []
+    states = fetch_list()
+    for state in states:
+        fips.append(state[FIPS])
+    return fips
 
 
 def get_choices() -> dict:
@@ -121,6 +122,7 @@ def state_exists(code):
 def fetch_by_code(code):
     states = fetch_dict()
     state = states.get(code, None)
+    # Don't include link if fetching for a popup.
     if state:
         del state[COUNTY_LINK]
     return state
@@ -157,6 +159,10 @@ def main():
     print(f'{get_choices()=}')
     print('\n***************\n')
     print(f'{fetch_by_code("CT")=}')
+    print('\n***************\n')
+    print(f'{fetch_codes(div="NEWENG")=}')
+    print('\n***************\n')
+    print(f'{get_fips()=}')
 
 
 if __name__ == '__main__':

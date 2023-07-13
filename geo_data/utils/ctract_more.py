@@ -5,6 +5,8 @@ import sys
 
 import data.db_connect as dbc
 
+from geo_data.consts import MORE_INFO_URL
+
 import geo_data.census_tract_query as ctqry
 
 from geo_data.census_tract_query import CTRACT_DB, CTRACT_COLLECT
@@ -14,8 +16,8 @@ from geo_data.census_tract_fields import (
 )
 
 USAGE = 'ctract_more.py'
-BASE_URL = 'https://datacommons.org/place/geoId'
-SAMPLE_URL = 'https://datacommons.org/place/geoId/09001245400'
+BASE_URL = MORE_INFO_URL
+SAMPLE_URL = f'{BASE_URL}/09001245400'
 MORE_INFO_VAL = 'More Info'
 
 
