@@ -124,6 +124,7 @@
 - Loaded 87,000 census tract records
 - Built user interface to census tract data
 - Cut over more info links to use Data Commons
+- Eliminated dead links to Data Commons from census tracts.
 
 
 ### Kris
