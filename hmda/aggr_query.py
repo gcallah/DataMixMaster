@@ -1,5 +1,7 @@
 import data.db_connect as dbc
 from common.form_filler import (DISP_NAME)
+import geo_data.division_query as divq
+import geo_data.region_query as regq
 
 import hmda.flds_descrs as fldsd
 import hmda.flds_interface as fldsi
@@ -122,6 +124,10 @@ def fetch_aggrs(flds: list, states: list = None, nation: bool = False,
                                    collect_nm=AGGR_COLLECTION,
                                    filters=division_filter,
                                    proj=proj_flds, no_id=True)
+        for doc in division_docs:
+            curr_code = doc[agf.DIV_CODE]
+            curr_code = divq.get_choices()[curr_code]
+            doc[agf.DIV_CODE] = curr_code + " " + agf.DIV_DISP
 
     if (region in ['True', 'true', True]):
         region_filter = dbc.create_exists_filter(agf.REG_CODE)
@@ -129,6 +135,10 @@ def fetch_aggrs(flds: list, states: list = None, nation: bool = False,
                                  collect_nm=AGGR_COLLECTION,
                                  filters=region_filter,
                                  proj=proj_flds, no_id=True)
+        for doc in region_docs:
+            curr_code = doc[agf.REG_CODE]
+            curr_code = regq.get_choices()[curr_code]
+            doc[agf.REG_CODE] = curr_code + " " + agf.REG_DISP
 
     docs = national_docs + region_docs + division_docs + states_docs
 
