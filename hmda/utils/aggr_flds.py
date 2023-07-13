@@ -9,8 +9,10 @@ STATE = 'state'
 CNTRY = 'country'
 US = "USA"
 DIV_CODE = 'division_code'
+DIV_DISP = 'Division'
 DIVISION = 'division'
 REG_CODE = 'region_code'
+REG_DISP = 'Region'
 REGION = 'region'
 
 FLD_INF = {

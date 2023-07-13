@@ -1,9 +1,13 @@
 import data.db_connect as dbc
-import hmda.state_query_form as sqf
+from common.form_filler import (DISP_NAME)
+import geo_data.division_query as divq
+import geo_data.region_query as regq
+
 import hmda.flds_descrs as fldsd
 import hmda.flds_interface as fldsi
+import hmda.state_query_form as sqf
+import hmda.utils.aggr_flds as agf
 
-from common.form_filler import (DISP_NAME)
 
 AGGR_COLLECTION = 'aggregates'
 
@@ -73,7 +77,8 @@ def get_aggr_flds():
     return aggr_flds
 
 
-def fetch_aggrs(flds: list, states: list = None, nation: bool = False) -> list:
+def fetch_aggrs(flds: list, states: list = None, nation: bool = False,
+                region: bool = False, division: bool = False) -> list:
     """
     More geo specs coming!
     We are taking out the national filter for the moment.
@@ -83,9 +88,15 @@ def fetch_aggrs(flds: list, states: list = None, nation: bool = False) -> list:
     docs = []
     states_docs = []
     national_docs = []
+    region_docs = []
+    division_docs = []
 
     if (len(flds) > 0):
-        proj_flds = [fldsd.STATE, fldsd.YEAR, fldsd.COUNTRY]
+        proj_flds = [fldsd.STATE,
+                     fldsd.YEAR,
+                     fldsd.COUNTRY,
+                     agf.DIV_CODE,
+                     agf.REG_CODE]
         for field in flds:
             proj_flds.extend(fldsi.get_all_col_hdr(field))
 
@@ -99,16 +110,37 @@ def fetch_aggrs(flds: list, states: list = None, nation: bool = False) -> list:
     # NOTE: Nation search must be done seperately in order to control the
     # order in which values are returned
 
-    if (nation == 'True' or nation == 'true' or nation is True):
+    if (nation in ['True', 'true', True]):
         nation_filter = dbc.create_exists_filter(fldsd.COUNTRY,
                                                  predicate=nation)
-        print(f'{nation_filter=}')
         national_docs = dbc.select(db_nm=dbc.HMDA_DB,
                                    collect_nm=AGGR_COLLECTION,
                                    filters=nation_filter,
                                    proj=proj_flds, no_id=True)
 
-    docs = national_docs + states_docs
+    if (division in ['True', 'true', True]):
+        division_filter = dbc.create_exists_filter(agf.DIV_CODE)
+        division_docs = dbc.select(db_nm=dbc.HMDA_DB,
+                                   collect_nm=AGGR_COLLECTION,
+                                   filters=division_filter,
+                                   proj=proj_flds, no_id=True)
+        for doc in division_docs:
+            curr_code = doc[agf.DIV_CODE]
+            curr_code = divq.get_choices()[curr_code]
+            doc[agf.DIV_CODE] = curr_code + " " + agf.DIV_DISP
+
+    if (region in ['True', 'true', True]):
+        region_filter = dbc.create_exists_filter(agf.REG_CODE)
+        region_docs = dbc.select(db_nm=dbc.HMDA_DB,
+                                 collect_nm=AGGR_COLLECTION,
+                                 filters=region_filter,
+                                 proj=proj_flds, no_id=True)
+        for doc in region_docs:
+            curr_code = doc[agf.REG_CODE]
+            curr_code = regq.get_choices()[curr_code]
+            doc[agf.REG_CODE] = curr_code + " " + agf.REG_DISP
+
+    docs = national_docs + region_docs + division_docs + states_docs
 
     # This is a kludgy fix to replace non bucketed aggregates with their
     # display name, instead of their actual key name in the database.

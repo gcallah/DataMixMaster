@@ -13,6 +13,8 @@ NAME_LEN = 80
 DESCR_LEN = 255
 
 NATIONAL = 'national'
+REGIONAL = 'regional'
+DIVISIONAL = 'divisional'
 STATES = 'states'
 FIELDS = 'fields'
 TYPE = 'type'
@@ -41,6 +43,18 @@ AGGR_FORM_FLDS = [
     {
         ff.FLD_NM: NATIONAL,
         ff.QSTN: 'Do you want to include national aggregates?',
+        ff.CHOICES: ff.BOOL_CHOICES,
+        ff.PARAM_TYPE: ff.QUERY_STR,
+    },
+    {
+        ff.FLD_NM: REGIONAL,
+        ff.QSTN: 'Do you want to include regional aggregates?',
+        ff.CHOICES: ff.BOOL_CHOICES,
+        ff.PARAM_TYPE: ff.QUERY_STR,
+    },
+    {
+        ff.FLD_NM: DIVISIONAL,
+        ff.QSTN: 'Do you want to include divisional aggregates?',
         ff.CHOICES: ff.BOOL_CHOICES,
         ff.PARAM_TYPE: ff.QUERY_STR,
     },

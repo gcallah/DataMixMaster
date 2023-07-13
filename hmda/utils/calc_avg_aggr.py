@@ -355,8 +355,8 @@ def main():
     #              field=fldsd.DEBT_TO_INC)
     states = st.fetch_dict()
     add_aggr_api(states=states,
-                 aggr_type=agflds.MED_LIN_DIST,
-                 field=fldsd.DEBT_TO_INC)
+                 aggr_type=agflds.AVG,
+                 field=fldsd.LTV)
 
 
 if __name__ == '__main__':
