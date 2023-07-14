@@ -19,7 +19,7 @@ from geo_data.state_fields import (
 MAND_ARGS = 1
 USAGE = 'state_more.py [2-LETTER STATE]'
 STATE_ARG = 1
-BASE_URL = MORE_INFO_URL
+BASE_URL = f'{MORE_INFO_URL}/geoId'
 SAMPLE_URL = f'{BASE_URL}/09001'
 MORE_INFO_VAL = 'More Info'
 

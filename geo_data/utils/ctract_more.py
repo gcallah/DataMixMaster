@@ -16,7 +16,7 @@ from geo_data.census_tract_fields import (
 )
 
 USAGE = 'ctract_more.py'
-BASE_URL = MORE_INFO_URL
+BASE_URL = f'{MORE_INFO_URL}/geoId'
 SAMPLE_URL = f'{BASE_URL}/09001245400'
 MORE_INFO_VAL = 'More Info'
 

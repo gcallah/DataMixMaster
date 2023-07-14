@@ -7,7 +7,10 @@ from common.fields import (
     MORE_INFO,
 )
 
+from geo_data.consts import MORE_INFO_URL
+
 from geo_data.country_query import (
+    CNTRY_CODE,
     CNTRY_COLLECT,
     CNTRY_DB,
     CNTRY_NM,
@@ -15,30 +18,19 @@ from geo_data.country_query import (
 )
 
 USAGE = 'country_more.py'
-BASE_URL = 'https://en.wikipedia.org/wiki'
-SAMPLE_URL = f'{BASE_URL}/Italy'
-COMMA = '%2C'
+BASE_URL = f'{MORE_INFO_URL}/country'
+SAMPLE_URL = f'{BASE_URL}/IND'
 MORE_INFO_VAL = 'More Info'
-
-
-def fix_country_nm(country_nm):
-    return country_nm.replace(' ', '_')
 
 
 def insert_more_info(countries):
     for code in countries:
         country_nm = countries[code]
-        country_nm = fix_country_nm(country_nm)
-        if not country_nm:
-            continue
-        print(f'{country_nm=}')
-        url_suffix = f'{country_nm}'
-        more_info_url = f'{BASE_URL}/{url_suffix}'
-        print(f'{more_info_url=}')
+        more_info_url = f'{BASE_URL}/{code}'
         more_info_val = f'[{MORE_INFO_VAL}]({more_info_url})'
         print(f'{more_info_val=}')
         dbc.update_fld(CNTRY_DB, CNTRY_COLLECT,
-                       {'three_char_code': code},
+                       {CNTRY_CODE: code},
                        MORE_INFO, more_info_val)
 
 
