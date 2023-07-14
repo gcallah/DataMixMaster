@@ -130,6 +130,9 @@
 ### Kris
 
 ### Sam
+- All tables can now link to other tables or to external sites
+- All tables can be downloaded as a CSV
+- All tables support the addition of new columns with mathematical expressions
 
 ### Aman
 
