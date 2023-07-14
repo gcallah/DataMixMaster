@@ -277,7 +277,7 @@ class MSARetrieve(Resource):
     @api.response(HTTPStatus.OK, 'Success')
     @api.response(HTTPStatus.NOT_FOUND, 'Data not found')
     def get(self, fips):
-        msa = msaqry.fetch_msa_by_fips(fips)
+        msa = msaqry.fetch_by_code(fips)
         if msa:
             return msa
         else:
@@ -330,7 +330,10 @@ class MSAMap(Resource):
         args = acmn.get_args_from_req(request)
         state = args.get(msaqry.STATES, None)
         try:
-            msas = msaqry.fetch_dict(state)
+            if state:
+                msas = msaqry.fetch_by_state(state)
+            else:
+                msas = msaqry.fetch_dict()
             if msas is None:
                 raise wz.NotFound(f'No data for: {args}')
         except ValueError as e:
