@@ -13,6 +13,8 @@ LTV_0_EXAMPLE = fldsd.LTV_0_DESCR
 LTV_SAMPLE = fldsd.LTV_SAMPLE_VALUE
 LTV_DISP_NAME_EXAMPLE = fldsd.LTV_DISP_NAME
 TEST_RACE_EXAMPLE = fldsd.TEST_RACE
+TEST_AGGR_FLD = fldsd.TEST_AGGR_FLD
+TEST_RAW_FLD = fldsd.TEST_RAW_FLD
 
 
 def test_col_hdr_rev_lookup():
@@ -29,6 +31,22 @@ def test_col_hdr_rev_lookup_bad_hdr():
 
 def test_get_all_flds():
     assert isinstance(fldsi.get_all_flds(), dict)
+
+
+def test_get_full_fld():
+    assert isinstance(fldsi.get_full_fld(TEST_AGGR_FLD), dict)
+
+
+def test_is_aggr_fld_type():
+    assert fldsi.is_aggr_fld_type(TEST_AGGR_FLD) is True
+
+
+def test_is_aggr_fld_type_false():
+    assert fldsi.is_aggr_fld_type(TEST_RAW_FLD) is False
+
+
+def test_get_raw_flds():
+    assert isinstance(fldsi.get_raw_flds(), dict)
 
 
 def test_get_choice_descr():

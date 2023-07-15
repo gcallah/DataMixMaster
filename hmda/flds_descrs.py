@@ -120,6 +120,8 @@ LTV_DISP_NAME = 'LTV'  # To test get_disp_name()
 EXEMPT = 'exempt'
 
 TEST_RACE = ASIAN
+TEST_AGGR_FLD = AVG_LTV
+TEST_RAW_FLD = LTV
 
 LTV_0_DESCR = 'Under 65%'
 LTV_SAMPLE_VALUE = 67.45
@@ -128,6 +130,8 @@ NA = 'NA'
 
 ABREV = 'abbreviation'
 UNITS = 'units'
+COLLEC_TYPE = 'collection_type'
+AGGR = 'aggregate'
 
 HMDA_FIELDS = {
     YEAR: {
@@ -283,6 +287,7 @@ HMDA_FIELDS = {
                'state.',
         HIDDEN: True,
         GRAPH: LINE,
+        COLLEC_TYPE: AGGR,
     },
     LOAN_AMT: {
         DISP_NAME: 'Loan Amount',
@@ -322,6 +327,7 @@ HMDA_FIELDS = {
         DESCR: 'The median value of all loans in the state.',
         HIDDEN: True,
         GRAPH: LINE,
+        COLLEC_TYPE: AGGR,
     },
     INT_RATE: {
         DISP_NAME: 'Interest Rate',
@@ -540,6 +546,7 @@ HMDA_FIELDS = {
                'Calculated using a linear median.',
         HIDDEN: True,
         GRAPH: LINE,
+        COLLEC_TYPE: AGGR,
     },
     STATE: {
         DISP_NAME: 'State',
