@@ -128,6 +128,9 @@
 
 
 ### Kris
+- Fully standardized rollup aggregates
+- Added US division and region aggregates
+- Began re-work on hmda aggr_query format
 
 ### Sam
 - All tables can now link to other tables or to external sites
