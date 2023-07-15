@@ -9,7 +9,7 @@ from hmda.flds_descrs import (  # noqa F401
 )
 
 
-def get_flds():
+def get_all_flds():
     return HMDA_FIELDS
 
 
@@ -73,7 +73,7 @@ REV_COL_HDR_LOOKUP = {
 
 def fill_rev_lookups():
     if len(REV_COL_HDR_LOOKUP) == 0:
-        for fld_nm in get_flds():
+        for fld_nm in get_all_flds():
             for choice in get_choices(fld_nm):
                 col_hdr = get_col_hdr(fld_nm, choice)
                 REV_COL_HDR_LOOKUP[col_hdr] = (fld_nm, choice)

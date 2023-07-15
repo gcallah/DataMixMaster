@@ -27,8 +27,8 @@ def test_col_hdr_rev_lookup_bad_hdr():
     assert choice is None
 
 
-def test_get_flds():
-    assert isinstance(fldsi.get_flds(), dict)
+def test_get_all_flds():
+    assert isinstance(fldsi.get_all_flds(), dict)
 
 
 def test_get_choice_descr():

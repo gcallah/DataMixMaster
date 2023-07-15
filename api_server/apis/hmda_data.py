@@ -108,7 +108,7 @@ class HMDAFields(Resource):
         """
         Returns HMDA fields.
         """
-        return {HMDA_FIELDS: hmdaflds.get_flds()}
+        return {HMDA_FIELDS: hmdaflds.get_all_flds()}
 
 
 HMDA_STATE_FORM = 'HMDA state form'
