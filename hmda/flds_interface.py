@@ -1,16 +1,49 @@
 """
 flds_interface.py: manages HMDA fields.
 """
+import copy
+
 import common.fields as cflds
 
 from hmda.flds_descrs import (  # noqa F401
     HMDA_FIELDS, DISP_NAME, DESCR, LOW_VAL, HI_VAL,
-    RACE, TEST_RACE,
+    RACE, TEST_RACE, AGGR, COLLEC_TYPE
 )
 
 
-def get_flds():
-    return HMDA_FIELDS
+def get_all_flds():
+    return copy.deepcopy(HMDA_FIELDS)
+
+
+def get_full_fld(fld):
+    return get_all_flds()[fld]
+
+
+def get_collec_type(full_fld):
+    if COLLEC_TYPE in full_fld:
+        return full_fld[COLLEC_TYPE]
+    else:
+        return False
+
+
+def is_aggr_fld_type(full_fld):
+    if (get_collec_type(get_full_fld(full_fld)) == AGGR):
+        return True
+    else:
+        return False
+
+
+def get_raw_flds():
+    all_flds = get_all_flds()
+    flds_for_del = []
+    for fld in all_flds:
+        if (is_aggr_fld_type(fld)):
+            flds_for_del.append(fld)
+
+    for fld in flds_for_del:
+        del all_flds[fld]
+
+    return all_flds
 
 
 def get_fld_names() -> list:
@@ -73,7 +106,7 @@ REV_COL_HDR_LOOKUP = {
 
 def fill_rev_lookups():
     if len(REV_COL_HDR_LOOKUP) == 0:
-        for fld_nm in get_flds():
+        for fld_nm in get_all_flds():
             for choice in get_choices(fld_nm):
                 col_hdr = get_col_hdr(fld_nm, choice)
                 REV_COL_HDR_LOOKUP[col_hdr] = (fld_nm, choice)
@@ -110,11 +143,7 @@ fill_rev_lookups()
 
 
 def main():
-    for fld_nm in get_fld_names():
-        print(f'{fld_nm=}')
-        for choice in get_choices(fld_nm):
-            print(f'{get_col_hdr(fld_nm, choice)}')
-    print(f'{REV_COL_HDR_LOOKUP=}')
+    get_raw_flds()
 
 
 if __name__ == '__main__':
