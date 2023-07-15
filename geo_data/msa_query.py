@@ -50,7 +50,8 @@ def fetch_dict():
 
 def fetch_by_state(state: str) -> dict:
     msas = fetch_dict()
-    return cach.fetch_by_fld_val(STATES, state, msas, use_in=True)
+    return cach.fetch_by_fld_val(STATES, state, msas,
+                                 test_membership=True)
 
 
 def fetch_by_code(fips: str) -> dict:
