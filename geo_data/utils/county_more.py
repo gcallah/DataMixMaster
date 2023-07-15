@@ -47,7 +47,7 @@ def main():
     state = sys.argv[STATE_ARG]
     print(f'Running county more info load for {state=}')
     assert sqry.state_exists(state)
-    counties = ctqry.fetch_by_state(state)
+    counties = ctqry.fetch_list_by_state(state)
     # print(f'{counties=}')
     insert_more_info(counties)
     print('')

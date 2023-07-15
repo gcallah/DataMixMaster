@@ -6,6 +6,7 @@ so we make no provisions for that.
 from copy import deepcopy
 
 import data.db_connect as dbc
+import data.caching as cach
 
 from geo_data.county_fields import (
     AREA,
@@ -46,33 +47,36 @@ def fetch_list():
     return deepcopy(county_list)
 
 
-def filter_by_state(state: str, this_dict: dict) -> dict:
-    del_list = []
-    for fips in this_dict:
-        if this_dict[fips][STATE] != state:
-            del_list.append(fips)
-    for fips in del_list:
-        del this_dict[fips]
-    return this_dict
-
-
-def fetch_dict(state=None):
+def fetch_dict():
     global county_dict
     if not county_dict:
         counties = fetch_list()
         county_dict = dbc.list_to_dict(FIPS, counties)
-    this_dict = deepcopy(county_dict)
-    if state is not None:
-        this_dict = filter_by_state(state, this_dict)
-    return this_dict
+    return deepcopy(county_dict)
+
+
+def fetch_by_state(state: str) -> dict:
+    counties = fetch_dict()
+    return cach.fetch_by_fld_val(STATE, state, counties)
+
+
+def fetch_by_code(code: str) -> dict:
+    counties = fetch_dict()
+    return counties.get(code, None)
 
 
 def fetch_by_fips(fips: str) -> dict:
-    counties = fetch_dict()
-    return counties.get(fips, None)
+    """
+    This exists until we can eliminate this name everywhere.
+    """
+    return fetch_by_code(fips)
 
 
-def fetch_by_state(state: str) -> list:
+def fetch_list_by_state(state: str) -> list:
+    """
+    This should use the cache, but it is only employed in one
+    batch job, so... another day!
+    """
     db_nm = dbc.setup_connection(COUNTY_DB)
     county_list = dbc.select(db_nm, COUNTY_COLLECT, no_id=True,
                              filters={STATE: state})
@@ -101,7 +105,7 @@ def get_choices() -> dict:
 
 
 def get_state_fips_list(state: str) -> list:
-    counties = fetch_by_state(state)
+    counties = fetch_list_by_state(state)
     fips_list = []
     for county in counties:
         fips_list.append(county[FIPS])
@@ -149,7 +153,7 @@ def main():
     Run this as a program to see the output formats!
     """
     print("Interactive test of county data module.")
-    print(f'{fetch_dict("CT")=}')
+    print(f'{fetch_dict()=}')
     print(f'\n\n{fetch_by_state("CT")=}')
 
 

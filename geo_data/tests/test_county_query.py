@@ -15,8 +15,8 @@ def test_get_county_nm(temp_county):
     assert name == cqry.TEST_COUNTY_NM
 
 
-def test_fetch_by_fips(temp_county):
-    county = cqry.fetch_by_fips(cqry.TEST_FIPS)
+def test_fetch_by_code(temp_county):
+    county = cqry.fetch_by_code(cqry.TEST_FIPS)
     assert county[cqry.FIPS] == cqry.TEST_FIPS
 
 
@@ -32,8 +32,8 @@ def test_fetch_dict(temp_county):
     assert len(counties) > 0
 
 
-def test_fetch_dict_one_state(temp_county):
-    counties = cqry.fetch_dict(cqry.TEST_STATE)
+def test_fetch_by_state(temp_county):
+    counties = cqry.fetch_by_state(cqry.TEST_STATE)
     assert isinstance(counties, dict)
     assert len(counties) > 0
 
