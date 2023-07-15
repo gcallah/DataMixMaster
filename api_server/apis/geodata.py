@@ -257,9 +257,11 @@ class USCountyMap(Resource):
         """
         args = acmn.get_args_from_req(request)
         state = args.get(cntflds.STATE, None)
-        print(f'{state=}')
         try:
-            counties = cntqry.fetch_dict(state)
+            if state:
+                counties = cntqry.fetch_by_state(state)
+            else:
+                counties = cntqry.fetch_dict()
             if counties is None:
                 raise wz.NotFound(f'No data for: {args}')
             counties = fill_in_origin(request.headers.get(REQ_ORIGIN),
@@ -272,7 +274,7 @@ class USCountyMap(Resource):
 @api.route(f'/{MSA}/{RETRIEVE}/<fips>')
 class MSARetrieve(Resource):
     """
-    Get a single US county.
+    Get a single US MSA.
     """
     @api.response(HTTPStatus.OK, 'Success')
     @api.response(HTTPStatus.NOT_FOUND, 'Data not found')
@@ -510,7 +512,10 @@ class USStateMap(Resource):
         """
         args = acmn.get_args_from_req(request)
         div = args.get(staqry.DIVISION, None)
-        states = staqry.fetch_dict(div=div)
+        if div:
+            states = staqry.fetch_by_div(div)
+        else:
+            states = staqry.fetch_dict()
         states = fill_in_origin(request.headers.get(REQ_ORIGIN), states)
         return {USSTATES: states}
 

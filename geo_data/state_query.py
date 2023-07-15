@@ -6,6 +6,7 @@ so we make no provisions for that.
 from copy import deepcopy
 
 import data.db_connect as dbc
+import data.caching as cach
 
 from geo_data.consts import (
     FIPS,
@@ -56,7 +57,7 @@ def fetch_list():
     return deepcopy(state_list)
 
 
-def fetch_dict(div=None):
+def fetch_dict():
     """
     Sometimes it is more convenient to have a dictionary
     than a list!
@@ -67,15 +68,13 @@ def fetch_dict(div=None):
         state_list = fetch_list()
         for state in state_list:
             state_dict[state[STATE_CODE]] = state
-    this_dict = deepcopy(state_dict)
-    if div:
-        del_list = []
-        for code in this_dict:
-            if div != this_dict[code][DIVISION]:
-                del_list.append(code)
-        for code in del_list:
-            del this_dict[code]
-    return this_dict
+    return deepcopy(state_dict)
+
+
+def fetch_by_div(div: str) -> dict:
+    states = fetch_dict()
+    print('In fetch_by_div')
+    return cach.fetch_by_fld_val(DIVISION, div, states)
 
 
 def fetch_state_codes(div=None):
@@ -87,7 +86,7 @@ def fetch_codes(div=None):
     """
     Fetch all 2 letter states codes: returns a list.
     """
-    state_dict = fetch_dict(div=div)
+    state_dict = fetch_by_div(div=div)
     return list(state_dict.keys())
 
 
@@ -148,21 +147,19 @@ def main():
     """
     Run this as a program to see the output formats!
     """
-    print("Interactive test of state data module.")
+    # print("Interactive test of state data module.")
+    # print('\n***************\n')
+    # print(f'{fetch_list()=}')
+    # print('\n***************\n')
+    # print(f'{fetch_dict()=}')
+    # print('\n***************\n')
+    # print(f'{get_choices()=}')
+    # print('\n***************\n')
+    # print(f'{fetch_by_code("CT")=}')
+    # print('\n***************\n')
+    # print(f'{fetch_codes(div="NEWENG")=}')
     print('\n***************\n')
-    print(f'{fetch_list()=}')
-    print('\n***************\n')
-    print(f'{fetch_dict()=}')
-    print('\n***************\n')
-    print(f'{fetch_dict(div="NEWENG")=}')
-    print('\n***************\n')
-    print(f'{get_choices()=}')
-    print('\n***************\n')
-    print(f'{fetch_by_code("CT")=}')
-    print('\n***************\n')
-    print(f'{fetch_codes(div="NEWENG")=}')
-    print('\n***************\n')
-    print(f'{get_fips()=}')
+    print(f'{fetch_by_div("NEWENG")=}')
 
 
 if __name__ == '__main__':

@@ -11,7 +11,6 @@ def fetch_by_fld_val(fld_nm: str,
     recs_by_fld = {}
     for key in data_set:
         rec = data_set[key]
-        print(f'{rec=}')
         if test_membership:
             if val in rec.get(fld_nm, []):
                 recs_by_fld[key] = rec
