@@ -38,7 +38,7 @@ def test_get_full_fld():
 
 
 def test_is_aggr_fld_type():
-    assert fldsi.is_aggr_fld_type(TEST_AGGR_FLD) is True
+    assert fldsi.is_aggr_fld_type(fldsi.get_full_fld(TEST_AGGR_FLD)) is True
 
 
 def test_is_aggr_fld_type_false():

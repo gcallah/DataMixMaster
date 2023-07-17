@@ -77,6 +77,18 @@ def get_aggr_flds():
     return aggr_flds
 
 
+def get_geo_group_docs(group, group_code, proj_flds):
+    group_docs = []
+    if (group in ['True', 'true', True]):
+        group_filter = dbc.create_exists_filter(group_code,
+                                                predicate=group)
+        group_docs = dbc.select(db_nm=dbc.HMDA_DB,
+                                collect_nm=AGGR_COLLECTION,
+                                filters=group_filter,
+                                proj=proj_flds, no_id=True)
+    return group_docs
+
+
 def fetch_aggrs(flds: list, states: list = None, nation: bool = False,
                 region: bool = False, division: bool = False) -> list:
     """
@@ -87,9 +99,6 @@ def fetch_aggrs(flds: list, states: list = None, nation: bool = False,
     proj_flds = []
     docs = []
     states_docs = []
-    national_docs = []
-    region_docs = []
-    division_docs = []
 
     if (len(flds) > 0):
         proj_flds = [fldsd.STATE,
@@ -102,7 +111,6 @@ def fetch_aggrs(flds: list, states: list = None, nation: bool = False,
 
     if (states is not None and len(states) > 0):
         states_filter = dbc.create_in_filter(fldsd.STATE, states)
-        print(f'{states_filter=}')
         states_docs = dbc.select(db_nm=dbc.HMDA_DB, collect_nm=AGGR_COLLECTION,
                                  filters=states_filter,
                                  proj=proj_flds, no_id=True)
@@ -110,35 +118,19 @@ def fetch_aggrs(flds: list, states: list = None, nation: bool = False,
     # NOTE: Nation search must be done seperately in order to control the
     # order in which values are returned
 
-    if (nation in ['True', 'true', True]):
-        nation_filter = dbc.create_exists_filter(fldsd.COUNTRY,
-                                                 predicate=nation)
-        national_docs = dbc.select(db_nm=dbc.HMDA_DB,
-                                   collect_nm=AGGR_COLLECTION,
-                                   filters=nation_filter,
-                                   proj=proj_flds, no_id=True)
+    national_docs = get_geo_group_docs(nation, fldsd.COUNTRY, proj_flds)
 
-    if (division in ['True', 'true', True]):
-        division_filter = dbc.create_exists_filter(agf.DIV_CODE)
-        division_docs = dbc.select(db_nm=dbc.HMDA_DB,
-                                   collect_nm=AGGR_COLLECTION,
-                                   filters=division_filter,
-                                   proj=proj_flds, no_id=True)
-        for doc in division_docs:
-            curr_code = doc[agf.DIV_CODE]
-            curr_code = divq.get_choices()[curr_code]
-            doc[agf.DIV_CODE] = curr_code + " " + agf.DIV_DISP
+    division_docs = get_geo_group_docs(division, agf.DIV_CODE, proj_flds)
+    for doc in division_docs:
+        curr_code = doc[agf.DIV_CODE]
+        curr_code = divq.get_choices()[curr_code]
+        doc[agf.DIV_CODE] = curr_code + " " + agf.DIV_DISP
 
-    if (region in ['True', 'true', True]):
-        region_filter = dbc.create_exists_filter(agf.REG_CODE)
-        region_docs = dbc.select(db_nm=dbc.HMDA_DB,
-                                 collect_nm=AGGR_COLLECTION,
-                                 filters=region_filter,
-                                 proj=proj_flds, no_id=True)
-        for doc in region_docs:
-            curr_code = doc[agf.REG_CODE]
-            curr_code = regq.get_choices()[curr_code]
-            doc[agf.REG_CODE] = curr_code + " " + agf.REG_DISP
+    region_docs = get_geo_group_docs(region, agf.REG_CODE, proj_flds)
+    for doc in region_docs:
+        curr_code = doc[agf.REG_CODE]
+        curr_code = regq.get_choices()[curr_code]
+        doc[agf.REG_CODE] = curr_code + " " + agf.REG_DISP
 
     docs = national_docs + region_docs + division_docs + states_docs
 

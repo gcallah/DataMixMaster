@@ -27,7 +27,7 @@ def get_collec_type(full_fld):
 
 
 def is_aggr_fld_type(full_fld):
-    if (get_collec_type(get_full_fld(full_fld)) == AGGR):
+    if (get_collec_type(full_fld) == AGGR):
         return True
     else:
         return False
@@ -37,7 +37,7 @@ def get_raw_flds():
     all_flds = get_all_flds()
     flds_for_del = []
     for fld in all_flds:
-        if (is_aggr_fld_type(fld)):
+        if (is_aggr_fld_type(get_full_fld(fld))):
             flds_for_del.append(fld)
 
     for fld in flds_for_del:
