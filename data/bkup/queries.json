@@ -989,3 +989,8 @@
 {"_id":{"$oid":"64b615f984668c41f7bae532"},"query":{"api_ids":"AKUR","freq":"1M","sort":"asc","missing-data":"REMOVE"},"date":"2023-07-18"}
 {"_id":{"$oid":"64b620f568f6c4bc7deb450d"},"query":{"api_ids":"MEHOINUSAKA646N","freq":"1Y","sort":"asc","missing-data":"REMOVE"},"date":"2023-07-18"}
 {"_id":{"$oid":"64b6294e4ba604b7e2cecda7"},"query":{"api_ids":"AKRQGSP","freq":"1Q","sort":"asc","missing-data":"REMOVE"},"date":"2023-07-18"}
+{"_id":{"$oid":"64b6bed0792318cca3de2dc6"},"query":{"api_ids":"AKPCPI","freq":"1Y","sort":"asc","missing-data":"REMOVE"},"date":"2023-07-18"}
+{"_id":{"$oid":"64b6c06b792318cca3de2dc8"},"query":{"api_ids":"HMDA_LAMT_Median_KY,HMDA_DTI_Median_KY,HMDA_LTV_Avg_KY","freq":"1Y","sort":"asc","missing-data":"REMOVE","start_date":"2017-12-31","end_date":"2021-12-30"},"date":"2023-07-18"}
+{"_id":{"$oid":"64b6cb0369e78adf3a4d2c35"},"query":{"api_ids":"AKHOWN,HMDA_DTI_Median_AK","freq":"1Y","sort":"asc","missing-data":"REMOVE","start_date":"2018"},"date":"2023-07-18"}
+{"_id":{"$oid":"64b6cb6269e78adf3a4d2c38"},"query":{"api_ids":"HMDA_DTI_Median_KY,HMDA_LAMT_Median_KY,HMDA_LTV_Avg_KY","freq":"1Y","sort":"asc","missing-data":"REMOVE","start_date":"2017-12-31","end_date":"2021-12-30"},"date":"2023-07-18"}
+{"_id":{"$oid":"64b6ce8269e78adf3a4d2c39"},"query":{"api_ids":"HMDA_DTI_Median_KY,HMDA_LAMT_Median_KY,HMDA_LTV_Avg_KY,HMDA_DTI_Median_AK,HMDA_LAMT_Median_AK,HMDA_LTV_Avg_AK","freq":"1Y","sort":"asc","missing-data":"REMOVE","start_date":"2018"},"date":"2023-07-18"}
