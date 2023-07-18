@@ -10,6 +10,7 @@ def fetch_flds():
 
     print(flds)
 
+
 def main():
     print(fetch_flds())
 
