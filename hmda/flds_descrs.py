@@ -137,6 +137,7 @@ HMDA_FIELDS = {
     YEAR: {
         DISP_NAME: 'Year',
         DESCR: 'The calendar year the data submission covers',
+        FLD_TYPE: INT,
         CHOICES: {
             2018: {DESCR: '2018', },
             2019: {DESCR: '2019', },
@@ -148,6 +149,7 @@ HMDA_FIELDS = {
     PURCH_TYPE: {
         DISP_NAME: 'Purchaser Type',
         DESCR: 'Type of entity purchasing a covered loan from the institution',
+        FLD_TYPE: INT,
         CHOICES: {
             0: {DESCR: 'Not applicable', },
             1: {DESCR: 'Fannie Mae', },
@@ -169,6 +171,7 @@ HMDA_FIELDS = {
     ACTION: {
         DISP_NAME: 'Action Taken',
         DESCR: 'The action taken on the covered loan or application',
+        FLD_TYPE: INT,
         CHOICES: {
             1: {DESCR: 'Loan originated', },
             2: {DESCR: 'Application approved but not accepted', },
@@ -184,6 +187,7 @@ HMDA_FIELDS = {
         DISP_NAME: 'Race',
         DESCR: 'Single aggregated race categorization derived from '
                + 'applicant/borrower and co-applicant/co-borrower race fields',
+        FLD_TYPE: INT,
         CHOICES: {
             AMIN_ALNAT: {DESCR: AMIN_ALNAT},
             ASIAN: {DESCR: ASIAN},
@@ -199,6 +203,7 @@ HMDA_FIELDS = {
     PURPOSE: {
         DISP_NAME: 'Purpose',
         DESCR: 'The purpose of the covered loan or application',
+        FLD_TYPE: INT,
         CHOICES: {
             1: {DESCR: 'Home purchase', },
             2: {DESCR: 'Home improvement', },
@@ -212,6 +217,7 @@ HMDA_FIELDS = {
         DISP_NAME: 'Product Type',
         DESCR: 'Derived loan product type from Loan Type and Lien Status '
                + 'fields for easier querying of specific records',
+        FLD_TYPE: INT,
         CHOICES: {
             'Conventional:First Lien': {DESCR: 'Conventional:First Lien'},
             'FHA:First Lien': {DESCR: 'FHA:First Lien'},
@@ -232,7 +238,7 @@ HMDA_FIELDS = {
                + 'making the credit decision.',
         ABREV: 'LTV',
         UNITS: 'Percentage',
-        FLD_TYPE: FLOAT,
+        FLD_TYPE: INT,
         CHOICES: {
             0: {
                 DESCR: LTV_0_DESCR,
@@ -285,6 +291,7 @@ HMDA_FIELDS = {
         DISP_NAME: 'Avg. LTV',
         DESCR: 'Average mortgage loan to house value percentage for the '
                'state.',
+        FLD_TYPE: INT,
         HIDDEN: True,
         GRAPH: LINE,
         COLLEC_TYPE: AGGR,
@@ -294,6 +301,7 @@ HMDA_FIELDS = {
         DESCR: 'The amount of the covered loan, or the amount applied for',
         ABREV: 'LAMT',
         UNITS: 'Dollars',
+        FLD_TYPE: INT,
         CHOICES: {
             0: {
                 DESCR: 'Under $70,000',
@@ -327,12 +335,13 @@ HMDA_FIELDS = {
         DESCR: 'The median value of all loans in the state.',
         HIDDEN: True,
         GRAPH: LINE,
+        FLD_TYPE: INT,
         COLLEC_TYPE: AGGR,
     },
     INT_RATE: {
         DISP_NAME: 'Interest Rate',
         DESCR: 'The interest rate for the covered loan or application',
-        FLD_TYPE: FLOAT,
+        FLD_TYPE: INT,
         CHOICES: {
             0: {
                 DESCR: '0% - 1%',
@@ -379,6 +388,7 @@ HMDA_FIELDS = {
                + 'decision, or if a credit decision was '
                + 'not made, the gross annual income relied '
                + 'on in processing the application',
+        FLD_TYPE: INT,
         CHOICES: {
             0: {
                 DESCR: 'Under $50,000',
@@ -547,6 +557,7 @@ HMDA_FIELDS = {
         HIDDEN: True,
         GRAPH: LINE,
         COLLEC_TYPE: AGGR,
+        FLD_TYPE: INT,
     },
     STATE: {
         DISP_NAME: 'State',
@@ -597,6 +608,7 @@ HMDA_FIELDS = {
         DESCR: 'Single aggregated ethnicity categorization derived '
                + 'from applicant/borrower and '
                + 'co-applicant/co-borrower ethnicity fields',
+        FLD_TYPE: INT,
         CHOICES: {
             HISP: {DESCR: HISP},
             N_HISP: {DESCR: N_HISP},
@@ -1528,6 +1540,7 @@ HMDA_FIELDS = {
     DENIAL_REASON1: {
         DISP_NAME: 'Denial Reason 1',
         DESCR: 'The principal reason, or reasons, for denial',
+        FLD_TYPE: INT,
         CHOICES: {
             1: {DESCR: 'Debt-to-income ratio'},
             2: {DESCR: 'Employment history'},
@@ -1544,6 +1557,7 @@ HMDA_FIELDS = {
     DENIAL_REASON2: {
         DISP_NAME: 'Denial Reason 2',
         DESCR: 'The principal reason, or reasons, for denial',
+        FLD_TYPE: INT,
         CHOICES: {
             1: {DESCR: 'Debt-to-income ratio'},
             2: {DESCR: 'Employment history'},
