@@ -22,10 +22,15 @@ from common.api_consts import (  # noqa F401
 )
 
 from data.domain import (  # noqa F401
+    AVERAGE,
     PERCENT,
     RATE,
 )
-from data.freq import MONTHLY
+from data.freq import (  # noqa F401
+    ANNUALLY,
+    MONTHLY,
+    QUARTERLY,
+)
 
 import geo_data.country_query as cqry
 import geo_data.state_query as sqry
@@ -108,19 +113,18 @@ countries = [
 ds_info = {
     PASS_PHRASE: os.environ['DS_ADDER_KEY'],
     'creator': source,
-    NAME: 'Unemployment Rate',
-    DESCR: 'The unemployment rate for the state.',
-    CITE: 'U.S. Bureau of Labor Statistics, State Unemployment Rate '
-          + 'retrieved from FRED',
-    UNITS: 'Percent, Seasonally Adjusted',
-    CAT_CODE: 'LABUS',
-    STYPE: MONTHLY,
-    DOMAIN: PERCENT,
+    NAME: 'Median Household Income',
+    DESCR: 'Household data are collected as of March.',
+    CITE: 'U.S. Census Bureau, Median Household Income, retrieved from FRED',
+    UNITS: 'Current Dollars, Not Seasonally Adjusted',
+    CAT_CODE: 'MACRO',
+    STYPE: ANNUALLY,
+    DOMAIN: AVERAGE,
 }
 # FRED series typically have some code either before or after the geo code;
-# but generally not both. So one of these will be blank.
+# but generally not both. So one of these will often be blank.
 SERIES_PRE = ''
-SERIES_POST = 'UR'
+SERIES_POST = 'RQGSP'
 
 
 def find_country(code3):
