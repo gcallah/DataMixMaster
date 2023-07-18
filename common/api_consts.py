@@ -49,6 +49,7 @@ PK_FMT = 'pk_fmt'
 POSTAL_CODE = 'postal code'
 RENAME = 'rename'
 SOURCE = 'source'
+STATE_CODE = 'state_code'
 STYPE = 'stype'  # this name is also dumb and should be changed
 TIME_SERIES = 'time series'
 TITLE = 'title'  # in case different from name

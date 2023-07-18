@@ -197,6 +197,18 @@ class CountryMap(Resource):
         return {COUNTRIES: regs}
 
 
+@api.route(f'/{COUNTRIES}/{CHOICES}')
+class CountryChoices(Resource):
+    """
+    This endpoint presents countries as choices for a pick list.
+    """
+    def get(self):
+        """
+        Presents countries as choices for a pick list.
+        """
+        return {"Countries": ctrqry.get_choices()}
+
+
 @api.route(f'/{USCNT}/{RETRIEVE}/<fips>')
 class USCountyRetrieve(Resource):
     """
@@ -463,7 +475,7 @@ class USStateChoices(Resource):
     """
     def get(self):
         """
-        Returns our states as a dictionary.
+        Presents US states as choices for a pick list.
         """
         return {"States": staqry.get_choices()}
 

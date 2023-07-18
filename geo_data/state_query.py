@@ -73,7 +73,6 @@ def fetch_dict():
 
 def fetch_by_div(div: str) -> dict:
     states = fetch_dict()
-    print('In fetch_by_div')
     return cach.fetch_by_fld_val(DIVISION, div, states)
 
 

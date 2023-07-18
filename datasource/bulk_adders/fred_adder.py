@@ -4,22 +4,32 @@ This is a rough first cut with data hard-coded.
 We will refine this as it proves useful.
 """
 import os
+import sys
 
-from common.api_consts import (
+from common.api_consts import (  # noqa F401
     CAT_CODE,
     CAT_CODE2,
     CITE,
     CNTRY_NM,
     CNTRY_CODE2,
     COUNTRY,
+    DESCR,
     DOMAIN,
     NAME,
+    STATE_CODE,
     STYPE,
     UNITS
 )
 
+from data.domain import (  # noqa F401
+    PERCENT,
+    RATE,
+)
+from data.freq import MONTHLY
+
 import geo_data.country_query as cqry
 import geo_data.state_query as sqry
+
 import datasource.ds_adder as dadd
 from datasource.sources.fred_source import SERIES_ID
 
@@ -28,8 +38,6 @@ PASS_PHRASE = dadd.PASS_PHRASE
 source = dadd.FRED
 STATES = 'states'
 COUNTRIES = 'countries'
-
-LOAD_REGION = COUNTRIES
 
 country_info = cqry.get_choices()
 state_info = sqry.get_choices()
@@ -100,29 +108,19 @@ countries = [
 ds_info = {
     PASS_PHRASE: os.environ['DS_ADDER_KEY'],
     'creator': source,
-    NAME: 'Software Development Job Postings on Indeed',
-    'descr': """Indeed calculates the index change \
-in seasonally-adjusted job postings \
-since February 1, 2020, the pre-pandemic baseline. Indeed seasonally \
-adjusts each series based on historical patterns in 2017, 2018, and 2019. \
-Each series, including the national trend, occupational sectors, and \
-sub-national geographies, is seasonally adjusted separately. Indeed \
-switched to this new method in December 2022 and now reports all \
-historical data using this new method. Historical numbers have been \
-revised and may differ significantly from originally reported values. The \
-new method applies a detrended seasonal adjustment factor to the index \
-change in job postings. For more information, see Frequently Asked \
-Questions regarding Indeed Data.
-""",
-    CITE: 'Indeed: Job Postings on Indeed, retrieved from FRED',
-    UNITS: 'Index Feb, 1 2020=100, Seasonally Adjusted',
-    CAT_CODE: 'COMPU',
-    CAT_CODE2: 'LABOR',
-    STYPE: '1D',
-    DOMAIN: 'index',
+    NAME: 'Unemployment Rate',
+    DESCR: 'The unemployment rate for the state.',
+    CITE: 'U.S. Bureau of Labor Statistics, State Unemployment Rate '
+          + 'retrieved from FRED',
+    UNITS: 'Percent, Seasonally Adjusted',
+    CAT_CODE: 'LABUS',
+    STYPE: MONTHLY,
+    DOMAIN: PERCENT,
 }
-SERIES_PRE = 'IHLIDX'
-SERIES_POST = 'TPSOFTDEVE'
+# FRED series typically have some code either before or after the geo code;
+# but generally not both. So one of these will be blank.
+SERIES_PRE = ''
+SERIES_POST = 'UR'
 
 
 def find_country(code3):
@@ -133,47 +131,61 @@ def find_country(code3):
 
 def add_to_db(dsrc_info):
     dsrc = dadd.from_dict(source, dsrc_info)
-    print(dsrc)
+    # print(dsrc)
     auth_key = dsrc_info[PASS_PHRASE]
     del dsrc_info[PASS_PHRASE]
+    ret = None
     ret = dsrc.to_db(pass_phrase=auth_key, user='gcallah@mac.com')
     if not ret:
         print(f'Exiting due to error in {dsrc_info=}')
     print(f'{ret=}')
 
 
-def main():
-    if not LOAD_REGION:
-        print('You must set a load region.')
-        return 1
-    elif LOAD_REGION == COUNTRIES:
-        print(f'{LOAD_REGION =}')
-        # input("Press Enter to continue...")
-        for code3 in countries:
-            country = find_country(code3)
-            if country:
-                this_ds = ds_info.copy()
-                if code3 == 'USA':
-                    this_ds[CAT_CODE2] = 'LABUS'
-                this_ds[COUNTRY] = code3
-                this_ds[NAME] = f'{country[CNTRY_NM]}: {ds_info[NAME]}'
-                this_ds[SERIES_ID] = (SERIES_PRE
-                                      + country[CNTRY_CODE2]
-                                      + SERIES_POST)
-                # print(f'{this_ds=}')
-                add_to_db(this_ds)
-    elif LOAD_REGION == STATES:
-        print(f'{LOAD_REGION =}')
-        # input("Press Enter to continue...")
-        for abbrev in state_info:
+def add_countries(countries: dict):
+    for code3 in countries:
+        country = find_country(code3)
+        if country:
             this_ds = ds_info.copy()
-            this_ds['state'] = abbrev
-            state_nm = state_info[abbrev]
-            this_ds[NAME] = f'{state_nm}: {ds_info[NAME]}'
-            this_ds[SERIES_ID] = (SERIES_PRE + abbrev)
+            # if we're dealing with employment data:
+            # if code3 == 'USA':
+            #    this_ds[CAT_CODE2] = 'LABUS'
+            this_ds[COUNTRY] = code3
+            this_ds[NAME] = f'{country[CNTRY_NM]}: {ds_info[NAME]}'
+            this_ds[SERIES_ID] = (SERIES_PRE
+                                  + country[CNTRY_CODE2]
+                                  + SERIES_POST)
             # print(f'{this_ds=}')
             add_to_db(this_ds)
-    return 0
+
+
+def add_states(states):
+    for code in states:
+        this_ds = ds_info.copy()
+        state_nm = states[code]
+        this_ds[NAME] = f'{state_nm}: {ds_info[NAME]}'
+        this_ds[COUNTRY] = 'USA'
+        this_ds[STATE_CODE] = code
+        this_ds[SERIES_ID] = (SERIES_PRE + code + SERIES_POST)
+        print(f'{this_ds=}')
+        add_to_db(this_ds)
+
+
+USAGE = f'USAGE: fred_adder.py [{STATES} | {COUNTRIES}]'
+
+
+def main():
+    if len(sys.argv) < 2:
+        print(USAGE)
+        exit(1)
+    load_region = sys.argv[1]
+    if load_region == COUNTRIES:
+        add_countries(countries)
+    elif load_region == STATES:
+        add_states(state_info)
+    else:
+        print(USAGE)
+        exit(1)
+    exit(0)
 
 
 if __name__ == "__main__":
