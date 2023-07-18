@@ -26,6 +26,14 @@ def get_collec_type(full_fld):
         return False
 
 
+def get_sub_fld(fld, sub_fld):
+    full_fld = get_full_fld(fld)
+    try:
+        return full_fld[sub_fld]
+    except KeyError:
+        print(f'The subfield {sub_fld} is not present in {fld}.')
+
+
 def is_aggr_fld_type(full_fld):
     if (get_collec_type(full_fld) == AGGR):
         return True

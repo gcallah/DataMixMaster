@@ -16,6 +16,7 @@ import hmda.state_query as sq
 import hmda.state_query_form as sqf
 import hmda.aggr_query as aq
 import hmda.aggr_query_form as aqf
+import hmda.aggr_query_flds as aqflds
 
 from api_server.consts import (
     ACCESS_TOKEN,
@@ -32,6 +33,7 @@ from api_server.utils import split_list
 api = Namespace(HMDA_DATA, 'Fetching our geographical data.')
 
 HMDA_AGGR_FORM = 'HMDA aggregate form'
+HMDA_AGGR_FLDS = 'HMDA aggregate fields'
 
 
 def access_control(args):
@@ -59,6 +61,19 @@ class HMDAAggrForm(Resource):
         """
         form = aqf.get_form()
         return {HMDA_AGGR_FORM: form}
+
+
+@api.route(f'/{AGGR}/{FIELDS}')
+class HMDAAggrFields(Resource):
+    """
+    Get the fields for querying the HMDA aggregate data.
+    """
+    def get(self):
+        """
+        Get the form for querying the HMDA aggregate data.
+        """
+        fields = aqflds.get_flds()
+        return {HMDA_AGGR_FLDS: fields}
 
 
 MORT_AGGRS = 'Mortgage Aggregates'
