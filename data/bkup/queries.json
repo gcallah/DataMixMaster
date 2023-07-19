@@ -994,3 +994,7 @@
 {"_id":{"$oid":"64b6cb0369e78adf3a4d2c35"},"query":{"api_ids":"AKHOWN,HMDA_DTI_Median_AK","freq":"1Y","sort":"asc","missing-data":"REMOVE","start_date":"2018"},"date":"2023-07-18"}
 {"_id":{"$oid":"64b6cb6269e78adf3a4d2c38"},"query":{"api_ids":"HMDA_DTI_Median_KY,HMDA_LAMT_Median_KY,HMDA_LTV_Avg_KY","freq":"1Y","sort":"asc","missing-data":"REMOVE","start_date":"2017-12-31","end_date":"2021-12-30"},"date":"2023-07-18"}
 {"_id":{"$oid":"64b6ce8269e78adf3a4d2c39"},"query":{"api_ids":"HMDA_DTI_Median_KY,HMDA_LAMT_Median_KY,HMDA_LTV_Avg_KY,HMDA_DTI_Median_AK,HMDA_LAMT_Median_AK,HMDA_LTV_Avg_AK","freq":"1Y","sort":"asc","missing-data":"REMOVE","start_date":"2018"},"date":"2023-07-18"}
+{"_id":{"$oid":"64b715fea4d5538fc26ce11a"},"query":{"api_ids":"SYR.EN.ATM.CO2E.PC","freq":"1Y","sort":"asc","missing-data":"REMOVE","start_date":"1990"},"date":"2023-07-18"}
+{"_id":{"$oid":"64b72f2401f46d6fff674506"},"query":{"api_ids":"A25SIS,A25SVS,AUS.NV.MNF.CHEM.ZS.UN,BGR.NV.MNF.CHEM.ZS.UN","freq":"1M","sort":"asc","missing-data":"REMOVE","start_date":"1972"},"date":"2023-07-19"}
+{"_id":{"$oid":"64b73eb8b61adae94f6433d8"},"query":{"api_ids":"19","freq":"7D","sort":"asc","missing-data":"REMOVE","start_date":"1967/01/28"},"date":"2023-07-19"}
+{"_id":{"$oid":"64b7b224629089f1639904ad"},"query":{"api_ids":"BLZ.FM.LBL.BMNY.GD.ZS","freq":"1Y","sort":"asc","missing-data":"REMOVE","start_date":"1990"},"date":"2023-07-19"}
