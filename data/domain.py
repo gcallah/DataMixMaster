@@ -3,19 +3,20 @@ This contains domain info and the Domain class.
 """
 
 # domain types
-TOTAL = 'total'
-CUMULATIVE = 'cumulative'
-PCNT_CHANGE = 'percent change'
 # we should eliminate all 'default' domains.
 DEFAULT = 'default'
 PCNT_OR_RATING = DEFAULT
+AVERAGE = 'average'
+CUMULATIVE = 'cumulative'
+INDEX = 'index'
+PCNT_CHANGE = 'percent change'
 PERCENT = 'percentage'
 PRICE = 'price'
-INDEX = 'index'
-AVERAGE = 'average'
-RATING = 'rating'
+RANKING = 'ranking'
 RATE = 'rate'
+RATING = 'rating'
 RATIO = 'ratio'
+TOTAL = 'total'
 
 # Domain map, with handling in comments:
 DOMAIN_MAP = {
@@ -38,6 +39,7 @@ DOMAIN_MAP = {
     PRICE: 'The column is a price.',
     INDEX: 'The column is an index.',
     AVERAGE: 'The column is an average.',
+    RANKING: 'The column is a ranking.',
     RATING: 'The column is a rating.',
     RATE: 'The column is a rate.',
     RATIO: 'The column is a ratio.',

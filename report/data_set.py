@@ -1238,6 +1238,7 @@ L2S_METHODS = {
     dom.INDEX: dsrs.fwd_fill,
     dom.AVERAGE: dsrs.fwd_fill,
     dom.RATING: dsrs.fwd_fill,
+    dom.RANKING: dsrs.fwd_fill,
     dom.RATE: dsrs.fwd_fill,
     dom.RATIO: dsrs.fwd_fill,
     None: dsrs.fwd_fill

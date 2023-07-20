@@ -1,6 +1,8 @@
 """
 This is our class that describes World Bank's data sources.
 """
+from copy import deepcopy
+
 from common.api_consts import (
     BY_COL_NM, CITE, COL_HDR_PATH, COL_HDR_KIND,
     COLS, CREATOR, DATA_PATH, DATA_KIND, DOMAIN,
@@ -66,7 +68,7 @@ class WBankSource(jsrc.JsonSource):
         self.flds[KEY_TYPE] = WBANK_KEY_TYPE
         self.flds[PK_NM] = WBANK_PK_NM
         # we want to make sure we don't change WB_CONST_COLS:
-        all_cols = dict(WB_CONST_COLS)
+        all_cols = deepcopy(WB_CONST_COLS)
         all_cols['value'] = {RENAME: flds[NAME],
                              DOMAIN: flds.get(DOMAIN,
                                               dom.DEFAULT)}

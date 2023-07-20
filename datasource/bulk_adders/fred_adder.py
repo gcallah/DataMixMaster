@@ -13,6 +13,7 @@ from common.api_consts import (  # noqa F401
     CNTRY_NM,
     CNTRY_CODE2,
     COUNTRY,
+    CREATOR,
     DESCR,
     DOMAIN,
     NAME,
@@ -23,8 +24,10 @@ from common.api_consts import (  # noqa F401
 
 from data.domain import (  # noqa F401
     AVERAGE,
+    CUMULATIVE,
     PERCENT,
     RATE,
+    TOTAL,
 )
 from data.freq import (  # noqa F401
     ANNUALLY,
@@ -112,19 +115,21 @@ countries = [
 
 ds_info = {
     PASS_PHRASE: os.environ['DS_ADDER_KEY'],
-    'creator': source,
-    NAME: 'Median Household Income',
-    DESCR: 'Household data are collected as of March.',
-    CITE: 'U.S. Census Bureau, Median Household Income, retrieved from FRED',
-    UNITS: 'Current Dollars, Not Seasonally Adjusted',
-    CAT_CODE: 'MACRO',
+    CREATOR: source,
+    NAME: 'Resident Population',
+    DESCR: 'Data for "Resident Population" from 1900 to present are estimates '
+           + 'as of July 1',
+    CITE: 'U.S. Census Bureau, Resident Population, retrieved from FRED',
+    UNITS: 'Thousands of Persons, Not Seasonally Adjusted',
+    CAT_CODE: 'DEMOG',
+    # CAT_CODE2: 'MACRO',
     STYPE: ANNUALLY,
-    DOMAIN: AVERAGE,
+    DOMAIN: CUMULATIVE,
 }
 # FRED series typically have some code either before or after the geo code;
 # but generally not both. So one of these will often be blank.
 SERIES_PRE = ''
-SERIES_POST = 'RQGSP'
+SERIES_POST = 'POP'
 
 
 def find_country(code3):
