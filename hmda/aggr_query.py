@@ -89,11 +89,69 @@ def get_geo_group_docs(group, group_code, proj_flds):
     return group_docs
 
 
+def fetch_aggr_data(flds: list, states: list = None, nation: bool = False,
+                    region: bool = False, division: bool = False) -> list:
+    """
+    Updating the aggregate format to match the form/field/data format of
+    geo data
+    """
+    dbc.connectDB()
+    proj_flds = []
+    state_aggr = []
+    nat_aggr = []
+    reg_aggr = []
+    div_aggr = []
+
+    if (len(flds) > 0):
+        proj_flds = [fldsd.YEAR]
+        for field in flds:
+            proj_flds.extend(fldsi.get_all_col_hdr(field))
+
+    if (states is not None and len(states) > 0):
+        for state in states:
+            states_filter = {fldsd.STATE: state}
+            docs = dbc.select(db_nm=dbc.HMDA_DB, collect_nm=AGGR_COLLECTION,
+                              filters=states_filter,
+                              proj=proj_flds, no_id=True)
+
+            state_aggr.append({'name': state, 'data': docs})
+
+    if (nation in ['True', 'true', True]):
+        nation_filter = {fldsd.COUNTRY: agf.US}
+        docs = dbc.select(db_nm=dbc.HMDA_DB, collect_nm=AGGR_COLLECTION,
+                          filters=nation_filter,
+                          proj=proj_flds, no_id=True)
+        nat_aggr.append({'name': agf.US, 'data': docs})
+
+    if (region in ['True', 'true', True]):
+        for region in regq.fetch_region_codes():
+            region_filter = {agf.REG_CODE: region}
+            docs = dbc.select(db_nm=dbc.HMDA_DB, collect_nm=AGGR_COLLECTION,
+                              filters=region_filter,
+                              proj=proj_flds, no_id=True)
+            reg_name = regq.get_choices()[region]
+            name = reg_name + " " + agf.REG_DISP
+            reg_aggr.append({'name': name, 'data': docs})
+
+    if (division in ['True', 'true', True]):
+        for division in divq.fetch_codes():
+            division_filter = {agf.DIV_CODE: division}
+            docs = dbc.select(db_nm=dbc.HMDA_DB, collect_nm=AGGR_COLLECTION,
+                              filters=division_filter,
+                              proj=proj_flds, no_id=True)
+            div_name = divq.fetch_dict()[division]['name']
+            name = div_name + " " + agf.DIV_DISP
+            div_aggr.append({'name': name, 'data': docs})
+
+    aggregates = nat_aggr + reg_aggr + div_aggr + state_aggr
+
+    return aggregates
+
+
 def fetch_aggrs(flds: list, states: list = None, nation: bool = False,
                 region: bool = False, division: bool = False) -> list:
     """
     More geo specs coming!
-    We are taking out the national filter for the moment.
     """
     dbc.connectDB()
     proj_flds = []
@@ -156,7 +214,7 @@ def fetch_aggrs(flds: list, states: list = None, nation: bool = False,
 
 
 def main():
-    print(fetch_aggrs(flds=get_aggr_flds(), states="AL"))
+    print(fetch_aggrs(flds=get_aggr_flds(), states=["AL"]))
 
 
 if __name__ == '__main__':
