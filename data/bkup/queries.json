@@ -998,3 +998,5 @@
 {"_id":{"$oid":"64b72f2401f46d6fff674506"},"query":{"api_ids":"A25SIS,A25SVS,AUS.NV.MNF.CHEM.ZS.UN,BGR.NV.MNF.CHEM.ZS.UN","freq":"1M","sort":"asc","missing-data":"REMOVE","start_date":"1972"},"date":"2023-07-19"}
 {"_id":{"$oid":"64b73eb8b61adae94f6433d8"},"query":{"api_ids":"19","freq":"7D","sort":"asc","missing-data":"REMOVE","start_date":"1967/01/28"},"date":"2023-07-19"}
 {"_id":{"$oid":"64b7b224629089f1639904ad"},"query":{"api_ids":"BLZ.FM.LBL.BMNY.GD.ZS","freq":"1Y","sort":"asc","missing-data":"REMOVE","start_date":"1990"},"date":"2023-07-19"}
+{"_id":{"$oid":"64b85af3e7efd41b234b1438"},"query":{"api_ids":"BHS.IC.LGL.CRED.XQ,BHS.NE.GDI.STKB.CD","freq":"1Y","sort":"asc","missing-data":"REMOVE","start_date":"1990"},"date":"2023-07-19"}
+{"_id":{"$oid":"64b92f8784b6bde026d939d8"},"query":{"api_ids":"24,27,33,44","freq":"7D","sort":"asc","missing-data":"REMOVE","start_date":"1967/01/07"},"date":"2023-07-20"}
