@@ -40,7 +40,7 @@ def get_choices():
     return choices
 
 
-def fetch_region_codes():
+def fetch_codes():
     """
     Fetch all region codes
     """

@@ -18,7 +18,7 @@ def get_all_sub_lvls(level=None, codes=None):
     """
 
     if (level == agf.CNTRY):
-        return rgq.fetch_region_codes()
+        return rgq.fetch_codes()
 
     elif (level == agf.REGION):
         regs = []
@@ -57,7 +57,7 @@ def get_all_of_lvl(level):
         return [agf.US]
 
     if (level == agf.REGION):
-        return rgq.fetch_region_codes()
+        return rgq.fetch_codes()
 
     elif (level == agf.DIVISION):
         return get_all_sub_lvls(level=agf.REGION)

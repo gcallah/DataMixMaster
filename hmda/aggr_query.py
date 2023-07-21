@@ -124,7 +124,7 @@ def fetch_aggr_data(flds: list, states: list = None, nation: bool = False,
         nat_aggr.append({'name': agf.US, 'data': docs})
 
     if (region in ['True', 'true', True]):
-        for region in regq.fetch_region_codes():
+        for region in regq.fetch_codes():
             region_filter = {agf.REG_CODE: region}
             docs = dbc.select(db_nm=dbc.HMDA_DB, collect_nm=AGGR_COLLECTION,
                               filters=region_filter,
