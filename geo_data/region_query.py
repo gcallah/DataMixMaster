@@ -1,6 +1,6 @@
 """
-This is our interface to our msa data.
-We never expect our users to add or delete msa,
+This is our interface to our us region data.
+We never expect our users to add or delete regions,
 so we make no provisions for that.
 """
 import data.db_connect as dbc
@@ -49,7 +49,7 @@ def fetch_codes():
 
 
 """
-Right now add and del msa are only used by tests, and
+Right now add and del regions are only used by tests, and
 so don't need tests themselves.
 """
 TEST_REGION_CODE = 'GC'
@@ -75,8 +75,8 @@ def main():
     """
     Run this as a program to see the output formats!
     """
-    print("Interactive test of msa data module.")
-    print(f'{fetch_regions()=}')
+    print("Interactive test of us region data module.")
+    print(f'{get_choices()=}')
 
 
 if __name__ == '__main__':
