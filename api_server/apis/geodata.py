@@ -41,6 +41,10 @@ import geo_data.state_fields as staflds
 import geo_data.state_form as staform
 import geo_data.state_query as staqry
 
+import geo_data.un_region_fields as unregflds
+import geo_data.un_region_form as unregform
+import geo_data.un_region_query as unregqry
+
 from api_server.consts import (
     CENSUS_TRACTS,
     CHOICES,
@@ -60,6 +64,8 @@ from api_server.consts import (
     USREGIONS,
     USSTATE,
     USSTATES,
+    UNREGION,
+    UNREGIONS,
 )
 
 # in HTTP header:
@@ -545,3 +551,51 @@ class USStateRetrieve(Resource):
             return state
         else:
             raise wz.NotFound(f'No state found with {code=}')
+
+
+UNREGION_FIELDS = 'USRegion query fields'
+
+
+@api.route(f'/{UNREGION}/{FIELDS}')
+class UNRegionFields(Resource):
+    """
+    Get the UNRegion fields.
+    """
+    def get(self):
+        """
+        Get the UNRegion fields.
+        """
+        return {UNREGION_FIELDS: unregflds.get_flds()}
+
+
+UNREGION_FORM = 'USRegion query form'
+
+
+@api.route(f'/{UNREGION}/{FORM}')
+class UNRegionForm(Resource):
+    """
+    Get the form for querying the UNRegion data.
+    """
+    def get(self):
+        """
+        Get the form for querying the UNRegion data.
+        """
+        return {UNREGION_FORM: unregform.get_form()}
+
+
+@api.route(f'/{UNREGION}/{MAP}')
+class UNRegionMap(Resource):
+    """
+    This endpoint serves UNRegion data as a dict.
+    """
+
+    @api.response(HTTPStatus.OK, 'Success')
+    @api.response(HTTPStatus.NOT_FOUND, 'Data not found')
+    @api.doc(params=unregform.get_form_descr())
+    def get(self):
+        """
+        Returns USRegion data.
+        """
+        regs = unregqry.fetch_dict()
+        regs = fill_in_origin(request.headers.get(REQ_ORIGIN), regs)
+        return {UNREGIONS: regs}

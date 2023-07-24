@@ -53,6 +53,8 @@ USREGION = 'USRegion'
 USREGIONS = 'US Regions'
 USSTATE = 'USState'
 USSTATES = 'US States'
+UNREGION = 'UNRegion'
+UNREGIONS = 'UN Regions'
 
 USER = rpts.USER
 
