@@ -35,7 +35,9 @@ api = Namespace(USER_DATA, 'Data about our users.')
 
 EMAIL = 'email'
 FIRST_NAME = 'first_name'
+FIRST_TEMP = 'first_id'
 LAST_NAME = 'last_name'
+LAST_TEMP = 'last_id'
 NEW_RECIPS_KEY = 'New recipients'
 ORG = 'org'
 PASSWORD = 'password'
@@ -97,8 +99,18 @@ class SignUp(Resource):
         """
         args = request.json
         try:
-            auth_key = signup(args[EMAIL], args[PASSWORD], args[FIRST_NAME],
-                              args[LAST_NAME], args.get(ORG))
+            print(args)
+            print(type(args))
+            if (FIRST_NAME in args):
+                first = args[FIRST_NAME]
+            elif (FIRST_TEMP in args):
+                first = args[FIRST_TEMP]
+            if (LAST_NAME in args):
+                last = args[LAST_NAME]
+            elif (LAST_TEMP in args):
+                last = args[LAST_TEMP]
+            auth_key = signup(args[EMAIL], args[PASSWORD], first,
+                              last, args.get(ORG))
             return {AUTH_KEY: auth_key}
         except ValueError as e:
             raise wz.Conflict(f'Could not sign up user: {str(e)}')
