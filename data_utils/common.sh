@@ -1,4 +1,4 @@
-#!/bin/sh
+#!/bin/bash
 
 USER=gcallah
 CONNECT_STR="mongodb+srv://koukoumongo1.yud9b.mongodb.net/"
