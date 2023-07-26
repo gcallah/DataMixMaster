@@ -4,7 +4,7 @@ from common.form_filler import (
 )
 import common.fields as cflds
 
-UN_REGION = 'UN Region'
+UN_REGION = 'UNRegion'
 UN_REGION_NM = 'name'
 UN_REGION_CODE = 'name'
 

@@ -5,38 +5,52 @@ so we make no provisions for that.
 """
 import data.db_connect as dbc
 
-from geo_data.region_fields import (
-    DIV_LINK,
-    REGION_CODE,
-    REGION_NM,
+from geo_data.un_region_fields import (UN_REGION)
+from geo_data.un_subregion_fields import (
+    UN_SUB_REG_CODE,
+    UN_SUB_REG_NM,
 )
+
 
 SUCCESS = 0
 REGION_DOESNT_EXIST = -2
 
-REGION_DB = dbc.GEO_DB
-REGION_COLLECT = 'USRegions'
+SUB_REG_DB = dbc.GEO_DB
+SUB_REG_COLLECT = 'UNSubRegions'
 
 
-def fetch_regions():
+def fetch_map(region=None):
     """
     Fetch all regions: returns a list
     """
-    db_nm = dbc.setup_connection(REGION_DB)
-    return dbc.fetch_all(db_nm, REGION_COLLECT, no_id=True,
-                         sort=dbc.ASC, sort_fld=REGION_NM)
+    db_nm = dbc.setup_connection(SUB_REG_DB)
+    if region:
+        filters = {UN_REGION: region}
+    else:
+        filters = {}
+    return dbc.select(db_nm, SUB_REG_COLLECT, no_id=True, filters=filters,
+                      sort=dbc.ASC, sort_fld=UN_SUB_REG_NM)
+
+
+def fetch_list():
+    """
+    Fetch all regions: returns a list
+    """
+    db_nm = dbc.setup_connection(SUB_REG_DB)
+    return dbc.fetch_all(db_nm, SUB_REG_COLLECT, no_id=True,
+                         sort=dbc.ASC, sort_fld=UN_SUB_REG_NM)
 
 
 def fetch_dict():
-    regions = fetch_regions()
-    return dbc.list_to_dict(REGION_CODE, regions)
+    regions = fetch_list()
+    return dbc.list_to_dict(UN_SUB_REG_CODE, regions)
 
 
 def get_choices():
     choices = {}
     regs = fetch_dict()
     for reg in regs:
-        choices[reg] = regs[reg][REGION_NM]
+        choices[reg] = regs[reg][UN_SUB_REG_NM]
     return choices
 
 
@@ -47,28 +61,28 @@ so don't need tests themselves.
 TEST_REGION_CODE = 'GC'
 
 TEST_REGION = {
-    REGION_CODE: TEST_REGION_CODE,
-    REGION_NM: 'Gene Callahan Region',
-    DIV_LINK: '[Divisions]()',
+    UN_SUB_REG_CODE: TEST_REGION_CODE,
+    UN_SUB_REG_NM: 'Gene Callahan SubRegion',
+    UN_REGION: '[Region]()',
 }
 
 
 def add_reg(region_dict):
-    db_nm = dbc.setup_connection(REGION_DB)
-    return dbc.insert_doc(db_nm, REGION_COLLECT, region_dict)
+    db_nm = dbc.setup_connection(SUB_REG_DB)
+    return dbc.insert_doc(db_nm, SUB_REG_COLLECT, region_dict)
 
 
 def del_reg(reg_code):
-    db_nm = dbc.setup_connection(REGION_DB)
-    return dbc.del_one(db_nm, REGION_COLLECT, {REGION_CODE: reg_code})
+    db_nm = dbc.setup_connection(SUB_REG_DB)
+    return dbc.del_one(db_nm, SUB_REG_COLLECT, {UN_SUB_REG_CODE: reg_code})
 
 
 def main():
     """
     Run this as a program to see the output formats!
     """
-    print("Interactive test of msa data module.")
-    print(f'{fetch_regions()=}')
+    print("Interactive test of un subregion data module.")
+    print(f'{fetch_list()=}')
 
 
 if __name__ == '__main__':

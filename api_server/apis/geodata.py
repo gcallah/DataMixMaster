@@ -45,6 +45,10 @@ import geo_data.un_region_fields as unregflds
 import geo_data.un_region_form as unregform
 import geo_data.un_region_query as unregqry
 
+import geo_data.un_subregion_fields as unsregflds
+import geo_data.un_subregion_form as unsregform
+import geo_data.un_subregion_query as unsregqry
+
 from api_server.consts import (
     CENSUS_TRACTS,
     CHOICES,
@@ -66,6 +70,8 @@ from api_server.consts import (
     USSTATES,
     UNREGION,
     UNREGIONS,
+    UNSUBREGION,
+    UNSUBREGIONS
 )
 
 # in HTTP header:
@@ -553,7 +559,7 @@ class USStateRetrieve(Resource):
             raise wz.NotFound(f'No state found with {code=}')
 
 
-UNREGION_FIELDS = 'USRegion query fields'
+UNREGION_FIELDS = 'UNRegion query fields'
 
 
 @api.route(f'/{UNREGION}/{FIELDS}')
@@ -568,7 +574,7 @@ class UNRegionFields(Resource):
         return {UNREGION_FIELDS: unregflds.get_flds()}
 
 
-UNREGION_FORM = 'USRegion query form'
+UNREGION_FORM = 'UNRegion query form'
 
 
 @api.route(f'/{UNREGION}/{FORM}')
@@ -599,3 +605,56 @@ class UNRegionMap(Resource):
         regs = unregqry.fetch_dict()
         regs = fill_in_origin(request.headers.get(REQ_ORIGIN), regs)
         return {UNREGIONS: regs}
+
+
+UNSUBREGION_FIELDS = 'UN SubRegion query fields'
+
+
+@api.route(f'/{UNSUBREGION}/{FIELDS}')
+class UNSubRegionFields(Resource):
+    """
+    Get the UNSubRegion fields.
+    """
+    def get(self):
+        """
+        Get the UNSubRegion fields.
+        """
+        return {UNSUBREGION_FIELDS: unsregflds.get_flds()}
+
+
+UNSUBREGION_FORM = 'USRegion query form'
+
+
+@api.route(f'/{UNSUBREGION}/{FORM}')
+class UNSubRegionForm(Resource):
+    """
+    Get the form for querying the UNSubRegion data.
+    """
+    def get(self):
+        """
+        Get the form for querying the UNSubRegion data.
+        """
+        return {UNSUBREGION_FORM: unsregform.get_form()}
+
+
+@api.route(f'/{UNSUBREGION}/{MAP}')
+class UNSubRegionMap(Resource):
+    """
+    This endpoint serves UNRegion data as a dict.
+    """
+
+    @api.response(HTTPStatus.OK, 'Success')
+    @api.response(HTTPStatus.NOT_FOUND, 'Data not found')
+    @api.doc(params=unsregform.get_form_descr())
+    def get(self):
+        """
+        Returns USRegion data.
+        """
+
+        args = acmn.get_args_from_req(request)
+        print('!!!!!!!!!!!!!!!!!!!!!!')
+        print(args)
+        reg = args.get(unregflds.UN_REGION, None)
+        subregs = unsregqry.fetch_map(region=reg)
+        subregs = fill_in_origin(request.headers.get(REQ_ORIGIN), subregs)
+        return {UNSUBREGIONS: subregs}

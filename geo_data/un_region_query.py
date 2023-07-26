@@ -73,7 +73,7 @@ def main():
     Run this as a program to see the output formats!
     """
     print("Interactive test of un region data module.")
-    print(f'{fetch_dict()=}')
+    print(f'{fetch_list()=}')
 
 
 if __name__ == '__main__':

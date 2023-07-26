@@ -3,6 +3,8 @@ from common.form_filler import (
 )
 import common.fields as cflds
 
+from geo_data.un_region_fields import (UN_REGION)
+
 UN_SUB_REG_NM = 'name'
 UN_SUB_REG_CODE = 'code'
 
@@ -15,6 +17,10 @@ UN_SUB_REG_FIELDS = {
     UN_SUB_REG_NM: {
         DISP_NAME: 'Sub-region Name',
         DESCR: 'The name of the sub-region',
+    },
+    UN_REGION: {
+        DISP_NAME: 'Region name',
+        DESCR: "The name of the sub-region's region",
     },
 }
 
