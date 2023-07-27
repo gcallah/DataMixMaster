@@ -655,6 +655,6 @@ class UNSubRegionMap(Resource):
         print('!!!!!!!!!!!!!!!!!!!!!!')
         print(args)
         reg = args.get(unregflds.UN_REGION, None)
-        subregs = unsregqry.fetch_map(region=reg)
+        subregs = unsregqry.fetch_dict(region=reg)
         subregs = fill_in_origin(request.headers.get(REQ_ORIGIN), subregs)
         return {UNSUBREGIONS: subregs}

@@ -24,25 +24,27 @@ def fetch_map(region=None):
     Fetch all regions: returns a list
     """
     db_nm = dbc.setup_connection(SUB_REG_DB)
+    filters = {}
     if region:
         filters = {UN_REGION: region}
-    else:
-        filters = {}
     return dbc.select(db_nm, SUB_REG_COLLECT, no_id=True, filters=filters,
                       sort=dbc.ASC, sort_fld=UN_SUB_REG_NM)
 
 
-def fetch_list():
+def fetch_list(region=None):
     """
     Fetch all regions: returns a list
     """
     db_nm = dbc.setup_connection(SUB_REG_DB)
-    return dbc.fetch_all(db_nm, SUB_REG_COLLECT, no_id=True,
+    filters = {}
+    if region:
+        filters = {UN_REGION: region}
+    return dbc.select(db_nm, SUB_REG_COLLECT, no_id=True, filters=filters,
                          sort=dbc.ASC, sort_fld=UN_SUB_REG_NM)
 
 
-def fetch_dict():
-    regions = fetch_list()
+def fetch_dict(region):
+    regions = fetch_list(region)
     return dbc.list_to_dict(UN_SUB_REG_CODE, regions)
 
 
