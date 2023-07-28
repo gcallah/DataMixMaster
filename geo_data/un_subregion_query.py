@@ -1,6 +1,6 @@
 """
-This is our interface to our msa data.
-We never expect our users to add or delete msa,
+This is our interface to our UN Subregion data.
+We never expect our users to add or delete Subregions,
 so we make no provisions for that.
 """
 import data.db_connect as dbc
@@ -40,17 +40,17 @@ def fetch_list(region=None):
     if region:
         filters = {UN_REGION: region}
     return dbc.select(db_nm, SUB_REG_COLLECT, no_id=True, filters=filters,
-                         sort=dbc.ASC, sort_fld=UN_SUB_REG_NM)
+                      sort=dbc.ASC, sort_fld=UN_SUB_REG_NM)
 
 
-def fetch_dict(region):
+def fetch_dict(region=None):
     regions = fetch_list(region)
     return dbc.list_to_dict(UN_SUB_REG_CODE, regions)
 
 
-def get_choices():
+def get_choices(region=None):
     choices = {}
-    regs = fetch_dict()
+    regs = fetch_dict(region)
     for reg in regs:
         choices[reg] = regs[reg][UN_SUB_REG_NM]
     return choices
@@ -60,23 +60,23 @@ def get_choices():
 Right now add and del msa are only used by tests, and
 so don't need tests themselves.
 """
-TEST_REGION_CODE = 'GC'
+TEST_SUBREGION_CODE = 'GC'
 
-TEST_REGION = {
-    UN_SUB_REG_CODE: TEST_REGION_CODE,
+TEST_SUBREGION = {
+    UN_SUB_REG_CODE: TEST_SUBREGION_CODE,
     UN_SUB_REG_NM: 'Gene Callahan SubRegion',
     UN_REGION: '[Region]()',
 }
 
 
-def add_reg(region_dict):
+def add(subregion_dict):
     db_nm = dbc.setup_connection(SUB_REG_DB)
-    return dbc.insert_doc(db_nm, SUB_REG_COLLECT, region_dict)
+    return dbc.insert_doc(db_nm, SUB_REG_COLLECT, subregion_dict)
 
 
-def del_reg(reg_code):
+def delete(subreg_code):
     db_nm = dbc.setup_connection(SUB_REG_DB)
-    return dbc.del_one(db_nm, SUB_REG_COLLECT, {UN_SUB_REG_CODE: reg_code})
+    return dbc.del_one(db_nm, SUB_REG_COLLECT, {UN_SUB_REG_CODE: subreg_code})
 
 
 def main():

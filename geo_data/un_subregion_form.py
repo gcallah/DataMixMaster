@@ -11,7 +11,7 @@ import geo_data.un_region_query as unrgqry
 SUB_REGION_FORM_FLDS = [
     {
         ff.FLD_NM: unrgflds.UN_REGION,
-        ff.QSTN: 'US Region:',
+        ff.QSTN: 'UN Region:',
         ff.CHOICES: unrgqry.get_choices(),
         ff.PARAM_TYPE: ff.QUERY_STR,
         ff.DEFAULT: ff.ALL,
