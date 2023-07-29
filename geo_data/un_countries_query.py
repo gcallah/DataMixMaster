@@ -43,7 +43,7 @@ def fetch_list(subregion=None):
                       sort=dbc.ASC, sort_fld=UN_COUNTRY_NM)
 
 
-def fetch_dict(subregion):
+def fetch_dict(subregion=None):
     subregions = fetch_list(subregion)
     return dbc.list_to_dict(UN_COUNTRY_CODE, subregions)
 
@@ -62,19 +62,19 @@ so don't need tests themselves.
 """
 TEST_COUNTRY_CODE = 'GC'
 
-TEST_REGION = {
+TEST_COUNTRY = {
     UN_COUNTRY_CODE: TEST_COUNTRY_CODE,
     UN_COUNTRY_NM: 'Gene Callahan Country',
     UN_SUBREGION: '[SubRegion]()',
 }
 
 
-def add_country(country_dict):
+def add(country_dict):
     db_nm = dbc.setup_connection(COUNTRY_DB)
     return dbc.insert_doc(db_nm, COUNTRY_COLLECT, country_dict)
 
 
-def del_reg(country_code):
+def delete(country_code):
     db_nm = dbc.setup_connection(COUNTRY_DB)
     return dbc.del_one(db_nm, COUNTRY_COLLECT, {UN_COUNTRY_CODE: country_code})
 

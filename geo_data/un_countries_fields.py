@@ -13,6 +13,10 @@ NET_MIGRANTS = 'net_migrants'
 POP_2020 = 'pop2020'
 POP_DENS = 'pop_density'
 
+UN_COUNTRY_DISP_NM = 'Country Name'
+TEST_FLD_NM = UN_COUNTRY_NM
+TEST_FLD_DISP_NM = UN_COUNTRY_DISP_NM
+
 UN_COUNTRY_FIELDS = {
     UN_COUNTRY_CODE: {
         DISP_NAME: 'Country Code',
@@ -20,7 +24,7 @@ UN_COUNTRY_FIELDS = {
         cflds.IS_KEY_FLD: 1,
     },
     UN_COUNTRY_NM: {
-        DISP_NAME: 'Country Name',
+        DISP_NAME: UN_COUNTRY_DISP_NM,
         DESCR: 'The name of the country',
     },
     UN_SUB_REG_NM: {
