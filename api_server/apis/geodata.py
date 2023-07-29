@@ -49,6 +49,10 @@ import geo_data.un_subregion_fields as unsregflds
 import geo_data.un_subregion_form as unsregform
 import geo_data.un_subregion_query as unsregqry
 
+import geo_data.un_countries_fields as uncntrflds
+import geo_data.un_countries_form as uncntrform
+import geo_data.un_countries_query as uncntrqry
+
 from api_server.consts import (
     CENSUS_TRACTS,
     CHOICES,
@@ -71,7 +75,9 @@ from api_server.consts import (
     UNREGION,
     UNREGIONS,
     UNSUBREGION,
-    UNSUBREGIONS
+    UNSUBREGIONS,
+    UNCOUNTRY,
+    UNCOUNTRIES,
 )
 
 # in HTTP header:
@@ -600,7 +606,7 @@ class UNRegionMap(Resource):
     @api.doc(params=unregform.get_form_descr())
     def get(self):
         """
-        Returns USRegion data.
+        Returns UNRegion data.
         """
         regs = unregqry.fetch_dict()
         regs = fill_in_origin(request.headers.get(REQ_ORIGIN), regs)
@@ -622,7 +628,7 @@ class UNSubRegionFields(Resource):
         return {UNSUBREGION_FIELDS: unsregflds.get_flds()}
 
 
-UNSUBREGION_FORM = 'USRegion query form'
+UNSUBREGION_FORM = 'UNSubRegion query form'
 
 
 @api.route(f'/{UNSUBREGION}/{FORM}')
@@ -640,7 +646,7 @@ class UNSubRegionForm(Resource):
 @api.route(f'/{UNSUBREGION}/{MAP}')
 class UNSubRegionMap(Resource):
     """
-    This endpoint serves UNRegion data as a dict.
+    This endpoint serves UNSubRegion data as a dict.
     """
 
     @api.response(HTTPStatus.OK, 'Success')
@@ -648,13 +654,62 @@ class UNSubRegionMap(Resource):
     @api.doc(params=unsregform.get_form_descr())
     def get(self):
         """
-        Returns USRegion data.
+        Returns UNSubRegion data.
         """
 
         args = acmn.get_args_from_req(request)
-        print('!!!!!!!!!!!!!!!!!!!!!!')
-        print(args)
         reg = args.get(unregflds.UN_REGION, None)
         subregs = unsregqry.fetch_dict(region=reg)
         subregs = fill_in_origin(request.headers.get(REQ_ORIGIN), subregs)
         return {UNSUBREGIONS: subregs}
+
+
+UNCOUNTRY_FIELDS = 'UN Country query fields'
+
+
+@api.route(f'/{UNCOUNTRY}/{FIELDS}')
+class UNCountryFields(Resource):
+    """
+    Get the UNCountry fields.
+    """
+    def get(self):
+        """
+        Get the UNCountry fields.
+        """
+        return {UNCOUNTRY_FIELDS: uncntrflds.get_flds()}
+
+
+UNCOUNTRY_FORM = 'UNCountry query form'
+
+
+@api.route(f'/{UNCOUNTRY}/{FORM}')
+class UNCountryForm(Resource):
+    """
+    Get the form for querying the UNCountry data.
+    """
+    def get(self):
+        """
+        Get the form for querying the UNCountry data.
+        """
+        return {UNCOUNTRY_FORM: uncntrform.get_form()}
+
+
+@api.route(f'/{UNCOUNTRY}/{MAP}')
+class UNCountryMap(Resource):
+    """
+    This endpoint serves UNCountry data as a dict.
+    """
+
+    @api.response(HTTPStatus.OK, 'Success')
+    @api.response(HTTPStatus.NOT_FOUND, 'Data not found')
+    @api.doc(params=uncntrform.get_form_descr())
+    def get(self):
+        """
+        Returns UNCountry data.
+        """
+
+        args = acmn.get_args_from_req(request)
+        subreg = args.get(unsregflds.UN_SUBREGION, None)
+        countries = uncntrqry.fetch_dict(subregion=subreg)
+        countries = fill_in_origin(request.headers.get(REQ_ORIGIN), countries)
+        return {UNCOUNTRIES: countries}
