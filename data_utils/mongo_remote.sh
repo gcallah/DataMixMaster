@@ -1,4 +1,4 @@
-#!/bin/sh
+#!/bin/bash
 
 . $KOUKOU_HOME/data_utils/common.sh
 

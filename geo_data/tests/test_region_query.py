@@ -13,8 +13,8 @@ def temp_reg():
     rqry.delete(rqry.TEST_REGION_CODE)
 
 
-def test_fetch_region_codes(temp_reg):
-    codes = rqry.fetch_region_codes()
+def test_fetch_codes(temp_reg):
+    codes = rqry.fetch_codes()
     assert isinstance(codes, list)
     assert rqry.TEST_REGION_CODE in codes
 

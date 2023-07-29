@@ -26,6 +26,7 @@ from api_server.consts import (
     HMDA_ACCESS_TOKEN,
     HMDA_DATA,
     LIST,
+    MAP,
     STATE,
 )
 from api_server.utils import split_list
@@ -104,6 +105,37 @@ class HMDAAggrList(Resource):
                                region=args.get(aqf.REGIONAL, False),
                                division=args.get(aqf.DIVISIONAL, False),
                                states=args.get(aqf.STATES, []))
+
+        if aggrs is None:
+            raise wz.NotFound('No data for this query.')
+        return {MORT_AGGRS: aggrs}
+
+
+@api.route(f'/{AGGR}/{MAP}')
+class HMDAAggrMap(Resource):
+    """
+    This endpoint returns mortgage aggregates for some fields,
+    for some regions, formatted in a list of dictionaries.
+    """
+    params = aqf.get_form_descr()
+    params = add_access_token(params)
+
+    @api.response(HTTPStatus.OK, 'Success')
+    @api.response(HTTPStatus.NOT_FOUND, 'State not found')
+    @api.doc(params=params)
+    def get(self):
+        """
+        Returns aggregate loan data as a list of dictionaries.
+        """
+        args = acmn.get_args_from_req(request)
+        split_list(args, aqf.FIELDS)
+        split_list(args, aqf.STATES)
+        args = access_control(args)
+        aggrs = aq.fetch_aggr_data(args.get(aqf.FIELDS, []),
+                                   nation=args.get(aqf.NATIONAL, False),
+                                   region=args.get(aqf.REGIONAL, False),
+                                   division=args.get(aqf.DIVISIONAL, False),
+                                   states=args.get(aqf.STATES, []))
 
         if aggrs is None:
             raise wz.NotFound('No data for this query.')

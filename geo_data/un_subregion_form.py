@@ -1,27 +1,38 @@
 """
-This module provides the HMDA state query form.
+This module provides the UN Sub region query form.
 """
 
 import common.form_filler as ff
 
+import geo_data.un_region_fields as unrgflds
+import geo_data.un_region_query as unrgqry
+
 # Nothing to pick here!
-REGION_FORM_FLDS = [
+SUB_REGION_FORM_FLDS = [
+    {
+        ff.FLD_NM: unrgflds.UN_REGION,
+        ff.QSTN: 'UN Region:',
+        ff.CHOICES: unrgqry.get_choices(),
+        ff.PARAM_TYPE: ff.QUERY_STR,
+        ff.DEFAULT: ff.ALL,
+        ff.OPT: True,
+    }
 ]
 
 
 def get_form() -> list:
-    return REGION_FORM_FLDS
+    return SUB_REGION_FORM_FLDS
 
 
 def get_form_descr():
     """
     For Swagger!
     """
-    return ff.get_form_descr(REGION_FORM_FLDS)
+    return ff.get_form_descr(SUB_REGION_FORM_FLDS)
 
 
 def get_fld_names() -> list:
-    return ff.get_fld_names(REGION_FORM_FLDS)
+    return ff.get_fld_names(SUB_REGION_FORM_FLDS)
 
 
 def main():

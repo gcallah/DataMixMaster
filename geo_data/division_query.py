@@ -38,6 +38,14 @@ def fetch_dict(region=None):
     return dbc.list_to_dict(DIV_CODE, divs)
 
 
+def fetch_codes():
+    """
+    Fetch all division codes
+    """
+    choices = fetch_dict()
+    return list(choices.keys())
+
+
 def fetch_by_code(code: str) -> dict:
     db_nm = dbc.setup_connection(DIV_DB)
     div = dbc.fetch_one(db_nm, DIV_COLLECT, no_id=True,

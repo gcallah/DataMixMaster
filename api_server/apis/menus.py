@@ -27,6 +27,12 @@ from api_server.consts import (
     USREGIONS,
     USSTATE,
     USSTATES,
+    UNREGION,
+    UNREGIONS,
+    UNSUBREGION,
+    UNSUBREGIONS,
+    UNCOUNTRY,
+    UNCOUNTRIES,
 )
 
 api = Namespace(MENUS, 'Serving various menus info.')
@@ -76,6 +82,9 @@ DIVISION_BASE = f'/{GEO_DATA}/{USDIVISION}'
 MSA_BASE = f'/{GEO_DATA}/{MSA}'
 REGION_BASE = f'/{GEO_DATA}/{USREGION}'
 STATE_BASE = f'/{GEO_DATA}/{USSTATE}'
+UN_REGION_BASE = f'/{GEO_DATA}/{UNREGION}'
+UN_SUBREGION_BASE = f'/{GEO_DATA}/{UNSUBREGION}'
+UN_COUNTRY_BASE = f'/{GEO_DATA}/{UNCOUNTRY}'
 
 GEO_ITEMS = [
     {
@@ -116,6 +125,21 @@ GEO_ITEMS = [
     {
         URL: STATE_BASE,
         KEY: USSTATES,
+        RETURN: MAP,
+    },
+    {
+        URL: UN_REGION_BASE,
+        KEY: UNREGIONS,
+        RETURN: MAP,
+    },
+    {
+        URL: UN_SUBREGION_BASE,
+        KEY: UNSUBREGIONS,
+        RETURN: MAP,
+    },
+    {
+        URL: UN_COUNTRY_BASE,
+        KEY: UNCOUNTRIES,
         RETURN: MAP,
     },
 ]

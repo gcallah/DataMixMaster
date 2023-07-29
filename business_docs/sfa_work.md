@@ -140,3 +140,17 @@
 ### Aman
 
 
+## June 14 - July 21:
+
+### Gene
+
+
+
+### Kris
+- Added new fields/form/query format for HMDA data
+- Began implementation of UN Regions/Subregions/countries geo data
+
+### Sam
+
+
+### Aman
