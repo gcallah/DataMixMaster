@@ -59,7 +59,7 @@
 {"_id":{"$oid":"639bbcac8973563e044d38f9"},"API_ID":"AFG.PV.EST","fetches":1,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"639bbcb16edc1ece2c4d3904"},"API_ID":"IRLTLT01ATM156N","fetches":1,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"639bbcb68973563e044d38fa"},"API_ID":"AFG.IP.PAT.RESD","fetches":1,"errors":0,"consec_errors":0}
-{"_id":{"$oid":"639bbe2d8973563e044d38fb"},"API_ID":"HDTGPDUSQ163N","fetches":54,"errors":0,"consec_errors":0}
+{"_id":{"$oid":"639bbe2d8973563e044d38fb"},"API_ID":"HDTGPDUSQ163N","fetches":55,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"639bbe2e8973563e044d38fc"},"API_ID":"123","fetches":1,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"639bc07e8973563e044d38fd"},"API_ID":"CHN.NE.GDI.STKB.CD","fetches":2,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"639dfa620150143c9060119d"},"API_ID":"RECPROUSM156N","fetches":8,"errors":0,"consec_errors":0}
@@ -544,10 +544,10 @@
 {"_id":{"$oid":"6494a7243e571176e1923e34"},"API_ID":"B1448C1A027NBEA","fetches":1,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"6495a263c5fc83a43115b450"},"API_ID":"LNS14000006","fetches":1,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"6496f916f15fcbaa0da440f1"},"API_ID":"HMDA_LTV_AVG_TX","fetches":1,"errors":0,"consec_errors":0}
-{"_id":{"$oid":"64971ed1f15fcbaa0da440f5"},"API_ID":"PCU334111334111","fetches":50,"errors":0,"consec_errors":0}
-{"_id":{"$oid":"64971ed1f15fcbaa0da440f6"},"API_ID":"57","fetches":50,"errors":0,"consec_errors":0}
-{"_id":{"$oid":"64971ed2f15fcbaa0da440f7"},"API_ID":"A679RC1Q027SBEA","fetches":51,"errors":0,"consec_errors":0}
-{"_id":{"$oid":"64971ed3f15fcbaa0da440f8"},"API_ID":"WPU115","fetches":50,"errors":0,"consec_errors":0}
+{"_id":{"$oid":"64971ed1f15fcbaa0da440f5"},"API_ID":"PCU334111334111","fetches":51,"errors":0,"consec_errors":0}
+{"_id":{"$oid":"64971ed1f15fcbaa0da440f6"},"API_ID":"57","fetches":51,"errors":0,"consec_errors":0}
+{"_id":{"$oid":"64971ed2f15fcbaa0da440f7"},"API_ID":"A679RC1Q027SBEA","fetches":52,"errors":0,"consec_errors":0}
+{"_id":{"$oid":"64971ed3f15fcbaa0da440f8"},"API_ID":"WPU115","fetches":51,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"649d8a7874d7247734a9ca55"},"API_ID":"EXHOSLUSM495S","fetches":1,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"649db52d74d7247734a9ca57"},"API_ID":"IntrinioMRK","fetches":1,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"649db8f2bfe005cfbda74392"},"API_ID":"HMDA_LAMT_MED_AL","fetches":1,"errors":0,"consec_errors":0}
