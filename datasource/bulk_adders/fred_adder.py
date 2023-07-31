@@ -22,6 +22,10 @@ from common.api_consts import (  # noqa F401
     UNITS
 )
 
+from common.constants import (  # noqa F401
+    START_DATE,
+)
+
 from data.domain import (  # noqa F401
     AVERAGE,
     CUMULATIVE,
@@ -33,6 +37,7 @@ from data.freq import (  # noqa F401
     ANNUALLY,
     MONTHLY,
     QUARTERLY,
+    WEEKLY,
 )
 
 import geo_data.country_query as cqry
@@ -46,9 +51,6 @@ PASS_PHRASE = dadd.PASS_PHRASE
 source = dadd.FRED
 STATES = 'states'
 COUNTRIES = 'countries'
-
-country_info = cqry.get_choices()
-state_info = sqry.get_choices()
 
 countries = [
     # 'CHN',
@@ -116,26 +118,33 @@ countries = [
 ds_info = {
     PASS_PHRASE: os.environ['DS_ADDER_KEY'],
     CREATOR: source,
-    NAME: 'Resident Population',
-    DESCR: 'Data for "Resident Population" from 1900 to present are estimates '
-           + 'as of July 1',
-    CITE: 'U.S. Census Bureau, Resident Population, retrieved from FRED',
-    UNITS: 'Thousands of Persons, Not Seasonally Adjusted',
-    CAT_CODE: 'DEMOG',
-    # CAT_CODE2: 'MACRO',
-    STYPE: ANNUALLY,
-    DOMAIN: CUMULATIVE,
+    NAME: 'Continued Claims (Insured Unemployment)',
+    DESCR: """Continued claims, also referred to as insured unemployment, is \
+    the number of people who have already filed an initial claim and who have \
+    experienced a week of unemployment and then filed a continued claim to \
+    claim benefits for that week of unemployment. Continued claims data are \
+    based on the week of unemployment, not the week when the \
+    initial claim was filed.""",
+    CITE: 'U.S. Employment and Training Administration, Continued Claims '
+          + '(Insured Unemployment) in Delaware [DECCLAIMS], '
+          + 'retrieved from FRED',
+    UNITS: 'Number, Not Seasonally Adjusted',
+    CAT_CODE: 'LABUS',
+    CAT_CODE2: 'MACRO',
+    STYPE: WEEKLY,
+    DOMAIN: TOTAL,
+    START_DATE: '1985',
 }
 # FRED series typically have some code either before or after the geo code;
 # but generally not both. So one of these will often be blank.
-SERIES_PRE = ''
-SERIES_POST = 'POP'
+SERIES_PRE = 'SMU'
+SERIES_POST = '000000500000003'
 
 
-def find_country(code3):
-    for country in country_info:
+def find_country(countries, code3):
+    for country in countries:
         if country == code3:
-            return country_info[country]
+            return countries[country]
 
 
 def add_to_db(dsrc_info):
@@ -152,7 +161,7 @@ def add_to_db(dsrc_info):
 
 def add_countries(countries: dict):
     for code3 in countries:
-        country = find_country(code3)
+        country = find_country(countries, code3)
         if country:
             this_ds = ds_info.copy()
             # if we're dealing with employment data:
@@ -167,16 +176,19 @@ def add_countries(countries: dict):
             add_to_db(this_ds)
 
 
-def add_states(states):
+def add_states(states, by_fips=False):
     for code in states:
         this_ds = ds_info.copy()
         state_nm = states[code]
         this_ds[NAME] = f'{state_nm}: {ds_info[NAME]}'
         this_ds[COUNTRY] = 'USA'
-        this_ds[STATE_CODE] = code
+        if by_fips:
+            this_ds[STATE_CODE] = sqry.get_code_by_fips(code)
+        else:
+            this_ds[STATE_CODE] = code
         this_ds[SERIES_ID] = (SERIES_PRE + code + SERIES_POST)
         print(f'{this_ds=}')
-        add_to_db(this_ds)
+        # add_to_db(this_ds)
 
 
 USAGE = f'USAGE: fred_adder.py [{STATES} | {COUNTRIES}]'
@@ -187,10 +199,17 @@ def main():
         print(USAGE)
         exit(1)
     load_region = sys.argv[1]
+    by_fips = False
+    if len(sys.argv) > 2:
+        by_fips = sys.argv[2]
     if load_region == COUNTRIES:
-        add_countries(countries)
+        add_countries(cqry.get_choices())
     elif load_region == STATES:
-        add_states(state_info)
+        if by_fips:
+            state_info = sqry.get_choices_by_fips()
+        else:
+            state_info = sqry.get_choices()
+        add_states(state_info, by_fips=by_fips)
     else:
         print(USAGE)
         exit(1)

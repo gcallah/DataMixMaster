@@ -18,3 +18,10 @@ def fetch_by_fld_val(fld_nm: str,
             if val == rec.get(fld_nm, None):
                 recs_by_fld[key] = rec
     return recs_by_fld
+
+
+def get_choices(recs: list, key_nm: str, val_nm: str):
+    choices = {}
+    for rec in recs:
+        choices[rec[key_nm]] = rec[val_nm]
+    return choices

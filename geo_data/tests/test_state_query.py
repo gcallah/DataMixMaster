@@ -19,6 +19,22 @@ def temp_state():
     sqry.delete(sqry.TEST_STATE_CODE)
 
 
+def test_get_choices_by_fips(temp_state):
+    choices = sqry.get_choices_by_fips()
+    assert isinstance(choices, dict)
+    assert sqry.TEST_FIPS in choices
+
+
+def test_get_state_code_by_fips(temp_state):
+    code = sqry.get_state_code_by_fips(sqry.TEST_FIPS)
+    assert code == sqry.TEST_STATE_CODE
+
+
+def test_get_state_code_by_bad_fips(temp_state):
+    code = sqry.get_state_code_by_fips('Not a valid FIPS!')
+    assert code is None
+
+
 def test_get_fips(temp_state):
     fips = sqry.get_fips()
     assert isinstance(fips, list)

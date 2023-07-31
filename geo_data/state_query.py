@@ -27,11 +27,12 @@ STATE_COLLECT = 'USStates'
 TEST_DIV = 'OLIVIA'
 TEST_STATE_CODE = 'XY'
 TEST_STATE_NM = 'Xanadu'
+TEST_FIPS = '99'
 
 TEST_STATE = {
     STATE_CODE: TEST_STATE_CODE,
     STATE_NM: TEST_STATE_NM,
-    FIPS: '99',
+    FIPS: TEST_FIPS,
     DIVISION: TEST_DIV,
     COUNTY_LINK: '[Some link](https://somewhere.com)'
 }
@@ -100,11 +101,23 @@ def get_fips():
 def get_choices() -> dict:
     global choices
     if not choices:
-        choices = {}
-        states = fetch_list()
-        for state in states:
-            choices[state[STATE_CODE]] = state[STATE_NM]
+        choices = cach.get_choices(fetch_list(), STATE_CODE, STATE_NM)
     return deepcopy(choices)
+
+
+def get_choices_by_fips() -> dict:
+    """
+    Don't need to cache this: only used in bulk adder.
+    """
+    return cach.get_choices(fetch_list(), FIPS, STATE_NM)
+
+
+def get_state_code_by_fips(fips):
+    states = fetch_dict()
+    for code in states:
+        if states[code][FIPS] == fips:
+            return code
+    return None
 
 
 def get_state_nm(code):
@@ -158,7 +171,7 @@ def main():
     # print('\n***************\n')
     # print(f'{fetch_codes(div="NEWENG")=}')
     print('\n***************\n')
-    print(f'{fetch_by_div("NEWENG")=}')
+    print(f'{get_choices_by_fips()=}')
 
 
 if __name__ == '__main__':

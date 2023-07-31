@@ -1,4 +1,3 @@
-
 """
 Test module for our caching functions.
 """
@@ -37,3 +36,15 @@ def test_fetch_by_fld_val_list():
                                 test_membership=True)
     assert 'key1' in res
     assert 'key2' not in res
+
+
+TEST_LIST = [
+    {'key_nm': 'key1', 'val_nm': 'val1'},
+    {'key_nm': 'key2', 'val_nm': 'val2'},
+]
+
+
+def test_get_choices():
+    choices = cach.get_choices(TEST_LIST, 'key_nm', 'val_nm')
+    assert 'key1' in choices
+    assert 'key2' in choices
