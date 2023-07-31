@@ -240,11 +240,8 @@ ds_info = {
     CREATOR: source,
     'indicator': 'TM.VAL.INSF.ZS.WT',
     NAME: 'Insurance and financial services (% of commercial service imports)',
-    DESCR: """Insurance and financial services cover freight insurance on goods \
-    imported and other direct insurance such as life insurance; financial \
-    intermediation services such as commissions, foreign exchange transactions, \
-    and brokerage services; and auxiliary services such as financial market \
-    operational and regulatory services.""",
+    DESCR: """Insurance and financial services cover \
+and regulatory services.""",
     CITE: 'World Bank Data Catalog',
     SOURCE: 'The World Bank',
     CAT_CODE: 'INSUR',

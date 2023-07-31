@@ -120,11 +120,7 @@ ds_info = {
     CREATOR: source,
     NAME: 'Continued Claims (Insured Unemployment)',
     DESCR: """Continued claims, also referred to as insured unemployment, is \
-    the number of people who have already filed an initial claim and who have \
-    experienced a week of unemployment and then filed a continued claim to \
-    claim benefits for that week of unemployment. Continued claims data are \
-    based on the week of unemployment, not the week when the \
-    initial claim was filed.""",
+initial claim was filed.""",
     CITE: 'U.S. Employment and Training Administration, Continued Claims '
           + '(Insured Unemployment) in Delaware [DECCLAIMS], '
           + 'retrieved from FRED',
@@ -183,7 +179,7 @@ def add_states(states, by_fips=False):
         this_ds[NAME] = f'{state_nm}: {ds_info[NAME]}'
         this_ds[COUNTRY] = 'USA'
         if by_fips:
-            this_ds[STATE_CODE] = sqry.get_code_by_fips(code)
+            this_ds[STATE_CODE] = sqry.get_state_code_by_fips(code)
         else:
             this_ds[STATE_CODE] = code
         this_ds[SERIES_ID] = (SERIES_PRE + code + SERIES_POST)
