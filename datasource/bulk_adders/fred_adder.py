@@ -118,18 +118,18 @@ countries = [
 ds_info = {
     PASS_PHRASE: os.environ['DS_ADDER_KEY'],
     CREATOR: source,
-    NAME: 'Continued Claims (Insured Unemployment)',
-    DESCR: """Continued claims, also referred to as insured unemployment, is \
-initial claim was filed.""",
-    CITE: 'U.S. Employment and Training Administration, Continued Claims '
-          + '(Insured Unemployment) in Delaware [DECCLAIMS], '
-          + 'retrieved from FRED',
-    UNITS: 'Number, Not Seasonally Adjusted',
+    NAME: 'Average Hourly Earnings of All Private Employees',
+    DESCR: '',
+    CITE: 'U.S. Bureau of Labor Statistics and Federal '
+          + 'Reserve Bank of St. Louis, Average Hourly '
+          + 'Earnings of All Employees: Total Private  '
+          + 'in Maine [SMU23000000500000003], retrieved from FRED',
+    UNITS: 'Dollars per Hour, Not Seasonally Adjusted',
     CAT_CODE: 'LABUS',
-    CAT_CODE2: 'MACRO',
+    # CAT_CODE2: 'MACRO',
     STYPE: WEEKLY,
     DOMAIN: TOTAL,
-    START_DATE: '1985',
+    START_DATE: '2007',
 }
 # FRED series typically have some code either before or after the geo code;
 # but generally not both. So one of these will often be blank.

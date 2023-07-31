@@ -179,7 +179,7 @@ def get_range_choice(flds: dict, fld_nm: str, choice):
     if is_range_fld(flds, fld_nm):
         ranges = list(get_choices(flds, fld_nm).keys())
         for curr_range in ranges:
-            if type(choice) == str:
+            if isinstance(choice, str):
                 return None
             if (
                 choice >= get_low_val(flds, fld_nm, curr_range)
