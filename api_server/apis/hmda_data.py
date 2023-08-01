@@ -130,11 +130,13 @@ class HMDAAggrMap(Resource):
         args = acmn.get_args_from_req(request)
         split_list(args, aqf.FIELDS)
         split_list(args, aqf.STATES)
+        split_list(args, aqf.REGIONAL)
+        split_list(args, aqf.DIVISIONAL)
         args = access_control(args)
         aggrs = aq.fetch_aggr_data(args.get(aqf.FIELDS, []),
                                    nation=args.get(aqf.NATIONAL, False),
-                                   region=args.get(aqf.REGIONAL, False),
-                                   division=args.get(aqf.DIVISIONAL, False),
+                                   regions=args.get(aqf.REGIONAL, []),
+                                   divisions=args.get(aqf.DIVISIONAL, []),
                                    states=args.get(aqf.STATES, []))
 
         if aggrs is None:

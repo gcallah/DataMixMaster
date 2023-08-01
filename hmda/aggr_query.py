@@ -89,51 +89,62 @@ def get_geo_group_docs(group, group_code, proj_flds):
     return group_docs
 
 
-def fetch_geo_group_docs(check, sub_groups, code, proj_flds, naming_func):
+def fetch_geo_group_docs(sub_groups, code, proj_flds, naming_func):
     """
     Creates the geo_group dictionary that contains its name, as well as its
     list of dictionaries of values. Each dictionary represents a single year.
     """
     aggr = []
-    if (check in ['True', 'true', True]):
-        for sub_group in sub_groups:
-            fltr = {code: sub_group}
-            docs = dbc.select(db_nm=dbc.HMDA_DB, collect_nm=AGGR_COLLECTION,
-                              filters=fltr, proj=proj_flds, no_id=True)
-            name = naming_func(sub_group)
-            aggr.append({'name': name, 'data': docs})
+    for sub_group in sub_groups:
+        fltr = {code: sub_group}
+        docs = dbc.select(db_nm=dbc.HMDA_DB, collect_nm=AGGR_COLLECTION,
+                          filters=fltr, proj=proj_flds, no_id=True)
+        name = naming_func(sub_group)
+        aggr.append({'name': name, 'data': docs})
 
     return aggr
 
 
 def fetch_aggr_data(flds: list, states: list = None, nation: bool = False,
-                    region: bool = False, division: bool = False) -> list:
+                    regions: list = None, divisions: list = None) -> list:
     """
     Updating the aggregate format to match the form/field/data format of
     geo data
     """
     dbc.connectDB()
 
+    temp_def = 'default'
+
+    if temp_def in regions:
+        regions.remove(temp_def)
+    if temp_def in divisions:
+        divisions.remove(temp_def)
+    if temp_def in states:
+        states.remove(temp_def)
+
     proj_flds = [fldsd.YEAR]
     for field in flds:
         proj_flds.extend(fldsi.get_all_col_hdr(field))
 
-    state_check = (states is not None and len(states) > 0)
     def state_naming(st): return st
-    state_aggr = fetch_geo_group_docs(state_check, states, fldsd.STATE,
+    state_aggr = fetch_geo_group_docs(states, fldsd.STATE,
                                       proj_flds, state_naming)
 
+    nations = []
+    if nation in [True, 'true']:
+        nations = [agf.US]
+
     def nat_naming(x): return agf.US
-    nat_aggr = fetch_geo_group_docs(nation, [agf.US],  fldsd.COUNTRY,
-                                    proj_flds, nat_naming)
+    nat_aggr = fetch_geo_group_docs(nations, fldsd.COUNTRY, proj_flds,
+                                    nat_naming)
 
     def reg_naming(reg): return regq.get_choices()[reg] + ' ' + agf.REG_DISP
-    reg_aggr = fetch_geo_group_docs(region, regq.fetch_codes(),
-                                    agf.REG_CODE, proj_flds, reg_naming)
+    reg_aggr = fetch_geo_group_docs(regions, agf.REG_CODE,
+                                    proj_flds, reg_naming)
 
     def div_naming(div): return divq.get_choices()[div] + ' ' + agf.DIV_DISP
-    div_aggr = fetch_geo_group_docs(division, divq.fetch_codes(),
-                                    agf.DIV_CODE, proj_flds, div_naming)
+    div_aggr = fetch_geo_group_docs(divisions, agf.DIV_CODE,
+                                    proj_flds, div_naming)
 
     aggregates = nat_aggr + reg_aggr + div_aggr + state_aggr
     return aggregates

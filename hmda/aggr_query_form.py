@@ -4,9 +4,11 @@ This class provides the HMDA aggregate query form.
 
 import common.form_filler as ff
 
-import hmda.state_query_form as sqf
+import geo_data.division_query as divqry
+import geo_data.region_query as regqry
 
 import hmda.flds_descrs as fldsd
+import hmda.state_query_form as sqf
 
 # guide number for front end forms:
 NAME_LEN = 80
@@ -48,15 +50,21 @@ AGGR_FORM_FLDS = [
     },
     {
         ff.FLD_NM: REGIONAL,
-        ff.QSTN: 'Do you want to include regional aggregates?',
-        ff.CHOICES: ff.BOOL_CHOICES,
+        ff.QSTN: 'Which regional aggregates do you want to include?',
+        ff.CHOICES: regqry.get_choices(),
+        ff.MULTI: True,  # user can pick more than one state!
         ff.PARAM_TYPE: ff.QUERY_STR,
+        ff.DEFAULT: ff.ALL,
+        ff.OPT: True,
     },
     {
         ff.FLD_NM: DIVISIONAL,
-        ff.QSTN: 'Do you want to include divisional aggregates?',
-        ff.CHOICES: ff.BOOL_CHOICES,
+        ff.QSTN: 'Which divisional aggregates do you want to include?',
+        ff.CHOICES: divqry.get_choices(),
+        ff.MULTI: True,  # user can pick more than one state!
         ff.PARAM_TYPE: ff.QUERY_STR,
+        ff.DEFAULT: ff.ALL,
+        ff.OPT: True,
     },
     {
         ff.FLD_NM: STATES,
