@@ -1024,3 +1024,11 @@
 {"_id":{"$oid":"64c563d283c47ab79d1c1469"},"query":{"api_ids":"ARE.FB.AST.NPER.ZS,ARG.FB.AST.NPER.ZS","freq":"1Y","sort":"asc","missing-data":"REMOVE","start_date":"2013"},"date":"2023-07-29"}
 {"_id":{"$oid":"64c7a6e83d4929dfab79a98e"},"query":{"api_ids":"B1448C1A027NBEA,USA.AG.AGR.TRAC.NO","freq":"1Y","sort":"asc","missing-data":"REMOVE","start_date":"2006-06-04","end_date":"2003-05-17"},"date":"2023-07-31"}
 {"_id":{"$oid":"64c7a7113d4929dfab79a990"},"query":{"api_ids":"B1448C1A027NBEA,USA.AG.AGR.TRAC.NO","freq":"1Y","sort":"desc","missing-data":"REMOVE","start_date":"2008-10-03","end_date":"2003-05-19"},"date":"2023-07-31"}
+{"_id":{"$oid":"64c7d76adb96e896531a9914"},"query":{"api_ids":"19,21","freq":"7D","sort":"asc","missing-data":"REMOVE","start_date":"1967/01/28"},"date":"2023-07-31"}
+{"_id":{"$oid":"64c7d79f428a103e811a9914"},"query":{"api_ids":"21,19","freq":"7D","sort":"asc","missing-data":"REMOVE","start_date":"1967/01/28"},"date":"2023-07-31"}
+{"_id":{"$oid":"64c807bfdb96e896531a9915"},"query":{"api_ids":"ACTLISCOUME,A33CNO","freq":"1M","sort":"asc","missing-data":"REMOVE"},"date":"2023-07-31"}
+{"_id":{"$oid":"64c82b9e425e470e75c78ff3"},"query":{"api_ids":"SMU02000000500000003","freq":"7D","sort":"asc","missing-data":"REMOVE"},"date":"2023-07-31"}
+{"_id":{"$oid":"64c82bc8425e470e75c78ff5"},"query":{"api_ids":"SMU02000000500000003,SMU01000000500000003","freq":"7D","sort":"asc","missing-data":"REMOVE","start_date":"2007"},"date":"2023-07-31"}
+{"_id":{"$oid":"64c84904425e470e75c78ff7"},"query":{"api_ids":"56","freq":"1Q","sort":"asc","missing-data":"REMOVE","start_date":"1947/04/01"},"date":"2023-07-31"}
+{"_id":{"$oid":"64c88ac18c4fc004c0ec762b"},"query":{"api_ids":"MEDLISPRIPERSQUFEECA,MEDLISPRIPERSQUFEENY,MEDLISPRIPERSQUFEESC","freq":"1M","sort":"asc","missing-data":"REMOVE","start_date":"2016"},"date":"2023-08-01"}
+{"_id":{"$oid":"64c896c93dd0317014df47b9"},"query":{"api_ids":"ALGOVT,COGOVT,CTGOVT","freq":"1M","sort":"asc","missing-data":"REMOVE","start_date":"1990"},"date":"2023-08-01"}
