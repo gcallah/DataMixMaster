@@ -15,8 +15,8 @@ NAME_LEN = 80
 DESCR_LEN = 255
 
 NATIONAL = 'national'
-REGIONAL = 'regional'
-DIVISIONAL = 'divisional'
+REGIONAL = 'regions'
+DIVISIONAL = 'divisions'
 STATES = 'states'
 FIELDS = 'fields'
 TYPE = 'type'
