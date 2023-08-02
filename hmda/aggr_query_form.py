@@ -15,8 +15,8 @@ NAME_LEN = 80
 DESCR_LEN = 255
 
 NATIONAL = 'national'
-REGIONAL = 'regional'
-DIVISIONAL = 'divisional'
+REGIONAL = 'regions'
+DIVISIONAL = 'divisions'
 STATES = 'states'
 FIELDS = 'fields'
 TYPE = 'type'
@@ -54,7 +54,7 @@ AGGR_FORM_FLDS = [
         ff.CHOICES: regqry.get_choices(),
         ff.MULTI: True,  # user can pick more than one state!
         ff.PARAM_TYPE: ff.QUERY_STR,
-        ff.DEFAULT: ff.ALL,
+        ff.DEFAULT: ff.NONE,
         ff.OPT: True,
     },
     {
@@ -63,7 +63,7 @@ AGGR_FORM_FLDS = [
         ff.CHOICES: divqry.get_choices(),
         ff.MULTI: True,  # user can pick more than one state!
         ff.PARAM_TYPE: ff.QUERY_STR,
-        ff.DEFAULT: ff.ALL,
+        ff.DEFAULT: ff.NONE,
         ff.OPT: True,
     },
     {
@@ -72,7 +72,7 @@ AGGR_FORM_FLDS = [
         ff.CHOICES: sqf.get_states(),
         ff.MULTI: True,  # user can pick more than one state!
         ff.PARAM_TYPE: ff.QUERY_STR,
-        ff.DEFAULT: ff.ALL,
+        ff.DEFAULT: ff.NONE,
         ff.OPT: True,
     }
 ]

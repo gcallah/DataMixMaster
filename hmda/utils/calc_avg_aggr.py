@@ -8,6 +8,8 @@ import data.apis as apis
 import data.db_connect as dbc
 import geo_data.state_fields as stf
 import geo_data.state_query as st
+import geo_data.division_query as divq
+import geo_data.region_query as regq
 
 import hmda.aggr_query as agq
 import hmda.flds_descrs as fldsd
@@ -285,13 +287,13 @@ def add_aggr_fld(states, aggr_type, field):
     return True
 
 
-def add_aggr_api(states, aggr_type, field):
-    for state in states:
-        state_code = states[state][stf.STATE_CODE]
-        state_name = states[state][stf.STATE_NM]
+def add_aggr_api(areas, aggr_type, field):
+    for area in areas:
+        area_code = areas[area][stf.STATE_CODE]
+        area_name = areas[area][stf.STATE_NM]
         print('-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-')
-        print(f'{state_name=}')
-        print(f'{state_code=}')
+        print(f'{area_name=}')
+        print(f'{area_code=}')
         print(f'{field=}')
         fld_data = fldsd.HMDA_FIELDS[field]
         type_disp_name = agflds.FLD_INF[aggr_type][agflds.DISP_NAME]
@@ -303,7 +305,7 @@ def add_aggr_api(states, aggr_type, field):
         units = fld_data[fldsd.UNITS]
         descr = fldsd.HMDA_FIELDS[combined_fld_name][fldsd.DESCR]
         AVERAGE = 'average'
-        final_name = f'{state_name}: {type_disp_name} {fld_disp_name}'
+        final_name = f'{area_name}: {type_disp_name} {fld_disp_name}'
         api = {
               'name': final_name,
               'descr': descr,
@@ -312,7 +314,7 @@ def add_aggr_api(states, aggr_type, field):
               'stype': '1Y',
               'domain': AVERAGE,
               'country': 'USA',
-              'API_ID': f'HMDA_{fld_abrev}_{type_abrev_name}_{state_code}',
+              'API_ID': f'HMDA_{fld_abrev}_{type_abrev_name}_{area_code}',
               'url': 'https://api.datamixmaster.com/HMDAData/aggregate/list',
               'active': True,
               'cols': {
@@ -331,7 +333,7 @@ def add_aggr_api(states, aggr_type, field):
               'data_path': ['Mortgage Aggregates'],
               'data_kind': 'value',
               'params': {'fields': combined_fld_name,
-                         'states': state_code,
+                         'states': area_code,
                          ACCESS_TOKEN: HMDA_ACCESS_TOKEN,
                          },
               'loader': 'UrlLoader',
@@ -344,8 +346,10 @@ def add_aggr_api(states, aggr_type, field):
               'pk_fmt': '%Y'
             }
         print(api)
+        """
         dbc.insert_doc(db_nm=dbc.API_DB, collect_nm=apis.API_COLLECT,
                        doc=api, with_date=False)
+        """
 
 
 def main():
@@ -353,10 +357,13 @@ def main():
     # add_aggr_fld(states=state_codes,
     #              aggr_type=agflds.MED_LIN_DIST,
     #              field=fldsd.DEBT_TO_INC)
-    states = st.fetch_dict()
+    states = regq.fetch_dict()
+    print(states)
+    """
     add_aggr_api(states=states,
                  aggr_type=agflds.AVG,
                  field=fldsd.LTV)
+    """
 
 
 if __name__ == '__main__':

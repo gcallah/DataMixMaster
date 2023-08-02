@@ -37,6 +37,7 @@ FLD_LEN = 'fld_len'
 PARAMS = 'params'
 # sometimes we don't want 'None' as the default in a pick list:
 ALL = 'All'
+NONE = 'None'
 
 DISP_NAME = 'display_name'
 DESCR = 'description'
