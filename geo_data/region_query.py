@@ -3,7 +3,7 @@ This is our interface to our us region data.
 We never expect our users to add or delete regions,
 so we make no provisions for that.
 """
-import data.caching as cach
+import data.query as qry
 import data.db_connect as dbc
 
 from geo_data.region_fields import (
@@ -41,7 +41,7 @@ def fetch_dict():
 
 
 def get_choices():
-    return cach.get_choices(fetch_list(), REGION_CODE, REGION_NM)
+    return qry.get_choices(fetch_list(), REGION_CODE, REGION_NM)
 
 
 def fetch_codes():

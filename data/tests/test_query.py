@@ -1,7 +1,7 @@
 """
 Test module for our caching functions.
 """
-import data.caching as cach
+import data.query as qry
 
 
 TEST_DICT_LISTS = {
@@ -24,14 +24,14 @@ TEST_DICT_VALS = {
 
 
 def test_fetch_by_fld_val():
-    res = cach.fetch_by_fld_val('fld1', 'val1',
+    res = qry.fetch_by_fld_val('fld1', 'val1',
                                 TEST_DICT_VALS)
     assert 'key1' in res
     assert 'key2' not in res
 
 
 def test_fetch_by_fld_val_list():
-    res = cach.fetch_by_fld_val('fld1', 'val1',
+    res = qry.fetch_by_fld_val('fld1', 'val1',
                                 TEST_DICT_LISTS,
                                 test_membership=True)
     assert 'key1' in res
@@ -45,7 +45,7 @@ TEST_LIST = [
 
 
 def test_get_choices():
-    choices = cach.get_choices(TEST_LIST, 'key_nm', 'val_nm')
+    choices = qry.get_choices(TEST_LIST, 'key_nm', 'val_nm')
     assert isinstance(choices, dict)
     assert choices['key1'] == 'val1'
     assert choices['key2'] == 'val2'

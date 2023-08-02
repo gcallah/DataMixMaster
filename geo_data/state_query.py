@@ -5,7 +5,7 @@ so we make no provisions for that.
 """
 from copy import deepcopy
 
-import data.caching as cach
+import data.query as qry
 import data.db_connect as dbc
 
 from geo_data.consts import (
@@ -72,7 +72,7 @@ def fetch_dict():
 
 def fetch_by_div(div: str) -> dict:
     states = fetch_dict()
-    return cach.fetch_by_fld_val(DIVISION, div, states)
+    return qry.fetch_by_fld_val(DIVISION, div, states)
 
 
 def fetch_state_codes(div=None):
@@ -99,7 +99,7 @@ def get_fips():
 def get_choices() -> dict:
     global choices
     if not choices:
-        choices = cach.get_choices(fetch_list(), STATE_CODE, STATE_NM)
+        choices = qry.get_choices(fetch_list(), STATE_CODE, STATE_NM)
     return deepcopy(choices)
 
 
@@ -107,7 +107,7 @@ def get_choices_by_fips() -> dict:
     """
     Don't need to cache this: only used in bulk adder.
     """
-    return cach.get_choices(fetch_list(), FIPS, STATE_NM)
+    return qry.get_choices(fetch_list(), FIPS, STATE_NM)
 
 
 def get_state_code_by_fips(fips):

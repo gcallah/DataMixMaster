@@ -6,7 +6,7 @@ so we make no provisions for that.
 from copy import deepcopy
 
 import data.db_connect as dbc
-import data.caching as cach
+import data.query as qry
 
 from geo_data.msa_fields import (
     FIPS, FIPS_LEN, MSA_NM, STATES,
@@ -50,8 +50,8 @@ def fetch_dict():
 
 def fetch_by_state(state: str) -> dict:
     msas = fetch_dict()
-    return cach.fetch_by_fld_val(STATES, state, msas,
-                                 test_membership=True)
+    return qry.fetch_by_fld_val(STATES, state, msas,
+                                test_membership=True)
 
 
 def fetch_by_code(fips: str) -> dict:

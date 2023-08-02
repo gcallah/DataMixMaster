@@ -3,7 +3,7 @@ This is our interface to our msa data.
 We never expect our users to add or delete msa,
 so we make no provisions for that.
 """
-import data.caching as cach
+import data.query as qry
 import data.db_connect as dbc
 
 from geo_data.division_fields import (
@@ -62,7 +62,7 @@ def fetch_by_code(code: str) -> dict:
 
 
 def get_choices():
-    return cach.get_choices(fetch_list(), DIV_CODE, DIV_NM)
+    return qry.get_choices(fetch_list(), DIV_CODE, DIV_NM)
 
 
 """

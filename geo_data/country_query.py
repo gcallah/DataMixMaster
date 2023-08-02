@@ -7,7 +7,7 @@ from copy import deepcopy
 
 from common.api_consts import CNTRY_CODE, CNTRY_CODE2, CNTRY_NM
 
-import data.caching as cach
+import data.query as qry
 import data.db_connect as dbc
 
 SUCCESS = 0
@@ -62,7 +62,7 @@ def fetch_dict():
 def get_choices() -> dict:
     global choices
     if not choices:
-        choices = cach.get_choices(fetch_list(), CNTRY_CODE, CNTRY_NM)
+        choices = qry.get_choices(fetch_list(), CNTRY_CODE, CNTRY_NM)
     return deepcopy(choices)
 
 

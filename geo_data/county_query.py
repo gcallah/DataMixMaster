@@ -5,7 +5,7 @@ so we make no provisions for that.
 """
 from copy import deepcopy
 
-import data.caching as cach
+import data.query as qry
 import data.db_connect as dbc
 
 from geo_data.county_fields import (
@@ -57,7 +57,7 @@ def fetch_dict():
 
 def fetch_by_state(state: str) -> dict:
     counties = fetch_dict()
-    return cach.fetch_by_fld_val(STATE, state, counties)
+    return qry.fetch_by_fld_val(STATE, state, counties)
 
 
 def fetch_by_code(code: str) -> dict:
