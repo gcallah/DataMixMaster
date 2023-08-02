@@ -38,9 +38,9 @@ but we didn't know that then.
     - `domain`: What sort of data this column contains, e.g., a total, an average, etc.
 - `data`: This field will cache the data after the first fetch.
 - `col_hdr_path`: This field tells us how to navigate to the column headers.
-- `col_hdr_kind`: This field is a little mysterious!
+- `col_hdr_kind`: This field tells us whether the col headers are dictionary keys or a seperate list.
 - `data_path`: This field tells us how to navigate to the data.
-- `data_kind`: This field is a little mysterious!
+- `data_kind`: This field tells us whether the data will come in a list or dictionary.
 - `APIsubset`: Which of our users should see this API.
 - `indicator`: This is the World Bank's way to select a particular dataset.
 - `series_id`: This is FRED's way to select a particular dataset. We really ought to have used 1 field for indicator and series_id..
