@@ -13,6 +13,12 @@ def temp_div():
     dqry.del_div(dqry.TEST_DIV_CODE)
 
 
+def test_get_choices(temp_div):
+    choices = dqry.get_choices()
+    assert dqry.TEST_DIV_CODE in choices
+    assert choices[dqry.TEST_DIV_CODE] == dqry.TEST_DIV_NM
+
+
 def test_fetch_divisions(temp_div):
     divs = dqry.fetch_divisions()
     assert isinstance(divs, list)

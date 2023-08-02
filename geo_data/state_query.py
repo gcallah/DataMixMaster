@@ -5,8 +5,8 @@ so we make no provisions for that.
 """
 from copy import deepcopy
 
-import data.db_connect as dbc
 import data.caching as cach
+import data.db_connect as dbc
 
 from geo_data.consts import (
     FIPS,
@@ -51,10 +51,8 @@ def fetch_list():
     if not state_list:
         state_list = []
         db_nm = dbc.setup_connection(STATE_DB)
-        raw_state_list = dbc.fetch_all(db_nm, STATE_COLLECT, no_id=True,
-                                       sort=dbc.ASC, sort_fld=STATE_NM)
-        for state in raw_state_list:
-            state_list.append(state)
+        state_list = dbc.fetch_all(db_nm, STATE_COLLECT, no_id=True,
+                                   sort=dbc.ASC, sort_fld=STATE_NM)
     return deepcopy(state_list)
 
 

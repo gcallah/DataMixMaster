@@ -3,6 +3,7 @@ This is our interface to our msa data.
 We never expect our users to add or delete msa,
 so we make no provisions for that.
 """
+import data.caching as cach
 import data.db_connect as dbc
 
 from geo_data.division_fields import (
@@ -19,18 +20,23 @@ DIV_DB = dbc.GEO_DB
 DIV_COLLECT = 'USDivisions'
 
 
+def fetch_list():
+    db_nm = dbc.setup_connection(DIV_DB)
+    return dbc.fetch_all(db_nm, DIV_COLLECT, no_id=True,
+                         sort=dbc.ASC, sort_fld=DIV_NM)
+
+
 def fetch_divisions(region=None):
     """
     Fetch all regions: returns a list
     """
     db_nm = dbc.setup_connection(DIV_DB)
     if region:
-        filters = {REGION: region}
+        return dbc.select(db_nm, DIV_COLLECT, no_id=True,
+                          filters={REGION: region},
+                          sort=dbc.ASC, sort_fld=DIV_NM)
     else:
-        filters = {}
-    return dbc.select(db_nm, DIV_COLLECT, no_id=True,
-                      filters=filters,
-                      sort=dbc.ASC, sort_fld=DIV_NM)
+        return fetch_list()
 
 
 def fetch_dict(region=None):
@@ -56,11 +62,7 @@ def fetch_by_code(code: str) -> dict:
 
 
 def get_choices():
-    choices = {}
-    divs = fetch_dict()
-    for div in divs:
-        choices[div] = divs[div][DIV_NM]
-    return choices
+    return cach.get_choices(fetch_list(), DIV_CODE, DIV_NM)
 
 
 """
@@ -68,11 +70,12 @@ Right now add and del div are only used by tests, and
 so don't need tests themselves.
 """
 TEST_DIV_CODE = 'KASDIV'
+TEST_DIV_NM = 'Kris and Sam Division'
 TEST_REGION = 'KA'
 
 TEST_DIV = {
     DIV_CODE: TEST_DIV_CODE,
-    DIV_NM: 'Kris and Sam Division',
+    DIV_NM: TEST_DIV_NM,
     REGION: TEST_REGION,
     STATE_LINK: '[Some link](https://somewhere.com)'
 }

@@ -5,8 +5,8 @@ so we make no provisions for that.
 """
 from copy import deepcopy
 
-import data.db_connect as dbc
 import data.caching as cach
+import data.db_connect as dbc
 
 from geo_data.county_fields import (
     AREA,

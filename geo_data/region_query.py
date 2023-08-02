@@ -3,6 +3,7 @@ This is our interface to our us region data.
 We never expect our users to add or delete regions,
 so we make no provisions for that.
 """
+import data.caching as cach
 import data.db_connect as dbc
 
 from geo_data.region_fields import (
@@ -18,7 +19,7 @@ REGION_DB = dbc.GEO_DB
 REGION_COLLECT = 'USRegions'
 
 
-def fetch_regions():
+def fetch_list():
     """
     Fetch all regions: returns a list
     """
@@ -27,17 +28,20 @@ def fetch_regions():
                          sort=dbc.ASC, sort_fld=REGION_NM)
 
 
+def fetch_regions():
+    """
+    For backwards compatibility: eliminate when safe.
+    """
+    return fetch_list()
+
+
 def fetch_dict():
-    regions = fetch_regions()
+    regions = fetch_list()
     return dbc.list_to_dict(REGION_CODE, regions)
 
 
 def get_choices():
-    choices = {}
-    regs = fetch_dict()
-    for reg in regs:
-        choices[reg] = regs[reg][REGION_NM]
-    return choices
+    return cach.get_choices(fetch_list(), REGION_CODE, REGION_NM)
 
 
 def fetch_codes():

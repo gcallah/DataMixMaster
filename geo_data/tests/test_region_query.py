@@ -30,3 +30,7 @@ def test_fetch_dict(temp_reg):
     assert isinstance(regs, dict)
     assert len(regs) > 0
 
+
+def test_get_choices(temp_reg):
+    choices = rqry.get_choices()
+    assert rqry.TEST_REGION_CODE in choices
