@@ -30,6 +30,7 @@ from data.domain import (  # noqa F401
     AVERAGE,
     CUMULATIVE,
     PERCENT,
+    PRICE,
     RATE,
     TOTAL,
 )
@@ -118,23 +119,22 @@ countries = [
 ds_info = {
     PASS_PHRASE: os.environ['DS_ADDER_KEY'],
     CREATOR: source,
-    NAME: 'Average Hourly Earnings of All Private Employees',
-    DESCR: '',
-    CITE: 'U.S. Bureau of Labor Statistics and Federal '
-          + 'Reserve Bank of St. Louis, Average Hourly '
-          + 'Earnings of All Employees: Total Private  '
-          + 'in Maine [SMU23000000500000003], retrieved from FRED',
-    UNITS: 'Dollars per Hour, Not Seasonally Adjusted',
-    CAT_CODE: 'LABUS',
-    # CAT_CODE2: 'MACRO',
-    STYPE: WEEKLY,
+    NAME: 'Exports of Goods',
+    DESCR: """Exports of manufactured and non-manufactured commodities \
+based on origin of movement. All NAICS-Based Product Codes.""",
+    CITE: 'U.S. Census Bureau, Exports of Goods for (State) '
+          + '[EXPTOT(state_code)], retrieved from FRED',
+    UNITS: 'Millions of Dollars, Not Seasonally Adjusted',
+    CAT_CODE: 'TRADE',
+    CAT_CODE2: 'MACRO',
+    STYPE: MONTHLY,
     DOMAIN: TOTAL,
-    START_DATE: '2007',
+    START_DATE: '1995',
 }
 # FRED series typically have some code either before or after the geo code;
 # but generally not both. So one of these will often be blank.
-SERIES_PRE = 'SMU'
-SERIES_POST = '000000500000003'
+SERIES_PRE = 'EXPTOT'
+SERIES_POST = ''
 
 
 def find_country(countries, code3):
@@ -184,7 +184,7 @@ def add_states(states, by_fips=False):
             this_ds[STATE_CODE] = code
         this_ds[SERIES_ID] = (SERIES_PRE + code + SERIES_POST)
         print(f'{this_ds=}')
-        # add_to_db(this_ds)
+        add_to_db(this_ds)
 
 
 USAGE = f'USAGE: fred_adder.py [{STATES} | {COUNTRIES}]'

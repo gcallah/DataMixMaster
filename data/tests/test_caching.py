@@ -39,12 +39,13 @@ def test_fetch_by_fld_val_list():
 
 
 TEST_LIST = [
-    {'key_nm': 'key1', 'val_nm': 'val1'},
-    {'key_nm': 'key2', 'val_nm': 'val2'},
+    {'key_nm': 'key1', 'val_nm': 'val1', 'some_other_fld': 'some_val'},
+    {'key_nm': 'key2', 'val_nm': 'val2', 'some_other_fld': 'some_val'},
 ]
 
 
 def test_get_choices():
     choices = cach.get_choices(TEST_LIST, 'key_nm', 'val_nm')
-    assert 'key1' in choices
-    assert 'key2' in choices
+    assert isinstance(choices, dict)
+    assert choices['key1'] == 'val1'
+    assert choices['key2'] == 'val2'

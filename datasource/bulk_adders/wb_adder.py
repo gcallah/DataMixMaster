@@ -238,19 +238,20 @@ DEPENDENCIES = [
 ds_info = {
     PASS_PHRASE: os.environ['DS_ADDER_KEY'],
     CREATOR: source,
-    'indicator': 'TM.VAL.INSF.ZS.WT',
-    NAME: 'Insurance and financial services (% of commercial service imports)',
-    DESCR: """Insurance and financial services cover \
-and regulatory services.""",
+    'indicator': 'IS.AIR.DPRT',
+    NAME: 'Air Transport, Registered Carrier Departures Worldwide',
+    DESCR: """Registered carrier departures worldwide are \
+domestic takeoffs and \
+takeoffs abroad of air carriers registered in the country.""",
     CITE: 'World Bank Data Catalog',
     SOURCE: 'The World Bank',
-    CAT_CODE: 'INSUR',
-    CAT_CODE2: 'BANK',
+    CAT_CODE: 'AIRTR',
+    # CAT_CODE2: '',
     STYPE: '1Y',
-    DOMAIN: PERCENT,
+    DOMAIN: TOTAL,
     START_DATE: '1990',
     # 'end_date': '1990',
-    UNITS: 'Percentage of commercial service exports',
+    UNITS: 'Number of takeoffs',
 }
 
 
@@ -260,7 +261,7 @@ def main():
     countries we've done before.
     """
     countries = cqry.get_choices()
-    exclude_countries = DEPENDENCIES
+    exclude_countries = DEPENDENCIES  # + PREV_DONE_COUNTRIES
     for code in countries:
         if code in exclude_countries:
             continue
