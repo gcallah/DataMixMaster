@@ -84,7 +84,10 @@ def fetch_codes(div=None):
     """
     Fetch all 2 letter states codes: returns a list.
     """
-    state_dict = fetch_by_div(div=div)
+    if div is not None:
+        state_dict = fetch_by_div(div=div)
+    else:
+        state_dict = fetch_dict()
     return list(state_dict.keys())
 
 
