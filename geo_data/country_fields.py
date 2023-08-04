@@ -5,6 +5,7 @@ from common.form_filler import (
 
 import common.fields as cflds
 from common.fields import (
+    DEC_PLACES,
     FLD_TYPE,
     FLOAT,
     INT,
