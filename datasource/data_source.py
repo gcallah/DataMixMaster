@@ -22,12 +22,11 @@ import common.time_fmts as tfmt
 
 import data.apis as apis
 import data.auth as auth
-import data.cats as cats
+import data.cat_query as cat_qry
 import data.data_fmts as dfmts
 import data.domain as dom
 import data.freq as frq
 import datasource.col as col
-import datasource.data_repos.data_repo as repo
 import geo_data.country_query as cqry
 import datasource.dtype as dtyp
 import datasource.url_loader as uldr
@@ -38,7 +37,7 @@ RAND_ID_LEN = 12
 NAME_LEN = 80
 DESCR_LEN = 255
 
-A_KNOWN_CAT_CODE = cats.A_KNOWN_CAT_CODE
+A_KNOWN_CAT_CODE = cat_qry.A_KNOWN_CAT_CODE
 DAILY = frq.DAILY
 DOM_DEFAULT = dom.DEFAULT
 
@@ -259,7 +258,7 @@ class DataSource(RepoObj):
         if not isinstance(flds[NAME], str):
             raise TypeError('Source name must be a string; '
                             + 'is {type(flds[NAME])=}')
-        if not repo.cat_exists(flds[CAT_CODE]):
+        if not cat_qry.cat_exists(flds[CAT_CODE]):
             raise ValueError(f'Bad {flds[CAT_CODE]=}')
         if DTYPE in flds:
             if not dtyp.is_valid_dtype(flds[DTYPE]):
@@ -429,13 +428,13 @@ DSRC_COMMON_FLDS = [
     {
         ff.FLD_NM: CAT_CODE,
         ff.QSTN: 'What category does this fall under?',
-        ff.CHOICES: repo.fetch_cats(),
+        ff.CHOICES: cat_qry.get_choices(),
         ff.PARAM_TYPE: ff.QUERY_STR,
     },
     {
         ff.FLD_NM: CAT_CODE2,
         ff.QSTN: 'Do you want to add a secondary category?',
-        ff.CHOICES: repo.fetch_cats(),
+        ff.CHOICES: cat_qry.get_choices(),
         ff.OPT: True,
         ff.PARAM_TYPE: ff.QUERY_STR,
     },
