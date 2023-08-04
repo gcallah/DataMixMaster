@@ -35,7 +35,7 @@ def no_repos():
     dsrc_repo.data_srcs = None
 
 
-@patch('datasource.data_repos.data_repo.cat_exists', return_value=True)
+@patch('data.cat_query.cat_exists', return_value=True)
 def insert_dsrc(repo, a_dsrc, mock_cat_exists):
     repo.insert(a_dsrc)
 
@@ -59,7 +59,7 @@ def new_repo_w_no_dsrc():
     this_repo.clear()
 
 
-@patch('data.cats.cat_exists', return_value=True)
+@patch('data.cat_query.cat_exists', return_value=True)
 def create_api(mock_cat_exists):
     return db_api.create_api(TEST_DSRC)
 
@@ -81,7 +81,7 @@ def test_repos_arent_loaded(no_repos):
     assert not dsrc_repo.repos_are_loaded()
 
 
-@patch('datasource.data_repos.data_repo.cat_exists', return_value=True)
+@patch('data.cat_query.cat_exists', return_value=True)
 def test_get_ds_freq(mock_cat_exists, new_repo_w_one_dsrc):
     ret = dsrc_repo.get_ds_freq(TEST_API_ID)
     assert ret is not None
@@ -92,7 +92,7 @@ def test_get_ds_freq_bad_api(new_repo_w_one_dsrc):
     assert ret is None
 
 
-@patch('datasource.data_repos.data_repo.cat_exists', return_value=True)
+@patch('data.cat_query.cat_exists', return_value=True)
 def test_dsrc_factory(mock_cat_exists):
     ds = dsrc_repo.dsrc_factory(TEST_DSRC)
     assert isinstance(ds, dsrc.DataSource)
@@ -105,7 +105,7 @@ def test_dsrc_factory_bad_creator():
         bds = dsrc_repo.dsrc_factory(bad_dsrc)
 
 
-@patch('datasource.data_repos.data_repo.cat_exists', return_value=True)
+@patch('data.cat_query.cat_exists', return_value=True)
 def test_dsrc_factory_fred(mock_cat_exists):
     fs = dsrc_repo.dsrc_factory(fsrc.GOOD_FRED_JSON)
     assert isinstance(fs, fsrc.FredSource)
@@ -116,7 +116,7 @@ def test_dsrc_factory_bad_fred():
         bds = dsrc_repo.dsrc_factory(fsrc.BAD_FRED_JSON)
 
 
-@patch('datasource.data_repos.data_repo.cat_exists', return_value=True)
+@patch('data.cat_query.cat_exists', return_value=True)
 @patch('geo_data.country_query.country_exists', return_value=True)
 def test_dsrc_factory_wbank(mock_cat_exists, mock_country_exists):
     ws = dsrc_repo.dsrc_factory(wsrc.good_wsrc_json)
@@ -128,13 +128,13 @@ def test_dsrc_factory_bad_wbank():
         bds = dsrc_repo.dsrc_factory(wsrc.bad_wsrc_json)
 
 
-@patch('datasource.data_repos.data_repo.cat_exists', return_value=True)
+@patch('data.cat_query.cat_exists', return_value=True)
 def test_dsrc_factory_ncei(mock_cat_exists):
     ns = dsrc_repo.dsrc_factory(nsrc.good_ncei_json)
     assert isinstance(ns, nsrc.NceiSource)
 
 
-@patch('datasource.data_repos.data_repo.cat_exists', return_value=True)
+@patch('data.cat_query.cat_exists', return_value=True)
 def test_dsrc_factory_bad_ncei(mock_cat_exists):
     with pytest.raises(KeyError):
         bds = dsrc_repo.dsrc_factory(nsrc.bad_ncei_json)
@@ -145,7 +145,7 @@ def test_ds_get_data_source(new_repo_w_one_dsrc):
     assert isinstance(ret, dsrc.DataSource)
 
 
-@patch('datasource.data_repos.data_repo.cat_exists', return_value=True)
+@patch('data.cat_query.cat_exists', return_value=True)
 def test_ds_load_one(mock_cat_exists, new_repo_w_no_dsrc, temp_api):
     ret = new_repo_w_no_dsrc.load_one(TEST_API_ID)
     assert ret is not None
@@ -182,7 +182,7 @@ def test_bad_ds_insert():
         TEST_DS_REPO.insert(7)
 
 
-@patch('datasource.data_repos.data_repo.cat_exists', return_value=True)
+@patch('data.cat_query.cat_exists', return_value=True)
 def test_ds_clear(mock_cat_exists):
     TEST_DS_REPO.insert(TEST_DSRC)
     TEST_DS_REPO.clear()

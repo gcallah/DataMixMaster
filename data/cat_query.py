@@ -1,6 +1,8 @@
 """
 This is our interface to our categories data.
 """
+from copy import deepcopy
+
 import common.api_consts as apic
 import data.db_connect as dbc
 
@@ -14,15 +16,8 @@ CAT_NM = 'cat_name'
 
 A_KNOWN_CAT_CODE = 'MACRO'
 
-
-def fetch_cat(code: str):
-    """
-    Category codes must be unique in our db, so we can fetch a unique
-    record based on just the code.
-    """
-    db_nm = dbc.setup_connection(dbc.API_DB)
-    return dbc.fetch_one(db_nm, CAT_COLLECT,
-                         filters={CAT_CODE: code})
+cat_list = None
+cat_dict = None
 
 
 def cat_as_dict(cat):
@@ -30,32 +25,57 @@ def cat_as_dict(cat):
             CAT_NM: cat[CAT_NM]}
 
 
-def fetch_cats():
+def fetch_list():
     """
     Fetch all categories: returns a list.
     """
-    db_nm = dbc.setup_connection(dbc.API_DB)
-    raw_cat_list = dbc.fetch_all(db_nm, CAT_COLLECT,
+    global cat_list
+    if not cat_list:
+        db_nm = dbc.setup_connection(dbc.API_DB)
+        cat_list = dbc.fetch_all(db_nm, CAT_COLLECT, no_id=True,
                                  sort=dbc.ASC, sort_fld=CAT_NM)
-    filt_cat_list = []
-    for cat in raw_cat_list:
-        filt_cat_list.append(cat_as_dict(cat))
-    return filt_cat_list
+    return deepcopy(cat_list)
 
 
-def fetch_cats_as_dict():
+def fetch_dict():
     """
     Sometimes it is more convenient to have a dictionary
     than a list!
     """
-    cat_list = fetch_cats()
-    cat_dict = {}
-    for cat in cat_list:
-        cat_dict[cat[CAT_CODE]] = cat[CAT_NM]
-    return cat_dict
+    global cat_dict
+    if not cat_dict:
+        cat_list = fetch_list()
+        cat_dict = {}
+        for cat in cat_list:
+            cat_dict[cat[CAT_CODE]] = cat[CAT_NM]
+    return deepcopy(cat_dict)
 
 
-def create_cat(code: str, nm: str):
+def get_choices():
+    """
+    Here the choices just ARE the dict.
+    """
+    return fetch_dict()
+
+
+def fetch_by_code(code: str):
+    """
+    Category codes must be unique in our db, so we can fetch a unique
+    record based on just the code.
+    """
+    cat_dict = fetch_dict()
+    return cat_dict.get(code)
+
+
+def cat_exists(code: str):
+    """
+    Is a category with this code already in the category DB?
+    Returns True if so, else False.
+    """
+    return fetch_by_code(code) is not None
+
+
+def add(code: str, nm: str):
     """
     Creates a new category.
 
@@ -69,7 +89,7 @@ def create_cat(code: str, nm: str):
         return dbc.insert_doc(db_nm, CAT_COLLECT, {CAT_CODE: code, CAT_NM: nm})
 
 
-def del_cat(code: str):
+def delete(code: str):
     """
     Deletes a category.
     If the category code doesn't exist,
@@ -82,11 +102,3 @@ def del_cat(code: str):
     else:
         dbc.del_one(db_nm, CAT_COLLECT, {CAT_CODE: code})
         return SUCCESS
-
-
-def cat_exists(code: str):
-    """
-    Is a category with this code already in the category DB?
-    Returns True if so, else False.
-    """
-    return fetch_cat(code) is not None

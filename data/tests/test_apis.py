@@ -6,7 +6,7 @@ from unittest.mock import patch
 import pytest
 
 import data.apis as apis
-import data.cats as cats
+import data.cat_query as cqry
 import data.freq as frq
 
 
@@ -15,7 +15,7 @@ GARBAGE_API_NM = 'You dont have to be a prostitute, Jemaine!'
 VERY_BIG_NUM = 10000000000
 
 
-@patch('data.cats.cat_exists', return_value=True)
+@patch('data.cat_query.cat_exists', return_value=True)
 def create_test_api(mock_cat_exists) -> str:
     """
     Inserts an API into our database. Returns the API's id.
@@ -43,7 +43,7 @@ def api():
     apis.del_api(apis.TEST_API_ID)
 
 
-@patch('data.cats.cat_exists', return_value=True)
+@patch('data.cat_query.cat_exists', return_value=True)
 def test_create_api(mock_cat_exists):
     """
     Test creating an API with everything OK.
@@ -72,11 +72,11 @@ def test_create_api_bad_cat2():
     with pytest.raises(ValueError):
         apis.create_api({apis.API_ID: gen_api_id(),
                          apis.STYPE: frq.DAILY,
-                         apis.CAT_CODE: cats.A_KNOWN_CAT_CODE,
+                         apis.CAT_CODE: cqry.A_KNOWN_CAT_CODE,
                          apis.CAT_CODE2: "Garbage Cat!!!!"})
 
 
-@patch('data.cats.cat_exists', return_value=True)
+@patch('data.cat_query.cat_exists', return_value=True)
 def test_create_api_dup_cat2(mock_cat_exists):
     """
     Test creating an API with a 2nd cat code the same as the 1st.
@@ -84,8 +84,8 @@ def test_create_api_dup_cat2(mock_cat_exists):
     with pytest.raises(ValueError):
         apis.create_api({apis.API_ID: gen_api_id(),
                          apis.STYPE: frq.DAILY,
-                         apis.CAT_CODE: cats.A_KNOWN_CAT_CODE,
-                         apis.CAT_CODE2: cats.A_KNOWN_CAT_CODE})
+                         apis.CAT_CODE: cqry.A_KNOWN_CAT_CODE,
+                         apis.CAT_CODE2: cqry.A_KNOWN_CAT_CODE})
 
 
 def test_api_exists(api):
@@ -140,7 +140,7 @@ def test_fetch_APIs_by_cat(api):
     assert len(api_list) > 0
     for doc in api_list:
         # every api fetched should be of this cat:
-        assert(doc[cats.CAT_CODE] == apis.TEST_CAT_CODE)
+        assert(doc[cqry.CAT_CODE] == apis.TEST_CAT_CODE)
 
 
 def test_fetch_APIs_by_subset(api):

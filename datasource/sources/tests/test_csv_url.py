@@ -16,34 +16,34 @@ def new_csv_data():
     return deepcopy(csvu.GOOD_CSV_JSON)
 
 
-@patch('datasource.data_repos.data_repo.cat_exists', return_value=True)
+@patch('data.cat_query.cat_exists', return_value=True)
 def test_init_csv_url(mock_cat_exists, new_csv_data):
     new_csvu = csvu.CsvUrlSource(new_csv_data)
     assert isinstance(new_csvu, csvu.CsvUrlSource)
 
 
-@patch('datasource.data_repos.data_repo.cat_exists', return_value=True)
+@patch('data.cat_query.cat_exists', return_value=True)
 def test_init_csv_missing_url(mock_cat_exists, new_csv_data):
     del new_csv_data[dsrc.URL]
     with pytest.raises(KeyError):
         csvu.CsvUrlSource(new_csv_data)
 
 
-@patch('datasource.data_repos.data_repo.cat_exists', return_value=True)
+@patch('data.cat_query.cat_exists', return_value=True)
 def test_init_csv_missing_pk_nm(mock_cat_exists, new_csv_data):
     del new_csv_data[csvu.PK_NM]
     with pytest.raises(KeyError):
         csvu.CsvUrlSource(new_csv_data)
 
 
-@patch('datasource.data_repos.data_repo.cat_exists', return_value=True)
+@patch('data.cat_query.cat_exists', return_value=True)
 def test_init_csv_missing_pk_fmt(mock_cat_exists, new_csv_data):
     del new_csv_data[csvu.PK_FMT]
     with pytest.raises(KeyError):
         csvu.CsvUrlSource(new_csv_data)
 
 
-@patch('datasource.data_repos.data_repo.cat_exists', return_value=True)
+@patch('data.cat_query.cat_exists', return_value=True)
 def test_bad_init_csv_url(mock_cat_exists, new_csv_data):
     del new_csv_data[dsrc.NAME]
     with pytest.raises(KeyError):

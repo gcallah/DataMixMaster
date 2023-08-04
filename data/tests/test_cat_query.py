@@ -3,7 +3,7 @@ This module tests our code for managing API categories.
 """
 import pytest
 
-import data.cats as cats
+import data.cat_query as cqry
 
 TEST_CAT_CODE = 'test_cat'
 TEST_CAT_NM = 'Test Cat'
@@ -15,9 +15,9 @@ def temp_cat():
     """
     Category fixture. Creates a category, then deletes it after test runs.
     """
-    cats.create_cat(TEST_CAT_CODE, TEST_CAT_NM)
+    cqry.add(TEST_CAT_CODE, TEST_CAT_NM)
     yield
-    cats.del_cat(TEST_CAT_CODE)
+    cqry.delete(TEST_CAT_CODE)
 
 
 @pytest.fixture(scope='function')
@@ -25,38 +25,42 @@ def new_cat():
     """
     Category fixture. Creates a category, but does NOT delete it.
     """
-    cats.create_cat(TEST_CAT_CODE, TEST_CAT_NM)
+    cqry.add(TEST_CAT_CODE, TEST_CAT_NM)
 
 
-def test_fetch_cats(temp_cat):
-    categories = cats.fetch_cats()
+def test_fetch_list(temp_cat):
+    categories = cqry.fetch_list()
     assert(isinstance(categories, list))
     assert(len(categories) > 0)
 
 
-def test_fetch_cats_as_dict(temp_cat):
-    categories = cats.fetch_cats_as_dict()
+def test_fetch_dict(temp_cat):
+    categories = cqry.fetch_dict()
     assert(isinstance(categories, dict))
     assert(len(categories) > 0)
     for cat_code in categories:
         assert isinstance(categories[cat_code], str)
 
 
-def test_del_cat(new_cat):
-    assert cats.del_cat(TEST_CAT_CODE) == cats.SUCCESS
+def test_fetch_by_code(temp_cat):
+    assert cqry.fetch_by_code(TEST_CAT_CODE) == TEST_CAT_NM
 
 
-def test_del_cat_doesnt_exist():
-    assert cats.del_cat(GARBAGE_CAT) == cats.CAT_DOESNT_EXIST
+def test_delete(new_cat):
+    assert cqry.delete(TEST_CAT_CODE) == cqry.SUCCESS
+
+
+def test_delete_doesnt_exist():
+    assert cqry.delete(GARBAGE_CAT) == cqry.CAT_DOESNT_EXIST
 
 
 def test_create_dup_cat(temp_cat):
-    assert cats.create_cat(TEST_CAT_CODE, TEST_CAT_NM) == cats.CAT_EXISTS
+    assert cqry.add(TEST_CAT_CODE, TEST_CAT_NM) == cqry.CAT_EXISTS
 
 
 def test_cat_exists(temp_cat):
     """
     Test whether we can tell that a category exists or not.
     """
-    assert cats.cat_exists(TEST_CAT_CODE)
-    assert not cats.cat_exists(GARBAGE_CAT)
+    assert cqry.cat_exists(TEST_CAT_CODE)
+    assert not cqry.cat_exists(GARBAGE_CAT)

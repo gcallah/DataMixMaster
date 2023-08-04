@@ -119,22 +119,21 @@ countries = [
 ds_info = {
     PASS_PHRASE: os.environ['DS_ADDER_KEY'],
     CREATOR: source,
-    NAME: 'Exports of Goods',
-    DESCR: """Exports of manufactured and non-manufactured commodities \
-based on origin of movement. All NAICS-Based Product Codes.""",
-    CITE: 'U.S. Census Bureau, Exports of Goods for (State) '
-          + '[EXPTOT(state_code)], retrieved from FRED',
-    UNITS: 'Millions of Dollars, Not Seasonally Adjusted',
-    CAT_CODE: 'TRADE',
-    CAT_CODE2: 'MACRO',
+    NAME: 'Financial Industry Employees',
+    DESCR: '',
+    CITE: 'U.S. Bureau of Labor Statistics, retrieved from FRED',
+    UNITS: 'Thousands of Persons, Seasonally Adjusted',
+    CAT_CODE: 'BANK',
+    CAT_CODE2: 'LABUS',
     STYPE: MONTHLY,
-    DOMAIN: TOTAL,
-    START_DATE: '1995',
+    DOMAIN: CUMULATIVE,
+    START_DATE: '1990',
 }
 # FRED series typically have some code either before or after the geo code;
 # but generally not both. So one of these will often be blank.
-SERIES_PRE = 'EXPTOT'
-SERIES_POST = ''
+# There are exceptions!
+SERIES_PRE = ''
+SERIES_POST = 'FIRE'
 
 
 def find_country(countries, code3):

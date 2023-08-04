@@ -12,7 +12,7 @@ from common.constants import SUCCESS
 import common.log as lg
 
 import data.db_connect as dbc
-import data.cats as cats
+import data.cat_query as cqry
 
 API_EXISTS = -1
 API_DOESNT_EXIST = -2
@@ -138,10 +138,10 @@ def create_api(api_flds):
     lg.log_debug(f'{api_flds=}')
     if api_exists(api_flds[API_ID]):
         raise ValueError(f'{dbc.DUP} API: {api_flds[API_ID]}')
-    elif not cats.cat_exists(api_flds[CAT_CODE]):
+    elif not cqry.cat_exists(api_flds[CAT_CODE]):
         raise ValueError(f'Invalid category: {api_flds[CAT_CODE]}')
     elif CAT_CODE2 in api_flds:
-        if not cats.cat_exists(api_flds[CAT_CODE2]):
+        if not cqry.cat_exists(api_flds[CAT_CODE2]):
             raise ValueError(f'Invalid category: {api_flds[CAT_CODE2]}')
         elif api_flds[CAT_CODE2] == api_flds[CAT_CODE]:
             raise ValueError('First category cannot be the same as second.')

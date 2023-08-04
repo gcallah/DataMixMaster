@@ -6,12 +6,12 @@ from flask_restx import Namespace, Resource
 
 import common.api_common as acmn
 
+import data.cat_query as cqry
 import data.domain as dom
 import data.freq as frq
 
 import datasource.missing_data as md
 import datasource.primary_key as pk
-import datasource.data_repos.data_repo as repo
 import datasource.data_repos.data_source_repo as dsrc_repo
 
 from api_server.consts import (
@@ -42,7 +42,7 @@ class CatMap(Resource):
         """
         Returns our data source categories as a dictionary.
         """
-        return repo.fetch_cats()
+        return cqry.fetch_dict()
 
 
 @api.route(f'/{CATS}/{LIST}')
@@ -54,7 +54,7 @@ class CatList(Resource):
         """
         Returns our data source categories as a list.
         """
-        return {"Categories": repo.fetch_cats(fmt=repo.LIST)}
+        return {"Categories": cqry.fetch_list()}
 
 
 @api.route(f'/{CATS}/{REFRESH}')
@@ -64,9 +64,9 @@ class CatRefresh(Resource):
     """
     def put(self):
         """
-        Returns our data source categories as a list.
+        Refreshes the cache: must re-write.
         """
-        return repo.refresh_cats()
+        pass
 
 
 @api.route(f'/{STYPES}/{LIST}')

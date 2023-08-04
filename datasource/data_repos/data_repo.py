@@ -3,17 +3,10 @@ This module provides caching for data sources and categories.
 """
 from abc import ABC, abstractmethod
 
-import data.cats as db_cat
-import datasource.category as cat
-
-SOME_CAT_CODE = 'ANY_CODE'
-
 DICT = 'dict'
 LIST = 'list'
 
 LOAD_MSG = 'Loading all'
-
-cats = None
 
 
 class Repo(ABC):
@@ -80,82 +73,20 @@ class Repo(ABC):
         return docs
 
 
-class Categories(Repo):
-    def __init__(self):
-        """
-        Since the cats collection is small, we will load all automatically.
-        We probably should move this into its own module.
-        """
-        super().__init__()
-        self.load_all()
-
-    def _new_cat(self, cat_code, cat_name):
-        return cat.Category(cat_code, cat_name)
-
-    def load_all(self):
-        print(f'{LOAD_MSG} categories')
-        cats = db_cat.fetch_cats_as_dict()
-        for cat_code in cats:
-            self.insert(self._new_cat(cat_code, cats[cat_code]))
-
-    def load_one(self, cat_code):
-        load_cat = db_cat.fetch_cat(cat_code)
-        if load_cat:
-            return self.insert(self._new_cat(cat_code, load_cat))
-        else:
-            return None
-
-    def insert(self, categ):
-        if not isinstance(categ, cat.Category):
-            raise TypeError('Invalid type for category repo: '
-                            + f'{type(categ)=}')
-        else:
-            super().insert(categ.get_id(), categ)
-
-
 def load_repos():
-    """
-    Load all repos for this module.
-    """
-    global cats
-    if not cats:
-        cats = Categories()
+    pass
 
 
 def clear_repos():
-    global cats
-    cats = None
+    pass
 
 
 def repos_are_loaded():
-    if not cats:
-        return False
-    else:
-        return cats.is_loaded()
-
-
-def cat_exists(cat_code):
-    if not cats:
-        load_repos()
-    return cat_code in cats
-
-
-def fetch_cats(fmt=DICT):
-    if not cats:
-        load_repos()
-    if fmt == DICT:
-        return cats.fetch_dict()
-    elif fmt == LIST:
-        return cats.fetch_list()
-
-
-def refresh_all():
-    cats.refresh()
+    pass
 
 
 def main():
     print("Interactive test of data repo load.")
-    print(f'{fetch_cats()=}')
 
 
 if __name__ == '__main__':
