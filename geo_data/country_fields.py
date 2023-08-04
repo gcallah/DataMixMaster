@@ -68,6 +68,7 @@ COUNTRY_FIELDS = {
         DISP_NAME: 'Fertility Rate',
         DESCR: 'The average number of children per female over a lifetime',
         FLD_TYPE: FLOAT,
+        DEC_PLACES: 2,
     },
     MED_AGE: {
         DISP_NAME: 'Median Age',
