@@ -4,11 +4,7 @@ from api_server.consts import (
     ACCESS_TOKEN,
     HMDA_ACCESS_TOKEN,
 )
-import data.apis as apis
-import data.db_connect as dbc
-import geo_data.state_fields as stf
-import geo_data.state_query as st
-import geo_data.division_query as divq
+import data.divq
 import geo_data.region_query as regq
 
 import hmda.aggr_query as agq
@@ -17,12 +13,14 @@ import hmda.utils.aggr_flds as agflds
 
 COUNT = 'count'
 
+LTV_FLTR = {'$ne': {'$type': 'string'}, '$lt': 150}
+
 
 def combined_fld_nm(field, aggr_type):
     return agflds.FLD_INF[aggr_type][agflds.PREFIX] + field
 
 
-def add_median_fld(states, field, field_name):
+def add_median_fld(states, field, fld_nm):
     '''
     Calculates the median for a list of states and adds appropriate fields
     to the aggregate collection
@@ -100,54 +98,66 @@ def add_median_fld(states, field, field_name):
             filters = {fldsd.YEAR: year, fldsd.STATE: state}
             dbc.update_fld(db_nm=dbc.HMDA_DB,
                            collect_nm=agq.AGGR_COLLECTION,
-                           fld_nm=field_name,
+                           fld_nm=fld_nm,
                            filters=filters, fld_val=doc[median])
 
     for year in fldsd.YEARS:
         filters = {fldsd.YEAR: year, fldsd.COUNTRY: 'USA'}
         dbc.update_fld(db_nm=dbc.HMDA_DB,
                        collect_nm=agq.AGGR_COLLECTION,
-                       fld_nm=field_name,
+                       fld_nm=fld_nm,
                        filters=filters, fld_val='NA')
 
 
-def add_mean_fld(states, field, field_name):
+def add_mean_fld(states, field, fld_nm, fld_count_nm, geo_level, fld_fltr):
     '''
     Calculates the mean for a list of states and adds appropriate fields
     to the aggregate collection
     '''
-    national_data = {2018: [], 2019: [], 2020: [], 2021: []}
 
-    for state in states:
-        print(f'Creating aggregate for: {state}')
-        PIPELINE = [{"$match": {field: {'$ne': {"$type": "string"},
-                     '$lt': 150}}},
-                    {'$group': {'_id': (f'${fldsd.YEAR}'),
-                     (field_name): {'$avg': f'${field}'},
-                     COUNT: {'$sum': 1}
-                     }},
-                    {'$set': {field_name: {'$round':
-                                           [f'${field_name}', 2]}}}]
+    if geo_level == agflds.STATE:
+        # State level aggregation must be ran first, in order to count the
+        # number of documents used to achieve its mean.
+        for state in states:
+            print(f'Creating aggregate for: {state}')
+            PIPELINE = [{"$match": {field: fld_fltr}},
+                        {'$group': {'_id': (f'${fldsd.YEAR}'),
+                         (fld_nm): {'$avg': f'${field}'},
+                         COUNT: {'$sum': 1}
+                         }},
+                        {'$set': {fld_nm: {'$round':
+                                           [f'${fld_nm}', 2]}}}]
 
-        docs = dbc.aggregate(db_nm=dbc.HMDA_DB,
-                             collect_nm=state,
-                             pipeline=PIPELINE)
+            docs = dbc.aggregate(db_nm=dbc.HMDA_DB,
+                                 collect_nm=state,
+                                 pipeline=PIPELINE)
 
-        for doc in docs:
-            national_data[doc['_id']].append(doc)
-            year = doc['_id']
-            filters = {fldsd.YEAR: year, fldsd.STATE: state}
-            print(doc)
-            print(doc[field_name])
-            dbc.update_fld(db_nm=dbc.HMDA_DB,
-                           collect_nm=agq.AGGR_COLLECTION,
-                           fld_nm=field_name,
-                           filters=filters, fld_val=doc[field_name])
+            for doc in docs:
+                year = doc['_id']
+                filters = {fldsd.YEAR: year, fldsd.STATE: state}
+                update_dict = {fld_nm: doc[fld_nm], fld_count_nm: doc[COUNT]}
+                dbc.update_doc(db_nm=dbc.HMDA_DB,
+                               collect_nm=agq.AGGR_COLLECTION,
+                               update_dict=update_dict,
+                               filters=filters)
+
+    elif (geo_level in [agflds.DIVISION, agflds.REGION, agflds.CNTRY]):
+        # Relies on the count and mean values from lower geo levels.
+        print('Not yet implemented')
+        return False
+
+    else:
+        raise ValueError("Geo level is not a valid value. Must be state, "
+                         "division, region of country. Refer to aggr_flds.")
 
     # For average aggregates, we keep track of each average for state and
     # year, as well as the number of mortgages used to calculate it. Then
     # once all the states are done running, we use those values to
     # calculate the national aggregate manually
+    """
+    national_data = {2018: [], 2019: [], 2020: [], 2021: []}
+    # NOTE: THE FOLLOWING WAS IN THE for doc in docs LOOP IN STATES
+            national_data[doc['_id']].append(doc)
 
     for year in fldsd.YEARS:
         dividend = 0
@@ -156,7 +166,7 @@ def add_mean_fld(states, field, field_name):
         for doc in national_data[year]:
             doc_count = doc[COUNT]
             divisor += doc_count
-            dividend += doc[field_name]*doc_count
+            dividend += doc[fld_nm]*doc_count
 
         national_average = round((dividend/divisor), 2)
         print(f'In the year {year}, {national_average=}')
@@ -164,11 +174,12 @@ def add_mean_fld(states, field, field_name):
         filters = {fldsd.YEAR: year, fldsd.COUNTRY: 'USA'}
         dbc.update_fld(db_nm=dbc.HMDA_DB,
                        collect_nm=agq.AGGR_COLLECTION,
-                       fld_nm=field_name,
+                       fld_nm=fld_nm,
                        filters=filters, fld_val=national_average)
+    """
 
 
-def add_median_linear_dist_fld(states, field, field_name):
+def add_median_linear_dist_fld(states, field, fld_nm):
     '''
     Uses an array to create buckets of fields to calculate the median
     without the use of mongodb aggregates. Need to see if there is a way to
@@ -255,7 +266,7 @@ def add_median_linear_dist_fld(states, field, field_name):
                 filters = {fldsd.YEAR: year, fldsd.STATE: state}
                 dbc.update_fld(db_nm=dbc.HMDA_DB,
                                collect_nm=agq.AGGR_COLLECTION,
-                               fld_nm=field_name,
+                               fld_nm=fld_nm,
                                filters=filters, fld_val=lin_med)
 
     # Setting national value to NA for now
@@ -263,23 +274,29 @@ def add_median_linear_dist_fld(states, field, field_name):
         filters = {fldsd.YEAR: year, fldsd.COUNTRY: 'USA'}
         dbc.update_fld(db_nm=dbc.HMDA_DB,
                        collect_nm=agq.AGGR_COLLECTION,
-                       fld_nm=field_name,
+                       fld_nm=fld_nm,
                        filters=filters, fld_val='NA')
 
     return True
 
 
-def add_aggr_fld(states, aggr_type, field):
+def add_aggr_fld(states, aggr_type, field, fld_fltr=None):
     dbc.connectDB()
-    field_name = combined_fld_nm(field, aggr_type)
+    fld_nm = combined_fld_nm(field, aggr_type)
+    fld_count_nm = fld_nm + "_count"
 
     match aggr_type:
         case agflds.AVG:
-            add_mean_fld(states, field, field_name)
+            add_mean_fld(states,
+                         field,
+                         fld_nm,
+                         fld_count_nm,
+                         agflds.STATE,
+                         fld_fltr)
         case agflds.MED:
-            add_median_fld(states, field, field_name)
+            add_median_fld(states, field, fld_nm)
         case agflds.MED_LIN_DIST:
-            add_median_linear_dist_fld(states, field, field_name)
+            add_median_linear_dist_fld(states, field, fld_nm)
         case _:
             print('Not a valid aggregation type. Stopping.')
             return False
@@ -353,13 +370,14 @@ def add_aggr_api(areas, aggr_type, field):
 
 
 def main():
-    # state_codes = st.fetch_state_codes()
-    # add_aggr_fld(states=state_codes,
-    #              aggr_type=agflds.MED_LIN_DIST,
-    #              field=fldsd.DEBT_TO_INC)
-    states = regq.fetch_dict()
-    print(states)
+    state_codes = st.fetch_codes()
+    state_codes = ['AK']
+    add_aggr_fld(states=state_codes,
+                 aggr_type=agflds.AVG,
+                 field=fldsd.LTV,
+                 fld_fltr=LTV_FLTR)
     """
+    states = regq.fetch_dict()
     add_aggr_api(states=states,
                  aggr_type=agflds.AVG,
                  field=fldsd.LTV)
