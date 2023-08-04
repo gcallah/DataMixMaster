@@ -10,10 +10,8 @@ def get_all_sub_lvls(level=None, codes=None):
     Finds all sub regions within a certain region. IE: Regions in the country,
     divisions in a region, states in a region.
     """
-
     if (level == agf.CNTRY):
         return rgq.fetch_codes()
-
     elif (level == agf.REGION):
         regs = []
         if (codes is None):
@@ -23,9 +21,7 @@ def get_all_sub_lvls(level=None, codes=None):
         divs = []
         for reg in regs:
             divs.extend(dvq.fetch_dict(reg))
-
         return divs
-
     elif (level == agf.DIVISION):
         divs = []
         if (codes is None):
@@ -36,10 +32,9 @@ def get_all_sub_lvls(level=None, codes=None):
         for div in divs:
             states.extend(stq.fetch_state_codes(div))
         return states
-
     else:
         print("Invalid level")
-        return False
+        return None
 
 
 def get_all_of_lvl(level):
@@ -49,16 +44,13 @@ def get_all_of_lvl(level):
 
     if (level == agf.CNTRY):
         return [agf.US]
-
     if (level == agf.REGION):
         return rgq.fetch_codes()
-
     elif (level == agf.DIVISION):
         return get_all_sub_lvls(level=agf.REGION)
-
     else:
         print("Not a valid level. Use either country, region or division")
-        return False
+        return None
 
 
 def get_sub_lvl_code(level):
@@ -66,7 +58,6 @@ def get_sub_lvl_code(level):
     Returns the sub level (IE an input of division returns states, and an
     input of region returns divisions
     """
-
     if (level == agf.CNTRY):
         return agf.REG_CODE
     elif (level == agf.REGION):
@@ -75,7 +66,15 @@ def get_sub_lvl_code(level):
         return agf.ST_CODE
     else:
         print("Invalid level")
-        return False
+        return None
+
+
+LEVEL_TO_CODE = {
+    agf.CNTRY: agf.CNTRY,
+    agf.REGION: agf.REG_CODE,
+    agf.DIVISION: agf.DIV_CODE,
+    agf.STATES: agf.ST_CODE,
+}
 
 
 def get_lvl_code(level):
@@ -83,15 +82,4 @@ def get_lvl_code(level):
     Returns the sub level (IE an input of division returns states, and an
     input of region returns divisions
     """
-
-    if (level == agf.CNTRY):
-        return agf.CNTRY
-    elif (level == agf.REGION):
-        return agf.REG_CODE
-    elif (level == agf.DIVISION):
-        return agf.DIV_CODE
-    elif (level == agf.STATES):
-        return agf.ST_CODE
-    else:
-        print("Invalid level")
-        return False
+    return LEVEL_TO_CODE.get(level)
