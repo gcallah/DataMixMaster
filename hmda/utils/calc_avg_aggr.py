@@ -4,12 +4,16 @@ from api_server.consts import (
     ACCESS_TOKEN,
     HMDA_ACCESS_TOKEN,
 )
-import data.divq
+import data.db_connect as dbc
+import geo_data.division_query as divq
 import geo_data.region_query as regq
+import geo_data.state_query as stq
+import geo_data.state_fields as stf
 
 import hmda.aggr_query as agq
 import hmda.flds_descrs as fldsd
 import hmda.utils.aggr_flds as agflds
+import hmda.utils.geo_entity_utils as gutil
 
 COUNT = 'count'
 
@@ -109,7 +113,7 @@ def add_median_fld(states, field, fld_nm):
                        filters=filters, fld_val='NA')
 
 
-def add_mean_fld(states, field, fld_nm, fld_count_nm, geo_level, fld_fltr):
+def add_mean_fld(codes, field, fld_nm, fld_count_nm, geo_level, fld_fltr):
     '''
     Calculates the mean for a list of states and adds appropriate fields
     to the aggregate collection
@@ -118,8 +122,8 @@ def add_mean_fld(states, field, fld_nm, fld_count_nm, geo_level, fld_fltr):
     if geo_level == agflds.STATE:
         # State level aggregation must be ran first, in order to count the
         # number of documents used to achieve its mean.
-        for state in states:
-            print(f'Creating aggregate for: {state}')
+        for code in codes:
+            print(f'Creating aggregate for: {code}')
             PIPELINE = [{"$match": {field: fld_fltr}},
                         {'$group': {'_id': (f'${fldsd.YEAR}'),
                          (fld_nm): {'$avg': f'${field}'},
@@ -129,12 +133,12 @@ def add_mean_fld(states, field, fld_nm, fld_count_nm, geo_level, fld_fltr):
                                            [f'${fld_nm}', 2]}}}]
 
             docs = dbc.aggregate(db_nm=dbc.HMDA_DB,
-                                 collect_nm=state,
+                                 collect_nm=code,
                                  pipeline=PIPELINE)
 
             for doc in docs:
                 year = doc['_id']
-                filters = {fldsd.YEAR: year, fldsd.STATE: state}
+                filters = {fldsd.YEAR: year, fldsd.STATE: code}
                 update_dict = {fld_nm: doc[fld_nm], fld_count_nm: doc[COUNT]}
                 dbc.update_doc(db_nm=dbc.HMDA_DB,
                                collect_nm=agq.AGGR_COLLECTION,
@@ -143,18 +147,47 @@ def add_mean_fld(states, field, fld_nm, fld_count_nm, geo_level, fld_fltr):
 
     elif (geo_level in [agflds.DIVISION, agflds.REGION, agflds.CNTRY]):
         # Relies on the count and mean values from lower geo levels.
-        print('Not yet implemented')
-        return False
+        for code in codes:
+            print(f'Current code is: {code}')
+            for year in fldsd.YEARS:
+                print(f'Current year is: {year}')
+                dividend = 0
+                divisor = 0
+                for sub_code in gutil.get_all_sub_lvls(level=geo_level,
+                                                       codes=[code]):
+                    filters = {gutil.get_sub_lvl_code(geo_level): sub_code,
+                               fldsd.YEAR: year}
+                    projection = [fld_nm, fld_count_nm]
+                    doc = dbc.select(db_nm=dbc.HMDA_DB,
+                                     collect_nm=agq.AGGR_COLLECTION,
+                                     filters=filters,
+                                     proj=projection,
+                                     limit=9999999)
+
+                    if (len(doc) != 1):
+                        print("Unexpected error, more than one document for "
+                              " the subcode and year.")
+                        return False
+                    else:
+                        dividend += doc[0][fld_nm] * doc[0][fld_count_nm]
+                        divisor += doc[0][fld_count_nm]
+
+                print(f'dividend is: {dividend}')
+                print(f'divisor is: {divisor}')
+                mean = dividend / divisor
+                print(f'mean is: {mean}')
 
     else:
         raise ValueError("Geo level is not a valid value. Must be state, "
                          "division, region of country. Refer to aggr_flds.")
 
+    """
     # For average aggregates, we keep track of each average for state and
     # year, as well as the number of mortgages used to calculate it. Then
     # once all the states are done running, we use those values to
     # calculate the national aggregate manually
-    """
+
+
     national_data = {2018: [], 2019: [], 2020: [], 2021: []}
     # NOTE: THE FOLLOWING WAS IN THE for doc in docs LOOP IN STATES
             national_data[doc['_id']].append(doc)
@@ -280,23 +313,23 @@ def add_median_linear_dist_fld(states, field, fld_nm):
     return True
 
 
-def add_aggr_fld(states, aggr_type, field, fld_fltr=None):
+def add_aggr_fld(codes, aggr_type, field, geo_level, fld_fltr=None):
     dbc.connectDB()
     fld_nm = combined_fld_nm(field, aggr_type)
     fld_count_nm = fld_nm + "_count"
 
     match aggr_type:
         case agflds.AVG:
-            add_mean_fld(states,
+            add_mean_fld(codes,
                          field,
                          fld_nm,
                          fld_count_nm,
-                         agflds.STATE,
+                         geo_level,
                          fld_fltr)
         case agflds.MED:
-            add_median_fld(states, field, fld_nm)
+            add_median_fld(codes, field, fld_nm)
         case agflds.MED_LIN_DIST:
-            add_median_linear_dist_fld(states, field, fld_nm)
+            add_median_linear_dist_fld(codes, field, fld_nm)
         case _:
             print('Not a valid aggregation type. Stopping.')
             return False
@@ -370,11 +403,13 @@ def add_aggr_api(areas, aggr_type, field):
 
 
 def main():
-    state_codes = st.fetch_codes()
-    state_codes = ['AK']
-    add_aggr_fld(states=state_codes,
+    # codes = stq.fetch_codes()
+    # state_codes = ['AK']
+    codes = divq.fetch_codes()
+    add_aggr_fld(codes=codes,
                  aggr_type=agflds.AVG,
                  field=fldsd.LTV,
+                 geo_level=agflds.DIVISION,
                  fld_fltr=LTV_FLTR)
     """
     states = regq.fetch_dict()
