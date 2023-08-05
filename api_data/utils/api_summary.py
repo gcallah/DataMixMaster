@@ -2,11 +2,9 @@
 Generates a CSV file containing a summary of the
 APIs in our database. Writes to stdout.
 """
-import typing as t
-
 import api_data.api_query as aqry
 
-sep = "\t"  # might want other seps down the road!
+SEP = "\t"  # might want other seps down the road!
 ROW_END = '\n'
 
 KOUKOU_SS = 'KouKou'
@@ -28,7 +26,7 @@ def _as_csv_row(*args):
     """
     Converts arguments to CSV row.
     """
-    return sep.join(args) + ROW_END
+    return SEP.join(args) + ROW_END
 
 
 def _convert_api(api: dict) -> str:
@@ -61,7 +59,7 @@ API_FLDS = {
 }
 
 
-def _prep_apis(api_list: list) -> t.List[dict]:
+def _prep_apis(api_list: list) -> list:
     """
     Put APIs into a structure that will make it easy
     to assemble a CSV.
