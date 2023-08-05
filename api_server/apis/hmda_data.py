@@ -209,3 +209,24 @@ class HMDAStateList(Resource):
         except ValueError as e:
             raise wz.BadRequest(f'Bad param: {str(e)}')
         return {MORTGAGES: loans}
+
+
+@api.route(f'/{AGGR}/<geo_level>/<geo_code>/<aggr_fld>')
+class HMDAAvgAggr(Resource):
+    """
+    This endpoints gets a single average aggregate for a single geo entity.
+    """
+    params = {}
+    params = add_access_token(params)
+
+    @api.response(HTTPStatus.OK, 'Success')
+    @api.response(HTTPStatus.NOT_FOUND, 'Data not found')
+    @api.response(HTTPStatus.BAD_REQUEST, 'Parameter not found')
+    @api.response(HTTPStatus.FORBIDDEN,
+                  'You are not allowed access to this data.')
+    @api.doc(params=params)
+    def get(self, geo_code, field):
+        """
+        Returns a single average aggregate field from a geo entity
+        """
+        return True
