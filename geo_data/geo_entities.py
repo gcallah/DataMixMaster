@@ -37,20 +37,25 @@ def get_all_sub_lvls(level=None, codes=None):
         return None
 
 
+ALL_LEVEL_CODES = {
+    agf.CNTRY: [agf.US],
+    agf.REGION: rgq.fetch_codes(),
+    agf.DIVISION: dvq.fetch_codes(),
+}
+
+
 def get_all_of_lvl(level):
     """
     Returns all possible values for an aggregation level (state, region, etc..)
     """
+    return ALL_LEVEL_CODES.get(level)
 
-    if (level == agf.CNTRY):
-        return [agf.US]
-    if (level == agf.REGION):
-        return rgq.fetch_codes()
-    elif (level == agf.DIVISION):
-        return get_all_sub_lvls(level=agf.REGION)
-    else:
-        print("Not a valid level. Use either country, region or division")
-        return None
+
+LEVEL_TO_SUB_CODE = {
+    agf.CNTRY: agf.REG_CODE,
+    agf.REGION: agf.DIV_CODE,
+    agf.DIVISION: agf.ST_CODE,
+}
 
 
 def get_sub_lvl_code(level):
@@ -58,22 +63,14 @@ def get_sub_lvl_code(level):
     Returns the sub level (IE an input of division returns states, and an
     input of region returns divisions
     """
-    if (level == agf.CNTRY):
-        return agf.REG_CODE
-    elif (level == agf.REGION):
-        return agf.DIV_CODE
-    elif (level == agf.DIVISION):
-        return agf.ST_CODE
-    else:
-        print("Invalid level")
-        return None
+    return LEVEL_TO_SUB_CODE.get(level)
 
 
 LEVEL_TO_CODE = {
     agf.CNTRY: agf.CNTRY,
     agf.REGION: agf.REG_CODE,
     agf.DIVISION: agf.DIV_CODE,
-    agf.STATES: agf.ST_CODE,
+    agf.STATE: agf.ST_CODE,
 }
 
 

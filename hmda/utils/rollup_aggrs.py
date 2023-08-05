@@ -1,9 +1,10 @@
 import data.db_connect as dbc
 
+import geo_data.geo_entities as gutil
+
 import hmda.aggr_query as agq
 import hmda.flds_descrs as fldsd
 import hmda.flds_interface as fldsi
-import hmda.geo_entity_utils as geu
 import hmda.utils.aggr_flds as agf
 
 FLDS_TO_NA = [fldsd.AVG_LTV, fldsd.MED_LOAN_AMT, fldsd.LIN_MED_DEBT_TO_INC]

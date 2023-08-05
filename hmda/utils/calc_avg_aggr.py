@@ -6,6 +6,7 @@ from api_server.consts import (
 )
 import data.db_connect as dbc
 import geo_data.division_query as divq
+import geo_data.geo_entities as gutil
 import geo_data.region_query as regq
 import geo_data.state_query as stq
 import geo_data.state_fields as stf
@@ -13,7 +14,6 @@ import geo_data.state_fields as stf
 import hmda.aggr_query as agq
 import hmda.flds_descrs as fldsd
 import hmda.utils.aggr_flds as agflds
-import hmda.utils.geo_entity_utils as gutil
 
 COUNT = 'count'
 
@@ -153,6 +153,9 @@ def add_mean_fld(codes, field, fld_nm, fld_count_nm, geo_level, fld_fltr):
                 print(f'Current year is: {year}')
                 dividend = 0
                 divisor = 0
+                print(geo_level)
+                print(code)
+                print(gutil.get_all_sub_lvls(level=geo_level, codes=[code]))
                 for sub_code in gutil.get_all_sub_lvls(level=geo_level,
                                                        codes=[code]):
                     filters = {gutil.get_sub_lvl_code(geo_level): sub_code,
@@ -172,44 +175,19 @@ def add_mean_fld(codes, field, fld_nm, fld_count_nm, geo_level, fld_fltr):
                         dividend += doc[0][fld_nm] * doc[0][fld_count_nm]
                         divisor += doc[0][fld_count_nm]
 
-                print(f'dividend is: {dividend}')
-                print(f'divisor is: {divisor}')
                 mean = dividend / divisor
-                print(f'mean is: {mean}')
+
+                filters = {fldsd.YEAR: year, gutil.get_lvl_code(geo_level): code}
+                update_dict = {fld_nm: mean, fld_count_nm: divisor}
+                dbc.update_doc(db_nm=dbc.HMDA_DB,
+                               collect_nm=agq.AGGR_COLLECTION,
+                               update_dict=update_dict,
+                               filters=filters)
+
 
     else:
         raise ValueError("Geo level is not a valid value. Must be state, "
                          "division, region of country. Refer to aggr_flds.")
-
-    """
-    # For average aggregates, we keep track of each average for state and
-    # year, as well as the number of mortgages used to calculate it. Then
-    # once all the states are done running, we use those values to
-    # calculate the national aggregate manually
-
-
-    national_data = {2018: [], 2019: [], 2020: [], 2021: []}
-    # NOTE: THE FOLLOWING WAS IN THE for doc in docs LOOP IN STATES
-            national_data[doc['_id']].append(doc)
-
-    for year in fldsd.YEARS:
-        dividend = 0
-        divisor = 0
-
-        for doc in national_data[year]:
-            doc_count = doc[COUNT]
-            divisor += doc_count
-            dividend += doc[fld_nm]*doc_count
-
-        national_average = round((dividend/divisor), 2)
-        print(f'In the year {year}, {national_average=}')
-
-        filters = {fldsd.YEAR: year, fldsd.COUNTRY: 'USA'}
-        dbc.update_fld(db_nm=dbc.HMDA_DB,
-                       collect_nm=agq.AGGR_COLLECTION,
-                       fld_nm=fld_nm,
-                       filters=filters, fld_val=national_average)
-    """
 
 
 def add_median_linear_dist_fld(states, field, fld_nm):
@@ -405,11 +383,12 @@ def add_aggr_api(areas, aggr_type, field):
 def main():
     # codes = stq.fetch_codes()
     # state_codes = ['AK']
-    codes = divq.fetch_codes()
+    # codes = regq.fetch_codes()
+    codes = [agflds.US]
     add_aggr_fld(codes=codes,
                  aggr_type=agflds.AVG,
                  field=fldsd.LTV,
-                 geo_level=agflds.DIVISION,
+                 geo_level=agflds.CNTRY,
                  fld_fltr=LTV_FLTR)
     """
     states = regq.fetch_dict()
