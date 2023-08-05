@@ -116,24 +116,56 @@ countries = [
     # 'ZAF',
 ]
 
+# this set will differ for each data series
+EXCLUDE_STATES = [
+    'AL',
+    'LA',
+    'MS',
+    'SC',
+    'TN',
+]
+
 ds_info = {
     PASS_PHRASE: os.environ['DS_ADDER_KEY'],
     CREATOR: source,
-    NAME: 'Financial Industry Employees',
-    DESCR: '',
-    CITE: 'U.S. Bureau of Labor Statistics, retrieved from FRED',
-    UNITS: 'Thousands of Persons, Seasonally Adjusted',
-    CAT_CODE: 'BANK',
-    CAT_CODE2: 'LABUS',
-    STYPE: MONTHLY,
-    DOMAIN: CUMULATIVE,
-    START_DATE: '1990',
+    NAME: "Bachelor's Degree or Higher",
+    DESCR: """Estimate of educational attainment  \
+for population 18 years old \
+and over whose highest degree was a bachelor's, master's, or professional \
+or doctorate degree (ACS variable S1501_C02_015E from table S1501). \
+ \
+For more information about the subject definitions, see the ACS technical \
+documentation. \
+ \
+Data for 2020 are based on the experimental  \
+estimates from the 1-year American \
+Community Survey released by the Census Bureau instead of the traditional \
+1-year estimates. For more information, visit the 2020 ACS 1-Year \
+Experimental Data Release page. \
+ \
+Single-year estimates from the American Community Survey (ACS) are "period" \
+estimates derived from a data sample collected over a period of time, as \
+opposed to "point-in-time" estimates such as those from past decennial \
+censuses. ACS single-year estimates include data collected over a 12-month \
+period; explicitly the calendar year (e.g., the 2015 ACS covers the period \
+from January 2015 through December 2015). \
+ \
+Please see the ACS handbook (Section 3, "Understanding and Using ACS \
+Single-Year and Multiyear Estimates" p. 13) for a comprehensive set of \
+details and clarifications.""",
+    CITE: 'U.S. Census Bureau, retrieved from FRED',
+    UNITS: 'Percent, Not Seasonally Adjusted',
+    CAT_CODE: 'EDUCA',
+    # CAT_CODE2: 'LABUS',
+    STYPE: ANNUALLY,
+    DOMAIN: PERCENT,
+    START_DATE: '2006',
 }
 # FRED series typically have some code either before or after the geo code;
 # but generally not both. So one of these will often be blank.
 # There are exceptions!
-SERIES_PRE = ''
-SERIES_POST = 'FIRE'
+SERIES_PRE = 'GCT1502'
+SERIES_POST = ''
 
 
 def find_country(countries, code3):
@@ -173,6 +205,8 @@ def add_countries(countries: dict):
 
 def add_states(states, by_fips=False):
     for code in states:
+        if code in EXCLUDE_STATES:
+            continue
         this_ds = ds_info.copy()
         state_nm = states[code]
         this_ds[NAME] = f'{state_nm}: {ds_info[NAME]}'

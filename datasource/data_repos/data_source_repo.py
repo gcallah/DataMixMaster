@@ -8,7 +8,7 @@ import common.log as lg
 
 import api_data.api_query as aqry
 from api_data.api_query import fetch_API
-import data.api_stats as astats
+import api_data.api_stats as astats
 
 import datasource.data_repos.data_repo as repo
 

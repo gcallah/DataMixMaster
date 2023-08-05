@@ -1,5 +1,5 @@
 """
-This is our interface to our api data.
+This is our interface to stats for our api data.
 """
 import data.db_connect as dbc
 import api_data.api_query as aqry

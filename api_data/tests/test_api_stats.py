@@ -3,7 +3,7 @@ from unittest.mock import patch
 import pytest
 
 import api_data.api_query as aqry
-import data.api_stats as astats
+import api_data.api_stats as astats
 
 BAD_API_ID = 'Surely a bad API!'
 
