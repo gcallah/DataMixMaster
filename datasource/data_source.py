@@ -20,7 +20,7 @@ import common.form_filler as ff
 import common.to_json as tjs
 import common.time_fmts as tfmt
 
-import data.apis as apis
+import api_data.api_query as aqry
 import data.auth as auth
 import data.cat_query as cat_qry
 import data.data_fmts as dfmts
@@ -393,7 +393,7 @@ class DataSource(RepoObj):
         """
         if auth.phrase_ok(type(self).__name__, pass_phrase,
                           user):
-            return apis.create_api(self.to_json())
+            return aqry.create_api(self.to_json())
         else:
             raise ValueError(NO_AUTH_MSG)
 

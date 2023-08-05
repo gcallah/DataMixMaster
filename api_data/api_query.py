@@ -45,8 +45,8 @@ def _get_filters(
 
 def fetch_APIs(
     active_only: bool = True,
-    cat_code: t.Optional[str] = None,
-    subset_nm: t.Optional[str] = None,
+    cat_code: str = None,
+    subset_nm: str = None,
 ):
     """
     Fetches APIs. Optionally filter which APIs to fetch with the
@@ -64,36 +64,6 @@ def fetch_APIs(
     db_nm = dbc.setup_connection(dbc.API_DB)
     return dbc.select(db_nm, API_COLLECT, filters=filters,
                       sort=dbc.ASC, sort_fld=API_NM)
-
-
-def search_APIs(regex: str):
-    """
-    Searches APIs by regex.
-    We might need to add:
-    subset_nm: If None (default), does not filter APIs by what API subsets.
-               If a string, returns APIs only belonging to the subset.
-    We're going to process the return of search_collection here:
-        a little inefficient, but we get a much more efficient return.
-    We might look to improve this later.
-    """
-    db_nm = dbc.setup_connection(dbc.API_DB)
-    matching_apis = dbc.search_collection(db_nm,
-                                          API_COLLECT,
-                                          API_NM,
-                                          regex,
-                                          active=True)
-    ret = []
-    for api in matching_apis:
-        ret.append(
-            {
-                dbc.DB_ID: api[dbc.DB_ID],
-                API_ID: api[API_ID],
-                API_NM: api[API_NM],
-                CAT_CODE: api[CAT_CODE],
-                CAT_CODE2: api.get(CAT_CODE2, '')
-            }
-        )
-    return ret
 
 
 def fetch_API(api_id: str):

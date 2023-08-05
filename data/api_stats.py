@@ -2,14 +2,14 @@
 This is our interface to our api data.
 """
 import data.db_connect as dbc
-import data.apis as apis
+import api_data.api_query as aqry
 
-SUCCESS = apis.SUCCESS
+SUCCESS = aqry.SUCCESS
 
 API_STATS_COLLECT = 'api_stats'
 
 # fields
-API_ID = apis.API_ID
+API_ID = aqry.API_ID
 FETCHES = 'fetches'
 ERRORS = 'errors'
 CONSEC_ERRORS = 'consec_errors'
@@ -37,7 +37,7 @@ def add_stats_for_api(api_id: str):
     We will add a new API to the stats with all zero counts.
     """
     db_nm = dbc.setup_connection(dbc.API_DB)
-    if not apis.api_exists(api_id):
+    if not aqry.api_exists(api_id):
         raise ValueError(f"Can't add stats for non-existent API {api_id}")
     if stats_exist_for_api(api_id):
         raise ValueError(f"Can't insert duplicate stats for {api_id}")

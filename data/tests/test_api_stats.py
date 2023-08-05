@@ -2,7 +2,7 @@ from unittest.mock import patch
 
 import pytest
 
-import data.apis as apis
+import api_data.api_query as aqry
 import data.api_stats as astats
 
 BAD_API_ID = 'Surely a bad API!'
@@ -14,13 +14,13 @@ def create_test_api(mock_cat_exists) -> str:
     Inserts an API into our database. Returns the API's id.
     """
     # delete it in case an earlier test left it around
-    apis.del_api(apis.TEST_API_ID)
-    ret = apis.create_api(apis.TEST_API_FLDS)
+    aqry.del_api(aqry.TEST_API_ID)
+    ret = aqry.create_api(aqry.TEST_API_FLDS)
     # If we try to insert an API that already exists while testing,
     # that is definitly an error that should break the test.
-    if ret == apis.API_EXISTS:
+    if ret == aqry.API_EXISTS:
         raise ValueError(f"An API with id (id={TEST_API_ID}) already exists!")
-    return apis.TEST_API_ID
+    return aqry.TEST_API_ID
 
 
 @pytest.fixture(scope='function')
@@ -32,16 +32,16 @@ def api():
     """
     create_test_api()
     yield
-    apis.del_api(apis.TEST_API_ID)
+    aqry.del_api(aqry.TEST_API_ID)
 
 
 @pytest.fixture(scope='function')
 def stats():
     # clear out stats in case left by another test
-    astats.del_stats_for_api(apis.TEST_API_ID)
-    astats.add_stats_for_api(apis.TEST_API_ID)
+    astats.del_stats_for_api(aqry.TEST_API_ID)
+    astats.add_stats_for_api(aqry.TEST_API_ID)
     yield
-    astats.del_stats_for_api(apis.TEST_API_ID)
+    astats.del_stats_for_api(aqry.TEST_API_ID)
 
 
 def test_update_stats_for_api(api, stats):
@@ -50,8 +50,8 @@ def test_update_stats_for_api(api, stats):
     Since we aren't setting the error flag, the error totals should still be
     zero.
     """
-    astats.update_stats_for_api(apis.TEST_API_ID)
-    new_stats = astats.fetch_stats_for_api(apis.TEST_API_ID)
+    astats.update_stats_for_api(aqry.TEST_API_ID)
+    new_stats = astats.fetch_stats_for_api(aqry.TEST_API_ID)
     assert new_stats[astats.FETCHES] == 1
     assert new_stats[astats.ERRORS] == 0
     assert new_stats[astats.CONSEC_ERRORS] == 0
@@ -62,8 +62,8 @@ def test_update_stats_for_api_w_error(api, stats):
     Fetches are 0 when we create the stats, so should be one after update.
     Since we are setting the error flag, the error totals should be 1.
     """
-    astats.update_stats_for_api(apis.TEST_API_ID, error=True)
-    new_stats = astats.fetch_stats_for_api(apis.TEST_API_ID)
+    astats.update_stats_for_api(aqry.TEST_API_ID, error=True)
+    new_stats = astats.fetch_stats_for_api(aqry.TEST_API_ID)
     assert new_stats[astats.FETCHES] == 1
     assert new_stats[astats.ERRORS] == 1
     assert new_stats[astats.CONSEC_ERRORS] == 1
@@ -77,14 +77,14 @@ def test_update_stats_for_api_first_time(api):
     (We don't use the `stats` fixture so that there are not stats for this
     API.)
     """
-    assert not astats.stats_exist_for_api(apis.TEST_API_ID)
-    astats.update_stats_for_api(apis.TEST_API_ID)
-    assert astats.stats_exist_for_api(apis.TEST_API_ID)
-    astats.del_stats_for_api(apis.TEST_API_ID)
+    assert not astats.stats_exist_for_api(aqry.TEST_API_ID)
+    astats.update_stats_for_api(aqry.TEST_API_ID)
+    assert astats.stats_exist_for_api(aqry.TEST_API_ID)
+    astats.del_stats_for_api(aqry.TEST_API_ID)
 
 
 def test_fetch_stats_for_api(api, stats):
-    assert astats.fetch_stats_for_api(apis.TEST_API_ID) is not None
+    assert astats.fetch_stats_for_api(aqry.TEST_API_ID) is not None
 
 
 def test_fetch_stats_for_bad_api(api, stats):
@@ -98,7 +98,7 @@ def test_fetch_API_stats(api, stats):
 
 
 def test_stats_exist_for_api(api, stats):
-    assert astats.stats_exist_for_api(apis.TEST_API_ID)
+    assert astats.stats_exist_for_api(aqry.TEST_API_ID)
 
 
 def test_stats_exist_for_bad_api(api, stats):
@@ -115,13 +115,13 @@ def test_add_stats_for_dup_api(api, stats):
     We can't add two stats records for the same API.
     """
     with pytest.raises(ValueError):
-        astats.add_stats_for_api(apis.TEST_API_ID)
+        astats.add_stats_for_api(aqry.TEST_API_ID)
 
 
 def test_add_stats_for_api(api):
-    astats.del_stats_for_api(apis.TEST_API_ID)
-    assert astats.add_stats_for_api(apis.TEST_API_ID) is not None
-    astats.del_stats_for_api(apis.TEST_API_ID)
+    astats.del_stats_for_api(aqry.TEST_API_ID)
+    assert astats.add_stats_for_api(aqry.TEST_API_ID) is not None
+    astats.del_stats_for_api(aqry.TEST_API_ID)
 
 
 def test_del_stats_for_api(api):
@@ -130,6 +130,6 @@ def test_del_stats_for_api(api):
     Then delete them.
     Then make sure they are gone.
     """
-    astats.add_stats_for_api(apis.TEST_API_ID)
-    astats.del_stats_for_api(apis.TEST_API_ID)
-    assert not astats.stats_exist_for_api(apis.TEST_API_ID)
+    astats.add_stats_for_api(aqry.TEST_API_ID)
+    astats.del_stats_for_api(aqry.TEST_API_ID)
+    assert not astats.stats_exist_for_api(aqry.TEST_API_ID)

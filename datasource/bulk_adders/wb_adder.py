@@ -238,20 +238,19 @@ DEPENDENCIES = [
 ds_info = {
     PASS_PHRASE: os.environ['DS_ADDER_KEY'],
     CREATOR: source,
-    'indicator': 'IS.AIR.DPRT',
-    NAME: 'Air Transport, Registered Carrier Departures Worldwide',
-    DESCR: """Registered carrier departures worldwide are \
-domestic takeoffs and \
-takeoffs abroad of air carriers registered in the country.""",
+    'indicator': 'IQ.CPA.FINS.XQ',
+    NAME: 'CPIA Financial Sector Rating',
+    DESCR: """Financial sector assesses the structure of the \
+financial sector and the policies and regulations that affect it.""",
     CITE: 'World Bank Data Catalog',
     SOURCE: 'The World Bank',
-    CAT_CODE: 'AIRTR',
+    CAT_CODE: 'BANK',
     # CAT_CODE2: '',
     STYPE: '1Y',
-    DOMAIN: TOTAL,
-    START_DATE: '1990',
+    DOMAIN: RATING,
+    START_DATE: '2013',
     # 'end_date': '1990',
-    UNITS: 'Number of takeoffs',
+    UNITS: 'Rating from 1 to 6',
 }
 
 

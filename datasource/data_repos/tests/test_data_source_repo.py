@@ -7,7 +7,7 @@ from unittest.mock import patch
 from common.api_consts import CREATOR, CAT_CODE
 from common.constants import SUCCESS
 
-import data.apis as db_api
+import api_data.api_query as aqry
 
 import datasource.data_repos.data_source_repo as dsrc_repo
 import datasource.data_source as dsrc
@@ -61,16 +61,16 @@ def new_repo_w_no_dsrc():
 
 @patch('data.cat_query.cat_exists', return_value=True)
 def create_api(mock_cat_exists):
-    return db_api.create_api(TEST_DSRC)
+    return aqry.create_api(TEST_DSRC)
 
 
 @pytest.fixture(scope='function')
 def temp_api():
-    del_ret = db_api.del_api(TEST_API_ID)
+    del_ret = aqry.del_api(TEST_API_ID)
     yield create_api()
     if del_ret != SUCCESS:
         # if it wasn't there when we started, remove it:
-        db_api.del_api(TEST_API_ID)
+        aqry.del_api(TEST_API_ID)
 
 
 def test_repos_are_loaded(new_repo_w_one_dsrc):

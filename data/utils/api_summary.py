@@ -4,7 +4,7 @@ APIs in our database. Writes to stdout.
 """
 import typing as t
 
-import data.apis as apis
+import api_data.api_query as aqry
 
 sep = "\t"  # might want other seps down the road!
 ROW_END = '\n'
@@ -15,9 +15,9 @@ SFA_SS = 'SFA'
 
 
 CSV_FLDS = {
-    apis.API_ID: lambda api: api[apis.API_ID],
-    apis.API_NM: lambda api: api[apis.API_NM],
-    apis.CAT_CODE: lambda api: api.get(apis.CAT_CODE, ''),
+    aqry.API_ID: lambda api: api[aqry.API_ID],
+    aqry.API_NM: lambda api: api[aqry.API_NM],
+    aqry.CAT_CODE: lambda api: api.get(aqry.CAT_CODE, ''),
     KOUKOU_SS: lambda api: str(api.get(KOUKOU_SS, 0)),
     AFRICA_SS: lambda api: str(api.get(AFRICA_SS, 0)),
     SFA_SS: lambda api: str(api.get(SFA_SS, 0)),
@@ -51,13 +51,13 @@ def produce_csv(api_list: list):
 
 
 API_FLDS = {
-    apis.API_ID: lambda api: api[apis.API_ID],
-    apis.API_NM: lambda api: api[apis.API_NM],
-    apis.CAT_CODE: lambda api: api.get(apis.CAT_CODE, ''),
-    apis.STYPE: lambda api: api.get(apis.STYPE, ''),
-    KOUKOU_SS: lambda api: api[apis.API_SUBSET].get(KOUKOU_SS, ''),
-    AFRICA_SS: lambda api: api[apis.API_SUBSET].get(AFRICA_SS, ''),
-    SFA_SS: lambda api: api[apis.API_SUBSET].get(SFA_SS, ''),
+    aqry.API_ID: lambda api: api[aqry.API_ID],
+    aqry.API_NM: lambda api: api[aqry.API_NM],
+    aqry.CAT_CODE: lambda api: api.get(aqry.CAT_CODE, ''),
+    aqry.STYPE: lambda api: api.get(aqry.STYPE, ''),
+    KOUKOU_SS: lambda api: api[aqry.API_SUBSET].get(KOUKOU_SS, ''),
+    AFRICA_SS: lambda api: api[aqry.API_SUBSET].get(AFRICA_SS, ''),
+    SFA_SS: lambda api: api[aqry.API_SUBSET].get(SFA_SS, ''),
 }
 
 
@@ -72,7 +72,7 @@ def _prep_apis(api_list: list) -> t.List[dict]:
 
 
 def _get_apis():
-    return apis.fetch_APIs()
+    return aqry.fetch_APIs()
 
 
 def get_summary():

@@ -6,8 +6,8 @@ from common.api_consts import (
 
 import common.log as lg
 
-import data.apis as db_api
-from data.apis import fetch_API
+import api_data.api_query as aqry
+from api_data.api_query import fetch_API
 import data.api_stats as astats
 
 import datasource.data_repos.data_repo as repo
@@ -134,7 +134,7 @@ class DataSources(repo.Repo):
 
     def load_all(self):
         print(f'{repo.LOAD_MSG} data sources')
-        data_src_dicts = db_api.fetch_APIs_as_dict()
+        data_src_dicts = aqry.fetch_APIs_as_dict()
         for dsrc_id in data_src_dicts:
             try:
                 self.insert(data_src_dicts[dsrc_id])
