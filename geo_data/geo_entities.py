@@ -73,7 +73,7 @@ LEVEL_TO_CODE = {
     agf.CNTRY: agf.CNTRY,
     agf.REGION: agf.REG_CODE,
     agf.DIVISION: agf.DIV_CODE,
-    agf.STATES: agf.ST_CODE,
+    agf.STATE: agf.ST_CODE,
 }
 
 
