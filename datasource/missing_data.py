@@ -55,7 +55,7 @@ MD_HANDLERS = {
         {DESCR: 'Remove the row with missing data',
          HANDLER: remove},
     LEAVE:
-        {DESCR: 'Leave the row as is.',
+        {DESCR: 'Leave the row as is',
          HANDLER: use_nan},
     ZERO:
         {DESCR: 'Insert a zero',
