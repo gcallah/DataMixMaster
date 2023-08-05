@@ -6,6 +6,7 @@ from api_server.consts import (
 )
 import data.db_connect as dbc
 import geo_data.division_query as divq
+import geo_data.geo_entities as gutil
 import geo_data.region_query as regq
 import geo_data.state_query as stq
 import geo_data.state_fields as stf
@@ -13,7 +14,6 @@ import geo_data.state_fields as stf
 import hmda.aggr_query as agq
 import hmda.flds_descrs as fldsd
 import hmda.utils.aggr_flds as agflds
-import hmda.utils.geo_entity_utils as gutil
 
 COUNT = 'count'
 
