@@ -9,7 +9,7 @@ import werkzeug.exceptions as wz
 
 import common.api_common as acmn
 from common.constants import START_DATE, END_DATE
-import data.utils.api_summary as apisum
+import api_data.utils.api_summary as apisum
 import datasource.data_repos.data_source_repo as dsrc_repo
 
 from api_server.consts import (
