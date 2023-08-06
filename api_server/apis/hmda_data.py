@@ -11,12 +11,15 @@ import werkzeug.exceptions as wz
 
 import common.api_common as acmn
 
+import geo_data.geo_entities as gent
+
 import hmda.flds_interface as hmdaflds
 import hmda.state_query as sq
 import hmda.state_query_form as sqf
 import hmda.aggr_query as aq
 import hmda.aggr_query_form as aqf
 import hmda.aggr_query_flds as aqflds
+import hmda.utils.aggr_flds as agflds
 
 from api_server.consts import (
     ACCESS_TOKEN,
@@ -225,8 +228,33 @@ class HMDAAvgAggr(Resource):
     @api.response(HTTPStatus.FORBIDDEN,
                   'You are not allowed access to this data.')
     @api.doc(params=params)
-    def get(self, geo_code, field):
+    def get(self, geo_level, geo_code, aggr_fld):
         """
         Returns a single average aggregate field from a geo entity
         """
-        return True
+        valid = gent.is_valid_code_for_level(geo_level, geo_code)
+        flds = [aggr_fld]
+        states = []
+        nation = False
+        regions = []
+        divisions = []
+
+        if geo_level == agflds.CNTRY:
+            nation = True
+        elif geo_level == agflds.REGION:
+            regions = [geo_code]
+        elif geo_level == agflds.DIVISION:
+            divisions = [geo_code]
+        elif geo_level == agflds.STATE:
+            states = [geo_code]
+
+        if valid:
+            vals = aq.fetch_aggr_data(flds=flds,
+                                      states=states,
+                                      nation=nation,
+                                      regions=regions,
+                                      divisions=divisions)
+            return vals
+
+        else:
+            raise wz.BadRequest("The geo_code is not valid for the geo_level")

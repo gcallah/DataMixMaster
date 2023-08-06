@@ -41,6 +41,7 @@ ALL_LEVEL_CODES = {
     agf.CNTRY: [agf.US],
     agf.REGION: rgq.fetch_codes(),
     agf.DIVISION: dvq.fetch_codes(),
+    agf.STATE: stq.fetch_codes(),
 }
 
 
@@ -80,3 +81,10 @@ def get_lvl_code(level):
     input of region returns divisions
     """
     return LEVEL_TO_CODE.get(level)
+
+
+def is_valid_code_for_level(level, code):
+    """
+    Verifies whether or not the given geo_code is a part of the geo level.
+    """
+    return code in ALL_LEVEL_CODES.get(level)
