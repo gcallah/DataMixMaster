@@ -239,15 +239,14 @@ class HMDAAvgAggr(Resource):
         regions = []
         divisions = []
 
-        match geo_level:
-            case agflds.CNTRY:
-                nation = True
-            case agflds.REGION:
-                regions = [geo_code]
-            case agflds.DIVISION:
-                divisions = [geo_code]
-            case agflds.STATE:
-                states = [geo_code]
+        if geo_level == agflds.CNTRY:
+            nation = True
+        elif geo_level == agflds.REGION:
+            regions = [geo_code]
+        elif geo_level == agflds.DIVISION:
+            divisions = [geo_code]
+        elif geo_level == agflds.STATE:
+            states = [geo_code]
 
         if valid:
             vals = aq.fetch_aggr_data(flds=flds,
