@@ -113,44 +113,31 @@ def test_del_api():
     assert not aqry.api_exists(aqry.TEST_API_ID)
 
 
-def test_fetch_APIs(api):
+def test_fetch_list(api):
     """
     We assume the API db must have at least one API!
     """
-    api_list = aqry.fetch_APIs()
+    api_list = aqry.fetch_list()
     assert(isinstance(api_list, list))
     assert(len(api_list) > 0)
 
 
-def test_fetch_APIs_as_dict(api):
+def test_fetch_dict(api):
     """
     We assume the API db must have at least one API!
     """
-    api_dict = aqry.fetch_APIs_as_dict()
+    api_dict = aqry.fetch_dict()
     assert(isinstance(api_dict, dict))
     assert(len(api_dict) > 0)
 
 
-# @pytest.mark.skip("We aren't using this feature and we need to figure out how to mock it."
-def test_fetch_APIs_by_cat(api):
-    """
-    We will use a known API cat here.
-    """
-    api_list = aqry.fetch_APIs(cat_code=aqry.TEST_CAT_CODE)
-    assert(isinstance(api_list, list))
-    assert len(api_list) > 0
-    for doc in api_list:
-        # every api fetched should be of this cat:
-        assert(doc[cqry.CAT_CODE] == aqry.TEST_CAT_CODE)
-
-
-def test_fetch_APIs_by_subset(api):
+def test_fetch_list_by_subset(api):
     """
     We will use a known API subset here.
 
     TODO: create API that does not belong to this subset
     """
-    api_list = aqry.fetch_APIs(subset_nm=aqry.TEST_SUBSET)
+    api_list = aqry.fetch_list(subset_nm=aqry.TEST_SUBSET)
     assert(isinstance(api_list, list))
     assert len(api_list) > 0
     for doc in api_list:
@@ -158,10 +145,10 @@ def test_fetch_APIs_by_subset(api):
         assert(doc[aqry.API_SUBSET][aqry.TEST_SUBSET] == 1)
 
 
-def test_fetch_APIs_by_subset_as_dict(api):
+def test_fetch_dict_by_subset(api):
     """
     Test that we can return a subset of APIs as a dict.
     """
-    api_dict = aqry.fetch_APIs_as_dict(subset_nm=aqry.TEST_SUBSET)
+    api_dict = aqry.fetch_dict(subset_nm=aqry.TEST_SUBSET)
     assert(isinstance(api_dict, dict))
     assert len(api_dict) > 0

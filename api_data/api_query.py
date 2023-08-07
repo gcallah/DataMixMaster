@@ -1,8 +1,6 @@
 """
 This is our interface to our api data.
 """
-import typing as t
-
 from common.api_consts import (
     ACTIVE, API_ID, API_NM, API_SUBSET, CAT_CODE, CAT_CODE2,
     COL_HDR_PATH, COL_HDR_KIND, DATA_PATH, DATA_KIND,
@@ -27,8 +25,7 @@ IS_SUBSET_MBR = 1  # marks API a member of an API subset
 
 def _get_filters(
     active_only: bool,
-    cat_code: t.Optional[str],
-    subset_nm: t.Optional[str],
+    subset_nm: str,
 ):
     """
     Assembles the filters for fetching APIs.
@@ -36,31 +33,25 @@ def _get_filters(
     filters = {}
     if active_only:
         filters[ACTIVE] = active_only
-    if cat_code:
-        filters[CAT_CODE] = cat_code
     if subset_nm:
         filters[f'{API_SUBSET}.{subset_nm}'] = IS_SUBSET_MBR
     return filters
 
 
-def fetch_APIs(
+def fetch_list(
     active_only: bool = True,
-    cat_code: str = None,
     subset_nm: str = None,
-):
+) -> list:
     """
     Fetches APIs. Optionally filter which APIs to fetch with the
     following parameters:
 
     active_only: If True (default), returns only active APIs.
                  If False, returns active and inactive APIs.
-    cat_code: If None (default), does not filter APIs by category.
-              If a string, returns APIs only belonging to a category with
-              that code.
     subset_nm: If None (default), does not filter APIs by what API subsets.
                If a string, returns APIs only belonging to the subset.
     """
-    filters = _get_filters(active_only, cat_code, subset_nm)
+    filters = _get_filters(active_only, subset_nm)
     db_nm = dbc.setup_connection(dbc.API_DB)
     return dbc.select(db_nm, API_COLLECT, filters=filters,
                       sort=dbc.ASC, sort_fld=API_NM)
@@ -74,28 +65,19 @@ def fetch_API(api_id: str):
     return dbc.fetch_one(db_nm, API_COLLECT, filters={API_ID: api_id})
 
 
-def API_list_to_API_dict(API_list):
-    """
-    Given a list of APIs, convert it to a dict of APIs,
-    with API_ID as the key.
-    """
-    API_dict = {}
-    for API in API_list:
-        API_dict[API[API_ID]] = API
-    return API_dict
-
-
-def fetch_APIs_as_dict(
+def fetch_dict(
     active_only: bool = True,
-    cat_code: t.Optional[str] = None,
-    subset_nm: t.Optional[str] = None,
+    subset_nm: str = None,
 ) -> dict:
     """
     For backwards compatibility, we provide a way to
     fetch APIs so they come back as they used to.
     """
-    API_list = fetch_APIs(active_only, cat_code, subset_nm)
-    return API_list_to_API_dict(API_list)
+    API_list = fetch_list(active_only, subset_nm)
+    API_dict = {}
+    for API in API_list:
+        API_dict[API[API_ID]] = API
+    return API_dict
 
 
 def create_api(api_flds):

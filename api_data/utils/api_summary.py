@@ -70,7 +70,7 @@ def _prep_apis(api_list: list) -> list:
 
 
 def _get_apis():
-    return aqry.fetch_APIs()
+    return aqry.fetch_list()
 
 
 def get_summary():

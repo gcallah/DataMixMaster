@@ -134,7 +134,7 @@ class DataSources(repo.Repo):
 
     def load_all(self):
         print(f'{repo.LOAD_MSG} data sources')
-        data_src_dicts = aqry.fetch_APIs_as_dict()
+        data_src_dicts = aqry.fetch_dict()
         for dsrc_id in data_src_dicts:
             try:
                 self.insert(data_src_dicts[dsrc_id])
