@@ -232,28 +232,21 @@ class HMDAAvgAggr(Resource):
         """
         Returns a single average aggregate field from a geo entity
         """
+        GEO_LEVELS = {
+            agflds.CNTRY: [],
+            agflds.REGION: [],
+            agflds.DIVISION: [],
+            agflds.STATE: [],
+        }
         valid = gent.is_valid_code_for_level(geo_level, geo_code)
         flds = [aggr_fld]
-        states = []
-        nation = False
-        regions = []
-        divisions = []
-
-        if geo_level == agflds.CNTRY:
-            nation = True
-        elif geo_level == agflds.REGION:
-            regions = [geo_code]
-        elif geo_level == agflds.DIVISION:
-            divisions = [geo_code]
-        elif geo_level == agflds.STATE:
-            states = [geo_code]
-
+        GEO_LEVELS[geo_level] = [geo_code]
         if valid:
             aggrs = aq.fetch_aggr_data(flds=flds,
-                                       states=states,
-                                       nation=nation,
-                                       regions=regions,
-                                       divisions=divisions)
+                                       nation=bool(GEO_LEVELS[agflds.CNTRY]),
+                                       regions=GEO_LEVELS[agflds.REGION],
+                                       divisions=GEO_LEVELS[agflds.DIVISION],
+                                       states=GEO_LEVELS[agflds.STATE])
             if aggrs is None:
                 raise wz.NotFound('No data for this query.')
             return {MORT_AGGRS: aggrs}
