@@ -5,6 +5,8 @@ from api_server.consts import (
     HMDA_ACCESS_TOKEN,
 )
 import data.db_connect as dbc
+import api_data.api_query as apis
+
 import geo_data.division_query as divq
 import geo_data.geo_entities as gutil
 import geo_data.region_query as regq
@@ -315,7 +317,7 @@ def add_aggr_fld(codes, aggr_type, field, geo_level, fld_fltr=None):
     return True
 
 
-def add_aggr_api(areas, aggr_type, field):
+def add_aggr_api(areas, aggr_type, field, geo_level):
     for area in areas:
         area_code = areas[area][stf.STATE_CODE]
         area_name = areas[area][stf.STATE_NM]
@@ -343,7 +345,7 @@ def add_aggr_api(areas, aggr_type, field):
               'domain': AVERAGE,
               'country': 'USA',
               'API_ID': f'HMDA_{fld_abrev}_{type_abrev_name}_{area_code}',
-              'url': 'https://api.datamixmaster.com/HMDAData/aggregate/list',
+              'url': f'https://api.datamixmaster.com/HMDAData/{geo_level}/{area_code}/{combined_fld_name}',
               'active': True,
               'cols': {
                 combined_disp: {
@@ -351,7 +353,6 @@ def add_aggr_api(areas, aggr_type, field):
                   'rename': final_name,
                 },
                 'activity_year': {'rename': 'Year'},
-                'state_code': {'drop': True}
               },
               'APIsubset': {'KouKou': 0, 'SFA': 1, 'Africa': 0, 'Test': 0},
               'dtype': 'time series',
@@ -360,10 +361,7 @@ def add_aggr_api(areas, aggr_type, field):
               'col_hdr_kind': 'key',
               'data_path': ['Mortgage Aggregates'],
               'data_kind': 'value',
-              'params': {'fields': combined_fld_name,
-                         'states': area_code,
-                         ACCESS_TOKEN: HMDA_ACCESS_TOKEN,
-                         },
+              'params': {ACCESS_TOKEN: HMDA_ACCESS_TOKEN},
               'loader': 'UrlLoader',
               'create_date': datetime.today().strftime('%Y/%m/%d'),
               'units': units,
@@ -374,28 +372,27 @@ def add_aggr_api(areas, aggr_type, field):
               'pk_fmt': '%Y'
             }
         print(api)
-        """
         dbc.insert_doc(db_nm=dbc.API_DB, collect_nm=apis.API_COLLECT,
                        doc=api, with_date=False)
-        """
 
 
 def main():
     # codes = stq.fetch_codes()
     # state_codes = ['AK']
     # codes = regq.fetch_codes()
-    codes = [agflds.US]
+    # codes = [agflds.US]
+    """
     add_aggr_fld(codes=codes,
                  aggr_type=agflds.AVG,
                  field=fldsd.LTV,
                  geo_level=agflds.CNTRY,
                  fld_fltr=LTV_FLTR)
     """
-    states = regq.fetch_dict()
-    add_aggr_api(states=states,
+    areas = divq.fetch_dict()
+    add_aggr_api(areas=areas,
+                 geo_level=agflds.DIVISION,
                  aggr_type=agflds.AVG,
                  field=fldsd.LTV)
-    """
 
 
 if __name__ == '__main__':
