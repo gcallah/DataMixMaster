@@ -249,12 +249,14 @@ class HMDAAvgAggr(Resource):
             states = [geo_code]
 
         if valid:
-            vals = aq.fetch_aggr_data(flds=flds,
-                                      states=states,
-                                      nation=nation,
-                                      regions=regions,
-                                      divisions=divisions)
-            return vals
+            aggrs = aq.fetch_aggr_data(flds=flds,
+                                       states=states,
+                                       nation=nation,
+                                       regions=regions,
+                                       divisions=divisions)
+            if aggrs is None:
+                raise wz.NotFound('No data for this query.')
+            return {MORT_AGGRS: aggrs}
 
         else:
             raise wz.BadRequest("The geo_code is not valid for the geo_level")
