@@ -344,7 +344,7 @@ def add_aggr_api(areas, aggr_type, field, geo_level):
               'domain': AVERAGE,
               'country': 'USA',
               'API_ID': f'HMDA_{fld_abrev}_{type_abrev_name}_{area_code}',
-              'url': 'https://api.datamixmaster.com/HMDAData'
+              'url': 'https://api.datamixmaster.com/HMDAData/aggregate'
                      f'/{geo_level}/{area_code}/{combined_fld_name}',
               'active': True,
               'cols': {
@@ -354,7 +354,7 @@ def add_aggr_api(areas, aggr_type, field, geo_level):
                 },
                 'activity_year': {'rename': 'Year'},
               },
-              'APIsubset': {'KouKou': 0, 'SFA': 1, 'Africa': 0, 'Test': 0},
+              'APIsubset': {'KouKou': 1, 'SFA': 1, 'Africa': 0, 'Test': 0},
               'dtype': 'time series',
               'format': 'json',
               'col_hdr_path': ['Mortgage Aggregates'],
@@ -377,6 +377,7 @@ def add_aggr_api(areas, aggr_type, field, geo_level):
 
 
 def main():
+    """
     add_aggr_fld(aggr_type=agflds.AVG,
                  field=fldsd.LTV,
                  geo_level=agflds.CNTRY,
@@ -387,7 +388,6 @@ def main():
                  geo_level=agflds.STATE,
                  aggr_type=agflds.AVG,
                  field=fldsd.LTV)
-    """
 
 
 if __name__ == '__main__':
