@@ -3,8 +3,8 @@ This is our interface to our msa data.
 We never expect our users to add or delete msa,
 so we make no provisions for that.
 """
-import data.query as qry
 import data.db_connect as dbc
+import data.query as qry
 
 from geo_data.division_fields import (
     DIV_CODE,
@@ -41,7 +41,7 @@ def fetch_divisions(region=None):
 
 def fetch_dict(region=None):
     divs = fetch_divisions(region=region)
-    return dbc.list_to_dict(DIV_CODE, divs)
+    return qry.list_to_dict(DIV_CODE, divs)
 
 
 def fetch_codes():

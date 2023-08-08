@@ -4,6 +4,7 @@ We never expect our users to add or delete regions,
 so we make no provisions for that.
 """
 import data.db_connect as dbc
+import data.query as qry
 
 from geo_data.un_region_fields import (
     UN_REGION_CODE,
@@ -28,7 +29,7 @@ def fetch_list():
 
 def fetch_dict():
     regions = fetch_list()
-    return dbc.list_to_dict(UN_REGION_CODE, regions)
+    return qry.list_to_dict(UN_REGION_CODE, regions)
 
 
 def get_choices():

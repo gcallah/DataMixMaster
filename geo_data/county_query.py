@@ -5,8 +5,8 @@ so we make no provisions for that.
 """
 from copy import deepcopy
 
-import data.query as qry
 import data.db_connect as dbc
+import data.query as qry
 
 from geo_data.county_fields import (
     AREA,
@@ -51,7 +51,7 @@ def fetch_dict():
     global county_dict
     if not county_dict:
         counties = fetch_list()
-        county_dict = dbc.list_to_dict(FIPS, counties)
+        county_dict = qry.list_to_dict(FIPS, counties)
     return deepcopy(county_dict)
 
 

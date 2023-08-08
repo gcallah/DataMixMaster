@@ -4,6 +4,7 @@ We never expect our users to add or delete msa,
 so we make no provisions for that.
 """
 import data.db_connect as dbc
+import data.query as qry
 
 from geo_data.un_subregion_fields import (UN_SUBREGION)
 from geo_data.un_countries_fields import (
@@ -45,7 +46,7 @@ def fetch_list(subregion=None):
 
 def fetch_dict(subregion=None):
     subregions = fetch_list(subregion)
-    return dbc.list_to_dict(UN_COUNTRY_CODE, subregions)
+    return qry.list_to_dict(UN_COUNTRY_CODE, subregions)
 
 
 def get_choices():

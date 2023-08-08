@@ -15,6 +15,11 @@ def temp_cat():
     """
     Category fixture. Creates a category, then deletes it after test runs.
     """
+    try:
+        # Just in case it was lestover:
+        cqry.delete(TEST_CAT_CODE)
+    except Exception:
+        pass
     cqry.add(TEST_CAT_CODE, TEST_CAT_NM)
     yield
     cqry.delete(TEST_CAT_CODE)

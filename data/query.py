@@ -4,6 +4,19 @@ The actual caches appear in the modules dealing with the relevant data entity.
 """
 
 
+def list_to_dict(key, recs: list, del_key=False) -> dict:
+    """
+    Sometimes it is more convenient to have a dictionary
+    than a list!
+    """
+    new_dict = {}
+    for rec in recs:
+        new_dict[rec[key]] = rec
+        if del_key:
+            del rec[key]
+    return new_dict
+
+
 def fetch_by_fld_val(fld_nm: str,
                      val: str,
                      data_set: dict,

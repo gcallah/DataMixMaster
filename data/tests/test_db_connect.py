@@ -90,16 +90,6 @@ def test_extract_date():
     assert str_date == DATE_SAMPLE
 
 
-def test_list_to_dict():
-    recs = [
-        {'x': 17, 'y': 18},
-        {'x': 19, 'y': 20},
-    ]
-    new_dict = dbc.list_to_dict('x', recs, del_key=True)
-    assert new_dict[17] == {'y': 18}
-    assert new_dict[19] == {'y': 20}
-
-
 REC_W_ID = {
     dbc.DB_ID: {
         dbc.INNER_DB_ID: '6466b27e3bddcc6a7adc6637'

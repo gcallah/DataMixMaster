@@ -4,6 +4,7 @@ This is our interface to our census tract data.
 from copy import deepcopy
 
 import data.db_connect as dbc
+import data.query as qry
 
 from geo_data.census_tract_fields import (
     CENSUS_TRACT,
@@ -38,7 +39,7 @@ def fetch_dict():
     global ctract_dict
     if not ctract_dict:
         ctracts = fetch_list()
-        ctract_dict = dbc.list_to_dict(CENSUS_TRACT, ctracts)
+        ctract_dict = qry.list_to_dict(CENSUS_TRACT, ctracts)
     return deepcopy(ctract_dict)
 
 

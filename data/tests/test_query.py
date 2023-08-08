@@ -49,3 +49,23 @@ def test_get_choices():
     assert isinstance(choices, dict)
     assert choices['key1'] == 'val1'
     assert choices['key2'] == 'val2'
+
+
+def test_list_to_dict():
+    recs = [
+        {'x': 17, 'y': 18},
+        {'x': 19, 'y': 20},
+    ]
+    new_dict = qry.list_to_dict('x', recs, del_key=True)
+    assert new_dict[17] == {'y': 18}
+    assert new_dict[19] == {'y': 20}
+
+
+def test_list_to_dict_keep_key():
+    recs = [
+        {'x': 17, 'y': 18},
+        {'x': 19, 'y': 20},
+    ]
+    new_dict = qry.list_to_dict('x', recs, del_key=False)
+    assert new_dict[17] == {'x': 17, 'y': 18}
+    assert new_dict[19] == {'x': 19, 'y': 20}

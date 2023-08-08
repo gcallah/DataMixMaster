@@ -4,6 +4,8 @@ Interface to the Area Median Income data store.
 """
 
 import data.db_connect as dbc
+import data.query as qry
+
 from geo_data.county_query import get_county_nm
 
 from geo_data.ami_fields import (
@@ -82,7 +84,7 @@ def fetch_list(params={}):
 
 
 def fetch_dict(params={}):
-    return dbc.list_to_dict(dbc.DB_ID, fetch_list(params=params))
+    return qry.list_to_dict(dbc.DB_ID, fetch_list(params=params))
 
 
 def add(year: int, fips: str, state: str, ami: int):

@@ -7,8 +7,8 @@ from copy import deepcopy
 
 from common.api_consts import CNTRY_CODE, CNTRY_CODE2, CNTRY_NM
 
-import data.query as qry
 import data.db_connect as dbc
+import data.query as qry
 
 SUCCESS = 0
 CNTRY_DOESNT_EXIST = -2

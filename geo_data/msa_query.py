@@ -44,7 +44,7 @@ def fetch_dict():
     global msa_dict
     if not msa_dict:
         msas = fetch_list()
-        msa_dict = dbc.list_to_dict(FIPS, msas)
+        msa_dict = qry.list_to_dict(FIPS, msas)
     return deepcopy(msa_dict)
 
 
