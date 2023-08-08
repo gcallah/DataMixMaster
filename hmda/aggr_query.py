@@ -89,6 +89,10 @@ def get_geo_group_docs(group, group_code, proj_flds):
     return group_docs
 
 
+AGGR_NM = 'name'
+AGGR_DATA = 'data'
+
+
 def fetch_geo_group_docs(sub_groups, code, proj_flds, naming_func):
     """
     Creates the geo_group dictionary that contains its name, as well as its
@@ -100,7 +104,7 @@ def fetch_geo_group_docs(sub_groups, code, proj_flds, naming_func):
         docs = dbc.select(db_nm=dbc.HMDA_DB, collect_nm=AGGR_COLLECTION,
                           filters=fltr, proj=proj_flds, no_id=True)
         name = naming_func(sub_group)
-        aggr.append({'name': name, 'data': docs})
+        aggr.append({AGGR_NM: name, AGGR_DATA: docs})
 
     return aggr
 

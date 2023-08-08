@@ -22,7 +22,7 @@ def create_rollup_aggrs(field=None, level=None):
     years = fldsd.YEARS
     LIMIT = 999999999
 
-    levels = geu.get_all_of_lvl(level)
+    levels = gutil.get_all_of_lvl(level)
 
     for curr_level in levels:
         print('-=-=-=-=-=-=-=--=-=-=-=-')
@@ -30,7 +30,7 @@ def create_rollup_aggrs(field=None, level=None):
         for year in years:
             print(f'In year {year}')
             yearly_aggregate = {}
-            sub_code = geu.get_sub_lvl_code(level)
+            sub_code = gutil.get_sub_lvl_code(level)
 
             if field is not None:
                 projection = {}
@@ -40,9 +40,10 @@ def create_rollup_aggrs(field=None, level=None):
             else:
                 projection = {fldsd.STATE: 0, fldsd.YEAR: 0, sub_code: 0}
                 yearly_aggregate = {fldsd.YEAR: year,
-                                    geu.get_lvl_code(level): curr_level}
+                                    gutil.get_lvl_code(level): curr_level}
 
-            sub_fields = geu.get_all_sub_lvls(level=level, codes=[curr_level])
+            sub_fields = gutil.get_all_sub_lvls(level=level,
+                                                codes=[curr_level])
             print(f'{sub_code=}')
             print(f'{sub_fields=}')
             filters = {sub_code: {'$in': sub_fields}, fldsd.YEAR: year}

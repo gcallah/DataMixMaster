@@ -160,7 +160,7 @@ class HMDAFields(Resource):
         """
         Returns HMDA fields.
         """
-        return {HMDA_FIELDS: hmdaflds.get_raw_flds()}
+        return {HMDA_FIELDS: hmdaflds.get_all_flds()}
 
 
 HMDA_STATE_FORM = 'HMDA state form'
@@ -249,7 +249,7 @@ class HMDAAvgAggr(Resource):
                                        states=GEO_LEVELS[agflds.STATE])
             if aggrs is None:
                 raise wz.NotFound('No data for this query.')
-            return {MORT_AGGRS: aggrs}
+            return {MORT_AGGRS: aggrs[0][aq.AGGR_DATA]}
 
         else:
             raise wz.BadRequest("The geo_code is not valid for the geo_level")
