@@ -131,8 +131,7 @@ def add_mean_fld(codes, field, fld_nm, fld_count_nm, geo_level, fld_fltr):
                          (fld_nm): {'$avg': f'${field}'},
                          COUNT: {'$sum': 1}
                          }},
-                        {'$set': {fld_nm: {'$round':
-                                           [f'${fld_nm}', 2]}}}]
+                        {'$set': {fld_nm: f'${fld_nm}'}}]
 
             docs = dbc.aggregate(db_nm=dbc.HMDA_DB,
                                  collect_nm=code,
@@ -179,13 +178,13 @@ def add_mean_fld(codes, field, fld_nm, fld_count_nm, geo_level, fld_fltr):
 
                 mean = dividend / divisor
 
-                filters = {fldsd.YEAR: year, gutil.get_lvl_code(geo_level): code}
+                filters = {fldsd.YEAR: year,
+                           gutil.get_lvl_code(geo_level): code}
                 update_dict = {fld_nm: mean, fld_count_nm: divisor}
                 dbc.update_doc(db_nm=dbc.HMDA_DB,
                                collect_nm=agq.AGGR_COLLECTION,
                                update_dict=update_dict,
                                filters=filters)
-
 
     else:
         raise ValueError("Geo level is not a valid value. Must be state, "
@@ -273,7 +272,6 @@ def add_median_linear_dist_fld(states, field, fld_nm):
                     lin_med = (second_pos / (pos_size) *
                                (second_high - second_low)) + second_low
 
-                lin_med = round(lin_med, 2)
                 print(f'Median is: {median_val}')
                 print(f'Linear median is: {lin_med}')
                 filters = {fldsd.YEAR: year, fldsd.STATE: state}
@@ -293,10 +291,11 @@ def add_median_linear_dist_fld(states, field, fld_nm):
     return True
 
 
-def add_aggr_fld(codes, aggr_type, field, geo_level, fld_fltr=None):
+def add_aggr_fld(aggr_type, field, geo_level, fld_fltr=None):
     dbc.connectDB()
     fld_nm = combined_fld_nm(field, aggr_type)
     fld_count_nm = fld_nm + "_count"
+    codes = gutil.get_all_of_lvl(geo_level)
 
     match aggr_type:
         case agflds.AVG:
@@ -345,7 +344,8 @@ def add_aggr_api(areas, aggr_type, field, geo_level):
               'domain': AVERAGE,
               'country': 'USA',
               'API_ID': f'HMDA_{fld_abrev}_{type_abrev_name}_{area_code}',
-              'url': f'https://api.datamixmaster.com/HMDAData/{geo_level}/{area_code}/{combined_fld_name}',
+              'url': 'https://api.datamixmaster.com/HMDAData'
+                     f'/{geo_level}/{area_code}/{combined_fld_name}',
               'active': True,
               'cols': {
                 combined_disp: {
@@ -377,22 +377,17 @@ def add_aggr_api(areas, aggr_type, field, geo_level):
 
 
 def main():
-    # codes = stq.fetch_codes()
-    # state_codes = ['AK']
-    # codes = regq.fetch_codes()
-    # codes = [agflds.US]
-    """
-    add_aggr_fld(codes=codes,
-                 aggr_type=agflds.AVG,
+    add_aggr_fld(aggr_type=agflds.AVG,
                  field=fldsd.LTV,
                  geo_level=agflds.CNTRY,
                  fld_fltr=LTV_FLTR)
     """
-    areas = divq.fetch_dict()
+    areas = stq.fetch_dict()
     add_aggr_api(areas=areas,
-                 geo_level=agflds.DIVISION,
+                 geo_level=agflds.STATE,
                  aggr_type=agflds.AVG,
                  field=fldsd.LTV)
+    """
 
 
 if __name__ == '__main__':
