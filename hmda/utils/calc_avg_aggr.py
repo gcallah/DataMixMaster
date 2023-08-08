@@ -348,7 +348,7 @@ def add_aggr_api(areas, aggr_type, field, geo_level):
                      f'/{geo_level}/{area_code}/{combined_fld_name}',
               'active': True,
               'cols': {
-                combined_disp: {
+                combined_fld_name: {
                   'domain': AVERAGE,
                   'rename': final_name,
                 },
@@ -377,17 +377,17 @@ def add_aggr_api(areas, aggr_type, field, geo_level):
 
 
 def main():
-    """
     add_aggr_fld(aggr_type=agflds.AVG,
                  field=fldsd.LTV,
                  geo_level=agflds.CNTRY,
                  fld_fltr=LTV_FLTR)
     """
-    areas = stq.fetch_dict()
+    areas = divq.fetch_dict()
     add_aggr_api(areas=areas,
-                 geo_level=agflds.STATE,
+                 geo_level=agflds.DIVISION,
                  aggr_type=agflds.AVG,
                  field=fldsd.LTV)
+    """
 
 
 if __name__ == '__main__':
