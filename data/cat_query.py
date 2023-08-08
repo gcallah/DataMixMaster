@@ -64,6 +64,7 @@ def fetch_by_code(code: str):
     record based on just the code.
     """
     cat_dict = fetch_dict()
+    print(f'{cat_dict=}')
     return cat_dict.get(code)
 
 
@@ -73,6 +74,13 @@ def cat_exists(code: str):
     Returns True if so, else False.
     """
     return fetch_by_code(code) is not None
+
+
+def recache():
+    global cat_list
+    cat_list = None
+    global cat_dict
+    cat_dict = None
 
 
 def add(code: str, nm: str):
@@ -86,7 +94,9 @@ def add(code: str, nm: str):
     if cat_exists(code):
         return CAT_EXISTS
     else:
-        return dbc.insert_doc(db_nm, CAT_COLLECT, {CAT_CODE: code, CAT_NM: nm})
+        ret = dbc.insert_doc(db_nm, CAT_COLLECT, {CAT_CODE: code, CAT_NM: nm})
+        recache()
+        return ret
 
 
 def delete(code: str):
@@ -101,4 +111,5 @@ def delete(code: str):
         return CAT_DOESNT_EXIST
     else:
         dbc.del_one(db_nm, CAT_COLLECT, {CAT_CODE: code})
+        recache()
         return SUCCESS

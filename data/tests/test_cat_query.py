@@ -10,16 +10,20 @@ TEST_CAT_NM = 'Test Cat'
 GARBAGE_CAT = 'Cat code that will never be used.'
 
 
-@pytest.fixture(scope='function')
-def temp_cat():
-    """
-    Category fixture. Creates a category, then deletes it after test runs.
-    """
+def del_test_cat():
     try:
         # Just in case it was lestover:
         cqry.delete(TEST_CAT_CODE)
     except Exception:
         pass
+
+
+@pytest.fixture(scope='function')
+def temp_cat():
+    """
+    Category fixture. Creates a category, then deletes it after test runs.
+    """
+    del_test_cat()
     cqry.add(TEST_CAT_CODE, TEST_CAT_NM)
     yield
     cqry.delete(TEST_CAT_CODE)
@@ -30,6 +34,7 @@ def new_cat():
     """
     Category fixture. Creates a category, but does NOT delete it.
     """
+    del_test_cat()
     cqry.add(TEST_CAT_CODE, TEST_CAT_NM)
 
 
