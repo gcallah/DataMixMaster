@@ -52,10 +52,7 @@ def fetch_dict():
     """
     global country_dict
     if not country_dict:
-        country_dict = {}
-        cntry_list = fetch_list()
-        for cntry in cntry_list:
-            country_dict[cntry[CNTRY_CODE]] = cntry
+        country_dict = qry.list_to_dict(CNTRY_CODE, fetch_list())
     return deepcopy(country_dict)
 
 
