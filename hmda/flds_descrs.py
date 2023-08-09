@@ -132,6 +132,7 @@ ABREV = 'abbreviation'
 UNITS = 'units'
 COLLEC_TYPE = 'collection_type'
 AGGR = 'aggregate'
+SUPERSET = 'superset'
 
 HMDA_FIELDS = {
     YEAR: {

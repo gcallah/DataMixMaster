@@ -357,7 +357,7 @@ def add_aggr_api(areas, aggr_type, field, geo_level):
                 },
                 'activity_year': {'rename': 'Year'},
               },
-              'APIsubset': {'KouKou': 1, 'SFA': 1, 'Africa': 0, 'Test': 0},
+              'APIsubset': {'KouKou': 0, 'SFA': 1, 'Africa': 0, 'Test': 0},
               'dtype': 'time series',
               'format': 'json',
               'col_hdr_path': ['Mortgage Aggregates'],

@@ -24,7 +24,8 @@ def get_flds():
                                  fldsd.DESCR:
                                  fldsi.get_sub_fld(fld, fldsd.DESCR),
                                  fldsd.FLD_TYPE:
-                                 fldsi.get_sub_fld(fld, fldsd.FLD_TYPE)}
+                                 fldsi.get_sub_fld(fld, fldsd.FLD_TYPE),
+                                 fldsd.SUPERSET: fld}
 
     flds[fldsd.YEAR]['sticky'] = 1
     return flds
