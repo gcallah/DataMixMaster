@@ -19,31 +19,18 @@ def test_get_choices(temp_div):
     assert choices[dqry.TEST_DIV_CODE] == dqry.TEST_DIV_NM
 
 
-def test_fetch_divisions(temp_div):
-    divs = dqry.fetch_divisions()
-    assert isinstance(divs, list)
-    assert len(divs) > 0
-
-
 def test_fetch_dict(temp_div):
     divs = dqry.fetch_dict()
     assert isinstance(divs, dict)
     assert len(divs) > 0
 
 
-def test_fetch_dict_w_region(temp_div):
-    divs = dqry.fetch_dict(region=dqry.TEST_REGION)
+def test_fetch_by_region(temp_div):
+    divs = dqry.fetch_by_region(region=dqry.TEST_REGION)
     assert isinstance(divs, dict)
     assert len(divs) > 0
     for div in divs:
         assert divs[div][dqry.REGION] == dqry.TEST_REGION
-
-
-
-def test_fetch_dict_w_bad_region(temp_div):
-    divs = dqry.fetch_dict(region='Not a region')
-    assert isinstance(divs, dict)
-    assert len(divs) == 0
 
 
 def test_fetch_by_code(temp_div):

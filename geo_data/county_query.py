@@ -74,8 +74,8 @@ def fetch_by_fips(fips: str) -> dict:
 
 def fetch_list_by_state(state: str) -> list:
     """
-    This should use the cache, but it is only employed in one
-    batch job, so... another day!
+    This is only employed in one batch job, so...
+    until we need it elsewhere, no sense optimizing it.
     """
     db_nm = dbc.setup_connection(COUNTY_DB)
     county_list = dbc.select(db_nm, COUNTY_COLLECT, no_id=True,
@@ -92,6 +92,10 @@ def get_fips() -> list:
 
 
 def get_choices() -> dict:
+    """
+    This one is a little different than most get_choices, since
+    it is organized by state. So we can't use query.py's get_choices.
+    """
     global choices
     if not choices:
         choices = {}

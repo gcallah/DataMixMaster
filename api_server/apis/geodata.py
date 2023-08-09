@@ -466,7 +466,10 @@ class USDivisionMap(Resource):
         """
         args = acmn.get_args_from_req(request)
         reg = args.get(divqry.REGION, None)
-        divs = divqry.fetch_dict(region=reg)
+        if not reg:
+            divs = divqry.fetch_dict()
+        else:
+            divs = divqry.fetch_by_region(reg)
         divs = fill_in_origin(request.headers.get(REQ_ORIGIN), divs)
         return {USDIVISIONS: divs}
 

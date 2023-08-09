@@ -3,6 +3,8 @@ This is our interface to our msa data.
 We never expect our users to add or delete msa,
 so we make no provisions for that.
 """
+from copy import deepcopy
+
 import data.db_connect as dbc
 import data.query as qry
 
@@ -19,29 +21,32 @@ DIV_DOESNT_EXIST = -2
 DIV_DB = dbc.GEO_DB
 DIV_COLLECT = 'USDivisions'
 
+div_list = None
+div_dict = None
+
 
 def fetch_list():
-    db_nm = dbc.setup_connection(DIV_DB)
-    return dbc.fetch_all(db_nm, DIV_COLLECT, no_id=True,
-                         sort=dbc.ASC, sort_fld=DIV_NM)
+    global div_list
+    if not div_list:
+        db_nm = dbc.setup_connection(DIV_DB)
+        return dbc.fetch_all(db_nm, DIV_COLLECT, no_id=True,
+                             sort=dbc.ASC, sort_fld=DIV_NM)
+    return deepcopy(div_list)
 
 
-def fetch_divisions(region=None):
+def fetch_dict():
+    global div_dict
+    if not div_dict:
+        div_dict = qry.list_to_dict(DIV_CODE, fetch_list())
+    return deepcopy(div_dict)
+
+
+def fetch_by_region(region):
     """
-    Fetch all regions: returns a list
+    Fetch divisions: returns a list
     """
-    db_nm = dbc.setup_connection(DIV_DB)
-    if region:
-        return dbc.select(db_nm, DIV_COLLECT, no_id=True,
-                          filters={REGION: region},
-                          sort=dbc.ASC, sort_fld=DIV_NM)
-    else:
-        return fetch_list()
-
-
-def fetch_dict(region=None):
-    divs = fetch_divisions(region=region)
-    return qry.list_to_dict(DIV_CODE, divs)
+    divs = fetch_dict()
+    return qry.fetch_by_fld_val(REGION, region, divs)
 
 
 def fetch_codes():
@@ -53,12 +58,8 @@ def fetch_codes():
 
 
 def fetch_by_code(code: str) -> dict:
-    db_nm = dbc.setup_connection(DIV_DB)
-    div = dbc.fetch_one(db_nm, DIV_COLLECT, no_id=True,
-                        filters={DIV_CODE: code})
-    if div:
-        del div[STATE_LINK]
-    return div
+    divs = fetch_dict()
+    return divs.get(code, None)
 
 
 def get_choices():
@@ -96,8 +97,8 @@ def main():
     Run this as a program to see the output formats!
     """
     print("Interactive test of msa data module.")
-    print(f'{fetch_divisions()=}\n\n')
-    print(f'{fetch_dict(region="NE")=}\n\n')
+    print(f'{fetch_list()=}\n\n')
+    print(f'{fetch_dict()}\n\n')
     print(f'{get_choices()=}\n\n')
     print(f'{fetch_by_code("NEWENG")=}')
 
