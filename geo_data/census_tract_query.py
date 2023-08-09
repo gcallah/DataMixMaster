@@ -38,18 +38,12 @@ def fetch_list():
 def fetch_dict():
     global ctract_dict
     if not ctract_dict:
-        ctracts = fetch_list()
-        ctract_dict = qry.list_to_dict(CENSUS_TRACT, ctracts)
+        ctract_dict = qry.list_to_dict(CENSUS_TRACT, fetch_list())
     return deepcopy(ctract_dict)
 
 
 def fetch_by_county(county_code):
-    by_county = {}
-    ctracts = fetch_dict()
-    for ctract in ctracts:
-        if ctracts[ctract][COUNTY_CODE] == county_code:
-            by_county[ctract] = ctracts[ctract]
-    return by_county
+    return qry.fetch_by_fld_val(COUNTY_CODE, county_code, fetch_dict())
 
 
 def fetch_by_code(code):

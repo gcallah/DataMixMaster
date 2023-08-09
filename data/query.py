@@ -21,6 +21,9 @@ def fetch_by_fld_val(fld_nm: str,
                      val: str,
                      data_set: dict,
                      test_membership=False) -> dict:
+    """
+    test_membership is for when we have a list of values.
+    """
     recs_by_fld = {}
     for key in data_set:
         rec = data_set[key]
