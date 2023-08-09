@@ -320,6 +320,10 @@ def add_aggr_api(areas, aggr_type, field, geo_level):
     for area in areas:
         area_code = areas[area][stf.STATE_CODE]
         area_name = areas[area][stf.STATE_NM]
+        if geo_level == agflds.REGION:
+            area_name += " " + agflds.REG_DISP
+        elif geo_level == agflds.DIVISION:
+            area_name += " " + agflds.DIV_DISP
         print('-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-')
         print(f'{area_name=}')
         print(f'{area_code=}')
@@ -330,7 +334,6 @@ def add_aggr_api(areas, aggr_type, field, geo_level):
         fld_disp_name = fld_data[fldsd.DISP_NAME]
         fld_abrev = fld_data[fldsd.ABREV]
         combined_fld_name = combined_fld_nm(field, aggr_type)
-        combined_disp = fldsd.HMDA_FIELDS[combined_fld_name][fldsd.DISP_NAME]
         units = fld_data[fldsd.UNITS]
         descr = fldsd.HMDA_FIELDS[combined_fld_name][fldsd.DESCR]
         AVERAGE = 'average'
@@ -377,17 +380,18 @@ def add_aggr_api(areas, aggr_type, field, geo_level):
 
 
 def main():
+    """
     add_aggr_fld(aggr_type=agflds.AVG,
                  field=fldsd.LTV,
                  geo_level=agflds.CNTRY,
                  fld_fltr=LTV_FLTR)
     """
-    areas = divq.fetch_dict()
+    # areas={"USA":{'code':'USA', 'name':'USA'}}
+    areas = regq.fetch_dict()
     add_aggr_api(areas=areas,
-                 geo_level=agflds.DIVISION,
+                 geo_level=agflds.REGION,
                  aggr_type=agflds.AVG,
                  field=fldsd.LTV)
-    """
 
 
 if __name__ == '__main__':

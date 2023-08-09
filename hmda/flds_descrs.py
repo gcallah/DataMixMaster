@@ -290,7 +290,7 @@ HMDA_FIELDS = {
     AVG_LTV: {
         DISP_NAME: 'Avg. LTV',
         DESCR: 'Average mortgage loan to house value percentage for the '
-               'state.',
+               'geographical area.',
         FLD_TYPE: INT,
         HIDDEN: True,
         GRAPH: LINE,
@@ -332,7 +332,7 @@ HMDA_FIELDS = {
     },
     MED_LOAN_AMT: {
         DISP_NAME: 'Median Loan Amount',
-        DESCR: 'The median value of all loans in the state.',
+        DESCR: 'The median value of all loans in the geographical area.',
         HIDDEN: True,
         GRAPH: LINE,
         FLD_TYPE: INT,
@@ -552,8 +552,8 @@ HMDA_FIELDS = {
     },
     LIN_MED_DEBT_TO_INC: {
         DISP_NAME: 'Median Debt to Income Ratio',
-        DESCR: 'The median debt to income % for all loans in the region. '
-               'Calculated using a linear median.',
+        DESCR: 'The median debt to income % for all loans in the geographical'
+               ' area. Calculated using a linear median.',
         HIDDEN: True,
         GRAPH: LINE,
         COLLEC_TYPE: AGGR,
