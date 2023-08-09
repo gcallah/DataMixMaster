@@ -5,7 +5,6 @@ import random
 from unittest.mock import patch
 import pytest
 
-import data.cat_query as cqry
 import data.freq as frq
 
 import api_data.api_query as aqry
@@ -16,7 +15,7 @@ GARBAGE_API_NM = 'You dont have to be a prostitute, Jemaine!'
 VERY_BIG_NUM = 10000000000
 
 
-@patch('data.cat_query.cat_exists', return_value=True)
+@patch('api_data.cat_query.cat_exists', return_value=True)
 def create_test_api(mock_cat_exists) -> str:
     """
     Inserts an API into our database. Returns the API's id.
@@ -44,7 +43,7 @@ def api():
     aqry.del_api(aqry.TEST_API_ID)
 
 
-@patch('data.cat_query.cat_exists', return_value=True)
+@patch('api_data.cat_query.cat_exists', return_value=True)
 def test_create_api(mock_cat_exists):
     """
     Test creating an API with everything OK.
@@ -73,11 +72,11 @@ def test_create_api_bad_cat2():
     with pytest.raises(ValueError):
         aqry.create_api({aqry.API_ID: gen_api_id(),
                          aqry.STYPE: frq.DAILY,
-                         aqry.CAT_CODE: cqry.A_KNOWN_CAT_CODE,
+                         aqry.CAT_CODE: aqry.A_KNOWN_CAT_CODE,
                          aqry.CAT_CODE2: "Garbage Cat!!!!"})
 
 
-@patch('data.cat_query.cat_exists', return_value=True)
+@patch('api_data.cat_query.cat_exists', return_value=True)
 def test_create_api_dup_cat2(mock_cat_exists):
     """
     Test creating an API with a 2nd cat code the same as the 1st.
@@ -85,8 +84,8 @@ def test_create_api_dup_cat2(mock_cat_exists):
     with pytest.raises(ValueError):
         aqry.create_api({aqry.API_ID: gen_api_id(),
                          aqry.STYPE: frq.DAILY,
-                         aqry.CAT_CODE: cqry.A_KNOWN_CAT_CODE,
-                         aqry.CAT_CODE2: cqry.A_KNOWN_CAT_CODE})
+                         aqry.CAT_CODE: aqry.A_KNOWN_CAT_CODE,
+                         aqry.CAT_CODE2: aqry.A_KNOWN_CAT_CODE})
 
 
 def test_api_exists(api):

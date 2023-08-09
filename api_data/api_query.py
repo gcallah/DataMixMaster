@@ -10,7 +10,9 @@ from common.constants import SUCCESS
 import common.log as lg
 
 import data.db_connect as dbc
-import data.cat_query as cqry
+
+import api_data.cat_query as cqry
+from api_data.cat_query import A_KNOWN_CAT_CODE  # noqa F401
 
 API_EXISTS = -1
 API_DOESNT_EXIST = -2

@@ -6,7 +6,8 @@ from flask_restx import Namespace, Resource
 
 import common.api_common as acmn
 
-import data.cat_query as cqry
+import api_data.cat_query as cqry
+
 import data.domain as dom
 import data.freq as frq
 

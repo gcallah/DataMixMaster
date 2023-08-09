@@ -8,7 +8,7 @@ import api_data.api_stats as astats
 BAD_API_ID = 'Surely a bad API!'
 
 
-@patch('data.cat_query.cat_exists', return_value=True)
+@patch('api_data.cat_query.cat_exists', return_value=True)
 def create_test_api(mock_cat_exists) -> str:
     """
     Inserts an API into our database. Returns the API's id.

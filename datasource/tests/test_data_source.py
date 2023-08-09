@@ -84,12 +84,12 @@ def test_source_cols_to_json():
     json_str = json.dumps(src_cols.to_json())
 
 
-@patch('data.cat_query.cat_exists', return_value=True)
+@patch('api_data.cat_query.cat_exists', return_value=True)
 def test_ds_get_data(mock_cat_exists):
     new_ds = dsrc.DataSource.from_json(GOOD_DSRC_JSON)
 
 
-@patch('data.cat_query.cat_exists', return_value=True)
+@patch('api_data.cat_query.cat_exists', return_value=True)
 def test_dsrc_from_json(mock_cat_exists):
     new_ds = dsrc.DataSource.from_json(GOOD_DSRC_JSON)
     assert isinstance(new_ds, dsrc.DataSource)
@@ -98,7 +98,7 @@ def test_dsrc_from_json(mock_cat_exists):
 ADDED_FLD = 'added_fld'
 
 
-@patch('data.cat_query.cat_exists', return_value=True)
+@patch('api_data.cat_query.cat_exists', return_value=True)
 def test_dsrc_from_json_w_added_flds(mock_cat_exists):
     # do a copy cause from_json() deletes dict fields.
     good_dsrc_copy = GOOD_DSRC_JSON.copy()
@@ -123,7 +123,7 @@ def test_dsrc_from_json_bad_cat_code():
         new_ds = dsrc.DataSource.from_json(bad_dsrc_json)
 
 
-@patch('data.cat_query.cat_exists', return_value=True)
+@patch('api_data.cat_query.cat_exists', return_value=True)
 def test_dsrc_to_json(mock_cat_exists):
     """
     If to_json() fails, dumps() will raise an exception.

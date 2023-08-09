@@ -3,7 +3,7 @@ This module tests our code for managing API categories.
 """
 import pytest
 
-import data.cat_query as cqry
+import api_data.cat_query as cqry
 
 TEST_CAT_CODE = 'test_cat'
 TEST_CAT_NM = 'Test Cat'
