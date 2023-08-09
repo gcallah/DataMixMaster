@@ -232,6 +232,9 @@ class HMDAAvgAggr(Resource):
         """
         Returns a single average aggregate field from a geo entity
         """
+        args = acmn.get_args_from_req(request)
+        access_control(args)
+
         GEO_LEVELS = {
             agflds.CNTRY: [],
             agflds.REGION: [],
