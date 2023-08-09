@@ -10,6 +10,7 @@ from common.constants import SUCCESS
 import common.log as lg
 
 import data.db_connect as dbc
+import data.query as qry
 
 import api_data.cat_query as cqry
 from api_data.cat_query import A_KNOWN_CAT_CODE  # noqa F401
@@ -72,14 +73,9 @@ def fetch_dict(
     subset_nm: str = None,
 ) -> dict:
     """
-    For backwards compatibility, we provide a way to
-    fetch APIs so they come back as they used to.
+    Sometimes it is better to get a dict than a list.
     """
-    API_list = fetch_list(active_only, subset_nm)
-    API_dict = {}
-    for API in API_list:
-        API_dict[API[API_ID]] = API
-    return API_dict
+    return qry.list_to_dict(API_ID, fetch_list(active_only, subset_nm))
 
 
 def create_api(api_flds):
