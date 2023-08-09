@@ -28,16 +28,11 @@ def fetch_list():
 
 
 def fetch_dict():
-    regions = fetch_list()
-    return qry.list_to_dict(UN_REGION_CODE, regions)
+    return qry.list_to_dict(UN_REGION_CODE, fetch_list())
 
 
 def get_choices():
-    choices = {}
-    regs = fetch_dict()
-    for reg in regs:
-        choices[reg] = regs[reg][UN_REGION_NM]
-    return choices
+    return qry.get_choices(fetch_list(), UN_REGION_CODE, UN_REGION_NM)
 
 
 def fetch_codes():

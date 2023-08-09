@@ -7,7 +7,7 @@ import werkzeug.exceptions as wz
 
 from flask_restx import Namespace, Resource
 
-from api_server.consts import (
+from api_server.consts import (  # noqa F401
     AMI,
     AMIS,
     CENSUS_TRACTS,
@@ -119,16 +119,16 @@ GEO_ITEMS = [
         KEY: USREGIONS,
         RETURN: MAP,
     },
-    {
-        URL: UN_REGION_BASE,
-        KEY: UNREGIONS,
-        RETURN: MAP,
-    },
-    {
-        URL: UN_SUBREGION_BASE,
-        KEY: UNSUBREGIONS,
-        RETURN: MAP,
-    },
+    # {
+    #     URL: UN_REGION_BASE,
+    #     KEY: UNREGIONS,
+    #     RETURN: MAP,
+    # },
+    # {
+    #     URL: UN_SUBREGION_BASE,
+    #     KEY: UNSUBREGIONS,
+    #     RETURN: MAP,
+    # },
     {
         URL: COUNTRY_BASE,
         KEY: COUNTRIES,
