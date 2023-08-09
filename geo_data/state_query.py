@@ -146,14 +146,27 @@ so don't need tests themselves.
 """
 
 
+def clear_cache():
+    global state_list
+    global state_dict
+    global choices
+    state_list = None
+    state_dict = None
+    choices = None
+
+
 def add(state):
     db_nm = dbc.setup_connection(STATE_DB)
-    return dbc.insert_doc(db_nm, STATE_COLLECT, state)
+    ret = dbc.insert_doc(db_nm, STATE_COLLECT, state)
+    clear_cache()
+    return ret
 
 
 def delete(code):
     db_nm = dbc.setup_connection(STATE_DB)
-    return dbc.del_one(db_nm, STATE_COLLECT, {STATE_CODE: code})
+    ret = dbc.del_one(db_nm, STATE_COLLECT, {STATE_CODE: code})
+    clear_cache()
+    return ret
 
 
 def main():

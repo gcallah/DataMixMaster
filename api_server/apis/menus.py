@@ -31,8 +31,6 @@ from api_server.consts import (
     UNREGIONS,
     UNSUBREGION,
     UNSUBREGIONS,
-    UNCOUNTRY,
-    UNCOUNTRIES,
 )
 
 api = Namespace(MENUS, 'Serving various menus info.')
@@ -84,7 +82,6 @@ REGION_BASE = f'/{GEO_DATA}/{USREGION}'
 STATE_BASE = f'/{GEO_DATA}/{USSTATE}'
 UN_REGION_BASE = f'/{GEO_DATA}/{UNREGION}'
 UN_SUBREGION_BASE = f'/{GEO_DATA}/{UNSUBREGION}'
-UN_COUNTRY_BASE = f'/{GEO_DATA}/{UNCOUNTRY}'
 
 GEO_ITEMS = [
     {
@@ -98,8 +95,8 @@ GEO_ITEMS = [
         RETURN: MAP,
     },
     {
-        URL: COUNTRY_BASE,
-        KEY: COUNTRIES,
+        URL: MSA_BASE,
+        KEY: MSAS,
         RETURN: MAP,
     },
     {
@@ -108,23 +105,18 @@ GEO_ITEMS = [
         RETURN: MAP,
     },
     {
+        URL: STATE_BASE,
+        KEY: USSTATES,
+        RETURN: MAP,
+    },
+    {
         URL: DIVISION_BASE,
         KEY: USDIVISIONS,
         RETURN: MAP,
     },
     {
-        URL: MSA_BASE,
-        KEY: MSAS,
-        RETURN: MAP,
-    },
-    {
         URL: REGION_BASE,
         KEY: USREGIONS,
-        RETURN: MAP,
-    },
-    {
-        URL: STATE_BASE,
-        KEY: USSTATES,
         RETURN: MAP,
     },
     {
@@ -138,8 +130,8 @@ GEO_ITEMS = [
         RETURN: MAP,
     },
     {
-        URL: UN_COUNTRY_BASE,
-        KEY: UNCOUNTRIES,
+        URL: COUNTRY_BASE,
+        KEY: COUNTRIES,
         RETURN: MAP,
     },
 ]

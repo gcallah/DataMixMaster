@@ -79,14 +79,25 @@ TEST_MSA = {
 }
 
 
+def clear_cache():
+    global msa_list
+    global msa_dict
+    msa_list = None
+    msa_dict = None
+
+
 def add(msa_dict):
     db_nm = dbc.setup_connection(MSA_DB)
-    return dbc.insert_doc(db_nm, MSA_COLLECT, msa_dict)
+    ret = dbc.insert_doc(db_nm, MSA_COLLECT, msa_dict)
+    clear_cache()
+    return ret
 
 
 def delete(fips):
     db_nm = dbc.setup_connection(MSA_DB)
-    return dbc.del_one(db_nm, MSA_COLLECT, {FIPS: fips})
+    ret = dbc.del_one(db_nm, MSA_COLLECT, {FIPS: fips})
+    clear_cache()
+    return ret
 
 
 def main():
