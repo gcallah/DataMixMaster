@@ -43,6 +43,7 @@ HMDA_FORM_FLDS = [
                 ff.QSTN: 'County:',
                 ff.CHOICES: get_counties(),
                 ff.OPT: True,
+                ff.DEFAULT: ff.ALL,
                 ff.PARAM_TYPE: ff.QUERY_STR,
             }
         ],
