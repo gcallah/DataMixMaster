@@ -3,6 +3,8 @@ This is our interface to our UN Subregion data.
 We never expect our users to add or delete Subregions,
 so we make no provisions for that.
 """
+from copy import deepcopy
+
 import data.db_connect as dbc
 import data.query as qry
 
@@ -19,42 +21,42 @@ REGION_DOESNT_EXIST = -2
 SUB_REG_DB = dbc.GEO_DB
 SUB_REG_COLLECT = 'UNSubRegions'
 
+sub_reg_list = None
+sub_reg_dict = None
 
-def fetch_map(region=None):
+
+def fetch_list():
     """
-    Fetch all regions: returns a list
+    Fetch all subregions: returns a list
     """
-    db_nm = dbc.setup_connection(SUB_REG_DB)
-    filters = {}
-    if region:
-        filters = {UN_REGION: region}
-    return dbc.select(db_nm, SUB_REG_COLLECT, no_id=True, filters=filters,
-                      sort=dbc.ASC, sort_fld=UN_SUB_REG_NM)
+    global sub_reg_list
+    if not sub_reg_list:
+        db_nm = dbc.setup_connection(SUB_REG_DB)
+        sub_reg_list = dbc.fetch_all(db_nm, SUB_REG_COLLECT, no_id=True,
+                                     sort=dbc.ASC, sort_fld=UN_SUB_REG_NM)
+    return deepcopy(sub_reg_list)
 
 
-def fetch_list(region=None):
+def fetch_dict():
+    global sub_reg_dict
+    if not sub_reg_dict:
+        sub_reg_dict = qry.list_to_dict(UN_SUB_REG_CODE, fetch_list())
+    return deepcopy(sub_reg_dict)
+
+
+def fetch_by_region(reg: str):
     """
-    Fetch all regions: returns a list
+    Fetch subregions by region.
     """
-    db_nm = dbc.setup_connection(SUB_REG_DB)
-    filters = {}
-    if region:
-        filters = {UN_REGION: region}
-    return dbc.select(db_nm, SUB_REG_COLLECT, no_id=True, filters=filters,
-                      sort=dbc.ASC, sort_fld=UN_SUB_REG_NM)
+    return qry.fetch_by_fld_val(UN_REGION, reg, fetch_dict())
 
 
-def fetch_dict(region=None):
-    regions = fetch_list(region)
-    return qry.list_to_dict(UN_SUB_REG_CODE, regions)
-
-
-def get_choices(region=None):
-    choices = {}
-    regs = fetch_dict(region)
-    for reg in regs:
-        choices[reg] = regs[reg][UN_SUB_REG_NM]
-    return choices
+def get_choices(reg=None):
+    if reg:
+        subregs = fetch_by_region(reg)
+    else:
+        subregs = fetch_dict()
+    return qry.get_choices(subregs, UN_SUB_REG_CODE, UN_SUB_REG_NM)
 
 
 """
@@ -62,11 +64,12 @@ Right now add and del msa are only used by tests, and
 so don't need tests themselves.
 """
 TEST_SUBREGION_CODE = 'GC'
+TEST_REGION = 'RegionA'
 
 TEST_SUBREGION = {
     UN_SUB_REG_CODE: TEST_SUBREGION_CODE,
     UN_SUB_REG_NM: 'Gene Callahan SubRegion',
-    UN_REGION: '[Region]()',
+    UN_REGION: TEST_REGION,
 }
 
 
