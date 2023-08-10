@@ -83,6 +83,21 @@ def get_lvl_code(level):
     return LEVEL_TO_CODE.get(level)
 
 
+CODE_TO_LEVEL = {
+    agf.CNTRY: agf.CNTRY,
+    agf.REG_CODE: agf.REGION,
+    agf.DIV_CODE: agf.DIVISION,
+    agf.ST_CODE: agf.STATE,
+}
+
+
+def get_lvl_from_code(code):
+    """
+    Returns the level type based on the code key
+    """
+    return CODE_TO_LEVEL.get(code)
+
+
 def is_valid_code_for_level(level, code):
     """
     Verifies whether or not the given geo_code is a part of the geo level.

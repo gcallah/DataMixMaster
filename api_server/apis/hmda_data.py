@@ -30,6 +30,7 @@ from api_server.consts import (
     HMDA_DATA,
     LIST,
     MAP,
+    REQ_ORIGIN,
     STATE,
 )
 from api_server.utils import split_list
@@ -141,6 +142,7 @@ class HMDAAggrMap(Resource):
                                    regions=args.get(aqf.REGIONAL, []),
                                    divisions=args.get(aqf.DIVISIONAL, []),
                                    states=args.get(aqf.STATES, []))
+        aggrs = aq.update_to_md(aggrs, request.headers.get(REQ_ORIGIN))
 
         if aggrs is None:
             raise wz.NotFound('No data for this query.')

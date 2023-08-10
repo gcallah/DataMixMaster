@@ -60,6 +60,11 @@ from api_server.consts import (
     MSA,
     MSAS,
     RETRIEVE,
+    REQ_ORIGIN,
+    UNREGION,
+    UNREGIONS,
+    UNSUBREGION,
+    UNSUBREGIONS,
     USCNT,
     USCNTS,
     USDIVISION,
@@ -68,14 +73,9 @@ from api_server.consts import (
     USREGIONS,
     USSTATE,
     USSTATES,
-    UNREGION,
-    UNREGIONS,
-    UNSUBREGION,
-    UNSUBREGIONS,
 )
 
 # in HTTP header:
-REQ_ORIGIN = 'Origin'
 
 api = Namespace(GEO_DATA, 'Fetching our geographical data.')
 

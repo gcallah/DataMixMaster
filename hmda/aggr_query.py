@@ -1,6 +1,7 @@
 import data.db_connect as dbc
 from common.form_filler import (DISP_NAME)
 import geo_data.division_query as divq
+import geo_data.geo_entities as gutil
 import geo_data.region_query as regq
 
 import hmda.flds_descrs as fldsd
@@ -77,20 +78,28 @@ def get_aggr_flds():
     return aggr_flds
 
 
-def get_geo_group_docs(group, group_code, proj_flds):
-    group_docs = []
-    if (group in ['True', 'true', True]):
-        group_filter = dbc.create_exists_filter(group_code,
-                                                predicate=group)
-        group_docs = dbc.select(db_nm=dbc.HMDA_DB,
-                                collect_nm=AGGR_COLLECTION,
-                                filters=group_filter,
-                                proj=proj_flds, no_id=True)
-    return group_docs
-
-
 AGGR_NM = 'name'
 AGGR_DATA = 'data'
+
+
+GEO_LEVEL = 'code_type'
+CODE = 'code'
+
+
+def update_to_md(aggrs, origin):
+    for aggr in aggrs:
+        st = aggr[CODE]
+        for year in aggr[AGGR_DATA]:
+            year_val = year[fldsd.YEAR]
+            for fld in year:
+                if (fldsi.is_bucketed_aggr(fld) and
+                   aggr[GEO_LEVEL] == agf.STATE):
+                    vals = fldsi.col_hdr_rev_lookup(fld)
+                    value = year[fld]
+                    link = f'{origin}/HMDA/Raw/results?state_code={st}' \
+                           f'&activity_year={year_val}&{vals[0]}={vals[1]}'
+                    year[fld] = f'[{value}]({link})'
+    return aggrs
 
 
 def fetch_geo_group_docs(sub_groups, code, proj_flds, naming_func):
@@ -104,7 +113,8 @@ def fetch_geo_group_docs(sub_groups, code, proj_flds, naming_func):
         docs = dbc.select(db_nm=dbc.HMDA_DB, collect_nm=AGGR_COLLECTION,
                           filters=fltr, proj=proj_flds, no_id=True)
         name = naming_func(sub_group)
-        aggr.append({AGGR_NM: name, AGGR_DATA: docs})
+        aggr.append({AGGR_NM: name, GEO_LEVEL: gutil.get_lvl_from_code(code),
+                     CODE: sub_group, AGGR_DATA: docs})
 
     return aggr
 
@@ -152,6 +162,18 @@ def fetch_aggr_data(flds: list, states: list = None, nation: bool = False,
 
     aggregates = nat_aggr + reg_aggr + div_aggr + state_aggr
     return aggregates
+
+
+def get_geo_group_docs(group, group_code, proj_flds):
+    group_docs = []
+    if (group in ['True', 'true', True]):
+        group_filter = dbc.create_exists_filter(group_code,
+                                                predicate=group)
+        group_docs = dbc.select(db_nm=dbc.HMDA_DB,
+                                collect_nm=AGGR_COLLECTION,
+                                filters=group_filter,
+                                proj=proj_flds, no_id=True)
+    return group_docs
 
 
 def fetch_aggrs(flds: list, states: list = None, nation: bool = False,

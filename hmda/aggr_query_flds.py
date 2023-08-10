@@ -1,3 +1,5 @@
+from common.form_filler import (MARKDOWN)
+
 import hmda.aggr_query_form as aqfrm
 import hmda.flds_interface as fldsi
 import hmda.flds_descrs as fldsd
@@ -19,6 +21,7 @@ def get_flds():
                          fldsd.FLD_TYPE:
                          fldsi.get_sub_fld(fld, fldsd.FLD_TYPE)}
         else:
+            # NOTE: ALL bucketed aggregates will have their values sent as md
             for sub_fld in fld_cols:
                 flds[sub_fld] = {fldsd.DISP_NAME: sub_fld,
                                  fldsd.DESCR:
@@ -26,7 +29,8 @@ def get_flds():
                                  fldsd.FLD_TYPE:
                                  fldsi.get_sub_fld(fld, fldsd.FLD_TYPE),
                                  fldsd.SUPERSET:
-                                 fldsi.get_sub_fld(fld, fldsd.DISP_NAME)}
+                                 fldsi.get_sub_fld(fld, fldsd.DISP_NAME),
+                                 MARKDOWN: True}
 
     flds[fldsd.YEAR]['sticky'] = 1
     return flds

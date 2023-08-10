@@ -124,6 +124,10 @@ def col_hdr_rev_lookup(col_hdr: str) -> tuple:
     return REV_COL_HDR_LOOKUP.get(col_hdr, (None, None))
 
 
+def is_bucketed_aggr(col_hdr):
+    return col_hdr_rev_lookup(col_hdr) != (None, None)
+
+
 def get_col_hdr(fld_nm, choice):
     global COL_HDR_NAME_MEMOS
     if (fld_nm, choice) in COL_HDR_NAME_MEMOS:
