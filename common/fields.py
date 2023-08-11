@@ -5,6 +5,7 @@ from common.form_filler import (
 )
 
 BAR = 'bar'
+CHECKBOX = 'checkbox'
 CLICK = 'click'
 FLD_TYPE = 'field-type'
 FLOAT = 'float'
