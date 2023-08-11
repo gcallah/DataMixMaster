@@ -257,4 +257,5 @@ class HMDAAvgAggr(Resource):
             return {MORT_AGGRS: aggrs[0][aq.AGGR_DATA]}
 
         else:
-            raise wz.BadRequest("The geo_code is not valid for the geo_level")
+            raise wz.BadRequest(f"{geo_code} is not a valid code for "
+                                f"{geo_level}")

@@ -120,6 +120,10 @@ def fill_rev_lookups():
                 REV_COL_HDR_LOOKUP[col_hdr] = (fld_nm, choice)
 
 
+REV_FLD_NM = 0
+REV_FLD_VAL = 1
+
+
 def col_hdr_rev_lookup(col_hdr: str) -> tuple:
     return REV_COL_HDR_LOOKUP.get(col_hdr, (None, None))
 
