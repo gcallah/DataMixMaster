@@ -2,7 +2,7 @@
 This file should contain all constants for dealing with APIs that need to
 be shared amongst multiple modules.
 """
-from common.constants import (
+from common.constants import (  # noqa F401
     END_DATE,
     START_DATE,
 )
