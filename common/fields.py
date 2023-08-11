@@ -20,6 +20,7 @@ LINE = 'line'
 LINK = 'link'
 LINK_TYPE = 'link-type'
 LINK_ACTIVATE = 'link-activate'
+MAP = 'map'
 MARKDOWN = 'markdown'  # field contains markdown
 ORIGIN = '$ORIGIN'
 VAL = '$VAL'

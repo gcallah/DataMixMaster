@@ -14,7 +14,11 @@ from common.api_consts import (
 from common.fields import (
     CHECKBOX,
     FLD_TYPE,
+    MAP,
 )
+import data.freq as frq
+import geo_data.country_query as cqry
+import geo_data.state_query as sqry
 
 ADD = 'Add'
 CATEGORY = 'Category'
@@ -43,14 +47,17 @@ API_FIELDS = {
     COUNTRY: {
         ff.DISP_NAME: 'Country',
         ff.DESCR: 'The country of the data source',
+        MAP: cqry.get_choices(),
     },
     STATE_CODE: {
         ff.DISP_NAME: STATE,
         ff.DESCR: 'The state of the data source',
+        MAP: sqry.get_choices(),
     },
     STYPE: {
         ff.DISP_NAME: FREQUENCY,
         ff.DESCR: 'The frequency of the data',
+        MAP: frq.get_choices(),
     },
     START_DATE: {
         ff.DISP_NAME: 'Start Date',

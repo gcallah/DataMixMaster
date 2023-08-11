@@ -90,11 +90,19 @@ def get_rolling_window_sz(longer_freq, shorter_freq):
         return ROLLING_AVG_MAP[(longer_freq, shorter_freq)]
 
 
-def get_freq_map() -> dict:
+def get_choices() -> dict:
     """
     To support an endpoint that maps codes to their meaning.
     """
     return FREQ_MAP
+
+
+def get_freq_map() -> dict:
+    """
+    For backwards compatibility.
+    Eliminate calls to this whenever you see them.
+    """
+    return get_choices()
 
 
 def get_valid_freqs() -> list:
