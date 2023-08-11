@@ -5,6 +5,7 @@ from common.fields import (
     HIDDEN,
     HOVER,
     INT,
+    STR,
     LINE,
     LINK,
     LINK_ACTIVATE,
@@ -138,7 +139,7 @@ HMDA_FIELDS = {
     YEAR: {
         DISP_NAME: 'Year',
         DESCR: 'The calendar year the data submission covers',
-        FLD_TYPE: INT,
+        FLD_TYPE: STR,
         CHOICES: {
             2018: {DESCR: '2018', },
             2019: {DESCR: '2019', },

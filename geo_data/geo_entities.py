@@ -20,7 +20,7 @@ def get_all_sub_lvls(level=None, codes=None):
             regs = codes
         divs = []
         for reg in regs:
-            divs.extend(dvq.fetch_dict(reg))
+            divs.extend(dvq.fetch_by_region(reg))
         return divs
     elif (level == agf.DIVISION):
         divs = []

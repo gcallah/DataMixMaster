@@ -96,8 +96,10 @@ def update_to_md(aggrs, origin):
                    aggr[GEO_LEVEL] == agf.STATE):
                     vals = fldsi.col_hdr_rev_lookup(fld)
                     value = year[fld]
+                    fld_nm = vals[fldsi.REV_FLD_NM]
+                    fld_val = vals[fldsi.REV_FLD_VAL]
                     link = f'{origin}/HMDA/Raw/results?state_code={st}' \
-                           f'&activity_year={year_val}&{vals[0]}={vals[1]}'
+                           f'&activity_year={year_val}&{fld_nm}={fld_val}'
                     year[fld] = f'[{value}]({link})'
     return aggrs
 
@@ -108,6 +110,7 @@ def fetch_geo_group_docs(sub_groups, code, proj_flds, naming_func):
     list of dictionaries of values. Each dictionary represents a single year.
     """
     aggr = []
+
     for sub_group in sub_groups:
         fltr = {code: sub_group}
         docs = dbc.select(db_nm=dbc.HMDA_DB, collect_nm=AGGR_COLLECTION,
