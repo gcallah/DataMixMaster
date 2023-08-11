@@ -110,6 +110,7 @@ def fetch_geo_group_docs(sub_groups, code, proj_flds, naming_func):
     list of dictionaries of values. Each dictionary represents a single year.
     """
     aggr = []
+
     for sub_group in sub_groups:
         fltr = {code: sub_group}
         docs = dbc.select(db_nm=dbc.HMDA_DB, collect_nm=AGGR_COLLECTION,

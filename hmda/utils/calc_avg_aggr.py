@@ -380,10 +380,9 @@ def add_aggr_api(areas, aggr_type, field, geo_level):
 
 
 def main():
-    """
     add_aggr_fld(aggr_type=agflds.AVG,
                  field=fldsd.LTV,
-                 geo_level=agflds.CNTRY,
+                 geo_level=agflds.REGION,
                  fld_fltr=LTV_FLTR)
     """
     # areas={"USA":{'code':'USA', 'name':'USA'}}
@@ -392,6 +391,7 @@ def main():
                  geo_level=agflds.REGION,
                  aggr_type=agflds.AVG,
                  field=fldsd.LTV)
+    """
 
 
 if __name__ == '__main__':
