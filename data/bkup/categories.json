@@ -1,15 +1,15 @@
-{"_id":{"$oid":"61cd253786026aa7d87fa69c"},"cat_code":"COMMO","cat_name":"Commodity Markets"}
-{"_id":{"$oid":"61cd253786026aa7d87fa69d"},"cat_code":"CONSU","cat_name":"Consumer Data"}
-{"_id":{"$oid":"61cd253786026aa7d87fa69e"},"cat_code":"CURRE","cat_name":"Currency Markets"}
-{"_id":{"$oid":"61cd253786026aa7d87fa6a0"},"cat_code":"EQUIT","cat_name":"Equity Markets"}
-{"_id":{"$oid":"61cd253786026aa7d87fa6a1"},"cat_code":"FIXED","cat_name":"Fixed Income Markets"}
-{"_id":{"$oid":"61cd253786026aa7d87fa6a2"},"cat_code":"GOVER","cat_name":"Governance Data"}
-{"_id":{"$oid":"61cd253786026aa7d87fa6a5"},"cat_code":"LABOR","cat_name":"Non-US Labor Market"}
-{"_id":{"$oid":"61cd253886026aa7d87fa6a6"},"cat_code":"MACRO","cat_name":"US Macro Data"}
 {"_id":{"$oid":"61cd253886026aa7d87fa6a7"},"cat_code":"MONET","cat_name":"Monetary Data"}
+{"_id":{"$oid":"61cd253786026aa7d87fa69c"},"cat_code":"COMMO","cat_name":"Commodity Markets"}
+{"_id":{"$oid":"61cd253786026aa7d87fa6a5"},"cat_code":"LABOR","cat_name":"Non-US Labor Market"}
+{"_id":{"$oid":"61cd253786026aa7d87fa69d"},"cat_code":"CONSU","cat_name":"Consumer Data"}
+{"_id":{"$oid":"61cd253786026aa7d87fa6a2"},"cat_code":"GOVER","cat_name":"Governance Data"}
+{"_id":{"$oid":"61cd253886026aa7d87fa6a6"},"cat_code":"MACRO","cat_name":"US Macro Data"}
+{"_id":{"$oid":"61cd253786026aa7d87fa6a0"},"cat_code":"EQUIT","cat_name":"Equity Markets"}
 {"_id":{"$oid":"61cd253886026aa7d87fa6a9"},"cat_code":"REALE","cat_name":"Housing & Other Real Estate"}
-{"_id":{"$oid":"61cd253886026aa7d87fa6aa"},"cat_code":"SOVER","cat_name":"Sovereign Debt Markets"}
 {"_id":{"$oid":"61cd253886026aa7d87fa6ab"},"cat_code":"TRADE","cat_name":"International Trade"}
+{"_id":{"$oid":"61cd253886026aa7d87fa6aa"},"cat_code":"SOVER","cat_name":"Sovereign Debt Markets"}
+{"_id":{"$oid":"61cd253786026aa7d87fa6a1"},"cat_code":"FIXED","cat_name":"Fixed Income Markets"}
+{"_id":{"$oid":"61cd253786026aa7d87fa69e"},"cat_code":"CURRE","cat_name":"Currency Markets"}
 {"_id":{"$oid":"620ffc4ea58e3f3eb1977378"},"cat_code":"CYCLE","cat_name":"Business Cycle"}
 {"_id":{"$oid":"6218ef6ca58e3f3eb1977379"},"cat_code":"DERIV","cat_name":"Derivative Markets"}
 {"_id":{"$oid":"62190f84a58e3f3eb197737a"},"cat_code":"SECUR","cat_name":"Securitization"}

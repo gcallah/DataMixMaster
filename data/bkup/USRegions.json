@@ -1,4 +1,4 @@
-{"_id":{"$oid":"6492835fe556d34608d3c3eb"},"code":"NE","name":"Northeast","pop2020":57609148,"division_link":"[Divisions]($ORIGIN/misc/US_Divisions/results?region=NE)"}
-{"_id":{"$oid":"64928373e556d34608d3c3ec"},"code":"MW","name":"Midwest","pop2020":68985454,"division_link":"[Divisions]($ORIGIN/misc/US_Divisions/results?region=MW)"}
-{"_id":{"$oid":"64928385e556d34608d3c3ed"},"code":"SO","name":"South","pop2020":126266107,"division_link":"[Divisions]($ORIGIN/misc/US_Divisions/results?region=SO)"}
-{"_id":{"$oid":"64928392e556d34608d3c3ee"},"code":"WE","name":"West","pop2020":78588572,"division_link":"[Divisions]($ORIGIN/misc/US_Divisions/results?region=WE)"}
+{"_id":{"$oid":"6492835fe556d34608d3c3eb"},"code":"NEAST","name":"Northeast","pop2020":57609148,"division_link":"[Divisions]($ORIGIN/misc/US_Divisions/results?region=NEAST)"}
+{"_id":{"$oid":"64928373e556d34608d3c3ec"},"code":"MWEST","name":"Midwest","pop2020":68985454,"division_link":"[Divisions]($ORIGIN/misc/US_Divisions/results?region=MWEST)"}
+{"_id":{"$oid":"64928385e556d34608d3c3ed"},"code":"SOUTH","name":"South","pop2020":126266107,"division_link":"[Divisions]($ORIGIN/misc/US_Divisions/results?region=SOUTH)"}
+{"_id":{"$oid":"64928392e556d34608d3c3ee"},"code":"WESTR","name":"West","pop2020":78588572,"division_link":"[Divisions]($ORIGIN/misc/US_Divisions/results?region=WESTR)"}
