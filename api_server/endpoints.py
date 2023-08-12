@@ -32,7 +32,6 @@ from api_server.consts import (  # noqa F401
     CSV_REP,
     DATA,
     DATE_RANGE,
-    DATE_RANGE_NM,
     DELETE,
     DMM_DATA,
     ENDPOINTS,
@@ -84,11 +83,13 @@ import report.data_set as ds
 from api_server.apis import (  # noqa F401
     api,
     signup,
+    API_FIELDS,
     AUTH_USERS,
     CATS,
     CENSUS_TRACT_FIELDS,
     CENSUS_TRACT_FORM,
     COUNTRIES,
+    DATE_RANGE_NM,
     DOMAINS,
     EMAIL,
     FIRST_NAME,
@@ -189,6 +190,7 @@ SERVERS_W_NS = f'/{INFRA_DATA}/{SERVERS}'
 
 # API data
 DATE_RANGE_W_NS = f'/{API_DATA}/{DATE_RANGE}'
+API_FIELDS_W_NS = f'/{API_DATA}/{FIELDS}'
 
 # Add API
 ADD_API_W_NS = f'/{ADD_API}/{CREATE}'

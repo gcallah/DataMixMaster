@@ -10,7 +10,7 @@ from api_server.apis.add_api import api as add_api
 from api_server.apis.api_data import api as api_data
 from api_server.apis.dmm_data import api as dmm_data
 from api_server.apis.enums import api as enums
-# had to change module name for tests to work:
+# had to change module name (no _) for tests to work:
 from api_server.apis.geodata import api as geo_data
 from api_server.apis.hmda_data import api as hmda_data
 from api_server.apis.infra import api as infra
@@ -18,6 +18,11 @@ from api_server.apis.menus import api as menu_data
 from api_server.apis.report import api as report
 from api_server.apis.user_data import api as user_data
 from api_server.apis.user_pay import api as user_pay
+
+from api_server.apis.api_data import (  # noqa F401
+    API_FIELDS,
+    DATE_RANGE_NM,
+)
 
 from api_server.apis.enums import (  # noqa F401
     CATS,

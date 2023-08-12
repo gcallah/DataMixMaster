@@ -486,6 +486,14 @@ def test_get_api_by_id():
         assert resp.status_code == OK
 
 
+def test_api_fields():
+    resp = TEST_CLIENT.get(f'{ep.API_FIELDS_W_NS}')
+    assert resp.status_code == OK
+    resp_json = resp.get_json()
+    assert isinstance(resp.json[ep.API_FIELDS], dict)
+
+
+
 def test_get_date_range():
     resp = TEST_CLIENT.get(f'{ep.DATE_RANGE_W_NS}?{API_IDS}={KOUKOU_API}')
     assert resp.status_code == OK

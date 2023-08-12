@@ -25,7 +25,6 @@ COUNTRIES = 'Countries'
 CREATE = 'create'
 CSV_REP = 'text/csv'
 DATA = 'data'
-DATE_RANGE_NM = "Date Range"
 DELETE = 'delete'
 FIELDS = 'fields'
 FORM = 'form'
