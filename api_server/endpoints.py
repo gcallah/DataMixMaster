@@ -191,11 +191,12 @@ SERVERS_W_NS = f'/{INFRA_DATA}/{SERVERS}'
 # API data
 DATE_RANGE_W_NS = f'/{API_DATA}/{DATE_RANGE}'
 API_FIELDS_W_NS = f'/{API_DATA}/{FIELDS}'
+API_FORM_W_NS = f'/{API_DATA}/{FORM}'
 
 # Add API
 ADD_API_W_NS = f'/{ADD_API}/{CREATE}'
-API_FORM_W_NS = f'/{ADD_API}/{FORM}'
-API_FORM_LIST_W_NS = f'/{ADD_API}/{FORM}/{LIST}'
+ADD_API_FORM_W_NS = f'/{ADD_API}/{FORM}'
+ADD_API_FORM_LIST_W_NS = f'/{ADD_API}/{FORM}/{LIST}'
 
 # HMDA
 HMDA_STATE_FORM_W_NS = f'/{HMDA_DATA}/{STATE}/{FORM}'
@@ -255,12 +256,14 @@ ENDPOINTS_MAP = {
     'APIs': f'/{API_DATA}',
     'AuthKey': VALID_KEY_W_NS,
     'AddRecip': ADD_RECIP_W_NS,
-    'AddAPI-form': API_FORM_W_NS,
-    'AddAPI-form-list': API_FORM_LIST_W_NS,
+    'AddAPI-form': ADD_API_FORM_W_NS,
+    'AddAPI-form-list': ADD_API_FORM_LIST_W_NS,
     'AMIForm': AMI_FORM_W_NS,
     'AMIFields': AMI_FIELDS_W_NS,
     'AMIList': AMI_LIST_W_NS,
     'AMIMap': AMI_MAP_W_NS,
+    'APIFields': API_FIELDS_W_NS,
+    'APIForm': API_FORM_W_NS,
     'Categories': CATS_W_NS,
     'CensusTractFields': CENSUS_TRACT_FIELDS_W_NS,
     'CensusTractForm': CENSUS_TRACT_FORM_W_NS,

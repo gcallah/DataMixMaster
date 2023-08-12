@@ -493,6 +493,10 @@ def test_api_fields():
     assert isinstance(resp.json[ep.API_FIELDS], dict)
 
 
+def test_api_form():
+    resp = TEST_CLIENT.get(f'{ep.API_FORM_W_NS}')
+    assert resp.status_code == OK
+
 
 def test_get_date_range():
     resp = TEST_CLIENT.get(f'{ep.DATE_RANGE_W_NS}?{API_IDS}={KOUKOU_API}')
