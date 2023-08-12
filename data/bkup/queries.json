@@ -1070,3 +1070,5 @@
 {"_id":{"$oid":"64d634487fee59e8afafaecc"},"query":{"api_ids":"ACTLISCOUCT,CTSTHPI","freq":"1M","sort":"asc","missing-data":"REMOVE"},"date":"2023-08-11"}
 {"_id":{"$oid":"64d634b47fee59e8afafaecf"},"query":{"api_ids":"HMDA_LTV_Avg_ESCENT,HMDA_LTV_Avg_FL","freq":"1Y","sort":"asc","missing-data":"REMOVE"},"date":"2023-08-11"}
 {"_id":{"$oid":"64d636a074303304e8afaecc"},"query":{"api_ids":"HMDA_LTV_Avg_PACIFC,HMDA_DTI_Median_AK","freq":"1Y","sort":"asc","missing-data":"REMOVE"},"date":"2023-08-11"}
+{"_id":{"$oid":"64d6814d4128a0a7908e2cd2"},"query":{"api_ids":"SMU01000006561000001A,SMU02000006561000001A","freq":"1Y","sort":"asc","missing-data":"REMOVE"},"date":"2023-08-11"}
+{"_id":{"$oid":"64d6f60bb44797d4d28e2cd2"},"query":{"freq":"1D","sort":"asc","missing-data":"REMOVE"},"date":"2023-08-12"}
