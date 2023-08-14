@@ -9,5 +9,5 @@ SOURCE_TYPES = {
 }
 
 
-def is_valid_method(method: str):
-    return method in SOURCE_TYPES
+def is_valid_type(src_type: str):
+    return src_type in SOURCE_TYPES

@@ -38,11 +38,9 @@ SUBSET = 'subset'
 class APIs(Resource):
     """
     This endpoint lists all available external APIs.
-    If `cat` is present get APIs only for that category.
     If `subset` is present get APIs only for that subset.
     """
     @api.doc(params={
-        CAT: "If not None, get just this category.",
         SUBSET: "If not None, get APIs belonging to just this subset.",
     })
     @api.response(HTTPStatus.OK, 'Success')
@@ -50,11 +48,10 @@ class APIs(Resource):
     def get(self):
         """
         Responds with a full listing of all active APIs, or
-        filtered by `CAT` and/or `SUBSET` if present.
+        or filtered by `SUBSET` if present.
         """
         args = acmn.get_args_from_req(request)
-        return dsrc_repo.get_data_sources(cat_code=args.get(CAT),
-                                          subset=args.get(SUBSET))
+        return dsrc_repo.get_data_sources(subset=args.get(SUBSET))
 
 
 @api.route(f'/{LIST}')
