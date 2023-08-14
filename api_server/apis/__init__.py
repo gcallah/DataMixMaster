@@ -9,6 +9,7 @@ from api_server.consts import AUTH_KEY
 from api_server.apis.add_api import api as add_api
 from api_server.apis.api_data import api as api_data
 from api_server.apis.dmm_data import api as dmm_data
+from api_server.apis.dsrcs import api as dsrcs
 from api_server.apis.enums import api as enums
 # had to change module name (no _) for tests to work:
 from api_server.apis.geodata import api as geo_data
@@ -20,8 +21,11 @@ from api_server.apis.user_data import api as user_data
 from api_server.apis.user_pay import api as user_pay
 
 from api_server.apis.api_data import (  # noqa F401
-    API_FIELDS,
     DATE_RANGE_NM,
+)
+
+from api_server.apis.dsrcs import (  # noqa F401
+    DSRC_FIELDS,
 )
 
 from api_server.apis.enums import (  # noqa F401
@@ -97,6 +101,7 @@ api = Api(
 api.add_namespace(add_api)
 api.add_namespace(api_data)
 api.add_namespace(dmm_data)
+api.add_namespace(dsrcs)
 api.add_namespace(enums)
 api.add_namespace(geo_data)
 api.add_namespace(hmda_data)

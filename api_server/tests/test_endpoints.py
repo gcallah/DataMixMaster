@@ -412,6 +412,11 @@ def test_freqs_map_w_many_freqs():
         assert freq in correct_freqs
 
 
+"""
+API endpoints.
+"""
+
+
 def test_apis_summary_list():
     """
     Test returning an API list.
@@ -486,18 +491,6 @@ def test_get_api_by_id():
         assert resp.status_code == OK
 
 
-def test_api_fields():
-    resp = TEST_CLIENT.get(f'{ep.API_FIELDS_W_NS}')
-    assert resp.status_code == OK
-    resp_json = resp.get_json()
-    assert isinstance(resp.json[ep.API_FIELDS], dict)
-
-
-def test_api_form():
-    resp = TEST_CLIENT.get(f'{ep.API_FORM_W_NS}')
-    assert resp.status_code == OK
-
-
 def test_get_date_range():
     resp = TEST_CLIENT.get(f'{ep.DATE_RANGE_W_NS}?{API_IDS}={KOUKOU_API}')
     assert resp.status_code == OK
@@ -512,6 +505,25 @@ def test_get_date_range():
 def test_get_date_range_no_apis():
     resp = TEST_CLIENT.get(f'{ep.DATE_RANGE_W_NS}?{API_IDS}=')
     assert resp.status_code == BAD_REQUEST
+
+
+
+"""
+Data source endpoints.
+"""
+
+
+def test_dsrc_fields():
+    print(f'{ep.DSRC_FIELDS_W_NS}')
+    resp = TEST_CLIENT.get(f'{ep.DSRC_FIELDS_W_NS}')
+    assert resp.status_code == OK
+    resp_json = resp.get_json()
+    assert isinstance(resp.json[ep.DSRC_FIELDS], dict)
+
+
+def test_dsrc_form():
+    resp = TEST_CLIENT.get(f'{ep.DSRC_FORM_W_NS}')
+    assert resp.status_code == OK
 
 
 recip_flds = {

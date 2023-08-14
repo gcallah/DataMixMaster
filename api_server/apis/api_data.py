@@ -10,8 +10,6 @@ import werkzeug.exceptions as wz
 import common.api_common as acmn
 from common.constants import START_DATE, END_DATE
 
-import api_data.api_fields as aflds
-import api_data.api_form as afrm
 import api_data.utils.api_summary as apisum
 
 import datasource.data_repos.data_source_repo as dsrc_repo
@@ -22,8 +20,6 @@ from api_server.consts import (
     API_PRE,
     DATA,
     DATE_RANGE,
-    FIELDS,
-    FORM,
     LIST,
 )
 
@@ -130,33 +126,3 @@ class APIData(Resource):
         if not data:
             raise wz.NotFound(f'No data for {api_id=}')
         return {"API data": data}
-
-
-API_FIELDS = 'API fields'
-
-
-@api.route(f'/{FIELDS}')
-class APIFields(Resource):
-    """
-    Get the API fields.
-    """
-    def get(self):
-        """
-        Get the API fields.
-        """
-        return {API_FIELDS: aflds.get_flds()}
-
-
-API_FORM = 'API form'
-
-
-@api.route(f'/{FORM}')
-class APIForm(Resource):
-    """
-    Get the API search form.
-    """
-    def get(self):
-        """
-        Get the API form.
-        """
-        return {API_FORM: afrm.get_form()}

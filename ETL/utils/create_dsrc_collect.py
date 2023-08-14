@@ -2,6 +2,7 @@ import data.db_connect as dbc
 
 from common.api_consts import (
     API_ID,
+    API_SUBSET,
     CAT_CODE,
     CAT_CODE2,
     COUNTRY,
@@ -16,6 +17,8 @@ from common.api_consts import (
 from ETL.extract import LEG_API
 
 INCLUDE_FLDS = [
+    API_ID,
+    API_SUBSET,
     CAT_CODE,
     CAT_CODE2,
     COUNTRY,
@@ -27,11 +30,12 @@ INCLUDE_FLDS = [
     STYPE,
 ]
 
-DSRC_ID = 'dsrcID'
-DSRC_TYPE = 'dsrcType'
+DSRC_ID = 'dsrc_id'
+DSRC_TYPE = 'dsrc_type'
 FREQ = 'freq'
+SUBSET = 'subset'
 
-LIMIT = 10
+LIMIT = 10000
 
 SRC_COLLECT = 'APIs'
 NEW_COLLECT = 'DataSources'
@@ -41,8 +45,9 @@ def val_from_fld(fld_nm):
     return '$' + fld_nm
 
 
+SUBSET_VAL = val_from_fld(API_SUBSET)
 DSRC_ID_VAL = val_from_fld(API_ID)
-FREQ_VAL = val_from_fldI(STYPE)
+FREQ_VAL = val_from_fld(STYPE)
 
 
 def create_data_sources():
@@ -53,7 +58,6 @@ def create_data_sources():
     proj_flds = {dbc.DB_ID: 0}
     for fld in INCLUDE_FLDS:
         proj_flds[fld] = 1
-
     '''
     Here we have 4 different pipeline stages:
     1. The the limit stage sets how many documents are processed.
@@ -76,11 +80,13 @@ def create_data_sources():
                 DSRC_ID: DSRC_ID_VAL,
                 DSRC_TYPE: LEG_API,
                 FREQ: FREQ_VAL,
+                SUBSET: SUBSET_VAL,
             },
         },
         {
             '$unset': [
                 API_ID,
+                API_SUBSET,
                 STYPE,
             ],
         },

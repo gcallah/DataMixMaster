@@ -66,6 +66,7 @@ USER = rpts.USER
 ADD_API = 'AddDataSource'
 API_DATA = 'APIData'
 DMM_DATA = 'DMMData'
+DSRCS = 'DataSources'
 ENDPOINTS = 'Endpoints'
 ENUMS = 'Enumerations'
 GEO_DATA = 'GeoData'

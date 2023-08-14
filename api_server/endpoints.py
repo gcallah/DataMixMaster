@@ -34,6 +34,7 @@ from api_server.consts import (  # noqa F401
     DATE_RANGE,
     DELETE,
     DMM_DATA,
+    DSRCS,
     ENDPOINTS,
     ENUMS,
     FIELDS,
@@ -83,13 +84,13 @@ import report.data_set as ds
 from api_server.apis import (  # noqa F401
     api,
     signup,
-    API_FIELDS,
     AUTH_USERS,
     CATS,
     CENSUS_TRACT_FIELDS,
     CENSUS_TRACT_FORM,
     COUNTRIES,
     DATE_RANGE_NM,
+    DSRC_FIELDS,
     DOMAINS,
     EMAIL,
     FIRST_NAME,
@@ -190,13 +191,15 @@ SERVERS_W_NS = f'/{INFRA_DATA}/{SERVERS}'
 
 # API data
 DATE_RANGE_W_NS = f'/{API_DATA}/{DATE_RANGE}'
-API_FIELDS_W_NS = f'/{API_DATA}/{FIELDS}'
-API_FORM_W_NS = f'/{API_DATA}/{FORM}'
 
 # Add API
 ADD_API_W_NS = f'/{ADD_API}/{CREATE}'
 ADD_API_FORM_W_NS = f'/{ADD_API}/{FORM}'
 ADD_API_FORM_LIST_W_NS = f'/{ADD_API}/{FORM}/{LIST}'
+
+# Data sources
+DSRC_FIELDS_W_NS = f'/{DSRCS}/{FIELDS}'
+DSRC_FORM_W_NS = f'/{DSRCS}/{FORM}'
 
 # HMDA
 HMDA_STATE_FORM_W_NS = f'/{HMDA_DATA}/{STATE}/{FORM}'
@@ -262,8 +265,6 @@ ENDPOINTS_MAP = {
     'AMIFields': AMI_FIELDS_W_NS,
     'AMIList': AMI_LIST_W_NS,
     'AMIMap': AMI_MAP_W_NS,
-    'APIFields': API_FIELDS_W_NS,
-    'APIForm': API_FORM_W_NS,
     'Categories': CATS_W_NS,
     'CensusTractFields': CENSUS_TRACT_FIELDS_W_NS,
     'CensusTractForm': CENSUS_TRACT_FORM_W_NS,
@@ -274,6 +275,8 @@ ENDPOINTS_MAP = {
     'CountryMap': COUNTRY_MAP_W_NS,
     'CreateAPI': ADD_API_W_NS,
     'CreateReport': CREATE_RPT_W_NS,
+    'DataSourceFields': DSRC_FIELDS_W_NS,
+    'DataSourceForm': DSRC_FORM_W_NS,
     'DateRange': DATE_RANGE_W_NS,
     'DeleteReport': DELETE_RPT_W_NS,
     'HMDAAggrFields': HMDA_AGGR_FIELDS_W_NS,

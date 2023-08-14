@@ -1,6 +1,7 @@
 import common.form_filler as ff
 import common.fields as cflds
 from common.api_consts import (
+    ACTIVE,
     CAT_CODE,
     CAT_CODE2,
     COUNTRY,
@@ -22,9 +23,11 @@ import geo_data.state_query as sqry
 ADD = 'Add'
 CATEGORY = 'Category'
 CATEGORY2 = 'Category 2'
+DSRC_ID = 'dsrc_id'
 STATE = 'State'
 FREQ = 'freq'
 FREQUENCY = 'Frequency'
+SUBSET = 'subset'
 
 DSRC_FIELDS = {
     ADD: {
