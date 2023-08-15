@@ -20,7 +20,7 @@ ORDER_MAP = {
 VALID_ORDERS = list(ORDER_MAP.keys())
 
 
-def get_order_map():
+def get_choices():
     return ORDER_MAP
 
 
@@ -32,11 +32,11 @@ def get_valid_orders():
     return VALID_ORDERS
 
 
-def is_valid_order(order):
+def is_valid(order):
     return order in get_valid_orders()
 
 
-def get_def_order():
+def get_default():
     return DEF_ORDER
 
 

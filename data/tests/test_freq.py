@@ -205,14 +205,14 @@ def test_freq_len():
         assert len(frq.Freq(freq)) == FREQ_LEN
 
 
-def test_get_freq_map():
+def test_get_choices():
     """
     The return should be a dict, and we always should have at least
     one valid type.
     """
-    fmap = frq.get_freq_map()
-    assert isinstance(fmap, dict)
-    assert len(fmap) > 0
+    choices = frq.get_choices()
+    assert isinstance(choices, dict)
+    assert len(choices) > 0
 
 
 def test_get_valid_freqs():

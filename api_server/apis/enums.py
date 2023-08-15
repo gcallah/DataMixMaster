@@ -97,7 +97,7 @@ class FreqMap(Resource):
         """
         Returns a map of freqs to their meaning.
         """
-        freq_map = frq.get_freq_map().copy()
+        choices = frq.get_choices().copy()
         args = acmn.get_args_from_req(request)
         if API_IDS in args:
             seen_freqs = []
@@ -105,12 +105,12 @@ class FreqMap(Resource):
                 freq_id = dsrc_repo.get_ds_freq(dsrc_id)
                 seen_freqs.append(freq_id)
             to_del = []
-            for freq_id in freq_map:
+            for freq_id in choices:
                 if freq_id not in seen_freqs:
                     to_del.append(freq_id)
             for freq_id in to_del:
-                del freq_map[freq_id]
-        return {STYPE_MAP: freq_map}
+                del choices[freq_id]
+        return {STYPE_MAP: choices}
 
 
 MISSING_DATA_MAP = 'Missing Data Map'

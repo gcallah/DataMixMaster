@@ -72,7 +72,7 @@ class Sort(aent.AQLField):
     Sorts a DataSet
     """
     def __init__(self, order):
-        if not sord.is_valid_order(order):
+        if not sord.is_valid(order):
             raise ValueError(f'Invalid sort order: {order=}')
         super().__init__(rparam.SORT, order)
 

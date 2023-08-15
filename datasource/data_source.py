@@ -444,7 +444,7 @@ DSRC_COMMON_FLDS = [
     {
         ff.FLD_NM: STYPE,
         ff.QSTN: 'What is its time period?',
-        ff.CHOICES: frq.get_freq_map(),
+        ff.CHOICES: frq.get_choices(),
         ff.PARAM_TYPE: ff.QUERY_STR,
     },
     {

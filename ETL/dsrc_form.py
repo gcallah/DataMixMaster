@@ -70,11 +70,12 @@ def get_fld_names() -> list:
 
 
 def main():
-    print(f'Form: {get_form()=}')
+    # print(f'Form: {get_form()=}')
     # Here, get_form_descr will be {}, since the frontend doesn't
     # run an API query based on this form, but queries in memory.
-    print(f'Form: {get_form_descr()=}')
-    print(f'Field names: {get_fld_names()=}')
+    # print(f'Form: {get_form_descr()=}')
+    # print(f'Field names: {get_fld_names()=}')
+    pass
 
 
 if __name__ == "__main__":

@@ -97,14 +97,6 @@ def get_choices() -> dict:
     return FREQ_MAP
 
 
-def get_freq_map() -> dict:
-    """
-    For backwards compatibility.
-    Eliminate calls to this whenever you see them.
-    """
-    return get_choices()
-
-
 def get_valid_freqs() -> list:
     """
     So others can discover what they can use as types.
@@ -112,17 +104,23 @@ def get_valid_freqs() -> list:
     return VALID_FREQS
 
 
-def is_valid_freq(candidate: str) -> bool:
+def is_valid(freq: str) -> bool:
     """
     Check a candidate freq to see if it's really one.
     """
-    return candidate in VALID_FREQS
+    return freq in VALID_FREQS
+
+
+def is_valid_freq(freq: str) -> bool:
+    """
+    For backwards compatibility: should be eliminated.
+    """
+    return is_valid(freq)
 
 
 def adj_freq(fval):
     # If the inferred frequency is '1X' where X is the frequency unit,
-    # pandas omits the '1' and returns just 'X'. We add the '1' back
-    # in this case.
+    # pandas returns just 'X'. We add the '1' back in this case.
     if not fval[FREQ_LOC].isdigit():
         fval = '1' + fval
     return fval
@@ -152,7 +150,7 @@ def get_days_in_period(period):
 
 def freq_descr():
     descr = ''
-    for val, fdescr in get_freq_map().items():
+    for val, fdescr in get_choices().items():
         descr += f'{val}: {fdescr}\n'
     return descr
 

@@ -156,7 +156,7 @@ class DataSet(object):
                  api_resp_hdrs: dict = None,
                  cols=None,
                  orientation: str = prsp.DEF_ORIENTATION,
-                 order: str = sord.get_def_order()):
+                 order: str = sord.get_default()):
         self.name = name
         self.params = {}
         self.descr = descr
@@ -563,7 +563,7 @@ class DataSet(object):
         self.dframe.sort(order)
         self.order = order
 
-    def is_sorted(self, order=sord.get_def_order()):
+    def is_sorted(self, order=sord.get_default()):
         """
         Returns True if `self` is sorted in `order`.
         False otherwise.

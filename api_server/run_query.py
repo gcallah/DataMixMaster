@@ -61,7 +61,7 @@ def get_ret_data(args: dict):
     dset.set_name(args.get(TITLE, dset.get_name()))
     dset.set_params(args)
     _set_date_range(dset, args.get(START_DATE), args.get(END_DATE))
-    _set_sort_order(dset, args.get(SORT, sord.get_def_order()))
+    _set_sort_order(dset, args.get(SORT, sord.get_default()))
     dset.prep_for_delivery()
     return dset
 

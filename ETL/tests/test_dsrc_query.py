@@ -20,7 +20,7 @@ def create_test_dsrc(mock_cat_exists) -> str:
     """
     Inserts an data source into our database. Returns the dsrc's id.
     """
-    ret = dqry.create_dsrc(dqry.TEST_DSRC_FLDS)
+    ret = dqry.add(dqry.TEST_DSRC_FLDS)
     # If we try to insert an DSRC that already exists while testing,
     # that is definitly an error that should break the test.
     if ret == dqry.DSRC_EXISTS:
@@ -37,55 +37,55 @@ def dsrc():
     """
     Creates an active data source for the tests. Deletes it after the test is finished.
     """
-    dqry.del_dsrc(dqry.TEST_DSRC_ID)
+    dqry.delete(dqry.TEST_DSRC_ID)
     create_test_dsrc()
     yield
-    dqry.del_dsrc(dqry.TEST_DSRC_ID)
+    dqry.delete(dqry.TEST_DSRC_ID)
 
 
 @patch('api_data.cat_query.cat_exists', return_value=True)
-def test_create_dsrc(mock_cat_exists):
+def test_add(mock_cat_exists):
     """
     Test creating an data source with everything OK.
     """
     dsrc_id = gen_dsrc_id()
-    dqry.create_dsrc({dqry.DSRC_ID: dsrc_id,
-                     dqry.FREQ: frq.DAILY,
-                     dqry.CAT_CODE: 'AGoodCat'})
+    dqry.add({dqry.DSRC_ID: dsrc_id,
+              dqry.FREQ: frq.DAILY,
+              dqry.CAT_CODE: 'AGoodCat'})
     assert dqry.dsrc_exists(dsrc_id)
 
 
-def test_create_dsrc_bad_cat():
+def test_add_bad_cat():
     """
     Test creating an data source with a bad cat code.
     """
     with pytest.raises(ValueError):
-        dqry.create_dsrc({dqry.DSRC_ID: gen_dsrc_id(),
+        dqry.add({dqry.DSRC_ID: gen_dsrc_id(),
                          dqry.FREQ: frq.DAILY,
                          dqry.CAT_CODE: "Garbage Cat!!!!"})
 
 
-def test_create_dsrc_bad_cat2():
+def test_add_bad_cat2():
     """
     Test creating an data source with a bad secondary cat code.
     """
     with pytest.raises(ValueError):
-        dqry.create_dsrc({dqry.DSRC_ID: gen_dsrc_id(),
+        dqry.add({dqry.DSRC_ID: gen_dsrc_id(),
                          dqry.FREQ: frq.DAILY,
                          dqry.CAT_CODE: dqry.A_KNOWN_CAT_CODE,
                          dqry.CAT_CODE2: "Garbage Cat!!!!"})
 
 
 @patch('api_data.cat_query.cat_exists', return_value=True)
-def test_create_dsrc_dup_cat2(mock_cat_exists):
+def test_add_dup_cat2(mock_cat_exists):
     """
     Test creating an data source with a 2nd cat code the same as the 1st.
     """
     with pytest.raises(ValueError):
-        dqry.create_dsrc({dqry.DSRC_ID: gen_dsrc_id(),
-                         dqry.FREQ: frq.DAILY,
-                         dqry.CAT_CODE: dqry.A_KNOWN_CAT_CODE,
-                         dqry.CAT_CODE2: dqry.A_KNOWN_CAT_CODE})
+        dqry.add({dqry.DSRC_ID: gen_dsrc_id(),
+                  dqry.FREQ: frq.DAILY,
+                  dqry.CAT_CODE: dqry.A_KNOWN_CAT_CODE,
+                  dqry.CAT_CODE2: dqry.A_KNOWN_CAT_CODE})
 
 
 def test_dsrc_exists(dsrc):
@@ -102,13 +102,13 @@ def test_dsrc_not_exists(dsrc):
     assert not dqry.dsrc_exists(GARBAGE_DSRC_ID)
 
 
-def test_del_dsrc():
+def test_delete():
     """
     Test whether we can delete an data source.
     """
     create_test_dsrc()
     assert dqry.dsrc_exists(dqry.TEST_DSRC_ID)
-    dqry.del_dsrc(dqry.TEST_DSRC_ID)
+    dqry.delete(dqry.TEST_DSRC_ID)
     assert not dqry.dsrc_exists(dqry.TEST_DSRC_ID)
 
 

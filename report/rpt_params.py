@@ -47,7 +47,7 @@ RPT_PARAMS = [
     {
         ff.FLD_NM: FREQ,
         ff.QSTN: "Choose the report's calendar frequency",
-        ff.CHOICES: frq.get_freq_map(),
+        ff.CHOICES: frq.get_choices(),
         ff.RECOMMENDED_PAGE: 2,
         URL_NAME: STYPES,
         ff.PARAM_TYPE: ff.QUERY_STR,
@@ -55,8 +55,8 @@ RPT_PARAMS = [
     {
         ff.FLD_NM: SORT,
         ff.QSTN: "How do you want the report sorted",
-        ff.DEFAULT: sord.get_def_order(),
-        ff.CHOICES: sord.get_order_map(),
+        ff.DEFAULT: sord.get_default(),
+        ff.CHOICES: sord.get_choices(),
         ff.RECOMMENDED_PAGE: 2,
         ff.PARAM_TYPE: ff.QUERY_STR,
     },

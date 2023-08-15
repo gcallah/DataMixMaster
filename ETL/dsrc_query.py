@@ -15,6 +15,7 @@ from common.constants import SUCCESS
 import common.log as lg
 
 import data.db_connect as dbc
+import data.freq as frq
 import data.query as qry
 
 import api_data.cat_query as cqry
@@ -29,6 +30,16 @@ DSRC_COLLECT = 'DataSources'
 
 # DSRC fields
 IS_SUBSET_MBR = 1  # marks DSRC a member of an DSRC subset
+
+dsrc_list = None
+dsrc_dict = None
+
+
+def clear_caches():
+    global dsrc_list
+    global dsrc_dict
+    dsrc_list = None
+    dsrc_dict = None
 
 
 def _get_filters(
@@ -87,10 +98,9 @@ def fetch_dict(
     return qry.list_to_dict(DSRC_ID, fetch_list(active_only, subset))
 
 
-def create_dsrc(dsrc_flds):
+def add(dsrc_flds):
     """
     Creates a new DSRC doc in the db.
-    Freq errors should be checked before calling this!
     Return DB ID of new record.
     """
     db_nm = dbc.setup_connection(dbc.DSRC_DB)
@@ -117,7 +127,7 @@ def dsrc_exists(dsrc_id: str):
     return dsrc is not None
 
 
-def del_dsrc(dsrc_id: str):
+def delete(dsrc_id: str):
     """
     Deletes an DSRC.
     If the dsrc id doesn't exist,
