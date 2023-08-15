@@ -1,11 +1,21 @@
 """
-This module provides the HMDA state query form.
+This module provides the UN country query form.
 """
 
 import common.form_filler as ff
 
-# Nothing to pick here!
+import geo_data.un_subregion_fields as unsrgflds
+import geo_data.un_subregion_query as unsrgqry
+
 COUNTRY_FORM_FLDS = [
+    {
+        ff.FLD_NM: unsrgflds.UN_SUBREGION,
+        ff.QSTN: 'UN Subregion:',
+        ff.CHOICES: unsrgqry.get_choices(),
+        ff.PARAM_TYPE: ff.QUERY_STR,
+        ff.DEFAULT: ff.ALL,
+        ff.OPT: True,
+    }
 ]
 
 

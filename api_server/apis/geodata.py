@@ -205,7 +205,9 @@ class CountryMap(Resource):
         """
         Returns country data.
         """
-        regs = ctrqry.fetch_dict()
+        args = acmn.get_args_from_req(request)
+        reg = args.get(unsregflds.UN_SUBREGION, None)
+        regs = ctrqry.fetch_by_code(reg)
         return {COUNTRIES: regs}
 
 
@@ -656,6 +658,6 @@ class UNSubRegionMap(Resource):
 
         args = acmn.get_args_from_req(request)
         reg = args.get(unregflds.UN_REGION, None)
-        subregs = unsregqry.fetch_dict(region=reg)
+        subregs = unsregqry.fetch_by_region(reg=reg)
         subregs = fill_in_origin(request.headers.get(REQ_ORIGIN), subregs)
         return {UNSUBREGIONS: subregs}

@@ -48,15 +48,14 @@ def fetch_by_region(reg: str):
     """
     Fetch subregions by region.
     """
-    return qry.fetch_by_fld_val(UN_REGION, reg, fetch_dict())
-
-
-def get_choices(reg=None):
-    if reg:
-        subregs = fetch_by_region(reg)
+    if reg is None:
+        return fetch_dict()
     else:
-        subregs = fetch_dict()
-    return qry.get_choices(subregs, UN_SUB_REG_CODE, UN_SUB_REG_NM)
+        return qry.fetch_by_fld_val(UN_REGION, reg, fetch_dict())
+
+
+def get_choices():
+    return qry.get_choices(fetch_list(), UN_SUB_REG_CODE, UN_SUB_REG_NM)
 
 
 """
