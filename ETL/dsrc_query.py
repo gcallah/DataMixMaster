@@ -1,6 +1,8 @@
 """
 This is our interface to our dsrc data.
 """
+from copy import deepcopy
+
 from ETL.dsrc_fields import (
     ACTIVE,
     CAT_CODE,
@@ -15,7 +17,6 @@ from common.constants import SUCCESS
 import common.log as lg
 
 import data.db_connect as dbc
-import data.freq as frq
 import data.query as qry
 
 import api_data.cat_query as cqry
@@ -64,26 +65,20 @@ def fetch_list(
     """
     Fetches data sources. Optionally filter which data sources to fetch with
     the following parameters:
-
     active_only: If True (default), returns only active data sources.
                  If False, returns active and inactive data sources.
     subset: If None (default), does not filter data sources by what DSRC
                subsets.
                If a string, returns data sources only belonging to the subset.
     """
-    filters = _get_filters(active_only, subset)
-    print(f'{filters=}')
-    db_nm = dbc.setup_connection(dbc.DSRC_DB)
-    return dbc.select(db_nm, DSRC_COLLECT, filters=filters,
-                      sort=dbc.ASC, sort_fld=NAME)
-
-
-def fetch_dsrc(dsrc_id: str):
-    """
-    Fetch the info for one data source by id.
-    """
-    db_nm = dbc.setup_connection(dbc.DSRC_DB)
-    return dbc.fetch_one(db_nm, DSRC_COLLECT, filters={DSRC_ID: dsrc_id})
+    global dsrc_list
+    if not dsrc_list:
+        print('fetch_list: not using cache')
+        filters = _get_filters(active_only, subset)
+        db_nm = dbc.setup_connection(dbc.DSRC_DB)
+        dsrc_list = dbc.select(db_nm, DSRC_COLLECT, filters=filters,
+                               no_id=True, sort=dbc.ASC, sort_fld=NAME)
+    return deepcopy(dsrc_list)
 
 
 def fetch_dict(
@@ -93,9 +88,19 @@ def fetch_dict(
     """
     Sometimes it is better to get a dict than a list.
     """
-    ret = fetch_list(active_only, subset)
-    print(f'{ret=}')
-    return qry.list_to_dict(DSRC_ID, fetch_list(active_only, subset))
+    global dsrc_dict
+    if not dsrc_dict:
+        print('fetch_dict: not using cache')
+        dsrc_dict = qry.list_to_dict(DSRC_ID, fetch_list(active_only, subset))
+    return deepcopy(dsrc_dict)
+
+
+def fetch_dsrc(dsrc_id: str):
+    """
+    Fetch the info for one data source by id.
+    """
+    db_nm = dbc.setup_connection(dbc.DSRC_DB)
+    return dbc.fetch_one(db_nm, DSRC_COLLECT, filters={DSRC_ID: dsrc_id})
 
 
 def add(dsrc_flds):
@@ -162,3 +167,16 @@ TEST_DSRC_FLDS = {
     FREQ: TEST_FREQ,
     SUBSET: {TEST_SUBSET: IS_SUBSET_MBR},
 }
+
+
+def main():
+    # test caching: the 1st call should print
+    # 'Not using cache' while the 2nd prints nothing.
+    fetch_list()
+    fetch_list()
+    fetch_dict()
+    fetch_dict()
+
+
+if __name__ == '__main__':
+    main()
