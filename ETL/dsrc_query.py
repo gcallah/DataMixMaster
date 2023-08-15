@@ -22,7 +22,7 @@ from api_data.cat_query import A_KNOWN_CAT_CODE  # noqa F401
 
 DSRC_EXISTS = -1
 DSRC_DOESNT_EXIST = -2
-INVALID_STYPE = -3
+INVALID_FREQ = -3
 INVALID_CAT_CODE = -4
 
 DSRC_COLLECT = 'DataSources'
@@ -33,7 +33,7 @@ IS_SUBSET_MBR = 1  # marks DSRC a member of an DSRC subset
 
 def _get_filters(
     active_only: bool,
-    subset_nm: str,
+    subset: str,
 ):
     """
     Assembles the filters for fetching data sources.
@@ -41,14 +41,14 @@ def _get_filters(
     filters = {}
     if active_only:
         filters[ACTIVE] = active_only
-    if subset_nm:
-        filters[f'{SUBSET}.{subset_nm}'] = IS_SUBSET_MBR
+    if subset:
+        filters[f'{SUBSET}.{subset}'] = IS_SUBSET_MBR
     return filters
 
 
 def fetch_list(
     active_only: bool = True,
-    subset_nm: str = None,
+    subset: str = None,
 ) -> list:
     """
     Fetches data sources. Optionally filter which data sources to fetch with
@@ -56,11 +56,12 @@ def fetch_list(
 
     active_only: If True (default), returns only active data sources.
                  If False, returns active and inactive data sources.
-    subset_nm: If None (default), does not filter data sources by what DSRC
+    subset: If None (default), does not filter data sources by what DSRC
                subsets.
                If a string, returns data sources only belonging to the subset.
     """
-    filters = _get_filters(active_only, subset_nm)
+    filters = _get_filters(active_only, subset)
+    print(f'{filters=}')
     db_nm = dbc.setup_connection(dbc.DSRC_DB)
     return dbc.select(db_nm, DSRC_COLLECT, filters=filters,
                       sort=dbc.ASC, sort_fld=NAME)
@@ -68,7 +69,7 @@ def fetch_list(
 
 def fetch_dsrc(dsrc_id: str):
     """
-    Fetch the info for one DSRC by id.
+    Fetch the info for one data source by id.
     """
     db_nm = dbc.setup_connection(dbc.DSRC_DB)
     return dbc.fetch_one(db_nm, DSRC_COLLECT, filters={DSRC_ID: dsrc_id})
@@ -76,12 +77,14 @@ def fetch_dsrc(dsrc_id: str):
 
 def fetch_dict(
     active_only: bool = True,
-    subset_nm: str = None,
+    subset: str = None,
 ) -> dict:
     """
     Sometimes it is better to get a dict than a list.
     """
-    return qry.list_to_dict(DSRC_ID, fetch_list(active_only, subset_nm))
+    ret = fetch_list(active_only, subset)
+    print(f'{ret=}')
+    return qry.list_to_dict(DSRC_ID, fetch_list(active_only, subset))
 
 
 def create_dsrc(dsrc_flds):

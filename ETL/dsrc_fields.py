@@ -1,6 +1,6 @@
 import common.form_filler as ff
 import common.fields as cflds
-from common.api_consts import (
+from common.api_consts import (  # noqa F401
     ACTIVE,
     CAT_CODE,
     CAT_CODE2,

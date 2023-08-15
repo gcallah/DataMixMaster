@@ -31,6 +31,7 @@ DB_ID_LEN = 24
 MAX_DB_INT = 9_223_372_036_854_775_807
 
 API_DB = 'apiDB'
+DSRC_DB = 'apiDB'
 GEO_DB = 'geoDB'
 HMDA_DB = 'hmdaDB'
 TIME_SERIES_DB = 'time_seriesDB'

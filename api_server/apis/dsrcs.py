@@ -13,7 +13,7 @@ from api_server.consts import (
     DSRCS,
     FIELDS,
     FORM,
-    LIST,
+    MAP,
 )
 
 api = Namespace(DSRCS, 'Getting data about our data sources.')
@@ -21,7 +21,7 @@ api = Namespace(DSRCS, 'Getting data about our data sources.')
 SUBSET = 'subset'
 
 
-@api.route(f'/{LIST}')
+@api.route(f'/{MAP}')
 class DataSources(Resource):
     """
     This endpoint lists all available data sources.

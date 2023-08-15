@@ -1,6 +1,7 @@
 import data.db_connect as dbc
 
 from common.api_consts import (
+    ACTIVE,
     API_ID,
     API_SUBSET,
     CAT_CODE,
@@ -17,6 +18,7 @@ from common.api_consts import (
 from ETL.extract import LEG_API
 
 INCLUDE_FLDS = [
+    ACTIVE,
     API_ID,
     API_SUBSET,
     CAT_CODE,
@@ -35,7 +37,7 @@ DSRC_TYPE = 'dsrc_type'
 FREQ = 'freq'
 SUBSET = 'subset'
 
-LIMIT = 10000
+LIMIT = 100
 
 SRC_COLLECT = 'APIs'
 NEW_COLLECT = 'DataSources'

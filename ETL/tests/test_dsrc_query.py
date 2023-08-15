@@ -1,5 +1,5 @@
 """
-This file tests our API database code.
+This file tests our data source query code.
 """
 import random
 from unittest.mock import patch
@@ -7,147 +7,147 @@ import pytest
 
 import data.freq as frq
 
-import api_data.api_query as aqry
+import ETL.dsrc_query as dqry
 
 
-GARBAGE_API_ID = 'an api id we would never use'
-GARBAGE_API_NM = 'You dont have to be a prostitute, Jemaine!'
+GARBAGE_DSRC_ID = 'an api id we would never use'
+GARBAGE_DSRC_NM = 'You dont have to be a prostitute, Jemaine!'
 VERY_BIG_NUM = 10000000000
 
 
 @patch('api_data.cat_query.cat_exists', return_value=True)
-def create_test_api(mock_cat_exists) -> str:
+def create_test_dsrc(mock_cat_exists) -> str:
     """
-    Inserts an API into our database. Returns the API's id.
+    Inserts an data source into our database. Returns the dsrc's id.
     """
-    ret = aqry.create_api(aqry.TEST_API_FLDS)
-    # If we try to insert an API that already exists while testing,
+    ret = dqry.create_dsrc(dqry.TEST_DSRC_FLDS)
+    # If we try to insert an DSRC that already exists while testing,
     # that is definitly an error that should break the test.
-    if ret == aqry.API_EXISTS:
-        raise ValueError(f"An API with id (id={TEST_API_ID}) already exists!")
-    return aqry.TEST_API_ID
+    if ret == dqry.DSRC_EXISTS:
+        raise ValueError(f"An data source with id (id={TEST_DSRC_ID}) already exists!")
+    return dqry.TEST_DSRC_ID
 
 
-def gen_api_id():
+def gen_dsrc_id():
     return str(random.randint(0, VERY_BIG_NUM) + VERY_BIG_NUM)
 
 
 @pytest.fixture(scope='function')
-def api():
+def dsrc():
     """
-    Creates an active API for the tests. Deletes it after the test is finished.
+    Creates an active data source for the tests. Deletes it after the test is finished.
     """
-    aqry.del_api(aqry.TEST_API_ID)
-    create_test_api()
+    dqry.del_dsrc(dqry.TEST_DSRC_ID)
+    create_test_dsrc()
     yield
-    aqry.del_api(aqry.TEST_API_ID)
+    dqry.del_dsrc(dqry.TEST_DSRC_ID)
 
 
 @patch('api_data.cat_query.cat_exists', return_value=True)
-def test_create_api(mock_cat_exists):
+def test_create_dsrc(mock_cat_exists):
     """
-    Test creating an API with everything OK.
+    Test creating an data source with everything OK.
     """
-    api_id = gen_api_id()
-    aqry.create_api({aqry.API_ID: api_id,
-                     aqry.STYPE: frq.DAILY,
-                     aqry.CAT_CODE: 'AGoodCat'})
-    assert aqry.api_exists(api_id)
+    dsrc_id = gen_dsrc_id()
+    dqry.create_dsrc({dqry.DSRC_ID: dsrc_id,
+                     dqry.FREQ: frq.DAILY,
+                     dqry.CAT_CODE: 'AGoodCat'})
+    assert dqry.dsrc_exists(dsrc_id)
 
 
-def test_create_api_bad_cat():
+def test_create_dsrc_bad_cat():
     """
-    Test creating an API with a bad cat code.
+    Test creating an data source with a bad cat code.
     """
     with pytest.raises(ValueError):
-        aqry.create_api({aqry.API_ID: gen_api_id(),
-                         aqry.STYPE: frq.DAILY,
-                         aqry.CAT_CODE: "Garbage Cat!!!!"})
+        dqry.create_dsrc({dqry.DSRC_ID: gen_dsrc_id(),
+                         dqry.FREQ: frq.DAILY,
+                         dqry.CAT_CODE: "Garbage Cat!!!!"})
 
 
-def test_create_api_bad_cat2():
+def test_create_dsrc_bad_cat2():
     """
-    Test creating an API with a bad secondary cat code.
+    Test creating an data source with a bad secondary cat code.
     """
     with pytest.raises(ValueError):
-        aqry.create_api({aqry.API_ID: gen_api_id(),
-                         aqry.STYPE: frq.DAILY,
-                         aqry.CAT_CODE: aqry.A_KNOWN_CAT_CODE,
-                         aqry.CAT_CODE2: "Garbage Cat!!!!"})
+        dqry.create_dsrc({dqry.DSRC_ID: gen_dsrc_id(),
+                         dqry.FREQ: frq.DAILY,
+                         dqry.CAT_CODE: dqry.A_KNOWN_CAT_CODE,
+                         dqry.CAT_CODE2: "Garbage Cat!!!!"})
 
 
 @patch('api_data.cat_query.cat_exists', return_value=True)
-def test_create_api_dup_cat2(mock_cat_exists):
+def test_create_dsrc_dup_cat2(mock_cat_exists):
     """
-    Test creating an API with a 2nd cat code the same as the 1st.
+    Test creating an data source with a 2nd cat code the same as the 1st.
     """
     with pytest.raises(ValueError):
-        aqry.create_api({aqry.API_ID: gen_api_id(),
-                         aqry.STYPE: frq.DAILY,
-                         aqry.CAT_CODE: aqry.A_KNOWN_CAT_CODE,
-                         aqry.CAT_CODE2: aqry.A_KNOWN_CAT_CODE})
+        dqry.create_dsrc({dqry.DSRC_ID: gen_dsrc_id(),
+                         dqry.FREQ: frq.DAILY,
+                         dqry.CAT_CODE: dqry.A_KNOWN_CAT_CODE,
+                         dqry.CAT_CODE2: dqry.A_KNOWN_CAT_CODE})
 
 
-def test_api_exists(api):
+def test_dsrc_exists(dsrc):
     """
-    Test whether we can tell that an API exists.
+    Test whether we can tell that an data source exists.
     """
-    assert aqry.api_exists(aqry.TEST_API_ID)
+    assert dqry.dsrc_exists(dqry.TEST_DSRC_ID)
 
 
-def test_api_not_exists(api):
+def test_dsrc_not_exists(dsrc):
     """
-    Test whether we can tell that an API does not exist.
+    Test whether we can tell that an data source does not exist.
     """
-    assert not aqry.api_exists(GARBAGE_API_ID)
+    assert not dqry.dsrc_exists(GARBAGE_DSRC_ID)
 
 
-def test_del_api():
+def test_del_dsrc():
     """
-    Test whether we can delete an API.
+    Test whether we can delete an data source.
     """
-    create_test_api()
-    assert aqry.api_exists(aqry.TEST_API_ID)
-    aqry.del_api(aqry.TEST_API_ID)
-    assert not aqry.api_exists(aqry.TEST_API_ID)
+    create_test_dsrc()
+    assert dqry.dsrc_exists(dqry.TEST_DSRC_ID)
+    dqry.del_dsrc(dqry.TEST_DSRC_ID)
+    assert not dqry.dsrc_exists(dqry.TEST_DSRC_ID)
 
 
-def test_fetch_list(api):
+def test_fetch_list(dsrc):
     """
-    We assume the API db must have at least one API!
+    We assume the data source db must have at least one data source!
     """
-    api_list = aqry.fetch_list()
-    assert(isinstance(api_list, list))
-    assert(len(api_list) > 0)
+    dsrc_list = dqry.fetch_list()
+    assert(isinstance(dsrc_list, list))
+    assert(len(dsrc_list) > 0)
 
 
-def test_fetch_dict(api):
+def test_fetch_dict(dsrc):
     """
-    We assume the API db must have at least one API!
+    We assume the data source db must have at least one data source!
     """
-    api_dict = aqry.fetch_dict()
-    assert(isinstance(api_dict, dict))
-    assert(len(api_dict) > 0)
+    dsrc_dict = dqry.fetch_dict()
+    assert(isinstance(dsrc_dict, dict))
+    assert(len(dsrc_dict) > 0)
 
 
-def test_fetch_list_by_subset(api):
+def test_fetch_list_by_subset(dsrc):
     """
-    We will use a known API subset here.
+    We will use a known data source subset here.
 
-    TODO: create API that does not belong to this subset
+    TODO: create data source that does not belong to this subset
     """
-    api_list = aqry.fetch_list(subset_nm=aqry.TEST_SUBSET)
-    assert(isinstance(api_list, list))
-    assert len(api_list) > 0
-    for doc in api_list:
+    dsrc_list = dqry.fetch_list(subset=dqry.TEST_SUBSET)
+    assert(isinstance(dsrc_list, list))
+    assert len(dsrc_list) > 0
+    for doc in dsrc_list:
         # every api fetched should be of this cat:
-        assert(doc[aqry.API_SUBSET][aqry.TEST_SUBSET] == 1)
+        assert(doc[dqry.SUBSET][dqry.TEST_SUBSET] == 1)
 
 
-def test_fetch_dict_by_subset(api):
+def test_fetch_dict_by_subset(dsrc):
     """
-    Test that we can return a subset of APIs as a dict.
+    Test that we can return a subset of data sources as a dict.
     """
-    api_dict = aqry.fetch_dict(subset_nm=aqry.TEST_SUBSET)
-    assert(isinstance(api_dict, dict))
-    assert len(api_dict) > 0
+    dsrc_dict = dqry.fetch_dict(subset=dqry.TEST_SUBSET)
+    assert(isinstance(dsrc_dict, dict))
+    assert len(dsrc_dict) > 0

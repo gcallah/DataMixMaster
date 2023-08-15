@@ -10,6 +10,7 @@ export CSS_DIR = $(PROJ_DIR)/static/css
 export DATA_DIR = $(PROJ_DIR)/data
 export DSRC_DIR = $(PROJ_DIR)/datasource
 export EMAILER_DIR = $(PROJ_DIR)/emailer
+export ETL_DIR = $(PROJ_DIR)/ETL
 export EXCEP_DIR = $(PROJ_DIR)/exceptions
 export HMDA_DIR = $(PROJ_DIR)/hmda
 export LIB_DIR = $(PROJ_DIR)/common
