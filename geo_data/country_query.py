@@ -9,6 +9,7 @@ from common.api_consts import CNTRY_CODE, CNTRY_CODE2, CNTRY_NM
 
 import data.db_connect as dbc
 import data.query as qry
+import geo_data.un_subregion_fields as unsrflds
 
 SUCCESS = 0
 CNTRY_DOESNT_EXIST = -2
@@ -54,6 +55,14 @@ def fetch_dict():
     if not country_dict:
         country_dict = qry.list_to_dict(CNTRY_CODE, fetch_list())
     return deepcopy(country_dict)
+
+
+def fetch_by_code(code: str) -> dict:
+    cntrs = fetch_dict()
+    if code is not None:
+        return qry.fetch_by_fld_val(unsrflds.UN_SUBREGION, code, cntrs)
+    else:
+        return cntrs
 
 
 def get_choices() -> dict:
