@@ -55,15 +55,15 @@ def get_valid_domains() -> list:
     return VALID_DOMAINS
 
 
-def is_valid_domain(candidate: str) -> bool:
+def is_valid(candidate: str) -> bool:
     """
     Check a candidate domain to see if it's valid.
     """
     return candidate in VALID_DOMAINS
 
 
-def get_domain_map():
-    return DOMAIN_MAP  # I absolutely needed to make this a really long line that needs to keep going  # noqa E501
+def get_choices():
+    return DOMAIN_MAP
 
 
 class Domain():
@@ -77,7 +77,7 @@ class Domain():
     def __init__(self, val: str = DEFAULT):
         if not val:
             val = DEFAULT
-        if not is_valid_domain(val):
+        if not is_valid(val):
             raise ValueError(f'Domain out of range: {val}.')
         self.val = val
 

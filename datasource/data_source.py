@@ -97,7 +97,7 @@ class SourceCol():
         if rename is not None and not isinstance(rename, str):
             raise TypeError(f'SourceCol rename must be str or None; is \
                              {type(rename)=}')
-        if not dom.is_valid_domain(domain):
+        if not dom.is_valid(domain):
             raise ValueError(f'SourceCol domain not valid; {domain=}')
         if drop and rename is not None:
             raise ValueError(f'Cannot both drop and rename col {name=}')
@@ -277,7 +277,7 @@ class DataSource(RepoObj):
         else:
             self.flds[FORMAT] = JSON
         if DOMAIN in flds:
-            if not dom.is_valid_domain(flds[DOMAIN]):
+            if not dom.is_valid(flds[DOMAIN]):
                 raise ValueError(f'{BAD_VAL_FOR} domain: {flds[DOMAIN]=}')
         else:
             self.flds[DOMAIN] = dom.DEFAULT
@@ -464,7 +464,7 @@ DSRC_COMMON_FLDS = [
         ff.FLD_NM: DOMAIN,
         ff.QSTN: 'Enter the type of data the source contains, if there is '
                  + 'just one data type:',
-        ff.CHOICES: dom.get_domain_map(),
+        ff.CHOICES: dom.get_choices(),
         ff.DEFAULT: DOM_DEFAULT,
         ff.PARAM_TYPE: ff.QUERY_STR,
     },

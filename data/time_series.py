@@ -75,7 +75,7 @@ def create_time_series(tseries_flds):
         raise ValueError(f"{dbc.DUP} time series: {tseries_flds[NAME]}")
     elif not frq.is_valid_freq(tseries_flds[FREQ]):
         raise ValueError(f'Invalid freq: {tseries_flds[FREQ]=}')
-    elif not dom.is_valid_domain(tseries_flds[DATA_TYPE]):
+    elif not dom.is_valid(tseries_flds[DATA_TYPE]):
         raise ValueError(f'Invalid data type: {tseries_flds[DATA_TYPE]=}')
     else:
         db_nm = dbc.setup_connection(dbc.TIME_SERIES_DB)

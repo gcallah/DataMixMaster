@@ -60,11 +60,11 @@ def test_domain_to_json(domain):
     assert domain.to_json() == get_valid_domain()
 
 
-def test_get_domain_map():
-    dom_map = dom.get_domain_map()
+def test_get_choices():
+    dom_map = dom.get_choices()
     assert isinstance(dom_map, dict)
     for domain in dom_map:
-        assert dom.is_valid_domain(domain)
+        assert dom.is_valid(domain)
 
 
 def test_get_valid_domains():
@@ -77,7 +77,7 @@ def test_get_valid_domains():
     assert(len(doms) > 0)
 
 
-def test_is_valid_domain():
-    assert(dom.is_valid_domain(BAD_DOMAIN) is False)
+def test_is_valid():
+    assert(dom.is_valid(BAD_DOMAIN) is False)
     good_domain = random.choice(dom.get_valid_domains())
-    assert(dom.is_valid_domain(good_domain) is True)
+    assert(dom.is_valid(good_domain) is True)
