@@ -119,16 +119,16 @@ GEO_ITEMS = [
         KEY: USREGIONS,
         RETURN: MAP,
     },
-    {
-        URL: UN_REGION_BASE,
-        KEY: UNREGIONS,
-        RETURN: MAP,
-    },
-    {
-        URL: UN_SUBREGION_BASE,
-        KEY: UNSUBREGIONS,
-        RETURN: MAP,
-    },
+    # {
+    #     URL: UN_REGION_BASE,
+    #     KEY: UNREGIONS,
+    #     RETURN: MAP,
+    # },
+    # {
+    #     URL: UN_SUBREGION_BASE,
+    #     KEY: UNSUBREGIONS,
+    #     RETURN: MAP,
+    # },
     {
         URL: COUNTRY_BASE,
         KEY: COUNTRIES,
