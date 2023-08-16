@@ -1072,3 +1072,9 @@
 {"_id":{"$oid":"64d636a074303304e8afaecc"},"query":{"api_ids":"HMDA_LTV_Avg_PACIFC,HMDA_DTI_Median_AK","freq":"1Y","sort":"asc","missing-data":"REMOVE"},"date":"2023-08-11"}
 {"_id":{"$oid":"64d6814d4128a0a7908e2cd2"},"query":{"api_ids":"SMU01000006561000001A,SMU02000006561000001A","freq":"1Y","sort":"asc","missing-data":"REMOVE"},"date":"2023-08-11"}
 {"_id":{"$oid":"64d6f60bb44797d4d28e2cd2"},"query":{"freq":"1D","sort":"asc","missing-data":"REMOVE"},"date":"2023-08-12"}
+{"_id":{"$oid":"64da51ea5fae847c9382e8df"},"query":{"api_ids":"AFG.IS.AIR.GOOD.MT.K1","freq":"1Y","sort":"asc","missing-data":"REMOVE"},"date":"2023-08-14"}
+{"_id":{"$oid":"64da51fc5fb528894b82e8df"},"query":{"api_ids":"IntrinioMMM","freq":"1D","sort":"asc","missing-data":"REMOVE"},"date":"2023-08-14"}
+{"_id":{"$oid":"64dafdb6b5e239aacd9bafed"},"query":{"api_ids":"MEHOINUSAKA646N,STTMINWGAK","freq":"1Y","sort":"asc","missing-data":"REMOVE"},"date":"2023-08-15"}
+{"_id":{"$oid":"64dc4883f3848513a2f48861"},"query":{"api_ids":"T10YIE,T30YIEM,LASST040000000000004,28","freq":"1M","sort":"asc","missing-data":"REMOVE"},"date":"2023-08-16"}
+{"_id":{"$oid":"64dc5ed0a4f36d71d443d14f"},"query":{"api_ids":"ACTLISCOUAL,ALSTHPI,ALHVAC","freq":"1M","sort":"asc","missing-data":"REMOVE"},"date":"2023-08-16"}
+{"_id":{"$oid":"64dc62d58cc1abe7fd57f73f"},"query":{"api_ids":"ACTLISCOUCT,CTSTHPI,CTHOWN","freq":"1M","sort":"asc","missing-data":"REMOVE"},"date":"2023-08-16"}
