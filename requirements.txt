@@ -9,7 +9,7 @@ requests
 pandas
 pyyaml
 propargs
-lxml
+lxml==4.8
 bs4
 gunicorn
 virtualenvwrapper
