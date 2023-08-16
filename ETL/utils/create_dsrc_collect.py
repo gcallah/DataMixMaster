@@ -37,7 +37,7 @@ DSRC_TYPE = 'dsrc_type'
 FREQ = 'freq'
 SUBSET = 'subset'
 
-LIMIT = 100
+LIMIT = 10000
 
 SRC_COLLECT = 'APIs'
 NEW_COLLECT = 'DataSources'

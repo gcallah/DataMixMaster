@@ -3,6 +3,17 @@ This is our interface to our dsrc data.
 """
 from copy import deepcopy
 
+from common.constants import SUCCESS
+
+import data.db_connect as dbc
+import data.query as qry
+
+import api_data.cat_query as cqry
+from api_data.cat_query import A_KNOWN_CAT_CODE  # noqa F401
+
+from ETL.extract import (
+    LEG_API,
+)
 from ETL.dsrc_fields import (
     ACTIVE,
     CAT_CODE,
@@ -14,16 +25,7 @@ from ETL.dsrc_fields import (
     NAME,
     SUBSET,
 )
-from common.constants import SUCCESS
-import common.log as lg
 
-import data.db_connect as dbc
-import data.query as qry
-
-import api_data.cat_query as cqry
-from api_data.cat_query import A_KNOWN_CAT_CODE  # noqa F401
-
-DSRC_EXISTS = -1
 DSRC_DOESNT_EXIST = -2
 INVALID_FREQ = -3
 INVALID_CAT_CODE = -4
@@ -38,6 +40,7 @@ dsrc_dict = None
 
 
 def clear_caches():
+    print('In clear_caches')
     global dsrc_list
     global dsrc_dict
     dsrc_list = None
@@ -74,7 +77,6 @@ def fetch_list(
     """
     global dsrc_list
     if not dsrc_list:
-        print('fetch_list: not using cache')
         filters = _get_filters(active_only, subset)
         db_nm = dbc.setup_connection(dbc.DSRC_DB)
         dsrc_list = dbc.select(db_nm, DSRC_COLLECT, filters=filters,
@@ -91,7 +93,6 @@ def fetch_dict(
     """
     global dsrc_dict
     if not dsrc_dict:
-        print('fetch_dict: not using cache')
         dsrc_dict = qry.list_to_dict(DSRC_ID, fetch_list(active_only, subset))
     return deepcopy(dsrc_dict)
 
@@ -100,17 +101,24 @@ def fetch_dsrc(dsrc_id: str):
     """
     Fetch the info for one data source by id.
     """
-    db_nm = dbc.setup_connection(dbc.DSRC_DB)
-    return dbc.fetch_one(db_nm, DSRC_COLLECT, filters={DSRC_ID: dsrc_id})
+    dsrc_dict = fetch_dict()
+    return dsrc_dict.get(dsrc_id)
+
+
+def get_type(dsrc_id: str):
+    """
+    Get the dsrc type of a record.
+    """
+    dsrc_dict = fetch_dict()
+    return qry.get_fld(dsrc_dict, dsrc_id, DSRC_TYPE)
 
 
 def add(dsrc_flds):
     """
-    Creates a new DSRC doc in the db.
+    Creates a new data source doc in the db.
     Return DB ID of new record.
     """
     db_nm = dbc.setup_connection(dbc.DSRC_DB)
-    lg.log_debug(f'{dsrc_flds=}')
     if dsrc_exists(dsrc_flds[DSRC_ID]):
         raise ValueError(f'{dbc.DUP} DSRC: {dsrc_flds[DSRC_ID]}')
     elif not cqry.cat_exists(dsrc_flds[CAT_CODE]):
@@ -146,13 +154,15 @@ def delete(dsrc_id: str):
         db_nm = dbc.setup_connection(dbc.DSRC_DB)
         dbc.del_one(db_nm, DSRC_COLLECT,
                     {DSRC_ID: dsrc_id})
+        clear_caches()
         return SUCCESS
 
 
 # For Testing:
 
 TEST_SUBSET = 'KouKou'
-TEST_DSRC_ID = '9999999999999'
+TEST_DSRC_ID = '888888888888'
+TEST_TYPE = LEG_API
 TEST_NAME = 'Personal Saving Rate'
 TEST_DESCR = 'Personal Saving Rate'
 TEST_FREQ = '1M'
@@ -161,6 +171,7 @@ TEST_CAT_CODE = 'MACRO'
 
 TEST_DSRC_FLDS = {
     DSRC_ID: TEST_DSRC_ID,
+    DSRC_TYPE: TEST_TYPE,
     ACTIVE: True,
     NAME: TEST_NAME,
     DESCR: TEST_DESCR,
@@ -168,6 +179,10 @@ TEST_DSRC_FLDS = {
     FREQ: TEST_FREQ,
     SUBSET: {TEST_SUBSET: IS_SUBSET_MBR},
 }
+
+
+def get_test_data():
+    return deepcopy(TEST_DSRC_FLDS)
 
 
 def main():

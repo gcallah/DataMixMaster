@@ -2,6 +2,7 @@
 This file tests our data source query code.
 """
 import random
+
 from unittest.mock import patch
 import pytest
 
@@ -20,11 +21,10 @@ def create_test_dsrc(mock_cat_exists) -> str:
     """
     Inserts an data source into our database. Returns the dsrc's id.
     """
-    ret = dqry.add(dqry.TEST_DSRC_FLDS)
-    # If we try to insert an DSRC that already exists while testing,
-    # that is definitly an error that should break the test.
-    if ret == dqry.DSRC_EXISTS:
-        raise ValueError(f"An data source with id (id={TEST_DSRC_ID}) already exists!")
+    dqry.clear_caches()
+    ret = dqry.add(dqry.get_test_data())
+    if ret is None:
+        raise ValueError('Attempting to add a duplicate dsrc')
     return dqry.TEST_DSRC_ID
 
 
@@ -48,11 +48,13 @@ def test_add(mock_cat_exists):
     """
     Test creating an data source with everything OK.
     """
+    dqry.clear_caches()
     dsrc_id = gen_dsrc_id()
-    dqry.add({dqry.DSRC_ID: dsrc_id,
-              dqry.FREQ: frq.DAILY,
-              dqry.CAT_CODE: 'AGoodCat'})
+    dsrc_rec = dqry.get_test_data()
+    dsrc_rec[dqry.DSRC_ID] = dsrc_id
+    dqry.add(dsrc_rec)
     assert dqry.dsrc_exists(dsrc_id)
+    dqry.delete(dsrc_id)
 
 
 def test_add_bad_cat():
@@ -110,6 +112,10 @@ def test_delete():
     assert dqry.dsrc_exists(dqry.TEST_DSRC_ID)
     dqry.delete(dqry.TEST_DSRC_ID)
     assert not dqry.dsrc_exists(dqry.TEST_DSRC_ID)
+
+
+def test_get_type(dsrc):
+    assert dqry.get_type(dqry.TEST_DSRC_ID) == dqry.TEST_TYPE
 
 
 def test_fetch_list(dsrc):
