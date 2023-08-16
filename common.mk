@@ -32,7 +32,7 @@ export DASH_OUT_DIR = $(DASH_DIR)/$(WHICH_DASH)
 export REACT_BUILD_DIR = $(DASH_OUT_DIR)/static/react
 
 PYTHONFILES = $(shell ls *.py)
-PYTESTFLAGS = -vv --verbose --cov=$(PKG) --cov-branch --cov-report term-missing --tb=short -W ignore::FutureWarning
+PYTESTFLAGS = -vv --verbose --cov-branch --cov-report term-missing --tb=short -W ignore::FutureWarning
 
 MAIL_METHOD = api
 

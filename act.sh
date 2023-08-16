@@ -1,3 +1,2 @@
-#/bin/sh
-
-source .venv/bin/activate
+#/bin/bash
+source APIMixMaster-venv/bin/activate
