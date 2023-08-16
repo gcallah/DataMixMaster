@@ -9,6 +9,7 @@ from ETL.dsrc_fields import (
     CAT_CODE2,
     DESCR,
     DSRC_ID,
+    DSRC_TYPE,
     FREQ,
     NAME,
     SUBSET,

@@ -41,3 +41,11 @@ def get_choices(recs: list, key_nm: str, val_nm: str):
     for rec in recs:
         choices[rec[key_nm]] = rec[val_nm]
     return choices
+
+
+def get_fld(recs: dict, key_val, fld_nm: str):
+    rec = recs.get(key_val)
+    if rec is None:
+        return None
+    else:
+        return rec.get(fld_nm)

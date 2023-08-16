@@ -38,6 +38,14 @@ def test_fetch_by_fld_val_list():
     assert 'key2' not in res
 
 
+def test_get_fld():
+    assert qry.get_fld(TEST_DICT_VALS, 'key1', 'fld1') == 'val1'
+
+
+def test_get_fld_not_there():
+    assert qry.get_fld(TEST_DICT_VALS, 'key1', 'Not a field name') is None
+
+
 TEST_LIST = [
     {'key_nm': 'key1', 'val_nm': 'val1', 'some_other_fld': 'some_val'},
     {'key_nm': 'key2', 'val_nm': 'val2', 'some_other_fld': 'some_val'},
