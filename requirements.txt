@@ -1,7 +1,7 @@
 alembic
 python-dateutil
-python-dotenv
-markupsafe==2.0.1
+# python-dotenv
+# markupsafe==2.0.1
 flask==1.1.4
 flask-cors
 flask-restx
@@ -9,11 +9,12 @@ requests
 pandas
 pyyaml
 propargs
-lxml==4.8
-bs4
-gunicorn
-virtualenvwrapper
-SQLAlchemy
+# looks like we don't need lxml
+# lxml==4.8
+# beautifulsoup4
+# can't see how we could need this in prod!
+# virtualenvwrapper
+# SQLAlchemy
 stripe
 pymongo[srv]
 validators

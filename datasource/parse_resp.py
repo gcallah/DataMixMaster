@@ -20,7 +20,7 @@ import datasource.data_frame as dfr
 TEMP_IDX_NM = "temporary index"
 
 # Labels indicating the format of an API's response.
-PARSER = 'lxml'
+# PARSER = 'lxml'
 JSON = 'json'
 CSV = 'csv'
 HTML = 'html'
