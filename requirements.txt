@@ -1,7 +1,7 @@
 alembic
 python-dateutil
 # python-dotenv
-# markupsafe==2.0.1
+markupsafe==2.0.1
 flask==1.1.4
 flask-cors
 flask-restx
