@@ -13,13 +13,13 @@ from geo_data.un_subregion_fields import (
     UN_SUB_REG_CODE,
     UN_SUB_REG_NM,
 )
+from geo_data.un_subregion_consts import (SUB_REG_COLLECT)
 
 
 SUCCESS = 0
 REGION_DOESNT_EXIST = -2
 
 SUB_REG_DB = dbc.GEO_DB
-SUB_REG_COLLECT = 'UNSubRegions'
 
 sub_reg_list = None
 sub_reg_dict = None
