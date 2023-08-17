@@ -9,8 +9,7 @@ requests
 pandas
 pyyaml
 propargs
-# looks like we don't need lxml
-# lxml==4.8
+lxml==4.8
 # beautifulsoup4
 # can't see how we could need this in prod!
 # virtualenvwrapper
