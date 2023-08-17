@@ -13,6 +13,8 @@ import common.api_common as acmn
 
 from common.fields import ORIGIN
 
+import geo_data.geo_entities as gent
+
 import geo_data.census_tract_fields as ctflds
 import geo_data.census_tract_form as ctform
 import geo_data.census_tract_query as ctqry
@@ -608,7 +610,9 @@ class UNRegionMap(Resource):
         Returns UNRegion data.
         """
         regs = unregqry.fetch_dict()
-        regs = fill_in_origin(request.headers.get(REQ_ORIGIN), regs)
+        regs = gent.add_md_link(request.headers.get(REQ_ORIGIN),
+                                regs,
+                                UNREGION)
         return {UNREGIONS: regs}
 
 
@@ -659,5 +663,7 @@ class UNSubRegionMap(Resource):
         args = acmn.get_args_from_req(request)
         reg = args.get(unregflds.UN_REGION, None)
         subregs = unsregqry.fetch_by_region(reg=reg)
-        subregs = fill_in_origin(request.headers.get(REQ_ORIGIN), subregs)
+        subregs = gent.add_md_link(request.headers.get(REQ_ORIGIN),
+                                   subregs,
+                                   UNSUBREGION)
         return {UNSUBREGIONS: subregs}

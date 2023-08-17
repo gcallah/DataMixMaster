@@ -1,6 +1,12 @@
+from api_server.consts import (UNCOUNTRY)
 import geo_data.division_query as dvq
 import geo_data.region_query as rgq
 import geo_data.state_query as stq
+import geo_data.un_region_query as unrq
+import geo_data.un_region_fields as unrflds
+import geo_data.un_subregion_query as unsrq
+import geo_data.un_subregion_fields as unsrflds
+import geo_data.country_query as cntrq
 
 import hmda.utils.aggr_flds as agf
 
@@ -103,3 +109,47 @@ def is_valid_code_for_level(level, code):
     Verifies whether or not the given geo_code is a part of the geo level.
     """
     return code in ALL_LEVEL_CODES.get(level)
+
+
+LVL_TO_SUB_LVL = {
+    unrflds.UN_REGION: unsrflds.UN_SUBREGION,
+    unsrflds.UN_SUBREGION: UNCOUNTRY,
+}
+
+
+def get_sub_lvl(level):
+    return LVL_TO_SUB_LVL.get(level)
+
+
+LVL_TO_COLLECT = {
+    unrflds.UN_REGION: unrq.UN_REGION_COLLECT,
+    unsrflds.UN_SUBREGION: unsrq.SUB_REG_COLLECT,
+    UNCOUNTRY: cntrq.CNTRY_COLLECT,
+}
+
+
+def get_collect_nm(level):
+    """
+    Returns the collection name for a given level
+    """
+    return LVL_TO_COLLECT.get(level)
+
+
+LVL_TO_URL_VAL = {
+    unsrflds.UN_SUBREGION: 'UN_SubRegions',
+    UNCOUNTRY: 'Countries',
+}
+
+
+def get_url_val(level):
+    return LVL_TO_URL_VAL.get(level)
+
+
+def add_md_link(origin, regs, level):
+    sublvl = get_sub_lvl(level)
+    sublvl_collect = get_collect_nm(sublvl)
+    sublvl_url = get_url_val(sublvl)
+    for reg in regs:
+        url = f'{origin}/misc/{sublvl_url}/results?{level}={reg}'
+        regs[reg][sublvl_collect] = f'[{sublvl_collect}]({url})'
+    return regs

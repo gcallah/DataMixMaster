@@ -1,8 +1,10 @@
 from common.form_filler import (
     DESCR,
-    DISP_NAME
+    DISP_NAME,
+    MARKDOWN,
 )
 import common.fields as cflds
+import geo_data.un_subregion_consts as unsr
 
 UN_REGION = 'UNRegion'
 UN_REGION_NM = 'name'
@@ -17,6 +19,11 @@ UN_REG_FIELDS = {
         DISP_NAME: UN_REG_DISP_NM,
         DESCR: 'The name for the region',
         cflds.IS_KEY_FLD: 1,
+    },
+    unsr.SUB_REG_COLLECT: {
+        DISP_NAME: unsr.SUB_REG_COLLECT,
+        DESCR: 'A link to the subregions in this region',
+        MARKDOWN: 1,
     },
 }
 
