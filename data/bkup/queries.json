@@ -1078,3 +1078,12 @@
 {"_id":{"$oid":"64dc4883f3848513a2f48861"},"query":{"api_ids":"T10YIE,T30YIEM,LASST040000000000004,28","freq":"1M","sort":"asc","missing-data":"REMOVE"},"date":"2023-08-16"}
 {"_id":{"$oid":"64dc5ed0a4f36d71d443d14f"},"query":{"api_ids":"ACTLISCOUAL,ALSTHPI,ALHVAC","freq":"1M","sort":"asc","missing-data":"REMOVE"},"date":"2023-08-16"}
 {"_id":{"$oid":"64dc62d58cc1abe7fd57f73f"},"query":{"api_ids":"ACTLISCOUCT,CTSTHPI,CTHOWN","freq":"1M","sort":"asc","missing-data":"REMOVE"},"date":"2023-08-16"}
+{"_id":{"$oid":"64dcff87472a6e772b57f740"},"query":{"api_ids":"HMDA_LTV_Avg_AL,HMDA_DTI_Median_AL","freq":"1Y","sort":"asc","missing-data":"REMOVE"},"date":"2023-08-16"}
+{"_id":{"$oid":"64dd09e7472a6e772b57f741"},"query":{"api_ids":"GCT1502NY","freq":"1Y","sort":"asc","missing-data":"REMOVE"},"date":"2023-08-16"}
+{"_id":{"$oid":"64de432bf44ae93524f39125"},"query":{"api_ids":"ACTLISCOUAL,ALGOVT","freq":"1M","sort":"asc","missing-data":"REMOVE"},"date":"2023-08-17"}
+{"_id":{"$oid":"64de435df44ae93524f39126"},"query":{"api_ids":"ACTLISCOUAK,AKGOVT,AKSTHPI","freq":"1M","sort":"asc","missing-data":"REMOVE"},"date":"2023-08-17"}
+{"_id":{"$oid":"64de68a9eeeae7e7b5b07d16"},"query":{"api_ids":"CSVURL1576134195,NCEI182291853","freq":"1D","sort":"asc","missing-data":"REMOVE"},"date":"2023-08-17"}
+{"_id":{"$oid":"64de6913eeeae7e7b5b07d17"},"query":{"api_ids":"NCEI182291853"},"date":"2023-08-17"}
+{"_id":{"$oid":"64de6ccbdc2ec1cb10ef9532"},"query":{"api_ids":"NCEI1411605"},"date":"2023-08-17"}
+{"_id":{"$oid":"64de6cf7dc2ec1cb10ef9534"},"query":{"api_ids":"NCEI1035040"},"date":"2023-08-17"}
+{"_id":{"$oid":"64df7880fc88f7dde362dc0f"},"query":{"api_ids":"IntrinioMMM","freq":"1D","sort":"asc","missing-data":"REMOVE"},"date":"2023-08-18"}
