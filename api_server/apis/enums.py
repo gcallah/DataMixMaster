@@ -126,7 +126,7 @@ class MissingDataMap(Resource):
         """
         Returns a map of missing data handlers to their meaning.
         """
-        return {MISSING_DATA_MAP: md.get_missing_data_map()}
+        return {MISSING_DATA_MAP: md.get_choices()}
 
 
 KEYTYPE_MAP = 'KeyType Map'

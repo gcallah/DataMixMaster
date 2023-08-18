@@ -112,7 +112,7 @@ class MissingData(aent.AQLField):
             md_handler = md.REMOVE
         elif md_handler == NO_FILTER:  # temporary kludge!
             md_handler = md.LEAVE
-        if not md.is_valid_md_handling(md_handler):
+        if not md.is_valid(md_handler):
             raise ValueError(f'Bad param in MissingData: {md_handler=}')
         super().__init__(MISSING_DATA, md_handler)
 

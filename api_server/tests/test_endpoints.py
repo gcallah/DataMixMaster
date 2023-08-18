@@ -343,7 +343,7 @@ def test_keytypes_map():
 def test_missing_data_map():
     resp_json = TEST_CLIENT.get(f'{ep.MISSING_DATA_W_NS}/{ep.MAP}').get_json()
     for mdata in resp_json[ep.MISSING_DATA_MAP]:
-        assert md.is_valid_md_handling(mdata)
+        assert md.is_valid(mdata)
 
 
 def test_rpt_list():

@@ -64,7 +64,7 @@ RPT_PARAMS = [
         ff.FLD_NM: MISSING_DATA,
         ff.QSTN: "What should we do with rows with missing data",
         ff.DEFAULT: md.REMOVE,
-        ff.CHOICES: md.get_missing_data_map(),
+        ff.CHOICES: md.get_choices(),
         ff.RECOMMENDED_PAGE: 2,
         ff.PARAM_TYPE: ff.QUERY_STR,
     },
