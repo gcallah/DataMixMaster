@@ -1087,3 +1087,6 @@
 {"_id":{"$oid":"64de6ccbdc2ec1cb10ef9532"},"query":{"api_ids":"NCEI1411605"},"date":"2023-08-17"}
 {"_id":{"$oid":"64de6cf7dc2ec1cb10ef9534"},"query":{"api_ids":"NCEI1035040"},"date":"2023-08-17"}
 {"_id":{"$oid":"64df7880fc88f7dde362dc0f"},"query":{"api_ids":"IntrinioMMM","freq":"1D","sort":"asc","missing-data":"REMOVE"},"date":"2023-08-18"}
+{"_id":{"$oid":"64df967cfc88f7dde362dc11"},"query":{"api_ids":"KNA.EN.ATM.CO2E.PC,AFG.NE.EXP.GNFS.CD","freq":"1Y","sort":"asc","missing-data":"REMOVE"},"date":"2023-08-18"}
+{"_id":{"$oid":"64df9694e57ec89c0d62dc0e"},"query":{"api_ids":"KNA.EN.ATM.CO2E.PC,AFG.NE.EXP.GNFS.CD,SOFR30DAYAVG","freq":"1Y","sort":"asc","missing-data":"REMOVE"},"date":"2023-08-18"}
+{"_id":{"$oid":"64dfaecafc88f7dde362dc14"},"query":{"api_ids":"NCEI1411605,NCEI1035040","freq":"1Y","sort":"asc","missing-data":"REMOVE"},"date":"2023-08-18"}
