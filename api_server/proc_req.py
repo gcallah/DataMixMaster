@@ -7,7 +7,10 @@ from pathlib import Path
 from aql.parse import parse_aql
 import aql.parse_tree as ptr
 import report.data_set as ds
-from report.rpt_params import API_IDS
+from report.rpt_form import (  # noqa F401
+    API_IDS,
+    FMT,
+)
 
 PROJ_DIR = os.getenv('PROJ_DIR')
 AQL_DIR = os.getenv('AQL_DIR', default=f"{PROJ_DIR}/queries")
@@ -17,19 +20,19 @@ SPEC_FILE_NM = 'SPEC_FILE_NM'
 
 FAILED_API_CALL_EX_CODE = 500
 
-create_tree = ptr.create_tree
 FREQ = ptr.FREQ
 
 
 def fetch_ds(params) -> ds.DataSet:
+    aql_str = None
     if SPEC_STR in params:
         aql_str = params.get(SPEC_STR)
-        prog = parse_aql(aql_str, **params)
     elif SPEC_FILE_NM in params:
         aql_str = read_aql_file(params.get(SPEC_FILE_NM))
+    if aql_str:
         prog = parse_aql(aql_str, **params)
     else:
-        prog = create_tree()
+        prog = ptr.create_tree()
         prog = add_params(prog, params)
     print("About to exec AQL program.")
     return prog.exec()
@@ -37,6 +40,7 @@ def fetch_ds(params) -> ds.DataSet:
 
 def add_params(prog, params):
     src_ids = params.get(API_IDS)
+    print(f'In add_params: {src_ids=}')
     if src_ids:
         for src_id in src_ids.split(','):
             ptr.add_comp(prog, ptr.ID, src_id)
@@ -60,3 +64,10 @@ def read_aql_file(file_nm, path=AQL_DIR):
             f"Could not find an AQL file with the following name: {file_nm}"
         )
     return query_str
+
+
+"""
+Test data.
+"""
+
+TEST_TREE = ptr.create_tree()

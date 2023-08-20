@@ -1,48 +1,34 @@
-# Copyright 2020 API MixMaster LLC. All rights reserved.
 """
-This module alternatively uses a subprocess to fetch the
-result of a query, or runs the query in the server process
-itself.
+This should be named extract I think.
 """
 
-import os
+from common.constants import (
+    END_DATE,
+    SORT,
+    START_DATE,
+)
 
-from common.str_utils import is_true
 import datasource.sort_order as sord
+
 import report.data_set as ds
-import report.rpt_params as rparam
 import report.rpt as rpt
+from report.rpt_form import (
+    TITLE,
+)
 
 import api_server.proc_req as pr
-
-# python executable
-PY_EXEC = os.getenv('PY_EXEC', default='python')
-
-# where will subprocess response be in the output?
-RESP_FLD = 1
-
-FMT = rparam.FMT
-FREQ = rparam.FREQ
-PAGE = rparam.PAGE
-SORT = rparam.SORT
-ORIGIN = rparam.ORIGIN
-TITLE = rparam.TITLE
-SPEC_FILE_NM = rparam.SPEC_FILE_NM
-MISSING_DATA = rparam.MISSING_DATA
-START_DATE = rparam.START_DATE
-END_DATE = rparam.END_DATE
+from api_server.proc_req import (
+    FMT,
+)
 
 
 def handle_fetch_req(args: dict):
     """
     Handle requests to fetch data.
-    We used to run this as a subprocess... no more! The flag
-    can be removed whenever...
     """
     dset = get_ret_data(args)
     ret = _fmt_ds_resp(dset,
-                       fmt=args.get(FMT, rpt.JSON),
-                       page=is_true(args.get(PAGE, 'true')))
+                       fmt=args.get(FMT, rpt.JSON))
     return ret
 
 
@@ -56,6 +42,7 @@ def _set_sort_order(dset, sort_order):
 
 
 def get_ret_data(args: dict):
+    print(f'In get_ret_data: {args=}')
     dset = pr.fetch_ds(args)
     # we should remove the name / title ambiguity
     dset.set_name(args.get(TITLE, dset.get_name()))
@@ -66,7 +53,7 @@ def get_ret_data(args: dict):
     return dset
 
 
-def _fmt_ds_resp(ds: ds.DataSet, fmt: str, page: bool, sort=True):
+def _fmt_ds_resp(ds: ds.DataSet, fmt: str, sort=True):
     """
     """
-    return rpt.convert(dset=ds, fmt=fmt, sort=sort, page=page)
+    return rpt.convert(dset=ds, fmt=fmt, sort=sort)

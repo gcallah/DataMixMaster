@@ -31,12 +31,30 @@ SORT = apj.SORT
 DEF_SORT = apj.DESC
 
 COMP_TO_SECTION_MAP = {
-    ORIGIN: {SECTION: bqry.BEFORE_QUERIES, CREATOR: bqry.Origin},
-    FREQ: {SECTION: bqry.BEFORE_QUERIES, CREATOR: bqry.Freq},
-    ID: {SECTION: aqry.QUERIES, CREATOR: aqry.create_query_from_id},
-    MISSING_DATA: {SECTION: apj.POST_JOIN, CREATOR: apj.MissingData},
-    TITLE: {SECTION: apj.POST_JOIN, CREATOR: apj.Title},
-    SORT: {SECTION: apj.POST_JOIN, CREATOR: apj.Sort},
+    ORIGIN: {
+        SECTION: bqry.BEFORE_QUERIES,
+        CREATOR: bqry.Origin
+    },
+    FREQ: {
+        SECTION: bqry.BEFORE_QUERIES,
+        CREATOR: bqry.Freq
+    },
+    ID: {
+        SECTION: aqry.QUERIES,
+        CREATOR: aqry.create_query_from_id
+    },
+    MISSING_DATA: {
+        SECTION: apj.POST_JOIN,
+        CREATOR: apj.MissingData
+    },
+    TITLE: {
+        SECTION: apj.POST_JOIN,
+        CREATOR: apj.Title
+    },
+    SORT: {
+        SECTION: apj.POST_JOIN,
+        CREATOR: apj.Sort
+    },
 }
 
 

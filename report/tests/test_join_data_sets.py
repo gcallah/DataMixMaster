@@ -1,4 +1,3 @@
-# Copyright 2020 API MixMaster LLC. All rights reserved.
 import os
 import pathlib
 import copy
@@ -16,18 +15,18 @@ TEST_DATA_DIR = './tests/data'
 TEST_CSV = f'{TEST_DATA_DIR}/ds.csv'
 
 
-def test_join_cols_dont_repeat_title():
+def test_join_data_sets_dont_repeat_title():
     """
     Test that if we join columns of two DataSets with the same name
     then we don't repeat the name.
     """
     dset1 = ds.from_csv_file(TEST_CSV)
     dset2 = ds.from_csv_file(TEST_CSV)
-    dset = ds.join_cols([dset1, dset2])
+    dset = ds.join_data_sets([dset1, dset2])
     assert dset1.name not in dset.name.replace(dset1.name, "", 1)
 
 
-def test_join_cols_with_repeat_names():
+def test_join_data_sets_with_repeat_names():
     """
     When we join columns, if two columns have the same name, make sure
     we rename these columns so they don't conflict and make sure the new
@@ -47,6 +46,6 @@ def test_join_cols_with_repeat_names():
         freq=frq.MONTHLY,
         name='second dset'
     )
-    dset = ds.join_cols([dset1, dset2])
+    dset = ds.join_data_sets([dset1, dset2])
     print(f'{dset=}')
     assert dset.get_col_name(0) != dset.get_col_name(1)

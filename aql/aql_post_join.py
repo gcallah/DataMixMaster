@@ -3,16 +3,17 @@
 Module dealing with AQL post join instructions.
 """
 
+from common.constants import SORT
 import common.time_fmts as tfmt
 import datasource.sort_order as sord
 import datasource.data_frame as dfr
 import datasource.missing_data as md
-import report.rpt_params as rparam
+
+from report.rpt_form import MISSING_DATA
 import aql.aql_entities as aent
 
 DS = aent.DS
 
-SORT = rparam.SORT
 TITLE = 'title'
 START = 'start'
 ORIENT = 'orient'
@@ -21,7 +22,6 @@ DEF_ORIENT = dfr.DEF_DF_JSON_ORIENT
 ASC = sord.ASC
 DESC = sord.DESC
 
-MISSING_DATA = rparam.MISSING_DATA
 STRIP_NAN = 'strip_nan'
 NO_FILTER = 'no_filter'
 DEF_MD = md.REMOVE
@@ -74,7 +74,7 @@ class Sort(aent.AQLField):
     def __init__(self, order):
         if not sord.is_valid(order):
             raise ValueError(f'Invalid sort order: {order=}')
-        super().__init__(rparam.SORT, order)
+        super().__init__(SORT, order)
 
     def exec(self, **kwargs):
         """
@@ -181,7 +181,7 @@ def parse_sort(order: str) -> Sort:
 POST_JOIN_INSTR = {
     TITLE: parse_title,
     START: parse_start,
-    aent.MISSING_DATA: parse_missing_data,
+    MISSING_DATA: parse_missing_data,
     ORIENT: parse_orient,
     SORT: parse_sort
 }

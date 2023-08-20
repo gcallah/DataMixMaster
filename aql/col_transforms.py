@@ -191,7 +191,7 @@ class ColSpecs(aent.AQLList):
         Transforms columns one-by-one then joins them.
         """
         cols = super().exec(**kwargs)
-        return ds.join_cols(cols)
+        return ds.join_data_sets(cols)
 
 
 def adj_col_freq(dset: ds.DataSet,
@@ -213,7 +213,7 @@ def adj_col_freqs(dset: ds.DataSet,
     """
     Adjust the frequency for all columns.
     """
-    return ds.join_cols([
+    return ds.join_data_sets([
         adj_col_freq(dset, col_nm, freq, origin)
         for col_nm in dset.get_col_names()
     ])
@@ -228,7 +228,7 @@ def _type_one(dset: ds.DataSet, col_nm: str) -> ds.DataSet:
 
 
 def _type_all(dset: ds.DataSet) -> ds.DataSet:
-    return ds.join_cols([
+    return ds.join_data_sets([
         _type_one(dset, col_nm)
         for col_nm in dset.get_col_names()
     ])

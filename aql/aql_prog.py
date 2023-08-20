@@ -36,7 +36,7 @@ class ProgJoin(aent.PipelineAQLDict):
         for join in self.order:
             kwargs[DSS] = self.components[join].exec(**kwargs)
         if DSS in kwargs:
-            kwargs[DS] = ds.join_cols(kwargs[DSS])
+            kwargs[DS] = ds.join_data_sets(kwargs[DSS])
         else:
             kwargs[DS] = ds.EMPTY_DATA_SET
         return kwargs
@@ -57,6 +57,7 @@ class AQLProg(aent.PipelineAQLDict):
     def exec(self) -> ds.DataSet:
         result = dict()
         for comp in self.order:
+            print(f'Going to exec: {comp=}')
             ret = self.components[comp].exec(**result)
             result.update(ret)
         return result.get(DS)

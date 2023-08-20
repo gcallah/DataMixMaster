@@ -3,7 +3,11 @@ consts.py: constants for the api_server package.
 """
 import data.reports as rpts
 import datasource.data_source as dsrc
-import report.rpt_params as rparam
+from report.rpt_form import (  # noqa F401
+    API_IDS,
+    DATE_RANGE,
+    STYPES,
+)
 
 # We should (but don't completely at present!) put
 # constants here that are shared across multiple API
@@ -76,11 +80,6 @@ MENUS = 'Menus'
 REPORT = 'Reports'
 USER_DATA = 'UserData'
 USER_PAY = 'UserPayments'
-
-# from report parameters:
-API_IDS = rparam.API_IDS
-DATE_RANGE = rparam.DATE_RANGE
-STYPES = rparam.STYPES
 
 # types of HMDA data
 AGGR = 'aggregate'

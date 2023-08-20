@@ -121,7 +121,6 @@ def parse_index_spec(index_spec: dict) -> aent.AQLDict:
     So one or more of
         INDEX_TRANS_NAME: INDEX_TRANS_ARG
     """
-    # print(f"In parse_index {index_spec}")
     sub_components = aent.parse_aql_level("Index section", index_spec,
                                           INDEX_PARSERS)
     return aent.IndexSpec(aent.INDEX, sub_components)

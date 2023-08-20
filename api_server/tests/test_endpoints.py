@@ -15,7 +15,11 @@ from io import StringIO
 from unittest.mock import patch
 import pytest
 
-from common.constants import DB_ID_LEN
+from common.constants import (
+    DB_ID_LEN,
+    END_DATE,
+    START_DATE,
+)
 from common.env_utils import is_cicd_env
 import common.time_fmts as tfmt
 
@@ -31,7 +35,7 @@ from hmda.state_query import TEST_LOANS
 from hmda.aggr_query import TEST_AGGRS
 
 from report.data_set import TEST_DS1, TEST_DS1_FREQ
-from report.rpt_params import API_IDS, START_DATE, END_DATE
+from report.rpt_form import API_IDS
 import user_auth as ua
 
 import api_server.endpoints as ep
@@ -605,6 +609,7 @@ def test_csv_fetch(mock_handle_fetch_req):
             assert isinstance(row, list)
 
 
+@pytest.mark.skip("We don't do any HTML fetching at present.")
 def test_html_fetch():
     if is_cicd_env():
         assert True

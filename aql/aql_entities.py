@@ -11,8 +11,6 @@ import datasource.col as col
 import datasource.data_frame as dfr
 import datasource.data_series as dsrs
 import report.data_set as ds
-import report.rpt_params as rparams
-
 
 DS = 'DataSet'
 DSS = 'DataSets'
@@ -34,8 +32,6 @@ NAME = 'name'
 
 NEWLINE = '\n'
 TAB = '\t'
-
-MISSING_DATA = rparams.MISSING_DATA
 
 sample_valid_close = dfr.sample_valid_close
 sample_func = dsrs.sample_func

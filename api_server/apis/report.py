@@ -17,7 +17,10 @@ import data.reports as rpts
 import data.rpt_dest as rd
 
 import report.rpt as rpt
-import report.rpt_params as rparam
+import report.rpt_form as rform
+from report.rpt_form import (
+    FMT,
+)
 
 import api_server.run_query as rq
 
@@ -36,7 +39,6 @@ from api_server.consts import (
 
 AUTH_USERS = 'auth_users'
 IS_VALID_ED = 'is_valid_ed'
-FMT = 'fmt'
 RPT_ID = 'rpt_id'
 RPT_DESTS = 'rpt_dests'
 RPT_DEST_STR = 'Report destinations'
@@ -99,7 +101,7 @@ class CreateReport(Resource):
     """
     Create a report.
     """
-    @api.doc(params=rparam.get_form_descr())
+    @api.doc(params=rform.get_form_descr())
     def get(self):
         """
         Create a report.
@@ -113,7 +115,7 @@ class CreateReport(Resource):
             return RESPONSES[fmt](resp, dset)
         except Exception as e:  # probably external API down or somefin'
             raise wz.ServiceUnavailable('This data is '
-                                        + 'temporarily unavailable:'
+                                        + 'temporarily unavailable: '
                                         + str(e))
 
 
@@ -272,4 +274,4 @@ class ReportForm(Resource):
         """
         Get the form needed to generate a report.
         """
-        return {RPT_FORM: rparam.get_rpt_params()}
+        return {RPT_FORM: rform.get_form()}

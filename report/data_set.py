@@ -1107,20 +1107,6 @@ def concat(dss: List[DataSet]) -> DataSet:
     )
 
 
-"""
-These next two funcxtions should be merged into a common
-`check_all_match()` function.
-"""
-
-
-def is_same_series_type(data_sets):
-    first_data_type = data_sets[0].get_series_type()
-    for dset in data_sets:
-        if first_data_type != dset.get_series_type():
-            return False
-    return True
-
-
 def is_same_freq(data_sets):
     first_freq = data_sets[0].get_freq()
     for dset in data_sets:
@@ -1134,18 +1120,17 @@ def validate_join(data_sets: List[DataSet]):
     Validate that all the to-be-joined data sets have
     the same data type, freq, and a common index.
     """
-    if not is_same_series_type(data_sets):
-        raise ValueError('Series type mismatch.')
+    print(f'{data_sets=}')
     if not is_same_freq(data_sets):
         raise ValueError('Frequency mismatch.')
     if not exists_index_overlap(data_sets):
-        raise NotImplementedError('This join is not yet implemented: '
-                                  + 'no index overlap.')
+        raise NotImplementedError('These data sets have no date overlap.')
 
 
-def join_cols(data_sets: List[DataSet]) -> DataSet:
+def join_data_sets(data_sets: List[DataSet]) -> DataSet:
     """
     Joins any number datasets of like dtype and freq.
+    (We only have one dtype.)
 
     Parameters
     ----------
@@ -1157,10 +1142,13 @@ def join_cols(data_sets: List[DataSet]) -> DataSet:
     DataSet
         A new DataSet resulting from the join.
     """
-    if len(data_sets) == 1:
+    if len(data_sets) < 1:
+        raise ValueError('No data sets to join.')
+    elif len(data_sets) == 1:
         return data_sets[0]
-    validate_join(data_sets)
-    return functools.reduce(merge_dsets, data_sets)
+    else:
+        validate_join(data_sets)
+        return functools.reduce(merge_dsets, data_sets)
 
 
 def merge_dsets(ds1: DataSet,

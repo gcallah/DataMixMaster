@@ -745,9 +745,5 @@ def test_adj_freq_shorter(new_dset):
     assert new_dset.get_freq() == frq.DAILY
 
 
-def test_is_same_series_type(new_dset, new_dset2):
-    assert ds.is_same_series_type([new_dset, new_dset2])
-
-
 def test_concat(new_dset, new_dset2):
     assert isinstance(ds.concat([new_dset, new_dset2]), ds.DataSet)

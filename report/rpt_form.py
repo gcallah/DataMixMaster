@@ -2,16 +2,13 @@
 What a client needs to send to get a report.
 """
 import common.form_filler as ff
-from common.constants import START_DATE, END_DATE
 
 import data.freq as frq
 
 import datasource.missing_data as md
-import datasource.sort_order as sord
 
 URL_NAME = 'url_name'
 
-SORT = 'sort'
 MISSING_DATA = 'missing-data'
 
 API_IDS = 'api_ids'
@@ -19,7 +16,6 @@ FMT = 'fmt'
 FORMAT = 'fmt'
 PAGE = 'page'
 FREQ = 'freq'
-ORIGIN = 'origin'
 TITLE = 'title'
 SPEC_FILE_NM = 'spec_file_nm'
 STYPES = 'STypes'
@@ -53,43 +49,11 @@ RPT_PARAMS = [
         ff.PARAM_TYPE: ff.QUERY_STR,
     },
     {
-        ff.FLD_NM: SORT,
-        ff.QSTN: "How do you want the report sorted",
-        ff.DEFAULT: sord.get_default(),
-        ff.CHOICES: sord.get_choices(),
-        ff.RECOMMENDED_PAGE: 2,
-        ff.PARAM_TYPE: ff.QUERY_STR,
-    },
-    {
         ff.FLD_NM: MISSING_DATA,
         ff.QSTN: "What should we do with rows with missing data",
         ff.DEFAULT: md.REMOVE,
         ff.CHOICES: md.get_choices(),
         ff.RECOMMENDED_PAGE: 2,
-        ff.PARAM_TYPE: ff.QUERY_STR,
-    },
-    {
-        ff.FLD_NM: START_DATE,
-        ff.QSTN: "What is the report's start date",
-        ff.OPT: True,
-        ff.INPUT_TYPE: ff.DATE,
-        ff.RECOMMENDED_PAGE: 2,
-        URL_NAME: DATE_RANGE,
-        ff.PARAMS: {
-            ff.FLD_NM: API_IDS
-        },
-        ff.PARAM_TYPE: ff.QUERY_STR,
-    },
-    {
-        ff.FLD_NM: END_DATE,
-        ff.QSTN: "What is the report's end date",
-        ff.OPT: True,
-        ff.INPUT_TYPE: ff.DATE,
-        ff.RECOMMENDED_PAGE: 2,
-        URL_NAME: DATE_RANGE,
-        ff.PARAMS: {
-            ff.FLD_NM: API_IDS
-        },
         ff.PARAM_TYPE: ff.QUERY_STR,
     },
 ]
@@ -99,5 +63,5 @@ def get_form_descr():
     return ff.get_form_descr(RPT_PARAMS)
 
 
-def get_rpt_params():
+def get_form():
     return RPT_PARAMS

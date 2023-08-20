@@ -4,7 +4,9 @@ from unittest.mock import patch
 import pytest
 
 import common.params as cp
+
 import report.data_set as ds
+
 import api_server.proc_req as preq
 
 KOUKOU_API = 'CSVURL1576134195'
@@ -20,15 +22,14 @@ def test_add_params():
     """
     If we add a param to tree, the tree should contain param!
     """
-    tree = preq.create_tree()
     params = {preq.FREQ: '1M'}
-    preq.add_params(tree, params)
-    assert tree.contains(preq.FREQ)
+    preq.add_params(preq.TEST_TREE, params)
+    assert preq.TEST_TREE.contains(preq.FREQ)
 
 
 def test_read_aql_file_bad_path():
     """
-    Should return None if passed no file name.
+    Test a bad path.
     """
     with pytest.raises(FileNotFoundError):
         preq.read_aql_file('SomeFile', 'ABadPath')
