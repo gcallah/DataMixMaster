@@ -1090,3 +1090,9 @@
 {"_id":{"$oid":"64df967cfc88f7dde362dc11"},"query":{"api_ids":"KNA.EN.ATM.CO2E.PC,AFG.NE.EXP.GNFS.CD","freq":"1Y","sort":"asc","missing-data":"REMOVE"},"date":"2023-08-18"}
 {"_id":{"$oid":"64df9694e57ec89c0d62dc0e"},"query":{"api_ids":"KNA.EN.ATM.CO2E.PC,AFG.NE.EXP.GNFS.CD,SOFR30DAYAVG","freq":"1Y","sort":"asc","missing-data":"REMOVE"},"date":"2023-08-18"}
 {"_id":{"$oid":"64dfaecafc88f7dde362dc14"},"query":{"api_ids":"NCEI1411605,NCEI1035040","freq":"1Y","sort":"asc","missing-data":"REMOVE"},"date":"2023-08-18"}
+{"_id":{"$oid":"64e16ecf231bc48dd6995d0e"},"query":{"api_ids":"RIFSPPAAAD30NB,SOFR30DAYAVG","freq":"1D","sort":"asc","missing-data":"REMOVE"},"date":"2023-08-20"}
+{"_id":{"$oid":"64e19652b212f330ccb844c5"},"query":{"api_ids":"199,201"},"date":"2023-08-20"}
+{"_id":{"$oid":"64e205f2231bc48dd6995d0f"},"query":{"api_ids":"RIFSPPAAAD30NB,SOFR30DAYAVG","freq":"1D","sort":"asc","missing-data":"REMOVE"},"date":"2023-08-20"}
+{"_id":{"$oid":"64e20902231bc48dd6995d10"},"query":{"api_ids":"RIFSPPAAAD30NB,SOFR30DAYAVG","freq":"1D","sort":"asc","missing-data":"REMOVE"},"date":"2023-08-20"}
+{"_id":{"$oid":"64e2092325a88b9f30995d0e"},"query":{"freq":"1D","sort":"asc","missing-data":"REMOVE"},"date":"2023-08-20"}
+{"_id":{"$oid":"64e2092f231bc48dd6995d11"},"query":{"api_ids":"RIFSPPAAAD30NB","freq":"1D","sort":"asc","missing-data":"REMOVE"},"date":"2023-08-20"}
