@@ -14,16 +14,18 @@ KOUKOU_API = 'CSVURL1576134195'
 
 @patch('aql.aql_prog.AQLProg.exec', return_value=ds.TEST_DS1)
 def test_fetch_ds(mock_exec):
-    params = {preq.API_IDS: KOUKOU_API}
-    assert isinstance(preq.fetch_ds(params), ds.DataSet)
+    dsrc_ids = [KOUKOU_API]
+    params = {}
+    assert isinstance(preq.fetch_ds(dsrc_ids, params), ds.DataSet)
 
 
 def test_add_params():
     """
     If we add a param to tree, the tree should contain param!
     """
+    dsrc_ids = [KOUKOU_API]
     params = {preq.FREQ: '1M'}
-    preq.add_params(preq.TEST_TREE, params)
+    preq.add_params(preq.TEST_TREE, dsrc_ids, params)
     assert preq.TEST_TREE.contains(preq.FREQ)
 
 

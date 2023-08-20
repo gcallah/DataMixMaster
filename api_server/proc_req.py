@@ -1,10 +1,6 @@
-#!/usr/bin/env python3
-
-# Copyright 2020-2021 API MixMaster LLC. All rights reserved.
 import os
 from pathlib import Path
 
-from aql.parse import parse_aql
 import aql.parse_tree as ptr
 import report.data_set as ds
 from report.rpt_form import (  # noqa F401
@@ -23,27 +19,16 @@ FAILED_API_CALL_EX_CODE = 500
 FREQ = ptr.FREQ
 
 
-def fetch_ds(params) -> ds.DataSet:
-    aql_str = None
-    if SPEC_STR in params:
-        aql_str = params.get(SPEC_STR)
-    elif SPEC_FILE_NM in params:
-        aql_str = read_aql_file(params.get(SPEC_FILE_NM))
-    if aql_str:
-        prog = parse_aql(aql_str, **params)
-    else:
-        prog = ptr.create_tree()
-        prog = add_params(prog, params)
+def fetch_ds(dsrc_ids: list, params: dict) -> ds.DataSet:
+    prog = ptr.create_tree()
+    prog = add_params(prog, dsrc_ids, params)
     print("About to exec AQL program.")
     return prog.exec()
 
 
-def add_params(prog, params):
-    src_ids = params.get(API_IDS)
-    print(f'In add_params: {src_ids=}')
-    if src_ids:
-        for src_id in src_ids.split(','):
-            ptr.add_comp(prog, ptr.ID, src_id)
+def add_params(prog, dsrc_ids: list, params: dict):
+    for src_id in dsrc_ids:
+        ptr.add_comp(prog, ptr.ID, src_id)
     freq = params.get(FREQ)
     if freq:
         ptr.add_comp(prog, FREQ, freq)

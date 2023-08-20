@@ -19,6 +19,7 @@ import data.rpt_dest as rd
 import report.rpt as rpt
 import report.rpt_form as rform
 from report.rpt_form import (
+    API_IDS,
     FMT,
 )
 
@@ -105,11 +106,18 @@ class CreateReport(Resource):
     def get(self):
         """
         Create a report.
+        We MUST stop passing 'args' all over the place, and break out the
+        actual variables needed for each call.
+        I am doing this one arg at a time, starting with dsrc_ids.
         """
         try:
             args = acmn.get_args_from_req(request)
             qrys.add_query(args)
-            dset = rq.handle_fetch_req(args)
+            dsrc_str = args.get(API_IDS, None)
+            if not dsrc_str:
+                raise wz.BadRequest('Must pass at least one data source ID.')
+            dsrc_ids = dsrc_str.split(',')
+            dset = rq.get_report_data(dsrc_ids, args)
             resp = make_response(dset)
             fmt = args.get(FMT, rpt.JSON)
             return RESPONSES[fmt](resp, dset)
@@ -208,7 +216,7 @@ class RetrieveReport(Resource):
             args = acmn.get_args_from_str(rpt_specs[rpts.QRY_PARAMS])
         except ValueError as e:
             raise wz.BadRequest(str(e))
-        dset = rq.get_ret_data(args)
+        dset = rq.fetch_data(args)
         ret_data = dset.to_json()
         ret = {rpts.RPT_TITLE: rpt_specs.get(rpts.RPT_TITLE, ''),
                rpts.RPT_TEXT: rpt_specs.get(rpts.RPT_TEXT, ''),
