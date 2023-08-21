@@ -19,22 +19,32 @@ FAILED_API_CALL_EX_CODE = 500
 FREQ = ptr.FREQ
 
 
-def fetch_ds(dsrc_ids: list, params: dict) -> ds.DataSet:
+def fetch_ds(dsrc_ids: list,
+             title: str,
+             missing_data: str,
+             params: dict) -> ds.DataSet:
     prog = ptr.create_tree()
-    prog = add_params(prog, dsrc_ids, params)
+    prog = add_params(prog,
+                      dsrc_ids,
+                      title,
+                      missing_data,
+                      params)
     print("About to exec AQL program.")
     return prog.exec()
 
 
-def add_params(prog, dsrc_ids: list, params: dict):
+def add_params(prog,
+               dsrc_ids: list,
+               title: str,
+               missing_data: str,
+               params: dict):
     for src_id in dsrc_ids:
         ptr.add_comp(prog, ptr.ID, src_id)
     freq = params.get(FREQ)
     if freq:
         ptr.add_comp(prog, FREQ, freq)
-    ptr.add_comp(prog, ptr.MISSING_DATA, params.get(ptr.MISSING_DATA,
-                                                    ptr.DEF_MD))
-    ptr.add_comp(prog, ptr.TITLE, params.get(ptr.TITLE, ''))
+    ptr.add_comp(prog, ptr.MISSING_DATA, missing_data)
+    ptr.add_comp(prog, ptr.TITLE, title)
     ptr.add_comp(prog, ptr.SORT, params.get(ptr.SORT, ptr.DEF_SORT))
     return prog
 

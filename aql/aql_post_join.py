@@ -10,6 +10,7 @@ import datasource.data_frame as dfr
 import datasource.missing_data as md
 
 from report.rpt_form import MISSING_DATA
+
 import aql.aql_entities as aent
 
 DS = aent.DS
@@ -24,7 +25,7 @@ DESC = sord.DESC
 
 STRIP_NAN = 'strip_nan'
 NO_FILTER = 'no_filter'
-DEF_MD = md.REMOVE
+DEF_MD = md.get_default()
 TEST_MD = md.REMOVE
 
 POST_JOIN = 'post-join'

@@ -11,17 +11,29 @@ from api_server.proc_req import (
 )
 
 
-def create_report(dsrc_ids: list, title: str, args: dict):
+def create_report(dsrc_ids: list,
+                  title: str,
+                  missing_data: str,
+                  args: dict):
     """
     Handle requests to fetch data.
     This should be arranged as an ETL process.
     """
-    dset = fetch_data(dsrc_ids, title, args)
+    dset = fetch_data(dsrc_ids,
+                      title,
+                      missing_data,
+                      args)
     return format_data(dset, fmt=args.get(FMT, rpt.JSON))
 
 
-def fetch_data(dsrc_ids, title: str, args: dict):
-    dset = pr.fetch_ds(dsrc_ids, args)
+def fetch_data(dsrc_ids,
+               title: str,
+               missing_data: str,
+               args: dict):
+    dset = pr.fetch_ds(dsrc_ids,
+                       title,
+                       missing_data,
+                       args)
     # we should remove the name / title ambiguity
     dset.set_name(title)
     dset.set_params(args)

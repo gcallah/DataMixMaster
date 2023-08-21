@@ -16,11 +16,14 @@ import data.queries as qrys
 import data.reports as rpts
 import data.rpt_dest as rd
 
+import datasource.missing_data as md
+
 import report.rpt as rpt
 import report.rpt_form as rform
 from report.rpt_form import (
     API_IDS,
     FMT,
+    MISSING_DATA,
     TITLE,
 )
 
@@ -119,7 +122,11 @@ class CreateReport(Resource):
                 raise wz.BadRequest('Must pass at least one data source ID.')
             dsrc_ids = dsrc_str.split(',')
             title = args.get(TITLE, 'Report')
-            dset = rq.create_report(dsrc_ids, title, args)
+            missing_data = args.get(MISSING_DATA, md.get_default())
+            dset = rq.create_report(dsrc_ids,
+                                    title,
+                                    missing_data,
+                                    args)
             resp = make_response(dset)
             fmt = args.get(FMT, rpt.JSON)
             return RESPONSES[fmt](resp, dset)

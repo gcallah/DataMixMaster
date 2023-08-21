@@ -26,6 +26,10 @@ MD_MAP = {
 }
 
 
+def get_default():
+    return REMOVE
+
+
 def is_valid(md_code):
     return md_code in MD_MAP
 
