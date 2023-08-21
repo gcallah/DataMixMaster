@@ -21,6 +21,7 @@ import report.rpt_form as rform
 from report.rpt_form import (
     API_IDS,
     FMT,
+    TITLE,
 )
 
 import api_server.run_query as rq
@@ -117,7 +118,8 @@ class CreateReport(Resource):
             if not dsrc_str:
                 raise wz.BadRequest('Must pass at least one data source ID.')
             dsrc_ids = dsrc_str.split(',')
-            dset = rq.get_report_data(dsrc_ids, args)
+            title = args.get(TITLE, 'Report')
+            dset = rq.create_report(dsrc_ids, title, args)
             resp = make_response(dset)
             fmt = args.get(FMT, rpt.JSON)
             return RESPONSES[fmt](resp, dset)

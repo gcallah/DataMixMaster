@@ -4,9 +4,6 @@ This should be split along ETL lines.
 
 import report.data_set as ds
 import report.rpt as rpt
-from report.rpt_form import (
-    TITLE,
-)
 
 import api_server.proc_req as pr
 from api_server.proc_req import (
@@ -14,18 +11,19 @@ from api_server.proc_req import (
 )
 
 
-def get_report_data(dsrc_ids: list, args: dict):
+def create_report(dsrc_ids: list, title: str, args: dict):
     """
     Handle requests to fetch data.
+    This should be arranged as an ETL process.
     """
-    dset = fetch_data(dsrc_ids, args)
+    dset = fetch_data(dsrc_ids, title, args)
     return format_data(dset, fmt=args.get(FMT, rpt.JSON))
 
 
-def fetch_data(dsrc_ids, args: dict):
+def fetch_data(dsrc_ids, title: str, args: dict):
     dset = pr.fetch_ds(dsrc_ids, args)
     # we should remove the name / title ambiguity
-    dset.set_name(args.get(TITLE, dset.get_name()))
+    dset.set_name(title)
     dset.set_params(args)
     dset.prep_for_delivery()
     return dset
