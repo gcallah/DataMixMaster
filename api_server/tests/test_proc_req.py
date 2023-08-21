@@ -10,13 +10,18 @@ import report.data_set as ds
 import api_server.proc_req as preq
 
 KOUKOU_API = 'CSVURL1576134195'
+MD_VAL = 'REMOVE'
 
 
 @patch('aql.aql_prog.AQLProg.exec', return_value=ds.TEST_DS1)
 def test_fetch_ds(mock_exec):
     dsrc_ids = [KOUKOU_API]
     params = {}
-    assert isinstance(preq.fetch_ds(dsrc_ids, params), ds.DataSet)
+    res = preq.fetch_ds(dsrc_ids,
+                        'Title',
+                        MD_VAL,
+                        params)
+    assert isinstance(res, ds.DataSet)
 
 
 def test_add_params():
@@ -25,7 +30,11 @@ def test_add_params():
     """
     dsrc_ids = [KOUKOU_API]
     params = {preq.FREQ: '1M'}
-    preq.add_params(preq.TEST_TREE, dsrc_ids, params)
+    preq.add_params(preq.TEST_TREE,
+                    dsrc_ids,
+                    'Title',
+                    MD_VAL,
+                    params)
     assert preq.TEST_TREE.contains(preq.FREQ)
 
 
