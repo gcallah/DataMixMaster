@@ -49,7 +49,6 @@ SERVERS = 'Servers'
 SERVERS_KEY = SERVERS
 SIGNUP = 'signup'
 STATES = 'States'
-UNREGION = 'UNRegion'
 UNREGIONS = 'UN Regions'
 UNSUBREGION = 'UNSubRegion'
 UNSUBREGIONS = 'UN SubRegions'

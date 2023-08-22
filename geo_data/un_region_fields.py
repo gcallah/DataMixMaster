@@ -6,7 +6,6 @@ from common.form_filler import (
 import common.fields as cflds
 import geo_data.un_subregion_consts as unsr
 
-UN_REGION = 'UNRegion'
 UN_REGION_NM = 'name'
 UN_REGION_CODE = 'name'
 
