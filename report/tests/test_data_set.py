@@ -35,7 +35,7 @@ TEST_COL_NM = ds.TEST_COL_NM
 # It doesn't really matter what fields are here: we just send them
 # whatever they may be!
 TITLE = 'title'
-SAMPLE_PARAMS = {TITLE: 'Just a sample'}
+TEST_QRY_STR = {TITLE: 'Just a sample'}
 
 
 @pytest.fixture(scope='function')
@@ -110,8 +110,8 @@ def test_get_units(dsrc_info):
     assert isinstance(ds._get_units(dsrc_info), str)
 
 
-def test_set_params(new_dset):
-    new_dset.set_params(SAMPLE_PARAMS)
+def test_set_qry_str(new_dset):
+    new_dset.set_qry_str(TEST_QRY_STR)
     ds_json = new_dset.to_json()
     assert TITLE in ds_json[ds.PARAMS]
 

@@ -158,7 +158,7 @@ class DataSet(object):
                  orientation: str = prsp.DEF_ORIENTATION,
                  order: str = sord.get_default()):
         self.name = name
-        self.params = {}
+        self.qry_str = {}
         self.descr = descr
         self.tag = tag
         # This isinstance should go away soon!
@@ -244,11 +244,11 @@ class DataSet(object):
         ret = ret and self.order == other.order
         return ret
 
-    def set_params(self, params: str):
+    def set_qry_str(self, qry_str: str):
         """
         What query parameters created this data set?
         """
-        self.params = params
+        self.qry_str = qry_str
 
     def set_index(self, new_index: str):
         return self.dframe.set_index(new_index)
@@ -306,7 +306,7 @@ class DataSet(object):
                 self.iterrows()]
         return {
             NAME: self.name,
-            PARAMS: self.params,
+            PARAMS: self.qry_str,
             DESCR: self.descr,
             TAG: self.tag,
             DTYPE: self.dtype,

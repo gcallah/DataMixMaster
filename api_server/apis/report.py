@@ -127,13 +127,14 @@ class CreateReport(Resource):
             dsrc_ids = process_dsrc_arg(args)
             title = args.get(TITLE, 'Report')
             missing_data = args.get(MISSING_DATA, md.get_default())
+            data_fmt = args.get(FMT, rpt.JSON)
             dset = rq.create_report(dsrc_ids,
                                     title,
                                     missing_data,
+                                    data_fmt,
                                     args)
             resp = make_response(dset)
-            fmt = args.get(FMT, rpt.JSON)
-            return RESPONSES[fmt](resp, dset)
+            return RESPONSES[data_fmt](resp, dset)
         except Exception as e:  # probably external API down or somefin'
             raise wz.ServiceUnavailable('This data is '
                                         + 'temporarily unavailable: '

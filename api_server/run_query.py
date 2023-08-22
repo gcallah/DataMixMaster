@@ -6,15 +6,13 @@ import report.data_set as ds
 import report.rpt as rpt
 
 import api_server.proc_req as pr
-from api_server.proc_req import (
-    FMT,
-)
 
 
 def create_report(dsrc_ids: list,
                   title: str,
                   missing_data: str,
-                  args: dict):
+                  data_fmt: str,
+                  qry_str: dict):
     """
     Handle requests to fetch data.
     This should be arranged as an ETL process.
@@ -22,26 +20,26 @@ def create_report(dsrc_ids: list,
     dset = fetch_data(dsrc_ids,
                       title,
                       missing_data,
-                      args)
-    return format_data(dset, fmt=args.get(FMT, rpt.JSON))
+                      qry_str)
+    return format_data(dset, data_fmt)
 
 
 def fetch_data(dsrc_ids,
                title: str,
                missing_data: str,
-               args: dict):
+               qry_str: dict):
     dset = pr.fetch_ds(dsrc_ids,
                        title,
                        missing_data,
-                       args)
+                       qry_str)
     # we should remove the name / title ambiguity
     dset.set_name(title)
-    dset.set_params(args)
+    dset.set_qry_str(qry_str)  # record the query string for report
     dset.prep_for_delivery()
     return dset
 
 
-def format_data(ds: ds.DataSet, fmt: str, sort=True):
+def format_data(ds: ds.DataSet, data_fmt: str, sort=True):
     """
     """
-    return rpt.convert(dset=ds, fmt=fmt, sort=sort)
+    return rpt.convert(dset=ds, fmt=data_fmt, sort=sort)
