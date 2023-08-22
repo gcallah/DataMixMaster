@@ -594,7 +594,7 @@ def test_list_recips_bad_user(mock_get_rpt_recips):
     assert resp.status_code == NOT_FOUND
 
 
-@patch('api_server.run_query.fetch_data', return_value=get_test_dset())
+@patch('api_server.create_report.fetch_data', return_value=get_test_dset())
 def test_csv_fetch(mock_handle_fetch_req):
     if is_cicd_env():
         assert True
@@ -671,7 +671,7 @@ GOOD_RPT_EMAIL = 'gcallah@mac.com'
 
 
 @patch("data.reports.fetch_rpt", return_value=GOOD_RPT_DICT)
-@patch("api_server.run_query.fetch_data", return_value=get_test_dset())
+@patch("api_server.create_report.fetch_data", return_value=get_test_dset())
 def test_retrieve_report(mock_fetch_rpt, mock_fetch_data):
     """
     Can we successfully retrieve a report we have saved?

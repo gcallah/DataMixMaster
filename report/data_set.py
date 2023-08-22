@@ -1120,7 +1120,6 @@ def validate_join(data_sets: List[DataSet]):
     Validate that all the to-be-joined data sets have
     the same data type, freq, and a common index.
     """
-    print(f'{data_sets=}')
     if not is_same_freq(data_sets):
         raise ValueError('Frequency mismatch.')
     if not exists_index_overlap(data_sets):

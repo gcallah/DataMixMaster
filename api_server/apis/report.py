@@ -27,7 +27,7 @@ from report.rpt_form import (
     TITLE,
 )
 
-import api_server.run_query as rq
+import api_server.create_report as crpt
 
 from api_server.consts import (
     CREATE,
@@ -128,11 +128,11 @@ class CreateReport(Resource):
             title = args.get(TITLE, 'Report')
             missing_data = args.get(MISSING_DATA, md.get_default())
             data_fmt = args.get(FMT, rpt.JSON)
-            dset = rq.create_report(dsrc_ids,
-                                    title,
-                                    missing_data,
-                                    data_fmt,
-                                    args)
+            dset = crpt.create_report(dsrc_ids,
+                                      title,
+                                      missing_data,
+                                      data_fmt,
+                                      args)
             resp = make_response(dset)
             return RESPONSES[data_fmt](resp, dset)
         except Exception as e:  # probably external API down or somefin'
@@ -233,7 +233,7 @@ class RetrieveReport(Resource):
         dsrc_ids = process_dsrc_arg(args)
         title = args.get(TITLE, 'Report')
         missing_data = args.get(MISSING_DATA, md.get_default())
-        dset = rq.fetch_data(dsrc_ids, title, missing_data, args)
+        dset = crpt.fetch_data(dsrc_ids, title, missing_data, args)
         ret_data = dset.to_json()
         ret = {rpts.RPT_TITLE: rpt_specs.get(rpts.RPT_TITLE, ''),
                rpts.RPT_TEXT: rpt_specs.get(rpts.RPT_TEXT, ''),

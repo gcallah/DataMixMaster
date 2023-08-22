@@ -2,9 +2,9 @@ from copy import deepcopy
 
 import pytest
 
-import api_server.run_query as rq
-
 from report.data_set import TEST_DS1
+
+import api_server.create_report as crpt
 
 
 @pytest.fixture(scope='function')
