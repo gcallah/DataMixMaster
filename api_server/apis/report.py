@@ -101,6 +101,13 @@ RESPONSES = {
 }
 
 
+def process_dsrc_arg(args):
+    dsrc_str = args.get(API_IDS, None)
+    if not dsrc_str:
+        raise wz.BadRequest('Must pass at least one data source ID.')
+    return dsrc_str.split(',')
+
+
 @api.route(f'/{CREATE}')
 class CreateReport(Resource):
     """
@@ -117,10 +124,7 @@ class CreateReport(Resource):
         try:
             args = acmn.get_args_from_req(request)
             qrys.add_query(args)
-            dsrc_str = args.get(API_IDS, None)
-            if not dsrc_str:
-                raise wz.BadRequest('Must pass at least one data source ID.')
-            dsrc_ids = dsrc_str.split(',')
+            dsrc_ids = process_dsrc_arg(args)
             title = args.get(TITLE, 'Report')
             missing_data = args.get(MISSING_DATA, md.get_default())
             dset = rq.create_report(dsrc_ids,
@@ -225,7 +229,10 @@ class RetrieveReport(Resource):
             args = acmn.get_args_from_str(rpt_specs[rpts.QRY_PARAMS])
         except ValueError as e:
             raise wz.BadRequest(str(e))
-        dset = rq.fetch_data(args)
+        dsrc_ids = process_dsrc_arg(args)
+        title = args.get(TITLE, 'Report')
+        missing_data = args.get(MISSING_DATA, md.get_default())
+        dset = rq.fetch_data(dsrc_ids, title, missing_data, args)
         ret_data = dset.to_json()
         ret = {rpts.RPT_TITLE: rpt_specs.get(rpts.RPT_TITLE, ''),
                rpts.RPT_TEXT: rpt_specs.get(rpts.RPT_TEXT, ''),
