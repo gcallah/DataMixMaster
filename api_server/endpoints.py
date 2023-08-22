@@ -64,7 +64,6 @@ from api_server.consts import (  # noqa F401
     USREGIONS,
     USSTATE,
     USSTATES,
-    UNREGION,
     UNREGIONS,
     UNSUBREGION,
     UNSUBREGIONS,
@@ -76,9 +75,8 @@ from api_server.consts import (  # noqa F401
 )
 
 import data.data_fmts as dfmt
-
 import datasource.data_source as dsrc
-
+from geo_data.un_region_consts import (UN_REGION)
 import report.data_set as ds
 
 from api_server.apis import (  # noqa F401
@@ -240,9 +238,9 @@ USSTATE_FIELDS_W_NS = f'/{GEO_DATA}/{USSTATE}/{FIELDS}'
 USSTATE_MAP_W_NS = f'/{GEO_DATA}/{USSTATE}/{MAP}'
 USSTATE_CHOICES_W_NS = f'/{GEO_DATA}/{USSTATE}/{CHOICES}'
 USSTATE_RETRIEVE_W_NS = f'/{GEO_DATA}/{USSTATE}/{RETRIEVE}'
-UNREGION_FORM_W_NS = f'/{GEO_DATA}/{UNREGION}/{FORM}'
-UNREGION_FIELDS_W_NS = f'/{GEO_DATA}/{UNREGION}/{FIELDS}'
-UNREGION_MAP_W_NS = f'/{GEO_DATA}/{UNREGION}/{MAP}'
+UNREGION_FORM_W_NS = f'/{GEO_DATA}/{UN_REGION}/{FORM}'
+UNREGION_FIELDS_W_NS = f'/{GEO_DATA}/{UN_REGION}/{FIELDS}'
+UNREGION_MAP_W_NS = f'/{GEO_DATA}/{UN_REGION}/{MAP}'
 UNSUBREGION_FORM_W_NS = f'/{GEO_DATA}/{UNSUBREGION}/{FORM}'
 UNSUBREGION_FIELDS_W_NS = f'/{GEO_DATA}/{UNSUBREGION}/{FIELDS}'
 UNSUBREGION_MAP_W_NS = f'/{GEO_DATA}/{UNSUBREGION}/{MAP}'

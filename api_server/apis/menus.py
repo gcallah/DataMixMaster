@@ -27,11 +27,11 @@ from api_server.consts import (  # noqa F401
     USREGIONS,
     USSTATE,
     USSTATES,
-    UNREGION,
     UNREGIONS,
     UNSUBREGION,
     UNSUBREGIONS,
 )
+from geo_data.un_region_consts import (UN_REGION)
 
 api = Namespace(MENUS, 'Serving various menus info.')
 
@@ -80,7 +80,7 @@ DIVISION_BASE = f'/{GEO_DATA}/{USDIVISION}'
 MSA_BASE = f'/{GEO_DATA}/{MSA}'
 REGION_BASE = f'/{GEO_DATA}/{USREGION}'
 STATE_BASE = f'/{GEO_DATA}/{USSTATE}'
-UN_REGION_BASE = f'/{GEO_DATA}/{UNREGION}'
+UN_REGION_BASE = f'/{GEO_DATA}/{UN_REGION}'
 UN_SUBREGION_BASE = f'/{GEO_DATA}/{UNSUBREGION}'
 
 GEO_ITEMS = [

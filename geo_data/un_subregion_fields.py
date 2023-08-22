@@ -3,7 +3,7 @@ from common.form_filler import (
 )
 import common.fields as cflds
 
-from geo_data.un_region_fields import UN_REGION
+from geo_data.un_region_consts import UN_REGION
 import geo_data.country_consts as cntr
 
 UN_SUB_REG_NM = 'name'

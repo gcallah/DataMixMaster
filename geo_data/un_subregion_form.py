@@ -4,13 +4,13 @@ This module provides the UN Sub region query form.
 
 import common.form_filler as ff
 
-import geo_data.un_region_fields as unrgflds
+from geo_data.un_region_consts import UN_REGION
 import geo_data.un_region_query as unrgqry
 
 # Nothing to pick here!
 SUB_REGION_FORM_FLDS = [
     {
-        ff.FLD_NM: unrgflds.UN_REGION,
+        ff.FLD_NM: UN_REGION,
         ff.QSTN: 'UN Region:',
         ff.CHOICES: unrgqry.get_choices(),
         ff.PARAM_TYPE: ff.QUERY_STR,

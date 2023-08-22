@@ -46,6 +46,7 @@ import geo_data.state_query as staqry
 import geo_data.un_region_fields as unregflds
 import geo_data.un_region_form as unregform
 import geo_data.un_region_query as unregqry
+from geo_data.un_region_consts import (UN_REGION)
 
 import geo_data.un_subregion_fields as unsregflds
 import geo_data.un_subregion_form as unsregform
@@ -63,7 +64,6 @@ from api_server.consts import (
     MSAS,
     RETRIEVE,
     REQ_ORIGIN,
-    UNREGION,
     UNREGIONS,
     UNSUBREGION,
     UNSUBREGIONS,
@@ -569,7 +569,7 @@ class USStateRetrieve(Resource):
 UNREGION_FIELDS = 'UNRegion query fields'
 
 
-@api.route(f'/{UNREGION}/{FIELDS}')
+@api.route(f'/{UN_REGION}/{FIELDS}')
 class UNRegionFields(Resource):
     """
     Get the UNRegion fields.
@@ -584,7 +584,7 @@ class UNRegionFields(Resource):
 UNREGION_FORM = 'UNRegion query form'
 
 
-@api.route(f'/{UNREGION}/{FORM}')
+@api.route(f'/{UN_REGION}/{FORM}')
 class UNRegionForm(Resource):
     """
     Get the form for querying the UNRegion data.
@@ -596,7 +596,7 @@ class UNRegionForm(Resource):
         return {UNREGION_FORM: unregform.get_form()}
 
 
-@api.route(f'/{UNREGION}/{MAP}')
+@api.route(f'/{UN_REGION}/{MAP}')
 class UNRegionMap(Resource):
     """
     This endpoint serves UNRegion data as a dict.
@@ -612,7 +612,7 @@ class UNRegionMap(Resource):
         regs = unregqry.fetch_dict()
         regs = gent.add_md_link(request.headers.get(REQ_ORIGIN),
                                 regs,
-                                UNREGION)
+                                UN_REGION)
         return {UNREGIONS: regs}
 
 
@@ -661,7 +661,7 @@ class UNSubRegionMap(Resource):
         """
 
         args = acmn.get_args_from_req(request)
-        reg = args.get(unregflds.UN_REGION, None)
+        reg = args.get(UN_REGION, None)
         subregs = unsregqry.fetch_by_region(reg=reg)
         subregs = gent.add_md_link(request.headers.get(REQ_ORIGIN),
                                    subregs,

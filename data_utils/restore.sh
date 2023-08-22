@@ -5,6 +5,7 @@
 # Restores our prod DB to your local mongo instance.
 
 export LOCAL_MONGO=1
+
 for collection in ${APICollections[@]}; do
     echo "Restoring $collection"
     $IMP --db=apiDB --collection $collection --drop --file $BKUP_DIR/$collection.json

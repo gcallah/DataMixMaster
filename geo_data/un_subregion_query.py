@@ -8,7 +8,7 @@ from copy import deepcopy
 import data.db_connect as dbc
 import data.query as qry
 
-from geo_data.un_region_fields import (UN_REGION)
+from geo_data.un_region_consts import (UN_REGION)
 from geo_data.un_subregion_fields import (
     UN_SUB_REG_CODE,
     UN_SUB_REG_NM,

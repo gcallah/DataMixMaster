@@ -2,8 +2,8 @@ from api_server.consts import (UNCOUNTRY)
 import geo_data.division_query as dvq
 import geo_data.region_query as rgq
 import geo_data.state_query as stq
+from geo_data.un_region_consts import UN_REGION
 import geo_data.un_region_query as unrq
-import geo_data.un_region_fields as unrflds
 import geo_data.un_subregion_query as unsrq
 import geo_data.un_subregion_fields as unsrflds
 import geo_data.country_query as cntrq
@@ -112,7 +112,7 @@ def is_valid_code_for_level(level, code):
 
 
 LVL_TO_SUB_LVL = {
-    unrflds.UN_REGION: unsrflds.UN_SUBREGION,
+    UN_REGION: unsrflds.UN_SUBREGION,
     unsrflds.UN_SUBREGION: UNCOUNTRY,
 }
 
@@ -122,7 +122,7 @@ def get_sub_lvl(level):
 
 
 LVL_TO_COLLECT = {
-    unrflds.UN_REGION: unrq.UN_REGION_COLLECT,
+    UN_REGION: unrq.UN_REGION_COLLECT,
     unsrflds.UN_SUBREGION: unsrq.SUB_REG_COLLECT,
     UNCOUNTRY: cntrq.CNTRY_COLLECT,
 }
