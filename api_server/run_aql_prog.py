@@ -11,10 +11,10 @@ FAILED_API_CALL_EX_CODE = 500
 FREQ = ptr.FREQ  # for tests
 
 
-def fetch_ds(dsrc_ids: list,
-             title: str,
-             missing_data: str,
-             freq: str) -> ds.DataSet:
+def run_aql_prog(dsrc_ids: list,
+                 title: str,
+                 missing_data: str,
+                 freq: str) -> ds.DataSet:
     prog = ptr.create_tree()
     prog = add_params(prog,
                       dsrc_ids,

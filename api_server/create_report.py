@@ -5,7 +5,7 @@ This should be split along ETL lines.
 import report.data_set as ds
 import report.rpt as rpt
 
-import api_server.proc_req as pr
+import api_server.run_aql_prog as rap
 
 
 def create_report(dsrc_ids: list,
@@ -31,10 +31,10 @@ def fetch_data(dsrc_ids,
                missing_data: str,
                freq: str,
                qry_str: dict):
-    dset = pr.fetch_ds(dsrc_ids,
-                       title,
-                       missing_data,
-                       freq)
+    dset = rap.run_aql_prog(dsrc_ids,
+                            title,
+                            missing_data,
+                            freq)
     # we should remove the name / title ambiguity
     dset.set_name(title)
     dset.set_qry_str(qry_str)  # record the query string for report
