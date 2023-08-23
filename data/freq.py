@@ -104,6 +104,10 @@ def get_valid_freqs() -> list:
     return VALID_FREQS
 
 
+def get_default():
+    return DEF_FREQ
+
+
 def is_valid(freq: str) -> bool:
     """
     Check a candidate freq to see if it's really one.

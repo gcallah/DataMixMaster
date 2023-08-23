@@ -58,6 +58,7 @@ class Col(object):
         The column's domain, which is how is is dealt with when merging
         different time series.
     footnotes: dict
+        Notes about this column.
     """
     @classmethod
     def from_json(cls, json_dict):

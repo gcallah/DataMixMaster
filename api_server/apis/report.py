@@ -13,6 +13,7 @@ import werkzeug.exceptions as wz
 import common.api_common as acmn
 
 import data.data_fmts as dfmt
+import data.freq as frq
 import data.queries as qrys
 import data.reports as rpts
 import data.rpt_dest as rd
@@ -24,6 +25,7 @@ import report.rpt_form as rform
 from report.rpt_form import (
     API_IDS,
     FMT,
+    FREQ,
     MISSING_DATA,
     TITLE,
 )
@@ -118,7 +120,10 @@ def validate_input(args: dict):
     data_fmt = args.get(FMT, dfmt.get_default())
     if not dfmt.is_valid(data_fmt):
         raise wz.BadRequest(f'Invalid data format: {data_fmt}.')
-    return (dsrc_ids, title, missing_data, data_fmt)
+    freq = args.get(FREQ, frq.get_default())
+    if not frq.is_valid(freq):
+        raise wz.BadRequest(f'Invalid frequency: {freq}.')
+    return (dsrc_ids, title, missing_data, data_fmt, freq)
 
 
 @api.route(f'/{CREATE}')
@@ -137,11 +142,12 @@ class CreateReport(Resource):
         try:
             args = acmn.get_args_from_req(request)
             qrys.add_query(args)
-            (dsrc_ids, title, missing_data, data_fmt) = validate_input(args)
+            (dsrc_ids, title, mdata, data_fmt, freq) = validate_input(args)
             dset = crpt.create_report(dsrc_ids,
                                       title,
-                                      missing_data,
+                                      mdata,
                                       data_fmt,
+                                      freq,
                                       args)
             resp = make_response(dset)
             return RESPONSES[data_fmt](resp, dset)

@@ -12,6 +12,7 @@ def create_report(dsrc_ids: list,
                   title: str,
                   missing_data: str,
                   data_fmt: str,
+                  freq: str,
                   qry_str: dict):
     """
     Handle requests to fetch data.
@@ -20,6 +21,7 @@ def create_report(dsrc_ids: list,
     dset = fetch_data(dsrc_ids,
                       title,
                       missing_data,
+                      freq,
                       qry_str)
     return format_data(dset, data_fmt)
 
@@ -27,11 +29,12 @@ def create_report(dsrc_ids: list,
 def fetch_data(dsrc_ids,
                title: str,
                missing_data: str,
+               freq: str,
                qry_str: dict):
     dset = pr.fetch_ds(dsrc_ids,
                        title,
                        missing_data,
-                       qry_str)
+                       freq)
     # we should remove the name / title ambiguity
     dset.set_name(title)
     dset.set_qry_str(qry_str)  # record the query string for report
