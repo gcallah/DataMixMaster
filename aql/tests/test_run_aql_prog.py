@@ -1,5 +1,3 @@
-# Copyright © 2020 API MixMaster LLC. All rights reserved.
-
 from unittest.mock import patch
 import pytest
 
@@ -7,7 +5,7 @@ import data.freq as frq
 
 import report.data_set as ds
 
-import api_server.run_aql_prog as rap
+import aql.run_aql_prog as rap
 
 KOUKOU_API = 'CSVURL1576134195'
 MD_VAL = 'REMOVE'
