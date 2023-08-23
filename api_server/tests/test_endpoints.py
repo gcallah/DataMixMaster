@@ -155,13 +155,14 @@ def test_get_census_tract_fields():
     assert isinstance(resp.json[ep.CENSUS_TRACT_FIELDS], dict)
 
 
-@patch('geo_data.census_tract_form.get_form', return_value=[])
+@patch('geo_data.census_tract_form.get_form', autospec=True, return_value=[])
 def test_get_census_tract_form(mock_get_form):
     resp = TEST_CLIENT.get(f'{ep.CENSUS_TRACT_FORM_W_NS}')
     assert resp.status_code == OK
 
 
 @patch('geo_data.census_tract_query.fetch_by_code',
+       autospec=True,
        return_value={'census_tract': '99999', 'state': 'CT'})
 def test_retrieve_ctract_by_code(mock_fetch_census_tract):
     resp = TEST_CLIENT.get(f'{ep.CENSUS_TRACT_RETRIEVE_W_NS}/<99999>')
@@ -169,6 +170,7 @@ def test_retrieve_ctract_by_code(mock_fetch_census_tract):
 
 
 @patch('geo_data.county_query.fetch_by_fips',
+       autospec=True,
        return_value={'fips': '99999', 'state': 'CT'})
 def test_retrieve_county_by_fips(mock_fetch_county):
     resp = TEST_CLIENT.get(f'{ep.USCNT_RETRIEVE_W_NS}/<99999>')
@@ -176,13 +178,16 @@ def test_retrieve_county_by_fips(mock_fetch_county):
 
 
 @patch('geo_data.county_query.fetch_by_fips',
+       autospec=True,
        return_value=None)
 def test_retrieve_county_by_bad_fips(mock_fetch_county):
     resp = TEST_CLIENT.get(f'{ep.USCNT_RETRIEVE_W_NS}/<fake_fips>')
     assert resp.status_code == NOT_FOUND
 
 
-@patch('geo_data.division_form.get_form', return_value=[])
+@patch('geo_data.division_form.get_form',
+       autospec=True,
+       return_value=[])
 def test_get_division_form(mock_get_form):
     resp = TEST_CLIENT.get(f'{ep.USDIVISION_FORM_W_NS}')
     assert resp.status_code == OK
@@ -594,7 +599,9 @@ def test_list_recips_bad_user(mock_get_rpt_recips):
     assert resp.status_code == NOT_FOUND
 
 
-@patch('api_server.create_report.fetch_data', return_value=get_test_dset())
+@patch('report.create_report.fetch_data',
+       autospec=True,
+       return_value=get_test_dset())
 def test_csv_fetch(mock_handle_fetch_req):
     if is_cicd_env():
         assert True
@@ -670,8 +677,10 @@ GOOD_RPT_QRY = f'api_ids={GOOD_API_ID}'
 GOOD_RPT_EMAIL = 'gcallah@mac.com'
 
 
-@patch("data.reports.fetch_rpt", return_value=GOOD_RPT_DICT)
-@patch("api_server.create_report.fetch_data", return_value=get_test_dset())
+@patch("data.reports.fetch_rpt", autospec=True, return_value=GOOD_RPT_DICT)
+@patch("report.create_report.fetch_data",
+       autospec=True,
+       return_value=get_test_dset())
 def test_retrieve_report(mock_fetch_rpt, mock_fetch_data):
     """
     Can we successfully retrieve a report we have saved?
@@ -688,7 +697,7 @@ def test_retrieve_report_bad_id():
     assert resp.status_code == NOT_FOUND
 
 
-@patch("data.reports.del_rpt", return_value=0)
+@patch("data.reports.del_rpt", autospec=True, return_value=0)
 def test_del_report(mock_del_rpt):
     """
     Can we successfully delete a report?
@@ -697,7 +706,7 @@ def test_del_report(mock_del_rpt):
     assert resp.status_code == OK
 
 
-@patch("data.reports.del_rpt", side_effect=ValueError)
+@patch("data.reports.del_rpt", autospec=True, side_effect=ValueError)
 def test_del_bad_report(mock_del_rpt):
     """
     Do we return NOT_FOUND when trying to delete a report that

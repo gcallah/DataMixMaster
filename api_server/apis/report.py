@@ -20,6 +20,7 @@ import data.rpt_dest as rd
 
 import datasource.missing_data as md
 
+import report.create_report as crpt
 import report.rpt as rpt
 import report.rpt_form as rform
 from report.rpt_form import (
@@ -29,8 +30,6 @@ from report.rpt_form import (
     MISSING_DATA,
     TITLE,
 )
-
-import api_server.create_report as crpt
 
 from api_server.consts import (
     CREATE,
@@ -246,11 +245,8 @@ class RetrieveReport(Resource):
             args = acmn.get_args_from_str(rpt_specs[rpts.QRY_PARAMS])
         except ValueError as e:
             raise wz.BadRequest(str(e))
-        dsrc_ids = process_dsrc_arg(args)
-        title = args.get(TITLE, 'Report')
-        missing_data = args.get(MISSING_DATA, md.get_default())
-        freq = args.get(FREQ, frq.get_default())
-        dset = crpt.fetch_data(dsrc_ids, title, missing_data, freq, args)
+        (dsrc_ids, title, mdata, data_fmt, freq) = validate_input(args)
+        dset = crpt.fetch_data(dsrc_ids, title, mdata, freq, args)
         ret_data = dset.to_json()
         ret = {rpts.RPT_TITLE: rpt_specs.get(rpts.RPT_TITLE, ''),
                rpts.RPT_TEXT: rpt_specs.get(rpts.RPT_TEXT, ''),
