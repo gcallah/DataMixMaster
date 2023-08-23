@@ -12,6 +12,7 @@ import werkzeug.exceptions as wz
 
 import common.api_common as acmn
 
+import data.data_fmts as dfmt
 import data.queries as qrys
 import data.reports as rpts
 import data.rpt_dest as rd
@@ -108,6 +109,18 @@ def process_dsrc_arg(args):
     return dsrc_str.split(',')
 
 
+def validate_input(args: dict):
+    dsrc_ids = process_dsrc_arg(args)
+    title = args.get(TITLE, 'Report')
+    missing_data = args.get(MISSING_DATA, md.get_default())
+    if not md.is_valid(missing_data):
+        raise wz.BadRequest(f'Invalid missing data handler: {missing_data}.')
+    data_fmt = args.get(FMT, dfmt.get_default())
+    if not dfmt.is_valid(data_fmt):
+        raise wz.BadRequest(f'Invalid data format: {data_fmt}.')
+    return (dsrc_ids, title, missing_data, data_fmt)
+
+
 @api.route(f'/{CREATE}')
 class CreateReport(Resource):
     """
@@ -124,10 +137,7 @@ class CreateReport(Resource):
         try:
             args = acmn.get_args_from_req(request)
             qrys.add_query(args)
-            dsrc_ids = process_dsrc_arg(args)
-            title = args.get(TITLE, 'Report')
-            missing_data = args.get(MISSING_DATA, md.get_default())
-            data_fmt = args.get(FMT, rpt.JSON)
+            (dsrc_ids, title, missing_data, data_fmt) = validate_input(args)
             dset = crpt.create_report(dsrc_ids,
                                       title,
                                       missing_data,

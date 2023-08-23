@@ -11,8 +11,19 @@ PTML = 'ptml'
 VALID_FMTS = [JSON, CSV, HTML, PTML]
 
 
-def is_valid_fmt(fmt):
+def get_default():
+    return JSON
+
+
+def is_valid(fmt):
     return fmt in VALID_FMTS
+
+
+def is_valid_fmt(fmt):
+    """
+    For backwards compatibility.
+    """
+    return is_valid(fmt)
 
 
 def get_valid_fmts():
