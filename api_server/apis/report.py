@@ -249,7 +249,8 @@ class RetrieveReport(Resource):
         dsrc_ids = process_dsrc_arg(args)
         title = args.get(TITLE, 'Report')
         missing_data = args.get(MISSING_DATA, md.get_default())
-        dset = crpt.fetch_data(dsrc_ids, title, missing_data, args)
+        freq = args.get(FREQ, frq.get_default())
+        dset = crpt.fetch_data(dsrc_ids, title, missing_data, freq, args)
         ret_data = dset.to_json()
         ret = {rpts.RPT_TITLE: rpt_specs.get(rpts.RPT_TITLE, ''),
                rpts.RPT_TEXT: rpt_specs.get(rpts.RPT_TEXT, ''),
