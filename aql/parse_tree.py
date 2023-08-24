@@ -14,9 +14,9 @@ SAMPLE_COMP = apj.Title
 SAMPLE_NAME = apj.TITLE
 
 EMPTY_PROG_CREATORS = {
+    bqry.BEFORE_QUERIES: bqry.create_empty_before_queries,
     aqry.QUERIES: aqry.create_empty_queries,
     apj.POST_JOIN: apj.create_empty_post_join,
-    bqry.BEFORE_QUERIES: bqry.create_empty_before_queries,
 }
 
 SECTION = 'section'
@@ -86,7 +86,7 @@ def main():
     tree = create_tree()
     add_comp(tree, bqry.ORIGIN, '01/01/2020')
     add_comp(tree, bqry.FREQ, bqry.VALID_FREQ)
-    add_comp(tree, aqry.ID, '200')
+    add_comp(tree, aqry.ID, '201')
     add_comp(tree, apj.TITLE, 'A Title')
     add_comp(tree, apj.SORT, apj.ASC)
     add_comp(tree, apj.MISSING_DATA, DEF_MD)

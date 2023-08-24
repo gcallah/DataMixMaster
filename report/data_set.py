@@ -15,7 +15,11 @@ import numpy as np
 import typing
 
 from common.api_consts import (
-    API_KEY_FLD, DTYPE, PARAMS, STYPE
+    API_KEY_FLD,
+    DTYPE,
+    PARAMS,
+    SOURCE,
+    STYPE,
 )
 import common.time_fmts as tfmt
 
@@ -360,8 +364,7 @@ class DataSet(object):
         """
         The intention here is to have a method that does any last
         moment preparation before the DataSet is "sent off" to a
-        client. Right now, that means getting the stats and getting
-        the sort order correct.
+        client. Right now, that means getting the stats.
         """
         self.calc_stats()
         self.calc_corrs()
@@ -838,6 +841,13 @@ def _get_source(dsrc_info: dict):
     """
     This must be modified to work per col!
     """
+    return dsrc_info.get(SOURCE, '')
+
+
+def _get_cite(dsrc_info: dict):
+    """
+    This must be modified to work per col!
+    """
     return dsrc_info.get(dsrc.CITE, '')
 
 
@@ -863,7 +873,8 @@ def get_col_list(dsrc_info: dict, dframe: dfr.DataFrame):
     """
     footnotes = {
         dsrc.UNITS: _get_units(dsrc_info),
-        col.SOURCE: _get_source(dsrc_info),
+        SOURCE: _get_source(dsrc_info),
+        dsrc.CITE: _get_cite(dsrc_info),
         col.LINK: uldr.build_full_url(dsrc_info, exclude=API_KEY_FLD),
         col.DATA_DESCR: _get_descr(dsrc_info),
     }
