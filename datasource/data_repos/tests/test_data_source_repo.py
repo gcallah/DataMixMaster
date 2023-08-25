@@ -179,13 +179,13 @@ def test_ds_doesnt_contain(new_repo_w_one_dsrc):
     assert BAD_ID not in TEST_DS_REPO
 
 
-def test_ds_get_doc(new_repo_w_one_dsrc):
-    ret = new_repo_w_one_dsrc.get_doc(TEST_DSRC[dsrc.API_ID])
+def test_ds_fetch_by_code(new_repo_w_one_dsrc):
+    ret = new_repo_w_one_dsrc.fetch_by_code(TEST_DSRC[dsrc.API_ID])
     assert isinstance(ret, dsrc.DataSource)
 
 
 def test_ds_get_bad_doc():
-    assert TEST_DS_REPO.get_doc(BAD_ID) is None
+    assert TEST_DS_REPO.fetch_by_code(BAD_ID) is None
 
 
 def test_ds_remove(new_repo_w_one_dsrc):

@@ -10,8 +10,6 @@ import api_data.api_query as aqry
 from api_data.api_query import fetch_API
 import api_data.api_stats as astats
 
-import datasource.data_repos.data_repo as repo
-
 import datasource.data_source as dsrc
 import datasource.sources.wbank_source as wsrc
 import datasource.sources.fred_source as fsrc
@@ -59,14 +57,14 @@ def dsrc_factory(api_info: dict) -> dsrc.DataSource:
         return created
 
 
-class DataSources(repo.Repo):
+class DataSources():
     """
     We will maintain 2 "indices" here: API_ID and subset.
     That will make querying based on any of these O(1).
     We will also preserve the JSON verion of each ID, for speedy return.
     """
     def __init__(self):
-        super().__init__()
+        self.dsrcs = {}
         self.json = {}
         self.subsets = {}
         self.load_all()
@@ -74,9 +72,32 @@ class DataSources(repo.Repo):
     def __str__(self):
         return f'Repo JSON: {self.json}'
 
+    def __repr__(self):
+        return str(self)
+
+    def __len__(self):
+        return len(self.dsrcs)
+
+    def __contains__(self, dsrc_id):
+        return dsrc_id in self.dsrcs
+
+    def remove(self, dsrc_id):
+        del self.dsrcs[dsrc_id]
+
     def clear(self):
-        super().clear()
+        print('Clearing data source cache.')
+        self.dsrcs.clear()
         self.json = {}
+
+    def refresh(self):
+        self.clear()
+        self.load_all()
+
+    def is_loaded(self):
+        """
+        We are assuming we never have a repo of size 0!
+        """
+        return len(self.dsrcs) > 0
 
     def insert(self, jdata):
         """
@@ -89,7 +110,7 @@ class DataSources(repo.Repo):
         new_dsrc = dsrc_factory(jdata)
         if not new_dsrc:
             return None
-        super().insert(dsrc_id, new_dsrc)
+        self.dsrcs[dsrc_id] = new_dsrc
         if API_SUBSET in jdata:
             for subset in jdata[API_SUBSET]:
                 if jdata[API_SUBSET][subset]:
@@ -101,15 +122,15 @@ class DataSources(repo.Repo):
             self.subsets[subset] = []
         self.subsets[subset].append(dsrc_id)
 
-    def load_one(self, doc_id):
-        data_src = fetch_API(doc_id)
+    def load_one(self, dsrc_id):
+        data_src = fetch_API(dsrc_id)
         if data_src:
             return self.insert(data_src)
         else:
             return None
 
     def load_all(self):
-        print(f'{repo.LOAD_MSG} data sources')
+        print('Loading data sources')
         data_src_dicts = aqry.fetch_dict()
         for dsrc_id in data_src_dicts:
             try:
@@ -126,6 +147,9 @@ class DataSources(repo.Repo):
                 if dsrc_id not in self.subsets[subset]:
                     del ret[dsrc_id]
             return ret
+
+    def fetch_by_code(self, dsrc_id):
+        return self.dsrcs.get(dsrc_id, None)
 
     def to_json(self):
         return self.json
@@ -177,7 +201,7 @@ def load_if_needed():
 def get_ds_freq(dsrc_id: str) -> dict:
     load_if_needed()
     if dsrc_id in data_srcs:
-        return data_srcs.get_doc(dsrc_id).get_freq()
+        return data_srcs.fetch_by_code(dsrc_id).get_freq()
     else:
         return None
 
@@ -185,7 +209,7 @@ def get_ds_freq(dsrc_id: str) -> dict:
 def get_ds_start_date(dsrc_id: str) -> dict:
     load_if_needed()
     if dsrc_id in data_srcs:
-        return data_srcs.get_doc(dsrc_id).get_start_date()
+        return data_srcs.fetch_by_code(dsrc_id).get_start_date()
     else:
         return None
 
@@ -193,41 +217,41 @@ def get_ds_start_date(dsrc_id: str) -> dict:
 def get_ds_end_date(dsrc_id: str) -> dict:
     load_if_needed()
     if dsrc_id in data_srcs:
-        return data_srcs.get_doc(dsrc_id).get_end_date()
+        return data_srcs.fetch_by_code(dsrc_id).get_end_date()
     else:
         return None
 
 
-def get_data_source(api_id: str) -> dict:
+def get_data_source(dsrc_id: str) -> dict:
     load_if_needed()
-    if api_id in data_srcs:
-        ret = data_srcs.get_doc(api_id)
+    if dsrc_id in data_srcs:
+        ret = data_srcs.fetch_by_code(dsrc_id)
         return ret
     else:
         # This branch must attempt a fetch from the db.
         # The data source may have been added since the repo was loaded!
-        return load_data_source(api_id)
+        return load_data_source(dsrc_id)
 
 
-def get_data_source_json(api_id: str) -> dict:
-    ds = get_data_source(api_id)
+def get_data_source_json(dsrc_id: str) -> dict:
+    ds = get_data_source(dsrc_id)
     if not ds:
         return None
     else:
         return ds.to_json()
 
 
-def get_data_source_data(api_id: str, data_src=None) -> dict:
+def get_data_source_data(dsrc_id: str, data_src=None) -> dict:
     load_if_needed()
     if not data_src:
-        data_src = get_data_source(api_id)
+        data_src = get_data_source(dsrc_id)
     if not data_src:
         return None
     else:
         data = data_src.get_data()
         error = not data
         if not data_src.is_temp_data():
-            astats.update_stats_for_api(api_id, error=error)
+            astats.update_stats_for_api(dsrc_id, error=error)
         return data
 
 
