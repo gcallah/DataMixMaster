@@ -4,6 +4,7 @@ Provides some project-wide constants.
 """
 
 SUCCESS = 0
+ERROR = -1
 
 DB_ID_LEN = 24
 

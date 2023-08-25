@@ -5,6 +5,7 @@ from common.api_consts import (
 )
 
 import common.log as lg
+from common.constants import ERROR, SUCCESS
 
 import api_data.api_query as aqry
 from api_data.api_query import fetch_API
@@ -82,7 +83,11 @@ class DataSources():
         return dsrc_id in self.dsrcs
 
     def remove(self, dsrc_id):
-        del self.dsrcs[dsrc_id]
+        try:
+            del self.dsrcs[dsrc_id]
+            return SUCCESS
+        except KeyError:
+            return ERROR
 
     def clear(self):
         print('Clearing data source cache.')
@@ -176,10 +181,16 @@ def repos_are_loaded():
         return data_srcs.is_loaded()
 
 
-def add_data_source(jdata):
+def delete(dsrc_id):
+    if repos_are_loaded():
+        return data_srcs.remove(dsrc_id)
+    return ERROR
+
+
+def add(jdata):
     """
     Adds a data source with no connection to the db.
-    (For a user file, for instance.)
+    (For a user file, for instance, or for testing.)
     """
     load_if_needed()
     return data_srcs.insert(jdata)

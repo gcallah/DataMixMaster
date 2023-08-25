@@ -4,7 +4,7 @@ import pytest
 import datasource.sources.fred_source as fsrc
 
 
-@patch('api_data.cat_query.cat_exists', return_value=True)
+@patch('api_data.cat_query.exists', return_value=True)
 def test_good_fsrc_init(mock_cat_exists):
     new_fs = fsrc.FredSource(fsrc.GOOD_FRED_JSON)
     assert isinstance(new_fs, fsrc.FredSource)

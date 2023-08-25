@@ -12,7 +12,7 @@ from common.constants import START_DATE, END_DATE
 
 import api_data.utils.api_summary as apisum
 
-import datasource.data_repos.data_source_repo as dsrc_repo
+import datasource.api_query as aqry
 
 from api_server.consts import (
     API_DATA,
@@ -47,7 +47,7 @@ class APIs(Resource):
         or filtered by `SUBSET` if present.
         """
         args = acmn.get_args_from_req(request)
-        return dsrc_repo.get_data_sources(subset=args.get(SUBSET))
+        return aqry.get_data_sources(subset=args.get(SUBSET))
 
 
 @api.route(f'/{LIST}')
@@ -73,7 +73,7 @@ class APIInfo(Resource):
         """
         Fetch our info about a data source.
         """
-        data_src_json = dsrc_repo.get_data_source_json(api_id)
+        data_src_json = aqry.get_data_source_json(api_id)
         if data_src_json:
             return {"API info": data_src_json}
         else:
@@ -98,12 +98,12 @@ class APIDates(Resource):
         if not dsrc_ids:
             raise wz.BadRequest('No API IDs in date range request.')
         for dsrc_id in dsrc_ids.split(','):
-            start_date = dsrc_repo.get_ds_start_date(dsrc_id)
+            start_date = aqry.get_ds_start_date(dsrc_id)
             if start_date is None:
                 continue
             if earliest_start is None or start_date < earliest_start:
                 earliest_start = start_date
-            end_date = dsrc_repo.get_ds_end_date(dsrc_id)
+            end_date = aqry.get_ds_end_date(dsrc_id)
             if end_date is None:
                 continue
             if latest_end is None or end_date > latest_end:
@@ -122,7 +122,7 @@ class APIData(Resource):
         """
         Fetches data from api_id with no processing.
         """
-        data = dsrc_repo.get_data_source_data(api_id)
+        data = aqry.get_data_source_data(api_id)
         if not data:
             raise wz.NotFound(f'No data for {api_id=}')
         return {"API data": data}

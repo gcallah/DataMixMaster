@@ -278,7 +278,7 @@ class DataSource(RepoObj):
         if not isinstance(flds[NAME], str):
             raise TypeError('Source name must be a string; '
                             + 'is {type(flds[NAME])=}')
-        if not cat_qry.cat_exists(flds[CAT_CODE]):
+        if not cat_qry.exists(flds[CAT_CODE]):
             raise ValueError(f'Bad {flds[CAT_CODE]=}')
         if DTYPE in flds:
             if not dtyp.is_valid_dtype(flds[DTYPE]):
@@ -306,7 +306,7 @@ class DataSource(RepoObj):
                 raise TypeError(f'Bad type for cite: {type(flds[CITE])=}')
         if COUNTRY in flds and flds[COUNTRY]:
             # we will allow blank a country field for now!
-            if not cqry.country_exists(flds[COUNTRY]):
+            if not cqry.exists(flds[COUNTRY]):
                 raise ValueError(f'Bad value for country: {flds[COUNTRY]=}')
 
     def _defaults(self, flds):

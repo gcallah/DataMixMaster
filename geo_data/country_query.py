@@ -72,9 +72,16 @@ def get_choices() -> dict:
     return deepcopy(choices)
 
 
-def country_exists(code: str) -> bool:
+def exists(code: str) -> bool:
     choices = get_choices()
     return code in choices
+
+
+def country_exists(code: str) -> bool:
+    """
+    For backwards compatibility.
+    """
+    return exists(code)
 
 
 """

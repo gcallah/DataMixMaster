@@ -9,8 +9,8 @@ import datasource.data_source as dsrc
 import datasource.sources.wbank_source as wsrc
 
 
-@patch('api_data.cat_query.cat_exists', return_value=True)
-@patch('geo_data.country_query.country_exists', return_value=True)
+@patch('api_data.cat_query.exists', return_value=True)
+@patch('geo_data.country_query.exists', return_value=True)
 def test_good_wsrc_init(mock_cat_exists, mock_country_exist):
     new_ws = wsrc.WBankSource(wsrc.good_wsrc_json)
     assert isinstance(new_ws, wsrc.WBankSource)

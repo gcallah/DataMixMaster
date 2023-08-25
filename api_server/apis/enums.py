@@ -13,7 +13,7 @@ import data.freq as frq
 
 import datasource.missing_data as md
 import datasource.primary_key as pk
-import datasource.data_repos.data_source_repo as dsrc_repo
+import datasource.api_query as aqry
 
 from api_server.consts import (
     API_IDS,
@@ -102,7 +102,7 @@ class FreqMap(Resource):
         if API_IDS in args:
             seen_freqs = []
             for dsrc_id in args[API_IDS].split(','):
-                freq_id = dsrc_repo.get_ds_freq(dsrc_id)
+                freq_id = aqry.get_ds_freq(dsrc_id)
                 seen_freqs.append(freq_id)
             to_del = []
             for freq_id in choices:

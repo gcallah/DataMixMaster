@@ -28,7 +28,7 @@ import data.reports as rpts
 import data.servers as svr
 import user_data.users as usr
 
-import datasource.data_repos.data_source_repo as dsrc_repo
+import datasource.api_query as aqry
 import datasource.missing_data as md
 
 from hmda.state_query import TEST_LOANS
@@ -400,7 +400,7 @@ def test_freqs_map_w_1_freq():
     resp_json = (
         TEST_CLIENT.get(f'{STYPE_MAP_EP}?api_ids=NO_MATTER').get_json())
     for freq in resp_json[ep.STYPE_MAP]:
-        assert freq == dsrc_repo.get_ds_freq(TEST_DS1_FREQ)
+        assert freq == aqry.get_ds_freq(TEST_DS1_FREQ)
 
 
 @pytest.mark.skip('Must mock return; it is too slow.')
@@ -412,7 +412,7 @@ def test_freqs_map_w_many_freqs():
     ds_id_str = ''
     correct_freqs = []
     for ds_id in DS_IDS:
-        correct_freqs.append(dsrc_repo.get_ds_freq(ds_id))
+        correct_freqs.append(aqry.get_ds_freq(ds_id))
         ds_id_str += f'{ds_id},'
 
     resp_json = (
@@ -447,7 +447,7 @@ def test_api_not_found():
     assert result.status_code != OK
 
 
-@patch('datasource.data_repos.data_source_repo.get_data_source_data',
+@patch('datasource.api_query.get_data_source_data',
        return_value='Some data')
 def test_get_api_data(mock_get_data_source_data):
     """
@@ -457,7 +457,7 @@ def test_get_api_data(mock_get_data_source_data):
     assert resp.status_code == OK
 
 
-@patch('datasource.data_repos.data_source_repo.get_data_source_data',
+@patch('datasource.api_query.get_data_source_data',
        return_value=None)
 def test_get_api_data_bad_api(mock_get_data_source_data):
     """
@@ -468,7 +468,7 @@ def test_get_api_data_bad_api(mock_get_data_source_data):
     assert resp.status_code == NOT_FOUND
 
 
-@patch('datasource.data_repos.data_source_repo.get_data_source_json',
+@patch('datasource.api_query.get_data_source_json',
        return_value={'Some json': {'fld': 1}})
 def test_get_api_info(mock_get_data_source_json):
     """
@@ -478,7 +478,7 @@ def test_get_api_info(mock_get_data_source_json):
     assert resp.status_code == OK
 
 
-@patch('datasource.data_repos.data_source_repo.get_data_source_json',
+@patch('datasource.api_query.get_data_source_json',
        return_value=None)
 def test_get_api_info_no_such_api(mock_get_data_source_json):
     """

@@ -39,11 +39,15 @@ class NceiSource(cusrc.CsvUrlSource):
 
 bad_ncei_json = dsrc.GOOD_DSRC_JSON.copy()
 bad_ncei_json[CREATOR] = NCEI
-# to be good, bad would need to add:
-good_ncei_json = bad_ncei_json.copy()
-good_ncei_json[URL] = 'http://some.fake.url'
-good_ncei_json[PK_NM] = 'Year'
-good_ncei_json[PK_FMT] = '%Y'
+
+
+def get_good_json():
+    good_json = deepcopy(bad_ncei_json)
+    # to be good, bad needs to add:
+    good_json[URL] = 'https://some.fake.url/'
+    good_json[PK_NM] = 'Year'
+    good_json[PK_FMT] = '%Y'
+    return good_json
 
 
 NCEI_FORM = deepcopy(cusrc.CSVURL_FORM)
@@ -58,7 +62,7 @@ def get_form_flds() -> list:
 
 
 def main():
-    new_nsrc = NceiSource(good_ncei_json)
+    new_nsrc = NceiSource(get_good_json())
     print(new_nsrc)
 
 

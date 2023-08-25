@@ -66,13 +66,19 @@ def fetch_by_code(code: str):
     cat_dict = fetch_dict()
     return cat_dict.get(code)
 
-
-def cat_exists(code: str):
+def exists(code: str):
     """
     Is a category with this code already in the category DB?
     Returns True if so, else False.
     """
     return fetch_by_code(code) is not None
+
+
+def cat_exists(code: str):
+    """
+    For backwards compatibility.
+    """
+    return exists(code) is not None
 
 
 def clear_cache():
