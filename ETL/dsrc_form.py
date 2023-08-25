@@ -20,6 +20,7 @@ DSRC_FORM_FLDS = [
         ff.FLD_NM: 'text',
         ff.QSTN: 'Search for text in name or description',
         ff.OPT: True,
+        ff.DEFAULT: '',
     },
     {
         ff.FLD_NM: CAT_CODE,
