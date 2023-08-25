@@ -1,7 +1,7 @@
 
 
 from common.api_consts import (
-    API_ID, API_SUBSET, CAT_CODE, CREATOR
+    API_ID, API_SUBSET, CREATOR
 )
 
 import common.log as lg
@@ -61,14 +61,13 @@ def dsrc_factory(api_info: dict) -> dsrc.DataSource:
 
 class DataSources(repo.Repo):
     """
-    We will maintain 3 "indices" here: API_ID, cat_code, and subset.
+    We will maintain 2 "indices" here: API_ID and subset.
     That will make querying based on any of these O(1).
     We will also preserve the JSON verion of each ID, for speedy return.
     """
     def __init__(self):
         super().__init__()
         self.json = {}
-        self.cats = {}
         self.subsets = {}
         self.load_all()
 
@@ -91,39 +90,16 @@ class DataSources(repo.Repo):
         if not new_dsrc:
             return None
         super().insert(dsrc_id, new_dsrc)
-        if CAT_CODE in jdata:
-            self._add_dsrc_to_cat(jdata[CAT_CODE], dsrc_id)
         if API_SUBSET in jdata:
             for subset in jdata[API_SUBSET]:
                 if jdata[API_SUBSET][subset]:
                     self._add_dsrc_to_subset(subset, dsrc_id)
         return new_dsrc
 
-    def _add_dsrc_to_cat(self, cat_code, dsrc_id):
-        if cat_code not in self.cats:
-            self.cats[cat_code] = []
-        self.cats[cat_code].append(dsrc_id)
-
     def _add_dsrc_to_subset(self, subset, dsrc_id):
         if subset not in self.subsets:
             self.subsets[subset] = []
         self.subsets[subset].append(dsrc_id)
-
-    def find(self, cat_code=None, subset=None):
-        if cat_code is None and subset is None:
-            return self.json
-        else:
-            ret = self.json.copy()
-            for dsrc_id in self.json:
-                if cat_code is not None:
-                    if cat_code not in self.cats \
-                       or dsrc_id not in self.cats[cat_code]:
-                        del ret[dsrc_id]
-                if subset is not None:
-                    if subset not in self.subsets \
-                       or dsrc_id not in self.subsets[subset]:
-                        del ret[dsrc_id]
-            return ret
 
     def load_one(self, doc_id):
         data_src = fetch_API(doc_id)
@@ -140,6 +116,16 @@ class DataSources(repo.Repo):
                 self.insert(data_src_dicts[dsrc_id])
             except Exception as e:
                 lg.log_error(f'Error loading {dsrc_id}: {e}')
+
+    def get_subset(self, subset):
+        if subset not in self.subsets:
+            return {}
+        else:
+            ret = self.json.copy()
+            for dsrc_id in self.json:
+                if dsrc_id not in self.subsets[subset]:
+                    del ret[dsrc_id]
+            return ret
 
     def to_json(self):
         return self.json
@@ -245,9 +231,12 @@ def get_data_source_data(api_id: str, data_src=None) -> dict:
         return data
 
 
-def get_data_sources(cat_code=None, subset=None):
+def get_data_sources(subset=None):
     load_if_needed()
-    return data_srcs.find(cat_code, subset)
+    if subset is None:
+        return data_srcs.to_json()
+    else:
+        return data_srcs.get_subset(subset)
 
 
 def refresh_all():

@@ -25,8 +25,6 @@ TEST_DSRC[CAT_CODE] = 'ANY_CODE'
 TEST_CAT_CODE = 'ANY_CODE'
 TEST_API_ID = dsrc.TEST_API_ID
 BAD_API_ID = 'Surely this is not an API id'
-CAT_CODE_NOT_IN_REPO = 'COMPU'
-BAD_CAT_CODE = 'Not a real cat code!'
 SUBSET_NOT_IN_REPO = 'Not a real subset!'
 
 
@@ -149,22 +147,6 @@ def test_ds_get_data_source(new_repo_w_one_dsrc):
 def test_ds_load_one(mock_cat_exists, new_repo_w_no_dsrc, temp_api):
     ret = new_repo_w_no_dsrc.load_one(TEST_API_ID)
     assert ret is not None
-
-
-def test_ds_find(new_repo_w_one_dsrc):
-    ret = new_repo_w_one_dsrc.find(cat_code=TEST_CAT_CODE)
-    assert len(ret) > 0
-
-
-@pytest.mark.skip('Have to figure out how to mock this properly.')
-def test_ds_find_cat_code_not_there(new_repo_w_one_dsrc):
-    ret = new_repo_w_one_dsrc.find(cat_code=CAT_CODE_NOT_IN_REPO)
-    assert len(ret) == 0
-
-
-def test_ds_find_subset_not_there(new_repo_w_one_dsrc):
-    ret = new_repo_w_one_dsrc.find(subset=SUBSET_NOT_IN_REPO)
-    assert len(ret) == 0
 
 
 def test_ds_get_good_json(new_repo_w_one_dsrc):
