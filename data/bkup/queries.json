@@ -1096,3 +1096,15 @@
 {"_id":{"$oid":"64e20902231bc48dd6995d10"},"query":{"api_ids":"RIFSPPAAAD30NB,SOFR30DAYAVG","freq":"1D","sort":"asc","missing-data":"REMOVE"},"date":"2023-08-20"}
 {"_id":{"$oid":"64e2092325a88b9f30995d0e"},"query":{"freq":"1D","sort":"asc","missing-data":"REMOVE"},"date":"2023-08-20"}
 {"_id":{"$oid":"64e2092f231bc48dd6995d11"},"query":{"api_ids":"RIFSPPAAAD30NB","freq":"1D","sort":"asc","missing-data":"REMOVE"},"date":"2023-08-20"}
+{"_id":{"$oid":"64e23e2725a88b9f30995d0f"},"query":{"api_ids":"SOFR30DAYAVG,IntrinioMMM","freq":"1D","sort":"asc","missing-data":"REMOVE"},"date":"2023-08-20"}
+{"_id":{"$oid":"64e3671366b89c025cd0bace"},"query":{"api_ids":"199,201"},"date":"2023-08-21"}
+{"_id":{"$oid":"64e367a3a784628b61fdc5a2"},"query":{"api_ids":"199,201"},"date":"2023-08-21"}
+{"_id":{"$oid":"64e3bbdb4d0ea50283d85374"},"query":{"api_ids":"199,201"},"date":"2023-08-21"}
+{"_id":{"$oid":"64e3bc80afbc7e1ee4f3f163"},"query":{"api_ids":"199,201"},"date":"2023-08-21"}
+{"_id":{"$oid":"64e5910dadc5ad3a6a0276f7"},"query":{"api_ids":"201","freq":"1Y","sort":"asc","missing-data":"REMOVE"},"date":"2023-08-23"}
+{"_id":{"$oid":"64e61e369049e47e5b25254f"},"query":{"api_ids":"SOFR30DAYAVG,RIFSPPAAAD30NB","freq":"1D","missing-data":"REMOVE"},"date":"2023-08-23"}
+{"_id":{"$oid":"64e8222e7a7e1db0934103fb"},"query":{"api_ids":"21,RIFSPPAAAD90NB","freq":"1M","missing-data":"REMOVE"},"date":"2023-08-25"}
+{"_id":{"$oid":"64e823cdac2e6ee3b3526578"},"query":{"api_ids":"AFG.EG.ELC.ACCS.ZS,AFG.NY.ADJ.DMIN.GN.ZS","freq":"1Y","sort":"asc","missing-data":"REMOVE"},"date":"2023-08-25"}
+{"_id":{"$oid":"64e82b042d38fcf96d3c8032"},"query":{"api_ids":"AFG.EG.ELC.ACCS.ZS,AFG.NY.ADJ.DMIN.GN.ZS","freq":"1Y","missing-data":"REMOVE"},"date":"2023-08-25"}
+{"_id":{"$oid":"64e82c1fc49911e8b7ac06c6"},"query":{"api_ids":"ALHVAC,ALHOWN,ALICLAIMS","freq":"1Y","missing-data":"REMOVE"},"date":"2023-08-25"}
+{"_id":{"$oid":"64e90c5ec49911e8b7ac06c9"},"query":{"api_ids":"ALUR,LASST010000000000004","freq":"1M","missing-data":"REMOVE"},"date":"2023-08-25"}
