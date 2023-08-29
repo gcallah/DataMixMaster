@@ -4,6 +4,8 @@ This is our interface to our categories data.
 from copy import deepcopy
 
 import common.api_consts as apic
+
+import data.query as qry
 import data.db_connect as dbc
 
 SUCCESS = 0
@@ -14,6 +16,8 @@ CAT_COLLECT = 'categories'
 CAT_CODE = apic.CAT_CODE
 CAT_NM = 'cat_name'
 
+# now that we have modified our tests to be able to run against
+# an empty DB, we should gradually eliminate A_KNOWN_CAT_CODE.
 A_KNOWN_CAT_CODE = 'MACRO'
 
 cat_list = None
@@ -34,24 +38,19 @@ def fetch_list():
 
 def fetch_dict():
     """
-    Sometimes it is more convenient to have a dictionary
-    than a list!
+    Sometimes it is more convenient to have a dictionary than a list!
     """
     global cat_dict
     if not cat_dict:
-        cat_list = fetch_list()
-        cat_dict = {}
-        for cat in cat_list:
-            cat_dict[cat[CAT_CODE]] = cat[CAT_NM]
+        cat_dict = qry.list_to_dict(CAT_CODE, fetch_list())
     return deepcopy(cat_dict)
 
 
 def get_choices():
     """
-    Here the choices just ARE the dict.
-    Although this will change soon with factors!
+    For pick lists.
     """
-    return fetch_dict()
+    return qry.get_choices(fetch_list(), CAT_CODE, CAT_NM)
 
 
 def fetch_by_code(code: str):
@@ -75,7 +74,7 @@ def cat_exists(code: str):
     """
     For backwards compatibility.
     """
-    return exists(code) is not None
+    return exists(code)
 
 
 def clear_cache():
