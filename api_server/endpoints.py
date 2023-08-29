@@ -91,6 +91,7 @@ from api_server.apis import (  # noqa F401
     DSRC_FIELDS,
     DOMAINS,
     EMAIL,
+    FACTS,
     FIRST_NAME,
     IS_VALID_ED,
     KEY_TYPES,
@@ -180,6 +181,7 @@ IS_VALID_ED_W_NS = f'/{REPORT}/{IS_VALID_ED}'
 
 # Enums
 CATS_W_NS = f'/{ENUMS}/{CATS}'
+FACTS_W_NS = f'/{ENUMS}/{FACTS}'
 MISSING_DATA_W_NS = f'/{ENUMS}/{MDATA_EP}'
 KEY_TYPES_W_NS = f'/{ENUMS}/{KEY_TYPES}'
 STYPES_W_NS = f'/{ENUMS}/{STYPES}'
@@ -277,6 +279,7 @@ ENDPOINTS_MAP = {
     'DataSourceForm': DSRC_FORM_W_NS,
     'DateRange': DATE_RANGE_W_NS,
     'DeleteReport': DELETE_RPT_W_NS,
+    'Factors': FACTS_W_NS,
     'HMDAAggrFields': HMDA_AGGR_FIELDS_W_NS,
     'HMDAAggrForm': HMDA_AGGR_FORM_W_NS,
     'HMDAAggrQuery': HMDA_AGGR_LIST_W_NS,

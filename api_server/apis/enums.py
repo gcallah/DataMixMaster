@@ -7,6 +7,7 @@ from flask_restx import Namespace, Resource
 import common.api_common as acmn
 
 import api_data.cat_query as cqry
+import api_data.factor_query as fqry
 
 import data.domain as dom
 import data.freq as frq
@@ -26,6 +27,7 @@ from api_server.consts import (
 
 CATS = 'Categories'
 DOMAINS = 'Domains'
+FACTS = 'Factors'
 KEY_TYPES = 'KeyTypes'
 MDATA_EP = 'MissingData'
 
@@ -65,9 +67,35 @@ class CatRefresh(Resource):
     """
     def put(self):
         """
-        Refreshes the cache: must re-write.
+        Clears the cache.
+        The next access will re-populate it.
         """
-        pass
+        cqry.clear_cache()
+
+
+@api.route(f'/{FACTS}/{MAP}')
+class FactMap(Resource):
+    """
+    This endpoint returns all data source factors, mapped by code.
+    """
+    def get(self):
+        """
+        Returns our data source factors as a dictionary suitable for a
+        dropdown.
+        """
+        return fqry.get_choices()
+
+
+@api.route(f'/{FACTS}/{LIST}')
+class FactList(Resource):
+    """
+    This endpoint lists all data source factors.
+    """
+    def get(self):
+        """
+        Returns our data source factors as a list.
+        """
+        return {"Factors": fqry.fetch_list()}
 
 
 @api.route(f'/{STYPES}/{LIST}')

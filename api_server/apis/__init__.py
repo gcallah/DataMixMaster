@@ -31,6 +31,7 @@ from api_server.apis.dsrcs import (  # noqa F401
 from api_server.apis.enums import (  # noqa F401
     CATS,
     DOMAINS,
+    FACTS,
     KEY_TYPES,
     KEYTYPE_MAP,
     MDATA_EP,

@@ -423,6 +423,7 @@ def test_freqs_map_w_many_freqs():
 Enum endpoints.
 """
 
+
 TEST_CATS = [
     {'cat_code': 'AGRIC', 'cat_name': 'Agriculture'},
     {'cat_code': 'POLLU', 'cat_name': 'Air and Water Pollution'},
@@ -439,6 +440,23 @@ def test_cat_map(mock_cats):
     assert isinstance(cats, dict)
     for cat in cats:
         assert isinstance(cats[cat], str)
+
+
+TEST_FACTS = [
+    {'code': 'MISC', 'name': 'Miscellaneous'},
+    {'code': 'LEGA', 'name': 'Legal'},
+    {'code': 'ENVI', 'name': 'Environment'},
+]
+
+
+@patch('api_data.factor_query.fetch_list', return_value=TEST_FACTS)
+def test_fact_map(mock_facts):
+    resp = TEST_CLIENT.get(f'{ep.FACTS_W_NS}/{ep.MAP}')
+    assert resp.status_code == OK
+    facts = resp.get_json()
+    assert isinstance(facts, dict)
+    for fact in facts:
+        assert isinstance(facts[fact], str)
 
 
 """
@@ -483,7 +501,6 @@ def test_get_api_data_bad_api(mock_get_data_source_data):
     Test that we get the right error back fetching a 'bad' data source.
     """
     resp = TEST_CLIENT.get(f'{ep.API_DATA}/{ep.DATA}/BadAPI')
-    print(f'{resp =}')
     assert resp.status_code == NOT_FOUND
 
 
@@ -542,7 +559,6 @@ Data source endpoints.
 
 
 def test_dsrc_fields():
-    print(f'{ep.DSRC_FIELDS_W_NS}')
     resp = TEST_CLIENT.get(f'{ep.DSRC_FIELDS_W_NS}')
     assert resp.status_code == OK
     resp_json = resp.get_json()
