@@ -379,8 +379,7 @@ def test_servers_map():
 
 
 STYPE_MAP_EP = f'{ep.STYPES_W_NS}/{ep.MAP}'
-# we need a good test db with known values in it, but for
-# now, we can use these:
+# Tests should not assume values are in DB!
 YEARLY_DS = KOUKOU_API
 MONTHLY_DS = '138'
 QUARTERLY_DS = 'GFDEGDQ188S'
@@ -414,7 +413,6 @@ def test_freqs_map_w_many_freqs():
     for ds_id in DS_IDS:
         correct_freqs.append(aqry.get_ds_freq(ds_id))
         ds_id_str += f'{ds_id},'
-
     resp_json = (
         TEST_CLIENT.get(f'{STYPE_MAP_EP}?api_ids={ds_id_str}').get_json())
     for freq in resp_json[ep.STYPE_MAP]:
@@ -422,7 +420,29 @@ def test_freqs_map_w_many_freqs():
 
 
 """
-API endpoints.
+Enum endpoints.
+"""
+
+TEST_CATS = [
+    {'cat_code': 'AGRIC', 'cat_name': 'Agriculture'},
+    {'cat_code': 'POLLU', 'cat_name': 'Air and Water Pollution'},
+    {'cat_code': 'AIRTR', 'cat_name': 'Airline Industry'},
+    {'cat_code': 'AUTOM', 'cat_name': 'Automotive Industry'},
+    {'cat_code': 'CYCLE', 'cat_name': 'Business Cycle'},
+]
+
+
+@patch('api_data.cat_query.fetch_list', return_value=TEST_CATS)
+def test_cat_map(mock_cats):
+    resp = TEST_CLIENT.get(ep.CATS_W_NS)
+    cats = resp.get_json()
+    assert isinstance(cats, dict)
+    for cat in cats:
+        assert isinstance(cats[cat], str)
+
+
+"""
+External API endpoints.
 """
 
 
@@ -447,8 +467,7 @@ def test_api_not_found():
     assert result.status_code != OK
 
 
-@patch('datasource.api_query.get_data_source_data',
-       return_value='Some data')
+@patch('datasource.api_query.get_data_source_data', return_value='Some data')
 def test_get_api_data(mock_get_data_source_data):
     """
     Test that we can fetch the "raw" data from a data source.
@@ -568,8 +587,8 @@ def test_replace_recips_invalid_user(mock_replace_rpt_recips):
     assert resp.status_code == NOT_ACCEPTABLE
 
 
-@patch('user_data.users.get_rpt_recips', return_value=['user1@dmm.com',
-                                                  'user2@dmm.com'])
+@patch('user_data.users.get_rpt_recips',
+       return_value=['user1@dmm.com', 'user2@dmm.com'])
 def test_list_recips(mock_get_rpt_recips):
     """
     Tests listing a user's mailing list.

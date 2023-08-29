@@ -43,7 +43,7 @@ class CatMap(Resource):
         """
         Returns our data source categories as a dictionary.
         """
-        return cqry.fetch_dict()
+        return cqry.get_choices()
 
 
 @api.route(f'/{CATS}/{LIST}')

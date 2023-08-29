@@ -114,3 +114,12 @@ def delete(code: str):
         dbc.del_one(db_nm, CAT_COLLECT, {CAT_CODE: code})
         clear_cache()
         return SUCCESS
+
+
+def main():
+    print(f'{get_choices()=}')
+    print(f'{fetch_list()=}')
+
+
+if __name__ == '__main__':
+    main()
