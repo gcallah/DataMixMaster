@@ -3,13 +3,17 @@ This file contains some common MongoDB code.
 """
 import os
 import json
+
 import pymongo as pm
+from pymongo.server_api import ServerApi
+
 from bson.objectid import ObjectId
+import bson.json_util as bsutil
+
+from common.constants import OBJ_ID_NM
 import common.env_utils as envu
 import common.log as lg
 import common.time_fmts as tfmt
-from pymongo.server_api import ServerApi
-import bson.json_util as bsutil
 
 
 # all of these will eventually be put in the env:
@@ -242,7 +246,7 @@ def _asmbl_sort_cond(sort=NO_SORT, sort_fld='_id'):
     return sort_cond
 
 
-def fetch_all(db_nm, collect_nm, sort=NO_SORT, sort_fld='_id',
+def fetch_all(db_nm, collect_nm, sort=NO_SORT, sort_fld=OBJ_ID_NM,
               no_id=False):
     """
     Returns all docs from a collection.

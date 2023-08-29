@@ -68,9 +68,9 @@ def test_create_dup_cat(temp_cat):
     assert cqry.add(TEST_CAT_CODE, TEST_CAT_NM) == cqry.CAT_EXISTS
 
 
-def test_cat_exists(temp_cat):
+def test_exists(temp_cat):
     """
     Test whether we can tell that a category exists or not.
     """
-    assert cqry.cat_exists(TEST_CAT_CODE)
-    assert not cqry.cat_exists(GARBAGE_CAT)
+    assert cqry.exists(TEST_CAT_CODE)
+    assert not cqry.exists(GARBAGE_CAT)

@@ -4,6 +4,8 @@ be shared amongst multiple modules.
 """
 from common.constants import (  # noqa F401
     END_DATE,
+    NAME,
+    OBJ_ID_NM,
     START_DATE,
 )
 
@@ -43,9 +45,7 @@ GEOGRAPHIC = 'geographic'
 HDR_LINE_NO = 'header_line_no'
 KEY_TYPE = 'key_type'
 LINK = 'link'
-NAME = 'name'
 MULTI_COL_DATE = 'MULTI_COL'
-OBJ_ID_NM = '_id'
 PARAMS = 'params'
 PASS_PHRASE = 'pass_phrase'
 PK_NM = 'pk_nm'

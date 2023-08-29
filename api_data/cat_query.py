@@ -20,11 +20,6 @@ cat_list = None
 cat_dict = None
 
 
-def cat_as_dict(cat):
-    return {CAT_CODE: cat[CAT_CODE],
-            CAT_NM: cat[CAT_NM]}
-
-
 def fetch_list():
     """
     Fetch all categories: returns a list.
@@ -54,6 +49,7 @@ def fetch_dict():
 def get_choices():
     """
     Here the choices just ARE the dict.
+    Although this will change soon with factors!
     """
     return fetch_dict()
 
@@ -65,6 +61,7 @@ def fetch_by_code(code: str):
     """
     cat_dict = fetch_dict()
     return cat_dict.get(code)
+
 
 def exists(code: str):
     """
@@ -96,7 +93,7 @@ def add(code: str, nm: str):
     Otherwise, return SUCCESS
     """
     db_nm = dbc.setup_connection(dbc.API_DB)
-    if cat_exists(code):
+    if exists(code):
         return CAT_EXISTS
     else:
         ret = dbc.insert_doc(db_nm, CAT_COLLECT, {CAT_CODE: code, CAT_NM: nm})
@@ -112,7 +109,7 @@ def delete(code: str):
     Otherwise, return SUCCESS
     """
     db_nm = dbc.setup_connection(dbc.API_DB)
-    if not cat_exists(code):
+    if not exists(code):
         return CAT_DOESNT_EXIST
     else:
         dbc.del_one(db_nm, CAT_COLLECT, {CAT_CODE: code})

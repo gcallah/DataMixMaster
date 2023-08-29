@@ -16,7 +16,7 @@ then
     exit 1
 fi
 
-declare -a APICollections=("categories" "APIs" "api_stats" "queries" "reports" "report_destinations")
+declare -a APICollections=("categories" "factors" "APIs" "api_stats" "queries" "reports" "report_destinations")
 declare -a GeoCollections=("UNCountries" "USStates" "USCounties" "MSAs" "USDivisions" "USRegions" "UNRegions" "UNSubRegions")
 declare -a HMDACollections=("ami aggregates AL")
 declare -a TimeSeriesCollections=("time_series")
