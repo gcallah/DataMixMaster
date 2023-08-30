@@ -92,6 +92,7 @@ from api_server.apis import (  # noqa F401
     DOMAINS,
     EMAIL,
     FACTS,
+    FACTORS,
     FIRST_NAME,
     IS_VALID_ED,
     KEY_TYPES,

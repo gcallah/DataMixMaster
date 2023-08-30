@@ -459,6 +459,17 @@ def test_fact_map(mock_facts):
         assert isinstance(facts[fact], str)
 
 
+@patch('api_data.factor_query.fetch_list', return_value=TEST_FACTS)
+def test_fact_list(mock_facts):
+    resp = TEST_CLIENT.get(f'{ep.FACTS_W_NS}/{ep.LIST}')
+    assert resp.status_code == OK
+    facts = resp.get_json()
+    flist = facts[ep.FACTORS]
+    assert isinstance(flist, list)
+    for fact in flist:
+        assert isinstance(fact, dict)
+
+
 """
 External API endpoints.
 """

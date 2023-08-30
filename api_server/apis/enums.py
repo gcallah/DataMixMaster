@@ -86,6 +86,9 @@ class FactMap(Resource):
         return fqry.get_choices()
 
 
+FACTORS = 'Factors'
+
+
 @api.route(f'/{FACTS}/{LIST}')
 class FactList(Resource):
     """
@@ -95,7 +98,7 @@ class FactList(Resource):
         """
         Returns our data source factors as a list.
         """
-        return {"Factors": fqry.fetch_list()}
+        return {FACTORS: fqry.fetch_list()}
 
 
 @api.route(f'/{STYPES}/{LIST}')

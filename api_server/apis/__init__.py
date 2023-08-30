@@ -32,6 +32,7 @@ from api_server.apis.enums import (  # noqa F401
     CATS,
     DOMAINS,
     FACTS,
+    FACTORS,
     KEY_TYPES,
     KEYTYPE_MAP,
     MDATA_EP,
