@@ -15,6 +15,7 @@ CAT_DOESNT_EXIST = -2
 CAT_COLLECT = 'categories'
 CAT_CODE = apic.CAT_CODE
 CAT_NM = 'cat_name'
+FACTORS = 'factors'
 
 # now that we have modified our tests to be able to run against
 # an empty DB, we should gradually eliminate A_KNOWN_CAT_CODE.
@@ -22,6 +23,7 @@ A_KNOWN_CAT_CODE = 'MACRO'
 
 cat_list = None
 cat_dict = None
+choices_by_fact = None
 
 
 def fetch_list():
@@ -51,6 +53,24 @@ def get_choices():
     For pick lists.
     """
     return qry.get_choices(fetch_list(), CAT_CODE, CAT_NM)
+
+
+def get_choices_by_fact() -> dict:
+    """
+    This one is a little different than most get_choices, since
+    it is organized by state. So we can't use query.py's get_choices.
+    """
+    global choices_by_fact
+    if not choices_by_fact:
+        choices_by_fact = {}
+        cats = fetch_list()
+        for cat in cats:
+            facts = cat.get(FACTORS, [])
+            for fact in facts:
+                if fact not in choices_by_fact:
+                    choices_by_fact[fact] = {}
+                choices_by_fact[fact][cat[CAT_CODE]] = cat[CAT_NM]
+    return choices_by_fact
 
 
 def fetch_by_code(code: str):
@@ -84,7 +104,7 @@ def clear_cache():
     cat_dict = None
 
 
-def add(code: str, nm: str):
+def add(code: str, nm: str, factors: list):
     """
     Creates a new category.
 
@@ -95,7 +115,10 @@ def add(code: str, nm: str):
     if exists(code):
         return CAT_EXISTS
     else:
-        ret = dbc.insert_doc(db_nm, CAT_COLLECT, {CAT_CODE: code, CAT_NM: nm})
+        ret = dbc.insert_doc(db_nm, CAT_COLLECT,
+                             {CAT_CODE: code,
+                              CAT_NM: nm,
+                              FACTORS: factors})
         clear_cache()
         return ret
 
@@ -117,8 +140,10 @@ def delete(code: str):
 
 
 def main():
-    print(f'{get_choices()=}')
-    print(f'{fetch_list()=}')
+    # print(f'{get_choices_by_fact()=}')
+    # print(f'{get_choices()=}')
+    # print(f'{fetch_list()=}')
+    print(f'{fetch_dict()=}')
 
 
 if __name__ == '__main__':

@@ -24,7 +24,7 @@ DSRC_FORM_FLDS = [
         ff.DEFAULT: '',
     },
     {
-        ff.FLD_NM: 'factor',
+        ff.FLD_NM: 'factor1',
         ff.QSTN: 'Factor',
         ff.CHOICES: fqry.get_choices(),
         ff.SUBFIELDS: [
@@ -33,16 +33,23 @@ DSRC_FORM_FLDS = [
                 ff.QSTN: 'Primary category',
                 ff.OPT: True,
                 ff.DEFAULT: ff.ALL,
-                ff.CHOICES: catqry.get_choices(),
+                ff.CHOICES: catqry.get_choices_by_fact(),
             },
         ],
     },
     {
-        ff.FLD_NM: CAT_CODE2,
-        ff.QSTN: 'Secondary category',
-        ff.OPT: True,
-        ff.DEFAULT: ff.ALL,
-        ff.CHOICES: catqry.get_choices(),
+        ff.FLD_NM: 'factor2',
+        ff.QSTN: 'Factor',
+        ff.CHOICES: fqry.get_choices(),
+        ff.SUBFIELDS: [
+            {
+                ff.FLD_NM: CAT_CODE2,
+                ff.QSTN: 'Secondary category',
+                ff.OPT: True,
+                ff.DEFAULT: ff.ALL,
+                ff.CHOICES: catqry.get_choices_by_fact(),
+            },
+        ],
     },
     {
         ff.FLD_NM: COUNTRY,

@@ -40,7 +40,7 @@ AGGR_FORM_FLDS = [
         ff.MULTI: True,  # user can pick more than one field!
         ff.OPT: True,
         ff.PARAM_TYPE: ff.QUERY_STR,
-        ff.DEFAULT: ff.ALL,
+        ff.DEFAULT: ff.NONE,
     },
     {
         ff.FLD_NM: NATIONAL,
