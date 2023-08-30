@@ -11,6 +11,7 @@ from ETL.dsrc_fields import (
 )
 
 import api_data.cat_query as catqry
+import api_data.factor_query as fqry
 
 import geo_data.country_query as ctrqry
 import geo_data.state_query as stqry
@@ -23,11 +24,18 @@ DSRC_FORM_FLDS = [
         ff.DEFAULT: '',
     },
     {
-        ff.FLD_NM: CAT_CODE,
-        ff.QSTN: 'Primary category',
-        ff.OPT: True,
-        ff.DEFAULT: ff.ALL,
-        ff.CHOICES: catqry.get_choices(),
+        ff.FLD_NM: 'factor',
+        ff.QSTN: 'Factor',
+        ff.CHOICES: fqry.get_choices(),
+        ff.SUBFIELDS: [
+            {
+                ff.FLD_NM: CAT_CODE,
+                ff.QSTN: 'Primary category',
+                ff.OPT: True,
+                ff.DEFAULT: ff.ALL,
+                ff.CHOICES: catqry.get_choices(),
+            },
+        ],
     },
     {
         ff.FLD_NM: CAT_CODE2,
