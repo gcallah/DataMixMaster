@@ -190,7 +190,8 @@ def delete(dsrc_id):
 def add(jdata):
     """
     Adds a data source with no connection to the db.
-    (For a user file, for instance, or for testing.)
+    (For a user file, for instance, or for testing,
+     or to add to repo after 'Add a data source'.)
     """
     load_if_needed()
     return data_srcs.insert(jdata)

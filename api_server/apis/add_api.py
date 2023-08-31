@@ -58,17 +58,18 @@ class AddNewDataSource(Resource):
         jdata = request.json
         try:
             new_dsrc = adder.from_dict(source, jdata)
+            print(f'{new_dsrc=}')
         except Exception as err:
             raise wz.NotAcceptable(f'Data source initialization error: {err=}')
-        # to_db should be wrapped into repo code!
         try:
             ret = new_dsrc.to_db(pass_phrase=jdata[PASS_PHRASE],
                                  user=jdata.get(USER, ''))
             if ret is None:
                 raise wz.NotAcceptable(f'Data for {source} was not accepted.')
         except ValueError as e:
+            print('In ValueError')
             raise wz.NotAcceptable(str(e))
-        aqry.add_data_source(new_dsrc.to_json())
+        aqry.add(new_dsrc.to_json())
         return {MESSAGE: 'Data source added!'}
 
 

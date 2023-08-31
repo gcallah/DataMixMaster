@@ -96,6 +96,7 @@ def create_api(api_flds):
         elif api_flds[CAT_CODE2] == api_flds[CAT_CODE]:
             raise ValueError('First category cannot be the same as second.')
     ret = dbc.insert_doc(db_nm, API_COLLECT, api_flds)
+    print(f'In create_api: {ret=}')
     return ret
 
 

@@ -1,5 +1,3 @@
-# Copyright © 2020 API MixMaster LLC. All rights reserved.
-
 """
 This file contains the tests for our app's endpoints.
 """
@@ -930,3 +928,40 @@ def test_invalid_key(a_user_email):
     auth_key = {'Auth-Key': 'invalid_key'}
     resp = TEST_CLIENT.get(ep.VALID_KEY_W_NS, headers=auth_key)
     assert resp.status_code == HTTPStatus.UNAUTHORIZED
+
+
+"""
+Adding an API.
+"""
+
+TEST_API_DATA = {
+    # only some fields are here:
+    'user': 'gcallah@mac.com',
+    'name': 'PPI for Legal Services',
+    'cat_code': 'LEGAL',
+    'stype': '1M',
+    'domain': 'index',
+    'creator': 'FRED',
+    'series_id': f'some_id{str(random.randint(0, BIG_INT))}',
+    'active': True,
+    'pk_nm': 'date',
+    'key_type': 'BY_NAME',
+    'dtype': 'time series',
+    'format': 'json',
+    'pass_phrase': 'Something in the way',
+    'params': {
+        'series_id': 'PCU54115411',
+        'api_key': 'some_key',
+        'file_type': 'json',
+        'limit': 10000
+    }
+}
+
+
+@patch('api_data.cat_query.exists', return_value=True)
+@patch('data.auth.phrase_ok', return_value=True)
+def test_add_api(mock_exists, mock_phrase_ok):
+    """
+    """
+    resp = TEST_CLIENT.put(f'{ep.ADD_API_W_NS}/FRED', json=TEST_API_DATA)
+    assert resp.status_code == OK
