@@ -1,0 +1,123 @@
+{
+    "bsonType": "object",
+    "title": "API collection",
+    "description": "Describes external APIs.",
+    "required": ["name", "API_ID", "key_type"],
+    "properties": {
+        "API_ID": {
+            "bsonType": "string",
+            "description": "We could have just relied on our DB's own ID, but we started out in JSON, so we have this field as well."
+        },
+        "name": {
+            "bsonType": "string",
+            "description": "Name of the external source."
+        },
+        "active": {
+            "bsonType": "bool",
+            "description": "So we can continue to store an API, but de-activate it."
+        },
+        "creator": {
+            "bsonType": "string",
+            "description": "Which of our own classes created this API: helpful in validation."
+        },
+        "cat_code": {
+            "bsonType": "string",
+            "description": "What is the primary category under which this API falls?"
+        },
+        "cat_code2": {
+            "bsonType": "string",
+            "description": "Do we want a second category? (optional)"
+        },
+        "dtype": {
+            "bsonType": "string",
+            "description": "This field is always 'time series': really ought not to have been created.",
+            "enum": ["time series"]
+        },
+        "stype": {
+            "bsonType": "string",
+            "description": "This field ougt to have been called 'frequency': what is the frequency of the data points?"
+        },
+        "format": {
+            "bsonType": "string",
+            "description": "Does this data arrive in JSON, CSV, etc.",
+            "enum": ["json", "csv", "html", "ptml"]
+        },
+        "url": {
+            "bsonType": "string",
+            "description": "What URL to use to retrieve the data."
+        },
+        "params": {
+            "bsonType": "object",
+            "description": "What parameters to we need to add to the `url`?"
+        },
+        "descr": {
+            "bsonType": "string",
+            "description": "A description of the data returned."
+        },
+        "cite": {
+            "bsonType": "string",
+            "description": "Give credit where credit is due!"
+        },
+        "units": {
+            "bsonType": "string",
+            "description": "What are the units for this data, e.g., 'Millions of dollars'"
+        },
+        "cols": {
+            "bsonType": "object",
+            "description": "What to do with each column."
+        },
+        "data": {
+            "bsonType": "object",
+            "description": "This field will cache the data after the first fetch."
+        },
+        "col_hdr_path": {
+            "bsonType": "array",
+            "description": "This field tells us how to navigate to the column headers."
+        },
+        "col_hdr_kind": {
+            "bsonType": "string",
+            "description": "This field tells us whether the col headers are dictionary keys or a seperate list."
+        },
+        "data_path": {
+            "bsonType": "array",
+            "description": "This field tells us how to navigate to the data."
+        },
+        "data_kind": {
+            "bsonType": "string",
+            "description": "This field tells us whether the data will come in a list or dictionary."
+        },
+        "APIsubset": {
+            "bsonType": "object",
+            "description": "Which of our users should see this API."
+        },
+        "indicator": {
+            "bsonType": "string",
+            "description": "This is the World Bank's way to select a particular dataset."
+        },
+        "series_id": {
+            "bsonType": "string",
+            "description": "This is FRED's way to select a particular dataset. We really ought to have used 1 field for indicator and series_id.."
+        },
+        "start_date": {
+            "bsonType": "string",
+            "description": "When does the data start?"
+        },
+        "end_date": {
+            "bsonType": "string",
+            "description": "When does it end?"
+        },
+        "key_type": {
+            "bsonType": "string",
+            "enum": ["BY_NAME", "MULTI_COL"],
+            "description": "How do we find the primary key for this data?"
+        },
+        "pk_nm": {
+            "bsonType": "string",
+            "description": "If we find the key by name, what is that name?"
+        },
+        "source": {
+            "bsonType": "string",
+            "description": "An additional field acknowledging where the data came from, e.g., 'The World Bank'"
+        }
+    }
+}
