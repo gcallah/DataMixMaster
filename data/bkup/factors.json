@@ -4,4 +4,3 @@
 {"_id":{"$oid":"64ed6c1b1258f43effa48987"},"code":"TECH","name":"Technology"}
 {"_id":{"$oid":"64ed6c371258f43effa48988"},"code":"ENVI","name":"Environment"}
 {"_id":{"$oid":"64ed6c521258f43effa48989"},"code":"LEGA","name":"Legal"}
-{"_id":{"$oid":"64ed6c651258f43effa4898a"},"code":"MISC","name":"Miscellaneous"}
