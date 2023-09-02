@@ -1,6 +1,6 @@
 #!/bin/bash
 declare -a STATES=$(cat state_codes.txt)
-declare -a YEARS=(2018 2019 2020 2021)
+declare -a YEARS=(2018 2019 2020 2021 2022)
 
 while getopts 'xs:y:' OPTION; do
 	case "$OPTION" in
