@@ -5,7 +5,6 @@ This module provides the API chooser form.
 import common.form_filler as ff
 from ETL.dsrc_fields import (
     CAT_CODE,
-    CAT_CODE2,
     COUNTRY,
     STATE_CODE,
 )
@@ -27,27 +26,17 @@ DSRC_FORM_FLDS = [
         ff.FLD_NM: 'factor1',
         ff.QSTN: 'Factor',
         ff.CHOICES: fqry.get_choices(),
+        ff.OPT: True,
+        ff.DEFAULT: ff.ALL,
+        ff.MULTI: True,
         ff.SUBFIELDS: [
             {
                 ff.FLD_NM: CAT_CODE,
                 ff.QSTN: 'Primary category',
                 ff.OPT: True,
-                ff.DEFAULT: ff.ALL,
                 ff.CHOICES: catqry.get_choices_by_fact(),
-            },
-        ],
-    },
-    {
-        ff.FLD_NM: 'factor2',
-        ff.QSTN: 'Factor',
-        ff.CHOICES: fqry.get_choices(),
-        ff.SUBFIELDS: [
-            {
-                ff.FLD_NM: CAT_CODE2,
-                ff.QSTN: 'Secondary category',
-                ff.OPT: True,
                 ff.DEFAULT: ff.ALL,
-                ff.CHOICES: catqry.get_choices_by_fact(),
+                ff.MULTI: True,
             },
         ],
     },

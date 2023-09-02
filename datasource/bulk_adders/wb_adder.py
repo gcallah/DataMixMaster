@@ -238,19 +238,20 @@ DEPENDENCIES = [
 ds_info = {
     PASS_PHRASE: os.environ['DS_ADDER_KEY'],
     CREATOR: source,
-    'indicator': 'IQ.CPA.FINS.XQ',
-    NAME: 'CPIA Financial Sector Rating',
-    DESCR: """Financial sector assesses the structure of the \
-financial sector and the policies and regulations that affect it.""",
-    CITE: 'World Bank Data Catalog',
+    'indicator': 'SE.PRM.ENRR',
+    NAME: 'Primary School Enrollment',
+    DESCR: """
+""",
+    CITE: 'World Bank Data ESG Data',
     SOURCE: 'The World Bank',
-    CAT_CODE: 'BANK',
-    # CAT_CODE2: '',
+    CAT_CODE: 'EDUCA',
+    # CAT_CODE2: 'GOVER',
     STYPE: '1Y',
-    DOMAIN: RATING,
-    START_DATE: '2013',
+    DOMAIN: PERCENT,
+    START_DATE: '1990',
     # 'end_date': '1990',
-    UNITS: 'Rating from 1 to 6',
+    UNITS: 'Percentage of the population of primary-school-aged children '
+           + 'enrolled in primary school',
 }
 
 
@@ -260,7 +261,7 @@ def main():
     countries we've done before.
     """
     countries = cqry.get_choices()
-    exclude_countries = DEPENDENCIES  # + PREV_DONE_COUNTRIES
+    exclude_countries = DEPENDENCIES + PREV_DONE_COUNTRIES
     for code in countries:
         if code in exclude_countries:
             continue
