@@ -1109,3 +1109,8 @@
 {"_id":{"$oid":"64e82c1fc49911e8b7ac06c6"},"query":{"api_ids":"ALHVAC,ALHOWN,ALICLAIMS","freq":"1Y","missing-data":"REMOVE"},"date":"2023-08-25"}
 {"_id":{"$oid":"64e90c5ec49911e8b7ac06c9"},"query":{"api_ids":"ALUR,LASST010000000000004","freq":"1M","missing-data":"REMOVE"},"date":"2023-08-25"}
 {"_id":{"$oid":"64ee082d21b78d1f1c95df03"},"query":{"api_ids":"SOFR30DAYAVG,IntrinioMMM","freq":"1D","missing-data":"REMOVE"},"date":"2023-08-29"}
+{"_id":{"$oid":"64f0b3537fbeecd9238d958b"},"query":{"api_ids":"AFG.EG.ELC.ACCS.ZS,RSAFS,IntrinioMMM","freq":"1Y","missing-data":"REMOVE"},"date":"2023-08-31"}
+{"_id":{"$oid":"64f10dd8f3246c66e7611e99"},"query":{"api_ids":"199,201"},"date":"2023-08-31"}
+{"_id":{"$oid":"64f1277cf3246c66e7611e9a"},"query":{"api_ids":"ALTOTLTAX,AKTOTLTAX","freq":"1Y","missing-data":"REMOVE"},"date":"2023-08-31"}
+{"_id":{"$oid":"64f17282f3246c66e7611e9e"},"query":{"api_ids":"PCU54115411","freq":"1M","missing-data":"REMOVE"},"date":"2023-09-01"}
+{"_id":{"$oid":"64f1fe91720b13ebc0ba741f"},"query":{},"date":"2023-09-01"}

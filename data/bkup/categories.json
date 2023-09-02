@@ -37,3 +37,4 @@
 {"_id":{"$oid":"648dc4a3a11032fd66653fbe"},"cat_code":"HMDA","cat_name":"HMDA Data","factors":["POLI","SOCI"]}
 {"_id":{"$oid":"64c137eeca4ca204d50aa022"},"cat_code":"INSUR","cat_name":"Insurance Industry","factors":["ECON"]}
 {"_id":{"$oid":"64c48faa65e0fa374aa2d359"},"cat_code":"BANK","cat_name":"Financial Industry","factors":["ECON"]}
+{"_id":{"$oid":"64f0f451f2aba4d9636e3ccb"},"cat_code":"LEGAL","cat_name":"Law and Enforcement","factors":["LEGA","POLI"]}
