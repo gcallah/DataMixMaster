@@ -6,7 +6,7 @@ DB='hmdaDB'
 LOCAL=true
 
 declare -a STATES=$(cat state_codes.txt)
-declare -a YEARS=(2018 2019 2020 2021)
+declare -a YEARS=(2018 2019 2020 2021 2022)
 
 CONNECT_STR="mongodb://localhost:27017"
 
