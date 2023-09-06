@@ -51,7 +51,7 @@ def fix_ints(states=None, years=None):
 
 
 def main():
-    fix_ints()
+    fix_ints(years=[2022])
 
 
 if __name__ == '__main__':
