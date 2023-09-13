@@ -1,3 +1,4 @@
-{"_id":{"$oid":"63d3ff9c5861847709972d63"},"dest_nm":"SFA Home Page","auth_users":["gcallah@mac.com","elen.callahan@structuredfinance.org"]}
-{"_id":{"$oid":"63d4003a5861847709972d64"},"dest_nm":"DMM Home Page","auth_users":["gcallah@mac.com","sean.callahan1984@gmail.com","samuelmebersole@gmail.com"]}
-{"_id":{"$oid":"65013d8edb170460b6623746"},"dest_nm":"SFA Trends Page","auth_users":["gcallah@mac.com","elen.callahan@structuredfinance.org","samuelmebersole@gmail.com","Jessica.Steele@StructuredFinance.org","bk1nyc@gmail.com"]}
+{"_id":{"$oid":"65013d8edb170460b6623746"},"auth_users":["gcallah@mac.com","elen.callahan@structuredfinance.org","samuelmebersole@gmail.com","Jessica.Steele@StructuredFinance.org","bk1nyc@gmail.com"],"name":"SFA Trends 1"}
+{"_id":{"$oid":"65023079f7009965a9e271d6"},"auth_users":["gcallah@mac.com","elen.callahan@structuredfinance.org","samuelmebersole@gmail.com","Jessica.Steele@StructuredFinance.org","bk1nyc@gmail.com"],"name":"SFA Trends 2"}
+{"_id":{"$oid":"65023088f7009965a9e271d8"},"auth_users":["gcallah@mac.com","elen.callahan@structuredfinance.org","samuelmebersole@gmail.com","Jessica.Steele@StructuredFinance.org","bk1nyc@gmail.com"],"name":"SFA Trends 3"}
+{"_id":{"$oid":"65023092f7009965a9e271da"},"auth_users":["gcallah@mac.com","elen.callahan@structuredfinance.org","samuelmebersole@gmail.com","Jessica.Steele@StructuredFinance.org","bk1nyc@gmail.com"],"name":"SFA Trends 4"}
