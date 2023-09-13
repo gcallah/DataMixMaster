@@ -18,7 +18,7 @@ import geo_data.state_query as stqry
 DSRC_FORM_FLDS = [
     {
         ff.FLD_NM: 'text',
-        ff.QSTN: 'Search for text in name or description',
+        ff.QSTN: 'Search for text in data source',
         ff.OPT: True,
         ff.DEFAULT: '',
     },
@@ -32,7 +32,7 @@ DSRC_FORM_FLDS = [
         ff.SUBFIELDS: [
             {
                 ff.FLD_NM: CAT_CODE,
-                ff.QSTN: 'Primary category',
+                ff.QSTN: 'Category',
                 ff.OPT: True,
                 ff.CHOICES: catqry.get_choices_by_fact(),
                 ff.DEFAULT: ff.ALL,
