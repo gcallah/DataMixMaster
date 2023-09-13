@@ -22,7 +22,7 @@ from common.env_utils import is_cicd_env
 import common.time_fmts as tfmt
 
 import data.freq as frq
-import data.reports as rpts
+import data.rpt_query as rqry
 import data.servers as svr
 import user_data.users as usr
 
@@ -81,10 +81,10 @@ def temp_rpt():
     """
     Creates a saved report for a test, and then deletes it.
     """
-    rpt_id = rpts.create_rpt(GOOD_RPT_QRY, GOOD_RPT_EMAIL, rpts.GOOD_SECTIONS,
+    rpt_id = rqry.create_rpt(GOOD_RPT_QRY, GOOD_RPT_EMAIL, rqry.GOOD_SECTIONS,
                              rpt_title='Test title!')
     yield rpt_id
-    rpts.del_rpt(rpt_id)
+    rqry.del_rpt(rpt_id)
 
 
 @pytest.fixture(scope='function')
@@ -93,7 +93,7 @@ def a_rpt():
     Creates a saved report for a test.
     Useful for testing deletion endpoint.
     """
-    rpt_id = rpts.create_rpt(GOOD_RPT_QRY, GOOD_RPT_EMAIL, rpts.GOOD_SECTIONS,
+    rpt_id = rqry.create_rpt(GOOD_RPT_QRY, GOOD_RPT_EMAIL, rqry.GOOD_SECTIONS,
                              rpt_title='Test title!')
     return rpt_id
 
@@ -686,14 +686,14 @@ def test_is_not_valid_ed():
 
 
 GOOD_RPT_DICT = {
-    rpts.USER: 'gcallah@mac.com',
-    rpts.QRY_PARAMS: f'api_ids={GOOD_API_ID}',
-    rpts.RPT_TITLE: 'Test title',
-    rpts.SECTIONS: rpts.GOOD_SECTIONS
+    rqry.USER: 'gcallah@mac.com',
+    rqry.QRY_PARAMS: f'api_ids={GOOD_API_ID}',
+    rqry.RPT_TITLE: 'Test title',
+    rqry.SECTIONS: rqry.GOOD_SECTIONS
 }
 
 
-@patch("data.reports.create_rpt", return_value=TEST_RPT_ID)
+@patch("data.rpt_query.create_rpt", return_value=TEST_RPT_ID)
 def test_save_report(mock_create_rpt):
     """
     Tests saving a report.
@@ -702,16 +702,16 @@ def test_save_report(mock_create_rpt):
     assert resp.status_code == OK
 
 
-@patch("data.reports.create_rpt", side_effect=ValueError())
+@patch("data.rpt_query.create_rpt", side_effect=ValueError())
 def test_save_report_bad_id(mock_create_rpt):
     """
     Tests saving a report.
     """
     rpt_flds = {
-        rpts.USER: 'gcallah@mac.com',
-        rpts.QRY_PARAMS: f'api_ids={BAD_API_ID}',
-        rpts.RPT_TITLE: 'Test title',
-        rpts.SECTIONS: rpts.GOOD_SECTIONS
+        rqry.USER: 'gcallah@mac.com',
+        rqry.QRY_PARAMS: f'api_ids={BAD_API_ID}',
+        rqry.RPT_TITLE: 'Test title',
+        rqry.SECTIONS: rqry.GOOD_SECTIONS
     }
     resp = TEST_CLIENT.post(ep.SAVE_RPT_W_NS, json=rpt_flds)
     assert resp.status_code == NOT_ACCEPTABLE
@@ -721,7 +721,7 @@ GOOD_RPT_QRY = f'api_ids={GOOD_API_ID}'
 GOOD_RPT_EMAIL = 'gcallah@mac.com'
 
 
-@patch("data.reports.fetch_rpt", autospec=True, return_value=GOOD_RPT_DICT)
+@patch("data.rpt_query.fetch_rpt", autospec=True, return_value=GOOD_RPT_DICT)
 @patch("report.create_report.fetch_data",
        autospec=True,
        return_value=get_test_dset())
@@ -741,7 +741,7 @@ def test_retrieve_report_bad_id():
     assert resp.status_code == NOT_FOUND
 
 
-@patch("data.reports.del_rpt", autospec=True, return_value=0)
+@patch("data.rpt_query.del_rpt", autospec=True, return_value=0)
 def test_del_report(mock_del_rpt):
     """
     Can we successfully delete a report?
@@ -750,7 +750,7 @@ def test_del_report(mock_del_rpt):
     assert resp.status_code == OK
 
 
-@patch("data.reports.del_rpt", autospec=True, side_effect=ValueError)
+@patch("data.rpt_query.del_rpt", autospec=True, side_effect=ValueError)
 def test_del_bad_report(mock_del_rpt):
     """
     Do we return NOT_FOUND when trying to delete a report that

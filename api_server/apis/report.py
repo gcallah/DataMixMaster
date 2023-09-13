@@ -15,7 +15,7 @@ import common.api_common as acmn
 import data.data_fmts as dfmt
 import data.freq as frq
 import data.queries as qrys
-import data.reports as rpts
+import data.rpt_query as rqry
 import data.rpt_dest as rd
 
 import datasource.missing_data as md
@@ -60,7 +60,7 @@ class ListReports(Resource):
         """
         Retrieves all reports for `user_id`.
         """
-        reports = rpts.fetch_rpts_by_user(user_id)
+        reports = rqry.fetch_rpts_by_user(user_id)
         return {RPT_LIST_STR: reports}
 
 
@@ -168,33 +168,34 @@ class DeleteReport(Resource):
         Delete a previously saved api.
         """
         try:
-            rpts.del_rpt(rpt_id)
+            rqry.del_rpt(rpt_id)
             return {MESSAGE: 'Report successfully deleted'}
         except ValueError:
             raise wz.NotFound(f'Report ID not found: {rpt_id}')
 
 
 rpt_sections_fields = api.model('Report sections', {
-    rpts.NAME: fields.String,
-    rpts.TEXT: fields.String,
-    rpts.ENABLED: fields.Boolean
+    rqry.NAME: fields.String,
+    rqry.TEXT: fields.String,
+    rqry.ENABLED: fields.Boolean
 })
 
 user_col_flds = api.model('User columns', {
-    rpts.COL_NAME: fields.String,
-    rpts.COL_FORMULA: fields.String
+    rqry.COL_NAME: fields.String,
+    rqry.COL_FORMULA: fields.String
 })
 
 save_rpt_fields = api.model('Save report', {
     # description doesn't seem to get used in Swagger!
-    rpts.QRY_PARAMS: fields.String(description='Like param1=val1&param2=val2'),
-    rpts.USER: fields.String,
-    rpts.SECTIONS: fields.List(fields.Nested(rpt_sections_fields)),
-    rpts.EXPIRE_DATE: fields.String(description='YYYY/MM/DD'),
-    rpts.RPT_TEXT: fields.String,
-    rpts.RPT_TITLE: fields.String,
-    rpts.RPT_DEST: fields.String,
-    rpts.USER_COLS: fields.List(fields.Nested(user_col_flds)),
+    rqry.QRY_PARAMS: fields.String(description='Like param1=val1&param2=val2'),
+    rqry.USER: fields.String,
+    rqry.SECTIONS: fields.List(fields.Nested(rpt_sections_fields)),
+    rqry.EXPIRE_DATE: fields.String(description='YYYY/MM/DD'),
+    rqry.RPT_TEXT: fields.String,
+    rqry.RPT_TITLE: fields.String,
+    rqry.RPT_DEST: fields.String,
+    rqry.POSITION: fields.Integer,
+    rqry.USER_COLS: fields.List(fields.Nested(user_col_flds)),
 })
 
 
@@ -212,13 +213,13 @@ class SaveReport(Resource):
         """
         params = request.json  # just to reduce clutter!
         try:
-            return rpts.create_rpt(
-                params[rpts.QRY_PARAMS], params[rpts.USER],
-                params[rpts.SECTIONS], params[rpts.RPT_TITLE],
-                user_cols=params.get(rpts.USER_COLS, None),
-                exp_date=params.get(rpts.EXPIRE_DATE, None),
-                rpt_text=params.get(rpts.RPT_TEXT, ''),
-                rpt_dest=params.get(rpts.RPT_DEST, ''))
+            return rqry.create_rpt(
+                params[rqry.QRY_PARAMS], params[rqry.USER],
+                params[rqry.SECTIONS], params[rqry.RPT_TITLE],
+                user_cols=params.get(rqry.USER_COLS, None),
+                exp_date=params.get(rqry.EXPIRE_DATE, None),
+                rpt_text=params.get(rqry.RPT_TEXT, ''),
+                rpt_dest=params.get(rqry.RPT_DEST, ''))
         except ValueError as err:
             raise wz.NotAcceptable(f'Save report error: {err=}')
 
@@ -238,20 +239,20 @@ class RetrieveReport(Resource):
         """
         Retrieve a report.
         """
-        rpt_specs = rpts.fetch_rpt(rpt_key)
+        rpt_specs = rqry.fetch_rpt(rpt_key)
         if rpt_specs is None:
             raise wz.NotFound(f'Report ID {rpt_key} not found.')
         try:
-            args = acmn.get_args_from_str(rpt_specs[rpts.QRY_PARAMS])
+            args = acmn.get_args_from_str(rpt_specs[rqry.QRY_PARAMS])
         except ValueError as e:
             raise wz.BadRequest(str(e))
         (dsrc_ids, title, mdata, data_fmt, freq) = validate_input(args)
         dset = crpt.fetch_data(dsrc_ids, title, mdata, freq, args)
         ret_data = dset.to_json()
-        ret = {rpts.RPT_TITLE: rpt_specs.get(rpts.RPT_TITLE, ''),
-               rpts.RPT_TEXT: rpt_specs.get(rpts.RPT_TEXT, ''),
-               rpts.SECTIONS: rpt_specs.get(rpts.SECTIONS),
-               rpts.USER_COLS: rpt_specs.get(rpts.USER_COLS),
+        ret = {rqry.RPT_TITLE: rpt_specs.get(rqry.RPT_TITLE, ''),
+               rqry.RPT_TEXT: rpt_specs.get(rqry.RPT_TEXT, ''),
+               rqry.SECTIONS: rpt_specs.get(rqry.SECTIONS),
+               rqry.USER_COLS: rpt_specs.get(rqry.USER_COLS),
                RPT_DATA: ret_data, }
         return ret
 
@@ -267,7 +268,7 @@ class IsValidEditor(Resource):
                      USER: 'User ID'})
     def get(self):
         args = acmn.get_args_from_req(request)
-        if not rpts.is_valid_editor(args[RPT_ID], args[USER]):
+        if not rqry.is_valid_editor(args[RPT_ID], args[USER]):
             raise wz.Forbidden(f'{args[USER]} cannot edit this api.')
         return 'Valid editor'
 

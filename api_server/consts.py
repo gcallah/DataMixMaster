@@ -1,8 +1,10 @@
 """
 consts.py: constants for the api_server package.
 """
-import data.reports as rpts
+from data.rpt_query import USER  # noqa F401
+
 import datasource.data_source as dsrc
+
 from report.rpt_form import (  # noqa F401
     API_IDS,
     DATE_RANGE,
@@ -62,8 +64,6 @@ USREGION = 'USRegion'
 USREGIONS = 'US Regions'
 USSTATE = 'USState'
 USSTATES = 'US States'
-
-USER = rpts.USER
 
 # Endpoint categories:
 ADD_API = 'AddDataSource'

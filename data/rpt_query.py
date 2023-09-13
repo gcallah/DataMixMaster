@@ -23,6 +23,7 @@ SECTIONS = 'sections'
 USER_COLS = 'user_cols'
 COL_NAME = 'name'
 COL_FORMULA = 'expression'
+POSITION = 'position'
 
 # hide the rd module from the outside world:
 RPT_DEST = rd.DEST_NM
