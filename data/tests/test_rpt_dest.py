@@ -9,7 +9,7 @@ import data.rpt_dest as rd
 TEST_DEST = 'TestDest'
 TEST_USER = 'test@test.com'
 TEST_USER2 = 'test2@test.com'
-TEST_RPT_DEST = {rd.DEST_NM: TEST_DEST, rd.AUTH_USERS: TEST_USER}
+TEST_RPT_DEST = {rd.NAME: TEST_DEST, rd.AUTH_USERS: TEST_USER}
 
 # We can do this globally here because it's not running on the server.
 db_nm = dbc.setup_connection(dbc.API_DB)
