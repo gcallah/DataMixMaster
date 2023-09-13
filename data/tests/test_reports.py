@@ -181,7 +181,7 @@ def test_create_rpt_otiose_section(mock_user_exists):
                 filters={rpts.QRY_PARAMS: TEST_RPT[rpts.QRY_PARAMS]})
 
 
-@patch('data.rpt_dest.rpt_dest_exists', return_value=False)
+@patch('data.rpt_dest.exists', return_value=False)
 def test_create_rpt_w_bad_dest(mock_rpt_dest_exists, sample_sects):
     dest = 'Not a good destination!'
     with pytest.raises(ValueError):
@@ -190,7 +190,7 @@ def test_create_rpt_w_bad_dest(mock_rpt_dest_exists, sample_sects):
 
 
 @patch('user_data.user_exists', return_value=True)
-@patch('data.rpt_dest.rpt_dest_exists', return_value=True)
+@patch('data.rpt_dest.exists', return_value=True)
 @patch('data.rpt_dest.fetch_rpt_dest', return_value={rd.AUTH_USERS: []})
 def test_create_rpt_w_bad_user(mock_user_exists, mock_rpt_dest_exists,
                                mock_fetch_rpt_dest, sample_sects):
@@ -203,7 +203,7 @@ def test_create_rpt_w_bad_user(mock_user_exists, mock_rpt_dest_exists,
 
 
 @patch('user_data.user_exists', return_value=True)
-@patch('data.rpt_dest.rpt_dest_exists', return_value=True)
+@patch('data.rpt_dest.exists', return_value=True)
 @patch('data.rpt_dest.fetch_rpt_dest', return_value={rd.AUTH_USERS: [GOOD_USER]})
 @patch('data.rpt_dest.is_valid_user', return_value=True)
 def test_create_rpt_w_good_dest(mock_user_exists, mock_rpt_dest_exists,
@@ -222,7 +222,7 @@ def test_fetch_rpt(a_rpt):
     assert rec1 == rec2
 
 
-@patch('data.rpt_dest.rpt_dest_exists', return_value=True)
+@patch('data.rpt_dest.exists', return_value=True)
 @patch('data.rpt_dest.fetch_rpt_dest', return_value={rd.AUTH_USERS: [GOOD_USER]})
 def test_fetch_report_by_dest_nm(mock_rpt_dest_exists, mock_fetch_rpt_dest,
                                  a_rpt):
@@ -241,12 +241,12 @@ def test_del_rpt_bad_id():
         rpts.del_rpt(BAD_ID)
 
 
-def test_rpt_exists(a_rpt):
-    assert rpts.rpt_exists(a_rpt)
+def test_exists(a_rpt):
+    assert rpts.exists(a_rpt)
 
 
-def test_rpt_not_exists():
-    assert not rpts.rpt_exists(BAD_ID)
+def test_not_exists():
+    assert not rpts.exists(BAD_ID)
 
 
 def test_rpt_sections_init(sample_sects):

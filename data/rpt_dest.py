@@ -18,7 +18,7 @@ def create_rpt_dest(dest_nm: str, auth_users):
         raise TypeError(f'Bad auth_users type: {type(auth_users)}')
     rpt_dest = {DEST_NM: dest_nm, AUTH_USERS: auth_users}
     db_nm = dbc.setup_connection(dbc.API_DB)
-    if rpt_dest_exists(dest_nm):
+    if exists(dest_nm):
         raise ValueError(f'{dest_nm} already exists in {RPT_DEST_COLLECT}')
     return dbc.insert_doc(db_nm, RPT_DEST_COLLECT, rpt_dest)
 
@@ -57,7 +57,7 @@ def fetch_rpt_dest(dest_nm: str):
     return None
 
 
-def rpt_dest_exists(dest_nm: str):
+def exists(dest_nm: str):
     """
     Does the report destination exist?
     Don't need db connect, since the fetch does that for us.
