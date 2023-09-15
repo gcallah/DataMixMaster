@@ -238,20 +238,19 @@ DEPENDENCIES = [
 ds_info = {
     PASS_PHRASE: os.environ['DS_ADDER_KEY'],
     CREATOR: source,
-    'indicator': 'SE.PRM.ENRR',
-    NAME: 'Primary School Enrollment',
+    'indicator': 'FP.CPI.TOTL',
+    NAME: 'Consumer Price Index',
     DESCR: """
 """,
-    CITE: 'World Bank Data ESG Data',
+    CITE: 'World Bank Data Indicators',
     SOURCE: 'The World Bank',
-    CAT_CODE: 'EDUCA',
+    CAT_CODE: 'MONET',
     # CAT_CODE2: 'GOVER',
     STYPE: '1Y',
-    DOMAIN: PERCENT,
-    START_DATE: '1990',
+    DOMAIN: INDEX,
+    START_DATE: '1972',
     # 'end_date': '1990',
-    UNITS: 'Percentage of the population of primary-school-aged children '
-           + 'enrolled in primary school',
+    UNITS: 'Consumer Price Index (2010 = 100)',
 }
 
 
