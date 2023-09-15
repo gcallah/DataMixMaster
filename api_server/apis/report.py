@@ -3,6 +3,7 @@ Geographical endpoints.
 """
 from http import HTTPStatus
 import random
+import requests
 
 from flask import request, Response, make_response
 
@@ -194,7 +195,6 @@ save_rpt_fields = api.model('Save report', {
     rqry.RPT_TEXT: fields.String,
     rqry.RPT_TITLE: fields.String,
     rqry.RPT_DEST: fields.String,
-    rqry.POSITION: fields.Integer,
     rqry.USER_COLS: fields.List(fields.Nested(user_col_flds)),
 })
 
@@ -239,6 +239,7 @@ class RetrieveReport(Resource):
         """
         Retrieve a report.
         """
+        rpt_key = requests.utils.unquote(rpt_key)
         rpt_specs = rqry.fetch_rpt(rpt_key)
         if rpt_specs is None:
             raise wz.NotFound(f'Report ID {rpt_key} not found.')
