@@ -114,7 +114,10 @@ def fetch_rpt(rpt_key: str):
     if rd.exists(rpt_key):
         return dbc.fetch_one(db_nm, RPT_COLLECT, {RPT_DEST: rpt_key})
     else:
-        return dbc.fetch_by_id(db_nm, RPT_COLLECT, rpt_key)
+        if not dbc.is_valid_id(rpt_key):
+            return None
+        else:
+            return dbc.fetch_by_id(db_nm, RPT_COLLECT, rpt_key)
 
 
 def fetch_rpts_by(fld_nm: str, val: str):

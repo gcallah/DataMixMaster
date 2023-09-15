@@ -222,6 +222,10 @@ def test_fetch_rpt(a_rpt):
     assert rec1 == rec2
 
 
+def test_fetch_rpt_bad_id():
+    assert rqry.fetch_rpt('Not a valid DB ID!') is None
+
+
 @patch('data.rpt_dest.exists', return_value=True)
 @patch('data.rpt_dest.fetch_rpt_dest', return_value={rd.AUTH_USERS: [GOOD_USER]})
 def test_fetch_report_by_dest_nm(mock_rpt_dest_exists, mock_fetch_rpt_dest,
