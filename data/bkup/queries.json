@@ -1199,3 +1199,4 @@
 {"_id":{"$oid":"65040120d3f68f11fa49883b"},"query":{"api_ids":"ALB.AG.LND.AGRI.ZS,ATG.AG.LND.AGRI.ZS","freq":"1Y","missing-data":"REMOVE"},"date":"2023-09-15"}
 {"_id":{"$oid":"65044b76102a6c9faa10eb2d"},"query":{},"date":"2023-09-15"}
 {"_id":{"$oid":"65044ba5102a6c9faa10eb2e"},"query":{},"date":"2023-09-15"}
+{"_id":{"$oid":"65053c3cffe46c31557d59d5"},"query":{"api_ids":"ATG.AG.PRD.CREL.MT,AZE.AG.PRD.CREL.MT","freq":"1Y","missing-data":"PREV"},"date":"2023-09-16"}
