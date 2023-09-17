@@ -22,7 +22,7 @@
 {"_id":{"$oid":"6298e4868e44bb72560621a4"},"cat_code":"FOREI","cat_name":"Foreign Aid","factors":["POLI","ECON"]}
 {"_id":{"$oid":"629a2f658e44bb72560621a5"},"cat_code":"ENERG","cat_name":"Energy Usage","factors":["ECON","SOCI","ENVI"]}
 {"_id":{"$oid":"629a329f8e44bb72560621a6"},"cat_code":"FORES","cat_name":"Forestation","factors":["ENVI"]}
-{"_id":{"$oid":"629a32f98e44bb72560621a7"},"cat_code":"CLIMA","cat_name":"Climate Change"}
+{"_id":{"$oid":"629a32f98e44bb72560621a7"},"cat_code":"CLIMA","cat_name":"Climate Change","factors":["ENVI"]}
 {"_id":{"$oid":"629e69678e44bb72560621a8"},"cat_code":"DEMOG","cat_name":"Demographics","factors":["ENVI","SOCI"]}
 {"_id":{"$oid":"629f60268e44bb72560621a9"},"cat_code":"AGRIC","cat_name":"Agriculture","factors":["ECON","ENVI"]}
 {"_id":{"$oid":"62a2c3462433ac6f0370e22e"},"cat_code":"INNOV","cat_name":"Innovation","factors":["ECON","POLI","SOCI","TECH"]}

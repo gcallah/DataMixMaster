@@ -1200,3 +1200,8 @@
 {"_id":{"$oid":"65044b76102a6c9faa10eb2d"},"query":{},"date":"2023-09-15"}
 {"_id":{"$oid":"65044ba5102a6c9faa10eb2e"},"query":{},"date":"2023-09-15"}
 {"_id":{"$oid":"65053c3cffe46c31557d59d5"},"query":{"api_ids":"ATG.AG.PRD.CREL.MT,AZE.AG.PRD.CREL.MT","freq":"1Y","missing-data":"PREV"},"date":"2023-09-16"}
+{"_id":{"$oid":"6505cb3f9f38e9a28a95b265"},"query":{"api_ids":"NCEI182291853","freq":"1Y","missing-data":"REMOVE"},"date":"2023-09-16"}
+{"_id":{"$oid":"6505cc149f38e9a28a95b266"},"query":{"api_ids":"NCEI1411605"},"date":"2023-09-16"}
+{"_id":{"$oid":"6506691eb1a1f3b29f0330d8"},"query":{"api_ids":"ALB.RQ.EST,AGO.RQ.EST","freq":"1Y","missing-data":"REMOVE"},"date":"2023-09-17"}
+{"_id":{"$oid":"65066c762430f706a5d7428b"},"query":{"api_ids":"ATG.PV.EST,ARM.PV.EST","freq":"1Y","missing-data":"REMOVE"},"date":"2023-09-17"}
+{"_id":{"$oid":"65067305e2170b0ee6c00e41"},"query":{"api_ids":"AGO.SH.DYN.MORT,ATG.SH.DYN.MORT","freq":"1Y","missing-data":"REMOVE"},"date":"2023-09-17"}
