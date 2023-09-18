@@ -3,7 +3,7 @@ import hmda.utils.hmda_verif as verif
 import data.db_connect as dbc
 import geo_data.state_query as st
 
-import hmda.fldsd.descrs as fldsd
+import hmda.flds_descrs as fldsd
 import hmda.utils.fix_int_codes as fix_int
 
 
@@ -81,13 +81,16 @@ def main():
         years = fldsd.YEARS
     else:
         years = years.split(',')
+        for i in range(len(years)):
+            years[i] = int(years[i])
+
 
     print(states)
     for state in states:
         for year in years:
             fix_codes(state, year)
         for year in years:
-            calc_inc_over_ami(state, 2021)
+            calc_inc_over_ami(state, year)
 
 
 if __name__ == '__main__':
