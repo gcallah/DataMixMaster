@@ -1211,3 +1211,4 @@
 {"_id":{"$oid":"6508a8a7f4d64732700104b0"},"query":{"api_ids":"NCEI182291853"},"date":"2023-09-18"}
 {"_id":{"$oid":"6508a8d5f4d64732700104b1"},"query":{"api_ids":"NCEI999999999999999"},"date":"2023-09-18"}
 {"_id":{"$oid":"650934230b94d0bcf4fc0a68"},"query":{"api_ids":"ARM.EG.USE.PCAP.KG.OE,BHS.EG.USE.PCAP.KG.OE","freq":"1Y","missing-data":"REMOVE"},"date":"2023-09-19"}
+{"_id":{"$oid":"650a7d35b32c10fab5fa0a21"},"query":{"api_ids":"AFG.AG.PRD.FOOD.XD,DZA.AG.PRD.FOOD.XD","freq":"1Y","missing-data":"REMOVE"},"date":"2023-09-20"}
