@@ -1212,3 +1212,10 @@
 {"_id":{"$oid":"6508a8d5f4d64732700104b1"},"query":{"api_ids":"NCEI999999999999999"},"date":"2023-09-18"}
 {"_id":{"$oid":"650934230b94d0bcf4fc0a68"},"query":{"api_ids":"ARM.EG.USE.PCAP.KG.OE,BHS.EG.USE.PCAP.KG.OE","freq":"1Y","missing-data":"REMOVE"},"date":"2023-09-19"}
 {"_id":{"$oid":"650a7d35b32c10fab5fa0a21"},"query":{"api_ids":"AFG.AG.PRD.FOOD.XD,DZA.AG.PRD.FOOD.XD","freq":"1Y","missing-data":"REMOVE"},"date":"2023-09-20"}
+{"_id":{"$oid":"650b5f2759d3f0f1c6e62ec9"},"query":{"api_ids":"JTU4200QUL,JTU480099QUL,JTS4000QUL,JTS1000QUL,JTSQUL,JTS9200QUL,JTS4400QUL,JTU5300QUL,JTS540099QUL,JTU8100QUL,JTS3400QUL,JTU110099QUL,JTS3000QUL,JTS7000QUL,JTU5100QUL,JTS6200QUL,JTS9000QUL,JTU510099QUL,JTU5200QUL,JTU9100QUL,JTU6100QUL,JTS6000QUL,JTS3200QUL,JTS2300QUL,JTS7100QUL,JTS7200QUL","freq":"1M","missing-data":"REMOVE"},"date":"2023-09-20"}
+{"_id":{"$oid":"650bbe171baac70704dd8c36"},"query":{"api_ids":"AFG.MS.MIL.TOTL.P1,ALB.MS.MIL.TOTL.P1","freq":"1Y","missing-data":"REMOVE"},"date":"2023-09-21"}
+{"_id":{"$oid":"650bc42b612d71fda46ae997"},"query":{"api_ids":"AFG.MS.MIL.TOTL.TF.ZS,ALB.MS.MIL.TOTL.TF.ZS","freq":"1Y","missing-data":"REMOVE"},"date":"2023-09-21"}
+{"_id":{"$oid":"650bcd1ffb38a064e8a97fb1"},"query":{"api_ids":"AFG.MS.MIL.XPRT.KD,ALB.MS.MIL.XPRT.KD","freq":"1Y","missing-data":"REMOVE"},"date":"2023-09-21"}
+{"_id":{"$oid":"650c4d8afb38a064e8a97fb4"},"query":{"api_ids":"NCEI999999999999999"},"date":"2023-09-21"}
+{"_id":{"$oid":"650cb95da61593c16cc81e13"},"query":{"api_ids":"RIFSPPAAAD90NB,SOFR30DAYAVG","freq":"1D","missing-data":"REMOVE"},"date":"2023-09-21"}
+{"_id":{"$oid":"650d881c0fe409aa614354c6"},"query":{"api_ids":"AFG.AG.LND.AGRI.K2","freq":"1Y","missing-data":"REMOVE"},"date":"2023-09-22"}
