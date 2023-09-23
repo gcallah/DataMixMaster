@@ -113,7 +113,7 @@ N_HISP = 'Not Hispanic or Latino'
 ETHN_NA = 'Ethnicity Not Available'
 
 
-YEARS = [2018, 2019, 2020, 2021]
+YEARS = [2018, 2019, 2020, 2021, 2022]
 
 # field characteristics:
 LTV_DISP_NAME = 'LTV'  # To test get_disp_name()
@@ -145,7 +145,7 @@ HMDA_FIELDS = {
             2019: {DESCR: '2019', },
             2020: {DESCR: '2020', },
             2021: {DESCR: '2021', },
-            # 2022: not available yet!
+            2022: {DESCR: '2022', },
         },
     },
     PURCH_TYPE: {
