@@ -22,7 +22,7 @@
 {"_id":{"$oid":"6298e4868e44bb72560621a4"},"cat_code":"FOREI","cat_name":"Foreign Aid","factors":["POLI","ECON"]}
 {"_id":{"$oid":"629a2f658e44bb72560621a5"},"cat_code":"ENERG","cat_name":"Energy Usage","factors":["ECON","SOCI","ENVI"]}
 {"_id":{"$oid":"629a329f8e44bb72560621a6"},"cat_code":"FORES","cat_name":"Forestation","factors":["ENVI"]}
-{"_id":{"$oid":"629a32f98e44bb72560621a7"},"cat_code":"CLIMA","cat_name":"Climate Change"}
+{"_id":{"$oid":"629a32f98e44bb72560621a7"},"cat_code":"CLIMA","cat_name":"Climate Change","factors":["ENVI"]}
 {"_id":{"$oid":"629e69678e44bb72560621a8"},"cat_code":"DEMOG","cat_name":"Demographics","factors":["ENVI","SOCI"]}
 {"_id":{"$oid":"629f60268e44bb72560621a9"},"cat_code":"AGRIC","cat_name":"Agriculture","factors":["ECON","ENVI"]}
 {"_id":{"$oid":"62a2c3462433ac6f0370e22e"},"cat_code":"INNOV","cat_name":"Innovation","factors":["ECON","POLI","SOCI","TECH"]}
@@ -38,3 +38,4 @@
 {"_id":{"$oid":"64c137eeca4ca204d50aa022"},"cat_code":"INSUR","cat_name":"Insurance Industry","factors":["ECON"]}
 {"_id":{"$oid":"64c48faa65e0fa374aa2d359"},"cat_code":"BANK","cat_name":"Financial Industry","factors":["ECON"]}
 {"_id":{"$oid":"64f0f451f2aba4d9636e3ccb"},"cat_code":"LEGAL","cat_name":"Law and Enforcement","factors":["LEGA","POLI"]}
+{"_id":{"$oid":"650bbb02dccdba7d87da9e9d"},"cat_code":"MILIT","cat_name":"Military and Arms","factors":["POLI"]}

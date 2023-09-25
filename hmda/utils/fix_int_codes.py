@@ -31,8 +31,8 @@ def fix_ints(states=None, years=None):
             print(f'Working on state {state} in the year {year}')
             fltrs = {fldsd.YEAR: year}
             proj_flds = [fldsd.COUNTY, fldsd.MSA_MD, fldsd.CENSUS_TRACT]
-            docs = dbc.select(db_nm=dbc.HMDA_DB, collect_nm=state,
-                              filters=fltrs, proj=proj_flds, limit=99999999)
+            docs = dbc.select_cursor(db_nm=dbc.HMDA_DB, collect_nm=state,
+                              filters=fltrs, proj=proj_flds, limit=999999999)
             print('Select complete')
             count = 0
             for doc in docs:

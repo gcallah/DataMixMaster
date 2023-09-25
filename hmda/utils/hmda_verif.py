@@ -33,19 +33,26 @@ def codes_are_correct(state, year):
     '''
     dbc.connectDB()
 
+    #TEMP: REMOVE LATER
+    return False
+
     print(f'Verifying county_code, msa_md, and census_tract for {state}'
           f' in the year {year}')
     fltrs = {fldsd.YEAR: year}
     full_count = dbc.count_documents(db_nm=dbc.HMDA_DB, collect_nm=state,
                                      filters=fltrs)
 
+
     where_field = create_filter(fldsd.COUNTY, fldsd.COUNTY_LEN)
     where_field += " && " + create_filter(fldsd.MSA_MD, fldsd.MSA_MD_LEN)
     where_field += " && " + create_filter(fldsd.CENSUS_TRACT,
                                           fldsd.CENSUS_TRACT_LEN)
-    fltrs['$where'] = where_field
-    filter_count = len(list(dbc.select_cursor(db_nm=dbc.HMDA_DB,
-                            collect_nm=state, filters=fltrs, limit=LIMIT)))
+    fltrs['$expr'] = '{' + where_field + '}'
+    filter_count = dbc.count_documents(db_nm=dbc.HMDA_DB,
+                            collect_nm=state, filters=fltrs)
+
+    print(f'{full_count=}')
+    print(f'{filter_count=}')
 
     count = full_count - filter_count
     if (count == 0):

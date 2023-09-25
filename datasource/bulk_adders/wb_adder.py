@@ -235,22 +235,55 @@ DEPENDENCIES = [
     'WLF',
 ]
 
+SPEC_EXCLUDES = [
+    'AUS',
+    'BGR',
+    'CHN',
+    'CAN',
+    'FIN',
+    'FRA',
+    'GBR',
+    'GHA',
+    'HTI',
+    'IND',
+    'ITA',
+    'JAM',
+    'MEX',
+    'NLD',
+    'PHL',
+    'NGA',
+    'NOR',
+    'RUS',
+    'SGP',
+    'SWE',
+    'UKR',
+    'USA',
+    'AFG',
+    'ALB',
+    'DZA',
+    'AGO',
+    'ATG',
+    'ARG',
+    'ARM'
+]
+
 ds_info = {
     PASS_PHRASE: os.environ['DS_ADDER_KEY'],
     CREATOR: source,
-    'indicator': 'FP.CPI.TOTL',
-    NAME: 'Consumer Price Index',
-    DESCR: """
-""",
+    'indicator': 'SH.DYN.MORT',
+    NAME: 'Mortality Rate, Under-5',
+    DESCR: """Under-five mortality rate is the probability per 1,000 that a \
+newborn baby will die before reaching age five, if subject to age-specific \
+mortality rates of the specified year.""",
     CITE: 'World Bank Data Indicators',
     SOURCE: 'The World Bank',
-    CAT_CODE: 'MONET',
-    # CAT_CODE2: 'GOVER',
+    CAT_CODE: 'HEALT',
+    # CAT_CODE2: 'MONET',
     STYPE: '1Y',
-    DOMAIN: INDEX,
-    START_DATE: '1972',
+    DOMAIN: RATE,
+    START_DATE: '1990',
     # 'end_date': '1990',
-    UNITS: 'Consumer Price Index (2010 = 100)',
+    UNITS: 'Probability per 1,000 Live Births',
 }
 
 
@@ -260,7 +293,9 @@ def main():
     countries we've done before.
     """
     countries = cqry.get_choices()
-    exclude_countries = DEPENDENCIES + PREV_DONE_COUNTRIES
+    # exclude_countries = DEPENDENCIES
+    exclude_countries = DEPENDENCIES + SPEC_EXCLUDES
+    # exclude_countries = DEPENDENCIES + PREV_DONE_COUNTRIES
     for code in countries:
         if code in exclude_countries:
             continue
@@ -277,7 +312,7 @@ def main():
         print(f'{ret=}')
         if ret is None:
             print(f"Stopping due to error adding: {this_ds['name']=}")
-            exit(1)
+            # exit(1)
 
 
 if __name__ == "__main__":
