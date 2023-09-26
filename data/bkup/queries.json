@@ -1219,3 +1219,6 @@
 {"_id":{"$oid":"650c4d8afb38a064e8a97fb4"},"query":{"api_ids":"NCEI999999999999999"},"date":"2023-09-21"}
 {"_id":{"$oid":"650cb95da61593c16cc81e13"},"query":{"api_ids":"RIFSPPAAAD90NB,SOFR30DAYAVG","freq":"1D","missing-data":"REMOVE"},"date":"2023-09-21"}
 {"_id":{"$oid":"650d881c0fe409aa614354c6"},"query":{"api_ids":"AFG.AG.LND.AGRI.K2","freq":"1Y","missing-data":"REMOVE"},"date":"2023-09-22"}
+{"_id":{"$oid":"6511ab12c4dd98e990b478db"},"query":{"api_ids":"RIFSPPAAAD30NB,SOFR30DAYAVG","freq":"1D","missing-data":"REMOVE"},"date":"2023-09-25"}
+{"_id":{"$oid":"6511b3fbc4dd98e990b478dc"},"query":{"api_ids":"","freq":"1D","missing-data":"REMOVE"},"date":"2023-09-25"}
+{"_id":{"$oid":"6512d08069a4140706a6206f"},"query":{"api_ids":"AFG.IS.AIR.GOOD.MT.K1,AFG.IS.AIR.DPRT","freq":"1Y","missing-data":"REMOVE"},"date":"2023-09-26"}
