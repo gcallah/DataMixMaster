@@ -33,7 +33,7 @@ INVALID_CAT_CODE = -4
 DSRC_COLLECT = 'DataSources'
 
 # DSRC fields
-IS_SUBSET_MBR = 1  # marks DSRC a member of an DSRC subset
+IS_SUBSET_MBR = 1  # marks DSRC a member of a DSRC subset
 
 dsrc_list = None
 dsrc_dict = None

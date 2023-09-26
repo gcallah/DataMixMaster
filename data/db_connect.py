@@ -1,5 +1,5 @@
 """
-This file contains some common MongoDB code.
+This is the interface to our database, whatever our database may be.
 """
 import os
 import json

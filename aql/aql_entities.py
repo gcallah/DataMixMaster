@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
-
-# Copyright 2021 API MixMaster LLC. All rights reserved.
 """
 File contains classes AQL program.
 """
 from typing import List
+
+from common.constants import (
+    NAME,
+)
 
 import data.freq as frq
 import datasource.col as col
@@ -28,7 +30,6 @@ ORIGIN = 'origin'
 FUNC = 'func'
 CLOSED = 'closed'
 LABEL = 'label'
-NAME = 'name'
 
 NEWLINE = '\n'
 TAB = '\t'

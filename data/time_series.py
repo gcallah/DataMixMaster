@@ -2,6 +2,9 @@
 Our interface to our own time series data.
 For now we are limiting this to series with a date and a single value.
 """
+from common.constants import (
+    NAME,
+)
 import data.db_connect as dbc
 import data.data_fmts as dfmt
 import data.domain as dom
@@ -10,7 +13,6 @@ import data.freq as frq
 TIME_SERIES_COLLECT = 'time_series'
 
 # times series fields:
-NAME = 'name'
 TITLE = 'title'
 FREQ = 'freq'
 DATA_TYPE = 'data_type'

@@ -3,6 +3,10 @@ This module contains AQL entities dealing with transforming data columns.
 """
 import random
 
+from common.constants import (
+    NAME,
+)
+
 import datasource.col as col
 import datasource.data_frame as dfr
 import datasource.data_series as dsrs
@@ -21,7 +25,6 @@ DEF_ORIGIN = aent.DEF_ORIGIN
 
 TYPE = 'type'
 RENAME = 'rename'
-NAME = 'name'
 FORMAT = 'format'
 RESAMPLE = 'resample'
 COL_TIS_ORDER = [NAME, TYPE, RESAMPLE, FORMAT, RENAME]

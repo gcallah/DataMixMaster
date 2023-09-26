@@ -43,6 +43,8 @@ from data.domain import (  # noqa F401
 
 import datasource.ds_adder as dadd
 
+from datasource.sources.wbank_source import INDICATOR
+
 import geo_data.country_query as cqry
 
 PASS_PHRASE = dadd.PASS_PHRASE
@@ -236,54 +238,35 @@ DEPENDENCIES = [
 ]
 
 SPEC_EXCLUDES = [
-    'AUS',
-    'BGR',
+    'BRA',
     'CHN',
     'CAN',
-    'FIN',
-    'FRA',
-    'GBR',
-    'GHA',
-    'HTI',
-    'IND',
     'ITA',
-    'JAM',
     'MEX',
-    'NLD',
     'PHL',
-    'NGA',
-    'NOR',
     'RUS',
-    'SGP',
+    'ESP',
     'SWE',
-    'UKR',
+    'UGA',
     'USA',
-    'AFG',
-    'ALB',
-    'DZA',
-    'AGO',
-    'ATG',
-    'ARG',
-    'ARM'
 ]
 
 ds_info = {
     PASS_PHRASE: os.environ['DS_ADDER_KEY'],
     CREATOR: source,
-    'indicator': 'SH.DYN.MORT',
-    NAME: 'Mortality Rate, Under-5',
-    DESCR: """Under-five mortality rate is the probability per 1,000 that a \
-newborn baby will die before reaching age five, if subject to age-specific \
-mortality rates of the specified year.""",
+    INDICATOR: 'SH.STA.OWAD.ZS',
+    NAME: 'Prevalence of Overweight Adults',
+    DESCR: """
+""",
     CITE: 'World Bank Data Indicators',
     SOURCE: 'The World Bank',
     CAT_CODE: 'HEALT',
-    # CAT_CODE2: 'MONET',
+    # CAT_CODE2: 'CLIMA',
     STYPE: '1Y',
-    DOMAIN: RATE,
+    DOMAIN: PERCENT,
     START_DATE: '1990',
-    # 'end_date': '1990',
-    UNITS: 'Probability per 1,000 Live Births',
+    'end_date': '2016',
+    UNITS: 'Percentage of Adults',
 }
 
 
@@ -291,12 +274,15 @@ def main():
     """
     We may want to exclude just dependencies, or dependencies plus
     countries we've done before.
+    Or we may even want to include just the PREV_DONE_COUNTRIES when the
+    World Bank has spotty data.
     """
     countries = cqry.get_choices()
     # exclude_countries = DEPENDENCIES
     exclude_countries = DEPENDENCIES + SPEC_EXCLUDES
     # exclude_countries = DEPENDENCIES + PREV_DONE_COUNTRIES
-    for code in countries:
+    # for code in countries:
+    for code in PREV_DONE_COUNTRIES:
         if code in exclude_countries:
             continue
         this_ds = ds_info.copy()
@@ -307,12 +293,12 @@ def main():
         print(f'\n********\n{dsrc}\n********\n')
         auth_key = this_ds[PASS_PHRASE]
         del this_ds[PASS_PHRASE]
-        ret = 1
+        # ret = 1
         ret = dsrc.to_db(pass_phrase=auth_key, user='gcallah@mac.com')
         print(f'{ret=}')
         if ret is None:
             print(f"Stopping due to error adding: {this_ds['name']=}")
-            # exit(1)
+            exit(1)
 
 
 if __name__ == "__main__":

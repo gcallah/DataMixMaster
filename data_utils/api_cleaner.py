@@ -2,10 +2,14 @@ import data.db_connect as dbc
 
 import api_data.api_query as aqry
 
-FLD_TO_CLEAN = aqry.DESCR  # different each run
-BAD_PAT = '    '
-BAD_PAT2 = '  '
-GOOD_PAT = ' '
+from common.constants import NAME
+
+from datasource.sources.wbank_source import INDICATOR
+
+FLD_TO_CLEAN = 'descr'  # different each run
+BAD_PAT = ' (from The World Bank)'
+# BAD_PAT2 = '  '
+GOOD_PAT = ''
 
 db_nm = None
 
@@ -19,7 +23,7 @@ def create_filter():
     """
     This one you fill in "by hand."
     """
-    return {FLD_TO_CLEAN: {'$regex': BAD_PAT}}
+    return {INDICATOR: 'EN.ATM.CO2E.PC'}
 
 
 def fetch_data() -> list:
@@ -36,7 +40,6 @@ def clean_func(rec):
     This one you fill in "by hand."
     """
     rec[FLD_TO_CLEAN] = rec[FLD_TO_CLEAN].replace(BAD_PAT, GOOD_PAT)
-    rec[FLD_TO_CLEAN] = rec[FLD_TO_CLEAN].replace(BAD_PAT2, GOOD_PAT)
     return rec
 
 

@@ -69,7 +69,7 @@ DSRC_FIELDS = {
     },
     END_DATE: {
         ff.DISP_NAME: 'End Date',
-        ff.DESCR: 'The ending date of the data',
+        ff.DESCR: 'The ending date of the data (if not currernt)',
     },
     DESCR: {
         ff.DISP_NAME: 'Description',

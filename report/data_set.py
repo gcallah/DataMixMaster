@@ -21,6 +21,9 @@ from common.api_consts import (
     SOURCE,
     STYPE,
 )
+from common.constants import (
+    NAME,
+)
 import common.time_fmts as tfmt
 
 import data.domain as dom
@@ -49,7 +52,6 @@ METHOD = 'method'
 
 # DataSet fields
 POSTAL_CODE = 'postal code'
-NAME = 'name'
 DESCR = 'descr'
 TAG = 'tag'
 API_RESP_HDRS = 'api_resp_hdrs'
