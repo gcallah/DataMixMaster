@@ -4,7 +4,7 @@ File contains classes AQL program.
 """
 from typing import List
 
-from common.constants import (
+from common.constants import (  # noqa F401
     NAME,
 )
 
