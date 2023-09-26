@@ -293,7 +293,7 @@ def count_documents(db_nm, collect_nm, filters={}):
     """
     Counts the documents in a collection, with an optional filter applied.
     """
-    return client[db_nm][collect_nm].count_documents(filter=filters)
+    return client[db_nm][collect_nm].count_documents(filters)
 
 
 def rename(db_nm: str, collect_nm: str, nm_map: dict):
@@ -395,4 +395,4 @@ def append_to_list(db_nm, collect_nm, filter_fld_nm, filter_fld_val,
 
 
 def aggregate(db_nm, collect_nm, pipeline):
-    return client[db_nm][collect_nm].aggregate(pipeline)
+    return client[db_nm][collect_nm].aggregate(pipeline, allowDiskUse=True)

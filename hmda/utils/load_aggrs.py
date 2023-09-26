@@ -12,7 +12,7 @@ def get_aggr_dict(aggr_flds=None):
     fields = {}
 
     if aggr_flds is None:
-        aggr_flds = agq.get_aggr_flds
+        aggr_flds = agq.get_aggr_flds()
 
     for fld_nm in aggr_flds:
         for choice in flds_int.get_choices(fld_nm):
@@ -92,6 +92,8 @@ def create_aggrs():
     states = st.fetch_state_codes()
 
     years = fldsd.YEARS
+    years = [2022]
+    states = ['CT','ME','MA','NH','RI','VT','WY','AK','ND','SD','MT','HI','DC','DE']
 
     fields_dict = get_aggr_dict()
 
@@ -135,7 +137,7 @@ def create_aggrs():
 
 
 def main():
-    add_aggr_field(aggr_fld=fldsd.ETHN)
+    create_aggrs()
 
 
 if __name__ == '__main__':
