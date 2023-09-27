@@ -1222,3 +1222,6 @@
 {"_id":{"$oid":"6511ab12c4dd98e990b478db"},"query":{"api_ids":"RIFSPPAAAD30NB,SOFR30DAYAVG","freq":"1D","missing-data":"REMOVE"},"date":"2023-09-25"}
 {"_id":{"$oid":"6511b3fbc4dd98e990b478dc"},"query":{"api_ids":"","freq":"1D","missing-data":"REMOVE"},"date":"2023-09-25"}
 {"_id":{"$oid":"6512d08069a4140706a6206f"},"query":{"api_ids":"AFG.IS.AIR.GOOD.MT.K1,AFG.IS.AIR.DPRT","freq":"1Y","missing-data":"REMOVE"},"date":"2023-09-26"}
+{"_id":{"$oid":"6512f67e08835c4c25549847"},"query":{"api_ids":"ARE.MS.MIL.TOTL.TF.ZS","freq":"1Y","missing-data":"REMOVE"},"date":"2023-09-26"}
+{"_id":{"$oid":"6512f6964ead6ceb58549847"},"query":{"api_ids":"ARE.MS.MIL.TOTL.TF.ZS,ARE.MS.MIL.TOTL.P1","freq":"1Y","missing-data":"REMOVE"},"date":"2023-09-26"}
+{"_id":{"$oid":"651337cbe37a4b4af3cf2c9e"},"query":{"api_ids":"RIFSPPAAAD30NB,SOFR30DAYAVG","freq":"1D","missing-data":"REMOVE"},"date":"2023-09-26"}
