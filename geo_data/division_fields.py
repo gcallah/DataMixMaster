@@ -9,10 +9,10 @@ from geo_data.consts import (
     POP2020_DESCR,
     POP2020_DISP_NAME,
 )
+from geo_data.region_consts import REGION
 
 DIV_NM = 'name'
 DIV_CODE = 'code'
-REGION = 'region'
 
 STATE_LINK = 'state_link'
 STATES = 'States'

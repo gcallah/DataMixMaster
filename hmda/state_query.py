@@ -9,10 +9,10 @@ COL_HDR_PARAM = 'col_hdr'
 
 TEST_LOANS = [
     {
-        'activity_year': '2021',
+        fldsd.YEAR: '2021',
         'lei': '54930034MNPILHP25H80',
         'derived_msa-md': '99999',
-        'state_code': 'AL',
+        fldsd.STATE: 'AL',
         'county_code': '01043',
         'census_tract': '01043964700',
         'conforming_loan_limit': 'C',

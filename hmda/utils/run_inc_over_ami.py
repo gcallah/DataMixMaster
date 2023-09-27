@@ -35,7 +35,7 @@ def calc_inc_over_ami(state, year):
                                       'as': 'curr',
                                       'cond':
                                       {'$eq':
-                                       ['$$curr.year', '$activity_year']}
+                                       ['$$curr.year', f'${fldsd.YEAR}']}
                                       }},
                                      0]}
                                    }}}},
