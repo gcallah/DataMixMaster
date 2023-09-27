@@ -10,14 +10,20 @@ from common.api_consts import (  # noqa F401
     NAME,
     START_DATE,
     STATE_CODE,
+    STYPE,
 )
 from common.fields import (
     CHECKBOX,
     FLD_TYPE,
+    HIDDEN,
     MAP,
 )
+
+import api_data.cat_query as caqry
+
 import data.freq as frq
-import geo_data.country_query as cqry
+
+import geo_data.country_query as coqry
 import geo_data.state_query as sqry
 
 ADD = 'Add'
@@ -25,12 +31,17 @@ CATEGORY = 'Category'
 CATEGORY2 = 'Category 2'
 DSRC_ID = 'dsrc_id'
 DSRC_TYPE = 'dsrc_type'
+ID = 'id'
+ID_DISP = 'ID'
 STATE = 'State'
-FREQ = 'freq'
 FREQUENCY = 'Frequency'
 SUBSET = 'subset'
 
 DSRC_FIELDS = {
+    ID: {
+        ff.DISP_NAME: ID_DISP,
+        HIDDEN: True,
+    },
     ADD: {
         ff.DISP_NAME: ADD,
         ff.DESCR: 'Add this data source to report',
@@ -43,22 +54,24 @@ DSRC_FIELDS = {
     CAT_CODE: {
         ff.DISP_NAME: CATEGORY,
         ff.DESCR: 'The primary category of the data source',
+        MAP: caqry.get_choices(),
     },
     CAT_CODE2: {
         ff.DISP_NAME: CATEGORY2,
         ff.DESCR: 'The secondary category of the data source',
+        MAP: caqry.get_choices(),
     },
     COUNTRY: {
         ff.DISP_NAME: 'Country',
         ff.DESCR: 'The country of the data source',
-        MAP: cqry.get_choices(),
+        MAP: coqry.get_choices(),
     },
     STATE_CODE: {
         ff.DISP_NAME: STATE,
         ff.DESCR: 'The state of the data source',
         MAP: sqry.get_choices(),
     },
-    FREQ: {
+    STYPE: {
         ff.DISP_NAME: FREQUENCY,
         ff.DESCR: 'The frequency of the data',
         MAP: frq.get_choices(),

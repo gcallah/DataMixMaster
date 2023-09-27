@@ -7,7 +7,7 @@ from common.form_filler import (
 BAR = 'bar'
 CHECKBOX = 'checkbox'
 CLICK = 'click'
-FLD_TYPE = 'field-type'
+FLD_TYPE = 'type'
 FLOAT = 'float'
 DEC_PLACES = 'decimal-places'
 GRAPH = 'graph'

@@ -18,3 +18,5 @@ CODE = 'code'
 NAME = 'name'
 
 SORT = 'sort'
+
+FREQ = 'freq'

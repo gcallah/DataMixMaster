@@ -63,8 +63,8 @@ def test_add_bad_cat():
     """
     with pytest.raises(ValueError):
         dqry.add({dqry.DSRC_ID: gen_dsrc_id(),
-                         dqry.FREQ: frq.DAILY,
-                         dqry.CAT_CODE: "Garbage Cat!!!!"})
+                  dqry.FREQ: frq.DAILY,
+                  dqry.CAT_CODE: "Garbage Cat!!!!"})
 
 
 def test_add_bad_cat2():

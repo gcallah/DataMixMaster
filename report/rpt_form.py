@@ -1,6 +1,8 @@
 """
 What a client needs to send to get a report.
 """
+from common.constants import FREQ
+
 import common.form_filler as ff
 
 import data.freq as frq
@@ -14,7 +16,6 @@ API_IDS = 'api_ids'
 DATE_RANGE = 'DateRange'
 FMT = 'fmt'
 FORMAT = 'fmt'
-FREQ = 'freq'
 MISSING_DATA = 'missing-data'
 PAGE = 'page'
 SPEC_FILE_NM = 'spec_file_nm'

@@ -5,6 +5,7 @@ File contains classes AQL program.
 from typing import List
 
 from common.constants import (  # noqa F401
+    FREQ,
     NAME,
 )
 
@@ -25,7 +26,6 @@ TAB_STOP = 4
 DEF_COL_SPECS_NM = "def_column_specs"
 DEF_TYPE = col.FLOAT64
 
-FREQ = 'freq'
 ORIGIN = 'origin'
 FUNC = 'func'
 CLOSED = 'closed'

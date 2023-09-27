@@ -40,7 +40,7 @@ PARAMS = 'params'
 ALL = 'All'
 NONE = 'None'
 
-DISP_NAME = 'display_name'
+DISP_NAME = 'name'
 DESCR = 'description'
 LOW_VAL = 'low_value'
 HI_VAL = 'high_value'

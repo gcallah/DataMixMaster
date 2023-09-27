@@ -3,7 +3,10 @@ This is our interface to our dsrc data.
 """
 from copy import deepcopy
 
-from common.constants import SUCCESS
+from common.constants import (
+    FREQ,
+    SUCCESS,
+)
 
 import data.db_connect as dbc
 import data.query as qry
@@ -21,7 +24,6 @@ from ETL.dsrc_fields import (
     DESCR,
     DSRC_ID,
     DSRC_TYPE,
-    FREQ,
     NAME,
     SUBSET,
 )

@@ -6,14 +6,14 @@ might survive a little while.
 """
 import re
 
+from common.api_consts import STYPE  # noqa F401
+from common.constants import FREQ  # noqa F401
+
 from common.time_fmts import WEEKS_PER_YEAR, MONTHS_PER_YEAR
 from common.time_fmts import DAYS_PER_WEEK, MONTHS_PER_QTR
 from common.time_fmts import QTRS_PER_YEAR, DAYS_PER_YEAR
 from common.time_fmts import DAYS_PER_MONTH, WEEKS_PER_MONTH
 from common.time_fmts import DAYS_PER_QTR, WEEKS_PER_QTR, period_days
-
-STYPE = 'stype'
-FREQ = 'freq'
 
 VALID_DATE_UNITS = ['D', 'W', 'M', 'Q', 'Y']
 
