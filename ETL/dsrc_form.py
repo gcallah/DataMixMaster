@@ -45,6 +45,7 @@ DSRC_FORM_FLDS = [
         ff.QSTN: 'Country',
         ff.OPT: True,
         ff.DEFAULT: ff.ALL,
+        ff.MULTI: True,
         ff.CHOICES: ctrqry.get_choices(),
     },
     {
@@ -52,6 +53,7 @@ DSRC_FORM_FLDS = [
         ff.QSTN: 'U.S. State',
         ff.OPT: True,
         ff.DEFAULT: ff.ALL,
+        ff.MULTI: True,
         ff.CHOICES: stqry.get_choices(),
     },
 ]
