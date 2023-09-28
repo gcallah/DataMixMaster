@@ -125,9 +125,16 @@ def get_state_nm(code):
     return states.get(code, None)
 
 
-def state_exists(code):
+def exists(code):
     states = fetch_dict()
     return code in states
+
+
+def state_exists(code):
+    """
+    For backwards compatibility.
+    """
+    return exists(code)
 
 
 def fetch_by_code(code):
