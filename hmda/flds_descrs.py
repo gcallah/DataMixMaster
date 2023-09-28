@@ -1,3 +1,4 @@
+from common.api_consts import (STATE_CODE)
 from common.fields import (
     FLD_TYPE,
     FLOAT,
@@ -27,7 +28,7 @@ from api_server.consts import (
 
 # Let's match the HMDA field names.
 YEAR = 'activity_year'
-STATE = 'state_code'
+STATE = STATE_CODE
 CENSUS_TRACT = 'census_tract'
 CENSUS_TRACT_LEN = 11
 LTV = 'loan_to_value_ratio'

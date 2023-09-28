@@ -1,9 +1,12 @@
 from api_server.consts import (UNCOUNTRY)
+from common.api_consts import (STATE_CODE)
+
 import geo_data.division_query as dvq
 import geo_data.region_query as rgq
 import geo_data.state_query as stq
 from geo_data.un_region_consts import UN_REGION
 import geo_data.un_region_query as unrq
+from geo_data.region_consts import (REGION, REGION_CODE)
 import geo_data.un_subregion_query as unsrq
 import geo_data.un_subregion_fields as unsrflds
 import geo_data.country_query as cntrq
@@ -18,7 +21,7 @@ def get_all_sub_lvls(level=None, codes=None):
     """
     if (level == agf.CNTRY):
         return rgq.fetch_codes()
-    elif (level == agf.REGION):
+    elif (level == REGION):
         regs = []
         if (codes is None):
             regs = rgq.fetch_dict()
@@ -45,7 +48,7 @@ def get_all_sub_lvls(level=None, codes=None):
 
 ALL_LEVEL_CODES = {
     agf.CNTRY: [agf.US],
-    agf.REGION: rgq.fetch_codes(),
+    REGION: rgq.fetch_codes(),
     agf.DIVISION: dvq.fetch_codes(),
     agf.STATE: stq.fetch_codes(),
 }
@@ -59,9 +62,9 @@ def get_all_of_lvl(level):
 
 
 LEVEL_TO_SUB_CODE = {
-    agf.CNTRY: agf.REG_CODE,
-    agf.REGION: agf.DIV_CODE,
-    agf.DIVISION: agf.ST_CODE,
+    agf.CNTRY: REGION_CODE,
+    REGION: agf.DIV_CODE,
+    agf.DIVISION: STATE_CODE,
 }
 
 
@@ -75,9 +78,9 @@ def get_sub_lvl_code(level):
 
 LEVEL_TO_CODE = {
     agf.CNTRY: agf.CNTRY,
-    agf.REGION: agf.REG_CODE,
+    REGION: REGION_CODE,
     agf.DIVISION: agf.DIV_CODE,
-    agf.STATE: agf.ST_CODE,
+    agf.STATE: STATE_CODE,
 }
 
 
@@ -91,9 +94,9 @@ def get_lvl_code(level):
 
 CODE_TO_LEVEL = {
     agf.CNTRY: agf.CNTRY,
-    agf.REG_CODE: agf.REGION,
+    REGION_CODE: REGION,
     agf.DIV_CODE: agf.DIVISION,
-    agf.ST_CODE: agf.STATE,
+    STATE_CODE: agf.STATE,
 }
 
 

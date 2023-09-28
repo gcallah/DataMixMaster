@@ -3,6 +3,7 @@ from common.form_filler import (DISP_NAME)
 import geo_data.division_query as divq
 import geo_data.geo_entities as gutil
 import geo_data.region_query as regq
+from geo_data.region_consts import REGION_CODE
 
 import hmda.flds_descrs as fldsd
 import hmda.flds_interface as fldsi
@@ -98,8 +99,8 @@ def update_to_md(aggrs, origin):
                     value = year[fld]
                     fld_nm = vals[fldsi.REV_FLD_NM]
                     fld_val = vals[fldsi.REV_FLD_VAL]
-                    link = f'{origin}/HMDA/Raw/results?state_code={st}' \
-                           f'&activity_year={year_val}&{fld_nm}={fld_val}'
+                    link = f'{origin}/HMDA/Raw/results?{fldsd.STATE}={st}' \
+                           f'&{fldsd.YEAR}={year_val}&{fld_nm}={fld_val}'
                     year[fld] = f'[{value}]({link})'
     return aggrs
 
@@ -156,7 +157,7 @@ def fetch_aggr_data(flds: list, states: list = None, nation: bool = False,
                                     nat_naming)
 
     def reg_naming(reg): return regq.get_choices()[reg] + ' ' + agf.REG_DISP
-    reg_aggr = fetch_geo_group_docs(regions, agf.REG_CODE,
+    reg_aggr = fetch_geo_group_docs(regions, REGION_CODE,
                                     proj_flds, reg_naming)
 
     def div_naming(div): return divq.get_choices()[div] + ' ' + agf.DIV_DISP
@@ -194,7 +195,7 @@ def fetch_aggrs(flds: list, states: list = None, nation: bool = False,
                      fldsd.YEAR,
                      fldsd.COUNTRY,
                      agf.DIV_CODE,
-                     agf.REG_CODE]
+                     REGION_CODE]
         for field in flds:
             proj_flds.extend(fldsi.get_all_col_hdr(field))
 
@@ -215,11 +216,11 @@ def fetch_aggrs(flds: list, states: list = None, nation: bool = False,
         curr_code = divq.get_choices()[curr_code]
         doc[agf.DIV_CODE] = curr_code + " " + agf.DIV_DISP
 
-    region_docs = get_geo_group_docs(region, agf.REG_CODE, proj_flds)
+    region_docs = get_geo_group_docs(region, REGION_CODE, proj_flds)
     for doc in region_docs:
-        curr_code = doc[agf.REG_CODE]
+        curr_code = doc[REGION_CODE]
         curr_code = regq.get_choices()[curr_code]
-        doc[agf.REG_CODE] = curr_code + " " + agf.REG_DISP
+        doc[REGION_CODE] = curr_code + " " + agf.REG_DISP
 
     docs = national_docs + region_docs + division_docs + states_docs
 

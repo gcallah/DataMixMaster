@@ -355,7 +355,7 @@ def add_aggr_api(areas, aggr_type, field, geo_level):
                   'domain': AVERAGE,
                   'rename': final_name,
                 },
-                'activity_year': {'rename': 'Year'},
+                fldsd.YEAR: {'rename': 'Year'},
               },
               'APIsubset': {'KouKou': 0, 'SFA': 1, 'Africa': 0, 'Test': 0},
               'dtype': 'time series',
@@ -370,7 +370,7 @@ def add_aggr_api(areas, aggr_type, field, geo_level):
               'units': units,
               'start_date': '2018',
               'key_type': 'BY_NAME',
-              'pk_nm': 'activity_year',
+              'pk_nm': fldsd.YEAR,
               'source': 'HMDA',
               'pk_fmt': '%Y'
             }
