@@ -36,7 +36,6 @@ def get_choices():
     fld_names = get_query_fld_names()
     for fld in fld_names:
         choices[fld] = fldsi.get_sub_fld(fld, ff.DISP_NAME)
-    print(choices)
     return choices
 
 AGGR_FORM_FLDS = [
