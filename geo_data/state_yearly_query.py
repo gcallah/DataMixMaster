@@ -35,6 +35,8 @@ DEBT_TO_SECUR_MAP = {
 STATE_YR_DB = dbc.GEO_DB
 STATE_YR_COLLECT = 'USStatesYearly'
 
+YEAR_POS = 1
+
 # securitization %s:
 SECUR_PCTS = {
     AUTO_DEBT: .12,
@@ -92,6 +94,16 @@ def fetch_dict():
     pass
 
 
+def fetch_by_state(state_code):
+    states = fetch_dict()
+    this_state = {}
+    for key in states:
+        if states[key][STATE_CODE] == state_code:
+            year = key[YEAR_POS]
+            this_state[year] = states[key]
+    return this_state
+
+
 def fetch_by_key(state_code, year):
     states = fetch_dict()
     return states.get((state_code, year))
@@ -111,6 +123,12 @@ def get_secur_fld(fld):
 STATE_DEBT_RPT_FLDS = [AUTO_DEBT, CREDIT_CARD_DEBT, STUDENT_LOAN_DEBT]
 
 
+def fill_secur_fld(fld, rec):
+    secur_fld = get_secur_fld(fld)
+    if secur_fld:
+        rec[secur_fld] = round(get_secur_amt(rec[fld], fld), 2)
+
+
 def state_debt_rpt(state_code, year):
     state_yr = fetch_by_key(state_code, year)
     if not state_yr:
@@ -121,9 +139,24 @@ def state_debt_rpt(state_code, year):
         rpt[YEAR] = state_yr[YEAR]
         for fld in STATE_DEBT_RPT_FLDS:
             rpt[fld] = state_yr[fld]
-            secur_fld = get_secur_fld(fld)
-            if secur_fld:
-                rpt[secur_fld] = get_secur_amt(rpt[fld], fld)
+            fill_secur_fld(fld, rpt)
+        return rpt
+
+
+def state_yearly_debt_rpt(state_code):
+    state_yrs = fetch_by_state(state_code)
+    if not state_yrs:
+        return None
+    else:
+        rpt = {}
+        for year in state_yrs:
+            rec = {}
+            rpt[year] = rec
+            year_rec = state_yrs[year]
+            rec[STATE_CODE] = year_rec[STATE_CODE]
+            for fld in STATE_DEBT_RPT_FLDS:
+                rec[fld] = year_rec[fld]
+                fill_secur_fld(fld, rec)
         return rpt
 
 
@@ -153,7 +186,9 @@ def main():
     """
     Run this as a program to see the output formats!
     """
-    print(state_debt_rpt('AK', '2022'))
+    # print(fetch_by_state('AK'))
+    # print(state_debt_rpt('AK', '2021'))
+    print(state_yearly_debt_rpt('AK'))
 
 
 if __name__ == '__main__':
