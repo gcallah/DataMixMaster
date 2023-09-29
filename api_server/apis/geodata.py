@@ -81,6 +81,7 @@ from api_server.consts import (
 )
 
 USSTATE_YR = 'USStateYearly'
+DEBT = 'debt'
 
 api = Namespace(GEO_DATA, 'Fetching our geographical data.')
 
@@ -569,7 +570,7 @@ class USStateRetrieve(Resource):
             raise wz.NotFound(f'No state found with {code=}')
 
 
-@api.route(f'/{USSTATE_YR}/{REPORT}/<state>/<year>')
+@api.route(f'/{USSTATE_YR}/{REPORT}/{DEBT}/<state>/<year>')
 class USStateDebtReport(Resource):
     """
     Get the debt report for a state.

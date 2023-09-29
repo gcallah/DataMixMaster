@@ -44,6 +44,7 @@ from api_server.apis.geodata import (  # noqa F401
     COUNTRIES,
     CENSUS_TRACT_FIELDS,
     CENSUS_TRACT_FORM,
+    DEBT,
     USDIVISION_FIELDS,
     USREGION_FIELDS,
     USSTATE_FIELDS,
