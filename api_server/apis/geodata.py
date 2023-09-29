@@ -43,6 +43,8 @@ import geo_data.state_fields as staflds
 import geo_data.state_form as staform
 import geo_data.state_query as staqry
 
+import geo_data.state_yearly_query as syqry
+
 import geo_data.un_region_fields as unregflds
 import geo_data.un_region_form as unregform
 import geo_data.un_region_query as unregqry
@@ -62,8 +64,9 @@ from api_server.consts import (
     MAP,
     MSA,
     MSAS,
-    RETRIEVE,
     REQ_ORIGIN,
+    REPORT,
+    RETRIEVE,
     UNREGIONS,
     UNSUBREGION,
     UNSUBREGIONS,
@@ -77,7 +80,7 @@ from api_server.consts import (
     USSTATES,
 )
 
-# in HTTP header:
+USSTATE_YR = 'USStateYearly'
 
 api = Namespace(GEO_DATA, 'Fetching our geographical data.')
 
@@ -564,6 +567,21 @@ class USStateRetrieve(Resource):
             return state
         else:
             raise wz.NotFound(f'No state found with {code=}')
+
+
+@api.route(f'/{USSTATE_YR}/{REPORT}/<state>/<year>')
+class USStateDebtReport(Resource):
+    """
+    Get the debt report for a state.
+    """
+    @api.response(HTTPStatus.OK, 'Success')
+    @api.response(HTTPStatus.NOT_FOUND, 'Data not found')
+    def get(self, state, year):
+        debt_rpt = syqry.state_debt_rpt(state, year)
+        if debt_rpt:
+            return debt_rpt
+        else:
+            raise wz.NotFound(f'No data found for {state=} and {year=}')
 
 
 UNREGION_FIELDS = 'UNRegion query fields'
