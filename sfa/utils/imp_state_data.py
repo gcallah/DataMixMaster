@@ -7,8 +7,8 @@ from common.api_consts import STATE_CODE
 from common.fields import YEAR
 
 import geo_data.state_query as sqry
-from geo_data.state_annual_query import (
-    STATE_ANN_COLLECT,
+from geo_data.state_yearly_query import (
+    STATE_YR_COLLECT,
     STATE_DB,
 )
 
@@ -111,7 +111,7 @@ def load_data(data, data_name):
             filters = create_filters(doc)
             updates = create_updates(doc, data_name)
             print(f'Going to upsert {doc} using {filters=} and {updates=}')
-            dbc.upsert_doc(db_nm, STATE_ANN_COLLECT, filters, updates)
+            dbc.upsert_doc(db_nm, STATE_YR_COLLECT, filters, updates)
 
 
 def print_data(data):

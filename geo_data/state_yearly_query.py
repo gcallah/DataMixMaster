@@ -1,0 +1,117 @@
+"""
+This is our interface to our state data.
+We never expect our users to add or delete state,
+so we make no provisions for that.
+"""
+from copy import deepcopy
+
+from common.api_consts import STATE_CODE
+
+from common.fields import YEAR
+
+import data.db_connect as dbc
+import data.query as qry  # noqa F401
+
+from geo_data.state_yearly_fields import (
+    AUTO_DEBT,
+    CREDIT_CARD_DEBT,
+    MORTGAGE_DEBT,
+    STUDENT_LOAN_DEBT,
+    AUTO_DELINQ,
+    CREDIT_CARD_DELINQ,
+    MORTGAGE_DELINQ,
+    STUDENT_LOAN_DELINQ,
+)
+
+SUCCESS = 0
+STATE_DOESNT_EXIST = -2
+
+STATE_YR_DB = dbc.GEO_DB
+STATE_YR_COLLECT = 'USStatesYearly'
+
+TEST_STATE_CODE = 'IL'
+TEST_YEAR = '2021'
+
+TEST_STATE_YR = {
+    STATE_CODE: TEST_STATE_CODE,
+    YEAR: TEST_YEAR,
+    AUTO_DEBT: 4630,
+    CREDIT_CARD_DEBT: 3060,
+    MORTGAGE_DEBT: 33570,
+    STUDENT_LOAN_DEBT: 6110,
+    AUTO_DELINQ: 3.87,
+    CREDIT_CARD_DELINQ: 7.04,
+    MORTGAGE_DELINQ: 0.62,
+    STUDENT_LOAN_DELINQ: 4.71,
+}
+
+state_yr_list = None
+state_yr_dict = None
+
+
+def fetch_list():
+    """
+    Fetch all states' annual data: returns a list.
+    """
+    global state_yr_list
+    if not state_yr_list:
+        state_yr_list = []
+        db_nm = dbc.setup_connection(STATE_YR_DB)
+        state_yr_list = dbc.fetch_all(db_nm, STATE_YR_COLLECT,
+                                      no_id=True,
+                                      sort=dbc.ASC,
+                                      sort_fld=STATE_CODE)
+    return deepcopy(state_yr_list)
+
+
+def make_key(state_yr):
+    return (state_yr[STATE_CODE], state_yr[YEAR])
+
+
+def fetch_dict():
+    global state_yr_dict
+    if not state_yr_dict:
+        state_yr_dict = {}
+        state_list = fetch_list()
+        for state_yr in state_list:
+            state_yr_dict[make_key(state_yr)] = state_yr
+    return deepcopy(state_yr_dict)
+    pass
+
+
+def fetch_by_key(state_code, year):
+    states = fetch_dict()
+    return states[(state_code, year)]
+
+
+def clear_cache():
+    global state_yr_list
+    global state_yr_dict
+    state_yr_list = None
+    state_yr_dict = None
+
+
+def add(state):
+    db_nm = dbc.setup_connection(STATE_YR_DB)
+    ret = dbc.insert_doc(db_nm, STATE_YR_COLLECT, state)
+    clear_cache()
+    return ret
+
+
+def delete(code, year):
+    db_nm = dbc.setup_connection(STATE_YR_DB)
+    ret = dbc.del_one(db_nm, STATE_YR_COLLECT,
+                      {STATE_CODE: code, YEAR: year})
+    clear_cache()
+    return ret
+
+
+def main():
+    """
+    Run this as a program to see the output formats!
+    """
+    pass
+
+
+if __name__ == '__main__':
+    main()

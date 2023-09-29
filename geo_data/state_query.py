@@ -63,10 +63,7 @@ def fetch_dict():
     """
     global state_dict
     if not state_dict:
-        state_dict = {}
-        state_list = fetch_list()
-        for state in state_list:
-            state_dict[state[STATE_CODE]] = state
+        state_dict = qry.list_to_dict(STATE_CODE, fetch_list())
     return deepcopy(state_dict)
 
 

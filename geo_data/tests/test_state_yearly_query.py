@@ -1,0 +1,42 @@
+"""
+This module tests our code for state yearly data queries
+"""
+from copy import deepcopy
+
+import pytest
+
+import geo_data.state_yearly_query as syqry
+
+TEST_CODE = syqry.TEST_STATE_CODE
+TEST_YEAR = syqry.TEST_YEAR
+
+
+@pytest.fixture(scope='function')
+def temp_state_yr():
+    """
+    Creates an annual state record, then deletes it after test runs.
+    """
+    new_state = deepcopy(syqry.TEST_STATE_YR)
+    syqry.add(new_state)
+    yield new_state
+    syqry.delete(syqry.TEST_STATE_CODE, syqry.TEST_YEAR)
+
+
+def test_fetch_list(temp_state_yr):
+    states = syqry.fetch_list()
+    assert isinstance(states, list)
+    assert len(states) > 0
+
+
+def test_make_key(temp_state_yr):
+    assert syqry.make_key(temp_state_yr) == (TEST_CODE, TEST_YEAR)
+
+
+def test_fetch_dict(temp_state_yr):
+    states = syqry.fetch_dict()
+    assert(isinstance(states, dict))
+    assert syqry.make_key(temp_state_yr) in states
+
+
+def test_fetch_by_key(temp_state_yr):
+    assert syqry.fetch_by_key(TEST_CODE, TEST_YEAR) is not None

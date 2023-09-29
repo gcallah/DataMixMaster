@@ -1,5 +1,5 @@
 """
-This module tests our code for managing API categories.
+This module tests our code for state queries
 """
 from copy import deepcopy
 
@@ -71,7 +71,7 @@ def test_fetch_by_code_not_there(temp_state):
     assert sqry.fetch_by_code('A bogus state code') is None
 
 
-def test_fetch_states(temp_state):
+def test_fetch_list(temp_state):
     states = sqry.fetch_list()
     assert(isinstance(states, list))
     assert(len(states) > 0)
