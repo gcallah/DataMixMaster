@@ -153,6 +153,14 @@ HMDA_FORM_FLDS = [
         ff.DEFAULT: ff.ALL,
         ff.PARAM_TYPE: ff.QUERY_STR,
     },
+    {
+        ff.FLD_NM: fldsd.ETHN,
+        ff.QSTN: 'Ethnicity of borrower:',
+        ff.CHOICES: flds.get_choices(fldsd.ETHN),
+        ff.OPT: True,
+        ff.DEFAULT: ff.ALL,
+        ff.PARAM_TYPE: ff.QUERY_STR,
+    }
 ]
 
 

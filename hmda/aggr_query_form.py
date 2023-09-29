@@ -8,6 +8,7 @@ import geo_data.division_query as divqry
 import geo_data.region_query as regqry
 
 import hmda.flds_descrs as fldsd
+import hmda.flds_interface as fldsi
 import hmda.state_query_form as sqf
 
 # guide number for front end forms:
@@ -27,16 +28,21 @@ def get_query_fld_names():
     flds.remove(fldsd.CENSUS_TRACT)
     flds.append(fldsd.AVG_LTV)
     flds.append(fldsd.MED_LOAN_AMT)
-    flds.append(fldsd.ETHN)
     flds.append(fldsd.LIN_MED_DEBT_TO_INC)
     return flds
 
+def get_choices():
+    choices = {}
+    fld_names = get_query_fld_names()
+    for fld in fld_names:
+        choices[fld] = fldsi.get_sub_fld(fld, ff.DISP_NAME)
+    return choices
 
 AGGR_FORM_FLDS = [
     {
         ff.FLD_NM: FIELDS,
         ff.QSTN: 'Which fields do you want to include?',
-        ff.CHOICES: get_query_fld_names(),
+        ff.CHOICES: get_choices(),
         ff.MULTI: True,  # user can pick more than one field!
         ff.OPT: False,
         ff.PARAM_TYPE: ff.QUERY_STR,
