@@ -40,3 +40,18 @@ def test_fetch_dict(temp_state_yr):
 
 def test_fetch_by_key(temp_state_yr):
     assert syqry.fetch_by_key(TEST_CODE, TEST_YEAR) is not None
+
+
+def test_fetch_by_bad_key(temp_state_yr):
+    assert syqry.fetch_by_key('Bad state', TEST_YEAR) is None
+
+
+def test_state_debt_rpt_bad_key(temp_state_yr):
+    assert syqry.state_debt_rpt('Bad state', '1054') is None
+
+
+def test_state_debt_rpt(temp_state_yr):
+    state_rpt = syqry.state_debt_rpt(TEST_CODE, TEST_YEAR)
+    for fld in syqry.STATE_DEBT_RPT_FLDS:
+        assert state_rpt[fld] == syqry.TEST_STATE_YR[fld]
+        assert syqry.DEBT_TO_SECUR_MAP[fld] in state_rpt

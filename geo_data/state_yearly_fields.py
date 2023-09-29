@@ -29,6 +29,9 @@ AUTO_DELINQ = 'auto_delinq'
 CREDIT_CARD_DELINQ = 'credit_card_delinq'
 MORTGAGE_DELINQ = 'mortgage_delinq'
 STUDENT_LOAN_DELINQ = 'student_loan_delinq'
+AUTO_SECUR = 'auto_secur'
+CREDIT_CARD_SECUR = 'credit_card_secur'
+STUDENT_LOAN_SECUR = 'student_loan_secur'
 
 """
 We may not need the fields data structure for this data, but I leave

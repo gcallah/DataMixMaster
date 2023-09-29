@@ -21,13 +21,26 @@ from geo_data.state_yearly_fields import (
     CREDIT_CARD_DELINQ,
     MORTGAGE_DELINQ,
     STUDENT_LOAN_DELINQ,
+    AUTO_SECUR,
+    CREDIT_CARD_SECUR,
+    STUDENT_LOAN_SECUR,
 )
 
-SUCCESS = 0
-STATE_DOESNT_EXIST = -2
+DEBT_TO_SECUR_MAP = {
+    AUTO_DEBT: AUTO_SECUR,
+    CREDIT_CARD_DEBT: CREDIT_CARD_SECUR,
+    STUDENT_LOAN_DEBT: STUDENT_LOAN_SECUR,
+}
 
 STATE_YR_DB = dbc.GEO_DB
 STATE_YR_COLLECT = 'USStatesYearly'
+
+# securitization %s:
+SECUR_PCTS = {
+    AUTO_DEBT: .12,
+    CREDIT_CARD_DEBT: .06,
+    STUDENT_LOAN_DEBT: .08,
+}
 
 TEST_STATE_CODE = 'IL'
 TEST_YEAR = '2021'
@@ -81,7 +94,37 @@ def fetch_dict():
 
 def fetch_by_key(state_code, year):
     states = fetch_dict()
-    return states[(state_code, year)]
+    return states.get((state_code, year))
+
+
+def get_secur_amt(fld_val, fld_nm):
+    if fld_nm in SECUR_PCTS:
+        return fld_val * SECUR_PCTS[fld_nm]
+    else:
+        return 0
+
+
+def get_secur_fld(fld):
+    return DEBT_TO_SECUR_MAP.get(fld)
+
+
+STATE_DEBT_RPT_FLDS = [AUTO_DEBT, CREDIT_CARD_DEBT, STUDENT_LOAN_DEBT]
+
+
+def state_debt_rpt(state_code, year):
+    state_yr = fetch_by_key(state_code, year)
+    if not state_yr:
+        return None
+    else:
+        rpt = {}
+        rpt[STATE_CODE] = state_yr[STATE_CODE]
+        rpt[YEAR] = state_yr[YEAR]
+        for fld in STATE_DEBT_RPT_FLDS:
+            rpt[fld] = state_yr[fld]
+            secur_fld = get_secur_fld(fld)
+            if secur_fld:
+                rpt[secur_fld] = get_secur_amt(rpt[fld], fld)
+        return rpt
 
 
 def clear_cache():
@@ -110,7 +153,7 @@ def main():
     """
     Run this as a program to see the output formats!
     """
-    pass
+    print(state_debt_rpt('AK', '2022'))
 
 
 if __name__ == '__main__':
