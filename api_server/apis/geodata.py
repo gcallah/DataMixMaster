@@ -82,6 +82,7 @@ from api_server.consts import (
 
 USSTATE_YR = 'USStateYearly'
 DEBT = 'debt'
+YRLY_DEBT = 'yearly_debt'
 
 api = Namespace(GEO_DATA, 'Fetching our geographical data.')
 
@@ -583,6 +584,21 @@ class USStateDebtReport(Resource):
             return debt_rpt
         else:
             raise wz.NotFound(f'No data found for {state=} and {year=}')
+
+
+@api.route(f'/{USSTATE_YR}/{REPORT}/{YRLY_DEBT}/<state>')
+class USStateYearlyDebtReport(Resource):
+    """
+    Get the debt report for a state.
+    """
+    @api.response(HTTPStatus.OK, 'Success')
+    @api.response(HTTPStatus.NOT_FOUND, 'Data not found')
+    def get(self, state):
+        debt_rpt = syqry.state_yearly_debt_rpt(state)
+        if debt_rpt:
+            return debt_rpt
+        else:
+            raise wz.NotFound(f'No data found for {state=}')
 
 
 UNREGION_FIELDS = 'UNRegion query fields'
