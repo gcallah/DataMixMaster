@@ -31,12 +31,14 @@ def get_query_fld_names():
     flds.append(fldsd.LIN_MED_DEBT_TO_INC)
     return flds
 
+
 def get_choices():
     choices = {}
     fld_names = get_query_fld_names()
     for fld in fld_names:
         choices[fld] = fldsi.get_sub_fld(fld, ff.DISP_NAME)
     return choices
+
 
 AGGR_FORM_FLDS = [
     {
