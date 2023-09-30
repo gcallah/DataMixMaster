@@ -1226,3 +1226,4 @@
 {"_id":{"$oid":"6512f6964ead6ceb58549847"},"query":{"api_ids":"ARE.MS.MIL.TOTL.TF.ZS,ARE.MS.MIL.TOTL.P1","freq":"1Y","missing-data":"REMOVE"},"date":"2023-09-26"}
 {"_id":{"$oid":"651337cbe37a4b4af3cf2c9e"},"query":{"api_ids":"RIFSPPAAAD30NB,SOFR30DAYAVG","freq":"1D","missing-data":"REMOVE"},"date":"2023-09-26"}
 {"_id":{"$oid":"65169f1391ec46b268632270"},"query":{"api_ids":"VAOTOT,VATOTLTAX","freq":"1Q","missing-data":"REMOVE"},"date":"2023-09-29"}
+{"_id":{"$oid":"6516ddae2432e1c8983449eb"},"query":{},"date":"2023-09-29"}
