@@ -10,6 +10,7 @@ import api_data.api_query as apis
 import geo_data.division_query as divq
 import geo_data.geo_entities as gutil
 import geo_data.region_query as regq
+from geo_data.region_consts import REGION
 import geo_data.state_query as stq
 import geo_data.state_fields as stf
 
@@ -26,7 +27,7 @@ def combined_fld_nm(field, aggr_type):
     return agflds.FLD_INF[aggr_type][agflds.PREFIX] + field
 
 
-def add_median_fld(states, field, fld_nm):
+def add_median_fld(states, field, fld_nm, years):
     '''
     Calculates the median for a list of states and adds appropriate fields
     to the aggregate collection
@@ -107,7 +108,7 @@ def add_median_fld(states, field, fld_nm):
                            fld_nm=fld_nm,
                            filters=filters, fld_val=doc[median])
 
-    for year in fldsd.YEARS:
+    for year in years:
         filters = {fldsd.YEAR: year, fldsd.COUNTRY: 'USA'}
         dbc.update_fld(db_nm=dbc.HMDA_DB,
                        collect_nm=agq.AGGR_COLLECTION,
@@ -115,7 +116,7 @@ def add_median_fld(states, field, fld_nm):
                        filters=filters, fld_val='NA')
 
 
-def add_mean_fld(codes, field, fld_nm, fld_count_nm, geo_level, fld_fltr):
+def add_mean_fld(codes, field, fld_nm, fld_count_nm, geo_level, fld_fltr, years):
     '''
     Calculates the mean for a list of states and adds appropriate fields
     to the aggregate collection
@@ -146,11 +147,11 @@ def add_mean_fld(codes, field, fld_nm, fld_count_nm, geo_level, fld_fltr):
                                update_dict=update_dict,
                                filters=filters)
 
-    elif (geo_level in [agflds.DIVISION, agflds.REGION, agflds.CNTRY]):
+    elif (geo_level in [agflds.DIVISION, REGION, agflds.CNTRY]):
         # Relies on the count and mean values from lower geo levels.
         for code in codes:
             print(f'Current code is: {code}')
-            for year in fldsd.YEARS:
+            for year in years:
                 print(f'Current year is: {year}')
                 dividend = 0
                 divisor = 0
@@ -167,7 +168,6 @@ def add_mean_fld(codes, field, fld_nm, fld_count_nm, geo_level, fld_fltr):
                                      filters=filters,
                                      proj=projection,
                                      limit=9999999)
-
                     if (len(doc) != 1):
                         print("Unexpected error, more than one document for "
                               " the subcode and year.")
@@ -191,13 +191,12 @@ def add_mean_fld(codes, field, fld_nm, fld_count_nm, geo_level, fld_fltr):
                          "division, region of country. Refer to aggr_flds.")
 
 
-def add_median_linear_dist_fld(states, field, fld_nm):
+def add_median_linear_dist_fld(states, field, fld_nm, years):
     '''
     Uses an array to create buckets of fields to calculate the median
     without the use of mongodb aggregates. Need to see if there is a way to
     implement this in the future in mongodb directly
     '''
-    years = fldsd.YEARS
     for state in states:
         print(f'Processing the state {state}')
         for year in years:
@@ -291,7 +290,7 @@ def add_median_linear_dist_fld(states, field, fld_nm):
     return True
 
 
-def add_aggr_fld(aggr_type, field, geo_level, fld_fltr=None):
+def add_aggr_fld(aggr_type, field, geo_level, fld_fltr=None, years=fldsd.YEARS):
     dbc.connectDB()
     fld_nm = combined_fld_nm(field, aggr_type)
     fld_count_nm = fld_nm + "_count"
@@ -304,11 +303,12 @@ def add_aggr_fld(aggr_type, field, geo_level, fld_fltr=None):
                          fld_nm,
                          fld_count_nm,
                          geo_level,
-                         fld_fltr)
+                         fld_fltr,
+                         years)
         case agflds.MED:
-            add_median_fld(codes, field, fld_nm)
+            add_median_fld(codes, field, fld_nm,years)
         case agflds.MED_LIN_DIST:
-            add_median_linear_dist_fld(codes, field, fld_nm)
+            add_median_linear_dist_fld(codes, field, fld_nm,years)
         case _:
             print('Not a valid aggregation type. Stopping.')
             return False
@@ -320,7 +320,7 @@ def add_aggr_api(areas, aggr_type, field, geo_level):
     for area in areas:
         area_code = areas[area][stf.STATE_CODE]
         area_name = areas[area][stf.STATE_NM]
-        if geo_level == agflds.REGION:
+        if geo_level == REGION:
             area_name += " " + agflds.REG_DISP
         elif geo_level == agflds.DIVISION:
             area_name += " " + agflds.DIV_DISP
@@ -380,15 +380,16 @@ def add_aggr_api(areas, aggr_type, field, geo_level):
 
 
 def main():
-    add_aggr_fld(aggr_type=agflds.AVG,
-                 field=fldsd.LTV,
+    add_aggr_fld(aggr_type=agflds.MED_LIN_DIST,
+                 field=fldsd.DEBT_TO_INC,
                  geo_level=agflds.STATE,
-                 fld_fltr=LTV_FLTR)
+                 fld_fltr=LTV_FLTR,
+                 years=[2022])
     """
     # areas={"USA":{'code':'USA', 'name':'USA'}}
     areas = regq.fetch_dict()
     add_aggr_api(areas=areas,
-                 geo_level=agflds.REGION,
+                 geo_level=REGION,
                  aggr_type=agflds.AVG,
                  field=fldsd.LTV)
     """
