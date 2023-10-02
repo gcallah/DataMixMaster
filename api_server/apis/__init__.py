@@ -52,6 +52,7 @@ from api_server.apis.geodata import (  # noqa F401
     USSTATE_YR,
     USSTATE_YR_FIELDS,
     YRLY_DEBT,
+    YRLY_DELIQ,
 )
 
 from api_server.apis.report import (  # noqa F401

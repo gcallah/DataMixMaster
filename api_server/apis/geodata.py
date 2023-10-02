@@ -85,6 +85,7 @@ USSTATE_YR = 'USStateYearly'
 DEBT = 'debt'
 YRLY_DEBT = 'yearly_debt'
 DELIQ = 'deliq'
+YRLY_DELIQ = 'yearly_deliq'
 
 api = Namespace(GEO_DATA, 'Fetching our geographical data.')
 
@@ -621,7 +622,7 @@ class USStateDebtReport(Resource):
 @api.route(f'/{USSTATE_YR}/{REPORT}/{YRLY_DEBT}/<state>')
 class USStateYearlyDebtReport(Resource):
     """
-    Get the debt report for a state.
+    Get the yearly debt report for a state.
     """
     @api.response(HTTPStatus.OK, 'Success')
     @api.response(HTTPStatus.NOT_FOUND, 'Data not found')
@@ -629,6 +630,21 @@ class USStateYearlyDebtReport(Resource):
         debt_rpt = syqry.state_yearly_debt_rpt(state)
         if debt_rpt:
             return debt_rpt
+        else:
+            raise wz.NotFound(f'No data found for {state=}')
+
+
+@api.route(f'/{USSTATE_YR}/{REPORT}/{YRLY_DELIQ}/<state>')
+class USStateYearlyDeliqReport(Resource):
+    """
+    Get the yearly delinquency report for a state.
+    """
+    @api.response(HTTPStatus.OK, 'Success')
+    @api.response(HTTPStatus.NOT_FOUND, 'Data not found')
+    def get(self, state):
+        deliq_rpt = syqry.state_yearly_deliq_rpt(state)
+        if deliq_rpt:
+            return deliq_rpt
         else:
             raise wz.NotFound(f'No data found for {state=}')
 
