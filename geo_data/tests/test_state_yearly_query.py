@@ -54,13 +54,37 @@ def test_fetch_by_bad_key(temp_state_yr):
     assert syqry.fetch_by_key('Bad state', TEST_YEAR) is None
 
 
+def test_create_rpt_rec_debt(temp_state_yr):
+    rec = syqry.create_rpt_rec(temp_state_yr, syqry.get_debt_flds(),
+                               secur=True)
+    for fld in syqry.get_debt_flds():
+        assert fld in rec
+
+
+def test_create_rpt_rec_deliq(temp_state_yr):
+    rec = syqry.create_rpt_rec(temp_state_yr, syqry.get_deliq_flds(),
+                               secur=True)
+    for fld in syqry.get_deliq_flds():
+        assert fld in rec
+
+
+def test_state_deliq_rpt_bad_key(temp_state_yr):
+    assert syqry.state_deliq_rpt('Bad state', '1054') is None
+
+
+def test_state_deliq_rpt(temp_state_yr):
+    state_rpt = syqry.state_deliq_rpt(TEST_CODE, TEST_YEAR)
+    for fld in syqry.get_deliq_flds():
+        assert state_rpt[fld] == syqry.TEST_STATE_YR[fld]
+
+
 def test_state_debt_rpt_bad_key(temp_state_yr):
     assert syqry.state_debt_rpt('Bad state', '1054') is None
 
 
 def test_state_debt_rpt(temp_state_yr):
     state_rpt = syqry.state_debt_rpt(TEST_CODE, TEST_YEAR)
-    for fld in syqry.STATE_DEBT_RPT_FLDS:
+    for fld in syqry.get_debt_flds():
         assert state_rpt[fld] == syqry.TEST_STATE_YR[fld]
         assert syqry.DEBT_TO_SECUR_MAP[fld] in state_rpt
 
@@ -73,3 +97,19 @@ def test_state_yearly_debt_rpt_bad_state(temp_state_yr):
 def test_state_yearly_debt_rpt(temp_state_yr):
     state_rpt = syqry.state_yearly_debt_rpt(TEST_CODE)
     assert state_rpt is not None
+    for year in state_rpt:
+        for fld in syqry.get_debt_flds():
+            assert fld in state_rpt[year]
+
+
+def test_state_yearly_deliq_rpt_bad_state(temp_state_yr):
+    state_rpt = syqry.state_yearly_deliq_rpt('Bad state')
+    assert state_rpt is None
+
+
+def test_state_yearly_deliq_rpt(temp_state_yr):
+    state_rpt = syqry.state_yearly_deliq_rpt(TEST_CODE)
+    assert state_rpt is not None
+    for year in state_rpt:
+        for fld in syqry.get_deliq_flds():
+            assert fld in state_rpt[year]

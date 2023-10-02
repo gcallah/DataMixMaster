@@ -33,6 +33,9 @@ AUTO_SECUR = 'auto_secur'
 CREDIT_CARD_SECUR = 'credit_card_secur'
 STUDENT_LOAN_SECUR = 'student_loan_secur'
 
+DOLS_PER_HHOLD = '$ per household'
+PCT_OF_HHOLDS = '% of households'
+
 """
 We may not need the fields data structure for this data, but I leave
 the template here just in case.
@@ -42,6 +45,50 @@ STATE_ANN_FIELDS = {
         DISP_NAME: 'State code',
         DESCR: 'The code for the state',
         IS_KEY_FLD: 1,
+    },
+    AUTO_DEBT: {
+        DISP_NAME: 'Auto Debt',
+        DESCR: DOLS_PER_HHOLD,
+    },
+    CREDIT_CARD_DEBT: {
+        DISP_NAME: 'Credit Card Debt',
+        DESCR: DOLS_PER_HHOLD,
+    },
+    MORTGAGE_DEBT: {
+        DISP_NAME: 'Mortgage Debt',
+        DESCR: DOLS_PER_HHOLD,
+    },
+    STUDENT_LOAN_DEBT: {
+        DISP_NAME: 'Student Loan Debt',
+        DESCR: DOLS_PER_HHOLD,
+    },
+    AUTO_DELINQ: {
+        DISP_NAME: 'Auto Debt Delinquncy',
+        DESCR: PCT_OF_HHOLDS,
+    },
+    CREDIT_CARD_DELINQ: {
+        DISP_NAME: 'Credit Card Delinquncy',
+        DESCR: PCT_OF_HHOLDS,
+    },
+    MORTGAGE_DELINQ: {
+        DISP_NAME: 'Mortgage Delinquency',
+        DESCR: PCT_OF_HHOLDS,
+    },
+    STUDENT_LOAN_DELINQ: {
+        DISP_NAME: 'Student Loan Delinquency',
+        DESCR: PCT_OF_HHOLDS,
+    },
+    AUTO_SECUR: {
+        DISP_NAME: 'Auto Debt Securitizied',
+        DESCR: DOLS_PER_HHOLD,
+    },
+    CREDIT_CARD_SECUR: {
+        DISP_NAME: 'Credit Card Debt Securitizied',
+        DESCR: DOLS_PER_HHOLD,
+    },
+    STUDENT_LOAN_SECUR: {
+        DISP_NAME: 'Student Loan Debt Securitizied',
+        DESCR: DOLS_PER_HHOLD,
     },
 }
 

@@ -123,10 +123,25 @@ def get_secur_fld(fld):
 STATE_DEBT_RPT_FLDS = [AUTO_DEBT, CREDIT_CARD_DEBT, STUDENT_LOAN_DEBT]
 
 
+def get_debt_flds():
+    return STATE_DEBT_RPT_FLDS
+
+
 def fill_secur_fld(fld, rec):
     secur_fld = get_secur_fld(fld)
     if secur_fld:
         rec[secur_fld] = round(get_secur_amt(rec[fld], fld), 2)
+
+
+def create_rpt_rec(state_yr: dict, incl_flds, secur=True):
+    rec = {}
+    rec[STATE_CODE] = state_yr[STATE_CODE]
+    rec[YEAR] = state_yr[YEAR]
+    for fld in incl_flds:
+        rec[fld] = state_yr[fld]
+        if secur:
+            fill_secur_fld(fld, rec)
+    return rec
 
 
 def state_debt_rpt(state_code, year):
@@ -134,30 +149,42 @@ def state_debt_rpt(state_code, year):
     if not state_yr:
         return None
     else:
-        rpt = {}
-        rpt[STATE_CODE] = state_yr[STATE_CODE]
-        rpt[YEAR] = state_yr[YEAR]
-        for fld in STATE_DEBT_RPT_FLDS:
-            rpt[fld] = state_yr[fld]
-            fill_secur_fld(fld, rpt)
-        return rpt
+        return create_rpt_rec(state_yr, get_debt_flds(), secur=True)
 
 
-def state_yearly_debt_rpt(state_code):
+STATE_DELIQ_RPT_FLDS = [AUTO_DELINQ, CREDIT_CARD_DELINQ, STUDENT_LOAN_DELINQ, ]
+
+
+def get_deliq_flds():
+    return STATE_DELIQ_RPT_FLDS
+
+
+def state_deliq_rpt(state_code, year):
+    state_yr = fetch_by_key(state_code, year)
+    if not state_yr:
+        return None
+    else:
+        return create_rpt_rec(state_yr, get_deliq_flds(), secur=False)
+
+
+def state_yearly_rpt(state_code, flds, secur=True):
     state_yrs = fetch_by_state(state_code)
     if not state_yrs:
         return None
     else:
         rpt = {}
         for year in state_yrs:
-            rec = {}
-            rpt[year] = rec
-            year_rec = state_yrs[year]
-            rec[STATE_CODE] = year_rec[STATE_CODE]
-            for fld in STATE_DEBT_RPT_FLDS:
-                rec[fld] = year_rec[fld]
-                fill_secur_fld(fld, rec)
+            state_yr = fetch_by_key(state_code, year)
+            rpt[year] = create_rpt_rec(state_yr, flds, secur=secur)
         return rpt
+
+
+def state_yearly_debt_rpt(state_code):
+    return state_yearly_rpt(state_code, get_debt_flds(), secur=True)
+
+
+def state_yearly_deliq_rpt(state_code):
+    return state_yearly_rpt(state_code, get_deliq_flds(), secur=False)
 
 
 def clear_cache():

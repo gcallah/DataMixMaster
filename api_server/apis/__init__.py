@@ -45,10 +45,12 @@ from api_server.apis.geodata import (  # noqa F401
     CENSUS_TRACT_FIELDS,
     CENSUS_TRACT_FORM,
     DEBT,
+    DELIQ,
     USDIVISION_FIELDS,
     USREGION_FIELDS,
     USSTATE_FIELDS,
     USSTATE_YR,
+    USSTATE_YR_FIELDS,
     YRLY_DEBT,
 )
 

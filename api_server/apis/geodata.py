@@ -43,12 +43,13 @@ import geo_data.state_fields as staflds
 import geo_data.state_form as staform
 import geo_data.state_query as staqry
 
+import geo_data.state_yearly_fields as syflds
 import geo_data.state_yearly_query as syqry
 
 import geo_data.un_region_fields as unregflds
 import geo_data.un_region_form as unregform
 import geo_data.un_region_query as unregqry
-from geo_data.un_region_consts import (UN_REGION)
+from geo_data.un_region_consts import UN_REGION
 
 import geo_data.un_subregion_fields as unsregflds
 import geo_data.un_subregion_form as unsregform
@@ -83,6 +84,7 @@ from api_server.consts import (
 USSTATE_YR = 'USStateYearly'
 DEBT = 'debt'
 YRLY_DEBT = 'yearly_debt'
+DELIQ = 'deliq'
 
 api = Namespace(GEO_DATA, 'Fetching our geographical data.')
 
@@ -569,6 +571,36 @@ class USStateRetrieve(Resource):
             return state
         else:
             raise wz.NotFound(f'No state found with {code=}')
+
+
+USSTATE_YR_FIELDS = 'US state yearly fields'
+
+
+@api.route(f'/{USSTATE_YR}/{FIELDS}')
+class USStateYrFields(Resource):
+    """
+    Get the US state yearly fields.
+    """
+    def get(self):
+        """
+        Get the CensusTract fields.
+        """
+        return {USSTATE_YR_FIELDS: syflds.get_flds()}
+
+
+@api.route(f'/{USSTATE_YR}/{REPORT}/{DELIQ}/<state>/<year>')
+class USStateDeliqReport(Resource):
+    """
+    Get the loan deliquency report for a state.
+    """
+    @api.response(HTTPStatus.OK, 'Success')
+    @api.response(HTTPStatus.NOT_FOUND, 'Data not found')
+    def get(self, state, year):
+        deliq_rpt = syqry.state_deliq_rpt(state, year)
+        if deliq_rpt:
+            return deliq_rpt
+        else:
+            raise wz.NotFound(f'No data found for {state=} and {year=}')
 
 
 @api.route(f'/{USSTATE_YR}/{REPORT}/{DEBT}/<state>/<year>')
