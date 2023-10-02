@@ -1,6 +1,7 @@
 import data.db_connect as dbc
 
 import geo_data.geo_entities as gutil
+from geo_data.region_consts import REGION
 
 import hmda.aggr_query as agq
 import hmda.flds_descrs as fldsd
@@ -10,7 +11,7 @@ import hmda.utils.aggr_flds as agf
 FLDS_TO_NA = [fldsd.AVG_LTV, fldsd.MED_LOAN_AMT, fldsd.LIN_MED_DEBT_TO_INC]
 
 
-def create_rollup_aggrs(field=None, level=None):
+def create_rollup_aggrs(field=None, level=None, years=fldsd.YEARS):
     '''
     Create national aggregate for bucketed fields.
     If a single field is passed in, only it will be aggregated.
@@ -19,7 +20,6 @@ def create_rollup_aggrs(field=None, level=None):
     will aggregate based on the values from the regions. A level of region
     will aggregate based on the values from the divisions.
     '''
-    years = fldsd.YEARS
     LIMIT = 999999999
 
     levels = gutil.get_all_of_lvl(level)
@@ -80,7 +80,7 @@ def create_rollup_aggrs(field=None, level=None):
 
 
 def main():
-    create_rollup_aggrs(level=agf.REGION)
+    create_rollup_aggrs(level=agf.CNTRY, years=[2022])
 
 
 if __name__ == '__main__':

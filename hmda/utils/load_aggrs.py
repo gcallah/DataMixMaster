@@ -32,7 +32,7 @@ def aggr_exists(aggr_vals):
         return False
 
 
-def add_aggr_field(aggr_fld):
+def add_aggr_fld(aggr_fld):
     '''
     This updates current aggregates to include an additional field.
     Takes in a single field name.
@@ -42,6 +42,7 @@ def add_aggr_field(aggr_fld):
 
     states = st.fetch_state_codes()
     years = fldsd.YEARS
+    years = [2022]
 
     for state in states:
         print('-=-=-=-=-=-=-=-=-')
@@ -92,8 +93,6 @@ def create_aggrs():
     states = st.fetch_state_codes()
 
     years = fldsd.YEARS
-    years = [2022]
-    states = ['CT','ME','MA','NH','RI','VT','WY','AK','ND','SD','MT','HI','DC','DE']
 
     fields_dict = get_aggr_dict()
 
@@ -137,7 +136,7 @@ def create_aggrs():
 
 
 def main():
-    create_aggrs()
+    add_aggr_fld(fldsd.ETHN)
 
 
 if __name__ == '__main__':
