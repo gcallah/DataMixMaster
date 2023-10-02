@@ -10,6 +10,7 @@ import common.fields as cflds
 
 from common.fields import (
     IS_KEY_FLD,
+    YEAR,
 )
 
 from common.form_filler import (
@@ -45,6 +46,10 @@ STATE_ANN_FIELDS = {
         DISP_NAME: 'State code',
         DESCR: 'The code for the state',
         IS_KEY_FLD: 1,
+    },
+    YEAR: {
+        DISP_NAME: 'Year',
+        DESCR: 'The year of the data.',
     },
     AUTO_DEBT: {
         DISP_NAME: 'Auto Debt',
