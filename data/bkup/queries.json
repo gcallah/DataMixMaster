@@ -1227,3 +1227,7 @@
 {"_id":{"$oid":"651337cbe37a4b4af3cf2c9e"},"query":{"api_ids":"RIFSPPAAAD30NB,SOFR30DAYAVG","freq":"1D","missing-data":"REMOVE"},"date":"2023-09-26"}
 {"_id":{"$oid":"65169f1391ec46b268632270"},"query":{"api_ids":"VAOTOT,VATOTLTAX","freq":"1Q","missing-data":"REMOVE"},"date":"2023-09-29"}
 {"_id":{"$oid":"6516ddae2432e1c8983449eb"},"query":{},"date":"2023-09-29"}
+{"_id":{"$oid":"65185977b15fa970189aed40"},"query":{"api_ids":"SOFR30DAYAVG,RIFSPPAAAD90NB","freq":"1D","missing-data":"REMOVE"},"date":"2023-09-30"}
+{"_id":{"$oid":"65185a15b15fa970189aed41"},"query":{"api_ids":"199,201"},"date":"2023-09-30"}
+{"_id":{"$oid":"65185b14a50f48a0de9aed40"},"query":{"api_ids":"AGO.SH.STA.OWAD.ZS,ALB.SH.STA.OWAD.ZS","freq":"1Y","missing-data":"REMOVE"},"date":"2023-09-30"}
+{"_id":{"$oid":"6518b0fcb15fa970189aed42"},"query":{"api_ids":"RIFSPPAAAD90NB,IntrinioMMM,RIFSPPAAAD30NB,AFG.AG.LND.AGRI.ZS","freq":"1D","missing-data":"REMOVE"},"date":"2023-09-30"}
