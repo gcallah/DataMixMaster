@@ -63,6 +63,7 @@ USDIVISIONS = 'US Divisions'
 USREGION = 'USRegion'
 USREGIONS = 'US Regions'
 USSTATE = 'USState'
+USSTATEYEARLY = 'USStateYearly'
 USSTATES = 'US States'
 
 # Endpoint categories:
