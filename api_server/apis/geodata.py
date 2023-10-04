@@ -83,9 +83,9 @@ from api_server.consts import (
 
 USSTATE_YR = 'USStateYearly'
 DEBT = 'debt'
-YRLY_DEBT = 'yearly_debt'
+YRLY_DEBT = 'yrly_debt'
 DELIQ = 'deliq'
-YRLY_DELIQ = 'yearly_deliq'
+YRLY_DELIQ = 'yrly_deliq'
 
 api = Namespace(GEO_DATA, 'Fetching our geographical data.')
 
