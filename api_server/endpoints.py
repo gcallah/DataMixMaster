@@ -120,6 +120,7 @@ from api_server.apis import (  # noqa F401
     USREGION_FIELDS,
     USSTATE_FIELDS,
     USSTATE_YR,
+    USSTATE_YR_FIELDS,
     USER_ID,
     VALID_KEY,
     YRLY_DEBT,
