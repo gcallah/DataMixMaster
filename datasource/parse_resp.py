@@ -34,7 +34,9 @@ FIRST_DATA_ELEMENT = 'first data element'
 SUBSEQUENT_DATA_ELEMENTS = 'subsequent data elements'
 FIRST_INDEX_KEYED_DICT = 'first index keyed dict'
 SUBSEQ_LIST_DICT_KEYS = 'subsequent list dict keys'
+DICT_DICT_KEYS = 'dict dict keys'
 SUBSEQ_LIST_DICT_VALS = 'subsequent list dict values'
+DICT_DICT_VALS = 'dict dict values'
 INDEX_KEYED = 'index keyed'
 
 ORIENTATION = 'orientation'
@@ -135,6 +137,8 @@ def _assemble_df_dict(data_kind,
             df_dict[cn] = [x[i] for x in data_stuff]
     elif data_kind == SUBSEQ_LIST_DICT_VALS:
         return _extract_df_subsequent_list_dict_values(data_stuff, col_names)
+    elif data_kind == DICT_DICT_VALS:
+        return _extract_df_dict_dict_values(data_stuff, col_names)
     else:
         raise APIConfigurationError(
             f"Unknown data kind: {data_kind}."
@@ -182,6 +186,13 @@ def _extract_df_subsequent_list_dict_values(data_stuff: dict, col_names: list):
     df_dict = dict()
     for cn in col_names:
         df_dict[cn] = [x.get(cn) for x in data_stuff[1]]
+    return df_dict
+
+
+def _extract_df_dict_dict_values(data_stuff: dict, col_names: list):
+    df_dict = dict()
+    for cn in col_names:
+        df_dict[cn] = [data_stuff[x].get(cn) for x in data_stuff]
     return df_dict
 
 
@@ -289,12 +300,31 @@ def _extract_subseq_list_dict_key(col_stuff: Union[dict, list]):
     return [key for key in col_stuff[1][0]]
 
 
+def _extract_dict_dict_key(col_stuff: Union[dict, list]):
+    """
+    Extracts column headers "col_1" and "col_2" from a json list of this form:
+    {
+        "a": {
+            "col_1": "val_1",
+            "col_2": "val_2"
+        },
+        "b": {
+            "col_1": "val_1",
+            "col_2": "val_2"
+        }
+    }
+    """
+    assert isinstance(col_stuff, dict)
+    return list(list(col_stuff.items())[0][1].keys())
+
+
 _COL_HDR_KIND_EXTRACTOR = {
     SEPARATE_LIST: _extract_sep_list_cols,
     KEY: _extract_key_cols,
     FIRST_DATA_ELEMENT: _extract_first_data_element_cols,
     FIRST_INDEX_KEYED_DICT: _extract_index_keyed_dict_cols,
-    SUBSEQ_LIST_DICT_KEYS: _extract_subseq_list_dict_key
+    SUBSEQ_LIST_DICT_KEYS: _extract_subseq_list_dict_key,
+    DICT_DICT_KEYS: _extract_dict_dict_key,
 }
 
 TEST_START_DATE = '2020-01-01'
