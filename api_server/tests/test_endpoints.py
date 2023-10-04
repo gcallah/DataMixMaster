@@ -255,6 +255,7 @@ def test_state_debt_rpt(mock_fetch_by_key):
        autospec=True)
 def test_state_yearly_debt_rpt(mock_fetch_by_key):
     resp = TEST_CLIENT.get(f'{ep.USSTATE_YR_YRLY_DEBT_RPT_W_NS}/{TEST_STATE_CODE}')
+    print(f'{ep.USSTATE_YR_YRLY_DEBT_RPT_W_NS}/{TEST_STATE_CODE}')
     assert resp.status_code == OK
     assert isinstance(resp.json, dict)
 
