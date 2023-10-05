@@ -1231,3 +1231,17 @@
 {"_id":{"$oid":"65185a15b15fa970189aed41"},"query":{"api_ids":"199,201"},"date":"2023-09-30"}
 {"_id":{"$oid":"65185b14a50f48a0de9aed40"},"query":{"api_ids":"AGO.SH.STA.OWAD.ZS,ALB.SH.STA.OWAD.ZS","freq":"1Y","missing-data":"REMOVE"},"date":"2023-09-30"}
 {"_id":{"$oid":"6518b0fcb15fa970189aed42"},"query":{"api_ids":"RIFSPPAAAD90NB,IntrinioMMM,RIFSPPAAAD30NB,AFG.AG.LND.AGRI.ZS","freq":"1D","missing-data":"REMOVE"},"date":"2023-09-30"}
+{"_id":{"$oid":"651c368bf3624c8a4771e5d8"},"query":{"api_ids":"LNDGLDAMEURO","freq":"1D","missing-data":"REMOVE"},"date":"2023-10-03"}
+{"_id":{"$oid":"651c36a9f3624c8a4771e5da"},"query":{"api_ids":"LNDGLDPMEURO","freq":"1D","missing-data":"REMOVE"},"date":"2023-10-03"}
+{"_id":{"$oid":"651c36ca29d6e594af71e5d8"},"query":{"api_ids":"RSAFS","freq":"1M","missing-data":"REMOVE"},"date":"2023-10-03"}
+{"_id":{"$oid":"651c371129d6e594af71e5d9"},"query":{"api_ids":"RIFSPPAAAD30NB","freq":"1D","missing-data":"REMOVE"},"date":"2023-10-03"}
+{"_id":{"$oid":"651c373229d6e594af71e5da"},"query":{"api_ids":"IntrinioMMM,SOFR30DAYAVG","freq":"1D","missing-data":"REMOVE"},"date":"2023-10-03"}
+{"_id":{"$oid":"651c5d44eaab02a196abb5db"},"query":{"api_ids":"29,NYGOVT","freq":"1M","missing-data":"REMOVE"},"date":"2023-10-03"}
+{"_id":{"$oid":"651c623c9c9894d664f53359"},"query":{"api_ids":"PASTHPI,CDC.COVID.PA,PAGOVT","freq":"1Q","missing-data":"REMOVE"},"date":"2023-10-03"}
+{"_id":{"$oid":"651c624b9c9894d664f5335c"},"query":{"api_ids":"CDC.COVID.PA","freq":"1D","missing-data":"REMOVE"},"date":"2023-10-03"}
+{"_id":{"$oid":"651c62539c9894d664f5335d"},"query":{"api_ids":"GCT1502PA","freq":"1Y","missing-data":"REMOVE"},"date":"2023-10-03"}
+{"_id":{"$oid":"651c625f9c9894d664f5335f"},"query":{"api_ids":"GCT1502PA,PAGOVT","freq":"1Y","missing-data":"REMOVE"},"date":"2023-10-03"}
+{"_id":{"$oid":"651c62689c9894d664f53361"},"query":{"api_ids":"GCT1502PA,PASTHPI","freq":"1Y","missing-data":"REMOVE"},"date":"2023-10-03"}
+{"_id":{"$oid":"651c62789c9894d664f53362"},"query":{"api_ids":"PAPCPI,PAPCEPC","freq":"1Y","missing-data":"REMOVE"},"date":"2023-10-03"}
+{"_id":{"$oid":"651c67689c9894d664f53365"},"query":{"api_ids":"RSAFS,21","freq":"1M","missing-data":"REMOVE"},"date":"2023-10-03"}
+{"_id":{"$oid":"651c88049c9894d664f53366"},"query":{"api_ids":"IntrinioMMM","freq":"1D","missing-data":"REMOVE"},"date":"2023-10-03"}
