@@ -1245,3 +1245,4 @@
 {"_id":{"$oid":"651c62789c9894d664f53362"},"query":{"api_ids":"PAPCPI,PAPCEPC","freq":"1Y","missing-data":"REMOVE"},"date":"2023-10-03"}
 {"_id":{"$oid":"651c67689c9894d664f53365"},"query":{"api_ids":"RSAFS,21","freq":"1M","missing-data":"REMOVE"},"date":"2023-10-03"}
 {"_id":{"$oid":"651c88049c9894d664f53366"},"query":{"api_ids":"IntrinioMMM","freq":"1D","missing-data":"REMOVE"},"date":"2023-10-03"}
+{"_id":{"$oid":"651ec96cdb5e83255f0dbee9"},"query":{"api_ids":"ACTLISCOUNY,GCT1502NY,NYFIRE","freq":"1Y","missing-data":"LEAVE"},"date":"2023-10-05"}
