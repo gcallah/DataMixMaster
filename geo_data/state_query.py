@@ -109,7 +109,7 @@ def get_choices_by_fips() -> dict:
     return qry.get_choices(fetch_list(), FIPS, STATE_NM)
 
 
-def get_state_code_by_fips(fips):
+def get_state_code_by_fips(fips: str) -> str:
     states = fetch_dict()
     for code in states:
         if states[code][FIPS] == fips:
@@ -117,9 +117,16 @@ def get_state_code_by_fips(fips):
     return None
 
 
-def get_state_nm(code):
+def get_state_nm(code: str) -> str:
     states = get_choices()
     return states.get(code, None)
+
+
+def get_code_from_nm(name_sought: str) -> str:
+    for code, name in get_choices().items():
+        if name == name_sought:
+            return code
+    return None
 
 
 def exists(code):

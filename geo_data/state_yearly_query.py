@@ -24,6 +24,9 @@ from geo_data.state_yearly_fields import (
     AUTO_SECUR,
     CREDIT_CARD_SECUR,
     STUDENT_LOAN_SECUR,
+    FHL_BALANCE,
+    FNM_BALANCE,
+    GNM_BALANCE,
 )
 
 DEBT_TO_SECUR_MAP = {
@@ -58,6 +61,9 @@ TEST_STATE_YR = {
     CREDIT_CARD_DELINQ: 7.04,
     MORTGAGE_DELINQ: 0.62,
     STUDENT_LOAN_DELINQ: 4.71,
+    FHL_BALANCE: 849877886,
+    FNM_BALANCE: 1071463123,
+    GNM_BALANCE: 1165651143,
 }
 
 state_yr_list = None
@@ -167,6 +173,21 @@ def state_deliq_rpt(state_code, year):
         return create_rpt_rec(state_yr, get_deliq_flds(), secur=False)
 
 
+STATE_BALANCE_RPT_FLDS = [FHL_BALANCE, FNM_BALANCE, GNM_BALANCE, ]
+
+
+def get_balance_flds():
+    return STATE_BALANCE_RPT_FLDS
+
+
+def state_balance_rpt(state_code, year):
+    state_yr = fetch_by_key(state_code, year)
+    if not state_yr:
+        return None
+    else:
+        return create_rpt_rec(state_yr, get_balance_flds(), secur=False)
+
+
 def state_yearly_rpt(state_code, flds, secur=True):
     state_yrs = fetch_by_state(state_code)
     if not state_yrs:
@@ -215,7 +236,8 @@ def main():
     """
     # print(fetch_by_state('AK'))
     # print(state_debt_rpt('AK', '2021'))
-    print(state_yearly_debt_rpt('AK'))
+    # print(state_yearly_debt_rpt('AK'))
+    print(state_balance_rpt('AK', '2021'))
 
 
 if __name__ == '__main__':

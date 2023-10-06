@@ -89,6 +89,16 @@ def test_state_debt_rpt(temp_state_yr):
         assert syqry.DEBT_TO_SECUR_MAP[fld] in state_rpt
 
 
+def test_state_balance_rpt_bad_key(temp_state_yr):
+    assert syqry.state_balance_rpt('Bad state', '1054') is None
+
+
+def test_state_balance_rpt(temp_state_yr):
+    state_rpt = syqry.state_balance_rpt(TEST_CODE, TEST_YEAR)
+    for fld in syqry.get_balance_flds():
+        assert state_rpt[fld] == syqry.TEST_STATE_YR[fld]
+
+
 def test_state_yearly_debt_rpt_bad_state(temp_state_yr):
     state_rpt = syqry.state_yearly_debt_rpt('Bad state')
     assert state_rpt is None

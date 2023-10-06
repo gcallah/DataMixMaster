@@ -33,7 +33,11 @@ STUDENT_LOAN_DELINQ = 'student_loan_delinq'
 AUTO_SECUR = 'auto_secur'
 CREDIT_CARD_SECUR = 'credit_card_secur'
 STUDENT_LOAN_SECUR = 'student_loan_secur'
+FHL_BALANCE = 'FHL_balance'
+FNM_BALANCE = 'FNM_balance'
+GNM_BALANCE = 'GNM_balance'
 
+US_DOLLARS = 'US $'
 DOLS_PER_HHOLD = '$ per household'
 PCT_OF_HHOLDS = '% of households'
 
@@ -94,6 +98,18 @@ STATE_ANN_FIELDS = {
     STUDENT_LOAN_SECUR: {
         DISP_NAME: 'Student Loan Debt Securitizied',
         DESCR: DOLS_PER_HHOLD,
+    },
+    FHL_BALANCE: {
+        DISP_NAME: 'Outstanding FHL Balance',
+        DESCR: US_DOLLARS,
+    },
+    FNM_BALANCE: {
+        DISP_NAME: 'Outstanding FNM Balance',
+        DESCR: US_DOLLARS,
+    },
+    GNM_BALANCE: {
+        DISP_NAME: 'Outstanding GNM Balance',
+        DESCR: US_DOLLARS,
     },
 }
 
