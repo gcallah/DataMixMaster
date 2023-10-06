@@ -41,6 +41,7 @@ from api_server.apis.enums import (  # noqa F401
 )
 
 from api_server.apis.geodata import (  # noqa F401
+    BALANCE,
     COUNTRIES,
     CENSUS_TRACT_FIELDS,
     CENSUS_TRACT_FORM,
