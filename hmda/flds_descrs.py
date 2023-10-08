@@ -10,6 +10,7 @@ from common.fields import (
     LINE,
     LINK,
     LINK_ACTIVATE,
+    SORT,
     VAL,
 )
 from common.form_filler import (
@@ -141,6 +142,7 @@ HMDA_FIELDS = {
         DISP_NAME: 'Year',
         DESCR: 'The calendar year the data submission covers',
         FLD_TYPE: STR,
+        SORT: False,
         CHOICES: {
             2018: {DESCR: '2018', },
             2019: {DESCR: '2019', },
