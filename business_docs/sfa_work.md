@@ -167,3 +167,12 @@
 - Downloaded and processed 2022 HMDA data on Amazon EC2 instance
 - Simplified how data and header pathing is handled for new datasources
 - Working on moving all previous sources to this format
+
+### Boaz
+- Created and styled Knowledge Hub homepage and SFA site header/footer
+- Created and styled Trends page
+- Added state statistics to States page
+- Updated custom graph legends and titles for line graphs and bar graphs across the site
+- Wrote smoke tests for various components
+- Updated Dialogs across site
+- Fixed some crashes on the Create a Report page
