@@ -154,3 +154,14 @@
 
 
 ### Aman
+
+## Work done Between July 21st and October 9th:
+- Full implementation of UN Regions/Subregions/countries
+- Began moving over parts of old report to new fields/form/query format
+- Changes to report and context providor to fully seperate HMDA and Standard
+  Report
+- Created Combined HMDA Aggregate/Individual states report page
+- Set up EC2 instance for processing data
+- Downloaded and processed 2022 HMDA data on Amazon EC2 instance
+- Simplified how data and header pathing is handled for new datasources
+- Working on moving all previous sources to this format
