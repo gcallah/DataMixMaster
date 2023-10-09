@@ -24,7 +24,7 @@ MAP = 'map'
 MARKDOWN = 'markdown'  # field contains markdown
 ORIGIN = '$ORIGIN'
 # sometimes we don't want sorting on a field; set this to False:
-SORT = 'sort'
+NO_SORT = 'noSort'
 VAL = '$VAL'
 
 # Common field names:
