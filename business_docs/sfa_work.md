@@ -156,6 +156,8 @@
 ### Aman
 
 ## Work done Between July 21st and October 9th:
+
+### Kris
 - Full implementation of UN Regions/Subregions/countries
 - Began moving over parts of old report to new fields/form/query format
 - Changes to report and context providor to fully seperate HMDA and Standard
