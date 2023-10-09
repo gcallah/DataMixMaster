@@ -176,3 +176,18 @@
 - Wrote smoke tests for various components
 - Updated Dialogs across site
 - Fixed some crashes on the Create a Report page
+
+### Sam
+- Expanded functionality of tables
+  - Can easily embed HTML content into table cells via markdown. This allows the backend to easily link between tables (e.g. drill down from HMDA aggregates to individual mortgages).
+  - Can dynamically load tooltips, making it easy to show information about the content of a cell (e.g, FIPS code shows county info when hovered).
+  - Users can download table content as CSVs.
+  - Users can add columns to tables, containing formulas which operate on other columns (e.g. add table column C, the contents of which are A / B, where A and B are other columns).
+- Improved Report data source selection page. This improvement in functionality allowed us to add thousands of data sets.
+- Added tokens to network requests to ensure that only the SFA frontend can access the HMDA data.
+- Improved graph functionality: graphs can be toggled between bar/line, users can choose which aggregates/regions to chart, and can fine-tune the date ranges.
+- Implementation of state page on Knowledge Hub: addition of a map with which to select states, and graphs displaying info on that state.
+- Various bug fixes.
+- Various graphical improvements.
+- Various user experience improvements.
+- Huge improvement in speed of deployment: deploying a new version of the site went from taking an hour on my laptop to 4 minutes. This came alongside elimination of a bug (previous workarounds to this bug had caused deployment time to increase rapidly, leading to the hour-long time).
