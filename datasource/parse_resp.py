@@ -10,7 +10,9 @@ import numpy as np
 import pandas as pd
 
 from common.api_consts import (
-    COL_HDR_PATH, COL_HDR_KIND, DATA_PATH, DATA_KIND, HDR_LINE_NO
+    COL_HDR_PATH, COL_HDR_KIND, DATA_PATH, DATA_KIND, HDR_LINE_NO, LEGACY,
+    PATHING_LEGACY, STRUCT, DICT, LIST, TYPE, KEY, VAL, POS, POS_TYPE, ANY,
+    ALL, POS_SINGLE,
 )
 
 from exceptions.exceptions import APIConfigurationError
@@ -27,7 +29,6 @@ HTML = 'html'
 FORMAT = 'format'
 DEF_FORMAT = JSON
 
-KEY = 'key'
 VALUE = 'value'
 SEPARATE_LIST = 'separate list'
 FIRST_DATA_ELEMENT = 'first data element'
@@ -151,25 +152,39 @@ def extract_from_json(api_id, api_info, api_data) -> pd.DataFrame:
     Builds a DataFrame from the API response JSON.
     """
     data_path = api_info.get(DATA_PATH)
+    header_path = api_info.get(COL_HDR_PATH)
     data_kind = api_info.get(DATA_KIND)
+    legacy = api_info.get(LEGACY, None)
+    if legacy:
+        pathing_legacy = legacy.get(PATHING_LEGACY, True)
+    else:
+        pathing_legacy = True
+
     if data_path is None:
         raise APIConfigurationError(
             f"Could not build DataSet from "
             f" call to API (id = {api_id}):"
             f" no data_path specified."
         )
-    if data_kind is None:
+    if data_kind is None and pathing_legacy:
         raise APIConfigurationError(
             f"Could not build DataSet from "
             f" call to API (id = {api_id}):"
             f" no data_kind specified."
         )
-    col_names = get_col_names(api_id,
-                              api_info.get(COL_HDR_PATH),
-                              api_info.get(COL_HDR_KIND),
-                              api_data)
-    data = find_data(api_id, api_data, data_path)
-    df_dict = _assemble_df_dict(data_kind, data, col_names)
+    if pathing_legacy:
+        col_names = get_col_names(api_id,
+                                  header_path,
+                                  api_info.get(COL_HDR_KIND),
+                                  api_data)
+        data = find_data(api_id, api_data, data_path)
+        df_dict = _assemble_df_dict(data_kind, data, col_names)
+    else:
+        col_names = parse_json(api_id, header_path, api_data)
+
+        data = parse_json(api_id, data_path, api_data)
+        df_dict = _assemble_df_dict(SEPARATE_LIST, data, col_names)
+
     return pd.DataFrame(df_dict)
 
 
@@ -326,6 +341,101 @@ _COL_HDR_KIND_EXTRACTOR = {
     SUBSEQ_LIST_DICT_KEYS: _extract_subseq_list_dict_key,
     DICT_DICT_KEYS: _extract_dict_dict_key,
 }
+
+
+def get_curr_vals_dict(api_id, curr_instr, pos_type, data):
+    """
+    Gets either the list of values or keys used to process the current step in
+    the data. NOTE: Although this is for processing dicts, for any step after
+    the first, there is a chance that MULTIPLE dictionaries can be passed down
+    in a list, and described as dictionaries. We are assuming that the header
+    and column paths are properly described, and thus any data described as a
+    dict, but received as a list is a list of dictionaries.
+    """
+    d_type = curr_instr.get(TYPE)
+    if (d_type == KEY):
+        curr_vals = list(data.keys())
+    elif (d_type == VAL):
+        if (pos_type == ALL and isinstance(data, list)):
+            curr_vals = []
+            for curr_dict in data:
+                curr_vals.append(list(curr_dict.values()))
+        else:
+            curr_vals = list(data.values())
+    else:
+        raise APIConfigurationError(
+                f"API (id = {api_id}) has invalid header or data path "
+                "instruction. If struct is 'dict', type must be either "
+                "'value' or 'key'."
+        )
+
+    return curr_vals
+
+
+def get_data_from_step(api_id, struct, pos_type, pos, curr_vals):
+    """
+    Gets the data from the current step of the recursion based on position
+    type, position parameter if passed, and all the current values
+    """
+    if (pos_type == ANY):
+        data = curr_vals[0]
+    elif (pos_type == ALL):
+        data = curr_vals
+    elif (pos_type == POS_SINGLE):
+        if (struct == DICT):
+            data = curr_vals.pos
+        else:
+            data = curr_vals[pos]
+    else:
+        raise APIConfigurationError(
+                f"API (id = {api_id}) has invalid header or data path "
+                "instruction. pos_type must be one of the following: 'any', "
+                "'all', a key or a list index."
+             )
+
+    return data
+
+
+def parse_json(api_id,
+               path,
+               api_data) -> list:
+    """
+    Recursive function to parse the locations of datasources and their headers.
+    Works based off of the following pathing language, which is passed as a
+    list of dictionaries.
+    {
+        struct: ('dict' or 'list'),
+        type: ('value' or 'key', only required if struct is 'dict'),
+        pos_type: ('any', 'all', or 'single'),
+        pos: (integer if struct is 'list', key name if struct is 'dict', only
+              required if pos_type is 'single')
+    }
+    """
+    curr_instr = path.pop(0)
+    struct = curr_instr.get(STRUCT)
+    pos_type = curr_instr.get(POS_TYPE)
+    pos = curr_instr.get(POS)
+    if (struct == DICT):
+        curr_vals = get_curr_vals_dict(api_id, curr_instr, pos_type, api_data)
+    elif (struct == LIST):
+        print('list not yet implemented :P')
+    else:
+        raise APIConfigurationError(
+                f"API (id = {api_id}) has an invalid header or data path"
+                "instruction. struct must be either 'list' or 'dict'."
+             )
+
+    data = get_data_from_step(api_id, struct, pos_type, pos, curr_vals)
+
+    if (len(path) == 0):
+        # End of the recursion
+        return data
+    else:
+        # Go to next step
+        return parse_json(api_id,
+                          path,
+                          data)
+
 
 TEST_START_DATE = '2020-01-01'
 
