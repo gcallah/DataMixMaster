@@ -1246,3 +1246,6 @@
 {"_id":{"$oid":"651c67689c9894d664f53365"},"query":{"api_ids":"RSAFS,21","freq":"1M","missing-data":"REMOVE"},"date":"2023-10-03"}
 {"_id":{"$oid":"651c88049c9894d664f53366"},"query":{"api_ids":"IntrinioMMM","freq":"1D","missing-data":"REMOVE"},"date":"2023-10-03"}
 {"_id":{"$oid":"651ec96cdb5e83255f0dbee9"},"query":{"api_ids":"ACTLISCOUNY,GCT1502NY,NYFIRE","freq":"1Y","missing-data":"LEAVE"},"date":"2023-10-05"}
+{"_id":{"$oid":"65216c6b4b1f1745bd34ea25"},"query":{"api_ids":"RIFSPPAAAD30NB","freq":"1D","missing-data":"REMOVE"},"date":"2023-10-07"}
+{"_id":{"$oid":"6521f5fdcfe9e1fa7534ea25"},"query":{"api_ids":"ACTLISCOUMI","freq":"1M","missing-data":"REMOVE"},"date":"2023-10-08"}
+{"_id":{"$oid":"6521fcaaf3d1b8eec082352e"},"query":{"api_ids":"RIFSPPAAAD30NB,SOFR30DAYAVG","freq":"1D","missing-data":"REMOVE"},"date":"2023-10-08"}
