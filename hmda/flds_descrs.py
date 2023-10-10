@@ -421,7 +421,7 @@ HMDA_FIELDS = {
                 HI_VAL: 199.99,
             },
             200: {
-                DESCR: 'Gereater than $200,000',
+                DESCR: 'Greater than $200,000',
                 LOW_VAL: 200,
                 HI_VAL: MAX_DB_INT,
             },
