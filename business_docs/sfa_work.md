@@ -191,3 +191,18 @@
 - Various graphical improvements.
 - Various user experience improvements.
 - Huge improvement in speed of deployment: deploying a new version of the site went from taking an hour on my laptop to 4 minutes. This came alongside elimination of a bug (previous workarounds to this bug had caused deployment time to increase rapidly, leading to the hour-long time).
+
+### Gene
+- Loaded state debt data into DB
+- Loaded state delinquency data into DB
+- Loaded state balance data into DB
+- Wrote report endpoints for each of the above
+- Eliminate year sorting on HMDA ind. mortgages (superfluous)
+- Multi-select on countries and states enabled in 'Create a Report'
+- Added help tooltips for 'Create a Report' fields.
+- Cleaned up API records.
+- Added the ability for SFA to save multiple reports.
+- Added PESTEL categorization of categories.
+- Added citation to data source footnotes.
+- Implemented improved data caching.
+- General code refactoring.

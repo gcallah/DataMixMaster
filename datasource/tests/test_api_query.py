@@ -64,6 +64,9 @@ def create_api(mock_exists):
 
 @pytest.fixture(scope='function')
 def temp_api():
+    """
+    Make sure this API is in DB.
+    """
     del_ret = aqry.delete(TEST_API_ID)
     yield create_api()
     if del_ret != SUCCESS:
@@ -145,11 +148,16 @@ def test_ds_get_data_source(new_repo_w_one_dsrc):
     assert isinstance(ret, dsrc.DataSource)
 
 
-@patch('api_data.cat_query.exists', return_value=True)
-@patch('geo_data.country_query.exists', return_value=True)
-def test_ds_load_one(mock_exists, new_repo_w_no_dsrc, temp_api):
-    ret = new_repo_w_no_dsrc.load_one(TEST_API_ID)
-    assert ret is not None
+@patch('api_data.cat_query.exists', return_value=True,
+       autospec=True)
+@patch('geo_data.country_query.exists', return_value=True,
+       autospec=True)
+@patch('datasource.api_query.fetch_API', return_value=TEST_DSRC,
+       autospec=True)
+def test_ds_load_one(mock_cat_exists, mock_country_exists, mock_fetch,
+                     new_repo_w_no_dsrc):
+    created = new_repo_w_no_dsrc.load_one(TEST_API_ID)
+    assert isinstance(created, dsrc.DataSource)
 
 
 def test_ds_get_good_json(new_repo_w_one_dsrc):

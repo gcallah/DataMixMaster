@@ -9,7 +9,7 @@ CHECKBOX = 'checkbox'
 CLICK = 'click'
 FLD_TYPE = 'type'
 FLOAT = 'float'
-DEC_PLACES = 'decimal-places'
+DEC_PLACES = 'decimalPlaces'
 GRAPH = 'graph'
 HIDDEN = 'hidden'
 HOVER = 'hover'
@@ -23,7 +23,7 @@ LINK_ACTIVATE = 'link-activate'
 MAP = 'map'
 MARKDOWN = 'markdown'  # field contains markdown
 ORIGIN = '$ORIGIN'
-# sometimes we don't want sorting on a field; set this to False:
+# sometimes we don't want sorting on a field; set this to True:
 NO_SORT = 'noSort'
 VAL = '$VAL'
 
