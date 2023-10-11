@@ -1249,3 +1249,15 @@
 {"_id":{"$oid":"65216c6b4b1f1745bd34ea25"},"query":{"api_ids":"RIFSPPAAAD30NB","freq":"1D","missing-data":"REMOVE"},"date":"2023-10-07"}
 {"_id":{"$oid":"6521f5fdcfe9e1fa7534ea25"},"query":{"api_ids":"ACTLISCOUMI","freq":"1M","missing-data":"REMOVE"},"date":"2023-10-08"}
 {"_id":{"$oid":"6521fcaaf3d1b8eec082352e"},"query":{"api_ids":"RIFSPPAAAD30NB,SOFR30DAYAVG","freq":"1D","missing-data":"REMOVE"},"date":"2023-10-08"}
+{"_id":{"$oid":"6525bf044201c575bd526056"},"query":{"api_ids":"RSAFS,AFG.EG.ELC.ACCS.ZS","freq":"1M","missing-data":"REMOVE"},"date":"2023-10-10"}
+{"_id":{"$oid":"6525bf594201c575bd526057"},"query":{"api_ids":"IntrinioAAPL,MRTSSM44111USN","freq":"1D","missing-data":"REMOVE"},"date":"2023-10-10"}
+{"_id":{"$oid":"6525bff5b773318360526057"},"query":{"api_ids":"IntrinioAAPL,MRTSSM44111USN,MEHOINUSALA646N","freq":"1D","missing-data":"REMOVE"},"date":"2023-10-10"}
+{"_id":{"$oid":"6525c0d54201c575bd526059"},"query":{"api_ids":"A191RP1Q027SBEA,IntrinioAAPL","freq":"1Q","missing-data":"REMOVE"},"date":"2023-10-10"}
+{"_id":{"$oid":"6525c0db4201c575bd52605a"},"query":{"api_ids":"A191RP1Q027SBEA,IntrinioAAPL","freq":"1Q","missing-data":"REMOVE"},"date":"2023-10-10"}
+{"_id":{"$oid":"6525c12d4201c575bd52605b"},"query":{"api_ids":"A191RP1Q027SBEA","freq":"1Q","missing-data":"REMOVE"},"date":"2023-10-10"}
+{"_id":{"$oid":"6525c161b773318360526059"},"query":{"api_ids":"A191RP1Q027SBEA,IntrinioAAPL","freq":"1Q","missing-data":"REMOVE"},"date":"2023-10-10"}
+{"_id":{"$oid":"6525c178b77331836052605a"},"query":{"api_ids":"A191RP1Q027SBEA,135","freq":"1Q","missing-data":"REMOVE"},"date":"2023-10-10"}
+{"_id":{"$oid":"6525c1874201c575bd52605c"},"query":{"api_ids":"135,ACTLISCOUFL","freq":"1D","missing-data":"REMOVE"},"date":"2023-10-10"}
+{"_id":{"$oid":"6525c3f44201c575bd52605e"},"query":{"api_ids":"CES4348100001,USA.IS.AIR.GOOD.MT.K1","freq":"1M","missing-data":"REMOVE"},"date":"2023-10-10"}
+{"_id":{"$oid":"6525c4414201c575bd526061"},"query":{"api_ids":"CES4348100001,USA.IS.AIR.GOOD.MT.K1,GCT1502FL","freq":"1M","missing-data":"REMOVE"},"date":"2023-10-10"}
+{"_id":{"$oid":"65268e6c4201c575bd526063"},"query":{"api_ids":"IntrinioAAPL,DSPI","freq":"1D","missing-data":"REMOVE"},"date":"2023-10-11"}
