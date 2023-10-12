@@ -405,7 +405,10 @@ def extract_pos(api_id, struct, pos_type, pos, data):
 
         selected.append(refined_selection)
 
-    return selected
+    if (struct == LIST and pos_type == ALL and len(selected) == 1):
+        return selected[0]
+    else:
+        return selected
 
 
 def parse_json(api_id,
