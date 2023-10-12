@@ -12,21 +12,55 @@ from datasource.parse_resp import (
     SEPARATE_LIST, FIRST_DATA_ELEMENT, SUBSEQUENT_DATA_ELEMENTS,
     extract_df)
 
+from common.api_consts import ( 
+    DICT, KEY, VAL, ALL, STRUCT, DICT_TYPE, POS_TYPE,
+)
+
 HTTP_OK = 200
 CLIENT_ERROR = 400
 INTERNAL_SERVER_ERROR = 500
 
 FAKE_API_ID = '123456789'
 
+KEY_1 = "2020-01-01"
+KEY_2 = "2020-01-02"
+SUB_KEY_1 = "key a"
+SUB_KEY_2 = "key b"
+SUB_KEY_3 = "key c"
+SUB_KEY_4 = "key d"
+SUB_VAL_1 = "sub val 1"
+SUB_VAL_2 = "sub val 2"
+SUB_VAL_3 = "sub val 3"
+SUB_VAL_4 = "sub val 4"
+
+VAL_1 = {
+    SUB_KEY_1: SUB_VAL_1,
+    SUB_KEY_2: SUB_VAL_2,
+}
+
+
+VAL_2 = {
+    SUB_KEY_3: SUB_VAL_3,
+    SUB_KEY_4: SUB_VAL_4,
+}
+
+DICT_JSON = {
+    KEY_1: VAL_1,
+    KEY_2: VAL_2,
+}
+
+T_VAL_1 = {
+    "col a": 1,
+    "col b": 2,
+}
+T_VAL_2 = {
+    "col a": 0,
+    "col b": 3,
+}
+
 INDEX_KEYED_JSON = {
-    "2020-01-01": {
-        "col a": 1,
-        "col b": 2,
-    },
-    "2020-01-02": {
-        "col a": 0,
-        "col b": 3,
-    }
+    KEY_1: T_VAL_1,
+    KEY_2: T_VAL_2,
 }
 
 
@@ -854,3 +888,91 @@ def test_extract_list_2nd_dict_vals():
                                 cols=["date", "col a", "col b"])
 
     assert df == expected_df
+
+
+def test_parse_json_dict_keys():
+    """
+    Test that we are able to extract keys from a dictionary
+    {
+    "a": 'test',
+    "b": 'test2'
+    }
+    should return 
+    ["a", "b"]
+    with an instruction set of 
+    [{struct:'dict', type:'key', pos_type:'all'}]
+    """
+    path = [{STRUCT:DICT, DICT_TYPE:KEY, POS_TYPE:ALL}]
+    resp = pr.parse_json("test id", path, DICT_JSON)
+    expected_resp = [KEY_1, KEY_2]
+    assert resp == expected_resp
+
+
+def test_parse_json_dict_values():
+    """
+    Test that we are able to extract values from a dictionary
+    {
+    "a": 'test',
+    "b": 'test2'
+    }
+    should return 
+    ["test", "test2"]
+    with an instruction set of 
+    [{struct:'dict', type:'value', pos_type:'all'}]
+    """
+    path = [{STRUCT:DICT, DICT_TYPE:VAL, POS_TYPE:ALL}]
+    resp = pr.parse_json("test id", path, DICT_JSON)
+    expected_resp = [VAL_1, VAL_2]
+    assert resp == expected_resp
+
+
+def test_parse_json_dict_sub_keys():
+    """
+    Test that we are able to extract sub keys from a dictionary
+    {
+    "a": {
+        "k1": "v1",
+        "k2": "v2",
+    },
+    "b": {
+        "k3": "v3",
+        "k4": "v4",
+    }
+    }
+    should return 
+    [["k1", "k2"], ["k3", "k4"]]
+    with an instruction set of 
+    [{struct:'dict', type:'value', pos_type:'all'},
+    {struct:'dict', type:'key', pos_type:'all'}]]
+    """
+    path = [{STRUCT:DICT, DICT_TYPE:VAL, POS_TYPE:ALL},
+    {STRUCT:DICT, DICT_TYPE:KEY, POS_TYPE:ALL}]
+    resp = pr.parse_json("test id", path, DICT_JSON)
+    expected_resp = [[SUB_KEY_1, SUB_KEY_2], [SUB_KEY_3, SUB_KEY_4]]
+    assert resp == expected_resp
+
+
+def test_parse_json_dict_sub_values():
+    """
+    Test that we are able to extract sub keys from a dictionary
+    {
+    "a": {
+        "k1": "v1",
+        "k2": "v2",
+    },
+    "b": {
+        "k3": "v3",
+        "k4": "v4",
+    }
+    }
+    should return 
+    [["v1", "v2"], ["v3", "v4"]]
+    with an instruction set of 
+    [{struct:'dict', type:'value', pos_type:'all'},
+    {struct:'dict', type:'value', pos_type:'all'}]]
+    """
+    path = [{STRUCT:DICT, DICT_TYPE:VAL, POS_TYPE:ALL},
+    {STRUCT:DICT, DICT_TYPE:VAL, POS_TYPE:ALL}]
+    resp = pr.parse_json("test id", path, DICT_JSON)
+    expected_resp = [[SUB_VAL_1, SUB_VAL_2], [SUB_VAL_3, SUB_VAL_4]]
+    assert resp == expected_resp
