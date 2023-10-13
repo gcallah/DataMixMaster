@@ -365,6 +365,32 @@ def extract_dict_vals(api_id, d_type, data) -> list:
     return curr_vals
 
 
+def need_all_vals_from_list(struct, pos_type, selected):
+    return (struct == LIST and pos_type == ALL and len(selected) == 1)
+
+
+def get_key_val_pair_from_dict(curr_selection: dict) -> dict:
+    """
+    Get any old key/val pair from this dict.
+    """
+    for key in curr_selection:
+        # just return first one:
+        return {key: curr_selection[key]}
+
+
+def dict_selection(api_id: str, pos_type: str, curr_selection: dict):
+    if (pos_type == ANY):
+        return get_key_val_pair_from_dict(curr_selection)
+    elif (pos_type == POS_SINGLE):
+        return curr_selection.pos
+    else:
+        raise APIConfigurationError(
+                f"API (id = {api_id}) has invalid header or data path "
+                "instruction. pos_type must be one of the following: "
+                "'any', 'all', or 'single'."
+            )
+
+
 def extract_pos(api_id, struct, pos_type, pos, data):
     """
     Gets the data from the current step of the recursion based on position
@@ -375,17 +401,9 @@ def extract_pos(api_id, struct, pos_type, pos, data):
         if (pos_type == ALL):
             refined_selection = curr_selection
         elif (struct == DICT):
-            if (pos_type == ANY):
-                refined_selection = (dict(list(curr_selection.items())[0:1]))
-            elif (pos_type == POS_SINGLE):
-                refined_selection = curr_selection.pos
-            else:
-                raise APIConfigurationError(
-                        f"API (id = {api_id}) has invalid header or data path "
-                        "instruction. pos_type must be one of the following: "
-                        "'any', 'all', or 'single'."
-                    )
-
+            refined_selection = dict_selection(api_id,
+                                               pos_type,
+                                               curr_selection)
         elif (struct == LIST):
             if (pos_type == ANY):
                 refined_selection = curr_selection[0]
@@ -404,8 +422,7 @@ def extract_pos(api_id, struct, pos_type, pos, data):
                 )
 
         selected.append(refined_selection)
-
-    if (struct == LIST and pos_type == ALL and len(selected) == 1):
+    if need_all_vals_from_list(struct, pos_type, selected):
         return selected[0]
     else:
         return selected
@@ -418,6 +435,20 @@ def parse_json(api_id,
     Just wraps the api_data in a list, then passes it to parse_json_helper
     """
     return parse_json_helper(api_id, path, [api_data])
+
+
+def get_dict_data(api_id: str, dict_type: str, data: list) -> list:
+    if (len(data) == 0):
+        pass  # what to do?
+    elif (len(data) == 1):
+        data = extract_dict_vals(api_id, dict_type, data)
+    else:
+        extracted_data = []
+        for sub_data in data:
+            extracted_data.append(extract_dict_vals(api_id, dict_type,
+                                  [sub_data]))
+        data = extracted_data
+    return data
 
 
 def parse_json_helper(api_id,
@@ -443,16 +474,8 @@ def parse_json_helper(api_id,
 
     # This steps returns a list of the selected positions
     data = extract_pos(api_id, struct, pos_type, pos, api_data)
-
-    if (struct == DICT):
-        if (len(data) == 1):
-            data = extract_dict_vals(api_id, dict_type, data)
-        else:
-            extracted_data = []
-            for sub_data in data:
-                extracted_data.append(extract_dict_vals(api_id, dict_type,
-                                      [sub_data]))
-            data = extracted_data
+    if struct == DICT:
+        data = get_dict_data(api_id, dict_type, data)
 
     if (len(path) == 0):
         # End of the recursion
