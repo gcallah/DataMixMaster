@@ -37,7 +37,7 @@ FHL_BALANCE = 'FHL_balance'
 FNM_BALANCE = 'FNM_balance'
 GNM_BALANCE = 'GNM_balance'
 
-US_DOLLARS = 'US $'
+MILL_OF_US_DOLLARS = 'Millions of US $'
 DOLS_PER_HHOLD = '$ per household'
 PCT_OF_HHOLDS = '% of households'
 
@@ -101,15 +101,15 @@ STATE_ANN_FIELDS = {
     },
     FHL_BALANCE: {
         DISP_NAME: 'Outstanding FHL Balance',
-        DESCR: US_DOLLARS,
+        DESCR: MILL_OF_US_DOLLARS,
     },
     FNM_BALANCE: {
         DISP_NAME: 'Outstanding FNM Balance',
-        DESCR: US_DOLLARS,
+        DESCR: MILL_OF_US_DOLLARS,
     },
     GNM_BALANCE: {
         DISP_NAME: 'Outstanding GNM Balance',
-        DESCR: US_DOLLARS,
+        DESCR: MILL_OF_US_DOLLARS,
     },
 }
 

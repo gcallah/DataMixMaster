@@ -180,12 +180,25 @@ def get_balance_flds():
     return STATE_BALANCE_RPT_FLDS
 
 
-def state_balance_rpt(state_code, year):
+def div_bals(rpt, divisor):
+    for fld in get_balance_flds():
+        rpt[fld] = rpt[fld] // divisor
+    return rpt
+
+
+def state_balance_rpt(state_code, year, div_by_million=True):
+    """
+    Customer wants amount divided by one million.
+    We leave the option of getting it raw with `div_by_million`.
+    """
     state_yr = fetch_by_key(state_code, year)
     if not state_yr:
         return None
     else:
-        return create_rpt_rec(state_yr, get_balance_flds(), secur=False)
+        rpt = create_rpt_rec(state_yr, get_balance_flds(), secur=False)
+        if div_by_million:
+            rpt = div_bals(rpt, 1000000)
+        return rpt
 
 
 def state_yearly_rpt(state_code, flds, secur=True):
