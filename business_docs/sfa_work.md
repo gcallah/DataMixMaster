@@ -205,4 +205,9 @@
 - Added PESTEL categorization of categories.
 - Added citation to data source footnotes.
 - Implemented improved data caching.
+
+## Oct. 10 - Oct. 16
+### Gene
+- Implemented request tracking system
+- 
 - General code refactoring.
