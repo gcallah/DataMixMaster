@@ -9,7 +9,7 @@ import data.db_connect as dbc
 import geo_data.state_query as sqry
 
 DSRC_LINK = 'datasources'
-LINK_TEXT = '/Report?filter_state_code='
+LINK_TEXT = '[State Data]($ORIGIN/Report?filter_state_code='
 
 
 def extract() -> list:
@@ -38,7 +38,7 @@ def load(states: list) -> int:
     for state in states:
         fltr = create_filter(state)
         update = create_update(state)
-        print(f'Going to update with {fltr=} and {update=}')
+        print(f'Going to update {state[CODE]} with {fltr=} and {update=}')
     return SUCCESS
 
 
