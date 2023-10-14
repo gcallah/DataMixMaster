@@ -211,4 +211,5 @@
 ### Gene
 - Implemented request tracking system (Req. 0)
 - Show state agency balances in millions (Req. 2)
+- Fixed spelling error in state data page (Bug fix)
 
