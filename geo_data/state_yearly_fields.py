@@ -72,11 +72,11 @@ STATE_ANN_FIELDS = {
         DESCR: DOLS_PER_HHOLD,
     },
     AUTO_DELINQ: {
-        DISP_NAME: 'Auto Debt Delinquncy',
+        DISP_NAME: 'Auto Debt Delinquency',
         DESCR: PCT_OF_HHOLDS,
     },
     CREDIT_CARD_DELINQ: {
-        DISP_NAME: 'Credit Card Delinquncy',
+        DISP_NAME: 'Credit Card Delinquency',
         DESCR: PCT_OF_HHOLDS,
     },
     MORTGAGE_DELINQ: {
