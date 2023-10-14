@@ -203,7 +203,7 @@
 - Cleaned up API records.
 - Added the ability for SFA to save multiple reports.
 - Added PESTEL categorization of categories.
-- Added citation to data source footnotes.
+- Added citation to data source footnotes. (Req. 1)
 - Implemented improved data caching.
 - General code refactoring.
 
