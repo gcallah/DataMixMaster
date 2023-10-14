@@ -1,15 +1,16 @@
 from common.constants import (
     CODE,
-    # ERROR,
+    ERROR,
     SUCCESS,
 )
 
 import data.db_connect as dbc
 
+import geo_data.state_fields as sfld
 import geo_data.state_query as sqry
 
-DSRC_LINK = 'datasources'
-LINK_TEXT = '[State Data]($ORIGIN/Report?filter_state_code='
+DSRC_LINK = sfld.DSRC_LINK
+LINK_TEXT = f'[{sfld.STATE_DATA}]($ORIGIN/Report?filter_state_code='
 
 
 def extract() -> list:
@@ -17,7 +18,7 @@ def extract() -> list:
 
 
 def add_field(state: dict):
-    state[DSRC_LINK] = f'{LINK_TEXT}{state[CODE]}'
+    state[DSRC_LINK] = f'{LINK_TEXT}{state[CODE]})'
 
 
 def transform(states: list) -> list:
@@ -39,6 +40,9 @@ def load(states: list) -> int:
         fltr = create_filter(state)
         update = create_update(state)
         print(f'Going to update {state[CODE]} with {fltr=} and {update=}')
+        ret = dbc.update_doc(sqry.STATE_DB, sqry.STATE_COLLECT, fltr, update)
+        if not ret:
+            return ERROR
     return SUCCESS
 
 

@@ -40,9 +40,11 @@ from geo_data.consts import (
 COUNTY_LINK = 'county_link'
 COUNTIES = 'Counties'
 DIVISION = 'division'
+DSRC_LINK = 'datasources'
 STATE_NM = 'name'
 STATE_CODE = 'code'
 STATE_CODE_DISP_NM = 'State Code'
+STATE_DATA = 'Our state data'
 
 TEST_FLD_NM = STATE_CODE
 TEST_FLD_DISP_NM = STATE_CODE_DISP_NM
@@ -82,6 +84,11 @@ STATE_FIELDS = {
         # we ought to find a way around this!
         LINK: f'/{GEO_DATA}/{USDIVISION}/{RETRIEVE}/{VAL}',
         LINK_ACTIVATE: HOVER,
+    },
+    DSRC_LINK: {
+        DISP_NAME: STATE_DATA,
+        DESCR: 'Data sets we provide on this state.',
+        MARKDOWN: 1,
     },
     MORE_INFO: {
         DISP_NAME: MORE_INFO_DISP_NM,
