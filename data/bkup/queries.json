@@ -1262,3 +1262,6 @@
 {"_id":{"$oid":"6525c4414201c575bd526061"},"query":{"api_ids":"CES4348100001,USA.IS.AIR.GOOD.MT.K1,GCT1502FL","freq":"1M","missing-data":"REMOVE"},"date":"2023-10-10"}
 {"_id":{"$oid":"65268e6c4201c575bd526063"},"query":{"api_ids":"IntrinioAAPL,DSPI","freq":"1D","missing-data":"REMOVE"},"date":"2023-10-11"}
 {"_id":{"$oid":"652751923bed3467a54347f2"},"query":{"api_ids":"WVCCLAIMS","freq":"7D","missing-data":"REMOVE"},"date":"2023-10-12"}
+{"_id":{"$oid":"6529a10e0675661417c75513"},"query":{"api_ids":"GCT1502HI,HIGOVT","freq":"1Y","missing-data":"REMOVE"},"date":"2023-10-13"}
+{"_id":{"$oid":"6529a11c106817773ac75513"},"query":{"api_ids":"RIFSPPAAAD30NB,SOFR30DAYAVG","freq":"1D","missing-data":"REMOVE"},"date":"2023-10-13"}
+{"_id":{"$oid":"6529aa100675661417c75516"},"query":{"api_ids":"RIFSPPAAAD30NB,AFG.EG.ELC.ACCS.ZS","freq":"1D","missing-data":"REMOVE"},"date":"2023-10-13"}
