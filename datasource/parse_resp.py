@@ -378,11 +378,11 @@ def get_key_val_pair_from_dict(curr_selection: dict) -> dict:
         return {key: curr_selection[key]}
 
 
-def dict_selection(api_id: str, pos_type: str, curr_selection: dict):
+def dict_selection(api_id: str, pos_type: str, curr_selection: dict, pos: str):
     if (pos_type == ANY):
         return get_key_val_pair_from_dict(curr_selection)
     elif (pos_type == POS_SINGLE):
-        return curr_selection.pos
+        return {pos: curr_selection[pos]}
     else:
         raise APIConfigurationError(
                 f"API (id = {api_id}) has invalid header or data path "
@@ -403,7 +403,8 @@ def extract_pos(api_id, struct, pos_type, pos, data):
         elif (struct == DICT):
             refined_selection = dict_selection(api_id,
                                                pos_type,
-                                               curr_selection)
+                                               curr_selection,
+                                               pos)
         elif (struct == LIST):
             if (pos_type == ANY):
                 refined_selection = curr_selection[0]
