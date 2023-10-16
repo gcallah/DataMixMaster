@@ -9,7 +9,6 @@ import validators as valid
 
 
 def is_valid_url(url):
-    print(valid)
     return valid.url(url)
 
 
