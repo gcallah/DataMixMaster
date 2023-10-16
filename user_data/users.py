@@ -6,7 +6,7 @@ Thus, we should cut over from calling the ID
 field `email` to calling it `user_id`.
 """
 import common.time_fmts as tfmt
-import common.validators as vld
+import common.custom_validators as vld
 
 import data.db_connect as dbc
 

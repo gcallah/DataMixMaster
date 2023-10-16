@@ -3,7 +3,7 @@
 This is the test module for our servers module.
 """
 
-import common.validators as vld
+import common.custom_validators as vld
 
 import data.servers as svr
 
