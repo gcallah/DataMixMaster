@@ -9,7 +9,7 @@ from requests.models import Response
 
 import common.params as prms
 from common.custom_resp import custom_resp
-import common.validators as vld
+import common.custom_validators as vld
 
 import data.data_fmts as dfmts
 
