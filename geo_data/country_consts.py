@@ -1,1 +1,0 @@
-CNTRY_COLLECT = 'UNCountries'
