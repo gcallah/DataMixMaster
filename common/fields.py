@@ -7,6 +7,7 @@ from common.form_filler import (
 BAR = 'bar'
 CHECKBOX = 'checkbox'
 CLICK = 'click'
+DSRC_LINK = 'datasources'
 FLD_TYPE = 'type'
 FLOAT = 'float'
 DEC_PLACES = 'decimalPlaces'

@@ -6,6 +6,7 @@ from common.form_filler import (
 import common.fields as cflds
 from common.fields import (
     DEC_PLACES,
+    DSRC_LINK,
     FLD_TYPE,
     FLOAT,
     INT,
@@ -35,6 +36,8 @@ DENSITY = 'pop_density'
 FERT_RATE = 'fertility_rate'
 MED_AGE = 'median_age'
 MIGRANTS = 'net_migrants'
+
+COUNTRY_DATA = 'Country Data'
 
 COUNTRY_FIELDS = {
     CNTRY_CODE: {
@@ -75,6 +78,11 @@ COUNTRY_FIELDS = {
         DISP_NAME: 'Median Age',
         DESCR: 'Median age for the country',
         FLD_TYPE: INT,
+    },
+    DSRC_LINK: {
+        DISP_NAME: COUNTRY_DATA,
+        DESCR: 'Data sets we provide on this country.',
+        MARKDOWN: 1,
     },
     MORE_INFO: {
         DISP_NAME: MORE_INFO_DISP_NM,

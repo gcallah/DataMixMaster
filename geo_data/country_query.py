@@ -10,12 +10,12 @@ from common.api_consts import CNTRY_CODE, CNTRY_CODE2, CNTRY_NM
 import data.db_connect as dbc
 import data.query as qry
 import geo_data.un_subregion_fields as unsrflds
-from geo_data.country_consts import (CNTRY_COLLECT)
 
 SUCCESS = 0
 CNTRY_DOESNT_EXIST = -2
 
 CNTRY_DB = dbc.GEO_DB
+CNTRY_COLLECT = 'UNCountries'
 
 TEST_CNTRY_CODE = 'FDN'
 

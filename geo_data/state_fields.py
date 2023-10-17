@@ -5,6 +5,7 @@ from common.form_filler import (
 import common.fields as cflds
 
 from common.fields import (
+    DSRC_LINK,
     FLD_TYPE,
     HOVER,
     INT,
@@ -40,7 +41,6 @@ from geo_data.consts import (
 COUNTY_LINK = 'county_link'
 COUNTIES = 'Counties'
 DIVISION = 'division'
-DSRC_LINK = 'datasources'
 STATE_NM = 'name'
 STATE_CODE = 'code'
 STATE_CODE_DISP_NM = 'State Code'

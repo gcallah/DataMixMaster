@@ -218,8 +218,10 @@ class CountryMap(Resource):
         """
         args = acmn.get_args_from_req(request)
         reg = args.get(unsregflds.UN_SUBREGION, None)
-        regs = ctrqry.fetch_by_code(reg)
-        return {COUNTRIES: regs}
+        countries = ctrqry.fetch_by_code(reg)
+        countries = fill_in_origin(request.headers.get(REQ_ORIGIN),
+                                   countries)
+        return {COUNTRIES: countries}
 
 
 @api.route(f'/{COUNTRIES}/{CHOICES}')
