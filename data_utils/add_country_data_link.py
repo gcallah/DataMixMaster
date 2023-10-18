@@ -13,7 +13,7 @@ import geo_data.country_query as cqry
 
 CNTRY_CODE = cfld.CNTRY_CODE
 DSRC_LINK = cfld.DSRC_LINK
-LINK_TEXT = f'[{cfld.COUNTRY_DATA}]($ORIGIN/Report?filter_country_code='
+LINK_TEXT = f'[{cfld.COUNTRY_DATA}]($ORIGIN/Report?filter_country='
 
 
 def extract() -> list:

@@ -12,6 +12,6 @@ else
 fi
 echo "Getting commits since $START_DATE"
 
-# git log --date-order --date=short --since=$START_DATE --grep="Mongo DB backup" --grep="Merge branch" --invert-grep | tail -r > $COMMIT_FILE
+git log --date-order --date=short --since=$START_DATE --grep="Mongo DB backup" --grep="Merge branch" --invert-grep | tail -r > $COMMIT_FILE
 echo "Running python commit formatter."
-python extract_work.py $COMMIT_FILE  # > work.txt
+python extract_work.py $COMMIT_FILE  > work.csv
