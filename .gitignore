@@ -3,6 +3,9 @@ __pycache__/
 *.py[cod]
 *$py.class
 
+# text files
+*.txt
+
 # Excel
 *.xlsx
 
