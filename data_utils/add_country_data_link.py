@@ -11,6 +11,8 @@ import data.db_connect as dbc
 import geo_data.country_fields as cfld
 import geo_data.country_query as cqry
 
+import data_utils.dcommon as cmn
+
 CNTRY_CODE = cfld.CNTRY_CODE
 DSRC_LINK = cfld.DSRC_LINK
 LINK_TEXT = f'[{cfld.COUNTRY_DATA}]($ORIGIN/Report?filter_country='
@@ -25,9 +27,7 @@ def add_field(country: dict):
 
 
 def transform(countries: list) -> list:
-    for country in countries:
-        add_field(country)
-    return countries
+    return cmn.transform(countries, add_field)
 
 
 def create_filter(country: dict) -> dict:
@@ -39,15 +39,11 @@ def create_update(country: dict) -> dict:
 
 
 def load(countries: list) -> int:
-    for country in countries:
-        fltr = create_filter(country)
-        update = create_update(country)
-        print(f'Going to update {country[CNTRY_CODE]} with {fltr=} and {update=}')
-        # update_doc will retrun the doc _id if it works.
-        ret = dbc.update_doc(cqry.CNTRY_DB, cqry.CNTRY_COLLECT, fltr, update)
-        if not ret:
-            return ERROR
-    return SUCCESS
+    return cmn.load(countries,
+                    create_filter,
+                    create_update,
+                    cqry.CNTRY_DB,
+                    cqry.CNTRY_COLLECT)
 
 
 def main():

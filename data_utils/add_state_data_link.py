@@ -9,6 +9,8 @@ import data.db_connect as dbc
 import geo_data.state_fields as sfld
 import geo_data.state_query as sqry
 
+import data_utils.dcommon as cmn
+
 DSRC_LINK = sfld.DSRC_LINK
 LINK_TEXT = f'[{sfld.STATE_DATA}]($ORIGIN/Report?filter_state_code='
 
@@ -22,9 +24,7 @@ def add_field(state: dict):
 
 
 def transform(states: list) -> list:
-    for state in states:
-        add_field(state)
-    return states
+    return cmn.transform(states, add_field)
 
 
 def create_filter(state: dict) -> dict:
@@ -36,14 +36,11 @@ def create_update(state: dict) -> dict:
 
 
 def load(states: list) -> int:
-    for state in states:
-        fltr = create_filter(state)
-        update = create_update(state)
-        print(f'Going to update {state[CODE]} with {fltr=} and {update=}')
-        ret = dbc.update_doc(sqry.STATE_DB, sqry.STATE_COLLECT, fltr, update)
-        if not ret:
-            return ERROR
-    return SUCCESS
+    return cmn.load(states,
+                    create_filter,
+                    create_update,
+                    sqry.STATE_DB,
+                    sqry.STATE_COLLECT)
 
 
 def main():
