@@ -427,14 +427,14 @@
 {"_id":{"$oid":"641f10e8960550361c6aa18e"},"API_ID":"56","fetches":148,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"641f10e8960550361c6aa18f"},"API_ID":"A011RL1Q225SBEA","fetches":146,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"641f10e8960550361c6aa190"},"API_ID":"65","fetches":146,"errors":0,"consec_errors":0}
-{"_id":{"$oid":"641fd50aa407385c9e1f85d1"},"API_ID":"IHLIDXAUTPSOFTDEVE","fetches":1869,"errors":0,"consec_errors":0}
-{"_id":{"$oid":"641fd50aa407385c9e1f85d2"},"API_ID":"IHLIDXUSTPSOFTDEVE","fetches":1868,"errors":0,"consec_errors":0}
-{"_id":{"$oid":"641fd56aa407385c9e1f85d4"},"API_ID":"IHLIDXCATPSOFTDEVE","fetches":1867,"errors":0,"consec_errors":0}
-{"_id":{"$oid":"641fd56aa407385c9e1f85d5"},"API_ID":"IHLIDXFRTPSOFTDEVE","fetches":1868,"errors":0,"consec_errors":0}
+{"_id":{"$oid":"641fd50aa407385c9e1f85d1"},"API_ID":"IHLIDXAUTPSOFTDEVE","fetches":1870,"errors":0,"consec_errors":0}
+{"_id":{"$oid":"641fd50aa407385c9e1f85d2"},"API_ID":"IHLIDXUSTPSOFTDEVE","fetches":1869,"errors":0,"consec_errors":0}
+{"_id":{"$oid":"641fd56aa407385c9e1f85d4"},"API_ID":"IHLIDXCATPSOFTDEVE","fetches":1868,"errors":0,"consec_errors":0}
+{"_id":{"$oid":"641fd56aa407385c9e1f85d5"},"API_ID":"IHLIDXFRTPSOFTDEVE","fetches":1869,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"64231c0d83f4770cb08a44cd"},"API_ID":"26","fetches":7,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"6423abca2c90ab4dcd6346bd"},"API_ID":"AFG.GC.XPN.COMP.ZS","fetches":3,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"64247e6c7ddcd62ccedc3b08"},"API_ID":"BOL.IT.NET.USER.ZS","fetches":3,"errors":0,"consec_errors":0}
-{"_id":{"$oid":"6427bff9e63a00c88fbb3245"},"API_ID":"IHLIDXDETPSOFTDEVE","fetches":1851,"errors":0,"consec_errors":0}
+{"_id":{"$oid":"6427bff9e63a00c88fbb3245"},"API_ID":"IHLIDXDETPSOFTDEVE","fetches":1852,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"64283d7f23e3fcbfa7bb3245"},"API_ID":"VEN.IT.NET.USER.ZS","fetches":1,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"64283d7f23e3fcbfa7bb3246"},"API_ID":"AFG.IT.NET.USER.ZS","fetches":1,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"64283d7f23e3fcbfa7bb3247"},"API_ID":"BRA.IT.NET.USER.ZS","fetches":2,"errors":0,"consec_errors":0}
@@ -765,3 +765,5 @@
 {"_id":{"$oid":"652751923bed3467a54347f3"},"API_ID":"WVCCLAIMS","fetches":1,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"6529a10f0675661417c75514"},"API_ID":"GCT1502HI","fetches":1,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"6529a10f0675661417c75515"},"API_ID":"HIGOVT","fetches":1,"errors":0,"consec_errors":0}
+{"_id":{"$oid":"6530f61ba5d50de3fcb7c3ce"},"API_ID":"49","fetches":8,"errors":0,"consec_errors":0}
+{"_id":{"$oid":"6530fc379ee64a77c5b7c3d1"},"API_ID":"RUS.NY.ADJ.DRES.GN.ZS","fetches":10,"errors":0,"consec_errors":0}
