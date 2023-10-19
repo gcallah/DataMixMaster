@@ -2,11 +2,15 @@
 This is our class that describes FRED data sources.
 (FRED is the St. Louis Fed's data site.)
 """
+from copy import deepcopy
+
 from common.api_consts import (
     API_ID, API_KEY_FLD, API_SUBSET, BY_COL_NM, CREATOR,
     CITE, COL_HDR_PATH, COL_HDR_KIND, COLS,
     DATA_PATH, DATA_KIND, DEF_PK_NM, DOMAIN, KEY_TYPE,
-    NAME, PARAMS, PK_NM, URL
+    NAME, PARAMS, PK_NM, URL, PATHING_LEGACY, STRUCT,
+    POS_TYPE, DICT_TYPE, POS, DICT_TYPE, VAL, KEY,
+    ALL, POS_SINGLE, ANY, DICT, LIST, LEGACY,
 )
 import common.form_filler as ff
 import geo_data.country_query as cqry
@@ -19,11 +23,19 @@ from datasource.data_source import SourceColSet
 ANALYZER = 'series_analyzer'
 FRED = 'FRED'
 LIMIT = 'limit'
-FRED_OBSERVATIONS = 'observations'
-FRED_COL_HDR_KIND = 'key'
-FRED_DATA_KIND = 'value'
-FRED_URL = 'https://api.stlouisfed.org/fred/series/observations'
+FRED_DATA_PATH = [
+    { STRUCT: DICT, DICT_TYPE: VAL, POS_TYPE: POS_SINGLE, POS: 'observations' },
+    { STRUCT: LIST, POS_TYPE: ALL },
+    { STRUCT: DICT, DICT_TYPE: VAL, POS_TYPE: ALL }
+  ]
+FRED_COL_HDR_PATH = [
+    { STRUCT: DICT, DICT_TYPE:VAL, POS_TYPE: POS_SINGLE, POS: 'observations' },
+    { STRUCT: LIST, POS_TYPE: ANY },
+    { STRUCT: DICT, DICT_TYPE: KEY, POS_TYPE: ALL }
+  ]
 FRED_DATA_COL = 'value'
+FRED_URL = 'https://api.stlouisfed.org/fred/series/observations'
+FRED_LEGACY = {PATHING_LEGACY: False}
 RT_START = 'realtime_start'
 RT_END = 'realtime_end'
 SERIES_ID = 'series_id'
@@ -53,11 +65,10 @@ class FredSource(jsrc.JsonSource):
         self.flds[API_ID] = self._get_series_id(flds)
         self.flds[URL] = FRED_URL
         # COL_HDR_PATH is a list because some APIs require traversing levels:
-        self.flds[COL_HDR_PATH] = [FRED_OBSERVATIONS]
-        self.flds[COL_HDR_KIND] = FRED_COL_HDR_KIND
+        self.flds[COL_HDR_PATH] = deepcopy(FRED_COL_HDR_PATH)
         # DATA_PATH is a list because some APIs require traversing levels:
-        self.flds[DATA_PATH] = [FRED_OBSERVATIONS]
-        self.flds[DATA_KIND] = FRED_DATA_KIND
+        self.flds[LEGACY] = deepcopy(FRED_LEGACY)
+        self.flds[DATA_PATH] = deepcopy(FRED_DATA_PATH)
         self.flds[API_SUBSET] = dsrc.DEF_API_SUBSET
         self.flds[PK_NM] = DEF_PK_NM
         self.flds[KEY_TYPE] = BY_COL_NM
