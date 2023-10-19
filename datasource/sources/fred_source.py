@@ -6,10 +6,10 @@ from copy import deepcopy
 
 from common.api_consts import (
     API_ID, API_KEY_FLD, API_SUBSET, BY_COL_NM, CREATOR,
-    CITE, COL_HDR_PATH, COL_HDR_KIND, COLS,
-    DATA_PATH, DATA_KIND, DEF_PK_NM, DOMAIN, KEY_TYPE,
+    CITE, COL_HDR_PATH, COLS,
+    DATA_PATH, DEF_PK_NM, DOMAIN, KEY_TYPE,
     NAME, PARAMS, PK_NM, URL, PATHING_LEGACY, STRUCT,
-    POS_TYPE, DICT_TYPE, POS, DICT_TYPE, VAL, KEY,
+    POS_TYPE, DICT_TYPE, POS, VAL, KEY,
     ALL, POS_SINGLE, ANY, DICT, LIST, LEGACY,
 )
 import common.form_filler as ff
@@ -24,14 +24,14 @@ ANALYZER = 'series_analyzer'
 FRED = 'FRED'
 LIMIT = 'limit'
 FRED_DATA_PATH = [
-    { STRUCT: DICT, DICT_TYPE: VAL, POS_TYPE: POS_SINGLE, POS: 'observations' },
-    { STRUCT: LIST, POS_TYPE: ALL },
-    { STRUCT: DICT, DICT_TYPE: VAL, POS_TYPE: ALL }
+    {STRUCT: DICT, DICT_TYPE: VAL, POS_TYPE: POS_SINGLE, POS: 'observations'},
+    {STRUCT: LIST, POS_TYPE: ALL},
+    {STRUCT: DICT, DICT_TYPE: VAL, POS_TYPE: ALL}
   ]
 FRED_COL_HDR_PATH = [
-    { STRUCT: DICT, DICT_TYPE:VAL, POS_TYPE: POS_SINGLE, POS: 'observations' },
-    { STRUCT: LIST, POS_TYPE: ANY },
-    { STRUCT: DICT, DICT_TYPE: KEY, POS_TYPE: ALL }
+    {STRUCT: DICT, DICT_TYPE: VAL, POS_TYPE: POS_SINGLE, POS: 'observations'},
+    {STRUCT: LIST, POS_TYPE: ANY},
+    {STRUCT: DICT, DICT_TYPE: KEY, POS_TYPE: ALL}
   ]
 FRED_DATA_COL = 'value'
 FRED_URL = 'https://api.stlouisfed.org/fred/series/observations'
