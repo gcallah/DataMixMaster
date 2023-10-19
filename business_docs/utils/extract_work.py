@@ -14,6 +14,7 @@ DATE_STR = 'Date:   '
 
 AM = 'amanchughtai'
 BK = 'bk1nyc'
+BK1 = 'boaz'
 GC = 'gcallah'
 KN = 'mthrndr'
 SC = 'seanckaneohe'
@@ -22,6 +23,7 @@ SE = 'samuelmebersole'
 AUTHOR_MAP = {
     AM: 'Aman Chugtai',
     BK: 'Boaz Kaufman',
+    BK1: 'Boaz Kaufman',
     GC: 'Gene Callahan',
     KN: 'Kristian Nikolov',
     SC: 'Sean Callahan',
@@ -78,10 +80,8 @@ def main():
         print('ERROR: Must pass file name to process as arg 1.')
         exit(1)
     in_file = sys.argv[1]
-    print(f'Processing commit log: {in_file=}.')
     data = read_and_filter(in_file)
     data = transform(data)
-    print(f'{data=}')
     write_data(data)
 
 
