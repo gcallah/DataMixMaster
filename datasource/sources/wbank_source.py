@@ -70,11 +70,11 @@ class WBankSource(jsrc.JsonSource):
     """
     def _defaults(self, flds):
         super()._defaults(flds)
-        self.flds[COL_HDR_PATH] = WBANK_COL_HDR_PATH
-        self.flds[DATA_PATH] = WBANK_DATA_PATH
+        self.flds[COL_HDR_PATH] = deepcopy(WBANK_COL_HDR_PATH)
+        self.flds[DATA_PATH] = deepcopy(WBANK_DATA_PATH)
         self.flds[KEY_TYPE] = WBANK_KEY_TYPE
         self.flds[PK_NM] = WBANK_PK_NM
-        self.flds[LEGACY] = WB_LEGACY
+        self.flds[LEGACY] = deepcopy(WB_LEGACY)
         # we want to make sure we don't change WB_CONST_COLS:
         all_cols = deepcopy(WB_CONST_COLS)
         all_cols['value'] = {RENAME: flds[NAME],
