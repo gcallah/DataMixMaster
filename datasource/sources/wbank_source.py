@@ -4,12 +4,10 @@ This is our class that describes World Bank's data sources.
 from copy import deepcopy
 
 from common.api_consts import (
-    BY_COL_NM, CITE, COL_HDR_PATH,
-    COLS, CREATOR, DATA_PATH, DOMAIN,
+    BY_COL_NM, CITE, COL_HDR_PATH, COL_HDR_KIND,
+    COLS, CREATOR, DATA_PATH, DATA_KIND, DOMAIN,
     DROP, KEY_TYPE, NAME, PARAMS, PK_NM,
-    RENAME, URL, STRUCT, DICT, LIST, DICT_TYPE, KEY,
-    VAL, POS_TYPE, POS, POS_SINGLE, ANY, ALL,
-    LEGACY, PATHING_LEGACY,
+    RENAME, URL
 )
 import common.form_filler as ff
 import data.domain as dom
@@ -22,21 +20,14 @@ import datasource.url_loader as uldr
 
 # A bunch o' constants for WBANK:
 WBANK = 'WBANK'
-WBANK_COL_HDR_PATH = [
-    {STRUCT: LIST, POS_TYPE: POS_SINGLE, POS: 1},
-    {STRUCT: LIST, POS_TYPE: ANY},
-    {STRUCT: DICT, DICT_TYPE: KEY, POS_TYPE: ALL}
-]
-WBANK_DATA_PATH = [
-    {STRUCT: LIST, POS_TYPE: POS_SINGLE, POS: 1},
-    {STRUCT: LIST, POS_TYPE: ALL},
-    {STRUCT: DICT, DICT_TYPE: VAL, POS_TYPE: ALL}
-]
+WBANK_COL_HDR_PATH = []
+WBANK_COL_HDR_KIND = prsp.SUBSEQ_LIST_DICT_KEYS
+WBANK_DATA_PATH = []
+WBANK_DATA_KIND = prsp.SUBSEQ_LIST_DICT_VALS
 WBANK_DATA_COL = 'value'
 WBANK_BASE_URL = 'https://api.worldbank.org/v2'
 WBANK_KEY_TYPE = BY_COL_NM
 WBANK_PK_NM = 'date'
-WB_LEGACY = {PATHING_LEGACY: False}
 COUNTRY_SPEC = 'country'
 INDIC_SPEC = 'indicator'
 FORMAT = 'format'
@@ -71,10 +62,11 @@ class WBankSource(jsrc.JsonSource):
     def _defaults(self, flds):
         super()._defaults(flds)
         self.flds[COL_HDR_PATH] = WBANK_COL_HDR_PATH
+        self.flds[COL_HDR_KIND] = WBANK_COL_HDR_KIND
         self.flds[DATA_PATH] = WBANK_DATA_PATH
+        self.flds[DATA_KIND] = WBANK_DATA_KIND
         self.flds[KEY_TYPE] = WBANK_KEY_TYPE
         self.flds[PK_NM] = WBANK_PK_NM
-        self.flds[LEGACY] = WB_LEGACY
         # we want to make sure we don't change WB_CONST_COLS:
         all_cols = deepcopy(WB_CONST_COLS)
         all_cols['value'] = {RENAME: flds[NAME],
