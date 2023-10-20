@@ -1288,3 +1288,13 @@
 {"_id":{"$oid":"6530fc4ca5d50de3fcb7c3d8"},"query":{"api_ids":"NY.ADJ.DRES.GN.ZS"},"date":"2023-10-19"}
 {"_id":{"$oid":"6530fc4da5d50de3fcb7c3d9"},"query":{"api_ids":"NY.ADJ.DRES.GN.ZS"},"date":"2023-10-19"}
 {"_id":{"$oid":"6530fdb29ee64a77c5b7c3d5"},"query":{"api_ids":"RUS.NY.ADJ.DRES.GN.ZS","freq":"1Y","missing-data":"REMOVE"},"date":"2023-10-19"}
+{"_id":{"$oid":"653186fe283a97bcf39fd64f"},"query":{"api_ids":"GBR.AG.LND.FRST.ZS"},"date":"2023-10-19"}
+{"_id":{"$oid":"6531871d283a97bcf39fd651"},"query":{"api_ids":"GBR.AG.LND.FRST.ZS"},"date":"2023-10-19"}
+{"_id":{"$oid":"65318b5032be87bde54ec597"},"query":{"api_ids":"GBR.AG.LND.FRST.ZS"},"date":"2023-10-19"}
+{"_id":{"$oid":"65318b62254c1d5ad84ec597"},"query":{"api_ids":"GBR.AG.LND.FRST.ZS"},"date":"2023-10-19"}
+{"_id":{"$oid":"65318b7632be87bde54ec598"},"query":{"api_ids":"GBR.AG.LND.FRST.ZS"},"date":"2023-10-19"}
+{"_id":{"$oid":"65318b7932be87bde54ec599"},"query":{"api_ids":"GBR.AG.LND.FRST.ZS"},"date":"2023-10-19"}
+{"_id":{"$oid":"6531ae18dbb849abfc4068d6"},"query":{"api_ids":"IND.AG.LND.FRST.ZS"},"date":"2023-10-19"}
+{"_id":{"$oid":"6531ae42dbb849abfc4068d7"},"query":{"api_ids":"PPOILUSDM"},"date":"2023-10-19"}
+{"_id":{"$oid":"6531ae44dbb849abfc4068d8"},"query":{"api_ids":"PPOILUSDM"},"date":"2023-10-19"}
+{"_id":{"$oid":"6531ae45dbb849abfc4068d9"},"query":{"api_ids":"PPOILUSDM"},"date":"2023-10-19"}
