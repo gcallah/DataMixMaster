@@ -5,6 +5,7 @@ into pandas DataFrames.
 """
 from io import StringIO
 from typing import Union
+from copy import deepcopy
 
 import numpy as np
 import pandas as pd
@@ -435,7 +436,7 @@ def parse_json(api_id,
     """
     Just wraps the api_data in a list, then passes it to parse_json_helper
     """
-    return parse_json_helper(api_id, path, [api_data])
+    return parse_json_helper(api_id, deepcopy(path), [api_data])
 
 
 def get_dict_data(api_id: str, dict_type: str, data: list) -> list:
