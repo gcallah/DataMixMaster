@@ -213,7 +213,7 @@
 {"_id":{"$oid":"63d161b1f3759cec692ebc3d"},"API_ID":"BGR.IS.AIR.PSGR","fetches":1,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"63d16cb317fae3cb3359e9a8"},"API_ID":"PSHRIUSDM","fetches":1,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"63d27cd7be7a9a0c16b52659"},"API_ID":"BOGZ1FL643065543Q","fetches":20,"errors":0,"consec_errors":0}
-{"_id":{"$oid":"63d27fb0fd1bee5fdcec059b"},"API_ID":"47","fetches":243,"errors":0,"consec_errors":0}
+{"_id":{"$oid":"63d27fb0fd1bee5fdcec059b"},"API_ID":"47","fetches":247,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"63d280770190197454b5265b"},"API_ID":"MSPUS","fetches":1700,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"63d32649f4beda4feea1c2b0"},"API_ID":"PLAMBUSDM","fetches":3,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"63d3271ebe7a9a0c16b5265f"},"API_ID":"COL.AG.AGR.TRAC.NO","fetches":1,"errors":0,"consec_errors":0}
@@ -768,3 +768,7 @@
 {"_id":{"$oid":"6530f61ba5d50de3fcb7c3ce"},"API_ID":"49","fetches":8,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"6530fc379ee64a77c5b7c3d1"},"API_ID":"RUS.NY.ADJ.DRES.GN.ZS","fetches":10,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"65318714283a97bcf39fd650"},"API_ID":"GBR.AG.LND.FRST.ZS","fetches":6,"errors":0,"consec_errors":0}
+{"_id":{"$oid":"65330156638555ac56e48bab"},"API_ID":"PHL.AG.LND.FRST.ZS","fetches":5,"errors":0,"consec_errors":0}
+{"_id":{"$oid":"6533043ff929a0c332cf97c9"},"API_ID":"ARG.NY.ADJ.DMIN.GN.ZS","fetches":3,"errors":0,"consec_errors":0}
+{"_id":{"$oid":"653304cd4408b673189e00be"},"API_ID":"IND.SI.DST.FRST.20","fetches":3,"errors":0,"consec_errors":0}
+{"_id":{"$oid":"65330768cec743b7ddba378c"},"API_ID":"70","fetches":2,"errors":0,"consec_errors":0}
