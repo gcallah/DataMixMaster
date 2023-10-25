@@ -1,10 +1,14 @@
 """
 This is our class that describes Intrinio data sources.
 """
-from common.api_consts import NAME, API_SUBSET, CREATOR
-from common.api_consts import API_ID, CITE, COLS, DOMAIN
-from common.api_consts import URL, COL_HDR_PATH, DATA_PATH, DATA_KIND
-from common.api_consts import API_KEY_FLD, COL_HDR_KIND
+from copy import deepcopy
+
+from common.api_consts import (
+    NAME, API_SUBSET, CREATOR, API_ID, CITE, COLS, DOMAIN,
+    URL, COL_HDR_PATH, STRUCT, DICT, LIST, ANY, ALL,
+    API_KEY_FLD, DATA_PATH, POS_TYPE, POS_SINGLE, KEY, VAL,
+    LEGACY, PATHING_LEGACY, POS, DICT_TYPE, PARAMS,
+)
 import common.form_filler as ff
 import datasource.data_source as dsrc
 import datasource.sources.json_source as jsrc
@@ -22,9 +26,23 @@ HISTORICAL_URL = 'historical_data/close_price'
 INTRIN_DATA_COL = 'value'
 CLOSE_PRICE_TEXT = ' closing price'
 COMPANY_NAME = 'company_name'
-INTRIN_PATH = 'historical_data'
-INTRIN_COL_HDR_KIND = 'key'
-INTRIN_DATA_KIND = 'value'
+INTRIN_HDR_PATH = [
+    {STRUCT: DICT,
+     DICT_TYPE: VAL,
+     POS_TYPE: POS_SINGLE,
+     POS: 'historical_data'},
+    {STRUCT: LIST, POS_TYPE: ANY},
+    {STRUCT: DICT, DICT_TYPE: KEY, POS_TYPE: ALL},
+]
+INTRIN_DATA_PATH = [
+    {STRUCT: DICT,
+     DICT_TYPE: VAL,
+     POS_TYPE: POS_SINGLE,
+     POS: 'historical_data'},
+    {STRUCT: LIST, POS_TYPE: ALL},
+    {STRUCT: DICT, DICT_TYPE: VAL, POS_TYPE: ALL},
+]
+INTRIN_LEGACY = {PATHING_LEGACY: False}
 
 
 class IntrinSource(jsrc.JsonSource):
@@ -38,17 +56,17 @@ class IntrinSource(jsrc.JsonSource):
     def _get_name(self, company_name):
         return company_name + CLOSE_PRICE_TEXT
 
-    def _get_defaults(self, flds):
+    def _defaults(self, flds):
         self.flds[API_SUBSET] = dsrc.DEF_API_SUBSET
         self.flds[CITE] = INTRIN
-        self.flds[dsrc.PARAMS] = {API_KEY_FLD: INTRIN_API_KEY,
-                                  PAGE_SIZE: NUM_RECS}
+        self.flds[PARAMS] = {API_KEY_FLD: INTRIN_API_KEY,
+                             PAGE_SIZE: NUM_RECS}
         # COL_HDR_PATH is a list because some APIs require traversing levels:
-        self.flds[COL_HDR_PATH] = [INTRIN_PATH]
-        self.flds[COL_HDR_KIND] = INTRIN_COL_HDR_KIND
+        self.flds[COL_HDR_PATH] = deepcopy(INTRIN_HDR_PATH)
         # DATA_PATH is a list because some APIs require traversing levels:
-        self.flds[DATA_PATH] = [INTRIN_PATH]
-        self.flds[DATA_KIND] = INTRIN_DATA_KIND
+        self.flds[DATA_PATH] = deepcopy(INTRIN_DATA_PATH)
+
+        self.flds[LEGACY] = deepcopy(INTRIN_LEGACY)
 
     def __init__(self, flds):
         """
@@ -60,10 +78,10 @@ class IntrinSource(jsrc.JsonSource):
         self.flds[NAME] = flds[NAME]
         self.flds[URL] = self._construct_url(flds[TICKER])
         fld_name = self._get_name(flds[COMPANY_NAME])
-        self.flds[COLS] = SourceColSet(
+        self.flds[COLS] = deepcopy(SourceColSet(
             {INTRIN_DATA_COL: {dsrc.RENAME: fld_name,
                                dsrc.DOMAIN:
-                               flds.get(DOMAIN, DOM_DEFAULT)}, })
+                               flds.get(DOMAIN, DOM_DEFAULT)}, }))
 
 
 FAKE_INTRIN_TICKER = 'YEEGADS67'
