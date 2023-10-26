@@ -4,6 +4,15 @@ from api_server.consts import (
     ACCESS_TOKEN,
     HMDA_ACCESS_TOKEN,
 )
+from common.api_consts import (
+    BY_COL_NM, CITE, COL_HDR_PATH, API_ID, ACTIVE,
+    COLS, DATA_PATH, DOMAIN, CREATE_DATE, API_SUBSET,
+    KEY_TYPE, NAME, PARAMS, PK_NM, STYPE, DESCR, DTYPE,
+    RENAME, URL, STRUCT, DICT, LIST, DICT_TYPE, KEY,
+    VAL, POS_TYPE, POS, POS_SINGLE, ANY, ALL, COUNTRY,
+    LEGACY, PATHING_LEGACY, SOURCE, PK_FMT, CAT_CODE,
+    UNITS, TIME_SERIES,
+)
 import data.db_connect as dbc
 import api_data.api_query as apis
 
@@ -116,7 +125,9 @@ def add_median_fld(states, field, fld_nm, years):
                        filters=filters, fld_val='NA')
 
 
-def add_mean_fld(codes, field, fld_nm, fld_count_nm, geo_level, fld_fltr, years):
+def add_mean_fld(
+    codes, field, fld_nm, fld_count_nm, geo_level, fld_fltr, years
+):
     '''
     Calculates the mean for a list of states and adds appropriate fields
     to the aggregate collection
@@ -290,7 +301,9 @@ def add_median_linear_dist_fld(states, field, fld_nm, years):
     return True
 
 
-def add_aggr_fld(aggr_type, field, geo_level, fld_fltr=None, years=fldsd.YEARS):
+def add_aggr_fld(
+    aggr_type, field, geo_level, fld_fltr=None, years=fldsd.YEARS
+):
     dbc.connectDB()
     fld_nm = combined_fld_nm(field, aggr_type)
     fld_count_nm = fld_nm + "_count"
@@ -306,9 +319,9 @@ def add_aggr_fld(aggr_type, field, geo_level, fld_fltr=None, years=fldsd.YEARS):
                          fld_fltr,
                          years)
         case agflds.MED:
-            add_median_fld(codes, field, fld_nm,years)
+            add_median_fld(codes, field, fld_nm, years)
         case agflds.MED_LIN_DIST:
-            add_median_linear_dist_fld(codes, field, fld_nm,years)
+            add_median_linear_dist_fld(codes, field, fld_nm, years)
         case _:
             print('Not a valid aggregation type. Stopping.')
             return False
@@ -339,40 +352,51 @@ def add_aggr_api(areas, aggr_type, field, geo_level):
         AVERAGE = 'average'
         final_name = f'{area_name}: {type_disp_name} {fld_disp_name}'
         api = {
-              'name': final_name,
-              'descr': descr,
-              'cite': 'HMDA',
-              'cat_code': 'HMDA',
-              'stype': '1Y',
-              'domain': AVERAGE,
-              'country': 'USA',
-              'API_ID': f'HMDA_{fld_abrev}_{type_abrev_name}_{area_code}',
-              'url': 'https://api.datamixmaster.com/HMDAData/aggregate'
-                     f'/{geo_level}/{area_code}/{combined_fld_name}',
-              'active': True,
-              'cols': {
+              NAME: final_name,
+              DESCR: descr,
+              CITE: 'HMDA',
+              CAT_CODE: 'HMDA',
+              STYPE: '1Y',
+              DOMAIN: AVERAGE,
+              COUNTRY: 'USA',
+              API_ID: f'HMDA_{fld_abrev}_{type_abrev_name}_{area_code}',
+              URL: 'https://api.datamixmaster.com/HMDAData/aggregate'
+                   f'/{geo_level}/{area_code}/{combined_fld_name}',
+              ACTIVE: True,
+              COLS: {
                 combined_fld_name: {
-                  'domain': AVERAGE,
-                  'rename': final_name,
+                  DOMAIN: AVERAGE,
+                  RENAME: final_name,
                 },
-                fldsd.YEAR: {'rename': 'Year'},
+                fldsd.YEAR: {RENAME: 'Year'},
               },
-              'APIsubset': {'KouKou': 0, 'SFA': 1, 'Africa': 0, 'Test': 0},
-              'dtype': 'time series',
+              API_SUBSET: {'KouKou': 0, 'SFA': 1, 'Africa': 0, 'Test': 0},
+              DTYPE: TIME_SERIES,
               'format': 'json',
-              'col_hdr_path': ['Mortgage Aggregates'],
-              'col_hdr_kind': 'key',
-              'data_path': ['Mortgage Aggregates'],
-              'data_kind': 'value',
-              'params': {ACCESS_TOKEN: HMDA_ACCESS_TOKEN},
+              DATA_PATH: [
+                          {STRUCT: DICT,
+                           DICT_TYPE: VAL,
+                           POS_TYPE: POS_SINGLE,
+                           POS: 'Mortgage Aggregates'},
+                          {STRUCT: LIST, POS_TYPE: ALL},
+                          {STRUCT: DICT, DICT_TYPE: VAL, POS_TYPE: ALL}],
+              COL_HDR_PATH: [
+                             {STRUCT: DICT,
+                              DICT_TYPE: VAL,
+                              POS_TYPE: POS_SINGLE,
+                              POS: 'Mortgage Aggregates'},
+                             {STRUCT: LIST, POS_TYPE: ANY},
+                             {STRUCT: DICT, DICT_TYPE: KEY, POS_TYPE: ALL}],
+              LEGACY: {PATHING_LEGACY: False},
+              PARAMS: {ACCESS_TOKEN: HMDA_ACCESS_TOKEN},
               'loader': 'UrlLoader',
-              'create_date': datetime.today().strftime('%Y/%m/%d'),
-              'units': units,
+              CREATE_DATE: datetime.today().strftime('%Y/%m/%d'),
+              UNITS: units,
               'start_date': '2018',
-              'key_type': 'BY_NAME',
-              'pk_nm': fldsd.YEAR,
-              'source': 'HMDA',
-              'pk_fmt': '%Y'
+              KEY_TYPE: BY_COL_NM,
+              PK_NM: fldsd.YEAR,
+              SOURCE: 'HMDA',
+              PK_FMT: '%Y'
             }
         print(api)
         dbc.insert_doc(db_nm=dbc.API_DB, collect_nm=apis.API_COLLECT,
