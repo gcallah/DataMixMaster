@@ -1354,3 +1354,5 @@
 {"_id":{"$oid":"653bd057b10066dfdb71d330"},"query":{"api_ids":"142"},"date":"2023-10-27"}
 {"_id":{"$oid":"653bd296b5e0cf6e1c39b7ec"},"query":{"api_ids":"142"},"date":"2023-10-27"}
 {"_id":{"$oid":"653bda0c69d0bf05d61b5868"},"query":{"api_ids":"LNDGLDPMGBP"},"date":"2023-10-27"}
+{"_id":{"$oid":"653d1a740eb477ee939885f0"},"query":{"api_ids":"IntrinioMMM,21","freq":"1D","missing-data":"REMOVE"},"date":"2023-10-28"}
+{"_id":{"$oid":"653d1a78eb6918480cb18241"},"query":{"api_ids":"RIFSPPAAAD30NB","freq":"1D","missing-data":"REMOVE"},"date":"2023-10-28"}
