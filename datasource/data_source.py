@@ -250,10 +250,9 @@ class DataSource(RepoObj):
         - freq -- what is the period of the series?
         - cat_code -- what category of data is this?
         - col_hdr_path -- where do we find the column headers?
-        - col_hdr_kind -- what sort of data structure are they in?
         - data_path -- where do we find the data?
-        - data_kind -- what sort of data structure is it in?
         - cols -- a description of ops on the columns, like add or rename.
+        - legacy -- which features are no longer legacy features
 
     Finally, here are somethings we want to DO with a datasource:
         - store its properties in our database

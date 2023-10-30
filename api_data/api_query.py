@@ -3,7 +3,7 @@ This is our interface to our api data.
 """
 from common.api_consts import (
     ACTIVE, API_ID, API_NM, API_SUBSET, CAT_CODE, CAT_CODE2,
-    COL_HDR_PATH, COL_HDR_KIND, DATA_PATH, DATA_KIND,
+    COL_HDR_PATH, DATA_PATH,
     DESCR, DTYPE, PARAMS, STYPE, URL
 )
 from common.constants import SUCCESS
@@ -134,9 +134,7 @@ TEST_DESCR = 'Personal Saving Rate'
 TEST_DTYPE = 'time series'
 TEST_STYPE = '1M'
 TEST_COL_HDR_PATH = ['observations']
-TEST_COL_HDR_KIND = 'key'
 TEST_DATA_PATH = ['observations']
-TEST_DATA_KIND = 'value'
 TEST_URL = 'https://api.stlouisfed.org/fred/series/observations'
 TEST_PARAMS = {
     "series_id": "PSAVERT",
@@ -155,9 +153,7 @@ TEST_API_FLDS = {
     DTYPE: TEST_DTYPE,
     STYPE: TEST_STYPE,
     COL_HDR_PATH: TEST_COL_HDR_PATH,
-    COL_HDR_KIND: TEST_COL_HDR_KIND,
     DATA_PATH: TEST_DATA_PATH,
-    DATA_KIND: TEST_DATA_KIND,
     URL: TEST_URL,
     PARAMS: TEST_PARAMS,
     API_SUBSET: {TEST_SUBSET: IS_SUBSET_MBR},

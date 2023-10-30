@@ -11,8 +11,8 @@ import numpy as np
 import pandas as pd
 
 from common.api_consts import (
-    COL_HDR_PATH, COL_HDR_KIND, DATA_PATH, DATA_KIND, HDR_LINE_NO, LEGACY,
-    PATHING_LEGACY, STRUCT, DICT, LIST, DICT_TYPE, KEY, VAL, POS, POS_TYPE,
+    COL_HDR_PATH, DATA_PATH, HDR_LINE_NO,
+    STRUCT, DICT, LIST, DICT_TYPE, KEY, VAL, POS, POS_TYPE,
     ANY, ALL, POS_SINGLE,
 )
 
@@ -102,49 +102,15 @@ def extract_from_html(text, table_num=0) -> pd.DataFrame:
     return dfr.DataFrame.from_html(text, table_num)
 
 
-def find_data(api_id, api_data, data_path: list):
-    """
-    Returns the dict or list in the json that matches the response's
-    data.
-    """
-    resp_data = api_data
-    for p in data_path:
-        try:
-            resp_data = resp_data[p]
-        except KeyError:
-            raise APIConfigurationError(
-                f"API (id = {api_id}) has invalid data_path."
-            )
-    return resp_data
-
-
-def _assemble_df_dict(data_kind,
-                      data_stuff: Union[dict, list],
+def _assemble_df_dict(data_stuff: Union[dict, list],
                       col_names: list) -> dict:
     """
     Assembles a dataframe from the part of the json response that has the
     data.
     """
     df_dict = dict()
-    if data_kind == VALUE:
-        for key in col_names:
-            df_dict[key] = [x.get(key) for x in data_stuff]
-    elif data_kind == SUBSEQUENT_DATA_ELEMENTS:
-        for i, cn in enumerate(col_names):
-            df_dict[cn] = [x[i] for x in data_stuff[1:]]
-    elif data_kind == INDEX_KEYED:
-        return _extract_df_index_keyed(data_stuff, col_names)
-    elif data_kind == SEPARATE_LIST:
-        for i, cn in enumerate(col_names):
-            df_dict[cn] = [x[i] for x in data_stuff]
-    elif data_kind == SUBSEQ_LIST_DICT_VALS:
-        return _extract_df_subsequent_list_dict_values(data_stuff, col_names)
-    elif data_kind == DICT_DICT_VALS:
-        return _extract_df_dict_dict_values(data_stuff, col_names)
-    else:
-        raise APIConfigurationError(
-            f"Unknown data kind: {data_kind}."
-        )
+    for i, cn in enumerate(col_names):
+        df_dict[cn] = [x[i] for x in data_stuff]
     return df_dict
 
 
@@ -154,12 +120,6 @@ def extract_from_json(api_id, api_info, api_data) -> pd.DataFrame:
     """
     data_path = api_info.get(DATA_PATH)
     header_path = api_info.get(COL_HDR_PATH)
-    data_kind = api_info.get(DATA_KIND)
-    legacy = api_info.get(LEGACY, None)
-    if legacy:
-        pathing_legacy = legacy.get(PATHING_LEGACY, True)
-    else:
-        pathing_legacy = True
 
     if data_path is None:
         raise APIConfigurationError(
@@ -167,180 +127,11 @@ def extract_from_json(api_id, api_info, api_data) -> pd.DataFrame:
             f" call to API (id = {api_id}):"
             f" no data_path specified."
         )
-    if data_kind is None and pathing_legacy:
-        raise APIConfigurationError(
-            f"Could not build DataSet from "
-            f" call to API (id = {api_id}):"
-            f" no data_kind specified."
-        )
-    if pathing_legacy:
-        col_names = get_col_names(api_id,
-                                  header_path,
-                                  api_info.get(COL_HDR_KIND),
-                                  api_data)
-        data = find_data(api_id, api_data, data_path)
-        df_dict = _assemble_df_dict(data_kind, data, col_names)
-    else:
-        col_names = parse_json(api_id, header_path, api_data)
-        data = parse_json(api_id, data_path, api_data)
-        df_dict = _assemble_df_dict(SEPARATE_LIST, data, col_names)
+    col_names = parse_json(api_id, header_path, api_data)
+    data = parse_json(api_id, data_path, api_data)
+    df_dict = _assemble_df_dict(data, col_names)
 
     return pd.DataFrame(df_dict)
-
-
-def _extract_df_index_keyed(data_stuff: dict, col_names: list):
-    df_dict = dict()
-    df_dict[TEMP_IDX_NM] = list(data_stuff)
-    data_stuff_vals = [val for _, val in data_stuff.items()]
-    for col_nm in col_names:
-        df_dict[col_nm] = [x.get(col_nm) for x in data_stuff_vals]
-    return df_dict
-
-
-def _extract_df_subsequent_list_dict_values(data_stuff: dict, col_names: list):
-    df_dict = dict()
-    for cn in col_names:
-        df_dict[cn] = [x.get(cn) for x in data_stuff[1]]
-    return df_dict
-
-
-def _extract_df_dict_dict_values(data_stuff: dict, col_names: list):
-    df_dict = dict()
-    for cn in col_names:
-        df_dict[cn] = [data_stuff[x].get(cn) for x in data_stuff]
-    return df_dict
-
-
-def get_col_names(api_id,
-                  col_hdr_path,
-                  col_hdr_kind,
-                  api_data) -> list:
-    """
-    Gets the names of the DataSet's columns.
-    """
-    if col_hdr_path is None:
-        raise APIConfigurationError(
-            f"Could not build DataSet from "
-            f" call to API (id = {api_id}):"
-            f" no col_hrd_path specified."
-        )
-    if col_hdr_kind is None:
-        raise APIConfigurationError(
-            f"Could not build DataSet from "
-            f" call to API (id = {api_id}):"
-            f" no col_hrd_kind specified."
-        )
-    col_names = find_col_names(api_id,
-                               api_data,
-                               col_hdr_path)
-    return make_col_nm_list(col_hdr_kind, col_names)
-
-
-def find_col_names(api_id: str, api_data: dict,
-                   path: list) -> Union[dict, list]:
-    """
-    Traverse a (possibly) nested structure to find the column
-    names of the data.
-    """
-    search_loc = api_data
-    for next_key in path:
-        try:
-            search_loc = search_loc[next_key]
-        except KeyError:
-            raise APIConfigurationError(
-                f'({api_id=}) has col_hdr_path problem; {next_key=}'
-            )
-    return search_loc
-
-
-def make_col_nm_list(col_hdr_kind, col_stuff: dict or list) -> list:
-    """
-    Makes a list of column names from the part of the json response
-    that has the column information.
-    """
-    if col_hdr_kind not in _COL_HDR_KIND_EXTRACTOR:
-        raise APIConfigurationError(
-            f"Unknown col_hdr_kind: {col_hdr_kind}."
-        )
-    extractor = _COL_HDR_KIND_EXTRACTOR[col_hdr_kind]
-    return extractor(col_stuff)
-
-
-def _extract_key_cols(col_stuff: Union[dict, list]):
-    col_names = []
-    fst_entry = col_stuff[0]
-    for key in fst_entry:
-        col_names.append(key)
-    return col_names
-
-
-def _extract_first_data_element_cols(col_stuff: Union[dict, list]):
-    col_names = []
-    fst_entry = col_stuff[0]
-    for key in fst_entry:
-        col_names.append(key)
-    return col_names
-
-
-def _extract_sep_list_cols(col_stuff: Union[dict, list]):
-    col_names = []
-    for element in col_stuff:
-        col_names.append(element)
-    return col_names
-
-
-def _extract_index_keyed_dict_cols(col_stuff: Union[dict, list]):
-    fst_idx = list(col_stuff)[0]
-    fst_entry = col_stuff[fst_idx]
-    return [key for key in fst_entry]
-
-
-def _extract_subseq_list_dict_key(col_stuff: Union[dict, list]):
-    """
-    Extracts column headers "col_1" and "col_2" from a json list of this form:
-    [
-        {
-            "metadata1": "hello",
-            "metadata2": "foo"
-        },
-        [
-            {
-                "col_1": "val_1",
-                "col_2": "val_2"
-            }
-        ]
-    ]
-    """
-    assert isinstance(col_stuff, list)
-    return [key for key in col_stuff[1][0]]
-
-
-def _extract_dict_dict_key(col_stuff: Union[dict, list]):
-    """
-    Extracts column headers "col_1" and "col_2" from a json list of this form:
-    {
-        "a": {
-            "col_1": "val_1",
-            "col_2": "val_2"
-        },
-        "b": {
-            "col_1": "val_1",
-            "col_2": "val_2"
-        }
-    }
-    """
-    assert isinstance(col_stuff, dict)
-    return list(list(col_stuff.items())[0][1].keys())
-
-
-_COL_HDR_KIND_EXTRACTOR = {
-    SEPARATE_LIST: _extract_sep_list_cols,
-    KEY: _extract_key_cols,
-    FIRST_DATA_ELEMENT: _extract_first_data_element_cols,
-    FIRST_INDEX_KEYED_DICT: _extract_index_keyed_dict_cols,
-    SUBSEQ_LIST_DICT_KEYS: _extract_subseq_list_dict_key,
-    DICT_DICT_KEYS: _extract_dict_dict_key,
-}
 
 
 def extract_dict_vals(api_id, d_type, data) -> list:
