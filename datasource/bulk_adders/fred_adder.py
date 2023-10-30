@@ -118,32 +118,32 @@ countries = [
 
 # this set will differ for each data series
 EXCLUDE_STATES = [
-    'AL',
-    'LA',
-    'MS',
-    'SC',
-    'TN',
+    # 'AL',
+    # 'LA',
+    # 'MS',
+    # 'SC',
+    # 'TN',
 ]
 
 ds_info = {
     PASS_PHRASE: os.environ['DS_ADDER_KEY'],
     CREATOR: source,
-    NAME: "Educational Services Employees",
-    DESCR: '',
-    CITE: 'U.S. Bureau of Labor Statistics and Federal Reserve Bank of St. '
-          + 'Louis, retrieved from FRED',
-    UNITS: 'Thousands of Persons, Not Seasonally Adjusted',
-    CAT_CODE: 'EDUCA',
-    CAT_CODE2: 'LABUS',
-    STYPE: ANNUALLY,
-    DOMAIN: CUMULATIVE,
-    START_DATE: '1990',
+    NAME: 'Finance and Insurance Earnings',
+    DESCR: 'Industry based on North American Industry Classification System (NAICS). Please consult the U.S. Census Bureau (http://www.census.gov/eos/www/naics/) for additional information about NAICS.',
+    CITE: 'U.S. Bureau of Economic Analysis and Federal Reserve Bank of St. Louis'
+          + ', retrieved from FRED',
+    UNITS: 'Thousands of Dollars, Seasonally Adjusted Annual Rate',
+    CAT_CODE: 'INSUR',
+    CAT_CODE2: 'BANK',
+    STYPE: QUARTERLY,
+    DOMAIN: TOTAL,
+    START_DATE: '1998',
 }
 # FRED series typically have some code either before or after the geo code;
 # but generally not both. So one of these will often be blank.
 # There are exceptions!
-SERIES_PRE = 'SMU'
-SERIES_POST = '000006561000001A'
+SERIES_PRE = ''
+SERIES_POST = 'EFIN'
 
 
 def find_country(countries, code3):
