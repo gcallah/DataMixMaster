@@ -5,6 +5,10 @@ import hmda.flds_interface as fldsi
 import hmda.flds_descrs as fldsd
 
 
+def is_bucketed(fld_cols):
+    return len(fld_cols) > 1
+
+
 def get_flds():
     flds = {}
 
@@ -13,7 +17,7 @@ def get_flds():
 
     for fld in fld_list:
         fld_cols = fldsi.get_all_col_hdr(fld)
-        if ((len(fld_cols) == 1) or fld == fldsd.YEAR):
+        if not is_bucketed(fld_cols) or fld == fldsd.YEAR:
             flds[fld] = {fldsd.DISP_NAME:
                          fldsi.get_sub_fld(fld, fldsd.DISP_NAME),
                          fldsd.DESCR:
