@@ -129,9 +129,12 @@ ds_info = {
     PASS_PHRASE: os.environ['DS_ADDER_KEY'],
     CREATOR: source,
     NAME: 'Finance and Insurance Earnings',
-    DESCR: 'Industry based on North American Industry Classification System (NAICS). Please consult the U.S. Census Bureau (http://www.census.gov/eos/www/naics/) for additional information about NAICS.',
-    CITE: 'U.S. Bureau of Economic Analysis and Federal Reserve Bank of St. Louis'
-          + ', retrieved from FRED',
+    DESCR: 'Industry based on North American Industry Classification System '
+           + '(NAICS). Please consult the U.S. Census Bureau '
+           + '(http://www.census.gov/eos/www/naics/) for '
+           + 'additional information about NAICS.',
+    CITE: 'U.S. Bureau of Economic Analysis and Federal Reserve '
+          + 'Bank of St. Louis, retrieved from FRED',
     UNITS: 'Thousands of Dollars, Seasonally Adjusted Annual Rate',
     CAT_CODE: 'INSUR',
     CAT_CODE2: 'BANK',
