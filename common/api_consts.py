@@ -25,14 +25,12 @@ CNTRY_CODE = 'three_char_code'  # we default to using the 3-char codes
 CNTRY_CODE2 = 'two_char_code'  # but store these as well
 CNTRY_NM = 'name'
 COL_HDR_PATH = 'col_hdr_path'
-COL_HDR_KIND = 'col_hdr_kind'
 COLS = 'cols'
 CREATE_DATE = 'create_date'
 CREATOR = 'creator'
 DATA = 'data'
 # I think we can eliminate this next one:
 DATA_DESCR = 'description'
-DATA_KIND = 'data_kind'
 DATA_PATH = 'data_path'
 DATE = 'Date'
 DEF_PK_NM = 'date'
