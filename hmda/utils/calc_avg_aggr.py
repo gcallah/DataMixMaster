@@ -25,7 +25,7 @@ import geo_data.state_fields as stf
 
 import hmda.aggr_query as agq
 import hmda.flds_descrs as fldsd
-import hmda.utils.aggr_flds as agflds
+import hmda.utils.aggr_util_flds as agflds
 
 COUNT = 'count'
 

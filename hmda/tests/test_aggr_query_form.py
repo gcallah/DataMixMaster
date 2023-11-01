@@ -1,4 +1,4 @@
-import hmda.aggr_query_form as aqf
+import hmda.aggr_form as aqf
 
 
 def test_get_form():

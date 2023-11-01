@@ -11,7 +11,7 @@ import geo_data.un_subregion_query as unsrq
 import geo_data.un_subregion_fields as unsrflds
 import geo_data.country_query as cntrq
 
-import hmda.utils.aggr_flds as agf
+import hmda.utils.aggr_util_flds as agf
 
 
 def get_all_sub_lvls(level=None, codes=None):

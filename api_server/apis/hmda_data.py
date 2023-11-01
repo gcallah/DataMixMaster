@@ -17,9 +17,9 @@ import hmda.flds_interface as hmdaflds
 import hmda.state_query as sq
 import hmda.state_query_form as sqf
 import hmda.aggr_query as aq
-import hmda.aggr_query_form as aqf
-import hmda.aggr_query_flds as aqflds
-import hmda.utils.aggr_flds as agflds
+import hmda.aggr_form as aqf
+import hmda.aggr_flds as aqflds
+import hmda.utils.aggr_util_flds as agflds
 
 from api_server.consts import (
     ACCESS_TOKEN,
