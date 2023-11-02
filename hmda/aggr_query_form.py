@@ -39,6 +39,7 @@ def get_choices():
         choices[fld] = fldsi.get_sub_fld(fld, ff.DISP_NAME)
     return choices
 
+ALL_CHOICES = list(get_choices().keys())
 
 AGGR_FORM_FLDS = [
     {
@@ -48,7 +49,7 @@ AGGR_FORM_FLDS = [
         ff.MULTI: True,  # user can pick more than one field!
         ff.OPT: False,
         ff.PARAM_TYPE: ff.QUERY_STR,
-        ff.DEFAULT: ff.NONE,
+        ff.DEFAULT: ALL_CHOICES,
     },
     {
         ff.FLD_NM: NATIONAL,
