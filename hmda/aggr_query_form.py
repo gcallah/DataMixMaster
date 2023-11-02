@@ -40,6 +40,9 @@ def get_choices():
     return choices
 
 
+ALL_CHOICES = list(get_choices().keys())
+
+
 AGGR_FORM_FLDS = [
     {
         ff.FLD_NM: FIELDS,
@@ -48,7 +51,7 @@ AGGR_FORM_FLDS = [
         ff.MULTI: True,  # user can pick more than one field!
         ff.OPT: False,
         ff.PARAM_TYPE: ff.QUERY_STR,
-        ff.DEFAULT: ff.NONE,
+        ff.DEFAULT: ALL_CHOICES,
     },
     {
         ff.FLD_NM: NATIONAL,
