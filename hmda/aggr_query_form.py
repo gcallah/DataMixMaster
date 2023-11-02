@@ -39,7 +39,9 @@ def get_choices():
         choices[fld] = fldsi.get_sub_fld(fld, ff.DISP_NAME)
     return choices
 
+
 ALL_CHOICES = list(get_choices().keys())
+
 
 AGGR_FORM_FLDS = [
     {
