@@ -1356,3 +1356,12 @@
 {"_id":{"$oid":"653bda0c69d0bf05d61b5868"},"query":{"api_ids":"LNDGLDPMGBP"},"date":"2023-10-27"}
 {"_id":{"$oid":"653d1a740eb477ee939885f0"},"query":{"api_ids":"IntrinioMMM,21","freq":"1D","missing-data":"REMOVE"},"date":"2023-10-28"}
 {"_id":{"$oid":"653d1a78eb6918480cb18241"},"query":{"api_ids":"RIFSPPAAAD30NB","freq":"1D","missing-data":"REMOVE"},"date":"2023-10-28"}
+{"_id":{"$oid":"6542705f9245a2c9e239be5d"},"query":{"api_ids":"UNRATE,DRCCLACBS","freq":"1M","missing-data":"REMOVE"},"date":"2023-11-01"}
+{"_id":{"$oid":"65431e4762d26ea704ff0726"},"query":{"api_ids":"FLMVLOAS,TOTALSA","freq":"1Q","missing-data":"REMOVE"},"date":"2023-11-02"}
+{"_id":{"$oid":"65432002fa536b52b5656e4b"},"query":{"api_ids":"TOTALSA,FLMVLOAS","freq":"1M","missing-data":"REMOVE"},"date":"2023-11-02"}
+{"_id":{"$oid":"6543202230638abc78ff0726"},"query":{"api_ids":"FLMVLOAS,TOTALSA","freq":"1Q","missing-data":"REMOVE"},"date":"2023-11-02"}
+{"_id":{"$oid":"6543211030638abc78ff0727"},"query":{"api_ids":"TOTALSA,MVLOAS","freq":"1M","missing-data":"REMOVE"},"date":"2023-11-02"}
+{"_id":{"$oid":"6543221e5d9da73371e5eba1"},"query":{"api_ids":"TOTALSA,MVLOAS","freq":"1M","missing-data":"REMOVE"},"date":"2023-11-02"}
+{"_id":{"$oid":"654323397bd086c378e5eba1"},"query":{"api_ids":"TOTALSA,DTCNLNVHFXDFBANA","freq":"1M","missing-data":"REMOVE"},"date":"2023-11-02"}
+{"_id":{"$oid":"654323c07bd086c378e5eba3"},"query":{"api_ids":"TOTALSA,DTCTLNVHFNM","freq":"1M","missing-data":"REMOVE"},"date":"2023-11-02"}
+{"_id":{"$oid":"65439b675d9da73371e5eba2"},"query":{"api_ids":"DTCTLNVHFNM,TOTALSA","freq":"1M","missing-data":"REMOVE"},"date":"2023-11-02"}
