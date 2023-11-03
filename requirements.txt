@@ -10,11 +10,8 @@ pandas
 pyyaml
 propargs
 lxml
-# beautifulsoup4
-# can't see how we could need this in prod!
-# virtualenvwrapper
-# SQLAlchemy
 stripe
 pymongo[srv]
 validators
 sendgrid
+openai
