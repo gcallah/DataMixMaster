@@ -6,7 +6,7 @@ from geo_data.region_consts import REGION
 import hmda.aggr_query as agq
 import hmda.flds_descrs as fldsd
 import hmda.flds_interface as fldsi
-import hmda.utils.aggr_flds as agf
+import hmda.utils.aggr_util_flds as agf
 
 FLDS_TO_NA = [fldsd.AVG_LTV, fldsd.MED_LOAN_AMT, fldsd.LIN_MED_DEBT_TO_INC]
 

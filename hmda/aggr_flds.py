@@ -1,6 +1,6 @@
 from common.form_filler import (MARKDOWN)
 
-import hmda.aggr_query_form as aqfrm
+import hmda.aggr_form as aqfrm
 import hmda.flds_interface as fldsi
 import hmda.flds_descrs as fldsd
 

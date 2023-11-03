@@ -376,7 +376,7 @@ def test_get_hmda_field_list():
     assert isinstance(resp.json[HMDA_FIELDS], dict)
 
 
-@patch('hmda.aggr_query_form.get_form', return_value=[])
+@patch('hmda.aggr_form.get_form', return_value=[])
 def test_get_hmda_aggr_form(mock_get_form):
     resp = TEST_CLIENT.get(f'{ep.HMDA_AGGR_FORM_W_NS}')
     assert resp.status_code == OK

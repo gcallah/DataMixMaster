@@ -8,7 +8,7 @@ from geo_data.region_consts import REGION_CODE
 import hmda.flds_descrs as fldsd
 import hmda.flds_interface as fldsi
 import hmda.state_query_form as sqf
-import hmda.utils.aggr_flds as agf
+import hmda.utils.aggr_util_flds as agf
 
 
 AGGR_COLLECTION = 'aggregates'
