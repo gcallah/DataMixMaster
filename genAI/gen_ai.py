@@ -7,18 +7,23 @@ import openai
 
 API_KEY = os.getenv('OPENAI_KEY')
 openai.api_key = API_KEY
-OUR_MODEL = 'gpt-3.5-turbo'
+OUR_MODEL = 'gpt-4'
+CONTENT = 'content'
 
 
-def get_report(prompt):
-    print(f'{API_KEY=}')
-    messages = [{"role": "user", "content": prompt}]
+def _create(messages):
     response = openai.ChatCompletion.create(
         model=OUR_MODEL,
         messages=messages,
-        temperature=0, # this is the degree of randomness of the model's output
+        temperature=0,  # the degree of randomness of the model's output
     )
-    return response.choices[0].message["content"]
+    return response.choices[0].message[CONTENT]
+
+
+def get_analysis(prompt):
+    messages = [{'role': 'user', CONTENT: prompt}]
+    response = _create(messages)
+    return response
 
 
 def main():
@@ -27,7 +32,7 @@ def main():
         exit(1)
     else:
         prompt = input('What is your question? ')
-        rpt = get_report(prompt)
+        rpt = get_analysis(prompt)
         print(rpt)
 
 

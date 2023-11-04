@@ -135,9 +135,6 @@ class CreateReport(Resource):
     def get(self):
         """
         Create a report.
-        We MUST stop passing 'args' all over the place, and break out the
-        actual variables needed for each call.
-        I am doing this one arg at a time, starting with dsrc_ids.
         """
         try:
             args = acmn.get_args_from_req(request)
