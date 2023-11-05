@@ -27,6 +27,7 @@ from api_server.consts import (  # noqa F401
     API_PRE,
     AUTH_KEY,
     CENSUS_TRACTS,
+    CHAT,
     CHOICES,
     CREATE,
     CSV_REP,
@@ -41,6 +42,7 @@ from api_server.consts import (  # noqa F401
     FORM,
     HMDA_ACCESS_TOKEN,
     HMDA_DATA,
+    GEN_AI,
     GEO_DATA,
     INFRA_DATA,
     LIST,
@@ -224,6 +226,9 @@ AMI_FIELDS_W_NS = f'/{DMM_DATA}/{AMI}/{FIELDS}'
 AMI_LIST_W_NS = f'/{DMM_DATA}/{AMI}/{LIST}'
 AMI_MAP_W_NS = f'/{DMM_DATA}/{AMI}/{MAP}'
 
+# Generative AI
+GEN_AI_CHAT_W_NS = f'/{GEN_AI}/{CHAT}'
+
 # Geo data
 CENSUS_TRACT_FIELDS_W_NS = f'/{GEO_DATA}/{CENSUS_TRACTS}/{FIELDS}'
 CENSUS_TRACT_FORM_W_NS = f'/{GEO_DATA}/{CENSUS_TRACTS}/{FORM}'
@@ -295,6 +300,7 @@ ENDPOINTS_MAP = {
     'DateRange': DATE_RANGE_W_NS,
     'DeleteReport': DELETE_RPT_W_NS,
     'Factors': FACTS_W_NS,
+    'GenAIChat': GEN_AI_CHAT_W_NS,
     'HMDAAggrFields': HMDA_AGGR_FIELDS_W_NS,
     'HMDAAggrForm': HMDA_AGGR_FORM_W_NS,
     'HMDAAggrQuery': HMDA_AGGR_LIST_W_NS,
