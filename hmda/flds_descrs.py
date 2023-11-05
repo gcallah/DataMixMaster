@@ -136,6 +136,7 @@ UNITS = 'units'
 COLLEC_TYPE = 'collection_type'
 AGGR = 'aggregate'
 SUPERSET = 'superset'
+DB_NAME = 'db_name'
 
 HMDA_FIELDS = {
     YEAR: {
@@ -172,13 +173,14 @@ HMDA_FIELDS = {
             8: {DESCR: 'Affiliate institution', },
             9: {DESCR: 'Other type of purchaser', },
         },
+        DB_NAME: 'purch_type',
     },
     ACTION: {
         DISP_NAME: 'Action Taken',
         DESCR: 'The action taken on the covered loan or application',
         FLD_TYPE: INT,
         CHOICES: {
-            1: {DESCR: 'Loan originated', },
+            1: {DESCR: 'Loan originated, MODIFIED REMOVE THIS PART', },
             2: {DESCR: 'Application approved but not accepted', },
             3: {DESCR: 'Application denied', },
             4: {DESCR: 'Application withdrawn by applicant', },
@@ -187,6 +189,7 @@ HMDA_FIELDS = {
             7: {DESCR: 'Preapproval request denied', },
             8: {DESCR: 'Preapproval request approved but not accepted', },
         },
+        DB_NAME: 'action',
     },
     RACE: {
         DISP_NAME: 'Race',
@@ -204,6 +207,7 @@ HMDA_FIELDS = {
             FREE_FORM_TXT: {DESCR: FREE_FORM_TXT},
             RACE_NA: {DESCR: RACE_NA},
         },
+        DB_NAME: 'race',
     },
     PURPOSE: {
         DISP_NAME: 'Purpose',
@@ -217,6 +221,7 @@ HMDA_FIELDS = {
             4: {DESCR: 'Other purpose', },
             5: {DESCR: 'Not applicable', },
         },
+        DB_NAME: 'purpose',
     },
     PROD_TYPE: {
         DISP_NAME: 'Product Type',
@@ -235,6 +240,7 @@ HMDA_FIELDS = {
             'VA:Subordinate Lien': {DESCR: 'VA:Subordinate Lien'},
             'FSA/RHS:Subordinate Lien': {DESCR: 'FSA/RHS:Subordinate Lien'},
         },
+        DB_NAME: 'prod_type',
     },
     LTV: {
         DISP_NAME: LTV_DISP_NAME,
@@ -291,6 +297,7 @@ HMDA_FIELDS = {
                 HI_VAL: MAX_DB_INT,
             },
         },
+        DB_NAME: 'ltv',
     },
     AVG_LTV: {
         DISP_NAME: 'Avg. LTV',
@@ -334,6 +341,7 @@ HMDA_FIELDS = {
                 HI_VAL: MAX_DB_INT,
             },
         },
+        DB_NAME: 'loan_amt',
     },
     MED_LOAN_AMT: {
         DISP_NAME: 'Median Loan Amount',
@@ -384,6 +392,7 @@ HMDA_FIELDS = {
                 HI_VAL: MAX_DB_INT,
             },
         },
+        DB_NAME: 'int_rate',
     },
     INCOME: {
         # the data is in $1000s!
@@ -426,6 +435,7 @@ HMDA_FIELDS = {
                 HI_VAL: MAX_DB_INT,
             },
         },
+        DB_NAME: 'income',
     },
     INC_DIV_AMI: {
         DISP_NAME: 'Income / AMI',
@@ -554,6 +564,7 @@ HMDA_FIELDS = {
                 # HI_VAL: 19.99,
             },
         },
+        DB_NAME: 'debt_to_inc',
     },
     LIN_MED_DEBT_TO_INC: {
         DISP_NAME: 'Median Debt to Income Ratio',
@@ -621,6 +632,7 @@ HMDA_FIELDS = {
             JOINT: {DESCR: JOINT},
             FREE_FORM_TXT: {DESCR: FREE_FORM_TXT},
         },
+        DB_NAME: 'ethn',
     },
     SEX: {
         DISP_NAME: 'Sex',
@@ -636,6 +648,7 @@ HMDA_FIELDS = {
             1: {DESCR: 'Preapproval requested'},
             2: {DESCR: 'Preapproval not requested'},
         },
+        DB_NAME: 'preapproval',
     },
     'loan_type': {
         DISP_NAME: 'Loan Type',
@@ -647,7 +660,8 @@ HMDA_FIELDS = {
             3: {DESCR: 'Veterans Affairs guaranteed (VA)'},
             4: {DESCR: 'USDA Rural Housing Service or '
                        + 'Farm Service Agency guaranteed (RHS or FSA)'},
-        }
+        },
+        DB_NAME: 'loan_type',
     },
     'lien_status': {
         DISP_NAME: 'Lien Status',
@@ -657,7 +671,8 @@ HMDA_FIELDS = {
         CHOICES: {
             1: {DESCR: 'Secured by a first lien'},
             2: {DESCR: 'Secured by a subordinate lien'},
-        }
+        },
+        DB_NAME: 'lien_status',
     },
     'reverse_mortgage': {
         DISP_NAME: 'Reverse Mortgage',
@@ -667,7 +682,8 @@ HMDA_FIELDS = {
             1: {DESCR: 'Reverse mortgage'},
             2: {DESCR: 'Not a reverse mortgage'},
             1111: {DESCR: EXEMPT},
-        }
+        },
+        DB_NAME: 'REV_MORTG',
     },
     'open-end_line_of_credit': {
         DISP_NAME: 'Open-Ended Line of Credit?',
@@ -1557,7 +1573,8 @@ HMDA_FIELDS = {
             8: {DESCR: 'Mortgage insurance denied'},
             9: {DESCR: 'Other'},
             10: {DESCR: 'Not applicable'},
-        }
+        },
+        DB_NAME: 'denial_reason1',
     },
     DENIAL_REASON2: {
         DISP_NAME: 'Denial Reason 2',
@@ -1574,7 +1591,8 @@ HMDA_FIELDS = {
             8: {DESCR: 'Mortgage insurance denied'},
             9: {DESCR: 'Other'},
             10: {DESCR: 'Not applicable'},
-        }
+        },
+        DB_NAME: 'denial_reason2',
     },
     DENIAL_REASON3: {
         DISP_NAME: 'Denial Reason 3',
