@@ -16,7 +16,7 @@ def get_aggr_dict(aggr_flds=None):
 
     for fld_nm in aggr_flds:
         for choice in flds_int.get_choices(fld_nm):
-            fields.update({f'{flds_int.get_col_hdr(fld_nm, choice)}': 0})
+            fields.update({f'{flds_int.get_db_name(fld_nm, choice)}': 0})
     return fields
 
 
@@ -66,7 +66,7 @@ def add_aggr_fld(aggr_fld):
                         choice = None
                 if choice is not None:
                     has_docs = True
-                    aggr_nm = flds_int.get_col_hdr(aggr_fld, choice)
+                    aggr_nm = flds_int.get_db_name(aggr_fld, choice)
                     aggr_vals[aggr_nm] += 1
 
             if has_docs:
@@ -91,6 +91,7 @@ def create_aggrs():
     print(client)
 
     states = st.fetch_state_codes()
+    states = ['AL']
 
     years = fldsd.YEARS
 
@@ -112,8 +113,11 @@ def create_aggrs():
                     {fldsd.YEAR: year}, projection=proj).limit(LIMIT)
 
             has_docs = False
-
+            
+            curr_len = 0
             for doc in docs:
+                curr_len += 1
+                print(f'Working on document #{curr_len}', end='\r')
                 for fld_nm in agq.get_aggr_flds():
                     choice = doc[fld_nm]
                     if (flds_int.is_range_fld(fld_nm)):
@@ -123,7 +127,7 @@ def create_aggrs():
                             choice = None
                     if choice is not None:
                         has_docs = True
-                        aggr_nm = flds_int.get_col_hdr(fld_nm, choice)
+                        aggr_nm = flds_int.get_db_name(fld_nm, choice)
                         aggr_vals[aggr_nm] += 1
 
             if has_docs:
@@ -136,7 +140,7 @@ def create_aggrs():
 
 
 def main():
-    add_aggr_fld(fldsd.ETHN)
+    create_aggrs()
 
 
 if __name__ == '__main__':

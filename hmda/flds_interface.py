@@ -7,7 +7,7 @@ import common.fields as cflds
 
 from hmda.flds_descrs import (  # noqa F401
     HMDA_FIELDS, DISP_NAME, DESCR, LOW_VAL, HI_VAL,
-    RACE, TEST_RACE, AGGR, COLLEC_TYPE
+    RACE, TEST_RACE, AGGR, COLLEC_TYPE, DB_NAME,
 )
 
 
@@ -104,12 +104,13 @@ def get_range_choice(fld_nm, choice):
     return cflds.get_range_choice(HMDA_FIELDS, fld_nm, choice)
 
 
-COL_HDR_NAME_MEMOS = {
-}
+COL_HDR_NAME_MEMOS = {}
 
+DB_NAME_MEMOS = {}
 
-REV_COL_HDR_LOOKUP = {
-}
+REV_COL_HDR_LOOKUP = {}
+
+DB_NM_COL_HDR_LOOKUP = {}
 
 
 def fill_rev_lookups():
@@ -153,6 +154,35 @@ def get_all_col_hdr(fld_nm):
         for choice in get_choices(fld_nm):
             hdrs.append(get_col_hdr(fld_nm, choice))
         return hdrs
+
+
+def nameify_string(name):
+    for char in ' /:':
+        name = name.replace(char, '_')
+    return name.lower()
+
+
+def get_db_name(fld_nm, choice):
+    global DB_NAME_MEMOS
+    if (fld_nm, choice) in DB_NAME_MEMOS:
+        return DB_NAME_MEMOS[(fld_nm, choice)]
+    else:
+        name = get_sub_fld(fld_nm, DB_NAME) + '_' + nameify_string(str(choice))
+        DB_NAME_MEMOS[(fld_nm, choice)] = name
+        DB_NM_COL_HDR_LOOKUP[name] = get_col_hdr(fld_nm, choice)
+        return name
+
+
+def get_all_db_name(fld_nm):
+    choices = get_choices(fld_nm)
+    db_names = []
+    for choice in choices:
+        db_names.append(get_db_name(fld_nm, choice))
+    return db_names
+
+
+def get_col_hdr_from_db_nm(name):
+    return DB_NM_COL_HDR_LOOKUP.get(name, name)
 
 
 fill_rev_lookups()

@@ -10,7 +10,6 @@ import hmda.flds_interface as fldsi
 import hmda.state_query_form as sqf
 import hmda.utils.aggr_util_flds as agf
 
-
 AGGR_COLLECTION = 'aggregates'
 
 TEST_STATE = ["AL"]
@@ -117,6 +116,16 @@ def fetch_geo_group_docs(sub_groups, code, proj_flds, naming_func):
         docs = dbc.select(db_nm=dbc.HMDA_DB, collect_nm=AGGR_COLLECTION,
                           filters=fltr, proj=proj_flds, no_id=True)
         name = naming_func(sub_group)
+        for year in docs:
+            flds_to_update = {}
+            for field in year:
+                col_hdr = fldsi.get_col_hdr_from_db_nm(field)
+                if (col_hdr is not field):
+                    flds_to_update[field] = col_hdr
+            for fld in flds_to_update:
+                col_hdr = flds_to_update[fld]
+                year[col_hdr] = year[fld]
+                year.pop(fld)
         aggr.append({AGGR_NM: name, GEO_LEVEL: gutil.get_lvl_from_code(code),
                      CODE: sub_group, AGGR_DATA: docs})
 
@@ -142,7 +151,7 @@ def fetch_aggr_data(flds: list, states: list = None, nation: bool = False,
 
     proj_flds = [fldsd.YEAR]
     for field in flds:
-        proj_flds.extend(fldsi.get_all_col_hdr(field))
+        proj_flds.extend(fldsi.get_all_db_name(field))
 
     def state_naming(st): return st
     state_aggr = fetch_geo_group_docs(states, fldsd.STATE,
