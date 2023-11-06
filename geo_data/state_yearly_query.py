@@ -201,24 +201,31 @@ def state_balance_rpt(state_code, year, div_by_million=True):
         return rpt
 
 
-def state_yearly_rpt(state_code, flds, secur=True):
+def state_yearly_rpt(state_code, flds, secur=True, key_fld=None):
     state_yrs = fetch_by_state(state_code)
+    print(f'{state_code=}')
     if not state_yrs:
         return None
     else:
         rpt = {}
         for year in state_yrs:
+            print(f'{year=}')
             state_yr = fetch_by_key(state_code, year)
+            print(f'{state_yr=}')
+            if key_fld and key_fld not in state_yr:
+                continue
             rpt[year] = create_rpt_rec(state_yr, flds, secur=secur)
         return rpt
 
 
 def state_yearly_debt_rpt(state_code):
-    return state_yearly_rpt(state_code, get_debt_flds(), secur=True)
+    return state_yearly_rpt(state_code, get_debt_flds(), secur=True,
+                            key_fld=AUTO_DEBT)
 
 
 def state_yearly_deliq_rpt(state_code):
-    return state_yearly_rpt(state_code, get_deliq_flds(), secur=False)
+    return state_yearly_rpt(state_code, get_deliq_flds(), secur=False,
+                            key_fld=AUTO_DELINQ)
 
 
 def clear_cache():
@@ -250,7 +257,8 @@ def main():
     # print(fetch_by_state('AK'))
     # print(state_debt_rpt('AK', '2021'))
     # print(state_yearly_debt_rpt('AK'))
-    print(state_balance_rpt('AK', '2021'))
+    print(state_yearly_deliq_rpt('AK'))
+    # print(state_balance_rpt('AK', '2021'))
 
 
 if __name__ == '__main__':
