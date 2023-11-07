@@ -59,5 +59,4 @@ nocrud:
 	-rm *.log
 	-rm *.out
 	-rm .*swp
-	-rm *.csv
 	-rm $(TESTDIR)/*~
