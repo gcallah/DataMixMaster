@@ -1371,3 +1371,7 @@
 {"_id":{"$oid":"654a59fd04821ccf114606a0"},"query":{"api_ids":"ACTLISCOUAL,ALSTHPI","freq":"1M","missing-data":"REMOVE"},"date":"2023-11-07"}
 {"_id":{"$oid":"654ba1577137dc1f7e5cffb3"},"query":{"api_ids":"SGP.NE.EXP.GNFS.CD,EXPTOTWY","freq":"1Y","missing-data":"REMOVE"},"date":"2023-11-08"}
 {"_id":{"$oid":"654ba203c65ba0554c5cffb3"},"query":{"api_ids":"SGP.NE.EXP.GNFS.CD,EXPTOTWY","freq":"1M","missing-data":"REMOVE"},"date":"2023-11-08"}
+{"_id":{"$oid":"654ba2b57137dc1f7e5cffb6"},"query":{"api_ids":"SGP.NE.EXP.GNFS.CD,EXPTOTWY","freq":"1M","missing-data":"REMOVE"},"date":"2023-11-08"}
+{"_id":{"$oid":"654ba2e77137dc1f7e5cffb7"},"query":{"api_ids":"SGP.NE.EXP.GNFS.CD,EXPTOTWY","freq":"1M","missing-data":"REMOVE"},"date":"2023-11-08"}
+{"_id":{"$oid":"654ba6587137dc1f7e5cffb8"},"query":{"api_ids":"SGP.NE.EXP.GNFS.CD,EXPTOTWY","freq":"1M","missing-data":"REMOVE"},"date":"2023-11-08"}
+{"_id":{"$oid":"654ba66c7137dc1f7e5cffb9"},"query":{"api_ids":"SGP.NE.EXP.GNFS.CD,EXPTOTWY","freq":"1Y","missing-data":"REMOVE"},"date":"2023-11-08"}

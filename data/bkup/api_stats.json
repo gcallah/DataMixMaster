@@ -794,5 +794,5 @@
 {"_id":{"$oid":"65431e5b62d26ea704ff0727"},"API_ID":"FLMVLOAS","fetches":3,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"65431e5b62d26ea704ff0728"},"API_ID":"TOTALSA","fetches":24,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"6543233b7bd086c378e5eba2"},"API_ID":"DTCNLNVHFXDFBANA","fetches":1,"errors":0,"consec_errors":0}
-{"_id":{"$oid":"654ba16e7137dc1f7e5cffb4"},"API_ID":"SGP.NE.EXP.GNFS.CD","fetches":2,"errors":0,"consec_errors":0}
-{"_id":{"$oid":"654ba16e7137dc1f7e5cffb5"},"API_ID":"EXPTOTWY","fetches":2,"errors":0,"consec_errors":0}
+{"_id":{"$oid":"654ba16e7137dc1f7e5cffb4"},"API_ID":"SGP.NE.EXP.GNFS.CD","fetches":6,"errors":0,"consec_errors":0}
+{"_id":{"$oid":"654ba16e7137dc1f7e5cffb5"},"API_ID":"EXPTOTWY","fetches":6,"errors":0,"consec_errors":0}
