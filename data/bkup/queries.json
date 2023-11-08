@@ -1368,3 +1368,6 @@
 {"_id":{"$oid":"6543b11f7bd086c378e5eba4"},"query":{"api_ids":"DTCTLNVHFNM,TOTALSA","freq":"1M","missing-data":"REMOVE"},"date":"2023-11-02"}
 {"_id":{"$oid":"6546df264aff20dc60f8a6de"},"query":{"title":"Botswana GNI","api_ids":"201"},"date":"2023-11-05"}
 {"_id":{"$oid":"65495eeb03fa5c30a44606a0"},"query":{"api_ids":"31","freq":"7D","missing-data":"REMOVE"},"date":"2023-11-06"}
+{"_id":{"$oid":"654a59fd04821ccf114606a0"},"query":{"api_ids":"ACTLISCOUAL,ALSTHPI","freq":"1M","missing-data":"REMOVE"},"date":"2023-11-07"}
+{"_id":{"$oid":"654ba1577137dc1f7e5cffb3"},"query":{"api_ids":"SGP.NE.EXP.GNFS.CD,EXPTOTWY","freq":"1Y","missing-data":"REMOVE"},"date":"2023-11-08"}
+{"_id":{"$oid":"654ba203c65ba0554c5cffb3"},"query":{"api_ids":"SGP.NE.EXP.GNFS.CD,EXPTOTWY","freq":"1M","missing-data":"REMOVE"},"date":"2023-11-08"}
