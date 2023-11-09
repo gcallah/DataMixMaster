@@ -58,16 +58,12 @@ class FredSource(jsrc.JsonSource):
             return flds[PARAMS][SERIES_ID]
 
     def _defaults(self, flds):
-        """
-        No series id will raise key error.
-        """
         super()._defaults(flds)
-        self.flds[API_ID] = self._get_series_id(flds)
         self.flds[URL] = FRED_URL
+        self.flds[LEGACY] = deepcopy(FRED_LEGACY)
         # COL_HDR_PATH is a list because some APIs require traversing levels:
         self.flds[COL_HDR_PATH] = deepcopy(FRED_COL_HDR_PATH)
         # DATA_PATH is a list because some APIs require traversing levels:
-        self.flds[LEGACY] = deepcopy(FRED_LEGACY)
         self.flds[DATA_PATH] = deepcopy(FRED_DATA_PATH)
         self.flds[API_SUBSET] = dsrc.DEF_API_SUBSET
         self.flds[PK_NM] = DEF_PK_NM
@@ -75,12 +71,19 @@ class FredSource(jsrc.JsonSource):
 
     def __init__(self, flds):
         """
+        No series id will raise key error.
         """
         super().__init__(flds)
+        # FRED-wide fields:
         self._defaults(flds)
+        # API specific fields:
+        self.flds[API_ID] = self._get_series_id(flds)
+        domain = flds.get(DOMAIN)
+        if not domain:
+            raise ValueError(f'No domain specified for {self.flds[API_ID]}')
         self.flds[COLS] = (
-            SourceColSet({FRED_DATA_COL: {dsrc.RENAME: flds[NAME], dsrc.DOMAIN:
-                                          flds.get(DOMAIN, dsrc.DOM_DEFAULT)},
+            SourceColSet({FRED_DATA_COL: {dsrc.RENAME: flds[NAME],
+                                          dsrc.DOMAIN: domain},
                           RT_START: {dsrc.DROP: True}, RT_END: {dsrc.DROP:
                                                                 True}})
         )
@@ -96,6 +99,7 @@ BAD_FRED_JSON = {
     dsrc.NAME: 'A fine FRED name',
     dsrc.CAT_CODE: 'ANY_CODE',
     dsrc.STYPE: dsrc.DAILY,
+    DOMAIN: 'total',
 }
 GOOD_FRED_JSON = BAD_FRED_JSON.copy()
 # Add necessary field:

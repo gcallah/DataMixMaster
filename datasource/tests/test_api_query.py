@@ -112,7 +112,8 @@ def test_dsrc_factory_fred(mock_exists):
     assert isinstance(fs, fsrc.FredSource)
 
 
-def test_dsrc_factory_bad_fred():
+@patch('api_data.cat_query.exists', return_value=True)
+def test_dsrc_factory_bad_fred(mock_exists):
     with pytest.raises(KeyError):
         bds = aqry.dsrc_factory(fsrc.BAD_FRED_JSON)
 

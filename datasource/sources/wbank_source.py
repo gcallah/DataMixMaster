@@ -62,6 +62,7 @@ def wb_url_from_parts(country, indic):
 # World Bank field names:
 COUNTRY = dsrc.COUNTRY
 INDICATOR = 'indicator'
+DATA_FLD = 'value'
 
 
 class WBankSource(jsrc.JsonSource):
@@ -75,11 +76,13 @@ class WBankSource(jsrc.JsonSource):
         self.flds[KEY_TYPE] = WBANK_KEY_TYPE
         self.flds[PK_NM] = WBANK_PK_NM
         self.flds[LEGACY] = deepcopy(WB_LEGACY)
+        if self.flds['API_ID'] == 'SGP.NE.EXP.GNFS.CD':
+            print(f'{self.flds=}')
         # we want to make sure we don't change WB_CONST_COLS:
         all_cols = deepcopy(WB_CONST_COLS)
-        all_cols['value'] = {RENAME: flds[NAME],
-                             DOMAIN: flds.get(DOMAIN,
-                                              dom.DEFAULT)}
+        all_cols[DATA_FLD] = {RENAME: flds[NAME],
+                              DOMAIN: flds.get(DOMAIN,
+                                               dom.DEFAULT)}
         self.flds[COLS] = dsrc.SourceColSet(all_cols)
         self.flds[PARAMS] = WB_CONST_PARAMS
 
