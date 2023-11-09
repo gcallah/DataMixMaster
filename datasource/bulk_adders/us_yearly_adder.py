@@ -36,9 +36,9 @@ DEBT_COLS_DICT = {
 DELIQ_COLS_DICT = {
     "auto_delinq": {NAME: 'Yearly Auto Deliquencies',
                     CODE: 'YRLY_AUTO_DELIQ'},
-    "credit_card_delinq": {NAME: "Credit Card Delinquencies",
+    "credit_card_delinq": {NAME: "Yearly Credit Card Delinquencies",
                            CODE: "YRLY_CC_DELIQ"},
-    "student_loan_delinq": {NAME: "Student Loan Delinquencies",
+    "student_loan_delinq": {NAME: "Yearly Student Loan Delinquencies",
                             CODE: "YRLY_STDNT_DELIQ"},
 }
 
