@@ -18,6 +18,7 @@ import datasource.sources.intrinio_source as isrc
 import datasource.sources.ncei_source as nsrc
 import datasource.sources.csv_file as csrc
 import datasource.sources.csv_url as cusrc
+import datasource.sources.dmm_source as dmsrc
 
 
 """
@@ -33,6 +34,7 @@ CREATOR_MAP = {
     wsrc.WBANK: wsrc.WBankSource,
     csrc.CSVFILE: csrc.CsvFileSource,
     cusrc.CSVURL: cusrc.CsvUrlSource,
+    dmsrc.DMM_CREATOR: dmsrc.DMMSource
 }
 
 data_srcs = None

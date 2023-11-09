@@ -70,7 +70,7 @@ CSV = dfmts.CSV
 JSON = dfmts.JSON
 DEF_FMT = JSON
 
-BAD_VAL_FOR = 'Bad value for '
+BAD_VAL_FOR = 'Bad value for'
 
 NO_AUTH_MSG = 'Pass phrase / user combination invalid'
 

@@ -4,17 +4,16 @@ import api_data.api_query as apis
 from common.api_consts import (
     COLS, DROP, RENAME, DOMAIN, CREATOR, DESCR, DATA_PATH, COL_HDR_PATH,
     ACTIVE, CAT_CODE, START_DATE, STYPE, COUNTRY, API_SUBSET, URL, PK_NM,
-    CREATE_DATE, KEY_TYPE, DTYPE, STRUCT, DICT, ANY, ALL, DICT_TYPE, VAL,
-    KEY, POS_TYPE, CITE, UNITS, LEGACY, PATHING_LEGACY, API_ID, API_NM,
+    CREATE_DATE, KEY_TYPE, DTYPE, CITE, UNITS, LEGACY, API_ID, API_NM,
     SOURCE,
 )
 from data.domain import (CUMULATIVE, PERCENT)
+from datasource.sources.dmm_source import (
+    DMM_CREATOR, NY_FED, DMM_LEGACY, DMM_HDR_PATH, DMM_DATA_PATH,
+)
 import data.db_connect as dbc
-
 import geo_data.state_query as stq
 from geo_data.state_fields import (STATE_NM, STATE_CODE)
-
-from icecream import ic
 
 NAME = 'name'
 CODE = 'code'
@@ -35,56 +34,39 @@ DEBT_COLS_DICT = {
 }
 
 DELIQ_COLS_DICT = {
-    "auto_deliq": {NAME: 'Yearly Auto Deliquencies',
-                   CODE: 'YRLY_AUTO_DELIQ'},
-    "credit_card_deliq": {NAME: "Credit Card Delinquencies",
-                          CODE: "YRLY_CC_DELIQ"},
-    "student_loan_deliq": {NAME: "Student Loan Delinquencies",
-                           CODE: "YRLY_STDNT_DELIQ"},
+    "auto_delinq": {NAME: 'Yearly Auto Deliquencies',
+                    CODE: 'YRLY_AUTO_DELIQ'},
+    "credit_card_delinq": {NAME: "Credit Card Delinquencies",
+                           CODE: "YRLY_CC_DELIQ"},
+    "student_loan_delinq": {NAME: "Student Loan Delinquencies",
+                            CODE: "YRLY_STDNT_DELIQ"},
 }
 
-YEARLY_CREATOR = 'DMMSource'
-NY_FED = 'New York Federal Reserve Bank'
-
 YRLY_TEMPLATE = {
-    CREATOR: YEARLY_CREATOR,
+    CREATOR: DMM_CREATOR,
     DESCR: '',
     CITE: NY_FED,
     SOURCE: NY_FED,
-    UNITS: '',
     CAT_CODE: 'MACRO',
     STYPE: '1Y',
     START_DATE: '2003',
     COUNTRY: 'USA',
     ACTIVE: True,
     API_SUBSET: {'KouKou': 1, 'SFA': 1, 'Africa': 0, 'Test': 1},
-    COL_HDR_PATH: [
-      {
-        STRUCT: DICT,
-        DICT_TYPE: VAL,
-        POS_TYPE: ANY,
-      },
-      {STRUCT: DICT, DICT_TYPE: KEY, POS_TYPE: ALL}
-    ],
-    LEGACY: {PATHING_LEGACY: False},
-    DATA_PATH: [
-      {
-        STRUCT: DICT,
-        DICT_TYPE: VAL,
-        POS_TYPE: ALL,
-      },
-      {STRUCT: DICT, DICT_TYPE: VAL, POS_TYPE: ALL}
-    ],
+    COL_HDR_PATH: DMM_HDR_PATH,
+    LEGACY: DMM_LEGACY,
+    DATA_PATH: DMM_DATA_PATH,
     PK_NM: 'year',
     KEY_TYPE: 'BY_NAME',
     DTYPE: 'time series',
     'format': 'json',
     'loader': 'UrlLoader',
-    CREATE_DATE: '2023/10/24'
+    CREATE_DATE: '2023/11/08'
   }
 
-BASE_URL = ('https://api.datamixmaster.com/GeoData/USStateYearly/Reports'
-            '/yrly_debt/')
+BASE_URL = ('https://api.datamixmaster.com/GeoData/USStateYearly/Reports/')
+DEBT_URL = BASE_URL + 'yrly_debt/'
+DELINQ_URL = BASE_URL + 'yrly_deliq/'
 
 
 def add_datasource():
@@ -104,17 +86,16 @@ def add_datasource():
                 if (s_fld is not fld):
                     cols[s_fld] = {DROP: True}
                 else:
-                    cols[s_fld] = {RENAME: api_nm,
-                                   DOMAIN: CUMULATIVE}
+                    cols[s_fld] = {RENAME: api_nm}
 
             source = deepcopy(YRLY_TEMPLATE)
             source[API_ID] = api_id
             source[STATE_CODE] = st_cd
             source[API_NM] = api_nm
             source[COLS] = cols
-            source[URL] = BASE_URL + st_cd
-            source[DOMAIN] = CUMULATIVE,
-            ic(source)
+            source[URL] = DEBT_URL + st_cd
+            source[DOMAIN] = CUMULATIVE
+            source[UNITS] = '$ per household'
             dbc.insert_doc(db_nm=dbc.API_DB, collect_nm=apis.API_COLLECT,
                            doc=source, with_date=False)
         for fld in DELIQ_COLS_DICT:
@@ -128,17 +109,16 @@ def add_datasource():
                 if (s_fld is not fld):
                     cols[s_fld] = {DROP: True}
                 else:
-                    cols[s_fld] = {RENAME: api_nm,
-                                   DOMAIN: PERCENT}
+                    cols[s_fld] = {RENAME: api_nm}
 
             source = deepcopy(YRLY_TEMPLATE)
             source[API_ID] = api_id
             source[STATE_CODE] = st_cd
             source[API_NM] = api_nm
             source[COLS] = cols
-            source[URL] = BASE_URL + st_cd
+            source[URL] = DELINQ_URL + st_cd
             source[DOMAIN] = PERCENT
-            ic(source)
+            source[UNITS] = '% of households'
             dbc.insert_doc(db_nm=dbc.API_DB, collect_nm=apis.API_COLLECT,
                            doc=source, with_date=False)
         break
