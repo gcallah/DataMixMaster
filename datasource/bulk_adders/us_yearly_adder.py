@@ -121,7 +121,6 @@ def add_datasource():
             source[UNITS] = '% of households'
             dbc.insert_doc(db_nm=dbc.API_DB, collect_nm=apis.API_COLLECT,
                            doc=source, with_date=False)
-        break
 
 
 def main():
