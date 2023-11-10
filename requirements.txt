@@ -14,4 +14,3 @@ stripe
 pymongo[srv]
 validators
 sendgrid
-openai

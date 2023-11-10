@@ -76,8 +76,6 @@ class WBankSource(jsrc.JsonSource):
         self.flds[KEY_TYPE] = WBANK_KEY_TYPE
         self.flds[PK_NM] = WBANK_PK_NM
         self.flds[LEGACY] = deepcopy(WB_LEGACY)
-        if self.flds['API_ID'] == 'SGP.NE.EXP.GNFS.CD':
-            print(f'{self.flds=}')
         # we want to make sure we don't change WB_CONST_COLS:
         all_cols = deepcopy(WB_CONST_COLS)
         all_cols[DATA_FLD] = {RENAME: flds[NAME],
