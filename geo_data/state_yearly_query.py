@@ -44,6 +44,7 @@ STATE_YR_DB = dbc.GEO_DB
 STATE_YR_COLLECT = 'USStatesYearly'
 
 NY_FED = 'New York Federal Reserve Bank'
+RECURSION = '[Recursion](https://www.recursionco.com/)'
 
 YEAR_POS = 1
 
@@ -215,7 +216,7 @@ def state_balance_rpt(state_code, year, div_by_million=True):
     Customer wants amount divided by one million.
     We leave the option of getting it raw with `div_by_million`.
     """
-    rpt = init_rpt_rec('Recursion', 'Millions of US dollars')
+    rpt = init_rpt_rec(RECURSION, 'Millions of US dollars')
     state_yr = fetch_by_key(state_code, year)
     if not state_yr:
         return None
