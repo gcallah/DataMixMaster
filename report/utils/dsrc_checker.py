@@ -1,0 +1,46 @@
+"""
+A utility to check the validity of our API collection.
+"""
+import sys
+
+from common.api_consts import API_ID
+
+import api_data.api_query as aqry
+
+import report.create_report as crpt
+import report.data_set as ds
+
+
+def fetch_dsrcs() -> list:
+    res = aqry.fetch_API_IDs()
+    dsrcs = []
+    for rec in res:
+        dsrcs.append(rec[API_ID])
+    return dsrcs
+
+
+def check_dsrcs(dsrcs: list):
+    limit = 100000  # we can run just some of 'em if we want to!
+    i = 0
+    for dsrc_id in dsrcs:
+        print(f'{dsrc_id=}')
+        i += 1
+        if i > limit:
+            break
+        dset = None
+        try:
+            dset = crpt.fetch_data([dsrc_id], '', '', '', '')
+        except Exception as e:
+           print(f'{dsrc_id=} failed with {e}', file=sys.stderr)
+        if not isinstance(dset, ds.DataSet):
+            print(f'{dsrc_id=} failed', file=sys.stderr)
+
+
+def main():
+    dsrcs = fetch_dsrcs()
+    # print(dsrcs)
+    check_dsrcs(dsrcs)
+
+
+if __name__ == '__main__':
+    main()
