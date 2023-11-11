@@ -29,23 +29,20 @@ NO_PAGE = -1
 
 RPT_PARAMS = [
     {
-        ff.FLD_NM: TITLE,
-        ff.QSTN: "Choose a title for your report",
-        ff.RECOMMENDED_PAGE: 1,
-        ff.PARAM_TYPE: ff.QUERY_STR,
-    },
-    {
         ff.FLD_NM: API_IDS,
         ff.QSTN: "Select the data sources for your report",
         ff.TYPECAST: ff.LIST,
-        ff.RECOMMENDED_PAGE: 1,
+        ff.PARAM_TYPE: ff.QUERY_STR,
+    },
+    {
+        ff.FLD_NM: TITLE,
+        ff.QSTN: "Choose a title for your report",
         ff.PARAM_TYPE: ff.QUERY_STR,
     },
     {
         ff.FLD_NM: FREQ,
         ff.QSTN: "Choose the report's calendar frequency",
         ff.CHOICES: frq.get_choices(),
-        ff.RECOMMENDED_PAGE: 2,
         URL_NAME: STYPES,
         ff.PARAM_TYPE: ff.QUERY_STR,
     },
@@ -54,7 +51,6 @@ RPT_PARAMS = [
         ff.QSTN: "What should we do with rows with missing data",
         ff.DEFAULT: md.REMOVE,
         ff.CHOICES: md.get_choices(),
-        ff.RECOMMENDED_PAGE: 2,
         ff.PARAM_TYPE: ff.QUERY_STR,
     },
 ]
