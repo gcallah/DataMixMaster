@@ -57,7 +57,7 @@ def fetch_list(
     filters = _get_filters(active_only, subset_nm)
     db_nm = dbc.setup_connection(dbc.API_DB)
     return dbc.select(db_nm, API_COLLECT, filters=filters,
-                      sort=dbc.ASC, sort_fld=API_NM)
+                      sort=dbc.ASC, sort_fld=API_NM, no_id=True)
 
 
 def fetch_API(api_id: str):
@@ -76,6 +76,13 @@ def fetch_dict(
     Sometimes it is better to get a dict than a list.
     """
     return qry.list_to_dict(API_ID, fetch_list(active_only, subset_nm))
+
+
+def fetch_API_IDs():
+    db_nm = dbc.setup_connection(dbc.API_DB)
+    filters = _get_filters(True, None)
+    return dbc.select(db_nm, API_COLLECT, filters=filters,
+                      proj=[API_ID], no_id=True)
 
 
 def create_api(api_flds):
@@ -123,6 +130,14 @@ def del_api(api_id: str):
         dbc.del_one(db_nm, API_COLLECT,
                     {API_ID: api_id})
         return SUCCESS
+
+
+def main():
+    print(fetch_API_IDs())
+
+
+if __name__ == '__main__':
+    main()
 
 
 # For Testing:

@@ -112,6 +112,12 @@ def test_del_api():
     assert not aqry.api_exists(aqry.TEST_API_ID)
 
 
+def test_fetch_API_IDs(api):
+    api_ids = aqry.fetch_API_IDs()
+    assert isinstance(api_ids, list)
+    assert len(api_ids) > 0
+
+
 def test_fetch_list(api):
     """
     We assume the API db must have at least one API!
