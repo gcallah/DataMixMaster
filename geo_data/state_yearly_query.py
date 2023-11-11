@@ -5,7 +5,12 @@ so we make no provisions for that.
 """
 from copy import deepcopy
 
-from common.api_consts import STATE_CODE
+from common.api_consts import (
+    CITE,
+    DATA,
+    STATE_CODE,
+    UNITS,
+)
 
 from common.fields import YEAR
 
@@ -37,6 +42,8 @@ DEBT_TO_SECUR_MAP = {
 
 STATE_YR_DB = dbc.GEO_DB
 STATE_YR_COLLECT = 'USStatesYearly'
+
+NY_FED = 'New York Federal Reserve Bank'
 
 YEAR_POS = 1
 
@@ -150,12 +157,26 @@ def create_rpt_rec(state_yr: dict, incl_flds, secur=True):
     return rec
 
 
+def init_rpt_rec(cite, units):
+    return {
+        CITE: cite,
+        UNITS: units,
+    }
+
+
+def add_data(rpt, data):
+    rpt[DATA] = data
+    return rpt
+
+
 def state_debt_rpt(state_code, year):
+    rpt = init_rpt_rec(NY_FED, 'US dollars per household')
     state_yr = fetch_by_key(state_code, year)
     if not state_yr:
         return None
     else:
-        return create_rpt_rec(state_yr, get_debt_flds(), secur=True)
+        return add_data(rpt,
+                        create_rpt_rec(state_yr, get_debt_flds(), secur=True))
 
 
 STATE_DELIQ_RPT_FLDS = [AUTO_DELINQ, CREDIT_CARD_DELINQ, STUDENT_LOAN_DELINQ, ]
@@ -166,11 +187,14 @@ def get_deliq_flds():
 
 
 def state_deliq_rpt(state_code, year):
+    rpt = init_rpt_rec(NY_FED, 'Percentage of households')
     state_yr = fetch_by_key(state_code, year)
     if not state_yr:
         return None
     else:
-        return create_rpt_rec(state_yr, get_deliq_flds(), secur=False)
+        return add_data(rpt,
+                        create_rpt_rec(state_yr,
+                                       get_deliq_flds(), secur=False))
 
 
 STATE_BALANCE_RPT_FLDS = [FHL_BALANCE, FNM_BALANCE, GNM_BALANCE, ]
@@ -191,27 +215,25 @@ def state_balance_rpt(state_code, year, div_by_million=True):
     Customer wants amount divided by one million.
     We leave the option of getting it raw with `div_by_million`.
     """
+    rpt = init_rpt_rec('Recursion', 'Millions of US dollars')
     state_yr = fetch_by_key(state_code, year)
     if not state_yr:
         return None
     else:
-        rpt = create_rpt_rec(state_yr, get_balance_flds(), secur=False)
+        data = create_rpt_rec(state_yr, get_balance_flds(), secur=False)
         if div_by_million:
-            rpt = div_bals(rpt, 1000000)
-        return rpt
+            data = div_bals(data, 1000000)
+        return add_data(rpt, data)
 
 
 def state_yearly_rpt(state_code, flds, secur=True, key_fld=None):
     state_yrs = fetch_by_state(state_code)
-    print(f'{state_code=}')
     if not state_yrs:
         return None
     else:
         rpt = {}
         for year in state_yrs:
-            print(f'{year=}')
             state_yr = fetch_by_key(state_code, year)
-            print(f'{state_yr=}')
             if key_fld and key_fld not in state_yr:
                 continue
             rpt[year] = create_rpt_rec(state_yr, flds, secur=secur)

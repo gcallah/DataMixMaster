@@ -6,6 +6,7 @@ from copy import deepcopy
 import pytest
 
 import geo_data.state_yearly_query as syqry
+from geo_data.state_yearly_query import DATA
 
 TEST_CODE = syqry.TEST_STATE_CODE
 TEST_YEAR = syqry.TEST_YEAR
@@ -75,7 +76,7 @@ def test_state_deliq_rpt_bad_key(temp_state_yr):
 def test_state_deliq_rpt(temp_state_yr):
     state_rpt = syqry.state_deliq_rpt(TEST_CODE, TEST_YEAR)
     for fld in syqry.get_deliq_flds():
-        assert state_rpt[fld] == syqry.TEST_STATE_YR[fld]
+        assert state_rpt[DATA][fld] == syqry.TEST_STATE_YR[fld]
 
 
 def test_state_debt_rpt_bad_key(temp_state_yr):
@@ -85,8 +86,8 @@ def test_state_debt_rpt_bad_key(temp_state_yr):
 def test_state_debt_rpt(temp_state_yr):
     state_rpt = syqry.state_debt_rpt(TEST_CODE, TEST_YEAR)
     for fld in syqry.get_debt_flds():
-        assert state_rpt[fld] == syqry.TEST_STATE_YR[fld]
-        assert syqry.DEBT_TO_SECUR_MAP[fld] in state_rpt
+        assert state_rpt[DATA][fld] == syqry.TEST_STATE_YR[fld]
+        assert syqry.DEBT_TO_SECUR_MAP[fld] in state_rpt[DATA]
 
 
 def test_state_balance_rpt_bad_key(temp_state_yr):
@@ -96,7 +97,7 @@ def test_state_balance_rpt_bad_key(temp_state_yr):
 def test_state_balance_rpt(temp_state_yr):
     state_rpt = syqry.state_balance_rpt(TEST_CODE, TEST_YEAR)
     for fld in syqry.get_balance_flds():
-        assert isinstance(state_rpt[fld], int)
+        assert isinstance(state_rpt[DATA][fld], int)
 
 
 def test_state_yearly_debt_rpt_bad_state(temp_state_yr):
