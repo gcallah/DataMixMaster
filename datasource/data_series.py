@@ -158,20 +158,25 @@ class DataSeries():
                                           min_periods=1,
                                           center=True).mean()
 
+    def get_first_date(self):
+        return self.series.index[0].to_pydatetime()
+
+    def get_last_date(self):
+        return self.series.index[-1].to_pydatetime().date()
+
     def reindex(self, new_freq: str, old_freq: frq.Freq):
         """
         Reindexes to the new freq.
         """
-        pd_series = self.series
-        end = pd_series.index[-1].to_pydatetime()
-        approx_start = pd_series.index[0].to_pydatetime()
+        end = self.get_last_date()
+        approx_start = self.get_first_date()
         start = tfmt.beg_period(old_freq.get_unit(), old_freq.get_freq(),
                                 approx_start)
         dt_range = di.DateIndex(start=start, end=end, freq=new_freq)
         dt_range.set_name(pk.get_default_pk_nm(TIME_SERIES, old_freq))
-        self.series = pd_series.reindex(dt_range.get_pd_index(),
-                                        method=REINDEX_METHOD,
-                                        limit=REINDEX_LIMIT)
+        self.series = self.series.reindex(dt_range.get_pd_index(),
+                                          method=REINDEX_METHOD,
+                                          limit=REINDEX_LIMIT)
 
     def floor(self, new_freq):
         self.series.index = di.floor(self.series.index, frq.Freq(new_freq))
