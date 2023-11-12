@@ -174,11 +174,14 @@ def get_db_name(fld_nm, choice):
 
 
 def get_all_db_name(fld_nm):
-    choices = get_choices(fld_nm)
-    db_names = []
-    for choice in choices:
-        db_names.append(get_db_name(fld_nm, choice))
-    return db_names
+    if (is_aggr_fld_type(get_full_fld(fld_nm))):
+        return [fld_nm]
+    else:
+        choices = get_choices(fld_nm)
+        db_names = []
+        for choice in choices:
+            db_names.append(get_db_name(fld_nm, choice))
+        return db_names
 
 
 def get_col_hdr_from_db_nm(name):
