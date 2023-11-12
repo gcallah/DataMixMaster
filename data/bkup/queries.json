@@ -1384,3 +1384,8 @@
 {"_id":{"$oid":"654cef73e4d3e1d17d803276"},"query":{"api_ids":"SOFR30DAYAVG,ACTLISCOUAL","freq":"1M","missing-data":"REMOVE"},"date":"2023-11-09"}
 {"_id":{"$oid":"654d425fc60cf907389e9d0e"},"query":{"api_ids":"SOFR30DAYAVG,EXPTOTAL","freq":"1M","missing-data":"REMOVE"},"date":"2023-11-09"}
 {"_id":{"$oid":"654d4282a345deb4d09e9d0e"},"query":{"api_ids":"SOFR30DAYAVG,EXPTOTAL","freq":"1D","missing-data":"REMOVE"},"date":"2023-11-09"}
+{"_id":{"$oid":"65500fecd3a9798e98d9e4a0"},"query":{"api_ids":"SOFR30DAYAVG,IntrinioMMM","freq":"1D","missing-data":"REMOVE"},"date":"2023-11-11"}
+{"_id":{"$oid":"655014a5d3a9798e98d9e4a1"},"query":{"api_ids":"SOFR30DAYAVG,IntrinioMMM","freq":"1D","missing-data":"REMOVE"},"date":"2023-11-11"}
+{"_id":{"$oid":"655014afd3a9798e98d9e4a2"},"query":{"api_ids":"SOFR30DAYAVG,IntrinioMMM","freq":"1D","missing-data":"ZERO"},"date":"2023-11-11"}
+{"_id":{"$oid":"655014c8d3a9798e98d9e4a3"},"query":{"api_ids":"SOFR30DAYAVG,IntrinioMMM,gcallah@mac.com","freq":"1D","missing-data":"ZERO"},"date":"2023-11-11"}
+{"_id":{"$oid":"655014ead3a9798e98d9e4a5"},"query":{"api_ids":"SOFR30DAYAVG,gcallah@mac.com","freq":"1M","missing-data":"ZERO"},"date":"2023-11-11"}
