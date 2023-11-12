@@ -23,7 +23,7 @@ def check_dsrcs(dsrcs: list):
     limit = 100000  # we can run just some of 'em if we want to!
     i = 0
     for dsrc_id in dsrcs:
-        print(f'{dsrc_id=}')
+        print(f'Processing the data source {i}; {dsrc_id=}')
         i += 1
         if i > limit:
             break
