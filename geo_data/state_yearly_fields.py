@@ -37,9 +37,9 @@ FHL_BALANCE = 'FHL_balance'
 FNM_BALANCE = 'FNM_balance'
 GNM_BALANCE = 'GNM_balance'
 
-MILL_OF_US_DOLLARS = 'Millions of US $'
-DOLS_PER_HHOLD = '$ per household'
-PCT_OF_HHOLDS = '% of households'
+MILL_OF_US_DOLLARS = 'Millions of US dollars'
+DOLS_PER_HHOLD = 'US dollars per household'
+PCT_OF_HHOLDS = 'Percentage of households'
 
 """
 We may not need the fields data structure for this data, but I leave
