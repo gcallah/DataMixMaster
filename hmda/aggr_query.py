@@ -132,8 +132,8 @@ def fetch_geo_group_docs(sub_groups, code, proj_flds, naming_func):
     return aggr
 
 
-def fetch_aggr_data(flds: list, states: list = None, nation: bool = False,
-                    regions: list = None, divisions: list = None) -> list:
+def fetch_aggr_data(flds: list = [], states: list = [], nation: bool = False,
+                    regions: list = [], divisions: list = []) -> list:
     """
     Updating the aggregate format to match the form/field/data format of
     geo data
