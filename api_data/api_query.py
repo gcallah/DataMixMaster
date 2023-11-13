@@ -29,11 +29,15 @@ IS_SUBSET_MBR = 1  # marks API a member of an API subset
 def _get_filters(
     active_only: bool,
     subset_nm: str,
+    other_filts=None,
 ):
     """
     Assembles the filters for fetching APIs.
     """
-    filters = {}
+    if other_filts:
+        filters = other_filts
+    else:
+        filters = {}
     if active_only:
         filters[ACTIVE] = active_only
     if subset_nm:
@@ -85,6 +89,14 @@ def fetch_API_IDs():
                       proj=[API_ID], no_id=True)
 
 
+def select_APIs(filters, proj=[], active_only=True):
+    db_nm = dbc.setup_connection(dbc.API_DB)
+    print(f'{db_nm=}')
+    filters = _get_filters(active_only, None, other_filts=filters)
+    return dbc.select(db_nm, API_COLLECT, filters=filters,
+                      proj=proj, no_id=True)
+
+
 def create_api(api_flds):
     """
     Creates a new API doc in the db.
@@ -105,6 +117,12 @@ def create_api(api_flds):
     ret = dbc.insert_doc(db_nm, API_COLLECT, api_flds)
     print(f'In create_api: {ret=}')
     return ret
+
+
+def update_api(filters, update_dict):
+    db_nm = dbc.setup_connection(dbc.API_DB)
+    print(f'{db_nm=}, {filters=}, {update_dict=}')
+    dbc.update_doc(db_nm, API_COLLECT, filters, update_dict)
 
 
 def api_exists(api_id: str):

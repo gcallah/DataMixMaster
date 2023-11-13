@@ -2,6 +2,7 @@
 A utility to check the validity of our API collection.
 """
 import sys
+import time
 
 from common.api_consts import API_ID
 
@@ -24,6 +25,7 @@ def check_dsrcs(dsrcs: list):
     i = 0
     for dsrc_id in dsrcs:
         print(f'Processing the data source {i}; {dsrc_id=}')
+        time.sleep(2)  # to avoid get rate limited by sources
         i += 1
         if i > limit:
             break
