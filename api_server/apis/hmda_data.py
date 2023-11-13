@@ -13,6 +13,7 @@ import common.api_common as acmn
 
 import geo_data.geo_entities as gent
 
+from geo_data.region_consts import (REGION)
 import hmda.flds_interface as hmdaflds
 import hmda.state_query as sq
 import hmda.state_query_form as sqf
@@ -239,7 +240,7 @@ class HMDAAvgAggr(Resource):
 
         GEO_LEVELS = {
             agflds.CNTRY: [],
-            agflds.REGION: [],
+            REGION: [],
             agflds.DIVISION: [],
             agflds.STATE: [],
         }
@@ -249,7 +250,7 @@ class HMDAAvgAggr(Resource):
         if valid:
             aggrs = aq.fetch_aggr_data(flds=flds,
                                        nation=bool(GEO_LEVELS[agflds.CNTRY]),
-                                       regions=GEO_LEVELS[agflds.REGION],
+                                       regions=GEO_LEVELS[REGION],
                                        divisions=GEO_LEVELS[agflds.DIVISION],
                                        states=GEO_LEVELS[agflds.STATE])
             if aggrs is None:
