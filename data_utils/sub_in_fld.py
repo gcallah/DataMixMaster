@@ -1,5 +1,6 @@
 """
 Fix individual fields by replacing substrings of them.
+Too much like api_cleaner.py! Should be merged.
 This is a mostly hard-coded version of what one day should be a pretty generic
 script.
 """
