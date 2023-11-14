@@ -4,11 +4,6 @@ import hmda.flds_descrs as fldsd
 DATA = aq.AGGR_DATA
 
 
-def test_fetch_aggrs():
-    assert isinstance(aq.fetch_aggrs(states=aq.TEST_STATE,
-                      flds=aq.TEST_FLDS), list)
-
-
 def test_fetch_aggr_data():
     resp = aq.fetch_aggr_data(states=aq.TEST_STATE,
                           flds=aq.TEST_FLDS)

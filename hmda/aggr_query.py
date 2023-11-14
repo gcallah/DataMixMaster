@@ -1,5 +1,4 @@
 import data.db_connect as dbc
-from common.form_filler import (DISP_NAME)
 import geo_data.division_query as divq
 import geo_data.geo_entities as gutil
 import geo_data.region_query as regq
@@ -17,55 +16,103 @@ TEST_FLDS = [fldsd.ACTION, fldsd.PURCH_TYPE]
 
 TEST_AGGRS = [
     {
-        'year': '2018',
-        'state': 'NY',
-        'Action Taken: Loan originated': 5245,
-        'Action Taken: Application approved but not accepted': 6723,
-        'Action Taken: Application denied': 12478,
-        'Action Taken: Application withdrawn by applicant': 4345,
-        'Purchase Type: Not applicable': 4823,
-        'Purchase Type: Fannie Mae': 32299,
-        'Purchase Type: Ginnie Mae': 1749,
-        'Purchase Type: Freddie Mac': 1499,
-    },
-    {
-        'year': '2019',
-        'state': 'NY',
-        'Action Taken: Loan originated': 1723,
-        'Action Taken: Application approved but not accepted': 5923,
-        'Action Taken: Application denied': 5923,
-        'Action Taken: Application withdrawn by applicant': 8345,
-        'Purchase Type: Not applicable': 6345,
-        'Purchase Type: Fannie Mae': 7845,
-        'Purchase Type: Ginnie Mae': 7345,
-        'Purchase Type: Freddie Mac': 7230,
-    },
-    {
-        'year': '2018',
-        'state': 'TX',
-        'Action Taken: Loan originated': 3245,
-        'Action Taken: Application approved but not accepted': 8723,
-        'Action Taken: Application denied': 12499,
-        'Action Taken: Application withdrawn by applicant': 7345,
-        'Purchase Type: Not applicable': 9823,
-        'Purchase Type: Fannie Mae': 36299,
-        'Purchase Type: Ginnie Mae': 7749,
-        'Purchase Type: Freddie Mac': 2499,
-    },
-    {
-        'year': '2019',
-        'state': 'TX',
-        'Action Taken: Loan originated': 8723,
-        'Action Taken: Application approved but not accepted': 9923,
-        'Action Taken: Application denied': 9923,
-        'Action Taken: Application withdrawn by applicant': 3345,
-        'Purchase Type: Not applicable': 3345,
-        'Purchase Type: Fannie Mae': 99991,
-        'Purchase Type: Ginnie Mae': 2345,
-        'Purchase Type: Freddie Mac': 8230,
-    },
+      "name": "AK",
+      "code_type": "state",
+      "code": "AK",
+      "data": [
+        {
+          "activity_year": 2019,
+          "Loan Amount: Under $70,000":
+          ("[2158](None/HMDA/Raw/results?state_code=AK&activity_year=2019&lo"
+           "an_amount=0)"),
+          "Loan Amount: $150,000 - $300,000":
+          ("[14827](None/HMDA/Raw/results?state_code=AK&activity_year=2019&lo"
+           "an_amount=150000)"),
+          "Loan Amount: $300,000 - $726,000":
+          ("[10143](None/HMDA/Raw/results?state_code=AK&activity_year=2019&lo"
+           "an_amount=300000)"),
+          "Loan Amount: $70,000 - $150,000":
+          ("[3669](None/HMDA/Raw/results?state_code=AK&activity_year=2019&loa"
+           "n_amount=70000)"),
+          "Loan Amount: Over $726,000":
+          ("[171](None/HMDA/Raw/results?state_code=AK&activity_year=2019&loan"
+           "_amount=726000)"),
+        },
+        {
+          "activity_year": 2020,
+          "Loan Amount: Under $70,000":
+          ("[1704](None/HMDA/Raw/results?state_code=AK&activity_year=2020&loa"
+           "n_amount=0)"),
+          "Loan Amount: $150,000 - $300,000":
+          ("[24773](None/HMDA/Raw/results?state_code=AK&activity_year=2020&lo"
+           "an_amount=150000)"),
+          "Loan Amount: $300,000 - $726,000":
+          ("[19043](None/HMDA/Raw/results?state_code=AK&activity_year=2020&lo"
+           "an_amount=300000)"),
+          "Loan Amount: $70,000 - $150,000":
+          ("[5042](None/HMDA/Raw/results?state_code=AK&activity_year=2020&loa"
+           "n_amount=70000)"),
+          "Loan Amount: Over $726,000":
+          ("[348](None/HMDA/Raw/results?state_code=AK&activity_year=2020&loan"
+           "_amount=726000)"),
+        },
+        {
+          "activity_year": 2021,
+          "Loan Amount: Under $70,000":
+          ("[1510](None/HMDA/Raw/results?state_code=AK&activity_year=2021&loan"
+           "_amount=0)"),
+          "Loan Amount: $150,000 - $300,000":
+          ("[24790](None/HMDA/Raw/results?state_code=AK&activity_year=2021&lo"
+           "an_amount=150000)"),
+          "Loan Amount: $300,000 - $726,000":
+          ("[20735](None/HMDA/Raw/results?state_code=AK&activity_year=2021&lo"
+           "an_amount=300000)"),
+          "Loan Amount: $70,000 - $150,000":
+          ("[5195](None/HMDA/Raw/results?state_code=AK&activity_year=2021&loa"
+           "n_amount=70000)"),
+          "Loan Amount: Over $726,000":
+          ("[549](None/HMDA/Raw/results?state_code=AK&activity_year=2021&loa"
+           "n_amount=726000)"),
+        },
+        {
+          "activity_year": 2018,
+          "Loan Amount: Under $70,000":
+          ("[1888](None/HMDA/Raw/results?state_code=AK&activity_year=2018&lo"
+           "an_amount=0)"),
+          "Loan Amount: $150,000 - $300,000":
+          ("[13069](None/HMDA/Raw/results?state_code=AK&activity_year=2018&lo"
+           "an_amount=150000)"),
+          "Loan Amount: $300,000 - $726,000":
+          ("[7755](None/HMDA/Raw/results?state_code=AK&activity_year=2018&lo"
+           "an_amount=300000)"),
+          "Loan Amount: $70,000 - $150,000":
+          ("[3893](None/HMDA/Raw/results?state_code=AK&activity_year=2018&lo"
+           "an_amount=70000)"),
+          "Loan Amount: Over $726,000":
+          ("[166](None/HMDA/Raw/results?state_code=AK&activity_year=2018&lo"
+           "an_amount=726000)"),
+        },
+        {
+          "activity_year": 2022,
+          "Loan Amount: Under $70,000":
+          ("[1637](None/HMDA/Raw/results?state_code=AK&activity_year=2022&lo"
+           "an_amount=0)"),
+          "Loan Amount: $150,000 - $300,000":
+          ("[10743](None/HMDA/Raw/results?state_code=AK&activity_year=2022&lo"
+           "an_amount=150000)"),
+          "Loan Amount: $300,000 - $726,000":
+          ("[12691](None/HMDA/Raw/results?state_code=AK&activity_year=2022&lo"
+           "an_amount=300000)"),
+          "Loan Amount: $70,000 - $150,000":
+          ("[3216](None/HMDA/Raw/results?state_code=AK&activity_year=2022&lo"
+           "an_amount=70000)"),
+          "Loan Amount: Over $726,000":
+          ("[499](None/HMDA/Raw/results?state_code=AK&activity_year=2022&lo"
+           "an_amount=726000)"),
+        }
+        ]
+    }
 ]
-
 
 EXCLUDE_FLDS = [fldsd.STATE, fldsd.YEAR, fldsd.CENSUS_TRACT]
 
@@ -175,83 +222,6 @@ def fetch_aggr_data(flds: list = [], states: list = [], nation: bool = False,
 
     aggregates = nat_aggr + reg_aggr + div_aggr + state_aggr
     return aggregates
-
-
-def get_geo_group_docs(group, group_code, proj_flds):
-    group_docs = []
-    if (group in ['True', 'true', True]):
-        group_filter = dbc.create_exists_filter(group_code,
-                                                predicate=group)
-        group_docs = dbc.select(db_nm=dbc.HMDA_DB,
-                                collect_nm=AGGR_COLLECTION,
-                                filters=group_filter,
-                                proj=proj_flds, no_id=True)
-    return group_docs
-
-
-def fetch_aggrs(flds: list, states: list = None, nation: bool = False,
-                region: bool = False, division: bool = False) -> list:
-    """
-    More geo specs coming!
-    """
-    dbc.connectDB()
-    proj_flds = []
-    docs = []
-    states_docs = []
-
-    if (len(flds) > 0):
-        proj_flds = [fldsd.STATE,
-                     fldsd.YEAR,
-                     fldsd.COUNTRY,
-                     agf.DIV_CODE,
-                     REGION_CODE]
-        for field in flds:
-            proj_flds.extend(fldsi.get_all_col_hdr(field))
-
-    if (states is not None and len(states) > 0):
-        states_filter = dbc.create_in_filter(fldsd.STATE, states)
-        states_docs = dbc.select(db_nm=dbc.HMDA_DB, collect_nm=AGGR_COLLECTION,
-                                 filters=states_filter,
-                                 proj=proj_flds, no_id=True)
-
-    # NOTE: Nation search must be done seperately in order to control the
-    # order in which values are returned
-
-    national_docs = get_geo_group_docs(nation, fldsd.COUNTRY, proj_flds)
-
-    division_docs = get_geo_group_docs(division, agf.DIV_CODE, proj_flds)
-    for doc in division_docs:
-        curr_code = doc[agf.DIV_CODE]
-        curr_code = divq.get_choices()[curr_code]
-        doc[agf.DIV_CODE] = curr_code + " " + agf.DIV_DISP
-
-    region_docs = get_geo_group_docs(region, REGION_CODE, proj_flds)
-    for doc in region_docs:
-        curr_code = doc[REGION_CODE]
-        curr_code = regq.get_choices()[curr_code]
-        doc[REGION_CODE] = curr_code + " " + agf.REG_DISP
-
-    docs = national_docs + region_docs + division_docs + states_docs
-
-    # This is a kludgy fix to replace non bucketed aggregates with their
-    # display name, instead of their actual key name in the database.
-    # This is due to a discrepency in how we generate names for the bucketed
-    # values. May need to update naming conventions for aggregates
-    for doc in docs:
-        fields_to_update = []
-
-        for field in doc:
-            if ((field in fldsd.HMDA_FIELDS) and (field != fldsd.YEAR) and
-               (field != fldsd.STATE)):
-                fields_to_update.append(field)
-
-        for field in fields_to_update:
-            val = doc[field]
-            key = fldsd.HMDA_FIELDS[field][DISP_NAME]
-            doc.pop(field)
-            doc[key] = val
-
-    return docs
 
 
 def main():

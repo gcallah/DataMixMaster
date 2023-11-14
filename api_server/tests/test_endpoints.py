@@ -382,9 +382,9 @@ def test_get_hmda_aggr_form(mock_get_form):
     assert resp.status_code == OK
 
 
-@patch('hmda.aggr_query.fetch_aggrs', return_value=TEST_AGGRS)
-def test_get_hmda_aggr_list(mock_fetch_aggrs):
-    url = f'{ep.HMDA_AGGR_LIST_W_NS}?fields=loan_amount&nation=No'
+@patch('hmda.aggr_query.fetch_aggr_data', return_value=TEST_AGGRS)
+def test_get_hmda_aggr_map(mock_fetch_aggrs):
+    url = f'{ep.HMDA_AGGR_MAP_W_NS}?fields=loan_amount'
     url += f'&states=AK&'
     url += add_access_token()
     resp = TEST_CLIENT.get(url)
