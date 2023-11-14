@@ -42,7 +42,7 @@ def test_is_aggr_fld_type():
 
 
 def test_is_aggr_fld_type_false():
-    assert fldsi.is_aggr_fld_type(TEST_RAW_FLD) is False
+    assert fldsi.is_aggr_fld_type(fldsi.get_full_fld(TEST_RAW_FLD)) is False
 
 
 def test_get_raw_flds():
