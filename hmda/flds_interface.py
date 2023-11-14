@@ -16,14 +16,11 @@ def get_all_flds():
 
 
 def get_full_fld(fld):
-    return get_all_flds()[fld]
+    return get_all_flds().get(fld, None)
 
 
 def get_collec_type(full_fld):
-    if COLLEC_TYPE in full_fld:
-        return full_fld[COLLEC_TYPE]
-    else:
-        return False
+    return full_fld.get(COLLEC_TYPE, False)
 
 
 def get_sub_fld(fld, sub_fld):
@@ -186,6 +183,20 @@ def get_all_db_name(fld_nm):
 
 def get_col_hdr_from_db_nm(name):
     return DB_NM_COL_HDR_LOOKUP.get(name, name)
+
+
+def is_valid_fld(fld_nm):
+    if fld_nm in get_all_flds():
+        return True
+    else:
+        return False
+
+
+def is_valid_flds(fld_nms):
+    for fld in fld_nms:
+        if not is_valid_fld(fld):
+            return False
+    return True
 
 
 fill_rev_lookups()

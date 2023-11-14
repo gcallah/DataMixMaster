@@ -14,7 +14,7 @@ import common.api_common as acmn
 import geo_data.geo_entities as gent
 
 from geo_data.region_consts import (REGION)
-import hmda.flds_interface as hmdaflds
+import hmda.flds_interface as fldsi
 import hmda.state_query as sq
 import hmda.state_query_form as sqf
 import hmda.aggr_query as aq
@@ -138,7 +138,10 @@ class HMDAAggrMap(Resource):
         split_list(args, aqf.REGIONAL)
         split_list(args, aqf.DIVISIONAL)
         args = access_control(args)
-        aggrs = aq.fetch_aggr_data(args.get(aqf.FIELDS, []),
+        fields = args.get(aqf.FIELDS, [])
+        if not fldsi.is_valid_flds(fields):
+            raise wz.BadRequest(f'Bad field param: {fields}')
+        aggrs = aq.fetch_aggr_data(flds=fields,
                                    nation=args.get(aqf.NATIONAL, False),
                                    regions=args.get(aqf.REGIONAL, []),
                                    divisions=args.get(aqf.DIVISIONAL, []),
@@ -163,7 +166,7 @@ class HMDAFields(Resource):
         """
         Returns HMDA fields.
         """
-        return {HMDA_FIELDS: hmdaflds.get_raw_flds()}
+        return {HMDA_FIELDS: fldsi.get_raw_flds()}
 
 
 HMDA_STATE_FORM = 'HMDA state form'
