@@ -53,4 +53,4 @@
 {"_id":{"$oid":"6525bea90ce062449a1eec9d"},"email":"natewag1234@gmail.com","logins":["2023/10/10"]}
 {"_id":{"$oid":"652d99420ce062449a473127"},"email":"david@rocketpoweredmilktruck.com","logins":["2023/10/16","2023/10/22","2023/10/22","2023/10/23","2023/10/23","2023/10/24"]}
 {"_id":{"$oid":"6544eb1611e8099694d07269"},"email":"mike.vandervliet@gfs.com","logins":["2023/11/03"]}
-{"_id":{"$oid":"6544f06c11e8099694d15fce"},"email":"byronmackley@gmail.com","logins":["2023/11/03","2023/11/09"]}
+{"_id":{"$oid":"6544f06c11e8099694d15fce"},"email":"byronmackley@gmail.com","logins":["2023/11/03","2023/11/09","2023/11/14"]}
