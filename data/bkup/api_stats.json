@@ -813,3 +813,6 @@
 {"_id":{"$oid":"65526b62343229ad5770c182"},"API_ID":"A006RL1Q225SBEA","fetches":1,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"65526b62343229ad5770c183"},"API_ID":"A007RL1Q225SBEA","fetches":1,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"65527e723007552efe6f4afd"},"API_ID":"LVAIRLTLT01STM","fetches":1,"errors":0,"consec_errors":0}
+{"_id":{"$oid":"65530655b97887039712371c"},"API_ID":"COLIRLTLT01STM","fetches":1,"errors":0,"consec_errors":0}
+{"_id":{"$oid":"65530883e6d8e959f332568b"},"API_ID":"LTUIRLTLT01STM","fetches":2,"errors":0,"consec_errors":0}
+{"_id":{"$oid":"655309abe6d8e959f332568d"},"API_ID":"YEM.IS.AIR.GOOD.MT.K1","fetches":1,"errors":0,"consec_errors":0}

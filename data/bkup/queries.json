@@ -1398,3 +1398,6 @@
 {"_id":{"$oid":"65525d24363c0c6d729dc4b7"},"query":{"api_ids":"GPDIC1,62","freq":"1Q","missing-data":"REMOVE"},"date":"2023-11-13"}
 {"_id":{"$oid":"65526b4f343229ad5770c17d"},"query":{"api_ids":"GPDIC1,A011RL1Q225SBEA,A009RL1Q225SBEA,A008RL1Q225SBEA,Y001RL1Q225SBEA,Y033RL1Q225SBEA,A006RL1Q225SBEA,A007RL1Q225SBEA","freq":"1Q","missing-data":"REMOVE"},"date":"2023-11-13"}
 {"_id":{"$oid":"65527e5e3007552efe6f4afc"},"query":{"api_ids":"LVAIRLTLT01STM","freq":"1M","missing-data":"REMOVE"},"date":"2023-11-13"}
+{"_id":{"$oid":"65530654b97887039712371b"},"query":{"api_ids":"COLIRLTLT01STM","freq":"1M","missing-data":"REMOVE"},"date":"2023-11-14"}
+{"_id":{"$oid":"6553086ee6d8e959f332568a"},"query":{"api_ids":"LTUIRLTLT01STM","freq":"1M","missing-data":"REMOVE"},"date":"2023-11-14"}
+{"_id":{"$oid":"655309abe6d8e959f332568c"},"query":{"api_ids":"LTUIRLTLT01STM,YEM.IS.AIR.GOOD.MT.K1","freq":"1M","missing-data":"REMOVE"},"date":"2023-11-14"}
