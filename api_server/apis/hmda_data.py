@@ -108,13 +108,14 @@ class HMDAAggrMap(Resource):
         split_list(args, aqf.DIVISIONAL)
         args = access_control(args)
         fields = args.get(aqf.FIELDS, [])
-        if not fldsi.is_valid_flds(fields):
-            raise wz.BadRequest(f'Bad field param: {fields}')
-        aggrs = aq.fetch_aggr_data(flds=fields,
-                                   nation=args.get(aqf.NATIONAL, False),
-                                   regions=args.get(aqf.REGIONAL, []),
-                                   divisions=args.get(aqf.DIVISIONAL, []),
-                                   states=args.get(aqf.STATES, []))
+        try:
+            aggrs = aq.fetch_aggr_data(flds=fields,
+                                       nation=args.get(aqf.NATIONAL, False),
+                                       regions=args.get(aqf.REGIONAL, []),
+                                       divisions=args.get(aqf.DIVISIONAL, []),
+                                       states=args.get(aqf.STATES, []))
+        except ValueError as e:
+            raise wz.BadRequest(f'Bad param: {str(e)}')
         aggrs = aq.update_to_md(aggrs, request.headers.get(REQ_ORIGIN))
 
         if aggrs is None:

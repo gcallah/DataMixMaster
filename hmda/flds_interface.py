@@ -195,7 +195,7 @@ def is_valid_fld(fld_nm):
 def is_valid_flds(fld_nms):
     for fld in fld_nms:
         if not is_valid_fld(fld):
-            return False
+            raise ValueError(f'Invalid field: {fld}')
     return True
 
 

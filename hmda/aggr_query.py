@@ -189,6 +189,8 @@ def fetch_aggr_data(flds: list = [], states: list = [], nation: bool = False,
 
     temp_def = 'default'
 
+    fldsi.is_valid_flds(flds)
+
     if temp_def in regions:
         regions.remove(temp_def)
     if temp_def in divisions:
