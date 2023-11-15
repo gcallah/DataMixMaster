@@ -1,8 +1,9 @@
 import data.db_connect as dbc
 import geo_data.division_query as divq
-import geo_data.geo_entities as gutil
+import geo_data.geo_entities as gent
 import geo_data.region_query as regq
 from geo_data.region_consts import REGION_CODE
+
 
 import hmda.flds_descrs as fldsd
 import hmda.flds_interface as fldsi
@@ -173,7 +174,7 @@ def fetch_geo_group_docs(sub_groups, code, proj_flds, naming_func):
                 col_hdr = flds_to_update[fld]
                 year[col_hdr] = year[fld]
                 year.pop(fld)
-        aggr.append({AGGR_NM: name, GEO_LEVEL: gutil.get_lvl_from_code(code),
+        aggr.append({AGGR_NM: name, GEO_LEVEL: gent.get_lvl_from_code(code),
                      CODE: sub_group, AGGR_DATA: docs})
 
     return aggr
@@ -189,7 +190,21 @@ def fetch_aggr_data(flds: list = [], states: list = [], nation: bool = False,
 
     temp_def = 'default'
 
-    fldsi.is_valid_flds(flds)
+    for fld in flds:
+        if not fldsi.is_valid_fld(fld):
+            raise ValueError(f'Invalid field: {fld}')
+
+    for reg in regions:
+        if not gent.is_valid_region(reg):
+            raise ValueError(f'Invalid region: {reg}')
+
+    for div in divisions:
+        if not gent.is_valid_division(div):
+            raise ValueError(f'Invalid division: {div}')
+
+    for st in states:
+        if not gent.is_valid_state(st):
+            raise ValueError(f'Invalid state: {st}')
 
     if temp_def in regions:
         regions.remove(temp_def)

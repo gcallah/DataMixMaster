@@ -192,13 +192,6 @@ def is_valid_fld(fld_nm):
         return False
 
 
-def is_valid_flds(fld_nms):
-    for fld in fld_nms:
-        if not is_valid_fld(fld):
-            raise ValueError(f'Invalid field: {fld}')
-    return True
-
-
 fill_rev_lookups()
 
 
