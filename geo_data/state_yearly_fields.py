@@ -36,6 +36,13 @@ STUDENT_LOAN_SECUR = 'student_loan_secur'
 FHL_BALANCE = 'FHL_balance'
 FNM_BALANCE = 'FNM_balance'
 GNM_BALANCE = 'GNM_balance'
+FHL_RES_BALANCE = 'FHL_res_balance'
+FNM_RES_BALANCE = 'FNM_res_balance'
+GNM_RES_BALANCE = 'GNM_res_balance'
+FHL_MULTI_BALANCE = 'FHL_multi_balance'
+FNM_MULTI_BALANCE = 'FNM_multi_balance'
+GNM_MULTI_BALANCE = 'GNM_multi_balance'
+
 
 MILL_OF_US_DOLLARS = 'Millions of US dollars'
 DOLS_PER_HHOLD = 'US dollars per household'

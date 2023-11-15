@@ -1,9 +1,9 @@
-import csv
-
 import data.db_connect as dbc
 
 from common.api_consts import STATE_CODE
 from common.fields import YEAR
+
+from data_utils.dcommon import extract_csv
 
 from geo_data.state_query import (
     get_code_from_nm,
@@ -30,17 +30,6 @@ AGENCY_POS = {
 }
 
 db_nm = dbc.setup_connection(STATE_DB)
-
-
-def extract(fl_nm: str) -> list:
-    data = []
-    row_num = 0
-    with open(fl_nm, 'r') as file:
-        for row in csv.reader(file):
-            if row_num >= FIRST_DATA_ROW:
-                data.append(row)
-            row_num += 1
-    return data
 
 
 def fix_balance(balance: str) -> int:
@@ -90,7 +79,7 @@ def create_updates(doc):
             data_col = col_nm
             break
     if data_col:
-        return { data_col: doc[data_col] }
+        return {data_col: doc[data_col]}
     else:
         raise Exception('No data col found')
 
@@ -100,13 +89,14 @@ def load(data):
     for doc in data:
         filters = create_filters(doc)
         updates = create_updates(doc)
-        print(f'Going to upsert {doc} into {db_nm};{STATE_YR_COLLECT} using {filters=} and {updates=}')
+        print(f'Going to upsert {doc} into {db_nm}.{STATE_YR_COLLECT} '
+              + f'using {filters=} and {updates=}')
         ret = dbc.upsert_doc(db_nm, STATE_YR_COLLECT, filters, updates)
         print(f'{ret=}')
 
 
 def main():
-    data = extract(csv_file)
+    data = extract_csv(csv_file, FIRST_DATA_ROW)
     data = transform(data)
     if load(data) == SUCCESS:
         print('Data loaded successfully.')

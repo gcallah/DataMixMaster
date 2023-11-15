@@ -83,6 +83,8 @@ ADD_COLS = 'add_cols'
 
 TEST_COL_NM = prsp.TEST_COL_NM
 
+DEC_PLACES = 3
+
 
 def str_to_num(val):
     ret = None
@@ -91,7 +93,7 @@ def str_to_num(val):
             ret = int(val)
         except Exception:
             try:
-                ret = float(val)
+                ret = round(float(val), DEC_PLACES)
             except Exception:
                 pass
     return ret
@@ -112,7 +114,7 @@ def fmt_val_for_json(val):
             ret = None
             converted = True
         elif isinstance(val, np.float64):
-            ret = float(val)
+            ret = round(float(val), DEC_PLACES)
             converted = True
     if not converted:
         ret = str(val)

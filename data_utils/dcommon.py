@@ -1,6 +1,8 @@
 """
 Shared functions for python data utils.
 """
+import csv
+
 from common.constants import (
     ERROR,
     SUCCESS,
@@ -9,10 +11,35 @@ from common.constants import (
 import data.db_connect as dbc
 
 
-def transform(data, tfunc):
+def print_data(data: list):
     for rec in data:
-        tfunc(rec)
+        print(rec)
+
+
+def fix_int_col(val: str) -> int:
+    fixed_val = val.strip()
+    fixed_val = fixed_val.replace(',', '')
+    return int(fixed_val)
+
+
+def extract_csv(fl_nm: str, first_data_row: int) -> list:
+    data = []
+    row_num = 0
+    with open(fl_nm, 'r') as file:
+        for row in csv.reader(file):
+            if row_num >= first_data_row:
+                data.append(row)
+            row_num += 1
     return data
+
+
+def transform(data, tfunc) -> list:
+    tdata = []
+    for rec in data:
+        trec = tfunc(rec)
+        if trec:
+            tdata.append(tfunc(rec))
+    return tdata
 
 
 def load(recs: list, fltr_func, update_func, db, collect) -> int:
