@@ -2,6 +2,7 @@ import data.db_connect as dbc
 import geo_data.division_query as divq
 import geo_data.geo_entities as gent
 import geo_data.region_query as regq
+import geo_data.state_query as stq
 from geo_data.region_consts import REGION_CODE
 
 
@@ -190,15 +191,15 @@ def validate_params(flds: list, states: list, nation: bool, regions: list,
             raise ValueError(f'Invalid field: {fld}')
 
     for reg in regions:
-        if not gent.is_valid_region(reg):
+        if not regq.is_valid(reg):
             raise ValueError(f'Invalid region: {reg}')
 
     for div in divisions:
-        if not gent.is_valid_division(div):
+        if not divq.is_valid(div):
             raise ValueError(f'Invalid division: {div}')
 
     for st in states:
-        if not gent.is_valid_state(st):
+        if not stq.is_valid(st):
             raise ValueError(f'Invalid state: {st}')
 
     return True

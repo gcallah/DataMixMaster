@@ -25,6 +25,11 @@ div_list = None
 div_dict = None
 
 
+def is_valid(code):
+    divisions = fetch_dict()
+    return code in divisions
+
+
 def fetch_list():
     global div_list
     if not div_list:

@@ -4,16 +4,18 @@ from unittest.mock import patch
 
 DATA = aq.AGGR_DATA
 
-@patch('geo_data.geo_entities.is_valid_state', return_value=True)
+
+@patch('geo_data.state_query.is_valid', return_value=True)
 def test_fetch_aggr_data(mock_is_valid_state):
     resp = aq.fetch_aggr_data(states=aq.TEST_STATE,
-                          flds=aq.TEST_FLDS)
+                              flds=aq.TEST_FLDS)
     assert isinstance(resp, list)
 
-@patch('geo_data.geo_entities.is_valid_state', return_value=True)
+
+@patch('geo_data.state_query.is_valid', return_value=True)
 def test_fetch_avg_aggr_data(mock_is_valid_state):
     resp = aq.fetch_aggr_data(states=aq.TEST_STATE,
-                          flds=[fldsd.TEST_AGGR_FLD])
+                              flds=[fldsd.TEST_AGGR_FLD])
     assert isinstance(resp, list)
     for year in resp[0][DATA]:
         assert year.get(fldsd.TEST_AGGR_FLD, None) is not None
