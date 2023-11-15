@@ -180,16 +180,11 @@ def fetch_geo_group_docs(sub_groups, code, proj_flds, naming_func):
     return aggr
 
 
-def fetch_aggr_data(flds: list = [], states: list = [], nation: bool = False,
-                    regions: list = [], divisions: list = []) -> list:
+def validate_params(flds: list, states: list, nation: bool, regions: list,
+                    divisions: list) -> bool:
     """
-    Updating the aggregate format to match the form/field/data format of
-    geo data
+    Validates the parameters for fetch_aggr_data
     """
-    dbc.connectDB()
-
-    temp_def = 'default'
-
     for fld in flds:
         if not fldsi.is_valid_fld(fld):
             raise ValueError(f'Invalid field: {fld}')
@@ -206,6 +201,53 @@ def fetch_aggr_data(flds: list = [], states: list = [], nation: bool = False,
         if not gent.is_valid_state(st):
             raise ValueError(f'Invalid state: {st}')
 
+    return True
+
+
+def fetch_docs(proj_flds: list, states: list, nations: list, regions: list,
+               divisions: list) -> list:
+    """
+    Fetches the individual aggregate docs and combines them into a list
+    """
+    nat_aggr = fetch_geo_group_docs(nations,
+                                    fldsd.COUNTRY,
+                                    proj_flds,
+                                    lambda x: agf.US)
+
+    reg_aggr = fetch_geo_group_docs(regions,
+                                    REGION_CODE,
+                                    proj_flds,
+                                    lambda reg: (regq.get_choices()[reg] +
+                                                 ' ' + agf.REG_DISP))
+
+    div_aggr = fetch_geo_group_docs(divisions,
+                                    agf.DIV_CODE,
+                                    proj_flds,
+                                    lambda div: (divq.get_choices()[div] +
+                                                 ' ' + agf.DIV_DISP))
+    state_aggr = fetch_geo_group_docs(states,
+                                      fldsd.STATE,
+                                      proj_flds,
+                                      lambda st: st)
+
+    aggregates = nat_aggr + reg_aggr + div_aggr + state_aggr
+
+    return aggregates
+
+
+def fetch_aggr_data(flds: list = [], states: list = [], nation: bool = False,
+                    regions: list = [], divisions: list = []) -> list:
+    """
+    Updating the aggregate format to match the form/field/data format of
+    geo data
+    """
+    dbc.connectDB()
+
+    temp_def = 'default'
+
+    validate_params(flds=flds, states=states, nation=nation, regions=regions,
+                    divisions=divisions)
+
     if temp_def in regions:
         regions.remove(temp_def)
     if temp_def in divisions:
@@ -217,27 +259,12 @@ def fetch_aggr_data(flds: list = [], states: list = [], nation: bool = False,
     for field in flds:
         proj_flds.extend(fldsi.get_all_db_name(field))
 
-    def state_naming(st): return st
-    state_aggr = fetch_geo_group_docs(states, fldsd.STATE,
-                                      proj_flds, state_naming)
-
     nations = []
     if nation in [True, 'true']:
         nations = [agf.US]
 
-    def nat_naming(x): return agf.US
-    nat_aggr = fetch_geo_group_docs(nations, fldsd.COUNTRY, proj_flds,
-                                    nat_naming)
+    aggregates = fetch_docs(proj_flds, states, nations, regions, divisions)
 
-    def reg_naming(reg): return regq.get_choices()[reg] + ' ' + agf.REG_DISP
-    reg_aggr = fetch_geo_group_docs(regions, REGION_CODE,
-                                    proj_flds, reg_naming)
-
-    def div_naming(div): return divq.get_choices()[div] + ' ' + agf.DIV_DISP
-    div_aggr = fetch_geo_group_docs(divisions, agf.DIV_CODE,
-                                    proj_flds, div_naming)
-
-    aggregates = nat_aggr + reg_aggr + div_aggr + state_aggr
     return aggregates
 
 
