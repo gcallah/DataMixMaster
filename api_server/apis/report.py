@@ -140,14 +140,14 @@ class CreateReport(Resource):
             args = acmn.get_args_from_req(request)
             qrys.add_query(args)
             (dsrc_ids, title, mdata, data_fmt, freq) = validate_input(args)
-            dset = crpt.create_report(dsrc_ids,
-                                      title,
-                                      mdata,
-                                      data_fmt,
-                                      freq,
-                                      args)
-            resp = make_response(dset)
-            return RESPONSES[data_fmt](resp, dset)
+            rpt = crpt.create_report(dsrc_ids,
+                                     title,
+                                     mdata,
+                                     data_fmt,
+                                     freq,
+                                     args)
+            resp = make_response(rpt)
+            return RESPONSES[data_fmt](resp, rpt)
         except Exception as e:  # probably external API down or somefin'
             raise wz.ServiceUnavailable('This data is '
                                         + 'temporarily unavailable: '

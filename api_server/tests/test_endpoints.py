@@ -610,16 +610,15 @@ def test_get_api_info_no_such_api(mock_get_data_source_json):
     assert resp.status_code == NOT_FOUND
 
 
-def test_get_api_by_id():
+@patch('report.create_report.fetch_data',
+       return_value=TEST_DS1, autospec=True)
+def test_get_api_by_id(mock_create_report):
     """
     Test that we can fetch from a single api from GET /fetch_data
     We are getting rate throttled sometimes, so:
     """
-    if is_cicd_env():
-        assert True
-    else:
-        resp = TEST_CLIENT.get(f'{ep.CREATE_RPT_W_NS}?{API_IDS}={KOUKOU_API}')
-        assert resp.status_code == OK
+    resp = TEST_CLIENT.get(f'{ep.CREATE_RPT_W_NS}?{API_IDS}={KOUKOU_API}')
+    assert resp.status_code == OK
 
 
 def test_get_date_range():
