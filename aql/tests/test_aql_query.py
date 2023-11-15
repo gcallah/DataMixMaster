@@ -1,4 +1,6 @@
 
+from unittest.mock import patch
+
 import pytest
 
 import report.data_set as ds
@@ -24,7 +26,9 @@ def test_source_id_exec_good_id():
     assert isinstance(src_id.exec(), ds.DataSet)
 
 
-def test_source_id_exec_bad_id():
+@patch('datasource.api_query.get_data_source', return_value=None,
+       autospec=True)
+def test_source_id_exec_bad_id(mock_get_data_source):
     src_id = aqry.SourceID('Surely this is a bad ID')
     with pytest.raises(NotImplementedError):
         src_id.exec()
