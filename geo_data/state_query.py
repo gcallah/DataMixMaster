@@ -43,6 +43,11 @@ state_dict = None
 choices = None
 
 
+def is_valid(code):
+    states = fetch_dict()
+    return code in states
+
+
 def fetch_list():
     """
     Fetch all states: returns a list.

@@ -1,16 +1,16 @@
 alembic
-python-dateutil
-# python-dotenv
-markupsafe==2.0.1
+certifi
 flask==1.1.4
 flask-cors
 flask-restx
-requests
-pandas
-pyyaml
-propargs
 lxml
-stripe
+markupsafe==2.0.1
+pandas
+propargs
+python-dateutil
+pyyaml
 pymongo[srv]
-validators
+requests
 sendgrid
+stripe
+validators

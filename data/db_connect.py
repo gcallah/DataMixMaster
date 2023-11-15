@@ -4,6 +4,8 @@ This is the interface to our database, whatever our database may be.
 import os
 import json
 
+import certifi
+
 import pymongo as pm
 from pymongo.server_api import ServerApi
 
@@ -151,6 +153,7 @@ def connectDB():
             client = pm.MongoClient(f"{cloud_mdb}://{user_nm}:{passwd}@"
                                     + f"{cloud_svc}/{API_DB}?"
                                     + "retryWrites=true&w=majority",
+                                    tlsCAFile=certifi.where(),
                                     **settings)
     return client
 
