@@ -38,6 +38,7 @@ from geo_data.state_yearly_fields import (
     FHL_MULTI_BALANCE,
     FNM_MULTI_BALANCE,
     GNM_MULTI_BALANCE,
+    MILL_OF_US_DOLLARS,
 )
 
 DEBT_TO_SECUR_MAP = {
@@ -135,6 +136,12 @@ def fetch_by_key(state_code, year):
     return states.get((state_code, year))
 
 
+def div_fields(flds, rpt, divisor):
+    for fld in flds:
+        rpt[fld] = rpt[fld] // divisor
+    return rpt
+
+
 def get_secur_amt(fld_val, fld_nm):
     if fld_nm in SECUR_PCTS:
         return fld_val * SECUR_PCTS[fld_nm]
@@ -210,6 +217,22 @@ def state_deliq_rpt(state_code, year):
                                        get_deliq_flds(), secur=False))
 
 
+def state_Xbalance_rpt(flds, state_code, year, div_by_million=True):
+    """
+    Customer wants amount divided by one million.
+    We leave the option of getting it raw with `div_by_million`.
+    """
+    rpt = init_rpt_rec(RECURSION, MILL_OF_US_DOLLARS)
+    state_yr = fetch_by_key(state_code, year)
+    if not state_yr:
+        return None
+    else:
+        data = create_rpt_rec(state_yr, flds, secur=False)
+        if div_by_million:
+            data = div_fields(flds, data, 1000000)
+        return add_data(rpt, data)
+
+
 STATE_BALANCE_RPT_FLDS = [FHL_BALANCE, FNM_BALANCE, GNM_BALANCE, ]
 
 
@@ -217,26 +240,59 @@ def get_balance_flds():
     return STATE_BALANCE_RPT_FLDS
 
 
-def div_bals(rpt, divisor):
-    for fld in get_balance_flds():
-        rpt[fld] = rpt[fld] // divisor
-    return rpt
-
-
 def state_balance_rpt(state_code, year, div_by_million=True):
     """
     Customer wants amount divided by one million.
     We leave the option of getting it raw with `div_by_million`.
     """
-    rpt = init_rpt_rec(RECURSION, 'Millions of US dollars')
-    state_yr = fetch_by_key(state_code, year)
-    if not state_yr:
-        return None
-    else:
-        data = create_rpt_rec(state_yr, get_balance_flds(), secur=False)
-        if div_by_million:
-            data = div_bals(data, 1000000)
-        return add_data(rpt, data)
+    return state_Xbalance_rpt(get_balance_flds(),
+                              state_code,
+                              year,
+                              div_by_million=div_by_million)
+
+
+STATE_RES_BALANCE_RPT_FLDS = [
+    FHL_RES_BALANCE,
+    FNM_RES_BALANCE,
+    GNM_RES_BALANCE,
+]
+
+
+def get_res_balance_flds():
+    return STATE_RES_BALANCE_RPT_FLDS
+
+
+def state_res_balance_rpt(state_code, year, div_by_million=True):
+    """
+    Customer wants amount divided by one million.
+    We leave the option of getting it raw with `div_by_million`.
+    """
+    return state_Xbalance_rpt(get_res_balance_flds(),
+                              state_code,
+                              year,
+                              div_by_million=div_by_million)
+
+
+STATE_MULTI_BALANCE_RPT_FLDS = [
+    FHL_MULTI_BALANCE,
+    FNM_MULTI_BALANCE,
+    GNM_MULTI_BALANCE,
+]
+
+
+def get_multi_balance_flds():
+    return STATE_MULTI_BALANCE_RPT_FLDS
+
+
+def state_multi_balance_rpt(state_code, year, div_by_million=True):
+    """
+    Customer wants amount divided by one million.
+    We leave the option of getting it raw with `div_by_million`.
+    """
+    return state_Xbalance_rpt(get_multi_balance_flds(),
+                              state_code,
+                              year,
+                              div_by_million=div_by_million)
 
 
 def state_yearly_rpt(state_code, flds, secur=True, key_fld=None):
@@ -292,8 +348,10 @@ def main():
     # print(fetch_by_state('AK'))
     # print(state_debt_rpt('AK', '2021'))
     # print(state_yearly_debt_rpt('AK'))
-    print(state_yearly_deliq_rpt('AK'))
-    # print(state_balance_rpt('AK', '2021'))
+    # print(state_yearly_deliq_rpt('AK'))
+    print(state_balance_rpt('AK', '2023'))
+    print(state_res_balance_rpt('AK', '2023'))
+    print(state_multi_balance_rpt('AK', '2023'))
 
 
 if __name__ == '__main__':

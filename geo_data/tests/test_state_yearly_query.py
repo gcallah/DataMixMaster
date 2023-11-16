@@ -100,6 +100,26 @@ def test_state_balance_rpt(temp_state_yr):
         assert isinstance(state_rpt[DATA][fld], int)
 
 
+def test_state_res_balance_rpt_bad_key(temp_state_yr):
+    assert syqry.state_res_balance_rpt('Bad state', '1054') is None
+
+
+def test_state_res_balance_rpt(temp_state_yr):
+    state_rpt = syqry.state_res_balance_rpt(TEST_CODE, TEST_YEAR)
+    for fld in syqry.get_res_balance_flds():
+        assert isinstance(state_rpt[DATA][fld], int)
+
+
+def test_state_multi_balance_rpt_bad_key(temp_state_yr):
+    assert syqry.state_multi_balance_rpt('Bad state', '1054') is None
+
+
+def test_state_multi_balance_rpt(temp_state_yr):
+    state_rpt = syqry.state_multi_balance_rpt(TEST_CODE, TEST_YEAR)
+    for fld in syqry.get_multi_balance_flds():
+        assert isinstance(state_rpt[DATA][fld], int)
+
+
 def test_state_yearly_debt_rpt_bad_state(temp_state_yr):
     state_rpt = syqry.state_yearly_debt_rpt('Bad state')
     assert state_rpt is None
