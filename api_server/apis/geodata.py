@@ -84,8 +84,8 @@ from api_server.consts import (
 
 MBS = 'Mortgage Backed Securities'
 UNPAID = 'Unpaid Principal Balance'
-DEBT_TITLE = f'Debt per Household'
-DELIQ_TITLE = f'Delinquency per Household'
+DEBT_TITLE = 'Debt per Household'
+DELIQ_TITLE = 'Delinquency per Household'
 RES_BAL_TITLE = f'Residential {MBS} ({UNPAID})'
 MULTI_BAL_TITLE = f'Multi-Family {MBS} ({UNPAID})'
 USSTATE_YR = 'USStateYearly'
