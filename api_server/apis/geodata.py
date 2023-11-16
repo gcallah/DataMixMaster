@@ -84,6 +84,8 @@ from api_server.consts import (
 
 MBS = 'Mortgage Backed Securities'
 UNPAID = 'Unpaid Principal Balance'
+DEBT_TITLE = f'Debt per Household'
+DELIQ_TITLE = f'Delinquency per Household'
 RES_BAL_TITLE = f'Residential {MBS} ({UNPAID})'
 MULTI_BAL_TITLE = f'Multi-Family {MBS} ({UNPAID})'
 USSTATE_YR = 'USStateYearly'
@@ -656,6 +658,7 @@ class USStateDeliqReport(Resource):
     def get(self, state, year):
         deliq_rpt = syqry.state_deliq_rpt(state, year)
         if deliq_rpt:
+            deliq_rpt[TITLE] = DELIQ_TITLE
             return deliq_rpt
         else:
             raise wz.NotFound(f'No data found for {state=} and {year=}')
@@ -671,6 +674,7 @@ class USStateDebtReport(Resource):
     def get(self, state, year):
         debt_rpt = syqry.state_debt_rpt(state, year)
         if debt_rpt:
+            debt_rpt[TITLE] = DEBT_TITLE
             return debt_rpt
         else:
             raise wz.NotFound(f'No data found for {state=} and {year=}')
