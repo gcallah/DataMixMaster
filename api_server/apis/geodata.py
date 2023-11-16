@@ -12,6 +12,7 @@ import werkzeug.exceptions as wz
 import common.api_common as acmn
 
 from common.fields import ORIGIN
+from common.api_consts import TITLE
 
 import geo_data.geo_entities as gent
 
@@ -84,7 +85,7 @@ from api_server.consts import (
 MBS = 'Mortgage Backed Securities'
 UNPAID = 'Unpaid Principal Balance'
 RES_BAL_TITLE = f'Residential {MBS} ({UNPAID})'
-MULTI_BAL_TITLE = 'Multi-Family {MBS} ({UNPAID})'
+MULTI_BAL_TITLE = f'Multi-Family {MBS} ({UNPAID})'
 USSTATE_YR = 'USStateYearly'
 DEBT = 'debt'
 YRLY_DEBT = 'yrly_debt'
@@ -623,7 +624,8 @@ class USStateResBalanceReport(Resource):
     def get(self, state, year):
         balance_rpt = syqry.state_res_balance_rpt(state, year)
         if balance_rpt:
-            return {RES_BAL_TITLE: balance_rpt}
+            balance_rpt[TITLE] = RES_BAL_TITLE
+            return balance_rpt
         else:
             raise wz.NotFound(f'No data found for {state=} and {year=}')
 
@@ -638,7 +640,8 @@ class USStateMultiBalanceReport(Resource):
     def get(self, state, year):
         balance_rpt = syqry.state_multi_balance_rpt(state, year)
         if balance_rpt:
-            return {MULTI_BAL_TITLE: balance_rpt}
+            balance_rpt[TITLE] = MULTI_BAL_TITLE
+            return balance_rpt
         else:
             raise wz.NotFound(f'No data found for {state=} and {year=}')
 
