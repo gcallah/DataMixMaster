@@ -81,12 +81,18 @@ from api_server.consts import (
     USSTATES,
 )
 
+MBS = 'Mortgage Backed Securities'
+UNPAID = 'Unpaid Principal Balance'
+RES_BAL_TITLE = f'Residential {MBS} ({UNPAID})'
+MULTI_BAL_TITLE = 'Multi-Family {MBS} ({UNPAID})'
 USSTATE_YR = 'USStateYearly'
 DEBT = 'debt'
 YRLY_DEBT = 'yrly_debt'
 DELIQ = 'deliq'
 YRLY_DELIQ = 'yrly_deliq'
 BALANCE = 'balance'
+RES_BALANCE = 'res_balance'
+MULTI_BALANCE = 'multi_balance'
 
 api = Namespace(GEO_DATA, 'Fetching our geographical data.')
 
@@ -603,6 +609,36 @@ class USStateBalanceReport(Resource):
         balance_rpt = syqry.state_balance_rpt(state, year)
         if balance_rpt:
             return balance_rpt
+        else:
+            raise wz.NotFound(f'No data found for {state=} and {year=}')
+
+
+@api.route(f'/{USSTATE_YR}/{REPORT}/{RES_BALANCE}/<state>/<year>')
+class USStateResBalanceReport(Resource):
+    """
+    Get the loan balance report for a state.
+    """
+    @api.response(HTTPStatus.OK, 'Success')
+    @api.response(HTTPStatus.NOT_FOUND, 'Data not found')
+    def get(self, state, year):
+        balance_rpt = syqry.state_res_balance_rpt(state, year)
+        if balance_rpt:
+            return {RES_BAL_TITLE: balance_rpt}
+        else:
+            raise wz.NotFound(f'No data found for {state=} and {year=}')
+
+
+@api.route(f'/{USSTATE_YR}/{REPORT}/{MULTI_BALANCE}/<state>/<year>')
+class USStateMultiBalanceReport(Resource):
+    """
+    Get the loan balance report for a state.
+    """
+    @api.response(HTTPStatus.OK, 'Success')
+    @api.response(HTTPStatus.NOT_FOUND, 'Data not found')
+    def get(self, state, year):
+        balance_rpt = syqry.state_multi_balance_rpt(state, year)
+        if balance_rpt:
+            return {MULTI_BAL_TITLE: balance_rpt}
         else:
             raise wz.NotFound(f'No data found for {state=} and {year=}')
 

@@ -48,6 +48,8 @@ from api_server.apis.geodata import (  # noqa F401
     CENSUS_TRACT_FORM,
     DEBT,
     DELIQ,
+    MULTI_BALANCE,
+    RES_BALANCE,
     USDIVISION_FIELDS,
     USREGION_FIELDS,
     USSTATE_FIELDS,
