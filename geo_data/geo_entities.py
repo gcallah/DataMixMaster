@@ -61,27 +61,6 @@ def get_all_of_lvl(level):
     return ALL_LEVEL_CODES.get(level)
 
 
-def is_valid_region(reg):
-    """
-    Determines whether or not the given region code is a valid region
-    """
-    return (reg is not None and reg in get_all_of_lvl(REGION))
-
-
-def is_valid_division(div):
-    """
-    Determines whether or not the given division code is a valid division
-    """
-    return (div is not None and div in get_all_of_lvl(agf.DIVISION))
-
-
-def is_valid_state(st):
-    """
-    Determines whether or not the given state code is a valid state
-    """
-    return (st is not None and st in get_all_of_lvl(agf.STATE))
-
-
 LEVEL_TO_SUB_CODE = {
     agf.CNTRY: REGION_CODE,
     REGION: agf.DIV_CODE,

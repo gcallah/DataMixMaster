@@ -19,6 +19,11 @@ REGION_DB = dbc.GEO_DB
 REGION_COLLECT = 'USRegions'
 
 
+def is_valid(code):
+    regions = fetch_dict()
+    return code in regions
+
+
 def fetch_list():
     """
     Fetch all regions: returns a list
