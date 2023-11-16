@@ -48,10 +48,6 @@ MILL_OF_US_DOLLARS = 'Millions of US dollars'
 DOLS_PER_HHOLD = 'US dollars per household'
 PCT_OF_HHOLDS = 'Percentage of households'
 
-"""
-We may not need the fields data structure for this data, but I leave
-the template here just in case.
-"""
 STATE_ANN_FIELDS = {
     STATE_CODE: {
         DISP_NAME: 'State code',
@@ -116,6 +112,30 @@ STATE_ANN_FIELDS = {
     },
     GNM_BALANCE: {
         DISP_NAME: 'Outstanding GNM Balance',
+        DESCR: MILL_OF_US_DOLLARS,
+    },
+    FHL_RES_BALANCE: {
+        DISP_NAME: 'Freddie Mac',
+        DESCR: MILL_OF_US_DOLLARS,
+    },
+    FNM_RES_BALANCE: {
+        DISP_NAME: 'Fannie Mae',
+        DESCR: MILL_OF_US_DOLLARS,
+    },
+    GNM_RES_BALANCE: {
+        DISP_NAME: 'Ginnie Mae',
+        DESCR: MILL_OF_US_DOLLARS,
+    },
+    FHL_MULTI_BALANCE: {
+        DISP_NAME: 'Freddie Mac',
+        DESCR: MILL_OF_US_DOLLARS,
+    },
+    FNM_MULTI_BALANCE: {
+        DISP_NAME: 'Fannie Mae',
+        DESCR: MILL_OF_US_DOLLARS,
+    },
+    GNM_MULTI_BALANCE: {
+        DISP_NAME: 'Ginnie Mae',
         DESCR: MILL_OF_US_DOLLARS,
     },
 }
