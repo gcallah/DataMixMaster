@@ -1410,3 +1410,9 @@
 {"_id":{"$oid":"6555247ac55f63820d79a4ad"},"query":{"api_ids":"CSVURL1576134195"},"date":"2023-11-15"}
 {"_id":{"$oid":"655524b4cb1414eebacc5ff6"},"query":{"api_ids":"CSVURL1576134195"},"date":"2023-11-15"}
 {"_id":{"$oid":"65554e27eb593782ddb2f75d"},"query":{"api_ids":"AFG.AG.LND.AGRI.ZS","freq":"1Y","missing-data":"REMOVE"},"date":"2023-11-15"}
+{"_id":{"$oid":"65575c2ead692579871ddbbb"},"query":{"api_ids":"EXHOSLUSM495S,MORTGAGE30US","freq":"1M","missing-data":"REMOVE"},"date":"2023-11-17"}
+{"_id":{"$oid":"65575f4e94ed561e6f1ddbbb"},"query":{"api_ids":"ICSA,DRCCLACBS","freq":"7D","missing-data":"REMOVE"},"date":"2023-11-17"}
+{"_id":{"$oid":"6557613bad692579871ddbbc"},"query":{"api_ids":"STDSAUTO,DRTSCLCC,SUBLPDHMSMNQ","freq":"1Q","missing-data":"REMOVE"},"date":"2023-11-17"}
+{"_id":{"$oid":"655761ef94ed561e6f1ddbbc"},"query":{"api_ids":"UNRATE,DRCCLACBS,DRCLACBS","freq":"1M","missing-data":"REMOVE"},"date":"2023-11-17"}
+{"_id":{"$oid":"6557621aad692579871ddbbf"},"query":{"api_ids":"UNRATE,DRCCLACBS,DRCLACBS","freq":"1M","missing-data":"REMOVE"},"date":"2023-11-17"}
+{"_id":{"$oid":"655762fc94ed561e6f1ddbbe"},"query":{"api_ids":"UNRATE,DRCCLACBS,DRCLACBS","freq":"1M","missing-data":"REMOVE"},"date":"2023-11-17"}
