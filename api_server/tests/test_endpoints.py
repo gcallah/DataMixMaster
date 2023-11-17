@@ -259,10 +259,10 @@ def test_state_debt_rpt(mock_fetch_by_key):
     assert isinstance(resp.json, dict)
 
 
-@patch('geo_data.state_yearly_query.fetch_by_key',
+@patch('geo_data.state_yearly_query.state_yearly_debt_rpt',
        return_value=TEST_STATE_YR,
        autospec=True)
-def test_state_yearly_debt_rpt(mock_fetch_by_key):
+def test_state_yearly_debt_rpt(mock_fetch_yearly_debt_rpt):
     """
     This test was mysteriously failing on GitHub Actions. Let's see if it still
     does!
