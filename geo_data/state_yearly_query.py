@@ -50,7 +50,7 @@ DEBT_TO_SECUR_MAP = {
 STATE_YR_DB = dbc.GEO_DB
 STATE_YR_COLLECT = 'USStatesYearly'
 
-NY_FED = 'New York Federal Reserve Bank'
+NY_FED = '[Federal Reserve Bank of New York](https://www.newyorkfed.org/)'
 RECURSION = '[Recursion](https://www.recursionco.com/)'
 
 YEAR_POS = 1
