@@ -82,7 +82,7 @@ from api_server.consts import (
     USSTATES,
 )
 
-MBS = 'Mortgage Backed Securities'
+MBS = 'MBSs'
 UNPAID = 'Unpaid Principal Balance'
 DEBT_TITLE = 'Debt per Household'
 DELIQ_TITLE = 'Delinquency per Household'
