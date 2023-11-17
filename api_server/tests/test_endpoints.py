@@ -262,17 +262,17 @@ def test_state_debt_rpt(mock_fetch_by_key):
 @patch('geo_data.state_yearly_query.fetch_by_key',
        return_value=TEST_STATE_YR,
        autospec=True)
-@pytest.mark.skip('Fails mysteriously when LOCAL_MONGO is true.')
 def test_state_yearly_debt_rpt(mock_fetch_by_key):
     """
-    This test is mysteriously failing on GitHub Actions.
+    This test was mysteriously failing on GitHub Actions. Let's see if it still
+    does!
     """
-    if is_cicd_env():
-        assert True
-    else:
-        resp = TEST_CLIENT.get(f'{ep.USSTATE_YR_YRLY_DEBT_RPT_W_NS}/{TEST_STATE_CODE}')
-        assert resp.status_code == OK
-        assert isinstance(resp.json, dict)
+    # if is_cicd_env():
+    #     assert True
+    # else:
+    resp = TEST_CLIENT.get(f'{ep.USSTATE_YR_YRLY_DEBT_RPT_W_NS}/{TEST_STATE_CODE}')
+    assert resp.status_code == OK
+    assert isinstance(resp.json, dict)
 
 
 @patch('geo_data.state_yearly_query.fetch_by_key',
@@ -612,7 +612,7 @@ def test_get_api_info_no_such_api(mock_get_data_source_json):
 
 @patch('report.create_report.fetch_data',
        return_value=TEST_DS1, autospec=True)
-def test_get_api_by_id(mock_create_report):
+def test_get_api_by_id(mock_fetch_data):
     """
     Test that we can fetch from a single api from GET /fetch_data
     We are getting rate throttled sometimes, so:
@@ -621,7 +621,9 @@ def test_get_api_by_id(mock_create_report):
     assert resp.status_code == OK
 
 
-def test_get_date_range():
+@patch('report.create_report.fetch_data',
+       return_value=TEST_DS1, autospec=True)
+def test_get_date_range(mock_fetch_data):
     resp = TEST_CLIENT.get(f'{ep.DATE_RANGE_W_NS}?{API_IDS}={KOUKOU_API}')
     assert resp.status_code == OK
     resp_json = resp.get_json()
