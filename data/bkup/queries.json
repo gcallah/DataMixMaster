@@ -1416,3 +1416,6 @@
 {"_id":{"$oid":"655761ef94ed561e6f1ddbbc"},"query":{"api_ids":"UNRATE,DRCCLACBS,DRCLACBS","freq":"1M","missing-data":"REMOVE"},"date":"2023-11-17"}
 {"_id":{"$oid":"6557621aad692579871ddbbf"},"query":{"api_ids":"UNRATE,DRCCLACBS,DRCLACBS","freq":"1M","missing-data":"REMOVE"},"date":"2023-11-17"}
 {"_id":{"$oid":"655762fc94ed561e6f1ddbbe"},"query":{"api_ids":"UNRATE,DRCCLACBS,DRCLACBS","freq":"1M","missing-data":"REMOVE"},"date":"2023-11-17"}
+{"_id":{"$oid":"6557ade0c5d3012a0782454f"},"query":{"api_ids":"SOFR30DAYAVG,AFG.CC.EST","freq":"1D","missing-data":"REMOVE"},"date":"2023-11-17"}
+{"_id":{"$oid":"6557cbef30d715b4b6e167b8"},"query":{"api_ids":"GCT1502CO,COCCLAIMS,SMU08000006561000001A","freq":"1Y","missing-data":"REMOVE"},"date":"2023-11-17"}
+{"_id":{"$oid":"6558cf3b58c0e3409ff53076"},"query":{"api_ids":"WB1716136"},"date":"2023-11-18"}
