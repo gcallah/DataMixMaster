@@ -149,7 +149,9 @@ def update_to_md(aggrs, origin):
                     fld_val = vals[fldsi.REV_FLD_VAL]
                     link = f'{origin}/HMDA/Raw/results?{fldsd.STATE}={st}' \
                            f'&{fldsd.YEAR}={year_val}&{fld_nm}={fld_val}'
-                    year[fld] = f'[{value}]({link})'
+                    year[fld] = f'[{value}]({link}' \
+                                f' "View all {value} mortgages matching ' \
+                                f'this criteria: {fld}")'
     return aggrs
 
 
