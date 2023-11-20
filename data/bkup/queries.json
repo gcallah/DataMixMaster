@@ -1430,3 +1430,6 @@
 {"_id":{"$oid":"655917b55759378f6007d2b4"},"query":{"api_ids":"ACTLISCOUAL","freq":"1M","missing-data":"REMOVE"},"date":"2023-11-18"}
 {"_id":{"$oid":"655918876299f996eea26042"},"query":{"freq":"1D","missing-data":"REMOVE"},"date":"2023-11-18"}
 {"_id":{"$oid":"655918917e3c84c14da26042"},"query":{"freq":"1D","missing-data":"REMOVE"},"date":"2023-11-18"}
+{"_id":{"$oid":"655bc5c6960992e801b513c9"},"query":{"api_ids":"168"},"date":"2023-11-20"}
+{"_id":{"$oid":"655bc67d960992e801b513cb"},"query":{"api_ids":"HMDA_DTI_Median_NM"},"date":"2023-11-20"}
+{"_id":{"$oid":"655bc69e4aa626b97db513c9"},"query":{"api_ids":"HMDA_DTI_Median_KY"},"date":"2023-11-20"}
