@@ -4,7 +4,7 @@ This is our class that describes Intrinio data sources.
 from copy import deepcopy
 
 from common.api_consts import (
-    NAME, API_SUBSET, CREATOR, API_ID, CITE, COLS, DOMAIN,
+    NAME, API_SUBSET, CREATOR, API_ID, CITE,
     URL, COL_HDR_PATH, STRUCT, DICT, LIST, ANY, ALL,
     API_KEY_FLD, DATA_PATH, POS_TYPE, POS_SINGLE, KEY, VAL,
     LEGACY, PATHING_LEGACY, POS, DICT_TYPE, PARAMS,
@@ -12,7 +12,6 @@ from common.api_consts import (
 import common.form_filler as ff
 import datasource.data_source as dsrc
 import datasource.sources.json_source as jsrc
-from datasource.data_source import SourceColSet, DOM_DEFAULT
 
 
 # A bunch o' constants for Intrinio:
@@ -68,6 +67,11 @@ class IntrinSource(jsrc.JsonSource):
 
         self.flds[LEGACY] = deepcopy(INTRIN_LEGACY)
 
+    def _init_cols(self, flds, **kwargs):
+        fld_name = self._get_name(flds[COMPANY_NAME])
+        include = (INTRIN_DATA_COL, fld_name)
+        super()._init_cols(flds, omit=[], include=include)
+
     def __init__(self, flds):
         """
         """
@@ -77,11 +81,6 @@ class IntrinSource(jsrc.JsonSource):
         self.flds[COMPANY_NAME] = flds[COMPANY_NAME]
         self.flds[NAME] = flds[NAME]
         self.flds[URL] = self._construct_url(flds[TICKER])
-        fld_name = self._get_name(flds[COMPANY_NAME])
-        self.flds[COLS] = deepcopy(SourceColSet(
-            {INTRIN_DATA_COL: {dsrc.RENAME: fld_name,
-                               dsrc.DOMAIN:
-                               flds.get(DOMAIN, DOM_DEFAULT)}, }))
 
 
 FAKE_INTRIN_TICKER = 'YEEGADS67'

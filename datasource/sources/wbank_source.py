@@ -74,7 +74,6 @@ class WBankSource(jsrc.JsonSource):
         omit = FLDS_TO_OMIT
         include = (DATA_FLD, flds[NAME])
         super()._init_cols(flds, omit=omit, include=include)
-        # we want to make sure we don't change WB_CONST_COLS:
 
     def _create_loader(self, flds):
         if dsrc.URL not in self.flds:
