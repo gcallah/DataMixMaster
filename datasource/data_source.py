@@ -227,6 +227,36 @@ GOOD_COL_JSON = {DROP: False,
                  DOMAIN: DOM_DEFAULT}
 DATASOURCE = 'DataSource'
 
+COL_POS = 0
+COL_NM = 1
+OMIT = 'omit'
+INCLUDE = 'include'
+
+FAKE_1 = 'fake_col1'
+FAKE_2 = 'fake_col2'
+INIT_NM = 'init_name'
+RENAMED_NM = 'renamed_nm'
+TEST_COLS_TO_OMIT = [FAKE_1, FAKE_2]
+TEST_COL_TO_INCLUDE = (INIT_NM, RENAMED_NM)
+TEST_DATA_COL_RES = {
+    INIT_NM: {RENAME: RENAMED_NM},
+    FAKE_1: {DROP: True},
+    FAKE_2: {DROP: True},
+}
+
+
+def get_data_col(cols_to_omit: list, col_to_include: tuple) -> dict:
+    """
+    Creates the data col field given the fields to omit and the field to
+    include. The col to include contains both the column's name in the
+    datasource, and what it should be renamed to.
+    """
+    col_set = {}
+    col_set[col_to_include[COL_POS]] = {RENAME: col_to_include[COL_NM]}
+    for curr_col in cols_to_omit:
+        col_set[curr_col] = {DROP: True}
+    return col_set
+
 
 class DataSource(RepoObj):
     """
@@ -312,14 +342,26 @@ class DataSource(RepoObj):
         if API_ID not in flds:
             # child classes probably have their own ID method, but...
             self.flds[API_ID] = self._gen_id()
+        else:
+            self.flds[API_ID] = flds[API_ID]
         # If new, we assume we are adding an active data source!
         if ACTIVE not in flds:
             self.flds[ACTIVE] = True
-        if COLS not in flds:
-            flds[COLS] = {}
-        self.flds[COLS] = SourceColSet(flds[COLS])
         if API_SUBSET not in flds:
             self.flds[API_SUBSET] = DEF_API_SUBSET
+        self.flds[DOMAIN] = flds.get(DOMAIN)
+        if not self.flds[DOMAIN]:
+            raise ValueError(f'No domain specified for {self.flds[API_ID]}')
+
+    def _init_cols(self, flds, **kwargs):
+        if COLS not in flds:
+            flds[COLS] = {}
+        if OMIT in kwargs and INCLUDE in kwargs:
+            flds[COLS] = get_data_col(kwargs[OMIT],
+                                      kwargs[INCLUDE])
+        if INCLUDE in kwargs:
+            pass
+        self.flds[COLS] = SourceColSet(flds[COLS])
 
     def _gen_id(self, prefix=''):
         start_str = string.ascii_uppercase + string.digits
@@ -334,6 +376,9 @@ class DataSource(RepoObj):
 
     def _check_mand_flds(self, flds):
         return True
+
+    def _dsrc_specific(self, flds):
+        pass
 
     def __init__(self, flds):
         """
@@ -353,9 +398,11 @@ class DataSource(RepoObj):
         if not self.flds.get(API_ID, None):
             self.flds[API_ID] = self._gen_id()
         # default is load from URL; sub-classes can use a different loader:
+        self._defaults(flds)
         self._create_loader(flds)
         self.data = None  # Where to put the data.
-        self._defaults(flds)
+        self._init_cols(flds)
+        self._dsrc_specific(flds)
         self._validate_flds(flds)
         # note when the record was created:
         if CREATE_DATE in flds:
@@ -508,6 +555,7 @@ GOOD_DSRC_JSON = {API_ID: TEST_API_ID,
                   DTYPE: TIME_SERIES,
                   STYPE: DAILY,
                   COLS: GOOD_COL_DICT,
+                  DOMAIN: DOM_DEFAULT,
                   API_SUBSET: DEF_API_SUBSET}
 
 

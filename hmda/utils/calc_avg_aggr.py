@@ -365,7 +365,6 @@ def add_aggr_api(areas, aggr_type, field, geo_level):
               ACTIVE: True,
               COLS: {
                 combined_fld_name: {
-                  DOMAIN: AVERAGE,
                   RENAME: final_name,
                 },
                 fldsd.YEAR: {RENAME: 'Year'},
@@ -404,6 +403,7 @@ def add_aggr_api(areas, aggr_type, field, geo_level):
 
 
 def main():
+    """
     add_aggr_fld(aggr_type=agflds.MED_LIN_DIST,
                  field=fldsd.DEBT_TO_INC,
                  geo_level=agflds.STATE,
@@ -411,12 +411,11 @@ def main():
                  years=[2022])
     """
     # areas={"USA":{'code':'USA', 'name':'USA'}}
-    areas = regq.fetch_dict()
+    areas = stq.fetch_dict()
     add_aggr_api(areas=areas,
-                 geo_level=REGION,
-                 aggr_type=agflds.AVG,
-                 field=fldsd.LTV)
-    """
+                 geo_level=agflds.STATE,
+                 aggr_type=agflds.MED,
+                 field=fldsd.LOAN_AMT)
 
 
 if __name__ == '__main__':

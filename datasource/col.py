@@ -120,6 +120,7 @@ class Col(object):
         return self.name
 
     def set_name(self, new_nm):
+        print(f'in set_name {new_nm}')
         if not isinstance(new_nm, str):
             raise TypeError(f'Bad type for new_nm: {type(new_nm)=}')
         self.name = new_nm

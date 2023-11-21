@@ -76,13 +76,15 @@ class WBankSource(jsrc.JsonSource):
         self.flds[KEY_TYPE] = WBANK_KEY_TYPE
         self.flds[PK_NM] = WBANK_PK_NM
         self.flds[LEGACY] = deepcopy(WB_LEGACY)
+        self.flds[PARAMS] = WB_CONST_PARAMS
+
+    def _init_cols(self, flds, **kwargs):
         # we want to make sure we don't change WB_CONST_COLS:
         all_cols = deepcopy(WB_CONST_COLS)
         all_cols[DATA_FLD] = {RENAME: flds[NAME],
                               DOMAIN: flds.get(DOMAIN,
                                                dom.DEFAULT)}
         self.flds[COLS] = dsrc.SourceColSet(all_cols)
-        self.flds[PARAMS] = WB_CONST_PARAMS
 
     def _create_loader(self, flds):
         if dsrc.URL not in self.flds:
