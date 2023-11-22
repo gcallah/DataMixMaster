@@ -1433,3 +1433,8 @@
 {"_id":{"$oid":"655bc5c6960992e801b513c9"},"query":{"api_ids":"168"},"date":"2023-11-20"}
 {"_id":{"$oid":"655bc67d960992e801b513cb"},"query":{"api_ids":"HMDA_DTI_Median_NM"},"date":"2023-11-20"}
 {"_id":{"$oid":"655bc69e4aa626b97db513c9"},"query":{"api_ids":"HMDA_DTI_Median_KY"},"date":"2023-11-20"}
+{"_id":{"$oid":"655bc776960992e801b513cc"},"query":{"api_ids":"HMDA_LAMT_Median_WY"},"date":"2023-11-20"}
+{"_id":{"$oid":"655be13dae19d379f11657ab"},"query":{"api_ids":"HMDA_LAMT_Median_WY"},"date":"2023-11-20"}
+{"_id":{"$oid":"655cffdc7bf42b0e5f61eac1"},"query":{"api_ids":"ALOTOT,DZA.SH.STA.OWAD.ZS","freq":"1Q","missing-data":"REMOVE"},"date":"2023-11-21"}
+{"_id":{"$oid":"655d3942328d9b3ce21b4c03"},"query":{"api_ids":"DDDI09BRA156NWDB"},"date":"2023-11-21"}
+{"_id":{"$oid":"655d3a6c328d9b3ce21b4c04"},"query":{"api_ids":"NIC.NY.GNP.PCAP.CD"},"date":"2023-11-21"}
