@@ -1,4 +1,3 @@
-
 """
 The parent of all JSON data sources.
 """

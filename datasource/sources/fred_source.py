@@ -6,7 +6,7 @@ from copy import deepcopy
 
 from common.api_consts import (
     API_ID, API_KEY_FLD, API_SUBSET, BY_COL_NM, CREATOR,
-    CITE, COL_HDR_PATH, COLS,
+    CITE, COL_HDR_PATH,
     DATA_PATH, DEF_PK_NM, DOMAIN, KEY_TYPE,
     NAME, PARAMS, PK_NM, URL, PATHING_LEGACY, STRUCT,
     POS_TYPE, DICT_TYPE, POS, VAL, KEY,
@@ -16,7 +16,6 @@ import common.form_filler as ff
 import geo_data.country_query as cqry
 import datasource.data_source as dsrc
 import datasource.sources.json_source as jsrc
-from datasource.data_source import SourceColSet
 
 
 # A bunch o' constants for FRED:
@@ -69,28 +68,24 @@ class FredSource(jsrc.JsonSource):
         self.flds[PK_NM] = DEF_PK_NM
         self.flds[KEY_TYPE] = BY_COL_NM
 
+    def _init_cols(self, flds, **kwargs):
+        omit = [RT_START, RT_END]
+        include = (FRED_DATA_COL, flds[NAME])
+        super()._init_cols(flds, omit=omit, include=include)
+
+    def _dsrc_specific(self, flds):
+        # API specific fields:
+        self.flds[API_ID] = self._get_series_id(flds)
+        self.flds[PARAMS] = {SERIES_ID: self.flds[SERIES_ID],
+                             API_KEY_FLD: FRED_API_KEY,
+                             FILE_TYPE_FLD: FILE_TYPE,
+                             LIMIT: RECORD_LIMIT}
+
     def __init__(self, flds):
         """
         No series id will raise key error.
         """
         super().__init__(flds)
-        # FRED-wide fields:
-        self._defaults(flds)
-        # API specific fields:
-        self.flds[API_ID] = self._get_series_id(flds)
-        domain = flds.get(DOMAIN)
-        if not domain:
-            raise ValueError(f'No domain specified for {self.flds[API_ID]}')
-        self.flds[COLS] = (
-            SourceColSet({FRED_DATA_COL: {dsrc.RENAME: flds[NAME],
-                                          dsrc.DOMAIN: domain},
-                          RT_START: {dsrc.DROP: True}, RT_END: {dsrc.DROP:
-                                                                True}})
-        )
-        self.flds[PARAMS] = {SERIES_ID: self.flds[SERIES_ID],
-                             API_KEY_FLD: FRED_API_KEY,
-                             FILE_TYPE_FLD: FILE_TYPE,
-                             LIMIT: RECORD_LIMIT}
 
 
 FAKE_FRED_ID = 'YEEGADS67'

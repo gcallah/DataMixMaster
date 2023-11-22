@@ -4,15 +4,13 @@ This is our class that describes World Bank's data sources.
 from copy import deepcopy
 
 from common.api_consts import (
-    BY_COL_NM, CITE, COL_HDR_PATH,
-    COLS, CREATOR, DATA_PATH, DOMAIN,
-    DROP, KEY_TYPE, NAME, PARAMS, PK_NM,
-    RENAME, URL, STRUCT, DICT, LIST, DICT_TYPE, KEY,
+    BY_COL_NM, CITE, COL_HDR_PATH, CREATOR, DATA_PATH,
+    KEY_TYPE, NAME, PARAMS, PK_NM,
+    URL, STRUCT, DICT, LIST, DICT_TYPE, KEY,
     VAL, POS_TYPE, POS, POS_SINGLE, ANY, ALL,
     LEGACY, PATHING_LEGACY,
 )
 import common.form_filler as ff
-import data.domain as dom
 import datasource.parse_resp as prsp
 import geo_data.country_query as cqry
 import datasource.data_source as dsrc
@@ -43,14 +41,8 @@ FORMAT = 'format'
 
 BIG_NUM = 1000000
 
-WB_CONST_COLS = {
-    'indicator': {DROP: True},
-    'country': {DROP: True},
-    'countryiso3code': {DROP: True},
-    'unit': {DROP: True},
-    'obs_status': {DROP: True},
-    'decimal': {DROP: True},
-}
+FLDS_TO_OMIT = ['indicator', 'country', 'countryiso3code', 'countryiso3code',
+                'unit', 'obs_status', 'decimal']
 
 WB_CONST_PARAMS = {FORMAT: prsp.JSON}
 
@@ -76,13 +68,12 @@ class WBankSource(jsrc.JsonSource):
         self.flds[KEY_TYPE] = WBANK_KEY_TYPE
         self.flds[PK_NM] = WBANK_PK_NM
         self.flds[LEGACY] = deepcopy(WB_LEGACY)
-        # we want to make sure we don't change WB_CONST_COLS:
-        all_cols = deepcopy(WB_CONST_COLS)
-        all_cols[DATA_FLD] = {RENAME: flds[NAME],
-                              DOMAIN: flds.get(DOMAIN,
-                                               dom.DEFAULT)}
-        self.flds[COLS] = dsrc.SourceColSet(all_cols)
         self.flds[PARAMS] = WB_CONST_PARAMS
+
+    def _init_cols(self, flds, **kwargs):
+        omit = FLDS_TO_OMIT
+        include = (DATA_FLD, flds[NAME])
+        super()._init_cols(flds, omit=omit, include=include)
 
     def _create_loader(self, flds):
         if dsrc.URL not in self.flds:
