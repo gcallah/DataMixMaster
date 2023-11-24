@@ -1438,3 +1438,16 @@
 {"_id":{"$oid":"655cffdc7bf42b0e5f61eac1"},"query":{"api_ids":"ALOTOT,DZA.SH.STA.OWAD.ZS","freq":"1Q","missing-data":"REMOVE"},"date":"2023-11-21"}
 {"_id":{"$oid":"655d3942328d9b3ce21b4c03"},"query":{"api_ids":"DDDI09BRA156NWDB"},"date":"2023-11-21"}
 {"_id":{"$oid":"655d3a6c328d9b3ce21b4c04"},"query":{"api_ids":"NIC.NY.GNP.PCAP.CD"},"date":"2023-11-21"}
+{"_id":{"$oid":"655e760ab42e2944b3a91d12"},"query":{},"date":"2023-11-22"}
+{"_id":{"$oid":"655e7677b42e2944b3a91d13"},"query":{"api_ids":"SOFR30DAYAVG,IntrinioMMM","freq":"1D","missing-data":"REMOVE"},"date":"2023-11-22"}
+{"_id":{"$oid":"655e770db42e2944b3a91d14"},"query":{},"date":"2023-11-22"}
+{"_id":{"$oid":"655e77e1b42e2944b3a91d15"},"query":{"api_ids":"SOFR30DAYAVG,IntrinioMMM","freq":"1D","missing-data":"REMOVE"},"date":"2023-11-22"}
+{"_id":{"$oid":"655e781eb42e2944b3a91d16"},"query":{},"date":"2023-11-22"}
+{"_id":{"$oid":"655e782bb42e2944b3a91d17"},"query":{"api_ids":"SOFR30DAYAVG,IntrinioMMM","freq":"1D","missing-data":"REMOVE"},"date":"2023-11-22"}
+{"_id":{"$oid":"655e7860b42e2944b3a91d18"},"query":{"api_ids":"SOFR30DAYAVG,IntrinioMMM","freq":"1D","missing-data":"REMOVE"},"date":"2023-11-22"}
+{"_id":{"$oid":"655e7f3ab42e2944b3a91d19"},"query":{"freq":"1D","missing-data":"REMOVE"},"date":"2023-11-22"}
+{"_id":{"$oid":"655e7f45b42e2944b3a91d1a"},"query":{"api_ids":"SOFR30DAYAVG,IntrinioMMM","freq":"1D","missing-data":"REMOVE"},"date":"2023-11-22"}
+{"_id":{"$oid":"655e7f92c1814cb65cd60324"},"query":{"api_ids":"SOFR30DAYAVG,IntrinioMMM","freq":"1D","missing-data":"REMOVE"},"date":"2023-11-22"}
+{"_id":{"$oid":"655e7fb3b42e2944b3a91d1b"},"query":{"api_ids":"SOFR30DAYAVG,IntrinioMMM","freq":"1D","missing-data":"REMOVE"},"date":"2023-11-22"}
+{"_id":{"$oid":"655e7fbdb42e2944b3a91d1c"},"query":{"api_ids":"SOFR30DAYAVG,IntrinioMMM","freq":"1D","missing-data":"REMOVE"},"date":"2023-11-22"}
+{"_id":{"$oid":"655e8106b42e2944b3a91d1d"},"query":{"api_ids":"AFG.NY.ADJ.DMIN.GN.ZS","freq":"1Y","missing-data":"REMOVE"},"date":"2023-11-22"}
