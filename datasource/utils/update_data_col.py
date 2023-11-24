@@ -13,7 +13,7 @@ def main():
                              collect_nm=API_COLLECT,
                              filters={COLS: {'$exists': True},
                                       ACTIVE: True},
-                             limit=1)
+                             limit=999999999)
     count_api = 0
     count_col = 0
     for api in apis:

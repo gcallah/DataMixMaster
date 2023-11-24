@@ -30,7 +30,10 @@ from common.api_consts import (
     STYPE,
     TIME_SERIES,
     UNITS,
-    URL
+    URL,
+    LEGACY,
+    DATA_COL_LEGACY,
+    DATA_COL,
 )
 from common.constants import START_DATE, END_DATE
 import common.form_filler as ff
@@ -356,11 +359,15 @@ class DataSource(RepoObj):
     def _init_cols(self, flds, **kwargs):
         if COLS not in flds:
             flds[COLS] = {}
-        if OMIT in kwargs and INCLUDE in kwargs:
+
+        if flds.get(LEGACY, {}).get(DATA_COL_LEGACY, True) is False:
+            print(flds)
+            flds[COLS] = get_data_col(kwargs[OMIT],
+                                      (flds[DATA_COL], flds[NAME]))
+        elif OMIT in kwargs and INCLUDE in kwargs:
             flds[COLS] = get_data_col(kwargs[OMIT],
                                       kwargs[INCLUDE])
-        if INCLUDE in kwargs:
-            pass
+
         self.flds[COLS] = SourceColSet(flds[COLS])
 
     def _gen_id(self, prefix=''):
