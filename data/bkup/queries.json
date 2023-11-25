@@ -1451,3 +1451,4 @@
 {"_id":{"$oid":"655e7fb3b42e2944b3a91d1b"},"query":{"api_ids":"SOFR30DAYAVG,IntrinioMMM","freq":"1D","missing-data":"REMOVE"},"date":"2023-11-22"}
 {"_id":{"$oid":"655e7fbdb42e2944b3a91d1c"},"query":{"api_ids":"SOFR30DAYAVG,IntrinioMMM","freq":"1D","missing-data":"REMOVE"},"date":"2023-11-22"}
 {"_id":{"$oid":"655e8106b42e2944b3a91d1d"},"query":{"api_ids":"AFG.NY.ADJ.DMIN.GN.ZS","freq":"1Y","missing-data":"REMOVE"},"date":"2023-11-22"}
+{"_id":{"$oid":"65614b21b42e2944b3a91d1e"},"query":{"api_ids":"SOFR30DAYAVG,IntrinioMMM","freq":"1D","missing-data":"REMOVE"},"date":"2023-11-24"}
