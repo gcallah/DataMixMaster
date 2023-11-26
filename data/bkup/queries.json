@@ -1452,3 +1452,11 @@
 {"_id":{"$oid":"655e7fbdb42e2944b3a91d1c"},"query":{"api_ids":"SOFR30DAYAVG,IntrinioMMM","freq":"1D","missing-data":"REMOVE"},"date":"2023-11-22"}
 {"_id":{"$oid":"655e8106b42e2944b3a91d1d"},"query":{"api_ids":"AFG.NY.ADJ.DMIN.GN.ZS","freq":"1Y","missing-data":"REMOVE"},"date":"2023-11-22"}
 {"_id":{"$oid":"65614b21b42e2944b3a91d1e"},"query":{"api_ids":"SOFR30DAYAVG,IntrinioMMM","freq":"1D","missing-data":"REMOVE"},"date":"2023-11-24"}
+{"_id":{"$oid":"65620c498814d42a08f62b51"},"query":{"api_ids":"SOFR30DAYAVG,IntrinioMMM","freq":"1D","missing-data":"REMOVE"},"date":"2023-11-25"}
+{"_id":{"$oid":"65620c618814d42a08f62b52"},"query":{"api_ids":"SOFR30DAYAVG,IntrinioMMM","freq":"1D","missing-data":"REMOVE"},"date":"2023-11-25"}
+{"_id":{"$oid":"65620c6d8814d42a08f62b53"},"query":{"api_ids":"SOFR30DAYAVG,IntrinioMMM","freq":"1D","missing-data":"REMOVE"},"date":"2023-11-25"}
+{"_id":{"$oid":"656211ab957d2d9a2e4ac3a7"},"query":{"api_ids":"SOFR30DAYAVG","freq":"1D","missing-data":"REMOVE"},"date":"2023-11-25"}
+{"_id":{"$oid":"656211df8814d42a08f62b54"},"query":{"api_ids":"AFG.NY.ADJ.DFOR.GN.ZS","freq":"1Y","missing-data":"REMOVE"},"date":"2023-11-25"}
+{"_id":{"$oid":"65621255957d2d9a2e4ac3a8"},"query":{"api_ids":"IntrinioMMM,SOFR30DAYAVG","freq":"1D","missing-data":"REMOVE"},"date":"2023-11-25"}
+{"_id":{"$oid":"65627456e8eb93719272921e"},"query":{"api_ids":"ACTLISCOUAZ,AZGOVT,AZSTHPI,SMU04000000500000003,HMDA_LTV_Avg_AZ,GCT1502AZ,AZCCLAIMS,SMU04000006561000001A","freq":"1M","missing-data":"REMOVE"},"date":"2023-11-25"}
+{"_id":{"$oid":"656275b5204bcde54c72921e"},"query":{"api_ids":"ACTLISCOUAZ,SMU04000000500000003,HMDA_LTV_Avg_AZ,GCT1502AZ,AZCCLAIMS,SMU04000006561000001A","freq":"1M","missing-data":"REMOVE"},"date":"2023-11-25"}
