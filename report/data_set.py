@@ -805,7 +805,7 @@ def dset_from_raw_data(api_id, api_info, api_data):
     try:
         if api_info.get(API_COLS):
             dframe.create_prim_key(api_info)
-            if api_info.get(LEGACY, []).get(DATA_COL_LEGACY, True) is False:
+            if api_info.get(LEGACY, {}).get(DATA_COL_LEGACY, True) is False:
                 new_drop_cols(api_info, dframe)
             else:
                 drop_cols(api_info, dframe)
