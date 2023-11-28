@@ -1467,3 +1467,6 @@
 {"_id":{"$oid":"656380cedd63961a19d1efd7"},"query":{"api_ids":"ACTLISCOUNM,NMGOVT,NMSTHPI,SMU35000000500000003,HMDA_LTV_Avg_NM,GCT1502NM,NMCCLAIMS","freq":"1M","missing-data":"REMOVE"},"date":"2023-11-26"}
 {"_id":{"$oid":"656381098608e54ac2d1efd5"},"query":{"api_ids":"ACTLISCOUNM,NMGOVT,NMSTHPI,SMU35000000500000003,HMDA_LTV_Avg_NM,GCT1502NM,NMCCLAIMS,SMU35000006561000001A,EXPTOTNM","freq":"1M","missing-data":"REMOVE"},"date":"2023-11-26"}
 {"_id":{"$oid":"656381858608e54ac2d1efd7"},"query":{"api_ids":"ACTLISCOUCA,CAGOVT,CASTHPI,SMU06000000500000003,HMDA_LTV_Avg_CA,GCT1502CA,CACCLAIMS","freq":"1M","missing-data":"REMOVE"},"date":"2023-11-26"}
+{"_id":{"$oid":"65660c99d47899151aaa4d41"},"query":{"api_ids":"SOFR30DAYAVG","freq":"1D","missing-data":"REMOVE"},"date":"2023-11-28"}
+{"_id":{"$oid":"65660ccad47899151aaa4d42"},"query":{"api_ids":"SOFR30DAYAVG","freq":"1D","missing-data":"REMOVE"},"date":"2023-11-28"}
+{"_id":{"$oid":"65660d40d47899151aaa4d43"},"query":{"api_ids":"SOFR30DAYAVG","freq":"1D","missing-data":"REMOVE"},"date":"2023-11-28"}
