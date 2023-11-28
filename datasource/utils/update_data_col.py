@@ -12,8 +12,9 @@ def main():
     apis = dbc.select_cursor(db_nm=dbc.API_DB,
                              collect_nm=API_COLLECT,
                              filters={COLS: {'$exists': True},
-                                      ACTIVE: True},
-                             limit=999999999)
+                                      ACTIVE: True,
+                                      API_ID:'LNDGLDPMEURO'},
+                             limit=1)
     count_api = 0
     count_col = 0
     for api in apis:
@@ -21,7 +22,6 @@ def main():
         cols = api[COLS]
         api_has_col = False
         api_id = api[API_ID]
-        print(api_id)
         prev_col = None
         for col in cols:
             if (cols[col].get('drop', False) is False and

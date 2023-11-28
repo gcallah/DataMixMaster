@@ -20,6 +20,9 @@ from common.api_consts import (
     PARAMS,
     SOURCE,
     STYPE,
+    DATA_COL,
+    LEGACY,
+    DATA_COL_LEGACY,
 )
 from common.constants import (
     NAME,
@@ -801,8 +804,11 @@ def dset_from_raw_data(api_id, api_info, api_data):
                          f'{str(e)}')
     try:
         if api_info.get(API_COLS):
-            drop_cols(api_info, dframe)
             dframe.create_prim_key(api_info)
+            if api_info.get(LEGACY, {}).get(DATA_COL_LEGACY, True) is False:
+                new_drop_cols(api_info, dframe)
+            else:
+                drop_cols(api_info, dframe)
             cols = get_col_list(api_info, dframe)
             rename_cols(api_info, dframe, cols)
         else:
@@ -837,6 +843,19 @@ def drop_cols(dsrc_info: dict, dframe: dfr.DataFrame):
         col_nm for col_nm in dsrc_cols
         if dsrc_cols[col_nm].get(DROP, False)
     ]
+    if cols_to_drop:
+        dframe.drop_cols(cols_to_drop)
+
+
+def new_drop_cols(dsrc_info: dict, dframe: dfr.DataFrame):
+    """
+    Removes all columns that are NOT specified in the datasource's
+    data_col field.
+    Note: We have to specifically avoid removing the pk_nm column
+    """
+    cols_to_drop = dframe.get_col_names()
+    cols_to_drop.remove(dsrc_info[DATA_COL])
+    # cols_to_drop.remove(dsrc_info[PK_NM])
     if cols_to_drop:
         dframe.drop_cols(cols_to_drop)
 
