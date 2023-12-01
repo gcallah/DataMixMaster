@@ -360,7 +360,8 @@ class DataSource(RepoObj):
         if COLS not in flds:
             flds[COLS] = {}
 
-        if flds.get(LEGACY, {}).get(DATA_COL_LEGACY, True) is False:
+        if (flds.get(LEGACY, {}).get(DATA_COL_LEGACY, True) is False and
+           OMIT in kwargs):
             flds[COLS] = get_data_col(kwargs[OMIT],
                                       (flds[DATA_COL], flds[NAME]))
         elif OMIT in kwargs and INCLUDE in kwargs:
