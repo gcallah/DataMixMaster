@@ -7,7 +7,7 @@ export CSV_FILE=back_work.csv
 
 if [ -z $1 ]
 then
-    export START_DATE="05/01/2023"
+    export START_DATE="10/19/2023"
 else
     START_DATE=$1
 fi
