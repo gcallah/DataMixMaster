@@ -1470,3 +1470,5 @@
 {"_id":{"$oid":"65660c99d47899151aaa4d41"},"query":{"api_ids":"SOFR30DAYAVG","freq":"1D","missing-data":"REMOVE"},"date":"2023-11-28"}
 {"_id":{"$oid":"65660ccad47899151aaa4d42"},"query":{"api_ids":"SOFR30DAYAVG","freq":"1D","missing-data":"REMOVE"},"date":"2023-11-28"}
 {"_id":{"$oid":"65660d40d47899151aaa4d43"},"query":{"api_ids":"SOFR30DAYAVG","freq":"1D","missing-data":"REMOVE"},"date":"2023-11-28"}
+{"_id":{"$oid":"656a461ac5bd387cbe765449"},"query":{"api_ids":"NMFIRE,NMEFIN","freq":"1M","missing-data":"REMOVE"},"date":"2023-12-01"}
+{"_id":{"$oid":"656a46e8266d40c26a765449"},"query":{"api_ids":"ACTLISCOUNM,NMSTHPI,SMU35000000500000003","freq":"1M","missing-data":"REMOVE"},"date":"2023-12-01"}
