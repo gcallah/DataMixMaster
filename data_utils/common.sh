@@ -10,11 +10,14 @@ BKUP_DIR=$DATA_DIR/bkup
 EXP=/usr/local/bin/mongoexport
 IMP=/usr/local/bin/mongoimport
 
-if [ -z $MONGO_PASSWD ]
-then
-    echo "You must set MONGO_PASSWD in your env before running this script."
-    exit 1
-fi
+function check_for_passwd {
+    if [ -z $MONGO_PASSWD ]
+    then
+        echo "You must set MONGO_PASSWD in your env before running this script."
+        exit 1
+    fi
+}
+
 
 declare -a APICollections=("categories" "factors" "APIs" "api_stats" "queries" "reports" "report_destinations")
 declare -a GeoCollections=("UNCountries" "USStates" "USCounties" "MSAs" "USDivisions" "USRegions" "UNRegions" "UNSubRegions" "USStatesYearly")

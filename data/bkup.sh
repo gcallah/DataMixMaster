@@ -3,6 +3,8 @@ export UTILS_DIR="/Users/gcallah/Business/APIMixMaster/data_utils"
 
 . $UTILS_DIR/common.sh
 
+check_for_passwd
+
 for collection in ${APICollections[@]}; do
     echo "Backing up $collection"
     $EXP --collection=$collection --db=apiDB --out=$BKUP_DIR/$collection.json $CONNECT_STR --username $USER --password $MONGO_PASSWD
