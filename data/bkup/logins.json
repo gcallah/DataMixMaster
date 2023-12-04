@@ -80,4 +80,4 @@
 {"_id":{"$oid":"655517d193b824f90ca6e944"},"email":"name984594614@erols.com","logins":["2023/11/15","2023/11/15"]}
 {"_id":{"$oid":"655517d393b824f90ca6e9a4"},"email":"name902084944@erols.com","logins":["2023/11/15"]}
 {"_id":{"$oid":"655517d493b824f90ca6e9eb"},"email":"name625443048@erols.com","logins":["2023/11/15"]}
-{"_id":{"$oid":"656bfdae41e4e293d83dfddf"},"email":"support@recursionco.com","logins":["2023/12/03"]}
+{"_id":{"$oid":"656bfdae41e4e293d83dfddf"},"email":"support@recursionco.com","logins":["2023/12/03","2023/12/03","2023/12/03"]}
