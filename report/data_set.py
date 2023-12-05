@@ -805,11 +805,12 @@ def dset_from_raw_data(api_id, api_info, api_data):
     try:
         if api_info.get(API_COLS):
             dframe.create_prim_key(api_info)
-            if api_info.get(LEGACY, {}).get(DATA_COL_LEGACY, True) is False:
+            if not api_info.get(LEGACY, {}).get(DATA_COL_LEGACY, True):
                 new_drop_cols(api_info, dframe)
+                cols = get_single_col(api_info, dframe)
             else:
                 drop_cols(api_info, dframe)
-            cols = get_col_list(api_info, dframe)
+                cols = get_col_list(api_info, dframe)
             rename_cols(api_info, dframe, cols)
         else:
             raise ValueError(f'Cols missing in raw data for {api_id=}')
@@ -911,6 +912,31 @@ def get_col_list(dsrc_info: dict, dframe: dfr.DataFrame):
             footnotes=footnotes
         )
         for col_nm in col_nms
+    ]
+    return cols
+
+
+def get_single_col(dsrc_info: dict, dframe: dfr.DataFrame):
+    """
+    Puts the data column into the correct format,
+    note that the fact it is an array is a temporary holdover
+    """
+    footnotes = {
+        dsrc.UNITS: _get_units(dsrc_info),
+        SOURCE: _get_source(dsrc_info),
+        dsrc.CITE: _get_cite(dsrc_info),
+        col.LINK: uldr.build_full_url(dsrc_info, exclude=API_KEY_FLD),
+        col.DATA_DESCR: _get_descr(dsrc_info),
+    }
+    dsrc_cols = dsrc_info.get(API_COLS, {})
+    col_nm = dframe.get_col_names()[0]
+    cols = [
+        Col(
+            name=col_nm,
+            domain=_get_domain(col_nm, dsrc_cols),
+            col_type=_get_col_type(col_nm, dsrc_cols),
+            footnotes=footnotes
+        )
     ]
     return cols
 
