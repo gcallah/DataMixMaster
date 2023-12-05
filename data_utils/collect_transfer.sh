@@ -1,12 +1,10 @@
 #!/bin/bash
 
-IMP=mongoimport
-EXP=mongoexport
+. $KOUKOU_HOME/data_utils/common.sh
+
 TO_DB=false
-MONGO_USER="gcallah"
-CONNECT_STR="mongodb+srv://koukoumongo1.yud9b.mongodb.net/$DB"
-PASSWORD="$MONGO_PASSWD"
-REMOTE_CONNECT="$CONNECT_STR --username $MONGO_USER --password $MONGO_PASSWD"
+CONNECT_STR="$CONNECT_STR$DB"
+REMOTE_CONNECT="$CONNECT_STR --username $USER --password $MONGO_PASSWD"
 DROP=""
 TMP_DIR=/tmp
 
