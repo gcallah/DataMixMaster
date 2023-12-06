@@ -12,13 +12,14 @@ def main():
     apis = dbc.select_cursor(db_nm=dbc.API_DB,
                              collect_nm=API_COLLECT,
                              filters={COLS: {'$exists': True},
-                                      ACTIVE: True,
-                                      API_ID:'LNDGLDPMEURO'},
-                             limit=1)
+                                      DATA_COL: {'$exists': False},
+                                      ACTIVE: True},
+                             limit=10)
     count_api = 0
     count_col = 0
     for api in apis:
         count_api += 1
+        print(f"Curr count: {count_api}")
         cols = api[COLS]
         api_has_col = False
         api_id = api[API_ID]
@@ -35,11 +36,13 @@ def main():
                 count_col += 1
         update_dict = {DATA_COL: prev_col,
                        f'{LEGACY}.{DATA_COL_LEGACY}': False}
-
+        print("before update")
+        print(f'{api_id=}')
         dbc.update_doc(db_nm=dbc.API_DB,
                        collect_nm=API_COLLECT,
                        filters={API_ID: api_id},
                        update_dict=update_dict)
+        print("after")
 
     ic(count_api)
     ic(count_col)
