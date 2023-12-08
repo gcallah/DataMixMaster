@@ -5,10 +5,10 @@ from copy import deepcopy
 
 from common.api_consts import (
     BY_COL_NM, CITE, COL_HDR_PATH, CREATOR, DATA_PATH,
-    KEY_TYPE, NAME, PARAMS, PK_NM,
+    KEY_TYPE, NAME, PARAMS, PK_NM, DATA_COL,
     URL, STRUCT, DICT, LIST, DICT_TYPE, KEY,
     VAL, POS_TYPE, POS, POS_SINGLE, ANY, ALL,
-    LEGACY, PATHING_LEGACY,
+    LEGACY, PATHING_LEGACY, DATA_COL_LEGACY,
 )
 import common.form_filler as ff
 import datasource.parse_resp as prsp
@@ -34,7 +34,7 @@ WBANK_DATA_COL = 'value'
 WBANK_BASE_URL = 'https://api.worldbank.org/v2'
 WBANK_KEY_TYPE = BY_COL_NM
 WBANK_PK_NM = 'date'
-WB_LEGACY = {PATHING_LEGACY: False}
+WB_LEGACY = {PATHING_LEGACY: False, DATA_COL_LEGACY: False}
 COUNTRY_SPEC = 'country'
 INDIC_SPEC = 'indicator'
 FORMAT = 'format'
@@ -54,7 +54,7 @@ def wb_url_from_parts(country, indic):
 # World Bank field names:
 COUNTRY = dsrc.COUNTRY
 INDICATOR = 'indicator'
-DATA_FLD = 'value'
+WBANK_DATA_COL = 'value'
 
 
 class WBankSource(jsrc.JsonSource):
@@ -71,8 +71,9 @@ class WBankSource(jsrc.JsonSource):
         self.flds[PARAMS] = WB_CONST_PARAMS
 
     def _init_cols(self, flds, **kwargs):
+        self.flds[DATA_COL] = WBANK_DATA_COL
         omit = FLDS_TO_OMIT
-        include = (DATA_FLD, flds[NAME])
+        include = (WBANK_DATA_COL, flds[NAME])
         super()._init_cols(flds, omit=omit, include=include)
 
     def _create_loader(self, flds):

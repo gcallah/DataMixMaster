@@ -68,9 +68,9 @@ class FredSource(jsrc.JsonSource):
         self.flds[API_SUBSET] = dsrc.DEF_API_SUBSET
         self.flds[PK_NM] = DEF_PK_NM
         self.flds[KEY_TYPE] = BY_COL_NM
-        self.flds[DATA_COL] = FRED_DATA_COL
 
     def _init_cols(self, flds, **kwargs):
+        self.flds[DATA_COL] = FRED_DATA_COL
         omit = [RT_START, RT_END]
         include = (FRED_DATA_COL, flds[NAME])
         super()._init_cols(flds, omit=omit, include=include)
