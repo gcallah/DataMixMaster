@@ -9,6 +9,7 @@ from common.api_consts import (
     CITE, COL_HDR_PATH,
     DATA_PATH, DEF_PK_NM, DOMAIN, KEY_TYPE,
     NAME, PARAMS, PK_NM, URL, PATHING_LEGACY, STRUCT,
+    DATA_COL_LEGACY, DATA_COL,
     POS_TYPE, DICT_TYPE, POS, VAL, KEY,
     ALL, POS_SINGLE, ANY, DICT, LIST, LEGACY,
 )
@@ -34,7 +35,7 @@ FRED_COL_HDR_PATH = [
   ]
 FRED_DATA_COL = 'value'
 FRED_URL = 'https://api.stlouisfed.org/fred/series/observations'
-FRED_LEGACY = {PATHING_LEGACY: False}
+FRED_LEGACY = {PATHING_LEGACY: False, DATA_COL_LEGACY: False}
 RT_START = 'realtime_start'
 RT_END = 'realtime_end'
 SERIES_ID = 'series_id'
@@ -69,6 +70,7 @@ class FredSource(jsrc.JsonSource):
         self.flds[KEY_TYPE] = BY_COL_NM
 
     def _init_cols(self, flds, **kwargs):
+        self.flds[DATA_COL] = FRED_DATA_COL
         omit = [RT_START, RT_END]
         include = (FRED_DATA_COL, flds[NAME])
         super()._init_cols(flds, omit=omit, include=include)

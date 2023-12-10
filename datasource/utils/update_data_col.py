@@ -14,7 +14,7 @@ def main():
                              filters={COLS: {'$exists': True},
                                       DATA_COL: {'$exists': False},
                                       ACTIVE: True},
-                             limit=10)
+                             limit=100)
     count_api = 0
     count_col = 0
     for api in apis:
@@ -49,4 +49,5 @@ def main():
 
 
 if __name__ == '__main__':
-    main()
+    for i in range(9):
+        main()

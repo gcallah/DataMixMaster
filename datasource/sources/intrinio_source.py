@@ -5,9 +5,9 @@ from copy import deepcopy
 
 from common.api_consts import (
     NAME, API_SUBSET, CREATOR, API_ID, CITE,
-    URL, COL_HDR_PATH, STRUCT, DICT, LIST, ANY, ALL,
+    URL, COL_HDR_PATH, STRUCT, DICT, LIST, ANY, ALL, DATA_COL,
     API_KEY_FLD, DATA_PATH, POS_TYPE, POS_SINGLE, KEY, VAL,
-    LEGACY, PATHING_LEGACY, POS, DICT_TYPE, PARAMS,
+    LEGACY, PATHING_LEGACY, POS, DICT_TYPE, PARAMS, DATA_COL_LEGACY,
 )
 import common.form_filler as ff
 import datasource.data_source as dsrc
@@ -41,7 +41,7 @@ INTRIN_DATA_PATH = [
     {STRUCT: LIST, POS_TYPE: ALL},
     {STRUCT: DICT, DICT_TYPE: VAL, POS_TYPE: ALL},
 ]
-INTRIN_LEGACY = {PATHING_LEGACY: False}
+INTRIN_LEGACY = {PATHING_LEGACY: False, DATA_COL_LEGACY: False}
 
 
 class IntrinSource(jsrc.JsonSource):
@@ -68,6 +68,7 @@ class IntrinSource(jsrc.JsonSource):
         self.flds[LEGACY] = deepcopy(INTRIN_LEGACY)
 
     def _init_cols(self, flds, **kwargs):
+        self.flds[DATA_COL] = INTRIN_DATA_COL
         fld_name = self._get_name(flds[COMPANY_NAME])
         include = (INTRIN_DATA_COL, fld_name)
         super()._init_cols(flds, omit=[], include=include)

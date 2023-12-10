@@ -23,8 +23,7 @@ from common.api_consts import (
     DATA_COL,
     LEGACY,
     DATA_COL_LEGACY,
-)
-from common.constants import (
+    DOMAIN,
     NAME,
 )
 import common.time_fmts as tfmt
@@ -807,11 +806,15 @@ def dset_from_raw_data(api_id, api_info, api_data):
             dframe.create_prim_key(api_info)
             if not api_info.get(LEGACY, {}).get(DATA_COL_LEGACY, True):
                 new_drop_cols(api_info, dframe)
-                cols = get_single_col(api_info, dframe)
+                col = get_single_col(api_info, dframe)
+                rename_col(api_info, dframe, col)
+                # Note: the single column is put into an array for now, in
+                # order to accomodate the old format, but it should be updated
+                cols = [col]
             else:
                 drop_cols(api_info, dframe)
                 cols = get_col_list(api_info, dframe)
-            rename_cols(api_info, dframe, cols)
+                rename_cols(api_info, dframe, cols)
         else:
             raise ValueError(f'Cols missing in raw data for {api_id=}')
     except Exception as e:
@@ -928,17 +931,13 @@ def get_single_col(dsrc_info: dict, dframe: dfr.DataFrame):
         col.LINK: uldr.build_full_url(dsrc_info, exclude=API_KEY_FLD),
         col.DATA_DESCR: _get_descr(dsrc_info),
     }
-    dsrc_cols = dsrc_info.get(API_COLS, {})
-    col_nm = dframe.get_col_names()[0]
-    cols = [
-        Col(
+    col_nm = dsrc_info[DATA_COL]
+    new_col = Col(
             name=col_nm,
-            domain=_get_domain(col_nm, dsrc_cols),
-            col_type=_get_col_type(col_nm, dsrc_cols),
+            domain=_get_domain_new(dsrc_info),
             footnotes=footnotes
-        )
-    ]
-    return cols
+          )
+    return new_col
 
 
 def _get_col_type(col_nm, dsrc_cols):
@@ -951,6 +950,10 @@ def _get_domain(col_nm: str, dsrc_cols: dict):
     if col_nm in dsrc_cols:
         return dsrc_cols[col_nm].get(col.DOMAIN, dom.DEFAULT)
     return dom.DEFAULT
+
+
+def _get_domain_new(dsrc_info: dict):
+    return dsrc_info.get(DOMAIN, dom.DEFAULT)
 
 
 # sample data to test rename_cols():
@@ -976,6 +979,16 @@ def rename_cols(api: dict, dframe: dfr.DataFrame, cols: list):
             if new_name:
                 dframe.rename_col(col_nm, new_name)
             colmn.set_name(new_name)
+
+
+def rename_col(api: dict, dframe: dfr.DataFrame, col: list):
+    """
+    Rename the dataframe's single column
+    """
+    col_nm = col.get_name()
+    new_name = api.get(NAME)
+    dframe.rename_col(col_nm, new_name)
+    col.set_name(new_name)
 
 
 def entry_is_null(entry):
