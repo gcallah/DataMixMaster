@@ -1474,3 +1474,13 @@
 {"_id":{"$oid":"656a46e8266d40c26a765449"},"query":{"api_ids":"ACTLISCOUNM,NMSTHPI,SMU35000000500000003","freq":"1M","missing-data":"REMOVE"},"date":"2023-12-01"}
 {"_id":{"$oid":"656fb8b9fe10979e7f51f504"},"query":{"api_ids":"74"},"date":"2023-12-05"}
 {"_id":{"$oid":"656fbd347511c04a0e3e4fb8"},"query":{"api_ids":"74"},"date":"2023-12-06"}
+{"_id":{"$oid":"6570a4e47511c04a0e3e4fb9"},"query":{"api_ids":"MDA.EG.ELC.RNEW.ZS"},"date":"2023-12-06"}
+{"_id":{"$oid":"6570a4ee553ef5f1a33e4fb8"},"query":{"api_ids":"MDA.EG.ELC.RNEW.ZS,FSM.EG.ELC.RNEW.ZS"},"date":"2023-12-06"}
+{"_id":{"$oid":"6570a54072f4513935d26042"},"query":{"api_ids":"MDA.EG.ELC.RNEW.ZS,FSM.EG.ELC.RNEW.ZS"},"date":"2023-12-06"}
+{"_id":{"$oid":"6570a888add044f495d26042"},"query":{"api_ids":"HMDA_LAMT_Median_WY"},"date":"2023-12-06"}
+{"_id":{"$oid":"6570a8e153ad06f4cffdf81f"},"query":{"api_ids":"HMDA_LAMT_Median_WY"},"date":"2023-12-06"}
+{"_id":{"$oid":"6570a975e214325e0b0fb419"},"query":{"api_ids":"HMDA_LAMT_Median_WY"},"date":"2023-12-06"}
+{"_id":{"$oid":"65720c26f6d31503b922e101"},"query":{"api_ids":"DTWEXAFEGS"},"date":"2023-12-07"}
+{"_id":{"$oid":"65720c5df6dbe34ce922e101"},"query":{"api_ids":"DTWEXAFEGS,162"},"date":"2023-12-07"}
+{"_id":{"$oid":"65720cbd176c4691d94bc5b1"},"query":{"api_ids":"DTWEXAFEGS,162"},"date":"2023-12-07"}
+{"_id":{"$oid":"657377d86fcd0e4b41b30e24"},"query":{"freq":"1D","missing-data":"REMOVE"},"date":"2023-12-08"}
