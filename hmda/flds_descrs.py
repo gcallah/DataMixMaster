@@ -180,7 +180,7 @@ HMDA_FIELDS = {
         DESCR: 'The action taken on the covered loan or application',
         FLD_TYPE: INT,
         CHOICES: {
-            1: {DESCR: 'Loan originated, MODIFIED REMOVE THIS PART', },
+            1: {DESCR: 'Loan originated', },
             2: {DESCR: 'Application approved but not accepted', },
             3: {DESCR: 'Application denied', },
             4: {DESCR: 'Application withdrawn by applicant', },
