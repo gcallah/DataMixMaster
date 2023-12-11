@@ -1484,3 +1484,4 @@
 {"_id":{"$oid":"65720c5df6dbe34ce922e101"},"query":{"api_ids":"DTWEXAFEGS,162"},"date":"2023-12-07"}
 {"_id":{"$oid":"65720cbd176c4691d94bc5b1"},"query":{"api_ids":"DTWEXAFEGS,162"},"date":"2023-12-07"}
 {"_id":{"$oid":"657377d86fcd0e4b41b30e24"},"query":{"freq":"1D","missing-data":"REMOVE"},"date":"2023-12-08"}
+{"_id":{"$oid":"6575dfaf805a10a46552c89f"},"query":{"api_ids":"AFG.AG.LND.AGRI.ZS,AFG.AG.LND.AGRI.K2","freq":"1Y","missing-data":"REMOVE"},"date":"2023-12-10"}
