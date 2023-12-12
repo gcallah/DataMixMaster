@@ -131,12 +131,3 @@ def test_dsrc_to_json(mock_cat_exists):
     new_ds = dsrc.DataSource.from_json(GOOD_DSRC_JSON)
     json_str = json.dumps(new_ds.to_json())
     assert(isinstance(json_str, str))
-
-
-def test_get_data_col():
-    """
-    Verifies that we are properly creating the cols field
-    """
-    ret = dsrc.get_data_col(cols_to_omit=dsrc.TEST_COLS_TO_OMIT,
-                       col_to_include=dsrc.TEST_COL_TO_INCLUDE)
-    assert ret == dsrc.TEST_DATA_COL_RES

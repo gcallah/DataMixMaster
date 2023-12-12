@@ -511,6 +511,10 @@ TEST_LAST_VAL = TEST_DFR_VAL2
 TEST_DFR = DataFrame(cols=[TEST_COL_NM],
                      data=[TEST_DFR_VAL1, TEST_DFR_VAL2],
                      index=deepcopy(TEST_DATE_INDEX))
+TEST_DFR_DROP_COLS = DataFrame(cols=[TEST_COL_NM, TEST_COL_NM2],
+                               data=[[TEST_DFR_VAL1, TEST_DFR_VAL2],
+                                     [TEST_DFR_VAL1]],
+                               index=deepcopy(TEST_DATE_INDEX))
 
 
 # We return this from an empty AQL program:

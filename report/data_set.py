@@ -84,6 +84,7 @@ DEF_ORIGIN = 'start_day'
 ADD_COLS = 'add_cols'
 
 TEST_COL_NM = prsp.TEST_COL_NM
+TEST_COL2_NM = prsp.TEST_COL2_NM
 
 DEC_PLACES = 3
 
@@ -802,19 +803,14 @@ def dset_from_raw_data(api_id, api_info, api_data):
         raise ValueError(f'Unable to extract dataframe for {api_id=};'
                          f'{str(e)}')
     try:
-        if api_info.get(API_COLS):
+        if not api_info.get(LEGACY, {}).get(DATA_COL_LEGACY, True):
             dframe.create_prim_key(api_info)
-            if not api_info.get(LEGACY, {}).get(DATA_COL_LEGACY, True):
-                new_drop_cols(api_info, dframe)
-                col = get_single_col(api_info, dframe)
-                rename_col(api_info, dframe, col)
-                # Note: the single column is put into an array for now, in
-                # order to accomodate the old format, but it should be updated
-                cols = [col]
-            else:
-                drop_cols(api_info, dframe)
-                cols = get_col_list(api_info, dframe)
-                rename_cols(api_info, dframe, cols)
+            drop_cols(api_info, dframe)
+            col = get_single_col(api_info, dframe)
+            rename_col(api_info, dframe, col)
+            # Note: the single column is put into an array for now, in
+            # order to accomodate the old format, but it should be updated
+            cols = [col]
         else:
             raise ValueError(f'Cols missing in raw data for {api_id=}')
     except Exception as e:
@@ -829,29 +825,12 @@ def dset_from_raw_data(api_id, api_info, api_data):
 
 # sample data to test drop_cols():
 DROP_TEST_DSRC_INFO = {
-    API_COLS: {
-        TEST_COL_NM: {
-            DROP: True
-        }
-    }
+    DATA_COL: TEST_COL2_NM
 }
 COL_TO_DROP = TEST_COL_NM
 
 
 def drop_cols(dsrc_info: dict, dframe: dfr.DataFrame):
-    """
-    Remove specified columns from the DataFrame.
-    """
-    dsrc_cols = dsrc_info.get(API_COLS, {})
-    cols_to_drop = [
-        col_nm for col_nm in dsrc_cols
-        if dsrc_cols[col_nm].get(DROP, False)
-    ]
-    if cols_to_drop:
-        dframe.drop_cols(cols_to_drop)
-
-
-def new_drop_cols(dsrc_info: dict, dframe: dfr.DataFrame):
     """
     Removes all columns that are NOT specified in the datasource's
     data_col field.
@@ -890,33 +869,6 @@ def _get_units(dsrc_info: dict):
     This must be modified to work per col!
     """
     return dsrc_info.get(dsrc.UNITS, '')
-
-
-def get_col_list(dsrc_info: dict, dframe: dfr.DataFrame):
-    """
-    This is only called for single data sources, not when they are being
-    combined!
-    The footnotes must be moved into the list comprehension!
-    """
-    footnotes = {
-        dsrc.UNITS: _get_units(dsrc_info),
-        SOURCE: _get_source(dsrc_info),
-        dsrc.CITE: _get_cite(dsrc_info),
-        col.LINK: uldr.build_full_url(dsrc_info, exclude=API_KEY_FLD),
-        col.DATA_DESCR: _get_descr(dsrc_info),
-    }
-    dsrc_cols = dsrc_info.get(API_COLS, {})
-    col_nms = dframe.get_col_names()
-    cols = [
-        Col(
-            name=col_nm,
-            domain=_get_domain(col_nm, dsrc_cols),
-            col_type=_get_col_type(col_nm, dsrc_cols),
-            footnotes=footnotes
-        )
-        for col_nm in col_nms
-    ]
-    return cols
 
 
 def get_single_col(dsrc_info: dict, dframe: dfr.DataFrame):
@@ -959,26 +911,9 @@ def _get_domain_new(dsrc_info: dict):
 # sample data to test rename_cols():
 COL_NEW_NM = 'unlikely to be the old name'
 RENAME_TEST_DSRC_INFO = {
-    API_COLS: {
-        TEST_COL_NM: {
-            col.RENAME: COL_NEW_NM
-        }
-    }
+    DATA_COL: TEST_COL_NM,
+    NAME: COL_NEW_NM,
 }
-
-
-def rename_cols(api: dict, dframe: dfr.DataFrame, cols: list):
-    """
-    Rename the report's columns.
-    """
-    api_cols = api.get(API_COLS)
-    for colmn in cols:
-        col_nm = colmn.get_name()
-        if col_nm in api_cols:
-            new_name = api_cols[col_nm].get(col.RENAME, False)
-            if new_name:
-                dframe.rename_col(col_nm, new_name)
-            colmn.set_name(new_name)
 
 
 def rename_col(api: dict, dframe: dfr.DataFrame, col: list):
