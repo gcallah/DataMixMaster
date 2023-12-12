@@ -91,15 +91,15 @@ STATE_ANN_FIELDS = {
         DESCR: PCT_OF_HHOLDS,
     },
     AUTO_SECUR: {
-        DISP_NAME: 'Auto Debt Securitizied',
+        DISP_NAME: 'Auto Debt Securitized',
         DESCR: DOLS_PER_HHOLD,
     },
     CREDIT_CARD_SECUR: {
-        DISP_NAME: 'Credit Card Debt Securitizied',
+        DISP_NAME: 'Credit Card Debt Securitized',
         DESCR: DOLS_PER_HHOLD,
     },
     STUDENT_LOAN_SECUR: {
-        DISP_NAME: 'Student Loan Debt Securitizied',
+        DISP_NAME: 'Student Loan Debt Securitized',
         DESCR: DOLS_PER_HHOLD,
     },
     FHL_BALANCE: {
