@@ -98,6 +98,14 @@ def new_dframe():
     return deepcopy(dfr.TEST_DFR)
 
 
+@pytest.fixture(scope='function')
+def new_drop_dframe():
+    """
+    Does a deepcopy on a second dataframe
+    """
+    return deepcopy(dfr.TEST_DFR_DROP_COLS)
+
+
 def test_get_source(dsrc_info):
     assert isinstance(ds._get_source(dsrc_info), str)
 
@@ -328,14 +336,14 @@ def test_not_eq():
     assert dset1 != dset2
 
 
-def test_drop_cols(new_dframe):
-    ds.drop_cols(ds.DROP_TEST_DSRC_INFO, new_dframe)
-    assert ds.COL_TO_DROP not in new_dframe
+def test_drop_cols(new_drop_dframe):
+    ds.drop_cols(ds.DROP_TEST_DSRC_INFO, new_drop_dframe)
+    assert ds.COL_TO_DROP not in new_drop_dframe
 
 
 def test_rename_cols(new_dframe):
-    cols = ds.get_col_list(ds.RENAME_TEST_DSRC_INFO, new_dframe)
-    ds.rename_cols(ds.RENAME_TEST_DSRC_INFO, new_dframe, cols)
+    col = ds.get_single_col(ds.RENAME_TEST_DSRC_INFO, new_dframe)
+    ds.rename_col(ds.RENAME_TEST_DSRC_INFO, new_dframe, col)
     assert ds.COL_NEW_NM in new_dframe
 
 
@@ -612,7 +620,6 @@ def test_label_right(new_date_shift_dset):
     the index.
     """
     new_date_shift_dset.shorter_time_to_longer(frq.QUARTERLY, label='right')
-    print(new_date_shift_dset)
     assert new_date_shift_dset.is_date_in_index(ds.TEST_Q1_END_DATE)
     assert new_date_shift_dset.is_date_in_index(ds.TEST_Q2_END_DATE)
 

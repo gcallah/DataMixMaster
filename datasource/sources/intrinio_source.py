@@ -69,9 +69,6 @@ class IntrinSource(jsrc.JsonSource):
 
     def _init_cols(self, flds, **kwargs):
         self.flds[DATA_COL] = INTRIN_DATA_COL
-        fld_name = self._get_name(flds[COMPANY_NAME])
-        include = (INTRIN_DATA_COL, fld_name)
-        super()._init_cols(flds, omit=[], include=include)
 
     def __init__(self, flds):
         """

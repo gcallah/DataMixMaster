@@ -8,7 +8,7 @@ from common.api_consts import (
     API_ID, API_KEY_FLD, API_SUBSET, BY_COL_NM, CREATOR,
     CITE, COL_HDR_PATH,
     DATA_PATH, DEF_PK_NM, DOMAIN, KEY_TYPE,
-    NAME, PARAMS, PK_NM, URL, PATHING_LEGACY, STRUCT,
+    PARAMS, PK_NM, URL, PATHING_LEGACY, STRUCT,
     DATA_COL_LEGACY, DATA_COL,
     POS_TYPE, DICT_TYPE, POS, VAL, KEY,
     ALL, POS_SINGLE, ANY, DICT, LIST, LEGACY,
@@ -71,9 +71,6 @@ class FredSource(jsrc.JsonSource):
 
     def _init_cols(self, flds, **kwargs):
         self.flds[DATA_COL] = FRED_DATA_COL
-        omit = [RT_START, RT_END]
-        include = (FRED_DATA_COL, flds[NAME])
-        super()._init_cols(flds, omit=omit, include=include)
 
     def _dsrc_specific(self, flds):
         # API specific fields:

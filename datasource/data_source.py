@@ -31,8 +31,6 @@ from common.api_consts import (
     TIME_SERIES,
     UNITS,
     URL,
-    LEGACY,
-    DATA_COL_LEGACY,
     DATA_COL,
 )
 from common.constants import START_DATE, END_DATE
@@ -239,26 +237,7 @@ FAKE_1 = 'fake_col1'
 FAKE_2 = 'fake_col2'
 INIT_NM = 'init_name'
 RENAMED_NM = 'renamed_nm'
-TEST_COLS_TO_OMIT = [FAKE_1, FAKE_2]
-TEST_COL_TO_INCLUDE = (INIT_NM, RENAMED_NM)
-TEST_DATA_COL_RES = {
-    INIT_NM: {RENAME: RENAMED_NM},
-    FAKE_1: {DROP: True},
-    FAKE_2: {DROP: True},
-}
-
-
-def get_data_col(cols_to_omit: list, col_to_include: tuple) -> dict:
-    """
-    Creates the data col field given the fields to omit and the field to
-    include. The col to include contains both the column's name in the
-    datasource, and what it should be renamed to.
-    """
-    col_set = {}
-    col_set[col_to_include[COL_POS]] = {RENAME: col_to_include[COL_NM]}
-    for curr_col in cols_to_omit:
-        col_set[curr_col] = {DROP: True}
-    return col_set
+TEST_DATA_COL = RENAMED_NM
 
 
 class DataSource(RepoObj):
@@ -356,24 +335,13 @@ class DataSource(RepoObj):
         if not self.flds[DOMAIN]:
             raise ValueError(f'No domain specified for {self.flds[API_ID]}')
 
-    def _init_cols(self, flds, **kwargs):
-        if COLS not in flds:
-            flds[COLS] = {}
-
-        if (flds.get(LEGACY, {}).get(DATA_COL_LEGACY, True) is False and
-           OMIT in kwargs):
-            flds[COLS] = get_data_col(kwargs[OMIT],
-                                      (flds[DATA_COL], flds[NAME]))
-        elif OMIT in kwargs and INCLUDE in kwargs:
-            flds[COLS] = get_data_col(kwargs[OMIT],
-                                      kwargs[INCLUDE])
-
-        self.flds[COLS] = SourceColSet(flds[COLS])
-
     def _gen_id(self, prefix=''):
         start_str = string.ascii_uppercase + string.digits
         return prefix.join(random.choice(start_str)
                            for i in range(RAND_ID_LEN))
+
+    def _init_cols(self, flds):
+        self.flds[DATA_COL] = ''
 
     def _create_loader(self, flds):
         """
@@ -406,9 +374,9 @@ class DataSource(RepoObj):
             self.flds[API_ID] = self._gen_id()
         # default is load from URL; sub-classes can use a different loader:
         self._defaults(flds)
+        self._init_cols(flds)
         self._create_loader(flds)
         self.data = None  # Where to put the data.
-        self._init_cols(flds)
         self._dsrc_specific(flds)
         self._validate_flds(flds)
         # note when the record was created:

@@ -5,7 +5,7 @@ from copy import deepcopy
 
 from common.api_consts import (
     BY_COL_NM, CITE, COL_HDR_PATH, CREATOR, DATA_PATH,
-    KEY_TYPE, NAME, PARAMS, PK_NM, DATA_COL,
+    KEY_TYPE, PARAMS, PK_NM, DATA_COL,
     URL, STRUCT, DICT, LIST, DICT_TYPE, KEY,
     VAL, POS_TYPE, POS, POS_SINGLE, ANY, ALL,
     LEGACY, PATHING_LEGACY, DATA_COL_LEGACY,
@@ -72,9 +72,6 @@ class WBankSource(jsrc.JsonSource):
 
     def _init_cols(self, flds, **kwargs):
         self.flds[DATA_COL] = WBANK_DATA_COL
-        omit = FLDS_TO_OMIT
-        include = (WBANK_DATA_COL, flds[NAME])
-        super()._init_cols(flds, omit=omit, include=include)
 
     def _create_loader(self, flds):
         if dsrc.URL not in self.flds:
