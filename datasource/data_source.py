@@ -31,6 +31,7 @@ from common.api_consts import (
     TIME_SERIES,
     UNITS,
     URL,
+    DATA_COL,
 )
 from common.constants import START_DATE, END_DATE
 import common.form_filler as ff
@@ -339,6 +340,9 @@ class DataSource(RepoObj):
         return prefix.join(random.choice(start_str)
                            for i in range(RAND_ID_LEN))
 
+    def _init_cols(self, flds):
+        self.flds[DATA_COL] = ''
+
     def _create_loader(self, flds):
         """
         So descendants with special URL construction can override.
@@ -370,6 +374,7 @@ class DataSource(RepoObj):
             self.flds[API_ID] = self._gen_id()
         # default is load from URL; sub-classes can use a different loader:
         self._defaults(flds)
+        self._init_cols(flds)
         self._create_loader(flds)
         self.data = None  # Where to put the data.
         self._dsrc_specific(flds)
