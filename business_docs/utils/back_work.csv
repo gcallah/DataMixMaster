@@ -8,3 +8,6 @@
 2023-12-08	Kristian Nikolov	Updated sources to new format
 2023-12-10	Sam Ebersole	Removed odd label
 2023-12-11	Gene Callahan	Fixed spelling of securitized in state reports.
+2023-12-11	Kristian Nikolov	Removed old col code, finalized data_col implementation in report.data_set and
+2023-12-13	Kristian Nikolov	Further cols cleanup
+2023-12-13	Gene Callahan	Lastest pull of work completed.
