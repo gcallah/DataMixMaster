@@ -1,77 +1,10 @@
-2023-10-19	Kristian Nikolov	Undo worldbank source update to fix bug when loading datasources
-2023-10-19	Gene Callahan	Committing extract work log changes.
-2023-10-19	Gene Callahan	Committing extract work log changes.
-2023-10-19	Kristian Nikolov	Fixed issue in parse resp where api info was not properly copied, and thus
-2023-10-19	Kristian Nikolov	Fixed the implementation for the new pathing format for ST Louis FRED sources
-2023-10-19	Kristian Nikolov	Fixed flake8 errors in fred sources file
-2023-10-19	Kristian Nikolov	Fixed copying issues in world bank source
-2023-10-24	Sam Ebersole	Update sfa_requests.md
-2023-10-25	Kristian Nikolov	Updated intrinio source to new format, and fixed issue where defaults were not
-2023-10-26	Kristian Nikolov	Updated hmda calc_avg_aggr to reflect new data pathing format
-2023-10-30	Gene Callahan	Wrote is_bucketed func to simplify aggregation.
-2023-10-30	Gene Callahan	Fixed syntax error in if statement.
-2023-10-30	Gene Callahan	Changing fred adder to load different data sets.
-2023-10-30	Gene Callahan	Fixed formatting errors in FRED adder.
-2023-10-30	Kristian Nikolov	Removed all traces of older data pathing implementation, and cleaned up tests
-2023-11-01	Kristian Nikolov	Changed naming of some hmda files
-2023-11-02	Sam Ebersole	Changed the default aggregate options to prevent error when the form is loaded
-2023-11-02	Sam Ebersole	Fix formatting issues
-2023-11-03	Gene Callahan	Adding gen AI module.
-2023-11-03	Gene Callahan	generative AI now working on backend.
-2023-11-04	Gene Callahan	Generative AI working, but only for small datasets.
-2023-11-05	Kristian Nikolov	Updated hmda database names, and related functions
-2023-11-05	Gene Callahan	Added api_server/apis/gen_ai.py.
-2023-11-06	Gene Callahan	Fixed bad handling of missing years in state debt report.
-2023-11-07	Gene Callahan	Took 'csv' extension out of make nocrud.
-2023-11-07	Kristian Nikolov	Added new us_yearly_adder bulk adder
-2023-11-08	Kristian Nikolov	Added delinquency option to us_yearly_adder
-2023-11-08	Kristian Nikolov	Finalized implementation of US Yearly Debt and Delinquency datasources
-2023-11-08	Kristian Nikolov	Naming change in us_yearly datasources
-2023-11-08	Kristian Nikolov	Removed unnecessary break in us_yearly adder
-2023-11-09	Gene Callahan	Changed fred source to eliminate default domain.
-2023-11-09	Gene Callahan	Took openai out of requirements.
-2023-11-10	Gene Callahan	Adding checking on missing data param to create_report.
-2023-11-11	Gene Callahan	Added frequency validation in create_report.
-2023-11-11	Gene Callahan	Added query to get only api IDs.
-2023-11-11	Gene Callahan	Adding files for data source checker.
-2023-11-11	Gene Callahan	Added units and citation to state year reports.
-2023-11-11	Gene Callahan	Added link to Recursion in state yearly report.
-2023-11-11	Kristian Nikolov	Added determine_data_col script
-2023-11-11	Gene Callahan	Fixing API errors involving datetimes.
-2023-11-12	Boaz Kaufman	Update unit descriptions for state yearly reports
-2023-11-12	Gene Callahan	Data source checker working.
-2023-11-12	Kristian Nikolov	Fixed issue with how fields interface handles average aggregate fields
-2023-11-13	Kristian Nikolov	Updated hmda aggregate query tests
-2023-11-13	Gene Callahan	Script to update substrings of database fields.
-2023-11-13	Gene Callahan	Mov ed sub_in_fld.py to data_utils.
-2023-11-13	Kristian Nikolov	Cleaned up some hmda aggregate handling, and added error catching for incorrect
-2023-11-14	Kristian Nikolov	Removed old aggregate list endpoint, and updated endpoint tests to new format
-2023-11-14	Kristian Nikolov	Updated determine_data_col script
-2023-11-14	Kristian Nikolov	Changed where error handling is for hmda aggregate queries
-2023-11-15	Gene Callahan	Working on new recursion data.
-2023-11-15	Kristian Nikolov	Added proper ValueError catching for aggr_query
-2023-11-15	Gene Callahan	Added certifi to requirements. Add is_valid to state_query.
-2023-11-15	Gene Callahan	Patched get_api_by_id in endpoints to prevent network fetch.
-2023-11-15	Gene Callahan	Patched get_data_source in test_source_id_exec_bad_id to speed test.
-2023-11-15	Kristian Nikolov	Cleaned up aggr_query
-2023-11-15	Kristian Nikolov	Moved all us geo entity validators to their respective query files
-2023-11-15	Gene Callahan	Adding new yearly state fields.
-2023-11-16	Gene Callahan	Added two new state year reports from recursion.
-2023-11-16	Gene Callahan	Added endpoints for new state reports.
-2023-11-16	Gene Callahan	Moved title inside state mortgage report object.
-2023-11-16	Boaz Kaufman	Send a title with state yearly debt and delinquency reports
-2023-11-16	Boaz Kaufman	Turn unnecessary format strings into normal strings
-2023-11-17	Gene Callahan	Seeing if test_state_yearly_debt_rpt will now pass on CICD server.
-2023-11-17	Gene Callahan	Patching correct function in test_state_debt_rpt
-2023-11-17	Gene Callahan	Patched correct function for state_yearly_deliq_rpt.
-2023-11-17	Gene Callahan	Modified NY Fed cite for SFA state reports.
-2023-11-17	Gene Callahan	Changed report titles for recursion reports.
-2023-11-17	Gene Callahan	Took 's' off of 'MBSs' in state balance reports.
-2023-11-20	Boaz Kaufman	Add Sam's change to give aggregate table links tooltips
-2023-11-20	Boaz Kaufman	Make added line shorter
-2023-11-20	Boaz Kaufman	Fix indentation error
-2023-11-21	Kristian Nikolov	Updated how data_sources handle updating datasources col field
-2023-11-21	Kristian Nikolov	Updated wbank source to new col format
-2023-11-21	Kristian Nikolov	Updated intrinio source to new format
-2023-11-22	Kristian Nikolov	Added in functionality for new data_col format in data_source
-2023-11-27	Gene Callahan	Lastest pull of work completed.
+2023-12-01	Kristian Nikolov	Fixed issue where a few datasources that do not have their own source file
+2023-12-01	Gene Callahan	Force dsrc_error checker to use local DB.
+2023-12-02	Gene Callahan	Turned password checking in common.sh into a function.
+2023-12-04	Kristian Nikolov	Updated collect_transfer to use common.sh
+2023-12-05	Kristian Nikolov	Added new get_single_col function to report.data_set to support new format
+2023-12-05	Kristian Nikolov	Updated data col script
+2023-12-07	Kristian Nikolov	Removed references to old cols structure in report.data_set for new data_col
+2023-12-08	Kristian Nikolov	Updated sources to new format
+2023-12-10	Sam Ebersole	Removed odd label
+2023-12-11	Gene Callahan	Fixed spelling of securitized in state reports.
