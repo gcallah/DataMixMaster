@@ -21,8 +21,6 @@ from common.api_consts import (
     SOURCE,
     STYPE,
     DATA_COL,
-    LEGACY,
-    DATA_COL_LEGACY,
     DOMAIN,
     NAME,
 )
@@ -803,7 +801,7 @@ def dset_from_raw_data(api_id, api_info, api_data):
         raise ValueError(f'Unable to extract dataframe for {api_id=};'
                          f'{str(e)}')
     try:
-        if not api_info.get(LEGACY, {}).get(DATA_COL_LEGACY, True):
+        if api_info.get(DATA_COL, False):
             dframe.create_prim_key(api_info)
             drop_cols(api_info, dframe)
             col = get_single_col(api_info, dframe)
@@ -812,7 +810,7 @@ def dset_from_raw_data(api_id, api_info, api_data):
             # order to accomodate the old format, but it should be updated
             cols = [col]
         else:
-            raise ValueError(f'Cols missing in raw data for {api_id=}')
+            raise ValueError(f'Data col missing in raw data for {api_id=}')
     except Exception as e:
         raise ValueError(f'Unable to format cols for {api_id=}; {str(e)}')
     dset = DataSet(api_info.get(NAME), dframe, api_info.get(STYPE),
