@@ -45,7 +45,13 @@ staging: all_tests github
 prod_deploy: github
 	./deploy.sh prod
 
+# SFA we must deploy ourselves (for now).
+sfa_deploy: github
+	./deploy.sh sfa SFAKnowledgeHub
+
 prod: all_tests prod_deploy
+
+all_prod: all_tests prod_deploy sfa_deploy
 
 db_bkup:
 	cd $(DATA_DIR); ./bkup.sh

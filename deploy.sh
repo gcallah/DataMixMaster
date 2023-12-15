@@ -3,25 +3,24 @@
 
 PROD_DIRS=DataMixMasterProd
 STAGING_DIRS=DataMixMasterStaging
-
-if [ -z "$PA_PWD" ]
-then
-    echo "The PythonAnywhere password var (PA_PWD) must be set in the env."
-    exit 1
-fi
+SFA_DIRS=APIMixMaster
 
 if [ -z "$1" ]
 then
-    echo "Must choose prod, staging, or SFA for deployment target."
+    echo "Must choose prod, staging, or sfa for deployment target."
     exit 1
 else
-    # no support for SFA at the moment!
     TARGET=$1
     if [ "$TARGET" == "prod" ]
     then
         PROJ_DIR=$PROD_DIRS
         VENV=$PROD_DIRS
         PA_DOMAIN="api.datamixmaster.com"
+    elif [ "$TARGET" == "sfa" ]
+    then
+        PROJ_DIR=$SFA_DIRS
+        VENV=$SFA_DIRS
+        PA_DOMAIN="www.sfaknowledgehub.org"
     else
         PROJ_DIR=$STAGING_DIRS
         VENV=$STAGING_DIRS
@@ -32,19 +31,31 @@ echo "Project dir = $PROJ_DIR"
 echo "PA domain = $PA_DOMAIN"
 echo "Virtual env = $VENV"
 
+if [ $TARGET == "sfa"]
+then
+    if [ -z "$SFA_PWD" ]
+    then
+        echo "The PythonAnywhere password for SFA (SFA_PWD) must be set in the env."
+        exit 1
+    else
+        PA_PWD=$SFA_PWD
+    fi
+else
+    if [ -z "$PA_PWD" ]
+    then
+        echo "The PythonAnywhere password var (PA_PWD) must be set in the env."
+        exit 1
+    fi
+fi
+
 if [ -z "$2" ]
 then
     PA_USER='athenakoukou'
 else
     PA_USER=$2
 fi
-if [ -z "$PA_USER" ]
-then
-    echo "PA_USER must be set"
-    exit 1
-else
-    echo "PA user = $PA_USER"
-fi
+echo "PA user = $PA_USER"
+echo "PA password = $PA_PWD"
 
 echo "SSHing to PythonAnywhere."
 sshpass -p $PA_PWD ssh -o "StrictHostKeyChecking no" $PA_USER@ssh.pythonanywhere.com << EOF
