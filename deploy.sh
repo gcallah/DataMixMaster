@@ -31,7 +31,7 @@ echo "Project dir = $PROJ_DIR"
 echo "PA domain = $PA_DOMAIN"
 echo "Virtual env = $VENV"
 
-if [ $TARGET == "sfa"]
+if [ $TARGET == "sfa" ]
 then
     if [ -z "$SFA_PWD" ]
     then
