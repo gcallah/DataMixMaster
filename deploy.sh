@@ -4,6 +4,7 @@
 PROD_DIRS=DataMixMasterProd
 STAGING_DIRS=DataMixMasterStaging
 SFA_DIRS=APIMixMaster
+SFA_ENV=sfa
 
 if [ -z "$1" ]
 then
@@ -19,7 +20,7 @@ else
     elif [ "$TARGET" == "sfa" ]
     then
         PROJ_DIR=$SFA_DIRS
-        VENV=$SFA_DIRS
+        VENV=$SFA_ENV
         PA_DOMAIN="www.sfaknowledgehub.org"
     else
         PROJ_DIR=$STAGING_DIRS
