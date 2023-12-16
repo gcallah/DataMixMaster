@@ -66,12 +66,6 @@ KURT = 'kurt'
 MIN_CORR_COLS = 2  # at least two data cols needed for correlation!
 STATS_SEP = dfr.STATS_SEP
 
-# API Fields
-API_COLS = 'cols'
-API_RENAME = 'rename'
-COL_DOMAIN = 'col_domain'
-DROP = 'drop'
-
 ORDER = 'order'
 DEF_DS_NAME = 'Data Set'
 DEF_DS_DESCR = 'Default Data Set'
@@ -806,8 +800,8 @@ def dset_from_raw_data(api_id, api_info, api_data):
             drop_cols(api_info, dframe)
             col = get_single_col(api_info, dframe)
             rename_col(api_info, dframe, col)
-            # Note: the single column is put into an array for now, in
-            # order to accomodate the old format, but it should be updated
+            # Note: the single column is put into an array since a dataset
+            # can be created from two datasources
             cols = [col]
         else:
             raise ValueError(f'Data col missing in raw data for {api_id=}')

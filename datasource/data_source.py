@@ -14,7 +14,6 @@ from common.api_consts import (
     CAT_CODE,
     CAT_CODE2,
     CITE,
-    COL_TYPE,
     COLS,
     COUNTRY,
     CREATE_DATE,
@@ -48,7 +47,6 @@ import data.freq as frq
 
 import geo_data.country_query as cqry
 
-import datasource.col as col
 import datasource.dtype as dtyp
 import datasource.url_loader as uldr
 from datasource.repo_obj import RepoObj
@@ -78,136 +76,6 @@ NO_AUTH_MSG = 'Pass phrase / user combination invalid'
 DEF_API_SUBSET = {'KouKou': 1, 'SFA': 1, 'Africa': 0, 'Test': 1}
 
 
-def get_and_del_fld(flds, fld_nm, default=None):
-    """
-    This should probably go in `common`!
-    """
-    val = default
-    if fld_nm in flds:
-        val = flds[fld_nm]
-        del flds[fld_nm]
-    return val
-
-
-class SourceCol():
-    """
-    This class captures relevancies about one
-    of the source's columns.
-    """
-    @classmethod
-    def from_json(cls, name, flds):
-        """
-        These will come in from Mongo as {name1: {col_dict},
-                                          name2: {col_dict}
-                                          etc.
-        So from_json takes name as a separate param.
-        """
-        return cls(name,
-                   drop=flds.get(DROP, False),
-                   rename=flds.get(RENAME, None),
-                   domain=flds.get(DOMAIN, DOM_DEFAULT),
-                   col_type=flds.get(COL_TYPE, col.UNKNOWN))
-
-    def __init__(self, name, drop=False, rename=None, domain=DOM_DEFAULT,
-                 col_type=col.UNKNOWN):
-        if not isinstance(name, str):
-            raise TypeError(f'SourceCol name must be str; is {type(name)=}')
-        if rename is not None and not isinstance(rename, str):
-            raise TypeError(f'SourceCol rename must be str or None; is \
-                             {type(rename)=}')
-        if not dom.is_valid(domain):
-            raise ValueError(f'SourceCol domain not valid; {domain=}')
-        if drop and rename is not None:
-            raise ValueError(f'Cannot both drop and rename col {name=}')
-        self.name = name
-        self.drop = drop
-        self.rename = rename
-        self.domain = domain
-        self.col_type = col_type
-
-    def get(self, key, default=None):
-        """
-        For backwards compatibility!
-        """
-        ret = None
-        if key == DOMAIN:
-            ret = self.get_domain()
-        elif key == DROP:
-            ret = self.get_drop()
-        elif key == RENAME:
-            ret = self.get_rename()
-        elif key == COL_TYPE:
-            ret = self.get_col_type()
-        else:
-            raise KeyError(f'Bad col key: {key=}')
-        return ret
-
-    def to_json(self):
-        """
-        The cols will be members of a `cols` dict, so we return a tuple
-        of the name (which will be the key) and the value of the key.
-        """
-        vals = {DOMAIN: self.domain}
-        if self.col_type:
-            vals[COL_TYPE] = self.col_type
-        if self.drop:
-            vals[DROP] = True
-        if self.rename:
-            vals[RENAME] = self.rename
-        return (self.name, vals)
-
-    def get_domain(self):
-        return self.domain
-
-    def get_col_type(self):
-        return self.col_type
-
-    def get_rename(self):
-        return self.rename
-
-    def get_drop(self):
-        return self.drop
-
-
-class SourceColSet():
-    """
-    A collection of SourceCol.
-    """
-    @classmethod
-    def from_json(cls, flds):
-        """
-        Will get a dict like:
-            {'col1': {col vals},
-             'col2': {col vals},
-             etc.
-            }
-        """
-        return cls(flds)
-
-    def __init__(self, col_dict):
-        self.cols = {}
-        for nm in col_dict:
-            self.cols[nm] = SourceCol.from_json(nm, col_dict[nm])
-
-    def to_json(self):
-        """
-        We're going to return a dictionary of the cols
-        """
-        json_ret = {}
-        for nm in self.cols:
-            json_ret[nm] = self.cols[nm].to_json()[DICT_POS]
-        return json_ret
-
-    def __repr__(self):
-        return json.dumps(self.to_json())
-
-    def __iter__(self):
-        return iter(self.cols)
-
-    def __getitem__(self, key):
-        return self.cols[key]
-
-
 # some sample data for tests, etc.
 GOOD_COL_NM = 'a good name'
 GOOD_COL_RENM = 'another good one'
@@ -217,11 +85,6 @@ GOOD_COL_DICT = {'col1': {RENAME: 'col1A',
                           DOMAIN: DOM_DEFAULT},
                  'col2': {RENAME: None,
                           DROP: True}}
-
-GOOD_SOURCE_COL = SourceCol(GOOD_COL_NM,
-                            rename=GOOD_COL_RENM,
-                            drop=False,
-                            domain=DOM_DEFAULT)
 
 GOOD_COL_JSON = {DROP: False,
                  RENAME: GOOD_COL_RENM,
@@ -341,7 +204,7 @@ class DataSource(RepoObj):
                            for i in range(RAND_ID_LEN))
 
     def _init_cols(self, flds):
-        self.flds[DATA_COL] = ''
+        self.flds[DATA_COL] = flds.get(DATA_COL, '')
 
     def _create_loader(self, flds):
         """
