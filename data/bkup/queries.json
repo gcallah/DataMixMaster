@@ -1493,3 +1493,13 @@
 {"_id":{"$oid":"657772a7639dbbf99209da71"},"query":{"api_ids":"SOFR30DAYAVG","freq":"1D","missing-data":"REMOVE"},"date":"2023-12-11"}
 {"_id":{"$oid":"65777680639dbbf99209da72"},"query":{"api_ids":"SOFR30DAYAVG,IntrinioMMM","freq":"1D","missing-data":"REMOVE"},"date":"2023-12-11"}
 {"_id":{"$oid":"6579d2aa639dbbf99209da74"},"query":{"api_ids":"SOFR30DAYAVG,IR3TBB01AUQ156N","freq":"1Q","missing-data":"REMOVE"},"date":"2023-12-13"}
+{"_id":{"$oid":"657b2ba9c0d143a8afb4e539"},"query":{"api_ids":"RRSFS"},"date":"2023-12-14"}
+{"_id":{"$oid":"657c871b53bf764b79b4e539"},"query":{"api_ids":"RRSFS"},"date":"2023-12-15"}
+{"_id":{"$oid":"657cd92a22aede4c97ab11de"},"query":{"api_ids":"SOFR30DAYAVG","freq":"1D","missing-data":"REMOVE"},"date":"2023-12-15"}
+{"_id":{"$oid":"657cd94e22aede4c97ab11df"},"query":{"api_ids":"SOFR30DAYAVG","freq":"1D","missing-data":"REMOVE"},"date":"2023-12-15"}
+{"_id":{"$oid":"657cd98e22aede4c97ab11e0"},"query":{"api_ids":"SOFR30DAYAVG","freq":"1D","missing-data":"REMOVE"},"date":"2023-12-15"}
+{"_id":{"$oid":"657cd9bd22aede4c97ab11e1"},"query":{"freq":"1D","missing-data":"REMOVE"},"date":"2023-12-15"}
+{"_id":{"$oid":"657cd9c822aede4c97ab11e2"},"query":{"api_ids":"AFG.AG.LND.AGRI.ZS","freq":"1Y","missing-data":"REMOVE"},"date":"2023-12-15"}
+{"_id":{"$oid":"657db4d4bf29b80c3c6fb8f6"},"query":{"api_ids":"HMDA_LTV_Avg_IN"},"date":"2023-12-16"}
+{"_id":{"$oid":"657db503bf29b80c3c6fb8f7"},"query":{"api_ids":"HMDA_LTV_Avg_IN"},"date":"2023-12-16"}
+{"_id":{"$oid":"657dbc6fbf62918b3f744fea"},"query":{"api_ids":"IntrinioMMM,AFG.AG.LND.AGRI.K2","freq":"1D","missing-data":"REMOVE"},"date":"2023-12-16"}
