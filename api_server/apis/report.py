@@ -1,5 +1,5 @@
 """
-Geographical endpoints.
+Report endpoints.
 """
 from http import HTTPStatus
 import random
@@ -149,9 +149,9 @@ class CreateReport(Resource):
             resp = make_response(rpt)
             return RESPONSES[data_fmt](resp, rpt)
         except Exception as e:  # probably external API down or somefin'
-            raise wz.ServiceUnavailable('This data is '
-                                        + 'temporarily unavailable: '
-                                        + str(e))
+            raise wz.NotAcceptable('This data is '
+                                   + 'temporarily unavailable: '
+                                   + str(e))
 
 
 @api.route(f'/{DELETE}/<rpt_id>')
