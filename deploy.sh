@@ -21,7 +21,7 @@ else
     then
         PROJ_DIR=$SFA_DIRS
         VENV=$SFA_ENV
-        PA_DOMAIN="www.sfaknowledgehub.org"
+        PA_DOMAIN="SFAKnowledgeHub.pythonanywhere.com"
     else
         PROJ_DIR=$STAGING_DIRS
         VENV=$STAGING_DIRS
