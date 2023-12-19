@@ -15,6 +15,7 @@ import data.query as qry
 import api_data.cat_query as cqry
 from api_data.cat_query import A_KNOWN_CAT_CODE  # noqa F401
 
+API_DB = dbc.API_DB
 API_EXISTS = -1
 API_DOESNT_EXIST = -2
 INVALID_STYPE = -3
@@ -59,7 +60,7 @@ def fetch_list(
                If a string, returns APIs only belonging to the subset.
     """
     filters = _get_filters(active_only, subset_nm)
-    db_nm = dbc.setup_connection(dbc.API_DB)
+    db_nm = dbc.setup_connection(API_DB)
     return dbc.select(db_nm, API_COLLECT, filters=filters,
                       sort=dbc.ASC, sort_fld=API_NM, no_id=True)
 
@@ -68,7 +69,7 @@ def fetch_API(api_id: str):
     """
     Fetch the info for one API by id.
     """
-    db_nm = dbc.setup_connection(dbc.API_DB)
+    db_nm = dbc.setup_connection(API_DB)
     return dbc.fetch_one(db_nm, API_COLLECT, filters={API_ID: api_id})
 
 
@@ -82,15 +83,15 @@ def fetch_dict(
     return qry.list_to_dict(API_ID, fetch_list(active_only, subset_nm))
 
 
-def fetch_API_IDs():
-    db_nm = dbc.setup_connection(dbc.API_DB)
+def fetch_IDs():
+    db_nm = dbc.setup_connection(API_DB)
     filters = _get_filters(True, None)
     return dbc.select(db_nm, API_COLLECT, filters=filters,
                       proj=[API_ID], no_id=True)
 
 
-def select_APIs(filters, proj=[], active_only=True):
-    db_nm = dbc.setup_connection(dbc.API_DB)
+def select(filters, proj=[], active_only=True):
+    db_nm = dbc.setup_connection(API_DB)
     print(f'{db_nm=}')
     filters = _get_filters(active_only, None, other_filts=filters)
     return dbc.select(db_nm, API_COLLECT, filters=filters,
@@ -103,7 +104,7 @@ def create_api(api_flds):
     Freq errors should be checked before calling this!
     Return DB ID of new record.
     """
-    db_nm = dbc.setup_connection(dbc.API_DB)
+    db_nm = dbc.setup_connection(API_DB)
     lg.log_debug(f'{api_flds=}')
     if api_exists(api_flds[API_ID]):
         raise ValueError(f'{dbc.DUP} API: {api_flds[API_ID]}')
@@ -120,7 +121,7 @@ def create_api(api_flds):
 
 
 def update_api(filters, update_dict):
-    db_nm = dbc.setup_connection(dbc.API_DB)
+    db_nm = dbc.setup_connection(API_DB)
     print(f'{db_nm=}, {filters=}, {update_dict=}')
     dbc.update_doc(db_nm, API_COLLECT, filters, update_dict)
 
@@ -144,14 +145,14 @@ def del_api(api_id: str):
     if not api_exists(api_id):
         return API_DOESNT_EXIST
     else:
-        db_nm = dbc.setup_connection(dbc.API_DB)
+        db_nm = dbc.setup_connection(API_DB)
         dbc.del_one(db_nm, API_COLLECT,
                     {API_ID: api_id})
         return SUCCESS
 
 
 def main():
-    print(fetch_API_IDs())
+    print(fetch_IDs())
 
 
 if __name__ == '__main__':

@@ -112,8 +112,8 @@ def test_del_api():
     assert not aqry.api_exists(aqry.TEST_API_ID)
 
 
-def test_fetch_API_IDs(api):
-    api_ids = aqry.fetch_API_IDs()
+def test_fetch_IDs(api):
+    api_ids = aqry.fetch_IDs()
     assert isinstance(api_ids, list)
     assert len(api_ids) > 0
 

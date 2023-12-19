@@ -11,7 +11,7 @@ import api_data.api_query as aqry
 
 
 def read_recs():
-    return aqry.select_APIs({'country': 'DEU'}, proj=[API_ID, URL])
+    return aqry.select({'country': 'DEU'}, proj=[API_ID, URL])
 
 
 def fix_recs(recs):

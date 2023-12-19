@@ -16,7 +16,7 @@ def fetch_dsrcs() -> list:
     # we can just fetch one for testing:
     res = [ aqry.fetch_API('ZWE.SH.STA.OWAD.ZS') ]
     print(f'{res=}')
-    # res = aqry.fetch_API_IDs()
+    # res = aqry.fetch_IDs()
     dsrcs = []
     for rec in res:
         dsrcs.append(rec[API_ID])
