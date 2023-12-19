@@ -13,7 +13,10 @@ import report.data_set as ds
 
 
 def fetch_dsrcs() -> list:
-    res = aqry.fetch_API_IDs()
+    # we can just fetch one for testing:
+    res = [ aqry.fetch_API('ZWE.SH.STA.OWAD.ZS') ]
+    print(f'{res=}')
+    # res = aqry.fetch_API_IDs()
     dsrcs = []
     for rec in res:
         dsrcs.append(rec[API_ID])
@@ -25,7 +28,7 @@ def check_dsrcs(dsrcs: list):
     i = 0
     for dsrc_id in dsrcs:
         print(f'Processing the data source {i}; {dsrc_id=}')
-        time.sleep(.5)  # to avoid get rate limited by sources
+        time.sleep(.4)  # to avoid get rate limited by sources
         i += 1
         if i > limit:
             break
@@ -34,6 +37,10 @@ def check_dsrcs(dsrcs: list):
             dset = crpt.fetch_data([dsrc_id], '', '', '', '')
             if not isinstance(dset, ds.DataSet):
                 print(f'{dsrc_id=} failed; reason unknown', file=sys.stderr)
+            end_date = dset.get_end_date()
+            print(f'{dset=}')
+            if end_date is not None:
+                print(f'{end_date=}')
         except Exception as e:
            print(f'{dsrc_id=} failed for reason "{e}"', file=sys.stderr)
 
