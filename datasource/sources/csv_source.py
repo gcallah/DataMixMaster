@@ -3,7 +3,7 @@
 The parent of all CSV data sources.
 """
 from common.api_consts import (
-    BY_COL_NM, HDR_LINE_NO, KEY_TYPE, PK_FMT, PK_NM
+    BY_COL_NM, HDR_LINE_NO, KEY_TYPE, PK_FMT, PK_NM, DATA_COL,
 )
 import common.form_filler as ff
 import common.time_fmts as tfmt
@@ -45,5 +45,7 @@ CSV_FORM = (
         {ff.FLD_NM: PK_FMT,
          ff.QSTN: 'What is the format of the date column',
          ff.CHOICES: tfmt.get_date_fmt_map()},
+        {ff.FLD_NM: DATA_COL,
+         ff.QSTN: 'What is the name of the value column', },
     ]
 )
