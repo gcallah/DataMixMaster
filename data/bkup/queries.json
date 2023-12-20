@@ -1515,3 +1515,14 @@
 {"_id":{"$oid":"6581e5f62d2f08d8ca372b72"},"query":{"api_ids":"LNDGLDAMGBP,LNDGLDAMUSD,LNDGLDPMGBP,LNDGLDPMUSD","freq":"1D","missing-data":"REMOVE"},"date":"2023-12-19"}
 {"_id":{"$oid":"6581e6d8d563e1be7df47c3a"},"query":{"api_ids":"201"},"date":"2023-12-19"}
 {"_id":{"$oid":"65828bb5d10ef7c2a9f47c3a"},"query":{"api_ids":"142"},"date":"2023-12-20"}
+{"_id":{"$oid":"65828fe3d10ef7c2a9f47c3b"},"query":{"api_ids":"NCEI999999999999999"},"date":"2023-12-20"}
+{"_id":{"$oid":"65829092d10ef7c2a9f47c3c"},"query":{"api_ids":"IntrinioGS"},"date":"2023-12-20"}
+{"_id":{"$oid":"6582934b2d2f08d8ca372b73"},"query":{"api_ids":"UKR.DT.TDS.DPPG.CD"},"date":"2023-12-20"}
+{"_id":{"$oid":"658295352d2f08d8ca372b74"},"query":{"api_ids":"FXRATETHA618NUPN"},"date":"2023-12-20"}
+{"_id":{"$oid":"658295912d2f08d8ca372b75"},"query":{"api_ids":"IHLIDXUSOH"},"date":"2023-12-20"}
+{"_id":{"$oid":"6582996c2d2f08d8ca372b76"},"query":{"api_ids":"212"},"date":"2023-12-20"}
+{"_id":{"$oid":"65829ab7077e5b6ad2372b72"},"query":{"api_ids":"ILUR"},"date":"2023-12-20"}
+{"_id":{"$oid":"6582a1362d2f08d8ca372b77"},"query":{"api_ids":"NHRQGSP"},"date":"2023-12-20"}
+{"_id":{"$oid":"6582a3392d2f08d8ca372b78"},"query":{"api_ids":"IntrinioAMGN"},"date":"2023-12-20"}
+{"_id":{"$oid":"6582d6e282349e06aa0c2c46"},"query":{"api_ids":"164"},"date":"2023-12-20"}
+{"_id":{"$oid":"6582db2a82349e06aa0c2c47"},"query":{"api_ids":"IHLIDXUSOH"},"date":"2023-12-20"}
