@@ -2,6 +2,7 @@
 Shared functions for python data utils.
 """
 import csv
+import pprint
 
 from common.constants import (
     ERROR,
@@ -12,8 +13,10 @@ import data.db_connect as dbc
 
 
 def print_data(data: list):
+    pp = pprint.PrettyPrinter(indent=4)
     for rec in data:
-        print(rec)
+        print('*' * 16)
+        pp.pprint(rec)
 
 
 def fix_int_col(val: str) -> int:
