@@ -1503,3 +1503,15 @@
 {"_id":{"$oid":"657db4d4bf29b80c3c6fb8f6"},"query":{"api_ids":"HMDA_LTV_Avg_IN"},"date":"2023-12-16"}
 {"_id":{"$oid":"657db503bf29b80c3c6fb8f7"},"query":{"api_ids":"HMDA_LTV_Avg_IN"},"date":"2023-12-16"}
 {"_id":{"$oid":"657dbc6fbf62918b3f744fea"},"query":{"api_ids":"IntrinioMMM,AFG.AG.LND.AGRI.K2","freq":"1D","missing-data":"REMOVE"},"date":"2023-12-16"}
+{"_id":{"$oid":"6581da46005d971216e5fe9c"},"query":{"api_ids":"AFG.MS.MIL.XPRT.KD","freq":"1Y","missing-data":"REMOVE"},"date":"2023-12-19"}
+{"_id":{"$oid":"6581da51005d971216e5fe9d"},"query":{"api_ids":"AFG.MS.MIL.XPRT.KD,IntrinioMMM","freq":"1Y","missing-data":"REMOVE"},"date":"2023-12-19"}
+{"_id":{"$oid":"6581da5f005d971216e5fe9e"},"query":{"api_ids":"AFG.MS.MIL.XPRT.KD,AFG.NV.AGR.TOTL.ZS,AFG.GC.XPN.COMP.ZS","freq":"1Y","missing-data":"REMOVE"},"date":"2023-12-19"}
+{"_id":{"$oid":"6581da661c3b7754bce5fe9c"},"query":{"api_ids":"AFG.MS.MIL.XPRT.KD,AFG.NV.AGR.TOTL.ZS,AFG.GC.XPN.COMP.ZS,AFG.DT.TDS.DPPG.CD","freq":"1Y","missing-data":"REMOVE"},"date":"2023-12-19"}
+{"_id":{"$oid":"6581da76005d971216e5fe9f"},"query":{"api_ids":"AFG.MS.MIL.XPRT.KD","freq":"1Y","missing-data":"REMOVE"},"date":"2023-12-19"}
+{"_id":{"$oid":"6581da861c3b7754bce5fe9d"},"query":{"api_ids":"DZA.TX.VAL.INSF.ZS.WT","freq":"1Y","missing-data":"REMOVE"},"date":"2023-12-19"}
+{"_id":{"$oid":"6581da8d1c3b7754bce5fe9e"},"query":{"api_ids":"DZA.TX.VAL.INSF.ZS.WT,ATG.TX.VAL.INSF.ZS.WT","freq":"1Y","missing-data":"REMOVE"},"date":"2023-12-19"}
+{"_id":{"$oid":"6581de3085283c2b6fafc594"},"query":{"api_ids":"IntrinioMMM","freq":"1D","missing-data":"REMOVE"},"date":"2023-12-19"}
+{"_id":{"$oid":"6581e4b1b7dcd63a3ecf93ac"},"query":{"api_ids":"LNDGLDPMGBP","freq":"1D","missing-data":"REMOVE"},"date":"2023-12-19"}
+{"_id":{"$oid":"6581e5f62d2f08d8ca372b72"},"query":{"api_ids":"LNDGLDAMGBP,LNDGLDAMUSD,LNDGLDPMGBP,LNDGLDPMUSD","freq":"1D","missing-data":"REMOVE"},"date":"2023-12-19"}
+{"_id":{"$oid":"6581e6d8d563e1be7df47c3a"},"query":{"api_ids":"201"},"date":"2023-12-19"}
+{"_id":{"$oid":"65828bb5d10ef7c2a9f47c3a"},"query":{"api_ids":"142"},"date":"2023-12-20"}
