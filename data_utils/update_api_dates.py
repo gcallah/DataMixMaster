@@ -20,10 +20,11 @@ import api_data.api_query as aqry
 import report.create_report as crpt
 
 which_date = START_DATE
+RECENT_YEAR = '2021'
 
 
 def extract() -> list:
-    return aqry.select({ACTIVE: True, START_DATE: {'$exists': False}})
+    return aqry.select({ACTIVE: True, which_date: {'$exists': False}})
 
 
 def add_date(dsrc: dict):
@@ -34,7 +35,12 @@ def add_date(dsrc: dict):
         if which_date == START_DATE:
             dsrc[START_DATE] = dset.get_first_date()
         else:
-            dsrc[END_DATE] = dset.get_last_date()
+            end_date = dset.get_last_date()
+            if end_date > RECENT_YEAR:
+                return None
+            else:
+                print(f'Setting {end_date=}')
+                dsrc[END_DATE] = end_date
         return dsrc
     except Exception as e:
         print(f'{e=}')
@@ -62,14 +68,21 @@ def load(dsrcs: list) -> int:
 
 def main():
     global which_date
+    print(f'{which_date=}')
+    ret = SUCCESS
     if len(sys.argv) < 2:
+        print('setting which date to start date')
         which_date == START_DATE
     else:
-        which_date == sys.argv[1]
-    dsrcs = extract()
+        print('setting which date to argv 1')
+        print(f'{sys.argv[1]=}')
+        which_date = sys.argv[1]
+        print(f'{which_date=}')
+    print(f'{which_date=}')
+    # dsrcs = extract()
     # cmn.print_data(dsrcs)
-    dsrcs = transform(dsrcs)
-    ret = load(dsrcs)
+    # dsrcs = transform(dsrcs)
+    # ret = load(dsrcs)
     if ret != SUCCESS:
         print(f'Error: {ret=}')
 
