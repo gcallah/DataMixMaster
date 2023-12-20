@@ -5,23 +5,34 @@ from common.constants import (  # noqa F401
     SUCCESS,
 )
 
-from common.api_consts import API_ID
+from common.api_consts import (
+    ACTIVE,
+    API_ID,
+)
 
 import data_utils.dcommon as cmn
 
 import api_data.api_query as aqry
 
+import report.create_report as crpt
+
 
 def extract() -> list:
-    return aqry.select({START_DATE: {'$exists': False}})
+    return aqry.select({ACTIVE: True, START_DATE: {'$exists': False}})
 
 
-def update_field(dsrc: dict):
-    dsrc[START_DATE] = None  # what ?
+def add_date(dsrc: dict):
+    print(f'{dsrc[API_ID]=}')
+    try:
+        dset = crpt.fetch_data([dsrc[API_ID]], '', '', '', '')
+        dsrc[START_DATE] = dset.get_first_date()
+        return dsrc
+    except Exception as e:
+        print(f'{e=}')
 
 
 def transform(dsrcs: list) -> list:
-    return cmn.transform(dsrcs, update_field)
+    return cmn.transform(dsrcs, add_date)
 
 
 def create_filter(dsrc: dict) -> dict:
@@ -29,7 +40,7 @@ def create_filter(dsrc: dict) -> dict:
 
 
 def create_update(dsrc: dict) -> dict:
-    return {START_DATE: dsrc[START_DATE]}
+    return {START_DATE: dsrc.get(START_DATE, '')}  # some fetches failed!
 
 
 def load(dsrcs: list) -> int:
@@ -42,11 +53,11 @@ def load(dsrcs: list) -> int:
 
 def main():
     dsrcs = extract()
-    cmn.print_data(dsrcs)
-    # dsrcs = transform(dsrcs)
-    # ret = load(dsrcs)
-    # if ret != SUCCESS:
-    #     print(f'Error: {ret=}')
+    # cmn.print_data(dsrcs)
+    dsrcs = transform(dsrcs)
+    ret = load(dsrcs)
+    if ret != SUCCESS:
+        print(f'Error: {ret=}')
 
 
 if __name__ == '__main__':

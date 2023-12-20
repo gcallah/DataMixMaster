@@ -14,9 +14,9 @@ import report.data_set as ds
 
 def fetch_dsrcs() -> list:
     # we can just fetch one for testing:
-    res = [ aqry.fetch_API('ZWE.SH.STA.OWAD.ZS') ]
-    print(f'{res=}')
-    # res = aqry.fetch_IDs()
+    # res = [ aqry.fetch_API('ZWE.SH.STA.OWAD.ZS') ]
+    # print(f'{res=}')
+    res = aqry.fetch_IDs()
     dsrcs = []
     for rec in res:
         dsrcs.append(rec[API_ID])
@@ -38,7 +38,7 @@ def check_dsrcs(dsrcs: list):
             if not isinstance(dset, ds.DataSet):
                 print(f'{dsrc_id=} failed; reason unknown', file=sys.stderr)
             end_date = dset.get_end_date()
-            print(f'{dset=}')
+            # print(f'{dset=}')
             if end_date is not None:
                 print(f'{end_date=}')
         except Exception as e:
