@@ -1,3 +1,6 @@
+import sys
+import time
+
 from common.constants import (  # noqa F401
     END_DATE,
     ERROR,
@@ -16,6 +19,8 @@ import api_data.api_query as aqry
 
 import report.create_report as crpt
 
+which_date = START_DATE
+
 
 def extract() -> list:
     return aqry.select({ACTIVE: True, START_DATE: {'$exists': False}})
@@ -24,8 +29,12 @@ def extract() -> list:
 def add_date(dsrc: dict):
     print(f'{dsrc[API_ID]=}')
     try:
+        time.sleep(.4)  # to avoid get rate limited by sources
         dset = crpt.fetch_data([dsrc[API_ID]], '', '', '', '')
-        dsrc[START_DATE] = dset.get_first_date()
+        if which_date == START_DATE:
+            dsrc[START_DATE] = dset.get_first_date()
+        else:
+            dsrc[END_DATE] = dset.get_last_date()
         return dsrc
     except Exception as e:
         print(f'{e=}')
@@ -40,7 +49,7 @@ def create_filter(dsrc: dict) -> dict:
 
 
 def create_update(dsrc: dict) -> dict:
-    return {START_DATE: dsrc.get(START_DATE, '')}  # some fetches failed!
+    return {which_date: dsrc.get(which_date, '')}  # some fetches failed!
 
 
 def load(dsrcs: list) -> int:
@@ -52,6 +61,11 @@ def load(dsrcs: list) -> int:
 
 
 def main():
+    global which_date
+    if len(sys.argv) < 2:
+        which_date == START_DATE
+    else:
+        which_date == sys.argv[1]
     dsrcs = extract()
     # cmn.print_data(dsrcs)
     dsrcs = transform(dsrcs)
