@@ -921,7 +921,7 @@
 {"_id":{"$oid":"6570aa498eef022f44b47c8d"},"API_ID":"PAYEMS","fetches":1,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"6570aa4c8eef022f44b47c8e"},"API_ID":"69","fetches":1,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"6570aa4d8eef022f44b47c8f"},"API_ID":"140","fetches":1,"errors":0,"consec_errors":0}
-{"_id":{"$oid":"6570aa4f8eef022f44b47c90"},"API_ID":"164","fetches":1,"errors":0,"consec_errors":0}
+{"_id":{"$oid":"6570aa4f8eef022f44b47c90"},"API_ID":"164","fetches":2,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"6570aa518eef022f44b47c91"},"API_ID":"MRTSSM44X72USS","fetches":1,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"6570aa568eef022f44b47c92"},"API_ID":"172","fetches":1,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"6570aa598eef022f44b47c93"},"API_ID":"PSAVERT","fetches":1,"errors":0,"consec_errors":0}
