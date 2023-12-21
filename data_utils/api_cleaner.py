@@ -2,14 +2,16 @@ import data.db_connect as dbc
 
 import api_data.api_query as aqry
 
-from common.constants import NAME
+from common.constants import NAME, START_DATE
+
+from common.api_consts import API_ID
 
 from datasource.sources.wbank_source import INDICATOR
 
-FLD_TO_CLEAN = 'descr'  # different each run
-BAD_PAT = ' (from The World Bank)'
+FLD_TO_CLEAN = 'start_date'  # different each run
+BAD_PAT = '-'
 # BAD_PAT2 = '  '
-GOOD_PAT = ''
+GOOD_PAT = '/'
 
 db_nm = None
 
@@ -23,10 +25,10 @@ def create_filter():
     """
     This one you fill in "by hand."
     """
-    return {INDICATOR: 'EN.ATM.CO2E.PC'}
+    return {START_DATE: {"$regex": '-'}}
 
 
-def fetch_data() -> list:
+def extract() -> list:
     global db_nm
     if not db_nm:
         connect()
@@ -43,13 +45,13 @@ def clean_func(rec):
     return rec
 
 
-def clean_data(recs):
+def transform(recs):
     for rec in recs:
         clean_func(rec)
     return recs
 
 
-def store_data(recs):
+def load(recs):
     for rec in recs:
         print(f'Going to update API_ID: {rec[aqry.API_ID]}')
         dbc.update_fld(db_nm, aqry.API_COLLECT,
@@ -62,12 +64,12 @@ def main():
     connect()
     print(f'Cleaning data using: {db_nm}')
     input('If this is correct, press any key to continue, or ctrl-c to exit.')
-    recs = fetch_data()
-    recs = clean_data(recs)
+    recs = extract()
+    recs = transform(recs)
     for rec in recs:
         print(f'{rec[FLD_TO_CLEAN]=}')
     input('Press any key to continue')
-    store_data(recs)
+    load(recs)
 
 
 if __name__ == '__main__':

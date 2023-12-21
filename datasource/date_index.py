@@ -95,7 +95,6 @@ class DateIndex():
                 raise ValueError(f'Bad freq sent to DateIndex: {freq}')
         self.freq = freq
         if start is not None and end is not None:
-            print(f'{type(start)=}, {type(end)=}')
             if not start < end:
                 raise ValueError('Start date must be before end date: '
                                  + f'{start=}, {end=}')

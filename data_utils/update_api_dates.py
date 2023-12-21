@@ -24,6 +24,8 @@ RECENT_YEAR = '2021'
 
 
 def extract() -> list:
+    # for debugging we can narrow our selection:
+    # return aqry.select({API_ID: '25'})
     return aqry.select({ACTIVE: True, which_date: {'$exists': False}})
 
 
@@ -36,9 +38,11 @@ def add_date(dsrc: dict):
             dsrc[START_DATE] = dset.get_first_date()
         else:
             end_date = dset.get_last_date()
+            print(f'*******\nProcessing end date; {end_date=}\n*******')
             if end_date > RECENT_YEAR:
                 return None
             else:
+                end_date = end_date.replace('-', '/')
                 print(f'Setting {end_date=}')
                 dsrc[END_DATE] = end_date
         return dsrc
@@ -68,21 +72,18 @@ def load(dsrcs: list) -> int:
 
 def main():
     global which_date
-    print(f'{which_date=}')
     ret = SUCCESS
     if len(sys.argv) < 2:
         print('setting which date to start date')
         which_date == START_DATE
     else:
         print('setting which date to argv 1')
-        print(f'{sys.argv[1]=}')
         which_date = sys.argv[1]
-        print(f'{which_date=}')
     print(f'{which_date=}')
-    # dsrcs = extract()
+    dsrcs = extract()
     # cmn.print_data(dsrcs)
-    # dsrcs = transform(dsrcs)
-    # ret = load(dsrcs)
+    dsrcs = transform(dsrcs)
+    ret = load(dsrcs)
     if ret != SUCCESS:
         print(f'Error: {ret=}')
 

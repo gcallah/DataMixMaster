@@ -191,7 +191,6 @@ class DataFrame():
         return _col_formatter
 
     def format_col(self, col_nm, fmt):
-        print('in format col')
         fmt_str = '{:,' + fmt + '}'
         self.pd_df[col_nm] = self.pd_df[col_nm].map(self._adj_fmt(fmt_str))
 

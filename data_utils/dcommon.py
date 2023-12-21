@@ -38,10 +38,14 @@ def extract_csv(fl_nm: str, first_data_row: int) -> list:
 
 def transform(data, tfunc) -> list:
     tdata = []
+    # i = 0
     for rec in data:
         trec = tfunc(rec)
         if trec:
             tdata.append(tfunc(rec))
+        # if i > 3:
+        #     break
+        # i += 1
     return tdata
 
 
