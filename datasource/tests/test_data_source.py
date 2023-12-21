@@ -7,9 +7,6 @@ import datasource.data_source as dsrc
 from datasource.data_source import GOOD_DSRC_JSON
 
 
-BAD_COL_DICT = {'col1': {dsrc.RENAME: 3.14}, 'col2': {dsrc.DOMAIN: 'oooooh'}}
-
-
 @patch('api_data.cat_query.exists', return_value=True)
 def test_ds_get_data(mock_cat_exists):
     new_ds = dsrc.DataSource.from_json(GOOD_DSRC_JSON)

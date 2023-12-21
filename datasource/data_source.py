@@ -14,18 +14,15 @@ from common.api_consts import (
     CAT_CODE,
     CAT_CODE2,
     CITE,
-    COLS,
     COUNTRY,
     CREATE_DATE,
     DATA,
     DESCR,
     DOMAIN,
-    DROP,
     DTYPE,
     NAME,
     OBJ_ID_NM,
     PASS_PHRASE,
-    RENAME,
     STYPE,
     TIME_SERIES,
     UNITS,
@@ -80,21 +77,12 @@ DEF_API_SUBSET = {'KouKou': 1, 'SFA': 1, 'Africa': 0, 'Test': 1}
 GOOD_COL_NM = 'a good name'
 GOOD_COL_RENM = 'another good one'
 
-GOOD_COL_DICT = {'col1': {RENAME: 'col1A',
-                          DROP: False,
-                          DOMAIN: DOM_DEFAULT},
-                 'col2': {RENAME: None,
-                          DROP: True}}
+GOOD_DATA_COL = 'col1'
 
-GOOD_COL_JSON = {DROP: False,
-                 RENAME: GOOD_COL_RENM,
-                 DOMAIN: DOM_DEFAULT}
 DATASOURCE = 'DataSource'
 
 COL_POS = 0
 COL_NM = 1
-OMIT = 'omit'
-INCLUDE = 'include'
 
 FAKE_1 = 'fake_col1'
 FAKE_2 = 'fake_col2'
@@ -392,7 +380,7 @@ GOOD_DSRC_JSON = {API_ID: TEST_API_ID,
                   CAT_CODE: 'MACRO',
                   DTYPE: TIME_SERIES,
                   STYPE: DAILY,
-                  COLS: GOOD_COL_DICT,
+                  DATA_COL: GOOD_DATA_COL,
                   DOMAIN: DOM_DEFAULT,
                   API_SUBSET: DEF_API_SUBSET}
 
