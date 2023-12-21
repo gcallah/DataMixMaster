@@ -1526,3 +1526,4 @@
 {"_id":{"$oid":"6582a3392d2f08d8ca372b78"},"query":{"api_ids":"IntrinioAMGN"},"date":"2023-12-20"}
 {"_id":{"$oid":"6582d6e282349e06aa0c2c46"},"query":{"api_ids":"164"},"date":"2023-12-20"}
 {"_id":{"$oid":"6582db2a82349e06aa0c2c47"},"query":{"api_ids":"IHLIDXUSOH"},"date":"2023-12-20"}
+{"_id":{"$oid":"65832796077e5b6ad2372b73"},"query":{"api_ids":"25"},"date":"2023-12-20"}
