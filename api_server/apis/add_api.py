@@ -67,7 +67,6 @@ class AddNewDataSource(Resource):
             if ret is None:
                 raise wz.NotAcceptable(f'Data for {source} was not accepted.')
         except ValueError as e:
-            print('In ValueError')
             raise wz.NotAcceptable(str(e))
         aqry.add(new_dsrc.to_json())
         return {MESSAGE: 'Data source added!'}

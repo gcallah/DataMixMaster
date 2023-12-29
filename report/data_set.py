@@ -23,6 +23,7 @@ from common.api_consts import (
     DATA_COL,
     DOMAIN,
     NAME,
+    URL,
 )
 import common.time_fmts as tfmt
 
@@ -905,6 +906,7 @@ COL_NEW_NM = 'unlikely to be the old name'
 RENAME_TEST_DSRC_INFO = {
     DATA_COL: TEST_COL_NM,
     NAME: COL_NEW_NM,
+    URL: 'https://www.fakeurl.com',
 }
 
 

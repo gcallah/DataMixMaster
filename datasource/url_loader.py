@@ -106,7 +106,9 @@ def build_full_url(api_info: dict, exclude=None) -> str:
     url: str
         The URL to be called, complete with query string.
     """
-    url = api_info.get(URL, '')
+    url = api_info.get(URL)
+    if not url:
+        raise ValueError("In build_full_url, url is empty")
     _sub_var_params(api_info)
     params = api_info.get(PARAMS, None)
     if params:

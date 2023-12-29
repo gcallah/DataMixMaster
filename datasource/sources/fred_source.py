@@ -57,6 +57,10 @@ class FredSource(jsrc.JsonSource):
         else:
             return flds[PARAMS][SERIES_ID]
 
+    def get_flds_to_remove(self):
+        # return [URL, LEGACY, COL_HDR_PATH, DATA_PATH]
+        return []
+
     def _defaults(self, flds):
         super()._defaults(flds)
         self.flds[URL] = FRED_URL
