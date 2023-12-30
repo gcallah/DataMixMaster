@@ -133,6 +133,13 @@ class DataSource(RepoObj):
         """
         return cls(flds)
 
+    def get_flds_to_remove(self):
+        """
+        By default no fields are removed for the database version of a
+        datasource.
+        """
+        return []
+
     def _validate_flds(self, flds):
         """
         Shorten and simplify init by putting the checking in here.
@@ -198,7 +205,7 @@ class DataSource(RepoObj):
         """
         So descendants with special URL construction can override.
         """
-        self.loader = uldr.UrlLoader(flds.get(URL, ''))
+        self.loader = uldr.UrlLoader(self.flds.get(URL, ''))
 
     def _check_mand_flds(self, flds):
         return True
@@ -236,7 +243,7 @@ class DataSource(RepoObj):
         else:
             self.create_date = tfmt.get_today()
 
-    def to_json(self):
+    def to_json(self, exclude=True):
         """
         We don't want to include the `data` member in the JSON version of
         our data sources, because we are going to put this into the DB, and
@@ -244,7 +251,11 @@ class DataSource(RepoObj):
         the DB!
         And PASS_PHRASE is private.
         """
-        return tjs.to_json(self, excludes=[DATA, PASS_PHRASE, OBJ_ID_NM])
+        excludes = []
+        if exclude:
+            excludes = [DATA, PASS_PHRASE, OBJ_ID_NM]
+            excludes += self.get_flds_to_remove()
+        return tjs.to_json(self, excludes)
 
     def __repr__(self):
         return json.dumps(self.to_json(), indent=4)
