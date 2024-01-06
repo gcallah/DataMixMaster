@@ -777,7 +777,7 @@ class DataSet(object):
             self.shift_align_origin(origin)
 
 
-def dset_from_raw_data(api_id, api_info, api_data):
+def dset_from_raw_data(api_id, api_info, api_data, dsrc):
     """
     Return a DataSet from a data source's data.
     Parameters
@@ -796,9 +796,9 @@ def dset_from_raw_data(api_id, api_info, api_data):
         raise ValueError(f'Unable to extract dataframe for {api_id=};'
                          f'{str(e)}')
     try:
-        if api_info.get(DATA_COL, False):
+        if dsrc.get_data_col():
             dframe.create_prim_key(api_info)
-            drop_cols(api_info, dframe)
+            drop_cols(dsrc, dframe)
             col = get_single_col(api_info, dframe)
             rename_col(api_info, dframe, col)
             # Note: the single column is put into an array since a dataset
@@ -817,21 +817,17 @@ def dset_from_raw_data(api_id, api_info, api_data):
 
 
 # sample data to test drop_cols():
-DROP_TEST_DSRC_INFO = {
-    DATA_COL: TEST_COL2_NM
-}
 COL_TO_DROP = TEST_COL_NM
 
 
-def drop_cols(dsrc_info: dict, dframe: dfr.DataFrame):
+def drop_cols(dsrc: dsrc.DataSource, dframe: dfr.DataFrame):
     """
     Removes all columns that are NOT specified in the datasource's
     data_col field.
     Note: We have to specifically avoid removing the pk_nm column
     """
     cols_to_drop = dframe.get_col_names()
-    cols_to_drop.remove(dsrc_info[DATA_COL])
-    # cols_to_drop.remove(dsrc_info[PK_NM])
+    cols_to_drop.remove(dsrc.get_data_col())
     if cols_to_drop:
         dframe.drop_cols(cols_to_drop)
 
