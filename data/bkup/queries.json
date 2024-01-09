@@ -1528,3 +1528,6 @@
 {"_id":{"$oid":"6582db2a82349e06aa0c2c47"},"query":{"api_ids":"IHLIDXUSOH"},"date":"2023-12-20"}
 {"_id":{"$oid":"65832796077e5b6ad2372b73"},"query":{"api_ids":"25"},"date":"2023-12-20"}
 {"_id":{"$oid":"659823e896dfbb61d2b707a2"},"query":{"api_ids":"SOFR30DAYAVG","freq":"1D","missing-data":"REMOVE"},"date":"2024-01-05"}
+{"_id":{"$oid":"65999662f2de6bbc03302402"},"query":{"api_ids":"RRSFS"},"date":"2024-01-06"}
+{"_id":{"$oid":"659c20fe40211a7b834b10a8"},"query":{"api_ids":"CASTHPI,ACTLISCOUCA,CACCLAIMS","freq":"1Q","missing-data":"LEAVE"},"date":"2024-01-08"}
+{"_id":{"$oid":"659c2e3940211a7b834b10a9"},"query":{},"date":"2024-01-08"}

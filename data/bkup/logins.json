@@ -84,4 +84,5 @@
 {"_id":{"$oid":"6579d27241e4e293d85416e5"},"email":"sawkilldevelopment@gmail.com","logins":["2023/12/13"]}
 {"_id":{"$oid":"657cbc1f41e4e293d8c6902b"},"email":"shikhar.agarwal@morganstanley.com","logins":["2023/12/15"]}
 {"_id":{"$oid":"657f77d541e4e293d82b5a54"},"email":"jpaithnard@boadtitrisation.org","logins":["2023/12/17"]}
-{"_id":{"$oid":"659823af636ea1868eb034df"},"email":"manmadh.balaji@spglobal.com","logins":["2024/01/05"]}
+{"_id":{"$oid":"659823af636ea1868eb034df"},"email":"manmadh.balaji@spglobal.com","logins":["2024/01/05","2024/01/08","2024/01/08"]}
+{"_id":{"$oid":"659c76d6ab99f8db7ccb8216"},"email":"jpizzolato@royalmedia.com","logins":["2024/01/08"]}
