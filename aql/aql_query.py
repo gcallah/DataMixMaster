@@ -31,13 +31,15 @@ class SourceID(aent.AQLField):
         try:
             api_id = self.value
             api_info = aqry.get_data_source(api_id)
+            dsrc = aqry.get_data_source(api_id)
             if not api_info:
                 raise ValueError(f"No API found with {api_id=}.")
             api_data = aqry.get_data_source_data(api_id,
                                                  data_src=api_info)
             if not api_data:
                 raise ValueError(f"No data found for {api_id=}.")
-            dset = ds.dset_from_raw_data(api_id, api_info, api_data)
+            dset = ds.dset_from_raw_data(api_id, api_info, api_data,
+                                         dsrc=dsrc)
         except Exception as e:
             print(f'Exception handling src_id: {self.value}')
             print(f'Exception message: {str(e)}')

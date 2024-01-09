@@ -4,13 +4,14 @@
 This file contains the tests for the DataSet class.
 """
 import copy
-import os
 from copy import deepcopy
-import pathlib
 import json
+import pathlib
+import os
 
 import numpy as np
 import pytest
+from unittest.mock import patch
 
 import data.domain as dom
 import data.freq as frq
@@ -19,6 +20,7 @@ import datasource.date_index as di
 import datasource.data_frame as dfr
 import datasource.missing_data as md
 import datasource.sort_order as sord
+import datasource.data_source as dsrc
 import report.data_set as ds
 
 from datasource.col import Col
@@ -42,6 +44,12 @@ TEST_QRY_STR = {TITLE: 'Just a sample'}
 def dsrc_info():
     with open(f'{TEST_DATA_DIR}/{API_INFO_FILE}', 'r') as fl:
         return json.load(fl)
+
+
+@pytest.fixture(scope='function')
+@patch('api_data.cat_query.exists', return_value=True)
+def test_dsrc(cat_mock, dsrc_info):
+    return dsrc.DataSource.from_json(dsrc_info)
 
 
 @pytest.fixture(scope='function')
@@ -335,9 +343,12 @@ def test_not_eq():
     )
     assert dset1 != dset2
 
-
-def test_drop_cols(new_drop_dframe):
-    ds.drop_cols(ds.DROP_TEST_DSRC_INFO, new_drop_dframe)
+@patch('api_data.cat_query.exists', return_value=True)
+def test_drop_cols(mock_cat, new_drop_dframe):
+    good_dsrc_copy = dsrc.GOOD_DSRC_JSON.copy()
+    good_dsrc_copy[ds.DATA_COL] = ds.TEST_COL2_NM
+    new_ds = dsrc.DataSource.from_json(good_dsrc_copy)
+    ds.drop_cols(new_ds, new_drop_dframe)
     assert ds.COL_TO_DROP not in new_drop_dframe
 
 
@@ -711,11 +722,12 @@ def test_fmt_val_for_json_float64():
     assert isinstance(ret, float)
 
 
-def test_dset_from_raw_data(dsrc_info):
+def test_dset_from_raw_data(dsrc_info, test_dsrc):
     API_ID = 'FakeAPI'
     with open(f'{TEST_DATA_DIR}/{API_DATA_FILE}', 'r') as fl:
         data_json = json.load(fl)
-    assert isinstance(ds.dset_from_raw_data(API_ID, dsrc_info, data_json),
+    assert isinstance(ds.dset_from_raw_data(API_ID, dsrc_info, data_json,
+                                            test_dsrc),
                       ds.DataSet)
 
 

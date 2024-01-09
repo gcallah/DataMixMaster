@@ -281,6 +281,9 @@ class DataSource(RepoObj):
     def get_freq(self):
         return str(self.flds[STYPE])
 
+    def get_data_col(self):
+        return self.flds.get(DATA_COL, None)
+
     def get_data(self):
         """
         Return the data for this data source.
