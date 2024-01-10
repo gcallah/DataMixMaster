@@ -10,6 +10,7 @@ import json
 import pytest
 
 import numpy as np
+from unittest.mock import patch
 
 from common.api_consts import (
     DEF_PK_NM
@@ -223,11 +224,13 @@ def test_add_cols(new_dframe):
     assert 'new_col' in pd_df
 
 
-def test_create_prim_key(new_dframe):
+@patch('api_data.cat_query.exists', return_value=True)
+def test_create_prim_key(cat_mock, new_dframe):
     """
     Make sure that after we make the primary key, we have a DatetimeIndex.
     """
-    new_dframe.create_prim_key(dsrc.GOOD_DSRC_JSON)
+    print(dsrc.get_test_data_source())
+    new_dframe.create_prim_key(dsrc.get_test_data_source())
     assert new_dframe.is_index_datetime()
 
 

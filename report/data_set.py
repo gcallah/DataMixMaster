@@ -797,7 +797,7 @@ def dset_from_raw_data(api_id, api_info, api_data, dsrc):
                          f'{str(e)}')
     try:
         if dsrc.get_data_col():
-            dframe.create_prim_key(api_info)
+            dframe.create_prim_key(dsrc)
             drop_cols(dsrc, dframe)
             col = get_single_col(api_info, dframe)
             rename_col(api_info, dframe, col)

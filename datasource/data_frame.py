@@ -13,8 +13,8 @@ import numpy as np
 import pandas as pd
 
 from common.api_consts import (
-    API_ID, BY_COL_NM, DTYPE, KEY_TYPE,
-    MULTI_COL_DATE, PK_FMT, PK_NM, STYPE
+    BY_COL_NM,
+    MULTI_COL_DATE,
 )
 import common.time_fmts as tfmt
 
@@ -23,6 +23,7 @@ import data.freq as frq
 import datasource.col as col
 import datasource.date_index as di
 import datasource.data_series as dsrs
+import datasource.data_source as datasource
 import datasource.dtype as dtyp
 import datasource.missing_data as md
 from datasource.multi_col_date import MULTI_COL_DATE_PARTS
@@ -319,17 +320,17 @@ class DataFrame():
     def floor_year(self):
         self.pd_df.index = di.floor_year(self.pd_df.index)
 
-    def create_prim_key(self, api_info):
-        key_type = api_info.get(KEY_TYPE)
+    def create_prim_key(self, dsrc):
+        key_type = dsrc.get_key_type()
         if key_type == BY_COL_NM:
-            self.pd_df.set_index(api_info.get(PK_NM), inplace=True)
+            self.pd_df.set_index(dsrc.get_pk_nm(), inplace=True)
         elif key_type == MULTI_COL_DATE:
-            date_parts = api_info.get(MULTI_COL_DATE_PARTS)
+            date_parts = dsrc.get_multi_col_date_parts()
             if not date_parts:
                 raise ValueError(f'{MULTI_COL_DATE_PARTS=} missing for '
-                                 + f'{api_info[API_ID]=}')
+                                 + f'{dsrc.get_id()=}')
             self.multi_col_date_key(date_parts)
-        self.pd_df = get_common_key_name(api_info, self.pd_df)
+        self.pd_df = get_common_key_name(dsrc, self.pd_df)
         self.pd_df.sort_index(inplace=True)
 
     def set_date_range(self, start_date, end_date):
@@ -460,17 +461,19 @@ def add_cols(cols_to_add: dict, df: pd.DataFrame):
     return df
 
 
-def get_common_key_name(api_info: dict, df: pd.DataFrame) -> pd.DataFrame:
+def get_common_key_name(
+    dsrc: datasource.DataSource, df: pd.DataFrame
+) -> pd.DataFrame:
     """
     We rename the primary key to a common name to easily
     merge DataFrames later on.
     """
-    pk_nm = pk.get_default_pk_nm(freq=api_info.get(STYPE))
+    pk_nm = pk.get_default_pk_nm(freq=dsrc.get_s_type())
     df.index = df.index.rename(pk_nm)
-    _type_index(api_info.get(DTYPE),
-                api_info.get(STYPE),
+    _type_index(dsrc.get_d_type(),
+                dsrc.get_s_type(),
                 df,
-                api_info.get(PK_FMT))
+                dsrc.get_pk_fmt())
     return df
 
 
