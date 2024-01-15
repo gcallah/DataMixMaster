@@ -6,6 +6,7 @@ for all data sources.
 import random
 import string
 import json
+from copy import deepcopy
 
 from common.api_consts import (
     ACTIVE,
@@ -19,15 +20,19 @@ from common.api_consts import (
     DATA,
     DESCR,
     DOMAIN,
-    DTYPE,
     NAME,
     OBJ_ID_NM,
     PASS_PHRASE,
-    STYPE,
     TIME_SERIES,
     UNITS,
     URL,
     DATA_COL,
+    KEY_TYPE,
+    PK_NM,
+    PK_FMT,
+    STYPE,
+    DTYPE,
+    MULTI_COL_DATE,
 )
 from common.constants import START_DATE, END_DATE
 import common.form_filler as ff
@@ -284,6 +289,24 @@ class DataSource(RepoObj):
     def get_data_col(self):
         return self.flds.get(DATA_COL, None)
 
+    def get_key_type(self):
+        return self.flds.get(KEY_TYPE, None)
+
+    def get_multi_col_date_parts(self):
+        return self.flds.get(MULTI_COL_DATE, None)
+
+    def get_pk_nm(self):
+        return self.flds.get(PK_NM, None)
+
+    def get_pk_fmt(self):
+        return self.flds.get(PK_FMT, None)
+
+    def get_s_type(self):
+        return self.flds.get(STYPE, None)
+
+    def get_d_type(self):
+        return self.flds.get(DTYPE, None)
+
     def get_data(self):
         """
         Return the data for this data source.
@@ -403,8 +426,13 @@ def get_form_descr():
     return ff.get_form_descr(DSRC_COMMON_FLDS)
 
 
+def get_good_dsrc_json():
+    return deepcopy(GOOD_DSRC_JSON)
+
+
 def get_test_data_source():
-    return DataSource(GOOD_DSRC_JSON)
+    print(GOOD_DSRC_JSON)
+    return DataSource.from_json(GOOD_DSRC_JSON)
 
 
 def main():

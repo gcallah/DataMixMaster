@@ -20,7 +20,7 @@ BAD_ID = 'We should never get this as an ID!'
 BAD_CREATOR = 'This is a rubbish creator!'
 
 TEST_DS_REPO = aqry.load_repos()
-TEST_DSRC = dsrc.GOOD_DSRC_JSON
+TEST_DSRC = dsrc.get_good_dsrc_json()
 TEST_DSRC[CAT_CODE] = 'ANY_CODE'
 TEST_CAT_CODE = 'ANY_CODE'
 TEST_API_ID = dsrc.TEST_API_ID
