@@ -229,7 +229,6 @@ def test_create_prim_key(cat_mock, new_dframe):
     """
     Make sure that after we make the primary key, we have a DatetimeIndex.
     """
-    print(dsrc.get_test_data_source())
     new_dframe.create_prim_key(dsrc.get_test_data_source())
     assert new_dframe.is_index_datetime()
 

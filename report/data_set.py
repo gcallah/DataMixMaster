@@ -18,12 +18,12 @@ from common.api_consts import (
     API_KEY_FLD,
     DTYPE,
     PARAMS,
-    SOURCE,
     STYPE,
     DATA_COL,
-    DOMAIN,
     NAME,
     URL,
+    DOMAIN,
+    CAT_CODE,
 )
 import common.time_fmts as tfmt
 
@@ -777,7 +777,7 @@ class DataSet(object):
             self.shift_align_origin(origin)
 
 
-def dset_from_raw_data(api_id, api_info, api_data, dsrc):
+def dset_from_raw_data(api_id, api_info, api_data, datasource):
     """
     Return a DataSet from a data source's data.
     Parameters
@@ -796,10 +796,10 @@ def dset_from_raw_data(api_id, api_info, api_data, dsrc):
         raise ValueError(f'Unable to extract dataframe for {api_id=};'
                          f'{str(e)}')
     try:
-        if dsrc.get_data_col():
-            dframe.create_prim_key(dsrc)
-            drop_cols(dsrc, dframe)
-            col = get_single_col(api_info, dframe)
+        if datasource.get_data_col():
+            dframe.create_prim_key(datasource)
+            drop_cols(datasource, dframe)
+            col = get_single_col(datasource, dframe)
             rename_col(api_info, dframe, col)
             # Note: the single column is put into an array since a dataset
             # can be created from two datasources
@@ -820,23 +820,16 @@ def dset_from_raw_data(api_id, api_info, api_data, dsrc):
 COL_TO_DROP = TEST_COL_NM
 
 
-def drop_cols(dsrc: dsrc.DataSource, dframe: dfr.DataFrame):
+def drop_cols(datasource: dsrc.DataSource, dframe: dfr.DataFrame):
     """
     Removes all columns that are NOT specified in the datasource's
     data_col field.
     Note: We have to specifically avoid removing the pk_nm column
     """
     cols_to_drop = dframe.get_col_names()
-    cols_to_drop.remove(dsrc.get_data_col())
+    cols_to_drop.remove(datasource.get_data_col())
     if cols_to_drop:
         dframe.drop_cols(cols_to_drop)
-
-
-def _get_source(dsrc_info: dict):
-    """
-    This must be modified to work per col!
-    """
-    return dsrc_info.get(SOURCE, '')
 
 
 def _get_cite(dsrc_info: dict):
@@ -853,29 +846,22 @@ def _get_descr(dsrc_info: dict):
     return dsrc_info.get(dsrc.DESCR, '')
 
 
-def _get_units(dsrc_info: dict):
-    """
-    This must be modified to work per col!
-    """
-    return dsrc_info.get(dsrc.UNITS, '')
-
-
-def get_single_col(dsrc_info: dict, dframe: dfr.DataFrame):
+def get_single_col(datasource: dsrc.DataSource, dframe: dfr.DataFrame):
     """
     Puts the data column into the correct format,
     note that the fact it is an array is a temporary holdover
     """
     footnotes = {
-        dsrc.UNITS: _get_units(dsrc_info),
-        SOURCE: _get_source(dsrc_info),
-        dsrc.CITE: _get_cite(dsrc_info),
-        col.LINK: uldr.build_full_url(dsrc_info, exclude=API_KEY_FLD),
-        col.DATA_DESCR: _get_descr(dsrc_info),
+        dsrc.UNITS: datasource.get_units(),
+        dsrc.SOURCE: datasource.get_source(),
+        dsrc.CITE: datasource.get_cite(),
+        col.LINK: uldr.build_full_url_new(datasource, exclude=API_KEY_FLD),
+        col.DATA_DESCR: datasource.get_descr(),
     }
-    col_nm = dsrc_info[DATA_COL]
+    col_nm = datasource.get_data_col()
     new_col = Col(
             name=col_nm,
-            domain=_get_domain_new(dsrc_info),
+            domain=datasource.get_domain(),
             footnotes=footnotes
           )
     return new_col
@@ -887,22 +873,15 @@ def _get_col_type(col_nm, dsrc_cols):
     return col.UNKNOWN
 
 
-def _get_domain(col_nm: str, dsrc_cols: dict):
-    if col_nm in dsrc_cols:
-        return dsrc_cols[col_nm].get(col.DOMAIN, dom.DEFAULT)
-    return dom.DEFAULT
-
-
-def _get_domain_new(dsrc_info: dict):
-    return dsrc_info.get(DOMAIN, dom.DEFAULT)
-
-
 # sample data to test rename_cols():
 COL_NEW_NM = 'unlikely to be the old name'
 RENAME_TEST_DSRC_INFO = {
     DATA_COL: TEST_COL_NM,
     NAME: COL_NEW_NM,
     URL: 'https://www.fakeurl.com',
+    DOMAIN: 'default',
+    CAT_CODE: '',
+    STYPE: '1D',
 }
 
 

@@ -114,18 +114,6 @@ def new_drop_dframe():
     return deepcopy(dfr.TEST_DFR_DROP_COLS)
 
 
-def test_get_source(dsrc_info):
-    assert isinstance(ds._get_source(dsrc_info), str)
-
-
-def test_get_descr(dsrc_info):
-    assert isinstance(ds._get_descr(dsrc_info), str)
-
-
-def test_get_units(dsrc_info):
-    assert isinstance(ds._get_units(dsrc_info), str)
-
-
 def test_set_qry_str(new_dset):
     new_dset.set_qry_str(TEST_QRY_STR)
     ds_json = new_dset.to_json()
@@ -351,9 +339,9 @@ def test_drop_cols(mock_cat, new_drop_dframe):
     ds.drop_cols(new_ds, new_drop_dframe)
     assert ds.COL_TO_DROP not in new_drop_dframe
 
-
-def test_rename_cols(new_dframe):
-    col = ds.get_single_col(ds.RENAME_TEST_DSRC_INFO, new_dframe)
+@patch('api_data.cat_query.exists', return_value=True)
+def test_rename_cols(mock_cat, new_dframe):
+    col = ds.get_single_col(dsrc.DataSource.from_json(ds.RENAME_TEST_DSRC_INFO), new_dframe)
     ds.rename_col(ds.RENAME_TEST_DSRC_INFO, new_dframe, col)
     assert ds.COL_NEW_NM in new_dframe
 

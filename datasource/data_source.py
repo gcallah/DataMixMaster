@@ -33,6 +33,8 @@ from common.api_consts import (
     STYPE,
     DTYPE,
     MULTI_COL_DATE,
+    SOURCE,
+    PARAMS,
 )
 from common.constants import START_DATE, END_DATE
 import common.form_filler as ff
@@ -307,6 +309,27 @@ class DataSource(RepoObj):
     def get_d_type(self):
         return self.flds.get(DTYPE, None)
 
+    def get_units(self):
+        return self.flds.get(UNITS, None)
+
+    def get_source(self):
+        return self.flds.get(SOURCE, None)
+
+    def get_descr(self):
+        return self.flds.get(DESCR, None)
+
+    def get_cite(self):
+        return self.flds.get(CITE, None)
+
+    def get_domain(self):
+        return self.flds.get(DOMAIN, None)
+
+    def get_url(self):
+        return self.flds.get(URL, None)
+
+    def get_params(self):
+        return self.flds.get(PARAMS, None)
+
     def get_data(self):
         """
         Return the data for this data source.
@@ -431,7 +454,6 @@ def get_good_dsrc_json():
 
 
 def get_test_data_source():
-    print(GOOD_DSRC_JSON)
     return DataSource.from_json(GOOD_DSRC_JSON)
 
 

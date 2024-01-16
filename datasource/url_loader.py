@@ -121,6 +121,36 @@ def build_full_url(api_info: dict, exclude=None) -> str:
     return url
 
 
+def build_full_url_new(datasource, exclude=None) -> str:
+    """
+    Build the URL for the API, from the stored URL plus possible parameters.
+
+    Parameters
+    ----------
+    datasource: DataSource class object
+        The entirety of the datasource with the API about to be called.
+    exclude: When putting this out to users, we may need to exclude something
+    like our API key.
+
+    Returns
+    -------
+    url: str
+        The URL to be called, complete with query string.
+    """
+    url = datasource.get_url()
+    if not url:
+        raise ValueError("In build_full_url, url is empty")
+    params = datasource.get_params()
+    if params:
+        if exclude and exclude in params:
+            del params[exclude]
+    if params:  # do we still have params after exclude?
+        url += '?'
+        for k, v in params.items():
+            url += f'&{k}={v}'
+    return url
+
+
 def _sub_var_params(api_info: dict):
     """
     Substitute variable_params and insert them into the api_info params.
