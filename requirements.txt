@@ -3,6 +3,7 @@ certifi
 flask==1.1.4
 flask-cors
 flask-restx
+git+ssh://git@github.com/AthenaKouKou/BackEndCore.git
 lxml
 markupsafe==2.0.1
 pandas

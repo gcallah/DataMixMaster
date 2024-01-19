@@ -43,7 +43,9 @@ jobs:
         uses: supercharge/mongodb-github-action@1.8.0
 
       - name: Install necessary packages.
-        run: make dev_env
+        run: |
+          git config --global url."https://${{secrets.ACCESS_TOKEN}}@github".insteadOf https://github"
+          make dev_env
 
       - name: Run Python tests.
         run: make all_tests
