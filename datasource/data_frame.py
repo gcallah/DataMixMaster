@@ -468,10 +468,10 @@ def get_common_key_name(
     We rename the primary key to a common name to easily
     merge DataFrames later on.
     """
-    pk_nm = pk.get_default_pk_nm(freq=dsrc.get_s_type())
+    pk_nm = pk.get_default_pk_nm(freq=dsrc.get_stype())
     df.index = df.index.rename(pk_nm)
-    _type_index(dsrc.get_d_type(),
-                dsrc.get_s_type(),
+    _type_index(dsrc.get_dtype(),
+                dsrc.get_stype(),
                 df,
                 dsrc.get_pk_fmt())
     return df
