@@ -44,7 +44,7 @@ jobs:
 
       - name: Install necessary packages.
         run: |
-          git config --global url."https://${{secrets.ACCESS_TOKEN}}@github".insteadOf https://github"
+          git config --global url."https://${{secrets.ACCESS_TOKEN}}@github".insteadOf https://github
           make dev_env
 
       - name: Run Python tests.
