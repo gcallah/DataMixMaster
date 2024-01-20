@@ -341,8 +341,9 @@ def test_drop_cols(mock_cat, new_drop_dframe):
 
 @patch('api_data.cat_query.exists', return_value=True)
 def test_rename_cols(mock_cat, new_dframe):
-    col = ds.get_single_col(dsrc.DataSource.from_json(ds.RENAME_TEST_DSRC_INFO), new_dframe)
-    ds.rename_col(ds.RENAME_TEST_DSRC_INFO, new_dframe, col)
+    datasource = dsrc.DataSource.from_json(ds.RENAME_TEST_DSRC_INFO)
+    col = ds.get_single_col(datasource, new_dframe)
+    ds.rename_col(datasource, new_dframe, col)
     assert ds.COL_NEW_NM in new_dframe
 
 

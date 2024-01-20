@@ -303,11 +303,11 @@ class DataSource(RepoObj):
     def get_pk_fmt(self):
         return self.flds.get(PK_FMT, None)
 
-    def get_s_type(self):
+    def get_stype(self):
         return self.flds.get(STYPE, None)
 
-    def get_d_type(self):
-        return self.flds.get(DTYPE, None)
+    def get_dtype(self):
+        return self.flds.get(DTYPE, TIME_SERIES)
 
     def get_units(self):
         return self.flds.get(UNITS, None)
@@ -316,19 +316,22 @@ class DataSource(RepoObj):
         return self.flds.get(SOURCE, None)
 
     def get_descr(self):
-        return self.flds.get(DESCR, None)
+        return self.flds.get(DESCR, '')
 
     def get_cite(self):
-        return self.flds.get(CITE, None)
+        return self.flds.get(CITE, '')
 
     def get_domain(self):
-        return self.flds.get(DOMAIN, None)
+        return self.flds.get(DOMAIN, DOM_DEFAULT)
 
     def get_url(self):
         return self.flds.get(URL, None)
 
     def get_params(self):
         return self.flds.get(PARAMS, None)
+
+    def get_name(self):
+        return self.flds.get(NAME, '')
 
     def get_data(self):
         """

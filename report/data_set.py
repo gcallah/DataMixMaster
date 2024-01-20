@@ -800,7 +800,7 @@ def dset_from_raw_data(api_id, api_info, api_data, datasource):
             dframe.create_prim_key(datasource)
             drop_cols(datasource, dframe)
             col = get_single_col(datasource, dframe)
-            rename_col(api_info, dframe, col)
+            rename_col(datasource, dframe, col)
             # Note: the single column is put into an array since a dataset
             # can be created from two datasources
             cols = [col]
@@ -808,10 +808,9 @@ def dset_from_raw_data(api_id, api_info, api_data, datasource):
             raise ValueError(f'Data col missing in raw data for {api_id=}')
     except Exception as e:
         raise ValueError(f'Unable to format cols for {api_id=}; {str(e)}')
-    dset = DataSet(api_info.get(NAME), dframe, api_info.get(STYPE),
-                   descr=api_info.get(DESCR), tag=api_id,
-                   dtype=api_info.get(DTYPE), our_hdrs=api_info.get('headers'),
-                   cols=cols, orientation=api_info.get(prsp.ORIENTATION))
+    dset = DataSet(datasource.get_name(), dframe, datasource.get_stype(),
+                   descr=datasource.get_descr(), tag=api_id,
+                   dtype=datasource.get_dtype(), cols=cols)
     dset.retype_cols()
     return dset
 
@@ -885,12 +884,12 @@ RENAME_TEST_DSRC_INFO = {
 }
 
 
-def rename_col(api: dict, dframe: dfr.DataFrame, col: list):
+def rename_col(datasource: dsrc.DataSource, dframe: dfr.DataFrame, col: list):
     """
     Rename the dataframe's single column
     """
     col_nm = col.get_name()
-    new_name = api.get(NAME)
+    new_name = datasource.get_name()
     dframe.rename_col(col_nm, new_name)
     col.set_name(new_name)
 
