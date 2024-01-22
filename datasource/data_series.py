@@ -97,7 +97,11 @@ class DataSeries():
         return self.series.dtype
 
     def get_time_unit(self):
-        return self.series.index.freqstr
+        freq = self.series.index.freqstr
+        if freq.startswith('Y'):
+            return tfmt.ANNUAL
+        else:
+            return self.series.index.freqstr[0]
 
     def get_values(self):
         return self.series.tolist()

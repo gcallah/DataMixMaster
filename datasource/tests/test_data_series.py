@@ -47,7 +47,6 @@ def test_is_not_valid_sampling_func():
 
 
 def test_get_time_unit(new_dseries):
-    print(new_dseries)
     assert new_dseries.get_time_unit() == frq.get_unit(dsrs.TEST_TIME_UNIT)
 
 
@@ -57,6 +56,9 @@ def test_bad_to_period(new_dseries):
 
 
 def test_to_period_month(new_dseries):
+    """
+    We can get a value like 'ME' here.
+    """
     new_dseries.to_period(frq.MONTHLY)
     assert new_dseries.get_time_unit() == tfmt.MONTH
 
@@ -67,7 +69,7 @@ def test_to_period_quarter(new_dseries):
     string than just 'Q', thus the `startswith`.
     """
     new_dseries.to_period(frq.QUARTERLY)
-    assert new_dseries.get_time_unit().startswith(tfmt.QUARTER)
+    assert new_dseries.get_time_unit() == tfmt.QUARTER
 
 
 def test_to_period_year(new_dseries):
@@ -75,7 +77,7 @@ def test_to_period_year(new_dseries):
     Pandas here starts the correct string with an 'A'.
     """
     new_dseries.to_period(frq.ANNUALLY)
-    assert new_dseries.get_time_unit().startswith(tfmt.ANNUAL)
+    assert new_dseries.get_time_unit() == tfmt.ANNUAL
 
 
 def test_get_type(new_dseries):
