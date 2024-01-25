@@ -11,7 +11,7 @@ import numpy as np
 import pandas as pd
 
 from common.api_consts import (
-    COL_HDR_PATH, DATA_PATH, HDR_LINE_NO,
+    HDR_LINE_NO,
     STRUCT, DICT, LIST, DICT_TYPE, KEY, VAL, POS, POS_TYPE,
     ANY, ALL, POS_SINGLE,
 )
@@ -19,27 +19,15 @@ from common.api_consts import (
 from exceptions.exceptions import APIConfigurationError
 
 import datasource.data_frame as dfr
+import datasource.data_source as dsrc
 
 TEMP_IDX_NM = "temporary index"
 
 # Labels indicating the format of an API's response.
 # PARSER = 'lxml'
-JSON = 'json'
-CSV = 'csv'
-HTML = 'html'
-FORMAT = 'format'
-DEF_FORMAT = JSON
-
-VALUE = 'value'
-SEPARATE_LIST = 'separate list'
-FIRST_DATA_ELEMENT = 'first data element'
-SUBSEQUENT_DATA_ELEMENTS = 'subsequent data elements'
-FIRST_INDEX_KEYED_DICT = 'first index keyed dict'
-SUBSEQ_LIST_DICT_KEYS = 'subsequent list dict keys'
-DICT_DICT_KEYS = 'dict dict keys'
-SUBSEQ_LIST_DICT_VALS = 'subsequent list dict values'
-DICT_DICT_VALS = 'dict dict values'
-INDEX_KEYED = 'index keyed'
+JSON = dsrc.JSON
+CSV = dsrc.CSV
+HTML = dsrc.HTML
 
 ORIENTATION = 'orientation'
 HORIZONTAL = 'horizontal'
@@ -48,13 +36,14 @@ DEF_ORIENTATION = HORIZONTAL
 DEF_HDR_LINE = 1
 
 
-def extract_df(api_id: str, api_info: dict, api_data) -> dfr.DataFrame:
+def extract_df(api_id: str, api_info: dict, api_data,
+               datasource: dsrc.DataSource) -> dfr.DataFrame:
     """
     Returns JSON (or other format) data as our DataFrame.
     """
-    fmt = api_info.get(FORMAT, DEF_FORMAT)
+    fmt = datasource.get_format()
     if fmt == JSON:
-        pd_df = extract_from_json(api_id, api_info, api_data)
+        pd_df = extract_from_json(api_id, api_data, datasource)
         pd_df = _orient(pd_df, api_info.get(ORIENTATION, VERTICAL))
         dframe = dfr.DataFrame(pd_df=pd_df)
     elif fmt == CSV:
@@ -114,12 +103,13 @@ def _assemble_df_dict(data_stuff: Union[dict, list],
     return df_dict
 
 
-def extract_from_json(api_id, api_info, api_data) -> pd.DataFrame:
+def extract_from_json(api_id, api_data,
+                      datasource: dsrc.DataSource) -> pd.DataFrame:
     """
     Builds a DataFrame from the API response JSON.
     """
-    data_path = api_info.get(DATA_PATH)
-    header_path = api_info.get(COL_HDR_PATH)
+    data_path = datasource.get_data_path()
+    header_path = datasource.get_hdr_path()
 
     if data_path is None:
         raise APIConfigurationError(

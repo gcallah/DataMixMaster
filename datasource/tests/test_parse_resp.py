@@ -7,7 +7,7 @@ import datasource.dtype as dtyp
 import datasource.data_frame as dfr
 import datasource.parse_resp as pr
 from datasource.parse_resp import (
-    COL_HDR_PATH, extract_df
+    extract_df
 )
 
 from common.api_consts import (

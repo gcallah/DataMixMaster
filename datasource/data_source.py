@@ -16,25 +16,27 @@ from common.api_consts import (
     CAT_CODE2,
     CITE,
     COUNTRY,
+    COL_HDR_PATH,
     CREATE_DATE,
     DATA,
+    DATA_COL,
+    DATA_PATH,
     DESCR,
     DOMAIN,
+    DTYPE,
+    KEY_TYPE,
+    MULTI_COL_DATE,
     NAME,
     OBJ_ID_NM,
     PASS_PHRASE,
+    PARAMS,
+    PK_NM,
+    PK_FMT,
     TIME_SERIES,
     UNITS,
     URL,
-    DATA_COL,
-    KEY_TYPE,
-    PK_NM,
-    PK_FMT,
     STYPE,
-    DTYPE,
-    MULTI_COL_DATE,
     SOURCE,
-    PARAMS,
 )
 from common.constants import START_DATE, END_DATE
 import common.form_filler as ff
@@ -71,6 +73,7 @@ DICT_POS = 1
 FORMAT = dfmts.FORMAT
 CSV = dfmts.CSV
 JSON = dfmts.JSON
+HTML = dfmts.HTML
 DEF_FMT = JSON
 
 BAD_VAL_FOR = 'Bad value for'
@@ -332,6 +335,15 @@ class DataSource(RepoObj):
 
     def get_name(self):
         return self.flds.get(NAME, '')
+
+    def get_format(self):
+        return self.flds.get(FORMAT, DEF_FMT)
+
+    def get_data_path(self):
+        return self.flds.get(DATA_PATH, {})
+
+    def get_hdr_path(self):
+        return self.flds.get(COL_HDR_PATH, {})
 
     def get_data(self):
         """
