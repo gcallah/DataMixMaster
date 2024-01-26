@@ -38,8 +38,7 @@ class SourceID(aent.AQLField):
                                                  data_src=api_info)
             if not api_data:
                 raise ValueError(f"No data found for {api_id=}.")
-            dset = ds.dset_from_raw_data(api_id, api_info, api_data,
-                                         datasource=dsrc)
+            dset = ds.dset_from_raw_data(api_id, api_data, datasource=dsrc)
         except Exception as e:
             print(f'Exception handling src_id: {self.value}')
             print(f'Exception message: {str(e)}')

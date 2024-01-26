@@ -11,7 +11,6 @@ import numpy as np
 import pandas as pd
 
 from common.api_consts import (
-    COL_HDR_PATH, DATA_PATH, HDR_LINE_NO,
     STRUCT, DICT, LIST, DICT_TYPE, KEY, VAL, POS, POS_TYPE,
     ANY, ALL, POS_SINGLE,
 )
@@ -19,54 +18,42 @@ from common.api_consts import (
 from exceptions.exceptions import APIConfigurationError
 
 import datasource.data_frame as dfr
+import datasource.data_source as dsrc
 
 TEMP_IDX_NM = "temporary index"
 
 # Labels indicating the format of an API's response.
 # PARSER = 'lxml'
-JSON = 'json'
-CSV = 'csv'
-HTML = 'html'
-FORMAT = 'format'
-DEF_FORMAT = JSON
-
-VALUE = 'value'
-SEPARATE_LIST = 'separate list'
-FIRST_DATA_ELEMENT = 'first data element'
-SUBSEQUENT_DATA_ELEMENTS = 'subsequent data elements'
-FIRST_INDEX_KEYED_DICT = 'first index keyed dict'
-SUBSEQ_LIST_DICT_KEYS = 'subsequent list dict keys'
-DICT_DICT_KEYS = 'dict dict keys'
-SUBSEQ_LIST_DICT_VALS = 'subsequent list dict values'
-DICT_DICT_VALS = 'dict dict values'
-INDEX_KEYED = 'index keyed'
+JSON = dsrc.JSON
+CSV = dsrc.CSV
+HTML = dsrc.HTML
 
 ORIENTATION = 'orientation'
 HORIZONTAL = 'horizontal'
 VERTICAL = 'vertical'
 DEF_ORIENTATION = HORIZONTAL
-DEF_HDR_LINE = 1
 
 
-def extract_df(api_id: str, api_info: dict, api_data) -> dfr.DataFrame:
+def extract_df(api_id: str, api_data,
+               datasource: dsrc.DataSource) -> dfr.DataFrame:
     """
     Returns JSON (or other format) data as our DataFrame.
     """
-    fmt = api_info.get(FORMAT, DEF_FORMAT)
+    fmt = datasource.get_format()
     if fmt == JSON:
-        pd_df = extract_from_json(api_id, api_info, api_data)
-        pd_df = _orient(pd_df, api_info.get(ORIENTATION, VERTICAL))
+        pd_df = extract_from_json(api_id, api_data, datasource)
+        pd_df = _orient(pd_df, VERTICAL)
         dframe = dfr.DataFrame(pd_df=pd_df)
     elif fmt == CSV:
-        dframe = extract_from_csv(_get_hdr_line_num(api_info),
+        dframe = extract_from_csv(_get_hdr_line_no(datasource),
                                   api_data)
     elif fmt == HTML:
         dframe = extract_from_html(api_data)
     return dframe
 
 
-def _get_hdr_line_num(api_info: dict) -> int:
-    hdr_line_num = api_info.get(HDR_LINE_NO, DEF_HDR_LINE)
+def _get_hdr_line_no(datasource: dsrc.DataSource) -> int:
+    hdr_line_num = datasource.get_hdr_line_no()
     if hdr_line_num:
         hdr_line_num -= 1  # kludge because code counts from 0
     return hdr_line_num
@@ -75,6 +62,7 @@ def _get_hdr_line_num(api_info: dict) -> int:
 def _orient(df: pd.DataFrame, orientation: str) -> pd.DataFrame:
     """
     Orients a DataSet so that it's vertical.
+    NOTE: This was never fully implemented
     """
     if orientation == HORIZONTAL:
         df = df.T
@@ -114,12 +102,13 @@ def _assemble_df_dict(data_stuff: Union[dict, list],
     return df_dict
 
 
-def extract_from_json(api_id, api_info, api_data) -> pd.DataFrame:
+def extract_from_json(api_id, api_data,
+                      datasource: dsrc.DataSource) -> pd.DataFrame:
     """
     Builds a DataFrame from the API response JSON.
     """
-    data_path = api_info.get(DATA_PATH)
-    header_path = api_info.get(COL_HDR_PATH)
+    data_path = datasource.get_data_path()
+    header_path = datasource.get_hdr_path()
 
     if data_path is None:
         raise APIConfigurationError(

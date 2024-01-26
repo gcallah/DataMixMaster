@@ -777,7 +777,7 @@ class DataSet(object):
             self.shift_align_origin(origin)
 
 
-def dset_from_raw_data(api_id, api_info, api_data, datasource):
+def dset_from_raw_data(api_id, api_data, datasource):
     """
     Return a DataSet from a data source's data.
     Parameters
@@ -791,7 +791,7 @@ def dset_from_raw_data(api_id, api_info, api_data, datasource):
         Constructed from the API's configuration and API's data.
     """
     try:
-        dframe = prsp.extract_df(api_id, api_info, api_data)
+        dframe = prsp.extract_df(api_id, api_data, datasource)
     except Exception as e:
         raise ValueError(f'Unable to extract dataframe for {api_id=};'
                          f'{str(e)}')

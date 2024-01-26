@@ -711,11 +711,11 @@ def test_fmt_val_for_json_float64():
     assert isinstance(ret, float)
 
 
-def test_dset_from_raw_data(dsrc_info, test_dsrc):
+def test_dset_from_raw_data( test_dsrc):
     API_ID = 'FakeAPI'
     with open(f'{TEST_DATA_DIR}/{API_DATA_FILE}', 'r') as fl:
         data_json = json.load(fl)
-    assert isinstance(ds.dset_from_raw_data(API_ID, dsrc_info, data_json,
+    assert isinstance(ds.dset_from_raw_data(API_ID, data_json,
                                             test_dsrc),
                       ds.DataSet)
 
