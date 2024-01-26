@@ -22,8 +22,10 @@ from common.api_consts import (
     DATA_COL,
     DATA_PATH,
     DESCR,
+    DEF_HDR_LINE,
     DOMAIN,
     DTYPE,
+    HDR_LINE_NO,
     KEY_TYPE,
     MULTI_COL_DATE,
     NAME,
@@ -344,6 +346,9 @@ class DataSource(RepoObj):
 
     def get_hdr_path(self):
         return self.flds.get(COL_HDR_PATH, {})
+
+    def get_hdr_line_no(self):
+        return self.flds.get(HDR_LINE_NO, DEF_HDR_LINE)
 
     def get_data(self):
         """

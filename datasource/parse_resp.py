@@ -11,7 +11,6 @@ import numpy as np
 import pandas as pd
 
 from common.api_consts import (
-    HDR_LINE_NO,
     STRUCT, DICT, LIST, DICT_TYPE, KEY, VAL, POS, POS_TYPE,
     ANY, ALL, POS_SINGLE,
 )
@@ -33,10 +32,9 @@ ORIENTATION = 'orientation'
 HORIZONTAL = 'horizontal'
 VERTICAL = 'vertical'
 DEF_ORIENTATION = HORIZONTAL
-DEF_HDR_LINE = 1
 
 
-def extract_df(api_id: str, api_info: dict, api_data,
+def extract_df(api_id: str, api_data,
                datasource: dsrc.DataSource) -> dfr.DataFrame:
     """
     Returns JSON (or other format) data as our DataFrame.
@@ -44,18 +42,18 @@ def extract_df(api_id: str, api_info: dict, api_data,
     fmt = datasource.get_format()
     if fmt == JSON:
         pd_df = extract_from_json(api_id, api_data, datasource)
-        pd_df = _orient(pd_df, api_info.get(ORIENTATION, VERTICAL))
+        pd_df = _orient(pd_df, VERTICAL)
         dframe = dfr.DataFrame(pd_df=pd_df)
     elif fmt == CSV:
-        dframe = extract_from_csv(_get_hdr_line_num(api_info),
+        dframe = extract_from_csv(_get_hdr_line_no(datasource),
                                   api_data)
     elif fmt == HTML:
         dframe = extract_from_html(api_data)
     return dframe
 
 
-def _get_hdr_line_num(api_info: dict) -> int:
-    hdr_line_num = api_info.get(HDR_LINE_NO, DEF_HDR_LINE)
+def _get_hdr_line_no(datasource: dsrc.DataSource) -> int:
+    hdr_line_num = datasource.get_hdr_line_no()
     if hdr_line_num:
         hdr_line_num -= 1  # kludge because code counts from 0
     return hdr_line_num
@@ -64,6 +62,7 @@ def _get_hdr_line_num(api_info: dict) -> int:
 def _orient(df: pd.DataFrame, orientation: str) -> pd.DataFrame:
     """
     Orients a DataSet so that it's vertical.
+    NOTE: This was never fully implemented
     """
     if orientation == HORIZONTAL:
         df = df.T

@@ -41,6 +41,7 @@ DTYPE = 'dtype'  # this name is dumb and should be changed
 FOOTNOTES = 'footnotes'
 GEOGRAPHIC = 'geographic'
 HDR_LINE_NO = 'header_line_no'
+DEF_HDR_LINE = 1
 KEY_TYPE = 'key_type'
 LINK = 'link'
 MULTI_COL_DATE = 'MULTI_COL'
