@@ -13,12 +13,13 @@ from io import StringIO
 from unittest.mock import patch
 import pytest
 
+from backendcore.env.env_utils import is_cicd_env
+
 from common.constants import (
     DB_ID_LEN,
     END_DATE,
     START_DATE,
 )
-from common.env_utils import is_cicd_env
 import common.time_fmts as tfmt
 
 import data.freq as frq

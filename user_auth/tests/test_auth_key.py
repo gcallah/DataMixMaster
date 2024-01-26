@@ -4,7 +4,7 @@ Tests auth_key.py
 """
 import os
 
-from common.env_utils import is_cicd_env
+from backendcore.env.env_utils import is_cicd_env
 
 from datetime import datetime, timedelta
 from unittest import mock

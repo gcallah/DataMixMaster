@@ -12,8 +12,9 @@ from pymongo.server_api import ServerApi
 from bson.objectid import ObjectId
 import bson.json_util as bsutil
 
+import backendcore.env.env_utils as envu
+
 from common.constants import OBJ_ID_NM
-import common.env_utils as envu
 import common.log as lg
 import common.time_fmts as tfmt
 
@@ -114,7 +115,7 @@ def get_db_variant(db_nm):
     """
     Test DB name is always TEST_PREFIX + DB
     """
-    if envu.flag_on("TEST_DB"):
+    if envu.is_flag_on("TEST_DB"):
         db_nm = TEST_PREFIX + db_nm
         print('Using test database')
     return db_nm
