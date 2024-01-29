@@ -13,7 +13,7 @@ from common.fields import (
     NO_SORT,
     VAL,
 )
-from common.form_filler import (
+from backendcore.form_filler import (
     CHOICES, DISP_NAME, DESCR, LOW_VAL, MID_VAL, HI_VAL
 )
 
