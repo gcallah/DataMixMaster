@@ -20,7 +20,6 @@ COUNTY_FORM_FLDS = [
         ff.FLD_NM: cflds.STATE,
         ff.QSTN: 'State:',
         ff.CHOICES: get_states(),
-        ff.MULTI: True,  # user can pick more than one field!
         ff.PARAM_TYPE: ff.QUERY_STR,
         ff.DEFAULT: ff.ALL,
     },
