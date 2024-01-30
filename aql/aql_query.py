@@ -30,12 +30,10 @@ class SourceID(aent.AQLField):
         dset = None
         try:
             api_id = self.value
-            api_info = aqry.get_data_source(api_id)
             dsrc = aqry.get_data_source(api_id)
-            if not api_info:
+            if not dsrc:
                 raise ValueError(f"No API found with {api_id=}.")
-            api_data = aqry.get_data_source_data(api_id,
-                                                 data_src=api_info)
+            api_data = dsrc.get_data()
             if not api_data:
                 raise ValueError(f"No data found for {api_id=}.")
             dset = ds.dset_from_raw_data(api_id, api_data, datasource=dsrc)
