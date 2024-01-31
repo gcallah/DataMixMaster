@@ -12,7 +12,7 @@ echo "Activate the virtual env $VENV for user $PA_USER"
 source /home/$PA_USER/.virtualenvs/$VENV/bin/activate
 
 echo "Uninstalling backendcore"
-pip uninstall backendcore
+yes | pip uninstall backendcore
 
 echo "Install packages"
 pip install --upgrade -r requirements.txt
