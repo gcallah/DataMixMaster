@@ -2,7 +2,7 @@
 """
 base class for objects stored in our data repos.
 """
-import common.to_json as tjs
+import backendcore.to_json as tjs
 
 
 class RepoObj:
