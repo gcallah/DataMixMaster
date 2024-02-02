@@ -99,8 +99,6 @@ class SignUp(Resource):
         """
         args = request.json
         try:
-            print(args)
-            print(type(args))
             if (FIRST_NAME in args):
                 first = args[FIRST_NAME]
             elif (FIRST_TEMP in args):

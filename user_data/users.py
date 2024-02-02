@@ -80,7 +80,6 @@ def create_user(email: str, firstname: str, lastname: str,
     else:
         return dbc.insert_doc(db_nm, USER_COLLECT,
                               {EMAIL: email,
-                               EDIT_GRP_FLD: TEST_EDIT_GRP,
                                FIRST_NM: firstname,
                                LAST_NM: lastname,
                                PASSWD: passwd,
