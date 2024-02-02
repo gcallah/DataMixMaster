@@ -1,4 +1,4 @@
-from common.form_filler import (
+from backendcore.form_filler import (
     DESCR,
     DISP_NAME
 )

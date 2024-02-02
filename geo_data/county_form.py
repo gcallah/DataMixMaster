@@ -2,7 +2,7 @@
 This module provides the HMDA state query form.
 """
 
-import common.form_filler as ff
+import backendcore.form_filler as ff
 
 import geo_data.county_fields as cflds
 import geo_data.state_query as sqry
@@ -20,7 +20,6 @@ COUNTY_FORM_FLDS = [
         ff.FLD_NM: cflds.STATE,
         ff.QSTN: 'State:',
         ff.CHOICES: get_states(),
-        ff.MULTI: True,  # user can pick more than one field!
         ff.PARAM_TYPE: ff.QUERY_STR,
         ff.DEFAULT: ff.ALL,
     },
