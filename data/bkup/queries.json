@@ -1539,3 +1539,8 @@
 {"_id":{"$oid":"65b26e400c1ca1cf0a2d5f02"},"query":{"api_ids":"HMDA_LTV_Avg_KY,GCT1502KY","freq":"1Y","missing-data":"REMOVE"},"date":"2024-01-25"}
 {"_id":{"$oid":"65b53c2a373b04526c374d20"},"query":{"api_ids":"RRSFS"},"date":"2024-01-27"}
 {"_id":{"$oid":"65baa36ad9b17beffbd00a70"},"query":{"api_ids":"IntrinioMMM","freq":"1D","missing-data":"REMOVE"},"date":"2024-01-31"}
+{"_id":{"$oid":"65bd3bb9f493ee208d3b1749"},"query":{"api_ids":"GCT1502KY","freq":"1Y","missing-data":"REMOVE"},"date":"2024-02-02"}
+{"_id":{"$oid":"65bd3bcf95ce5ced033b1749"},"query":{"api_ids":"GCT1502KY","freq":"1Y","missing-data":"REMOVE"},"date":"2024-02-02"}
+{"_id":{"$oid":"65bd3d09f493ee208d3b174a"},"query":{"api_ids":"KYPCPI","freq":"1Y","missing-data":"REMOVE"},"date":"2024-02-02"}
+{"_id":{"$oid":"65bd3d2828910a1f313b1749"},"query":{"api_ids":"KYPCPI","freq":"1Y","missing-data":"REMOVE"},"date":"2024-02-02"}
+{"_id":{"$oid":"65bd63b6dc75b843b05a1f17"},"query":{"api_ids":"DTRTXDFBAA","freq":"1M","missing-data":"REMOVE"},"date":"2024-02-02"}
