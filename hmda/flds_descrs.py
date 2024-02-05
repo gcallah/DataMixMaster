@@ -1,3 +1,6 @@
+from backendcore.data.form_filler import (
+    CHOICES, DISP_NAME, DESCR, LOW_VAL, MID_VAL, HI_VAL
+)
 from common.api_consts import (STATE_CODE)
 from common.fields import (
     FLD_TYPE,
@@ -12,9 +15,6 @@ from common.fields import (
     LINK_ACTIVATE,
     NO_SORT,
     VAL,
-)
-from backendcore.form_filler import (
-    CHOICES, DISP_NAME, DESCR, LOW_VAL, MID_VAL, HI_VAL
 )
 
 from data.db_connect import MAX_DB_INT

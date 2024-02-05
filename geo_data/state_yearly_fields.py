@@ -6,15 +6,15 @@ And we don't need tests for the functions below, since right now we don't use
 them. I leave them in only because the cost of doing so is very low, and we
 might need them one day.
 """
+from backendcore.data.form_filler import (
+    DESCR, DISP_NAME
+)
+
 import common.fields as cflds
 
 from common.fields import (
     IS_KEY_FLD,
     YEAR,
-)
-
-from backendcore.form_filler import (
-    DESCR, DISP_NAME
 )
 
 from geo_data.state_fields import (

@@ -1,4 +1,4 @@
-from backendcore.form_filler import (
+from backendcore.data.form_filler import (
     DESCR, DISP_NAME, MARKDOWN,
 )
 import common.fields as cflds

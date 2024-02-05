@@ -3,9 +3,9 @@ This is our class that describes CSV data loaded from a URL.
 """
 from random import randint
 
-from common.api_consts import CREATOR, URL
+import backendcore.data.form_filler as ff
 
-import backendcore.form_filler as ff
+from common.api_consts import CREATOR, URL
 
 import datasource.data_source as dsrc
 import datasource.sources.csv_source as csvsrc

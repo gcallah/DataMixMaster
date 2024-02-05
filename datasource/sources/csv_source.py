@@ -2,10 +2,11 @@
 """
 The parent of all CSV data sources.
 """
+import backendcore.data.form_filler as ff
+
 from common.api_consts import (
     BY_COL_NM, HDR_LINE_NO, KEY_TYPE, PK_FMT, PK_NM, DATA_COL,
 )
-import backendcore.form_filler as ff
 import common.time_fmts as tfmt
 
 import datasource.data_source as dsrc

@@ -4,9 +4,10 @@ This is our class that describes NCEI's data sources.
 from random import randint
 from copy import deepcopy
 
+import backendcore.data.form_filler as ff
+
 from common.api_consts import CREATOR, URL
 from common.api_consts import CITE
-import backendcore.form_filler as ff
 import datasource.data_source as dsrc
 import datasource.sources.csv_source as csvsrc
 import datasource.sources.csv_url as cusrc

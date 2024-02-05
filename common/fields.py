@@ -1,6 +1,6 @@
 from copy import deepcopy
 
-from backendcore.form_filler import (
+from backendcore.data.form_filler import (
     CHOICES, DESCR, DISP_NAME, HI_VAL, LOW_VAL,
 )
 

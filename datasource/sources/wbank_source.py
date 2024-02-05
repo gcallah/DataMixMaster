@@ -3,6 +3,8 @@ This is our class that describes World Bank's data sources.
 """
 from copy import deepcopy
 
+import backendcore.data.form_filler as ff
+
 from common.api_consts import (
     BY_COL_NM, CITE, COL_HDR_PATH, CREATOR, DATA_PATH,
     KEY_TYPE, PARAMS, PK_NM, DATA_COL,
@@ -10,7 +12,6 @@ from common.api_consts import (
     VAL, POS_TYPE, POS, POS_SINGLE, ANY, ALL,
     LEGACY, PATHING_LEGACY, DATA_COL_LEGACY,
 )
-import backendcore.form_filler as ff
 import datasource.parse_resp as prsp
 import geo_data.country_query as cqry
 import datasource.data_source as dsrc

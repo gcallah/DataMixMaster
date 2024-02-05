@@ -3,13 +3,14 @@ This is our class that describes Intrinio data sources.
 """
 from copy import deepcopy
 
+import backendcore.data.form_filler as ff
+
 from common.api_consts import (
     NAME, API_SUBSET, CREATOR, API_ID, CITE,
     URL, COL_HDR_PATH, STRUCT, DICT, LIST, ANY, ALL, DATA_COL,
     API_KEY_FLD, DATA_PATH, POS_TYPE, POS_SINGLE, KEY, VAL,
     LEGACY, PATHING_LEGACY, POS, DICT_TYPE, PARAMS, DATA_COL_LEGACY,
 )
-import backendcore.form_filler as ff
 import datasource.data_source as dsrc
 import datasource.sources.json_source as jsrc
 

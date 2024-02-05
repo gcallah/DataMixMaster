@@ -2,7 +2,7 @@
 This module provides the API chooser form.
 """
 
-import backendcore.form_filler as ff
+import backendcore.data.form_filler as ff
 from ETL.dsrc_fields import (
     CAT_CODE,
     COUNTRY,

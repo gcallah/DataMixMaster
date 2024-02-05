@@ -59,6 +59,10 @@ db_bkup:
 db_local_restore:
 	cd $(DATA_DIR); ./restore.sh
 
+new_core:
+	pip uninstall backendcore
+	pip install git+ssh://git@github.com/AthenaKouKou/BackEndCore.git
+
 create_heroku: FORCE
 	heroku login
 	heroku git:remote -a $(HEROKU_APP)

@@ -4,6 +4,8 @@ This is our class that describes FRED data sources.
 """
 from copy import deepcopy
 
+import backendcore.data.form_filler as ff
+
 from common.api_consts import (
     API_ID, API_KEY_FLD, API_SUBSET, BY_COL_NM, CREATOR,
     CITE, COL_HDR_PATH,
@@ -13,7 +15,6 @@ from common.api_consts import (
     POS_TYPE, DICT_TYPE, POS, VAL, KEY,
     ALL, POS_SINGLE, ANY, DICT, LIST, LEGACY,
 )
-import backendcore.form_filler as ff
 import geo_data.country_query as cqry
 import datasource.data_source as dsrc
 import datasource.sources.json_source as jsrc
