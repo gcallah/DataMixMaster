@@ -3,7 +3,7 @@ from backendcore.data.form_filler import (
     DESCR,
     DISP_NAME,
 )
-import common.fields as cflds
+import backendcore.data.fields as cflds
 
 from data.db_connect import DB_ID
 

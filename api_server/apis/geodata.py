@@ -11,7 +11,7 @@ import werkzeug.exceptions as wz
 
 import common.api_common as acmn
 
-from common.fields import ORIGIN
+from backendcore.data.fields import ORIGIN
 from common.api_consts import TITLE
 
 import geo_data.geo_entities as gent

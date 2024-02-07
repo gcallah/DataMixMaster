@@ -1,7 +1,7 @@
 from backendcore.data.form_filler import (
     DESCR, DISP_NAME
 )
-import common.fields as cflds
+import backendcore.data.fields as cflds
 
 from geo_data.consts import (
     POP2020,

@@ -3,8 +3,8 @@ from backendcore.data.form_filler import (
     DISP_NAME
 )
 
-import common.fields as cflds
-from common.fields import (
+import backendcore.data.fields as cflds
+from backendcore.data.fields import (
     DEC_PLACES,
     DSRC_LINK,
     FLD_TYPE,

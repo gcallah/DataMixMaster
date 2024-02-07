@@ -4,7 +4,7 @@ import csv
 import data.db_connect as dbc
 
 from common.api_consts import STATE_CODE
-from common.fields import YEAR
+from backendcore.data.fields import YEAR
 
 import geo_data.state_query as sqry
 from geo_data.state_yearly_query import (

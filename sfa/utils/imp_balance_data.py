@@ -1,7 +1,7 @@
 import data.db_connect as dbc
 
 from common.api_consts import STATE_CODE
-from common.fields import YEAR
+from backendcore.data.fields import YEAR
 
 from data_utils.dcommon import extract_csv
 

@@ -3,11 +3,19 @@ flds_interface.py: manages HMDA fields.
 """
 import copy
 
-import common.fields as cflds
+import backendcore.data.fields as cflds
 
 from hmda.flds_descrs import (  # noqa F401
-    HMDA_FIELDS, DISP_NAME, DESCR, LOW_VAL, HI_VAL,
-    RACE, TEST_RACE, AGGR, COLLEC_TYPE, DB_NAME,
+    AGGR,
+    COLLEC_TYPE,
+    DB_NAME,
+    DISP_NAME,
+    DESCR,
+    HMDA_FIELDS,
+    HI_VAL,
+    LOW_VAL,
+    RACE,
+    TEST_RACE,
 )
 
 

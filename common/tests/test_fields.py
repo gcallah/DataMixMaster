@@ -1,5 +1,5 @@
-import common.fields as flds
-from common.fields import (
+import backendcore.data.fields as flds
+from backendcore.data.fields import (
     TEST_FIELDS, LTV, YEAR, LTV_0_DESCR, LTV_DISP_NAME
 )
 

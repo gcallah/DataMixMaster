@@ -3,7 +3,7 @@ Read county populations and areas per state into our DB.
 """
 import sys
 
-from common.fields import (
+from backendcore.data.fields import (
     MORE_INFO,
 )
 

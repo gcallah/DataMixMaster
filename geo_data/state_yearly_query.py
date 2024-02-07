@@ -12,7 +12,7 @@ from common.api_consts import (
     UNITS,
 )
 
-from common.fields import YEAR
+from backendcore.data.fields import YEAR
 
 import data.db_connect as dbc
 import data.query as qry  # noqa F401

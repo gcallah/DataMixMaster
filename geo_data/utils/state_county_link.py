@@ -3,7 +3,7 @@ Read county populations and areas per state into our DB.
 """
 import data.db_connect as dbc
 
-from common.fields import ORIGIN
+from backendcore.data.fields import ORIGIN
 
 import geo_data.state_query as sqry
 

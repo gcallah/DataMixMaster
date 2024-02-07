@@ -3,7 +3,7 @@ from backendcore.data.form_filler import (
     DISP_NAME,
     MARKDOWN,
 )
-import common.fields as cflds
+import backendcore.data.fields as cflds
 import geo_data.un_subregion_consts as unsr
 
 UN_REGION_NM = 'name'

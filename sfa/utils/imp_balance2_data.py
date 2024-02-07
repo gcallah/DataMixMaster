@@ -8,7 +8,7 @@ import data.db_connect as dbc
 import data_utils.dcommon as cmn
 
 from common.api_consts import STATE_CODE
-from common.fields import YEAR
+from backendcore.data.fields import YEAR
 
 from geo_data.state_yearly_fields import (
     FHL_RES_BALANCE,

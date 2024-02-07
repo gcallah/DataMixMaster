@@ -2,9 +2,9 @@ from backendcore.data.form_filler import (
     DESCR, DISP_NAME
 )
 
-import common.fields as cflds
+import backendcore.data.fields as cflds
 
-from common.fields import (
+from backendcore.data.fields import (
     DSRC_LINK,
     FLD_TYPE,
     HOVER,

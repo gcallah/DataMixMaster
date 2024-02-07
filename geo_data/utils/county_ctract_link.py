@@ -3,7 +3,7 @@ Insert census tract link into county records.
 """
 import data.db_connect as dbc
 
-from common.fields import ORIGIN
+from backendcore.data.fields import ORIGIN
 
 from geo_data.consts import FIPS
 import geo_data.county_fields as cflds
