@@ -63,6 +63,10 @@ new_core:
 	pip uninstall backendcore
 	pip install git+ssh://git@github.com/AthenaKouKou/BackEndCore.git
 
+local_core:
+	pip uninstall backendcore
+	pip install git+file://$(MIX_HOME)/BackEndCore/
+
 create_heroku: FORCE
 	heroku login
 	heroku git:remote -a $(HEROKU_APP)
