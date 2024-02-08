@@ -1544,3 +1544,6 @@
 {"_id":{"$oid":"65bd3d09f493ee208d3b174a"},"query":{"api_ids":"KYPCPI","freq":"1Y","missing-data":"REMOVE"},"date":"2024-02-02"}
 {"_id":{"$oid":"65bd3d2828910a1f313b1749"},"query":{"api_ids":"KYPCPI","freq":"1Y","missing-data":"REMOVE"},"date":"2024-02-02"}
 {"_id":{"$oid":"65bd63b6dc75b843b05a1f17"},"query":{"api_ids":"DTRTXDFBAA","freq":"1M","missing-data":"REMOVE"},"date":"2024-02-02"}
+{"_id":{"$oid":"65c3cb54d70a49b3b98d7b33"},"query":{"api_ids":"DZA.IS.AIR.DPRT,FXRATEDZA618NUPN","freq":"1Y","missing-data":"REMOVE"},"date":"2024-02-07"}
+{"_id":{"$oid":"65c3ecbece57834afb8d7b33"},"query":{"api_ids":"MEHOINUSWYA646N","freq":"1Y","missing-data":"REMOVE"},"date":"2024-02-07"}
+{"_id":{"$oid":"65c3ecc1ce57834afb8d7b34"},"query":{"api_ids":"MEHOINUSWYA646N","freq":"1Y","missing-data":"REMOVE"},"date":"2024-02-07"}
