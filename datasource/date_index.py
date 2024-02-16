@@ -58,6 +58,19 @@ FLOOR_FUNCS = {
     'Y': floor_year
 }
 
+NEW_FREQ = {
+    '1M': '1ME',
+    '1Q': '1QE',
+    '1Y': '1YE',
+}
+
+
+def move_to_new_freq(old_freq):
+    if old_freq in NEW_FREQ.keys():
+        return NEW_FREQ[old_freq]
+    else:
+        return old_freq
+
 
 def floor(index, freq: frq.Freq):
     """
@@ -99,7 +112,8 @@ class DateIndex():
                 raise ValueError('Start date must be before end date: '
                                  + f'{start=}, {end=}')
         self.index = pd.date_range(start=start, end=end,
-                                   freq=freq, periods=periods,
+                                   freq=move_to_new_freq(freq),
+                                   periods=periods,
                                    name=name, inclusive='left')
 
     def __iter__(self):
