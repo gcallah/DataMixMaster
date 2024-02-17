@@ -107,7 +107,7 @@ class SignUp(Resource):
                 last = args[LAST_NAME]
             elif (LAST_TEMP in args):
                 last = args[LAST_TEMP]
-            auth_key = signup(args[EMAIL], args[PASSWORD], first,
+            auth_key = signup(args[EMAIL].lower(), args[PASSWORD], first,
                               last, args.get(ORG))
             return {AUTH_KEY: auth_key}
         except ValueError as e:
@@ -130,7 +130,8 @@ class Login(Resource):
         """
         Login and return an auth key.
         """
-        if auth_key := ua.login(request.json[EMAIL], request.json[PASSWORD]):
+        if auth_key := ua.login(request.json[EMAIL].lower(),
+                                request.json[PASSWORD]):
             return {AUTH_KEY: auth_key}
         else:
             raise wz.Unauthorized("Your email or password is invalid.")
@@ -151,6 +152,7 @@ class ReqPwReset(Resource):
         """
         Sends password reset link to user.
         """
+        email = email.lower()
         args = acmn.get_args_from_req(request)
         tok = ua.create_pw_reset_token(email)
         if not tok:
@@ -227,7 +229,7 @@ class AddRecip(Resource):
     @api.response(HTTPStatus.NOT_ACCEPTABLE, 'Not acceptable')
     def post(self):
         user_id = request.json[USER_ID]
-        new_recip = request.json[RECIP_EMAIL]
+        new_recip = request.json[RECIP_EMAIL].lower()
         try:
             if not usr.add_rpt_recip(user_id, new_recip):
                 raise wz.NotAcceptable('The user email does not exit.')
@@ -263,16 +265,16 @@ class ReplaceRecips(Resource):
             return {NEW_RECIPS_KEY: new_recips}
 
 
-@api.route(f'/{RPT_RECIPS}/{LIST}/<user_id>')
+@api.route(f'/{RPT_RECIPS}/{LIST}/<email>')
 class ListRecips(Resource):
     """
     List recipients associated to a user's account.
     """
     @api.response(HTTPStatus.OK, 'Success')
     @api.response(HTTPStatus.NOT_FOUND, 'Not found')
-    def get(self, user_id):
-        recips = usr.get_rpt_recips(user_id)
+    def get(self, email):
+        recips = usr.get_rpt_recips(email.lower())
         if recips is None:
-            raise wz.NotFound(f'{user_id=} not found')
+            raise wz.NotFound(f'{email=} not found')
         else:
             return recips

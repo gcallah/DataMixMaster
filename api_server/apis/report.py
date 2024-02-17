@@ -55,13 +55,13 @@ RPT_LIST_STR = 'Reports'
 api = Namespace(REPORT, 'Endpoints about generating a report.')
 
 
-@api.route(f'/{LIST}/<user_id>')
+@api.route(f'/{LIST}/<email>')
 class ListReports(Resource):
-    def get(self, user_id):
+    def get(self, email):
         """
-        Retrieves all reports for `user_id`.
+        Retrieves all reports for `email`.
         """
-        reports = rqry.fetch_rpts_by_user(user_id)
+        reports = rqry.fetch_rpts_by_user(email.lower())
         return {RPT_LIST_STR: reports}
 
 
