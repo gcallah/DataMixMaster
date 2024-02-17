@@ -1563,3 +1563,6 @@
 {"_id":{"$oid":"65ce7b2816e2d99f537e5ff5"},"query":{"api_ids":"DTBTM","freq":"1M","missing-data":"REMOVE"},"date":"2024-02-15"}
 {"_id":{"$oid":"65ce9791f931bcc291b53f13"},"query":{"api_ids":"MEDLISPRIPERSQUFEEAR","freq":"1M","missing-data":"REMOVE"},"date":"2024-02-15"}
 {"_id":{"$oid":"65cea36516e2d99f537e5ff6"},"query":{"api_ids":"SUBLPDRCSM,SUBLPDRCSC,DRTSCILM,DRTSCIS","freq":"1Q","missing-data":"REMOVE"},"date":"2024-02-15"}
+{"_id":{"$oid":"65cf7dc7454c72d9e27e5ff0"},"query":{"api_ids":"STDSAUTO,DRTSCLCC","freq":"1Q","missing-data":"REMOVE"},"date":"2024-02-16"}
+{"_id":{"$oid":"65cf7eeb16e2d99f537e5ff7"},"query":{"api_ids":"STDSAUTO,DRTSCLCC,US_YRLY_AUTO_SECUR_AL,US_YRLY_AUTO_SECUR_AK,US_YRLY_AUTO_SECUR_AZ,US_YRLY_AUTO_SECUR_AR,US_YRLY_AUTO_SECUR_CO,US_YRLY_AUTO_SECUR_CT,US_YRLY_AUTO_SECUR_DE","freq":"1Q","missing-data":"REMOVE"},"date":"2024-02-16"}
+{"_id":{"$oid":"65cf848b70716d24fb7e5ff0"},"query":{"api_ids":"AFG.EG.ELC.ACCS.ZS","freq":"1Y","missing-data":"REMOVE"},"date":"2024-02-16"}
