@@ -265,16 +265,17 @@ class ReplaceRecips(Resource):
             return {NEW_RECIPS_KEY: new_recips}
 
 
-@api.route(f'/{RPT_RECIPS}/{LIST}/<email>')
+@api.route(f'/{RPT_RECIPS}/{LIST}/<user_id>')
 class ListRecips(Resource):
     """
     List recipients associated to a user's account.
+    Note: Email normalization is used because user_id is email currently
     """
     @api.response(HTTPStatus.OK, 'Success')
     @api.response(HTTPStatus.NOT_FOUND, 'Not found')
-    def get(self, email):
-        recips = usr.get_rpt_recips(email.lower())
+    def get(self, user_id):
+        recips = usr.get_rpt_recips(user_id.lower())
         if recips is None:
-            raise wz.NotFound(f'{email=} not found')
+            raise wz.NotFound(f'{user_id=} not found')
         else:
             return recips
