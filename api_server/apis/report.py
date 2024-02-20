@@ -11,6 +11,8 @@ from flask_restx import Namespace, Resource, fields
 
 import werkzeug.exceptions as wz
 
+from backendcore.email.user_email import normalize_email
+
 import common.api_common as acmn
 
 import data.data_fmts as dfmt
@@ -55,13 +57,14 @@ RPT_LIST_STR = 'Reports'
 api = Namespace(REPORT, 'Endpoints about generating a report.')
 
 
-@api.route(f'/{LIST}/<email>')
+@api.route(f'/{LIST}/<user_id>')
 class ListReports(Resource):
-    def get(self, email):
+    def get(self, user_id):
         """
-        Retrieves all reports for `email`.
+        Retrieves all reports for `user_id`.
+        Note: Email normalization is used because user_id is email currently
         """
-        reports = rqry.fetch_rpts_by_user(email.lower())
+        reports = rqry.fetch_rpts_by_user(normalize_email(user_id))
         return {RPT_LIST_STR: reports}
 
 

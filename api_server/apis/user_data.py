@@ -5,13 +5,12 @@ User data endpoints.
 from http import HTTPStatus
 
 from flask import request
-
 from flask_restx import fields, Namespace, Resource
-
 import werkzeug.exceptions as wz
 
-import common.api_common as acmn
+from backendcore.email.user_email import normalize_email
 
+import common.api_common as acmn
 import user_data.users as usr
 import user_data.edit_groups as egrp
 import user_auth as ua
@@ -107,8 +106,8 @@ class SignUp(Resource):
                 last = args[LAST_NAME]
             elif (LAST_TEMP in args):
                 last = args[LAST_TEMP]
-            auth_key = signup(args[EMAIL].lower(), args[PASSWORD], first,
-                              last, args.get(ORG))
+            auth_key = signup(normalize_email(args[EMAIL]), args[PASSWORD],
+                              first, last, args.get(ORG))
             return {AUTH_KEY: auth_key}
         except ValueError as e:
             raise wz.Conflict(f'Could not sign up user: {str(e)}')
@@ -130,7 +129,7 @@ class Login(Resource):
         """
         Login and return an auth key.
         """
-        if auth_key := ua.login(request.json[EMAIL].lower(),
+        if auth_key := ua.login(normalize_email(request.json[EMAIL]),
                                 request.json[PASSWORD]):
             return {AUTH_KEY: auth_key}
         else:
@@ -152,7 +151,7 @@ class ReqPwReset(Resource):
         """
         Sends password reset link to user.
         """
-        email = email.lower()
+        email = normalize_email(email)
         args = acmn.get_args_from_req(request)
         tok = ua.create_pw_reset_token(email)
         if not tok:
@@ -229,7 +228,7 @@ class AddRecip(Resource):
     @api.response(HTTPStatus.NOT_ACCEPTABLE, 'Not acceptable')
     def post(self):
         user_id = request.json[USER_ID]
-        new_recip = request.json[RECIP_EMAIL].lower()
+        new_recip = normalize_email(request.json[RECIP_EMAIL])
         try:
             if not usr.add_rpt_recip(user_id, new_recip):
                 raise wz.NotAcceptable('The user email does not exit.')
@@ -265,16 +264,17 @@ class ReplaceRecips(Resource):
             return {NEW_RECIPS_KEY: new_recips}
 
 
-@api.route(f'/{RPT_RECIPS}/{LIST}/<email>')
+@api.route(f'/{RPT_RECIPS}/{LIST}/<user_id>')
 class ListRecips(Resource):
     """
     List recipients associated to a user's account.
+    Note: Email normalization is used because user_id is email currently
     """
     @api.response(HTTPStatus.OK, 'Success')
     @api.response(HTTPStatus.NOT_FOUND, 'Not found')
-    def get(self, email):
-        recips = usr.get_rpt_recips(email.lower())
+    def get(self, user_id):
+        recips = usr.get_rpt_recips(normalize_email(user_id))
         if recips is None:
-            raise wz.NotFound(f'{email=} not found')
+            raise wz.NotFound(f'{user_id=} not found')
         else:
             return recips
