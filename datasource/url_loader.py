@@ -7,7 +7,6 @@ from http.client import OK
 import requests
 from requests.models import Response
 
-import common.params as prms
 from common.custom_resp import custom_resp
 import common.custom_validators as vld
 
@@ -22,6 +21,7 @@ METHOD = 'method'
 HEADERS = 'headers'
 PAYLOAD = 'payload'
 PARAMS = 'params'
+GET = 'GET'
 URL = 'url'
 VAR_PARAMS = 'variable_params'
 
@@ -52,30 +52,29 @@ class UrlLoader():
         # Just return the class name.
         return type(self).__name__
 
-    def load(self, api_info, mock=False):
+    def load(self, datasource, mock=False):
         """
         The loader for data that comes from a URL.
         """
-        req = make_data_req(api_info, mock=mock)
-        if api_info.get(FORMAT, JSON) == JSON:
+        req = make_data_req(datasource, mock=mock)
+        if datasource.get_format() == JSON:
             return req.json()
         else:
             return req.text
 
 
-def make_data_req(api_info: dict, mock=False) -> Response:
+def make_data_req(datasource, mock=False) -> Response:
     """
     Make an API request.
-    `api_info` should be the json of a data source.
     If `mock` is set to "True", then no external call will be made and
     a stock response will be given.
     """
     if mock:
         return custom_resp(MOCK_RESP_DATA)
-    url = build_full_url(api_info)
-    headers = api_info.get(HEADERS)
-    payload = _get_payload(api_info)
-    method = api_info.get(METHOD, 'GET')
+    url = build_full_url(datasource)
+    payload = _get_payload(datasource)
+    headers = datasource.get_headers()
+    method = datasource.get_method()
     return requests.request(
         method=method,
         url=url,
@@ -83,45 +82,15 @@ def make_data_req(api_info: dict, mock=False) -> Response:
         data=payload)
 
 
-def _get_payload(api_info):
-    if PAYLOAD in api_info:
-        return json.dumps(api_info.get(PAYLOAD))
+def _get_payload(datasource):
+    payload = datasource.get_payload()
+    if payload:
+        return json.dumps(payload)
     else:
         return None
 
 
-def build_full_url(api_info: dict, exclude=None) -> str:
-    """
-    Build the URL for the API, from the stored URL plus possible parameters.
-
-    Parameters
-    ----------
-    api_info: dict
-        Info about the API to be called.
-    exclude: When putting this out to users, we may need to exclude something
-    like our API key.
-
-    Returns
-    -------
-    url: str
-        The URL to be called, complete with query string.
-    """
-    url = api_info.get(URL)
-    if not url:
-        raise ValueError("In build_full_url, url is empty")
-    _sub_var_params(api_info)
-    params = api_info.get(PARAMS, None)
-    if params:
-        if exclude and exclude in params:
-            del params[exclude]
-    if params:  # do we still have params after exclude?
-        url += '?'
-        for k, v in params.items():
-            url += f'&{k}={v}'
-    return url
-
-
-def build_full_url_new(datasource, exclude=None) -> str:
+def build_full_url(datasource, exclude=None) -> str:
     """
     Build the URL for the API, from the stored URL plus possible parameters.
 
@@ -149,15 +118,3 @@ def build_full_url_new(datasource, exclude=None) -> str:
         for k, v in params.items():
             url += f'&{k}={v}'
     return url
-
-
-def _sub_var_params(api_info: dict):
-    """
-    Substitute variable_params and insert them into the api_info params.
-    """
-    for key in api_info.get(VAR_PARAMS, []):
-        default = api_info[VAR_PARAMS][key]
-        val = prms.get_prop(key, default)
-        if PARAMS not in api_info:
-            api_info[PARAMS] = dict()
-        api_info[PARAMS][key] = val

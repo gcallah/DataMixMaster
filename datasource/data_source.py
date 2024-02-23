@@ -351,6 +351,15 @@ class DataSource(RepoObj):
     def get_hdr_line_no(self):
         return self.flds.get(HDR_LINE_NO, DEF_HDR_LINE)
 
+    def get_method(self):
+        return self.flds.get(uldr.METHOD, uldr.GET)
+
+    def get_headers(self):
+        return self.flds.get(uldr.HEADERS, None)
+
+    def get_payload(self):
+        return self.flds.get(uldr.PAYLOAD, None)
+
     def get_data(self):
         """
         Return the data for this data source.
@@ -375,7 +384,7 @@ class DataSource(RepoObj):
         Fetch the actual data for this ds.
         """
         if self.loader:
-            self.data = self.loader.load(self.to_json())
+            self.data = self.loader.load(self)
         return self.data
 
     def is_temp_data(self):
@@ -474,8 +483,12 @@ def get_good_dsrc_json():
     return deepcopy(GOOD_DSRC_JSON)
 
 
-def get_test_data_source():
-    return DataSource.from_json(GOOD_DSRC_JSON)
+def get_test_data_source(update: dict = {}, omit: list = []):
+    curr_json = {**GOOD_DSRC_JSON, **update}
+    for key in omit:
+        if key in curr_json:
+            del curr_json[key]
+    return DataSource.from_json(curr_json)
 
 
 def main():

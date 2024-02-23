@@ -854,7 +854,7 @@ def get_single_col(datasource: dsrc.DataSource, dframe: dfr.DataFrame):
         dsrc.UNITS: datasource.get_units(),
         dsrc.SOURCE: datasource.get_source(),
         dsrc.CITE: datasource.get_cite(),
-        col.LINK: uldr.build_full_url_new(datasource, exclude=API_KEY_FLD),
+        col.LINK: uldr.build_full_url(datasource, exclude=API_KEY_FLD),
         col.DATA_DESCR: datasource.get_descr(),
     }
     col_nm = datasource.get_data_col()
