@@ -2,15 +2,18 @@ from requests.models import Response
 import json
 
 import pytest
+from unittest.mock import patch
 
 from common.api_consts import API_KEY_FLD
 import datasource.url_loader as uldr
+from datasource.data_source import (get_test_data_source, PARAMS, URL)
 
 
+TEST_URL = "https://url.com/data"
 A_BAD_URL = 'qrx7:\\.....'
 FAKE_API_INFO = {uldr.FORMAT: uldr.JSON}
-TEST_URL = "https://url.com/data"
-
+API_KEY = "api_key"
+TEST_KEY = "Ojg3NWE2OTRj"
 
 def test_init_url_loader():
     """
@@ -32,64 +35,70 @@ def test_make_data_req():
     ret = uldr.make_data_req(FAKE_API_INFO, mock=True)
     assert isinstance(ret, Response)
 
-
-def test_load():
+@patch('api_data.cat_query.exists', return_value=True)
+def test_load(cat_mock):
     """
     json.dumps() will throw an exception if return is bad json.
     """
     new_uldr = uldr.UrlLoader(TEST_URL)
-    json_str = json.dumps(new_uldr.load(FAKE_API_INFO, mock=True))
+    json_str = json.dumps(new_uldr.load(get_test_data_source(), mock=True))
 
 
-def test_bld_url_no_param():
+@patch('api_data.cat_query.exists', return_value=True)
+def test_bld_url_no_param(cat_mock):
     """
     Test that we can build a url with no parameters.
     """
-    api = {
-        "url": TEST_URL
+    update = {
+        URL: TEST_URL
     }
-    url = uldr.build_full_url(api)
+    url = uldr.build_full_url(get_test_data_source(update=update, omit=[PARAMS]))
     assert url == TEST_URL
 
 
-def test_bld_url_single_param():
+@patch('api_data.cat_query.exists', return_value=True)
+def test_bld_url_single_param(cat_mock):
     """
     Test that we can build a url with one parameter.
     """
-    api = {
-        "url": TEST_URL,
-        "params":
+    update = {
+        URL: TEST_URL,
+        PARAMS:
         {
-            "api_key": "Ojg3NWE2OTRj"
+            API_KEY: TEST_KEY
         }
     }
-    url = uldr.build_full_url(api)
-    assert url == f"{TEST_URL}?&api_key=Ojg3NWE2OTRj"
+    datasource = get_test_data_source(update=update)
+    url = uldr.build_full_url(datasource)
+    assert url == f"{TEST_URL}?&{API_KEY}={TEST_KEY}"
 
 
-def test_bld_url_w_exclude():
+@patch('api_data.cat_query.exists', return_value=True)
+def test_bld_url_w_exclude(cat_mock):
     """
     Test that we can build a url with one parameter.
     """
-    api = {
-        "url": TEST_URL,
-        "params":
+    update = {
+        URL: TEST_URL,
+        PARAMS:
         {
-            "api_key": "Ojg3NWE2OTRj"
+            API_KEY: TEST_KEY
         }
     }
-    url = uldr.build_full_url(api, exclude=API_KEY_FLD)
+    datasource = get_test_data_source(update=update)
+    url = uldr.build_full_url(datasource, exclude=API_KEY_FLD)
     assert url == f"{TEST_URL}"
 
 
-def test_bld_url_multi_param():
+@patch('api_data.cat_query.exists', return_value=True)
+def test_bld_url_multi_param(cat_mock):
     """
     Test that we can build a url with more than one paramter.
     Test is dependent on the order of the parameters: must be rewritten.
     """
-    mock_api_2 = {
-        "url": TEST_URL,
-        "params":
+    mock_update = {
+        URL: TEST_URL,
+        PARAMS:
             {
                 "method": "GetData",
                 "DataSetName": "GDPbyIndustry",
@@ -101,7 +110,8 @@ def test_bld_url_multi_param():
                 "UserID": "51FA2546"
             }
     }
-    url = uldr.build_full_url(mock_api_2)
+    datasource = get_test_data_source(update=mock_update)
+    url = uldr.build_full_url(datasource)
     assert url == f"{TEST_URL}"\
                   "?&method=GetData&DataSetName=GDPbyIndustry"\
                   "&Year=2018&Industry=11"\
