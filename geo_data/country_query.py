@@ -7,7 +7,7 @@ from copy import deepcopy
 
 from common.api_consts import CNTRY_CODE, CNTRY_CODE2, CNTRY_NM
 
-import data.db_connect as dbc
+import backendcore.data.db_connect as dbc
 import data.query as qry
 import geo_data.un_subregion_fields as unsrflds
 

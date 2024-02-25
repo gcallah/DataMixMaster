@@ -1,4 +1,4 @@
-import data.db_connect as dbc
+import backendcore.data.db_connect as dbc
 from api_data.api_query import (API_COLLECT)
 from common.api_consts import (
     API_ID, COLS, DATA_COL, LEGACY, DATA_COL_LEGACY, ACTIVE,

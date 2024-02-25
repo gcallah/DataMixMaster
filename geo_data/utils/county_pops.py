@@ -4,7 +4,7 @@ Read county populations and areas per state into our DB.
 import sys
 import csv
 
-import data.db_connect as dbc
+import backendcore.data.db_connect as dbc
 
 import datasource.data_repos.state_repo as srepo
 

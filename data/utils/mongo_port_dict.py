@@ -14,7 +14,7 @@ It assumes that cause that's what we've been using!
 import sys
 import json
 
-import data.db_connect as dbc
+import backendcore.data.db_connect as dbc
 
 JSON_DIR = '../json_db/'
 

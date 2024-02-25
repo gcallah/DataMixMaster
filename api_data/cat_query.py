@@ -6,7 +6,7 @@ from copy import deepcopy
 import common.api_consts as apic
 
 import data.query as qry
-import data.db_connect as dbc
+import backendcore.data.db_connect as dbc
 
 SUCCESS = 0
 CAT_EXISTS = -1

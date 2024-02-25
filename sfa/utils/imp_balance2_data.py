@@ -3,7 +3,7 @@ A second script import Recursion data.
 """
 import csv
 
-import data.db_connect as dbc
+import backendcore.data.db_connect as dbc
 
 import data_utils.dcommon as cmn
 

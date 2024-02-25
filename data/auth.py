@@ -6,7 +6,7 @@ since we just have a single use case.
 """
 import common.time_fmts as tfmt
 
-import data.db_connect as dbc
+import backendcore.data.db_connect as dbc
 
 MIN_PHRASE_LEN = 12
 TEST_GOOD_PHRASE = 'Come on, Beanie!'

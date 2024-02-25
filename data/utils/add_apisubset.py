@@ -2,7 +2,7 @@
 Add a value to the APIsubset dict for an API document.
 """
 
-import data.db_connect as dbc
+import backendcore.data.db_connect as dbc
 from data.apis import API_COLLECT
 
 

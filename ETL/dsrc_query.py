@@ -8,7 +8,7 @@ from common.constants import (
     SUCCESS,
 )
 
-import data.db_connect as dbc
+import backendcore.data.db_connect as dbc
 import data.query as qry
 
 import api_data.cat_query as cqry

@@ -2,7 +2,8 @@
 Rename the API "cat" field to "cat_code".
 """
 
-import db_connect as dbc
+import backendcore.data.db_connect as dbc
+
 from apis import API_COLLECT
 
 

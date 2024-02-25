@@ -5,7 +5,7 @@ import common.api_common as acmn
 import common.time_fmts as tfmt
 from common.api_consts import NAME
 
-import data.db_connect as dbc
+import backendcore.data.db_connect as dbc
 import data.rpt_dest as rd
 import user_data as usr
 

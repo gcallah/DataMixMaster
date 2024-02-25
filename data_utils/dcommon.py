@@ -9,7 +9,7 @@ from common.constants import (
     SUCCESS,
 )
 
-import data.db_connect as dbc
+import backendcore.data.db_connect as dbc
 
 
 def print_data(data: list):

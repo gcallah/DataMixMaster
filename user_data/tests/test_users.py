@@ -7,7 +7,7 @@ import random
 
 import pytest
 
-import data.db_connect as dbc
+import backendcore.data.db_connect as dbc
 import user_data.users as usr
 
 # email for the a_user fixture:

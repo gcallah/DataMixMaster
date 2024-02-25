@@ -7,7 +7,7 @@ from copy import deepcopy
 import pytest
 import pymongo
 
-import data.db_connect as dbc
+import backendcore.data.db_connect as dbc
 
 TEST_DB = 'test_db'
 TEST_COLLECT = 'test_collect'

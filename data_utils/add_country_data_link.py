@@ -6,7 +6,7 @@ from common.constants import (
     SUCCESS,
 )
 
-import data.db_connect as dbc
+import backendcore.data.db_connect as dbc
 
 import geo_data.country_fields as cfld
 import geo_data.country_query as cqry

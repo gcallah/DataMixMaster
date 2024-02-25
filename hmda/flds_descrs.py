@@ -17,7 +17,7 @@ from backendcore.data.fields import (
 )
 
 from common.api_consts import (STATE_CODE)
-from data.db_connect import MAX_DB_INT
+from backendcore.data.db_connect import MAX_DB_INT
 
 from api_server.consts import (
     CENSUS_TRACTS,

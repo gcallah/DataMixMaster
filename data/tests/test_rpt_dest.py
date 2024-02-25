@@ -2,7 +2,8 @@ from copy import deepcopy
 
 import pytest
 
-import data.db_connect as dbc
+import backendcore.data.db_connect as dbc
+
 import data.rpt_dest as rd
 
 

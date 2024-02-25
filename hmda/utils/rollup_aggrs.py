@@ -1,4 +1,4 @@
-import data.db_connect as dbc
+import backendcore.data.db_connect as dbc
 
 import geo_data.geo_entities as gutil
 from geo_data.region_consts import REGION

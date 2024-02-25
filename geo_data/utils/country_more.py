@@ -1,7 +1,7 @@
 """
 Read country populations and areas per state into our DB.
 """
-import data.db_connect as dbc
+import backendcore.data.db_connect as dbc
 
 from backendcore.data.fields import (
     MORE_INFO,

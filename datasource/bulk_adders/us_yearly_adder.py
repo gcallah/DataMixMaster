@@ -11,7 +11,7 @@ from data.domain import (CUMULATIVE, PERCENT)
 from datasource.sources.dmm_source import (
     DMM_CREATOR, NY_FED, DMM_LEGACY, DMM_HDR_PATH, DMM_DATA_PATH,
 )
-import data.db_connect as dbc
+import backendcore.data.db_connect as dbc
 import geo_data.state_query as stq
 from geo_data.state_fields import (STATE_NM, STATE_CODE)
 

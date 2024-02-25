@@ -7,7 +7,7 @@ from common.constants import (
     NAME,
 )
 
-import data.db_connect as dbc
+import backendcore.data.db_connect as dbc
 
 
 DEST_NM = 'dest_nm'  # for users of this module

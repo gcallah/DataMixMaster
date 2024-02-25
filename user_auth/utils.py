@@ -8,7 +8,7 @@ from datetime import datetime
 
 import common.time_fmts as tfmt
 
-import data.db_connect as dbc
+import backendcore.data.db_connect as dbc
 
 SALT_LEN = 256
 

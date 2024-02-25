@@ -3,7 +3,7 @@ Turn APIs on or off for some client.
 """
 import sys
 
-import data.db_connect as dbc
+import backendcore.data.db_connect as dbc
 import api_data.api_query as aqry
 
 API_ID_POS = 1

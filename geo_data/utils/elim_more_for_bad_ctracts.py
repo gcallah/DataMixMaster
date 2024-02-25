@@ -4,7 +4,7 @@ Eliminate 'More' links for census tracts for which Google has no data.
 """
 import sys
 
-import data.db_connect as dbc
+import backendcore.data.db_connect as dbc
 
 from geo_data.census_tract_fields import CENSUS_TRACT, MORE_INFO
 

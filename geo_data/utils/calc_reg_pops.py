@@ -1,7 +1,7 @@
 """
 Read county populations and areas per state into our DB.
 """
-import data.db_connect as dbc
+import backendcore.data.db_connect as dbc
 
 from geo_data.consts import POP2020
 import geo_data.division_query as dqry

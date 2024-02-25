@@ -8,7 +8,7 @@ field `email` to calling it `user_id`.
 import common.time_fmts as tfmt
 import common.custom_validators as vld
 
-import data.db_connect as dbc
+import backendcore.data.db_connect as dbc
 
 from user_data.edit_groups import EDIT_GRP_FLD, TEST_NAME
 

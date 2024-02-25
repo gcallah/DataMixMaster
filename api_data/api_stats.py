@@ -1,7 +1,7 @@
 """
 This is our interface to stats for our api data.
 """
-import data.db_connect as dbc
+import backendcore.data.db_connect as dbc
 
 import api_data.api_query as aqry
 

@@ -4,7 +4,7 @@ Calculate income / AMI for one state and one year.
 import sys
 from time import sleep
 
-import data.db_connect as dbc
+import backendcore.data.db_connect as dbc
 
 import datasource.data_repos.state_repo as srepo
 

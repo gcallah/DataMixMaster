@@ -1,4 +1,4 @@
-import data.db_connect as dbc
+import backendcore.data.db_connect as dbc
 import geo_data.division_query as divq
 import geo_data.geo_entities as gent
 import geo_data.region_query as regq

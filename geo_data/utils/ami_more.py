@@ -7,7 +7,7 @@ from backendcore.data.fields import (
     MORE_INFO,
 )
 
-import data.db_connect as dbc
+import backendcore.data.db_connect as dbc
 
 import geo_data.county_query as cqry
 import geo_data.state_query as sqry

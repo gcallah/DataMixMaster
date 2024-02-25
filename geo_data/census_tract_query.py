@@ -3,7 +3,7 @@ This is our interface to our census tract data.
 """
 from copy import deepcopy
 
-import data.db_connect as dbc
+import backendcore.data.db_connect as dbc
 import data.query as qry
 
 from geo_data.census_tract_fields import (

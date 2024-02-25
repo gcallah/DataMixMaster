@@ -1,7 +1,7 @@
 """
 This is our interface to our tier data.
 """
-import data.db_connect as dbc
+import backendcore.data.db_connect as dbc
 import data.price as prc
 
 SUCCESS = 0

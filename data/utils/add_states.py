@@ -1,7 +1,7 @@
 """
 one-time script to make state collection
 """
-import data.db_connect as dbc
+import backendcore.data.db_connect as dbc
 
 
 STATES = {

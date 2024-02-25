@@ -1,7 +1,7 @@
 """
 This is our interface to our api data.
 """
-import data.db_connect as dbc
+import backendcore.data.db_connect as dbc
 
 QUERIES_COLLECT = 'queries'
 

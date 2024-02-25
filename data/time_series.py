@@ -6,7 +6,7 @@ from common.constants import (
     FREQ,
     NAME,
 )
-import data.db_connect as dbc
+import backendcore.data.db_connect as dbc
 import data.data_fmts as dfmt
 import data.domain as dom
 import data.freq as frq

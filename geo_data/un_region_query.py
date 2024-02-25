@@ -3,7 +3,7 @@ This is our interface to our un region data.
 We never expect our users to add or delete regions,
 so we make no provisions for that.
 """
-import data.db_connect as dbc
+import backendcore.data.db_connect as dbc
 import data.query as qry
 
 from geo_data.un_region_fields import (

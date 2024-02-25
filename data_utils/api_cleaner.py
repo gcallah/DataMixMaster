@@ -1,4 +1,4 @@
-import data.db_connect as dbc
+import backendcore.data.db_connect as dbc
 
 import api_data.api_query as aqry
 

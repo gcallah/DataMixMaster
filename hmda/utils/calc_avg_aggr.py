@@ -13,7 +13,7 @@ from common.api_consts import (
     LEGACY, PATHING_LEGACY, SOURCE, PK_FMT, CAT_CODE,
     UNITS, TIME_SERIES,
 )
-import data.db_connect as dbc
+import backendcore.data.db_connect as dbc
 import api_data.api_query as apis
 
 import geo_data.division_query as divq

@@ -8,7 +8,7 @@ import os
 import pytest
 from unittest.mock import patch
 
-import data.db_connect as dbc
+import backendcore.data.db_connect as dbc
 import data.rpt_query as rqry
 import data.rpt_dest as rd
 

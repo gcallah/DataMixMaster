@@ -1,5 +1,5 @@
 """
-This program is written to port text JSON files into Mongo collections.
+This program is written to import text JSON files into Mongo collections.
 It assumes the JSON files have the structure:
     [
         { "fld_name": "value", more fields },
@@ -13,7 +13,7 @@ It assumes the JSON files have the structure:
 import sys
 import json
 
-import db_connect as dbc
+import backendcore.data.db_connect as dbc
 
 
 def read_collection(json_version):

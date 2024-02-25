@@ -2,7 +2,7 @@
 Code relating to edit groups.
 """
 from common.api_consts import NAME
-import data.db_connect as dbc
+import backendcore.data.db_connect as dbc
 
 EDIT_GRP_DB = dbc.USER_DB
 EDIT_GRP_COLLECT = 'edit_groups'

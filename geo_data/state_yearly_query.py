@@ -14,7 +14,7 @@ from common.api_consts import (
 
 from backendcore.data.fields import YEAR
 
-import data.db_connect as dbc
+import backendcore.data.db_connect as dbc
 import data.query as qry  # noqa F401
 
 from geo_data.state_yearly_fields import (

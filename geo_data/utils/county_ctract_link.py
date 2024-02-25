@@ -1,7 +1,7 @@
 """
 Insert census tract link into county records.
 """
-import data.db_connect as dbc
+import backendcore.data.db_connect as dbc
 
 from backendcore.data.fields import ORIGIN
 
