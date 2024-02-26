@@ -107,7 +107,7 @@
 {"_id":{"$oid":"63b348ee357b84788029e248"},"API_ID":"FXRATEBGA618NUPN","fetches":5,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"63b43a16514f7f78839e05cf"},"API_ID":"EFFR","fetches":14,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"63b704633a5527ac8ac6a59c"},"API_ID":"EGY.IP.PAT.RESD","fetches":5,"errors":0,"consec_errors":0}
-{"_id":{"$oid":"63c085d51d7307451d97235c"},"API_ID":"SUBLPDRCSC","fetches":36,"errors":0,"consec_errors":0}
+{"_id":{"$oid":"63c085d51d7307451d97235c"},"API_ID":"SUBLPDRCSC","fetches":37,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"63c0a58b1d7307451d97235e"},"API_ID":"ARG.IS.AIR.GOOD.MT.K1","fetches":8,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"63c0a5abfcbbc3c627972361"},"API_ID":"BRA.NV.MNF.CHEM.ZS.UN","fetches":3,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"63c7220b9173f0ed8a984e8c"},"API_ID":"PBARLUSDM","fetches":11,"errors":0,"consec_errors":0}
@@ -568,7 +568,7 @@
 {"_id":{"$oid":"63b49b2000472fcf556c2c4a"},"API_ID":"CAN.AG.LND.FRST.ZS","fetches":5,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"63bee9d70f09e5d20243c0d9"},"API_ID":"AUSSACRMISMEI","fetches":11,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"63bf4dbc0efa68f5b3a13528"},"API_ID":"ALB.NV.AGR.TOTL.ZS","fetches":7,"errors":0,"consec_errors":0}
-{"_id":{"$oid":"63c085d41d7307451d97235a"},"API_ID":"SUBLPDHMSMNQ","fetches":325,"errors":0,"consec_errors":0}
+{"_id":{"$oid":"63c085d41d7307451d97235a"},"API_ID":"SUBLPDHMSMNQ","fetches":326,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"63c71323066e208306a07854"},"API_ID":"COMREPAUQ159N","fetches":6,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"63cb0bbde21410e60071a27b"},"API_ID":"BGD.IS.AIR.PSGR","fetches":3,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"63d280770190197454b5265b"},"API_ID":"MSPUS","fetches":1704,"errors":0,"consec_errors":0}
@@ -825,7 +825,7 @@
 {"_id":{"$oid":"65525545d76db1c8a2cae56b"},"API_ID":"DEU.CC.EST","fetches":3,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"655258d2a8639ec990cae56f"},"API_ID":"RWA.NE.IMP.GNFS.CD","fetches":3,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"656381858608e54ac2d1efd8"},"API_ID":"ACTLISCOUCA","fetches":7,"errors":0,"consec_errors":0}
-{"_id":{"$oid":"6570aa298eef022f44b47c7e"},"API_ID":"DRTSCILM","fetches":32,"errors":0,"consec_errors":0}
+{"_id":{"$oid":"6570aa298eef022f44b47c7e"},"API_ID":"DRTSCILM","fetches":33,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"6570aa518eef022f44b47c91"},"API_ID":"MRTSSM44X72USS","fetches":4,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"6570aabb8eef022f44b47cb3"},"API_ID":"WB1266244","fetches":4,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"6570aad58eef022f44b47cbc"},"API_ID":"FRA.AG.LND.FRST.ZS","fetches":4,"errors":0,"consec_errors":0}
@@ -1599,7 +1599,7 @@
 {"_id":{"$oid":"6570a9d38eef022f44b47c66"},"API_ID":"211","fetches":6,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"6570a9df8eef022f44b47c6a"},"API_ID":"DEXBZUS","fetches":4,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"6570a9f28eef022f44b47c70"},"API_ID":"161","fetches":6,"errors":0,"consec_errors":0}
-{"_id":{"$oid":"6570aa068eef022f44b47c76"},"API_ID":"DRTSCIS","fetches":32,"errors":0,"consec_errors":0}
+{"_id":{"$oid":"6570aa068eef022f44b47c76"},"API_ID":"DRTSCIS","fetches":33,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"6570aa088eef022f44b47c78"},"API_ID":"76","fetches":4,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"6570aa2e8eef022f44b47c80"},"API_ID":"165","fetches":6,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"6570aa3b8eef022f44b47c86"},"API_ID":"TOTLL","fetches":4,"errors":0,"consec_errors":0}
@@ -3197,7 +3197,7 @@
 {"_id":{"$oid":"6570bcf18eef022f44b4860d"},"API_ID":"THA.EG.ELC.FOSL.ZS","fetches":3,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"6570bd3e8eef022f44b48632"},"API_ID":"NLDSACRMISMEI","fetches":5,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"6570bd518eef022f44b4863a"},"API_ID":"DNKSACRQISMEI","fetches":5,"errors":0,"consec_errors":0}
-{"_id":{"$oid":"6570bd718eef022f44b48646"},"API_ID":"SUBLPDRCSM","fetches":34,"errors":0,"consec_errors":0}
+{"_id":{"$oid":"6570bd718eef022f44b48646"},"API_ID":"SUBLPDRCSM","fetches":35,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"6570bd8c8eef022f44b48650"},"API_ID":"PLEADUSDM","fetches":4,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"6570bd9d8eef022f44b48659"},"API_ID":"JPN.FM.LBL.BMNY.GD.ZS","fetches":2,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"6570bdae8eef022f44b48663"},"API_ID":"CHE.FM.LBL.BMNY.GD.ZS","fetches":3,"errors":0,"consec_errors":0}

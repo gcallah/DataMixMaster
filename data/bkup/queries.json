@@ -1574,3 +1574,9 @@
 {"_id":{"$oid":"65d52a41ef891866a8deb0c6"},"query":{},"date":"2024-02-20"}
 {"_id":{"$oid":"65d52c011812685da2deb0c9"},"query":{"api_ids":"UNRATE,DRCLACBS,DRCCLACBS","freq":"1M","missing-data":"REMOVE"},"date":"2024-02-20"}
 {"_id":{"$oid":"65d756235d125f52474a57ff"},"query":{"api_ids":"DTBNERNM,DTBNELXDFBANA,DTBNELNM,DTBTENM","freq":"1M","missing-data":"REMOVE"},"date":"2024-02-22"}
+{"_id":{"$oid":"65db74e78a4ce6b0216cf8e7"},"query":{"api_ids":"SOFR30DAYAVG,IntrinioMMM","freq":"1D","missing-data":"REMOVE"},"date":"2024-02-25"}
+{"_id":{"$oid":"65db74e78a4ce6b0216cf8e8"},"query":{"api_ids":"SOFR30DAYAVG,IntrinioMMM","freq":"1D","missing-data":"REMOVE"},"date":"2024-02-25"}
+{"_id":{"$oid":"65db75388a4ce6b0216cf8e9"},"query":{"api_ids":"SOFR30DAYAVG,IntrinioMMM","freq":"1D","missing-data":"REMOVE"},"date":"2024-02-25"}
+{"_id":{"$oid":"65db75388a4ce6b0216cf8ea"},"query":{"api_ids":"SOFR30DAYAVG,IntrinioMMM","freq":"1D","missing-data":"REMOVE"},"date":"2024-02-25"}
+{"_id":{"$oid":"65dba43aee0e8db886fa5302"},"query":{"api_ids":"SUBLPDRCSM,SUBLPDRCSC,SUBLPDHMSMNQ,DRTSCILM,DRTSCIS","freq":"1Q","missing-data":"REMOVE"},"date":"2024-02-25"}
+{"_id":{"$oid":"65dba47dee0e8db886fa5303"},"query":{},"date":"2024-02-25"}
