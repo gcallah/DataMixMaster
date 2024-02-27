@@ -1,9 +1,7 @@
 from backendcore.data.form_filler import (
     DESCR, DISP_NAME
 )
-
 import backendcore.data.fields as cflds
-
 from backendcore.data.fields import (
     DSRC_LINK,
     FLD_TYPE,
@@ -23,7 +21,6 @@ from api_server.consts import (
     RETRIEVE,
     USDIVISION,
 )
-
 from geo_data.consts import (
     CAPITAL,
     CAPITAL_DISP_NAME,
