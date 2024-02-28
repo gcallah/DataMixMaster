@@ -12,9 +12,12 @@ ACRONYM = 'acronym'
 TERM = 'term'
 DEFINITION = 'definition'
 
+TEST_FLD_NM = ACRONYM
+TEST_FLD_DISP_NM = 'Acronym'
+
 GLOSSARY_FIELDS = {
     ACRONYM: {
-        DISP_NAME: 'Acronym',
+        DISP_NAME: TEST_FLD_DISP_NM,
         DESCR: 'The term\'s acronym',
         IS_KEY_FLD: 1,
     },
