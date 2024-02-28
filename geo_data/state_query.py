@@ -6,8 +6,8 @@ so we make no provisions for that.
 from copy import deepcopy
 
 import backendcore.data.db_connect as dbc
-import data.query as qry
 
+import data.query as qry
 from geo_data.consts import (
     FIPS,
 )
