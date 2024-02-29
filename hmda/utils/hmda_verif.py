@@ -22,8 +22,9 @@ def create_filter(field, length):
     insert javascript, since this would be significantly more complicated
     if written with mongodb conditionals
     '''
-    return (f"(typeof(this['{field}']) == 'string' && (this['{field}'] == "
-            f"'{fldsd.NA}'|| this['{field}'].length == {length}))")
+    return (f"(typeof(this['{field}']) == 'string' "
+            f"&& (this['{field}'] == '{fldsd.NA}' "
+            f"|| this['{field}'].length == {length}))")
 
 
 def codes_are_correct(state, year):
