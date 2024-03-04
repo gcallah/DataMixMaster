@@ -3,17 +3,23 @@ from copy import deepcopy
 import backendcore.data.db_connect as dbc
 
 import data.query as qry
-from sfa.glossary.glossary_fields import (
+from data.auth import TEST_GOOD_PHRASE
+
+from glossary.fields import (  # noqa 401
     ACRONYM,
     DEFINITION,
     TERM,
 )
 
 SFA_DB = dbc.SFA_DB
-GLOSSARY_COLLECT = 'glossary'
+GLOSS_COLLECT = 'glossary'
 
 glossary_list = None
 choices = None
+
+
+def is_valid(pass_phrase):
+    return pass_phrase == TEST_GOOD_PHRASE
 
 
 def fetch_list():
@@ -24,7 +30,7 @@ def fetch_list():
     if not glossary_list:
         glossary_list = []
         db_nm = dbc.setup_connection(SFA_DB)
-        glossary_list = dbc.fetch_all(db_nm, GLOSSARY_COLLECT, no_id=True,
+        glossary_list = dbc.fetch_all(db_nm, GLOSS_COLLECT, no_id=True,
                                       sort=dbc.ASC, sort_fld=ACRONYM)
     return deepcopy(glossary_list)
 
@@ -36,19 +42,23 @@ def get_choices():
     return deepcopy(choices)
 
 
-def add_term(acronym, term, definition):
+def add(entry, pass_phrase):
+    if not is_valid(pass_phrase):
+        raise ValueError('Bad pass phrase.')
     db_nm = dbc.setup_connection(SFA_DB)
-    doc = {
-        ACRONYM: acronym,
-        TERM: term,
-        DEFINITION: definition,
-    }
-    dbc.insert_doc(db_nm, GLOSSARY_COLLECT, doc=doc)
+    return dbc.insert_doc(db_nm, GLOSS_COLLECT, doc=entry)
+
+
+def delete(term, pass_phrase):
+    if not is_valid(pass_phrase):
+        raise ValueError('Bad pass phrase.')
+    db_nm = dbc.setup_connection(SFA_DB)
+    return dbc.del_one(db_nm, GLOSS_COLLECT, {TERM: term})
 
 
 def get_term(acronym):
     db_nm = dbc.setup_connection(SFA_DB)
     return dbc.fetch_one(db_nm,
-                         GLOSSARY_COLLECT,
+                         GLOSS_COLLECT,
                          filters={ACRONYM: acronym},
                          no_id=True)
