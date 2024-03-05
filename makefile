@@ -21,6 +21,7 @@ all_tests: FORCE
 	cd $(CONV_DIR); make tests
 	cd $(EMAILER_DIR); make tests
 	cd $(DSRC_DIR); make tests
+	cd $(GLOSS_DIR); make tests
 	cd $(HMDA_DIR); make tests
 	cd $(LIB_DIR); make tests
 	cd $(REPORT_DIR); make tests

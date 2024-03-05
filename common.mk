@@ -12,6 +12,7 @@ export DSRC_DIR = $(PROJ_DIR)/datasource
 export EMAILER_DIR = $(PROJ_DIR)/emailer
 export ETL_DIR = $(PROJ_DIR)/ETL
 export EXCEP_DIR = $(PROJ_DIR)/exceptions
+export GLOSS_DIR = $(PROJ_DIR)/glossary
 export HMDA_DIR = $(PROJ_DIR)/hmda
 export LIB_DIR = $(PROJ_DIR)/common
 export USER_AUTH_DIR = $(PROJ_DIR)/user_auth
