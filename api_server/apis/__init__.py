@@ -14,6 +14,7 @@ from api_server.apis.enums import api as enums
 # had to change module name (no _) for tests to work:
 # from api_server.apis.gen_ai import api as gen_ai
 from api_server.apis.geodata import api as geo_data
+from api_server.apis.glossary import api as glossary
 from api_server.apis.hmda_data import api as hmda_data
 from api_server.apis.infra import api as infra
 from api_server.apis.menus import api as menu_data
@@ -116,6 +117,7 @@ api.add_namespace(dmm_data)
 api.add_namespace(dsrcs)
 api.add_namespace(enums)
 api.add_namespace(geo_data)
+api.add_namespace(glossary)
 # api.add_namespace(gen_ai)
 api.add_namespace(hmda_data)
 api.add_namespace(infra)

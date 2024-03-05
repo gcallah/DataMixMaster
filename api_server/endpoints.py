@@ -44,6 +44,7 @@ from api_server.consts import (  # noqa F401
     HMDA_DATA,
     GEN_AI,
     GEO_DATA,
+    GLOSSARY,
     INFRA_DATA,
     LIST,
     LOGIN,
@@ -274,6 +275,9 @@ UNCOUNTRIES_FORM_W_NS = f'/{GEO_DATA}/{UNSUBREGION}/{FORM}'
 UNCOUNTRIES_FIELDS_W_NS = f'/{GEO_DATA}/{UNCOUNTRY}/{FIELDS}'
 UNCOUNTRIES_MAP_W_NS = f'/{GEO_DATA}/{UNCOUNTRY}/{MAP}'
 
+# Glossary
+GLOSSARY_LIST_W_NS = f'/{GLOSSARY}/{LIST}'
+
 MENUS_W_NS = f'{MENUS}'
 
 # For the frontend:
@@ -305,6 +309,7 @@ ENDPOINTS_MAP = {
     'DeleteReport': DELETE_RPT_W_NS,
     'Factors': FACTS_W_NS,
     'GenAIChat': GEN_AI_CHAT_W_NS,
+    'GlossaryList': GLOSSARY_LIST_W_NS,
     'HMDAAggrFields': HMDA_AGGR_FIELDS_W_NS,
     'HMDAAggrForm': HMDA_AGGR_FORM_W_NS,
     'HMDAAggrQuery': HMDA_AGGR_LIST_W_NS,

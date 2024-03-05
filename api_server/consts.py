@@ -82,6 +82,7 @@ MENUS = 'Menus'
 REPORT = 'Reports'
 USER_DATA = 'UserData'
 USER_PAY = 'UserPayments'
+GLOSSARY = 'Glossary'
 
 # types of HMDA data
 AGGR = 'aggregate'
