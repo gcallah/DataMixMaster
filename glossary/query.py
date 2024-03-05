@@ -65,3 +65,11 @@ def get_by_acronym(acronym):
                          GLOSS_COLLECT,
                          filters={ACRONYM: acronym},
                          no_id=True)
+
+
+def get_by_term(term):
+    db_nm = dbc.setup_connection(SFA_DB)
+    return dbc.fetch_one(db_nm,
+                         GLOSS_COLLECT,
+                         filters={TERM: term},
+                         no_id=True)

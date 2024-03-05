@@ -42,4 +42,13 @@ def test_get_by_acronym(temp_entry):
 
 
 def test_get_by_acronym_not_there():
-    assert qry.get_by_acronym('AVERYUNLIKELYACRONYM') is None
+    assert qry.get_by_acronym('A_VERY_UNLIKELY_ACRONYM') is None
+
+
+def test_get_by_term(temp_entry):
+    entry = qry.get_by_term(TEST_TERM)
+    assert entry[qry.TERM] == TEST_TERM
+
+
+def test_get_by_term_not_there():
+    assert qry.get_by_term('A Very Unlikely Term') is None
