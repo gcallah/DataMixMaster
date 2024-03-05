@@ -17,7 +17,12 @@ def add_test_entry():
 
 
 def del_test_entry():
-    qry.delete(TEST_TERM, qry.TEST_GOOD_PHRASE)
+    """
+    Delete by term, since it is the unique key here.
+    """
+    ret = qry.delete(TEST_TERM, qry.TEST_GOOD_PHRASE)
+    print(f'****\n{ret=}\n****')
+    return ret
 
 
 @pytest.fixture(scope='function')
@@ -71,13 +76,16 @@ def test_get_by_term_not_there():
 
 
 def test_add():
+    print('***\nThere!\n***')
     qry.clear_cache()
     qry.add(TEST_ENTRY, qry.TEST_GOOD_PHRASE)
     assert qry.get_by_term(TEST_TERM) is not None
+    print('***\nHere!\n***')
     del_test_entry()
 
 
-#def test_add_dup_term(temp_entry):
-#    with pytest.raises(ValueError):
-#        qry.add(TEST_ENTRY, qry.TEST_GOOD_PHRASE)
-#
+@pytest.mark.skip('Test failing; debugging!')
+def test_add_dup_term(temp_entry):
+    with pytest.raises(ValueError):
+        qry.add(TEST_ENTRY, qry.TEST_GOOD_PHRASE)
+
