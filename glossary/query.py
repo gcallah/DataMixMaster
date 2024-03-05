@@ -1,3 +1,7 @@
+"""
+Our glossary repo.
+This module assumes that there is only one entry per term.
+"""
 from copy import deepcopy
 
 import backendcore.data.db_connect as dbc
@@ -16,10 +20,16 @@ GLOSS_COLLECT = 'glossary'
 
 glossary_list = None
 choices = None
+db_nm = None
 
 
 def is_valid_phrase(pass_phrase):
     return pass_phrase == TEST_GOOD_PHRASE
+
+
+def clear_cache():
+    global glossary_list
+    glossary_list = None
 
 
 def fetch_list():
@@ -27,6 +37,7 @@ def fetch_list():
     Fetch all glossary entries: returns a list.
     """
     global glossary_list
+    global db_nm
     if not glossary_list:
         glossary_list = []
         db_nm = dbc.setup_connection(SFA_DB)
@@ -46,9 +57,15 @@ def get_choices():
 
 
 def add(entry, pass_phrase):
+    global db_nm
     if not is_valid_phrase(pass_phrase):
         raise ValueError('Bad pass phrase.')
-    db_nm = dbc.setup_connection(SFA_DB)
+    lst = fetch_list()
+    print(f'{lst=}')
+    term = get_by_term(entry[TERM])
+    print(f'{term=}')
+    if term:
+        raise ValueError(f'Duplicate term: {term}')
     return dbc.insert_doc(db_nm, GLOSS_COLLECT, doc=entry)
 
 
