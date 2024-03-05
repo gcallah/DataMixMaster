@@ -12,22 +12,38 @@ TEST_ENTRY = {
 }
 
 
+def add_test_entry():
+    return qry.add(TEST_ENTRY, qry.TEST_GOOD_PHRASE)
+
+
+def del_test_entry():
+    qry.delete(TEST_TERM, qry.TEST_GOOD_PHRASE)
+
+
+@pytest.fixture(scope='function')
+def new_entry():
+    """
+    Creates a entry, but does not delete it after test runs.
+    """
+    return add_test_entry()
+
+
 @pytest.fixture(scope='function')
 def temp_entry():
     """
     Creates a entry, then deletes it after test runs.
     """
-    qry.add(TEST_ENTRY, qry.TEST_GOOD_PHRASE)
-    yield
-    qry.delete(TEST_TERM, qry.TEST_GOOD_PHRASE)
+    ret = add_test_entry()
+    yield ret
+    del_test_entry()
 
 
-def test_is_valid():
-    assert qry.is_valid(qry.TEST_GOOD_PHRASE)
+def test_is_valid_phrase():
+    assert qry.is_valid_phrase(qry.TEST_GOOD_PHRASE)
 
 
-def test_is_not_valid():
-    assert not qry.is_valid('Not the right phrase!')
+def test_is_not_valid_phrase():
+    assert not qry.is_valid_phrase('Not the right phrase!')
 
 
 def test_fetch_list(temp_entry):

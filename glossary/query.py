@@ -18,7 +18,7 @@ glossary_list = None
 choices = None
 
 
-def is_valid(pass_phrase):
+def is_valid_phrase(pass_phrase):
     return pass_phrase == TEST_GOOD_PHRASE
 
 
@@ -46,14 +46,14 @@ def get_choices():
 
 
 def add(entry, pass_phrase):
-    if not is_valid(pass_phrase):
+    if not is_valid_phrase(pass_phrase):
         raise ValueError('Bad pass phrase.')
     db_nm = dbc.setup_connection(SFA_DB)
     return dbc.insert_doc(db_nm, GLOSS_COLLECT, doc=entry)
 
 
 def delete(term, pass_phrase):
-    if not is_valid(pass_phrase):
+    if not is_valid_phrase(pass_phrase):
         raise ValueError('Bad pass phrase.')
     db_nm = dbc.setup_connection(SFA_DB)
     return dbc.del_one(db_nm, GLOSS_COLLECT, {TERM: term})
