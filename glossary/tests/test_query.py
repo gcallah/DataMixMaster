@@ -68,3 +68,10 @@ def test_get_by_term(temp_entry):
 
 def test_get_by_term_not_there():
     assert qry.get_by_term('A Very Unlikely Term') is None
+
+
+def test_add():
+    qry.add(TEST_ENTRY, qry.TEST_GOOD_PHRASE)
+    assert qry.get_by_term(TEST_TERM) is not None
+    del_test_entry()
+

@@ -60,16 +60,16 @@ def delete(term, pass_phrase):
 
 
 def get_by_acronym(acronym):
-    db_nm = dbc.setup_connection(SFA_DB)
-    return dbc.fetch_one(db_nm,
-                         GLOSS_COLLECT,
-                         filters={ACRONYM: acronym},
-                         no_id=True)
+    entries = fetch_list()
+    for entry in entries:
+        if entry[ACRONYM] == acronym:
+            return entry
+    return None
 
 
 def get_by_term(term):
-    db_nm = dbc.setup_connection(SFA_DB)
-    return dbc.fetch_one(db_nm,
-                         GLOSS_COLLECT,
-                         filters={TERM: term},
-                         no_id=True)
+    entries = fetch_list()
+    for entry in entries:
+        if entry[TERM] == term:
+            return entry
+    return None
