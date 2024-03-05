@@ -2,10 +2,11 @@ import pytest
 
 import glossary.query as qry
 
+TEST_ACRONYM = 'A'
 TEST_TERM = 'Acronym'
 
 TEST_ENTRY = {
-    qry.ACRONYM: 'A',
+    qry.ACRONYM: TEST_ACRONYM,
     qry.DEFINITION: 'An acronym is a new term made from 1st letters.',
     qry.TERM: TEST_TERM,
 }
@@ -33,3 +34,12 @@ def test_fetch_list(temp_entry):
     gloss = qry.fetch_list()
     assert isinstance(gloss, list)
     assert len(gloss) > 0
+
+
+def test_get_by_acronym(temp_entry):
+    entry = qry.get_by_acronym(TEST_ACRONYM)
+    assert entry[qry.ACRONYM] == TEST_ACRONYM
+
+
+def test_get_by_acronym_not_there():
+    assert qry.get_by_acronym('AVERYUNLIKELYACRONYM') is None

@@ -24,7 +24,7 @@ def is_valid(pass_phrase):
 
 def fetch_list():
     """
-    Fetch all states: returns a list.
+    Fetch all glossary entries: returns a list.
     """
     global glossary_list
     if not glossary_list:
@@ -36,6 +36,9 @@ def fetch_list():
 
 
 def get_choices():
+    """
+    Don't know if we need this one! Won't test for the moment.
+    """
     global choices
     if not choices:
         choices = qry.get_choices(fetch_list(), ACRONYM, TERM)
@@ -56,7 +59,7 @@ def delete(term, pass_phrase):
     return dbc.del_one(db_nm, GLOSS_COLLECT, {TERM: term})
 
 
-def get_term(acronym):
+def get_by_acronym(acronym):
     db_nm = dbc.setup_connection(SFA_DB)
     return dbc.fetch_one(db_nm,
                          GLOSS_COLLECT,
