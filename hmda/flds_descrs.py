@@ -114,6 +114,18 @@ HISP = 'Hispanic or Latino'
 N_HISP = 'Not Hispanic or Latino'
 ETHN_NA = 'Ethnicity Not Available'
 
+# Denial Races
+DENIAL_DEBT_TO_INCOME = 'Debt-to-income ratio'
+DENIAL_EMPLOYMENT = 'Employment history'
+DENIAL_CREDIT = 'Credit history'
+DENIAL_COLLATERAL = 'Collateral'
+DENIAL_INSUFFICIENT_CASH = 'Insufficient cash (downpayment, closing costs)'
+DENIAL_UNVERIFIABLE = 'Unverifiable information'
+DENIAL_INCOMPLETE = 'Credit application incomplete'
+DENIAL_MORTGAGE_DENIED = 'Mortgage insurance denied'
+DENIAL_OTHER = 'Other'
+DENIAL_NA = 'Not applicable'
+
 
 YEARS = [2018, 2019, 2020, 2021, 2022]
 
@@ -1563,16 +1575,16 @@ HMDA_FIELDS = {
         DESCR: 'The principal reason, or reasons, for denial',
         FLD_TYPE: INT,
         CHOICES: {
-            1: {DESCR: 'Debt-to-income ratio'},
-            2: {DESCR: 'Employment history'},
-            3: {DESCR: 'Credit history'},
-            4: {DESCR: 'Collateral'},
-            5: {DESCR: 'Insufficient cash (downpayment, closing costs)'},
-            6: {DESCR: 'Unverifiable information'},
-            7: {DESCR: 'Credit application incomplete'},
-            8: {DESCR: 'Mortgage insurance denied'},
-            9: {DESCR: 'Other'},
-            10: {DESCR: 'Not applicable'},
+            1: {DESCR: DENIAL_DEBT_TO_INCOME},
+            2: {DESCR: DENIAL_EMPLOYMENT},
+            3: {DESCR: DENIAL_CREDIT},
+            4: {DESCR: DENIAL_COLLATERAL},
+            5: {DESCR: DENIAL_INSUFFICIENT_CASH},
+            6: {DESCR: DENIAL_UNVERIFIABLE},
+            7: {DESCR: DENIAL_INCOMPLETE},
+            8: {DESCR: DENIAL_MORTGAGE_DENIED},
+            9: {DESCR: DENIAL_OTHER},
+            10: {DESCR: DENIAL_NA},
         },
         DB_NAME: 'denial_reason1',
     },
@@ -1581,16 +1593,16 @@ HMDA_FIELDS = {
         DESCR: 'The principal reason, or reasons, for denial',
         FLD_TYPE: INT,
         CHOICES: {
-            1: {DESCR: 'Debt-to-income ratio'},
-            2: {DESCR: 'Employment history'},
-            3: {DESCR: 'Credit history'},
-            4: {DESCR: 'Collateral'},
-            5: {DESCR: 'Insufficient cash (downpayment, closing costs)'},
-            6: {DESCR: 'Unverifiable information'},
-            7: {DESCR: 'Credit application incomplete'},
-            8: {DESCR: 'Mortgage insurance denied'},
-            9: {DESCR: 'Other'},
-            10: {DESCR: 'Not applicable'},
+            1: {DESCR: DENIAL_DEBT_TO_INCOME},
+            2: {DESCR: DENIAL_EMPLOYMENT},
+            3: {DESCR: DENIAL_CREDIT},
+            4: {DESCR: DENIAL_COLLATERAL},
+            5: {DESCR: DENIAL_INSUFFICIENT_CASH},
+            6: {DESCR: DENIAL_UNVERIFIABLE},
+            7: {DESCR: DENIAL_INCOMPLETE},
+            8: {DESCR: DENIAL_MORTGAGE_DENIED},
+            9: {DESCR: DENIAL_OTHER},
+            10: {DESCR: DENIAL_NA},
         },
         DB_NAME: 'denial_reason2',
     },
