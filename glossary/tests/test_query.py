@@ -84,3 +84,7 @@ def test_add_dup_term(temp_entry):
     with pytest.raises(ValueError):
         qry.add(TEST_ENTRY, qry.TEST_GOOD_PHRASE)
 
+
+def test_delete(new_entry):
+    qry.delete(TEST_TERM, qry.TEST_GOOD_PHRASE)
+    assert qry.get_by_term(TEST_TERM) is None

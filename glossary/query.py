@@ -46,15 +46,6 @@ def fetch_list():
     return deepcopy(glossary_list)
 
 
-def refresh():
-    """
-    Force a new read from the DB.
-    """
-    global glossary_list
-    glossary_list = None
-    return fetch_list()
-
-
 def get_choices():
     """
     Don't know if we need this one! Won't test for the moment.
@@ -77,7 +68,7 @@ def add(entry, pass_phrase):
     if term:
         raise ValueError(f'Duplicate term: {term}')
     ret = dbc.insert_doc(db_nm, GLOSS_COLLECT, doc=entry)
-    refresh()
+    clear_cache()
     return ret
 
 
@@ -90,7 +81,7 @@ def delete(term, pass_phrase):
         raise ValueError('Bad pass phrase.')
     db_nm = dbc.setup_connection(SFA_DB)
     ret = dbc.del_one(db_nm, GLOSS_COLLECT, {TERM: term})
-    refresh()
+    clear_cache()
     return ret
 
 
