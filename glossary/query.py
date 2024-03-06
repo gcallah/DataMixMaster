@@ -18,7 +18,8 @@ from glossary.fields import (  # noqa 401
 SFA_DB = dbc.SFA_DB
 GLOSS_COLLECT = 'glossary'
 
-glossary_list = None
+gloss_list = None
+gloss_dict = None
 choices = None
 db_nm = None
 
@@ -28,22 +29,35 @@ def is_valid_phrase(pass_phrase):
 
 
 def clear_cache():
-    global glossary_list
-    glossary_list = None
+    global gloss_list
+    gloss_list = None
+    global gloss_dict
+    gloss_dict = None
 
 
 def fetch_list():
     """
     Fetch all glossary entries: returns a list.
     """
-    global glossary_list
+    global gloss_list
     global db_nm
-    if not glossary_list:
-        glossary_list = []
+    if not gloss_list:
+        gloss_list = []
         db_nm = dbc.setup_connection(SFA_DB)
-        glossary_list = dbc.fetch_all(db_nm, GLOSS_COLLECT, no_id=True,
-                                      sort=dbc.ASC, sort_fld=ACRONYM)
-    return deepcopy(glossary_list)
+        gloss_list = dbc.fetch_all(db_nm, GLOSS_COLLECT, no_id=True,
+                                   sort=dbc.ASC, sort_fld=TERM)
+    return deepcopy(gloss_list)
+
+
+def fetch_dict():
+    """
+    Sometimes it is more convenient to have a dictionary
+    than a list!
+    """
+    global gloss_dict
+    if not gloss_dict:
+        gloss_dict = qry.list_to_dict(TERM, fetch_list())
+    return deepcopy(gloss_dict)
 
 
 def get_choices():

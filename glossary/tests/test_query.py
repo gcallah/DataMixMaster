@@ -55,6 +55,12 @@ def test_fetch_list(temp_entry):
     assert len(gloss) > 0
 
 
+def test_fetch_dict(temp_entry):
+    gloss = qry.fetch_dict()
+    assert isinstance(gloss, dict)
+    assert len(gloss) > 0
+
+
 def test_get_by_acronym(temp_entry):
     entry = qry.get_by_acronym(TEST_ACRONYM)
     assert entry[qry.ACRONYM] == TEST_ACRONYM
