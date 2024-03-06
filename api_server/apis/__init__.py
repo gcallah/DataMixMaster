@@ -74,6 +74,12 @@ from api_server.apis.report import (  # noqa F401
     RPT_ID,
 )
 
+from api_server.apis.bibliography import ( # noqa F401
+    BIBLIO_FIELDS,
+    BIBLIO_FORM,
+    BIBLIO_MAP,
+)
+
 from api_server.apis.user_data import (  # noqa F401
     signup,
     EMAIL,

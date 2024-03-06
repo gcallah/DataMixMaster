@@ -1051,9 +1051,20 @@ def test_add_api(mock_exists, mock_phrase_ok):
     assert resp.status_code == OK
 
 
-def test_add_api():
-    """
-    """
+def test_biblio_form():
+    resp = TEST_CLIENT.get(ep.BIBLIO_FORM_W_NS)
+    assert resp.status_code == OK
+    assert isinstance(resp.json[ep.BIBLIO_FORM], dict)
+
+
+def test_biblio_fields():
+    resp = TEST_CLIENT.get(ep.BIBLIO_FIELDS_W_NS)
+    assert resp.status_code == OK
+    assert isinstance(resp.json[ep.BIBLIO_FIELDS], dict)
+
+
+def test_biblio_map():
     resp = TEST_CLIENT.get(ep.BIBLIO_MAP_W_NS)
     print(resp)
     assert resp.status_code == OK
+    assert isinstance(resp.json[ep.BIBLIO_MAP], dict)
