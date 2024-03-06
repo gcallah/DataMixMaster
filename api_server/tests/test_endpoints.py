@@ -1029,3 +1029,11 @@ def test_add_api(mock_exists, mock_phrase_ok):
     """
     resp = TEST_CLIENT.put(f'{ep.ADD_API_W_NS}/FRED', json=TEST_API_DATA)
     assert resp.status_code == OK
+
+
+def test_add_api():
+    """
+    """
+    resp = TEST_CLIENT.get(ep.BIBLIO_MAP_W_NS)
+    print(resp)
+    assert resp.status_code == OK

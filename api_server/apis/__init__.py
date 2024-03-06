@@ -8,6 +8,7 @@ from api_server.consts import AUTH_KEY
 
 from api_server.apis.add_api import api as add_api
 from api_server.apis.api_data import api as api_data
+from api_server.apis.bibliography import api as bibliography
 from api_server.apis.dmm_data import api as dmm_data
 from api_server.apis.dsrcs import api as dsrcs
 from api_server.apis.enums import api as enums
@@ -113,6 +114,7 @@ api = Api(
 
 api.add_namespace(add_api)
 api.add_namespace(api_data)
+api.add_namespace(bibliography)
 api.add_namespace(dmm_data)
 api.add_namespace(dsrcs)
 api.add_namespace(enums)

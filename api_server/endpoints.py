@@ -26,6 +26,7 @@ from api_server.consts import (  # noqa F401
     API_IDS,
     API_PRE,
     AUTH_KEY,
+    BIBLIO,
     CENSUS_TRACTS,
     CHAT,
     CHOICES,
@@ -278,6 +279,9 @@ UNCOUNTRIES_MAP_W_NS = f'/{GEO_DATA}/{UNCOUNTRY}/{MAP}'
 # Glossary
 GLOSSARY_LIST_W_NS = f'/{GLOSSARY}/{LIST}'
 
+# Bibliography
+BIBLIO_MAP_W_NS = f'/{BIBLIO}/{MAP}'
+
 MENUS_W_NS = f'{MENUS}'
 
 # For the frontend:
@@ -293,6 +297,7 @@ ENDPOINTS_MAP = {
     'AMIFields': AMI_FIELDS_W_NS,
     'AMIList': AMI_LIST_W_NS,
     'AMIMap': AMI_MAP_W_NS,
+    'BibliographyMap': BIBLIO_MAP_W_NS,
     'Categories': CATS_W_NS,
     'CensusTractFields': CENSUS_TRACT_FIELDS_W_NS,
     'CensusTractForm': CENSUS_TRACT_FORM_W_NS,
