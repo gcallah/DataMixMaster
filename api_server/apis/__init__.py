@@ -13,7 +13,6 @@ from api_server.apis.dmm_data import api as dmm_data
 from api_server.apis.dsrcs import api as dsrcs
 from api_server.apis.enums import api as enums
 # had to change module name (no _) for tests to work:
-# from api_server.apis.gen_ai import api as gen_ai
 from api_server.apis.geodata import api as geo_data
 from api_server.apis.glossary import api as glossary
 from api_server.apis.hmda_data import api as hmda_data
@@ -59,6 +58,12 @@ from api_server.apis.geodata import (  # noqa F401
     USSTATE_YR_FIELDS,
     YRLY_DEBT,
     YRLY_DELIQ,
+)
+
+from api_server.apis.glossary import (  # noqa F401
+    GLOSSARY_FIELDS,
+    GLOSSARY_FORM,
+    GLOSSARY_MAP,
 )
 
 from api_server.apis.report import (  # noqa F401

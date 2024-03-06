@@ -101,6 +101,9 @@ from api_server.apis import (  # noqa F401
     FACTS,
     FACTORS,
     FIRST_NAME,
+    GLOSSARY_FIELDS,
+    GLOSSARY_FORM,
+    GLOSSARY_MAP,
     IS_VALID_ED,
     KEY_TYPES,
     KEYTYPE_MAP,
@@ -277,7 +280,9 @@ UNCOUNTRIES_FIELDS_W_NS = f'/{GEO_DATA}/{UNCOUNTRY}/{FIELDS}'
 UNCOUNTRIES_MAP_W_NS = f'/{GEO_DATA}/{UNCOUNTRY}/{MAP}'
 
 # Glossary
-GLOSSARY_LIST_W_NS = f'/{GLOSSARY}/{LIST}'
+GLOSSARY_FIELDS_W_NS = f'/{GLOSSARY}/{FIELDS}'
+GLOSSARY_FORM_W_NS = f'/{GLOSSARY}/{FORM}'
+GLOSSARY_MAP_W_NS = f'/{GLOSSARY}/{MAP}'
 
 # Bibliography
 BIBLIO_MAP_W_NS = f'/{BIBLIO}/{MAP}'
@@ -314,7 +319,9 @@ ENDPOINTS_MAP = {
     'DeleteReport': DELETE_RPT_W_NS,
     'Factors': FACTS_W_NS,
     'GenAIChat': GEN_AI_CHAT_W_NS,
-    'GlossaryList': GLOSSARY_LIST_W_NS,
+    'GlossaryFields': GLOSSARY_FIELDS_W_NS,
+    'GlossaryForm': GLOSSARY_FORM_W_NS,
+    'GlossaryQuery': GLOSSARY_MAP_W_NS,
     'HMDAAggrFields': HMDA_AGGR_FIELDS_W_NS,
     'HMDAAggrForm': HMDA_AGGR_FORM_W_NS,
     'HMDAAggrQuery': HMDA_AGGR_LIST_W_NS,
