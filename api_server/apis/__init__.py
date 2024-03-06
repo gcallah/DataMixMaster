@@ -8,6 +8,7 @@ from api_server.consts import AUTH_KEY
 
 from api_server.apis.add_api import api as add_api
 from api_server.apis.api_data import api as api_data
+from api_server.apis.bibliography import api as bibliography
 from api_server.apis.dmm_data import api as dmm_data
 from api_server.apis.dsrcs import api as dsrcs
 from api_server.apis.enums import api as enums
@@ -73,6 +74,12 @@ from api_server.apis.report import (  # noqa F401
     RPT_ID,
 )
 
+from api_server.apis.bibliography import ( # noqa F401
+    BIBLIO_FIELDS,
+    BIBLIO_FORM,
+    BIBLIO_MAP,
+)
+
 from api_server.apis.user_data import (  # noqa F401
     signup,
     EMAIL,
@@ -118,6 +125,7 @@ api = Api(
 
 api.add_namespace(add_api)
 api.add_namespace(api_data)
+api.add_namespace(bibliography)
 api.add_namespace(dmm_data)
 api.add_namespace(dsrcs)
 api.add_namespace(enums)

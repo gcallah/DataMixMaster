@@ -71,6 +71,7 @@ USSTATES = 'US States'
 # Endpoint categories:
 ADD_API = 'AddDataSource'
 API_DATA = 'APIData'
+BIBLIO = 'Bibliography'
 DMM_DATA = 'DMMData'
 DSRCS = 'DataSources'
 ENDPOINTS = 'Endpoints'

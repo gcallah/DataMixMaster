@@ -26,6 +26,7 @@ from api_server.consts import (  # noqa F401
     API_IDS,
     API_PRE,
     AUTH_KEY,
+    BIBLIO,
     CENSUS_TRACTS,
     CHAT,
     CHOICES,
@@ -87,6 +88,9 @@ from api_server.apis import (  # noqa F401
     signup,
     AUTH_USERS,
     BALANCE,
+    BIBLIO_FIELDS,
+    BIBLIO_FORM,
+    BIBLIO_MAP,
     CATS,
     CENSUS_TRACT_FIELDS,
     CENSUS_TRACT_FORM,
@@ -283,6 +287,11 @@ GLOSSARY_FIELDS_W_NS = f'/{GLOSSARY}/{FIELDS}'
 GLOSSARY_FORM_W_NS = f'/{GLOSSARY}/{FORM}'
 GLOSSARY_MAP_W_NS = f'/{GLOSSARY}/{MAP}'
 
+# Bibliography
+BIBLIO_FORM_W_NS = f'/{BIBLIO}/{FORM}'
+BIBLIO_FIELDS_W_NS = f'/{BIBLIO}/{FIELDS}'
+BIBLIO_MAP_W_NS = f'/{BIBLIO}/{MAP}'
+
 MENUS_W_NS = f'{MENUS}'
 
 # For the frontend:
@@ -298,6 +307,9 @@ ENDPOINTS_MAP = {
     'AMIFields': AMI_FIELDS_W_NS,
     'AMIList': AMI_LIST_W_NS,
     'AMIMap': AMI_MAP_W_NS,
+    'BibliographyForm': BIBLIO_FORM_W_NS,
+    'BibliographyFields': BIBLIO_FIELDS_W_NS,
+    'BibliographyMap': BIBLIO_MAP_W_NS,
     'Categories': CATS_W_NS,
     'CensusTractFields': CENSUS_TRACT_FIELDS_W_NS,
     'CensusTractForm': CENSUS_TRACT_FORM_W_NS,
