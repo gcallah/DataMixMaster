@@ -60,6 +60,8 @@ from api_server.apis.geodata import (  # noqa F401
 )
 
 from api_server.apis.glossary import (  # noqa F401
+    GLOSSARY_FIELDS,
+    GLOSSARY_FORM,
     GLOSSARY_MAP,
 )
 

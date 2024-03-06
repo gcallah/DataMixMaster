@@ -154,6 +154,17 @@ def test_endpoints_map():
     assert isinstance(resp_json[ep.EP_MAP_KEY], dict)
 
 
+def test_glossary_fields():
+    resp = TEST_CLIENT.get(f'{ep.GLOSSARY_FIELDS_W_NS}')
+    assert resp.status_code == OK
+    assert isinstance(resp.json[ep.GLOSSARY_FIELDS], dict)
+
+
+def test_glossary_form():
+    resp = TEST_CLIENT.get(f'{ep.GLOSSARY_FORM_W_NS}')
+    assert resp.status_code == OK
+
+
 @patch('glossary.query.fetch_dict',
        return_value={'Mortgage-Backed Security': {'acronym': 'MBS',
                                                   'definition': 'Unimportant'}})
@@ -163,14 +174,14 @@ def test_glossary_map(mock_fetch_dict):
     assert isinstance(resp.json[ep.GLOSSARY_MAP], dict)
 
 
-def test_get_census_tract_fields():
+def test_census_tract_fields():
     resp = TEST_CLIENT.get(f'{ep.CENSUS_TRACT_FIELDS_W_NS}')
     assert resp.status_code == OK
     assert isinstance(resp.json[ep.CENSUS_TRACT_FIELDS], dict)
 
 
 @patch('geo_data.census_tract_form.get_form', autospec=True, return_value=[])
-def test_get_census_tract_form(mock_get_form):
+def test_census_tract_form(mock_get_form):
     resp = TEST_CLIENT.get(f'{ep.CENSUS_TRACT_FORM_W_NS}')
     assert resp.status_code == OK
 
@@ -221,16 +232,16 @@ def test_division_map(mock_fetch_dict):
     assert isinstance(resp.json[ep.USDIVISIONS], dict)
 
 
-@patch('geo_data.region_form.get_form', return_value=[])
-def test_get_region_form(mock_get_form):
-    resp = TEST_CLIENT.get(f'{ep.USREGION_FORM_W_NS}')
-    assert resp.status_code == OK
-
-
 def test_get_region_fields():
     resp = TEST_CLIENT.get(f'{ep.USREGION_FIELDS_W_NS}')
     assert resp.status_code == OK
     assert isinstance(resp.json[ep.USREGION_FIELDS], dict)
+
+
+@patch('geo_data.region_form.get_form', return_value=[])
+def test_get_region_form(mock_get_form):
+    resp = TEST_CLIENT.get(f'{ep.USREGION_FORM_W_NS}')
+    assert resp.status_code == OK
 
 
 @patch('geo_data.region_query.fetch_dict',

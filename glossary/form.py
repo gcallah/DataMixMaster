@@ -4,15 +4,22 @@ This module provides the glossary query form
 
 import backendcore.data.form_filler as ff
 
-import sfa.glossary.glossary_query as gqry
-from sfa.glossary.glossary_fields import ACRONYM
-
+from glossary.fields import (
+    ACRONYM,
+    TERM,
+)
 
 GLOSSARY_FORM_FLDS = [
     {
         ff.FLD_NM: ACRONYM,
         ff.QSTN: 'Acronym:',
-        ff.CHOICES: gqry.get_choices(),
+        ff.PARAM_TYPE: ff.QUERY_STR,
+        ff.DEFAULT: ff.ALL,
+        ff.OPT: True,
+    },
+    {
+        ff.FLD_NM: TERM,
+        ff.QSTN: 'Term:',
         ff.PARAM_TYPE: ff.QUERY_STR,
         ff.DEFAULT: ff.ALL,
         ff.OPT: True,
