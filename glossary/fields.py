@@ -9,8 +9,9 @@ from backendcore.data.fields import (
 )
 
 ACRONYM = 'acronym'
-TERM = 'term'
 DEFINITION = 'definition'
+SOURCE = 'source'
+TERM = 'term'
 
 TEST_FLD_NM = ACRONYM
 TEST_FLD_DISP_NM = 'Acronym'
@@ -19,16 +20,20 @@ GLOSSARY_FIELDS = {
     ACRONYM: {
         DISP_NAME: TEST_FLD_DISP_NM,
         DESCR: 'The term\'s acronym',
-        IS_KEY_FLD: 1,
     },
     TERM: {
         DISP_NAME: 'Term',
-        DESCR: 'The term\'s full name',
+        DESCR: 'The term',
+        IS_KEY_FLD: 1,
     },
     DEFINITION: {
         DISP_NAME: 'Definition',
         DESCR: 'The term\'s definition',
         FLD_TYPE: MARKDOWN,
+    },
+    SOURCE: {
+        DISP_NAME: 'Source',
+        DESCR: 'The source of the entry.',
     },
 }
 

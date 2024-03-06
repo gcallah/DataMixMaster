@@ -1,3 +1,8 @@
+"""
+Glossary endpoints.
+"""
+from http import HTTPStatus
+
 from flask_restx import Namespace, Resource
 
 from api_server.consts import (
@@ -41,5 +46,7 @@ class GlossaryMap(Resource):
     """
     Returns all glossary entries in a list
     """
+    @api.response(HTTPStatus.OK, 'Success')
+    @api.doc(params=gform.get_form_descr())
     def get(self):
         return {GLOSSARY_MAP: gqry.fetch_dict()}
