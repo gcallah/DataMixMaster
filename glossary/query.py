@@ -46,6 +46,15 @@ def fetch_list():
     return deepcopy(glossary_list)
 
 
+def refresh():
+    """
+    Force a new read from the DB.
+    """
+    global glossary_list
+    glossary_list = None
+    return fetch_list()
+
+
 def get_choices():
     """
     Don't know if we need this one! Won't test for the moment.
@@ -57,23 +66,32 @@ def get_choices():
 
 
 def add(entry, pass_phrase):
+    """
+    Add should be rare so we just refresh the list.
+    We can make this more efficient later.
+    """
     global db_nm
     if not is_valid_phrase(pass_phrase):
         raise ValueError('Bad pass phrase.')
-    lst = fetch_list()
-    print(f'{lst=}')
     term = get_by_term(entry[TERM])
-    print(f'{term=}')
     if term:
         raise ValueError(f'Duplicate term: {term}')
-    return dbc.insert_doc(db_nm, GLOSS_COLLECT, doc=entry)
+    ret = dbc.insert_doc(db_nm, GLOSS_COLLECT, doc=entry)
+    refresh()
+    return ret
 
 
 def delete(term, pass_phrase):
+    """
+    Delete should be rare so we just refresh the list.
+    We can make this more efficient later.
+    """
     if not is_valid_phrase(pass_phrase):
         raise ValueError('Bad pass phrase.')
     db_nm = dbc.setup_connection(SFA_DB)
-    return dbc.del_one(db_nm, GLOSS_COLLECT, {TERM: term})
+    ret = dbc.del_one(db_nm, GLOSS_COLLECT, {TERM: term})
+    refresh()
+    return ret
 
 
 def get_by_acronym(acronym):
