@@ -1,17 +1,17 @@
 from flask_restx import Namespace, Resource
 
-from api_server.consts import (GLOSSARY, LIST)
+from api_server.consts import (GLOSSARY, MAP)
 import glossary.query as gqry
 
 api = Namespace(GLOSSARY, 'Definitions for terms, abrreviations and acronyms.')
 
-GLOSSARY_LIST = 'Glossary List'
+GLOSSARY_MAP = 'Glossary Map'
 
 
-@api.route(f'/{GLOSSARY}/{LIST}')
-class ListEntries(Resource):
+@api.route(f'/{MAP}')
+class GlossaryMap(Resource):
     """
     Returns all glossary entries in a list
     """
     def get(self):
-        return gqry.fetch_list()
+        return {GLOSSARY_MAP: gqry.fetch_dict()}

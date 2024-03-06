@@ -154,6 +154,15 @@ def test_endpoints_map():
     assert isinstance(resp_json[ep.EP_MAP_KEY], dict)
 
 
+@patch('glossary.query.fetch_dict',
+       return_value={'Mortgage-Backed Security': {'acronym': 'MBS',
+                                                  'definition': 'Unimportant'}})
+def test_glossary_map(mock_fetch_dict):
+    resp = TEST_CLIENT.get(f'{ep.GLOSSARY_MAP_W_NS}')
+    assert resp.status_code == OK
+    assert isinstance(resp.json[ep.GLOSSARY_MAP], dict)
+
+
 def test_get_census_tract_fields():
     resp = TEST_CLIENT.get(f'{ep.CENSUS_TRACT_FIELDS_W_NS}')
     assert resp.status_code == OK
