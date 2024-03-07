@@ -3,7 +3,8 @@ from flask_restx import Namespace, Resource
 from api_server.consts import (
     BIBLIO, FORM, FIELDS, MAP
 )
-import bibliography.fields as bibflds
+import bibliography.fields as flds
+import bibliography.form as form
 
 api = Namespace(BIBLIO, 'Stored bibliography.')
 
@@ -20,7 +21,7 @@ class BibliographyForm(Resource):
         """
         Returns the bibliography form.
         """
-        return {BIBLIO_FORM: {'entry 1': 'temp'}}
+        return {BIBLIO_FORM: form.get_form()}
 
 
 BIBLIO_FIELDS = 'Bibliography Fields'
@@ -35,7 +36,7 @@ class BibliographyFields(Resource):
         """
         Returns the bibliography fields.
         """
-        return {BIBLIO_FIELDS: bibflds.get_flds()}
+        return {BIBLIO_FIELDS: flds.get_flds()}
 
 
 BIBLIO_MAP = 'Bibliography Map'

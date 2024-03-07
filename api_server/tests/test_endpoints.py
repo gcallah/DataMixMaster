@@ -1054,7 +1054,7 @@ def test_add_api(mock_exists, mock_phrase_ok):
 def test_biblio_form():
     resp = TEST_CLIENT.get(ep.BIBLIO_FORM_W_NS)
     assert resp.status_code == OK
-    assert isinstance(resp.json[ep.BIBLIO_FORM], dict)
+    assert isinstance(resp.json[ep.BIBLIO_FORM], list)
 
 
 def test_biblio_fields():
