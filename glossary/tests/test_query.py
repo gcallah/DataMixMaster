@@ -2,7 +2,7 @@ import pytest
 
 import glossary.query as qry
 
-TEST_ACRONYM = 'A'
+TEST_ACRONYM = 'AAA'
 TEST_TERM = 'Acronym'
 
 TEST_ENTRY = {
@@ -61,13 +61,33 @@ def test_fetch_dict(temp_entry):
     assert len(gloss) > 0
 
 
-def test_get_by_acronym(temp_entry):
-    entry = qry.get_by_acronym(TEST_ACRONYM)
-    assert entry[qry.ACRONYM] == TEST_ACRONYM
+def test_search_by_acronym_exact(temp_entry):
+    entries = qry.search_by_acronym(TEST_ACRONYM)
+    assert isinstance(entries, list)
+    assert len(entries) == 1
 
 
-def test_get_by_acronym_not_there():
-    assert qry.get_by_acronym('A_VERY_UNLIKELY_ACRONYM') is None
+def test_search_by_acronym_partial(temp_entry):
+    """
+    Search for a subset of a known acronym.
+    """
+    entries = qry.search_by_acronym(TEST_ACRONYM[0:1])
+    assert isinstance(entries, list)
+    assert len(entries) == 1
+
+
+def test_search_by_acronym_diff_case(temp_entry):
+    lower_acro = TEST_ACRONYM.lower()
+    entries = qry.search_by_acronym(lower_acro)
+    assert isinstance(entries, list)
+    assert len(entries) == 1
+
+
+def test_search_by_acronym_not_there():
+    """
+    Return should be empty list.
+    """
+    assert len(qry.search_by_acronym('A_VERY_UNLIKELY_ACRONYM')) == 0
 
 
 def test_get_by_term(temp_entry):

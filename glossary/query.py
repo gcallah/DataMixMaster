@@ -3,6 +3,7 @@ Our glossary repo.
 This module assumes that there is only one entry per term.
 """
 from copy import deepcopy
+import re
 
 import backendcore.data.db_connect as dbc
 
@@ -99,12 +100,13 @@ def delete(term, pass_phrase):
     return ret
 
 
-def get_by_acronym(acronym):
+def search_by_acronym(acronym):
+    matches = []
     entries = fetch_list()
     for entry in entries:
-        if entry[ACRONYM] == acronym:
-            return entry
-    return None
+        if re.match(acronym, entry[ACRONYM], re.IGNORECASE):
+            matches.append(entry)
+    return matches
 
 
 def get_by_term(term):

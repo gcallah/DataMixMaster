@@ -14,14 +14,12 @@ GLOSSARY_FORM_FLDS = [
         ff.FLD_NM: ACRONYM,
         ff.QSTN: 'Acronym:',
         ff.PARAM_TYPE: ff.QUERY_STR,
-        ff.DEFAULT: ff.ALL,
         ff.OPT: True,
     },
     {
         ff.FLD_NM: TERM,
         ff.QSTN: 'Term:',
         ff.PARAM_TYPE: ff.QUERY_STR,
-        ff.DEFAULT: ff.ALL,
         ff.OPT: True,
     },
 ]
