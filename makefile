@@ -18,6 +18,7 @@ all_tests: FORCE
 	cd $(DATA_DIR); make tests
 	cd $(AQL_DIR); make tests
 	cd $(API_SERVER_DIR); make tests
+	cd $(BIBLIOGRAPHY_DIR); make tests
 	cd $(CONV_DIR); make tests
 	cd $(EMAILER_DIR); make tests
 	cd $(DSRC_DIR); make tests
