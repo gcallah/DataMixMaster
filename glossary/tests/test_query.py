@@ -90,6 +90,35 @@ def test_search_by_acronym_not_there():
     assert len(qry.search_by_acronym('A_VERY_UNLIKELY_ACRONYM')) == 0
 
 
+def test_search_by_term_exact(temp_entry):
+    entries = qry.search_by_term(TEST_TERM)
+    assert isinstance(entries, dict)
+    assert len(entries) == 1
+
+
+def test_search_by_term_partial(temp_entry):
+    """
+    Search for a subset of a known term.
+    """
+    entries = qry.search_by_term(TEST_TERM[0:1])
+    assert isinstance(entries, dict)
+    assert len(entries) == 1
+
+
+def test_search_by_term_diff_case(temp_entry):
+    lower_acro = TEST_TERM.lower()
+    entries = qry.search_by_term(lower_acro)
+    assert isinstance(entries, dict)
+    assert len(entries) == 1
+
+
+def test_search_by_term_not_there():
+    """
+    Return should be empty dict.
+    """
+    assert len(qry.search_by_term('A_VERY_UNLIKELY_TERM')) == 0
+
+
 def test_fetch_by_key(temp_entry):
     entry = qry.fetch_by_key(TEST_TERM)
     assert entry[qry.TERM] == TEST_TERM
