@@ -3,6 +3,8 @@ Glossary endpoints.
 """
 from http import HTTPStatus
 
+from flask import request
+
 from flask_restx import Namespace, Resource
 
 from api_server.consts import (
@@ -11,6 +13,8 @@ from api_server.consts import (
     GLOSSARY,
     MAP
 )
+
+import common.api_common as acmn
 
 import glossary.fields as gflds
 import glossary.form as gform
@@ -44,9 +48,20 @@ class GlossaryForm(Resource):
 @api.route(f'/{MAP}')
 class GlossaryMap(Resource):
     """
-    Returns all glossary entries in a list
+    Returns all glossary entries in a dict.
+    Search by term takes precedence.
     """
     @api.response(HTTPStatus.OK, 'Success')
     @api.doc(params=gform.get_form_descr())
     def get(self):
-        return {GLOSSARY_MAP: gqry.fetch_dict()}
+        args = acmn.get_args_from_req(request)
+        term = args.get(gflds.TERM)
+        acro = args.get(gflds.ACRONYM)
+        data = {}
+        if term:
+            data = {GLOSSARY_MAP: gqry.search_by_term(term)}
+        elif acro:
+            data = {GLOSSARY_MAP: gqry.search_by_acronym(acro)}
+        else:
+            data = gqry.fetch_dict()
+        return {GLOSSARY_MAP: data}
