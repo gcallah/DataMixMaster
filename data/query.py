@@ -2,6 +2,7 @@
 Some common functions dealing with our data caches.
 The actual caches appear in the modules dealing with the relevant data entity.
 """
+import re
 
 
 def list_to_dict(key, recs: list, del_key=False) -> dict:
@@ -15,6 +16,17 @@ def list_to_dict(key, recs: list, del_key=False) -> dict:
         if del_key:
             del rec[key]
     return new_dict
+
+
+def regex_search(fld_nm: str, val: str, data: dict):
+    """
+    We can add consider case later, if we need to.
+    """
+    matches = {}
+    for key, rec in data.items():
+        if re.search(val, rec[fld_nm], re.IGNORECASE):
+            matches[key] = rec
+    return matches
 
 
 def fetch_by_fld_val(fld_nm: str,

@@ -1,8 +1,9 @@
 #!/bin/sh
+# Restores our prod DB to your local mongo instance.
+# Unless your data directory is where mine is, you should set DATA_DIR!
+# See `common.sh` for how it is used.
 
 . $KOUKOU_HOME/data_utils/common.sh
-
-# Restores our prod DB to your local mongo instance.
 
 export LOCAL_MONGO=1
 
@@ -21,6 +22,11 @@ $IMP --db=geoDB --collection USCensusTractsRaw --drop --file $BKUP_DIR/USCensusT
 for collection in ${HMDACollections[@]}; do
     echo "Restoring $collection"
     $IMP --db=hmdaDB --collection $collection --drop --file $BKUP_DIR/$collection.json
+done
+
+for collection in ${SFACollections[@]}; do
+    echo "Restoring $collection"
+    $IMP --db=sfaDB --collection $collection --drop --file $BKUP_DIR/$collection.json
 done
 
 for collection in ${TimeSeriesCollections[@]}; do

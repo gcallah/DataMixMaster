@@ -63,7 +63,7 @@ def test_fetch_dict(temp_entry):
 
 def test_search_by_acronym_exact(temp_entry):
     entries = qry.search_by_acronym(TEST_ACRONYM)
-    assert isinstance(entries, list)
+    assert isinstance(entries, dict)
     assert len(entries) == 1
 
 
@@ -72,37 +72,37 @@ def test_search_by_acronym_partial(temp_entry):
     Search for a subset of a known acronym.
     """
     entries = qry.search_by_acronym(TEST_ACRONYM[0:1])
-    assert isinstance(entries, list)
+    assert isinstance(entries, dict)
     assert len(entries) == 1
 
 
 def test_search_by_acronym_diff_case(temp_entry):
     lower_acro = TEST_ACRONYM.lower()
     entries = qry.search_by_acronym(lower_acro)
-    assert isinstance(entries, list)
+    assert isinstance(entries, dict)
     assert len(entries) == 1
 
 
 def test_search_by_acronym_not_there():
     """
-    Return should be empty list.
+    Return should be empty dict.
     """
     assert len(qry.search_by_acronym('A_VERY_UNLIKELY_ACRONYM')) == 0
 
 
-def test_get_by_term(temp_entry):
-    entry = qry.get_by_term(TEST_TERM)
+def test_fetch_by_key(temp_entry):
+    entry = qry.fetch_by_key(TEST_TERM)
     assert entry[qry.TERM] == TEST_TERM
 
 
-def test_get_by_term_not_there():
-    assert qry.get_by_term('A Very Unlikely Term') is None
+def test_fetch_by_key_not_there():
+    assert qry.fetch_by_key('A Very Unlikely Term') is None
 
 
 def test_add():
     qry.clear_cache()
     qry.add(TEST_ENTRY, qry.TEST_GOOD_PHRASE)
-    assert qry.get_by_term(TEST_TERM) is not None
+    assert qry.fetch_by_key(TEST_TERM) is not None
     del_test_entry()
 
 
@@ -113,4 +113,4 @@ def test_add_dup_term(temp_entry):
 
 def test_delete(new_entry):
     qry.delete(TEST_TERM, qry.TEST_GOOD_PHRASE)
-    assert qry.get_by_term(TEST_TERM) is None
+    assert qry.fetch_by_key(TEST_TERM) is None

@@ -23,6 +23,28 @@ TEST_DICT_VALS = {
 }
 
 
+def test_regex_search():
+    res = qry.regex_search('fld1', 'val1', TEST_DICT_VALS)
+    assert 'key1' in res
+    assert 'key2' not in res
+
+
+def test_regex_search_diff_case():
+    res = qry.regex_search('fld1', 'VAL1', TEST_DICT_VALS)
+    assert 'key1' in res
+    assert 'key2' not in res
+
+
+def test_regex_search_partial_match():
+    res = qry.regex_search('fld1', '1', TEST_DICT_VALS)
+    assert 'key1' in res
+    assert 'key2' not in res
+
+
+def test_regex_search_no_match():
+    assert len(qry.regex_search('fld1', 'Not in the data!', TEST_DICT_VALS)) == 0
+
+
 def test_fetch_by_fld_val():
     res = qry.fetch_by_fld_val('fld1', 'val1',
                                 TEST_DICT_VALS)

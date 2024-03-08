@@ -3,7 +3,6 @@ Our glossary repo.
 This module assumes that there is only one entry per term.
 """
 from copy import deepcopy
-import re
 
 import backendcore.data.db_connect as dbc
 
@@ -73,13 +72,13 @@ def get_choices():
 
 def add(entry, pass_phrase):
     """
-    Add should be rare so we just refresh the list.
-    We can make this more efficient later.
+    Add should be rare so we just refresh the cache.
+    We can make this more efficient later if needed.
     """
     global db_nm
     if not is_valid_phrase(pass_phrase):
         raise ValueError('Bad pass phrase.')
-    term = get_by_term(entry[TERM])
+    term = fetch_by_key(entry[TERM])
     if term:
         raise ValueError(f'Duplicate term: {term}')
     ret = dbc.insert_doc(db_nm, GLOSS_COLLECT, doc=entry)
@@ -89,8 +88,8 @@ def add(entry, pass_phrase):
 
 def delete(term, pass_phrase):
     """
-    Delete should be rare so we just refresh the list.
-    We can make this more efficient later.
+    Delete should be rare so we just refresh the cache.
+    We can make this more efficient later if needed.
     """
     if not is_valid_phrase(pass_phrase):
         raise ValueError('Bad pass phrase.')
@@ -101,17 +100,24 @@ def delete(term, pass_phrase):
 
 
 def search_by_acronym(acronym):
-    matches = []
-    entries = fetch_list()
-    for entry in entries:
-        if re.match(acronym, entry[ACRONYM], re.IGNORECASE):
-            matches.append(entry)
-    return matches
+    return qry.regex_search(ACRONYM, acronym, fetch_dict())
 
 
-def get_by_term(term):
-    entries = fetch_list()
-    for entry in entries:
-        if entry[TERM] == term:
-            return entry
-    return None
+def search_by_term(term):
+    return qry.regex_search(TERM, term, fetch_dict())
+
+
+def fetch_by_key(term):
+    """
+    Get a single entry by term.
+    """
+    entries = fetch_dict()
+    return entries.get(term, None)
+
+
+def main():
+    print(search_by_acronym('MBS'))
+
+
+if __name__ == '__main__':
+    main()
