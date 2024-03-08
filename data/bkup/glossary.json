@@ -1,0 +1,2 @@
+{"_id":{"$oid":"65e89981c80cccef0f1e26f5"},"acronym":"MBS","term":"Mortgage-Backed Security","definition":"A security whose yield comes from a pool of mortgages.","source":"SFA"}
+{"_id":{"$oid":"65e8ebe033edfc85fbe8770c"},"acronym":"","term":"Latest trade date","definition":"Date of the most recent trade","source":"FINRA"}
