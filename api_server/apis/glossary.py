@@ -59,9 +59,9 @@ class GlossaryMap(Resource):
         acro = args.get(gflds.ACRONYM)
         data = {}
         if term:
-            data = {GLOSSARY_MAP: gqry.search_by_term(term)}
+            data = gqry.search_by_term(term)
         elif acro:
-            data = {GLOSSARY_MAP: gqry.search_by_acronym(acro)}
+            data = gqry.search_by_acronym(acro)
         else:
             data = gqry.fetch_dict()
         return {GLOSSARY_MAP: data}
