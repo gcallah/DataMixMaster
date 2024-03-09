@@ -7,8 +7,9 @@ from backendcore.data.fields import (
     IS_KEY_FLD,
     MARKDOWN,
 )
+from common.constants import OBJ_ID_NM
 
-MONGO_KEY = 'mongo_key'
+MONGO_ID = OBJ_ID_NM
 TITLE = 'title'
 PUB_TYPE = 'pub_type'
 PUBLISHER = 'publisher'
@@ -33,11 +34,11 @@ DOI = 'doi'
 REVIEW = 'review'
 URL = 'url'
 
-TEST_FLD_NM = MONGO_KEY
+TEST_FLD_NM = MONGO_ID
 TEST_FLD_DISP_NM = 'Our identifier for the publication'
 
 BIBLIO_FIELDS = {
-    MONGO_KEY: {
+    MONGO_ID: {
         DISP_NAME: TEST_FLD_DISP_NM,
         DESCR: 'The term\'s acronym',
         IS_KEY_FLD: 1,
