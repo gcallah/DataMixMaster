@@ -1,0 +1,119 @@
+"""
+Our Bibliography repo.
+We are using the mongodb is as our unique key.
+"""
+from copy import deepcopy
+import re
+
+import backendcore.data.db_connect as dbc
+
+import data.query as qry
+from data.auth import TEST_GOOD_PHRASE
+
+from bibliography.fields import (
+    MONGO_ID,
+    TITLE,
+    ISBN,
+)
+
+SFA_DB = dbc.SFA_DB
+BIB_COLLECT = 'bibliography'
+
+bib_list = None
+bib_dict = None
+choices = None
+db_nm = None
+
+
+def is_valid_phrase(pass_phrase):
+    return pass_phrase == TEST_GOOD_PHRASE
+
+
+def clear_cache():
+    global bib_list
+    bib_list = None
+    global bib_dict
+    bib_dict = None
+
+
+def fetch_list():
+    """
+    Fetch all bibary entries: returns a list.
+    """
+    global bib_list
+    global db_nm
+    if not bib_list:
+        bib_list = []
+        db_nm = dbc.setup_connection(SFA_DB)
+        bib_list = dbc.fetch_all(db_nm, BIB_COLLECT, no_id=False,
+                                 sort=dbc.ASC, sort_fld=TITLE)
+    return deepcopy(bib_list)
+
+
+def fetch_dict():
+    """
+    Sometimes it is more convenient to have a dictionary
+    than a list!
+    """
+    global bib_dict
+    if not bib_dict:
+        bib_dict = qry.list_to_dict(MONGO_ID, fetch_list())
+    return deepcopy(bib_dict)
+
+
+def get_choices():
+    """
+    Don't know if we need this one! Won't test for the moment.
+    """
+    global choices
+    if not choices:
+        choices = qry.get_choices(fetch_list(), MONGO_ID, TITLE)
+    return deepcopy(choices)
+
+
+def add(entry, pass_phrase):
+    """
+    Add should be rare so we just refresh the list.
+    We can make this more efficient later.
+    """
+    global db_nm
+    if not is_valid_phrase(pass_phrase):
+        raise ValueError('Bad pass phrase.')
+    pub = get_by_isbn(entry.get(ISBN, None))
+    if pub:
+        raise ValueError(f'Duplicate publication: {pub}')
+    ret = dbc.insert_doc(db_nm, BIB_COLLECT, doc=entry)
+    clear_cache()
+    return ret
+
+
+def delete(mongo_id, pass_phrase):
+    """
+    Delete should be rare so we just refresh the list.
+    We can make this more efficient later.
+    """
+    if not is_valid_phrase(pass_phrase):
+        raise ValueError('Bad pass phrase.')
+    db_nm = dbc.setup_connection(SFA_DB)
+    ret = dbc.del_one(db_nm, BIB_COLLECT, {MONGO_ID: mongo_id})
+    clear_cache()
+    return ret
+
+
+def search_by_title(title):
+    matches = []
+    entries = fetch_list()
+    for entry in entries:
+        if re.match(title, entry[TITLE], re.IGNORECASE):
+            matches.append(entry)
+    return matches
+
+
+def get_by_id(mongo_id):
+    entries = fetch_dict()
+    return entries.get(mongo_id, None)
+
+
+def get_by_isbn(isbn):
+    entries = fetch_dict()
+    return entries.get(isbn, None)

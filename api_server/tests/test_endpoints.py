@@ -1063,8 +1063,10 @@ def test_biblio_fields():
     assert isinstance(resp.json[ep.BIBLIO_FIELDS], dict)
 
 
-def test_biblio_map():
-    resp = TEST_CLIENT.get(ep.BIBLIO_MAP_W_NS)
-    print(resp)
+@patch('bibliography.query.fetch_dict',
+       return_value={'Mortgage-Backed Security': {'_id': '214788vshkdjkch198nc',
+                                                  'title': 'A fake bibliography'}})
+def test_bibliography_map(mock_fetch_dict):
+    resp = TEST_CLIENT.get(f'{ep.BIBLIO_MAP_W_NS}')
     assert resp.status_code == OK
     assert isinstance(resp.json[ep.BIBLIO_MAP], dict)
