@@ -1,2 +1,4 @@
 {"_id":{"$oid":"65e89981c80cccef0f1e26f5"},"acronym":"MBS","term":"Mortgage-Backed Security","definition":"A security whose yield comes from a pool of mortgages.","source":"SFA"}
 {"_id":{"$oid":"65e8ebe033edfc85fbe8770c"},"acronym":"","term":"Latest trade date","definition":"Date of the most recent trade","source":"FINRA"}
+{"_id":{"$oid":"65ecb73a52c76ba4ab36d22a"},"acronym":"","term":"Issuer Name","definition":"The name of the entity that issued the bond.","source":"FINRA"}
+{"_id":{"$oid":"65ecb8ef52c76ba4ab36d22b"},"acronym":"","term":"Price Change Number","definition":"Number value for the change in price between the last and latest reported price."}
