@@ -4,6 +4,8 @@ This module provides the glossary query form
 
 import backendcore.data.form_filler as ff
 
+from backendcore.data.form_filler import FLD_NM  # for tests
+
 from glossary.fields import (
     ACRONYM,
     TERM,
@@ -11,13 +13,13 @@ from glossary.fields import (
 
 GLOSSARY_FORM_FLDS = [
     {
-        ff.FLD_NM: ACRONYM,
+        FLD_NM: ACRONYM,
         ff.QSTN: 'Acronym:',
         ff.PARAM_TYPE: ff.QUERY_STR,
         ff.OPT: True,
     },
     {
-        ff.FLD_NM: TERM,
+        FLD_NM: TERM,
         ff.QSTN: 'Term:',
         ff.PARAM_TYPE: ff.QUERY_STR,
         ff.OPT: True,
@@ -29,7 +31,7 @@ def get_form() -> list:
     return GLOSSARY_FORM_FLDS
 
 
-def get_form_descr():
+def get_form_descr() -> dict:
     """
     For Swagger!
     """

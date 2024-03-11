@@ -17,18 +17,15 @@ TEST_FLD_NM = ACRONYM
 TEST_FLD_DISP_NM = 'Acronym'
 
 GLOSSARY_FIELDS = {
-    ACRONYM: {
-        DISP_NAME: TEST_FLD_DISP_NM,
-        DESCR: 'The term\'s acronym',
-    },
     TERM: {
         DISP_NAME: 'Term',
-        DESCR: 'The term',
         IS_KEY_FLD: 1,
+    },
+    ACRONYM: {
+        DISP_NAME: TEST_FLD_DISP_NM,
     },
     DEFINITION: {
         DISP_NAME: 'Definition',
-        DESCR: 'The term\'s definition',
         FLD_TYPE: MARKDOWN,
     },
     SOURCE: {
