@@ -1,11 +1,16 @@
 from backendcore.data.form_filler import (
-    DESCR, DISP_NAME, DATE,
+    DESCR,
+    DISP_NAME,
+    DATE,
+    URL,
+    OPT,
 )
 import backendcore.data.fields as cflds
 from backendcore.data.fields import (
     FLD_TYPE,
     IS_KEY_FLD,
     MARKDOWN,
+    HIDDEN,
 )
 from common.constants import OBJ_ID_NM
 
@@ -40,102 +45,115 @@ TEST_FLD_DISP_NM = 'Our identifier for the publication'
 BIBLIO_FIELDS = {
     MONGO_ID: {
         DISP_NAME: TEST_FLD_DISP_NM,
-        DESCR: 'The term\'s acronym',
         IS_KEY_FLD: 1,
+        HIDDEN: True,
     },
     TITLE: {
         DISP_NAME: 'Title',
-        DESCR: 'The publicaion\'s full title',
     },
     PUB_TYPE: {
         DISP_NAME: 'Publication Type',
-        DESCR: 'The publication\'s type',
+        OPT: True,
     },
     PUBLISHER: {
         DISP_NAME: 'Publisher',
-        DESCR: 'The publication\'s publisher',
+        OPT: True,
     },
     SUBJECT: {
         DISP_NAME: 'Subject',
-        DESCR: 'The publication\'s subject',
+        OPT: True,
     },
     JOURNAL: {
         DISP_NAME: 'Journal',
-        DESCR: 'The publication\'s journal',
+        OPT: True,
     },
     PUB_DATE: {
         DISP_NAME: 'Publication Date',
-        DESCR: 'The date of publishing',
         FLD_TYPE: DATE,
+        OPT: True,
     },
     VOLUME: {
         DISP_NAME: 'Volume',
-        DESCR: 'The publication\'s volume',
+        OPT: True,
     },
     ISSUE: {
         DISP_NAME: 'Issue',
-        DESCR: 'The publication\'s Issue',
+        OPT: True,
     },
     EDITION: {
         DISP_NAME: 'Edition',
-        DESCR: 'The publication\'s edition',
+        OPT: True,
     },
     MEDIUM: {
         DISP_NAME: 'Medium',
-        DESCR: 'The publication\'s medium',
+        OPT: True,
     },
     AUTHORS: {
         DISP_NAME: 'Authors',
-        DESCR: 'The publication\'s authors',
+        DESCR: "The publication's authors, in a comma seperated list without
+                spaces",
+        OPT: True,
     },
     EDITORS: {
         DISP_NAME: 'Editors',
-        DESCR: 'The publication\'s editors',
+        DESCR: "The publication's editors in a comma seperated list without
+                spaces",
+        OPT: True,
     },
     TRANSLATORS: {
-        DISP_NAME: 'Translators',
-        DESCR: 'The publication\'s translators',
+        DISP_NAME: "Translators",
+        DESCR: "The publication's translators in a comma seperated list without
+                spaces",
+        OPT: True,
     },
     REVIEWEES: {
-        DISP_NAME: 'Reviewees',
-        DESCR: 'The publication\'s reviewees',
+        DISP_NAME: "Reviewees",
+        DESCR: "The publication's reviewees in a comma seperated list without
+                spaces",
+        OPT: True,
     },
     KEYWORDS: {
-        DISP_NAME: 'Keywords',
-        DESCR: 'The publication\'s keywords',
+        DISP_NAME: "Keywords",
+        DESCR: "The publication's keywords in a comma seperated list without
+                spaces",
+        OPT: True,
     },
     CITY: {
         DISP_NAME: 'City',
-        DESCR: 'The city where the publication was published',
+        OPT: True,
     },
     ISBN: {
         DISP_NAME: 'ISN',
         DESCR: 'The publication\'s International Standard Book Number',
+        OPT: True,
     },
     SN: {
         DISP_NAME: 'SN',
         DESCR: 'The publication\'s SN',
+        OPT: True,
     },
     LANGUAGE: {
         DISP_NAME: 'Language',
-        DESCR: 'The publication\'s Language',
+        OPT: True,
     },
     ABSTRACT: {
         DISP_NAME: 'Abstract',
-        DESCR: 'The publication\'s abstract',
         FLD_TYPE: MARKDOWN,
+        OPT: True,
     },
     DOI: {
         DISP_NAME: 'DOI',
         DESCR: 'The publication\'s Digital Object Identifier',
+        OPT: True,
     },
     REVIEW: {
         DISP_NAME: 'Review',
-        DESCR: 'The publication\'s review',
+        OPT: True,
     },
     URL: {
         DISP_NAME: 'URL',
-        DESCR: 'The publication\'s URL',
+        FLD_TYPE: URL,
+        OPT: True,
     },
 }
 
