@@ -52,6 +52,7 @@ class GlossaryMap(Resource):
     Search by term takes precedence.
     """
     @api.response(HTTPStatus.OK, 'Success')
+    @api.response(HTTPStatus.NOT_FOUND, 'Not Found')
     @api.doc(params=gform.get_form_descr())
     def get(self):
         args = acmn.get_args_from_req(request)

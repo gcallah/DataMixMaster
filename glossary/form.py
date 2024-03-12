@@ -48,9 +48,9 @@ def get_fld_names() -> list:
 
 
 def main():
-    print(f'Form: {get_form()=}\n\n')
+    # print(f'Form: {get_form()=}\n\n')
     print(f'Form: {get_form_descr()=}\n\n')
-    print(f'Field names: {get_fld_names()=}\n\n')
+    # print(f'Field names: {get_fld_names()=}\n\n')
 
 
 if __name__ == "__main__":

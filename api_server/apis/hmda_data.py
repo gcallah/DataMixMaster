@@ -95,6 +95,7 @@ class HMDAAggrMap(Resource):
     params = add_access_token(params)
 
     @api.response(HTTPStatus.OK, 'Success')
+    @api.response(HTTPStatus.BAD_REQUEST, 'Bad request')
     @api.response(HTTPStatus.NOT_FOUND, 'State not found')
     @api.doc(params=params)
     def get(self):
