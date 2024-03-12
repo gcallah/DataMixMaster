@@ -13,6 +13,11 @@ from glossary.fields import (
 
 GLOSSARY_FORM_FLDS = [
     {
+        FLD_NM: 'Instructions',
+        ff.QSTN: 'Leave all fields blank for see all glossary entries.',
+        ff.INSTRUCTIONS: True,
+    },
+    {
         FLD_NM: ACRONYM,
         ff.QSTN: 'Acronym:',
         ff.PARAM_TYPE: ff.QUERY_STR,
