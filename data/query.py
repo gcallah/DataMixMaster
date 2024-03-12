@@ -29,6 +29,24 @@ def regex_search(fld_nm: str, val: str, data: dict):
     return matches
 
 
+def regex_intersect_search(fld_dict, data):
+    """
+    fld_dict is a dictionary where the keys are the fields being searched, and
+    the values are the search valus
+    Runs multiple regex searched on several fields, and only returns items that
+    match all searches
+    """
+    matches = {}
+    for key, rec in data.items():
+        match_flag = True
+        for fld_nm, srch in fld_dict.items():
+            if not re.search(srch, rec[fld_nm], re.IGNORECASE):
+                match_flag = False
+        if match_flag is True:
+            matches[key] = rec
+    return matches
+
+
 def fetch_by_fld_val(fld_nm: str,
                      val: str,
                      data_set: dict,
