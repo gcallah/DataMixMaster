@@ -32,11 +32,9 @@ REVIEWEES = 'reviewees'
 KEYWORDS = 'keywords'
 CITY = 'city'
 ISBN = 'isbn'
-SN = 'sn'
 LANGUAGE = 'language'
 ABSTRACT = 'abstract'
 DOI = 'doi'
-REVIEW = 'review'
 URL = 'url'
 
 TEST_FLD_NM = MONGO_ID
@@ -90,32 +88,32 @@ BIBLIO_FIELDS = {
     },
     AUTHORS: {
         DISP_NAME: 'Authors',
-        DESCR: "The publication's authors, in a comma seperated list without
-                spaces",
+        DESCR: "The publication's authors, in a comma seperated list without "
+                "spaces",
         OPT: True,
     },
     EDITORS: {
         DISP_NAME: 'Editors',
-        DESCR: "The publication's editors in a comma seperated list without
-                spaces",
+        DESCR: "The publication's editors in a comma seperated list without "
+               "spaces",
         OPT: True,
     },
     TRANSLATORS: {
         DISP_NAME: "Translators",
-        DESCR: "The publication's translators in a comma seperated list without
-                spaces",
+        DESCR: "The publication's translators in a comma seperated list "
+               "without spaces",
         OPT: True,
     },
     REVIEWEES: {
         DISP_NAME: "Reviewees",
-        DESCR: "The publication's reviewees in a comma seperated list without
-                spaces",
+        DESCR: "The publication's reviewees in a comma seperated list without "
+                "spaces",
         OPT: True,
     },
     KEYWORDS: {
         DISP_NAME: "Keywords",
-        DESCR: "The publication's keywords in a comma seperated list without
-                spaces",
+        DESCR: "The publication's keywords in a comma seperated list without "
+                "spaces",
         OPT: True,
     },
     CITY: {
@@ -123,13 +121,8 @@ BIBLIO_FIELDS = {
         OPT: True,
     },
     ISBN: {
-        DISP_NAME: 'ISN',
-        DESCR: 'The publication\'s International Standard Book Number',
-        OPT: True,
-    },
-    SN: {
-        DISP_NAME: 'SN',
-        DESCR: 'The publication\'s SN',
+        DISP_NAME: 'IBSN',
+        DESCR: "The publication's International Standard Book Number",
         OPT: True,
     },
     LANGUAGE: {
@@ -144,10 +137,6 @@ BIBLIO_FIELDS = {
     DOI: {
         DISP_NAME: 'DOI',
         DESCR: 'The publication\'s Digital Object Identifier',
-        OPT: True,
-    },
-    REVIEW: {
-        DISP_NAME: 'Review',
         OPT: True,
     },
     URL: {
