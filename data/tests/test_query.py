@@ -4,81 +4,97 @@ Test module for our caching functions.
 import data.query as qry
 
 
+KEY1 = 'key1'
+KEY2 = 'key2'
+KEY3 = 'key3'
+FLD1 = 'fld1'
+FLD2 = 'fld2'
+VAL1 = 'val1'
+VAL2 = 'val2'
+VAL3 = 'val3'
+VAL4 = 'val4'
+
 TEST_DICT_LISTS = {
-    'key1': {
-        'fld1': ['val1', 'val2'],
+    KEY1: {
+        FLD1: [VAL1, VAL2],
     },
-    'key2': {
-        'fld1': ['val3', 'val4'],
+    KEY2: {
+        FLD2: [VAL3, VAL4],
     },
 }
 
 TEST_DICT_VALS = {
-    'key1': {
-        'fld1': 'val1',
+    KEY1: {
+        FLD1: VAL1,
+        FLD2: VAL2,
     },
-    'key2': {
-        'fld1': 'val3',
+    KEY2: {
+        FLD1: VAL3,
+        FLD2: VAL4,
+    },
+    KEY3: {
+        FLD1: VAL1,
+        FLD2: VAL4,
     },
 }
 
 
 def test_regex_search():
-    res = qry.regex_search('fld1', 'val1', TEST_DICT_VALS)
-    assert 'key1' in res
-    assert 'key2' not in res
+    res = qry.regex_search(FLD1, VAL1, TEST_DICT_VALS)
+    assert KEY1 in res
+    assert KEY2 not in res
 
 
 def test_regex_search_diff_case():
-    res = qry.regex_search('fld1', 'VAL1', TEST_DICT_VALS)
-    assert 'key1' in res
-    assert 'key2' not in res
+    res = qry.regex_search(FLD1, VAL1.upper(), TEST_DICT_VALS)
+    assert KEY1 in res
+    assert KEY2 not in res
 
 
 def test_regex_search_partial_match():
-    res = qry.regex_search('fld1', '1', TEST_DICT_VALS)
-    assert 'key1' in res
-    assert 'key2' not in res
+    res = qry.regex_search(FLD1, '1', TEST_DICT_VALS)
+    assert KEY1 in res
+    assert KEY2 not in res
 
 
 def test_regex_search_no_match():
-    assert len(qry.regex_search('fld1', 'Not in the data!', TEST_DICT_VALS)) == 0
+    assert len(qry.regex_search(FLD1, 'Not in the data!', TEST_DICT_VALS)) == 0
 
 
 def test_fetch_by_fld_val():
-    res = qry.fetch_by_fld_val('fld1', 'val1',
+    res = qry.fetch_by_fld_val(FLD1, VAL1,
                                 TEST_DICT_VALS)
-    assert 'key1' in res
-    assert 'key2' not in res
+    assert KEY1 in res
+    assert KEY2 not in res
 
 
 def test_fetch_by_fld_val_list():
-    res = qry.fetch_by_fld_val('fld1', 'val1',
+    res = qry.fetch_by_fld_val(FLD1, VAL1,
                                 TEST_DICT_LISTS,
                                 test_membership=True)
-    assert 'key1' in res
-    assert 'key2' not in res
+    assert KEY1 in res
+    assert KEY2 not in res
 
 
 def test_get_fld():
-    assert qry.get_fld(TEST_DICT_VALS, 'key1', 'fld1') == 'val1'
+    assert qry.get_fld(TEST_DICT_VALS, KEY1, FLD1) == VAL1
 
 
 def test_get_fld_not_there():
-    assert qry.get_fld(TEST_DICT_VALS, 'key1', 'Not a field name') is None
+    assert qry.get_fld(TEST_DICT_VALS, KEY1, 'Not a field name') is None
 
 
 TEST_LIST = [
-    {'key_nm': 'key1', 'val_nm': 'val1', 'some_other_fld': 'some_val'},
-    {'key_nm': 'key2', 'val_nm': 'val2', 'some_other_fld': 'some_val'},
+    {'key_nm': KEY1, 'val_nm': VAL1, 'some_other_fld': 'some_val'},
+    {'key_nm': KEY2, 'val_nm': VAL2, 'some_other_fld': 'some_val'},
 ]
 
 
 def test_get_choices():
     choices = qry.get_choices(TEST_LIST, 'key_nm', 'val_nm')
     assert isinstance(choices, dict)
-    assert choices['key1'] == 'val1'
-    assert choices['key2'] == 'val2'
+    assert choices[KEY1] == VAL1
+    assert choices[KEY2] == VAL2
 
 
 def test_list_to_dict():
@@ -99,3 +115,70 @@ def test_list_to_dict_keep_key():
     new_dict = qry.list_to_dict('x', recs, del_key=False)
     assert new_dict[17] == {'x': 17, 'y': 18}
     assert new_dict[19] == {'x': 19, 'y': 20}
+
+
+def test_regex_intersect_search():
+    fld_dict = {
+        FLD1: VAL1,
+        FLD2: VAL2,
+    }
+    res = qry.regex_intersect_search(fld_dict, TEST_DICT_VALS)
+    assert KEY1 in res
+    assert KEY2 not in res
+    assert KEY3 not in res
+
+
+def test_regex_intersect_search_diff_case():
+    fld_dict = {
+        FLD1: VAL1.upper(),
+        FLD2: VAL2,
+    }
+    res = qry.regex_intersect_search(fld_dict, TEST_DICT_VALS)
+    assert KEY1 in res
+    assert KEY2 not in res
+    assert KEY3 not in res
+
+
+def test_regex_intersect_search_partial_match():
+    fld_dict = {
+        FLD1: VAL1[0:1],
+        FLD2: VAL2,
+    }
+    res = qry.regex_intersect_search(fld_dict, TEST_DICT_VALS)
+    assert KEY1 in res
+    assert KEY2 not in res
+    assert KEY3 not in res
+
+
+def test_regex_intersect_search_mulitple_partial_match():
+    fld_dict = {
+        FLD1: VAL1[0:1],
+        FLD2: VAL2[0:1],
+    }
+    res = qry.regex_intersect_search(fld_dict, TEST_DICT_VALS)
+    assert KEY1 in res
+    assert KEY2 in res
+    assert KEY3 in res
+
+
+def test_regex_intersect_search_multiple_fld_match_single_all():
+    fld_dict = {
+        FLD1: VAL1,
+        FLD2: VAL4,
+    }
+    res = qry.regex_intersect_search(fld_dict, TEST_DICT_VALS)
+    assert KEY1 not in res
+    assert KEY2 not in res
+    assert KEY3 in res
+
+
+def test_regex_intersect_search_no_match():
+    fld_dict = {
+        FLD1: 'fakeval',
+        FLD2: 'otherval',
+    }
+    res = qry.regex_intersect_search(fld_dict, TEST_DICT_VALS)
+    assert KEY1 not in res
+    assert KEY2 not in res
+    assert KEY3 not in res
+    assert len(res) == 0

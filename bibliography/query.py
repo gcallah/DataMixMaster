@@ -3,7 +3,6 @@ Our Bibliography repo.
 We are using the mongodb is as our unique key.
 """
 from copy import deepcopy
-import re
 
 import backendcore.data.db_connect as dbc
 
@@ -11,6 +10,8 @@ import data.query as qry
 from data.auth import TEST_GOOD_PHRASE
 
 from bibliography.fields import (
+    AUTHORS,
+    KEYWORDS,
     MONGO_ID,
     TITLE,
     ISBN,
@@ -36,7 +37,7 @@ def clear_cache():
     bib_dict = None
 
 
-def fetch_list():
+def fetch_list() -> list:
     """
     Fetch all bibary entries: returns a list.
     """
@@ -50,7 +51,7 @@ def fetch_list():
     return deepcopy(bib_list)
 
 
-def fetch_dict():
+def fetch_dict() -> dict:
     """
     Sometimes it is more convenient to have a dictionary
     than a list!
@@ -71,6 +72,11 @@ def get_choices():
     return deepcopy(choices)
 
 
+def fetch_by_isbn(isbn):
+    entries = fetch_dict()
+    return entries.get(isbn, None)
+
+
 def add(entry, pass_phrase):
     """
     Add should be rare so we just refresh the list.
@@ -79,7 +85,7 @@ def add(entry, pass_phrase):
     global db_nm
     if not is_valid_phrase(pass_phrase):
         raise ValueError('Bad pass phrase.')
-    pub = get_by_isbn(entry.get(ISBN, None))
+    pub = fetch_by_isbn(entry.get(ISBN, None))
     if pub:
         raise ValueError(f'Duplicate publication: {pub}')
     ret = dbc.insert_doc(db_nm, BIB_COLLECT, doc=entry)
@@ -100,20 +106,30 @@ def delete(mongo_id, pass_phrase):
     return ret
 
 
-def search_by_title(title):
-    matches = []
-    entries = fetch_list()
-    for entry in entries:
-        if re.match(title, entry[TITLE], re.IGNORECASE):
-            matches.append(entry)
-    return matches
+def search_by_authors_title_keywords(authors, keywords, title) -> list:
+    """
+    Makes a search based on authors, keywords, and title.
+    Result is an intersection of the matching publications.
+    """
+    REGEX_FLDS_DICT = {
+        AUTHORS: authors,
+        KEYWORDS: keywords,
+        TITLE: title,
+    }
+    return qry.regex_intersect_search(REGEX_FLDS_DICT, fetch_dict())
 
 
-def get_by_id(mongo_id):
+"""
+def fetch_by_key(term):
+    Get a single entry by term.
     entries = fetch_dict()
-    return entries.get(mongo_id, None)
+    return entries.get(term, None)
+"""
 
 
-def get_by_isbn(isbn):
-    entries = fetch_dict()
-    return entries.get(isbn, None)
+def main():
+    print(search_by_authors_title_keywords('Fintor', 'wrong val', ''))
+
+
+if __name__ == '__main__':
+    main()
