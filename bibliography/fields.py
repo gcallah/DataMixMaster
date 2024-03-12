@@ -35,7 +35,7 @@ ISBN = 'isbn'
 LANGUAGE = 'language'
 ABSTRACT = 'abstract'
 DOI = 'doi'
-URL = 'url'
+BIBLIO_URL = 'url'
 
 TEST_FLD_NM = MONGO_ID
 TEST_FLD_DISP_NM = 'Our identifier for the publication'
@@ -89,7 +89,7 @@ BIBLIO_FIELDS = {
     AUTHORS: {
         DISP_NAME: 'Authors',
         DESCR: "The publication's authors, in a comma seperated list without "
-                "spaces",
+               "spaces",
         OPT: True,
     },
     EDITORS: {
@@ -107,13 +107,13 @@ BIBLIO_FIELDS = {
     REVIEWEES: {
         DISP_NAME: "Reviewees",
         DESCR: "The publication's reviewees in a comma seperated list without "
-                "spaces",
+               "spaces",
         OPT: True,
     },
     KEYWORDS: {
         DISP_NAME: "Keywords",
         DESCR: "The publication's keywords in a comma seperated list without "
-                "spaces",
+               "spaces",
         OPT: True,
     },
     CITY: {
@@ -139,7 +139,7 @@ BIBLIO_FIELDS = {
         DESCR: 'The publication\'s Digital Object Identifier',
         OPT: True,
     },
-    URL: {
+    BIBLIO_URL: {
         DISP_NAME: 'URL',
         FLD_TYPE: URL,
         OPT: True,
