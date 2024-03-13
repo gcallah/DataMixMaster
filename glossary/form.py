@@ -14,7 +14,7 @@ from glossary.fields import (
 GLOSSARY_FORM_FLDS = [
     {
         FLD_NM: 'Instructions',
-        ff.QSTN: 'Leave all fields blank for see all glossary entries.',
+        ff.QSTN: 'Leave all fields blank to see all glossary entries.',
         ff.INSTRUCTIONS: True,
     },
     {
