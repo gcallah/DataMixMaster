@@ -25,6 +25,7 @@ GLOSSARY_FIELDS = {
     },
     ACRONYM: {
         DISP_NAME: TEST_FLD_DISP_NM,
+        DESCR: 'The acronym or short-hand for this entry.',
     },
     DEFINITION: {
         DISP_NAME: 'Definition',
