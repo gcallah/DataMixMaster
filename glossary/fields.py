@@ -6,6 +6,8 @@ from backendcore.data.fields import (
     FLD_TYPE,
     IS_KEY_FLD,
     MARKDOWN,
+    MORE_INFO,
+    MORE_INFO_DISP_NM,
 )
 
 ACRONYM = 'acronym'
@@ -31,6 +33,11 @@ GLOSSARY_FIELDS = {
     SOURCE: {
         DISP_NAME: 'Source',
         DESCR: 'The source of the entry.',
+    },
+    MORE_INFO: {
+        DISP_NAME: MORE_INFO_DISP_NM,
+        DESCR: 'A link to more information.',
+        MARKDOWN: 1,
     },
 }
 
