@@ -1633,3 +1633,7 @@
 {"_id":{"$oid":"65dff5cfe1d0eec8286a461b"},"query":{},"date":"2024-02-29"}
 {"_id":{"$oid":"65e005d66eaae57c96743885"},"query":{"api_ids":"AFG.NY.ADJ.DMIN.GN.ZS","freq":"1Y","missing-data":"REMOVE"},"date":"2024-02-29"}
 {"_id":{"$oid":"65ea03e6236ae3ddf69162e2"},"query":{"api_ids":"PCU9241269241261,PCU9241269241263,PCETRIM12M159SFRBDAL","freq":"1M","missing-data":"REMOVE"},"date":"2024-03-07"}
+{"_id":{"$oid":"65f21f4f87ce578fe2c1f5e6"},"query":{"api_ids":"SOFR30DAYAVG","freq":"1D","missing-data":"REMOVE"},"date":"2024-03-13"}
+{"_id":{"$oid":"65f21f4fbf6c0c065fc1f5e6"},"query":{"api_ids":"SOFR30DAYAVG","freq":"1D","missing-data":"REMOVE"},"date":"2024-03-13"}
+{"_id":{"$oid":"65f227bdde37cbb1ff9e024f"},"query":{"api_ids":"DTCNRVHFNM,DTCTLNVHFNM,MVLOAS,DTCNLNHDNM,DTCNLNHFNM,DTBTM","freq":"1M","missing-data":"REMOVE"},"date":"2024-03-13"}
+{"_id":{"$oid":"65f2fa77fa1100b8cdfb22dc"},"query":{"freq":"1D","missing-data":"REMOVE"},"date":"2024-03-14"}
