@@ -14,7 +14,6 @@ from bibliography.fields import (
     KEYWORDS,
     MONGO_ID,
     TITLE,
-    ISBN,
 )
 
 SFA_DB = dbc.SFA_DB
@@ -72,9 +71,17 @@ def get_choices():
     return deepcopy(choices)
 
 
-def fetch_by_isbn(isbn):
-    entries = fetch_dict()
-    return entries.get(isbn, None)
+def search_by_authors_title_keywords(authors, keywords, title) -> list:
+    """
+    Makes a search based on authors, keywords, and title.
+    Result is an intersection of the matching publications.
+    """
+    REGEX_FLDS_DICT = {
+        AUTHORS: authors,
+        KEYWORDS: keywords,
+        TITLE: title,
+    }
+    return qry.regex_intersect_search(REGEX_FLDS_DICT, fetch_dict())
 
 
 def add(entry, pass_phrase):
@@ -82,10 +89,15 @@ def add(entry, pass_phrase):
     Add should be rare so we just refresh the list.
     We can make this more efficient later.
     """
+    clear_cache()
     global db_nm
     if not is_valid_phrase(pass_phrase):
         raise ValueError('Bad pass phrase.')
-    pub = fetch_by_isbn(entry.get(ISBN, None))
+    authors = entry.get(AUTHORS, None)
+    keywords = entry.get(KEYWORDS, None)
+    title = entry.get(TITLE, None)
+    pub = search_by_authors_title_keywords(authors, keywords, title)
+    print(f'{pub=}')
     if pub:
         raise ValueError(f'Duplicate publication: {pub}')
     ret = dbc.insert_doc(db_nm, BIB_COLLECT, doc=entry)
@@ -101,22 +113,10 @@ def delete(mongo_id, pass_phrase):
     if not is_valid_phrase(pass_phrase):
         raise ValueError('Bad pass phrase.')
     db_nm = dbc.setup_connection(SFA_DB)
-    ret = dbc.del_one(db_nm, BIB_COLLECT, {MONGO_ID: mongo_id})
+    ret = dbc.del_by_id(db_nm, BIB_COLLECT, mongo_id)
+    print(ret.deleted_count)
     clear_cache()
     return ret
-
-
-def search_by_authors_title_keywords(authors, keywords, title) -> list:
-    """
-    Makes a search based on authors, keywords, and title.
-    Result is an intersection of the matching publications.
-    """
-    REGEX_FLDS_DICT = {
-        AUTHORS: authors,
-        KEYWORDS: keywords,
-        TITLE: title,
-    }
-    return qry.regex_intersect_search(REGEX_FLDS_DICT, fetch_dict())
 
 
 """
