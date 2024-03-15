@@ -5,13 +5,15 @@ import bibliography.query as qry
 TEST_TITLE = 'The Title'
 TEST_AUTHORS = 'Morgoth'
 TEST_KEYWORDS = 'first, second'
+TEST_URL = 'www.test.com'
+EXPECTED_TITLE = f'[{TEST_TITLE}]({TEST_URL})'
 
 TEST_ENTRY = {
     qry.TITLE: TEST_TITLE,
     qry.AUTHORS: TEST_AUTHORS,
     qry.KEYWORDS: TEST_KEYWORDS,
+    qry.BIBLIO_URL: TEST_URL,
 }
-
 
 def add_test_entry():
     return qry.add(TEST_ENTRY, qry.TEST_GOOD_PHRASE)
@@ -161,3 +163,10 @@ def test_add_dup_term(temp_entry):
 def test_delete(new_entry):
     qry.delete(TEST_TERM, qry.TEST_GOOD_PHRASE)
     assert qry.fetch_by_key(TEST_TERM) is None
+
+
+def test_format_for_disp():
+    TEST = 'test'
+    resp = qry.format_for_disp({TEST: TEST_ENTRY})
+    assert resp[TEST].get(qry.TITLE, None) == EXPECTED_TITLE
+
