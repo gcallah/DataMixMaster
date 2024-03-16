@@ -49,6 +49,7 @@ BIBLIO_FIELDS = {
     },
     TITLE: {
         DISP_NAME: 'Title',
+        MARKDOWN: True,
     },
     PUB_TYPE: {
         DISP_NAME: 'Publication Type',
@@ -144,7 +145,7 @@ BIBLIO_FIELDS = {
     },
     ABSTRACT: {
         DISP_NAME: 'Abstract',
-        FLD_TYPE: MARKDOWN,
+        MARKDOWN: True,
         OPT: True,
         WIDTH: 70,
     },
