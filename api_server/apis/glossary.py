@@ -5,18 +5,24 @@ from http import HTTPStatus
 
 from flask import request
 
-from flask_restx import Namespace, Resource
+from flask_restx import fields, Namespace, Resource
+
+import werkzeug.exceptions as wz
 
 from api_server.consts import (
+    CREATE,
     FIELDS,
     FORM,
     GLOSSARY,
-    MAP
+    MAP,
+    MESSAGE,
+    PASS_PHRASE,
 )
 
 import common.api_common as acmn
 
 import glossary.fields as gflds
+from glossary.fields import (ACRONYM, TERM, DEFINITION)
 import glossary.form as gform
 import glossary.query as gqry
 
@@ -56,8 +62,8 @@ class GlossaryMap(Resource):
     @api.doc(params=gform.get_form_descr())
     def get(self):
         args = acmn.get_args_from_req(request)
-        term = args.get(gflds.TERM)
-        acro = args.get(gflds.ACRONYM)
+        term = args.get(TERM)
+        acro = args.get(ACRONYM)
         data = {}
         if term:
             data = gqry.search_by_term(term)
@@ -66,3 +72,36 @@ class GlossaryMap(Resource):
         else:
             data = gqry.fetch_dict()
         return {GLOSSARY_MAP: data}
+
+
+NEW_GLSRY_FLDS = api.model('AddNewGlossaryEntry', {
+    TERM: fields.String,
+    ACRONYM: fields.String,
+    DEFINITION: fields.String,
+    gflds.SOURCE: fields.String,
+    gflds.MORE_INFO: fields.String,
+    PASS_PHRASE: fields.String,
+})
+
+
+@api.route(f'/{CREATE}')
+class AddNewGlossaryEntry(Resource):
+    """
+    Add a new entry to the glossary.
+    """
+    @api.response(HTTPStatus.OK, 'Success')
+    @api.response(HTTPStatus.NOT_ACCEPTABLE, 'Not acceptable')
+    @api.expect(NEW_GLSRY_FLDS)
+    def put(self):
+        """
+        Add a new glossary entry.
+        Should be idempotent!
+        The model offered is only a sample: other fields are possible.
+        """
+        jdata = request.json
+        pass_phrase = jdata.pop(PASS_PHRASE, None)
+        try:
+            gqry.add(jdata, pass_phrase)
+        except Exception as err:
+            raise wz.NotAcceptable(f'Data source initialization error: {err=}')
+        return {MESSAGE: 'Glossary entry added!'}

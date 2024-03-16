@@ -55,6 +55,12 @@ from api_server.apis.hmda_data import (
     MORT_AGGRS,
     MORTGAGES,
 )
+from api_server.apis.glossary import (
+    ACRONYM,
+    TERM,
+    DEFINITION
+)
+import glossary.query as gqry
 
 KOUKOU_API = 'CSVURL1576134195'
 TEST_CLIENT = ep.app.test_client()
@@ -163,6 +169,26 @@ def test_glossary_fields():
 def test_glossary_form():
     resp = TEST_CLIENT.get(f'{ep.GLOSSARY_FORM_W_NS}')
     assert resp.status_code == OK
+
+TEST_TERM = "Test term"
+TEST_GLOSSARY_ENTRY = {
+    TERM: TEST_TERM,
+    ACRONYM: "TT",
+    DEFINITION: "A fake term for testing",
+    # gflds.SOURCE: fields.String,
+    # gflds.MORE_INFO: fields.String,
+    # PASS_PHRASE: "Come on, Beanie!",
+}
+
+
+@patch('glossary.query.is_valid_phrase', return_value=True)
+@patch('glossary.query.is_valid_phrase', return_value=True)
+def test_add_glossary(mock_phrase_ok, mock_phrase_ok2):
+    """
+    """
+    resp = TEST_CLIENT.put(f'{ep.GLOSSARY_ADD_W_NS}', json=TEST_GLOSSARY_ENTRY)
+    assert resp.status_code == OK
+    gqry.delete(TEST_TERM, "fake password")
 
 
 @patch('glossary.query.fetch_dict',

@@ -286,6 +286,7 @@ UNCOUNTRIES_MAP_W_NS = f'/{GEO_DATA}/{UNCOUNTRY}/{MAP}'
 GLOSSARY_FIELDS_W_NS = f'/{GLOSSARY}/{FIELDS}'
 GLOSSARY_FORM_W_NS = f'/{GLOSSARY}/{FORM}'
 GLOSSARY_MAP_W_NS = f'/{GLOSSARY}/{MAP}'
+GLOSSARY_ADD_W_NS = f'/{GLOSSARY}/{CREATE}'
 
 # Bibliography
 BIBLIO_FORM_W_NS = f'/{BIBLIO}/{FORM}'
@@ -326,6 +327,7 @@ ENDPOINTS_MAP = {
     'DeleteReport': DELETE_RPT_W_NS,
     'Factors': FACTS_W_NS,
     'GenAIChat': GEN_AI_CHAT_W_NS,
+    'AddGlossaryEntry': GLOSSARY_ADD_W_NS,
     'GlossaryFields': GLOSSARY_FIELDS_W_NS,
     'GlossaryForm': GLOSSARY_FORM_W_NS,
     'GlossaryQuery': GLOSSARY_MAP_W_NS,
