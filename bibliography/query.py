@@ -133,12 +133,13 @@ def delete(mongo_id, pass_phrase):
     return ret
 
 
-"""
-def fetch_by_key(term):
-    Get a single entry by term.
-    entries = fetch_dict()
-    return entries.get(term, None)
-"""
+def delete_by_title(title: str, pass_phrase: str):
+    if not is_valid_phrase(pass_phrase):
+        raise ValueError('Bad pass phrase.')
+    db_nm = dbc.setup_connection(SFA_DB)
+    ret = dbc.del_one(db_nm, BIB_COLLECT, {TITLE: title})
+    clear_cache()
+    return ret
 
 
 def main():
