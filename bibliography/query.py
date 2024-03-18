@@ -134,6 +134,9 @@ def delete(mongo_id, pass_phrase):
 
 
 def delete_by_title(title: str, pass_phrase: str):
+    """
+    Only deletes exact title match
+    """
     if not is_valid_phrase(pass_phrase):
         raise ValueError('Bad pass phrase.')
     db_nm = dbc.setup_connection(SFA_DB)
