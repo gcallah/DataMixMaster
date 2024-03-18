@@ -74,6 +74,36 @@ def test_add_dup_term(temp_entry):
         qry.add(TEST_ENTRY, qry.TEST_GOOD_PHRASE)
 
 
+def test_search_by_title(temp_entry):
+    ret = qry.search_by_authors_keywords_title(title=TEST_TITLE)
+    assert len(ret) == 1
+    
+
+def test_search_by_title_not_there(temp_entry):
+    ret = qry.search_by_authors_keywords_title(title='fake title')
+    assert len(ret) == 0
+
+
+def test_search_by_authors(temp_entry):
+    ret = qry.search_by_authors_keywords_title(authors=TEST_AUTHORS)
+    assert len(ret) == 1
+
+
+def test_search_by_authors_not_there(temp_entry):
+    ret = qry.search_by_authors_keywords_title(authors='fake authors')
+    assert len(ret) == 0
+
+
+def test_search_by_keywordss(temp_entry):
+    ret = qry.search_by_authors_keywords_title(keywords=TEST_KEYWORDS)
+    assert len(ret) == 1
+
+
+def test_search_by_keywords_not_there(temp_entry):
+    ret = qry.search_by_authors_keywords_title(keywords='fake keywords')
+    assert len(ret) == 0
+
+
 def test_delete_by_title(new_entry):
     qry.delete_by_title(TEST_TITLE, qry.TEST_GOOD_PHRASE)
     assert len(qry.search_by_authors_keywords_title(title=TEST_TITLE)) is 0
