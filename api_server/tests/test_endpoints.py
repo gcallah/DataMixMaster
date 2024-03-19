@@ -176,6 +176,31 @@ def test_glossary_add_form():
     assert resp.status_code == OK
 
 
+obj = type('', (), {})()
+obj.deleted_count = 1
+@patch("glossary.query.delete", autospec=True, return_value=obj)
+def test_del_glossary_entry(mock_del_entry):
+    """
+    Can we successfully delete a glossary entry?
+    """
+    TEST_JSON = {ep.PASSWORD: 'fake pswd', TERM: 'fake term'}
+    resp = TEST_CLIENT.delete(f'{ep.GLOSSARY_DELETE_W_NS}', json=TEST_JSON)
+    assert resp.status_code == OK
+
+
+obj2 = type('', (), {})()
+obj2.deleted_count = 0
+@patch("glossary.query.delete", autospec=True, return_value=obj2)
+def test_del_glossary_bad_entry(mock_del_entry):
+    """
+    Does trying to delete a non existant glossary entry return a not found
+    error?
+    """
+    TEST_JSON = {ep.PASSWORD: 'fake pswd', TERM: 'fake term'}
+    resp = TEST_CLIENT.delete(f'{ep.GLOSSARY_DELETE_W_NS}', json=TEST_JSON)
+    assert resp.status_code == NOT_FOUND
+
+
 TEST_TERM = "Test term"
 TEST_GLOSSARY_ENTRY = {
     TERM: TEST_TERM,

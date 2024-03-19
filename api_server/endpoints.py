@@ -288,6 +288,7 @@ GLOSSARY_FORM_W_NS = f'/{GLOSSARY}/{FORM}'
 GLOSSARY_MAP_W_NS = f'/{GLOSSARY}/{MAP}'
 GLOSSARY_ADD_FORM_W_NS = f'/{GLOSSARY}/{CREATE}/{FORM}'
 GLOSSARY_ADD_W_NS = f'/{GLOSSARY}/{CREATE}'
+GLOSSARY_DELETE_W_NS = f'/{GLOSSARY}/{DELETE}'
 
 # Bibliography
 BIBLIO_FORM_W_NS = f'/{BIBLIO}/{FORM}'
@@ -329,6 +330,7 @@ ENDPOINTS_MAP = {
     'Factors': FACTS_W_NS,
     'GenAIChat': GEN_AI_CHAT_W_NS,
     'AddGlossaryEntry': GLOSSARY_ADD_W_NS,
+    'DeleteGlossaryEntry': GLOSSARY_DELETE_W_NS,
     'GlossaryAddForm': GLOSSARY_ADD_FORM_W_NS,
     'GlossaryFields': GLOSSARY_FIELDS_W_NS,
     'GlossaryForm': GLOSSARY_FORM_W_NS,

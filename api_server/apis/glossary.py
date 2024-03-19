@@ -11,6 +11,7 @@ import werkzeug.exceptions as wz
 
 from api_server.consts import (
     CREATE,
+    DELETE,
     FIELDS,
     FORM,
     GLOSSARY,
@@ -115,5 +116,31 @@ class AddNewGlossaryEntry(Resource):
         try:
             gqry.add(jdata, pass_phrase)
         except Exception as err:
-            raise wz.NotAcceptable(f'Data source initialization error: {err=}')
+            raise wz.NotAcceptable(f'Glossary entry initialization error: '
+                                   f'{err=}')
         return {MESSAGE: 'Glossary entry added!'}
+
+
+DEL_GLSRY_FLDS = api.model('DeleteGlossaryEntry', {
+    TERM: fields.String,
+    PASS_PHRASE: fields.String,
+})
+
+
+@api.route(f'/{DELETE}')
+class DeleteGlossaryEntry(Resource):
+    """
+    Deletes an existing entry in the glossary
+    """
+    @api.response(HTTPStatus.OK, 'Success')
+    @api.response(HTTPStatus.NOT_FOUND, 'Entry not found')
+    @api.response(HTTPStatus.NOT_ACCEPTABLE, 'Not acceptable')
+    @api.expect(DEL_GLSRY_FLDS)
+    def delete(self):
+        jdata = request.json
+        pass_phrase = jdata.pop(PASS_PHRASE, None)
+        term = jdata.pop(TERM, None)
+        ret = gqry.delete(term, pass_phrase)
+        if ret.deleted_count == 0:
+            raise wz.NotFound(f'Term not found: {term}')
+        return {MESSAGE: 'Glossary entry deleted!'}
