@@ -170,6 +170,12 @@ def test_glossary_form():
     resp = TEST_CLIENT.get(f'{ep.GLOSSARY_FORM_W_NS}')
     assert resp.status_code == OK
 
+
+def test_glossary_add_form():
+    resp = TEST_CLIENT.get(f'{ep.GLOSSARY_ADD_FORM_W_NS}')
+    assert resp.status_code == OK
+
+
 TEST_TERM = "Test term"
 TEST_GLOSSARY_ENTRY = {
     TERM: TEST_TERM,

@@ -84,6 +84,18 @@ NEW_GLSRY_FLDS = api.model('AddNewGlossaryEntry', {
 })
 
 
+GLOSSARY_ADD_FORM = 'Glossary Add Form'
+
+
+@api.route(f'/{CREATE}/{FORM}')
+class AddNewGlossaryForm(Resource):
+    """
+    Form to add a new entry to the glossary.
+    """
+    def get(self):
+        return {GLOSSARY_ADD_FORM: gform.get_create_form()}
+
+
 @api.route(f'/{CREATE}')
 class AddNewGlossaryEntry(Resource):
     """
