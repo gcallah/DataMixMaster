@@ -116,7 +116,7 @@ def test_search_by_term_not_there():
     """
     Return should be empty dict.
     """
-    assert len(qry.search_by_term('A_VERY_UNLIKELY_TERM')) == 0
+    assert len(qry.search_by_term('A Very Unlikely Term')) == 0
 
 
 def test_fetch_by_key(temp_entry):

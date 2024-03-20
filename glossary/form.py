@@ -53,6 +53,7 @@ GLOSSARY_CREATE_FORM_FLDS = [
         ff.FLD_NM: DEFINITION,
         ff.QSTN: 'Enter the definition of the term:',
         ff.PARAM_TYPE: ff.QUERY_STR,
+        ff.FLD_LEN: 80,
     },
     {
         ff.FLD_NM: SOURCE,
@@ -61,7 +62,7 @@ GLOSSARY_CREATE_FORM_FLDS = [
     },
     {
         ff.FLD_NM: MORE_INFO,
-        ff.QSTN: 'Any additional information about the source:',
+        ff.QSTN: 'A link to additional information about the term:',
         ff.PARAM_TYPE: ff.QUERY_STR,
         ff.OPT: True,
     },
