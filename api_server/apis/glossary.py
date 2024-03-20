@@ -109,7 +109,6 @@ class AddNewGlossaryEntry(Resource):
         """
         Add a new glossary entry.
         Should be idempotent!
-        The model offered is only a sample: other fields are possible.
         """
         jdata = request.json
         pass_phrase = jdata.pop(PASS_PHRASE, None)
@@ -122,12 +121,11 @@ class AddNewGlossaryEntry(Resource):
 
 
 DEL_GLSRY_FLDS = api.model('DeleteGlossaryEntry', {
-    TERM: fields.String,
     PASS_PHRASE: fields.String,
 })
 
 
-@api.route(f'/{DELETE}')
+@api.route(f'/{DELETE}/<term>')
 class DeleteGlossaryEntry(Resource):
     """
     Deletes an existing entry in the glossary
@@ -136,10 +134,9 @@ class DeleteGlossaryEntry(Resource):
     @api.response(HTTPStatus.NOT_FOUND, 'Entry not found')
     @api.response(HTTPStatus.NOT_ACCEPTABLE, 'Not acceptable')
     @api.expect(DEL_GLSRY_FLDS)
-    def delete(self):
+    def delete(self, term):
         jdata = request.json
         pass_phrase = jdata.pop(PASS_PHRASE, None)
-        term = jdata.pop(TERM, None)
         ret = gqry.delete(term, pass_phrase)
         if ret.deleted_count == 0:
             raise wz.NotFound(f'Term not found: {term}')

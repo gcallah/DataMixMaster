@@ -184,7 +184,7 @@ def test_del_glossary_entry(mock_del_entry):
     Can we successfully delete a glossary entry?
     """
     TEST_JSON = {ep.PASSWORD: 'fake pswd', TERM: 'fake term'}
-    resp = TEST_CLIENT.delete(f'{ep.GLOSSARY_DELETE_W_NS}', json=TEST_JSON)
+    resp = TEST_CLIENT.delete(f'{ep.GLOSSARY_DELETE_W_NS}/fake%20term', json=TEST_JSON)
     assert resp.status_code == OK
 
 
