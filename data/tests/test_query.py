@@ -182,3 +182,14 @@ def test_regex_intersect_search_no_match():
     assert KEY2 not in res
     assert KEY3 not in res
     assert len(res) == 0
+
+
+def test_regex_intersect_search_none_fld():
+    fld_dict = {
+        FLD1: VAL1,
+        FLD2: None,
+    }
+    res = qry.regex_intersect_search(fld_dict, TEST_DICT_VALS)
+    assert KEY1 in res
+    assert KEY2 not in res
+    assert KEY3 in res

@@ -93,6 +93,8 @@ def delete(term, pass_phrase):
     """
     if not is_valid_phrase(pass_phrase):
         raise ValueError('Bad pass phrase.')
+    if not term:
+        raise ValueError('No term provided.')
     db_nm = dbc.setup_connection(SFA_DB)
     ret = dbc.del_one(db_nm, GLOSS_COLLECT, {TERM: term})
     clear_cache()

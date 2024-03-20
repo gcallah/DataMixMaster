@@ -6,9 +6,16 @@ import backendcore.data.form_filler as ff
 
 from backendcore.data.form_filler import FLD_NM  # for tests
 
+from api_server.consts import (
+    PASS_PHRASE
+)
+
 from glossary.fields import (
     ACRONYM,
     TERM,
+    DEFINITION,
+    SOURCE,
+    MORE_INFO,
 )
 
 GLOSSARY_FORM_FLDS = [
@@ -31,9 +38,48 @@ GLOSSARY_FORM_FLDS = [
     },
 ]
 
+GLOSSARY_CREATE_FORM_FLDS = [
+    {
+        ff.FLD_NM: TERM,
+        ff.QSTN: 'Enter the term being defined:',
+        ff.PARAM_TYPE: ff.QUERY_STR,
+    },
+    {
+        ff.FLD_NM: ACRONYM,
+        ff.QSTN: 'Enter the acronym of the term:',
+        ff.PARAM_TYPE: ff.QUERY_STR,
+    },
+    {
+        ff.FLD_NM: DEFINITION,
+        ff.QSTN: 'Enter the definition of the term:',
+        ff.PARAM_TYPE: ff.QUERY_STR,
+    },
+    {
+        ff.FLD_NM: SOURCE,
+        ff.QSTN: 'Enter the source:',
+        ff.PARAM_TYPE: ff.QUERY_STR,
+    },
+    {
+        ff.FLD_NM: MORE_INFO,
+        ff.QSTN: 'Any additional information about the source:',
+        ff.PARAM_TYPE: ff.QUERY_STR,
+        ff.OPT: True,
+    },
+    {
+        ff.FLD_NM: PASS_PHRASE,
+        ff.QSTN: 'Enter your pass phrase:',
+        ff.INPUT_TYPE: ff.PASSWORD,
+        ff.PARAM_TYPE: ff.QUERY_STR,
+    },
+]
+
 
 def get_form() -> list:
     return GLOSSARY_FORM_FLDS
+
+
+def get_create_form() -> list:
+    return GLOSSARY_CREATE_FORM_FLDS
 
 
 def get_form_descr() -> dict:

@@ -11,6 +11,7 @@ from backendcore.data.fields import (
     IS_KEY_FLD,
     MARKDOWN,
     HIDDEN,
+    WIDTH,
 )
 from common.constants import OBJ_ID_NM
 
@@ -48,14 +49,17 @@ BIBLIO_FIELDS = {
     },
     TITLE: {
         DISP_NAME: 'Title',
+        MARKDOWN: True,
     },
     PUB_TYPE: {
         DISP_NAME: 'Publication Type',
         OPT: True,
+        HIDDEN: True,
     },
     PUBLISHER: {
         DISP_NAME: 'Publisher',
         OPT: True,
+        HIDDEN: True,
     },
     SUBJECT: {
         DISP_NAME: 'Subject',
@@ -73,18 +77,22 @@ BIBLIO_FIELDS = {
     VOLUME: {
         DISP_NAME: 'Volume',
         OPT: True,
+        HIDDEN: True,
     },
     ISSUE: {
         DISP_NAME: 'Issue',
         OPT: True,
+        HIDDEN: True,
     },
     EDITION: {
         DISP_NAME: 'Edition',
         OPT: True,
+        HIDDEN: True,
     },
     MEDIUM: {
         DISP_NAME: 'Medium',
         OPT: True,
+        HIDDEN: True,
     },
     AUTHORS: {
         DISP_NAME: 'Authors',
@@ -97,18 +105,21 @@ BIBLIO_FIELDS = {
         DESCR: "The publication's editors in a comma seperated list without "
                "spaces",
         OPT: True,
+        HIDDEN: True,
     },
     TRANSLATORS: {
         DISP_NAME: "Translators",
         DESCR: "The publication's translators in a comma seperated list "
                "without spaces",
         OPT: True,
+        HIDDEN: True,
     },
     REVIEWEES: {
         DISP_NAME: "Reviewees",
         DESCR: "The publication's reviewees in a comma seperated list without "
                "spaces",
         OPT: True,
+        HIDDEN: True,
     },
     KEYWORDS: {
         DISP_NAME: "Keywords",
@@ -119,25 +130,30 @@ BIBLIO_FIELDS = {
     CITY: {
         DISP_NAME: 'City',
         OPT: True,
+        HIDDEN: True,
     },
     ISBN: {
         DISP_NAME: 'IBSN',
         DESCR: "The publication's International Standard Book Number",
         OPT: True,
+        HIDDEN: True,
     },
     LANGUAGE: {
         DISP_NAME: 'Language',
         OPT: True,
+        HIDDEN: True,
     },
     ABSTRACT: {
         DISP_NAME: 'Abstract',
-        FLD_TYPE: MARKDOWN,
+        MARKDOWN: True,
         OPT: True,
+        WIDTH: 70,
     },
     DOI: {
         DISP_NAME: 'DOI',
         DESCR: 'The publication\'s Digital Object Identifier',
         OPT: True,
+        HIDDEN: True,
     },
     BIBLIO_URL: {
         DISP_NAME: 'URL',

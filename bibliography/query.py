@@ -14,6 +14,7 @@ from bibliography.fields import (
     KEYWORDS,
     MONGO_ID,
     TITLE,
+    BIBLIO_URL,
 )
 
 SFA_DB = dbc.SFA_DB
@@ -61,6 +62,20 @@ def fetch_dict() -> dict:
     return deepcopy(bib_dict)
 
 
+def format_for_disp(bib_dict) -> dict:
+    """
+    Turns the title portion of the dict into markdown with the url as a
+    hyperlink.
+    """
+    for key in bib_dict:
+        entry = bib_dict[key]
+        url = entry.get(BIBLIO_URL, None)
+        if url:
+            title = entry.get(TITLE, "")
+            entry[TITLE] = f'[{title}]({url})'
+    return bib_dict
+
+
 def get_choices():
     """
     Don't know if we need this one! Won't test for the moment.
@@ -71,7 +86,8 @@ def get_choices():
     return deepcopy(choices)
 
 
-def search_by_authors_title_keywords(authors, keywords, title) -> list:
+def search_by_authors_keywords_title(authors: str = "", keywords: str = "",
+                                     title: str = "") -> list:
     """
     Makes a search based on authors, keywords, and title.
     Result is an intersection of the matching publications.
@@ -96,8 +112,7 @@ def add(entry, pass_phrase):
     authors = entry.get(AUTHORS, None)
     keywords = entry.get(KEYWORDS, None)
     title = entry.get(TITLE, None)
-    pub = search_by_authors_title_keywords(authors, keywords, title)
-    print(f'{pub=}')
+    pub = search_by_authors_keywords_title(authors, keywords, title)
     if pub:
         raise ValueError(f'Duplicate publication: {pub}')
     ret = dbc.insert_doc(db_nm, BIB_COLLECT, doc=entry)
@@ -114,21 +129,24 @@ def delete(mongo_id, pass_phrase):
         raise ValueError('Bad pass phrase.')
     db_nm = dbc.setup_connection(SFA_DB)
     ret = dbc.del_by_id(db_nm, BIB_COLLECT, mongo_id)
-    print(ret.deleted_count)
     clear_cache()
     return ret
 
 
-"""
-def fetch_by_key(term):
-    Get a single entry by term.
-    entries = fetch_dict()
-    return entries.get(term, None)
-"""
+def delete_by_title(title: str, pass_phrase: str):
+    """
+    Only deletes exact title match
+    """
+    if not is_valid_phrase(pass_phrase):
+        raise ValueError('Bad pass phrase.')
+    db_nm = dbc.setup_connection(SFA_DB)
+    ret = dbc.del_one(db_nm, BIB_COLLECT, {TITLE: title})
+    clear_cache()
+    return ret
 
 
 def main():
-    print(search_by_authors_title_keywords('Fintor', 'wrong val', ''))
+    print(search_by_authors_keywords_title('Fintor', 'wrong val', ''))
 
 
 if __name__ == '__main__':

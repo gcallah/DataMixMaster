@@ -3,7 +3,7 @@ Glossary endpoints.
 """
 from http import HTTPStatus
 
-# from flask import request
+from flask import request
 
 from flask_restx import Namespace, Resource
 
@@ -11,7 +11,7 @@ from api_server.consts import (
     BIBLIO, FORM, FIELDS, MAP,
 )
 
-# import common.api_common as acmn
+import common.api_common as acmn
 
 import bibliography.fields as flds
 import bibliography.form as form
@@ -59,23 +59,21 @@ class BibliographyMap(Resource):
     Returns all bibliography entries in a dictionary
     """
     @api.response(HTTPStatus.OK, 'Success')
+    @api.response(HTTPStatus.NOT_FOUND, 'Not Found')
     @api.doc(params=form.get_form_descr())
     def get(self):
-        """
         args = acmn.get_args_from_req(request)
         authors = args.get(flds.AUTHORS)
         keywords = args.get(flds.KEYWORDS)
         title = args.get(flds.TITLE)
         data = {}
-        if term:
-            data = gqry.search_by_term(term)
-        elif acro:
-            data = gqry.search_by_acronym(acro)
+        if authors or keywords or title:
+            data = qry.search_by_authors_keywords_title(authors,
+                                                        keywords,
+                                                        title)
         else:
-            data = gqry.fetch_dict()
-        """
-        data = qry.fetch_dict()
-        return {BIBLIO_MAP: data}
+            data = qry.fetch_dict()
+        return {BIBLIO_MAP: qry.format_for_disp(data)}
 
 
 """
