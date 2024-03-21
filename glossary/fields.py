@@ -3,7 +3,6 @@ from backendcore.data.form_filler import (
 )
 import backendcore.data.fields as cflds
 from backendcore.data.fields import (
-    FLD_TYPE,
     IS_KEY_FLD,
     MARKDOWN,
     MORE_INFO,
@@ -29,7 +28,7 @@ GLOSSARY_FIELDS = {
     },
     DEFINITION: {
         DISP_NAME: 'Definition',
-        FLD_TYPE: MARKDOWN,
+        MARKDOWN: 1,
     },
     SOURCE: {
         DISP_NAME: 'Source',

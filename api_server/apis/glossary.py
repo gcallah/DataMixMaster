@@ -18,6 +18,7 @@ from api_server.consts import (
     MAP,
     MESSAGE,
     PASS_PHRASE,
+    RETRIEVE,
 )
 
 import common.api_common as acmn
@@ -141,3 +142,18 @@ class DeleteGlossaryEntry(Resource):
         if ret.deleted_count == 0:
             raise wz.NotFound(f'Term not found: {term}')
         return {MESSAGE: 'Glossary entry deleted!'}
+
+
+@api.route(f'/{RETRIEVE}/<term>')
+class GlossaryRetrieve(Resource):
+    """
+    Get a single glossary entry.
+    """
+    @api.response(HTTPStatus.OK, 'Success')
+    @api.response(HTTPStatus.NOT_FOUND, 'Data not found')
+    def get(self, term):
+        entry = gqry.fetch_by_key(term)
+        if entry:
+            return entry
+        else:
+            raise wz.NotFound(f'No glossary entry with {term=}')
