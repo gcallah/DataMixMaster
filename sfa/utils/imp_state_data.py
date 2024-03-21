@@ -9,10 +9,10 @@ from backendcore.data.fields import YEAR
 import geo_data.state_query as sqry
 from geo_data.state_yearly_query import (
     STATE_YR_COLLECT,
-    STATE_DB,
+    STATE_YR_DB,
 )
 
-DATA_LOC = 'raw_data'
+DATA_LOC = '../raw_data'
 EXT = 'csv'
 FIRST_YR_COL = 1
 BAD_YR_PART = 'Q4_'
@@ -22,7 +22,7 @@ DATA_COL = 2
 HDR_ROW = 0
 
 
-db_nm = dbc.setup_connection(STATE_DB)
+db_nm = dbc.setup_connection(STATE_YR_DB)
 
 
 def extract_data(file_nm, col_hrd_line):
