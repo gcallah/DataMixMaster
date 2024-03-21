@@ -231,6 +231,31 @@ def test_glossary_map(mock_fetch_dict):
     assert isinstance(resp.json[ep.GLOSSARY_MAP], dict)
 
 
+obj3= type('', (), {})()
+obj3.modified_count = 1
+@patch("glossary.query.edit", autospec=True, return_value=obj3)
+def test_del_glossary_edit(mock_edit_entry):
+    """
+    Can we successfull edit an entry?
+    """
+    TEST_JSON = {ep.PASSWORD: 'Come on, Beanie!', DEFINITION: 'New def'}
+    resp = TEST_CLIENT.put(f'{ep.GLOSSARY_EDIT_W_NS}/FAKE_TERM', json=TEST_JSON)
+    assert resp.status_code == OK
+
+
+obj4= type('', (), {})()
+obj4.modified_count = 0
+@patch("glossary.query.edit", autospec=True, return_value=obj4)
+def test_del_glossary_bad_edit(mock_edit_entry):
+    """
+    Does trying to edit a non existant glossary entry return a not found
+    error?
+    """
+    TEST_JSON = {ep.PASSWORD: 'Come on, Beanie!', DEFINITION: 'New def'}
+    resp = TEST_CLIENT.put(f'{ep.GLOSSARY_EDIT_W_NS}/FAKE_TERM', json=TEST_JSON)
+    assert resp.status_code == NOT_FOUND
+
+
 def test_census_tract_fields():
     resp = TEST_CLIENT.get(f'{ep.CENSUS_TRACT_FIELDS_W_NS}')
     assert resp.status_code == OK
