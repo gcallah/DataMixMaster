@@ -112,6 +112,14 @@ def test_search_by_term_diff_case(temp_entry):
     assert len(entries) == 1
 
 
+def test_edit_entry(temp_entry):
+    NEW_DEF = 'A new definition'
+    update_dict = {qry.DEFINITION: NEW_DEF}
+    assert qry.search_by_term(TEST_TERM)[TEST_TERM][qry.DEFINITION] != NEW_DEF
+    qry.edit(TEST_TERM, update_dict, qry.TEST_GOOD_PHRASE)
+    assert qry.search_by_term(TEST_TERM)[TEST_TERM][qry.DEFINITION] == NEW_DEF
+
+
 def test_search_by_term_not_there():
     """
     Return should be empty dict.

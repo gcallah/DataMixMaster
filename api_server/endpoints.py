@@ -37,6 +37,7 @@ from api_server.consts import (  # noqa F401
     DELETE,
     DMM_DATA,
     DSRCS,
+    EDIT,
     ENDPOINTS,
     ENUMS,
     FIELDS,
@@ -289,6 +290,7 @@ GLOSSARY_MAP_W_NS = f'/{GLOSSARY}/{MAP}'
 GLOSSARY_ADD_FORM_W_NS = f'/{GLOSSARY}/{CREATE}/{FORM}'
 GLOSSARY_ADD_W_NS = f'/{GLOSSARY}/{CREATE}'
 GLOSSARY_DELETE_W_NS = f'/{GLOSSARY}/{DELETE}'
+GLOSSARY_EDIT_W_NS = f'/{GLOSSARY}/{EDIT}'
 
 # Bibliography
 BIBLIO_FORM_W_NS = f'/{BIBLIO}/{FORM}'
@@ -332,6 +334,7 @@ ENDPOINTS_MAP = {
     'AddGlossaryEntry': GLOSSARY_ADD_W_NS,
     'DeleteGlossaryEntry': GLOSSARY_DELETE_W_NS,
     'GlossaryAddForm': GLOSSARY_ADD_FORM_W_NS,
+    'EditGlossaryentry': GLOSSARY_EDIT_W_NS,
     'GlossaryFields': GLOSSARY_FIELDS_W_NS,
     'GlossaryForm': GLOSSARY_FORM_W_NS,
     'GlossaryQuery': GLOSSARY_MAP_W_NS,

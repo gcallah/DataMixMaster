@@ -12,6 +12,7 @@ import werkzeug.exceptions as wz
 from api_server.consts import (
     CREATE,
     DELETE,
+    EDIT,
     FIELDS,
     FORM,
     GLOSSARY,
@@ -157,3 +158,31 @@ class GlossaryRetrieve(Resource):
             return entry
         else:
             raise wz.NotFound(f'No glossary entry with {term=}')
+
+
+EDIT_GLSRY_FLDS = api.model('EditGlossaryEntry', {
+    TERM: fields.String,
+    ACRONYM: fields.String,
+    DEFINITION: fields.String,
+    gflds.SOURCE: fields.String,
+    gflds.MORE_INFO: fields.String,
+    PASS_PHRASE: fields.String,
+})
+
+
+@api.route(f'/{EDIT}/<term>')
+class GlossaryEdit(Resource):
+    """
+    Edit a single glossary entry.
+    """
+    @api.response(HTTPStatus.OK, 'Success')
+    @api.response(HTTPStatus.NOT_FOUND, 'Entry not found')
+    @api.response(HTTPStatus.NOT_ACCEPTABLE, 'Not acceptable')
+    @api.expect(EDIT_GLSRY_FLDS)
+    def put(self, term):
+        jdata = request.json
+        pass_phrase = jdata.pop(PASS_PHRASE, None)
+        ret = gqry.edit(term, jdata, pass_phrase)
+        if ret.modified_count == 0:
+            raise wz.NotFound(f'Term not found: {term}')
+        return {MESSAGE: 'Glossary entry edited!'}
