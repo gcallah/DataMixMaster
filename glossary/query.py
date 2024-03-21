@@ -101,6 +101,20 @@ def delete(term, pass_phrase):
     return ret
 
 
+def edit(term_to_edit, update_dict, pass_phrase):
+    if not is_valid_phrase(pass_phrase):
+        raise ValueError('Bad pass phrase.')
+    if not term_to_edit:
+        raise ValueError('No term provided.')
+    db_nm = dbc.setup_connection(SFA_DB)
+    ret = dbc.update_doc(db_nm,
+                         GLOSS_COLLECT,
+                         {TERM: term_to_edit},
+                         update_dict)
+    clear_cache()
+    return ret
+
+
 def search_by_acronym(acronym):
     return qry.regex_search(ACRONYM, acronym, fetch_dict())
 
