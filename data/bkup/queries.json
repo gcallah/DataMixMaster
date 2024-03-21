@@ -1643,3 +1643,5 @@
 {"_id":{"$oid":"65f5219f552605ba8008420b"},"query":{"api_ids":"AFG.MS.MIL.TOTL.TF.ZS","freq":"1Y","missing-data":"REMOVE"},"date":"2024-03-16"}
 {"_id":{"$oid":"65f78a30f5fd325f82ef7cd1"},"query":{"api_ids":"162"},"date":"2024-03-18"}
 {"_id":{"$oid":"65f86b3a7dbe508961be96c2"},"query":{"api_ids":"US_YRLY_CC_DBT_AK","freq":"1Y","missing-data":"REMOVE"},"date":"2024-03-18"}
+{"_id":{"$oid":"65fb0d45a09706959fff0590"},"query":{"api_ids":"AFG.NY.ADJ.DMIN.GN.ZS,AFG.EG.ELC.ACCS.ZS","freq":"1Y","missing-data":"REMOVE"},"date":"2024-03-20"}
+{"_id":{"$oid":"65fb18c035810ec24310c5a0"},"query":{"api_ids":"DRSFRMACBS,A008RL1Q225SBEA,A009RL1Q225SBEA,A011RL1Q225SBEA,TLNRESCONS,PBNRESCONS,PBRESCONS","freq":"1Q","missing-data":"REMOVE"},"date":"2024-03-20"}
