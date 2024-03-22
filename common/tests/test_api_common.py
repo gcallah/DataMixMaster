@@ -7,6 +7,10 @@ import pytest
 import common.api_common as acmn
 
 
+def test_make_md_link():
+    assert acmn.make_md_link('text', 'url') == '[text](url)'
+
+
 def test_get_args_from_str():
     args = acmn.get_args_from_str('arg1=val1&arg2=val2')
     assert args['arg1'] == 'val1'

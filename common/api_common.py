@@ -9,6 +9,10 @@ KEY = 0
 VAL = 1
 
 
+def make_md_link(text: str, url: str):
+    return f'[{text}]({url})'
+
+
 def list_from_sep_args(args, sep=','):
     """
     Return a list from some (comma?) separated args.
