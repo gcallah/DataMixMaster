@@ -25,7 +25,12 @@ from api_server.consts import (
 import common.api_common as acmn
 
 import glossary.fields as gflds
-from glossary.fields import (ACRONYM, TERM, DEFINITION)
+from glossary.fields import (
+    ACRONYM,
+    DEFINITION,
+    MORE_INFO,
+    TERM,
+)
 import glossary.form as gform
 import glossary.query as gqry
 
@@ -74,6 +79,13 @@ class GlossaryMap(Resource):
             data = gqry.search_by_acronym(acro)
         else:
             data = gqry.fetch_dict()
+        for entry in data.values():
+            more = entry.get(MORE_INFO, None)
+            if more:
+                print(f'{entry[MORE_INFO]=}')
+                entry[MORE_INFO] = acmn.make_md_link(gflds.MORE_INFO_DISP_NM,
+                                                     entry[MORE_INFO])
+                print(f'{entry[MORE_INFO]=}')
         return {GLOSSARY_MAP: data}
 
 
@@ -82,7 +94,7 @@ NEW_GLSRY_FLDS = api.model('AddNewGlossaryEntry', {
     ACRONYM: fields.String,
     DEFINITION: fields.String,
     gflds.SOURCE: fields.String,
-    gflds.MORE_INFO: fields.String,
+    MORE_INFO: fields.String,
     PASS_PHRASE: fields.String,
 })
 
