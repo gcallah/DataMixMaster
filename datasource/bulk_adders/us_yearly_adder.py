@@ -5,7 +5,7 @@ from common.api_consts import (
     COLS, DROP, RENAME, DOMAIN, CREATOR, DESCR, DATA_PATH, COL_HDR_PATH,
     ACTIVE, CAT_CODE, START_DATE, STYPE, COUNTRY, API_SUBSET, URL, PK_NM,
     CREATE_DATE, KEY_TYPE, DTYPE, CITE, UNITS, LEGACY, API_ID, API_NM,
-    SOURCE,
+    SOURCE, STATE_CODE,
 )
 from data.domain import (CUMULATIVE, PERCENT)
 from datasource.sources.dmm_source import (
@@ -13,7 +13,7 @@ from datasource.sources.dmm_source import (
 )
 import backendcore.data.db_connect as dbc
 import geo_data.state_query as stq
-from geo_data.state_fields import (STATE_NM, STATE_CODE)
+from geo_data.state_fields import (STATE_NM)
 
 NAME = 'name'
 CODE = 'code'
