@@ -3,7 +3,7 @@ from copy import deepcopy
 import api_data.api_query as apis
 import common.api_consts as capi
 from common.api_consts import (
-    DATA_COL, DROP, RENAME, DOMAIN, CREATOR, DESCR, DATA_PATH, COL_HDR_PATH,
+    DATA_COL, DOMAIN, CREATOR, DESCR, DATA_PATH, COL_HDR_PATH,
     ACTIVE, CAT_CODE, START_DATE, STYPE, COUNTRY, API_SUBSET, URL, PK_NM,
     CREATE_DATE, KEY_TYPE, DTYPE, CITE, UNITS, LEGACY, API_ID, API_NM,
     SOURCE,
@@ -83,12 +83,12 @@ def add_datasource():
             source[API_ID] = api_id
             source[capi.STATE_CODE] = st_cd
             source[API_NM] = api_nm
-            source[DATA_COL] =fld
+            source[DATA_COL] = fld
             source[URL] = DEBT_URL + st_cd
             source[DOMAIN] = CUMULATIVE
             source[UNITS] = '$ per household'
-            ret = dbc.insert_doc(db_nm=dbc.API_DB, collect_nm=apis.API_COLLECT,
-                                 doc=source, with_date=False)
+            dbc.insert_doc(db_nm=dbc.API_DB, collect_nm=apis.API_COLLECT,
+                           doc=source, with_date=False)
         for fld in DELIQ_COLS_DICT:
             api_nm = st_nm + ": " + DELIQ_COLS_DICT.get(fld).get(NAME)
             api_id = "US_" + DELIQ_COLS_DICT.get(fld).get(CODE) + "_" + st_cd
