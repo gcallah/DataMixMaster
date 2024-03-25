@@ -1,19 +1,33 @@
 """
-Glossary endpoints.
+Bibliography endpoints.
 """
 from http import HTTPStatus
 
 from flask import request
 
-from flask_restx import Namespace, Resource
+from flask_restx import fields, Namespace, Resource
+
+import werkzeug.exceptions as wz
 
 from api_server.consts import (
-    BIBLIO, FORM, FIELDS, MAP,
+    BIBLIO,
+    CREATE,
+    DELETE,
+    FORM,
+    FIELDS,
+    MESSAGE,
+    PASS_PHRASE,
+    MAP,
 )
 
 import common.api_common as acmn
 
 import bibliography.fields as flds
+from bibliography.fields import (
+    AUTHORS,
+    KEYWORDS,
+    TITLE,
+)
 import bibliography.form as form
 import bibliography.query as qry
 
@@ -63,9 +77,9 @@ class BibliographyMap(Resource):
     @api.doc(params=form.get_form_descr())
     def get(self):
         args = acmn.get_args_from_req(request)
-        authors = args.get(flds.AUTHORS)
-        keywords = args.get(flds.KEYWORDS)
-        title = args.get(flds.TITLE)
+        authors = args.get(AUTHORS)
+        keywords = args.get(KEYWORDS)
+        title = args.get(TITLE)
         data = {}
         if authors or keywords or title:
             data = qry.search_by_authors_keywords_title(authors,
@@ -76,11 +90,88 @@ class BibliographyMap(Resource):
         return {BIBLIO_MAP: qry.format_for_disp(data)}
 
 
-"""
-@api.route(f'/{ADD}')
-class BibliographyAdd(Resource):
-    Adds a single bibliographical entry
+NEW_BIBLIO_FLDS = api.model('AddBiblioEntry', {
+    flds.MONGO_ID: fields.String,
+    TITLE: fields.String,
+    flds.PUB_TYPE: fields.String,
+    flds.PUBLISHER: fields.String,
+    flds.SUBJECT: fields.String,
+    flds.JOURNAL: fields.String,
+    flds.PUB_DATE: fields.String,
+    flds.VOLUME: fields.String,
+    flds.ISSUE: fields.String,
+    flds.EDITION: fields.String,
+    flds.MEDIUM: fields.String,
+    AUTHORS: fields.String,
+    flds.EDITORS: fields.String,
+    flds.TRANSLATORS: fields.String,
+    flds.REVIEWEES: fields.String,
+    KEYWORDS: fields.String,
+    flds.CITY: fields.String,
+    flds.ISBN: fields.String,
+    flds.LANGUAGE: fields.String,
+    flds.ABSTRACT: fields.String,
+    flds.DOI: fields.String,
+    flds.BIBLIO_URL: fields.String,
+    PASS_PHRASE: fields.String,
+})
+
+
+BIBLIO_ADD_FORM = 'Bibliography Add Form'
+
+
+@api.route(f'/{CREATE}/{FORM}')
+class AddNewBibliographyForm(Resource):
+    """
+    Form to add a new entry to the Bibliography.
+    """
     def get(self):
-        Adds a single bibliographical entry
-        return {BIBLIO_MAP: {'entry 1': 'temp'}}
-"""
+        return {BIBLIO_ADD_FORM: form.get_create_form()}
+
+
+@api.route(f'/{CREATE}')
+class AddNewBibliographyEntry(Resource):
+    """
+    Add a new entry to the bibliography.
+    """
+    @api.response(HTTPStatus.OK, 'Success')
+    @api.response(HTTPStatus.NOT_ACCEPTABLE, 'Not acceptable')
+    @api.expect(NEW_BIBLIO_FLDS)
+    def put(self):
+        """
+        Add a new biblio entry.
+        Should be idempotent!
+        """
+        jdata = request.json
+        pass_phrase = jdata.pop(PASS_PHRASE, None)
+        try:
+            qry.add(jdata, pass_phrase)
+        except Exception as err:
+            print(err)
+            raise wz.NotAcceptable(f'Bibliography entry initialization error: '
+                                   f'{err=}')
+        return {MESSAGE: 'Bibliography entry added!'}
+
+
+DEL_BIBLIO_FLDS = api.model('DeleteBibliographyEntry', {
+    PASS_PHRASE: fields.String,
+})
+
+
+@api.route(f'/{DELETE}/<title>')
+class DeleteBibliographyEntry(Resource):
+    """
+    Deletes an existing entry in the bibliography.
+    Requires an exact title match.
+    """
+    @api.response(HTTPStatus.OK, 'Success')
+    @api.response(HTTPStatus.NOT_FOUND, 'Entry not found')
+    @api.response(HTTPStatus.NOT_ACCEPTABLE, 'Not acceptable')
+    @api.expect(DEL_BIBLIO_FLDS)
+    def delete(self, title):
+        jdata = request.json
+        pass_phrase = jdata.pop(PASS_PHRASE, None)
+        ret = qry.delete_by_title(title, pass_phrase)
+        if ret.deleted_count == 0:
+            raise wz.NotFound(f'Title not found: {title}')
+        return {MESSAGE: 'Bibliography entry deleted!'}

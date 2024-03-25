@@ -43,6 +43,12 @@ from report.data_set import TEST_DS1, TEST_DS1_FREQ
 from report.rpt_form import API_IDS
 import user_auth as ua
 
+from api_server.apis.bibliography import (
+    AUTHORS,
+    TITLE,
+    KEYWORDS,
+)
+import bibliography.query as bqry
 import api_server.endpoints as ep
 from api_server.consts import (
     ACCESS_TOKEN,
@@ -1152,3 +1158,51 @@ def test_bibliography_map(mock_fetch_dict):
     resp = TEST_CLIENT.get(f'{ep.BIBLIO_MAP_W_NS}')
     assert resp.status_code == OK
     assert isinstance(resp.json[ep.BIBLIO_MAP], dict)
+
+
+def test_bibliography_add_form():
+    resp = TEST_CLIENT.get(f'{ep.BIBLIO_ADD_FORM_W_NS}')
+    assert resp.status_code == OK
+
+
+bibobj = type('', (), {})()
+bibobj.deleted_count = 1
+@patch("bibliography.query.delete_by_title", autospec=True, return_value=bibobj)
+def test_del_bibliography_entry(mock_del_entry):
+    """
+    Can we successfully delete a bibliography entry?
+    """
+    TEST_JSON = {ep.PASSWORD: 'fake pswd', TITLE: 'fake title'}
+    resp = TEST_CLIENT.delete(f'{ep.BIBLIO_DELETE_W_NS}/fake%20term', json=TEST_JSON)
+    assert resp.status_code == OK
+
+
+bibobj2 = type('', (), {})()
+bibobj2.deleted_count = 0
+@patch("bibliography.query.delete_by_title", autospec=True, return_value=bibobj2)
+def test_del_bibliography_bad_entry(mock_del_entry):
+    """
+    Does trying to delete a non existant glossary entry return a not found
+    error?
+    """
+    TEST_JSON = {ep.PASSWORD: 'fake pswd', TITLE: 'fake title'}
+    resp = TEST_CLIENT.delete(f'{ep.BIBLIO_DELETE_W_NS}/fake%20title', json=TEST_JSON)
+    assert resp.status_code == NOT_FOUND
+
+
+TEST_TITLE = "Test title"
+TEST_BIBLIO_ENTRY = {
+    TITLE: TEST_TITLE,
+    AUTHORS: "Fake author",
+    KEYWORDS: "Test,Keywords,",
+}
+
+
+@patch('bibliography.query.is_valid_phrase', return_value=True)
+@patch('bibliography.query.is_valid_phrase', return_value=True)
+def test_add_bibliography(mock_phrase_ok, mock_phrase_ok2):
+    """
+    """
+    resp = TEST_CLIENT.put(f'{ep.BIBLIO_ADD_W_NS}', json=TEST_BIBLIO_ENTRY)
+    assert resp.status_code == OK
+    bqry.delete_by_title(TEST_TITLE, "fake password")
