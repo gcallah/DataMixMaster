@@ -3,35 +3,203 @@ This module provides the glossary query form
 """
 
 import backendcore.data.form_filler as ff
+from backendcore.data.form_filler import (
+    FLD_NM,
+    OPT,
+    PARAM_TYPE,
+    QUERY_STR,
+    QSTN
+)
+
+from api_server.consts import (
+    PASS_PHRASE
+)
 
 from bibliography.fields import (
-    AUTHORS, TITLE, KEYWORDS,
+    AUTHORS,
+    ABSTRACT,
+    BIBLIO_URL,
+    CITY,
+    DOI,
+    EDITION,
+    EDITORS,
+    ISBN,
+    ISSUE,
+    JOURNAL,
+    KEYWORDS,
+    LANGUAGE,
+    MEDIUM,
+    PUBLISHER,
+    PUB_DATE,
+    PUB_TYPE,
+    REVIEWEES,
+    SUBJECT,
+    TITLE,
+    TRANSLATORS,
+    VOLUME,
 )
 
 BIBLIO_FORM_FLDS = [
     {
-        ff.FLD_NM: AUTHORS,
-        ff.QSTN: 'Authors:',
+        FLD_NM: AUTHORS,
+        QSTN: 'Authors:',
         ff.PARAM_TYPE: ff.QUERY_STR,
-        ff.OPT: True,
+        OPT: True,
     },
     {
-        ff.FLD_NM: TITLE,
-        ff.QSTN: 'Title:',
+        FLD_NM: TITLE,
+        QSTN: 'Title:',
         ff.PARAM_TYPE: ff.QUERY_STR,
-        ff.OPT: True,
+        OPT: True,
     },
     {
-        ff.FLD_NM: KEYWORDS,
-        ff.QSTN: 'Keywords:',
+        FLD_NM: KEYWORDS,
+        QSTN: 'Keywords:',
         ff.PARAM_TYPE: ff.QUERY_STR,
-        ff.OPT: True,
+        OPT: True,
     }
+]
+
+
+BIBLIO_CREATE_FORM_FLDS = [
+    {
+        FLD_NM: AUTHORS,
+        QSTN: 'Authors:',
+        PARAM_TYPE: QUERY_STR,
+    },
+    {
+        FLD_NM: TITLE,
+        QSTN: 'Title:',
+        PARAM_TYPE: QUERY_STR,
+    },
+    {
+        FLD_NM: KEYWORDS,
+        QSTN: 'Keywords:',
+        PARAM_TYPE: QUERY_STR,
+    },
+    {
+        FLD_NM: PUB_TYPE,
+        QSTN: 'Publication type:',
+        OPT: True,
+        PARAM_TYPE: QUERY_STR,
+    },
+    {
+        FLD_NM: PUBLISHER,
+        QSTN: 'Publisher:',
+        OPT: True,
+        PARAM_TYPE: QUERY_STR,
+    },
+    {
+        FLD_NM: SUBJECT,
+        QSTN: 'Subject:',
+        OPT: True,
+        PARAM_TYPE: QUERY_STR,
+    },
+    {
+        FLD_NM: JOURNAL,
+        QSTN: 'Journal:',
+        OPT: True,
+        PARAM_TYPE: QUERY_STR,
+    },
+    {
+        FLD_NM: PUB_DATE,
+        QSTN: 'Publication date:',
+        PARAM_TYPE: ff.DATE,
+        OPT: True,
+    },
+    {
+        FLD_NM: VOLUME,
+        QSTN: 'Volume:',
+        OPT: True,
+        PARAM_TYPE: QUERY_STR,
+    },
+    {
+        FLD_NM: ISSUE,
+        QSTN: 'Issue:',
+        OPT: True,
+        PARAM_TYPE: QUERY_STR,
+    },
+    {
+        FLD_NM: EDITION,
+        QSTN: 'Edition:',
+        OPT: True,
+        PARAM_TYPE: QUERY_STR,
+    },
+    {
+        FLD_NM: MEDIUM,
+        QSTN: 'Medium:',
+        OPT: True,
+        PARAM_TYPE: QUERY_STR,
+    },
+    {
+        FLD_NM: EDITORS,
+        QSTN: 'Editors:',
+        OPT: True,
+        PARAM_TYPE: QUERY_STR,
+    },
+    {
+        FLD_NM: TRANSLATORS,
+        QSTN: 'Translators:',
+        OPT: True,
+        PARAM_TYPE: QUERY_STR,
+    },
+    {
+        FLD_NM: REVIEWEES,
+        QSTN: 'Reviewees:',
+        OPT: True,
+        PARAM_TYPE: QUERY_STR,
+    },
+    {
+        FLD_NM: CITY,
+        QSTN: 'City:',
+        OPT: True,
+        PARAM_TYPE: QUERY_STR,
+    },
+    {
+        FLD_NM: ISBN,
+        QSTN: 'International Standard Book Number (ISBN):',
+        OPT: True,
+        PARAM_TYPE: QUERY_STR,
+    },
+    {
+        FLD_NM: LANGUAGE,
+        QSTN: 'Language:',
+        OPT: True,
+        PARAM_TYPE: QUERY_STR,
+    },
+    {
+        FLD_NM: ABSTRACT,
+        QSTN: 'Abstract:',
+        OPT: True,
+        PARAM_TYPE: QUERY_STR,
+    },
+    {
+        FLD_NM: DOI,
+        QSTN: 'Digital Object Identifier (DOI):',
+        OPT: True,
+        PARAM_TYPE: QUERY_STR,
+    },
+    {
+        FLD_NM: BIBLIO_URL,
+        QSTN: 'Url:',
+        OPT: True,
+        PARAM_TYPE: QUERY_STR,
+    },
+    {
+        FLD_NM: PASS_PHRASE,
+        QSTN: 'Enter your pass phrase:',
+        ff.INPUT_TYPE: ff.PASSWORD,
+        PARAM_TYPE: QUERY_STR,
+    },
 ]
 
 
 def get_form() -> list:
     return BIBLIO_FORM_FLDS
+
+
+def get_create_form() -> list:
+    return BIBLIO_CREATE_FORM_FLDS
 
 
 def get_form_descr():

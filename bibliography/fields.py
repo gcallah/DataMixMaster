@@ -98,7 +98,6 @@ BIBLIO_FIELDS = {
         DISP_NAME: 'Authors',
         DESCR: "The publication's authors, in a comma seperated list without "
                "spaces",
-        OPT: True,
     },
     EDITORS: {
         DISP_NAME: 'Editors',
@@ -125,7 +124,6 @@ BIBLIO_FIELDS = {
         DISP_NAME: "Keywords",
         DESCR: "The publication's keywords in a comma seperated list without "
                "spaces",
-        OPT: True,
     },
     CITY: {
         DISP_NAME: 'City',

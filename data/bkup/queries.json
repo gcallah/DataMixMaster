@@ -1655,3 +1655,10 @@
 {"_id":{"$oid":"65fd8c269b9a5831b4e12d93"},"query":{"freq":"1D","missing-data":"REMOVE"},"date":"2024-03-22"}
 {"_id":{"$oid":"65fd8c2d9b9a5831b4e12d94"},"query":{"freq":"1D","missing-data":"REMOVE"},"date":"2024-03-22"}
 {"_id":{"$oid":"65fd8c2f9b9a5831b4e12d95"},"query":{"freq":"1D","missing-data":"REMOVE"},"date":"2024-03-22"}
+{"_id":{"$oid":"65fd981e9b9a5831b4e12d96"},"query":{"api_ids":"US_YRLY_CC_DBT_FL,US_YRLY_CC_DELIQ_FL,US_YRLY_AUTO_DBT_FL,US_YRLY_AUTO_DELIQ_FL,US_YRLY_STDNT_DBT_FL,US_YRLY_STDNT_DELIQ_FL","freq":"1Y","missing-data":"REMOVE"},"date":"2024-03-22"}
+{"_id":{"$oid":"65fd9a17f174f20731e12d92"},"query":{"api_ids":"US_YRLY_CC_DBT_FL,US_YRLY_CC_DELIQ_FL","freq":"1Y","missing-data":"REMOVE"},"date":"2024-03-22"}
+{"_id":{"$oid":"65fd9e2a9b9a5831b4e12d97"},"query":{"api_ids":"US_YRLY_CC_DELIQ_FL","freq":"1Y","missing-data":"REMOVE"},"date":"2024-03-22"}
+{"_id":{"$oid":"65fe4d0a3574e66d74f6ce89"},"query":{"api_ids":"US_YRLY_CC_DBT_AK","freq":"1Y","missing-data":"REMOVE"},"date":"2024-03-23"}
+{"_id":{"$oid":"65fe4d33026917f7faf6ce89"},"query":{},"date":"2024-03-23"}
+{"_id":{"$oid":"65fe5148e199fa346eaabe9f"},"query":{"api_ids":"US_YRLY_CC_DBT_AR","freq":"1Y","missing-data":"REMOVE"},"date":"2024-03-23"}
+{"_id":{"$oid":"65fe63c12d4a21c85faabe9f"},"query":{"api_ids":"MEHOINUSALA646N,ALPCPI,ALOTOT","freq":"1Y","missing-data":"REMOVE"},"date":"2024-03-23"}
