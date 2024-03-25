@@ -26,6 +26,7 @@ all_tests: FORCE
 	cd $(HMDA_DIR); make tests
 	cd $(LIB_DIR); make tests
 	cd $(REPORT_DIR); make tests
+	cd $(SECURITY_DIR); make tests
 	cd $(SUBSCRIPTION_DIR); make tests
 	cd $(USER_AUTH_DIR); make tests
 
