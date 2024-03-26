@@ -8,7 +8,12 @@ sec_manager = {}
 
 
 class SecProtocol(object):
-    pass
+    def __init__(self, name, create=None, read=None, update=None, delete=None):
+        self.name = name
+        self.create = create
+        self.read = read
+        self.update = update
+        self.delete = delete
 
 
 def get(name: str):
@@ -26,3 +31,5 @@ def add(name, protocol):
 def delete(name):
     if name in sec_manager:
         del sec_manager[name]
+    else:
+        raise ValueError(f'Attempt to delete non-existent protocol: {name=}')

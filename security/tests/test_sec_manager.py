@@ -5,7 +5,7 @@ import pytest
 import security.sec_manager as sm
 
 TEST_PROTOCOL_NM = 'Test-Protocol'
-TEST_PROTOCOL = sm.SecProtocol()
+TEST_PROTOCOL = sm.SecProtocol(TEST_PROTOCOL_NM)
 
 
 def add_protocol():
@@ -46,3 +46,8 @@ def test_add_duplicate(temp_protocol):
 def test_delete(new_protocol):
     sm.delete(TEST_PROTOCOL_NM)
     assert sm.get(TEST_PROTOCOL_NM) is None
+
+
+def test_delete_missing():
+    with pytest.raises(ValueError):
+        sm.delete('Will not find this protocol!')
