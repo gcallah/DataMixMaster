@@ -5,7 +5,7 @@ import pytest
 import security.sec_manager as sm
 
 TEST_PROTOCOL_NM = 'Test-Protocol'
-TEST_PROTOCOL = {}  # TBD!
+TEST_PROTOCOL = sm.SecProtocol()
 
 
 def add_protocol():
