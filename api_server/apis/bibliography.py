@@ -91,7 +91,6 @@ class BibliographyMap(Resource):
 
 
 NEW_BIBLIO_FLDS = api.model('AddBiblioEntry', {
-    flds.MONGO_ID: fields.String,
     TITLE: fields.String,
     flds.PUB_TYPE: fields.String,
     flds.PUBLISHER: fields.String,
@@ -158,20 +157,20 @@ DEL_BIBLIO_FLDS = api.model('DeleteBibliographyEntry', {
 })
 
 
-@api.route(f'/{DELETE}/<title>')
+@api.route(f'/{DELETE}/<id>')
 class DeleteBibliographyEntry(Resource):
     """
     Deletes an existing entry in the bibliography.
-    Requires an exact title match.
+    Requires an exact mongo id match.
     """
     @api.response(HTTPStatus.OK, 'Success')
     @api.response(HTTPStatus.NOT_FOUND, 'Entry not found')
     @api.response(HTTPStatus.NOT_ACCEPTABLE, 'Not acceptable')
     @api.expect(DEL_BIBLIO_FLDS)
-    def delete(self, title):
+    def delete(self, id):
         jdata = request.json
         pass_phrase = jdata.pop(PASS_PHRASE, None)
-        ret = qry.delete_by_title(title, pass_phrase)
+        ret = qry.delete(id, pass_phrase)
         if ret.deleted_count == 0:
-            raise wz.NotFound(f'Title not found: {title}')
+            raise wz.NotFound(f'ID not found: {id}')
         return {MESSAGE: 'Bibliography entry deleted!'}
