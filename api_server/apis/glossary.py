@@ -194,7 +194,8 @@ class GlossaryEdit(Resource):
     def put(self, term):
         jdata = request.json
         pass_phrase = jdata.pop(PASS_PHRASE, None)
-        ret = gqry.edit(term, jdata, pass_phrase)
-        if ret.modified_count == 0:
-            raise wz.NotFound(f'Term not found: {term}')
+        try:
+            gqry.edit(term, jdata, pass_phrase)
+        except ValueError as e:
+            raise wz.NotAcceptable(f'Error editing term: {e}')
         return {MESSAGE: 'Glossary entry edited!'}
