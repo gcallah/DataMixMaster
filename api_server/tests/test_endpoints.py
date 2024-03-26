@@ -1167,26 +1167,26 @@ def test_bibliography_add_form():
 
 bibobj = type('', (), {})()
 bibobj.deleted_count = 1
-@patch("bibliography.query.delete_by_title", autospec=True, return_value=bibobj)
+@patch("bibliography.query.delete", autospec=True, return_value=bibobj)
 def test_del_bibliography_entry(mock_del_entry):
     """
     Can we successfully delete a bibliography entry?
     """
-    TEST_JSON = {ep.PASSWORD: 'fake pswd', TITLE: 'fake title'}
-    resp = TEST_CLIENT.delete(f'{ep.BIBLIO_DELETE_W_NS}/fake%20term', json=TEST_JSON)
+    TEST_JSON = {ep.PASSWORD: 'fake pswd', bqry.MONGO_ID: 'fake ID'}
+    resp = TEST_CLIENT.delete(f'{ep.BIBLIO_DELETE_W_NS}/fake%20ID', json=TEST_JSON)
     assert resp.status_code == OK
 
 
 bibobj2 = type('', (), {})()
 bibobj2.deleted_count = 0
-@patch("bibliography.query.delete_by_title", autospec=True, return_value=bibobj2)
+@patch("bibliography.query.delete", autospec=True, return_value=bibobj2)
 def test_del_bibliography_bad_entry(mock_del_entry):
     """
     Does trying to delete a non existant glossary entry return a not found
     error?
     """
-    TEST_JSON = {ep.PASSWORD: 'fake pswd', TITLE: 'fake title'}
-    resp = TEST_CLIENT.delete(f'{ep.BIBLIO_DELETE_W_NS}/fake%20title', json=TEST_JSON)
+    TEST_JSON = {ep.PASSWORD: 'fake pswd', bqry.MONGO_ID: 'fake ID'}
+    resp = TEST_CLIENT.delete(f'{ep.BIBLIO_DELETE_W_NS}/fake%20ID', json=TEST_JSON)
     assert resp.status_code == NOT_FOUND
 
 
