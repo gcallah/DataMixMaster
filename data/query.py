@@ -9,7 +9,7 @@ import backendcore.data.db_connect as dbc
 from common.constants import (
     CODE,
     NAME,
-    SUCCESS,
+    # SUCCESS,
 )
 
 
@@ -33,6 +33,16 @@ def list_to_dict(key, recs: list, del_key=False) -> dict:
         if del_key:
             del rec[key]
     return new_dict
+
+
+def add(db_nm: str, collect_nm: str, rec: dict):
+    db_nm = dbc.setup_connection(db_nm)
+    return dbc.insert_doc(db_nm, collect_nm, rec)
+
+
+def delete_by_code(db_nm: str, collect_nm: str, code: str, code_nm=CODE):
+    db_nm = dbc.setup_connection(db_nm)
+    return dbc.del_one(db_nm, collect_nm, {code_nm: code})
 
 
 def regex_search(fld_nm: str, val: str, data: dict):

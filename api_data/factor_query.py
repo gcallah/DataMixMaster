@@ -80,11 +80,10 @@ def add(code: str, nm: str):
     If a factor already has the given code, return FACT_EXISTS.
     Otherwise, return SUCCESS
     """
-    db_nm = dbc.setup_connection(dbc.API_DB)
     if exists(code):
         return FACT_EXISTS
     else:
-        ret = dbc.insert_doc(db_nm, FACT_COLLECT, {CODE: code, NAME: nm})
+        ret = qry.add(dbc.API_DB, FACT_COLLECT, {CODE: code, NAME: nm})
         clear_cache()
         return ret
 
@@ -96,10 +95,9 @@ def delete(code: str):
         return FACT_DOESNT_EXIST.
     Otherwise, return SUCCESS
     """
-    db_nm = dbc.setup_connection(dbc.API_DB)
     if not exists(code):
         return FACT_DOESNT_EXIST
     else:
-        dbc.del_one(db_nm, FACT_COLLECT, {CODE: code})
+        qry.delete_by_code(dbc.API_DB, FACT_COLLECT, code)
         clear_cache()
         return SUCCESS
