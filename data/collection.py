@@ -54,6 +54,13 @@ class DataCollection(object):
         data_dict = self.fetch_dict()
         return data_dict.get(key_val)
 
+    def exists(self, key_val: str):
+        """
+        Is a factor with this code already in the factor DB?
+        Returns True if so, else False.
+        """
+        return self.fetch_by_key(key_val) is not None
+
     def get_choices(self):
         """
         For pick lists.

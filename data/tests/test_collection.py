@@ -83,3 +83,15 @@ def test_fetch_by_key(mock_fetch, new_dcollect):
 def test_fetch_by_key_not_there(mock_fetch, new_dcollect):
     ret = new_dcollect.fetch_by_key('Not a value in the list!')
     assert ret is None
+
+
+@patch('backendcore.data.db_connect.fetch_all', autospec=True,
+       return_value=TEST_LIST)
+def test_exists(mock_fetch, new_dcollect):
+    assert new_dcollect.exists(VAL1)
+
+
+@patch('backendcore.data.db_connect.fetch_all', autospec=True,
+       return_value=TEST_LIST)
+def test_exists_not_there(mock_fetch, new_dcollect):
+    assert not new_dcollect.exists('Not a value in the list!')
