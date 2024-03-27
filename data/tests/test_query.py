@@ -1,6 +1,8 @@
 """
 Test module for our caching functions.
 """
+from unittest.mock import patch
+
 import data.query as qry
 
 
@@ -37,6 +39,25 @@ TEST_DICT_VALS = {
         FLD2: VAL4,
     },
 }
+
+TEST_LIST = [
+    {
+        FLD1: VAL1,
+        FLD2: VAL2,
+    },
+    {
+        FLD1: VAL3,
+        FLD2: VAL4,
+    },
+]
+
+
+@patch('backendcore.data.db_connect.setup_connection', autospec=True, return_value='Some DB name')
+@patch('backendcore.data.db_connect.fetch_all', autospec=True, return_value=TEST_LIST)
+def test_fetch_list(mock_setup, mock_fetch):
+    ret = qry.fetch_list('Some DB name', 'Some collection name')
+    assert isinstance(ret, list)
+    assert len(ret) == len(TEST_LIST)
 
 
 def test_regex_search():

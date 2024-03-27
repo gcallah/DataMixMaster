@@ -10,6 +10,7 @@ from common.constants import (
 )
 
 import backendcore.data.db_connect as dbc
+
 import data.query as qry
 
 FACT_EXISTS = -1
@@ -27,9 +28,7 @@ def fetch_list():
     """
     global fact_list
     if not fact_list:
-        db_nm = dbc.setup_connection(dbc.API_DB)
-        fact_list = dbc.fetch_all(db_nm, FACT_COLLECT, no_id=True,
-                                  sort=dbc.ASC, sort_fld=NAME)
+        fact_list = qry.fetch_list(dbc.API_DB, FACT_COLLECT)
     return deepcopy(fact_list)
 
 
