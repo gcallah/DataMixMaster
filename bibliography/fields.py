@@ -96,36 +96,23 @@ BIBLIO_FIELDS = {
     },
     AUTHORS: {
         DISP_NAME: 'Authors',
-        DESCR: "The publication's authors, in a comma seperated list without "
-               "spaces",
-        OPT: True,
+        DESCR: "The publication's authors in a comma-separated list",
     },
     EDITORS: {
         DISP_NAME: 'Editors',
-        DESCR: "The publication's editors in a comma seperated list without "
-               "spaces",
+        DESCR: "The publication's editors in a comma-separated list",
         OPT: True,
         HIDDEN: True,
     },
     TRANSLATORS: {
         DISP_NAME: "Translators",
-        DESCR: "The publication's translators in a comma seperated list "
-               "without spaces",
-        OPT: True,
-        HIDDEN: True,
-    },
-    REVIEWEES: {
-        DISP_NAME: "Reviewees",
-        DESCR: "The publication's reviewees in a comma seperated list without "
-               "spaces",
+        DESCR: "The publication's translators in a comma-separated list",
         OPT: True,
         HIDDEN: True,
     },
     KEYWORDS: {
         DISP_NAME: "Keywords",
-        DESCR: "The publication's keywords in a comma seperated list without "
-               "spaces",
-        OPT: True,
+        DESCR: "The publication's keywords in a comma-separated list",
     },
     CITY: {
         DISP_NAME: 'City',

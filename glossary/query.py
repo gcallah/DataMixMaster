@@ -112,7 +112,7 @@ def edit(term_to_edit, update_dict, pass_phrase):
                          {TERM: term_to_edit},
                          update_dict)
     clear_cache()
-    return ret
+    return dbc.update_success(ret)
 
 
 def search_by_acronym(acronym):

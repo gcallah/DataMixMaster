@@ -23,6 +23,7 @@ export SUBSCRIPTION_DIR = $(PROJ_DIR)/subscription
 export SFA_DIR = $(DASH_DIR)/sfa
 export REPORT_DIR = $(PROJ_DIR)/report
 export CONV_DIR = $(REPORT_DIR)/converters
+export SECURITY_DIR = $(PROJ_DIR)/security
 export PANDOC = pandoc
 export HEROKU_APP = kou-kou-api
 export PYLINT = flake8
