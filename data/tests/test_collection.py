@@ -11,11 +11,13 @@ VAL2 = 'val2'
 VAL3 = 'val3'
 VAL4 = 'val4'
 
+REC1 = {
+    FLD1: VAL1,
+    FLD2: VAL2,
+}
+
 TEST_LIST = [
-    {
-        FLD1: VAL1,
-        FLD2: VAL2,
-    },
+    REC1,
     {
         FLD1: VAL3,
         FLD2: VAL4,
@@ -68,3 +70,16 @@ def test_get_choices(mock_fetch, new_dcollect):
     assert VAL1 in ret
     assert VAL3 in ret
 
+
+@patch('backendcore.data.db_connect.fetch_all', autospec=True,
+       return_value=TEST_LIST)
+def test_fetch_by_key(mock_fetch, new_dcollect):
+    ret = new_dcollect.fetch_by_key(VAL1)
+    assert ret == REC1
+
+
+@patch('backendcore.data.db_connect.fetch_all', autospec=True,
+       return_value=TEST_LIST)
+def test_fetch_by_key_not_there(mock_fetch, new_dcollect):
+    ret = new_dcollect.fetch_by_key('Not a value in the list!')
+    assert ret is None

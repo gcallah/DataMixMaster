@@ -46,6 +46,14 @@ class DataCollection(object):
                                               self.fetch_list())
         return deepcopy(self.data_dict)
 
+    def fetch_by_key(self, key_val: str):
+        """
+        The key must be unique in our db, so we can fetch a unique
+        record based on just it.
+        """
+        data_dict = self.fetch_dict()
+        return data_dict.get(key_val)
+
     def get_choices(self):
         """
         For pick lists.
