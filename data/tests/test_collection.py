@@ -95,3 +95,11 @@ def test_exists(mock_fetch, new_dcollect):
        return_value=TEST_LIST)
 def test_exists_not_there(mock_fetch, new_dcollect):
     assert not new_dcollect.exists('Not a value in the list!')
+
+
+@patch('backendcore.data.db_connect.fetch_all', autospec=True,
+       return_value=TEST_LIST)
+def test_clear_cache(mock_fetch, new_dcollect):
+    assert new_dcollect.exists(VAL1)
+    new_dcollect.clear_cache()
+    assert not VAL1 not in new_dcollect.data_dict

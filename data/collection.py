@@ -66,3 +66,7 @@ class DataCollection(object):
         For pick lists.
         """
         return qry.get_choices(self.fetch_list(), self.key_fld, self.sort_fld)
+
+    def clear_cache(self):
+        self.fact_list = None
+        self.fact_dict = None
