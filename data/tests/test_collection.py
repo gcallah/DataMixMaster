@@ -38,4 +38,7 @@ def test_init():
 def test_fetch_list(mock_fetch, new_dcollect):
     ret = new_dcollect.fetch_list()
     assert isinstance(ret, list)
+    # make sure we are returning a new list, not the cache:
+    assert id(ret) != id(new_dcollect.data_list)
+    assert len(ret) == len(TEST_LIST)
 
