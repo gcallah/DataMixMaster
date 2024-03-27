@@ -228,14 +228,6 @@ def test_add_glossary(mock_phrase_ok, mock_phrase_ok2):
     gqry.delete(TEST_TERM, "fake password")
 
 
-@patch('glossary.query.is_valid_phrase', return_value=False, autospec=True)
-def test_edit_glossary_bad_phrase(mock_phrase_ok):
-    """
-    """
-    resp = TEST_CLIENT.put(f'{ep.GLOSSARY_EDIT_W_NS}/term', json=TEST_GLOSSARY_ENTRY)
-    assert resp.status_code == NOT_ACCEPTABLE
-
-
 @patch('glossary.query.fetch_dict',
        return_value={'Mortgage-Backed Security': {'acronym': 'MBS',
                                                   'definition': 'Unimportant'}})
@@ -245,30 +237,33 @@ def test_glossary_map(mock_fetch_dict):
     assert isinstance(resp.json[ep.GLOSSARY_MAP], dict)
 
 
-obj3= type('', (), {})()
-obj3.modified_count = 1
-@patch("glossary.query.edit", autospec=True, return_value=obj3)
-def test_del_glossary_edit(mock_edit_entry):
+@patch('glossary.query.is_valid_phrase', return_value=False, autospec=True)
+def test_edit_glossary_bad_phrase(mock_phrase_ok):
+    """
+    """
+    resp = TEST_CLIENT.put(f'{ep.GLOSSARY_EDIT_W_NS}/term', json=TEST_GLOSSARY_ENTRY)
+    assert resp.status_code == NOT_ACCEPTABLE
+
+
+@patch("glossary.query.edit", autospec=True, return_value=True)
+def test_edit_glossary(mock_edit_entry):
     """
     Can we successfull edit an entry?
     """
-    TEST_JSON = {ep.PASSWORD: 'Come on, Beanie!', DEFINITION: 'New def'}
+    TEST_JSON = {ep.PASSWORD: 'Does not matter!', DEFINITION: 'New def'}
     resp = TEST_CLIENT.put(f'{ep.GLOSSARY_EDIT_W_NS}/term', json=TEST_JSON)
     assert resp.status_code == OK
 
 
-obj4= type('', (), {})()
-obj4.modified_count = 0
-@patch("glossary.query.edit", autospec=True, return_value=obj4)
-def test_del_glossary_bad_edit(mock_edit_entry):
+@patch("glossary.query.edit", autospec=True, return_value=False)
+def test_edit_glossary_no_match(mock_edit_entry):
     """
     Does trying to edit a non existant glossary entry return a not found
     error?
     """
-    TEST_JSON = {ep.PASSWORD: 'Come on, Beanie!', DEFINITION: 'New def'}
+    TEST_JSON = {ep.PASSWORD: 'Does not matter!', DEFINITION: 'New def'}
     resp = TEST_CLIENT.put(f'{ep.GLOSSARY_EDIT_W_NS}/FAKE_TERM', json=TEST_JSON)
-    assert True  # need better way to get not found response
-    # assert resp.status_code == NOT_FOUND
+    assert resp.status_code == NOT_FOUND
 
 
 def test_census_tract_fields():
