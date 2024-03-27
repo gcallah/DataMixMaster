@@ -11,6 +11,8 @@ from common.constants import (
     # SUCCESS,
 )
 
+import data.query as qry
+
 
 class DataCollection(object):
     def __init__(self, db_nm: str, collect_nm: str, key_fld_nm: str = CODE,
@@ -34,3 +36,12 @@ class DataCollection(object):
                                            sort=self.sort_order,
                                            sort_fld=self.sort_fld)
         return deepcopy(self.data_list)
+
+    def fetch_dict(self):
+        """
+        Sometimes it is more convenient to have a dictionary than a list!
+        """
+        if not self.data_dict:
+            self.data_dict = qry.list_to_dict(self.key_fld_nm,
+                                              self.fetch_list())
+        return deepcopy(self.data_dict)

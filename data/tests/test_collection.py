@@ -25,7 +25,10 @@ TEST_LIST = [
 
 @pytest.fixture(scope='function')
 def new_dcollect():
-    return clct.DataCollection('Any DB name', 'Any collect name')
+    return clct.DataCollection('Any DB name',
+                               'Any collect name',
+                               key_fld_nm=FLD1,
+                              )
 
 
 def test_init():
@@ -42,3 +45,13 @@ def test_fetch_list(mock_fetch, new_dcollect):
     assert id(ret) != id(new_dcollect.data_list)
     assert len(ret) == len(TEST_LIST)
 
+
+@patch('backendcore.data.db_connect.fetch_all', autospec=True,
+       return_value=TEST_LIST)
+def test_fetch_dict(mock_fetch, new_dcollect):
+    ret = new_dcollect.fetch_dict()
+    assert isinstance(ret, dict)
+    # make sure we are returning a new list, not the cache:
+    assert id(ret) != id(new_dcollect.data_dict)
+    assert len(ret) == len(TEST_LIST)
+    assert VAL1 in ret
