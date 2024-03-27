@@ -1,0 +1,41 @@
+from unittest.mock import patch
+
+import pytest
+
+import data.collection as clct
+
+FLD1 = 'fld1'
+FLD2 = 'fld2'
+VAL1 = 'val1'
+VAL2 = 'val2'
+VAL3 = 'val3'
+VAL4 = 'val4'
+
+TEST_LIST = [
+    {
+        FLD1: VAL1,
+        FLD2: VAL2,
+    },
+    {
+        FLD1: VAL3,
+        FLD2: VAL4,
+    },
+]
+
+
+@pytest.fixture(scope='function')
+def new_dcollect():
+    return clct.DataCollection('Any DB name', 'Any collect name')
+
+
+def test_init():
+    dcollect = clct.DataCollection('Any DB name', 'Any collect name')
+    assert isinstance(dcollect, clct.DataCollection)
+
+
+@patch('backendcore.data.db_connect.fetch_all', autospec=True,
+       return_value=TEST_LIST)
+def test_fetch_list(mock_fetch, new_dcollect):
+    ret = new_dcollect.fetch_list()
+    assert isinstance(ret, list)
+
