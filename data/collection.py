@@ -15,12 +15,12 @@ import data.query as qry
 
 
 class DataCollection(object):
-    def __init__(self, db_nm: str, collect_nm: str, key_fld_nm: str = CODE,
+    def __init__(self, db_nm: str, collect_nm: str, key_fld: str = CODE,
                  sort_fld: str = NAME, sort_order=dbc.ASC, no_id=True):
         # db_nm might be adjusted when testing.
         self.db_nm = dbc.setup_connection(db_nm)
         self.collect_nm = collect_nm
-        self.key_fld_nm = key_fld_nm
+        self.key_fld = key_fld
         self.sort_fld = sort_fld
         self.sort_order = sort_order
         self.no_id = no_id
@@ -42,6 +42,12 @@ class DataCollection(object):
         Sometimes it is more convenient to have a dictionary than a list!
         """
         if not self.data_dict:
-            self.data_dict = qry.list_to_dict(self.key_fld_nm,
+            self.data_dict = qry.list_to_dict(self.key_fld,
                                               self.fetch_list())
         return deepcopy(self.data_dict)
+
+    def get_choices(self):
+        """
+        For pick lists.
+        """
+        return qry.get_choices(self.fetch_list(), self.key_fld, self.sort_fld)

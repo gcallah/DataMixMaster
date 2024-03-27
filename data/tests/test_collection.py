@@ -27,7 +27,8 @@ TEST_LIST = [
 def new_dcollect():
     return clct.DataCollection('Any DB name',
                                'Any collect name',
-                               key_fld_nm=FLD1,
+                               key_fld=FLD1,
+                               sort_fld=FLD2,
                               )
 
 
@@ -55,3 +56,15 @@ def test_fetch_dict(mock_fetch, new_dcollect):
     assert id(ret) != id(new_dcollect.data_dict)
     assert len(ret) == len(TEST_LIST)
     assert VAL1 in ret
+    assert VAL3 in ret
+
+
+@patch('backendcore.data.db_connect.fetch_all', autospec=True,
+       return_value=TEST_LIST)
+def test_get_choices(mock_fetch, new_dcollect):
+    ret = new_dcollect.get_choices()
+    assert isinstance(ret, dict)
+    assert len(ret) == len(TEST_LIST)
+    assert VAL1 in ret
+    assert VAL3 in ret
+
