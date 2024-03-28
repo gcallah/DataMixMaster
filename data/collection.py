@@ -56,7 +56,7 @@ class DataCollection(object):
 
     def exists(self, key_val: str):
         """
-        Is a factor with this code already in the factor DB?
+        Is a record with this code already in the factor DB?
         Returns True if so, else False.
         """
         return self.fetch_by_key(key_val) is not None
@@ -70,3 +70,17 @@ class DataCollection(object):
     def clear_cache(self):
         self.fact_list = None
         self.fact_dict = None
+
+    def add(self, rec: dict):
+        """
+        Creates a new record.
+        If a record already has the given key_val, raise ValueError.
+        """
+        key_val = rec[self.key_fld]
+        if self.exists(key_val):
+            raise ValueError(f'{key_val=} already exists in the database.')
+        else:
+            print(f'{self.db_nm=}')
+            ret = qry.add(self.db_nm, self.collect_nm, rec)
+            self.clear_cache()
+            return ret

@@ -16,6 +16,12 @@ REC1 = {
     FLD2: VAL2,
 }
 
+DIFF_KEY_VAL = 'A brand new val'
+DIFF_REC = {
+    FLD1: DIFF_KEY_VAL,
+    FLD2: VAL2,
+}
+
 TEST_LIST = [
     REC1,
     {
@@ -27,8 +33,8 @@ TEST_LIST = [
 
 @pytest.fixture(scope='function')
 def new_dcollect():
-    return clct.DataCollection('Any DB name',
-                               'Any collect name',
+    return clct.DataCollection('AnyDBName',
+                               'AnyCollectName',
                                key_fld=FLD1,
                                sort_fld=FLD2,
                               )
@@ -95,6 +101,20 @@ def test_exists(mock_fetch, new_dcollect):
        return_value=TEST_LIST)
 def test_exists_not_there(mock_fetch, new_dcollect):
     assert not new_dcollect.exists('Not a value in the list!')
+
+
+@patch('backendcore.data.db_connect.fetch_all', autospec=True,
+       return_value=TEST_LIST)
+def test_add(mock_fetch, new_dcollect):
+    assert new_dcollect.add(DIFF_REC)
+
+
+@patch('backendcore.data.db_connect.fetch_all', autospec=True,
+       return_value=TEST_LIST)
+def test_add_duplicate(mock_fetch, new_dcollect):
+    with pytest.raises(ValueError):
+        # REC1 should be in there already.
+        new_dcollect.add(REC1)
 
 
 @patch('backendcore.data.db_connect.fetch_all', autospec=True,
