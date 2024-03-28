@@ -107,8 +107,10 @@ def test_add(new_dcollect):
     """
     Can't mock fetch here.
     """
+    new_dcollect.clear_cache()
     new_dcollect.add(DIFF_REC)
     assert new_dcollect.exists(DIFF_KEY_VAL)
+    new_dcollect.delete(DIFF_KEY_VAL)
 
 
 @patch('backendcore.data.db_connect.fetch_all', autospec=True,
