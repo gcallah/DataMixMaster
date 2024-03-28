@@ -81,6 +81,20 @@ class DataCollection(object):
             raise ValueError(f'{key_val=} already exists in the database.')
         else:
             print(f'{self.db_nm=}')
-            ret = qry.add(self.db_nm, self.collect_nm, rec)
+            ret = dbc.insert_doc(self.db_nm, self.collect_nm, rec)
+            self.clear_cache()
+            return ret
+
+    def delete(self, key_val: str):
+        """
+        Deletes a record by key_val.
+        If the key_val doesn't exist raises ValueError.
+        Otherwise, return the DB result of the delete.
+        """
+        if not self.exists(key_val):
+            raise ValueError(f'{key_val=} does not exist in the database.')
+        else:
+            ret = dbc.del_one(self.db_nm, self.collect_nm,
+                              {self.key_fld: key_val})
             self.clear_cache()
             return ret

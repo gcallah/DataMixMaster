@@ -106,6 +106,9 @@ def test_exists_not_there(mock_fetch, new_dcollect):
 @patch('backendcore.data.db_connect.fetch_all', autospec=True,
        return_value=TEST_LIST)
 def test_add(mock_fetch, new_dcollect):
+    """
+    We need a better test here, but it's tricky given our mock!
+    """
     assert new_dcollect.add(DIFF_REC)
 
 
@@ -115,6 +118,19 @@ def test_add_duplicate(mock_fetch, new_dcollect):
     with pytest.raises(ValueError):
         # REC1 should be in there already.
         new_dcollect.add(REC1)
+
+
+@patch('backendcore.data.db_connect.fetch_all', autospec=True,
+       return_value=TEST_LIST)
+def test_delete(mock_fetch, new_dcollect):
+    assert new_dcollect.delete(VAL1)
+
+
+@patch('backendcore.data.db_connect.fetch_all', autospec=True,
+       return_value=TEST_LIST)
+def test_delete_not_there(mock_fetch, new_dcollect):
+    with pytest.raises(ValueError):
+        new_dcollect.delete('Not an existing key!')
 
 
 @patch('backendcore.data.db_connect.fetch_all', autospec=True,
