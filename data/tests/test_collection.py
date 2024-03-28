@@ -33,8 +33,8 @@ TEST_LIST = [
 
 @pytest.fixture(scope='function')
 def new_dcollect():
-    return clct.DataCollection('AnyDBName',
-                               'AnyCollectName',
+    return clct.DataCollection('TempDB',
+                               'TempCollection',
                                key_fld=FLD1,
                                sort_fld=FLD2,
                               )
@@ -103,13 +103,12 @@ def test_exists_not_there(mock_fetch, new_dcollect):
     assert not new_dcollect.exists('Not a value in the list!')
 
 
-@patch('backendcore.data.db_connect.fetch_all', autospec=True,
-       return_value=TEST_LIST)
-def test_add(mock_fetch, new_dcollect):
+def test_add(new_dcollect):
     """
-    We need a better test here, but it's tricky given our mock!
+    Can't mock fetch here.
     """
-    assert new_dcollect.add(DIFF_REC)
+    new_dcollect.add(DIFF_REC)
+    assert new_dcollect.exists(DIFF_KEY_VAL)
 
 
 @patch('backendcore.data.db_connect.fetch_all', autospec=True,
