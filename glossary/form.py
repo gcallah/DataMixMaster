@@ -41,34 +41,34 @@ GLOSSARY_FORM_FLDS = [
 GLOSSARY_CREATE_FORM_FLDS = [
     {
         ff.FLD_NM: TERM,
-        ff.QSTN: 'Enter the term being defined:',
+        ff.QSTN: 'Term:',
         ff.PARAM_TYPE: ff.QUERY_STR,
     },
     {
         ff.FLD_NM: ACRONYM,
-        ff.QSTN: 'Enter the acronym of the term:',
+        ff.QSTN: 'Acronym:',
         ff.PARAM_TYPE: ff.QUERY_STR,
     },
     {
         ff.FLD_NM: DEFINITION,
-        ff.QSTN: 'Enter the definition of the term:',
+        ff.QSTN: 'Definition:',
         ff.PARAM_TYPE: ff.QUERY_STR,
         ff.FLD_LEN: 80,
     },
     {
         ff.FLD_NM: SOURCE,
-        ff.QSTN: 'Enter the source:',
+        ff.QSTN: 'Source:',
         ff.PARAM_TYPE: ff.QUERY_STR,
     },
     {
         ff.FLD_NM: MORE_INFO,
-        ff.QSTN: 'A link to additional information about the term:',
+        ff.QSTN: 'A link to more information:',
         ff.PARAM_TYPE: ff.QUERY_STR,
         ff.OPT: True,
     },
     {
         ff.FLD_NM: PASS_PHRASE,
-        ff.QSTN: 'Enter your pass phrase:',
+        ff.QSTN: 'Pass phrase:',
         ff.INPUT_TYPE: ff.PASSWORD,
         ff.PARAM_TYPE: ff.QUERY_STR,
     },
