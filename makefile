@@ -15,18 +15,19 @@ dev_container: Dockerfile  $(REQ_DIR)/requirements-dev.txt
 	docker build -t apimm-dev $(PROJ_DIR)
 
 all_tests: FORCE
-	cd $(DATA_DIR); make tests
 	cd $(AQL_DIR); make tests
 	cd $(API_SERVER_DIR); make tests
 	cd $(BIBLIOGRAPHY_DIR); make tests
 	cd $(CONV_DIR); make tests
-	cd $(EMAILER_DIR); make tests
+	cd $(DATA_DIR); make tests
 	cd $(DSRC_DIR); make tests
+	cd $(EMAILER_DIR); make tests
 	cd $(GLOSS_DIR); make tests
 	cd $(HMDA_DIR); make tests
 	cd $(LIB_DIR); make tests
 	cd $(REPORT_DIR); make tests
 	cd $(SECURITY_DIR); make tests
+	cd $(SFA_DIR); make tests
 	cd $(SUBSCRIPTION_DIR); make tests
 	cd $(USER_AUTH_DIR); make tests
 
