@@ -30,19 +30,29 @@ TEST_LIST = [
     },
 ]
 
+TEMP_DB = 'TempDB'
+TEMP_COLLECT = 'TempCollection'
+
+TEST_DCOLLECT = clct.DataCollection(TEMP_DB,
+                                    TEMP_COLLECT,
+                                    key_fld=FLD1,
+                                    sort_fld=FLD2,
+                                   )
+
 
 @pytest.fixture(scope='function')
 def new_dcollect():
-    return clct.DataCollection('TempDB',
-                               'TempCollection',
-                               key_fld=FLD1,
-                               sort_fld=FLD2,
-                              )
+    return TEST_DCOLLECT
 
 
 def test_init():
-    dcollect = clct.DataCollection('Any DB name', 'Any collect name')
+    dcollect = clct.DataCollection(TEMP_DB, 'Unique collection')
     assert isinstance(dcollect, clct.DataCollection)
+
+
+def test_init_dup_collection(new_dcollect):
+    with pytest.raises(ValueError):
+        dcollect = clct.DataCollection(TEMP_DB, TEMP_COLLECT)
 
 
 @patch('backendcore.data.db_connect.fetch_all', autospec=True,
@@ -139,4 +149,4 @@ def test_delete_not_there(mock_fetch, new_dcollect):
 def test_clear_cache(mock_fetch, new_dcollect):
     assert new_dcollect.exists(VAL1)
     new_dcollect.clear_cache()
-    assert not VAL1 not in new_dcollect.data_dict
+    assert new_dcollect.data_dict is None

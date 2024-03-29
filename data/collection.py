@@ -8,16 +8,22 @@ import backendcore.data.db_connect as dbc
 from common.constants import (
     CODE,
     NAME,
-    # SUCCESS,
 )
 
 import data.query as qry
 
 
 class DataCollection(object):
+    collections_in_use: dict = {}
+
     def __init__(self, db_nm: str, collect_nm: str, key_fld: str = CODE,
                  sort_fld: str = NAME, sort_order=dbc.ASC, no_id=True):
         # db_nm might be adjusted when testing.
+        if collect_nm in self.collections_in_use:
+            raise ValueError('Attempt to instantiate multiple instances of '
+                             + f'{collect_nm=}')
+        else:
+            self.collections_in_use[collect_nm] = 1
         self.db_nm = dbc.setup_connection(db_nm)
         self.collect_nm = collect_nm
         self.key_fld = key_fld
@@ -68,8 +74,8 @@ class DataCollection(object):
         return qry.get_choices(self.fetch_list(), self.key_fld, self.sort_fld)
 
     def clear_cache(self):
-        self.fact_list = None
-        self.fact_dict = None
+        self.data_list = None
+        self.data_dict = None
 
     def add(self, rec: dict):
         """
@@ -80,7 +86,6 @@ class DataCollection(object):
         if self.exists(key_val):
             raise ValueError(f'{key_val=} already exists in the database.')
         else:
-            print(f'{self.db_nm=}')
             ret = dbc.insert_doc(self.db_nm, self.collect_nm, rec)
             self.clear_cache()
             return ret
