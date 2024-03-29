@@ -30,6 +30,10 @@ def needs_sec_type_collection(fn):
     return wrapper
 
 
+def get_default():
+    return 'GEN'
+
+
 @needs_sec_type_collection
 def fetch_list():
     """

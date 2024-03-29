@@ -21,6 +21,9 @@ from glossary.fields import (
 
 import sfa.securities.sec_type_query as sqry
 
+TERM_PROMPT = 'Term:'
+ACRO_PROMPT = 'Acronym:'
+
 GLOSSARY_FORM_FLDS = [
     {
         FLD_NM: 'Instructions',
@@ -29,13 +32,13 @@ GLOSSARY_FORM_FLDS = [
     },
     {
         FLD_NM: ACRONYM,
-        ff.QSTN: 'Acronym:',
+        ff.QSTN: ACRO_PROMPT,
         ff.PARAM_TYPE: ff.QUERY_STR,
         ff.OPT: True,
     },
     {
         FLD_NM: TERM,
-        ff.QSTN: 'Term:',
+        ff.QSTN: TERM_PROMPT,
         ff.PARAM_TYPE: ff.QUERY_STR,
         ff.OPT: True,
     },
@@ -51,12 +54,13 @@ GLOSSARY_FORM_FLDS = [
 GLOSSARY_CREATE_FORM_FLDS = [
     {
         ff.FLD_NM: TERM,
-        ff.QSTN: 'Term:',
+        ff.QSTN: TERM_PROMPT,
         ff.PARAM_TYPE: ff.QUERY_STR,
+        ff.OPT: False,
     },
     {
         ff.FLD_NM: ACRONYM,
-        ff.QSTN: 'Acronym:',
+        ff.QSTN: ACRO_PROMPT,
         ff.PARAM_TYPE: ff.QUERY_STR,
     },
     {
@@ -64,6 +68,47 @@ GLOSSARY_CREATE_FORM_FLDS = [
         ff.QSTN: 'Definition:',
         ff.PARAM_TYPE: ff.QUERY_STR,
         ff.FLD_LEN: 80,
+    },
+    {
+        ff.FLD_NM: SOURCE,
+        ff.QSTN: 'Source:',
+        ff.PARAM_TYPE: ff.QUERY_STR,
+    },
+    {
+        FLD_NM: SEC_TYPE,
+        ff.QSTN: 'Security type:',
+        ff.PARAM_TYPE: ff.QUERY_STR,
+        ff.CHOICES: sqry.get_choices(),
+        ff.OPT: True,
+    },
+]
+
+GLOSSARY_CREATE_FORM_FLDS = [
+    {
+        ff.FLD_NM: TERM,
+        ff.QSTN: TERM_PROMPT,
+        ff.PARAM_TYPE: ff.QUERY_STR,
+        ff.OPT: False,
+    },
+    {
+        ff.FLD_NM: ACRONYM,
+        ff.QSTN: ACRO_PROMPT,
+        ff.PARAM_TYPE: ff.QUERY_STR,
+        ff.OPT: True,
+    },
+    {
+        ff.FLD_NM: DEFINITION,
+        ff.QSTN: 'Definition:',
+        ff.PARAM_TYPE: ff.QUERY_STR,
+        ff.FLD_LEN: 80,
+    },
+    {
+        FLD_NM: SEC_TYPE,
+        ff.QSTN: 'Security type:',
+        ff.PARAM_TYPE: ff.QUERY_STR,
+        ff.CHOICES: sqry.get_choices(),
+        ff.DEFAULT: sqry.get_default(),
+        ff.OPT: False,
     },
     {
         ff.FLD_NM: SOURCE,

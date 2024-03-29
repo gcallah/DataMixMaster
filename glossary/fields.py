@@ -1,5 +1,6 @@
 from backendcore.data.form_filler import (
     CHOICES,
+    DEFAULT,
     DESCR,
     DISP_NAME
 )
@@ -43,7 +44,8 @@ GLOSSARY_FIELDS = {
     SEC_TYPE: {
         DISP_NAME: 'Security type',
         DESCR: 'Which security type the entry relates to.',
-        CHOICES: sqry.get_choices()
+        CHOICES: sqry.get_choices(),
+        DEFAULT: sqry.get_default(),
     },
     MORE_INFO: {
         DISP_NAME: MORE_INFO_DISP_NM,
