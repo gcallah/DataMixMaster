@@ -1,6 +1,12 @@
 from backendcore.data.form_filler import (
-    CHOICES, DISP_NAME, DESCR, LOW_VAL, MID_VAL, HI_VAL
+    CHOICES,
+    DISP_NAME,
+    DESCR,
+    HI_VAL,
+    LOW_VAL,
+    MID_VAL,
 )
+
 from backendcore.data.fields import (
     FLD_TYPE,
     FLOAT,

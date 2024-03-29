@@ -1,6 +1,9 @@
 from backendcore.data.form_filler import (
-    DESCR, DISP_NAME
+    CHOICES,
+    DESCR,
+    DISP_NAME
 )
+
 import backendcore.data.fields as cflds
 from backendcore.data.fields import (
     IS_KEY_FLD,
@@ -9,10 +12,13 @@ from backendcore.data.fields import (
     MORE_INFO_DISP_NM,
 )
 
+import sfa.securities.sec_type_query as sqry
+
 ACRONYM = 'acronym'
 DEFINITION = 'definition'
 SOURCE = 'source'
 TERM = 'term'
+SEC_TYPE = 'sec_type'
 
 TEST_FLD_NM = ACRONYM
 TEST_FLD_DISP_NM = 'Acronym'
@@ -33,6 +39,11 @@ GLOSSARY_FIELDS = {
     SOURCE: {
         DISP_NAME: 'Source',
         DESCR: 'The source of the entry.',
+    },
+    SEC_TYPE: {
+        DISP_NAME: 'Security type',
+        DESCR: 'Which security type the entry relates to.',
+        CHOICES: sqry.get_choices()
     },
     MORE_INFO: {
         DISP_NAME: MORE_INFO_DISP_NM,

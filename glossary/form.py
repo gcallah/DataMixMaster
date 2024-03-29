@@ -4,7 +4,7 @@ This module provides the glossary query form
 
 import backendcore.data.form_filler as ff
 
-from backendcore.data.form_filler import FLD_NM  # for tests
+from backendcore.data.form_filler import FLD_NM
 
 from api_server.consts import (
     PASS_PHRASE
@@ -12,11 +12,14 @@ from api_server.consts import (
 
 from glossary.fields import (
     ACRONYM,
-    TERM,
     DEFINITION,
-    SOURCE,
     MORE_INFO,
+    SEC_TYPE,
+    SOURCE,
+    TERM,
 )
+
+import sfa.securities.sec_type_query as sqry
 
 GLOSSARY_FORM_FLDS = [
     {
@@ -34,6 +37,13 @@ GLOSSARY_FORM_FLDS = [
         FLD_NM: TERM,
         ff.QSTN: 'Term:',
         ff.PARAM_TYPE: ff.QUERY_STR,
+        ff.OPT: True,
+    },
+    {
+        FLD_NM: SEC_TYPE,
+        ff.QSTN: 'Security type:',
+        ff.PARAM_TYPE: ff.QUERY_STR,
+        ff.CHOICES: sqry.get_choices(),
         ff.OPT: True,
     },
 ]
