@@ -19,7 +19,6 @@ import sfa.securities.sec_type_query as sqry
 
 ABSTRACT = 'abstract'
 AUTHORS = 'authors'
-BIBLIO_URL = 'url'
 CITY = 'city'
 DOI = 'doi'
 EDITION = 'edition'
@@ -43,6 +42,7 @@ VOLUME = 'volume'
 
 TEST_FLD_NM = MONGO_ID
 TEST_FLD_DISP_NM = 'Our identifier for the publication'
+LINK_DISP_NM = 'Link'
 
 BIBLIO_FIELDS = {
     TITLE: {
@@ -54,9 +54,9 @@ BIBLIO_FIELDS = {
         DISP_NAME: 'Authors',
         DESCR: "The publication's authors",
     },
-    BIBLIO_URL: {
-        DISP_NAME: 'Link',
-        FLD_TYPE: URL,
+    URL: {
+        DISP_NAME: f'{LINK_DISP_NM}:',
+        HIDDEN: True,
     },
     SEC_TYPE: {
         DISP_NAME: 'Security type',

@@ -31,7 +31,7 @@ from bibliography.fields import (
 import bibliography.form as form
 import bibliography.query as qry
 
-api = Namespace(BIBLIO, 'Stored bibliography.')
+api = Namespace(BIBLIO, 'Bibliography.')
 
 
 BIBLIO_FORM = 'Bibliography Form'
@@ -111,7 +111,7 @@ NEW_BIBLIO_FLDS = api.model('AddBiblioEntry', {
     flds.LANGUAGE: fields.String,
     flds.ABSTRACT: fields.String,
     flds.DOI: fields.String,
-    flds.BIBLIO_URL: fields.String,
+    flds.URL: fields.String,
     PASS_PHRASE: fields.String,
 })
 

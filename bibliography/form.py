@@ -17,7 +17,6 @@ from backendcore.data.form_filler import (
 from bibliography.fields import (
     AUTHORS,
     ABSTRACT,
-    BIBLIO_URL,
     CITY,
     DOI,
     EDITION,
@@ -36,6 +35,7 @@ from bibliography.fields import (
     SUBJECT,
     TITLE,
     TRANSLATORS,
+    URL,
     VOLUME,
 )
 
@@ -95,7 +95,7 @@ BIBLIO_CREATE_FORM_FLDS = [
         OPT: False,
     },
     {
-        FLD_NM: BIBLIO_URL,
+        FLD_NM: URL,
         QSTN: 'URL:',
         OPT: True,
     },
