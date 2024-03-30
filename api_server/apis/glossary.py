@@ -150,9 +150,10 @@ class DeleteGlossaryEntry(Resource):
         jdata = request.json
         pass_phrase = jdata.pop(PASS_PHRASE, None)
         ret = gqry.delete(term, pass_phrase)
-        if ret.deleted_count == 0:
+        if ret:
+            return {MESSAGE: 'Glossary entry deleted!'}
+        else:
             raise wz.NotFound(f'Term not found: {term}')
-        return {MESSAGE: 'Glossary entry deleted!'}
 
 
 @api.route(f'/{RETRIEVE}/<term>')
