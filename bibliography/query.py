@@ -67,13 +67,14 @@ def format_for_disp(bib_dict) -> dict:
     Turns the title portion of the dict into markdown with the url as a
     hyperlink.
     """
-    for key in bib_dict:
-        entry = bib_dict[key]
+    curr_dict = deepcopy(bib_dict)
+    for key in curr_dict:
+        entry = curr_dict[key]
         url = entry.get(URL, None)
         if url:
             title = entry.get(TITLE, "")
             entry[TITLE] = f'[{title}]({url})'
-    return bib_dict
+    return curr_dict
 
 
 def get_choices():
@@ -98,6 +99,14 @@ def search_by_authors_keywords_title(authors: str = "", keywords: str = "",
         TITLE: title,
     }
     return qry.regex_intersect_search(REGEX_FLDS_DICT, fetch_dict())
+
+
+def search_by_id(mongo_id):
+    """
+    Makes a search based on an exact MONGO_ID.
+    Should only return a single entry.
+    """
+    return fetch_dict().get(mongo_id, None)
 
 
 def add(entry, pass_phrase):
@@ -143,6 +152,20 @@ def delete_by_title(title: str, pass_phrase: str):
     ret = dbc.del_one(db_nm, BIB_COLLECT, {TITLE: title})
     clear_cache()
     return ret
+
+
+def edit(id_to_edit, update_dict, pass_phrase):
+    if not is_valid_phrase(pass_phrase):
+        raise ValueError('Bad pass phrase.')
+    if not id_to_edit:
+        raise ValueError('No term provided.')
+    db_nm = dbc.setup_connection(SFA_DB)
+    ret = dbc.update_doc(db_nm,
+                         BIB_COLLECT,
+                         dbc.create_id_filter(id_to_edit),
+                         update_dict)
+    clear_cache()
+    return dbc.update_success(ret)
 
 
 def main():
