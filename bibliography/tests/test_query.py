@@ -114,3 +114,12 @@ def test_format_for_disp():
     resp = qry.format_for_disp({TEST: TEST_ENTRY})
     assert resp[TEST].get(qry.TITLE, None) == EXPECTED_TITLE
 
+
+def test_edit_entry(temp_entry):
+    NEW_TITLE = 'A new title'
+    update_dict = {qry.TITLE: NEW_TITLE}
+    mongo_id = temp_entry
+    assert qry.search_by_id(mongo_id)[qry.TITLE] != NEW_TITLE
+    ret = qry.edit(mongo_id, update_dict, qry.TEST_GOOD_PHRASE)
+    assert qry.search_by_id(mongo_id)[qry.TITLE] == NEW_TITLE
+
