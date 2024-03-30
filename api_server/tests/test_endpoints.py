@@ -1181,9 +1181,7 @@ def test_del_bibliography_entry(mock_del_entry):
     assert resp.status_code == OK
 
 
-bibobj2 = type('', (), {})()
-bibobj2.deleted_count = 0
-@patch("bibliography.query.delete", autospec=True, return_value=bibobj2)
+@patch("bibliography.query.delete", autospec=True, return_value=False)
 def test_del_bibliography_bad_entry(mock_del_entry):
     """
     Does trying to delete a non existent biblio entry return a not found
@@ -1210,3 +1208,24 @@ def test_add_bibliography(mock_phrase_ok, mock_phrase_ok2):
     resp = TEST_CLIENT.put(f'{ep.BIBLIO_ADD_W_NS}', json=TEST_BIBLIO_ENTRY)
     assert resp.status_code == OK
     bqry.delete_by_title(TEST_TITLE, "fake password")
+
+
+@patch("bibliography.query.edit", autospec=True, return_value=True)
+def test_edit_bibliography(mock_edit_entry):
+    """
+    Can we successfull edit an entry?
+    """
+    TEST_JSON = {ep.PASSWORD: 'Does not matter!', bqry.TITLE: 'Fake title'}
+    resp = TEST_CLIENT.put(f'{ep.BIBLIO_EDIT_W_NS}/fake_id', json=TEST_JSON)
+    assert resp.status_code == OK
+
+
+@patch("bibliography.query.edit", autospec=True, return_value=False)
+def test_edit_bibliography_no_match(mock_edit_entry):
+    """
+    Does trying to edit a non existant bibliography entry return a not found
+    error?
+    """
+    TEST_JSON = {ep.PASSWORD: 'Does not matter!', bqry.TITLE: 'Fake title'}
+    resp = TEST_CLIENT.put(f'{ep.BIBLIO_EDIT_W_NS}/fake_id', json=TEST_JSON)
+    assert resp.status_code == NOT_FOUND

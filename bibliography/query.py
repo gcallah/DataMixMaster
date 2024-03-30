@@ -139,7 +139,7 @@ def delete(mongo_id, pass_phrase):
     db_nm = dbc.setup_connection(SFA_DB)
     ret = dbc.del_by_id(db_nm, BIB_COLLECT, mongo_id)
     clear_cache()
-    return ret
+    return dbc.delete_success(ret)
 
 
 def delete_by_title(title: str, pass_phrase: str):
@@ -151,7 +151,7 @@ def delete_by_title(title: str, pass_phrase: str):
     db_nm = dbc.setup_connection(SFA_DB)
     ret = dbc.del_one(db_nm, BIB_COLLECT, {TITLE: title})
     clear_cache()
-    return ret
+    return dbc.delete_success(ret)
 
 
 def edit(id_to_edit, update_dict, pass_phrase):
