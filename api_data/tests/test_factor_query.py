@@ -17,7 +17,7 @@ TEST_FACT_REC = {
 
 def del_test_fact():
     try:
-        # Just in case it was lestover:
+        # Just in case it was leftover:
         fqry.delete(TEST_CODE)
     except Exception:
         pass
@@ -62,15 +62,18 @@ def test_fetch_by_code(temp_fact):
 
 
 def test_delete(new_fact):
-    assert fqry.delete(TEST_CODE) == fqry.SUCCESS
+    assert fqry.delete(TEST_CODE) is not None
+    assert not fqry.exists(TEST_CODE)
 
 
 def test_delete_doesnt_exist():
-    assert fqry.delete(GARBAGE_FACT) == fqry.FACT_DOESNT_EXIST
+    with pytest.raises(ValueError):
+        assert fqry.delete(GARBAGE_FACT)
 
 
 def test_create_dup_fact(temp_fact):
-    assert fqry.add(TEST_CODE, TEST_NAME) == fqry.FACT_EXISTS
+    with pytest.raises(ValueError):
+        fqry.add(TEST_CODE, TEST_NAME)
 
 
 def test_fact_exists(temp_fact):

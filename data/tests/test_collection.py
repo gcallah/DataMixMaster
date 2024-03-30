@@ -11,26 +11,48 @@ VAL2 = 'val2'
 VAL3 = 'val3'
 VAL4 = 'val4'
 
+REC1 = {
+    FLD1: VAL1,
+    FLD2: VAL2,
+}
+
+DIFF_KEY_VAL = 'A brand new val'
+DIFF_REC = {
+    FLD1: DIFF_KEY_VAL,
+    FLD2: VAL2,
+}
+
 TEST_LIST = [
-    {
-        FLD1: VAL1,
-        FLD2: VAL2,
-    },
+    REC1,
     {
         FLD1: VAL3,
         FLD2: VAL4,
     },
 ]
 
+TEMP_DB = 'TempDB'
+TEMP_COLLECT = 'TempCollection'
+
+TEST_DCOLLECT = clct.DataCollection(TEMP_DB,
+                                    TEMP_COLLECT,
+                                    key_fld=FLD1,
+                                    sort_fld=FLD2,
+                                   )
+
 
 @pytest.fixture(scope='function')
 def new_dcollect():
-    return clct.DataCollection('Any DB name', 'Any collect name')
+    return TEST_DCOLLECT
 
 
 def test_init():
-    dcollect = clct.DataCollection('Any DB name', 'Any collect name')
+    dcollect = clct.DataCollection(TEMP_DB, 'Unique collection')
     assert isinstance(dcollect, clct.DataCollection)
+
+
+def test_init_dup_collection(new_dcollect):
+    with pytest.raises(ValueError):
+        dcollect = clct.DataCollection(TEMP_DB, TEMP_COLLECT)
 
 
 @patch('backendcore.data.db_connect.fetch_all', autospec=True,
@@ -42,3 +64,89 @@ def test_fetch_list(mock_fetch, new_dcollect):
     assert id(ret) != id(new_dcollect.data_list)
     assert len(ret) == len(TEST_LIST)
 
+
+@patch('backendcore.data.db_connect.fetch_all', autospec=True,
+       return_value=TEST_LIST)
+def test_fetch_dict(mock_fetch, new_dcollect):
+    ret = new_dcollect.fetch_dict()
+    assert isinstance(ret, dict)
+    # make sure we are returning a new list, not the cache:
+    assert id(ret) != id(new_dcollect.data_dict)
+    assert len(ret) == len(TEST_LIST)
+    assert VAL1 in ret
+    assert VAL3 in ret
+
+
+@patch('backendcore.data.db_connect.fetch_all', autospec=True,
+       return_value=TEST_LIST)
+def test_get_choices(mock_fetch, new_dcollect):
+    ret = new_dcollect.get_choices()
+    assert isinstance(ret, dict)
+    assert len(ret) == len(TEST_LIST)
+    assert VAL1 in ret
+    assert VAL3 in ret
+
+
+@patch('backendcore.data.db_connect.fetch_all', autospec=True,
+       return_value=TEST_LIST)
+def test_fetch_by_key(mock_fetch, new_dcollect):
+    ret = new_dcollect.fetch_by_key(VAL1)
+    assert ret == REC1
+
+
+@patch('backendcore.data.db_connect.fetch_all', autospec=True,
+       return_value=TEST_LIST)
+def test_fetch_by_key_not_there(mock_fetch, new_dcollect):
+    ret = new_dcollect.fetch_by_key('Not a value in the list!')
+    assert ret is None
+
+
+@patch('backendcore.data.db_connect.fetch_all', autospec=True,
+       return_value=TEST_LIST)
+def test_exists(mock_fetch, new_dcollect):
+    assert new_dcollect.exists(VAL1)
+
+
+@patch('backendcore.data.db_connect.fetch_all', autospec=True,
+       return_value=TEST_LIST)
+def test_exists_not_there(mock_fetch, new_dcollect):
+    assert not new_dcollect.exists('Not a value in the list!')
+
+
+def test_add(new_dcollect):
+    """
+    Can't mock fetch here.
+    """
+    new_dcollect.clear_cache()
+    new_dcollect.add(DIFF_REC)
+    assert new_dcollect.exists(DIFF_KEY_VAL)
+    new_dcollect.delete(DIFF_KEY_VAL)
+
+
+@patch('backendcore.data.db_connect.fetch_all', autospec=True,
+       return_value=TEST_LIST)
+def test_add_duplicate(mock_fetch, new_dcollect):
+    with pytest.raises(ValueError):
+        # REC1 should be in there already.
+        new_dcollect.add(REC1)
+
+
+@patch('backendcore.data.db_connect.fetch_all', autospec=True,
+       return_value=TEST_LIST)
+def test_delete(mock_fetch, new_dcollect):
+    assert new_dcollect.delete(VAL1)
+
+
+@patch('backendcore.data.db_connect.fetch_all', autospec=True,
+       return_value=TEST_LIST)
+def test_delete_not_there(mock_fetch, new_dcollect):
+    with pytest.raises(ValueError):
+        new_dcollect.delete('Not an existing key!')
+
+
+@patch('backendcore.data.db_connect.fetch_all', autospec=True,
+       return_value=TEST_LIST)
+def test_clear_cache(mock_fetch, new_dcollect):
+    assert new_dcollect.exists(VAL1)
+    new_dcollect.clear_cache()
+    assert new_dcollect.data_dict is None
