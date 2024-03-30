@@ -2,6 +2,10 @@
 This module provides the glossary query form
 """
 
+from api_server.consts import (
+    PASS_PHRASE
+)
+
 import backendcore.data.form_filler as ff
 from backendcore.data.form_filler import (
     FLD_NM,
@@ -9,10 +13,6 @@ from backendcore.data.form_filler import (
     PARAM_TYPE,
     QUERY_STR,
     QSTN
-)
-
-from api_server.consts import (
-    PASS_PHRASE
 )
 
 from bibliography.fields import (
@@ -33,31 +33,41 @@ from bibliography.fields import (
     PUB_DATE,
     PUB_TYPE,
     REVIEWEES,
+    SEC_TYPE,
     SUBJECT,
     TITLE,
     TRANSLATORS,
     VOLUME,
 )
 
+import sfa.securities.sec_type_query as sqry
+
 BIBLIO_FORM_FLDS = [
     {
         FLD_NM: AUTHORS,
         QSTN: 'Authors:',
-        ff.PARAM_TYPE: ff.QUERY_STR,
+        PARAM_TYPE: ff.QUERY_STR,
         OPT: True,
     },
     {
         FLD_NM: TITLE,
         QSTN: 'Title:',
-        ff.PARAM_TYPE: ff.QUERY_STR,
+        PARAM_TYPE: ff.QUERY_STR,
         OPT: True,
     },
     {
         FLD_NM: KEYWORDS,
         QSTN: 'Keywords:',
-        ff.PARAM_TYPE: ff.QUERY_STR,
+        PARAM_TYPE: ff.QUERY_STR,
         OPT: True,
-    }
+    },
+    {
+        FLD_NM: SEC_TYPE,
+        QSTN: 'Security type:',
+        PARAM_TYPE: ff.QUERY_STR,
+        ff.CHOICES: sqry.get_choices(),
+        OPT: True,
+    },
 ]
 
 

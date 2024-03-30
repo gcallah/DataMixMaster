@@ -1,86 +1,74 @@
-from backendcore.data.form_filler import (
-    DESCR,
-    DISP_NAME,
-    DATE,
-    URL,
-    OPT,
-)
 import backendcore.data.fields as cflds
 from backendcore.data.fields import (
     FLD_TYPE,
+    HIDDEN,
     IS_KEY_FLD,
     MARKDOWN,
-    HIDDEN,
     WIDTH,
+)
+from backendcore.data.form_filler import (
+    CHOICES,
+    DESCR,
+    DISP_NAME,
+    DATE,
+    OPT,
+    URL,
 )
 from common.constants import OBJ_ID_NM
 
-MONGO_ID = OBJ_ID_NM
-TITLE = 'title'
-PUB_TYPE = 'pub_type'
-PUBLISHER = 'publisher'
-SUBJECT = 'subject'
-JOURNAL = 'journal'
-PUB_DATE = 'date'
-VOLUME = 'volume'
-ISSUE = 'issue'
-EDITION = 'edition'
-MEDIUM = 'medium'
-AUTHORS = 'authors'
-EDITORS = 'editors'
-TRANSLATORS = 'translators'
-REVIEWEES = 'reviewees'
-KEYWORDS = 'keywords'
-CITY = 'city'
-ISBN = 'isbn'
-LANGUAGE = 'language'
+import sfa.securities.sec_type_query as sqry
+
 ABSTRACT = 'abstract'
-DOI = 'doi'
+AUTHORS = 'authors'
 BIBLIO_URL = 'url'
+CITY = 'city'
+DOI = 'doi'
+EDITION = 'edition'
+EDITORS = 'editors'
+ISBN = 'isbn'
+ISSUE = 'issue'
+JOURNAL = 'journal'
+KEYWORDS = 'keywords'
+LANGUAGE = 'language'
+MEDIUM = 'medium'
+MONGO_ID = OBJ_ID_NM
+PUBLISHER = 'publisher'
+PUB_DATE = 'date'
+PUB_TYPE = 'pub_type'
+REVIEWEES = 'reviewees'
+SUBJECT = 'subject'
+SEC_TYPE = 'sec_type'
+TITLE = 'title'
+TRANSLATORS = 'translators'
+VOLUME = 'volume'
 
 TEST_FLD_NM = MONGO_ID
 TEST_FLD_DISP_NM = 'Our identifier for the publication'
 
 BIBLIO_FIELDS = {
-    MONGO_ID: {
-        DISP_NAME: TEST_FLD_DISP_NM,
-        IS_KEY_FLD: 1,
-        HIDDEN: True,
-    },
-    TITLE: {
-        DISP_NAME: 'Title',
+    ABSTRACT: {
+        DISP_NAME: 'Abstract',
         MARKDOWN: True,
+        OPT: True,
+        WIDTH: 70,
     },
-    PUB_TYPE: {
-        DISP_NAME: 'Publication Type',
+    AUTHORS: {
+        DISP_NAME: 'Authors',
+        DESCR: "The publication's authors in a comma-separated list",
+    },
+    BIBLIO_URL: {
+        DISP_NAME: 'URL',
+        FLD_TYPE: URL,
+        OPT: True,
+    },
+    CITY: {
+        DISP_NAME: 'City',
         OPT: True,
         HIDDEN: True,
     },
-    PUBLISHER: {
-        DISP_NAME: 'Publisher',
-        OPT: True,
-        HIDDEN: True,
-    },
-    SUBJECT: {
-        DISP_NAME: 'Subject',
-        OPT: True,
-    },
-    JOURNAL: {
-        DISP_NAME: 'Journal',
-        OPT: True,
-    },
-    PUB_DATE: {
-        DISP_NAME: 'Publication Date',
-        FLD_TYPE: DATE,
-        OPT: True,
-    },
-    VOLUME: {
-        DISP_NAME: 'Volume',
-        OPT: True,
-        HIDDEN: True,
-    },
-    ISSUE: {
-        DISP_NAME: 'Issue',
+    DOI: {
+        DISP_NAME: 'DOI',
+        DESCR: 'The publication\'s Digital Object Identifier',
         OPT: True,
         HIDDEN: True,
     },
@@ -89,33 +77,9 @@ BIBLIO_FIELDS = {
         OPT: True,
         HIDDEN: True,
     },
-    MEDIUM: {
-        DISP_NAME: 'Medium',
-        OPT: True,
-        HIDDEN: True,
-    },
-    AUTHORS: {
-        DISP_NAME: 'Authors',
-        DESCR: "The publication's authors in a comma-separated list",
-    },
     EDITORS: {
         DISP_NAME: 'Editors',
         DESCR: "The publication's editors in a comma-separated list",
-        OPT: True,
-        HIDDEN: True,
-    },
-    TRANSLATORS: {
-        DISP_NAME: "Translators",
-        DESCR: "The publication's translators in a comma-separated list",
-        OPT: True,
-        HIDDEN: True,
-    },
-    KEYWORDS: {
-        DISP_NAME: "Keywords",
-        DESCR: "The publication's keywords in a comma-separated list",
-    },
-    CITY: {
-        DISP_NAME: 'City',
         OPT: True,
         HIDDEN: True,
     },
@@ -125,27 +89,73 @@ BIBLIO_FIELDS = {
         OPT: True,
         HIDDEN: True,
     },
+    ISSUE: {
+        DISP_NAME: 'Issue',
+        OPT: True,
+        HIDDEN: True,
+    },
+    JOURNAL: {
+        DISP_NAME: 'Journal',
+        OPT: True,
+    },
+    KEYWORDS: {
+        DISP_NAME: "Keywords",
+        DESCR: "The publication's keywords in a comma-separated list",
+    },
     LANGUAGE: {
         DISP_NAME: 'Language',
         OPT: True,
         HIDDEN: True,
     },
-    ABSTRACT: {
-        DISP_NAME: 'Abstract',
-        MARKDOWN: True,
-        OPT: True,
-        WIDTH: 70,
-    },
-    DOI: {
-        DISP_NAME: 'DOI',
-        DESCR: 'The publication\'s Digital Object Identifier',
+    MEDIUM: {
+        DISP_NAME: 'Medium',
         OPT: True,
         HIDDEN: True,
     },
-    BIBLIO_URL: {
-        DISP_NAME: 'URL',
-        FLD_TYPE: URL,
+    MONGO_ID: {
+        DISP_NAME: TEST_FLD_DISP_NM,
+        IS_KEY_FLD: 1,
+        HIDDEN: True,
+    },
+    PUBLISHER: {
+        DISP_NAME: 'Publisher',
         OPT: True,
+        HIDDEN: True,
+    },
+    PUB_DATE: {
+        DISP_NAME: 'Publication Date',
+        FLD_TYPE: DATE,
+        OPT: True,
+    },
+    PUB_TYPE: {
+        DISP_NAME: 'Publication Type',
+        OPT: True,
+        HIDDEN: True,
+    },
+    SEC_TYPE: {
+        DISP_NAME: 'Security type',
+        DESCR: 'Which security type the entry relates to.',
+        CHOICES: sqry.get_choices(),
+        OPT: True,
+    },
+    SUBJECT: {
+        DISP_NAME: 'Subject',
+        OPT: True,
+    },
+    TITLE: {
+        DISP_NAME: 'Title',
+        MARKDOWN: True,
+    },
+    TRANSLATORS: {
+        DISP_NAME: "Translators",
+        DESCR: "The publication's translators in a comma-separated list",
+        OPT: True,
+        HIDDEN: True,
+    },
+    VOLUME: {
+        DISP_NAME: 'Volume',
+        OPT: True,
+        HIDDEN: True,
     },
 }
 
