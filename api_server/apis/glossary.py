@@ -82,10 +82,8 @@ class GlossaryMap(Resource):
         for entry in data.values():
             more = entry.get(MORE_INFO, None)
             if more:
-                print(f'{entry[MORE_INFO]=}')
                 entry[MORE_INFO] = acmn.make_md_link(gflds.MORE_INFO_DISP_NM,
                                                      entry[MORE_INFO])
-                print(f'{entry[MORE_INFO]=}')
         return {GLOSSARY_MAP: data}
 
 

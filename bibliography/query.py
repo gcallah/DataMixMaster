@@ -14,7 +14,7 @@ from bibliography.fields import (
     KEYWORDS,
     MONGO_ID,
     TITLE,
-    BIBLIO_URL,
+    URL,
 )
 
 SFA_DB = dbc.SFA_DB
@@ -69,7 +69,7 @@ def format_for_disp(bib_dict) -> dict:
     """
     for key in bib_dict:
         entry = bib_dict[key]
-        url = entry.get(BIBLIO_URL, None)
+        url = entry.get(URL, None)
         if url:
             title = entry.get(TITLE, "")
             entry[TITLE] = f'[{title}]({url})'
