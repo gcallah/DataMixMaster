@@ -55,57 +55,21 @@ GLOSSARY_CREATE_FORM_FLDS = [
     {
         ff.FLD_NM: TERM,
         ff.QSTN: TERM_PROMPT,
-        ff.PARAM_TYPE: ff.QUERY_STR,
         ff.OPT: False,
     },
     {
         ff.FLD_NM: ACRONYM,
         ff.QSTN: ACRO_PROMPT,
-        ff.PARAM_TYPE: ff.QUERY_STR,
-    },
-    {
-        ff.FLD_NM: DEFINITION,
-        ff.QSTN: 'Definition:',
-        ff.PARAM_TYPE: ff.QUERY_STR,
-        ff.FLD_LEN: 80,
-    },
-    {
-        ff.FLD_NM: SOURCE,
-        ff.QSTN: 'Source:',
-        ff.PARAM_TYPE: ff.QUERY_STR,
-    },
-    {
-        FLD_NM: SEC_TYPE,
-        ff.QSTN: 'Security type:',
-        ff.PARAM_TYPE: ff.QUERY_STR,
-        ff.CHOICES: sqry.get_choices(),
-        ff.OPT: True,
-    },
-]
-
-GLOSSARY_CREATE_FORM_FLDS = [
-    {
-        ff.FLD_NM: TERM,
-        ff.QSTN: TERM_PROMPT,
-        ff.PARAM_TYPE: ff.QUERY_STR,
-        ff.OPT: False,
-    },
-    {
-        ff.FLD_NM: ACRONYM,
-        ff.QSTN: ACRO_PROMPT,
-        ff.PARAM_TYPE: ff.QUERY_STR,
         ff.OPT: True,
     },
     {
         ff.FLD_NM: DEFINITION,
         ff.QSTN: 'Definition:',
-        ff.PARAM_TYPE: ff.QUERY_STR,
         ff.FLD_LEN: 80,
     },
     {
         FLD_NM: SEC_TYPE,
         ff.QSTN: 'Security type:',
-        ff.PARAM_TYPE: ff.QUERY_STR,
         ff.CHOICES: sqry.get_choices(),
         ff.DEFAULT: sqry.get_default(),
         ff.OPT: False,
@@ -113,19 +77,16 @@ GLOSSARY_CREATE_FORM_FLDS = [
     {
         ff.FLD_NM: SOURCE,
         ff.QSTN: 'Source:',
-        ff.PARAM_TYPE: ff.QUERY_STR,
     },
     {
         ff.FLD_NM: MORE_INFO,
         ff.QSTN: 'A link to more information:',
-        ff.PARAM_TYPE: ff.QUERY_STR,
         ff.OPT: True,
     },
     {
         ff.FLD_NM: PASS_PHRASE,
         ff.QSTN: 'Pass phrase:',
         ff.INPUT_TYPE: ff.PASSWORD,
-        ff.PARAM_TYPE: ff.QUERY_STR,
     },
 ]
 

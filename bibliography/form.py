@@ -11,14 +11,12 @@ from backendcore.data.form_filler import (
     FLD_NM,
     OPT,
     PARAM_TYPE,
-    QUERY_STR,
     QSTN
 )
 
 from bibliography.fields import (
     AUTHORS,
     ABSTRACT,
-    BIBLIO_URL,
     CITY,
     DOI,
     EDITION,
@@ -37,33 +35,40 @@ from bibliography.fields import (
     SUBJECT,
     TITLE,
     TRANSLATORS,
+    URL,
     VOLUME,
 )
 
 import sfa.securities.sec_type_query as sqry
 
+AUTHORS_PROMPT = 'Authors:'
+KEYWORDS_PROMPT = 'Keywords:'
+SEC_TYPE_PROMPT = 'Security type:'
+TITLE_PROMPT = 'Title:'
+
+
 BIBLIO_FORM_FLDS = [
     {
         FLD_NM: AUTHORS,
-        QSTN: 'Authors:',
+        QSTN: AUTHORS_PROMPT,
         PARAM_TYPE: ff.QUERY_STR,
         OPT: True,
     },
     {
         FLD_NM: TITLE,
-        QSTN: 'Title:',
+        QSTN: TITLE_PROMPT,
         PARAM_TYPE: ff.QUERY_STR,
         OPT: True,
     },
     {
         FLD_NM: KEYWORDS,
-        QSTN: 'Keywords:',
+        QSTN: KEYWORDS_PROMPT,
         PARAM_TYPE: ff.QUERY_STR,
         OPT: True,
     },
     {
         FLD_NM: SEC_TYPE,
-        QSTN: 'Security type:',
+        QSTN: SEC_TYPE_PROMPT,
         PARAM_TYPE: ff.QUERY_STR,
         ff.CHOICES: sqry.get_choices(),
         OPT: True,
@@ -73,133 +78,121 @@ BIBLIO_FORM_FLDS = [
 
 BIBLIO_CREATE_FORM_FLDS = [
     {
-        FLD_NM: AUTHORS,
-        QSTN: 'Authors:',
-        PARAM_TYPE: QUERY_STR,
+        FLD_NM: TITLE,
+        QSTN: TITLE_PROMPT,
+        OPT: False,
     },
     {
-        FLD_NM: TITLE,
-        QSTN: 'Title:',
-        PARAM_TYPE: QUERY_STR,
+        FLD_NM: AUTHORS,
+        QSTN: AUTHORS_PROMPT,
+        OPT: False,
+    },
+    {
+        FLD_NM: SEC_TYPE,
+        QSTN: SEC_TYPE_PROMPT,
+        ff.CHOICES: sqry.get_choices(),
+        ff.DEFAULT: sqry.get_default(),
+        OPT: False,
+    },
+    {
+        FLD_NM: URL,
+        QSTN: 'URL:',
+        OPT: True,
     },
     {
         FLD_NM: KEYWORDS,
-        QSTN: 'Keywords:',
-        PARAM_TYPE: QUERY_STR,
+        QSTN: KEYWORDS_PROMPT,
     },
+    # the next one should be a choice field
     {
         FLD_NM: PUB_TYPE,
         QSTN: 'Publication type:',
         OPT: True,
-        PARAM_TYPE: QUERY_STR,
     },
     {
         FLD_NM: PUBLISHER,
         QSTN: 'Publisher:',
         OPT: True,
-        PARAM_TYPE: QUERY_STR,
     },
     {
         FLD_NM: SUBJECT,
         QSTN: 'Subject:',
         OPT: True,
-        PARAM_TYPE: QUERY_STR,
     },
     {
         FLD_NM: JOURNAL,
         QSTN: 'Journal:',
         OPT: True,
-        PARAM_TYPE: QUERY_STR,
     },
     {
         FLD_NM: PUB_DATE,
         QSTN: 'Publication date:',
-        PARAM_TYPE: ff.DATE,
         OPT: True,
     },
     {
         FLD_NM: VOLUME,
         QSTN: 'Volume:',
         OPT: True,
-        PARAM_TYPE: QUERY_STR,
     },
     {
         FLD_NM: ISSUE,
         QSTN: 'Issue:',
         OPT: True,
-        PARAM_TYPE: QUERY_STR,
     },
     {
         FLD_NM: EDITION,
         QSTN: 'Edition:',
         OPT: True,
-        PARAM_TYPE: QUERY_STR,
     },
     {
         FLD_NM: MEDIUM,
         QSTN: 'Medium:',
         OPT: True,
-        PARAM_TYPE: QUERY_STR,
     },
     {
         FLD_NM: EDITORS,
         QSTN: 'Editors:',
         OPT: True,
-        PARAM_TYPE: QUERY_STR,
     },
     {
         FLD_NM: TRANSLATORS,
         QSTN: 'Translators:',
         OPT: True,
-        PARAM_TYPE: QUERY_STR,
     },
     {
         FLD_NM: REVIEWEES,
         QSTN: 'Reviewees:',
         OPT: True,
-        PARAM_TYPE: QUERY_STR,
     },
     {
         FLD_NM: CITY,
         QSTN: 'City:',
         OPT: True,
-        PARAM_TYPE: QUERY_STR,
     },
     {
         FLD_NM: ISBN,
-        QSTN: 'International Standard Book Number (ISBN):',
+        QSTN: 'ISBN:',
         OPT: True,
-        PARAM_TYPE: QUERY_STR,
     },
     {
         FLD_NM: LANGUAGE,
         QSTN: 'Language:',
         OPT: True,
-        PARAM_TYPE: QUERY_STR,
     },
     {
         FLD_NM: ABSTRACT,
         QSTN: 'Abstract:',
         OPT: True,
-        PARAM_TYPE: QUERY_STR,
     },
     {
         FLD_NM: DOI,
         QSTN: 'Digital Object Identifier (DOI):',
         OPT: True,
-        PARAM_TYPE: QUERY_STR,
-    },
-    {
-        FLD_NM: BIBLIO_URL,
-        QSTN: 'Url:',
-        OPT: True,
-        PARAM_TYPE: QUERY_STR,
     },
     {
         FLD_NM: PASS_PHRASE,
         QSTN: 'Enter your pass phrase:',
         ff.INPUT_TYPE: ff.PASSWORD,
-        PARAM_TYPE: QUERY_STR,
     },
 ]
 

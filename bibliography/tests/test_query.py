@@ -12,7 +12,7 @@ TEST_ENTRY = {
     qry.TITLE: TEST_TITLE,
     qry.AUTHORS: TEST_AUTHORS,
     qry.KEYWORDS: TEST_KEYWORDS,
-    qry.BIBLIO_URL: TEST_URL,
+    qry.URL: TEST_URL,
 }
 
 def add_test_entry():
