@@ -7,4 +7,4 @@ then
     export MONGO_USER=gcallah
 fi
 
-mongosh $CONNECT_STR --apiVersion 1 --db=apiDB --username $MONGO_USER --password $MONGO_PASSWD
+mongosh $CONNECT_STR --apiVersion 1 --db=sfaDB --username $MONGO_USER --password $MONGO_PASSWD

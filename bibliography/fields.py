@@ -54,10 +54,6 @@ BIBLIO_FIELDS = {
         DISP_NAME: 'Authors',
         DESCR: "The publication's authors",
     },
-    URL: {
-        DISP_NAME: f'{LINK_DISP_NM}:',
-        HIDDEN: True,
-    },
     SEC_TYPE: {
         DISP_NAME: 'Security type',
         DESCR: 'Which security type the entry relates to.',
@@ -74,6 +70,10 @@ BIBLIO_FIELDS = {
         DISP_NAME: 'Abstract',
         MARKDOWN: True,
         WIDTH: 70,
+    },
+    URL: {
+        DISP_NAME: f'{LINK_DISP_NM}:',
+        HIDDEN: True,
     },
     CITY: {
         DISP_NAME: 'City',
