@@ -182,9 +182,7 @@ def test_glossary_add_form():
     assert resp.status_code == OK
 
 
-obj = type('', (), {})()
-obj.deleted_count = 1
-@patch("glossary.query.delete", autospec=True, return_value=obj)
+@patch("glossary.query.delete", autospec=True, return_value=True)
 def test_del_glossary_entry(mock_del_entry):
     """
     Can we successfully delete a glossary entry?
@@ -194,9 +192,7 @@ def test_del_glossary_entry(mock_del_entry):
     assert resp.status_code == OK
 
 
-obj2 = type('', (), {})()
-obj2.deleted_count = 0
-@patch("glossary.query.delete", autospec=True, return_value=obj2)
+@patch("glossary.query.delete", autospec=True, return_value=False)
 def test_del_glossary_bad_entry(mock_del_entry):
     """
     Does trying to delete a non existant glossary entry return a not found
@@ -1169,9 +1165,7 @@ def test_bibliography_add_form():
     assert resp.status_code == OK
 
 
-bibobj = type('', (), {})()
-bibobj.deleted_count = 1
-@patch("bibliography.query.delete", autospec=True, return_value=bibobj)
+@patch("bibliography.query.delete", autospec=True, return_value=True)
 def test_del_bibliography_entry(mock_del_entry):
     """
     Can we successfully delete a bibliography entry?
@@ -1181,9 +1175,7 @@ def test_del_bibliography_entry(mock_del_entry):
     assert resp.status_code == OK
 
 
-bibobj2 = type('', (), {})()
-bibobj2.deleted_count = 0
-@patch("bibliography.query.delete", autospec=True, return_value=bibobj2)
+@patch("bibliography.query.delete", autospec=True, return_value=False)
 def test_del_bibliography_bad_entry(mock_del_entry):
     """
     Does trying to delete a non existent biblio entry return a not found
@@ -1210,3 +1202,27 @@ def test_add_bibliography(mock_phrase_ok, mock_phrase_ok2):
     resp = TEST_CLIENT.put(f'{ep.BIBLIO_ADD_W_NS}', json=TEST_BIBLIO_ENTRY)
     assert resp.status_code == OK
     bqry.delete_by_title(TEST_TITLE, "fake password")
+
+
+
+TEST_BIBLIO_EDIT_JSON = {ep.PASSWORD: 'Does not matter!', bqry.TITLE: 'Fake title'}
+
+@patch("bibliography.query.edit", autospec=True, return_value=True)
+def test_edit_bibliography(mock_edit_entry):
+    """
+    Can we successfull edit an entry?
+    """
+    resp = TEST_CLIENT.put(f'{ep.BIBLIO_EDIT_W_NS}/fake_id',
+                           json=TEST_BIBLIO_EDIT_JSON)
+    assert resp.status_code == OK
+
+
+@patch("bibliography.query.edit", autospec=True, return_value=False)
+def test_edit_bibliography_no_match(mock_edit_entry):
+    """
+    Does trying to edit a non existant bibliography entry return a not found
+    error?
+    """
+    resp = TEST_CLIENT.put(f'{ep.BIBLIO_EDIT_W_NS}/fake_id',
+                           json=TEST_BIBLIO_EDIT_JSON)
+    assert resp.status_code == NOT_FOUND

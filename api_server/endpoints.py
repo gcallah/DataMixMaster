@@ -296,6 +296,7 @@ GLOSSARY_FORM_W_NS = f'/{GLOSSARY}/{FORM}'
 BIBLIO_ADD_FORM_W_NS = f'/{BIBLIO}/{CREATE}/{FORM}'
 BIBLIO_ADD_W_NS = f'/{BIBLIO}/{CREATE}'
 BIBLIO_DELETE_W_NS = f'/{BIBLIO}/{DELETE}'
+BIBLIO_EDIT_W_NS = f'/{BIBLIO}/{EDIT}'
 BIBLIO_FIELDS_W_NS = f'/{BIBLIO}/{FIELDS}'
 BIBLIO_FORM_W_NS = f'/{BIBLIO}/{FORM}'
 BIBLIO_MAP_W_NS = f'/{BIBLIO}/{MAP}'
@@ -318,6 +319,7 @@ ENDPOINTS_MAP = {
     'BibliographyAddForm': BIBLIO_ADD_FORM_W_NS,
     'BibliographyAdd': BIBLIO_ADD_W_NS,
     'BibliographyDelete': BIBLIO_DELETE_W_NS,
+    'BibliographyEdit': BIBLIO_EDIT_W_NS,
     'BibliographyForm': BIBLIO_FORM_W_NS,
     'BibliographyFields': BIBLIO_FIELDS_W_NS,
     'BibliographyMap': BIBLIO_MAP_W_NS,
