@@ -2,10 +2,6 @@
 This module provides the glossary query form
 """
 
-from api_server.consts import (
-    PASS_PHRASE
-)
-
 import backendcore.data.form_filler as ff
 from backendcore.data.form_filler import (
     FLD_NM,
@@ -31,7 +27,6 @@ from bibliography.fields import (
     PUB_DATE,
     PUB_TYPE,
     REVIEWEES,
-    SEC_TYPE,
     SUBJECT,
     TITLE,
     TRANSLATORS,
@@ -39,11 +34,14 @@ from bibliography.fields import (
     VOLUME,
 )
 
-import sfa.securities.sec_type_query as sqry
+from lib_common.shared_flds import (
+    CREATE_SEC_FORM_FLD,
+    PASS_FORM_FLD,
+    SEC_SRCH_FORM_FLD,
+)
 
 AUTHORS_PROMPT = 'Authors:'
 KEYWORDS_PROMPT = 'Keywords:'
-SEC_TYPE_PROMPT = 'Security type:'
 TITLE_PROMPT = 'Title:'
 
 
@@ -66,13 +64,7 @@ BIBLIO_FORM_FLDS = [
         PARAM_TYPE: ff.QUERY_STR,
         OPT: True,
     },
-    {
-        FLD_NM: SEC_TYPE,
-        QSTN: SEC_TYPE_PROMPT,
-        PARAM_TYPE: ff.QUERY_STR,
-        ff.CHOICES: sqry.get_choices(),
-        OPT: True,
-    },
+    SEC_SRCH_FORM_FLD,
 ]
 
 
@@ -87,13 +79,7 @@ BIBLIO_CREATE_FORM_FLDS = [
         QSTN: AUTHORS_PROMPT,
         OPT: False,
     },
-    {
-        FLD_NM: SEC_TYPE,
-        QSTN: SEC_TYPE_PROMPT,
-        ff.CHOICES: sqry.get_choices(),
-        ff.DEFAULT: sqry.get_default(),
-        OPT: False,
-    },
+    CREATE_SEC_FORM_FLD,
     {
         FLD_NM: URL,
         QSTN: 'URL:',
@@ -189,11 +175,7 @@ BIBLIO_CREATE_FORM_FLDS = [
         QSTN: 'Digital Object Identifier (DOI):',
         OPT: True,
     },
-    {
-        FLD_NM: PASS_PHRASE,
-        QSTN: 'Enter your pass phrase:',
-        ff.INPUT_TYPE: ff.PASSWORD,
-    },
+    PASS_FORM_FLD,
 ]
 
 

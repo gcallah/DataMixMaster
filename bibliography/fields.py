@@ -7,7 +7,6 @@ from backendcore.data.fields import (
     WIDTH,
 )
 from backendcore.data.form_filler import (
-    CHOICES,
     DESCR,
     DISP_NAME,
     DATE,
@@ -15,7 +14,10 @@ from backendcore.data.form_filler import (
 )
 from common.constants import OBJ_ID_NM
 
-import sfa.securities.sec_type_query as sqry
+from lib_common.shared_flds import (
+    SEC_TYPE,
+    SEC_TYPE_FLD
+)
 
 ABSTRACT = 'abstract'
 AUTHORS = 'authors'
@@ -35,7 +37,6 @@ PUB_DATE = 'date'
 PUB_TYPE = 'pub_type'
 REVIEWEES = 'reviewees'
 SUBJECT = 'subject'
-SEC_TYPE = 'sec_type'
 TITLE = 'title'
 TRANSLATORS = 'translators'
 VOLUME = 'volume'
@@ -54,11 +55,7 @@ BIBLIO_FIELDS = {
         DISP_NAME: 'Authors',
         DESCR: "The publication's authors",
     },
-    SEC_TYPE: {
-        DISP_NAME: 'Security type',
-        DESCR: 'Which security type the entry relates to.',
-        CHOICES: sqry.get_choices(),
-    },
+    SEC_TYPE: SEC_TYPE_FLD,
     JOURNAL: {
         DISP_NAME: 'Journal',
     },

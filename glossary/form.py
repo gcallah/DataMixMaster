@@ -6,20 +6,19 @@ import backendcore.data.form_filler as ff
 
 from backendcore.data.form_filler import FLD_NM
 
-from api_server.consts import (
-    PASS_PHRASE
-)
-
 from glossary.fields import (
     ACRONYM,
     DEFINITION,
     MORE_INFO,
-    SEC_TYPE,
     SOURCE,
     TERM,
 )
 
-import sfa.securities.sec_type_query as sqry
+from lib_common.shared_flds import (
+    CREATE_SEC_FORM_FLD,
+    PASS_FORM_FLD,
+    SEC_SRCH_FORM_FLD,
+)
 
 TERM_PROMPT = 'Term:'
 ACRO_PROMPT = 'Acronym:'
@@ -42,13 +41,7 @@ GLOSSARY_FORM_FLDS = [
         ff.PARAM_TYPE: ff.QUERY_STR,
         ff.OPT: True,
     },
-    {
-        FLD_NM: SEC_TYPE,
-        ff.QSTN: 'Security type:',
-        ff.PARAM_TYPE: ff.QUERY_STR,
-        ff.CHOICES: sqry.get_choices(),
-        ff.OPT: True,
-    },
+    SEC_SRCH_FORM_FLD,
 ]
 
 GLOSSARY_CREATE_FORM_FLDS = [
@@ -67,13 +60,7 @@ GLOSSARY_CREATE_FORM_FLDS = [
         ff.QSTN: 'Definition:',
         ff.FLD_LEN: 80,
     },
-    {
-        FLD_NM: SEC_TYPE,
-        ff.QSTN: 'Security type:',
-        ff.CHOICES: sqry.get_choices(),
-        ff.DEFAULT: sqry.get_default(),
-        ff.OPT: False,
-    },
+    CREATE_SEC_FORM_FLD,
     {
         ff.FLD_NM: SOURCE,
         ff.QSTN: 'Source:',
@@ -83,11 +70,7 @@ GLOSSARY_CREATE_FORM_FLDS = [
         ff.QSTN: 'A link to more information:',
         ff.OPT: True,
     },
-    {
-        ff.FLD_NM: PASS_PHRASE,
-        ff.QSTN: 'Pass phrase:',
-        ff.INPUT_TYPE: ff.PASSWORD,
-    },
+    PASS_FORM_FLD,
 ]
 
 

@@ -1,0 +1,42 @@
+from api_server.consts import (PASS_PHRASE)
+
+import backendcore.data.form_filler as ff
+
+import sfa.securities.sec_type_query as sqry
+
+
+SEC_TYPE = 'sec_type'
+SEC_TYPE_PROMPT = 'Security type:'
+
+
+SEC_SRCH_FORM_FLD = {
+    ff.FLD_NM: SEC_TYPE,
+    ff.QSTN: 'Security type:',
+    ff.PARAM_TYPE: ff.QUERY_STR,
+    ff.CHOICES: sqry.get_choices(),
+    ff.OPT: True,
+}
+
+
+SEC_TYPE_FLD = {
+    ff.DISP_NAME: 'Security type',
+    ff.DESCR: 'Which security type the entry relates to.',
+    ff.CHOICES: sqry.get_choices(),
+    ff.DEFAULT: sqry.get_default(),
+}
+
+
+PASS_FORM_FLD = {
+    ff.FLD_NM: PASS_PHRASE,
+    ff.QSTN: 'Pass phrase:',
+    ff.INPUT_TYPE: ff.PASSWORD,
+}
+
+
+CREATE_SEC_FORM_FLD = {
+    ff.FLD_NM: SEC_TYPE,
+    ff.QSTN: SEC_TYPE_PROMPT,
+    ff.CHOICES: sqry.get_choices(),
+    ff.DEFAULT: sqry.get_default(),
+    ff.OPT: False,
+}
