@@ -36,7 +36,6 @@ PUBLISHER = 'publisher'
 PUB_DATE = 'date'
 PUB_TYPE = 'pub_type'
 REVIEWEES = 'reviewees'
-SUBJECT = 'subject'
 TITLE = 'title'
 TRANSLATORS = 'translators'
 VOLUME = 'volume'
@@ -123,9 +122,6 @@ BIBLIO_FIELDS = {
     PUB_TYPE: {
         DISP_NAME: 'Publication Type',
         HIDDEN: True,
-    },
-    SUBJECT: {
-        DISP_NAME: 'Subject',
     },
     TRANSLATORS: {
         DISP_NAME: "Translators",

@@ -27,7 +27,6 @@ from bibliography.fields import (
     PUB_DATE,
     PUB_TYPE,
     REVIEWEES,
-    SUBJECT,
     TITLE,
     TRANSLATORS,
     URL,
@@ -98,11 +97,6 @@ BIBLIO_CREATE_FORM_FLDS = [
     {
         FLD_NM: PUBLISHER,
         QSTN: 'Publisher:',
-        OPT: True,
-    },
-    {
-        FLD_NM: SUBJECT,
-        QSTN: 'Subject:',
         OPT: True,
     },
     {
