@@ -58,6 +58,7 @@ TITLE_PROMPT = 'Title:'
 
 
 BIBLIO_FORM_FLDS = [
+    INSTRUCTIONS_FLD,
     {
         FLD_NM: AUTHORS,
         QSTN: AUTHORS_PROMPT,
