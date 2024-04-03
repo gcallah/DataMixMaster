@@ -51,7 +51,7 @@ def regex_search(fld_nm: str, val: str, data: dict):
     """
     matches = {}
     for key, rec in data.items():
-        if re.search(val, rec[fld_nm], re.IGNORECASE):
+        if re.search(val, rec.get(fld_nm, ''), re.IGNORECASE):
             matches[key] = rec
     return matches
 
@@ -69,7 +69,7 @@ def regex_intersect_search(fld_dict, data):
         for fld_nm, srch in fld_dict.items():
             if not srch:
                 srch = ""
-            if not re.search(srch, rec[fld_nm], re.IGNORECASE):
+            if not re.search(srch, rec.get(fld_nm, ''), re.IGNORECASE):
                 match_flag = False
         if match_flag is True:
             matches[key] = rec

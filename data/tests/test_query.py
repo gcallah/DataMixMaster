@@ -214,3 +214,15 @@ def test_regex_intersect_search_none_fld():
     assert KEY1 in res
     assert KEY2 not in res
     assert KEY3 in res
+
+
+def test_regex_intersect_search_nonexistant_fld():
+    fld_dict = {
+        "fake_fld": "random val"
+    }
+    res = qry.regex_intersect_search(fld_dict, TEST_DICT_VALS)
+    assert KEY1 not in res
+    assert KEY2 not in res
+    assert KEY3 not in res
+
+    
