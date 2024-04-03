@@ -234,27 +234,27 @@ def test_glossary_map(mock_fetch_dict):
 
 
 @patch('glossary.query.is_valid_phrase', return_value=False, autospec=True)
-def test_edit_glossary_bad_phrase(mock_phrase_ok):
+def test_update_glossary_bad_phrase(mock_phrase_ok):
     """
     """
     resp = TEST_CLIENT.put(f'{ep.GLOSSARY_EDIT_W_NS}/term', json=TEST_GLOSSARY_ENTRY)
     assert resp.status_code == NOT_ACCEPTABLE
 
 
-@patch("glossary.query.edit", autospec=True, return_value=True)
-def test_edit_glossary(mock_edit_entry):
+@patch("glossary.query.update", autospec=True, return_value=True)
+def test_update_glossary(mock_update_entry):
     """
-    Can we successfull edit an entry?
+    Can we successfull update an entry?
     """
     TEST_JSON = {ep.PASSWORD: 'Does not matter!', DEFINITION: 'New def'}
     resp = TEST_CLIENT.put(f'{ep.GLOSSARY_EDIT_W_NS}/term', json=TEST_JSON)
     assert resp.status_code == OK
 
 
-@patch("glossary.query.edit", autospec=True, return_value=False)
-def test_edit_glossary_no_match(mock_edit_entry):
+@patch("glossary.query.update", autospec=True, return_value=False)
+def test_update_glossary_no_match(mock_update_entry):
     """
-    Does trying to edit a non existant glossary entry return a not found
+    Does trying to update a non existant glossary entry return a not found
     error?
     """
     TEST_JSON = {ep.PASSWORD: 'Does not matter!', DEFINITION: 'New def'}
