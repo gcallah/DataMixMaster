@@ -146,6 +146,21 @@ def test_delete_not_there(mock_fetch, new_dcollect):
 
 @patch('backendcore.data.db_connect.fetch_all', autospec=True,
        return_value=TEST_LIST)
+@patch('backendcore.data.db_connect.update_success', autospec=True,
+       return_value=True)
+def test_update(mock_fetch, mock_update, new_dcollect):
+    assert new_dcollect.update(VAL1, DIFF_REC)
+
+
+@patch('backendcore.data.db_connect.fetch_all', autospec=True,
+       return_value=TEST_LIST)
+def test_update_not_there(mock_fetch, new_dcollect):
+    with pytest.raises(ValueError):
+        new_dcollect.update('Not an existing key!', DIFF_REC)
+
+
+@patch('backendcore.data.db_connect.fetch_all', autospec=True,
+       return_value=TEST_LIST)
 def test_clear_cache(mock_fetch, new_dcollect):
     assert new_dcollect.exists(VAL1)
     new_dcollect.clear_cache()

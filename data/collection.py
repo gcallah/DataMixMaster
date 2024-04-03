@@ -84,11 +84,20 @@ class DataCollection(object):
         """
         key_val = rec[self.key_fld]
         if self.exists(key_val):
-            raise ValueError(f'{key_val=} already exists in the database.')
-        else:
-            ret = dbc.insert_doc(self.db_nm, self.collect_nm, rec)
-            self.clear_cache()
-            return ret
+            raise ValueError(f'Attempt to add an existent {key_val=}')
+        ret = dbc.insert_doc(self.db_nm, self.collect_nm, rec)
+        self.clear_cache()
+        return ret
+
+    def update(self, key_val: str, update_dict: dict):
+        if not self.exists(key_val):
+            raise ValueError(f'Attempt to update a non-existent {key_val=}')
+        ret = dbc.update_doc(self.db_nm,
+                             self.collect_nm,
+                             {self.key_fld: key_val},
+                             update_dict)
+        self.clear_cache()
+        return dbc.update_success(ret)
 
     def delete(self, key_val: str):
         """
@@ -97,9 +106,7 @@ class DataCollection(object):
         Otherwise, return the DB result of the delete.
         """
         if not self.exists(key_val):
-            raise ValueError(f'{key_val=} does not exist in the database.')
-        else:
-            ret = dbc.del_one(self.db_nm, self.collect_nm,
-                              {self.key_fld: key_val})
-            self.clear_cache()
-            return ret
+            raise ValueError(f'Attempt to delete a non-existent {key_val=}.')
+        ret = dbc.del_one(self.db_nm, self.collect_nm, {self.key_fld: key_val})
+        self.clear_cache()
+        return ret
