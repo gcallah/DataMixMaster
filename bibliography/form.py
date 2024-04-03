@@ -7,7 +7,8 @@ from backendcore.data.form_filler import (
     FLD_NM,
     OPT,
     PARAM_TYPE,
-    QSTN
+    QSTN,
+    FLD_LEN,
 )
 
 from bibliography.fields import (
@@ -27,7 +28,6 @@ from bibliography.fields import (
     PUB_DATE,
     PUB_TYPE,
     REVIEWEES,
-    SUBJECT,
     TITLE,
     TRANSLATORS,
     URL,
@@ -39,6 +39,18 @@ from lib_common.shared_flds import (
     PASS_FORM_FLD,
     SEC_SRCH_FORM_FLD,
 )
+
+PUB_TYPE_DEFAULT = 'WWW'
+
+PUB_TYPE_CHOICES = {
+    'ARTI': 'Article',
+    'BLOG': 'Blog post',
+    'BOOK': 'Book',
+    'REVW': 'Book review',
+    'COMM': 'Comment',
+    'PAPR': 'Paper',
+    PUB_TYPE_DEFAULT: 'Website',
+}
 
 AUTHORS_PROMPT = 'Authors:'
 KEYWORDS_PROMPT = 'Keywords:'
@@ -73,6 +85,7 @@ BIBLIO_CREATE_FORM_FLDS = [
         FLD_NM: TITLE,
         QSTN: TITLE_PROMPT,
         OPT: False,
+        FLD_LEN: 70,
     },
     {
         FLD_NM: AUTHORS,
@@ -94,15 +107,12 @@ BIBLIO_CREATE_FORM_FLDS = [
         FLD_NM: PUB_TYPE,
         QSTN: 'Publication type:',
         OPT: True,
+        ff.CHOICES: PUB_TYPE_CHOICES,
+        ff.DEFAULT: PUB_TYPE_DEFAULT,
     },
     {
         FLD_NM: PUBLISHER,
         QSTN: 'Publisher:',
-        OPT: True,
-    },
-    {
-        FLD_NM: SUBJECT,
-        QSTN: 'Subject:',
         OPT: True,
     },
     {
@@ -168,6 +178,7 @@ BIBLIO_CREATE_FORM_FLDS = [
     {
         FLD_NM: ABSTRACT,
         QSTN: 'Abstract:',
+        FLD_LEN: 200,
         OPT: True,
     },
     {

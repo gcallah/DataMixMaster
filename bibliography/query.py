@@ -13,6 +13,7 @@ from bibliography.fields import (
     AUTHORS,
     KEYWORDS,
     MONGO_ID,
+    SEC_TYPE,
     TITLE,
     URL,
 )
@@ -87,18 +88,26 @@ def get_choices():
     return deepcopy(choices)
 
 
-def search_by_authors_keywords_title(authors: str = "", keywords: str = "",
-                                     title: str = "") -> list:
+def search_by_authors_keywords_title(
+    authors: str = "", keywords: str = "", title: str = "", sec_type: list = []
+) -> list:
     """
     Makes a search based on authors, keywords, and title.
     Result is an intersection of the matching publications.
     """
+    curr_dict = {}
+    if sec_type:
+        for sec in sec_type:
+            new_dict = qry.fetch_by_fld_val(SEC_TYPE, sec, fetch_dict(), True)
+            curr_dict.update(new_dict)
+    else:
+        curr_dict = fetch_dict()
     REGEX_FLDS_DICT = {
         AUTHORS: authors,
         KEYWORDS: keywords,
         TITLE: title,
     }
-    return qry.regex_intersect_search(REGEX_FLDS_DICT, fetch_dict())
+    return qry.regex_intersect_search(REGEX_FLDS_DICT, curr_dict)
 
 
 def search_by_id(mongo_id):

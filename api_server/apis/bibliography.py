@@ -28,6 +28,7 @@ from bibliography.fields import (
     AUTHORS,
     KEYWORDS,
     TITLE,
+    SEC_TYPE,
 )
 import bibliography.form as form
 import bibliography.query as qry
@@ -81,11 +82,15 @@ class BibliographyMap(Resource):
         authors = args.get(AUTHORS)
         keywords = args.get(KEYWORDS)
         title = args.get(TITLE)
+        sec_type = args.get(SEC_TYPE)
+        if sec_type:
+            sec_type = sec_type.split(',')
         data = {}
-        if authors or keywords or title:
+        if authors or keywords or title or sec_type:
             data = qry.search_by_authors_keywords_title(authors,
                                                         keywords,
-                                                        title)
+                                                        title,
+                                                        sec_type)
         else:
             data = qry.fetch_dict()
         return {BIBLIO_MAP: qry.format_for_disp(data)}
@@ -95,7 +100,6 @@ NEW_BIBLIO_FLDS = api.model('AddBiblioEntry', {
     TITLE: fields.String,
     flds.PUB_TYPE: fields.String,
     flds.PUBLISHER: fields.String,
-    flds.SUBJECT: fields.String,
     flds.JOURNAL: fields.String,
     flds.PUB_DATE: fields.String,
     flds.VOLUME: fields.String,
@@ -183,7 +187,6 @@ EDIT_BIBLIO_FLDS = api.model('EditBiblioEntry', {
     TITLE: fields.String,
     flds.PUB_TYPE: fields.String,
     flds.PUBLISHER: fields.String,
-    flds.SUBJECT: fields.String,
     flds.JOURNAL: fields.String,
     flds.PUB_DATE: fields.String,
     flds.VOLUME: fields.String,
