@@ -7,7 +7,8 @@ from backendcore.data.form_filler import (
     FLD_NM,
     OPT,
     PARAM_TYPE,
-    QSTN
+    QSTN,
+    FLD_LEN,
 )
 
 from bibliography.fields import (
@@ -84,6 +85,7 @@ BIBLIO_CREATE_FORM_FLDS = [
         FLD_NM: TITLE,
         QSTN: TITLE_PROMPT,
         OPT: False,
+        FLD_LEN: 70,
     },
     {
         FLD_NM: AUTHORS,
@@ -176,6 +178,7 @@ BIBLIO_CREATE_FORM_FLDS = [
     {
         FLD_NM: ABSTRACT,
         QSTN: 'Abstract:',
+        FLD_LEN: 200,
         OPT: True,
     },
     {
