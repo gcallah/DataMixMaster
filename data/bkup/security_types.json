@@ -2,4 +2,4 @@
 {"_id":{"$oid":"660658df0f7c057481b8df0b"},"code":"ABS","name":"Asset-Backed Securities"}
 {"_id":{"$oid":"660659570f7c057481b8df0c"},"code":"CMBS","name":"Commercial Mortgage-Backed Securities"}
 {"_id":{"$oid":"6606596b0f7c057481b8df0d"},"code":"RMBS","name":"Residential Mortgage-Backed Securities"}
-{"_id":{"$oid":"660659cb0f7c057481b8df0e"},"code":"CLO","name":"Collaterlized Loan Obligations"}
+{"_id":{"$oid":"660659cb0f7c057481b8df0e"},"code":"CLO","name":"Collateralized Loan Obligations"}
