@@ -100,6 +100,7 @@ BIBLIO_CREATE_FORM_FLDS = [
     },
     {
         FLD_NM: KEYWORDS,
+        OPT: False,
         QSTN: KEYWORDS_PROMPT,
     },
     # the next one should be a choice field
