@@ -22,8 +22,6 @@ SEC_SRCH_FORM_FLD = {
 SEC_TYPE_FLD = {
     ff.DISP_NAME: 'Security type',
     ff.DESCR: 'Which security type the entry relates to.',
-    ff.CHOICES: sqry.get_choices(),
-    ff.DEFAULT: sqry.get_default(),
 }
 
 

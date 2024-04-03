@@ -39,6 +39,18 @@ from lib_common.shared_flds import (
     SEC_SRCH_FORM_FLD,
 )
 
+PUB_TYPE_DEFAULT = 'WWW'
+
+PUB_TYPE_CHOICES = {
+    'ARTI': 'Article',
+    'BLOG': 'Blog post',
+    'BOOK': 'Book',
+    'REVW': 'Book review',
+    'COMM': 'Comment',
+    'PAPR': 'Paper',
+    PUB_TYPE_DEFAULT: 'Website',
+}
+
 AUTHORS_PROMPT = 'Authors:'
 KEYWORDS_PROMPT = 'Keywords:'
 TITLE_PROMPT = 'Title:'
@@ -93,6 +105,8 @@ BIBLIO_CREATE_FORM_FLDS = [
         FLD_NM: PUB_TYPE,
         QSTN: 'Publication type:',
         OPT: True,
+        ff.CHOICES: PUB_TYPE_CHOICES,
+        ff.DEFAULT: PUB_TYPE_DEFAULT,
     },
     {
         FLD_NM: PUBLISHER,
