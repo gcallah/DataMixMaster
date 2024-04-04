@@ -14,6 +14,7 @@ from unittest.mock import patch
 import pytest
 
 from backendcore.env.env_utils import is_cicd_env
+from backendcore.data.db_connect import delete_success
 
 from common.constants import (
     DB_ID_LEN,
@@ -1187,10 +1188,12 @@ def test_del_bibliography_bad_entry(mock_del_entry):
 
 
 TEST_TITLE = "Test title"
+TEST_AUTHORS = "Fake author"
+TEST_KEYWORDS = "Test,Keywords"
 TEST_BIBLIO_ENTRY = {
     TITLE: TEST_TITLE,
-    AUTHORS: "Fake author",
-    KEYWORDS: "Test,Keywords,",
+    AUTHORS: TEST_AUTHORS,
+    KEYWORDS: TEST_KEYWORDS,
 }
 
 
@@ -1201,13 +1204,15 @@ def test_add_bibliography(mock_phrase_ok, mock_phrase_ok2):
     """
     resp = TEST_CLIENT.put(f'{ep.BIBLIO_ADD_W_NS}', json=TEST_BIBLIO_ENTRY)
     assert resp.status_code == OK
-    bqry.delete_by_title(TEST_TITLE, "fake password")
+    srch = bqry.search_by_authors_keywords_title(authors=TEST_AUTHORS)
+    _id = list(srch.keys())[0]
+    del_ret = bqry.delete(_id, "fake password")
 
 
 
 TEST_BIBLIO_EDIT_JSON = {ep.PASSWORD: 'Does not matter!', bqry.TITLE: 'Fake title'}
 
-@patch("bibliography.query.edit", autospec=True, return_value=True)
+@patch("bibliography.query.update", autospec=True, return_value=True)
 def test_edit_bibliography(mock_edit_entry):
     """
     Can we successfull edit an entry?
@@ -1217,7 +1222,7 @@ def test_edit_bibliography(mock_edit_entry):
     assert resp.status_code == OK
 
 
-@patch("bibliography.query.edit", autospec=True, return_value=False)
+@patch("bibliography.query.update", autospec=True, return_value=False)
 def test_edit_bibliography_no_match(mock_edit_entry):
     """
     Does trying to edit a non existant bibliography entry return a not found

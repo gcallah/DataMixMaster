@@ -108,6 +108,14 @@ class DataCollection(object):
         self.clear_cache()
         return dbc.update_success(ret)
 
+    def update_by_id(self, _id: str, update_dict: dict):
+        ret = dbc.update_doc(self.db_nm,
+                             self.collect_nm,
+                             dbc.create_id_filter(_id),
+                             update_dict)
+        self.clear_cache()
+        return dbc.update_success(ret)
+
     def delete(self, key_val: str):
         """
         Deletes a record by key_val.
@@ -117,5 +125,13 @@ class DataCollection(object):
         if not self.exists(key_val):
             raise ValueError(f'Attempt to delete a non-existent {key_val=}.')
         ret = dbc.del_one(self.db_nm, self.collect_nm, {self.key_fld: key_val})
+        self.clear_cache()
+        return ret
+
+    def delete_by_id(self, _id: str):
+        """
+        Deletes a record by its mongo_id
+        """
+        ret = dbc.del_by_id(self.db_nm, self.collect_nm, _id)
         self.clear_cache()
         return ret

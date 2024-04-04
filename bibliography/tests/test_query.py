@@ -31,7 +31,7 @@ def del_test_entry(mongo_id):
 
 
 def pre_del():
-    del_test_entry('65f081c8c51deeaf967eb94a')
+    del_test_entry('660ec117ab481df1b6f996d0')
 
 
 @pytest.fixture(scope='function')
@@ -39,7 +39,6 @@ def new_entry():
     """
     Creates a entry, but does not delete it after test runs.
     """
-    qry.empty_cache()
     return add_test_entry()
 
 
@@ -48,7 +47,6 @@ def temp_entry():
     """
     Creates a entry, then deletes it after test runs.
     """
-    qry.empty_cache()
     ret = add_test_entry()
     yield ret
     del_test_entry(ret)
@@ -63,6 +61,7 @@ def test_is_not_valid_phrase():
 
 
 def test_fetch_list(temp_entry):
+    pre_del()
     gloss = qry.fetch_list()
     assert isinstance(gloss, list)
     assert len(gloss) > 0

@@ -38,7 +38,6 @@ def needs_bib_collection(fn):
                                          no_id=False,
                                          sort_fld=TITLE,
                                          key_fld=MONGO_ID)
-        print(f'{bib_collect=}')
         return fn(*args, **kwargs)
     return wrapper
 
@@ -168,14 +167,15 @@ def add(entry, pass_phrase):
 @needs_bib_collection
 def delete(mongo_id, pass_phrase):
     global bib_collect
-    return bib_collect.delete(mongo_id)
+    ret = bib_collect.delete_by_id(mongo_id)
+    return ret
 
 
 @needs_bib_collection
 def update(_id, update_dict, pass_phrase):
     global bib_collect
     check_phrase(pass_phrase)
-    return bib_collect.update(_id, update_dict)
+    return bib_collect.update_by_id(_id, update_dict)
 
 
 def main():

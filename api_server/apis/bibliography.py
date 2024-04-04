@@ -117,6 +117,7 @@ NEW_BIBLIO_FLDS = api.model('AddBiblioEntry', {
     flds.ABSTRACT: fields.String,
     flds.DOI: fields.String,
     flds.URL: fields.String,
+    SEC_TYPE: fields.String,
     PASS_PHRASE: fields.String,
 })
 
@@ -183,7 +184,7 @@ class DeleteBibliographyEntry(Resource):
         return {MESSAGE: 'Bibliography entry deleted!'}
 
 
-EDIT_BIBLIO_FLDS = api.model('EditBiblioEntry', {
+UPDATE_BIBLIO_FLDS = api.model('UpdateBiblioEntry', {
     TITLE: fields.String,
     flds.PUB_TYPE: fields.String,
     flds.PUBLISHER: fields.String,
@@ -204,26 +205,27 @@ EDIT_BIBLIO_FLDS = api.model('EditBiblioEntry', {
     flds.ABSTRACT: fields.String,
     flds.DOI: fields.String,
     flds.URL: fields.String,
+    SEC_TYPE: fields.String,
     PASS_PHRASE: fields.String,
 })
 
 
 @api.route(f'/{EDIT}/<entry_id>')
-class EditBibliographyEntry(Resource):
+class UpdateBibliographyEntry(Resource):
     """
-    Edit a single bibliography entry.
+    Update a single bibliography entry.
     Requires an exact id match.
     """
     @api.response(HTTPStatus.OK, 'Success')
     @api.response(HTTPStatus.NOT_FOUND, 'Entry not found')
     @api.response(HTTPStatus.NOT_ACCEPTABLE, 'Not acceptable')
-    @api.expect(EDIT_BIBLIO_FLDS)
+    @api.expect(UPDATE_BIBLIO_FLDS)
     def put(self, entry_id):
         jdata = request.json
         pass_phrase = jdata.pop(PASS_PHRASE, None)
         try:
-            if not qry.edit(entry_id, jdata, pass_phrase):
+            if not qry.update(entry_id, jdata, pass_phrase):
                 raise wz.NotFound(f'Entry with id {entry_id=} not found')
         except ValueError as e:
-            raise wz.NotAcceptable(f'Error editing entry: {e}')
-        return {MESSAGE: 'Bibliography entry edited!'}
+            raise wz.NotAcceptable(f'Error updating entry: {e}')
+        return {MESSAGE: 'Bibliography entry updated!'}
