@@ -167,7 +167,7 @@ def add(entry, pass_phrase):
 @needs_bib_collection
 def delete(mongo_id, pass_phrase):
     global bib_collect
-    ret = bib_collect.delete_by_id(mongo_id)
+    ret = bib_collect.delete(mongo_id, by_id=True)
     return ret
 
 

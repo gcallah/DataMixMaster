@@ -30,10 +30,6 @@ def del_test_entry(mongo_id):
     return qry.delete(mongo_id, qry.TEST_GOOD_PHRASE)
 
 
-def pre_del():
-    del_test_entry('660ec117ab481df1b6f996d0')
-
-
 @pytest.fixture(scope='function')
 def new_entry():
     """
@@ -61,7 +57,6 @@ def test_is_not_valid_phrase():
 
 
 def test_fetch_list(temp_entry):
-    pre_del()
     gloss = qry.fetch_list()
     assert isinstance(gloss, list)
     assert len(gloss) > 0
