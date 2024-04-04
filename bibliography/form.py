@@ -67,14 +67,14 @@ BIBLIO_FORM_FLDS = [
         OPT: True,
     },
     {
-        FLD_NM: TITLE,
-        QSTN: TITLE_PROMPT,
+        FLD_NM: KEYWORDS,
+        QSTN: KEYWORDS_PROMPT,
         PARAM_TYPE: ff.QUERY_STR,
         OPT: True,
     },
     {
-        FLD_NM: KEYWORDS,
-        QSTN: KEYWORDS_PROMPT,
+        FLD_NM: TITLE,
+        QSTN: TITLE_PROMPT,
         PARAM_TYPE: ff.QUERY_STR,
         OPT: True,
     },

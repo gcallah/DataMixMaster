@@ -109,8 +109,8 @@ def get_choices():
 
 
 def search_by_authors_keywords_title(authors: str = '',
-                                     title: str = '',
                                      keywords: str = '',
+                                     title: str = '',
                                      sec_type: list = []) -> list:
     """
     Makes a search based on authors, and title.
