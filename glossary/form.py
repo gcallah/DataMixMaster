@@ -16,6 +16,7 @@ from glossary.fields import (
 
 from lib_common.shared_flds import (
     CREATE_SEC_FORM_FLD,
+    INSTRUCTIONS_FLD,
     PASS_FORM_FLD,
     SEC_SRCH_FORM_FLD,
 )
@@ -24,11 +25,7 @@ TERM_PROMPT = 'Term:'
 ACRO_PROMPT = 'Acronym:'
 
 GLOSSARY_FORM_FLDS = [
-    {
-        FLD_NM: 'Instructions',
-        ff.QSTN: 'Leave all fields blank to see all glossary entries.',
-        ff.INSTRUCTIONS: True,
-    },
+    INSTRUCTIONS_FLD,
     {
         FLD_NM: ACRONYM,
         ff.QSTN: ACRO_PROMPT,

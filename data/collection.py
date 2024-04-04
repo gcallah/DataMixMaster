@@ -18,6 +18,7 @@ class DataCollection(object):
 
     def __init__(self, db_nm: str, collect_nm: str, key_fld: str = CODE,
                  sort_fld: str = NAME, sort_order=dbc.ASC, no_id=True):
+        print('Constructing a DataCollection')
         # db_nm might be adjusted when testing.
         if collect_nm in self.collections_in_use:
             raise ValueError('Attempt to instantiate multiple instances of '
@@ -34,8 +35,11 @@ class DataCollection(object):
         self.data_list = None
         self.data_dict = None
 
+    def __str__(self):
+        return str(self.data_list)
+
     def fetch_list(self):
-        if not self.data_list:
+        if self.data_list is None:
             self.data_list = dbc.fetch_all(self.db_nm,
                                            self.collect_nm,
                                            no_id=self.no_id,
@@ -47,7 +51,7 @@ class DataCollection(object):
         """
         Sometimes it is more convenient to have a dictionary than a list!
         """
-        if not self.data_dict:
+        if self.data_dict is None:
             self.data_dict = qry.list_to_dict(self.key_fld,
                                               self.fetch_list())
         return deepcopy(self.data_dict)
@@ -77,14 +81,19 @@ class DataCollection(object):
         self.data_list = None
         self.data_dict = None
 
+    def empty_cache(self):  # for testing only!
+        print('Hit empty cache')
+        self.data_list = []
+        self.data_dict = {}
+
     def add(self, rec: dict):
         """
         Creates a new record.
         If a record already has the given key_val, raise ValueError.
         """
-        key_val = rec[self.key_fld]
+        key_val = rec.get(self.key_fld, None)
         if self.exists(key_val):
-            raise ValueError(f'Attempt to add an existent {key_val=}')
+            raise ValueError(f'Attempt to add an existing {key_val=}')
         ret = dbc.insert_doc(self.db_nm, self.collect_nm, rec)
         self.clear_cache()
         return ret

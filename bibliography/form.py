@@ -36,6 +36,7 @@ from bibliography.fields import (
 
 from lib_common.shared_flds import (
     CREATE_SEC_FORM_FLD,
+    INSTRUCTIONS_FLD,
     PASS_FORM_FLD,
     SEC_SRCH_FORM_FLD,
 )

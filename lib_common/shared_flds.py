@@ -9,6 +9,12 @@ SEC_TYPE = 'sec_type'
 SEC_TYPE_PROMPT = 'Security type:'
 
 
+INSTRUCTIONS_FLD = {
+    ff.FLD_NM: 'Instructions',
+    ff.QSTN: 'Leave all fields blank to see all glossary entries.',
+    ff.INSTRUCTIONS: True,
+}
+
 SEC_SRCH_FORM_FLD = {
     ff.FLD_NM: SEC_TYPE,
     ff.QSTN: 'Security type:',
