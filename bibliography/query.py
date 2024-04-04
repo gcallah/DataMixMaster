@@ -175,7 +175,7 @@ def delete(mongo_id, pass_phrase):
 def update(_id, update_dict, pass_phrase):
     global bib_collect
     check_phrase(pass_phrase)
-    return bib_collect.update_by_id(_id, update_dict)
+    return bib_collect.update(_id, update_dict, by_id=True)
 
 
 def main():

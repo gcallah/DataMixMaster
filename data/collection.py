@@ -98,20 +98,16 @@ class DataCollection(object):
         self.clear_cache()
         return ret
 
-    def update(self, key_val: str, update_dict: dict):
+    def update(self, key_val: str, update_dict: dict, by_id: bool = False):
         if not self.exists(key_val):
             raise ValueError(f'Attempt to update a non-existent {key_val=}')
+        if by_id:
+            search_dict = dbc.create_id_filter(key_val)
+        else:
+            search_dict = {self.key_fld: key_val}
         ret = dbc.update_doc(self.db_nm,
                              self.collect_nm,
-                             {self.key_fld: key_val},
-                             update_dict)
-        self.clear_cache()
-        return dbc.update_success(ret)
-
-    def update_by_id(self, _id: str, update_dict: dict):
-        ret = dbc.update_doc(self.db_nm,
-                             self.collect_nm,
-                             dbc.create_id_filter(_id),
+                             search_dict,
                              update_dict)
         self.clear_cache()
         return dbc.update_success(ret)
