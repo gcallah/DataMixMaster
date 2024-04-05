@@ -1,6 +1,8 @@
 """
 consts.py: constants for the api_server package.
 """
+from common.api_consts import AUTH_KEY  # noqa F401
+
 from data.rpt_query import USER  # noqa F401
 
 import datasource.data_source as dsrc
@@ -23,7 +25,6 @@ AMI = 'AMI'
 AMIS = 'Area Median Incomes'
 AMI_FIELDS = 'AMI fields'
 API_PRE = 'APIs'
-AUTH_KEY = 'Auth-Key'
 CENSUS_TRACTS = 'CensusTracts'
 CHAT = 'chat'
 CHOICES = 'choices'

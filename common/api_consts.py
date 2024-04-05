@@ -15,6 +15,7 @@ API_ID = 'API_ID'
 API_KEY_FLD = 'api_key'
 API_NM = 'name'  # get rid of this soon!
 API_SUBSET = 'APIsubset'
+AUTH_KEY = 'Auth-Key'
 BY_COL_NM = 'BY_NAME'
 CAT_CODE = 'cat_code'
 CAT_CODE2 = 'cat_code2'

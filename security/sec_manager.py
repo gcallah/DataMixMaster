@@ -3,16 +3,80 @@ Manager of security protocols.
 Each protocol has a unique name.
 Attempts to add a name a second time will fail with a ValueError.
 """
+import backendcore.data.to_json as tjs
+
+from common.api_consts import (
+    AUTH_KEY,
+    PASS_PHRASE,
+)
+
+IP_ADDRESS = 'ipAddress'
+VALID_USERS = 'validUsers'
+
+BAD_TYPE = 'Bad type for: '
 
 sec_manager = {}
 
 
+class SecChecks(object):
+    """
+    The defaults will mean no checks.
+    """
+    def __init__(self,
+                 auth_key=False,
+                 pass_phrase=None,
+                 valid_users=None,
+                 ip_address=None):
+        if not isinstance(auth_key, bool):
+            raise TypeError(f'{BAD_TYPE}{type(auth_key)=}')
+        if pass_phrase and not isinstance(pass_phrase, str):
+            raise TypeError(f'{BAD_TYPE}{type(pass_phrase)=}')
+        if valid_users:
+            if not isinstance(valid_users, list):
+                raise TypeError(f'{BAD_TYPE}{type(valid_users)=}')
+            for user in valid_users:
+                if not isinstance(user, str):
+                    raise TypeError(f'{BAD_TYPE}{type(user)=}')
+        if ip_address and not isinstance(ip_address, str):
+            raise TypeError(f'{BAD_TYPE}{type(ip_address)=}')
+        self.checks = {
+            AUTH_KEY: auth_key,
+            PASS_PHRASE: pass_phrase,
+            VALID_USERS: valid_users,
+            IP_ADDRESS: ip_address,
+        }
+
+    def __str__(self):
+        return str(self.checks)
+
+    def to_json(self):
+        tjs.to_json(self)
+
+
 class SecProtocol(object):
-    def __init__(self, name, create=None, read=None, update=None, delete=None):
+    """
+    The defaults will mean no checks for anything.
+    """
+    def __init__(self,
+                 name,
+                 create=SecChecks(),
+                 read=SecChecks(),
+                 update=SecChecks(),
+                 delete=SecChecks()):
+        if not isinstance(name, str):
+            raise TypeError(f'{BAD_TYPE}{type(name)=}')
         self.name = name
+        if not isinstance(create, SecChecks):
+            raise TypeError(f'{BAD_TYPE}{type(create)=}')
         self.create = create
+        if not isinstance(read, SecChecks):
+            raise TypeError(f'{BAD_TYPE}{type(read)=}')
         self.read = read
+        if not isinstance(update, SecChecks):
+            raise TypeError(f'{BAD_TYPE}{type(update)=}')
         self.update = update
+        if not isinstance(delete, SecChecks):
+            raise TypeError(f'{BAD_TYPE}{type(delete)=}')
         self.delete = delete
 
 
@@ -33,3 +97,11 @@ def delete(name):
         del sec_manager[name]
     else:
         raise ValueError(f'Attempt to delete non-existent protocol: {name=}')
+
+
+def main():
+    print(SecChecks())
+
+
+if __name__ == '__main__':
+    main()
