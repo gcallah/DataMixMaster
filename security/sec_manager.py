@@ -15,6 +15,11 @@ VALID_USERS = 'validUsers'
 
 BAD_TYPE = 'Bad type for: '
 
+CREATE = 'create'
+READ = 'read'
+UPDATE = 'update'
+DELETE = 'delete'
+
 sec_manager = {}
 
 
@@ -79,6 +84,22 @@ class SecProtocol(object):
             raise TypeError(f'{BAD_TYPE}{type(delete)=}')
         self.delete = delete
 
+    def __str__(self):
+        str_rep = str(self.to_json())
+        print(f'{str_rep=}')
+        return str(str_rep)
+
+    def __repr__(self):
+        return str(self)
+
+    def to_json(self):
+        return {
+            CREATE: self.create.to_json(),
+            READ: self.read.to_json(),
+            UPDATE: self.update.to_json(),
+            DELETE: self.delete.to_json(),
+        }
+
 
 def get(name: str):
     return sec_manager.get(name, None)
@@ -100,7 +121,7 @@ def delete(name):
 
 
 def main():
-    print(SecChecks())
+    print(SecProtocol('test protocol').to_json())
 
 
 if __name__ == '__main__':

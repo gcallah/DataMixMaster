@@ -13,11 +13,18 @@ GOOD_AUTH_KEY = True
 GOOD_PASS_PHRASE = 'A pass phrase'
 GOOD_IP_ADDRESS = '127.0.0.1'
 GOOD_VALID_USERS = ['gene@mac.com', 'kris@smack.com']
+TEST_NAME = 'test name'
 
 GOOD_SEC_CHECKS = sm.SecChecks(auth_key=GOOD_AUTH_KEY,
                                pass_phrase=GOOD_PASS_PHRASE,
                                ip_address=GOOD_IP_ADDRESS,
                                valid_users=GOOD_VALID_USERS,)
+
+GOOD_PROTOCOL = sm.SecProtocol(TEST_NAME,
+                               create=GOOD_SEC_CHECKS,
+                               read=GOOD_SEC_CHECKS,
+                               update=GOOD_SEC_CHECKS,
+                               delete=GOOD_SEC_CHECKS)
 
 NOT_A_STR = 17  # could be any non-str value!
 
@@ -67,12 +74,12 @@ def test_sec_checks_to_json():
 
 
 def test_init_protocol_w_defaults():
-    assert isinstance(sm.SecProtocol('some name'), sm.SecProtocol)
+    assert isinstance(sm.SecProtocol(TEST_NAME), sm.SecProtocol)
 
 
 def test_init_protocol_w_good_vals():
     assert isinstance(sm.SecProtocol(
-                          'some name',
+                          TEST_NAME,
                           create=GOOD_SEC_CHECKS,
                           read=GOOD_SEC_CHECKS,
                           update=GOOD_SEC_CHECKS,
@@ -104,6 +111,11 @@ def test_init_protocol_w_bad_update():
 def test_init_protocol_w_bad_delete():
     with pytest.raises(TypeError):
         sm.SecProtocol('a name', delete='Not a sec check obj')
+
+
+def test_protocol_to_json():
+    json_str = json.dumps(GOOD_PROTOCOL.to_json())
+    assert(isinstance(json_str, str))
 
 
 def add_protocol():
