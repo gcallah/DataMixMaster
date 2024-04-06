@@ -69,8 +69,14 @@ def test_init_sec_checks_bad_pass_phrase():
 
 
 def test_sec_checks_to_json():
-    json_str = json.dumps(GOOD_SEC_CHECKS.to_json())
+    json_obj = GOOD_SEC_CHECKS.to_json()
+    assert json_obj is not None
+    json_str = json.dumps(json_obj)
     assert(isinstance(json_str, str))
+
+
+def test_sec_checks_str():
+    assert(isinstance(str(GOOD_SEC_CHECKS), str))
 
 
 def test_init_protocol_w_defaults():
@@ -113,13 +119,19 @@ def test_init_protocol_w_bad_delete():
         sm.SecProtocol('a name', delete='Not a sec check obj')
 
 
+def test_protocol_str():
+    assert(isinstance(str(GOOD_PROTOCOL), str))
+
+
 def test_protocol_to_json():
-    json_str = json.dumps(GOOD_PROTOCOL.to_json())
+    json_obj = GOOD_PROTOCOL.to_json()
+    assert json_obj is not None
+    json_str = json.dumps(json_obj)
     assert(isinstance(json_str, str))
 
 
 def add_protocol():
-    sm.add(TEST_PROTOCOL_NM, TEST_PROTOCOL)
+    sm.add(TEST_PROTOCOL)
 
 
 @pytest.fixture(scope='function')
@@ -144,13 +156,13 @@ def test_get_protocol(temp_protocol):
 
 
 def test_add():
-    sm.add(TEST_PROTOCOL_NM, TEST_PROTOCOL)
+    sm.add(TEST_PROTOCOL)
     sm.delete(TEST_PROTOCOL_NM)
 
 
 def test_add_duplicate(temp_protocol):
     with pytest.raises(ValueError):
-        sm.add(TEST_PROTOCOL_NM, TEST_PROTOCOL)
+        sm.add(TEST_PROTOCOL)
 
 
 def test_delete(new_protocol):

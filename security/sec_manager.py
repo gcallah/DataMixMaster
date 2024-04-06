@@ -55,7 +55,7 @@ class SecChecks(object):
         return str(self.checks)
 
     def to_json(self):
-        tjs.to_json(self)
+        return tjs.to_json(self)
 
 
 class SecProtocol(object):
@@ -86,26 +86,31 @@ class SecProtocol(object):
 
     def __str__(self):
         str_rep = str(self.to_json())
-        print(f'{str_rep=}')
-        return str(str_rep)
+        return str_rep
 
     def __repr__(self):
         return str(self)
 
     def to_json(self):
         return {
-            CREATE: self.create.to_json(),
-            READ: self.read.to_json(),
-            UPDATE: self.update.to_json(),
-            DELETE: self.delete.to_json(),
+            self.name: {
+                CREATE: self.create.to_json(),
+                READ: self.read.to_json(),
+                UPDATE: self.update.to_json(),
+                DELETE: self.delete.to_json(),
+            }
         }
+
+    def get_name(self):
+        return self.name
 
 
 def get(name: str):
     return sec_manager.get(name, None)
 
 
-def add(name, protocol):
+def add(protocol):
+    name = protocol.get_name()
     if name in sec_manager:
         raise ValueError(f"Can't add duplicate name to sec_manager: {name=}")
     if not isinstance(protocol, SecProtocol):
@@ -121,7 +126,12 @@ def delete(name):
 
 
 def main():
-    print(SecProtocol('test protocol').to_json())
+    create = SecChecks(valid_users=['gcallah@mac.com'],
+                       auth_key=True)
+    print(create.to_json())
+    sp = SecProtocol('test protocol',
+                     create=create)
+    print(sp.to_json())
 
 
 if __name__ == '__main__':
