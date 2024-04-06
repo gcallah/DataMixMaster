@@ -5,13 +5,47 @@ from api_server.consts import (
     HMDA_ACCESS_TOKEN,
 )
 from common.api_consts import (
-    BY_COL_NM, CITE, COL_HDR_PATH, API_ID, ACTIVE,
-    COLS, DATA_PATH, DOMAIN, CREATE_DATE, API_SUBSET,
-    KEY_TYPE, NAME, PARAMS, PK_NM, STYPE, DESCR, DTYPE,
-    RENAME, URL, STRUCT, DICT, LIST, DICT_TYPE, KEY,
-    VAL, POS_TYPE, POS, POS_SINGLE, ANY, ALL, COUNTRY,
-    LEGACY, PATHING_LEGACY, SOURCE, PK_FMT, CAT_CODE,
-    UNITS, TIME_SERIES,
+    ACTIVE,
+    ANY,
+    ALL,
+    API_ID,
+    API_SUBSET,
+    BY_COL_NM,
+    CAT_CODE,
+    CITE,
+    COLS,
+    COL_HDR_PATH,
+    COUNTRY,
+    CREATE_DATE,
+    DATA_COL,
+    DATA_COL_LEGACY,
+    DATA_PATH,
+    DESCR,
+    DICT,
+    DICT_TYPE,
+    DOMAIN,
+    DTYPE,
+    KEY,
+    KEY_TYPE,
+    LEGACY,
+    LIST,
+    NAME,
+    PARAMS,
+    PATHING_LEGACY,
+    PK_FMT,
+    PK_NM,
+    POS,
+    POS_SINGLE,
+    POS_TYPE,
+    RENAME,
+    SOURCE,
+    STATE_CODE,
+    STRUCT,
+    STYPE,
+    TIME_SERIES,
+    UNITS,
+    URL,
+    VAL,
 )
 import backendcore.data.db_connect as dbc
 import api_data.api_query as apis
@@ -386,7 +420,7 @@ def add_aggr_api(areas, aggr_type, field, geo_level):
                               POS: 'Mortgage Aggregates'},
                              {STRUCT: LIST, POS_TYPE: ANY},
                              {STRUCT: DICT, DICT_TYPE: KEY, POS_TYPE: ALL}],
-              LEGACY: {PATHING_LEGACY: False},
+              LEGACY: {PATHING_LEGACY: False, DATA_COL_LEGACY: False},
               PARAMS: {ACCESS_TOKEN: HMDA_ACCESS_TOKEN},
               'loader': 'UrlLoader',
               CREATE_DATE: datetime.today().strftime('%Y/%m/%d'),
@@ -395,8 +429,13 @@ def add_aggr_api(areas, aggr_type, field, geo_level):
               KEY_TYPE: BY_COL_NM,
               PK_NM: fldsd.YEAR,
               SOURCE: 'HMDA',
-              PK_FMT: '%Y'
+              PK_FMT: '%Y',
+              DATA_COL: combined_fld_name,
             }
+
+        if geo_level == agflds.STATE:
+            api[STATE_CODE] = area_code
+
         print(api)
         dbc.insert_doc(db_nm=dbc.API_DB, collect_nm=apis.API_COLLECT,
                        doc=api, with_date=False)
@@ -414,8 +453,8 @@ def main():
     areas = stq.fetch_dict()
     add_aggr_api(areas=areas,
                  geo_level=agflds.STATE,
-                 aggr_type=agflds.MED,
-                 field=fldsd.LOAN_AMT)
+                 aggr_type=agflds.MED_LIN_DIST,
+                 field=fldsd.DEBT_TO_INC)
 
 
 if __name__ == '__main__':
