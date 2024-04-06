@@ -147,12 +147,12 @@ def new_protocol():
     add_protocol()
 
 
-def test_get_missing_protocol():
-   assert sm.get('Not a security protocol!') is None
+def test_fetch_by_key_missing_protocol():
+   assert sm.fetch_by_key('Not a security protocol!') is None
 
 
-def test_get_protocol(temp_protocol):
-   assert sm.get(TEST_PROTOCOL_NM) is not None
+def test_fetch_by_key_protocol(temp_protocol):
+   assert sm.fetch_by_key(TEST_PROTOCOL_NM) is not None
 
 
 def test_add():
@@ -167,7 +167,7 @@ def test_add_duplicate(temp_protocol):
 
 def test_delete(new_protocol):
     sm.delete(TEST_PROTOCOL_NM)
-    assert sm.get(TEST_PROTOCOL_NM) is None
+    assert sm.fetch_by_key(TEST_PROTOCOL_NM) is None
 
 
 def test_delete_missing():

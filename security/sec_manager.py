@@ -105,7 +105,7 @@ class SecProtocol(object):
         return self.name
 
 
-def get(name: str):
+def fetch_by_key(name: str):
     return sec_manager.get(name, None)
 
 
