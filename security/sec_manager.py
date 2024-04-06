@@ -29,12 +29,12 @@ class SecChecks(object):
     """
     def __init__(self,
                  auth_key=False,
-                 pass_phrase=None,
+                 pass_phrase=False,
                  valid_users=None,
                  ip_address=None):
         if not isinstance(auth_key, bool):
             raise TypeError(f'{BAD_TYPE}{type(auth_key)=}')
-        if pass_phrase and not isinstance(pass_phrase, str):
+        if not isinstance(pass_phrase, bool):
             raise TypeError(f'{BAD_TYPE}{type(pass_phrase)=}')
         if valid_users:
             if not isinstance(valid_users, list):
@@ -123,6 +123,17 @@ def delete(name):
         del sec_manager[name]
     else:
         raise ValueError(f'Attempt to delete non-existent protocol: {name=}')
+
+
+gloss_checks = SecChecks(valid_users=['gcallah@mac.com',
+                                      'vincentlaran@gmail.com',
+                                      'Elen.Callahan@StructuredFinance.org',],
+                         auth_key=True, pass_phrase=True)
+glossary_protocol = SecProtocol('Glossary',
+                                create=gloss_checks,
+                                delete=gloss_checks,
+                                update=gloss_checks)
+add(glossary_protocol)
 
 
 def main():

@@ -10,7 +10,7 @@ TEST_PROTOCOL_NM = 'Test-Protocol'
 TEST_PROTOCOL = sm.SecProtocol(TEST_PROTOCOL_NM)
 
 GOOD_AUTH_KEY = True
-GOOD_PASS_PHRASE = 'A pass phrase'
+GOOD_PASS_PHRASE = True
 GOOD_IP_ADDRESS = '127.0.0.1'
 GOOD_VALID_USERS = ['gene@mac.com', 'kris@smack.com']
 TEST_NAME = 'test name'

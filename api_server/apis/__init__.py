@@ -19,11 +19,18 @@ from api_server.apis.hmda_data import api as hmda_data
 from api_server.apis.infra import api as infra
 from api_server.apis.menus import api as menu_data
 from api_server.apis.report import api as report
+from api_server.apis.sec_manager import api as sec_manager
 from api_server.apis.user_data import api as user_data
 from api_server.apis.user_pay import api as user_pay
 
 from api_server.apis.api_data import (  # noqa F401
     DATE_RANGE_NM,
+)
+
+from api_server.apis.bibliography import ( # noqa F401
+    BIBLIO_FIELDS,
+    BIBLIO_FORM,
+    BIBLIO_MAP,
 )
 
 from api_server.apis.dsrcs import (  # noqa F401
@@ -72,12 +79,6 @@ from api_server.apis.report import (  # noqa F401
     RPT_DESTS,
     RPT_DEST_STR,
     RPT_ID,
-)
-
-from api_server.apis.bibliography import ( # noqa F401
-    BIBLIO_FIELDS,
-    BIBLIO_FORM,
-    BIBLIO_MAP,
 )
 
 from api_server.apis.user_data import (  # noqa F401
@@ -136,6 +137,7 @@ api.add_namespace(hmda_data)
 api.add_namespace(infra)
 api.add_namespace(menu_data)
 api.add_namespace(report)
+api.add_namespace(sec_manager)
 api.add_namespace(user_data)
 api.add_namespace(user_pay)
 
