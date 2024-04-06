@@ -57,6 +57,8 @@ from api_server.consts import (  # noqa F401
     REPORT,
     RETRIEVE,
     SAVE,
+    SEC_MANAGER,
+    SEC_MANAGER_KEY,
     SERVERS,
     SERVERS_KEY,
     SIGNUP,
@@ -301,6 +303,10 @@ BIBLIO_FIELDS_W_NS = f'/{BIBLIO}/{FIELDS}'
 BIBLIO_FORM_W_NS = f'/{BIBLIO}/{FORM}'
 BIBLIO_MAP_W_NS = f'/{BIBLIO}/{MAP}'
 
+# Security Manager
+SEC_MANAGER_RETRIEVE_W_NS = f'/{SEC_MANAGER}/{RETRIEVE}'
+
+
 MENUS_W_NS = f'{MENUS}'
 
 # For the frontend:
@@ -319,7 +325,7 @@ ENDPOINTS_MAP = {
     'BibliographyAddForm': BIBLIO_ADD_FORM_W_NS,
     'BibliographyAdd': BIBLIO_ADD_W_NS,
     'BibliographyDelete': BIBLIO_DELETE_W_NS,
-    'BibliographyEdit': BIBLIO_EDIT_W_NS,
+    'BibliographyUpdate': BIBLIO_EDIT_W_NS,
     'BibliographyForm': BIBLIO_FORM_W_NS,
     'BibliographyFields': BIBLIO_FIELDS_W_NS,
     'BibliographyMap': BIBLIO_MAP_W_NS,
@@ -339,10 +345,10 @@ ENDPOINTS_MAP = {
     'DeleteReport': DELETE_RPT_W_NS,
     'Factors': FACTS_W_NS,
     'GenAIChat': GEN_AI_CHAT_W_NS,
-    'AddGlossaryEntry': GLOSSARY_ADD_W_NS,
-    'DeleteGlossaryEntry': GLOSSARY_DELETE_W_NS,
+    'GlossaryAdd': GLOSSARY_ADD_W_NS,
     'GlossaryAddForm': GLOSSARY_ADD_FORM_W_NS,
-    'EditGlossaryentry': GLOSSARY_EDIT_W_NS,
+    'GlossaryDelete': GLOSSARY_DELETE_W_NS,
+    'GlossaryUpdate': GLOSSARY_EDIT_W_NS,
     'GlossaryFields': GLOSSARY_FIELDS_W_NS,
     'GlossaryForm': GLOSSARY_FORM_W_NS,
     'GlossaryQuery': GLOSSARY_MAP_W_NS,
@@ -367,6 +373,7 @@ ENDPOINTS_MAP = {
     'RetrieveReport': RETRIEVE_RPT_W_NS,
     'SaveReport': SAVE_RPT_W_NS,
     'Search': f'/{APISEARCH}',
+    'SecurityManager': SEC_MANAGER_RETRIEVE_W_NS,
     'ServerMap': f'{SERVERS_W_NS}/{MAP}',
     'Signup': SIGNUP_W_NS,
     'STypes': f'{STYPES_W_NS}/{MAP}',

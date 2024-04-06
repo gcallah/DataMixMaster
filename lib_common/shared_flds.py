@@ -24,19 +24,16 @@ SEC_SRCH_FORM_FLD = {
     ff.DEFAULT: ff.ALL,
 }
 
-
 SEC_TYPE_FLD = {
     ff.DISP_NAME: 'Security type',
     ff.DESCR: 'Which security type the entry relates to.',
 }
-
 
 PASS_FORM_FLD = {
     ff.FLD_NM: PASS_PHRASE,
     ff.QSTN: 'Pass phrase:',
     ff.INPUT_TYPE: ff.PASSWORD,
 }
-
 
 CREATE_SEC_FORM_FLD = {
     ff.FLD_NM: SEC_TYPE,

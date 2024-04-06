@@ -125,15 +125,21 @@ def delete(name):
         raise ValueError(f'Attempt to delete non-existent protocol: {name=}')
 
 
-gloss_checks = SecChecks(valid_users=['gcallah@mac.com',
-                                      'vincentlaran@gmail.com',
-                                      'Elen.Callahan@StructuredFinance.org',],
-                         auth_key=True, pass_phrase=True)
+valid_users = ['gcallah@mac.com', 'vincentlaran@gmail.com',
+               'Elen.Callahan@StructuredFinance.org']
+library_checks = SecChecks(valid_users=valid_users,
+                           auth_key=True,
+                           pass_phrase=True)
 glossary_protocol = SecProtocol('Glossary',
-                                create=gloss_checks,
-                                delete=gloss_checks,
-                                update=gloss_checks)
+                                create=library_checks,
+                                delete=library_checks,
+                                update=library_checks)
 add(glossary_protocol)
+bibliography_protocol = SecProtocol('Bibliography',
+                                    create=library_checks,
+                                    delete=library_checks,
+                                    update=library_checks)
+add(bibliography_protocol)
 
 
 def main():
