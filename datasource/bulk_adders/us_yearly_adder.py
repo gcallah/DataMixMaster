@@ -24,6 +24,7 @@ from common.api_consts import (
     SOURCE,
     START_DATE,
     STYPE,
+    STATE_CODE,
     UNITS,
     URL,
 )
@@ -42,7 +43,7 @@ from datasource.sources.dmm_source import (
 )
 import backendcore.data.db_connect as dbc
 import geo_data.state_query as stq
-from geo_data.state_fields import (STATE_NM, STATE_CODE)
+from geo_data.state_fields import (STATE_NM)
 
 NAME = 'name'
 CODE = 'code'
