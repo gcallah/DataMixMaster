@@ -1,6 +1,7 @@
 from api_server.consts import (PASS_PHRASE)
 
 import backendcore.data.form_filler as ff
+import backendcore.data.fields as flds
 
 import sfa.securities.sec_type_query as sqry
 
@@ -27,6 +28,7 @@ SEC_SRCH_FORM_FLD = {
 SEC_TYPE_FLD = {
     ff.DISP_NAME: 'Security type',
     ff.DESCR: 'Which security type the entry relates to.',
+    flds.MAP: sqry.get_choices(),
 }
 
 PASS_FORM_FLD = {
