@@ -9,22 +9,14 @@ import security.sec_manager as sm
 TEST_PROTOCOL_NM = 'Test-Protocol'
 TEST_PROTOCOL = sm.SecProtocol(TEST_PROTOCOL_NM)
 
-GOOD_AUTH_KEY = True
-GOOD_PASS_PHRASE = True
-GOOD_IP_ADDRESS = '127.0.0.1'
-GOOD_VALID_USERS = ['gene@mac.com', 'kris@smack.com']
-TEST_NAME = 'test name'
+GOOD_AUTH_KEY = sm.GOOD_AUTH_KEY
+GOOD_PASS_PHRASE = sm.GOOD_PASS_PHRASE
+GOOD_IP_ADDRESS = sm.GOOD_IP_ADDRESS
+GOOD_VALID_USERS = sm.GOOD_VALID_USERS
+TEST_NAME = sm.TEST_NAME
 
-GOOD_SEC_CHECKS = sm.SecChecks(auth_key=GOOD_AUTH_KEY,
-                               pass_phrase=GOOD_PASS_PHRASE,
-                               ip_address=GOOD_IP_ADDRESS,
-                               valid_users=GOOD_VALID_USERS,)
-
-GOOD_PROTOCOL = sm.SecProtocol(TEST_NAME,
-                               create=GOOD_SEC_CHECKS,
-                               read=GOOD_SEC_CHECKS,
-                               update=GOOD_SEC_CHECKS,
-                               delete=GOOD_SEC_CHECKS)
+GOOD_SEC_CHECKS = sm.GOOD_SEC_CHECKS
+GOOD_PROTOCOL = sm.GOOD_PROTOCOL
 
 NOT_A_STR = 17  # could be any non-str value!
 

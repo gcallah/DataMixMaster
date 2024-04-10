@@ -142,6 +142,25 @@ bibliography_protocol = SecProtocol('Bibliography',
 add(bibliography_protocol)
 
 
+# for API testing:
+GOOD_AUTH_KEY = True
+GOOD_PASS_PHRASE = True
+GOOD_IP_ADDRESS = '127.0.0.1'
+GOOD_VALID_USERS = ['gene@mac.com', 'kris@smack.com']
+TEST_NAME = 'test name'
+
+GOOD_SEC_CHECKS = SecChecks(auth_key=GOOD_AUTH_KEY,
+                            pass_phrase=GOOD_PASS_PHRASE,
+                            ip_address=GOOD_IP_ADDRESS,
+                            valid_users=GOOD_VALID_USERS,)
+
+GOOD_PROTOCOL = SecProtocol(TEST_NAME,
+                            create=GOOD_SEC_CHECKS,
+                            read=GOOD_SEC_CHECKS,
+                            update=GOOD_SEC_CHECKS,
+                            delete=GOOD_SEC_CHECKS)
+
+
 def main():
     create = SecChecks(valid_users=['gcallah@mac.com'],
                        auth_key=True)

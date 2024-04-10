@@ -69,6 +69,8 @@ from api_server.apis.glossary import (
 )
 import glossary.query as gqry
 
+from security.sec_manager import GOOD_PROTOCOL
+
 KOUKOU_API = 'CSVURL1576134195'
 TEST_CLIENT = ep.app.test_client()
 
@@ -930,6 +932,26 @@ def test_del_bad_report(mock_del_rpt):
     has not been saved?
     """
     resp = TEST_CLIENT.delete(f'{ep.DELETE_RPT_W_NS}/{BAD_ID}')
+    assert resp.status_code == NOT_FOUND
+
+
+@patch("security.sec_manager.fetch_by_key", autospec=True,
+       return_value=GOOD_PROTOCOL)
+def test_retrieve_protocol(mock_fetch_by_key):
+    """
+    Can we successfully fetch a protocol?
+    """
+    resp = TEST_CLIENT.get(f'{ep.SEC_MANAGER_RETRIEVE_W_NS}/a_good_protocol')
+    assert resp.status_code == OK
+
+
+@patch("security.sec_manager.fetch_by_key", autospec=True, return_value=None)
+def test_retrieve_protocol_not_there(mock_fetch_by_key):
+    """
+    Do we return NOT_FOUND when trying to fetch a protocol that
+    does not exist?
+    """
+    resp = TEST_CLIENT.get(f'{ep.SEC_MANAGER_RETRIEVE_W_NS}/a_bad_protocol')
     assert resp.status_code == NOT_FOUND
 
 
