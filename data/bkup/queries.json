@@ -1665,3 +1665,8 @@
 {"_id":{"$oid":"65fee8cc2d4a21c85faabea0"},"query":{"freq":"1D","missing-data":"REMOVE"},"date":"2024-03-23"}
 {"_id":{"$oid":"66004e940a78e30b33fc37b1"},"query":{},"date":"2024-03-24"}
 {"_id":{"$oid":"660b75933aa038b37f7d1b95"},"query":{"api_ids":"AFG.AG.LND.AGRI.ZS,ALGOVT","freq":"1M","missing-data":"REMOVE"},"date":"2024-04-02"}
+{"_id":{"$oid":"661172e0f8f033a7eb751b09"},"query":{"api_ids":"AFG.NY.ADJ.DFOR.GN.ZS,AFG.AG.LND.AGRI.K2","freq":"1Y","missing-data":"REMOVE"},"date":"2024-04-06"}
+{"_id":{"$oid":"66170ef00db9838e3c8a09d8"},"query":{"api_ids":"US_YRLY_CC_DBT_DC,US_YRLY_CC_DELIQ_DC,US_YRLY_CC_SECUR_DC","freq":"1Y","missing-data":"REMOVE"},"date":"2024-04-10"}
+{"_id":{"$oid":"66171139402339a8d58a09d8"},"query":{"api_ids":"US_YRLY_CC_DBT_DC,US_YRLY_CC_DELIQ_DC,US_YRLY_CC_SECUR_DC,US_YRLY_AUTO_DELIQ_AL","freq":"1Y","missing-data":"REMOVE"},"date":"2024-04-10"}
+{"_id":{"$oid":"66173028c90bd47180264371"},"query":{"api_ids":"TRFVOLUSM227NFWA","freq":"1M","missing-data":"REMOVE"},"date":"2024-04-11"}
+{"_id":{"$oid":"6617e72cc90bd47180264372"},"query":{},"date":"2024-04-11"}
