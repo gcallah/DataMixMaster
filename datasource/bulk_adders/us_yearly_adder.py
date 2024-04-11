@@ -24,7 +24,6 @@ from common.api_consts import (
     SOURCE,
     START_DATE,
     STYPE,
-    STATE_CODE,
     UNITS,
     URL,
 )
@@ -43,7 +42,7 @@ from datasource.sources.dmm_source import (
 )
 import backendcore.data.db_connect as dbc
 import geo_data.state_query as stq
-from geo_data.state_fields import (STATE_NM)
+from geo_data.state_fields import (STATE_CODE, STATE_NM)
 
 NAME = 'name'
 CODE = 'code'
@@ -84,7 +83,7 @@ DEBT_COLS_DICT = {
 DELIQ_COLS_DICT = {
     "auto_delinq":
     {
-        NAME: 'Auto Debt Deliquencies',
+        NAME: 'Auto Debt Delinquencies',
         CODE: 'YRLY_AUTO_DELIQ',
     },
     "credit_card_delinq":
@@ -134,6 +133,8 @@ def add_datasource():
         st_cd = full_state.get(STATE_CODE)
         for fld in DEBT_COLS_DICT:
             api_nm = st_nm + ": " + DEBT_COLS_DICT.get(fld).get(NAME)
+            print(DEBT_COLS_DICT.get(fld).get(CODE))
+            print(st_cd)
             api_id = "US_" + DEBT_COLS_DICT.get(fld).get(CODE) + "_" + st_cd
             source = deepcopy(YRLY_TEMPLATE)
             source[API_ID] = api_id
@@ -150,7 +151,7 @@ def add_datasource():
             api_id = "US_" + DELIQ_COLS_DICT.get(fld).get(CODE) + "_" + st_cd
             source = deepcopy(YRLY_TEMPLATE)
             source[API_ID] = api_id
-            source[STATE_CODE] = st_cd
+            source[capi.STATE_CODE] = st_cd
             source[API_NM] = api_nm
             source[DATA_COL] = fld
             source[URL] = DELINQ_URL + st_cd
