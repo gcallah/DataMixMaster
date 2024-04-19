@@ -563,8 +563,8 @@ def test_freqs_map():
         assert frq.is_valid_freq(st)
 
 
-@pytest.mark.skip('Must mock return; it is too slow.')
-def test_freqs_map_w_1_freq():
+@patch('datasource.api_query.get_ds_freq', return_value=TEST_DS1_FREQ)
+def test_freqs_map_w_1_freq(patch_get_freq):
     """
     If we have one ID, only that data set's freq should be included.
     """
@@ -574,19 +574,17 @@ def test_freqs_map_w_1_freq():
         assert freq == aqry.get_ds_freq(TEST_DS1_FREQ)
 
 
-@pytest.mark.skip('Must mock return; it is too slow.')
-def test_freqs_map_w_many_freqs():
+
+@patch('datasource.api_query.get_ds_freq', side_effect=[frq.ANNUALLY,
+                                                        frq.MONTHLY,
+                                                        frq.DAILY])
+def test_freqs_map_w_many_freqs(patch_get_freq):
     """
     If we have many IDs, every data set's freq should be included.
     """
-    DS_IDS = [YEARLY_DS, MONTHLY_DS, QUARTERLY_DS]
-    ds_id_str = ''
-    correct_freqs = []
-    for ds_id in DS_IDS:
-        correct_freqs.append(aqry.get_ds_freq(ds_id))
-        ds_id_str += f'{ds_id},'
+    correct_freqs = [frq.ANNUALLY, frq.MONTHLY, frq.DAILY]
     resp_json = (
-        TEST_CLIENT.get(f'{STYPE_MAP_EP}?api_ids={ds_id_str}').get_json())
+        TEST_CLIENT.get(f'{STYPE_MAP_EP}?api_ids=DOES,NOT,MATTER').get_json())
     for freq in resp_json[ep.STYPE_MAP]:
         assert freq in correct_freqs
 
@@ -666,6 +664,7 @@ def test_api_not_found():
     """
     result = TEST_CLIENT.get(f'{ep.CREATE_RPT_W_NS}?{API_IDS}={BAD_API_ID}')
     assert result.status_code != OK
+    assert False
 
 
 @patch('datasource.api_query.get_data_source_data', return_value='Some data')
