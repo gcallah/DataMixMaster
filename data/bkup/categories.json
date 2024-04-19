@@ -1,30 +1,18 @@
-{"_id":{"$oid":"61cd253786026aa7d87fa69c"},"cat_code":"COMMO","cat_name":"Commodity Markets","factors":["ECON"]}
 {"_id":{"$oid":"61cd253786026aa7d87fa69d"},"cat_code":"CONSU","cat_name":"Consumer Data","factors":["ECON"]}
-{"_id":{"$oid":"61cd253786026aa7d87fa69e"},"cat_code":"CURRE","cat_name":"Currency Markets","factors":["ECON"]}
-{"_id":{"$oid":"61cd253786026aa7d87fa6a0"},"cat_code":"EQUIT","cat_name":"Equity Markets","factors":["ECON"]}
 {"_id":{"$oid":"61cd253786026aa7d87fa6a1"},"cat_code":"FIXED","cat_name":"Fixed Income Markets","factors":["ECON"]}
 {"_id":{"$oid":"61cd253786026aa7d87fa6a2"},"cat_code":"GOVER","cat_name":"Governance Data","factors":["LEGA","POLI"]}
 {"_id":{"$oid":"61cd253786026aa7d87fa6a5"},"cat_code":"LABOR","cat_name":"Non-US Labor Market","factors":["SOCI","POLI","ECON"]}
-{"_id":{"$oid":"61cd253886026aa7d87fa6a6"},"cat_code":"MACRO","cat_name":"US Macro Data","factors":["ECON","POLI","SOCI"]}
 {"_id":{"$oid":"61cd253886026aa7d87fa6a7"},"cat_code":"MONET","cat_name":"Monetary Data","factors":["POLI","ECON"]}
 {"_id":{"$oid":"61cd253886026aa7d87fa6a9"},"cat_code":"REALE","cat_name":"Housing & Other Real Estate","factors":["ECON","SOCI"]}
-{"_id":{"$oid":"61cd253886026aa7d87fa6aa"},"cat_code":"SOVER","cat_name":"Sovereign Debt Markets","factors":["ECON","POLI"]}
 {"_id":{"$oid":"61cd253886026aa7d87fa6ab"},"cat_code":"TRADE","cat_name":"International Trade","factors":["POLI","ECON"]}
-{"_id":{"$oid":"620ffc4ea58e3f3eb1977378"},"cat_code":"CYCLE","cat_name":"Business Cycle","factors":["ECON"]}
-{"_id":{"$oid":"6218ef6ca58e3f3eb1977379"},"cat_code":"DERIV","cat_name":"Derivative Markets","factors":["ECON"]}
 {"_id":{"$oid":"62190f84a58e3f3eb197737a"},"cat_code":"SECUR","cat_name":"Securitization","factors":["ECON","TECH"]}
 {"_id":{"$oid":"623aa18b300cbbf22dbbeea2"},"cat_code":"SOCIA","cat_name":"Social Factors","factors":["SOCI"]}
 {"_id":{"$oid":"6297b7bcf2ffa167ef1e48e0"},"cat_code":"EDUCA","cat_name":"Education","factors":["POLI","SOCI"]}
 {"_id":{"$oid":"62985a338e44bb725606219f"},"cat_code":"HEALT","cat_name":"Health factors","factors":["POLI","SOCI"]}
 {"_id":{"$oid":"6298d3898e44bb72560621a0"},"cat_code":"POLLU","cat_name":"Air and Water Pollution","factors":["ENVI"]}
-{"_id":{"$oid":"6298e1ee8e44bb72560621a1"},"cat_code":"NATIO","cat_name":"Non-US Macro Data","factors":["SOCI","POLI","ECON"]}
-{"_id":{"$oid":"6298e38d8e44bb72560621a3"},"cat_code":"NATUR","cat_name":"Natural Resources","factors":["ENVI","POLI","ECON"]}
-{"_id":{"$oid":"6298e4868e44bb72560621a4"},"cat_code":"FOREI","cat_name":"Foreign Aid","factors":["POLI","ECON"]}
 {"_id":{"$oid":"629a2f658e44bb72560621a5"},"cat_code":"ENERG","cat_name":"Energy Usage","factors":["ECON","SOCI","ENVI"]}
-{"_id":{"$oid":"629a329f8e44bb72560621a6"},"cat_code":"FORES","cat_name":"Forestation","factors":["ENVI"]}
 {"_id":{"$oid":"629a32f98e44bb72560621a7"},"cat_code":"CLIMA","cat_name":"Climate Change","factors":["ENVI"]}
 {"_id":{"$oid":"629e69678e44bb72560621a8"},"cat_code":"DEMOG","cat_name":"Demographics","factors":["ENVI","SOCI"]}
-{"_id":{"$oid":"629f60268e44bb72560621a9"},"cat_code":"AGRIC","cat_name":"Agriculture","factors":["ECON","ENVI"]}
 {"_id":{"$oid":"62a2c3462433ac6f0370e22e"},"cat_code":"INNOV","cat_name":"Innovation","factors":["ECON","POLI","SOCI","TECH"]}
 {"_id":{"$oid":"63b8f7930064cde2579581f3"},"cat_code":"CHEMI","cat_name":"Chemical Industry","factors":["ECON","TECH"]}
 {"_id":{"$oid":"63b913420064cde2579581f4"},"cat_code":"ELECT","cat_name":"Electrical Industry","factors":["ECON","ENVI"]}
@@ -32,10 +20,22 @@
 {"_id":{"$oid":"63b99eed0064cde2579581f6"},"cat_code":"COMPU","cat_name":"Computer Industry","factors":["ECON","TECH"]}
 {"_id":{"$oid":"63bc360d0064cde2579581f7"},"cat_code":"AUTOM","cat_name":"Automotive Industry","factors":["ECON","TECH"]}
 {"_id":{"$oid":"64132c9e4f12821944cb9c69"},"cat_code":"LABUS","cat_name":"US Labor Market","factors":["ECON","POLI","SOCI"]}
+{"_id":{"$oid":"64c137eeca4ca204d50aa022"},"cat_code":"INSUR","cat_name":"Insurance Industry","factors":["ECON"]}
+{"_id":{"$oid":"64c48faa65e0fa374aa2d359"},"cat_code":"BANK","cat_name":"Financial Industry","factors":["ECON"]}
+{"_id":{"$oid":"650bbb02dccdba7d87da9e9d"},"cat_code":"MILIT","cat_name":"Military and Arms","factors":["POLI"]}
+{"_id":{"$oid":"61cd253786026aa7d87fa69c"},"cat_code":"COMMO","cat_name":"Commodity Markets","factors":["ECON"]}
+{"_id":{"$oid":"61cd253786026aa7d87fa69e"},"cat_code":"CURRE","cat_name":"Currency Markets","factors":["ECON"]}
+{"_id":{"$oid":"61cd253786026aa7d87fa6a0"},"cat_code":"EQUIT","cat_name":"Equity Markets","factors":["ECON"]}
+{"_id":{"$oid":"61cd253886026aa7d87fa6a6"},"cat_code":"MACRO","cat_name":"US Macro Data","factors":["ECON","POLI","SOCI"]}
+{"_id":{"$oid":"61cd253886026aa7d87fa6aa"},"cat_code":"SOVER","cat_name":"Sovereign Debt Markets","factors":["ECON","POLI"]}
+{"_id":{"$oid":"620ffc4ea58e3f3eb1977378"},"cat_code":"CYCLE","cat_name":"Business Cycle","factors":["ECON"]}
+{"_id":{"$oid":"6218ef6ca58e3f3eb1977379"},"cat_code":"DERIV","cat_name":"Derivative Markets","factors":["ECON"]}
+{"_id":{"$oid":"6298e1ee8e44bb72560621a1"},"cat_code":"NATIO","cat_name":"Non-US Macro Data","factors":["SOCI","POLI","ECON"]}
+{"_id":{"$oid":"6298e38d8e44bb72560621a3"},"cat_code":"NATUR","cat_name":"Natural Resources","factors":["ENVI","POLI","ECON"]}
+{"_id":{"$oid":"6298e4868e44bb72560621a4"},"cat_code":"FOREI","cat_name":"Foreign Aid","factors":["POLI","ECON"]}
+{"_id":{"$oid":"629a329f8e44bb72560621a6"},"cat_code":"FORES","cat_name":"Forestation","factors":["ENVI"]}
+{"_id":{"$oid":"629f60268e44bb72560621a9"},"cat_code":"AGRIC","cat_name":"Agriculture","factors":["ECON","ENVI"]}
 {"_id":{"$oid":"643d908fd56d34d2f9924f83"},"cat_code":"CONST","cat_name":"Construction Industry","factors":["ECON"]}
 {"_id":{"$oid":"6470507a541dfb59a105f110"},"cat_code":"RAILR","cat_name":"Railroad Industry","factors":["ECON"]}
 {"_id":{"$oid":"648dc4a3a11032fd66653fbe"},"cat_code":"HMDA","cat_name":"HMDA Data","factors":["POLI","SOCI"]}
-{"_id":{"$oid":"64c137eeca4ca204d50aa022"},"cat_code":"INSUR","cat_name":"Insurance Industry","factors":["ECON"]}
-{"_id":{"$oid":"64c48faa65e0fa374aa2d359"},"cat_code":"BANK","cat_name":"Financial Industry","factors":["ECON"]}
 {"_id":{"$oid":"64f0f451f2aba4d9636e3ccb"},"cat_code":"LEGAL","cat_name":"Law and Enforcement","factors":["LEGA","POLI"]}
-{"_id":{"$oid":"650bbb02dccdba7d87da9e9d"},"cat_code":"MILIT","cat_name":"Military and Arms","factors":["POLI"]}
