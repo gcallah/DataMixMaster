@@ -131,20 +131,41 @@ class APIData(Resource):
             raise wz.NotFound(f'No data for {api_id=}')
         return {"API data": data}
 
+
 @api.route(f'/{SEM_SRCH_APIS}/<query>')
 class APISemSearch(Resource):
     """
     Fetches APIs semantically related to a given search string
     """
+
     default_limit = 50
-    @api.doc(params = {
+
+    @api.doc(params={
         NUM_RESULTS: f"If none, return the best {default_limit} APIs"
     })
-
     def get(self, query):
+        """
+        Fetches APIs semantically related to a given search string
+        """
         args = acmn.get_args_from_req(request)
         limit = args.get(NUM_RESULTS)
+        fields_to_remove = ['_id', 'name_embedding', 'descr_embedding',]
+
         if not limit:
             limit = self.default_limit
-        results =  vsrch.queryVectorSearch('apiDB', 'API_embeddings', 'API_vector_index', 'name_embedding', query, 5000, limit)
-        return apisum.get_summary(results) # Might as well give it in csv form
+
+        results = vsrch.queryVectorSearch('apiDB', 'API_embeddings',
+                                          'API_vector_index',
+                                          'name_embedding',
+                                          query,
+                                          5000,
+                                          limit)
+        results_list = list(results)
+        for item in results_list:
+            for field in fields_to_remove:
+                try:
+                    if item[field]:
+                        del item[field]
+                except Exception as inst:
+                    print(inst)
+        return results_list
