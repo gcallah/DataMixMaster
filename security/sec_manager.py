@@ -119,8 +119,8 @@ class SecProtocol(object):
         return valid
 
 
-def fetch_by_key(name: str):
-    return sec_manager.get(name, None)
+def fetch_by_key(prot_name: str):
+    return sec_manager.get(prot_name, None)
 
 
 def add(protocol):
@@ -139,7 +139,17 @@ def delete(name):
         raise ValueError(f'Attempt to delete non-existent protocol: {name=}')
 
 
-valid_users = ['gcallah@mac.com', 'vincentlaran@gmail.com',
+def is_valid_user(prot_name: str, action: str, user: str):
+    valid = True
+    prot = fetch_by_key(prot_name)
+    if prot:
+        valid = prot.is_valid_user(action, user)
+    return valid
+
+
+valid_users = ['gcallah@mac.com',
+               'vincentlaran@gmail.com',
+               'abalohubert25@gmail.com',
                'Elen.Callahan@StructuredFinance.org']
 library_checks = SecChecks(valid_users=valid_users,
                            auth_key=True,

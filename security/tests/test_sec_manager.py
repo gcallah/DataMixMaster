@@ -138,6 +138,10 @@ def test_protocol_is_valid_user():
     assert GOOD_PROTOCOL.is_valid_user(sm.CREATE, sm.TEST_EMAIL)
 
 
+def test_protocol_is_not_valid_user():
+    assert not GOOD_PROTOCOL.is_valid_user(sm.CREATE, 'Not a valid user!')
+
+
 def test_protocol_is_valid_user_no_action():
     # All users have access to unknown actions.
     assert GOOD_PROTOCOL.is_valid_user('Not an action!', 'User don\'t matter')
@@ -186,3 +190,21 @@ def test_delete(new_protocol):
 def test_delete_missing():
     with pytest.raises(ValueError):
         sm.delete('Will not find this protocol!')
+
+
+def test_is_valid_user():
+    assert sm.is_valid_user(TEST_PROTOCOL_NM, sm.CREATE, sm.TEST_EMAIL)
+
+
+def test_is_valid_user_missing_protocol():
+    # by default, all users are valid
+    assert sm.is_valid_user('No such protocol', sm.CREATE, sm.TEST_EMAIL)
+
+
+def test_is_valid_user_missing_action():
+    # by default, all users are valid
+    assert sm.is_valid_user(TEST_PROTOCOL_NM, 'No such action!', sm.TEST_EMAIL)
+
+
+def test_is_not_valid_user():
+    assert sm.is_valid_user(TEST_PROTOCOL_NM, sm.CREATE, 'Not a valid user!')
