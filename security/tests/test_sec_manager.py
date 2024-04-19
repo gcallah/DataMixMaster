@@ -71,6 +71,18 @@ def test_sec_checks_str():
     assert(isinstance(str(GOOD_SEC_CHECKS), str))
 
 
+def test_is_sec_checks_valid_user():
+    assert GOOD_SEC_CHECKS.is_valid_user(sm.TEST_EMAIL)
+
+
+def test_is_sec_checks_not_valid_user():
+    assert not GOOD_SEC_CHECKS.is_valid_user('Not a user on the list!')
+
+
+def test_is_sec_checks_valid_user_by_default():
+    assert sm.NO_USERS_SEC_CHECKS.is_valid_user('Any user should be valid!')
+
+
 def test_init_protocol_w_defaults():
     assert isinstance(sm.SecProtocol(TEST_NAME), sm.SecProtocol)
 
@@ -120,6 +132,15 @@ def test_protocol_to_json():
     assert json_obj is not None
     json_str = json.dumps(json_obj)
     assert(isinstance(json_str, str))
+
+
+def test_protocol_is_valid_user():
+    assert GOOD_PROTOCOL.is_valid_user(sm.CREATE, sm.TEST_EMAIL)
+
+
+def test_protocol_is_valid_user_no_action():
+    # All users have access to unknown actions.
+    assert GOOD_PROTOCOL.is_valid_user('Not an action!', 'User don\'t matter')
 
 
 def add_protocol():

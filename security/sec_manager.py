@@ -12,6 +12,7 @@ from common.api_consts import (
 
 IP_ADDRESS = 'ipAddress'
 VALID_USERS = 'validUsers'
+VALIDATE_USER = 'validateUser'
 
 BAD_TYPE = 'Bad type for: '
 
@@ -49,6 +50,7 @@ class SecChecks(object):
             PASS_PHRASE: pass_phrase,
             VALID_USERS: valid_users,
             IP_ADDRESS: ip_address,
+            VALIDATE_USER: valid_users is not None
         }
 
     def __str__(self):
@@ -56,6 +58,12 @@ class SecChecks(object):
 
     def to_json(self):
         return tjs.to_json(self)
+
+    def is_valid_user(self, user):
+        valid = True  # by default all users are valid
+        if self.checks[VALID_USERS]:
+            valid = user in self.checks[VALID_USERS]
+        return valid
 
 
 class SecProtocol(object):
@@ -104,6 +112,12 @@ class SecProtocol(object):
     def get_name(self):
         return self.name
 
+    def is_valid_user(self, action, user):
+        valid = True
+        if action in self.__dict__:
+            valid = self.__dict__[action].is_valid_user(user)
+        return valid
+
 
 def fetch_by_key(name: str):
     return sec_manager.get(name, None)
@@ -146,13 +160,18 @@ add(bibliography_protocol)
 GOOD_AUTH_KEY = True
 GOOD_PASS_PHRASE = True
 GOOD_IP_ADDRESS = '127.0.0.1'
-GOOD_VALID_USERS = ['gene@mac.com', 'kris@smack.com']
+TEST_EMAIL = 'gene@mac.com'
+GOOD_VALID_USERS = [TEST_EMAIL, 'kris@smack.com']
 TEST_NAME = 'test name'
 
 GOOD_SEC_CHECKS = SecChecks(auth_key=GOOD_AUTH_KEY,
                             pass_phrase=GOOD_PASS_PHRASE,
                             ip_address=GOOD_IP_ADDRESS,
                             valid_users=GOOD_VALID_USERS,)
+
+NO_USERS_SEC_CHECKS = SecChecks(auth_key=GOOD_AUTH_KEY,
+                                pass_phrase=GOOD_PASS_PHRASE,
+                                ip_address=GOOD_IP_ADDRESS)
 
 GOOD_PROTOCOL = SecProtocol(TEST_NAME,
                             create=GOOD_SEC_CHECKS,
