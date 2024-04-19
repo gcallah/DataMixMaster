@@ -148,6 +148,7 @@ def test_add_dup_term(temp_entry):
         qry.add(TEST_ENTRY, qry.TEST_GOOD_PHRASE)
 
 
+# we need test for a failed delete
 def test_delete(new_entry):
     qry.delete(TEST_TERM, qry.TEST_GOOD_PHRASE)
     assert qry.fetch_by_key(TEST_TERM) is None

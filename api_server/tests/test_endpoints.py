@@ -664,6 +664,7 @@ def test_api_not_found():
     """
     result = TEST_CLIENT.get(f'{ep.CREATE_RPT_W_NS}?{API_IDS}={BAD_API_ID}')
     assert result.status_code != OK
+    assert False
 
 
 @patch('datasource.api_query.get_data_source_data', return_value='Some data')

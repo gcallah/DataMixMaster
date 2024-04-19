@@ -18,7 +18,6 @@ class DataCollection(object):
 
     def __init__(self, db_nm: str, collect_nm: str, key_fld: str = CODE,
                  sort_fld: str = NAME, sort_order=dbc.ASC, no_id=True):
-        print('Constructing a DataCollection')
         # db_nm might be adjusted when testing.
         if collect_nm in self.collections_in_use:
             raise ValueError('Attempt to instantiate multiple instances of '

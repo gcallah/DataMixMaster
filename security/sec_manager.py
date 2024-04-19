@@ -3,7 +3,7 @@ Manager of security protocols.
 Each protocol has a unique name.
 Attempts to add a name a second time will fail with a ValueError.
 """
-import backendcore.data.to_json as tjs
+from copy import deepcopy
 
 from common.api_consts import (
     AUTH_KEY,
@@ -12,6 +12,7 @@ from common.api_consts import (
 
 IP_ADDRESS = 'ipAddress'
 VALID_USERS = 'validUsers'
+VALIDATE_USER = 'validateUser'
 
 BAD_TYPE = 'Bad type for: '
 
@@ -49,13 +50,22 @@ class SecChecks(object):
             PASS_PHRASE: pass_phrase,
             VALID_USERS: valid_users,
             IP_ADDRESS: ip_address,
+            VALIDATE_USER: valid_users is not None
         }
 
     def __str__(self):
         return str(self.checks)
 
     def to_json(self):
-        return tjs.to_json(self)
+        json_checks = deepcopy(self.checks)
+        del json_checks[VALID_USERS]  # don't reveal these!
+        return json_checks
+
+    def is_valid_user(self, user):
+        valid = True  # by default all users are valid
+        if self.checks[VALID_USERS]:
+            valid = user in self.checks[VALID_USERS]
+        return valid
 
 
 class SecProtocol(object):
@@ -104,9 +114,15 @@ class SecProtocol(object):
     def get_name(self):
         return self.name
 
+    def is_valid_user(self, action, user):
+        valid = True
+        if action in self.__dict__:
+            valid = self.__dict__[action].is_valid_user(user)
+        return valid
 
-def fetch_by_key(name: str):
-    return sec_manager.get(name, None)
+
+def fetch_by_key(prot_name: str):
+    return sec_manager.get(prot_name, None)
 
 
 def add(protocol):
@@ -125,7 +141,17 @@ def delete(name):
         raise ValueError(f'Attempt to delete non-existent protocol: {name=}')
 
 
-valid_users = ['gcallah@mac.com', 'vincentlaran@gmail.com',
+def is_valid_user(prot_name: str, action: str, user: str):
+    valid = True
+    prot = fetch_by_key(prot_name)
+    if prot:
+        valid = prot.is_valid_user(action, user)
+    return valid
+
+
+valid_users = ['gcallah@mac.com',
+               'vincentlaran@gmail.com',
+               'abalohubert25@gmail.com',
                'Elen.Callahan@StructuredFinance.org']
 library_checks = SecChecks(valid_users=valid_users,
                            auth_key=True,
@@ -146,13 +172,18 @@ add(bibliography_protocol)
 GOOD_AUTH_KEY = True
 GOOD_PASS_PHRASE = True
 GOOD_IP_ADDRESS = '127.0.0.1'
-GOOD_VALID_USERS = ['gene@mac.com', 'kris@smack.com']
+TEST_EMAIL = 'gene@mac.com'
+GOOD_VALID_USERS = [TEST_EMAIL, 'kris@smack.com']
 TEST_NAME = 'test name'
 
 GOOD_SEC_CHECKS = SecChecks(auth_key=GOOD_AUTH_KEY,
                             pass_phrase=GOOD_PASS_PHRASE,
                             ip_address=GOOD_IP_ADDRESS,
                             valid_users=GOOD_VALID_USERS,)
+
+NO_USERS_SEC_CHECKS = SecChecks(auth_key=GOOD_AUTH_KEY,
+                                pass_phrase=GOOD_PASS_PHRASE,
+                                ip_address=GOOD_IP_ADDRESS)
 
 GOOD_PROTOCOL = SecProtocol(TEST_NAME,
                             create=GOOD_SEC_CHECKS,

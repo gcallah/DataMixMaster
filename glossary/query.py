@@ -24,7 +24,7 @@ gloss_collect = None
 
 def needs_gloss_collection(fn):
     """
-    Should be used to decorate any function that uses matplotlib's pyplot.
+    Should be used to decorate any function that uses datacollection methods.
     """
     @wraps(fn)
     def wrapper(*args, **kwargs):
