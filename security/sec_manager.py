@@ -3,6 +3,8 @@ Manager of security protocols.
 Each protocol has a unique name.
 Attempts to add a name a second time will fail with a ValueError.
 """
+from copy import deepcopy
+
 import backendcore.data.to_json as tjs
 
 from common.api_consts import (
@@ -57,7 +59,9 @@ class SecChecks(object):
         return str(self.checks)
 
     def to_json(self):
-        return tjs.to_json(self)
+        json_checks = deepcopy(self.checks)
+        del json_checks[VALID_USERS]  # don't reveal these!
+        return json_checks
 
     def is_valid_user(self, user):
         valid = True  # by default all users are valid
