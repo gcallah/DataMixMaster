@@ -55,6 +55,7 @@ REQ_ORIGIN = 'Origin'
 SAVE = 'save'
 SEC_MANAGER = 'SecurityManager'
 SEC_MANAGER_KEY = 'Security Manager'
+SEM_SRCH_APIS = 'SemanticSearchAPIs'
 SERVERS = 'Servers'
 SERVERS_KEY = SERVERS
 SIGNUP = 'signup'
