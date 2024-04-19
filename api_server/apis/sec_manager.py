@@ -10,10 +10,10 @@ from flask_restx import Namespace, Resource
 import security.sec_manager as sm
 
 from api_server.consts import (
+    IS_VALID,
     RETRIEVE,
     SEC_MANAGER,
     SEC_MANAGER_KEY,
-    VALID,
 )
 
 api = Namespace(SEC_MANAGER, 'Cyber Security info.')
@@ -33,11 +33,11 @@ class RetrieveProtocol(Resource):
         return {SEC_MANAGER_KEY: prot.to_json()}
 
 
-@api.route(f'/{VALID}/<protocol>/<action>/<user>')
+@api.route(f'/{IS_VALID}/<protocol>/<action>/<user>')
 class IsValidUser(Resource):
     """
     Get a map of our servers.
     """
     @api.response(HTTPStatus.OK, 'Success')
     def get(self, protocol, action, user):
-        return {VALID: sm.is_valid_user(protocol, action, user)}
+        return {IS_VALID: sm.is_valid_user(protocol, action, user)}

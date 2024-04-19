@@ -48,6 +48,7 @@ from api_server.consts import (  # noqa F401
     GEO_DATA,
     GLOSSARY,
     INFRA_DATA,
+    IS_VALID,
     LIST,
     LOGIN,
     MAP,
@@ -305,6 +306,7 @@ BIBLIO_MAP_W_NS = f'/{BIBLIO}/{MAP}'
 
 # Security Manager
 SEC_MANAGER_RETRIEVE_W_NS = f'/{SEC_MANAGER}/{RETRIEVE}'
+SEC_MANAGER_IS_VALID_W_NS = f'/{SEC_MANAGER}/{IS_VALID}'
 
 
 MENUS_W_NS = f'{MENUS}'
@@ -374,6 +376,7 @@ ENDPOINTS_MAP = {
     'SaveReport': SAVE_RPT_W_NS,
     'Search': f'/{APISEARCH}',
     'SecurityManager': SEC_MANAGER_RETRIEVE_W_NS,
+    'IsValidUser': SEC_MANAGER_IS_VALID_W_NS,
     'ServerMap': f'{SERVERS_W_NS}/{MAP}',
     'Signup': SIGNUP_W_NS,
     'STypes': f'{STYPES_W_NS}/{MAP}',
