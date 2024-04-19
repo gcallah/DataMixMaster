@@ -5,8 +5,6 @@ Attempts to add a name a second time will fail with a ValueError.
 """
 from copy import deepcopy
 
-import backendcore.data.to_json as tjs
-
 from common.api_consts import (
     AUTH_KEY,
     PASS_PHRASE,

@@ -71,6 +71,7 @@ USREGION = 'USRegion'
 USREGIONS = 'US Regions'
 USSTATE = 'USState'
 USSTATES = 'US States'
+VALID = 'valid'
 
 # Endpoint categories:
 ADD_API = 'AddDataSource'
