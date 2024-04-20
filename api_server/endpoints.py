@@ -60,6 +60,7 @@ from api_server.consts import (  # noqa F401
     SAVE,
     SEC_MANAGER,
     SEC_MANAGER_KEY,
+    SEM_SRCH_APIS,
     SERVERS,
     SERVERS_KEY,
     SIGNUP,
