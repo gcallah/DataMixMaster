@@ -14,7 +14,7 @@ import api_data.utils.api_summary as apisum
 
 import datasource.api_query as aqry
 
-import data_utils.vector_search as vsrch
+# import data_utils.vector_search as vsrch
 
 from api_server.consts import (
     API_DATA,
@@ -23,7 +23,7 @@ from api_server.consts import (
     DATA,
     DATE_RANGE,
     LIST,
-    SEM_SRCH_APIS,
+    # SEM_SRCH_APIS,
 )
 
 api = Namespace(API_DATA, 'Getting data about our stored APIs.')
@@ -132,40 +132,40 @@ class APIData(Resource):
         return {"API data": data}
 
 
-@api.route(f'/{SEM_SRCH_APIS}/<query>')
-class APISemSearch(Resource):
-    """
-    Fetches APIs semantically related to a given search string
-    """
+# @api.route(f'/{SEM_SRCH_APIS}/<query>')
+# class APISemSearch(Resource):
+#     """
+#     Fetches APIs semantically related to a given search string
+#     """
 
-    default_limit = 50
+#     default_limit = 50
 
-    @api.doc(params={
-        NUM_RESULTS: f"If none, return the best {default_limit} APIs"
-    })
-    def get(self, query):
-        """
-        Fetches APIs semantically related to a given search string
-        """
-        args = acmn.get_args_from_req(request)
-        limit = args.get(NUM_RESULTS)
-        fields_to_remove = ['_id', 'name_embedding', 'descr_embedding',]
+#     @api.doc(params={
+#         NUM_RESULTS: f"If none, return the best {default_limit} APIs"
+#     })
+#     def get(self, query):
+#         """
+#         Fetches APIs semantically related to a given search string
+#         """
+#         args = acmn.get_args_from_req(request)
+#         limit = args.get(NUM_RESULTS)
+#         fields_to_remove = ['_id', 'name_embedding', 'descr_embedding',]
 
-        if not limit:
-            limit = self.default_limit
+#         if not limit:
+#             limit = self.default_limit
 
-        results = vsrch.queryVectorSearch('apiDB', 'API_embeddings',
-                                          'API_vector_index',
-                                          'name_embedding',
-                                          query,
-                                          5000,
-                                          limit)
-        results_list = list(results)
-        for item in results_list:
-            for field in fields_to_remove:
-                try:
-                    if item[field]:
-                        del item[field]
-                except Exception as inst:
-                    print(inst)
-        return results_list
+#         results = vsrch.queryVectorSearch('apiDB', 'API_embeddings',
+#                                           'API_vector_index',
+#                                           'name_embedding',
+#                                           query,
+#                                           5000,
+#                                           limit)
+#         results_list = list(results)
+#         for item in results_list:
+#             for field in fields_to_remove:
+#                 try:
+#                     if item[field]:
+#                         del item[field]
+#                 except Exception as inst:
+#                     print(inst)
+#         return results_list
