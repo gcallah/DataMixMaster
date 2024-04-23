@@ -655,16 +655,16 @@ def test_apis_summary_list():
     assert len(resp_json) > 0  # should have at least 1 ds!
 
 
-@pytest.mark.skip('Must mock return; it is too slow.')
-def test_api_not_found():
+@patch('api_data.cat_query.exists', return_value=True)
+@patch('report.create_report', return_value=ValueError('test'))
+def test_api_not_found(mock_cat_exists, mock_create_rpt):
     """
     Check if user selected API that doesn't exist raises an error.
-    Right now, we are raising 503, but we probably want to make that
+    Right now, we are raising 406, but we probably want to make that
     404... so let's just test not OK for now!
     """
     result = TEST_CLIENT.get(f'{ep.CREATE_RPT_W_NS}?{API_IDS}={BAD_API_ID}')
     assert result.status_code != OK
-    assert False
 
 
 @patch('datasource.api_query.get_data_source_data', return_value='Some data')
