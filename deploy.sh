@@ -25,7 +25,7 @@ else
     else
         PROJ_DIR=$STAGING_DIRS
         VENV=$STAGING_DIRS
-        PA_DOMAIN="athenakoukou.pythonanywhere.com"
+        PA_DOMAIN="dmmstaging.pythonanywhere.com"
     fi
 fi
 echo "Project dir = $PROJ_DIR"
