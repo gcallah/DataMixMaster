@@ -2,7 +2,7 @@
 # This shell script deploys a new version to a server.
 
 PROD_DIRS=DataMixMasterProd
-STAGING_DIRS=DataMixMasterStaging
+STAGING_DIRS=APIMixMaster
 SFA_DIRS=APIMixMaster
 SFA_ENV=sfa
 
@@ -51,7 +51,7 @@ fi
 
 if [ -z "$2" ]
 then
-    PA_USER='athenakoukou'
+    PA_USER='dmmstaging'
 else
     PA_USER=$2
 fi
