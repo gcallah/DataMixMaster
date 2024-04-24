@@ -47,7 +47,13 @@ jobs:
         uses: webfactory/ssh-agent@v0.8.0
         with:
           ssh-private-key: ${{ secrets.BACKENDCORE_KEY }}
-  
+
+      - name: Setup SSH config file
+        run:   mkdir -p ~/.ssh/ && touch ~/.ssh/config
+               touch ~/.ssh/backendcore
+               ${{ secrets.BACKENDCORE_KEY }} > ~/.ssh/backendcore
+               ${{ secrets.SSH_CONFIG }} > ~/.ssh/config
+
       - name: Install necessary packages.
         run:
           make dev_env
