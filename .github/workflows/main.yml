@@ -49,10 +49,7 @@ jobs:
           ssh-private-key: ${{ secrets.BACKENDCORE_KEY }}
 
       - name: Setup SSH config file
-        run:   mkdir -p ~/.ssh/ && touch ~/.ssh/config
-               touch ~/.ssh/backendcore
-               ${{ secrets.BACKENDCORE_KEY }} > ~/.ssh/backendcore
-               ${{ secrets.SSH_CONFIG }} > ~/.ssh/config
+        run:   ssh_config_setup.sh
 
       - name: Install necessary packages.
         run:
