@@ -48,9 +48,6 @@ jobs:
         with:
           ssh-private-key: ${{ secrets.BACKENDCORE_KEY }}
 
-      - name: Setup SSH config file
-        run: ./ssh_config_setup.sh
-
       - name: Install necessary packages.
         run:
           make dev_env
