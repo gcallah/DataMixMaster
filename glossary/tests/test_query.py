@@ -4,11 +4,13 @@ import glossary.query as qry
 
 TEST_ACRONYM = 'AAA'
 TEST_TERM = 'Acronym'
+TEST_SEC_TYPE = 'GEN'
 
 TEST_ENTRY = {
     qry.ACRONYM: TEST_ACRONYM,
     qry.DEFINITION: 'An acronym is a new term made from 1st letters.',
     qry.TERM: TEST_TERM,
+    qry.SEC_TYPE: TEST_SEC_TYPE,
 }
 
 
@@ -112,19 +114,25 @@ def test_search_by_term_diff_case(temp_entry):
     assert len(entries) == 1
 
 
-def test_update_entry(temp_entry):
-    NEW_DEF = 'A new definition'
-    update_dict = {qry.DEFINITION: NEW_DEF}
-    assert qry.search_by_term(TEST_TERM)[TEST_TERM][qry.DEFINITION] != NEW_DEF
-    qry.update(TEST_TERM, update_dict, qry.TEST_GOOD_PHRASE)
-    assert qry.search_by_term(TEST_TERM)[TEST_TERM][qry.DEFINITION] == NEW_DEF
-
-
 def test_search_by_term_not_there():
     """
     Return should be empty dict.
     """
     assert len(qry.search_by_term('A Very Unlikely Term')) == 0
+
+
+def test_search_by_sec_type(temp_entry):
+    """
+    Return should be a non-empty dict.
+    """
+    assert len(qry.search_by_sec_type(TEST_SEC_TYPE)) > 0
+
+
+def test_search_by_sec_type_not_there():
+    """
+    Return should be empty dict.
+    """
+    assert len(qry.search_by_sec_type('A Very Unlikely Sec Type')) == 0
 
 
 def test_fetch_by_key(temp_entry):
@@ -146,6 +154,14 @@ def test_add():
 def test_add_dup_term(temp_entry):
     with pytest.raises(ValueError):
         qry.add(TEST_ENTRY, qry.TEST_GOOD_PHRASE)
+
+
+def test_update_entry(temp_entry):
+    NEW_DEF = 'A new definition'
+    update_dict = {qry.DEFINITION: NEW_DEF}
+    assert qry.search_by_term(TEST_TERM)[TEST_TERM][qry.DEFINITION] != NEW_DEF
+    qry.update(TEST_TERM, update_dict, qry.TEST_GOOD_PHRASE)
+    assert qry.search_by_term(TEST_TERM)[TEST_TERM][qry.DEFINITION] == NEW_DEF
 
 
 # we need test for a failed delete

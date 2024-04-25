@@ -13,6 +13,7 @@ from data.collection import DataCollection
 from glossary.fields import (  # noqa 401
     ACRONYM,
     DEFINITION,
+    SEC_TYPE,
     TERM,
 )
 
@@ -107,6 +108,10 @@ def search_by_term(term):
     return qry.regex_search(TERM, term, fetch_dict())
 
 
+def search_by_sec_type(sec_type):
+    return qry.fetch_by_fld_val(SEC_TYPE, sec_type, fetch_dict())
+
+
 @needs_gloss_collection
 def fetch_by_key(term):
     """
@@ -117,7 +122,10 @@ def fetch_by_key(term):
 
 
 def main():
+    print('\n\n*********\nSearch by acronym:')
     print(search_by_acronym('MBS'))
+    print('\n\n*********\nSearch by sec_type:')
+    print(search_by_sec_type('RMBS'))
 
 
 if __name__ == '__main__':
