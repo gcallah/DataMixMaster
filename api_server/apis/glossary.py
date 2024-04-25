@@ -29,6 +29,7 @@ from glossary.fields import (
     ACRONYM,
     DEFINITION,
     MORE_INFO,
+    SEC_TYPE,
     TERM,
 )
 import glossary.form as gform
@@ -72,11 +73,14 @@ class GlossaryMap(Resource):
         args = acmn.get_args_from_req(request)
         term = args.get(TERM)
         acro = args.get(ACRONYM)
+        sec_type = args.get(SEC_TYPE)
         data = {}
         if term:
             data = gqry.search_by_term(term)
         elif acro:
             data = gqry.search_by_acronym(acro)
+        elif sec_type:
+            data = gqry.search_by_sec_type(sec_type)
         else:
             data = gqry.fetch_dict()
         for entry in data.values():
@@ -91,6 +95,7 @@ NEW_GLSRY_FLDS = api.model('AddNewGlossaryEntry', {
     TERM: fields.String,
     ACRONYM: fields.String,
     DEFINITION: fields.String,
+    SEC_TYPE: fields.String,
     gflds.SOURCE: fields.String,
     MORE_INFO: fields.String,
     PASS_PHRASE: fields.String,
