@@ -954,6 +954,22 @@ def test_retrieve_protocol_not_there(mock_fetch_by_key):
     assert resp.status_code == NOT_FOUND
 
 
+@patch("security.sec_manager.is_valid_user", autospec=True, return_value=True)
+def test_security_manager_is_valid_user(mock_is_valid_user):
+    url = ep.SEC_MANAGER_IS_VALID_W_NS
+    resp = TEST_CLIENT.get(f'{url}/a_protocol/a_action/a_user')
+    assert resp.status_code == OK
+    assert resp.json[ep.IS_VALID] == True
+
+
+@patch("security.sec_manager.is_valid_user", autospec=True, return_value=False)
+def test_security_manager_is_valid_user(mock_is_valid_user):
+    url = ep.SEC_MANAGER_IS_VALID_W_NS
+    resp = TEST_CLIENT.get(f'{url}/a_protocol/a_action/invalid_user')
+    assert resp.status_code == OK
+    assert resp.json[ep.IS_VALID] == False
+
+
 # big enough we're never going to get it twice in our lives:
 BIG_INT = 1000000000
 
