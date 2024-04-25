@@ -24,7 +24,7 @@ else
         PA_DOMAIN="SFAKnowledgeHub.pythonanywhere.com"
     else
         PROJ_DIR=$STAGING_DIRS
-        VENV=$STAGING_DIRS
+        VENV="/home/dmmstaging/.virtualenvs/dmmstaging"
         PA_DOMAIN="dmmstaging.pythonanywhere.com"
     fi
 fi
