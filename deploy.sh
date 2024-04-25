@@ -5,6 +5,7 @@ PROD_DIRS=DataMixMasterProd
 STAGING_DIRS=APIMixMaster
 SFA_DIRS=APIMixMaster
 SFA_ENV=sfa
+DMM_STAGING=dmmstaging
 
 if [ -z "$1" ]
 then
@@ -24,8 +25,8 @@ else
         PA_DOMAIN="SFAKnowledgeHub.pythonanywhere.com"
     else
         PROJ_DIR=$STAGING_DIRS
-        VENV="/home/dmmstaging/.virtualenvs/dmmstaging"
-        PA_DOMAIN="dmmstaging.pythonanywhere.com"
+        VENV=$DMM_STAGING
+        PA_DOMAIN="$DMMSTAGING.pythonanywhere.com"
     fi
 fi
 echo "Project dir = $PROJ_DIR"
