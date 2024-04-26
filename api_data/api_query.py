@@ -98,7 +98,7 @@ def select(filters, proj=[], active_only=True):
                       proj=proj, no_id=True)
 
 
-def create_api(api_flds):
+def add(api_flds):
     """
     Creates a new API doc in the db.
     Freq errors should be checked before calling this!
@@ -120,13 +120,27 @@ def create_api(api_flds):
     return ret
 
 
-def update_api(filters, update_dict):
+def create_api(api_flds):
+    """
+    Deprecated: use `add()` instead.
+    """
+    return add(api_flds)
+
+
+def update(filters, update_dict):
     db_nm = dbc.setup_connection(API_DB)
     print(f'{db_nm=}, {filters=}, {update_dict=}')
     dbc.update_doc(db_nm, API_COLLECT, filters, update_dict)
 
 
-def api_exists(api_id: str):
+def update_api(filters, update_dict):
+    """
+    Deprecated: use `update()` instead.
+    """
+    return update(filters, update_dict)
+
+
+def exists(api_id: str):
     """
     Is an API with this id already in the DB?
     Returns True is so, else False.
@@ -135,7 +149,14 @@ def api_exists(api_id: str):
     return API is not None
 
 
-def del_api(api_id: str):
+def api_exists(api_id: str):
+    """
+    Deprecated: use `exists()` instead.
+    """
+    return exists(api_id)
+
+
+def delete(api_id: str):
     """
     Deletes an API.
     If the api id doesn't exist,
@@ -149,6 +170,13 @@ def del_api(api_id: str):
         dbc.del_one(db_nm, API_COLLECT,
                     {API_ID: api_id})
         return SUCCESS
+
+
+def del_api(api_id: str):
+    """
+    Deprecated: use `delete()` instead.
+    """
+    return delete(api_id)
 
 
 def main():
