@@ -67,7 +67,7 @@ class CatRefresh(Resource):
     """
     def put(self):
         """
-        Clears the cache.
+        Clears the category cache.
         The next access will re-populate it.
         """
         cqry.clear_cache()
@@ -80,8 +80,7 @@ class FactMap(Resource):
     """
     def get(self):
         """
-        Returns our data source factors as a dictionary suitable for a
-        dropdown.
+        Returns our factors as a dictionary suitable for a dropdown.
         """
         return fqry.get_choices()
 
@@ -109,7 +108,7 @@ class Frequencies(Resource):
     """
     def get(self):
         """
-        Returns a list of valid freqs.
+        Returns a list of valid frequencies.
         """
         return {"STypes": frq.get_valid_freqs()}
 
@@ -120,13 +119,13 @@ STYPE_MAP = "SType Map"
 @api.route(f'/{STYPES}/{MAP}')
 class FreqMap(Resource):
     """
-    This endpoint maps valid freqs to their meaning in English.
+    This endpoint maps valid frequencies to their meaning in English.
     We could add a `lang` param to get other languages.
     """
     @api.doc(params={API_IDS: 'Optional, comma sep. list of API IDs'})
     def get(self):
         """
-        Returns a map of freqs to their meaning.
+        Returns a map of frequencies to their meaning.
         """
         choices = frq.get_choices().copy()
         args = acmn.get_args_from_req(request)
