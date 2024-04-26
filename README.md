@@ -14,7 +14,10 @@ be added to your `PYTHONPATH`.
 
 From that directory, run `make dev_env`.
 
-At that point, `./local.sh` should bring up a server locally.
+At that point, `./local.sh` should bring up a server locally (but connected to a cloud
+instance of MongoDB).
+
+If you are running MongoDB locally, `./all_local.sh` will connect to that local instance.
 
 ## More documentation:
 
