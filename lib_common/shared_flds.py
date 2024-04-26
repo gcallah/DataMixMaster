@@ -22,6 +22,7 @@ SEC_SRCH_FORM_FLD = {
     ff.PARAM_TYPE: ff.QUERY_STR,
     ff.CHOICES: sqry.get_choices(),
     ff.MULTI: False,
+    ff.OPT: True,
 }
 
 SEC_TYPE_FLD = {
