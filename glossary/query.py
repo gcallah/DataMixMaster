@@ -68,15 +68,6 @@ def fetch_dict():
 
 
 @needs_gloss_collection
-def get_choices():
-    """
-    Don't know if we need this one! Won't test for the moment.
-    """
-    global gloss_collect
-    return gloss_collect.get_choices()
-
-
-@needs_gloss_collection
 def add(entry, pass_phrase):
     global gloss_collect
     if not is_valid_phrase(pass_phrase):

@@ -1,12 +1,15 @@
 """
 This is our interface to our categories data.
 """
-from copy import deepcopy
+from functools import wraps
+
+import backendcore.data.db_connect as dbc
 
 import common.api_consts as apic
 
-import data.query as qry
-import backendcore.data.db_connect as dbc
+from data.collection import DataCollection
+
+API_DB = dbc.API_DB
 
 SUCCESS = 0
 CAT_EXISTS = -1
@@ -21,44 +24,63 @@ FACTORS = 'factors'
 # an empty DB, we should gradually eliminate A_KNOWN_CAT_CODE.
 A_KNOWN_CAT_CODE = 'MACRO'
 
-cat_list = None
-cat_dict = None
+cat_collect = None
+
+# A special global for this query.
 choices_by_fact = None
 
 
+def needs_cat_collection(fn):
+    """
+    Should be used to decorate any function that uses datacollection methods.
+    """
+    @wraps(fn)
+    def wrapper(*args, **kwargs):
+        global cat_collect
+        if not cat_collect:
+            cat_collect = DataCollection(API_DB, CAT_COLLECT, key_fld=CAT_CODE,
+                                         sort_fld=CAT_NM)
+        return fn(*args, **kwargs)
+    return wrapper
+
+
+@needs_cat_collection
+def clear_cache():
+    global cat_collect
+    return cat_collect.clear_cache()
+
+
+@needs_cat_collection
 def fetch_list():
     """
     Fetch all categories: returns a list.
     """
-    global cat_list
-    if not cat_list:
-        db_nm = dbc.setup_connection(dbc.API_DB)
-        cat_list = dbc.fetch_all(db_nm, CAT_COLLECT, no_id=True,
-                                 sort=dbc.ASC, sort_fld=CAT_NM)
-    return deepcopy(cat_list)
+    global cat_collect
+    return cat_collect.fetch_list()
 
 
+@needs_cat_collection
 def fetch_dict():
     """
     Sometimes it is more convenient to have a dictionary than a list!
     """
-    global cat_dict
-    if not cat_dict:
-        cat_dict = qry.list_to_dict(CAT_CODE, fetch_list())
-    return deepcopy(cat_dict)
+    global cat_collect
+    return cat_collect.fetch_dict()
 
 
-def get_choices():
+@needs_cat_collection
+def get_choices() -> dict:
     """
     For pick lists.
     """
-    return qry.get_choices(fetch_list(), CAT_CODE, CAT_NM)
+    global cat_collect
+    return cat_collect.get_choices()
 
 
 def get_choices_by_fact() -> dict:
     """
     This one is a little different than most get_choices, since
-    it is organized by state. So we can't use query.py's get_choices.
+    it is organized by factor. So we can't use query.py's get_choices.
     """
     global choices_by_fact
     if not choices_by_fact:
@@ -73,21 +95,30 @@ def get_choices_by_fact() -> dict:
     return choices_by_fact
 
 
-def fetch_by_code(code: str):
+@needs_cat_collection
+def fetch_by_key(cat_code: str):
     """
-    Category codes must be unique in our db, so we can fetch a unique
-    record based on just the code.
+    Get a single entry by cat_code.
     """
-    cat_dict = fetch_dict()
-    return cat_dict.get(code)
+    global cat_collect
+    return cat_collect.fetch_by_key(cat_code)
 
 
-def exists(code: str):
+def fetch_by_code(cat_code: str):
+    """
+    Deprecated: use `fetch_by_key` instead.
+    """
+    return fetch_by_key(cat_code)
+
+
+@needs_cat_collection
+def exists(cat_code: str):
     """
     Is a category with this code already in the category DB?
     Returns True if so, else False.
     """
-    return fetch_by_code(code) is not None
+    global cat_collect
+    return cat_collect.exists(cat_code)
 
 
 def cat_exists(code: str):
@@ -97,46 +128,25 @@ def cat_exists(code: str):
     return exists(code)
 
 
-def clear_cache():
-    global cat_list
-    cat_list = None
-    global cat_dict
-    cat_dict = None
-
-
+@needs_cat_collection
 def add(code: str, nm: str, factors: list):
     """
     Creates a new category.
-
-    If a category already has the given code, return CAT_EXISTS.
-    Otherwise, return SUCCESS
     """
-    db_nm = dbc.setup_connection(dbc.API_DB)
-    if exists(code):
-        return CAT_EXISTS
-    else:
-        ret = dbc.insert_doc(db_nm, CAT_COLLECT,
-                             {CAT_CODE: code,
-                              CAT_NM: nm,
-                              FACTORS: factors})
-        clear_cache()
-        return ret
+    global cat_collect
+    new_cat = {CAT_CODE: code,
+               CAT_NM: nm,
+               FACTORS: factors}
+    return cat_collect.add(new_cat)
 
 
+@needs_cat_collection
 def delete(code: str):
     """
     Deletes a category.
-    If the category code doesn't exist,
-        return CAT_DOESNT_EXIST.
-    Otherwise, return SUCCESS
     """
-    db_nm = dbc.setup_connection(dbc.API_DB)
-    if not exists(code):
-        return CAT_DOESNT_EXIST
-    else:
-        dbc.del_one(db_nm, CAT_COLLECT, {CAT_CODE: code})
-        clear_cache()
-        return SUCCESS
+    global cat_collect
+    return cat_collect.delete(code)
 
 
 def main():

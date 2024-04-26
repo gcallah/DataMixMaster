@@ -65,15 +65,17 @@ def test_fetch_by_code(temp_cat):
 
 
 def test_delete(new_cat):
-    assert cqry.delete(TEST_CAT_CODE) == cqry.SUCCESS
+    assert cqry.delete(TEST_CAT_CODE) is not None
 
 
 def test_delete_doesnt_exist():
-    assert cqry.delete(GARBAGE_CAT) == cqry.CAT_DOESNT_EXIST
+    with pytest.raises(ValueError):
+        cqry.delete(GARBAGE_CAT)
 
 
 def test_create_dup_cat(temp_cat):
-    assert cqry.add(TEST_CAT_CODE, TEST_CAT_NM, TEST_FACTS) == cqry.CAT_EXISTS
+    with pytest.raises(ValueError):
+        cqry.add(TEST_CAT_CODE, TEST_CAT_NM, TEST_FACTS)
 
 
 def test_exists(temp_cat):
