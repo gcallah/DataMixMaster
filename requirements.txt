@@ -14,5 +14,6 @@ pyyaml
 pymongo[srv]
 requests
 sendgrid
+sentence_transformers
 stripe
 validators
