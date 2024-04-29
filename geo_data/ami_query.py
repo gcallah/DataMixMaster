@@ -123,12 +123,19 @@ def delete(year: int, fips: str):
         return SUCCESS
 
 
-def ami_exists(year: int, fips: str):
+def exists(year: int, fips: str):
     """
     Is a AMI with this fips already in the AMI DB?
     Returns True if so, else False.
     """
     return get_ami(year, fips) is not None
+
+
+def ami_exists(year: int, fips: str):
+    """
+    Deprecated: use exists()
+    """
+    return exists(year, fips)
 
 
 def main():

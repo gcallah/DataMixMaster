@@ -1,13 +1,14 @@
 """
 This is our interface to our categories data.
 """
-from functools import wraps
+# from functools import wraps
 
 import backendcore.data.db_connect as dbc
 
 import common.api_consts as apic
 
-from data.collection import DataCollection
+# from data.collection import DataCollection
+from data.collection import needs_collection
 
 API_DB = dbc.API_DB
 
@@ -25,6 +26,7 @@ FACTORS = 'factors'
 A_KNOWN_CAT_CODE = 'MACRO'
 
 cat_collect = None
+CAT_COLLECT_NM = 'cat_collect'
 
 # A special global for this query.
 choices_by_fact = None
@@ -34,14 +36,8 @@ def needs_cat_collection(fn):
     """
     Should be used to decorate any function that uses datacollection methods.
     """
-    @wraps(fn)
-    def wrapper(*args, **kwargs):
-        global cat_collect
-        if not cat_collect:
-            cat_collect = DataCollection(API_DB, CAT_COLLECT, key_fld=CAT_CODE,
-                                         sort_fld=CAT_NM)
-        return fn(*args, **kwargs)
-    return wrapper
+    return needs_collection(fn, globals(), CAT_COLLECT_NM, API_DB, CAT_COLLECT,
+                            key_fld=CAT_CODE, sort_fld=CAT_NM)
 
 
 @needs_cat_collection
@@ -146,6 +142,8 @@ def delete(code: str):
     Deletes a category.
     """
     global cat_collect
+    print(f'{cat_collect=}')
+    print(f'{globals().get("cat_collect")=}')
     return cat_collect.delete(code)
 
 

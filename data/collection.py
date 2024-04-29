@@ -2,6 +2,7 @@
 Our interface to a collection of data.
 """
 from copy import deepcopy
+from functools import wraps
 
 import backendcore.data.db_connect as dbc
 
@@ -81,7 +82,6 @@ class DataCollection(object):
         self.data_dict = None
 
     def empty_cache(self):  # for testing only!
-        print('Hit empty cache')
         self.data_list = []
         self.data_dict = {}
 
@@ -127,3 +127,19 @@ class DataCollection(object):
                               {self.key_fld: key_val})
         self.clear_cache()
         return ret
+
+
+def needs_collection(fn, glob_dict, cache_nm, db_nm, collect_nm,
+                     key_fld=CODE, sort_fld=NAME):
+    """
+    Should be used to decorate any function that uses datacollection methods.
+    """
+    @wraps(fn)
+    def wrapper(*args, **kwargs):
+        if not glob_dict.get(cache_nm):
+            glob_dict[cache_nm] = DataCollection(db_nm,
+                                                 collect_nm,
+                                                 key_fld=key_fld,
+                                                 sort_fld=sort_fld)
+        return fn(*args, **kwargs)
+    return wrapper

@@ -20,7 +20,7 @@ TEST_CAT_REC = {
 
 def del_test_cat():
     try:
-        # Just in case it was lestover:
+        # Just in case it was leftover:
         cqry.delete(TEST_CAT_CODE)
     except Exception:
         pass
@@ -31,6 +31,7 @@ def temp_cat():
     """
     Category fixture. Creates a category, then deletes it after test runs.
     """
+    print(f'{globals().get("cat_collect")=}')
     del_test_cat()
     cqry.add(TEST_CAT_CODE, TEST_CAT_NM, TEST_FACTS)
     yield
