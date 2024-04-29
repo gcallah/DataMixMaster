@@ -130,7 +130,7 @@ class DataCollection(object):
 
 
 def needs_collection(fn, glob_dict, cache_nm, db_nm, collect_nm,
-                     key_fld=CODE, sort_fld=NAME):
+                     key_fld=CODE, sort_fld=NAME, no_id=True):
     """
     Should be used to decorate any function that uses datacollection methods.
     """
@@ -140,6 +140,7 @@ def needs_collection(fn, glob_dict, cache_nm, db_nm, collect_nm,
             glob_dict[cache_nm] = DataCollection(db_nm,
                                                  collect_nm,
                                                  key_fld=key_fld,
-                                                 sort_fld=sort_fld)
+                                                 sort_fld=sort_fld,
+                                                 no_id=no_id)
         return fn(*args, **kwargs)
     return wrapper
