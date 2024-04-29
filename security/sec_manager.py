@@ -152,6 +152,7 @@ def is_valid_user(prot_name: str, action: str, user: str):
 valid_users = ['gcallah@mac.com',
                'vincentlaran@gmail.com',
                'abalohubert25@gmail.com',
+               'abalo.hubert87@yahoo.com',
                'Elen.Callahan@StructuredFinance.org']
 library_checks = SecChecks(valid_users=valid_users,
                            auth_key=True,
