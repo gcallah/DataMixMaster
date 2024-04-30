@@ -32,7 +32,7 @@ CAT_COLLECT_NM = 'cat_collect'
 choices_by_fact = None
 
 
-def needs_cat_collection(fn):
+def needs_cat_cache(fn):
     """
     Should be used to decorate any function that uses datacollection methods.
     """
@@ -40,13 +40,13 @@ def needs_cat_collection(fn):
                             key_fld=CAT_CODE, sort_fld=CAT_NM)
 
 
-@needs_cat_collection
+@needs_cat_cache
 def clear_cache():
     global cat_collect
     return cat_collect.clear_cache()
 
 
-@needs_cat_collection
+@needs_cat_cache
 def fetch_list():
     """
     Fetch all categories: returns a list.
@@ -55,7 +55,7 @@ def fetch_list():
     return cat_collect.fetch_list()
 
 
-@needs_cat_collection
+@needs_cat_cache
 def fetch_dict():
     """
     Sometimes it is more convenient to have a dictionary than a list!
@@ -64,7 +64,7 @@ def fetch_dict():
     return cat_collect.fetch_dict()
 
 
-@needs_cat_collection
+@needs_cat_cache
 def get_choices() -> dict:
     """
     For pick lists.
@@ -91,7 +91,7 @@ def get_choices_by_fact() -> dict:
     return choices_by_fact
 
 
-@needs_cat_collection
+@needs_cat_cache
 def fetch_by_key(cat_code: str):
     """
     Get a single entry by cat_code.
@@ -107,7 +107,7 @@ def fetch_by_code(cat_code: str):
     return fetch_by_key(cat_code)
 
 
-@needs_cat_collection
+@needs_cat_cache
 def exists(cat_code: str):
     """
     Is a category with this code already in the category DB?
@@ -124,7 +124,7 @@ def cat_exists(code: str):
     return exists(code)
 
 
-@needs_cat_collection
+@needs_cat_cache
 def add(code: str, nm: str, factors: list):
     """
     Creates a new category.
@@ -136,7 +136,7 @@ def add(code: str, nm: str, factors: list):
     return cat_collect.add(new_cat)
 
 
-@needs_cat_collection
+@needs_cat_cache
 def delete(code: str):
     """
     Deletes a category.
