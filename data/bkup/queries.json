@@ -1734,3 +1734,6 @@
 {"_id":{"$oid":"662b0b1164e9f32ec6426e2e"},"query":{"api_ids":"201"},"date":"2024-04-26"}
 {"_id":{"$oid":"662b0b6b64e9f32ec6426e2f"},"query":{"api_ids":"SOFR30DAYAVG","freq":"1D","missing-data":"REMOVE"},"date":"2024-04-26"}
 {"_id":{"$oid":"662bf61c92e3b6a2e1a5ae4e"},"query":{"api_ids":"199"},"date":"2024-04-26"}
+{"_id":{"$oid":"662e8910848627681c021942"},"query":{"api_ids":"AUS.IT.NET.USER.ZS,IHLIDXAUTPSOFTDEVE","freq":"1Y","missing-data":"REMOVE"},"date":"2024-04-28"}
+{"_id":{"$oid":"662e896d15a5dcb02f021942"},"query":{"api_ids":"AUS.IT.NET.USER.ZS,CAN.IT.NET.USER.ZS","freq":"1Y","missing-data":"REMOVE"},"date":"2024-04-28"}
+{"_id":{"$oid":"662fc0f05ee402ac32bd52d4"},"query":{"api_ids":"199"},"date":"2024-04-29"}
