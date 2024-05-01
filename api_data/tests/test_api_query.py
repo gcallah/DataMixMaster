@@ -52,7 +52,7 @@ def test_create_api(mock_cat_exists):
     aqry.create_api({aqry.API_ID: api_id,
                      aqry.STYPE: frq.DAILY,
                      aqry.CAT_CODE: 'AGoodCat'})
-    assert aqry.api_exists(api_id)
+    assert aqry.exists(api_id)
 
 
 def test_create_api_bad_cat():
@@ -88,18 +88,18 @@ def test_create_api_dup_cat2(mock_cat_exists):
                          aqry.CAT_CODE2: aqry.A_KNOWN_CAT_CODE})
 
 
-def test_api_exists(api):
+def test_exists(api):
     """
     Test whether we can tell that an API exists.
     """
-    assert aqry.api_exists(aqry.TEST_API_ID)
+    assert aqry.exists(aqry.TEST_API_ID)
 
 
 def test_api_not_exists(api):
     """
     Test whether we can tell that an API does not exist.
     """
-    assert not aqry.api_exists(GARBAGE_API_ID)
+    assert not aqry.exists(GARBAGE_API_ID)
 
 
 def test_del_api():
@@ -107,9 +107,9 @@ def test_del_api():
     Test whether we can delete an API.
     """
     create_test_api()
-    assert aqry.api_exists(aqry.TEST_API_ID)
+    assert aqry.exists(aqry.TEST_API_ID)
     aqry.del_api(aqry.TEST_API_ID)
-    assert not aqry.api_exists(aqry.TEST_API_ID)
+    assert not aqry.exists(aqry.TEST_API_ID)
 
 
 def test_fetch_IDs(api):
