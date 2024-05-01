@@ -4,7 +4,7 @@ This is our interface to our census tract data.
 from functools import wraps
 
 import backendcore.data.db_connect as dbc
-from data.collection import DataCollection
+from data.collection import needs_collection
 import data.query as qry
 
 from geo_data.census_tract_fields import (
@@ -18,53 +18,45 @@ CTRACT_DOESNT_EXIST = -2
 CTRACT_DB = dbc.GEO_DB
 CTRACT_COLLECT = 'USCensusTracts'
 
-ctract_collect = None
+ctract_cache = None
+CTRACT_CACHE_NM = 'ctract_cache'
 
 
-def needs_ctract_collection(fn):
+def needs_ctract_cache(fn):
     """
     Should be used to decorate any function that uses datacollection methods.
     """
-    @wraps(fn)
-    def wrapper(*args, **kwargs):
-        global ctract_collect
-        if not ctract_collect:
-            ctract_collect = DataCollection(CTRACT_DB,
-                                            CTRACT_COLLECT,
-                                            key_fld=CENSUS_TRACT)
-        return fn(*args, **kwargs)
-    return wrapper
+    return needs_collection(fn, globals(), CTRACT_CACHE_NM, CTRACT_DB,
+                            CTRACT_COLLECT, key_fld=CENSUS_TRACT)
 
 
-@needs_ctract_collection
+@needs_ctract_cache
 def fetch_list():
     """
     Fetch all census tracts: returns a list
     """
-    global ctract_collect
-    ret = ctract_collect.fetch_list()
-    return ret
+    global ctract_cache
+    return ctract_cache.fetch_list()
 
 
-@needs_ctract_collection
+@needs_ctract_cache
 def fetch_dict():
-    global ctract_collect
-    return ctract_collect.fetch_dict()
+    global ctract_cache
+    return ctract_cache.fetch_dict()
 
 
 def fetch_by_county(county_code):
     return qry.fetch_by_fld_val(COUNTY_CODE, county_code, fetch_dict())
 
 
-@needs_ctract_collection
+@needs_ctract_cache
 def fetch_by_code(code):
-    global ctract_collect
-    return ctract_collect.fetch_by_key(code)
+    global ctract_cache
+    return ctract_cache.fetch_by_key(code)
 
 
 def get_codes():
     ctracts = fetch_dict()
-    print("running get_codes")
     return list(ctracts.keys())
 
 
@@ -81,24 +73,16 @@ TEST_CTRACT = {
 }
 
 
-@needs_ctract_collection
+@needs_ctract_cache
 def add(ctract_dict):
-    global ctract_collect
-    return ctract_collect.add(ctract_dict)
+    global ctract_cache
+    return ctract_cache.add(ctract_dict)
 
 
-@needs_ctract_collection
+@needs_ctract_cache
 def delete(ctract):
-    global ctract_collect
-    return ctract_collect.delete(ctract)
-
-
-def preload():
-    # This is a big table, so pre-load it.
-    global ctract_list
-    ctract_list = fetch_list()
-    global ctract_dict
-    ctract_dict = fetch_dict()
+    global ctract_cache
+    return ctract_cache.delete(ctract)
 
 
 def main():
