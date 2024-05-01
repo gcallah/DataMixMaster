@@ -25,52 +25,52 @@ FACTORS = 'factors'
 # an empty DB, we should gradually eliminate A_KNOWN_CAT_CODE.
 A_KNOWN_CAT_CODE = 'MACRO'
 
-cat_collect = None
-CAT_COLLECT_NM = 'cat_collect'
+cat_cache = None
+CAT_CACHE_NM = 'cat_cache'
 
 # A special global for this query.
 choices_by_fact = None
 
 
-def needs_cat_collection(fn):
+def needs_cat_cache(fn):
     """
     Should be used to decorate any function that uses datacollection methods.
     """
-    return needs_collection(fn, globals(), CAT_COLLECT_NM, API_DB, CAT_COLLECT,
+    return needs_collection(fn, globals(), CAT_CACHE_NM, API_DB, CAT_COLLECT,
                             key_fld=CAT_CODE, sort_fld=CAT_NM)
 
 
-@needs_cat_collection
+@needs_cat_cache
 def clear_cache():
-    global cat_collect
-    return cat_collect.clear_cache()
+    global cat_cache
+    return cat_cache.clear_cache()
 
 
-@needs_cat_collection
+@needs_cat_cache
 def fetch_list():
     """
     Fetch all categories: returns a list.
     """
-    global cat_collect
-    return cat_collect.fetch_list()
+    global cat_cache
+    return cat_cache.fetch_list()
 
 
-@needs_cat_collection
+@needs_cat_cache
 def fetch_dict():
     """
     Sometimes it is more convenient to have a dictionary than a list!
     """
-    global cat_collect
-    return cat_collect.fetch_dict()
+    global cat_cache
+    return cat_cache.fetch_dict()
 
 
-@needs_cat_collection
+@needs_cat_cache
 def get_choices() -> dict:
     """
     For pick lists.
     """
-    global cat_collect
-    return cat_collect.get_choices()
+    global cat_cache
+    return cat_cache.get_choices()
 
 
 def get_choices_by_fact() -> dict:
@@ -91,13 +91,13 @@ def get_choices_by_fact() -> dict:
     return choices_by_fact
 
 
-@needs_cat_collection
+@needs_cat_cache
 def fetch_by_key(cat_code: str):
     """
     Get a single entry by cat_code.
     """
-    global cat_collect
-    return cat_collect.fetch_by_key(cat_code)
+    global cat_cache
+    return cat_cache.fetch_by_key(cat_code)
 
 
 def fetch_by_code(cat_code: str):
@@ -107,14 +107,14 @@ def fetch_by_code(cat_code: str):
     return fetch_by_key(cat_code)
 
 
-@needs_cat_collection
+@needs_cat_cache
 def exists(cat_code: str):
     """
     Is a category with this code already in the category DB?
     Returns True if so, else False.
     """
-    global cat_collect
-    return cat_collect.exists(cat_code)
+    global cat_cache
+    return cat_cache.exists(cat_code)
 
 
 def cat_exists(code: str):
@@ -124,27 +124,25 @@ def cat_exists(code: str):
     return exists(code)
 
 
-@needs_cat_collection
+@needs_cat_cache
 def add(code: str, nm: str, factors: list):
     """
     Creates a new category.
     """
-    global cat_collect
+    global cat_cache
     new_cat = {CAT_CODE: code,
                CAT_NM: nm,
                FACTORS: factors}
-    return cat_collect.add(new_cat)
+    return cat_cache.add(new_cat)
 
 
-@needs_cat_collection
+@needs_cat_cache
 def delete(code: str):
     """
     Deletes a category.
     """
-    global cat_collect
-    print(f'{cat_collect=}')
-    print(f'{globals().get("cat_collect")=}')
-    return cat_collect.delete(code)
+    global cat_cache
+    return cat_cache.delete(code)
 
 
 def main():
