@@ -15,11 +15,11 @@ def create_test_api(mock_cat_exists) -> str:
     """
     # delete it in case an earlier test left it around
     aqry.delete(aqry.TEST_API_ID)
-    ret = aqry.create_api(aqry.TEST_API_FLDS)
+    ret = aqry.add(aqry.TEST_API_FLDS)
     # If we try to insert an API that already exists while testing,
     # that is definitly an error that should break the test.
     if ret == aqry.API_EXISTS:
-        raise ValueError(f"An API with id (id={TEST_API_ID}) already exists!")
+        raise ValueError(f"An API with id (id={aqry.TEST_API_ID}) already exists!")
     return aqry.TEST_API_ID
 
 

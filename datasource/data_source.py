@@ -375,7 +375,7 @@ class DataSource(RepoObj):
         """
         if auth.phrase_ok(type(self).__name__, pass_phrase,
                           user):
-            return aqry.create_api(self.to_json())
+            return aqry.add(self.to_json())
         else:
             raise ValueError(NO_AUTH_MSG)
 

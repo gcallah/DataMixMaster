@@ -116,28 +116,13 @@ def add(api_flds):
         elif api_flds[CAT_CODE2] == api_flds[CAT_CODE]:
             raise ValueError('First category cannot be the same as second.')
     ret = dbc.insert_doc(db_nm, API_COLLECT, api_flds)
-    print(f'In create_api: {ret=}')
+    print(f'In add: {ret=}')
     return ret
-
-
-def create_api(api_flds):
-    """
-    Deprecated: use `add()` instead.
-    """
-    return add(api_flds)
 
 
 def update(filters, update_dict):
     db_nm = dbc.setup_connection(API_DB)
-    print(f'{db_nm=}, {filters=}, {update_dict=}')
     dbc.update_doc(db_nm, API_COLLECT, filters, update_dict)
-
-
-def update_api(filters, update_dict):
-    """
-    Deprecated: use `update()` instead.
-    """
-    return update(filters, update_dict)
 
 
 def exists(api_id: str):

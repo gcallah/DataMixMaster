@@ -29,8 +29,8 @@ def fix_recs(recs):
 def write_recs(fixed_recs):
     for rec in fixed_recs:
         print(f'Updating {rec}')
-        aqry.update_api({API_ID: rec['old_api_id']},
-                        {API_ID: rec[API_ID], URL: rec[URL]})
+        aqry.update({API_ID: rec['old_api_id']},
+                    {API_ID: rec[API_ID], URL: rec[URL]})
 
 
 def main():
