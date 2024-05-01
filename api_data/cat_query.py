@@ -1,13 +1,10 @@
 """
 This is our interface to our categories data.
 """
-# from functools import wraps
-
 import backendcore.data.db_connect as dbc
 
 import common.api_consts as apic
 
-# from data.collection import DataCollection
 from data.collection import needs_collection
 
 API_DB = dbc.API_DB
