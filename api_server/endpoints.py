@@ -13,8 +13,6 @@ from flask_cors import CORS
 from flask_restx import Resource, Namespace
 from werkzeug.routing import Rule
 
-import geo_data.census_tract_query as ctqry
-
 # We noqa this list because some of these constants are
 # not used here, but forwarded to the tests.
 from api_server.consts import (  # noqa F401
@@ -160,9 +158,6 @@ PROJ_DIR = os.getenv('PROJ_DIR', default='')
 
 REQ_API_FLDS = [ds.NAME, ds.DESCR, ds.DTYPE, ds.STYPE, ds.OUR_HDRS,
                 ds.API_RESP_HDRS, ds.COLS, ds.DATA]
-
-# load big census tract table at startup
-ctqry.preload()
 
 # Endpoint constants
 ENDPOINT_STR = 'Available endpoints'
