@@ -14,7 +14,7 @@ def create_test_api(mock_cat_exists) -> str:
     Inserts an API into our database. Returns the API's id.
     """
     # delete it in case an earlier test left it around
-    aqry.del_api(aqry.TEST_API_ID)
+    aqry.delete(aqry.TEST_API_ID)
     ret = aqry.create_api(aqry.TEST_API_FLDS)
     # If we try to insert an API that already exists while testing,
     # that is definitly an error that should break the test.
@@ -32,7 +32,7 @@ def api():
     """
     create_test_api()
     yield
-    aqry.del_api(aqry.TEST_API_ID)
+    aqry.delete(aqry.TEST_API_ID)
 
 
 @pytest.fixture(scope='function')

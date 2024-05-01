@@ -165,13 +165,6 @@ def delete(api_id: str):
         return SUCCESS
 
 
-def del_api(api_id: str):
-    """
-    Deprecated: use `delete()` instead.
-    """
-    return delete(api_id)
-
-
 def main():
     print(fetch_IDs())
 

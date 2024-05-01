@@ -37,10 +37,10 @@ def api():
     """
     Creates an active API for the tests. Deletes it after the test is finished.
     """
-    aqry.del_api(aqry.TEST_API_ID)
+    aqry.delete(aqry.TEST_API_ID)
     create_test_api()
     yield
-    aqry.del_api(aqry.TEST_API_ID)
+    aqry.delete(aqry.TEST_API_ID)
 
 
 @patch('api_data.cat_query.cat_exists', return_value=True)
@@ -102,13 +102,13 @@ def test_api_not_exists(api):
     assert not aqry.exists(GARBAGE_API_ID)
 
 
-def test_del_api():
+def test_delete():
     """
     Test whether we can delete an API.
     """
     create_test_api()
     assert aqry.exists(aqry.TEST_API_ID)
-    aqry.del_api(aqry.TEST_API_ID)
+    aqry.delete(aqry.TEST_API_ID)
     assert not aqry.exists(aqry.TEST_API_ID)
 
 
