@@ -106,7 +106,7 @@ def add(api_flds):
     """
     db_nm = dbc.setup_connection(API_DB)
     lg.log_debug(f'{api_flds=}')
-    if api_exists(api_flds[API_ID]):
+    if exists(api_flds[API_ID]):
         raise ValueError(f'{dbc.DUP} API: {api_flds[API_ID]}')
     elif not cqry.cat_exists(api_flds[CAT_CODE]):
         raise ValueError(f'Invalid category: {api_flds[CAT_CODE]}')
@@ -116,28 +116,13 @@ def add(api_flds):
         elif api_flds[CAT_CODE2] == api_flds[CAT_CODE]:
             raise ValueError('First category cannot be the same as second.')
     ret = dbc.insert_doc(db_nm, API_COLLECT, api_flds)
-    print(f'In create_api: {ret=}')
+    print(f'In add: {ret=}')
     return ret
-
-
-def create_api(api_flds):
-    """
-    Deprecated: use `add()` instead.
-    """
-    return add(api_flds)
 
 
 def update(filters, update_dict):
     db_nm = dbc.setup_connection(API_DB)
-    print(f'{db_nm=}, {filters=}, {update_dict=}')
     dbc.update_doc(db_nm, API_COLLECT, filters, update_dict)
-
-
-def update_api(filters, update_dict):
-    """
-    Deprecated: use `update()` instead.
-    """
-    return update(filters, update_dict)
 
 
 def exists(api_id: str):
@@ -149,13 +134,6 @@ def exists(api_id: str):
     return API is not None
 
 
-def api_exists(api_id: str):
-    """
-    Deprecated: use `exists()` instead.
-    """
-    return exists(api_id)
-
-
 def delete(api_id: str):
     """
     Deletes an API.
@@ -163,20 +141,13 @@ def delete(api_id: str):
         return API_DOESNT_EXIST.
     Otherwise, return SUCCESS
     """
-    if not api_exists(api_id):
+    if not exists(api_id):
         return API_DOESNT_EXIST
     else:
         db_nm = dbc.setup_connection(API_DB)
         dbc.del_one(db_nm, API_COLLECT,
                     {API_ID: api_id})
         return SUCCESS
-
-
-def del_api(api_id: str):
-    """
-    Deprecated: use `delete()` instead.
-    """
-    return delete(api_id)
 
 
 def main():
