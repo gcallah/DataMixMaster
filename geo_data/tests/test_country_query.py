@@ -16,12 +16,12 @@ def temp_country():
     cqry.delete(cqry.TEST_CNTRY_CODE)
 
 
-def test_country_exists(temp_country):
-    assert cqry.country_exists(cqry.TEST_CNTRY_CODE)
+def test_exists(temp_country):
+    assert cqry.exists(cqry.TEST_CNTRY_CODE)
 
 
-def test_country_not_exists(temp_country):
-    assert not cqry.country_exists('Not a country code!')
+def test_not_exists(temp_country):
+    assert not cqry.exists('Not a country code!')
 
 
 def test_fetch_list(temp_country):

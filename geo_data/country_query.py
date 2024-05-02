@@ -78,13 +78,6 @@ def exists(code: str) -> bool:
     return cntry_cache.exists(code)
 
 
-def country_exists(code: str) -> bool:
-    """
-    For backwards compatibility.
-    """
-    return exists(code)
-
-
 """
 Right now add and delete country are only used by tests, and
 so don't need tests themselves.
