@@ -3,12 +3,12 @@ This is our interface to our countries data.
 We never expect our users to add or delete countries (unless
 Putin signs up!) so we make no provisions for that.
 """
-from copy import deepcopy
-
-from common.api_consts import CNTRY_CODE, CNTRY_CODE2, CNTRY_NM
-
 import backendcore.data.db_connect as dbc
+from common.api_consts import CNTRY_CODE, CNTRY_CODE2, CNTRY_NM
+from data.collection import needs_collection
 import data.query as qry
+
+
 import geo_data.un_subregion_fields as unsrflds
 
 SUCCESS = 0
@@ -26,35 +26,36 @@ TEST_COUNTRY = {
 }
 
 
-country_list = None
-country_dict = None
+cntry_cache = None
+CNTRY_CACHE_NM = 'cntry_cache'
 choices = None
 
 
+def needs_cntry_cache(fn):
+    """
+    Should be used to decorate any function that uses datacollection methods.
+    """
+    return needs_collection(fn, globals(), CNTRY_CACHE_NM, CNTRY_DB,
+                            CNTRY_COLLECT, key_fld=CNTRY_CODE)
+
+
+@needs_cntry_cache
 def fetch_list():
     """
     Fetch all countries: returns a list.
     """
-    global country_list
-    if not country_list:
-        country_list = []
-        db_nm = dbc.setup_connection(CNTRY_DB)
-        raw_cntry_list = dbc.fetch_all(db_nm, CNTRY_COLLECT, no_id=True,
-                                       sort=dbc.ASC, sort_fld=CNTRY_NM)
-        for cntry in raw_cntry_list:
-            country_list.append(cntry)
-    return deepcopy(country_list)
+    global cntry_cache
+    return cntry_cache.fetch_list()
 
 
+@needs_cntry_cache
 def fetch_dict():
     """
     Sometimes it is more convenient to have a dictionary
     than a list!
     """
-    global country_dict
-    if not country_dict:
-        country_dict = qry.list_to_dict(CNTRY_CODE, fetch_list())
-    return deepcopy(country_dict)
+    global cntry_cache
+    return cntry_cache.fetch_dict()
 
 
 def fetch_by_code(code: str) -> dict:
@@ -65,16 +66,16 @@ def fetch_by_code(code: str) -> dict:
         return cntrs
 
 
+@needs_cntry_cache
 def get_choices() -> dict:
-    global choices
-    if not choices:
-        choices = qry.get_choices(fetch_list(), CNTRY_CODE, CNTRY_NM)
-    return deepcopy(choices)
+    global cntry_cache
+    return cntry_cache.get_choices()
 
 
+@needs_cntry_cache
 def exists(code: str) -> bool:
-    choices = get_choices()
-    return code in choices
+    global cntry_cache
+    return cntry_cache.exists(code)
 
 
 def country_exists(code: str) -> bool:
@@ -90,14 +91,16 @@ so don't need tests themselves.
 """
 
 
+@needs_cntry_cache
 def add(cntry):
-    db_nm = dbc.setup_connection(CNTRY_DB)
-    return dbc.insert_doc(db_nm, CNTRY_COLLECT, cntry)
+    global cntry_cache
+    return cntry_cache.add(cntry)
 
 
+@needs_cntry_cache
 def delete(cntry):
-    db_nm = dbc.setup_connection(CNTRY_DB)
-    return dbc.del_one(db_nm, CNTRY_COLLECT, cntry)
+    global cntry_cache
+    return cntry_cache.delete(cntry)
 
 
 def main():

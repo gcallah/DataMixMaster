@@ -13,7 +13,7 @@ def temp_country():
     """
     cqry.add(cqry.TEST_COUNTRY)
     yield
-    cqry.delete(cqry.TEST_COUNTRY)
+    cqry.delete(cqry.TEST_CNTRY_CODE)
 
 
 def test_country_exists(temp_country):
