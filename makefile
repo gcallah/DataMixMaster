@@ -47,7 +47,7 @@ staging: all_tests github
 
 # Prod we must deploy ourselves (for now).
 prod_deploy: github
-	./deploy.sh prod
+	./deploy.sh prod athenakoukou
 
 # SFA we must deploy ourselves (for now).
 sfa_deploy: github
