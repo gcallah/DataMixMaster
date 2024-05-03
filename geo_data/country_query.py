@@ -25,10 +25,8 @@ TEST_COUNTRY = {
     CNTRY_CODE2: 'FD',
 }
 
-
 cntry_cache = None
 CNTRY_CACHE_NM = 'cntry_cache'
-choices = None
 
 
 def needs_cntry_cache(fn):
