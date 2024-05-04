@@ -31,7 +31,7 @@ API_CACHE_NM = 'api_cache'
 IS_SUBSET_MBR = 1  # marks API a member of an API subset
 
 
-def needs_cat_cache(fn):
+def needs_api_cache(fn):
     """
     Should be used to decorate any function that uses datacollection methods.
     """
