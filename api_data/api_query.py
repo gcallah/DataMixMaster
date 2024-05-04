@@ -7,9 +7,10 @@ from common.api_consts import (
     DESCR, DTYPE, PARAMS, STYPE, URL
 )
 from common.constants import SUCCESS
-import common.log as lg
 
 import backendcore.data.db_connect as dbc
+
+from data.collection import needs_collection
 import data.query as qry
 
 import api_data.cat_query as cqry
@@ -23,8 +24,19 @@ INVALID_CAT_CODE = -4
 
 API_COLLECT = 'APIs'
 
+api_cache = None
+API_CACHE_NM = 'api_cache'
+
 # API fields
 IS_SUBSET_MBR = 1  # marks API a member of an API subset
+
+
+def needs_cat_cache(fn):
+    """
+    Should be used to decorate any function that uses datacollection methods.
+    """
+    return needs_collection(fn, globals(), API_CACHE_NM, API_DB, API_COLLECT,
+                            key_fld=API_ID, sort_fld=API_NM)
 
 
 def _get_filters(
@@ -105,7 +117,6 @@ def add(api_flds):
     Return DB ID of new record.
     """
     db_nm = dbc.setup_connection(API_DB)
-    lg.log_debug(f'{api_flds=}')
     if exists(api_flds[API_ID]):
         raise ValueError(f'{dbc.DUP} API: {api_flds[API_ID]}')
     elif not cqry.cat_exists(api_flds[CAT_CODE]):

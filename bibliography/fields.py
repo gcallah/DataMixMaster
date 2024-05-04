@@ -52,7 +52,6 @@ BIBLIO_FIELDS = {
     },
     AUTHORS: {
         DISP_NAME: 'Authors',
-        DESCR: "The publication's authors",
     },
     SEC_TYPE: SEC_TYPE_FLD,
     JOURNAL: {
@@ -60,7 +59,6 @@ BIBLIO_FIELDS = {
     },
     KEYWORDS: {
         DISP_NAME: "Keywords",
-        DESCR: "The publication's keywords",
     },
     ABSTRACT: {
         DISP_NAME: 'Abstract',

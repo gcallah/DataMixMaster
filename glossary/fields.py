@@ -1,5 +1,4 @@
 from backendcore.data.form_filler import (
-    DESCR,
     DISP_NAME
 )
 
@@ -31,7 +30,6 @@ GLOSSARY_FIELDS = {
     },
     ACRONYM: {
         DISP_NAME: TEST_FLD_DISP_NM,
-        DESCR: 'The acronym or abbreviation for this entry.',
     },
     DEFINITION: {
         DISP_NAME: 'Definition',
@@ -39,12 +37,10 @@ GLOSSARY_FIELDS = {
     },
     SOURCE: {
         DISP_NAME: 'Source',
-        DESCR: 'The source of the entry.',
     },
     SEC_TYPE: SEC_TYPE_FLD,
     MORE_INFO: {
         DISP_NAME: MORE_INFO_DISP_NM,
-        DESCR: 'A link to more information.',
         MARKDOWN: 1,
     },
 }
