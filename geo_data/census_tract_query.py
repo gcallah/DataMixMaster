@@ -4,7 +4,6 @@ This is our interface to our census tract data.
 
 import backendcore.data.db_connect as dbc
 from data.collection import needs_collection
-import data.query as qry
 
 from geo_data.census_tract_fields import (
     CENSUS_TRACT,
@@ -44,8 +43,10 @@ def fetch_dict():
     return ctract_cache.fetch_dict()
 
 
+@needs_ctract_cache
 def fetch_by_county(county_code):
-    return qry.fetch_by_fld_val(COUNTY_CODE, county_code, fetch_dict())
+    global ctract_cache
+    return ctract_cache.fetch_by_fld_val(COUNTY_CODE, county_code)
 
 
 @needs_ctract_cache
