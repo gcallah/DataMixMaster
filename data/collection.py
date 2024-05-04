@@ -64,6 +64,14 @@ class DataCollection(object):
         data_dict = self.fetch_dict()
         return data_dict.get(key_val)
 
+    def fetch_by_fld_val(self, fld, val):
+        """
+        Fetches records with a field that matches a specific value.
+        Returns a dict.
+        """
+        data_dict = self.fetch_dict()
+        return qry.fetch_by_fld_val(fld, val, data_dict)
+
     def exists(self, key_val: str):
         """
         Is a record with this code already in the factor DB?

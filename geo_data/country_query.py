@@ -6,8 +6,6 @@ Putin signs up!) so we make no provisions for that.
 import backendcore.data.db_connect as dbc
 from common.api_consts import CNTRY_CODE, CNTRY_CODE2, CNTRY_NM
 from data.collection import needs_collection
-import data.query as qry
-
 
 import geo_data.un_subregion_fields as unsrflds
 
@@ -56,12 +54,10 @@ def fetch_dict():
     return cntry_cache.fetch_dict()
 
 
+@needs_cntry_cache
 def fetch_by_code(code: str) -> dict:
-    cntrs = fetch_dict()
-    if code is not None:
-        return qry.fetch_by_fld_val(unsrflds.UN_SUBREGION, code, cntrs)
-    else:
-        return cntrs
+    global cntry_cache
+    return cntry_cache.fetch_by_fld_val(unsrflds.UN_SUBREGION, code)
 
 
 @needs_cntry_cache

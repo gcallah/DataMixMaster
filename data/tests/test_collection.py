@@ -103,6 +103,20 @@ def test_fetch_by_key_not_there(mock_fetch, new_dcollect):
 
 @patch('backendcore.data.db_connect.fetch_all', autospec=True,
        return_value=TEST_LIST)
+def test_fetch_by_fld_val(mock_fetch, new_dcollect):
+    ret = new_dcollect.fetch_by_fld_val(FLD2, VAL2)
+    assert(len(ret) == 1)
+
+
+@patch('backendcore.data.db_connect.fetch_all', autospec=True,
+       return_value=TEST_LIST)
+def test_fetch_by_fld_val_not_there(mock_fetch, new_dcollect):
+    ret = new_dcollect.fetch_by_fld_val(FLD2, 'fake val')
+    assert(len(ret) == 0)
+
+
+@patch('backendcore.data.db_connect.fetch_all', autospec=True,
+       return_value=TEST_LIST)
 def test_exists(mock_fetch, new_dcollect):
     assert new_dcollect.exists(VAL1)
 
