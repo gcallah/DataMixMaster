@@ -18,8 +18,7 @@ class DataCollection(object):
     collections_in_use: dict = {}
 
     def __init__(self, db_nm: str, collect_nm: str, key_fld: str = CODE,
-                 sort_fld: str = NAME, sort_order=dbc.ASC, no_id=True,
-                 filters=None):
+                 sort_fld: str = NAME, sort_order=dbc.ASC, no_id=True):
         # db_nm might be adjusted when testing.
         if collect_nm in self.collections_in_use:
             raise ValueError('Attempt to instantiate multiple instances of '
@@ -32,7 +31,6 @@ class DataCollection(object):
         self.sort_fld = sort_fld
         self.sort_order = sort_order
         self.no_id = no_id
-        self.filters = filters
         # our data caches:
         self.data_list = None
         self.data_dict = None
@@ -40,7 +38,7 @@ class DataCollection(object):
     def __str__(self):
         return str(self.data_list)
 
-    def fetch_list(self):
+    def fetch_list(self, filters=None):
         if self.data_list is None:
             if filters is None:
                 self.data_list = dbc.fetch_all(self.db_nm,
@@ -48,15 +46,22 @@ class DataCollection(object):
                                                no_id=self.no_id,
                                                sort=self.sort_order,
                                                sort_fld=self.sort_fld)
+            else:
+                self.data_list = dbc.select(self.db_nm,
+                                            self.collect_nm,
+                                            filters=filters,
+                                            sort=dbc.ASC,
+                                            sort_fld=self.sort_fld,
+                                            no_id=self.no_id)
         return deepcopy(self.data_list)
 
-    def fetch_dict(self):
+    def fetch_dict(self, filters=None):
         """
         Sometimes it is more convenient to have a dictionary than a list!
         """
         if self.data_dict is None:
             self.data_dict = qry.list_to_dict(self.key_fld,
-                                              self.fetch_list())
+                                              self.fetch_list(filters))
         return deepcopy(self.data_dict)
 
     def fetch_by_key(self, key_val: str):

@@ -37,10 +37,15 @@ def api():
     """
     Creates an active API for the tests. Deletes it after the test is finished.
     """
+    aqry.clear_cache()
     aqry.delete(aqry.TEST_API_ID)
     create_test_api()
     yield
     aqry.delete(aqry.TEST_API_ID)
+
+
+def test_fetch_API(api):
+    assert aqry.fetch_API(aqry.TEST_API_ID) is not None
 
 
 @patch('api_data.cat_query.cat_exists', return_value=True)

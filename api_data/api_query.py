@@ -58,6 +58,7 @@ def _get_filters(
     return filters
 
 
+@needs_api_cache
 def fetch_list(
     active_only: bool = True,
     subset_nm: str = None,
@@ -72,19 +73,26 @@ def fetch_list(
                If a string, returns APIs only belonging to the subset.
     """
     filters = _get_filters(active_only, subset_nm)
-    db_nm = dbc.setup_connection(API_DB)
-    return dbc.select(db_nm, API_COLLECT, filters=filters,
-                      sort=dbc.ASC, sort_fld=API_NM, no_id=True)
+    global api_cache
+    return api_cache.fetch_list(filters=filters)
 
 
+@needs_api_cache
+def clear_cache():
+    global api_cache
+    return api_cache.clear_cache()
+
+
+@needs_api_cache
 def fetch_API(api_id: str):
     """
     Fetch the info for one API by id.
     """
-    db_nm = dbc.setup_connection(API_DB)
-    return dbc.fetch_one(db_nm, API_COLLECT, filters={API_ID: api_id})
+    global api_cache
+    return api_cache.fetch_by_key(api_id)
 
 
+@needs_api_cache
 def fetch_dict(
     active_only: bool = True,
     subset_nm: str = None,
@@ -92,14 +100,14 @@ def fetch_dict(
     """
     Sometimes it is better to get a dict than a list.
     """
-    return qry.list_to_dict(API_ID, fetch_list(active_only, subset_nm))
+    filters = _get_filters(active_only, subset_nm)
+    global api_cache
+    return api_cache.fetch_dict(filters=filters)
 
 
 def fetch_IDs():
-    db_nm = dbc.setup_connection(API_DB)
-    filters = _get_filters(True, None)
-    return dbc.select(db_nm, API_COLLECT, filters=filters,
-                      proj=[API_ID], no_id=True)
+    apis = fetch_dict()
+    return list(apis.keys())
 
 
 def select(filters, proj=[], active_only=True):
@@ -110,13 +118,13 @@ def select(filters, proj=[], active_only=True):
                       proj=proj, no_id=True)
 
 
+@needs_api_cache
 def add(api_flds):
     """
     Creates a new API doc in the db.
     Freq errors should be checked before calling this!
     Return DB ID of new record.
     """
-    db_nm = dbc.setup_connection(API_DB)
     if exists(api_flds[API_ID]):
         raise ValueError(f'{dbc.DUP} API: {api_flds[API_ID]}')
     elif not cqry.cat_exists(api_flds[CAT_CODE]):
@@ -126,9 +134,8 @@ def add(api_flds):
             raise ValueError(f'Invalid category: {api_flds[CAT_CODE2]}')
         elif api_flds[CAT_CODE2] == api_flds[CAT_CODE]:
             raise ValueError('First category cannot be the same as second.')
-    ret = dbc.insert_doc(db_nm, API_COLLECT, api_flds)
-    print(f'In add: {ret=}')
-    return ret
+    global api_cache
+    return api_cache.add(api_flds)
 
 
 def update(filters, update_dict):
@@ -136,13 +143,14 @@ def update(filters, update_dict):
     dbc.update_doc(db_nm, API_COLLECT, filters, update_dict)
 
 
+@needs_api_cache
 def exists(api_id: str):
     """
     Is an API with this id already in the DB?
     Returns True is so, else False.
     """
-    API = fetch_API(api_id)
-    return API is not None
+    global api_cache
+    return api_cache.exists(api_id)
 
 
 def delete(api_id: str):

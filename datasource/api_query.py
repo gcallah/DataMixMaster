@@ -4,7 +4,6 @@ from common.api_consts import (
     API_ID, API_SUBSET, CREATOR
 )
 
-import common.log as lg
 from common.constants import ERROR, SUCCESS
 
 import api_data.api_query as aqry
@@ -144,7 +143,7 @@ class DataSources():
             try:
                 self.insert(data_src_dicts[dsrc_id])
             except Exception as e:
-                lg.log_error(f'Error loading {dsrc_id}: {e}')
+                print(f'Error loading {dsrc_id}: {e}')
 
     def get_subset(self, subset):
         if subset not in self.subsets:
