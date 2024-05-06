@@ -38,7 +38,6 @@ def api():
     Creates an active API for the tests. Deletes it after the test is finished.
     """
     aqry.clear_cache()
-    aqry.delete(aqry.TEST_API_ID)
     create_test_api()
     yield
     aqry.delete(aqry.TEST_API_ID)
@@ -115,6 +114,24 @@ def test_delete():
     assert aqry.exists(aqry.TEST_API_ID)
     aqry.delete(aqry.TEST_API_ID)
     assert not aqry.exists(aqry.TEST_API_ID)
+
+
+def test_update(api):
+    """
+    Test whether we can update an API.
+    """
+    aqry.update(aqry.TEST_API_ID, {aqry.API_NM: 'new name'})
+    api_rec = aqry.fetch_API(aqry.TEST_API_ID)
+    assert api_rec[aqry.API_NM] == 'new name'
+
+
+def test_update_nonexistent_rec():
+    """
+    Do we get the right return when attempting to update a
+    non-existent API?
+    """
+    with pytest.raises(ValueError):
+        aqry.update('not a real id!', {aqry.API_NM: 'new name'})
 
 
 def test_fetch_IDs(api):

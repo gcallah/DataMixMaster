@@ -6,12 +6,10 @@ from common.api_consts import (
     COL_HDR_PATH, DATA_PATH,
     DESCR, DTYPE, PARAMS, STYPE, URL
 )
-from common.constants import SUCCESS
 
 import backendcore.data.db_connect as dbc
 
 from data.collection import needs_collection
-import data.query as qry
 
 import api_data.cat_query as cqry
 from api_data.cat_query import A_KNOWN_CAT_CODE  # noqa F401
@@ -21,6 +19,7 @@ API_EXISTS = -1
 API_DOESNT_EXIST = -2
 INVALID_STYPE = -3
 INVALID_CAT_CODE = -4
+SUCCESS = True
 
 API_COLLECT = 'APIs'
 
@@ -138,9 +137,10 @@ def add(api_flds):
     return api_cache.add(api_flds)
 
 
-def update(filters, update_dict):
-    db_nm = dbc.setup_connection(API_DB)
-    dbc.update_doc(db_nm, API_COLLECT, filters, update_dict)
+@needs_api_cache
+def update(api_id, api_flds):
+    global api_cache
+    return api_cache.update(api_id, api_flds)
 
 
 @needs_api_cache
@@ -153,20 +153,13 @@ def exists(api_id: str):
     return api_cache.exists(api_id)
 
 
+@needs_api_cache
 def delete(api_id: str):
     """
     Deletes an API.
-    If the api id doesn't exist,
-        return API_DOESNT_EXIST.
-    Otherwise, return SUCCESS
     """
-    if not exists(api_id):
-        return API_DOESNT_EXIST
-    else:
-        db_nm = dbc.setup_connection(API_DB)
-        dbc.del_one(db_nm, API_COLLECT,
-                    {API_ID: api_id})
-        return SUCCESS
+    global api_cache
+    return api_cache.delete(api_id)
 
 
 def main():
