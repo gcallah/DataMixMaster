@@ -67,7 +67,7 @@ def prep_apis(api_list: list) -> list:
     """
     print(f'{api_list=}')
     if not api_list:
-        return None
+        return []
     return [{
         fld: API_FLDS[fld](api) for fld in API_FLDS
     } for api in api_list]
