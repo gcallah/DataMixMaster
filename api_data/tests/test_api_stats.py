@@ -14,7 +14,10 @@ def create_test_api(mock_cat_exists) -> str:
     Inserts an API into our database. Returns the API's id.
     """
     # delete it in case an earlier test left it around
-    aqry.delete(aqry.TEST_API_ID)
+    try:
+        aqry.delete(aqry.TEST_API_ID)
+    except ValueError:
+        print('No issue; API was not left around.')
     ret = aqry.add(aqry.TEST_API_FLDS)
     # If we try to insert an API that already exists while testing,
     # that is definitly an error that should break the test.

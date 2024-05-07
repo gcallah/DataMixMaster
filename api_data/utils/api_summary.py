@@ -43,33 +43,37 @@ def produce_csv(api_list: list):
     Converts the APIs in the DB to a CSV-formatted string.
     """
     res = _as_csv_row(*API_FLDS)
-    for api in api_list:
-        res += _convert_api(api)
+    if api_list:
+        for api in api_list:
+            res += _convert_api(api)
     return res
 
 
 API_FLDS = {
-    aqry.API_ID: lambda api: api[aqry.API_ID],
-    aqry.API_NM: lambda api: api[aqry.API_NM],
+    aqry.API_ID: lambda api: api.get(aqry.API_ID),
+    aqry.API_NM: lambda api: api.get(aqry.API_NM),
     aqry.CAT_CODE: lambda api: api.get(aqry.CAT_CODE, ''),
     aqry.STYPE: lambda api: api.get(aqry.STYPE, ''),
-    KOUKOU_SS: lambda api: api[aqry.API_SUBSET].get(KOUKOU_SS, ''),
-    AFRICA_SS: lambda api: api[aqry.API_SUBSET].get(AFRICA_SS, ''),
-    SFA_SS: lambda api: api[aqry.API_SUBSET].get(SFA_SS, ''),
+    KOUKOU_SS: lambda api: api.get(aqry.API_SUBSET, {}).get(KOUKOU_SS, ''),
+    AFRICA_SS: lambda api: api.get(aqry.API_SUBSET, {}).get(AFRICA_SS, ''),
+    SFA_SS: lambda api: api.get(aqry.API_SUBSET, {}).get(SFA_SS, ''),
 }
 
 
-def _prep_apis(api_list: list) -> list:
+def prep_apis(api_list: list) -> list:
     """
     Put APIs into a structure that will make it easy
     to assemble a CSV.
     """
+    print(f'{api_list=}')
+    if not api_list:
+        return None
     return [{
         fld: API_FLDS[fld](api) for fld in API_FLDS
     } for api in api_list]
 
 
-def _get_apis():
+def get_apis():
     return aqry.fetch_list()
 
 
@@ -79,7 +83,7 @@ def get_summary():
     this can be used as a module to fetch formatted, simplified
     APIs.
     """
-    return _prep_apis(_get_apis())
+    return prep_apis(get_apis())
 
 
 def main():
