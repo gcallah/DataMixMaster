@@ -1,7 +1,7 @@
 #!/bin/bash
 # This shell script deploys a new version to a server.
 
-PROD_DIRS=DataMixMasterProd
+PROD_DIRS=APIMixMaster
 STAGING_DIRS=APIMixMaster
 SFA_DIRS=APIMixMaster
 SFA_ENV=sfa
