@@ -147,7 +147,7 @@ class APISemSearch(Resource):
         Fetches APIs semantically related to a given search string
         """
         args = acmn.get_args_from_req(request)
-        limit = args.get(NUM_RESULTS)
+        limit = int(args.get(NUM_RESULTS))
         fields_to_remove = ['_id', 'name_embedding', 'descr_embedding',]
 
         if not limit:
