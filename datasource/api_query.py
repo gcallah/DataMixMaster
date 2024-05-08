@@ -1,7 +1,7 @@
 
 
 from common.api_consts import (
-    API_ID, API_SUBSET, CREATOR
+    API_ID, CREATOR
 )
 
 from common.constants import ERROR, SUCCESS
@@ -68,7 +68,6 @@ class DataSources():
     def __init__(self):
         self.dsrcs = {}
         self.json = {}
-        self.subsets = {}
         self.load_all()
 
     def __str__(self):
@@ -117,16 +116,7 @@ class DataSources():
         if not new_dsrc:
             return None
         self.dsrcs[dsrc_id] = new_dsrc
-        if API_SUBSET in jdata:
-            for subset in jdata[API_SUBSET]:
-                if jdata[API_SUBSET][subset]:
-                    self._add_dsrc_to_subset(subset, dsrc_id)
         return new_dsrc
-
-    def _add_dsrc_to_subset(self, subset, dsrc_id):
-        if subset not in self.subsets:
-            self.subsets[subset] = []
-        self.subsets[subset].append(dsrc_id)
 
     def load_one(self, dsrc_id):
         data_src = fetch_API(dsrc_id)
@@ -144,16 +134,6 @@ class DataSources():
                 self.insert(data_src_dicts[dsrc_id])
             except Exception as e:
                 print(f'Error loading {dsrc_id}: {e}')
-
-    def get_subset(self, subset):
-        if subset not in self.subsets:
-            return {}
-        else:
-            ret = self.json.copy()
-            for dsrc_id in self.json:
-                if dsrc_id not in self.subsets[subset]:
-                    del ret[dsrc_id]
-            return ret
 
     def fetch_by_code(self, dsrc_id):
         return self.dsrcs.get(dsrc_id, None)
@@ -269,12 +249,9 @@ def get_data_source_data(dsrc_id: str, data_src=None) -> dict:
         return data
 
 
-def get_data_sources(subset=None):
+def get_data_sources():
     load_if_needed()
-    if subset is None:
-        return data_srcs.to_json()
-    else:
-        return data_srcs.get_subset(subset)
+    return data_srcs.to_json()
 
 
 def refresh_all():

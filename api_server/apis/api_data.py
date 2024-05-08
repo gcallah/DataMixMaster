@@ -50,8 +50,7 @@ class APIs(Resource):
         Responds with a full listing of all active APIs, or
         or filtered by `SUBSET` if present.
         """
-        args = acmn.get_args_from_req(request)
-        return aqry.get_data_sources(subset=args.get(SUBSET))
+        return aqry.get_data_sources()
 
 
 @api.route(f'/{LIST}')

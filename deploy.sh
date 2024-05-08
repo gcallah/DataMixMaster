@@ -1,11 +1,10 @@
 #!/bin/bash
 # This shell script deploys a new version to a server.
 
-PROD_DIRS=APIMixMaster
-STAGING_DIRS=APIMixMaster
-SFA_DIRS=APIMixMaster
+PROJ_DIR=APIMixMaster
+DMM_ENV=APIMixMaster
 SFA_ENV=sfa
-DMM_STAGING=dmmstaging
+STAGING_ENV=dmmstaging
 
 if [ -z "$1" ]
 then
@@ -15,18 +14,15 @@ else
     TARGET=$1
     if [ "$TARGET" == "prod" ]
     then
-        PROJ_DIR=$PROD_DIRS
-        VENV=$PROD_DIRS
+        VENV=$DMM_ENV
         PA_DOMAIN="api.datamixmaster.com"
     elif [ "$TARGET" == "sfa" ]
     then
-        PROJ_DIR=$SFA_DIRS
         VENV=$SFA_ENV
         PA_DOMAIN="SFAKnowledgeHub.pythonanywhere.com"
     else
-        PROJ_DIR=$STAGING_DIRS
-        VENV=$DMM_STAGING
-        PA_DOMAIN="$DMMSTAGING.pythonanywhere.com"
+        VENV=$STAGING_ENV
+        PA_DOMAIN="dmmstaging.pythonanywhere.com"
     fi
 fi
 echo "Project dir = $PROJ_DIR"
