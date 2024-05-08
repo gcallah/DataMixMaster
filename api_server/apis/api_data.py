@@ -155,7 +155,13 @@ class APISemSearch(Resource):
         index = 'API_vector_index'
         key = 'name_embedding'
         numCandidates = 5000
-        results = avsrch.queryAPIVectorSearch(index, key, query, numCandidates, limit)
+        results = avsrch.queryAPIVectorSearch(
+            index,
+            key,
+            query,
+            numCandidates,
+            limit
+            )
         results_list = list(results)
         for item in results_list:
             for field in fields_to_remove:
