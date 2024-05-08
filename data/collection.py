@@ -143,6 +143,9 @@ class DataCollection(object):
                               {self.key_fld: key_val})
         self.clear_cache()
         return ret
+    
+    def aggregate(self, pipeline):
+        return dbc.aggregate(self.db_nm, self.collect_nm, pipeline)
 
 
 def needs_collection(fn, glob_dict, cache_nm, db_nm, collect_nm,
