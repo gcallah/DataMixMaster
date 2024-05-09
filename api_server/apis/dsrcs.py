@@ -25,20 +25,14 @@ SUBSET = 'subset'
 class DataSources(Resource):
     """
     This endpoint lists all available data sources.
-    If `subset` is present get data sources for that subset.
     """
-    @api.doc(params={
-        SUBSET: "If not None, get data sources belonging to just this subset.",
-    })
     @api.response(HTTPStatus.OK, 'Success')
     @api.response(HTTPStatus.NOT_FOUND, 'Not Found')
     def get(self):
         """
-        Responds with a full listing of all active data sources, or
-        or filtered by `SUBSET` if present.
+        Responds with a full listing of all active data sources.
         """
-        args = acmn.get_args_from_req(request)
-        return dqry.fetch_dict(subset=args.get(SUBSET))
+        return dqry.fetch_dict()
 
 
 DSRC_FIELDS = 'Data source fields'

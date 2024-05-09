@@ -60,11 +60,6 @@ def dsrc_factory(api_info: dict) -> dsrc.DataSource:
 
 
 class DataSources():
-    """
-    We will maintain 2 "indices" here: API_ID and subset.
-    That will make querying based on any of these O(1).
-    We will also preserve the JSON verion of each ID, for speedy return.
-    """
     def __init__(self):
         self.dsrcs = {}
         self.json = {}
@@ -164,9 +159,7 @@ def repos_are_loaded():
 
 
 def delete(dsrc_id):
-    if repos_are_loaded():
-        return data_srcs.remove(dsrc_id)
-    return ERROR
+    return aqry.delete(dsrc_id)
 
 
 def add(jdata):
@@ -175,8 +168,7 @@ def add(jdata):
     (For a user file, for instance, or for testing,
      or to add to repo after 'Add a data source'.)
     """
-    load_if_needed()
-    return data_srcs.insert(jdata)
+    return aqry.add(jdata)
 
 
 def load_data_source(dsrc_id):
@@ -217,22 +209,14 @@ def get_ds_end_date(dsrc_id: str) -> dict:
 
 
 def get_data_source(dsrc_id: str) -> dict:
-    load_if_needed()
-    if dsrc_id in data_srcs:
-        ret = data_srcs.fetch_by_code(dsrc_id)
-        return ret
-    else:
-        # This branch must attempt a fetch from the db.
-        # The data source may have been added since the repo was loaded!
-        return load_data_source(dsrc_id)
+    return aqry.fetch_by_key(dsrc_id)
 
 
 def get_data_source_json(dsrc_id: str) -> dict:
-    ds = get_data_source(dsrc_id)
-    if not ds:
-        return None
-    else:
-        return ds.to_json()
+    """
+    This already is a dict under new regime.
+    """
+    return get_data_source(dsrc_id)
 
 
 def get_data_source_data(dsrc_id: str, data_src=None) -> dict:

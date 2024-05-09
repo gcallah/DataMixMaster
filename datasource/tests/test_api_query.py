@@ -67,11 +67,12 @@ def temp_api():
     """
     Make sure this API is in DB.
     """
-    del_ret = aqry.delete(TEST_API_ID)
-    yield create_api()
-    if del_ret != SUCCESS:
-        # if it wasn't there when we started, remove it:
+    try:
         aqry.delete(TEST_API_ID)
+    except ValueError:
+        print('API was not there.')
+    yield create_api()
+    aqry.delete(TEST_API_ID)
 
 
 def test_repos_are_loaded(new_repo_w_one_dsrc):
@@ -144,9 +145,9 @@ def test_dsrc_factory_bad_ncei(mock_exists):
         bds = aqry.dsrc_factory(nsrc.bad_ncei_json)
 
 
-def test_ds_get_data_source(new_repo_w_one_dsrc):
+def test_ds_get_data_source(temp_api):
     ret = aqry.get_data_source(TEST_API_ID)
-    assert isinstance(ret, dsrc.DataSource)
+    assert isinstance(ret, dict)
 
 
 @patch('api_data.cat_query.exists', return_value=True,
@@ -161,7 +162,7 @@ def test_ds_load_one(mock_cat_exists, mock_country_exists, mock_fetch,
     assert isinstance(created, dsrc.DataSource)
 
 
-def test_ds_get_good_json(new_repo_w_one_dsrc):
+def test_ds_get_good_json(temp_api):
     ret = aqry.get_data_source_json(TEST_API_ID)
     assert isinstance(ret, dict)
 

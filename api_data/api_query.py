@@ -83,12 +83,20 @@ def clear_cache():
 
 
 @needs_api_cache
-def fetch_API(api_id: str):
+def fetch_by_key(api_id: str):
     """
     Fetch the info for one API by id.
     """
     global api_cache
     return api_cache.fetch_by_key(api_id)
+
+
+@needs_api_cache
+def fetch_API(api_id: str):
+    """
+    Deprecated. Use the above func.
+    """
+    return fetch_by_key(api_id)
 
 
 @needs_api_cache
