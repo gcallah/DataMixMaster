@@ -24,4 +24,4 @@ touch reboot
 echo "Finished rebuild."
 
 echo "Querying APIData to preload cache"
-curl -X 'GET' "https://${$PA_DOMAIN}/APIData"
+curl -X 'GET' "https://$PA_DOMAIN/APIData"
