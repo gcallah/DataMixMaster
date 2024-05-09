@@ -42,6 +42,7 @@ class APIs(Resource):
     """
     @api.doc(params={
         SUBSET: "If not None, get APIs belonging to just this subset.",
+        NUM_RESULTS: "If None, return all APIs. Mainly used for swagger.",
     })
     @api.response(HTTPStatus.OK, 'Success')
     @api.response(HTTPStatus.NOT_FOUND, 'Not Found')
@@ -50,6 +51,11 @@ class APIs(Resource):
         Responds with a full listing of all active APIs, or
         or filtered by `SUBSET` if present.
         """
+        args = acmn.get_args_from_req(request)
+        limit = args.get(NUM_RESULTS)
+        dsrc = aqry.get_data_sources()
+        if limit:
+            return {k: dsrc[k] for k in list(dsrc)[:int(limit)]}
         return aqry.get_data_sources()
 
 

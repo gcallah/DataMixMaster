@@ -16,6 +16,8 @@ import pytest
 from backendcore.env.env_utils import is_cicd_env
 from backendcore.data.db_connect import delete_success
 
+from api_server.apis.api_data import NUM_RESULTS
+
 from common.constants import (
     DB_ID_LEN,
     END_DATE,
@@ -644,6 +646,16 @@ def test_fact_list(mock_facts):
 External API endpoints.
 """
 
+
+@patch('api_data.cat_query.exists', return_value=True)
+def test_apis_summary(mock_cat_exists):
+    """
+    Test returning an API dict.
+    """
+    resp = TEST_CLIENT.get(f'{ep.API_DATA}/{NUM_RESULTS}=10')
+    resp_json = resp.get_json()
+    assert isinstance(resp_json, dict)
+    assert len(resp_json) > 0  # should have at least 1 ds!
 
 def test_apis_summary_list():
     """
