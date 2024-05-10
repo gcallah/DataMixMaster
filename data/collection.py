@@ -17,6 +17,13 @@ import data.query as qry
 class DataCollection(object):
     collections_in_use: dict = {}
 
+    @classmethod
+    def clear_collections(cls):
+        """
+        For tests to clear previous instantiations.
+        """
+        cls.collections_in_use: dict = {}
+
     def __init__(self, db_nm: str, collect_nm: str, key_fld: str = CODE,
                  sort_fld: str = NAME, sort_order=dbc.ASC, no_id=True):
         # db_nm might be adjusted when testing.

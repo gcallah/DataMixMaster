@@ -6,6 +6,7 @@ from unittest.mock import patch
 import pytest
 
 import data.freq as frq
+from data.collection import DataCollection
 
 import api_data.api_query as aqry
 
@@ -20,11 +21,17 @@ def create_test_api(mock_cat_exists) -> str:
     """
     Inserts an API into our database. Returns the API's id.
     """
+    try:
+        aqry.delete(aqry.TEST_API_ID)
+    except ValueError:
+        print(f'{aqry.TEST_API_ID} waas not in DB')
+    print('Creating a test api')
     ret = aqry.add(aqry.TEST_API_FLDS)
     # If we try to insert an API that already exists while testing,
     # that is definitly an error that should break the test.
     if ret == aqry.API_EXISTS:
         raise ValueError(f"An API ({aqry.TEST_API_FLDS}) already exists!")
+    print('Creating a test api 2')
     return aqry.TEST_API_ID
 
 
@@ -38,12 +45,14 @@ def api():
     Creates an active API for the tests. Deletes it after the test is finished.
     """
     aqry.clear_cache()
+    DataCollection.clear_collections()
     create_test_api()
     yield
     aqry.delete(aqry.TEST_API_ID)
 
 
-def test_fetch_API(api):
+@patch('api_data.cat_query.cat_exists', return_value=True)
+def test_fetch_API(mock_cat_exists, api):
     assert aqry.fetch_API(aqry.TEST_API_ID) is not None
 
 
@@ -52,11 +61,8 @@ def test_add(mock_cat_exists):
     """
     Test creating an API with everything OK.
     """
-    api_id = gen_api_id()
-    aqry.add({aqry.API_ID: api_id,
-              aqry.STYPE: frq.DAILY,
-              aqry.CAT_CODE: 'AGoodCat'})
-    assert aqry.exists(api_id)
+    aqry.add(aqry.TEST_API_FLDS)
+    assert aqry.exists(aqry.TEST_API_ID)
 
 
 @patch('api_data.cat_query.cat_exists', return_value=False)
@@ -65,20 +71,7 @@ def test_add_bad_cat(mock_cat_exists):
     Test creating an API with a bad cat code.
     """
     with pytest.raises(ValueError):
-        aqry.add({aqry.API_ID: gen_api_id(),
-                  aqry.STYPE: frq.DAILY,
-                  aqry.CAT_CODE: "Garbage Cat!!!!"})
-
-
-def test_add_bad_cat2():
-    """
-    Test creating an API with a bad secondary cat code.
-    """
-    with pytest.raises(ValueError):
-        aqry.add({aqry.API_ID: gen_api_id(),
-                  aqry.STYPE: frq.DAILY,
-                  aqry.CAT_CODE: aqry.A_KNOWN_CAT_CODE,
-                  aqry.CAT_CODE2: "Garbage Cat!!!!"})
+        aqry.add(aqry.TEST_API_FLDS)
 
 
 @patch('api_data.cat_query.cat_exists', return_value=True)

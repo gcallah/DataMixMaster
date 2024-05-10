@@ -1,17 +1,42 @@
 """
 This is our interface to our api data.
+It will be confusing for a while, while we resolve the difference between this
+one and data source API query.
 """
 from functools import wraps
 
 from common.api_consts import (
-    ACTIVE, API_ID, API_NM, API_SUBSET, CAT_CODE, CAT_CODE2,
-    COL_HDR_PATH, DATA_PATH,
-    DESCR, DTYPE, PARAMS, STYPE, URL
+    ACTIVE,
+    API_COLLECT,
+    API_ID,
+    API_NM,
+    API_SUBSET,
+    CAT_CODE,
+    CAT_CODE2,
+    COL_HDR_PATH,
+    CREATOR,
+    DATA_PATH,
+    DESCR,
+    DOMAIN,
+    DTYPE,
+    PARAMS,
+    STYPE,
+    URL
 )
 
 import backendcore.data.db_connect as dbc
 
 from data.collection import DataCollection
+from data.domain import TOTAL
+
+import datasource.data_source as dsrc
+import datasource.sources.wbank_source as wsrc
+import datasource.sources.fred_source as fsrc
+import datasource.sources.intrinio_source as isrc
+import datasource.sources.ncei_source as nsrc
+import datasource.sources.csv_file as csrc
+import datasource.sources.csv_url as cusrc
+import datasource.sources.dmm_source as dmsrc
 
 import api_data.cat_query as cqry
 from api_data.cat_query import A_KNOWN_CAT_CODE  # noqa F401
@@ -23,13 +48,42 @@ INVALID_STYPE = -3
 INVALID_CAT_CODE = -4
 SUCCESS = True
 
-API_COLLECT = 'APIs'
-
 api_cache = None
 API_CACHE_NM = 'api_cache'
 
 # API fields
 IS_SUBSET_MBR = 1  # marks API a member of an API subset
+
+"""
+Here we use the factory pattern to create the sub-class of DataSource
+we need based on the CREATOR field in the api_info.
+"""
+CREATOR_MAP = {
+    None: dsrc.DataSource,
+    dsrc.DATASOURCE: dsrc.DataSource,
+    nsrc.NCEI: nsrc.NceiSource,
+    fsrc.FRED: fsrc.FredSource,
+    isrc.INTRIN: isrc.IntrinSource,
+    wsrc.WBANK: wsrc.WBankSource,
+    csrc.CSVFILE: csrc.CsvFileSource,
+    cusrc.CSVURL: cusrc.CsvUrlSource,
+    dmsrc.DMM_CREATOR: dmsrc.DMMSource
+}
+
+
+def dsrc_factory(api_info: dict) -> dsrc.DataSource:
+    """
+    Build the correct type of DataSource based upon its creator.
+    """
+    creator = api_info.get(CREATOR, None)
+    if creator not in CREATOR_MAP:
+        raise KeyError(f'In dsrc_factory, bad {creator=}')
+    created = CREATOR_MAP[creator](api_info)
+    if not isinstance(created, dsrc.DataSource):
+        print(f'Repo create failed for {api_info[API_ID]=}')
+        return None
+    else:
+        return created
 
 
 class APICollection(DataCollection):
@@ -39,6 +93,20 @@ class APICollection(DataCollection):
     def __init__(self):
         super().__init__(API_DB, API_COLLECT, key_fld=API_ID, sort_fld=API_NM)
         # add cache of DataSource objs!
+        self.dsrcs = {}
+        self.fetch_dict()
+        for api_id, api_info in self.data_dict.items():
+            self.dsrcs[api_id] = self.create_dsrc(api_id, api_info)
+
+    def create_dsrc(self, api_id, api_info):
+        """
+        If API_ID not present, KeyError will be raised.
+        We use the factory from above to determine which type
+        of DataSource we need.
+        """
+        new_dsrc = dsrc_factory(api_info)
+        self.dsrcs[api_id] = new_dsrc
+        return new_dsrc
 
 
 def needs_api_cache(fn):
@@ -146,8 +214,8 @@ def add(api_flds):
     """
     Creates a new API doc in the db.
     Freq errors should be checked before calling this!
-    Return DB ID of new record.
     """
+    print(f'{api_flds=}')
     if exists(api_flds[API_ID]):
         raise ValueError(f'{dbc.DUP} API: {api_flds[API_ID]}')
     elif not cqry.cat_exists(api_flds[CAT_CODE]):
@@ -214,16 +282,17 @@ TEST_CAT_CODE = 'MACRO'
 
 
 TEST_API_FLDS = {
-    API_ID: TEST_API_ID,
     ACTIVE: True,
+    API_ID: TEST_API_ID,
+    API_SUBSET: {TEST_SUBSET: IS_SUBSET_MBR},
     API_NM: TEST_API_NM,
     DESCR: TEST_DESCR,
+    DOMAIN: TOTAL,
     CAT_CODE: TEST_CAT_CODE,
     DTYPE: TEST_DTYPE,
     STYPE: TEST_STYPE,
     COL_HDR_PATH: TEST_COL_HDR_PATH,
     DATA_PATH: TEST_DATA_PATH,
-    URL: TEST_URL,
     PARAMS: TEST_PARAMS,
-    API_SUBSET: {TEST_SUBSET: IS_SUBSET_MBR},
+    URL: TEST_URL,
 }

@@ -11,6 +11,7 @@ from common.constants import (  # noqa F401
 
 ACTIVE = 'active'
 AGE = 'age'
+API_COLLECT = 'APIs'
 API_ID = 'API_ID'
 API_KEY_FLD = 'api_key'
 API_NM = 'name'  # get rid of this soon!

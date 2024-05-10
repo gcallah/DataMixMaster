@@ -8,11 +8,13 @@ import string
 import json
 from copy import deepcopy
 
+import backendcore.data.db_connect as dbc
 import backendcore.data.form_filler as ff
 import backendcore.data.to_json as tjs
 
 from common.api_consts import (
     ACTIVE,
+    API_COLLECT,
     API_ID,
     API_SUBSET,
     CAT_CODE,
@@ -46,7 +48,6 @@ from common.api_consts import (
 from common.constants import START_DATE, END_DATE
 import common.time_fmts as tfmt
 
-import api_data.api_query as aqry
 import api_data.cat_query as cat_qry
 
 import data.auth as auth
@@ -160,36 +161,36 @@ class DataSource(RepoObj):
         if not isinstance(flds[NAME], str):
             raise TypeError('Source name must be a string; '
                             + 'is {type(flds[NAME])=}')
-        if not cat_qry.exists(flds[CAT_CODE]):
-            raise ValueError(f'Bad {flds[CAT_CODE]=}')
+        if cat_qry.exists(flds[CAT_CODE]):
+            raise ValueError(f'{BAD_VAL_FOR} {CAT_CODE}: {flds[CAT_CODE]=}')
         if DTYPE in flds:
             if not dtyp.is_valid_dtype(flds[DTYPE]):
-                raise ValueError(f'{BAD_VAL_FOR} dtype: {flds[DTYPE]=}')
+                raise ValueError(f'{BAD_VAL_FOR} {DTYPE}: {flds[DTYPE]=}')
         else:
             self.flds[DTYPE] = TIME_SERIES
         # the Freq constructor checks freq:
         self.flds[STYPE] = frq.Freq(flds[STYPE])
         if FORMAT in flds:
             if not dfmts.is_valid_fmt(flds[FORMAT]):
-                raise ValueError(f'{BAD_VAL_FOR} format: {flds[FORMAT]=}')
+                raise ValueError(f'{BAD_VAL_FOR} {FORMAT}: {flds[FORMAT]=}')
             self.flds[FORMAT] = flds[FORMAT]
         else:
             self.flds[FORMAT] = JSON
         if DOMAIN in flds:
             if not dom.is_valid(flds[DOMAIN]):
-                raise ValueError(f'{BAD_VAL_FOR} domain: {flds[DOMAIN]=}')
+                raise ValueError(f'{BAD_VAL_FOR} {DOMAIN}: {flds[DOMAIN]=}')
         else:
             self.flds[DOMAIN] = dom.DEFAULT
         if DESCR in flds:
             if not isinstance(flds[DESCR], str):
-                raise TypeError(f'Bad type for descr: {type(flds[DESCR])=}')
+                raise TypeError(f'Bad type for {DESCR}: {type(flds[DESCR])=}')
         if CITE in flds:
             if not isinstance(flds[CITE], str):
-                raise TypeError(f'Bad type for cite: {type(flds[CITE])=}')
+                raise TypeError(f'Bad type for {CITE}: {type(flds[CITE])=}')
         if COUNTRY in flds and flds[COUNTRY]:
             # we will allow blank a country field for now!
             if not cqry.exists(flds[COUNTRY]):
-                raise ValueError(f'Bad value for country: {flds[COUNTRY]=}')
+                raise ValueError(f'Bad value for {COUNTRY}: {flds[COUNTRY]=}')
 
     def _defaults(self, flds):
         if API_ID not in flds:
@@ -202,9 +203,6 @@ class DataSource(RepoObj):
             self.flds[ACTIVE] = True
         if API_SUBSET not in flds:
             self.flds[API_SUBSET] = DEF_API_SUBSET
-        self.flds[DOMAIN] = flds.get(DOMAIN)
-        if not self.flds[DOMAIN]:
-            raise ValueError(f'No domain specified for {self.flds[API_ID]}')
 
     def _gen_id(self, prefix=''):
         start_str = string.ascii_uppercase + string.digits
@@ -375,7 +373,8 @@ class DataSource(RepoObj):
         """
         if auth.phrase_ok(type(self).__name__, pass_phrase,
                           user):
-            return aqry.add(self.to_json())
+            db_nm = dbc.setup_connection(dbc.API_DB)
+            return dbc.insert_doc(db_nm, API_COLLECT, self.to_json())
         else:
             raise ValueError(NO_AUTH_MSG)
 
