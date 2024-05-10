@@ -14,7 +14,7 @@ import api_data.utils.api_summary as apisum
 
 import datasource.api_query as aqry
 
-# import data_utils.vector_search as vsrch
+import data_utils.api_vector_search as avsrch
 
 from api_server.consts import (
     API_DATA,
@@ -23,7 +23,7 @@ from api_server.consts import (
     DATA,
     DATE_RANGE,
     LIST,
-    # SEM_SRCH_APIS,
+    SEM_SRCH_APIS,
 )
 
 api = Namespace(API_DATA, 'Getting data about our stored APIs.')
@@ -42,6 +42,7 @@ class APIs(Resource):
     """
     @api.doc(params={
         SUBSET: "If not None, get APIs belonging to just this subset.",
+        NUM_RESULTS: "If None, return all APIs. Mainly used for swagger.",
     })
     @api.response(HTTPStatus.OK, 'Success')
     @api.response(HTTPStatus.NOT_FOUND, 'Not Found')
@@ -50,6 +51,11 @@ class APIs(Resource):
         Responds with a full listing of all active APIs, or
         or filtered by `SUBSET` if present.
         """
+        args = acmn.get_args_from_req(request)
+        limit = args.get(NUM_RESULTS)
+        dsrc = aqry.get_data_sources()
+        if limit:
+            return {k: dsrc[k] for k in list(dsrc)[:int(limit)]}
         return aqry.get_data_sources()
 
 
@@ -131,40 +137,43 @@ class APIData(Resource):
         return {"API data": data}
 
 
-# @api.route(f'/{SEM_SRCH_APIS}/<query>')
-# class APISemSearch(Resource):
-#     """
-#     Fetches APIs semantically related to a given search string
-#     """
+@api.route(f'/{SEM_SRCH_APIS}/<query>')
+class APISemSearch(Resource):
+    """
+    Fetches APIs semantically related to a given search string
+    """
 
-#     default_limit = 50
+    default_limit = 50
 
-#     @api.doc(params={
-#         NUM_RESULTS: f"If none, return the best {default_limit} APIs"
-#     })
-#     def get(self, query):
-#         """
-#         Fetches APIs semantically related to a given search string
-#         """
-#         args = acmn.get_args_from_req(request)
-#         limit = args.get(NUM_RESULTS)
-#         fields_to_remove = ['_id', 'name_embedding', 'descr_embedding',]
+    @api.doc(params={
+        NUM_RESULTS: f"If none, return the best {default_limit} APIs"
+    })
+    def get(self, query):
+        """
+        Fetches APIs semantically related to a given search string
+        """
+        args = acmn.get_args_from_req(request)
+        limit = int(args.get(NUM_RESULTS))
+        fields_to_remove = ['_id', 'name_embedding', 'descr_embedding',]
 
-#         if not limit:
-#             limit = self.default_limit
-
-#         results = vsrch.queryVectorSearch('apiDB', 'API_embeddings',
-#                                           'API_vector_index',
-#                                           'name_embedding',
-#                                           query,
-#                                           5000,
-#                                           limit)
-#         results_list = list(results)
-#         for item in results_list:
-#             for field in fields_to_remove:
-#                 try:
-#                     if item[field]:
-#                         del item[field]
-#                 except Exception as inst:
-#                     print(inst)
-#         return results_list
+        if not limit:
+            limit = self.default_limit
+        index = 'API_vector_index'
+        key = 'name_embedding'
+        numCandidates = 5000
+        results = avsrch.queryAPIVectorSearch(
+            index,
+            key,
+            query,
+            numCandidates,
+            limit
+            )
+        results_list = list(results)
+        for item in results_list:
+            for field in fields_to_remove:
+                try:
+                    if item[field]:
+                        del item[field]
+                except Exception as inst:
+                    print(inst)
+        return results_list

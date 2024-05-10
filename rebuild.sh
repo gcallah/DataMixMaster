@@ -22,3 +22,6 @@ pa_reload_webapp.py $PA_DOMAIN
 
 touch reboot
 echo "Finished rebuild."
+
+echo "Querying APIData to preload cache"
+curl -X 'GET' "https://$PA_DOMAIN/APIData" > /dev/null
