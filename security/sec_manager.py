@@ -149,12 +149,12 @@ def is_valid_user(prot_name: str, action: str, user: str):
     return valid
 
 
-valid_users = ['gcallah@mac.com',
-               'vincentlaran@gmail.com',
-               'abalohubert25@gmail.com',
-               'abalo.hubert87@yahoo.com',
-               'Elen.Callahan@StructuredFinance.org']
-library_checks = SecChecks(valid_users=valid_users,
+valid_lib_users = ['gcallah@mac.com',
+                   'vincentlaran@gmail.com',
+                   'abalohubert25@gmail.com',
+                   'abalo.hubert87@yahoo.com',
+                   'Elen.Callahan@StructuredFinance.org']
+library_checks = SecChecks(valid_users=valid_lib_users,
                            auth_key=True,
                            pass_phrase=True)
 glossary_protocol = SecProtocol('Glossary',
@@ -167,6 +167,21 @@ bibliography_protocol = SecProtocol('Bibliography',
                                     delete=library_checks,
                                     update=library_checks)
 add(bibliography_protocol)
+
+valid_adddsrc_users = ['gcallah@mac.com',
+                       'vincentlaran@gmail.com',
+                       'abalohubert25@gmail.com',
+                       'abalo.hubert87@yahoo.com',
+                       'kristian.d.nikolov@gmail.com',
+                       'Elen.Callahan@StructuredFinance.org']
+adddsrc_checks = SecChecks(valid_users=valid_adddsrc_users,
+                           auth_key=True,
+                           pass_phrase=True)
+adddsrc_protocol = SecProtocol('Add a Data Source',
+                               create=adddsrc_checks,
+                               delete=adddsrc_checks,
+                               update=adddsrc_checks)
+add(adddsrc_protocol)
 
 
 # for API testing:

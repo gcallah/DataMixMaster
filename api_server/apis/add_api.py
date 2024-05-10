@@ -10,7 +10,6 @@ from flask_restx import fields, Namespace, Resource
 import werkzeug.exceptions as wz
 
 import datasource.ds_adder as adder
-import datasource.api_query as aqry
 
 from api_server.consts import (
     ADD_API,
@@ -68,7 +67,8 @@ class AddNewDataSource(Resource):
                 raise wz.NotAcceptable(f'Data for {source} was not accepted.')
         except ValueError as e:
             raise wz.NotAcceptable(str(e))
-        aqry.add(new_dsrc.to_json())
+        # must write code to refresh memory!
+        # aqry.add(new_dsrc.to_json())
         return {MESSAGE: 'Data source added!'}
 
 

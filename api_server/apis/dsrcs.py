@@ -1,39 +1,17 @@
-from http import HTTPStatus
-
-from flask import request
 from flask_restx import Namespace, Resource
-
-import common.api_common as acmn
 
 import ETL.dsrc_fields as dflds
 import ETL.dsrc_form as dfrm
-import ETL.dsrc_query as dqry
 
 from api_server.consts import (
     DSRCS,
     FIELDS,
     FORM,
-    MAP,
 )
 
 api = Namespace(DSRCS, 'Getting data about our data sources.')
 
 SUBSET = 'subset'
-
-
-@api.route(f'/{MAP}')
-class DataSources(Resource):
-    """
-    This endpoint lists all available data sources.
-    """
-    @api.response(HTTPStatus.OK, 'Success')
-    @api.response(HTTPStatus.NOT_FOUND, 'Not Found')
-    def get(self):
-        """
-        Responds with a full listing of all active data sources.
-        """
-        return dqry.fetch_dict()
-
 
 DSRC_FIELDS = 'Data source fields'
 
