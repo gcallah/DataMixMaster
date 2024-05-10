@@ -233,11 +233,6 @@ def get_data_source_data(dsrc_id: str, data_src=None) -> dict:
         return data
 
 
-def get_data_sources():
-    load_if_needed()
-    return data_srcs.to_json()
-
-
 def refresh_all():
     return data_srcs.refresh()
 

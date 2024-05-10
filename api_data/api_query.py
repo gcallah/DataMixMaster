@@ -1,6 +1,8 @@
 """
 This is our interface to our api data.
 """
+from functools import wraps
+
 from common.api_consts import (
     ACTIVE, API_ID, API_NM, API_SUBSET, CAT_CODE, CAT_CODE2,
     COL_HDR_PATH, DATA_PATH,
@@ -9,7 +11,7 @@ from common.api_consts import (
 
 import backendcore.data.db_connect as dbc
 
-from data.collection import needs_collection
+from data.collection import DataCollection
 
 import api_data.cat_query as cqry
 from api_data.cat_query import A_KNOWN_CAT_CODE  # noqa F401
@@ -30,12 +32,26 @@ API_CACHE_NM = 'api_cache'
 IS_SUBSET_MBR = 1  # marks API a member of an API subset
 
 
+class APICollection(DataCollection):
+    """
+    Add caching of DataSource objects to DataCollection.
+    """
+    def __init__(self):
+        super().__init__(API_DB, API_COLLECT, key_fld=API_ID, sort_fld=API_NM)
+        # add cache of DataSource objs!
+
+
 def needs_api_cache(fn):
     """
-    Should be used to decorate any function that uses datacollection methods.
+    Should be used to decorate any function that uses APICollection methods.
     """
-    return needs_collection(fn, globals(), API_CACHE_NM, API_DB, API_COLLECT,
-                            key_fld=API_ID, sort_fld=API_NM)
+    @wraps(fn)
+    def wrapper(*args, **kwargs):
+        global api_cache
+        if not api_cache:
+            api_cache = APICollection()
+        return fn(*args, **kwargs)
+    return wrapper
 
 
 def _get_filters(

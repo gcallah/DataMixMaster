@@ -59,7 +59,8 @@ def test_add(mock_cat_exists):
     assert aqry.exists(api_id)
 
 
-def test_add_bad_cat():
+@patch('api_data.cat_query.cat_exists', return_value=False)
+def test_add_bad_cat(mock_cat_exists):
     """
     Test creating an API with a bad cat code.
     """

@@ -12,6 +12,7 @@ from common.constants import START_DATE, END_DATE
 
 import api_data.utils.api_summary as apisum
 
+import api_data.api_query as aqry2
 import datasource.api_query as aqry
 
 import data_utils.api_vector_search as avsrch
@@ -38,10 +39,8 @@ NUM_RESULTS = 'Number of Results'
 class APIs(Resource):
     """
     This endpoint lists all available external APIs.
-    If `subset` is present get APIs only for that subset.
     """
     @api.doc(params={
-        SUBSET: "If not None, get APIs belonging to just this subset.",
         NUM_RESULTS: "If None, return all APIs. Mainly used for swagger.",
     })
     @api.response(HTTPStatus.OK, 'Success')
@@ -49,14 +48,15 @@ class APIs(Resource):
     def get(self):
         """
         Responds with a full listing of all active APIs, or
-        or filtered by `SUBSET` if present.
+        or limited by Number of Results.
         """
         args = acmn.get_args_from_req(request)
         limit = args.get(NUM_RESULTS)
-        dsrc = aqry.get_data_sources()
+        dsrc = aqry2.fetch_dict()
         if limit:
             return {k: dsrc[k] for k in list(dsrc)[:int(limit)]}
-        return aqry.get_data_sources()
+        else:
+            return dsrc
 
 
 @api.route(f'/{LIST}')
