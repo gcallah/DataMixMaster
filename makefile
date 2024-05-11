@@ -6,8 +6,7 @@ WEB_BUILD_PUBLIC_URL ?= /static/react
 user_report: FORCE
 	cd $(REPORTS_DIR); make user_report
 
-# we MIGHT need sfa_data dependency: test on next guinea pig
-dev_env:  # sfa_data
+dev_env:
 	pip3 install --upgrade pip
 	pip3 install -r requirements-dev.txt
 
