@@ -14,6 +14,5 @@ pyyaml
 pymongo[srv]==4.6.3
 requests
 sendgrid
-sentence_transformers
 stripe
 validators
