@@ -136,44 +136,45 @@ class APIData(Resource):
             raise wz.NotFound(f'No data for {api_id=}')
         return {"API data": data}
 
+# Commenting this out for now, but I'll delete it when I
+# copy it into the new flask server. -Boaz 5.11.24
+# @api.route(f'/{SEM_SRCH_APIS}/<query>')
+# class APISemSearch(Resource):
+#     """
+#     Fetches APIs semantically related to a given search string
+#     """
 
-@api.route(f'/{SEM_SRCH_APIS}/<query>')
-class APISemSearch(Resource):
-    """
-    Fetches APIs semantically related to a given search string
-    """
+#     default_limit = 50
 
-    default_limit = 50
+#     @api.doc(params={
+#         NUM_RESULTS: f"If none, return the best {default_limit} APIs"
+#     })
+#     def get(self, query):
+#         """
+#         Fetches APIs semantically related to a given search string
+#         """
+#         args = acmn.get_args_from_req(request)
+#         limit = int(args.get(NUM_RESULTS))
+#         fields_to_remove = ['_id', 'name_embedding', 'descr_embedding',]
 
-    @api.doc(params={
-        NUM_RESULTS: f"If none, return the best {default_limit} APIs"
-    })
-    def get(self, query):
-        """
-        Fetches APIs semantically related to a given search string
-        """
-        args = acmn.get_args_from_req(request)
-        limit = int(args.get(NUM_RESULTS))
-        fields_to_remove = ['_id', 'name_embedding', 'descr_embedding',]
-
-        if not limit:
-            limit = self.default_limit
-        index = 'API_vector_index'
-        key = 'name_embedding'
-        numCandidates = 5000
-        results = avsrch.queryAPIVectorSearch(
-            index,
-            key,
-            query,
-            numCandidates,
-            limit
-            )
-        results_list = list(results)
-        for item in results_list:
-            for field in fields_to_remove:
-                try:
-                    if item[field]:
-                        del item[field]
-                except Exception as inst:
-                    print(inst)
-        return results_list
+#         if not limit:
+#             limit = self.default_limit
+#         index = 'API_vector_index'
+#         key = 'name_embedding'
+#         numCandidates = 5000
+#         results = avsrch.queryAPIVectorSearch(
+#             index,
+#             key,
+#             query,
+#             numCandidates,
+#             limit
+#             )
+#         results_list = list(results)
+#         for item in results_list:
+#             for field in fields_to_remove:
+#                 try:
+#                     if item[field]:
+#                         del item[field]
+#                 except Exception as inst:
+#                     print(inst)
+#         return results_list
