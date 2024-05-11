@@ -4,14 +4,14 @@ import pytest
 import datasource.sources.intrinio_source as isrc
 
 
-@patch('api_data.cat_query.exists', return_value=True)
-def test_good_isrc_init(mock_cat_exists):
+@patch('datasource.data_source.DataSource._validate_flds', return_value=None)
+def test_good_isrc_init(mock_validate):
     new_is = isrc.IntrinSource(isrc.GOOD_INTRIN_JSON)
     assert isinstance(new_is, isrc.IntrinSource)
 
 
-@patch('api_data.cat_query.exists', return_value=True)
-def test_bad_isrc_no_series_id(mock_cat_exists):
+@patch('datasource.data_source.DataSource._validate_flds', return_value=None)
+def test_bad_isrc_no_series_id(mock_validate):
     bad_intrin_json = isrc.GOOD_INTRIN_JSON.copy()
     del bad_intrin_json[isrc.TICKER]
     with pytest.raises(KeyError):
