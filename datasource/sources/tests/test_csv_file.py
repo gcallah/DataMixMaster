@@ -15,8 +15,8 @@ from common.utils import is_valid_json
 import datasource.sources.csv_file as csvf
 
 
-@patch('api_data.cat_query.exists', return_value=True)
-def get_csv_file_src(csv_json, mock_cat_exists):
+@patch('datasource.data_source.DataSource._validate_flds', return_value=None)
+def get_csv_file_src(csv_json, mock_validate):
     return csvf.CsvFileSource(csv_json)
 
 
@@ -30,35 +30,33 @@ def a_csv_file():
     return get_csv_file_src(csvf.GOOD_CSV_JSON)
 
 
-@patch('api_data.cat_query.exists', return_value=True)
-def test_init_csv_file(mock_cat_exists, good_csv):
+@patch('datasource.data_source.DataSource._validate_flds', return_value=None)
+def test_init_csv_file(mock_validate, good_csv):
     new_csvf = csvf.CsvFileSource(good_csv)
     assert isinstance(new_csvf, csvf.CsvFileSource)
 
 
-@patch('api_data.cat_query.exists', return_value=True)
-def test_bad_data_init_csv_file(mock_cat_exists, good_csv):
+@patch('datasource.data_source.DataSource._validate_flds', return_value=None)
+def test_bad_data_init_csv_file(mock_validate, good_csv):
     bad_csv_json = good_csv
     del bad_csv_json[DATA]
     with pytest.raises(KeyError):
         new_csvf = csvf.CsvFileSource(bad_csv_json)
 
 
-@patch('api_data.cat_query.exists', return_value=True)
-def test_bad_line_no_init_csv_file(mock_cat_exists, good_csv):
+@patch('datasource.data_source.DataSource._validate_flds', return_value=None)
+def test_bad_line_no_init_csv_file(mock_validate, good_csv):
     bad_csv_json = good_csv
     del bad_csv_json[csvf.HDR_LINE_NO]
     with pytest.raises(KeyError):
         new_csvf = csvf.CsvFileSource(bad_csv_json)
 
 
-@patch('api_data.cat_query.exists', return_value=True)
-def test_csv_file_to_json(mock_cat_exists, a_csv_file):
+def test_csv_file_to_json(a_csv_file):
     assert is_valid_json(a_csv_file.to_json())
 
 
-@patch('api_data.cat_query.exists', return_value=True)
-def test_csv_file_to_db_no_permission(mock_cat_exists, a_csv_file):
+def test_csv_file_to_db_no_permission(a_csv_file):
     with pytest.raises(ValueError):
         a_csv_file.to_db('A bad passphrase', 'Some user')
 
@@ -76,7 +74,8 @@ def test_populate(a_csv_file):
     assert is_valid_json(a_csv_file.populate())
 
 
-def test_is_temp_data(a_csv_file):
+@patch('datasource.data_source.DataSource._validate_flds', return_value=None)
+def test_is_temp_data(mock_validate, a_csv_file):
     assert a_csv_file.is_temp_data()
 
 

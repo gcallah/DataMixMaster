@@ -1,5 +1,3 @@
-
-
 from common.api_consts import (
     API_ID, CREATOR
 )
