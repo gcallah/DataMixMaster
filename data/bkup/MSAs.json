@@ -1,120 +1,230 @@
 {"_id":{"$oid":"6487f4ec66626084573b7066"},"fips":"10180","name":"Abilene, TX","states":["TX"]}
+{"_id":{"$oid":"6487f4ec66626084573b7067"},"fips":"10420","name":"Akron, OH","states":["OH"]}
+{"_id":{"$oid":"6487f4ec66626084573b7068"},"fips":"10580","name":"Albany-Schenectady-Troy, NY","states":["NY"]}
 {"_id":{"$oid":"6487f4ec66626084573b7069"},"fips":"10740","name":"Albuquerque, NM","states":["NM"]}
+{"_id":{"$oid":"6487f4ec66626084573b706a"},"fips":"10900","name":"Allentown-Bethlehem-Easton, PA-NJ","states":["PA","NJ"]}
+{"_id":{"$oid":"6487f4ec66626084573b706b"},"fips":"11100","name":"Amarillo, TX","states":["TX"]}
 {"_id":{"$oid":"6487f4ed66626084573b706c"},"fips":"11460","name":"Ann Arbor, MI","states":["MI"]}
+{"_id":{"$oid":"6487f4ed66626084573b706d"},"fips":"11540","name":"Appleton, WI","states":["WI"]}
+{"_id":{"$oid":"6487f4ed66626084573b706e"},"fips":"11700","name":"Asheville, NC","states":["NC"]}
 {"_id":{"$oid":"6487f4ed66626084573b706f"},"fips":"12020","name":"Athens-Clarke County, GA","states":["GA"]}
+{"_id":{"$oid":"6487f4ed66626084573b7070"},"fips":"12060","name":"Atlanta-Sandy Springs-Roswell, GA","states":["GA"]}
+{"_id":{"$oid":"6487f4ed66626084573b7071"},"fips":"12100","name":"Atlantic City-Hammonton, NJ","states":["NJ"]}
+{"_id":{"$oid":"6487f4ed66626084573b7072"},"fips":"12220","name":"Auburn-Opelika, AL","states":["AL"]}
 {"_id":{"$oid":"6487f4ed66626084573b7073"},"fips":"12260","name":"Augusta-Richmond County, GA-SC","states":["GA","SC"]}
 {"_id":{"$oid":"6487f4ed66626084573b7074"},"fips":"12420","name":"Austin-Round Rock, TX","states":["TX"]}
+{"_id":{"$oid":"6487f4ed66626084573b7075"},"fips":"12540","name":"Bakersfield, CA","states":["CA"]}
+{"_id":{"$oid":"6487f4ed66626084573b7076"},"fips":"12580","name":"Baltimore-Columbia-Towson, MD","states":["MD"]}
 {"_id":{"$oid":"6487f4ed66626084573b7077"},"fips":"12620","name":"Bangor, ME","states":["ME"]}
 {"_id":{"$oid":"6487f4ed66626084573b7078"},"fips":"12700","name":"Barnstable, MA","states":["MA"]}
 {"_id":{"$oid":"6487f4ed66626084573b7079"},"fips":"12940","name":"Baton Rouge, LA","states":["LA"]}
+{"_id":{"$oid":"6487f4ed66626084573b707a"},"fips":"12980","name":"Battle Creek, MI","states":["MI"]}
+{"_id":{"$oid":"6487f4ee66626084573b707b"},"fips":"13140","name":"Beaumont-Port Arthur, TX","states":["TX"]}
 {"_id":{"$oid":"6487f4ee66626084573b707c"},"fips":"13460","name":"Bend-Redmond, OR","states":["OR"]}
 {"_id":{"$oid":"6487f4ee66626084573b707d"},"fips":"13740","name":"Billings, MT","states":["MT"]}
 {"_id":{"$oid":"6487f4ee66626084573b707e"},"fips":"13780","name":"Binghamton, NY","states":["NY"]}
 {"_id":{"$oid":"6487f4ee66626084573b707f"},"fips":"13820","name":"Birmingham-Hoover, AL","states":["AL"]}
+{"_id":{"$oid":"6487f4ee66626084573b7080"},"fips":"13980","name":"Blacksburg-Christiansburg-Radford, VA","states":["VA"]}
+{"_id":{"$oid":"6487f4ee66626084573b7081"},"fips":"14010","name":"Bloomington, IL","states":["IL"]}
+{"_id":{"$oid":"6487f4ee66626084573b7082"},"fips":"14020","name":"Bloomington, IN","states":["IN"]}
 {"_id":{"$oid":"6487f4ee66626084573b7083"},"fips":"14260","name":"Boise City, ID","states":["ID"]}
 {"_id":{"$oid":"6487f4ee66626084573b7084"},"fips":"14460","name":"Boston-Cambridge-Newton, MA-NH","states":["MA","NH"]}
 {"_id":{"$oid":"6487f4ee66626084573b7085"},"fips":"14500","name":"Boulder, CO","states":["CO"]}
+{"_id":{"$oid":"6487f4ee66626084573b7086"},"fips":"14540","name":"Bowling Green, KY","states":["KY"]}
+{"_id":{"$oid":"6487f4ee66626084573b7087"},"fips":"14860","name":"Bridgeport-Stamford-Norwalk, CT","states":["CT"]}
 {"_id":{"$oid":"6487f4ee66626084573b7088"},"fips":"15180","name":"Brownsville-Harlingen, TX","states":["TX"]}
+{"_id":{"$oid":"6487f4ee66626084573b7089"},"fips":"15380","name":"Buffalo-Cheektowaga-Niagara Falls, NY","states":["NY"]}
+{"_id":{"$oid":"6487f4ef66626084573b708a"},"fips":"15500","name":"Burlington, NC","states":["NC"]}
 {"_id":{"$oid":"6487f4ef66626084573b708b"},"fips":"15540","name":"Burlington-South Burlington, VT","states":["VT"]}
+{"_id":{"$oid":"6487f4ef66626084573b708c"},"fips":"15680","name":"California-Lexington Park, MD","states":["MD"]}
+{"_id":{"$oid":"6487f4ef66626084573b708d"},"fips":"15940","name":"Canton-Massillon, OH","states":["OH"]}
 {"_id":{"$oid":"6487f4ef66626084573b708e"},"fips":"15980","name":"Cape Coral-Fort Myers, FL","states":["FL"]}
 {"_id":{"$oid":"6487f4ef66626084573b708f"},"fips":"16060","name":"Carbondale-Marion, IL","states":["IL"]}
+{"_id":{"$oid":"6487f4ef66626084573b7090"},"fips":"16300","name":"Cedar Rapids, IA","states":["IA"]}
 {"_id":{"$oid":"6487f4ef66626084573b7091"},"fips":"16540","name":"Chambersburg-Waynesboro, PA","states":["PA"]}
+{"_id":{"$oid":"6487f4ef66626084573b7092"},"fips":"16580","name":"Champaign-Urbana, IL","states":["IL"]}
+{"_id":{"$oid":"6487f4ef66626084573b7093"},"fips":"16620","name":"Charleston, WV","states":["WV"]}
+{"_id":{"$oid":"6487f4ef66626084573b7094"},"fips":"16700","name":"Charleston-North Charleston, SC","states":["SC"]}
+{"_id":{"$oid":"6487f4ef66626084573b7095"},"fips":"16740","name":"Charlotte-Concord-Gastonia, NC-SC","states":["NC","SC"]}
 {"_id":{"$oid":"6487f4ef66626084573b7096"},"fips":"16820","name":"Charlottesville, VA","states":["VA"]}
 {"_id":{"$oid":"6487f4ef66626084573b7097"},"fips":"16860","name":"Chattanooga, TN-GA","states":["TN","GA"]}
 {"_id":{"$oid":"6487f4ef66626084573b7098"},"fips":"16980","name":"Chicago-Naperville-Elgin, IL-IN-WI","states":["IL","IN","WI"]}
+{"_id":{"$oid":"6487f4ef66626084573b7099"},"fips":"17020","name":"Chico, CA","states":["CA"]}
+{"_id":{"$oid":"6487f4f066626084573b709a"},"fips":"17140","name":"Cincinnati, OH-KY-IN","states":["OH","KY","IN"]}
 {"_id":{"$oid":"6487f4f066626084573b709b"},"fips":"17300","name":"Clarksville, TN-KY","states":["TN","KY"]}
 {"_id":{"$oid":"6487f4f066626084573b709c"},"fips":"17420","name":"Cleveland, TN","states":["TN"]}
 {"_id":{"$oid":"6487f4f066626084573b709d"},"fips":"17460","name":"Cleveland-Elyria, OH","states":["OH"]}
+{"_id":{"$oid":"6487f4f066626084573b709e"},"fips":"17660","name":"Coeur d'Alene, ID","states":["ID"]}
 {"_id":{"$oid":"6487f4f066626084573b709f"},"fips":"17780","name":"College Station-Bryan, TX","states":["TX"]}
 {"_id":{"$oid":"6487f4f066626084573b70a0"},"fips":"17820","name":"Colorado Springs, CO","states":["CO"]}
+{"_id":{"$oid":"6487f4f066626084573b70a1"},"fips":"17900","name":"Columbia, SC","states":["SC"]}
+{"_id":{"$oid":"6487f4f066626084573b70a2"},"fips":"17980","name":"Columbus, GA-AL","states":["GA","AL"]}
 {"_id":{"$oid":"6487f4f066626084573b70a3"},"fips":"18140","name":"Columbus, OH","states":["OH"]}
+{"_id":{"$oid":"6487f4f066626084573b70a4"},"fips":"18580","name":"Corpus Christi, TX","states":["TX"]}
+{"_id":{"$oid":"6487f4f066626084573b70a5"},"fips":"19100","name":"Dallas-Fort Worth-Arlington, TX","states":["TX"]}
 {"_id":{"$oid":"6487f4f066626084573b70a6"},"fips":"19300","name":"Daphne-Fairhope-Foley, AL","states":["AL"]}
+{"_id":{"$oid":"6487f4f066626084573b70a7"},"fips":"19340","name":"Davenport-Moline-Rock Island, IA-IL","states":["IA","IL"]}
 {"_id":{"$oid":"6487f4f066626084573b70a8"},"fips":"19380","name":"Dayton, OH","states":["OH"]}
+{"_id":{"$oid":"6487f4f066626084573b70a9"},"fips":"19660","name":"Deltona-Daytona Beach-Ormond Beach, FL","states":["FL"]}
+{"_id":{"$oid":"6487f4f166626084573b70aa"},"fips":"19740","name":"Denver-Aurora-Lakewood, CO","states":["CO"]}
 {"_id":{"$oid":"6487f4f166626084573b70ab"},"fips":"19780","name":"Des Moines-West Des Moines, IA","states":["IA"]}
 {"_id":{"$oid":"6487f4f166626084573b70ac"},"fips":"19820","name":"Detroit-Warren-Dearborn, MI","states":["MI"]}
+{"_id":{"$oid":"6487f4f166626084573b70ad"},"fips":"20100","name":"Dover, DE","states":["DE"]}
+{"_id":{"$oid":"6487f4f166626084573b70ae"},"fips":"20500","name":"Durham-Chapel Hill, NC","states":["NC"]}
+{"_id":{"$oid":"6487f4f166626084573b70af"},"fips":"20700","name":"East Stroudsburg, PA","states":["PA"]}
 {"_id":{"$oid":"6487f4f166626084573b70b0"},"fips":"21140","name":"Elkhart-Goshen, IN","states":["IN"]}
 {"_id":{"$oid":"6487f4f166626084573b70b1"},"fips":"21340","name":"El Paso, TX","states":["TX"]}
 {"_id":{"$oid":"6487f4f166626084573b70b2"},"fips":"21500","name":"Erie, PA","states":["PA"]}
 {"_id":{"$oid":"6487f4f166626084573b70b3"},"fips":"21660","name":"Eugene, OR","states":["OR"]}
 {"_id":{"$oid":"6487f4f166626084573b70b4"},"fips":"21780","name":"Evansville, IN-KY","states":["IN","KY"]}
+{"_id":{"$oid":"6487f4f166626084573b70b5"},"fips":"22020","name":"Fargo, ND-MN","states":["ND","MN"]}
 {"_id":{"$oid":"6487f4f166626084573b70b6"},"fips":"22140","name":"Farmington, NM","states":["NM"]}
 {"_id":{"$oid":"6487f4f166626084573b70b7"},"fips":"22180","name":"Fayetteville, NC","states":["NC"]}
 {"_id":{"$oid":"6487f4f166626084573b70b8"},"fips":"22220","name":"Fayetteville-Springdale-Rogers, AR-MO","states":["AR","MO"]}
 {"_id":{"$oid":"6487f4f166626084573b70b9"},"fips":"22420","name":"Flint, MI","states":["MI"]}
 {"_id":{"$oid":"6487f4f266626084573b70ba"},"fips":"22500","name":"Florence, SC","states":["SC"]}
 {"_id":{"$oid":"6487f4f266626084573b70bb"},"fips":"22520","name":"Florence-Muscle Shoals, AL","states":["AL"]}
+{"_id":{"$oid":"6487f4f266626084573b70bc"},"fips":"22660","name":"Fort Collins, CO","states":["CO"]}
+{"_id":{"$oid":"6487f4f266626084573b70bd"},"fips":"22900","name":"Fort Smith, AR-OK","states":["AR","OK"]}
 {"_id":{"$oid":"6487f4f266626084573b70be"},"fips":"23060","name":"Fort Wayne, IN","states":["IN"]}
+{"_id":{"$oid":"6487f4f266626084573b70bf"},"fips":"23420","name":"Fresno, CA","states":["CA"]}
 {"_id":{"$oid":"6487f4f266626084573b70c0"},"fips":"23540","name":"Gainesville, FL","states":["FL"]}
 {"_id":{"$oid":"6487f4f266626084573b70c1"},"fips":"23580","name":"Gainesville, GA","states":["GA"]}
 {"_id":{"$oid":"6487f4f266626084573b70c2"},"fips":"24020","name":"Glen Falls, NY","states":["NY"]}
 {"_id":{"$oid":"6487f4f266626084573b70c3"},"fips":"24140","name":"Goldsboro, NC","states":["NC"]}
 {"_id":{"$oid":"6487f4f266626084573b70c4"},"fips":"24340","name":"Grand Rapids-Wyoming, MI","states":["MI"]}
+{"_id":{"$oid":"6487f4f266626084573b70c5"},"fips":"24540","name":"Greeley, CO","states":["CO"]}
 {"_id":{"$oid":"6487f4f266626084573b70c6"},"fips":"24580","name":"Green Bay, WI","states":["WI"]}
+{"_id":{"$oid":"6487f4f266626084573b70c7"},"fips":"24660","name":"Greensboro-High Point, NC","states":["NC"]}
+{"_id":{"$oid":"6487f4f266626084573b70c8"},"fips":"24780","name":"Greenville, NC","states":["NC"]}
 {"_id":{"$oid":"6487f4f266626084573b70c9"},"fips":"24860","name":"Greenville-Anderson-Mauldin, SC","states":["SC"]}
 {"_id":{"$oid":"6487f4f266626084573b70ca"},"fips":"25180","name":"Hagerstown-Martinsburg, MD-WV","states":["MD","WV"]}
 {"_id":{"$oid":"6487f4f366626084573b70cb"},"fips":"25260","name":"Hanford-Corcoran, CA","states":["CA"]}
+{"_id":{"$oid":"6487f4f366626084573b70cc"},"fips":"25420","name":"Harrisburg-Carlisle, PA","states":["PA"]}
+{"_id":{"$oid":"6487f4f366626084573b70cd"},"fips":"25540","name":"Hartford-West Hartford-East Hartford, CT","states":["CT"]}
+{"_id":{"$oid":"6487f4f366626084573b70ce"},"fips":"25860","name":"Hickory-Morganton-Lenoir, NC","states":["NC"]}
 {"_id":{"$oid":"6487f4f366626084573b70cf"},"fips":"25940","name":"Hilton Head Island-Bluffton-Beaufort, SC","states":["SC"]}
 {"_id":{"$oid":"6487f4f366626084573b70d0"},"fips":"26420","name":"Houston-Baytown-Sugar Land, TX","states":["TX"]}
+{"_id":{"$oid":"6487f4f366626084573b70d1"},"fips":"26580","name":"Huntington-Ashland, WV-KY-OH","states":["WV","KY","OH"]}
+{"_id":{"$oid":"6487f4f366626084573b70d2"},"fips":"26620","name":"Huntsville, AL","states":["AL"]}
 {"_id":{"$oid":"6487f4f366626084573b70d3"},"fips":"26820","name":"Idaho Falls, ID","states":["ID"]}
 {"_id":{"$oid":"6487f4f366626084573b70d4"},"fips":"26900","name":"Indianapolis, IN","states":["IN"]}
+{"_id":{"$oid":"6487f4f366626084573b70d5"},"fips":"26980","name":"Iowa City, IA","states":["IA"]}
 {"_id":{"$oid":"6487f4f366626084573b70d6"},"fips":"27100","name":"Jackson, MI","states":["MI"]}
 {"_id":{"$oid":"6487f4f366626084573b70d7"},"fips":"27140","name":"Jackson, MS","states":["MS"]}
+{"_id":{"$oid":"6487f4f366626084573b70d8"},"fips":"27260","name":"Jacksonville, FL","states":["FL"]}
+{"_id":{"$oid":"6487f4f366626084573b70d9"},"fips":"27340","name":"Jacksonville, NC","states":["NC"]}
+{"_id":{"$oid":"6487f4f366626084573b70da"},"fips":"27500","name":"Janesville-Beloit, WI","states":["WI"]}
+{"_id":{"$oid":"6487f4f466626084573b70db"},"fips":"27740","name":"Johnson City, TN","states":["TN"]}
+{"_id":{"$oid":"6487f4f466626084573b70dc"},"fips":"27780","name":"Johnstown, PA","states":["PA"]}
+{"_id":{"$oid":"6487f4f466626084573b70dd"},"fips":"27980","name":"Kahului-Wailuku-Lahaina, HI","states":["HI"]}
 {"_id":{"$oid":"6487f4f466626084573b70de"},"fips":"28020","name":"Kalamazoo-Portage, MI","states":["MI"]}
 {"_id":{"$oid":"6487f4f466626084573b70df"},"fips":"28140","name":"Kansas City, MO-KS","states":["MO","KS"]}
+{"_id":{"$oid":"6487f4f466626084573b70e0"},"fips":"28420","name":"Kennewick-Richland, WA","states":["WA"]}
 {"_id":{"$oid":"6487f4f466626084573b70e1"},"fips":"28660","name":"Killeen-Temple-Fort Hood, TX","states":["TX"]}
+{"_id":{"$oid":"6487f4f466626084573b70e2"},"fips":"28700","name":"Kingsport-Bristol, TN-VA","states":["TN","VA"]}
 {"_id":{"$oid":"6487f4f466626084573b70e3"},"fips":"28940","name":"Knoxville, TN","states":["TN"]}
 {"_id":{"$oid":"6487f4f466626084573b70e4"},"fips":"29180","name":"Lafayette, LA","states":["LA"]}
 {"_id":{"$oid":"6487f4f466626084573b70e5"},"fips":"29200","name":"Lafayette-West Lafayette, IN","states":["IN"]}
+{"_id":{"$oid":"6487f4f466626084573b70e6"},"fips":"29340","name":"Lake Charles, LA","states":["LA"]}
+{"_id":{"$oid":"6487f4f466626084573b70e7"},"fips":"29460","name":"Lakeland-Winter Haven, FL","states":["FL"]}
+{"_id":{"$oid":"6487f4f466626084573b70e8"},"fips":"29540","name":"Lancaster, PA","states":["PA"]}
+{"_id":{"$oid":"6487f4f466626084573b70e9"},"fips":"29620","name":"Lansing-East Lansing, MI","states":["MI"]}
+{"_id":{"$oid":"6487f4f566626084573b70ea"},"fips":"29700","name":"Laredo, TX","states":["TX"]}
 {"_id":{"$oid":"6487f4f566626084573b70eb"},"fips":"29740","name":"Las Cruces, NM","states":["NM"]}
+{"_id":{"$oid":"6487f4f566626084573b70ec"},"fips":"29820","name":"Las Vegas-Paradise, NV","states":["NV"]}
+{"_id":{"$oid":"6487f4f566626084573b70ed"},"fips":"30340","name":"Lewiston-Auburn, ME","states":["ME"]}
 {"_id":{"$oid":"6487f4f566626084573b70ee"},"fips":"30460","name":"Lexington-Fayette, KY","states":["KY"]}
 {"_id":{"$oid":"6487f4f566626084573b70ef"},"fips":"30780","name":"Little Rock-North Little Rock, AR","states":["AR"]}
+{"_id":{"$oid":"6487f4f566626084573b70f0"},"fips":"30980","name":"Longview, TX","states":["TX"]}
 {"_id":{"$oid":"6487f4f566626084573b70f1"},"fips":"31080","name":"Los Angeles-Long Beach-Anaheim, CA","states":["CA"]}
+{"_id":{"$oid":"6487f4f566626084573b70f2"},"fips":"31140","name":"Louisville, KY-IN","states":["KY","IN"]}
+{"_id":{"$oid":"6487f4f566626084573b70f3"},"fips":"31180","name":"Lubbock, TX","states":["TX"]}
 {"_id":{"$oid":"6487f4f566626084573b70f4"},"fips":"31420","name":"Macon, GA","states":["GA"]}
+{"_id":{"$oid":"6487f4f566626084573b70f5"},"fips":"31540","name":"Madison, WI","states":["WI"]}
+{"_id":{"$oid":"6487f4f566626084573b70f6"},"fips":"31700","name":"Manchester-Nashua, NH","states":["NH"]}
 {"_id":{"$oid":"6487f4f566626084573b70f7"},"fips":"32580","name":"McAllen-Edinburg-Mission, TX","states":["TX"]}
+{"_id":{"$oid":"6487f4f666626084573b70f8"},"fips":"32780","name":"Medford, OR","states":["OR"]}
 {"_id":{"$oid":"6487f4f666626084573b70f9"},"fips":"32820","name":"Memphis, TN-MS-AR","states":["TN","MS","AR"]}
+{"_id":{"$oid":"6487f4f666626084573b70fa"},"fips":"33100","name":"Miami-Fort Lauderdale-West Palm Beach, FL","states":["FL"]}
 {"_id":{"$oid":"6487f4f666626084573b70fb"},"fips":"33340","name":"Milwaukee-Waukesha-West Allis, WI","states":["WI"]}
 {"_id":{"$oid":"6487f4f666626084573b70fc"},"fips":"33460","name":"Minneapolis-St Paul-Bloomington, MN-WI","states":["MN","WI"]}
+{"_id":{"$oid":"6487f4f666626084573b70fd"},"fips":"33660","name":"Mobile, AL","states":["AL"]}
+{"_id":{"$oid":"6487f4f666626084573b70fe"},"fips":"33700","name":"Modesto, CA","states":["CA"]}
 {"_id":{"$oid":"6487f4f666626084573b70ff"},"fips":"33740","name":"Monroe, LA","states":["LA"]}
 {"_id":{"$oid":"6487f4f666626084573b7100"},"fips":"33780","name":"Monroe, MI","states":["MI"]}
 {"_id":{"$oid":"6487f4f666626084573b7101"},"fips":"33860","name":"Montgomery, AL","states":["AL"]}
+{"_id":{"$oid":"6487f4f666626084573b7102"},"fips":"34060","name":"Morgantown, WV","states":["WV"]}
 {"_id":{"$oid":"6487f4f666626084573b7103"},"fips":"34580","name":"Mount Vernon-Anacortes, WA","states":["WA"]}
 {"_id":{"$oid":"6487f4f666626084573b7104"},"fips":"34740","name":"Muskegon-Norton Shores, MI","states":["MI"]}
 {"_id":{"$oid":"6487f4f666626084573b7105"},"fips":"34820","name":"Myrtle Beach-Conway-North Myrtle Beach, SC-NC","states":["SC","NC"]}
 {"_id":{"$oid":"6487f4f666626084573b7106"},"fips":"34940","name":"Naples-Immokalee-Marco Island, FL","states":["FL"]}
+{"_id":{"$oid":"6487f4f666626084573b7107"},"fips":"34980","name":"Nashville-Davidson-Murfreesboro, TN","states":["TN"]}
 {"_id":{"$oid":"6487f4f766626084573b7108"},"fips":"35300","name":"New Haven-Milford, CT","states":["CT"]}
 {"_id":{"$oid":"6487f4f766626084573b7109"},"fips":"35380","name":"New Orleans-Metairie, LA","states":["LA"]}
 {"_id":{"$oid":"6487f4f766626084573b710a"},"fips":"35620","name":"New York-Newark- Jersey City, NY-NJ-PA","states":["NY","NJ","PA"]}
+{"_id":{"$oid":"6487f4f766626084573b710b"},"fips":"35660","name":"Niles-Benton Harbor, MI","states":["MI"]}
+{"_id":{"$oid":"6487f4f766626084573b710c"},"fips":"35840","name":"North Port-Sarasota-Bradenton, FL","states":["FL"]}
+{"_id":{"$oid":"6487f4f766626084573b710d"},"fips":"35980","name":"Norwich-New London, CT","states":["CT"]}
+{"_id":{"$oid":"6487f4f766626084573b710e"},"fips":"36100","name":"Ocala, FL","states":["FL"]}
 {"_id":{"$oid":"6487f4f766626084573b710f"},"fips":"36220","name":"Odessa, TX","states":["TX"]}
+{"_id":{"$oid":"6487f4f766626084573b7110"},"fips":"36260","name":"Ogden-Clearfield, UT","states":["UT"]}
 {"_id":{"$oid":"6487f4f766626084573b7111"},"fips":"36420","name":"Oklahoma City, OK","states":["OK"]}
 {"_id":{"$oid":"6487f4f766626084573b7112"},"fips":"36540","name":"Omaha-Council Bluffs, NE-IA","states":["NE","IA"]}
+{"_id":{"$oid":"6487f4f766626084573b7113"},"fips":"36740","name":"Orlando, FL","states":["FL"]}
+{"_id":{"$oid":"6487f4f766626084573b7114"},"fips":"36780","name":"Oshkosh-Neenah, WI","states":["WI"]}
 {"_id":{"$oid":"6487f4f766626084573b7115"},"fips":"37100","name":"Oxnard-Thousand Oaks-Ventura, CA","states":["CA"]}
 {"_id":{"$oid":"6487f4f766626084573b7116"},"fips":"37340","name":"Palm Bay-Melbourne-Titusville, FL","states":["FL"]}
 {"_id":{"$oid":"6487f4f866626084573b7117"},"fips":"37460","name":"Panama City, FL","states":["FL"]}
 {"_id":{"$oid":"6487f4f866626084573b7118"},"fips":"37860","name":"Pensacola-Ferry Pass-Brent, FL","states":["FL"]}
+{"_id":{"$oid":"6487f4f866626084573b7119"},"fips":"37900","name":"Peoria, IL","states":["IL"]}
 {"_id":{"$oid":"6487f4f866626084573b711a"},"fips":"37980","name":"Philadelphia-Camden-Wilmington, PA-NJ-DE","states":["PA","NJ","DE"]}
+{"_id":{"$oid":"6487f4f866626084573b711b"},"fips":"38060","name":"Phoenix-Mesa-Scottsdale, AZ","states":["AZ"]}
 {"_id":{"$oid":"6487f4f866626084573b711c"},"fips":"38220","name":"Pine Bluff, AR","states":["AR"]}
 {"_id":{"$oid":"6487f4f866626084573b711d"},"fips":"38300","name":"Pittsburgh, PA","states":["PA"]}
 {"_id":{"$oid":"6487f4f866626084573b711e"},"fips":"38860","name":"Portland-South Portland, ME","states":["ME"]}
 {"_id":{"$oid":"6487f4f866626084573b711f"},"fips":"38900","name":"Portland-Vancouver-Hillsboro, OR-WA","states":["OR","WA"]}
 {"_id":{"$oid":"6487f4f866626084573b7120"},"fips":"38940","name":"Port St. Lucie-Fort Pierce, FL","states":["FL"]}
+{"_id":{"$oid":"6487f4f866626084573b7121"},"fips":"39140","name":"Prescott, AZ","states":["AZ"]}
 {"_id":{"$oid":"6487f4f866626084573b7122"},"fips":"39300","name":"Providence-Warwick, RI-MA","states":["RI","MA"]}
 {"_id":{"$oid":"6487f4f866626084573b7123"},"fips":"39340","name":"Provo-Orem, UT","states":["UT"]}
+{"_id":{"$oid":"6487f4f866626084573b7124"},"fips":"39540","name":"Racine, WI","states":["WI"]}
+{"_id":{"$oid":"6487f4f866626084573b7125"},"fips":"39580","name":"Raleigh, NC","states":["NC"]}
 {"_id":{"$oid":"6487f4f866626084573b7126"},"fips":"39740","name":"Reading, PA","states":["PA"]}
 {"_id":{"$oid":"6487f4f966626084573b7127"},"fips":"39820","name":"Redding, CA","states":["CA"]}
+{"_id":{"$oid":"6487f4f966626084573b7128"},"fips":"40060","name":"Richmond, VA","states":["VA"]}
 {"_id":{"$oid":"6487f4f966626084573b7129"},"fips":"40140","name":"Riverside-San Bernardino-Ontario, CA","states":["CA"]}
+{"_id":{"$oid":"6487f4f966626084573b712a"},"fips":"40220","name":"Roanoke, VA","states":["VA"]}
+{"_id":{"$oid":"6487f4f966626084573b712b"},"fips":"40380","name":"Rochester, NY","states":["NY"]}
+{"_id":{"$oid":"6487f4f966626084573b712c"},"fips":"40420","name":"Rockford, IL","states":["IL"]}
+{"_id":{"$oid":"6487f4f966626084573b712d"},"fips":"40900","name":"Sacramento-Arden-Arcade-Roseville, CA","states":["CA"]}
 {"_id":{"$oid":"6487f4f966626084573b712e"},"fips":"40980","name":"Saginaw, MI","states":["MI"]}
+{"_id":{"$oid":"6487f4f966626084573b712f"},"fips":"41100","name":"St. George, UT","states":["UT"]}
 {"_id":{"$oid":"6487f4f966626084573b7130"},"fips":"41180","name":"St. Louis, MO-IL","states":["MO","IL"]}
 {"_id":{"$oid":"6487f4f966626084573b7131"},"fips":"41420","name":"Salem, OR","states":["OR"]}
+{"_id":{"$oid":"6487f4f966626084573b7132"},"fips":"41500","name":"Salinas, CA","states":["CA"]}
+{"_id":{"$oid":"6487f4f966626084573b7133"},"fips":"41540","name":"Salisbury, MD","states":["MD"]}
+{"_id":{"$oid":"6487f4f966626084573b7134"},"fips":"41620","name":"Salt Lake City, UT","states":["UT"]}
 {"_id":{"$oid":"6487f4f966626084573b7135"},"fips":"41700","name":"San Antonio, TX","states":["TX"]}
 {"_id":{"$oid":"6487f4f966626084573b7136"},"fips":"41740","name":"San Diego-Carlsbad-San Marcos, CA","states":["CA"]}
 {"_id":{"$oid":"6487f4fa66626084573b7137"},"fips":"41860","name":"San Francisco-Oakland-Fremont, CA","states":["CA"]}
 {"_id":{"$oid":"6487f4fa66626084573b7138"},"fips":"41940","name":"San Jose-Sunnyvale-Santa Clara, CA","states":["CA"]}
 {"_id":{"$oid":"6487f4fa66626084573b7139"},"fips":"42020","name":"San Luis Obispo-Paso Robles, CA","states":["CA"]}
 {"_id":{"$oid":"6487f4fa66626084573b713a"},"fips":"42100","name":"Santa Cruz-Watsonville, CA","states":["CA"]}
+{"_id":{"$oid":"6487f4fa66626084573b713b"},"fips":"42140","name":"Santa Fe, NM","states":["NM"]}
+{"_id":{"$oid":"6487f4fa66626084573b713c"},"fips":"42200","name":"Santa Maria-Santa Barbara, CA","states":["CA"]}
+{"_id":{"$oid":"6487f4fa66626084573b713d"},"fips":"42220","name":"Santa Rosa-Petaluma, CA","states":["CA"]}
+{"_id":{"$oid":"6487f4fa66626084573b713e"},"fips":"42340","name":"Savannah, GA","states":["GA"]}
+{"_id":{"$oid":"6487f4fa66626084573b713f"},"fips":"42540","name":"Scranton-Wilkes-Barre, PA","states":["PA"]}
 {"_id":{"$oid":"6487f4fa66626084573b7140"},"fips":"42660","name":"Seattle-Tacoma-Bellevue, WA","states":["WA"]}
+{"_id":{"$oid":"6487f4fa66626084573b7141"},"fips":"43300","name":"Sherman-Dennison, TX","states":["TX"]}
 {"_id":{"$oid":"6487f4fa66626084573b7142"},"fips":"43340","name":"Shreveport-Bossier City, LA","states":["LA"]}
+{"_id":{"$oid":"6487f4fa66626084573b7143"},"fips":"43620","name":"Sioux Falls, SD","states":["SD"]}
 {"_id":{"$oid":"6487f4fa66626084573b7144"},"fips":"43780","name":"South Bend-Mishawaka, IN-MI","states":["IN","MI"]}
+{"_id":{"$oid":"6487f4fa66626084573b7145"},"fips":"43900","name":"Spartanburg, SC","states":["SC"]}
 {"_id":{"$oid":"6487f4fa66626084573b7146"},"fips":"44060","name":"Spokane-Spokane Valley, WA","states":["WA"]}
+{"_id":{"$oid":"6487f4fb66626084573b7147"},"fips":"44100","name":"Springfield, IL","states":["IL"]}
+{"_id":{"$oid":"6487f4fb66626084573b7148"},"fips":"44140","name":"Springfield, MA","states":["MA"]}
 {"_id":{"$oid":"6487f4fb66626084573b7149"},"fips":"44180","name":"Springfield, MO","states":["MO"]}
 {"_id":{"$oid":"6487f4fb66626084573b714a"},"fips":"44700","name":"Stockton-Lodi, CA","states":["CA"]}
 {"_id":{"$oid":"6487f4fb66626084573b714b"},"fips":"45060","name":"Syracuse, NY","states":["NY"]}
@@ -123,138 +233,28 @@
 {"_id":{"$oid":"6487f4fb66626084573b714e"},"fips":"45460","name":"Terre Haute, IN","states":["IN"]}
 {"_id":{"$oid":"6487f4fb66626084573b714f"},"fips":"45780","name":"Toledo, OH","states":["OH"]}
 {"_id":{"$oid":"6487f4fb66626084573b7150"},"fips":"45820","name":"Topeka, KS","states":["KS"]}
-{"_id":{"$oid":"6487f4fc66626084573b7157"},"fips":"46700","name":"Vallejo-Fairfield, CA","states":["CA"]}
-{"_id":{"$oid":"6487f4fc66626084573b7158"},"fips":"47220","name":"Vineland-Bridgeton, NJ","states":["NJ"]}
-{"_id":{"$oid":"6487f4fc66626084573b715c"},"fips":"47580","name":"Warner Robins, GA","states":["GA"]}
-{"_id":{"$oid":"6487f4fc66626084573b7160"},"fips":"48140","name":"Wausau, WI","states":["WI"]}
-{"_id":{"$oid":"6487f4fc66626084573b7161"},"fips":"48620","name":"Wichita, KS","states":["KS"]}
-{"_id":{"$oid":"6487f4fc66626084573b7162"},"fips":"48660","name":"Wichita Falls, TX","states":["TX"]}
-{"_id":{"$oid":"6487f4fc66626084573b7163"},"fips":"48700","name":"Williamsport, PA","states":["PA"]}
-{"_id":{"$oid":"6487f4fd66626084573b7168"},"fips":"49660","name":"Youngstown-Warren-Boardman, OH-PA","states":["OH","PA"]}
-{"_id":{"$oid":"6487f4fd66626084573b7169"},"fips":"49740","name":"Yuma, AZ","states":["AZ"]}
-{"_id":{"$oid":"6487f4ec66626084573b7067"},"fips":"10420","name":"Akron, OH","states":["OH"]}
-{"_id":{"$oid":"6487f4ec66626084573b7068"},"fips":"10580","name":"Albany-Schenectady-Troy, NY","states":["NY"]}
-{"_id":{"$oid":"6487f4ec66626084573b706a"},"fips":"10900","name":"Allentown-Bethlehem-Easton, PA-NJ","states":["PA","NJ"]}
-{"_id":{"$oid":"6487f4ec66626084573b706b"},"fips":"11100","name":"Amarillo, TX","states":["TX"]}
-{"_id":{"$oid":"6487f4ed66626084573b706d"},"fips":"11540","name":"Appleton, WI","states":["WI"]}
-{"_id":{"$oid":"6487f4ed66626084573b706e"},"fips":"11700","name":"Asheville, NC","states":["NC"]}
-{"_id":{"$oid":"6487f4ed66626084573b7070"},"fips":"12060","name":"Atlanta-Sandy Springs-Roswell, GA","states":["GA"]}
-{"_id":{"$oid":"6487f4ed66626084573b7071"},"fips":"12100","name":"Atlantic City-Hammonton, NJ","states":["NJ"]}
-{"_id":{"$oid":"6487f4ed66626084573b7072"},"fips":"12220","name":"Auburn-Opelika, AL","states":["AL"]}
-{"_id":{"$oid":"6487f4ed66626084573b7075"},"fips":"12540","name":"Bakersfield, CA","states":["CA"]}
-{"_id":{"$oid":"6487f4ed66626084573b7076"},"fips":"12580","name":"Baltimore-Columbia-Towson, MD","states":["MD"]}
-{"_id":{"$oid":"6487f4ed66626084573b707a"},"fips":"12980","name":"Battle Creek, MI","states":["MI"]}
-{"_id":{"$oid":"6487f4ee66626084573b707b"},"fips":"13140","name":"Beaumont-Port Arthur, TX","states":["TX"]}
-{"_id":{"$oid":"6487f4ee66626084573b7080"},"fips":"13980","name":"Blacksburg-Christiansburg-Radford, VA","states":["VA"]}
-{"_id":{"$oid":"6487f4ee66626084573b7081"},"fips":"14010","name":"Bloomington, IL","states":["IL"]}
-{"_id":{"$oid":"6487f4ee66626084573b7082"},"fips":"14020","name":"Bloomington, IN","states":["IN"]}
-{"_id":{"$oid":"6487f4ee66626084573b7086"},"fips":"14540","name":"Bowling Green, KY","states":["KY"]}
-{"_id":{"$oid":"6487f4ee66626084573b7087"},"fips":"14860","name":"Bridgeport-Stamford-Norwalk, CT","states":["CT"]}
-{"_id":{"$oid":"6487f4ee66626084573b7089"},"fips":"15380","name":"Buffalo-Cheektowaga-Niagara Falls, NY","states":["NY"]}
-{"_id":{"$oid":"6487f4ef66626084573b708a"},"fips":"15500","name":"Burlington, NC","states":["NC"]}
-{"_id":{"$oid":"6487f4ef66626084573b708c"},"fips":"15680","name":"California-Lexington Park, MD","states":["MD"]}
-{"_id":{"$oid":"6487f4ef66626084573b708d"},"fips":"15940","name":"Canton-Massillon, OH","states":["OH"]}
-{"_id":{"$oid":"6487f4ef66626084573b7090"},"fips":"16300","name":"Cedar Rapids, IA","states":["IA"]}
-{"_id":{"$oid":"6487f4ef66626084573b7092"},"fips":"16580","name":"Champaign-Urbana, IL","states":["IL"]}
-{"_id":{"$oid":"6487f4ef66626084573b7093"},"fips":"16620","name":"Charleston, WV","states":["WV"]}
-{"_id":{"$oid":"6487f4ef66626084573b7094"},"fips":"16700","name":"Charleston-North Charleston, SC","states":["SC"]}
-{"_id":{"$oid":"6487f4ef66626084573b7095"},"fips":"16740","name":"Charlotte-Concord-Gastonia, NC-SC","states":["NC","SC"]}
-{"_id":{"$oid":"6487f4ef66626084573b7099"},"fips":"17020","name":"Chico, CA","states":["CA"]}
-{"_id":{"$oid":"6487f4f066626084573b709a"},"fips":"17140","name":"Cincinnati, OH-KY-IN","states":["OH","KY","IN"]}
-{"_id":{"$oid":"6487f4f066626084573b709e"},"fips":"17660","name":"Coeur d'Alene, ID","states":["ID"]}
-{"_id":{"$oid":"6487f4f066626084573b70a1"},"fips":"17900","name":"Columbia, SC","states":["SC"]}
-{"_id":{"$oid":"6487f4f066626084573b70a2"},"fips":"17980","name":"Columbus, GA-AL","states":["GA","AL"]}
-{"_id":{"$oid":"6487f4f066626084573b70a4"},"fips":"18580","name":"Corpus Christi, TX","states":["TX"]}
-{"_id":{"$oid":"6487f4f066626084573b70a5"},"fips":"19100","name":"Dallas-Fort Worth-Arlington, TX","states":["TX"]}
-{"_id":{"$oid":"6487f4f066626084573b70a7"},"fips":"19340","name":"Davenport-Moline-Rock Island, IA-IL","states":["IA","IL"]}
-{"_id":{"$oid":"6487f4f066626084573b70a9"},"fips":"19660","name":"Deltona-Daytona Beach-Ormond Beach, FL","states":["FL"]}
-{"_id":{"$oid":"6487f4f166626084573b70aa"},"fips":"19740","name":"Denver-Aurora-Lakewood, CO","states":["CO"]}
-{"_id":{"$oid":"6487f4f166626084573b70ad"},"fips":"20100","name":"Dover, DE","states":["DE"]}
-{"_id":{"$oid":"6487f4f166626084573b70ae"},"fips":"20500","name":"Durham-Chapel Hill, NC","states":["NC"]}
-{"_id":{"$oid":"6487f4f166626084573b70af"},"fips":"20700","name":"East Stroudsburg, PA","states":["PA"]}
-{"_id":{"$oid":"6487f4f166626084573b70b5"},"fips":"22020","name":"Fargo, ND-MN","states":["ND","MN"]}
-{"_id":{"$oid":"6487f4f266626084573b70bc"},"fips":"22660","name":"Fort Collins, CO","states":["CO"]}
-{"_id":{"$oid":"6487f4f266626084573b70bd"},"fips":"22900","name":"Fort Smith, AR-OK","states":["AR","OK"]}
-{"_id":{"$oid":"6487f4f266626084573b70bf"},"fips":"23420","name":"Fresno, CA","states":["CA"]}
-{"_id":{"$oid":"6487f4f266626084573b70c5"},"fips":"24540","name":"Greeley, CO","states":["CO"]}
-{"_id":{"$oid":"6487f4f266626084573b70c7"},"fips":"24660","name":"Greensboro-High Point, NC","states":["NC"]}
-{"_id":{"$oid":"6487f4f266626084573b70c8"},"fips":"24780","name":"Greenville, NC","states":["NC"]}
-{"_id":{"$oid":"6487f4f366626084573b70cc"},"fips":"25420","name":"Harrisburg-Carlisle, PA","states":["PA"]}
-{"_id":{"$oid":"6487f4f366626084573b70cd"},"fips":"25540","name":"Hartford-West Hartford-East Hartford, CT","states":["CT"]}
-{"_id":{"$oid":"6487f4f366626084573b70ce"},"fips":"25860","name":"Hickory-Morganton-Lenoir, NC","states":["NC"]}
-{"_id":{"$oid":"6487f4f366626084573b70d1"},"fips":"26580","name":"Huntington-Ashland, WV-KY-OH","states":["WV","KY","OH"]}
-{"_id":{"$oid":"6487f4f366626084573b70d2"},"fips":"26620","name":"Huntsville, AL","states":["AL"]}
-{"_id":{"$oid":"6487f4f366626084573b70d5"},"fips":"26980","name":"Iowa City, IA","states":["IA"]}
-{"_id":{"$oid":"6487f4f366626084573b70d8"},"fips":"27260","name":"Jacksonville, FL","states":["FL"]}
-{"_id":{"$oid":"6487f4f366626084573b70d9"},"fips":"27340","name":"Jacksonville, NC","states":["NC"]}
-{"_id":{"$oid":"6487f4f366626084573b70da"},"fips":"27500","name":"Janesville-Beloit, WI","states":["WI"]}
-{"_id":{"$oid":"6487f4f466626084573b70db"},"fips":"27740","name":"Johnson City, TN","states":["TN"]}
-{"_id":{"$oid":"6487f4f466626084573b70dc"},"fips":"27780","name":"Johnstown, PA","states":["PA"]}
-{"_id":{"$oid":"6487f4f466626084573b70dd"},"fips":"27980","name":"Kahului-Wailuku-Lahaina, HI","states":["HI"]}
-{"_id":{"$oid":"6487f4f466626084573b70e0"},"fips":"28420","name":"Kennewick-Richland, WA","states":["WA"]}
-{"_id":{"$oid":"6487f4f466626084573b70e2"},"fips":"28700","name":"Kingsport-Bristol, TN-VA","states":["TN","VA"]}
-{"_id":{"$oid":"6487f4f466626084573b70e6"},"fips":"29340","name":"Lake Charles, LA","states":["LA"]}
-{"_id":{"$oid":"6487f4f466626084573b70e7"},"fips":"29460","name":"Lakeland-Winter Haven, FL","states":["FL"]}
-{"_id":{"$oid":"6487f4f466626084573b70e8"},"fips":"29540","name":"Lancaster, PA","states":["PA"]}
-{"_id":{"$oid":"6487f4f466626084573b70e9"},"fips":"29620","name":"Lansing-East Lansing, MI","states":["MI"]}
-{"_id":{"$oid":"6487f4f566626084573b70ea"},"fips":"29700","name":"Laredo, TX","states":["TX"]}
-{"_id":{"$oid":"6487f4f566626084573b70ec"},"fips":"29820","name":"Las Vegas-Paradise, NV","states":["NV"]}
-{"_id":{"$oid":"6487f4f566626084573b70ed"},"fips":"30340","name":"Lewiston-Auburn, ME","states":["ME"]}
-{"_id":{"$oid":"6487f4f566626084573b70f0"},"fips":"30980","name":"Longview, TX","states":["TX"]}
-{"_id":{"$oid":"6487f4f566626084573b70f2"},"fips":"31140","name":"Louisville, KY-IN","states":["KY","IN"]}
-{"_id":{"$oid":"6487f4f566626084573b70f3"},"fips":"31180","name":"Lubbock, TX","states":["TX"]}
-{"_id":{"$oid":"6487f4f566626084573b70f5"},"fips":"31540","name":"Madison, WI","states":["WI"]}
-{"_id":{"$oid":"6487f4f566626084573b70f6"},"fips":"31700","name":"Manchester-Nashua, NH","states":["NH"]}
-{"_id":{"$oid":"6487f4f666626084573b70f8"},"fips":"32780","name":"Medford, OR","states":["OR"]}
-{"_id":{"$oid":"6487f4f666626084573b70fa"},"fips":"33100","name":"Miami-Fort Lauderdale-West Palm Beach, FL","states":["FL"]}
-{"_id":{"$oid":"6487f4f666626084573b70fd"},"fips":"33660","name":"Mobile, AL","states":["AL"]}
-{"_id":{"$oid":"6487f4f666626084573b70fe"},"fips":"33700","name":"Modesto, CA","states":["CA"]}
-{"_id":{"$oid":"6487f4f666626084573b7102"},"fips":"34060","name":"Morgantown, WV","states":["WV"]}
-{"_id":{"$oid":"6487f4f666626084573b7107"},"fips":"34980","name":"Nashville-Davidson-Murfreesboro, TN","states":["TN"]}
-{"_id":{"$oid":"6487f4f766626084573b710b"},"fips":"35660","name":"Niles-Benton Harbor, MI","states":["MI"]}
-{"_id":{"$oid":"6487f4f766626084573b710c"},"fips":"35840","name":"North Port-Sarasota-Bradenton, FL","states":["FL"]}
-{"_id":{"$oid":"6487f4f766626084573b710d"},"fips":"35980","name":"Norwich-New London, CT","states":["CT"]}
-{"_id":{"$oid":"6487f4f766626084573b710e"},"fips":"36100","name":"Ocala, FL","states":["FL"]}
-{"_id":{"$oid":"6487f4f766626084573b7110"},"fips":"36260","name":"Ogden-Clearfield, UT","states":["UT"]}
-{"_id":{"$oid":"6487f4f766626084573b7113"},"fips":"36740","name":"Orlando, FL","states":["FL"]}
-{"_id":{"$oid":"6487f4f766626084573b7114"},"fips":"36780","name":"Oshkosh-Neenah, WI","states":["WI"]}
-{"_id":{"$oid":"6487f4f866626084573b7119"},"fips":"37900","name":"Peoria, IL","states":["IL"]}
-{"_id":{"$oid":"6487f4f866626084573b711b"},"fips":"38060","name":"Phoenix-Mesa-Scottsdale, AZ","states":["AZ"]}
-{"_id":{"$oid":"6487f4f866626084573b7121"},"fips":"39140","name":"Prescott, AZ","states":["AZ"]}
-{"_id":{"$oid":"6487f4f866626084573b7124"},"fips":"39540","name":"Racine, WI","states":["WI"]}
-{"_id":{"$oid":"6487f4f866626084573b7125"},"fips":"39580","name":"Raleigh, NC","states":["NC"]}
-{"_id":{"$oid":"6487f4f966626084573b7128"},"fips":"40060","name":"Richmond, VA","states":["VA"]}
-{"_id":{"$oid":"6487f4f966626084573b712a"},"fips":"40220","name":"Roanoke, VA","states":["VA"]}
-{"_id":{"$oid":"6487f4f966626084573b712b"},"fips":"40380","name":"Rochester, NY","states":["NY"]}
-{"_id":{"$oid":"6487f4f966626084573b712c"},"fips":"40420","name":"Rockford, IL","states":["IL"]}
-{"_id":{"$oid":"6487f4f966626084573b712d"},"fips":"40900","name":"Sacramento-Arden-Arcade-Roseville, CA","states":["CA"]}
-{"_id":{"$oid":"6487f4f966626084573b712f"},"fips":"41100","name":"St. George, UT","states":["UT"]}
-{"_id":{"$oid":"6487f4f966626084573b7132"},"fips":"41500","name":"Salinas, CA","states":["CA"]}
-{"_id":{"$oid":"6487f4f966626084573b7133"},"fips":"41540","name":"Salisbury, MD","states":["MD"]}
-{"_id":{"$oid":"6487f4f966626084573b7134"},"fips":"41620","name":"Salt Lake City, UT","states":["UT"]}
-{"_id":{"$oid":"6487f4fa66626084573b713b"},"fips":"42140","name":"Santa Fe, NM","states":["NM"]}
-{"_id":{"$oid":"6487f4fa66626084573b713c"},"fips":"42200","name":"Santa Maria-Santa Barbara, CA","states":["CA"]}
-{"_id":{"$oid":"6487f4fa66626084573b713d"},"fips":"42220","name":"Santa Rosa-Petaluma, CA","states":["CA"]}
-{"_id":{"$oid":"6487f4fa66626084573b713e"},"fips":"42340","name":"Savannah, GA","states":["GA"]}
-{"_id":{"$oid":"6487f4fa66626084573b713f"},"fips":"42540","name":"Scranton-Wilkes-Barre, PA","states":["PA"]}
-{"_id":{"$oid":"6487f4fa66626084573b7141"},"fips":"43300","name":"Sherman-Dennison, TX","states":["TX"]}
-{"_id":{"$oid":"6487f4fa66626084573b7143"},"fips":"43620","name":"Sioux Falls, SD","states":["SD"]}
-{"_id":{"$oid":"6487f4fa66626084573b7145"},"fips":"43900","name":"Spartanburg, SC","states":["SC"]}
-{"_id":{"$oid":"6487f4fb66626084573b7147"},"fips":"44100","name":"Springfield, IL","states":["IL"]}
-{"_id":{"$oid":"6487f4fb66626084573b7148"},"fips":"44140","name":"Springfield, MA","states":["MA"]}
 {"_id":{"$oid":"6487f4fb66626084573b7151"},"fips":"45940","name":"Trenton, NJ","states":["NJ"]}
 {"_id":{"$oid":"6487f4fb66626084573b7152"},"fips":"46060","name":"Tucson, AZ","states":["AZ"]}
 {"_id":{"$oid":"6487f4fb66626084573b7153"},"fips":"46140","name":"Tulsa, OK","states":["OK"]}
 {"_id":{"$oid":"6487f4fb66626084573b7154"},"fips":"46340","name":"Tyler, TX","states":["TX"]}
 {"_id":{"$oid":"6487f4fb66626084573b7155"},"fips":"46520","name":"Urban Honolulu, HI","states":["HI"]}
 {"_id":{"$oid":"6487f4fb66626084573b7156"},"fips":"46540","name":"Utica-Rome, NY","states":["NY"]}
+{"_id":{"$oid":"6487f4fc66626084573b7157"},"fips":"46700","name":"Vallejo-Fairfield, CA","states":["CA"]}
+{"_id":{"$oid":"6487f4fc66626084573b7158"},"fips":"47220","name":"Vineland-Bridgeton, NJ","states":["NJ"]}
 {"_id":{"$oid":"6487f4fc66626084573b7159"},"fips":"47260","name":"Virginia Beach-Norfolk-Newport News, VA-NC","states":["VA","NC"]}
 {"_id":{"$oid":"6487f4fc66626084573b715a"},"fips":"47300","name":"Visalia-Porterville, CA","states":["CA"]}
 {"_id":{"$oid":"6487f4fc66626084573b715b"},"fips":"47380","name":"Waco, TX","states":["TX"]}
+{"_id":{"$oid":"6487f4fc66626084573b715c"},"fips":"47580","name":"Warner Robins, GA","states":["GA"]}
 {"_id":{"$oid":"6487f4fc66626084573b715d"},"fips":"47900","name":"Washington-Arlington-Alexandria, DC-VA-MD-WV","states":["DC","VA","MD","WV"]}
 {"_id":{"$oid":"6487f4fc66626084573b715e"},"fips":"47940","name":"Waterloo-Cedar Falls, IA","states":["IA"]}
 {"_id":{"$oid":"6487f4fc66626084573b715f"},"fips":"48060","name":"Watertown-Fort Drum, NY","states":["NY"]}
+{"_id":{"$oid":"6487f4fc66626084573b7160"},"fips":"48140","name":"Wausau, WI","states":["WI"]}
+{"_id":{"$oid":"6487f4fc66626084573b7161"},"fips":"48620","name":"Wichita, KS","states":["KS"]}
+{"_id":{"$oid":"6487f4fc66626084573b7162"},"fips":"48660","name":"Wichita Falls, TX","states":["TX"]}
+{"_id":{"$oid":"6487f4fc66626084573b7163"},"fips":"48700","name":"Williamsport, PA","states":["PA"]}
 {"_id":{"$oid":"6487f4fc66626084573b7164"},"fips":"49020","name":"Winchester, VA-WV","states":["VA","WV"]}
 {"_id":{"$oid":"6487f4fc66626084573b7165"},"fips":"49180","name":"Winston-Salem, NC","states":["NC"]}
 {"_id":{"$oid":"6487f4fc66626084573b7166"},"fips":"49340","name":"Worcester, MA-CT","states":["MA","CT"]}
 {"_id":{"$oid":"6487f4fd66626084573b7167"},"fips":"49620","name":"York-Hanover, PA","states":["PA"]}
+{"_id":{"$oid":"6487f4fd66626084573b7168"},"fips":"49660","name":"Youngstown-Warren-Boardman, OH-PA","states":["OH","PA"]}
+{"_id":{"$oid":"6487f4fd66626084573b7169"},"fips":"49740","name":"Yuma, AZ","states":["AZ"]}
