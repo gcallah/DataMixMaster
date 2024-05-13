@@ -224,8 +224,8 @@ def test_add_cols(new_dframe):
     assert 'new_col' in pd_df
 
 
-@patch('api_data.cat_query.exists', return_value=True)
-def test_create_prim_key(cat_mock, new_dframe):
+@patch('datasource.data_source.DataSource._validate_flds', return_value=None)
+def test_create_prim_key(mock_validate, new_dframe):
     """
     Make sure that after we make the primary key, we have a DatetimeIndex.
     """
