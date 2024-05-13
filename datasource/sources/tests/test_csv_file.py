@@ -18,9 +18,14 @@ def good_csv():
     return deepcopy(csvf.GOOD_CSV_JSON)
 
 
+@patch('api_data.cat_query.exists', return_value=True)
+def get_csv_file_src(mock_cat_exists):
+    return csvf.CsvFileSource(csvf.GOOD_CSV_JSON)
+
+
 @pytest.fixture(scope='function')
 def a_csv_file():
-    return csvf.CsvFileSource(csvf.GOOD_CSV_JSON)
+    return get_csv_file_src()
 
 
 @patch('api_data.cat_query.exists', return_value=True)
@@ -29,14 +34,16 @@ def test_init_csv_file(mock_cat_exists, good_csv):
     assert isinstance(new_csvf, csvf.CsvFileSource)
 
 
-def test_bad_data_init_csv_file(good_csv):
+@patch('api_data.cat_query.exists', return_value=True)
+def test_bad_data_init_csv_file(mock_cat_exists, good_csv):
     bad_csv_json = good_csv
     del bad_csv_json[DATA]
     with pytest.raises(KeyError):
         new_csvf = csvf.CsvFileSource(bad_csv_json)
 
 
-def test_bad_line_no_init_csv_file(good_csv):
+@patch('api_data.cat_query.exists', return_value=True)
+def test_bad_line_no_init_csv_file(mock_cat_exists, good_csv):
     bad_csv_json = good_csv
     del bad_csv_json[csvf.HDR_LINE_NO]
     with pytest.raises(KeyError):
