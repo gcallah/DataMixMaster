@@ -179,6 +179,15 @@ def fetch_by_key(api_id: str):
 
 
 @needs_api_cache
+def fetch_obj_by_key(api_id: str):
+    """
+    Fetch the info for one API by id.
+    """
+    global api_cache
+    return api_cache.fetch_obj_by_key(api_id)
+
+
+@needs_api_cache
 def fetch_API(api_id: str):
     """
     Deprecated. Use the above func.
@@ -288,12 +297,13 @@ def get_ds_end_date(dsrc_id: str) -> dict:
 
 
 @needs_api_cache
-def get_data_source_data(dsrc_id: str, data_src=None) -> dict:
-    if not data_src:
-        data_src = api_cache.fetch_obj_by_key(dsrc_id)
+def get_data_source_data(dsrc_id: str) -> dict:
+    data_src = api_cache.fetch_obj_by_key(dsrc_id)
+    print(f'{data_src=}')
     if not data_src:
         return None
     else:
+        print(f'{data_src=}')
         data = data_src.get_data()
         error = not data
         if not data_src.is_temp_data():

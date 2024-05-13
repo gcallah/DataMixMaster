@@ -40,8 +40,8 @@ def get_data_source_json(dsrc_id: str) -> dict:
     return get_data_source(dsrc_id)
 
 
-def get_data_source_data(dsrc_id: str, data_src=None) -> dict:
-    return aqry.get_data_source_data(dsrc_id, data_src)
+def get_data_source_data(dsrc_id: str) -> dict:
+    return aqry.get_data_source_data(dsrc_id)
 
 
 def main():
