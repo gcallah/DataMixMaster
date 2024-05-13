@@ -15,8 +15,6 @@ import api_data.utils.api_summary as apisum
 import api_data.api_query as aqry2
 import datasource.api_query as aqry
 
-import data_utils.api_vector_search as avsrch
-
 from api_server.consts import (
     API_DATA,
     API_IDS,
@@ -24,7 +22,6 @@ from api_server.consts import (
     DATA,
     DATE_RANGE,
     LIST,
-    SEM_SRCH_APIS,
 )
 
 api = Namespace(API_DATA, 'Getting data about our stored APIs.')
