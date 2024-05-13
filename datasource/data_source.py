@@ -161,7 +161,7 @@ class DataSource(RepoObj):
         if not isinstance(flds[NAME], str):
             raise TypeError('Source name must be a string; '
                             + 'is {type(flds[NAME])=}')
-        if cat_qry.exists(flds[CAT_CODE]):
+        if not cat_qry.exists(flds[CAT_CODE]):
             raise ValueError(f'{BAD_VAL_FOR} {CAT_CODE}: {flds[CAT_CODE]=}')
         if DTYPE in flds:
             if not dtyp.is_valid_dtype(flds[DTYPE]):
