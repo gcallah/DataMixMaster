@@ -1,159 +1,8 @@
-from common.api_consts import (
-    API_ID, CREATOR
-)
-
-from common.constants import ERROR, SUCCESS
-
+"""
+We are trying to eliminate this module.
+"""
 import api_data.api_query as aqry
-from api_data.api_query import fetch_API
 import api_data.api_stats as astats
-
-import datasource.data_source as dsrc
-import datasource.sources.wbank_source as wsrc
-import datasource.sources.fred_source as fsrc
-import datasource.sources.intrinio_source as isrc
-import datasource.sources.ncei_source as nsrc
-import datasource.sources.csv_file as csrc
-import datasource.sources.csv_url as cusrc
-import datasource.sources.dmm_source as dmsrc
-
-
-"""
-Here we use the factory pattern to create the sub-class of DataSource
-we need based on the CREATOR field in the api_info.
-"""
-CREATOR_MAP = {
-    None: dsrc.DataSource,
-    dsrc.DATASOURCE: dsrc.DataSource,
-    nsrc.NCEI: nsrc.NceiSource,
-    fsrc.FRED: fsrc.FredSource,
-    isrc.INTRIN: isrc.IntrinSource,
-    wsrc.WBANK: wsrc.WBankSource,
-    csrc.CSVFILE: csrc.CsvFileSource,
-    cusrc.CSVURL: cusrc.CsvUrlSource,
-    dmsrc.DMM_CREATOR: dmsrc.DMMSource
-}
-
-data_srcs = None
-
-
-def set_dsrc_repo(new_repo):
-    global data_srcs
-    data_srcs = new_repo
-
-
-def dsrc_factory(api_info: dict) -> dsrc.DataSource:
-    """
-    Build the correct type of DataSource based upon its creator.
-    """
-    creator = api_info.get(CREATOR, None)
-    if creator not in CREATOR_MAP:
-        raise KeyError(f'In dsrc_factory, bad {creator=}')
-    created = CREATOR_MAP[creator](api_info)
-    if not isinstance(created, dsrc.DataSource):
-        print(f'Repo create failed for {api_info[API_ID]=}')
-        return None
-    else:
-        return created
-
-
-class DataSources():
-    def __init__(self):
-        self.dsrcs = {}
-        self.json = {}
-        self.load_all()
-
-    def __str__(self):
-        return f'Repo JSON: {self.json}'
-
-    def __repr__(self):
-        return str(self)
-
-    def __len__(self):
-        return len(self.dsrcs)
-
-    def __contains__(self, dsrc_id):
-        return dsrc_id in self.dsrcs
-
-    def remove(self, dsrc_id):
-        try:
-            del self.dsrcs[dsrc_id]
-            return SUCCESS
-        except KeyError:
-            return ERROR
-
-    def clear(self):
-        print('Clearing data source cache.')
-        self.dsrcs.clear()
-        self.json = {}
-
-    def refresh(self):
-        self.clear()
-        self.load_all()
-
-    def is_loaded(self):
-        """
-        We are assuming we never have a repo of size 0!
-        """
-        return len(self.dsrcs) > 0
-
-    def insert(self, jdata):
-        """
-        If API_ID not present, KeyError will be raised.
-        We use the factory from above to determine which type
-        of DataSource we need.
-        """
-        dsrc_id = jdata[API_ID]
-        self.json[dsrc_id] = jdata
-        new_dsrc = dsrc_factory(jdata)
-        if not new_dsrc:
-            return None
-        self.dsrcs[dsrc_id] = new_dsrc
-        return new_dsrc
-
-    def load_one(self, dsrc_id):
-        data_src = fetch_API(dsrc_id)
-        if data_src:
-            return self.insert(data_src)
-        else:
-            print(f'{dsrc_id} not found in load_one()')
-            return None
-
-    def load_all(self):
-        print('Loading data sources')
-        data_src_dicts = aqry.fetch_dict()
-        for dsrc_id in data_src_dicts:
-            try:
-                self.insert(data_src_dicts[dsrc_id])
-            except Exception as e:
-                print(f'Error loading {dsrc_id}: {e}')
-
-    def fetch_by_code(self, dsrc_id):
-        return self.dsrcs.get(dsrc_id, None)
-
-    def to_json(self):
-        return self.json
-
-
-def load_repos():
-    """
-    Load all repos for this module.
-    """
-    global data_srcs
-    data_srcs = DataSources()
-    return data_srcs
-
-
-def clear_repos():
-    global data_srcs
-    data_srcs = None
-
-
-def repos_are_loaded():
-    if not data_srcs:
-        return False
-    else:
-        return data_srcs.is_loaded()
 
 
 def delete(dsrc_id):
@@ -169,41 +18,16 @@ def add(jdata):
     return aqry.add(jdata)
 
 
-def load_data_source(dsrc_id):
-    """
-    Loads a data source from the db.
-    """
-    load_if_needed()
-    return data_srcs.load_one(dsrc_id)
-
-
-def load_if_needed():
-    if not data_srcs:
-        load_repos()
-
-
 def get_ds_freq(dsrc_id: str) -> dict:
-    load_if_needed()
-    if dsrc_id in data_srcs:
-        return data_srcs.fetch_by_code(dsrc_id).get_freq()
-    else:
-        return None
+    return aqry.get_ds_freq(dsrc_id)
 
 
 def get_ds_start_date(dsrc_id: str) -> dict:
-    load_if_needed()
-    if dsrc_id in data_srcs:
-        return data_srcs.fetch_by_code(dsrc_id).get_start_date()
-    else:
-        return None
+    return aqry.get_ds_start_date(dsrc_id)
 
 
 def get_ds_end_date(dsrc_id: str) -> dict:
-    load_if_needed()
-    if dsrc_id in data_srcs:
-        return data_srcs.fetch_by_code(dsrc_id).get_end_date()
-    else:
-        return None
+    return aqry.get_ds_end_date(dsrc_id)
 
 
 def get_data_source(dsrc_id: str) -> dict:
@@ -218,7 +42,7 @@ def get_data_source_json(dsrc_id: str) -> dict:
 
 
 def get_data_source_data(dsrc_id: str, data_src=None) -> dict:
-    load_if_needed()
+    return aqry.get_data_source_data(dsrc_id, data_src)
     if not data_src:
         data_src = get_data_source(dsrc_id)
     if not data_src:
@@ -231,14 +55,11 @@ def get_data_source_data(dsrc_id: str, data_src=None) -> dict:
         return data
 
 
-def refresh_all():
-    return data_srcs.refresh()
-
-
 def main():
-    print("Interactive test of data source repo load.")
-    print(f'{data_srcs=}')
-    print(get_data_source_data('206'))
+    """
+    This module should disappear!
+    """
+    pass
 
 
 if __name__ == '__main__':
