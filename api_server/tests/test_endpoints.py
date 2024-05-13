@@ -16,6 +16,8 @@ import pytest
 from backendcore.env.env_utils import is_cicd_env
 from backendcore.data.db_connect import delete_success
 
+import api_data.api_query as aqry
+
 from api_server.apis.api_data import NUM_RESULTS
 
 from common.constants import (
@@ -30,7 +32,6 @@ import data.rpt_query as rqry
 import data.servers as svr
 import user_data.users as usr
 
-import datasource.api_query as aqry
 import datasource.missing_data as md
 
 from geo_data.state_yearly_query import (
@@ -565,7 +566,7 @@ def test_freqs_map():
         assert frq.is_valid_freq(st)
 
 
-@patch('datasource.api_query.get_ds_freq', return_value=TEST_DS1_FREQ)
+@patch('api_data.api_query.get_ds_freq', return_value=TEST_DS1_FREQ)
 def test_freqs_map_w_1_freq(patch_get_freq):
     """
     If we have one ID, only that data set's freq should be included.
@@ -577,7 +578,7 @@ def test_freqs_map_w_1_freq(patch_get_freq):
 
 
 
-@patch('datasource.api_query.get_ds_freq', side_effect=[frq.ANNUALLY,
+@patch('api_data.api_query.get_ds_freq', side_effect=[frq.ANNUALLY,
                                                         frq.MONTHLY,
                                                         frq.DAILY])
 def test_freqs_map_w_many_freqs(patch_get_freq):
@@ -679,7 +680,7 @@ def test_api_not_found(mock_cat_exists, mock_create_rpt):
     assert result.status_code != OK
 
 
-@patch('datasource.api_query.get_data_source_data', return_value='Some data')
+@patch('api_data.api_query.get_data_source_data', return_value='Some data')
 def test_get_api_data(mock_get_data_source_data):
     """
     Test that we can fetch the "raw" data from a data source.
@@ -688,7 +689,7 @@ def test_get_api_data(mock_get_data_source_data):
     assert resp.status_code == OK
 
 
-@patch('datasource.api_query.get_data_source_data',
+@patch('api_data.api_query.get_data_source_data',
        return_value=None)
 def test_get_api_data_bad_api(mock_get_data_source_data):
     """
@@ -698,9 +699,9 @@ def test_get_api_data_bad_api(mock_get_data_source_data):
     assert resp.status_code == NOT_FOUND
 
 
-@patch('datasource.api_query.get_data_source_json',
+@patch('api_data.api_query.fetch_by_key',
        return_value={'Some json': {'fld': 1}})
-def test_get_api_info(mock_get_data_source_json):
+def test_get_api_info(mock_fetch_by_key):
     """
     Test that we can fetch the info about a data source.
     """
@@ -708,9 +709,9 @@ def test_get_api_info(mock_get_data_source_json):
     assert resp.status_code == OK
 
 
-@patch('datasource.api_query.get_data_source_json',
+@patch('api_data.api_query.fetch_by_key',
        return_value=None)
-def test_get_api_info_no_such_api(mock_get_data_source_json):
+def test_get_api_info_no_such_api(mock_fetch_by_key):
     """
     Test that we can fetch the info about a data source.
     """
